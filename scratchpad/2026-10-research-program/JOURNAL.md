@@ -4,6 +4,30 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-11-29 (cycle 20 of the new director; routine fired 05:41 UTC)
+
+- **Reconcile:** no research instances; November research $24.67 (cap $10: no rental); credit $35.01. Nothing
+  from the user since 2026-11-26 03:50 UTC; no notes in `DECISIONS.md`. #276–#279 open, mergeable, 25 checks
+  pass each, no comments. Upstream main fdbe07d3 unchanged; no release. No day missed.
+- **Deep research, honestly:** the standing line (BX) ended its third round on 11-22 with "no further round
+  unless something new appears", and nothing new has appeared from my side; with base 64 first again I looked
+  for a base-64-only handle (sub-base digit sums at bases 8, 4, 2: all implied by the residue mod 63; bit-level
+  certificates: one bit) and found none. The place something new can come from today is the literature sweep.
+- **A leftover of yesterday's correction fixed first:** §1 of the design document still said base 65 held 73 %
+  of the probability; corrected (the document re-base below re-checks the whole text and the map).
+- **Plan, with stop rules:**
+  - **AUD.2** (`AUD2/BRIEF.md`, Opus, eventeo, to 12:30 UTC): a second independent soundness audit of the
+    middle-out join, at head `23823929`, base 64's path first. The first (MO.4) was on 11-18; eleven days of
+    changes since, each tested, never the whole path. Includes: every limit with 128 slices per group (my own
+    claim that only a telemetry counter comes near wrapping is to be verified or refuted), what the sampled
+    check proves in numbers, and the list of code that has never run on 64-lane hardware. Not research; it
+    protects the 73 %. Stop: the time box; findings need a reproduction or a file and line.
+  - **DOC.2** (`DOC/BRIEF-2.md`, Opus, ivory, to 10:30 UTC): design document and map to `23823929`; the checker
+    must print 0 bad references.
+  - **Mine:** the weekly literature sweep (L7, sweep 8; last 11-23); `G2/PR-PLAN.md` (written 11-19, before the
+    client mode and the wide-path series) brought to the current head, as a plan only.
+  - A reminder at 12:50 UTC finishes the report if the hand-backs do not.
+
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 
 - **Reconcile:** no research instances; November research $24.67 (cap $10: no rental); credit $36.76. Nothing

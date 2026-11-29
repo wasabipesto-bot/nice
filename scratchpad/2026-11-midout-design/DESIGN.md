@@ -71,10 +71,12 @@ walk, and because the per-n work around the pairs (bottoms, tops, survivors) is 
 instead of a 1e17 range. Fewer survivors reach the check: 11.8M per slice of 4.47e12 admissible n, and 2.87 % of
 those pass the prefilter [measured, slice 712012851].
 
-**Why the wide path matters as much as the narrow one** [judged, §8]: base 65, which only the wide path (two-word
-masks) searches, holds about 73 % of the probability of a nice number still within reach of this join, and about
-73 % of the remaining machine time; nothing after it is within reach. A gain on the wide path is worth about 2.7
-times the same gain on the base-64 path.
+**What the two paths are worth** [judged, §8; corrected 2026-11-28: an earlier version of this paragraph had the
+odds the wrong way round]: by the project's published odds model, base 64 (the narrow path) holds about 73 % of
+the probability of a nice number still within reach of this join, in about 27 % of the remaining machine time;
+base 65, which only the wide path (two-word masks) searches, holds the other 27 % in 73 % of the time; nothing
+after it is within reach. Base 64 runs first. A gain on the base-64 path buys the most odds per day; a gain on
+the wide path shortens the whole run the most.
 
 **The digits of n at base 64, in one picture:**
 
