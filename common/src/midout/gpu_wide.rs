@@ -3650,7 +3650,14 @@ impl<R: Runtime> WideJoin<R> {
     }
 
     /// Queue one launch batch of a prepared slice.
-    fn queue_batch(&self, ws: &WSlice, bi: usize, cnt: &Handle, field: bool, check: bool) -> WTicket {
+    fn queue_batch(
+        &self,
+        ws: &WSlice,
+        bi: usize,
+        cnt: &Handle,
+        field: bool,
+        check: bool,
+    ) -> WTicket {
         let (c0, _c1, jobs, nj) = &self.batches[bi];
         let wb = &self.wb;
         let c = &self.client;
@@ -3739,7 +3746,11 @@ impl<R: Runtime> WideJoin<R> {
             }
         }
         if check {
-            let n = if self.caps.probe { self.scap as usize } else { 1 };
+            let n = if self.caps.probe {
+                self.scap as usize
+            } else {
+                1
+            };
             self.queue_check(ws, &scount, &ran, &self.pr, n, self.caps.probe);
         }
         WTicket {
@@ -3755,7 +3766,15 @@ impl<R: Runtime> WideJoin<R> {
 
     /// Queue the check over a batch's list (`scount` entries of `surv`), its accounts into `ran`; with `probe`,
     /// entry i's distinct digits into `pr[i]` (`pr` of `pr_len` words, at least the list's length).
-    fn queue_check(&self, ws: &WSlice, scount: &Handle, ran: &Handle, pr: &Handle, pr_len: usize, probe: bool) {
+    fn queue_check(
+        &self,
+        ws: &WSlice,
+        scount: &Handle,
+        ran: &Handle,
+        pr: &Handle,
+        pr_len: usize,
+        probe: bool,
+    ) {
         if !self.upto(6) {
             return;
         }
@@ -3966,7 +3985,12 @@ impl<R: Runtime> WideJoin<R> {
             listed += u64::from(es[2]);
             clipped += u64::from(es[3]) + u64::from(ran[2]);
             dc.checked += u64::from(ran[0] - ran[2]);
-            per.push((st[0], ntops, u64::from(es[2] - es[3] - ran[2]), u64::from(ran[0] - ran[2])));
+            per.push((
+                st[0],
+                ntops,
+                u64::from(es[2] - es[3] - ran[2]),
+                u64::from(ran[0] - ran[2]),
+            ));
         }
         ensure!(
             listed == dc.survivors,
@@ -5325,8 +5349,13 @@ mod tests {
             let mut bad = Vec::new();
             for t in 0..u128::from(b) {
                 for cpu_check in [false, true] {
-                    let opt = WideOptions { group: 1, cpu_check, cpu_threads: 1 };
-                    let (o, _, tm) = search_field_wide(&gj, &cf, cf.start() + t * q, q, opt).unwrap();
+                    let opt = WideOptions {
+                        group: 1,
+                        cpu_check,
+                        cpu_threads: 1,
+                    };
+                    let (o, _, tm) =
+                        search_field_wide(&gj, &cf, cf.start() + t * q, q, opt).unwrap();
                     println!(
                         "wide b{b} (0, 2) field t {t} sampled check {cpu_check} (slice {:?}): survivors {} checked {} slices {} nice {:?}",
                         tm.sampled, o.survivors, o.checked, o.slices, o.nice
@@ -5336,7 +5365,10 @@ mod tests {
                     }
                 }
             }
-            assert!(bad.is_empty(), "fields whose nice numbers differ from brute force's: {bad:?}");
+            assert!(
+                bad.is_empty(),
+                "fields whose nice numbers differ from brute force's: {bad:?}"
+            );
         }
         match &ctx {
             crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone()),
@@ -5379,18 +5411,31 @@ mod tests {
             let vs = cn.start() + tn * q;
             let sel = g * 128..(g * 128 + 128).min(4225);
             let gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
-            let opt128 = WideOptions { group: 128, cpu_check: false, cpu_threads: 0 };
+            let opt128 = WideOptions {
+                group: 128,
+                cpu_check: false,
+                cpu_threads: 0,
+            };
             let opt1 = WideOptions { group: 1, ..opt128 };
             let tw = Instant::now();
-            let (o128, r128) = search_field_wide_groups(&gj, &cn, vs, q, opt128, sel.clone()).unwrap();
+            let (o128, r128) =
+                search_field_wide_groups(&gj, &cn, vs, q, opt128, sel.clone()).unwrap();
             let (o1, r1) = search_field_wide_groups(&gj, &cn, vs, q, opt1, sel.clone()).unwrap();
             assert_eq!((r128.len(), r1.len()), (1, sel.len()));
             let c = r128[0].1;
             println!(
                 "wide group128 W {} seed {seed}: field t {tn} of {nq}, slices {sel:?}: group {c:?}, outcome survivors {} checked {} slices {} ({:.1} s for both runs)",
-                gj.w, o128.survivors, o128.checked, o128.slices, tw.elapsed().as_secs_f64()
+                gj.w,
+                o128.survivors,
+                o128.checked,
+                o128.slices,
+                tw.elapsed().as_secs_f64()
             );
-            assert_eq!((o128.survivors, o128.checked, o128.slices), (o1.survivors, o1.checked, o1.slices), "group 128 vs group 1");
+            assert_eq!(
+                (o128.survivors, o128.checked, o128.slices),
+                (o1.survivors, o1.checked, o1.slices),
+                "group 128 vs group 1"
+            );
             let (mut ch, mut ck, mut fl, mut kp, mut tp) = (0u64, 0u64, 0u64, 0u64, 0u64);
             for (_, d) in &r1 {
                 ch += d.children;
@@ -5399,7 +5444,11 @@ mod tests {
                 kp += d.kept;
                 tp += d.tops;
             }
-            assert_eq!((c.children, c.chunks, c.flat, c.kept, c.tops), (ch, ck, fl, kp, tp), "group 128 vs the sum of group 1");
+            assert_eq!(
+                (c.children, c.chunks, c.flat, c.kept, c.tops),
+                (ch, ck, fl, kp, tp),
+                "group 128 vs the sum of group 1"
+            );
             println!("wide group128: group 128 = sum of the groups of 1");
             let threads = super::super::gpu::sample_threads(0);
             let rank = gj.rank_of(r1[0].0[0]).unwrap();
@@ -5417,17 +5466,31 @@ mod tests {
                 }
                 println!(
                     "wide slice {pip}: field path survivors {} checked {}, CPU {} {}: {} ; alone n for n {:?} ({:.1} s)",
-                    d.survivors, d.checked, cpu.0, cpu.1.len(), if ok { "equal" } else { "DIFFER" }, fnok, t0.elapsed().as_secs_f64()
+                    d.survivors,
+                    d.checked,
+                    cpu.0,
+                    cpu.1.len(),
+                    if ok { "equal" } else { "DIFFER" },
+                    fnok,
+                    t0.elapsed().as_secs_f64()
                 );
                 assert!(ok, "slice {pip}: field path differs from the CPU");
-                assert_ne!(fnok, Some(false), "slice {pip}: list differs from the CPU's");
+                assert_ne!(
+                    fnok,
+                    Some(false),
+                    "slice {pip}: list differs from the CPU's"
+                );
             }
             println!("wide group128 PASS");
         }
         match &ctx {
-            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), seed, ncpu, nfn),
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), seed, ncpu, nfn)
+            }
             #[cfg(feature = "cubecl-cuda")]
-            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone(), seed, ncpu, nfn),
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), seed, ncpu, nfn)
+            }
             #[allow(unreachable_patterns)]
             _ => panic!("unsupported runtime"),
         }
@@ -5442,16 +5505,27 @@ mod tests {
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and minutes of CPU"]
     fn wide_check_input_defect_is_loud() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(65, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(65, |s| s.parse().unwrap());
         fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
             let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
             let sh = Shape::for_coord(&cn);
             let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
             let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
-            let opt = WideOptions { group: nsl, cpu_check: true, cpu_threads: 0 };
+            let opt = WideOptions {
+                group: nsl,
+                cpu_check: true,
+                cpu_threads: 0,
+            };
             let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
-            println!("wide clean, {nsl} slices of field {tn}: survivors {} checked {}", o0.survivors, o0.checked);
+            println!(
+                "wide clean, {nsl} slices of field {tn}: survivors {} checked {}",
+                o0.survivors, o0.checked
+            );
             gj.set_fault(F_CHECK_N);
             let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
             gj.set_fault(0);
@@ -5463,14 +5537,21 @@ mod tests {
                 Err(e) => {
                     let e = format!("{e:#}");
                     println!("wide F_CHECK_N: loud: {e}");
-                    assert!(e.contains("the final check"), "loud, but not by the check's probe: {e}");
+                    assert!(
+                        e.contains("the final check"),
+                        "loud, but not by the check's probe: {e}"
+                    );
                 }
             }
         }
         match &ctx {
-            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), tn, nsl),
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
             #[cfg(feature = "cubecl-cuda")]
-            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone(), tn, nsl),
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
             #[allow(unreachable_patterns)]
             _ => panic!("unsupported runtime"),
         }
@@ -5485,35 +5566,55 @@ mod tests {
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and a minute of CPU"]
     fn wide_field_only_defect_is_loud() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(65, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(65, |s| s.parse().unwrap());
         fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
             let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
             let sh = Shape::for_coord(&cn);
             let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
             let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
-            let opt = WideOptions { group: nsl, cpu_check: true, cpu_threads: 0 };
+            let opt = WideOptions {
+                group: nsl,
+                cpu_check: true,
+                cpu_threads: 0,
+            };
             let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
-            println!("wide clean, {nsl} slices of field {tn}: survivors {} checked {}", o0.survivors, o0.checked);
+            println!(
+                "wide clean, {nsl} slices of field {tn}: survivors {} checked {}",
+                o0.survivors, o0.checked
+            );
             gj.set_fault(F_PF_FIELD);
             let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
             gj.set_fault(0);
             match r {
                 Ok((o, _)) => panic!(
                     "F_PF_FIELD passed: survivors {} checked {} ({} against clean)",
-                    o.survivors, o.checked, o.checked as i128 - o0.checked as i128
+                    o.survivors,
+                    o.checked,
+                    o.checked as i128 - o0.checked as i128
                 ),
                 Err(e) => {
                     let e = format!("{e:#}");
                     println!("wide F_PF_FIELD: loud: {e}");
-                    assert!(e.contains("the field run counted"), "loud, but not by the in-field count: {e}");
+                    assert!(
+                        e.contains("the field run counted"),
+                        "loud, but not by the in-field count: {e}"
+                    );
                 }
             }
         }
         match &ctx {
-            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), tn, nsl),
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
             #[cfg(feature = "cubecl-cuda")]
-            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone(), tn, nsl),
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
             #[allow(unreachable_patterns)]
             _ => panic!("unsupported runtime"),
         }
@@ -5527,19 +5628,33 @@ mod tests {
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
     fn wide_counter_wrap_is_loud_for_survivors_only() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(4, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(4, |s| s.parse().unwrap());
         fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
             let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
             let sh = Shape::for_coord(&cn);
             let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
             let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
-            let opt = WideOptions { group: nsl, cpu_check: false, cpu_threads: 0 };
+            let opt = WideOptions {
+                group: nsl,
+                cpu_check: false,
+                cpu_threads: 0,
+            };
             let (o0, r0) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
             assert_eq!(r0.len(), 1);
             let c0 = r0[0].1;
-            println!("wide W {} b65 field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {}", gj.w, o0.survivors, o0.checked);
-            for (j, name) in ["children", "chunks", "flat", "kept", "survivors"].iter().enumerate() {
+            println!(
+                "wide W {} b65 field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {}",
+                gj.w, o0.survivors, o0.checked
+            );
+            for (j, name) in ["children", "chunks", "flat", "kept", "survivors"]
+                .iter()
+                .enumerate()
+            {
                 gj.set_fault(F_CNT_WRAP | ((j as u32) << 25));
                 let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
                 gj.set_fault(0);
@@ -5548,13 +5663,26 @@ mod tests {
                         let c = rr[0].1;
                         let dlt = |a: u64, b: u64| a as i128 - b as i128;
                         assert!(j < 4, "a wrapped survivors word passed");
-                        assert_eq!((o.survivors, o.checked, o.slices), (o0.survivors, o0.checked, o0.slices), "wrap {name}: outcome");
+                        assert_eq!(
+                            (o.survivors, o.checked, o.slices),
+                            (o0.survivors, o0.checked, o0.slices),
+                            "wrap {name}: outcome"
+                        );
                         println!(
                             "wide wrap {name}: passes (telemetry only), the same outcome survivors {} checked {} slices {} (clean {} {} {}); \
                              counts - clean: children {} chunks {} flat {} kept {} survivors {} checked {}",
-                            o.survivors, o.checked, o.slices, o0.survivors, o0.checked, o0.slices,
-                            dlt(c.children, c0.children), dlt(c.chunks, c0.chunks), dlt(c.flat, c0.flat),
-                            dlt(c.kept, c0.kept), dlt(c.survivors, c0.survivors), dlt(c.checked, c0.checked)
+                            o.survivors,
+                            o.checked,
+                            o.slices,
+                            o0.survivors,
+                            o0.checked,
+                            o0.slices,
+                            dlt(c.children, c0.children),
+                            dlt(c.chunks, c0.chunks),
+                            dlt(c.flat, c0.flat),
+                            dlt(c.kept, c0.kept),
+                            dlt(c.survivors, c0.survivors),
+                            dlt(c.checked, c0.checked)
                         );
                     }
                     Err(e) => {
@@ -5564,12 +5692,19 @@ mod tests {
                 }
             }
             let (o1, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
-            assert_eq!((o1.survivors, o1.checked, o1.slices), (o0.survivors, o0.checked, o0.slices));
+            assert_eq!(
+                (o1.survivors, o1.checked, o1.slices),
+                (o0.survivors, o0.checked, o0.slices)
+            );
         }
         match &ctx {
-            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), tn, nsl),
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
             #[cfg(feature = "cubecl-cuda")]
-            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone(), tn, nsl),
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
             #[allow(unreachable_patterns)]
             _ => panic!("unsupported runtime"),
         }

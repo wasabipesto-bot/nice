@@ -3334,7 +3334,9 @@ impl<R: Runtime> GpuJoin<R> {
         rank: &[u32; 8],
         max_batches: usize,
     ) -> Result<(DevCounts, Vec<u128>, Vec<(u32, u64)>)> {
-        Ok(self.run_slice_dev_with(pip, rank, max_batches, false, false)?.0)
+        Ok(self
+            .run_slice_dev_with(pip, rank, max_batches, false, false)?
+            .0)
     }
 
     /// [`GpuJoin::run_slice_dev`]; with `shared`, the parents from the shared depth-8 list of the slice's digits
@@ -4160,7 +4162,8 @@ pub(crate) fn sample_compare<R: Runtime>(
             cpu.1
         );
     }
-    let ((dc, mut got, _), mut rebuilt) = gj.run_slice_dev_with(pip, rank, usize::MAX, false, true)?;
+    let ((dc, mut got, _), mut rebuilt) =
+        gj.run_slice_dev_with(pip, rank, usize::MAX, false, true)?;
     got.sort_unstable();
     rebuilt.sort_unstable();
     ensure!(
@@ -4758,8 +4761,12 @@ mod tests {
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
     fn counter_wrap_is_loud_for_survivors_only() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(4, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(4, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
@@ -4906,9 +4913,15 @@ mod tests {
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
     fn transpose_bit_defect_is_seen_by_the_sampled_check_only() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(64, |s| s.parse().unwrap());
-        let runs: usize = std::env::var("MIDOUT_RUNS").ok().map_or(8, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(64, |s| s.parse().unwrap());
+        let runs: usize = std::env::var("MIDOUT_RUNS")
+            .ok()
+            .map_or(8, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
@@ -4966,28 +4979,46 @@ mod tests {
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
     fn field_only_defect_is_loud() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(64, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(64, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
             ($client:expr) => {{
                 let mut gj = GpuJoin::new($client, Caps::b64(63)).unwrap();
-                let opt = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: true, cpu_threads: 0 };
+                let opt = GpuOptions {
+                    group: nsl,
+                    host_threads: 1,
+                    device_tops: true,
+                    cpu_check: true,
+                    cpu_threads: 0,
+                };
                 let (o0, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
-                println!("clean, {nsl} slices of field {tn}: survivors {} checked {}", o0.survivors, o0.checked);
+                println!(
+                    "clean, {nsl} slices of field {tn}: survivors {} checked {}",
+                    o0.survivors, o0.checked
+                );
                 gj.set_fault(F_PF_FIELD);
                 let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
                 gj.set_fault(0);
                 match r {
                     Ok((o, _)) => panic!(
                         "F_PF_FIELD passed: survivors {} checked {} ({} against clean)",
-                        o.survivors, o.checked, o.checked as i128 - o0.checked as i128
+                        o.survivors,
+                        o.checked,
+                        o.checked as i128 - o0.checked as i128
                     ),
                     Err(e) => {
                         let e = format!("{e:#}");
                         println!("F_PF_FIELD: loud: {e}");
-                        assert!(e.contains("the field run counted"), "loud, but not by the in-field count: {e}");
+                        assert!(
+                            e.contains("the field run counted"),
+                            "loud, but not by the in-field count: {e}"
+                        );
                     }
                 }
             }};
@@ -5010,16 +5041,29 @@ mod tests {
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
     fn check_input_defect_is_loud() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(64, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(64, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
             ($client:expr) => {{
                 let mut gj = GpuJoin::new($client.clone(), Caps::b64(63)).unwrap();
-                let opt = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: true, cpu_threads: 0 };
+                let opt = GpuOptions {
+                    group: nsl,
+                    host_threads: 1,
+                    device_tops: true,
+                    cpu_check: true,
+                    cpu_threads: 0,
+                };
                 let (o0, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
-                println!("clean, {nsl} slices of field {tn}: survivors {} checked {}", o0.survivors, o0.checked);
+                println!(
+                    "clean, {nsl} slices of field {tn}: survivors {} checked {}",
+                    o0.survivors, o0.checked
+                );
                 gj.set_fault(F_CHECK_N);
                 let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
                 gj.set_fault(0);
@@ -5031,7 +5075,10 @@ mod tests {
                     Err(e) => {
                         let e = format!("{e:#}");
                         println!("F_CHECK_N: loud: {e}");
-                        assert!(e.contains("the final check"), "loud, but not by the check's probe: {e}");
+                        assert!(
+                            e.contains("the final check"),
+                            "loud, but not by the check's probe: {e}"
+                        );
                     }
                 }
                 let (o1, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
@@ -5487,8 +5534,12 @@ mod tests {
                 for &emul in emuls {
                     gj.set_split_emulation(emul);
                     let anc = gj.build_anc(&[(pip & 0xFF_FFFF) as u32]);
-                    let dev = gj.run_slice_dev_with(pip, &st.rank, 1, false, false).map(|x| x.0 .0);
-                    let shared = gj.run_slice_dev_with(pip, &st.rank, 1, true, false).map(|x| x.0 .0);
+                    let dev = gj
+                        .run_slice_dev_with(pip, &st.rank, 1, false, false)
+                        .map(|x| x.0.0);
+                    let shared = gj
+                        .run_slice_dev_with(pip, &st.rank, 1, true, false)
+                        .map(|x| x.0.0);
                     let host = gj.run_slice(&st).map(|x| x.0);
                     println!(
                         "W {} prefilter {form:?} split emulation {emul}: anc8 {:?}, device tops {:?}, shared {:?}, host tops {:?}",
