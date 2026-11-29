@@ -1,0 +1,13 @@
+
+running 1 test
+test midout::gpu_wide::tests::aud2_wide_group128_parity ... AUD2 wide group128 W 32 seed 20261130: field t 187361 of 274625, slices 3200..3328: group WCounts { children: 5397892457, chunks: 84603873, flat: 34634061769, kept: 21316431205, survivors: 2109879020, checked: 67383101, slices: 128, tops: 217980023 }, outcome survivors 2109879020 checked 67383101 slices 128 (10.5 s for both runs)
+AUD2 wide group128: group 128 = sum of the groups of 1
+AUD2 wide slice 886859105: field path survivors 16473217 checked 525684, CPU 16473217 525684: equal ; alone n for n Some(true) (31.2 s)
+AUD2 wide slice 886859106: field path survivors 16465887 checked 525909, CPU 16465887 525909: equal ; alone n for n None (30.6 s)
+AUD2 wide slice 886859107: field path survivors 16460987 checked 526954, CPU 16460987 526954: equal ; alone n for n None (30.6 s)
+AUD2 wide slice 886859108: field path survivors 16472226 checked 527417, CPU 16472226 527417: equal ; alone n for n None (30.6 s)
+AUD2 wide group128 PASS
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 379 filtered out; finished in 135.98s
+

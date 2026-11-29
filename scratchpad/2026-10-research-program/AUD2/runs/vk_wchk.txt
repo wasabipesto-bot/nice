@@ -1,0 +1,9 @@
+
+running 1 test
+test midout::gpu_wide::tests::aud2_wide_check_input_unseen ... AUD2 wide F_CHECK_N field path, 65 slices of field 77777, sampled check on: SILENT (Ok): survivors 1069826315 checked 34160048 slices 65 nice [] (clean 1069826315 34160048 65)
+AUD2 wide probe mode, slice 717171717, fault 0: checked 527041 entries, the check's distinct digits differ from the host's on 0
+AUD2 wide probe mode, slice 717171717, fault 268435456: checked 527041 entries, the check's distinct digits differ from the host's on 505534
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 356 filtered out; finished in 76.42s
+

@@ -1,0 +1,17 @@
+
+running 1 test
+test midout::gpu_wide::tests::aud2_wide_group128_parity ... AUD2 wide group128 W 32 seed 20261129: field t 40078 of 274625, slices 2304..2432: group WCounts { children: 5397927217, chunks: 84604721, flat: 34615518103, kept: 21309449851, survivors: 2108461871, checked: 67326989, slices: 128, tops: 217860907 }, outcome survivors 2108461871 checked 67326989 slices 128 (8.8 s for both runs)
+AUD2 wide group128: group 128 = sum of the groups of 1
+AUD2 wide slice 627376974: field path survivors 16479411 checked 527763, CPU 16479411 527763: equal ; alone n for n Some(true) (31.5 s)
+AUD2 wide slice 627376975: field path survivors 16494813 checked 526173, CPU 16494813 526173: equal ; alone n for n Some(true) (31.4 s)
+AUD2 wide slice 627376976: field path survivors 16483738 checked 526791, CPU 16483738 526791: equal ; alone n for n None (30.6 s)
+AUD2 wide slice 627376977: field path survivors 16477796 checked 526057, CPU 16477796 526057: equal ; alone n for n None (31.1 s)
+AUD2 wide slice 627376978: field path survivors 16476184 checked 526567, CPU 16476184 526567: equal ; alone n for n None (39.1 s)
+AUD2 wide slice 627376979: field path survivors 16492105 checked 525504, CPU 16492105 525504: equal ; alone n for n None (44.3 s)
+AUD2 wide slice 627376980: field path survivors 16484212 checked 527344, CPU 16484212 527344: equal ; alone n for n None (31.4 s)
+AUD2 wide slice 627376981: field path survivors 16488128 checked 526511, CPU 16488128 526511: equal ; alone n for n None (39.8 s)
+AUD2 wide group128 PASS
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 354 filtered out; finished in 290.59s
+

@@ -1,0 +1,35 @@
+
+running 1 test
+test midout::gpu_wide::tests::aud2_wide_sampled_nice_once ... AUD2 wide b10 (0, 2) field t 0 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 0 sampled check true (slice Some(0)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 1 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 1 sampled check true (slice Some(1)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 2 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 2 sampled check true (slice Some(2)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 3 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 3 sampled check true (slice Some(3)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 4 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 4 sampled check true (slice Some(4)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 5 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 5 sampled check true (slice Some(5)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 6 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 6 sampled check true (slice Some(6)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 7 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 7 sampled check true (slice Some(7)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 8 sampled check false (slice None): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 8 sampled check true (slice Some(8)): survivors 0 checked 0 slices 1 nice []
+AUD2 wide b10 (0, 2) field t 9 sampled check false (slice None): survivors 1 checked 1 slices 1 nice [69]
+AUD2 wide b10 (0, 2) field t 9 sampled check true (slice Some(9)): survivors 1 checked 1 slices 1 nice [69, 69]
+
+thread 'midout::gpu_wide::tests::aud2_wide_sampled_nice_once' (2354) panicked at common/src/midout/gpu_wide.rs:5278:13:
+AUD2: fields whose nice numbers differ from brute force's: [(9, true, [69, 69])]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    midout::gpu_wide::tests::aud2_wide_sampled_nice_once
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 2.58s
+

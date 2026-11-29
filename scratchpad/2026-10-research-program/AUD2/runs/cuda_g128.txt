@@ -1,0 +1,33 @@
+
+running 1 test
+test midout::gpu::tests::aud2_group128_parity ... AUD2 group128 W 32 seed 20261130: field t 214302, slices 1664..1792 (pips 449922944..466700223): group 128 DevCounts { children: 4314845770, chunks: 67673359, flat: 32067424766, kept: 15758854904, survivors: 1507072238, checked: 43281820, slices: 128, tops: 30569405, tested: 51971584, slabs_max: 64498, list_max: 340112, flat_d_max: 509849448, surv_d_max: 24044946 }, outcome survivors 1507072238 checked 43281820 slices 128 (9.1 s for both runs)
+AUD2 group128: group 128 = sum of 128 groups of 1 (survivors, checked, slices, children, chunks, flat, kept, tops, tested)
+AUD2 slice 449922944: field path survivors 11764219 checked 337748, CPU 11764219 337748: equal ; alone n for n Some(true) (14.5 s)
+AUD2 slice 449922945: field path survivors 11746225 checked 337867, CPU 11746225 337867: equal ; alone n for n Some(true) (9.6 s)
+AUD2 slice 449922946: field path survivors 11728852 checked 336223, CPU 11728852 336223: equal ; alone n for n Some(true) (9.4 s)
+AUD2 slice 449922947: field path survivors 11803274 checked 338729, CPU 11803274 338729: equal ; alone n for n Some(true) (9.2 s)
+AUD2 slice 449922948: field path survivors 11774290 checked 339101, CPU 11774290 339101: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922949: field path survivors 11768356 checked 338312, CPU 11768356 338312: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922950: field path survivors 11808539 checked 339199, CPU 11808539 339199: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922951: field path survivors 11761687 checked 337595, CPU 11761687 337595: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922952: field path survivors 11776817 checked 338618, CPU 11776817 338618: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922953: field path survivors 11804610 checked 338975, CPU 11804610 338975: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922954: field path survivors 11770982 checked 337611, CPU 11770982 337611: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922955: field path survivors 11774039 checked 338657, CPU 11774039 338657: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922956: field path survivors 11757531 checked 338308, CPU 11757531 338308: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922957: field path survivors 11793146 checked 339296, CPU 11793146 339296: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922958: field path survivors 11774906 checked 338457, CPU 11774906 338457: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922959: field path survivors 11775315 checked 338563, CPU 11775315 338563: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922960: field path survivors 11740910 checked 336739, CPU 11740910 336739: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922961: field path survivors 11768326 checked 338025, CPU 11768326 338025: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922962: field path survivors 11767245 checked 338391, CPU 11767245 338391: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922963: field path survivors 11788714 checked 338892, CPU 11788714 338892: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922964: field path survivors 11785307 checked 339211, CPU 11785307 339211: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922965: field path survivors 11766128 checked 337111, CPU 11766128 337111: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922966: field path survivors 11772694 checked 337671, CPU 11772694 337671: equal ; alone n for n None (8.9 s)
+AUD2 slice 449922967: field path survivors 11790495 checked 338665, CPU 11790495 338665: equal ; alone n for n None (8.9 s)
+AUD2 group128 PASS: 24 slices' counts and 4 lists n for n equal the CPU's
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 379 filtered out; finished in 230.22s
+

@@ -5,6 +5,37 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## AUD.2 Second independent soundness audit of the middle-out join, at `23823929`: no way found to lose a candidate with every check passing; four gaps reproduced on a card (2026-11-29 05:46–08:15 UTC, auditor, ivory and eventeo's RTX 3060 through Vulkan and CUDA; `AUD2/BRIEF.md`, `AUD2/AUDIT.md`, `AUD2/runs/`; tests on fork `aud/mo-soundness-2` 561d97a7)
+
+The first whole-path audit was MO.4 (2026-11-18); eleven days of changes since.
+
+| finding | path | what it is | evidence | what sees it today |
+|---|---|---|---|---|
+| **B1** | base 65 | the field's nice numbers are read after the sampled slice is run again, so a nice number in the sampled slice is reported twice (`gpu_wide.rs:4473–4478`; base 64 reads first) | base-10 field: `[69, 69]` with the sampled check on, both runtimes | nothing in the library; the development server answers 422 and the client stops. I verified the order in the code |
+| **B2** | both | the final check kernel is compared with nothing: a wrong input to it (or a wrong rebuild of n) passes every count and the sampled check, which stops at the prefiltered list | an injected wrong input: the field path returns Ok with clean counts on both paths and runtimes; the check in probe mode against the host sees it at once (5,413 of 5,413 and 505,534 of 527,041 entries differ) | nothing in production; probe-mode tests in CI (never at 64 lanes) |
+| **B3** | both | the phase-2 ballot transposes have no count: one spurious bit per round loses 0.023 % of survivors with every account passing | confined to 1 slice in 64: 16 of 16 field runs passed every check | the sampled check only. A cheap count exists: a chunk's columns hold exactly 20 · (valid rows) bits |
+| **B4** | base 65 | the sampled slice's field-run counts are compared by survivors only (base 64: survivors and checked) | a field-run-only prefilter fault: 35,031 checked n dropped, Ok | nothing (base 64 is loud on the same fault) |
+
+- **Counters at 128 slices per group (my claim verified, with corrections):** the per-unit `flat` is the
+  largest word that is read: 507.7M in a real group of 128 at base 64 (8.5× under 2^32; about 4.2× at 256), and
+  it enters no account; nor do `children`, `chunks`, `kept` (a wrap of each passes everything and changes only
+  telemetry; shown by injection). A wrapped `survivors` word is loud. A group-wide word `C_LSLOTS` already wraps
+  and is read by nothing (dead). No capacity has under 1.76× margin; all are loud past the cap.
+- **Parity at the route's group size:** 420 slices' counts through the field path at 128 slices per group
+  (280 at base 64, 140 at base 65; six seeds; Vulkan and CUDA) equal the CPU reference; 27 slices n for n;
+  every group of 128 equals its slices run one per group.
+- **The sampled check in numbers:** a defect touching 1 slice in 10^5 has a 7 % chance of never being seen
+  in all of base 64; 1 in 10^6, 77 %. For a defect the check can see, at most about one field's share of the
+  base's odds is lost before it fires. What it cannot see at all: B2, B4, B1's duplicate, and anything shared
+  by the device and the Rust CPU reference.
+- **Never run at 64 lanes** (the RX 9070 XT last ran `66305ada` on 11-25): on base 64, four new counts (each
+  loud if wrong) and the group of 128, no data-path line; on base 65, two new data paths (`wanc`, the compact
+  tops list). The check's probe test and the fault tests with the split emulation have never run or been
+  compiled at 64 lanes. The list a run on that card must cover before production is the audit's §6.
+- **The client path re-read at this head:** the mode review's conclusions hold; a failure in a later group of
+  a 128-slice field returns an error before any submission.
+- eventeo 05:56–08:12 UTC. Fixes: AUD.3 (`AUD2/BRIEF-FIXES.md`), the same day.
+
 ## DOC.2 The design document and map describe the branch head of 2026-11-28 (`23823929`); the odds statements corrected throughout (2026-11-29 05:46–06:00 UTC, writer agent, ivory, documents only; `DOC/BRIEF-2.md`, `DOC/NOTES-2.md`; `../2026-11-midout-design/`)
 
 - `tools/check_refs.py` (now at `DOC_HEAD = 23823929`): **90 references, 0 bad** (53 of 89 were stale line

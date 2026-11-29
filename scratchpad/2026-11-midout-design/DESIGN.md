@@ -2,7 +2,8 @@
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and has
 seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-mode` at head
-`23823929` (2026-11-28; every file:line below is at that head) and the measurements recorded beside it. The open
+`23823929` (2026-11-28; every file:line below is at that head) and the measurements recorded beside it. (On
+2026-11-29 `main` was merged into the branch, head `e3bc4300`: no middle-out file changed, so the lines hold.) The open
 decisions are not repeated here; they are in `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and
 the answers already given in `DECIDED.md` beside it.*
 

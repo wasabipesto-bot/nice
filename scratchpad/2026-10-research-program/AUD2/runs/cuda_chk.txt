@@ -1,0 +1,9 @@
+
+running 1 test
+test midout::gpu::tests::aud2_check_input_unseen ... AUD2 F_CHECK_N field path, 64 slices of field 77777, sampled check on: SILENT (Ok): survivors 755023261 checked 21679313 slices 64 nice [] (clean 755023261 21679313 64)
+AUD2 probe mode, class 0 of slice 712012851, fault 0: checked 5413 entries, the check rebuilt 5413 n, 5413 of them survivors
+AUD2 probe mode, class 0 of slice 712012851, fault 268435456: checked 5413 entries, the check rebuilt 5413 n, 0 of them survivors
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 381 filtered out; finished in 20.82s
+

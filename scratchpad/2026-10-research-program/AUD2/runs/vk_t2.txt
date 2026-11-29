@@ -1,0 +1,20 @@
+
+running 1 test
+test midout::gpu::tests::aud2_transpose_bit_unseen ... AUD2 T2 clean (64 slices of field 77777, emulation build): survivors 755023261 checked 21679313
+AUD2 T2 every slice, sampled check off: SILENT (Ok): survivors 754851313 checked 21674420 (-171948 and -4893 against clean)
+AUD2 T2 every slice, sampled check on: LOUD: middle-out: sampled CPU check of slice 4977773: the field run counted survivors 11832815 checked 339637, CPU survivors 11835518 checked 339719
+AUD2 T2 one slice in 64, run 0: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 1: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 2: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 3: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 4: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 5: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 6: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 7: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 8: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64, run 9: SILENT (Ok): survivors 755020507 checked 21679236 (-2754 and -77 against clean)
+AUD2 T2 one slice in 64: 10 of 10 runs passed every check
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 357 filtered out; finished in 108.19s
+

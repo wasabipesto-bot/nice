@@ -46,6 +46,20 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   0 bad (run by me), five inline references spot-checked, the odds statements consistent in §1, §8, §9. Left:
   the overview image's "local coordinator" label. I rendered the map in the Playwright container
   (`tools/shot_map.cjs`): 38 nodes, no bad panel, no script error, spotlights and phone width fine.
+- **08:15 UTC, AUD.2 back** (`AUD2/AUDIT.md`; EXPERIMENTS AUD.2). No way found to lose a candidate with every
+  check passing. Four gaps, each reproduced on the RTX 3060 through Vulkan and CUDA: B1 (base 65: a nice number
+  in the sampled slice reported twice; I verified the read order in the code), B2 (the final check is compared
+  with nothing: the one stage after the sampled comparison), B3 (the phase-2 transposes have no count; a
+  20 · nv popcount count exists), B4 (base 65's in-field comparison lacks `checked`). My counter claim holds
+  (telemetry words only; `flat` 8.5× under 2^32 at 128), plus a dead word that already wraps. A list of what
+  has never run at 64 lanes: on base 64 only counts, on base 65 two data paths.
+  - **AUD.3, started 08:25 UTC** (`AUD2/BRIEF-FIXES.md`, Opus, eventeo + M4 + fork CI, to 13:30 UTC): B1, B4,
+    the dead word, then B2 (the check in probe mode in the sampled slice's rerun), then B3's count (**line:
+    1.0 % of a base-64 field on the RTX 3060 through either runtime**), on fork `dev/mo-aud2-fixes` cut from
+    the audit's test branch; the reproductions become regression tests. I read the diff and merge after a
+    review, not the engineer.
+  - **Merge-up done:** fork CI green on `e3bc4300`; `dev/mo-mode` fast-forwarded 23823929 → e3bc4300 (main's
+    #269–#271 merged in; no middle-out file changed; one line added to the design document's header).
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 
