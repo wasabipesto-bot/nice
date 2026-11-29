@@ -4488,6 +4488,14 @@ fn run_field_wide<R: Runtime>(
     if gj.stop != 6 {
         return Ok((FieldOutcome::default(), total, tm));
     }
+    // the field's nice numbers, before the sampled slice runs again: its rerun writes that slice's nice numbers
+    // into the join's buffer a second time (the next field's `nice_before` removes them)
+    let mut nice = gj.nice()?;
+    for n in &nice_before {
+        if let Some(i) = nice.iter().position(|x| x == n) {
+            nice.remove(i);
+        }
+    }
     if let Some((pip, h)) = sample {
         let tw = Instant::now();
         let (cpu, tcpu) = h
@@ -4506,12 +4514,6 @@ fn run_field_wide<R: Runtime>(
         tm.sampled = Some(pip);
     }
     tm.wall = t0.elapsed().as_secs_f64();
-    let mut nice = gj.nice()?;
-    for n in &nice_before {
-        if let Some(i) = nice.iter().position(|x| x == n) {
-            nice.remove(i);
-        }
-    }
     for &n in &nice {
         ensure!(
             super::arith::unique_digits(n, coord.b()).1,
@@ -5250,18 +5252,13 @@ mod tests {
         on_wide_device!(|c| wide_faults(c, 40, &[1234], Shape { f0: 3, k: 6 }, Some(4), false));
     }
 
-    /// Tier (c): [`wide_faults`] from the environment: `MIDOUT_WIDE_FAULT_CASE` `b:pip,pip,...` (default base 65,
-    /// slices 717171717 and 0; `64:712012851` forces the wide path at base 64), `MIDOUT_WIDE_FAULT_SHAPE` `f0:k`
-    /// (4:10), `MIDOUT_CLASSES` the batch width, `AUDIT_AGAIN=0` skips the clean rerun after each fault.
-    /// (Audit AUD2) The field path with its sampled check on a field whose only slice holds a nice number:
-    /// base 10, shape (0, 2), the fields of the coordinate fixing digit 0 (one slice each), every field t in
-    /// 0..10 (n = 69 is in field 9). Prints each field's reported nice numbers; fails if the field path's list
-    /// differs from brute force's (69 once in field 9, nothing elsewhere). The sampled slice is the field's only
-    /// slice, so the device's rerun of it is always the slice holding 69.
-    #[cfg(feature = "midout-box-tests")]
+    /// Tier (b): a nice number in the sampled slice is reported once. Base 10, shape (0, 2), the fields of the
+    /// coordinate fixing digit 0 (one slice each, so the sampled slice is the field's only slice and its rerun on
+    /// the device is the slice holding 69): every field t in 0..10 through the field path with the sampled check
+    /// off and on must report what brute force finds (69 once in field 9, nothing elsewhere).
     #[test]
-    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
-    fn aud2_wide_sampled_nice_once() {
+    #[ignore = "needs a GPU (lavapipe will do; MIDOUT_CUDA=1 for CUDA)"]
+    fn cubecl_midout_wide_b10_sampled_nice_reported_once() {
         let ctx = device().expect("a device");
         fn go<R: Runtime>(client: ComputeClient<R>) {
             let b = 10u32;
@@ -5271,24 +5268,21 @@ mod tests {
             caps.classes = b - 1;
             let gj = WideJoin::new(client, caps, &cf, sh).unwrap();
             let q = cf.quantum();
-            let mut all = Vec::new();
+            let mut bad = Vec::new();
             for t in 0..u128::from(b) {
                 for cpu_check in [false, true] {
                     let opt = WideOptions { group: 1, cpu_check, cpu_threads: 1 };
                     let (o, _, tm) = search_field_wide(&gj, &cf, cf.start() + t * q, q, opt).unwrap();
                     println!(
-                        "AUD2 wide b{b} (0, 2) field t {t} sampled check {cpu_check} (slice {:?}): survivors {} checked {} slices {} nice {:?}",
+                        "wide b{b} (0, 2) field t {t} sampled check {cpu_check} (slice {:?}): survivors {} checked {} slices {} nice {:?}",
                         tm.sampled, o.survivors, o.checked, o.slices, o.nice
                     );
-                    all.push((t, cpu_check, o.nice));
+                    if o.nice != if t == 9 { vec![69u128] } else { vec![] } {
+                        bad.push((t, cpu_check, o.nice));
+                    }
                 }
             }
-            let bad: Vec<_> = all
-                .iter()
-                .filter(|(t, _, n)| *n != if *t == 9 { vec![69u128] } else { vec![] })
-                .collect();
-            assert!(bad.is_empty(), "AUD2: fields whose nice numbers differ from brute force's: {bad:?}");
-            println!("AUD2 wide sampled nice: PASS");
+            assert!(bad.is_empty(), "fields whose nice numbers differ from brute force's: {bad:?}");
         }
         match &ctx {
             crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone()),
@@ -5526,6 +5520,9 @@ mod tests {
         }
     }
 
+    /// Tier (c): [`wide_faults`] from the environment: `MIDOUT_WIDE_FAULT_CASE` `b:pip,pip,...` (default base 65,
+    /// slices 717171717 and 0; `64:712012851` forces the wide path at base 64), `MIDOUT_WIDE_FAULT_SHAPE` `f0:k`
+    /// (4:10), `MIDOUT_CLASSES` the batch width, `AUDIT_AGAIN=0` skips the clean rerun after each fault.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for CUDA) and a minute or two of CPU"]
