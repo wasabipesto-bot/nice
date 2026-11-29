@@ -2794,6 +2794,10 @@ pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT;
 pub(crate) const F_CNT_WRAP: u32 = 1 << 24;
 #[allow(dead_code)] // set by the audit's tests only
 pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
+/// (audit AUD2, host only) `toprec2` is given the slice's digits 5-8 with their lowest bit flipped: production's
+/// check then rebuilds and tests other n than the survivors (P wrong in digit 5), every count unchanged.
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const F_CHECK_N: u32 = 1 << 28;
 
 impl<R: Runtime> GpuJoin<R> {
     /// The slab capacity the kernels are told (shrunk by `F_SLAB_CAP`).
@@ -3277,7 +3281,7 @@ impl<R: Runtime> GpuJoin<R> {
                     a(&thdh, nt),
                     a(&self.top_rec, nt * 8),
                     a(&tstat, 3),
-                    (pip >> 6) as u32,
+                    ((pip >> 6) as u32) ^ u32::from(self.fault & F_CHECK_N != 0),
                     nt as u32,
                     a(&acc, ACC_WORDS),
                 );
@@ -4777,6 +4781,61 @@ mod tests {
             crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go!(client.clone()),
             #[cfg(feature = "cubecl-cuda")]
             crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go!(client.clone()),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// (Audit AUD2) Nothing compares what the full check tests: with `F_CHECK_N` (`toprec2` given a wrong digit 5,
+    /// so the check rebuilds other n than the survivors) (1) the field path over the first `AUD2_SLICES` (64) slices
+    /// of field `AUD2_T` (77777), one group, the sampled CPU check on, returns Ok with the clean run's counts;
+    /// (2) in the check's probe mode (one class of slice 712012851) the n the check rebuilt are none of the
+    /// survivors (control: without the fault they are exactly the survivors).
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn aud2_check_input_unseen() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(64, |s| s.parse().unwrap());
+        let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
+        let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+        let pip = 712_012_851u64;
+        macro_rules! go {
+            ($client:expr) => {{
+                let mut gj = GpuJoin::new($client.clone(), Caps::b64(63)).unwrap();
+                let opt = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: true, cpu_threads: 0 };
+                let (o0, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+                gj.set_fault(F_CHECK_N);
+                let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
+                gj.set_fault(0);
+                match r {
+                    Ok((o, _)) => println!(
+                        "AUD2 F_CHECK_N field path, {nsl} slices of field {tn}, sampled check on: SILENT (Ok): survivors {} checked {} slices {} nice {:?} (clean {} {} {})",
+                        o.survivors, o.checked, o.slices, o.nice, o0.survivors, o0.checked, o0.slices
+                    ),
+                    Err(e) => println!("AUD2 F_CHECK_N field path: LOUD: {e:#}"),
+                }
+                for fault in [0u32, F_CHECK_N] {
+                    let caps = Caps { classes: 1, nice: 1 << 19, probe: true, ..Caps::b64(1) };
+                    let mut pj = GpuJoin::new($client.clone(), caps).unwrap();
+                    pj.set_fault(fault);
+                    let st = slice_tops(pip, pj.roots());
+                    let (dc, got, _) = pj.run_slice_dev(pip, &st.rank, 1).unwrap();
+                    let rebuilt = pj.nice().unwrap();
+                    let gs: std::collections::HashSet<u128> = got.iter().copied().collect();
+                    let same = rebuilt.iter().filter(|n| gs.contains(n)).count();
+                    println!(
+                        "AUD2 probe mode, class 0 of slice {pip}, fault {fault}: checked {} entries, the check rebuilt {} n, {same} of them survivors",
+                        dc.checked, rebuilt.len()
+                    );
+                }
+            }};
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go!(client),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go!(client),
             #[allow(unreachable_patterns)]
             _ => panic!("unsupported runtime"),
         }
