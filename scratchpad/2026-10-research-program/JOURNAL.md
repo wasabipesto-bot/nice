@@ -109,6 +109,9 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   used to be the only guard); the transposes' wrong-row case priced once more (the weighted sum, or a count
   taken after the stores); then back to the question of what else base 64's path needs before the RX 9070 XT
   test run.
+- **13:40 UTC, report sent** (`REPORTS/2026-11-29.md`). Spend: Vast nothing; eventeo 1.30 kWh; agents 5 on
+  Opus (audit, document, fixes with its follow-up, brute-force check, review). Left for the evening: CI on the
+  merge `90d58d81`, then `dev/mo-mode` moves (a background wait and a 15:45 UTC fallback).
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 
