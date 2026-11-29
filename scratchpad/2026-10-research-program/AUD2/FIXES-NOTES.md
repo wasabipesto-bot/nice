@@ -222,3 +222,119 @@ process cannot separate the probe variant's compile (once per process) from the 
   aarch64 fails on `cpu_join.rs` at this toolchain (pre-existing, not touched).
 - Permissions: one `pgrep -f` I tried (with a bracket pattern that does not match itself) was denied by the
   permission system; I did not work around it and killed by PID found with `ps` instead.
+
+## After the review (2026-11-29, 11:18–13:20 UTC)
+
+Review: `AUD2/REVIEW.md` ("merge with one fix"). New commits on `dev/mo-aud2-fixes`, head **`ed701d6d`**:
+
+| commit | item | what |
+|---|---|---|
+| `364776b1` | M1 | wide: the rerun's distinct-digit comparison looks the host's digits up in a list made on the CPU thread |
+| `6dc7c1eb` | S3 | wide: `commh` initialised in a block of its own (threads 32..63) |
+| `9f00f072` | S1 | test `wide_sampled_rerun_with_clipping_equals_cpu` |
+| `5fd89c5a` | — | rustfmt |
+| `1dc439c9`, `8b34cd68` | item 6 | base 64: the rerun also runs `CHECK_GATED` and compares its words with the host's; rustfmt |
+| `ed701d6d` | — | **build fix**: `364776b1` left one `!probe` on what became an `Option` |
+
+**Mistake to note:** `364776b1`..`8b34cd68` (five pushed commits) **do not compile** (`gpu_wide.rs` `queue_batch(..., !probe)`);
+I pushed before a compile check. `ed701d6d` fixes it. Everything below was built and run at `ed701d6d` (tags
+`g1-t-*`, `fx-g1-bench-*`). CI runs started on `5fd89c5a` were cancelled or failed and are not evidence.
+
+### M1: where the 2.4 s was, and the fix
+
+- `wide_cpu_slice` (now returns `WideCpu = (survivors, sorted list, distinct digits aligned with the list)`)
+  computes `arith::unique_digits` of every listed n on the sampled check's CPU thread, split over its threads; the
+  rerun's per-entry comparison (`run_slice_with(…, Some((list, digits)))`) rebuilds n with `n_of` (once per entry; the
+  loop had called it twice) and requires `pr[i]` = the CPU's digits for that n by binary search. An n missing from
+  the CPU's list fails; `pr[i] = u32::MAX` still requires n out of range and any other value in range. Nothing is
+  compared less than before.
+- Base 64's part was not the same shape (no `unique_digits`; a sort and compare of ~340k u128), so it was left; item 6
+  added host work there, which is done on the CPU thread too (`gated_list`).
+- **Measured** (RTX 3060, one process of three fields each, sampled check on, group 128; `runs-fixes/eventeo/gtime/m*`):
+  the "device rerun" time per field (fields 2 and 3; field 1 includes the probe/gated variants' one-time compile):
+
+  | base, runtime | `hk1` (before B2) | `a5e44146` | `ed701d6d` | cost of B2 now (fields 2–3) |
+  |---|---|---|---|---|
+  | 65 wide, CUDA | 0.54, 0.54 s | 2.51, 2.57 s | 0.66, 0.67 s | +0.13 s = **0.13 %** of a 95 s field |
+  | 65 wide, Vulkan | 0.58, 0.59 s | 2.56, 2.58 s | 0.74, 0.73 s | +0.15 s = **0.16 %** |
+  | 64 narrow, CUDA | 0.278, 0.278 s | 0.313, 0.311 s | 0.409, 0.408 s | +0.13 s = **0.22 %** of a 60 s field (incl. item 6) |
+  | 64 narrow, Vulkan | 0.313, 0.282 s | 0.359, 0.356 s | 0.452, 0.456 s | +0.16 s = **0.26 %** (incl. item 6) |
+
+  All under the 0.5 % line. The first field's rerun adds ~0.4–0.5 s (compile of the extra variants, once per process).
+  So the review was right: ~2.0 s of the 2.4 s was the host loop, not the compile. The CPU thread grew from
+  ~31.4 s to ~32.1 s at base 65 and stays far ahead of the card (it waited 0.0 s in every field).
+- Counts identical in all 18 field runs (three fields × three heads × two runtimes, per base); field 77777 =
+  48,216,914,309 / 1,384,731,444 and 69,601,522,205 / 2,222,575,676 as in `B65/runs/group2/`.
+
+### S1: B2's comparison with clipping in play
+
+`gpu_wide::tests::wide_sampled_rerun_with_clipping_equals_cpu` (tier (c)): on a production join (`caps.probe`
+off, asserted), **every slice** of bases 12, 13, 17, 20, 24, 25 in the shapes with f0 ≥ 1 ((1,3), (1,4), (2,4), (2,5);
+1,976 slices, the range's clipped first and last prefixes included) through `wide_sample_compare` against the CPU
+reference. It runs every slice rather than the field path, because the field path samples one random slice per field
+and might never draw a clipped one. **Passed on CUDA (199 s), Vulkan (208 s) and Metal (296 s)**: no finding.
+The entries are few at these bases (0–307 per shape). As the review expects, no entry ever came back clipped
+(`u32::MAX`): the expansion never lists one. So the test shows the rule never misfires at the clipped ends, but no
+clipped entry exists to show the other direction.
+
+### S3: `commh` and the SPIR-V store merge
+
+- **Was the second store dropped? Yes.** I dumped the SPIR-V of the base-65 `wide_kernel` (W = 32, RTX 3060, CubeCL's
+  compilation logger, `runs-fixes/eventeo/spv/{f4,g1}_spv.log`). At `a5e44146` the module has **7** `OpAtomicStore`;
+  the start-of-instance block stores `%87` (`u32::MAX`) only into `comm`'s variable, not into `commh`'s (`%55`, which
+  only the per-round re-init stores). After the split it has **8**, with the `commh` store present. So on
+  `wgpu<spirv>` every wide instance's first round ran with `commh` holding stale shared memory. That is safe by
+  construction: it is only ANDed, so it can only lose skips. The `kept` counts below show the stale value never cost a
+  skip on this field.
+- **Timing**, base 65 through Vulkan/SPIR-V, field 77777 after 13731, no CPU check, two alternating rounds:
+  `a5e44146` 90.56, 90.92 s; `ed701d6d` 91.17, 91.44 s (+0.6 %). `kept` (chunks the common-mask skip kept) =
+  703,165,505,469 in all four, and so are flat, survivors and checked: the skips did not change on this field. The
+  +0.6 % is not explained by skipping; I put it down to code placement and did not investigate. (The head also carries
+  M1 and item 6, which do nothing without the CPU check.)
+- **The same shape elsewhere** (every `.store(` in `gpu.rs` and `gpu_wide.rs` read): none other.
+  - Narrow `g2_kernel`'s init stores only `comm` (`if t < 32`).
+  - The per-round re-inits are already in separate blocks.
+  - `s_nl[0/1/2]` and the shared counters of `anc8`/`hist2`/`scan`/`tops`/`expand` each have a single store per block.
+  - Narrow `expand` stores `stat[0]` and `stat[1]` in one block, but of two different loaded values (`lcnt[0]`,
+    `slabn[0]`), so not the same-value shape.
+  - The `cur[k].store(run)` in loops store a changing value.
+
+### Item 6: `CHECK_GATED` on the base-64 rerun (done)
+
+After the probe launch, each batch of the rerun also launches production's `check_kernel` in its existing
+`CHECK_GATED` mode, with its own `ran` (checked: it took n entries) and an output of 4 words per entry. The words are
+(distinct digits, gate, 64-bit mask), with the gate applied as in `CHECK_HITS`. `sample_compare` requires them to equal
+`gated_words` for each entry's host-rebuilt n. `gated_words` uses `U384` and 6-bit digits:
+- the gate is n²'s `s2` digits plus n³'s low `2·gl` digits, all distinct;
+- the mask is the gate's digits, plus every digit of n³ if the gate passed.
+
+The host side is computed on the CPU thread (`gated_list`). `check_kernel` is unchanged.
+
+This covers the digit test of production's source (n², n³, the gate, the mask) on every entry of the sampled slice.
+What it does not cover:
+- `CHECK_GATED` is still another compile than `CHECK_HITS`.
+- HITS's own final `select` and atomic-slot store stay outside.
+- No fault injects a digit-test defect: the evidence is that every clean sampled slice (tests and the 12 base-64 bench
+  fields) agreed word for word, and the check-input fault is still loud (by the probe comparison first).
+
+### Verification at `ed701d6d`
+
+- **RTX 3060, CUDA and Vulkan:** every test passed (`runs-fixes/eventeo/g1/rc.txt`):
+  - the CI tier (9 each, run alone);
+  - the `tests_fx.sh` set;
+  - the eight earlier fixes' tests;
+  - the new clipping test.
+- **GTX 1060, CUDA and Vulkan:** the brute-force test passed.
+- **M4, Metal:** the tier and all nine fixes' tests passed (`runs-fixes/m4/fxd/rc.txt`; `fxc` is the non-compiling
+  `5fd89c5a`). `~/claude/t` cleared.
+- **`just lint`:** clean on eventeo at `ed701d6d` (fmt and both clippy runs). The M4's clippy fails only on
+  `cpu_join.rs` (aarch64) and the spirv SDK, as before.
+- **Fork workflows on `ed701d6d`:** GPU Device Parity run 46260095051 **green**; Rust Cross-Platform run 46260097415
+  **green** (finished 13:22 UTC).
+- eventeo: results copied, hold file removed, powered off 13:14 UTC, one line in its `SYSTEM_STATE.md`.
+  `runs-fixes/eventeo/{g1,gtime}.aborted` are the partial runs of the non-compiling head (killed by PID), not evidence.
+
+### Review items not taken
+
+- N5's test weak spots (a: assert that the word wrapped; b: `MIDOUT_RUNS = 2`; c: clean reruns).
+- The one-sentence history note it suggests.

@@ -84,8 +84,34 @@ nothing sees.
   - *On the production variant's digit test:* it cannot be tested at start-up (only a real nice number makes
     it write); the cheapest cover is the existing gated mode of production's check on the sampled slice, per
     field, compared word for word with the host.
-- The engineer was resumed at 11:20 UTC for the must-fix, the two should-fixes that are code, and the gated
-  mode if time allows (to 15:30 UTC).
+- **After the review, 11:18–13:20 UTC** (the same engineer; `AUD2/FIXES-NOTES.md` "After the review"; branch
+  head `ed701d6d`; fork CI on it green: 46260095051, 46260097415):
+  - *The must-fix:* the host's digit counts are computed on the sampled check's CPU thread and looked up in
+    the rerun; every entry is still compared. Cost of the check comparison per field, fields 2–3 of
+    three-field processes on the RTX 3060: base 65 +0.13 s (0.13 %) through CUDA and +0.15 s (0.16 %) through
+    Vulkan (it was +2.0 s); base 64 +0.13 s (0.22 %) and +0.16 s (0.26 %), the gated mode included. A one-time
+    0.4–0.5 s per process for the extra kernel variants.
+  - *The gated mode at base 64 (the review's suggestion, done):* the sampled slice's rerun also runs
+    production's existing gated check mode and compares every entry's distinct-digit count, gate and digit
+    mask with a host model. So the digit test of production's check source is compared on about 340,000 real
+    entries per field; `check_kernel` unchanged. Still another compile than the hits variant, whose final
+    select and write stay outside.
+  - *Clipped ends:* a new test runs all 1,976 slices of the small-base shapes with f0 ≥ 1 through the rerun's
+    comparison on a production join: passes on CUDA, Vulkan and Metal. No entry ever comes back clipped.
+  - **The store-merge trap was live in base 65's kernel:** the SPIR-V module at `a5e44146` has 7 atomic stores
+    and no initial store into the second common-digit mask; after the split, 8. Every base-65 instance's
+    first round through Vulkan/SPIR-V ran with that mask uninitialised. Safe by construction (the mask is
+    only ANDed: it can lose skips, not add them); the kept-chunk counts of field 77777 are identical before
+    and after, so no skip was lost there. No other place in either file has the shape. Open PR #278 (the CI
+    check that SPIR-V keeps every atomic operation) is the check that catches this class.
+  - Full device set and all new tests on CUDA and Vulkan (RTX 3060), brute force on the GTX 1060, the tier
+    and nine new tests on Metal (M4); counts of field 77777 unchanged at both bases; `just lint` clean.
+  - Five intermediate commits (`364776b1`..`8b34cd68`) do not compile (pushed before a compile check; fixed by
+    `ed701d6d`). They stay in the fork branch's history; pull requests are cut as fresh commits.
+- **Merged for CI:** `dev/mo-merge-1129` `90d58d81` = `ed701d6d` merged onto `e3bc4300`; production's
+  `cubecl_join.rs` untouched; fork CI 46267203179 and 46267205747 started 13:25 UTC; `dev/mo-mode` is
+  fast-forwarded when both are green.
+- eventeo today (audit, fixes, follow-up): 1.30 kWh.
 
 ## AUD.2 Second independent soundness audit of the middle-out join, at `23823929`: no way found to lose a candidate with every check passing; four gaps reproduced on a card (2026-11-29 05:46–08:15 UTC, auditor, ivory and eventeo's RTX 3060 through Vulkan and CUDA; `AUD2/BRIEF.md`, `AUD2/AUDIT.md`, `AUD2/runs/`; tests on fork `aud/mo-soundness-2` 561d97a7)
 

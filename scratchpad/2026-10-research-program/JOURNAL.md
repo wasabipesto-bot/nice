@@ -96,6 +96,19 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   the prefiltered version likewise), and an independent re-derivation of the shape's predicate equals the
   reference n for n on 14,575 survivors and 408 prefiltered n. The first brute-force comparison at the real
   bases. The ends of both ranges are provably empty, so clipped tops stay tested at small bases only.
+- **13:25 UTC, the review's items done** (`AUD2/FIXES-NOTES.md` "After the review"; branch head `ed701d6d`, CI
+  green): the check comparison now costs 0.13–0.26 % of a field (was 2.5 % at base 65); the gated check mode
+  compares the digit test at base 64 on every entry of the sampled slice; the clipped-ends test passes on
+  three runtimes; **the store-merge trap was live in base 65's kernel** (7 atomic stores in the SPIR-V
+  against 8 after the split: the second initial mask store was dropped; safe because the mask is only ANDed;
+  fixed). I read both diffs (every entry still compared; production's `cubecl_join.rs` untouched) and merged
+  `ed701d6d` onto `e3bc4300` as `dev/mo-merge-1129` `90d58d81`; fork CI 46267203179 / 46267205747 started;
+  `dev/mo-mode` moves when green. eventeo off (1.30 kWh today); the M4 cleared.
+- **Tomorrow:** the design document's §4 and §7 for the new checks (and the map's panels); the review's small
+  test notes (the wrap tests should assert that a wrap happened; one sentence recording that the sampled check
+  used to be the only guard); the transposes' wrong-row case priced once more (the weighted sum, or a count
+  taken after the stores); then back to the question of what else base 64's path needs before the RX 9070 XT
+  test run.
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 

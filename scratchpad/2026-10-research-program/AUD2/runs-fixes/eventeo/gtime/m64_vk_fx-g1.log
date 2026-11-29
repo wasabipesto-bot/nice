@@ -1,0 +1,14 @@
+START m64_vk_fx-g1 2026-11-29T12:57:34 exe=fx-g1-bench-spv/midout_bench md5=9be76c2c rt=vk env=[] args=[ --threads 5 --fields 4095,77777,100001 --group 128]
+coordinate midout:4,8,5
+device NVIDIA GeForce RTX 3060 (Vulkan, wgpu<spirv>); W 32; group 128; host threads 5; classes per batch 63; cpu check true (4 threads); timing stop None; slices per field None; parent sharing true
+FIELD t 4095 v [38369083558127791505408, +144115188075855872) n 144115188075855872: 61.24 s = 3.3462 fs per admissible n | slices 4096 survivors 48219475732 checked 1384796927 nice [] | tops 978212963 tested 1662677952 children 138040394953 chunks 2165009508 flat 1025894616987 kept 506513942171 | host wait 0.35 s, sync+reads 22.65 s
+SHARE t 4095: 64 depth-8 lists, 121075836 roots listed
+SAMPLE t 4095 slice 235143131: equal; field 60.46 s, CPU thread 9.19 s, waited 0.00 s for it, device rerun 0.778 s
+FIELD t 77777 v [48987778845933003866112, +144115188075855872) n 144115188075855872: 59.34 s = 3.2426 fs per admissible n | slices 4096 survivors 48216914309 checked 1384731444 nice [] | tops 978187332 tested 1662724544 children 138054797126 chunks 2165232978 flat 1025973574550 kept 504629388996 | host wait 0.27 s, sync+reads 22.69 s
+SHARE t 77777: 64 depth-8 lists, 121087480 roots listed
+SAMPLE t 77777 slice 474739810: equal; field 58.89 s, CPU thread 9.12 s, waited 0.00 s for it, device rerun 0.452 s
+FIELD t 100001 v [52190594785730824765440, +144115188075855872) n 144115188075855872: 59.39 s = 3.2454 fs per admissible n | slices 4096 survivors 48211816632 checked 1384538771 nice [] | tops 978057161 tested 1662564800 children 138037087257 chunks 2164958170 flat 1025706943974 kept 504258210473 | host wait 0.27 s, sync+reads 22.73 s
+SHARE t 100001: 64 depth-8 lists, 121077657 roots listed
+SAMPLE t 100001 slice 727820409: equal; field 58.93 s, CPU thread 9.09 s, waited 0.00 s for it, device rerun 0.456 s
+TOTAL 3 fields: 179.97 s, 3.2781 fs per admissible n
+END m64_vk_fx-g1 2026-11-29T13:00:35 rc=0 wall=180936 ms

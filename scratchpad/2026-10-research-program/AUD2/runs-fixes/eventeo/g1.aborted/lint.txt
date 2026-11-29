@@ -1,0 +1,19 @@
+cargo fmt --all --check
+cargo clippy -p "*" --all-targets -- -D warnings
+   Compiling nice_common v3.4.9-dev (/home/claude/projects/nice/.worktrees/fixl/common)
+error[E0600]: cannot apply unary operator `!` to type `std::option::Option<(&[u128], &[u32])>`
+    --> common/src/midout/gpu_wide.rs:4286:64
+     |
+4286 |             let mut t = self.queue_batch(&ws, bi, &cnt, false, !probe);
+     |                                                                ^^^^^^ cannot apply unary operator `!`
+     |
+note: `std::option::Option<(&[u128], &[u32])>` does not implement `std::ops::Not`
+    --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/option.rs:598:0
+     |
+     = note: `std::option::Option<(&[u128], &[u32])>` is defined in another crate
+
+For more information about this error, try `rustc --explain E0600`.
+error: could not compile `nice_common` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `nice_common` (lib test) due to 1 previous error
+error: recipe `lint` failed on line 69 with exit code 101

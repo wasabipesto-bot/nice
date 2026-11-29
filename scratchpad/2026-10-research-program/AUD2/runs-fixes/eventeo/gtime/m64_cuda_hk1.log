@@ -1,0 +1,14 @@
+START m64_cuda_hk1 2026-11-29T12:17:59 exe=hk1-bench-cuda/midout_bench md5=5531e047 rt=cuda env=[] args=[--cuda --threads 5 --fields 4095,77777,100001 --group 128]
+coordinate midout:4,8,5
+device NVIDIA GeForce RTX 3060; W 32; group 128; host threads 5; classes per batch 63; cpu check true (4 threads); timing stop None; slices per field None; parent sharing true
+FIELD t 4095 v [38369083558127791505408, +144115188075855872) n 144115188075855872: 64.84 s = 3.5430 fs per admissible n | slices 4096 survivors 48219475732 checked 1384796927 nice [] | tops 978212963 tested 1662677952 children 138040394953 chunks 2165009508 flat 1025894616987 kept 506513942171 | host wait 0.39 s, sync+reads 7.28 s
+SHARE t 4095: 64 depth-8 lists, 121075836 roots listed
+SAMPLE t 4095 slice 1057226714: equal; field 64.07 s, CPU thread 9.45 s, waited 0.00 s for it, device rerun 0.771 s
+FIELD t 77777 v [48987778845933003866112, +144115188075855872) n 144115188075855872: 60.68 s = 3.3155 fs per admissible n | slices 4096 survivors 48216914309 checked 1384731444 nice [] | tops 978187332 tested 1662724544 children 138054797126 chunks 2165232978 flat 1025973574550 kept 504629388996 | host wait 0.26 s, sync+reads 7.37 s
+SHARE t 77777: 64 depth-8 lists, 121087480 roots listed
+SAMPLE t 77777 slice 72086597: equal; field 60.40 s, CPU thread 9.17 s, waited 0.00 s for it, device rerun 0.278 s
+FIELD t 100001 v [52190594785730824765440, +144115188075855872) n 144115188075855872: 60.77 s = 3.3207 fs per admissible n | slices 4096 survivors 48211816632 checked 1384538771 nice [] | tops 978057161 tested 1662564800 children 138037087257 chunks 2164958170 flat 1025706943974 kept 504258210473 | host wait 0.25 s, sync+reads 7.22 s
+SHARE t 100001: 64 depth-8 lists, 121077657 roots listed
+SAMPLE t 100001 slice 325167228: equal; field 60.49 s, CPU thread 9.17 s, waited 0.00 s for it, device rerun 0.278 s
+TOTAL 3 fields: 186.28 s, 3.3931 fs per admissible n
+END m64_cuda_hk1 2026-11-29T12:21:06 rc=0 wall=187037 ms

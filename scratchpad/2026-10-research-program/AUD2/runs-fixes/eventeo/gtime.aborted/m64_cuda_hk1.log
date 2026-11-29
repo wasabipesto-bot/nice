@@ -1,0 +1,3 @@
+START m64_cuda_hk1 2026-11-29T11:27:51 exe=hk1-bench-cuda/midout_bench md5=5531e047 rt=cuda env=[] args=[--cuda --threads 5 --fields 4095,77777,100001 --group 128]
+coordinate midout:4,8,5
+device NVIDIA GeForce RTX 3060; W 32; group 128; host threads 5; classes per batch 63; cpu check true (4 threads); timing stop None; slices per field None; parent sharing true
