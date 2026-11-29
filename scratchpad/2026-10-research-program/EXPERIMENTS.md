@@ -37,6 +37,26 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   would see it is estimated at another 1–3 % on CUDA and was not built). Nothing has run at 64 lanes.
 - Merge: `dev/mo-merge-1129` 9be59c95 (the fixes merged onto `e3bc4300`), fork CI started 11:00 UTC; an
   independent review (`AUD2/BRIEF-REVIEW.md`) runs before `dev/mo-mode` moves.
+- **Independent review, 11:05–11:20 UTC** (`AUD2/REVIEW.md`; read-only): **"merge with one fix"; no soundness
+  defect in any of the six changes.** By reading: the field path still launches every batch's check exactly
+  once (a skipped one fails the existing "checked exactly once" account); the transpose count has no false
+  failure on partly filled chunks, empty classes, wraps or 64-lane planes; the new comparisons cannot be
+  satisfied by the defects they are for.
+  - *Must-fix:* B2's host comparison at base 65 (527,000 big-integer digit counts on one thread while the card
+    waits: the 2.4 s). Compute them on the sampled check's CPU thread, which finishes long before the card.
+  - *Should-fix:* no test runs B2's comparison where the range's clipped ends are in play; nothing has run at
+    64 lanes; **a pre-existing shape of the SPIR-V store-merge trap in the wide kernel** (`gpu_wide.rs:416–418`:
+    two atomic stores of one value in one block, the initial common-digit masks). I read it: the second mask is
+    only ever ANDed, so an uninitialised start can remove skips, not add false ones: safe, possibly slower
+    through Vulkan at base 65.
+  - *Notes:* the transpose count reads the registers before they are stored, so a wrong store position is
+    still sampled-check only; the evidence that the sampled check used to be the only guard now lives only in
+    the audit's files.
+  - *On the production variant's digit test:* it cannot be tested at start-up (only a real nice number makes
+    it write); the cheapest cover is the existing gated mode of production's check on the sampled slice, per
+    field, compared word for word with the host.
+- The engineer was resumed at 11:20 UTC for the must-fix, the two should-fixes that are code, and the gated
+  mode if time allows (to 15:30 UTC).
 
 ## AUD.2 Second independent soundness audit of the middle-out join, at `23823929`: no way found to lose a candidate with every check passing; four gaps reproduced on a card (2026-11-29 05:46–08:15 UTC, auditor, ivory and eventeo's RTX 3060 through Vulkan and CUDA; `AUD2/BRIEF.md`, `AUD2/AUDIT.md`, `AUD2/runs/`; tests on fork `aud/mo-soundness-2` 561d97a7)
 

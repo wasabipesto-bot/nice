@@ -85,6 +85,12 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
     change right, can it hide a loss, can it fail when nothing is wrong (B2 moved the field run's check launch
     into a new function: every batch must still be checked exactly once), plus the cheapest way to put the
     production variant's digit test under a check, and where B2's 2.4 s go. `dev/mo-mode` moves only after it.
+- **11:20 UTC, the review is back: "merge with one fix", no soundness defect** (`AUD2/REVIEW.md`). The fix is the
+  2.4 s per base-65 field (a single-threaded host loop while the card waits). It also found a pre-existing
+  store-merge shape in the wide kernel's initial masks (safe by my reading: the mask is only ANDed; it can
+  cost skips through Vulkan), and that no test runs the new comparison with clipped range ends. The engineer
+  is resumed for those three and, if time allows, the gated check mode at base 64 (to 15:30 UTC). So
+  `dev/mo-mode` stays at `e3bc4300` until then; the CI run on `9be59c95` is superseded by the next merge.
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 
