@@ -5,6 +5,24 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## DOC.2 The design document and map describe the branch head of 2026-11-28 (`23823929`); the odds statements corrected throughout (2026-11-29 05:46–06:00 UTC, writer agent, ivory, documents only; `DOC/BRIEF-2.md`, `DOC/NOTES-2.md`; `../2026-11-midout-design/`)
+
+- `tools/check_refs.py` (now at `DOC_HEAD = 23823929`): **90 references, 0 bad** (53 of 89 were stale line
+  numbers at the start; one added, `route.rs:25`, the group size). The 108 inline references the checker does
+  not read were mapped by diff and printed; I spot-checked five against the code.
+- The "since the commit this text describes" paragraph is gone; its content sits in §2, §4, §5, §6.9, §6.12,
+  §7 and §9. §8 has rows for the RTX 3060 at the current code, the group-size measurement and the GTX 1060;
+  the parked four-chunk layout is two sentences in §6.13.
+- §9 now says: no 64-lane hardware has run code added after 2026-11-25; 128 against 256 slices per group is
+  unmeasured on the RX 9070 XT; a base-64 field does not fit 3 GB through Vulkan.
+- **Odds:** the two paragraphs corrected by hand (§1, §8) kept; one leftover found and fixed (§9 still counted
+  the withdrawn base-order question among the server proposal's). Nothing in the text or map now says base 65
+  is the larger share or should run first.
+- Listed, not resolved (in the notes): the per-lane counts' cost (under 0.2 % measured 11-27, +0.3–0.4 % at
+  base 64 on 11-28; the document quotes the later), base 64's peak memory on the 3080 against the 3060.
+- Not done: the static overview image still says "local coordinator"; the map was syntax-checked, not rendered.
+- 855 lines (825 before).
+
 ## B65.10 Production's route synchronises every 128 slices instead of 16: fork `dev/mo-group` `23823929`; groups 128 and 256 measured at both bases and on the 3 GB card (2026-11-28 11:23–11:56 UTC, the director; eventeo; `B65/scripts/runs_group2.sh`, `runs_1060.sh`, `B65/runs/group2/`; build `hk1-bench-spv` / `hk1-bench-cuda` = `6abf5743`)
 
 Same cells as B65.8 (RTX 3060 through Vulkan/SPIR-V, the timed field after a warm-up, six busy loops for "busy"),

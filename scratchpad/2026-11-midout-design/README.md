@@ -1,8 +1,8 @@
 # The middle-out join: design document and process maps (2026-11-19)
 
 For the maintainer, before reading the code of the redesigned nice-only GPU join on the fork branch `dev/mo-mode`
-(head `0b6e22e1` since 2026-11-26, worktree `~/projects/nice/.worktrees/mo-mode`; before 2026-11-27 the documents
-described `dev/mo-clean` at `66305ada`). Nothing here changes any repository.
+(head `23823929` since 2026-11-28, worktree `~/projects/nice/.worktrees/mo-group`; the documents were re-based on it
+on 2026-11-29, before that on `0b6e22e1`). Nothing here changes any repository.
 
 ## Contents
 
@@ -15,16 +15,16 @@ described `dev/mo-clean` at `66305ada`). Nothing here changes any repository.
   field from claim to submit, in the format of the #178 process map: host lane (the client mode and the development server), device lane for
   one slice, and a lane for v3.4.8's overlap join beside the stage each corresponds to. Colour = where it runs;
   shape = role; gold REUSED badge = production code used unchanged; frequency badges (PROC, FIELD, /64, SLICE,
-  BATCH, GROUP); time-share bars (RX 9070 XT; the 3080 in the panel; the overlap lane's shares are derived and
+  BATCH, GROUP: 128 slices in the client mode); time-share bars (RX 9070 XT; the 3080 in the panel; the overlap lane's shares are derived and
   hatched). Click a shape for why it exists, how it connects, cost, the check that guards it, file:line (into
-  `dev/mo-mode` at `0b6e22e1`, or `origin/main` at `974d7194` for the overlap lane), its wide-path counterpart and
+  `dev/mo-mode` at `23823929`, or `origin/main` at `974d7194` for the overlap lane), its wide-path counterpart and
   its overlap-join counterpart. Spotlights: by frequency; where each execution check is made and compared (draws
   the account edges); base-64 path against the wide path (teal = has a counterpart, orange dashed = none); what a
   field fixes; what is reused from production.
 - `static/midout-overview.svg` and `.png` (2×): the simplified one-screen picture, no line numbers; it heads
   `DESIGN.md`.
 - `screenshots/`: renders used to check the map (full page light, each spotlight, 2× panel views light and dark).
-- `tools/`: `check_refs.py` (every file:line in the map must contain its named identifier; 89 refs, 0 bad at `0b6e22e1`), `print_inline_refs.py` (prints the target line of each inline ref in `DESIGN.md` for reading),
+- `tools/`: `check_refs.py` (every file:line in the map must contain its named identifier; 90 refs, 0 bad at `23823929`), `print_inline_refs.py` (prints the target line of each inline ref in `DESIGN.md` for reading),
   `shot_map.cjs` (clicks every node and checks its panel, tries each spotlight and toggle, checks phone width,
   takes the screenshots), `svgshot.cjs` (SVG → PNG), `../static/make.py` (writes the SVG).
 

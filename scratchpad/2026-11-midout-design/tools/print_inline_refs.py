@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Print the target line of every inline `file.rs:N` / `:N` / `file.rs:N–M` reference in a text file, so each can be
-read against its claim (refs are into the dev/mo-mode worktree). Usage: print_inline_refs.py FILE"""
+read against its claim (refs are into the mo-group worktree, dev/mo-mode at 23823929). Usage: print_inline_refs.py FILE"""
 import re, sys, os
 WT = os.path.expanduser('~/projects/nice/.worktrees/mo-group')
 FILES = {'gpu.rs': 'common/src/midout/gpu.rs', 'gpu_wide.rs': 'common/src/midout/gpu_wide.rs', 'cpu.rs': 'common/src/midout/cpu.rs',

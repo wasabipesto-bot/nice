@@ -40,6 +40,11 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
     `dev/mo-merge-1129` `e3bc4300` (only `cubecl_backend.rs`, `justfile`, `CHANGELOG.md` change; no middle-out
     file); fork CI 46230872215 and 46230874297 started; `dev/mo-mode` is fast-forwarded when green and after
     the agents hand back (they read `23823929`).
+  - **ivory:** 41 clean worktrees unmodified for a week removed (branches kept), the hooks branch's build
+    output and the yarn cache cleared: 12 GB free → 19 GB.
+- **06:00 UTC, DOC.2 back** (EXPERIMENTS DOC.2; `DOC/NOTES-2.md`): document and map at `23823929`, 90 references
+  0 bad (run by me), five inline references spot-checked, the odds statements consistent in §1, §8, §9. Left:
+  the overview image's "local coordinator" label; the map not rendered.
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 
