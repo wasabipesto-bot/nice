@@ -20,7 +20,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   is the larger share or should run first.
 - Listed, not resolved (in the notes): the per-lane counts' cost (under 0.2 % measured 11-27, +0.3–0.4 % at
   base 64 on 11-28; the document quotes the later), base 64's peak memory on the 3080 against the 3060.
-- Not done: the static overview image still says "local coordinator"; the map was syntax-checked, not rendered.
+- Not done: the static overview image still says "local coordinator". The map rendered afterwards by me in the
+  Playwright container (`tools/shot_map.cjs`): 38 nodes, no bad panel, no script error.
 - 855 lines (825 before).
 
 ## B65.10 Production's route synchronises every 128 slices instead of 16: fork `dev/mo-group` `23823929`; groups 128 and 256 measured at both bases and on the 3 GB card (2026-11-28 11:23–11:56 UTC, the director; eventeo; `B65/scripts/runs_group2.sh`, `runs_1060.sh`, `B65/runs/group2/`; build `hk1-bench-spv` / `hk1-bench-cuda` = `6abf5743`)

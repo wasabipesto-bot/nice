@@ -44,7 +44,8 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
     output and the yarn cache cleared: 12 GB free → 19 GB.
 - **06:00 UTC, DOC.2 back** (EXPERIMENTS DOC.2; `DOC/NOTES-2.md`): document and map at `23823929`, 90 references
   0 bad (run by me), five inline references spot-checked, the odds statements consistent in §1, §8, §9. Left:
-  the overview image's "local coordinator" label; the map not rendered.
+  the overview image's "local coordinator" label. I rendered the map in the Playwright container
+  (`tools/shot_map.cjs`): 38 nodes, no bad panel, no script error, spotlights and phone width fine.
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 
