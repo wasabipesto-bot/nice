@@ -4237,14 +4237,15 @@ impl<R: Runtime> WideJoin<R> {
         pip: u64,
         rank: &[u32; 8],
     ) -> Result<(WCounts, Vec<(u128, u32)>, Vec<(u32, u64, u32)>)> {
-        Ok(self.run_slice_with(pip, rank, false, false)?.0)
+        Ok(self.run_slice_with(pip, rank, false, None)?.0)
     }
 
     /// [`WideJoin::run_slice`], with `shared` the parents from the slice's shared list when one is built (tests).
     /// With `probe` (the sampled check, on a join without `caps.probe`), each batch's check runs in its probe mode
     /// into a buffer of the batch's list length, and every entry's distinct digits from the check are compared with
-    /// the host's (`arith::unique_digits` of the n the host rebuilds from the entry); the second value is the number
-    /// of entries compared.
+    /// the host's: `probe` holds the CPU reference's sorted list of the slice's n and, aligned with it, each n's
+    /// `arith::unique_digits` (computed on the sampled check's CPU thread, [`wide_cpu_slice`]); the n the host
+    /// rebuilds from each entry is looked up in it. The second value is the number of entries compared.
     ///
     /// # Errors
     /// Device errors, a failed account, or (with `probe`) an entry the check judged otherwise than the host.
@@ -4254,9 +4255,9 @@ impl<R: Runtime> WideJoin<R> {
         pip: u64,
         rank: &[u32; 8],
         shared: bool,
-        probe: bool,
+        probe: Option<(&[u128], &[u32])>,
     ) -> Result<((WCounts, Vec<(u128, u32)>, Vec<(u32, u64, u32)>), u64)> {
-        let probe = probe && !self.caps.probe;
+        let probe = probe.filter(|_| !self.caps.probe);
         let mut compared = 0u64;
         let cnt = self.mk(vec![0u32; NCNT]);
         let rankh = self.mk(rank.to_vec());
@@ -4297,7 +4298,10 @@ impl<R: Runtime> WideJoin<R> {
                 self.scap
             );
             let list = self.rd(&self.surv)?;
-            if probe {
+            let ns: Vec<u128> = (0..n)
+                .map(|i| self.wb.n_of(pip, thd[list[2 * i] as usize], list[2 * i + 1]))
+                .collect();
+            if let Some((cn, cd)) = probe {
                 // the batch's list is known now: the check in its probe mode, one distinct-digit count per entry
                 let prh = self.mk(vec![0u32; n.max(1)]);
                 self.queue_check(&ws, &t.scount, &t.ran, &prh, n, true);
@@ -4305,14 +4309,13 @@ impl<R: Runtime> WideJoin<R> {
                 let pr = self.rd(&prh)?;
                 let mut bad = 0usize;
                 let mut first = None;
-                for i in 0..n {
-                    let ix = thd[list[2 * i] as usize];
-                    let nn = self.wb.n_of(pip, ix, list[2 * i + 1]);
+                for (i, &nn) in ns.iter().enumerate() {
                     let inr = nn >= self.wb.start && nn < self.wb.end;
+                    // an n missing from the CPU's list fails here (and the list comparison after the run)
                     let ok = if pr[i] == u32::MAX {
                         !inr
                     } else {
-                        inr && pr[i] == super::arith::unique_digits(nn, self.wb.b).0
+                        inr && cn.binary_search(&nn).is_ok_and(|j| cd[j] == pr[i])
                     };
                     if !ok {
                         bad += 1;
@@ -4333,9 +4336,7 @@ impl<R: Runtime> WideJoin<R> {
             } else {
                 vec![0; n]
             };
-            for i in 0..n {
-                let ix = thd[list[2 * i] as usize];
-                let nn = self.wb.n_of(pip, ix, list[2 * i + 1]);
+            for (i, &nn) in ns.iter().enumerate() {
                 if !self.caps.probe {
                     v.push((nn, 0));
                 } else if pr[i] != u32::MAX {
@@ -4373,14 +4374,14 @@ impl<R: Runtime> WideJoin<R> {
     }
 }
 
+/// The sampled check's CPU half ([`wide_cpu_slice`]): the slice's survivors, the n that pass the prefilter
+/// (sorted), and each such n's distinct digits (`arith::unique_digits`, aligned with the list).
+pub(crate) type WideCpu = (u64, Vec<u128>, Vec<u32>);
+
 /// The sampled check's CPU half: slice `pip` through the CPU reference (`u128` masks) on `threads` threads: its
-/// survivors, and those that pass the prefilter, sorted.
-pub(crate) fn wide_cpu_slice(
-    coord: &Coord,
-    sh: Shape,
-    pip: u64,
-    threads: usize,
-) -> (u64, Vec<u128>) {
+/// survivors, those that pass the prefilter, sorted, and their distinct digits (for the final check's comparison,
+/// here on the CPU thread instead of after the field run).
+pub(crate) fn wide_cpu_slice(coord: &Coord, sh: Shape, pip: u64, threads: usize) -> WideCpu {
     let base = Base::new(coord);
     let mut v = Vec::new();
     let cn = super::cpu::slice_join_threads::<u128>(
@@ -4395,7 +4396,19 @@ pub(crate) fn wide_cpu_slice(
         },
     );
     v.sort_unstable();
-    (cn.survivors, v)
+    let b = coord.b();
+    let mut d = vec![0u32; v.len()];
+    let per = v.len().div_ceil(threads.max(1)).max(1);
+    std::thread::scope(|s| {
+        for (dc, vc) in d.chunks_mut(per).zip(v.chunks(per)) {
+            s.spawn(move || {
+                for (x, &n) in dc.iter_mut().zip(vc) {
+                    *x = super::arith::unique_digits(n, b).0;
+                }
+            });
+        }
+    });
+    (cn.survivors, v, d)
 }
 
 /// The sampled check's device half: the field run's own survivors and checked of slice `pip` (`in_field`, if
@@ -4409,7 +4422,7 @@ pub(crate) fn wide_sample_compare<R: Runtime>(
     pip: u64,
     rank: &[u32; 8],
     in_field: Option<(u64, u64)>,
-    cpu: &(u64, Vec<u128>),
+    cpu: &WideCpu,
 ) -> Result<()> {
     if let Some((s, c)) = in_field {
         ensure!(
@@ -4420,7 +4433,7 @@ pub(crate) fn wide_sample_compare<R: Runtime>(
             cpu.1.len()
         );
     }
-    let ((dc, got, _), _) = gj.run_slice_with(pip, rank, false, true)?;
+    let ((dc, got, _), _) = gj.run_slice_with(pip, rank, false, Some((&cpu.1, &cpu.2)))?;
     let mut gn: Vec<u128> = got.into_iter().map(|x| x.0).collect();
     gn.sort_unstable();
     ensure!(
@@ -4899,7 +4912,7 @@ mod tests {
                     );
                     let t0 = Instant::now();
                     let rank = gj.rank_of(pip).unwrap();
-                    let (dc, mut got, tops) = gj.run_slice_with(pip, &rank, share, false).unwrap().0;
+                    let (dc, mut got, tops) = gj.run_slice_with(pip, &rank, share, None).unwrap().0;
                     if share {
                         let used = gj.anc.lock().expect("anc").used;
                         println!("slice {pip}: parents from the shared list ({} of {} roots)", gj.anc_for(pip).unwrap().1, gj.nrf);
@@ -5157,7 +5170,7 @@ mod tests {
                 .count();
             for pip in (0..npip).filter(|&p| ch.contains(&gj.anc_key(p))) {
                 let rank = gj.rank_of(pip).unwrap();
-                let (dc, v, _) = gj.run_slice_with(pip, &rank, true, false).unwrap().0;
+                let (dc, v, _) = gj.run_slice_with(pip, &rank, true, None).unwrap().0;
                 assert_eq!(dc.checked, v.len() as u64);
                 surv += dc.survivors;
                 for (n, u) in v {
