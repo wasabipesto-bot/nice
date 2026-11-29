@@ -17,8 +17,8 @@ nothing sees.
   and of n³ and highest 10 digits of each are all distinct. Every digit the join certifies is a true digit, and
   it certifies at most 10 low and 9–10 high digits of each power (bounds with file and line in `BRUTE.md` §1),
   so a sound join must keep all of B; with 12 low digits the same holds against the prefiltered list.
-- **16 intervals, 1.80e10 n:** base 64: first, last, four seeded draws, the survivor-bearing intervals nearest
-  each end; base 65: first, last, three seeded draws, the two nearest the ends.
+- **16 intervals, 1.80e10 n:** base 64: first, last, five seeded draws (one of them empty), the survivor-bearing
+  intervals nearest each end; base 65: first, last, three seeded draws, the two nearest the ends.
 
 | | intervals with survivors | n in B (10 low, 10 high) | survivors compared | prefiltered compared | missing |
 |---|---|---|---|---|---|

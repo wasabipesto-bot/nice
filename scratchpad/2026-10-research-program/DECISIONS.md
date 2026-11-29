@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-11-29 08:30 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-11-29 12:35 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry as you did on 2026-11-25 (a line
@@ -25,10 +25,15 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
 - **A correction (2026-11-28, §4):** on 2026-11-26 I told you base 65 held 73 % of the reachable odds. Wrong:
   base 64 holds 73 %, base 65 27 %.
 - **A second independent soundness audit (2026-11-29, `AUD2/AUDIT.md`):** no way found for the new join to lose
-  a candidate with every check passing. Four gaps found and reproduced, being fixed on a fork branch the same
-  day: at base 65 a nice number in the sampled slice would be reported twice; the final check kernel is
-  compared with nothing; one hand-over inside the main kernel has no count; base 65's sampled comparison is
-  weaker than base 64's. The design document and map describe the current head (`../2026-11-midout-design/`).
+  a candidate with every check passing. Four gaps found and reproduced: at base 65 a nice number in the
+  sampled slice would be reported twice; the final check kernel was compared with nothing; one hand-over
+  inside the main kernel had no count; base 65's sampled comparison was weaker than base 64's. **All four are
+  fixed on a fork branch, tested on CUDA, Vulkan and Metal, and independently reviewed ("merge with one fix",
+  a cost at base 65; `AUD2/FIXES-NOTES.md`, `AUD2/REVIEW.md`).**
+- **The first brute-force check at base 64 and base 65 themselves (`AUD2/BRUTE.md`):** on 1.8e10 n in sixteen
+  stretches, the join's CPU reference keeps every n an independent implementation says it must, and equals an
+  independent re-derivation n for n.
+- The design document and map describe the head of 2026-11-28 (`../2026-11-midout-design/`).
 - **demoux:** the window of 2026-11-25 ended at 05:53 UTC, well inside the lease; nothing of mine is on the
   machine (`G2/WINDOW3-RESULTS.md`, cleanup proof at the end).
 - **Machines (your message of 2026-11-26):** eventeo and mayalaran are set up and in use (`README.md`,
