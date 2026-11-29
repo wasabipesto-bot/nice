@@ -3367,7 +3367,9 @@ impl<R: Runtime> GpuJoin<R> {
     /// [`GpuJoin::run_slice_dev`]; with `shared`, the parents from the shared depth-8 list of the slice's digits
     /// 4–7 when one is built (tests: `build_anc` first). With `probe`, each batch's check runs in production's
     /// probe mode ([`crate::cubecl_join::CHECK_PROBE`]) into a buffer of the batch's list length instead of the
-    /// join's nice buffer, and the n it rebuilt are returned as well (unsorted); without, that list is empty.
+    /// join's nice buffer, and the n it rebuilt are returned as well (unsorted), and then in its gated mode
+    /// ([`crate::cubecl_join::CHECK_GATED`]), whose four words per entry (distinct digits, the gate, the digit mask)
+    /// are returned aligned with the list; without, both are empty.
     #[allow(clippy::type_complexity)]
     pub(crate) fn run_slice_dev_with(
         &self,
@@ -3376,7 +3378,7 @@ impl<R: Runtime> GpuJoin<R> {
         max_batches: usize,
         shared: bool,
         probe: bool,
-    ) -> Result<((DevCounts, Vec<u128>, Vec<(u32, u64)>), Vec<u128>)> {
+    ) -> Result<((DevCounts, Vec<u128>, Vec<(u32, u64)>), Vec<u128>, Vec<GatedWords>)> {
         let cnt = self.mk(vec![0u32; NCNT]);
         let rankh = self.mk(rank.to_vec());
         let DevPrep {
@@ -3404,6 +3406,7 @@ impl<R: Runtime> GpuJoin<R> {
         let pip_hi = pip >> 6;
         let nb = self.batches.len().min(max_batches);
         let mut rebuilt = Vec::new();
+        let mut gated = Vec::new();
         for bi in 0..nb {
             let mut t = self.queue_batch(pip, nt, &sb, bi, &cnt, &acc, false, !probe);
             if bi == 0 {
@@ -3424,7 +3427,15 @@ impl<R: Runtime> GpuJoin<R> {
                 // the batch's list is known now: production's check in its probe mode, one n per entry
                 let out = self.mk(vec![0u32; n.max(1) * NICE_STRIDE]);
                 let count = self.mk(vec![0u32; 1]);
-                self.queue_check(nt, &t.scount, &t.ran, &out, &count, n as u32, true);
+                self.queue_check(
+                    nt,
+                    &t.scount,
+                    &t.ran,
+                    &out,
+                    &count,
+                    n as u32,
+                    crate::cubecl_join::CHECK_PROBE,
+                );
                 cubecl::future::block_on(self.client.sync()).map_err(|e| anyhow!("sync: {e:?}"))?;
                 let m = self.rd(&count)?[0] as usize;
                 ensure!(
@@ -3436,6 +3447,31 @@ impl<R: Runtime> GpuJoin<R> {
                     let o = i * NICE_STRIDE;
                     (u128::from(w[o]) | u128::from(w[o + 1]) << 32)
                         | (u128::from(w[o + 2]) | u128::from(w[o + 3]) << 32) << 64
+                }));
+                // and in its gated mode (production's code up to the final store: n², n³, the gate): four words
+                // per entry, indexed by the entry, its accounts in a buffer of their own
+                let out = self.mk(vec![0u32; n.max(1) * 4]);
+                let ran = self.mk(vec![0u32; RAN_WORDS]);
+                self.queue_check(
+                    nt,
+                    &t.scount,
+                    &ran,
+                    &out,
+                    &count,
+                    n as u32,
+                    crate::cubecl_join::CHECK_GATED,
+                );
+                cubecl::future::block_on(self.client.sync()).map_err(|e| anyhow!("sync: {e:?}"))?;
+                let r = self.rd(&ran)?;
+                ensure!(
+                    r[5] as usize == n,
+                    "middle-out: the final check in gated mode took {} of {n} entries",
+                    r[5]
+                );
+                let w = self.rd(&out)?;
+                gated.extend((0..n).map(|i| {
+                    let o = 4 * i;
+                    (w[o], w[o + 1], u64::from(w[o + 2]) | u64::from(w[o + 3]) << 32)
                 }));
             }
             let list = self.rd(&self.surv)?;
@@ -3449,7 +3485,7 @@ impl<R: Runtime> GpuJoin<R> {
         }
         self.queue_done(&acc, &cnt);
         let dc = self.finish_group(&cnt, &tk)?;
-        Ok(((dc, v, tops), rebuilt))
+        Ok(((dc, v, tops), rebuilt, gated))
     }
 
     /// Upload a slice's tops and queue its preparation.
@@ -3695,7 +3731,11 @@ impl<R: Runtime> GpuJoin<R> {
                     &self.nice_out,
                     &self.nice_count,
                     self.caps.nice,
-                    self.caps.probe,
+                    if self.caps.probe {
+                        crate::cubecl_join::CHECK_PROBE
+                    } else {
+                        crate::cubecl_join::CHECK_HITS
+                    },
                 );
             }
             Ticket {
@@ -3709,9 +3749,10 @@ impl<R: Runtime> GpuJoin<R> {
         }
     }
 
-    /// Queue production's check over a batch's list (`scount` entries of `surv`), its accounts into `ran`: the
-    /// nice numbers into `out`/`count` (at most `cap`), or with `probe` ([`crate::cubecl_join::CHECK_PROBE`])
-    /// every n it rebuilds.
+    /// Queue production's check over a batch's list (`scount` entries of `surv`), its accounts into `ran`, in
+    /// `mode`: [`crate::cubecl_join::CHECK_HITS`] the nice numbers into `out`/`count` (at most `cap`),
+    /// [`crate::cubecl_join::CHECK_PROBE`] every n it rebuilds, [`crate::cubecl_join::CHECK_GATED`] four words per
+    /// entry (`out` of at least 4 · `cap` words).
     #[allow(clippy::too_many_arguments)]
     fn queue_check(
         &self,
@@ -3721,7 +3762,7 @@ impl<R: Runtime> GpuJoin<R> {
         out: &Handle,
         count: &Handle,
         cap: u32,
-        probe: bool,
+        mode: u32,
     ) {
         if !self.upto(6) || self.fault & F_SKIP_CHECK != 0 {
             return;
@@ -3741,11 +3782,7 @@ impl<R: Runtime> GpuJoin<R> {
                 self.s_cap(),
                 cap,
                 self.check,
-                if probe {
-                    crate::cubecl_join::CHECK_PROBE
-                } else {
-                    crate::cubecl_join::CHECK_HITS
-                },
+                mode,
                 self.ballot,
             );
         }
@@ -4145,6 +4182,60 @@ pub fn sample_threads(requested: usize) -> usize {
 /// The most threads the sampled check's CPU slice takes by default.
 pub const SAMPLE_THREADS_MAX: usize = 4;
 
+/// The final check's gated mode per entry ([`crate::cubecl_join::CHECK_GATED`]): distinct digits, the gate (0 or
+/// 1), the digit mask (n²'s and n³'s digits if the gate passed, else the gate's digits only).
+pub(crate) type GatedWords = (u32, u32, u64);
+
+/// What [`crate::cubecl_join::CHECK_GATED`] writes for n at check shape `sh` (base 64: 6-bit digits): the gate is
+/// n²'s `s2` digits and n³'s low `2·gl` digits all distinct; if it passes the mask holds every digit of n² and n³.
+pub(crate) fn gated_words(sh: &crate::join_check::CheckShape, n: u128) -> GatedWords {
+    use super::arith::U384;
+    debug_assert_eq!(sh.b, 64);
+    let digit = |v: &U384, j: u32| -> u64 {
+        let p = 6 * j as usize;
+        let (w, o) = (p / 64, p % 64);
+        let mut d = v.0[w] >> o;
+        if o > 58 && w + 1 < v.0.len() {
+            d |= v.0[w + 1] << (64 - o);
+        }
+        d & 63
+    };
+    let x = U384::from_u128(n);
+    let sq = x.mul(&x);
+    let cu = sq.mul(&x);
+    let mut low = 0u64;
+    for j in 0..sh.s2 {
+        low |= 1u64 << digit(&sq, j);
+    }
+    for j in 0..2 * sh.gl() {
+        low |= 1u64 << digit(&cu, j);
+    }
+    if low.count_ones() != sh.s2 + 2 * sh.gl() {
+        return (low.count_ones(), 0, low);
+    }
+    let mut m = low;
+    for j in 0..sh.s3 {
+        m |= 1u64 << digit(&cu, j);
+    }
+    (m.count_ones(), 1, m)
+}
+
+/// [`gated_words`] of every n of `list` on `threads` threads, aligned with it.
+pub(crate) fn gated_list(sh: &crate::join_check::CheckShape, list: &[u128], threads: usize) -> Vec<GatedWords> {
+    let mut out = vec![(0, 0, 0); list.len()];
+    let per = list.len().div_ceil(threads.max(1)).max(1);
+    std::thread::scope(|s| {
+        for (o, l) in out.chunks_mut(per).zip(list.chunks(per)) {
+            s.spawn(move || {
+                for (x, &n) in o.iter_mut().zip(l) {
+                    *x = gated_words(sh, n);
+                }
+            });
+        }
+    });
+    out
+}
+
 /// The sampled check of one slice: the CPU reference on `threads` threads
 /// (survivors, checked, the prefiltered list, sorted).
 fn cpu_slice(coord: &Coord, pip: u64, threads: usize) -> (u64, u64, Vec<u128>) {
@@ -4168,7 +4259,10 @@ fn cpu_slice(coord: &Coord, pip: u64, threads: usize) -> (u64, u64, Vec<u128>) {
 /// The device half of the sampled check: slice `pip` alone (key `rank`)
 /// against the CPU reference's `(survivors, checked, list)`; the slice's
 /// check runs in production's probe mode, and the n it rebuilt from every
-/// entry must be the list's (the check's input: its top records and r0).
+/// entry must be the list's (the check's input: its top records and r0),
+/// and in its gated mode, whose words for every entry must equal the host's
+/// for that entry's n (`want`, aligned with the CPU's list: [`gated_list`],
+/// made on the sampled check's CPU thread; computed here if `None`).
 ///
 /// # Errors
 /// Any difference, or a failed account of the device run.
@@ -4177,6 +4271,7 @@ pub(crate) fn sample_compare<R: Runtime>(
     pip: u64,
     rank: &[u32; 8],
     cpu: &(u64, u64, Vec<u128>),
+    want: Option<&[GatedWords]>,
 ) -> Result<()> {
     // the slice's counts as the field run made them (if it was watched), then the slice again alone
     let in_field = std::mem::take(&mut *gj.watch.lock().expect("watch")).1;
@@ -4189,8 +4284,9 @@ pub(crate) fn sample_compare<R: Runtime>(
             cpu.1
         );
     }
-    let ((dc, mut got, _), mut rebuilt) =
+    let ((dc, list, _), mut rebuilt, gated) =
         gj.run_slice_dev_with(pip, rank, usize::MAX, false, true)?;
+    let mut got = list.clone();
     got.sort_unstable();
     rebuilt.sort_unstable();
     ensure!(
@@ -4213,6 +4309,35 @@ pub(crate) fn sample_compare<R: Runtime>(
             got.len()
         );
     }
+    // the gated mode's words, entry by entry, against the host's for the entry's n (the list equals the CPU's)
+    let own;
+    let want = if let Some(w) = want {
+        w
+    } else {
+        own = gated_list(&gj.check, &cpu.2, sample_threads(0));
+        &own
+    };
+    ensure!(
+        gated.len() == list.len() && want.len() == cpu.2.len(),
+        "middle-out: sampled check of slice {pip}: {} gated words for {} entries",
+        gated.len(),
+        list.len()
+    );
+    let mut bad = 0usize;
+    let mut first = None;
+    for (n, w) in list.iter().zip(&gated) {
+        let ok = cpu.2.binary_search(n).is_ok_and(|j| want[j] == *w);
+        if !ok {
+            bad += 1;
+            first.get_or_insert((*n, *w));
+        }
+    }
+    ensure!(
+        bad == 0,
+        "middle-out: sampled check of slice {pip}: the final check's gated mode differs from the host on {bad} of \
+         {} entries (first: {first:?})",
+        list.len()
+    );
     Ok(())
 }
 
@@ -4394,13 +4519,15 @@ fn field_run<R: Runtime>(
         let pip = pips[(hs.finish() % pips.len() as u64) as usize];
         *gj.watch.lock().expect("watch") = (Some(pip), None);
         let c = coord.clone();
+        let chk = gj.check;
         let threads = sample_threads(opt.cpu_threads);
         Some((
             pip,
             std::thread::spawn(move || {
                 let t = Instant::now();
                 let r = cpu_slice(&c, pip, threads);
-                (r, t.elapsed().as_secs_f64())
+                let w = gated_list(&chk, &r.2, threads);
+                ((r, w), t.elapsed().as_secs_f64())
             }),
         ))
     } else {
@@ -4528,7 +4655,7 @@ fn field_run<R: Runtime>(
     let (mut cpu_s, mut cpu_wait, mut sample_s, mut sampled) = (0f64, 0f64, 0f64, None);
     if let Some((pip, h)) = sample {
         let tw = Instant::now();
-        let (r, s) = h
+        let ((r, want), s) = h
             .join()
             .map_err(|_| anyhow!("middle-out: the sampled CPU check panicked"))?;
         cpu_wait = tw.elapsed().as_secs_f64();
@@ -4538,7 +4665,7 @@ fn field_run<R: Runtime>(
             "middle-out: the sampled slice {pip} was not seen in the field run"
         );
         let td = Instant::now();
-        sample_compare(gj, pip, &rank, &r)?;
+        sample_compare(gj, pip, &rank, &r, Some(&want))?;
         sample_s = td.elapsed().as_secs_f64();
         sampled = Some(pip);
         // the sampled slice's nice numbers were reported twice into the device's buffer; the next field's
