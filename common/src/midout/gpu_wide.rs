@@ -5139,6 +5139,56 @@ mod tests {
         }
     }
 
+    /// The sampled check's device half with clipping in play: on a join without `caps.probe` (production's), every
+    /// slice of the small-base shapes with f0 >= 1 (whose first and last prefixes clip the range inside a slice)
+    /// through [`wide_sample_compare`] against the CPU reference: survivors, the list n for n, and the final check
+    /// in probe mode entry by entry (distinct digits and the clip rule in both directions).
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn wide_sampled_rerun_with_clipping_equals_cpu() {
+        let ctx = device().expect("a device");
+        let cases: &[(u32, &[(u32, u32)])] = &[
+            (12, &[(1, 3)]),
+            (13, &[(1, 3)]),
+            (17, &[(1, 3), (1, 4)]),
+            (20, &[(2, 4), (1, 4)]),
+            (24, &[(1, 4), (2, 4)]),
+            (25, &[(2, 5)]),
+        ];
+        fn go<R: Runtime>(client: ComputeClient<R>, cases: &[(u32, &[(u32, u32)])]) {
+            for &(b, shapes) in cases {
+                let coord = Coord::with_digits(b, 0, 1, 0).unwrap();
+                for &(f0, k) in shapes {
+                    let sh = Shape { f0, k };
+                    let gj = WideJoin::new(client.clone(), WideCaps::for_base(b), &coord, sh).unwrap();
+                    assert!(!gj.caps.probe);
+                    let npip = u64::from(b).pow(k - 1 - f0);
+                    let (mut entries, mut nonempty) = (0usize, 0u64);
+                    for pip in 0..npip {
+                        let rank = gj.rank_of(pip).unwrap();
+                        let cpu = wide_cpu_slice(&coord, sh, pip, 1);
+                        wide_sample_compare(&gj, pip, &rank, None, &cpu)
+                            .unwrap_or_else(|e| panic!("b{b} shape ({f0}, {k}) slice {pip}: {e:#}"));
+                        entries += cpu.1.len();
+                        nonempty += u64::from(!cpu.1.is_empty());
+                    }
+                    println!(
+                        "b{b} shape ({f0}, {k}): {npip} slices ({nonempty} with entries, {entries} entries, the clipped \
+                         first and last included) through the sampled rerun's comparison: equal"
+                    );
+                }
+            }
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), cases),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone(), cases),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
     /// [`wide_whole_small_bases_vs_brute_force`] with the parents shared across the slice's top digit (`wanc`):
     /// (1) every slice through its key's shared list, survivors n for n against brute force (`want`, `nsurv`),
     /// every slice's list used; (2) the field path with sharing on (production's driver, its sampled check on), one
