@@ -60,6 +60,17 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
     review, not the engineer.
   - **Merge-up done:** fork CI green on `e3bc4300`; `dev/mo-mode` fast-forwarded 23823929 → e3bc4300 (main's
     #269–#271 merged in; no middle-out file changed; one line added to the design document's header).
+  - **AUD.4, started 08:40 UTC** (`AUD2/BRIEF-BRUTE.md`, Opus, ivory CPU only, to 13:30 UTC): the audit names
+    one class nothing sees, a defect shared by the device and the Rust CPU reference that shows only at the
+    real bases (the reference equals brute force on bases 10–25 only). A direct test: an independent
+    brute-force set B of the n whose exact low and high digits are all distinct (which any sound join must
+    keep) against the reference's survivors and prefiltered list, n for n, on intervals of about 2^30 n at
+    base 64 and base 65, the two ends of each range included. One n in B and not kept is a rank-A finding.
+  - **For tomorrow's reviewer of AUD.3 (B2's residual):** probe mode is another compile of the check kernel
+    than the one that judges the field's entries, and at base 64 it shows the rebuilt n, not the digit test.
+    A miscompile of the hits variant alone on one device would still be unseen. Production's own join has the
+    same property today. Worth one hour of thought: a start-up self-test of the hits variant on the device
+    that runs it (a base with a known nice number), which needs no change to production's kernel.
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 

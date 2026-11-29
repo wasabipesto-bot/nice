@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-11-29 05:55 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-11-29 08:30 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry as you did on 2026-11-25 (a line
@@ -17,13 +17,18 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
 - **Your direction for it (2026-11-25):** a `midout` mode beside `detailed` and `niceonly`, visible in `--help`,
   with a new claim endpoint and its own table on the server; the field definition not locked in yet. **The
   client half exists since 2026-11-25** on the fork branch `dev/mo-mode` (`nice_client midout`, tested end to
-  end against a development server; notes in `G2/MODE-NOTES.md`; head `23823929` on 2026-11-28, full CI matrix
-  green); the server half is the proposal of §1.
+  end against a development server; notes in `G2/MODE-NOTES.md`; head `e3bc4300` on 2026-11-29, which includes
+  `main`'s #269–#271; full CI matrix green); the server half is the proposal of §1.
 - **Pull requests in general are allowed.** Open now, all green and mergeable: #276 (the crash at bases with
   no valid residue), #277 (a `--gpu` client that finds only a software renderer), #278 (the CI check for the
   SPIR-V atomic-store trap), #279 (`just lint` fails on machines that are not x86-64, your M4 among them).
 - **A correction (2026-11-28, §4):** on 2026-11-26 I told you base 65 held 73 % of the reachable odds. Wrong:
   base 64 holds 73 %, base 65 27 %.
+- **A second independent soundness audit (2026-11-29, `AUD2/AUDIT.md`):** no way found for the new join to lose
+  a candidate with every check passing. Four gaps found and reproduced, being fixed on a fork branch the same
+  day: at base 65 a nice number in the sampled slice would be reported twice; the final check kernel is
+  compared with nothing; one hand-over inside the main kernel has no count; base 65's sampled comparison is
+  weaker than base 64's. The design document and map describe the current head (`../2026-11-midout-design/`).
 - **demoux:** the window of 2026-11-25 ended at 05:53 UTC, well inside the lease; nothing of mine is on the
   machine (`G2/WINDOW3-RESULTS.md`, cleanup proof at the end).
 - **Machines (your message of 2026-11-26):** eventeo and mayalaran are set up and in use (`README.md`,
@@ -81,7 +86,7 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
   change, about 150 lines, one pull request.
 - **If you do not answer:** nothing is built.
 
-## 4. An hour of demoux when convenient; and a correction: base 64, not base 65, holds most of the odds
+## 4. Two hours of demoux as the test run before base 64; and a correction: base 64, not base 65, holds most of the odds
 
 - **The correction (2026-11-28; `EXPERIMENTS.md` YIELD.2, table in `YIELD/yield2.txt`).** On 2026-11-26 I wrote
   here that base 65 was 73 % of the reachable probability and might be handed out before base 64. That was
@@ -104,18 +109,22 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
   ran slower on your card while the desktop was in use (2026-11-25). The base-65 work of the last three days
   keeps its measured gains (about 11 % of base 65's 150 days, and base 65 is still 73 % of the time to finish
   both bases), but I had ranked it above base 64 on a wrong number.
-- **What I ask, when convenient: one hour of demoux**, for three measurements nothing else can make:
-  1. **Base 64 with the desktop in use, at 16, 128 and 256 slices per group** (ten minutes, an argument of the
-     benchmark, no new code). On eventeo today a busy host cost base 64 4.6–6.5 % at 16 slices per group,
-     1.3 % at 128 and 0.4 % at 256 (`EXPERIMENTS.md` B65.8, B65.10): the card idles once per group while the
-     host reads results. Your card's slices are three times shorter, so the same pause is three times the
-     share: very likely the 6–10 %. The fork branch now uses 128 (it was 16); your card says whether 256 is
-     worth its thinner margin on a counter.
-  2. Base 65 at the current head, to confirm on the card that the read fix of 2026-11-26 holds it near 3 fs.
-  3. If minutes remain: **a new memory layout for the main kernel** at 64 lanes (`B65/ACO-RESULTS.md`).
-     Offline it removes 17 % (base 64) and 21 % (base 65) of the inner loop's modelled cycles for your card's
-     compiler; on the RTX 3060 it is exact and 4–14 % slower (`EXPERIMENTS.md` B65.9), so it could only ever
-     be a variant for your card, and I expect at most 3–5 % of a field. Low priority.
+- **What I ask: about two hours of demoux, once today's audit fixes are merged (I will say when).** This is
+  no longer only a measurement: it is the test run that should come before base 64 depends on this code,
+  because your card is the only 64-lane hardware and nothing added since 2026-11-25 has run at 64 lanes.
+  1. **The audit's 64-lane list** (`AUD2/AUDIT.md` §6; about an hour with builds): the device tests against the
+     CPU reference on both paths, the check kernel's probe test (never run at 64 lanes), the fault tests that
+     prove the new counts fire, and a whole base-64 field and a base-65 field through the real route with the
+     sampled check.
+  2. **Base 64 with the desktop in use, at 16, 128 and 256 slices per group** (ten minutes, an argument of the
+     benchmark). On eventeo a busy host cost base 64 4.6–6.5 % at 16 slices per group, 1.3 % at 128 and 0.4 %
+     at 256 (`EXPERIMENTS.md` B65.8, B65.10): the card idles once per group while the host reads results. Your
+     card's slices are three times shorter, so the same pause is three times the share: very likely the
+     6–10 % it lost on 2026-11-25. The fork branch now uses 128; your card says whether 256 is worth its
+     thinner margin on a counter.
+  3. If minutes remain: **a new memory layout for the main kernel** at 64 lanes (`B65/ACO-RESULTS.md`): exact and
+     4–14 % slower on the RTX 3060 (`EXPERIMENTS.md` B65.9), so it could only ever be a variant for your card,
+     worth at most 3–5 % of a field by its own model. Low priority.
 - **If you do not answer:** I develop on eventeo, do not use demoux, and report numbers from the RTX 3060 only.
 
 ## 5. How the middle-out work would be cut into pull requests (for when you lift the hold)
