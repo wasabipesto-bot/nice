@@ -143,7 +143,9 @@ const SLAB: u32 = 256;
 /// The largest base: a mask's digits 64.. fit the 7 bits above r mod b^f0.
 pub const MAXB: u32 = 70;
 /// Counter layout: units × 5 (children, chunks, flat, kept, surv), then extras.
-const C_LSLOTS: usize = 360;
+/// Rounds whose phase-2 transposes (digits 0..64 by shuffles, 64.. by ballots) did not hold 2k bits per child
+/// taken (a certified child of depth k has 2k distinct digits).
+const C_ERR_T2: usize = 360;
 const C_ERR_PLANE: usize = 361;
 const C_ERR_PMAX: usize = 362;
 const C_ERR_SLAB: usize = 363;
@@ -206,7 +208,7 @@ const RF_BITS: u32 = 25;
 mod wk {
     use super::{
         A_CHILD, A_JOBS, A_PROBES, C_ERR_CLASS, C_ERR_CLST, C_ERR_PLANE, C_ERR_PMAX, C_ERR_SLAB,
-        C_JOBS, C_LSLOTS, NT, PMAX, RF_BITS, SLAB, TDW,
+        C_ERR_T2, C_JOBS, NT, PMAX, RF_BITS, SLAB, TDW,
     };
     use cubecl::prelude::*;
 
@@ -315,6 +317,8 @@ mod wk {
         // the slice's account (`A_*`) and the child list's length
         acc: &mut Array<Atomic<u32>>,
         lcap: u32,
+        // a child's distinct digits (2k): the transposes' count per child taken
+        cbits: u32,
         #[comptime] w: u32,
         #[comptime] fill: u32,
         #[comptime] b: u32,
@@ -385,6 +389,10 @@ mod wk {
         // two atomic stores of one value in a block (CubeCL 0.10), which left it uncleared beside s_nl[0]
         if t == 1u32 {
             s_nl[1usize].store(0u32);
+        }
+        // s_nl[2]: the bits the phase-2 transposes held, summed over the instance's rounds (its own block, as above)
+        if t == 2u32 {
+            s_nl[2usize].store(0u32);
         }
         let pb = pseg[c as usize];
         let pe = pseg[(c + 1u32) as usize];
@@ -461,7 +469,6 @@ mod wk {
         let mut my_children = 0u32;
         let mut my_chunks = 0u32;
         let mut my_flat = 0u32;
-        let mut my_lslots = 0u32;
         let mut slab_id = 0u32;
         let mut slab_used = 256u32;
         let mut have_slab = false;
@@ -485,6 +492,8 @@ mod wk {
         let mut dv = 0u32;
         let mut dhave = false;
         let mut keep = 0u32;
+        // thread 0: the bits the transposes must have held so far (cbits per child taken)
+        let mut t2want = 0u32;
         while going {
             // phase 1: append children of NT parents at a time (ordered)
             while npend < fill && cur < pe {
@@ -560,6 +569,9 @@ mod wk {
                     sync_cube();
                 }
                 // phase 2: plane task i covers chunk q, segment s (members s*W .. s*W+W-1)
+                // t2c: the bits this lane's columns hold after the transposes (rows past ntake are 0), and lane 0
+                // the ballots' bits of digits 64..
+                let mut t2c = 0u32;
                 for i in 0..4u32 {
                     let task = pl + npl * i;
                     let q = task / segs;
@@ -603,6 +615,15 @@ mod wk {
                             xh = (xh & kp) | (rh2 & !kp);
                         }
                     }
+                    if comptime!(emul) {
+                        // F_T2_BIT (2097152): after the transpose, lane 7 of plane 0's first task sets row 0 in its
+                        // column (digit 7): chunk 0's first child seen with digit 7, a data defect of the transpose
+                        if (fault & 2_097_152u32) != 0u32 && i == 0u32 && pl == 0u32 && lane == 7u32
+                        {
+                            xl |= 1u32;
+                        }
+                    }
+                    t2c += xl.count_ones() + xh.count_ones();
                     let nv = min(w, ntake - min(ntake, q * 64u32 + sg * w));
                     let vlo = select(nv >= 32u32, 0xFFFF_FFFFu32, (1u32 << min(nv, 31u32)) - 1u32);
                     let vhi = select(
@@ -673,6 +694,15 @@ mod wk {
                         #[unroll]
                         for xv in 0..comptime!(b - 64) {
                             let bal = plane_ballot(((mh >> comptime!(xv)) & 1u32) != 0u32);
+                            if lane == 0u32 {
+                                if comptime!(w == 64) {
+                                    t2c += bal[0usize].count_ones() + bal[1usize].count_ones();
+                                } else if comptime!(w == 32) {
+                                    t2c += bal[0usize].count_ones();
+                                } else {
+                                    t2c += (bal[0usize] & comptime!((1u32 << w) - 1)).count_ones();
+                                }
+                            }
                             if q < nch && lane == 0u32 {
                                 let row = (q * srow + comptime!(64 + xv)) * 2u32;
                                 let mut eq = false;
@@ -697,6 +727,11 @@ mod wk {
                         }
                     }
                 }
+                // the transposes' bits of the plane into s_nl[2] (plane-uniform flow: nch is the cube's)
+                let t2p = plane_sum(t2c);
+                if lane == 0u32 {
+                    s_nl[2usize].fetch_add(t2p);
+                }
                 let left0 = npend - ntake;
                 keep = 0u32;
                 if t < left0 {
@@ -705,6 +740,13 @@ mod wk {
                 }
                 let cpos = cdone + (t % 16u32) * 64u32;
                 sync_cube();
+                // the round's count: cbits per child taken, cumulative over the instance's rounds
+                if t == 0u32 {
+                    t2want += cbits * ntake;
+                    if s_nl[2usize].load() != t2want {
+                        cnt[C_ERR_T2].fetch_add(1u32);
+                    }
+                }
                 if comptime!(w < 32) {
                     let mut z = t;
                     while z < slw {
@@ -793,9 +835,6 @@ mod wk {
                         }
                         wlo[h as usize] = !alo & vlo & kmask;
                         whi[h as usize] = !ahi & vhi & kmask;
-                    }
-                    if t == 0u32 {
-                        my_lslots += min(32u32, nlist - e0) * nch;
                     }
                     let nza = (wlo[0usize] | whi[0usize]) != 0u32;
                     let nzb = (wlo[1usize] | whi[1usize]) != 0u32;
@@ -917,7 +956,6 @@ mod wk {
         }
         if t == 0u32 {
             cnt[(d * 5u32 + 2u32) as usize].fetch_add(my_flat);
-            cnt[C_LSLOTS].fetch_add(my_lslots);
             cnt[C_JOBS].fetch_add(1u32);
             // positive evidence: this instance reached its end
             acc[A_JOBS].fetch_add(1u32);
@@ -2973,7 +3011,28 @@ pub(crate) const F_SLAB_SPLIT: u32 = 1_048_576;
 /// The faults that model a split plane. Their emulation is compiled into the kernels only on a test's request
 /// ([`WideJoin::set_split_emulation`]); production's kernels carry the per-lane counts these faults exercise and
 /// none of the emulation.
-pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_T5_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT;
+pub(crate) const SPLIT_FAULTS: u32 =
+    F_ANC_SPLIT | F_T5_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT | F_T2_BIT;
+/// (tests, emulation build only) the phase-2 transpose sets one spurious bit per round (`wide_kernel`).
+#[allow(dead_code)] // set by tests only
+pub(crate) const F_T2_BIT: u32 = 1 << 21;
+/// (tests, host only) with `F_T2_BIT`: the fault reaches only the slices whose last digit is 5 (1 in b).
+#[allow(dead_code)] // set by tests only
+pub(crate) const F_T2_ONE: u32 = 1 << 22;
+/// (tests, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
+/// 3 kept, 4 survivors) starts at `CNT_WRAP_PRELOAD` for every unit instead of 0 (see the base-64 path's).
+#[allow(dead_code)] // set by tests only
+pub(crate) const F_CNT_WRAP: u32 = 1 << 24;
+#[allow(dead_code)] // set by tests only
+pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
+/// (tests, host only) `wcheck` is given the lowest lead plus one: it rebuilds and tests other n than the
+/// survivors, every count unchanged away from the range's ends.
+#[allow(dead_code)] // set by tests only
+pub(crate) const F_CHECK_N: u32 = 1 << 28;
+/// (tests, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun: a defect of
+/// the field run's context that keeps every survivor count.
+#[allow(dead_code)] // set by tests only
+pub(crate) const F_PF_FIELD: u32 = 1 << 29;
 
 /// The parents' shared lists of a field: one per value of the slices' digits [f0, k − 2) (`keys`), the roots
 /// whose depth-(k − 2) ancestor is valid (`wanc_kernel`), with their lengths (read once per field).
@@ -3393,6 +3452,19 @@ impl<R: Runtime> WideJoin<R> {
         self.client.create(cubecl::bytes::Bytes::from_elems(v))
     }
 
+    /// A group's counters: all zero, or (tests, `F_CNT_WRAP`) one per-unit word preloaded near 2^32.
+    fn group_counters(&self) -> Vec<u32> {
+        let mut v = vec![0u32; NCNT];
+        if self.fault & F_CNT_WRAP != 0 {
+            let j = ((self.fault >> 25) & 7) as usize;
+            assert!(j < 5, "F_CNT_WRAP: word {j}");
+            for d in 0..self.wb.b as usize {
+                v[d * 5 + j] = CNT_WRAP_PRELOAD;
+            }
+        }
+        v
+    }
+
     fn rd(&self, h: &Handle) -> Result<Vec<u32>> {
         Ok(u32::from_bytes(
             &self
@@ -3629,7 +3701,14 @@ impl<R: Runtime> WideJoin<R> {
     }
 
     /// Queue one launch batch of a prepared slice.
-    fn queue_batch(&self, ws: &WSlice, bi: usize, cnt: &Handle) -> WTicket {
+    fn queue_batch(
+        &self,
+        ws: &WSlice,
+        bi: usize,
+        cnt: &Handle,
+        field: bool,
+        check: bool,
+    ) -> WTicket {
         let (c0, _c1, jobs, nj) = &self.batches[bi];
         let wb = &self.wb;
         let c = &self.client;
@@ -3664,9 +3743,14 @@ impl<R: Runtime> WideJoin<R> {
                     a(&self.clst, self.lcap as usize),
                     *c0,
                     self.plast,
-                    self.fault,
+                    if self.fault & F_T2_ONE != 0 && ws.pip % u64::from(wb.b) != 5 {
+                        self.fault & !F_T2_BIT
+                    } else {
+                        self.fault
+                    },
                     a(&ws.acc, ACC_WORDS),
                     self.lcap,
+                    2 * wb.k,
                     self.w,
                     self.fill,
                     wb.b,
@@ -3700,7 +3784,11 @@ impl<R: Runtime> WideJoin<R> {
                     wb.nlead,
                     wb.hlo,
                     1u32,
-                    self.fault,
+                    if field && self.fault & F_PF_FIELD != 0 {
+                        self.fault | F_PF_DROP
+                    } else {
+                        self.fault
+                    },
                     self.nslab_cap,
                     self.scap,
                     *c0,
@@ -3712,41 +3800,14 @@ impl<R: Runtime> WideJoin<R> {
                     self.emul,
                 );
             }
-            if self.upto(6) {
-                wp::wcheck_kernel::launch_unchecked::<R>(
-                    c,
-                    CubeCount::Static(CHECK_CUBES, 1, 1),
-                    CubeDim::new_1d(CHECK_WG),
-                    a(&self.surv, 2 * self.scap as usize),
-                    a(&scount, 1),
-                    a(&ws.thdh, nt),
-                    a(&ws.pipd, npd),
-                    a(&self.nice_out, self.caps.nice as usize * NICE_STRIDE),
-                    a(&self.nice_count, 1),
-                    a(&ran, 3),
-                    a(
-                        &self.pr,
-                        if self.caps.probe {
-                            self.scap as usize
-                        } else {
-                            1
-                        },
-                    ),
-                    self.scap,
-                    self.caps.nice,
-                    wb.nlead,
-                    wb.hlo,
-                    ws.pip as u32,
-                    a(&self.clip_h, 6),
-                    wb.b,
-                    wb.f0,
-                    wb.k,
-                    wb.l,
-                    wb.s2,
-                    wb.s3,
-                    self.caps.probe,
-                );
-            }
+        }
+        if check {
+            let n = if self.caps.probe {
+                self.scap as usize
+            } else {
+                1
+            };
+            self.queue_check(ws, &scount, &ran, &self.pr, n, self.caps.probe);
         }
         WTicket {
             jobs: if self.upto(3) { *nj } else { 0 },
@@ -3756,6 +3817,54 @@ impl<R: Runtime> WideJoin<R> {
             est,
             tstat: None,
             head: None,
+        }
+    }
+
+    /// Queue the check over a batch's list (`scount` entries of `surv`), its accounts into `ran`; with `probe`,
+    /// entry i's distinct digits into `pr[i]` (`pr` of `pr_len` words, at least the list's length).
+    fn queue_check(
+        &self,
+        ws: &WSlice,
+        scount: &Handle,
+        ran: &Handle,
+        pr: &Handle,
+        pr_len: usize,
+        probe: bool,
+    ) {
+        if !self.upto(6) {
+            return;
+        }
+        let wb = &self.wb;
+        let nt = self.caps.tops as usize;
+        let npd = (wb.k - 1 - wb.f0) as usize;
+        let a = |h: &Handle, n: usize| unsafe { ArrayArg::from_raw_parts(h.clone(), n.max(1)) };
+        unsafe {
+            wp::wcheck_kernel::launch_unchecked::<R>(
+                &self.client,
+                CubeCount::Static(CHECK_CUBES, 1, 1),
+                CubeDim::new_1d(CHECK_WG),
+                a(&self.surv, 2 * self.scap as usize),
+                a(scount, 1),
+                a(&ws.thdh, nt),
+                a(&ws.pipd, npd),
+                a(&self.nice_out, self.caps.nice as usize * NICE_STRIDE),
+                a(&self.nice_count, 1),
+                a(ran, 3),
+                a(pr, pr_len),
+                self.scap,
+                self.caps.nice,
+                wb.nlead,
+                wb.hlo + u32::from(self.fault & F_CHECK_N != 0),
+                ws.pip as u32,
+                a(&self.clip_h, 6),
+                wb.b,
+                wb.f0,
+                wb.k,
+                wb.l,
+                wb.s2,
+                wb.s3,
+                probe,
+            );
         }
     }
 
@@ -3777,7 +3886,7 @@ impl<R: Runtime> WideJoin<R> {
     fn queue_slice(&self, pip: u64, rankh: &Handle, cnt: &Handle, out: &mut Vec<WTicket>) {
         let ws = self.queue_prep(pip, rankh, true);
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(&ws, bi, cnt);
+            let mut t = self.queue_batch(&ws, bi, cnt, true, true);
             if bi == 0 {
                 t.tstat = Some(ws.tstat.clone());
                 t.head = Some(WHead {
@@ -3793,13 +3902,13 @@ impl<R: Runtime> WideJoin<R> {
         self.queue_done(&ws.acc, cnt);
     }
 
-    /// Synchronise and check every account of a group; with `per_slice`, each slice's own (pip, survivors) of
-    /// this run is pushed (the sampled check's first half).
+    /// Synchronise and check every account of a group; with `per_slice`, each slice's own (pip, survivors,
+    /// checked) of this run is pushed (the sampled check's first half).
     fn finish_group(
         &self,
         cnt: &Handle,
         tickets: &[WTicket],
-        mut per_slice: Option<&mut Vec<(u64, u64)>>,
+        mut per_slice: Option<&mut Vec<(u64, u64, u64)>>,
     ) -> Result<WCounts> {
         self.sync()?;
         if self.stop != 6 {
@@ -3836,13 +3945,15 @@ impl<R: Runtime> WideJoin<R> {
                 && v[C_ERR_PMAX] == 0
                 && v[C_ERR_SLAB] == 0
                 && v[C_ERR_CLASS] == 0
-                && v[C_ERR_CLST] == 0,
-            "middle-out wide kernel errors: plane {} pmax {} slab {} class {} child list {}",
+                && v[C_ERR_CLST] == 0
+                && v[C_ERR_T2] == 0,
+            "middle-out wide kernel errors: plane {} pmax {} slab {} class {} child list {} transpose bits {}",
             v[C_ERR_PLANE],
             v[C_ERR_PMAX],
             v[C_ERR_SLAB],
             v[C_ERR_CLASS],
-            v[C_ERR_CLST]
+            v[C_ERR_CLST],
+            v[C_ERR_T2]
         );
         let mut dc = WCounts::default();
         for d in 0..self.wb.b as usize {
@@ -3861,7 +3972,7 @@ impl<R: Runtime> WideJoin<R> {
         let mut listed = 0u64;
         let mut clipped = 0u64;
         // per ticket: (parents listed, its slice's tops (certified, listed) if first, survivors in range)
-        let mut per: Vec<(u32, Option<(u32, u32)>, u64)> = Vec::with_capacity(tickets.len());
+        let mut per: Vec<(u32, Option<(u32, u32)>, u64, u64)> = Vec::with_capacity(tickets.len());
         let mut accs = Vec::new();
         for t in tickets {
             let n = next()?[0];
@@ -3932,7 +4043,12 @@ impl<R: Runtime> WideJoin<R> {
             listed += u64::from(es[2]);
             clipped += u64::from(es[3]) + u64::from(ran[2]);
             dc.checked += u64::from(ran[0] - ran[2]);
-            per.push((st[0], ntops, u64::from(es[2] - es[3] - ran[2])));
+            per.push((
+                st[0],
+                ntops,
+                u64::from(es[2] - es[3] - ran[2]),
+                u64::from(ran[0] - ran[2]),
+            ));
         }
         ensure!(
             listed == dc.survivors,
@@ -3969,7 +4085,11 @@ impl<R: Runtime> WideJoin<R> {
             };
             self.check_slice(head, &a, &l5, jobs, ntops, per[i].0)?;
             if let Some(ps) = per_slice.as_deref_mut() {
-                ps.push((head.pip, per[i..j].iter().map(|x| x.2).sum()));
+                ps.push((
+                    head.pip,
+                    per[i..j].iter().map(|x| x.2).sum(),
+                    per[i..j].iter().map(|x| x.3).sum(),
+                ));
             }
             heads += 1;
             i = j;
@@ -4117,19 +4237,27 @@ impl<R: Runtime> WideJoin<R> {
         pip: u64,
         rank: &[u32; 8],
     ) -> Result<(WCounts, Vec<(u128, u32)>, Vec<(u32, u64, u32)>)> {
-        self.run_slice_with(pip, rank, false)
+        Ok(self.run_slice_with(pip, rank, false, false)?.0)
     }
 
     /// [`WideJoin::run_slice`], with `shared` the parents from the slice's shared list when one is built (tests).
+    /// With `probe` (the sampled check, on a join without `caps.probe`), each batch's check runs in its probe mode
+    /// into a buffer of the batch's list length, and every entry's distinct digits from the check are compared with
+    /// the host's (`arith::unique_digits` of the n the host rebuilds from the entry); the second value is the number
+    /// of entries compared.
     ///
     /// # Errors
-    /// Device errors or a failed account.
+    /// Device errors, a failed account, or (with `probe`) an entry the check judged otherwise than the host.
+    #[allow(clippy::type_complexity)]
     fn run_slice_with(
         &self,
         pip: u64,
         rank: &[u32; 8],
         shared: bool,
-    ) -> Result<(WCounts, Vec<(u128, u32)>, Vec<(u32, u64, u32)>)> {
+        probe: bool,
+    ) -> Result<((WCounts, Vec<(u128, u32)>, Vec<(u32, u64, u32)>), u64)> {
+        let probe = probe && !self.caps.probe;
+        let mut compared = 0u64;
         let cnt = self.mk(vec![0u32; NCNT]);
         let rankh = self.mk(rank.to_vec());
         let ws = self.queue_prep(pip, &rankh, shared);
@@ -4150,7 +4278,7 @@ impl<R: Runtime> WideJoin<R> {
         let mut tk = Vec::new();
         let mut v = Vec::new();
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(&ws, bi, &cnt);
+            let mut t = self.queue_batch(&ws, bi, &cnt, false, !probe);
             if bi == 0 {
                 t.tstat = Some(ws.tstat.clone());
                 t.head = Some(WHead {
@@ -4169,6 +4297,37 @@ impl<R: Runtime> WideJoin<R> {
                 self.scap
             );
             let list = self.rd(&self.surv)?;
+            if probe {
+                // the batch's list is known now: the check in its probe mode, one distinct-digit count per entry
+                let prh = self.mk(vec![0u32; n.max(1)]);
+                self.queue_check(&ws, &t.scount, &t.ran, &prh, n, true);
+                self.sync()?;
+                let pr = self.rd(&prh)?;
+                let mut bad = 0usize;
+                let mut first = None;
+                for i in 0..n {
+                    let ix = thd[list[2 * i] as usize];
+                    let nn = self.wb.n_of(pip, ix, list[2 * i + 1]);
+                    let inr = nn >= self.wb.start && nn < self.wb.end;
+                    let ok = if pr[i] == u32::MAX {
+                        !inr
+                    } else {
+                        inr && pr[i] == super::arith::unique_digits(nn, self.wb.b).0
+                    };
+                    if !ok {
+                        bad += 1;
+                        first.get_or_insert((nn, pr[i]));
+                    }
+                }
+                ensure!(
+                    bad == 0,
+                    "middle-out wide: sampled check of slice {pip}: the final check judged {bad} of {n} entries \
+                     otherwise than the host (first: n {:?}, the check's distinct digits {:?})",
+                    first.map(|x| x.0),
+                    first.map(|x| x.1)
+                );
+                compared += n as u64;
+            }
             let pr = if self.caps.probe {
                 self.rd(&self.pr)?
             } else {
@@ -4192,7 +4351,7 @@ impl<R: Runtime> WideJoin<R> {
         }
         self.queue_done(&ws.acc, &cnt);
         let dc = self.finish_group(&cnt, &tk, None)?;
-        Ok((dc, v, tops))
+        Ok(((dc, v, tops), compared))
     }
 
     /// The nice numbers the check has written so far, ascending.
@@ -4239,8 +4398,9 @@ pub(crate) fn wide_cpu_slice(
     (cn.survivors, v)
 }
 
-/// The sampled check's device half: the field run's own survivors of slice `pip` (`in_field`, if recorded), then
-/// the slice again alone on the device (key `rank`), its survivors n for n, against the CPU's.
+/// The sampled check's device half: the field run's own survivors and checked of slice `pip` (`in_field`, if
+/// recorded), then the slice again alone on the device (key `rank`), its survivors n for n, against the CPU's,
+/// with its check in probe mode: every entry's distinct digits from the check against the host's.
 ///
 /// # Errors
 /// Any difference, or a failed account of the device run.
@@ -4248,17 +4408,19 @@ pub(crate) fn wide_sample_compare<R: Runtime>(
     gj: &WideJoin<R>,
     pip: u64,
     rank: &[u32; 8],
-    in_field: Option<u64>,
+    in_field: Option<(u64, u64)>,
     cpu: &(u64, Vec<u128>),
 ) -> Result<()> {
-    if let Some(s) = in_field {
+    if let Some((s, c)) = in_field {
         ensure!(
-            s == cpu.0,
-            "middle-out wide: sampled CPU check of slice {pip}: the field run counted survivors {s}, CPU {}",
-            cpu.0
+            s == cpu.0 && c == cpu.1.len() as u64,
+            "middle-out wide: sampled CPU check of slice {pip}: the field run counted survivors {s} checked {c}, \
+             CPU survivors {} checked {}",
+            cpu.0,
+            cpu.1.len()
         );
     }
-    let (dc, got, _) = gj.run_slice(pip, rank)?;
+    let ((dc, got, _), _) = gj.run_slice_with(pip, rank, false, true)?;
     let mut gn: Vec<u128> = got.into_iter().map(|x| x.0).collect();
     gn.sort_unstable();
     ensure!(
@@ -4366,6 +4528,11 @@ fn run_field_wide<R: Runtime>(
         k: gj.wb.k,
     };
     ensure!(coord.b() == gj.wb.b, "middle-out wide: base mismatch");
+    // The per-unit counters are u32 words summed over a group's slices: only `survivors` (d·5 + 4) enters an
+    // account (a wrap of it is loud); `children`, `chunks`, `flat` and `kept` are telemetry only (a wrap passes
+    // every check and gives `device_counts` a wrong number). Measured at base 65 in a real group of 128 (RTX
+    // 3060): flat 532M per unit on average (8.1× below 2^32; the largest unit ~640M, ~6.7×, and ~3.4× at 256,
+    // estimated), kept ~330M (13×; 6.5× at 256), children ~83M (52×), survivors ~39M (110×).
     ensure!(
         (1..=256).contains(&opt.group),
         "middle-out wide: group of {} slices (1-256)",
@@ -4430,7 +4597,7 @@ fn run_field_wide<R: Runtime>(
     let mut done = 0usize;
     let mut per_slice = Vec::new();
     while done < pips.len() {
-        let cnt = gj.mk(vec![0u32; NCNT]);
+        let cnt = gj.mk(gj.group_counters());
         let mut tk = Vec::new();
         let k0 = done;
         while done < pips.len() && done - k0 < opt.group {
@@ -4457,6 +4624,14 @@ fn run_field_wide<R: Runtime>(
     if gj.stop != 6 {
         return Ok((FieldOutcome::default(), total, tm));
     }
+    // the field's nice numbers, before the sampled slice runs again: its rerun writes that slice's nice numbers
+    // into the join's buffer a second time (the next field's `nice_before` removes them)
+    let mut nice = gj.nice()?;
+    for n in &nice_before {
+        if let Some(i) = nice.iter().position(|x| x == n) {
+            nice.remove(i);
+        }
+    }
     if let Some((pip, h)) = sample {
         let tw = Instant::now();
         let (cpu, tcpu) = h
@@ -4464,7 +4639,7 @@ fn run_field_wide<R: Runtime>(
             .map_err(|_| anyhow!("middle-out wide: the sampled CPU check panicked"))?;
         tm.cpu_wait = tw.elapsed().as_secs_f64();
         tm.cpu_check = tcpu;
-        let in_field = per_slice.iter().find(|x| x.0 == pip).map(|x| x.1);
+        let in_field = per_slice.iter().find(|x| x.0 == pip).map(|x| (x.1, x.2));
         ensure!(
             in_field.is_some(),
             "middle-out wide: the sampled slice {pip} has no count from the field run"
@@ -4475,12 +4650,6 @@ fn run_field_wide<R: Runtime>(
         tm.sampled = Some(pip);
     }
     tm.wall = t0.elapsed().as_secs_f64();
-    let mut nice = gj.nice()?;
-    for n in &nice_before {
-        if let Some(i) = nice.iter().position(|x| x == n) {
-            nice.remove(i);
-        }
-    }
     for &n in &nice {
         ensure!(
             super::arith::unique_digits(n, coord.b()).1,
@@ -4730,7 +4899,7 @@ mod tests {
                     );
                     let t0 = Instant::now();
                     let rank = gj.rank_of(pip).unwrap();
-                    let (dc, mut got, tops) = gj.run_slice_with(pip, &rank, share).unwrap();
+                    let (dc, mut got, tops) = gj.run_slice_with(pip, &rank, share, false).unwrap().0;
                     if share {
                         let used = gj.anc.lock().expect("anc").used;
                         println!("slice {pip}: parents from the shared list ({} of {} roots)", gj.anc_for(pip).unwrap().1, gj.nrf);
@@ -4988,7 +5157,7 @@ mod tests {
                 .count();
             for pip in (0..npip).filter(|&p| ch.contains(&gj.anc_key(p))) {
                 let rank = gj.rank_of(pip).unwrap();
-                let (dc, v, _) = gj.run_slice_with(pip, &rank, true).unwrap();
+                let (dc, v, _) = gj.run_slice_with(pip, &rank, true, false).unwrap().0;
                 assert_eq!(dc.checked, v.len() as u64);
                 surv += dc.survivors;
                 for (n, u) in v {
@@ -5217,6 +5386,458 @@ mod tests {
     #[ignore = "needs a GPU (lavapipe will do; MIDOUT_CUDA=1 for CUDA)"]
     fn cubecl_midout_wide_b40_faults_are_loud() {
         on_wide_device!(|c| wide_faults(c, 40, &[1234], Shape { f0: 3, k: 6 }, Some(4), false));
+    }
+
+    /// Tier (b): a nice number in the sampled slice is reported once. Base 10, shape (0, 2), the fields of the
+    /// coordinate fixing digit 0 (one slice each, so the sampled slice is the field's only slice and its rerun on
+    /// the device is the slice holding 69): every field t in 0..10 through the field path with the sampled check
+    /// off and on must report what brute force finds (69 once in field 9, nothing elsewhere).
+    #[test]
+    #[ignore = "needs a GPU (lavapipe will do; MIDOUT_CUDA=1 for CUDA)"]
+    fn cubecl_midout_wide_b10_sampled_nice_reported_once() {
+        let ctx = device().expect("a device");
+        fn go<R: Runtime>(client: ComputeClient<R>) {
+            let b = 10u32;
+            let sh = Shape { f0: 0, k: 2 };
+            let cf = Coord::with_digits(b, 0, 1, 0).unwrap();
+            let mut caps = WideCaps::for_base(b);
+            caps.classes = b - 1;
+            let gj = WideJoin::new(client, caps, &cf, sh).unwrap();
+            let q = cf.quantum();
+            let mut bad = Vec::new();
+            for t in 0..u128::from(b) {
+                for cpu_check in [false, true] {
+                    let opt = WideOptions {
+                        group: 1,
+                        cpu_check,
+                        cpu_threads: 1,
+                    };
+                    let (o, _, tm) =
+                        search_field_wide(&gj, &cf, cf.start() + t * q, q, opt).unwrap();
+                    println!(
+                        "wide b{b} (0, 2) field t {t} sampled check {cpu_check} (slice {:?}): survivors {} checked {} slices {} nice {:?}",
+                        tm.sampled, o.survivors, o.checked, o.slices, o.nice
+                    );
+                    if o.nice != if t == 9 { vec![69u128] } else { vec![] } {
+                        bad.push((t, cpu_check, o.nice));
+                    }
+                }
+            }
+            assert!(
+                bad.is_empty(),
+                "fields whose nice numbers differ from brute force's: {bad:?}"
+            );
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone()),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone()),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// The wide field path at the route's group size (128) against group 1 and the CPU reference, base
+    /// 65: a field and one of its groups of 128 slices drawn by splitmix64 from `MIDOUT_SEED` (20261129); the group
+    /// once as one group and once as groups of 1 (equal totals and counts); the first `MIDOUT_NCPU` (8) slices'
+    /// survivors and checked against the CPU reference, and the first `MIDOUT_NFN` (2) of them alone on the device
+    /// (`run_slice`) n for n.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and tens of minutes of CPU"]
+    fn wide_group128_equals_group1_and_cpu() {
+        let ctx = device().expect("a device");
+        let env = |k: &str, d: u64| std::env::var(k).ok().map_or(d, |s| s.parse().unwrap());
+        let seed = env("MIDOUT_SEED", 20_261_129);
+        let ncpu = env("MIDOUT_NCPU", 8) as usize;
+        let nfn = env("MIDOUT_NFN", 2) as usize;
+        fn go<R: Runtime>(client: ComputeClient<R>, seed: u64, ncpu: usize, nfn: usize) {
+            let mut x = seed;
+            let mut next = || {
+                x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+                let mut z = x;
+                z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+                z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+                z ^ (z >> 31)
+            };
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let q = cn.quantum();
+            let nq = (cn.v_end() - cn.start()) / q;
+            let tn = u128::from(next()) % nq;
+            let g = (next() % 33) as usize;
+            let vs = cn.start() + tn * q;
+            let sel = g * 128..(g * 128 + 128).min(4225);
+            let gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            let opt128 = WideOptions {
+                group: 128,
+                cpu_check: false,
+                cpu_threads: 0,
+            };
+            let opt1 = WideOptions { group: 1, ..opt128 };
+            let tw = Instant::now();
+            let (o128, r128) =
+                search_field_wide_groups(&gj, &cn, vs, q, opt128, sel.clone()).unwrap();
+            let (o1, r1) = search_field_wide_groups(&gj, &cn, vs, q, opt1, sel.clone()).unwrap();
+            assert_eq!((r128.len(), r1.len()), (1, sel.len()));
+            let c = r128[0].1;
+            println!(
+                "wide group128 W {} seed {seed}: field t {tn} of {nq}, slices {sel:?}: group {c:?}, outcome survivors {} checked {} slices {} ({:.1} s for both runs)",
+                gj.w,
+                o128.survivors,
+                o128.checked,
+                o128.slices,
+                tw.elapsed().as_secs_f64()
+            );
+            assert_eq!(
+                (o128.survivors, o128.checked, o128.slices),
+                (o1.survivors, o1.checked, o1.slices),
+                "group 128 vs group 1"
+            );
+            let (mut ch, mut ck, mut fl, mut kp, mut tp) = (0u64, 0u64, 0u64, 0u64, 0u64);
+            for (_, d) in &r1 {
+                ch += d.children;
+                ck += d.chunks;
+                fl += d.flat;
+                kp += d.kept;
+                tp += d.tops;
+            }
+            assert_eq!(
+                (c.children, c.chunks, c.flat, c.kept, c.tops),
+                (ch, ck, fl, kp, tp),
+                "group 128 vs the sum of group 1"
+            );
+            println!("wide group128: group 128 = sum of the groups of 1");
+            let threads = super::super::gpu::sample_threads(0);
+            let rank = gj.rank_of(r1[0].0[0]).unwrap();
+            for (i, (p, d)) in r1.iter().enumerate().take(ncpu) {
+                let pip = p[0];
+                let t0 = Instant::now();
+                let cpu = wide_cpu_slice(&cn, sh, pip, threads);
+                let ok = (d.survivors, d.checked) == (cpu.0, cpu.1.len() as u64);
+                let mut fnok = None;
+                if i < nfn {
+                    let (_, got, _) = gj.run_slice(pip, &rank).unwrap();
+                    let mut gn: Vec<u128> = got.into_iter().map(|x| x.0).collect();
+                    gn.sort_unstable();
+                    fnok = Some(gn == cpu.1);
+                }
+                println!(
+                    "wide slice {pip}: field path survivors {} checked {}, CPU {} {}: {} ; alone n for n {:?} ({:.1} s)",
+                    d.survivors,
+                    d.checked,
+                    cpu.0,
+                    cpu.1.len(),
+                    if ok { "equal" } else { "DIFFER" },
+                    fnok,
+                    t0.elapsed().as_secs_f64()
+                );
+                assert!(ok, "slice {pip}: field path differs from the CPU");
+                assert_ne!(
+                    fnok,
+                    Some(false),
+                    "slice {pip}: list differs from the CPU's"
+                );
+            }
+            println!("wide group128 PASS");
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), seed, ncpu, nfn)
+            }
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), seed, ncpu, nfn)
+            }
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// A wrong input to the final check is loud through the field path: with `F_CHECK_N` (`wcheck` tests other n
+    /// than the survivors, every count kept) the first `MIDOUT_SLICES` (65) slices of base-65 field `MIDOUT_T`
+    /// (77777), one group, the sampled check on, must fail on the sampled slice's rerun, whose check runs in probe
+    /// mode against the host's distinct digits.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and minutes of CPU"]
+    fn wide_check_input_defect_is_loud() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(65, |s| s.parse().unwrap());
+        fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+            let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            let opt = WideOptions {
+                group: nsl,
+                cpu_check: true,
+                cpu_threads: 0,
+            };
+            let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            println!(
+                "wide clean, {nsl} slices of field {tn}: survivors {} checked {}",
+                o0.survivors, o0.checked
+            );
+            gj.set_fault(F_CHECK_N);
+            let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
+            gj.set_fault(0);
+            match r {
+                Ok((o, _)) => panic!(
+                    "F_CHECK_N passed: survivors {} checked {} slices {} nice {:?}",
+                    o.survivors, o.checked, o.slices, o.nice
+                ),
+                Err(e) => {
+                    let e = format!("{e:#}");
+                    println!("wide F_CHECK_N: loud: {e}");
+                    assert!(
+                        e.contains("the final check"),
+                        "loud, but not by the check's probe: {e}"
+                    );
+                }
+            }
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// A data defect of the phase-2 transpose (`F_T2_BIT`, emulation build: one spurious bit per round) is loud by
+    /// the transposes' bit count, with the sampled check off: the first `MIDOUT_SLICES` (65) slices of base-65
+    /// field `MIDOUT_T` (77777), one group, the fault on every slice and then on only the slice whose last digit
+    /// is 5 (`F_T2_ONE`). Each must fail with the count's error.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn wide_transpose_bit_defect_is_loud() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(65, |s| s.parse().unwrap());
+        fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+            let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            gj.set_split_emulation(true);
+            let opt = WideOptions {
+                group: nsl,
+                cpu_check: false,
+                cpu_threads: 0,
+            };
+            let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            println!(
+                "wide clean ({nsl} slices of field {tn}, emulation build): survivors {} checked {}",
+                o0.survivors, o0.checked
+            );
+            for (what, f) in [
+                ("every slice", F_T2_BIT),
+                ("one slice", F_T2_BIT | F_T2_ONE),
+            ] {
+                gj.set_fault(f);
+                let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
+                gj.set_fault(0);
+                match r {
+                    Ok((o, _)) => panic!(
+                        "F_T2_BIT ({what}) passed: survivors {} checked {} ({} and {} against clean)",
+                        o.survivors,
+                        o.checked,
+                        o.survivors as i128 - o0.survivors as i128,
+                        o.checked as i128 - o0.checked as i128
+                    ),
+                    Err(e) => {
+                        let e = format!("{e:#}");
+                        println!("wide F_T2_BIT ({what}), sampled check off: loud: {e}");
+                        assert!(
+                            e.contains("transpose bits"),
+                            "loud, but not by the transpose count: {e}"
+                        );
+                    }
+                }
+            }
+            let (o1, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            assert_eq!((o1.survivors, o1.checked), (o0.survivors, o0.checked));
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// A defect of the field run's context that keeps the survivor counts (`F_PF_FIELD`: the prefilter drops
+    /// ~1/1024 of the survivors in the field run only, not in the sampled slice's rerun) is loud: the first
+    /// `MIDOUT_SLICES` (65) slices of base-65 field `MIDOUT_T` (77777), one group, the sampled check on, must fail
+    /// on the sampled slice's checked count from the field run.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and a minute of CPU"]
+    fn wide_field_only_defect_is_loud() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(65, |s| s.parse().unwrap());
+        fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+            let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            let opt = WideOptions {
+                group: nsl,
+                cpu_check: true,
+                cpu_threads: 0,
+            };
+            let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            println!(
+                "wide clean, {nsl} slices of field {tn}: survivors {} checked {}",
+                o0.survivors, o0.checked
+            );
+            gj.set_fault(F_PF_FIELD);
+            let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
+            gj.set_fault(0);
+            match r {
+                Ok((o, _)) => panic!(
+                    "F_PF_FIELD passed: survivors {} checked {} ({} against clean)",
+                    o.survivors,
+                    o.checked,
+                    o.checked as i128 - o0.checked as i128
+                ),
+                Err(e) => {
+                    let e = format!("{e:#}");
+                    println!("wide F_PF_FIELD: loud: {e}");
+                    assert!(
+                        e.contains("the field run counted"),
+                        "loud, but not by the in-field count: {e}"
+                    );
+                }
+            }
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// The wide twin of the base-64 path's `counter_wrap_is_loud_for_survivors_only`: base 65, field `MIDOUT_T` (77777),
+    /// the first `MIDOUT_SLICES` (4) slices as one group, once clean and once per per-unit counter word preloaded to
+    /// 2^32 − 4096 for every unit (`F_CNT_WRAP`): telemetry words pass with the clean outcome, survivors fails.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn wide_counter_wrap_is_loud_for_survivors_only() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(4, |s| s.parse().unwrap());
+        fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+            let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            let opt = WideOptions {
+                group: nsl,
+                cpu_check: false,
+                cpu_threads: 0,
+            };
+            let (o0, r0) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            assert_eq!(r0.len(), 1);
+            let c0 = r0[0].1;
+            println!(
+                "wide W {} b65 field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {}",
+                gj.w, o0.survivors, o0.checked
+            );
+            for (j, name) in ["children", "chunks", "flat", "kept", "survivors"]
+                .iter()
+                .enumerate()
+            {
+                gj.set_fault(F_CNT_WRAP | ((j as u32) << 25));
+                let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
+                gj.set_fault(0);
+                match r {
+                    Ok((o, rr)) => {
+                        let c = rr[0].1;
+                        let dlt = |a: u64, b: u64| a as i128 - b as i128;
+                        assert!(j < 4, "a wrapped survivors word passed");
+                        assert_eq!(
+                            (o.survivors, o.checked, o.slices),
+                            (o0.survivors, o0.checked, o0.slices),
+                            "wrap {name}: outcome"
+                        );
+                        println!(
+                            "wide wrap {name}: passes (telemetry only), the same outcome survivors {} checked {} slices {} (clean {} {} {}); \
+                             counts - clean: children {} chunks {} flat {} kept {} survivors {} checked {}",
+                            o.survivors,
+                            o.checked,
+                            o.slices,
+                            o0.survivors,
+                            o0.checked,
+                            o0.slices,
+                            dlt(c.children, c0.children),
+                            dlt(c.chunks, c0.chunks),
+                            dlt(c.flat, c0.flat),
+                            dlt(c.kept, c0.kept),
+                            dlt(c.survivors, c0.survivors),
+                            dlt(c.checked, c0.checked)
+                        );
+                    }
+                    Err(e) => {
+                        assert_eq!(j, 4, "a wrapped telemetry word ({name}) failed: {e:#}");
+                        println!("wide wrap {name}: loud: {e:#}");
+                    }
+                }
+            }
+            let (o1, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            assert_eq!(
+                (o1.survivors, o1.checked, o1.slices),
+                (o0.survivors, o0.checked, o0.slices)
+            );
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
     }
 
     /// Tier (c): [`wide_faults`] from the environment: `MIDOUT_WIDE_FAULT_CASE` `b:pip,pip,...` (default base 65,
