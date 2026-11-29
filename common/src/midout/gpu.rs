@@ -570,9 +570,8 @@ mod kernels {
                         }
                     }
                     if comptime!(emul) {
-                        // (audit AUD2) F_T2_BIT (524288): after the transpose, lane 7 of plane 0's first task sets
-                        // row 0 in its column (digit 7): chunk 0's first child seen with digit 7, a data defect of
-                        // the transpose that no count sees
+                        // F_T2_BIT (524288): after the transpose, lane 7 of plane 0's first task sets row 0 in its
+                        // column (digit 7): chunk 0's first child seen with digit 7, a data defect of the transpose
                         if (fault & 524288u32) != 0u32 && i == 0u32 && pl == 0u32 && lane == 7u32 {
                             xl |= 1u32;
                         }
@@ -2796,11 +2795,11 @@ pub(crate) const F_SLAB_SPLIT: u32 = 131_072;
 /// ([`GpuJoin::set_split_emulation`]); production's kernels carry the per-lane counts these faults exercise and
 /// none of the emulation.
 pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT | F_T2_BIT;
-/// (audit AUD2, emulation build only) the phase-2 transpose sets one spurious bit per round (`g2_kernel`).
-#[allow(dead_code)] // set by the audit's tests only
+/// (tests, emulation build only) the phase-2 transpose sets one spurious bit per round (`g2_kernel`).
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_T2_BIT: u32 = 1 << 19;
-/// (audit AUD2, host only) with `F_T2_BIT`: the fault reaches only the slices whose digit 4 is 5 (1 in 64).
-#[allow(dead_code)] // set by the audit's tests only
+/// (tests, host only) with `F_T2_BIT`: the fault reaches only the slices whose digit 4 is 5 (1 in 64).
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_T2_ONE: u32 = 1 << 20;
 /// (tests, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
 /// 3 kept, 4 survivors) starts at `CNT_WRAP_PRELOAD` for every unit instead of 0, so that it wraps within the
@@ -4897,19 +4896,19 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) A data defect of the phase-2 transpose (`F_T2_BIT`, emulation build: one spurious bit per
-    /// round) passes every account and is seen only by the sampled check. (1) The first `AUD2_SLICES` (64) slices
-    /// of field `AUD2_T` (77777), one group, the sampled check off: survivors and checked against the clean run,
-    /// Ok or the error; (2) the same with the sampled check on; (3) `AUD2_RUNS` (8) runs with the sampled check on
+    /// A data defect of the phase-2 transpose (`F_T2_BIT`, emulation build: one spurious bit per
+    /// round) passes every account and is seen only by the sampled check. (1) The first `MIDOUT_SLICES` (64) slices
+    /// of field `MIDOUT_T` (77777), one group, the sampled check off: survivors and checked against the clean run,
+    /// Ok or the error; (2) the same with the sampled check on; (3) `MIDOUT_RUNS` (8) runs with the sampled check on
     /// and the fault on only the slices whose digit 4 is 5 (`F_T2_ONE`: 1 of the 64): how many runs end Ok.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
-    fn aud2_transpose_bit_unseen() {
+    fn transpose_bit_defect_is_seen_by_the_sampled_check_only() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(64, |s| s.parse().unwrap());
-        let runs: usize = std::env::var("AUD2_RUNS").ok().map_or(8, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(64, |s| s.parse().unwrap());
+        let runs: usize = std::env::var("MIDOUT_RUNS").ok().map_or(8, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
@@ -4919,15 +4918,15 @@ mod tests {
                 let off = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: false, cpu_threads: 0 };
                 let on = GpuOptions { cpu_check: true, ..off };
                 let (o0, _) = search_field_groups(&gj, &cn, vs, q, off, 0..nsl).unwrap();
-                println!("AUD2 T2 clean ({nsl} slices of field {tn}, emulation build): survivors {} checked {}", o0.survivors, o0.checked);
+                println!("T2 clean ({nsl} slices of field {tn}, emulation build): survivors {} checked {}", o0.survivors, o0.checked);
                 gj.set_fault(F_T2_BIT);
                 for (what, opt) in [("sampled check off", off), ("sampled check on", on)] {
                     match search_field_groups(&gj, &cn, vs, q, opt, 0..nsl) {
                         Ok((o, _)) => println!(
-                            "AUD2 T2 every slice, {what}: SILENT (Ok): survivors {} checked {} ({} and {} against clean)",
+                            "T2 every slice, {what}: SILENT (Ok): survivors {} checked {} ({} and {} against clean)",
                             o.survivors, o.checked, o.survivors as i128 - o0.survivors as i128, o.checked as i128 - o0.checked as i128
                         ),
-                        Err(e) => println!("AUD2 T2 every slice, {what}: LOUD: {e:#}"),
+                        Err(e) => println!("T2 every slice, {what}: LOUD: {e:#}"),
                     }
                 }
                 gj.set_fault(F_T2_BIT | F_T2_ONE);
@@ -4937,15 +4936,15 @@ mod tests {
                         Ok((o, _)) => {
                             silent += 1;
                             println!(
-                                "AUD2 T2 one slice in 64, run {r}: SILENT (Ok): survivors {} checked {} ({} and {} against clean)",
+                                "T2 one slice in 64, run {r}: SILENT (Ok): survivors {} checked {} ({} and {} against clean)",
                                 o.survivors, o.checked, o.survivors as i128 - o0.survivors as i128, o.checked as i128 - o0.checked as i128
                             );
                         }
-                        Err(e) => println!("AUD2 T2 one slice in 64, run {r}: LOUD: {e:#}"),
+                        Err(e) => println!("T2 one slice in 64, run {r}: LOUD: {e:#}"),
                     }
                 }
                 gj.set_fault(0);
-                println!("AUD2 T2 one slice in 64: {silent} of {runs} runs passed every check");
+                println!("T2 one slice in 64: {silent} of {runs} runs passed every check");
                 let (o1, _) = search_field_groups(&gj, &cn, vs, q, off, 0..nsl).unwrap();
                 assert_eq!((o1.survivors, o1.checked), (o0.survivors, o0.checked));
             }};
