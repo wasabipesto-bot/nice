@@ -1,0 +1,26 @@
+   Compiling nice_common v3.4.9-dev (/Users/justin/claude/src/fxd/common)
+error: variable does not need to be mutable
+    --> common/src/cpu_join.rs:2093:13
+     |
+2093 |         let mut joins = vec![CpuJoin::new(10, &range, jp).expect("field setup")];
+     |             ----^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `-D unused-mut` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(unused_mut)]`
+
+error: unused `self` argument
+   --> common/src/cpu_join.rs:986:14
+    |
+986 |     fn pass1(&self, t: u64, masks: &[u64], idx: &mut [u16]) -> usize {
+    |              ^^^^^
+    |
+    = help: consider refactoring to an associated function
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unused_self
+    = note: `-D clippy::unused-self` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unused_self)]`
+
+error: could not compile `nice_common` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `nice_common` (lib test) due to 2 previous errors

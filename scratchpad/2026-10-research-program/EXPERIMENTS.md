@@ -5,6 +5,35 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## AUD.4 Brute force at base 64 and base 65 themselves: the CPU reference keeps every n it must, and equals an independent re-derivation n for n on 14,575 survivors (2026-11-29 08:40–12:31 UTC, independent checker, ivory CPU only; `AUD2/BRIEF-BRUTE.md`, `AUD2/BRUTE.md`, `AUD2/brute/`; harness on fork `aud/mo-brute-real` ffb8fad9, one example file, `cpu.rs` unchanged)
+
+Until today the CPU reference had been compared with brute force only on whole small bases (10–25); the audit
+(AUD.2 §4) names "a defect shared by the device and the reference that shows only at the real bases" as a class
+nothing sees.
+
+- **The test:** on an interval of about 10^9 consecutive n, an independent implementation (a C program with
+  exact base-b digit arithmetic and a Python one on Python integers; no repository code; the two agree on 8
+  whole windows and on every n either kept) computes B = the admissible n whose exact lowest 10 digits of n²
+  and of n³ and highest 10 digits of each are all distinct. Every digit the join certifies is a true digit, and
+  it certifies at most 10 low and 9–10 high digits of each power (bounds with file and line in `BRUTE.md` §1),
+  so a sound join must keep all of B; with 12 low digits the same holds against the prefiltered list.
+- **16 intervals, 1.80e10 n:** base 64: first, last, four seeded draws, the survivor-bearing intervals nearest
+  each end; base 65: first, last, three seeded draws, the two nearest the ends.
+
+| | intervals with survivors | n in B (10 low, 10 high) | survivors compared | prefiltered compared | missing |
+|---|---|---|---|---|---|
+| base 64 | 6 of 9 | 508 | 12,384 | 341 | **0** |
+| base 65 | 5 of 7 | 108 | 2,191 | 67 | **0** |
+
+- **Stronger than asked:** the checker also re-derived the shape's own predicate (each block's exact
+  certificate from the definition) and got **exactly the reference's sets, both directions**: 14,575 survivors
+  and 408 prefiltered n, no difference.
+- |B| / |S| is 0.031–0.089 against 0.030–0.073 predicted by uniform digits: B is neither empty nor everything.
+- **Not covered:** the first and last intervals of both bases are empty on both sides, provably (the leading
+  digits repeat there: n² starts 1 0 0 at base 64's start, n³ at base 65's), so a clipped top never kept an n;
+  the device paths (they are compared with the reference elsewhere); the final check (no nice n exists in
+  these intervals); whether the shape's definition is itself sound beyond "certified digits are true digits".
+
 ## AUD.3 The audit's four gaps closed on a fork branch: the final check and the transposes are under checks, base 65's nice-number read and sampled comparison fixed; +1.15 % through CUDA for the transpose count (2026-11-29 08:15–11:05 UTC, engineer; eventeo's RTX 3060 and GTX 1060, the M4, the fork's CI; `AUD2/BRIEF-FIXES.md`, `AUD2/FIXES-NOTES.md`, `AUD2/runs-fixes/`; fork `dev/mo-aud2-fixes` a5e44146 = nine commits on the audit's test branch 561d97a7)
 
 | item | change | the audit's reproduction, after |

@@ -1,0 +1,30 @@
+    Checking cubecl-ir v0.10.0
+    Checking wgpu-core-deps-apple v29.0.4
+   Compiling c2rust-bitfields-derive v0.20.0
+   Compiling cubecl-cuda v0.10.0
+   Compiling cubecl-wgpu v0.10.0
+   Compiling nice_common v3.4.9-dev (/Users/justin/claude/src/fxd/common)
+warning: cubecl-wgpu@0.10.0: The Vulkan SDK is required on macOS when the 'spirv' feature is enabled. Install the Vulkan SDK and make sure the VULKAN_SDK environment variable is set. Visit https://vulkan.lunarg.com/sdk/home#mac to learn how to install it.
+error: failed to run custom build command for `cubecl-wgpu v0.10.0`
+
+Caused by:
+  process didn't exit successfully: `/Users/justin/claude/t/lintfull/debug/build/cubecl-wgpu/86d4f6a0c9c74e27/out/build_script_build` (exit status: 101)
+  --- stdout
+  cargo:rustc-check-cfg=cfg(exclusive_memory_only)
+  cargo:rustc-check-cfg=cfg(apple_silicon)
+  cargo:rustc-cfg=apple_silicon
+  cargo:rerun-if-env-changed=CUBECL_DEBUG_SPIRV
+  cargo:rerun-if-env-changed=CUBECL_VULKAN_VALIDATE
+  cargo:rerun-if-env-changed=CARGO_FEATURE_STD
+  cargo:rerun-if-env-changed=CARGO_FEATURE_SPIRV
+  cargo:rerun-if-env-changed=VULKAN_SDK
+  cargo:rerun-if-env-changed=CARGO_CFG_TARGET_OS
+  cargo:rustc-cfg=feature="vulkan-portability"
+  cargo:warning=The Vulkan SDK is required on macOS when the 'spirv' feature is enabled. Install the Vulkan SDK and make sure the VULKAN_SDK environment variable is set. Visit https://vulkan.lunarg.com/sdk/home#mac to learn how to install it.
+
+  --- stderr
+
+  thread 'main' (7694512) panicked at /Users/justin/claude/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/cubecl-wgpu-0.10.0/build.rs:40:9:
+  The Vulkan SDK is required on macOS when the 'spirv' feature is enabled. Install the Vulkan SDK and make sure the VULKAN_SDK environment variable is set. Visit https://vulkan.lunarg.com/sdk/home#mac to learn how to install it.
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...

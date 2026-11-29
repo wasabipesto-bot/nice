@@ -1,0 +1,16 @@
+START 2026-11-29T11:22:43 5fd89c5a midout: rustfmt
+build rc=101 45 s
+tier rc=127 0 s 
+field_only_defect_is_loud rc=127 0 s 
+wide_field_only_defect_is_loud rc=127 0 s 
+check_input_defect_is_loud rc=127 0 s 
+wide_check_input_defect_is_loud rc=127 0 s 
+transpose_bit_defect_is_loud rc=127 0 s 
+wide_transpose_bit_defect_is_loud rc=127 0 s 
+counter_wrap_is_loud_for_survivors_only rc=127 0 s 
+wide_counter_wrap_is_loud_for_survivors_only rc=127 0 s 
+wide_sampled_rerun_with_clipping_equals_cpu rc=127 0 s 
+fmt rc=0
+clippy_ws rc=101 34 s
+clippy_gpu rc=101 3 s
+END 2026-11-29T11:24:05

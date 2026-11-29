@@ -91,6 +91,11 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   cost skips through Vulkan), and that no test runs the new comparison with clipped range ends. The engineer
   is resumed for those three and, if time allows, the gated check mode at base 64 (to 15:30 UTC). So
   `dev/mo-mode` stays at `e3bc4300` until then; the CI run on `9be59c95` is superseded by the next merge.
+- **12:31 UTC, AUD.4 back: nothing missing** (`AUD2/BRUTE.md`; EXPERIMENTS AUD.4). Sixteen intervals of about 10^9
+  n at base 64 and base 65; every n of the independent must-contain set is kept (616 n against the survivors,
+  the prefiltered version likewise), and an independent re-derivation of the shape's predicate equals the
+  reference n for n on 14,575 survivors and 408 prefiltered n. The first brute-force comparison at the real
+  bases. The ends of both ranges are provably empty, so clipped tops stay tested at small bases only.
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 
