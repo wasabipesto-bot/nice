@@ -415,9 +415,13 @@ mod wk {
         }
         if t < 32u32 {
             comm[t as usize].store(u32::MAX);
-            commh[t as usize].store(u32::MAX);
             // the pad digit's row of every chunk: zeros (no round writes it at W >= 32)
             sl[(((t / 2u32) * srow + pad) * 2u32 + t % 2u32) as usize] = 0u32;
+        }
+        // in a block of its own: beside `comm`'s store of the same value the SPIR-V expression merge (CubeCL 0.10)
+        // may keep only the first (see `s_nl[1]` above)
+        if t >= 32u32 && t < 64u32 {
+            commh[(t - 32u32) as usize].store(u32::MAX);
         }
         if t == 32u32 {
             cmv[pad as usize] = 0u32;
