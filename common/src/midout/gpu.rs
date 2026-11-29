@@ -2795,12 +2795,12 @@ pub(crate) const F_T2_BIT: u32 = 1 << 19;
 /// (audit AUD2, host only) with `F_T2_BIT`: the fault reaches only the slices whose digit 4 is 5 (1 in 64).
 #[allow(dead_code)] // set by the audit's tests only
 pub(crate) const F_T2_ONE: u32 = 1 << 20;
-/// (audit AUD2, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
+/// (tests, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
 /// 3 kept, 4 survivors) starts at `CNT_WRAP_PRELOAD` for every unit instead of 0, so that it wraps within the
 /// group: what a wrapped u32 group counter does to the accounts and the outcome. No kernel reads bits 24-31.
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_CNT_WRAP: u32 = 1 << 24;
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
 /// (tests, host only) `toprec2` is given the slice's digits 5-8 with their lowest bit flipped: production's check
 /// then rebuilds and tests other n than the survivors (P wrong in digit 5), every count unchanged.
@@ -3100,7 +3100,7 @@ impl<R: Runtime> GpuJoin<R> {
         self.client.create(cubecl::bytes::Bytes::from_elems(v))
     }
 
-    /// A group's counters: all zero, or (audit, `F_CNT_WRAP`) one per-unit word preloaded near 2^32.
+    /// A group's counters: all zero, or (tests, `F_CNT_WRAP`) one per-unit word preloaded near 2^32.
     fn group_counters(&self) -> Vec<u32> {
         let mut v = vec![0u32; NCNT];
         if self.fault & F_CNT_WRAP != 0 {
@@ -4735,18 +4735,19 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) What a wrapped u32 per-unit group counter does: the first `AUD2_SLICES` (4) slices of field
-    /// `AUD2_T` (77777) as one group through the field path, once clean and once per counter word with that word
+    /// A wrapped u32 per-unit group counter is loud where it is counted and harmless elsewhere: the first `MIDOUT_SLICES` (4) slices of field
+    /// `MIDOUT_T` (77777) as one group through the field path, once clean and once per counter word with that word
     /// preloaded to 2^32 − 4096 for every unit (`F_CNT_WRAP`), so that it wraps inside the group. Prints, per word,
-    /// LOUD with the error or SILENT with the outcome and the counts against the clean run. Asserts only that the
-    /// clean run after the last fault equals the first.
+    /// the error or the counts against the clean run. Asserts that a wrap of children, chunks, flat or kept
+    /// passes with the clean outcome (telemetry only) and a wrap of survivors fails, and that the clean run after
+    /// the last fault equals the first.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
-    fn aud2_counter_wrap() {
+    fn counter_wrap_is_loud_for_survivors_only() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(4, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(4, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
@@ -4756,7 +4757,7 @@ mod tests {
                 let (o0, r0) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
                 assert_eq!(r0.len(), 1);
                 let c0 = r0[0].1;
-                println!("AUD2 narrow W {} field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {} slices {}", gj.w, o0.survivors, o0.checked, o0.slices);
+                println!("W {} field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {} slices {}", gj.w, o0.survivors, o0.checked, o0.slices);
                 for (j, name) in ["children", "chunks", "flat", "kept", "survivors"].iter().enumerate() {
                     gj.set_fault(F_CNT_WRAP | ((j as u32) << 25));
                     let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
@@ -4765,15 +4766,20 @@ mod tests {
                         Ok((o, rr)) => {
                             let c = rr[0].1;
                             let dlt = |a: u64, b: u64| a as i128 - b as i128;
+                            assert!(j < 4, "a wrapped survivors word passed");
+                            assert_eq!((o.survivors, o.checked, o.slices), (o0.survivors, o0.checked, o0.slices), "wrap {name}: outcome");
                             println!(
-                                "AUD2 narrow wrap {name}: SILENT (Ok): outcome survivors {} checked {} slices {} (clean {} {} {}); \
+                                "wrap {name}: passes (telemetry only), the same outcome survivors {} checked {} slices {} (clean {} {} {}); \
                                  counts - clean: children {} chunks {} flat {} kept {} survivors {} checked {}",
                                 o.survivors, o.checked, o.slices, o0.survivors, o0.checked, o0.slices,
                                 dlt(c.children, c0.children), dlt(c.chunks, c0.chunks), dlt(c.flat, c0.flat),
                                 dlt(c.kept, c0.kept), dlt(c.survivors, c0.survivors), dlt(c.checked, c0.checked)
                             );
                         }
-                        Err(e) => println!("AUD2 narrow wrap {name}: LOUD: {e:#}"),
+                        Err(e) => {
+                            assert_eq!(j, 4, "a wrapped telemetry word ({name}) failed: {e:#}");
+                            println!("wrap {name}: loud: {e:#}");
+                        }
                     }
                 }
                 let (o1, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
@@ -4789,20 +4795,20 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) The field path at the route's group size (128) against group 1 and the CPU reference: a field
-    /// and one of its 32 groups of 128 slices drawn by splitmix64 from `AUD2_SEED` (20261129); the group run once
-    /// as one group of 128 and once as 128 groups of 1 (equal totals and counts); each of the first `AUD2_NCPU`
-    /// (128) slices' survivors and checked from the group-1 run against the CPU reference; the first `AUD2_NFN` (8)
+    /// The field path at the route's group size (128) against group 1 and the CPU reference: a field
+    /// and one of its 32 groups of 128 slices drawn by splitmix64 from `MIDOUT_SEED` (20261129); the group run once
+    /// as one group of 128 and once as 128 groups of 1 (equal totals and counts); each of the first `MIDOUT_NCPU`
+    /// (128) slices' survivors and checked from the group-1 run against the CPU reference; the first `MIDOUT_NFN` (8)
     /// slices also run alone on the device (`run_slice_dev`), their prefiltered lists against the CPU's n for n.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and up to an hour of CPU"]
-    fn aud2_group128_parity() {
+    fn group128_equals_group1_and_cpu() {
         let ctx = device().expect("a device");
         let env = |k: &str, d: u64| std::env::var(k).ok().map_or(d, |s| s.parse().unwrap());
-        let seed = env("AUD2_SEED", 20_261_129);
-        let ncpu = env("AUD2_NCPU", 128) as usize;
-        let nfn = env("AUD2_NFN", 8) as usize;
+        let seed = env("MIDOUT_SEED", 20_261_129);
+        let ncpu = env("MIDOUT_NCPU", 128) as usize;
+        let nfn = env("MIDOUT_NFN", 8) as usize;
         let mut x = seed;
         let mut next = || {
             x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
@@ -4828,7 +4834,7 @@ mod tests {
                 assert_eq!((r128.len(), r1.len()), (1, 128));
                 let c = r128[0].1;
                 println!(
-                    "AUD2 group128 W {} seed {seed}: field t {tn}, slices {sel:?} (pips {}..{}): group 128 {c:?}, outcome survivors {} checked {} slices {} ({:.1} s for both runs)",
+                    "group128 W {} seed {seed}: field t {tn}, slices {sel:?} (pips {}..{}): group 128 {c:?}, outcome survivors {} checked {} slices {} ({:.1} s for both runs)",
                     gj.w, r128[0].0[0], r128[0].0[127], o128.survivors, o128.checked, o128.slices, tw.elapsed().as_secs_f64()
                 );
                 assert_eq!((o128.survivors, o128.checked, o128.slices), (o1.survivors, o1.checked, o1.slices), "group 128 vs group 1");
@@ -4842,7 +4848,7 @@ mod tests {
                     ts += d.tested;
                 }
                 assert_eq!((c.children, c.chunks, c.flat, c.kept, c.tops, c.tested), (ch, ck, fl, kp, tp, ts), "group 128 vs the sum of group 1");
-                println!("AUD2 group128: group 128 = sum of 128 groups of 1 (survivors, checked, slices, children, chunks, flat, kept, tops, tested)");
+                println!("group128: group 128 = sum of 128 groups of 1 (survivors, checked, slices, children, chunks, flat, kept, tops, tested)");
                 let threads = sample_threads(0);
                 let rank = slice_tops(r1[0].0[0], gj.roots()).rank;
                 let (mut nok, mut nfok) = (0usize, 0usize);
@@ -4858,7 +4864,7 @@ mod tests {
                         fnok = Some(got == cpu.2);
                     }
                     println!(
-                        "AUD2 slice {pip}: field path survivors {} checked {}, CPU {} {}: {} ; alone n for n {:?} ({:.1} s)",
+                        "slice {pip}: field path survivors {} checked {}, CPU {} {}: {} ; alone n for n {:?} ({:.1} s)",
                         d.survivors, d.checked, cpu.0, cpu.1, if ok { "equal" } else { "DIFFER" }, fnok, t0.elapsed().as_secs_f64()
                     );
                     assert!(ok, "slice {pip}: field path differs from the CPU");
@@ -4866,7 +4872,7 @@ mod tests {
                     nok += 1;
                     nfok += usize::from(fnok == Some(true));
                 }
-                println!("AUD2 group128 PASS: {nok} slices' counts and {nfok} lists n for n equal the CPU's");
+                println!("group128 PASS: {nok} slices' counts and {nfok} lists n for n equal the CPU's");
             }};
         }
         match &ctx {

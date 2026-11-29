@@ -2968,11 +2968,11 @@ pub(crate) const F_SLAB_SPLIT: u32 = 1_048_576;
 /// ([`WideJoin::set_split_emulation`]); production's kernels carry the per-lane counts these faults exercise and
 /// none of the emulation.
 pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_T5_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT;
-/// (audit AUD2, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
+/// (tests, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
 /// 3 kept, 4 survivors) starts at `CNT_WRAP_PRELOAD` for every unit instead of 0 (see the base-64 path's).
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_CNT_WRAP: u32 = 1 << 24;
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
 /// (tests, host only) `wcheck` is given the lowest lead plus one: it rebuilds and tests other n than the
 /// survivors, every count unchanged away from the range's ends.
@@ -3401,7 +3401,7 @@ impl<R: Runtime> WideJoin<R> {
         self.client.create(cubecl::bytes::Bytes::from_elems(v))
     }
 
-    /// A group's counters: all zero, or (audit, `F_CNT_WRAP`) one per-unit word preloaded near 2^32.
+    /// A group's counters: all zero, or (tests, `F_CNT_WRAP`) one per-unit word preloaded near 2^32.
     fn group_counters(&self) -> Vec<u32> {
         let mut v = vec![0u32; NCNT];
         if self.fault & F_CNT_WRAP != 0 {
@@ -5347,20 +5347,20 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) The wide field path at the route's group size (128) against group 1 and the CPU reference, base
-    /// 65: a field and one of its groups of 128 slices drawn by splitmix64 from `AUD2_SEED` (20261129); the group
-    /// once as one group and once as groups of 1 (equal totals and counts); the first `AUD2_NCPU` (8) slices'
-    /// survivors and checked against the CPU reference, and the first `AUD2_NFN` (2) of them alone on the device
+    /// The wide field path at the route's group size (128) against group 1 and the CPU reference, base
+    /// 65: a field and one of its groups of 128 slices drawn by splitmix64 from `MIDOUT_SEED` (20261129); the group
+    /// once as one group and once as groups of 1 (equal totals and counts); the first `MIDOUT_NCPU` (8) slices'
+    /// survivors and checked against the CPU reference, and the first `MIDOUT_NFN` (2) of them alone on the device
     /// (`run_slice`) n for n.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and tens of minutes of CPU"]
-    fn aud2_wide_group128_parity() {
+    fn wide_group128_equals_group1_and_cpu() {
         let ctx = device().expect("a device");
         let env = |k: &str, d: u64| std::env::var(k).ok().map_or(d, |s| s.parse().unwrap());
-        let seed = env("AUD2_SEED", 20_261_129);
-        let ncpu = env("AUD2_NCPU", 8) as usize;
-        let nfn = env("AUD2_NFN", 2) as usize;
+        let seed = env("MIDOUT_SEED", 20_261_129);
+        let ncpu = env("MIDOUT_NCPU", 8) as usize;
+        let nfn = env("MIDOUT_NFN", 2) as usize;
         fn go<R: Runtime>(client: ComputeClient<R>, seed: u64, ncpu: usize, nfn: usize) {
             let mut x = seed;
             let mut next = || {
@@ -5387,7 +5387,7 @@ mod tests {
             assert_eq!((r128.len(), r1.len()), (1, sel.len()));
             let c = r128[0].1;
             println!(
-                "AUD2 wide group128 W {} seed {seed}: field t {tn} of {nq}, slices {sel:?}: group {c:?}, outcome survivors {} checked {} slices {} ({:.1} s for both runs)",
+                "wide group128 W {} seed {seed}: field t {tn} of {nq}, slices {sel:?}: group {c:?}, outcome survivors {} checked {} slices {} ({:.1} s for both runs)",
                 gj.w, o128.survivors, o128.checked, o128.slices, tw.elapsed().as_secs_f64()
             );
             assert_eq!((o128.survivors, o128.checked, o128.slices), (o1.survivors, o1.checked, o1.slices), "group 128 vs group 1");
@@ -5400,7 +5400,7 @@ mod tests {
                 tp += d.tops;
             }
             assert_eq!((c.children, c.chunks, c.flat, c.kept, c.tops), (ch, ck, fl, kp, tp), "group 128 vs the sum of group 1");
-            println!("AUD2 wide group128: group 128 = sum of the groups of 1");
+            println!("wide group128: group 128 = sum of the groups of 1");
             let threads = super::super::gpu::sample_threads(0);
             let rank = gj.rank_of(r1[0].0[0]).unwrap();
             for (i, (p, d)) in r1.iter().enumerate().take(ncpu) {
@@ -5416,13 +5416,13 @@ mod tests {
                     fnok = Some(gn == cpu.1);
                 }
                 println!(
-                    "AUD2 wide slice {pip}: field path survivors {} checked {}, CPU {} {}: {} ; alone n for n {:?} ({:.1} s)",
+                    "wide slice {pip}: field path survivors {} checked {}, CPU {} {}: {} ; alone n for n {:?} ({:.1} s)",
                     d.survivors, d.checked, cpu.0, cpu.1.len(), if ok { "equal" } else { "DIFFER" }, fnok, t0.elapsed().as_secs_f64()
                 );
                 assert!(ok, "slice {pip}: field path differs from the CPU");
                 assert_ne!(fnok, Some(false), "slice {pip}: list differs from the CPU's");
             }
-            println!("AUD2 wide group128 PASS");
+            println!("wide group128 PASS");
         }
         match &ctx {
             crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), seed, ncpu, nfn),
@@ -5519,16 +5519,16 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) The wide twin of the base-64 path's `aud2_counter_wrap`: base 65, field `AUD2_T` (77777),
-    /// the first `AUD2_SLICES` (4) slices as one group, once clean and once per per-unit counter word preloaded to
-    /// 2^32 − 4096 for every unit (`F_CNT_WRAP`). Prints LOUD or SILENT per word.
+    /// The wide twin of the base-64 path's `counter_wrap_is_loud_for_survivors_only`: base 65, field `MIDOUT_T` (77777),
+    /// the first `MIDOUT_SLICES` (4) slices as one group, once clean and once per per-unit counter word preloaded to
+    /// 2^32 − 4096 for every unit (`F_CNT_WRAP`): telemetry words pass with the clean outcome, survivors fails.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
-    fn aud2_wide_counter_wrap() {
+    fn wide_counter_wrap_is_loud_for_survivors_only() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(4, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(4, |s| s.parse().unwrap());
         fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
             let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
             let sh = Shape::for_coord(&cn);
@@ -5538,7 +5538,7 @@ mod tests {
             let (o0, r0) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
             assert_eq!(r0.len(), 1);
             let c0 = r0[0].1;
-            println!("AUD2 wide W {} b65 field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {}", gj.w, o0.survivors, o0.checked);
+            println!("wide W {} b65 field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {}", gj.w, o0.survivors, o0.checked);
             for (j, name) in ["children", "chunks", "flat", "kept", "survivors"].iter().enumerate() {
                 gj.set_fault(F_CNT_WRAP | ((j as u32) << 25));
                 let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
@@ -5547,15 +5547,20 @@ mod tests {
                     Ok((o, rr)) => {
                         let c = rr[0].1;
                         let dlt = |a: u64, b: u64| a as i128 - b as i128;
+                        assert!(j < 4, "a wrapped survivors word passed");
+                        assert_eq!((o.survivors, o.checked, o.slices), (o0.survivors, o0.checked, o0.slices), "wrap {name}: outcome");
                         println!(
-                            "AUD2 wide wrap {name}: SILENT (Ok): outcome survivors {} checked {} slices {} (clean {} {} {}); \
+                            "wide wrap {name}: passes (telemetry only), the same outcome survivors {} checked {} slices {} (clean {} {} {}); \
                              counts - clean: children {} chunks {} flat {} kept {} survivors {} checked {}",
                             o.survivors, o.checked, o.slices, o0.survivors, o0.checked, o0.slices,
                             dlt(c.children, c0.children), dlt(c.chunks, c0.chunks), dlt(c.flat, c0.flat),
                             dlt(c.kept, c0.kept), dlt(c.survivors, c0.survivors), dlt(c.checked, c0.checked)
                         );
                     }
-                    Err(e) => println!("AUD2 wide wrap {name}: LOUD: {e:#}"),
+                    Err(e) => {
+                        assert_eq!(j, 4, "a wrapped telemetry word ({name}) failed: {e:#}");
+                        println!("wide wrap {name}: loud: {e:#}");
+                    }
                 }
             }
             let (o1, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
