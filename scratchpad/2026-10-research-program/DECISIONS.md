@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-11-29 13:35 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-11-29 14:58 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry as you did on 2026-11-25 (a line
@@ -17,8 +17,8 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
 - **Your direction for it (2026-11-25):** a `midout` mode beside `detailed` and `niceonly`, visible in `--help`,
   with a new claim endpoint and its own table on the server; the field definition not locked in yet. **The
   client half exists since 2026-11-25** on the fork branch `dev/mo-mode` (`nice_client midout`, tested end to
-  end against a development server; notes in `G2/MODE-NOTES.md`; head `e3bc4300` on 2026-11-29, which includes
-  `main`'s #269–#271; full CI matrix green); the server half is the proposal of §1.
+  end against a development server; notes in `G2/MODE-NOTES.md`; head `90d58d81` on 2026-11-29, which includes
+  `main`'s #269–#271 and the audit fixes; full CI matrix green); the server half is the proposal of §1.
 - **Pull requests in general are allowed.** Open now, all green and mergeable: #276 (the crash at bases with
   no valid residue), #277 (a `--gpu` client that finds only a software renderer), #278 (the CI check for the
   SPIR-V atomic-store trap), #279 (`just lint` fails on machines that are not x86-64, your M4 among them).
@@ -29,8 +29,7 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
   sampled slice would be reported twice; the final check kernel was compared with nothing; one hand-over
   inside the main kernel had no count; base 65's sampled comparison was weaker than base 64's. **All four are
   fixed, tested on CUDA, Vulkan and Metal, and independently reviewed (`AUD2/FIXES-NOTES.md`,
-  `AUD2/REVIEW.md`); the review's own items are done too.** The merge is in CI and goes onto `dev/mo-mode`
-  when green. The review also found that a known compiler defect of the Vulkan path was dropping one store in
+  `AUD2/REVIEW.md`); the review's own items are done too; merged into `dev/mo-mode` (`90d58d81`, CI green).** The review also found that a known compiler defect of the Vulkan path was dropping one store in
   base 65's kernel: harmless by construction, fixed; open pull request #278 is the CI check for that class.
 - **The first brute-force check at base 64 and base 65 themselves (`AUD2/BRUTE.md`):** on 1.8e10 n in sixteen
   stretches, the join's CPU reference keeps every n an independent implementation says it must, and equals an
@@ -116,8 +115,8 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
   ran slower on your card while the desktop was in use (2026-11-25). The base-65 work of the last three days
   keeps its measured gains (about 11 % of base 65's 150 days, and base 65 is still 73 % of the time to finish
   both bases), but I had ranked it above base 64 on a wrong number.
-- **What I ask: about two hours of demoux, any time from 2026-11-30** (today's audit fixes are in CI and will be
-  merged by then; the day's report says so). This is
+- **What I ask: about two hours of demoux, any time from 2026-11-30** (the audit fixes are merged; the code to
+  test is `dev/mo-mode` at `90d58d81`). This is
   no longer only a measurement: it is the test run that should come before base 64 depends on this code,
   because your card is the only 64-lane hardware and nothing added since 2026-11-25 has run at 64 lanes.
   1. **The audit's 64-lane list** (`AUD2/AUDIT.md` §6; about an hour with builds): the device tests against the

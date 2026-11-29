@@ -109,8 +109,8 @@ nothing sees.
   - Five intermediate commits (`364776b1`..`8b34cd68`) do not compile (pushed before a compile check; fixed by
     `ed701d6d`). They stay in the fork branch's history; pull requests are cut as fresh commits.
 - **Merged for CI:** `dev/mo-merge-1129` `90d58d81` = `ed701d6d` merged onto `e3bc4300`; production's
-  `cubecl_join.rs` untouched; fork CI 46267203179 and 46267205747 started 13:25 UTC; `dev/mo-mode` is
-  fast-forwarded when both are green.
+  `cubecl_join.rs` untouched; fork CI 46267203179 and 46267205747 green (14:54 UTC). **Merged:
+  `dev/mo-mode` fast-forwarded e3bc4300 → 90d58d81.**
 - eventeo today (audit, fixes, follow-up): 1.30 kWh.
 
 ## AUD.2 Second independent soundness audit of the middle-out join, at `23823929`: no way found to lose a candidate with every check passing; four gaps reproduced on a card (2026-11-29 05:46–08:15 UTC, auditor, ivory and eventeo's RTX 3060 through Vulkan and CUDA; `AUD2/BRIEF.md`, `AUD2/AUDIT.md`, `AUD2/runs/`; tests on fork `aud/mo-soundness-2` 561d97a7)

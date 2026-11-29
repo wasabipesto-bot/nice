@@ -112,6 +112,10 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **13:40 UTC, report sent** (`REPORTS/2026-11-29.md`). Spend: Vast nothing; eventeo 1.30 kWh; agents 5 on
   Opus (audit, document, fixes with its follow-up, brute-force check, review). Left for the evening: CI on the
   merge `90d58d81`, then `dev/mo-mode` moves (a background wait and a 15:45 UTC fallback).
+- **14:55 UTC, merged.** Fork CI green on `90d58d81` (device parity 46267203179, full matrix 46267205747);
+  **`dev/mo-mode` fast-forwarded e3bc4300 → 90d58d81.** The design document's header says so and points to
+  `AUD2/FIXES-NOTES.md` for the new checks until tomorrow's revision (its line numbers after the changed places
+  have moved: the map's references need `DOC_HEAD` and a re-check tomorrow).
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 

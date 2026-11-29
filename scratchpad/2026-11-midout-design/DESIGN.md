@@ -2,8 +2,11 @@
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and has
 seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-mode` at head
-`23823929` (2026-11-28; every file:line below is at that head) and the measurements recorded beside it. (On
-2026-11-29 `main` was merged into the branch, head `e3bc4300`: no middle-out file changed, so the lines hold.) The open
+`23823929` (2026-11-28; every file:line below is at that head) and the measurements recorded beside it. (Since
+then, on 2026-11-29: `main` was merged into the branch, and the fixes of a second soundness audit went in; the
+branch head is `90d58d81`. Those fixes add checks to `gpu.rs` and `gpu_wide.rs`, so line numbers after the
+changed places have moved; they are described in `…/2026-10-research-program/AUD2/FIXES-NOTES.md` until this
+document's next revision.) The open
 decisions are not repeated here; they are in `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and
 the answers already given in `DECIDED.md` beside it.*
 
