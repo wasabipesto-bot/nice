@@ -5287,6 +5287,92 @@ mod tests {
         }
     }
 
+    /// (Audit AUD2) The wide field path at the route's group size (128) against group 1 and the CPU reference, base
+    /// 65: a field and one of its groups of 128 slices drawn by splitmix64 from `AUD2_SEED` (20261129); the group
+    /// once as one group and once as groups of 1 (equal totals and counts); the first `AUD2_NCPU` (8) slices'
+    /// survivors and checked against the CPU reference, and the first `AUD2_NFN` (2) of them alone on the device
+    /// (`run_slice`) n for n.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and tens of minutes of CPU"]
+    fn aud2_wide_group128_parity() {
+        let ctx = device().expect("a device");
+        let env = |k: &str, d: u64| std::env::var(k).ok().map_or(d, |s| s.parse().unwrap());
+        let seed = env("AUD2_SEED", 20_261_129);
+        let ncpu = env("AUD2_NCPU", 8) as usize;
+        let nfn = env("AUD2_NFN", 2) as usize;
+        fn go<R: Runtime>(client: ComputeClient<R>, seed: u64, ncpu: usize, nfn: usize) {
+            let mut x = seed;
+            let mut next = || {
+                x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+                let mut z = x;
+                z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+                z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+                z ^ (z >> 31)
+            };
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let q = cn.quantum();
+            let nq = (cn.v_end() - cn.start()) / q;
+            let tn = u128::from(next()) % nq;
+            let g = (next() % 33) as usize;
+            let vs = cn.start() + tn * q;
+            let sel = g * 128..(g * 128 + 128).min(4225);
+            let gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            let opt128 = WideOptions { group: 128, cpu_check: false, cpu_threads: 0 };
+            let opt1 = WideOptions { group: 1, ..opt128 };
+            let tw = Instant::now();
+            let (o128, r128) = search_field_wide_groups(&gj, &cn, vs, q, opt128, sel.clone()).unwrap();
+            let (o1, r1) = search_field_wide_groups(&gj, &cn, vs, q, opt1, sel.clone()).unwrap();
+            assert_eq!((r128.len(), r1.len()), (1, sel.len()));
+            let c = r128[0].1;
+            println!(
+                "AUD2 wide group128 W {} seed {seed}: field t {tn} of {nq}, slices {sel:?}: group {c:?}, outcome survivors {} checked {} slices {} ({:.1} s for both runs)",
+                gj.w, o128.survivors, o128.checked, o128.slices, tw.elapsed().as_secs_f64()
+            );
+            assert_eq!((o128.survivors, o128.checked, o128.slices), (o1.survivors, o1.checked, o1.slices), "group 128 vs group 1");
+            let (mut ch, mut ck, mut fl, mut kp, mut tp) = (0u64, 0u64, 0u64, 0u64, 0u64);
+            for (_, d) in &r1 {
+                ch += d.children;
+                ck += d.chunks;
+                fl += d.flat;
+                kp += d.kept;
+                tp += d.tops;
+            }
+            assert_eq!((c.children, c.chunks, c.flat, c.kept, c.tops), (ch, ck, fl, kp, tp), "group 128 vs the sum of group 1");
+            println!("AUD2 wide group128: group 128 = sum of the groups of 1");
+            let threads = super::super::gpu::sample_threads(0);
+            let rank = gj.rank_of(r1[0].0[0]).unwrap();
+            for (i, (p, d)) in r1.iter().enumerate().take(ncpu) {
+                let pip = p[0];
+                let t0 = Instant::now();
+                let cpu = wide_cpu_slice(&cn, sh, pip, threads);
+                let ok = (d.survivors, d.checked) == (cpu.0, cpu.1.len() as u64);
+                let mut fnok = None;
+                if i < nfn {
+                    let (_, got, _) = gj.run_slice(pip, &rank).unwrap();
+                    let mut gn: Vec<u128> = got.into_iter().map(|x| x.0).collect();
+                    gn.sort_unstable();
+                    fnok = Some(gn == cpu.1);
+                }
+                println!(
+                    "AUD2 wide slice {pip}: field path survivors {} checked {}, CPU {} {}: {} ; alone n for n {:?} ({:.1} s)",
+                    d.survivors, d.checked, cpu.0, cpu.1.len(), if ok { "equal" } else { "DIFFER" }, fnok, t0.elapsed().as_secs_f64()
+                );
+                assert!(ok, "slice {pip}: field path differs from the CPU");
+                assert_ne!(fnok, Some(false), "slice {pip}: list differs from the CPU's");
+            }
+            println!("AUD2 wide group128 PASS");
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), seed, ncpu, nfn),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone(), seed, ncpu, nfn),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
     /// (Audit AUD2) The wide twin of the base-64 path's `aud2_counter_wrap`: base 65, field `AUD2_T` (77777),
     /// the first `AUD2_SLICES` (4) slices as one group, once clean and once per per-unit counter word preloaded to
     /// 2^32 − 4096 for every unit (`F_CNT_WRAP`). Prints LOUD or SILENT per word.

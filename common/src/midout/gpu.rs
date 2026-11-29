@@ -4693,6 +4693,95 @@ mod tests {
         }
     }
 
+    /// (Audit AUD2) The field path at the route's group size (128) against group 1 and the CPU reference: a field
+    /// and one of its 32 groups of 128 slices drawn by splitmix64 from `AUD2_SEED` (20261129); the group run once
+    /// as one group of 128 and once as 128 groups of 1 (equal totals and counts); each of the first `AUD2_NCPU`
+    /// (128) slices' survivors and checked from the group-1 run against the CPU reference; the first `AUD2_NFN` (8)
+    /// slices also run alone on the device (`run_slice_dev`), their prefiltered lists against the CPU's n for n.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and up to an hour of CPU"]
+    fn aud2_group128_parity() {
+        let ctx = device().expect("a device");
+        let env = |k: &str, d: u64| std::env::var(k).ok().map_or(d, |s| s.parse().unwrap());
+        let seed = env("AUD2_SEED", 20_261_129);
+        let ncpu = env("AUD2_NCPU", 128) as usize;
+        let nfn = env("AUD2_NFN", 8) as usize;
+        let mut x = seed;
+        let mut next = || {
+            x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            let mut z = x;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            z ^ (z >> 31)
+        };
+        let tn = u128::from(next() % 262_144);
+        let g = (next() % 32) as usize;
+        let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
+        let q = cn.quantum();
+        let vs = cn.start() + tn * q;
+        let sel = g * 128..g * 128 + 128;
+        macro_rules! go {
+            ($client:expr) => {{
+                let gj = GpuJoin::new($client, Caps::b64(63)).unwrap();
+                let opt128 = GpuOptions { group: 128, host_threads: 1, device_tops: true, cpu_check: false, cpu_threads: 0 };
+                let opt1 = GpuOptions { group: 1, ..opt128 };
+                let tw = Instant::now();
+                let (o128, r128) = search_field_groups(&gj, &cn, vs, q, opt128, sel.clone()).unwrap();
+                let (o1, r1) = search_field_groups(&gj, &cn, vs, q, opt1, sel.clone()).unwrap();
+                assert_eq!((r128.len(), r1.len()), (1, 128));
+                let c = r128[0].1;
+                println!(
+                    "AUD2 group128 W {} seed {seed}: field t {tn}, slices {sel:?} (pips {}..{}): group 128 {c:?}, outcome survivors {} checked {} slices {} ({:.1} s for both runs)",
+                    gj.w, r128[0].0[0], r128[0].0[127], o128.survivors, o128.checked, o128.slices, tw.elapsed().as_secs_f64()
+                );
+                assert_eq!((o128.survivors, o128.checked, o128.slices), (o1.survivors, o1.checked, o1.slices), "group 128 vs group 1");
+                let (mut ch, mut ck, mut fl, mut kp, mut tp, mut ts) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
+                for (_, d) in &r1 {
+                    ch += d.children;
+                    ck += d.chunks;
+                    fl += d.flat;
+                    kp += d.kept;
+                    tp += d.tops;
+                    ts += d.tested;
+                }
+                assert_eq!((c.children, c.chunks, c.flat, c.kept, c.tops, c.tested), (ch, ck, fl, kp, tp, ts), "group 128 vs the sum of group 1");
+                println!("AUD2 group128: group 128 = sum of 128 groups of 1 (survivors, checked, slices, children, chunks, flat, kept, tops, tested)");
+                let threads = sample_threads(0);
+                let rank = slice_tops(r1[0].0[0], gj.roots()).rank;
+                let (mut nok, mut nfok) = (0usize, 0usize);
+                for (i, (p, d)) in r1.iter().enumerate().take(ncpu) {
+                    let pip = p[0];
+                    let t0 = Instant::now();
+                    let cpu = cpu_slice(&cn, pip, threads);
+                    let ok = (d.survivors, d.checked) == (cpu.0, cpu.1);
+                    let mut fnok = None;
+                    if i < nfn {
+                        let (_, mut got, _) = gj.run_slice_dev(pip, &rank, usize::MAX).unwrap();
+                        got.sort_unstable();
+                        fnok = Some(got == cpu.2);
+                    }
+                    println!(
+                        "AUD2 slice {pip}: field path survivors {} checked {}, CPU {} {}: {} ; alone n for n {:?} ({:.1} s)",
+                        d.survivors, d.checked, cpu.0, cpu.1, if ok { "equal" } else { "DIFFER" }, fnok, t0.elapsed().as_secs_f64()
+                    );
+                    assert!(ok, "slice {pip}: field path differs from the CPU");
+                    assert_ne!(fnok, Some(false), "slice {pip}: prefiltered list differs from the CPU's");
+                    nok += 1;
+                    nfok += usize::from(fnok == Some(true));
+                }
+                println!("AUD2 group128 PASS: {nok} slices' counts and {nfok} lists n for n equal the CPU's");
+            }};
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go!(client.clone()),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go!(client.clone()),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
     /// A field of the coordinate `(4, 8, 5)` (digits 5–7 fixed) is searched exactly: run through the
     /// field path one slice per group, every slice's counts (children, chunks, flat, survivors, checked, tops)
     /// equal those of the same slice run through the `(4, 9, 6)` fields that hold it (each such field's 64
