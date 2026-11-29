@@ -4283,7 +4283,7 @@ impl<R: Runtime> WideJoin<R> {
         let mut tk = Vec::new();
         let mut v = Vec::new();
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(&ws, bi, &cnt, false, !probe);
+            let mut t = self.queue_batch(&ws, bi, &cnt, false, probe.is_none());
             if bi == 0 {
                 t.tstat = Some(ws.tstat.clone());
                 t.head = Some(WHead {
