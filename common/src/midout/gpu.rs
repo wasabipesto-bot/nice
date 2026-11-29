@@ -2214,13 +2214,20 @@ mod dtops {
             lcnt[0usize] = 0u32;
         }
         let live = i < min(tstat[0usize], cap);
-        // positive evidence: rows written (= tstat[0])
-        let rows = plane_sum(select(live, 1u32, 0u32));
+        let mut xm = 0u64;
+        if live {
+            xm = tmask[i as usize];
+        }
+        // positive evidence: rows written (= tstat[0]). A top with an empty mask has no digit to pad its row with
+        // (its first digit would be 64, which spills into the next 6-bit field and reads as digits 0 and 1): its row
+        // is not counted, so the rows law fails loudly. Unreachable at base 64: n²'s digit 25 and n³'s digit 37
+        // would both have to change inside one 2^24-wide top interval.
+        let rows = plane_sum(select(live && xm != 0u64, 1u32, 0u32));
         if UNIT_POS_PLANE == 0u32 && rows > 0u32 {
             acc[A_TDIG].fetch_add(rows);
         }
         if live {
-            let mut x = tmask[i as usize];
+            let mut x = xm;
             let first = x.trailing_zeros();
             let mut dw = Array::<u32>::new(4usize);
             #[unroll]
@@ -3438,6 +3445,12 @@ impl<R: Runtime> GpuJoin<R> {
             "middle-out: slice {} has a job of {} probes > 2·{PMAX}",
             st.pip,
             st.maxprobe
+        );
+        // `tdigz` pads a top's digits with its first one: an empty mask has none (see `tdigz2_kernel`)
+        ensure!(
+            st.tmask.iter().all(|&m| m != 0),
+            "middle-out: slice {} has a top with an empty mask",
+            st.pip
         );
         let nt = ntops.max(1);
         let tm = unsafe {
