@@ -2984,9 +2984,9 @@ pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
 /// survivors, every count unchanged away from the range's ends.
 #[allow(dead_code)] // set by the audit's tests only
 pub(crate) const F_CHECK_N: u32 = 1 << 28;
-/// (audit AUD2, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun: a defect
-/// of the field run's context that keeps every survivor count.
-#[allow(dead_code)] // set by the audit's tests only
+/// (tests, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun: a defect of
+/// the field run's context that keeps every survivor count.
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_PF_FIELD: u32 = 1 << 29;
 
 /// The parents' shared lists of a field: one per value of the slices' digits [f0, k − 2) (`keys`), the roots
@@ -3824,13 +3824,13 @@ impl<R: Runtime> WideJoin<R> {
         self.queue_done(&ws.acc, cnt);
     }
 
-    /// Synchronise and check every account of a group; with `per_slice`, each slice's own (pip, survivors) of
-    /// this run is pushed (the sampled check's first half).
+    /// Synchronise and check every account of a group; with `per_slice`, each slice's own (pip, survivors,
+    /// checked) of this run is pushed (the sampled check's first half).
     fn finish_group(
         &self,
         cnt: &Handle,
         tickets: &[WTicket],
-        mut per_slice: Option<&mut Vec<(u64, u64)>>,
+        mut per_slice: Option<&mut Vec<(u64, u64, u64)>>,
     ) -> Result<WCounts> {
         self.sync()?;
         if self.stop != 6 {
@@ -3892,7 +3892,7 @@ impl<R: Runtime> WideJoin<R> {
         let mut listed = 0u64;
         let mut clipped = 0u64;
         // per ticket: (parents listed, its slice's tops (certified, listed) if first, survivors in range)
-        let mut per: Vec<(u32, Option<(u32, u32)>, u64)> = Vec::with_capacity(tickets.len());
+        let mut per: Vec<(u32, Option<(u32, u32)>, u64, u64)> = Vec::with_capacity(tickets.len());
         let mut accs = Vec::new();
         for t in tickets {
             let n = next()?[0];
@@ -3963,7 +3963,7 @@ impl<R: Runtime> WideJoin<R> {
             listed += u64::from(es[2]);
             clipped += u64::from(es[3]) + u64::from(ran[2]);
             dc.checked += u64::from(ran[0] - ran[2]);
-            per.push((st[0], ntops, u64::from(es[2] - es[3] - ran[2])));
+            per.push((st[0], ntops, u64::from(es[2] - es[3] - ran[2]), u64::from(ran[0] - ran[2])));
         }
         ensure!(
             listed == dc.survivors,
@@ -4000,7 +4000,11 @@ impl<R: Runtime> WideJoin<R> {
             };
             self.check_slice(head, &a, &l5, jobs, ntops, per[i].0)?;
             if let Some(ps) = per_slice.as_deref_mut() {
-                ps.push((head.pip, per[i..j].iter().map(|x| x.2).sum()));
+                ps.push((
+                    head.pip,
+                    per[i..j].iter().map(|x| x.2).sum(),
+                    per[i..j].iter().map(|x| x.3).sum(),
+                ));
             }
             heads += 1;
             i = j;
@@ -4270,8 +4274,8 @@ pub(crate) fn wide_cpu_slice(
     (cn.survivors, v)
 }
 
-/// The sampled check's device half: the field run's own survivors of slice `pip` (`in_field`, if recorded), then
-/// the slice again alone on the device (key `rank`), its survivors n for n, against the CPU's.
+/// The sampled check's device half: the field run's own survivors and checked of slice `pip` (`in_field`, if
+/// recorded), then the slice again alone on the device (key `rank`), its survivors n for n, against the CPU's.
 ///
 /// # Errors
 /// Any difference, or a failed account of the device run.
@@ -4279,14 +4283,16 @@ pub(crate) fn wide_sample_compare<R: Runtime>(
     gj: &WideJoin<R>,
     pip: u64,
     rank: &[u32; 8],
-    in_field: Option<u64>,
+    in_field: Option<(u64, u64)>,
     cpu: &(u64, Vec<u128>),
 ) -> Result<()> {
-    if let Some(s) = in_field {
+    if let Some((s, c)) = in_field {
         ensure!(
-            s == cpu.0,
-            "middle-out wide: sampled CPU check of slice {pip}: the field run counted survivors {s}, CPU {}",
-            cpu.0
+            s == cpu.0 && c == cpu.1.len() as u64,
+            "middle-out wide: sampled CPU check of slice {pip}: the field run counted survivors {s} checked {c}, \
+             CPU survivors {} checked {}",
+            cpu.0,
+            cpu.1.len()
         );
     }
     let (dc, got, _) = gj.run_slice(pip, rank)?;
@@ -4503,7 +4509,7 @@ fn run_field_wide<R: Runtime>(
             .map_err(|_| anyhow!("middle-out wide: the sampled CPU check panicked"))?;
         tm.cpu_wait = tw.elapsed().as_secs_f64();
         tm.cpu_check = tcpu;
-        let in_field = per_slice.iter().find(|x| x.0 == pip).map(|x| x.1);
+        let in_field = per_slice.iter().find(|x| x.0 == pip).map(|x| (x.1, x.2));
         ensure!(
             in_field.is_some(),
             "middle-out wide: the sampled slice {pip} has no count from the field run"
@@ -5432,16 +5438,17 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) A defect of the field run's context that keeps the survivor counts (`F_PF_FIELD`: the prefilter
-    /// drops ~1/1024 of the survivors in the field run only, not in the sampled slice's rerun): the first
-    /// `AUD2_SLICES` (65) slices of base-65 field `AUD2_T` (77777), one group, the sampled check on: Ok or the error.
+    /// A defect of the field run's context that keeps the survivor counts (`F_PF_FIELD`: the prefilter drops
+    /// ~1/1024 of the survivors in the field run only, not in the sampled slice's rerun) is loud: the first
+    /// `MIDOUT_SLICES` (65) slices of base-65 field `MIDOUT_T` (77777), one group, the sampled check on, must fail
+    /// on the sampled slice's checked count from the field run.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and a minute of CPU"]
-    fn aud2_wide_field_only_unseen() {
+    fn wide_field_only_defect_is_loud() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(65, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(65, |s| s.parse().unwrap());
         fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
             let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
             let sh = Shape::for_coord(&cn);
@@ -5449,15 +5456,20 @@ mod tests {
             let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
             let opt = WideOptions { group: nsl, cpu_check: true, cpu_threads: 0 };
             let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            println!("wide clean, {nsl} slices of field {tn}: survivors {} checked {}", o0.survivors, o0.checked);
             gj.set_fault(F_PF_FIELD);
             let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
             gj.set_fault(0);
             match r {
-                Ok((o, _)) => println!(
-                    "AUD2 wide F_PF_FIELD, {nsl} slices of field {tn}, sampled check on: SILENT (Ok): survivors {} checked {} ({} against clean)",
+                Ok((o, _)) => panic!(
+                    "F_PF_FIELD passed: survivors {} checked {} ({} against clean)",
                     o.survivors, o.checked, o.checked as i128 - o0.checked as i128
                 ),
-                Err(e) => println!("AUD2 wide F_PF_FIELD: LOUD: {e:#}"),
+                Err(e) => {
+                    let e = format!("{e:#}");
+                    println!("wide F_PF_FIELD: loud: {e}");
+                    assert!(e.contains("the field run counted"), "loud, but not by the in-field count: {e}");
+                }
             }
         }
         match &ctx {

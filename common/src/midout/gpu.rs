@@ -2812,8 +2812,8 @@ pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
 /// check then rebuilds and tests other n than the survivors (P wrong in digit 5), every count unchanged.
 #[allow(dead_code)] // set by the audit's tests only
 pub(crate) const F_CHECK_N: u32 = 1 << 28;
-/// (audit AUD2, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun.
-#[allow(dead_code)] // set by the audit's tests only
+/// (tests, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun.
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_PF_FIELD: u32 = 1 << 29;
 
 impl<R: Runtime> GpuJoin<R> {
@@ -4874,15 +4874,16 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) The base-64 twin of `aud2_wide_field_only_unseen` (`F_PF_FIELD`: the prefilter wrong in the field
-    /// run only): the first `AUD2_SLICES` (64) slices of field `AUD2_T` (77777), one group, the sampled check on.
+    /// A defect of the field run's context that keeps the survivor counts (`F_PF_FIELD`: the prefilter wrong in
+    /// the field run only) is loud: the first `MIDOUT_SLICES` (64) slices of field `MIDOUT_T` (77777), one group,
+    /// the sampled check on, must fail on the sampled slice's checked count from the field run.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
-    fn aud2_field_only_seen() {
+    fn field_only_defect_is_loud() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(64, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(64, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
@@ -4890,15 +4891,20 @@ mod tests {
                 let mut gj = GpuJoin::new($client, Caps::b64(63)).unwrap();
                 let opt = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: true, cpu_threads: 0 };
                 let (o0, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+                println!("clean, {nsl} slices of field {tn}: survivors {} checked {}", o0.survivors, o0.checked);
                 gj.set_fault(F_PF_FIELD);
                 let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
                 gj.set_fault(0);
                 match r {
-                    Ok((o, _)) => println!(
-                        "AUD2 narrow F_PF_FIELD, {nsl} slices of field {tn}, sampled check on: SILENT (Ok): survivors {} checked {} ({} against clean)",
+                    Ok((o, _)) => panic!(
+                        "F_PF_FIELD passed: survivors {} checked {} ({} against clean)",
                         o.survivors, o.checked, o.checked as i128 - o0.checked as i128
                     ),
-                    Err(e) => println!("AUD2 narrow F_PF_FIELD: LOUD: {e:#}"),
+                    Err(e) => {
+                        let e = format!("{e:#}");
+                        println!("F_PF_FIELD: loud: {e}");
+                        assert!(e.contains("the field run counted"), "loud, but not by the in-field count: {e}");
+                    }
                 }
             }};
         }
