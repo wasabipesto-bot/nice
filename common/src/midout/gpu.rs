@@ -149,8 +149,7 @@ pub const MAXPOP: u32 = 17;
 const SLAB: u32 = 256;
 /// Slice words in shared memory.
 const SLW: u32 = 2080;
-/// Counter layout: 64 units × 5 (children, chunks, flat, kept, surv), then extras.
-const C_LSLOTS: usize = 320;
+/// Counter layout: 64 units × 5 (children, chunks, flat, kept, surv), then extras (word 320 unused).
 const C_ERR_PLANE: usize = 321;
 const C_ERR_PMAX: usize = 322;
 const C_ERR_SLAB: usize = 323;
@@ -212,8 +211,8 @@ const NICE_STRIDE: usize = 4;
 #[allow(unused_assignments)]
 mod kernels {
     use super::{
-        A_CHILD, A_JOBS, A_PROBES, C_ERR_CLST, C_ERR_IDX, C_ERR_PLANE, C_ERR_PMAX, C_ERR_SLAB,
-        C_LSLOTS, M, MAXPOP, NT, PMAX, SLAB, SLW,
+        A_CHILD, A_JOBS, A_PROBES, C_ERR_CLST, C_ERR_IDX, C_ERR_PLANE, C_ERR_PMAX, C_ERR_SLAB, M,
+        MAXPOP, NT, PMAX, SLAB, SLW,
     };
     use cubecl::prelude::*;
 
@@ -421,7 +420,6 @@ mod kernels {
         let mut my_children = 0u32;
         let mut my_chunks = 0u32;
         let mut my_flat = 0u32;
-        let mut my_lslots = 0u32;
         let mut slab_id = 0u32;
         let mut slab_used = 256u32; // = SLAB (a literal: a const would be a comptime value); full: the first record allocates
         let mut have_slab = false;
@@ -762,9 +760,6 @@ mod kernels {
                             wlo[h as usize] = !alo & vlo & kmask;
                             whi[h as usize] = !ahi & vhi & kmask;
                         }
-                        if t == 0u32 {
-                            my_lslots += min(32u32, nlist - e0) * nch;
-                        }
                         let nza = (wlo[0usize] | whi[0usize]) != 0u32;
                         let nzb = (wlo[1usize] | whi[1usize]) != 0u32;
                         {
@@ -894,7 +889,6 @@ mod kernels {
         }
         if t == 0u32 {
             cnt[(d * 5u32 + 2u32) as usize].fetch_add(my_flat);
-            cnt[C_LSLOTS].fetch_add(my_lslots);
             // positive evidence: this instance reached its end
             acc[A_JOBS].fetch_add(1u32);
         }
@@ -4257,7 +4251,12 @@ fn field_run<R: Runtime>(
         "middle-out device path: shape (4, 10) only"
     );
     sh.fits(coord)?;
-    // the per-unit counters are u32 per group: about 900 slices of the largest observed flat count wrap them
+    // The per-unit counters are u32 words summed over a group's slices. Only `survivors` (d·5 + 4) enters an
+    // account (the conservation law against the bits the prefilter read, and the outcome), and a wrap of it is
+    // loud; `children`, `chunks`, `flat` and `kept` are telemetry only (`DevCounts`; the per-slice accounts use
+    // `A_CHILD` and the like), so a wrap of one passes every check and gives `device_counts` a wrong number.
+    // Largest measured per unit in a real group of 128 (RTX 3060, field 32574): flat 507.7M (8.5× below 2^32,
+    // ~4.2× at 256), kept 246M (17×; ~8.5× at 256), children ~68M (63×), survivors 23.9M (180×).
     ensure!(
         (1..=256).contains(&opt.group),
         "middle-out: group of {} slices (1-256)",

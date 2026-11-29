@@ -142,8 +142,7 @@ pub const PMAX: u32 = 576;
 const SLAB: u32 = 256;
 /// The largest base: a mask's digits 64.. fit the 7 bits above r mod b^f0.
 pub const MAXB: u32 = 70;
-/// Counter layout: units × 5 (children, chunks, flat, kept, surv), then extras.
-const C_LSLOTS: usize = 360;
+/// Counter layout: units × 5 (children, chunks, flat, kept, surv), then extras (word 360 unused).
 const C_ERR_PLANE: usize = 361;
 const C_ERR_PMAX: usize = 362;
 const C_ERR_SLAB: usize = 363;
@@ -206,7 +205,7 @@ const RF_BITS: u32 = 25;
 mod wk {
     use super::{
         A_CHILD, A_JOBS, A_PROBES, C_ERR_CLASS, C_ERR_CLST, C_ERR_PLANE, C_ERR_PMAX, C_ERR_SLAB,
-        C_JOBS, C_LSLOTS, NT, PMAX, RF_BITS, SLAB, TDW,
+        C_JOBS, NT, PMAX, RF_BITS, SLAB, TDW,
     };
     use cubecl::prelude::*;
 
@@ -461,7 +460,6 @@ mod wk {
         let mut my_children = 0u32;
         let mut my_chunks = 0u32;
         let mut my_flat = 0u32;
-        let mut my_lslots = 0u32;
         let mut slab_id = 0u32;
         let mut slab_used = 256u32;
         let mut have_slab = false;
@@ -794,9 +792,6 @@ mod wk {
                         wlo[h as usize] = !alo & vlo & kmask;
                         whi[h as usize] = !ahi & vhi & kmask;
                     }
-                    if t == 0u32 {
-                        my_lslots += min(32u32, nlist - e0) * nch;
-                    }
                     let nza = (wlo[0usize] | whi[0usize]) != 0u32;
                     let nzb = (wlo[1usize] | whi[1usize]) != 0u32;
                     let na = plane_count(nza, w);
@@ -917,7 +912,6 @@ mod wk {
         }
         if t == 0u32 {
             cnt[(d * 5u32 + 2u32) as usize].fetch_add(my_flat);
-            cnt[C_LSLOTS].fetch_add(my_lslots);
             cnt[C_JOBS].fetch_add(1u32);
             // positive evidence: this instance reached its end
             acc[A_JOBS].fetch_add(1u32);
@@ -4403,6 +4397,11 @@ fn run_field_wide<R: Runtime>(
         k: gj.wb.k,
     };
     ensure!(coord.b() == gj.wb.b, "middle-out wide: base mismatch");
+    // The per-unit counters are u32 words summed over a group's slices: only `survivors` (d·5 + 4) enters an
+    // account (a wrap of it is loud); `children`, `chunks`, `flat` and `kept` are telemetry only (a wrap passes
+    // every check and gives `device_counts` a wrong number). Measured at base 65 in a real group of 128 (RTX
+    // 3060): flat 532M per unit on average (8.1× below 2^32; the largest unit ~640M, ~6.7×, and ~3.4× at 256,
+    // estimated), kept ~330M (13×; 6.5× at 256), children ~83M (52×), survivors ~39M (110×).
     ensure!(
         (1..=256).contains(&opt.group),
         "middle-out wide: group of {} slices (1-256)",
