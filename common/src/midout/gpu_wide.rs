@@ -2974,9 +2974,9 @@ pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_T5_SPLIT | F_EXP_SPLIT | F_
 pub(crate) const F_CNT_WRAP: u32 = 1 << 24;
 #[allow(dead_code)] // set by the audit's tests only
 pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
-/// (audit AUD2, host only) `wcheck` is given the lowest lead plus one: it rebuilds and tests other n than the
+/// (tests, host only) `wcheck` is given the lowest lead plus one: it rebuilds and tests other n than the
 /// survivors, every count unchanged away from the range's ends.
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_CHECK_N: u32 = 1 << 28;
 /// (tests, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun: a defect of
 /// the field run's context that keeps every survivor count.
@@ -3650,7 +3650,7 @@ impl<R: Runtime> WideJoin<R> {
     }
 
     /// Queue one launch batch of a prepared slice.
-    fn queue_batch(&self, ws: &WSlice, bi: usize, cnt: &Handle, field: bool) -> WTicket {
+    fn queue_batch(&self, ws: &WSlice, bi: usize, cnt: &Handle, field: bool, check: bool) -> WTicket {
         let (c0, _c1, jobs, nj) = &self.batches[bi];
         let wb = &self.wb;
         let c = &self.client;
@@ -3737,41 +3737,10 @@ impl<R: Runtime> WideJoin<R> {
                     self.emul,
                 );
             }
-            if self.upto(6) {
-                wp::wcheck_kernel::launch_unchecked::<R>(
-                    c,
-                    CubeCount::Static(CHECK_CUBES, 1, 1),
-                    CubeDim::new_1d(CHECK_WG),
-                    a(&self.surv, 2 * self.scap as usize),
-                    a(&scount, 1),
-                    a(&ws.thdh, nt),
-                    a(&ws.pipd, npd),
-                    a(&self.nice_out, self.caps.nice as usize * NICE_STRIDE),
-                    a(&self.nice_count, 1),
-                    a(&ran, 3),
-                    a(
-                        &self.pr,
-                        if self.caps.probe {
-                            self.scap as usize
-                        } else {
-                            1
-                        },
-                    ),
-                    self.scap,
-                    self.caps.nice,
-                    wb.nlead,
-                    wb.hlo + u32::from(self.fault & F_CHECK_N != 0),
-                    ws.pip as u32,
-                    a(&self.clip_h, 6),
-                    wb.b,
-                    wb.f0,
-                    wb.k,
-                    wb.l,
-                    wb.s2,
-                    wb.s3,
-                    self.caps.probe,
-                );
-            }
+        }
+        if check {
+            let n = if self.caps.probe { self.scap as usize } else { 1 };
+            self.queue_check(ws, &scount, &ran, &self.pr, n, self.caps.probe);
         }
         WTicket {
             jobs: if self.upto(3) { *nj } else { 0 },
@@ -3781,6 +3750,46 @@ impl<R: Runtime> WideJoin<R> {
             est,
             tstat: None,
             head: None,
+        }
+    }
+
+    /// Queue the check over a batch's list (`scount` entries of `surv`), its accounts into `ran`; with `probe`,
+    /// entry i's distinct digits into `pr[i]` (`pr` of `pr_len` words, at least the list's length).
+    fn queue_check(&self, ws: &WSlice, scount: &Handle, ran: &Handle, pr: &Handle, pr_len: usize, probe: bool) {
+        if !self.upto(6) {
+            return;
+        }
+        let wb = &self.wb;
+        let nt = self.caps.tops as usize;
+        let npd = (wb.k - 1 - wb.f0) as usize;
+        let a = |h: &Handle, n: usize| unsafe { ArrayArg::from_raw_parts(h.clone(), n.max(1)) };
+        unsafe {
+            wp::wcheck_kernel::launch_unchecked::<R>(
+                &self.client,
+                CubeCount::Static(CHECK_CUBES, 1, 1),
+                CubeDim::new_1d(CHECK_WG),
+                a(&self.surv, 2 * self.scap as usize),
+                a(scount, 1),
+                a(&ws.thdh, nt),
+                a(&ws.pipd, npd),
+                a(&self.nice_out, self.caps.nice as usize * NICE_STRIDE),
+                a(&self.nice_count, 1),
+                a(ran, 3),
+                a(pr, pr_len),
+                self.scap,
+                self.caps.nice,
+                wb.nlead,
+                wb.hlo + u32::from(self.fault & F_CHECK_N != 0),
+                ws.pip as u32,
+                a(&self.clip_h, 6),
+                wb.b,
+                wb.f0,
+                wb.k,
+                wb.l,
+                wb.s2,
+                wb.s3,
+                probe,
+            );
         }
     }
 
@@ -3802,7 +3811,7 @@ impl<R: Runtime> WideJoin<R> {
     fn queue_slice(&self, pip: u64, rankh: &Handle, cnt: &Handle, out: &mut Vec<WTicket>) {
         let ws = self.queue_prep(pip, rankh, true);
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(&ws, bi, cnt, true);
+            let mut t = self.queue_batch(&ws, bi, cnt, true, true);
             if bi == 0 {
                 t.tstat = Some(ws.tstat.clone());
                 t.head = Some(WHead {
@@ -4146,19 +4155,27 @@ impl<R: Runtime> WideJoin<R> {
         pip: u64,
         rank: &[u32; 8],
     ) -> Result<(WCounts, Vec<(u128, u32)>, Vec<(u32, u64, u32)>)> {
-        self.run_slice_with(pip, rank, false)
+        Ok(self.run_slice_with(pip, rank, false, false)?.0)
     }
 
     /// [`WideJoin::run_slice`], with `shared` the parents from the slice's shared list when one is built (tests).
+    /// With `probe` (the sampled check, on a join without `caps.probe`), each batch's check runs in its probe mode
+    /// into a buffer of the batch's list length, and every entry's distinct digits from the check are compared with
+    /// the host's (`arith::unique_digits` of the n the host rebuilds from the entry); the second value is the number
+    /// of entries compared.
     ///
     /// # Errors
-    /// Device errors or a failed account.
+    /// Device errors, a failed account, or (with `probe`) an entry the check judged otherwise than the host.
+    #[allow(clippy::type_complexity)]
     fn run_slice_with(
         &self,
         pip: u64,
         rank: &[u32; 8],
         shared: bool,
-    ) -> Result<(WCounts, Vec<(u128, u32)>, Vec<(u32, u64, u32)>)> {
+        probe: bool,
+    ) -> Result<((WCounts, Vec<(u128, u32)>, Vec<(u32, u64, u32)>), u64)> {
+        let probe = probe && !self.caps.probe;
+        let mut compared = 0u64;
         let cnt = self.mk(vec![0u32; NCNT]);
         let rankh = self.mk(rank.to_vec());
         let ws = self.queue_prep(pip, &rankh, shared);
@@ -4179,7 +4196,7 @@ impl<R: Runtime> WideJoin<R> {
         let mut tk = Vec::new();
         let mut v = Vec::new();
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(&ws, bi, &cnt, false);
+            let mut t = self.queue_batch(&ws, bi, &cnt, false, !probe);
             if bi == 0 {
                 t.tstat = Some(ws.tstat.clone());
                 t.head = Some(WHead {
@@ -4198,6 +4215,37 @@ impl<R: Runtime> WideJoin<R> {
                 self.scap
             );
             let list = self.rd(&self.surv)?;
+            if probe {
+                // the batch's list is known now: the check in its probe mode, one distinct-digit count per entry
+                let prh = self.mk(vec![0u32; n.max(1)]);
+                self.queue_check(&ws, &t.scount, &t.ran, &prh, n, true);
+                self.sync()?;
+                let pr = self.rd(&prh)?;
+                let mut bad = 0usize;
+                let mut first = None;
+                for i in 0..n {
+                    let ix = thd[list[2 * i] as usize];
+                    let nn = self.wb.n_of(pip, ix, list[2 * i + 1]);
+                    let inr = nn >= self.wb.start && nn < self.wb.end;
+                    let ok = if pr[i] == u32::MAX {
+                        !inr
+                    } else {
+                        inr && pr[i] == super::arith::unique_digits(nn, self.wb.b).0
+                    };
+                    if !ok {
+                        bad += 1;
+                        first.get_or_insert((nn, pr[i]));
+                    }
+                }
+                ensure!(
+                    bad == 0,
+                    "middle-out wide: sampled check of slice {pip}: the final check judged {bad} of {n} entries \
+                     otherwise than the host (first: n {:?}, the check's distinct digits {:?})",
+                    first.map(|x| x.0),
+                    first.map(|x| x.1)
+                );
+                compared += n as u64;
+            }
             let pr = if self.caps.probe {
                 self.rd(&self.pr)?
             } else {
@@ -4221,7 +4269,7 @@ impl<R: Runtime> WideJoin<R> {
         }
         self.queue_done(&ws.acc, &cnt);
         let dc = self.finish_group(&cnt, &tk, None)?;
-        Ok((dc, v, tops))
+        Ok(((dc, v, tops), compared))
     }
 
     /// The nice numbers the check has written so far, ascending.
@@ -4269,7 +4317,8 @@ pub(crate) fn wide_cpu_slice(
 }
 
 /// The sampled check's device half: the field run's own survivors and checked of slice `pip` (`in_field`, if
-/// recorded), then the slice again alone on the device (key `rank`), its survivors n for n, against the CPU's.
+/// recorded), then the slice again alone on the device (key `rank`), its survivors n for n, against the CPU's,
+/// with its check in probe mode: every entry's distinct digits from the check against the host's.
 ///
 /// # Errors
 /// Any difference, or a failed account of the device run.
@@ -4289,7 +4338,7 @@ pub(crate) fn wide_sample_compare<R: Runtime>(
             cpu.1.len()
         );
     }
-    let (dc, got, _) = gj.run_slice(pip, rank)?;
+    let ((dc, got, _), _) = gj.run_slice_with(pip, rank, false, true)?;
     let mut gn: Vec<u128> = got.into_iter().map(|x| x.0).collect();
     gn.sort_unstable();
     ensure!(
@@ -4768,7 +4817,7 @@ mod tests {
                     );
                     let t0 = Instant::now();
                     let rank = gj.rank_of(pip).unwrap();
-                    let (dc, mut got, tops) = gj.run_slice_with(pip, &rank, share).unwrap();
+                    let (dc, mut got, tops) = gj.run_slice_with(pip, &rank, share, false).unwrap().0;
                     if share {
                         let used = gj.anc.lock().expect("anc").used;
                         println!("slice {pip}: parents from the shared list ({} of {} roots)", gj.anc_for(pip).unwrap().1, gj.nrf);
@@ -5026,7 +5075,7 @@ mod tests {
                 .count();
             for pip in (0..npip).filter(|&p| ch.contains(&gj.anc_key(p))) {
                 let rank = gj.rank_of(pip).unwrap();
-                let (dc, v, _) = gj.run_slice_with(pip, &rank, true).unwrap();
+                let (dc, v, _) = gj.run_slice_with(pip, &rank, true, false).unwrap().0;
                 assert_eq!(dc.checked, v.len() as u64);
                 surv += dc.survivors;
                 for (n, u) in v {
@@ -5384,48 +5433,38 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) The wide twin of `aud2_check_input_unseen`: with `F_CHECK_N` (`wcheck` tests other n than the
-    /// survivors) (1) the field path over the first `AUD2_SLICES` (65) slices of base-65 field `AUD2_T` (77777),
-    /// one group, the sampled check on, returns Ok with the clean counts; (2) in probe mode, on slice 717171717,
-    /// the check's distinct-digit count differs from the host's on the survivors (control: 0 without the fault).
+    /// A wrong input to the final check is loud through the field path: with `F_CHECK_N` (`wcheck` tests other n
+    /// than the survivors, every count kept) the first `MIDOUT_SLICES` (65) slices of base-65 field `MIDOUT_T`
+    /// (77777), one group, the sampled check on, must fail on the sampled slice's rerun, whose check runs in probe
+    /// mode against the host's distinct digits.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and minutes of CPU"]
-    fn aud2_wide_check_input_unseen() {
+    fn wide_check_input_defect_is_loud() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(65, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(65, |s| s.parse().unwrap());
         fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
             let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
             let sh = Shape::for_coord(&cn);
             let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
-            let mut gj = WideJoin::new(client.clone(), WideCaps::for_base(65), &cn, sh).unwrap();
+            let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
             let opt = WideOptions { group: nsl, cpu_check: true, cpu_threads: 0 };
             let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            println!("wide clean, {nsl} slices of field {tn}: survivors {} checked {}", o0.survivors, o0.checked);
             gj.set_fault(F_CHECK_N);
             let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
             gj.set_fault(0);
             match r {
-                Ok((o, _)) => println!(
-                    "AUD2 wide F_CHECK_N field path, {nsl} slices of field {tn}, sampled check on: SILENT (Ok): survivors {} checked {} slices {} nice {:?} (clean {} {} {})",
-                    o.survivors, o.checked, o.slices, o.nice, o0.survivors, o0.checked, o0.slices
+                Ok((o, _)) => panic!(
+                    "F_CHECK_N passed: survivors {} checked {} slices {} nice {:?}",
+                    o.survivors, o.checked, o.slices, o.nice
                 ),
-                Err(e) => println!("AUD2 wide F_CHECK_N field path: LOUD: {e:#}"),
-            }
-            drop(gj);
-            let pip = 717_171_717u64;
-            for fault in [0u32, F_CHECK_N] {
-                let mut caps = WideCaps::for_base(65);
-                caps.probe = true;
-                let mut pj = WideJoin::new(client.clone(), caps, &cn, sh).unwrap();
-                pj.set_fault(fault);
-                let rank = pj.rank_of(pip).unwrap();
-                let (dc, got, _) = pj.run_slice(pip, &rank).unwrap();
-                let bad = got.iter().filter(|(n, u)| unique_digits(*n, 65).0 != *u).count();
-                println!(
-                    "AUD2 wide probe mode, slice {pip}, fault {fault}: checked {} entries, the check's distinct digits differ from the host's on {bad}",
-                    dc.checked
-                );
+                Err(e) => {
+                    let e = format!("{e:#}");
+                    println!("wide F_CHECK_N: loud: {e}");
+                    assert!(e.contains("the final check"), "loud, but not by the check's probe: {e}");
+                }
             }
         }
         match &ctx {

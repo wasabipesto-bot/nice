@@ -2802,9 +2802,9 @@ pub(crate) const F_T2_ONE: u32 = 1 << 20;
 pub(crate) const F_CNT_WRAP: u32 = 1 << 24;
 #[allow(dead_code)] // set by the audit's tests only
 pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
-/// (audit AUD2, host only) `toprec2` is given the slice's digits 5-8 with their lowest bit flipped: production's
-/// check then rebuilds and tests other n than the survivors (P wrong in digit 5), every count unchanged.
-#[allow(dead_code)] // set by the audit's tests only
+/// (tests, host only) `toprec2` is given the slice's digits 5-8 with their lowest bit flipped: production's check
+/// then rebuilds and tests other n than the survivors (P wrong in digit 5), every count unchanged.
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_CHECK_N: u32 = 1 << 28;
 /// (tests, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun.
 #[allow(dead_code)] // set by tests only
@@ -3128,7 +3128,7 @@ impl<R: Runtime> GpuJoin<R> {
     fn queue(&self, st: &SliceTops, cnt: &Handle, out: &mut Vec<Ticket>) -> Result<()> {
         let (sb, acc) = self.queue_prep(st)?;
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(st.pip, st.tmask.len(), &sb, bi, cnt, &acc, true);
+            let mut t = self.queue_batch(st.pip, st.tmask.len(), &sb, bi, cnt, &acc, true, true);
             if bi == 0 {
                 t.head = Some(SliceHead {
                     pip: st.pip,
@@ -3164,7 +3164,7 @@ impl<R: Runtime> GpuJoin<R> {
         let dp = self.queue_dev_prep(pip, rankh, true);
         let nt = self.caps.tops as usize;
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(pip, nt, &dp.sb, bi, cnt, &dp.acc, true);
+            let mut t = self.queue_batch(pip, nt, &dp.sb, bi, cnt, &dp.acc, true, true);
             if bi == 0 {
                 t.tstat = Some(dp.tstat.clone());
                 t.head = Some(SliceHead {
@@ -3328,18 +3328,22 @@ impl<R: Runtime> GpuJoin<R> {
         rank: &[u32; 8],
         max_batches: usize,
     ) -> Result<(DevCounts, Vec<u128>, Vec<(u32, u64)>)> {
-        self.run_slice_dev_with(pip, rank, max_batches, false)
+        Ok(self.run_slice_dev_with(pip, rank, max_batches, false, false)?.0)
     }
 
     /// [`GpuJoin::run_slice_dev`]; with `shared`, the parents from the shared depth-8 list of the slice's digits
-    /// 4–7 when one is built (tests: `build_anc` first).
+    /// 4–7 when one is built (tests: `build_anc` first). With `probe`, each batch's check runs in production's
+    /// probe mode ([`crate::cubecl_join::CHECK_PROBE`]) into a buffer of the batch's list length instead of the
+    /// join's nice buffer, and the n it rebuilt are returned as well (unsorted); without, that list is empty.
+    #[allow(clippy::type_complexity)]
     pub(crate) fn run_slice_dev_with(
         &self,
         pip: u64,
         rank: &[u32; 8],
         max_batches: usize,
         shared: bool,
-    ) -> Result<(DevCounts, Vec<u128>, Vec<(u32, u64)>)> {
+        probe: bool,
+    ) -> Result<((DevCounts, Vec<u128>, Vec<(u32, u64)>), Vec<u128>)> {
         let cnt = self.mk(vec![0u32; NCNT]);
         let rankh = self.mk(rank.to_vec());
         let DevPrep {
@@ -3366,8 +3370,9 @@ impl<R: Runtime> GpuJoin<R> {
             .collect();
         let pip_hi = pip >> 6;
         let nb = self.batches.len().min(max_batches);
+        let mut rebuilt = Vec::new();
         for bi in 0..nb {
-            let mut t = self.queue_batch(pip, nt, &sb, bi, &cnt, &acc, false);
+            let mut t = self.queue_batch(pip, nt, &sb, bi, &cnt, &acc, false, !probe);
             if bi == 0 {
                 t.tstat = Some(tstat.clone());
                 t.head = Some(SliceHead {
@@ -3382,6 +3387,24 @@ impl<R: Runtime> GpuJoin<R> {
             cubecl::future::block_on(self.client.sync()).map_err(|e| anyhow!("sync: {e:?}"))?;
             let n = self.rd(&t.scount)?[0] as usize;
             ensure!(n <= self.scap as usize, "run_slice_dev: list overflow");
+            if probe {
+                // the batch's list is known now: production's check in its probe mode, one n per entry
+                let out = self.mk(vec![0u32; n.max(1) * NICE_STRIDE]);
+                let count = self.mk(vec![0u32; 1]);
+                self.queue_check(nt, &t.scount, &t.ran, &out, &count, n as u32, true);
+                cubecl::future::block_on(self.client.sync()).map_err(|e| anyhow!("sync: {e:?}"))?;
+                let m = self.rd(&count)?[0] as usize;
+                ensure!(
+                    m == n,
+                    "middle-out: the final check in probe mode rebuilt {m} n from a list of {n}"
+                );
+                let w = self.rd(&out)?;
+                rebuilt.extend((0..n).map(|i| {
+                    let o = i * NICE_STRIDE;
+                    (u128::from(w[o]) | u128::from(w[o + 1]) << 32)
+                        | (u128::from(w[o + 2]) | u128::from(w[o + 3]) << 32) << 64
+                }));
+            }
             let list = self.rd(&self.surv)?;
             for i in 0..n {
                 let x = thd[list[2 * i] as usize];
@@ -3393,7 +3416,7 @@ impl<R: Runtime> GpuJoin<R> {
         }
         self.queue_done(&acc, &cnt);
         let dc = self.finish_group(&cnt, &tk)?;
-        Ok((dc, v, tops))
+        Ok(((dc, v, tops), rebuilt))
     }
 
     /// Upload a slice's tops and queue its preparation.
@@ -3551,6 +3574,7 @@ impl<R: Runtime> GpuJoin<R> {
         cnt: &Handle,
         acc: &Handle,
         field: bool,
+        check: bool,
     ) -> Ticket {
         let (c0, _c1, jobs, nj) = &self.batches[bi];
         let c = &self.client;
@@ -3623,28 +3647,17 @@ impl<R: Runtime> GpuJoin<R> {
                         self.emul,
                     );
                 }
-                if self.upto(6) && self.fault & F_SKIP_CHECK == 0 {
-                    check_kernel::launch_unchecked::<R>(
-                        c,
-                        CubeCount::Static(CHECK_CUBES, 1, 1),
-                        CubeDim::new_1d(CHECK_WG),
-                        a(&self.surv, 2 * self.scap as usize),
-                        a(&scount, 1),
-                        a(&self.top_rec, nt * 8),
-                        a(&self.nice_out, self.caps.nice as usize * NICE_STRIDE),
-                        a(&self.nice_count, 1),
-                        a(&ran, RAN_WORDS),
-                        self.s_cap(),
-                        self.caps.nice,
-                        self.check,
-                        if self.caps.probe {
-                            crate::cubecl_join::CHECK_PROBE
-                        } else {
-                            crate::cubecl_join::CHECK_HITS
-                        },
-                        self.ballot,
-                    );
-                }
+            }
+            if check {
+                self.queue_check(
+                    nt,
+                    &scount,
+                    &ran,
+                    &self.nice_out,
+                    &self.nice_count,
+                    self.caps.nice,
+                    self.caps.probe,
+                );
             }
             Ticket {
                 ran,
@@ -3654,6 +3667,48 @@ impl<R: Runtime> GpuJoin<R> {
                 jobs: *nj,
                 head: None,
             }
+        }
+    }
+
+    /// Queue production's check over a batch's list (`scount` entries of `surv`), its accounts into `ran`: the
+    /// nice numbers into `out`/`count` (at most `cap`), or with `probe` ([`crate::cubecl_join::CHECK_PROBE`])
+    /// every n it rebuilds.
+    #[allow(clippy::too_many_arguments)]
+    fn queue_check(
+        &self,
+        nt: usize,
+        scount: &Handle,
+        ran: &Handle,
+        out: &Handle,
+        count: &Handle,
+        cap: u32,
+        probe: bool,
+    ) {
+        if !self.upto(6) || self.fault & F_SKIP_CHECK != 0 {
+            return;
+        }
+        let a = |h: &Handle, n: usize| unsafe { ArrayArg::from_raw_parts(h.clone(), n) };
+        unsafe {
+            check_kernel::launch_unchecked::<R>(
+                &self.client,
+                CubeCount::Static(CHECK_CUBES, 1, 1),
+                CubeDim::new_1d(CHECK_WG),
+                a(&self.surv, 2 * self.scap as usize),
+                a(scount, 1),
+                a(&self.top_rec, nt.max(1) * 8),
+                a(out, (cap as usize).max(1) * NICE_STRIDE),
+                a(count, 1),
+                a(ran, RAN_WORDS),
+                self.s_cap(),
+                cap,
+                self.check,
+                if probe {
+                    crate::cubecl_join::CHECK_PROBE
+                } else {
+                    crate::cubecl_join::CHECK_HITS
+                },
+                self.ballot,
+            );
         }
     }
 
@@ -3948,7 +4003,7 @@ impl<R: Runtime> GpuJoin<R> {
         let mut v = Vec::new();
         let pip_hi = st.pip >> 6;
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(st.pip, st.tmask.len(), &sb, bi, &cnt, &acc, false);
+            let mut t = self.queue_batch(st.pip, st.tmask.len(), &sb, bi, &cnt, &acc, false, true);
             if bi == 0 {
                 t.head = Some(SliceHead {
                     pip: st.pip,
@@ -4070,7 +4125,9 @@ fn cpu_slice(coord: &Coord, pip: u64, threads: usize) -> (u64, u64, Vec<u128>) {
 }
 
 /// The device half of the sampled check: slice `pip` alone (key `rank`)
-/// against the CPU reference's `(survivors, checked, list)`.
+/// against the CPU reference's `(survivors, checked, list)`; the slice's
+/// check runs in production's probe mode, and the n it rebuilt from every
+/// entry must be the list's (the check's input: its top records and r0).
 ///
 /// # Errors
 /// Any difference, or a failed account of the device run.
@@ -4091,8 +4148,9 @@ pub(crate) fn sample_compare<R: Runtime>(
             cpu.1
         );
     }
-    let (dc, mut got, _) = gj.run_slice_dev(pip, rank, usize::MAX)?;
+    let ((dc, mut got, _), mut rebuilt) = gj.run_slice_dev_with(pip, rank, usize::MAX, false, true)?;
     got.sort_unstable();
+    rebuilt.sort_unstable();
     ensure!(
         dc.survivors == cpu.0 && dc.checked == cpu.1 && got == cpu.2,
         "middle-out: sampled CPU check of slice {pip} differs: device survivors {} checked {} list {}, \
@@ -4104,6 +4162,15 @@ pub(crate) fn sample_compare<R: Runtime>(
         cpu.1,
         cpu.2.len()
     );
+    if rebuilt != got {
+        let gs: std::collections::HashSet<u128> = got.iter().copied().collect();
+        let other = rebuilt.iter().filter(|n| !gs.contains(n)).count();
+        bail!(
+            "middle-out: sampled check of slice {pip}: the final check rebuilt {other} of {} entries as another n \
+             than the list's",
+            got.len()
+        );
+    }
     Ok(())
 }
 
@@ -4916,50 +4983,41 @@ mod tests {
         }
     }
 
-    /// (Audit AUD2) Nothing compares what the full check tests: with `F_CHECK_N` (`toprec2` given a wrong digit 5,
-    /// so the check rebuilds other n than the survivors) (1) the field path over the first `AUD2_SLICES` (64) slices
-    /// of field `AUD2_T` (77777), one group, the sampled CPU check on, returns Ok with the clean run's counts;
-    /// (2) in the check's probe mode (one class of slice 712012851) the n the check rebuilt are none of the
-    /// survivors (control: without the fault they are exactly the survivors).
+    /// A wrong input to the final check is loud through the field path: with `F_CHECK_N` (`toprec2` given a wrong
+    /// digit 5, so production's check rebuilds other n than the survivors, every count kept) the first
+    /// `MIDOUT_SLICES` (64) slices of field `MIDOUT_T` (77777), one group, the sampled check on, must fail on the
+    /// sampled slice's rerun, whose check runs in probe mode against the list.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
-    fn aud2_check_input_unseen() {
+    fn check_input_defect_is_loud() {
         let ctx = device().expect("a device");
-        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
-        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(64, |s| s.parse().unwrap());
+        let tn: u128 = std::env::var("MIDOUT_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES").ok().map_or(64, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
-        let pip = 712_012_851u64;
         macro_rules! go {
             ($client:expr) => {{
                 let mut gj = GpuJoin::new($client.clone(), Caps::b64(63)).unwrap();
                 let opt = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: true, cpu_threads: 0 };
                 let (o0, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+                println!("clean, {nsl} slices of field {tn}: survivors {} checked {}", o0.survivors, o0.checked);
                 gj.set_fault(F_CHECK_N);
                 let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
                 gj.set_fault(0);
                 match r {
-                    Ok((o, _)) => println!(
-                        "AUD2 F_CHECK_N field path, {nsl} slices of field {tn}, sampled check on: SILENT (Ok): survivors {} checked {} slices {} nice {:?} (clean {} {} {})",
-                        o.survivors, o.checked, o.slices, o.nice, o0.survivors, o0.checked, o0.slices
+                    Ok((o, _)) => panic!(
+                        "F_CHECK_N passed: survivors {} checked {} slices {} nice {:?}",
+                        o.survivors, o.checked, o.slices, o.nice
                     ),
-                    Err(e) => println!("AUD2 F_CHECK_N field path: LOUD: {e:#}"),
+                    Err(e) => {
+                        let e = format!("{e:#}");
+                        println!("F_CHECK_N: loud: {e}");
+                        assert!(e.contains("the final check"), "loud, but not by the check's probe: {e}");
+                    }
                 }
-                for fault in [0u32, F_CHECK_N] {
-                    let caps = Caps { classes: 1, nice: 1 << 19, probe: true, ..Caps::b64(1) };
-                    let mut pj = GpuJoin::new($client.clone(), caps).unwrap();
-                    pj.set_fault(fault);
-                    let st = slice_tops(pip, pj.roots());
-                    let (dc, got, _) = pj.run_slice_dev(pip, &st.rank, 1).unwrap();
-                    let rebuilt = pj.nice().unwrap();
-                    let gs: std::collections::HashSet<u128> = got.iter().copied().collect();
-                    let same = rebuilt.iter().filter(|n| gs.contains(n)).count();
-                    println!(
-                        "AUD2 probe mode, class 0 of slice {pip}, fault {fault}: checked {} entries, the check rebuilt {} n, {same} of them survivors",
-                        dc.checked, rebuilt.len()
-                    );
-                }
+                let (o1, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+                assert_eq!((o1.survivors, o1.checked), (o0.survivors, o0.checked));
             }};
         }
         match &ctx {
@@ -5121,7 +5179,7 @@ mod tests {
                 let mut hist = [0u64; 65];
                 let mut slabs: Vec<Vec<u32>> = Vec::new();
                 for bi in 0..gj.batches.len() {
-                    let t = gj.queue_batch(pip, nt, &dp.sb, bi, &cnt, &dp.acc, false);
+                    let t = gj.queue_batch(pip, nt, &dp.sb, bi, &cnt, &dp.acc, false, true);
                     cubecl::future::block_on(gj.client.sync()).unwrap();
                     let stat = gj.rd(&t.stat).unwrap();
                     let ns = (stat[1] as usize).min(gj.nslab_cap as usize);
@@ -5272,7 +5330,7 @@ mod tests {
                             let (_, n) = gj.anc_for(pip).unwrap();
                             println!("slice {pip}: shared depth-8 list of {n} roots (of {})", gj.roots().len());
                         }
-                        let (dc, got, mut tops) = gj.run_slice_dev_with(pip, &st.rank, nb, share).unwrap();
+                        let (dc, got, mut tops) = gj.run_slice_dev_with(pip, &st.rank, nb, share, false).unwrap().0;
                         let mut htops: Vec<(u32, u64)> = st.thd.iter().copied().zip(st.tmask.iter().copied()).collect();
                         htops.sort_unstable();
                         tops.sort_unstable();
@@ -5411,8 +5469,8 @@ mod tests {
                 for &emul in emuls {
                     gj.set_split_emulation(emul);
                     let anc = gj.build_anc(&[(pip & 0xFF_FFFF) as u32]);
-                    let dev = gj.run_slice_dev_with(pip, &st.rank, 1, false).map(|x| x.0);
-                    let shared = gj.run_slice_dev_with(pip, &st.rank, 1, true).map(|x| x.0);
+                    let dev = gj.run_slice_dev_with(pip, &st.rank, 1, false, false).map(|x| x.0 .0);
+                    let shared = gj.run_slice_dev_with(pip, &st.rank, 1, true, false).map(|x| x.0 .0);
                     let host = gj.run_slice(&st).map(|x| x.0);
                     println!(
                         "W {} prefilter {form:?} split emulation {emul}: anc8 {:?}, device tops {:?}, shared {:?}, host tops {:?}",
