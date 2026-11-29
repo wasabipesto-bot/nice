@@ -142,7 +142,10 @@ pub const PMAX: u32 = 576;
 const SLAB: u32 = 256;
 /// The largest base: a mask's digits 64.. fit the 7 bits above r mod b^f0.
 pub const MAXB: u32 = 70;
-/// Counter layout: units × 5 (children, chunks, flat, kept, surv), then extras (word 360 unused).
+/// Counter layout: units × 5 (children, chunks, flat, kept, surv), then extras.
+/// Rounds whose phase-2 transposes (digits 0..64 by shuffles, 64.. by ballots) did not hold 2k bits per child
+/// taken (a certified child of depth k has 2k distinct digits).
+const C_ERR_T2: usize = 360;
 const C_ERR_PLANE: usize = 361;
 const C_ERR_PMAX: usize = 362;
 const C_ERR_SLAB: usize = 363;
@@ -205,7 +208,7 @@ const RF_BITS: u32 = 25;
 mod wk {
     use super::{
         A_CHILD, A_JOBS, A_PROBES, C_ERR_CLASS, C_ERR_CLST, C_ERR_PLANE, C_ERR_PMAX, C_ERR_SLAB,
-        C_JOBS, NT, PMAX, RF_BITS, SLAB, TDW,
+        C_ERR_T2, C_JOBS, NT, PMAX, RF_BITS, SLAB, TDW,
     };
     use cubecl::prelude::*;
 
@@ -314,6 +317,8 @@ mod wk {
         // the slice's account (`A_*`) and the child list's length
         acc: &mut Array<Atomic<u32>>,
         lcap: u32,
+        // a child's distinct digits (2k): the transposes' count per child taken
+        cbits: u32,
         #[comptime] w: u32,
         #[comptime] fill: u32,
         #[comptime] b: u32,
@@ -384,6 +389,10 @@ mod wk {
         // two atomic stores of one value in a block (CubeCL 0.10), which left it uncleared beside s_nl[0]
         if t == 1u32 {
             s_nl[1usize].store(0u32);
+        }
+        // s_nl[2]: the bits the phase-2 transposes held, summed over the instance's rounds (its own block, as above)
+        if t == 2u32 {
+            s_nl[2usize].store(0u32);
         }
         let pb = pseg[c as usize];
         let pe = pseg[(c + 1u32) as usize];
@@ -483,6 +492,8 @@ mod wk {
         let mut dv = 0u32;
         let mut dhave = false;
         let mut keep = 0u32;
+        // thread 0: the bits the transposes must have held so far (cbits per child taken)
+        let mut t2want = 0u32;
         while going {
             // phase 1: append children of NT parents at a time (ordered)
             while npend < fill && cur < pe {
@@ -558,6 +569,9 @@ mod wk {
                     sync_cube();
                 }
                 // phase 2: plane task i covers chunk q, segment s (members s*W .. s*W+W-1)
+                // t2c: the bits this lane's columns hold after the transposes (rows past ntake are 0), and lane 0
+                // the ballots' bits of digits 64..
+                let mut t2c = 0u32;
                 for i in 0..4u32 {
                     let task = pl + npl * i;
                     let q = task / segs;
@@ -601,6 +615,15 @@ mod wk {
                             xh = (xh & kp) | (rh2 & !kp);
                         }
                     }
+                    if comptime!(emul) {
+                        // F_T2_BIT (2097152): after the transpose, lane 7 of plane 0's first task sets row 0 in its
+                        // column (digit 7): chunk 0's first child seen with digit 7, a data defect of the transpose
+                        if (fault & 2_097_152u32) != 0u32 && i == 0u32 && pl == 0u32 && lane == 7u32
+                        {
+                            xl |= 1u32;
+                        }
+                    }
+                    t2c += xl.count_ones() + xh.count_ones();
                     let nv = min(w, ntake - min(ntake, q * 64u32 + sg * w));
                     let vlo = select(nv >= 32u32, 0xFFFF_FFFFu32, (1u32 << min(nv, 31u32)) - 1u32);
                     let vhi = select(
@@ -671,6 +694,15 @@ mod wk {
                         #[unroll]
                         for xv in 0..comptime!(b - 64) {
                             let bal = plane_ballot(((mh >> comptime!(xv)) & 1u32) != 0u32);
+                            if lane == 0u32 {
+                                if comptime!(w == 64) {
+                                    t2c += bal[0usize].count_ones() + bal[1usize].count_ones();
+                                } else if comptime!(w == 32) {
+                                    t2c += bal[0usize].count_ones();
+                                } else {
+                                    t2c += (bal[0usize] & comptime!((1u32 << w) - 1)).count_ones();
+                                }
+                            }
                             if q < nch && lane == 0u32 {
                                 let row = (q * srow + comptime!(64 + xv)) * 2u32;
                                 let mut eq = false;
@@ -695,6 +727,11 @@ mod wk {
                         }
                     }
                 }
+                // the transposes' bits of the plane into s_nl[2] (plane-uniform flow: nch is the cube's)
+                let t2p = plane_sum(t2c);
+                if lane == 0u32 {
+                    s_nl[2usize].fetch_add(t2p);
+                }
                 let left0 = npend - ntake;
                 keep = 0u32;
                 if t < left0 {
@@ -703,6 +740,13 @@ mod wk {
                 }
                 let cpos = cdone + (t % 16u32) * 64u32;
                 sync_cube();
+                // the round's count: cbits per child taken, cumulative over the instance's rounds
+                if t == 0u32 {
+                    t2want += cbits * ntake;
+                    if s_nl[2usize].load() != t2want {
+                        cnt[C_ERR_T2].fetch_add(1u32);
+                    }
+                }
                 if comptime!(w < 32) {
                     let mut z = t;
                     while z < slw {
@@ -2967,7 +3011,14 @@ pub(crate) const F_SLAB_SPLIT: u32 = 1_048_576;
 /// The faults that model a split plane. Their emulation is compiled into the kernels only on a test's request
 /// ([`WideJoin::set_split_emulation`]); production's kernels carry the per-lane counts these faults exercise and
 /// none of the emulation.
-pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_T5_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT;
+pub(crate) const SPLIT_FAULTS: u32 =
+    F_ANC_SPLIT | F_T5_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT | F_T2_BIT;
+/// (tests, emulation build only) the phase-2 transpose sets one spurious bit per round (`wide_kernel`).
+#[allow(dead_code)] // set by tests only
+pub(crate) const F_T2_BIT: u32 = 1 << 21;
+/// (tests, host only) with `F_T2_BIT`: the fault reaches only the slices whose last digit is 5 (1 in b).
+#[allow(dead_code)] // set by tests only
+pub(crate) const F_T2_ONE: u32 = 1 << 22;
 /// (tests, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
 /// 3 kept, 4 survivors) starts at `CNT_WRAP_PRELOAD` for every unit instead of 0 (see the base-64 path's).
 #[allow(dead_code)] // set by tests only
@@ -3692,9 +3743,14 @@ impl<R: Runtime> WideJoin<R> {
                     a(&self.clst, self.lcap as usize),
                     *c0,
                     self.plast,
-                    self.fault,
+                    if self.fault & F_T2_ONE != 0 && ws.pip % u64::from(wb.b) != 5 {
+                        self.fault & !F_T2_BIT
+                    } else {
+                        self.fault
+                    },
                     a(&ws.acc, ACC_WORDS),
                     self.lcap,
+                    2 * wb.k,
                     self.w,
                     self.fill,
                     wb.b,
@@ -3889,13 +3945,15 @@ impl<R: Runtime> WideJoin<R> {
                 && v[C_ERR_PMAX] == 0
                 && v[C_ERR_SLAB] == 0
                 && v[C_ERR_CLASS] == 0
-                && v[C_ERR_CLST] == 0,
-            "middle-out wide kernel errors: plane {} pmax {} slab {} class {} child list {}",
+                && v[C_ERR_CLST] == 0
+                && v[C_ERR_T2] == 0,
+            "middle-out wide kernel errors: plane {} pmax {} slab {} class {} child list {} transpose bits {}",
             v[C_ERR_PLANE],
             v[C_ERR_PMAX],
             v[C_ERR_SLAB],
             v[C_ERR_CLASS],
-            v[C_ERR_CLST]
+            v[C_ERR_CLST],
+            v[C_ERR_T2]
         );
         let mut dc = WCounts::default();
         for d in 0..self.wb.b as usize {
@@ -5543,6 +5601,78 @@ mod tests {
                     );
                 }
             }
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => {
+                go(client.clone(), tn, nsl)
+            }
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// A data defect of the phase-2 transpose (`F_T2_BIT`, emulation build: one spurious bit per round) is loud by
+    /// the transposes' bit count, with the sampled check off: the first `MIDOUT_SLICES` (65) slices of base-65
+    /// field `MIDOUT_T` (77777), one group, the fault on every slice and then on only the slice whose last digit
+    /// is 5 (`F_T2_ONE`). Each must fail with the count's error.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn wide_transpose_bit_defect_is_loud() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("MIDOUT_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SLICES")
+            .ok()
+            .map_or(65, |s| s.parse().unwrap());
+        fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+            let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            gj.set_split_emulation(true);
+            let opt = WideOptions {
+                group: nsl,
+                cpu_check: false,
+                cpu_threads: 0,
+            };
+            let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            println!(
+                "wide clean ({nsl} slices of field {tn}, emulation build): survivors {} checked {}",
+                o0.survivors, o0.checked
+            );
+            for (what, f) in [
+                ("every slice", F_T2_BIT),
+                ("one slice", F_T2_BIT | F_T2_ONE),
+            ] {
+                gj.set_fault(f);
+                let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
+                gj.set_fault(0);
+                match r {
+                    Ok((o, _)) => panic!(
+                        "F_T2_BIT ({what}) passed: survivors {} checked {} ({} and {} against clean)",
+                        o.survivors,
+                        o.checked,
+                        o.survivors as i128 - o0.survivors as i128,
+                        o.checked as i128 - o0.checked as i128
+                    ),
+                    Err(e) => {
+                        let e = format!("{e:#}");
+                        println!("wide F_T2_BIT ({what}), sampled check off: loud: {e}");
+                        assert!(
+                            e.contains("transpose bits"),
+                            "loud, but not by the transpose count: {e}"
+                        );
+                    }
+                }
+            }
+            let (o1, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            assert_eq!((o1.survivors, o1.checked), (o0.survivors, o0.checked));
         }
         match &ctx {
             crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {

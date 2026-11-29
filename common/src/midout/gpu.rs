@@ -149,7 +149,10 @@ pub const MAXPOP: u32 = 17;
 const SLAB: u32 = 256;
 /// Slice words in shared memory.
 const SLW: u32 = 2080;
-/// Counter layout: 64 units × 5 (children, chunks, flat, kept, surv), then extras (word 320 unused).
+/// Counter layout: 64 units × 5 (children, chunks, flat, kept, surv), then extras.
+/// Rounds whose phase-2 transpose did not hold 20 bits per child taken (every certified child has 20 distinct
+/// digits, so a round's columns hold 20 · ntake bits; a lost or spurious bit, lane or row changes the sum).
+const C_ERR_T2: usize = 320;
 const C_ERR_PLANE: usize = 321;
 const C_ERR_PMAX: usize = 322;
 const C_ERR_SLAB: usize = 323;
@@ -211,8 +214,8 @@ const NICE_STRIDE: usize = 4;
 #[allow(unused_assignments)]
 mod kernels {
     use super::{
-        A_CHILD, A_JOBS, A_PROBES, C_ERR_CLST, C_ERR_IDX, C_ERR_PLANE, C_ERR_PMAX, C_ERR_SLAB, M,
-        MAXPOP, NT, PMAX, SLAB, SLW,
+        A_CHILD, A_JOBS, A_PROBES, C_ERR_CLST, C_ERR_IDX, C_ERR_PLANE, C_ERR_PMAX, C_ERR_SLAB,
+        C_ERR_T2, M, MAXPOP, NT, PMAX, SLAB, SLW,
     };
     use cubecl::prelude::*;
 
@@ -365,6 +368,11 @@ mod kernels {
         if t == 1u32 {
             s_nl[1usize].store(0u32);
         }
+        // s_nl[2]: the bits the phase-2 transposes held, summed over the instance's rounds (its own block: the
+        // store-merge trap above)
+        if t == 2u32 {
+            s_nl[2usize].store(0u32);
+        }
         if t == 0u32 {
             let mut n = 0u32;
             for i in 0..8u32 {
@@ -452,6 +460,8 @@ mod kernels {
         let mut dv = 0u32;
         let mut dhave = false;
         let mut keep = 0u32;
+        // thread 0: the bits the transposes must have held so far (20 per child taken)
+        let mut t2want = 0u32;
         while going {
             // phase 1: append children of NT parents at a time (ordered) until 16 chunks are pending or the class ends
             while npend < fill && cur < pe {
@@ -524,6 +534,8 @@ mod kernels {
                     sync_cube();
                 }
                 // phase 2: transpose by ballots. Plane task i covers chunk q, segment s (members s*W .. s*W+W-1).
+                // t2c: the bits this lane's columns hold after the transposes (rows past ntake are 0)
+                let mut t2c = 0u32;
                 for i in 0..4u32 {
                     let task = pl + npl * i;
                     let q = task / segs;
@@ -576,6 +588,7 @@ mod kernels {
                             xl |= 1u32;
                         }
                     }
+                    t2c += xl.count_ones() + xh.count_ones();
                     if q < nch {
                         // common masks from the registers (no pass over the slices): digit v is common to the
                         // chunk iff, in every plane of it, the column holds all of that plane's valid rows
@@ -650,6 +663,11 @@ mod kernels {
                         }
                     }
                 }
+                // the transposes' bits of the plane into s_nl[2] (plane-uniform flow: nch is the cube's)
+                let t2p = plane_sum(t2c);
+                if lane == 0u32 {
+                    s_nl[2usize].fetch_add(t2p);
+                }
                 // the pending slots needed after phase 2 (the carried rest; each chunk's first parent for the records)
                 // into registers: 3a overwrites the words with the probe list
                 let left0 = npend - ntake;
@@ -661,6 +679,13 @@ mod kernels {
                 // the record's chunk q = t % 16 starts at child cdone + 64·q of the job's list
                 let cpos = cdone + (t % 16u32) * 64u32;
                 sync_cube();
+                // the round's count: 20 bits per child taken, cumulative over the instance's rounds
+                if t == 0u32 {
+                    t2want += 20u32 * ntake;
+                    if s_nl[2usize].load() != t2want {
+                        cnt[C_ERR_T2].fetch_add(1u32);
+                    }
+                }
                 if comptime!(w < 32) {
                     let mut z = t;
                     while z < 2080u32 {
@@ -3768,13 +3793,15 @@ impl<R: Runtime> GpuJoin<R> {
                 && v[C_ERR_PMAX] == 0
                 && v[C_ERR_SLAB] == 0
                 && v[C_ERR_IDX] == 0
-                && v[C_ERR_CLST] == 0,
-            "middle-out kernel errors: plane {} pmax {} slab {} class index {} child list {}",
+                && v[C_ERR_CLST] == 0
+                && v[C_ERR_T2] == 0,
+            "middle-out kernel errors: plane {} pmax {} slab {} class index {} child list {} transpose bits {}",
             v[C_ERR_PLANE],
             v[C_ERR_PMAX],
             v[C_ERR_SLAB],
             v[C_ERR_IDX],
-            v[C_ERR_CLST]
+            v[C_ERR_CLST],
+            v[C_ERR_T2]
         );
         let mut dc = DevCounts::default();
         for d in 0..64 {
@@ -4903,15 +4930,14 @@ mod tests {
         }
     }
 
-    /// A data defect of the phase-2 transpose (`F_T2_BIT`, emulation build: one spurious bit per
-    /// round) passes every account and is seen only by the sampled check. (1) The first `MIDOUT_SLICES` (64) slices
-    /// of field `MIDOUT_T` (77777), one group, the sampled check off: survivors and checked against the clean run,
-    /// Ok or the error; (2) the same with the sampled check on; (3) `MIDOUT_RUNS` (8) runs with the sampled check on
-    /// and the fault on only the slices whose digit 4 is 5 (`F_T2_ONE`: 1 of the 64): how many runs end Ok.
+    /// A data defect of the phase-2 transpose (`F_T2_BIT`, emulation build: one spurious bit per round) is loud by
+    /// the transposes' bit count, with the sampled check off: (1) the first `MIDOUT_SLICES` (64) slices of field
+    /// `MIDOUT_T` (77777), one group, the fault on every slice; (2) the fault on only the slices whose digit 4 is
+    /// 5 (`F_T2_ONE`: 1 of the 64), `MIDOUT_RUNS` (2) runs. Each must fail with the count's error.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
-    fn transpose_bit_defect_is_seen_by_the_sampled_check_only() {
+    fn transpose_bit_defect_is_loud() {
         let ctx = device().expect("a device");
         let tn: u128 = std::env::var("MIDOUT_T")
             .ok()
@@ -4921,7 +4947,7 @@ mod tests {
             .map_or(64, |s| s.parse().unwrap());
         let runs: usize = std::env::var("MIDOUT_RUNS")
             .ok()
-            .map_or(8, |s| s.parse().unwrap());
+            .map_or(2, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
@@ -4929,35 +4955,28 @@ mod tests {
                 let mut gj = GpuJoin::new($client, Caps::b64(63)).unwrap();
                 gj.set_split_emulation(true);
                 let off = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: false, cpu_threads: 0 };
-                let on = GpuOptions { cpu_check: true, ..off };
                 let (o0, _) = search_field_groups(&gj, &cn, vs, q, off, 0..nsl).unwrap();
-                println!("T2 clean ({nsl} slices of field {tn}, emulation build): survivors {} checked {}", o0.survivors, o0.checked);
-                gj.set_fault(F_T2_BIT);
-                for (what, opt) in [("sampled check off", off), ("sampled check on", on)] {
-                    match search_field_groups(&gj, &cn, vs, q, opt, 0..nsl) {
-                        Ok((o, _)) => println!(
-                            "T2 every slice, {what}: SILENT (Ok): survivors {} checked {} ({} and {} against clean)",
+                println!("clean ({nsl} slices of field {tn}, emulation build): survivors {} checked {}", o0.survivors, o0.checked);
+                let mut cases = vec![("every slice", F_T2_BIT)];
+                for _ in 0..runs {
+                    cases.push(("one slice in 64", F_T2_BIT | F_T2_ONE));
+                }
+                for (what, f) in cases {
+                    gj.set_fault(f);
+                    let r = search_field_groups(&gj, &cn, vs, q, off, 0..nsl);
+                    gj.set_fault(0);
+                    match r {
+                        Ok((o, _)) => panic!(
+                            "F_T2_BIT ({what}) passed: survivors {} checked {} ({} and {} against clean)",
                             o.survivors, o.checked, o.survivors as i128 - o0.survivors as i128, o.checked as i128 - o0.checked as i128
                         ),
-                        Err(e) => println!("T2 every slice, {what}: LOUD: {e:#}"),
-                    }
-                }
-                gj.set_fault(F_T2_BIT | F_T2_ONE);
-                let mut silent = 0;
-                for r in 0..runs {
-                    match search_field_groups(&gj, &cn, vs, q, on, 0..nsl) {
-                        Ok((o, _)) => {
-                            silent += 1;
-                            println!(
-                                "T2 one slice in 64, run {r}: SILENT (Ok): survivors {} checked {} ({} and {} against clean)",
-                                o.survivors, o.checked, o.survivors as i128 - o0.survivors as i128, o.checked as i128 - o0.checked as i128
-                            );
+                        Err(e) => {
+                            let e = format!("{e:#}");
+                            println!("F_T2_BIT ({what}), sampled check off: loud: {e}");
+                            assert!(e.contains("transpose bits"), "loud, but not by the transpose count: {e}");
                         }
-                        Err(e) => println!("T2 one slice in 64, run {r}: LOUD: {e:#}"),
                     }
                 }
-                gj.set_fault(0);
-                println!("T2 one slice in 64: {silent} of {runs} runs passed every check");
                 let (o1, _) = search_field_groups(&gj, &cn, vs, q, off, 0..nsl).unwrap();
                 assert_eq!((o1.survivors, o1.checked), (o0.survivors, o0.checked));
             }};
