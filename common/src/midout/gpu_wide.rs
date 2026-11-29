@@ -2984,6 +2984,10 @@ pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
 /// survivors, every count unchanged away from the range's ends.
 #[allow(dead_code)] // set by the audit's tests only
 pub(crate) const F_CHECK_N: u32 = 1 << 28;
+/// (audit AUD2, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun: a defect
+/// of the field run's context that keeps every survivor count.
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const F_PF_FIELD: u32 = 1 << 29;
 
 /// The parents' shared lists of a field: one per value of the slices' digits [f0, k − 2) (`keys`), the roots
 /// whose depth-(k − 2) ancestor is valid (`wanc_kernel`), with their lengths (read once per field).
@@ -3652,7 +3656,7 @@ impl<R: Runtime> WideJoin<R> {
     }
 
     /// Queue one launch batch of a prepared slice.
-    fn queue_batch(&self, ws: &WSlice, bi: usize, cnt: &Handle) -> WTicket {
+    fn queue_batch(&self, ws: &WSlice, bi: usize, cnt: &Handle, field: bool) -> WTicket {
         let (c0, _c1, jobs, nj) = &self.batches[bi];
         let wb = &self.wb;
         let c = &self.client;
@@ -3723,7 +3727,11 @@ impl<R: Runtime> WideJoin<R> {
                     wb.nlead,
                     wb.hlo,
                     1u32,
-                    self.fault,
+                    if field && self.fault & F_PF_FIELD != 0 {
+                        self.fault | F_PF_DROP
+                    } else {
+                        self.fault
+                    },
                     self.nslab_cap,
                     self.scap,
                     *c0,
@@ -3800,7 +3808,7 @@ impl<R: Runtime> WideJoin<R> {
     fn queue_slice(&self, pip: u64, rankh: &Handle, cnt: &Handle, out: &mut Vec<WTicket>) {
         let ws = self.queue_prep(pip, rankh, true);
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(&ws, bi, cnt);
+            let mut t = self.queue_batch(&ws, bi, cnt, true);
             if bi == 0 {
                 t.tstat = Some(ws.tstat.clone());
                 t.head = Some(WHead {
@@ -4173,7 +4181,7 @@ impl<R: Runtime> WideJoin<R> {
         let mut tk = Vec::new();
         let mut v = Vec::new();
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(&ws, bi, &cnt);
+            let mut t = self.queue_batch(&ws, bi, &cnt, false);
             if bi == 0 {
                 t.tstat = Some(ws.tstat.clone());
                 t.head = Some(WHead {
@@ -5419,6 +5427,43 @@ mod tests {
                     "AUD2 wide probe mode, slice {pip}, fault {fault}: checked {} entries, the check's distinct digits differ from the host's on {bad}",
                     dc.checked
                 );
+            }
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), tn, nsl),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone(), tn, nsl),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// (Audit AUD2) A defect of the field run's context that keeps the survivor counts (`F_PF_FIELD`: the prefilter
+    /// drops ~1/1024 of the survivors in the field run only, not in the sampled slice's rerun): the first
+    /// `AUD2_SLICES` (65) slices of base-65 field `AUD2_T` (77777), one group, the sampled check on: Ok or the error.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and a minute of CPU"]
+    fn aud2_wide_field_only_unseen() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(65, |s| s.parse().unwrap());
+        fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+            let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            let opt = WideOptions { group: nsl, cpu_check: true, cpu_threads: 0 };
+            let (o0, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            gj.set_fault(F_PF_FIELD);
+            let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
+            gj.set_fault(0);
+            match r {
+                Ok((o, _)) => println!(
+                    "AUD2 wide F_PF_FIELD, {nsl} slices of field {tn}, sampled check on: SILENT (Ok): survivors {} checked {} ({} against clean)",
+                    o.survivors, o.checked, o.checked as i128 - o0.checked as i128
+                ),
+                Err(e) => println!("AUD2 wide F_PF_FIELD: LOUD: {e:#}"),
             }
         }
         match &ctx {

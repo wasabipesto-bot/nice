@@ -2812,6 +2812,9 @@ pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
 /// check then rebuilds and tests other n than the survivors (P wrong in digit 5), every count unchanged.
 #[allow(dead_code)] // set by the audit's tests only
 pub(crate) const F_CHECK_N: u32 = 1 << 28;
+/// (audit AUD2, host only) `F_PF_DROP` on the field run's slices only, not on the sampled slice's rerun.
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const F_PF_FIELD: u32 = 1 << 29;
 
 impl<R: Runtime> GpuJoin<R> {
     /// The slab capacity the kernels are told (shrunk by `F_SLAB_CAP`).
@@ -3131,7 +3134,7 @@ impl<R: Runtime> GpuJoin<R> {
     fn queue(&self, st: &SliceTops, cnt: &Handle, out: &mut Vec<Ticket>) -> Result<()> {
         let (sb, acc) = self.queue_prep(st)?;
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(st.pip, st.tmask.len(), &sb, bi, cnt, &acc);
+            let mut t = self.queue_batch(st.pip, st.tmask.len(), &sb, bi, cnt, &acc, true);
             if bi == 0 {
                 t.head = Some(SliceHead {
                     pip: st.pip,
@@ -3167,7 +3170,7 @@ impl<R: Runtime> GpuJoin<R> {
         let dp = self.queue_dev_prep(pip, rankh, true);
         let nt = self.caps.tops as usize;
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(pip, nt, &dp.sb, bi, cnt, &dp.acc);
+            let mut t = self.queue_batch(pip, nt, &dp.sb, bi, cnt, &dp.acc, true);
             if bi == 0 {
                 t.tstat = Some(dp.tstat.clone());
                 t.head = Some(SliceHead {
@@ -3370,7 +3373,7 @@ impl<R: Runtime> GpuJoin<R> {
         let pip_hi = pip >> 6;
         let nb = self.batches.len().min(max_batches);
         for bi in 0..nb {
-            let mut t = self.queue_batch(pip, nt, &sb, bi, &cnt, &acc);
+            let mut t = self.queue_batch(pip, nt, &sb, bi, &cnt, &acc, false);
             if bi == 0 {
                 t.tstat = Some(tstat.clone());
                 t.head = Some(SliceHead {
@@ -3553,6 +3556,7 @@ impl<R: Runtime> GpuJoin<R> {
         bi: usize,
         cnt: &Handle,
         acc: &Handle,
+        field: bool,
     ) -> Ticket {
         let (c0, _c1, jobs, nj) = &self.batches[bi];
         let c = &self.client;
@@ -3616,7 +3620,11 @@ impl<R: Runtime> GpuJoin<R> {
                         self.s_cap(),
                         ((pip & 63) as u32) << 24,
                         (pip >> 6) as u32,
-                        self.fault,
+                        if field && self.fault & F_PF_FIELD != 0 {
+                            self.fault | F_PF_DROP
+                        } else {
+                            self.fault
+                        },
                         self.oh64,
                         self.emul,
                     );
@@ -3946,7 +3954,7 @@ impl<R: Runtime> GpuJoin<R> {
         let mut v = Vec::new();
         let pip_hi = st.pip >> 6;
         for bi in 0..self.batches.len() {
-            let mut t = self.queue_batch(st.pip, st.tmask.len(), &sb, bi, &cnt, &acc);
+            let mut t = self.queue_batch(st.pip, st.tmask.len(), &sb, bi, &cnt, &acc, false);
             if bi == 0 {
                 t.head = Some(SliceHead {
                     pip: st.pip,
@@ -4866,6 +4874,43 @@ mod tests {
         }
     }
 
+    /// (Audit AUD2) The base-64 twin of `aud2_wide_field_only_unseen` (`F_PF_FIELD`: the prefilter wrong in the field
+    /// run only): the first `AUD2_SLICES` (64) slices of field `AUD2_T` (77777), one group, the sampled check on.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn aud2_field_only_seen() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(64, |s| s.parse().unwrap());
+        let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
+        let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+        macro_rules! go {
+            ($client:expr) => {{
+                let mut gj = GpuJoin::new($client, Caps::b64(63)).unwrap();
+                let opt = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: true, cpu_threads: 0 };
+                let (o0, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+                gj.set_fault(F_PF_FIELD);
+                let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
+                gj.set_fault(0);
+                match r {
+                    Ok((o, _)) => println!(
+                        "AUD2 narrow F_PF_FIELD, {nsl} slices of field {tn}, sampled check on: SILENT (Ok): survivors {} checked {} ({} against clean)",
+                        o.survivors, o.checked, o.checked as i128 - o0.checked as i128
+                    ),
+                    Err(e) => println!("AUD2 narrow F_PF_FIELD: LOUD: {e:#}"),
+                }
+            }};
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go!(client.clone()),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go!(client.clone()),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
     /// (Audit AUD2) Nothing compares what the full check tests: with `F_CHECK_N` (`toprec2` given a wrong digit 5,
     /// so the check rebuilds other n than the survivors) (1) the field path over the first `AUD2_SLICES` (64) slices
     /// of field `AUD2_T` (77777), one group, the sampled CPU check on, returns Ok with the clean run's counts;
@@ -5071,7 +5116,7 @@ mod tests {
                 let mut hist = [0u64; 65];
                 let mut slabs: Vec<Vec<u32>> = Vec::new();
                 for bi in 0..gj.batches.len() {
-                    let t = gj.queue_batch(pip, nt, &dp.sb, bi, &cnt, &dp.acc);
+                    let t = gj.queue_batch(pip, nt, &dp.sb, bi, &cnt, &dp.acc, false);
                     cubecl::future::block_on(gj.client.sync()).unwrap();
                     let stat = gj.rd(&t.stat).unwrap();
                     let ns = (stat[1] as usize).min(gj.nslab_cap as usize);
