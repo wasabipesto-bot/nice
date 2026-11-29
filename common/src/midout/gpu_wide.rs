@@ -2974,6 +2974,12 @@ pub(crate) const F_SLAB_SPLIT: u32 = 1_048_576;
 /// ([`WideJoin::set_split_emulation`]); production's kernels carry the per-lane counts these faults exercise and
 /// none of the emulation.
 pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_T5_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT;
+/// (audit AUD2, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
+/// 3 kept, 4 survivors) starts at `CNT_WRAP_PRELOAD` for every unit instead of 0 (see the base-64 path's).
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const F_CNT_WRAP: u32 = 1 << 24;
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
 
 /// The parents' shared lists of a field: one per value of the slices' digits [f0, k − 2) (`keys`), the roots
 /// whose depth-(k − 2) ancestor is valid (`wanc_kernel`), with their lengths (read once per field).
@@ -3391,6 +3397,19 @@ impl<R: Runtime> WideJoin<R> {
 
     pub fn mk(&self, v: Vec<u32>) -> Handle {
         self.client.create(cubecl::bytes::Bytes::from_elems(v))
+    }
+
+    /// A group's counters: all zero, or (audit, `F_CNT_WRAP`) one per-unit word preloaded near 2^32.
+    fn group_counters(&self) -> Vec<u32> {
+        let mut v = vec![0u32; NCNT];
+        if self.fault & F_CNT_WRAP != 0 {
+            let j = ((self.fault >> 25) & 7) as usize;
+            assert!(j < 5, "F_CNT_WRAP: word {j}");
+            for d in 0..self.wb.b as usize {
+                v[d * 5 + j] = CNT_WRAP_PRELOAD;
+            }
+        }
+        v
     }
 
     fn rd(&self, h: &Handle) -> Result<Vec<u32>> {
@@ -4430,7 +4449,7 @@ fn run_field_wide<R: Runtime>(
     let mut done = 0usize;
     let mut per_slice = Vec::new();
     while done < pips.len() {
-        let cnt = gj.mk(vec![0u32; NCNT]);
+        let cnt = gj.mk(gj.group_counters());
         let mut tk = Vec::new();
         let k0 = done;
         while done < pips.len() && done - k0 < opt.group {
@@ -5222,6 +5241,103 @@ mod tests {
     /// Tier (c): [`wide_faults`] from the environment: `MIDOUT_WIDE_FAULT_CASE` `b:pip,pip,...` (default base 65,
     /// slices 717171717 and 0; `64:712012851` forces the wide path at base 64), `MIDOUT_WIDE_FAULT_SHAPE` `f0:k`
     /// (4:10), `MIDOUT_CLASSES` the batch width, `AUDIT_AGAIN=0` skips the clean rerun after each fault.
+    /// (Audit AUD2) The field path with its sampled check on a field whose only slice holds a nice number:
+    /// base 10, shape (0, 2), the fields of the coordinate fixing digit 0 (one slice each), every field t in
+    /// 0..10 (n = 69 is in field 9). Prints each field's reported nice numbers; fails if the field path's list
+    /// differs from brute force's (69 once in field 9, nothing elsewhere). The sampled slice is the field's only
+    /// slice, so the device's rerun of it is always the slice holding 69.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn aud2_wide_sampled_nice_once() {
+        let ctx = device().expect("a device");
+        fn go<R: Runtime>(client: ComputeClient<R>) {
+            let b = 10u32;
+            let sh = Shape { f0: 0, k: 2 };
+            let cf = Coord::with_digits(b, 0, 1, 0).unwrap();
+            let mut caps = WideCaps::for_base(b);
+            caps.classes = b - 1;
+            let gj = WideJoin::new(client, caps, &cf, sh).unwrap();
+            let q = cf.quantum();
+            let mut all = Vec::new();
+            for t in 0..u128::from(b) {
+                for cpu_check in [false, true] {
+                    let opt = WideOptions { group: 1, cpu_check, cpu_threads: 1 };
+                    let (o, _, tm) = search_field_wide(&gj, &cf, cf.start() + t * q, q, opt).unwrap();
+                    println!(
+                        "AUD2 wide b{b} (0, 2) field t {t} sampled check {cpu_check} (slice {:?}): survivors {} checked {} slices {} nice {:?}",
+                        tm.sampled, o.survivors, o.checked, o.slices, o.nice
+                    );
+                    all.push((t, cpu_check, o.nice));
+                }
+            }
+            let bad: Vec<_> = all
+                .iter()
+                .filter(|(t, _, n)| *n != if *t == 9 { vec![69u128] } else { vec![] })
+                .collect();
+            assert!(bad.is_empty(), "AUD2: fields whose nice numbers differ from brute force's: {bad:?}");
+            println!("AUD2 wide sampled nice: PASS");
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone()),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone()),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// (Audit AUD2) The wide twin of the base-64 path's `aud2_counter_wrap`: base 65, field `AUD2_T` (77777),
+    /// the first `AUD2_SLICES` (4) slices as one group, once clean and once per per-unit counter word preloaded to
+    /// 2^32 − 4096 for every unit (`F_CNT_WRAP`). Prints LOUD or SILENT per word.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn aud2_wide_counter_wrap() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(4, |s| s.parse().unwrap());
+        fn go<R: Runtime>(client: ComputeClient<R>, tn: u128, nsl: usize) {
+            let cn = Coord::with_digits(65, 4, 8, 5).unwrap();
+            let sh = Shape::for_coord(&cn);
+            let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+            let mut gj = WideJoin::new(client, WideCaps::for_base(65), &cn, sh).unwrap();
+            let opt = WideOptions { group: nsl, cpu_check: false, cpu_threads: 0 };
+            let (o0, r0) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            assert_eq!(r0.len(), 1);
+            let c0 = r0[0].1;
+            println!("AUD2 wide W {} b65 field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {}", gj.w, o0.survivors, o0.checked);
+            for (j, name) in ["children", "chunks", "flat", "kept", "survivors"].iter().enumerate() {
+                gj.set_fault(F_CNT_WRAP | ((j as u32) << 25));
+                let r = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl);
+                gj.set_fault(0);
+                match r {
+                    Ok((o, rr)) => {
+                        let c = rr[0].1;
+                        let dlt = |a: u64, b: u64| a as i128 - b as i128;
+                        println!(
+                            "AUD2 wide wrap {name}: SILENT (Ok): outcome survivors {} checked {} slices {} (clean {} {} {}); \
+                             counts - clean: children {} chunks {} flat {} kept {} survivors {} checked {}",
+                            o.survivors, o.checked, o.slices, o0.survivors, o0.checked, o0.slices,
+                            dlt(c.children, c0.children), dlt(c.chunks, c0.chunks), dlt(c.flat, c0.flat),
+                            dlt(c.kept, c0.kept), dlt(c.survivors, c0.survivors), dlt(c.checked, c0.checked)
+                        );
+                    }
+                    Err(e) => println!("AUD2 wide wrap {name}: LOUD: {e:#}"),
+                }
+            }
+            let (o1, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            assert_eq!((o1.survivors, o1.checked, o1.slices), (o0.survivors, o0.checked, o0.slices));
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go(client.clone(), tn, nsl),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go(client.clone(), tn, nsl),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for CUDA) and a minute or two of CPU"]

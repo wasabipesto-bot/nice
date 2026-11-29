@@ -2787,6 +2787,13 @@ pub(crate) const F_SLAB_SPLIT: u32 = 131_072;
 /// ([`GpuJoin::set_split_emulation`]); production's kernels carry the per-lane counts these faults exercise and
 /// none of the emulation.
 pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT;
+/// (audit AUD2, host only) A group's per-unit counter word `(fault >> 25) & 7` (0 children, 1 chunks, 2 flat,
+/// 3 kept, 4 survivors) starts at `CNT_WRAP_PRELOAD` for every unit instead of 0, so that it wraps within the
+/// group: what a wrapped u32 group counter does to the accounts and the outcome. No kernel reads bits 24-31.
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const F_CNT_WRAP: u32 = 1 << 24;
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const CNT_WRAP_PRELOAD: u32 = u32::MAX - 4095;
 
 impl<R: Runtime> GpuJoin<R> {
     /// The slab capacity the kernels are told (shrunk by `F_SLAB_CAP`).
@@ -3076,6 +3083,19 @@ impl<R: Runtime> GpuJoin<R> {
 
     fn mk(&self, v: Vec<u32>) -> Handle {
         self.client.create(cubecl::bytes::Bytes::from_elems(v))
+    }
+
+    /// A group's counters: all zero, or (audit, `F_CNT_WRAP`) one per-unit word preloaded near 2^32.
+    fn group_counters(&self) -> Vec<u32> {
+        let mut v = vec![0u32; NCNT];
+        if self.fault & F_CNT_WRAP != 0 {
+            let j = ((self.fault >> 25) & 7) as usize;
+            assert!(j < 5, "F_CNT_WRAP: word {j}");
+            for d in 0..64 {
+                v[d * 5 + j] = CNT_WRAP_PRELOAD;
+            }
+        }
+        v
     }
 
     fn rd(&self, h: &Handle) -> Result<Vec<u32>> {
@@ -4275,7 +4295,7 @@ fn field_run<R: Runtime>(
         let rankh = gj.mk(rank.to_vec());
         let mut done = 0usize;
         while done < pips.len() {
-            let cnt = gj.mk(vec![0u32; NCNT]);
+            let cnt = gj.mk(gj.group_counters());
             let mut tk = Vec::new();
             let k0 = done;
             while done < pips.len() && done - k0 < opt.group {
@@ -4608,6 +4628,60 @@ mod tests {
                     let (oc, _) = search_field_groups(&gj, &cn, vs, q, opt16, 0..nsl).unwrap();
                     assert_eq!((oc.survivors, oc.checked), (o1.survivors, o1.checked), "{name}: clean rerun");
                 }
+            }};
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go!(client.clone()),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go!(client.clone()),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// (Audit AUD2) What a wrapped u32 per-unit group counter does: the first `AUD2_SLICES` (4) slices of field
+    /// `AUD2_T` (77777) as one group through the field path, once clean and once per counter word with that word
+    /// preloaded to 2^32 − 4096 for every unit (`F_CNT_WRAP`), so that it wraps inside the group. Prints, per word,
+    /// LOUD with the error or SILENT with the outcome and the counts against the clean run. Asserts only that the
+    /// clean run after the last fault equals the first.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn aud2_counter_wrap() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("AUD2_T").ok().map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("AUD2_SLICES").ok().map_or(4, |s| s.parse().unwrap());
+        let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
+        let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+        macro_rules! go {
+            ($client:expr) => {{
+                let mut gj = GpuJoin::new($client, Caps::b64(63)).unwrap();
+                let opt = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: false, cpu_threads: 0 };
+                let (o0, r0) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+                assert_eq!(r0.len(), 1);
+                let c0 = r0[0].1;
+                println!("AUD2 narrow W {} field {tn} slices 0..{nsl} one group: clean {c0:?}; outcome survivors {} checked {} slices {}", gj.w, o0.survivors, o0.checked, o0.slices);
+                for (j, name) in ["children", "chunks", "flat", "kept", "survivors"].iter().enumerate() {
+                    gj.set_fault(F_CNT_WRAP | ((j as u32) << 25));
+                    let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
+                    gj.set_fault(0);
+                    match r {
+                        Ok((o, rr)) => {
+                            let c = rr[0].1;
+                            let dlt = |a: u64, b: u64| a as i128 - b as i128;
+                            println!(
+                                "AUD2 narrow wrap {name}: SILENT (Ok): outcome survivors {} checked {} slices {} (clean {} {} {}); \
+                                 counts - clean: children {} chunks {} flat {} kept {} survivors {} checked {}",
+                                o.survivors, o.checked, o.slices, o0.survivors, o0.checked, o0.slices,
+                                dlt(c.children, c0.children), dlt(c.chunks, c0.chunks), dlt(c.flat, c0.flat),
+                                dlt(c.kept, c0.kept), dlt(c.survivors, c0.survivors), dlt(c.checked, c0.checked)
+                            );
+                        }
+                        Err(e) => println!("AUD2 narrow wrap {name}: LOUD: {e:#}"),
+                    }
+                }
+                let (o1, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+                assert_eq!((o1.survivors, o1.checked, o1.slices), (o0.survivors, o0.checked, o0.slices));
             }};
         }
         match &ctx {
