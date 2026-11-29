@@ -3378,7 +3378,11 @@ impl<R: Runtime> GpuJoin<R> {
         max_batches: usize,
         shared: bool,
         probe: bool,
-    ) -> Result<((DevCounts, Vec<u128>, Vec<(u32, u64)>), Vec<u128>, Vec<GatedWords>)> {
+    ) -> Result<(
+        (DevCounts, Vec<u128>, Vec<(u32, u64)>),
+        Vec<u128>,
+        Vec<GatedWords>,
+    )> {
         let cnt = self.mk(vec![0u32; NCNT]);
         let rankh = self.mk(rank.to_vec());
         let DevPrep {
@@ -3471,7 +3475,11 @@ impl<R: Runtime> GpuJoin<R> {
                 let w = self.rd(&out)?;
                 gated.extend((0..n).map(|i| {
                     let o = 4 * i;
-                    (w[o], w[o + 1], u64::from(w[o + 2]) | u64::from(w[o + 3]) << 32)
+                    (
+                        w[o],
+                        w[o + 1],
+                        u64::from(w[o + 2]) | u64::from(w[o + 3]) << 32,
+                    )
                 }));
             }
             let list = self.rd(&self.surv)?;
@@ -4221,7 +4229,11 @@ pub(crate) fn gated_words(sh: &crate::join_check::CheckShape, n: u128) -> GatedW
 }
 
 /// [`gated_words`] of every n of `list` on `threads` threads, aligned with it.
-pub(crate) fn gated_list(sh: &crate::join_check::CheckShape, list: &[u128], threads: usize) -> Vec<GatedWords> {
+pub(crate) fn gated_list(
+    sh: &crate::join_check::CheckShape,
+    list: &[u128],
+    threads: usize,
+) -> Vec<GatedWords> {
     let mut out = vec![(0, 0, 0); list.len()];
     let per = list.len().div_ceil(threads.max(1)).max(1);
     std::thread::scope(|s| {
