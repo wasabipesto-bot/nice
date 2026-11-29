@@ -4303,7 +4303,10 @@ impl<R: Runtime> WideJoin<R> {
             );
             let list = self.rd(&self.surv)?;
             let ns: Vec<u128> = (0..n)
-                .map(|i| self.wb.n_of(pip, thd[list[2 * i] as usize], list[2 * i + 1]))
+                .map(|i| {
+                    self.wb
+                        .n_of(pip, thd[list[2 * i] as usize], list[2 * i + 1])
+                })
                 .collect();
             if let Some((cn, cd)) = probe {
                 // the batch's list is known now: the check in its probe mode, one distinct-digit count per entry
@@ -5161,15 +5164,17 @@ mod tests {
                 let coord = Coord::with_digits(b, 0, 1, 0).unwrap();
                 for &(f0, k) in shapes {
                     let sh = Shape { f0, k };
-                    let gj = WideJoin::new(client.clone(), WideCaps::for_base(b), &coord, sh).unwrap();
+                    let gj =
+                        WideJoin::new(client.clone(), WideCaps::for_base(b), &coord, sh).unwrap();
                     assert!(!gj.caps.probe);
                     let npip = u64::from(b).pow(k - 1 - f0);
                     let (mut entries, mut nonempty) = (0usize, 0u64);
                     for pip in 0..npip {
                         let rank = gj.rank_of(pip).unwrap();
                         let cpu = wide_cpu_slice(&coord, sh, pip, 1);
-                        wide_sample_compare(&gj, pip, &rank, None, &cpu)
-                            .unwrap_or_else(|e| panic!("b{b} shape ({f0}, {k}) slice {pip}: {e:#}"));
+                        wide_sample_compare(&gj, pip, &rank, None, &cpu).unwrap_or_else(|e| {
+                            panic!("b{b} shape ({f0}, {k}) slice {pip}: {e:#}")
+                        });
                         entries += cpu.1.len();
                         nonempty += u64::from(!cpu.1.is_empty());
                     }
