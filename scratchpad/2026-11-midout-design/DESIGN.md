@@ -2,24 +2,14 @@
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and
 has seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-mode` at head
-`0b6e22e1` (every file:line below is at that head) and the
-measurements recorded beside it. The open decisions are not repeated here; they are in
+`23823929` (2026-11-28; every file:line below is at that head) and the measurements recorded beside it. The open
+decisions are not repeated here; they are in
 `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and the answers already given in `DECIDED.md`
 beside it.*
 
 *How it reaches clients (your direction of 2026-11-25): as a client mode `nice_client midout` beside `detailed`
 and `niceonly`, with its own endpoints and tables on the server. The mode is built (§6.11); the server side is a
 written proposal awaiting your yes (`…/2026-10-research-program/G2/PROPOSAL-B.md`), and no server code exists.*
-
-*Since the commit this text describes, the branch has moved to `f503a13c` (2026-11-27). What changed, with the
-evidence in `…/2026-10-research-program/EXPERIMENTS.md` (entries LINT.1, B65.4, B65.5): (1) the middle-out kernels are
-under the WGSL lint in CI; (2) on the wide path, the bottom side's parent lists are shared across a slice digit as
-on the narrow path, and the tops stage keeps a compact list: base 65 is 5–6 % faster on an RTX 3060, exact on
-CUDA, Vulkan and Metal; (3) after an independent review, **every list that a kernel appends by a subgroup ballot
-or plane scan, on both paths, now has a second count kept lane by lane, which the host compares with the list's
-own** (before, a driver that split a plane after a branch could have dropped an entry from five such lists with
-consistent counts; no driver in use is known to do that). Line numbers below are still those of `0b6e22e1`; the
-document is re-based when this series of changes to the wide path is finished.*
 
 ![overview](static/midout-overview.png)
 
@@ -71,12 +61,13 @@ walk, and because the per-n work around the pairs (bottoms, tops, survivors) is 
 instead of a 1e17 range. Fewer survivors reach the check: 11.8M per slice of 4.47e12 admissible n, and 2.87 % of
 those pass the prefilter [measured, slice 712012851].
 
-**What the two paths are worth** [judged, §8; corrected 2026-11-28: an earlier version of this paragraph had the
-odds the wrong way round]: by the project's published odds model, base 64 (the narrow path) holds about 73 % of
-the probability of a nice number still within reach of this join, in about 27 % of the remaining machine time;
-base 65, which only the wide path (two-word masks) searches, holds the other 27 % in 73 % of the time; nothing
-after it is within reach. Base 64 runs first. A gain on the base-64 path buys the most odds per day; a gain on
-the wide path shortens the whole run the most.
+**What the two paths are worth** [judged from the project's published odds model and measured rates, §8;
+corrected 2026-11-28, when an earlier version of this paragraph had the two bases the wrong way round]: base 64
+(the narrow path) holds about 73 % of the probability of a nice number still within reach of this join, in about
+27 % of the remaining machine time on the RX 9070 XT (37 % on an RTX 3060); base 65, which only the wide path
+(two-word masks) searches, holds the other 27 % in the rest of the time; nothing after it is within reach. So base
+64 runs first, and a percent gained on its path buys about 2.7 times the odds per day that a percent on the wide
+path does; a percent gained on the wide path shortens the whole run more.
 
 **The digits of n at base 64, in one picture:**
 
@@ -99,8 +90,9 @@ join, **×4.79** (2026-11-19, on the trunk just before the cleanup, `66259bb0`);
 **×4.51** on the median of five rounds (×4.33–4.78), with the maintainer's desktop in use. RTX 3080 at 240 W ×4.09
 (1.62 against 6.62 fs); RTX 3060 3.23 fs (×4.1) and Apple M4 through Metal 12.9 fs (×3.9), both against scaled
 baselines; GTX 1060 3 GB 8.77 fs. Exact on every device. Base 65, which production has no join for: 3.29 fs on the
-3080 (2026-11-20) and 3.12 fs on the RX 9070 XT (2026-11-19); a second run on the RX 9070 XT ran the card at half
-clock, for a reason now likely found and fixed but not confirmed on that card (§9). The real `midout` client has
+3080 (2026-11-20) and 3.12 fs on the RX 9070 XT (2026-11-19); on an RTX 3060 at today's code 6.02 fs through
+CUDA and 5.76 through Vulkan (2026-11-28; 6.43 and 6.20 at `0b6e22e1` the day before). A second run on the RX
+9070 XT ran the card at half clock, and nothing written since 2026-11-25 has run on that card (§9). The real `midout` client has
 searched real base-64 fields on the RTX 3060 and the M4 against the development server (§6.11).
 (*fs per admissible n*: card time divided by the n whose residue mod b − 1 is one of the base's possible
 residues for a nice number; 8 of 63 at base 64.) §8 has the table and the conditions.
@@ -110,7 +102,7 @@ residues for a nice number; 8 of 63 at base 64.) §8 has the table and the condi
 ## 2. The pipeline for one field, stage by stage
 
 A field at base 64 is 4,096 slices. The library entry point is `midout::gpu::search_field`
-(`common/src/midout/gpu.rs:3953`), which calls `field_run` (`:4072`). The stage table in `gpu.rs:11–18` is the
+(`common/src/midout/gpu.rs:4075`), which calls `field_run` (`:4194`). The stage table in `gpu.rs:11–18` is the
 code's own summary; this section expands it.
 
 **Costs** are ms per slice, measured on field 77777 by *cumulative timing stops* (the bench runs the field's
@@ -132,7 +124,7 @@ kernels up to a stage and nothing after; a stage's cost is the difference betwee
 | 3. main kernel | device, per batch of classes | 2.607 (60.5 %) | 5.542 (73.2 %) | `A_JOBS`, `A_PROBES` = 8 × tops, `A_CHILD` = stage 2's count |
 | 4. expansion + prefilter | device, per batch | 0.356 (8.3 %) | 1.108 with stage 5 (14.6 %) | cubes done, slabs walked, bits read = stage 3's survivors |
 | 5. full check (production's, unchanged) | device, per batch | 0.112 (2.6 %) with stage 6 | (in stage 4) | its `ran` words: entries = list length, index sum |
-| 6. done, group read | device word; host once per 16 slices | (in stage 5) | (in stage 4) | `A_DONE`; slices done = slices queued |
+| 6. done, group read | device word; host once per group (16 slices here, 128 in the client mode) | (in stage 5) | (in stage 4) | `A_DONE`; slices done = slices queued |
 | 7. sampled CPU check | host threads during the field (up to 4 since 2026-11-20); one device rerun at the end | 9.2 s on one thread per 18.5 s field (2026-11-19); host never waited | one thread: 27 s per 30.6 s field; four threads: 7.6–11.6 s per 31.6 s field, device time unchanged; rerun +0.4 to +1.1 % | the slice's counts and its list, n for n |
 | **whole slice** | | **4.312** | **7.568** | |
 
@@ -141,56 +133,61 @@ kernels up to a stage and nothing after; a stage's cost is the difference betwee
 - **In:** `(Coord, v_start, v_size)`. **Out:** the field's list of 4,096 slice keys, the sampled slice, the 8 key
   digits, the shared parent lists.
 - `field_run` refuses anything but base 64, shape (4, 10), whole quanta, groups of 1–256 slices
-  (`gpu.rs:4081–4093`; 256 because the per-unit counters are 32-bit, `:4088`). `Coord::field_digits`
+  (`gpu.rs:4203–4215`; 256 because the per-unit counters are 32-bit, `:4210`). `Coord::field_digits`
   (`coord.rs:283`) turns the v range into the values t of the fixed digits; `Shape::slices_of` (`cpu.rs:105`)
   lists each t's slices, digit 4 innermost, so 64 consecutive slices share digits 5–8.
 - **The key**: the 8 digits that order the parents (frequent digits in the tops' certificates first) come from
-  the field's first slice, computed on the host by `slice_tops` (`gpu.rs:2372`, `:4133`). Any key is exact; the
+  the field's first slice, computed on the host by `slice_tops` (`gpu.rs:2446`, `:4255`). Any key is exact; the
   key only changes how many chunks the skip removes. [measured: kept fraction on one slice 0.1963 with the field's
   key against 0.1960 with its own]
-- **The shared parent lists** (`build_anc`, `gpu.rs:2861`, kernel `anc8_kernel` `:942`): when the field's slices
+- **The shared parent lists** (`build_anc`, `gpu.rs:2974`, kernel `anc8_kernel` `:972`): when the field's slices
   take at most 64 values of digits 4–7, each more than once (true for every field of the default coordinate),
   64 lists of depth-4 roots are built at once, one per value of digits 4–7. 870 MB of card memory.
-- **The sampled slice**: one slice drawn at random (`RandomState` hashed with `v_start`, `:4110–4125`) is handed
+- **The sampled slice**: one slice drawn at random (`RandomState` hashed with `v_start`, `:4232–4247`) is handed
   to a host thread that runs the CPU reference on it, on up to 4 threads since 2026-11-20 (same result, order
-  included), (`cpu_slice`, `:3888`) while the card works.
+  included), (`cpu_slice`, `:4010`) while the card works.
 
-### Stage 1. Tops (device; `dtops` module, `gpu.rs:1828–2202`)
+### Stage 1. Tops (device; `dtops` module, `gpu.rs:1902–2273`)
 
 - **In:** the slice key `pip`. **Out:** the slice's tops sorted into segments by (unit, class), their certified
   digits in two forms, and production's 8-word top records for the check.
 - A *top* here is a lead value h in [2^15, 2^16) and a unit d: 2^21 prefixes per slice, each covering 2^24 n.
   About 238,000 of them certify (11 %) [measured, slice 712012851].
-- `tops5_kernel` (`:1920`) runs **once per 64 slices** (one value of digits 5–8): it certifies the 2^21 coarser
-  prefixes n div 2^30 over their 2^30 n and lists the valid ones (19.4 %). `tops1_kernel` (`:1960`) certifies a
+- `tops5_kernel` (`:1994`) runs **once per 64 slices** (one value of digits 5–8): it certifies the 2^21 coarser
+  prefixes n div 2^30 over their 2^30 n and lists the valid ones (19.4 %). `tops1_kernel` (`:2034`) certifies a
   slice's tops only under those (a finer interval keeps every digit its parent certified: exact by
-  containment [proven]). `tscan` (`:2033`, one cube) scans the segment counts, `tops2` (`:2084`) scatters into
-  segments, `tdigz2` (`:2124`) writes each top's digits as 6-bit fields (`tdig`), `toprec2` (`:2169`) writes
+  containment [proven]). `tscan` (`:2107`, one cube) scans the segment counts, `tops2` (`:2158`) scatters into
+  segments, `tdigz2` (`:2198`) writes each top's digits as 6-bit fields (`tdig`), `toprec2` (`:2243`) writes
   production's top records.
-- The certificate arithmetic is in 32-bit limbs and shifts (`cert_pow`, `:1879`); the host's version
-  (`top_cert_b64`, `:2291`) is tested against the CPU reference on 20,000 prefixes [measured].
+- The certificate arithmetic is in 32-bit limbs and shifts (`cert_pow`, `:1953`); the host's version
+  (`top_cert_b64`, `:2365`) is tested against the CPU reference on 20,000 prefixes [measured].
 - **MAXPOP 17** (`gpu.rs:147`): no top at base 64 can certify more than 17 digits (only digits 17–25 of n² and
   30–37 of n³ can agree at both ends of a 2^24-wide interval with n ≥ 2^75) [proven, written at the constant];
   every slice seen has a 17-digit top, so there is no margin, and an 18-digit top would be an error of the field,
   not a lost survivor.
+- **Wide path** (since 2026-11-27): `wtops1` (`gpu_wide.rs:1912`) appends each certified top to a compact list
+  and `wtops2` (`:2077`) places one 32-byte record per top, instead of per-prefix arrays (375 MB at base 65).
 
-### Stage 2. Parents (device; `prep` module, `gpu.rs:874–1392`)
+### Stage 2. Parents (device; `prep` module, `gpu.rs:904–1422`)
 
 - **In:** the 9.30M *depth-4 roots* (values r4 = n mod 2^24 whose digits 0–3 of r², r³ are distinct; uploaded
   once per process) or the slice's shared list. **Out:** the *parent records*, sorted by (class, key), and `pseg`,
   the class boundaries.
 - A *parent* is r = r4 + pip·2^24, the depth-9 bottom; it is valid when digits 0–8 of r² and r³ are 18 distinct
-  digits (`parent()`, `:895`). About 1.04M per slice [measured]. Its record (`par`, one 16-byte vector,
+  digits (`parent()`, `:925`). About 1.04M per slice [measured]. Its record (`par`, one 16-byte vector,
   `gpu.rs:32–37`): the 64-bit mask, `r4` (24 bits), and `cacc` = the two digits and two step sizes from which
   each of its 64 children's digit 9 of r² and r³ follow: `(c2 + a2·d) mod 64`, `(c3 + a3·d) mod 64`.
-- `hist2_kernel` (`:1020`) tests each root (over the shared list: 20.3 % of the roots [measured, field 77777]),
-  `scan16` (`:1296`) scans, `scatter3` (`:1129`) moves the records and **counts the children of every listed
-  parent** (`child_count`, `:1107`; used by the conservation law below), `hsort` (`:1174`, 16,128 buckets = 63
+- `hist2_kernel` (`:1062`) tests each root (over the shared list: 20.3 % of the roots [measured, field 77777]),
+  `scan16` (`:1334`) scans, `scatter3` (`:1167`) moves the records and **counts the children of every listed
+  parent** (`child_count`, `:1145`; used by the conservation law below), `hsort` (`:1212`, 16,128 buckets = 63
   classes × 256 key bytes) sorts each bucket.
+- **Wide path** (since 2026-11-27): the same sharing, one digit shallower: `wanc_kernel` (`gpu_wide.rs:1441`)
+  lists, per value of the slice digits [f0, k − 2) (4–7, as here), the roots whose depth-(k − 2) ancestor is valid
+  (20.9 % of base 65's 10.9M roots; 65 lists, 1.06 GB), and `whist` runs over the list.
 - *Class*: n's residue mod 63 (the digit sum mod b − 1). A child's class is its parent's plus d, so one class
   partition of the parents serves all 64 units [proven].
 
-### Stage 3. The main kernel (device; `g2_kernel`, `gpu.rs:283`)
+### Stage 3. The main kernel (device; `g2_kernel`, `gpu.rs:284`)
 
 - **In:** parent records, `pseg`, the tops' digit words and segments, the 8 roots, the job list. **Out:**
   *records*, and the *child lists* (every certified child's r4, in order).
@@ -198,7 +195,7 @@ kernels up to a stage and nothing after; a stage's cost is the difference betwee
   (probes [0, 576) and [576, 1,152); the second exits at once if there are none). A job's *probes* are the tops of
   unit d whose class pairs with c to one of the 8 roots, so every top is a probe of exactly one job per root
   [proven]; mean 473 probes per job, at most 619 seen [measured].
-- Phases (the body's `phase 1`…`phase 4` comments, listed in the doc at `:272–279`): **1** append the certified
+- Phases (the body's `phase 1`…`phase 4` comments, listed in the doc at `:273–280`): **1** append the certified
   children of 256 parents at a time to pending slots and to the job's child list, until 1,024 children (16 chunks)
   are pending; **2** transpose the round's chunks into per-digit 64-bit words with a shuffle transpose and take
   each chunk's common digits from registers; **3a** per probe, list the chunks the common-mask skip keeps; **3b**
@@ -212,7 +209,7 @@ kernels up to a stage and nothing after; a stage's cost is the difference betwee
   Launched in batches of classes: all 63 at once on CUDA and RADV (`Caps::b64`), 4 on lavapipe (its 128 MiB
   binding limit).
 
-### Stage 4. Expansion and prefilter (device; `expand_kernel`, `gpu.rs:1675`)
+### Stage 4. Expansion and prefilter (device; `expand_kernel`, `gpu.rs:1714`)
 
 - **In:** records, child lists, the tops' `thd` and prefilter masks. **Out:** *survivor entries* `(top index,
   r0)` in production's survivor-list layout, `r0 = n mod 2^30`, only for survivors that pass the prefilter.
@@ -220,10 +217,10 @@ kernels up to a stage and nothing after; a stage's cost is the difference betwee
   tests the *prefilter*: digits 10 and 11 of n² and n³ are four distinct digits missing both the bottom's 20 and
   the top's certified digits at positions ≥ 12 (`cpu::prefilter`, `cpu.rs:232`, is the definition; the device
   mirrors it). 2.87 % pass [measured]. Two records per lane per step, their loads issued together (`keep_bits2`,
-  `gpu.rs:1565`).
+  `gpu.rs:1603`).
 - Two arithmetic forms, the same predicate: `pf` (32-bit limbs; CUDA) and `pf24` (24-bit limbs, which RDNA's
   full-rate 24-bit multiplies take; every other runtime). Chosen by the runtime's type (`PrefilterForm`,
-  `gpu.rs:2467–2487`); both are run by the tests on every compiler CI uses.
+  `gpu.rs:2541–2561`); both are run by the tests on every compiler CI uses.
 
 ### Stage 5. The full check (production's `cubecl_join::check_kernel`, unchanged)
 
@@ -233,18 +230,19 @@ kernels up to a stage and nothing after; a stage's cost is the difference betwee
 
 ### Stage 6. Done and the group read (host)
 
-- `done_kernel` (`:1793`) adds 1 to the slice's done word and to the group's slice count. Slices are queued back
-  to back on one stream with no synchronisation; once per group of 16 slices `finish_group` (`:3506`)
-  synchronises, reads every small buffer in one call and runs every comparison (§4). Device buffers are allocated
-  once and reused (the stream orders the reuse).
+- `done_kernel` (`:1867`) adds 1 to the slice's done word and to the group's slice count. Slices are queued back
+  to back on one stream with no synchronisation; once per group of slices (128 in the client mode since
+  `23823929`, `route.rs:25`; 16 in the benches and in the costs above) `finish_group` (`:3623`) synchronises,
+  reads every small buffer in one call and runs every comparison (§4). The card idles once per group while the
+  host reads (§6.12). Device buffers are allocated once and reused (the stream orders the reuse).
 
 ### Stage 7. The sampled CPU check, and the end of the field
 
-- After the last group (`gpu.rs:4221–4266`): every reported nice n must be nice (`arith::unique_digits`, a
+- After the last group (`gpu.rs:4343–4388`): every reported nice n must be nice (`arith::unique_digits`, a
   separate implementation) and inside the field; the slices the device reports done must equal the field's slice
   count; then the sampled slice's counts from the field run must equal the CPU's, and the slice is run again
   alone on the device, unshared, and its prefiltered list must equal the CPU's **n for n** (`sample_compare`,
-  `:3911`). Any difference is an error for the field. The result is `FieldOutcome` (`cpu.rs:914`): nice numbers,
+  `:4033`). Any difference is an error for the field. The result is `FieldOutcome` (`cpu.rs:914`): nice numbers,
   `survivors`, `checked`, slices.
 - `survivors` and `checked` (survivors after the prefilter) are exact properties of (shape, field): equal on the
   CPU and on every device [measured: field 77777's 48,216,914,309 / 1,384,731,444 on CUDA at 32 lanes and on
@@ -315,7 +313,7 @@ failed allocation, a stop variable left in the environment, a dropped kernel, a 
 all produced `Ok` with fewer or zero survivors; all passed the plumbing checks of the time.
 
 **The accounts** (`A_*`, one 20-word buffer per slice; table in `gpu.rs:11–18`, constants `:164–193`, compared in
-`check_slice`, `:3680–3752`, and `finish_group`, `:3506–3673`): every stage writes **positive evidence of its own
+`check_slice`, `:3802–3874`, and `finish_group`, `:3623–3795`): every stage writes **positive evidence of its own
 work**, and the host compares it with a number it queued or a number another stage counted:
 
 | stage | evidence | compared with |
@@ -345,7 +343,7 @@ ran 0 of 4096 cubes"), a dropped shared-list build, a stop variable in the envir
 library), a lost record, a stale slab count, every cap overrun. No failed account is retried: it is an error for
 the field, and the client submits nothing.
 
-**The sampled CPU check** (`GpuOptions::cpu_check`, `gpu.rs:3816`; stage 7) is the only thing that sees a kernel
+**The sampled CPU check** (`GpuOptions::cpu_check`, `gpu.rs:3938`; stage 7) is the only thing that sees a kernel
 that does all its work and computes wrongly: a wrong certificate, a wrong `parent()` mask, a wrong child mask
 (`scatter3` uses the same function, so the law holds), a false common-mask skip, a wrong transpose, a slice run
 with the wrong digits, a prefilter that rejects too much (shown: `F_PF_DROP` passes every account and fails the
@@ -365,13 +363,13 @@ f = 1/1,000 is seen with 63 % probability after 1,000 fields, 0.4 % of the base 
 
 Guards on widths (`C_ERR_IDX`: a class of more than 65,536 parents; a top index above 2^20; child-list positions
 past the list, clamped; groups ≤ 256 slices) and the nice numbers' membership are listed in `gpu.rs:154–162` and
-`:4231–4243`. For the long version: `G2/BUILD-NOTES.md` §10 and the soundness audit `G2/AUDIT-MO.md`.
+`:4353–4365`. For the long version: `G2/BUILD-NOTES.md` §10 and the soundness audit `G2/AUDIT-MO.md`.
 
 ---
 
 ## 5. Data that passes between stages
 
-Written in the code (`gpu.rs:30–71`, and `gpu_wide.rs:40–61` where the wide path differs); summarised:
+Written in the code (`gpu.rs:30–71`, and `gpu_wide.rs:41–62` where the wide path differs); summarised:
 
 | between | what | size per slice (b64) |
 |---|---|---|
@@ -496,7 +494,7 @@ said; counts come from an exact CPU prototype on real slices.
   kernel in CubeCL 0.10 is judged a trap (comptime branching across every kernel, generated code harder to
   verify) [judged].
 - **Why:** base 64 pays nothing for width by construction; what the narrow path gains must be ported by hand,
-  and the correspondence table at `gpu_wide.rs:63–81` is the map. Not ported: parent sharing, the host-tops
+  and the correspondence table at `gpu_wide.rs:64–83` is the map. Not ported: parent sharing, the host-tops
   path. The wide path has its own check kernel (production's holds digits in one 64-bit mask and refuses bases
   above 64), and that kernel has not been independently audited.
 
@@ -742,7 +740,7 @@ Base 64 on the RX 9070 XT alone at 0.99 fs: about 55 days, against about 266 at 
   Thread priority is not lowered.
 - **Bases 66–70: partly.** Base 68 was exact on two slices before the paths were merged (2.13 fs on a 20 GB card)
   and has not run since; it needs a 2D tops grid to launch on Vulkan. Bases 69 and 70 have never run; base 70
-  needs the (4, 11) shape and a 64-bit slice key. The mode refuses 66–70 (`route.rs:33–56`).
+  needs the (4, 11) shape and a 64-bit slice key. The mode refuses 66–70 (`route.rs:38–61`).
 - **Fault bits are a runtime kernel argument** (`fault: u32`, 0 in production), not compile-time; making them
   compile-time changes every faultable kernel's generated code and needs the same verification again. No test
   switch can reach a release build [measured by reading].

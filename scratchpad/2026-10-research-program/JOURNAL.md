@@ -27,6 +27,19 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   - **Mine:** the weekly literature sweep (L7, sweep 8; last 11-23); `G2/PR-PLAN.md` (written 11-19, before the
     client mode and the wide-path series) brought to the current head, as a plan only.
   - A reminder at 12:50 UTC finishes the report if the hand-backs do not.
+- **05:50 UTC, my three pieces done while the agents work:**
+  - **L7 sweep 8** (`L7/2026-11-29.md`): a null week. The arXiv listings of cs.DS, cs.CC and math.NT for 20–26
+    November read directly (more reliable than search): nothing on the pairing problem or on digits of powers;
+    no CubeCL 0.12 final, no Mesa 26.3.2; no activity in the related repositories since 1 October.
+  - **`G2/PR-PLAN-2.md`**: the plan of pull requests at the current head (19,100 lines in 32 files): series A,
+    twelve stacked pieces for base 64 including the server, and series B for base 65 afterwards; the one that
+    needs the RX 9070 XT at 64 lanes is named; two questions left for the user (four stacked device PRs or one
+    large; base 65 with or after base 64), each with a default. Timeline stated: for base 64 to start on the
+    new join, the design review and the server proposal would have to be through by about mid-December.
+  - **Merge-up:** the branch was three merged pull requests behind main (#269–#271). Merged cleanly on fork
+    `dev/mo-merge-1129` `e3bc4300` (only `cubecl_backend.rs`, `justfile`, `CHANGELOG.md` change; no middle-out
+    file); fork CI 46230872215 and 46230874297 started; `dev/mo-mode` is fast-forwarded when green and after
+    the agents hand back (they read `23823929`).
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 

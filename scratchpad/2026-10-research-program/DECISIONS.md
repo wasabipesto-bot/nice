@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-11-28 13:40 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-11-29 05:55 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry as you did on 2026-11-25 (a line
@@ -117,6 +117,22 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
      compiler; on the RTX 3060 it is exact and 4–14 % slower (`EXPERIMENTS.md` B65.9), so it could only ever
      be a variant for your card, and I expect at most 3–5 % of a field. Low priority.
 - **If you do not answer:** I develop on eventeo, do not use demoux, and report numbers from the RTX 3060 only.
+
+## 5. How the middle-out work would be cut into pull requests (for when you lift the hold)
+
+- **What it is:** `G2/PR-PLAN-2.md` (2026-11-29; a plan only, nothing is opened). Twelve stacked pieces for base
+  64, from the field coordinate to the server, and three for base 65 afterwards; what each shows in CI alone
+  and which one needs your card at 64 lanes.
+- **The timeline it implies** [judged]: base 62 ends in late December. For base 64 to start on the new join
+  (about 56 days of your card) and not on the old one (about 266), your read of the design and your answer to
+  the server proposal (§1) would have to come by about mid-December; cutting and testing the series is four to
+  five working days on my side before your review of each piece.
+- **Two questions, each with a default:**
+  1. The device code for base 64 as four stacked pull requests (300–2,600 lines each; two days of my work to
+     cut) or as one of about 4,400 lines with the design document as its guide? *Default: four.*
+  2. Base 65 in the same release as base 64, or after base 64 has started? *Default: after* (base 64 is 73 % of
+     the odds and runs first; nothing waits on base 65 for two months).
+- **If you do not answer:** the defaults, and nothing is opened until you lift the hold.
 
 ## What happens next if you say nothing
 
