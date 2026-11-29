@@ -1,0 +1,12 @@
+
+running 1 test
+test midout::gpu_wide::tests::wide_counter_wrap_is_loud_for_survivors_only ... wide W 32 b65 field 77777 slices 0..4 one group: clean WCounts { children: 168683388, chunks: 2643851, flat: 1080637689, kept: 665368604, survivors: 65824547, checked: 2100018, slices: 4, tops: 6801352 }; outcome survivors 65824547 checked 2100018
+wide wrap children: passes (telemetry only), the same outcome survivors 65824547 checked 2100018 slices 4 (clean 65824547 2100018 4); counts - clean: children -266240 chunks 0 flat 0 kept 0 survivors 0 checked 0
+wide wrap chunks: passes (telemetry only), the same outcome survivors 65824547 checked 2100018 slices 4 (clean 65824547 2100018 4); counts - clean: children 0 chunks -266240 flat 0 kept 0 survivors 0 checked 0
+wide wrap flat: passes (telemetry only), the same outcome survivors 65824547 checked 2100018 slices 4 (clean 65824547 2100018 4); counts - clean: children 0 chunks 0 flat -266240 kept 0 survivors 0 checked 0
+wide wrap kept: passes (telemetry only), the same outcome survivors 65824547 checked 2100018 slices 4 (clean 65824547 2100018 4); counts - clean: children 0 chunks 0 flat 0 kept -266240 survivors 0 checked 0
+wide wrap survivors: loud: middle-out wide: 65824547 survivor bits read by the expansion, the kernel counted 65558307
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 360 filtered out; finished in 4.71s
+

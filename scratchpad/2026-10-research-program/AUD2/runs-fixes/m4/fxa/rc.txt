@@ -1,0 +1,15 @@
+START 2026-11-29T08:33:00 6f1ce58a midout: an empty top mask fails the tops' rows law instead of being padded with digit 64
+build rc=0 71 s
+tier rc=0 44 s test result: ok. 9 passed; 0 failed
+field_only_defect_is_loud rc=0 8 s test result: ok. 1 passed; 0 failed
+wide_field_only_defect_is_loud rc=0 24 s test result: ok. 1 passed; 0 failed
+check_input_defect_is_loud rc=0 13 s test result: ok. 1 passed; 0 failed
+wide_check_input_defect_is_loud rc=0 24 s test result: ok. 1 passed; 0 failed
+transpose_bit_defect_is_loud rc=0 20 s test result: ok. 1 passed; 0 failed
+wide_transpose_bit_defect_is_loud rc=0 21 s test result: ok. 1 passed; 0 failed
+counter_wrap_is_loud_for_survivors_only rc=0 3 s test result: ok. 1 passed; 0 failed
+wide_counter_wrap_is_loud_for_survivors_only rc=0 5 s test result: ok. 1 passed; 0 failed
+fmt rc=1
+clippy_ws rc=101 33 s
+clippy_gpu rc=101 4 s
+END 2026-11-29T08:37:31

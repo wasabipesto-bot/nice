@@ -1,0 +1,8 @@
+START chkh_vk64n 2026-11-29T10:53:06 exe=hk1-bench-spv/midout_bench md5=6a8f77b8 rt=vk env=[] args=[ --threads 5 --fields 77777 --group 128]
+coordinate midout:4,8,5
+device NVIDIA GeForce RTX 3060 (Vulkan, wgpu<spirv>); W 32; group 128; host threads 5; classes per batch 63; cpu check true (4 threads); timing stop None; slices per field None; parent sharing true
+FIELD t 77777 v [48987778845933003866112, +144115188075855872) n 144115188075855872: 61.27 s = 3.3480 fs per admissible n | slices 4096 survivors 48216914309 checked 1384731444 nice [] | tops 978187332 tested 1662724544 children 138054797126 chunks 2165232978 flat 1025973574550 kept 504629388996 | host wait 0.36 s, sync+reads 22.83 s
+SHARE t 77777: 64 depth-8 lists, 121087480 roots listed
+SAMPLE t 77777 slice 239858805: equal; field 60.89 s, CPU thread 9.16 s, waited 0.00 s for it, device rerun 0.373 s
+TOTAL 1 fields: 61.27 s, 3.3480 fs per admissible n
+END chkh_vk64n 2026-11-29T10:54:09 rc=0 wall=62285 ms

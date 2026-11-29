@@ -1,0 +1,12 @@
+
+running 1 test
+test midout::gpu::tests::counter_wrap_is_loud_for_survivors_only ... W 32 field 77777 slices 0..4 one group: clean DevCounts { children: 134759751, chunks: 2113550, flat: 1005150757, kept: 494406541, survivors: 47211200, checked: 1356694, slices: 4, tops: 958754, tested: 1627312, slabs_max: 64490, list_max: 339922, flat_d_max: 16111282, surv_d_max: 757780 }; outcome survivors 47211200 checked 1356694 slices 4
+wrap children: passes (telemetry only), the same outcome survivors 47211200 checked 1356694 slices 4 (clean 47211200 1356694 4); counts - clean: children -262144 chunks 0 flat 0 kept 0 survivors 0 checked 0
+wrap chunks: passes (telemetry only), the same outcome survivors 47211200 checked 1356694 slices 4 (clean 47211200 1356694 4); counts - clean: children 0 chunks -262144 flat 0 kept 0 survivors 0 checked 0
+wrap flat: passes (telemetry only), the same outcome survivors 47211200 checked 1356694 slices 4 (clean 47211200 1356694 4); counts - clean: children 0 chunks 0 flat -262144 kept 0 survivors 0 checked 0
+wrap kept: passes (telemetry only), the same outcome survivors 47211200 checked 1356694 slices 4 (clean 47211200 1356694 4); counts - clean: children 0 chunks 0 flat 0 kept -262144 survivors 0 checked 0
+wrap survivors: loud: middle-out: 47211200 survivors read by the prefilter, the kernel counted 46949056
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 385 filtered out; finished in 5.94s
+

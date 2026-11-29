@@ -1,0 +1,10 @@
+START chk_vk65 2026-11-29T10:50:08 exe=fx-fin-bench-spv/midout_wide_bench md5=dfea001f rt=vk env=[] args=[ --base 65 --fields 77777 --group 128 --cpu-check]
+coordinate midout:4,8,5
+prefilter base b^2 (pf_w2)
+parent sharing true
+device NVIDIA GeForce RTX 3060 (Vulkan, wgpu<spirv>); base 65 shape (4, 10); group 128; wide caps WideCaps { parents: 4000000, tops: 3000000, survivors: 40000000, classes: 64, nice: 4096, ninst: 2, maxpop: 18, probe: false }; wide W Some(32); narrow false
+WIDE b65 t 77777 sampled CPU check: slice 558424935 equal (cpu 31.0 s, host waited 0.0 s, device rerun 3.06 s; field alone 93.61 s)
+WIDE b65 t 77777 v [170620515918489556687348, +1011440672213400000) n 1011440671053109375: 96.67 s = 6.1169 fs per admissible n | slices 4225 survivors 69601522205 checked 2222575676 nice [] | tops 7192166620 children 178162117559 chunks 2792433057 flat 1142674290025 kept 703165505469 | key 2.71 s, sync+reads 58.45 s
+WIDE SHARE t 77777: 65 shared lists, 148030927 roots listed
+TOTAL WIDE b65 1 fields: 96.67 s, 6.1169 fs per admissible n
+END chk_vk65 2026-11-29T10:51:47 rc=0 wall=99582 ms

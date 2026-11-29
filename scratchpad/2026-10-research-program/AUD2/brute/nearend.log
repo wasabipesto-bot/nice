@@ -1,0 +1,7 @@
+(geometric scan with powers of two, discarded at base 64 where those offsets give n with mostly-zero digits; its
+base-65 low result was kept:) b65 low: offset 8795555561436 intervals from the end, k 88046126732558 lo 102159095415348929668750
+(scan round(1.5^t)+7t+1:)
+b64 low: offset 75727128504 intervals from the end, k 35260099217336 lo 37860243248043329060864 hi 37860243248044402802688
+b64 high: offset 418270235873 intervals from the end, k 69950473941790 lo 75108749479922064424960 hi 75108749479923138166784
+b65 low: offset 183394973166300 (not near; not used)
+b65 high: offset 2009771289712 intervals from the end, k 316635041600912 lo 367388670316023185050000 hi 367388670316024345340625

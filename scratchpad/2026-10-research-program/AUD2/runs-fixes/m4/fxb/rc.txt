@@ -1,0 +1,15 @@
+START 2026-11-29T08:50:05 934ea0f2 midout: rustfmt the middle-out tests and fixes
+build rc=0 69 s
+tier rc=0 43 s test result: ok. 9 passed; 0 failed
+field_only_defect_is_loud rc=0 9 s test result: ok. 1 passed; 0 failed
+wide_field_only_defect_is_loud rc=0 23 s test result: ok. 1 passed; 0 failed
+check_input_defect_is_loud rc=0 13 s test result: ok. 1 passed; 0 failed
+wide_check_input_defect_is_loud rc=0 25 s test result: ok. 1 passed; 0 failed
+transpose_bit_defect_is_loud rc=0 19 s test result: ok. 1 passed; 0 failed
+wide_transpose_bit_defect_is_loud rc=0 22 s test result: ok. 1 passed; 0 failed
+counter_wrap_is_loud_for_survivors_only rc=0 3 s test result: ok. 1 passed; 0 failed
+wide_counter_wrap_is_loud_for_survivors_only rc=0 5 s test result: ok. 1 passed; 0 failed
+fmt rc=0
+clippy_ws rc=101 7 s
+clippy_gpu rc=101 1 s
+END 2026-11-29T08:54:04

@@ -5,6 +5,39 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## AUD.3 The audit's four gaps closed on a fork branch: the final check and the transposes are under checks, base 65's nice-number read and sampled comparison fixed; +1.15 % through CUDA for the transpose count (2026-11-29 08:15–11:05 UTC, engineer; eventeo's RTX 3060 and GTX 1060, the M4, the fork's CI; `AUD2/BRIEF-FIXES.md`, `AUD2/FIXES-NOTES.md`, `AUD2/runs-fixes/`; fork `dev/mo-aud2-fixes` a5e44146 = nine commits on the audit's test branch 561d97a7)
+
+| item | change | the audit's reproduction, after |
+|---|---|---|
+| B1 (base 65) | the field's nice numbers are read before the sampled slice runs again | base-10 field: `[69]` with the sampled check off and on; in the CI-sized tier |
+| B4 (base 65) | the sampled slice's field-run count compares checked as well as survivors | the field-only fault is loud on both paths |
+| C1 | the dead group-wide word removed; a comment says which per-unit words are telemetry, with margins | the wrap tests assert: a wrapped telemetry word passes, a wrapped survivors word fails |
+| B2 (both) | in the sampled slice's rerun the final check runs in probe mode and every entry is compared with the host (base 64: the n it rebuilt; base 65: its distinct-digit count) | the wrong-input fault is loud through the field path ("the final check rebuilt 338490 of 338490 entries as another n") |
+| B3 (both) | each round's transposes are counted: the lanes' column bits must equal 20 per child taken (2k at other shapes); an error word, loud at the group read | one spurious bit is loud with the sampled check off, also when it hits 1 slice in 64 |
+| C2 | an empty top mask fails the tops' rows law instead of being padded with digit 64 (unreachable at base 64) | no test |
+
+- **Verified on the final tree:** the full device set and the eight new tests through CUDA and Vulkan (RTX
+  3060); the brute-force test of bases 10–25 on the GTX 1060 through both; the CI tier and the new tests through
+  Metal (M4); counts of field 77777 at both bases equal to B65.10's with the sampled check on and off;
+  `just lint` clean (eventeo); fork CI on `a5e44146` green (device parity 46247559497, full matrix 46247562059).
+  One CUDA run of the tier beside other tests ran out of card memory; alone it passes.
+- **Cost, RTX 3060, the timed field t 77777, 128 slices per group:** the transpose count alone, base 64: +1.15 %
+  through CUDA (59.52 → 60.20 s), −1.2 % through Vulkan (59.57 → 58.86 s). The whole series against the head
+  before it: base 64 −0.5 % CUDA, −0.8 % Vulkan; base 65 +1.0 % CUDA, +0.1 % Vulkan.
+- **My decision on the count:** it is 0.15 points over the line I set (1.0 % on either runtime) on CUDA and
+  free through Vulkan, the runtime of the card that carries most of the search. It closes the one data
+  hand-over inside the join that only the sample saw. Kept.
+- **The sampled check's cost with B2:** the sampled slice's rerun takes 0.2 s longer per base-64 field and
+  **2.4 s longer per base-65 field (about 2.5 %)**, measured in one-field processes, so the probe variant's
+  one-time compile and the host's comparison of 527,000 entries are not separated. To be measured over
+  several fields and reduced (AUD.5).
+- **Left uncovered, stated by the engineer:** the probe variant is another compile of the check kernel than
+  the one that judges a field's entries, and at base 64 it shows the rebuilt n, not the digit test; a dropped
+  nice write is not exercised; a bit moved to a wrong column with the count kept (the weighted sum that
+  would see it is estimated at another 1–3 % on CUDA and was not built). Nothing has run at 64 lanes.
+- Merge: `dev/mo-merge-1129` 9be59c95 (the fixes merged onto `e3bc4300`), fork CI started 11:00 UTC; an
+  independent review (`AUD2/BRIEF-REVIEW.md`) runs before `dev/mo-mode` moves.
+
 ## AUD.2 Second independent soundness audit of the middle-out join, at `23823929`: no way found to lose a candidate with every check passing; four gaps reproduced on a card (2026-11-29 05:46–08:15 UTC, auditor, ivory and eventeo's RTX 3060 through Vulkan and CUDA; `AUD2/BRIEF.md`, `AUD2/AUDIT.md`, `AUD2/runs/`; tests on fork `aud/mo-soundness-2` 561d97a7)
 
 The first whole-path audit was MO.4 (2026-11-18); eleven days of changes since.

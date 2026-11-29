@@ -1,0 +1,8 @@
+START chkh_cu64n 2026-11-29T10:52:01 exe=hk1-bench-cuda/midout_bench md5=5531e047 rt=cuda env=[] args=[--cuda --threads 5 --fields 77777 --group 128]
+coordinate midout:4,8,5
+device NVIDIA GeForce RTX 3060; W 32; group 128; host threads 5; classes per batch 63; cpu check true (4 threads); timing stop None; slices per field None; parent sharing true
+FIELD t 77777 v [48987778845933003866112, +144115188075855872) n 144115188075855872: 64.04 s = 3.4992 fs per admissible n | slices 4096 survivors 48216914309 checked 1384731444 nice [] | tops 978187332 tested 1662724544 children 138054797126 chunks 2165232978 flat 1025973574550 kept 504629388996 | host wait 0.39 s, sync+reads 7.20 s
+SHARE t 77777: 64 depth-8 lists, 121087480 roots listed
+SAMPLE t 77777 slice 608957559: equal; field 63.29 s, CPU thread 9.34 s, waited 0.00 s for it, device rerun 0.744 s
+TOTAL 1 fields: 64.04 s, 3.4992 fs per admissible n
+END chkh_cu64n 2026-11-29T10:53:06 rc=0 wall=64874 ms

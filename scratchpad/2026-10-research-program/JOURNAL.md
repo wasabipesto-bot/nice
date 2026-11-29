@@ -71,6 +71,20 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
     A miscompile of the hits variant alone on one device would still be unseen. Production's own join has the
     same property today. Worth one hour of thought: a start-up self-test of the hits variant on the device
     that runs it (a base with a known nice number), which needs no change to production's kernel.
+- **11:05 UTC, AUD.3 back** (`AUD2/FIXES-NOTES.md`; EXPERIMENTS AUD.3): all six items on fork `dev/mo-aud2-fixes`
+  `a5e44146`; every reproduction now asserts the loud outcome; CUDA, Vulkan, Metal and fork CI green; counts
+  unchanged. The transpose count costs +1.15 % through CUDA and nothing through Vulkan: over my line by 0.15
+  points on the runtime that carries 13 % of the search, free on the one that carries the rest: **kept**.
+  B2 makes the sampled slice's rerun 2.4 s longer per base-65 field (one-field processes; compile and
+  comparison not separated): to be measured over several fields and reduced.
+  - I read the narrow kernel's count myself (taken after the transpose and the fault, summed per plane,
+    compared by thread 0 after the barrier; a lost lane under-counts, which is loud).
+  - **Merge prepared:** `dev/mo-merge-1129` `9be59c95` = the fixes merged onto `e3bc4300`; production's
+    `cubecl_join.rs` untouched; fork CI 46255088469 and 46255091479 started 11:00 UTC.
+  - **Independent review started 11:05 UTC** (`AUD2/BRIEF-REVIEW.md`, Opus, read-only, to 12:45 UTC): is each
+    change right, can it hide a loss, can it fail when nothing is wrong (B2 moved the field run's check launch
+    into a new function: every batch must still be checked exactly once), plus the cheapest way to put the
+    production variant's digit test under a check, and where B2's 2.4 s go. `dev/mo-mode` moves only after it.
 
 ## 2026-11-28 (cycle 19 of the new director; routine fired 05:41 UTC)
 
