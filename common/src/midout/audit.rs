@@ -564,17 +564,17 @@ fn faults_are_loud<R: Runtime>(client: ComputeClient<R>, pips: &[u64], classes: 
     let cpu = cpu.join().unwrap();
     let rank = slice_tops(pips[0], gj.roots()).rank;
     gj.set_split_emulation(true);
-    sample_compare(&gj, sp, &rank, &cpu)
+    sample_compare(&gj, sp, &rank, &cpu, None)
         .expect("the sampled check of the split emulation build without a fault is equal");
     println!("split emulation build, no fault: sampled slice {sp} equal");
     gj.set_split_emulation(false);
-    sample_compare(&gj, sp, &rank, &cpu).expect("the sampled check of a clean run is equal");
+    sample_compare(&gj, sp, &rank, &cpu, None).expect("the sampled check of a clean run is equal");
     println!(
         "sampled check, no fault: slice {sp} equal (survivors {} checked {})",
         cpu.0, cpu.1
     );
     gj.set_fault(F_PF_DROP);
-    let r = sample_compare(&gj, sp, &rank, &cpu);
+    let r = sample_compare(&gj, sp, &rank, &cpu, None);
     gj.set_fault(0);
     match r {
         Err(e) => println!("F_PF_DROP: sampled check LOUD: {e}"),
