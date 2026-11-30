@@ -45,7 +45,9 @@ exactly (192-bit cube, every digit by division) and its low 24 digits are compar
 
 **Validation before the run.**
 - Base 24 in full: 18 hits and 27 one-repeat near misses (12 + 15), equal to his published counts.
-- Base 26 in full: his 369 is the check (`runs/b26.log`).
+- Base 26 in full (finished 13:03 UTC): 369 hits over 242,819,386,475 candidates, equal to his published count; plus
+  382 one-repeat near misses (161 + 221), new, against 384.3 expected. All 751 numbers re-verified with Python
+  integers (`src/verify_hits.py`).
 - Diagnostic mode against a Python reference that shares nothing with the C code (`src/slow.py`,
   `src/diagcheck.sh`): five windows per base at the start, inside and at the end of the range, bases 24, 26, 27,
   28, 30: candidate counts, a checksum of the carried limbs of every candidate, the counts of distinct low 12 and
@@ -62,3 +64,7 @@ before it is counted in the result.
 review, `../2026-11-external/dan-1130-REVIEW.md`).
 
 Binaries are built into `target/` (not synced; `src/` holds symlinks): `gcc -O3 -march=native -fopenmp -DBASE=<b> -o target/pcube<b> src/pcube.c`, and the same with `-DDIAG` as `pcube<b>d`.
+
+Reading the logs: each process writes one start line to its `.err` file (so the files are not empty); a failure
+would be a line starting with `MISMATCH`, `exact:`, `cubeR:`, `subR:`, `hit buffer` or `log holds`. On the M4 the
+first 294 chunks took 341 s with six processes (6.5 ns per candidate): base 30 should finish about 17:00 UTC.

@@ -21,7 +21,11 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   18 hits and 27 one-repeat near misses, equal to his; 25 windows across bases 24–30 equal a Python reference
   on candidate counts, a checksum of every carried limb, and the distinct-digit histogram
   (`CUBE/runs/diagcheck.txt`); the M4 build repeats base 24 and the base-30 windows.
-- **Runs started** 12:49 UTC (ivory: bases 26, 27, 28, about 7.5 h) and 12:50 UTC (M4: base 30, 4–8 h). Result
+- **Base 26 in full (13:03 UTC, the last check): 369 exact hits over 242,819,386,475 candidates, equal to his
+  published count;** and 382 one-repeat near misses (161 repeat 0, 221 repeat 25), which he had not counted:
+  0.994 of the 384.3 the crude model gives them. All 751 listed numbers re-verified with Python integers
+  (`CUBE/src/verify_hits.py`).
+- **Runs started** 12:49 UTC (ivory: bases 26, 27, 28, about 7.5 h) and 12:50 UTC (M4: base 30, about 4 h). Result
   in CUBE.1.
 
 ## REP.2 The held-out test, run blind: no deficit in either neighbouring length class (1.007 and 0.972 where 0.88 was the question); REP closed (2026-11-30 05:46–06:25 UTC; modeller and counter as two agents blind to each other, the director compares; `REP/BRIEF-MODEL.md`, `REP/BRIEF-COUNT.md`, `REP/model/` (NOTES, `predictions.csv`, `FROZEN.txt`, `TEST.md`, `POSTHOC.md`), `REP/count/` (NOTES, `counts.csv`, `ranges.csv`, `extreme.csv`, sources), `REP/compare.py`, `REP/compare.out`)
