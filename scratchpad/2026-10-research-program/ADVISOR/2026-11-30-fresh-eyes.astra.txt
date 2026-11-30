@@ -1,0 +1,34 @@
+Two premises are too strong. The \(d\ge3\) ratios are close to one, not statistically consistent with one throughout: at \(d=5\) the discrepancy is about 15 Poisson standard deviations. And the evidence for an **\(R_b\)-specific** deficit is weak: the contrast \(\log(0.846/0.971)\) has standard error about \(\sqrt{1/356+1/156}=0.096\), only a \(1.4\sigma\) effect. I would not require a mechanism to switch on at \(R_b>0\).
+
+### A. Deficit
+
+I rank post-selection noise on top of a slightly imperfect model first. Among real mechanisms I would test these, in order:
+
+1. **The fourth low-digit pair is a line, not two draws.** Given \(u=n\bmod b^3\), the pair is
+   \[
+   \big(\lfloor u^2/b^3\rfloor+2ut,\ \lfloor u^3/b^3\rfloor+3u^2t\big)\pmod b,
+   \quad t=0,\ldots,b-1.
+   \]
+   The prediction is quantitative: weight each point by the old model’s number of \(d=2\) completions, and replace the average over the square by the average over the line. Do this also at \(d=3\); a 10% correction there kills the explanation. The informative mark in the 512 cases is **not** whether the pair lies on the line (tautological), but the frequency of suffix classes, e.g. by \(\gcd(6u,b)\), for which the line loses the most completion weight. This mechanism need not track \(R_b\); it should track the factorization of **\(b\)**. Enumeration through \(b^4\) at base 50 is cheap.
+
+2. **Conditioning on the combined digit sum loses the split.** If the DP already imposes the two power sums separately, strike this one. Otherwise draw from the old model conditional on \(d\), retaining the latent residue \(r=n\bmod(b-1)\). Reweight by the indicator that the square’s digit sum is \(r^2\bmod(b-1)\), divided by its probability under the same end conditions and total-sum condition *without* fixing \(d\). That gives the predicted correction, not a fitted suppression coefficient. Stratify by total digit-sum displacement from pandigital, \(\Delta\bmod(b-1)\): an explanation specifically involving the nice-admitting roots should lose substantial mass at \(\Delta=0\). Check first whether that stratum even contains 65 expected cases in the \(R_b>0\) pool, the approximate shortfall there. My prior is low: a random allocation of nearly distinct digits to the two powers should mix the partial sum quite well.
+
+3. **Product-of-marginals error in the certified ends.** For each joint leading-digit interval \(I\), low suffix \(u\), and residue \(r\), the correct exposure is the count of one CRT progression in \(I\), computable by two floors. Use the actual searched intervals, including the partial base. Substitute those exposures for the product weights without changing the completion model. Prediction: the correction is concentrated where \(|I|/[b^3(b-1)]\) is small, hence predominantly at smaller bases for one leading digit. The 35–44 result argues against this already. Increasing the number of leading digits while still multiplying marginals is not this test.
+
+For a noise decision, freeze these models before comparing marked counts. Require one to predict **both** a material absolute shortfall and the conditional composition of the 512, without spoiling \(d=3\). Otherwise I would treat the deficit as noise for forecasting \(\lambda_b\), and report a simulated maximum-residual \(p\)-value over the bins and splits originally inspected, not the nominal single-bin value. The existing counts cannot independently confirm the discovery.
+
+### B. One work-reduction experiment
+
+**Replicated signature join, not skipping packed words.** Assign each bottom mask to one of a dictionary of eight-digit signatures contained in it; for signature \(S\), build a fresh packed list of just the compatible tops \(A\) with \(A\cap S=\varnothing\), allowing replication across lists. Test only the residual bottom mask against this list: a random weight-18 top passes a fixed signature with probability \(\binom{46}{8}/\binom{64}{8}\approx0.06\). The opportunity is to amortize repacking over many bottoms sharing a signature; it requires no new digit certificate, and an oracle that skips words in the *original* packing does not bound it.
+
+**One-day kill test:** on actual residue/overlap buckets, greedily mine frequent eight-subsets from sampled bottoms, peeling assigned bottoms and sending leftovers to the old join. With \(m_S\) assigned bottoms and \(a_S\) compatible tops, price the residual word tests as \(\sum_S m_S\lceil a_S/64\rceil\), weighted by residual mask length; then charge separately for constructing the lists and for leftovers. Kill it if even free list construction misses \(10\times\), or measured construction bandwidth eats the margin. **Survival probability: 10%.** Small buckets and poor signature reuse are the likely killers; the single-signature selectivity alone is not a speedup estimate.
+
+### C. Specific loophole
+
+The “every certificate is an end-tree node” proof confuses a sufficient representation for a digit with a necessary information set. In base 64 take
+\[
+n=64^5 H+64^3 x+19,\qquad 0\le x<64.
+\]
+Digit 5 (units numbered 0) of \(n^2\) is **\(38H\bmod64\) for every \(x\)**: modulo \(64^6\) the other terms are \(361+38x\,64^3<64^5\). Neither the top interval alone nor the three-digit suffix alone certifies it. Even the six low output digits for suffix 19 are distinct.
+
+The loophole is a *joint* two-end certificate: the unknown gap moves the square along a short modular progression that misses a digit boundary. This refutes the claimed necessity, not the measured search cost; such favorable slopes could easily be too rare to matter.

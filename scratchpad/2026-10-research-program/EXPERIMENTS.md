@@ -5,6 +5,24 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## REP.0 The two-missing deficit, day zero: no skew by power in the 454 listed numbers; the first outside hypothesis killed by an existing table (2026-11-30 04:15–04:50 UTC, the director; `L8/data/notable.csv`, `L8/data/models.csv`; `ADVISOR/2026-11-30-fresh-eyes.md`)
+
+The anomaly (L8.1): pooled over bases 12–50, numbers with exactly two missing digits are 512 against 582 expected
+(0.88 [0.81–0.96]); three to six missing fit at 0.994–0.999 (not exactly 1: five missing is 14.7 σ low at ratio
+0.998).
+
+- **The 454 listed numbers (bases 22–50):** 433 have two doubled digits and 21 one tripled digit (4.6 %; uniform
+  digits give 4/(3(b − 3)), about 4 %). Of the 866 doubled pairs, 16.1 % lie within n², 34.8 % within n³ and
+  49.2 % across the two; position counts alone give 15.5, 35.1 and 49.4 %. Nothing points at one power or at
+  the pairing of the two.
+- **Outside hypothesis 1 (GPT-6.2 Astra): the fourth low digits of n² and n³ move on a line as the fourth digit
+  of n varies.** Already in the tables: with four low digits exact the model expects 598.3 at two missing
+  against 598.6 with three (0.998–1.000 in each base group), and nothing moves at three missing. Killed.
+- The contrast between bases where a nice number is possible (0.846, 356 numbers) and where none is (0.971, 156)
+  is 1.4 σ: not evidence that the cause is tied to the residue classes.
+- Next, REP.1: an exact model with each power's own digit sum and no independence assumed between structure
+  and digit sum; then the noise protocol (a statistic fixed beforehand; a simulated maximum-residual p-value).
+
 ## AUD.4 Brute force at base 64 and base 65 themselves: the CPU reference keeps every n it must, and equals an independent re-derivation n for n on 14,575 survivors (2026-11-29 08:40–12:31 UTC, independent checker, ivory CPU only; `AUD2/BRIEF-BRUTE.md`, `AUD2/BRUTE.md`, `AUD2/brute/`; harness on fork `aud/mo-brute-real` ffb8fad9, one example file, `cpu.rs` unchanged)
 
 Until today the CPU reference had been compared with brute force only on whole small bases (10–25); the audit

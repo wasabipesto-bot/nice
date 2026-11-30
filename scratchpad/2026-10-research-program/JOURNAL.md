@@ -31,6 +31,19 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   30,000 output tokens, at most about $1.20). Asked: hypotheses and tests for the two-missing deficit; up to
   five new directions not in the closed list; and which of my "closed" premises is weakest. Prompt:
   `ADVISOR/2026-11-30-fresh-eyes.prompt.txt` (mathematics only; nothing about the user or the machines).
+- **04:50 UTC, the answer read and checked** ($0.39; `ADVISOR/2026-11-30-fresh-eyes.md` has it verbatim with my
+  reading of each point; $9.02 left on the key). It corrected two of my premises (three to six missing fit to
+  0.2 %, not exactly; the contrast between bases with and without admissible residues is 1.4 σ). Its first
+  hypothesis for the deficit (the fourth low-digit pair lies on a line) I killed within the hour from an
+  existing table (598.3 against 598.6 expected: EXPERIMENTS REP.0). Its second (each power's own digit sum) is
+  REP.1. Its noise protocol is now REP's stop rule. It proposed one work-reduction idea not in the closed
+  studies as stated, a replicated signature join (lead SIG, with a one-day kill test), and showed by an
+  example I verified that "every certificate is a node of one of the two digit trees" is too strong as
+  worded (a joint two-end certificate exists when low digits are zero).
+- **For today's cycle:** REP.1 (the exact two-sum model; the simulated p-value; new exhaustive data from
+  ranges one digit shorter or longer than the nice range at bases up to about 40, as a statistic fixed
+  beforehand) and SIG's counting test, both CPU only; then yesterday's leftovers (the design document's new
+  checks, the test script for the RX 9070 XT).
 
 ## 2026-11-29 (cycle 20 of the new director; routine fired 05:41 UTC)
 
