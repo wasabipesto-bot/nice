@@ -2,11 +2,7 @@
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and has
 seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-mode` at head
-`23823929` (2026-11-28; every file:line below is at that head) and the measurements recorded beside it. (Since
-then, on 2026-11-29: `main` was merged into the branch, and the fixes of a second soundness audit went in; the
-branch head is `90d58d81`. Those fixes add checks to `gpu.rs` and `gpu_wide.rs`, so line numbers after the
-changed places have moved; they are described in `…/2026-10-research-program/AUD2/FIXES-NOTES.md` until this
-document's next revision.) The open
+`90d58d81` (2026-11-29; every file:line below is at that head) and the measurements recorded beside it. The open
 decisions are not repeated here; they are in `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and
 the answers already given in `DECIDED.md` beside it.*
 
@@ -89,23 +85,22 @@ today's overlap join at base 64: top = digits 3..12, bottom = digits 0..5, field
 ```
 
 **Where it stands** [measured]: base 64 on the RX 9070 XT, 0.99 fs per admissible n against 4.76 fs for v3.4.8's
-join, **×4.79** (2026-11-19, on the trunk just before the cleanup, `66259bb0`); the cleaned code on 2026-11-25,
-**×4.51** on the median of five rounds (×4.33–4.78), with the maintainer's desktop in use. RTX 3080 at 240 W ×4.09
-(1.62 against 6.62 fs); RTX 3060 3.23 fs (×4.1) and Apple M4 through Metal 12.9 fs (×3.9), both against scaled
-baselines; GTX 1060 3 GB 8.77 fs. Exact on every device. Base 65, which production has no join for: 3.29 fs on the
-3080 (2026-11-20) and 3.12 fs on the RX 9070 XT (2026-11-19); on an RTX 3060 at today's code 6.02 fs through CUDA
-and 5.76 through Vulkan (2026-11-28; 6.43 and 6.20 at `0b6e22e1` the day before). A second run on the RX 9070 XT ran
-the card at half clock, and nothing written since 2026-11-25 has run on that card (§9). The real `midout` client has
-searched real base-64 fields on the RTX 3060 and the M4 against the development server (§6.11). (*fs per admissible
-n*: card time divided by the n whose residue mod b − 1 is one of the base's possible residues for a nice number; 8
-of 63 at base 64.) §8 has the table and the conditions.
+join, **×4.79** (2026-11-19, trunk `66259bb0`); the cleaned code on 2026-11-25 **×4.51** (median of five rounds,
+×4.33–4.78, the maintainer's desktop in use). RTX 3080 at 240 W ×4.09 (1.62 against 6.62 fs); RTX 3060 3.23 fs
+(×4.1) and Apple M4 through Metal 12.9 fs (×3.9), against scaled baselines; GTX 1060 3 GB 8.77 fs. Exact on every
+device. Base 65, which production has no join for: 3.29 fs on the 3080 (2026-11-20), 3.12 on the RX 9070 XT
+(2026-11-19), on an RTX 3060 6.02 through CUDA and 5.76 through Vulkan (2026-11-28; the checks added on 2026-11-29
+cost at most 1.0 % more, §8). Nothing written since 2026-11-25 has run on the RX 9070 XT (§9). The real `midout`
+client has searched base-64 fields on the RTX 3060 and the M4 against the development server (§6.11). (*fs per
+admissible n*: card time divided by the n whose residue mod b − 1 is one of the base's possible residues for a nice
+number; 8 of 63 at base 64.) §8 has the table and the conditions.
 
 ---
 
 ## 2. The pipeline for one field, stage by stage
 
 A field at base 64 is 4,096 slices. The library entry point is `midout::gpu::search_field`
-(`common/src/midout/gpu.rs:4075`), which calls `field_run` (`:4194`). The stage table in `gpu.rs:11–18` is the
+(`common/src/midout/gpu.rs:4365`), which calls `field_run` (`:4484`). The stage table in `gpu.rs:11–18` is the
 code's own summary; this section expands it.
 
 **Costs** are ms per slice, measured on field 77777 by *cumulative timing stops* (the bench runs the field's kernels
@@ -124,73 +119,73 @@ up to a stage and nothing after; a stage's cost is the difference between two st
 | 0. field setup: slice list, sampled slice, key, shared parent lists | host, once per field; device for the lists | (host wait 0.14–0.23 s per field, measured; lists ~0.002 ms per slice, judged from instruction counts) | (in parents) | field is whole quanta; shape fits; list account |
 | 1. tops | device, `tops5` once per 64 slices, the rest per slice | 0.759 (17.6 %), off the operating point | 0.393 (5.2 %) | `A_T1_*`, `A_TSCAN`, `A_T2_PLACED`, `A_TDIG`, `A_TREC` |
 | 2. parents | device, per slice (over a list shared by 64 slices) | 0.476 (11.0 %), off the operating point | 0.525 (6.9 %) | `A_H2_*`, `A_SCAN16`, `A_SCAT`, `A_HSORT`; children counted here |
-| 3. main kernel | device, per batch of classes | 2.607 (60.5 %) | 5.542 (73.2 %) | `A_JOBS`, `A_PROBES` = 8 × tops, `A_CHILD` = stage 2's count |
+| 3. main kernel | device, per batch of classes | 2.607 (60.5 %) | 5.542 (73.2 %) | `A_JOBS`, `A_PROBES` = 8 × tops, `A_CHILD` = stage 2's count; transpose bits = 20 per child |
 | 4. expansion + prefilter | device, per batch | 0.356 (8.3 %) | 1.108 with stage 5 (14.6 %) | cubes done, slabs walked, bits read = stage 3's survivors |
-| 5. full check (production's, unchanged) | device, per batch | 0.112 (2.6 %) with stage 6 | (in stage 4) | its `ran` words: entries = list length, index sum |
+| 5. full check (production's, unchanged) | device, per batch | 0.112 (2.6 %) with stage 6 | (in stage 4) | its `ran` words: entries = list length, index sum; on the sampled slice, every entry against the host |
 | 6. done, group read | device word; host once per group (16 slices here, 128 in the client mode) | (in stage 5) | (in stage 4) | `A_DONE`; slices done = slices queued |
-| 7. sampled CPU check | host threads during the field (up to 4 since 2026-11-20); one device rerun at the end | 9.2 s on one thread per 18.5 s field (2026-11-19); host never waited | one thread: 27 s per 30.6 s field; four threads: 7.6–11.6 s per 31.6 s field, device time unchanged; rerun +0.4 to +1.1 % | the slice's counts and its list, n for n |
+| 7. sampled CPU check | host threads during the field (up to 4 since 2026-11-20); one device rerun at the end | 9.2 s on one thread per 18.5 s field (2026-11-19); host never waited | one thread: 27 s per 30.6 s field; four threads: 7.6–11.6 s per 31.6 s field, device time unchanged; rerun +0.4 to +1.1 % | the slice's counts and its list, n for n; the check's output per entry |
 | **whole slice** | | **4.312** | **7.568** | |
 
 ### Stage 0. Field setup (host)
 
 - **In:** `(Coord, v_start, v_size)`. **Out:** the field's list of 4,096 slice keys, the sampled slice, the 8 key
   digits, the shared parent lists.
-- `field_run` refuses anything but base 64, shape (4, 10), whole quanta, groups of 1–256 slices (`gpu.rs:4203–4215`;
-  256 because the per-unit counters are 32-bit, `:4210`). `Coord::field_digits` (`coord.rs:283`) turns the v range
-  into the values t of the fixed digits; `Shape::slices_of` (`cpu.rs:105`) lists each t's slices, digit 4 innermost,
-  so 64 consecutive slices share digits 5–8.
+- `field_run` refuses anything but base 64, shape (4, 10), whole quanta, groups of 1–256 slices (`gpu.rs:4493–4510`;
+  the comment there says which of the 32-bit per-unit counters enter an account, §4). `Coord::field_digits`
+  (`coord.rs:283`) turns the v range into the values t of the fixed digits; `Shape::slices_of` (`cpu.rs:105`) lists
+  each t's slices, digit 4 innermost, so 64 consecutive slices share digits 5–8.
 - **The key**: the 8 digits that order the parents (frequent digits in the tops' certificates first) come from the
-  field's first slice, computed on the host by `slice_tops` (`gpu.rs:2446`, `:4255`). Any key is exact; the key only
+  field's first slice, computed on the host by `slice_tops` (`gpu.rs:2479`, `:4552`). Any key is exact; the key only
   changes how many chunks the skip removes. [measured: kept fraction on one slice 0.1963 with the field's key
   against 0.1960 with its own]
-- **The shared parent lists** (`build_anc`, `gpu.rs:2974`, kernel `anc8_kernel` `:972`): when the field's slices
+- **The shared parent lists** (`build_anc`, `gpu.rs:3027`, kernel `anc8_kernel` `:998`): when the field's slices
   take at most 64 values of digits 4–7, each more than once (true for every field of the default coordinate), 64
   lists of depth-4 roots are built at once, one per value of digits 4–7. 870 MB of card memory.
-- **The sampled slice**: one slice drawn at random (`RandomState` hashed with `v_start`, `:4232–4247`) is handed to
+- **The sampled slice**: one slice drawn at random (`RandomState` hashed with `v_start`, `:4527–4544`) is handed to
   a host thread that runs the CPU reference on it, on up to 4 threads since 2026-11-20 (same result, order
-  included), (`cpu_slice`, `:4010`) while the card works.
+  included), (`cpu_slice`, `:4253`) while the card works.
 
-### Stage 1. Tops (device; `dtops` module, `gpu.rs:1902–2273`)
+### Stage 1. Tops (device; `dtops` module, `gpu.rs:1928–2306`)
 
 - **In:** the slice key `pip`. **Out:** the slice's tops sorted into segments by (unit, class), their certified
   digits in two forms, and production's 8-word top records for the check.
 - A *top* here is a lead value h in [2^15, 2^16) and a unit d: 2^21 prefixes per slice, each covering 2^24 n. About
   238,000 of them certify (11 %) [measured, slice 712012851].
-- `tops5_kernel` (`:1994`) runs **once per 64 slices** (one value of digits 5–8): it certifies the 2^21 coarser
-  prefixes n div 2^30 over their 2^30 n and lists the valid ones (19.4 %). `tops1_kernel` (`:2034`) certifies a
+- `tops5_kernel` (`:2020`) runs **once per 64 slices** (one value of digits 5–8): it certifies the 2^21 coarser
+  prefixes n div 2^30 over their 2^30 n and lists the valid ones (19.4 %). `tops1_kernel` (`:2060`) certifies a
   slice's tops only under those (a finer interval keeps every digit its parent certified: exact by containment
-  [proven]). `tscan` (`:2107`, one cube) scans the segment counts, `tops2` (`:2158`) scatters into segments,
-  `tdigz2` (`:2198`) writes each top's digits as 6-bit fields (`tdig`), `toprec2` (`:2243`) writes production's top
-  records.
-- The certificate arithmetic is in 32-bit limbs and shifts (`cert_pow`, `:1953`); the host's version
-  (`top_cert_b64`, `:2365`) is tested against the CPU reference on 20,000 prefixes [measured].
+  [proven]). `tscan` (`:2133`, one cube) scans the segment counts, `tops2` (`:2184`) scatters into segments,
+  `tdigz2` (`:2224`) writes each top's digits as 6-bit fields (`tdig`; a top with an empty mask fails its rows count
+  instead of being padded, unreachable at base 64), `toprec2` (`:2276`) writes production's top records.
+- The certificate arithmetic is in 32-bit limbs and shifts (`cert_pow`, `:1979`); the host's version
+  (`top_cert_b64`, `:2398`) is tested against the CPU reference on 20,000 prefixes [measured].
 - **MAXPOP 17** (`gpu.rs:147`): no top at base 64 can certify more than 17 digits (only digits 17–25 of n² and 30–37
   of n³ can agree at both ends of a 2^24-wide interval with n ≥ 2^75) [proven, written at the constant]; every slice
   seen has a 17-digit top, so there is no margin, and an 18-digit top would be an error of the field, not a lost
   survivor.
-- **Wide path** (since 2026-11-27): `wtops1` (`gpu_wide.rs:1912`) appends each certified top to a compact list and
-  `wtops2` (`:2077`) places one 32-byte record per top, instead of per-prefix arrays (375 MB at base 65).
+- **Wide path** (since 2026-11-27): `wtops1` (`gpu_wide.rs:1954`) appends each certified top to a compact list and
+  `wtops2` (`:2119`) places one 32-byte record per top, instead of per-prefix arrays (375 MB at base 65).
 
-### Stage 2. Parents (device; `prep` module, `gpu.rs:904–1422`)
+### Stage 2. Parents (device; `prep` module, `gpu.rs:930–1448`)
 
 - **In:** the 9.30M *depth-4 roots* (values r4 = n mod 2^24 whose digits 0–3 of r², r³ are distinct; uploaded once
   per process) or the slice's shared list. **Out:** the *parent records*, sorted by (class, key), and `pseg`, the
   class boundaries.
 - A *parent* is r = r4 + pip·2^24, the depth-9 bottom; it is valid when digits 0–8 of r² and r³ are 18 distinct
-  digits (`parent()`, `:925`). About 1.04M per slice [measured]. Its record (`par`, one 16-byte vector,
+  digits (`parent()`, `:951`). About 1.04M per slice [measured]. Its record (`par`, one 16-byte vector,
   `gpu.rs:32–37`): the 64-bit mask, `r4` (24 bits), and `cacc` = the two digits and two step sizes from which each
   of its 64 children's digit 9 of r² and r³ follow: `(c2 + a2·d) mod 64`, `(c3 + a3·d) mod 64`.
-- `hist2_kernel` (`:1062`) tests each root (over the shared list: 20.3 % of the roots [measured, field 77777]),
-  `scan16` (`:1334`) scans, `scatter3` (`:1167`) moves the records and **counts the children of every listed
-  parent** (`child_count`, `:1145`; used by the conservation law below), `hsort` (`:1212`, 16,128 buckets = 63
+- `hist2_kernel` (`:1088`) tests each root (over the shared list: 20.3 % of the roots [measured, field 77777]),
+  `scan16` (`:1360`) scans, `scatter3` (`:1193`) moves the records and **counts the children of every listed
+  parent** (`child_count`, `:1171`; used by the conservation law below), `hsort` (`:1238`, 16,128 buckets = 63
   classes × 256 key bytes) sorts each bucket.
-- **Wide path** (since 2026-11-27): the same sharing, one digit shallower: `wanc_kernel` (`gpu_wide.rs:1441`) lists,
+- **Wide path** (since 2026-11-27): the same sharing, one digit shallower: `wanc_kernel` (`gpu_wide.rs:1483`) lists,
   per value of the slice digits [f0, k − 2) (4–7, as here), the roots whose depth-(k − 2) ancestor is valid (20.9 %
   of base 65's 10.9M roots; 65 lists, 1.06 GB), and `whist` runs over the list.
 - *Class*: n's residue mod 63 (the digit sum mod b − 1). A child's class is its parent's plus d, so one class
   partition of the parents serves all 64 units [proven].
 
-### Stage 3. The main kernel (device; `g2_kernel`, `gpu.rs:284`)
+### Stage 3. The main kernel (device; `g2_kernel`, `gpu.rs:286`)
 
 - **In:** parent records, `pseg`, the tops' digit words and segments, the 8 roots, the job list. **Out:** *records*,
   and the *child lists* (every certified child's r4, in order).
@@ -198,12 +193,13 @@ up to a stage and nothing after; a stage's cost is the difference between two st
   (probes [0, 576) and [576, 1,152); the second exits at once if there are none). A job's *probes* are the tops of
   unit d whose class pairs with c to one of the 8 roots, so every top is a probe of exactly one job per root
   [proven]; mean 473 probes per job, at most 619 seen [measured].
-- Phases (the body's `phase 1`…`phase 4` comments, listed in the doc at `:273–280`): **1** append the certified
+- Phases (the body's `phase 1`…`phase 4` comments, listed in the doc at `:275–282`): **1** append the certified
   children of 256 parents at a time to pending slots and to the job's child list, until 1,024 children (16 chunks)
-  are pending; **2** transpose the round's chunks into per-digit 64-bit words with a shuffle transpose and take each
-  chunk's common digits from registers; **3a** per probe, list the chunks the common-mask skip keeps; **3b** per
-  (probe, chunk) kept, OR the words of the probe's digits: the complement is the *64-pair word*, one *record* per
-  nonzero word into the plane's private slab of 256 records; **4** carry the rest to the front.
+  are pending; **2** transpose the round's chunks into per-digit 64-bit words with a shuffle transpose (its bits
+  counted, §4) and take each chunk's common digits from registers; **3a** per probe, list the chunks the common-mask
+  skip keeps; **3b** per (probe, chunk) kept, OR the words of the probe's digits: the complement is the *64-pair
+  word*, one *record* per nonzero word into the plane's private slab of 256 records; **4** carry the rest to the
+  front.
 - Per slice [measured, slice 712012851]: 33.7M children, 529k chunks, 250M flat (probe, chunk) incidences, 123M kept
   after the skip (49 %), 10.9M records (175 MB), 11.77M *survivors* (bits set). A record is 16 bytes: `[top index,
   child-list position of the chunk's first child, word lo, word hi]` (`gpu.rs:58–62`); the top index rides in spare
@@ -212,40 +208,43 @@ up to a stage and nothing after; a stage's cost is the difference between two st
   Launched in batches of classes: all 63 at once on CUDA and RADV (`Caps::b64`), 4 on lavapipe (its 128 MiB binding
   limit).
 
-### Stage 4. Expansion and prefilter (device; `expand_kernel`, `gpu.rs:1714`)
+### Stage 4. Expansion and prefilter (device; `expand_kernel`, `gpu.rs:1740`)
 
 - **In:** records, child lists, the tops' `thd` and prefilter masks. **Out:** *survivor entries* `(top index, r0)`
   in production's survivor-list layout, `r0 = n mod 2^30`, only for survivors that pass the prefilter.
 - For each set bit it reads the child's r4, forms n mod 2^72 from r0 and the top, squares and cubes it, and tests
   the *prefilter*: digits 10 and 11 of n² and n³ are four distinct digits missing both the bottom's 20 and the top's
   certified digits at positions ≥ 12 (`cpu::prefilter`, `cpu.rs:232`, is the definition; the device mirrors it).
-  2.87 % pass [measured]. Two records per lane per step, their loads issued together (`keep_bits2`, `gpu.rs:1603`).
+  2.87 % pass [measured]. Two records per lane per step, their loads issued together (`keep_bits2`, `gpu.rs:1629`).
 - Two arithmetic forms, the same predicate: `pf` (32-bit limbs; CUDA) and `pf24` (24-bit limbs, which RDNA's
   full-rate 24-bit multiplies take; every other runtime). Chosen by the runtime's type (`PrefilterForm`,
-  `gpu.rs:2541–2561`); both are run by the tests on every compiler CI uses.
+  `gpu.rs:2574–2594`); both are run by the tests on every compiler CI uses.
 
 ### Stage 5. The full check (production's `cubecl_join::check_kernel`, unchanged)
 
 - **In:** the survivor list and the top records. **Out:** nice numbers. About 338,000 entries per slice. Imported,
   not copied (`gpu.rs:116–118`), with `CheckShape::new(64, 13, 26, 38, 5, 10, 10)`; `n = P·64^5 + r0` with `P` from
-  the top record. Shown to rebuild the join's survivors exactly in probe mode [measured, CUDA].
+  the top record. On every field's sampled slice it runs again in two test modes of the same source, probe (the n it
+  rebuilds) and gated (distinct digits, gate and digit mask per entry), compared with the host entry by entry
+  (`queue_check`, `gpu.rs:3765`; §4).
 
 ### Stage 6. Done and the group read (host)
 
-- `done_kernel` (`:1867`) adds 1 to the slice's done word and to the group's slice count. Slices are queued back to
+- `done_kernel` (`:1893`) adds 1 to the slice's done word and to the group's slice count. Slices are queued back to
   back on one stream with no synchronisation; once per group of slices (128 in the client mode since `23823929`,
-  `route.rs:25`; 16 in the benches and in the costs above) `finish_group` (`gpu.rs:3623`) synchronises, reads every
+  `route.rs:25`; 16 in the benches and in the costs above) `finish_group` (`gpu.rs:3806`) synchronises, reads every
   small buffer in one call and runs every comparison (§4). The card idles once per group while the host reads
   (§6.12). Device buffers are allocated once and reused (the stream orders the reuse).
 
 ### Stage 7. The sampled CPU check, and the end of the field
 
-- After the last group (`gpu.rs:4343–4388`): every reported nice n must be nice (`arith::unique_digits`, a separate
+- After the last group (`gpu.rs:4640–4685`): every reported nice n must be nice (`arith::unique_digits`, a separate
   implementation) and inside the field; the slices the device reports done must equal the field's slice count; then
   the sampled slice's counts from the field run must equal the CPU's, and the slice is run again alone on the
-  device, unshared, and its prefiltered list must equal the CPU's **n for n** (`sample_compare`, `:4033`). Any
-  difference is an error for the field. The result is `FieldOutcome` (`cpu.rs:914`): nice numbers, `survivors`,
-  `checked`, slices.
+  device, unshared: its prefiltered list must equal the CPU's **n for n**, and the check's probe and gated words the
+  host's (`sample_compare`, `:4281`). The nice numbers are read before that rerun, which writes the slice's nice
+  numbers a second time (base 65 read them after it until 2026-11-29, §4). Any difference is an error for the field.
+  The result is `FieldOutcome` (`cpu.rs:914`): nice numbers, `survivors`, `checked`, slices.
 - `survivors` and `checked` (survivors after the prefilter) are exact properties of (shape, field): equal on the CPU
   and on every device [measured: field 77777's 48,216,914,309 / 1,384,731,444 on CUDA at 32 lanes and on RADV at
   64], but not comparable with today's join's counters, which is why telemetry carries the shape's label.
@@ -276,10 +275,9 @@ digits 6–8, is still known and searched.
 
 1. **Once a base's first field is handed out, its coordinate is fixed for that base.** A field is a set of n; fields
    cut along other digits are not unions of finished fields, so re-cutting a partly searched base leaves partly
-   searched fields. The choice stays free per base, and between bases. [proven] (An earlier review and an earlier
-   description said fields "can be re-cut later without redoing any search"; that is false as stated and is
-   corrected by this paragraph. Which definition of a field is used stays open until closer to merging, as you asked
-   on 2026-11-25: `DECIDED.md`.)
+   searched fields. The choice stays free per base, and between bases. [proven] (An earlier review said fields "can be
+   re-cut later without redoing any search": false as stated. Which definition is used stays open until closer to
+   merging, as you asked on 2026-11-25: `DECIDED.md`.)
 2. **Fields are no longer intervals of n.** Anything that assumes they are breaks for base 64: "searched up to n =
    X", interval queries over the fields table, the stride path, today's join as a route. Every ordinary claim path
    must refuse such a field; the branch adds that refusal to the client (`wire::refuse_coordinate_space`, called
@@ -316,8 +314,8 @@ that binds the missing buffer silently does nothing; `sync()` still returns Ok. 
 allocation, a stop variable left in the environment, a dropped kernel, a dropped probe and a dropped parent all
 produced `Ok` with fewer or zero survivors; all passed the plumbing checks of the time.
 
-**The accounts** (`A_*`, one 20-word buffer per slice; table in `gpu.rs:11–18`, constants `:164–193`, compared in
-`check_slice`, `:3802–3874`, and `finish_group`, `:3623–3795`): every stage writes **positive evidence of its own
+**The accounts** (`A_*`, one 20-word buffer per slice; table in `gpu.rs:11–18`, constants `:166–195`, compared in
+`check_slice`, `:3987–4059`, and `finish_group`, `:3806–3980`): every stage writes **positive evidence of its own
 work**, and the host compares it with a number it queued or a number another stage counted:
 
 | stage | evidence | compared with |
@@ -330,9 +328,9 @@ work**, and the host compares it with a number it queued or a number another sta
 | `hist2` | cubes done; parents certified, counted lane by lane | its grid; the list length |
 | `scatter3` | rows moved; **children of the listed parents** | the list length; the main kernel's children |
 | `hsort` | cubes done | 16,128 |
-| main kernel | job instances finished; probes run; children seen; survivor bits, counted lane by lane | instances queued; **8 × tops**; `scatter3`'s count; the bits the expansion reads |
+| main kernel | job instances finished; probes run; children seen; survivor bits, counted lane by lane; bits the phase-2 transposes held, per round | instances queued; **8 × tops**; `scatter3`'s count; the bits the expansion reads; 20 per child taken |
 | expansion | cubes done; slabs walked; **survivor bits read**; entries appended, counted lane by lane | 4,096; slabs used; **the main kernel's survivors**; the list's length |
-| check | entries checked, and their index sum | list length, n(n − 1)/2 |
+| check | entries checked, and their index sum; on the sampled slice's rerun, its output per entry | list length, n(n − 1)/2; the host's |
 | done | slice done; group's slice count | 1; slices queued |
 | any kernel | plane-width error, guards (`C_ERR_*`) | 0 |
 
@@ -342,47 +340,71 @@ plane sum with a lane-0 add is self-checking against a partly filled plane. [pro
 correct run; measured to hold exactly on every slice run, including a 100-slice sweep]
 
 **Counts kept lane by lane** (since 2026-11-27, after an independent review: `B65/LEVERS-REVIEW.md` finding 4,
-`B65/FIXES-NOTES.md`). A list appended by a subgroup ballot or plane scan took its count from that ballot, so lanes
-left out of it (a driver that splits a plane after a branch) would have lost entries with consistent counts. Every
-such append on both paths (`anc8`, `hist2`, the main kernel's slabs, the expansion; wide also `wtops5`) now has a
-second count that each lane adds itself, compared by the host [measured by reading]. No driver in use is known to
-split planes so [judged]. Not covered: the main kernel's phase-2 ballot transposes (data, not appends; a lost lane
-changes survivor sets, which only the sampled check sees). Cost: +0.3–0.4 % of a base-64 field, nothing measurable
-at base 65 [measured, RTX 3060, 2026-11-28, `B65/HOOKS-NOTES.md`].
+`B65/FIXES-NOTES.md`). A list appended by a ballot or plane scan took its count from that ballot, so lanes left out
+of it (a driver that splits a plane) would lose entries with consistent counts. Every such append on both paths now
+has a second count each lane adds itself [measured by reading]; no driver in use is known to split planes so
+[judged]. Cost: +0.3–0.4 % of a base-64 field, nothing measurable at base 65 [measured, RTX 3060, 2026-11-28].
 
-**What each catches** [measured by fault injection, `audit.rs`, on CUDA at 32 lanes and lavapipe at 8, and at 64
-lanes on the RX 9070 XT up to 2026-11-25]: a dropped main kernel ("job instances done: 0, want 8064"), dropped tops,
-a dropped probe per job (−0.21 % of survivors), a dropped parent, a failed device allocation (9,216 MiB filled:
-"expansion ran 0 of 4096 cubes"), a dropped shared-list build, a stop variable in the environment (now ignored by
-the library), a lost record, a stale slab count, every cap overrun; since 2026-11-27 (CUDA, Vulkan, Metal) a split
-plane in each appending kernel (`F_*_SPLIT`, and `F_DROP_PARENT` on the per-lane count; three pass the old counts).
-The split faults are emulated only in kernels built with a comptime `emul`, false in every production path and set
-only by tests (`set_split_emulation`, `gpu.rs:2840`; `set_fault` panics without it): they prove that the host's
-checks fire on that build, and the tests assert that it gives production's counts without a fault
-(`B65/HOOKS-NOTES.md`). No failed account is retried: it is an error for the field, and nothing is submitted.
+**Added on 2026-11-29** after an independent audit (`AUD2/AUDIT.md`; its table of hand-overs, §2 there, is the long
+form of this section) and an independent review of the fixes (`AUD2/REVIEW.md`; changes and runs in
+`AUD2/FIXES-NOTES.md`). Each gap was reproduced on a card before the fix and is loud after it [measured, RTX 3060
+through CUDA and Vulkan, M4]:
 
-**The sampled CPU check** (`GpuOptions::cpu_check`, `gpu.rs:3938`; stage 7) is the only thing that sees a kernel
+- **The phase-2 transposes are counted.** Before, one spurious bit per round lost 0.023 % of the survivors with
+  every account passing, and confined to 1 slice in 64 it passed 16 of 16 field runs. A certified child has 20
+  distinct digits, so a round's columns hold 20 bits per child taken (2k at other shapes); the lanes' popcounts are
+  summed and compared per round (`C_ERR_T2`, `gpu.rs:155`, `:664–688`; `gpu_wide.rs:734–752`). It sees a lost,
+  doubled or spurious bit, lane or row, not a bit stored at a wrong position (it reads the registers before the
+  store), a false common digit from correct registers, or a wrong parent index.
+- **The final check is compared with the host on the sampled slice.** Before, a wrong input to it passed every
+  account and the sampled check, so every nice number of such a field would be missed. The rerun now runs the check
+  after each batch in production's probe mode (base 64: the n it rebuilds; base 65: `wcheck`'s distinct-digit count
+  and clip decision per entry) and, at base 64, its gated mode (distinct digits, gate, digit mask per entry against
+  `gated_words`, `gpu.rs:4199`). Not covered: both are other compiles than the hits variant that judges the field,
+  whose final select and write of a found number only the base-10 tests (another compile) exercise.
+- **Base 65's field end** reads the nice numbers before the rerun (`gpu_wide.rs:4647`; before, one in the sampled
+  slice was reported twice) and compares the sampled slice's in-field checked count too (a field-run-only fault
+  dropping 35,031 checked n passed).
+- **Group counters:** of the 32-bit per-unit words only `survivors` enters an account (its wrap is loud);
+  `children`, `chunks`, `flat`, `kept` are telemetry (a wrap passes and only `device_counts` is wrong), shown by
+  injection. The largest, `flat`, is 8.5 times below 2^32 at 128 slices per group at base 64 (about 4.2 at 256) and
+  8.1 times at base 65 on average [measured].
+
+**What each catches** [measured by fault injection, `audit.rs`, on CUDA at 32 lanes, lavapipe at 8, and at 64 lanes on
+the RX 9070 XT up to 2026-11-25]: a dropped main kernel ("job instances done: 0, want 8064"), dropped tops, a dropped
+probe per job (−0.21 % of survivors), a dropped parent, a failed allocation ("expansion ran 0 of 4096 cubes"), a
+dropped shared-list build, a stop variable in the environment (now ignored), a lost record, a stale slab count, every
+cap overrun; since 2026-11-27 a split plane in each appending kernel (three pass the old counts), emulated only in
+kernels built with a comptime `emul` that tests alone set (`set_split_emulation`, `gpu.rs:2893`; `B65/HOOKS-NOTES.md`);
+since 2026-11-29 the faults above. No failed account is retried: it is an error for the field, nothing is submitted.
+
+**The sampled CPU check** (`GpuOptions::cpu_check`, `gpu.rs:4123`; stage 7) is the only thing that sees a kernel
 that does all its work and computes wrongly: a wrong certificate, a wrong `parent()` mask, a wrong child mask
-(`scatter3` uses the same function, so the law holds), a false common-mask skip, a wrong transpose, a slice run with
-the wrong digits, a prefilter that rejects too much (shown: `F_PF_DROP` passes every account and fails the sampled
-check), a wrong shared list with consistent counts (the rerun is unshared on purpose; shown on the wide path:
-`F_ANC_DROP` passes every account and fails the sampled check on CUDA, Vulkan and Metal). With one slice per field,
-a defect touching a fraction f of slices is seen after k fields with probability 1 − (1 − f)^k [proven]; f = 1/1,000
-is seen with 63 % probability after 1,000 fields, 0.4 % of the base [judged arithmetic].
+(`scatter3` uses the same function, so the law holds), a false common-mask skip, a transpose bit stored at a wrong
+position, a slice run with the wrong digits, a prefilter that rejects too much (shown: `F_PF_DROP` passes every
+account and fails the sampled check), a wrong shared list with consistent counts (the rerun is unshared on purpose;
+shown on the wide path: `F_ANC_DROP` passes every account and fails the sampled check on CUDA, Vulkan and Metal).
+With one slice per field, a defect touching a fraction f of slices is seen after k fields with probability 1 − (1 −
+f)^k [proven]; over all of base 64 one touching 1 slice in 10^5 escapes with probability 7 %, 1 in 10^6 with 77 %; a
+defect rare enough to escape touches few slices, so at most about one field's share of the odds is lost before it is
+seen [judged arithmetic, `AUD2/AUDIT.md` §4].
 
 **What nothing catches:**
 
 - a defect shared by the device and the Rust CPU reference in how they *implement* the join's rules. The rules
   themselves (certificates, classes, pairing, prefilter, coverage of the range by fields) are proved complete in
   Lean since 2026-11-23 for a model that agrees with the Rust reference on 102,603 table comparisons (§7); before
-  that they rested on the reference against brute force at bases 10–25 only;
-- production's check kernel judging a nice n not nice (production's own exposure, unchanged);
-- a defect in slices the sample has not yet drawn;
+  that they rested on the reference against brute force at bases 10–25 only (since 2026-11-29 also on intervals of
+  bases 64 and 65, §7);
+- production's check kernel judging a nice n not nice in its hits variant, or losing the write of a found number
+  (production's own exposure; the sampled comparison covers the same source in its other modes, above);
+- a defect in slices the sample has not yet drawn, among them those confined to a handful of slices (base 65's
+  clipped first prefixes): tested by brute force at small bases only (§7);
 - the host-tops path (benchmarks only, feature `midout-bench`) has no tops accounts.
 
 Guards on widths (`C_ERR_IDX`: a class of more than 65,536 parents; a top index above 2^20; child-list positions
-past the list, clamped; groups ≤ 256 slices) and the nice numbers' membership are listed in `gpu.rs:154–162` and
-`:4353–4365`. For the long version: `G2/BUILD-NOTES.md` §10 and the soundness audit `G2/AUDIT-MO.md`.
+past the list, clamped; groups ≤ 256 slices) and the nice numbers' membership are listed in `gpu.rs:152–164` and
+`:4650–4662`. For the long version: `G2/BUILD-NOTES.md` §10 and the soundness audit `G2/AUDIT-MO.md`.
 
 ---
 
@@ -518,7 +540,8 @@ counts come from an exact CPU prototype on real slices.
   the correspondence table at `gpu_wide.rs:64–83` is the map. Parent sharing was ported on 2026-11-27
   (`wanc_kernel`: base 65's parents 2.83 → 1.73 ms per slice on an RTX 3060 through CUDA [measured,
   `B65/LEVERS-RESULTS.md`]); not ported: the host-tops path. The wide path has its own check kernel (production's
-  holds digits in one 64-bit mask and refuses bases above 64), and that kernel has not been independently audited.
+  holds digits in one 64-bit mask and refuses bases above 64); that kernel has had no audit of its own, and since
+  2026-11-29 its probe mode is compared with the host on every field's sampled slice (§4).
 
 ### 6.10 Per-stage accounts instead of a retry
 
@@ -538,38 +561,30 @@ counts come from an exact CPU prototype on real slices.
   separate tables and endpoints; C, no server change, a private coordinator. C was built first, behind a hidden
   client flag; since your direction of 2026-11-25 the client follows B (`G2/PROPOSAL-B.md`; not approved).
 - **The mode** (`client/src/midout_route.rs`, the wire in `midout/wire.rs`): `nice_client midout` claims `GET
-  /claim/midout` and submits `POST /submit/midout` under `--api-base`, in the proposal's §3 shapes (the tests read
-  its two JSON examples verbatim; big integers exact). Under `--repeat` the next field is claimed while one is
-  searched and the previous submission finishes in the background, so the card does not wait on HTTP; a 204
-  ("nothing claimable") waits, 1 s doubling to 256 s. `--gpu-backend auto` takes CUDA where it starts, else the wgpu
-  device; `--threads` sets the sampled check's threads; options that do not apply are refused with a sentence or
-  ignored with a warning (table: `G2/MODE-NOTES.md` §1). No server-side file changed, and the shared `SearchMode`
-  gained no variant: a client-only `ClientMode` carries the mode until the server change lands.
-- **The stop rule:** after a failed search, failed accounts, a differing sampled check, a panic (on any thread, or
-  in the search) or a refused submission, nothing more is submitted, the submission in flight is finished or
-  reported, and the exit is non-zero. A submission is retried with identical bytes for an hour (the claim's
-  lifetime) on 5xx, network errors or a reply cut short; `already_recorded` (a lost reply) is success; 409 and 422
-  stop the client with the server's message; a claim 404 is one error ("this server does not offer middle-out
-  fields"). SIGTERM and SIGINT finish the submission in flight, then exit. A test build (`midout-fault`) refuses any
-  address not on the machine. On Apple Metal the mode runs with one warning at start.
+  /claim/midout` and submits `POST /submit/midout` under `--api-base`, in the proposal's §3 shapes (the tests read its
+  JSON examples verbatim). Under `--repeat` the next field is claimed while one is searched and the previous
+  submission finishes in the background; a 204 waits, 1 s doubling to 256 s. `--gpu-backend auto` takes CUDA where
+  it starts, else wgpu; options that do not apply are refused or warned about (`G2/MODE-NOTES.md` §1). No server-side
+  file changed; a client-only `ClientMode` carries the mode until the server change lands.
+- **The stop rule:** after a failed search, failed accounts, a differing sampled check, a panic or a refused
+  submission, nothing more is submitted and the exit is non-zero. A submission is retried with identical bytes for
+  an hour on 5xx, network errors or a cut reply; `already_recorded` is success; 409 and 422 stop the client; SIGTERM
+  and SIGINT finish the submission in flight, then exit. A test build (`midout-fault`) refuses any address not on the
+  machine. On Apple Metal the mode runs with one warning.
 - **The development server** (`scripts/midout_coordinator.py`: standard library, 127.0.0.1, a work list and state
-  files; not the API) serves the two endpoints with the proposal's eight submission checks in its order, claims that
-  expire after `--claim-duration` (default 3600 s), every acknowledgement after an `fsync`; its coordinate
-  arithmetic equals the Rust on 2,514 fields; `scripts/midout_audit.py` checks its state against the work list.
-  Attacked with fake clients and injected failures (2026-11-24/25: ten defects, five of which could have recorded an
-  unsearched field or lost a record; all fixed, the last `a38c9f4d`), then 1,500 randomized runs without a failure
-  and 300 stress runs with one, a tolerance of the harness under load [measured, `G2/MODE-NOTES.md` §5].
+  files) serves the two endpoints with the proposal's eight submission checks, expiring claims, every
+  acknowledgement after an `fsync`; its coordinate arithmetic equals the Rust on 2,514 fields; `midout_audit.py`
+  checks its state. Attacked with fake clients and injected failures (2026-11-24/25: ten defects, five of which
+  could have recorded an unsearched field or lost a record; all fixed), then 1,500 randomized runs without a failure
+  [measured, `G2/MODE-NOTES.md` §5].
 - **An independent review** (2026-11-26, `MODE2/REVIEW.md`) found the loop sound (claim and result cannot cross; the
-  stop rule holds on every returning path; a retry resends identical bytes), two ways a wrong record could get
-  through and seven robustness defects (among them: `auto` had no CUDA fallback, so the README's command died on the
-  M4; a SIGTERM dropped the submission in flight; a server outage of about 8.5 minutes lost each client's last
-  field). All rank-A and rank-B findings and five of seven smaller ones are fixed (`MODE2/FIX-NOTES.md` §4).
-- **On real cards** [measured, 2026-11-26]: on the RTX 3060, six base-64 fields through the mode, all accepted,
-  audit clean, 61 s a field against 59 s in the bench (`EVENTEO/runs/r1-3060/route/`); on the M4, three fields at
-  235–237 s with `auto` falling back to Metal, audit clean, and a SIGTERM during a submission in flight finished it
-  and exited within 1 s (`MODE2/m4-runs/`).
-- **Why:** the server is the maintainer's decision (`DECISIONS.md`, the entry on the server proposal); the mode lets
-  it be made against a client that exists, and the development server tests the client's every path without one.
+  stop rule holds on every returning path), two ways a wrong record could get through and seven robustness defects;
+  all rank-A and rank-B findings and five of seven smaller ones are fixed (`MODE2/FIX-NOTES.md` §4).
+- **On real cards** [measured, 2026-11-26]: six base-64 fields on the RTX 3060, all accepted, audit clean, 61 s a
+  field against 59 s in the bench; three on the M4 at 235–237 s with `auto` falling back to Metal, and a SIGTERM
+  during a submission finished it within 1 s (`EVENTEO/runs/r1-3060/route/`, `MODE2/m4-runs/`).
+- **Why:** the server is the maintainer's decision (`DECISIONS.md`); the mode lets it be made against a client that
+  exists, and the development server tests the client's every path without one.
 
 ### 6.12 Smaller decisions
 
@@ -578,9 +593,10 @@ counts come from an exact CPU prototype on real slices.
   group while the host synchronises, reads and queues (`B65/AHEAD-DESIGN.md`). Under six busy host threads that cost
   a base-64 field 4.6–6.5 % at 16 slices, about 2 % at 64, 1.3 % at 128 and 0.4 % at 256 (base 65: 3.1, 1.1, 0.4,
   0.0 %), on a quiet host nothing measurable, for 18 MiB of card memory [measured, RTX 3060 through Vulkan,
-  2026-11-28, EXPERIMENTS B65.8, B65.10]. Not 256: a group's per-unit counters are 32-bit and the largest observed
-  would wrap after about 900 slices (margin ×7, not ×3.5). Launch batches of 63 classes on CUDA; 21, 9 and 3 classes
-  were slower (32.2, 35.2, 47.6 s against 31.6 s per field) [measured].
+  2026-11-28, EXPERIMENTS B65.8, B65.10]. Not 256: the route keeps a margin on the 32-bit per-unit counters
+  (`route.rs:19–24`); the largest of them is telemetry only and measured 8.5 times below 2^32 at 128 (§4). Launch
+  batches of 63 classes on CUDA; 21, 9 and 3 classes were slower (32.2, 35.2, 47.6 s against 31.6 s per field)
+  [measured].
 - **Jobs over 576 probes run as a second instance**: 1 slice in 1,024 sampled has a 587-probe job (the prototype's
   kernel counted an error there) [measured]; more than 1,152 is an error (never seen).
 - **Nice-ness rechecked on the host by a separate implementation** (`arith.rs` deliberately re-implements it: an
@@ -590,22 +606,18 @@ counts come from an exact CPU prototype on real slices.
 
 - **Question:** the pairing is 60 % of a slice; could another order of the children, another skip test, or digits
   that are known only for part of a job remove much of it?
-- **Numbers** [measured: exact counts on 10 base-64 and 2 base-65 slices with the CPU reference's own lists; the
-  counting model reproduces the card's 60.5 % busy lanes]: a longer key changes nothing after 8 bits (kept 0.492 →
-  0.488); the strongest clustering reaches 0.41 but costs lane slots; sorting a job's children by the size of their
-  low four digits lets a top discard 50.6 % of visits from its own digits (the next digits of n² and n³ below its
-  certificate are constant over a chunk), but chunks then share no digit, so this replaces the key's skip instead of
-  adding to it, and costs ×1.12; sharing ORs between neighbouring probes gains ×1.13–1.17; a perfect skip at any
-  price would gain ×1.99 (91 % of kept visits yield a zero word). At base 65 the best combination reaches ×1.35 in
-  counted work and loses once its tables are paid for [judged].
+- **Numbers** [measured: exact counts on 10 base-64 and 2 base-65 slices; the counting model reproduces the card's
+  60.5 % busy lanes]: a longer key changes nothing after 8 bits (kept 0.492 → 0.488); the strongest clustering
+  reaches 0.41 but costs lane slots; sorting a job's children by their low four digits lets a top discard 50.6 % of
+  visits, but chunks then share no digit, so it replaces the key's skip and costs ×1.12; sharing ORs between
+  neighbouring probes gains ×1.13–1.17; a perfect skip at any price would gain ×1.99. At base 65 the best combination
+  reaches ×1.35 in counted work and loses once its tables are paid for [judged].
 - **Why closed:** the best exact variant is ×1.18 against a bar of ×1.3 set in advance. Wider words per lane (128 or
-  256 children): ×1.09 on the whole kernel on an RTX 3080 by a microbenchmark of the word loop (2026-11-21),
-  ×1.10–1.34 predicted for the RX 9070 XT, **×0.73 and ×0.67 measured on that card on 2026-11-25**: dropped by the
-  rule set beforehand (at least ×1.35). Sharing the loads of digits that neighbouring probes have in common was
-  slower in every form (best ×0.85 on the whole kernel on an RTX 3080): dropped. A layout that reads each probe's
-  digits once for four chunks, which an offline count under the RX 9070 XT's compiler put at −17 % (base 64) and −21
-  % (base 65) of the word loop, is exact and 4–14 % slower on an RTX 3060 (2026-11-28); it is parked on
-  `exp/mo-wide-aco` until a 64-lane card can time it (`B65/ACO-RESULTS.md`, EXPERIMENTS B65.9).
+  256 children): ×1.09 on an RTX 3080 (2026-11-21), **×0.73 and ×0.67 measured on the RX 9070 XT on 2026-11-25**:
+  dropped. Sharing the loads of digits neighbouring probes have in common was slower in every form (best ×0.85):
+  dropped. A layout that reads each probe's digits once for four chunks (−17 % and −21 % of the word loop by an
+  offline count under the RX 9070 XT's compiler) is exact and 4–14 % slower on an RTX 3060 (2026-11-28); parked on
+  `exp/mo-wide-aco` until a 64-lane card can time it (`B65/ACO-RESULTS.md`).
 - **Long version:** `~/projects/nice/scratchpad/2026-10-research-program/CEIL/NOTES.md` (the argument, with two
   restructurings that fail on paper), `CEIL/RESULTS.md` beside it (the counts), `CW/RESULTS.md` (word width) and
   `PS/RESULTS.md` (shared loads).
@@ -622,39 +634,49 @@ counts come from an exact CPU prototype on real slices.
   definition; the prefilter at its exemption boundary against full digits) kill the one that mattered (an edited
   prefilter exemption) and a caller-side form of "certificate one position too high" that no Rust test caught; **2
   survive, both changing only work counters** [measured].
-- **The algorithm is proved in Lean** (fork branch `lean/midout`, directory `lean-midout/`, its own README; not part
-  of this branch; 2026-11-22 and 23). The reference is written a second time as Lean functions and compared with
-  tables generated from this Rust code: 102,603 comparisons, all equal (survivors in order of 9,411 slices at bases
-  10–25 and whole slices at 30, 40 and 50; the final check on 21,077 numbers; residue classes of bases 3–128; at
-  bases 64 and 65 the components). Proved about those functions (246 theorems, no `sorry`, Lean's three standard
-  axioms, accepted by Lean's independent checker; audited independently): **for every base 3–128 with a range, every
-  coordinate the constructor accepts and every set of whole-quanta fields covering the range, a number is nice
-  exactly when some field's search returns it; so if every field's search returns nothing, the base has no nice
-  number** (`no_nice_of_searched_withDigits`, `isNice_iff_mem_fields`, `searchField_complete_wq`,
-  `searchField_sound`). **What that does not cover:** the Rust itself, its 384-bit arithmetic, the bit-sliced word
-  (the model states its meaning), mask widths, the GPU kernels and drivers. Since 2026-11-24 also proved: each nice
-  number of a field is reported exactly once; and a checker program (`lake exe coverage`, 2.6 s for base 64's
-  262,144 fields) decides whether the fields a server accepted cover the base, with a proof that its "yes" is the
-  theorem's hypothesis: so "if each recorded search returned what is recorded, the base has no nice number". It does
-  not check that the searches ran. No whole base-64 slice has been run through the Lean model (it would take hours).
+- **The algorithm is proved in Lean** (fork branch `lean/midout`, `lean-midout/`, its own README; 2026-11-22 to 24).
+  The reference is written again as Lean functions and agrees with tables from this Rust code on 102,603 comparisons
+  (9,411 slices at bases 10–25, whole slices at 30, 40, 50, the final check on 21,077 numbers, residue classes of
+  bases 3–128, the components at 64 and 65). Proved (246 theorems, no `sorry`, standard axioms, Lean's independent
+  checker; audited independently): **for every base 3–128, every accepted coordinate and every set of whole-quanta
+  fields covering the range, a number is nice exactly when some field's search returns it**
+  (`isNice_iff_mem_fields`, `searchField_complete_wq`, `searchField_sound`); each nice number is reported once; and
+  `lake exe coverage` (2.6 s for base 64) decides whether accepted fields cover the base, its "yes" proved to be the
+  theorem's hypothesis. **Not covered:** the Rust, its 384-bit arithmetic, the bit-sliced word (the model states its
+  meaning), mask widths, the kernels and drivers, and whether the searches ran.
 - Device against CPU: 1,073 real base-64 slices equal n for n in an independent sweep (on the branch as it was on
   2026-11-18, before the accounts and the 5–7 coordinate) [measured]; since then, 100 of them again, the range's
   first and last slices, and every slice of one field under both coordinates [measured].
 - Three test tiers (`mod.rs:34–60`): (a) ordinary CPU tests in every `cargo test`, among them the client mode's 22
   tests (`client/src/midout_route/tests.rs`: options and refusals, the loop with stand-ins, and four end to end: the
   real loop and HTTP client against the development server on 127.0.0.1, searching with the CPU reference on bases
-  10 and 20, on Unix with `python3`); (b) eight device tests named `cubecl_midout_*` that CI's lavapipe jobs select
+  10 and 20, on Unix with `python3`); (b) nine device tests named `cubecl_midout_*` that CI's lavapipe jobs select
   (both compilers, WGSL and SPIR-V; 3.1–3.7 minutes each on a 5-CPU box, not timed on a GitHub runner), also run on
   the cards of §8; (c) card-only and long tests behind the feature `midout-box-tests`, which CI never builds.
-- **Added since 2026-11-27** (`B65/FIXES-NOTES.md`, `B65/HOOKS-NOTES.md`): the split faults of §4 in both paths'
-  fault tests (tier b runs them), `F_ANC_DROP`; the wide shared parents against brute force n for n, the range's
-  clipped ends included; the wide slice test compares the tops too; a failed allocation of the shared lists fails
-  the field. All pass through CUDA and Vulkan on an RTX 3060 and through Metal on the M4 at `6abf5743` [measured].
-- **CI** [measured, fork runs]: on `23823929` the device run (lavapipe through WGSL and SPIR-V, the macOS runner's
-  Metal; run 46141878365) and the whole cross-platform matrix (46141880493: i686, armv7, arm-musl, aarch64 and both
-  macOS among its jobs, 16 at `c16d48e9`) passed. The lint step dumps the WGSL of every middle-out kernel at bases
-  64 and 65 (plane widths 32, 64 and the device's; both builds) and fails if a required kernel is missing or the
-  Apple division pattern appears: 71 shaders, none flagged, on `87620a18` (kernels unchanged since).
+- **Added on 2026-11-27/28** (`B65/FIXES-NOTES.md`, `B65/HOOKS-NOTES.md`): the split faults of §4 (tier b),
+  `F_ANC_DROP`; the wide shared parents against brute force n for n, clipped ends included; the wide slice test
+  compares the tops.
+- **Added on 2026-11-29** (`AUD2/FIXES-NOTES.md`), one per gap of §4 and path, tier (c) but the first: a nice number
+  in the sampled slice is reported once (base 10; tier b); a field-run-only fault with the survivor count kept, a
+  wrong input to the check, and a spurious transpose bit (sampled check off; also on 1 slice in 64 or 65) each fail;
+  a wrapped telemetry counter passes with the clean outcome and a wrapped survivors counter fails; every slice of
+  the small-base shapes with clipped range ends (1,976) passes the rerun's comparison on a production join (no entry
+  came back clipped, so the clip rule's other direction rests on reading). From the audit, a group of 128 equals 128
+  groups of 1 and the CPU reference (420 slices, six seeds, `AUD2/AUDIT.md` §5; not rerun since). All pass through
+  CUDA and Vulkan (RTX 3060) and Metal (M4) at `ed701d6d`, the middle-out code of `90d58d81`, and the brute-force
+  test of bases 10–25 on a GTX 1060 [measured].
+- **The reference against brute force at bases 64 and 65 themselves** (2026-11-29, `AUD2/BRUTE.md`; C and Python on
+  exact digits, no repository code): on 16 intervals (1.8·10^10 n: each range's ends, seeded draws, the survivor-
+  bearing intervals nearest the ends) the reference keeps every n a sound join must, and an independent
+  re-derivation of the shape's predicate gives exactly its sets (14,575 survivors, 408 prefiltered) [measured]. Not
+  covered: the device, the full check (no nice n there), and clipping in use (the end intervals hold no survivor,
+  provably).
+- **CI** [measured, fork runs]: on `90d58d81` the device run (lavapipe through WGSL and SPIR-V, the macOS runner's
+  Metal) and the whole cross-platform matrix (i686, armv7, arm-musl, aarch64 and both macOS among its jobs, 16 at
+  `c16d48e9`) passed (runs 46267203179, 46267205747); `just lint` clean at `ed701d6d`. The lint step (in the device
+  run) dumps the WGSL of every middle-out kernel at bases 64 and 65 (plane widths 32, 64 and the device's; both
+  builds) and fails if a required kernel is missing or the Apple division pattern appears: 71 shaders, none flagged,
+  on `87620a18`.
 
 ---
 
@@ -681,9 +703,11 @@ it) in the same session.
 | RX 9070 XT, b65 | **3.12 fs** (two fields incl. warm-up; 3.02 the warm one) | none | | 2026-11-19 14:16; wide path untuned for this card (since fitted to it offline, not re-run: predicted 2.4–3.0 fs [judged]) | b40 and b65 slices at 64 lanes | `…/window_1119/w_65.log` |
 | RTX 3060, b65 | CUDA 6.30, 6.44 fs; Vulkan (SPIR-V) 6.32, 6.36 (trunk `66259bb0`: 6.98, 7.12 and 7.33, 7.25) | none | | 2026-11-26 05:49–08:00; head `f61cf79e`; field 77777 after a warm-up; sampled check off; quiet host | counts equal in every run and to the RX 9070 XT's of 2026-11-25 | `…/B65/runs/`, `B65/RESULTS.md` |
 | RTX 3060, b65, reads batched | Vulkan (SPIR-V) quiet 6.191, 6.172 fs (6.381 before); six busy host threads **6.35** (14.25 before) | none | | 2026-11-26 08:03–09:19; `0b6e22e1` against `4fff25e7` | counts equal; wide tests and fault messages identical through CUDA, WGSL, SPIR-V | `…/B65/runs/reads-*`, `B65/READS-RESULTS.md` |
-| RTX 3060, b64 and b65, today's code | CUDA: b64 3.294 fs (mean of 5), b65 **6.019, 6.021**; Vulkan (SPIR-V): b64 3.265 (mean of 5), b65 **5.759, 5.759** (at `0b6e22e1` on 2026-11-27: b65 6.427, 6.424 and 6.201, 6.202) | none | | 2026-11-28 05:52–09:34; `6abf5743` (the kernels and drivers of `23823929`; 16 slices per group); field 77777 after a warm-up; sampled check off; quiet host | counts equal to every earlier run; the device tests through CUDA and Vulkan; on the M4 a b65 field with the sampled check | `…/B65/runs/hooks/`, `B65/HOOKS-NOTES.md`, `B65/LEVERS-RESULTS.md` |
+| RTX 3060, b64 and b65, code of 2026-11-28 | CUDA: b64 3.294 fs (mean of 5), b65 **6.019, 6.021**; Vulkan (SPIR-V): b64 3.265 (mean of 5), b65 **5.759, 5.759** (at `0b6e22e1` on 2026-11-27: b65 6.427, 6.424 and 6.201, 6.202) | none | | 2026-11-28 05:52–09:34; `6abf5743` (the kernels and drivers of `23823929`; 16 slices per group); field 77777 after a warm-up; sampled check off; quiet host | counts equal to every earlier run; the device tests through CUDA and Vulkan; on the M4 a b65 field with the sampled check | `…/B65/runs/hooks/`, `B65/HOOKS-NOTES.md`, `B65/LEVERS-RESULTS.md` |
 | RTX 3060 (Vulkan, SPIR-V), slices per group 16 / 64 / 128 / 256 | six busy host threads: b64 3.42–3.43 / 3.320 / **3.290** / 3.272 fs; b65 5.944 / 5.822 / **5.772** / 5.763. Quiet host: b64 3.22–3.28, b65 5.75–5.77 at every size | none | | 2026-11-28 09:34–11:56; `6abf5743`, the benches' `--group`; "busy" = six shell loops | counts equal in every cell; card memory +18 MiB at 128 | `…/B65/runs/group/`, `group2/`; EXPERIMENTS B65.8, B65.10 |
-| GTX 1060 3 GB, b64, today's code | CUDA 8.976 fs (16 per group), 9.144 (256, a warmer card; one run each); Vulkan: the allocation fails at start, loudly | none | | 2026-11-28; `6abf5743` | | `…/B65/runs/group2/` |
+| GTX 1060 3 GB, b64, code of 2026-11-28 | CUDA 8.976 fs (16 per group), 9.144 (256, a warmer card; one run each); Vulkan: the allocation fails at start, loudly | none | | 2026-11-28; `6abf5743` | | `…/B65/runs/group2/` |
+| RTX 3060, the checks of 2026-11-29, field time | against `6abf5743`: b64 CUDA 59.93, 59.98 → 59.10, 60.20 s; Vulkan 59.39, 59.47 → 59.00, 58.92; b65 CUDA 95.23, 95.25 → 95.77, 96.53 (**+1.0 %**); Vulkan 90.62, 90.61 → 90.69, 90.69. The transpose count alone, b64 against its parent `66cfa903`: CUDA 59.52 → 60.20 s (**+1.15 %**), Vulkan 59.57 → 58.86 (−1.2 %) | none | | 2026-11-29; the tree of `a5e44146` (the series before the review); field 77777 after a warm-up, 128 per group, sampled check off; two alternating rounds | counts equal in every run (48,216,914,309 / 1,384,731,444 and 69,601,522,205 / 2,222,575,676) | `…/AUD2/runs-fixes/eventeo/fin/`, `t5/`; `AUD2/FIXES-NOTES.md` |
+| RTX 3060, the sampled rerun with the check compared | rerun per field b65 0.54 → 0.66–0.67 s CUDA, 0.58–0.59 → 0.73–0.74 Vulkan; b64 0.278 → 0.408–0.409 CUDA, 0.28–0.31 → 0.45–0.46 Vulkan: **0.13–0.26 % of a field**; 0.4–0.5 s once per process | none | | 2026-11-29; `ed701d6d` against `6abf5743`; fields 2–3 of three-field processes, 128 per group, sampled check on | counts equal in all 18 field runs | `…/AUD2/runs-fixes/eventeo/gtime/` |
 
 **What the numbers mean for the choice of base** [judged from measured rates and the project's published odds model;
 table in `~/projects/nice/scratchpad/2026-10-research-program/YIELD/yield2.txt`, corrected 2026-11-28: an earlier
@@ -698,104 +722,112 @@ more per unit of odds than base 65 and nothing after it is within reach. Consequ
 card; a percent gained on base 64's path buys 2.7 times the odds per day that a percent on the wide path does, and a
 percent gained on the wide path shortens the whole run 2.7 times as much as one on base 64's.
 
+**A store the SPIR-V compiler dropped** [measured, 2026-11-29, `AUD2/FIXES-NOTES.md` S3]: the wide kernel stored one
+value into both common-digit masks in one block, and the SPIR-V module kept only the first (7 atomic stores at
+`a5e44146`, 8 after the split). So through Vulkan each base-65 instance's first round ran with the second mask
+uninitialised; it is only ANDed, so it can lose skips, never add one [proven], and field 77777's kept-chunk count
+(703,165,505,469) and every other count were equal before and after. The split costs +0.6 % at base 65 through
+Vulkan (90.56, 90.92 → 91.17, 91.44 s), not explained by skipping. No other store in either file has that shape.
+
 How the baselines were measured: on the 3080, production's client against a local stub, the same ten 1e17 fields
-three times in one day (6.615 fs each time, to 0.1 s). On the RX 9070 XT, production's join throughput harness: the
-ten-field mean of 2026-11-18 (4.707 fs, from `7e0113fc`) scaled by two bracket fields measured in the same session
-as the middle-out runs (×1.0118). The middle-out's fields each span the whole leading range; today's are 1e17 ranges
-at ten positions, three of them empty; dividing by admissible n puts both on one scale [judged]. Base 64 on the RX
-9070 XT alone at 0.99 fs: about 55 days, against about 266 at 4.76 fs [judged arithmetic].
+three times in a day (6.615 fs each time). On the RX 9070 XT, production's join throughput harness: the ten-field
+mean of 2026-11-18 (4.707 fs, `7e0113fc`) scaled by two bracket fields of the same session (×1.0118). Dividing by
+admissible n puts fields over the whole leading range and 1e17 ranges on one scale [judged]. Base 64 on the RX 9070
+XT alone at 0.99 fs: about 55 days, against about 266 at 4.76 fs [judged arithmetic].
 
 **The earlier ratios, and why they were wrong** (all reported before 2026-11-18 evening):
 
-- **×8.3 to ×10** (the first model): GPU unit costs at or past the optimistic edge of every measured analogue, and
-  one arithmetic error (the table-lookup cost amortised over all probes of a chunk instead of those that survive the
-  skip). An independent review corrected it to about ×5 at b64 [judged, then].
-- **×5.1** (hand-written CUDA kernel on a 3080), **×4.6** (the portable kernel on a 3080), **×4.7–5.5** (the
-  portable kernel on the RX 9070 XT, pre-registered and pipelined): each was the kernel and parent preparation
-  measured, **plus an assumed 0.085–0.115 fs for tops and survivor checks**. Once the whole path ran on the card,
-  that part measured 0.45 fs (tops 0.10, turning 10.9M records into checkable entries 0.22, the unprefiltered check
-  0.13): about four times the assumption. The first end-to-end number was ×3.78 on the 3080; the expansion, the
-  prefilter, the top hierarchy and parent sharing brought it to ×4.09 there. [measured]
-- **"The prefilter adds 2.6 ms to the wide expansion"** compared two kernels on two cards, and "the time is not the
-  prefilter" (2026-11-19) was wrong too: by ablation it was 1.88 of the expansion's 3.45 ms [measured, 2026-11-20].
+- **×8.3 to ×10** (the first model): unit costs at the optimistic edge of every measured analogue, and a
+  table-lookup cost amortised over all probes of a chunk instead of those that survive the skip; a review corrected
+  it to ×5.
+- **×5.1, ×4.6, ×4.7–5.5** (kernels on a 3080 and the RX 9070 XT) each measured the kernel and parents **plus an
+  assumed 0.085–0.115 fs for tops and survivor checks**, which measured 0.45 fs once the whole path ran on the card.
+  The first end-to-end number was ×3.78 on the 3080; the expansion, the prefilter, the top hierarchy and parent
+  sharing brought it to ×4.09 [measured].
+- **"The prefilter adds 2.6 ms to the wide expansion"** compared two cards; by ablation it was 1.88 of 3.45 ms
+  [measured, 2026-11-20].
 - **The size of the branch** was reported as 6,500–7,000 lines; it was 13,525 insertions in 21 files at `5a048669`
-  against v3.4.8's `be9cc923`, its merge base with `origin/main`; 14,875 in 22 files at `66305ada` (the wide path
-  about 4,600, tests about 2,800), 17,822 in 27 at `0b6e22e1` and 19,109 in 29 at `23823929` [measured by `git diff
-  --stat`].
+  against v3.4.8's `be9cc923`, 14,875 in 22 at `66305ada` (the wide path about 4,600, tests about 2,800), 19,109 in
+  29 at `23823929`, and at `90d58d81` (with `main` merged in) 20,439 in 29 against its merge base `fdbe07d3`
+  [measured by `git diff --stat`].
 
 ---
 
 ## 9. What is not done, or not known
 
 - **No field has gone through a real server, because there is none.** The mode has run only against the development
-  server, on one machine (127.0.0.1). The server proposal is not approved, and it leaves open its five sub-decisions
-  (`G2/PROPOSAL-B.md` §7: field size, insertion, double-checking, credit, submit body; each with a default) and
-  seven questions that building the client raised (§9 there: big integers as strings in the claim too, the type of
-  `nice_numbers`, one shape per base, what counts as the same submission, a 404 that tells an unknown claim from a
-  missing endpoint, `matches_canon` in the reply, whether a 503 is waited out; an eighth, which base goes first, was
-  withdrawn on 2026-11-28 with the corrected odds); the review adds one (`MODE2/REVIEW.md` C5: the proposed table's
-  `elapsed_secs` has no field in the typed body). Not tested, as only a real server can test them: many clients on
-  many machines, runs of days, a database restart. By reading the client [judged]: a searched field's result is held
-  in memory only, so a crash, or a server down for more than an hour, loses it, and the field is searched again once
-  its claim expires; nothing wrong is recorded.
+  server on 127.0.0.1. The proposal is not approved; it leaves open five sub-decisions (`G2/PROPOSAL-B.md` §7, each
+  with a default) and seven questions from building the client (§9 there; an eighth, which base goes first, was
+  withdrawn on 2026-11-28), and the mode's review adds one (`MODE2/REVIEW.md` C5). Only a real server can test many
+  clients, runs of days, a database restart. By reading the client [judged]: a searched field's result is held in
+  memory only, so a crash or a server down for over an hour loses it and the field is searched again; nothing wrong
+  is recorded.
 - **No 64-lane hardware has run any code added after 2026-11-25** (the RX 9070 XT last ran `66305ada`): not the
-  batched wide reads, the wide shared parents and tops list, the per-lane counts, the compiled-out emulation nor the
-  group of 128; the 64-lane builds of new kernels have only been compiled (forced widths, the lint's dump). Open on
-  that card: **base 65 has no result since the wide path was fitted to it** (2026-11-20, offline: 120 registers,
-  21.4 KB of shared memory, 12 waves per SIMD instead of 192, 23.7 KB and 8; predicted 2.4–3.0 fs from 3.02
-  [judged]; on 2026-11-25, with the desktop in use, the card ran at half clock, 4.8–4.9 fs), and **base 64 lost 6–10
-  %** in that session. Likely causes [measured on an RTX 3060, inferred for that card]: the wide driver's 29,600
-  blocking reads per base-65 field (×2.3 slower under six busy host threads through Vulkan; fixed in `0b6e22e1`:
-  14.25 → 6.35 fs, `B65/READS-RESULTS.md`), and the pause between groups (§6.12), a 3.3 times larger share of that
-  card's shorter slices. **Whether it wants 128 or 256 slices per group is unmeasured** (the bench's `--group`; no
-  new code needed).
+  batched wide reads, the wide shared parents and tops list, the per-lane counts, the group of 128, nor the checks
+  of 2026-11-29; the 64-lane builds have only been compiled (forced widths, the lint's dump), the emulation build
+  not even that. A run on that card must cover `AUD2/AUDIT.md` §6 (slice parity with and without shared lists on
+  both paths, the check's probe test, the fault tests with the emulation, the group-128 tests, the brute-force test,
+  a base-65 field with the sampled check) and the tests added on 2026-11-29 (§7) [judged]. Open on that card: **base
+  65 has no result since the wide path was fitted to it** (2026-11-20, offline: 120 registers, 21.4 KB of shared
+  memory, 12 waves per SIMD instead of 192, 23.7 KB and 8; predicted 2.4–3.0 fs from 3.02 [judged]; on 2026-11-25,
+  with the desktop in use, the card ran at half clock, 4.8–4.9 fs), and **base 64 lost 6–10 %** in that session.
+  Likely causes [measured on an RTX 3060, inferred for that card]: the wide driver's 29,600 blocking reads per
+  base-65 field (fixed in `0b6e22e1`: 14.25 → 6.35 fs under a busy host, `B65/READS-RESULTS.md`), and the pause
+  between groups (§6.12), a 3.3 times larger share of that card's shorter slices. **Whether it wants 128 or 256
+  slices per group is unmeasured.**
+- **What the checks of 2026-11-29 leave uncovered** (§4; `AUD2/FIXES-NOTES.md`): a transpose bit stored at a wrong
+  position or a false common digit from correct registers (sampled check only; a weighted count would see the first,
+  estimated at another 1–3 % through CUDA [judged], not built); a miscompile of the check's hits variant alone, and
+  the write of a found number (nothing); a field-run-only defect that keeps the sampled slice's counts (compared by
+  counts, not n for n). The transpose count fails a whole group without naming a slice.
+- **The clipped ends of base 65's range are tested at small bases only.** Base 64's range is aligned to its tops;
+  base 65's first top is clipped. At the real bases the end intervals hold no survivor (`AUD2/BRUTE.md` §5), and at
+  bases 12–25 no entry ever came back clipped (§7), so the clip rule has never met a clipped entry.
 - **Further base-65 gains** [judged; `B65/LEVERS-RESULTS.md`, `B65/HOOKS-NOTES.md`]: the main kernel is about 63 %
   of a base-65 slice (RTX 3060, CUDA, `f503a13c`). The tops stage is compute-bound in `wtops1`'s certificate
   arithmetic, not bound by launches, so queuing tops for several slices would not help; the next step there needs
   profiler counters. Hoisting the wide expansion's per-record lookups is exact and gave −2.3 % of a field through
   CUDA, −0.26 % through Vulkan and nothing on Metal: under the bar set beforehand, not merged (a patch).
-- **Metal: exact on an Apple M4** (macOS 27.2, through WGSL, plane width 32; 2026-11-26): the device tier, two
-  base-64 slices n for n, the fault tests, parent sharing, wide parity at bases 40 and 65; whole fields at 12.94 fs,
-  about ×3.9 against production's join on the same machine [measured; the ratio from one bracket field]; on
-  2026-11-28 at `6abf5743` the device tests and a base-65 field with the sampled check (313 s, counts equal). The
-  mode's refusal of Metal is now a warning at start. Not checked: other Apple GPUs, older macOS releases (the Metal
-  compiler defect of 2026 miscompiled some divisions by a constant; fixed in the OS), and CubeCL's own MSL compiler.
-  The project's WGSL lint for that defect covers the middle-out kernels since `c16d48e9` (§7) and **flags nothing**
-  [measured: 71 shaders in CI; a scratch build with the old miscompiled form was flagged]. Not under the lint: plane
-  width 16, the wide path at bases 66–70, and what happens after the WGSL (naga's MSL).
+- **Metal: exact on an Apple M4** (macOS 27.2, WGSL, plane width 32; 2026-11-26): the device tier, base-64 slices n
+  for n, the fault tests, parent sharing, wide parity at 40 and 65; whole fields at 12.94 fs, about ×3.9 against
+  production's join there [measured; one bracket field]; on 2026-11-29 at `ed701d6d` the tier and the new tests
+  pass. The mode's refusal of Metal is a warning at start. Not checked: other Apple GPUs, older macOS (the Metal
+  compiler defect of 2026 miscompiled some divisions by a constant; fixed in the OS), CubeCL's own MSL compiler. The
+  project's WGSL lint for that defect covers the middle-out kernels since `c16d48e9` and **flags nothing** (§7; a
+  scratch build with the old form was flagged); not under it: plane width 16, bases 66–70, naga's MSL.
 - **The sampled check at base 65 depends on free CPUs.** The CPU slice runs on up to 4 threads (33 s on a 5-CPU box
-  against a 57 s field; one thread 106 s). The threads cost base 65 +0.7 % of device time and base 64 nothing
-  measurable; the check's device rerun costs about 1 s per base-65 field and 0.2–0.4 s at base 64 [measured]. Thread
-  priority is not lowered.
+  against a 57 s field; one thread 106 s), costing base 65 +0.7 % of device time [measured]. Since 2026-11-29 it also
+  does the host's side of the check comparison (31.4 → 32.1 s against a 95 s field on the RTX 3060's FX-6300 host;
+  the card never waited) [measured]. Thread priority is not lowered.
 - **Bases 66–70: partly.** Base 68 was exact on two slices before the paths were merged (2.13 fs on a 20 GB card)
   and has not run since (nor any wide change of 2026-11-27 or later); it needs a 2D tops grid to launch on Vulkan,
   and its shared lists would have no fallback to unshared. Bases 69 and 70 have never run; base 70 needs the (4, 11)
   shape and a 64-bit slice key. The mode refuses 66–70 (`route.rs:38–61`).
 - **A base-64 field does not fit a 3 GB card through Vulkan** (GTX 1060: the allocation fails at start, loudly); it
   does through CUDA. No base-65 field fits 3 GB [measured, EXPERIMENTS B65.4, B65.10].
-- **Fault bits are a runtime kernel argument** (`fault: u32`, 0 in production), except the split-plane emulation,
-  compiled out of production's kernels since `6abf5743` (§4); making the rest compile-time changes every faultable
-  kernel's generated code and needs the same verification again. No test switch can reach a release build [measured
-  by reading].
-- **The older field definition is still in the code**: the coordinate (4, 9, 6) as "also known" at bases 64 and 65,
-  beside the coordinates of bases 65 and 68–70 that the wide path uses (the review fixes of the first two cut
-  branches are here since 2026-11-19). Whether it is dropped waits for the choice of the field's definition, which
-  you asked on 2026-11-25 to leave open until closer to merging (`DECIDED.md`).
+- **Fault bits are a runtime kernel argument** (`fault: u32`, 0 in production), except the split-plane and transpose
+  faults, compiled out of production's kernels (§4); those added on 2026-11-29 for the check's input, the field
+  run's prefilter and the counters are host-side. Making the rest compile-time would change every faultable
+  kernel's code and need the same verification again. No test switch can reach a release build [measured by reading].
+- **The older field definition is still in the code** (the coordinate (4, 9, 6), "also known" at bases 64 and 65);
+  whether it is dropped waits for the choice of the field's definition, left open by you on 2026-11-25 (`DECIDED.md`).
 - **Smaller:** `run_slice` and `run_slice_dev` are public and return one slice, not a field; lavapipe at 16 lanes
   aborts in lavapipe itself; the 3080's unexplained 0.6 ms in the expansion (§6.7); the shared lists are sized for
   3.4M roots each (an overrun is an error; the longest seen is 1.89M); the mode does not refuse a software renderer
   (that refusal comes with upstream #277, which this branch predates); a few Vulkan processes segfault at exit after
-  printing their results (not investigated).
+  printing their results (not investigated); five commits of the branch's history (`364776b1`..`8b34cd68`) do not
+  compile (fixed by `ed701d6d`), which matters only to a bisect.
 
 ---
 
 ## 10. Where the code is, and how to run it
 
-**Branch** `dev/mo-mode` on the fork `wasabipesto-bot/nice`, head `23823929`: 52 commits (one a merge) on
-`dev/mo-clean` `66305ada` (the cleanup, 33 commits on the development trunk `66259bb0`); worktree
-`~/projects/nice/.worktrees/mo-group` (branch `dev/mo-group`, the same commit). Against v3.4.8's `be9cc923`, its
-merge base: 29 files, 19,109 lines added, 50 removed. The history before the cleanup stays on `dev/middle-out-join`.
-No pull request is open from this work, by your instruction of 2026-11-19 and 2026-11-25 (`DECIDED.md`).
+**Branch** `dev/mo-mode` on the fork `wasabipesto-bot/nice`, head `90d58d81`: 76 commits not on `main` (four of them
+merges) on `dev/mo-clean` `66305ada` (the cleanup, 33 commits on the development trunk `66259bb0`); `main` was
+merged in at `e3bc4300`; worktree `~/projects/nice/.worktrees/mo-merge` (branch `dev/mo-merge-1129`, the same
+commit). Against its merge base with `main`, `fdbe07d3`: 29 files, 20,439 lines added, 50 removed. The history
+before the cleanup stays on `dev/middle-out-join`. No pull request is open from this work, by your instruction of
+2026-11-19 and 2026-11-25 (`DECIDED.md`).
 
 | file | lines | what |
 |---|---|---|
@@ -804,8 +836,8 @@ No pull request is open from this work, by your instruction of 2026-11-19 and 20
 | `common/src/midout/cpu.rs` | 1,654 | the exact CPU reference: shape, certificates, parents, slice join, prefilter, brute-force predicates |
 | `common/src/midout/arith.rs` | 138 | 384-bit arithmetic and nice-ness for the reference (re-implemented on purpose) |
 | `common/src/midout/mask.rs` | 75 | digit masks generic over `u64` / `u128` |
-| `common/src/midout/gpu.rs` | 5,077 | base-64 device path: kernels (`kernels`, `prep`, `post`, `dtops`), driver `GpuJoin`, `search_field`, tests |
-| `common/src/midout/gpu_wide.rs` | 5,668 | two-word-mask device path for bases 65–70 (and small bases in tests), its own check kernel |
+| `common/src/midout/gpu.rs` | 5,714 | base-64 device path: kernels (`kernels`, `prep`, `post`, `dtops`), driver `GpuJoin`, `search_field`, tests |
+| `common/src/midout/gpu_wide.rs` | 6,361 | two-word-mask device path for bases 65–70 (and small bases in tests), its own check kernel |
 | `common/src/midout/audit.rs` | 911 | parity sweep and fault injection (tests only) |
 | `common/src/midout/route.rs` | 180 | one entry point per base for the client mode, with telemetry |
 | `common/src/midout/wire.rs` | 490 | the mode's endpoints, typed claim, submission and reply, their answers; the ordinary-route guard |
@@ -845,15 +877,11 @@ run against a job's children. *Chunk*: 64 consecutive children of a class. *Reco
 base 64. *Coordinate*: the renumbering v of n that makes fields ranges. *Admissible n*: n whose residue mod b − 1
 can be a nice number's.
 
-**For the long version** (all under `~/projects/nice/scratchpad/2026-10-research-program/G2/`): `RESULTS.md` (the
-original design and its cost tables), `REVIEW.md` (the first review of it), `BUILD-NOTES.md` (the build: §2 the
-field, §3 decisions, §9–§14 the measured steps), `AUDIT-MO.md` (the soundness audit), `fs/REVIEW.md` (the field
-structure), `BUILD-NOTES-CLIENT.md` (the earlier coordinator and route), `MODE-NOTES.md` (the client mode),
-`BUILD-NOTES-WIDE.md` (bases above 64), `CLEAN-NOTES.md` (the cleanup), `MAINTAINABILITY.md` and `PR-PLAN.md` (the
-proposed series of pull requests), `PR12-REVIEW.md` (the review of the first two), `CARRYBACK-NOTES.md` (that
-review's fixes brought onto this branch, with every test tier re-run), `WIDE2-NOTES.md` (the wide path's check,
-expansion and shared memory, 2026-11-20); beside `G2/`: `MODE2/REVIEW.md` and `MODE2/FIX-NOTES.md` (the mode's
-review, its fixes and the CI matrix), `B65/RESULTS.md` and `B65/READS-RESULTS.md` (base 65 on the RTX 3060, the
-batched reads), and `LINT/NOTES.md` (the lint), `B65/LEVERS-RESULTS.md`, `LEVERS-REVIEW.md`, `FIXES-NOTES.md`,
-`HOOKS-NOTES.md` and `AHEAD-DESIGN.md` (the wide path's changes since 2026-11-27, their review, the per-lane counts,
-the emulation compiled out, the pause between groups), and `EXPERIMENTS.md` for every number with its raw data.
+**For the long version** (all under `~/projects/nice/scratchpad/2026-10-research-program/`): in `G2/`, `RESULTS.md`
+(the original design and its costs), `REVIEW.md` (its first review), `BUILD-NOTES.md` (the build), `AUDIT-MO.md` (the
+first soundness audit), `fs/REVIEW.md` (the field structure), `MODE-NOTES.md` (the client mode),
+`BUILD-NOTES-WIDE.md` and `WIDE2-NOTES.md` (bases above 64), `CLEAN-NOTES.md` (the cleanup), `MAINTAINABILITY.md`,
+`PR-PLAN.md`, `PR12-REVIEW.md`, `CARRYBACK-NOTES.md` (the proposed pull requests, their review and its fixes);
+`MODE2/` (the mode's review and fixes); `B65/` (base 65 on the RTX 3060, the wide path's changes since 2026-11-27,
+their review, the per-lane counts, the pause between groups); `LINT/NOTES.md`; `AUD2/` (the audit of 2026-11-29,
+its fixes, their review, brute force at bases 64 and 65); and `EXPERIMENTS.md` for every number with its raw data.

@@ -1,0 +1,2 @@
+gcc (Debian 14.2.0-19) 14.2.0
+gcc -O3 -march=native -std=c11 -Wall -Wextra -pthread count.c -o count

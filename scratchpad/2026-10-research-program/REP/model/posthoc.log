@@ -1,0 +1,49 @@
+seed 202611305, nsim 1000000, 30 bins, bases 12-50 (32)
+
+s = 0.005: anomaly pooled d=2 O=512 E=581.5 z=-2.922; observed max |z| = 3.228 at 'live d=2'
+   pooled d=1     O              7 E             5.74 ratio  1.2201 z  +0.509
+   pooled d=2     O            512 E           581.52 ratio  0.8805 z  -2.922
+   pooled d=3     O          39150 E         39368.21 ratio  0.9945 z  -0.781
+   pooled d=4     O        1767568 E       1770167.69 ratio  0.9985 z  -0.291
+   pooled d=5     O       52904966 E      53012410.03 ratio  0.9980 z  -0.405
+   pooled d=6     O     1093763460 E    1095901357.10 ratio  0.9980 z  -0.390
+   12-24 d=1      O              5 E             2.79 ratio  1.7941 z  +1.191
+   12-24 d=2      O             79 E            90.06 ratio  0.8772 z  -1.189
+   12-24 d=3      O           1282 E          1289.12 ratio  0.9945 z  -0.195
+   12-24 d=4      O          10607 E         10531.00 ratio  1.0072 z  +0.658
+   25-34 d=1      O              0 E             1.20 ratio  0.0000 z  -1.547
+   25-34 d=2      O            105 E           122.09 ratio  0.8600 z  -1.582
+   25-34 d=3      O           4745 E          4813.98 ratio  0.9857 z  -0.942
+   25-34 d=4      O         101690 E        101884.25 ratio  0.9981 z  -0.323
+   35-44 d=1      O              1 E             1.12 ratio  0.8967 z  -0.111
+   35-44 d=2      O            165 E           201.20 ratio  0.8201 z  -2.629
+   35-44 d=3      O          14866 E         15019.06 ratio  0.9898 z  -1.067
+   35-44 d=4      O         602249 E        602477.53 ratio  0.9996 z  -0.073
+   45-50 d=1      O              1 E             0.64 ratio  1.5650 z  +0.417
+   45-50 d=2      O            163 E           168.17 ratio  0.9693 z  -0.400
+   45-50 d=3      O          18257 E         18246.05 ratio  1.0006 z  +0.067
+   45-50 d=4      O        1053022 E       1055274.92 ratio  0.9979 z  -0.419
+   live d=1       O              6 E             4.04 ratio  1.4839 z  +0.907
+   live d=2       O            356 E           420.78 ratio  0.8460 z  -3.228
+   live d=3       O          28302 E         28414.36 ratio  0.9960 z  -0.510
+   live d=4       O        1279596 E       1280586.50 ratio  0.9992 z  -0.152
+   dead d=1       O              1 E             1.69 ratio  0.5903 z  -0.578
+   dead d=2       O            156 E           160.74 ratio  0.9705 z  -0.375
+   dead d=3       O          10848 E         10953.85 ratio  0.9903 z  -0.898
+   dead d=4       O         487972 E        489581.20 ratio  0.9967 z  -0.632
+   per-base extra 0.000: P(max|z| >= 2.922) = 0.0683 (+-0.0003); P(min z <= -2.922) = 0.0328; P(max|z| >= observed max 3.228 'live d=2') = 0.0284
+   per-base extra 0.011: P(max|z| >= 2.918) = 0.0757 (+-0.0003); P(min z <= -2.918) = 0.0358; P(max|z| >= observed max 3.223 'live d=2') = 0.0311
+
+s = 0.002: anomaly pooled d=2 O=512 E=581.5 z=-2.940; observed max |z| = 3.242 at 'live d=2'
+   per-base extra 0.000: P(max|z| >= 2.940) = 0.0706 (+-0.0003); P(min z <= -2.940) = 0.0338; P(max|z| >= observed max 3.242 'live d=2') = 0.0284
+   per-base extra 0.011: P(max|z| >= 2.935) = 0.0755 (+-0.0003); P(min z <= -2.935) = 0.0353; P(max|z| >= observed max 3.237 'live d=2') = 0.0304
+
+s = 0.006: anomaly pooled d=2 O=512 E=581.5 z=-2.913; observed max |z| = 3.221 at 'live d=2'
+   per-base extra 0.000: P(max|z| >= 2.913) = 0.0682 (+-0.0003); P(min z <= -2.913) = 0.0324; P(max|z| >= observed max 3.221 'live d=2') = 0.0283
+   per-base extra 0.011: P(max|z| >= 2.909) = 0.0757 (+-0.0003); P(min z <= -2.909) = 0.0356; P(max|z| >= observed max 3.216 'live d=2') = 0.0310
+
+s = 0.010: anomaly pooled d=2 O=512 E=581.5 z=-2.861; observed max |z| = 3.179 at 'live d=2'
+   per-base extra 0.000: P(max|z| >= 2.861) = 0.0746 (+-0.0003); P(min z <= -2.861) = 0.0346; P(max|z| >= observed max 3.179 'live d=2') = 0.0298
+   per-base extra 0.011: P(max|z| >= 2.857) = 0.0810 (+-0.0003); P(min z <= -2.857) = 0.0373; P(max|z| >= observed max 3.174 'live d=2') = 0.0328
+
+nominal two-sided p of the d=2 bin alone (normal on z, s=0.005): 0.0035

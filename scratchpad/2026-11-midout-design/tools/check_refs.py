@@ -5,8 +5,8 @@ its sub-title; the branch itself may be ahead of it); refs marked 'main' from
 `git show origin/main:<path>` (974d7194). Read-only. Usage: python3 tools/check_refs.py interactive/midout-map.html"""
 import re, subprocess, sys, os
 html = open(sys.argv[1]).read()
-WT = os.path.expanduser('~/projects/nice/.worktrees/mo-group')
-DOC_HEAD = '23823929'  # the commit the document and map describe; the worktree may be ahead of it
+WT = None  # unused: refs are read with git show at DOC_HEAD
+DOC_HEAD = '90d58d81'  # the commit the document and map describe; the worktree may be ahead of it
 REPO = os.path.expanduser('~/projects/nice')
 head = DOC_HEAD
 main = subprocess.run(['git', '-C', REPO, 'rev-parse', '--short=8', 'origin/main'], capture_output=True, text=True).stdout.strip()

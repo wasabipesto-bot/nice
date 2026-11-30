@@ -28,6 +28,17 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   - **Mine:** one probed retry of the second outside opinion; the plan for the two-hour test on the RX 9070 XT
     as a runbook (`G2/WINDOW4-PLAN.md`).
   - A reminder at 09:50 UTC finishes the report if the hand-backs do not.
+- **06:05 UTC, the second outside opinion dropped** (`ADVISOR/2026-11-30-second-opinion.md`). A few-cent probe showed
+  Gemini 4 Neon honours effort settings on an easy question; the real prompt at effort "medium" with a ceiling
+  of 44,000 tokens again produced only hidden reasoning and no answer ($0.67). Total for that model $1.42 with
+  no answer text: my mistake, twice (an easy probe does not predict a hard prompt; I should have stopped after
+  the second failure). I read the reasoning summaries its responses carry: rational-form constructions,
+  carry-free forms, the digit tree, a weak upper bound, and moving the top/bottom boundary by bits rather than
+  whole digits (a rider worth a few percent at most). No new direction. Outside-model spend today: $2.02
+  ($7.39 left on the key); the lesson is in memory.
+- **`G2/WINDOW4-PLAN.md` written:** the two-hour test run on the RX 9070 XT as an ordered, time-boxed runbook
+  (64-lane exactness of everything added since 11-25, whole fields through the route, slices per group under
+  load, the parked layout if minutes remain), ready to become a brief when a window is granted.
 
 ## 2026-11-30 (before the cycle; the user asked at about 03:50 UTC)
 

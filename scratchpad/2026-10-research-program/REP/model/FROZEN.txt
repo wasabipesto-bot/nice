@@ -1,0 +1,5 @@
+predictions.csv frozen at 2026-11-30T05:48:49Z
+sha256 94e72ef2a6e1a2fc3f9721960ce5509a3ed483736d7eb0793a4bdf9d1a9ace47
+rows 711 (+ header); bases 12-36, T = b-1 and b+1, every K with E_lead or E_nolead >= 0.01
+produced by: nice -n 19 uv run --no-project --with numpy python3 model.py predict; then freeze.py
+lead-digit samples: Python random.Random(seed), seed = 20261130*1000 + 10*b + (T-b+1), 10^6 draws when the class holds > 2e6 n (seeds per class in predict.log)

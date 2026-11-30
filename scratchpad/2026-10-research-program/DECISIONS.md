@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-11-30 04:15 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-11-30 06:10 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry as you did on 2026-11-25 (a line
@@ -94,7 +94,7 @@ The section numbers are kept as they were (other documents cite them); number 2,
   keeps its measured gains (about 11 % of base 65's 150 days, and base 65 is still 73 % of the time to finish
   both bases), but I had ranked it above base 64 on a wrong number.
 - **What I ask: about two hours of demoux, any time from 2026-11-30** (the audit fixes are merged; the code to
-  test is `dev/mo-mode` at `90d58d81`). This is
+  test is `dev/mo-mode` at `90d58d81`). The run is written out step by step with time boxes in `G2/WINDOW4-PLAN.md`. This is
   no longer only a measurement: it is the test run that should come before base 64 depends on this code,
   because your card is the only 64-lane hardware and nothing added since 2026-11-25 has run at 64 lanes.
   1. **The audit's 64-lane list** (`AUD2/AUDIT.md` §6; about an hour with builds): the device tests against the

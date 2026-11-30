@@ -14,3 +14,23 @@
 - **Before any third attempt:** a probe of a few cents (a trivial prompt at each effort setting) to learn what bounds
   the reasoning; then the real prompt once, with effort "medium" or "low" and a ceiling that leaves room for the
   answer. If that fails too, I drop this model and say so.
+
+## Later the same morning (05:50–06:05 UTC): a probe, a third attempt, and what could be salvaged
+
+- **Probe** (three trivial questions at efforts minimal, low and medium; $0.04): each answered in about 1,000 tokens.
+  So the effort setting is honoured on an easy question. That told me nothing about the hard one, which I should
+  have seen before spending on it.
+- **Third attempt** at effort "medium" with a ceiling of 44,000 tokens: 44,000 tokens of reasoning, no answer text
+  again. **$0.67.** Total for this model: **$1.38 plus $0.04 of probes, and no answer.** I am dropping it for
+  open-ended questions through this gateway. If a second lab is wanted again: a short, closed question, or
+  GPT-6.2 Sol / another model whose output I have seen bounded.
+- **Salvage:** the responses carry the model's readable reasoning summaries (`…neon1/2/3.reasoning.txt`, 15–38 thousand
+  characters). I read the third. It circled: constructions n = (a·b^L + c)/q (the rational-type family closed
+  on 11-18 and 11-25); carry-free forms (it reached the same sparsity obstruction as our notes); a bottom-up digit
+  tree (the search as it is); an "unconditional exponential upper bound" on the count from the tree's branching
+  factor (true and weak); and **moving the boundary between the top and the bottom of n by 2–3 bits instead of
+  whole digits** at base 64. The last is the only item not already priced: the shape study chose depths in whole
+  digits. My estimate: the cost is smooth around the chosen shape, so a fractional step is worth a few percent
+  at most; noted as a small rider, not a lead.
+- **Net of the second opinion: no new direction.**
+
