@@ -1,0 +1,46 @@
+You are being consulted as an outside research partner on a computational number theory search. I want a fresh, critical pair of eyes, not encouragement. Be concrete and brief; no generic advice. If you think a premise below is wrong, say so first.
+
+## The problem
+
+For a base b, call n "nice" if the base-b digits of n^2 followed by the base-b digits of n^3 use every digit 0..b-1 exactly once (so the two together have exactly b digits). Example: base 10, n = 69: 69^2 = 4761, 69^3 = 328509. No other nice number is known in any base. Every base up to 60 has been searched exhaustively (a few by proof-checked computation); base 62 is half done; bases 64 and 65 are next.
+
+Facts:
+- n has L ~ b/5 digits, n^2 about 2b/5, n^3 about 3b/5. The n with the right total length form one interval per base, of size N_b ~ b^(b/5) up to a constant; bases b = 1 mod 5 have none.
+- Digit sum: a pandigital string has digit sum b(b-1)/2, so n^2 + n^3 = b(b-1)/2 (mod b-1). Let R_b be the number of residues n mod (b-1) satisfying this. R_b = 0 exactly when b = 3 mod 4 (no nice number possible); R_64 = 8, R_65 = 1.
+- Heuristic expected count per base: lambda_b = N_b * (b!/b^b) * R_b * (low-digit factor) * (leading-digit factor), where the low-digit factor is exact (the fraction of residues n mod b^3 whose three lowest digits of n^2 and of n^3 are six distinct digits, relative to independent uniform digits; 0.8-1.0) and the leading-digit factor comes from the real joint distribution of the top digit of n^2 and of n^3 (0.86-1.06). lambda_64 = 8.5e-4, lambda_65 = 3.2e-4; the running total passes 1 between bases 110 and 120. So a second nice number almost surely exists but is far beyond exhaustive search: the work grows like N_b.
+
+## How the search works today
+
+- The lowest k digits of n fix the lowest k digits of n^2 and of n^3. A prefix of n (an interval) fixes ("certifies") the leading digits of n^2 and n^3 that are constant on the interval. Nothing else is known to fix a digit before n is complete: fixing all of n's digits from the two ends certifies only about 40 % of the b output digits; the other 60 % (the middle of n^2 and of n^3) depend on every digit of n.
+- The search is a meet-in-the-middle join: enumerate top prefixes and bottom suffixes with their certified digit sets as bit masks (popcounts about 17-20 of 64), and pair those that are disjoint and in a compatible residue class mod b-1 (an orthogonal-vectors problem at dimension b); survivors get the full digit test. At base 64: 4.8e21 admissible n, about 1.7e19 pair tests, 1.3e16 survivors, about 56 days of one fast GPU. Base 65 costs about three times that. Base 68 is about 19 times worse per unit of expected yield than base 65. So bases 64 and 65 are the realistic horizon: about 0.12 % total chance of a find.
+
+## What has been tried and closed (please do not re-propose these without a new angle)
+
+1. "Below exhaustive": every certificate available before n is complete is a node of the top-digit tree or the bottom-digit tree (argued as a proof: a digit of n^2 at position p is a function of n^2 mod b^(p+1) or of n^2 to relative precision, and each is an end of n). Middle digits measured to behave as random functions of all digits of n. Prescribing middle digits and solving for n loses by a counting identity. Exact-cover, SAT/CP and inclusion-exclusion formulations were no better; counting without visiting (Ryser/Fourier-type identities) needs about 2^64 exactly cancelling counts.
+2. Construction instead of search: n with periodic digits makes n^2 with no repeated digit at all (understood: arithmetic runs of digits), but the cube's digits are independent of that; the best structured families at bases 100-160 still miss 22 % of digits; carry-free forms run into an elliptic-curve digit-sum identity; sparse (few nonzero digit) n cannot be pandigital.
+3. The pairing step: bit-sliced, 64 tops per machine word; exact counts show no ordering or skip test beats it by more than x1.18; a perfect oracle skip would give x2.
+4. Extra modular filters (mod b+1, b^r+1), Hall-type matching cuts on the remaining digits: no gain.
+
+## An unexplained measurement
+
+Exhaustive data exist for bases 12-49 (and 24 % of base 50): for every n, K = number of distinct digits in n^2||n^3, d = b - K = number of missing digits. Model = (three lowest digits of each power exact, by enumeration of n mod b^3) x (digit-sum class of n mod b-1, exact dynamic programme over strings conditioned on their digit sum) x (top digit of each power from the real numbers); all other digits independent uniform. Pooled over bases 12-50, observed / model:
+
+  d = 6: 1.094e9 / 1.096e9  (1.00)
+  d = 5: 5.290e7 / 5.301e7  (1.00)
+  d = 4: 1,767,568 / 1,770,168 (1.00)
+  d = 3: 39,150 / 39,368 (0.99 [0.98-1.00])
+  d = 2: 512 / 582 (0.88 [0.81-0.96])
+  d = 1: 7 / 5.7
+  d = 0: 0 / 0.05
+
+The d = 2 deficit is uniform across bases (chi-square 30 on 31 d.f.). Split by whether a nice number is possible at all: bases with R_b > 0: 356 observed, ratio 0.846; bases with R_b = 0 (b = 3 mod 4): 156 observed, ratio 0.971. By base group: 12-24: 0.877 (79 numbers); 25-34: 0.860 (105); 35-44: 0.820 (165); 45-50: 0.969 (163). Caveat: the d = 2 bin was first singled out post hoc on most of the same data, so it may be a 3-sigma fluctuation. Fixing the top three digits of each power instead of one does not change it (569 expected instead of 582). Getting more d = 2 data by brute force is out of reach (each further base costs more than all previous ones together). The list of the 512 numbers themselves (with their digits) is available.
+
+## What I am asking
+
+A. The d = 2 deficit. Give your ranked hypotheses for a real mechanism that leaves d >= 3 at 1.00 but removes about 12-15 % at d = 2 in the bases where R_b > 0 (and little where R_b = 0). For each: the precise prediction, and a test that uses only the 512 listed numbers, the exact per-base counts at each d, or cheap computation (exact enumeration at bases up to about 30, or a sharper model). Also say how you would decide it is noise.
+
+B. New directions. Propose up to five research directions, not in the closed list, that could (i) change what is reachable (find a nice number at some base, even a large one, without exhausting it) or (ii) cut the exhaustive work at bases 64-65 by an order of magnitude, or (iii) prove something new and non-trivial (existence, or non-existence in a family of bases). For each: the idea in three sentences, why it might evade obstruction 1 above, the first experiment that would kill it in under a day of CPU, and your honest probability that it survives that experiment.
+
+C. Attack my premises. Which statement in "tried and closed" do you find least convincing as stated, and what is the specific loophole?
+
+Answer in at most about 1,200 words, ranked, with formulas where they make a prediction precise.

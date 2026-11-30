@@ -1,10 +1,13 @@
-# Open decisions for the maintainer (kept current; last updated 2026-11-29 14:58 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-11-30 04:15 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry as you did on 2026-11-25 (a line
 starting with `%%`), or reply in the chat.
 
 Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
+
+The section numbers are kept as they were (other documents cite them); number 2, on Lean, was answered on
+2026-11-30 and moved to `DECIDED.md`.
 
 ## 0. Where things stand, in ten lines
 
@@ -56,31 +59,6 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
   you change the shapes, the client follows.
 - **If you do not answer:** the client mode stays on the branch with the defaults of §7 and §9; no server
   code is written.
-
-## 2. What should Lean (or a long mathematical effort) be pointed at?
-
-- **Your note:** formalising what we already believe is low-value; you would rather see a falsifiable statement
-  of very high value posed and then proved or refuted.
-- **My honest reading: I do not have a statement of that kind that I think is reachable.** The candidates:
-  - **a. "A second nice number exists."** The prize, and almost surely true (by your published model the
-    running total of expected nice numbers passes 1 between bases 110 and 120). I know no route. Finding one needs a method that fixes about 90 % of the output digits before
-    gambling; every certificate there is fixes 40 %. Structured candidates (n with periodic or patterned
-    digits, roots of patterned squares and cubes) were tested on 2026-11-25 across bases 17–329
-    (`EXPERIMENTS.md` CX.2). One real effect: n with periodic digits have squares with no repeated digit at
-    all (122 distinct of 122 at base 305), but the cube does not follow, and the best structured n at bases
-    100–160 still misses 22 % of the digits (random n miss 37 %). A proof by counting would need the joint
-    distribution of all digits of n² and n³; what is known covers single digits.
-  - **b. "No end-certificate search can do better than the join by more than a stated factor."** A lower bound
-    in a precisely defined system (every discard is a set of n on which two output digits are provably equal).
-    An earlier exact computation at bases 20–33 put the join within ×1.03–1.11 of the best such search at
-    realistic costs; making that a theorem for base 64 is feasible. It would settle the local-optimum question
-    and nothing else.
-  - **c. "The digits of n² and n³ at fixed middle positions are jointly equidistributed."** Real analytic
-    number theory, the rigorous footing of the odds model for pairs of digits; not directly useful.
-  - **d. Something you have in mind.** Your note read as if you might; if so, name it.
-- **Recommendation:** none of a–c is worth weeks as it stands. I stop Lean work here (the finished proof stays
-  on its fork branch) and put the effort into making the `midout` mode real.
-- **If you do not answer:** that.
 
 ## 3. A known-answer check in validation (your note: validation, not the benchmark)
 
@@ -155,4 +133,4 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
 1. #276, #277, #278 and #279 wait for your merge.
 2. Work on the middle-out join continues on the fork branch `dev/mo-mode` (base 64's path first, then base
    65's); nothing is opened from it.
-3. No server code, no Lean work, no validation change, no use of demoux.
+3. No server code, no validation change, no use of demoux.

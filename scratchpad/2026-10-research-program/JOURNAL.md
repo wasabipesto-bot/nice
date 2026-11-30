@@ -16,6 +16,21 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Consequences:** every eventeo job starts with `nvidia-smi`; if it fails I do not repair (no sudo) and use
   the M4 only. `off_if_idle.sh` (local copy) now also stays up while dpkg, apt, unattended-upgrades or DKMS run;
   to deploy at the next boot.
+- **The user, about 04:05 UTC** (verbatim in `DECIDED.md`): no Lean statement in mind (the entry leaves
+  `DECISIONS.md`); an OpenRouter key may be used to consult non-Anthropic frontier models as outside research
+  partners, with the benchmarks checked before every use (key saved outside every repository; rules in
+  `README.md`, "Outside models as advisors"; the routine's prompt carries them); and the first of my three
+  candidate threads, the excess of repeated digits, is to be explored.
+- **REP opened** (`LEDGER.md`): why two-missing-digit numbers are 12 % rarer than the model (512 against 582;
+  0.846 where a nice number is possible, 0.971 where not) while 3–6 missing fit to 1.00. Stop rule in the
+  ledger. REP.0, mine, on the 454 listed numbers: no skew of the repeats by power (n²–n², n³–n³, n²–n³ as
+  position counts predict), triples at the expected share.
+- **First consultation of an outside model, 04:35 UTC:** benchmarks looked up first (FrontierMath v2, the
+  Artificial Analysis index, LiveBench, late November: the best non-Anthropic model is OpenAI's GPT-6.2 Astra,
+  with Gemini 4 Neon next); `openai/gpt-6.2-astra` through OpenRouter ($8 / $40 per million tokens; capped at
+  30,000 output tokens, at most about $1.20). Asked: hypotheses and tests for the two-missing deficit; up to
+  five new directions not in the closed list; and which of my "closed" premises is weakest. Prompt:
+  `ADVISOR/2026-11-30-fresh-eyes.prompt.txt` (mathematics only; nothing about the user or the machines).
 
 ## 2026-11-29 (cycle 20 of the new director; routine fired 05:41 UTC)
 

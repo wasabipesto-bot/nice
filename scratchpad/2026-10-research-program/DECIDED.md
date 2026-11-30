@@ -39,3 +39,11 @@ The decisions document as it stood with their notes on 2026-11-25 is kept as `DE
 | Long GPU runs on mayalaran | "Totally fine" | No limit on run length there. |
 | `strace` and `vulkan-tools` on eventeo | "Just booted and installed, please log in and see if that gives you enough info to diagnose. The shut down when done." | Diagnosed the same hour: the NVIDIA EGL library is not installed; worked around inside `~/research/vk` without root; shut down. |
 
+## 2026-11-30 (in the chat, about 04:05 UTC)
+
+| what was asked | answer (verbatim) | what follows |
+|---|---|---|
+| What Lean, or a long mathematical effort, should be pointed at (was `DECISIONS.md` §2) | "I don't have any falsifiable lean statements in mind." | No Lean work. The entry leaves the decisions document. |
+| (offered by the maintainer) Outside models as research advisors | "There is an openrouter key that was used as part of the HRT Dataset Reddit Extraction project, you may save that key for use in the nice research project to query other dissimilar frontier models (latest GPT Astra, etc) which may be able to come up with new research threads for you to explore. Any time you go to use it check the latest relevant benchmarks for the best non-anthropic model to consult as an advisor. Use your best judgement on how exactly to interact with them and when to query them. Think of them as an external research partner for when you need a fresh set of eyes." | Key saved outside every repository (`~/.config/nice-research/openrouter.env`, mode 600; it has a $50 limit, $9.41 left on 2026-11-30). Rules I follow: `README.md`, "Outside models as advisors". Every consultation is logged under `ADVISOR/` with the model, why it was chosen, the prompt, the answer, the cost, and what I made of it. |
+| Which research thread to open (my list of 2026-11-30: 1. explain the excess of repeated digits; 2. a near-optimality theorem; 3. another "below exhaustive" round) | "Barring that your first open question seems high-value, I'd be interested in seeing that explored." | Opened 2026-11-30 as lead REP (`LEDGER.md`): why near-nice numbers are rarer than the odds model predicts. |
+

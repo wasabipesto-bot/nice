@@ -125,3 +125,27 @@ When context passes ~60 % or after 4 weeks: write a handover entry in the journa
 new session, create a new scheduled task from it (`update_trigger` cannot repoint a task at
 another session) and disable the old one. Record both ids in `ROUTINE.md`. Done once, on
 2026-11-09, at the user's request.
+
+## Outside models as advisors (the user, 2026-11-30)
+
+The user's words are in `DECIDED.md` (2026-11-30): an OpenRouter key may be used by this program "to query other
+dissimilar frontier models … which may be able to come up with new research threads"; "Any time you go to use it
+check the latest relevant benchmarks for the best non-anthropic model to consult as an advisor"; "Think of them as
+an external research partner for when you need a fresh set of eyes."
+
+How I use it:
+- **Key:** `~/.config/nice-research/openrouter.env` (mode 600, outside every repository; never printed, never
+  written into this directory, which is synced). Limit $50, $9.41 left on 2026-11-30: check
+  `https://openrouter.ai/api/v1/key` before each use and report the spend in the daily report.
+- **Before every consultation:** look up the current benchmarks (mathematics and reasoning first: research-level
+  mathematics sets, then general reasoning leaderboards) and OpenRouter's model list, and pick the best
+  non-Anthropic model available; write down which and why. Do not reuse last time's choice without looking.
+- **When:** a deep line is stuck or closed and needs fresh eyes; a result of mine needs an adversarial read; a
+  literature question outside my reach. Not for routine engineering, and not as a substitute for measuring.
+- **What goes out:** the mathematics and the algorithmic state, self-contained. Nothing that identifies the
+  user, their machines, accounts, or anything not already public; no code that is under the pull-request hold.
+- **What comes back is a lead, not a result.** Every idea is checked against the ledger (most first ideas are
+  ones already closed) and gets a kill criterion before any work; claims are verified before they are repeated.
+- **Log:** `ADVISOR/YYYY-MM-DD-<topic>.md`: model and why, the prompt, the answer, the cost, and my reading.
+- **Budget, my own rule until told otherwise:** at most about $2 per consultation and $10 a month.
+
