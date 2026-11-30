@@ -57,6 +57,16 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   "neither". My script's display intervals were wrong for mid-sized counts (an underflow) and slow for large
   ones; fixed, the rules never used them. I re-checked 400 of the counter's listed numbers by hand: all right.
   The result and two closing questions went to the outside advisor as a third turn.
+- **06:30 UTC, the advisor's closing turn** ($0.13; `ADVISOR/2026-11-30-fresh-eyes.md` turn 3): it knows no
+  mechanism that singles out the cell at exact length b; close the line without claiming noise was proved;
+  for the odds, no extra tail correction as a forecasting choice, and say that the data do not constrain the
+  exact-permutation case (it corrected my first wording, which claimed more). REP is closed that way.
+- **06:35 UTC, report sent** (`REPORTS/2026-11-30.md`). Spend: Vast nothing; eventeo off; agents 3 on Opus; outside
+  models $2.15 ($0.73 useful, $1.42 for no answer; $7.26 left on the key). The M4's `~/claude/rep` is gone.
+- **Tomorrow:** eventeo's driver (check `nvidia-smi` first; deploy the updated `off_if_idle.sh`); the review's
+  small test notes and the route comment's margin (one small engineer task once a card is available); the
+  next thread: the listings, and one closed question to the advisor on the bit-boundary rider. No deep thread
+  is open tonight: say so until one is.
 - **06:00 UTC, DOC.3 back** (EXPERIMENTS DOC.3): the design document and map describe `90d58d81`; 92 references
   0 bad (run by me), the map renders clean, §4 carries the new checks and what they leave uncovered, nothing in
   the text names an audit's author. One comment in `route.rs` (my ×7 margin) is behind the audit's measured

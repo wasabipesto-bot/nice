@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-11-30 06:10 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-11-30 06:35 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry as you did on 2026-11-25 (a line
@@ -37,7 +37,12 @@ The section numbers are kept as they were (other documents cite them); number 2,
 - **The first brute-force check at base 64 and base 65 themselves (`AUD2/BRUTE.md`):** on 1.8e10 n in sixteen
   stretches, the join's CPU reference keeps every n an independent implementation says it must, and equals an
   independent re-derivation n for n.
-- The design document and map describe the head of 2026-11-28 (`../2026-11-midout-design/`).
+- The design document and map describe the head of 2026-11-29, `90d58d81`, with its soundness checks
+  (`../2026-11-midout-design/`).
+- **The repeated-digit thread you asked for (2026-11-30) is closed:** a blind held-out test on 299 billion
+  never-counted numbers shows no deficit (`EXPERIMENTS.md` REP.2). No deep research thread is open.
+- **eventeo** (2026-11-30): its NVIDIA kernel module is reported corrupt; I cannot repair it (no root). Tests
+  through CUDA and Vulkan wait until it is rebuilt; nothing else is blocked.
 - **demoux:** the window of 2026-11-25 ended at 05:53 UTC, well inside the lease; nothing of mine is on the
   machine (`G2/WINDOW3-RESULTS.md`, cleanup proof at the end).
 - **Machines (your message of 2026-11-26):** eventeo and mayalaran are set up and in use (`README.md`,
