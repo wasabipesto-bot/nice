@@ -188,3 +188,50 @@ I would reject a gap scheme **based on those rare extra constants**, not all gap
 
 I see no credible full existence bound or new excluded progression from these methods. A rigorous *limitation* is accessible: take the low \(k\) digits of \(n\) all equal to \(a=k+1\). The low power digits are \(a^2 i\) and \(a^3 i(i+1)/2\), \(1\le i\le k\), carry-free if the largest is below \(b\). Each list increases and the first lies strictly below the second. CRT permits **any** admissible residue mod \(b-1\) simultaneously, and the eligible interval eventually exceeds the progression spacing \(b^k(b-1)\) for \(k=O(b^{1/5})\). Thus even a *growing-depth* suffix test plus the exact total-sum obstruction cannot exclude any further sufficiently large length-eligible base with \(R_b>0\).
 
+---
+
+# Turn 3 (06:18 UTC): the result of the held-out test, and two closing questions
+
+**Cost: $0.13** (7305 tokens in, 1394 out; 43 s). **Total for this consultation: $0.73.**
+
+## My reading
+
+| what it said | verdict |
+|---|---|
+| No mechanism it knows singles out the cell (2, 2) at exact length b beyond what was tested; close the line "without claiming the deficit was proved to be noise" | agreed; this is how REP is closed in the ledger |
+| For the expected number of exact permutations: no additional tail correction relative to the model with the leading-digit factor, as a forecasting choice and not a measurement; "the exact-permutation correction is not usefully constrained by these data"; the neighbouring cells' 6–7 % precision must not be attached to it; ×0.67 at most as a sensitivity scenario (zero permutations seen against 0.05 expected favours 0.67 over 1 by a factor of 1.017 only) | accepted; it corrects my first wording ("the evidence favours ×0.98"), which claimed more than the data give. EXPERIMENTS REP.2 now says it this way |
+
+## My message, verbatim
+
+Results, with thanks: your design was used as written.
+
+1. Your hypothesis 2 is dead by exact computation: a dynamic programme over symbols with a defect budget, tracking the square's part sum and the cube's part sum mod b-1 (it counts exactly b! permutations as a check). The ratio of the two-residue prediction to the total-sum prediction, averaged over n mod b-1, is 1.0000 at d = 0..3 for every base tested from 12 to 50 (only base 13 departs: 0.988 at d = 0, 1.0008 at d = 1).
+
+2. Selection-aware p-value for the original cell: as the most extreme of the 30 bins that were inspected, with a 0.5 % model allowance, 0.88 at 582 expected has p = 0.068 two-sided (0.033 counting deficits only; 0.0035 for the bin alone). 10^6 simulations.
+
+3. The held-out test, run blind (one person froze the model's predictions with a hash, another counted; rules fixed first). All n whose n^2||n^3 has b-1 or b+1 digits, bases 12-36: 298,742,292,181 n, exact histogram of distinct digits, C against Python cross-checks, the known class reproduced. Cells are (missing symbols, excess copies); observed / frozen expectation:
+   gate cells: (4,3) at b-1: 26,905 / 26,938.6 = 0.999; (5,4) at b-1: 0.997; (3,4) at b+1: 58,606 / 59,253.3 = 0.989; (4,5) at b+1: 0.993.
+   A = (3,2) at b-1 (two excess copies): 1,012 / 1,004.9 = 1.007 (sigma 0.033; +3.8 sigma above 0.88).
+   B = (2,3) at b+1 (two missing symbols): 2,074 / 2,133.8 = 0.972 (sigma 0.024; +3.9 sigma above 0.88, -1.2 below 1).
+   thin cells: (2,1) at b-1: 22 / 22.9; (1,2) at b+1: 44 / 46.5; (1,0): 0 / 0.25; (0,1): 0 / 0.49.
+   by base group: B is 525 / 573.7 = 0.915 at bases 12-24 and 1,549 / 1,560.2 = 0.993 at 25-36; A is 1.003 and 1.008.
+   For comparison, the original (2,2) cell at length b over the same bases 12-36 is 205 / 243.7 = 0.84.
+   By the rule fixed beforehand: neither transfer; no transferable deficit above about 6-7 %.
+
+My reading: the (2,2) deficit at length b is either a fluctuation (p about 0.07 after selection) or something that exists only at exact length b, where the string is two defects from a permutation and the digit-sum class is the pandigital one. I intend to close the line unless there is a concrete length-b-specific mechanism to test.
+
+Two questions, briefly (about 400 words in all):
+(a) Can you name any mechanism that would act at (2,2) with T = b but not at (3,2) with T = b-1 or (2,3) with T = b+1, beyond the digit-sum class (which the exact programme already includes)? If yes, the test on existing data. If no, say so.
+(b) Given 0.84 at length b on 244 expected and 1.007 / 0.972 next door on 1,005 / 2,134, what would you report as the correction factor and its uncertainty for the expected number of exact permutations (d = 0) at length b? The earlier readings ranged from 0.67 (a deficit compounding per step toward d = 0) to 0.98 (no tail effect beyond the leading-digit factor).
+
+
+## Its answer, verbatim
+
+**(a)** No. I know of no concrete arithmetic mechanism, beyond those already tested, that singles out \((2,2)\) and predicts a deficit of this size. One correction: at \(T=b\) the *number* of missing symbols equals the number of excess copies, but their **digit sums** need not match. The sum class is pandigital only when the excess digits sum to the missing digits modulo \(b-1\); the DP already accounts for that. The blind test rejects the two proposed transfer rules, and the original cell is marginal after selection. I would close the line without claiming the deficit was proved to be noise.
+
+**(b)** I would report **no additional tail correction: \(C_0=1.00\) relative to the model that already includes the leading-digit factor**. That is a forecasting choice, not a measurement of \(C_0\). It leaves \(\lambda_{64}=8.5\times10^{-4}\) and \(\lambda_{65}=3.2\times10^{-4}\) unchanged.
+
+For uncertainty, I would write: **“The exact-permutation correction is not usefully constrained by these data.”** The neighboring cells constrain transfer at fixed missing-symbol or excess-copy count. They do not distinguish a correction confined to \((2,2)\) from one that also acts at \((0,0)\). Nor does \(0.84\) at one cell estimate a *rate of compounding* toward the tail.
+
+Quantitatively, the direct evidence is zero permutations against about \(0.05\) expected. Under a common Poisson multiplier, its likelihood is proportional to \(e^{-0.05C_0}\): the data favor \(C_0=0.67\) over \(1\) by a factor of only **1.017**. Even the one-sided 95% upper limit is about \(60\), assuming the multiplier carries across bases. I would show \(0.67\) as a sensitivity scenario if it matters to a search decision, not as a lower confidence limit; equally, I would not attach the neighboring cells’ 6–7% precision to the permutation forecast.
+

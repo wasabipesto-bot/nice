@@ -1,0 +1,27 @@
+classes in the model 40 | in the counts 40 | N mismatches []
+
+Gate (each must be within 2 % of 1):
+(4,3) at b-1: observed 26905, expected 26938.6, ratio 0.999 [0.987-1.011]; sigma 0.0117; z vs 1 -0.11, z vs 0.88 +10.14
+(5,4) at b-1: observed 467208, expected 468516.5, ratio 0.997 [0.994-1.000]; sigma 0.0101; z vs 1 -0.28, z vs 0.88 +11.60
+(3,4) at b+1: observed 58606, expected 59253.3, ratio 0.989 [0.981-0.997]; sigma 0.0108; z vs 1 -1.01, z vs 0.88 +10.09
+(4,5) at b+1: observed 1050212, expected 1058054.9, ratio 0.993 [0.991-0.994]; sigma 0.0100; z vs 1 -0.74, z vs 0.88 +11.21
+gate passes: True
+
+Primary cells:
+A = (3,2) at b-1 [two excess copies]: observed 1012, expected 1004.9, ratio 1.007 [0.945-1.069]; sigma 0.0331; z vs 1 +0.21, z vs 0.88 +3.84
+B = (2,3) at b+1 [two missing symbols]: observed 2074, expected 2133.8, ratio 0.972 [0.930-1.014]; sigma 0.0238; z vs 1 -1.18, z vs 0.88 +3.86
+A: no deficit | B: no deficit
+
+Secondary:
+(2,1) at b-1 [two missing, one excess]: observed 22, expected 22.9, ratio 0.963 [0.603-1.458]; sigma 0.2094; z vs 1 -0.18, z vs 0.88 +0.40
+(1,2) at b+1 [one missing, two excess]: observed 44, expected 46.5, ratio 0.946 [0.688-1.270]; sigma 0.1470; z vs 1 -0.37, z vs 0.88 +0.45
+(1,0) at b-1 [all distinct]: observed 0, expected 0.2, ratio 0.000 [0.000-19.338]; sigma 2.2896; z vs 1 -0.44, z vs 0.88 -0.38
+(0,1) at b+1 [one repeat]: observed 0, expected 0.5, ratio 0.000 [0.000-8.131]; sigma 1.4847; z vs 1 -0.67, z vs 0.88 -0.59
+(6,5) at b-1: observed 5406864, expected 5438965.3, ratio 0.994 [0.993-0.995]; sigma 0.0100; z vs 1 -0.59, z vs 0.88 +11.40
+(5,6) at b+1: observed 12469207, expected 12568278.0, ratio 0.992 [0.992-0.993]; sigma 0.0100; z vs 1 -0.79, z vs 0.88 +11.21
+A, bases 12-24: observed 248, expected 247.3, ratio 1.003 [0.882-1.136]; sigma 0.0644; z vs 1 +0.05, z vs 0.88 +1.91
+B, bases 12-24: observed 525, expected 573.7, ratio 0.915 [0.837-0.993]; sigma 0.0429; z vs 1 -1.98, z vs 0.88 +0.82
+A, bases 25-36: observed 764, expected 757.6, ratio 1.008 [0.937-1.080]; sigma 0.0377; z vs 1 +0.22, z vs 0.88 +3.41
+B, bases 25-36: observed 1549, expected 1560.2, ratio 0.993 [0.943-1.042]; sigma 0.0272; z vs 1 -0.26, z vs 0.88 +4.15
+A without the lead-digit factor: observed 1012, expected 1030.3, ratio 0.982 [0.922-1.043]; sigma 0.0327; z vs 1 -0.54, z vs 0.88 +3.12
+B without the lead-digit factor: observed 2074, expected 2196.0, ratio 0.944 [0.904-0.985]; sigma 0.0236; z vs 1 -2.36, z vs 0.88 +2.74

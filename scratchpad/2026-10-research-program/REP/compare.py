@@ -23,6 +23,9 @@ def garwood(o, cl=0.95):
         t = math.exp(-mu); s = t
         for i in range(1, k + 1): t *= mu / i; s += t
         return s
+    if o > 300:    # normal approximation (added 06:20 UTC, widened 06:25: the exact sum underflows above about 700;
+                   # the intervals are for display only, the rules of TEST.md use sigma from E)
+        return o - 1.96 * math.sqrt(o), o + 1.96 * math.sqrt(o)
     a = (1 - cl) / 2
     def solve(f, lo, hi):
         for _ in range(200):

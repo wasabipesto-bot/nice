@@ -49,6 +49,14 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   - **The original anomaly with selection allowed for** (`REP/model/POSTHOC.md`): as the most extreme of the 30
     bins that were inspected, 0.88 at 582 expected has p = 0.068 two-sided (0.033 counting deficits only),
     against 0.0035 for that bin taken alone. Weak evidence by itself.
+- **06:25 UTC, REP.2 done: no deficit in either cell; REP closed** (EXPERIMENTS REP.2). The counter came back at
+  06:15 (298,742,292,181 n; every cross-check clean); its count of the known class equals the published one
+  apart from the stored ranges' known off-by-one. Then, and only then, I joined it with the frozen predictions:
+  the gate passes (0.989–0.999 in cells of 27,000 to a million); **A = (3, 2) at length b − 1: 1,012 against
+  1,004.9 (1.007); B = (2, 3) at length b + 1: 2,074 against 2,133.8 (0.972).** By the table written beforehand:
+  "neither". My script's display intervals were wrong for mid-sized counts (an underflow) and slow for large
+  ones; fixed, the rules never used them. I re-checked 400 of the counter's listed numbers by hand: all right.
+  The result and two closing questions went to the outside advisor as a third turn.
 - **06:00 UTC, DOC.3 back** (EXPERIMENTS DOC.3): the design document and map describe `90d58d81`; 92 references
   0 bad (run by me), the map renders clean, §4 carries the new checks and what they leave uncovered, nothing in
   the text names an audit's author. One comment in `route.rs` (my ×7 margin) is behind the audit's measured

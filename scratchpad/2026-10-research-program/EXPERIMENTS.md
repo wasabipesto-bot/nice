@@ -5,6 +5,48 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## REP.2 The held-out test, run blind: no deficit in either neighbouring length class (1.007 and 0.972 where 0.88 was the question); REP closed (2026-11-30 05:46–06:25 UTC; modeller and counter as two agents blind to each other, the director compares; `REP/BRIEF-MODEL.md`, `REP/BRIEF-COUNT.md`, `REP/model/` (NOTES, `predictions.csv`, `FROZEN.txt`, `TEST.md`, `POSTHOC.md`), `REP/count/` (NOTES, `counts.csv`, `ranges.csv`, `extreme.csv`, sources), `REP/compare.py`, `REP/compare.out`)
+
+- **Design.** The n whose n²‖n³ has b − 1 or b + 1 digits had never been counted; the odds model applies to them
+  unchanged. Cells are (missing symbols, excess copies); the anomaly is (2, 2) at length b. The modeller
+  generalised the model (low three digits exact × digit-sum class × leading digit), reproduced the known class
+  to 1.0001–1.0005, and froze `predictions.csv` at 05:48:49 UTC (sha256 `94e72ef2…ace47`, recorded in the journal
+  before any count existed) with the rules in `TEST.md`. The counter enumerated all 298,742,292,181 n of bases
+  12–36 (C with 128-bit integers against an independent Python count on every n of bases 10–20 and on windows of
+  10⁷ n at larger bases; two machines agree on three whole classes; 69 found at base 10; the known class equals
+  the published counts except for the one n per base of the stored ranges' known off-by-one). I re-checked 400
+  of its listed extreme numbers with Python integers: all right.
+
+| cell (missing, excess) | length | observed | frozen expectation | ratio | reading by the rule fixed beforehand |
+|---|---|---|---|---|---|
+| gate: (4, 3), (5, 4) | b − 1 | 26,905; 467,208 | 26,938.6; 468,516.5 | 0.999; 0.997 | within 2 %: the model transfers |
+| gate: (3, 4), (4, 5) | b + 1 | 58,606; 1,050,212 | 59,253.3; 1,058,054.9 | 0.989; 0.993 | within 2 % |
+| **A = (3, 2)**, two excess copies | b − 1 | **1,012** | 1,004.9 | **1.007** [0.945–1.069] | **no deficit** (3.8 σ above 0.88) |
+| **B = (2, 3)**, two missing symbols | b + 1 | **2,074** | 2,133.8 | **0.972** [0.930–1.014] | **no deficit** (3.9 σ above 0.88; 1.2 σ below 1) |
+| (2, 1) | b − 1 | 22 | 22.9 | 0.96 | too thin to decide |
+| (1, 2) | b + 1 | 44 | 46.5 | 0.95 | too thin |
+| (1, 0) all distinct; (0, 1) one repeat | | 0; 0 | 0.25; 0.49 | | |
+
+- **Verdict by the declared table: "neither".** Neither "two missing symbols" nor "two excess copies" carries a
+  12 % deficit into the neighbouring classes; a transferable deficit above about 6–7 % is excluded.
+- By base group B is 0.915 [0.84–0.99] at bases 12–24 (525 against 573.7) and 0.993 at 25–36; A is 1.003 and
+  1.008. The model itself runs about 1 % high at length b + 1 (0.989–0.993 in cells of 59,000 to 12 million).
+- **The original anomaly with selection allowed for** (`POSTHOC.md`): 0.88 at 582 expected, as the most extreme of
+  the 30 bins that were inspected, has p = 0.068 two-sided (0.033 for deficits only; 0.0035 for the bin alone).
+- **REP closed by its stop rule:** both mechanisms proposed were killed by exact computation (REP.0, REP.1),
+  and a fresh statistic fixed beforehand shows no deficit. The two-missing deficit at exact length b is a
+  fluctuation or something that exists only at length b and that nobody has been able to name. **What would
+  reopen it:** new exhaustive data at length b (more of base 50, or a base beyond), or a mechanism specific to
+  the pandigital length with a prediction for the existing 512.
+- **For the odds model:** the forecasting choice this supports is no extra tail correction beyond the
+  leading-digit factor (×0.98). That is a choice, not a measurement: the neighbouring cells bound a deficit that
+  travels with two missing symbols or two excess copies; they do not constrain a correction that acts only on
+  exact permutations (zero seen against 0.05 expected says nothing either way). The pessimistic reading (×0.67, a
+  deficit compounding toward zero missing digits) stays a sensitivity scenario with no support from the new
+  data. The published model is the maintainer's; no change is made.
+- The outside advisor's closing view (turn 3, `ADVISOR/2026-11-30-fresh-eyes.md`): no mechanism known to it
+  singles out the cell at exact length b; close the line without claiming noise was proved.
+
 ## DOC.3 The design document and map describe `90d58d81`, with the soundness checks of 2026-11-29 (2026-11-30 05:46–06:00 UTC, writer agent, ivory, documents only; `DOC/BRIEF-3.md`, `DOC/NOTES-3.md`; `../2026-11-midout-design/`)
 
 - `tools/check_refs.py` at `DOC_HEAD = 90d58d81`: **92 references, 0 bad** (run by me; 47 of 90 were stale line

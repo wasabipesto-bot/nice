@@ -1,0 +1,2 @@
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+cc -O3 -mcpu=apple-m4 -std=c11 -Wall -Wextra -pthread src/count.c -o count
