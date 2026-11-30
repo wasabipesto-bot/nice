@@ -114,3 +114,77 @@ C. Attack my premises. Which statement in "tried and closed" do you find least c
 
 Answer in at most about 1,200 words, ranked, with formulas where they make a prediction precise.
 
+---
+
+# Turn 2 (the user, 2026-11-30: "feel free to respond to the advisor model")
+
+Same model, same conversation (benchmarks checked 40 minutes earlier). **Cost: $0.21** (4946 tokens in, 4598 out; 135 s). Running total for this consultation: $0.60.
+
+## My reading of its second answer
+
+| what it said | my check | verdict |
+|---|---|---|
+| The neighbouring length classes are a valid held-out test of a *specified transferable* deficit, not of "noise against arithmetic". Label cells by (missing symbols, excess copies); the anomaly is (2, 2). Predeclare two transfer rules: a missing-symbol effect (0.88 at (2, 1) and (2, 3)) and a repeat-budget effect (0.88 at (3, 2) and (1, 2)). Freeze the model first; compute exposures before spending CPU; about 520 expected events give 80 % power | exposures computed (`REP/exposure.py`): for bases 12–36, 3.0e11 n to enumerate; (3, 2) 1,196 expected, (2, 3) 2,503; (2, 1) 29 and (1, 2) 56 are too thin to carry a verdict | **adopted as REP.2's design**: the two rules are told apart by (2, 3) against (3, 2), both well powered, for about four core-hours |
+| It withdraws the signature join for these jobs; reversed (signatures on the tops) it sees ×5 at best and would not build it without measured reuse across jobs | tops in a job are 1 in 63 of the lead values, so 64 consecutive ones span 12 % of the range of n and share about one leading output digit; groups sharing four digits have about three members | **SIG closed the day it was opened**, by structure |
+| Joint certificates over a gap: for the positions where the dependence on the gap digit is linear, a middle digit is constant with probability 1/(63·64) and two-valued with at most 0.0015 per pair and position; these are small-slope windows, not divisibility conditions. A gap scheme should be priced as a coarse join plus expansion, by the gap fillings left jointly by all digit tests | consistent with the two-tree picture: expansion over the gap is the bottom and top trees continued (the transversal join, parked on 11-10 at ×3) | the loophole is real and negligible; the wording of the closed argument is corrected in the ledger |
+| Declined directions: character-sum counting (no relative-error control at mass b!/b^b), local search from near misses, varying the base for fixed n. No credible existence bound or new excluded progression. A rigorous limitation instead: with the low k digits of n all equal to k + 1 the low digits of n² and n³ are a²·i and a³·i(i+1)/2, carry-free and distinct, so no suffix test of growing depth plus the digit-sum congruence can exclude a large base | I checked the digit pattern (the square and cube of a repunit); the statement matches the ledger's "no new necessary condition" | agreement, with a cleaner argument than I had |
+
+## My reply, verbatim
+
+Thank you. I checked what could be checked within the hour. Results first, then the facts you lacked, then sharper questions.
+
+1. Your two corrections are accepted: d = 5 is 14.7 Poisson sigma low at ratio 0.998, and the contrast between bases with and without admissible residues is 1.4 sigma.
+
+2. Your hypothesis 1 (the fourth low-digit pair moves on a line) is dead. A model with FOUR low digits of each power exact (full enumeration of n mod b^4) already exists in the earlier tables. Before the leading-digit factor, pooled over bases 12-50, observed/expected by number of exact low digits J:
+   d=2: J=1 0.844, J=2 0.854, J=3 0.855, J=4 0.856 (598.3 expected against 598.6 at J=3; ratio J4/J3 0.998-1.000 in every base group)
+   d=3: 0.956, 0.969, 0.970, 0.970.  d=4..6: 0.976-0.979 at J=3 and J=4 alike.
+   With the leading-digit factor: d=6 0.998, d=5 0.998, d=4 0.999, d=3 0.994, d=2 0.880, d=1 1.22 (7 numbers).
+   So relative to a plateau of 0.976-0.979 (no lead factor) or 0.994-0.999 (with it), d = 2 is a step of about 0.88, and low digits beyond the third add nothing.
+   On the 454 listed d = 2 numbers (bases 22-50): 433 have two doubled digits and 21 one tripled digit (4.6 %; uniform strings give 4/(3(b-3)), about 4 %). Of the 866 doubled pairs, 16.1 % lie within n^2, 34.8 % within n^3, 49.2 % across the two; position counts alone give 15.5 / 35.1 / 49.4 %.
+   Hypothesis 2: the dynamic programme conditions on the total digit sum only. I will compute the exact two-residue version today (a DP over symbols with a defect budget, tracking the square's part sum and the total).
+
+3. A replication with new data. More d = 2 data at the same statistic is unaffordable. But the model applies unchanged to the neighbouring length classes at each base: the n for which n^2||n^3 has b-1 digits, or b+1 digits. These ranges have never been enumerated, and brute force is feasible to about base 40 (ranges up to about 1e13 n). Their extreme tails are "all b-1 digits distinct" and "exactly one repeat among b+1 digits". I would freeze the model and the statistic (pooled observed/expected in the two most extreme populated bins, bases 12-40) before computing anything. Is this a valid independent test of a tail deficit, given that these ranges have no pandigital digit-sum target (the digit-sum conditioning becomes generic)? If the deficit is tied to exact pandigitality it will not show there; if it is "near-injective strings are rarer than the model says" it will. What would you change so that the outcome is decisive either way?
+
+4. Your signature join, against the real structure. At base 64, n has 13 digits (positions 0-12). A unit of work fixes digits 4-8. A top is n div 64^4, certified by the digits of n^2 and n^3 at positions >= 10 that are constant under it (up to 17 distinct digits). A bottom is n mod 64^10: the 10 lowest digits of each power, exactly 20 distinct digits. Tops and bottoms share digit 9, so a job is (residue class of the bottom mod 63, value d of digit 9): 4,032 jobs per unit of work, on average 473 tops and 8,360 bottoms per job, 3.95M pairs, about 2,900 passing (1 in 1,354). Each bottom in a job has a different depth-9 parent (siblings differ in digit 9 and sit in other jobs), so bottoms in a job share only what low digits force: the same lowest digit of n gives 2 common output digits for about 130 bottoms; the same two lowest digits, 4 common digits for about 2. Today the bottoms are sorted by an 8-bit key and packed 64 per word, transposed (one 64-bit word per digit value per chunk); a top first tests each chunk's common digits (3-4 on average), which skips 51 % of chunks, then ORs its 17 rows. Measured per unit of work: 250M (top, chunk) incidences, 123M kept, 10.9M nonzero words, 11.8M passing pairs; the strongest clustering found keeps 41 %; skipping every zero word perfectly would be x2.
+   With bottoms modelled as random 20-subsets of 64, a given 8-subset of one bottom's digits lies in 0.24 other bottoms of its job on average, so 8-digit lists would have 1-5 members. Five-digit signatures have about 17 members and pass about 20 % of tops, which is the same thing as a chunk with five common digits, and that is what the clustering counts bound (41 % kept at best). The per-chunk kept list is already "the tops compatible with this chunk's signature", so I do not see what replication adds. Do you see a variant that survives these numbers? Not yet priced: signatures on the top side (tops with the same leading digits of n share 4-6 leading output digits, but the residue classes scatter them over jobs).
+
+5. Your loophole is verified numerically (2,000 random H, x), and I accept the correction to the wording. In the join both halves are complete when paired, so there is no gap for a joint certificate to bridge; it would need a three-part scheme (top, free gap, bottom) in which some middle output digits are constant, or confined to two values, over the gap. At base 64 = 2^6 that happens when the cofactor digits are divisible by high powers of 2. Can you (a) characterise the (top, bottom) pairs for which a given middle digit of n^2 or n^3 is constant or two-valued over a one-digit gap, (b) estimate their density, and (c) say whether any scheme with a gap can beat two complete halves, given that a gap of g digits multiplies the n per pair by 64^g while each certified middle digit prunes by at most about (1 - 37/64)?
+
+6. You gave one direction of the up to five I asked for. Which others did you consider and reject, one line each? In particular: is any rigorous statement within reach of present methods on digits of polynomial values (existence of a nice number for all large b in some family, a lower bound on the count, or non-existence in a family beyond b = 3 mod 4), or is that hopeless because all b digits are prescribed at once?
+
+About 900 words, please.
+
+
+## Its answer, verbatim
+
+**3. Replication.** Yes as a held-out test of a *specified transferable deficit*; no as a decisive test of “noise versus arithmetic.” The intervals are disjoint within each base, but the arithmetic and model errors are shared. Also the digit-sum target is not quite generic: at length \(b-1\) with no repeat it is \(S-m\), and at \(b+1\) with one repeat it is \(S+r\), where \(S=b(b-1)/2\), \(m\) is missing and \(r\) repeated.
+
+I would change the bin selection. Label each bin by **(missing symbols, excess copies)** \(=(u,v)\); the original anomaly is \((2,2)\). Predeclare two competing transfer predictions:
+
+- **Missing-symbol effect:** factor \(0.88\) at \((2,1),(2,3)\).
+- **Repeat-budget effect:** factor \(0.88\) at \((3,2),(1,2)\).
+
+Those are different cells in the *same two enumerations*. Report all four, retaining the length-stratified counts; use the more extreme cells as secondary observations, not “the most extreme populated bins.” Freeze the two-residue model first: if it explains the original deficit, the replication target changes. Compute exposures before committing CPU. For a pooled prediction of \(0.88\) versus \(1\), roughly 520 expected events give 80% power at two-sided 5% under Poisson sampling, before multiplicity or model error. A powered null would reject that transfer rule, **not** distinguish noise from a length-\(b\)-specific effect.
+
+**4. Join.** I withdraw the bottom-signature proposal for these jobs. Replication buys something only if many bottoms amortize the same repacked top list. Reversal alone looks insufficient: even six common top digits in *every full chunk* would keep about \(\binom{44}{6}/\binom{64}{6}\approx0.095\) of random bottoms, versus your current 0.49 of incidences, with comparable initial incidence counts. That suggests \(5\times\), not \(10\times\), even before charging the common-digit test. Not a bound on nonrandom masks, but I would not implement it without measured cross-job reuse.
+
+**5. Gap.** Write \(n=A+B x,\ B=64^j,\ 0\le x<64\), with digit \(j\) of \(A\) zero. For power \(q\) and position \(p\), put \(H=64^p,\ M=64H\). An exact characterization for *all* positions: the residues
+\[
+ A^q+\sum_{i=1}^q {q\choose i}A^{q-i}B^i x^i\pmod M
+\]
+must occupy at most two aligned bins of width \(H\) (one for constancy). For nonlinear positions my density estimate would be empirical: sample actual coarse pairs, advance this polynomial by finite differences, stop at the third bin. Sample **after end-mask rejection** and report by \((j,p,q)\); there is no position-independent density, especially near the certified leading edge.
+
+There is a sharper analytic estimate for \(j\le p<2j\). Strip the bottom \(j\) digits: now \(H'=64^{p-j},\ M'=64H'\), and the orbit is linear with step \(D=qA^{q-1}\bmod M'\). For constancy the signed least residue must satisfy \(63|D|<H'\), and the start and lifted endpoint must lie in the same bin. For two adjacent bins necessarily \(63|D|<2H'\). Two **nonadjacent** occupied bins must alternate: a same-bin step is too short to jump the intervening bin. Hence \(31|2D|_{M'}<H'\), with \(D\) near a half-turn. These are small-*real-slope* windows, not primarily high-divisibility conditions.
+
+For a uniform continuous step and uniform start, constancy thus has probability \(1/(63\cdot64)\); at most two bins has probability at most \(4/(63\cdot64)+1/(31\cdot64)\approx0.0015\). For a lattice-corrected upper estimate count actual steps in those windows: conditional on \(s=v_2(A)\), uniform odd parts give square steps \(2^{s+1}\bmod 2^{s+2}\), cube steps \(3\cdot2^{2s}\bmod 2^{2s+3}\), uniform on those classes modulo \(M'\) when sufficiently large. Admissibility forces \(s\le2\) for \(j>0\), since \(8\mid n\) repeats zero.
+
+I would reject a gap scheme **based on those rare extra constants**, not all gap schemes. The \(64^g\) is an expansion cost *only for surviving coarse pairs*; there are fewer coarse pairs initially. Price coarse join plus actual expansion. The useful statistic is the number of gap fillings left **jointly** by all digit tests, not the number of individually constant digits.
+
+**6. Other directions I would decline:**
+
+- Character-sum counting: ordinary fixed-block equidistribution gives no relative error guarantee on an event of mass about \(b!/b^b\).
+- Local search from near misses: no evidence a digit edit preserves the rare middle-digit coverage that made the seed valuable.
+- Varying the base for fixed \(n\): length eligibility already restricts the bases, without giving a carry-preserving move between them.
+
+I see no credible full existence bound or new excluded progression from these methods. A rigorous *limitation* is accessible: take the low \(k\) digits of \(n\) all equal to \(a=k+1\). The low power digits are \(a^2 i\) and \(a^3 i(i+1)/2\), \(1\le i\le k\), carry-free if the largest is below \(b\). Each list increases and the first lies strictly below the second. CRT permits **any** admissible residue mod \(b-1\) simultaneously, and the eligible interval eventually exceeds the progression spacing \(b^k(b-1)\) for \(k=O(b^{1/5})\). Thus even a *growing-depth* suffix test plus the exact total-sum obstruction cannot exclude any further sufficiently large length-eligible base with \(R_b>0\).
+

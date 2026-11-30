@@ -147,5 +147,8 @@ How I use it:
 - **What comes back is a lead, not a result.** Every idea is checked against the ledger (most first ideas are
   ones already closed) and gets a kill criterion before any work; claims are verified before they are repeated.
 - **Log:** `ADVISOR/YYYY-MM-DD-<topic>.md`: model and why, the prompt, the answer, the cost, and my reading.
-- **Budget, my own rule until told otherwise:** at most about $2 per consultation and $10 a month.
+- **Budget (mine, confirmed by the user on 2026-11-30: "Your budget is appropriate"):** at most about $2 per
+  consultation and $10 a month.
+- **A consultation is a conversation** (the user, 2026-11-30: "feel free to respond to the advisor model"): answer
+  it with what was checked, the facts it lacked and sharper questions; continue while the turns stay useful.
 

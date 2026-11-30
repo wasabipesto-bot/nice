@@ -44,6 +44,23 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   ranges one digit shorter or longer than the nice range at bases up to about 40, as a statistic fixed
   beforehand) and SIG's counting test, both CPU only; then yesterday's leftovers (the design document's new
   checks, the test script for the RX 9070 XT).
+- **The user, about 05:00 UTC:** "Your budget is appropriate. Also feel free to respond to the advisor model, I'd
+  be surprised if additional information/collaboration gave no further insights." (`DECIDED.md`.)
+- **Turn 2 with GPT-6.2 Astra** ($0.21; logged in `ADVISOR/2026-11-30-fresh-eyes.md`): I sent what I had checked
+  and the join's real structure. It withdrew the signature join (SIG closed by structure the day it opened),
+  quantified its own loophole (a middle digit constant over a gap: about 1 in 4,000 per pair and position:
+  negligible; the closed argument's wording corrected in the ledger), declined three other directions with
+  reasons, saw no credible existence result, and designed the held-out test with me: cells by (missing
+  symbols, excess copies), two transfer rules declared beforehand.
+- **REP.1, mine, the same hour** (EXPERIMENTS REP.1): its second hypothesis killed exactly (each power's own
+  digit sum: ratio 1.0000 at every base 12–50); the held-out test sized: bases 12–36, 3.0e11 never-enumerated
+  n, cells (3, 2) and (2, 3) with 1,196 and 2,503 expected events, about four core-hours.
+- **A second opinion from another lab failed twice** (`ADVISOR/2026-11-30-second-opinion.md`): Gemini 4 Neon
+  spent its whole output allowance on hidden reasoning both times and returned no text; $0.70 for nothing, my
+  mistake for not probing first. Outside-model spend today: $1.31 ($8.10 left on the key).
+- **For today's cycle, updated:** REP.2 (freeze the model for the two neighbouring length classes, then the
+  brute-force counts, bases 12–36); the simulated maximum-residual p-value for the original bins; one properly
+  probed retry of the second opinion; SIG needs no counting test any more.
 
 ## 2026-11-29 (cycle 20 of the new director; routine fired 05:41 UTC)
 

@@ -1,0 +1,30 @@
+**3. Replication.** Yes as a held-out test of a *specified transferable deficit*; no as a decisive test of “noise versus arithmetic.” The intervals are disjoint within each base, but the arithmetic and model errors are shared. Also the digit-sum target is not quite generic: at length \(b-1\) with no repeat it is \(S-m\), and at \(b+1\) with one repeat it is \(S+r\), where \(S=b(b-1)/2\), \(m\) is missing and \(r\) repeated.
+
+I would change the bin selection. Label each bin by **(missing symbols, excess copies)** \(=(u,v)\); the original anomaly is \((2,2)\). Predeclare two competing transfer predictions:
+
+- **Missing-symbol effect:** factor \(0.88\) at \((2,1),(2,3)\).
+- **Repeat-budget effect:** factor \(0.88\) at \((3,2),(1,2)\).
+
+Those are different cells in the *same two enumerations*. Report all four, retaining the length-stratified counts; use the more extreme cells as secondary observations, not “the most extreme populated bins.” Freeze the two-residue model first: if it explains the original deficit, the replication target changes. Compute exposures before committing CPU. For a pooled prediction of \(0.88\) versus \(1\), roughly 520 expected events give 80% power at two-sided 5% under Poisson sampling, before multiplicity or model error. A powered null would reject that transfer rule, **not** distinguish noise from a length-\(b\)-specific effect.
+
+**4. Join.** I withdraw the bottom-signature proposal for these jobs. Replication buys something only if many bottoms amortize the same repacked top list. Reversal alone looks insufficient: even six common top digits in *every full chunk* would keep about \(\binom{44}{6}/\binom{64}{6}\approx0.095\) of random bottoms, versus your current 0.49 of incidences, with comparable initial incidence counts. That suggests \(5\times\), not \(10\times\), even before charging the common-digit test. Not a bound on nonrandom masks, but I would not implement it without measured cross-job reuse.
+
+**5. Gap.** Write \(n=A+B x,\ B=64^j,\ 0\le x<64\), with digit \(j\) of \(A\) zero. For power \(q\) and position \(p\), put \(H=64^p,\ M=64H\). An exact characterization for *all* positions: the residues
+\[
+ A^q+\sum_{i=1}^q {q\choose i}A^{q-i}B^i x^i\pmod M
+\]
+must occupy at most two aligned bins of width \(H\) (one for constancy). For nonlinear positions my density estimate would be empirical: sample actual coarse pairs, advance this polynomial by finite differences, stop at the third bin. Sample **after end-mask rejection** and report by \((j,p,q)\); there is no position-independent density, especially near the certified leading edge.
+
+There is a sharper analytic estimate for \(j\le p<2j\). Strip the bottom \(j\) digits: now \(H'=64^{p-j},\ M'=64H'\), and the orbit is linear with step \(D=qA^{q-1}\bmod M'\). For constancy the signed least residue must satisfy \(63|D|<H'\), and the start and lifted endpoint must lie in the same bin. For two adjacent bins necessarily \(63|D|<2H'\). Two **nonadjacent** occupied bins must alternate: a same-bin step is too short to jump the intervening bin. Hence \(31|2D|_{M'}<H'\), with \(D\) near a half-turn. These are small-*real-slope* windows, not primarily high-divisibility conditions.
+
+For a uniform continuous step and uniform start, constancy thus has probability \(1/(63\cdot64)\); at most two bins has probability at most \(4/(63\cdot64)+1/(31\cdot64)\approx0.0015\). For a lattice-corrected upper estimate count actual steps in those windows: conditional on \(s=v_2(A)\), uniform odd parts give square steps \(2^{s+1}\bmod 2^{s+2}\), cube steps \(3\cdot2^{2s}\bmod 2^{2s+3}\), uniform on those classes modulo \(M'\) when sufficiently large. Admissibility forces \(s\le2\) for \(j>0\), since \(8\mid n\) repeats zero.
+
+I would reject a gap scheme **based on those rare extra constants**, not all gap schemes. The \(64^g\) is an expansion cost *only for surviving coarse pairs*; there are fewer coarse pairs initially. Price coarse join plus actual expansion. The useful statistic is the number of gap fillings left **jointly** by all digit tests, not the number of individually constant digits.
+
+**6. Other directions I would decline:**
+
+- Character-sum counting: ordinary fixed-block equidistribution gives no relative error guarantee on an event of mass about \(b!/b^b\).
+- Local search from near misses: no evidence a digit edit preserves the rare middle-digit coverage that made the seed valuable.
+- Varying the base for fixed \(n\): length eligibility already restricts the bases, without giving a carry-preserving move between them.
+
+I see no credible full existence bound or new excluded progression from these methods. A rigorous *limitation* is accessible: take the low \(k\) digits of \(n\) all equal to \(a=k+1\). The low power digits are \(a^2 i\) and \(a^3 i(i+1)/2\), \(1\le i\le k\), carry-free if the largest is below \(b\). Each list increases and the first lies strictly below the second. CRT permits **any** admissible residue mod \(b-1\) simultaneously, and the eligible interval eventually exceeds the progression spacing \(b^k(b-1)\) for \(k=O(b^{1/5})\). Thus even a *growing-depth* suffix test plus the exact total-sum obstruction cannot exclude any further sufficiently large length-eligible base with \(R_b>0\).

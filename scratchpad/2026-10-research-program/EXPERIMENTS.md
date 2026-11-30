@@ -5,6 +5,24 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## REP.1 The split of the digit sum between the two powers changes nothing (exact); a held-out test sized (2026-11-30 04:35–04:55 UTC, the director; `REP/two_sum.py`, `REP/two_sum_large.txt`, `REP/exposure.py`; `ADVISOR/2026-11-30-fresh-eyes.md` turn 2)
+
+- **Outside hypothesis 2** (each power's digit sum is fixed by n: n² mod b − 1 and n³ mod b − 1; the model
+  conditions only on their total). Exact count by a dynamic programme over the symbols with a defect budget
+  (missing symbols, extra copies), tracking the square's part sum and the cube's part sum; sanity: it counts
+  exactly b! permutations. **Ratio of the two-sum prediction to the total-sum prediction, averaged over n mod
+  b − 1, at 0 to 3 missing digits: 1.0000 at every base tested from 12 to 50** (18 bases; the only departures are
+  at base 13: 0.988 at zero missing, 1.0008 at one). Killed.
+- So both mechanisms proposed from outside are dead by exact computation, and the first look at the listed
+  numbers shows no skew. What is left is a fluctuation, or something no one has named.
+- **REP.2, the held-out test, sized.** The n whose n²‖n³ has b − 1 or b + 1 digits have never been enumerated.
+  Cells are (missing symbols, excess copies); the anomaly is (2, 2). Expected events under uniform digits,
+  bases 12–36, 3.0e11 n in all: (3, 2) 1,196 and (2, 1) 29 at length b − 1; (2, 3) 2,503 and (1, 2) 56 at
+  length b + 1. Two transfer rules, declared before any count: a deficit that follows two missing symbols
+  predicts 0.88 at (2, 3); one that follows two excess copies predicts 0.88 at (3, 2). Either is a 4–6 σ
+  effect at these exposures; neither appearing bounds a transferable deficit at about ±6 % and leaves "specific
+  to length b, or noise". About four core-hours.
+
 ## REP.0 The two-missing deficit, day zero: no skew by power in the 454 listed numbers; the first outside hypothesis killed by an existing table (2026-11-30 04:15–04:50 UTC, the director; `L8/data/notable.csv`, `L8/data/models.csv`; `ADVISOR/2026-11-30-fresh-eyes.md`)
 
 The anomaly (L8.1): pooled over bases 12–50, numbers with exactly two missing digits are 512 against 582 expected
