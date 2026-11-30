@@ -49,6 +49,10 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   - **The original anomaly with selection allowed for** (`REP/model/POSTHOC.md`): as the most extreme of the 30
     bins that were inspected, 0.88 at 582 expected has p = 0.068 two-sided (0.033 counting deficits only),
     against 0.0035 for that bin taken alone. Weak evidence by itself.
+- **06:00 UTC, DOC.3 back** (EXPERIMENTS DOC.3): the design document and map describe `90d58d81`; 92 references
+  0 bad (run by me), the map renders clean, §4 carries the new checks and what they leave uncovered, nothing in
+  the text names an audit's author. One comment in `route.rs` (my ×7 margin) is behind the audit's measured
+  ×8.5: to correct with the next change to the branch.
 - **`G2/WINDOW4-PLAN.md` written:** the two-hour test run on the RX 9070 XT as an ordered, time-boxed runbook
   (64-lane exactness of everything added since 11-25, whole fields through the route, slices per group under
   load, the parked layout if minutes remain), ready to become a brief when a window is granted.

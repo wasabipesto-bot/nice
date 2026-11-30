@@ -119,7 +119,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 <header>
   <h1>The middle-out join: one field from claim to submit, beside today's overlap join</h1>
-  <p class="sub">Branch <code>dev/mo-mode</code> at <code>23823929</code> (fork, 2026-11-28; worktree <code>~/projects/nice/.worktrees/mo-group</code>, the same commit). The left two lanes are the middle-out join's path for one base-64 field (4,096 slices): the client mode <code>nice_client midout</code> and the development server on the left, the device kernels of one slice in the middle. The right lane is v3.4.8's GPU overlap join (<code>origin/main</code> at <code>974d7194</code>), placed beside the middle-out stage it corresponds to; dotted grey links mark the correspondence. Click any shape for why it exists, how it connects, what it costs, which check guards it and its file:line. Bars show each stage's share of a slice's time: RX 9070 XT for the middle-out lane (the RTX 3080's numbers are in the panel), a derived 3080 profile for the overlap lane (hatched). Prose version: <code>DESIGN.md</code> beside this folder.</p>
+  <p class="sub">Branch <code>dev/mo-mode</code> at <code>90d58d81</code> (fork, 2026-11-29, with the soundness checks of that day; worktree <code>~/projects/nice/.worktrees/mo-merge</code>, branch <code>dev/mo-merge-1129</code>, the same commit). The left two lanes are the middle-out join's path for one base-64 field (4,096 slices): the client mode <code>nice_client midout</code> and the development server on the left, the device kernels of one slice in the middle. The right lane is v3.4.8's GPU overlap join (<code>origin/main</code> at <code>974d7194</code>), placed beside the middle-out stage it corresponds to; dotted grey links mark the correspondence. Click any shape for why it exists, how it connects, what it costs, which check guards it and its file:line. Bars show each stage's share of a slice's time: RX 9070 XT for the middle-out lane (the RTX 3080's numbers are in the panel), a derived 3080 profile for the overlap lane (hatched). Prose version: <code>DESIGN.md</code> beside this folder.</p>
 </header>
 
 <div class="toolbar">
@@ -155,7 +155,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <p><b>Shape</b> is role: rounded box = step; hexagon = decision; double rounded box with ⟳ = loop; box with a top bar and cut corners = device kernel; curved box = data built once and kept.</p>
     <p><b>Badges</b> give how often a piece runs: <b>PROC</b> once per process, <b>FIELD</b> once per field, <b>/64</b> once per 64 slices, <b>SLICE</b>, <b>BATCH</b>, <b>GROUP</b> (128 slices in the client mode, 16 in the benches). <b>ACC</b> marks a piece that writes an execution account, <b>CHECKS</b> one that compares them.</p>
     <p><b>Bars</b> are the share of a slice's time (stage totals, drawn on the stage's main shape). The RX 9070 XT profile was measured by cumulative timing stops on field 77777; its tops and parents ran off the operating point (the card idles on those stages alone), so those two are too high and the main kernel's share too low. Overlap-lane shares are derived, not measured per stage.</p>
-    <p>Line numbers are into <code>dev/mo-mode</code> at <code>23823929</code> for the middle-out lanes, and <code>origin/main</code> at <code>974d7194</code> for the overlap lane; each was checked by printing the line.</p>
+    <p>Line numbers are into <code>dev/mo-mode</code> at <code>90d58d81</code> for the middle-out lanes, and <code>origin/main</code> at <code>974d7194</code> for the overlap lane; each was checked by printing the line.</p>
   </div></aside>
 </div>
 
@@ -170,14 +170,14 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <tr><td>RTX 3080 (240 W), 64</td><td class="n">1.62</td><td class="n">6.62</td><td class="n">×4.09</td><td>2026-11-19, ten fields, sampled check on; cleaned head 1.627 against trunk 1.624</td></tr>
     <tr><td>RTX 3080 (240 W), 65</td><td class="n">3.47</td><td>no join in production</td><td></td><td>2026-11-19, sampled check off; on 2026-11-20 head <code>10ddbf17</code> measured 3.29 against 3.66 for the day before's head in one session (−10 %), sampled check on (4 threads)</td></tr>
     <tr><td>RX 9070 XT, 65</td><td class="n">3.1</td><td>no join in production</td><td></td><td>2026-11-19, wide path untuned on this card; since fitted to it offline (12 waves, not re-run): predicted 2.4–3.0</td></tr>
-    <tr><td>RTX 3060, 65</td><td class="n">5.76 (Vulkan) · 6.02 (CUDA)</td><td>no join in production</td><td></td><td>2026-11-28, <code>6abf5743</code> (the kernels of <code>23823929</code>), field 77777, sampled check off; 6.20 and 6.43 at <code>0b6e22e1</code> the day before</td></tr>
+    <tr><td>RTX 3060, 65</td><td class="n">5.76 (Vulkan) · 6.02 (CUDA)</td><td>no join in production</td><td></td><td>2026-11-28, <code>6abf5743</code> (the kernels of <code>23823929</code>), field 77777, sampled check off; 6.20 and 6.43 at <code>0b6e22e1</code> the day before; the checks of 2026-11-29 add about 1 % through CUDA and nothing through Vulkan</td></tr>
   </table>
 </section>
 <div id="tip"></div>
 
 <script>
 // ---------------------------------------------------------------- data
-// refs: [path, line, identifier on that line, repo] ; repo 'mo' = dev/mo-mode 23823929, 'main' = origin/main 974d7194
+// refs: [path, line, identifier on that line, repo] ; repo 'mo' = dev/mo-mode 90d58d81, 'main' = origin/main 974d7194
 const G='common/src/midout/gpu.rs', GW='common/src/midout/gpu_wide.rs', C='common/src/midout/cpu.rs', CO='common/src/midout/coord.rs',
       RT='common/src/midout/route.rs', WI='common/src/midout/wire.rs', CR='client/src/midout_route.rs', CJ='common/src/cubecl_join.rs',
       OJ='common/src/overlap_join.rs', JP='common/src/join_plan.rs', SC='scripts/midout_coordinator.py';
@@ -208,7 +208,7 @@ const N=[
  why:`The field is the contract; the shape is internal. <code>Shape::fits</code> is the only coupling between them: the field's fixed digits must lie inside the slice key, so a field is a whole number of slices.`,
  con:`→ the slice list.`,
  cost:`Microseconds.`,
- chk:`An error, not a partial field, for anything else. Groups are capped at 256 slices because the per-unit counters are 32-bit.`,
+ chk:`An error, not a partial field, for anything else. Groups are capped at 256 slices because the per-unit counters are 32-bit; of those only <code>survivors</code> enters an account (its wrap is loud), the others are telemetry (shown by injection, 2026-11-29).`,
  refs:[[G,4493,'base 64 only'],[C,90,'pub fn fits'],[CO,283,'pub fn field_digits']]},
 {id:'fslices',x:X1,y:474,h:62,L:'host',S:'proc',fq:'F',fld:1,t:'the field’s 4,096 slices',s:['digit 4 × digit 8, digit 4 innermost','64 consecutive slices share digits 5–8'],
  why:`A field of the default coordinate fixes digits 5–7. Its slices are every value of digits 4 and 8 with those fixed. Ordering digit 4 innermost lets 64 consecutive slices reuse one level of tops.`,
@@ -239,7 +239,7 @@ const N=[
  why:`Slices are queued back to back with no synchronisation; the stream orders buffer reuse. One synchronisation per group (128 slices in the client mode since <code>23823929</code>, 16 in the benches) reads every counter and checks every account.`,
  con:`Each slice → its device stages (middle lane). After a group → the group read.`,
  cost:`Driver overhead measured at 0.04 ms per slice (every buffer made, nothing launched). The card idles once per group while the host reads: under six busy host threads that cost a base-64 field 4.6–6.5 % at 16 slices per group, 1.3 % at 128 and 0.4 % at 256 (base 65: 3.1, 0.4, 0.0 %); nothing measurable on a quiet host (RTX 3060 through Vulkan, 2026-11-28).`,
- chk:`The slice count comes from the device's done words, not from this loop. 128 and not the drivers' limit of 256: a group's per-unit counters are 32-bit (a margin of ×7 instead of ×3.5 against the largest count seen).`,
+ chk:`The slice count comes from the device's done words, not from this loop. 128 and not the drivers' limit of 256: a margin on the 32-bit per-unit counters (×7 against ×3.5 by the route's estimate); measured on 2026-11-29 in a real group of 128 at base 64, the largest (<code>flat</code>, telemetry only) is 8.5 times below 2^32.`,
  refs:[[G,4574,'while done < pips.len()'],[G,3194,'fn queue_dev'],[RT,25,'const GROUP: usize = 128']],
  wide:`<code>queue_slice</code> (<code>gpu_wide.rs:3890</code>).`,
  ov:`Today's join runs slices in order, building the next slice's host setup on a scoped thread, with batches of up to 16 partitions and 4 in flight.`},
@@ -278,7 +278,7 @@ const N=[
  why:`The main kernel reads a probe's digits as one 16-byte vector; the check reads production's top-record layout, so the check kernel needs no change.`,
  con:`→ the main kernel (digit words), the check (records).`,
  cost:`Inside the tops stage.`,
- chk:`Rows written = tops certified (<code>A_TDIG</code>, <code>A_TREC</code>).`,
+ chk:`Rows written = tops certified (<code>A_TDIG</code>, <code>A_TREC</code>); a top with an empty mask is not counted, so it fails the law instead of being padded with digit 64 (unreachable at base 64). The top records' contents are compared only through the check's rerun on the sampled slice (see the check).`,
  refs:[[G,2224,'pub fn tdigz2_kernel'],[G,2276,'pub fn toprec2_kernel']],
  wide:`<code>wtdigz</code> (<code>gpu_wide.rs:2151</code>, 7-bit fields); <b>no top records</b>: the wide check reads the tops itself.`},
 {id:'hist',x:X2,y:1068,h:76,L:'dev',S:'kernel',fq:'S',acc:1,st:'par',t:'hist2: the slice’s parents',s:['r = r4 + pip·2^24 valid if 18 distinct digits','~1.04M parents · class and key','over the shared list (20 % of roots)'],
@@ -315,9 +315,9 @@ const N=[
  why:`The heart. A probe (a top of unit d whose class pairs with c to a root) tests 64 children at once: OR the chunk's words for its certified digits; a zero bit is a disjoint pair. Every top is a probe of exactly one job per root. Phases 1 (append children and child lists), 2 (shuffle transpose, common digits), 3a (skip), 3b (words and records), 4 (carry).`,
  con:`Records → plane-private slabs of 256; child lists (each certified child's r4) → the expansion.`,
  cost:`<b>RX 9070 XT 2.607 ms (60.5 %)</b>, too low by what tops and parents over-read; tops + parents + kernel together 3.843 ms. <b>RTX 3080 5.542 ms (73.2 %)</b>. Per slice: 33.7M children, 250M flat and 123M kept (probe, chunk) pairs, 10.9M records (175 MB), 11.77M survivors. 21,504 B shared memory, 120 registers, 12 waves per SIMD on RDNA4.`,
- chk:`Job instances finished = queued (<code>A_JOBS</code>); probes run = 8 × tops (<code>A_PROBES</code>); children seen = <code>scatter3</code>'s count (<code>A_CHILD</code>, the first conservation law); its records' survivor bits, counted lane by lane apart from the slab appends = the bits the expansion reads. Guards: a class over 65,536 parents, a probe window overrun, a child-list position past the list (<code>C_ERR_*</code>). A false skip or a wrong child mask passes every account: only the sampled check sees it.`,
+ chk:`Job instances finished = queued (<code>A_JOBS</code>); probes run = 8 × tops (<code>A_PROBES</code>); children seen = <code>scatter3</code>'s count (<code>A_CHILD</code>, the first conservation law); its records' survivor bits, counted lane by lane apart from the slab appends = the bits the expansion reads; since 2026-11-29 the bits the phase-2 transposes hold = 20 per child taken, per round (<code>C_ERR_T2</code>, <code>gpu.rs:666–688</code>; before, one spurious bit per round lost 0.023 % of the survivors and passed every account). Guards: a class over 65,536 parents, a probe window overrun, a child-list position past the list (<code>C_ERR_*</code>). A false skip, a wrong child mask or a transpose bit stored at a wrong position passes every account: only the sampled check sees it.`,
  refs:[[G,286,'pub fn g2_kernel'],[G,260,'pub fn child_mask'],[G,138,'pub const PMAX']],
- wide:`<code>wide_kernel</code> (<code>gpu_wide.rs:300</code>): the same kernel with two-word masks, digits by division, 7-bit fields, (b + 1) | 1 slice rows, jobs as several instances. Since 2026-11-20 it compiles for RDNA4 at 120 registers and 21.4 KB of shared memory, 12 waves per SIMD (192 registers, 23.7 KB and 8 waves before); its one run there since (2026-11-25) held the card at half clock and gave no result.`,
+ wide:`<code>wide_kernel</code> (<code>gpu_wide.rs:300</code>): the same kernel with two-word masks, digits by division, 7-bit fields, (b + 1) | 1 slice rows, jobs as several instances. Since 2026-11-20 it compiles for RDNA4 at 120 registers and 21.4 KB of shared memory, 12 waves per SIMD (192 registers, 23.7 KB and 8 waves before); its one run there since (2026-11-25) held the card at half clock and gave no result. The transpose count is in it too (<code>gpu_wide.rs:734–753</code>; 2k bits per child, the ballots of digits 64.. included); its second common-digit mask, stored in one block with the first, was dropped by the SPIR-V compiler until 2026-11-29 (safe: it is only ANDed; kept chunks unchanged).`,
  ov:`<code>join_kernel</code>: a cube per bucket, tops in shared memory, 4 bottoms per thread in registers, one 64-bit AND per (top, bottom) pair over a walk.`},
 {id:'expand',x:X2,y:1524,h:76,L:'dev',S:'kernel',fq:'B',acc:1,st:'exp',t:'expand_kernel + prefilter',s:['record bits → (top, r0 = n mod 2^30)','digits 10–11 of n², n³ new and distinct','2.87 % pass · two records per lane'],
  why:`Turns 64-pair words into checkable n on the card without a search (records name their top and the chunk's child-list position), and drops 97 % before the expensive check. The predicate is production's at the same digits, using the top's certified digits above position 11.`,
@@ -331,9 +331,9 @@ const N=[
  why:`Production's full check, fed in production's layout: n = P·64^5 + r0 with P from the top record. Sharing it means a change there cannot desynchronise this path.`,
  con:`Hits → the nice-number buffer, read at the field's end.`,
  cost:`<b>RX 9070 XT 0.112 ms (2.6 %)</b> with the done kernel and group reads; RTX 3080 about 0.09 ms (measured separately before parent sharing).`,
- chk:`Its own <code>ran</code> words: entries checked = list length and their index sum = n(n − 1)/2.`,
- refs:[[CJ,3475,'pub fn check_kernel'],[G,118,'use crate::cubecl_join']],
- wide:`<b>Its own check</b>, <code>wcheck_kernel</code> (<code>gpu_wide.rs:2580</code>): production's holds digits in one 64-bit mask and refuses bases above 64. Not independently audited.`,
+ chk:`Its own <code>ran</code> words: entries checked = list length and their index sum = n(n − 1)/2. Since 2026-11-29, on each field's sampled slice, the rerun also runs it after each batch in its probe mode (the n it rebuilds must be the list's) and its gated mode (distinct digits, gate and digit mask per entry against a host model): before, a wrong input to it passed every account and the sampled check. Cost with the host work on the CPU thread: 0.22 % of a base-64 field through CUDA, 0.26 % through Vulkan (RTX 3060). Not covered: both are other compiles than the hits variant that judges the field, whose final select and write of a found number stay outside.`,
+ refs:[[CJ,3475,'pub fn check_kernel'],[G,118,'use crate::cubecl_join'],[G,3765,'fn queue_check'],[G,4199,'pub(crate) fn gated_words']],
+ wide:`<b>Its own check</b>, <code>wcheck_kernel</code> (<code>gpu_wide.rs:2580</code>): production's holds digits in one 64-bit mask and refuses bases above 64. No audit of its own; since 2026-11-29 its probe mode (distinct digits and clip decision per entry) is compared with the host on each field's sampled slice (<code>queue_check</code>, <code>gpu_wide.rs:3829</code>; 0.13–0.16 % of a base-65 field).`,
  ov:`The same kernel in today's join.`},
 {id:'done',x:X2,y:1702,h:50,L:'dev',S:'kernel',fq:'S',acc:1,t:'done_kernel',s:['slice done word +1 · group slice count +1'],
  why:`Positive evidence that the slice's last kernel ran, and the field's slice count from the device instead of the host's own loop.`,
@@ -362,15 +362,16 @@ const N=[
  why:`A nice number outside the field, or a field with a slice missing, is an error.`,
  con:`→ the sampled comparison.`,
  cost:`Microseconds.`,
- chk:`Nice-ness rechecked by <code>arith::unique_digits</code>, a separate implementation; membership via the coordinate (<code>v_of_n</code>).`,
- refs:[[G,4650,'every nice number'],[G,4664,'total.slices != pips.len()']]},
-{id:'fsamp',x:X1,y:2004,h:70,L:'host',S:'dec',fq:'F',cmp:1,t:'sampled comparison',s:['the slice’s counts in the field run = CPU','rerun alone, unshared: list = CPU, n for n'],
- why:`The only check that sees a kernel that does all its work and computes wrongly (a wrong certificate, parent mask, child mask, skip, transpose, prefilter). A defect touching a fraction f of slices is seen after k fields with probability 1 − (1 − f)^k.`,
+ chk:`Nice-ness rechecked by <code>arith::unique_digits</code>, a separate implementation; membership via the coordinate (<code>v_of_n</code>). The nice numbers are read before the sampled slice runs again (its rerun writes that slice's nice numbers a second time).`,
+ refs:[[G,4650,'every nice number'],[G,4664,'total.slices != pips.len()']],
+ wide:`<code>run_field_wide</code>: since 2026-11-29 it too reads the nice numbers before the rerun (<code>gpu_wide.rs:4647</code>); before, a nice number in the sampled slice was reported twice (<code>[69, 69]</code> at base 10), which the development server refuses and a server built from the proposal would have stored.`},
+{id:'fsamp',x:X1,y:2004,h:70,L:'host',S:'dec',fq:'F',cmp:1,t:'sampled comparison',s:['the slice’s counts in the field run = CPU','rerun alone: list = CPU n for n · check = host'],
+ why:`The only check that sees a kernel that does all its work and computes wrongly (a wrong certificate, parent mask, child mask, skip, misplaced transpose bit, prefilter), and since 2026-11-29 the only one that sees the final check's output. A defect touching a fraction f of slices is seen after k fields with probability 1 − (1 − f)^k; over base 64, one touching 1 slice in 10^5 escapes with probability 7 %, 1 in 10^6 with 77 % (<code>AUD2/AUDIT.md</code> §4).`,
  con:`Pass → the outcome. Fail → an error, nothing submitted.`,
- cost:`The device rerun: 0.16 s per field on the 3080, +0.4 % with the CPU thread.`,
- chk:`Not seen by anything: a defect shared by the device and the CPU reference; production's check judging a nice n not nice; slices not yet drawn.`,
+ cost:`The device rerun: 0.16 s per field on the 3080, +0.4 % with the CPU thread (2026-11-19). With the check compared (RTX 3060, 2026-11-29): 0.41–0.46 s per base-64 field, 0.66–0.74 s per base-65 field, the host's side of it on the CPU thread.`,
+ chk:`Counts from the field run: survivors and checked (both paths since 2026-11-29). Then the rerun: survivors, checked and the list n for n, and the check's output entry by entry. Not seen by anything: a defect shared by the device and the CPU reference; the check's hits variant alone and the write of a found number; slices not yet drawn (among them base 65's clipped first prefixes, tested at small bases only).`,
  refs:[[G,4281,'pub(crate) fn sample_compare'],[G,4668,'if let Some((pip, h)) = sample']],
- wide:`<code>wide_sample_compare</code>; on at 65 since 2026-11-20.`},
+ wide:`<code>wide_sample_compare</code> (<code>gpu_wide.rs:4427</code>); on at 65 since 2026-11-20. Its in-field count compares checked as well as survivors since 2026-11-29 (a field-run-only fault that dropped 35,031 checked n passed before).`},
 {id:'submit',x:X1,y:2104,h:70,L:'host',S:'proc',fq:'F',re:1,t:'submit, while the next field runs',s:['FieldOutcome: nice, survivors, checked','POST /submit/midout · one in flight'],
  why:`The typed submission of the proposal (<code>wire::Submission</code>): the field, its nice numbers, the join's shape, survivors, checked, slices, and telemetry (the coordinate, the join's counters, the sampled slice). survivors and checked are properties of (shape, field), equal on every device.`,
  con:`→ the server, in the background while the next field is searched (at most one submission in flight).`,
@@ -632,7 +633,7 @@ function select(id){
   let costTab='';
   if(n.st&&ST[n.st]){const [a,b]=ST[n.st];
     costTab=`<table><tr><th>stage</th><th>RX 9070 XT</th><th>RTX 3080</th></tr><tr><td>${esc({tops:'tops (6 kernels)',par:'parents (4 kernels)',main:'main kernel',exp:'expansion + prefilter',chk:'check, done, group read'}[n.st])}</td><td class="n">${a.toFixed(3)} ms (${(100*a/SL9).toFixed(1)} %)</td><td class="n">${b==null?'with expansion':b.toFixed(3)+' ms ('+(100*b/SL3).toFixed(1)+' %)'}</td></tr><tr><td>whole slice</td><td class="n">${SL9.toFixed(3)} ms</td><td class="n">${SL3.toFixed(3)} ms</td></tr></table>`;}
-  const repoNote=n.L==='old'?'origin/main 974d7194':'dev/mo-mode 23823929';
+  const repoNote=n.L==='old'?'origin/main 974d7194':'dev/mo-mode 90d58d81';
   panel.innerHTML=`
     <div class="title">${esc(n.t)}</div>
     <div style="color:var(--text-muted);font-size:12px;margin-bottom:6px">${esc(LAYER[n.L])} · ${esc(SHAPE[n.S])}</div>

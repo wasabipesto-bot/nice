@@ -352,15 +352,16 @@ through CUDA and Vulkan, M4]:
 - **The phase-2 transposes are counted.** Before, one spurious bit per round lost 0.023 % of the survivors with
   every account passing, and confined to 1 slice in 64 it passed 16 of 16 field runs. A certified child has 20
   distinct digits, so a round's columns hold 20 bits per child taken (2k at other shapes); the lanes' popcounts are
-  summed and compared per round (`C_ERR_T2`, `gpu.rs:155`, `:664–688`; `gpu_wide.rs:734–752`). It sees a lost,
+  summed and compared per round (`C_ERR_T2`, `gpu.rs:155`, `:666–688`; `gpu_wide.rs:734–753`). It sees a lost,
   doubled or spurious bit, lane or row, not a bit stored at a wrong position (it reads the registers before the
   store), a false common digit from correct registers, or a wrong parent index.
 - **The final check is compared with the host on the sampled slice.** Before, a wrong input to it passed every
   account and the sampled check, so every nice number of such a field would be missed. The rerun now runs the check
-  after each batch in production's probe mode (base 64: the n it rebuilds; base 65: `wcheck`'s distinct-digit count
-  and clip decision per entry) and, at base 64, its gated mode (distinct digits, gate, digit mask per entry against
-  `gated_words`, `gpu.rs:4199`). Not covered: both are other compiles than the hits variant that judges the field,
-  whose final select and write of a found number only the base-10 tests (another compile) exercise.
+  after each batch in its probe mode (base 64, production's check: the n it rebuilds; base 65, `wcheck`: the
+  distinct-digit count and clip decision per entry) and, at base 64, its gated mode (distinct digits, gate, digit
+  mask per entry against `gated_words`, `gpu.rs:4199`). Not covered: both are other compiles than the hits variant
+  that judges the field, whose final select and write of a found number only the base-10 tests (another compile)
+  exercise.
 - **Base 65's field end** reads the nice numbers before the rerun (`gpu_wide.rs:4647`; before, one in the sampled
   slice was reported twice) and compares the sampled slice's in-field checked count too (a field-run-only fault
   dropping 35,031 checked n passed).

@@ -5,6 +5,20 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## DOC.3 The design document and map describe `90d58d81`, with the soundness checks of 2026-11-29 (2026-11-30 05:46–06:00 UTC, writer agent, ivory, documents only; `DOC/BRIEF-3.md`, `DOC/NOTES-3.md`; `../2026-11-midout-design/`)
+
+- `tools/check_refs.py` at `DOC_HEAD = 90d58d81`: **92 references, 0 bad** (run by me; 47 of 90 were stale line
+  numbers); 77 inline references remapped by diff; the map rendered in the Playwright container: 38 nodes, no
+  bad panel, no script error.
+- §4 has a short block per new check: the transposes' bit count and what it misses; the final check compared
+  with the host on the sampled slice (probe and gated modes) and what stays outside (the hits variant's own
+  compile, the write of a found number); base 65's two fixes; which group counters are telemetry. §7 lists the
+  new tests (twelve in the diff) and the brute force at bases 64 and 65; §8 the costs and the dropped SPIR-V
+  store; §9 is true as of today, the 64-lane list included.
+- Listed, not resolved: the route's comment says a group of 128 leaves ×7 on the largest counter (my estimate
+  of 11-28) where the audit measured ×8.5 (×4.2 at 256): the comment is to be corrected the next time the
+  branch is touched. 885 lines (855 before). The static overview image is unchanged.
+
 ## REP.1 The split of the digit sum between the two powers changes nothing (exact); a held-out test sized (2026-11-30 04:35–04:55 UTC, the director; `REP/two_sum.py`, `REP/two_sum_large.txt`, `REP/exposure.py`; `ADVISOR/2026-11-30-fresh-eyes.md` turn 2)
 
 - **Outside hypothesis 2** (each power's digit sum is fixed by n: n² mod b − 1 and n³ mod b − 1; the model
