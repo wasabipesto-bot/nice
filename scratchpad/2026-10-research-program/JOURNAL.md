@@ -22,6 +22,10 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Next in this vein:** conjecture 8 at bases 26 and 30 (needs its own counter, checked against his base 24:
   Q₀ = 60, Q₁ = 2,040); conjecture 7's proof sketch as a reading task for an agent with the advisor as checker.
 - Nothing was sent to Dan; the review ends with the four points worth passing on.
+- **The user, about 13:10 UTC:** "Keep this on your radar as a good set of high-quality subproblems to approach
+  from different angles or with advisors." Recorded in `DECIDED.md`; standing lead DAN12 with a working table
+  (`DAN12/README.md`: state, angles tried, angles not yet tried, per conjecture); the routine's prompt now
+  carries it (and no longer names REP as open).
 
 ## 2026-11-30 (cycle 21 of the new director; routine fired 05:41 UTC)
 
