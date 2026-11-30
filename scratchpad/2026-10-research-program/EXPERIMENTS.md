@@ -5,6 +5,25 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## CUBE.0 Pandigital cubes at bases 27, 28, 30: an exact-event test of the odds model, rules fixed before the count (2026-11-30 12:39–13:00 UTC; ivory and the M4; `CUBE/README.md`)
+
+- **Question.** Does "every digit exactly once" happen as often as the random-digit model says, for an event
+  that involves every digit of a cube? Taken from conjecture 9 of Dan Stoyell's list
+  (`../2026-11-external/dan-1130-REVIEW.md`); his counts at bases 10–24 are 27 % low (76 against 104.8), base 26
+  is 369 against 384.3; bases 27, 28, 30 were open.
+- **Expectation,** recomputed independently (`CUBE/src/bounds.py`), equal to his: E₃ = 112.03 + 1,728.83 +
+  497.29 = 2,338.15 over 2.1 × 10¹³ candidates; σ = 48.4.
+- **Rules, written at 12:52 UTC with no count of these bases in existence:** on the model if 2,241 ≤ S ≤ 2,435;
+  a real deficit if S < 2,193; his conjecture's window is 2,105–2,571; the one-repeat near misses T are a second
+  sample without a threshold. My expectation: on the model.
+- **Counter** `CUBE/src/pcube.c` (new; his was not read): third differences in radix b¹², branch-free digit
+  triples, exact 192-bit recheck of everything that survives 24 low digits. **Checked:** base 24 in full gives
+  18 hits and 27 one-repeat near misses, equal to his; 25 windows across bases 24–30 equal a Python reference
+  on candidate counts, a checksum of every carried limb, and the distinct-digit histogram
+  (`CUBE/runs/diagcheck.txt`); the M4 build repeats base 24 and the base-30 windows.
+- **Runs started** 12:49 UTC (ivory: bases 26, 27, 28, about 7.5 h) and 12:50 UTC (M4: base 30, 4–8 h). Result
+  in CUBE.1.
+
 ## REP.2 The held-out test, run blind: no deficit in either neighbouring length class (1.007 and 0.972 where 0.88 was the question); REP closed (2026-11-30 05:46–06:25 UTC; modeller and counter as two agents blind to each other, the director compares; `REP/BRIEF-MODEL.md`, `REP/BRIEF-COUNT.md`, `REP/model/` (NOTES, `predictions.csv`, `FROZEN.txt`, `TEST.md`, `POSTHOC.md`), `REP/count/` (NOTES, `counts.csv`, `ranges.csv`, `extreme.csv`, sources), `REP/compare.py`, `REP/compare.out`)
 
 - **Design.** The n whose n²‖n³ has b − 1 or b + 1 digits had never been counted; the odds model applies to them

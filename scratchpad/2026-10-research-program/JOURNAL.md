@@ -4,6 +4,25 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-11-30, after the cycle (the user's message of about 12:26 UTC: "Check out Dan's research repo commits over the past few days … some conjectures there that would be important if solved")
+
+- **Read** the fourteen new commits of danstoyell/nice_numbers_research (clone at `82620c52`,
+  `../2026-11-external/dan-1130/`, nothing of it run): the twelve "niceness conjectures", the H4 no-go result,
+  the typical-coverage theorem, his November status with a corrected cost table. Review:
+  `../2026-11-external/dan-1130-REVIEW.md`.
+- **Findings.** (1) Conjectures 2 and 4 are the wall this program mapped (CEIL, BX, N5); his cost table agrees
+  with our measured base-64 numbers. (2) Conjecture 4 as stated cannot deliver its claimed payoff: its own
+  output term is 10^32 pairs at base 100, above the deep overlap join (`CUBE/conj4_accounting.txt`).
+  (3) Conjecture 9 (pandigital cubes) is an exact-event test of the odds model that REP.2 could not give.
+- **Opened CUBE** (LEDGER; EXPERIMENTS CUBE.0): own counter, validated on his base 24 and against Python; rules
+  fixed at 12:52 UTC before any count; ivory runs bases 26–28 (PID in `CUBE/runs/run_ivory.pid`), the M4 runs
+  base 30 under `~/claude/runs/cube-1130/` (launcher PID in its `logs/launcher.pid`; six processes at nice 19;
+  nothing else written there). Reminder set for about 20:30 UTC to collect, re-verify every hit in Python,
+  compare by the rules, clean the M4 directory, and report.
+- **Next in this vein:** conjecture 8 at bases 26 and 30 (needs its own counter, checked against his base 24:
+  Q₀ = 60, Q₁ = 2,040); conjecture 7's proof sketch as a reading task for an agent with the advisor as checker.
+- Nothing was sent to Dan; the review ends with the four points worth passing on.
+
 ## 2026-11-30 (cycle 21 of the new director; routine fired 05:41 UTC)
 
 - **Reconcile:** no research instances; November research $24.67 (cap $10: no rental); credit $34.96. The
