@@ -1,4 +1,10 @@
-# CUBE: do exact all-digits-distinct events of cubes occur as often as the odds model says? (opened 2026-11-30)
+# CUBE: do exact all-digits-distinct events of cubes occur as often as the odds model says? (opened and closed 2026-11-30)
+
+**Result (20:35 UTC, `EXPERIMENTS.md` CUBE.1): yes.** Bases 27, 28, 30 hold 97 + 1,743 + 509 = **2,349** pandigital
+cubes against 2,338.2 expected (ratio 1.005, 95 % interval 0.96–1.05): on the model by the rules below, which
+were fixed before the count. One-repeat near misses: 2,408 against 2,348.8 (1.025). `src/compare.py` prints the
+table (`runs/compare.out`); `runs/hits_b*.txt` list every hit and near miss (all re-verified with Python
+integers). The M4's logs are in `runs/m4/`; its working directory is removed.
 
 **Why.** The odds of a second nice number (`../2026-08-cost-probability/`) rest on one untested step: that the
 event "every digit exactly once" has the probability the random-digit model gives it. For n²‖n³ the event is too

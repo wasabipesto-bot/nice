@@ -5,6 +5,41 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## CUBE.1 Pandigital cubes at bases 27, 28, 30: 2,349 against 2,338 expected (1.005); exact events of cubes follow the odds model; CUBE closed (2026-11-30 12:49–20:35 UTC; ivory and the M4; `CUBE/runs/`, `CUBE/src/compare.py`)
+
+- **Complete:** every candidate of each base counted once (candidate totals equal N(b) exactly; the 60 M4 ranges
+  tile base 30's range with every chunk present; no error line; 70 million exact rechecks, none disagreeing with
+  the carried digits). All 5,508 listed numbers (hits and one-repeat near misses, bases 26–30) re-verified with
+  Python integers (`CUBE/src/verify_hits.py`); lists in `CUBE/runs/hits_b*.txt` (n, kind: 0 hit, 1 repeats 0,
+  2 repeats b − 1).
+
+| base | candidates | exact hits | expected E₃ | ratio (z) | one-repeat near misses | expected (class model) | ratio (z) |
+|---|---|---|---|---|---|---|---|
+| 26 (the check; his count 369) | 242,819,386,475 | 369 | 384.32 | 0.960 (−0.78) | 382 | 385.6 | 0.991 (−0.18) |
+| 27 | 195,528,140,641 | 97 | 112.03 | 0.866 (−1.42) | 125 | 116.6 | 1.072 (+0.78) |
+| 28 | 7,181,322,244,728 | 1,743 | 1,728.83 | 1.008 (+0.34) | 1,792 | 1,733.3 | 1.034 (+1.41) |
+| 30 | 13,808,714,635,451 | 509 | 497.29 | 1.024 (+0.52) | 491 | 498.9 | 0.984 (−0.36) |
+| **27 + 28 + 30** | 2.12 × 10¹³ | **2,349** | **2,338.16** | **1.005 (+0.22)** | 2,408 | 2,348.8 | 1.025 (+1.22) |
+| 26–30 | | 2,718 | 2,722.48 | 0.998 (−0.09) | 2,790 | 2,734.3 | 1.020 (+1.06) |
+
+- **By the rules fixed at 12:52 UTC: on the model** (the band was 2,241–2,435; a deficit would have been below
+  2,193). His conjecture 9 (2,105–2,571) holds. 95 % interval for the ratio of exact hits to the model:
+  0.96–1.05. Hits and near misses together, bases 26–30: 5,508 against 5,456.8 (1.009, +0.69σ).
+- **The one-repeat expectation was computed after the count** (the README promised no threshold for it): the
+  same model made exact for the class (true distribution of the low three digits of a cube, other digits uniform
+  with a nonzero leading digit). It explains the split the crude count gets wrong: "two of b − 1, no 0" outnumbers
+  "two 0s, no b − 1" (1,303 against 1,105 at 27 + 28 + 30; model 1,274.8 and 1,074.0), because zeros are scarce
+  among a cube's low digits.
+- **What it settles.** The 27 % shortfall he saw at bases 10–24 (76 against 104.8) does not continue: with
+  enough events the exact count sits on the model. For the odds: the step "every digit exactly once has the
+  random-digit probability" is now tested on exact events that involve every digit of a cube, to ±4 %; with
+  REP.2 (near misses of n²‖n³ within 1–3 %) no correction to the published odds is supported. Not tested, and
+  not testable by counting: exact events of the joint word n²‖n³.
+- **A number for his conjecture 1** (complete a one-swap near miss at the fair rate), in the cube setting: hits
+  per one-repeat near miss are 2,349/2,408 = 0.975 against the model's 0.995: the last repeat is repaired at the
+  fair rate, with no arithmetic penalty visible at the 3 % level.
+- **Cost:** 7.6 h of ivory's four cores and 4.2 h of six M4 cores; nothing rented. The M4 directory is removed.
+
 ## CUBE.0 Pandigital cubes at bases 27, 28, 30: an exact-event test of the odds model, rules fixed before the count (2026-11-30 12:39–13:00 UTC; ivory and the M4; `CUBE/README.md`)
 
 - **Question.** Does "every digit exactly once" happen as often as the random-digit model says, for an event

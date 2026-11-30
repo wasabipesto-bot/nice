@@ -4,6 +4,20 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-11-30, 20:35 UTC: the pandigital-cube count is in (reminder; CUBE.1)
+
+- **Result: on the model.** Bases 27, 28, 30: 97 + 1,743 + 509 = 2,349 exact hits against 2,338.2 (1.005); the
+  band fixed at 12:52 UTC was 2,241–2,435. One-repeat near misses 2,408 against 2,348.8 (1.025; expectation
+  computed after the count, said so). Base 26 equals the published 369. Dan's conjecture 9 holds.
+- **Checks:** candidate totals exact on every base; the M4's 60 ranges tile base 30 with every chunk present;
+  no error lines; all 5,508 listed numbers re-verified with Python integers; the M4's logs compared file by
+  file with the copies, then `~/claude/runs/cube-1130` removed there (no process left).
+- **Closed CUBE** by its criterion: no correction to the odds. DAN12 table updated (#9 settled; a cube data
+  point for #1: the last repeat is repaired at the fair rate).
+- **For tomorrow's cycle:** the next subproblem from `DAN12/README.md` is #8 ((n, n²) at bases 26 and 30: own
+  counter, checked against his base 24, on the M4), then #7's proof as a reading task with an advisor as
+  adversary. The review's four points for Dan now include this result; nothing has been sent.
+
 ## 2026-11-30, after the cycle (the user's message of about 12:26 UTC: "Check out Dan's research repo commits over the past few days … some conjectures there that would be important if solved")
 
 - **Read** the fourteen new commits of danstoyell/nice_numbers_research (clone at `82620c52`,
