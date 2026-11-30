@@ -4,6 +4,31 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-11-30 (cycle 21 of the new director; routine fired 05:41 UTC)
+
+- **Reconcile:** no research instances; November research $24.67 (cap $10: no rental); credit $34.96. The
+  user's four messages of this morning are applied (the entry below this one). #276–#279 open, mergeable, 25
+  checks pass each, no comments; upstream main fdbe07d3; no release. No day missed. eventeo not used today
+  (its NVIDIA module is reported corrupt; nothing today needs a card).
+- **Plan, deep research first:**
+  - **REP.2, the held-out test, run blind** (`REP/BRIEF-MODEL.md`, `REP/BRIEF-COUNT.md`; two Opus agents, to
+    09:30 UTC). The modeller generalises the odds model to the n whose n²‖n³ has b − 1 or b + 1 digits, checks it
+    on the known class, and freezes predictions with a hash; it may not look at counts. The counter writes a
+    cross-checked brute force (C against Python) and counts all 3.0e11 n of bases 12–36 on the M4's CPU; it may
+    not look at the model. I compare.
+    **Rules written before any count exists:** cells are (missing symbols, excess copies); primary cells (3, 2)
+    at length b − 1 (about 1,200 expected) and (2, 3) at length b + 1 (about 2,500). "The deficit follows two
+    missing symbols" = ratio near 0.88 at (2, 3) and near 1 at (3, 2); "it follows two excess copies" = the
+    reverse; "both"; or "neither": then no transferable deficit above about 6 %, and the original 0.88 is
+    either specific to exact length b or a fluctuation, which this test cannot tell apart. A cell counts as
+    showing the deficit if its ratio is at most 0.94 with a 95 % interval below 1.
+  - The modeller also computes a p-value for the original anomaly that allows for how the bin was picked.
+  - **DOC.3** (`DOC/BRIEF-3.md`, Opus, to 09:00 UTC): the design document and map to `90d58d81` with
+    yesterday's soundness checks.
+  - **Mine:** one probed retry of the second outside opinion; the plan for the two-hour test on the RX 9070 XT
+    as a runbook (`G2/WINDOW4-PLAN.md`).
+  - A reminder at 09:50 UTC finishes the report if the hand-backs do not.
+
 ## 2026-11-30 (before the cycle; the user asked at about 03:50 UTC)
 
 - **The user relayed another agent's finding:** eventeo's NVIDIA DKMS module for kernel 6.12.118 is corrupt
