@@ -8,7 +8,9 @@ why=""
 for f in "$R"/keep-up*; do [ -e "$f" ] && why="$why keep-up file $(basename "$f");"; done   # one file per holder: keep-up, keep-up.<job>
 others=$(who | awk '$1 != "claude" {print $1}' | sort -u | tr '\n' ' ')
 [ -n "$others" ] && why="$why logged in: $others;"
-for p in nice_client t_box midout_bench midout_wide_ben midout_fields cargo rustc; do  # names as the kernel keeps them (15 characters)
+# (dpkg, apt, unattended upgrades and DKMS builds too: a power-off in the middle of a package or module build is
+# to be avoided; added 2026-11-30, not yet deployed to the box)
+for p in nice_client t_box midout_bench midout_wide_ben midout_fields cargo rustc dpkg apt-get apt unattended-upgr dkms depmod update-initramf; do  # names as the kernel keeps them (15 characters)
   pgrep -x "$p" > /dev/null && why="$why $p running;"
 done
 [ -n "$(podman ps -q 2>/dev/null)" ] && why="$why containers running;"

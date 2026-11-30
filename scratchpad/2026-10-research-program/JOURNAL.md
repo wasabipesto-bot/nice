@@ -4,6 +4,19 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-11-30 (before the cycle; the user asked at about 03:50 UTC)
+
+- **The user relayed another agent's finding:** eventeo's NVIDIA DKMS module for kernel 6.12.118 is corrupt
+  (`xz -t` fails) and no boot "on 11-29" loaded the driver. Not verified by me (the user said not to boot).
+  What my records show: the driver worked in all eleven of my boots from 11-26 to 11-29; the last nvidia-smi
+  sample is 13:13:05 UTC on 11-29 (RTX 3060 at 100 %, 166 W; `AUD2/runs-fixes/eventeo/gtime/`), one minute before
+  a clean power-off. The plug shows two short boots after that which were not mine (11-30 00:26 and 03:40 UTC,
+  no GPU load). Kernel 6.12.118 was first booted on 11-26. So the file broke after 13:13 UTC on 11-29, or the
+  diagnosis is incomplete.
+- **Consequences:** every eventeo job starts with `nvidia-smi`; if it fails I do not repair (no sudo) and use
+  the M4 only. `off_if_idle.sh` (local copy) now also stays up while dpkg, apt, unattended-upgrades or DKMS run;
+  to deploy at the next boot.
+
 ## 2026-11-29 (cycle 20 of the new director; routine fired 05:41 UTC)
 
 - **Reconcile:** no research instances; November research $24.67 (cap $10: no rental); credit $35.01. Nothing
