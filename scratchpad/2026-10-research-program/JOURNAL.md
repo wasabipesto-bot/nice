@@ -36,6 +36,19 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   carry-free forms, the digit tree, a weak upper bound, and moving the top/bottom boundary by bits rather than
   whole digits (a rider worth a few percent at most). No new direction. Outside-model spend today: $2.02
   ($7.39 left on the key); the lesson is in memory.
+- **05:55 UTC, the modeller is back; predictions frozen before any count exists.** `REP/model/predictions.csv`,
+  sha256 `94e72ef2a6e1a2fc3f9721960ce5509a3ed483736d7eb0793a4bdf9d1a9ace47`, frozen 05:48:49 UTC (I recomputed
+  the hash: equal; the counter is still running and I have not opened `REP/count/`). Its check on the known
+  class reproduces the earlier expectations to 1.0001–1.0005. Expected in the primary cells, bases 12–36:
+  A = (3, 2) at length b − 1: 1,004.9; B = (2, 3) at length b + 1: 2,133.8 (15 % under my uniform sizing; 1
+  against 0.88 is 3.6 σ apart in A and 5.0 σ in B with a 1 % model allowance). **The operative rules are its
+  `REP/model/TEST.md`**, written before any count: first a gate (four well-populated cells at the new lengths
+  within 2 % of the model); then A "deficit" if 0.814 ≤ r < 0.934, "no deficit" if 0.946 < r ≤ 1.066; B
+  "deficit" if 0.832 ≤ r ≤ 0.928, "no deficit" if 0.952 ≤ r ≤ 1.048; the pair read as follows two missing /
+  two excess / both / neither. My comparison script `REP/compare.py` is written before the counts arrive.
+  - **The original anomaly with selection allowed for** (`REP/model/POSTHOC.md`): as the most extreme of the 30
+    bins that were inspected, 0.88 at 582 expected has p = 0.068 two-sided (0.033 counting deficits only),
+    against 0.0035 for that bin taken alone. Weak evidence by itself.
 - **`G2/WINDOW4-PLAN.md` written:** the two-hour test run on the RX 9070 XT as an ordered, time-boxed runbook
   (64-lane exactness of everything added since 11-25, whole fields through the route, slices per group under
   load, the parked layout if minutes remain), ready to become a brief when a window is granted.

@@ -90,10 +90,10 @@ join, **×4.79** (2026-11-19, trunk `66259bb0`); the cleaned code on 2026-11-25 
 (×4.1) and Apple M4 through Metal 12.9 fs (×3.9), against scaled baselines; GTX 1060 3 GB 8.77 fs. Exact on every
 device. Base 65, which production has no join for: 3.29 fs on the 3080 (2026-11-20), 3.12 on the RX 9070 XT
 (2026-11-19), on an RTX 3060 6.02 through CUDA and 5.76 through Vulkan (2026-11-28; the checks added on 2026-11-29
-cost at most 1.0 % more, §8). Nothing written since 2026-11-25 has run on the RX 9070 XT (§9). The real `midout`
-client has searched base-64 fields on the RTX 3060 and the M4 against the development server (§6.11). (*fs per
-admissible n*: card time divided by the n whose residue mod b − 1 is one of the base's possible residues for a nice
-number; 8 of 63 at base 64.) §8 has the table and the conditions.
+cost about 1 % more through CUDA and nothing measurable through Vulkan, §8). Nothing written since 2026-11-25 has
+run on the RX 9070 XT (§9). The real `midout` client has searched base-64 fields on the RTX 3060 and the M4 against
+the development server (§6.11). (*fs per admissible n*: card time divided by the n whose residue mod b − 1 is one of
+the base's possible residues for a nice number; 8 of 63 at base 64.) §8 has the table and the conditions.
 
 ---
 
@@ -111,8 +111,8 @@ up to a stage and nothing after; a stage's cost is the difference between two st
   because those stages alone do not load it; they are not at the operating point and are too high, which makes the
   main kernel's difference too low by the same amount. Tops + parents + main kernel together (stop 3) is 3.843 ms;
   the whole slice is 4.312 ms; both of those ran loaded.
-- **RTX 3080 at 240 W** (2026-11-19 09:20–09:42, parents shared, raw: `G2/build5l/raw/m2/`). The cleaned head has
-  the same per-stage times to within noise (`G2/CLEAN-NOTES.md` §5).
+- **RTX 3080 at 240 W** (2026-11-19 09:20–09:42, parents shared, raw: `G2/build5l/raw/m2/`); the cleaned head the
+  same to within noise (`G2/CLEAN-NOTES.md` §5).
 
 | stage | runs | RX 9070 XT ms (share) | RTX 3080 ms (share) | guarded by |
 |---|---|---|---|---|
@@ -130,10 +130,10 @@ up to a stage and nothing after; a stage's cost is the difference between two st
 
 - **In:** `(Coord, v_start, v_size)`. **Out:** the field's list of 4,096 slice keys, the sampled slice, the 8 key
   digits, the shared parent lists.
-- `field_run` refuses anything but base 64, shape (4, 10), whole quanta, groups of 1–256 slices (`gpu.rs:4493–4510`;
-  the comment there says which of the 32-bit per-unit counters enter an account, §4). `Coord::field_digits`
-  (`coord.rs:283`) turns the v range into the values t of the fixed digits; `Shape::slices_of` (`cpu.rs:105`) lists
-  each t's slices, digit 4 innermost, so 64 consecutive slices share digits 5–8.
+- `field_run` refuses anything but base 64, shape (4, 10), whole quanta, groups of 1–256 slices (`gpu.rs:4493–4510`,
+  with a comment on which per-unit counters enter an account, §4). `Coord::field_digits` (`coord.rs:283`) turns the
+  v range into the values t of the fixed digits; `Shape::slices_of` (`cpu.rs:105`) lists each t's slices, digit 4
+  innermost, so 64 consecutive slices share digits 5–8.
 - **The key**: the 8 digits that order the parents (frequent digits in the tops' certificates first) come from the
   field's first slice, computed on the host by `slice_tops` (`gpu.rs:2479`, `:4552`). Any key is exact; the key only
   changes how many chunks the skip removes. [measured: kept fraction on one slice 0.1963 with the field's key
@@ -224,9 +224,8 @@ up to a stage and nothing after; a stage's cost is the difference between two st
 
 - **In:** the survivor list and the top records. **Out:** nice numbers. About 338,000 entries per slice. Imported,
   not copied (`gpu.rs:116–118`), with `CheckShape::new(64, 13, 26, 38, 5, 10, 10)`; `n = P·64^5 + r0` with `P` from
-  the top record. On every field's sampled slice it runs again in two test modes of the same source, probe (the n it
-  rebuilds) and gated (distinct digits, gate and digit mask per entry), compared with the host entry by entry
-  (`queue_check`, `gpu.rs:3765`; §4).
+  the top record. On each field's sampled slice it runs again in its probe and gated modes, compared with the host
+  entry by entry (`queue_check`, `gpu.rs:3765`; §4).
 
 ### Stage 6. Done and the group read (host)
 
@@ -242,9 +241,9 @@ up to a stage and nothing after; a stage's cost is the difference between two st
   implementation) and inside the field; the slices the device reports done must equal the field's slice count; then
   the sampled slice's counts from the field run must equal the CPU's, and the slice is run again alone on the
   device, unshared: its prefiltered list must equal the CPU's **n for n**, and the check's probe and gated words the
-  host's (`sample_compare`, `:4281`). The nice numbers are read before that rerun, which writes the slice's nice
-  numbers a second time (base 65 read them after it until 2026-11-29, §4). Any difference is an error for the field.
-  The result is `FieldOutcome` (`cpu.rs:914`): nice numbers, `survivors`, `checked`, slices.
+  host's (`sample_compare`, `:4281`); the nice numbers are read before that rerun, which writes the slice's nice
+  numbers again. Any difference is an error for the field. The result is `FieldOutcome` (`cpu.rs:914`): nice
+  numbers, `survivors`, `checked`, slices.
 - `survivors` and `checked` (survivors after the prefilter) are exact properties of (shape, field): equal on the CPU
   and on every device [measured: field 77777's 48,216,914,309 / 1,384,731,444 on CUDA at 32 lanes and on RADV at
   64], but not comparable with today's join's counters, which is why telemetry carries the shape's label.
@@ -275,8 +274,8 @@ digits 6–8, is still known and searched.
 
 1. **Once a base's first field is handed out, its coordinate is fixed for that base.** A field is a set of n; fields
    cut along other digits are not unions of finished fields, so re-cutting a partly searched base leaves partly
-   searched fields. The choice stays free per base, and between bases. [proven] (An earlier review said fields "can be
-   re-cut later without redoing any search": false as stated. Which definition is used stays open until closer to
+   searched fields. The choice stays free per base, and between bases. [proven] (An earlier review said fields "can
+   be re-cut later without redoing any search": false as stated. Which definition is used stays open until closer to
    merging, as you asked on 2026-11-25: `DECIDED.md`.)
 2. **Fields are no longer intervals of n.** Anything that assumes they are breaks for base 64: "searched up to n =
    X", interval queries over the fields table, the stride path, today's join as a route. Every ordinary claim path
@@ -370,13 +369,14 @@ through CUDA and Vulkan, M4]:
   injection. The largest, `flat`, is 8.5 times below 2^32 at 128 slices per group at base 64 (about 4.2 at 256) and
   8.1 times at base 65 on average [measured].
 
-**What each catches** [measured by fault injection, `audit.rs`, on CUDA at 32 lanes, lavapipe at 8, and at 64 lanes on
-the RX 9070 XT up to 2026-11-25]: a dropped main kernel ("job instances done: 0, want 8064"), dropped tops, a dropped
-probe per job (−0.21 % of survivors), a dropped parent, a failed allocation ("expansion ran 0 of 4096 cubes"), a
-dropped shared-list build, a stop variable in the environment (now ignored), a lost record, a stale slab count, every
-cap overrun; since 2026-11-27 a split plane in each appending kernel (three pass the old counts), emulated only in
-kernels built with a comptime `emul` that tests alone set (`set_split_emulation`, `gpu.rs:2893`; `B65/HOOKS-NOTES.md`);
-since 2026-11-29 the faults above. No failed account is retried: it is an error for the field, nothing is submitted.
+**What each catches** [measured by fault injection, `audit.rs`, on CUDA at 32 lanes, lavapipe at 8, and at 64 lanes
+on the RX 9070 XT up to 2026-11-25]: a dropped main kernel ("job instances done: 0, want 8064"), dropped tops, a
+dropped probe per job (−0.21 % of survivors), a dropped parent, a failed allocation ("expansion ran 0 of 4096
+cubes"), a dropped shared-list build, a stop variable in the environment (now ignored), a lost record, a stale slab
+count, every cap overrun; since 2026-11-27 a split plane in each appending kernel (three pass the old counts),
+emulated only in kernels built with a comptime `emul` that tests alone set (`set_split_emulation`, `gpu.rs:2893`;
+`B65/HOOKS-NOTES.md`); since 2026-11-29 the faults above. No failed account is retried: it is an error for the
+field, nothing is submitted.
 
 **The sampled CPU check** (`GpuOptions::cpu_check`, `gpu.rs:4123`; stage 7) is the only thing that sees a kernel
 that does all its work and computes wrongly: a wrong certificate, a wrong `parent()` mask, a wrong child mask
@@ -547,9 +547,8 @@ counts come from an exact CPU prototype on real slices.
 
 - **Alternatives:** today's join's approach (detect a batch that did not run, refit the layout, retry); read back
   every large buffer at start.
-- **Numbers:** the accounts cost +2.3 % per slice (7.714 → 7.891 ms), +2.5 % on ten fields; a first form with the
-  checks at the end of the main kernel cost 0.55 ms per slice and was replaced by checks once per job before the
-  rounds [measured].
+- **Numbers:** the accounts cost +2.3 % per slice (7.714 → 7.891 ms), +2.5 % on ten fields [measured]; the checks of
+  2026-11-29 about +1 % through CUDA, nothing through Vulkan (§8).
 - **Why** [judged]: the failures seen are a device that has stopped running launches (no retry helps; the field must
   fail) or a fixed cap (the layout is fixed per base, sized with margin, and an overrun has never been seen). A
   retry would add a second path to verify. Buffer read-back was not built: the accounts catch the same failure at
@@ -561,16 +560,16 @@ counts come from an exact CPU prototype on real slices.
   separate tables and endpoints; C, no server change, a private coordinator. C was built first, behind a hidden
   client flag; since your direction of 2026-11-25 the client follows B (`G2/PROPOSAL-B.md`; not approved).
 - **The mode** (`client/src/midout_route.rs`, the wire in `midout/wire.rs`): `nice_client midout` claims `GET
-  /claim/midout` and submits `POST /submit/midout` under `--api-base`, in the proposal's §3 shapes (the tests read its
-  JSON examples verbatim). Under `--repeat` the next field is claimed while one is searched and the previous
+  /claim/midout` and submits `POST /submit/midout` under `--api-base`, in the proposal's §3 shapes (the tests read
+  its JSON examples verbatim). Under `--repeat` the next field is claimed while one is searched and the previous
   submission finishes in the background; a 204 waits, 1 s doubling to 256 s. `--gpu-backend auto` takes CUDA where
-  it starts, else wgpu; options that do not apply are refused or warned about (`G2/MODE-NOTES.md` §1). No server-side
-  file changed; a client-only `ClientMode` carries the mode until the server change lands.
+  it starts, else wgpu; options that do not apply are refused or warned about (`G2/MODE-NOTES.md` §1). No
+  server-side file changed; a client-only `ClientMode` carries the mode until the server change lands.
 - **The stop rule:** after a failed search, failed accounts, a differing sampled check, a panic or a refused
   submission, nothing more is submitted and the exit is non-zero. A submission is retried with identical bytes for
   an hour on 5xx, network errors or a cut reply; `already_recorded` is success; 409 and 422 stop the client; SIGTERM
-  and SIGINT finish the submission in flight, then exit. A test build (`midout-fault`) refuses any address not on the
-  machine. On Apple Metal the mode runs with one warning.
+  and SIGINT finish the submission in flight, then exit. A test build (`midout-fault`) refuses any address not on
+  the machine. On Apple Metal the mode runs with one warning.
 - **The development server** (`scripts/midout_coordinator.py`: standard library, 127.0.0.1, a work list and state
   files) serves the two endpoints with the proposal's eight submission checks, expiring claims, every
   acknowledgement after an `fsync`; its coordinate arithmetic equals the Rust on 2,514 fields; `midout_audit.py`
@@ -610,8 +609,8 @@ counts come from an exact CPU prototype on real slices.
   60.5 % busy lanes]: a longer key changes nothing after 8 bits (kept 0.492 → 0.488); the strongest clustering
   reaches 0.41 but costs lane slots; sorting a job's children by their low four digits lets a top discard 50.6 % of
   visits, but chunks then share no digit, so it replaces the key's skip and costs ×1.12; sharing ORs between
-  neighbouring probes gains ×1.13–1.17; a perfect skip at any price would gain ×1.99. At base 65 the best combination
-  reaches ×1.35 in counted work and loses once its tables are paid for [judged].
+  neighbouring probes gains ×1.13–1.17; a perfect skip at any price would gain ×1.99. At base 65 the best
+  combination reaches ×1.35 in counted work and loses once its tables are paid for [judged].
 - **Why closed:** the best exact variant is ×1.18 against a bar of ×1.3 set in advance. Wider words per lane (128 or
   256 children): ×1.09 on an RTX 3080 (2026-11-21), **×0.73 and ×0.67 measured on the RX 9070 XT on 2026-11-25**:
   dropped. Sharing the loads of digits neighbouring probes have in common was slower in every form (best ×0.85):
@@ -629,11 +628,9 @@ counts come from an exact CPU prototype on real slices.
 - `midout/cpu.rs`: the join, exact, generic over the base (3–128) and the mask word (`u64`, `u128`), slow. It is the
   oracle for the device and for audits, not a route. Its nice numbers equal production's `process_range_niceonly` on
   whole bases 10–29; its survivors equal brute force on every field of bases 10–25 in one or two shapes each; its
-  roots equal production's residue filter for bases 3–128 [measured]. A mutation test of it (27 mutants) left 3
-  alive after three independent tests were added; since 2026-11-22 two more tests (deep-shape tops against their
-  definition; the prefilter at its exemption boundary against full digits) kill the one that mattered (an edited
-  prefilter exemption) and a caller-side form of "certificate one position too high" that no Rust test caught; **2
-  survive, both changing only work counters** [measured].
+  roots equal production's residue filter for bases 3–128 [measured]. Of 27 mutants of it, **2 survive the tests,
+  both changing only work counters** (since 2026-11-22: deep-shape tops against their definition and the prefilter
+  at its exemption boundary kill the one that mattered) [measured].
 - **The algorithm is proved in Lean** (fork branch `lean/midout`, `lean-midout/`, its own README; 2026-11-22 to 24).
   The reference is written again as Lean functions and agrees with tables from this Rust code on 102,603 comparisons
   (9,411 slices at bases 10–25, whole slices at 30, 40, 50, the final check on 21,077 numbers, residue classes of
@@ -784,10 +781,9 @@ XT alone at 0.99 fs: about 55 days, against about 266 at 4.76 fs [judged arithme
   base 65's first top is clipped. At the real bases the end intervals hold no survivor (`AUD2/BRUTE.md` §5), and at
   bases 12–25 no entry ever came back clipped (§7), so the clip rule has never met a clipped entry.
 - **Further base-65 gains** [judged; `B65/LEVERS-RESULTS.md`, `B65/HOOKS-NOTES.md`]: the main kernel is about 63 %
-  of a base-65 slice (RTX 3060, CUDA, `f503a13c`). The tops stage is compute-bound in `wtops1`'s certificate
-  arithmetic, not bound by launches, so queuing tops for several slices would not help; the next step there needs
-  profiler counters. Hoisting the wide expansion's per-record lookups is exact and gave −2.3 % of a field through
-  CUDA, −0.26 % through Vulkan and nothing on Metal: under the bar set beforehand, not merged (a patch).
+  of a base-65 slice (RTX 3060, CUDA, `f503a13c`); the tops stage is compute-bound in `wtops1`'s certificate
+  arithmetic, so batching its launches would not help. Hoisting the wide expansion's per-record lookups gave −2.3 %
+  of a field through CUDA, −0.26 % through Vulkan, nothing on Metal: under the bar, not merged.
 - **Metal: exact on an Apple M4** (macOS 27.2, WGSL, plane width 32; 2026-11-26): the device tier, base-64 slices n
   for n, the fault tests, parent sharing, wide parity at 40 and 65; whole fields at 12.94 fs, about ×3.9 against
   production's join there [measured; one bracket field]; on 2026-11-29 at `ed701d6d` the tier and the new tests
@@ -796,27 +792,28 @@ XT alone at 0.99 fs: about 55 days, against about 266 at 4.76 fs [judged arithme
   project's WGSL lint for that defect covers the middle-out kernels since `c16d48e9` and **flags nothing** (§7; a
   scratch build with the old form was flagged); not under it: plane width 16, bases 66–70, naga's MSL.
 - **The sampled check at base 65 depends on free CPUs.** The CPU slice runs on up to 4 threads (33 s on a 5-CPU box
-  against a 57 s field; one thread 106 s), costing base 65 +0.7 % of device time [measured]. Since 2026-11-29 it also
-  does the host's side of the check comparison (31.4 → 32.1 s against a 95 s field on the RTX 3060's FX-6300 host;
-  the card never waited) [measured]. Thread priority is not lowered.
+  against a 57 s field; one thread 106 s), costing base 65 +0.7 % of device time [measured]. Since 2026-11-29 it
+  also does the host's side of the check comparison (31.4 → 32.1 s against a 95 s field on the RTX 3060's FX-6300
+  host; the card never waited) [measured]. Thread priority is not lowered.
 - **Bases 66–70: partly.** Base 68 was exact on two slices before the paths were merged (2.13 fs on a 20 GB card)
-  and has not run since (nor any wide change of 2026-11-27 or later); it needs a 2D tops grid to launch on Vulkan,
-  and its shared lists would have no fallback to unshared. Bases 69 and 70 have never run; base 70 needs the (4, 11)
-  shape and a 64-bit slice key. The mode refuses 66–70 (`route.rs:38–61`).
+  and has not run since; it needs a 2D tops grid on Vulkan, and its shared lists have no fallback to unshared. Bases
+  69 and 70 have never run; 70 needs the (4, 11) shape and a 64-bit slice key. The mode refuses 66–70
+  (`route.rs:38–61`).
 - **A base-64 field does not fit a 3 GB card through Vulkan** (GTX 1060: the allocation fails at start, loudly); it
   does through CUDA. No base-65 field fits 3 GB [measured, EXPERIMENTS B65.4, B65.10].
 - **Fault bits are a runtime kernel argument** (`fault: u32`, 0 in production), except the split-plane and transpose
   faults, compiled out of production's kernels (§4); those added on 2026-11-29 for the check's input, the field
-  run's prefilter and the counters are host-side. Making the rest compile-time would change every faultable
-  kernel's code and need the same verification again. No test switch can reach a release build [measured by reading].
+  run's prefilter and the counters are host-side. Making the rest compile-time would change every faultable kernel's
+  code and need the same verification again. No test switch can reach a release build [measured by reading].
 - **The older field definition is still in the code** (the coordinate (4, 9, 6), "also known" at bases 64 and 65);
-  whether it is dropped waits for the choice of the field's definition, left open by you on 2026-11-25 (`DECIDED.md`).
+  whether it is dropped waits for the choice of the field's definition, left open by you on 2026-11-25
+  (`DECIDED.md`).
 - **Smaller:** `run_slice` and `run_slice_dev` are public and return one slice, not a field; lavapipe at 16 lanes
-  aborts in lavapipe itself; the 3080's unexplained 0.6 ms in the expansion (§6.7); the shared lists are sized for
-  3.4M roots each (an overrun is an error; the longest seen is 1.89M); the mode does not refuse a software renderer
-  (that refusal comes with upstream #277, which this branch predates); a few Vulkan processes segfault at exit after
-  printing their results (not investigated); five commits of the branch's history (`364776b1`..`8b34cd68`) do not
-  compile (fixed by `ed701d6d`), which matters only to a bisect.
+  aborts in lavapipe itself; the shared lists are sized for 3.4M roots each (an overrun is an error; the longest
+  seen is 1.89M); the mode does not refuse a software renderer (that refusal comes with upstream #277, which this
+  branch predates); a few Vulkan processes segfault at exit after printing their results (not investigated); five
+  commits of the branch's history (`364776b1`..`8b34cd68`) do not compile (fixed by `ed701d6d`), which matters only
+  to a bisect.
 
 ---
 
@@ -878,10 +875,10 @@ base 64. *Coordinate*: the renumbering v of n that makes fields ranges. *Admissi
 can be a nice number's.
 
 **For the long version** (all under `~/projects/nice/scratchpad/2026-10-research-program/`): in `G2/`, `RESULTS.md`
-(the original design and its costs), `REVIEW.md` (its first review), `BUILD-NOTES.md` (the build), `AUDIT-MO.md` (the
-first soundness audit), `fs/REVIEW.md` (the field structure), `MODE-NOTES.md` (the client mode),
+(the original design and its costs), `REVIEW.md` (its first review), `BUILD-NOTES.md` (the build), `AUDIT-MO.md`
+(the first soundness audit), `fs/REVIEW.md` (the field structure), `MODE-NOTES.md` (the client mode),
 `BUILD-NOTES-WIDE.md` and `WIDE2-NOTES.md` (bases above 64), `CLEAN-NOTES.md` (the cleanup), `MAINTAINABILITY.md`,
 `PR-PLAN.md`, `PR12-REVIEW.md`, `CARRYBACK-NOTES.md` (the proposed pull requests, their review and its fixes);
 `MODE2/` (the mode's review and fixes); `B65/` (base 65 on the RTX 3060, the wide path's changes since 2026-11-27,
-their review, the per-lane counts, the pause between groups); `LINT/NOTES.md`; `AUD2/` (the audit of 2026-11-29,
-its fixes, their review, brute force at bases 64 and 65); and `EXPERIMENTS.md` for every number with its raw data.
+their review, the per-lane counts, the pause between groups); `LINT/NOTES.md`; `AUD2/` (the audit of 2026-11-29, its
+fixes, their review, brute force at bases 64 and 65); and `EXPERIMENTS.md` for every number with its raw data.
