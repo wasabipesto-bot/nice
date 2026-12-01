@@ -9,9 +9,15 @@ for f in "$R"/keep-up*; do [ -e "$f" ] && why="$why keep-up file $(basename "$f"
 others=$(who | awk '$1 != "claude" {print $1}' | sort -u | tr '\n' ' ')
 [ -n "$others" ] && why="$why logged in: $others;"
 # (dpkg, apt, unattended upgrades and DKMS builds too: a power-off in the middle of a package or module build is
-# to be avoided; added 2026-11-30, not yet deployed to the box)
-for p in nice_client t_box midout_bench midout_wide_ben midout_fields cargo rustc dpkg apt-get apt unattended-upgr dkms depmod update-initramf; do  # names as the kernel keeps them (15 characters)
+# to be avoided; deployed 2026-12-01)
+for p in nice_client t_box midout_bench midout_wide_ben midout_fields cargo rustc dpkg apt-get apt dkms depmod update-initramf; do  # names as the kernel keeps them (15 characters)
   pgrep -x "$p" > /dev/null && why="$why $p running;"
+done
+# An unattended upgrade in progress, but not the service that only waits for shutdown: both run under the same
+# 15-character name, and `unattended-upgrade-shutdown --wait-for-signal` is there from boot (found 2026-12-01:
+# with it counted, the machine never powered off).
+for pid in $(pgrep -x unattended-upgr); do
+  if ! tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -q 'unattended-upgrade-shutdown'; then why="$why unattended upgrade running;"; fi
 done
 [ -n "$(podman ps -q 2>/dev/null)" ] && why="$why containers running;"
 if [ -n "$why" ]; then echo "eventeo stays up:$why"; exit 1; fi

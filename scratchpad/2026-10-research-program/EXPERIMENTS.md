@@ -5,6 +5,44 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C8.0 The (n, n²) level counts: base 26 counted, and three predictions for base 30 frozen before its count exists (2026-12-01 05:47–06:46 UTC; ivory, the M4; `DAN12/C8/`)
+
+- **What is counted** (conjecture 8 of DAN12): for even b = 2m, roots n with ℓ(n) + ℓ(n²) = b and the digit-sum
+  condition, whose digits of n and n² put exactly two digits in each label pair (0,1), (2,3), …; level j = number
+  of pairs holding the even label twice. Q₀ = every digit once.
+- **Counter** (`DAN12/C8/src/`, written by an agent that was barred from the other author's code; details and
+  the overflow argument in `DAN12/C8/README.md`): reproduces the published (Q₀, Q₁) at bases 12, 14, 18, 20, 24
+  and the published 7,617,937,806 candidates at base 24; equals a Python reference on 27 windows per build.
+- **Base 26, complete** (68,478,897,012 candidates; all 3,742 level-0/1 roots re-verified):
+
+| level j | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| counted Q_j(26) | 91 | 3,651 | 25,944 | 53,086 | 35,740 | 7,370 | 350 |
+| fair labels (all digits uniform) | 112.2 | 4,374.0 | 30,070.9 | 60,141.8 | 39,468.0 | 7,893.6 | 328.9 |
+| edge model, 1 leading digit | 93.8 | 3,745.5 | 26,373.9 | 54,022.5 | 36,303.7 | 7,433.4 | 317.0 |
+| edge model, 3 leading digits | 92.4 | 3,682.8 | 25,889.7 | 52,951.4 | 35,535.9 | 7,267.3 | 309.6 |
+| counted ÷ 3-digit model | 0.985 | 0.991 | 1.002 | 1.003 | 1.006 | 1.014 | 1.131 |
+
+  His ratio R = m(m−1)Q₀/(4Q₁) = **0.972** at base 26 (window ½–2; my band 0.79–1.21): at the fair rate.
+- **Edge model** (`DAN12/C8/model/edge_model.py`, `edge_model2.py`; mine, written while the base-30 count ran):
+  true joint law of the low three digits of n and n², true joint law of the leading k digits of both, the rest
+  uniform, times b − 1 for the digit-sum class. Fair labels overshoot the base-26 total by 12 %; one leading
+  digit by 1.6 % (5.7 σ); two by −0.13 %; three by −0.40 % (1.4 σ). The leading digits of n² are polynomial
+  expressions in the leading digits of n, so each further digit moves the total a little.
+- **Frozen for base 30 at 06:46 UTC** (count due about 19:00 UTC; nobody has looked at its level counts):
+
+| file | sha256 | Q₀ | Q₁ | total | R |
+|---|---|---|---|---|---|
+| `pred_v1_b30.txt` (1 leading digit) | `62ef8083…a0bf40` | 931.1 | 50,959 | 5,079,500 | 0.9593 |
+| `pred_v2_b30.txt` (2) | `5b23fa20…b27ab9` | 931.4 | 50,959 | 5,074,496 | 0.9596 |
+| `pred_v3_b30.txt` (3, **primary**) | `e94636e0…264da7` | 926.9 | 50,667 | 5,042,414 | 0.9604 |
+
+  **Reading rules added before the count** (the morning's rule against R = 1 stands beside them): "no arithmetic
+  penalty for the last two labels beyond edge effects" if |R − 0.960| ≤ 2σ with σ = 0.034 (0.892–1.028); the
+  per-level ratios counted ÷ model are reported with the base-26 tilt (low levels slightly under, high levels
+  over) as the expectation, no threshold. Known already: the published Q₀(30) = 866 is 6.6 % under the model's
+  926.9 (2.0 σ).
+
 ## CUBE.1 Pandigital cubes at bases 27, 28, 30: 2,349 against 2,338 expected (1.005); exact events of cubes follow the odds model; CUBE closed (2026-11-30 12:49–20:35 UTC; ivory and the M4; `CUBE/runs/`, `CUBE/src/compare.py`)
 
 - **Complete:** every candidate of each base counted once (candidate totals equal N(b) exactly; the 60 M4 ranges

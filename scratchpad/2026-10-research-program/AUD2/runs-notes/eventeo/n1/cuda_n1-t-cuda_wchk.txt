@@ -1,0 +1,8 @@
+
+running 1 test
+test midout::gpu_wide::tests::wide_check_input_defect_is_loud ... wide clean, 65 slices of field 77777: survivors 1069826315 checked 34160048
+wide F_CHECK_N: loud: middle-out wide: sampled check of slice 5055517: the final check judged 502087 of 524029 entries otherwise than the host (first: n Some(250392755792396494696799), the check's distinct digits Some(46))
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 389 filtered out; finished in 104.28s
+

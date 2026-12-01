@@ -4,6 +4,35 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-01 (cycle 22 of the new director; routine fired 05:41 UTC)
+
+- **Reconcile:** no research instances; December research $0.00 (cap $10); credit $34.90. Nothing from the user
+  since 2026-11-30 13:10 UTC (applied then: DAN12). #276–#279 open, mergeable, checks pass, no comments;
+  upstream main fdbe07d3; no release; no `%%` notes. No day missed. Dan's repository unchanged (`82620c52`).
+- **Plan, deep research first: two subproblems from `DAN12/README.md`, rules written before any work.**
+  - **C8, the (n, n²) last-two-labels ratio at bases 26 and 30** (his conjecture 8; `DAN12/C8/`; one Opus
+    agent; the M4 counts). Unknowns: Q₁(26), Q₁(30); known Q₀ = 91, 866; fair-label predictions 3,549 and
+    45,465. His window: ½ ≤ R ≤ 2 with R = m(m−1)Q₀/(4Q₁). **Mine, fixed now:** σ_R = R·√(1/Q₀ + 1/Q₁), about
+    0.106 at base 26 and 0.034 at base 30. "At the fair rate" if |R − 1| ≤ 2σ at both bases (0.79–1.21 and
+    0.93–1.07); "a penalty or a bonus for completing a near miss" if base 30 gives R below 0.90 or above 1.10;
+    otherwise undecided. The whole level histogram Q_j is recorded and compared with the fair-label ratios as
+    description, no threshold. Counter written without reading his; it must reproduce his (Q₀, Q₁) at bases
+    12, 14, 18, 20, 24 and his 7,617,937,806 sieve-passing roots at base 24 before anything else counts.
+  - **C7, his conjecture 7 (no Fourier bias of pandigital words beyond the digit sum): a complete proof or a
+    located gap** (`DAN12/C7/`; one Opus agent, then an outside advisor as adversarial reader). Stop rule: by
+    the end of the day either a proof whose every lemma passes an exact numeric check at b ≤ 10 and has
+    survived one adversarial reading, or a precise statement of what fails. Both count as a result. Also to be
+    settled: what the stated consequence (equidistribution modulo every M coprime to b up to e^(c₁b)) really
+    gives; moduli b^j − 1 look like an exception to its strong form.
+  - One closed question to an advisor on conjectures 2 and 4: is any problem known where a constraint on the
+    middle digits of a product or power was joined in less than list-size squared, and by what structure.
+- **Then:** eventeo's driver check (one boot, `nvidia-smi`, the updated power-off script).
+- **06:46 UTC, predictions frozen for base 30** (C8.0 in `EXPERIMENTS.md`): sha256 of
+  `DAN12/C8/model/pred_v1_b30.txt` 62ef80831132fc479581fb8cc72d1dd68170a7e1b40ea682ca52eb0c16a0bf40, `pred_v2_b30.txt`
+  5b23fa20668d4b7a698ce44f7b7188116e78cdb28f4d93b60127f162ddb27ab9, `pred_v3_b30.txt` (primary)
+  e94636e0ba2de114a5aa291b877e2924c387280d3e552e21270b2d969a264da7. Added rule: no arithmetic penalty beyond edge
+  effects if |R − 0.960| ≤ 0.068 at base 30. The count is collected by the 19:15 UTC reminder.
+
 ## 2026-11-30, 20:35 UTC: the pandigital-cube count is in (reminder; CUBE.1)
 
 - **Result: on the model.** Bases 27, 28, 30: 97 + 1,743 + 509 = 2,349 exact hits against 2,338.2 (1.005); the

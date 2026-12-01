@@ -1,0 +1,17 @@
+**1.** [my guess] None known to me for reporting pairs from two arbitrary lists under a sparse test on a genuinely interior block of an integer product, or under either of the displayed power-block tests, with the stated *worst-case* time bound.
+
+[standard fact] A count or discrepancy estimate for a modular hyperbola in a box is not a reporting bound for arbitrary lists; even an exact box count does not identify which solutions belong to \(X\times Y\).
+
+[standard fact] For the *particular* pairwise-distinct example, fixed \(b\) and positive density imply \(s\le b\), hence \(M\le b^b\); the asymptotic fixed-base question thus concerns other sparse digit predicates.
+
+**2.** [my guess] None known to me: I know no published conditional lower bound with a scalar middle-block test as its target and parameters that rule out \(O(M^{2-\delta}+\mathrm{output})\) for arbitrary lists. 
+
+**3.** [reference] Yes, in the sense of beating the \(M^2\) scan of two explicit lists: Jiří Matoušek, 1992, “Efficient Partition Trees,” *Discrete & Computational Geometry* **8**, 315–334. [reference] The planar simplex range-reporting bound, stated in a weaker exponent form, is this: for fixed \(0<\varepsilon<1/2\), an **arbitrary** set of \(M\) planar points can be preprocessed in \(O(M^{1+\varepsilon})\) time so that the \(t\) points in a query triangle can be reported in \(O(M^{1/2+\varepsilon}+t)\) time.
+
+[standard fact] With an arbitrary second list of \(M\) triangles, this reports all \(K\) qualifying pairs in \(O(M^{3/2+\varepsilon}+K)\) total time. [standard fact] For a point \((u,v)\) from the first list and a triangle given by its three side inequalities from the second, each side test \(au+bv\le c\) has a bilinear cross term between the two records. [standard fact] The distinction is the query shape: one triangle has three sides, whereas even one specified interior block value recurs periodically in disjoint intervals of the unreduced power; the theorem supplies no single triangle query for that predicate.
+
+**4.**
+
+1. [my guess] For a specified succinct digit predicate admitting unbounded instances, and counting word operations on the input integers, I regard 1 as apparently open, not folklore-negative.
+2. [my guess] I likewise regard 2 as apparently open, not as a case where folklore rules out a reduction.
+3. [standard fact] For 3 the broad two-list question is settled positively by range reporting; bilinearity alone does not force a quadratic scan.

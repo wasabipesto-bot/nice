@@ -1,0 +1,15 @@
+[my guess] **A.** No published reduction for the stated test is known to me.  
+[standard fact] Here is an elementary randomized reduction from **integer planar incidence reporting**, for \(M\) points \((u,v)\) and \(M\) lines \(au+bv+c=0\) with integer data bounded in absolute value by \(H=M^{O(1)}\).  
+[standard fact] Put \(N=\max(3H^2,2M^2)\); sample a prime \(N<p<2N\) by rejection and primality testing in expected polylogarithmic time, and sample \(h\) uniformly from \(\mathbb F_p^\times\).  
+[standard fact] Set \(R=p^3,\ B=pR^2\); encode a point by \(x=[u]+[v]R+R^2\) and a line by \(y=[hc]+[hb]R+[ha]R^2\), where brackets denote least residues modulo \(p\).  
+[standard fact] Both encodings lie in \([0,B)\), and \(\lfloor xy/R^2\rfloor\bmod p=[h(au+bv+c)]\): lower terms total at most \((p-1)^2(1+2R)<R^2\), and higher terms vanish modulo \(p\) after division.  
+[standard fact] With \(L=\lfloor p/M^2\rfloor\), the interval \(I=[0,L/p)\) has length \(\Theta(M^{-2})\) and tests exactly whether that residue is below \(L\).  
+[standard fact] Every incidence passes; each nonincidence has \(0<|au+bv+c|<p\), hence a uniform nonzero scaled residue and pass probability at most \(M^{-2}\).  
+[standard fact] One reporting call followed by exact verification thus costs only \(O(1)\) expected false reports; this reduction uses polynomially large \(B\), not \(B\asymp M\).  
+[standard fact] That distinction matters: if \(B\asymp M\), an interval of length \(\Theta(M^{-2})\) contains at most one residue-grid point.
+
+[standard fact] **B.** For \(I=[l,r)\) the summand is indeed \(\lfloor f(x)-l\rfloor-\lfloor f(x)-r\rfloor\), but the hull-vertex estimate fails.  
+[standard fact] Take \(\alpha=1+1/X,\ \beta=\gamma=1/X\): the second difference of \(\lceil f(i)\rceil\) is strictly greater than \(2\alpha-2>0\), since each rounding error lies in \([0,1)\).  
+[standard fact] Consequently every column contributes a lower-hull vertex of the integer epigraph; this refutes the stepping estimate, not all sublinear algorithms.  
+[standard fact] A common denominator and successive differences give the baseline \(O(X)\) word operations for the exact sum with \(O(\log X)\)-bit input coefficients.  
+[my guess] I do not know the best published bound or a reference proving a worst-case sublinear bound for the stated rational coefficients.

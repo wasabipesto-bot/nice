@@ -1,0 +1,22 @@
+A closed literature question from a computational number theory project. I want references or "none known to me", not new ideas and not encouragement. If you are not sure a reference exists, say so rather than produce one from memory: every reference you give will be looked up.
+
+Setting. Fix a base b ≥ 10 (not necessarily prime) and B = b^s. Write n = xB + y with 0 ≤ x, y < B. X and Y are explicit, arbitrary lists of at most M ≤ B values of x and of y. For a fixed small k ∈ {2, 3} consider a block of s consecutive base-b digits of n^k whose value depends on both halves through a full-size cross term, for example
+
+  k = 2, digits 2s … 3s−1:  mid(x, y) = (x² + ⌊(2xy + ⌊y²/B⌋)/B⌋) mod B
+  k = 3, digits 2s … 3s−1:  mid(x, y) = (3x²y + ⌊(3xy² + ⌊y³/B⌋)/B⌋) mod B.
+
+(The blocks at digits s … 2s−1 are excluded: they depend on x only through its low digits, so they are just the low-order digits of a longer suffix.) Let D(x, y) ⊂ [0, B) be a sparse digit-defined set, for example "the s digits are pairwise distinct and avoid a given set of digits attached to x and to y"; its density is ρ ≪ 1 and M²ρ ≥ 1.
+
+Task T: list all pairs (x, y) ∈ X × Y with mid(x, y) ∈ D(x, y) in time O(M^(2−δ) + output) for some δ > 0, for arbitrary X and Y (possibly after preprocessing X and Y separately in time M^(1+o(1))).
+
+Questions.
+
+1. Is any algorithm known, in any field, that lists the pairs from two arbitrary lists satisfying a sparse constraint on the middle digits or middle bits of the product x·y, or of a fixed polynomial in x and y, in time subquadratic in the list sizes plus output? Fields I would look in: truncated congruential generators and hidden number problems; points on modular hyperbolas xy ≡ c (mod m) in boxes; batch and multipoint evaluation; lattice sieving and nearest-neighbour filtering; 3SUM-type and "middle product" problems; representation techniques for subset sum (Howgrave-Graham–Joux, Becker–Coron–Joux) and their extensions to non-linear targets. For each candidate give authors, year, title, and the exact statement that applies; say explicitly whether it handles arbitrary lists or only intervals/boxes.
+
+2. Conversely, is there a published conditional lower bound or reduction (from 3SUM, Orthogonal Vectors, or a multiplication-type hypothesis) implying that some problem of this shape needs M^(2−o(1))? Exact statement and reference, or "none known to me".
+
+3. Has meet-in-the-middle ever been beaten, with a proof or a rigorous heuristic analysis, for a search problem whose test is a non-linear function of the two halves with a bilinear cross term (as opposed to subset-sum-like linear targets)? The closest example you know, with reference, and why it does or does not transfer to "digits of (xB + y)^k".
+
+4. In one sentence each: which of 1–3 do you believe is genuinely open, and which is folklore-negative?
+
+Answer in at most 700 words. Mark every statement as [reference], [standard fact] or [my guess].

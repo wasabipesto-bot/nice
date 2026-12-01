@@ -1,0 +1,10 @@
+
+running 1 test
+test midout::gpu::tests::transpose_bit_defect_is_loud ... clean (64 slices of field 77777, emulation build): survivors 755023261 checked 21679313
+F_T2_BIT (every slice, sampled check off): loud: middle-out kernel errors: plane 0 pmax 0 slab 0 class index 0 child list 0 transpose bits 2219015
+F_T2_BIT (one slice in 64, sampled check off): loud: middle-out kernel errors: plane 0 pmax 0 slab 0 class index 0 child list 0 transpose bits 34735
+F_T2_BIT (one slice in 64, sampled check on): loud: middle-out kernel errors: plane 0 pmax 0 slab 0 class index 0 child list 0 transpose bits 34735
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 363 filtered out; finished in 8.35s
+

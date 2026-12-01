@@ -1,0 +1,45 @@
+**1. Verdicts**
+
+Lemma 1: correct
+
+Lemma 2: correct
+
+Lemma 3: correct
+
+Lemma 4: correct
+
+Lemma 5: **COSMETIC** — In (a), “\(\cos x>0\)” fails at \(n=2,\ x=\pi/2\); \(\cos x\ge0\) suffices. In (c) the increasing bound \(\pi(u-1)/(2u)\) and decreasing bound \(1/(2u)\) meet at \(u=1+1/\pi\) with value \(\lambda_1\). At \(c_0=1\) the other candidate is \(1/n<\lambda_1\) for \(n\ge3\).
+
+Lemma 6: correct
+
+Theorem 1: correct
+
+Corollary 2: **REPAIRABLE** — The first failing line is the numerical “\(\kappa_b=0.168022-0.365920/(b-2)\).” The symbolic bound is correct: both \(K/2\) and \(\eta n/2\) dominate \(\eta nK/(2b)\). Recomputing gives \(\rho\simeq0.6551282,\ \phi\simeq0.8453381,\ -\ln\phi\simeq0.168019,\ \kappa_5\simeq0.046046\). Thus \(C_5\simeq325.76\) (rounds to **325.8**), \(C_\infty\simeq71.42\), and 326 works. \(C_{10}\simeq109.04\) cannot be rounded **down** for an upper bound. The headline 109 is recoverable: at \(b=10,\ K>0\), use \(m'\ge1,\ K\le9\), giving \(C\le9/\kappa_{10}<74\); \(C_{11}<109\).
+
+**2. Quantifiers**
+
+Yes for \(b\ge5\), simultaneously for every indicated split, real \(\theta\), and \(\delta>0\). **COSMETIC** — In §0 the converse limit is \(\delta\uparrow K/(Cb)\) from below for \(K>0\), not \(\downarrow\).
+
+**REPAIRABLE** — The \(b=3\) example is correct: both scalar products are \(9/4\), and the outlier is antipodal. It does **not** refute all-base existential constants. Indeed even \(b=4,c_0=1\) is repairable: if \(K>0\), Lemma 6 gives a far pair; by the triangle inequality some pair incident to a leading position has distance at least \(1/8\). Its probability of deletion is at most \(1/2\). The one-pair proof with \(c_0=1/2,\eta=1/20\) gives \(|F|\le(1+\phi)/2<0.98<e^{-K/326}\). Now enlarge \(c_0\) to 2 throughout: \(K\) only decreases, and three points always fit in a closed arc of length \(2/3\).
+
+**3. Residues**
+
+Corollaries 3 and 4 are correct. On the coset itself Parseval even gives \(2\,TV\le\sqrt{|H|-1}\,\beta_M\).
+
+**FATAL (unrestricted residue consequence)** — The support counterexample is legitimate under universal split quantification: \(M=b^{s+1}+1\) gives \(TV\ge1-2/b\) in the indicated range. It says nothing against the intended linear split.
+
+**REPAIRABLE (§5.1–2)** — Retain the cap. For \(\min(s,c)\ge\alpha b\) and large \(b\), put
+\[
+t=\min\{m_{\rm cap},\lceil\lfloor(\alpha b-1)/L_M\rfloor/2\rceil\}
+\]
+with the half-scale parameters. Then \(\beta_M\le e^{-\kappa_b t}\); case (ii) has stronger parameters. Dropping the cap costs more than \(O(1)\) for small \(M\). Uniformly up to \(e^{c_1b}\) this still gives \(\beta_M\le b^{-\kappa_\infty\alpha/(2c_1)+o(1)}\), hence vanishing absolute pointwise discrepancy. TV vanishes if \(\kappa_b t-\ln(M/\sqrt g)\to\infty\); this is sufficient, not “iff.” In particular \(\ln M\le d\sqrt{b\ln b}\) works for fixed \(d<\sqrt{\kappa_\infty\alpha/2}\); polynomial moduli give \(e^{-\Omega_{\alpha,A}(b)}\) for \(M\le b^A\).
+
+**REPAIRABLE (§5.3)** — At fixed \(c_1\), exponential TV decay implies exponential character decay, not conversely by Corollary 4 without paying the modulus factor. One can shrink \(c_1\) if it is existential. Small \(K\) supplies no Fourier *lower* bound; neither failure of exponential TV decay nor TV convergence throughout the exponential range is established for linear splits.
+
+**4. Other defects**
+
+**REPAIRABLE** — The small-\(c_0\) remark’s large-\(n\) asymptotic is not a uniform proof. Center the Dirichlet sum at the main-lobe endpoint and average \(1-\cos z\ge2z^2/\pi^2\): the normalized kernel deficit is at least \(2(n-1)c_0^2/[3(n+1)]\). Take \(\eta=(1-\lambda)/4\); for \(b\ge5\), \(\kappa_b\ge(1-2\sqrt2/3)(1-\phi)\), giving the claimed order.
+
+**COSMETIC** — Lemma 6’s afterword conflates strict distance with closed-arc containment; only the proved direction is needed.
+
+**REPAIRABLE** — The parity analogy is not an exact general formula: at \(b=5,s=2,\theta=(1/2,0)\) there are two half-phases, but conditioning on the zero gives \(F=(1/3)0+(2/3)(-1/3)=-2/9\), not magnitude \(1/4\). Qualify the model and parity assumptions.
