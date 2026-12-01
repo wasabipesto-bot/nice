@@ -4920,8 +4920,9 @@ mod tests {
     /// `MIDOUT_T` (77777) as one group through the field path, once clean and once per counter word with that word
     /// preloaded to 2^32 − 4096 for every unit (`F_CNT_WRAP`), so that it wraps inside the group. Prints, per word,
     /// the error or the counts against the clean run. Asserts that a wrap of children, chunks, flat or kept
-    /// passes with the clean outcome (telemetry only) and a wrap of survivors fails, and that the clean run after
-    /// the last fault equals the first.
+    /// passes with the clean outcome (telemetry only) and that the word really wrapped (its read sum is short of
+    /// the clean count plus the preloads by a positive multiple of 2^32), that a wrap of survivors fails, and that
+    /// the clean run after the last fault equals the first.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
@@ -4953,6 +4954,12 @@ mod tests {
                             let dlt = |a: u64, b: u64| a as i128 - b as i128;
                             assert!(j < 4, "a wrapped survivors word passed");
                             assert_eq!((o.survivors, o.checked, o.slices), (o0.survivors, o0.checked, o0.slices), "wrap {name}: outcome");
+                            // the word really wrapped: against the clean count plus the preload of each of the 64
+                            // units, the read sum is short by a whole multiple of 2^32, at least once
+                            let word = |c: &DevCounts| [c.children, c.chunks, c.flat, c.kept][j];
+                            let short = word(&c0) as i128 + 64 * i128::from(CNT_WRAP_PRELOAD) - word(&c) as i128;
+                            assert!(short > 0 && short % (1i128 << 32) == 0, "wrap {name}: the word did not wrap (short by {short})");
+                            println!("wrap {name}: {} of 64 units wrapped", short >> 32);
                             println!(
                                 "wrap {name}: passes (telemetry only), the same outcome survivors {} checked {} slices {} (clean {} {} {}); \
                                  counts - clean: children {} chunks {} flat {} kept {} survivors {} checked {}",

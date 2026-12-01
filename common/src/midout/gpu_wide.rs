@@ -5824,7 +5824,8 @@ mod tests {
 
     /// The wide twin of the base-64 path's `counter_wrap_is_loud_for_survivors_only`: base 65, field `MIDOUT_T` (77777),
     /// the first `MIDOUT_SLICES` (4) slices as one group, once clean and once per per-unit counter word preloaded to
-    /// 2^32 − 4096 for every unit (`F_CNT_WRAP`): telemetry words pass with the clean outcome, survivors fails.
+    /// 2^32 − 4096 for every unit (`F_CNT_WRAP`): telemetry words pass with the clean outcome and are asserted to
+    /// have wrapped (short of the clean count plus the preloads by a positive multiple of 2^32), survivors fails.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
@@ -5870,6 +5871,17 @@ mod tests {
                             (o0.survivors, o0.checked, o0.slices),
                             "wrap {name}: outcome"
                         );
+                        // the word really wrapped: against the clean count plus the preload of each of the
+                        // b units, the read sum is short by a whole multiple of 2^32, at least once
+                        let word = |c: &WCounts| [c.children, c.chunks, c.flat, c.kept][j];
+                        let units = i128::from(gj.wb.b);
+                        let short = word(&c0) as i128 + units * i128::from(CNT_WRAP_PRELOAD)
+                            - word(&c) as i128;
+                        assert!(
+                            short > 0 && short % (1i128 << 32) == 0,
+                            "wrap {name}: the word did not wrap (short by {short})"
+                        );
+                        println!("wide wrap {name}: {} of {units} units wrapped", short >> 32);
                         println!(
                             "wide wrap {name}: passes (telemetry only), the same outcome survivors {} checked {} slices {} (clean {} {} {}); \
                              counts - clean: children {} chunks {} flat {} kept {} survivors {} checked {}",
