@@ -32,6 +32,19 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   5b23fa20668d4b7a698ce44f7b7188116e78cdb28f4d93b60127f162ddb27ab9, `pred_v3_b30.txt` (primary)
   e94636e0ba2de114a5aa291b877e2924c387280d3e552e21270b2d969a264da7. Added rule: no arithmetic penalty beyond edge
   effects if |R − 0.960| ≤ 0.068 at base 30. The count is collected by the 19:15 UTC reminder.
+- **Done by 06:51 UTC:**
+  - **C7.1: conjecture 7 proved** (b ≥ 3; (c₀, C) = (2, 87)); corollary corrected; `check.py` exit 0 for the
+    agent and for me; referee: no error in the lemmas, repairs done in version 2 (I checked the new parts).
+  - **C8.0:** base 26 counted (Q₁ = 3,651, R = 0.972); base 30 running on the M4 (launcher PID in
+    `~/claude/runs/pairs-1201/logs/run_m4.pid`), collection by `DAN12/C8/src/collect.sh`.
+  - **Advisor** (two logs under `ADVISOR/`, $0.93): the Hopcroft reduction for the general-list middle join
+    (checked, `ADVISOR/check_hopcroft_reduction.py`); the proof's referee report.
+  - **eventeo:** driver fine at boot (05:49 UTC); `off_if_idle.sh` deployed, found to never power off (it
+    matched `unattended-upgrade-shutdown --wait-for-signal`), fixed, box off 06:41 UTC; 0.13 kWh.
+  - **Engineer:** `dev/mo-review-notes` `7f210a01` (five commits, tests and comments; `AUD2/NOTES-NOTES.md`);
+    CI runs 46587389007 and 46587384955 still running at 06:51; fast-forward `dev/mo-mode` when both are green.
+- **Open for the next cycle:** a human reading of the proof is the user's or Dan's to arrange; conjecture 10's
+  count at small bases; conjecture 6 against our structured families; the bit-boundary rider is still untested.
 
 ## 2026-11-30, 20:35 UTC: the pandigital-cube count is in (reminder; CUBE.1)
 

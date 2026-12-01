@@ -5,6 +5,35 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C7.1 Conjecture 7 of DAN12 proved: pandigital digit words have no Fourier bias beyond the digit sum, with explicit constants; its stated corollary corrected (2026-12-01 05:47–06:50 UTC; one Opus agent, one outside referee, my own reading; `DAN12/C7/PROOF.md`)
+
+- **Theorem (as proved).** For every base b ≥ 3, every split s + c = b, every real θ = (θ₁, θ₂) and every δ > 0:
+  if the normalised sum F(θ) over all pandigital pairs (X, Y) of e(θ₁X + θ₂Y) has |F(θ)| ≥ e^(−δb), then all but
+  87·δ·b of the b phases θ₁bᵖ, θ₂b^q lie in one closed arc of length 2/b. With arcs of length 1/b the same holds
+  for b ≥ 4 (and fails at b = 3 by a two-element example). This is the conjecture as stated, with (c₀, C) = (2, 87).
+- **How the author's sketch was completed.** (1) Condition on the position of the digit 0: what remains is an
+  unconstrained bijection onto {1, …, b−1}, so the two leading positions cause no trouble. (2) The swap identity
+  is exact. (3) Reveal only about (b−1)/12 pairs: the unused digits then stay dense, and for a dense subset of an
+  interval the sum Σ e(xΔ) is bounded by the Dirichlet kernel plus the number of missing digits, uniformly in Δ.
+  For a sparse set of unused digits the step is false (all even digits at Δ = ½), which is where the sketch had
+  its hole. (4) A maximal matching of pairs with phases at least 1/b apart has at least K/2 pairs.
+- **Checks.** `DAN12/C7/check.py` (standard library; every lemma and every quoted constant asserted; 494 exact
+  values of |F| at b ≤ 10; base 4 exhaustively over 175,674 cases): exit 0 for the agent and in my re-run
+  (`check_rerun.txt`). I read Lemmas 1–6, Theorem 1, the corollary, the base-4 proposition and the final theorem
+  line by line and recomputed the constant (largest value 86.87, at b = 5; limit 71.4). An outside referee
+  (`ADVISOR/2026-12-01-c7-referee.md`) found no error in the lemmas or the theorem of the first version; its
+  repairable points (constants rounded the wrong way, small bases, the residue section) are done in version 2,
+  whose new parts I checked myself. Not done: a reading by a human mathematician.
+- **The stated corollary is not right as worded.** "(X mod M, Y mod M) is equidistributed for every M coprime to
+  b up to e^(c₁b)" fails outright when X has few digits (M larger than X's range), which its author does not
+  mean; for the intended splits (both parts a fixed fraction of b) the theorem gives: every non-trivial
+  character at most b^(−c) for M up to e^(c₁b); total variation tending to 0 only for ln M up to about
+  √(b ln b); error e^(−Ω(b)) for M ≤ b^A. Moduli b^j − 1 are why: only about s/j positions have a far phase.
+  Exponentially small error at exponential M is neither proved nor refuted.
+- **What it is worth.** A proved structural fact about the target set (the first of the twelve to be proved),
+  and a corrected statement of what it implies. It does not bear on the search, and by Dan's own H4 result no
+  statement about the target set alone can prove existence.
+
 ## C8.0 The (n, n²) level counts: base 26 counted, and three predictions for base 30 frozen before its count exists (2026-12-01 05:47–06:46 UTC; ivory, the M4; `DAN12/C8/`)
 
 - **What is counted** (conjecture 8 of DAN12): for even b = 2m, roots n with ℓ(n) + ℓ(n²) = b and the digit-sum
