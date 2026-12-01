@@ -5077,9 +5077,10 @@ mod tests {
     }
 
     /// A data defect of the phase-2 transpose (`F_T2_BIT`, emulation build: one spurious bit per round) is loud by
-    /// the transposes' bit count, with the sampled check off: (1) the first `MIDOUT_SLICES` (64) slices of field
-    /// `MIDOUT_T` (77777), one group, the fault on every slice; (2) the fault on only the slices whose digit 4 is
-    /// 5 (`F_T2_ONE`: 1 of the 64), `MIDOUT_RUNS` (2) runs. Each must fail with the count's error.
+    /// the transposes' bit count: (1) the first `MIDOUT_SLICES` (64) slices of field `MIDOUT_T` (77777), one group,
+    /// the sampled check off, the fault on every slice; (2) the same with the fault on only the slices whose
+    /// digit 4 is 5 (`F_T2_ONE`: 1 of the 64); (3) as (2) with the sampled check on, as a route runs: the group's
+    /// count fails before the sampled slice is compared. Each must fail with the count's error.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
@@ -5091,9 +5092,6 @@ mod tests {
         let nsl: usize = std::env::var("MIDOUT_SLICES")
             .ok()
             .map_or(64, |s| s.parse().unwrap());
-        let runs: usize = std::env::var("MIDOUT_RUNS")
-            .ok()
-            .map_or(2, |s| s.parse().unwrap());
         let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
         let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
         macro_rules! go {
@@ -5103,13 +5101,15 @@ mod tests {
                 let off = GpuOptions { group: nsl, host_threads: 1, device_tops: true, cpu_check: false, cpu_threads: 0 };
                 let (o0, _) = search_field_groups(&gj, &cn, vs, q, off, 0..nsl).unwrap();
                 println!("clean ({nsl} slices of field {tn}, emulation build): survivors {} checked {}", o0.survivors, o0.checked);
-                let mut cases = vec![("every slice", F_T2_BIT)];
-                for _ in 0..runs {
-                    cases.push(("one slice in 64", F_T2_BIT | F_T2_ONE));
-                }
-                for (what, f) in cases {
+                let on = GpuOptions { cpu_check: true, ..off };
+                let cases = [
+                    ("every slice, sampled check off", F_T2_BIT, off),
+                    ("one slice in 64, sampled check off", F_T2_BIT | F_T2_ONE, off),
+                    ("one slice in 64, sampled check on", F_T2_BIT | F_T2_ONE, on),
+                ];
+                for (what, f, opt) in cases {
                     gj.set_fault(f);
-                    let r = search_field_groups(&gj, &cn, vs, q, off, 0..nsl);
+                    let r = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl);
                     gj.set_fault(0);
                     match r {
                         Ok((o, _)) => panic!(
@@ -5118,7 +5118,7 @@ mod tests {
                         ),
                         Err(e) => {
                             let e = format!("{e:#}");
-                            println!("F_T2_BIT ({what}), sampled check off: loud: {e}");
+                            println!("F_T2_BIT ({what}): loud: {e}");
                             assert!(e.contains("transpose bits"), "loud, but not by the transpose count: {e}");
                         }
                     }
