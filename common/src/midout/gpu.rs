@@ -5138,7 +5138,8 @@ mod tests {
 
     /// A defect of the field run's context that keeps the survivor counts (`F_PF_FIELD`: the prefilter wrong in
     /// the field run only) is loud: the first `MIDOUT_SLICES` (64) slices of field `MIDOUT_T` (77777), one group,
-    /// the sampled check on, must fail on the sampled slice's checked count from the field run.
+    /// the sampled check on, must fail on the sampled slice's checked count from the field run; a clean run after
+    /// it (the sampled check on) must pass and equal the first.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
@@ -5186,6 +5187,8 @@ mod tests {
                         );
                     }
                 }
+                let (o1, _) = search_field_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+                assert_eq!((o1.survivors, o1.checked), (o0.survivors, o0.checked));
             }};
         }
         match &ctx {

@@ -5629,7 +5629,8 @@ mod tests {
     /// A wrong input to the final check is loud through the field path: with `F_CHECK_N` (`wcheck` tests other n
     /// than the survivors, every count kept) the first `MIDOUT_SLICES` (65) slices of base-65 field `MIDOUT_T`
     /// (77777), one group, the sampled check on, must fail on the sampled slice's rerun, whose check runs in probe
-    /// mode against the host's distinct digits.
+    /// mode against the host's distinct digits; a clean run after it (the sampled check on) must pass and equal the
+    /// first.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and minutes of CPU"]
@@ -5673,6 +5674,8 @@ mod tests {
                     );
                 }
             }
+            let (o1, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            assert_eq!((o1.survivors, o1.checked), (o0.survivors, o0.checked));
         }
         match &ctx {
             crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
@@ -5762,7 +5765,8 @@ mod tests {
     /// A defect of the field run's context that keeps the survivor counts (`F_PF_FIELD`: the prefilter drops
     /// ~1/1024 of the survivors in the field run only, not in the sampled slice's rerun) is loud: the first
     /// `MIDOUT_SLICES` (65) slices of base-65 field `MIDOUT_T` (77777), one group, the sampled check on, must fail
-    /// on the sampled slice's checked count from the field run.
+    /// on the sampled slice's checked count from the field run; a clean run after it (the sampled check on) must
+    /// pass and equal the first.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime) and a minute of CPU"]
@@ -5808,6 +5812,8 @@ mod tests {
                     );
                 }
             }
+            let (o1, _) = search_field_wide_groups(&gj, &cn, vs, q, opt, 0..nsl).unwrap();
+            assert_eq!((o1.survivors, o1.checked), (o0.survivors, o0.checked));
         }
         match &ctx {
             crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => {
