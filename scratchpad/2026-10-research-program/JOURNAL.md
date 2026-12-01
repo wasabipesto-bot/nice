@@ -43,6 +43,8 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
     matched `unattended-upgrade-shutdown --wait-for-signal`), fixed, box off 06:41 UTC; 0.13 kWh.
   - **Engineer:** `dev/mo-review-notes` `7f210a01` (five commits, tests and comments; `AUD2/NOTES-NOTES.md`);
     CI runs 46587389007 and 46587384955 still running at 06:51; fast-forward `dev/mo-mode` when both are green.
+- **07:27 UTC:** both fork CI runs green at `7f210a01`; `dev/mo-mode` fast-forwarded to it (was `90d58d81`); the
+  design map's 92 references hold at the new head; worktree `.worktrees/mo-mode` updated.
 - **Open for the next cycle:** a human reading of the proof is the user's or Dan's to arrange; conjecture 10's
   count at small bases; conjecture 6 against our structured families; the bit-boundary rider is still untested.
 

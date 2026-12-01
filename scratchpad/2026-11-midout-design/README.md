@@ -24,7 +24,7 @@ on 2026-11-30, before that on `23823929`). Nothing here changes any repository.
 - `static/midout-overview.svg` and `.png` (2×): the simplified one-screen picture, no line numbers; it heads
   `DESIGN.md`.
 - `screenshots/`: renders used to check the map (full page light, each spotlight, 2× panel views light and dark).
-- `tools/`: `check_refs.py` (every file:line in the map must contain its named identifier; 92 refs, 0 bad at `90d58d81`), `print_inline_refs.py` (prints the target line of each inline ref in `DESIGN.md` or the map, read with `git show` at the same commit),
+- `tools/`: `check_refs.py` (every file:line in the map must contain its named identifier; 92 refs, 0 bad at `90d58d81`, and also at the branch head of 2026-12-01, `7f210a01`), `print_inline_refs.py` (prints the target line of each inline ref in `DESIGN.md` or the map, read with `git show` at the same commit),
   `shot_map.cjs` (clicks every node and checks its panel, tries each spotlight and toggle, checks phone width,
   takes the screenshots), `svgshot.cjs` (SVG → PNG), `../static/make.py` (writes the SVG).
 

@@ -2,7 +2,7 @@
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and has
 seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-mode` at head
-`90d58d81` (2026-11-29; every file:line below is at that head) and the measurements recorded beside it. The open
+`90d58d81` (2026-11-29; every file:line below is at that head; since 2026-12-01 the branch is at `7f210a01`, five commits of tests and comments on top, at which all 92 references of the map still hold) and the measurements recorded beside it. The open
 decisions are not repeated here; they are in `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and
 the answers already given in `DECIDED.md` beside it.*
 
