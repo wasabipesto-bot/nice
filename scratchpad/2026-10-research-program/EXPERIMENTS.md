@@ -5,6 +5,50 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C8.1 Base 30 of the (n, n²) level counts against predictions frozen beforehand: the edge model holds for 5 million events to 0.2 %; the last step sits 2σ low on 866 exact hits (2026-12-01 05:54–22:02 UTC; the M4; `DAN12/C8/runs/`, `DAN12/C8/model/compare_b30.py`)
+
+- **Complete:** 33,288,397,862,502 candidates, equal to the exact count; 60 ranges tile the base, every chunk
+  present, no error line; logs equal file by file to the M4's; all 51,686 level-0 and level-1 roots re-verified
+  with Python integers (`runs/roots_b30.txt`); **Q₀(30) = 866, the published count.** The M4 directory is removed.
+  The run took 15.9 h (estimate 12.7 h).
+- **Counts against the prediction frozen at 06:46 UTC** (`model/pred_v3_b30.txt`, sha256 `e94636e0…264da7`, checked
+  before the logs were opened):
+
+| level j | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | all |
+|---|---|---|---|---|---|---|---|---|---|
+| counted Q_j(30) | 866 | 50,820 | 512,228 | 1,626,807 | 1,897,900 | 823,089 | 118,028 | 3,797 | 5,033,535 |
+| frozen model (3 leading digits) | 926.9 | 50,666.5 | 513,542 | 1,628,876 | 1,899,745 | 826,206 | 118,696 | 3,754.9 | 5,042,414 |
+| counted ÷ model | 0.934 | 1.003 | 0.997 | 0.999 | 0.999 | 0.996 | 0.994 | 1.011 | 0.9982 |
+| z | −2.0 | +0.7 | −1.8 | −1.6 | −1.3 | −3.4 | −1.9 | +0.7 | −3.9 |
+| counted ÷ fair labels | 0.696 | 0.778 | 0.805 | 0.836 | 0.867 | 0.896 | 0.925 | 0.972 | 0.855 |
+
+  The other frozen versions: one leading digit 0.9910 of the total, two 0.9919. The tilt seen at base 26 (low
+  levels under, high levels over) did not appear.
+- **The step ratios, as a fraction of the fair-label value** R_j = 4j²/((m−2j+1)(m−2j+2)):
+
+| step | Q₀/Q₁ | Q₁/Q₂ | Q₂/Q₃ | Q₃/Q₄ | Q₄/Q₅ | Q₅/Q₆ | Q₆/Q₇ |
+|---|---|---|---|---|---|---|---|
+| counted | **0.895 ± 0.031** | 0.967 ± 0.005 | 0.962 ± 0.002 | 0.964 ± 0.001 | 0.968 ± 0.001 | 0.969 ± 0.003 | 0.952 ± 0.016 |
+| frozen model | 0.960 | 0.962 | 0.963 | 0.965 | 0.966 | 0.967 | 0.968 |
+
+- **Reading by the rules written before the count.** His window ½ ≤ R ≤ 2: holds at 24, 26 and 30 (0.97, 0.972,
+  0.895). My morning rule against R = 1: base 30 is below 0.90, "a penalty"; that rule ignored edge effects,
+  which the frozen model puts at 0.960. The edge rule (band 0.892–1.028): **inside, by 0.003**; R is 2.1 σ under
+  the model. The whole gap is the exact-hit count: 866 against 926.9 (2.0 σ), Q₁ being right to 0.3 %.
+  Dan's own models put base 30 at 925–950 and noted the same −2.2 σ; pooled over all his bases (1,930 exact hits)
+  the exact count is 0.99 of the model. Over the even bases 18–30 alone: 1,036 against 1,096.7, 0.945 (−1.8 σ).
+  **So: no penalty for completing the last pair is supported; one of about 6 % cannot be excluded from these
+  data; one anywhere near the fourfold allowance of his conjecture 1 is excluded.**
+- **After the count, labelled as such:** a fourth exact low digit (`model/edge_model3.py`) moves every level by
+  −0.2 to −0.3 %; applied to the frozen model it gives a total of 5,033,319 against 5,033,535 counted (z = +0.1)
+  and every level from 1 to 7 within 1.3 σ; the exact hits stay at 0.937 (−1.9 σ). The fourth digit does not
+  explain them.
+- **What it is worth.** For (n, n²) the random-label picture with exact edges (three or four low digits and three
+  leading digits of both numbers) predicts five million near-miss events of every level to a tenth of a percent,
+  blind. Every step of the level ladder with statistical power is at the model's rate. The only step that
+  matters for his conjecture 1, the last, has 866 events at this base and is 2 σ low. More exact hits would
+  need base 32 (3.4 × 10¹⁴ candidates: a card job of about a day, not proposed today).
+
 ## C7.1 Conjecture 7 of DAN12 proved: pandigital digit words have no Fourier bias beyond the digit sum, with explicit constants; its stated corollary corrected (2026-12-01 05:47–06:50 UTC; one Opus agent, one outside referee, my own reading; `DAN12/C7/PROOF.md`)
 
 - **Theorem (as proved).** For every base b ≥ 3, every split s + c = b, every real θ = (θ₁, θ₂) and every δ > 0:

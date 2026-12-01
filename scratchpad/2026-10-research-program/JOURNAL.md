@@ -4,6 +4,18 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-01, 22:02 UTC: base 30 of conjecture 8 is in (reminder; C8.1)
+
+- The M4 finished at 21:45 UTC (15.9 h; the 19:15 reminder found 48 of 60 ranges done and re-armed).
+  `collect.sh` passed every check and removed `~/claude/runs/pairs-1201`; no process left there.
+- **Counts:** Q_j(30) = 866, 50,820, 512,228, 1,626,807, 1,897,900, 823,089, 118,028, 3,797. The prediction
+  files matched their morning checksums before the logs were opened.
+- **Reading:** the frozen edge model has the total to 0.18 % and levels 1–7 within 0.6 %; R(30) = 0.895 ± 0.031,
+  inside the edge rule's band by 0.003 and 2.1 σ under the model, entirely through the exact hits (866 against
+  926.9). His conjecture 8 holds. No penalty for the last step is supported, about 6 % is not excluded.
+- After the count: a fourth low digit brings the model's total to within 0.005 % but leaves the exact hits low.
+- DAN12 rows 8 and 1 updated; item 7 of the points for Dan rewritten. Next rows as planned this morning.
+
 ## 2026-12-01 (cycle 22 of the new director; routine fired 05:41 UTC)
 
 - **Reconcile:** no research instances; December research $0.00 (cap $10); credit $34.90. Nothing from the user
