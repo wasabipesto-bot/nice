@@ -5080,7 +5080,9 @@ mod tests {
     /// the transposes' bit count: (1) the first `MIDOUT_SLICES` (64) slices of field `MIDOUT_T` (77777), one group,
     /// the sampled check off, the fault on every slice; (2) the same with the fault on only the slices whose
     /// digit 4 is 5 (`F_T2_ONE`: 1 of the 64); (3) as (2) with the sampled check on, as a route runs: the group's
-    /// count fails before the sampled slice is compared. Each must fail with the count's error.
+    /// count fails before the sampled slice is compared. Each must fail with the count's error. Before the
+    /// per-round bit count existed, a wrong transposed bit was caught only by the sampled check's rerun, which
+    /// covers one slice of a field.
     #[cfg(feature = "midout-box-tests")]
     #[test]
     #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
