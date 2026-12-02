@@ -23,8 +23,8 @@
 //!   `--features cubecl`).
 //! - **(b) device, CI-sized** (`#[ignore]`, named `cubecl_midout_*`): one
 //!   base-64 slice's first batch against the CPU reference (its device tops
-//!   against the host's), the check's rebuild of one class, and every fault
-//!   loud on one slice. No staged data, 4 classes per batch (lavapipe's
+//!   against the host's; with and without shared parents), the check's
+//!   rebuild of one class, and every fault loud on one slice. No staged data, 4 classes per batch (lavapipe's
 //!   bindings are at most 128 MiB). CI's lavapipe job runs them with both
 //!   compilers: `cargo test --release --features cubecl -p nice_common --
 //!   --ignored` (WGSL) and `--features cubecl-spirv ... -- --ignored cubecl_`

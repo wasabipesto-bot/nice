@@ -919,11 +919,11 @@ mod kernels {
     }
 }
 
-/// The parents of a slice: `hist2` (each root's parent, certified or not, counted by (class, key bucket) and
-/// appended to a compact list), `scan16` (the bucket offsets), `scatter3` (the list into bucket order, with each
-/// parent's certified-children count) and `hsort` (each bucket sorted by r4, the CPU reference's order): `pseg`
-/// and the sorted parent records. Also `tdigz` (the host-tops path only: the top digits, and the zeroing of the
-/// slice's counters).
+/// The parents of a slice: `anc8_kernel` (the roots valid to depth 8, shared across digit 8 of a field), `hist2`
+/// (each root's parent, certified or not, counted by (class, key bucket) and appended to a compact list), `scan16`
+/// (the bucket offsets), `scatter3` (the list into bucket order, with each parent's certified-children count) and
+/// `hsort` (each bucket sorted by r4, the CPU reference's order): `pseg` and the sorted parent records. Also
+/// `tdigz` (the host-tops path only: the top digits, and the zeroing of the slice's counters).
 // CubeCL's comptime branches assign a variable declared before them (`let mut x = ..; if comptime!(..) { x = .. }
 // else { x = .. }`): rustc sees the declaration's value as never read.
 #[allow(unused_assignments)]
@@ -985,6 +985,100 @@ mod prep {
             mm = 0u64;
         }
         (mm, cacc, key)
+    }
+
+    /// The parents' shared pass across digit 8: the depth-4 roots whose depth-8 ancestor
+    /// r = r4 + pip8·2^24 (pip8 = digits 4–7 of the slices it serves) has 16 distinct digits 0–7 of r² and r³
+    /// (mod 2^48), appended as r4 to `out` (one atomic per plane; order arbitrary). Digits 0–7 of r² and r³
+    /// depend only on r mod 2^48, so every root whose depth-9 parent passes `parent` for some digit 8 is listed:
+    /// `hist2` over this list instead of every root is exact, for each of the 64 slices that share digits 4–7.
+    /// Account `acc8`: [cubes done, roots examined, roots certified (counted by each lane, apart from the ballot
+    /// that gives the list's own count `cnt[0]`), plane errors].
+    #[cube(launch_unchecked)]
+    pub fn anc8_kernel(
+        r4s: &Array<u32>,
+        out: &mut Array<u32>,
+        cnt: &mut Array<Atomic<u32>>,
+        nroots: u32,
+        pip8: u32,
+        cap: u32,
+        // F_ANC_SPLIT (32768, only with `emul`): certified roots outside lane 0 leave the plane's ballot (as lanes
+        // split from lane 0's after a branch would): their entries are lost
+        fault: u32,
+        acc8: &mut Array<Atomic<u32>>,
+        #[comptime] w: u32,
+        // the split-plane fault emulation compiled in (tests only; see `g2_kernel`)
+        #[comptime] emul: bool,
+    ) {
+        let sh = SharedMemory::<Atomic<u32>>::new(2usize);
+        if UNIT_POS_X < 2u32 {
+            sh[UNIT_POS_X as usize].store(0u32);
+        }
+        if PLANE_DIM != w || UNIT_POS_X % w != UNIT_POS_PLANE {
+            acc8[3usize].fetch_add(1u32);
+        }
+        sync_cube();
+        let i = ABSOLUTE_POS_X;
+        let live = i < nroots;
+        let mut ok = false;
+        let mut r4 = 0u32;
+        if live {
+            r4 = r4s[i as usize];
+            let mask48 = (1u64 << 48u64) - 1u64;
+            let r = (u64::cast_from(r4) + (u64::cast_from(pip8) << 24u64)) & mask48;
+            let sq = (r * r) & mask48;
+            let cu = (sq * r) & mask48;
+            let slo = u32::cast_from(sq & 0xFFFF_FFFFu64);
+            let shi = u32::cast_from(sq >> 32u64);
+            let clo = u32::cast_from(cu & 0xFFFF_FFFFu64);
+            let chi = u32::cast_from(cu >> 32u64);
+            let mut m = 0u64;
+            #[unroll]
+            for j in 0..8u32 {
+                m |= (1u64 << u64::cast_from(dig2(slo, shi, j)))
+                    | (1u64 << u64::cast_from(dig2(clo, chi, j)));
+            }
+            ok = m.count_ones() == 16u32;
+        }
+        // the lane's entry: its certified root, unless the split emulation takes it out of the ballot
+        let mut put = ok;
+        if comptime!(emul) {
+            put = ok && !((fault & 32768u32) != 0u32 && UNIT_POS_PLANE != 0u32);
+        }
+        let b = plane_ballot(put);
+        let l = UNIT_POS_PLANE;
+        let lo = select(l >= 32u32, 0xFFFF_FFFFu32, (1u32 << min(l, 31u32)) - 1u32);
+        let mut r = (b[0usize] & lo).count_ones();
+        let mut n = b[0usize].count_ones();
+        if comptime!(w > 32) {
+            let hi = select(l >= 32u32, (1u32 << (l & 31u32)) - 1u32, 0u32);
+            r += (b[1usize] & hi).count_ones();
+            n += b[1usize].count_ones();
+        }
+        let mut base0 = 0u32;
+        if l == 0u32 && n > 0u32 {
+            base0 = cnt[0usize].fetch_add(n);
+        }
+        let base = plane_sum(base0); // only lane 0 holds it
+        if put {
+            let slot = base + r;
+            if slot < cap {
+                out[slot as usize] = r4;
+            }
+        }
+        if ok {
+            sh[1usize].fetch_add(1u32);
+        }
+        let ex = plane_sum(select(live, 1u32, 0u32));
+        if UNIT_POS_PLANE == 0u32 {
+            sh[0usize].fetch_add(ex);
+        }
+        sync_cube();
+        if UNIT_POS_X == 0u32 {
+            acc8[0usize].fetch_add(1u32);
+            acc8[1usize].fetch_add(sh[0usize].load());
+            acc8[2usize].fetch_add(sh[1usize].load());
+        }
     }
 
     /// The histogram pass also appends each parent's record and key to a compact list (one
@@ -2585,7 +2679,7 @@ struct SliceHead {
     host_tops: Option<u32>,
     /// Every launch batch of the slice was queued (the probe and children laws hold only then).
     full: bool,
-    /// The roots `hist2` examined: every depth-4 root.
+    /// The roots `hist2` examined: every depth-4 root, or a shared depth-8 list's length.
     h2n: u32,
 }
 
@@ -2598,9 +2692,25 @@ struct DevPrep {
     h2n: u32,
 }
 
+/// The parents' shared depth-8 lists of a field: one per value of digits 4–7 (`keys`), the roots whose
+/// depth-8 ancestor is valid (`anc8_kernel`), with their lengths (read once per field).
+#[derive(Default)]
+struct AncLists {
+    keys: Vec<u32>,
+    lens: Vec<u32>,
+    lists: Vec<Handle>,
+    /// The last build: lists and roots listed (tests, benches).
+    last: (usize, u64),
+}
+
+/// Most shared depth-8 lists held at once (one per value of digit 4 of a `(4, 8, 5)` field), and each
+/// one's capacity in roots (a longer list is an error of the field; ~22 % of the 9.3M roots are listed).
+const ANC_LISTS: usize = 64;
+const ANC_CAP: u32 = 3_400_000;
+
 /// The device side: kernels compiled for one plane width, buffers allocated
 /// once and reused by every slice.
-// independent switches (the check's ballot, the prefilter form, the tests' split emulation)
+// independent switches (the check's ballot, the prefilter form, parent sharing, the tests' split emulation)
 #[allow(clippy::struct_excessive_bools)]
 pub struct GpuJoin<R: Runtime> {
     client: ComputeClient<R>,
@@ -2650,12 +2760,15 @@ pub struct GpuJoin<R: Runtime> {
     watch: Mutex<(Option<u64>, Option<(u64, u64)>)>,
     /// fault-injection bits; 0 in production (only the audit tests set it).
     pub(crate) fault: u32,
-    /// The kernels compiled with the split-plane fault emulation (`SPLIT_FAULTS`; a comptime value of `g2_kernel`
-    /// and `expand_kernel`): false in every production path, set only by the tests
+    /// The kernels compiled with the split-plane fault emulation (`SPLIT_FAULTS`; a comptime value of `g2_kernel`,
+    /// `anc8_kernel` and `expand_kernel`): false in every production path, set only by the tests
     /// ([`GpuJoin::set_split_emulation`]). The faults it emulates therefore prove that the host's checks fire on
     /// the kernels built with it; the production kernels are the same source with those blocks compiled out (the
     /// fault tests assert that the two builds give equal counts and accounts without a fault).
     emul: bool,
+    /// Share the parents' root pass across digit 8 inside a field ([`GpuJoin::set_parent_sharing`], on).
+    share8: bool,
+    anc: Mutex<AncLists>,
 }
 
 /// Host-side fault bits (the kernel bits are documented at `g2_kernel`'s `fault`).
@@ -2682,6 +2795,13 @@ pub(crate) const F_SLABCNT: u32 = 2048;
 pub(crate) const F_SKIP_TOPS: u32 = 4096;
 #[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_DROP_PARENT: u32 = 8192;
+/// The shared depth-8 pass (`anc8_kernel`) not launched.
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const F_SKIP_ANC: u32 = 16384;
+/// `anc8`: certified roots outside lane 0 leave the plane's ballot, as lanes split from lane 0's after a branch
+/// would (their entries lost, the ballot's counts consistent).
+#[allow(dead_code)] // set by the audit's tests only
+pub(crate) const F_ANC_SPLIT: u32 = 32768;
 /// `expand`: lanes other than lane 0 with survivors in slabs s = 0 mod 7 leave the plane's scan, as lanes split
 /// from lane 0's after a branch would (their entries lost, the scan's count consistent).
 #[allow(dead_code)] // set by the audit's tests only
@@ -2693,7 +2813,7 @@ pub(crate) const F_SLAB_SPLIT: u32 = 131_072;
 /// The faults that model a split plane. Their emulation is compiled into the kernels only on a test's request
 /// ([`GpuJoin::set_split_emulation`]); production's kernels carry the per-lane counts these faults exercise and
 /// none of the emulation.
-pub(crate) const SPLIT_FAULTS: u32 = F_EXP_SPLIT | F_SLAB_SPLIT | F_T2_BIT;
+pub(crate) const SPLIT_FAULTS: u32 = F_ANC_SPLIT | F_EXP_SPLIT | F_SLAB_SPLIT | F_T2_BIT;
 /// (tests, emulation build only) the phase-2 transpose sets one spurious bit per round (`g2_kernel`).
 #[allow(dead_code)] // set by tests only
 pub(crate) const F_T2_BIT: u32 = 1 << 19;
@@ -2871,10 +2991,115 @@ impl<R: Runtime> GpuJoin<R> {
             l5: e(4 << 21),
             l5cur: Mutex::new(None),
             watch: Mutex::new((None, None)),
+            share8: true,
+            anc: Mutex::new(AncLists::default()),
             fault: 0,
             emul: false,
             client,
         })
+    }
+
+    /// Share the parents' root pass across digit 8 inside a field: when a field's slices take at most
+    /// 64 values of digits 4–7, each of them several times (a `(4, 8, 5)` field: 64 values, 64 slices each), the
+    /// roots valid to depth 8 are listed once per value (`anc8_kernel`, at the field's start, one
+    /// synchronisation) and each slice's `hist2` runs over its list instead of every root. Exact by containment
+    /// (see `anc8_kernel`). On by default (−3.1 % per (4, 8, 5) field on an RTX 3080).
+    pub fn set_parent_sharing(&mut self, on: bool) {
+        self.share8 = on;
+    }
+
+    /// Build the shared depth-8 lists for `keys` (digits 4–7), synchronise, and check their accounts.
+    fn build_anc(&self, keys: &[u32]) -> Result<()> {
+        ensure!(
+            keys.len() <= ANC_LISTS,
+            "middle-out: {} depth-8 lists",
+            keys.len()
+        );
+        let mut st = self.anc.lock().expect("anc");
+        st.keys.clear();
+        st.lens.clear();
+        while st.lists.len() < keys.len() {
+            let h = self.client.empty(ANC_CAP as usize * 4);
+            st.lists.push(h);
+        }
+        let nroots = self.roots.len() as u32;
+        let mut hs = Vec::new();
+        for (j, &k) in keys.iter().enumerate() {
+            let cnt = self.mk(vec![0u32]);
+            let acc8 = self.mk(vec![0u32; 4]);
+            if self.fault & F_SKIP_ANC == 0 {
+                unsafe {
+                    prep::anc8_kernel::launch_unchecked::<R>(
+                        &self.client,
+                        CubeCount::Static(nroots.div_ceil(NT), 1, 1),
+                        CubeDim::new_1d(NT),
+                        ArrayArg::from_raw_parts(self.r4h.clone(), nroots as usize),
+                        ArrayArg::from_raw_parts(st.lists[j].clone(), ANC_CAP as usize),
+                        ArrayArg::from_raw_parts(cnt.clone(), 1),
+                        nroots,
+                        k,
+                        ANC_CAP,
+                        self.fault,
+                        ArrayArg::from_raw_parts(acc8.clone(), 4),
+                        self.w,
+                        self.emul,
+                    );
+                }
+            }
+            hs.push((cnt, acc8));
+        }
+        cubecl::future::block_on(self.client.sync()).map_err(|e| anyhow!("sync: {e:?}"))?;
+        let mut lens = Vec::new();
+        for (j, (cnt, acc8)) in hs.iter().enumerate() {
+            let n = self.rd(cnt)?[0];
+            let a = self.rd(acc8)?;
+            let k = keys[j];
+            ensure!(
+                a[3] == 0,
+                "middle-out: anc8 (digits 4-7 {k}): plane errors {}",
+                a[3]
+            );
+            ensure!(
+                a[0] == nroots.div_ceil(NT),
+                "middle-out: anc8 (digits 4-7 {k}): cubes done: {}, want {} (account {a:?})",
+                a[0],
+                nroots.div_ceil(NT)
+            );
+            ensure!(
+                a[1] == nroots,
+                "middle-out: anc8 (digits 4-7 {k}): roots examined: {}, want {nroots}",
+                a[1]
+            );
+            ensure!(
+                a[2] == n,
+                "middle-out: anc8 (digits 4-7 {k}): roots certified {} = listed {n}",
+                a[2]
+            );
+            ensure!(
+                n > 0 && n <= ANC_CAP,
+                "middle-out: anc8 (digits 4-7 {k}): {n} roots listed (capacity {ANC_CAP})"
+            );
+            lens.push(n);
+        }
+        st.last = (keys.len(), lens.iter().map(|&x| u64::from(x)).sum());
+        st.keys = keys.to_vec();
+        st.lens = lens;
+        Ok(())
+    }
+
+    /// The last build of shared lists: (lists, roots listed in all).
+    pub fn parent_sharing_last(&self) -> (usize, u64) {
+        self.anc.lock().expect("anc").last
+    }
+
+    /// The shared list for a slice (digits 4–7 of `pip`), if one is built: (handle, length).
+    fn anc_for(&self, pip: u64) -> Option<(Handle, u32)> {
+        let st = self.anc.lock().expect("anc");
+        let k = (pip & 0xFF_FFFF) as u32;
+        st.keys
+            .iter()
+            .position(|&x| x == k)
+            .map(|j| (st.lists[j].clone(), st.lens[j]))
     }
 
     /// The depth-4 roots the device holds (for the host's tops and key).
@@ -2947,7 +3172,7 @@ impl<R: Runtime> GpuJoin<R> {
     /// Queue a slice with its tops made on the device; `rankh` its 8 key
     /// digits (uploaded once per field).
     fn queue_dev(&self, pip: u64, rankh: &Handle, cnt: &Handle, out: &mut Vec<Ticket>) {
-        let dp = self.queue_dev_prep(pip, rankh);
+        let dp = self.queue_dev_prep(pip, rankh, true);
         let nt = self.caps.tops as usize;
         for bi in 0..self.batches.len() {
             let mut t = self.queue_batch(pip, nt, &dp.sb, bi, cnt, &dp.acc, true, true);
@@ -2968,7 +3193,7 @@ impl<R: Runtime> GpuJoin<R> {
     }
 
     /// Device tops and parents of a slice; its buffers and top status.
-    fn queue_dev_prep(&self, pip: u64, rankh: &Handle) -> DevPrep {
+    fn queue_dev_prep(&self, pip: u64, rankh: &Handle, shared: bool) -> DevPrep {
         let nt = self.caps.tops as usize;
         let c = &self.client;
         let a = |h: &Handle, n: usize| unsafe { ArrayArg::from_raw_parts(h.clone(), n) };
@@ -3074,7 +3299,8 @@ impl<R: Runtime> GpuJoin<R> {
                 a(&acc, ACC_WORDS),
             );
         }
-        let h2n = self.queue_parents(pip, rankh, &acc);
+        let src = if shared { self.anc_for(pip) } else { None };
+        let h2n = self.queue_parents(pip, rankh, &acc, src);
         DevPrep {
             sb: SliceBufs {
                 tmh,
@@ -3100,10 +3326,13 @@ impl<R: Runtime> GpuJoin<R> {
         rank: &[u32; 8],
         max_batches: usize,
     ) -> Result<(DevCounts, Vec<u128>, Vec<(u32, u64)>)> {
-        Ok(self.run_slice_dev_with(pip, rank, max_batches, false)?.0)
+        Ok(self
+            .run_slice_dev_with(pip, rank, max_batches, false, false)?
+            .0)
     }
 
-    /// [`GpuJoin::run_slice_dev`]. With `probe`, each batch's check runs in production's
+    /// [`GpuJoin::run_slice_dev`]; with `shared`, the parents from the shared depth-8 list of the slice's digits
+    /// 4–7 when one is built (tests: `build_anc` first). With `probe`, each batch's check runs in production's
     /// probe mode ([`crate::cubecl_join::CHECK_PROBE`]) into a buffer of the batch's list length instead of the
     /// join's nice buffer, and the n it rebuilt are returned as well (unsorted), and then in its gated mode
     /// ([`crate::cubecl_join::CHECK_GATED`]), whose four words per entry (distinct digits, the gate, the digit mask)
@@ -3114,6 +3343,7 @@ impl<R: Runtime> GpuJoin<R> {
         pip: u64,
         rank: &[u32; 8],
         max_batches: usize,
+        shared: bool,
         probe: bool,
     ) -> Result<(
         (DevCounts, Vec<u128>, Vec<(u32, u64)>),
@@ -3128,7 +3358,7 @@ impl<R: Runtime> GpuJoin<R> {
             acc,
             l5n,
             h2n,
-        } = self.queue_dev_prep(pip, &rankh);
+        } = self.queue_dev_prep(pip, &rankh, shared);
         let nt = self.caps.tops as usize;
         let mut tk = Vec::new();
         let mut v = Vec::new();
@@ -3302,7 +3532,7 @@ impl<R: Runtime> GpuJoin<R> {
             );
         }
         let acc = self.mk(vec![0u32; ACC_WORDS]);
-        self.queue_parents(st.pip, &rankh, &acc);
+        self.queue_parents(st.pip, &rankh, &acc, None);
         Ok((
             SliceBufs {
                 tmh,
@@ -3316,11 +3546,18 @@ impl<R: Runtime> GpuJoin<R> {
 
     /// Queue the slice's parents (histogram, scan, scatter, per-bucket sort;
     /// the `prep` kernels); `hist2` over every depth-4
-    /// root. Returns the roots `hist2` examines.
-    fn queue_parents(&self, pip: u64, rankh: &Handle, acc: &Handle) -> u32 {
+    /// root, or over a shared depth-8 list `src`. Returns the roots
+    /// `hist2` examines.
+    fn queue_parents(
+        &self,
+        pip: u64,
+        rankh: &Handle,
+        acc: &Handle,
+        src: Option<(Handle, u32)>,
+    ) -> u32 {
         let c = &self.client;
         let np = self.caps.parents as usize;
-        let (r4h, nroots) = (self.r4h.clone(), self.roots.len() as u32);
+        let (r4h, nroots) = src.unwrap_or_else(|| (self.r4h.clone(), self.roots.len() as u32));
         let a = |h: &Handle, n: usize| unsafe { ArrayArg::from_raw_parts(h.clone(), n) };
         unsafe {
             prep::hist2_kernel::launch_unchecked::<R>(
@@ -4008,7 +4245,8 @@ pub(crate) fn sample_compare<R: Runtime>(
             cpu.1
         );
     }
-    let ((dc, list, _), mut rebuilt, gated) = gj.run_slice_dev_with(pip, rank, usize::MAX, true)?;
+    let ((dc, list, _), mut rebuilt, gated) =
+        gj.run_slice_dev_with(pip, rank, usize::MAX, false, true)?;
     let mut got = list.clone();
     got.sort_unstable();
     rebuilt.sort_unstable();
@@ -4176,6 +4414,23 @@ fn field_run<R: Runtime>(
     // the key from the field's first slice on the host (it only orders the parents: any key is exact)
     let rank = slice_tops(pips[0], gj.roots()).rank;
     if opt.device_tops {
+        // the parents' shared depth-8 lists, when the field's slices repeat their digits 4-7
+        gj.anc.lock().expect("anc").keys.clear();
+        if gj.share8 {
+            let mut keys: Vec<u32> = Vec::new();
+            for &p in &pips {
+                let k = (p & 0xFF_FFFF) as u32;
+                if !keys.contains(&k) {
+                    keys.push(k);
+                    if keys.len() > ANC_LISTS {
+                        break;
+                    }
+                }
+            }
+            if keys.len() <= ANC_LISTS && keys.len() < pips.len() {
+                gj.build_anc(&keys)?;
+            }
+        }
         host_wait = t0.elapsed().as_secs_f64();
         let rankh = gj.mk(rank.to_vec());
         let mut done = 0usize;
@@ -4246,6 +4501,7 @@ fn field_run<R: Runtime>(
         res?;
     }
     let field_s = t0.elapsed().as_secs_f64();
+    gj.anc.lock().expect("anc").keys.clear();
     // the field's nice numbers, before the sampled slice runs again
     let nice_all = gj.nice()?;
     let mut nice = nice_all;
@@ -4421,6 +4677,97 @@ mod tests {
                 );
                 assert_eq!(dc.checked, got.len() as u64);
                 assert!(rebuilt == got, "the check's n differ from the survivors");
+            }};
+        }
+        match &ctx {
+            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go!(client.clone()),
+            #[cfg(feature = "cubecl-cuda")]
+            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go!(client.clone()),
+            #[allow(unreachable_patterns)]
+            _ => panic!("unsupported runtime"),
+        }
+    }
+
+    /// The parents' root pass shared across digit 8 (`set_parent_sharing`): the first `MIDOUT_SHARE_SLICES`
+    /// (128) slices of a `(4, 8, 5)` field (64 values of digit 4 × 2 of digit 8: every depth-8 list serves two
+    /// slices), one slice per group, give every slice's counts (kept included: same key) equal with and without
+    /// sharing; with sharing on, each fault is loud (`F_SKIP_ANC` new; `F_SKIP_MAIN`, `F_SKIP_TOPS`,
+    /// `F_DROP_PROBE`, `F_DROP_PARENT` as without sharing), and a clean run after each gives the clean counts.
+    #[cfg(feature = "midout-box-tests")]
+    #[test]
+    #[ignore = "needs a GPU (MIDOUT_CUDA=1 for the CUDA runtime)"]
+    fn field_parent_sharing_is_exact_and_loud() {
+        let ctx = device().expect("a device");
+        let tn: u128 = std::env::var("MIDOUT_485_T")
+            .ok()
+            .map_or(77_777, |s| s.parse().unwrap());
+        let nsl: usize = std::env::var("MIDOUT_SHARE_SLICES")
+            .ok()
+            .map_or(128, |s| s.parse().unwrap());
+        let classes: u32 = std::env::var("MIDOUT_CLASSES")
+            .ok()
+            .map_or(63, |s| s.parse().unwrap());
+        let cn = Coord::with_digits(64, 4, 8, 5).unwrap();
+        let (q, vs) = (cn.quantum(), cn.start() + tn * cn.quantum());
+        macro_rules! go {
+            ($client:expr) => {{
+                let mut gj = GpuJoin::new($client, Caps::b64(classes)).unwrap();
+                gj.set_parent_sharing(false);
+                let opt1 = GpuOptions { group: 1, host_threads: 1, device_tops: true, cpu_check: false, cpu_threads: 0 };
+                let opt16 = GpuOptions { group: 16, ..opt1 };
+                let (o0, r0) = search_field_groups(&gj, &cn, vs, q, opt1, 0..nsl).unwrap();
+                gj.set_parent_sharing(true);
+                let (o1, r1) = search_field_groups(&gj, &cn, vs, q, opt1, 0..nsl).unwrap();
+                let (nl, listed) = gj.parent_sharing_last();
+                println!(
+                    "{nsl} slices of (4, 8, 5) field {tn}: {nl} depth-8 lists, {listed} roots listed ({:.1} % of {} per list)",
+                    100.0 * listed as f64 / (nl as f64 * gj.roots().len() as f64),
+                    gj.roots().len()
+                );
+                assert!(nl >= 1 && nl < nsl);
+                assert_eq!(r0.len(), r1.len());
+                for ((p0, c0), (p1, c1)) in r0.iter().zip(&r1) {
+                    assert_eq!(p0, p1);
+                    // every count (the audit's maxima, e.g. slabs, depend on the order of atomics: not compared)
+                    let k = |c: &DevCounts| {
+                        (c.children, c.chunks, c.flat, c.kept, c.survivors, c.checked, c.slices, c.tops, c.tested)
+                    };
+                    assert_eq!(k(c0), k(c1), "slice {p0:?}: shared parents differ: {c0:?} vs {c1:?}");
+                }
+                assert_eq!((o0.survivors, o0.checked, o0.slices), (o1.survivors, o1.checked, o1.slices));
+                println!("equal slice by slice with and without sharing: survivors {}, checked {}", o1.survivors, o1.checked);
+                // the split emulation build without a fault: production's build's counts, slice by slice
+                gj.set_split_emulation(true);
+                let (oe, re) = search_field_groups(&gj, &cn, vs, q, opt1, 0..nsl).unwrap();
+                assert_eq!(re.len(), r1.len());
+                for ((p0, c0), (p1, c1)) in re.iter().zip(&r1) {
+                    assert_eq!(p0, p1);
+                    let k = |c: &DevCounts| {
+                        (c.children, c.chunks, c.flat, c.kept, c.survivors, c.checked, c.slices, c.tops, c.tested)
+                    };
+                    assert_eq!(k(c0), k(c1), "slice {p0:?}: the split emulation build differs: {c0:?} vs {c1:?}");
+                }
+                assert_eq!((oe.survivors, oe.checked, oe.slices), (o1.survivors, o1.checked, o1.slices));
+                println!("split emulation build, no fault: equal slice by slice to production's build");
+                for (name, f) in [
+                    ("F_SKIP_ANC", F_SKIP_ANC),
+                    ("F_ANC_SPLIT", F_ANC_SPLIT),
+                    ("F_SKIP_MAIN", F_SKIP_MAIN),
+                    ("F_SKIP_TOPS", F_SKIP_TOPS),
+                    ("F_DROP_PROBE", F_DROP_PROBE),
+                    ("F_DROP_PARENT", F_DROP_PARENT),
+                ] {
+                    gj.set_split_emulation(f & SPLIT_FAULTS != 0);
+                    gj.set_fault(f);
+                    let r = search_field_groups(&gj, &cn, vs, q, opt16, 0..nsl);
+                    gj.set_fault(0);
+                    match r {
+                        Ok((o, _)) => panic!("{name}: silent (survivors {}, checked {})", o.survivors, o.checked),
+                        Err(e) => println!("{name}: loud: {e:#}"),
+                    }
+                    let (oc, _) = search_field_groups(&gj, &cn, vs, q, opt16, 0..nsl).unwrap();
+                    assert_eq!((oc.survivors, oc.checked), (o1.survivors, o1.checked), "{name}: clean rerun");
+                }
             }};
         }
         match &ctx {
@@ -4925,7 +5272,7 @@ mod tests {
                 let st = slice_tops(pip, gj.roots());
                 let rankh = gj.mk(st.rank.to_vec());
                 let cnt = gj.mk(vec![0u32; NCNT]);
-                let dp = gj.queue_dev_prep(pip, &rankh);
+                let dp = gj.queue_dev_prep(pip, &rankh, false);
                 let nt = gj.caps.tops as usize;
                 let mut hist = [0u64; 65];
                 let mut slabs: Vec<Vec<u32>> = Vec::new();
@@ -5007,6 +5354,8 @@ mod tests {
         classes: u32,
         /// Batches run per slice (`usize::MAX`: the whole slice; fewer: the classes of those batches only).
         batches: usize,
+        /// The parents from the shared depth-8 list of the slice's digits 4–7 (`anc8_kernel`).
+        share: bool,
         /// The tops made on the host (the host-tops path) instead of on the device.
         host_tops: bool,
         /// Compile for this plane width on any device, run, report and stop: only the generated code is wanted
@@ -5037,6 +5386,12 @@ mod tests {
                     if force_w.is_some() {
                         let st = slice_tops(pip, gj.roots());
                         let nb: usize = case.batches;
+                        // with MIDOUT_SHARE8=1 also the shared depth-8 pass (`anc8_kernel`); its plane check fails
+                        // under a forced width, so the slice then runs unshared (hist2 is the same kernel either way)
+                        if case.share {
+                            let ra = gj.build_anc(&[(pip & 0xFF_FFFF) as u32]);
+                            println!("COMPILE-ONLY W {} slice {pip}: anc8 {ra:?}", gj.w);
+                        }
                         let r = if case.host_tops {
                             gj.run_slice(&st).map(|x| x.0)
                         } else {
@@ -5066,7 +5421,14 @@ mod tests {
                     let (dc, mut got) = if case.host_tops {
                         gj.run_slice(&st).unwrap()
                     } else {
-                        let (dc, got, mut tops) = gj.run_slice_dev(pip, &st.rank, nb).unwrap();
+                        // MIDOUT_SHARE8=1: the parents from the shared depth-8 list of the slice's digits 4-7
+                        let share = case.share;
+                        if share {
+                            gj.build_anc(&[(pip & 0xFF_FFFF) as u32]).unwrap();
+                            let (_, n) = gj.anc_for(pip).unwrap();
+                            println!("slice {pip}: shared depth-8 list of {n} roots (of {})", gj.roots().len());
+                        }
+                        let (dc, got, mut tops) = gj.run_slice_dev_with(pip, &st.rank, nb, share, false).unwrap().0;
                         let mut htops: Vec<(u32, u64)> = st.thd.iter().copied().zip(st.tmask.iter().copied()).collect();
                         htops.sort_unstable();
                         tops.sort_unstable();
@@ -5111,6 +5473,7 @@ mod tests {
                 pips: vec![712_012_851],
                 classes: 4,
                 batches: 1,
+                share: false,
                 host_tops: false,
                 force_w: None,
                 prefilter: Some(form),
@@ -5118,8 +5481,24 @@ mod tests {
         }
     }
 
+    /// Tier (b): one slice's first batch with the parents from the shared depth-8 list (`anc8_kernel`), the
+    /// runtime's prefilter.
+    #[test]
+    #[ignore = "needs a GPU (lavapipe will do; MIDOUT_CUDA=1 for CUDA) and a minute"]
+    fn cubecl_midout_shared_parents_slice_part_equals_cpu() {
+        slices_equal_cpu(&SliceCase {
+            pips: vec![712_012_851],
+            classes: 4,
+            batches: 1,
+            share: true,
+            host_tops: false,
+            force_w: None,
+            prefilter: None,
+        });
+    }
+
     /// Tier (c): [`slices_equal_cpu`] from the environment: `MIDOUT_GPU_SLICES` (comma list of digit-4..8 values,
-    /// default 712012851), `MIDOUT_CLASSES` (63), `MIDOUT_BATCHES` (all), `MIDOUT_HOST_TOPS`,
+    /// default 712012851), `MIDOUT_CLASSES` (63), `MIDOUT_BATCHES` (all), `MIDOUT_SHARE8=1`, `MIDOUT_HOST_TOPS`,
     /// `MIDOUT_FORCE_W` (the compile-only path), `MIDOUT_PREFILTER` (`32` or `24`; default the runtime's).
     #[cfg(feature = "midout-box-tests")]
     #[test]
@@ -5134,6 +5513,7 @@ mod tests {
                 .collect(),
             classes: env("MIDOUT_CLASSES").map_or(63, |s| s.parse().unwrap()),
             batches: env("MIDOUT_BATCHES").map_or(usize::MAX, |s| s.parse().unwrap()),
+            share: env("MIDOUT_SHARE8").is_some_and(|x| x == "1"),
             host_tops: env("MIDOUT_HOST_TOPS").is_some(),
             force_w: env("MIDOUT_FORCE_W").map(|x| x.parse().unwrap()),
             prefilter: match env("MIDOUT_PREFILTER").as_deref() {
