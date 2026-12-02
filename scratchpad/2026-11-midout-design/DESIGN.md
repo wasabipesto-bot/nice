@@ -2,8 +2,10 @@
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and has
 seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-server` at its final
-head `02b1916a` (2026-12-02: `dev/mo-mode` `7f210a01`, `main` `4c4432fa` merged in, the server side and two rounds
-of fixes after review; every file:line below is at that head; the same tree is cut into 19 branches for review, §11)
+head `8fa1b88d` (2026-12-02: `dev/mo-mode` `7f210a01`, `main` `4c4432fa` merged in, the server side and two rounds
+of fixes after review, then one commit of wording and changelog on `02b1916a` that changes no behaviour: comments,
+one help string, the names of two test constants and two tests; every file:line below holds at both; the
+measurements were made at `02b1916a` or earlier and say so; the tree is cut into stacked branches for review, §11)
 and the measurements recorded beside it. The open decisions are not repeated here; they are in
 `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and the answers already given in `DECIDED.md`
 beside it.*
@@ -1163,7 +1165,8 @@ head `02b1916a` 28,201 in 50 [measured by `git diff --stat`].
 
 ## 11. Where the code is, and how to run it
 
-**Branch** `dev/mo-server` on the fork `wasabipesto-bot/nice`, head `02b1916a` (2026-12-02): `dev/mo-mode` at
+**Branch** `dev/mo-server` on the fork `wasabipesto-bot/nice`, head `8fa1b88d` (2026-12-02; `02b1916a` plus one
+commit of wording and changelog, 8 files, 33 lines added and 43 removed, no behaviour changed): `dev/mo-mode` at
 `7f210a01` (the join and the client mode, on the cleanup `dev/mo-clean` `66305ada`), `main` at `4c4432fa` merged in
 (`5cdb1746`), fourteen commits of the server side, one of them CI-only (`c8f77cea..09f1c641`), then the two client
 fixes of the card run merged (`74b11cd7`) and three commits of the second fix round (`..02b1916a`); worktree
