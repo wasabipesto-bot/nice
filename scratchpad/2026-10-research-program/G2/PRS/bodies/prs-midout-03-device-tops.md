@@ -41,8 +41,16 @@ slice they run.
   segment bounds equal the host's, after the accounts were checked.
 - The same test is in CI's lavapipe job (WGSL and SPIR-V). It has not been run on lavapipe outside CI, and has
   not been run on Metal.
-- `<filled after verification>`: `just lint` clean; workspace tests; `nice_common --features gpu --lib`; and
-  `nice_client` built with `gpu` and with `gpu,cubecl-spirv`.
+- On the same Linux x86_64 machine (Rust 1.100.0):
+  - `just lint` is clean;
+  - `cargo test --release` over the workspace passes 261 tests;
+  - `cargo test --release -p nice_common --features gpu --lib` passes 293 tests (2 more than before; the new
+    device test is ignored there);
+  - clippy `-D warnings` is clean on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with
+    `cubecl-spirv`;
+  - `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`.
+
+  The test builds ran with LTO off.
 
 ### Not in this PR
 

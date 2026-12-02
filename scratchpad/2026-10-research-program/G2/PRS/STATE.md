@@ -17,9 +17,23 @@ Relay state; read with `README.md` (what "done" means) and `BRIEF-1.md`. Times U
 
 | # | branch | head | parent | files | +/− lines | run on it, where | body |
 |---|---|---|---|---|---|---|---|
-| — | base `origin/main` | `4c4432fa` | — | — | — | eventeo: see log (baseline counts) | — |
+| — | base `origin/main` | `4c4432fa` | — | — | — | eventeo `runs/base`: lint ok; workspace tests 233 pass; gpu lib 263 pass (66 ignored); builds ok | — |
+| 01 | `prs/midout-01-coord` | `29f3caef` | base | lib.rs, midout/mod.rs, coord.rs | +666 | eventeo `runs/b01` 09:24–09:34: lint ok; workspace 241 pass; gpu lib 271 pass; builds `gpu`, `gpu,cubecl-spirv` ok | drafted |
+| 02 | `prs/midout-02-cpu-reference` | `c2f9de82` | 01 | Cargo.toml, mod.rs, arith.rs, mask.rs, cpu.rs | +1887/−2 | eventeo `runs/b02` 09:34–09:45: lint ok; workspace 261; gpu lib 291; builds ok | drafted |
+| 03 | `prs/midout-03-device-tops` | `240e7c5f` | 02 | mod.rs, gpu.rs (1,192 lines) | +1202/−1 | eventeo `runs/b03` 09:46–09:55: lint ok; workspace 261; gpu lib 293 (67 ign.); builds ok. `runs/c03c`: clippy -D warnings lib+tests with `cubecl-cuda,midout-box-tests` and `cubecl-spirv` ok. `runs/d03` 09:29: `cubecl_midout_device_tops_equal_host` on the RTX 3060, CUDA ok and Vulkan/SPIR-V ok (3 slices, 238,813 / 238,872 / 239,016 tops). Not run: lavapipe, Metal | drafted |
 
-(rows are added as each branch is cut and verified)
+All three are pushed to `fork` (new names; nothing force-pushed). Each branch is one fresh commit.
+
+**How each branch was verified (repeat for the next ones):** on ivory, commit; `git push
+ssh://claude@eventeo/home/claude/projects/nice <branch>:refs/heads/<branch>` (eventeo's clone; it fetches the fork
+over https and cannot see unpushed work); on eventeo `cd ~/research/prs && nohup ./verify.sh <branch> bNN &` (CPU,
+about 10–25 min; the worktree `.worktrees/prs` serves one run at a time, so queue with `until [ -e runs/bPREV/done
+]`). For device branches also `./chk2.sh <ref> cNN` (clippy of the device features, worktree `prs-chk`, target
+`t/prs-chk`), `./tbin.sh <ref> dNN` (test binaries `bin/dNN-{cuda,spirv}/t_box`) and `./dev.sh dNN <test path or
+filter>…` (waits for `keep-up.smoke` to go, runs each on the RTX 3060 through CUDA and through Vulkan). Push to the
+fork only after every run passes. **Do not force-push anywhere** (the harness refuses it even towards eventeo's
+clone): for a retry, push under a new ref name (`wip/prs-03b`, …). On eventeo, `wip/prs-03`, `-03b` and `-03c` are
+leftover refs from my compile rounds and can be ignored.
 
 ## Design of the cut
 
@@ -133,7 +147,19 @@ source's).
 
 ## What is left
 
-Everything from branch 01 on (see the log).
+Branches 04–19. **Next: 04 (one slice).** Start from `prs/midout-03-device-tops`. Following the map above, add to
+`gpu.rs` the source's `kernels`, `prep` (without `anc8_kernel`) and `post` modules, the slice path of `GpuJoin`
+(`with_width`, `queue_*`, `finish_group`, `check_slice`, `run_slice*`, `nice`), `DevCounts`, `Ticket`,
+`SliceHead`, the fault bits and the slice tests. Also add `audit.rs`'s slice-level part and `cubecl_join.rs`'s two
+`pub(crate)` constants, and restore the module docs and the `cpu.rs` `Counts` sentence. Delete 03's glue
+(`run_tops_dev`, `check_tops`, `cubecl_midout_device_tops_equal_host`). Without stops (08), sharing (06) or the
+`watch` field (05), each `self.stop`/`upto`/`shared` condition becomes unconditional or unshared. A useful check
+of 04: `git diff prs/midout-04… fork/dev/mo-server -- common/src/midout/gpu.rs` should contain only 05/06/07/08
+items. Then the device tests: tier (b) `cubecl_midout_*` and the 04 tests, on CUDA and Vulkan. The plan says
+**A4 also needs the RX 9070 XT at 64 lanes** (only the maintainer can grant demoux): record it as not run.
+
+Not yet decided, left to the next runner: whether the narrow `wgsl_dump_for_lint` test of 07 needs items that
+exist only after 06 (it compiles `anc8`; 07 comes after 06, so this is fine).
 
 ## Commands
 
@@ -147,5 +173,8 @@ bodies/prs-midout-NN-….md` (stacked PRs upstream need the parent branch upstre
 
 ## Log (newest first)
 
+- 09:56 runner 1 hands over. Source `dev/mo-server` still `02b1916a` (`git ls-remote` 09:56); `origin/main`
+  still `4c4432fa`. 01–03 cut, verified and pushed. eventeo left on, `keep-up.prs` kept for the successor, no
+  process of mine running there. Smoke hold `keep-up.smoke` was removed by its owner by 09:28.
 - 08:57 started; source `02b1916a`, base `4c4432fa`; worktrees made; eventeo hold file touched; baseline
   verification of `4c4432fa` started on eventeo 08:59 (`runs/base`).
