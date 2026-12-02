@@ -53,12 +53,14 @@ under `~/research/lean7/`; hold file `~/research/keep-up.lean7` while the effort
 | milestone | content | state |
 |---|---|---|
 | L0 | toolchain, Mathlib cache, package pinned to his commit, the theorem stated with the lemma skeleton (`sorry`s), builds | done 2026-12-02 04:01 UTC |
-| L1 | the bridge: `splits` as bijections; F as a normalised sum over them | |
-| L2 | the analytic lemmas: geometric sum, the dense-set bound, one pair's factor | |
-| L3 | the induction over far pairs; the split by the position of 0 | |
-| L4 | matching, the final inequality, `conj7_holds`; trivial bases | |
-| L5 | clean rebuild, axioms, the independent check, README, publication | |
+| L1 | the bridge: `splits` as bijections; F as a normalised sum over them | done 2026-12-02 04:10 UTC |
+| L2 | the analytic lemmas: geometric sum, the dense-set bound, one pair's factor | done 2026-12-02 04:14 UTC |
+| L3 | the induction over far pairs; the split by the position of 0 | done 2026-12-02 04:28 UTC |
+| L4 | matching, the final inequality, `conj7_holds`; trivial bases | done 2026-12-02 04:38 UTC (no sorry; axioms propext, Classical.choice, Quot.sound) |
+| L5 | clean rebuild, axioms, the independent check, README, publication | partly: own clean rebuild from a fresh clone, axioms, package README done 04:42 UTC; independent check and publication open |
 
 Log (newest first):
+- 2026-12-02 04:47 UTC: **the director's own clean rebuild** on eventeo from the mirrored sources (`~/research/lean7/verify-director`): `Build completed successfully (18273 jobs)`; `Conj7.conj7_holds : Niceness.conj7`; `depends on axioms: [propext, Classical.choice, Quot.sound]`; the dependency is checked out at `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` with a clean status, and its `Statements.lean`, `Basic.lean`, `Machine.lean` have the same sha256 as the clone read on 2026-12-02; no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`, macro or notation in the package; `conj7` is defined only in his `Statements.lean`. Items 1 and 2 of the definition of done confirmed. The independent check (item 3) started 04:44 UTC (`LEAN7/BRIEF-CHECK.md`).
+- 2026-12-02 04:42 UTC: runner L0 finished L1–L4: `conj7_holds : Niceness.conj7` proved with no `sorry`, `#print axioms` = [propext, Classical.choice, Quot.sound]; fresh-clone build OK on eventeo; package README written (commit `eae50bc`, mirrored in `pkg/`). c₀ = 100, C = 1024. Open: the independent check (DoD 3) and publication (DoD 5). Details in `NOTES.md`.
 - 2026-12-02 04:01 UTC: L0 done (runner L0): elan + v4.36.0 on eventeo, Mathlib cache, package `~/research/lean7/conj7` requiring Dan's repo by git at `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` with `subDir` (works), skeleton of 37 lemmas builds; constants c₀ = 100, C = 1024 (see `NOTES.md`).
 - 2026-12-02 03:46 UTC: plan written; eventeo woken and held; first formaliser briefed (`LEAN7/BRIEF-L0.md`).

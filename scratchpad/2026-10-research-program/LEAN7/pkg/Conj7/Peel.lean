@@ -113,12 +113,142 @@ lemma sum_emb_two (n : ℕ) (H : (Fin n ↪ D) → ℝ) (g : D → D → ℝ) :
   simp_rw [h2, ← Finset.mul_sum]
   rw [sum_compl_range e (fun x => ∑ y ∈ ((univ.map e)ᶜ).erase x, g x y)]
 
+section StageA
+
+variable {N m : ℕ} (h : 2 * m ≤ N) (val : D → ℝ) (w : Fin N → ℝ)
+
+lemma pL_ne_pR (j j' : Fin m) : pL h j ≠ pR h j' := by
+  intro e; have := congrArg Fin.val e; simp [pL, pR] at this; omega
+
+lemma pL_inj {j j' : Fin m} (e : pL h j = pL h j') : j = j' := by
+  have := congrArg Fin.val e; simp [pL] at this; exact Fin.ext (by omega)
+
+lemma pR_inj {j j' : Fin m} (e : pR h j = pR h j') : j = j' := by
+  have := congrArg Fin.val e; simp [pR] at this; exact Fin.ext (by omega)
+
+/-- `A_j`. -/
+noncomputable def Ap (t : Fin N ↪ D) (j : Fin m) : ℝ :=
+  val (t (pL h j)) * w (pL h j) + val (t (pR h j)) * w (pR h j)
+
+/-- `B_j`. -/
+noncomputable def Bp (t : Fin N ↪ D) (j : Fin m) : ℝ :=
+  val (t (pR h j)) * w (pL h j) + val (t (pL h j)) * w (pR h j)
+
+/-- The averaged pair factor `(e(A_j) + e(B_j))/2`. -/
+noncomputable def cp (t : Fin N ↪ D) (j : Fin m) : ℂ :=
+  (ee (Ap h val w t j) + ee (Bp h val w t j)) / 2
+
+/-- The pairs below `J`. -/
+def lowJ (J : ℕ) : Finset (Fin m) := univ.filter (fun j => (j : ℕ) < J)
+
+/-- The phase with the first `J` pairs removed. -/
+noncomputable def Phi (J : ℕ) (t : Fin N ↪ D) : ℝ :=
+  (∑ c, val (t c) * w c) - ∑ j ∈ lowJ (m := m) J, Ap h val w t j
+
+/-- Swap the two coordinates of pair `j₀`. -/
+noncomputable def swapE (j₀ : Fin m) : (Fin N ↪ D) ≃ (Fin N ↪ D) :=
+  Equiv.embeddingCongr (Equiv.swap (pL h j₀) (pR h j₀)) (Equiv.refl D)
+
+lemma swapE_apply (j₀ : Fin m) (t : Fin N ↪ D) (c : Fin N) :
+    swapE h j₀ t c = t (Equiv.swap (pL h j₀) (pR h j₀) c) := by
+  simp [swapE, Equiv.embeddingCongr]
+
+lemma Ap_swapE_ne {j₀ j : Fin m} (hj : j ≠ j₀) (t : Fin N ↪ D) :
+    Ap h val w (swapE h j₀ t) j = Ap h val w t j := by
+  have h1 : Equiv.swap (pL h j₀) (pR h j₀) (pL h j) = pL h j :=
+    Equiv.swap_apply_of_ne_of_ne (fun e => hj (pL_inj h e)) (pL_ne_pR h j j₀)
+  have h2 : Equiv.swap (pL h j₀) (pR h j₀) (pR h j) = pR h j :=
+    Equiv.swap_apply_of_ne_of_ne (fun e => pL_ne_pR h j₀ j e.symm) (fun e => hj (pR_inj h e))
+  simp only [Ap, swapE_apply, h1, h2]
+
+lemma Ap_swapE_self (j₀ : Fin m) (t : Fin N ↪ D) :
+    Ap h val w (swapE h j₀ t) j₀ = Bp h val w t j₀ := by
+  simp only [Ap, Bp, swapE_apply, Equiv.swap_apply_left, Equiv.swap_apply_right]
+
+lemma tot_swapE (j₀ : Fin m) (t : Fin N ↪ D) :
+    ∑ c, val (swapE h j₀ t c) * w c =
+      (∑ c, val (t c) * w c) - Ap h val w t j₀ + Bp h val w t j₀ := by
+  have key : ∑ c, (val (swapE h j₀ t c) * w c - val (t c) * w c) =
+      Bp h val w t j₀ - Ap h val w t j₀ := by
+    rw [Fintype.sum_eq_add (pL h j₀) (pR h j₀) (pL_ne_pR h j₀ j₀)]
+    · simp only [swapE_apply, Equiv.swap_apply_left, Equiv.swap_apply_right, Ap, Bp]; ring
+    · rintro c ⟨h1, h2⟩
+      rw [swapE_apply, Equiv.swap_apply_of_ne_of_ne h1 h2]; ring
+  rw [Finset.sum_sub_distrib] at key
+  linarith
+
+lemma lowJ_succ {J : ℕ} (hJ : J < m) :
+    lowJ (m := m) (J + 1) = insert ⟨J, hJ⟩ (lowJ (m := m) J) := by
+  ext j; simp [lowJ, Fin.ext_iff]; omega
+
+lemma not_mem_lowJ {J : ℕ} (hJ : J < m) : (⟨J, hJ⟩ : Fin m) ∉ lowJ (m := m) J := by
+  simp [lowJ]
+
+lemma Phi_swapE {J : ℕ} (hJ : J < m) (t : Fin N ↪ D) :
+    Phi h val w J (swapE h ⟨J, hJ⟩ t) = Phi h val w (J + 1) t + Bp h val w t ⟨J, hJ⟩ := by
+  have hs : ∑ j ∈ lowJ (m := m) J, Ap h val w (swapE h ⟨J, hJ⟩ t) j =
+      ∑ j ∈ lowJ (m := m) J, Ap h val w t j := by
+    refine Finset.sum_congr rfl (fun j hj => Ap_swapE_ne h val w ?_ t)
+    rintro rfl; exact not_mem_lowJ hJ hj
+  simp only [Phi]
+  rw [hs, tot_swapE, lowJ_succ hJ, Finset.sum_insert (not_mem_lowJ hJ)]
+  ring
+
+lemma Phi_succ {J : ℕ} (hJ : J < m) (t : Fin N ↪ D) :
+    Phi h val w J t = Phi h val w (J + 1) t + Ap h val w t ⟨J, hJ⟩ := by
+  simp only [Phi]
+  rw [lowJ_succ hJ, Finset.sum_insert (not_mem_lowJ hJ)]
+  ring
+
+lemma cp_swapE {J : ℕ} (hJ : J < m) (t : Fin N ↪ D) :
+    ∏ j ∈ lowJ (m := m) J, cp h val w (swapE h ⟨J, hJ⟩ t) j = ∏ j ∈ lowJ (m := m) J, cp h val w t j := by
+  refine Finset.prod_congr rfl (fun j hj => ?_)
+  have hne : j ≠ ⟨J, hJ⟩ := by rintro rfl; exact not_mem_lowJ hJ hj
+  have hB : Bp h val w (swapE h ⟨J, hJ⟩ t) j = Bp h val w t j := by
+    have h1 : Equiv.swap (pL h ⟨J, hJ⟩) (pR h ⟨J, hJ⟩) (pL h j) = pL h j :=
+      Equiv.swap_apply_of_ne_of_ne (fun e => hne (pL_inj h e)) (pL_ne_pR h j _)
+    have h2 : Equiv.swap (pL h ⟨J, hJ⟩) (pR h ⟨J, hJ⟩) (pR h j) = pR h j :=
+      Equiv.swap_apply_of_ne_of_ne (fun e => pL_ne_pR h _ j e.symm) (fun e => hne (pR_inj h e))
+    simp only [Bp, swapE_apply, h1, h2]
+  simp only [cp, Ap_swapE_ne h val w hne, hB]
+
+/-- The swap identity after `J` pairs. -/
+lemma swap_identity (J : ℕ) (hJ : J ≤ m) :
+    ∑ t : Fin N ↪ D, ee (∑ c, val (t c) * w c) =
+      ∑ t : Fin N ↪ D, ee (Phi h val w J t) * ∏ j ∈ lowJ (m := m) J, cp h val w t j := by
+  induction J with
+  | zero => simp [Phi, lowJ]
+  | succ J ih =>
+    have hJ' : J < m := by omega
+    rw [ih (by omega)]
+    set S := ∑ t : Fin N ↪ D, ee (Phi h val w J t) * ∏ j ∈ lowJ (m := m) J, cp h val w t j
+    have hS : S = ∑ t : Fin N ↪ D, ee (Phi h val w J (swapE h ⟨J, hJ'⟩ t)) *
+        ∏ j ∈ lowJ (m := m) J, cp h val w (swapE h ⟨J, hJ'⟩ t) j :=
+      (Equiv.sum_comp (swapE h ⟨J, hJ'⟩)
+        (fun t => ee (Phi h val w J t) * ∏ j ∈ lowJ (m := m) J, cp h val w t j)).symm
+    have h2 : S = (S + S) / 2 := by ring
+    rw [h2]
+    nth_rewrite 2 [hS]
+    rw [← Finset.sum_add_distrib, Finset.sum_div]
+    refine Finset.sum_congr rfl (fun t _ => ?_)
+    rw [Phi_swapE h val w hJ' t, cp_swapE h val w hJ' t, Phi_succ h val w hJ' t, lowJ_succ hJ',
+      Finset.prod_insert (not_mem_lowJ hJ'), ee_add, ee_add]
+    simp only [cp]
+    ring
+
+end StageA
+
 /-- Stage A (the swap identity and the triangle inequality). -/
 theorem stageA {N m : ℕ} (h : 2 * m ≤ N) (val : D → ℝ) (w : Fin N → ℝ) :
     ‖∑ t : Fin N ↪ D, ee (∑ c, val (t c) * w c)‖ ≤
       ∑ t : Fin N ↪ D, ∏ j : Fin m,
         gpair (w (pL h j) - w (pR h j)) (val (t (pL h j))) (val (t (pR h j))) := by
-  sorry
+  rw [swap_identity h val w m le_rfl]
+  have hlow : lowJ (m := m) m = univ := by ext j; simp [lowJ]
+  rw [hlow]
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum (fun t _ => ?_))
+  rw [norm_mul, norm_ee, one_mul, norm_prod]
+  exact Finset.prod_le_prod₀ (fun j _ => norm_nonneg _) (fun j _ => pair_factor_le _ _ _ _)
 
 /-- Stage B: summing out the coordinates beyond the first `2m`. -/
 theorem stageB {N m : ℕ} (h : 2 * m ≤ N) (G : (Fin (2 * m) ↪ D) → ℝ) :

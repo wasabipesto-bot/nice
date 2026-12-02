@@ -78,19 +78,22 @@ b^(k-s)), phases w k := wph b s θ₁ θ₂ k. 𝒫 = embeddings σ : Fin b ↪ 
 
 ## Lemma table (file: name — status)
 
-| file | lemma | status |
-|---|---|---|
-| Basic | norm_ee, ee_add, ee_zero, ee_nat_mul | sorry |
-| Basic | gpair_nonneg, norm_one_add_le, pair_factor_le | sorry |
-| Basic | geom_bound, offdiag_re_sum, sum_sub_le, dense_bound | sorry |
-| Peel | sum_emb_restrict, sum_emb_two | sorry |
-| Peel | stageA, stageB, stageC | sorry |
-| Bridge | splitFourier_eq, phasesOutside_eq, norm_splitFourier_le_one | sorry |
-| Slice | sum_Pset_split, slice_sum, card_slice, card_Pset, slice_bound | sorry |
-| Matching | length_flat, flat_getElem_left/right, Valid.sublist | sorry |
-| Matching | matching_exists, not_mem_flat_slicePairs, length_slicePairs_of_not_mem, length_slicePairs_ge, ordering_exists | sorry |
-| Main | avg_bound, F_bound, main_large, outside_small, main_all | sorry |
-| Main | conj7_holds | proved from main_all |
+**All proved, no `sorry` anywhere (2026-12-02 04:38 UTC, commit `5368ebe`, README at `eae50bc`).**
+`Conj7/Check.lean` prints at build time:
+`Conj7.conj7_holds : Niceness.conj7` and
+`'Conj7.conj7_holds' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+`grep -rn "sorry\|admit\|native_decide\|implemented_by\|extern\|unsafe\|axiom" Conj7` finds nothing
+(apart from the word "axioms" in Check.lean's comment/command).
+A fresh `git clone` of the package + `lake exe cache get` + `lake build` succeeded on eventeo (04:41 UTC).
+
+| file | lemmas (all proved) |
+|---|---|
+| Basic (225 lines) | ee_eq, ee_re, ee_im, norm_ee, ee_add, ee_zero, ee_nat_mul, gpair_nonneg, norm_one_add_le, pair_factor_le, ee_int, ee_fract, normSq_ee_sub_one, sin_pi_ge, geom_bound, ee_mul_conj, offdiag_re_sum, sum_sub_le, dense_bound |
+| Bridge (286) | dig, dX, dY, toPair; ofDigits_map_range, dX_append_dY, dig_inj, perm_map_dig, mem_Pset, digits_fst/snd, toPair_mem, toPair_injOn, toPair_surjOn, phaseSum_eq, sum_Pset_eq, card_splits, **splitFourier_eq**, **phasesOutside_eq**, norm_splitFourier_le_one |
+| Peel (337) | lastEquiv (+ simp lemmas), range_lastEquiv_symm, sum_lastEquiv, sum_compl_range, card_compl_map, sum_emb_restrict, sum_emb_two; Ap/Bp/cp/Phi/swapE + swap lemmas, swap_identity, **stageA**, **stageB**, **stageC** |
+| Slice (199) | NL, slice, **sum_Pset_split**, rho_surj, toS, toT, sum_slice_eq, slice_sum, card_slice, card_Pset, **slice_bound** |
+| Matching (268) | flat (+ mem/length/getElem lemmas), Valid, Valid.sublist, fract_near, **matching_exists**, slicePairs (+3 lemmas), **ordering_exists** |
+| Main (195) | avg_bound, card_NL, cap, **F_bound**, main_large, outside_small, main_all, **conj7_holds** |
 
 ## Mathlib names and pitfalls (v4.36.0)
 
@@ -101,10 +104,30 @@ b^(k-s)), phases w k := wph b s θ₁ θ₂ k. 𝒫 = embeddings σ : Fin b ↪ 
   coordinate **0** (fst = e ∘ Fin.succ). For the last coordinate use
   `(finSuccEquivLast).embeddingCongr (Equiv.refl _)` then
   `Function.Embedding.optionEmbeddingEquiv` (Mathlib/Logic/Embedding/Set.lean).
+- `Finset.prod_le_prod` is now the ordered-monoid version; for real products of nonnegatives
+  use `Finset.prod_le_prod₀`.
+- `dif_pos`/`if_pos` etc. are deprecated in this Lean: use `dite_eq_left_of_eq_true (eq_true h)`,
+  `ite_eq_left_of_eq_true _ _ (eq_true h)` (and the `_right_of_eq_false` forms); `push_neg` is
+  deprecated in favour of `push Not`; `Fin.coe_pred` → `Fin.val_pred`.
+- In a `def` whose proof terms use section variables, the variables are not auto-included:
+  give such defs explicit binders (done for `toS`, `toT`).
+- Rewriting `phasesOutside` (classical decidability) needed `Finset.sum_fin_eq_sum_range`
+  rather than `Fin.sum_univ_eq_sum_range` to avoid instance-mismatch motives.
 - `Fin.castLEEmb`, `Fin.castSuccEmb`, `Fin.prod_univ_castSucc`, `Nat.descFactorial_succ`,
   `Nat.factorial_mul_descFactorial`, `Nat.descFactorial_self`, `Fintype.card_embedding_eq`,
   `Real.mul_le_sin` (2/π·x ≤ sin x on [0, π/2]), `Real.add_one_le_exp`, `geom_sum_eq`.
 
-## Next
+## Next (for the successor)
 
-(filled in at hand-over)
+The definition of done items 1, 2 and 4 are met by the package as it stands (item 4: the
+package `README.md`, mirrored in `pkg/README.md`). Remaining:
+- **Item 3, the independent check:** a fresh agent that did not write the proof clones the
+  package (from `LEAN7/pkg/` or eventeo `~/research/lean7/conj7`, git commit `eae50bc`), runs
+  `lake exe cache get && lake build`, reads `Conj7/Check.lean`'s output, greps the sources, and
+  compares `Niceness.conj7` at the pinned commit with the statement (the `#check` in
+  Check.lean type-ascribes `conj7_holds` to Dan's `Niceness.conj7` directly, so no restatement
+  exists to compare).
+- **Item 5, publication:** put the package on the fork's public branch beside the written
+  proof; update `DAN12/FOR-DAN.md` and the Claude doc. Not done by runner L0 (outside its brief).
+- Optional polish: the proof is 1,518 lines; warnings are only Mathlib's "module system" notices
+  on Dan's files.

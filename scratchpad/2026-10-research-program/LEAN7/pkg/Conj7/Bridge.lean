@@ -264,13 +264,13 @@ theorem phasesOutside_eq (b s c : ℕ) (hb : s + c = b) (θ₁ θ₂ α W : ℝ)
   · refine Finset.sum_congr rfl (fun k hk => ?_)
     rw [Finset.mem_range] at hk
     have h1 : k < s + c := by omega
-    rw [dif_pos h1]
-    simp only [wph, hk, if_true]
+    rw [dite_eq_left_of_eq_true (eq_true h1)]
+    simp only [wph, hk, ite_true]
   · refine Finset.sum_congr rfl (fun k hk => ?_)
     rw [Finset.mem_range] at hk
     have h1 : s + k < s + c := by omega
-    rw [dif_pos h1]
-    simp only [wph, show ¬ (s + k < s) by omega, if_false, Nat.add_sub_cancel_left]
+    rw [dite_eq_left_of_eq_true (eq_true h1)]
+    simp only [wph, show ¬ (s + k < s) by omega, ite_false, Nat.add_sub_cancel_left]
 
 /-- `|F| ≤ 1`. -/
 theorem norm_splitFourier_le_one (b s c : ℕ) (θ₁ θ₂ : ℝ) :
