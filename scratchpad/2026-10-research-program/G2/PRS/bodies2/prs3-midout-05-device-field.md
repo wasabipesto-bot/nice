@@ -1,0 +1,64 @@
+## midout: base 64 on the device, whole fields, parents shared across digit 8
+
+Fifth of the middle-out series (stacked on one slice). This pull request runs whole base-64 fields on the device
+(`midout::gpu::search_field`), checks them with the sampled CPU check, shares each slice's parent pass across
+digit 8 inside a field, and adds the fault tests that go through the group path.
+
+### What it changes
+
+- **Groups of slices.** `search_field` queues a field's slices with device tops (`queue_dev`) in groups of
+  `GpuOptions::group` slices, with one synchronisation per group. When a group ends, `finish_group` reads every
+  small buffer in one read, checks each slice's account, and sums the group's per-unit counters into the field's
+  counts. The slices the device reports done must be the slices queued. Every nice number the device reports is
+  checked to be nice and in the field.
+- **The sampled CPU check** (`GpuOptions::cpu_check`). One random slice of the field is recomputed by the CPU
+  reference on host threads while the card works (`sample_threads`: the CPUs less one, at most 4). The field
+  run's survivors and checked for that slice must equal the CPU's. At the end the slice runs again alone on the
+  device, with production's check in its probe and gated modes (`run_slice_dev_with`), and its list must equal
+  the CPU's n for n. This is the only check that sees a kernel computing wrongly; the accounts see only work that
+  did not run.
+- **Fault tests through the group path** (`audit.rs`): every fault the accounts must see is loud, and a
+  prefilter that drops too much (`F_PF_DROP`) is loud through the sampled check. The split-plane faults run on
+  the emulation build, and without a fault that build gives production's counts. Also faults that reach only the
+  field run (`F_PF_FIELD`) or the check's input (`F_CHECK_N`), and a group counter that wraps (`F_CNT_WRAP`):
+  only a survivor wrap must fail, and it does. `audit.rs` also holds the coordinate partition tests and the
+  CUDA audits of faults, key and group independence, and group against single (tier (c); not run for this
+  pull request).
+- **Parents shared across digit 8.** A field of the `(4, 8, 5)` coordinate holds 4,096 slices, 64 for each of its
+  64 values of digits 4–7. At the field's start, `anc8_kernel` lists, for each value, the depth-4 roots whose
+  depth-8 ancestor has 16 distinct digits 0–7 of r² and r³ (one synchronisation). Each slice's `hist2` then runs
+  over its value's list (`anc_for`) instead of all 9,298,544 roots. The sharing is exact by containment: digits
+  0–7 of r² and r³ depend only on r mod 2^48, so every root whose depth-9 parent passes for some digit 8 is in
+  the list. It is on by default (`set_parent_sharing`); fields whose slices do not repeat their digits 4–7, or
+  that would need more than 64 lists, run unshared. `anc8` has its own account (cubes done, roots examined,
+  roots certified against the list's length, plane errors), checked when the lists are built. Each list has a
+  fixed capacity of 3,400,000 roots, and a longer list is an error; the 64 lists take about 870 MB of card
+  memory, allocated on first use. Two more fault bits: `F_SKIP_ANC` (the pass not launched) and `F_ANC_SPLIT`
+  (certified roots outside lane 0 lost from the plane's ballot; split-plane emulation).
+
+### What sharing is for, and what it was measured to give
+
+Without sharing, each of a field's 4,096 slices tests all 9.30 M depth-4 roots for its parents, although 64
+slices in a row ask the same question of digits 0–7. Sharing does that work once per value of digits 4–7.
+Measured on one RTX 3080 (240 W cap, a rented machine), at base 64 only, in one session: the parent stage fell
+from 0.728 to 0.525 ms per slice (−28 %, the 64 list builds included), the whole slice from 7.766 to 7.568 ms
+(−2.5 %), and ten fields with the sampled CPU check from 1.6706 to 1.6189 fs per admissible n (−3.1 %), with the
+same survivors and checked field for field. That is a small change on one card, not a speed-up to rely on; it is
+here because it removes repeated work from the parent stage at the cost of the lists' memory, and because its
+account and fault tests are part of this path's checks. It has not been measured on the RTX 3060.
+
+### How it was tested
+
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `b2bafb7a`. Then delete this line.⟩
+
+On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
+
+- Device tests on the RTX 3060 through CUDA and through Vulkan (run `p3d05`): ⟨each test, result, time⟩.
+- CPU and lint (run `p3b05`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+- The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
+- Not yet run at 64 lanes.
+
+### Not in this PR
+
+Kernel lint steps; timing stops, part-field runs, host-made tops and the bench; the long audit sweeps and the
+memory test. No user-visible change, so no changelog line. `detailed` and `niceonly` are untouched.

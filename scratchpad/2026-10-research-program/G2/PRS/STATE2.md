@@ -4,7 +4,7 @@ Relay state of the second cut; read with `BRIEF-V2.md` (what changes), `REVIEW.m
 "done" means) and `BRIEF-1.md` (rules). `STATE.md` is the first cut's state: its line maps, its eventeo scripts
 and its traps still hold. Times UTC (`date -u`).
 
-- **Source of truth:** fork `dev/mo-server` at **`8fa1b88d`** (= `02b1916a` + "midout: shorten the changelog; state
+- **(History; runner 3's section below is current.)** Source of truth for prs2 was fork `dev/mo-server` at **`8fa1b88d`** (= `02b1916a` + "midout: shorten the changelog; state
   facts in comments, test names and script docs"; checked 14:41). That commit changes only comments, two test
   names (`wire.rs` `example_claim_and_submission_read`, `validate.rs` `example_submission_parses`), script docs
   and `CHANGELOG.md` (13 server lines → 6 lines, each ending `(#NNN)`). No compiled device code differs from
@@ -24,6 +24,126 @@ and its traps still hold. Times UTC (`date -u`).
   Push to the fork only after the last check finished. Then dispatch the parity workflow on the branch:
   `gh workflow run "GPU Device Parity" -R wasabipesto-bot/nice --ref prs2/…` and record the run id (macOS jobs are
   being cancelled in GitHub's queue today: a cancelled macOS job is "not run").
+
+## RUNNER 3 (final round, ADDENDUM-V2-2): read this section first; it supersedes the rest of this file
+
+The older sections below are history. Runner 2's table heads and "(same tree)" notes are stale; there is no
+"Current table" for prs2 (the review was right). Every prs2 check is superseded: every branch's tree changes in
+this round, and only this round's runs (`~/research/prs3/runs/` on eventeo) may be quoted.
+
+**Decisions in force (ADDENDUM-V2-2):** one source commit on `dev/mo-server`; recut as `prs3/midout-01…20` in
+`~/projects/nice/.worktrees/prs3` (prs/prs2 untouched; the two prs2 branches on the fork are just superseded); NOTHING
+from the series is pushed, no workflow dispatched, no PR; the source commit alone is pushed (plain fast-forward)
+after its checks incl. device tests. Old chains on eventeo: never kill, never edit, wait for the card.
+
+**Source commit:** `f5a82640` (local in `.worktrees/mo-server`, and on eventeo's clone as `wip/mo-server-p3a`; NOT yet
+on the fork). Contents: A1 (doubled `#[cfg(test)]`), A2 (`midout_audit.py` reads only what the dev server writes),
+A3 (`mod.rs` top), A4 (the (4, 9, 6) coordinate is `K9`: const, tests `b64_k9_*`, prose; one sentence why 64/65
+accept two: "Which digits a field fixes is not settled yet"; base-65 sentence true at the final tree), A5
+(`client/src/main.rs` ClientMode doc), A6, A7 (both staged tests removed + mentions in `mod.rs`, `Cargo.toml`), A8
+(fault setters/consts: "tests and the `midout-fault` build"), A9 (comments: the wide bench's `--pf-digits`), A10
+(`expansion_bits_profile` removed), A11 (`insert_midout_field_rows` private; doc links → backticks), A12
+(`--legacy-path` → `--n-range-paths`), A14, A15, A17 (`mod.rs:12`; workflow comment 16.4–29.4 min measured, ~33
+estimated, with every middle-out device test), answer 10.2 (operator notes + migration header: section "Running the
+tests that need a database"), answer 10.3 (`justfile` lint: `cargo check -p nice_common --tests --features
+gpu,cubecl-spirv,midout-box-tests`; `Cargo.toml`/`mod.rs` tier-(c) text "CI compiles them in `just lint` and never
+runs them"; in the series this goes in the LAST branch only, earlier branches keep "so CI never builds them").
+**Not done:** A13 (`ClientMode::search()`'s `unreachable!`): ~20 callers of `search()` in `main.rs`/`bench.rs`
+expect a `SearchMode`; removing it means an `Option` or a split type through them: more than 30 lines, so left (doc
+says why it cannot be reached). A16: left; main's kernel modules carry the same style of list (`cubecl_join.rs`
+kernel module ~20 allows, `cubecl_backend.rs` module-level list).
+
+**eventeo, round 3:** scripts in `~/research/prs3/` (`cpu.sh`, `db.sh` (own container `p3-pg` 127.0.0.1:55436,
+created/removed per run), `dev.sh` (+`cardwait.sh`: waits for old card chains PIDs 415390 420318 638495 638497 to
+exit, no keep-up.smoke/prep/w4, no compute app on the 3060, then `flock card.lock`)); worktrees `p3cpu`, `p3db`,
+`p3dev`; targets `t/p3cpu`, `t/p3db`, `t/p3dev`; logs `~/research/prs3/runs/TAG/rc.txt`.
+
+**prs3 series (local only; also on eventeo's clone; M4 has 07 and 20 via a bundle)**, cut 18:00 by
+`scratchpad` scripts (merge of each prs2 tree with the source change caec0a8a→f5a82640, conflicts → the branch's
+side, then per-branch rules; the builder and rules are in ivory's session scratchpad
+`/tmp/claude-1000/-home-claude/324735b8-5439-5545-8cc9-5971228cc742/scratchpad/p3/{build.py,fix.py}`, not kept).
+`git diff --quiet f5a82640 prs3/midout-20-audit-extras` → equal (18:00). Attribute scan (doubled / orphaned): clean.
+
+| # | branch | commit | from prs2 | what changed against prs2 besides the source commit's items |
+|---|---|---|---|---|
+| 01 | `prs3/midout-01-coord` | `b07b8fd3` | 01 | coord.rs interim base-65 sentence ("no client searches them"), no wide path named |
+| 02 | `prs3/midout-02-cpu-reference` | `35510114` | 02 | |
+| 03 | `prs3/midout-03-device-tops` | `d700baf9` | 03 | |
+| 04 | `prs3/midout-04-device-slice` | `7715e797` | 04 | `expansion_bits_profile` removed; "the profiles" out of tier (c) (04–19) |
+| 05 | `prs3/midout-05-device-field` | `b2bafb7a` | 05 | fault comments say "tests only" at 05–12 (no `midout-fault` caller before 13) |
+| 06 | `prs3/midout-06-kernel-lint` | `709aa867` | 06 | |
+| 07 | `prs3/midout-07-bench` | `c6449451` | 07 | |
+| 08 | `prs3/midout-08-wire` | `ff0e3dd0` | 08 | B1: `route.rs` and its `mod.rs` lines removed (08–12); title/message "the wire" |
+| 09 | `prs3/midout-09-schema-queries` | `25c88d0f` | 09 | |
+| 10 | `prs3/midout-10-endpoints` | `b7eeceb7` | 10 | |
+| 11 | `prs3/midout-11-jobs` | `0f2cd4d2` | 11 | |
+| 12 | `prs3/midout-12-dev-server` | `738ede34` | 12 | |
+| 13 | `prs3/midout-13-client-mode` | `61f5d109` | 13 | B1: route arrives; B5: client test `claims_are_checked_before_work` asserts a base-65 claim is refused (13–17) |
+| 14 | `prs3/midout-14-insert-script` | `d52bcd02` | 14 | B5: coord `client_bases` asserts 65 is known but not searched (14–17); notes section on database tests |
+| 15 | `prs3/midout-15-site` | `03746fce` | 15 | |
+| 16 | `prs3/midout-16-wide-slice` | `33d13726` | 16 | B3: no wide WGSL dump test, workflow as 15's; `pf_w` comments without the bench (16–18) |
+| 17 | `prs3/midout-17-wide-lint` | `83a9508c` | 16 | NEW: the wide WGSL dump test + the workflow's wide `--require` lines |
+| 18 | `prs3/midout-18-wide-field` | `d0672576` | 17 | final coord.rs wording (clients search 65; 68–70 for the wide path's measurements) |
+| 19 | `prs3/midout-19-wide-bench` | `ea5fa378` | 18 | `pf_w` comments name the bench's `--pf-digits` |
+| 20 | `prs3/midout-20-audit-extras` | `2767802a` | 19 | staged tests gone (A7); `just lint` compiles `midout-box-tests`; tier (c) text "CI compiles them" |
+
+Commit messages: `scratchpad/.../p3/msg3/NN.txt` (all lines ≤ 72; 08, 13, 16, 17, 20 rewritten for B1/B3/A7/10.3).
+Author stays `Claude <claude@example.com>` (C6 nice; a squash merge replaces it).
+
+**Checks queued 18:00 on eventeo** (all `~/research/prs3/runs/<tag>/rc.txt`):
+- `srcP3` → `srcP3db` (source f5a82640: lint, default-member tests, gpu lib tests, both client builds, clippy both
+  device sets, bench examples clippy; then `--workspace` with PostgreSQL + nice_common integration) — PID 680573.
+- `srcP3dev` (source device set CUDA + Vulkan, waits for the card) — PID 681389.
+- `chain_cpu.sh` (PID 696124, after srcP3db): `p3bNN` for 01–20 = lint, test, gputest, build; + clippy (03–07,
+  16–20); + benchclippy (07, 19, 20).
+- `chain_db.sh` (PID 696126, after srcP3db): `p3dbNN` for 09–15 (own container `p3-pg`).
+- `chain_dev.sh` (PID 696130, after srcP3dev; every job waits for the card): p3d03, p3d04, p3d05 (v2d05b's set incl.
+  group128), p3w06 (CI's WGSL lint step on the 3060 via Vulkan), p3d07, p3e07 (bench: part field 77777 128 slices
+  CUDA, Vulkan, `--host-tops` CUDA), p3r13 (real API + DB, base 64 inserted with 14's insertion script, real client
+  CUDA + Vulkan one field each, jobs), p3r14 (same with 14's own script: the base-64 insertion check), p3d16, p3w17,
+  p3d18, p3r18 (base 65 insertion + real client), p3e19 (wide bench: b65 field 13731 CUDA/Vulkan with --cpu-check,
+  MIDOUT_STOP=3, `--base 64 --narrow`, `--pf-digits`), p3d19, p3d20.
+- **M4** (`ssh justin@mayalaran`, `~/claude/scripts/p3_metal.sh`, logs `~/claude/runs/p3m07`, `p3m20`; bash PID
+  15070 started 18:02): the parity workflow's first macOS step (`cargo test --release --features cubecl -p
+  nice_common -- --ignored --nocapture`, wgpu→Metal) on 07 (c6449451) and 20 (2767802a). MSL step not run.
+  The client on Metal (C8) is NOT run: the code's sentence ("checked only on an Apple M4 under macOS 27.2, through
+  WGSL (the device tests and whole base-64 fields)") rests on older runs (NOTES-S3B); decide in the description
+  (cite it as an earlier run, with its commit) or change the sentence — open.
+- `--narrow` exists only in `midout_wide_bench` (no client option): run in p3e19.
+
+**Bodies (`bodies2/prs3-midout-NN-<slug>.md`, 20 files + `bodies2/00-series-overview.md`, 397 words):** drafted
+18:10 from prs2's bodies. Every "How it was tested" section is a stub naming its runs (`p3bNN`, `p3dNN`, `p3dbNN`,
+`p3wNN`, `p3eNN`, `p3rNN`, `p3mNN`) with ⟨…⟩ to fill and a "⟨FILL … Then delete this line.⟩" first line.
+Done in the drafts: B1 (08 "the wire" only; 13 describes `route` and the base-65 refusal), B3 (16 without the
+lint; 17 new), B2 sentence + the review's reading map in 16 (line ranges checked on prs3-16: same up to 4278,
+file 4281 lines), K9 sentence in 01, `--n-range-paths` in 12, C7 (10: "n-range `/submit`"; 15: a ⟨…⟩ asks for
+the blob id of `web/index.html`), C9 (03: 16.4–29.4 min with the series' device tests, 52+41 tests from 11-29,
+41+32 on 11-25), 20 rewritten (no staged tests; `just lint` compile). Still to do in bodies: C1 fill from runs;
+C8 (13: the code says the join was checked on an M4 under 27.2 "through WGSL (the device tests and whole
+base-64 fields)": cite p3m07/p3m20 for the device tests and say whole fields on Metal were not run this round,
+or run two real fields on the M4 with an ssh forward to a local API); C10 (05 long: move its fault-test list
+into a `<details>` block); 18's text on `client_bases`/the client test now that 65 is accepted (it replaces the
+refusal asserts of 13–17); overview's ⟨…⟩. Earlier evidence that may be cited: fork parity run 46924834356 at
+`caec0a8a` — Linux lavapipe job **success** (16:22–17:09 UTC), macOS job cancelled ("not run") — as "the final
+code before the last cleanup commit" (that commit's files: see the source commit's list above); 05's sharing
+numbers (RTX 3080, Vast, as its body says).
+
+### What is left (runner 3, updated 19:01; in order) — see the Log's 19:01 entry for where the runs stand
+
+1. Watch `srcP3` / `srcP3db` / `srcP3dev` (eventeo `~/research/prs3/runs/`). If any fails: fix in
+   `.worktrees/mo-server` (amend is fine: `f5a82640` is not pushed), rebuild the series with the scratchpad
+   `build.py` (or by hand: the per-branch rules are in the table above), kill ONLY my own chains (PIDs 696124
+   696126 696130 on eventeo, 15070 on the M4 — check the PIDs first, never `pkill -f`) and re-queue.
+2. When all three source runs pass: `git -C ~/projects/nice/.worktrees/mo-server push fork dev/mo-server`
+   (plain fast-forward from `caec0a8a`; check `git ls-remote fork refs/heads/dev/mo-server` first); record the
+   time here. Nothing else is pushed; no workflow dispatched.
+3. Collect `p3b01…20`, `p3db09…15`, `p3d03…`, `p3w06/17`, `p3e07/19`, `p3r13/14/18`, `p3m07/20`; a failed check
+   → fix the branch (new commit; re-parent later ones keeping their trees; tree of 20 must stay = source),
+   re-run that branch's checks and every later branch whose commit id changed.
+4. Fill every body from those runs (C1–C5, C8, C10), delete the ⟨FILL⟩ lines, check no ⟨ remains
+   (`grep -c '⟨' bodies2/prs3-*.md bodies2/00-*.md`).
+5. Replace this section's tables with the final one (branch, commit, title, lines added, each check with its run
+   id), leave `~/research/keep-up.prs`, hand back.
 
 ## Design of the second cut
 
@@ -236,3 +356,18 @@ classifier refused the kill, so they run to the end (they only cost time: `v2d05
   it before `v2db09` and before `v2db14` and stops it after `v2db11` and after `v2st14`. Bodies not started.
 - 14:41 runner 1 of the second cut started; source `8fa1b88d`, main `4c4432fa`; eventeo up, `keep-up.prs`
   touched 14:44 (`keep-up.director` exists, not mine), RTX 3060 idle. STATE2 design written before any cut.
+
+- 18:09 runner 3: **p3m07 done** (M4, macOS 27.2, `c6449451`): build 126 s; `cargo test --release --features cubecl
+  -p nice_common -- --ignored --nocapture` rc=0, 234 s, 47 passed / 0 failed in 5 binaries (6 of them `midout`
+  tests), device "Apple M4 (Metal, wgpu<wgsl>)". p3m20 runs next on the M4.
+- 18:14 runner 3: **p3m20 done** (M4, `2767802a`): same command, rc=0, 52 passed / 0 failed in 7 binaries.
+  `srcP3` lint rc=0 (1049 s, includes the new `cargo check ... midout-box-tests` step) at 18:09.
+- 19:01 runner 3: **srcP3 (f5a82640) all green**: lint rc=0 (1049 s; includes the new box-tests `cargo check`);
+  default members 306 passed / 0 failed / 9 ignored (8 binaries); gpu lib 314 passed / 77 ignored; client builds
+  gpu and gpu,cubecl-spirv ok; clippy -D warnings cubecl-cuda,midout-box-tests ok, cubecl-spirv ok, examples
+  cubecl,midout-bench ok. **srcP3db** started 18:59: schema.sql 0 errors, migration on main's schema rc=0, dumps
+  equal (0 lines); `--workspace` tests running. **srcP3dev**: both test binaries built (cuda 18:12, spirv 18:20);
+  waits for the card (old chains: v2d05b group128 Vulkan, then v2w06b, the 17 card chain, v3d16 — expected free
+  ~21:30–22:30). The chains chain_cpu/db start after srcP3db; chain_dev after srcP3dev.
+  Runner 3 hands back here (context). `f5a82640` NOT pushed: it waits for srcP3db and srcP3dev (ADDENDUM-V2-2 §1).
+  No prs3 branch pushed, no workflow dispatched, no PR; nothing killed; keep-up.prs in place.

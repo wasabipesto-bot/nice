@@ -1,0 +1,43 @@
+## midout: the exact CPU reference of the join
+
+Second of the middle-out series (stacked on the field coordinate). This pull request adds `midout::cpu`, the
+definition that any device search of a field must match number for number and count for count, together with
+its arithmetic (`midout::arith`, 384-bit) and digit masks (`midout::mask`, generic over `u64` and `u128`).
+
+### What it changes
+
+The join for the shape `(f0, k)` (base 64 uses `(4, 10)`):
+- A **top** is a prefix `n div b^f0`, certified by the digits of `n²` and `n³` at positions `>= k` that stay the
+  same over its whole interval.
+- A **bottom** is `n mod b^k`, certified by the low `k` digits of `r²` and `r³`.
+- A slice fixes digits `[f0, k − 1)`.
+- A (top, child) pair is a survivor when its classes mod `b − 1` add up to a root and its masks are disjoint.
+  Every nice `n` is a survivor.
+
+The pairing runs over 64-child chunks, sorted by a key of frequent digits, and uses the chunk's common mask as a
+skip. This is the structure a kernel can use, so a device's chunk counts can be compared with these.
+
+A field search returns its nice numbers and two exact counts that depend only on the shape and the field, not on
+order or device:
+- `survivors`: the `n` that pass the shape's predicate;
+- `checked`: the survivors that also pass the middle-digit prefilter, i.e. the `n` the full check examines.
+
+Both counts are also defined by brute-force predicates (`q_shape`, `q_checked`). A search that finds the same nice
+numbers but examines a different set of `n` is therefore caught by its counts.
+
+The module covers any base from 3 to 128. Its arithmetic is re-implemented on purpose instead of shared with
+production's, so that it is an independent oracle.
+
+### How it was tested
+
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `35510114`. Then delete this line.⟩
+
+On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
+
+- CPU and lint (run `p3b02`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+- The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
+
+### Not in this PR
+
+The device path, the client mode and the server. No user-visible change, so no changelog line. `detailed` and
+`niceonly` are untouched.
