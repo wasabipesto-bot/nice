@@ -52,7 +52,7 @@ under `~/research/lean7/`; hold file `~/research/keep-up.lean7` while the effort
 
 | milestone | content | state |
 |---|---|---|
-| L0 | toolchain, Mathlib cache, package pinned to his commit, the theorem stated with the lemma skeleton (`sorry`s), builds | started 2026-12-02 |
+| L0 | toolchain, Mathlib cache, package pinned to his commit, the theorem stated with the lemma skeleton (`sorry`s), builds | done 2026-12-02 04:01 UTC |
 | L1 | the bridge: `splits` as bijections; F as a normalised sum over them | |
 | L2 | the analytic lemmas: geometric sum, the dense-set bound, one pair's factor | |
 | L3 | the induction over far pairs; the split by the position of 0 | |
@@ -60,4 +60,5 @@ under `~/research/lean7/`; hold file `~/research/keep-up.lean7` while the effort
 | L5 | clean rebuild, axioms, the independent check, README, publication | |
 
 Log (newest first):
+- 2026-12-02 04:01 UTC: L0 done (runner L0): elan + v4.36.0 on eventeo, Mathlib cache, package `~/research/lean7/conj7` requiring Dan's repo by git at `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` with `subDir` (works), skeleton of 37 lemmas builds; constants c₀ = 100, C = 1024 (see `NOTES.md`).
 - 2026-12-02 03:46 UTC: plan written; eventeo woken and held; first formaliser briefed (`LEAN7/BRIEF-L0.md`).

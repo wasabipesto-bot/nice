@@ -50,13 +50,14 @@ the fork: `dev/mo-server` (cut from `dev/mo-mode` after merging `origin/main`).
 
 | stage | content | state |
 |---|---|---|
-| S0 | merge `origin/main` (`4c4432fa`: diesel 2.4 and other bumps, #276, #278, #279) into the dev branch; lint; CI | started 2026-12-02 |
-| S1 | migration, schema and model code, claim and submit queries, the two endpoints, the validator, §6's query and submit tests on a local PostgreSQL | started 2026-12-02 (`G2/BUILD/BRIEF-S1.md`) |
-| S2 | jobs (skip and midout pass), insertion script, site changes, their tests | |
+| S0 | merge `origin/main` (`4c4432fa`: diesel 2.4 and other bumps, #276, #278, #279) into the dev branch; lint; CI | **done 2026-12-02** (`5cdb1746`; no conflicts; lint clean; 341 tests pass); fork CI dispatched 04:22 UTC (runs 46809335638, 46809339396) |
+| S1 | migration, schema and model code, claim and submit queries, the two endpoints, the validator, §6's query and submit tests on a local PostgreSQL | **done 2026-12-02** (head `23a032d8`; `G2/BUILD/NOTES-S1.md`); I re-ran `midout_queries` and the API tests against the local database: pass |
+| S2 | jobs (skip and midout pass), insertion script, site changes, their tests; base 64 inserted at full size with measured plans; a mid-transaction failure test | started 2026-12-02 04:23 UTC (`G2/BUILD/BRIEF-S2.md`) |
 | S3 | client against the real endpoints; the end-to-end list of item 3; old-path regression | |
 | S4 | independent review and soundness pass; fixes | |
 | S5 | hygiene of item 5; the pull-request branches; the readiness report | |
 
 Log (newest first):
+- 2026-12-02 04:23 UTC: S0 and S1 handed back and checked; S2 briefed and started. **Deviation 1** (accepted): every 4xx of the new endpoints, the 404 included, carries the API's existing JSON error body, where §9 item 5's default was a plain 404; it is the proposal's own recommendation and what the other endpoints do, and the client stops either way. Choices where the proposal was silent are listed in `NOTES-S1.md` (a missing counter answers 422; nice numbers stored as decimal strings; database errors answer 503).
 - 2026-12-02 03:48 UTC: continuous pacing set up (two-hourly check `trig_01FwRYZvZPiThWBzVcfgW8eV`); eventeo held on.
 - 2026-12-02 03:30 UTC: plan written; S0 and S1 briefed to one engineer.
