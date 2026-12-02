@@ -14,6 +14,7 @@
 
 use diesel::pg::PgConnection;
 use diesel::prelude::*;
+use diesel::connection::SimpleConnection;
 use diesel::sql_query;
 use nice_common::db_util::cache::rebuild_search_totals;
 use nice_common::db_util::midout::insert_midout_base_rows;
@@ -315,6 +316,81 @@ fn totals_counted_once(conn: &mut PgConnection) {
     assert_eq!(stored_midout_totals(conn), reference_totals(conn, 40));
 }
 
+/// The backend process id of a connection.
+fn backend_pid(conn: &mut PgConnection) -> i32 {
+    #[derive(QueryableByName)]
+    struct Pid {
+        #[diesel(sql_type = diesel::sql_types::Integer)]
+        pid: i32,
+    }
+    sql_query("SELECT pg_backend_pid() AS pid")
+        .get_result::<Pid>(conn)
+        .unwrap()
+        .pid
+}
+
+/// Wait (at most 20 s) until the backend `pid` waits on a lock, or `done`.
+fn wait_for_lock_or(conn: &mut PgConnection, pid: i32, done: &dyn Fn() -> bool) {
+    for _ in 0..200 {
+        if done()
+            || count(
+                conn,
+                &format!(
+                    "SELECT COUNT(*) AS n FROM pg_stat_activity WHERE pid = {pid} AND wait_event_type = 'Lock'"
+                ),
+            ) == 1
+        {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+    panic!("backend {pid} neither finished nor waited on a lock");
+}
+
+/// A rebuild (`--full`) and an incremental credit window at the same time:
+/// the rebuild is held between its DELETE and its re-add (a third session
+/// holds `submissions`), and meanwhile an incremental run counts the
+/// middle-out window (20, 30] for a user with no row yet. The rebuild takes
+/// the middle-out cursor's lock before its DELETE, so the incremental run
+/// waits for it and the window is counted once.
+fn full_rebuild_and_incremental_window(url: &str, conn: &mut PgConnection) {
+    base_10_with_submissions(conn);
+    exec(
+        conn,
+        "UPDATE midout_submissions SET username = 'late' WHERE id BETWEEN 21 AND 30",
+    );
+    assert_eq!(update_midout_totals(conn, 20, 100).unwrap(), vec![(0, 20)]);
+    assert_eq!(stored_midout_totals(conn), reference_totals(conn, 20));
+
+    let mut holder = PgConnection::establish(url).unwrap();
+    holder
+        .batch_execute("BEGIN; LOCK TABLE submissions IN ACCESS EXCLUSIVE MODE")
+        .unwrap();
+    let mut rebuild_conn = PgConnection::establish(url).unwrap();
+    let mut window_conn = PgConnection::establish(url).unwrap();
+    let rebuild_pid = backend_pid(&mut rebuild_conn);
+    let window_pid = backend_pid(&mut window_conn);
+    let window_done = std::sync::atomic::AtomicBool::new(false);
+    std::thread::scope(|s| {
+        let rebuild = s.spawn(move || rebuild_search_totals(&mut rebuild_conn, 0));
+        // the rebuild has deleted the totals and waits on `submissions`
+        wait_for_lock_or(conn, rebuild_pid, &|| false);
+        let window = s.spawn(|| {
+            let r = update_midout_totals(&mut window_conn, 30, 100);
+            window_done.store(true, std::sync::atomic::Ordering::SeqCst);
+            r
+        });
+        wait_for_lock_or(conn, window_pid, &|| {
+            window_done.load(std::sync::atomic::Ordering::SeqCst)
+        });
+        holder.batch_execute("COMMIT").unwrap();
+        rebuild.join().unwrap().unwrap();
+        assert_eq!(window.join().unwrap().unwrap(), vec![(20, 30)]);
+    });
+    assert_eq!(cursor(conn), 30);
+    assert_eq!(stored_midout_totals(conn), reference_totals(conn, 30));
+}
+
 /// Chunk statistics and the base's row: only the chunks given are
 /// recomputed; with all of them, they equal the fields' levels.
 fn progress_from_fields(conn: &mut PgConnection) {
@@ -390,5 +466,6 @@ fn midout_insertion_and_jobs_against_postgres() {
     let mut conn = PgConnection::establish(&url).expect("connect to the test database");
     insertion_is_the_enumeration(&mut conn);
     totals_counted_once(&mut conn);
+    full_rebuild_and_incremental_window(&url, &mut conn);
     progress_from_fields(&mut conn);
 }

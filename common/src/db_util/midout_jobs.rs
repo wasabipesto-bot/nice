@@ -55,6 +55,26 @@ struct BaseRow {
     base_id: i32,
 }
 
+/// Whether the middle-out tables exist (the migration
+/// `2026-12-02_midout.sql` has been applied): all five that the jobs read.
+pub fn midout_tables_present(conn: &mut PgConnection) -> Result<bool> {
+    #[derive(QueryableByName)]
+    struct Present {
+        #[diesel(sql_type = diesel::sql_types::Bool)]
+        present: bool,
+    }
+    let row: Present = diesel::sql_query(
+        "SELECT to_regclass('midout_bases') IS NOT NULL
+            AND to_regclass('midout_chunks') IS NOT NULL
+            AND to_regclass('midout_fields') IS NOT NULL
+            AND to_regclass('midout_submissions') IS NOT NULL
+            AND to_regclass('midout_job_state') IS NOT NULL AS present",
+    )
+    .get_result(conn)
+    .map_err(|e| anyhow!("{e}"))?;
+    Ok(row.present)
+}
+
 /// The bases searched by middle-out fields (those with a `midout_bases`
 /// row). The n-range jobs skip them: they have no `chunks`, so the n-range
 /// pass would zero their `bases` row.
@@ -254,12 +274,12 @@ pub fn update_midout_totals(
     }
 }
 
-/// Re-add every middle-out submission up to the cursor to the daily totals;
-/// the cursor is unchanged. Only for `cache::rebuild_search_totals`, inside
-/// its transaction, after it has deleted every daily total. Returns the
-/// cursor.
-pub fn readd_midout_totals(conn: &mut PgConnection) -> Result<i64> {
-    let up_to = get_midout_cursor(conn)?;
+/// Re-add every middle-out submission up to the cursor `up_to` to the daily
+/// totals; the cursor is unchanged. Only for `cache::rebuild_search_totals`,
+/// inside its transaction, which has read `up_to` with
+/// [`get_midout_cursor`] (taking its lock) before deleting every daily
+/// total. Returns `up_to`.
+pub fn readd_midout_totals(conn: &mut PgConnection, up_to: i64) -> Result<i64> {
     diesel::sql_query(ADD_MIDOUT_TO_TOTALS)
         .bind::<BigInt, _>(0)
         .bind::<BigInt, _>(up_to)
