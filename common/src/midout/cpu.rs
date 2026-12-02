@@ -568,7 +568,7 @@ pub fn key_digits(b: u32, fp: &[u64], ft: &[u64]) -> Vec<u32> {
 /// them against brute force. The rest describe its work and depend on the
 /// chunk order (the key) as well as the shape; they are here so that a GPU
 /// kernel's counts can be compared with them. **No ordinary test checks
-/// them**: only card-only audits of a device path compare its
+/// them**: only the card-only audits (`gpu::audit`) compare a device's
 /// `children`, `chunks` and `flat` with these.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Counts {

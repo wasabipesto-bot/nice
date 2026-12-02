@@ -18,19 +18,26 @@
 //!
 //! - **(a) ordinary** (not ignored, CPU only, seconds): the coordinate
 //!   (bijection, padding, the digits a field fixes), the CPU reference
-//!   against brute force on small bases, the top certificate. They run in
-//!   every `cargo test` (the device module's ones with `--features cubecl`).
-//! - **(b) device, CI-sized** (`#[ignore]`, named `cubecl_midout_*`): a
-//!   few base-64 slices' tops against the host's. CI's lavapipe job runs
-//!   them with both compilers: `cargo test --release --features cubecl -p
+//!   against brute force on small bases, the top certificate, a sampled
+//!   coordinate partition. They run in every `cargo test` (the device
+//!   module's ones with `--features cubecl`).
+//! - **(b) device, CI-sized** (`#[ignore]`, named `cubecl_midout_*`): one
+//!   base-64 slice's first batch against the CPU reference (its device tops
+//!   against the host's), and the check's rebuild of one class. No staged
+//!   data, 4 classes per batch (lavapipe's bindings are at most 128 MiB).
+//!   CI's lavapipe job runs them with both compilers: `cargo test --release --features cubecl -p
 //!   nice_common -- --ignored` (WGSL) and `--features cubecl-spirv ... --
 //!   --ignored cubecl_` (SPIR-V). On a CUDA card: `--features cubecl-cuda`
 //!   and `MIDOUT_CUDA=1`.
-//! - **(c) long** (feature `midout-box-tests`, in no default or umbrella
-//!   set, so CI never builds them): the CPU reference on every slice of the
-//!   small bases, on real slices of bases 64 and 65, and against staged
-//!   data. Their sizes come from `MIDOUT_*` variables, each documented on
-//!   its test.
+//! - **(c) card-only or long** (feature `midout-box-tests`, in no default
+//!   or umbrella set, so CI never builds them): the CPU reference on every
+//!   slice of the small bases, on real slices of bases 64 and 65, and
+//!   against staged data; whole base-64 slices on the device, the CUDA
+//!   parity sweep, the full coordinate partition and the profiles. Their
+//!   sizes come from `MIDOUT_*` and `AUDIT_*` variables, each documented on
+//!   its test; for example `MIDOUT_CUDA=1 cargo test --release -p
+//!   nice_common --features cubecl-cuda,midout-box-tests --lib -- --ignored
+//!   gpu_slices_equal_cpu`.
 
 pub mod arith;
 pub mod coord;
