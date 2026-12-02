@@ -1,6 +1,8 @@
 //! The middle-out join (development; a working name): a nice-only search
 //! whose work unit is a range of a per-base coordinate instead of a range of
-//! n. The client's `midout` mode (`nice_client midout`) searches it.
+//! n. The client's `midout` mode (`nice_client midout`) searches it; the API
+//! stores its fields (`db_util::midout`) and reads submissions with
+//! [`validate`].
 //!
 //! - [`coord`]: the work unit. A field is `(base, v_start, v_size)` of a
 //!   coordinate named in the claim; base 64's default fixes a few central
