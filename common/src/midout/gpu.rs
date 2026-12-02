@@ -694,8 +694,8 @@ mod kernels {
                     }
                     sync_cube();
                 }
-                // (this barrier guarded a pass over the slices that the shuffle transpose made unnecessary; kept so
-                // that the generated code stays byte-identical to the audited kernel's)
+                // (no pass over the slices needs this barrier; it is kept because removing it changes the generated
+                // code, on which the device tests and timings were run)
                 sync_cube();
                 {
                     // the common masks per digit: cmv[v] bit q = digit v is common to chunk q (one wave, once per

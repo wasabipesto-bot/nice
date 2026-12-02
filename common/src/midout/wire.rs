@@ -310,19 +310,19 @@ pub fn refuse_coordinate_space(body: &[u8]) -> Result<()> {
 mod tests {
     use super::*;
 
-    /// The proposal's claim example, verbatim.
-    const PROPOSAL_CLAIM: &str = r#"{"claim_id": 1000000000000417, "base": 64, "coordinate": "midout:4,8,5", "range_start": 37778931862957161709568,
+    /// A claim of a base-64 field, as the API answers it.
+    const EXAMPLE_CLAIM: &str = r#"{"claim_id": 1000000000000417, "base": 64, "coordinate": "midout:4,8,5", "range_start": 37778931862957161709568,
  "range_end": 37779075978145237565440, "range_size": 144115188075855872}"#;
 
-    /// The proposal's submission example, verbatim.
-    const PROPOSAL_SUBMIT: &str = r#"{"claim_id": 1000000000000417, "username": "...", "client_version": "3.5.0",
+    /// A submission of that field, as the client sends it.
+    const EXAMPLE_SUBMIT: &str = r#"{"claim_id": 1000000000000417, "username": "...", "client_version": "3.5.0",
  "field": {"base": 64, "coordinate": "midout:4,8,5", "v_start": "37778931862957161709568",
            "v_size": "144115188075855872", "range_size": "144115188075855872"},
  "nice_numbers": [], "shape": "4,10", "survivors": 0, "checked": 0, "slices": 4096, "telemetry": {}}"#;
 
     #[test]
-    fn the_proposal_examples_read() {
-        let c: CoordClaim = serde_json::from_str(PROPOSAL_CLAIM).unwrap();
+    fn example_claim_and_submission_read() {
+        let c: CoordClaim = serde_json::from_str(EXAMPLE_CLAIM).unwrap();
         assert_eq!(c.claim_id, 1_000_000_000_000_417);
         assert_eq!((c.base, c.coordinate.as_str()), (64, "midout:4,8,5"));
         assert_eq!(c.range_end - c.range_start, 1u128 << 57);
@@ -333,7 +333,7 @@ mod tests {
         assert!(coord.field_digits(c.range_start, 1 << 57).is_ok());
         let f = FieldId::of_claim(&c).unwrap();
 
-        let s: Submission = serde_json::from_str(PROPOSAL_SUBMIT).unwrap();
+        let s: Submission = serde_json::from_str(EXAMPLE_SUBMIT).unwrap();
         assert_eq!(s.claim_id, c.claim_id);
         assert_eq!(s.field, f, "the submission repeats the claim's field");
         assert_eq!(
@@ -344,16 +344,13 @@ mod tests {
         assert_eq!(s.telemetry, serde_json::json!({}));
         // what the client writes reads back the same, and big integers stay strings
         let back = serde_json::to_value(&s).unwrap();
-        assert_eq!(
-            back,
-            serde_json::from_str::<Value>(PROPOSAL_SUBMIT).unwrap()
-        );
+        assert_eq!(back, serde_json::from_str::<Value>(EXAMPLE_SUBMIT).unwrap());
         assert_eq!(serde_json::from_value::<Submission>(back).unwrap(), s);
     }
 
     #[test]
     fn big_integers_are_canonical_decimal_strings() {
-        let mut body: Value = serde_json::from_str(PROPOSAL_SUBMIT).unwrap();
+        let mut body: Value = serde_json::from_str(EXAMPLE_SUBMIT).unwrap();
         body["nice_numbers"] = serde_json::json!(["340282366920938463463374607431768211455", "69"]);
         let sub: Submission = serde_json::from_value(body.clone()).unwrap();
         assert_eq!(sub.nice_numbers, vec![u128::MAX, 69]);
@@ -428,7 +425,7 @@ mod tests {
 
     #[test]
     fn claim_answers() {
-        match claim_answer(200, PROPOSAL_CLAIM.as_bytes()).unwrap() {
+        match claim_answer(200, EXAMPLE_CLAIM.as_bytes()).unwrap() {
             ClaimAnswer::Field(c) => assert_eq!(c.base, 64),
             ClaimAnswer::Empty => panic!("a claim"),
         }

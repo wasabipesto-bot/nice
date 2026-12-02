@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """A development server for the midout mode (`nice_client midout`): standard library only, 127.0.0.1 only.
 
-A DEVELOPMENT TOOL, not the API: it serves the two endpoints the server proposal for the middle-out mode gives the
-API (common/src/midout/wire.rs names them), from a work list and a state directory instead of a database, so that the
+A DEVELOPMENT TOOL, not the API: it serves the API's two middle-out endpoints (common/src/midout/wire.rs names
+them), from a work list and a state directory instead of a database, so that the
 mode can be run and tested end to end on one machine. Nothing in production calls it or reads its state.
 
   GET  /claim/midout   -> 200 {"claim_id","base","coordinate","range_start","range_end","range_size"} (range_* in v,
@@ -20,7 +20,7 @@ Every other path is 404, so a client in another mode pointed here gets no work. 
 instead hands the same marked fields to /claim/niceonly and /claim/detailed, to show that the client's other modes
 refuse them.
 
-A submission passes these checks in order (the proposal's eight; the first failing one answers):
+A submission passes these eight checks in order (the first failing one answers):
   1. it parses, claim_id is an integer, every key has its type, the body is at most 1 MiB (413) and its telemetry at
      most 16 KiB (413, refused, not dropped)                                                    -> 400 / 413
   2. claim_id is a claim this server issued                                                     -> 404

@@ -104,7 +104,7 @@ const OPTS: &[Opt] = &[
     Opt {
         name: "--pf-digits",
         value: None,
-        help: "the expansion's prefilter digit by digit (pf_w, the earlier form), not in base b^2",
+        help: "the expansion's prefilter digit by digit (pf_w), not in base b^2",
     },
     Opt {
         name: "--cpu-check",
@@ -209,7 +209,7 @@ fn main() -> Result<()> {
                 if let Some(st) = stop {
                     g.set_timing_stop(st);
                 }
-                // --pf-digits: the prefilter digit by digit (the earlier form), for A/B timing
+                // --pf-digits: the prefilter digit by digit (pf_w), for A/B timing
                 g.set_prefilter_b2(!flag("--pf-digits"));
                 println!("prefilter {}", if flag("--pf-digits") { "digits (pf_w)" } else { "base b^2 (pf_w2)" });
                 g.set_parent_sharing(!flag("--no-share-parents"));

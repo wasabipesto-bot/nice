@@ -441,9 +441,9 @@ mod tests {
         );
     }
 
-    /// The proposal's submission example, verbatim, reads.
+    /// A submission of a base-64 field, as the client sends it, parses.
     #[test]
-    fn the_proposal_example_parses() {
+    fn example_submission_parses() {
         let b = parse_submission(
             br#"{"claim_id": 1000000000000417, "username": "...", "client_version": "3.5.0",
  "field": {"base": 64, "coordinate": "midout:4,8,5", "v_start": "37778931862957161709568",

@@ -74,7 +74,7 @@
 //! | `toprec2` (production's top records) | — (`wcheck_kernel` reads the tops itself) |
 //! | `hist2`, `scan16`, `scatter3`, `hsort` | `whist`, `wscan`, `wscatter`, `wsort` |
 //! | `anc8_kernel`, `build_anc`, `set_parent_sharing`, `F_SKIP_ANC` (digit 8 of a `(4, 8, 5)` field) | `wanc_kernel`, `build_anc`, `set_parent_sharing`, `F_SKIP_ANC` (digit k − 2) |
-//! | `expand_kernel` with `keep_bits2`, `put_bits`, `pf` / `pf24` | `wexpand_kernel` with `wrec_top`, `wtop_ctx`, `put_bits_w`, `pf_w2` (`pf_w`: the earlier form) |
+//! | `expand_kernel` with `keep_bits2`, `put_bits`, `pf` / `pf24` | `wexpand_kernel` with `wrec_top`, `wtop_ctx`, `put_bits_w`, `pf_w2` (`pf_w`: digit by digit, for A/B timing) |
 //! | production's `check_kernel` | `wcheck_kernel` |
 //! | `done_kernel` | `wdone_kernel` |
 //! | `queue_dev_prep`, `queue_batch`, `queue_done`, `queue_dev` | `queue_prep`, `queue_batch`, `queue_done`, `queue_slice` |
@@ -3272,8 +3272,8 @@ impl<R: Runtime> WideJoin<R> {
         self.stop >= k
     }
 
-    /// The expansion's prefilter in base b² (`pf_w2`, the default) or digit by digit (`pf_w`, the earlier form,
-    /// kept for A/B timing). The same predicate either way.
+    /// The expansion's prefilter in base b² (`pf_w2`, the default) or digit by digit (`pf_w`, kept
+    /// for A/B timing). The same predicate either way.
     pub fn set_prefilter_b2(&mut self, on: bool) {
         self.pf2 = on;
     }
