@@ -113,7 +113,7 @@ pub fn coord_digits(b: u32) -> Option<(u32, u32, u32)> {
 
 /// The bases a client build searches middle-out: those with a device path.
 /// A field of any other base stops each client that draws it.
-pub const CLIENT_BASES: [u32; 1] = [64];
+pub const CLIENT_BASES: [u32; 2] = [64, 65];
 
 /// The first coordinate, `(4, 9, 6)` (a field fixes digits 6–8): the
 /// default at bases 68–70 and also known at bases 64 and 65.
@@ -381,16 +381,18 @@ pub fn ndigits(mut x: u128, b: u32) -> u32 {
 mod tests {
     use super::*;
 
-    /// Only the known coordinates of base 64 are searched by a client: not
-    /// 68–70 (known, no client path), not a small base.
+    /// Only the known coordinates of bases 64 and 65 are searched by a
+    /// client: not 68–70 (known, no client path), not a small base.
     #[test]
     fn client_bases() {
-        assert!(Coord::for_base(64).unwrap().is_searched_by_clients());
-        assert!(
-            Coord::with_digits(64, 4, 9, 6)
-                .unwrap()
-                .is_searched_by_clients()
-        );
+        for b in [64, 65] {
+            assert!(Coord::for_base(b).unwrap().is_searched_by_clients());
+            assert!(
+                Coord::with_digits(b, 4, 9, 6)
+                    .unwrap()
+                    .is_searched_by_clients()
+            );
+        }
         for b in 68..=70 {
             let c = Coord::for_base(b).unwrap();
             assert!(c.is_known() && !c.is_searched_by_clients(), "b{b}");
