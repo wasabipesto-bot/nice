@@ -4,6 +4,22 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-02, 14:58 UTC: dev branch at `8fa1b88d`; second cut of the review branches; conjecture 6 opened
+
+- Build: an independent review of the first cut (19 branches `prs/…`) found it not ready (`G2/PRS/REVIEW.md`). One
+  wording-and-changelog commit on the dev branch (`8fa1b88d`, checked by me, no behaviour changed), then a second
+  cut `prs2/…` by a relay (`G2/PRS/BRIEF-V2.md`, state `G2/PRS/STATE2.md`). Design document and map re-based to
+  `8fa1b88d` (125 references hold; §11's branch table waits for the second cut). CI on `8fa1b88d` queued behind
+  GitHub's macOS runners; five superseded runs cancelled. Both scheduled-task prompts rewritten to this state.
+- New research: Dan's conjecture 6, weak form (some root with θb distinct digits, θ > 1 − 1/e, every large base).
+  My plan (`DAN12/C6/SKETCH.md`): digit k of n² and n³ is an affine function of digit k of n, so the low b/10
+  digits of n can be chosen greedily to make the low digits of n² and n³ b/5 distinct values; the other 0.8b digits
+  should be jointly equidistributed as the high part varies (Weyl sums for a cubic, exponentially long range);
+  Bonferroni then gives 0.638b on average. Probe at bases 20–85: on the prediction. **Kill criterion (written
+  before the prover started):** a step that needs more than Weyl-type bounds for cubic polynomials, or a referee's
+  gap not repaired in one round. A prover (Opus) is writing it out (`DAN12/C6/BRIEF-PROVER.md`); then an outside
+  referee as for conjecture 7.
+
 ## 2026-12-02, 05:50 UTC: LEAN7 done: `Niceness.conj7` proved in Lean and independently checked
 
 - The checker's hand-back (`LEAN7/CHECK.md`): own build; dependency byte-identical to its own fresh clone at
