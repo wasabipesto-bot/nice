@@ -738,13 +738,19 @@ pub fn try_claim_midout_field(
 }
 
 /// What an accepted submission was recorded as.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MidoutSubmitted {
     pub submission_id: u128,
     pub status: ReplyStatus,
     /// `None` for a canon or a resubmission; for a check, whether it agrees
     /// with the canon.
     pub matches_canon: Option<bool>,
+    /// The field's base and id.
+    pub base: u32,
+    pub field_id: u128,
+    /// For a check, the canon it was compared with: its submission id and
+    /// result.
+    pub canon: Option<(u128, SubmittedResult)>,
 }
 
 /// Why a submission was not recorded.
@@ -758,6 +764,10 @@ pub enum MidoutSubmitError {
     Conflict(String),
     /// Stored data the server cannot read (500).
     Internal(String),
+    /// The field is recorded as searched but its canon submission is gone
+    /// (an operator's edit), so a further search cannot be compared with it
+    /// (409: retrying cannot help).
+    CanonMissing(String),
     /// The database failed; nothing was written (503).
     Database(anyhow::Error),
 }
@@ -766,7 +776,9 @@ impl std::fmt::Display for MidoutSubmitError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::UnknownClaim(id) => write!(f, "unknown claim {id}"),
-            Self::NotTheField(m) | Self::Conflict(m) | Self::Internal(m) => f.write_str(m),
+            Self::NotTheField(m) | Self::Conflict(m) | Self::Internal(m) | Self::CanonMissing(m) => {
+                f.write_str(m)
+            }
             Self::Database(e) => write!(f, "database error: {e}"),
         }
     }
@@ -795,7 +807,8 @@ fn internal(e: impl std::fmt::Display) -> MidoutSubmitError {
 ///    the field goes to level 1;
 /// 5. a field searched before: a check, with `matches_canon` from
 ///    [`SubmittedResult::agrees`]; an agreeing check takes a level-1 field
-///    to level 2.
+///    to level 2. A field searched before whose canon row is missing is
+///    [`MidoutSubmitError::CanonMissing`].
 ///
 /// The field row is locked (`FOR NO KEY UPDATE`) before anything is read
 /// about its submissions, so two submissions for one field are decided one
@@ -848,6 +861,9 @@ pub fn submit_midout(
                     submission_id: prior.submission_id,
                     status: ReplyStatus::AlreadyRecorded,
                     matches_canon: None,
+                    base: field.base,
+                    field_id: field.field_id,
+                    canon: None,
                 })
             } else {
                 Err(MidoutSubmitError::Conflict(format!(
@@ -857,20 +873,30 @@ pub fn submit_midout(
             };
         }
 
-        let matches_canon = if field.check_level == 0 {
+        let canon = if field.check_level == 0 {
             None
         } else {
-            let canon_id = field.canon_submission_id.ok_or_else(|| {
-                internal(format!(
-                    "field {} is at level {} without a canon",
+            let missing = |what: String| {
+                MidoutSubmitError::CanonMissing(format!(
+                    "field {} is recorded as searched (level {}) but {what}, so this search cannot be \
+                     compared with it; nothing was recorded, and the field needs an operator to reset it",
                     field.field_id, field.check_level
                 ))
+            };
+            let canon_id = field
+                .canon_submission_id
+                .ok_or_else(|| missing("it has no canon submission".to_string()))?;
+            let canon_i = conversions::u128_to_i64(canon_id).map_err(internal)?;
+            let canon: Option<SubmissionPrivate> = midout_submissions::table
+                .find(canon_i)
+                .first(conn)
+                .optional()?;
+            let canon = canon.ok_or_else(|| {
+                missing(format!("its canon submission {canon_id} does not exist"))
             })?;
-            let canon_id = conversions::u128_to_i64(canon_id).map_err(internal)?;
-            let canon: SubmissionPrivate = midout_submissions::table.find(canon_id).first(conn)?;
-            let canon = submission_to_public(canon).map_err(internal)?;
-            Some(result.agrees(&canon.result))
+            Some(submission_to_public(canon).map_err(internal)?)
         };
+        let matches_canon = canon.as_ref().map(|c| result.agrees(&c.result));
 
         let elapsed = (Utc::now() - claim.claim_time).num_milliseconds() as f32 / 1000f32;
         let new = SubmissionPrivateNew {
@@ -916,6 +942,9 @@ pub fn submit_midout(
             submission_id: conversions::i64_to_u128(submission_id).map_err(internal)?,
             status,
             matches_canon,
+            base: field.base,
+            field_id: field.field_id,
+            canon: canon.map(|c| (c.submission_id, c.result)),
         })
     })
 }

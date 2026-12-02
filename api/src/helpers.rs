@@ -86,6 +86,11 @@ pub struct ApiErrorBody {
 }
 
 impl ApiErrorBody {
+    /// The message the client is answered with.
+    pub fn message(&self) -> &str {
+        &self.message
+    }
+
     fn new(error: ApiErrorKind, message: impl Into<String>) -> Self {
         Self {
             error,

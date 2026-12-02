@@ -8,6 +8,8 @@
 - Add `scripts/insert_midout_fields.rs`, which writes a middle-out base's rows: one checked field per quantum of its coordinate, and its chunks.
 - Show middle-out progress in the site's completion chart and middle-out credit in its nice-only charts.
 - Refuse a middle-out submission with a NUL character in any of its strings with 400, instead of answering 503 and having the client retry.
+- Log at ERROR a middle-out check that disagrees with its canon (both results, and any nice number the canon lacks) and a refused middle-out body that reports nice numbers; log at WARN every recorded middle-out submission with nice numbers and every base-64-or-above canon with a zero counter.
+- Answer 409, not 503, a middle-out submission for a field whose canon submission is missing, and log it at ERROR.
 - Stop the CPU nice-only search crashing at bases whose stride table is empty: those where no number can be nice, such as 43, and bases 4 and 5 ([#276](https://github.com/wasabipesto/nice/pull/276)).
 - Check in CI that the kernels' SPIR-V keeps every atomic operation their WGSL has, since CubeCL's SPIR-V compiler can drop a repeated atomic store ([#278](https://github.com/wasabipesto/nice/pull/278)).
 - Fail a nice-only field on the GPU stride path, instead of reporting it searched and empty, when the device did not run every kernel launch, as after a failed memory allocation on CUDA ([#270](https://github.com/wasabipesto/nice/pull/270)).

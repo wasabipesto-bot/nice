@@ -5,14 +5,20 @@
 use chrono::{TimeDelta, Utc};
 use nice_common::CLAIM_DURATION_HOURS;
 use nice_common::db_util::PgPool;
-use nice_common::db_util::midout::{MidoutSubmitError, submit_midout, try_claim_midout_field};
-use nice_common::midout::validate::{BodyRefusal, MAX_BODY_BYTES, parse_submission};
-use nice_common::midout::wire::{CoordClaim, Reply};
+use nice_common::db_util::midout::{
+    MidoutSubmitError, MidoutSubmitted, submit_midout, try_claim_midout_field,
+};
+use nice_common::midout::validate::{
+    BodyRefusal, MAX_BODY_BYTES, SubmissionBody, SubmittedResult, parse_submission,
+};
+use nice_common::midout::wire::{CoordClaim, Reply, ReplyStatus};
 use rocket::State;
 use rocket::data::{Data, ToByteUnit};
 use rocket::http::Status;
 use rocket::response::status::Custom;
 use rocket::serde::json::Json;
+use rocket::serde::json::Value;
+use tracing::Level;
 
 use crate::db_conn;
 use crate::helpers::{
@@ -56,6 +62,13 @@ pub fn claim_midout(pool: &State<PgPool>) -> Result<ClaimAnswer, Custom<Json<Api
 /// Record a middle-out submission; every refusal is a 4xx with a message,
 /// and nothing is written for it. The checks and their order are
 /// `submit_midout`'s and `parse_submission`'s.
+///
+/// Besides the INFO line of every recorded submission, the operator's log
+/// gets ([`accepted_alerts`], [`refusal_alert`]): an ERROR for a check that
+/// disagrees with its canon, for a field whose canon is missing, and for a
+/// refused or unrecorded body that reports nice numbers; a WARN for every
+/// recorded submission that reports nice numbers, and for a canon with a
+/// zero counter at base [`ZERO_COUNTER_BASE`] or above.
 #[post("/submit/midout", data = "<data>")]
 pub async fn submit_midout_route(data: Data<'_>, pool: &State<PgPool>) -> ApiResult<Reply> {
     let read = data
@@ -68,21 +81,46 @@ pub async fn submit_midout_route(data: Data<'_>, pool: &State<PgPool>) -> ApiRes
             "A body of more than {MAX_BODY_BYTES} bytes."
         )));
     }
-    let body = parse_submission(&read.into_inner()).map_err(|r| match r {
-        BodyRefusal::Malformed(m) => bad_request_error(m),
-        BodyRefusal::TooLarge(m) => payload_too_large_error(m),
-    })?;
-
-    let mut conn = db_conn(pool)?;
-    let recorded = submit_midout(&mut conn, &body, "unknown").map_err(|e| match e {
-        MidoutSubmitError::UnknownClaim(_) => not_found_error(e.to_string()),
-        MidoutSubmitError::NotTheField(m) => unprocessable_entity_error(m),
-        MidoutSubmitError::Conflict(m) => conflict_error(m),
-        MidoutSubmitError::Internal(m) => internal_error(m),
-        MidoutSubmitError::Database(_) => {
-            service_unavailable_error(format!("The submission was not recorded ({e}); retry."))
+    let raw = read.into_inner();
+    let refused = |e: Custom<Json<ApiErrorBody>>| {
+        if let Some(alert) = refusal_alert(&raw, e.0, e.1.message()) {
+            emit(&alert);
         }
-    })?;
+        e
+    };
+    let body = parse_submission(&raw)
+        .map_err(|r| match r {
+            BodyRefusal::Malformed(m) => bad_request_error(m),
+            BodyRefusal::TooLarge(m) => payload_too_large_error(m),
+        })
+        .map_err(refused)?;
+
+    let mut conn = db_conn(pool).map_err(refused)?;
+    let recorded = submit_midout(&mut conn, &body, "unknown")
+        .map_err(|e| match e {
+            MidoutSubmitError::UnknownClaim(_) => not_found_error(e.to_string()),
+            MidoutSubmitError::NotTheField(m) => unprocessable_entity_error(m),
+            MidoutSubmitError::Conflict(m) => conflict_error(m),
+            MidoutSubmitError::CanonMissing(m) => {
+                emit(&Alert {
+                    level: Level::ERROR,
+                    line: format!(
+                        "middle-out submission not recorded, its field's canon is missing: {m} \
+                         (claim {}, user {:?}, base {}, nice numbers {})",
+                        body.claim_id,
+                        body.username,
+                        body.field.base,
+                        numbers_text(&body.nice_numbers)
+                    ),
+                });
+                conflict_error(m)
+            }
+            MidoutSubmitError::Internal(m) => internal_error(m),
+            MidoutSubmitError::Database(_) => {
+                service_unavailable_error(format!("The submission was not recorded ({e}); retry."))
+            }
+        })
+        .map_err(refused)?;
     let submission_id = u64::try_from(recorded.submission_id)
         .map_err(|_| internal_error("submission id past u64"))?;
     tracing::info!(
@@ -94,10 +132,164 @@ pub async fn submit_midout_route(data: Data<'_>, pool: &State<PgPool>) -> ApiRes
         username = body.username,
         "New Submission"
     );
+    for alert in accepted_alerts(&body, &recorded) {
+        emit(&alert);
+    }
     Ok(Json(Reply {
         submission_id,
         status: recorded.status,
     }))
+}
+
+/// A canon with `survivors` or `checked` zero is logged at WARN from this
+/// base up: there a field has thousands of slices, and a search that found
+/// nothing at all is worth a look.
+pub const ZERO_COUNTER_BASE: u32 = 64;
+
+/// A line for the operator's log, and its level.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Alert {
+    pub level: Level,
+    pub line: String,
+}
+
+fn emit(alert: &Alert) {
+    let line = &alert.line;
+    match alert.level {
+        Level::ERROR => tracing::error!(search_mode = "midout", "{line}"),
+        Level::WARN => tracing::warn!(search_mode = "midout", "{line}"),
+        _ => tracing::info!(search_mode = "midout", "{line}"),
+    }
+}
+
+/// Nice numbers as decimals, `[69, 70]`.
+fn numbers_text(numbers: &[u128]) -> String {
+    let list: Vec<String> = numbers.iter().map(ToString::to_string).collect();
+    format!("[{}]", list.join(", "))
+}
+
+/// A submission's result in one phrase.
+fn result_text(id: u128, r: &SubmittedResult) -> String {
+    format!(
+        "submission {id} (user {:?}, client {:?}, shape {}, survivors {}, checked {}, slices {}, nice numbers {})",
+        r.username,
+        r.client_version,
+        r.shape,
+        r.survivors,
+        r.checked,
+        r.slices,
+        numbers_text(&r.nice_numbers)
+    )
+}
+
+/// What the operator's log gets for a recorded submission, beside its INFO
+/// line: an ERROR when a check disagrees with its canon (both results, and
+/// in words any nice number the check has and the canon lacks); a WARN when
+/// it reports nice numbers; a WARN for a canon with a zero counter at base
+/// [`ZERO_COUNTER_BASE`] or above. Nothing for a resubmission.
+#[must_use]
+pub fn accepted_alerts(body: &SubmissionBody, recorded: &MidoutSubmitted) -> Vec<Alert> {
+    let mut alerts = Vec::new();
+    if recorded.status == ReplyStatus::AlreadyRecorded {
+        return alerts;
+    }
+    let (base, field, claim, id) = (
+        recorded.base,
+        recorded.field_id,
+        body.claim_id,
+        recorded.submission_id,
+    );
+    let status = match recorded.status {
+        ReplyStatus::Canon => "canon",
+        _ => "check",
+    };
+    if let (Some(false), Some((canon_id, canon))) = (recorded.matches_canon, &recorded.canon) {
+        let this = SubmittedResult {
+            username: body.username.clone(),
+            client_version: body.client_version.clone(),
+            nice_numbers: body.nice_numbers.clone(),
+            shape: body.shape.clone(),
+            survivors: body.survivors.unwrap_or_default(),
+            checked: body.checked.unwrap_or_default(),
+            slices: body.slices.unwrap_or_default(),
+        };
+        let lacking: Vec<u128> = this
+            .nice_numbers
+            .iter()
+            .filter(|n| !canon.nice_numbers.contains(n))
+            .copied()
+            .collect();
+        let mut line = format!(
+            "middle-out check disagrees with its canon: base {base}, field {field}, claim {claim}; check {}; canon {}.",
+            result_text(id, &this),
+            result_text(*canon_id, canon)
+        );
+        if !lacking.is_empty() {
+            line.push_str(&format!(
+                " The check reports nice numbers the canon lacks: {}.",
+                numbers_text(&lacking)
+            ));
+        }
+        line.push_str(" The canon is kept and the field keeps its level.");
+        alerts.push(Alert {
+            level: Level::ERROR,
+            line,
+        });
+    }
+    if !body.nice_numbers.is_empty() {
+        alerts.push(Alert {
+            level: Level::WARN,
+            line: format!(
+                "middle-out {status} submission {id} reports nice numbers: base {base}, field {field}, claim {claim}, user {:?}: {}",
+                body.username,
+                numbers_text(&body.nice_numbers)
+            ),
+        });
+    }
+    if recorded.status == ReplyStatus::Canon
+        && base >= ZERO_COUNTER_BASE
+        && (body.survivors == Some(0) || body.checked == Some(0))
+    {
+        alerts.push(Alert {
+            level: Level::WARN,
+            line: format!(
+                "middle-out canon submission {id} has a zero counter: base {base}, field {field}, claim {claim}, user {:?}, client {:?}, shape {}, survivors {}, checked {}, slices {}",
+                body.username,
+                body.client_version,
+                body.shape,
+                body.survivors.unwrap_or_default(),
+                body.checked.unwrap_or_default(),
+                body.slices.unwrap_or_default()
+            ),
+        });
+    }
+    alerts
+}
+
+/// The ERROR line for a body that was refused or not recorded although it
+/// reports nice numbers (read from the raw JSON, so also when the body did
+/// not parse as a submission); `None` when it reports none or is not JSON.
+#[must_use]
+pub fn refusal_alert(raw: &[u8], status: Status, message: &str) -> Option<Alert> {
+    let v: Value = rocket::serde::json::serde_json::from_slice(raw).ok()?;
+    let numbers = v.get("nice_numbers")?.as_array()?;
+    if numbers.is_empty() {
+        return None;
+    }
+    let show = |x: Option<&Value>| x.map_or_else(|| "(none)".to_string(), Value::to_string);
+    let list: Vec<String> = numbers.iter().map(Value::to_string).collect();
+    Some(Alert {
+        level: Level::ERROR,
+        line: format!(
+            "middle-out submission with nice numbers refused ({} {message}): nice numbers [{}], claim {}, user {}, base {}, v_start {}",
+            status.code,
+            list.join(", "),
+            show(v.get("claim_id")),
+            show(v.get("username")),
+            show(v.pointer("/field/base")),
+            show(v.pointer("/field/v_start")),
+        ),
+    })
 }
 
 #[cfg(test)]
@@ -575,6 +767,161 @@ mod tests {
         );
     }
 
+    /// Everything the API logs in this test binary, from the first call of
+    /// [`log_mark`] on.
+    static LOGS: std::sync::Mutex<Vec<u8>> = std::sync::Mutex::new(Vec::new());
+
+    struct Capture;
+
+    impl std::io::Write for Capture {
+        fn write(&mut self, b: &[u8]) -> std::io::Result<usize> {
+            LOGS.lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .extend_from_slice(b);
+            Ok(b.len())
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+
+    /// Start capturing the log (once), and the position to read it from.
+    fn log_mark() -> usize {
+        static INIT: std::sync::Once = std::sync::Once::new();
+        INIT.call_once(|| {
+            let subscriber = tracing_subscriber::fmt()
+                .with_ansi(false)
+                .with_writer(|| Capture)
+                .finish();
+            tracing::subscriber::set_global_default(subscriber).expect("one subscriber");
+        });
+        LOGS.lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .len()
+    }
+
+    /// The log lines since `mark`.
+    fn log_since(mark: usize) -> Vec<String> {
+        let logs = LOGS.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        String::from_utf8_lossy(&logs[mark..])
+            .lines()
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn one_line<'a>(lines: &'a [String], level: &str, has: &str) -> &'a str {
+        let found: Vec<&String> = lines
+            .iter()
+            .filter(|l| l.contains(level) && l.contains(has))
+            .collect();
+        assert_eq!(found.len(), 1, "one {level} line with {has:?} in:\n{}", lines.join("\n"));
+        found[0]
+    }
+
+    /// A check that disagrees with its canon, holding a nice number the
+    /// canon lacks: 200 `check` as before, and an ERROR line with both
+    /// submissions and the number in words; the check's numbers also at
+    /// WARN. A body with a number refused (422): an ERROR line with the
+    /// number and the reason.
+    fn disagreement_and_numbers_are_logged(url: &str, conn: &mut PgConnection) {
+        reset(conn, true);
+        let c = client(pool(url));
+        let first = claim_of(&c, 9);
+        expire(conn, first);
+        let second = claim_of(&c, 9);
+        let mark = log_mark();
+        let (s, canon) = post(&c, &body(second, 9, &[], 0));
+        assert_eq!((s, canon["status"].as_str()), (Status::Ok, Some("canon")));
+        let (s, check) = post(&c, &body(first, 9, &["69"], 1));
+        assert_eq!((s, check["status"].as_str()), (Status::Ok, Some("check")));
+        assert_eq!(level(conn, 9).0, 1);
+        let lines = log_since(mark);
+        let e = one_line(&lines, "ERROR", "check disagrees with its canon");
+        for want in [
+            "base 10, field 10".to_string(),
+            format!("claim {first}"),
+            format!("check submission {} (", check["submission_id"]),
+            format!("canon submission {} (", canon["submission_id"]),
+            "survivors 1, checked 1, slices 1, nice numbers [69]".to_string(),
+            "survivors 0, checked 0, slices 1, nice numbers []".to_string(),
+            "The check reports nice numbers the canon lacks: [69].".to_string(),
+        ] {
+            assert!(e.contains(&want), "{want:?} in {e}");
+        }
+        let w = one_line(&lines, "WARN", "reports nice numbers");
+        assert!(
+            w.contains(&format!("check submission {}", check["submission_id"]))
+                && w.contains("base 10, field 10")
+                && w.contains("user \"test\": [69]"),
+            "{w}"
+        );
+        // no zero-counter line below base 64
+        assert!(!lines.iter().any(|l| l.contains("zero counter")));
+
+        // a number the server refuses: 59 is in the field, and not nice
+        let mark = log_mark();
+        let (s, _) = post(&c, &body(second, 9, &["59"], 1));
+        assert_eq!(s, Status::UnprocessableEntity);
+        let lines = log_since(mark);
+        let e = one_line(&lines, "ERROR", "with nice numbers refused (422");
+        assert!(
+            e.contains("nice numbers [\"59\"]") && e.contains(&format!("claim {second}")),
+            "{e}"
+        );
+        // a body that does not parse, with a number: logged too
+        let mark = log_mark();
+        let mut b = body(second, 9, &["69"], 1);
+        b["survivors"] = json!("one");
+        assert_eq!(post(&c, &b).0, Status::BadRequest);
+        let lines = log_since(mark);
+        one_line(&lines, "ERROR", "with nice numbers refused (400");
+    }
+
+    /// A late submission for a field whose canon row was deleted: 409 with
+    /// a message that says so (not 503, which the client would retry), an
+    /// ERROR line, and nothing written.
+    fn a_missing_canon_is_refused_and_logged(url: &str, conn: &mut PgConnection) {
+        reset(conn, true);
+        let c = client(pool(url));
+        let first = claim_of(&c, 9);
+        expire(conn, first);
+        let second = claim_of(&c, 9);
+        let (_, canon) = post(&c, &body(second, 9, &["69"], 1));
+        assert_eq!(canon["status"], "canon");
+        sql_query(format!(
+            "DELETE FROM midout_submissions WHERE id = {}",
+            canon["submission_id"]
+        ))
+        .execute(conn)
+        .unwrap();
+        let mark = log_mark();
+        let (s, e) = post(&c, &body(first, 9, &["69"], 1));
+        assert_eq!(s, Status::Conflict, "{e}");
+        let m = e["message"].as_str().unwrap();
+        assert!(
+            m.contains(&format!(
+                "its canon submission {} does not exist",
+                canon["submission_id"]
+            )) && m.contains("needs an operator"),
+            "{m}"
+        );
+        assert_eq!(
+            count(conn, "SELECT COUNT(*) AS n FROM midout_submissions"),
+            0
+        );
+        let lines = log_since(mark);
+        let l = one_line(&lines, "ERROR", "its field's canon is missing");
+        assert!(l.contains(&format!("claim {first}")) && l.contains("[69]"), "{l}");
+        one_line(&lines, "ERROR", "with nice numbers refused (409");
+        // the same with no canon id at all
+        sql_query("UPDATE midout_fields SET canon_submission_id = NULL WHERE id = 10")
+            .execute(conn)
+            .unwrap();
+        let (s, e) = post(&c, &body(first, 9, &[], 1));
+        assert_eq!(s, Status::Conflict, "{e}");
+        assert!(e["message"].as_str().unwrap().contains("it has no canon submission"), "{e}");
+    }
+
     #[test]
     fn midout_endpoints_against_postgres() {
         let Ok(url) = std::env::var("NICE_TEST_DATABASE_URL") else {
@@ -596,6 +943,114 @@ mod tests {
         row8_checks(&url, &mut conn);
         a_midout_claim_id_on_the_old_submit(&url, &mut conn);
         a_write_failing_mid_transaction(&url, &mut conn);
+        disagreement_and_numbers_are_logged(&url, &mut conn);
+        a_missing_canon_is_refused_and_logged(&url, &mut conn);
+    }
+
+    fn recorded(status: ReplyStatus, base: u32) -> MidoutSubmitted {
+        MidoutSubmitted {
+            submission_id: 7,
+            status,
+            matches_canon: None,
+            base,
+            field_id: 3,
+            canon: None,
+        }
+    }
+
+    fn parsed(v: &Value) -> SubmissionBody {
+        parse_submission(v.to_string().as_bytes()).unwrap()
+    }
+
+    /// The lines for recorded submissions, by case.
+    #[test]
+    fn alerts_of_recorded_submissions() {
+        let levels = |a: &[Alert]| a.iter().map(|a| a.level).collect::<Vec<_>>();
+        let b = parsed(&body(1_000_000_000_000_005, 9, &[], 0));
+        // a canon with zero counters below base 64: nothing; at 64 and 65: WARN
+        assert!(accepted_alerts(&b, &recorded(ReplyStatus::Canon, 10)).is_empty());
+        for base in [64, 65] {
+            let a = accepted_alerts(&b, &recorded(ReplyStatus::Canon, base));
+            assert_eq!(levels(&a), [Level::WARN]);
+            assert_eq!(
+                a[0].line,
+                format!(
+                    "middle-out canon submission 7 has a zero counter: base {base}, field 3, claim 1000000000000005, \
+                     user \"test\", client \"3.4.9-dev\", shape 0,2, survivors 0, checked 0, slices 1"
+                )
+            );
+        }
+        // survivors > 0 but checked 0
+        let mut v = body(1_000_000_000_000_005, 9, &[], 2);
+        v["checked"] = json!(0);
+        assert_eq!(
+            levels(&accepted_alerts(&parsed(&v), &recorded(ReplyStatus::Canon, 64))),
+            [Level::WARN]
+        );
+        // counters non-zero: nothing; a check with zero counters: nothing
+        let b1 = parsed(&body(1_000_000_000_000_005, 9, &[], 1));
+        assert!(accepted_alerts(&b1, &recorded(ReplyStatus::Canon, 64)).is_empty());
+        let mut agreeing = recorded(ReplyStatus::Check, 64);
+        agreeing.matches_canon = Some(true);
+        assert!(accepted_alerts(&b, &agreeing).is_empty());
+        // numbers: WARN on canon and check, nothing on a resubmission
+        let n = parsed(&body(1_000_000_000_000_005, 9, &["69"], 1));
+        let a = accepted_alerts(&n, &recorded(ReplyStatus::Canon, 10));
+        assert_eq!(levels(&a), [Level::WARN]);
+        assert_eq!(
+            a[0].line,
+            "middle-out canon submission 7 reports nice numbers: base 10, field 3, claim 1000000000000005, user \"test\": [69]"
+        );
+        assert!(accepted_alerts(&n, &recorded(ReplyStatus::AlreadyRecorded, 64)).is_empty());
+        // a disagreeing check: ERROR, then the numbers' WARN
+        let canon = SubmittedResult {
+            username: "other".into(),
+            client_version: "3.4.8".into(),
+            nice_numbers: vec![],
+            shape: "0,2".into(),
+            survivors: 0,
+            checked: 0,
+            slices: 1,
+        };
+        let mut check = recorded(ReplyStatus::Check, 10);
+        check.matches_canon = Some(false);
+        check.canon = Some((5, canon.clone()));
+        let a = accepted_alerts(&n, &check);
+        assert_eq!(levels(&a), [Level::ERROR, Level::WARN]);
+        assert_eq!(
+            a[0].line,
+            "middle-out check disagrees with its canon: base 10, field 3, claim 1000000000000005; \
+             check submission 7 (user \"test\", client \"3.4.9-dev\", shape 0,2, survivors 1, checked 1, slices 1, nice numbers [69]); \
+             canon submission 5 (user \"other\", client \"3.4.8\", shape 0,2, survivors 0, checked 0, slices 1, nice numbers []). \
+             The check reports nice numbers the canon lacks: [69]. The canon is kept and the field keeps its level."
+        );
+        // disagreeing on counters only: ERROR without the sentence on numbers
+        let a = accepted_alerts(&b1, &check);
+        assert_eq!(levels(&a), [Level::ERROR]);
+        assert!(!a[0].line.contains("lacks"), "{}", a[0].line);
+    }
+
+    /// The line for a refused body: only when it reports nice numbers.
+    #[test]
+    fn alert_of_a_refused_body() {
+        let b = body(1_000_000_000_000_005, 9, &["69"], 1).to_string();
+        let a = refusal_alert(b.as_bytes(), Status::UnprocessableEntity, "not nice").unwrap();
+        assert_eq!(a.level, Level::ERROR);
+        assert_eq!(
+            a.line,
+            "middle-out submission with nice numbers refused (422 not nice): nice numbers [\"69\"], \
+             claim 1000000000000005, user \"test\", base 10, v_start \"101\""
+        );
+        let none = body(1_000_000_000_000_005, 9, &[], 1).to_string();
+        assert!(refusal_alert(none.as_bytes(), Status::Conflict, "x").is_none());
+        assert!(refusal_alert(b"not json", Status::BadRequest, "x").is_none());
+        let odd = r#"{"nice_numbers": [69]}"#;
+        assert!(
+            refusal_alert(odd.as_bytes(), Status::BadRequest, "x")
+                .unwrap()
+                .line
+                .contains("nice numbers [69], claim (none)")
+        );
     }
 
     /// Without a database both endpoints answer 503 (retried by the client),
