@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Print the target line of every inline `file.rs:N` / `:N` / `file.rs:N–M` reference in a text file, so each can be
-read against its claim (refs are read with `git show` at DOC_HEAD, dev/mo-server at 09f1c641). A ref may name a path (`db_util/midout.rs:729`,
+read against its claim (refs are read with `git show` at DOC_HEAD, dev/mo-server at 02b1916a). A ref may name a path (`db_util/midout.rs:730`,
 `api/src/midout.rs:40`); a bare name is looked up in FILES. Usage: print_inline_refs.py FILE"""
 import re, sys, os, subprocess
 REPO = os.path.expanduser('~/projects/nice')
-DOC_HEAD = '09f1c641'
+DOC_HEAD = '02b1916a'
 _c = {}
 def src(p):
     if p not in _c:
