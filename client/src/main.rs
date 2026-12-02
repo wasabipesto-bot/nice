@@ -232,10 +232,9 @@ impl From<LogLevel> for LevelFilter {
 /// The client's modes, as the command line names them.
 ///
 /// The first two are the server's `SearchMode`s ([`ClientMode::search`]).
-/// `midout` is the client's alone for now: it claims from endpoints of its
-/// own (`nice_common::midout::wire`) and never reaches the code that matches
-/// on `SearchMode`. Once the server stores middle-out work, this type and
-/// `SearchMode` can become one.
+/// `midout` has no `SearchMode`: it claims and submits through endpoints of
+/// its own (`nice_common::midout::wire`), and `main` hands it to
+/// `midout_route` before any code that matches on `SearchMode`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum ClientMode {
     /// Get detailed stats on all numbers, important for long-term analytics.

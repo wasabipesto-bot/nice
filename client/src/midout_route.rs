@@ -740,9 +740,9 @@ fn is_metal(device: &str) -> bool {
 /// on such a device (after its name).
 const METAL_WARNING: &str = "the middle-out join has been checked on Apple Metal only on an Apple M4 under \
 macOS 27.2, through WGSL (the device tests and whole base-64 fields); other Apple GPUs, macOS releases and \
-CubeCL's MSL compiler (cubecl-metal) have not been checked. Older macOS releases miscompiled some divisions by a constant in GPU kernels (fixed by 26.7.2 and \
-27.2): keep macOS up to date. Every field is still checked on a sampled slice against the CPU before it is \
-submitted.";
+CubeCL's MSL compiler (cubecl-metal) have not been checked. Older macOS releases miscompiled some divisions \
+by a constant in GPU kernels (an Apple M5 under macOS 26.7.2 and an Apple M4 under 27.2 did not): keep macOS \
+up to date. Every field is still checked on a sampled slice against the CPU before it is submitted.";
 
 /// The test switch (`midout-fault` builds only): `NICE_MIDOUT_FAULT` =
 /// `accounts` | `sample` (library fault bits) | `panic` (a thread of this

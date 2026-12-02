@@ -42,8 +42,8 @@ midout-fault = ["cubecl"]
 # results that are not a whole, checked field. In no umbrella feature.
 midout-bench = ["cubecl"]
 # The middle-out join's card-only and long tests (tier (c) in the `midout`
-# module docs): whole fields, CUDA audits, staged data, hours of CPU. In no
-# default or umbrella feature set, so CI never builds them.
+# module docs): whole fields, CUDA audits, hours of CPU. In no default or
+# umbrella feature set: CI compiles them (`just lint`) but never runs them.
 midout-box-tests = ["cubecl"]
 
 [dependencies]

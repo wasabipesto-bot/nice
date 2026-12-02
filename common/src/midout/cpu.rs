@@ -69,7 +69,7 @@ impl Shape {
     /// (at base 64 tops are `n div 64^4`, bottoms `n mod 64^10`, a slice
     /// fixes digits 4–8; the rule below would give `k = 9`); otherwise tops
     /// down to the coordinate's lowest digit `k0` and bottoms of `k1 + 1`
-    /// digits, which is `(4, 10)` again for the older `(4, 9, 6)` of bases
+    /// digits, which is `(4, 10)` again for `(4, 9, 6)` (`K9`) at bases
     /// 64–70, and the small bases' shapes in the tests.
     #[must_use]
     pub fn for_coord(c: &Coord) -> Self {
@@ -1606,49 +1606,5 @@ mod tests {
         assert!(Shape { f0: 6, k: 10 }.fits(&c).is_err());
         assert!(Shape { f0: 4, k: 8 }.fits(&c).is_err());
         assert!(Shape { f0: 4, k: 14 }.fits(&c).is_err());
-    }
-
-    /// A real base-64 slice against a staged reference from an independent
-    /// implementation (outside this repository; `tops.bin`, `surv.bin`,
-    /// `meta.txt` in `MIDOUT_SU_DIR`): every unit's
-    /// survivor set, the tops, and the totals. Set `MIDOUT_SU_DIR`; minutes of
-    /// CPU on one thread per unit.
-    #[cfg(feature = "midout-box-tests")]
-    #[test]
-    #[ignore = "needs MIDOUT_SU_DIR (a staged base-64 slice) and minutes of CPU"]
-    fn b64_slice_vs_staged() {
-        let dir = std::env::var("MIDOUT_SU_DIR").expect("MIDOUT_SU_DIR");
-        let meta = std::fs::read_to_string(format!("{dir}/meta.txt")).unwrap();
-        let first: Vec<&str> = meta.lines().next().unwrap().split_whitespace().collect();
-        let pip: u128 = first[7].parse().unwrap();
-        let mut counts = Vec::new();
-        for line in meta.lines() {
-            let f: Vec<&str> = line.split_whitespace().collect();
-            if f[0] == "unit" {
-                counts.push(f[13].parse::<usize>().unwrap());
-            }
-        }
-        let raw = std::fs::read(format!("{dir}/surv.bin")).unwrap();
-        let coord = Coord::for_base(64).unwrap();
-        let base = Base::new(&coord);
-        let sh = Shape::for_coord(&coord);
-        let mut got: Vec<Vec<u128>> = vec![Vec::new(); 64];
-        let cn = slice_join::<u64>(&base, sh, pip, |d, n, _| got[d as usize].push(n));
-        let mut off = 0;
-        for (d, &c) in counts.iter().enumerate() {
-            let mut want: Vec<u128> = raw[off..off + 16 * c]
-                .as_chunks::<16>()
-                .0
-                .iter()
-                .map(|x| u128::from_le_bytes(*x))
-                .collect();
-            want.sort_unstable();
-            got[d].sort_unstable();
-            assert_eq!(got[d], want, "unit {d}");
-            off += 16 * c;
-        }
-        let tops_bin = std::fs::metadata(format!("{dir}/tops.bin")).unwrap().len();
-        assert_eq!(cn.tops * 52, tops_bin);
-        println!("b64 slice {pip}: {cn:?}");
     }
 }

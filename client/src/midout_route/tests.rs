@@ -864,9 +864,9 @@ fn repo(path: &str) -> String {
     format!("{}/../{path}", env!("CARGO_MANIFEST_DIR"))
 }
 
-#[cfg(unix)]
 /// A development server on 127.0.0.1 with its own state directory, stopped
 /// (by its PID) and removed on drop.
+#[cfg(unix)]
 struct Server {
     child: std::process::Child,
     base: String,
@@ -973,8 +973,8 @@ impl Drop for Server {
     }
 }
 
-#[cfg(unix)]
 /// Every field of base 10 under (0, 1, 0) and of base 20 under (2, 3, 2).
+#[cfg(unix)]
 fn e2e_work() -> Vec<CoordClaim> {
     let mut w = small_claims(10, (0, 1, 0), &(0..10).collect::<Vec<_>>());
     w.extend(small_claims(20, (2, 3, 2), &(0..20).collect::<Vec<_>>()));

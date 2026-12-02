@@ -367,7 +367,7 @@ struct Overlap {
 
 /// Add fields `(v_start, v_size)` to a middle-out base, in `chunk_id` (a
 /// chunk of the same base); how many were written. As
-/// [`insert_midout_field_rows`] with one chunk for every field.
+/// `insert_midout_field_rows` with one chunk for every field.
 pub fn insert_midout_fields(
     conn: &mut PgConnection,
     base: u32,
@@ -387,7 +387,7 @@ pub fn insert_midout_fields(
 /// any field the base already has. The base's `midout_bases` row is locked
 /// meanwhile, so two inserts for one base cannot both pass the overlap
 /// check. Rows are written in batches of [`INSERT_BATCH`].
-pub fn insert_midout_field_rows(
+fn insert_midout_field_rows(
     conn: &mut PgConnection,
     base: u32,
     fields: &[(u32, u128, u128)],
@@ -590,7 +590,7 @@ pub struct MidoutBaseInserted {
 /// Write every row of a middle-out base under `coordinate` (an id
 /// `midout:K0,K1,Q0`), in one transaction: its `bases` row (the n range)
 /// and `midout_bases` row, its chunks, and its fields
-/// ([`plan_midout_base`], written by [`insert_midout_field_rows`]).
+/// ([`plan_midout_base`], written by `insert_midout_field_rows`).
 ///
 /// Refused, with nothing written: a base that has a `bases` row but is not
 /// a middle-out base; a middle-out base under another coordinate; a

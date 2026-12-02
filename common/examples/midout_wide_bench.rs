@@ -209,7 +209,7 @@ fn main() -> Result<()> {
                 if let Some(st) = stop {
                     g.set_timing_stop(st);
                 }
-                // --pf-digits: the prefilter digit by digit (pf_w), for A/B timing
+                // --pf-digits: the prefilter digit by digit (pf_w), timed against pf_w2
                 g.set_prefilter_b2(!flag("--pf-digits"));
                 println!("prefilter {}", if flag("--pf-digits") { "digits (pf_w)" } else { "base b^2 (pf_w2)" });
                 g.set_parent_sharing(!flag("--no-share-parents"));

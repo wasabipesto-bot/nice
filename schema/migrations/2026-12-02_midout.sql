@@ -115,6 +115,19 @@
 -- them to the next); and on every run, at ERROR until fixed, the searched
 -- fields without their canon row and each chunk whose fields do not hold
 -- its range.
+--
+-- Running the tests that need a database (on a scratch PostgreSQL built from
+-- schema/schema.sql, never a shared one: the tests truncate and reset what
+-- they use). Set NICE_TEST_DATABASE_URL to it, then
+--   cargo test --release --workspace
+--   cargo test --release -p nice_common --features database --test '*'
+-- Without the variable those tests say they skip and pass. CI's test job
+-- runs the default members (nice_client, nice_common) without a database,
+-- so the API's and the jobs' tests run only this way. The client's tests
+-- on a local stack (client/src/midout_route/tests/local_api.rs) also need
+-- NICE_TEST_MIDOUT_DB, NICE_TEST_MIDOUT_API, NICE_TEST_MIDOUT_JOBS,
+-- NICE_TEST_MIDOUT_API_BIN and NICE_TEST_MIDOUT_API_PORT, as that file
+-- says.
 -- END OPERATOR NOTES
 --
 -- midout_bases holds each middle-out base's coordinate (an id such as

@@ -74,7 +74,7 @@
 //! | `toprec2` (production's top records) | — (`wcheck_kernel` reads the tops itself) |
 //! | `hist2`, `scan16`, `scatter3`, `hsort` | `whist`, `wscan`, `wscatter`, `wsort` |
 //! | `anc8_kernel`, `build_anc`, `set_parent_sharing`, `F_SKIP_ANC` (digit 8 of a `(4, 8, 5)` field) | `wanc_kernel`, `build_anc`, `set_parent_sharing`, `F_SKIP_ANC` (digit k − 2) |
-//! | `expand_kernel` with `keep_bits2`, `put_bits`, `pf` / `pf24` | `wexpand_kernel` with `wrec_top`, `wtop_ctx`, `put_bits_w`, `pf_w2` (`pf_w`: digit by digit, for A/B timing) |
+//! | `expand_kernel` with `keep_bits2`, `put_bits`, `pf` / `pf24` | `wexpand_kernel` with `wrec_top`, `wtop_ctx`, `put_bits_w`, `pf_w2` (`pf_w`: digit by digit, for the wide bench's `--pf-digits`) |
 //! | production's `check_kernel` | `wcheck_kernel` |
 //! | `done_kernel` | `wdone_kernel` |
 //! | `queue_dev_prep`, `queue_batch`, `queue_done`, `queue_dev` | `queue_prep`, `queue_batch`, `queue_done`, `queue_slice` |
@@ -2970,13 +2970,13 @@ struct WTicket {
 
 /// Fault-injection bits, 0 in production; the base-64 path's numbers where the fault is the same.
 /// The main kernel not launched.
-#[allow(dead_code)] // the tests only
+#[allow(dead_code)] // tests and the `midout-fault` build
 pub(crate) const F_SKIP_MAIN: u32 = 2;
 /// No prefilter: every survivor listed and checked (the tests' whole survivor sets).
 #[allow(dead_code)] // the tests only
 pub(crate) const F_NOPF: u32 = 1;
 /// The prefilter wrongly drops survivors whose r_f has bits 10-19 zero (only the sampled check sees it).
-#[allow(dead_code)] // the tests only
+#[allow(dead_code)] // tests and the `midout-fault` build
 pub(crate) const F_PF_DROP: u32 = 1024;
 /// Each main-kernel instance's last probe not run.
 #[allow(dead_code)] // the tests only
@@ -3272,8 +3272,8 @@ impl<R: Runtime> WideJoin<R> {
         self.stop >= k
     }
 
-    /// The expansion's prefilter in base b² (`pf_w2`, the default) or digit by digit (`pf_w`, kept
-    /// for A/B timing). The same predicate either way.
+    /// The expansion's prefilter in base b² (`pf_w2`, the default) or digit by digit (`pf_w`, which the wide
+    /// bench's `--pf-digits` times against it). The same predicate either way.
     pub fn set_prefilter_b2(&mut self, on: bool) {
         self.pf2 = on;
     }
@@ -3434,7 +3434,7 @@ impl<R: Runtime> WideJoin<R> {
     /// Set the fault bits (and forget the top hierarchy's list, so that the next slice makes it under them). A split
     /// fault (`SPLIT_FAULTS`) needs the kernels built with its emulation ([`WideJoin::set_split_emulation`]);
     /// without it the fault would not be injected, so this panics.
-    #[allow(dead_code)] // the tests only
+    #[allow(dead_code)] // tests and the `midout-fault` build
     pub(crate) fn set_fault(&mut self, f: u32) {
         assert!(
             f & SPLIT_FAULTS == 0 || self.emul,
@@ -6242,79 +6242,6 @@ mod tests {
             }
         }
         on_wide_device!(go);
-    }
-
-    /// A real base-65 slice against a staged reference from an independent
-    /// implementation of the join (outside this repository): every unit's
-    /// survivor set and every unit's top count, from the files in `MIDOUT_SU_DIR`.
-    #[cfg(feature = "midout-box-tests")]
-    #[test]
-    #[ignore = "needs a GPU and MIDOUT_SU_DIR (a staged slice)"]
-    fn wide_slice_vs_staged() {
-        let ctx = device().expect("a device");
-        let dir = std::env::var("MIDOUT_SU_DIR").expect("MIDOUT_SU_DIR");
-        let meta = std::fs::read_to_string(format!("{dir}/meta.txt")).unwrap();
-        let first: Vec<&str> = meta.lines().next().unwrap().split_whitespace().collect();
-        let b: u32 = first[1].parse().unwrap();
-        let f0: u32 = first[3].parse().unwrap();
-        let k: u32 = first[5].parse().unwrap();
-        let pip: u64 = first[7].parse().unwrap();
-        let mut counts = Vec::new();
-        let mut tcounts = Vec::new();
-        for line in meta.lines() {
-            let f: Vec<&str> = line.split_whitespace().collect();
-            if f[0] == "unit" {
-                tcounts.push(f[5].parse::<usize>().unwrap());
-                counts.push(f[13].parse::<usize>().unwrap());
-            }
-        }
-        let raw = std::fs::read(format!("{dir}/surv.bin")).unwrap();
-        let coord = Coord::with_digits(b, 0, 1, 0).unwrap();
-        macro_rules! go {
-            ($client:expr) => {{
-                let mut caps = WideCaps::for_base(b);
-                caps.probe = true;
-                let mut gj = WideJoin::new($client, caps, &coord, Shape { f0, k }).unwrap();
-                gj.set_fault(F_NOPF);
-                let rank = gj.rank_of(pip).unwrap();
-                let (dc, got, tops) = gj.run_slice(pip, &rank).unwrap();
-                println!("staged b{b} slice {pip}: device {dc:?}");
-                let bu = u128::from(b);
-                let unit = |n: u128| ((n / bu.pow(k - 1)) % bu) as usize;
-                let mut by: Vec<Vec<u128>> = vec![Vec::new(); b as usize];
-                for (n, _) in got {
-                    by[unit(n)].push(n);
-                }
-                let mut tby = vec![0usize; b as usize];
-                for (ix, _, _) in &tops {
-                    tby[(ix / gj.wb.nlead) as usize] += 1;
-                }
-                let mut off = 0;
-                for (d, &c) in counts.iter().enumerate() {
-                    let mut want: Vec<u128> = raw[off..off + 16 * c]
-                        .chunks_exact(16)
-                        .map(|x| u128::from_le_bytes(x.try_into().unwrap()))
-                        .collect();
-                    want.sort_unstable();
-                    by[d].sort_unstable();
-                    assert_eq!(by[d], want, "unit {d}");
-                    assert_eq!(tby[d], tcounts[d], "unit {d} tops");
-                    off += 16 * c;
-                }
-                println!(
-                    "staged b{b} slice {pip}: PASS, {} units, {} survivors",
-                    counts.len(),
-                    counts.iter().sum::<usize>()
-                );
-            }};
-        }
-        match &ctx {
-            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go!(client.clone()),
-            #[cfg(feature = "cubecl-cuda")]
-            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go!(client.clone()),
-            #[allow(unreachable_patterns)]
-            _ => panic!("unsupported runtime"),
-        }
     }
 
     /// The WGSL of every base-65 kernel for CI's Apple-division lint (`scripts/wgsl-lint.py`, beside

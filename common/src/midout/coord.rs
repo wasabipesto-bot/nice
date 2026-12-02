@@ -28,20 +28,22 @@
 //!     h = n >> 48, key = (n >> 24) mod 2^24, low = n mod 2^24
 //! ```
 //!
-//! Also known ([`Coord::is_known`]) at bases 64 and 65: the first
-//! coordinate, `(4, 9, 6)`, whose fields fix digits 6–8. At base 64 its `v`
+//! Also known ([`Coord::is_known`]) at bases 64 and 65: `K9`, the
+//! coordinate `(4, 9, 6)`, whose fields fix digits 6–8. At base 64 its `v`
 //! moves bits 24–53 (digits 4–8) up to bits 45–74, `H = 2^21`:
 //! `v = 2^75 + π′·2^45 + (n div b^9 − 2^21)·2^24 + (n mod b^4)`, `π′` being
-//! digits 4–8 of `n`. The device paths still search it.
+//! digits 4–8 of `n`. Which digits a field fixes is not settled yet, so
+//! bases 64 and 65 accept both coordinates.
 //!
 //! **Other bases**: the same formula. When the range does not start and
 //! end on multiples of `b^k1`, some `v` of the first and last values of `h`
 //! have no `n` in the range; they are *padding*, and [`Coord::n_of_v`]
 //! returns `None` for them. Bases 65 (`(4, 8, 5)` by default) and 68–70
-//! (`(4, 9, 6)`) have padded coordinates for the wide device path's
-//! measurements; no field of them exists or is planned. The tests use small
-//! bases, where every `n` can be visited, to check the formula in that
-//! general form, and base 65 as a large base that pads.
+//! (`K9`) have padded coordinates. Clients search base 65
+//! ([`CLIENT_BASES`]); 68–70 have a coordinate so that the wide device path
+//! can be measured there, and no field of them is planned. The tests use
+//! small bases, where every `n` can be visited, to check the formula in
+//! that general form, and base 65 as a large base that pads.
 //!
 //! # What a field fixes
 //!
@@ -99,14 +101,14 @@ pub struct Coord {
 }
 
 /// The digit positions `(k0, k1, q0)` of base `b`'s default coordinate:
-/// `(4, 8, 5)` at bases 64 and 65 (a field fixes digits 5–7), `(4, 9, 6)`
-/// at bases 68–70 (the wide device path's measurements), none at any other
-/// base. [`Coord::is_known`] also accepts the older `(4, 9, 6)` at 64 and 65.
+/// `(4, 8, 5)` at bases 64 and 65 (a field fixes digits 5–7), `K9` at
+/// bases 68–70 (the wide device path's measurements), none at any other
+/// base. [`Coord::is_known`] also accepts `K9` at 64 and 65.
 #[must_use]
 pub fn coord_digits(b: u32) -> Option<(u32, u32, u32)> {
     match b {
         64 | 65 => Some((4, 8, 5)),
-        68..=70 => Some(OLDER),
+        68..=70 => Some(K9),
         _ => None,
     }
 }
@@ -115,9 +117,9 @@ pub fn coord_digits(b: u32) -> Option<(u32, u32, u32)> {
 /// A field of any other base stops each client that draws it.
 pub const CLIENT_BASES: [u32; 2] = [64, 65];
 
-/// The first coordinate, `(4, 9, 6)` (a field fixes digits 6–8): the
+/// `K9`, the coordinate `(4, 9, 6)` (a field fixes digits 6–8): the
 /// default at bases 68–70 and also known at bases 64 and 65.
-const OLDER: (u32, u32, u32) = (4, 9, 6);
+const K9: (u32, u32, u32) = (4, 9, 6);
 
 impl Coord {
     /// The base.
@@ -180,12 +182,11 @@ impl Coord {
     }
 
     /// Whether this is a coordinate a device path searches: its base's
-    /// default ([`coord_digits`]), or the older `(4, 9, 6)` at bases 64 and
-    /// 65.
+    /// default ([`coord_digits`]), or `K9` at bases 64 and 65.
     #[must_use]
     pub fn is_known(&self) -> bool {
         let d = (self.k0, self.k1, self.q0);
-        coord_digits(self.b) == Some(d) || (matches!(self.b, 64 | 65) && d == OLDER)
+        coord_digits(self.b) == Some(d) || (matches!(self.b, 64 | 65) && d == K9)
     }
 
     /// Whether a client build searches fields of this coordinate: a known
@@ -605,11 +606,11 @@ mod tests {
         }
     }
 
-    /// Base 64's older coordinate `(4, 9, 6)` is the bit renumbering of the
+    /// Base 64's `K9` coordinate `(4, 9, 6)` is the bit renumbering of the
     /// module documentation (bits 24–53 moved up to bits 45–74), on random n
     /// and both ends of the range.
     #[test]
-    fn b64_older_is_the_bit_renumbering() {
+    fn b64_k9_is_the_bit_renumbering() {
         let c = Coord::with_digits(64, 4, 9, 6).unwrap();
         assert!(c.is_known());
         assert_eq!((c.start, c.end, c.hn), (1 << 75, 1 << 76, 1 << 21));
@@ -628,10 +629,10 @@ mod tests {
         }
     }
 
-    /// A base-64 field of one quantum of the older coordinate is exactly the
+    /// A base-64 field of one quantum of the `K9` coordinate is exactly the
     /// n with one value of digits 6–8.
     #[test]
-    fn b64_older_quantum_fixes_digits_6_to_8() {
+    fn b64_k9_quantum_fixes_digits_6_to_8() {
         let c = Coord::with_digits(64, 4, 9, 6).unwrap();
         let q = c.quantum();
         for t in [0u128, 1, 4095, 77_777, (1 << 18) - 1] {
@@ -652,10 +653,10 @@ mod tests {
         );
     }
 
-    /// The coordinates: the default `(4, 8, 5)` at bases 64 and 65,
-    /// `(4, 9, 6)` at 68–70, none elsewhere; the older `(4, 9, 6)` also
-    /// known at 64 and 65 and nothing else; digit positions that do not
-    /// satisfy `k0 <= q0 < k1 <= digits of n` are refused.
+    /// The coordinates: the default `(4, 8, 5)` at bases 64 and 65, `K9` at
+    /// 68–70, none elsewhere; `K9` also known at 64 and 65 and nothing else;
+    /// digit positions that do not satisfy `k0 <= q0 < k1 <= digits of n`
+    /// are refused.
     #[test]
     fn known_coordinates() {
         for b in [64, 65] {

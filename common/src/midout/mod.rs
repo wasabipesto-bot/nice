@@ -1,15 +1,14 @@
-//! The middle-out join (development; a working name): a nice-only search
-//! whose work unit is a range of a per-base coordinate instead of a range of
-//! n. The client's `midout` mode (`nice_client midout`) searches it; the API
-//! stores its fields (`db_util::midout`) and reads submissions with
-//! [`validate`].
+//! The middle-out join: a nice-only search whose work unit is a range of a
+//! per-base coordinate instead of a range of n. The client's `midout` mode
+//! (`nice_client midout`) searches it; the API stores its fields
+//! (`db_util::midout`) and reads submissions with [`validate`].
 //!
 //! - [`coord`]: the work unit. A field is `(base, v_start, v_size)` of a
 //!   coordinate named in the claim; base 64's default fixes a few central
-//!   digits of n (5–7) and nothing else. This is the only part that would
-//!   ever touch the server, and it knows nothing of the join.
+//!   digits of n (5–7) and nothing else. It defines what a field is and
+//!   nothing of how one is searched.
 //! - [`cpu`]: the join's exact CPU reference (any base 3–128, generic masks),
-//!   the oracle for the device path and for audits.
+//!   the oracle for both device paths and for audits.
 //! - `gpu` (feature `cubecl`): the device path at base 64.
 //! - `gpu_wide` (feature `cubecl`): the device path with two-word masks,
 //!   bases 65–70 (and any base up to 70 in its tests).
@@ -46,19 +45,19 @@
 //! - **(b) device, CI-sized** (`#[ignore]`, named `cubecl_midout_*`): one
 //!   base-64 slice's first batch against the CPU reference (with and without
 //!   shared parents), the check's rebuild of one class, every fault loud on
-//!   one slice, and a base-40 slice and its faults on the wide path. No
-//!   staged data, 4 classes per batch (lavapipe's bindings are at most
-//!   128 MiB). CI's lavapipe job runs them with both compilers: `cargo test
-//!   --release --features cubecl -p nice_common -- --ignored` (WGSL) and
+//!   one slice, and a base-40 slice and its faults on the wide path; 4
+//!   classes per batch (lavapipe's bindings are at most 128 MiB). CI's
+//!   lavapipe job runs them with both compilers: `cargo test --release
+//!   --features cubecl -p nice_common -- --ignored` (WGSL) and
 //!   `--features cubecl-spirv ... -- --ignored cubecl_` (SPIR-V). On a CUDA
 //!   card: `--features cubecl-cuda` and `MIDOUT_CUDA=1`.
 //! - **(c) card-only or long** (feature `midout-box-tests`, in no default
-//!   or umbrella set, so CI never builds them): whole slices and fields,
-//!   both coordinates against each other, the CUDA audits (sweep, key and
-//!   group independence, out-of-memory), the full coordinate partition, the
-//!   staged-reference tests and the profiles. Their sizes come from
-//!   `MIDOUT_*` and `AUDIT_*` variables, each documented on its test; for
-//!   example `MIDOUT_CUDA=1 cargo test --release -p nice_common --features
+//!   or umbrella set; CI compiles them in `just lint` and never runs them):
+//!   whole slices and fields, both coordinates against each other, the CUDA
+//!   audits (sweep, key and group independence, out-of-memory) and the full
+//!   coordinate partition. Their sizes come from `MIDOUT_*` and `AUDIT_*`
+//!   variables, each documented on its test; for example `MIDOUT_CUDA=1
+//!   cargo test --release -p nice_common --features
 //!   cubecl-cuda,midout-box-tests --lib -- --ignored gpu_slices_equal_cpu`.
 
 /// The operator's notes for the middle-out tables: the rollout and each
@@ -171,7 +170,20 @@ ERROR and WARN, the disagreements and nice numbers of the submissions
 since the last run that reported (a run that fails before its end leaves
 them to the next); and on every run, at ERROR until fixed, the searched
 fields without their canon row and each chunk whose fields do not hold
-its range."#;
+its range.
+
+Running the tests that need a database (on a scratch PostgreSQL built from
+schema/schema.sql, never a shared one: the tests truncate and reset what
+they use). Set NICE_TEST_DATABASE_URL to it, then
+  cargo test --release --workspace
+  cargo test --release -p nice_common --features database --test '*'
+Without the variable those tests say they skip and pass. CI's test job
+runs the default members (nice_client, nice_common) without a database,
+so the API's and the jobs' tests run only this way. The client's tests
+on a local stack (client/src/midout_route/tests/local_api.rs) also need
+NICE_TEST_MIDOUT_DB, NICE_TEST_MIDOUT_API, NICE_TEST_MIDOUT_JOBS,
+NICE_TEST_MIDOUT_API_BIN and NICE_TEST_MIDOUT_API_PORT, as that file
+says."#;
 
 pub mod arith;
 pub mod coord;

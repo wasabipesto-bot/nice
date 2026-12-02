@@ -16,7 +16,7 @@ mode can be run and tested end to end on one machine. Nothing in production call
   GET  /status         -> counts: fields, claimed, searched, checked (twice, agreeing), submissions, disagreed (checks
                           whose result differs from their field's canon; scripts/midout_audit.py fails on any)
 
-Every other path is 404, so a client in another mode pointed here gets no work. `--legacy-path` (a test switch)
+Every other path is 404, so a client in another mode pointed here gets no work. `--n-range-paths` (a test switch)
 instead hands the same marked fields to /claim/niceonly and /claim/detailed, to show that the client's other modes
 refuse them.
 
@@ -53,7 +53,7 @@ Test switches: --drop-replies N closes the connection without a reply after each
 submissions has been recorded (a lost reply: the client must resubmit and get "already_recorded").
 
 usage: midout_coordinator.py --worklist W.json --state DIR [--port 8470] [--claim-duration S] [--coordinate ID]
-                             [--legacy-path] [--drop-replies N]
+                             [--n-range-paths] [--drop-replies N]
 """
 import argparse, fcntl, json, os, re, socketserver, sys, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -210,7 +210,7 @@ ap.add_argument("--port", type=int, default=8470)
 ap.add_argument("--claim-duration", type=float, default=3600.0,
                 help="seconds after which a claim on a field not yet searched expires (default 3600)")
 ap.add_argument("--coordinate", default=None)
-ap.add_argument("--legacy-path", action="store_true")
+ap.add_argument("--n-range-paths", action="store_true")
 ap.add_argument("--drop-replies", type=int, default=0)
 a = ap.parse_args()
 if a.claim_duration <= 0:
@@ -394,8 +394,8 @@ dfd = os.open(a.state, os.O_RDONLY)
 os.fsync(dfd)  # the files' directory entries
 os.close(dfd)
 sys.stderr.write("coordinator: %d fields, %d claimed, %d searched (resumed), port %d, claim_duration %s, "
-                 "legacy_path %s\n" % (len(fields), len(last_claim), len(level), a.port, a.claim_duration,
-                                       a.legacy_path))
+                 "n_range_paths %s\n" % (len(fields), len(last_claim), len(level), a.port, a.claim_duration,
+                                         a.n_range_paths))
 
 
 def next_field(now):
@@ -508,7 +508,7 @@ class H(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path.rstrip("/")
         if path == "/claim/midout":
             return self._claim()
-        if a.legacy_path and path in ("/claim/niceonly", "/claim/detailed"):
+        if a.n_range_paths and path in ("/claim/niceonly", "/claim/detailed"):
             return self._claim()
         if path == "/status":
             with lock:

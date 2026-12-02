@@ -794,10 +794,10 @@ fn audit_key_and_group_independence() {
     assert_eq!(bad, 0);
 }
 
-/// Finding 1.1: a device allocation that fails (here: the card's memory filled first, `AUDIT_FILL_MB`, or held by a
-/// helper process of this test with `AUDIT_HOLD_S`) panics in CubeCL's stream thread, not in the caller; the kernels
-/// that use the missing buffer are dropped. the production group path must now fail loudly (or the caller
-/// panic); a group that returns `Ok` fails the test.
+/// A device allocation that fails (here: the card's memory filled first, `AUDIT_FILL_MB`, or held by a helper
+/// process of this test with `AUDIT_HOLD_S`) panics in CubeCL's stream thread, not in the caller; the kernels that
+/// use the missing buffer are dropped. The group path must fail loudly (or the caller panic); a group that returns
+/// `Ok` fails the test.
 #[cfg(all(feature = "cubecl-cuda", feature = "midout-box-tests"))]
 #[test]
 #[ignore = "needs CUDA; fills the card's memory"]

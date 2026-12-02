@@ -7,12 +7,11 @@ usage: midout_audit.py --worklist W.json --state DIR [--stale SECONDS] [--quiet]
 Prints the fields searched (one canon each; further accepted submissions are checks, agreeing or not), open (never
 claimed), claimed (latest claim younger than --stale, default 3600 s) and claimed-and-stale; every problem: a field
 with more than one canon, a check recorded before its field's canon, an accepted submission whose claim is not on
-record or is another field's, two accepted submissions under one claim, a body that describes another field than its
-claim (the typed body's `field`, or in a record without `status`, the route's telemetry `pipeline.field`), a record
-whose field is not the work list's field at that index, a claim id recorded twice, a check that disagrees with its
-canon; whether the canons cover the work list; and the nice numbers reported (every accepted submission, canon or
-check, those of a check missing from its canon marked; refused ones separately). Records without `status` (POST /submit with the field in telemetry) are read as canons,
-with a note. A torn last line (a write cut short, never acknowledged) is ignored with a note.
+record or is another field's, two accepted submissions under one claim, a body whose `field` is not its claim's
+field, a record whose field is not the work list's field at that index, a claim id recorded twice, a check that
+disagrees with its canon; whether the canons cover the work list; and the nice numbers reported (every accepted
+submission, canon or check, those of a check missing from its canon marked; refused ones separately). A torn last
+line (a write cut short, never acknowledged) is ignored with a note.
 
 Exit status: 0 only if every field of the work list has exactly one canon and there is no problem; 1 otherwise;
 2 if a state file has an unreadable line other than a torn last one.
@@ -63,9 +62,7 @@ def field_of(name, n, rec):
     if not isinstance(i, int) or not 0 <= i < len(fields):
         problems.append("%s line %d: field %r is not in the work list" % (name, n, i))
         return None
-    if w is None and name == "claims.jsonl":
-        notes.append("claims.jsonl line %d: a record without its field's value (trusted by index)" % n)
-    elif w != fields[i]:
+    if w != fields[i]:
         problems.append("%s line %d: names field %d as %s, the work list has %s" % (name, n, i, json.dumps(w),
                                                                                      json.dumps(fields[i])))
         return None
@@ -80,29 +77,19 @@ def describes(d, f):
         return "claim_id %r is not an integer" % (d.get("claim_id"),)
     want = (f.get("coordinate"), f.get("base"), f.get("range_start"), f.get("range_end", 0) - f.get("range_start", 0),
             f.get("range_size"))
-    if isinstance(d.get("field"), dict):  # the typed body of POST /submit/midout
-        fd = d["field"]
-        got = (fd.get("coordinate"), fd.get("base"), num(fd.get("v_start")), num(fd.get("v_size")),
-               num(fd.get("range_size")))
-        return None if got == want else "describes %s, the claim's field is %s" % (got, want)
-    tel = d.get("telemetry")
-    pl = tel.get("pipeline") if isinstance(tel, dict) else None
-    fd = pl.get("field") if isinstance(pl, dict) else None
-    if not isinstance(pl, dict) or pl.get("route") != "midout":
-        return "route %r, not 'midout'" % (pl.get("route") if isinstance(pl, dict) else None,)
+    fd = d.get("field")
     if not isinstance(fd, dict):
-        return "no pipeline.field"
-    got = (pl.get("coordinate"), num(fd.get("base")), num(fd.get("v_start")), num(fd.get("v_size")),
+        return "no field"
+    got = (fd.get("coordinate"), fd.get("base"), num(fd.get("v_start")), num(fd.get("v_size")),
            num(fd.get("range_size")))
     return None if got == want else "describes %s, the claim's field is %s" % (got, want)
 
 
 def numbers(d):
-    """The nice numbers of a body, as integers (typed: decimal strings; a record without `status`: {"number": n} objects)."""
+    """The nice numbers of a body (decimal strings), as integers."""
     out = []
     raw = d.get("nice_numbers") if isinstance(d, dict) else None
-    for x in raw if isinstance(raw, list) else []:
-        v = x.get("number") if isinstance(x, dict) else x
+    for v in raw if isinstance(raw, list) else []:
         out.append(num(v) if num(v) is not None else v)
     return out
 
@@ -124,7 +111,6 @@ checks = {}       # field index -> number of checks
 disagree = []     # (line, field, claim) of checks that differ from the canon
 canon_result = {} # field index -> the canon's (numbers, shape, counters)
 by_claim = set()
-older = 0
 nice_acc, nice_ref, refused = [], [], {}
 for n, s in load("submissions.jsonl"):
     d = s.get("submission")
@@ -140,9 +126,6 @@ for n, s in load("submissions.jsonl"):
         continue
     cid = s.get("claim_id")
     status = s.get("status")
-    if status is None:
-        older += 1
-        status = "canon"
     if cid in by_claim:
         problems.append("submissions.jsonl line %d: a second accepted submission under claim %r" % (n, cid))
     by_claim.add(cid)
@@ -180,8 +163,6 @@ for n, s in load("submissions.jsonl"):
         canon_nums = (canon_result.get(i) or (None,))[0] or []
         for x in nums:
             nice_acc.append((i, cid, x, status, status == "check" and x not in canon_nums))
-if older:
-    notes.append("%d accepted records without a status (POST /submit), read as canons" % older)
 
 now = time.time()
 open_, live, stale = [], [], []

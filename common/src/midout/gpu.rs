@@ -2778,43 +2778,43 @@ pub struct GpuJoin<R: Runtime> {
 }
 
 /// Host-side fault bits (the kernel bits are documented at `g2_kernel`'s `fault`).
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_NOPF: u32 = 1;
 pub(crate) const F_SKIP_MAIN: u32 = 2;
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_PMAX300: u32 = 4;
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_DROP_PROBE: u32 = 8;
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_IDX13: u32 = 16;
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_DROP_REC: u32 = 32;
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_POP12: u32 = 64;
 pub(crate) const F_SLAB_CAP: u32 = 128;
 pub(crate) const F_SCAP: u32 = 256;
 pub(crate) const F_SKIP_CHECK: u32 = 512;
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests (some by number, `AUDIT_FAULTS`) and the `midout-fault` build
 pub(crate) const F_PF_DROP: u32 = 1024;
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_SLABCNT: u32 = 2048;
 pub(crate) const F_SKIP_TOPS: u32 = 4096;
-#[allow(dead_code)] // set by the audit's tests only (some by number, `AUDIT_FAULTS`)
+#[allow(dead_code)] // set by tests only (some by number, `AUDIT_FAULTS`)
 pub(crate) const F_DROP_PARENT: u32 = 8192;
 /// The shared depth-8 pass (`anc8_kernel`) not launched.
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_SKIP_ANC: u32 = 16384;
 /// `anc8`: certified roots outside lane 0 leave the plane's ballot, as lanes split from lane 0's after a branch
 /// would (their entries lost, the ballot's counts consistent).
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_ANC_SPLIT: u32 = 32768;
 /// `expand`: lanes other than lane 0 with survivors in slabs s = 0 mod 7 leave the plane's scan, as lanes split
 /// from lane 0's after a branch would (their entries lost, the scan's count consistent).
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_EXP_SPLIT: u32 = 65536;
 /// `g2`: the records of lanes other than lane 0 lost (written empty), as when lanes split from lane 0's after a
 /// branch append apart from it (the slab's count consistent).
-#[allow(dead_code)] // set by the audit's tests only
+#[allow(dead_code)] // set by tests only
 pub(crate) const F_SLAB_SPLIT: u32 = 131_072;
 /// The faults that model a split plane. Their emulation is compiled into the kernels only on a test's request
 /// ([`GpuJoin::set_split_emulation`]); production's kernels carry the per-lane counts these faults exercise and
@@ -2863,7 +2863,7 @@ impl<R: Runtime> GpuJoin<R> {
     /// Set the fault bits; `F_PMAX300` also rebuilds the job table with the second instance at 300. A split fault
     /// (`SPLIT_FAULTS`) needs the kernels built with its emulation ([`GpuJoin::set_split_emulation`]); without it
     /// the fault would not be injected, so this panics.
-    #[allow(dead_code)] // the audit's tests only
+    #[allow(dead_code)] // tests and the `midout-fault` build
     pub(crate) fn set_fault(&mut self, f: u32) {
         assert!(
             f & SPLIT_FAULTS == 0 || self.emul,
@@ -2889,7 +2889,7 @@ impl<R: Runtime> GpuJoin<R> {
 
     /// (tests only) Build the kernels with (true) or without (false, production's build) the split-plane fault
     /// emulation.
-    #[allow(dead_code)] // the audit's tests only
+    #[allow(dead_code)] // tests only
     pub(crate) fn set_split_emulation(&mut self, on: bool) {
         self.emul = on;
     }
@@ -4725,7 +4725,6 @@ pub struct FieldTiming {
 }
 
 #[cfg(test)]
-#[cfg(test)]
 #[path = "audit.rs"]
 mod audit;
 
@@ -5384,103 +5383,6 @@ mod tests {
             return crate::cubecl_backend::CubeclContext::new_cuda(0).ok();
         }
         crate::cubecl_backend::CubeclContext::new_default().ok()
-    }
-
-    /// What a plane pays in the expansion: one slice's records as the device wrote them (each batch read
-    /// back after it ran), the histogram of survivor bits per record, and, per take of 2·W records of a slab (lane
-    /// l: records l and l + W, as `expand_kernel`), the prefilter rounds of the two-loop form (max a + max b), of the
-    /// one-loop form (max (a + b)) and of four records per lane (max of 4, per 4·W records), for W 8, 32 and 64 over
-    /// the slabs in the device's order. `MIDOUT_GPU_SLICES` (the first), `MIDOUT_CLASSES` (4).
-    #[cfg(feature = "midout-box-tests")]
-    #[test]
-    #[ignore = "needs a GPU (lavapipe will do) and a minute"]
-    fn expansion_bits_profile() {
-        let ctx = device().expect("a device");
-        let pip: u64 = std::env::var("MIDOUT_GPU_SLICES")
-            .ok()
-            .and_then(|s| s.split(',').next().map(|x| x.parse().unwrap()))
-            .unwrap_or(712_012_851);
-        let classes: u32 = std::env::var("MIDOUT_CLASSES")
-            .ok()
-            .map_or(4, |s| s.parse().unwrap());
-        macro_rules! go {
-            ($client:expr) => {{
-                let gj = GpuJoin::new($client, Caps::b64(classes)).unwrap();
-                let st = slice_tops(pip, gj.roots());
-                let rankh = gj.mk(st.rank.to_vec());
-                let cnt = gj.mk(vec![0u32; NCNT]);
-                let dp = gj.queue_dev_prep(pip, &rankh, false);
-                let nt = gj.caps.tops as usize;
-                let mut hist = [0u64; 65];
-                let mut slabs: Vec<Vec<u32>> = Vec::new();
-                for bi in 0..gj.batches.len() {
-                    let t = gj.queue_batch(pip, nt, &dp.sb, bi, &cnt, &dp.acc, false, true);
-                    cubecl::future::block_on(gj.client.sync()).unwrap();
-                    let stat = gj.rd(&t.stat).unwrap();
-                    let ns = (stat[1] as usize).min(gj.nslab_cap as usize);
-                    let sc = gj.rd(&gj.slabcnt).unwrap();
-                    let out = gj.rd(&gj.out).unwrap();
-                    for s in 0..ns {
-                        let v: Vec<u32> = (0..sc[s] as usize)
-                            .map(|r| {
-                                let o = (s * SLAB as usize + r) * 4;
-                                out[o + 2].count_ones() + out[o + 3].count_ones()
-                            })
-                            .collect();
-                        for &x in &v {
-                            hist[x as usize] += 1;
-                        }
-                        slabs.push(v);
-                    }
-                }
-                let recs: u64 = hist.iter().sum();
-                let bits: u64 = hist.iter().enumerate().map(|(k, &n)| k as u64 * n).sum();
-                println!("slice {pip}: device W {} slabs {} records {recs} bits {bits}", gj.w, slabs.len());
-                println!("PROFILE hist {:?}", hist.iter().enumerate().filter(|x| *x.1 > 0).collect::<Vec<_>>());
-                for w in [8usize, 32, 64] {
-                    let (mut takes, mut two, mut one, mut four) = (0u64, 0u64, 0u64, 0u64);
-                    for v in &slabs {
-                        let at = |i: usize| v.get(i).copied().unwrap_or(0);
-                        let mut r0 = 0;
-                        while r0 < v.len() {
-                            takes += 1;
-                            let (mut ma, mut mb, mut mab) = (0, 0, 0);
-                            for l in 0..w {
-                                let (a, b) = (at(r0 + l), at(r0 + l + w));
-                                ma = ma.max(a);
-                                mb = mb.max(b);
-                                mab = mab.max(a + b);
-                            }
-                            two += u64::from(ma + mb);
-                            one += u64::from(mab);
-                            r0 += 2 * w;
-                        }
-                        let mut r0 = 0;
-                        while r0 < v.len() {
-                            let mut m4 = 0;
-                            for l in 0..w {
-                                m4 = m4.max((0..4).map(|k| at(r0 + l + k * w)).sum::<u32>());
-                            }
-                            four += u64::from(m4);
-                            r0 += 4 * w;
-                        }
-                    }
-                    println!(
-                        "PROFILE W {w}: takes of 2W {takes}, rounds per take: two loops {:.3}, one loop {:.3}, four records per lane {:.3} (per 2W records)",
-                        two as f64 / takes as f64,
-                        one as f64 / takes as f64,
-                        four as f64 / takes as f64
-                    );
-                }
-            }};
-        }
-        match &ctx {
-            crate::cubecl_backend::CubeclContext::Wgpu { client, .. } => go!(client.clone()),
-            #[cfg(feature = "cubecl-cuda")]
-            crate::cubecl_backend::CubeclContext::Cuda { client, .. } => go!(client.clone()),
-            #[allow(unreachable_patterns)]
-            _ => panic!("unsupported runtime"),
-        }
     }
 
     /// A run of [`slices_equal_cpu`].
