@@ -701,21 +701,6 @@ pub fn get_midout_field_by_id(
     field_to_public(row)
 }
 
-/// The accepted submission of a middle-out claim, if any.
-pub fn get_midout_submission_by_claim(
-    conn: &mut PgConnection,
-    claim_id: u128,
-) -> Result<Option<MidoutSubmissionRecord>> {
-    let id = conversions::u128_to_i64(claim_id)?;
-    midout_submissions::table
-        .filter(midout_submissions::claim_id.eq(id))
-        .first::<SubmissionPrivate>(conn)
-        .optional()
-        .map_err(|e| anyhow!("{e}"))?
-        .map(submission_to_public)
-        .transpose()
-}
-
 /// Claim the next middle-out field: the lowest `(base_id, id)` at
 /// `check_level = 0` that is unclaimed or whose claim is older than
 /// `maximum_timestamp`. Records the claim in the same transaction. `None`

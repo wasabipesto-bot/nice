@@ -136,7 +136,6 @@ impl Args {
 ///
 /// # Errors
 /// Not three numbers.
-#[allow(dead_code)] // not every example takes --digits
 pub fn digits(a: &Args) -> Result<Option<(u32, u32, u32)>> {
     match a.list::<u32>("--digits")? {
         None => Ok(None),
