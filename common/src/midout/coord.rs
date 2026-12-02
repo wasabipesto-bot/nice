@@ -32,7 +32,7 @@
 //! coordinate, `(4, 9, 6)`, whose fields fix digits 6–8. At base 64 its `v`
 //! moves bits 24–53 (digits 4–8) up to bits 45–74, `H = 2^21`:
 //! `v = 2^75 + π′·2^45 + (n div b^9 − 2^21)·2^24 + (n mod b^4)`, `π′` being
-//! digits 4–8 of `n`.
+//! digits 4–8 of `n`. The device paths still search it.
 //!
 //! **Other bases**: the same formula. When the range does not start and
 //! end on multiples of `b^k1`, some `v` of the first and last values of `h`
