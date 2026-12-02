@@ -290,6 +290,14 @@ large (+4,382 against the review's +4,759).
 
 ## Log (newest first)
 
+- 15:43 runner 2: `srcA`'s database tests did not run against a database: my `src.sh` created `prs_srcA` unquoted
+  (PostgreSQL made `prs_srca`) and pointed the tests at `prs_srcA` (`dbtest` rc=101, 8 failed, all "database does
+  not exist"). Not a code result. `srcA` continues (gputest, builds valid). Re-run of the database part:
+  `~/research/prs/srcdb.sh wip/mo-server-caec srcB` (PID 493716; own container `src-pg` on 127.0.0.1:55434,
+  created and removed by the script; db `prs_srcb`; worktree `mosrc-db`, target `t/mosrc-db`). The `v3` scripts'
+  tags are lowercase, so they are not affected. Push of `caec0a8a` waits for `srcA` (lint ok, gputest, builds) and
+  `srcB`.
+
 - 15:21 runner 2: 04 fixed (duplicate attribute), 05–19 re-parented; all 19 bodies drafted in `bodies2/` with ⟨…⟩/PENDING markers; `srcA` lint ok 15:17, tests running.
 
 - 15:14 runner 2: source commit `caec0a8a` made (local + eventeo only); 10–19 rebuilt; checks `srcA` then `v3chain` queued (CPU, own worktree/target/PostgreSQL, parallel to the old chains at nice 12, 3 jobs). Nothing pushed to the fork, no workflow dispatched.

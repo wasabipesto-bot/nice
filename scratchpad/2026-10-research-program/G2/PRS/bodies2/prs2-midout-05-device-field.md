@@ -83,8 +83,8 @@ eventeo before this body is used.**
   crash of the Vulkan test binary at exit on this machine, not a test failure.
 - CPU and lint:
   - `just lint` is clean;
-  - `cargo test --release` (default members: `nice_client`, `nice_common`) passes ⟨v2b05b: test⟩ tests;
-  - `cargo test --release -p nice_common --features gpu --lib` passes ⟨v2b05b: gputest⟩ tests;
+  - `cargo test --release` (default members: `nice_client`, `nice_common`) passes 261 tests;
+  - `cargo test --release -p nice_common --features gpu --lib` passes 294 tests (70 ignored);
   - clippy `-D warnings` is clean on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with
     `cubecl-spirv`;
   - `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`.

@@ -1,7 +1,8 @@
 # Conjecture 6, weak form: a proof
 
-Written 2026-12-02. Machine checks: `check.py` (output `check_out.txt`). Changes from `SKETCH.md` and the weak
-points: `NOTES.md`.
+Written 2026-12-02; second version of the same day, after an outside referee's reading (seven cosmetic points,
+none touching the argument; the first version is kept as `PROOF-v1.md`). Machine checks: `check.py` (output
+`check_out.txt`). Changes from `SKETCH.md` and the weak points: `NOTES.md`.
 
 ## 0. Statement, the Lean target, notation, parameters
 
@@ -203,8 +204,8 @@ probability and expectation for x uniform on 𝒳.
 
 **4.2 Configurations and windows.** A *configuration* is a set J of j ≤ 4 distinct pairs (e, t), e ∈ {2, 3} (the
 power), t ≥ 0 (the position). For each power, sort the positions of J of that power; the *gaps* are the differences
-of consecutive ones. There are at most 3 gaps in total (j₂ − 1 + j₃ − 1 ≤ 3, with j_e the number of positions of
-power e). Let i = i(J) be the least index in {0, 1, 2, 3} such that no gap lies in [D_i, D_{i+1}); it exists
+of consecutive ones. There are at most 3 gaps in total (Σ_e max(j_e − 1, 0) ≤ 3, with j_e the number of positions of
+power e; a power that does not occur contributes none). Let i = i(J) be the least index in {0, 1, 2, 3} such that no gap lies in [D_i, D_{i+1}); it exists
 because the four intervals [D_i, D_{i+1}), i = 0..3, are disjoint and there are at most three gaps. The *windows*
 of J are the maximal runs of same-power positions whose consecutive gaps are < D_i. A window W has a power e_W, a
 top position t_W, a set P_W ⊂ [t_W − w_W, t_W] of positions of J, with width w_W ≤ 3(D_i − 1). For two windows
@@ -240,7 +241,7 @@ on ℝ/ℤ. Then F_H ≥ 0, ∫F_H = 1, and for 0 < ρ < 1/2, ∫_{ρ≤|t|≤1/
 *Proof.* The identity is the classical Fejér formula (|Σ_{k<H} e(kt)|² = Σ_{|k|<H}(H − |k|)e(kt)). |sin πt| ≥ 2|t|
 on |t| ≤ 1/2, so F_H(t) ≤ 1/(4Ht²) and the tail is ≤ 2∫_ρ^∞ dt/(4Ht²) = 1/(2Hρ). (`check.py` §4.4 numerically.) ∎
 
-**Proposition 4.5.** Let J be a configuration with j ≤ 4 elements, i = i(J), d ≤ 4 windows, and suppose that
+**Proposition 4.5.** Let J be a configuration with 1 ≤ j ≤ 4 elements, i = i(J), d ≤ 4 windows, and suppose that
 Ψ := max_{0 < ‖h‖_∞ < H_i} |X^{−1}Σ_{x∈𝒳} e(h·u(x))| ≤ X^{−δ/8}. Then for all digits c_{(e,t)},
 |P(digit_t(n^e) = c_{(e,t)} ∀(e,t) ∈ J) − b^{−j}| ≤ ε_b·b^{−j}, ε_b := 11b^{−10} + 2b^{12D₃+4}(3 + 2 ln H*)⁴X^{−δ/8}.
 
@@ -354,11 +355,12 @@ interval). As α₃Q, α₂Q ∈ ℤ, all z-coefficients of α₃(Qz+ρ)³ and �
 q₁ ≤ den(α₁) ≤ b^{μ−s} < b^{s+4δT₀+λ}. Lemma 3.6 on each class: |Σ| ≤ Q·q₁/2 < b^{5δT₀}·b^{s+λ+4δT₀}/2 ≤
 b^{(1−δ)T₀}/2 < X^{1−δ/8}, using s + λ ≤ (1 − 10δ)T₀ (Lemma 6.1). ∎
 
-**Remark (why the conditions are needed).** For a configuration with one window in each power at positions in
-[s, 2s), α₃, α₂ ∈ ℤ and α₁ = a(2N₂ + 3aN₃)/b^{μ−s}. If b^{μ−s} divided 2N₂ + 3aN₃ (a special a, determined
+**Remark (why conditions of this kind are needed).** For a configuration with one window in each power, both with
+the same top position in [s, 2s) (so μ₂ = μ₃ = μ), α₃, α₂ ∈ ℤ and α₁ = a(2N₂ + 3aN₃)/b^{μ−s}. If b^{μ−s} divided 2N₂ + 3aN₃ (a special a, determined
 modulo b^{μ−s}/gcd(3N₃, ·)), α₁ would be an integer, the sum would be X, and the two digit strings would be
 correlated (the sketch's "a ≡ 2/3" phenomenon: modulo b^{2s}, n² ≡ a² + 2a·xb^s and n³ ≡ a³ + 3a²·xb^s). The
-conditions of §5 exclude exactly such a, with a b^λ = b^{O(b/log b)} tolerance that costs only O(λ) positions.
+conditions of §5 exclude every such a (they are sufficient, not necessary), with a b^λ = b^{O(b/log b)}
+tolerance that costs only O(λ) positions.
 
 ---
 
@@ -374,7 +376,8 @@ t₃hi ≥ 3s + (3 − δ)T₀ − 2, t_lo ≤ s + λ + 5δT₀ + 2:
 g ≥ 3s + (5 − 15δ)T₀ − 2λ − 6 ≥ 3s + (5 − 15δ)(L − 2 − s) − 2λ − 6 ≥ 5L − 2s − 15δ(L − s) − 2λ − 16
 ≥ b − 2s − 15δ(L − s) − 2λ − 16, using T₀ ≥ L − 2 − s and 5L = b + 3 − t ≥ b. Also g ≤ 5L ≤ b + 3.
 The discarded positions are: square positions s,…,t_lo − 1 and t₂hi + 1,…,ℓ(n²) − 1; cube positions s,…,t_lo − 1
-and t₃hi + 1,…,ℓ(n³) − 1; in total ≤ 15δ(L − s) + 2λ + 19 = 0.0015b + o(b) positions.
+and t₃hi + 1,…,ℓ(n³) − 1; in total ≤ 15δ(L − s) + 2λ + 19 ≤ 0.00151b + o(b) positions
+(15δ(0.2 − σ*) = 0.0015075…).
 
 **7.3 Bonferroni.** Let D(x) be the number of distinct values among the digits of n² and n³ (= `distinctLetters b n`).
 S_a (§2) has 2s values. For v ∉ S_a let c_v(x) = #{(e, t) ∈ 𝒢 : digit_t(n^e) = v}. Then
@@ -394,7 +397,7 @@ The function f(σ, γ) := 2σ + (1 − 2σ)(P₄(γ) − 1/b − 3ε_b) is incre
 since P₄ ≤ 1 on [0, 1.5]) and in γ; so E D/b ≥ f(σ_lo, γ_lo). Under (B2), (B5) (λ/b ≤ 10⁻⁴, 1/b ≤ 10⁻⁶,
 ε_b ≤ ε̄_b ≤ 10⁻⁶) this gives (`check.py` §7, which evaluates f(σ_lo, γ_lo) at the worst admissible values):
 
-  **E D ≥ 0.6378·b > 0.635·b = θ·b > (1 − 1/e)·b = 0.63212·b.**
+  **E D ≥ 0.6378·b > 0.635·b = θ·b > 0.63213·b > (1 − 1/e)·b.**
 
 (As b → ∞ the bound tends to 2σ* + (1 − 2σ*)P₄(1 − 2σ* − 15δ(0.2 − σ*)) = 0.637984…; the sketch's 0.638613 is the
 δ → 0 limit.)
@@ -402,7 +405,7 @@ since P₄ ≤ 1 on [0, 1.5]) and in γ; so E D/b ≥ f(σ_lo, γ_lo). Under (B2
 **7.5 Conditions defining B.** Each of the following holds for all sufficiently large b, and B is the least b₀
 such that all hold for every b ≥ b₀ with b mod 5 ≠ 1:
 - (B1) b ≥ 64 (Lemma 1.1).
-- (B2) λ ≤ 10⁻⁴·b and λ ≤ s. [λ = Λ/ln b + O(1) with Λ = (b/10)ln 250 + O((log b)⁴), so λ/b ~ 0.552/ln b → 0.]
+- (B2) λ ≤ 10⁻⁴·b and λ ≤ s. [λ = Λ/ln b + O(1) with Λ = (b/10)ln 250 + O((log b)⁴), so λ/b ~ (ln 250)/(10 ln b) ≈ 0.552/ln b → 0.]
 - (B3) L − 2 − s ≥ b/11 (so X ≥ X₀ = b^{b/11}, b^{L−1−s} ≥ 3, X^{1−δ} ≥ 2, δT₀ ≥ 2), and
   log_b H* = 16D₃ + 24 ≤ (1 − 5δ)·b/11 (so s + δT₀ + log_b H* ≤ (2 − 4δ)T₀, given s ≤ T₀ and T₀ ≥ b/11).
   [L − 2 − s ≥ b(0.2 − σ*) − 3 ≈ 0.1005b; D₃ = O((log b)³).]
@@ -412,7 +415,8 @@ such that all hold for every b ≥ b₀ with b mod 5 ≠ 1:
   [log_b of the second term is 12D₃ + 4 + O(log log b) − δb/88 → −∞.]
 - (B6) the hypothesis of Lemma 2.4, 10(s − 1) + 5 ≤ (1 − η₀)b: automatic (§2).
 All are effective. The binding one is (B4a), through C_ε = (16000/ln 2)^{π(2^{16000})}: it needs roughly
-(3δ/8)·ln X₀ ≥ ln C_ε, i.e. b·ln b ≳ 30·2^{16000}; so B is of the order of 2^{16000} (estimate, not verified). (This size is an artefact of
+(3δ/8)·ln X₀ ≥ ln C_ε, i.e. b·ln b ≳ c·2^{16000} with c of the order of 30 (a scale estimate with π(M) ≈ M/ln M, not a certified
+cutoff); so B is of the order of 2^{16000} (estimate, not verified). (This size is an artefact of
 the crude divisor bound; nothing here tries to make B small.)
 
 **7.6 Conclusion.** For b ≥ B with b mod 5 ≠ 1, take a from Lemma 5.3. By 7.3–7.4, E D ≥ θb for x uniform on 𝒳,

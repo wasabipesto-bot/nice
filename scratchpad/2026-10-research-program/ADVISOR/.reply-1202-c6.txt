@@ -1,0 +1,30 @@
+**1. Item checks**
+
+- Lemma 1.1; Corollary 1.2 (in the standing \(b\ge64\) range): correct.
+- Lemmas 2.1, 2.2, 2.4: correct.
+- Lemmas 3.1–3.6; Corollary 3.7(a),(b): correct.
+- Lemma 4.1: correct.
+- Window construction 4.2 — **COSMETIC**: the parenthetical gap count \(j_2-1+j_3-1\) is wrong when one power is absent. The count is \(\sum_e\max(j_e-1,0)\), still at most three.
+- Lemma 4.2: correct.
+- Section 4.3; Lemma 4.4: correct.
+- Proposition 4.5 — **COSMETIC**: if \(J=\varnothing\) is allowed, the maximum defining \(\Psi\) is over an empty set. Treat the probability-one empty event separately. For nonempty \(J\): correct.
+- Section 5.1; Lemmas 5.2, 5.3; Corollary 5.4: correct.
+- Lemma 6.1: correct.
+- Proposition 6.2, facts (i), (ii), (iii), (iv), (v): correct.
+- Proposition 6.2, exhaustiveness: correct.
+- Case 1: correct.
+- Case 2 (integrality of the positive-degree coefficients of the substituted cubic term): correct.
+- Case 3 (integrality of the positive-degree coefficients of both substituted higher terms): correct.
+- Remark after Proposition 6.2 — **COSMETIC**: “\(\alpha_1=a(2N_2+3aN_3)/b^{\mu-s}\)” omits the alignment factors \(b^{\mu-\mu_e}\). Specify *equal top positions* for this illustration. Also the genericity conditions are sufficient, not exactly necessary, to exclude integer-phase resonances.
+- Section 7.1: correct.
+- Section 7.2 — **COSMETIC**: the final “\(=0.0015b+o(b)\)” is false. The displayed upper bound is \((0.015(0.2-\sigma_*))b+o(b)=0.00150753768\ldots b+o(b)\). The lower bound on \(g\) used subsequently is correct.
+- Section 7.3: correct.
+- Section 7.4 — **COSMETIC**: the final equality \((1-1/e)b=0.63212b\) should be an approximation. At the stated worst inputs I get \(\sigma_{\rm lo}=0.09944423618\ldots\), \(\gamma_{\rm lo}=0.79927867967\ldots\), and \(2\sigma_{\rm lo}+(1-2\sigma_{\rm lo})P_4(\gamma_{\rm lo})\approx0.6378599\). Subtracting \((1-2\sigma_{\rm lo})\,4\cdot10^{-6}\) gives \(0.6378567\ldots>0.6378\). The fixed-\(\delta\) limiting expression is approximately \(0.6379843\).
+- Section 7.5 — **COSMETIC**: in (B2), strict asymptotic equivalence requires \(\lambda/b\sim(\ln250)/(10\ln b)\), not the rounded numerator \(0.552\). Conditions (B1)–(B6): correct. The \(30\) in the heuristic for \(b\ln b\) is only a scale estimate: inserting \(M/\ln M\) for \(\pi(M)\), \(M=2^{16000}\), gives a multiplier about \(26.6\), not a certified cutoff.
+- Section 7.6: correct.
+
+**2. Verdict.** Yes, the theorem follows. None of the corrections changes the lower bound used for the conclusion. **COSMETIC** (prompt only): the uniform-root average in parentheses cannot be an exact finite-\(b\) identity, since the finite average is rational; an asymptotic uniform-root average is neither needed nor proved here.
+
+**3. Literature.** This result or this specific lifting-and-averaging method for it: not known to me.
+
+**4. Improvement.** With the same \(\delta\), the limiting bound permits \(\theta=0.63798\) by increasing \(B\). Taking a smaller fixed positive \(\delta\) permits any \(\theta\) strictly below the \(\delta\downarrow0\) limit \(0.2+0.8P_4(0.8)=0.63861333\ldots\).
