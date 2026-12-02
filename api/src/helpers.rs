@@ -72,6 +72,7 @@ pub enum ApiErrorKind {
     NotFound,
     BadRequest,
     Conflict,
+    PayloadTooLarge,
     UnprocessableEntity,
     Internal,
     ServiceUnavailable,
@@ -109,6 +110,20 @@ pub fn not_found_error(message: impl Into<String>) -> rocket_status::Custom<Json
 
 pub fn bad_request_error(message: impl Into<String>) -> rocket_status::Custom<Json<ApiErrorBody>> {
     api_error(Status::BadRequest, ApiErrorKind::BadRequest, message)
+}
+
+pub fn conflict_error(message: impl Into<String>) -> rocket_status::Custom<Json<ApiErrorBody>> {
+    api_error(Status::Conflict, ApiErrorKind::Conflict, message)
+}
+
+pub fn payload_too_large_error(
+    message: impl Into<String>,
+) -> rocket_status::Custom<Json<ApiErrorBody>> {
+    api_error(
+        Status::PayloadTooLarge,
+        ApiErrorKind::PayloadTooLarge,
+        message,
+    )
 }
 
 pub fn unprocessable_entity_error(

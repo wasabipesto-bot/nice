@@ -24,6 +24,7 @@ pub mod claims;
 pub mod conversions;
 pub mod fields;
 pub mod job_state;
+pub mod midout;
 pub mod submissions;
 
 /// A Diesel Postgres connection pool type.

@@ -1,8 +1,8 @@
 //! The middle-out join (development; a working name): a nice-only search
 //! whose work unit is a range of a per-base coordinate instead of a range of
-//! n. The client's `midout` mode (`nice_client midout`) is its only user;
-//! nothing outside this module depends on it, and no server stores its
-//! fields yet.
+//! n. The client's `midout` mode (`nice_client midout`) searches it; the API
+//! stores its fields (`db_util::midout`) and reads submissions with
+//! [`validate`].
 //!
 //! - [`coord`]: the work unit. A field is `(base, v_start, v_size)` of a
 //!   coordinate named in the claim; base 64's default fixes a few central
@@ -15,6 +15,8 @@
 //!   bases 65–70 (and any base up to 70 in its tests).
 //! - `route` (feature `cubecl`): one entry point for the client's mode (the
 //!   path per base, telemetry).
+//! - [`validate`]: the server's reading of a submission: the body, and its
+//!   checks against the claim's field that need no database.
 //! - [`wire`]: the mode's endpoints (`GET /claim/midout`, `POST
 //!   /submit/midout`) with their types and statuses, and the guard every
 //!   other mode applies to a claim.
@@ -69,6 +71,7 @@ pub mod gpu_wide;
 pub mod mask;
 #[cfg(feature = "cubecl")]
 pub mod route;
+pub mod validate;
 pub mod wire;
 
 pub use coord::Coord;

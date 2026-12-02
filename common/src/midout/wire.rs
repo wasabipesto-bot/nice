@@ -1,7 +1,7 @@
 //! The wire of the middle-out mode (`nice_client midout`): two endpoints of
-//! their own, beside production's `/claim/{detailed,niceonly}` and `/submit`,
-//! as the server proposal for the mode has them (not yet built on the
-//! server; `scripts/midout_coordinator.py` serves them for development).
+//! their own, beside `/claim/{detailed,niceonly}` and `/submit`. The API
+//! serves them (`api/src/midout.rs`, reading bodies with `validate`);
+//! `scripts/midout_coordinator.py` serves them for development.
 //! Every path, key and status the mode speaks is named here, and only here.
 //!
 //! - **Claim**: `GET /claim/midout` ([`CLAIM_PATH`]). `200` with a
@@ -199,7 +199,7 @@ pub fn submit_answer(status: u16, body: &[u8], claim_id: u128) -> Result<Reply> 
 }
 
 /// `u128` as a decimal string (and only a string).
-mod dec {
+pub(crate) mod dec {
     use super::{Deserialize, Deserializer, Serializer};
 
     pub fn serialize<S: Serializer>(x: &u128, s: S) -> Result<S::Ok, S::Error> {
@@ -224,7 +224,7 @@ mod dec {
 }
 
 /// `Vec<u128>` as a list of decimal strings.
-mod dec_vec {
+pub(crate) mod dec_vec {
     use super::{Deserialize, Deserializer, Serialize, Serializer};
 
     pub fn serialize<S: Serializer>(v: &[u128], s: S) -> Result<S::Ok, S::Error> {

@@ -75,8 +75,9 @@
 //! above it (the tops' side), and slices that differ only in digit 8 the
 //! same digits below it (the bottoms' side).
 //!
-//! No server stores this coordinate or its fields; nothing here proposes a
-//! field row, a claim format or an API.
+//! The server stores a base's coordinate as its id (`midout:K0,K1,Q0`, in
+//! `midout_bases`) and fields by value (`midout_fields`); a submission's nice
+//! numbers are checked with [`Coord::field_contains`].
 
 use crate::base_range::get_base_range_u128;
 use anyhow::{Result, bail, ensure};
@@ -298,6 +299,20 @@ impl Coord {
         );
         let t0 = (v_start - self.start) / q;
         Ok(t0..t0 + v_size / q)
+    }
+
+    /// Whether `n` is one of a field's `n`: in the base's range, with its
+    /// `v` inside the field.
+    ///
+    /// # Errors
+    /// As [`Coord::field_digits`].
+    pub fn field_contains(&self, v_start: u128, v_size: u128, n: u128) -> Result<bool> {
+        self.field_digits(v_start, v_size)?;
+        if n < self.start || n >= self.end {
+            return Ok(false);
+        }
+        let v = self.v_of_n(n);
+        Ok(v >= v_start && v - v_start < v_size)
     }
 
     /// How many `n` of the range a field holds (`v_size` less the padding).
