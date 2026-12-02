@@ -1,0 +1,55 @@
+# Building the server side of `midout` (option B): plan, definition of done, status
+
+**Authority (the user, 2026-12-02, verbatim in `DECIDED.md`):** "Assume the proposal is OK as is and build it.
+Confirm everything works end to end and then let me know when the full thing is production-quality and ready to
+release for review." The specification is `G2/PROPOSAL-B.md` as written; where it offers options, the stated
+default is the decision (§7 items 1–5; §9 items 1–7 "as written"/"as built").
+
+**What does not change:** nothing is deployed; the production database, API and fleet are never touched or
+contacted; upstream `main` is never pushed to; **no pull request is opened from this work** (the hold of
+2026-11-19 stands: the user asked to be told when it is ready for review, not to have it opened). Work lives on
+the fork: `dev/mo-server` (cut from `dev/mo-mode` after merging `origin/main`).
+
+## Definition of done ("production-quality, ready to release for review")
+
+1. **Everything in the proposal's summary exists:** the six tables with indexes and grants in one additive
+   migration; `GET /claim/midout`, `POST /submit/midout` (typed body, the §3 table of answers); the jobs' skip of
+   midout bases and the midout pass; `scripts/insert_midout_fields.rs`; the site's extra fetch and mode filter;
+   the client mode against the real endpoints. Every deviation from the proposal is listed with its reason.
+2. **Tests of the proposal's §6, all passing against a real PostgreSQL** built from the repository's schema:
+   claim order; 8 threads × 100 claims never sharing a field; aged claims freed; bounded scan; refused overlaps;
+   one test per row of the submit table; a midout id sent to `/submit`; jobs incremental equal to `--full`;
+   credit kept across `--full`. Existing tests of the old paths unchanged and passing.
+3. **End to end, on a local stack only** (PostgreSQL, the API binary, the jobs, the insertion script, the real
+   client binary): (a) a whole small base through the real path with the CPU reference, including **base 10,
+   where the run must put 69 into the database**; (b) real base-64 fields on the RTX 3060 through CUDA and
+   through Vulkan, on the M4 through Metal, and on lavapipe: counts equal to the CPU reference and to the
+   development coordinator's; (c) every refusal of the submit table provoked through the real client or a
+   crafted request; (d) late and duplicate submissions; a restart of the API mid-run; an aged claim re-issued;
+   (e) all of base 64's rows inserted locally and the claim's plan and timing measured at that size.
+4. **The old paths are untouched:** detailed and nice-only claims and submits behave as before on the same
+   local stack (the existing client against the new API binary).
+5. **Hygiene:** `just lint` clean; both fork workflows green; changelog lines (one short sentence each);
+   `--help` and README text; the design document current; the pull-request series of `G2/PR-PLAN-2.md` cut
+   into branches with bodies drafted, unopened.
+6. **Independent review:** a fresh reviewer on the server code (correctness, SQL, concurrency, migration
+   safety) and one soundness pass on the whole path (can a searched field be recorded wrongly, or an unsearched
+   one as searched); every finding fixed or answered.
+7. **Stated exceptions,** which only the maintainer can lift: nothing has run at 64 lanes since 2026-11-25
+   (needs about two hours of the RX 9070 XT, `G2/WINDOW4-PLAN.md`); what the proposal's §6 says can only be
+   seen on the real database (the migration's lock under load, plans beside the large tables, PostgREST's
+   reload).
+
+## Stages
+
+| stage | content | state |
+|---|---|---|
+| S0 | merge `origin/main` (`4c4432fa`: diesel 2.4 and other bumps, #276, #278, #279) into the dev branch; lint; CI | started 2026-12-02 |
+| S1 | migration, schema and model code, claim and submit queries, the two endpoints, the validator, §6's query and submit tests on a local PostgreSQL | started 2026-12-02 (`G2/BUILD/BRIEF-S1.md`) |
+| S2 | jobs (skip and midout pass), insertion script, site changes, their tests | |
+| S3 | client against the real endpoints; the end-to-end list of item 3; old-path regression | |
+| S4 | independent review and soundness pass; fixes | |
+| S5 | hygiene of item 5; the pull-request branches; the readiness report | |
+
+Log (newest first):
+- 2026-12-02 03:40 UTC: plan written; S0 and S1 briefed to one engineer.
