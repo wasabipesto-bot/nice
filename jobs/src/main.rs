@@ -24,6 +24,15 @@
 //! daily search totals that each run only adds its new submissions to (see
 //! `db_util::cache`), and a manual edit reaches them only when `--full`
 //! rebuilds the totals from every submission.
+//!
+//! Middle-out bases (those with a `midout_bases` row) are skipped by the
+//! per-base pass, which would zero their `bases` row: they have no `chunks`.
+//! The middle-out pass (`db_util::midout_jobs`) reads only new middle-out
+//! submissions: it recomputes the middle-out chunks holding their fields
+//! (every middle-out chunk under `--full`) and those bases' progress, and
+//! counts each qualified submission's `n_count` into the daily totals as
+//! mode `midout`, behind its own cursor. With no middle-out rows it does
+//! nothing.
 
 #![warn(clippy::all, clippy::pedantic)]
 #![allow(clippy::too_many_lines)]
@@ -75,6 +84,10 @@ fn main() {
     let watermark = db_util::job_state::get_watermark(&mut conn).unwrap();
     db_util::job_state::get_cache_cursor(&mut conn).unwrap();
     let max_submission_id = db_util::submissions::get_max_submission_id(&mut conn).unwrap();
+    let midout_bases = db_util::midout_jobs::midout_base_ids(&mut conn).unwrap();
+    let midout_cursor = db_util::midout_jobs::get_midout_cursor(&mut conn).unwrap();
+    let max_midout_submission_id =
+        db_util::midout_jobs::max_midout_submission_id(&mut conn).unwrap();
     let window_start = if full { 0 } else { watermark };
     println!(
         "Mode: {}. Processing submissions {} through {}.",
@@ -118,6 +131,7 @@ fn main() {
     }
 
     let mut skipped_bases: Vec<u32> = Vec::new();
+    let mut skipped_midout_bases: Vec<u32> = Vec::new();
     let mut total_fields_evaluated: usize = 0;
     let mut total_fields_updated: usize = 0;
     let mut total_chunks_updated: usize = 0;
@@ -126,6 +140,13 @@ fn main() {
     let bases = db_util::bases::get_all_bases(&mut conn).unwrap();
     for base_record in bases {
         let base = base_record.base;
+
+        // Middle-out bases have no chunks: their progress is the middle-out
+        // pass's below.
+        if midout_bases.contains(&base) {
+            skipped_midout_bases.push(base);
+            continue;
+        }
 
         if !full && !dirty_bases.contains(&base) {
             skipped_bases.push(base);
@@ -383,6 +404,35 @@ fn main() {
             skipped_bases.len()
         );
     }
+    if !skipped_midout_bases.is_empty() {
+        println!("Skipped middle-out bases: {skipped_midout_bases:?}");
+    }
+
+    // Middle-out progress. The chunks of every submission since the credit
+    // cursor are recomputed, the newest included: a chunk's statistics are
+    // a function of its fields' current levels, so recomputing one again
+    // next run (the cursor is held back like the watermark) costs a read
+    // and changes nothing.
+    println!("=== MIDOUT PROGRESS ===");
+    let midout_chunks = if full {
+        db_util::midout_jobs::all_midout_chunks(&mut conn).unwrap()
+    } else {
+        db_util::midout_jobs::chunks_with_new_midout_submissions(
+            &mut conn,
+            midout_cursor,
+            max_midout_submission_id,
+        )
+        .unwrap()
+    };
+    let progress =
+        db_util::midout_jobs::recompute_midout_chunks(&mut conn, &midout_chunks).unwrap();
+    println!(
+        "Middle-out submissions {} through {max_midout_submission_id}: {} chunks recomputed, {} updated, {} bases updated.",
+        midout_cursor + 1,
+        progress.chunks_recomputed,
+        progress.chunks_updated,
+        progress.bases_updated
+    );
 
     // Advance the watermark, held back by the safety margin (see its docs).
     // This runs only after every consensus and stats update above committed,
@@ -405,11 +455,26 @@ fn main() {
             );
         }
     }
+    // Middle-out credit, behind the same margin as the n-range totals.
+    let midout_up_to = (max_midout_submission_id - WATERMARK_SAFETY_MARGIN).max(0);
+    for (after, up_to) in db_util::midout_jobs::update_midout_totals(
+        &mut conn,
+        midout_up_to,
+        db_util::cache::MAX_CACHE_WINDOW,
+    )
+    .unwrap()
+    {
+        println!(
+            "Search totals: added middle-out submissions {} through {up_to}.",
+            after + 1
+        );
+    }
     db_util::cache::refresh_search_caches(&mut conn).unwrap();
     println!("Search caches refreshed.");
 
     println!(
-        "Done in {:.1}s: {total_fields_evaluated} fields evaluated ({total_fields_updated} updated), {total_chunks_updated} chunks updated.",
-        started.elapsed().as_secs_f32()
+        "Done in {:.1}s: {total_fields_evaluated} fields evaluated ({total_fields_updated} updated), {total_chunks_updated} chunks updated, {} middle-out chunks updated.",
+        started.elapsed().as_secs_f32(),
+        progress.chunks_updated
     );
 }

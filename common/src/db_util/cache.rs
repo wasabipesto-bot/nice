@@ -88,6 +88,9 @@ fn add_totals_window(conn: &mut PgConnection, up_to_id: i64) -> Result<Option<(i
 ///
 /// One full read of `submissions` and `fields`. This is how `--full` picks up
 /// changes that create no submission, such as a disqualification.
+///
+/// The middle-out totals are re-added in the same transaction, up to their
+/// own cursor, which is unchanged (`midout_jobs::readd_midout_totals`).
 pub fn rebuild_search_totals(conn: &mut PgConnection, up_to_id: i64) -> Result<()> {
     conn.transaction::<_, anyhow::Error, _>(|conn| {
         // Setting the cursor first takes its lock, so an incremental run waits
@@ -99,6 +102,7 @@ pub fn rebuild_search_totals(conn: &mut PgConnection, up_to_id: i64) -> Result<(
             .bind::<BigInt, _>(0)
             .bind::<BigInt, _>(up_to_id)
             .execute(conn)?;
+        midout_jobs::readd_midout_totals(conn)?;
         Ok(())
     })
 }

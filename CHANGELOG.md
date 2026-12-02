@@ -4,6 +4,8 @@
 
 - Add the middle-out tables to the database schema, with a migration that only adds tables (`schema/migrations/2026-12-02_midout.sql`).
 - Add `GET /claim/midout` and `POST /submit/midout` to the API, which hand out and record middle-out fields and check each submission against its claim's field.
+- Make the scheduled jobs skip middle-out bases in the per-base pass, and keep their progress and credit (each submission's count of n, as mode `midout`) from the middle-out tables.
+- Add `scripts/insert_midout_fields.rs`, which writes a middle-out base's rows: one checked field per quantum of its coordinate, and its chunks.
 - Stop the CPU nice-only search crashing at bases whose stride table is empty: those where no number can be nice, such as 43, and bases 4 and 5 ([#276](https://github.com/wasabipesto/nice/pull/276)).
 - Check in CI that the kernels' SPIR-V keeps every atomic operation their WGSL has, since CubeCL's SPIR-V compiler can drop a repeated atomic store ([#278](https://github.com/wasabipesto/nice/pull/278)).
 - Fail a nice-only field on the GPU stride path, instead of reporting it searched and empty, when the device did not run every kernel launch, as after a failed memory allocation on CUDA ([#270](https://github.com/wasabipesto/nice/pull/270)).
