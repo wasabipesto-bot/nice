@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-02 06:52 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-02 16:14 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -13,16 +13,19 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
 
 ## 0. Where things stand, in ten lines
 
-- **The server side of `midout` is being built** as `G2/PROPOSAL-B.md` specifies, every sub-decision at its stated
-  default. Plan, definition of done and status: `G2/BUILD-B.md`. Nothing is deployed, no production system is
-  touched, and nothing is opened as a pull request: you are told when it is ready for your review.
-- **Both the build and a Lean proof of Dan's `conj7` now run continuously,** as you asked on 2026-12-02, not only
-  in the daily cycles (`LEAN7/README.md` for the proof). The 64-lane test run on the RX 9070 XT waits for the
-  window you said you will grant at the end (`G2/WINDOW4-PLAN.md`).
-- Main is at `4c4432fa` (your merges of 2026-12-02); #277 was closed and is treated as declined. The fork's dev
-  branch `dev/mo-mode` is at `7f210a01`; the build happens on `dev/mo-server`.
-- **Dan's conjectures:** three of the twelve are settled here (7 proved; 8 and 9 by count). The document for him
-  is `DAN12/FOR-DAN.md` (and the Claude doc of the same content). Nothing has been sent to him.
+- **The server side of `midout` is built** as `G2/PROPOSAL-B.md` specifies, every sub-decision at its stated
+  default, tested end to end on the local stack and on the owned cards, and reviewed (`G2/BUILD-B.md`: plan,
+  definition of done, log). The code is on the fork branch `dev/mo-server` (`8fa1b88d` on 2026-12-02; one more
+  small cleanup commit is coming). What is left: the series of stacked review branches (second cut, `G2/PRS/`),
+  CI on the last head (GitHub's macOS runners are short), and **the 64-lane test run on the RX 9070 XT, which
+  waits for the window you said you will grant** (`G2/WINDOW4-PLAN.md`, about two hours). Nothing is deployed, no
+  production system is touched, and nothing is opened as a pull request: you are told when it is ready.
+- The Lean proof of Dan's `conj7` is done (`LEAN7/`).
+- Main is at `4c4432fa` (your merges of 2026-12-02); #277 was closed and is treated as declined.
+- **Dan's conjectures:** four of the twelve are settled here: 7 proved in Lean; 8 and 9 by count; and, since
+  2026-12-02, the existence form of 6 proved in writing (`DAN12/C6/PROOF.md`; three independent readings, not
+  formalised). The document for him is `DAN12/FOR-DAN.md` (and the Claude doc of the same content). Nothing has
+  been sent to him.
 - Odds: base 64 holds 73 % of the odds within reach; the model behind them has now passed two exact-event tests
   (cubes, and (n, n²) near misses) with no correction.
 
@@ -77,6 +80,26 @@ differently before release. Sources: `G2/BUILD/REVIEW-S4A.md`, `G2/BUILD/SOUNDNE
   that a third run decides. *Recommendation:* (b): two runs of a deterministic search that differ mean one device
   was wrong, and under the proposal checks happen only by accident, so this is the one moment a faulty result
   can be caught. *If you say nothing:* (a).
+
+## 8. A Lean proof of Dan's `conj6`? (new 2026-12-02)
+
+**Context.** The existence form of his conjecture 6 (some root with more distinct digits than a random one, in
+every large base) now has a complete written proof with θ = 0.635 (`DAN12/C6/PROOF.md`, `EXPERIMENTS.md` C6.1). It
+was read line by line by me, by an outside model as a hostile referee, and by an independent agent that also
+ran falsification experiments; none found an error. It is not formalised, and his README counts a conjecture as
+settled when `conjN` or its negation is proved in Lean, as was done for conjecture 7.
+
+**The question.** Should agents formalise it in Lean against his statement?
+
+- **(a) Not now (recommended, and the default).** The written proof with three readings goes into the document
+  for Dan as it is, marked written-only. Cost: nothing more.
+- **(b) Formalise it.** My estimate: five to ten times the conjecture-7 formalisation (which was 1,518 lines in
+  one hour-long run after a day of preparation), because Weyl differencing for cubics, the Fejér kernel, the
+  digit-window bookkeeping and several explicit "for b large enough" inequalities with a 2^16000-size threshold
+  all have to be built; a relay of Opus formalisers on eventeo for one to three days, no money beyond the
+  subscription. The parameters would be re-chosen to make the formal proof short, not to match the written one.
+
+**If you say nothing:** (a).
 
 ## What happens next if you say nothing
 

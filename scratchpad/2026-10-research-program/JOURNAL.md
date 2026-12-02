@@ -4,6 +4,22 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-02, 16:13 UTC: conjecture 6 (existence form) proved in writing; second cut half way
+
+- **C6.1** (`EXPERIMENTS.md`): the plan of 14:58 held. Prover's proof (θ = 0.635, nothing cited) → my reading (no
+  error) → outside referee (seven cosmetic points, "the theorem follows", $0.43) → independent checker that saw
+  only the proof and ran toy-scale falsification experiments ("no error found"). Kill criterion not met. Recorded
+  as proved in writing, not formalised. `DAN12/FOR-DAN.md` and the Claude doc carry it (rev 21). The checker's
+  own report file was declined by the harness; I did not write it for it (its content is summarised in C6.1, its
+  scripts and outputs are in `DAN12/C6/check2/`).
+- Open on C6: a Lean proof of `conj6` would be large (Weyl differencing, Fejér smoothing, digit bookkeeping); not
+  started, a question for the user in `DECISIONS.md`. A literature search is owed (weekly sweep). θ could be
+  raised by refining the greedy bound; not pursued.
+- Build: second cut, first runner back at 15:07 (19 local branches, tree of the last equal to `8fa1b88d`, two
+  pushed); second runner started 15:08 with `G2/PRS/ADDENDUM-V2-1.md` (one more cleanup commit on the dev branch
+  for an uncalled function and a stale attribute; nothing more pushed, no workflow dispatched, until the local
+  series has been read). CI at `8fa1b88d`: all jobs pass except the two macOS jobs cancelled for runner capacity.
+
 ## 2026-12-02, 14:58 UTC: dev branch at `8fa1b88d`; second cut of the review branches; conjecture 6 opened
 
 - Build: an independent review of the first cut (19 branches `prs/…`) found it not ready (`G2/PRS/REVIEW.md`). One

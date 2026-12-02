@@ -1,0 +1,24 @@
+b=6 s=2 T=5 a=5 X=7776 |G|=25 j=2 configs=300 X*b^-j=216.0 median max|z|=2.07 (multinomial ref ~2.68) worst z=7.18 rel=0.481 at ((2, 12), (3, 19)) #(z>=6)=1 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0]
+     interior (edge distance >= 2): configs=136 worst z=4.21 rel=0.282 at ((2, 8), (3, 16)) #(z>=6)=0
+b=6 s=2 T=5 a=5 X=7776 |G|=25 j=3 configs=400 X*b^-j=36.0 median max|z|=2.84 (multinomial ref ~3.28) worst z=6.01 rel=1.000 at ((2, 12), (3, 11), (3, 19)) #(z>=6)=1 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0]
+     interior (edge distance >= 2): configs=113 worst z=5.18 rel=0.861 at ((2, 8), (3, 11), (3, 16)) #(z>=6)=0
+b=10 s=2 T=4 a=9 X=10000 |G|=20 j=2 configs=190 X*b^-j=100.0 median max|z|=2.61 (multinomial ref ~3.03) worst z=5.63 rel=0.560 at ((2, 10), (3, 16)) #(z>=6)=0 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: []
+     interior (edge distance >= 2): configs=66 worst z=3.72 rel=0.370 at ((3, 6), (3, 12)) #(z>=6)=0
+b=10 s=2 T=4 a=9 X=10000 |G|=20 j=3 configs=400 X*b^-j=10.0 median max|z|=3.48 (multinomial ref ~3.72) worst z=6.33 rel=2.000 at ((2, 4), (2, 9), (3, 4)) #(z>=6)=1 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0]
+     interior (edge distance >= 2): configs=76 worst z=5.06 rel=1.600 at ((3, 9), (3, 11), (3, 13)) #(z>=6)=0
+b=12 s=2 T=4 a=11 X=20736 |G|=20 j=2 configs=190 X*b^-j=144.0 median max|z|=2.68 (multinomial ref ~3.15) worst z=9.28 rel=0.771 at ((2, 10), (3, 16)) #(z>=6)=1 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0]
+     interior (edge distance >= 2): configs=66 worst z=3.76 rel=0.312 at ((2, 7), (3, 8)) #(z>=6)=0
+b=12 s=2 T=4 a=11 X=20736 |G|=20 j=3 configs=400 X*b^-j=12.0 median max|z|=3.75 (multinomial ref ~3.86) worst z=8.66 rel=2.500 at ((2, 8), (3, 4), (3, 9)) #(z>=6)=5 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0, 0, 0, 2, 2]
+     interior (edge distance >= 2): configs=76 worst z=6.06 rel=1.750 at ((2, 7), (3, 13), (3, 14)) #(z>=6)=2
+b=7 s=2 T=5 a=6 X=16807 |G|=25 j=2 configs=300 X*b^-j=343.0 median max|z|=2.35 (multinomial ref ~2.79) worst z=14.13 rel=0.755 at ((2, 12), (3, 19)) #(z>=6)=2 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0, 0]
+     interior (edge distance >= 2): configs=136 worst z=4.04 rel=0.216 at ((2, 8), (3, 16)) #(z>=6)=0
+b=7 s=2 T=5 a=6 X=16807 |G|=25 j=3 configs=400 X*b^-j=49.0 median max|z|=3.15 (multinomial ref ~3.42) worst z=8.15 rel=1.163 at ((2, 4), (3, 4), (3, 9)) #(z>=6)=6 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0, 0, 0, 0, 0, 0]
+     interior (edge distance >= 2): configs=113 worst z=4.58 rel=0.653 at ((2, 6), (3, 14), (3, 17)) #(z>=6)=0
+b=15 s=2 T=3 a=14 X=3375 |G|=15 j=2 configs=105 X*b^-j=15.0 median max|z|=3.11 (multinomial ref ~3.29) worst z=4.14 rel=1.067 at ((3, 4), (3, 7)) #(z>=6)=0 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: []
+     interior (edge distance >= 2): configs=21 worst z=4.14 rel=1.067 at ((3, 7), (3, 8)) #(z>=6)=0
+b=15 s=2 T=3 a=14 X=3375 |G|=15 j=3 configs=400 X*b^-j=1.0 median max|z|=5.00 (multinomial ref ~4.03) worst z=8.00 rel=8.000 at ((2, 6), (3, 4), (3, 10)) #(z>=6)=101 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]...
+     interior (edge distance >= 2): configs=34 worst z=7.00 rel=7.000 at ((2, 6), (3, 10), (3, 11)) #(z>=6)=13
+b=30 s=1 T=3 a=29 X=27000 |G|=12 j=2 configs=66 X*b^-j=30.0 median max|z|=3.47 (multinomial ref ~3.69) worst z=8.22 rel=1.500 at ((2, 5), (3, 5)) #(z>=6)=4 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0, 1, 1, 1]
+     interior (edge distance >= 2): configs=6 worst z=4.38 rel=0.800 at ((3, 5), (3, 6)) #(z>=6)=0
+b=30 s=1 T=3 a=29 X=27000 |G|=12 j=3 configs=220 X*b^-j=1.0 median max|z|=6.00 (multinomial ref ~4.52) worst z=21.00 rel=21.000 at ((2, 4), (3, 4), (3, 5)) #(z>=6)=207 #(empty cells, exp>=20)=0 edge-distances of z>=6 configs: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]...
+     interior (edge distance >= 2): configs=4 worst z=7.00 rel=7.000 at ((3, 5), (3, 6), (3, 8)) #(z>=6)=4

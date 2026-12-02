@@ -5,6 +5,47 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6.1 Conjecture 6 of DAN12, existence form: a written proof, θ = 0.635 (2026-12-02 14:40–16:10 UTC; ivory; `DAN12/C6/`)
+
+- **Statement proved (in writing, not in Lean).** There is B such that every base b ≥ B with b mod 5 ≠ 1 has a
+  natural number n with ℓ_b(n²) + ℓ_b(n³) = b whose digits of n² and n³ together take at least 0.635·b distinct
+  values (a random root: (1 − 1/e)b = 0.6321b). This implies Dan Stoyell's `conj6` (his `Statements.lean` at
+  `7eb2feab`), without the condition b mod 4 ≠ 3. B is effective and astronomically large (about 2^16000, from a
+  crude divisor bound; an estimate). His constructive form (`conj6constructive`: 3b/4 in polynomial time for
+  b = 2ᵏ) is not addressed.
+- **The idea (mine, `C6/SKETCH.md`).** Write n = x·bˢ + a. Digit k of n² and of n³ depends on digit k of n through
+  (c₂ + 2a₀d) and (c₃ + 3a₀²d) mod b, so with a₀ = b − 1 the low s ≈ b/10 digits of n can be chosen one at a time
+  to make the low s digits of n² and n³ 2s ≈ b/5 distinct values (at least b − 10k − 5 choices at step k). For
+  such an a that also avoids finitely many resonances, the other 0.8b digits are jointly equidistributed, in
+  every set of at most four positions, as x runs over the b^(0.1b) values with n ∈ I_b; order-4 Bonferroni then
+  gives an average of 0.6378b distinct values.
+- **The proof (`C6/PROOF.md`, one Opus prover, 42 minutes, about 6,500 words; nothing cited).** Weyl differencing
+  for degree 2 and 3 with exact rational leading coefficients; digit events as boxes with Fejér smoothing; a
+  ladder of window scales so that close positions are grouped; resonances excluded as gcd(A + aB, b^∞) ≤ b^λ
+  over an a-independent list, counted against the greedy tree (no free prefix needed); three cases by the
+  denominators of the cubic, quadratic and linear coefficients. s = 0.0995b, δ = 10⁻³, about 0.0015b positions
+  discarded.
+- **Checks.** (1) Probe before the proof (`probe.py`, `probe.out`): mean distinct 0.638b–0.649b at bases 20–64 with
+  s = ⌊L/2⌋ and 0.659b–0.663b with s = L − 2, on the formula; random roots 0.633b–0.635b. (2) The prover's
+  `check.py`, 12 checks, re-run by me, exit 0 (the greedy count is attained with slack 0 for every b in 7…130).
+  (3) My own line-by-line reading: no error. (4) Outside referee, GPT-6.2 Astra ($0.43,
+  `ADVISOR/2026-12-02-c6-referee.md`): every lemma "correct", seven cosmetic points (applied; first version
+  `PROOF-v1.md`), "the theorem follows", not known to it in the literature. (5) An independent Opus checker that
+  read only the proof (`C6/BRIEF-CHECK.md`, scripts and outputs in `C6/check2/`): every item re-derived, "no
+  error found"; experiments at toy scale that could have falsified a step: 28,658 exact exponential sums at
+  bases 6, 7, 10, 12, 15, 30 (every large one at a discarded position or where the toy range is too short);
+  98,154 sums over all low parts looking for a resonance the conditions miss (none); joint digit frequencies of
+  pairs and triples (biases only at edge positions; one unexplained excess, z ≈ 6, in 2 of 76 interior triples at
+  base 12, at a toy range); the violator count of the genericity lemma by brute force (always below the bound);
+  the mean on the good set against the order-4 bound at bases 20–100 (at or above it, within 0.003b at bases 20
+  and 23). Its written report exists only in the session's transcript: the harness declined the file write to the
+  subagent and I did not write it in its place.
+- **What it is not.** Not formalised; not read by a human; the literature has not been searched beyond the
+  referee's "not known to me"; nothing at the real parameters can be tested by machine.
+- **Conclusion.** The existence form of conjecture 6 is proved in writing with three independent readings and no
+  error found. Kill criterion not met (only Weyl-type bounds were needed; the referee found nothing to repair).
+  Spend: two Opus agents, $0.43 on the key.
+
 ## LEAN7.1 Conjecture 7 of DAN12 proved in Lean 4: `Conj7.conj7_holds : Niceness.conj7`, his statement imported unchanged (2026-12-02 03:46–05:50 UTC; eventeo; `LEAN7/pkg/`, `LEAN7/CHECK.md`)
 
 - **What is proved.** Dan Stoyell's `Niceness.conj7` as defined in `conjectures/lean/NicenessConjectures/Statements.lean`

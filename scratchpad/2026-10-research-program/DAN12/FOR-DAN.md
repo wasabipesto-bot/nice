@@ -9,17 +9,20 @@ All of this was produced by AI agents; each section says how it was checked.
 
 Three of the twelve are settled and none is disproved: conjecture 7 by a proof that is now also checked in Lean,
 conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7` is proved in Lean 4** (`LEAN7/pkg/`); `conj8` and
-`conj9` are true as stated by the counts, which are not Lean proofs.
+`conj9` are true as stated by the counts, which are not Lean proofs. **A fourth is proved in writing only: the
+existence statement of conjecture 6 (`conj6`)**, with θ = 0.635 (added 2026-12-02; not formalised, see its
+section). Its constructive form is untouched.
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
+| 6 | atypically diverse roots, existence form | **proved in writing** (not in Lean): θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | not a Lean proof; B is about 2^16000; the constructive form (3b/4 for b = 2ᵏ) is open |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
 
-The other seven are untouched.
+The other six are untouched.
 
 ## Conjecture 7 is proved (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
 
@@ -68,6 +71,49 @@ every module through the kernel checker `leanchecker` (`LEAN7/CHECK.md`).
 including 494 exact values of |F| at b ≤ 10 and base 4 exhaustively. One independent model refereed the first
 version and found no error in the lemmas. The directing agent read every lemma and recomputed the constants. No
 human has read it; the Lean proof does not depend on it.
+
+## Conjecture 6, existence form, is proved in writing (`DAN12/C6/PROOF.md`, `DAN12/C6/check.py`)
+
+**Theorem.** There is B such that for every base b ≥ B with b mod 5 ≠ 1 some n has ℓ_b(n²) + ℓ_b(n³) = b and at
+least 0.635·b distinct digit values among the digits of n² and n³. This gives `conj6` with θ = 0.635 > 1 − 1/e; the
+condition b mod 4 ≠ 3 of `Admissible` is not used. B is effective but about 2^16000 (a crude explicit divisor
+bound; nobody tried to make it small).
+
+**Why standard exponential sums suffice.** The README's status note expects the proof to need equidistribution
+along orbits of b modulo q³. This route avoids rational roots altogether:
+
+1. *The low digits can be prescribed.* If a′ = n mod bᵏ and d is digit k of n, then digit k of n² is
+   (c₂ + 2a₀d) mod b and digit k of n³ is (c₃ + 3a₀²d) mod b, with c₂, c₃ depending on a′ only. With a₀ = b − 1 the
+   two digits are c₂ − 2d and c₃ + 3d, so among the b values of d at most (gcd(2,b) + gcd(3,b))·2k + gcd(5,b)
+   ≤ 10k + 5 give a digit already used or two equal digits. So the low s digits of n can be chosen one at a time
+   to make the low s digits of n² and of n³ 2s distinct values, for s up to about b/10, with a positive
+   proportion of choices at each step.
+2. *The rest is equidistributed.* Fix such a low part a and write n = x·bˢ + a. The digits of n² and n³ above
+   position s are digits of a quadratic and a cubic in x, and x runs over an interval of length about b^(b/10).
+   Weyl differencing with exact rational coefficients (denominators are powers of b) gives joint equidistribution
+   of every set of at most four digit positions, with relative error o(1), outside about 0.0015·b discarded
+   positions. Resonances between the two powers (for instance a ≡ 2/3 modulo a power of b, which makes a stretch
+   of n³ a copy of n²) are excluded by finitely many conditions gcd(A + aB, b^∞) ≤ b^λ on a, and a count shows
+   that the tree of step 1 contains an a meeting all of them.
+3. *Bonferroni.* With 2s ≈ 0.199·b values fixed and 0.80·b free digits, the order-4 inclusion–exclusion bound gives
+   an average of at least 0.6378·b distinct values over x, so some x reaches it.
+
+**What the method gives and does not give.** θ can be pushed to any value below 0.2 + 0.8·P₄(0.8) = 0.6386 with
+the same proof (P₄ is the order-4 truncation of 1 − e^(−γ)); the heuristic mean of this family is
+0.2 + 0.8(1 − e^(−0.8)) = 0.6405. Prescribing more digits would give more (a probe at bases 49–85 with all but two
+of the root's digits prescribed measured 0.659·b–0.663·b, and for gcd(b, 6) = 1 the greedy bound allows it), but
+the equidistribution argument needs the free part to be longer than the prescribed part, so that is not proved.
+The README calls such a root an exponentially rare digit event; we did not prove the rarity, only the existence.
+It is an existence proof: finding x is a search, and nothing here bears on the constructive form.
+
+**How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
+bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
+ingredients by machine (the greedy count is attained with slack 0 for every b in 7…130). Three independent
+readings found no error: the program director's, an outside model's (GPT-6.2 Astra, as a hostile referee: seven
+cosmetic points, all applied), and a separate agent's that saw only the proof and ran toy-scale experiments that
+could have falsified a step (126,812 exact exponential sums at bases 6–30; none contradicts the case analysis).
+**It is not formalised, no human has read it, and nothing can be machine-tested at the real size of B.** We have
+not searched the literature for the result; the referee knew of none.
 
 ## Conjecture 9 holds: 2,349 pandigital cubes against 2,338.16 (`CUBE/`)
 
@@ -158,13 +204,16 @@ M^(2−δ) term.
 (`CUBE/conj4_accounting.py`). The reduction's identity was verified by hand and on 8,919 random instances with
 exact integers (`ADVISOR/check_hopcroft_reduction.py`); all 673 incidences passed.
 
-## The Lean statements: `conj7` is proved, `conj8` and `conj9` are true, none was found mis-stated
+## The Lean statements: `conj7` is proved, `conj6` follows from a written proof, `conj8` and `conj9` are true, none was found mis-stated
 
 The statements were read at commit `7eb2feab`, not built. The definitions behind `conj7`, `conj8` and `conj9` are
 the objects proved about or counted above.
 
 - **`conj7`** is proved in Lean (above) with c₀ = 100 and C = 1024; the written proof gives c₀ = 2 and C = 87. With
   c₀ = 1 it would fail at b = 3. At b = 2 `splits` is empty, `splitFourier` is 0 and the hypothesis never holds.
+- **`conj6`** follows from the written theorem above (θ = 0.635; `I b` is the cut range with `rootBound b 2 3` = L,
+  and every n with the right total length is below b^L; only digits below each length are counted). This was
+  checked by reading the definitions, not in Lean. `conj6constructive` is open.
 - **`conj8`** holds: (Q₀, Q₁) = (60, 2,040), (91, 3,651) and (866, 50,820) under `Q b 1 2 j`, giving `ratio8` =
   0.971, 0.972, 0.895.
 - **`conj9`** holds: `P3 27 + P3 28 + P3 30` = 2,349 and `E3 27 + E3 28 + E3 30` = 2,338.16. Our independent E₃
@@ -175,4 +224,4 @@ the objects proved about or counted above.
   `native_decide`; we see no route to a kernel-checked proof of them.
 
 The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1).
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1).
