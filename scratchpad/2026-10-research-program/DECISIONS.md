@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-02 06:42 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-02 06:52 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -51,10 +51,10 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   2. Base 65 in the same release as base 64, or after base 64 has started? *Default: after* (base 64 is 73 % of
      the odds and runs first; nothing waits on base 65 for two months).
 - **If you do not answer:** the defaults, and nothing is opened until you lift the hold.
-## 7. Three things the server proposal leaves as they are, which the independent review flagged (new 2026-12-02)
+## 7. Four things the server proposal leaves as they are, which the independent review and the soundness pass flagged (new 2026-12-02)
 
-All three are built exactly as `G2/PROPOSAL-B.md` says. None is a defect; each is a choice you may want made
-differently before release. Source: `G2/BUILD/REVIEW-S4A.md`.
+All four are built exactly as `G2/PROPOSAL-B.md` says. None is a defect; each is a choice you may want made
+differently before release. Sources: `G2/BUILD/REVIEW-S4A.md`, `G2/BUILD/SOUNDNESS-S4B.md`.
 
 - **A found nice number is stored, and nothing shows it.** It is in the submission's row, readable through the
   public data API, and (being added now) written to the API's log as a warning. The site does not show it and
@@ -69,6 +69,14 @@ differently before release. Source: `G2/BUILD/REVIEW-S4A.md`.
   client counts as checked after two runs of one card. The existing modes' consensus does not look at users
   either. *Options:* (a) as is; (b) require a different user for the check. *Recommendation:* (a) for now; it
   matters only when a share of claims is deliberately served for re-checking, which the proposal defers.
+
+- **A check that disagrees with its canon changes nothing.** Two runs of one field that give different counts, or
+  a second run that finds a number the first did not, are both stored; the field stays "searched" with the first
+  result. It is being made loud (an error in the API's log and in every jobs run until resolved), but nothing
+  searches the field again. *Options:* (a) as is, loud; (b) a disagreement sends the field back to unsearched, so
+  that a third run decides. *Recommendation:* (b): two runs of a deterministic search that differ mean one device
+  was wrong, and under the proposal checks happen only by accident, so this is the one moment a faulty result
+  can be caught. *If you say nothing:* (a).
 
 ## What happens next if you say nothing
 
