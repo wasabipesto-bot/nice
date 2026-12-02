@@ -1,6 +1,6 @@
 //! The middle-out join (development; a working name): a nice-only search
 //! whose work unit is a range of a per-base coordinate instead of a range of
-//! n.
+//! n. The client's `midout` mode (`nice_client midout`) searches it.
 //!
 //! - [`coord`]: the work unit. A field is `(base, v_start, v_size)` of a
 //!   coordinate named in the claim; base 64's default fixes a few central
@@ -32,6 +32,10 @@
 //!   brute force on small bases, the top certificate, the wire, a sampled
 //!   coordinate partition. They run in every `cargo test` (the device
 //!   module's ones with `--features cubecl`).
+//!   The client's `midout_route` tests belong here too: the mode's options,
+//!   and its loop driven with the CPU reference on bases 10 and 20 against
+//!   the development server on 127.0.0.1 (they need `python3`, and say so
+//!   when they skip for want of it).
 //! - **(b) device, CI-sized** (`#[ignore]`, named `cubecl_midout_*`): one
 //!   base-64 slice's first batch against the CPU reference (its device tops
 //!   against the host's; with and without shared parents), the check's

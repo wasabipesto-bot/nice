@@ -120,6 +120,26 @@ impl<R: Runtime> FieldJoin<R> {
         });
         Ok((o, tel))
     }
+
+    /// (test switch, feature `midout-fault`) Inject one of the library's
+    /// fault bits: `accounts` drops the main kernel (the accounts fail),
+    /// `sample` makes the prefilter drop ~1/1024 of the survivors (the
+    /// accounts pass; only the sampled CPU check sees it).
+    ///
+    /// # Errors
+    /// An unknown name.
+    #[cfg(feature = "midout-fault")]
+    pub fn set_test_fault(&mut self, name: &str) -> Result<()> {
+        let narrow = match name {
+            "accounts" => super::gpu::F_SKIP_MAIN,
+            "sample" => super::gpu::F_PF_DROP,
+            _ => bail!("middle-out: unknown device fault '{name}'"),
+        };
+        match self {
+            Self::Narrow(gj) => gj.set_fault(narrow),
+        }
+        Ok(())
+    }
 }
 
 fn sampled(tm: &FieldTiming, on: bool) -> Value {
