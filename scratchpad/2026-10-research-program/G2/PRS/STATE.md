@@ -56,8 +56,11 @@ Relay state; read with `README.md` (what "done" means) and `BRIEF-1.md`. Times U
 | 14 | `prs/midout-14-jobs` | `58c0090e` | 13 | db_util/midout_jobs.rs, cache.rs, job_state.rs, db_util/mod.rs, jobs/src/main.rs, jobs/Cargo.toml, Cargo.lock (`diesel`), jobs/tests/midout_pass.rs, CHANGELOG 3, 11–13 | | `b14` 12:30–12:35 lint ok, gpu lib 311, builds ok; `db14` superseded; `db14b` 13:13–13:20 schema/migration/dump ok; `--workspace` with DB 358 pass (11 binaries; `midout_pass_of_the_jobs_binary` ran); common integration 4 | drafted |
 | 15 | `prs/midout-15-insert-script` | `161bfa22` | 14 | scripts/insert_midout_fields.rs, tests/midout_insert_and_jobs.rs, client tests/local_api.rs (+`mod local_api`), mod.rs (`OPERATOR_NOTES` with "(64)", its test), migration notes header "(64)", coord.rs (`is_searched_by_clients`, `client_bases` test for [64]), CHANGELOG 4–5 | | `b15` 12:40–12:46 lint ok, gpu lib 313, builds ok; `db15` 12:46–12:55 `--workspace` with DB 364 pass (47 ign., 12 binaries; API, jobs, queries, insert tests ran), common integration 5; `st15` 12:55–13:00 insert script build, --help, inserts 10/12/13, refusals (overlap rc 1, base 68 rc 101), base 64 262,144 fields/100 chunks 11.7 s, local_api 3 pass with the stack | drafted |
 | 16 | `prs/midout-16-site` | `3626ce19` | 15 | web/index.html (= source), CHANGELOG 6 | | Rust tree = 15's. On ivory: prettier 3.3.3 --check ok (also main's), `node --check` of the module ok. The file is byte-equal to the source's, which S2 (harness) and S3A (Chromium + PostgREST screenshots) checked | drafted |
+| 17 | `prs/midout-17-wide-slice` | `1d855e8f` | 16 | gpu_wide.rs (slice path, 4,707 lines), mod.rs, coord.rs/cpu.rs/mask.rs/gpu.rs docs restored, gpu-parity.yml (wide lint) | | runner 4, eventeo: `b17b` 13:26–13:42 lint ok, 306, gpu lib 314 (74 ign.), builds ok; `c17b` clippy both sets ok; `w17b` 13:32 3 dump tests ok on the 3060 via Vulkan, wgsl-lint 64 shaders 0 flagged; `d17b`/`d17s` (2nd with `MIDOUT_WIDE_SHARE=1`) 13:33–13:43 CUDA + Vulkan pass: `cubecl_midout_wide_b40_slice_equals_cpu`, `wide_slices_equal_cpu` (b65 slice 717171717 = CPU, 527,041 checked). (First cut `80948e3f` failed lint, never on the fork.) | drafted |
+| 18 | `prs/midout-18-wide-field` | `22b61a13` | 17 | gpu_wide.rs (all but `stop_set`, `time_field_wide`), route.rs, coord.rs, client tests.rs, README, main.rs, mod.rs (operator notes), migration header | | runs on `d6e36ae3` (same tree; message reworded): `b18` 13:43–13:57 lint ok, 306, gpu lib 314 (77 ign.), builds ok; `c18` clippy ok; `d18` 13:43–13:49 CUDA + Vulkan pass: b40 faults, b10 sampled nice, timing stop refused, b40 slice, `wide_faults_are_loud`, `wide_field_parent_sharing_is_exact_and_loud`; `r18` (real65.sh) real client 2 base-65 fields: CUDA 98.4 s, Vulkan 91.0 s, sampled checks equal, canon, empty run ok, audit OK | drafted |
+| 19 | `prs/midout-19-wide-bench` | `9ddba238` | 18 | Cargo.toml, midout_wide_bench.rs, args.rs, midout_bench.rs, README, mod.rs, gpu_wide.rs (`stop_set`, `time_field_wide`) | | `b19` 13:59–14:10 lint ok, 306, gpu lib 314, builds ok; `e19` (benchw.sh) clippy of both examples both sets ok, builds, --help, b65 t 13731: CUDA 6.2072 fs, Vulkan 5.9172 fs, sampled equal; MIDOUT_STOP=3 ok. **Tree = `02b1916a`** | drafted |
 
-01–16 are pushed to `fork` (09–16 by runner 3, 11:39–13:20, each after its last check; chain 08→16 checked with `merge-base --is-ancestor`, one commit each). 01–08 are pushed to `fork` (new names; nothing force-pushed; 04 was pushed at 10:20:5x, about 30 s before its
+01–19 are pushed to `fork` (17–19 by runner 4, 13:43–14:10; 09–16 by runner 3, 11:39–13:20, each after its last check; chain 08→16 checked with `merge-base --is-ancestor`, one commit each). 01–08 are pushed to `fork` (new names; nothing force-pushed; 04 was pushed at 10:20:5x, about 30 s before its
 re-run of clippy `c04e` reported ok: its tree differs from the clippy-checked `8fb8d022` by doc lines only).
 Each branch is one fresh commit.
 
@@ -206,6 +209,22 @@ source's).
 
 ## What is left
 
+**Nothing: the series is complete (runner 4, 14:11).** `git diff --stat fork/dev/mo-server
+fork/prs/midout-19-wide-bench` is empty; chain base→01→…→19 checked with `merge-base --is-ancestor`, one commit
+each. All 19 bodies drafted. What remains is the maintainer's word to open them (Commands below).
+
+**Runner 4's design changes for series B:** shared parents (`wanc_kernel`, `build_anc`, `anc_for`, the `shared`
+argument) stay in 17, because they are threaded through `queue_prep` and the slice tests run them; 17 has
+`build_anc` and `ANC_LISTS` under `#[cfg(test)]` and `anc_cap` with `cfg_attr(not(test), allow(dead_code))`, and
+lacks `share`/`set_parent_sharing` (18 adds them with the field). The compact tops list is the wide path's only tops
+pipeline: whole in 17. The wide fault tests (`wide_faults`, `cubecl_midout_wide_b40_faults_are_loud`) need the group
+path and the sampled check: 18. The wide WGSL lint (yml lines, `gpu_wide` `wgsl_dump_for_lint`) needs no field
+item: 17. `stop_set`, `time_field_wide`: 19. No CHANGELOG line in series B (the source has none); 18's body offers
+one. Not run: lavapipe, Metal, 64 lanes, the long box tests listed in 18's body; DB tests not rerun in series B
+(no server code change).
+
+(Older notes follow.)
+
 **Next: 17 (`prs/midout-17-wide-slice`)**, from `prs/midout-16-site` (`3626ce19`), then 18 and 19: see "Runner
 3's notes for series B" below for the remaining diff (only series-B items are left after 16) and where the
 `gpu_wide.rs` seams are. 17–18 change device code: device tests on the RTX 3060 through CUDA and Vulkan (dev.sh,
@@ -264,6 +283,15 @@ bodies/prs-midout-NN-….md` (stacked PRs upstream need the parent branch upstre
 
 ## Log (newest first)
 
+- 14:11 runner 4 hands over: series COMPLETE. Source `dev/mo-server` still `02b1916a`, `origin/main` still
+  `4c4432fa` (`git ls-remote` 14:10). 17–19 cut, verified on eventeo, pushed to the fork (17 13:43, 18 13:58, 19
+  14:10), bodies drafted. New eventeo scripts: `real65.sh` (real2.sh on base-65 fields t 13731/13732, port 18483),
+  `benchw.sh` (wide bench). eventeo left on; `keep-up.prs` removed; no process of mine running.
+- 13:35 runner 4 (interim): started 13:21 from 16 (source `02b1916a`, main `4c4432fa` unchanged). 17–19 cut on
+  ivory (17 `1d855e8f`, 18 `d6e36ae3`, 19 `6adbef17`; 19's tree = `02b1916a`), NOT yet on the fork; on eventeo as
+  `wip/prs-17b`, `wip/prs-18b`, `wip/prs-19b` (the first 17, `80948e3f`, failed lint: `anc_cap` never read; refs
+  `prs/midout-17…19` on eventeo's clone are those stale first cuts, ignore them). Cut script: ivory session
+  scratchpad `cut.py` (not kept). Design change: shared parents stay in 17 (see 17's row when written).
 - 13:21 runner 3 hands over. Source `dev/mo-server` still `02b1916a`, `origin/main` still `4c4432fa` (`git
   ls-remote` 13:20). 09–16 cut, verified, pushed, bodies drafted; chain 08→16 checked. eventeo left on,
   `keep-up.prs` kept (series not complete), no process of mine running; `e2e-pg` stopped again (I started it
