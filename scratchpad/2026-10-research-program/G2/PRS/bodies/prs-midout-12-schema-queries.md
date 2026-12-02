@@ -44,7 +44,9 @@ this run).
 - Database tests (`NICE_TEST_DATABASE_URL`, `nice_common` with `database`): `midout_queries.rs` — claim order
   across bases 64 and 65, concurrent claims never sharing a field, aged claims freed, the claim's plan bounded by
   the live claims at the front of the index (20,000 fields), overlapping inserts and a coordinate change refused —
-  and the existing database tests: [DB12]
+  and the existing database tests: `cargo test --release --workspace` with `NICE_TEST_DATABASE_URL` passes 352
+  tests (47 ignored), `midout_queries_against_postgres`, `claim_queries_against_postgres`,
+  `search_caches_against_postgres` and the API's `field_queue_against_postgres` among them.
 - `validate`'s unit tests run in the workspace tests.
 - `just lint` is clean; `cargo test --release -p nice_common --features gpu --lib` passes 311 tests (72 ignored);
   `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.

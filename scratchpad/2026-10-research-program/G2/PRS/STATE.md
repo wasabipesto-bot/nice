@@ -18,6 +18,21 @@ Relay state; read with `README.md` (what "done" means) and `BRIEF-1.md`. Times U
   REF's own `wgsl-lint.py` command read out of `gpu-parity.yml`); `bench.sh REF TAG` (`midout_bench` clippy and
   release build with `cubecl-cuda,midout-bench` and `cubecl-spirv,midout-bench`, `--help`, one part field 77777
   × 128 slices through CUDA and Vulkan). `chk2`, `tbin`, `wgsl`, `bench` share worktree `prs-chk`: queue them.
+  Added by runner 3 (worktree `prs` unless said): `coord.sh TAG` (dev-server smoke on the checked-out tree);
+  `extra.sh REF TAG "cmd"…` (any commands, logged `xN.txt`); `real.sh REF TAG` / `real2.sh` (same, worktree
+  `prs-chk`, target `t/prs-chk`, port 18482): release `nice_client` (gpu, gpu+spirv) copied to `bin/TAG-*`, two
+  base-64 fields (t 77777, 77778) through the real client against the dev server, CUDA then Vulkan on the 3060,
+  then an empty run, then the audit; `db.sh REF TAG` (PostgreSQL: starts nothing; needs `e2e-pg` running; makes
+  databases `prs_TAG`, `prs_TAG_mig` (its own; drops and re-makes them), loads `schema.sql`, loads base schema +
+  migration with ON_ERROR_STOP, compares `pg_dump -s`, then `cargo test --workspace` with `NICE_TEST_DATABASE_URL`
+  and `-p nice_common --features database --test '*'`); `stack.sh REF TAG` (release api+jobs, the insertion
+  script built as a package in `~/research/prs/ins` (target `t/prs-ins`), inserts and refusals, `nice_api` on
+  :18591 by PID, the client's `local_api` tests with `NICE_TEST_MIDOUT_*`, restart test on :18592). `psql` and
+  `pg_dump` 17 (no sudo there): unpacked from the Debian packages in `~/research/prs/pgclient`, linked in
+  `~/research/prs/pgbin`. **Two traps found:** the workspace's `default-members` are `client` and `common`, so a
+  plain `cargo test` (as verify.sh's `test` step and CI's test job) never runs `nice_api`'s or `nice_jobs`'
+  tests: server branches need `--workspace`; and `nice_common`'s integration tests compile to nothing without the
+  `database` feature (unified in by `--workspace`).
 
 ## Table of branches
 
@@ -36,8 +51,13 @@ Relay state; read with `README.md` (what "done" means) and `BRIEF-1.md`. Times U
 | 09 | `prs/midout-09-route-wire` | `893405bf` | 08 | midout/mod.rs, route.rs (base-64 arm, no `set_test_fault`), wire.rs (docs trimmed) | +631/−3 | `b09` 11:28–11:38 lint ok, workspace 267, gpu lib 300 (72 ign.), builds ok; `c09` clippy both device sets ok. No device test of its own (route runs on the card at 11) | drafted |
 | 10 | `prs/midout-10-dev-server` | `8187d960` | 09 | scripts/midout_coordinator.py, midout_audit.py, examples/midout_fields.rs, support/args.rs (doc), mod.rs, wire.rs (docs) | | `b10` 11:38–11:48 lint ok, 267, gpu lib 300, builds ok; `k10` (coord.sh) 11:48 smoke: work list, claim 200, canon, already_recorded, 204, niceonly 404, /status, audit rc 0 | drafted |
 | 11 | `prs/midout-11-client-mode` | `caeb1910` | 10 | client/src/midout_route.rs, midout_route/tests.rs (no base 65, no `mod local_api`), main.rs, bench.rs, client/Cargo.toml, Cargo.lock, common/Cargo.toml (`midout-fault`), client_api_async.rs, README.md (base 64), route.rs (`set_test_fault` narrow), coord.rs (`CLIENT_BASES = [64]`), wire.rs, mod.rs, coordinator/midout_fields docs | | `b11` 11:49–12:00 lint ok, 290 (incl. 4 e2e vs dev server), gpu lib 300, builds ok; `x11` client tests `--features gpu` 47, clippy `gpu,midout-fault` ok, `midout` tests with `gpu,midout-fault` 22; `r11` (real2.sh) 12:05–12:17 real client, release: field t=77777 CUDA 67.93 s, t=77778 Vulkan 61.97 s, both sampled checks equal, canon; empty run rc 0; audit ok | drafted |
+| 12 | `prs/midout-12-schema-queries` | `a70dc543` | 11 | schema/schema.sql, migration (no notes header; "see below" dropped), db_util/midout.rs, db_util/mod.rs (`midout`, `PgConnection`), midout/validate.rs, tests/midout_queries.rs (sentence naming the API dropped), mod.rs, coord.rs (doc paragraph), CHANGELOG line 1 | | `b12` 12:05–12:14 lint ok, gpu lib 311 (72 ign.), builds ok; `db12` schema loads, migration rc 0, dumps equal, but its tests ran WITHOUT the DB tests (see traps); `db12b` 13:00–13:07 schema/migration/dump ok; `--workspace` with DB 352 pass (47 ign., 10 binaries; midout_queries, claim_queries, search_caches, field_queue against PostgreSQL ran); common integration 4 | drafted |
+| 13 | `prs/midout-13-endpoints` | `e57d33a7` | 12 | api/src/midout.rs, main.rs, helpers.rs, field_queue.rs, CHANGELOG lines 2, 7–10, wire.rs/mod.rs/midout_queries.rs docs restored | | `b13` 12:19–12:24 lint ok, gpu lib 311, builds ok; `db13` (no --workspace; superseded); `db13b` 13:07–13:13 schema/migration/dump ok; `--workspace` with DB 357 pass (API `midout_endpoints_against_postgres` ran); common integration 4 | drafted |
+| 14 | `prs/midout-14-jobs` | `58c0090e` | 13 | db_util/midout_jobs.rs, cache.rs, job_state.rs, db_util/mod.rs, jobs/src/main.rs, jobs/Cargo.toml, Cargo.lock (`diesel`), jobs/tests/midout_pass.rs, CHANGELOG 3, 11–13 | | `b14` 12:30–12:35 lint ok, gpu lib 311, builds ok; `db14` superseded; `db14b` 13:13–13:20 schema/migration/dump ok; `--workspace` with DB 358 pass (11 binaries; `midout_pass_of_the_jobs_binary` ran); common integration 4 | drafted |
+| 15 | `prs/midout-15-insert-script` | `161bfa22` | 14 | scripts/insert_midout_fields.rs, tests/midout_insert_and_jobs.rs, client tests/local_api.rs (+`mod local_api`), mod.rs (`OPERATOR_NOTES` with "(64)", its test), migration notes header "(64)", coord.rs (`is_searched_by_clients`, `client_bases` test for [64]), CHANGELOG 4–5 | | `b15` 12:40–12:46 lint ok, gpu lib 313, builds ok; `db15` 12:46–12:55 `--workspace` with DB 364 pass (47 ign., 12 binaries; API, jobs, queries, insert tests ran), common integration 5; `st15` 12:55–13:00 insert script build, --help, inserts 10/12/13, refusals (overlap rc 1, base 68 rc 101), base 64 262,144 fields/100 chunks 11.7 s, local_api 3 pass with the stack | drafted |
+| 16 | `prs/midout-16-site` | `3626ce19` | 15 | web/index.html (= source), CHANGELOG 6 | | Rust tree = 15's. On ivory: prettier 3.3.3 --check ok (also main's), `node --check` of the module ok. The file is byte-equal to the source's, which S2 (harness) and S3A (Chromium + PostgREST screenshots) checked | drafted |
 
-01–08 are pushed to `fork` (new names; nothing force-pushed; 04 was pushed at 10:20:5x, about 30 s before its
+01–16 are pushed to `fork` (09–16 by runner 3, 11:39–13:20, each after its last check; chain 08→16 checked with `merge-base --is-ancestor`, one commit each). 01–08 are pushed to `fork` (new names; nothing force-pushed; 04 was pushed at 10:20:5x, about 30 s before its
 re-run of clippy `c04e` reported ok: its tree differs from the clippy-checked `8fb8d022` by doc lines only).
 Each branch is one fresh commit.
 
@@ -186,23 +206,17 @@ source's).
 
 ## What is left
 
-**Next: 09 (`prs/midout-09-route-wire`)**, from `prs/midout-08-bench` (`0d992089`). After 08, `gpu.rs` and
-`audit.rs` equal the source except `MAXPOP`'s "(the wide path must redo it)" (restore at 17); `midout_fields.rs`
-goes to 10. Then 10–19 as the design says. Device tests are needed again only from 17 (wide path); 09–16 are CPU,
-database and script branches (database tests: see BRIEF-1; `e2e-pg` on eventeo, never production).
-Runner 1's notes on 04 follow for reference. **Old next: 04 (one slice).** Start from `prs/midout-03-device-tops`. Following the map above, add to
-`gpu.rs` the source's `kernels`, `prep` (without `anc8_kernel`) and `post` modules, the slice path of `GpuJoin`
-(`with_width`, `queue_*`, `finish_group`, `check_slice`, `run_slice*`, `nice`), `DevCounts`, `Ticket`,
-`SliceHead`, the fault bits and the slice tests. Also add `audit.rs`'s slice-level part and `cubecl_join.rs`'s two
-`pub(crate)` constants, and restore the module docs and the `cpu.rs` `Counts` sentence. Delete 03's glue
-(`run_tops_dev`, `check_tops`, `cubecl_midout_device_tops_equal_host`). Without stops (08), sharing (06) or the
-`watch` field (05), each `self.stop`/`upto`/`shared` condition becomes unconditional or unshared. A useful check
-of 04: `git diff prs/midout-04… fork/dev/mo-server -- common/src/midout/gpu.rs` should contain only 05/06/07/08
-items. Then the device tests: tier (b) `cubecl_midout_*` and the 04 tests, on CUDA and Vulkan. The plan says
-**A4 also needs the RX 9070 XT at 64 lanes** (only the maintainer can grant demoux): record it as not run.
+**Next: 17 (`prs/midout-17-wide-slice`)**, from `prs/midout-16-site` (`3626ce19`), then 18 and 19: see "Runner
+3's notes for series B" below for the remaining diff (only series-B items are left after 16) and where the
+`gpu_wide.rs` seams are. 17–18 change device code: device tests on the RTX 3060 through CUDA and Vulkan (dev.sh,
+tbin.sh, chk2.sh as for 04–08; wgsl.sh for the wide lint lines; bench.sh-like for 19). After 18, re-run real.sh
+(or a base-65 variant: `midout_fields --base 65`) for the client on base 65, and db.sh/stack.sh are not needed
+(no server change in series B; the `OPERATOR_NOTES` "(64, then 65)" change at 18 must keep the migration header
+equal: run `cargo test -p nice_common --lib midout::tests`). At 19 the tree must equal `02b1916a`.
 
-Not yet decided, left to the next runner: whether the narrow `wgsl_dump_for_lint` test of 07 needs items that
-exist only after 06 (it compiles `anc8`; 07 comes after 06, so this is fine).
+Runner 1's notes on 04 (old, for reference): start from `prs/midout-03-device-tops`; add the source's `kernels`,
+`prep`, `post`, the slice path; delete 03's glue; device tests on CUDA and Vulkan; **A4 also needs the RX 9070 XT
+at 64 lanes** (only the maintainer can grant demoux): recorded as not run.
 
 ## Runner 3's notes for series B (17–19), not yet cut
 
@@ -229,6 +243,12 @@ still search it." (01 trimmed it), `cpu.rs` line 3 "(the device paths, `gpu` and
 `[[example]] midout_wide_bench`, `args.rs` doc and `midout_bench.rs` doc lines as the source. After 16 the
 remaining `git diff prs/midout-16-site 02b1916a` is exactly these (checked 11:40).
 
+**Open question for 17/18:** PR-PLAN-2's B2 lists "compact tops list" with the field work. The wide tops pipeline
+(`wtops5` → `wtops1` (compact records `tc`) → `wscan` → `wtops2` (`tps`) → `wtdigz`) looks like one path with no
+non-compact alternative in the source, so it probably cannot move to 18 by subtraction: read `queue_prep` (3487–3707)
+before deciding, and keep it whole in 17 if so (say so in 17's body). Shared parents (`wanc`) are likewise threaded
+through `queue_prep`; 04–06 show how to strip such a path (unshared arm only, `shared` argument added back later).
+
 **Cosmetic defect, left:** 11 and 12 carry one over-long doc line at the top of `wire.rs` ("…(`nice_client
 midout`): two endpoints of their own, beside" = 92 columns); 13 restores the source's wrapping.
 
@@ -244,6 +264,12 @@ bodies/prs-midout-NN-….md` (stacked PRs upstream need the parent branch upstre
 
 ## Log (newest first)
 
+- 13:21 runner 3 hands over. Source `dev/mo-server` still `02b1916a`, `origin/main` still `4c4432fa` (`git
+  ls-remote` 13:20). 09–16 cut, verified, pushed, bodies drafted; chain 08→16 checked. eventeo left on,
+  `keep-up.prs` kept (series not complete), no process of mine running; `e2e-pg` stopped again (I started it
+  12:14 for db.sh/stack.sh); my databases `prs_*` dropped, `nice_e2e`/`nice_known` never touched. `keep-up.director`
+  (not mine) exists there. On 09–11, `nice_api`/`nice_jobs` tests were not run (default-members trap; their code
+  is unchanged there and is linted); 12–15 ran them with `--workspace`.
 - 11:40 runner 3 (interim note): 09 verified and pushed to the fork; 10–16 cut locally (ivory worktree, branches
   `prs/midout-10…16`, pushed to eventeo's clone only), their runs queued on eventeo (`runs/q12.out`, `r11.out`).
 - 11:26 runner 3 started from 08. Source `dev/mo-server` still `02b1916a`, `origin/main` still `4c4432fa`.

@@ -43,7 +43,8 @@ this run from this branch's `schema.sql`).
 - `jobs/tests/midout_pass.rs` runs the jobs binary itself, incrementally and with `--full`, on base 64 with 20,000
   one-quantum fields in five chunks, 12,000 canons and 1,000 checks (every 97th disqualified), then 3,000 more
   (more than the 10,000-id margin), and compares the tables it writes with each other and with queries over the
-  middle-out tables. [DB14]
+  middle-out tables: passes. With the other database tests, `cargo test --release --workspace` with
+  `NICE_TEST_DATABASE_URL` passes 358 tests (47 ignored).
 - `just lint` is clean; `cargo test --release -p nice_common --features gpu --lib` passes 311 tests (72 ignored);
   `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 

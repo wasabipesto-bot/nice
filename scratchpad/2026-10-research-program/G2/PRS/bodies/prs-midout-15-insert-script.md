@@ -38,9 +38,22 @@ against a real local stack (API, jobs, PostgreSQL).
 On one Linux x86_64 machine (Rust 1.100.0), PostgreSQL 17 in a local container on 127.0.0.1 (databases made for
 these runs from this branch's `schema.sql`), API and jobs release builds (LTO off).
 
-- [ST15]
-- Database tests: [DB15]
-- `just lint` is clean; `cargo test --release -p nice_common --features gpu --lib` passes [GPU15] tests (72
+- The stack run: the insertion script built as rust-script builds it (a package around the script, release);
+  `--help` prints the operator's notes; bases 10 (`midout:0,1,0`), 12 and 13 (`midout:1,2,1`) inserted with
+  `--any-coordinate` (10, 12 and 13 fields); base 10 again refused ("overlaps the field [47, +6) of base 10",
+  nothing written); base 68 without `--any-coordinate` refused ("no client build searches base 68"); base 64
+  under its own coordinate without the flag inserted into a second database: 100 chunks, 262,144 fields in
+  11.7 s. Then the three `local_api` tests against `nice_api` on 127.0.0.1 over the small bases and the
+  `nice_jobs` binary: every field of bases 10, 12 and 13 searched through the API with the CPU reference and equal
+  to the brute force (69 found at base 10), the jobs run incrementally and with `--full`; the API killed and
+  restarted mid-run; the brute force against the CPU reference on bases 20 and 24: 3 passed (84 s).
+- Database tests: `cargo test --release --workspace` with `NICE_TEST_DATABASE_URL` passes 364 tests (47
+  ignored) in 12 binaries, among them `midout_insertion_and_jobs_against_postgres`, `midout_queries_against_postgres`,
+  the API's `midout_endpoints_against_postgres` and the jobs' `midout_pass_of_the_jobs_binary`;
+  `nice_common`'s integration tests with `--features database` pass (5). `schema.sql` and the base's schema plus
+  the migration give identical `pg_dump --schema-only`, and the migration's header equals `OPERATOR_NOTES`
+  (a unit test).
+- `just lint` is clean; `cargo test --release -p nice_common --features gpu --lib` passes 313 tests (72
   ignored); `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`.
 
 ### Not in this PR

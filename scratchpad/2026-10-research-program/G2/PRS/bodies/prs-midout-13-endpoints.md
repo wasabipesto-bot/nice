@@ -48,7 +48,9 @@ this run from this branch's `schema.sql`).
   order; each refusal row (unparsable and oversized bodies, a NUL in the telemetry, an unknown claim, another
   field, numbers outside the field or not nice, counters and slices, resubmission, a late canon, checks agreeing
   and disagreeing); a middle-out claim id on the old `/submit`; a write failing mid-transaction; the ERROR/WARN
-  lines; a missing canon. Without a database both endpoints answer 503. [DB13]
+  lines; a missing canon. Without a database both endpoints answer 503. With the earlier database tests:
+  `cargo test --release --workspace` with `NICE_TEST_DATABASE_URL` passes 357 tests (47 ignored), among them
+  `midout_endpoints_against_postgres`, `midout_queries_against_postgres` and `field_queue_against_postgres`.
 - `just lint` is clean; `cargo test --release -p nice_common --features gpu --lib` passes 311 tests (72 ignored);
   `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - A full client run against this API is in the insertion script's pull request (its stack test).
