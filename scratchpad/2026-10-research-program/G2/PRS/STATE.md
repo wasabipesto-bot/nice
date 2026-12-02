@@ -1,0 +1,151 @@
+# The pull-request series: state of the cut
+
+Relay state; read with `README.md` (what "done" means) and `BRIEF-1.md`. Times UTC.
+
+- **Source of truth:** fork `dev/mo-server` at **`02b1916a`** (checked 08:57 and again at hand-over, see the log).
+- **Base:** `origin/main` at **`4c4432fa`** (merge base of the source; unchanged at 08:57).
+- **Worktrees:** ivory `~/projects/nice/.worktrees/prs` (git surgery only, no builds); eventeo
+  `~/projects/nice/.worktrees/prs` (builds), target `~/research/t/prs`, hold file `~/research/keep-up.prs`.
+- **eventeo scripts:** `~/research/prs/verify.sh REF TAG [STEPS]` (CPU verification: `lint` = `just lint`;
+  `test` = workspace `cargo test --locked --release --no-fail-fast`; `gputest` = `cargo test --locked --release -p
+  nice_common --features gpu --lib` (CI's CUDA host-test job); `build` = `nice_client` with `gpu` and with
+  `gpu,cubecl-spirv`). Logs and `rc.txt` per run in `~/research/prs/runs/TAG/`. Release builds there run with LTO
+  off and 16 codegen units (as every earlier device run on that box): same code, faster build; CI's own LTO build
+  is not reproduced. Not run on eventeo: CI's `cubecl-metal` build (macOS only) and the cross targets.
+
+## Table of branches
+
+| # | branch | head | parent | files | +/− lines | run on it, where | body |
+|---|---|---|---|---|---|---|---|
+| — | base `origin/main` | `4c4432fa` | — | — | — | eventeo: see log (baseline counts) | — |
+
+(rows are added as each branch is cut and verified)
+
+## Design of the cut
+
+Every file of `git diff --stat 4c4432fa 02b1916a` (50 files, +28,201/−101) is assigned below. Each branch adds one
+discrete change, in the order of `G2/PR-PLAN-2.md` (its two open questions taken at their defaults: four stacked
+device pieces; base 65 after base 64), with the server as the pieces README item 1 names.
+
+**Rules applied to every branch** (so that "nothing refers to a later branch" holds):
+1. A file shared by several branches is written at each branch as the source's file **minus** the parts of later
+   branches: whole items (functions, kernels, constants, tests, struct fields) are removed, never rewritten. The
+   last branch that touches a file makes it byte-equal to the source.
+2. Docs and comments that name a later branch's module, feature, endpoint or base are trimmed at the earlier
+   branch (the sentence is dropped or cut short) and restored by the branch that adds the thing named.
+3. Values that depend on a later branch take their value at that point: `coord::CLIENT_BASES` is `[64]` until
+   series B's field branch makes it `[64, 65]`; `route.rs` has no base-65 arm until then.
+4. `Cargo.toml` features and `[[example]]` entries arrive with their first user; `Cargo.lock` lines with their
+   dependency (`signal-hook-registry` with the client mode; `diesel` dev-dependency of `nice_jobs` with the jobs).
+5. CHANGELOG lines: the source has lines only for the server (13 lines); each goes to the branch that makes the
+   change it describes. No line is invented for a branch whose change has none in the source.
+
+**Order deviation from PR-PLAN-2 (decided here):** the development server (plan's A11) comes **before** the client
+mode (A10), because the client mode's tests run against it (`client/src/midout_route/tests.rs` starts
+`scripts/midout_coordinator.py`); A10 before A11 would refer forward. Everything else is the plan's order.
+
+### Series A (base 64)
+
+| # | branch | change | files and parts |
+|---|---|---|---|
+| 01 | `prs/midout-01-coord` | the field coordinate (no row, no wire) | `common/src/midout/coord.rs` (whole; `CLIENT_BASES = [64]`, docs trimmed of server/wire), `midout/mod.rs` (module docs reduced to `coord`; tier (a) only), `common/src/lib.rs` (`pub mod midout`) |
+| 02 | `prs/midout-02-cpu-reference` | the exact CPU reference, against brute force | `midout/arith.rs`, `mask.rs`, `cpu.rs` (whole; docs naming `gpu`/`gpu_wide` trimmed), `mod.rs` (+`arith`, `cpu`, `mask`, re-exports, tier (c) paragraph as far as it concerns the CPU), `common/Cargo.toml` (feature `midout-box-tests`, used by `cpu.rs`'s long tests) |
+| 03 | `prs/midout-03-device-tops` | base 64 on the device: tops | `midout/gpu.rs` part: module `dtops`, the host tops (`mul_wide`…`slice_tops`, `SliceTops`, `top_cert_b64*`), what of `GpuJoin` runs the tops stage alone, tests `top_cert_b64_equals_the_reference`, `slice_tops_equal_the_reference_units` and a device test of tops against the CPU; `mod.rs` (+`gpu`) |
+| 04 | `prs/midout-04-device-slice` | one slice: parents, main kernel, expansion, check, accounts, per-lane counts, faults | `gpu.rs` modules `kernels`, `prep` (without `anc8_kernel`), `post`; `GpuJoin` slice path (`run_slice_dev*`, `queue_*`, `finish_group`, `check_slice`, `nice`, `run_slice`), `Caps`, `DevCounts`, `PrefilterForm`; fault bits; tests on slices and faults; `midout/audit.rs` (whole: fault tests, parity sweep; tier (c) parts behind `midout-box-tests`); `common/src/cubecl_join.rs` (`CHECK_CUBES`, `RAN_WORDS` `pub(crate)`) |
+| 05 | `prs/midout-05-device-field` | a whole field: groups of 128 slices, the sampled CPU check | `gpu.rs`: `GpuOptions`, `sample_threads`, `SAMPLE_THREADS_MAX`, `gated_words`, `gated_list`, `cpu_slice`, `sample_compare`, `search_field`, `search_field_groups`, `field_run`, `FieldTiming`; field tests (`group128_equals_group1_and_cpu`, `field_only_defect_is_loud`, `check_input_defect_is_loud`, `field_485_equals_496_slice_by_slice`, `counter_wrap…`, `transpose_bit…` where they need a field) |
+| 06 | `prs/midout-06-shared-parents` | parents shared across digit 8 | `gpu.rs`: `anc8_kernel`, `AncLists`, `ANC_*`, `build_anc`, `set_parent_sharing`, `parent_sharing_last`, `anc_for`, the shared arm of `queue_dev_prep`; tests `field_parent_sharing_is_exact_and_loud`, `cubecl_midout_shared_parents_slice_part_equals_cpu` |
+| 07 | `prs/midout-07-kernel-lint` | lint and CI steps for the narrow kernels | `.github/workflows/gpu-parity.yml` (narrow `--require`s, the second `wgsl_dump_for_lint`, the Metal job's 45 min), `scripts/wgsl-lint.py` (whole), `gpu.rs` test `wgsl_dump_for_lint` |
+| 08 | `prs/midout-08-bench` | the bench examples | `common/examples/midout_bench.rs`, `midout_fields.rs`, `support/args.rs` (base-64 parts if it serves the wide bench too); `Cargo.toml` feature `midout-bench`, `[[example]] midout_bench`; `gpu.rs` items behind `midout-bench` (`search_field_part`, `time_field_part`, `time_field`, timing stop) |
+| 09 | `prs/midout-09-route-wire` | route and wire (library side of the mode) | `midout/route.rs` (base-64 arm only), `midout/wire.rs` (docs trimmed of the API and the server); `mod.rs` (+`route`, `wire`) |
+| 10 | `prs/midout-10-dev-server` | the development server and its audit (plan's A11) | `scripts/midout_coordinator.py`, `scripts/midout_audit.py` (base 65 parts as the source has them if they are data-only; else trimmed) |
+| 11 | `prs/midout-11-client-mode` | the client mode `nice_client midout` (plan's A10) | `client/src/midout_route.rs`, `midout_route/tests.rs` (without `mod local_api` and base-65 cases), `client/src/main.rs`, `bench.rs`, `client/Cargo.toml`, `Cargo.lock` (`signal-hook-registry`), `common/Cargo.toml` feature `midout-fault`, `common/src/client_api_async.rs`, `README.md` (base 64 wording) |
+| 12 | `prs/midout-12-schema-queries` | server: tables and queries | `schema/migrations/2026-12-02_midout.sql` (without the operator-notes header), `schema/schema.sql`, `common/src/db_util/midout.rs`, `db_util/mod.rs` (`midout`, `PgConnection`), `midout/validate.rs`, `common/tests/midout_queries.rs`, `mod.rs` (+`validate`); CHANGELOG line 1 |
+| 13 | `prs/midout-13-endpoints` | server: `GET /claim/midout`, `POST /submit/midout` | `api/src/midout.rs`, `api/src/main.rs`, `helpers.rs`, `field_queue.rs`; CHANGELOG lines 2, 7–10; `wire.rs` docs naming the API restored |
+| 14 | `prs/midout-14-jobs` | server: the jobs' skip and midout pass | `common/src/db_util/midout_jobs.rs`, `cache.rs`, `job_state.rs`, `db_util/mod.rs` (`midout_jobs`), `jobs/src/main.rs`, `jobs/Cargo.toml`, `Cargo.lock` (`diesel`), `jobs/tests/midout_pass.rs`; CHANGELOG lines 3, 11–13 |
+| 15 | `prs/midout-15-insert-script` | server: insertion script, operator notes, the client loop against a local stack | `scripts/insert_midout_fields.rs`, `common/tests/midout_insert_and_jobs.rs`, `mod.rs` (`OPERATOR_NOTES` and its test), the migration's notes header, `client/src/midout_route/tests/local_api.rs` (+`mod local_api`); CHANGELOG lines 4–5 |
+| 16 | `prs/midout-16-site` | the site | `web/index.html`; CHANGELOG line 6 |
+
+### Series B (base 65)
+
+| # | branch | change | files and parts |
+|---|---|---|---|
+| 17 | `prs/midout-17-wide-slice` | the wide device path, one slice, its own check kernel | `midout/gpu_wide.rs` part (modules `wk`, `wp`, `WideJoin` slice path, slice and fault tests); `mod.rs` (+`gpu_wide`) |
+| 18 | `prs/midout-18-wide-field` | wide fields and base 65 in the mode | rest of `gpu_wide.rs` (fields, accounts, sampled check, shared parents, compact tops); `route.rs` base-65 arm; `CLIENT_BASES = [64, 65]`; base-65 tests and docs restored everywhere (client tests, README, coordinator if trimmed); wide lint lines of `gpu-parity.yml` and the third `wgsl_dump_for_lint` |
+| 19 | `prs/midout-19-wide-bench` | the wide bench | `common/examples/midout_wide_bench.rs`, `[[example]] midout_wide_bench`; after this branch the tree must equal `dev/mo-server` |
+
+### `gpu.rs` in detail (source line numbers at `02b1916a`; a copy is easy: `git show 02b1916a:common/src/midout/gpu.rs`)
+
+| source lines | item | branch |
+|---|---|---|
+| 1–72 | module docs | 03 writes a tops-only version (tops row of the table, Top and top-record layouts, account); 04 restores the source's (all rows, every layout) |
+| 73–112 | `#![allow(…)]` | 03, whole |
+| 114–127 | imports | each branch the subset it uses (03: `key_digits`, `TOP_REC_WORDS`, `Result/anyhow/ensure`, `Handle`, `Mutex`) |
+| 128–131, 133, 138–147, 166–176 (`A_T*`), 195, 201–202 | `M`, `NROOT`, `ROOTS`, `MASK60`, `NT`, `MAXPOP`, tops account words, `ACC_WORDS`, `TOPS_CUBES` | 03 |
+| 134–137, 148–165, 177–194, 196–200, 203–206 | `FILL`, `PMAX`, `SLAB`, `SLW`, counters `C_*`, the other `A_*`, `STAT_WORDS`, `EXPAND_CUBES`, `NICE_*` | 04 |
+| 207–920 | `mod kernels` (`g2_kernel`) | 04 |
+| 921–1448 | `mod prep` | 04, except `anc8_kernel` (998–1087) → 06 |
+| 1449–1920 | `mod post` (expansion, prefilter, `done_kernel`, `toprec_kernel`) | 04 |
+| 1921–2306 | `mod dtops` | 03, whole |
+| 2307–2546 | host tops (`mul_wide` … `slice_tops`, `SliceTops`, `depth4_roots`) | 03, whole |
+| 2548–2611 | `Caps`, `PrefilterForm` | 03, whole (deliberate: the capacity struct arrives whole with the driver; its prefilter field is read from 04 on) |
+| 2612–2648 | `DevCounts` | 04 |
+| 2650–2706 | `SliceBufs`, `Ticket`, `SliceHead`, `DevPrep` | 03: `SliceBufs`, `DevPrep` without `h2n`; 04 the rest (+`h2n`) |
+| 2697–2709 | `AncLists`, `ANC_LISTS`, `ANC_CAP` | 06 |
+| 2711–2778 | `struct GpuJoin` | 03: `client, caps, g_tdig, histh, lcnt, top_rec, tm, thm, tv, l5, l5cur`; 04: all but `watch` (05), `stop` (08), `share8`, `anc` (06) |
+| 2780–2842 | fault bits `F_*` | 04 (`F_SKIP_ANC`, `F_ANC_SPLIT` → 06; `F_PF_FIELD`, `F_CHECK_N`? → check which test uses each) |
+| 2899–3007 | `new`, `with_width` | 03: `new` = `with_width(None)` minus everything but the plane-width check and the tops buffers; 04: the source's |
+| 3008–3020 | `set_timing_stop` (cfg `midout-bench`) | 08 |
+| 3021–3120 | `set_parent_sharing`, `build_anc`, `parent_sharing_last`, `anc_for` | 06 |
+| 3126–3128 `upto`, every `self.stop` condition | timing stops | 08 (until then launches are unconditional) |
+| 3194–3354 | `queue_dev`, `queue_dev_prep` | 03: `queue_dev_prep(pip)` = tops part only, no stop conditions, `0u32` for `self.fault`, `(pip >> 6) as u32` without `F_CHECK_N`; 04: + parents (unshared), faults; 06: the `shared` argument |
+| 3356–3499 | `run_slice_dev`, `run_slice_dev_with` | 04 (`shared` argument → 06) |
+| 3500–4118 | `queue_prep`, `queue_parents`, `queue_batch`, `queue_check`, `finish_group`, `check_slice`, `nice`, `run_slice` | 04 (`watch` parts of `finish_group` → 05) |
+| 4120–4482 | `GpuOptions`, sampled check, `search_field*` | 05 (`search_field_part`, `time_field*` → 08) |
+| 4484–4725 | `field_run`, `FieldTiming` | 05 (sharing arm → 06; stop arms → 08) |
+| 4727–4730 | `mod audit` (`audit.rs`) | 04 |
+| tests | `top_cert_b64_equals_the_reference`, `slice_tops_equal_the_reference_units` | 03 |
+| tests | `cubecl_midout_check_rebuilds_the_survivors`, `expansion_bits_profile`, `slices_equal_cpu`, `cubecl_midout_slice_part_equals_cpu`, `gpu_slices_equal_cpu`, `transpose_bit…`, `counter_wrap…` | 04 (unless they need `search_field`: then 05) |
+| tests | `group128_equals_group1_and_cpu`, `field_only_defect_is_loud`, `check_input_defect_is_loud`, `field_485_equals_496_slice_by_slice` | 05 |
+| tests | `field_parent_sharing_is_exact_and_loud`, `cubecl_midout_shared_parents_slice_part_equals_cpu` | 06 |
+| tests | `wgsl_dump_for_lint` | 07 |
+
+**`audit.rs` is split too** (its tests: `audit_slices`, `cuda_client`, `audit_sweep`, `audit_tops_scan`,
+`audit_faults`, `cubecl_midout_timing_stop_is_refused`, `cubecl_midout_faults_are_loud`, `accounts_faults_are_loud`,
+`coord_slices_partition_sampled`, `audit_coord_slices_partition`, `audit_key_and_group_independence`,
+`audit_oom_is_loud`, `audit_group_vs_single`): to 04 whatever runs on `run_slice*`; to 05 whatever needs
+`search_field`/groups (`audit_group_vs_single`, `audit_key_and_group_independence`, probably `audit_oom_is_loud`);
+`cubecl_midout_timing_stop_is_refused` to 08. Check each by what it calls. Fault bits used only by field tests
+(`F_CHECK_N`, `F_PF_FIELD`, `F_CNT_WRAP`?) go with them; check with `grep -n F_X gpu.rs audit.rs`.
+
+**Glue that exists only on branch 03** (not in the source; 04 deletes it, its test being replaced by the source's
+`slices_equal_cpu`, which asserts device tops = host tops on every slice it runs): `GpuJoin::run_tops_dev` (tops,
+prefilter masks and segment bounds read back after the account check), `GpuJoin::check_tops` (the tops block of
+`check_slice`), test `cubecl_midout_device_tops_equal_host` (tier (b): slices 712012851, 712012850 (same 64-slice
+group), 712012915 (next group); tops, masks, prefilter masks and `tseg` equal to `slice_tops`).
+
+**Docs trimmed on an early branch, to restore later** (rule 2): `coord.rs` (01: "The device paths still search
+it."; the last module-doc paragraph on `midout_bases`/`midout_fields` → 12; `CLIENT_BASES` and
+`is_searched_by_clients` + test `client_bases` → 11 adds `CLIENT_BASES = [64]`, 15 adds `is_searched_by_clients`
+and its test with `[64]`, 18 makes both `[64, 65]`); `cpu.rs` (02: line 3 "(the device paths, `gpu` and
+`gpu_wide`)" → 17; `Counts` doc "(`gpu::audit`) compare a device's" → 04; box test doc "The sampled check's CPU
+slice" → 05); `mask.rs` (02: the two-word sentence naming `gpu_wide` → 17); `mod.rs` (grows per branch to the
+source's).
+
+## What is left
+
+Everything from branch 01 on (see the log).
+
+## Commands
+
+Verify item 1 (on ivory, after `git fetch fork`): `git diff --quiet fork/dev/mo-server fork/prs/midout-19-wide-bench
+&& echo equal`, and the chain: for each branch, `git merge-base --is-ancestor` of its parent.
+
+Open the series (only on the maintainer's word; each against the one before, the first against `main`):
+`gh pr create -R wasabipesto/nice --head wasabipesto-bot:prs/midout-NN-… --base <parent> --title … --body-file
+bodies/prs-midout-NN-….md` (stacked PRs upstream need the parent branch upstream; until then open each against
+`main` in order and rebase by merge as each merges).
+
+## Log (newest first)
+
+- 08:57 started; source `02b1916a`, base `4c4432fa`; worktrees made; eventeo hold file touched; baseline
+  verification of `4c4432fa` started on eventeo 08:59 (`runs/base`).

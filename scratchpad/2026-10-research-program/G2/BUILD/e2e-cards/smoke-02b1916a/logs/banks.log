@@ -1,0 +1,33 @@
+2026-12-02T09:01:44.046
+== bank A (5 claims, for the Vulkan checks)
+{"t": "2026-12-02T09:01:44.141", "status": 200, "ctype": "application/json", "body": "{\"claim_id\":1000000000000000,\"base\":64,\"range_start\":37778931862957161709568,\"range_end\":37779075978145237
+{"t": "2026-12-02T09:01:44.145", "status": 200, "ctype": "application/json", "body": "{\"claim_id\":1000000000000001,\"base\":64,\"range_start\":37779075978145237565440,\"range_end\":37779220093333313
+{"t": "2026-12-02T09:01:44.150", "status": 200, "ctype": "application/json", "body": "{\"claim_id\":1000000000000002,\"base\":64,\"range_start\":37779220093333313421312,\"range_end\":37779364208521389
+{"t": "2026-12-02T09:01:44.155", "status": 200, "ctype": "application/json", "body": "{\"claim_id\":1000000000000003,\"base\":64,\"range_start\":37779364208521389277184,\"range_end\":37779508323709465
+{"t": "2026-12-02T09:01:44.159", "status": 200, "ctype": "application/json", "body": "{\"claim_id\":1000000000000004,\"base\":64,\"range_start\":37779508323709465133056,\"range_end\":37779652438897540
+-- age: UPDATE midout_fields SET last_claim_time = last_claim_time - interval '61 minutes' WHERE last_claim_time IS NOT NULL
+UPDATE 5
+== bank C (1 claim, for the crafted check)
+{"t": "2026-12-02T09:01:44.842", "status": 200, "ctype": "application/json", "body": "{\"claim_id\":1000000000000005,\"base\":64,\"range_start\":37778931862957161709568,\"range_end\":37779075978145237
+-- age: UPDATE midout_fields SET last_claim_time = last_claim_time - interval '61 minutes' WHERE last_claim_time IS NOT NULL
+UPDATE 5
+ id | check_level |        last_claim_time        
+----+-------------+-------------------------------
+  1 |           0 | 2026-12-02 08:00:44.83706+00
+  2 |           0 | 2026-12-02 06:59:44.142321+00
+  3 |           0 | 2026-12-02 06:59:44.146921+00
+  4 |           0 | 2026-12-02 06:59:44.15169+00
+  5 |           0 | 2026-12-02 06:59:44.156162+00
+(5 rows)
+
+        id        | field_id |          claim_time           
+------------------+----------+-------------------------------
+ 1000000000000000 |        1 | 2026-12-02 09:01:44.136033+00
+ 1000000000000001 |        2 | 2026-12-02 09:01:44.142321+00
+ 1000000000000002 |        3 | 2026-12-02 09:01:44.146921+00
+ 1000000000000003 |        4 | 2026-12-02 09:01:44.15169+00
+ 1000000000000004 |        5 | 2026-12-02 09:01:44.156162+00
+ 1000000000000005 |        1 | 2026-12-02 09:01:44.83706+00
+(6 rows)
+
+2026-12-02T09:01:46.037

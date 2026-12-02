@@ -1,0 +1,20 @@
+START i4_cuda3060 2026-12-02T09:24:59.188 bin=nice_client_cuda md5=1426af3e args=[midout --api-base http://127.0.0.1:18700 --username smoke-cuda3060 --gpu-backend cubecl-cuda --gpu-device 1 --repeat]
+[2026-12-02T09:24:59Z INFO  nice_client::midout_route] Nice Client v3.4.9-dev started in midout mode: API http://127.0.0.1:18700, device NVIDIA GeForce RTX 3060
+[2026-12-02T09:24:59Z INFO  nice_client::midout_route] middle-out: claim 1000000000000015 base 64 fields t [9, 10) v [37780228899649844412416, +144115188075855872)
+[2026-12-02T09:26:07Z INFO  nice_client::midout_route] middle-out: claim 1000000000000015 searched in 67.56 s: survivors 48235182004 checked 1385221964 slices 4096 nice []
+[2026-12-02T09:26:07Z INFO  nice_client::midout_route] middle-out: claim 1000000000000016 base 64 fields t [10, 11) v [37780373014837920268288, +144115188075855872)
+[2026-12-02T09:26:07Z INFO  nice_client::midout_route] middle-out: claim 1000000000000015 recorded (submission 12, canon)
+[2026-12-02T09:27:07Z INFO  nice_client::midout_route] middle-out: claim 1000000000000016 searched in 60.88 s: survivors 48211944776 checked 1384640909 slices 4096 nice []
+[2026-12-02T09:27:07Z INFO  nice_client::midout_route] middle-out: claim 1000000000000017 base 64 fields t [11, 12) v [37780517130025996124160, +144115188075855872)
+[2026-12-02T09:27:07Z WARN  nice_common::client_api_async] middle-out: submission of claim 1000000000000016: network error (connection): error sending request for url (http://127.0.0.1:18700/submit/midout); retrying in 1 s (attempt 1)
+[2026-12-02T09:27:07Z WARN  nice_common::client_api_async] middle-out: the claim: network error (connection): error sending request for url (http://127.0.0.1:18700/claim/midout); retrying in 1 s (attempt 1)
+[2026-12-02T09:27:08Z WARN  nice_common::client_api_async] middle-out: the claim: network error (connection): error sending request for url (http://127.0.0.1:18700/claim/midout); retrying in 2 s (attempt 2)
+[2026-12-02T09:27:08Z WARN  nice_common::client_api_async] middle-out: submission of claim 1000000000000016: network error (connection): error sending request for url (http://127.0.0.1:18700/submit/midout); retrying in 2 s (attempt 2)
+[2026-12-02T09:27:10Z WARN  nice_common::client_api_async] middle-out: the claim: network error (connection): error sending request for url (http://127.0.0.1:18700/claim/midout); retrying in 4 s (attempt 3)
+[2026-12-02T09:27:10Z WARN  nice_common::client_api_async] middle-out: submission of claim 1000000000000016: network error (connection): error sending request for url (http://127.0.0.1:18700/submit/midout); retrying in 4 s (attempt 3)
+[2026-12-02T09:27:14Z WARN  nice_common::client_api_async] middle-out: the claim: network error (connection): error sending request for url (http://127.0.0.1:18700/claim/midout); retrying in 8 s (attempt 4)
+[2026-12-02T09:27:14Z WARN  nice_common::client_api_async] middle-out: submission of claim 1000000000000016: network error (connection): error sending request for url (http://127.0.0.1:18700/submit/midout); retrying in 8 s (attempt 4)
+[2026-12-02T09:27:22Z INFO  nice_client::midout_route] middle-out: claim 1000000000000016 recorded (submission 13, canon)
+[2026-12-02T09:27:23Z WARN  nice_client::midout_route] middle-out: stop signal 15; finishing the submission in flight, then exiting
+[2026-12-02T09:27:23Z INFO  nice_client::midout_route] middle-out: no submission in flight; exiting
+END i4_cuda3060 2026-12-02T09:27:23.304 rc=143 wall=144064 ms

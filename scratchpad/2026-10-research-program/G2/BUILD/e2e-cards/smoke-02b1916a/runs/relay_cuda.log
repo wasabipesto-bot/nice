@@ -1,0 +1,13 @@
+2026-12-02T09:13:33.547 relay listening 127.0.0.1:18701 -> 127.0.0.1:18700, 0 banked claims
+2026-12-02T09:13:34.895 GET /claim/midout 200 13.533ms req=0B resp=173B api body={"claim_id":1000000000000006,"base":64,"range_start":37778931862957161709568,"range_end":37779075978145237565440,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-02T09:13:34.909 GET /claim/midout 200 4.181ms req=0B resp=173B api body={"claim_id":1000000000000007,"base":64,"range_start":37779075978145237565440,"range_end":37779220093333313421312,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-02T09:14:49.141 POST /submit/midout 200 12.157ms req=1064B resp=36B api
+2026-12-02T09:14:49.142 GET /claim/midout 200 12.774ms req=0B resp=173B api body={"claim_id":1000000000000008,"base":64,"range_start":37779220093333313421312,"range_end":37779364208521389277184,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-02T09:15:49.885 GET /claim/midout 200 11.237ms req=0B resp=173B api body={"claim_id":1000000000000009,"base":64,"range_start":37779364208521389277184,"range_end":37779508323709465133056,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-02T09:15:49.884 POST /submit/midout 200 11.998ms req=1073B resp=36B api
+2026-12-02T09:16:51.087 GET /claim/midout 200 12.863ms req=0B resp=173B api body={"claim_id":1000000000000010,"base":64,"range_start":37779508323709465133056,"range_end":37779652438897540988928,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-02T09:16:51.088 POST /submit/midout 200 14.311ms req=1072B resp=36B api
+2026-12-02T09:17:52.486 GET /claim/midout 200 72.136ms req=0B resp=173B api body={"claim_id":1000000000000011,"base":64,"range_start":37779652438897540988928,"range_end":37779796554085616844800,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-02T09:17:52.486 POST /submit/midout 200 104.491ms req=1071B resp=36B api
+2026-12-02T09:18:54.279 POST /submit/midout 200 6.996ms req=1064B resp=36B api
+2026-12-02T09:18:54.280 GET /claim/midout 200 11.849ms req=0B resp=173B api body={"claim_id":1000000000000012,"base":64,"range_start":37779796554085616844800,"range_end":37779940669273692700672,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
