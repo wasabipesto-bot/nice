@@ -4,6 +4,18 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-02, 05:50 UTC: LEAN7 done: `Niceness.conj7` proved in Lean and independently checked
+
+- The checker's hand-back (`LEAN7/CHECK.md`): own build; dependency byte-identical to its own fresh clone at
+  `7eb2feab`; `#print axioms` on 17 lemmas; `leanchecker` on every module of Conj7 and of his package, exit 0; not
+  vacuous above base 100. Not completed: `leanchecker --fresh` (Mathlib too), 50-minute timeout.
+- Definition of done met. Recorded: `EXPERIMENTS.md` LEAN7.1; `LEAN7/README.md`; DAN12 row 7 "closed"; ledger;
+  `DAN12/FOR-DAN.md`; the Claude doc (rev 17); package README (the checker's three notes). eventeo's
+  `keep-up.lean7` removed (`keep-up.e2e` holds it for S3b); `~/research/lean7` there is 23 GB and may be deleted.
+- The two-hourly task is renamed and now covers the build only. The daily routine's prompt still describes
+  LEAN7 as an effort: to be shortened at the next rewrite; `LEAN7/README.md` says "done" at its top.
+- Timeline of the proof: user's word 03:40; formaliser 03:46–04:42; my rebuild 04:47; checker 04:44–05:48.
+
 ## 2026-12-02 (cycle 23 of the new director; routine fired 05:41 UTC)
 
 - **Reconcile:** no research instances; December research $0.00; credit $34.85. No open non-draft pull request
