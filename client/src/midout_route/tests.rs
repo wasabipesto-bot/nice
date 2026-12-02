@@ -1215,3 +1215,6 @@ fn a_server_without_the_endpoint_is_one_clear_error() {
         "{e:#}"
     );
 }
+
+#[cfg(unix)]
+mod local_api;
