@@ -119,7 +119,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 <header>
   <h1>The middle-out join: one field from claim to submit, beside today's overlap join</h1>
-  <p class="sub">Branch <code>dev/mo-mode</code> at <code>90d58d81</code> (fork, 2026-11-29, with the soundness checks of that day; worktree <code>~/projects/nice/.worktrees/mo-merge</code>, branch <code>dev/mo-merge-1129</code>, the same commit). The left two lanes are the middle-out join's path for one base-64 field (4,096 slices): the client mode <code>nice_client midout</code> and the development server on the left, the device kernels of one slice in the middle. The right lane is v3.4.8's GPU overlap join (<code>origin/main</code> at <code>974d7194</code>), placed beside the middle-out stage it corresponds to; dotted grey links mark the correspondence. Click any shape for why it exists, how it connects, what it costs, which check guards it and its file:line. Bars show each stage's share of a slice's time: RX 9070 XT for the middle-out lane (the RTX 3080's numbers are in the panel), a derived 3080 profile for the overlap lane (hatched). Prose version: <code>DESIGN.md</code> beside this folder.</p>
+  <p class="sub">Branch <code>dev/mo-server</code> at <code>09f1c641</code> (fork, 2026-12-02: <code>dev/mo-mode</code> <code>7f210a01</code>, <code>main</code> <code>4c4432fa</code> merged in, and the server side; worktree <code>~/projects/nice/.worktrees/mo-server</code>). The left two lanes are the middle-out join's path for one base-64 field (4,096 slices): the client mode <code>nice_client midout</code> on the left, the device kernels of one slice in the middle. The band at the bottom is the server: the claim, the search above, the submission, the scheduled jobs and the site, over the midout tables. The right lane is v3.4.8's GPU overlap join (<code>origin/main</code> at <code>4c4432fa</code>, the same join code as <code>974d7194</code>), placed beside the middle-out stage it corresponds to; dotted grey links mark the correspondence. Click any shape for why it exists, how it connects, what it costs, which check guards it and its file:line. Bars show each stage's share of a slice's time: RX 9070 XT for the middle-out lane (the RTX 3080's numbers are in the panel), a derived 3080 profile for the overlap lane (hatched). Prose version: <code>DESIGN.md</code> beside this folder.</p>
 </header>
 
 <div class="toolbar">
@@ -151,11 +151,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="canvas"><svg id="diagram" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="process map of the middle-out join"></svg></div>
   <aside id="panel"><div id="ph">
     <div class="title">How to read this</div>
-    <p><b>Colour</b> is where a piece runs: <span style="color:var(--host)">host (the client's driver thread)</span>, <span style="color:var(--dev)">device kernels</span>, <span style="color:var(--cpu)">the CPU reference on a host thread</span>, <span style="color:var(--coord)">the development server and the wire</span>, and <span style="color:var(--old)">today's overlap join</span>. A <span style="color:var(--reuse)">gold REUSED badge</span> marks production code used unchanged; everything else in the two left lanes is new.</p>
+    <p><b>Colour</b> is where a piece runs: <span style="color:var(--host)">host (the client's driver thread)</span>, <span style="color:var(--dev)">device kernels</span>, <span style="color:var(--cpu)">the CPU reference on a host thread</span>, <span style="color:var(--coord)">the server side (the API, its tables and jobs, or the development server) and the wire</span>, and <span style="color:var(--old)">today's overlap join</span>. A <span style="color:var(--reuse)">gold REUSED badge</span> marks production code used unchanged; everything else in the two left lanes is new.</p>
     <p><b>Shape</b> is role: rounded box = step; hexagon = decision; double rounded box with ⟳ = loop; box with a top bar and cut corners = device kernel; curved box = data built once and kept.</p>
-    <p><b>Badges</b> give how often a piece runs: <b>PROC</b> once per process, <b>FIELD</b> once per field, <b>/64</b> once per 64 slices, <b>SLICE</b>, <b>BATCH</b>, <b>GROUP</b> (128 slices in the client mode, 16 in the benches). <b>ACC</b> marks a piece that writes an execution account, <b>CHECKS</b> one that compares them.</p>
+    <p><b>Badges</b> give how often a piece runs: <b>PROC</b> once per process, <b>FIELD</b> once per field, <b>/64</b> once per 64 slices, <b>SLICE</b>, <b>BATCH</b>, <b>GROUP</b> (128 slices in the client mode, 16 in the benches); on the server <b>BASE</b> once per base and <b>JOBS</b> once per scheduled jobs run. <b>ACC</b> marks a piece that writes an execution account, <b>CHECKS</b> one that compares them.</p>
     <p><b>Bars</b> are the share of a slice's time (stage totals, drawn on the stage's main shape). The RX 9070 XT profile was measured by cumulative timing stops on field 77777; its tops and parents ran off the operating point (the card idles on those stages alone), so those two are too high and the main kernel's share too low. Overlap-lane shares are derived, not measured per stage.</p>
-    <p>Line numbers are into <code>dev/mo-mode</code> at <code>90d58d81</code> for the middle-out lanes, and <code>origin/main</code> at <code>974d7194</code> for the overlap lane; each was checked by printing the line.</p>
+    <p>Line numbers are into <code>dev/mo-server</code> at <code>09f1c641</code> for the middle-out lanes and the server, and <code>origin/main</code> at <code>4c4432fa</code> for the overlap lane; each was checked by printing the line (<code>tools/check_refs.py</code>).</p>
   </div></aside>
 </div>
 
@@ -177,20 +177,22 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <script>
 // ---------------------------------------------------------------- data
-// refs: [path, line, identifier on that line, repo] ; repo 'mo' = dev/mo-mode 90d58d81, 'main' = origin/main 974d7194
+// refs: [path, line, identifier on that line, repo] ; repo 'mo' = dev/mo-server 09f1c641, 'main' = origin/main 4c4432fa
 const G='common/src/midout/gpu.rs', GW='common/src/midout/gpu_wide.rs', C='common/src/midout/cpu.rs', CO='common/src/midout/coord.rs',
       RT='common/src/midout/route.rs', WI='common/src/midout/wire.rs', CR='client/src/midout_route.rs', CJ='common/src/cubecl_join.rs',
-      OJ='common/src/overlap_join.rs', JP='common/src/join_plan.rs', SC='scripts/midout_coordinator.py';
+      OJ='common/src/overlap_join.rs', JP='common/src/join_plan.rs', SC='scripts/midout_coordinator.py',
+      AM='api/src/midout.rs', DM='common/src/db_util/midout.rs', DJ='common/src/db_util/midout_jobs.rs', VA='common/src/midout/validate.rs',
+      MG='schema/migrations/2026-12-02_midout.sql', JM='jobs/src/main.rs', WB='web/index.html', IS='scripts/insert_midout_fields.rs';
 const X1=230, X2=650, X3=1100, NW=330;
 const N=[
 // ---- lane 1: coordinator, route, field setup
-{id:'coord',x:X1,y:60,h:64,L:'coord',S:'proc',fq:'E',fld:1,t:'development server (script)',s:['GET /claim/midout · POST /submit/midout','127.0.0.1 only · a work list, state files'],
- why:`No server offers the mode yet: its server side is a proposal awaiting the maintainer (<code>G2/PROPOSAL-B.md</code>). This script serves the proposal's two endpoints on one machine so that the mode can be run and tested end to end. Standard library Python, state in files; not the API. Every other path is 404, so a client in another mode pointed here gets no work.`,
- con:`Serves claims to the mode and records its submissions (<code>claims.jsonl</code>, <code>submissions.jsonl</code>). Fields come from a work list cut by <code>common/examples/midout_fields.rs</code>; <code>scripts/midout_audit.py</code> checks the state against it.`,
- cost:`Not measured apart: on an RTX 3060 (2026-11-26), six base-64 fields through the mode and this server took 61 s a field against 59 s in the bench.`,
- chk:`The proposal's eight submission checks, in its order (parse and size, a known claim, the claim's field, each nice number in the field and nice, the slice count under the shape, the same claim again: same result <code>already_recorded</code> or 409, then <code>canon</code> or <code>check</code>). Claims expire after <code>--claim-duration</code> (default 3600 s); every acknowledgement follows an <code>fsync</code>; one server per state directory; a changed work list is refused. Its predecessor was attacked with fake clients and injected failures on 2026-11-24 (nine defects fixed, then 4,950 randomized runs without a failure); adapted to the new wire on 2026-11-25 the harness found one more (an unsynced record acknowledged after a restart; fixed), then 1,500 randomized runs without a failure. Not tested: other machines, days-long runs, a real server.`,
- refs:[[SC,401,'def next_field'],[SC,507,'def do_GET'],[SC,520,'def do_POST']],
- ov:`Production's server hands out 1e17 ranges of n from the <code>fields</code> table. The mode's server change is proposed, not approved; none is built.`},
+{id:'coord',x:X1,y:60,h:64,L:'coord',S:'proc',fq:'E',fld:1,t:'the server (below), or the development server',s:['GET /claim/midout · POST /submit/midout','the API on its tables · or a script on 127.0.0.1'],
+ why:`The mode claims and submits through two endpoints of its own. Since 2026-12-02 the API serves them over the midout tables (the band at the bottom of the map; <code>DESIGN.md</code> §7), built as <code>G2/PROPOSAL-B.md</code> specifies. The development server (<code>scripts/midout_coordinator.py</code>: standard library, a work list and state files, 127.0.0.1 only) serves the same two endpoints without a database, for development.`,
+ con:`Hands the client a claim; takes its submission (the server band below). Under <code>--repeat</code> the client claims the next field while it searches this one.`,
+ cost:`Through the development server on an RTX 3060 (2026-11-26): six base-64 fields at 61 s a field against 59 s in the bench. The API's claim: 0.3–0.7 ms on base 64's 262,144 untouched fields (local database, 2026-12-02; the server band has the rest).`,
+ chk:`Both answer the same refusals in the same order (the server band's submission panel). The development server was attacked with fake clients and injected failures on 2026-11-24/25 (ten defects fixed, then 1,500 randomized runs without a failure). The client binary against the API (2026-12-02, one machine, the server at <code>ad3dbac6</code>): 22 fields as canons through CUDA on the RTX 3060, then 31 checks through Vulkan, Metal (M4) and the GTX 1060, every one agreeing with its canon counter for counter; field 77777 with its known counts (<code>G2/BUILD/NOTES-S3B.md</code>).`,
+ refs:[[SC,401,'def next_field'],[SC,507,'def do_GET'],[SC,520,'def do_POST'],[AM,40,'get("/claim/midout")']],
+ ov:`Production's server hands out 1e17 ranges of n from the <code>fields</code> table; the midout endpoints share no table, queue or claim id with it.`},
 {id:'claim',x:X1,y:160,h:76,L:'host',S:'dec',fq:'F',fld:1,t:'claim and its guards',s:['GET /claim/midout → midout:4,8,5','known coordinate · whole quanta · size','a test build: this machine only'],
  why:`A claim of this kind is a range of v, not of n: searching it as n would search the wrong numbers and call the field done. So the claim names its coordinate explicitly and the client builds the coordinate from it, refusing one it does not know.`,
  con:`From the server; → the per-base join. Under <code>--repeat</code> the next claim is made while this field is searched (one held ahead). Any refusal exits non-zero and submits nothing.`,
@@ -209,7 +211,7 @@ const N=[
  con:`→ the slice list.`,
  cost:`Microseconds.`,
  chk:`An error, not a partial field, for anything else. Groups are capped at 256 slices because the per-unit counters are 32-bit; of those only <code>survivors</code> enters an account (its wrap is loud), the others are telemetry (shown by injection, 2026-11-29).`,
- refs:[[G,4493,'base 64 only'],[C,90,'pub fn fits'],[CO,283,'pub fn field_digits']]},
+ refs:[[G,4493,'base 64 only'],[C,90,'pub fn fits'],[CO,296,'pub fn field_digits']]},
 {id:'fslices',x:X1,y:474,h:62,L:'host',S:'proc',fq:'F',fld:1,t:'the field’s 4,096 slices',s:['digit 4 × digit 8, digit 4 innermost','64 consecutive slices share digits 5–8'],
  why:`A field of the default coordinate fixes digits 5–7. Its slices are every value of digits 4 and 8 with those fixed. Ordering digit 4 innermost lets 64 consecutive slices reuse one level of tops.`,
  con:`→ key, shared parent lists, sampled slice, the group loop.`,
@@ -239,7 +241,7 @@ const N=[
  why:`Slices are queued back to back with no synchronisation; the stream orders buffer reuse. One synchronisation per group (128 slices in the client mode since <code>23823929</code>, 16 in the benches) reads every counter and checks every account.`,
  con:`Each slice → its device stages (middle lane). After a group → the group read.`,
  cost:`Driver overhead measured at 0.04 ms per slice (every buffer made, nothing launched). The card idles once per group while the host reads: under six busy host threads that cost a base-64 field 4.6–6.5 % at 16 slices per group, 1.3 % at 128 and 0.4 % at 256 (base 65: 3.1, 0.4, 0.0 %); nothing measurable on a quiet host (RTX 3060 through Vulkan, 2026-11-28).`,
- chk:`The slice count comes from the device's done words, not from this loop. 128 and not the drivers' limit of 256: a margin on the 32-bit per-unit counters (×7 against ×3.5 by the route's estimate); measured on 2026-11-29 in a real group of 128 at base 64, the largest (<code>flat</code>, telemetry only) is 8.5 times below 2^32.`,
+ chk:`The slice count comes from the device's done words, not from this loop. 128 and not the drivers' limit of 256: a margin on the 32-bit per-unit counters: measured on 2026-11-29 in a real group of 128 at base 64, the largest (<code>flat</code>, telemetry only) is 8.5 times below 2^32, about 4.2 at 256 (the figures the route's comment gives since 2026-12-01).`,
  refs:[[G,4574,'while done < pips.len()'],[G,3194,'fn queue_dev'],[RT,25,'const GROUP: usize = 128']],
  wide:`<code>queue_slice</code> (<code>gpu_wide.rs:3890</code>).`,
  ov:`Today's join runs slices in order, building the next slice's host setup on a scoped thread, with batches of up to 16 partitions and 4 in flight.`},
@@ -364,7 +366,7 @@ const N=[
  cost:`Microseconds.`,
  chk:`Nice-ness rechecked by <code>arith::unique_digits</code>, a separate implementation; membership via the coordinate (<code>v_of_n</code>). The nice numbers are read before the sampled slice runs again (its rerun writes that slice's nice numbers a second time).`,
  refs:[[G,4650,'every nice number'],[G,4664,'total.slices != pips.len()']],
- wide:`<code>run_field_wide</code>: since 2026-11-29 it too reads the nice numbers before the rerun (<code>gpu_wide.rs:4647</code>); before, a nice number in the sampled slice was reported twice (<code>[69, 69]</code> at base 10), which the development server refuses and a server built from the proposal would have stored.`},
+ wide:`<code>run_field_wide</code>: since 2026-11-29 it too reads the nice numbers before the rerun (<code>gpu_wide.rs:4647</code>); before, a nice number in the sampled slice was reported twice (<code>[69, 69]</code> at base 10), which the development server and, since 2026-12-02, the API both refuse (nice numbers must be ascending and distinct).`},
 {id:'fsamp',x:X1,y:2004,h:70,L:'host',S:'dec',fq:'F',cmp:1,t:'sampled comparison',s:['the slice’s counts in the field run = CPU','rerun alone: list = CPU n for n · check = host'],
  why:`The only check that sees a kernel that does all its work and computes wrongly (a wrong certificate, parent mask, child mask, skip, misplaced transpose bit, prefilter), and since 2026-11-29 the only one that sees the final check's output. A defect touching a fraction f of slices is seen after k fields with probability 1 − (1 − f)^k; over base 64, one touching 1 slice in 10^5 escapes with probability 7 %, 1 in 10^6 with 77 % (<code>AUD2/AUDIT.md</code> §4).`,
  con:`Pass → the outcome. Fail → an error, nothing submitted.`,
@@ -428,17 +430,63 @@ const N=[
  con:`Corresponds to <code>finish_group</code>: the middle-out join checks each stage's own work instead and never retries.`,
  cost:`Normally never taken.`,chk:`—`,
  refs:[[CJ,4400,'fn ensure_ran','main'],[CJ,4873,'fn refit','main'],[JP,178,'pub struct JoinCeiling','main']]},
+// ---- server band (dev/mo-server): claim → search → submit → jobs → site, over the tables
+{id:'sclaim',x:160,y:2272,h:80,w:210,L:'coord',S:'dec',fq:'F',fld:1,t:'GET /claim/midout',s:['lowest (base, id) at level 0','free, or claimed over 1 h ago','SKIP LOCKED · one transaction'],
+ why:`Hands out the next field: base 64 is finished before base 65 starts, and a field whose claim or reply was lost comes back after an hour. No queue in memory: the claim walks a partial index of the unsearched fields, passing only the live claims at its front.`,
+ con:`Stamps the field and inserts the claim in one transaction → the client's claim at the top of the map. 200 with the claim, 204 when nothing is claimable, 503 on a database error.`,
+ cost:`Base 64 inserted in full on a local PostgreSQL (2026-12-02, all in cache; custom / generic plan): 0.67 / 0.28 ms untouched; 7.6 / 6.6 ms behind 10,000 live claims; half the base searched, 40 ms once after the burst of updates, then 1.0 ms, 0.42 / 0.13 ms after a vacuum. 8 threads × 1,000 claims: 5.8 s (1,387 claims/s), 11.5 s behind 10,000 live claims, 5.7 s half searched; 8,000 distinct fields each time. As the real client saw it on the cards: 5 ms median in the API's log.`,
+ chk:`8 threads × 100 claims never share a field; claims over an hour old are freed, younger ones held, a searched field never handed out again; the plan is an index scan whose rows passed equal the live claims (database tests, 2026-12-02).`,
+ refs:[[AM,40,'get("/claim/midout")'],[DM,729,'pub fn try_claim_midout_field'],[MG,182,'idx_midout_fields_cl0']],
+ ov:`Production's nice-only claims are served from a queue filled in advance (a direct claim cost 90 ms against 130M rows).`},
+{id:'ssearch',x:400,y:2272,h:80,w:210,L:'host',S:'proc',fq:'F',t:'the field is searched',s:['the lanes above','accounts · sampled check'],
+ why:`The client searches exactly the field the claim names (it rebuilds the coordinate from the claim and refuses one it does not know) and submits that field by value. Everything the server records rests on this search: the server adds no evidence of its own that it ran, or ran right.`,
+ con:`From the claim → the submission. A failed search, failed accounts or a differing sampled check submit nothing.`,
+ cost:`A base-64 field through the real path against the server: 60.0 s median through CUDA and 58.4 s through Vulkan on an RTX 3060, as fast as the bench; 184 s on a GTX 1060, 234 s on an M4 (2026-12-02).`,
+ chk:`The accounts and the sampled check of the lanes above are the whole evidence that the field was searched.`,
+ refs:[[CR,526,'searcher.accept'],[CR,480,'pub fn run_loop']]},
+{id:'ssubmit',x:640,y:2272,h:80,w:210,L:'coord',S:'dec',fq:'F',cmp:1,fld:1,t:'POST /submit/midout',s:['the claim’s field, by value','numbers nice, in it · counters','canon, check, or a refusal'],
+ why:`Records a search as the field's canon (first) or as a check (later), in one transaction that locks the field's row first: one canon per field, one accepted row per claim.`,
+ con:`From the client's submission → the tables. 400/413 malformed or too large (a NUL in any string since 2026-12-02); 404 unknown claim; 422 another field, a number outside the field or not nice, counters missing or a wrong slice count; 409 a different result under the same claim, or a searched field whose canon row is missing; 200 <code>canon</code>, <code>check</code> or <code>already_recorded</code>; 503 rolled back.`,
+ cost:`One transaction of a few primary-key reads and writes; 8 ms median in the API's log as the real client saw it on the cards (2026-12-02).`,
+ chk:`It checks the field's identity, the numbers and the slice count, not the search: zero counters and no numbers are accepted (2,620 such bodies at base 64 in the soundness pass of 2026-12-02). A check that disagrees with its canon is kept, the canon and the level stay, and the API logs an ERROR with both results; a recorded nice number is a WARN, a refused body with numbers an ERROR. Tested: one test per answer; 74 refusal and race cases over HTTP; the API killed twice mid-run, every field ending with one canon.`,
+ refs:[[AM,72,'submit/midout'],[VA,74,'pub fn parse_submission'],[VA,191,'pub fn check_against_field'],[DM,841,'pub fn submit_midout'],[VA,307,'pub fn agrees'],[AM,191,'pub fn accepted_alerts'],[AM,272,'pub fn refusal_alert']],
+ ov:`<code>/submit</code> records a nice-only body without checking its numbers, and repeated submissions of one claim.`},
+{id:'sjobs',x:880,y:2272,h:80,w:210,L:'coord',S:'proc',fq:'J',t:'jobs: the midout pass',s:['old loop skips midout bases','progress from fields · credit','one summary line of findings'],
+ why:`Progress and credit for the site, from the midout tables, which the n-range jobs never read. Without the skip, <code>--full</code> writes a midout base's row as unsearched (<code>minimum_cl</code> 255), as main's jobs do on a migrated database.`,
+ con:`Reads new submissions → recomputes their chunks from the fields' levels (a chunk whose fields do not hold its range is shown unsearched, with an ERROR line) → the base's row → credit as mode <code>midout</code>, behind a 10,000-submission margin. It never changes a field's level and copies no nice number anywhere the site reads.`,
+ cost:`Half of base 64 searched, 131,072 submissions (2026-12-02, before the fix round's additions): first incremental run 0.7 s, the next 0.1 s, <code>--full</code> 0.3 s.`,
+ chk:`Incremental runs equal <code>--full</code>; each submission counted once across runs and windows; <code>--full</code> beside an incremental run once counted a window twice (fixed: the cursor is locked before the delete); every run prints the disagreements, nice numbers and missing canons it finds (WARN or ERROR).`,
+ refs:[[JM,152,'midout_bases.contains'],[JM,475,'fn midout_progress'],[DJ,214,'const CHUNK_STATS'],[DJ,347,'pub fn update_midout_totals'],['common/src/db_util/cache.rs',106,'get_midout_cursor'],[DJ,494,'pub fn midout_findings']]},
+{id:'ssite',x:1120,y:2272,h:80,w:210,L:'coord',S:'proc',t:'the site',s:['midout chunks in the chart','credit in the nice-only charts'],
+ why:`Shows base 64's progress beside the n-range bases, captioned as searched by slices of the middle digits, not in n order; credit adds to the nice-only charts (the proposal's default).`,
+ con:`Reads <code>midout_chunks</code> and the cache tables through the public data API. Found nice numbers are readable there (<code>midout_submissions?numbers=neq.[]</code>) but no page shows them.`,
+ cost:`One more fetch per page load.`,
+ chk:`Rendered in Chromium on local data (2026-12-02): with no midout rows, or no midout tables, the page is byte-identical to main's.`,
+ refs:[[WB,75,'/midout_chunks?select'],[WB,519,'function buildCompletionChart'],[WB,671,'buildRateChart(rows, ["niceonly", "midout"])']]},
+{id:'sins',x:160,y:2412,h:80,w:210,L:'coord',S:'proc',fq:'X',fld:1,t:'insert a base (script)',s:['fields of one quantum','refuses overlap · coordinate','only bases clients search'],
+ why:`Writes a base's <code>bases</code>, <code>midout_bases</code>, chunk and field rows before its first claim, checking every field against the coordinate. Base 64: 262,144 fields in 8.7 s (local, 2026-12-02).`,
+ con:`→ the tables, in one transaction, the base's row locked so two insertions cannot both pass the overlap check.`,
+ cost:`8.7 s for base 64.`,
+ chk:`The fields cover base 64 (262,144) and base 65 (274,625) exactly: proved by an independent computation in the soundness pass from the definitions, against the inserted rows (<code>G2/BUILD/s4b/cover.py</code>). A second run, another coordinate, an n-range base, a base with chunks and no fields, and a base outside <code>CLIENT_BASES</code> (without <code>--any-coordinate</code>) are refused with nothing written.`,
+ refs:[[IS,66,'is_searched_by_clients'],[DM,534,'pub fn plan_midout_base'],[DM,601,'pub fn insert_midout_base_rows'],[DM,389,'pub fn insert_midout_field_rows'],[CO,116,'pub const CLIENT_BASES']]},
+{id:'sdb',x:640,y:2412,h:80,w:530,L:'coord',S:'store',t:'the midout tables (one additive migration)',s:['bases · chunks · fields · claims · submissions · job state','fields 55 MB at base 64 (85 MB half searched)','gives up after 5 s if it cannot lock bases'],
+ why:`Six new tables; no existing table gains a column, constraint or index. A field is <code>(base, coordinate, v_start, v_size, n_count)</code> with a level (0 unsearched, 1 searched, 2 a second search agreed) and its canon; submissions keep the counters and shape as columns, so two searches compare without JSON.`,
+ con:`Written by the insertion, the claim and the submission; read by the jobs and, through the public data API, by the site.`,
+ cost:`Base 64 (local, 2026-12-02): fields and indexes 55 MB, 85 MB once half the base has been claimed and submitted; submissions 1.1 kB a row with the real client's telemetry (134 rows on the cards; the proposal assumed 1.7 kB).`,
+ chk:`The composite foreign key refuses a change of coordinate while the base has a field. The operator's notes (rollout, each undo, resets, disqualifying) are printed by the insertion script and repeated in the migration; the soundness pass found operator steps that could leave fields or chunks shown as searched; the jobs now report each at ERROR, and the notes give the order.`,
+ refs:[[MG,107,'lock_timeout'],[MG,129,'CREATE TABLE midout_fields'],[MG,156,'CREATE TABLE midout_submissions'],[MG,186,'idx_midout_submissions_disagree'],['common/src/midout/mod.rs',68,'pub const OPERATOR_NOTES']]},
 ];
 // stage shares (9070 / 3080 ms per slice)
 const ST={tops:[0.759,0.393],par:[0.476,0.525],main:[2.607,5.542],exp:[0.356,1.108],chk:[0.112,null]};
 const SL9=4.312, SL3=7.568;
 const FR=[
- {t:'Development server and client mode · host',x:40,y:40,w:380,h:300,L:'host'},
+ {t:'Endpoints and client mode · host',x:40,y:40,w:380,h:300,L:'host'},
  {t:'Field setup · once per field (host; lists on the device)',x:40,y:350,w:800,h:378,L:'host',tx:440},
  {t:'Sampled CPU check · host thread',x:40,y:868,w:380,h:140,L:'cpu'},
  {t:'One slice · queued back to back on one stream · device',x:470,y:764,w:360,h:1004,L:'dev'},
  {t:'Group end and field end · host',x:40,y:1776,w:790,h:420,L:'host',tb:1},
  {t:'Today: v3.4.8 GPU overlap join (origin/main)',x:920,y:130,w:360,h:1760,L:'old'},
+ {t:'Server · dev/mo-server: API, tables, jobs, site',x:40,y:2226,w:1240,h:296,L:'coord'},
 ];
 // edges [from,to,opts]
 const E=[
@@ -468,6 +516,14 @@ const E=[
  ['cputhread','fsamp',{fs:'r',ts:'r',via:[[430,943],[430,2039]],cls:'dotted',label:'join',lx:426,ly:1730,anchor:'end'}],
  ['fsamp','submit',{label:'pass'}],
  ['submit','coord',{fs:'l',ts:'l',via:[[48,2139],[48,92]],cls:'loop',label:'next field',lx:52,ly:240,anchor:'start'}],
+ // server band
+ ['submit','ssubmit',{fs:'r',ts:'t',via:[[450,2139],[450,2212],[640,2212]],cls:'dotted',label:'POST /submit/midout',lx:456,ly:2206,anchor:'start'}],
+ ['sclaim','ssearch',{fs:'r',ts:'l'}],['ssearch','ssubmit',{fs:'r',ts:'l'}],['ssubmit','sjobs',{fs:'r',ts:'l'}],['sjobs','ssite',{fs:'r',ts:'l'}],
+ ['sins','sdb',{fs:'r',ts:'l',label:'rows'}],
+ ['sclaim','sdb',{fs:'b',ts:'t',tx:-200,label:'claim'}],
+ ['ssubmit','sdb',{fs:'b',ts:'t',label:'canon / check'}],
+ ['sjobs','sdb',{fs:'b',ts:'t',tx:240,cls:'dotted'}],
+ ['sdb','ssite',{fs:'r',ts:'b',via:[[1120,2452]],cls:'dotted',label:'read'}],
  // overlap lane
  ['o_claim','guard',{}],['guard','o_plan',{}],['o_plan','o_setup',{}],['o_setup','o_slice',{}],['o_slice','o_tops',{}],
  ['o_tops','o_bucket',{}],['o_bucket','o_join',{}],['o_join','o_pf',{}],['o_pf','o_check',{}],['o_check','o_ran',{}],
@@ -492,7 +548,7 @@ const E=[
 // ---------------------------------------------------------------- render
 const NS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('diagram');
-const W=1300,Ht=2210;
+const W=1300,Ht=2540;
 svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);svg.setAttribute('width',W);svg.setAttribute('height',Ht);
 for(const n of N){n.w=n.w||NW;}
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
@@ -555,7 +611,7 @@ function shapePath(n){
   const r=n.S==='loop'?14:8;
   return `M${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x+r} Q${x},${y+h} ${x},${y+h-r} V${y+r} Q${x},${y} ${x+r},${y} Z`;
 }
-const FQ={P:'PROC',F:'FIELD','6':'/64',S:'SLICE',B:'BATCH',G:'GROUP'};
+const FQ={P:'PROC',F:'FIELD','6':'/64',S:'SLICE',B:'BATCH',G:'GROUP',X:'BASE',J:'JOBS'};
 function share(n){
   if(n.osh!=null)return {v:n.osh,old:1};
   if(n.st&&ST[n.st])return {v:ST[n.st][0]/SL9};
@@ -612,9 +668,9 @@ function hl(id,on){
 const panel=document.getElementById('panel');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function rich(s){return esc(s).replace(/&lt;(\/?)(b|code|i)&gt;/g,'<$1$2>').replace(/&amp;lt;/g,'&lt;').replace(/&amp;gt;/g,'&gt;');}
-const LAYER={host:'host (driver thread)',dev:'device',cpu:'host thread (CPU reference)',coord:'server side / wire',old:'today’s overlap join (origin/main 974d7194)'};
+const LAYER={host:'host (driver thread)',dev:'device',cpu:'host thread (CPU reference)',coord:'server side / wire',old:'today’s overlap join (origin/main 4c4432fa)'};
 const SHAPE={proc:'step',dec:'decision',loop:'loop',store:'built once and kept',kernel:'device kernel'};
-const FQL={P:'once per process',F:'once per field',6:'once per 64 slices',S:'once per slice',B:'once per launch batch',G:'once per group of slices (128 in the client mode)',E:'standing process'};
+const FQL={P:'once per process',F:'once per field',6:'once per 64 slices',S:'once per slice',B:'once per launch batch',G:'once per group of slices (128 in the client mode)',E:'standing process',X:'once per base',J:'once per scheduled jobs run'};
 let selected=null;
 function select(id){
   if(selected)nodeEls[selected].classList.remove('sel');
@@ -633,7 +689,7 @@ function select(id){
   let costTab='';
   if(n.st&&ST[n.st]){const [a,b]=ST[n.st];
     costTab=`<table><tr><th>stage</th><th>RX 9070 XT</th><th>RTX 3080</th></tr><tr><td>${esc({tops:'tops (6 kernels)',par:'parents (4 kernels)',main:'main kernel',exp:'expansion + prefilter',chk:'check, done, group read'}[n.st])}</td><td class="n">${a.toFixed(3)} ms (${(100*a/SL9).toFixed(1)} %)</td><td class="n">${b==null?'with expansion':b.toFixed(3)+' ms ('+(100*b/SL3).toFixed(1)+' %)'}</td></tr><tr><td>whole slice</td><td class="n">${SL9.toFixed(3)} ms</td><td class="n">${SL3.toFixed(3)} ms</td></tr></table>`;}
-  const repoNote=n.L==='old'?'origin/main 974d7194':'dev/mo-mode 90d58d81';
+  const repoNote=n.L==='old'?'origin/main 4c4432fa':'dev/mo-server 09f1c641';
   panel.innerHTML=`
     <div class="title">${esc(n.t)}</div>
     <div style="color:var(--text-muted);font-size:12px;margin-bottom:6px">${esc(LAYER[n.L])} · ${esc(SHAPE[n.S])}</div>
@@ -657,7 +713,7 @@ function applySpot(){
     let keep=true;
     if(['P','F','6','S','B','G'].includes(v))keep=n.fq===v;
     else if(v==='acc')keep=!!(n.acc||n.cmp);
-    else if(v==='wide')keep=n.L!=='old'&&n.L!=='coord'&&n.L!=='cpu'&&!['fkey','fslices','fend','submit','claim'].includes(n.id) || n.id==='cputhread';
+    else if(v==='wide')keep=n.L!=='old'&&n.L!=='coord'&&n.L!=='cpu'&&!['fkey','fslices','fend','submit','claim','ssearch'].includes(n.id) || n.id==='cputhread';
     else if(v==='fld')keep=!!n.fld;
     else if(v==='re')keep=!!n.re;
     nodeEls[n.id].classList.toggle('dim',!!v&&!keep);

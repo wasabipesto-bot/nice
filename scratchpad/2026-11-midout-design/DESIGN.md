@@ -95,9 +95,9 @@ device. Base 65, which production has no join for: 3.29 fs on the 3080 (2026-11-
 cost about 1 % more through CUDA and nothing measurable through Vulkan, §9). Nothing written since 2026-11-25 has
 run on the RX 9070 XT (§10). The real `midout` client has searched base-64 fields on the RTX 3060 and the M4 against
 the development server (§6.11); the server side has run end to end on one machine with the CPU reference in place of
-a card (§8), and the client binary against it on the cards is in progress. (*fs per admissible n*: card time divided
-by the n whose residue mod b − 1 is one of the base's possible residues for a nice number; 8 of 63 at base 64.) §9
-has the table and the conditions.
+a card, and the client binary against it on the RTX 3060, the GTX 1060 and the M4, with every check agreeing (§8).
+(*fs per admissible n*: card time divided by the n whose residue mod b − 1 is one of the base's possible residues
+for a nice number; 8 of 63 at base 64.) §9 has the table and the conditions.
 
 ---
 
@@ -260,7 +260,7 @@ up to a stage and nothing after; a stage's cost is the difference between two st
 the join). For a base with range [start, end) and digit positions k0 ≤ q0 < k1, write n = h·b^k1 + key·b^k0 + low
 with key = digits [k0, k1); then
 
-  v = start + key·(H·b^k0) + (h − h0)·b^k0 + low
+    v = start + key·(H·b^k0) + (h − h0)·b^k0 + low
 
 with h0 = start div b^k1 and H the number of values h takes. v moves digits [k0, k1) above all the others and keeps
 the rest in their order: one to one from the range into [start, start + H·b^k1) [proven; tested on random n and both
@@ -415,7 +415,7 @@ past the list, clamped; groups ≤ 256 slices) and the nice numbers' membership 
 
 **What the server checks of a submission** (`common/src/midout/validate.rs:74`, `:191`; `api/src/midout.rs:72`):
 that the field it names equals, by value, the row of the claim it cites; that each nice number lies in that field
-and is nice (counted by the server's own digit function, a third implementation); that the counters are present,
+and is nice (by production's `get_num_unique_digits`, not by the client's code); that the counters are present,
 `slices` equals the field's slice count under the submitted shape, and `checked` ≤ `survivors`. **It adds no
 evidence of its own that the search ran, or ran right.** A body that names the right field with the right slice
 count, zero counters and no numbers is recorded as searched [measured: 2,620 such bodies accepted at base 64 by the
@@ -437,9 +437,9 @@ runs came from one card: no second user is required.
 readable through the public data API as `midout_submissions?numbers=neq.[]`), is logged by the API at WARN, and is
 listed by every jobs run at WARN. It reaches no page and no notable-number list (`DECISIONS.md` item 7). A refused
 or unrecorded body that carries nice numbers is logged at ERROR with the numbers and the answer, also when it did
-not parse; the client that sent it stops, and the field returns after an hour. The device's and the server's
-niceness tests agree on 200,000 random n at each of bases 64 and 65 and on every n of bases 5–24 [measured,
-soundness pass].
+not parse; the client that sent it stops, and the field returns after an hour and stops the next client that reports
+the same number. The device's and the server's niceness tests agree on 200,000 random n at each of bases 64 and 65
+and on every n of bases 5–24 [measured, soundness pass].
 
 **What is loud, and where** (since the fix round of 2026-12-02, `G2/BUILD/NOTES-S4FIX.md`). In the API's log (lines
 tagged `search_mode="midout"`): a disagreeing check, a submission refused because its field's canon row is missing
@@ -667,9 +667,10 @@ counts come from an exact CPU prototype on real slices.
 ## 7. The server side
 
 *Built on `dev/mo-server` as `G2/PROPOSAL-B.md` specifies, every sub-decision at its default. Nothing is deployed;
-no production system was contacted. Every measurement below is from a local PostgreSQL 17 container on ivory (1 GB,
-`shared_buffers` 128 MB, all data in cache), 2026-12-02. The build's notes are `G2/BUILD/NOTES-S1.md`, `-S2`,
-`-S3A`, `-S4FIX`; its independent review and soundness pass `G2/BUILD/REVIEW-S4A.md` and `SOUNDNESS-S4B.md`.*
+no production system was contacted. Unless marked, every measurement below is from a local PostgreSQL 17 container
+on ivory (1 GB, `shared_buffers` 128 MB, all data in cache), 2026-12-02. The build's notes are
+`G2/BUILD/NOTES-S1.md`, `-S2`, `-S3A`, `-S4FIX`; its independent review and soundness pass `G2/BUILD/REVIEW-S4A.md`
+and `SOUNDNESS-S4B.md`.*
 
 **The tables** (one additive migration, `schema/migrations/2026-12-02_midout.sql`; no existing table gains a column,
 constraint or index; rows written elsewhere are one `bases` row per base and the mode's credit in
@@ -725,7 +726,7 @@ one; 503 before). The reply is `{"submission_id": N, "status": …}`, without `m
 **The scheduled jobs** (`jobs/src/main.rs:152`, `:475`; `common/src/db_util/midout_jobs.rs`):
 
 - the per-base loop skips every base with a `midout_bases` row. Without the skip, `--full` writes a midout base's
-  row as unsearched with `minimum_cl` 255 (main's jobs do that on a migrated database [measured]);
+  row as unsearched with `minimum_cl` 255 (main's jobs do that on a database with midout rows [measured]);
 - progress: each chunk holding a field with a submission since the credit cursor (every chunk under `--full`), and
   every chunk without fields, is recomputed from its fields' current levels: `n_count` at level ≥ 1 and ≥ 2, and the
   lowest level, the last only when its fields' `n_count` sums to the chunk's range; otherwise the chunk is shown as
@@ -741,8 +742,8 @@ one; 503 before). The reply is `{"submission_id": N, "status": …}`, without `m
 What they deliberately do not do, as the proposal has it (`DECISIONS.md` item 7 puts three of these to you): change
 a field's level (levels change only at submit time, so a disagreement, a disqualification or a deleted canon leaves
 the field as it was); copy a nice number into `bases.numbers` or anywhere the site reads; count the newest 10,000
-submissions' credit (with one machine at the start, about 3.5 days before any midout credit shows [judged, 30 s a
-field]). Progress is not held back.
+submissions' credit (with one machine at the start, about 3.5 days before any midout credit shows at 30 s a field, 7
+at 60 s [judged]). Progress is not held back.
 
 **Inserting a base** (`scripts/insert_midout_fields.rs`; its core `plan_midout_base` and `insert_midout_base_rows`,
 `db_util/midout.rs:534`, `:601`): one field of one quantum for every value of the fixed digits (262,144 at base 64,
@@ -762,8 +763,9 @@ lower bounds for production]:
 
 - **Rows**: 262,144 fields and 100 chunks, inserted in 8.7 s. `midout_fields` with its indexes 55 MB (29 heap, 26
   indexes; the proposal estimated about 55); 85 MB once half the base has been claimed and submitted (both updates
-  rewrite every index entry; 55 again after `VACUUM FULL`). Submissions 216 B a row with small test telemetry; the
-  proposal's 1.7 kB a row for the real client's telemetry is neither confirmed nor refuted.
+  rewrite every index entry; 55 again after `VACUUM FULL`). Submissions 1.1 kB a row with the real client's
+  telemetry (134 rows on the cards, §8; the proposal assumed 1.7 kB): about 0.3 GB per base at one submission a
+  field.
 - **One claim** (the API's statement, `EXPLAIN ANALYZE`, custom / generic plan): base untouched 0.67 / 0.28 ms (an
   index scan reading 4 buffers); behind 10,000 live claims 7.6 / 6.6 ms (the scan passes each live claim at the
   front); half the base searched, the first claim after the 131,072 updates 40 ms (it marks their dead index
@@ -786,7 +788,7 @@ script's `--help` and repeated in the migration's header; a test keeps the two e
 4. The insertion, base 64 first. *Undo, once the base has no claim:* delete its fields and chunks together, then its
    `midout_bases` and `bases` rows.
 5. First claims from one machine, then the client release. *Undo:* delete the base's submissions and claims, reset
-   its fields to level 0, in that order; then `just jobs-full`.
+   its fields to level 0, in one transaction; then `just jobs-full`.
 
 Hazards the soundness pass found in operator steps [measured on copies], and what changed: a canon deleted before
 its field was reset left the field searched and made a later submission answer 503 "retry" (now 409, and every jobs
@@ -850,8 +852,9 @@ that puts that version's fields back to unsearched).
   run) dumps the WGSL of every middle-out kernel at bases 64 and 65 (plane widths 32, 64 and the device's; both
   builds) and fails if a required kernel is missing or the Apple division pattern appears: 71 shaders, none flagged,
   on `87620a18`. Both workflows were dispatched on `09f1c641` on 2026-12-02 at 07:46 UTC (runs 46835406518,
-  46835411542; RESULT_PLACEHOLDER). The Metal job's limit was raised from 30 to 45 minutes (`eb4df1fc`): slow macOS
-  runners need about 33 minutes for its unchanged tests (`G2/BUILD/NOTES-S5CI.md`).
+  46835411542; at 08:03 UTC both were still running, and the Metal job had ended cancelled after 15 minutes, for a
+  reason not recorded here). The Metal job's limit was raised from 30 to 45 minutes (`eb4df1fc`): slow macOS runners
+  need about 33 minutes for its unchanged tests (`G2/BUILD/NOTES-S5CI.md`).
 
 **The server's tests** (real PostgreSQL, skipped unless `NICE_TEST_DATABASE_URL` is set; CI has no database, so they
 run by hand; all pass at `09f1c641`):
@@ -897,11 +900,34 @@ address 127.0.0.1]:
   the nice-only charts add the midout credit; with no midout rows, and with no midout tables, the screenshots are
   byte-identical to main's page on the same data.
 
-**What the client binary itself has done.** Against the development server only (§6.11). Against the API, the runs
-above use the mode's loop with a test searcher, not the `nice_client` process: the binary refuses every base but 64
-and 65 and opens a device before its first claim. Its runs on the cards against the real API and database (RTX 3060
-through CUDA and Vulkan, GTX 1060, M4) began on 2026-12-02 at 05:21 UTC and were in progress when this was written;
-their notes will be `G2/BUILD/NOTES-S3B.md`.
+**The client binary on the cards against the server** [measured, 2026-12-02 05:20–07:55 UTC, eventeo and the M4,
+every address loopback; `G2/BUILD/NOTES-S3B.md`, raw data in `G2/BUILD/e2e-cards/`]. Server and client at
+`ad3dbac6`, before the fix round of §7 (that round changed refusals, log lines and the jobs, not how a field is
+claimed or a valid result recorded [by reading]); base 64 inserted in full by the script.
+
+- **22 consecutive fields** through CUDA on the RTX 3060 under `--repeat`, sampled check on: every one a canon with
+  4,096 slices, the stored counters equal to the client's log for each field.
+- **31 checks from three other backends**, 21 through Vulkan on the RTX 3060, 5 through Metal on the M4, 5 through
+  CUDA on the GTX 1060: every one agreed with its canon counter for counter; none disagreed. Their claims were
+  issued ahead and aged in SQL (the server hands out only unsearched fields); the search, body and submission were
+  the real path.
+- **Field 77777** through the real path: 48,216,914,309 survivors, 1,384,731,444 checked, the counts of every
+  earlier run.
+- **Interruptions:** one client killed mid-field and two stopped by SIGTERM left six fields claimed; each came back
+  after the real hour and was recorded as canon. The API stopped and restarted mid-field: the clients retried and
+  every result was recorded. The database stopped for 41 s: the API answered 503 after its 5 s pool timeout, which
+  equals the client's 5 s request timeout, so the direct client saw timeouts, not 503 (retried either way). Two
+  cards at once never got the same field. 144 claims, 134 submissions, no refusal.
+- **Jobs:** chunks and the base row equal to the fields; no credit, all of it inside the 10,000-submission margin at
+  134 submissions, so credit has been checked only by the jobs test's synthetic submissions.
+- **Time:** median per field through the real path 60.0 s through CUDA and 58.4 s through Vulkan on the RTX 3060,
+  against 60.6–60.9 s and 59.2–59.3 s in the bench at the same head (fields after the first); GTX 1060 184 s; M4 234
+  s. Claim and submit 5 and 8 ms median in the API's log.
+- **Defect found:** a submission recorded just before a stop signal was never logged by the client. Fixed on
+  `dev/mo-e2e` (`ffcf859c`), not yet on `09f1c641`, not run on a card.
+
+The runs without a card (the list before this one) use the mode's loop with a test searcher, not the `nice_client`
+process, because the binary refuses every base but 64 and 65.
 
 ---
 
@@ -971,17 +997,17 @@ costs; a review corrected it to ×5) and ×4.6–5.5 (kernels plus an assumed 0.
 
 ## 10. What is not done, or not known
 
-- **The client binary has not yet searched a field against the server.** Its runs on the cards against the API and
-  database on one machine are in progress (§8; notes to come in `G2/BUILD/NOTES-S3B.md`). Until then the server's
-  end-to-end evidence is the mode's loop with the CPU reference on bases 10–13 (§8). Many clients, runs of days and
-  a database restart have not been tried. By reading the client [judged]: a searched field's result is held in
-  memory only, so a crash or a server down for over an hour loses it and the field is searched again; nothing wrong
-  is recorded.
+- **The server has met one machine's clients for about two hours** (§8, at `ad3dbac6`; the fix round's head
+  `09f1c641` has not met the client binary, and the client fix `ffcf859c` is not on it). Not tried: many clients,
+  runs of days, a restart of the database (only a 41 s stop), credit with real clients past the 10,000-submission
+  margin, a second search of a field by the server's own choice (checks arise only by accident). By reading the
+  client [judged]: a searched field's result is held in memory only, so a crash or a server down for over an hour
+  loses it and the field is searched again; nothing wrong is recorded.
 - **What can only be seen on the real database** (the proposal's §6; nothing here contacted it): the migration's
   lock beside a running jobs transaction under production load; the claim's and the jobs' plans at production
   statistics beside the 130M-row tables; whether autovacuum keeps the claim's index clean (locally the first claim
   after a burst of 131,072 updates took 40 ms, then 1 ms); PostgREST's schema reload for the new tables; the API's
-  request-size limit as deployed; the real client's telemetry size (the proposal's 1.7 kB a row).
+  request-size limit as deployed.
 - **Four choices left to you** (`DECISIONS.md` item 7), each built as the proposal has it until you answer: whether
   a found nice number is copied where the site shows it; a credit margin of 100 submissions instead of 10,000;
   whether a check must come from another user; whether a check that disagrees sends its field back to unsearched.
@@ -1106,7 +1132,7 @@ bench: `cargo build --release -p nice_common --features cubecl-cuda,midout-bench
 `cargo test --release --features cubecl -p nice_common -- --ignored cubecl_midout`.
 
 **With the server instead of the development server** (each step as the build ran it on 2026-12-02, against a
-database built from main's `schema.sql`; the client binary's line against the API is the run still in progress):
+database built from main's `schema.sql`):
 
 ```sh
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f schema/migrations/2026-12-02_midout.sql

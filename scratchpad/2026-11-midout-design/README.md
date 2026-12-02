@@ -1,30 +1,33 @@
 # The middle-out join: design document and process maps (2026-11-19)
 
-For the maintainer, before reading the code of the redesigned nice-only GPU join on the fork branch `dev/mo-mode`
-(head `90d58d81` since 2026-11-29, worktree `~/projects/nice/.worktrees/mo-merge`; the documents were re-based on it
-on 2026-11-30, before that on `23823929`). Nothing here changes any repository.
+For the maintainer, before reading the code of the redesigned nice-only GPU join and its server side on the fork
+branch `dev/mo-server` (head `09f1c641`, 2026-12-02, worktree `~/projects/nice/.worktrees/mo-server`; the documents
+were re-based on it on 2026-12-02, before that on `90d58d81`). Nothing here changes any repository.
 
 ## Contents
 
 - `DESIGN.md`: read this first. The idea in one page, the pipeline of one field stage by stage (in, out, cost on
   the RX 9070 XT and the RTX 3080, the check that guards it), what a field is and what it commits the project to,
-  how the code knows the work ran, the design decisions with the alternatives and their numbers, what is measured
+  how the code knows the work ran, the design decisions with the alternatives and their numbers, the server side
+  (tables, endpoints, jobs, insertion, cost, rollout), what is measured
   and where, what is not done or not known, the file map and how to run it. Every claim is labelled measured,
   proven or judged.
 - `interactive/midout-map.html`: one self-contained file; open it in a browser. The whole path of one base-64
-  field from claim to submit, in the format of the #178 process map: host lane (the client mode and the development server), device lane for
-  one slice, and a lane for v3.4.8's overlap join beside the stage each corresponds to. Colour = where it runs;
+  field from claim to submit, in the format of the #178 process map: host lane (the client mode and its endpoints), device lane for
+  one slice, a band for the server (claim, search, submit, jobs, site, over the tables), and a lane for v3.4.8's
+  overlap join beside the stage each corresponds to. Colour = where it runs;
   shape = role; gold REUSED badge = production code used unchanged; frequency badges (PROC, FIELD, /64, SLICE,
-  BATCH, GROUP: 128 slices in the client mode); time-share bars (RX 9070 XT; the 3080 in the panel; the overlap lane's shares are derived and
+  BATCH, GROUP: 128 slices in the client mode; BASE and JOBS on the server); time-share bars (RX 9070 XT; the 3080 in the panel; the overlap lane's shares are derived and
   hatched). Click a shape for why it exists, how it connects, cost, the check that guards it, file:line (into
-  `dev/mo-mode` at `90d58d81`, or `origin/main` at `974d7194` for the overlap lane), its wide-path counterpart and
+  `dev/mo-server` at `09f1c641`, or `origin/main` at `4c4432fa` for the overlap lane), its wide-path counterpart and
   its overlap-join counterpart. Spotlights: by frequency; where each execution check is made and compared (draws
   the account edges); base-64 path against the wide path (teal = has a counterpart, orange dashed = none); what a
   field fixes; what is reused from production.
 - `static/midout-overview.svg` and `.png` (2×): the simplified one-screen picture, no line numbers; it heads
   `DESIGN.md`.
-- `screenshots/`: renders used to check the map (full page light, each spotlight, 2× panel views light and dark).
-- `tools/`: `check_refs.py` (every file:line in the map must contain its named identifier; 92 refs, 0 bad at `90d58d81`, and also at the branch head of 2026-12-01, `7f210a01`), `print_inline_refs.py` (prints the target line of each inline ref in `DESIGN.md` or the map, read with `git show` at the same commit),
+- `screenshots/`: renders used to check the map (full page light, each spotlight, 2× panel views light and dark), last
+  taken on 2026-11-30, before the server band was added (not re-rendered on 2026-12-02: no browser image on ivory that day).
+- `tools/`: `check_refs.py` (every file:line in the map must contain its named identifier; 124 refs, 0 bad at `09f1c641`), `print_inline_refs.py` (prints the target line of each inline ref in `DESIGN.md` or the map, read with `git show` at the same commit),
   `shot_map.cjs` (clicks every node and checks its panel, tries each spotlight and toggle, checks phone width,
   takes the screenshots), `svgshot.cjs` (SVG → PNG), `../static/make.py` (writes the SVG).
 

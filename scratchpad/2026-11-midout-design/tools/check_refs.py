@@ -2,7 +2,7 @@
 """Check every file:line reference in the interactive map: the line must contain the named identifier.
 Middle-out refs are read with `git show` at the commit the document describes (DOC_HEAD below, which the map names in
 its sub-title; the branch itself may be ahead of it); refs marked 'main' from
-`git show origin/main:<path>` (974d7194). Read-only. Usage: python3 tools/check_refs.py interactive/midout-map.html"""
+`git show origin/main:<path>` (4c4432fa on 2026-12-02; the overlap join's files are unchanged since 974d7194). Read-only. Usage: python3 tools/check_refs.py interactive/midout-map.html"""
 import re, subprocess, sys, os
 html = open(sys.argv[1]).read()
 WT = None  # unused: refs are read with git show at DOC_HEAD
