@@ -426,12 +426,17 @@ fn main() {
     };
     let progress =
         db_util::midout_jobs::recompute_midout_chunks(&mut conn, &midout_chunks).unwrap();
+    let scope = if full {
+        "Every middle-out chunk".to_string()
+    } else {
+        format!(
+            "Middle-out submissions {} through {max_midout_submission_id}",
+            midout_cursor + 1
+        )
+    };
     println!(
-        "Middle-out submissions {} through {max_midout_submission_id}: {} chunks recomputed, {} updated, {} bases updated.",
-        midout_cursor + 1,
-        progress.chunks_recomputed,
-        progress.chunks_updated,
-        progress.bases_updated
+        "{scope}: {} chunks recomputed, {} updated, {} bases updated.",
+        progress.chunks_recomputed, progress.chunks_updated, progress.bases_updated
     );
 
     // Advance the watermark, held back by the safety margin (see its docs).
