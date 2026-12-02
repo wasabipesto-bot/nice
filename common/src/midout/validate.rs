@@ -333,7 +333,8 @@ mod tests {
         serde_json::from_slice(B10_BODY).unwrap()
     }
 
-    const B10_BODY: &[u8] = br#"{"claim_id": 1000000000000000, "username": "test", "client_version": "3.4.9-dev",
+    const B10_BODY: &[u8] =
+        br#"{"claim_id": 1000000000000000, "username": "test", "client_version": "3.4.9-dev",
                 "field": {"base": 10, "coordinate": "midout:0,1,0", "v_start": "101", "v_size": "6",
                           "range_size": "6"},
                 "nice_numbers": ["69"], "shape": "0,2", "survivors": 1, "checked": 1, "slices": 1,
@@ -358,7 +359,10 @@ mod tests {
             ("/client_version", serde_json::json!("\u{0}")),
             ("/shape", serde_json::json!("0,2\u{0}")),
             ("/field/coordinate", serde_json::json!("midout:0,1,0\u{0}")),
-            ("/telemetry", serde_json::json!({"a": ["b", {"c": "\u{0}"}]})),
+            (
+                "/telemetry",
+                serde_json::json!({"a": ["b", {"c": "\u{0}"}]}),
+            ),
             ("/telemetry", serde_json::json!({"\u{0}": true})),
         ] {
             let mut v = ok.clone();

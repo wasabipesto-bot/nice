@@ -387,13 +387,21 @@ mod tests {
     fn client_bases() {
         for b in [64, 65] {
             assert!(Coord::for_base(b).unwrap().is_searched_by_clients());
-            assert!(Coord::with_digits(b, 4, 9, 6).unwrap().is_searched_by_clients());
+            assert!(
+                Coord::with_digits(b, 4, 9, 6)
+                    .unwrap()
+                    .is_searched_by_clients()
+            );
         }
         for b in 68..=70 {
             let c = Coord::for_base(b).unwrap();
             assert!(c.is_known() && !c.is_searched_by_clients(), "b{b}");
         }
-        assert!(!Coord::with_digits(10, 0, 1, 0).unwrap().is_searched_by_clients());
+        assert!(
+            !Coord::with_digits(10, 0, 1, 0)
+                .unwrap()
+                .is_searched_by_clients()
+        );
     }
 
     /// `count` pseudo-random n in `[lo, hi)` (xorshift, fixed seed).

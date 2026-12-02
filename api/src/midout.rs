@@ -225,10 +225,9 @@ pub fn accepted_alerts(body: &SubmissionBody, recorded: &MidoutSubmitted) -> Vec
             result_text(*canon_id, canon)
         );
         if !lacking.is_empty() {
-            line.push_str(&format!(
-                " The check reports nice numbers the canon lacks: {}.",
-                numbers_text(&lacking)
-            ));
+            line += " The check reports nice numbers the canon lacks: ";
+            line += &numbers_text(&lacking);
+            line += ".";
         }
         line.push_str(" The canon is kept and the field keeps its level.");
         alerts.push(Alert {
@@ -802,7 +801,9 @@ mod tests {
 
     /// The log lines since `mark`.
     fn log_since(mark: usize) -> Vec<String> {
-        let logs = LOGS.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let logs = LOGS
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         String::from_utf8_lossy(&logs[mark..])
             .lines()
             .map(str::to_string)
@@ -814,7 +815,12 @@ mod tests {
             .iter()
             .filter(|l| l.contains(level) && l.contains(has))
             .collect();
-        assert_eq!(found.len(), 1, "one {level} line with {has:?} in:\n{}", lines.join("\n"));
+        assert_eq!(
+            found.len(),
+            1,
+            "one {level} line with {has:?} in:\n{}",
+            lines.join("\n")
+        );
         found[0]
     }
 
@@ -825,18 +831,24 @@ mod tests {
     /// number and the reason.
     fn disagreement_and_numbers_are_logged(url: &str, conn: &mut PgConnection) {
         reset(conn, true);
-        let c = client(pool(url));
-        let first = claim_of(&c, 9);
+        let api = client(pool(url));
+        let first = claim_of(&api, 9);
         expire(conn, first);
-        let second = claim_of(&c, 9);
+        let second = claim_of(&api, 9);
         let mark = log_mark();
-        let (s, canon) = post(&c, &body(second, 9, &[], 0));
-        assert_eq!((s, canon["status"].as_str()), (Status::Ok, Some("canon")));
-        let (s, check) = post(&c, &body(first, 9, &["69"], 1));
-        assert_eq!((s, check["status"].as_str()), (Status::Ok, Some("check")));
+        let (status, canon) = post(&api, &body(second, 9, &[], 0));
+        assert_eq!(
+            (status, canon["status"].as_str()),
+            (Status::Ok, Some("canon"))
+        );
+        let (status, check) = post(&api, &body(first, 9, &["69"], 1));
+        assert_eq!(
+            (status, check["status"].as_str()),
+            (Status::Ok, Some("check"))
+        );
         assert_eq!(level(conn, 9).0, 1);
         let lines = log_since(mark);
-        let e = one_line(&lines, "ERROR", "check disagrees with its canon");
+        let error = one_line(&lines, "ERROR", "check disagrees with its canon");
         for want in [
             "base 10, field 10".to_string(),
             format!("claim {first}"),
@@ -846,33 +858,33 @@ mod tests {
             "survivors 0, checked 0, slices 1, nice numbers []".to_string(),
             "The check reports nice numbers the canon lacks: [69].".to_string(),
         ] {
-            assert!(e.contains(&want), "{want:?} in {e}");
+            assert!(error.contains(&want), "{want:?} in {error}");
         }
-        let w = one_line(&lines, "WARN", "reports nice numbers");
+        let warn = one_line(&lines, "WARN", "reports nice numbers");
         assert!(
-            w.contains(&format!("check submission {}", check["submission_id"]))
-                && w.contains("base 10, field 10")
-                && w.contains("user \"test\": [69]"),
-            "{w}"
+            warn.contains(&format!("check submission {}", check["submission_id"]))
+                && warn.contains("base 10, field 10")
+                && warn.contains("user \"test\": [69]"),
+            "{warn}"
         );
         // no zero-counter line below base 64
         assert!(!lines.iter().any(|l| l.contains("zero counter")));
 
         // a number the server refuses: 59 is in the field, and not nice
         let mark = log_mark();
-        let (s, _) = post(&c, &body(second, 9, &["59"], 1));
-        assert_eq!(s, Status::UnprocessableEntity);
+        let (status, _) = post(&api, &body(second, 9, &["59"], 1));
+        assert_eq!(status, Status::UnprocessableEntity);
         let lines = log_since(mark);
-        let e = one_line(&lines, "ERROR", "with nice numbers refused (422");
+        let error = one_line(&lines, "ERROR", "with nice numbers refused (422");
         assert!(
-            e.contains("nice numbers [\"59\"]") && e.contains(&format!("claim {second}")),
-            "{e}"
+            error.contains("nice numbers [\"59\"]") && error.contains(&format!("claim {second}")),
+            "{error}"
         );
         // a body that does not parse, with a number: logged too
         let mark = log_mark();
-        let mut b = body(second, 9, &["69"], 1);
-        b["survivors"] = json!("one");
-        assert_eq!(post(&c, &b).0, Status::BadRequest);
+        let mut unparsable = body(second, 9, &["69"], 1);
+        unparsable["survivors"] = json!("one");
+        assert_eq!(post(&api, &unparsable).0, Status::BadRequest);
         let lines = log_since(mark);
         one_line(&lines, "ERROR", "with nice numbers refused (400");
     }
@@ -882,11 +894,11 @@ mod tests {
     /// ERROR line, and nothing written.
     fn a_missing_canon_is_refused_and_logged(url: &str, conn: &mut PgConnection) {
         reset(conn, true);
-        let c = client(pool(url));
-        let first = claim_of(&c, 9);
+        let api = client(pool(url));
+        let first = claim_of(&api, 9);
         expire(conn, first);
-        let second = claim_of(&c, 9);
-        let (_, canon) = post(&c, &body(second, 9, &["69"], 1));
+        let second = claim_of(&api, 9);
+        let (_, canon) = post(&api, &body(second, 9, &["69"], 1));
         assert_eq!(canon["status"], "canon");
         sql_query(format!(
             "DELETE FROM midout_submissions WHERE id = {}",
@@ -895,31 +907,40 @@ mod tests {
         .execute(conn)
         .unwrap();
         let mark = log_mark();
-        let (s, e) = post(&c, &body(first, 9, &["69"], 1));
-        assert_eq!(s, Status::Conflict, "{e}");
-        let m = e["message"].as_str().unwrap();
+        let (status, reply) = post(&api, &body(first, 9, &["69"], 1));
+        assert_eq!(status, Status::Conflict, "{reply}");
+        let message = reply["message"].as_str().unwrap();
         assert!(
-            m.contains(&format!(
+            message.contains(&format!(
                 "its canon submission {} does not exist",
                 canon["submission_id"]
-            )) && m.contains("needs an operator"),
-            "{m}"
+            )) && message.contains("needs an operator"),
+            "{message}"
         );
         assert_eq!(
             count(conn, "SELECT COUNT(*) AS n FROM midout_submissions"),
             0
         );
         let lines = log_since(mark);
-        let l = one_line(&lines, "ERROR", "its field's canon is missing");
-        assert!(l.contains(&format!("claim {first}")) && l.contains("[69]"), "{l}");
+        let line = one_line(&lines, "ERROR", "its field's canon is missing");
+        assert!(
+            line.contains(&format!("claim {first}")) && line.contains("[69]"),
+            "{line}"
+        );
         one_line(&lines, "ERROR", "with nice numbers refused (409");
         // the same with no canon id at all
         sql_query("UPDATE midout_fields SET canon_submission_id = NULL WHERE id = 10")
             .execute(conn)
             .unwrap();
-        let (s, e) = post(&c, &body(first, 9, &[], 1));
-        assert_eq!(s, Status::Conflict, "{e}");
-        assert!(e["message"].as_str().unwrap().contains("it has no canon submission"), "{e}");
+        let (status, reply) = post(&api, &body(first, 9, &[], 1));
+        assert_eq!(status, Status::Conflict, "{reply}");
+        assert!(
+            reply["message"]
+                .as_str()
+                .unwrap()
+                .contains("it has no canon submission"),
+            "{reply}"
+        );
     }
 
     #[test]
@@ -968,7 +989,7 @@ mod tests {
         let levels = |a: &[Alert]| a.iter().map(|a| a.level).collect::<Vec<_>>();
         let b = parsed(&body(1_000_000_000_000_005, 9, &[], 0));
         // a canon with zero counters below base 64: nothing; at 64 and 65: WARN
-        assert!(accepted_alerts(&b, &recorded(ReplyStatus::Canon, 10)).is_empty());
+        assert_eq!(accepted_alerts(&b, &recorded(ReplyStatus::Canon, 10)), []);
         for base in [64, 65] {
             let a = accepted_alerts(&b, &recorded(ReplyStatus::Canon, base));
             assert_eq!(levels(&a), [Level::WARN]);
@@ -984,15 +1005,18 @@ mod tests {
         let mut v = body(1_000_000_000_000_005, 9, &[], 2);
         v["checked"] = json!(0);
         assert_eq!(
-            levels(&accepted_alerts(&parsed(&v), &recorded(ReplyStatus::Canon, 64))),
+            levels(&accepted_alerts(
+                &parsed(&v),
+                &recorded(ReplyStatus::Canon, 64)
+            )),
             [Level::WARN]
         );
         // counters non-zero: nothing; a check with zero counters: nothing
         let b1 = parsed(&body(1_000_000_000_000_005, 9, &[], 1));
-        assert!(accepted_alerts(&b1, &recorded(ReplyStatus::Canon, 64)).is_empty());
+        assert_eq!(accepted_alerts(&b1, &recorded(ReplyStatus::Canon, 64)), []);
         let mut agreeing = recorded(ReplyStatus::Check, 64);
         agreeing.matches_canon = Some(true);
-        assert!(accepted_alerts(&b, &agreeing).is_empty());
+        assert_eq!(accepted_alerts(&b, &agreeing), []);
         // numbers: WARN on canon and check, nothing on a resubmission
         let n = parsed(&body(1_000_000_000_000_005, 9, &["69"], 1));
         let a = accepted_alerts(&n, &recorded(ReplyStatus::Canon, 10));
@@ -1001,7 +1025,10 @@ mod tests {
             a[0].line,
             "middle-out canon submission 7 reports nice numbers: base 10, field 3, claim 1000000000000005, user \"test\": [69]"
         );
-        assert!(accepted_alerts(&n, &recorded(ReplyStatus::AlreadyRecorded, 64)).is_empty());
+        assert_eq!(
+            accepted_alerts(&n, &recorded(ReplyStatus::AlreadyRecorded, 64)),
+            []
+        );
         // a disagreeing check: ERROR, then the numbers' WARN
         let canon = SubmittedResult {
             username: "other".into(),

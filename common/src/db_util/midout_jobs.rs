@@ -433,7 +433,11 @@ impl MidoutFindings {
             if n == 0 {
                 String::new()
             } else {
-                let more = if n > i64::try_from(ids.len()).unwrap_or(i64::MAX) { ", ..." } else { "" };
+                let more = if n > i64::try_from(ids.len()).unwrap_or(i64::MAX) {
+                    ", ..."
+                } else {
+                    ""
+                };
                 let list: Vec<String> = ids.iter().map(ToString::to_string).collect();
                 format!(" [{}{more}]", list.join(", "))
             }

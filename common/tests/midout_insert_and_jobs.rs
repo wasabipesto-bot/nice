@@ -12,9 +12,9 @@
 
 #![cfg(feature = "database")]
 
+use diesel::connection::SimpleConnection;
 use diesel::pg::PgConnection;
 use diesel::prelude::*;
-use diesel::connection::SimpleConnection;
 use diesel::sql_query;
 use nice_common::db_util::cache::rebuild_search_totals;
 use nice_common::db_util::midout::insert_midout_base_rows;
@@ -540,10 +540,7 @@ fn incomplete_chunks_are_not_searched(conn: &mut PgConnection) {
         "1 5 5 2\n2 5 5 2\n3 5 5 0\n4 5 5 2\n5 0 0 0\n6 5 5 2\n7 5 5 2\n8 6 6 2\n9 6 6 2\n10 6 0 1\nbase 48 0"
     );
     // more searched n than the range: at most the range
-    exec(
-        conn,
-        "UPDATE midout_chunks SET range_size = 4 WHERE id = 3",
-    );
+    exec(conn, "UPDATE midout_chunks SET range_size = 4 WHERE id = 3");
     recompute_midout_chunks(conn, &[3]).unwrap();
     assert!(chunks_and_base(conn).contains("\n3 4 4 0\n"));
 }

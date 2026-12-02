@@ -13,10 +13,10 @@
 //! (every 97th disqualified), then 3,000 more; the fifth chunk never has a
 //! submission.
 
+use diesel::connection::SimpleConnection;
 use diesel::pg::PgConnection;
 use diesel::prelude::*;
 use diesel::sql_query;
-use diesel::connection::SimpleConnection;
 use nice_common::db_util::job_state::WATERMARK_SAFETY_MARGIN as MARGIN;
 use nice_common::db_util::midout::{insert_midout_base, insert_midout_chunk, insert_midout_fields};
 use nice_common::midout::coord::Coord;
@@ -106,7 +106,8 @@ fn without_the_midout_tables(url: &str, conn: &mut PgConnection) {
     for full in [false, true] {
         let out = run_jobs(&scoped, full);
         assert_eq!(
-            out.matches("WARN: the middle-out tables are missing").count(),
+            out.matches("WARN: the middle-out tables are missing")
+                .count(),
             1,
             "{out}"
         );
@@ -457,7 +458,10 @@ fn midout_pass_of_the_jobs_binary() {
         conn,
         "SELECT field_id AS n FROM midout_submissions WHERE id = 12500",
     );
-    let field_5 = count(conn, "SELECT field_id AS n FROM midout_submissions WHERE id = 5");
+    let field_5 = count(
+        conn,
+        "SELECT field_id AS n FROM midout_submissions WHERE id = 5",
+    );
     let out = run_jobs(&url, false);
     assert!(
         out.contains(&format!(
@@ -481,7 +485,11 @@ fn midout_pass_of_the_jobs_binary() {
         "{out}"
     );
     assert!(snapshot(conn).midout_chunks.ends_with("\n5 0 0 0"));
-    assert!(base_row(conn, 64).ends_with(" 0 0"), "{}", base_row(conn, 64));
+    assert!(
+        base_row(conn, 64).ends_with(" 0 0"),
+        "{}",
+        base_row(conn, 64)
+    );
 
     without_the_midout_tables(&url, conn);
 }
