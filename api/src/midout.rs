@@ -97,9 +97,6 @@ pub async fn submit_midout_route(data: Data<'_>, pool: &State<PgPool>) -> ApiRes
             BodyRefusal::TooManyNumbers(m) => unprocessable_entity_error(m),
         })
         .map_err(refused)?;
-    if let Some(reason) = &body.telemetry_dropped {
-        emit(&telemetry_dropped_alert(&body, reason));
-    }
 
     let mut conn = db_conn(pool).map_err(refused)?;
     let recorded = submit_midout(&mut conn, &body, "unknown")
@@ -128,6 +125,13 @@ pub async fn submit_midout_route(data: Data<'_>, pool: &State<PgPool>) -> ApiRes
         username = body.username,
         "New Submission"
     );
+    // A dropped telemetry is logged once the search is recorded (a refused
+    // body gets its refusal's line instead), and not for a resubmission.
+    if let Some(reason) = &body.telemetry_dropped
+        && recorded.status != ReplyStatus::AlreadyRecorded
+    {
+        emit(&telemetry_dropped_alert(&body, reason));
+    }
     for alert in accepted_alerts(&body, &recorded) {
         emit(&alert);
     }
@@ -425,7 +429,7 @@ pub fn canon_missing_alert(body: &SubmissionBody, message: &str) -> Alert {
 }
 
 /// The WARN line for a body whose telemetry was dropped (`reason` is the
-/// server's own words); the search goes on to be recorded without it.
+/// server's own words), logged once the search is recorded without it.
 #[must_use]
 pub fn telemetry_dropped_alert(body: &SubmissionBody, reason: &str) -> Alert {
     Alert {
