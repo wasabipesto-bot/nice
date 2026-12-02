@@ -211,7 +211,7 @@ const N=[
  con:`→ the slice list.`,
  cost:`Microseconds.`,
  chk:`An error, not a partial field, for anything else. Groups are capped at 256 slices because the per-unit counters are 32-bit; of those only <code>survivors</code> enters an account (its wrap is loud), the others are telemetry (shown by injection, 2026-11-29).`,
- refs:[[G,4493,'base 64 only'],[C,90,'pub fn fits'],[CO,296,'pub fn field_digits']]},
+ refs:[[G,4493,'base 64 only'],[C,90,'pub fn fits'],[CO,297,'pub fn field_digits']]},
 {id:'fslices',x:X1,y:474,h:62,L:'host',S:'proc',fq:'F',fld:1,t:'the field’s 4,096 slices',s:['digit 4 × digit 8, digit 4 innermost','64 consecutive slices share digits 5–8'],
  why:`A field of the default coordinate fixes digits 5–7. Its slices are every value of digits 4 and 8 with those fixed. Ordering digit 4 innermost lets 64 consecutive slices reuse one level of tops.`,
  con:`→ key, shared parent lists, sampled slice, the group loop.`,
@@ -436,7 +436,7 @@ const N=[
  con:`Stamps the field and inserts the claim in one transaction → the client's claim at the top of the map. 200 with the claim, 204 when nothing is claimable, 503 on a database error.`,
  cost:`Base 64 inserted in full on a local PostgreSQL (2026-12-02, all in cache; custom / generic plan): 0.67 / 0.28 ms untouched; 7.6 / 6.6 ms behind 10,000 live claims; half the base searched, 40 ms once after the burst of updates, then 1.0 ms, 0.42 / 0.13 ms after a vacuum. 8 threads × 1,000 claims: 5.8 s (1,387 claims/s), 11.5 s behind 10,000 live claims, 5.7 s half searched; 8,000 distinct fields each time. As the real client saw it on the cards: 5 ms median in the API's log.`,
  chk:`8 threads × 100 claims never share a field; claims over an hour old are freed, younger ones held, a searched field never handed out again; the plan is an index scan whose rows passed equal the live claims (database tests, 2026-12-02).`,
- refs:[[AM,40,'get("/claim/midout")'],[DM,715,'pub fn try_claim_midout_field'],[MG,213,'idx_midout_fields_cl0']],
+ refs:[[AM,40,'get("/claim/midout")'],[DM,715,'pub fn try_claim_midout_field'],[MG,226,'idx_midout_fields_cl0']],
  ov:`Production's nice-only claims are served from a queue filled in advance (a direct claim cost 90 ms against 130M rows).`},
 {id:'ssearch',x:400,y:2272,h:80,w:210,L:'host',S:'proc',fq:'F',t:'the field is searched',s:['the lanes above','accounts · sampled check'],
  why:`The client searches exactly the field the claim names (it rebuilds the coordinate from the claim and refuses one it does not know) and submits that field by value. Everything the server records rests on this search: the server adds no evidence of its own that it ran, or ran right.`,
@@ -468,13 +468,13 @@ const N=[
  con:`→ the tables, in one transaction, the base's row locked so two insertions cannot both pass the overlap check.`,
  cost:`8.7 s for base 64.`,
  chk:`The fields cover base 64 (262,144) and base 65 (274,625) exactly: proved by an independent computation in the soundness pass from the definitions, against the inserted rows (<code>G2/BUILD/s4b/cover.py</code>). A second run, another coordinate, an n-range base, a base with chunks and no fields, and a base outside <code>CLIENT_BASES</code> (without <code>--any-coordinate</code>) are refused with nothing written.`,
- refs:[[IS,66,'is_searched_by_clients'],[DM,535,'pub fn plan_midout_base'],[DM,602,'pub fn insert_midout_base_rows'],[DM,390,'pub fn insert_midout_field_rows'],[CO,116,'pub const CLIENT_BASES']]},
+ refs:[[IS,66,'is_searched_by_clients'],[DM,535,'pub fn plan_midout_base'],[DM,602,'pub fn insert_midout_base_rows'],[DM,390,'fn insert_midout_field_rows'],[CO,118,'pub const CLIENT_BASES']]},
 {id:'sdb',x:640,y:2412,h:80,w:530,L:'coord',S:'store',t:'the midout tables (one additive migration)',s:['bases · chunks · fields · claims · submissions · job state','fields 55 MB at base 64 (85 MB half searched)','gives up after 5 s if it cannot lock bases'],
  why:`Six new tables; no existing table gains a column, constraint or index. A field is <code>(base, coordinate, v_start, v_size, n_count)</code> with a level (0 unsearched, 1 searched, 2 a second search agreed) and its canon; submissions keep the counters and shape as columns, so two searches compare without JSON.`,
  con:`Written by the insertion, the claim and the submission; read by the jobs and, through the public data API, by the site.`,
  cost:`Base 64 (local, 2026-12-02): fields and indexes 55 MB, 85 MB once half the base has been claimed and submitted; submissions 1.1 kB a row with the real client's telemetry (134 rows on the cards; the proposal assumed 1.7 kB).`,
  chk:`The composite foreign key refuses a change of coordinate while the base has a field. The operator's notes (rollout, each undo, resets, disqualifying) are printed by the insertion script and repeated in the migration; the soundness pass found operator steps that could leave fields or chunks shown as searched; the jobs now report each at ERROR, and the notes give the order.`,
- refs:[[MG,134,'lock_timeout'],[MG,156,'CREATE TABLE midout_fields'],[MG,183,'CREATE TABLE midout_submissions'],[MG,217,'idx_midout_submissions_disagree'],['common/src/midout/mod.rs',68,'pub const OPERATOR_NOTES']]},
+ refs:[[MG,147,'lock_timeout'],[MG,169,'CREATE TABLE midout_fields'],[MG,196,'CREATE TABLE midout_submissions'],[MG,230,'idx_midout_submissions_disagree'],['common/src/midout/mod.rs',67,'pub const OPERATOR_NOTES']]},
 ];
 // stage shares (9070 / 3080 ms per slice)
 const ST={tops:[0.759,0.393],par:[0.476,0.525],main:[2.607,5.542],exp:[0.356,1.108],chk:[0.112,null]};

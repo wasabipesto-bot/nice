@@ -24,7 +24,7 @@ server's queries and endpoints and the client mode use it.
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- CPU and lint (run `p3b08`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+- CPU and lint (run `p3b08`, commit `ff0e3dd0`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 267 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 300 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 
 ### Not in this PR

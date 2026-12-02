@@ -371,3 +371,71 @@ classifier refused the kill, so they run to the end (they only cost time: `v2d05
   ~21:30–22:30). The chains chain_cpu/db start after srcP3db; chain_dev after srcP3dev.
   Runner 3 hands back here (context). `f5a82640` NOT pushed: it waits for srcP3db and srcP3dev (ADDENDUM-V2-2 §1).
   No prs3 branch pushed, no workflow dispatched, no PR; nothing killed; keep-up.prs in place.
+- 19:04 runner 4 started (ADDENDUM-V2-3 in force). srcP3 green (above); srcP3db `--workspace` running; srcP3dev
+  waits for the card. C8 run started (ADDENDUM-V2-3 §1): the M4 builds the client at 13 (`61f5d109`;
+  `~/claude/scripts/p3_client.sh 61f5d109 p3c13`, M4 PID 18425, logs `~/claude/runs/p3c13`). The API for it
+  runs on **eventeo, not ivory** (reading the credentials of ivory's `midout-dev-pg` was refused by the harness;
+  so the NOTES-S3B pattern): `~/research/prs3/m4api.sh prs3/midout-13-client-mode p3a13
+  prs3/midout-14-insert-script` (PID 791546; CPU only, nice 15, 2 jobs; worktree `p3m4`, targets `t/p3m4`,
+  `t/p3m4ins`; own container `p3m-pg` 127.0.0.1:55438; nice_api 13 on 127.0.0.1:18692, PID in
+  `runs/p3a13/api.pid`; stop + record with `m4api_stop.sh p3a13`). Forwards from ivory (as NOTES-S3B):
+  ivory 127.0.0.1:18625 → eventeo 127.0.0.1:18692 (-L), mayalaran 127.0.0.1:18605 → ivory 127.0.0.1:18625 (-R).
+  Fresh database: the claim order is `(base_id, id)`, so the M4 gets fields 1 and 2, the same two that p3r13's
+  CUDA and Vulkan clients get on their fresh database: that is the comparison.
+- 19:26 runner 4: **defect in runner 3's `realapi.sh` found and fixed before it ran**: for p3r13 (REF 13, INSREF
+  14) it built 14's insertion script against 13's `nice_common`, which lacks `plan_midout_base`,
+  `insert_midout_base_rows`, `OPERATOR_NOTES`, `Coord::is_searched_by_clients` (found by my `m4api.sh`, same
+  construction: `runs/p3a13/ins_build.txt`, rc=101). `realapi.sh` now builds the script against INSREF's own tree
+  (worktree `p3ins`); file edited 19:26 while no `realapi.sh` ran (chain_dev still waits for srcP3dev), original
+  kept in ivory scratchpad `p4/realapi.orig.sh`. p3r14/p3r18 unaffected (INSREF = REF). For p3a13 the script is
+  built by `m4ins.sh` (worktree `p3m4i`). site check on ivory 19:06: `web/index.html` blob `7ba059a9` at 15 (= at
+  20): prettier 3.3.3 --check ok, `node --check` module ok. M4 client at 13 built 19:05 (122 s, sha256 431b3d1e…).
+  nice_api 13 built on eventeo (890 s), running PID 824746 on 127.0.0.1:18692. C10 done in body 05.
+- 19:38 runner 4: **srcP3db (f5a82640) green**: schema.sql 0 ERROR; migration on main's schema rc=0; dumps equal
+  (0 lines); `cargo test --release --workspace` with PostgreSQL rc=0 1926 s: 365 passed / 0 failed / 52 ignored in
+  12 binaries, no skips; nice_common `--features database --test '*'`: 5 passed / 0 failed. p3-pg removed 19:36.
+  chain_cpu / chain_db start now. `f5a82640` still waits for srcP3dev (card). p3a13: insertion (14's script, own
+  nice_common) 19:32: 262,144 fields / 100 chunks / `midout:4,8,5`, second insertion refused rc=1. Forwards opened
+  from ivory 19:32 (ssh PIDs 2694464 -L, 2694465 -R; pids in ivory scratchpad `p4/tun*.pid`). M4 runs 2 fields
+  from 19:32 (`~/claude/scripts/p3_real.sh p3c13 2`). NOTE: `ssh justin@mayalaran 'cmd'` returns exit 0 whatever
+  cmd returns: test remote state by output, not by exit code.
+- 19:42 runner 4: **C8 base 64 done on the M4** (`p3c13`, client `61f5d109` `--features cubecl`, Metal/WGSL,
+  macOS 27.2; API `p3a13` nice_api 13 on eventeo): run 1 rc=0 field t0 claim …000 242.24 s survivors 47956803400
+  checked 1376600006 slices 4096 nice [] → submission 1 canon; run 2 rc=0 field t1 claim …001 234.82 s survivors
+  48153982105 checked 1382847834 → submission 2 canon. DB: check_level 1 ×2, 0 ×262142. API stopped 19:42 (by
+  PID), p3m-pg removed. To compare with p3r13 (CUDA t0, Vulkan t1). Body 13 has the bullet (one ⟨⟩ for the
+  comparison). Next: `m4api2.sh prs3/midout-18-wide-field p3a18 prs3/midout-18-wide-field 65` (PID 844129,
+  same port 18692; forwards left open), then the M4 client at 18 (`bin/p3c18`, built by the queued
+  `p3_client.sh d0672576 p3c18`) one base-65 field (an M4 b65 field took ~309 s on 11-27, under 30 min).
+- 19:52 runner 4: **C8 base 65 done on the M4** (`p3c18`, client `d0672576` cubecl, 133 s build; API `p3a18`
+  nice_api 18 + 18's insertion script, base 65: 274,625 fields / 100 chunks): run rc=0 313 s, field t0 claim …000
+  311.76 s survivors 69504455263 checked 2219452781 slices 4225 nice [] → submission 1 canon. API stopped by PID,
+  p3m-pg removed, ivory forwards closed by PID 19:52. Compare with p3r18's CUDA field (t0). Body 18 bullet added
+  (one ⟨⟩); its "not run against a database" sentence replaced.
+- 21:26 runner 4: **srcP3dev (f5a82640) green** on the RTX 3060 (card free 20:07, done 21:19): CUDA and Vulkan each
+  pass `cubecl_midout_` (9), gpu_slices_equal_cpu, field_parent_sharing (2), field_only_defect (2),
+  check_input_defect (2), transpose_bit (2), counter_wrap (2), accounts_faults (1), field_485_equals_496 (2),
+  wide_slices_equal_cpu, wide_faults, wide_field_parent_sharing, wide_field_only_defect, wide_check_input_defect,
+  wide_transpose_bit, wide_counter_wrap, wide_field_485_equals_496 (1 each): every line "test result: ok", 0
+  failed. Three Vulkan rows rc=139 after "test result: ok" (field_485, wide_check_input, wide_field_485): the
+  known exit segfault of the Vulkan test binary (AUD2/NOTES-NOTES.md:54). **`dev/mo-server` = `f5a82640` on the
+  fork, pushed 21:26:48 as a fast-forward from `caec0a8a`** (ls-remote checked before and after). chain_dev starts.
+- 21:28 runner 4: bodies filled so far from this round's runs: 01 (`p3b01`), 02 (`p3b02`), 03 (`p3b03`, `p3d03`):
+  no ⟨ left in them. 15's site line filled (blob `7ba059a9`). Fill helpers in ivory scratchpad
+  `p4/fill.py NN…` (CPU + database bullets from `p3bNN`/`p3dbNN`, refuses on any rc≠0 or skip) and
+  `p4/devsum.sh TAG` (device rows + test names). p3db09–15 all finished by 21:26 (to check per body).
+- 22:24 runner 4: p3b01–08, p3d03, p3d04, p3db09–15 all done and green (rc=0; Vulkan 139 after ok only). Bodies complete (no ⟨): 01, 02, 03, 04. CPU bullets filled: 05–08. p3d05 running on the card.
+- 22:26 runner 4: **p3b09 lint FAILED** (`cargo fmt --check`: a blank line after `impl MidoutFieldRecord {` in
+  `common/src/db_util/midout.rs`, only in 09's tree; 10–20 do not have it). Fixed: **09 = `f506df64`** (the line
+  removed, same message), 10–20 re-parented with `git commit-tree` on their unchanged trees (each
+  `git diff --quiet old new` empty; 20 still equals `f5a82640`). Old → new: 09 25c88d0f→f506df64, 10
+  b7eeceb7→1ac82fdc, 11 0f2cd4d2→aa2ca265, 12 738ede34→1c55ad70, 13 61f5d109→3c8ca797, 14 d52bcd02→393d2951, 15
+  03746fce→1ab92c21, 16 33d13726→c6f66fdd, 17 83a9508c→09c1ddba, 18 d0672576→40ca588c, 19 ea5fa378→bffa7f8f, 20
+  2767802a→8d9062e2 (list: ivory scratchpad `p4/recut.txt`, also eventeo `~/research/prs3/recut.txt`). Local refs
+  moved (ivory); eventeo's clone: new commits pushed as `wip/p3fix-NN`, then `git branch -f` there (no
+  force-push anywhere). chain_cpu and chain_dev resolve branches by name, so p3b10–20 and every device run from
+  here use the new commits. Re-runs queued (`chain_fix.sh`, PID 1031281): p3db09b…p3db15b now (the old p3db09–15
+  were on old commit ids), then p3b09b after chain_cpu. Old p3db09–15, p3c13/p3a13, p3c18/p3a18, p3m20: superseded
+  by id (same trees except 09). Redone: API `p3a13b` (m4api2.sh fixed to build the script against its own tree, and
+  to try a second insertion), M4 `p3c13b`, `p3c18b` (client builds) and `p3m20b` (Metal tests at 8d9062e2).
+  Bodies: old ids replaced by new ones.

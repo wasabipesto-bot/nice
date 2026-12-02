@@ -17,13 +17,7 @@ digit 8 inside a field, and adds the fault tests that go through the group path.
   device, with production's check in its probe and gated modes (`run_slice_dev_with`), and its list must equal
   the CPU's n for n. This is the only check that sees a kernel computing wrongly; the accounts see only work that
   did not run.
-- **Fault tests through the group path** (`audit.rs`): every fault the accounts must see is loud, and a
-  prefilter that drops too much (`F_PF_DROP`) is loud through the sampled check. The split-plane faults run on
-  the emulation build, and without a fault that build gives production's counts. Also faults that reach only the
-  field run (`F_PF_FIELD`) or the check's input (`F_CHECK_N`), and a group counter that wraps (`F_CNT_WRAP`):
-  only a survivor wrap must fail, and it does. `audit.rs` also holds the coordinate partition tests and the
-  CUDA audits of faults, key and group independence, and group against single (tier (c); not run for this
-  pull request).
+- **Fault tests through the group path** (`audit.rs`; list below).
 - **Parents shared across digit 8.** A field of the `(4, 8, 5)` coordinate holds 4,096 slices, 64 for each of its
   64 values of digits 4–7. At the field's start, `anc8_kernel` lists, for each value, the depth-4 roots whose
   depth-8 ancestor has 16 distinct digits 0–7 of r² and r³ (one synchronisation). Each slice's `hist2` then runs
@@ -35,6 +29,17 @@ digit 8 inside a field, and adds the fault tests that go through the group path.
   fixed capacity of 3,400,000 roots, and a longer list is an error; the 64 lists take about 870 MB of card
   memory, allocated on first use. Two more fault bits: `F_SKIP_ANC` (the pass not launched) and `F_ANC_SPLIT`
   (certified roots outside lane 0 lost from the plane's ballot; split-plane emulation).
+
+<details><summary>The fault tests in <code>audit.rs</code></summary>
+
+Every fault the accounts must see is loud, and a prefilter that drops too much (`F_PF_DROP`) is loud through the
+sampled check. The split-plane faults run on the emulation build, and without a fault that build gives
+production's counts. Also faults that reach only the field run (`F_PF_FIELD`) or the check's input
+(`F_CHECK_N`), and a group counter that wraps (`F_CNT_WRAP`): only a survivor wrap must fail, and it does.
+`audit.rs` also holds the coordinate partition tests and the CUDA audits of faults, key and group independence,
+and group against single (tier (c); not run for this pull request).
+
+</details>
 
 ### What sharing is for, and what it was measured to give
 
@@ -54,7 +59,7 @@ account and fault tests are part of this path's checks. It has not been measured
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
 - Device tests on the RTX 3060 through CUDA and through Vulkan (run `p3d05`): ⟨each test, result, time⟩.
-- CPU and lint (run `p3b05`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+- CPU and lint (run `p3b05`, commit `b2bafb7a`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 261 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 294 passed, 0 failed, 70 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 - Not yet run at 64 lanes.
 

@@ -20,7 +20,7 @@ server.
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `ea5fa378`. Then delete this line.⟩
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `bffa7f8f`. Then delete this line.⟩
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 

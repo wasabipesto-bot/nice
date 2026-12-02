@@ -2,7 +2,7 @@
 
 A plan, ready to become the engineer's brief the hour the window is granted (the user, 2026-12-02: "At the end
 I'll grant you some time on demoux to test before wrapping."). About two hours. Code under test: fork branch
-`dev/mo-server` at **`caec0a8a`** (`02b1916a` plus two cleanup commits, wording and changelog, then an uncalled query and a stale attribute removed; no functional change; or its head on the day: say which). The first version of this plan, written
+`dev/mo-server` at **`f5a82640`** (`02b1916a` plus three cleanup commits with no functional change: wording and changelog; an uncalled query and a stale attribute; the (4, 9, 6) coordinate named `K9`, two tests without data removed, comments; or its head on the day: say which). The first version of this plan, written
 before the server existed, is kept as `G2/WINDOW4-PLAN-v1-2026-11-30.md`.
 
 **Why this card.** It is the only 64-lane hardware within reach and it will carry most of base 64. Nothing added

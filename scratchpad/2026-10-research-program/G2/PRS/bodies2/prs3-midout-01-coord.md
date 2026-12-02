@@ -36,11 +36,9 @@ inside a field however it likes. Fields of the n-range kind do not have that pro
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `b07b8fd3`. Then delete this line.⟩
-
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- CPU and lint (run `p3b01`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+- CPU and lint (run `p3b01`, commit `b07b8fd3`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 241 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 271 passed, 0 failed, 66 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 
 ### Not in this PR

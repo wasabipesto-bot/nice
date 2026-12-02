@@ -33,7 +33,7 @@ the progress and the credit of middle-out bases from the middle-out tables, and 
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `0f2cd4d2`. Then delete this line.⟩
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `aa2ca265`. Then delete this line.⟩
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 

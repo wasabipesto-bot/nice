@@ -31,7 +31,7 @@ calls or reads any of it. It comes before the client mode because the mode's tes
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `738ede34`. Then delete this line.⟩
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `1c55ad70`. Then delete this line.⟩
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 

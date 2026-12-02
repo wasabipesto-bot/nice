@@ -18,7 +18,7 @@ This pull request puts the wide path's kernels under the same Apple-division lin
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `83a9508c`. Then delete this line.⟩
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `09c1ddba`. Then delete this line.⟩
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 

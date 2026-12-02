@@ -22,7 +22,7 @@ decline it without losing anything the other pull requests need.
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `2767802a`. Then delete this line.⟩
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `8d9062e2`. Then delete this line.⟩
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060 and on an Apple M4 (macOS 27.2).
 

@@ -40,12 +40,18 @@ lets the client's `midout` mode search base 65.
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `d0672576`. Then delete this line.⟩
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `40ca588c`. Then delete this line.⟩
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
 - Device tests on the RTX 3060 through CUDA and through Vulkan (run `p3d18`): ⟨each test, result, time⟩.
 - The real client against the real API (run `p3r18`), all on 127.0.0.1: PostgreSQL 17 from this branch's `schema/schema.sql`, base 65 inserted by the insertion script (a second insertion refused), `nice_api` started, `nice_client midout` once through CUDA and once through Vulkan (one real field each, searched and submitted), then `nice_jobs`: ⟨fields, times, counts, the recorded rows⟩.
+- Apple Metal (run `p3c18`/`p3a18`): on an Apple M4 (macOS 27.2), `nice_client` built at this commit with
+  `--features cubecl` (wgpu, WGSL → Metal; 133 s), one run of `nice_client midout --gpu-backend cubecl` against
+  this branch's `nice_api` on the Linux machine (its own PostgreSQL 17 from this branch's `schema/schema.sql`,
+  base 65 inserted by this branch's script: 274,625 fields, 100 chunks), through ssh forwards bound to loopback
+  at every end. Base-65 field 1 (t 0): 311.76 s, survivors 69,504,455,263, checked 2,219,452,781, 4,225 slices, no
+  nice number; recorded as canon. ⟨equal to the RTX 3060's CUDA counts for the same field in p3r18: yes/no⟩
 - CPU and lint (run `p3b18`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 - Not yet run at 64 lanes.
@@ -53,7 +59,6 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 ### Not in this PR
 
 The wide bench (`midout_wide_bench`, `time_field_wide`). No server code changes here. Because `CLIENT_BASES` now
-includes 65, `insert_midout_fields.rs` accepts base 65 without `--any-coordinate`; that was not run against a
-database for this pull request.
+includes 65, `insert_midout_fields.rs` accepts base 65 without `--any-coordinate` (run above).
 
 Changelog: "Search base 65 in the `midout` mode (#NNN)." `detailed` and `niceonly` are untouched.

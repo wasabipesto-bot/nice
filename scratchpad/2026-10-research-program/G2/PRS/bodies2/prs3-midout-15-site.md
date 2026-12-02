@@ -16,9 +16,13 @@ request shows middle-out bases on the site. With no middle-out rows the page is 
 
 ### How it was tested
 
-⟨Also: prettier 3.3.3 `--tab-width 4 --check web/index.html` and `node --check` of its module, on ivory, naming the blob id of `web/index.html` at this commit (C7). FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `03746fce`. Then delete this line.⟩
+⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `1ab92c21`. Then delete this line.⟩
 
-On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
+- The page (`web/index.html`, blob `7ba059a9`, the same blob at every later branch of the series): `prettier@3.3.3
+  --tab-width 4 --check` passes, and `node --check` of its module script passes (Node 24, on a second Linux
+  machine).
+
+The Rust side, on one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060:
 
 - Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db15`): PostgreSQL 17, a database built from this branch's `schema/schema.sql`, then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace` ⟨…⟩ and `cargo test --release -p nice_common --features database --test '*'` ⟨…⟩; the migration applied to main's schema ⟨rc⟩, and the schema dumps of the two ⟨equal or not⟩.
 - CPU and lint (run `p3b15`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
