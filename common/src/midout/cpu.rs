@@ -1231,7 +1231,7 @@ mod tests {
         threaded_equals_single(|_, _, _| true);
     }
 
-    /// The threaded slice join at bases 64 and 65 on each thread count
+    /// The sampled check's CPU slice at bases 64 and 65 on each thread count
     /// of `MIDOUT_CPU_THREADS` (default `1,2,4`): every count and the
     /// survivors in order equal the first count's, with the time of each.
     /// Slices `MIDOUT_CPU_SLICES` as `base:slice,…` (default one of each).
