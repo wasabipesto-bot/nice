@@ -31,6 +31,7 @@ Nothing is sent to Dan from here: findings worth passing on go in the daily repo
 Log (newest first):
 - 2026-12-02 05:50 UTC: #7 closed in Lean (`conj7_holds : Niceness.conj7`; LEAN7.1).
 - 2026-12-02: his Lean statements read at `7eb2feab` (`conjectures/lean/`): `conj7` follows from C7.1 with (c₀, C) = (2, 87); `conj8` and `conj9` are true by C8.1 and CUBE.1; no mis-statement found by reading (not built). The document for him: `DAN12/FOR-DAN.md` and the Claude doc of the same content. Candidate next step: a Lean proof of `Niceness.conj7`.
+- 2026-12-02 15:46 UTC: #6: the prover returned a complete written proof (`C6/PROOF.md`, θ = 0.635, every b ≥ B with b mod 5 ≠ 1, B effective and astronomically large, nothing cited; `C6/check.py` 12 checks, re-run by me, exit 0). I read it line by line and found no error. Sent to an outside referee (`ADVISOR/2026-12-02-c6-referee.prompt.txt`). Not yet counted as proved.
 - 2026-12-02 14:56 UTC: #6 (weak form) opened: proof plan `C6/SKETCH.md` (greedy low digits + Weyl + Bonferroni, θ ≈ 0.638), probe on the prediction at bases 20–85; a prover is writing it out (`C6/BRIEF-PROVER.md`).
 - 2026-12-01 22:02 UTC: #8 settled (C8.1): holds; edge model confirmed blind on 5 million events; last step 2 σ low at base 30.
 - 2026-12-01: #7 proved (C7.1), corollary corrected; #8 base 26 counted (R = 0.972) and base-30 predictions frozen (C8.0).

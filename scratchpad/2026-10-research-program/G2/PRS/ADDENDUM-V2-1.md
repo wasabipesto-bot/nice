@@ -1,4 +1,4 @@
-# Addendum 1 to BRIEF-V2 (director, 2026-12-02 15:12 UTC)
+# Addendum 1 to BRIEF-V2 (director, 2026-12-02 15:08 UTC)
 
 Read after `BRIEF-V2.md` and `STATE2.md`. Where this file and the brief differ, this file wins. Copy its points
 into `STATE2.md` when you act on them, so that your successor does not need this file.
