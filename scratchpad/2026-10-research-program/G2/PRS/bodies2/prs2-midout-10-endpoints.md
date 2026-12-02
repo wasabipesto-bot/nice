@@ -34,9 +34,6 @@ middle-out base in the database the claim answers 204.
 
 ### How it was tested
 
-**PENDING — the ⟨…⟩ values come from `runs/v3b10`, `runs/v3db10` on eventeo (commit `bd133db1`'s tree, ref
-`wip/prs2v3-10`).**
-
 On one Linux x86_64 machine (Rust 1.100.0), PostgreSQL 17 in a local container on 127.0.0.1 (a database made for
 this run from this branch's `schema.sql`).
 
@@ -46,14 +43,14 @@ this run from this branch's `schema.sql`).
   and disagreeing); a middle-out claim id on the old `/submit`; a write failing mid-transaction; the ERROR/WARN
   lines; a missing canon. Without a database both endpoints answer 503. `validate`'s unit tests are ordinary CPU
   tests.
-- `NICE_TEST_DATABASE_URL=postgres://…/<scratch db> cargo test --release --workspace` passes ⟨v3db10⟩ tests,
+- `NICE_TEST_DATABASE_URL=postgres://…/<scratch db> cargo test --release --workspace` passes 334 tests (47 ignored, none skipped),
   among them `midout_endpoints_against_postgres`, `midout_queries_against_postgres` and
   `field_queue_against_postgres`; `cargo test --release -p nice_common --features database --test '*'` with the
-  same variable passes ⟨v3db10⟩.
+  same variable passes 4 (in 4 binaries).
 - CI has no database and its test job runs only the default members, so it never runs the API's tests (the
   no-database 503 tests included) or any PostgreSQL test. They ran by hand with the two commands above.
-- `just lint` is clean; `cargo test --release` (default members: `nice_client`, `nice_common`) passes ⟨v3b10⟩
-  tests; `cargo test --release -p nice_common --features gpu --lib` passes ⟨v3b10⟩; `nice_client` builds with
+- `just lint` is clean; `cargo test --release` (default members: `nice_client`, `nice_common`) passes 278
+  tests; `cargo test --release -p nice_common --features gpu --lib` passes 311 (72 ignored); `nice_client` builds with
   `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow has not run on this branch yet; the branch adds no device test.
 

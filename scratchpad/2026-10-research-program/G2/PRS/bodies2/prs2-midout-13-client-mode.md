@@ -37,18 +37,18 @@ error; a server with them but no middle-out base answers 204, and the mode ends 
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- **PENDING — confirm the real runs against `runs/v2r13` (on `b775650e`, a tree that differs from this commit's
-only in `common/src/db_util/midout.rs` and an attribute in `common/examples/support/args.rs`, neither compiled
-into the client) and the ⟨…⟩ values against `runs/v3b13`, `runs/v3x13` (ref `wip/prs2v3-13`) before this body is
-used.**
+- **PENDING — the ⟨…⟩ values come from `runs/v3b13`, `runs/v3x13` (ref `wip/prs2v3-13`).**
+
+The real-field runs below ran on commit `b775650e`, whose tree differs from this commit's only in an uncalled
+database query and an attribute in an example's helper, neither compiled into the client.
 
 **Real fields through the real client**, against `scripts/midout_coordinator.py` on 127.0.0.1 (release builds,
   LTO off): base-64 fields t = 77777 and 77778 of `midout:4,8,5` (2^57 n each, 4,096 slices).
-  - through CUDA (`--gpu-backend cubecl-cuda`): searched in 67.93 s, survivors 48,216,914,309, checked
-    1,384,731,444, no nice numbers, sampled CPU check of slice 759952500 equal (17.7 s of CPU), recorded `canon`;
-  - through Vulkan (`--gpu-backend cubecl`, a `gpu,cubecl-spirv` build, `DiscreteGpu(1)`): searched in 61.97 s,
-    survivors 48,226,196,659, checked 1,385,012,571, no nice numbers, sampled check of slice 105641102 equal,
-    recorded `canon`;
+  - through CUDA (`--gpu-backend cubecl-cuda`): searched in 70.11 s, survivors 48,216,914,309, checked
+    1,384,731,444, no nice numbers, sampled CPU check of slice 676066378 equal (19.7 s of CPU), recorded `canon`;
+  - through Vulkan (`--gpu-backend cubecl`, a `gpu,cubecl-spirv` build, `DiscreteGpu(1)`): searched in 63.69 s,
+    survivors 48,226,196,659, checked 1,385,012,571, no nice numbers, sampled check of slice 910947514 equal
+    (15.2 s of CPU), recorded `canon`;
   - a third run found nothing claimable and ended with success; `midout_audit.py` passed (two fields, one canon
     each). These runs shared the machine with CPU test builds, so the times are not a benchmark.
 - The mode's 22 tests (options, claim checks, the loop with stand-ins: the stop rule, the overlap, failures,

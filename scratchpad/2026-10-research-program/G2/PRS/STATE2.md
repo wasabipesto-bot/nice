@@ -168,127 +168,47 @@ classifier refused the kill, so they run to the end (they only cost time: `v2d05
 - Left as is (judged not a forward reference): `common/tests/midout_queries.rs` "as the API's bound statement runs"
   at 09 (the API crate exists on main).
 
-## What is left (in order)
+## What is left (in order; runner 2's version, 17:28 — supersedes runner 1's list)
 
-1. Wait for the runs (check `rc.txt` of each tag; `test result` lines; device logs `dev_*`). A Vulkan `rc=139`
-   after `test result: ok` is the known exit segfault (first cut). Recheck the tree of a run's ref against the
-   final head before using it.
-2. Push each branch to the fork only after its last check passed, in order (`git push fork prs2/midout-NN-…` from
-   ivory's worktree; new names, never force), then `gh workflow run "GPU Device Parity" -R wasabipesto-bot/nice
-   --ref prs2/midout-NN-…` and record the run id here (cancelled macOS job = "not run").
-3. Bodies: none drafted yet. Write `bodies2/prs2-midout-NN-<slug>.md` for all 19 from the first cut's `bodies/`
-   plus REVIEW.md's fixes and BRIEF-V2.md's rules (see "Bodies" above); 05's body merges first-cut 05 + 06 and gives
-   the sharing's −3.1 % as measured (RTX 3080, Vast, one base, one session; `G2/BUILD-NOTES.md` §13), not as a
-   speed-up; 09's body: do not apply the migration on its own; 04/05 ask the maintainer for the RX 9070 XT run at
-   64 lanes; 19's body: the maintainer may decline it.
-4. When 19's tree is on the fork: `git fetch fork && git diff --stat fork/dev/mo-server fork/prs2/midout-19-audit-extras`
-   (must be empty; show it), check `git ls-remote fork refs/heads/dev/mo-server` is still `8fa1b88d`, then
-   `rm ~/research/keep-up.prs` on eventeo.
-
-## Runner 2 (from 15:08 UTC): ADDENDUM-V2-1 (director, 15:12) and what was done on it
-
-**The addendum, copied (it wins over the brief):** (1) one commit on `dev/mo-server` removing
-`db_util::midout::get_midout_submission_by_claim` (no caller, no test) and the stale `#[allow(dead_code)] // not
-every example takes --digits` on `support::args::digits` (keep the attribute only on branches where an example does
-not call it; none: from 07 on every present example calls it); checked on eventeo (`just lint`, workspace tests WITH
-the database tests on a database from that commit's `schema.sql`, GPU-library tests, both client builds) BEFORE a
-plain fast-forward push to the fork; it becomes the source of truth. Then rebuild the affected local branches as one
-new commit each, record old → new ids; checks on unchanged trees stay valid, changed trees need their checks again.
-(2) **Push nothing more (03–19 stay local) and dispatch no workflow** until a fresh reviewer has read the local
-series and the bodies; bodies say what ran and that the parity workflow has not run on the branch yet. (3) Do not
-kill or work around the queued chains on eventeo (a kill was declined); queue behind them; one device job on the
-card at a time. (4) Order: source commit checked + pushed; branches rebuilt + tree check; checks queued, bodies
-drafted meanwhile; when all checks are in and all bodies written, update STATE2, leave `keep-up.prs`, hand back.
-
-**Source commit:** `caec0a8a` "midout: drop an uncalled submission lookup and a stale dead_code allowance" on
-`dev/mo-server` (local worktree `.worktrees/mo-server`, committed 15:10; 2 files, 16 deletions). Pushed to eventeo's
-clone only as `wip/mo-server-caec`. **Not yet on the fork**: waits for `runs/srcA` (script `~/research/prs/src.sh`:
-lint; `cargo test --workspace` with `NICE_TEST_DATABASE_URL` on `smoke-pg` 127.0.0.1:55433, db `prs_srcA`; nice_common
-integration tests `--features database`; gpu lib tests; both client builds; worktree `.worktrees/mosrc`, target
-`t/mosrc`; nohup PID 431799, started 15:10). Then `git -C .worktrees/mo-server push fork dev/mo-server` (fast-forward
-from `8fa1b88d`; never force).
-
-**Rebuilt local branches (15:11; old → new; 01–09 unchanged):** 10 `5aa4fb2a`→`4c5f84da`, 11 `777c45bf`→`3ded684f`,
-12 `d08ab14d`→`bff1718a`, 13 `2932a0e8`→`7eb15db6`, 14 `d5aae2e8`→`8e2b143a`, 15 `70c95156`→`0f4734ba`, 16
-`c28fd91d`→`a5157c42`, 17 `348ef3ef`→`fc1a1448`, 18 `052f8f06`→`9cb47c23`, 19 `597579c1`→`45e3846d`. Each differs
-from its old commit only by the function's removal (10–19) and the attribute line (12–19; 07–11 never had it); 10's
-commit message lost its sentence on the function. `git diff --quiet caec0a8a prs2/midout-19-audit-extras` → equal;
-19 commits on `4c4432fa`. eventeo refs `wip/prs2v3-NN` = the new heads.
-
-**Which old runs still stand for the new 10–19:** the changed lines are in `common/src/db_util/` (compiled only with
-nice_common's `database` feature, which only `nice_api`/`nice_jobs` enable) and in `common/examples/support/args.rs`
-(an attribute; examples only). The device test binaries (`tbin.sh`: nice_common `--lib`, features
-`cubecl-<rt>,midout-box-tests`), the client binaries of `real2.sh`/`real65.sh` (nice_client, no `database`) and the
-WGSL lint compile no changed file, so the device/real/wgsl runs queued on the old trees (`v2r13`, `v2d16`, `v2w16`,
-`v2d17`, `v2d17s`, `v2r17`) count for the new heads by that argument (same compiled sources, not the same tree: the
-bodies must say so; **director to confirm**). `v2e18` (benchw: builds the wide-bench example, which includes
-args.rs) differs only by the removed attribute. Every CPU check (lint, tests, builds, database, stack, clippy) of
-10–19 is re-run on the new heads by `~/research/prs/v3chain.sh` (nohup PID 438567, waits for `runs/srcA/done`; copies
-`verify3.sh`, `db3.sh`, `coord3.sh` (port 18571), `extra3.sh`, `stack3.sh` (API ports 18691/18692), `chk3.sh` on
-worktrees `mosrc`/`mosrc-chk`, targets `t/mosrc`/`t/mosrc-chk`, PostgreSQL `smoke-pg` :55433, which it starts and
-stops): tags `v3b10 v3db10 v3b11 v3db11 v3b12 v3k12 v3e12 v3b13 v3x13 v3b14 v3db14 v3st14 v3b16 v3c16 v3b17 v3c17
-v3b18 v3e18 v3b19 v3c19`, then `runs/v3chain.done`. `v3e12`/`v3e18` = clippy of nice_common's examples with
-`cubecl,midout-bench` (no `-D warnings`; read for dead-code warnings: the args.rs change). 15: Rust tree = 14's, web
-unchanged from old 15 → the ivory prettier/node check stands. The old-tree CPU runs `v2b10…v2b19`, `v2db10/11/14`,
-`v2k12`, `v2x13`, `v2st14`, `v2c16/17/19` are NOT evidence for the new heads (they run anyway, wasted, as accepted).
-
-**Mistake, 15:12–15:13:** creating my copies with a loop I overwrote the first runner's `~/research/prs/chk23.sh`
-(an input of the queued chain 415389, not yet reached: it runs `chk23.sh wip/prs2-05b v2c05b` after `v2b05b`). I
-restored it at 15:13 from `chk2.sh` by the same substitution its sibling `tbin3.sh` shows (worktree `prs2v`, target
-`t/prs2v-chk`); the content is reconstructed (840 bytes against the original 799: the header comment differs), the
-commands are the intended ones. My copy is `chk3.sh`. Check `v2c05b`'s `rc.txt` head line when it runs.
-
-**Second rebuild, 15:16 (04 fixed; 05–19 re-parented with unchanged trees):** the cut left 04's `gpu.rs` with
-`#[cfg(test)]` twice before `mod tests` (the `mod audit;` it carried at the source moved to 05). Removed one line on
-04 only. New ids: 04 `3db02810`→`17185eb8`, 05 →`550634ea`, 06 →`5ff5e091`, 07 →`5b79ad2b`, 08 →`81c39174`, 09
-→`848c7448`, 10 →`bd133db1`, 11 →`a64dd08c`, 12 →`52c94276`, 13 →`4c65d17a`, 14 →`7677ab5e`, 15 →`9c9fd54f`, 16
-→`93970b3f`, 17 →`6c4fedce`, 18 →`8d61829a`, 19 →`f29da539`. Trees of 05–19 identical to the 15:11 ones (so eventeo's
-`wip/prs2v3-NN` for 10–19 still carry the right trees under old ids); 19's tree = `caec0a8a`. 04's CPU checks
-(`v3b04`, `v3c04`) are queued by `v3chain04.sh` (PID 444151, after `runs/v3chain.done`; ref `wip/prs2v3-04`).
-04's device runs `v2d04` (on `3db02810`) stand by the same argument as above (a duplicate attribute removed;
-nothing compiled differs). **Flag for the director:** the source itself has `#[cfg(test)]` twice before
-`#[path = "audit.rs"] mod audit;` in `gpu.rs` (05 onward carry it, as the tree must equal the source); a one-line
-fix on `dev/mo-server` if wanted.
-
-### Current table (runner 2; local branches on ivory `.worktrees/prs2`; source of truth `caec0a8a`)
-
-"Valid runs" = runs whose tree equals the head, or (marked †) whose compiled sources equal it (only
-`common/src/db_util/midout.rs` under feature `database`, `common/examples/support/args.rs`'s attribute, or 04's
-duplicate `#[cfg(test)]` differ). Body column: `bodies2/` drafted; ⟨…⟩ placeholders and a PENDING line mark what
-must be filled from the named runs.
-
-| # | head | valid runs done | runs still to come (tag) | body |
-|---|---|---|---|---|
-| 01 | `29f3caef` | `b01` (first cut); on fork, parity 46910181031 | — | drafted, final |
-| 02 | `ac4bcdb6` | `v2b02`; on fork, parity 46910187559 | — | drafted, final |
-| 03 | `684f01fa` | `v2b03` (all ok: lint; 261; gpu 293/67 ign.; builds), `v2c03`, `v2d03` | — | drafted, final |
-| 04 | `17185eb8` | `v2d04`† (device, CUDA + Vulkan ok) | `v3b04`, `v3c04` (v3chain04, last) | drafted, ⟨v3b04⟩ |
-| 05 | `550634ea` | — | `v2b05b` (running), `v2c05b`, `v2d05b` (card, after `v2d16`) | drafted, PENDING device + ⟨v2b05b⟩ |
-| 06 | `5ff5e091` | — | `v2b06b`, `v2w06b` (card chain) | drafted, ⟨v2b06b⟩ ⟨v2w06b⟩ |
-| 07 | `5b79ad2b` | — | `v2b07`, `v2c07`, `v2d07`, `v2e07` (q07.sh) | drafted, PENDING |
-| 08 | `81c39174` | — | `v2b08`, `v2c08` | drafted, ⟨v2b08⟩ |
-| 09 | `848c7448` | — | `v2b09`, `v2db09` | drafted, PENDING |
-| 10 | `bd133db1` | — | `v3b10`, `v3db10` | drafted, PENDING |
-| 11 | `a64dd08c` | — | `v3b11`, `v3db11` | drafted, PENDING |
-| 12 | `52c94276` | — | `v3b12`, `v3k12`, `v3e12` | drafted, PENDING |
-| 13 | `4c65d17a` | — | `v3b13`, `v3x13`; `v2r13`† (card) | drafted, PENDING |
-| 14 | `7677ab5e` | — | `v3b14`, `v3db14`, `v3st14` | drafted, PENDING |
-| 15 | `9c9fd54f` | ivory prettier + `node --check` (web unchanged); Rust = 14's | (14's) | drafted, final once 14 is |
-| 16 | `93970b3f` | — | `v3b16`, `v3c16`; `v2d16`†, `v2w16`† (card) | drafted, PENDING |
-| 17 | `6c4fedce` | — | `v3b17`, `v3c17`; `v2d17`†, `v2d17s`†, `v2r17`† (card) | drafted, PENDING |
-| 18 | `8d61829a` | — | `v3b18`, `v3e18`; `v2e18`† (card) | drafted, PENDING |
-| 19 | `f29da539` | — | `v3b19`, `v3c19` | drafted, PENDING |
-
-Bodies, beyond the review's points: 05 merges first-cut 05 + 06 (sharing's −3.1 % given as measured: RTX 3080,
-Vast, one session, base 64; `G2/BUILD-NOTES.md` §13.3), 09 says not to apply the migration alone, 04 and 05 ask the
-maintainer for the RX 9070 XT run with the exact command, 19 says it can be declined and where the staged data
-comes from. Each says the parity workflow has not run on the branch yet (01, 02: dispatched, not finished).
-**Open, not fixed (for the director):** `scripts/midout_audit.py` still handles records of earlier formats (lines
-~66–67 "a record without its field's value (trusted by index)" and ~127–184 "accepted records without a status
-(POST /submit), read as canons"): the review asked to remove that code; the source only reworded it. 16 is still
-large (+4,382 against the review's +4,759).
+1. Wait for the runs in the table's "still to come" column (eventeo `~/research/prs/runs/<tag>/rc.txt`; device logs
+   `dev_*`; Vulkan `rc=139` after `test result: ok` = known exit segfault). Card order: `v2d05b` (running) →
+   `v2w06b` → 17's chain (`v2c17`, `v2d17`, `v2d17s`, `v2r17`) → `v2e18` → `v2c19` → `v3d16`, `v3w16`. CPU: old chain
+   (`v2b08`, `v2b09`+`v2db09`, then wasted old-tree runs …); v3chain (`v3b13`, `v3x13`, `v3b14`, `v3db14`, `v3st14`,
+   [`v3b16`, `v3c16` void], `v3b17`, `v3c17`, `v3b18`, `v3e18`, `v3b19`, `v3c19`) then v3chain04 (`v3b04`,
+   `v3c04`); v3chain16 CPU (`v3c16b`, `v3b16b`) now. Estimated end of everything: about 21:30–22:30 UTC (the
+   machine runs 3–4 cargo jobs at once; `group128` took 2,895 s CUDA / 2,048 s Vulkan in the old `v2d05`).
+2. Fill each body's ⟨…⟩ and remove its PENDING line from those runs (numbers exactly; for † runs keep the
+   sentence that names the commit and what differs). 05: device lines from `v2d05b` (also `group128` times). 16:
+   device lines from `v3d16` (the body's numbers are the first cut's; check them). 17/18: replace the table times
+   and sampled slices with `v2r17`/`v2e18`'s.
+3. If a check fails: fix the branch locally (new commit; re-parent the later ones keeping their trees, as
+   `fix04.py`/`fix16.py` in runner 2's scratchpad did: read-tree, hash-object, commit-tree, update-ref), re-check,
+   keep 19's tree = `caec0a8a`.
+4. Do NOT push 03–19 and dispatch no workflow (ADDENDUM-V2-1 §2): when all checks are in and all bodies final,
+   update this file, leave `~/research/keep-up.prs`, hand back. The director then has a reviewer read the local
+   branches; pushes and parity runs come after.
+5. After the reviewed push of 19: `git fetch fork && git diff --stat fork/dev/mo-server fork/prs2/midout-19-audit-extras`
+   (empty), `git ls-remote fork refs/heads/dev/mo-server` = `caec0a8a`, then `rm ~/research/keep-up.prs`.
 
 ## Log (newest first)
+
+- 17:30 runner 2: `v3c16b` — clippy `-D warnings` clean on the fixed 16 with `cubecl-cuda,midout-box-tests` and
+  `cubecl-spirv`. Runner 2 hands back here (context); the successor continues from "What is left".
+
+- 17:28 runner 2: 16 found broken and fixed (`8098ad53`), 17–19 re-parented; v3chain16.sh queued (PID 638495).
+  Bodies final: 01, 02, 03, 07, 10, 11, 12 (15 once 14 is). eventeo on, `keep-up.prs` kept, nothing pushed but
+  `dev/mo-server` `caec0a8a`, no workflow dispatched, no pull request.
+
+- 16:58 runner 2: results in. `v2b04` (old 04 tree): lint, 261, gpu 293/68 ign., builds ok. `v2b05b` (05's tree): lint,
+  261, gpu 294/70 ign., builds ok; `v2c05b` clippy both ok (the restored `chk23.sh` worked, head `d21ce2c5`);
+  `v2d05b` test binaries built (device run still queued). `v2b06b` (06's tree): lint, 261, gpu 294/71 ign., builds
+  ok. `v3b10` + `v3db10` (10's tree): lint, 278, gpu 311/72 ign., builds; `--workspace` with PostgreSQL 334 passed /
+  47 ign., integration 4, migration and dump equal: **10 fully checked**. 07: `v2c07` clippy ok, `v2d07`
+  timing-stop test CUDA + Vulkan ok, `v2e07` bench clippy/builds/--help ok and part field 77777 (128 slices)
+  CUDA, Vulkan and `--host-tops` CUDA all survivors 1,507,255,587 / checked 43,284,600. **Every line of `v2c07`,
+  `v2d07`, `v2e07` is doubled: two `q07.sh` chains ran at once (runner 1 thought the first had died), so two
+  device jobs shared the card 16:44–16:53.** Counts are unaffected; the times are not usable (body 07 quotes none).
+  `v2c08` clippy ok. `v2r13` (real2) running from 16:57. Old `v2d05` (superseded tree) finished its device set.
 
 - 16:19 runner 2: **`dev/mo-server` = `caec0a8a` on the fork** (fast-forward from `8fa1b88d`, pushed 16:19 after its
   checks): `srcA` (lint ok; gpu lib 314 passed / 77 ignored; both client builds ok; its database steps void, see

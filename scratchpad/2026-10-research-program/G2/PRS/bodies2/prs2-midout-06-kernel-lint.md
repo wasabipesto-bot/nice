@@ -28,8 +28,8 @@ All on one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
   runs the step on lavapipe, which was not run here.
 - CPU and lint:
   - `just lint` is clean;
-  - `cargo test --release` (default members: `nice_client`, `nice_common`) passes ⟨v2b06b: test⟩ tests;
-  - `cargo test --release -p nice_common --features gpu --lib` passes ⟨v2b06b: gputest⟩ tests;
+  - `cargo test --release` (default members: `nice_client`, `nice_common`) passes 261 tests;
+  - `cargo test --release -p nice_common --features gpu --lib` passes 294 tests (71 ignored);
   - `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`.
 
   The test builds ran with LTO off.

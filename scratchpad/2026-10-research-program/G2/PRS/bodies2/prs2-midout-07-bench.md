@@ -26,20 +26,19 @@ All on one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
 - `midout_bench` passes clippy `-D warnings` and builds (release) with `cubecl-cuda,midout-bench` and with
   `cubecl-spirv,midout-bench`, and `--help` runs.
-**PENDING — confirm against `runs/v2c07`, `v2d07`, `v2e07` on eventeo (they ran on `39fe8423`, the same tree)
-before this body is used.**
+The device and bench runs below ran on commit `39fe8423`, whose tree is this commit's.
 
 - One part field (`--fields 77777 --slices 128`) passed through CUDA and through Vulkan (SPIR-V), with equal
   results: survivors 1,507,255,587, checked 43,284,600, no nice numbers, accounts and sampled check passing.
   The same part field with `--host-tops` through CUDA gave the same counts.
-  These runs shared the card with other tests, so their times are not quoted. The fs per admissible n the bench
+  These runs shared the card with a second, identical run, so their times are not quoted. The fs per admissible n the bench
   prints for a part field divides by the whole field's n.
 - `cubecl_midout_timing_stop_is_refused` (tier b) passed on the RTX 3060 through CUDA and through Vulkan: a join
   with timing stop 2 is refused by `search_field` before any work.
 - CPU and lint:
   - `just lint` is clean;
-  - `cargo test --release` (default members: `nice_client`, `nice_common`) passes ⟨v2b07: test⟩ tests;
-  - `cargo test --release -p nice_common --features gpu --lib` passes ⟨v2b07: gputest⟩ tests;
+  - `cargo test --release` (default members: `nice_client`, `nice_common`) passes 261 tests;
+  - `cargo test --release -p nice_common --features gpu --lib` passes 294 tests (72 ignored);
   - clippy `-D warnings` is clean on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with
     `cubecl-spirv`;
   - `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`.

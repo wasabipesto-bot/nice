@@ -31,9 +31,6 @@ calls or reads any of it. It comes before the client mode because the mode's tes
 
 ### How it was tested
 
-**PENDING — the ⟨…⟩ values and the smoke run come from `runs/v3b12`, `v3k12`, `v3e12` on eventeo (commit
-`52c94276`'s tree, ref `wip/prs2v3-12`).**
-
 On one Linux x86_64 machine (Rust 1.100.0, Python 3).
 
 - A smoke run on 127.0.0.1: `midout_fields --base 64 --spread 1` (one field of `midout:4,8,5`, `range_size`
@@ -42,10 +39,10 @@ On one Linux x86_64 machine (Rust 1.100.0, Python 3).
   `already_recorded`, the same id), a second claim (204), `GET /claim/niceonly` (404), `/status` (1 field, 1
   searched, 0 disagreed), and `midout_audit.py` (exit 0, every field one canon).
 - `just lint` is clean (it builds and lints `midout_fields`); `cargo test --release` (default members:
-  `nice_client`, `nice_common`) passes ⟨v3b12⟩ tests; `cargo test --release -p nice_common --features gpu --lib`
-  passes ⟨v3b12⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
+  `nice_client`, `nice_common`) passes 278 tests; `cargo test --release -p nice_common --features gpu --lib`
+  passes 311 (72 ignored); `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - `cargo clippy -p nice_common --examples --features cubecl,midout-bench` (the two examples sharing
-  `support/args.rs`): ⟨v3e12⟩ warnings.
+  `support/args.rs`): no warning.
 - The fork's GPU Device Parity workflow has not run on this branch yet; the branch adds no device test.
 
 ### Not in this PR

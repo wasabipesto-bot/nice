@@ -33,9 +33,6 @@ the progress and the credit of middle-out bases from the middle-out tables, and 
 
 ### How it was tested
 
-**PENDING — the ⟨…⟩ values come from `runs/v3b11`, `runs/v3db11` on eventeo (commit `a64dd08c`'s tree, ref
-`wip/prs2v3-11`).**
-
 On one Linux x86_64 machine (Rust 1.100.0), PostgreSQL 17 in a local container on 127.0.0.1 (a database made for
 this run from this branch's `schema.sql`).
 
@@ -43,12 +40,13 @@ this run from this branch's `schema.sql`).
   one-quantum fields in five chunks, 12,000 canons and 1,000 checks (every 97th disqualified), then 3,000 more
   (more than the 10,000-id margin), and compares the tables it writes with each other and with queries over the
   middle-out tables: passes. With the other database tests,
-  `NICE_TEST_DATABASE_URL=postgres://…/<scratch db> cargo test --release --workspace` passes ⟨v3db11⟩ tests;
-  `cargo test --release -p nice_common --features database --test '*'` with the same variable passes ⟨v3db11⟩.
+  `NICE_TEST_DATABASE_URL=postgres://…/<scratch db> cargo test --release --workspace` passes 335 tests (47 ignored, none
+  skipped), among them `midout_pass_of_the_jobs_binary`;
+  `cargo test --release -p nice_common --features database --test '*'` with the same variable passes 4.
 - CI has no database and its test job runs only the default members, so it never runs the jobs' tests (this
   one runs the jobs binary against PostgreSQL) or the API's. They ran by hand with the commands above.
-- `just lint` is clean; `cargo test --release` (default members: `nice_client`, `nice_common`) passes ⟨v3b11⟩
-  tests; `cargo test --release -p nice_common --features gpu --lib` passes ⟨v3b11⟩; `nice_client` builds with
+- `just lint` is clean; `cargo test --release` (default members: `nice_client`, `nice_common`) passes 278
+  tests; `cargo test --release -p nice_common --features gpu --lib` passes 311 (72 ignored); `nice_client` builds with
   `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow has not run on this branch yet; the branch adds no device test.
 
