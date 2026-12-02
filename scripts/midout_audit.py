@@ -8,10 +8,10 @@ Prints the fields searched (one canon each; further accepted submissions are che
 claimed), claimed (latest claim younger than --stale, default 3600 s) and claimed-and-stale; every problem: a field
 with more than one canon, a check recorded before its field's canon, an accepted submission whose claim is not on
 record or is another field's, two accepted submissions under one claim, a body that describes another field than its
-claim (the typed body's `field`, or in records of the earlier wire, the route's telemetry `pipeline.field`), a record
+claim (the typed body's `field`, or in a record without `status`, the route's telemetry `pipeline.field`), a record
 whose field is not the work list's field at that index, a claim id recorded twice, a check that disagrees with its
 canon; whether the canons cover the work list; and the nice numbers reported (every accepted submission, canon or
-check, those of a check missing from its canon marked; refused ones separately). Records of the earlier wire (no `status`: POST /submit with the field in telemetry) are read as canons,
+check, those of a check missing from its canon marked; refused ones separately). Records without `status` (POST /submit with the field in telemetry) are read as canons,
 with a note. A torn last line (a write cut short, never acknowledged) is ignored with a note.
 
 Exit status: 0 only if every field of the work list has exactly one canon and there is no problem; 1 otherwise;
@@ -64,7 +64,7 @@ def field_of(name, n, rec):
         problems.append("%s line %d: field %r is not in the work list" % (name, n, i))
         return None
     if w is None and name == "claims.jsonl":
-        notes.append("claims.jsonl line %d: an older record without its field's value (trusted by index)" % n)
+        notes.append("claims.jsonl line %d: a record without its field's value (trusted by index)" % n)
     elif w != fields[i]:
         problems.append("%s line %d: names field %d as %s, the work list has %s" % (name, n, i, json.dumps(w),
                                                                                      json.dumps(fields[i])))
@@ -98,7 +98,7 @@ def describes(d, f):
 
 
 def numbers(d):
-    """The nice numbers of a body, as integers (typed: decimal strings; earlier wire: {"number": n} objects)."""
+    """The nice numbers of a body, as integers (typed: decimal strings; a record without `status`: {"number": n} objects)."""
     out = []
     raw = d.get("nice_numbers") if isinstance(d, dict) else None
     for x in raw if isinstance(raw, list) else []:
@@ -181,7 +181,7 @@ for n, s in load("submissions.jsonl"):
         for x in nums:
             nice_acc.append((i, cid, x, status, status == "check" and x not in canon_nums))
 if older:
-    notes.append("%d accepted records of the earlier wire (POST /submit, no status), read as canons" % older)
+    notes.append("%d accepted records without a status (POST /submit), read as canons" % older)
 
 now = time.time()
 open_, live, stale = [], [], []
