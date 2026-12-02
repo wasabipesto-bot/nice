@@ -2,10 +2,12 @@
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and has
 seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-server` at its final
-head `8fa1b88d` (2026-12-02: `dev/mo-mode` `7f210a01`, `main` `4c4432fa` merged in, the server side and two rounds
-of fixes after review, then one commit of wording and changelog on `02b1916a` that changes no behaviour: comments,
-one help string, the names of two test constants and two tests; every file:line below holds at both; the
-measurements were made at `02b1916a` or earlier and say so; the tree is cut into stacked branches for review, §11)
+head `caec0a8a` (2026-12-02: `dev/mo-mode` `7f210a01`, `main` `4c4432fa` merged in, the server side and two rounds
+of fixes after review, then two cleanup commits on `02b1916a` that change no behaviour: `8fa1b88d`, wording and
+changelog (comments, one help string, the names of two test constants and two tests), and `caec0a8a`, which
+removes a query function that nothing called and a stale lint attribute; every file:line below is at `caec0a8a`;
+the measurements were made at `02b1916a` or earlier and say so; the tree is cut into stacked branches for review,
+§11)
 and the measurements recorded beside it. The open decisions are not repeated here; they are in
 `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and the answers already given in `DECIDED.md`
 beside it.*
@@ -704,7 +706,7 @@ ones listing disagreements and nice numbers; read access for the public data API
 migration gives up after 5 s if it cannot lock `bases` (migration line 134) instead of queueing behind a jobs run
 and holding up later writers [measured: refused while another session held a lock, applied once it was released].
 
-**The claim** (`GET /claim/midout`, `api/src/midout.rs:40`; `try_claim_midout_field`, `db_util/midout.rs:730`). One
+**The claim** (`GET /claim/midout`, `api/src/midout.rs:40`; `try_claim_midout_field`, `db_util/midout.rs:715`). One
 transaction takes the lowest `(base_id, id)` field at level 0 that is unclaimed or claimed over an hour ago, `FOR NO
 KEY UPDATE SKIP LOCKED`, stamps it and inserts the claim. So base 64 is finished before base 65 starts; a field
 whose claim or reply was lost is handed out again after an hour; a searched field is never handed out again.
@@ -712,7 +714,7 @@ Answers: 200 with the claim in the proposal's shape, 204 when nothing is claimab
 queue in memory.
 
 **The submission** (`POST /submit/midout`, `api/src/midout.rs:74`; the body's checks `validate.rs:92`, `:217`; the
-transaction `submit_midout`, `db_util/midout.rs:842`). One transaction, which locks the field's row before reading
+transaction `submit_midout`, `db_util/midout.rs:827`). One transaction, which locks the field's row before reading
 anything about its submissions: one canon per field, one accepted row per claim. The answers, in checking order:
 
 | | when | answer |
@@ -1165,12 +1167,13 @@ head `02b1916a` 28,201 in 50 [measured by `git diff --stat`].
 
 ## 11. Where the code is, and how to run it
 
-**Branch** `dev/mo-server` on the fork `wasabipesto-bot/nice`, head `8fa1b88d` (2026-12-02; `02b1916a` plus one
-commit of wording and changelog, 8 files, 33 lines added and 43 removed, no behaviour changed): `dev/mo-mode` at
+**Branch** `dev/mo-server` on the fork `wasabipesto-bot/nice`, head `caec0a8a` (2026-12-02; `02b1916a` plus two
+cleanup commits: `8fa1b88d`, wording and changelog, 8 files, 33 lines added and 43 removed; `caec0a8a`, an uncalled
+query function and a stale attribute removed, 16 lines; no behaviour changed): `dev/mo-mode` at
 `7f210a01` (the join and the client mode, on the cleanup `dev/mo-clean` `66305ada`), `main` at `4c4432fa` merged in
 (`5cdb1746`), fourteen commits of the server side, one of them CI-only (`c8f77cea..09f1c641`), then the two client
 fixes of the card run merged (`74b11cd7`) and three commits of the second fix round (`..02b1916a`); worktree
-`~/projects/nice/.worktrees/mo-server`. Against `main` (`4c4432fa`, also the merge base): 50 files, 28,201 lines
+`~/projects/nice/.worktrees/mo-server`. Against `main` (`4c4432fa`, also the merge base), at `caec0a8a`: 50 files, 28,175 lines
 added, 101 removed. The history before the cleanup stays on `dev/middle-out-join`.
 
 **Cut for review** (`…/G2/PRS/STATE.md`, 2026-12-02 09:58–14:11 UTC): 19 stacked branches `prs/midout-NN-…` on the

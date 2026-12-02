@@ -290,6 +290,11 @@ large (+4,382 against the review's +4,759).
 
 ## Log (newest first)
 
+- 16:19 runner 2: **`dev/mo-server` = `caec0a8a` on the fork** (fast-forward from `8fa1b88d`, pushed 16:19 after its
+  checks): `srcA` (lint ok; gpu lib 314 passed / 77 ignored; both client builds ok; its database steps void, see
+  15:43) and `srcB` (`cargo test --release --workspace` with PostgreSQL: 365 passed, 0 failed, 52 ignored, 12
+  binaries, no skips; nice_common `--features database` integration: 5 passed). This is the new source of truth.
+
 - 15:43 runner 2: `srcA`'s database tests did not run against a database: my `src.sh` created `prs_srcA` unquoted
   (PostgreSQL made `prs_srca`) and pointed the tests at `prs_srcA` (`dbtest` rc=101, 8 failed, all "database does
   not exist"). Not a code result. `srcA` continues (gputest, builds valid). Re-run of the database part:
