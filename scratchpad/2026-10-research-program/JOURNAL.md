@@ -4,6 +4,21 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-02, 03:40–03:50 UTC: "continuously until complete" (the user's second message)
+
+- **Verbatim in `DECIDED.md`:** "Have agents work on the conjecture 7 lean proof and the full midout server+production
+  branch continuously until complete, not just in the daily research cycles. At the end I'll grant you some time
+  on demoux to test before wrapping."
+- **Set up.** (1) LEAN7: `LEAN7/README.md` (target, definition of done, the simplifications a large c₀ allows,
+  milestones), `LEAN7/BRIEF-L0.md`; first Opus formaliser started 03:46 UTC on eventeo (woken 03:43, held by
+  `~/research/keep-up.lean7`; 15 GB, no Lean there before). (2) The build's engineer (S0 + S1) has been running
+  since 03:31 UTC. (3) A scheduled task in this session every two hours (`trig_01FwRYZvZPiThWBzVcfgW8eV`,
+  at :45) restarts whatever has stopped and deletes itself when both definitions of done are met. (4) The daily
+  routine's prompt rewritten: two continuous efforts; demoux in the window granted at the end.
+- `DECISIONS.md` now holds only the validation proposal and the two questions on cutting pull requests.
+- **Chain rule for me:** every hand-back is answered in the same turn by verification and the next brief; no
+  stage waits for the daily cycle.
+
 ## 2026-12-02, 03:25–03:40 UTC: three instructions from the user (before the cycle)
 
 - **Verbatim in `DECIDED.md`.** (1) Check Dan's Lean statements and write him a document of the strong findings,

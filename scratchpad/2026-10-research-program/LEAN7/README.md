@@ -1,0 +1,63 @@
+# LEAN7: a Lean proof of `Niceness.conj7` (started 2026-12-02)
+
+**Authority (the user, 2026-12-02, verbatim in `DECIDED.md`):** "Have agents work on the conjecture 7 lean proof
+and the full midout server+production branch continuously until complete, not just in the daily research cycles."
+
+**Target.** `theorem conj7_holds : Niceness.conj7`, where `Niceness.conj7` is the definition in
+`conjectures/lean/NicenessConjectures/Statements.lean` of danstoyell/nice_numbers_research at commit `7eb2feab`
+(Lean v4.36.0, Mathlib v4.36.0), imported unchanged. The mathematics is `DAN12/C7/PROOF.md`.
+
+## Definition of done
+
+1. A Lake package that depends on Dan's package pinned to `7eb2feab` and contains `conj7_holds : Niceness.conj7`,
+   the statement taken from his file, not restated.
+2. `lake build` from a clean checkout succeeds; no `sorry`, no `admit`, no new `axiom`, no `native_decide`, no
+   `unsafe`, no `implemented_by`/`extern` tricks; `#print axioms conj7_holds` shows only `propext`,
+   `Classical.choice`, `Quot.sound`.
+3. A fresh agent that did not write the proof rebuilds it from scratch on another checkout, confirms item 2 by
+   its own commands, and confirms that the proved statement is literally his `conj7` at the pinned commit.
+4. A short README: how to build, the proof's outline against `PROOF.md`, the constants used, what differs from
+   the written proof and why.
+5. The package is on the fork's public branch beside the written proof, and `DAN12/FOR-DAN.md` and the Claude doc
+   say that conjecture 7 is closed in Lean.
+
+## Freedom the statement leaves (use it)
+
+`conj7` is existential in c₀ and C. A large c₀ makes every base b ≤ c₀ trivial (the arc has length at least 1, so
+no phase is outside), and for larger bases it allows crude bounds. Suggested route, to be improved by whoever
+finds better:
+- c₀ = 16 (or larger): a pair of positions is far when its phases differ by at least c₀/(2b) = 8/b in circular
+  distance. For a far pair the full geometric sum obeys |Σ_{x=1}^{n} e(xΔ)| ≤ 1/(2‖Δ‖) ≤ b/16: the fine
+  analysis of the kernel's main lobe in `PROOF.md` (Lemma 5 b, c) is not needed.
+- Matching: in a maximal set of disjoint far pairs, the unmatched positions are all within c₀/(2b) of one of
+  them, hence in one closed arc of length c₀/b. No "diameter" argument is needed.
+- No probability language: work with finite sums over bijections from a set of positions to a set of values,
+  and prove by induction on the number of far pairs that the sum is at most (number of bijections)·φ^m, for
+  every value set V inside {1, …, b−1} that misses at most a fixed fraction of it. One step: fix the values
+  (x, y) of a far pair, pair (x, y) with (y, x), bound by Σ_{x≠y∈V} |cos(π(x−y)Δ)|, then Cauchy–Schwarz and
+  |Σ_{x∈V} e(xΔ)| ≤ |Σ_{x=1}^{n} e(xΔ)| + (missing values).
+- The digit 0 and the two leading positions: split the sum by the position of 0 (it is never a leading
+  position); what remains is an unconstrained bijection onto {1, …, b−1}.
+- The heaviest part is expected to be the bridge from his `splits b s c` (pairs of naturals with digit
+  conditions) to bijections positions → digits with X = Σ σ(k)·b^k. Do it early.
+- Any explicit C works (the written proof has 87 with c₀ = 2; with crude bounds take what comes out).
+
+## Where
+
+eventeo (`ssh claude@eventeo`; 15 GB, 6 cores; no sudo; only `/home/claude`): toolchain under `~/.elan`, work
+under `~/research/lean7/`; hold file `~/research/keep-up.lean7` while the effort runs. The package is mirrored to
+`LEAN7/pkg/` here after every milestone (sources only, no build products).
+
+## State
+
+| milestone | content | state |
+|---|---|---|
+| L0 | toolchain, Mathlib cache, package pinned to his commit, the theorem stated with the lemma skeleton (`sorry`s), builds | started 2026-12-02 |
+| L1 | the bridge: `splits` as bijections; F as a normalised sum over them | |
+| L2 | the analytic lemmas: geometric sum, the dense-set bound, one pair's factor | |
+| L3 | the induction over far pairs; the split by the position of 0 | |
+| L4 | matching, the final inequality, `conj7_holds`; trivial bases | |
+| L5 | clean rebuild, axioms, the independent check, README, publication | |
+
+Log (newest first):
+- 2026-12-02 03:46 UTC: plan written; eventeo woken and held; first formaliser briefed (`LEAN7/BRIEF-L0.md`).

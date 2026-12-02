@@ -5,6 +5,12 @@ Confirm everything works end to end and then let me know when the full thing is 
 release for review." The specification is `G2/PROPOSAL-B.md` as written; where it offers options, the stated
 default is the decision (§7 items 1–5; §9 items 1–7 "as written"/"as built").
 
+**Pace (the user, 2026-12-02, later the same day):** "Have agents work on the conjecture 7 lean proof and the full
+midout server+production branch continuously until complete, not just in the daily research cycles. At the end
+I'll grant you some time on demoux to test before wrapping." So each stage's hand-back starts the next at once;
+the scheduled task "Continuous work check: midout build and Lean proof" (every two hours, in the director's
+session) restarts anything that has stopped; the 64-lane run of item 7 happens in the window granted at the end.
+
 **What does not change:** nothing is deployed; the production database, API and fleet are never touched or
 contacted; upstream `main` is never pushed to; **no pull request is opened from this work** (the hold of
 2026-11-19 stands: the user asked to be told when it is ready for review, not to have it opened). Work lives on
@@ -52,4 +58,5 @@ the fork: `dev/mo-server` (cut from `dev/mo-mode` after merging `origin/main`).
 | S5 | hygiene of item 5; the pull-request branches; the readiness report | |
 
 Log (newest first):
+- 2026-12-02 03:48 UTC: continuous pacing set up (two-hourly check `trig_01FwRYZvZPiThWBzVcfgW8eV`); eventeo held on.
 - 2026-12-02 03:30 UTC: plan written; S0 and S1 briefed to one engineer.
