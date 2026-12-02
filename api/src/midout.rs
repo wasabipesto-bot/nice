@@ -148,6 +148,9 @@ mod tests {
     }
 
     fn reset(conn: &mut PgConnection, with_base: bool) {
+        sql_query("DROP TRIGGER IF EXISTS midout_test_failing_write ON midout_fields")
+            .execute(conn)
+            .expect("drop the test trigger");
         sql_query("TRUNCATE fields, chunks, bases RESTART IDENTITY CASCADE")
             .execute(conn)
             .expect("truncate");
@@ -502,6 +505,59 @@ mod tests {
         assert_eq!(level(conn, 9), (0, None));
     }
 
+    /// A write that fails in the middle of the submit transaction, after
+    /// the submission row is inserted and before the field is updated: 503,
+    /// and nothing of the submission remains (no row, the field still
+    /// unsearched). Once the fault is gone the same body is the canon.
+    fn a_write_failing_mid_transaction(url: &str, conn: &mut PgConnection) {
+        reset(conn, true);
+        let c = client(pool(url));
+        let claim = claim_of(&c, 9);
+        sql_query(
+            "CREATE OR REPLACE FUNCTION midout_test_fail() RETURNS trigger AS $$
+             BEGIN RAISE EXCEPTION 'injected failure'; END $$ LANGUAGE plpgsql",
+        )
+        .execute(conn)
+        .unwrap();
+        // Claims update last_claim_time only; the submit sets the level.
+        sql_query(
+            "CREATE TRIGGER midout_test_failing_write BEFORE UPDATE OF check_level ON midout_fields
+             FOR EACH ROW EXECUTE FUNCTION midout_test_fail()",
+        )
+        .execute(conn)
+        .unwrap();
+        let b = body(claim, 9, &["69"], 1);
+        let (s, r) = post(&c, &b);
+        assert_eq!(s, Status::ServiceUnavailable, "{r}");
+        assert_eq!(
+            count(conn, "SELECT COUNT(*) AS n FROM midout_submissions"),
+            0
+        );
+        assert_eq!(level(conn, 9), (0, None));
+        assert_eq!(
+            count(
+                conn,
+                "SELECT COUNT(*) AS n FROM midout_claims WHERE field_id = 10"
+            ),
+            1
+        );
+        sql_query("DROP TRIGGER midout_test_failing_write ON midout_fields")
+            .execute(conn)
+            .unwrap();
+        sql_query("DROP FUNCTION midout_test_fail()")
+            .execute(conn)
+            .unwrap();
+        let (s, r) = post(&c, &b);
+        assert_eq!(s, Status::Ok);
+        assert_eq!(r["status"], "canon");
+        let id = r["submission_id"].as_i64().unwrap();
+        assert_eq!(level(conn, 9), (1, Some(id)));
+        assert_eq!(
+            count(conn, "SELECT COUNT(*) AS n FROM midout_submissions"),
+            1
+        );
+    }
+
     #[test]
     fn midout_endpoints_against_postgres() {
         let Ok(url) = std::env::var("NICE_TEST_DATABASE_URL") else {
@@ -522,6 +578,7 @@ mod tests {
         row7_late_canon(&url, &mut conn);
         row8_checks(&url, &mut conn);
         a_midout_claim_id_on_the_old_submit(&url, &mut conn);
+        a_write_failing_mid_transaction(&url, &mut conn);
     }
 
     /// Without a database both endpoints answer 503 (retried by the client),
