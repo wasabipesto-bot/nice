@@ -43,8 +43,9 @@ The long tests sit behind the new feature `midout-box-tests`, which is in no def
 builds them. They cover every slice of three bases, real slices of bases 64 and 65 at several thread counts, and
 staged data.
 
-On a Linux x86_64 machine (`<filled after verification: counts>`): `just lint` clean, the workspace's tests pass,
-and `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`.
+On a Linux x86_64 machine (Rust 1.100.0): `just lint` is clean. `cargo test --release` over the workspace passes
+261 tests (20 more than the previous branch). `cargo test --release -p nice_common --features gpu --lib` passes
+291. `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 
 ### Not in this PR
 

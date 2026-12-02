@@ -41,8 +41,10 @@ The module's tests are ordinary CPU tests and run in every `cargo test`:
 - padding at base 65;
 - which coordinates are known.
 
-On a Linux x86_64 machine (`<filled after verification: counts>`): `just lint` clean, the workspace's tests pass,
-and `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`.
+On a Linux x86_64 machine (Rust 1.100.0): `just lint` is clean. `cargo test --release` over the workspace passes
+241 tests (233 on `main`, so this adds 8). `cargo test --release -p nice_common --features gpu --lib`, CI's
+CUDA host tests, passes 271. `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran
+with LTO off.
 
 ### Not in this PR
 

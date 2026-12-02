@@ -26,7 +26,7 @@ the real client has met the real server only on NVIDIA cards and the M4 (`G2/BUI
 - Sample `gpu_busy_percent`, the clock and the power beside every timed run; a timing off the operating point
   is not a result.
 
-## Before the window (on eventeo, no demoux; about 40 minutes of the RTX 3060)
+## Before the window (on eventeo, no demoux): DONE 2026-12-02 09:46 UTC (`G2/BUILD/e2e-cards/window4-prep/README.md` has the commands)
 
 In the smoke test's database (`smoke-pg`, `nice_smoke`: fields 1–5, 10, 11 already searched by the RTX 3060):
 - **Bank A, for demoux as the checker:** ask the API for 10 claims (fields 12–21), keep the replies, age those
@@ -36,6 +36,11 @@ In the smoke test's database (`smoke-pg`, `nice_smoke`: fields 1–5, 10, 11 alr
 - **Bank B, for the RTX 3060 as the checker:** ask for 10 more claims (fields 22–31), keep the replies, age them.
   In the window demoux claims fields 22–31 itself (canons at 64 lanes); after the window the RTX 3060 uses bank
   B and its results arrive as second submissions.
+
+State left by the preparation: bank A = claims for fields 12–21, which the RTX 3060 then searched (ten canons,
+`slices` 4096); bank B = claims for fields 22–31, unsearched. **Before step 3, hold fields 6–9** (unsearched, their
+claims expired: the API would hand them out before field 22) with the SQL in the preparation's README, and check
+that fields 22 and 23 are free (a stopped client's claims on them expired at 10:44 UTC on 2026-12-02).
 
 ## Order of work and time boxes (120 minutes; whatever is not reached is reported as not done)
 
