@@ -4,6 +4,23 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-02 (cycle 23 of the new director; routine fired 05:41 UTC)
+
+- **Reconcile:** no research instances; December research $0.00; credit $34.85. No open non-draft pull request
+  of ours (the user merged #276, #278, #279, #272–#275, #280; closed #277). Main `4c4432fa`; no release; no `%%`
+  notes. No day missed.
+- **BUILD** (`G2/BUILD-B.md`): S0, S1, S2 done and checked by me between 04:20 and 05:20 UTC (heads `23a032d8`,
+  `ad3dbac6`); S3a (ivory) and S3b (eventeo, M4) running since 05:21 UTC. Disk on ivory fell to 7.8 GB at 04:45;
+  freed stale build directories, a script cache, a stopped container, the Playwright image (to be pulled again
+  by S3a) and an old Mathlib cache: 11 GB free now.
+- **LEAN7** (`LEAN7/README.md`): formaliser reported completion at 04:42 UTC; my clean rebuild at 04:47 UTC
+  confirms items 1 and 2 of the definition of done; independent checker running since 04:44 UTC (its
+  `leanchecker` process has run 47 minutes on eventeo).
+- **Research beside the efforts:** none opened today; the Lean statements' review and the document for Dan
+  were done before the cycle.
+- **Next events:** the checker's `LEAN7/CHECK.md` (then update `DAN12/FOR-DAN.md`, the Claude doc, tell the
+  user); S3a's and S3b's notes (then S4: reviewer and soundness pass, two fresh agents).
+
 ## 2026-12-02, 03:40–03:50 UTC: "continuously until complete" (the user's second message)
 
 - **Verbatim in `DECIDED.md`:** "Have agents work on the conjecture 7 lean proof and the full midout server+production
