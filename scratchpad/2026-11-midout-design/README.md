@@ -1,9 +1,10 @@
 # The middle-out join: design document and process maps (2026-11-19)
 
 For the maintainer, before reading the code of the redesigned nice-only GPU join and its server side on the fork
-branch `dev/mo-server` (head `02b1916a`, 2026-12-02, worktree `~/projects/nice/.worktrees/mo-server`; the documents
-were re-based on it on 2026-12-02, earlier that day on `09f1c641`, before that on `90d58d81`; the same tree is cut
-for review as 19 stacked branches `prs/midout-01…19` on the fork, none opened: `DESIGN.md` §11). Nothing here
+branch `dev/mo-server` (head `f5a82640`, the last source commit, 2026-12-02, worktree
+`~/projects/nice/.worktrees/mo-server`; the documents were re-based on it on 2026-12-02, earlier that day on
+`02b1916a`/`caec0a8a` and `09f1c641`, before that on `90d58d81`; the same tree is cut for review as twenty stacked
+local branches `prs3/midout-01…20`, none pushed or opened: `DESIGN.md` §11). Nothing here
 changes any repository.
 
 ## Contents
@@ -21,17 +22,16 @@ changes any repository.
   badge = production code used unchanged; frequency badges (PROC, FIELD, /64, SLICE, BATCH, GROUP: 128 slices in the
   client mode; BASE and JOBS on the server); time-share bars (RX 9070 XT; the 3080 in the panel; the overlap lane's
   shares are derived and hatched). Click a shape for why it exists, how it connects, cost, the check that guards it,
-  file:line (into `dev/mo-server` at `02b1916a`, or `origin/main` at `4c4432fa` for the overlap lane), its wide-path
+  file:line (into `dev/mo-server` at `f5a82640`, or `origin/main` at `4c4432fa` for the overlap lane), its wide-path
   counterpart and its overlap-join counterpart. Spotlights: by frequency; where each execution check is made and
   compared (draws the account edges); base-64 path against the wide path (teal = has a counterpart, orange dashed =
   none); what a field fixes; what is reused from production.
 - `static/midout-overview.svg` and `.png` (2×): the simplified one-screen picture, no line numbers; it heads
   `DESIGN.md`.
 - `screenshots/`: renders used to check the map (full page light, each spotlight, 2× panel views light and dark),
-  last taken on 2026-11-30, before the server band was added (not re-rendered on 2026-12-02: no browser image on
-  ivory that day).
+  last taken on 2026-12-02 22:52 UTC at `f5a82640` (`errors []`).
 - `tools/`: `check_refs.py` (every file:line in the map must contain its named identifier; 125 refs, 0 bad at
-  `02b1916a`), `print_inline_refs.py` (prints the target line of each inline ref in `DESIGN.md` or the map, read
+  `f5a82640`), `print_inline_refs.py` (prints the target line of each inline ref in `DESIGN.md` or the map, read
   with `git show` at the same commit), `shot_map.cjs` (clicks every node and checks its panel, tries each spotlight
   and toggle, checks phone width, takes the screenshots), `svgshot.cjs` (SVG → PNG), `../static/make.py` (writes the
   SVG).

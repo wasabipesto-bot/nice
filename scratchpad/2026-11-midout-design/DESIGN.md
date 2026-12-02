@@ -1,13 +1,14 @@
 # The middle-out join: design
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and has
-seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-server` at its final
-head `caec0a8a` (2026-12-02: `dev/mo-mode` `7f210a01`, `main` `4c4432fa` merged in, the server side and two rounds
-of fixes after review, then two cleanup commits on `02b1916a` that change no behaviour: `8fa1b88d`, wording and
-changelog (comments, one help string, the names of two test constants and two tests), and `caec0a8a`, which
-removes a query function that nothing called and a stale lint attribute; every file:line below is at `caec0a8a`;
-the measurements were made at `02b1916a` or earlier and say so; the tree is cut into stacked branches for review,
-§11)
+seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-server` at its last
+source commit `f5a82640` (2026-12-02: `dev/mo-mode` `7f210a01`, `main` `4c4432fa` merged in, the server side and two
+rounds of fixes after review, then three cleanup commits on `02b1916a` that change no behaviour: `8fa1b88d`, wording
+and changelog; `caec0a8a`, an uncalled query function and a stale lint attribute removed; `f5a82640`, the (4, 9, 6)
+coordinate named `K9`, two tests that needed data from outside the repository and a profile that asserted nothing
+removed, the development server's `--legacy-path` renamed `--n-range-paths`, comments that state facts, and a lint
+step that compiles the card-only tests; every file:line below is at `f5a82640`; each measurement names the commit it
+was made at; the tree is cut into twenty stacked branches for review, §11)
 and the measurements recorded beside it. The open decisions are not repeated here; they are in
 `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and the answers already given in `DECIDED.md`
 beside it.*
@@ -101,7 +102,7 @@ cost about 1 % more through CUDA and nothing measurable through Vulkan, §9). No
 run on the RX 9070 XT (§10). The real `midout` client has searched base-64 fields on the RTX 3060 and the M4 against
 the development server (§6.11); the server side has run end to end on one machine with the CPU reference in place of
 a card, and the client binary against it on the RTX 3060, the GTX 1060 and the M4, with every check agreeing, and
-again at the final head on the RTX 3060 with the same counts (§8).
+again at `02b1916a` on the RTX 3060 with the same counts (§8).
 (*fs per admissible n*: card time divided by the n whose residue mod b − 1 is one of the base's possible residues
 for a nice number; 8 of 63 at base 64.) §9 has the table and the conditions.
 
@@ -141,7 +142,7 @@ up to a stage and nothing after; a stage's cost is the difference between two st
 - **In:** `(Coord, v_start, v_size)`. **Out:** the field's list of 4,096 slice keys, the sampled slice, the 8 key
   digits, the shared parent lists.
 - `field_run` refuses anything but base 64, shape (4, 10), whole quanta, groups of 1–256 slices (`gpu.rs:4493–4510`,
-  with a comment on which per-unit counters enter an account, §4). `Coord::field_digits` (`coord.rs:296`) turns the
+  with a comment on which per-unit counters enter an account, §4). `Coord::field_digits` (`coord.rs:297`) turns the
   v range into the values t of the fixed digits; `Shape::slices_of` (`cpu.rs:105`) lists each t's slices, digit 4
   innermost, so 64 consecutive slices share digits 5–8.
 - **The key**: the 8 digits that order the parents (frequent digits in the tops' certificates first) come from the
@@ -272,13 +273,15 @@ with h0 = start div b^k1 and H the number of values h takes. v moves digits [k0,
 the rest in their order: one to one from the range into [start, start + H·b^k1) [proven; tested on random n and both
 ends].
 
-**The default at base 64 is (k0, k1, q0) = (4, 8, 5)** (`coord_digits`, `coord.rs:106`; `Coord::is_known`, `:186`,
-also accepts the older one): v is n with bits 24–47 (digits 4–7) moved up to bits 51–74, an exact bit permutation of
+**The default at base 64 is (k0, k1, q0) = (4, 8, 5)** (`coord_digits`, `coord.rs:108`; `Coord::is_known`, `:187`,
+also accepts `K9`, below): v is n with bits 24–47 (digits 4–7) moved up to bits 51–74, an exact bit permutation of
 [2^75, 2^76), no padding. A *quantum* is H·b^q0 = 2^57 n: all n whose digits 5–7 take one value t. **A field is a
 whole number of quanta**, i.e. the n whose digits 5–7 lie in a range [t0, t1), every other digit free. One quantum
 is 4,096 slices; 262,144 per base. A field is written `(base, v_start, v_size)`; `range_size` on the wire is
-`n_count` (`coord.rs:334`), which differs from v_size only at padded bases. The first coordinate, (4, 9, 6), fixing
-digits 6–8, is still known and searched.
+`n_count` (`coord.rs:335`), which differs from v_size only at padded bases. The constant `K9`, the coordinate (4, 9,
+6), fixing digits 6–8, is also known at bases 64 and 65 (the code's reason: which digits a field fixes is not
+settled yet, so both are accepted) and is the default at 68–70, where it exists so that the wide device path can be
+measured.
 
 **What that commits the project to:**
 
@@ -626,7 +629,7 @@ counts come from an exact CPU prototype on real slices.
   it starts, else wgpu; options that do not apply are refused or warned about (`G2/MODE-NOTES.md` §1). The mode is
   still the client's own `ClientMode::Midout`: the proposal's `SearchMode::Midout` was not added, and the server
   keeps the mode's credit under the string `midout` [by reading]. It searches bases 64 and 65 only (`CLIENT_BASES`,
-  `coord.rs:116`).
+  `coord.rs:118`).
 - **The stop rule:** after a failed search, failed accounts, a differing sampled check, a panic or a refused
   submission, nothing more is submitted and the exit is non-zero. A submission is retried with identical bytes for
   an hour on 5xx, network errors or a cut reply; `already_recorded` is success; 409 and 422 stop the client; SIGTERM
@@ -703,7 +706,7 @@ constraint or index; rows written elsewhere are one `bases` row per base and the
 
 Five indexes, among them the partial index the claim walks (`(base_id, id) WHERE check_level = 0`) and two partial
 ones listing disagreements and nice numbers; read access for the public data API on the first five tables. The
-migration gives up after 5 s if it cannot lock `bases` (migration line 134) instead of queueing behind a jobs run
+migration gives up after 5 s if it cannot lock `bases` (migration line 147) instead of queueing behind a jobs run
 and holding up later writers [measured: refused while another session held a lock, applied once it was released].
 
 **The claim** (`GET /claim/midout`, `api/src/midout.rs:40`; `try_claim_midout_field`, `db_util/midout.rs:715`). One
@@ -801,7 +804,7 @@ lower bounds for production]:
   s. The review measured the dirty-chunk query at 63 ms per 10,000-submission window (a sequential scan of the 55 MB
   table, not the primary-key read the proposal describes) and `--full`'s re-add of 121,072 submissions at 0.63 s.
 
-**Rollout, each step with its undo** (the operator's notes, `common/src/midout/mod.rs:68`, printed by the insertion
+**Rollout, each step with its undo** (the operator's notes, `common/src/midout/mod.rs:67`, printed by the insertion
 script's `--help` and repeated in the migration's header; a test keeps the two equal). Undo runs in reverse order,
 and for a base (B) starts by closing it, since clients may still be running:
 
@@ -855,12 +858,13 @@ base, lock its fields, then delete; the second review's finding).
 - Device against CPU: 1,073 real base-64 slices equal n for n in an independent sweep (on the branch as it was on
   2026-11-18, before the accounts and the 5–7 coordinate) [measured]; since then, 100 of them again, the range's
   first and last slices, and every slice of one field under both coordinates [measured].
-- Three test tiers (`mod.rs:36–62`): (a) ordinary CPU tests in every `cargo test`, among them the client mode's 22
+- Three test tiers (`mod.rs:35–61`): (a) ordinary CPU tests in every `cargo test`, among them the client mode's 22
   tests (`client/src/midout_route/tests.rs`: options and refusals, the loop with stand-ins, and four end to end: the
   real loop and HTTP client against the development server on 127.0.0.1, searching with the CPU reference on bases
   10 and 20, on Unix with `python3`); (b) nine device tests named `cubecl_midout_*` that CI's lavapipe jobs select
   (both compilers, WGSL and SPIR-V; 3.1–3.7 minutes each on a 5-CPU box, not timed on a GitHub runner), also run on
-  the cards of §9; (c) card-only and long tests behind the feature `midout-box-tests`, which CI never builds.
+  the cards of §9; (c) card-only and long tests behind the feature `midout-box-tests`, which CI compiles (`just
+  lint`, since `f5a82640`) and never runs.
 - **Added on 2026-11-27/28** (`B65/FIXES-NOTES.md`, `B65/HOOKS-NOTES.md`): the split faults of §4 (tier b),
   `F_ANC_DROP`; the wide shared parents against brute force n for n, clipped ends included; the wide slice test
   compares the tops.
@@ -886,17 +890,21 @@ base, lock its fields, then delete; the second review's finding).
   `c16d48e9`) passed (runs 46267203179, 46267205747); `just lint` clean at `ed701d6d`. The lint step (in the device
   run) dumps the WGSL of every middle-out kernel at bases 64 and 65 (plane widths 32, 64 and the device's; both
   builds) and fails if a required kernel is missing or the Apple division pattern appears: 71 shaders, none flagged,
-  on `87620a18`. **At the final head `02b1916a`** (runs 46845340475, 46845345828, dispatched 2026-12-02 08:52 UTC;
-  `G2/BUILD-B.md` log, 12:47 UTC): the device run is green, lavapipe and Metal (Metal on the third attempt; the
-  earlier attempts and the runs on `09f1c641` were cancelled on GitHub's side, its macOS runners interrupted or not
-  picking the jobs up); the cross-platform run is green in every job but `Build macOS-x86_64`, which GitHub
-  cancelled in the queue and which was re-queued. At 14:14 UTC that run's fourth attempt shows the same job
-  cancelled again and the run concluded "failure"; no job has failed on its own. The Metal job's limit was raised
-  from 30 to 45 minutes (`eb4df1fc`): slow macOS runners need about 33 minutes for its unchanged tests
-  (`G2/BUILD/NOTES-S5CI.md`).
+  on `87620a18`. **At `02b1916a`** (runs 46845340475, 46845345828, dispatched 2026-12-02 08:52 UTC; `G2/BUILD-B.md`
+  log, 12:47 UTC): the device run is green, lavapipe and Metal (Metal on the third attempt; the earlier attempts and
+  the runs on `09f1c641` were cancelled on GitHub's side, its macOS runners interrupted or not picking the jobs up);
+  the cross-platform run is green in every job but `Build macOS-x86_64`, which GitHub cancelled in the queue and
+  which was re-queued. At 14:14 UTC that run's fourth attempt shows the same job cancelled again and the run
+  concluded "failure"; no job has failed on its own. The Metal job's limit was raised from 30 to 45 minutes
+  (`eb4df1fc`): slow macOS runners need about 33 minutes for its unchanged tests (`G2/BUILD/NOTES-S5CI.md`). **At
+  `caec0a8a`** (runs 46924834356, 46924836814; `G2/BUILD-B.md` log, 19:02 UTC, after one rerun) every job passed
+  except the two macOS jobs, the Metal job and `Build macOS-x86_64`, cancelled for lack of runners. **At
+  `f5a82640`** both workflows were dispatched at 22:46 UTC (46988331768, 46988336438); their results are not in as
+  this is written.
 
 **The server's tests** (real PostgreSQL, skipped unless `NICE_TEST_DATABASE_URL` is set; CI has no database, so they
-run by hand; all pass at `02b1916a`):
+run by hand; all pass at `02b1916a` and at `f5a82640`; how to run them is in the operator's notes since
+`f5a82640`):
 
 - **Database** (`common/tests/midout_queries.rs`): claims in `(base, id)` order; 8 threads × 100 claims on their own
   connections get 800 distinct fields; claims older than an hour are freed, younger ones held, a searched field
@@ -920,7 +928,9 @@ run by hand; all pass at `02b1916a`):
   giving up after 2 s); the operator notes' SQL, taken from the notes' text, run on two bases while three client
   loops claim and submit (§7).
 - Whole workspace at `02b1916a`: 365 passed, 0 failed, 52 ignored (the device tiers); `just lint` clean [measured,
-  2026-12-02, `G2/BUILD/NOTES-S4FIX2.md`].
+  2026-12-02, `G2/BUILD/NOTES-S4FIX2.md`]. The same at `f5a82640` (365 / 0 / 52, no test skipped; the database
+  integration tests 5 of 5), `just lint` clean with its new step [measured, eventeo, 2026-12-02 18:09–19:38 UTC,
+  `G2/PRS/STATE2.md` log].
 
 **End to end without a card** [measured, 2026-12-02, `G2/BUILD/NOTES-S3A.md`; the first two items rerun at
 `02b1916a`, `NOTES-S4FIX2.md`; every address 127.0.0.1]:
@@ -974,7 +984,7 @@ how a field is claimed or a valid result recorded [by reading]):
 - **Defects found:** a submission recorded just before a stop signal was never logged by the client (`ffcf859c`);
   the bench's help text named the wrong group size (`b7a06c72`). Both are merged into `02b1916a`.
 
-*At the final head `02b1916a`* (smoke test, 08:57–09:29 UTC, RTX 3060 on eventeo, a database built from the head's
+*At `02b1916a`* (smoke test, 08:57–09:29 UTC, RTX 3060 on eventeo, a database built from the head's
 `schema.sql` alone; `G2/BUILD/NOTES-S3C.md`, raw data in `G2/BUILD/e2e-cards/smoke-02b1916a/`):
 
 - **The same fields give the same counts.** Fields 1–5 through CUDA: five canons whose survivors, checked and
@@ -988,6 +998,26 @@ how a field is claimed or a valid result recorded [by reading]):
 - **Finding, not fixed:** the Vulkan client exited with status 139 (SIGSEGV) after a clean stop, where CUDA gives
   143; seen once; nothing was lost (the submission was recorded and logged). The same exit-time crash appears in the
   device tests through Vulkan since November. A supervisor reading the exit status would see a crash.
+
+*At `f5a82640`, and on the series* (the last round, 2026-12-02 18:00–22:24 UTC; `G2/PRS/STATE2.md`, section "RUNNER
+3" and its log; raw logs under `~/research/prs3/runs/` on eventeo and `~/claude/runs/` on the M4) [measured]:
+
+- **Device tests at `f5a82640` on the RTX 3060** (eventeo, 20:07–21:19 UTC), through CUDA and through Vulkan: the
+  nine `cubecl_midout_*` tests and the card-only set (`gpu_slices_equal_cpu`, `field_parent_sharing`,
+  `field_only_defect`, `check_input_defect`, `transpose_bit`, `counter_wrap`, `accounts_faults`,
+  `field_485_equals_496`, and the `wide_` counterparts of these at base 65): every one passed, none failed. Three
+  Vulkan test processes exited with status 139 after printing their passing result (the exit-time crash above).
+- **CPU at `f5a82640`** (eventeo): lint with its new step; the default members' tests 306 passed, 0 failed, 9
+  ignored; the GPU library's tests 314 passed, 77 ignored; both client builds; clippy of both device feature sets
+  and of the bench examples. The database tests are in the list above.
+- **Metal on the Apple M4** (macOS 27.2, WGSL): the parity workflow's macOS test step on branch 07 of the series
+  (`c6449451` when run; the base-64 device path with its bench): 47 passed, 0 failed, 234 s. The same step on branch
+  20 (whose tree is `f5a82640`'s), and whole fields searched by the real client on the M4 against a local API (base
+  64 at branch 13, base 65 at branch 18) also ran, on commit ids that the re-cut of branch 09 at 22:26 UTC replaced
+  (the trees from 10 on unchanged); STATE2 marks them superseded and they are being redone, so no result of theirs
+  is quoted here.
+- **The series' per-branch checks** (§11): branches 01–08 (lint, tests, GPU library tests, both client builds) and
+  the device tests of 03 and 04 on the RTX 3060 passed; the others were still running on eventeo at 22:47 UTC.
 
 Seconds per field through the real path are in §9.
 
@@ -1075,20 +1105,21 @@ XT alone at 0.99 fs: about 55 days, against about 266 at 4.76 fs [judged arithme
 costs; a review corrected it to ×5) and ×4.6–5.5 (kernels plus an assumed 0.1 fs for tops and checks, which measured
 0.45 fs on the card; the first end-to-end number was ×3.78 on the 3080). The size of the branch was reported as
 6,500–7,000 lines; it was 13,525 insertions in 21 files at `5a048669` against v3.4.8's `be9cc923`, 20,439 in 29 at
-`90d58d81` against `fdbe07d3`, with the server side at `09f1c641` 26,964 in 50 against `4c4432fa`, and at the final
-head `02b1916a` 28,201 in 50 [measured by `git diff --stat`].
+`90d58d81` against `fdbe07d3`, with the server side at `09f1c641` 26,964 in 50 against `4c4432fa`, at `02b1916a`
+28,201 in 50, and at the last source commit `f5a82640` 27,970 in 51 (101 lines removed) [measured by `git diff
+--stat`].
 
 ---
 
 ## 10. What is not done, or not known
 
-- **The server has met one machine's clients for about two hours at `ad3dbac6`, and for half an hour at the final
-  head `02b1916a`** (§8: four backends then; at the final head the RTX 3060 alone, through CUDA and Vulkan). Not
-  tried: many clients,
-  runs of days, a restart of the database (only a 41 s stop), credit with real clients past the 10,000-submission
-  margin, a second search of a field by the server's own choice (checks arise only by accident). By reading the
-  client [judged]: a searched field's result is held in memory only, so a crash or a server down for over an hour
-  loses it and the field is searched again; nothing wrong is recorded.
+- **The server has met one machine's clients for about two hours at `ad3dbac6`, and for half an hour at `02b1916a`**
+  (§8: four backends then; at `02b1916a` the RTX 3060 alone, through CUDA and Vulkan; the runs of the last round on
+  the series are not counted here until they are redone, §8). Not tried: many clients, runs of days, a restart of
+  the database (only a 41 s stop), credit with real clients past the 10,000-submission margin, a second search of a
+  field by the server's own choice (checks arise only by accident). By reading the client [judged]: a searched
+  field's result is held in memory only, so a crash or a server down for over an hour loses it and the field is
+  searched again; nothing wrong is recorded.
 - **What can only be seen on the real database** (the proposal's §6; nothing here contacted it): the migration's
   lock beside a running jobs transaction under production load; the claim's and the jobs' plans at production
   statistics beside the 130M-row tables; whether autovacuum keeps the claim's index clean (locally the first claim
@@ -1097,15 +1128,16 @@ head `02b1916a` 28,201 in 50 [measured by `git diff --stat`].
 - **Four choices left to you** (`DECISIONS.md` item 7), each built as the proposal has it until you answer: whether
   a found nice number is copied where the site shows it; a credit margin of 100 submissions instead of 10,000;
   whether a check must come from another user; whether a check that disagrees sends its field back to unsearched.
-- **CI at the final head** (§8): the device run is green; the cross-platform run is green in every job that ran, but
-  `Build macOS-x86_64` has been cancelled by GitHub in the queue on every attempt (four by 14:14 UTC), so that
-  workflow has not passed as a whole on `02b1916a`.
-- **Nothing is opened.** The work is cut into 19 branches for review (§11); none is a pull request, by your
-  instruction.
+- **CI** (§8): at `02b1916a` the device run passed (Metal on its third attempt) and the cross-platform run's `Build
+  macOS-x86_64` was cancelled by GitHub on every attempt; at `caec0a8a` every job passed except the two macOS jobs,
+  cancelled for lack of runners; the runs on `f5a82640` (dispatched 22:46 UTC) are not in yet. Metal is covered this
+  round only by the same test step run by hand on an Apple M4, on branch 07 (§8).
+- **Nothing is pushed or opened from the series.** The work is cut into twenty branches for review (§11); none is on
+  the fork and none is a pull request, by your instruction.
 - **The 64-lane run is planned and waits for your card** (`G2/WINDOW4-PLAN.md`: about two hours on the RX 9070 XT,
   the claims it needs already banked on eventeo). It will show whether base 64 and base 65 are exact at 64 lanes at
-  the final head, and whether the real client on that card and on the RTX 3060 agree field for field through the
-  real server in both directions (a 64-lane AMD result compared by the server with a 32-lane NVIDIA one).
+  the last source commit, and whether the real client on that card and on the RTX 3060 agree field for field through
+  the real server in both directions (a 64-lane AMD result compared by the server with a 32-lane NVIDIA one).
 - **Nothing has run at 64 lanes since 2026-11-25** (the RX 9070 XT last ran `66305ada`): not the batched wide reads,
   the wide shared parents and tops list, the per-lane counts, the group of 128, nor the checks of 2026-11-29; the
   64-lane builds have only been compiled (forced widths, the lint's dump), the emulation build not even that. A run
@@ -1134,7 +1166,8 @@ head `02b1916a` 28,201 in 50 [measured by `git diff --stat`].
 - **Metal: exact on an Apple M4** (macOS 27.2, WGSL, plane width 32; 2026-11-26): the device tier, base-64 slices n
   for n, the fault tests, parent sharing, wide parity at 40 and 65; whole fields at 12.94 fs, about ×3.9 against
   production's join there [measured; one bracket field]; on 2026-11-29 at `ed701d6d` the tier and the new tests
-  pass. The mode's refusal of Metal is a warning at start. Not checked: other Apple GPUs, older macOS (the Metal
+  pass; on 2026-12-02 the device tests of branch 07 of the series, 47 of 47 (§8). The mode's refusal of Metal is a
+  warning at start. Not checked: other Apple GPUs, older macOS (the Metal
   compiler defect of 2026 miscompiled some divisions by a constant; fixed in the OS), CubeCL's own MSL compiler. The
   project's WGSL lint for that defect covers the middle-out kernels since `c16d48e9` and **flags nothing** (§8; a
   scratch build with the old form was flagged); not under it: plane width 16, bases 66–70, naga's MSL.
@@ -1152,9 +1185,9 @@ head `02b1916a` 28,201 in 50 [measured by `git diff --stat`].
   faults, compiled out of production's kernels (§4); those added on 2026-11-29 for the check's input, the field
   run's prefilter and the counters are host-side. Making the rest compile-time would change every faultable kernel's
   code and need the same verification again. No test switch can reach a release build [measured by reading].
-- **The older field definition is still in the code** (the coordinate (4, 9, 6), "also known" at bases 64 and 65);
-  whether it is dropped waits for the choice of the field's definition, left open by you on 2026-11-25
-  (`DECIDED.md`).
+- **Both field definitions are in the code**: `K9`, the coordinate (4, 9, 6), is known at bases 64 and 65 beside the
+  default (4, 8, 5); whether it is dropped there waits for the choice of the field's definition, left open by you on
+  2026-11-25 (`DECIDED.md`).
 - **Smaller:** `run_slice` and `run_slice_dev` are public and return one slice, not a field; lavapipe at 16 lanes
   aborts in lavapipe itself; the shared lists are sized for 3.4M roots each (an overrun is an error; the longest
   seen is 1.89M); the mode does not refuse a software renderer (that refusal comes with upstream #277, which this
@@ -1167,88 +1200,88 @@ head `02b1916a` 28,201 in 50 [measured by `git diff --stat`].
 
 ## 11. Where the code is, and how to run it
 
-**Branch** `dev/mo-server` on the fork `wasabipesto-bot/nice`, head `caec0a8a` (2026-12-02; `02b1916a` plus two
-cleanup commits: `8fa1b88d`, wording and changelog, 8 files, 33 lines added and 43 removed; `caec0a8a`, an uncalled
-query function and a stale attribute removed, 16 lines; no behaviour changed): `dev/mo-mode` at
+**Branch** `dev/mo-server` on the fork `wasabipesto-bot/nice`, head `f5a82640`, the last source commit (2026-12-02,
+pushed 21:26 UTC; `02b1916a` plus three cleanup commits that change no behaviour: `8fa1b88d`, wording and changelog,
+8 files, 33 lines added and 43 removed; `caec0a8a`, an uncalled query function and a stale attribute removed, 16
+lines; `f5a82640`, the items of the head note, 17 files, 134 lines added and 339 removed): `dev/mo-mode` at
 `7f210a01` (the join and the client mode, on the cleanup `dev/mo-clean` `66305ada`), `main` at `4c4432fa` merged in
 (`5cdb1746`), fourteen commits of the server side, one of them CI-only (`c8f77cea..09f1c641`), then the two client
 fixes of the card run merged (`74b11cd7`) and three commits of the second fix round (`..02b1916a`); worktree
-`~/projects/nice/.worktrees/mo-server`. Against `main` (`4c4432fa`, also the merge base), at `caec0a8a`: 50 files, 28,175 lines
-added, 101 removed. The history before the cleanup stays on `dev/middle-out-join`.
+`~/projects/nice/.worktrees/mo-server`. Against `main` (`4c4432fa`, also the merge base), at `f5a82640`: 51 files,
+27,970 lines added, 101 removed. The history before the cleanup stays on `dev/middle-out-join`.
 
-**Cut for review** (`…/G2/PRS/STATE.md`, 2026-12-02 09:58–14:11 UTC): 19 stacked branches `prs/midout-NN-…` on the
-fork, each one commit on the one before, the first on `main` `4c4432fa`; **the tree of the last is identical to
-`02b1916a`** (`git diff` empty, checked again for this document). A file shared by several branches is the final
-file minus the later branches' items, never rewritten. Each was checked on eventeo before it was pushed (lint, the
-workspace and GPU-library tests, both client builds; device branches also clippy of both device feature sets and
-their device tests on the RTX 3060 through CUDA and Vulkan; server branches the database tests with `--workspace`);
-not run on any branch: lavapipe and Metal (CI was dispatched on branches 05, 11, 16, 18 and 19), 64 lanes. A body is
-drafted for each (`G2/PRS/bodies/`). **None is opened as a pull request**, by your instruction of 2026-11-19 and
-2026-11-25 (`DECIDED.md`); `STATE.md` has the commands for when you say so. Lines are `git diff --shortstat`
-against the branch before. *Device code* = the kernels and their drivers (`gpu.rs`, `gpu_wide.rs`, `audit.rs`,
-`cubecl_join.rs`).
+**Cut for review** (`…/G2/PRS/STATE2.md`, section "RUNNER 3" and after; descriptions in `…/G2/PRS/bodies2/`, with
+`00-series-overview.md`): twenty stacked local branches `prs3/midout-NN-…`, one commit each, the first on `main`
+`4c4432fa`; **the tree of the last equals `f5a82640`** (`git diff` empty, checked again for this document). The
+series was cut three times because two independent reviews of it (`G2/PRS/REVIEW.md`, `REVIEW2.md`) each asked for
+changes to the source and to where things are placed; the two earlier cuts are on the fork as `prs/midout-…` (19
+branches) and `prs2/midout-…` (01 and 02 only) and are superseded. **None of the twenty is pushed or opened as a
+pull request**, by your instruction (`DECIDED.md`); their commit ids may still change (branch 09 was re-cut at 22:26
+UTC and 10–20 re-parented on unchanged trees), so they are not given here: `STATE2.md` has them, with each branch's
+checks (§8 says which have passed). *Device code* = the kernels and their drivers (`gpu.rs`, `gpu_wide.rs`,
+`audit.rs`, `cubecl_join.rs`).
 
-| # | branch | what it adds | lines +/− | device code |
-|---|---|---|---|---|
-| 01 | `prs/midout-01-coord` | the field coordinate (no table, no wire) | +666 | no |
-| 02 | `prs/midout-02-cpu-reference` | the exact CPU reference, against brute force | +1,887/−2 | no |
-| 03 | `prs/midout-03-device-tops` | base 64 on the device: tops | +1,202/−1 | yes |
-| 04 | `prs/midout-04-device-slice` | one slice: parents, main kernel, expansion, check, accounts, faults | +3,457/−137 | yes |
-| 05 | `prs/midout-05-device-field` | a whole field: groups of 128 slices, the sampled CPU check | +1,568/−42 | yes |
-| 06 | `prs/midout-06-shared-parents` | parents shared across digit 8 | +406/−26 | yes |
-| 07 | `prs/midout-07-kernel-lint` | the WGSL lint and CI steps for the narrow kernels | +147/−30 | a test only |
-| 08 | `prs/midout-08-bench` | the bench example | +730/−97 | yes (timing, behind `midout-bench`) |
-| 09 | `prs/midout-09-route-wire` | the route and the wire types (library side of the mode) | +631/−3 | no |
-| 10 | `prs/midout-10-dev-server` | the development server and its audit | +912/−6 | no |
-| 11 | `prs/midout-11-client-mode` | the client mode `nice_client midout` | +2,447/−26 | no |
-| 12 | `prs/midout-12-schema-queries` | server: tables, migration, queries, the submission's checks | +2,270 | no |
-| 13 | `prs/midout-13-endpoints` | server: `GET /claim/midout`, `POST /submit/midout` | +1,541/−5 | no |
-| 14 | `prs/midout-14-jobs` | server: the jobs' skip and midout pass | +1,463/−16 | no |
-| 15 | `prs/midout-15-insert-script` | server: insertion script, operator notes, the loop against a local API | +2,368/−1 | no |
-| 16 | `prs/midout-16-site` | the site | +70/−29 | no |
-| 17 | `prs/midout-17-wide-slice` | base 65: the wide device path, one slice, its check kernel | +4,759/−34 | yes |
-| 18 | `prs/midout-18-wide-field` | base 65: wide fields, and base 65 in the mode | +1,739/−42 | yes |
-| 19 | `prs/midout-19-wide-bench` | the wide bench | +341/−7 | yes (timing, behind `midout-bench`) |
+| # | branch | what it adds | device code |
+|---|---|---|---|
+| 01 | `prs3/midout-01-coord` | the field coordinate (no table, no wire) | no |
+| 02 | `prs3/midout-02-cpu-reference` | the exact CPU reference of the join, against brute force | no |
+| 03 | `prs3/midout-03-device-tops` | base 64 on the device: the tops of a slice | yes |
+| 04 | `prs3/midout-04-device-slice` | one slice: parents, main kernel, expansion, check, accounts, faults | yes |
+| 05 | `prs3/midout-05-device-field` | whole fields: groups of slices, parents shared across digit 8, the sampled CPU check | yes |
+| 06 | `prs3/midout-06-kernel-lint` | the WGSL lint of the base-64 kernels in CI | a test only |
+| 07 | `prs3/midout-07-bench` | the base-64 bench | yes (timing, behind `midout-bench`) |
+| 08 | `prs3/midout-08-wire` | the wire types of the mode's two endpoints (library side) | no |
+| 09 | `prs3/midout-09-schema-queries` | server: tables, migration, queries | no |
+| 10 | `prs3/midout-10-endpoints` | server: `GET /claim/midout`, `POST /submit/midout`, the submission's checks | no |
+| 11 | `prs3/midout-11-jobs` | server: the jobs' skip and midout pass | no |
+| 12 | `prs3/midout-12-dev-server` | the development server and its audit | no |
+| 13 | `prs3/midout-13-client-mode` | the client mode `nice_client midout` and its route (base 64) | comments only |
+| 14 | `prs3/midout-14-insert-script` | server: insertion script, operator notes, the loop against a local API | no |
+| 15 | `prs3/midout-15-site` | the site: progress and credit | no |
+| 16 | `prs3/midout-16-wide-slice` | base 65: the wide device path, one slice, its check kernel | yes |
+| 17 | `prs3/midout-17-wide-lint` | the WGSL lint of the wide kernels in CI | a test only |
+| 18 | `prs3/midout-18-wide-field` | base 65: wide fields, and base 65 in the client | yes |
+| 19 | `prs3/midout-19-wide-bench` | the wide bench | yes (timing, behind `midout-bench`) |
+| 20 | `prs3/midout-20-audit-extras` | the long card-only audits, compiled in `just lint`; can be declined | tests only |
 
-Order: the development server comes before the client mode because the mode's tests start it; otherwise
-`G2/PR-PLAN-2.md`'s order. Known and left (cosmetic): a few doc lines on 03–04 and 11–12 that later branches
-correct.
+Order: the wire before the server, the development server before the client mode (the mode's tests start it), base
+65 last; 08 needs only 01, 09–11 only 01, 02 and 08, 15 only 09 and 11 (`00-series-overview.md`).
 
-**The files at `02b1916a`:**
+**The files at `f5a82640`:**
 
 | file | lines | what |
 |---|---|---|
-| `common/src/midout/mod.rs` | 207 | module map; the three test tiers; the operator's notes for the server tables |
-| `common/src/midout/coord.rs` | 686 | the work unit: coordinate, quantum, field ↔ fixed digits, `n_count`, membership; `CLIENT_BASES` |
-| `common/src/midout/cpu.rs` | 1,654 | the exact CPU reference: shape, certificates, parents, slice join, prefilter, brute-force predicates |
+| `common/src/midout/mod.rs` | 219 | module map; the three test tiers; the operator's notes for the server tables |
+| `common/src/midout/coord.rs` | 687 | the work unit: coordinate, quantum, field ↔ fixed digits, `n_count`, membership; `CLIENT_BASES` |
+| `common/src/midout/cpu.rs` | 1,610 | the exact CPU reference: shape, certificates, parents, slice join, prefilter, brute-force predicates |
 | `common/src/midout/arith.rs` | 138 | 384-bit arithmetic and nice-ness for the reference (re-implemented on purpose) |
 | `common/src/midout/mask.rs` | 75 | digit masks generic over `u64` / `u128` |
-| `common/src/midout/gpu.rs` | 5,726 | base-64 device path: kernels (`kernels`, `prep`, `post`, `dtops`), driver `GpuJoin`, `search_field`, tests |
-| `common/src/midout/gpu_wide.rs` | 6,379 | two-word-mask device path for bases 65–70 (and small bases in tests), its own check kernel |
+| `common/src/midout/gpu.rs` | 5,628 | base-64 device path: kernels (`kernels`, `prep`, `post`, `dtops`), driver `GpuJoin`, `search_field`, tests |
+| `common/src/midout/gpu_wide.rs` | 6,306 | two-word-mask device path for bases 65–70 (and small bases in tests), its own check kernel |
 | `common/src/midout/audit.rs` | 911 | parity sweep and fault injection (tests only) |
 | `common/src/midout/route.rs` | 180 | one entry point per base for the client mode, with telemetry |
-| `common/src/midout/wire.rs` | 490 | the mode's endpoints, typed claim, submission and reply, their answers; the ordinary-route guard |
+| `common/src/midout/wire.rs` | 487 | the mode's endpoints, typed claim, submission and reply, their answers; the ordinary-route guard |
 | `common/src/midout/validate.rs` | 681 | the server's reading of a submission: the body, and its checks against the claim's field |
-| `common/src/db_util/midout.rs` | 975 | the midout tables: insertion, the claim, the submit transaction |
+| `common/src/db_util/midout.rs` | 960 | the midout tables: insertion, the claim, the submit transaction |
 | `common/src/db_util/midout_jobs.rs` | 696 | the jobs' midout pass: progress, credit, the totals, findings reported once |
 | `common/src/db_util/cache.rs`, `job_state.rs`, `mod.rs` | +17, +16, +6 | `--full` re-adds the midout credit under its cursor's lock; the safety margin made shared |
 | `api/src/midout.rs` | 1,495 | `GET /claim/midout`, `POST /submit/midout`, their log lines (capped); the API tests |
 | `api/src/main.rs`, `helpers.rs`, `field_queue.rs` | +9/−2, +20, +3 | the routes mounted and listed; 409 and 413 helpers; a test lock shared with the old queue's test |
 | `jobs/src/main.rs` | +151/−16 | the skip of midout bases and the midout pass |
-| `schema/migrations/2026-12-02_midout.sql`, `schema/schema.sql` | 221, +83 | the six tables, applied by hand; `schema.sql` to match |
+| `schema/migrations/2026-12-02_midout.sql`, `schema/schema.sql` | 234, +83 | the six tables, applied by hand; `schema.sql` to match |
 | `scripts/insert_midout_fields.rs` | 119 | inserts a base's fields and chunks |
 | `web/index.html` | +69/−29 | the completion chart draws midout chunks; the nice-only charts add the midout credit |
 | `common/tests/midout_queries.rs`, `midout_insert_and_jobs.rs`, `jobs/tests/midout_pass.rs` | 411, 1,063, 574 | the server's database tests (§8) |
 | `common/src/cubecl_join.rs` | +2/−2 | two constants (`CHECK_CUBES`, `RAN_WORDS`) made `pub(crate)` so the check's grid and account are shared, not copied |
 | `common/src/client_api_async.rs` | +147/−4 | the mode's claim and submit with their retries; the ordinary claim refuses a coordinate-space field |
 | `common/src/lib.rs`, `Cargo.toml` | +1, +19 | `pub mod midout`; features `midout-bench`, `midout-box-tests`, `midout-fault` |
-| `common/examples/midout_bench.rs`, `midout_wide_bench.rs`, `support/args.rs` | 314, 300, 146 | whole-field timing (feature `midout-bench`); one option reader for the three examples |
+| `common/examples/midout_bench.rs`, `midout_wide_bench.rs`, `support/args.rs` | 314, 300, 145 | whole-field timing (feature `midout-bench`); one option reader for the three examples |
 | `common/examples/midout_fields.rs` | 88 | a work list of fields for the development server |
 | `client/src/midout_route.rs`, `midout_route/tests.rs`, `tests/local_api.rs` | 951, 1,220, 911 | the mode: options, the loop, guards, stop on a signal, panic hook; its tests; the loop against a local API (§8) |
-| `client/src/main.rs`, `bench.rs`, `Cargo.toml`; `README.md`; `CHANGELOG.md` | +91/−11, +7/−6, +10/−1; +6; +13 | the mode on the command line (`ClientMode`); the README's lines on it; one line per change |
+| `client/src/main.rs`, `bench.rs`, `Cargo.toml`; `README.md`; `CHANGELOG.md` | +90/−11, +7/−6, +10/−1; +6; +6 | the mode on the command line (`ClientMode`); the README's lines on it; one line per change |
 | `scripts/midout_coordinator.py` | 591 | the development server (standard library, 127.0.0.1; durable records, a lock, the proposal's checks) |
-| `scripts/midout_audit.py` | 225 | checks a development server's state directory against its work list |
-| `scripts/wgsl-lint.py`, `.github/workflows/gpu-parity.yml` | +45/−19, +54/−11 | the lint reads the middle-out kernels' base and comptime values; CI's lint step dumps and requires them; the Metal job's 45 minutes |
+| `scripts/midout_audit.py` | 206 | checks a development server's state directory against its work list |
+| `scripts/wgsl-lint.py`, `.github/workflows/gpu-parity.yml`, `justfile` | +45/−19, +55/−11, +3 | the lint reads the middle-out kernels' base and comptime values; CI's lint step dumps and requires them; the Metal job's 45 minutes; `just lint` compiles the `midout-box-tests` tests |
 
 **Run it on one machine** (the `gpu` feature set, as a GPU release; `auto` takes CUDA where it starts, else the wgpu
 device):
@@ -1278,9 +1311,11 @@ DATABASE_URL=… rust-script scripts/insert_midout_fields.rs --base 64
 target/release/nice_client midout --api-base http://127.0.0.1:18500 --repeat --username NAME
 ```
 
-The server's tests: `NICE_TEST_DATABASE_URL=postgres://… cargo test -p nice_api -p nice_jobs`, and `cargo test -p
-nice_common --features database --test midout_queries --test midout_insert_and_jobs`, on a scratch database (they
-truncate its tables).
+The server's tests (as the operator's notes say since `f5a82640`): on a scratch PostgreSQL built from
+`schema/schema.sql`, `NICE_TEST_DATABASE_URL=postgres://… cargo test --release --workspace`, then `cargo test
+--release -p nice_common --features database --test '*'` (they truncate and reset what they use; without the
+variable they say they skip and pass). The client's tests on a local stack
+(`client/src/midout_route/tests/local_api.rs`) also need the five `NICE_TEST_MIDOUT_*` variables that file names.
 
 **Terms.** *Slice*: every n sharing digits 4–8. *Unit*: digit 9 (`d`). *Top*: a lead value and unit, i.e. the prefix
 n div 64^4 under a slice, with its certified digit mask. *Bottom*: n mod 64^10. *Parent*: a depth-9 bottom (digits
