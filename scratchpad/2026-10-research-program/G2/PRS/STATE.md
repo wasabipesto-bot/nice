@@ -33,6 +33,9 @@ Relay state; read with `README.md` (what "done" means) and `BRIEF-1.md`. Times U
 | 06 | `prs/midout-06-shared-parents` | `1335f35f` | 05 | mod.rs, gpu.rs | +406/−26 | `b06` 10:35–10:48 lint ok, 261, gpu lib 294 (70 ign.), builds ok; `c06a` clippy ok; `d06` 11:19–11:25 CUDA + Vulkan pass: `cubecl_midout_` (4), `field_parent_sharing_is_exact_and_loud`, `gpu_slices_equal_cpu` | drafted |
 | 07 | `prs/midout-07-kernel-lint` | `9520c662` | 06 | gpu-parity.yml, wgsl-lint.py, gpu.rs (test) | +147/−30 | `b07` 10:48–11:00 lint ok, 261, gpu lib 294 (71 ign.), builds ok; `w07` 10:28 (wgsl.sh): WGSL build ok, both dump tests ok on the 3060 via Vulkan, the workflow's lint command rc 0 (41 shaders, every require found, 0 flagged). Not run: lavapipe; the Metal limit | drafted |
 | 08 | `prs/midout-08-bench` | `0d992089` | 07 | Cargo.toml, gpu.rs, audit.rs, mod.rs, examples/midout_bench.rs, examples/support/args.rs | +730/−97 | `b08` 11:00–11:13 lint ok, 261, gpu lib 294 (72 ign.), builds ok; `c08` clippy ok; `e08` (bench.sh) example clippy + release build both sets ok, `--help` ok, part field 77777×128 CUDA and Vulkan ok, equal counts; `d08` `cubecl_midout_timing_stop_is_refused` CUDA + Vulkan ok | drafted |
+| 09 | `prs/midout-09-route-wire` | `893405bf` | 08 | midout/mod.rs, route.rs (base-64 arm, no `set_test_fault`), wire.rs (docs trimmed) | +631/−3 | `b09` 11:28–11:38 lint ok, workspace 267, gpu lib 300 (72 ign.), builds ok; `c09` clippy both device sets ok. No device test of its own (route runs on the card at 11) | drafted |
+| 10 | `prs/midout-10-dev-server` | `8187d960` | 09 | scripts/midout_coordinator.py, midout_audit.py, examples/midout_fields.rs, support/args.rs (doc), mod.rs, wire.rs (docs) | | `b10` 11:38–11:48 lint ok, 267, gpu lib 300, builds ok; `k10` (coord.sh) 11:48 smoke: work list, claim 200, canon, already_recorded, 204, niceonly 404, /status, audit rc 0 | drafted |
+| 11 | `prs/midout-11-client-mode` | `caeb1910` | 10 | client/src/midout_route.rs, midout_route/tests.rs (no base 65, no `mod local_api`), main.rs, bench.rs, client/Cargo.toml, Cargo.lock, common/Cargo.toml (`midout-fault`), client_api_async.rs, README.md (base 64), route.rs (`set_test_fault` narrow), coord.rs (`CLIENT_BASES = [64]`), wire.rs, mod.rs, coordinator/midout_fields docs | | `b11` 11:49–12:00 lint ok, 290 (incl. 4 e2e vs dev server), gpu lib 300, builds ok; `x11` client tests `--features gpu` 47, clippy `gpu,midout-fault` ok, `midout` tests with `gpu,midout-fault` 22; `r11` (real2.sh) 12:05–12:17 real client, release: field t=77777 CUDA 67.93 s, t=77778 Vulkan 61.97 s, both sampled checks equal, canon; empty run rc 0; audit ok | drafted |
 
 01–08 are pushed to `fork` (new names; nothing force-pushed; 04 was pushed at 10:20:5x, about 30 s before its
 re-run of clippy `c04e` reported ok: its tree differs from the clippy-checked `8fb8d022` by doc lines only).
@@ -201,6 +204,34 @@ items. Then the device tests: tier (b) `cubecl_midout_*` and the 04 tests, on CU
 Not yet decided, left to the next runner: whether the narrow `wgsl_dump_for_lint` test of 07 needs items that
 exist only after 06 (it compiles `anc8`; 07 comes after 06, so this is fine).
 
+## Runner 3's notes for series B (17–19), not yet cut
+
+`gpu_wide.rs` (6,379 lines; `git show 02b1916a:common/src/midout/gpu_wide.rs`) is woven like `gpu.rs` was: the
+shared parents (`WAnc`, `ANC_LISTS`, `build_anc` 3301, `anc_for` 3405, `set_parent_sharing` 3286, `wanc_kernel`
+1483, `F_SKIP_ANC`/`F_ANC_DROP`/`F_ANC_SPLIT`) are called from `queue_prep` (3487, `shared` argument) and from the
+test helper `wide_slices_equal` (4871, which calls `build_anc` at 4896). The field path is a clean block:
+`wide_cpu_slice` 4391, `wide_sample_compare` 4427, `WideOptions` 4461, `search_field_wide` 4481,
+`search_field_wide_groups` 4502 (box tests), `time_field_wide` 4522 (`midout-bench` → 19), `run_field_wide` 4537;
+`group_counters` 3460 and `F_CNT_WRAP` are used only by `run_field_wide`; `F_CHECK_N` (3861) and `F_PF_FIELD`
+(3791) sit in `queue_check`/`queue_batch` bodies (keep the constants at 17, as 04 did). Timing stops
+(`stop`, `upto` 3271, `set_timing_stop` 3424, `stop_set` 3430) → 19 or keep `upto` unconditional as 04–07 did.
+Tier (b) tests usable at 17: `cubecl_midout_wide_b40_slice_equals_cpu` (5030), `cubecl_midout_wide_b40_faults_are_loud`
+(5459; check `wide_faults` 5342 for `search_field_wide` use), `cubecl_midout_wide_b10_sampled_nice_reported_once`
+(5469: field path → 18). Everything else after `wide_slices_equal` is box tests; most call `search_field_wide`
+(field → 18). `wgsl_dump_for_lint` (6329) and the wide lines of `gpu-parity.yml` → 18 (or 17 if the dump needs no
+field item). 18 also: `route.rs` base-65 arm (as the source), `set_test_fault`'s `(narrow, wide)` form,
+`CLIENT_BASES = [64, 65]` and `client_bases` test as the source, `claims_are_checked_before_work`'s base-65 lines
+(`client/src/midout_route/tests.rs`), README "(bases 64 and 65)" ×2, `main.rs` `ClientMode::Midout` doc, the
+operator notes' "(64, then 65)" in BOTH `mod.rs` `OPERATOR_NOTES` and the migration header (a test keeps them
+equal), `mod.rs` docs (gpu_wide line, tier texts as the source). 17 also restores `coord.rs` "The device paths
+still search it." (01 trimmed it), `cpu.rs` line 3 "(the device paths, `gpu` and `gpu_wide`)", `mask.rs`'s
+`gpu_wide` sentence, and `gpu.rs` `MAXPOP`'s "(the wide path must redo it)". 19: `midout_wide_bench.rs`,
+`[[example]] midout_wide_bench`, `args.rs` doc and `midout_bench.rs` doc lines as the source. After 16 the
+remaining `git diff prs/midout-16-site 02b1916a` is exactly these (checked 11:40).
+
+**Cosmetic defect, left:** 11 and 12 carry one over-long doc line at the top of `wire.rs` ("…(`nice_client
+midout`): two endpoints of their own, beside" = 92 columns); 13 restores the source's wrapping.
+
 ## Commands
 
 Verify item 1 (on ivory, after `git fetch fork`): `git diff --quiet fork/dev/mo-server fork/prs/midout-19-wide-bench
@@ -212,6 +243,10 @@ bodies/prs-midout-NN-….md` (stacked PRs upstream need the parent branch upstre
 `main` in order and rebase by merge as each merges).
 
 ## Log (newest first)
+
+- 11:40 runner 3 (interim note): 09 verified and pushed to the fork; 10–16 cut locally (ivory worktree, branches
+  `prs/midout-10…16`, pushed to eventeo's clone only), their runs queued on eventeo (`runs/q12.out`, `r11.out`).
+- 11:26 runner 3 started from 08. Source `dev/mo-server` still `02b1916a`, `origin/main` still `4c4432fa`.
 
 - 11:26 runner 2 hands over. Source `dev/mo-server` still `02b1916a`, `origin/main` still `4c4432fa`
   (`git ls-remote` 11:25). 04–08 cut, verified, pushed, bodies drafted; chain 01→08 checked with
