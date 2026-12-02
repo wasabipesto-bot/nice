@@ -56,8 +56,21 @@ run_side() { # run_side SIDE APIBIN JOBSBIN API_PORT PROXY_PORT
   # every claim aged two hours (as if they had expired), then more of both
   q $P/$db "UPDATE claims SET claim_time = claim_time - INTERVAL '2 hours'; UPDATE fields SET last_claim_time = last_claim_time - INTERVAL '2 hours' WHERE last_claim_time IS NOT NULL" >/dev/null
   client detailed; client niceonly; client detailed
+  # crafted requests on the old paths (through the proxy, so they are in the transcript)
+  local c=(-s -o /dev/null --max-time 30)
+  curl "${c[@]}" "$base/ping"; curl "${c[@]}" "$base/"; curl "${c[@]}" "$base/no/such/path"
+  curl "${c[@]}" "$base/claim/validate"
+  curl "${c[@]}" -X POST -H 'Content-Type: application/json' -d '{' "$base/submit"
+  curl "${c[@]}" -X POST -H 'Content-Type: application/json' -d '{"claim_id": 999999, "username": "s3a", "client_version": "x", "unique_distribution": null, "nice_numbers": []}' "$base/submit"
+  curl "${c[@]}" -X POST -H 'Content-Type: application/json' -d '{"claim_id": 1, "username": "s3a", "client_version": "x", "unique_distribution": null, "nice_numbers": [{"number": 5000, "num_uniques": 17}]}' "$base/submit"
+  curl "${c[@]}" -X POST -H 'Content-Type: application/json' -d '{"claim_id": 1, "username": "s3a", "client_version": "x", "unique_distribution": null, "nice_numbers": []}' "$base/submit"
   kill "$(cat "$OUT/$side-proxy.pid")"; kill "$(cat "$OUT/$side-api.pid")"
+  sleep 1
   dump "$db" "$OUT/$side-0-before-jobs.txt"
+  if [ "$side" = head ]; then
+    q $P/nice "DROP DATABASE IF EXISTS ${TAG}_jobs_input" >/dev/null
+    q $P/nice "CREATE DATABASE ${TAG}_jobs_input TEMPLATE $db" >/dev/null
+  fi
   DATABASE_URL=$P/$db "$jobs" > "$OUT/$side-jobs-incr.log" 2>&1; echo "exit $?" >> "$OUT/$side-jobs-incr.log"
   dump "$db" "$OUT/$side-1-after-incremental.txt"
   DATABASE_URL=$P/$db "$jobs" --full > "$OUT/$side-jobs-full.log" 2>&1; echo "exit $?" >> "$OUT/$side-jobs-full.log"
@@ -66,6 +79,20 @@ run_side() { # run_side SIDE APIBIN JOBSBIN API_PORT PROXY_PORT
 
 run_side main "$MAIN/nice_api" "$MAIN/nice_jobs" 18520 18530
 run_side head "$HEAD/nice_api" "$HEAD/nice_jobs" 18521 18531
+
+# the jobs alone, on one input: two clones of the head side's database as the clients left it
+for side in main head; do
+  q $P/nice "DROP DATABASE IF EXISTS ${TAG}_jobs_$side" >/dev/null
+done
+for side in main head; do
+  q $P/nice "CREATE DATABASE ${TAG}_jobs_$side TEMPLATE ${TAG}_jobs_input" >/dev/null
+  if [ $side = main ]; then jobs=$MAIN/nice_jobs; else jobs=$HEAD/nice_jobs; fi
+  dump ${TAG}_jobs_$side "$OUT/jobs-$side-0-input.txt"
+  DATABASE_URL=$P/${TAG}_jobs_$side "$jobs" > "$OUT/jobs-$side-incr.log" 2>&1; echo "exit $?" >> "$OUT/jobs-$side-incr.log"
+  dump ${TAG}_jobs_$side "$OUT/jobs-$side-1-after-incremental.txt"
+  DATABASE_URL=$P/${TAG}_jobs_$side "$jobs" --full > "$OUT/jobs-$side-full.log" 2>&1; echo "exit $?" >> "$OUT/jobs-$side-full.log"
+  dump ${TAG}_jobs_$side "$OUT/jobs-$side-2-after-full.txt"
+done
 
 # the HTTP exchanges with ids-of-claims and times masked
 for side in main head; do
@@ -79,7 +106,33 @@ for l in open(sys.argv[1]):
     print(text)
 EOF
 done
-echo "== diff of HTTP exchanges (main vs head)"; diff "$OUT/main-http-normalized.txt" "$OUT/head-http-normalized.txt" && echo SAME
+echo "== diff of HTTP exchanges (main vs head)"; if diff "$OUT/main-http-normalized.txt" "$OUT/head-http-normalized.txt" > "$OUT/diff-http.txt"; then echo SAME; else cut -c1-160 "$OUT/diff-http.txt"; fi
 for f in 0-before-jobs 1-after-incremental 2-after-full; do
-  echo "== diff of database $f"; diff "$OUT/main-$f.txt" "$OUT/head-$f.txt" && echo SAME
+  echo "== diff of database $f (each side's own run)"; if diff "$OUT/main-$f.txt" "$OUT/head-$f.txt" > "$OUT/diff-$f.txt"; then echo SAME; else cut -c1-160 "$OUT/diff-$f.txt"; fi
 done
+for f in 0-input 1-after-incremental 2-after-full; do
+  echo "== diff of the jobs on one input: $f (main's jobs vs head's jobs)"; if diff "$OUT/jobs-main-$f.txt" "$OUT/jobs-head-$f.txt" > "$OUT/diff-jobs-$f.txt"; then echo SAME; else cut -c1-160 "$OUT/diff-jobs-$f.txt"; fi
+done
+# per field: every detailed or niceonly submission body for a field searched on both sides is the same
+python3 -I - "$OUT/main-http.jsonl" "$OUT/head-http.jsonl" <<'EOF'
+import json, sys
+def per_field(path):
+    claims, out = {}, {}
+    for l in open(path):
+        r = json.loads(l)
+        if r["path"].startswith("/claim/") and r["status"] == 200:
+            c = json.loads(r["reply"])
+            claims[c["claim_id"]] = (r["path"], c["base"], c["range_start"], c["range_end"])
+        elif r["path"] == "/submit" and r["status"] == 200:
+            b = json.loads(r["request"])
+            key = claims.get(b["claim_id"])
+            if key:
+                b.pop("claim_id")
+                out.setdefault(key, []).append(json.dumps(b, sort_keys=True))
+    return out
+a, b = per_field(sys.argv[1]), per_field(sys.argv[2])
+both = sorted(set(a) & set(b))
+same = [k for k in both if a[k] == b[k]]
+print(f"== per field: {len(a)} fields submitted against main, {len(b)} against head, {len(both)} on both, "
+      f"{len(same)} of them with identical submissions; only main: {sorted(set(a) - set(b))}; only head: {sorted(set(b) - set(a))}")
+EOF

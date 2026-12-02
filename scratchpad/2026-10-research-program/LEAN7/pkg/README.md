@@ -15,11 +15,16 @@ lake build           # Conj7.Check prints the statement and the axioms
 Expected: `Conj7.conj7_holds : Niceness.conj7` and
 `'Conj7.conj7_holds' depends on axioms: [propext, Classical.choice, Quot.sound]`.
 Toolchain `leanprover/lean4:v4.36.0`, Mathlib `v4.36.0` (same revision as the dependency).
+The build also prints two harmless "consider adding `module`" warnings from the dependency.
+
+Independent replay: `lake env leanchecker <module>` (the kernel replayer shipped with the toolchain) re-checks
+every module of `Conj7` and of the dependency with exit 0.
 
 ## Constants
 
 c₀ = 100, C = 1024. Far pairs: phase difference at circular distance ≥ 4/b. Pair factor
-φ = 7/8; at most cap = ⌊(b−2)/32⌋ pairs are used. Result: |F| ≤ (15/16)^{min(|L|, cap)} ≤ exp(−out/1024).
+φ = 7/8; at most cap = ⌊(b−2)/32⌋ pairs are used. Result, for b > 100: |F| ≤ (15/16)^{min(|L|, cap)} ≤ exp(−out/1024).
+For b ≤ 100 the arc of length 100/b covers the circle, so out = 0 and the claim is |F| ≤ 1.
 
 ## Outline against PROOF.md (DAN12/C7, v2)
 

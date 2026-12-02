@@ -5,6 +5,30 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LEAN7.1 Conjecture 7 of DAN12 proved in Lean 4: `Conj7.conj7_holds : Niceness.conj7`, his statement imported unchanged (2026-12-02 03:46–05:50 UTC; eventeo; `LEAN7/pkg/`, `LEAN7/CHECK.md`)
+
+- **What is proved.** Dan Stoyell's `Niceness.conj7` as defined in `conjectures/lean/NicenessConjectures/Statements.lean`
+  at commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (a pinned Lake git dependency; Lean v4.36.0, Mathlib
+  v4.36.0), with witnesses c₀ = 100 and C = 1024. For b ≤ 100 the arc covers the circle and the claim is trivial;
+  for b ≥ 101 the proof bounds ‖F‖ by (15/16)^(min(far pairs, ⌊(b−2)/32⌋)).
+- **How it differs from the written proof** (`DAN12/C7/PROOF.md`, constants (2, 87)): large c₀, so no small bases
+  and no main-lobe analysis (the geometric sum is at most b/8 at distance 4/b); the pair factor 7/8 from
+  |1 + z|/2 ≤ 3/4 + Re z/4, without Cauchy–Schwarz; finite sums over embeddings `Fin b ↪ Fin b` peeled coordinate
+  by coordinate instead of conditional expectations; the bridge from his `splits` to embeddings with nonzero
+  leading digits is 286 lines.
+- **One formaliser, one run** (56 minutes; 1,518 lines in six files). **Checks:** (1) my clean rebuild from the
+  mirrored sources in a fresh directory: `Build completed successfully (18273 jobs)`, `Conj7.conj7_holds :
+  Niceness.conj7`, axioms `[propext, Classical.choice, Quot.sound]`; dependency at the pinned commit, clean, its
+  three imported files with the sha256 of my clone; no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`,
+  `implemented_by`, `extern`, `opaque`, macro or notation. (2) An independent agent (`LEAN7/CHECK.md`): its own
+  build; byte comparison of the whole `conjectures/lean` tree with its own fresh clone; `#print` of his
+  definitions from Lean; `#print axioms` on 17 lemmas; the kernel replayer `leanchecker` on every module of
+  Conj7 and of his package (exit 0); a reading of `Main.lean` for vacuity (none: the constants are fixed and the
+  bound is real above base 100). Not completed: `leanchecker --fresh`, which also replays Mathlib (50-minute
+  timeout).
+- **Status of the conjecture:** closed in its author's own terms (his README: settling conjecture N means
+  proving `conjN` or its negation). The first of the twelve.
+
 ## C8.1 Base 30 of the (n, n²) level counts against predictions frozen beforehand: the edge model holds for 5 million events to 0.2 %; the last step sits 2σ low on 866 exact hits (2026-12-01 05:54–22:02 UTC; the M4; `DAN12/C8/runs/`, `DAN12/C8/model/compare_b30.py`)
 
 - **Complete:** 33,288,397,862,502 candidates, equal to the exact count; 60 ranges tile the base, every chunk

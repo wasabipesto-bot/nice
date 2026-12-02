@@ -1,0 +1,6 @@
+28,29c28,29
+< GET /  -> 404 {"error":"not_found","message":"The requested resource could not be found. Available resources include /claim/detailed, /claim/niceonly, /claim/validate, and /submit. Visit https://nicenumbers.net for more information."}
+< GET /no/such/path  -> 404 {"error":"not_found","message":"The requested resource could not be found. Available resources include /claim/detailed, /claim/niceonly, /claim/validate, and /submit. Visit https://nicenumbers.net for more information."}
+---
+> GET /  -> 404 {"error":"not_found","message":"The requested resource could not be found. Available resources include /claim/detailed, /claim/niceonly, /claim/midout, /claim/validate, /submit, and /submit/midout. Visit https://nicenumbers.net for more information."}
+> GET /no/such/path  -> 404 {"error":"not_found","message":"The requested resource could not be found. Available resources include /claim/detailed, /claim/niceonly, /claim/midout, /claim/validate, /submit, and /submit/midout. Visit https://nicenumbers.net for more information."}

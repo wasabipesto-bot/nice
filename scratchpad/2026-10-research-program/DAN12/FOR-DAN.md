@@ -7,13 +7,13 @@ All of this was produced by AI agents; each section says how it was checked.
 
 ## What is closed
 
-Three of the twelve are settled and none is disproved: conjecture 7 by a written proof, conjectures 8 and 9 by
-exhaustive counts. In the Lean file, `conj7`, `conj8` and `conj9` are therefore true as stated. None of this is a
-Lean proof yet.
+Three of the twelve are settled and none is disproved: conjecture 7 by a proof that is now also checked in Lean,
+conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7` is proved in Lean 4** (`LEAN7/pkg/`); `conj8` and
+`conj9` are true as stated by the counts, which are not Lean proofs.
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
-| 7 | no Fourier structure beyond the digit sum | **proved** for every base b ≥ 3, with (c₀, C) = (2, 87) | a complete proof along the swap-averaging sketch | not formalised in Lean; not yet read by a mathematician |
+| 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
@@ -54,12 +54,20 @@ Moduli b^j − 1 are the reason: only about s/j positions have a far phase. Expo
 exponential M is neither proved nor refuted. For unrestricted splits the statement is false outright, since M can
 exceed the range of X.
 
-**In Lean.** `Niceness.conj7` follows with the witnesses c₀ = 2, C = 87. At b = 2 the set `splits` is empty, so
-that case is vacuous.
+**In Lean (`LEAN7/pkg/`, 2026-12-02).** `theorem conj7_holds : Niceness.conj7` is proved against the statement
+imported unchanged from commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (a pinned Lake dependency; Lean v4.36.0,
+Mathlib v4.36.0): 1,518 lines, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. The formal proof
+takes c₀ = 100 and C = 1024: bases up to 100 are then trivial (the arc covers the circle), and above 100 crude
+bounds suffice (far pairs at distance 4/b, pair factor 7/8, at most ⌊(b−2)/32⌋ pairs, giving
+|F| ≤ (15/16)^min(pairs, cap)). The bridge from `splits` to embeddings `Fin b ↪ Fin b` with nonzero leading
+digits is the longest part. It was rebuilt from clean sources twice, by the directing agent and by an
+independent checking agent, which also compared the dependency byte for byte with a fresh clone and replayed
+every module through the kernel checker `leanchecker` (`LEAN7/CHECK.md`).
 
-**How it was checked.** `check.py` asserts every lemma and every quoted constant numerically, including 494
-exact values of |F| at b ≤ 10 and base 4 exhaustively. One independent model refereed the first version and found
-no error in the lemmas. The directing agent read every lemma and recomputed the constants. No human has read it.
+**How the written proof was checked.** `check.py` asserts every lemma and every quoted constant numerically,
+including 494 exact values of |F| at b ≤ 10 and base 4 exhaustively. One independent model refereed the first
+version and found no error in the lemmas. The directing agent read every lemma and recomputed the constants. No
+human has read it; the Lean proof does not depend on it.
 
 ## Conjecture 9 holds: 2,349 pandigital cubes against 2,338.16 (`CUBE/`)
 
@@ -150,22 +158,21 @@ M^(2−δ) term.
 (`CUBE/conj4_accounting.py`). The reduction's identity was verified by hand and on 8,919 random instances with
 exact integers (`ADVISOR/check_hopcroft_reduction.py`); all 673 incidences passed.
 
-## The Lean statements: three are true, none was found mis-stated
+## The Lean statements: `conj7` is proved, `conj8` and `conj9` are true, none was found mis-stated
 
 The statements were read at commit `7eb2feab`, not built. The definitions behind `conj7`, `conj8` and `conj9` are
 the objects proved about or counted above.
 
-- **`conj7`** holds with c₀ = 2 and C = 87. With c₀ = 1 it would fail at b = 3. At b = 2 `splits` is empty,
-  `splitFourier` is 0 and the hypothesis never holds.
+- **`conj7`** is proved in Lean (above) with c₀ = 100 and C = 1024; the written proof gives c₀ = 2 and C = 87. With
+  c₀ = 1 it would fail at b = 3. At b = 2 `splits` is empty, `splitFourier` is 0 and the hypothesis never holds.
 - **`conj8`** holds: (Q₀, Q₁) = (60, 2,040), (91, 3,651) and (866, 50,820) under `Q b 1 2 j`, giving `ratio8` =
   0.971, 0.972, 0.895.
 - **`conj9`** holds: `P3 27 + P3 28 + P3 30` = 2,349 and `E3 27 + E3 28 + E3 30` = 2,338.16. Our independent E₃
   values equal the README's: 384.32, 112.03, 1,728.83, 497.29.
 - **No mis-statement found** in any of the twelve by reading. The counters used here agree with `Checks.lean`
   where they overlap: (Q₀, Q₁) = (0, 9) at bases 12 and 14.
-- **What a Lean proof would take.** The proof of conjecture 7 uses only finite sums, a count of bijections,
-  Cauchy–Schwarz and a Dirichlet-kernel bound, so it looks formalisable. The counts behind 8 and 9 run over
-  3.3 × 10¹³ and 2.1 × 10¹³ candidates, far beyond `native_decide`; we see no route to a kernel-checked proof of
-  them.
+- **Lean proofs of 8 and 9.** The counts behind them run over 3.3 × 10¹³ and 2.1 × 10¹³ candidates, far beyond
+  `native_decide`; we see no route to a kernel-checked proof of them.
 
-The full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1).
+The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). The
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1).

@@ -24,3 +24,28 @@ GET /claim/niceonly  -> 200 {"claim_id":6,"base":17,"range_start":6913,"range_en
 POST /submit {"claim_id":6,"username":"s3a","client_version":"3.4.9-dev","unique_distribution":null,"nice_numbers":[]} -> 200 "OK"
 GET /claim/detailed  -> 200 {"claim_id":7,"base":17,"range_start":5413,"range_end":5913,"range_size":500}
 POST /submit {"claim_id":7,"username":"s3a","client_version":"3.4.9-dev","unique_distribution":[{"num_uniques":1,"count":0},{"num_uniques":2,"count":0},{"num_uniques":3,"count":0},{"num_uniques":4,"count":0},{"num_uniques":5,"count":0},{"num_uniques":6,"count":3},{"num_uniques":7,"count":2},{"num_uniques":8,"count":23},{"num_uniques":9,"count":67},{"num_uniques":10,"count":136},{"num_uniques":11,"count":142},{"num_uniques":12,"count":96},{"num_uniques":13,"count":26},{"num_uniques":14,"count":4},{"num_uniques":15,"count":1},{"num_uniques":16,"count":0},{"num_uniques":17,"count":0}],"nice_numbers":[]} -> 200 "OK"
+GET /ping  -> 200 pong
+GET /  -> 404 {"error":"not_found","message":"The requested resource could not be found. Available resources include /claim/detailed, /claim/niceonly, /claim/midout, /claim/validate, /submit, and /submit/midout. Visit https://nicenumbers.net for more information."}
+GET /no/such/path  -> 404 {"error":"not_found","message":"The requested resource could not be found. Available resources include /claim/detailed, /claim/niceonly, /claim/midout, /claim/validate, /submit, and /submit/midout. Visit https://nicenumbers.net for more information."}
+GET /claim/validate  -> 500 {"error":"internal","message":"Database error while finding validation field: Record not found"}
+POST /submit { -> 400 <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
+    <title>400 Bad Request</title>
+</head>
+<body align="center">
+    <div role="main" align="center">
+        <h1>400: Bad Request</h1>
+        <p>The request could not be understood by the server due to malformed syntax.</p>
+        <hr />
+    </div>
+    <div role="contentinfo" align="center">
+        <small>Rocket</small>
+    </div>
+</body>
+</html>
+POST /submit {"claim_id": 999999, "username": "s3a", "client_version": "x", "unique_distribution": null, "nice_numbers": []} -> 400 {"error":"bad_request","message":"Invalid claim_id 999999: Record not found"}
+POST /submit {"claim_id": 1, "username": "s3a", "client_version": "x", "unique_distribution": null, "nice_numbers": [{"number": 5000, "num_uniques": 17}]} -> 200 "OK"
+POST /submit {"claim_id": 1, "username": "s3a", "client_version": "x", "unique_distribution": null, "nice_numbers": []} -> 200 "OK"
