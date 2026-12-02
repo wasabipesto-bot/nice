@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-02 16:14 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-02 17:44 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -98,6 +98,21 @@ settled when `conjN` or its negation is proved in Lean, as was done for conjectu
   digit-window bookkeeping and several explicit "for b large enough" inequalities with a 2^16000-size threshold
   all have to be built; a relay of Opus formalisers on eventeo for one to three days, no money beyond the
   subscription. The parameters would be re-chosen to make the formal proof short, not to match the written one.
+
+**If you say nothing:** (a).
+
+## 9. A design note inside the repository? (new 2026-12-02)
+
+**Context.** Both independent reviews of the review branches noted that the repository itself explains the
+middle-out join only in module comments; the long design document (`../2026-11-midout-design/DESIGN.md`, 1,170
+lines, with the map) lives outside it. The series will carry a 400-word overview for whoever reads the pull
+requests (`G2/PRS/bodies2/00-series-overview.md`).
+
+- **(a) No note in the repository (the default).** The overview and the descriptions are what a reader gets.
+- **(b) A short note** (`docs/midout.md`, two to three pages cut from the design document: the coordinate, the
+  join, the checks, the server's tables, how to operate it), as one more small branch at the end of the series.
+  I recommend this if you want the repository to explain itself; it is half a day of an agent's work.
+- **(c) The whole design document** in the repository.
 
 **If you say nothing:** (a).
 
