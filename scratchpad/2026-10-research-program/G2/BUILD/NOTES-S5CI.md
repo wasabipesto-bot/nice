@@ -40,3 +40,14 @@ builds are different feature sets (cubecl vs cubecl-metal), not repeated work).
 
 ## Runs
 
+- 46825640284 (GPU Device Parity, dispatched 06:33:58 UTC on `eb4df1fc`): **success**, 07:07:07 UTC.
+  lavapipe 25.7 min; Metal job queued 10 min for a runner, then 22.8 min (build 5.5 + tests 7.3 |
+  build 4.0 + tests 5.8): a fast runner, so this run shows the change is harmless, not that 45 min covers
+  the slowest runner (that rests on the table above). Dispatching it cancelled 46820838515 (concurrency
+  group), which had already lost its Metal job at 30 min.
+- Other workflow (Rust Cross-Platform Build, Test, and Release): 46820841893 on `dbddf87c` still
+  in_progress at 07:07 UTC (1h10m); none on `eb4df1fc` yet. `eb4df1fc` changes only gpu-parity.yml, but
+  if "green on the final head" means a run on that exact SHA, it needs its own dispatch (not done here).
+  Previous: 46809339396 on `23a032d8` success.
+
+Finished 07:07 UTC.
