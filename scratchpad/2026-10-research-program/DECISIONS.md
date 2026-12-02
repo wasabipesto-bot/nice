@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-02 03:46 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-02 06:46 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -51,6 +51,25 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   2. Base 65 in the same release as base 64, or after base 64 has started? *Default: after* (base 64 is 73 % of
      the odds and runs first; nothing waits on base 65 for two months).
 - **If you do not answer:** the defaults, and nothing is opened until you lift the hold.
+## 7. Three things the server proposal leaves as they are, which the independent review flagged (new 2026-12-02)
+
+All three are built exactly as `G2/PROPOSAL-B.md` says. None is a defect; each is a choice you may want made
+differently before release. Source: `G2/BUILD/REVIEW-S4A.md`.
+
+- **A found nice number is stored, and nothing shows it.** It is in the submission's row, readable through the
+  public data API, and (being added now) written to the API's log as a warning. The site does not show it and
+  no job copies it anywhere, exactly as for nice-only results today. *Options:* (a) as is; (b) the scheduled jobs
+  copy a midout find into the base's notable numbers, so the site shows it like a find of the detailed mode.
+  *Recommendation:* (b): it is the one event the whole search exists for. *If you say nothing:* (a).
+- **Credit appears late.** The jobs count credit only up to 10,000 submissions behind the newest (the proposal's
+  safety margin, sized for the fleet). With one machine at the start that is about three and a half days before
+  any midout credit shows; progress is not delayed. *Options:* (a) as is; (b) a margin of 100 for midout.
+  *Recommendation:* (b). *If you say nothing:* (a).
+- **"Double-checked" does not need a second user.** A field whose claim expired and came back to the same
+  client counts as checked after two runs of one card. The existing modes' consensus does not look at users
+  either. *Options:* (a) as is; (b) require a different user for the check. *Recommendation:* (a) for now; it
+  matters only when a share of claims is deliberately served for re-checking, which the proposal defers.
+
 ## What happens next if you say nothing
 
 1. The build of `G2/BUILD-B.md` goes on stage by stage; I report when its definition of done is met, with the
