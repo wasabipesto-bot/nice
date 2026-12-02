@@ -149,6 +149,11 @@ case("row1 telemetry not an object", "POST", P, 400, body=body_of(c1, telemetry=
 case("row1 telemetry over 16 KB refused, not dropped", "POST", P, 413, "telemetry",
      body=body_of(c1, telemetry={"blob": "x" * 16400}))
 case("row1 body over 1 MiB", "POST", P, 413, body=body_of(c1, username="u" * (1 << 20)))
+# (S4-fix) a NUL, which PostgreSQL cannot store, in any string: 400, not 503
+case("row1 NUL in username", "POST", P, 400, "NUL", body=body_of(c1, user="a\u0000b"))
+case("row1 NUL in client_version", "POST", P, 400, "NUL", body=body_of(c1, client_version="3.4.9\u0000"))
+case("row1 NUL in a telemetry string", "POST", P, 400, "NUL", body=body_of(c1, telemetry={"gpu": "x\u0000"}))
+case("row1 NUL in a telemetry key", "POST", P, 400, "NUL", body=body_of(c1, telemetry={"k\u0000": 1}))
 
 # ---------------------------------------------- row 2: unknown claim (404)
 case("row2 unknown claim id", "POST", P, 404, "unknown claim", body=body_of(c1, claim_id=c1["claim_id"] + 500))
@@ -312,6 +317,19 @@ for name, q in cons.items():
     ok = v == [["0"]]
     results.append((name, 0, v, ok, "", None))
     print(f"{'PASS' if ok else 'FAIL'}  consistency: {name}: {v}")
+# (S4-fix) a late submission for a field whose canon row was deleted by hand: 409 with a message saying so
+#     (it was 503 "retry"), nothing written; then the field is reset as the operator notes say
+a = claim()
+age(a["claim_id"])
+b = claim()
+assert b["range_start"] == a["range_start"], (a, b)
+s, t = case("missing canon: second holder -> canon", "POST", P, 200, '"canon"', body=body_of(b, user="second"),
+            unchanged=False)
+sql(f"DELETE FROM midout_submissions WHERE id = {json.loads(t)['submission_id']}")
+case("missing canon: first holder late -> 409, not 503", "POST", P, 409, "does not exist",
+     body=body_of(a, user="first"))
+sql(f"UPDATE midout_fields SET check_level = 0, canon_submission_id = NULL, last_claim_time = NULL "
+    f"WHERE id = (SELECT field_id FROM midout_claims WHERE id = {a['claim_id']})")
 print("found numbers:", sql("SELECT s.field_id, s.numbers FROM midout_submissions s WHERE numbers <> '[]'"))
 print("levels:", sql("SELECT check_level, COUNT(*) FROM midout_fields WHERE base_id = 10 GROUP BY 1 ORDER BY 1"))
 

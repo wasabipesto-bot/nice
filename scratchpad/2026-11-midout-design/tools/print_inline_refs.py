@@ -3,7 +3,7 @@
 read against its claim (refs are read with `git show` at DOC_HEAD, dev/mo-mode at 90d58d81). Usage: print_inline_refs.py FILE"""
 import re, sys, os, subprocess
 REPO = os.path.expanduser('~/projects/nice')
-DOC_HEAD = '90d58d81'
+DOC_HEAD = '09f1c641'
 _c = {}
 def src(p):
     if p not in _c:

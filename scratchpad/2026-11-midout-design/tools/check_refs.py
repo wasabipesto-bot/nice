@@ -6,7 +6,7 @@ its sub-title; the branch itself may be ahead of it); refs marked 'main' from
 import re, subprocess, sys, os
 html = open(sys.argv[1]).read()
 WT = None  # unused: refs are read with git show at DOC_HEAD
-DOC_HEAD = '90d58d81'  # the commit the document and map describe; the worktree may be ahead of it
+DOC_HEAD = '09f1c641'  # the commit the document and map describe; the worktree may be ahead of it
 REPO = os.path.expanduser('~/projects/nice')
 head = DOC_HEAD
 main = subprocess.run(['git', '-C', REPO, 'rev-parse', '--short=8', 'origin/main'], capture_output=True, text=True).stdout.strip()
