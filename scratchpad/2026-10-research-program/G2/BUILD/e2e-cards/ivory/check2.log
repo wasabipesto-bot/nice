@@ -1,0 +1,11 @@
+fmt rc=0
+    Checking malachite v0.14.0
+    Checking nice_client v3.4.9-dev (/home/claude/projects/nice/.worktrees/mo-e2e/client)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 28s
+clippy cubecl rc=0
+    Checking malachite-float v0.14.0
+    Checking malachite v0.14.0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 57.79s
+clippy examples rc=0
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.08s
+test rc=0

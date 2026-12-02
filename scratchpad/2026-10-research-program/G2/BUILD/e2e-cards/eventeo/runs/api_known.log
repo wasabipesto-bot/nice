@@ -1,0 +1,65 @@
+START api_known 2026-12-02T05:39:56.526 db=nice_known port=18610 md5=eac41608
+[2m2026-12-02T05:39:56.877804Z[0m [32m INFO[0m [2mnice_api::field_queue[0m[2m:[0m Pre-filling claim queues on startup
+[2m2026-12-02T05:39:56.881474Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"niceonly"
+[2m2026-12-02T05:39:56.884142Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-thin"
+[2m2026-12-02T05:39:56.885394Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-02T05:39:56.887450Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-recheck"
+[2m2026-12-02T05:39:56.887476Z[0m [32m INFO[0m [2mnice_api::benchmark_cache[0m[2m:[0m Pre-filling benchmark cache on startup
+[2m2026-12-02T05:39:56.888478Z[0m [32m INFO[0m [2mnice_api::benchmark_cache[0m[2m:[0m benchmark cache refreshed [3mrows[0m[2m=[0m0 [3msamples[0m[2m=[0m0 [3melapsed_ms[0m[2m=[0m0
+[2m2026-12-02T05:39:56.889872Z[0m [32m INFO[0m [2mrocket::launch[0m[2m:[0m Configured for release.
+[2m2026-12-02T05:39:56.889892Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m address: 127.0.0.1
+[2m2026-12-02T05:39:56.889897Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m port: 18610
+[2m2026-12-02T05:39:56.889901Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m workers: 6
+[2m2026-12-02T05:39:56.889905Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m max blocking threads: 512
+[2m2026-12-02T05:39:56.889909Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m ident: Rocket
+[2m2026-12-02T05:39:56.889912Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m IP header: X-Real-IP
+[2m2026-12-02T05:39:56.889915Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m limits: bytes = 8KiB, data-form = 2MiB, file = 1MiB, form = 32KiB, json = 1MiB, msgpack = 1MiB, string = 8KiB
+[2m2026-12-02T05:39:56.889922Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m temp dir: /tmp
+[2m2026-12-02T05:39:56.889926Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m http/2: true
+[2m2026-12-02T05:39:56.889930Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m keep-alive: 5s
+[2m2026-12-02T05:39:56.889934Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m tls: disabled
+[2m2026-12-02T05:39:56.889937Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m shutdown: ctrlc = true, force = true, signals = [SIGTERM], grace = 2s, mercy = 3s
+[2m2026-12-02T05:39:56.889942Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m log level: critical
+[2m2026-12-02T05:39:56.889946Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m cli colors: true
+[2m2026-12-02T05:39:56.889974Z[0m [32m INFO[0m [2mrocket::launch[0m[2m:[0m Routes:
+[2m2026-12-02T05:39:56.889992Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (index) GET /
+[2m2026-12-02T05:39:56.889997Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (ping) GET /ping
+[2m2026-12-02T05:39:56.890001Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (options_handler) OPTIONS /<_..>
+[2m2026-12-02T05:39:56.890005Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (submit) POST /submit
+[2m2026-12-02T05:39:56.890008Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (status) GET /status
+[2m2026-12-02T05:39:56.890012Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (post_estimate) POST /estimate
+[2m2026-12-02T05:39:56.890015Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (post_benchmark) POST /benchmark
+[2m2026-12-02T05:39:56.890019Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (claim_midout) GET /claim/midout
+[2m2026-12-02T05:39:56.890022Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (submit_midout_route) POST /submit/midout
+[2m2026-12-02T05:39:56.890026Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (claim_detailed) GET /claim/detailed
+[2m2026-12-02T05:39:56.890040Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (claim_niceonly) GET /claim/niceonly
+[2m2026-12-02T05:39:56.890044Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (validate) GET /claim/validate
+[2m2026-12-02T05:39:56.890048Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m GET /metrics/
+[2m2026-12-02T05:39:56.890051Z[0m [32m INFO[0m [2mrocket::launch[0m[2m:[0m Catchers:
+[2m2026-12-02T05:39:56.890054Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (not_found) 404
+[2m2026-12-02T05:39:56.890059Z[0m [32m INFO[0m [2mrocket::launch[0m[2m:[0m Fairings:
+[2m2026-12-02T05:39:56.890063Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m Shield (liftoff, response, singleton)
+[2m2026-12-02T05:39:56.890067Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m Prometheus metric collection (request, response)
+[2m2026-12-02T05:39:56.890070Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m CORS (response)
+[2m2026-12-02T05:39:56.890074Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m Request timing (request, response)
+[2m2026-12-02T05:39:56.890152Z[0m [32m INFO[0m [2mrocket::shield::shield[0m[2m:[0m Shield:
+[2m2026-12-02T05:39:56.890156Z[0m [32m INFO[0m [2mrocket::shield::shield::_[0m[2m:[0m X-Content-Type-Options: nosniff
+[2m2026-12-02T05:39:56.890160Z[0m [32m INFO[0m [2mrocket::shield::shield::_[0m[2m:[0m X-Frame-Options: SAMEORIGIN
+[2m2026-12-02T05:39:56.890163Z[0m [32m INFO[0m [2mrocket::shield::shield::_[0m[2m:[0m Permissions-Policy: interest-cohort=()
+[2m2026-12-02T05:39:56.890168Z[0m [33m WARN[0m [2mrocket::launch[0m[2m:[0m Rocket has launched from http://127.0.0.1:18610
+[2m2026-12-02T05:40:00.187637Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/midout:
+[2m2026-12-02T05:40:00.187682Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_midout) GET /claim/midout
+[2m2026-12-02T05:40:00.193866Z[0m [32m INFO[0m [2mnice_api::midout[0m[2m:[0m New Claim [3msearch_mode[0m[2m=[0m"midout" [3mfield_id[0m[2m=[0m77778 [3mclaim_id[0m[2m=[0m1000000000000000 [3mbase[0m[2m=[0m64
+[2m2026-12-02T05:40:00.193908Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-02T05:40:00.193951Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/midout [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m6
+[2m2026-12-02T05:40:00.193983Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-02T05:41:10.397270Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit/midout application/json:
+[2m2026-12-02T05:41:10.397624Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit_midout_route) POST /submit/midout
+[2m2026-12-02T05:41:10.411305Z[0m [32m INFO[0m [2mnice_api::midout[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0m"midout" [3mclaim_id[0m[2m=[0m1000000000000000 [3msubmission_id[0m[2m=[0m1 [3mstatus[0m[2m=[0mCanon [3mmatches_canon[0m[2m=[0mNone [3musername[0m[2m=[0m"e2e-known-cuda3060"
+[2m2026-12-02T05:41:10.411357Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-02T05:41:10.411401Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit/midout [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m14
+[2m2026-12-02T05:41:10.411440Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-02T06:12:31.968127Z[0m [33m WARN[0m [2mrocket::server[0m[2m:[0m Received SIGTERM. Requesting shutdown.
+[2m2026-12-02T06:12:31.968344Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m Shutdown requested. Waiting for pending I/O...
+[2m2026-12-02T06:12:31.968405Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m Graceful shutdown completed successfully.
+END api_known 2026-12-02T06:12:31.992 rc=0

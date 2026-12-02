@@ -1,0 +1,7 @@
+START known_cuda3060 2026-12-02T05:39:59.555 bin=nice_client_cuda md5=89f07903 args=[midout --api-base http://127.0.0.1:18611 --username e2e-known-cuda3060 --gpu-backend cubecl-cuda --gpu-device 1 ]
+[2026-12-02T05:40:00Z INFO  nice_client::midout_route] Nice Client v3.4.9-dev started in midout mode: API http://127.0.0.1:18611, device NVIDIA GeForce RTX 3060
+[2026-12-02T05:40:00Z INFO  nice_client::midout_route] middle-out: claim 1000000000000000 base 64 fields t [77777, 77778) v [48987778845933003866112, +144115188075855872)
+[2026-12-02T05:41:10Z INFO  nice_client::midout_route] middle-out: claim 1000000000000000 searched in 70.15 s: survivors 48216914309 checked 1384731444 slices 4096 nice []
+[2026-12-02T05:41:10Z INFO  nice_client::midout_route] middle-out: claim 1000000000000000 recorded (submission 1, canon)
+[2026-12-02T05:41:10Z INFO  nice_client::midout_route] middle-out: 1 field(s) searched and recorded
+END known_cuda3060 2026-12-02T05:41:10.815 rc=0 wall=71198 ms

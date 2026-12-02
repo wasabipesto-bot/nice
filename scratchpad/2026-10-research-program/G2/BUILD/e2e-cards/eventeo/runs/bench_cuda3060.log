@@ -1,0 +1,14 @@
+START 2026-12-02T07:46:24
+coordinate midout:4,8,5
+device NVIDIA GeForce RTX 3060; W 32; group 128; host threads 15; classes per batch 63; cpu check true (4 threads); timing stop None; slices per field None; parent sharing true
+FIELD t 0 v [37778931862957161709568, +144115188075855872) n 144115188075855872: 66.18 s = 3.6164 fs per admissible n | slices 4096 survivors 47956803400 checked 1376600006 nice [] | tops 976863102 tested 1651869248 children 137957198192 chunks 2163709181 flat 1024002201703 kept 534889369619 | host wait 0.42 s, sync+reads 7.38 s
+SHARE t 0: 64 depth-8 lists, 121061651 roots listed
+SAMPLE t 0 slice 1040187420: equal; field 64.93 s, CPU thread 9.37 s, waited 0.00 s for it, device rerun 1.255 s
+FIELD t 1 v [37779075978145237565440, +144115188075855872) n 144115188075855872: 60.63 s = 3.3131 fs per admissible n | slices 4096 survivors 48153982105 checked 1382847834 nice [] | tops 978172025 tested 1661651200 children 138058395397 chunks 2165288621 flat 1025984160584 kept 524889570467 | host wait 0.25 s, sync+reads 7.62 s
+SHARE t 1: 64 depth-8 lists, 121093761 roots listed
+SAMPLE t 1 slice 167772256: equal; field 60.23 s, CPU thread 9.19 s, waited 0.00 s for it, device rerun 0.398 s
+FIELD t 77777 v [48987778845933003866112, +144115188075855872) n 144115188075855872: 60.89 s = 3.3272 fs per admissible n | slices 4096 survivors 48216914309 checked 1384731444 nice [] | tops 978187332 tested 1662724544 children 138054797126 chunks 2165232978 flat 1025973574550 kept 504629388996 | host wait 0.26 s, sync+reads 7.29 s
+SHARE t 77777: 64 depth-8 lists, 121087480 roots listed
+SAMPLE t 77777 slice 608957510: equal; field 60.49 s, CPU thread 9.21 s, waited 0.00 s for it, device rerun 0.400 s
+TOTAL 3 fields: 187.70 s, 3.4189 fs per admissible n
+END 2026-12-02T07:49:33 rc=0

@@ -1,0 +1,3 @@
+2026-12-02T05:39:56.675 relay listening 127.0.0.1:18611 -> 127.0.0.1:18610, 0 banked claims
+2026-12-02T05:40:00.187 GET /claim/midout 200 7.387ms req=0B resp=173B api body={"claim_id":1000000000000000,"base":64,"range_start":48987778845933003866112,"range_end":48987922961121079721984,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-02T05:41:10.380 POST /submit/midout 200 29.653ms req=1077B resp=36B api

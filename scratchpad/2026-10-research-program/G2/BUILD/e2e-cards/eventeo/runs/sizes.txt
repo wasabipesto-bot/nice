@@ -1,0 +1,64 @@
+ count | avg_row_b | min  | max  | avg_tel_b | avg_tel_text | max 
+-------+-----------+------+------+-----------+--------------+-----
+   134 |      1103 | 1088 | 1122 |       968 |          801 | 823
+(1 row)
+
+      relname       | n_live_tup |    heap    | total  | total_b  
+--------------------+------------+------------+--------+----------
+ midout_bases       |          1 | 8192 bytes | 48 kB  |    49152
+ midout_chunks      |        100 | 16 kB      | 64 kB  |    65536
+ midout_claims      |        144 | 16 kB      | 64 kB  |    65536
+ midout_fields      |     262144 | 29 MB      | 55 MB  | 58073088
+ midout_job_state   |          1 | 8192 bytes | 24 kB  |    24576
+ midout_submissions |        134 | 176 kB     | 272 kB |   278528
+(6 rows)
+
+                         jsonb_pretty                         
+--------------------------------------------------------------
+ {                                                           +
+     "device": "NVIDIA GeForce RTX 3060",                    +
+     "pipeline": {                                           +
+         "join": {                                           +
+             "path": "narrow",                               +
+             "group": 128,                                   +
+             "shape": [                                      +
+                 4,                                          +
+                 10                                          +
+             ],                                              +
+             "slices": 4096,                                 +
+             "timing": {                                     +
+                 "sync": 7.285315234,                        +
+                 "wall": 65.191634052,                       +
+                 "field": 63.940180135,                      +
+                 "cpu_wait": 0.000002587,                    +
+                 "cpu_check": 9.291024684,                   +
+                 "host_wait": 0.467715145,                   +
+                 "sample_dev": 1.251046213                   +
+             },                                              +
+             "checked": 1376600006,                          +
+             "survivors": 47956803400,                       +
+             "plane_width": 32,                              +
+             "device_counts": {                              +
+                 "flat": 1024002201703,                      +
+                 "kept": 534889369619,                       +
+                 "tops": 976863102,                          +
+                 "chunks": 2163709181,                       +
+                 "slices": 4096,                             +
+                 "children": 137957198192                    +
+             },                                              +
+             "sampled_check": {                              +
+                 "equal": true,                              +
+                 "slice": 620757017,                         +
+                 "cpu_secs": 9.291024684                     +
+             }                                               +
+         },                                                  +
+         "route": "midout",                                  +
+         "coordinate": "midout:4,8,5"                        +
+     },                                                      +
+     "build_sha": "ad3dbac69116d1c91b8b03c76f3e327941c8dad5",+
+     "test_fault": null,                                     +
+     "client_version": "3.4.9-dev",                          +
+     "processing_secs": 65.482560878                         +
+ }
+(1 row)
+

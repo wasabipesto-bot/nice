@@ -1,0 +1,117 @@
+### before 07:46:32
+ id | checked_niceonly | checked_detailed | minimum_cl 
+----+------------------+------------------+------------
+ 64 |                0 |                0 |          0
+(1 row)
+
+ id |      range_size       | checked_niceonly | checked_twice | minimum_cl 
+----+-----------------------+------------------+---------------+------------
+  1 | 377725907946818240512 |                0 |             0 |          0
+(1 row)
+
+ id | last_submission_id 
+----+--------------------
+  1 |                  0
+(1 row)
+
+ search_mode | count | sum 
+-------------+-------+-----
+(0 rows)
+
+ subs | max | canons | agreeing | disagreeing 
+------+-----+--------+----------+-------------
+  134 | 134 |    103 |       31 |           0
+(1 row)
+
+ check_level | count |          sum          
+-------------+-------+-----------------------
+           0 |  2518 | 362882043575005085696
+           1 |    82 |  11817445422220181504
+           2 |    21 |   3026418949592973312
+(3 rows)
+
+### nice_jobs  07:46:32
+Database connection established. Scheduled jobs started.
+Mode: incremental. Processing submissions 1 through 0.
+Skipped middle-out bases: [64]
+=== MIDOUT PROGRESS ===
+Middle-out submissions 1 through 134: 1 chunks recomputed, 1 updated, 1 bases updated.
+Watermark advanced: 0 -> 0.
+=== REFRESHING SEARCH CACHES ===
+Search caches refreshed.
+Done in 0.1s: 0 fields evaluated (0 updated), 0 chunks updated, 1 middle-out chunks updated.
+rc=0
+ id |   checked_niceonly   | checked_detailed | minimum_cl 
+----+----------------------+------------------+------------
+ 64 | 14843864371813154816 |                0 |          0
+(1 row)
+
+ id |      range_size       |   checked_niceonly   |    checked_twice    | minimum_cl 
+----+-----------------------+----------------------+---------------------+------------
+  1 | 377725907946818240512 | 14843864371813154816 | 3026418949592973312 |          0
+(1 row)
+
+ id | last_submission_id 
+----+--------------------
+  1 |                  0
+(1 row)
+
+ search_mode | count | sum 
+-------------+-------+-----
+(0 rows)
+
+ subs | max | canons | agreeing | disagreeing 
+------+-----+--------+----------+-------------
+  134 | 134 |    103 |       31 |           0
+(1 row)
+
+ check_level | count |          sum          
+-------------+-------+-----------------------
+           0 |  2518 | 362882043575005085696
+           1 |    82 |  11817445422220181504
+           2 |    21 |   3026418949592973312
+(3 rows)
+
+### nice_jobs --full 07:46:33
+Database connection established. Scheduled jobs started.
+Mode: FULL SWEEP. Processing submissions 1 through 0.
+Skipped middle-out bases: [64]
+=== MIDOUT PROGRESS ===
+Every middle-out chunk: 100 chunks recomputed, 0 updated, 0 bases updated.
+Watermark advanced: 0 -> 0.
+=== REFRESHING SEARCH CACHES ===
+Search totals rebuilt through submission 0.
+Search caches refreshed.
+Done in 0.2s: 0 fields evaluated (0 updated), 0 chunks updated, 0 middle-out chunks updated.
+rc=0
+ id |   checked_niceonly   | checked_detailed | minimum_cl 
+----+----------------------+------------------+------------
+ 64 | 14843864371813154816 |                0 |          0
+(1 row)
+
+ id |      range_size       |   checked_niceonly   |    checked_twice    | minimum_cl 
+----+-----------------------+----------------------+---------------------+------------
+  1 | 377725907946818240512 | 14843864371813154816 | 3026418949592973312 |          0
+(1 row)
+
+ id | last_submission_id 
+----+--------------------
+  1 |                  0
+(1 row)
+
+ search_mode | count | sum 
+-------------+-------+-----
+(0 rows)
+
+ subs | max | canons | agreeing | disagreeing 
+------+-----+--------+----------+-------------
+  134 | 134 |    103 |       31 |           0
+(1 row)
+
+ check_level | count |          sum          
+-------------+-------+-----------------------
+           0 |  2518 | 362882043575005085696
+           1 |    82 |  11817445422220181504
+           2 |    21 |   3026418949592973312
+(3 rows)
+
