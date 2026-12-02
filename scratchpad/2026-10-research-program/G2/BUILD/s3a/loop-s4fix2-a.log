@@ -1,0 +1,20 @@
+08:51:37 loop-a claim 1000000000000071 base 10 v 47
+08:51:38 loop-a claim 1000000000000073 base 10 v 59
+08:51:39 loop-a submit 1000000000000071 -> 200 {"submission_id":71,"status":"canon"}
+08:51:39 loop-a claim 1000000000000075 base 10 v 71
+08:51:40 loop-a submit 1000000000000073 -> 200 {"submission_id":73,"status":"canon"}
+08:51:40 loop-a claim 1000000000000077 base 10 v 83
+08:51:41 loop-a submit 1000000000000075 -> 200 {"submission_id":75,"status":"canon"}
+08:51:41 loop-a claim 1000000000000079 base 10 v 95
+08:51:42 loop-a submit 1000000000000077 -> 200 {"submission_id":77,"status":"canon"}
+08:51:42 loop-a claim 1000000000000081 base 12 v 144
+08:51:43 loop-a submit 1000000000000079 -> 200 {"submission_id":79,"status":"canon"}
+08:51:43 loop-a claim 1000000000000083 base 12 v 192
+08:51:44 loop-a submit 1000000000000081 -> 404 {"error":"not_found","message":"unknown claim 1000000000000081"}
+08:51:44 loop-a claim 1000000000000085 base 13 v 398
+08:51:45 loop-a submit 1000000000000083 -> 404 {"error":"not_found","message":"unknown claim 1000000000000083"}
+08:51:45 loop-a claim 1000000000000087 base 13 v 450
+08:51:46 loop-a submit 1000000000000085 -> 200 {"submission_id":81,"status":"canon"}
+08:51:46 loop-a claim 1000000000000089 base 13 v 502
+08:51:47 loop-a submit 1000000000000087 -> 404 {"error":"not_found","message":"unknown claim 1000000000000087"}
+08:51:48 loop-a submit 1000000000000089 -> 404 {"error":"not_found","message":"unknown claim 1000000000000089"}

@@ -152,8 +152,14 @@ case("row1 body over 1 MiB", "POST", P, 413, body=body_of(c1, username="u" * (1 
 # (S4-fix) a NUL, which PostgreSQL cannot store, in any string: 400, not 503
 case("row1 NUL in username", "POST", P, 400, "NUL", body=body_of(c1, user="a\u0000b"))
 case("row1 NUL in client_version", "POST", P, 400, "NUL", body=body_of(c1, client_version="3.4.9\u0000"))
-case("row1 NUL in a telemetry string", "POST", P, 400, "NUL", body=body_of(c1, telemetry={"gpu": "x\u0000"}))
-case("row1 NUL in a telemetry key", "POST", P, 400, "NUL", body=body_of(c1, telemetry={"k\u0000": 1}))
+# (S4-fix2) a NUL in the telemetry no longer refuses: see the end of the script
+# (S4-fix2) more than 64 nice numbers: 422 before the claim is looked up
+case("row1 65 nice numbers", "POST", P, 422, "the submission reports 65 nice numbers: at most 64",
+     body=body_of(c1, nice_numbers=[str(n) for n in range(65)]))
+case("row1 100,000 nice numbers, unknown claim", "POST", P, 422, "at most 64",
+     body=body_of(c1, claim_id=c1["claim_id"] + 500, nice_numbers=[str(n) for n in range(100000)]))
+case("row1 64 nice numbers reach row 4", "POST", P, 422, "not in the field",
+     body=body_of(c1, nice_numbers=[str(n) for n in range(64)]))
 
 # ---------------------------------------------- row 2: unknown claim (404)
 case("row2 unknown claim id", "POST", P, 404, "unknown claim", body=body_of(c1, claim_id=c1["claim_id"] + 500))
@@ -330,6 +336,16 @@ case("missing canon: first holder late -> 409, not 503", "POST", P, 409, "does n
      body=body_of(a, user="first"))
 sql(f"UPDATE midout_fields SET check_level = 0, canon_submission_id = NULL, last_claim_time = NULL "
     f"WHERE id = (SELECT field_id FROM midout_claims WHERE id = {a['claim_id']})")
+# (S4-fix2) a NUL in the telemetry: the telemetry is dropped (with a WARN in the API's log) and the
+#     search recorded; it was 400
+for name, tel in (("string", {"gpu": "x\u0000"}), ("key", {"k\u0000": 1})):
+    c = claim()
+    s, t = case(f"NUL in a telemetry {name} -> 200 canon, telemetry dropped", "POST", P, 200, '"canon"',
+                body=body_of(c, telemetry=tel), unchanged=False)
+    v = sql(f"SELECT telemetry IS NULL FROM midout_submissions WHERE id = {json.loads(t)['submission_id']}")
+    ok = v == [["t"]]
+    results.append((f"telemetry {name} stored as NULL", 0, v, ok, "", None))
+    print(f"{'PASS' if ok else 'FAIL'}  telemetry {name} stored as NULL: {v}")
 print("found numbers:", sql("SELECT s.field_id, s.numbers FROM midout_submissions s WHERE numbers <> '[]'"))
 print("levels:", sql("SELECT check_level, COUNT(*) FROM midout_fields WHERE base_id = 10 GROUP BY 1 ORDER BY 1"))
 
