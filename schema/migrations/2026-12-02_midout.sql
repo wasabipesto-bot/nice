@@ -4,7 +4,91 @@
 -- Additive only: six new tables, one sequence, their indexes and read grants.
 -- No existing table gains a column, constraint or index. The foreign keys to
 -- `bases` lock that small table briefly, so apply this between scheduled
--- runs. Undo: drop the six tables (the sequence goes with midout_claims).
+-- runs. Undo: drop the six tables (the sequence goes with midout_claims);
+-- see below.
+--
+-- BEGIN OPERATOR NOTES (the same text as `insert_midout_fields.rs --help`)
+-- OPERATING THE MIDDLE-OUT TABLES
+--
+-- Rollout, in this order:
+-- 1. schema/migrations/2026-12-02_midout.sql, between scheduled jobs runs.
+--    It gives up after 5 s rather than queue behind a jobs transaction
+--    that writes `bases`; if it does, nothing has changed: apply it again.
+-- 2. The API with /claim/midout and /submit/midout (204 until a base exists).
+-- 3. The jobs binary with the middle-out pass, before any insertion.
+-- 4. scripts/insert_midout_fields.rs for each base (64, then 65). It refuses
+--    a base no client build searches unless given --any-coordinate.
+-- 5. First claims from one machine; then the client release.
+--
+-- Undo, in the reverse order (B is the base):
+-- 5. Claims and submissions of a base, and its fields back to unsearched:
+--      BEGIN;
+--      DELETE FROM midout_submissions WHERE field_id IN
+--        (SELECT id FROM midout_fields WHERE base_id = B);
+--      DELETE FROM midout_claims WHERE field_id IN
+--        (SELECT id FROM midout_fields WHERE base_id = B);
+--      UPDATE midout_fields SET check_level = 0, canon_submission_id = NULL,
+--        last_claim_time = NULL WHERE base_id = B;
+--      COMMIT;
+--    then `just jobs-full`.
+-- 4. A base's rows, once it has no claim:
+--      BEGIN;
+--      DELETE FROM midout_fields WHERE base_id = B;
+--      DELETE FROM midout_chunks WHERE base_id = B;
+--      DELETE FROM midout_bases WHERE base_id = B;
+--      DELETE FROM bases WHERE id = B;
+--      COMMIT;
+--    Delete the chunks with the fields: the script refuses a base that has
+--    chunks and no fields.
+-- 3. The previous jobs binary, only once no middle-out rows remain (4 and 5
+--    undone), then `just jobs-full`. A jobs binary from before the middle-out
+--    pass must not run `--full` while middle-out rows exist: it rewrites
+--    those bases' `bases` rows as unsearched (minimum_cl 255) and deletes
+--    the middle-out credit.
+-- 2. The previous API binary; middle-out clients then stop on 404.
+-- 1. The tables, and the middle-out credit, once 4 is done for every base
+--    (else the jobs take the bases left in `bases` for n-range bases):
+--      BEGIN;
+--      DROP TABLE midout_submissions, midout_claims, midout_fields,
+--        midout_chunks, midout_bases, midout_job_state;
+--      DELETE FROM cache_search_daily_totals WHERE search_mode = 'midout';
+--      COMMIT;
+--    then `just jobs-full`. The current jobs binary runs without the tables
+--    (it warns and skips the middle-out pass).
+--
+-- Resetting a field (or a whole base: `WHERE base_id = B`) to unsearched:
+--      UPDATE midout_fields SET check_level = 0, canon_submission_id = NULL,
+--        last_claim_time = NULL WHERE id = F;
+--    The chunk statistics and the base's row are recomputed only by
+--    `just jobs-full`: run it afterwards. Reset a field before deleting its
+--    canon submission, never after: a searched field without its canon row
+--    is reported by the jobs at ERROR and refuses later submissions (409).
+--
+-- Disqualifying submissions (`UPDATE midout_submissions SET disqualified =
+-- true WHERE ...`, then `just jobs-full`) removes their credit only: the
+-- fields they searched stay searched. To also put the fields of a faulty
+-- client version V back to unsearched, then run `just jobs-full`:
+--      BEGIN;
+--      UPDATE midout_fields f SET check_level = 0,
+--        canon_submission_id = NULL, last_claim_time = NULL
+--      FROM midout_submissions s
+--      WHERE s.id = f.canon_submission_id AND s.client_version = 'V';
+--      UPDATE midout_fields f SET check_level = 1
+--      WHERE f.check_level = 2
+--        AND NOT EXISTS (SELECT 1 FROM midout_submissions s
+--          WHERE s.field_id = f.id AND s.matches_canon
+--            AND s.client_version <> 'V' AND NOT s.disqualified);
+--      COMMIT;
+-- (The second statement takes back to level 1 every double-checked field
+-- whose only agreeing checks came from V or were disqualified.)
+--
+-- What to watch: the API logs at ERROR a check that disagrees with its
+-- canon, a submission for a field whose canon is missing, and a refused
+-- body that reports nice numbers; at WARN every recorded nice number and
+-- every canon with a zero counter at base 64 or above. Each jobs run prints
+-- one "Middle-out findings" line (WARN or ERROR when it lists anything) and
+-- an ERROR line for each chunk whose fields do not hold its range.
+-- END OPERATOR NOTES
 --
 -- midout_bases holds each middle-out base's coordinate (an id such as
 -- 'midout:4,8,5'; its meaning lives in common/src/midout/coord.rs). The
@@ -15,6 +99,12 @@
 -- id posted to /submit is an unknown claim there, never another field's.
 
 BEGIN;
+
+-- The foreign keys to `bases` take a lock on it until COMMIT. Waiting for
+-- it behind a jobs transaction that writes `bases` would also hold up every
+-- later writer of `bases` queued behind this one, so give up after 5 s
+-- instead: nothing is changed, and it can be applied again between runs.
+SET LOCAL lock_timeout = '5s';
 
 CREATE TABLE midout_bases (
     base_id INTEGER PRIMARY KEY REFERENCES bases(id),

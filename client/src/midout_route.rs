@@ -58,7 +58,7 @@ use log::{error, info, warn};
 use nice_common::client_api_async::{
     Client, MIDOUT_SUBMIT_RETRY, claim_midout_async, submit_midout_async,
 };
-use nice_common::midout::coord::coord_digits;
+use nice_common::midout::coord::{CLIENT_BASES, coord_digits};
 use nice_common::midout::wire::{
     self, ClaimAnswer, CoordClaim, FieldId, Reply, ReplyStatus, Submission,
 };
@@ -686,7 +686,7 @@ pub fn field_of(c: &CoordClaim) -> Result<(Coord, u128, u128)> {
     let (k0, k1, q0) = wire::parse_coordinate_id(&c.coordinate)
         .with_context(|| format!("middle-out: claim {}", c.claim_id))?;
     ensure!(
-        (64..=65).contains(&c.base),
+        CLIENT_BASES.contains(&c.base),
         "middle-out: claim {}: base {} has no device path",
         c.claim_id,
         c.base

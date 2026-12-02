@@ -216,6 +216,17 @@ fn insertion_is_the_enumeration(conn: &mut PgConnection) {
         count(conn, "SELECT COUNT(*) AS n FROM bases WHERE id = 14"),
         0
     );
+    // base 13's fields deleted by hand, its chunks left: refused, nothing
+    // written (it would add a second set of chunks)
+    exec(conn, "DELETE FROM midout_fields WHERE base_id = 13");
+    let before = rows(conn);
+    let e = insert_midout_base_rows(conn, 13, "midout:1,2,1").unwrap_err();
+    assert!(
+        e.to_string()
+            .contains("base 13 has 13 middle-out chunks and no fields"),
+        "{e}"
+    );
+    assert_eq!(rows(conn), before);
 }
 
 /// Base 10's fields claimed and submitted: 40 submissions over the ten

@@ -592,8 +592,9 @@ pub struct MidoutBaseInserted {
 /// ([`plan_midout_base`], written by [`insert_midout_field_rows`]).
 ///
 /// Refused, with nothing written: a base that has a `bases` row but is not
-/// a middle-out base; a middle-out base under another coordinate; and, as
-/// overlaps, any field the base already has (so a second run).
+/// a middle-out base; a middle-out base under another coordinate; a
+/// middle-out base with chunks and no fields; and, as overlaps, any field
+/// the base already has (so a second run).
 ///
 /// # Errors
 /// As above, a coordinate that is not valid for the base, or the database.
@@ -621,7 +622,29 @@ pub fn insert_midout_base_rows(
             Some(c) if c != coordinate => bail!(
                 "base {base} is a middle-out base under coordinate '{c}'; changing it to '{coordinate}' is refused"
             ),
-            Some(_) => {}
+            Some(_) => {
+                // Chunks left without their fields (a partial removal by
+                // hand) would be joined by a second set, and the base's
+                // progress would sum both.
+                #[derive(QueryableByName)]
+                struct Rows {
+                    #[diesel(sql_type = diesel::sql_types::BigInt)]
+                    chunks: i64,
+                    #[diesel(sql_type = diesel::sql_types::BigInt)]
+                    fields: i64,
+                }
+                let rows = diesel::sql_query(
+                    "SELECT (SELECT COUNT(*) FROM midout_chunks WHERE base_id = $1) AS chunks,
+                            (SELECT COUNT(*) FROM midout_fields WHERE base_id = $1) AS fields",
+                )
+                .bind::<Integer, _>(base_i)
+                .get_result::<Rows>(conn)?;
+                ensure!(
+                    rows.chunks == 0 || rows.fields > 0,
+                    "base {base} has {} middle-out chunks and no fields; delete its chunks (and its midout_bases and bases rows) before inserting it again",
+                    rows.chunks
+                );
+            }
             None => {
                 #[derive(QueryableByName)]
                 struct Count {

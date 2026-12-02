@@ -111,6 +111,10 @@ pub fn coord_digits(b: u32) -> Option<(u32, u32, u32)> {
     }
 }
 
+/// The bases a client build searches middle-out: those with a device path.
+/// A field of any other base stops each client that draws it.
+pub const CLIENT_BASES: [u32; 2] = [64, 65];
+
 /// The first coordinate, `(4, 9, 6)` (a field fixes digits 6–8): the
 /// default at bases 68–70 and also known at bases 64 and 65.
 const OLDER: (u32, u32, u32) = (4, 9, 6);
@@ -182,6 +186,14 @@ impl Coord {
     pub fn is_known(&self) -> bool {
         let d = (self.k0, self.k1, self.q0);
         coord_digits(self.b) == Some(d) || (matches!(self.b, 64 | 65) && d == OLDER)
+    }
+
+    /// Whether a client build searches fields of this coordinate: a known
+    /// coordinate ([`Coord::is_known`]) of one of [`CLIENT_BASES`]. Bases
+    /// 68–70 have a default coordinate but no client searches them.
+    #[must_use]
+    pub fn is_searched_by_clients(&self) -> bool {
+        self.is_known() && CLIENT_BASES.contains(&self.b)
     }
 
     /// A coordinate with explicit digit positions, for any base with a
@@ -368,6 +380,21 @@ pub fn ndigits(mut x: u128, b: u32) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Only the known coordinates of bases 64 and 65 are searched by a
+    /// client: not 68–70 (known, no client path), not a small base.
+    #[test]
+    fn client_bases() {
+        for b in [64, 65] {
+            assert!(Coord::for_base(b).unwrap().is_searched_by_clients());
+            assert!(Coord::with_digits(b, 4, 9, 6).unwrap().is_searched_by_clients());
+        }
+        for b in 68..=70 {
+            let c = Coord::for_base(b).unwrap();
+            assert!(c.is_known() && !c.is_searched_by_clients(), "b{b}");
+        }
+        assert!(!Coord::with_digits(10, 0, 1, 0).unwrap().is_searched_by_clients());
+    }
 
     /// `count` pseudo-random n in `[lo, hi)` (xorshift, fixed seed).
     fn rand_n(lo: u128, hi: u128, count: usize) -> Vec<u128> {

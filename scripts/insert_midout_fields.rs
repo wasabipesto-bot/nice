@@ -11,8 +11,10 @@
 //! value of the digits the coordinate fixes), in one transaction, the fields
 //! in batches of 10,000. Every field is checked with `Coord::field_digits`
 //! and `Coord::n_count`; overlaps with fields the base already has, a base
-//! that already exists as an n-range base, and a change of coordinate are
-//! refused. Reads `DATABASE_URL`.
+//! that already exists as an n-range base, a base that has chunks and no
+//! fields, a change of coordinate, and (unless `--any-coordinate`) a base
+//! or coordinate no client build searches are refused. Reads `DATABASE_URL`.
+//! `--help` prints the operator's notes (rollout, undo, resets).
 //!
 //! ```text
 //! rust-script scripts/insert_midout_fields.rs --base 64
@@ -26,6 +28,10 @@ use nice_common::midout::wire::{coordinate_id, parse_coordinate_id};
 use read_input::prelude::*;
 
 #[derive(Parser)]
+#[command(
+    about = "Make a base a middle-out base: its bases, midout_bases, chunk and field rows.",
+    after_long_help = nice_common::midout::OPERATOR_NOTES
+)]
 pub struct Cli {
     /// The base.
     #[arg(short, long)]
@@ -35,8 +41,9 @@ pub struct Cli {
     #[arg(short, long)]
     coordinate: Option<String>,
 
-    /// Accept a coordinate no device path searches (small bases, for tests
-    /// against the CPU reference).
+    /// Accept a base or coordinate no client build searches (small bases,
+    /// for tests against the CPU reference; bases 68-70, which have a
+    /// coordinate but no client path).
     #[arg(long)]
     any_coordinate: bool,
 }
@@ -55,9 +62,11 @@ fn main() {
     };
     let (k0, k1, q0) = parse_coordinate_id(&coordinate).unwrap();
     let coord = Coord::with_digits(base, k0, k1, q0).unwrap();
-    if !coord.is_known() && !cli.any_coordinate {
+    // A field no client searches stops every client that draws it.
+    if !coord.is_searched_by_clients() && !cli.any_coordinate {
         panic!(
-            "no device path searches base {base} under '{coordinate}'; pass --any-coordinate to insert it anyway"
+            "no client build searches base {base} under '{coordinate}' (clients search bases {:?} under their known coordinates); pass --any-coordinate to insert it anyway",
+            nice_common::midout::coord::CLIENT_BASES
         );
     }
     let plan = plan_midout_base(&coord).unwrap();
