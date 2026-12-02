@@ -10,6 +10,9 @@
 - Refuse a middle-out submission with a NUL character in any of its strings with 400, instead of answering 503 and having the client retry.
 - Log at ERROR a middle-out check that disagrees with its canon (both results, and any nice number the canon lacks) and a refused middle-out body that reports nice numbers; log at WARN every recorded middle-out submission with nice numbers and every base-64-or-above canon with a zero counter.
 - Answer 409, not 503, a middle-out submission for a field whose canon submission is missing, and log it at ERROR.
+- Make the scheduled jobs end each middle-out pass with one summary line of disagreeing checks, submissions with nice numbers and searched fields without their canon (at WARN or ERROR when there are any).
+- Make the scheduled jobs report a middle-out chunk whose fields do not add up to its range, or that has none, as not searched, with an ERROR line.
+- Let the scheduled jobs run without the middle-out tables, skipping the middle-out pass with a warning, instead of stopping.
 - Stop the CPU nice-only search crashing at bases whose stride table is empty: those where no number can be nice, such as 43, and bases 4 and 5 ([#276](https://github.com/wasabipesto/nice/pull/276)).
 - Check in CI that the kernels' SPIR-V keeps every atomic operation their WGSL has, since CubeCL's SPIR-V compiler can drop a repeated atomic store ([#278](https://github.com/wasabipesto/nice/pull/278)).
 - Fail a nice-only field on the GPU stride path, instead of reporting it searched and empty, when the device did not run every kernel launch, as after a failed memory allocation on CUDA ([#270](https://github.com/wasabipesto/nice/pull/270)).

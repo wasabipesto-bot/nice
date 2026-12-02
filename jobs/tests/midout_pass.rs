@@ -16,12 +16,11 @@
 use diesel::pg::PgConnection;
 use diesel::prelude::*;
 use diesel::sql_query;
+use diesel::connection::SimpleConnection;
+use nice_common::db_util::job_state::WATERMARK_SAFETY_MARGIN as MARGIN;
 use nice_common::db_util::midout::{insert_midout_base, insert_midout_chunk, insert_midout_fields};
 use nice_common::midout::coord::Coord;
 use std::process::Command;
-
-/// The binary's margin (`WATERMARK_SAFETY_MARGIN`).
-const MARGIN: i64 = 10_000;
 
 #[derive(QueryableByName)]
 struct Text {
@@ -55,13 +54,77 @@ fn run_jobs(url: &str, full: bool) -> String {
     }
     let out = cmd.output().expect("run nice_jobs");
     let stdout = String::from_utf8_lossy(&out.stdout).to_string();
+    let stderr = String::from_utf8_lossy(&out.stderr).to_string();
     assert!(
         out.status.success(),
-        "nice_jobs{} failed:\n{stdout}\n{}",
+        "nice_jobs{} failed:\n{stdout}\n{stderr}",
         if full { " --full" } else { "" },
-        String::from_utf8_lossy(&out.stderr)
     );
-    stdout
+    format!("{stdout}{stderr}")
+}
+
+/// The summary line of the middle-out findings with no finding.
+const NO_FINDINGS: &str = "\nMiddle-out findings: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 0 searched fields whose canon row is missing.\n";
+
+/// On a schema without the middle-out tables (a copy of the n-range tables
+/// in a schema of its own, reached through `search_path`), both runs do the
+/// n-range work, say once that the middle-out pass is skipped, and succeed.
+fn without_the_midout_tables(url: &str, conn: &mut PgConnection) {
+    let schema = "jobs_without_midout";
+    let mut sql = format!("DROP SCHEMA IF EXISTS {schema} CASCADE; CREATE SCHEMA {schema};");
+    for t in [
+        "bases",
+        "chunks",
+        "fields",
+        "claims",
+        "submissions",
+        "job_state",
+        "cache_search_daily_totals",
+        "cache_search_rate_daily",
+        "cache_search_leaderboard",
+        "cache_notable_numbers",
+    ] {
+        sql.push_str(&format!(
+            "CREATE TABLE {schema}.{t} (LIKE public.{t} INCLUDING ALL);"
+        ));
+    }
+    sql.push_str(&format!(
+        "SET search_path = {schema};
+         INSERT INTO job_state (id, last_processed_submission_id, cache_last_submission_id) VALUES (1, 0, 0);
+         INSERT INTO bases (id, range_start, range_end, range_size) VALUES (10, 47, 100, 53);
+         INSERT INTO chunks (id, base_id, range_start, range_end, range_size) VALUES (1, 10, 47, 100, 53);
+         INSERT INTO fields (id, base_id, chunk_id, range_start, range_end, range_size, check_level, canon_submission_id)
+         VALUES (1, 10, 1, 47, 100, 53, 1, 1);
+         INSERT INTO claims (id, field_id, search_mode, user_ip) VALUES (1, 1, 'niceonly', 'x');
+         INSERT INTO submissions (id, claim_id, field_id, search_mode, elapsed_secs, username, user_ip, client_version)
+         VALUES (1, 1, 1, 'niceonly', 1, 'old', 'x', 'v');
+         SET search_path = public;"
+    ));
+    conn.batch_execute(&sql).unwrap();
+    let sep = if url.contains('?') { '&' } else { '?' };
+    let scoped = format!("{url}{sep}options=-csearch_path%3D{schema}");
+    for full in [false, true] {
+        let out = run_jobs(&scoped, full);
+        assert_eq!(
+            out.matches("WARN: the middle-out tables are missing").count(),
+            1,
+            "{out}"
+        );
+        assert!(!out.contains("MIDOUT PROGRESS"), "{out}");
+        assert_eq!(
+            text(
+                conn,
+                &format!(
+                    "SELECT format('%s %s %s', checked_niceonly, minimum_cl,
+                            (SELECT COUNT(*) FROM {schema}.cache_search_daily_totals)) AS t
+                     FROM {schema}.bases WHERE id = 10"
+                )
+            ),
+            "53 1 0"
+        );
+    }
+    conn.batch_execute(&format!("DROP SCHEMA {schema} CASCADE"))
+        .unwrap();
 }
 
 /// Everything the jobs write that the middle-out pass touches.
@@ -305,6 +368,7 @@ fn midout_pass_of_the_jobs_binary() {
     let out = run_jobs(&url, false);
     assert!(out.contains("0 chunks recomputed"), "{out}");
     assert!(!out.contains("Skipped middle-out bases"), "{out}");
+    assert!(out.contains(NO_FINDINGS), "{out}");
     let s = snapshot(conn);
     assert_eq!(s.midout_cursor, 0);
     assert!(!s.totals.contains("midout"));
@@ -370,6 +434,54 @@ fn midout_pass_of_the_jobs_binary() {
     );
     run_jobs(&url, false);
     assert_ne!(snapshot(conn).midout_chunks, reference_chunks(conn));
-    run_jobs(&url, true);
+    let out = run_jobs(&url, true);
     check_state(conn);
+    // That field has no canon: the summary says so, at ERROR.
+    assert!(
+        out.contains(
+            "\nERROR: Middle-out findings: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 1 searched fields whose canon row is missing [18000].\n"
+        ),
+        "{out}"
+    );
+
+    // A check that disagrees and a submission with a nice number.
+    exec(
+        conn,
+        "UPDATE midout_submissions SET matches_canon = false WHERE id = 12500",
+    );
+    exec(
+        conn,
+        "UPDATE midout_submissions SET numbers = '[\"123\"]' WHERE id = 5",
+    );
+    let field = count(
+        conn,
+        "SELECT field_id AS n FROM midout_submissions WHERE id = 12500",
+    );
+    let field_5 = count(conn, "SELECT field_id AS n FROM midout_submissions WHERE id = 5");
+    let out = run_jobs(&url, false);
+    assert!(
+        out.contains(&format!(
+            "\nERROR: Middle-out findings: 1 fields whose check disagrees with the canon [{field}]; 1 submissions with nice numbers [submission 5 (base 64, field {field_5}): [\"123\"]]; 1 searched fields whose canon row is missing [18000].\n"
+        )),
+        "{out}"
+    );
+
+    // Chunk 5 without its fields: an ERROR line, the chunk not searched,
+    // found by an incremental run though no submission points at it.
+    exec(conn, "DELETE FROM midout_fields WHERE chunk_id = 5");
+    let range = text(
+        conn,
+        "SELECT range_size::text AS t FROM midout_chunks WHERE id = 5",
+    );
+    let out = run_jobs(&url, false);
+    assert!(
+        out.contains(&format!(
+            "\nERROR: middle-out chunk 5 of base 64 has no fields (its range holds {range} n); it is reported as not searched.\n"
+        )),
+        "{out}"
+    );
+    assert!(snapshot(conn).midout_chunks.ends_with("\n5 0 0 0"));
+    assert!(base_row(conn, 64).ends_with(" 0 0"), "{}", base_row(conn, 64));
+
+    without_the_midout_tables(&url, conn);
 }

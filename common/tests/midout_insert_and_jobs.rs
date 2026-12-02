@@ -19,7 +19,8 @@ use diesel::sql_query;
 use nice_common::db_util::cache::rebuild_search_totals;
 use nice_common::db_util::midout::insert_midout_base_rows;
 use nice_common::db_util::midout_jobs::{
-    all_midout_chunks, chunks_with_new_midout_submissions, recompute_midout_chunks,
+    IncompleteChunk, MidoutFindings, all_midout_chunks, chunks_with_new_midout_submissions,
+    chunks_without_fields, midout_findings, midout_tables_present, recompute_midout_chunks,
     update_midout_totals,
 };
 use nice_common::midout::coord::{Coord, pow};
@@ -457,6 +458,152 @@ fn progress_from_fields(conn: &mut PgConnection) {
     );
 }
 
+fn chunks_and_base(conn: &mut PgConnection) -> String {
+    text(
+        conn,
+        "SELECT string_agg(format('%s %s %s %s', id, checked_niceonly, checked_twice, minimum_cl),
+                E'\\n' ORDER BY id) || E'\\nbase ' ||
+                (SELECT format('%s %s', checked_niceonly, minimum_cl) FROM bases WHERE id = 10) AS t
+         FROM midout_chunks",
+    )
+}
+
+/// A chunk whose fields do not hold its range is reported as not searched:
+/// `minimum_cl` 0, `checked_niceonly` what its searched fields hold (at
+/// most its range), listed as incomplete; the base's row follows. A chunk
+/// without fields likewise, and it is found without a submission.
+fn incomplete_chunks_are_not_searched(conn: &mut PgConnection) {
+    base_10_with_submissions(conn);
+    let all = all_midout_chunks(conn).unwrap();
+    let p = recompute_midout_chunks(conn, &all).unwrap();
+    assert!(p.incomplete.is_empty());
+    assert!(chunks_without_fields(conn).unwrap().is_empty());
+    assert_eq!(
+        chunks_and_base(conn),
+        "1 5 5 2\n2 5 5 2\n3 5 5 2\n4 5 5 2\n5 5 5 2\n6 5 5 2\n7 5 5 2\n8 6 6 2\n9 6 6 2\n10 6 0 1\nbase 53 1"
+    );
+
+    // chunk 3's range one larger than its field (a field missing)
+    exec(
+        conn,
+        "UPDATE midout_chunks SET range_size = range_size + 1 WHERE id = 3",
+    );
+    // chunk 5's only field deleted, with its claims and submissions
+    conn.batch_execute(
+        "DELETE FROM midout_submissions WHERE field_id = 5;
+         DELETE FROM midout_claims WHERE field_id = 5;
+         DELETE FROM midout_fields WHERE id = 5",
+    )
+    .unwrap();
+    assert_eq!(chunks_without_fields(conn).unwrap(), vec![5]);
+    let p = recompute_midout_chunks(conn, &all).unwrap();
+    assert_eq!(
+        p.incomplete,
+        vec![
+            IncompleteChunk {
+                chunk_id: 3,
+                base: 10,
+                fields: 1,
+                n_count: "5".into(),
+                range_size: "6".into(),
+            },
+            IncompleteChunk {
+                chunk_id: 5,
+                base: 10,
+                fields: 0,
+                n_count: "0".into(),
+                range_size: "5".into(),
+            },
+        ]
+    );
+    assert_eq!(
+        p.incomplete[0].to_string(),
+        "middle-out chunk 3 of base 10: its 1 fields hold 5 n, its range 6; it is reported as not searched"
+    );
+    assert_eq!(
+        p.incomplete[1].to_string(),
+        "middle-out chunk 5 of base 10 has no fields (its range holds 5 n); it is reported as not searched"
+    );
+    assert_eq!(
+        chunks_and_base(conn),
+        "1 5 5 2\n2 5 5 2\n3 5 5 0\n4 5 5 2\n5 0 0 0\n6 5 5 2\n7 5 5 2\n8 6 6 2\n9 6 6 2\n10 6 0 1\nbase 48 0"
+    );
+    // more searched n than the range: at most the range
+    exec(
+        conn,
+        "UPDATE midout_chunks SET range_size = 4 WHERE id = 3",
+    );
+    recompute_midout_chunks(conn, &[3]).unwrap();
+    assert!(chunks_and_base(conn).contains("\n3 4 4 0\n"));
+}
+
+/// The findings over the whole tables: none on a clean base; then a
+/// disagreeing check, a submission with numbers and a missing canon.
+fn findings_of_the_tables(conn: &mut PgConnection) {
+    base_10_with_submissions(conn);
+    let f = midout_findings(conn).unwrap();
+    assert_eq!(f, MidoutFindings::default());
+    assert_eq!(f.level(), None);
+    assert_eq!(
+        f.summary(),
+        "Middle-out findings: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 0 searched fields whose canon row is missing."
+    );
+    exec(
+        conn,
+        "UPDATE midout_submissions SET numbers = '[\"69\"]' WHERE id IN (10, 20)",
+    );
+    let f = midout_findings(conn).unwrap();
+    assert_eq!(f.level(), Some("WARN"));
+    assert_eq!(
+        f.summary(),
+        "WARN: Middle-out findings: 0 fields whose check disagrees with the canon; 2 submissions with nice numbers \
+         [submission 10 (base 10, field 10): [\"69\"]; submission 20 (base 10, field 10): [\"69\"]]; \
+         0 searched fields whose canon row is missing."
+    );
+    // checks of fields 2 and 3 disagree (twice on field 3); field 4's canon
+    // is deleted, field 6 has no canon id
+    conn.batch_execute(
+        "UPDATE midout_submissions SET matches_canon = false WHERE id IN (12, 13, 23);
+         UPDATE midout_fields SET canon_submission_id = NULL WHERE id = 6;
+         DELETE FROM midout_submissions WHERE id = 4",
+    )
+    .unwrap();
+    let f = midout_findings(conn).unwrap();
+    assert_eq!(f.level(), Some("ERROR"));
+    assert_eq!(
+        (f.disagreeing_fields, f.disagreeing_field_ids.clone()),
+        (2, vec![2, 3])
+    );
+    assert_eq!(
+        (f.missing_canon_fields, f.missing_canon_field_ids.clone()),
+        (2, vec![4, 6])
+    );
+    assert!(
+        f.summary().starts_with(
+            "ERROR: Middle-out findings: 2 fields whose check disagrees with the canon [2, 3]; 2 submissions"
+        ),
+        "{}",
+        f.summary()
+    );
+    assert!(
+        f.summary()
+            .ends_with("; 2 searched fields whose canon row is missing [4, 6]."),
+        "{}",
+        f.summary()
+    );
+    // past 20 ids the list ends with "..."
+    exec(
+        conn,
+        "INSERT INTO midout_fields (base_id, coordinate, chunk_id, v_start, v_size, n_count, check_level)
+         SELECT 10, 'midout:0,1,0', 1, 1000 + g, 1, 1, 1 FROM generate_series(1, 25) g",
+    );
+    let f = midout_findings(conn).unwrap();
+    assert_eq!(f.missing_canon_fields, 27);
+    assert_eq!(f.missing_canon_field_ids.len(), 20);
+    assert!(f.summary().ends_with(", ...]."), "{}", f.summary());
+    assert!(midout_tables_present(conn).unwrap());
+}
+
 #[test]
 fn midout_insertion_and_jobs_against_postgres() {
     let Ok(url) = std::env::var("NICE_TEST_DATABASE_URL") else {
@@ -468,4 +615,6 @@ fn midout_insertion_and_jobs_against_postgres() {
     totals_counted_once(&mut conn);
     full_rebuild_and_incremental_window(&url, &mut conn);
     progress_from_fields(&mut conn);
+    incomplete_chunks_are_not_searched(&mut conn);
+    findings_of_the_tables(&mut conn);
 }

@@ -22,7 +22,7 @@
 use super::*;
 use anyhow::ensure;
 use diesel::connection::SimpleConnection;
-use diesel::sql_types::{Array, BigInt, Integer};
+use diesel::sql_types::{Array, BigInt, Integer, Text};
 use std::collections::HashSet;
 
 /// Add the middle-out submissions with ids in `($1, $2]` to the daily
@@ -165,18 +165,109 @@ pub fn all_midout_chunks(conn: &mut PgConnection) -> Result<Vec<u32>> {
 }
 
 /// What [`recompute_midout_chunks`] changed.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct MidoutProgress {
     pub chunks_recomputed: usize,
     pub chunks_updated: usize,
     pub bases_updated: usize,
+    /// The chunks among those recomputed whose fields do not hold their
+    /// range (or that have no fields), reported as not searched.
+    pub incomplete: Vec<IncompleteChunk>,
+}
+
+/// A middle-out chunk whose fields do not add up to its `range_size`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct IncompleteChunk {
+    pub chunk_id: u32,
+    pub base: u32,
+    /// How many fields the chunk has.
+    pub fields: i64,
+    /// The `n_count` of those fields, summed (decimal).
+    pub n_count: String,
+    /// The chunk's `range_size` (decimal).
+    pub range_size: String,
+}
+
+impl std::fmt::Display for IncompleteChunk {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        if self.fields == 0 {
+            write!(
+                f,
+                "middle-out chunk {} of base {} has no fields (its range holds {} n); it is reported as not searched",
+                self.chunk_id, self.base, self.range_size
+            )
+        } else {
+            write!(
+                f,
+                "middle-out chunk {} of base {}: its {} fields hold {} n, its range {}; it is reported as not searched",
+                self.chunk_id, self.base, self.fields, self.n_count, self.range_size
+            )
+        }
+    }
+}
+
+/// Each of the chunks `$1` with its fields' statistics. A chunk counts as
+/// searched only when its fields hold exactly its `range_size` n: one whose
+/// fields do not (a field deleted or added by hand), or that has none, gets
+/// `minimum_cl` 0, and its `checked_niceonly` / `checked_twice` are those of
+/// the fields it has, at most its `range_size`.
+const CHUNK_STATS: &str = "
+    WITH s0 AS (
+        SELECT c.id AS chunk_id, c.base_id, c.range_size,
+               COUNT(f.id) AS fields,
+               COALESCE(SUM(f.n_count), 0) AS n_count,
+               COALESCE(SUM(f.n_count) FILTER (WHERE f.check_level >= 1), 0) AS checked_niceonly,
+               COALESCE(SUM(f.n_count) FILTER (WHERE f.check_level >= 2), 0) AS checked_twice,
+               COALESCE(MIN(f.check_level), 0) AS minimum_cl
+        FROM midout_chunks c LEFT JOIN midout_fields f ON f.chunk_id = c.id
+        WHERE c.id = ANY($1)
+        GROUP BY c.id
+    ),
+    s AS (
+        SELECT chunk_id, base_id, range_size, fields, n_count,
+               fields > 0 AND n_count = range_size AS whole,
+               LEAST(checked_niceonly, range_size) AS checked_niceonly,
+               LEAST(checked_twice, range_size) AS checked_twice,
+               CASE WHEN fields > 0 AND n_count = range_size THEN minimum_cl ELSE 0 END AS minimum_cl
+        FROM s0
+    )";
+
+#[derive(QueryableByName)]
+struct IncompleteRow {
+    #[diesel(sql_type = Integer)]
+    chunk_id: i32,
+    #[diesel(sql_type = Integer)]
+    base_id: i32,
+    #[diesel(sql_type = BigInt)]
+    fields: i64,
+    #[diesel(sql_type = Text)]
+    n_count: String,
+    #[diesel(sql_type = Text)]
+    range_size: String,
+}
+
+/// The chunks that have no field at all. The incremental jobs recompute
+/// them every run, as no submission ever points at them.
+pub fn chunks_without_fields(conn: &mut PgConnection) -> Result<Vec<u32>> {
+    diesel::sql_query(
+        "SELECT c.id FROM midout_chunks c
+         WHERE NOT EXISTS (SELECT 1 FROM midout_fields f WHERE f.chunk_id = c.id)
+         ORDER BY c.id",
+    )
+    .load::<ChunkRow>(conn)
+    .map_err(|e| anyhow!("{e}"))?
+    .into_iter()
+    .map(|r| conversions::i32_to_u32(r.id))
+    .collect()
 }
 
 /// Recompute the statistics of `chunk_ids` from their fields (one
 /// `GROUP BY` over each chunk's fields, through `idx_midout_fields_chunk`),
 /// then the `bases.checked_niceonly` and `minimum_cl` of their bases from
 /// all of those bases' chunks, in one transaction. Only rows whose values
-/// change are written.
+/// change are written. A chunk whose fields do not hold its range is
+/// reported as not searched and listed in [`MidoutProgress::incomplete`]
+/// (see [`CHUNK_STATS`]); its base's `minimum_cl` follows.
 pub fn recompute_midout_chunks(
     conn: &mut PgConnection,
     chunk_ids: &[u32],
@@ -189,24 +280,35 @@ pub fn recompute_midout_chunks(
         .map(|&id| conversions::u32_to_i32(id))
         .collect::<Result<Vec<i32>>>()?;
     conn.transaction::<_, anyhow::Error, _>(|conn| {
-        let chunks_updated = diesel::sql_query(
-            "UPDATE midout_chunks c
+        let incomplete = diesel::sql_query(format!(
+            "{CHUNK_STATS}
+             SELECT chunk_id, base_id, fields, n_count::text AS n_count, range_size::text AS range_size
+             FROM s WHERE NOT whole ORDER BY chunk_id"
+        ))
+        .bind::<Array<Integer>, _>(&ids)
+        .load::<IncompleteRow>(conn)?
+        .into_iter()
+        .map(|r| {
+            Ok(IncompleteChunk {
+                chunk_id: conversions::i32_to_u32(r.chunk_id)?,
+                base: conversions::i32_to_u32(r.base_id)?,
+                fields: r.fields,
+                n_count: r.n_count,
+                range_size: r.range_size,
+            })
+        })
+        .collect::<Result<Vec<_>>>()?;
+        let chunks_updated = diesel::sql_query(format!(
+            "{CHUNK_STATS}
+             UPDATE midout_chunks c
              SET checked_niceonly = s.checked_niceonly,
                  checked_twice = s.checked_twice,
                  minimum_cl = s.minimum_cl
-             FROM (
-                 SELECT chunk_id,
-                        COALESCE(SUM(n_count) FILTER (WHERE check_level >= 1), 0) AS checked_niceonly,
-                        COALESCE(SUM(n_count) FILTER (WHERE check_level >= 2), 0) AS checked_twice,
-                        MIN(check_level) AS minimum_cl
-                 FROM midout_fields
-                 WHERE chunk_id = ANY($1)
-                 GROUP BY chunk_id
-             ) s
+             FROM s
              WHERE c.id = s.chunk_id
                AND (c.checked_niceonly, c.checked_twice, c.minimum_cl)
-                   IS DISTINCT FROM (s.checked_niceonly, s.checked_twice, s.minimum_cl)",
-        )
+                   IS DISTINCT FROM (s.checked_niceonly, s.checked_twice, s.minimum_cl)"
+        ))
         .bind::<Array<Integer>, _>(&ids)
         .execute(conn)?;
         let bases_updated = diesel::sql_query(
@@ -229,6 +331,7 @@ pub fn recompute_midout_chunks(
             chunks_recomputed: ids.len(),
             chunks_updated,
             bases_updated,
+            incomplete,
         })
     })
 }
@@ -286,4 +389,134 @@ pub fn readd_midout_totals(conn: &mut PgConnection, up_to: i64) -> Result<i64> {
         .execute(conn)
         .map_err(|e| anyhow!("{e}"))?;
     Ok(up_to)
+}
+
+/// What the jobs report about the middle-out tables every run (the whole
+/// tables, not only the new submissions): see [`midout_findings`].
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct MidoutFindings {
+    /// How many fields have a check that disagrees with their canon, and
+    /// the first [`FINDINGS_LISTED`] of their ids.
+    pub disagreeing_fields: i64,
+    pub disagreeing_field_ids: Vec<i64>,
+    /// Every submission that reports nice numbers: `(submission id, base,
+    /// field id, numbers as stored)`.
+    pub numbers: Vec<(i64, i32, i64, String)>,
+    /// How many fields at level 1 or more have no canon row (no canon id,
+    /// or one that no submission has), and the first
+    /// [`FINDINGS_LISTED`] of their ids.
+    pub missing_canon_fields: i64,
+    pub missing_canon_field_ids: Vec<i64>,
+}
+
+/// How many ids a finding lists.
+pub const FINDINGS_LISTED: i64 = 20;
+
+impl MidoutFindings {
+    /// The level of the summary line: `ERROR` for a disagreement or a
+    /// missing canon, `WARN` for nice numbers, else `None`.
+    #[must_use]
+    pub fn level(&self) -> Option<&'static str> {
+        if self.disagreeing_fields > 0 || self.missing_canon_fields > 0 {
+            Some("ERROR")
+        } else if !self.numbers.is_empty() {
+            Some("WARN")
+        } else {
+            None
+        }
+    }
+
+    /// The summary line, with its level first when it has one.
+    #[must_use]
+    pub fn summary(&self) -> String {
+        let ids = |n: i64, ids: &[i64]| {
+            if n == 0 {
+                String::new()
+            } else {
+                let more = if n > i64::try_from(ids.len()).unwrap_or(i64::MAX) { ", ..." } else { "" };
+                let list: Vec<String> = ids.iter().map(ToString::to_string).collect();
+                format!(" [{}{more}]", list.join(", "))
+            }
+        };
+        let numbers: Vec<String> = self
+            .numbers
+            .iter()
+            .map(|(s, b, f, n)| format!("submission {s} (base {b}, field {f}): {n}"))
+            .collect();
+        let line = format!(
+            "Middle-out findings: {} fields whose check disagrees with the canon{}; {} submissions with nice numbers{}; {} searched fields whose canon row is missing{}.",
+            self.disagreeing_fields,
+            ids(self.disagreeing_fields, &self.disagreeing_field_ids),
+            self.numbers.len(),
+            if numbers.is_empty() {
+                String::new()
+            } else {
+                format!(" [{}]", numbers.join("; "))
+            },
+            self.missing_canon_fields,
+            ids(self.missing_canon_fields, &self.missing_canon_field_ids),
+        );
+        match self.level() {
+            Some(level) => format!("{level}: {line}"),
+            None => line,
+        }
+    }
+}
+
+#[derive(QueryableByName)]
+struct FindingIds {
+    #[diesel(sql_type = BigInt)]
+    n: i64,
+    #[diesel(sql_type = Array<BigInt>)]
+    ids: Vec<i64>,
+}
+
+#[derive(QueryableByName)]
+struct NumbersRow {
+    #[diesel(sql_type = BigInt)]
+    id: i64,
+    #[diesel(sql_type = Integer)]
+    base_id: i32,
+    #[diesel(sql_type = BigInt)]
+    field_id: i64,
+    #[diesel(sql_type = Text)]
+    numbers: String,
+}
+
+/// Read the findings: fields with a disagreeing check (the partial index
+/// `idx_midout_submissions_disagree`), submissions with nice numbers
+/// (`idx_midout_submissions_numbers`), and searched fields without their
+/// canon row (one pass over the searched fields).
+pub fn midout_findings(conn: &mut PgConnection) -> Result<MidoutFindings> {
+    let disagree: FindingIds = diesel::sql_query(format!(
+        "SELECT COUNT(*) AS n, COALESCE((array_agg(field_id ORDER BY field_id))[1:{FINDINGS_LISTED}], '{{}}') AS ids
+         FROM (SELECT DISTINCT field_id FROM midout_submissions WHERE matches_canon = false) d"
+    ))
+    .get_result(conn)
+    .map_err(|e| anyhow!("{e}"))?;
+    let numbers = diesel::sql_query(
+        "SELECT s.id, f.base_id, s.field_id, s.numbers::text AS numbers
+         FROM midout_submissions s JOIN midout_fields f ON f.id = s.field_id
+         WHERE s.numbers <> '[]' ORDER BY s.id",
+    )
+    .load::<NumbersRow>(conn)
+    .map_err(|e| anyhow!("{e}"))?
+    .into_iter()
+    .map(|r| (r.id, r.base_id, r.field_id, r.numbers))
+    .collect();
+    let missing: FindingIds = diesel::sql_query(format!(
+        "SELECT COUNT(*) AS n, COALESCE((array_agg(id ORDER BY id))[1:{FINDINGS_LISTED}], '{{}}') AS ids
+         FROM midout_fields f
+         WHERE f.check_level >= 1
+           AND NOT EXISTS (SELECT 1 FROM midout_submissions s WHERE s.id = f.canon_submission_id)"
+    ))
+    .get_result(conn)
+    .map_err(|e| anyhow!("{e}"))?;
+    Ok(MidoutFindings {
+        disagreeing_fields: disagree.n,
+        disagreeing_field_ids: disagree.ids,
+        numbers,
+        missing_canon_fields: missing.n,
+        missing_canon_field_ids: missing.ids,
+    })
 }
