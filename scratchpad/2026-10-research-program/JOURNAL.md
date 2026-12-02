@@ -4,6 +4,23 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-02, 03:25–03:40 UTC: three instructions from the user (before the cycle)
+
+- **Verbatim in `DECIDED.md`.** (1) Check Dan's Lean statements and write him a document of the strong findings,
+  saying clearly what closes a conjecture. (2) #276, #278, #279 and the dependency updates are merged (main
+  `4c4432fa`); #277 closed. (3) "Assume the proposal is OK as is and build it … let me know when the full thing
+  is production-quality and ready to release for review."
+- **Done.** His Lean files read at `7eb2feab` (not built): `conj7` follows from C7.1 with (2, 87), `conj8` and
+  `conj9` are true by C8.1 and CUBE.1, no mis-statement found. The document: `DAN12/FOR-DAN.md` and the Claude
+  doc "Niceness conjectures: what we closed and what we found" (https://claude.ai/artifact/7yQoZbXohcCGdcKJvrAFpq).
+- **The build:** plan and definition of done in `G2/BUILD-B.md`; brief `G2/BUILD/BRIEF-S1.md`; one Opus engineer
+  started on S0 (merge main into a new branch `dev/mo-server`) and S1 (migration, queries, the two endpoints,
+  their tests on a local PostgreSQL on ivory). The routine's prompt carries the build as the first item of every
+  cycle; the hold on pull requests stands. `DECISIONS.md` rewritten: the proposal is decided; new optional item
+  6 (a Lean proof of his `conj7`).
+- **For the cycle at 05:41 UTC:** collect the engineer's notes (`G2/BUILD/NOTES-S1.md`) if they are in, verify
+  its tests, brief S2.
+
 ## 2026-12-01, 22:02 UTC: base 30 of conjecture 8 is in (reminder; C8.1)
 
 - The M4 finished at 21:45 UTC (15.9 h; the 19:15 reminder found 48 of 60 ranges done and re-armed).

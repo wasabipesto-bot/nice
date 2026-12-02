@@ -52,4 +52,4 @@ the fork: `dev/mo-server` (cut from `dev/mo-mode` after merging `origin/main`).
 | S5 | hygiene of item 5; the pull-request branches; the readiness report | |
 
 Log (newest first):
-- 2026-12-02 03:40 UTC: plan written; S0 and S1 briefed to one engineer.
+- 2026-12-02 03:30 UTC: plan written; S0 and S1 briefed to one engineer.

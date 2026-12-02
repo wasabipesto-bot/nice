@@ -3,7 +3,7 @@
 **Direction (the user, 2026-11-30, verbatim in `DECIDED.md`):** "Keep this on your radar as a good set of
 high-quality subproblems to approach from different angles or with advisors."
 
-Source: danstoyell/nice_numbers_research, `conjectures/README.md` (clone at `82620c52` in
+Source: danstoyell/nice_numbers_research, `conjectures/README.md` and, since 2026-12-01, `conjectures/lean/` (clone at `7eb2feab` in
 `../../2026-11-external/dan-1130/`; my review: `../../2026-11-external/dan-1130-REVIEW.md`). Check the repository
 for new commits at each weekly literature sweep and re-clone when it has moved.
 
@@ -29,6 +29,7 @@ Nothing is sent to Dan from here: findings worth passing on go in the daily repo
 | 12 | two-run roots: only 69 | proof | open | none | none planned |
 
 Log (newest first):
+- 2026-12-02: his Lean statements read at `7eb2feab` (`conjectures/lean/`): `conj7` follows from C7.1 with (c₀, C) = (2, 87); `conj8` and `conj9` are true by C8.1 and CUBE.1; no mis-statement found by reading (not built). The document for him: `DAN12/FOR-DAN.md` and the Claude doc of the same content. Candidate next step: a Lean proof of `Niceness.conj7`.
 - 2026-12-01 22:02 UTC: #8 settled (C8.1): holds; edge model confirmed blind on 5 million events; last step 2 σ low at base 30.
 - 2026-12-01: #7 proved (C7.1), corollary corrected; #8 base 26 counted (R = 0.972) and base-30 predictions frozen (C8.0).
 - 2026-12-01: advisor on #2/#4: nothing known either way in the literature; a Hopcroft-hardness reduction for the general-list interval test (checked); two of my angles shown to be restatements or wrong.

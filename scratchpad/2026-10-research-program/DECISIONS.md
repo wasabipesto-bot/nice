@@ -1,69 +1,29 @@
-# Open decisions for the maintainer (kept current; last updated 2026-11-30 06:35 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-02 03:36 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
-in `DECIDED.md` beside this file. To answer, write a note under an entry as you did on 2026-11-25 (a line
-starting with `%%`), or reply in the chat.
+in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
+the chat.
 
 Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/`.
 
-The section numbers are kept as they were (other documents cite them); number 2, on Lean, was answered on
-2026-11-30 and moved to `DECIDED.md`.
+The section numbers are kept as they were (other documents cite them). Number 1, the server proposal, was
+answered on 2026-12-02 ("Assume the proposal is OK as is and build it") and number 2, on Lean, on 2026-11-30;
+both are in `DECIDED.md`.
 
 ## 0. Where things stand, in ten lines
 
-- **The middle-out join** (the redesigned nice-only GPU join): built, cleaned, exact on your RX 9070 XT at the
-  cleaned head, and measured there on 2026-11-25 at ×4.5 against v3.4.8's join at base 64 (×4.7 by the
-  protocol of 11-19, when it was ×4.8; it runs 6–10 % slower while the desktop is in use, which production's
-  join does not). ×4.1 on an RTX 3080 and on your RTX 3060; ×3.9 on the M4 through Metal, where it ran for
-  the first time on 2026-11-26 and is exact. Branch `dev/mo-clean` on the fork. **No pull request from it until you
-  have gone through the design** (`../2026-11-midout-design/DESIGN.md`).
-- **Your direction for it (2026-11-25):** a `midout` mode beside `detailed` and `niceonly`, visible in `--help`,
-  with a new claim endpoint and its own table on the server; the field definition not locked in yet. **The
-  client half exists since 2026-11-25** on the fork branch `dev/mo-mode` (`nice_client midout`, tested end to
-  end against a development server; notes in `G2/MODE-NOTES.md`; head `90d58d81` on 2026-11-29, which includes
-  `main`'s #269–#271 and the audit fixes; full CI matrix green); the server half is the proposal of §1.
-- **Pull requests in general are allowed.** Open now, all green and mergeable: #276 (the crash at bases with
-  no valid residue), #277 (a `--gpu` client that finds only a software renderer), #278 (the CI check for the
-  SPIR-V atomic-store trap), #279 (`just lint` fails on machines that are not x86-64, your M4 among them).
-- **A correction (2026-11-28, §4):** on 2026-11-26 I told you base 65 held 73 % of the reachable odds. Wrong:
-  base 64 holds 73 %, base 65 27 %.
-- **A second independent soundness audit (2026-11-29, `AUD2/AUDIT.md`):** no way found for the new join to lose
-  a candidate with every check passing. Four gaps found and reproduced: at base 65 a nice number in the
-  sampled slice would be reported twice; the final check kernel was compared with nothing; one hand-over
-  inside the main kernel had no count; base 65's sampled comparison was weaker than base 64's. **All four are
-  fixed, tested on CUDA, Vulkan and Metal, and independently reviewed (`AUD2/FIXES-NOTES.md`,
-  `AUD2/REVIEW.md`); the review's own items are done too; merged into `dev/mo-mode` (`90d58d81`, CI green).** The review also found that a known compiler defect of the Vulkan path was dropping one store in
-  base 65's kernel: harmless by construction, fixed; open pull request #278 is the CI check for that class.
-- **The first brute-force check at base 64 and base 65 themselves (`AUD2/BRUTE.md`):** on 1.8e10 n in sixteen
-  stretches, the join's CPU reference keeps every n an independent implementation says it must, and equals an
-  independent re-derivation n for n.
-- The design document and map describe the head of 2026-11-29, `90d58d81`, with its soundness checks
-  (`../2026-11-midout-design/`).
-- **The repeated-digit thread you asked for (2026-11-30) is closed:** a blind held-out test on 299 billion
-  never-counted numbers shows no deficit (`EXPERIMENTS.md` REP.2). No deep research thread is open.
-- **eventeo** (2026-11-30): its NVIDIA kernel module is reported corrupt; I cannot repair it (no root). Tests
-  through CUDA and Vulkan wait until it is rebuilt; nothing else is blocked.
-- **demoux:** the window of 2026-11-25 ended at 05:53 UTC, well inside the lease; nothing of mine is on the
-  machine (`G2/WINDOW3-RESULTS.md`, cleanup proof at the end).
-- **Machines (your message of 2026-11-26):** eventeo and mayalaran are set up and in use (`README.md`,
-  "Machines"); eventeo is powered off after every job. The rented-card cap in the wrapper is $10 a month from
-  2026-11-26; demoux is still asked for each time.
-
-## 1. The server side of the `midout` mode: a proposal to approve or correct
-
-- **What it is:** the written proposal you asked for by choosing "option B": the new tables, the claim and
-  submit endpoints, what the database pays, the rollout, tests: `G2/PROPOSAL-B.md`. It contains its own short
-  list of sub-decisions (§7: field size per row, how fields are inserted, double-checking, credit) and, since
-  the client was built against it, seven questions about the wire with a recommendation and a default each
-  (§9: big integers as strings, one shape per base, error bodies, whether a check reports disagreement, what a
-  client does on a 503).
-- **Why now:** base 62 ends in late December; base 64 on the new join needs this on the server before then, or
-  base 64 starts on the old join (about 266 days on your RX 9070 XT against about 55–60).
-- **What I do meanwhile, without a yes:** nothing on the server. The client mode on the fork branch speaks
-  the endpoint shapes of the proposal, with a development server for the same shapes so it can be tested; if
-  you change the shapes, the client follows.
-- **If you do not answer:** the client mode stays on the branch with the defaults of §7 and §9; no server
-  code is written.
+- **The server side of `midout` is being built** as `G2/PROPOSAL-B.md` specifies, every sub-decision at its stated
+  default. Plan, definition of done and status: `G2/BUILD-B.md`. Nothing is deployed, no production system is
+  touched, and nothing is opened as a pull request: you are told when it is ready for your review.
+- **The one thing in its definition of done that only you can supply** is item 4 below: about two hours of the
+  RX 9070 XT. Without it the readiness report will say plainly that nothing has run at 64 lanes since
+  2026-11-25.
+- Main is at `4c4432fa` (your merges of 2026-12-02); #277 was closed and is treated as declined. The fork's dev
+  branch `dev/mo-mode` is at `7f210a01`; the build happens on `dev/mo-server`.
+- **Dan's conjectures:** three of the twelve are settled here (7 proved; 8 and 9 by count). The document for him
+  is `DAN12/FOR-DAN.md` (and the Claude doc of the same content). Nothing has been sent to him.
+- Odds: base 64 holds 73 % of the odds within reach; the model behind them has now passed two exact-event tests
+  (cubes, and (n, n²) near misses) with no correction.
 
 ## 3. A known-answer check in validation (your note: validation, not the benchmark)
 
@@ -132,10 +92,22 @@ The section numbers are kept as they were (other documents cite them); number 2,
   2. Base 65 in the same release as base 64, or after base 64 has started? *Default: after* (base 64 is 73 % of
      the odds and runs first; nothing waits on base 65 for two months).
 - **If you do not answer:** the defaults, and nothing is opened until you lift the hold.
+## 6. A Lean proof of Dan's `conj7` (optional; new 2026-12-02)
+
+- **Context.** Dan now states the twelve conjectures in Lean (`conjectures/lean/` of his repository). Our proof of
+  conjecture 7 (`DAN12/C7/PROOF.md`) implies his `Niceness.conj7` with (c₀, C) = (2, 87), but it is a written
+  proof checked numerically and read by models, not a Lean proof. In his framework a conjecture is closed by
+  proving `conjN` or its negation in Lean.
+- **Options.** (a) Formalise it: the argument uses finite sums, a count of bijections, Cauchy–Schwarz and a
+  Dirichlet-kernel bound, all within Mathlib's reach; my estimate is three to five agent-days beside the server
+  build, on eventeo. (b) Leave it as a written proof and let Dan or a mathematician decide.
+- **Recommendation:** (a), after the server build's first stages are in: it is the only one of the three settled
+  conjectures that can be closed in his own terms, and you said Lean was for a high-value falsifiable statement.
+- **If you say nothing:** (b). No Lean work is started.
 
 ## What happens next if you say nothing
 
-1. #276, #277, #278 and #279 wait for your merge.
-2. Work on the middle-out join continues on the fork branch `dev/mo-mode` (base 64's path first, then base
-   65's); nothing is opened from it.
-3. No server code, no validation change, no use of demoux.
+1. The build of `G2/BUILD-B.md` goes on stage by stage; I report when its definition of done is met, with the
+   exceptions it lists.
+2. Nothing is opened from the middle-out work; nothing is deployed.
+3. No validation change (item 3) and no use of demoux (item 4) without your word.
