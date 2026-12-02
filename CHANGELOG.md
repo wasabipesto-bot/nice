@@ -4,10 +4,14 @@
 
 - Add the middle-out tables to the database schema, with a migration that only adds tables (`schema/migrations/2026-12-02_midout.sql`).
 - Add `GET /claim/midout` and `POST /submit/midout` to the API, which hand out and record middle-out fields and check each submission against its claim's field.
+- Make the scheduled jobs skip middle-out bases in the per-base pass, and keep their progress and credit (each submission's count of n, as mode `midout`) from the middle-out tables.
 - Refuse a middle-out submission with a NUL character in its username, client version, shape or coordinate with 400, instead of answering 503 and having the client retry; a NUL in its telemetry drops the telemetry with a warning and records the search.
 - Refuse a middle-out submission that reports more than 64 nice numbers with 422.
 - Log at ERROR a middle-out check that disagrees with its canon (both results, and any nice number the canon lacks) and a refused middle-out body that reports nice numbers; log at WARN every recorded middle-out submission with nice numbers and every base-64-or-above canon with a zero counter; these lines copy at most 64 characters of a string and 8 nice numbers from a request, as named fields.
 - Answer 409, not 503, a middle-out submission for a field whose canon submission is missing, and log it at ERROR.
+- Make the scheduled jobs end each middle-out pass with a line of totals, report each new disagreeing check (ERROR) and new submission with nice numbers (WARN) once, and report searched fields without their canon at ERROR until they are reset.
+- Make the scheduled jobs report a middle-out chunk whose fields do not add up to its range, or that has none, as not searched, with an ERROR line.
+- Let the scheduled jobs run without the middle-out tables, skipping the middle-out pass with a warning, instead of stopping.
 - Stop the CPU nice-only search crashing at bases whose stride table is empty: those where no number can be nice, such as 43, and bases 4 and 5 ([#276](https://github.com/wasabipesto/nice/pull/276)).
 - Check in CI that the kernels' SPIR-V keeps every atomic operation their WGSL has, since CubeCL's SPIR-V compiler can drop a repeated atomic store ([#278](https://github.com/wasabipesto/nice/pull/278)).
 - Fail a nice-only field on the GPU stride path, instead of reporting it searched and empty, when the device did not run every kernel launch, as after a failed memory allocation on CUDA ([#270](https://github.com/wasabipesto/nice/pull/270)).
