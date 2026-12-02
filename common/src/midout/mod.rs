@@ -11,6 +11,8 @@
 //! - `gpu` (feature `cubecl`): the device path at base 64.
 //! - `route` (feature `cubecl`): one entry point for the client's mode (the
 //!   path per base, telemetry).
+//! - [`validate`]: the server's reading of a submission: the body, and its
+//!   checks against the claim's field that need no database.
 //! - [`wire`]: the mode's endpoints (`GET /claim/midout`, `POST
 //!   /submit/midout`) with their types and statuses, and the guard every
 //!   other mode applies to a claim.
@@ -62,6 +64,7 @@ pub mod gpu;
 pub mod mask;
 #[cfg(feature = "cubecl")]
 pub mod route;
+pub mod validate;
 pub mod wire;
 
 pub use coord::Coord;

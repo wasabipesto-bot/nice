@@ -74,6 +74,10 @@
 //! preparation: slices that differ only in digit 4 have the same digits
 //! above it (the tops' side), and slices that differ only in digit 8 the
 //! same digits below it (the bottoms' side).
+//!
+//! The server stores a base's coordinate as its id (`midout:K0,K1,Q0`, in
+//! `midout_bases`) and fields by value (`midout_fields`); a submission's nice
+//! numbers are checked with [`Coord::field_contains`].
 
 use crate::base_range::get_base_range_u128;
 use anyhow::{Result, bail, ensure};
