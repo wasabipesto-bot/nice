@@ -391,79 +391,63 @@ pub fn readd_midout_totals(conn: &mut PgConnection, up_to: i64) -> Result<i64> {
     Ok(up_to)
 }
 
-/// What the jobs report about the middle-out tables every run (the whole
-/// tables, not only the new submissions): see [`midout_findings`].
+/// How many items a findings line lists.
+pub const FINDINGS_LISTED: i64 = 20;
+
+/// The list of up to [`FINDINGS_LISTED`] items of `n`, ending in `...` when
+/// there are more.
+fn listed(n: i64, items: &[String], sep: &str) -> String {
+    let more = if n > i64::try_from(items.len()).unwrap_or(i64::MAX) {
+        ", ..."
+    } else {
+        ""
+    };
+    format!("[{}{more}]", items.join(sep))
+}
+
+/// The standing totals over the whole middle-out tables, printed once per
+/// run as a plain (INFO) line: see [`midout_totals`].
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct MidoutFindings {
-    /// How many fields have a check that disagrees with their canon, and
-    /// the first [`FINDINGS_LISTED`] of their ids.
+pub struct MidoutTotals {
+    /// Fields with a check that disagrees with their canon.
     pub disagreeing_fields: i64,
-    pub disagreeing_field_ids: Vec<i64>,
-    /// Every submission that reports nice numbers: `(submission id, base,
-    /// field id, numbers as stored)`.
-    pub numbers: Vec<(i64, i32, i64, String)>,
-    /// How many fields at level 1 or more have no canon row (no canon id,
-    /// or one that no submission has), and the first
-    /// [`FINDINGS_LISTED`] of their ids.
+    /// Submissions that report nice numbers.
+    pub numbers_submissions: i64,
+    /// Fields at level 1 or more without their canon row (no canon id, or
+    /// one that no submission has), and the first [`FINDINGS_LISTED`] ids.
     pub missing_canon_fields: i64,
     pub missing_canon_field_ids: Vec<i64>,
 }
 
-/// How many ids a finding lists.
-pub const FINDINGS_LISTED: i64 = 20;
-
-impl MidoutFindings {
-    /// The level of the summary line: `ERROR` for a disagreement or a
-    /// missing canon, `WARN` for nice numbers, else `None`.
-    #[must_use]
-    pub fn level(&self) -> Option<&'static str> {
-        if self.disagreeing_fields > 0 || self.missing_canon_fields > 0 {
-            Some("ERROR")
-        } else if !self.numbers.is_empty() {
-            Some("WARN")
-        } else {
-            None
-        }
-    }
-
-    /// The summary line, with its level first when it has one.
+impl MidoutTotals {
+    /// The INFO line.
     #[must_use]
     pub fn summary(&self) -> String {
-        let ids = |n: i64, ids: &[i64]| {
-            if n == 0 {
-                String::new()
-            } else {
-                let more = if n > i64::try_from(ids.len()).unwrap_or(i64::MAX) {
-                    ", ..."
-                } else {
-                    ""
-                };
-                let list: Vec<String> = ids.iter().map(ToString::to_string).collect();
-                format!(" [{}{more}]", list.join(", "))
-            }
-        };
-        let numbers: Vec<String> = self
-            .numbers
-            .iter()
-            .map(|(s, b, f, n)| format!("submission {s} (base {b}, field {f}): {n}"))
-            .collect();
-        let line = format!(
-            "Middle-out findings: {} fields whose check disagrees with the canon{}; {} submissions with nice numbers{}; {} searched fields whose canon row is missing{}.",
-            self.disagreeing_fields,
-            ids(self.disagreeing_fields, &self.disagreeing_field_ids),
-            self.numbers.len(),
-            if numbers.is_empty() {
-                String::new()
-            } else {
-                format!(" [{}]", numbers.join("; "))
-            },
-            self.missing_canon_fields,
-            ids(self.missing_canon_fields, &self.missing_canon_field_ids),
-        );
-        match self.level() {
-            Some(level) => format!("{level}: {line}"),
-            None => line,
-        }
+        format!(
+            "Middle-out totals: {} fields whose check disagrees with the canon; {} submissions with nice numbers; {} searched fields whose canon row is missing.",
+            self.disagreeing_fields, self.numbers_submissions, self.missing_canon_fields
+        )
+    }
+
+    /// The ERROR line while a searched field has no canon row, `None`
+    /// otherwise. Unlike a disagreement or a nice number, which stay in the
+    /// tables for good and are reported once, this is a state that an
+    /// operator's edit made and that resetting the field clears; it is
+    /// printed every run until then, as is an incomplete chunk.
+    #[must_use]
+    pub fn missing_canon_line(&self) -> Option<String> {
+        (self.missing_canon_fields > 0).then(|| {
+            let ids: Vec<String> = self
+                .missing_canon_field_ids
+                .iter()
+                .map(ToString::to_string)
+                .collect();
+            format!(
+                "ERROR: {} middle-out fields are recorded as searched but their canon row is missing {}; reset them (see the operator notes).",
+                self.missing_canon_fields,
+                listed(self.missing_canon_fields, &ids, ", ")
+            )
+        })
     }
 }
 
@@ -473,6 +457,138 @@ struct FindingIds {
     n: i64,
     #[diesel(sql_type = Array<BigInt>)]
     ids: Vec<i64>,
+}
+
+#[derive(QueryableByName)]
+struct CountRow {
+    #[diesel(sql_type = BigInt)]
+    n: i64,
+}
+
+/// Read the standing totals: fields with a disagreeing check (the partial
+/// index `idx_midout_submissions_disagree`), submissions with nice numbers
+/// (`idx_midout_submissions_numbers`), and searched fields without their
+/// canon row (one pass over the searched fields).
+pub fn midout_totals(conn: &mut PgConnection) -> Result<MidoutTotals> {
+    let disagree: CountRow = diesel::sql_query(
+        "SELECT COUNT(DISTINCT field_id) AS n FROM midout_submissions WHERE matches_canon = false",
+    )
+    .get_result(conn)
+    .map_err(|e| anyhow!("{e}"))?;
+    let numbers: CountRow =
+        diesel::sql_query("SELECT COUNT(*) AS n FROM midout_submissions WHERE numbers <> '[]'")
+            .get_result(conn)
+            .map_err(|e| anyhow!("{e}"))?;
+    let missing: FindingIds = diesel::sql_query(format!(
+        "SELECT COUNT(*) AS n, COALESCE((array_agg(id ORDER BY id))[1:{FINDINGS_LISTED}], '{{}}') AS ids
+         FROM midout_fields f
+         WHERE f.check_level >= 1
+           AND NOT EXISTS (SELECT 1 FROM midout_submissions s WHERE s.id = f.canon_submission_id)"
+    ))
+    .get_result(conn)
+    .map_err(|e| anyhow!("{e}"))?;
+    Ok(MidoutTotals {
+        disagreeing_fields: disagree.n,
+        numbers_submissions: numbers.n,
+        missing_canon_fields: missing.n,
+        missing_canon_field_ids: missing.ids,
+    })
+}
+
+/// The findings of the submissions a run has not reported before: those
+/// with ids in `(after, up_to]`. See [`report_new_midout_findings`].
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct NewMidoutFindings {
+    pub after: i64,
+    pub up_to: i64,
+    /// Checks that disagree with their canon: how many, and the first
+    /// [`FINDINGS_LISTED`] as `(submission id, base, field id, the field's
+    /// canon submission id)`.
+    pub disagreements: i64,
+    pub disagreement_list: Vec<(i64, i32, i64, Option<i64>)>,
+    /// Submissions that report nice numbers: how many, and the first
+    /// [`FINDINGS_LISTED`] as `(submission id, base, field id, numbers as
+    /// stored)`. The API refuses more than 64 numbers in a submission.
+    pub numbers: i64,
+    pub numbers_list: Vec<(i64, i32, i64, String)>,
+}
+
+impl NewMidoutFindings {
+    /// The ERROR line for new disagreements and the WARN line for new nice
+    /// numbers, each only when there is one; nothing else.
+    #[must_use]
+    pub fn lines(&self) -> Vec<String> {
+        let scope = format!("submissions {} through {}", self.after + 1, self.up_to);
+        let mut lines = Vec::new();
+        if self.disagreements > 0 {
+            let items: Vec<String> = self
+                .disagreement_list
+                .iter()
+                .map(|(s, b, f, c)| {
+                    let canon = c.map_or_else(|| "none".to_string(), |c| c.to_string());
+                    format!("submission {s} (base {b}, field {f}, canon {canon})")
+                })
+                .collect();
+            lines.push(format!(
+                "ERROR: Middle-out, new since the last report ({scope}): {} checks disagree with their canon {}.",
+                self.disagreements,
+                listed(self.disagreements, &items, "; ")
+            ));
+        }
+        if self.numbers > 0 {
+            let items: Vec<String> = self
+                .numbers_list
+                .iter()
+                .map(|(s, b, f, n)| format!("submission {s} (base {b}, field {f}): {n}"))
+                .collect();
+            lines.push(format!(
+                "WARN: Middle-out, new since the last report ({scope}): {} submissions report nice numbers {}.",
+                self.numbers,
+                listed(self.numbers, &items, "; ")
+            ));
+        }
+        lines
+    }
+}
+
+/// The highest middle-out submission id below which every id is settled
+/// (its transaction committed or rolled back), or `None` when that could
+/// not be read within 2 s.
+///
+/// An id is taken from the sequence by the `INSERT`, which holds `ROW
+/// EXCLUSIVE` on `midout_submissions` until its transaction ends. `SHARE`
+/// waits for every such transaction, so the maximum read under it has no
+/// lower id still to commit, and a report up to it never passes over a
+/// submission that appears later. The lock is held only for that read (a
+/// submission waits for it at most as long as the longest submission in
+/// flight). An idle transaction holding the table (an operator's session)
+/// would make this wait, and every submission queue behind it, so it gives
+/// up after 2 s: the findings are then reported by the next run.
+pub fn midout_findings_watermark(conn: &mut PgConnection) -> Result<Option<i64>> {
+    let read = conn.transaction::<_, diesel::result::Error, _>(|conn| {
+        conn.batch_execute(
+            "SET LOCAL lock_timeout = '2s'; LOCK TABLE midout_submissions IN SHARE MODE",
+        )?;
+        diesel::sql_query("SELECT COALESCE(MAX(id), 0) AS id FROM midout_submissions")
+            .get_result::<IdRow>(conn)
+    });
+    match read {
+        Ok(row) => Ok(Some(row.id)),
+        Err(e) if e.to_string().contains("lock timeout") => Ok(None),
+        Err(e) => Err(anyhow!("{e}")),
+    }
+}
+
+#[derive(QueryableByName)]
+struct DisagreementRow {
+    #[diesel(sql_type = BigInt)]
+    id: i64,
+    #[diesel(sql_type = Integer)]
+    base_id: i32,
+    #[diesel(sql_type = BigInt)]
+    field_id: i64,
+    #[diesel(sql_type = diesel::sql_types::Nullable<BigInt>)]
+    canon: Option<i64>,
 }
 
 #[derive(QueryableByName)]
@@ -487,40 +603,94 @@ struct NumbersRow {
     numbers: String,
 }
 
-/// Read the findings: fields with a disagreeing check (the partial index
-/// `idx_midout_submissions_disagree`), submissions with nice numbers
-/// (`idx_midout_submissions_numbers`), and searched fields without their
-/// canon row (one pass over the searched fields).
-pub fn midout_findings(conn: &mut PgConnection) -> Result<MidoutFindings> {
-    let disagree: FindingIds = diesel::sql_query(format!(
-        "SELECT COUNT(*) AS n, COALESCE((array_agg(field_id ORDER BY field_id))[1:{FINDINGS_LISTED}], '{{}}') AS ids
-         FROM (SELECT DISTINCT field_id FROM midout_submissions WHERE matches_canon = false) d"
-    ))
-    .get_result(conn)
-    .map_err(|e| anyhow!("{e}"))?;
-    let numbers = diesel::sql_query(
-        "SELECT s.id, f.base_id, s.field_id, s.numbers::text AS numbers
-         FROM midout_submissions s JOIN midout_fields f ON f.id = s.field_id
-         WHERE s.numbers <> '[]' ORDER BY s.id",
-    )
-    .load::<NumbersRow>(conn)
-    .map_err(|e| anyhow!("{e}"))?
-    .into_iter()
-    .map(|r| (r.id, r.base_id, r.field_id, r.numbers))
-    .collect();
-    let missing: FindingIds = diesel::sql_query(format!(
-        "SELECT COUNT(*) AS n, COALESCE((array_agg(id ORDER BY id))[1:{FINDINGS_LISTED}], '{{}}') AS ids
-         FROM midout_fields f
-         WHERE f.check_level >= 1
-           AND NOT EXISTS (SELECT 1 FROM midout_submissions s WHERE s.id = f.canon_submission_id)"
-    ))
-    .get_result(conn)
-    .map_err(|e| anyhow!("{e}"))?;
-    Ok(MidoutFindings {
-        disagreeing_fields: disagree.n,
-        disagreeing_field_ids: disagree.ids,
-        numbers,
-        missing_canon_fields: missing.n,
-        missing_canon_field_ids: missing.ids,
+/// Report the findings of the submissions not reported before, once.
+///
+/// The cursor is `midout_job_state.last_reported_submission_id`: the
+/// highest submission id whose findings a run has reported. It is not the
+/// credit cursor `last_submission_id`, which stays
+/// [`WATERMARK_SAFETY_MARGIN`](super::job_state::WATERMARK_SAFETY_MARGIN)
+/// ids behind the newest submission, so a run's window above it holds the
+/// same submissions again run after run.
+///
+/// In one transaction: lock the cursor, read the disagreeing checks and
+/// the submissions with nice numbers with ids in `(cursor, up_to]`, hand
+/// them to `report` (which prints them), then move the cursor to `up_to`.
+/// `up_to` comes from [`midout_findings_watermark`]. A run that fails
+/// before the commit (in `report` or after it) leaves the cursor where it
+/// was, so the next run reports the same findings again: each is reported
+/// at least once. Returns what was reported.
+pub fn report_new_midout_findings(
+    conn: &mut PgConnection,
+    up_to: i64,
+    report: impl FnOnce(&NewMidoutFindings) -> Result<()>,
+) -> Result<NewMidoutFindings> {
+    conn.transaction::<_, anyhow::Error, _>(|conn| {
+        let after = diesel::sql_query(
+            "SELECT last_reported_submission_id AS id FROM midout_job_state WHERE id = 1 FOR UPDATE",
+        )
+        .get_result::<IdRow>(conn)
+        .optional()?
+        .ok_or_else(|| {
+            anyhow!(
+                "midout_job_state has no row with id = 1; apply schema/migrations/2026-12-02_midout.sql"
+            )
+        })?
+        .id;
+        let mut new = NewMidoutFindings {
+            after,
+            up_to: up_to.max(after),
+            ..NewMidoutFindings::default()
+        };
+        if up_to > after {
+            let n: CountRow = diesel::sql_query(
+                "SELECT COUNT(*) AS n FROM midout_submissions
+                 WHERE id > $1 AND id <= $2 AND matches_canon = false",
+            )
+            .bind::<BigInt, _>(after)
+            .bind::<BigInt, _>(up_to)
+            .get_result(conn)?;
+            new.disagreements = n.n;
+            new.disagreement_list = diesel::sql_query(format!(
+                "SELECT s.id, f.base_id, s.field_id, f.canon_submission_id AS canon
+                 FROM midout_submissions s JOIN midout_fields f ON f.id = s.field_id
+                 WHERE s.id > $1 AND s.id <= $2 AND s.matches_canon = false
+                 ORDER BY s.id LIMIT {FINDINGS_LISTED}"
+            ))
+            .bind::<BigInt, _>(after)
+            .bind::<BigInt, _>(up_to)
+            .load::<DisagreementRow>(conn)?
+            .into_iter()
+            .map(|r| (r.id, r.base_id, r.field_id, r.canon))
+            .collect();
+            let n: CountRow = diesel::sql_query(
+                "SELECT COUNT(*) AS n FROM midout_submissions
+                 WHERE id > $1 AND id <= $2 AND numbers <> '[]'",
+            )
+            .bind::<BigInt, _>(after)
+            .bind::<BigInt, _>(up_to)
+            .get_result(conn)?;
+            new.numbers = n.n;
+            new.numbers_list = diesel::sql_query(format!(
+                "SELECT s.id, f.base_id, s.field_id, s.numbers::text AS numbers
+                 FROM midout_submissions s JOIN midout_fields f ON f.id = s.field_id
+                 WHERE s.id > $1 AND s.id <= $2 AND s.numbers <> '[]'
+                 ORDER BY s.id LIMIT {FINDINGS_LISTED}"
+            ))
+            .bind::<BigInt, _>(after)
+            .bind::<BigInt, _>(up_to)
+            .load::<NumbersRow>(conn)?
+            .into_iter()
+            .map(|r| (r.id, r.base_id, r.field_id, r.numbers))
+            .collect();
+        }
+        report(&new)?;
+        if up_to > after {
+            diesel::sql_query(
+                "UPDATE midout_job_state SET last_reported_submission_id = $1 WHERE id = 1",
+            )
+            .bind::<BigInt, _>(up_to)
+            .execute(conn)?;
+        }
+        Ok(new)
     })
 }

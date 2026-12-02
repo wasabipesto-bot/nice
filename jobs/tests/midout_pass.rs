@@ -63,8 +63,23 @@ fn run_jobs(url: &str, full: bool) -> String {
     format!("{stdout}{stderr}")
 }
 
-/// The summary line of the middle-out findings with no finding.
-const NO_FINDINGS: &str = "\nMiddle-out findings: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 0 searched fields whose canon row is missing.\n";
+/// The line of the middle-out totals with no finding.
+const NO_FINDINGS: &str = "\nMiddle-out totals: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 0 searched fields whose canon row is missing.\n";
+
+/// Run the jobs binary incrementally and expect it to fail; its output.
+fn run_jobs_failing(url: &str) -> String {
+    let out = Command::new(env!("CARGO_BIN_EXE_nice_jobs"))
+        .env("DATABASE_URL", url)
+        .output()
+        .expect("run nice_jobs");
+    let stdout = String::from_utf8_lossy(&out.stdout).to_string();
+    let stderr = String::from_utf8_lossy(&out.stderr).to_string();
+    assert!(
+        !out.status.success(),
+        "nice_jobs succeeded:\n{stdout}\n{stderr}"
+    );
+    format!("{stdout}{stderr}")
+}
 
 /// On a schema without the middle-out tables (a copy of the n-range tables
 /// in a schema of its own, reached through `search_path`), both runs do the
@@ -239,7 +254,7 @@ fn reset(conn: &mut PgConnection) {
     );
     exec(
         conn,
-        "UPDATE midout_job_state SET last_submission_id = 0 WHERE id = 1",
+        "UPDATE midout_job_state SET last_submission_id = 0, last_reported_submission_id = 0 WHERE id = 1",
     );
     exec(
         conn,
@@ -437,38 +452,102 @@ fn midout_pass_of_the_jobs_binary() {
     assert_ne!(snapshot(conn).midout_chunks, reference_chunks(conn));
     let out = run_jobs(&url, true);
     check_state(conn);
-    // That field has no canon: the summary says so, at ERROR.
+    // That field has no canon: in the totals, and at ERROR on every run
+    // until it is reset.
     assert!(
         out.contains(
-            "\nERROR: Middle-out findings: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 1 searched fields whose canon row is missing [18000].\n"
+            "\nMiddle-out totals: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 1 searched fields whose canon row is missing.\n"
         ),
         "{out}"
     );
+    let missing = "\nERROR: 1 middle-out fields are recorded as searched but their canon row is missing [18000]; reset them (see the operator notes).\n";
+    assert!(out.contains(missing), "{out}");
+    assert!(run_jobs(&url, false).contains(missing));
 
-    // A check that disagrees and a submission with a nice number.
+    // A check that disagrees and a submission with a nice number, new:
+    // reported by the next run, at ERROR and WARN, and by no later run;
+    // the totals count them on every run.
+    submit(conn, 2_001, 2_002);
+    assert_eq!(max_midout_id(conn), 16_002);
     exec(
         conn,
-        "UPDATE midout_submissions SET matches_canon = false WHERE id = 12500",
+        "UPDATE midout_submissions SET matches_canon = false WHERE id = 16001",
     );
     exec(
         conn,
-        "UPDATE midout_submissions SET numbers = '[\"123\"]' WHERE id = 5",
+        "UPDATE midout_submissions SET numbers = '[\"123\"]' WHERE id = 16002",
     );
-    let field = count(
+    let canon = count(
         conn,
-        "SELECT field_id AS n FROM midout_submissions WHERE id = 12500",
+        "SELECT canon_submission_id AS n FROM midout_fields WHERE id = 2001",
     );
-    let field_5 = count(
-        conn,
-        "SELECT field_id AS n FROM midout_submissions WHERE id = 5",
+    let error = format!(
+        "\nERROR: Middle-out, new since the last report (submissions 16001 through 16002): 1 checks disagree with their canon [submission 16001 (base 64, field 2001, canon {canon})].\n"
     );
+    let warn = "\nWARN: Middle-out, new since the last report (submissions 16001 through 16002): 1 submissions report nice numbers [submission 16002 (base 64, field 2002): [\"123\"]].\n";
+    let totals = "\nMiddle-out totals: 1 fields whose check disagrees with the canon; 1 submissions with nice numbers; 1 searched fields whose canon row is missing.\n";
     let out = run_jobs(&url, false);
     assert!(
-        out.contains(&format!(
-            "\nERROR: Middle-out findings: 1 fields whose check disagrees with the canon [{field}]; 1 submissions with nice numbers [submission 5 (base 64, field {field_5}): [\"123\"]]; 1 searched fields whose canon row is missing [18000].\n"
-        )),
+        out.contains(&error) && out.contains(warn) && out.contains(totals),
         "{out}"
     );
+    assert!(
+        out.contains("\nMiddle-out findings reported through submission 16002.\n"),
+        "{out}"
+    );
+    let out = run_jobs(&url, false);
+    assert!(!out.contains("new since the last report"), "{out}");
+    assert!(out.contains(totals), "{out}");
+    let out = run_jobs(&url, true);
+    assert!(!out.contains("new since the last report"), "{out}");
+
+    // A run that crashes before it commits the findings cursor (a trigger
+    // refuses to move it): the next run reports the number again, the one
+    // after does not.
+    submit(conn, 2_003, 2_003);
+    exec(
+        conn,
+        "UPDATE midout_submissions SET numbers = '[\"124\"]' WHERE id = 16003",
+    );
+    conn.batch_execute(
+        "CREATE FUNCTION test_crash_before_report_commit() RETURNS trigger AS $$
+         BEGIN
+           IF NEW.last_reported_submission_id <> OLD.last_reported_submission_id THEN
+             RAISE EXCEPTION 'test: the run crashes before its findings commit';
+           END IF;
+           RETURN NEW;
+         END $$ LANGUAGE plpgsql;
+         CREATE TRIGGER test_crash_before_report_commit BEFORE UPDATE ON midout_job_state
+           FOR EACH ROW EXECUTE FUNCTION test_crash_before_report_commit();",
+    )
+    .unwrap();
+    let new_number = "\nWARN: Middle-out, new since the last report (submissions 16003 through 16003): 1 submissions report nice numbers [submission 16003 (base 64, field 2003): [\"124\"]].\n";
+    let crashed = run_jobs_failing(&url);
+    assert!(
+        crashed.contains("the run crashes before its findings commit"),
+        "{crashed}"
+    );
+    conn.batch_execute(
+        "DROP TRIGGER test_crash_before_report_commit ON midout_job_state;
+         DROP FUNCTION test_crash_before_report_commit();",
+    )
+    .unwrap();
+    assert_eq!(
+        count(
+            conn,
+            "SELECT last_reported_submission_id AS n FROM midout_job_state WHERE id = 1"
+        ),
+        16_002
+    );
+    let out = run_jobs(&url, false);
+    assert!(out.contains(new_number), "{out}");
+    let out = run_jobs(&url, false);
+    assert!(!out.contains("new since the last report"), "{out}");
+    exec(
+        conn,
+        "UPDATE midout_fields SET check_level = 0 WHERE id = 18000",
+    );
+    run_jobs(&url, true);
 
     // Chunk 5 without its fields: an ERROR line, the chunk not searched,
     // found by an incremental run though no submission points at it.

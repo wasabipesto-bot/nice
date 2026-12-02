@@ -90,6 +90,7 @@ table! {
     midout_job_state (id) {
         id -> Integer,
         last_submission_id -> BigInt,
+        last_reported_submission_id -> BigInt,
     }
 }
 

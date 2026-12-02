@@ -471,7 +471,7 @@ fn main() {
 /// The middle-out pass's progress: recompute the chunks of every submission
 /// since the credit cursor (every chunk under `--full`) and every chunk
 /// without fields; an ERROR line for each chunk whose fields do not hold its
-/// range; then the summary of the middle-out findings.
+/// range; then the middle-out totals and the findings not reported before.
 fn midout_progress(
     conn: &mut db_util::PgConnection,
     full: bool,
@@ -515,11 +515,36 @@ fn midout_progress(
         "{scope}: {} chunks recomputed, {} updated, {} bases updated.",
         progress.chunks_recomputed, progress.chunks_updated, progress.bases_updated
     );
-    let findings = db_util::midout_jobs::midout_findings(conn).unwrap();
-    if findings.level().is_some() {
-        eprintln!("{}", findings.summary());
-    } else {
-        println!("{}", findings.summary());
+    // The standing totals, every run; a missing canon row at ERROR until
+    // an operator resets the field.
+    let totals = db_util::midout_jobs::midout_totals(conn).unwrap();
+    println!("{}", totals.summary());
+    if let Some(line) = totals.missing_canon_line() {
+        eprintln!("{line}");
+    }
+    // Disagreements and nice numbers at ERROR/WARN once: only those of
+    // submissions above the findings cursor
+    // (`midout_job_state.last_reported_submission_id`, not the credit
+    // cursor), which moves in the same transaction after they are printed.
+    match db_util::midout_jobs::midout_findings_watermark(conn).unwrap() {
+        None => eprintln!(
+            "WARN: the middle-out findings were not read: another session held midout_submissions for 2 s; the next run reports them."
+        ),
+        Some(up_to) => {
+            let new = db_util::midout_jobs::report_new_midout_findings(conn, up_to, |new| {
+                for line in new.lines() {
+                    eprintln!("{line}");
+                }
+                Ok(())
+            })
+            .unwrap();
+            if new.up_to > new.after {
+                println!(
+                    "Middle-out findings reported through submission {}.",
+                    new.up_to
+                );
+            }
+        }
     }
     progress
 }

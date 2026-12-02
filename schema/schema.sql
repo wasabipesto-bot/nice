@@ -258,9 +258,10 @@ CREATE TABLE IF NOT EXISTS midout_submissions (
 );
 CREATE TABLE IF NOT EXISTS midout_job_state (
     id INTEGER PRIMARY KEY CHECK (id = 1),
-    last_submission_id BIGINT NOT NULL
+    last_submission_id BIGINT NOT NULL,
+    last_reported_submission_id BIGINT NOT NULL DEFAULT 0
 );
-INSERT INTO midout_job_state VALUES (1, 0) ON CONFLICT (id) DO NOTHING;
+INSERT INTO midout_job_state VALUES (1, 0, 0) ON CONFLICT (id) DO NOTHING;
 
 CREATE INDEX IF NOT EXISTS idx_midout_fields_cl0 ON midout_fields(base_id, id) WHERE check_level = 0;
 CREATE INDEX IF NOT EXISTS idx_midout_fields_chunk ON midout_fields(chunk_id);

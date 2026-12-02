@@ -19,8 +19,9 @@ use diesel::sql_query;
 use nice_common::db_util::cache::rebuild_search_totals;
 use nice_common::db_util::midout::insert_midout_base_rows;
 use nice_common::db_util::midout_jobs::{
-    IncompleteChunk, MidoutFindings, all_midout_chunks, chunks_with_new_midout_submissions,
-    chunks_without_fields, midout_findings, midout_tables_present, recompute_midout_chunks,
+    IncompleteChunk, MidoutTotals, NewMidoutFindings, all_midout_chunks,
+    chunks_with_new_midout_submissions, chunks_without_fields, midout_findings_watermark,
+    midout_tables_present, midout_totals, recompute_midout_chunks, report_new_midout_findings,
     update_midout_totals,
 };
 use nice_common::midout::coord::{Coord, pow};
@@ -61,7 +62,7 @@ fn reset(conn: &mut PgConnection) {
     );
     exec(
         conn,
-        "UPDATE midout_job_state SET last_submission_id = 0 WHERE id = 1",
+        "UPDATE midout_job_state SET last_submission_id = 0, last_reported_submission_id = 0 WHERE id = 1",
     );
 }
 
@@ -545,70 +546,502 @@ fn incomplete_chunks_are_not_searched(conn: &mut PgConnection) {
     assert!(chunks_and_base(conn).contains("\n3 4 4 0\n"));
 }
 
-/// The findings over the whole tables: none on a clean base; then a
-/// disagreeing check, a submission with numbers and a missing canon.
+/// Report the findings above the cursor up to the watermark, collecting
+/// the lines `report` is given; `fail` makes `report` fail (a run that
+/// crashes before its commit).
+fn report(conn: &mut PgConnection, fail: bool) -> (anyhow::Result<NewMidoutFindings>, Vec<String>) {
+    let up_to = midout_findings_watermark(conn).unwrap().unwrap();
+    let mut lines = Vec::new();
+    let r = report_new_midout_findings(conn, up_to, |new| {
+        lines = new.lines();
+        if fail {
+            anyhow::bail!("a crash before the commit");
+        }
+        Ok(())
+    });
+    (r, lines)
+}
+
+fn reported_cursor(conn: &mut PgConnection) -> i64 {
+    count(
+        conn,
+        "SELECT last_reported_submission_id AS n FROM midout_job_state WHERE id = 1",
+    )
+}
+
+/// The standing totals over the whole tables, and the findings reported
+/// once: a disagreement and a nice number are reported by the first run
+/// that sees them and by no later one; a run that fails before its commit
+/// leaves them to the next. A missing canon is a state, in the totals and
+/// its ERROR line until the field is reset.
 fn findings_of_the_tables(conn: &mut PgConnection) {
     base_10_with_submissions(conn);
-    let f = midout_findings(conn).unwrap();
-    assert_eq!(f, MidoutFindings::default());
-    assert_eq!(f.level(), None);
+    let t = midout_totals(conn).unwrap();
+    assert_eq!(t, MidoutTotals::default());
+    assert_eq!(t.missing_canon_line(), None);
     assert_eq!(
-        f.summary(),
-        "Middle-out findings: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 0 searched fields whose canon row is missing."
+        t.summary(),
+        "Middle-out totals: 0 fields whose check disagrees with the canon; 0 submissions with nice numbers; 0 searched fields whose canon row is missing."
     );
+    // the first report covers submissions 1..=40 and finds nothing
+    let (r, lines) = report(conn, false);
+    let r = r.unwrap();
+    assert_eq!(
+        (r.after, r.up_to, r.disagreements, r.numbers),
+        (0, 40, 0, 0)
+    );
+    assert!(lines.is_empty());
+    assert_eq!(reported_cursor(conn), 40);
+
+    // numbers on two old submissions (below the cursor): in the totals,
+    // not reported as new
     exec(
         conn,
         "UPDATE midout_submissions SET numbers = '[\"69\"]' WHERE id IN (10, 20)",
     );
-    let f = midout_findings(conn).unwrap();
-    assert_eq!(f.level(), Some("WARN"));
-    assert_eq!(
-        f.summary(),
-        "WARN: Middle-out findings: 0 fields whose check disagrees with the canon; 2 submissions with nice numbers \
-         [submission 10 (base 10, field 10): [\"69\"]; submission 20 (base 10, field 10): [\"69\"]]; \
-         0 searched fields whose canon row is missing."
+    assert_eq!(midout_totals(conn).unwrap().numbers_submissions, 2);
+    let (r, lines) = report(conn, false);
+    assert_eq!((r.unwrap().up_to, lines.len()), (40, 0));
+
+    // new submissions 41..=44: 41 and 43 disagree, 42 and 43 report numbers
+    exec(
+        conn,
+        "INSERT INTO midout_claims (field_id, user_ip) SELECT g, 'x' FROM generate_series(2, 5) g",
     );
-    // checks of fields 2 and 3 disagree (twice on field 3); field 4's canon
-    // is deleted, field 6 has no canon id
+    exec(
+        conn,
+        "INSERT INTO midout_submissions (claim_id, field_id, elapsed_secs, username, user_ip,
+             client_version, shape, survivors, checked, slices, matches_canon, numbers)
+         SELECT c.id, c.field_id, 1, 'late', 'x', 'v', '0,2', 0, 0, 1,
+                c.field_id NOT IN (2, 4),
+                CASE WHEN c.field_id IN (3, 4) THEN '[\"69\"]'::jsonb ELSE '[]' END
+         FROM midout_claims c WHERE c.id > 1000000000000039 ORDER BY c.id",
+    );
+    let expected_error = "ERROR: Middle-out, new since the last report (submissions 41 through 44): \
+         2 checks disagree with their canon [submission 41 (base 10, field 2, canon 2); \
+         submission 43 (base 10, field 4, canon 4)].";
+    let expected_warn = "WARN: Middle-out, new since the last report (submissions 41 through 44): \
+         2 submissions report nice numbers [submission 42 (base 10, field 3): [\"69\"]; \
+         submission 43 (base 10, field 4): [\"69\"]].";
+    // a run that fails before its commit printed them, and the cursor
+    // stays: the next run reports them again, the one after does not
+    let (r, lines) = report(conn, true);
+    assert!(r.is_err());
+    assert_eq!(lines, [expected_error, expected_warn]);
+    assert_eq!(reported_cursor(conn), 40);
+    let (r, lines) = report(conn, false);
+    let r = r.unwrap();
+    assert_eq!(
+        (r.after, r.up_to, r.disagreements, r.numbers),
+        (40, 44, 2, 2)
+    );
+    assert_eq!(lines, [expected_error, expected_warn]);
+    assert_eq!(reported_cursor(conn), 44);
+    let (r, lines) = report(conn, false);
+    assert_eq!((r.unwrap().up_to, lines.len()), (44, 0));
+    let t = midout_totals(conn).unwrap();
+    assert_eq!(
+        (t.disagreeing_fields, t.numbers_submissions),
+        (2, 4),
+        "{t:?}"
+    );
+
+    // past 20 items a list ends with "..."
+    exec(
+        conn,
+        "INSERT INTO midout_claims (field_id, user_ip) SELECT 1 + g % 10, 'x' FROM generate_series(1, 25) g",
+    );
+    exec(
+        conn,
+        "INSERT INTO midout_submissions (claim_id, field_id, elapsed_secs, username, user_ip,
+             client_version, shape, survivors, checked, slices, matches_canon)
+         SELECT c.id, c.field_id, 1, 'late', 'x', 'v', '0,2', 0, 0, 1, false
+         FROM midout_claims c WHERE c.id > 1000000000000043 ORDER BY c.id",
+    );
+    let (r, lines) = report(conn, false);
+    assert_eq!(r.unwrap().disagreements, 25);
+    assert_eq!(lines.len(), 1);
+    assert!(lines[0].ends_with(", ...]."), "{}", lines[0]);
+    assert_eq!(lines[0].matches("submission ").count(), 20, "{}", lines[0]);
+
+    // a missing canon: field 4's canon deleted, field 6 without a canon id
     conn.batch_execute(
-        "UPDATE midout_submissions SET matches_canon = false WHERE id IN (12, 13, 23);
-         UPDATE midout_fields SET canon_submission_id = NULL WHERE id = 6;
+        "UPDATE midout_fields SET canon_submission_id = NULL WHERE id = 6;
          DELETE FROM midout_submissions WHERE id = 4",
     )
     .unwrap();
-    let f = midout_findings(conn).unwrap();
-    assert_eq!(f.level(), Some("ERROR"));
+    let t = midout_totals(conn).unwrap();
     assert_eq!(
-        (f.disagreeing_fields, f.disagreeing_field_ids.clone()),
-        (2, vec![2, 3])
-    );
-    assert_eq!(
-        (f.missing_canon_fields, f.missing_canon_field_ids.clone()),
+        (t.missing_canon_fields, t.missing_canon_field_ids.clone()),
         (2, vec![4, 6])
     );
-    assert!(
-        f.summary().starts_with(
-            "ERROR: Middle-out findings: 2 fields whose check disagrees with the canon [2, 3]; 2 submissions"
-        ),
-        "{}",
-        f.summary()
+    assert_eq!(
+        t.missing_canon_line().unwrap(),
+        "ERROR: 2 middle-out fields are recorded as searched but their canon row is missing [4, 6]; reset them (see the operator notes)."
     );
-    assert!(
-        f.summary()
-            .ends_with("; 2 searched fields whose canon row is missing [4, 6]."),
-        "{}",
-        f.summary()
-    );
-    // past 20 ids the list ends with "..."
+    // reset (the notes' recipe): gone from the line
     exec(
         conn,
-        "INSERT INTO midout_fields (base_id, coordinate, chunk_id, v_start, v_size, n_count, check_level)
-         SELECT 10, 'midout:0,1,0', 1, 1000 + g, 1, 1, 1 FROM generate_series(1, 25) g",
+        "UPDATE midout_fields SET check_level = 0, canon_submission_id = NULL, last_claim_time = NULL WHERE id IN (4, 6)",
     );
-    let f = midout_findings(conn).unwrap();
-    assert_eq!(f.missing_canon_fields, 27);
-    assert_eq!(f.missing_canon_field_ids.len(), 20);
-    assert!(f.summary().ends_with(", ...]."), "{}", f.summary());
+    assert_eq!(midout_totals(conn).unwrap().missing_canon_line(), None);
+    assert!(midout_tables_present(conn).unwrap());
+}
+
+/// The findings' watermark waits for a submission in flight, and gives up
+/// (`None`) after 2 s while another session holds the table.
+fn findings_watermark_waits_for_inserts(url: &str, conn: &mut PgConnection) {
+    base_10_with_submissions(conn);
+    assert_eq!(midout_findings_watermark(conn).unwrap(), Some(40));
+    let mut other = PgConnection::establish(url).unwrap();
+    other
+        .batch_execute(
+            "BEGIN;
+             INSERT INTO midout_claims (field_id, user_ip) VALUES (1, 'x');
+             INSERT INTO midout_submissions (claim_id, field_id, elapsed_secs, username, user_ip,
+                 client_version, shape, survivors, checked, slices)
+             SELECT MAX(id), 1, 1, 'u', 'x', 'v', '0,2', 0, 0, 1 FROM midout_claims;",
+        )
+        .unwrap();
+    let started = std::time::Instant::now();
+    assert_eq!(midout_findings_watermark(conn).unwrap(), None);
+    assert!(started.elapsed() >= std::time::Duration::from_secs(2));
+    let waiter = {
+        let url = url.to_string();
+        std::thread::spawn(move || {
+            let mut c = PgConnection::establish(&url).unwrap();
+            midout_findings_watermark(&mut c).unwrap()
+        })
+    };
+    std::thread::sleep(std::time::Duration::from_millis(500));
+    other.batch_execute("COMMIT").unwrap();
+    assert_eq!(waiter.join().unwrap(), Some(41));
+}
+
+/// What `just jobs-full` does to the middle-out tables: every chunk
+/// recomputed, the daily totals rebuilt.
+fn jobs_full(conn: &mut PgConnection) {
+    let chunks = all_midout_chunks(conn).unwrap();
+    recompute_midout_chunks(conn, &chunks).unwrap();
+    rebuild_search_totals(conn, 0).unwrap();
+}
+
+/// The SQL block of the operator notes that contains `key` (a block is a
+/// run of lines indented by five spaces), with B, F and V replaced.
+fn recipe(key: &str, b: u32, f: i64) -> String {
+    let mut blocks: Vec<String> = Vec::new();
+    let mut current = String::new();
+    for line in nice_common::midout::OPERATOR_NOTES.lines() {
+        if line.starts_with("     ") {
+            current.push_str(line);
+            current.push('\n');
+        } else if !current.is_empty() {
+            blocks.push(std::mem::take(&mut current));
+        }
+    }
+    let found: Vec<&String> = blocks.iter().filter(|x| x.contains(key)).collect();
+    assert_eq!(found.len(), 1, "one block of the notes with {key:?}");
+    let sql = found[0]
+        .replace("= B", &format!("= {b}"))
+        .replace("= F", &format!("= {f}"))
+        .replace("'V'", "'v-bad'");
+    assert!(!sql.contains("= B") && !sql.contains("= F"), "{sql}");
+    sql
+}
+
+/// A body for a claim, as a client that found nothing would send it.
+fn loop_body(
+    claim: &nice_common::db_util::midout::MidoutClaimRecord,
+    field: &nice_common::db_util::midout::MidoutFieldRecord,
+    version: &str,
+) -> nice_common::midout::validate::SubmissionBody {
+    use nice_common::midout::validate::{parse_submission, slice_count};
+    let coord = field.row().coord().unwrap();
+    let shape = nice_common::midout::Shape::for_coord(&coord);
+    let slices = slice_count(&coord, shape, field.v_start, field.v_size).unwrap();
+    let v = serde_json::json!({
+        "claim_id": u64::try_from(claim.claim_id).unwrap(),
+        "username": "loop",
+        "client_version": version,
+        "field": {"base": field.base, "coordinate": field.coordinate,
+                  "v_start": field.v_start.to_string(), "v_size": field.v_size.to_string(),
+                  "range_size": field.n_count.to_string()},
+        "nice_numbers": [], "shape": format!("{},{}", shape.f0, shape.k),
+        "survivors": 0, "checked": 0, "slices": u64::try_from(slices).unwrap()
+    });
+    parse_submission(v.to_string().as_bytes()).unwrap()
+}
+
+/// A client loop on the server's own claim and submit (the functions the
+/// endpoints call): claim one field ahead, submit the one before, every
+/// ninth claim abandoned (left outstanding), 15 ms a turn. Returns how many
+/// it recorded and every error that is not one an undo causes (a claim
+/// deleted under it: 404; a write refused by the foreign keys: 503).
+fn client_loop(
+    url: String,
+    version: &'static str,
+    stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+) -> (usize, Vec<String>) {
+    use nice_common::db_util::midout::{MidoutSubmitError, submit_midout, try_claim_midout_field};
+    let mut conn = PgConnection::establish(&url).unwrap();
+    let (mut recorded, mut unexpected, mut held, mut turn) = (0, Vec::new(), Vec::new(), 0u64);
+    while !stop.load(std::sync::atomic::Ordering::Relaxed) {
+        turn += 1;
+        let limit = chrono::Utc::now() - chrono::TimeDelta::hours(1);
+        let claimed = match try_claim_midout_field(&mut conn, limit, "loop") {
+            Ok(c) => c,
+            Err(e) => {
+                unexpected.push(format!("claim: {e}"));
+                None
+            }
+        };
+        let idle = claimed.is_none();
+        if let Some(c) = claimed
+            && turn % 9 != 0
+        {
+            held.push(c);
+        }
+        if held.len() > 1 || (idle && !held.is_empty()) {
+            let (claim, field) = held.remove(0);
+            match submit_midout(&mut conn, &loop_body(&claim, &field, version), "loop") {
+                Ok(_) => recorded += 1,
+                Err(MidoutSubmitError::UnknownClaim(_) | MidoutSubmitError::Database(_)) => {}
+                Err(e) => unexpected.push(format!("submit: {e}")),
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(15));
+    }
+    (recorded, unexpected)
+}
+
+fn base_counts(conn: &mut PgConnection, b: u32) -> String {
+    text(
+        conn,
+        &format!(
+            "SELECT format('fields %s searched %s open %s claims %s submissions %s',
+                 COUNT(*), COUNT(*) FILTER (WHERE check_level > 0),
+                 COUNT(*) FILTER (WHERE check_level = 0 AND last_claim_time IS DISTINCT FROM '9999-12-31'),
+                 (SELECT COUNT(*) FROM midout_claims c JOIN midout_fields f ON f.id = c.field_id WHERE f.base_id = {b}),
+                 (SELECT COUNT(*) FROM midout_submissions s JOIN midout_fields f ON f.id = s.field_id WHERE f.base_id = {b})) AS t
+             FROM midout_fields WHERE base_id = {b}"
+        ),
+    )
+}
+
+/// Wait (at most 20 s) until `sql` counts at least `n`.
+fn wait_for(conn: &mut PgConnection, sql: &str, n: i64) {
+    let started = std::time::Instant::now();
+    while count(conn, sql) < n {
+        assert!(
+            started.elapsed() < std::time::Duration::from_secs(20),
+            "waited for {sql}"
+        );
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+}
+
+/// An undo recipe run while clients run: one submission is in flight when
+/// it starts (it waits for that one), and one arrives while it holds the
+/// base's fields (that one waits for it, then fails: `Database`, then
+/// `UnknownClaim` once retried, as a client sees 503 then 404).
+fn undo_with_submissions_in_flight(
+    url: &str,
+    sql: &str,
+    before: (
+        nice_common::db_util::midout::MidoutClaimRecord,
+        nice_common::db_util::midout::MidoutFieldRecord,
+    ),
+    during: (
+        nice_common::db_util::midout::MidoutClaimRecord,
+        nice_common::db_util::midout::MidoutFieldRecord,
+    ),
+) {
+    use diesel::connection::{AnsiTransactionManager, TransactionManager};
+    use nice_common::db_util::midout::{MidoutSubmitError, submit_midout};
+    let millis = std::time::Duration::from_millis;
+    let mut first = PgConnection::establish(url).unwrap();
+    AnsiTransactionManager::begin_transaction(&mut first).unwrap();
+    submit_midout(&mut first, &loop_body(&before.0, &before.1, "v-good"), "x").unwrap();
+    let body = sql.replace("COMMIT;", "");
+    assert_ne!(body, sql);
+    let undo = {
+        let url = url.to_string();
+        std::thread::spawn(move || {
+            let mut c = PgConnection::establish(&url).unwrap();
+            c.batch_execute(&body).unwrap();
+            c
+        })
+    };
+    std::thread::sleep(millis(500));
+    assert!(
+        !undo.is_finished(),
+        "the undo waits for the submission in flight"
+    );
+    AnsiTransactionManager::commit_transaction(&mut first).unwrap();
+    let mut undo = undo.join().unwrap();
+    let late = {
+        let url = url.to_string();
+        std::thread::spawn(move || {
+            let mut c = PgConnection::establish(&url).unwrap();
+            let body = loop_body(&during.0, &during.1, "v-good");
+            let first = submit_midout(&mut c, &body, "x");
+            let retried = submit_midout(&mut c, &body, "x");
+            (first, retried)
+        })
+    };
+    std::thread::sleep(millis(500));
+    assert!(!late.is_finished(), "the submission waits for the undo");
+    undo.batch_execute("COMMIT").unwrap();
+    let (first, retried) = late.join().unwrap();
+    assert!(
+        matches!(first, Err(MidoutSubmitError::Database(_))),
+        "{first:?}"
+    );
+    assert!(
+        matches!(retried, Err(MidoutSubmitError::UnknownClaim(_))),
+        "{retried:?}"
+    );
+}
+
+/// Every SQL recipe of the operator notes, run as written on bases 25 and
+/// 30 while three client loops claim and submit (claims outstanding all
+/// along): reset a field, put a client version's fields back, close a
+/// base, undo 5, open it again, undo 4, undo 1 (rolled back). None fails
+/// on a foreign key; a closed base gets no claim; a submission in flight
+/// or arriving during an undo waits and is then refused.
+fn operator_notes_with_clients_running(url: &str, conn: &mut PgConnection) {
+    use nice_common::db_util::midout::try_claim_midout_field;
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let millis = std::time::Duration::from_millis;
+    reset(conn);
+    insert_midout_base_rows(conn, 25, "midout:1,3,1").unwrap();
+    insert_midout_base_rows(conn, 30, "midout:1,3,1").unwrap();
+    eprintln!("base 25: {}", base_counts(conn, 25));
+    eprintln!("base 30: {}", base_counts(conn, 30));
+    let stop = Arc::new(AtomicBool::new(false));
+    let clients: Vec<_> = ["v-good", "v-bad", "v-good"]
+        .into_iter()
+        .map(|v| {
+            let (url, stop) = (url.to_string(), stop.clone());
+            std::thread::spawn(move || client_loop(url, v, stop))
+        })
+        .collect();
+    let searched = |b: u32| {
+        format!("SELECT COUNT(*) AS n FROM midout_fields WHERE base_id = {b} AND check_level > 0")
+    };
+    wait_for(conn, &searched(25), 30);
+
+    // reset a field, then the jobs' --full
+    let f = count(
+        conn,
+        "SELECT MIN(id) AS n FROM midout_fields WHERE base_id = 25 AND check_level > 0",
+    );
+    conn.batch_execute(&recipe("WHERE id = F", 25, f)).unwrap();
+    jobs_full(conn);
+    // put back the fields of client version v-bad
+    let bad_before = count(
+        conn,
+        "SELECT COALESCE(MAX(id), 0) AS n FROM midout_submissions",
+    );
+    conn.batch_execute(&recipe("'V'", 25, f)).unwrap();
+    assert_eq!(
+        count(
+            conn,
+            &format!(
+                "SELECT COUNT(*) AS n FROM midout_fields f JOIN midout_submissions s
+                 ON s.id = f.canon_submission_id
+                 WHERE s.client_version = 'v-bad' AND s.id <= {bad_before}"
+            )
+        ),
+        0
+    );
+
+    // two claims on base 25 held by hand, then close it
+    let limit = || chrono::Utc::now() - chrono::TimeDelta::hours(1);
+    let take =
+        |conn: &mut PgConnection| try_claim_midout_field(conn, limit(), "x").unwrap().unwrap();
+    let (m1, m2) = (take(conn), take(conn));
+    assert_eq!((m1.1.base, m2.1.base), (25, 25));
+    conn.batch_execute(&recipe("SET last_claim_time = '9999-12-31'\n", 25, f))
+        .unwrap();
+    let closed_at = text(conn, "SELECT now()::text AS t");
+    wait_for(conn, &searched(30), 5);
+    std::thread::sleep(millis(300));
+    assert_eq!(
+        count(
+            conn,
+            &format!(
+                "SELECT COUNT(*) AS n FROM midout_claims c JOIN midout_fields f ON f.id = c.field_id
+                 WHERE f.base_id = 25 AND c.claim_time > '{closed_at}'"
+            )
+        ),
+        0
+    );
+    eprintln!("base 25 closed: {}", base_counts(conn, 25));
+
+    // undo 5 on base 25
+    let undo5 = recipe("last_claim_time = '9999-12-31' WHERE base_id = B", 25, f);
+    undo_with_submissions_in_flight(url, &undo5, m1, m2);
+    std::thread::sleep(millis(300));
+    let n = count(
+        conn,
+        "SELECT COUNT(*) AS n FROM midout_fields WHERE base_id = 25",
+    );
+    assert_eq!(
+        base_counts(conn, 25),
+        format!("fields {n} searched 0 open 0 claims 0 submissions 0")
+    );
+    jobs_full(conn);
+    assert_eq!(
+        text(
+            conn,
+            "SELECT format('%s %s', checked_niceonly, minimum_cl) AS t FROM bases WHERE id = 25"
+        ),
+        "0 0"
+    );
+
+    // undo 4 on base 30, after closing it: two claims held by hand first
+    let (m3, m4) = (take(conn), take(conn));
+    assert_eq!((m3.1.base, m4.1.base), (30, 30));
+    conn.batch_execute(&recipe("SET last_claim_time = '9999-12-31'\n", 30, f))
+        .unwrap();
+    let undo4 = recipe("DELETE FROM bases WHERE id = B", 30, f);
+    undo_with_submissions_in_flight(url, &undo4, m3, m4);
+    assert_eq!(
+        count(
+            conn,
+            "SELECT (SELECT COUNT(*) FROM midout_fields WHERE base_id = 30)
+                  + (SELECT COUNT(*) FROM midout_chunks WHERE base_id = 30)
+                  + (SELECT COUNT(*) FROM midout_bases WHERE base_id = 30)
+                  + (SELECT COUNT(*) FROM bases WHERE id = 30) AS n"
+        ),
+        0
+    );
+    jobs_full(conn);
+
+    // open base 25 again: the clients search it
+    conn.batch_execute(&recipe("SET last_claim_time = NULL\n", 25, f))
+        .unwrap();
+    wait_for(conn, &searched(25), 10);
+    stop.store(true, Ordering::Relaxed);
+    for c in clients {
+        let (recorded, unexpected) = c.join().unwrap();
+        assert!(recorded > 0);
+        assert!(unexpected.is_empty(), "{unexpected:?}");
+    }
+    eprintln!("base 25 reopened: {}", base_counts(conn, 25));
+
+    // undo 4 on base 25 (clients stopped: the API is undone at 2), then
+    // undo 1, rolled back
+    conn.batch_execute(&recipe("SET last_claim_time = '9999-12-31'\n", 25, f))
+        .unwrap();
+    conn.batch_execute(&recipe("DELETE FROM bases WHERE id = B", 25, f))
+        .unwrap();
+    let drop = recipe("DROP TABLE", 0, 0);
+    let rolled_back = drop.replace("COMMIT;", "ROLLBACK;");
+    assert_ne!(rolled_back, drop);
+    conn.batch_execute(&rolled_back).unwrap();
     assert!(midout_tables_present(conn).unwrap());
 }
 
@@ -625,4 +1058,6 @@ fn midout_insertion_and_jobs_against_postgres() {
     progress_from_fields(&mut conn);
     incomplete_chunks_are_not_searched(&mut conn);
     findings_of_the_tables(&mut conn);
+    findings_watermark_waits_for_inserts(&url, &mut conn);
+    operator_notes_with_clients_running(&url, &mut conn);
 }

@@ -181,7 +181,7 @@ fn reset(db: &str) {
              UPDATE midout_chunks SET checked_niceonly = 0, checked_twice = 0, minimum_cl = 0;
              UPDATE bases SET checked_niceonly = 0, checked_detailed = 0, minimum_cl = 0 WHERE id IN {bases};
              DELETE FROM cache_search_daily_totals WHERE search_mode = 'midout';
-             UPDATE midout_job_state SET last_submission_id = 0;
+             UPDATE midout_job_state SET last_submission_id = 0, last_reported_submission_id = 0;
              COMMIT;"
         ),
     );

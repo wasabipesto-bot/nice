@@ -77,26 +77,47 @@ Rollout, in this order:
    a base no client build searches unless given --any-coordinate.
 5. First claims from one machine; then the client release.
 
-Undo, in the reverse order (B is the base):
-5. Claims and submissions of a base, and its fields back to unsearched:
+Undo, in the reverse order (B is the base). Clients may still be running,
+so 0 comes first: it stops the claims on B, and 5 and 4 then lock B's
+fields before deleting, so that no claim or submission can be added under
+them and the claims' and submissions' foreign keys cannot fail.
+0. Close B to new claims:
+     UPDATE midout_fields SET last_claim_time = '9999-12-31'
+       WHERE base_id = B AND check_level = 0;
+   (A date far ahead, not 'infinity', which the API cannot read.) A claim
+   handed out before can still be submitted, and is recorded until
+   5 or 4 runs; one submitted while they run waits for them, then fails
+   (503, and 404 once retried: the client stops). To open B again:
+     UPDATE midout_fields SET last_claim_time = NULL
+       WHERE base_id = B AND check_level = 0;
+5. Claims and submissions of a base, and its fields back to unsearched,
+   after 0 (the fields stay closed):
      BEGIN;
+     SELECT COUNT(*) FROM (SELECT 1 FROM midout_fields
+       WHERE base_id = B FOR UPDATE) AS locked;
      DELETE FROM midout_submissions WHERE field_id IN
        (SELECT id FROM midout_fields WHERE base_id = B);
      DELETE FROM midout_claims WHERE field_id IN
        (SELECT id FROM midout_fields WHERE base_id = B);
      UPDATE midout_fields SET check_level = 0, canon_submission_id = NULL,
-       last_claim_time = NULL WHERE base_id = B;
+       last_claim_time = '9999-12-31' WHERE base_id = B;
      COMMIT;
    then `just jobs-full`.
-4. A base's rows, once it has no claim:
+4. A base's rows, with its claims and submissions, after 0:
      BEGIN;
+     SELECT COUNT(*) FROM (SELECT 1 FROM midout_fields
+       WHERE base_id = B FOR UPDATE) AS locked;
+     DELETE FROM midout_submissions WHERE field_id IN
+       (SELECT id FROM midout_fields WHERE base_id = B);
+     DELETE FROM midout_claims WHERE field_id IN
+       (SELECT id FROM midout_fields WHERE base_id = B);
      DELETE FROM midout_fields WHERE base_id = B;
      DELETE FROM midout_chunks WHERE base_id = B;
      DELETE FROM midout_bases WHERE base_id = B;
      DELETE FROM bases WHERE id = B;
      COMMIT;
-   Delete the chunks with the fields: the script refuses a base that has
-   chunks and no fields.
+   then `just jobs-full`. Delete the chunks with the fields: the script
+   refuses a base that has chunks and no fields.
 3. The previous jobs binary, only once no middle-out rows remain (4 and 5
    undone), then `just jobs-full`. A jobs binary from before the middle-out
    pass must not run `--full` while middle-out rows exist: it rewrites
@@ -141,10 +162,16 @@ whose only agreeing checks came from V or were disqualified.)
 
 What to watch: the API logs at ERROR a check that disagrees with its
 canon, a submission for a field whose canon is missing, and a refused
-body that reports nice numbers; at WARN every recorded nice number and
-every canon with a zero counter at base 64 or above. Each jobs run prints
-one "Middle-out findings" line (WARN or ERROR when it lists anything) and
-an ERROR line for each chunk whose fields do not hold its range."#;
+body that reports nice numbers; at WARN every recorded nice number, every
+canon with a zero counter at base 64 or above, and telemetry dropped for
+a NUL in it. Of a request these lines copy at most 8 nice numbers (and
+their count) and 64 characters of a string, as named fields after the
+message. Each jobs run prints one "Middle-out totals" line; once, at
+ERROR and WARN, the disagreements and nice numbers of the submissions
+since the last run that reported (a run that fails before its end leaves
+them to the next); and on every run, at ERROR until fixed, the searched
+fields without their canon row and each chunk whose fields do not hold
+its range."#;
 
 pub mod arith;
 pub mod coord;
