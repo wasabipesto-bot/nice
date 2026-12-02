@@ -7,7 +7,8 @@
 //!
 //! 1. [`parse_submission`]: the body parses as a [`SubmissionBody`], and its
 //!    telemetry is an object of at most [`TELEMETRY_MAX_BYTES`] (larger is
-//!    refused, not dropped). `400` / `413`.
+//!    refused, not dropped), and no string in it holds a NUL (which
+//!    PostgreSQL cannot store). `400` / `413`.
 //! 2. (database) the claim id is a middle-out claim. `404`.
 //! 3. [`check_against_field`]: the submitted field equals the claim's row;
 //!    each nice number is one of the field's `n` ([`Coord::field_contains`])
@@ -67,8 +68,9 @@ pub enum BodyRefusal {
 ///
 /// # Errors
 /// A body over [`MAX_BODY_BYTES`], one that does not parse as a
-/// [`SubmissionBody`], telemetry that is not an object, or telemetry over
-/// [`TELEMETRY_MAX_BYTES`] when serialized.
+/// [`SubmissionBody`], telemetry that is not an object, telemetry over
+/// [`TELEMETRY_MAX_BYTES`] when serialized, or a NUL in any string of the
+/// body (a key or value of the telemetry included).
 pub fn parse_submission(body: &[u8]) -> Result<SubmissionBody, BodyRefusal> {
     if body.len() > MAX_BODY_BYTES {
         return Err(BodyRefusal::TooLarge(format!(
@@ -78,6 +80,25 @@ pub fn parse_submission(body: &[u8]) -> Result<SubmissionBody, BodyRefusal> {
     }
     let parsed: SubmissionBody = serde_json::from_slice(body)
         .map_err(|e| BodyRefusal::Malformed(format!("malformed submission: {e}")))?;
+    // PostgreSQL stores no NUL in a string or in JSONB: such a body could
+    // never be recorded, so it is refused here rather than failing the write.
+    for (name, text) in [
+        ("username", &parsed.username),
+        ("client_version", &parsed.client_version),
+        ("shape", &parsed.shape),
+        ("field.coordinate", &parsed.field.coordinate),
+    ] {
+        if text.contains('\0') {
+            return Err(BodyRefusal::Malformed(format!(
+                "{name} contains a NUL character"
+            )));
+        }
+    }
+    if parsed.telemetry.as_ref().is_some_and(has_nul) {
+        return Err(BodyRefusal::Malformed(
+            "telemetry contains a NUL character".to_string(),
+        ));
+    }
     if let Some(t) = &parsed.telemetry {
         if !t.is_object() {
             return Err(BodyRefusal::Malformed(
@@ -92,6 +113,16 @@ pub fn parse_submission(body: &[u8]) -> Result<SubmissionBody, BodyRefusal> {
         }
     }
     Ok(parsed)
+}
+
+/// Whether any string or key in a JSON value contains a NUL.
+fn has_nul(v: &Value) -> bool {
+    match v {
+        Value::String(s) => s.contains('\0'),
+        Value::Array(a) => a.iter().any(has_nul),
+        Value::Object(o) => o.iter().any(|(k, v)| k.contains('\0') || has_nul(v)),
+        Value::Null | Value::Bool(_) | Value::Number(_) => false,
+    }
 }
 
 /// A field row as the server stores it.
@@ -298,20 +329,45 @@ mod tests {
         }
     }
 
-    fn b10_body() -> SubmissionBody {
-        parse_submission(
-            br#"{"claim_id": 1000000000000000, "username": "test", "client_version": "3.4.9-dev",
+    fn b10_body_json() -> Value {
+        serde_json::from_slice(B10_BODY).unwrap()
+    }
+
+    const B10_BODY: &[u8] = br#"{"claim_id": 1000000000000000, "username": "test", "client_version": "3.4.9-dev",
                 "field": {"base": 10, "coordinate": "midout:0,1,0", "v_start": "101", "v_size": "6",
                           "range_size": "6"},
                 "nice_numbers": ["69"], "shape": "0,2", "survivors": 1, "checked": 1, "slices": 1,
-                "telemetry": {"route": "midout"}}"#,
-        )
-        .unwrap()
+                "telemetry": {"route": "midout"}}"#;
+
+    fn b10_body() -> SubmissionBody {
+        parse_submission(B10_BODY).unwrap()
     }
 
     fn check(body: &SubmissionBody) -> Result<(), String> {
         let row = b10_row();
         check_against_field(body, &row, &row.coord().unwrap())
+    }
+
+    /// A NUL anywhere in a string of the body is refused as malformed.
+    #[test]
+    fn a_nul_in_any_string_is_malformed() {
+        let ok = b10_body_json();
+        assert!(parse_submission(ok.to_string().as_bytes()).is_ok());
+        for (path, value) in [
+            ("/username", serde_json::json!("a\u{0}")),
+            ("/client_version", serde_json::json!("\u{0}")),
+            ("/shape", serde_json::json!("0,2\u{0}")),
+            ("/field/coordinate", serde_json::json!("midout:0,1,0\u{0}")),
+            ("/telemetry", serde_json::json!({"a": ["b", {"c": "\u{0}"}]})),
+            ("/telemetry", serde_json::json!({"\u{0}": true})),
+        ] {
+            let mut v = ok.clone();
+            *v.pointer_mut(path).unwrap() = value;
+            match parse_submission(v.to_string().as_bytes()) {
+                Err(BodyRefusal::Malformed(m)) => assert!(m.contains("NUL"), "{path}: {m}"),
+                other => panic!("{path}: {other:?}"),
+            }
+        }
     }
 
     /// The proposal's submission example, verbatim, reads.

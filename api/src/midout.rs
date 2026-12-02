@@ -303,6 +303,23 @@ mod tests {
         let mut b = body(id, 9, &["69"], 1);
         b["username"] = json!("x".repeat(MAX_BODY_BYTES + 1));
         assert_eq!(post(&c, &b).0, Status::PayloadTooLarge);
+        // A NUL, which PostgreSQL cannot store in a string or in JSONB, in
+        // any string of the body: 400 with the JSON error body.
+        for (path, value) in [
+            ("username", json!("a\u{0}b")),
+            ("client_version", json!("3.4.9\u{0}")),
+            ("shape", json!("0,2\u{0}")),
+            ("telemetry", json!({"gpu": "x\u{0}"})),
+            ("telemetry", json!({"nested": [{"k": "\u{0}"}]})),
+            ("telemetry", json!({"k\u{0}": 1})),
+        ] {
+            let mut b = body(id, 9, &["69"], 1);
+            b[path] = value;
+            let (s, e) = post(&c, &b);
+            assert_eq!(s, Status::BadRequest, "{path}: {e}");
+            assert_eq!(e["error"], "bad_request", "{e}");
+            assert!(e["message"].as_str().unwrap().contains("NUL"), "{e}");
+        }
         assert_eq!(
             count(conn, "SELECT COUNT(*) AS n FROM midout_submissions"),
             0
