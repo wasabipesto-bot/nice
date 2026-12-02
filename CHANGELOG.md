@@ -5,6 +5,8 @@
 - Add the middle-out tables to the database schema, with a migration that only adds tables (`schema/migrations/2026-12-02_midout.sql`).
 - Add `GET /claim/midout` and `POST /submit/midout` to the API, which hand out and record middle-out fields and check each submission against its claim's field.
 - Make the scheduled jobs skip middle-out bases in the per-base pass, and keep their progress and credit (each submission's count of n, as mode `midout`) from the middle-out tables.
+- Add `scripts/insert_midout_fields.rs`, which writes a middle-out base's rows: one checked field per quantum of its coordinate, and its chunks.
+- Make `scripts/insert_midout_fields.rs` refuse a base whose chunks exist without fields, and a base no client searches (68–70) unless given `--any-coordinate`, and print the operator's notes (rollout, undo, resets) with `--help`; the middle-out migration carries the same notes and gives up after 5 s waiting for its lock.
 - Refuse a middle-out submission with a NUL character in its username, client version, shape or coordinate with 400, instead of answering 503 and having the client retry; a NUL in its telemetry drops the telemetry with a warning and records the search.
 - Refuse a middle-out submission that reports more than 64 nice numbers with 422.
 - Log at ERROR a middle-out check that disagrees with its canon (both results, and any nice number the canon lacks) and a refused middle-out body that reports nice numbers; log at WARN every recorded middle-out submission with nice numbers and every base-64-or-above canon with a zero counter; these lines copy at most 64 characters of a string and 8 nice numbers from a request, as named fields.
