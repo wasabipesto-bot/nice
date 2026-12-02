@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-02 06:46 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-02 06:42 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
