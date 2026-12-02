@@ -12,6 +12,12 @@ Relay state; read with `README.md` (what "done" means) and `BRIEF-1.md`. Times U
   `gpu,cubecl-spirv`). Logs and `rc.txt` per run in `~/research/prs/runs/TAG/`. Release builds there run with LTO
   off and 16 codegen units (as every earlier device run on that box): same code, faster build; CI's own LTO build
   is not reproduced. Not run on eventeo: CI's `cubecl-metal` build (macOS only) and the cross targets.
+  Added by runner 2: `chk2.sh`/`tbin.sh`/`dev.sh` as below (`dev.sh` now also waits for `keep-up.prep` and
+  `keep-up.w4`); `wgsl.sh REF TAG` (CI's Apple-division lint step: `--features cubecl` test binary, the
+  `wgsl_dump_for_lint` tests the REF's workflow names, run on the RTX 3060 through Vulkan (not lavapipe), then the
+  REF's own `wgsl-lint.py` command read out of `gpu-parity.yml`); `bench.sh REF TAG` (`midout_bench` clippy and
+  release build with `cubecl-cuda,midout-bench` and `cubecl-spirv,midout-bench`, `--help`, one part field 77777
+  × 128 slices through CUDA and Vulkan). `chk2`, `tbin`, `wgsl`, `bench` share worktree `prs-chk`: queue them.
 
 ## Table of branches
 
@@ -22,7 +28,15 @@ Relay state; read with `README.md` (what "done" means) and `BRIEF-1.md`. Times U
 | 02 | `prs/midout-02-cpu-reference` | `c2f9de82` | 01 | Cargo.toml, mod.rs, arith.rs, mask.rs, cpu.rs | +1887/−2 | eventeo `runs/b02` 09:34–09:45: lint ok; workspace 261; gpu lib 291; builds ok | drafted |
 | 03 | `prs/midout-03-device-tops` | `240e7c5f` | 02 | mod.rs, gpu.rs (1,192 lines) | +1202/−1 | eventeo `runs/b03` 09:46–09:55: lint ok; workspace 261; gpu lib 293 (67 ign.); builds ok. `runs/c03c`: clippy -D warnings lib+tests with `cubecl-cuda,midout-box-tests` and `cubecl-spirv` ok. `runs/d03` 09:29: `cubecl_midout_device_tops_equal_host` on the RTX 3060, CUDA ok and Vulkan/SPIR-V ok (3 slices, 238,813 / 238,872 / 239,016 tops). Not run: lavapipe, Metal | drafted |
 
-All three are pushed to `fork` (new names; nothing force-pushed). Each branch is one fresh commit.
+| 04 | `prs/midout-04-device-slice` | `d4958a43` | 03 | cubecl_join.rs, mod.rs, cpu.rs, gpu.rs, audit.rs (new) | +3457/−137 | eventeo `runs/b04` 10:07–10:20: lint ok; workspace 261; gpu lib 294 (68 ign.); builds ok. `runs/c04e` 10:21: clippy both device feature sets ok. `runs/d04` 10:11–10:15 on the RTX 3060, CUDA and Vulkan/SPIR-V: `cubecl_midout_slice_part_equals_cpu` + `cubecl_midout_check_rebuilds_the_survivors` ok (Vulkan rc 139 = the known exit segfault after `test result: ok`), `gpu_slices_equal_cpu` (whole slice 712012851, every count = CPU) ok. Not run: lavapipe, Metal, a 64-lane card | drafted |
+| 05 | `prs/midout-05-device-field` | `3b4d47ad` | 04 | mod.rs, cpu.rs, gpu.rs, audit.rs | +1568/−42 | eventeo (runs on `1f3c62d0`, same tree `812e0750`; message reflowed after): `b05` 10:20–10:35 lint ok, workspace 261, gpu lib 294 (69 ign.), builds ok; `c05a` clippy both sets ok (same tree); `d05` 10:20–11:19 RTX 3060 CUDA + Vulkan all pass: `cubecl_midout_` (3), `field_only_defect_is_loud`, `check_input_defect_is_loud`, `transpose_bit_defect_is_loud`, `counter_wrap_is_loud_for_survivors_only`, `accounts_faults_are_loud`, `field_485_equals_496_slice_by_slice`, `group128_equals_group1_and_cpu` (1,357 s / 1,270 s) | drafted |
+| 06 | `prs/midout-06-shared-parents` | `1335f35f` | 05 | mod.rs, gpu.rs | +406/−26 | `b06` 10:35–10:48 lint ok, 261, gpu lib 294 (70 ign.), builds ok; `c06a` clippy ok; `d06` 11:19–11:25 CUDA + Vulkan pass: `cubecl_midout_` (4), `field_parent_sharing_is_exact_and_loud`, `gpu_slices_equal_cpu` | drafted |
+| 07 | `prs/midout-07-kernel-lint` | `9520c662` | 06 | gpu-parity.yml, wgsl-lint.py, gpu.rs (test) | +147/−30 | `b07` 10:48–11:00 lint ok, 261, gpu lib 294 (71 ign.), builds ok; `w07` 10:28 (wgsl.sh): WGSL build ok, both dump tests ok on the 3060 via Vulkan, the workflow's lint command rc 0 (41 shaders, every require found, 0 flagged). Not run: lavapipe; the Metal limit | drafted |
+| 08 | `prs/midout-08-bench` | `0d992089` | 07 | Cargo.toml, gpu.rs, audit.rs, mod.rs, examples/midout_bench.rs, examples/support/args.rs | +730/−97 | `b08` 11:00–11:13 lint ok, 261, gpu lib 294 (72 ign.), builds ok; `c08` clippy ok; `e08` (bench.sh) example clippy + release build both sets ok, `--help` ok, part field 77777×128 CUDA and Vulkan ok, equal counts; `d08` `cubecl_midout_timing_stop_is_refused` CUDA + Vulkan ok | drafted |
+
+01–08 are pushed to `fork` (new names; nothing force-pushed; 04 was pushed at 10:20:5x, about 30 s before its
+re-run of clippy `c04e` reported ok: its tree differs from the clippy-checked `8fb8d022` by doc lines only).
+Each branch is one fresh commit.
 
 **How each branch was verified (repeat for the next ones):** on ivory, commit; `git push
 ssh://claude@eventeo/home/claude/projects/nice <branch>:refs/heads/<branch>` (eventeo's clone; it fetches the fork
@@ -145,9 +159,35 @@ and its test with `[64]`, 18 makes both `[64, 65]`); `cpu.rs` (02: line 3 "(the 
 slice" → 05); `mask.rs` (02: the two-word sentence naming `gpu_wide` → 17); `mod.rs` (grows per branch to the
 source's).
 
+## Runner 2's changes to the design (apply them)
+
+- **04/05 boundary:** 04 is one slice only. `queue`, `queue_dev`, `group_counters`, `F_CNT_WRAP`,
+  `CNT_WRAP_PRELOAD`, `DevCounts::add`, the `watch` field and its `finish_group` block, the probe/gated part of
+  `run_slice_dev_with` (05 has `run_slice_dev_with(pip, rank, max_batches, probe)`; 04 has only `run_slice_dev`)
+  and in `audit.rs` the group path (`group`, `audit_faults`, `on_device!`, `faults_are_loud` and its two tests,
+  `audit_key_and_group_independence`, `audit_oom_is_loud`, `audit_group_vs_single`) all went to 05: they have no
+  caller in 04 (dead code under `-D warnings`). 04 keeps `nice()` under `#[cfg(test)]` (05 removes the cfg), the
+  `F_CHECK_N`/`F_PF_FIELD`/`F_T2_ONE` constants and the `field` argument of `queue_batch` (used in its body);
+  `cuda_client` in 04 is `cfg(all(cubecl-cuda, midout-box-tests))`. 04's `gpu.rs` imports `Coord` and `Shape`
+  under `#[cfg(test)]`; `audit.rs` imports `AtomicUsize`/`mpsc`/`Instant` itself under the box-test cfgs.
+- **06:** `queue_parents` takes `src` again; 04/05 have it without `src`. 05 keeps the host-tops arm of `field_run`
+  (and `queue`), reachable only from 08's `with_host_tops`.
+- **`midout_fields.rs` goes to 10** (the dev server's work list), not 08; 08 has `midout_bench.rs` and
+  `support/args.rs` (doc trimmed to `midout_bench`), `[[example]] midout_bench`, feature `midout-bench`.
+- **Known defect, left:** 03 and 04 still carry "(the wide path must redo it)" on `MAXPOP`'s doc (a forward
+  reference to 17); 05–08 drop it; 17 must restore it. 04's `mod.rs` has one over-long doc line in the tier list
+  (05 reflows it). Both cosmetic; not worth redoing pushed branches.
+- The scripts used to cut 04–08 (whole items deleted from the source's file, each text edit asserted to match
+  once) are in ivory's session scratchpad, not kept; the method is: start from `git show 02b1916a:<file>`, delete
+  later branches' items, then `git diff <branch> 02b1916a -- <file>` must show only later branches' items.
+
 ## What is left
 
-Branches 04–19. **Next: 04 (one slice).** Start from `prs/midout-03-device-tops`. Following the map above, add to
+**Next: 09 (`prs/midout-09-route-wire`)**, from `prs/midout-08-bench` (`0d992089`). After 08, `gpu.rs` and
+`audit.rs` equal the source except `MAXPOP`'s "(the wide path must redo it)" (restore at 17); `midout_fields.rs`
+goes to 10. Then 10–19 as the design says. Device tests are needed again only from 17 (wide path); 09–16 are CPU,
+database and script branches (database tests: see BRIEF-1; `e2e-pg` on eventeo, never production).
+Runner 1's notes on 04 follow for reference. **Old next: 04 (one slice).** Start from `prs/midout-03-device-tops`. Following the map above, add to
 `gpu.rs` the source's `kernels`, `prep` (without `anc8_kernel`) and `post` modules, the slice path of `GpuJoin`
 (`with_width`, `queue_*`, `finish_group`, `check_slice`, `run_slice*`, `nice`), `DevCounts`, `Ticket`,
 `SliceHead`, the fault bits and the slice tests. Also add `audit.rs`'s slice-level part and `cubecl_join.rs`'s two
@@ -172,6 +212,11 @@ bodies/prs-midout-NN-….md` (stacked PRs upstream need the parent branch upstre
 `main` in order and rebase by merge as each merges).
 
 ## Log (newest first)
+
+- 11:26 runner 2 hands over. Source `dev/mo-server` still `02b1916a`, `origin/main` still `4c4432fa`
+  (`git ls-remote` 11:25). 04–08 cut, verified, pushed, bodies drafted; chain 01→08 checked with
+  `merge-base --is-ancestor`. eventeo left on, `keep-up.prs` kept, no process of mine running there.
+- 09:57 runner 2 started from 03.
 
 - 09:56 runner 1 hands over. Source `dev/mo-server` still `02b1916a` (`git ls-remote` 09:56); `origin/main`
   still `4c4432fa`. 01–03 cut, verified and pushed. eventeo left on, `keep-up.prs` kept for the successor, no
