@@ -3419,10 +3419,16 @@ impl<R: Runtime> WideJoin<R> {
 
     /// Timing and bisection only (benches, feature `midout-bench`): run the stages up to `stop` (1 tops, 2
     /// parents, 3 main kernel, 5 expansion, 6 all). A join with a stop below 6 only times stages:
-    /// [`search_field_wide`] refuses it.
+    /// [`search_field_wide`] refuses it, `time_field_wide` takes it.
     #[cfg(any(test, feature = "midout-bench"))]
     pub fn set_timing_stop(&mut self, stop: u32) {
         self.stop = stop;
+    }
+
+    /// A timing stop is set (benches, feature `midout-bench`).
+    #[cfg(feature = "midout-bench")]
+    pub fn stop_set(&self) -> bool {
+        self.stop != 6
     }
 
     /// Set the fault bits (and forget the top hierarchy's list, so that the next slice makes it under them). A split
@@ -4505,6 +4511,27 @@ pub(crate) fn search_field_wide_groups<R: Runtime>(
     let mut rec = Vec::new();
     let (o, _, _) = run_field_wide(gj, coord, v_start, v_size, opt, Some(sel), Some(&mut rec))?;
     Ok((o, rec))
+}
+
+/// **Timing only** (benches, feature `midout-bench`): time a field with the join's timing stop
+/// (`WideJoin::set_timing_stop`): the stages up to it, nothing checked or returned but the time.
+///
+/// # Errors
+/// A field that is not whole quanta, or device errors.
+#[cfg(feature = "midout-bench")]
+pub fn time_field_wide<R: Runtime>(
+    gj: &WideJoin<R>,
+    coord: &Coord,
+    v_start: u128,
+    v_size: u128,
+    group: usize,
+) -> Result<FieldTiming> {
+    let opt = WideOptions {
+        group,
+        cpu_check: false,
+        cpu_threads: 0,
+    };
+    Ok(run_field_wide(gj, coord, v_start, v_size, opt, None, None)?.2)
 }
 
 fn run_field_wide<R: Runtime>(
