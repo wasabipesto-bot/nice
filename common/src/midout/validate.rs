@@ -5,10 +5,12 @@
 //!
 //! The checks run in the order of the endpoint's answers:
 //!
-//! 1. [`parse_submission`]: the body parses as a [`SubmissionBody`], and its
-//!    telemetry is an object of at most [`TELEMETRY_MAX_BYTES`] (larger is
-//!    refused, not dropped), and no string in it holds a NUL (which
-//!    PostgreSQL cannot store). `400` / `413`.
+//! 1. [`parse_submission`]: the body parses as a [`SubmissionBody`] (`400`)
+//!    with at most [`MAX_NICE_NUMBERS`] nice numbers (`422`); no string of
+//!    it holds a NUL, which PostgreSQL cannot store (`400`; in the
+//!    telemetry the telemetry is dropped instead); its telemetry is an
+//!    object (`400`) of at most [`TELEMETRY_MAX_BYTES`] (larger is refused,
+//!    `413`).
 //! 2. (database) the claim id is a middle-out claim. `404`.
 //! 3. [`check_against_field`]: the submitted field equals the claim's row;
 //!    each nice number is one of the field's `n` ([`Coord::field_contains`])
@@ -32,6 +34,12 @@ use serde_json::Value;
 /// about 1.5 kB); larger is refused with `413`.
 pub const MAX_BODY_BYTES: usize = 1 << 20;
 
+/// The most nice numbers a submission may report; more is refused with
+/// `422`. A field holds at most a handful (none is known at base 64), so
+/// this only bounds what a faulty or hostile body makes the server check
+/// and log.
+pub const MAX_NICE_NUMBERS: usize = 64;
+
 /// A submission as the server reads it: the wire's `Submission`, with the
 /// counters optional (a body without them is a search with no evidence of
 /// work, refused with `422` by [`check_against_field`]) and the telemetry
@@ -53,6 +61,10 @@ pub struct SubmissionBody {
     pub slices: Option<u64>,
     #[serde(default)]
     pub telemetry: Option<Value>,
+    /// Why the body's telemetry was dropped by [`parse_submission`], if it
+    /// was (the submission is still recorded, without it).
+    #[serde(skip)]
+    pub telemetry_dropped: Option<String>,
 }
 
 /// Why a body was refused before its claim was looked up.
@@ -62,15 +74,21 @@ pub enum BodyRefusal {
     Malformed(String),
     /// Too large, or its telemetry is (`413`).
     TooLarge(String),
+    /// More than [`MAX_NICE_NUMBERS`] nice numbers (`422`).
+    TooManyNumbers(String),
 }
 
 /// Read a submission body (check 1).
 ///
+/// A NUL in a key or string of the telemetry drops the telemetry (noted in
+/// [`SubmissionBody::telemetry_dropped`]); the search is still recorded.
+///
 /// # Errors
 /// A body over [`MAX_BODY_BYTES`], one that does not parse as a
-/// [`SubmissionBody`], telemetry that is not an object, telemetry over
-/// [`TELEMETRY_MAX_BYTES`] when serialized, or a NUL in any string of the
-/// body (a key or value of the telemetry included).
+/// [`SubmissionBody`], more than [`MAX_NICE_NUMBERS`] nice numbers,
+/// telemetry that is not an object, telemetry over [`TELEMETRY_MAX_BYTES`]
+/// when serialized, or a NUL in `username`, `client_version`, `shape` or
+/// `field.coordinate`.
 pub fn parse_submission(body: &[u8]) -> Result<SubmissionBody, BodyRefusal> {
     if body.len() > MAX_BODY_BYTES {
         return Err(BodyRefusal::TooLarge(format!(
@@ -78,8 +96,14 @@ pub fn parse_submission(body: &[u8]) -> Result<SubmissionBody, BodyRefusal> {
             body.len()
         )));
     }
-    let parsed: SubmissionBody = serde_json::from_slice(body)
+    let mut parsed: SubmissionBody = serde_json::from_slice(body)
         .map_err(|e| BodyRefusal::Malformed(format!("malformed submission: {e}")))?;
+    if parsed.nice_numbers.len() > MAX_NICE_NUMBERS {
+        return Err(BodyRefusal::TooManyNumbers(format!(
+            "the submission reports {} nice numbers: at most {MAX_NICE_NUMBERS}",
+            parsed.nice_numbers.len()
+        )));
+    }
     // PostgreSQL stores no NUL in a string or in JSONB: such a body could
     // never be recorded, so it is refused here rather than failing the write.
     for (name, text) in [
@@ -94,10 +118,12 @@ pub fn parse_submission(body: &[u8]) -> Result<SubmissionBody, BodyRefusal> {
             )));
         }
     }
+    // The telemetry is optional and never read by the server: a NUL in it
+    // (a device name from a driver, say) drops it, as the n-range submit
+    // drops an oversized one, rather than refusing the search.
     if parsed.telemetry.as_ref().is_some_and(has_nul) {
-        return Err(BodyRefusal::Malformed(
-            "telemetry contains a NUL character".to_string(),
-        ));
+        parsed.telemetry = None;
+        parsed.telemetry_dropped = Some("it contains a NUL character".to_string());
     }
     if let Some(t) = &parsed.telemetry {
         if !t.is_object() {
@@ -349,21 +375,19 @@ mod tests {
         check_against_field(body, &row, &row.coord().unwrap())
     }
 
-    /// A NUL anywhere in a string of the body is refused as malformed.
+    /// A NUL in a string of the body outside the telemetry is refused as
+    /// malformed; in the telemetry it drops the telemetry and nothing else.
     #[test]
     fn a_nul_in_any_string_is_malformed() {
         let ok = b10_body_json();
-        assert!(parse_submission(ok.to_string().as_bytes()).is_ok());
+        let parsed = parse_submission(ok.to_string().as_bytes()).unwrap();
+        assert_eq!(parsed.telemetry_dropped, None);
+        assert!(parsed.telemetry.is_some());
         for (path, value) in [
             ("/username", serde_json::json!("a\u{0}")),
             ("/client_version", serde_json::json!("\u{0}")),
             ("/shape", serde_json::json!("0,2\u{0}")),
             ("/field/coordinate", serde_json::json!("midout:0,1,0\u{0}")),
-            (
-                "/telemetry",
-                serde_json::json!({"a": ["b", {"c": "\u{0}"}]}),
-            ),
-            ("/telemetry", serde_json::json!({"\u{0}": true})),
         ] {
             let mut v = ok.clone();
             *v.pointer_mut(path).unwrap() = value;
@@ -372,6 +396,49 @@ mod tests {
                 other => panic!("{path}: {other:?}"),
             }
         }
+        for telemetry in [
+            serde_json::json!({"a": ["b", {"c": "\u{0}"}]}),
+            serde_json::json!({"\u{0}": true}),
+            // dropped before its size is looked at
+            serde_json::json!({"pad": "x".repeat(TELEMETRY_MAX_BYTES), "k": "\u{0}"}),
+        ] {
+            let mut v = ok.clone();
+            v["telemetry"] = telemetry;
+            let b = parse_submission(v.to_string().as_bytes()).unwrap();
+            assert_eq!(b.telemetry, None);
+            assert_eq!(
+                b.telemetry_dropped.as_deref(),
+                Some("it contains a NUL character")
+            );
+            assert_eq!(
+                SubmittedResult::of_body(&b).unwrap(),
+                SubmittedResult::of_body(&parsed).unwrap()
+            );
+        }
+    }
+
+    /// More than 64 nice numbers is refused before anything else looks at
+    /// them; 64 parse.
+    #[test]
+    fn at_most_64_nice_numbers() {
+        let mut v = b10_body_json();
+        let numbers: Vec<String> = (0..64).map(|n| n.to_string()).collect();
+        v["nice_numbers"] = serde_json::json!(numbers);
+        assert_eq!(
+            parse_submission(v.to_string().as_bytes())
+                .unwrap()
+                .nice_numbers
+                .len(),
+            64
+        );
+        let numbers: Vec<String> = (0..100_000).map(|n| n.to_string()).collect();
+        v["nice_numbers"] = serde_json::json!(numbers);
+        assert_eq!(
+            parse_submission(v.to_string().as_bytes()),
+            Err(BodyRefusal::TooManyNumbers(
+                "the submission reports 100000 nice numbers: at most 64".to_string()
+            ))
+        );
     }
 
     /// The proposal's submission example, verbatim, reads.
