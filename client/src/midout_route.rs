@@ -349,15 +349,13 @@ impl Api for HttpApi {
             let r =
                 submit_midout_async(&me.http, &me.api_base, &s, me.max_retries, me.submit_budget)
                     .await;
-            if STOPPING.load(Ordering::SeqCst) {
-                // a stop waits on this pass and the loop may not log the reply: say it here
-                match &r {
-                    Ok(reply) => info!(
-                        "middle-out: claim {} recorded ({:?}, submission {}) before the stop",
-                        s.claim_id, reply.status, reply.submission_id
-                    ),
-                    Err(e) => error!("middle-out: claim {} not recorded: {e:#}", s.claim_id),
+            // the reply is logged as it arrives: a stop can end the process before the loop reads it
+            match &r {
+                Ok(reply) => log_reply(s.claim_id, reply),
+                Err(e) if STOPPING.load(Ordering::SeqCst) => {
+                    error!("middle-out: claim {} not recorded: {e:#}", s.claim_id);
                 }
+                Err(_) => {}
             }
             drop(pass);
             r
@@ -438,7 +436,8 @@ fn join_err(e: tokio::task::JoinError) -> anyhow::Error {
     anyhow!("middle-out: a background request ended: {e}")
 }
 
-/// Wait for the submission in flight, if any, and log its reply.
+/// Wait for the submission in flight, if any, and keep its reply (the API
+/// logs it as it arrives).
 fn finish(
     rt: &Handle,
     in_flight: &mut Option<(u128, JoinHandle<Result<Reply>>)>,
@@ -451,6 +450,12 @@ fn finish(
         .block_on(h)
         .map_err(join_err)?
         .with_context(|| format!("middle-out: claim {claim_id} not recorded"))?;
+    sum.replies.push(r.status);
+    Ok(())
+}
+
+/// Log the server's reply to a submission (by the API as it arrives).
+fn log_reply(claim_id: u128, r: &Reply) {
     match r.status {
         ReplyStatus::Canon => info!(
             "middle-out: claim {claim_id} recorded (submission {}, canon)",
@@ -465,8 +470,6 @@ fn finish(
             r.submission_id
         ),
     }
-    sum.replies.push(r.status);
-    Ok(())
 }
 
 /// Run the loop: claim, search, submit, as the module documentation says.
