@@ -69,7 +69,7 @@ const OPTS: &[Opt] = &[
     Opt {
         name: "--group",
         value: Some("G"),
-        help: "slices per synchronisation (default 16, the client's)",
+        help: "slices per synchronisation (default 16; the client uses 128)",
     },
     Opt {
         name: "--classes",
