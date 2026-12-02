@@ -8,6 +8,7 @@
 //!   ever touch the server, and it knows nothing of the join.
 //! - [`cpu`]: the join's exact CPU reference (any base 3–128, generic masks),
 //!   the oracle for a device path and for audits.
+//! - `gpu` (feature `cubecl`): the device path at base 64.
 //!
 //! A search of a field returns its nice numbers and two exact counters,
 //! `survivors` and `checked` ([`cpu::FieldOutcome`]); both are properties of
@@ -18,7 +19,13 @@
 //! - **(a) ordinary** (not ignored, CPU only, seconds): the coordinate
 //!   (bijection, padding, the digits a field fixes), the CPU reference
 //!   against brute force on small bases, the top certificate. They run in
-//!   every `cargo test`.
+//!   every `cargo test` (the device module's ones with `--features cubecl`).
+//! - **(b) device, CI-sized** (`#[ignore]`, named `cubecl_midout_*`): a
+//!   few base-64 slices' tops against the host's. CI's lavapipe job runs
+//!   them with both compilers: `cargo test --release --features cubecl -p
+//!   nice_common -- --ignored` (WGSL) and `--features cubecl-spirv ... --
+//!   --ignored cubecl_` (SPIR-V). On a CUDA card: `--features cubecl-cuda`
+//!   and `MIDOUT_CUDA=1`.
 //! - **(c) long** (feature `midout-box-tests`, in no default or umbrella
 //!   set, so CI never builds them): the CPU reference on every slice of the
 //!   small bases, on real slices of bases 64 and 65, and against staged
@@ -28,6 +35,8 @@
 pub mod arith;
 pub mod coord;
 pub mod cpu;
+#[cfg(feature = "cubecl")]
+pub mod gpu;
 pub mod mask;
 
 pub use coord::Coord;
