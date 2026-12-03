@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-02 17:44 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-03 07:08 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -22,9 +22,9 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   production system is touched, and nothing is opened as a pull request: you are told when it is ready.
 - The Lean proof of Dan's `conj7` is done (`LEAN7/`).
 - Main is at `4c4432fa` (your merges of 2026-12-02); #277 was closed and is treated as declined.
-- **Dan's conjectures:** four of the twelve are settled here: 7 proved in Lean; 8 and 9 by count; and, since
-  2026-12-02, the existence form of 6 proved in writing (`DAN12/C6/PROOF.md`; three independent readings, not
-  formalised). The document for him is `DAN12/FOR-DAN.md` (and the Claude doc of the same content). Nothing has
+- **Dan's conjectures:** five of the twelve are settled here: 7 proved in Lean; 8 and 9 by count; and two proved in
+  writing with three independent readings each, not formalised: the existence form of 6 (2026-12-02,
+  `DAN12/C6/PROOF.md`) and 10 (2026-12-03, `DAN12/C10/PROOF.md`). The document for him is `DAN12/FOR-DAN.md` (and the Claude doc of the same content). Nothing has
   been sent to him.
 - Odds: base 64 holds 73 % of the odds within reach; the model behind them has now passed two exact-event tests
   (cubes, and (n, n²) near misses) with no correction.
@@ -81,7 +81,7 @@ differently before release. Sources: `G2/BUILD/REVIEW-S4A.md`, `G2/BUILD/SOUNDNE
   was wrong, and under the proposal checks happen only by accident, so this is the one moment a faulty result
   can be caught. *If you say nothing:* (a).
 
-## 8. A Lean proof of Dan's `conj6`? (new 2026-12-02)
+## 8. Lean proofs of Dan's `conj6` and `conj10`? (2026-12-02, extended 2026-12-03)
 
 **Context.** The existence form of his conjecture 6 (some root with more distinct digits than a random one, in
 every large base) now has a complete written proof with θ = 0.635 (`DAN12/C6/PROOF.md`, `EXPERIMENTS.md` C6.1). It
@@ -89,10 +89,14 @@ was read line by line by me, by an outside model as a hostile referee, and by an
 ran falsification experiments; none found an error. It is not formalised, and his README counts a conjecture as
 settled when `conjN` or its negation is proved in Lean, as was done for conjecture 7.
 
-**The question.** Should agents formalise it in Lean against his statement?
+Since 2026-12-03 the same holds for his conjecture 10 (`DAN12/C10/PROOF.md`, `EXPERIMENTS.md` C10.1: a local limit
+bound with c = 0.79 for bases 2ᵏ, k ≥ 36369). Its proof is shorter and cites only Wallis' product, but it contains
+an inverse theorem for cubic exponential sums with explicit constants, which would have to be formalised too.
 
-- **(a) Not now (recommended, and the default).** The written proof with three readings goes into the document
-  for Dan as it is, marked written-only. Cost: nothing more.
+**The question.** Should agents formalise either in Lean against his statements?
+
+- **(a) Not now (recommended, and the default).** The written proofs with three readings each go into the document
+  for Dan as they are, marked written-only. Cost: nothing more.
 - **(b) Formalise it.** My estimate: five to ten times the conjecture-7 formalisation (which was 1,518 lines in
   one hour-long run after a day of preparation), because Weyl differencing for cubics, the Fejér kernel, the
   digit-window bookkeeping and several explicit "for b large enough" inequalities with a 2^16000-size threshold
