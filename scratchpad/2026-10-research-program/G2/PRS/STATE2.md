@@ -25,7 +25,55 @@ and its traps still hold. Times UTC (`date -u`).
   `gh workflow run "GPU Device Parity" -R wasabipesto-bot/nice --ref prs2/…` and record the run id (macOS jobs are
   being cancelled in GitHub's queue today: a cancelled macOS job is "not run").
 
-## RUNNER 5 (ADDENDUM-V2-4), in progress — read this first
+## FINAL (runner 5, 2026-12-03 07:11 UTC): the series as handed back — this table replaces every earlier table
+
+**Source of truth:** fork `dev/mo-server` = **`f5a82640`** (tree `33a99604`; pushed 2026-12-02 21:26:48 UTC; checks
+`srcP3`, `srcP3db`, `srcP3dev`, see runner 4's history below). **Base** `origin/main` `4c4432fa`. **Series**
+`prs3/midout-01…20`, local on ivory and on eventeo's clone (there as `wip/p3v5-NN` + local branch refs); NOT on the
+fork; no workflow dispatched; no PR. `git diff --quiet f5a82640 prs3/midout-20-audit-extras` → equal. Commits are the
+director's of 2026-12-03 04:21 (one doc line of `K9` in `coord.rs` fixed in 01–12; 13–20 re-parented on unchanged
+trees: verified by runner 5, the tree hashes of 13–20 equal those of runner 4's commits named in the last column).
+
+Run ids are directories under eventeo `~/research/prs3/runs/` (M4: `~/claude/runs/` on mayalaran). **01–12: every
+check repeated by runner 5 on the commit in the table** (p5…); **13–20: runner 4's runs stand: they were made on the
+same tree under the earlier commit id named in the last column** (the runs are by tree; only the commit object
+differs). Every run passed: rc=0 everywhere except Vulkan device-test binaries that exit 139 after "test result: ok"
+(p5d05 ×3; earlier p3d18b ×1) and p3r14's Vulkan client (139 after recording its field) — classified in
+`../BUILD/NOTES-EXIT139.md` (driver exit handler; `main` shows it too). b = lint + default-member tests + gpu lib
+tests + both client builds (+ clippy both device sets at 03–07, 16–20; + bench example clippy at 07, 19, 20); db =
+`--workspace` with PostgreSQL + nice_common database tests + schema/migration/dump checks; d = device tests CUDA +
+Vulkan on the RTX 3060; w = the workflow's WGSL lint step; e = the bench; r = real API + DB + real clients
+CUDA/Vulkan on real fields; M4 = Apple M4 macOS 27.2 Metal/WGSL.
+
+| # | branch | commit | tree | title | files, lines | checks (all passed) | runs made on |
+|---|---|---|---|---|---|---|---|
+| 01 | `prs3/midout-01-coord` | `e336a1cb` | `716c1522` | midout: the field coordinate | 3, +664 | b `p5b01` | this round (runner 5) on this commit |
+| 02 | `prs3/midout-02-cpu-reference` | `fcb1ee47` | `349c8f9f` | midout: the exact CPU reference of the join | 5, +1842 −2 | b `p5b02` | this round (runner 5) on this commit |
+| 03 | `prs3/midout-03-device-tops` | `9198fda7` | `1899986d` | midout: base 64 on the device, the tops of a slice | 3, +1210 −5 | b `p5b03`; d `p5d03` | this round (runner 5) on this commit |
+| 04 | `prs3/midout-04-device-slice` | `0179e8db` | `16b2ec59` | midout: base 64 on the device, one slice | 3, +2861 −137 | b `p5b04`; d `p5d04` | this round (runner 5) on this commit |
+| 05 | `prs3/midout-05-device-field` | `f2a2eaa9` | `0671ef72` | midout: base 64 on the device, whole fields | 5, +2026 −62 | b `p5b05`; d `p5d05` (incl. group128) | this round (runner 5) on this commit |
+| 06 | `prs3/midout-06-kernel-lint` | `90294af1` | `64e8b1e9` | midout: lint the base-64 kernels' WGSL in CI | 3, +140 −26 | b `p5b06`; w `p5w06`; d `p5d06` | this round (runner 5) on this commit |
+| 07 | `prs3/midout-07-bench` | `cfa452c1` | `376bd850` | midout: the base-64 bench | 6, +849 −131 | b `p5b07`; d `p5d07`; e `p5e07`; M4 tests `p5m07` | this round (runner 5) on this commit |
+| 08 | `prs3/midout-08-wire` | `99a2a5b9` | `c4be29c1` | midout: the wire of the mode's endpoints (library side) | 2, +491 −2 | b `p5b08` | this round (runner 5) on this commit |
+| 09 | `prs3/midout-09-schema-queries` | `77cbd0ad` | `bc6f7f78` | midout: the server's tables and queries | 6, +1048 | b `p5b09`; db `p5db09` | this round (runner 5) on this commit |
+| 10 | `prs3/midout-10-endpoints` | `c5e49c06` | `39840d3b` | api: GET /claim/midout and POST /submit/midout | 11, +2555 −6 | b `p5b10`; db `p5db10` | this round (runner 5) on this commit |
+| 11 | `prs3/midout-11-jobs` | `2b29d703` | `cf1bc8df` | jobs: the middle-out pass | 9, +1460 −16 | b `p5b11`; db `p5db11` | this round (runner 5) on this commit |
+| 12 | `prs3/midout-12-dev-server` | `73d0255a` | `2e7261de` | midout: a development server for the mode's two endpoints | 6, +895 −7 | b `p5b12`; db `p5db12` | this round (runner 5) on this commit |
+| 13 | `prs3/midout-13-client-mode` | `40404a07` | `dcf0714b` | client: the midout mode (base 64) | 17, +2598 −31 | b `p3b13`; db `p3db13b`; r `p3r13b`; M4 2 fields `p3c13b` + API `p3a13b` | runs on the same tree under the earlier commit `3c8ca797` |
+| 14 | `prs3/midout-14-insert-script` | `b12a94ad` | `b3d240da` | midout: the insertion script and the operator's notes | 11, +2585 −3 | b `p3b14`; db `p3db14b`; r `p3r14` (base-64 insertion) | runs on the same tree under the earlier commit `393d2951` |
+| 15 | `prs3/midout-15-site` | `14550de6` | `3ef3d797` | web: middle-out progress and credit on the site | 2, +70 −29 | b `p3b15`; db `p3db15b`; prettier + node --check (blob `7ba059a9`) | runs on the same tree under the earlier commit `1ab92c21` |
+| 16 | `prs3/midout-16-wide-slice` | `31785a0f` | `4b41190f` | midout: the wide device path, one slice | 5, +4305 −25 | b `p3b16b`; d `p3d16b` | runs on the same tree under the earlier commit `1cc22145` |
+| 17 | `prs3/midout-17-wide-lint` | `495e65fd` | `1cfebe40` | midout: lint the wide kernels' WGSL in CI | 2, +70 −4 | b `p3b17`; w `p3w17b`; d `p3d17` | runs on the same tree under the earlier commit `76724dd8` |
+| 18 | `prs3/midout-18-wide-field` | `0463fd80` | `fb4c7532` | midout: wide fields, and base 65 in the client | 10, +1991 −104 | b `p3b18`; d `p3d18b`; r `p3r18`; M4 1 field `p3c18c` + API `p3a18c` | runs on the same tree under the earlier commit `856a4dc6` |
+| 19 | `prs3/midout-19-wide-bench` | `35b557d5` | `5dffbde1` | midout: the wide bench | 7, +344 −10 | b `p3b19`; d `p3d19`; e `p3e19` (incl. `--narrow`) | runs on the same tree under the earlier commit `b6e39193` |
+| 20 | `prs3/midout-20-audit-extras` | `56b2fc87` | `33a99604` | midout: the long audits, and compile them in just lint | 5, +488 −23 | b `p3b20`; d `p3d20`; M4 tests `p3m20c` | runs on the same tree under the earlier commit `1b97bc7f` |
+
+Descriptions (`bodies2/`): each branch's own commit id removed and replaced by "on this branch" (runner 5); 01–12's
+run ids and numbers are this round's (p5…). `grep -c '⟨'` 0 in every file.
+
+## RUNNER 5 (ADDENDUM-V2-4): notes (the FINAL table above is current)
+
+Runner 5's timed log lines are at the very end of this file (after the director's section).
 
 Started 04:22 UTC. Jobs: (A) checks of 01–12 again on the director's new commits; (B) commit + tree per branch,
 13–20's runs stand for their trees, own commit ids out of the descriptions; (C) the Vulkan client's exit 139 →
@@ -38,7 +86,7 @@ builds at once, card runs after `chain5_dev.done`). Bodies: own commit ids repla
 (04:26; originals in ivory session scratchpad `p5/bodies.orig/`); 01–12's run tags and numbers still the old
 round's until p5 runs are in.
 
-## FINAL (runner 4, 2026-12-03 04:19 UTC): the series as handed back — this table replaces every earlier table
+## History: runner 4's final table (2026-12-03 04:19 UTC), superseded by the FINAL table above (its commit ids are the pre-04:21 ones)
 
 **Source of truth:** fork `dev/mo-server` = **`f5a82640`** (pushed 2026-12-02 21:26:48 UTC as a fast-forward from
 `caec0a8a`, after `srcP3` (lint, default members 306/0/9, gpu lib 314/77 ign., both client builds, clippy both
@@ -553,3 +601,13 @@ prs3/midout-20-audit-extras 1b97bc7f -> 56b2fc87 same tree
   is in flight) makes it certain on Vulkan stops. Written up: `../BUILD/NOTES-EXIT139.md` (no diff proposed; one
   option described for the director). 3 cores kept, 10 deleted. Bodies 13/14/18 not changed (notes say what they
   should say). Bodies 08–10 refilled from p5b/p5db.
+- 07:11 runner 5: p5b11 (2b29d703: lint, 278/0/9 in 7, gpu 311/72 ign., builds) and p5b12 (73d0255a: same counts)
+  green; chain5_cpu/db/dev all done; no rc≠0 in any p5b/p5db run. Bodies 01–12 carry only p5 run ids (checked by
+  grep); no branch's own commit id in any body; no ⟨ anywhere. **FINAL table rewritten at the top** (commit + tree per
+  branch; 13–20 marked as runs on the same tree under the earlier commit). Runner 5 leftovers on eventeo: scripts
+  `~/research/prs3/{chain5_cpu,chain5_db,chain5_dev,jobc}.sh`, worktrees `.worktrees/p5c` (series 20), `.worktrees/p5m`
+  (main), targets `t/p5c`, `t/p5m`, `t/p5ins`, dir `prs3/ins5`, gdb at `~/research/dbg` (unpacked .deb), 3 cores in
+  `runs/p5x` (~1.4 GB; delete when the director is done with them), refs `wip/p3v5-NN`; container p5c-pg removed;
+  nothing of mine running. M4: `~/claude/xfer/prs3v5.bundle`, branch `p5-07`, worktree `src/p5m07`, target `t/p5m07`.
+  keep-up.prs left in place. Next (director): decide on NOTES-EXIT139's SIGTERM option and the wording for 13/14/18;
+  then push `prs3/*` and dispatch the parity workflow per branch.
