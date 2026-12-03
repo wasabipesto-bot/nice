@@ -50,12 +50,10 @@ Other changes:
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `c6f66fdd`. Then delete this line.⟩
-
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- Device tests on the RTX 3060 through CUDA and through Vulkan (run `p3d16`): ⟨each test, result, time⟩.
-- CPU and lint (run `p3b16`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+- Device tests on the RTX 3060 (run `p3d16b`, commit `1cc22145`; test binaries built with `cubecl-cuda,midout-box-tests` and `cubecl-spirv,midout-box-tests`): the six `cubecl_midout_` tests (`slice_part_equals_cpu`, `shared_parents_slice_part_equals_cpu`, `check_rebuilds_the_survivors`, `faults_are_loud`, `timing_stop_is_refused`, and the new `wide_b40_slice_equals_cpu`) pass through CUDA (103 s) and Vulkan (103 s); `wide_slices_equal_cpu` passes through CUDA (127 s) and Vulkan (125 s): base-65 slice 717171717 on the wide path, every count equal to the CPU reference's (tops 1,701,945, survivors 16,482,926, checked 527,041).
+- CPU and lint (run `p3b16b`, commit `1cc22145`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 306 passed, 0 failed, 9 ignored in 8 binaries; `cargo test --release -p nice_common --features gpu --lib`: 314 passed, 0 failed, 73 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 - Not yet run at 64 lanes.
 

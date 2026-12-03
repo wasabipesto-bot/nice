@@ -22,13 +22,11 @@ it, `midout::gpu` is complete for base 64.
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `c6449451`. Then delete this line.⟩
-
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060 and on an Apple M4 (macOS 27.2).
 
-- Device tests on the RTX 3060 through CUDA and through Vulkan (run `p3d07`): ⟨each test, result, time⟩.
-- `midout_bench` (run `p3e07`): clippy and release builds with `cubecl-cuda,midout-bench` and `cubecl-spirv,midout-bench`, `--help`; part field 77777 (128 slices) through CUDA, Vulkan, and `--host-tops` through CUDA: ⟨counts, times⟩.
-- Metal: on the Apple M4 the first macOS step of the parity workflow, `cargo test --release --features cubecl -p nice_common -- --ignored --nocapture` (wgpu → Metal, WGSL) (run `p3m07` on the M4): ⟨passed/failed/ignored, time⟩. CubeCL's MSL compiler (`cubecl-metal`) was not run.
+- Device tests on the RTX 3060 (run `p3d07`, commit `c6449451`; test binaries built with `cubecl-cuda,midout-box-tests` and `cubecl-spirv,midout-box-tests`): `cubecl_midout_slice_part_equals_cpu`, `cubecl_midout_shared_parents_slice_part_equals_cpu`, `cubecl_midout_check_rebuilds_the_survivors`, `cubecl_midout_faults_are_loud` and `cubecl_midout_timing_stop_is_refused` pass through CUDA (121 s for the five) and through Vulkan (130 s).
+- `midout_bench` (run `p3e07`): clippy and release builds with `cubecl-cuda,midout-bench` and `cubecl-spirv,midout-bench`, `--help`; part field 77777 (128 slices) through CUDA, Vulkan, and `--host-tops` through CUDA. All five steps exit 0, and the three runs give the same counts: survivors 1,507,255,587, checked 43,284,600, no nice number, tops 30,589,955 (`--host-tops` tests 268,435,456 tops on the host where the device path tests 51,980,416). Times: 11.32 s CUDA, 10.74 s Vulkan, 20.21 s `--host-tops` (one run each, with CPU builds running on the same machine; not a benchmark).
+- Metal: on the Apple M4 the first macOS step of the parity workflow, `cargo test --release --features cubecl -p nice_common -- --ignored --nocapture` (wgpu → Metal, WGSL) (run `p3m07` on the M4, macOS 27.2, commit `c6449451`): 47 passed, 0 failed in 5 binaries, 234 s after a 126 s build; device "Apple M4 (Metal, wgpu<wgsl>)". CubeCL's MSL compiler (`cubecl-metal`) was not run.
 - CPU and lint (run `p3b07`, commit `c6449451`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 261 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 294 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean; clippy `-D warnings` on the examples with `cubecl,midout-bench` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 - Not yet run at 64 lanes.

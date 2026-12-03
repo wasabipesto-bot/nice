@@ -25,7 +25,63 @@ and its traps still hold. Times UTC (`date -u`).
   `gh workflow run "GPU Device Parity" -R wasabipesto-bot/nice --ref prs2/…` and record the run id (macOS jobs are
   being cancelled in GitHub's queue today: a cancelled macOS job is "not run").
 
-## RUNNER 3 (final round, ADDENDUM-V2-2): read this section first; it supersedes the rest of this file
+## FINAL (runner 4, 2026-12-03 04:19 UTC): the series as handed back — this table replaces every earlier table
+
+**Source of truth:** fork `dev/mo-server` = **`f5a82640`** (pushed 2026-12-02 21:26:48 UTC as a fast-forward from
+`caec0a8a`, after `srcP3` (lint, default members 306/0/9, gpu lib 314/77 ign., both client builds, clippy both
+device sets + examples), `srcP3db` (`--workspace` with PostgreSQL 365 passed / 0 failed / 52 ignored in 12
+binaries; nice_common `--features database` 5 passed; schema 0 errors; migration on main's schema ok; dumps equal)
+and `srcP3dev` (every middle-out device test of the tree through CUDA and Vulkan on the RTX 3060, all "test result:
+ok") had passed). **Base** `origin/main` `4c4432fa` (unchanged, ls-remote 04:10). **Series** `prs3/midout-01…20`,
+local on ivory (`.worktrees/prs3`) and on eventeo's clone; NOT on the fork; no workflow dispatched; no PR.
+`git diff --quiet f5a82640 prs3/midout-20-audit-extras` → equal. `cargo fmt --all --check` clean on all 20 (ivory);
+attribute scan (doubled/orphaned) on every branch's changed `.rs` files: 0. All 21 descriptions in `bodies2/`
+complete: `grep -c '⟨'` 0 in every file; overview 397 words.
+
+Run ids are directories under eventeo `~/research/prs3/runs/` (M4: `~/claude/runs/` on mayalaran). Every run below
+is on the commit in the table and passed: rc=0 everywhere except Vulkan device-test binaries that exit 139 after
+"test result: ok" (p3d03, p3d05 ×2, p3d18b ×1; the known exit segfault) — and p3r14's Vulkan *client* exited 139
+after recording its field (said in body 14). b = lint + default-member tests + gpu lib tests + both client builds
+(+ clippy both device sets at 03–07, 16–20; + bench example clippy at 07, 19, 20); db = `--workspace` with
+PostgreSQL + nice_common database tests + schema/migration/dump checks; d = device tests CUDA + Vulkan on the RTX
+3060; w = the workflow's WGSL lint step; e = the bench; r = real API + DB + real clients CUDA/Vulkan on real
+fields; M4 = Apple M4 macOS 27.2 Metal/WGSL.
+
+| # | branch | commit | title | files, lines | checks (all passed) |
+|---|---|---|---|---|---|
+| 01 | `prs3/midout-01-coord` | `b07b8fd3` | midout: the field coordinate | 3, +664 | b `p3b01` |
+| 02 | `prs3/midout-02-cpu-reference` | `35510114` | midout: the exact CPU reference of the join | 5, +1842 −2 | b `p3b02` |
+| 03 | `prs3/midout-03-device-tops` | `d700baf9` | midout: base 64 on the device, the tops of a slice | 3, +1210 −5 | b `p3b03`; d `p3d03` |
+| 04 | `prs3/midout-04-device-slice` | `7715e797` | midout: base 64 on the device, one slice | 3, +2861 −137 | b `p3b04`; d `p3d04` |
+| 05 | `prs3/midout-05-device-field` | `b2bafb7a` | midout: base 64 on the device, whole fields | 5, +2026 −62 | b `p3b05`; d `p3d05` (incl. group128) |
+| 06 | `prs3/midout-06-kernel-lint` | `709aa867` | midout: lint the base-64 kernels' WGSL in CI | 3, +140 −26 | b `p3b06`; w `p3w06`; d `p3d06` |
+| 07 | `prs3/midout-07-bench` | `c6449451` | midout: the base-64 bench | 6, +849 −131 | b `p3b07`; d `p3d07`; e `p3e07`; M4 tests `p3m07` |
+| 08 | `prs3/midout-08-wire` | `ff0e3dd0` | midout: the wire of the mode's endpoints (library side) | 2, +491 −2 | b `p3b08` |
+| 09 | `prs3/midout-09-schema-queries` | `f506df64` | midout: the server's tables and queries | 6, +1048 | b `p3b09b`; db `p3db09b` |
+| 10 | `prs3/midout-10-endpoints` | `1ac82fdc` | api: GET /claim/midout and POST /submit/midout | 11, +2555 −6 | b `p3b10`; db `p3db10b` |
+| 11 | `prs3/midout-11-jobs` | `aa2ca265` | jobs: the middle-out pass | 9, +1460 −16 | b `p3b11`; db `p3db11b` |
+| 12 | `prs3/midout-12-dev-server` | `1c55ad70` | midout: a development server for the mode's two endpoints | 6, +895 −7 | b `p3b12`; db `p3db12b` |
+| 13 | `prs3/midout-13-client-mode` | `3c8ca797` | client: the midout mode (base 64) | 17, +2599 −32 | b `p3b13`; db `p3db13b`; r `p3r13b`; M4 2 fields `p3c13b` + API `p3a13b` |
+| 14 | `prs3/midout-14-insert-script` | `393d2951` | midout: the insertion script and the operator's notes | 11, +2585 −3 | b `p3b14`; db `p3db14b`; r `p3r14` (base-64 insertion) |
+| 15 | `prs3/midout-15-site` | `1ab92c21` | web: middle-out progress and credit on the site | 2, +70 −29 | b `p3b15`; db `p3db15b`; prettier + node --check on ivory (blob `7ba059a9`) |
+| 16 | `prs3/midout-16-wide-slice` | `1cc22145` | midout: the wide device path, one slice | 5, +4305 −25 | b `p3b16b`; d `p3d16b` |
+| 17 | `prs3/midout-17-wide-lint` | `76724dd8` | midout: lint the wide kernels' WGSL in CI | 2, +70 −4 | b `p3b17`; w `p3w17b`; d `p3d17` |
+| 18 | `prs3/midout-18-wide-field` | `856a4dc6` | midout: wide fields, and base 65 in the client | 10, +1991 −104 | b `p3b18`; d `p3d18b`; r `p3r18` (base-65 insertion); M4 1 field `p3c18c` + API `p3a18c` |
+| 19 | `prs3/midout-19-wide-bench` | `b6e39193` | midout: the wide bench | 7, +344 −10 | b `p3b19`; d `p3d19`; e `p3e19` (incl. `--narrow`) |
+| 20 | `prs3/midout-20-audit-extras` | `1b97bc7f` | midout: the long audits, and compile them in just lint | 5, +488 −23 | b `p3b20`; d `p3d20`; M4 tests `p3m20c` |
+
+Superseded runs (on commit ids that changed; do not cite): p3b09, p3db09–15, p3r13 (void, nothing inserted),
+p3b16, p3d16, p3w17, p3d18, p3c13/p3a13, p3c18/p3a18, p3c18b/p3a18b, p3m20, p3m20b. Fixes this round: 09 (blank
+line, cargo fmt) and 16/17 (`queue_batch` signature, cargo fmt); later branches re-parented on unchanged trees.
+Field equality across devices: base-64 t0/t1 (CUDA, Vulkan on the 3060 in p3r13b and p3r14; Metal in p3c13b) and
+base-65 t0 (CUDA p3r18; Metal p3c18c) give identical survivors and checked.
+
+**Still running / left:** nothing of the series. eventeo stays on; `~/research/keep-up.prs` left in place. My
+eventeo helpers: `m4api.sh`, `m4api2.sh`, `m4ins.sh`, `m4api_stop.sh`, `chain_fix*.sh`; worktrees `p3m4`, `p3m4i`,
+`p3ins`; targets `t/p3m4`, `t/p3m4ins`. No container of mine left running (p3m-pg removed). Next (director): read,
+then push `prs3/*` and dispatch the parity workflow per branch; the bodies' parity sentence then gets its run id.
+
+## RUNNER 3 (final round, ADDENDUM-V2-2): history — the FINAL section above is current
 
 The older sections below are history. Runner 2's table heads and "(same tree)" notes are stale; there is no
 "Current table" for prs2 (the review was right). Every prs2 check is superseded: every branch's tree changes in
@@ -64,28 +120,7 @@ side, then per-branch rules; the builder and rules are in ivory's session scratc
 `/tmp/claude-1000/-home-claude/324735b8-5439-5545-8cc9-5971228cc742/scratchpad/p3/{build.py,fix.py}`, not kept).
 `git diff --quiet f5a82640 prs3/midout-20-audit-extras` → equal (18:00). Attribute scan (doubled / orphaned): clean.
 
-| # | branch | commit | from prs2 | what changed against prs2 besides the source commit's items |
-|---|---|---|---|---|
-| 01 | `prs3/midout-01-coord` | `b07b8fd3` | 01 | coord.rs interim base-65 sentence ("no client searches them"), no wide path named |
-| 02 | `prs3/midout-02-cpu-reference` | `35510114` | 02 | |
-| 03 | `prs3/midout-03-device-tops` | `d700baf9` | 03 | |
-| 04 | `prs3/midout-04-device-slice` | `7715e797` | 04 | `expansion_bits_profile` removed; "the profiles" out of tier (c) (04–19) |
-| 05 | `prs3/midout-05-device-field` | `b2bafb7a` | 05 | fault comments say "tests only" at 05–12 (no `midout-fault` caller before 13) |
-| 06 | `prs3/midout-06-kernel-lint` | `709aa867` | 06 | |
-| 07 | `prs3/midout-07-bench` | `c6449451` | 07 | |
-| 08 | `prs3/midout-08-wire` | `ff0e3dd0` | 08 | B1: `route.rs` and its `mod.rs` lines removed (08–12); title/message "the wire" |
-| 09 | `prs3/midout-09-schema-queries` | `25c88d0f` | 09 | |
-| 10 | `prs3/midout-10-endpoints` | `b7eeceb7` | 10 | |
-| 11 | `prs3/midout-11-jobs` | `0f2cd4d2` | 11 | |
-| 12 | `prs3/midout-12-dev-server` | `738ede34` | 12 | |
-| 13 | `prs3/midout-13-client-mode` | `61f5d109` | 13 | B1: route arrives; B5: client test `claims_are_checked_before_work` asserts a base-65 claim is refused (13–17) |
-| 14 | `prs3/midout-14-insert-script` | `d52bcd02` | 14 | B5: coord `client_bases` asserts 65 is known but not searched (14–17); notes section on database tests |
-| 15 | `prs3/midout-15-site` | `03746fce` | 15 | |
-| 16 | `prs3/midout-16-wide-slice` | `33d13726` | 16 | B3: no wide WGSL dump test, workflow as 15's; `pf_w` comments without the bench (16–18) |
-| 17 | `prs3/midout-17-wide-lint` | `83a9508c` | 16 | NEW: the wide WGSL dump test + the workflow's wide `--require` lines |
-| 18 | `prs3/midout-18-wide-field` | `d0672576` | 17 | final coord.rs wording (clients search 65; 68–70 for the wide path's measurements) |
-| 19 | `prs3/midout-19-wide-bench` | `ea5fa378` | 18 | `pf_w` comments name the bench's `--pf-digits` |
-| 20 | `prs3/midout-20-audit-extras` | `2767802a` | 19 | staged tests gone (A7); `just lint` compiles `midout-box-tests`; tier (c) text "CI compiles them" |
+(Runner 3's table of prs3 ids removed: superseded by the FINAL table above.)
 
 Commit messages: `scratchpad/.../p3/msg3/NN.txt` (all lines ≤ 72; 08, 13, 16, 17, 20 rewritten for B1/B3/A7/10.3).
 Author stays `Claude <claude@example.com>` (C6 nice; a squash merge replaces it).
@@ -208,53 +243,9 @@ or `nice_jobs`' tests, plus the exact command that ran them; device branches: "N
 request for the RX 9070 XT run (04, 05); no process words ("proposal", "earlier draft", "the source", plans,
 stages, reviews) and no later branch.
 
-## Table of branches as runner 1 left it (ids of 04–19 SUPERSEDED: see "Current table" under Runner 2)
+## Table of branches as runner 1 left it
 
-"Final head" is the local branch on ivory = what goes to the fork. Some runs were queued on an earlier commit with
-the SAME TREE (column "runs on"): a run is valid for the final head when the trees are equal (`git rev-parse
-X^{tree}`); say so in the body, as the first cut did for its 05 and 18. eventeo refs: `prs2/midout-NN-*` on
-eventeo's clone point to the FIRST commits (old ids); `wip/prs2-NNb` to the final ones.
-
-| # | branch | final head | runs on (eventeo ref, commit) | run tags (`~/research/prs/runs/`) | status 15:05 | fork |
-|---|---|---|---|---|---|---|
-| 01 | `prs2/midout-01-coord` | `29f3caef` (= o01's commit) | — | none needed: first cut's `b01` | verified | pushed 15:04; parity run 46910181031 |
-| 02 | `prs2/midout-02-cpu-reference` | `ac4bcdb6` | `prs2/…-02` `ac4bcdb6` | `v2b02` | lint ok; tests 261 (default members); gpu lib 291 (66 ign.); builds ok | pushed 15:04; parity run 46910187559 |
-| 03 | `prs2/midout-03-device-tops` | `684f01fa` | `prs2/…-03` `684f01fa` | `v2b03` (running), `v2c03` clippy both sets ok, `v2d03` tops test CUDA ok + Vulkan ok (238,813 / 238,872 / 239,016) | waiting for `v2b03` | — |
-| 04 | `prs2/midout-04-device-slice` | `3db02810` | `prs2/…-04` `3db02810` | `v2b04` (queued), `v2c04` clippy ok, `v2d04` `cubecl_midout_` (2) + `gpu_slices_equal_cpu` CUDA ok + Vulkan ok | waiting for `v2b04` | — |
-| 05 | `prs2/midout-05-device-field` | `d21ce2c5` | `wip/prs2-05b` `d21ce2c5` | `v2b05b` (running, verify2.sh), `v2c05b`, `v2d05b` (tbin3 then dev after `v2d16/dev.done`, ~1.5 h on the card) | queued | — |
-| 06 | `prs2/midout-06-kernel-lint` | `095e31a3` | `wip/prs2-06b` `095e31a3` | `v2b06b` (verify2), `v2w06b` (wgsl, after `v2d05b`) | queued | — |
-| 07 | `prs2/midout-07-bench` | `2a31b531` | `prs2/…-07` `39fe8423` (same tree) | `v2b07`, `v2c07`, `v2d07` (timing stop), `v2e07` (bench.sh + a `--host-tops` CUDA run, `done2`) | queued | — |
-| 08 | `prs2/midout-08-route-wire` | `28c471df` | `prs2/…-08` `7d4d5fee` (same tree) | `v2b08`, `v2c08` | queued | — |
-| 09 | `prs2/midout-09-schema-queries` | `98708528` | `prs2/…-09` `1539dd91` (same tree) | `v2b09`, `v2db09` (db.sh: `--workspace` + PostgreSQL; chain starts `e2e-pg`) | queued | — |
-| 10 | `prs2/midout-10-endpoints` | `5aa4fb2a` | `prs2/…-10` `40bb28f7` (same tree) | `v2b10`, `v2db10` | queued | — |
-| 11 | `prs2/midout-11-jobs` | `777c45bf` | `prs2/…-11` `06e21484` (same tree) | `v2b11`, `v2db11` (then the chain stops `e2e-pg`) | queued | — |
-| 12 | `prs2/midout-12-dev-server` | `d08ab14d` | `prs2/…-12` `b829ebf7` (same tree) | `v2b12`, `v2k12` (coord.sh smoke) | queued | — |
-| 13 | `prs2/midout-13-client-mode` | `2932a0e8` | `prs2/…-13` `b775650e` (same tree) | `v2b13`, `v2x13` (client tests `--features gpu`; clippy `gpu,midout-fault`; `midout` tests with `midout-fault`), `v2r13` (real2.sh: two real base-64 fields CUDA + Vulkan) | queued | — |
-| 14 | `prs2/midout-14-insert-script` | `d5aae2e8` | `prs2/…-14` `ff3174ba` (same tree) | `v2b14`, `v2db14`, `v2st14` (stack.sh; chain starts/stops `e2e-pg`) | queued | — |
-| 15 | `prs2/midout-15-site` | `70c95156` | — (Rust tree = 14's) | on ivory 14:58: `prettier@3.3.3 --tab-width 4 --check web/index.html` ok; `node --check` of its module ok | verified once 14 is | — |
-| 16 | `prs2/midout-16-wide-slice` | `c28fd91d` | `prs2/…-16` `0d5e25f8` (same tree) | `v2b16`, `v2c16`, `v2d16` (`cubecl_midout_wide_b40_slice_equals_cpu`, `wide_slices_equal_cpu`), `v2w16` | queued | — |
-| 17 | `prs2/midout-17-wide-field` | `348ef3ef` | `wip/prs2-17b` `348ef3ef` | `v2b17`, `v2c17`, `v2d17` (`cubecl_midout_wide_`, `wide_faults_are_loud`, `wide_field_parent_sharing_is_exact_and_loud`), `v2d17s` (`wide_slices_equal_cpu` with `MIDOUT_WIDE_SHARE=1`; `bin/v2d17s-*` are symlinks to `v2d17-*`), `v2r17` (real65.sh) | queued | — |
-| 18 | `prs2/midout-18-wide-bench` | `052f8f06` | `prs2/…-18` `052f8f06` | `v2b18`, `v2e18` (benchw.sh) | queued | — |
-| 19 | `prs2/midout-19-audit-extras` | `597579c1` | `prs2/…-19` `597579c1` | `v2b19`, `v2c19` (clippy with `cubecl-cuda,midout-box-tests`: compiles and lints the moved tests; they are not run: staged data, hours, or a filled card) | queued | — |
-
-**Tree check done on ivory 15:04:** `git diff --quiet 8fa1b88d prs2/midout-19-audit-extras` → equal. Chain:
-4c4432fa → 01 → … → 19, one commit each (`git log --oneline 4c4432fa..prs2/midout-19-audit-extras` = 19 lines).
-
-**Superseded first commits (do not push them anywhere):** 05 `90776e23` and 06 `f252268e` fail clippy
-(`unused_assignments`: `let mut host_wait = 0f64` with the host-tops arm gone; fixed in `d21ce2c5` by `let host_wait =
-t0.elapsed()…` where it is set); 17 `826a6ae3` (commit message said "two fault bits"; three). Their runs `v2b05`,
-`v2c05` (rc 101), `v2d05` (device tests on the bad tree, superseded by `v2d05b`), `v2b06`, `v2w06` are not evidence for
-the final heads (05/06 trees differ; ignore them). I tried to kill those queued chains; the session's permission
-classifier refused the kill, so they run to the end (they only cost time: `v2d05` holds the card until about
-16:30). Everything after them in the queues is valid.
-
-**Queues on eventeo** (bash PIDs, all `nohup`; each waits on a `done` file): CPU chain on worktree `prs`
-(`verify.sh`, `db.sh`, `coord.sh`, `extra.sh`, `stack.sh`): 401161 (v2b03), 405222 → 405567 → 405714 → 405905 →
-406521 → 409281 → 409371 → 409434 → 409564 → 409748 → 410053 → 414927 → 420317 (v2b17, v2b18, v2b19). CPU on worktree
-`prs2v` (new copies `verify2.sh`, `chk23.sh`, `tbin3.sh`, target `t/prs2v`, `t/prs2v-chk`): 415389. Card and worktree
-`prs-chk`: 405568 (old dev 05) → 405715 (old 06 wgsl) → 422476 (`~/research/prs/q07.sh`: 07's clippy, test binaries, timing-stop test, bench.sh, host-tops run, then `runs/v2e07/done2`; the first 07 chain died at start, re-queued 15:07) → 406522 → 409749
-→ 414928 (16) → 415390 (05' device + 06' wgsl) → 420318 (17, 18, 19 checks). Expected end of everything: roughly
-19:30–20:00 UTC (05' device set ~1.5 h starts after 16's device runs).
+Removed (prs2 ids, superseded): the FINAL table at the top is the only table.
 
 ## Decisions taken while cutting (beyond the design above)
 
@@ -439,3 +430,84 @@ classifier refused the kill, so they run to the end (they only cost time: `v2d05
   by id (same trees except 09). Redone: API `p3a13b` (m4api2.sh fixed to build the script against its own tree, and
   to try a second insertion), M4 `p3c13b`, `p3c18b` (client builds) and `p3m20b` (Metal tests at 8d9062e2).
   Bodies: old ids replaced by new ones.
+- 22:55 runner 4: M4 redone on the new ids. `p3m20b` (8d9062e2, Metal/WGSL, macOS 27.2): build 140 s, `cargo test
+  --release --features cubecl -p nice_common -- --ignored --nocapture` rc=0 199 s, 52 passed / 0 failed in 7
+  binaries (device "Apple M4 (Metal, wgpu<wgsl>)"). `p3c13b` (3c8ca797, 123 s build) + API `p3a13b` (nice_api
+  3c8ca797, insertion 393d2951 against its own tree: 262,144 fields, second insertion refused rc=1): field t0
+  242.21 s survivors 47956803400 checked 1376600006; t1 234.55 s survivors 48153982105 checked 1382847834; both
+  canon (submissions 1, 2). `p3c18b` (40ca588c, 133 s) + `p3a18b` (base 65, 274,625 fields, second insertion
+  refused): b65 field t0 310.25 s survivors 69504455263 checked 2219452781 slices 4225 canon. APIs stopped by PID,
+  p3m-pg removed, ivory forwards closed by PID. Counts equal the first M4 runs (p3c13/p3c18) exactly. Bodies 13
+  and 18 cite p3c13b/p3a13b and p3c18b/p3a18b, each with one ⟨⟩ left for the comparison with p3r13 / p3r18.
+- 22:56 runner 4: bodies complete (no ⟨): 01–07 except 06 (one ⟨ for p3d06). **06 had no device run in chain_dev**; queued `chain_fix2.sh` (eventeo PID 1066312): after chain_dev.done, `dev.sh 06 p3d06 cubecl_midout_ gpu_slices_equal_cpu`. p3d05, p3w06, p3d07, p3e07 green (Vulkan 139 after ok only: p3d05 field_only, check_input). p3r13 running.
+- 23:27 runner 4: **CORRECTION to my 19:26 entry: the `realapi.sh` fix was NOT uploaded then** (my command's
+  `grep -c` returned 1 on a zero count and the `&&` chain stopped before `scp`). So **p3r13 is void**: 14's script
+  failed to build against 13's tree (rc=101), nothing inserted, both clients found nothing to claim (rc=0 in 1 s
+  and 0 s, no submission). The fix is uploaded now (23:27, `grep -c WI/common` = 1; no realapi.sh was running).
+  Re-run queued: `chain_fix3.sh` (PID in `runs/chain_fix3.nohup`): after chain_fix2 → `realapi.sh 13 p3r13b 64 14`.
+  **p3r14 (393d2951) done**: insertion 262,144 fields / 100 chunks, second refused rc=1; CUDA client rc=0 69 s,
+  field t0 68.87 s survivors 47956803400 checked 1376600006 (= M4 p3c13b t0); Vulkan client field t1 61.06 s
+  survivors 48153982105 checked 1382847834 (= M4 t1), recorded canon, then **the Vulkan client process exited
+  rc=139** after "1 field(s) searched and recorded" (the exit segfault NOTES-S3C item 4 recorded for the Vulkan
+  client; a user sees a non-zero exit). jobs rc=0. Bodies must say so.
+- 23:28 runner 4: bodies 10, 11 complete (p3b10/11 + p3db10b/11b, new commits). Filler now uses p3b09b for 09 and p3dbNNb for 09–15. Expected ends: chain_cpu ~03:00, chain_dev ~02:00, then p3d06, p3r13b, p3b09b (~03:30).
+- 00:15 runner 4: **p3b16 lint FAILED** (`cargo fmt --check`: `gpu_wide.rs:3387`, `queue_batch`'s signature fits on
+  one line after the subtraction; 16 and 17 only). `cargo fmt --all --check` run on ivory on all 20 branches
+  (no build): only 16 and 17 differed. Fixed by `cargo fmt` (1+/7−, that hunk only): **16 = `1cc22145`**, **17 =
+  `76724dd8`**; 18–20 re-parented on unchanged trees: 18 `40ca588c`→`856a4dc6`, 19 `bffa7f8f`→`b6e39193`, 20
+  `8d9062e2`→`1b97bc7f` (20 still = `f5a82640`; list `p4/recut2.txt`, eventeo `recut2.txt`). Refs moved on ivory
+  and on eventeo (wip/p3fix2-NN + `git branch -f`). chain_cpu/chain_dev from here use the new ids (p3r18, p3e19,
+  p3d19, p3d20, p3b17–20). Superseded by id: p3d16, p3w17, p3d18 (old 18 id, same tree), p3b16 — re-runs queued:
+  `chain_fix4.sh` (PID 1143866; after chain_fix3: p3d16b, p3w17b, p3d18b), `chain_fix5.sh` (PID 1143867; after
+  chain_fix: p3b16b). M4 runs at 18 (p3c18b/p3a18b) and 20 (p3m20b) are on old ids again: redo once 16–20's
+  CPU checks are green (p3c18c/p3a18c, p3m20c). Bodies' ids replaced.
+- 01:25 runner 4: chain_cpu done: p3b17–20 green on the new ids (76724dd8, 856a4dc6, b6e39193, 1b97bc7f); bodies'
+  CPU bullets 12–15, 17–20 filled. p3b09b, p3b16b pending. **17 had no device run queued**: `chain_fix6.sh`
+  (PID 1195845; after chain_fix4: `dev.sh 17 p3d17 cubecl_midout_ wide_slices_equal_cpu`). M4 redone on the new
+  ids: `p3m20c` (1b97bc7f): build 140 s, 52 passed / 0 failed in 7 binaries, 174 s (body 20 filled); `p3c18c`
+  (856a4dc6, 132 s, binary sha256 identical to p3c18b's) + API `p3a18c` (base 65, second insertion refused):
+  field run started 01:24 (forwards PIDs in `p4/tun*.pid`).
+- 01:30 runner 4: `p3c18c`/`p3a18c` (856a4dc6): b65 field t0 311.57 s survivors 69504455263 checked 2219452781 slices 4225, canon; API stopped by PID, p3m-pg removed, forwards closed by PID. Body 18 cites p3c18c/p3a18c/p3m20c. M4 work for this round is complete.
+- 02:31 runner 4: green: p3b09b (f506df64: lint, 267/0/9 in 7, gpu 300/72 ign., builds), p3b16b (1cc22145: lint,
+  306/0/9 in 8, gpu 314/73 ign., builds, clippy both), p3r18 (856a4dc6: base 65 inserted, second refused; CUDA
+  t0 104.18 s survivors 69504455263 checked 2219452781 = M4 p3c18c; Vulkan t1 98.05 s 69609136709/2222831066;
+  both canon, both clients exit 0; jobs ok), p3e19 (b6e39193: all steps rc=0; b65 13731 CUDA/Vulkan/--pf-digits
+  same counts, sampled check equal; MIDOUT_STOP=3 ok; --narrow wide = narrow counts), p3d19 (9 tests both
+  runtimes). Bodies complete: 09, 10, 11, 12, 14, 15, 19; 18 waits for p3d18b; 13 for p3r13b; 06 for p3d06; 16
+  for p3d16b; 17 for p3w17b, p3d17; 20 for p3d20.
+- 03:32 runner 4: green: p3d20 (1b97bc7f, 9 tests both runtimes), p3d06 (709aa867, 4 cubecl_midout_ + gpu_slices both runtimes), **p3r13b** (3c8ca797, 14's script against its own tree: 262,144 fields, second refused; CUDA t0 65.22 s 47956803400/1376600006, Vulkan t1 60.34 s 48153982105/1382847834 = M4 p3c13b; both canon; both clients rc=0; jobs ok). Bodies complete: 01–15, 19, 20 and the overview (397 words). Left: 16 (p3d16b), 17 (p3w17b, p3d17), 18 (p3d18b).
+- 04:19 runner 4: p3d18b (856a4dc6, all 11 filters both runtimes; Vulkan 139 after ok once) and p3d17 (76724dd8) green; bodies 16, 17, 18, 08 completed; no ⟨ left in any body. FINAL table written at the top. Runner 4 hands back.
+
+## DIRECTOR, 2026-12-03 04:21 UTC: one doc line fixed in 01–12; all twenty commit ids changed
+
+My scan of the finished series (every line the last source commit removed or reworded, looked for in every
+branch) found one leftover: `common/src/midout/coord.rs`, the doc comment of `K9`, read "The first coordinate,
+`(4, 9, 6)` …" in branches 01–12 and was corrected only at 13. I replaced that one line in 01–12 by the final
+wording ("`K9`, the coordinate `(4, 9, 6)` …") and re-parented 13–20 on their unchanged trees (git
+commit-tree, same messages and dates; verified: 01–12 differ from their predecessors by exactly that line,
+13–20 have identical trees, the tree of 20 equals `f5a82640`). The local branches `prs3/*` now point to the new
+commits. **Checks of 01–12 must be repeated on the new commits; 13–20's runs stand for their trees, to be
+recorded by tree hash.** Old → new:
+
+```
+prs3/midout-01-coord b07b8fd3 -> e336a1cb tree changed (one line)
+prs3/midout-02-cpu-reference 35510114 -> fcb1ee47 tree changed (one line)
+prs3/midout-03-device-tops d700baf9 -> 9198fda7 tree changed (one line)
+prs3/midout-04-device-slice 7715e797 -> 0179e8db tree changed (one line)
+prs3/midout-05-device-field b2bafb7a -> f2a2eaa9 tree changed (one line)
+prs3/midout-06-kernel-lint 709aa867 -> 90294af1 tree changed (one line)
+prs3/midout-07-bench c6449451 -> cfa452c1 tree changed (one line)
+prs3/midout-08-wire ff0e3dd0 -> 99a2a5b9 tree changed (one line)
+prs3/midout-09-schema-queries f506df64 -> 77cbd0ad tree changed (one line)
+prs3/midout-10-endpoints 1ac82fdc -> c5e49c06 tree changed (one line)
+prs3/midout-11-jobs aa2ca265 -> 2b29d703 tree changed (one line)
+prs3/midout-12-dev-server 1c55ad70 -> 73d0255a tree changed (one line)
+prs3/midout-13-client-mode 3c8ca797 -> 40404a07 same tree
+prs3/midout-14-insert-script 393d2951 -> b12a94ad same tree
+prs3/midout-15-site 1ab92c21 -> 14550de6 same tree
+prs3/midout-16-wide-slice 1cc22145 -> 31785a0f same tree
+prs3/midout-17-wide-lint 76724dd8 -> 495e65fd same tree
+prs3/midout-18-wide-field 856a4dc6 -> 0463fd80 same tree
+prs3/midout-19-wide-bench b6e39193 -> 35b557d5 same tree
+prs3/midout-20-audit-extras 1b97bc7f -> 56b2fc87 same tree
+```

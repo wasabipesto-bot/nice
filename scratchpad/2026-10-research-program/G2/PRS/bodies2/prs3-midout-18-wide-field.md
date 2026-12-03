@@ -40,19 +40,24 @@ lets the client's `midout` mode search base 65.
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `40ca588c`. Then delete this line.⟩
-
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- Device tests on the RTX 3060 through CUDA and through Vulkan (run `p3d18`): ⟨each test, result, time⟩.
-- The real client against the real API (run `p3r18`), all on 127.0.0.1: PostgreSQL 17 from this branch's `schema/schema.sql`, base 65 inserted by the insertion script (a second insertion refused), `nice_api` started, `nice_client midout` once through CUDA and once through Vulkan (one real field each, searched and submitted), then `nice_jobs`: ⟨fields, times, counts, the recorded rows⟩.
-- Apple Metal (run `p3c18`/`p3a18`): on an Apple M4 (macOS 27.2), `nice_client` built at this commit with
-  `--features cubecl` (wgpu, WGSL → Metal; 133 s), one run of `nice_client midout --gpu-backend cubecl` against
+- Device tests on the RTX 3060 (run `p3d18b`, commit `856a4dc6`; test binaries built with `cubecl-cuda,midout-box-tests` and `cubecl-spirv,midout-box-tests`), each passing through CUDA and through Vulkan (time CUDA / Vulkan): the nine `cubecl_midout_` tests (108 s / 105 s); `wide_faults_are_loud` (35 s / 36 s); `wide_field_parent_sharing_is_exact_and_loud` (102 s / 100 s); `wide_slices_equal_cpu` (126 s / 125 s); `wide_field_only_defect_is_loud` (98 s / 99 s); `wide_check_input_defect_is_loud` (99 s / 99 s); `wide_transpose_bit_defect_is_loud` (14 s / 12 s); `wide_counter_wrap_is_loud_for_survivors_only` (8 s / 8 s); `wide_field_485_equals_496_slice_by_slice` (17 s / 15 s); `wide_whole_small_bases_vs_brute_force` (1,954 s / 2,480 s); `wide_sampled_rerun_with_clipping_equals_cpu` (186 s / 228 s). The Vulkan binary of `wide_check_input_defect_is_loud` exited with status 139 after `test result: ok`: a crash at process exit that the Vulkan test binaries show on this machine in many runs, after every test has reported.
+- The real client against the real API (run `p3r18`, commit `856a4dc6`), all on 127.0.0.1: PostgreSQL 17 from this
+  branch's `schema/schema.sql` (no error); base 65 inserted by the insertion script (274,625 fields, 100 chunks); a
+  second insertion refused (exit 1); `nice_api` started; `nice_client midout` once through CUDA and once through
+  Vulkan, one claimed field each. CUDA: field t 0, 104.18 s, survivors 69,504,455,263, checked 2,219,452,781;
+  Vulkan: field t 1, 98.05 s, survivors 69,609,136,709, checked 2,222,831,066; 4,225 slices and no nice number
+  each; both recorded as canon, both clients exited 0. Then `nice_jobs` (exit 0): one middle-out chunk updated, 0
+  disagreeing checks, 0 submissions with nice numbers, 0 searched fields without their canon.
+- Apple Metal (runs `p3c18c`, `p3a18c`): on an Apple M4 (macOS 27.2), `nice_client` built at this commit with
+  `--features cubecl` (wgpu, WGSL → Metal; 132 s), one run of `nice_client midout --gpu-backend cubecl` against
   this branch's `nice_api` on the Linux machine (its own PostgreSQL 17 from this branch's `schema/schema.sql`,
-  base 65 inserted by this branch's script: 274,625 fields, 100 chunks), through ssh forwards bound to loopback
-  at every end. Base-65 field 1 (t 0): 311.76 s, survivors 69,504,455,263, checked 2,219,452,781, 4,225 slices, no
-  nice number; recorded as canon. ⟨equal to the RTX 3060's CUDA counts for the same field in p3r18: yes/no⟩
-- CPU and lint (run `p3b18`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+  base 65 inserted by this branch's script: 274,625 fields, 100 chunks; a second insertion refused), through ssh
+  forwards bound to loopback at every end. Base-65 field 1 (t 0): 311.57 s, survivors 69,504,455,263, checked
+  2,219,452,781, 4,225 slices, no nice number; recorded as canon. Its counts equal those of
+  the RTX 3060's CUDA run of the same field (p3r18). The device tests on Metal: run `p3m20c` at the last branch of the series.
+- CPU and lint (run `p3b18`, commit `856a4dc6`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 306 passed, 0 failed, 9 ignored in 8 binaries; `cargo test --release -p nice_common --features gpu --lib`: 314 passed, 0 failed, 77 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 - Not yet run at 64 lanes.
 

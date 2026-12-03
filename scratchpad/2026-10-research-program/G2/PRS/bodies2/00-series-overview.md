@@ -1,8 +1,7 @@
 ## The middle-out series: an overview
 
-**The mode.** A middle-out field is a range of a per-base coordinate that fixes a few middle digits of n
-(digits 5–7 at base 64) instead of a range of n. The device search pairs a top and a bottom of each n, so it can stay
-inside such a field; one base-64 field (2^57 numbers) took ⟨p3r13: seconds⟩ on an RTX 3060. The client gets a
+**The mode.** A middle-out field fixes a few middle digits of n (digits 5–7 at base 64) instead of being a
+range of n. The device search pairs a top and a bottom of each n, so it stays inside a field; one base-64 field (2^57 numbers) took 69 s on an RTX 3060. The client gets a
 `midout` mode, the API two endpoints, the jobs a pass for progress and credit.
 
 **Order (20 stacked pull requests).**
@@ -24,7 +23,8 @@ inside such a field; one base-64 field (2^57 numbers) took ⟨p3r13: seconds⟩ 
 **What ran where** (Linux x86_64, RTX 3060, unless named). Every branch: lint, the default members' tests,
 the GPU library's tests, both client builds. Device tests through CUDA and Vulkan: 03–07, 16–20. Database tests
 (`--workspace`, PostgreSQL; CI has none): 09–15. The real client against the real API on real fields: 13, 14,
-18. The parity workflow's macOS step on an Apple M4 (macOS 27.2): 07, 20. ⟨Check against the runs.⟩
+18. Apple M4 (macOS 27.2, WGSL): the parity workflow's macOS step at 07 and 20; real fields at 13 and 18, counts
+equal to the RTX 3060's.
 
 **Not run anywhere:** 64 lanes (requested on the maintainer's RX 9070 XT);
 the fork's parity workflow on these branches (it runs when they are pushed); CubeCL's MSL compiler

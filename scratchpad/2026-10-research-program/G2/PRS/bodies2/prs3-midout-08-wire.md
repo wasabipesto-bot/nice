@@ -20,8 +20,6 @@ server's queries and endpoints and the client mode use it.
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `ff0e3dd0`. Then delete this line.⟩
-
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
 - CPU and lint (run `p3b08`, commit `ff0e3dd0`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 267 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 300 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.

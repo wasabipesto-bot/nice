@@ -16,7 +16,9 @@ against a real local stack (API, jobs, PostgreSQL).
   refused without the flag). `--help` prints the operator's notes.
 - `midout::OPERATOR_NOTES`: the rollout in order, each undo in reverse order (closing a base to claims first),
   resetting fields, disqualifying submissions (and putting a faulty client version's fields back), and what the
-  API and the jobs log. The migration's header carries the same text; a test keeps the two equal.
+  API and the jobs log, and a section "Running the tests that need a database" (the variables
+  `NICE_TEST_DATABASE_URL` and `NICE_TEST_MIDOUT_*`, the command with `--workspace`, and that CI's test job runs
+  the default members only). The migration's header carries the same text; a test keeps the two equal.
 - Tests:
   - `common/tests/midout_insert_and_jobs.rs`: the insertion and the jobs' middle-out functions against
     PostgreSQL;
@@ -31,13 +33,22 @@ against a real local stack (API, jobs, PostgreSQL).
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `393d2951`. Then delete this line.⟩
-
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- The real client against the real API (run `p3r14`), all on 127.0.0.1: PostgreSQL 17 from this branch's `schema/schema.sql`, base 64 inserted by the insertion script (a second insertion refused), `nice_api` started, `nice_client midout` once through CUDA and once through Vulkan (one real field each, searched and submitted), then `nice_jobs`: ⟨fields, times, counts, the recorded rows⟩.
-- Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db14`): PostgreSQL 17, a database built from this branch's `schema/schema.sql`, then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace` ⟨…⟩ and `cargo test --release -p nice_common --features database --test '*'` ⟨…⟩; the migration applied to main's schema ⟨rc⟩, and the schema dumps of the two ⟨equal or not⟩.
-- CPU and lint (run `p3b14`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+- The real client against the real API (run `p3r14`, commit `393d2951`), all on 127.0.0.1: PostgreSQL 17 from this
+  branch's `schema/schema.sql` (no error); base 64 inserted by this branch's script (262,144 fields, 100 chunks,
+  coordinate `midout:4,8,5`); a second insertion refused ("overlaps the field … of base 64", exit 1); `nice_api`
+  started; `nice_client midout` once through CUDA (`--gpu-backend cubecl-cuda`) and once through Vulkan
+  (`cubecl-spirv` build, `--gpu-backend cubecl`), each one claimed field, searched and submitted. CUDA: field t 0,
+  68.87 s, survivors 47,956,803,400, checked 1,376,600,006; Vulkan: field t 1, 61.06 s, survivors 48,153,982,105,
+  checked 1,382,847,834; 4,096 slices and no nice number each; both recorded as canon. Then `nice_jobs` (exit 0):
+  one middle-out chunk updated, 0 fields whose check disagrees, 0 submissions with nice numbers, 0 searched fields
+  without their canon; the two fields at check level 1, 262,142 at 0. The CUDA client exited 0; the Vulkan client
+  exited with status 139 after it had logged "1 field(s) searched and recorded": a crash of the Vulkan client at
+  process exit, seen before on this machine, after the work is done; it makes the exit status non-zero.
+  The counts of both fields equal those of the same two fields searched on an Apple M4 through Metal at 13.
+- Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db14b`): PostgreSQL 17, a database built from this branch's `schema/schema.sql` (no error), then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace`: 364 passed, 0 failed, 47 ignored in 12 binaries, no test skipped for want of a database; `cargo test --release -p nice_common --features database --test '*'`: 5 passed, 0 failed; the migration applies to main's schema without error, and the schema dumps of the two are equal.
+- CPU and lint (run `p3b14`, commit `393d2951`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 306 passed, 0 failed, 9 ignored in 8 binaries; `cargo test --release -p nice_common --features gpu --lib`: 313 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 
 ### Not in this PR

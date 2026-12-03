@@ -16,16 +16,14 @@ request shows middle-out bases on the site. With no middle-out rows the page is 
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `1ab92c21`. Then delete this line.⟩
-
 - The page (`web/index.html`, blob `7ba059a9`, the same blob at every later branch of the series): `prettier@3.3.3
   --tab-width 4 --check` passes, and `node --check` of its module script passes (Node 24, on a second Linux
   machine).
 
 The Rust side, on one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060:
 
-- Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db15`): PostgreSQL 17, a database built from this branch's `schema/schema.sql`, then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace` ⟨…⟩ and `cargo test --release -p nice_common --features database --test '*'` ⟨…⟩; the migration applied to main's schema ⟨rc⟩, and the schema dumps of the two ⟨equal or not⟩.
-- CPU and lint (run `p3b15`): `just lint` ⟨…⟩; `cargo test --release` (default members: `nice_client`, `nice_common`) ⟨…⟩; `cargo test --release -p nice_common --features gpu --lib` ⟨…⟩; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv` ⟨…⟩. The test builds ran with LTO off.
+- Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db15b`): PostgreSQL 17, a database built from this branch's `schema/schema.sql` (no error), then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace`: 364 passed, 0 failed, 47 ignored in 12 binaries, no test skipped for want of a database; `cargo test --release -p nice_common --features database --test '*'`: 5 passed, 0 failed; the migration applies to main's schema without error, and the schema dumps of the two are equal.
+- CPU and lint (run `p3b15`, commit `1ab92c21`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 306 passed, 0 failed, 9 ignored in 8 binaries; `cargo test --release -p nice_common --features gpu --lib`: 313 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 
 ### Not in this PR

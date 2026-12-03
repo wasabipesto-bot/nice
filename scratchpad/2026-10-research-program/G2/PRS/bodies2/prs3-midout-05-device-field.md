@@ -54,11 +54,9 @@ account and fault tests are part of this path's checks. It has not been measured
 
 ### How it was tested
 
-⟨FILL from this round's runs only (logs on eventeo `~/research/prs3/runs/<tag>/`), commit `b2bafb7a`. Then delete this line.⟩
-
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- Device tests on the RTX 3060 through CUDA and through Vulkan (run `p3d05`): ⟨each test, result, time⟩.
+- Device tests on the RTX 3060 (run `p3d05`, commit `b2bafb7a`; test binaries built with `cubecl-cuda,midout-box-tests` and `cubecl-spirv,midout-box-tests`). Each passes through CUDA and through Vulkan (time CUDA / Vulkan): `cubecl_midout_slice_part_equals_cpu`, `cubecl_midout_shared_parents_slice_part_equals_cpu`, `cubecl_midout_check_rebuilds_the_survivors`, `cubecl_midout_faults_are_loud` (118 s / 107 s for the four); `field_parent_sharing_is_exact_and_loud` (26 s / 23 s); `gpu_slices_equal_cpu` (36 s / 34 s); `field_only_defect_is_loud` (33 s / 37 s); `check_input_defect_is_loud` (36 s / 33 s); `transpose_bit_defect_is_loud` (10 s / 8 s); `counter_wrap_is_loud_for_survivors_only` (6 s / 4 s); `accounts_faults_are_loud` (13 s / 12 s); `field_485_equals_496_slice_by_slice` (201 s / 209 s); `group128_equals_group1_and_cpu` (1,255 s / 1,414 s). Two Vulkan test binaries (`field_only_defect_is_loud`, `check_input_defect_is_loud`) exited with status 139 after `test result: ok`: a crash at process exit that the Vulkan test binaries show on this machine in many runs, after every test has reported.
 - CPU and lint (run `p3b05`, commit `b2bafb7a`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 261 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 294 passed, 0 failed, 70 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 - Not yet run at 64 lanes.
