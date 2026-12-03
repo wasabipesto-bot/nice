@@ -17,9 +17,11 @@ error; a server with them but no middle-out base answers 204, and the mode ends 
   reported, exit non-zero): a claim that does not name a coordinate this build knows, of a base with a device
   path (`coord::CLIENT_BASES = [64]`), in whole quanta with the coordinate's count; a failed account or a
   sampled CPU check that differs; a refused submission; a panic on any thread (a panic hook, installed before
-  the device context). SIGTERM and SIGINT stop it the same way after the submission in flight
-  (`signal-hook-registry`, unix only, an optional dependency of the `cubecl` feature, so every `gpu` build of
-  the client now links it).
+  the device context). SIGTERM and SIGINT stop it the same way after the submission in flight; the process
+  then ends by the signal itself (its default action put back and the signal raised again), so no library's
+  exit handler runs while the search is still on the device, a shell sees 143 (130 for SIGINT) and a
+  supervisor sees the process terminated by the signal (`signal-hook-registry` and `libc`, unix only,
+  optional dependencies of the `cubecl` feature, so every `gpu` build of the client now links them).
 - **Options**: `--validate` and `--benchmark*` are refused; `--prefetch-*` are ignored with a warning; `--threads`
   sets the sampled check's CPU threads only when given (`--threads 0` counts as not given). On an Apple Metal
   device the mode runs with a warning at start.
@@ -41,12 +43,13 @@ error; a server with them but no middle-out base answers 204, and the mode ends 
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- The real client against the real API (run `p3r13b`, on this branch), all on 127.0.0.1: PostgreSQL 17 from
+- The real client against the real API (run `p6r13`, on this branch), all on 127.0.0.1: PostgreSQL 17 from
   this branch's `schema/schema.sql` (no error); base 64 inserted by the insertion script of the next branch (this one
   has none; 262,144 fields, 100 chunks), a second insertion refused; `nice_api` started; `nice_client midout` once
-  through CUDA and once through Vulkan, one claimed field each. CUDA: field t 0, 65.22 s, survivors
-  47,956,803,400, checked 1,376,600,006; Vulkan: field t 1, 60.34 s, survivors 48,153,982,105, checked
-  1,382,847,834; 4,096 slices and no nice number each; both recorded as canon; both clients exited 0. Then
+  through CUDA and once through Vulkan, one claimed field each. CUDA: field t 0, 67.24 s, survivors
+  47,956,803,400, checked 1,376,600,006; Vulkan: field t 1, 61.47 s, survivors 48,153,982,105, checked
+  1,382,847,834; 4,096 slices and no nice number each; both recorded as canon. The CUDA client exited 0, the
+  Vulkan client with status 139 after its field was recorded (the driver's exit crash below). Then
   `nice_jobs` (exit 0).
 - Apple Metal (the warning the mode prints on Metal says the join was checked on an Apple M4 under macOS 27.2,
   through WGSL, by the device tests and whole base-64 fields; these are this branch's runs of that): on an Apple M4
@@ -54,12 +57,12 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
   `nice_client midout --api-base http://127.0.0.1:… --gpu-backend cubecl` twice against this branch's `nice_api`
   on the Linux machine (its own PostgreSQL 17 from this branch's `schema/schema.sql`, base 64 inserted by the next
   branch's script, a second insertion refused), reached through ssh forwards bound to loopback at every end (runs
-  `p3c13b`, `p3a13b`). Field 1 (t 0): 242.21 s, survivors 47,956,803,400, checked 1,376,600,006, 4,096 slices, no
-  nice number; field 2 (t 1): 234.55 s, survivors 48,153,982,105, checked 1,382,847,834, 4,096 slices, none. The
+  `p6c13`, `p6a13`). Field 1 (t 0): 242.22 s, survivors 47,956,803,400, checked 1,376,600,006, 4,096 slices, no
+  nice number; field 2 (t 1): 234.68 s, survivors 48,153,982,105, checked 1,382,847,834, 4,096 slices, none. The
   server recorded both as canon (submissions 1 and 2). These are the counts
-  the RTX 3060 gave for the same two fields (p3r13b). The device tests on Metal: run `p5m07` at the bench's branch (07) and `p3m20c` at the last.
-- Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db13b`): PostgreSQL 17, a database built from this branch's `schema/schema.sql` (no error), then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace`: 358 passed, 0 failed, 47 ignored in 11 binaries, no test skipped for want of a database; `cargo test --release -p nice_common --features database --test '*'`: 4 passed, 0 failed; the migration applies to main's schema without error, and the schema dumps of the two are equal.
-- CPU and lint (run `p3b13`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 301 passed, 0 failed, 9 ignored in 7 binaries; `cargo test --release -p nice_common --features gpu --lib`: 311 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
+  the RTX 3060 gave for the same two fields (p6r13). The device tests on Metal: run `p5m07` at the bench's branch (07) and `p3m20c` at the last.
+- Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db13b`, on the same `api/`, `jobs/`, `common/` and `schema/` as this branch): PostgreSQL 17, a database built from this branch's `schema/schema.sql` (no error), then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace`: 358 passed, 0 failed, 47 ignored in 11 binaries, no test skipped for want of a database; `cargo test --release -p nice_common --features database --test '*'`: 4 passed, 0 failed; the migration applies to main's schema without error, and the schema dumps of the two are equal.
+- CPU and lint (run `p6b13`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 301 passed, 0 failed, 9 ignored in 7 binaries; `cargo test --release -p nice_client --features gpu,midout-fault`: 47 passed, 0 failed; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. `cargo test --release -p nice_common --features gpu --lib`: 311 passed, 0 failed, 72 ignored (run `p3b13`, on the same `common/` as this branch). The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 
 ### Not in this PR

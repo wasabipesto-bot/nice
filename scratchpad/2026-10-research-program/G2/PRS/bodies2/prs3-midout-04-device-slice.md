@@ -39,7 +39,7 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
 - Device tests on the RTX 3060 (run `p5d04`, on this branch; test binaries built with `cubecl-cuda,midout-box-tests` and `cubecl-spirv,midout-box-tests`), each passing through CUDA and through Vulkan: `cubecl_midout_slice_part_equals_cpu` and `cubecl_midout_check_rebuilds_the_survivors` (77 s CUDA, 74 s Vulkan, for the two), and `gpu_slices_equal_cpu` (42 s CUDA, 39 s Vulkan): the whole slice 712012851 on the device, every count equal to the CPU reference's (tops 238,813, survivors 11,768,560, checked 337,904). Every test binary exited 0.
 - CPU and lint (run `p5b04`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 261 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 293 passed, 0 failed, 68 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
-- The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
+- The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; on this branch both jobs passed (run 47056233172 on the fork, 2026-12-03).
 - Not yet run at 64 lanes.
 
 ### Not in this PR

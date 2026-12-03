@@ -25,6 +25,57 @@ and its traps still hold. Times UTC (`date -u`).
   `gh workflow run "GPU Device Parity" -R wasabipesto-bot/nice --ref prs2/…` and record the run id (macOS jobs are
   being cancelled in GitHub's queue today: a cancelled macOS job is "not run").
 
+## RUNNER 6 (ADDENDUM-V2-5, started 07:14 UTC): in progress — the FINAL table below is runner 5's until replaced
+
+**Source fix (Job 1):** `dd8d9188` "client: end a stopped midout client by the signal, not exit()" on
+`.worktrees/mo-server` (local + eventeo `wip/mo-server-p6`; **NOT yet pushed to the fork**; fork still `f5a82640`).
+Way chosen: restore `SIG_DFL` and `raise(sig)` (the process dies by the signal: shell 143/130, supervisor
+"terminated by SIGTERM"), `_exit(128+sig)` only as fallback if the raised signal is blocked; log + stdout/stderr
+flushed first. `libc` optional direct dep of the client (unix target, enabled by `cubecl` with
+`signal-hook-registry`); `Cargo.lock` changes only by `"libc"` in `nice_client`'s list. 3 files, +36 −6.
+Checks (eventeo `~/research/prs3/runs/`): `srcP6` (cpu.sh lint/test/gputest/build/clippy/benchclippy + client tests
+`gpu,midout-fault` and `gpu,cubecl-spirv`; `chain6_src.sh`), then `srcP6db` (db.sh); `p6s` (`stop6.sh` +
+`runone.py`: 10 SIGTERM + 3 SIGINT + 2 `--repeat`/SIGTERM-at-95 s per runtime, 10 Vulkan normal ends; server counts
+per run; own container p6-pg 127.0.0.1:55440, API 18696). Push `dd8d9188` only after all three are green.
+
+**Re-cut (Job 2):** 13–20 rebuilt by replacing the three blobs (`client/Cargo.toml`, `client/src/midout_route.rs`,
+`Cargo.lock`; identical in 13–20 before) with `dd8d9188`'s, `git commit-tree` on the new 12 (`73d0255a`), same
+messages/authors/dates except 13's message (one sentence on the way a stop ends). New ids (local refs
+`refs/p6/NN` on ivory; eventeo `wip/p6-NN`; local `prs3/*` NOT moved yet — move after the source checks pass):
+
+| # | old commit → new | old tree → new tree |
+|---|---|---|
+| 13 | `40404a07` → `4954442a` | `dcf0714b` → `d69b00c9` |
+| 14 | `b12a94ad` → `e7c1d43f` | `b3d240da` → `240c2897` |
+| 15 | `14550de6` → `1c3f8298` | `3ef3d797` → `5de3f8c5` |
+| 16 | `31785a0f` → `e1ddddc9` | `4b41190f` → `ed308e23` |
+| 17 | `495e65fd` → `b8a2d4d6` | `1cfebe40` → `6a04e196` |
+| 18 | `0463fd80` → `11f2a5c2` | `fb4c7532` → `cfbc8313` |
+| 19 | `35b557d5` → `330cb38b` | `5dffbde1` → `b9df3c83` |
+| 20 | `56b2fc87` → `b226f8d7` | `33a99604` → `e6fd4dc6` (= `dd8d9188`'s tree) |
+
+Verified: each new branch differs from its old one only in those 3 files; 14–20's own diffs have the same patch-id
+as before; `git diff --quiet b226f8d7 dd8d9188`; trees of `common/ api/ jobs/ schema/ web/ scripts/` unchanged at
+every one of 13–20 (`client/` changed at all). Director's scan (every removed line ≥10 chars of
+`git diff 02b1916a dd8d9188` not in the final tree's series files, looked for in all 20 branches): 30 hits, all the
+same two lines of `common/src/midout/mod.rs` at 05–19 (`MIDOUT_*` and `AUDIT_*` …; example `MIDOUT_CUDA=1` …):
+re-wraps of identical words (whitespace-normalised they are in the final text), in the tier-(c) paragraph that by
+design changes only at 20; not touched by this round. No hit at 13–20 in `client/`.
+Queued: `chain6_cpu.sh` (p6b13–20: lint, default-member tests, both client builds; + `nice_client --features
+gpu,midout-fault` tests at 13, 18) after srcP6's CPU part; `chain6_real.sh` (p6r13 with 14's insertion, p6r14,
+p6r18 base 65; `realapi.sh`) after p6s. M4: `p6c13`, `p6c18` client builds (bundle `xfer/prs3v6.bundle`, branches
+`p6-13`, `p6-18`), started 07:20; then API on eventeo via `m4api2.sh` + forwards, 2 b64 fields at 13, 1 b65 at 18.
+
+**Log (runner 6):**
+- 07:40 `srcP6` green (dd8d9188): lint ok; default members 306/0/9 in 8; gpu lib 314/0/77; both client builds; clippy
+  both device sets + examples; client tests `gpu,midout-fault` 50/0/0 (25 `midout_route` tests); lock unchanged.
+- 07:40 `p6s`: CUDA rows valid (10 TERM → died by SIGTERM, 3 INT → died by SIGINT, `--repeat` TERM at 95 s → by
+  SIGTERM with 1 submission recorded). **Vulkan rows void**: my script's `DiscreteGpu(1)` was unquoted inside
+  `bash -c` (exit 2 in 0.0 s, the client never started). Fixed as `stop6b.sh` (3rd arg = runtimes); I first
+  overwrote `stop6.sh` in place while p6s ran it, restored the original bytes 20 s later (before its loop ended),
+  killed my own waiting `chain6_s2.sh` (PID 1412949) and queued `chain6_s2b.sh` (PID 1413305): after p6s →
+  `stop6b.sh wip/mo-server-p6 p6s2 vulkan` (Vulkan stops + 10 normal ends).
+
 ## FINAL (runner 5, 2026-12-03 07:11 UTC): the series as handed back — this table replaces every earlier table
 
 **Source of truth:** fork `dev/mo-server` = **`f5a82640`** (tree `33a99604`; pushed 2026-12-02 21:26:48 UTC; checks
@@ -611,3 +662,18 @@ prs3/midout-20-audit-extras 1b97bc7f -> 56b2fc87 same tree
   nothing of mine running. M4: `~/claude/xfer/prs3v5.bundle`, branch `p5-07`, worktree `src/p5m07`, target `t/p5m07`.
   keep-up.prs left in place. Next (director): decide on NOTES-EXIT139's SIGTERM option and the wording for 13/14/18;
   then push `prs3/*` and dispatch the parity workflow per branch.
+
+## DIRECTOR, 2026-12-03 08:31 UTC: parity workflow on the pushed device branches
+
+Dispatched by me two at a time on the fork after the push of 01–12 (07:13 UTC). Both jobs (lavapipe on Linux,
+Metal on macOS) passed on every one; GitHub's macOS runners were available this time:
+
+| branch | commit | run | result |
+|---|---|---|---|
+| prs3/midout-03-device-tops | 9198fda7 | 47056228964 | success (lavapipe, Metal) |
+| prs3/midout-04-device-slice | 0179e8db | 47056233172 | success (lavapipe, Metal) |
+| prs3/midout-05-device-field | f2a2eaa9 | 47060158129 | success (lavapipe, Metal) |
+| prs3/midout-06-kernel-lint | 90294af1 | 47060183640 | success (lavapipe, Metal) |
+| prs3/midout-07-bench | cfa452c1 | 47064194883 | success (lavapipe, Metal) |
+
+The five descriptions carry the run ids.
