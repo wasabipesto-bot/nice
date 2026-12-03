@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-03 07:08 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-03 11:21 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -13,13 +13,13 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
 
 ## 0. Where things stand, in ten lines
 
-- **The server side of `midout` is built** as `G2/PROPOSAL-B.md` specifies, every sub-decision at its stated
-  default, tested end to end on the local stack and on the owned cards, and reviewed (`G2/BUILD-B.md`: plan,
-  definition of done, log). The code is on the fork branch `dev/mo-server` (`8fa1b88d` on 2026-12-02; one more
-  small cleanup commit is coming). What is left: the series of stacked review branches (second cut, `G2/PRS/`),
-  CI on the last head (GitHub's macOS runners are short), and **the 64-lane test run on the RX 9070 XT, which
-  waits for the window you said you will grant** (`G2/WINDOW4-PLAN.md`, about two hours). Nothing is deployed, no
-  production system is touched, and nothing is opened as a pull request: you are told when it is ready.
+- **The server side of `midout` is built, verified and ready for your review** (readiness report: the addendum of
+  `REPORTS/2026-12-03.md`; log and definition of done: `G2/BUILD-B.md`). Code: fork branch `dev/mo-server` at
+  `dd8d9188`. For review: twenty stacked branches `prs3/midout-01…20` on the fork, unopened, each with a drafted
+  description (`G2/PRS/bodies2/`, start with `00-series-overview.md`); the design document and its map
+  (`../2026-11-midout-design/`). **Two things wait for you: the window on the RX 9070 XT** for the 64-lane run
+  (`G2/WINDOW4-PLAN.md`, about two hours), **and your word to open the pull requests** when you want them (§5).
+  Nothing is deployed and no production system is touched.
 - The Lean proof of Dan's `conj7` is done (`LEAN7/`).
 - Main is at `4c4432fa` (your merges of 2026-12-02); #277 was closed and is treated as declined.
 - **Dan's conjectures:** five of the twelve are settled here: 7 proved in Lean; 8 and 9 by count; and two proved in
@@ -39,21 +39,20 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   change, about 150 lines, one pull request.
 - **If you do not answer:** nothing is built.
 
-## 5. How the middle-out work would be cut into pull requests (for when you lift the hold)
+## 5. The pull requests of the middle-out work: cut, not opened (updated 2026-12-03)
 
-- **What it is:** `G2/PR-PLAN-2.md` (2026-11-29; a plan only, nothing is opened). Twelve stacked pieces for base
-  64, from the field coordinate to the server, and three for base 65 afterwards; what each shows in CI alone
-  and which one needs your card at 64 lanes.
-- **The timeline it implies** [judged]: base 62 ends in late December. For base 64 to start on the new join
-  (about 56 days of your card) and not on the old one (about 266), your read of the design and your answer to
-  the server proposal (§1) would have to come by about mid-December; cutting and testing the series is four to
-  five working days on my side before your review of each piece.
-- **Two questions, each with a default:**
-  1. The device code for base 64 as four stacked pull requests (300–2,600 lines each; two days of my work to
-     cut) or as one of about 4,400 lines with the design document as its guide? *Default: four.*
-  2. Base 65 in the same release as base 64, or after base 64 has started? *Default: after* (base 64 is 73 % of
-     the odds and runs first; nothing waits on base 65 for two months).
-- **If you do not answer:** the defaults, and nothing is opened until you lift the hold.
+- **What exists:** twenty stacked branches on the fork, `prs3/midout-01…20`, one commit each on `main` `4c4432fa`,
+  the last one's tree equal to the dev branch. Both questions of the earlier version of this item were taken at
+  their defaults: the base-64 device code is in four reviewable pieces (branches 03–06), and base 65 comes after
+  everything base 64 needs (branches 16–19). Two independent reviews shaped the cut. Each branch has a description
+  ready to paste (`G2/PRS/bodies2/`); `00-series-overview.md` is the reading guide. The largest is branch 16
+  (4,300 lines, the wide device path), with a reading map in its description.
+- **What you decide:** when to lift the hold. On your word I open them in order, each based on the one before (or
+  only the first few, or as drafts: say which). Until then nothing is opened.
+- **The timeline** [judged, unchanged]: base 62 ends in late December; for base 64 to start on the new join and
+  not on the old one, the review would have to begin by about mid-December.
+- **If you say nothing:** nothing is opened.
+
 ## 7. Four things the server proposal leaves as they are, which the independent review and the soundness pass flagged (new 2026-12-02)
 
 All four are built exactly as `G2/PROPOSAL-B.md` says. None is a defect; each is a choice you may want made
@@ -122,7 +121,7 @@ requests (`G2/PRS/bodies2/00-series-overview.md`).
 
 ## What happens next if you say nothing
 
-1. The build of `G2/BUILD-B.md` goes on stage by stage; I report when its definition of done is met, with the
-   exceptions it lists.
+1. The build is finished and waits for your review and for the window on the RX 9070 XT; I do not write about
+   it again until you grant the window or write.
 2. Nothing is opened from the middle-out work; nothing is deployed.
 3. No validation change (item 3) without your word; demoux only in the window you grant at the end.
