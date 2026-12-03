@@ -51,6 +51,15 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
   1,382,847,834; 4,096 slices and no nice number each; both recorded as canon. The CUDA client exited 0, the
   Vulkan client with status 139 after its field was recorded (the driver's exit crash below). Then
   `nice_jobs` (exit 0).
+- Stops (runs `p6s`, `p6s2`, with a client built from a tree whose `client/src/midout_route.rs` and
+  `client/Cargo.toml` are this branch's), on the RTX 3060 against a local API with base 64: stopped 30 s
+  into a field, through Vulkan and through CUDA, 10 times each by SIGTERM and 3 times each by SIGINT: all 26 ended
+  by the signal (a shell's 143 and 130), none with 139, no core; each logged its two stop lines last and left its
+  claim without a submission, to expire on the server. Under `--repeat`, stopped by SIGTERM 95 s in (2 per
+  runtime): the first field recorded as canon, then the stop lines, ended by SIGTERM. At a normal end NVIDIA's
+  Vulkan driver (550.163.01 here) can crash in its own exit handler after the field is recorded (status 139):
+  in 1 to 2 of 10 normal ends here (10 of 10 while the machine was busy building), and in 1 of 10 with `main`'s
+  client in its benchmark mode. Nothing is lost: the server recorded every field. CUDA never crashed.
 - Apple Metal (the warning the mode prints on Metal says the join was checked on an Apple M4 under macOS 27.2,
   through WGSL, by the device tests and whole base-64 fields; these are this branch's runs of that): on an Apple M4
   (macOS 27.2), `nice_client` built on this branch with `--features cubecl` (wgpu, WGSL → Metal; 123 s), run as

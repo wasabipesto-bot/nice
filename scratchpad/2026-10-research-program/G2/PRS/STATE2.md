@@ -25,10 +25,56 @@ and its traps still hold. Times UTC (`date -u`).
   `gh workflow run "GPU Device Parity" -R wasabipesto-bot/nice --ref prs2/…` and record the run id (macOS jobs are
   being cancelled in GitHub's queue today: a cancelled macOS job is "not run").
 
-## RUNNER 6 (ADDENDUM-V2-5, started 07:14 UTC): in progress — the FINAL table below is runner 5's until replaced
+## FINAL (runner 6, 2026-12-03 08:43 UTC): the series as handed back — this table replaces every earlier table
+
+**Source of truth:** fork `dev/mo-server` = **`dd8d9188`** (tree `e6fd4dc6`; "client: end a stopped midout client by
+the signal, not exit()"; pushed 08:41:12 UTC, fast-forward from `f5a82640`, after `srcP6`, `srcP6db`, `p6s`,
+`p6s2`, `p6v`). **Base** `origin/main` `4c4432fa`. **Series** `prs3/midout-01…20`: 01–12 on the fork (pushed by the
+director 07:13, untouched here); **13–20 local only** (ivory, and eventeo's clone as `prs3/*` + `wip/p6-NN`), NOT
+pushed, no workflow dispatched by runner 6, no PR. `git diff --quiet dd8d9188 prs3/midout-20-audit-extras` → equal.
+
+Run ids: eventeo `~/research/prs3/runs/` (M4: `~/claude/runs/` on mayalaran). b6 = lint + default-member tests +
+both client builds on this commit (+ `nice_client --features gpu,midout-fault` tests at 13 and 18); stands = run on
+the same tree of the directories it builds from (table below), made under the earlier commit named in runner 5's
+history table. Every run passed (rc=0) except: Vulkan device-test binaries 139 after "test result: ok" (known);
+Vulkan client 139 after recording at a normal end in `p6r13` (driver exit crash, `../BUILD/NOTES-EXIT139.md`).
+
+| # | branch | commit | tree | title | files, lines | checks |
+|---|---|---|---|---|---|---|
+| 01–12 | as runner 5's FINAL (history below) | unchanged | unchanged | | | runner 5's `p5…` runs stand (same commits) |
+| 13 | `prs3/midout-13-client-mode` | `4954442a` | `d69b00c9` | client: the midout mode (base 64) | 17, +2628 −31 | b6 `p6b13`; r `p6r13` (14's insertion); M4 2 fields `p6c13` + API `p6a13`; stop table `p6s`/`p6s2` (on `dd8d9188`, same `midout_route.rs`); stands: gpu lib `p3b13`, db `p3db13b` |
+| 14 | `prs3/midout-14-insert-script` | `e7c1d43f` | `240c2897` | midout: the insertion script and the operator's notes | 11, +2585 −3 | b6 `p6b14`; r `p6r14` (base-64 insertion); stands: gpu lib `p3b14`, db `p3db14b` |
+| 15 | `prs3/midout-15-site` | `1c3f8298` | `5de3f8c5` | web: middle-out progress and credit on the site | 2, +70 −29 | b6 `p6b15`; stands: gpu lib `p3b15`, db `p3db15b`, prettier/node (web blob `7ba059a9`) |
+| 16 | `prs3/midout-16-wide-slice` | `e1ddddc9` | `ed308e23` | midout: the wide device path, one slice | 5, +4305 −25 | b6 `p6b16`; stands: gpu lib + clippy `p3b16b`, d `p3d16b` |
+| 17 | `prs3/midout-17-wide-lint` | `b8a2d4d6` | `6a04e196` | midout: lint the wide kernels' WGSL in CI | 2, +70 −4 | b6 `p6b17`; stands: gpu lib + clippy `p3b17`, w `p3w17b`, d `p3d17` |
+| 18 | `prs3/midout-18-wide-field` | `11f2a5c2` | `cfbc8313` | midout: wide fields, and base 65 in the client | 10, +1991 −104 | b6 `p6b18`; r `p6r18` (base-65 insertion); M4 1 b65 field `p6c18` + API `p6a18`; stands: gpu lib + clippy `p3b18`, d `p3d18b` |
+| 19 | `prs3/midout-19-wide-bench` | `330cb38b` | `b9df3c83` | midout: the wide bench | 7, +344 −10 | b6 `p6b19`; stands: gpu lib + clippy + examples clippy `p3b19`, d `p3d19`, e `p3e19` (incl. `--narrow`) |
+| 20 | `prs3/midout-20-audit-extras` | `b226f8d7` | `e6fd4dc6` | midout: the long audits, and compile them in just lint | 5, +488 −23 | b6 `p6b20`; stands: gpu lib + clippy + examples clippy `p3b20`, d `p3d20`, M4 tests `p3m20c` |
+
+Directory trees, old commit → new (`git rev-parse <commit>:<dir>`): **`common/`, `api/`, `jobs/`, `schema/`, `web/`,
+`scripts/` identical at every one of 13–20**; only `client/` (and the root `Cargo.lock`, one line: `"libc"` in
+`nice_client`'s list) changed.
+
+| # | common | api | jobs | schema | web | scripts | client (old → new) |
+|---|---|---|---|---|---|---|---|
+| 13 | `3b10b932` | `97f2b474` | `7d88eeef` | `d0440210` | `87c7de09` | `86bf113c` | `b8114449` → `8633ef40` |
+| 14 | `c1442add` | `97f2b474` | `80973ee1` | `1a2aed44` | `87c7de09` | `89d16e2f` | `570bd1c0` → `a25fc75f` |
+| 15 | `c1442add` | `97f2b474` | `80973ee1` | `1a2aed44` | `dcf9e1a6` | `89d16e2f` | `570bd1c0` → `a25fc75f` |
+| 16 | `20ad9bee` | `97f2b474` | `80973ee1` | `1a2aed44` | `dcf9e1a6` | `89d16e2f` | `570bd1c0` → `a25fc75f` |
+| 17 | `6cf670c9` | `97f2b474` | `80973ee1` | `1a2aed44` | `dcf9e1a6` | `89d16e2f` | `570bd1c0` → `a25fc75f` |
+| 18 | `5a96018c` | `97f2b474` | `80973ee1` | `9fbac904` | `dcf9e1a6` | `89d16e2f` | `315a7b87` → `ac24c507` |
+| 19 | `d370b7bd` | `97f2b474` | `80973ee1` | `9fbac904` | `dcf9e1a6` | `89d16e2f` | `315a7b87` → `ac24c507` |
+| 20 | `685d38ea` | `97f2b474` | `80973ee1` | `9fbac904` | `dcf9e1a6` | `89d16e2f` | `315a7b87` → `ac24c507` |
+
+Descriptions (`bodies2/`): 13 (stop path + stop table + driver sentence; p6 runs), 14 (p6r14, p6b14, 139 sentence
+shorter), 18 (p6r18, p6c18/p6a18, p6b18), 15–20 CPU bullets → `p6bNN` with the `common/`-only parts cited as "on the
+same `common/`"; device/WGSL/bench/M4/db citations reworded "on the same `common/`" (or `api/ jobs/ common/
+schema/`); overview: one line on stops (400 words). No branch's own commit id in any body; `grep -c '⟨'` 0.
+
+## RUNNER 6 (ADDENDUM-V2-5): notes (the FINAL table above is current)
 
 **Source fix (Job 1):** `dd8d9188` "client: end a stopped midout client by the signal, not exit()" on
-`.worktrees/mo-server` (local + eventeo `wip/mo-server-p6`; **NOT yet pushed to the fork**; fork still `f5a82640`).
+`.worktrees/mo-server` (pushed to the fork 08:41:12 UTC as a fast-forward from `f5a82640`, after every check below).
 Way chosen: restore `SIG_DFL` and `raise(sig)` (the process dies by the signal: shell 143/130, supervisor
 "terminated by SIGTERM"), `_exit(128+sig)` only as fallback if the raised signal is blocked; log + stdout/stderr
 flushed first. `libc` optional direct dep of the client (unix target, enabled by `cubecl` with
@@ -41,7 +87,7 @@ per run; own container p6-pg 127.0.0.1:55440, API 18696). Push `dd8d9188` only a
 **Re-cut (Job 2):** 13–20 rebuilt by replacing the three blobs (`client/Cargo.toml`, `client/src/midout_route.rs`,
 `Cargo.lock`; identical in 13–20 before) with `dd8d9188`'s, `git commit-tree` on the new 12 (`73d0255a`), same
 messages/authors/dates except 13's message (one sentence on the way a stop ends). New ids (local refs
-`refs/p6/NN` on ivory; eventeo `wip/p6-NN`; local `prs3/*` NOT moved yet — move after the source checks pass):
+`refs/p6/NN` on ivory, removed at the end; eventeo `wip/p6-NN`; local `prs3/*` moved 08:41 on ivory and eventeo):
 
 | # | old commit → new | old tree → new tree |
 |---|---|---|
@@ -76,7 +122,36 @@ p6r18 base 65; `realapi.sh`) after p6s. M4: `p6c13`, `p6c18` client builds (bund
   killed my own waiting `chain6_s2.sh` (PID 1412949) and queued `chain6_s2b.sh` (PID 1413305): after p6s →
   `stop6b.sh wip/mo-server-p6 p6s2 vulkan` (Vulkan stops + 10 normal ends).
 
-## FINAL (runner 5, 2026-12-03 07:11 UTC): the series as handed back — this table replaces every earlier table
+- 08:02 `p6s2` (Vulkan, `stop6b.sh`): 10 SIGTERM, 3 SIGINT, 2 `--repeat` → all died by the signal, 0 cores, stop
+  lines last, claims left without submission (repeat: first field recorded canon). 10 Vulkan normal ends: **10 × SIGSEGV**
+  after recording (machine busy with p6b/p6r/m4api builds; load 4.7/4.6/5.9 at 08:02:50). gdb: same site as runner 5's.
+- 07:54 `srcP6db` green: `--workspace` with PostgreSQL 365/0/52 in 12; nice_common database 5/0; schema 0 errors;
+  migration on main's schema ok; dumps equal. `srcP6` client tests `gpu,cubecl-spirv`: 50/0/0 (25 `midout_route`), rc 0; Cargo.lock unchanged after the builds.
+- 07:53 M4 `p6c13` + API `p6a13` (eventeo, 14's insertion: 262,144 fields, second refused): t0 242.22 s
+  47956803400/1376600006, t1 234.68 s 48153982105/1382847834, both canon, both rc=0. 08:00 `p6c18` + `p6a18` (b65,
+  274,625 fields, second refused): t0 310.25 s 69504455263/2219452781 slices 4225; first reply timed out (5 s), retry
+  answered already_recorded; one submission (canon). Forwards (ivory PIDs 2963043 -L, 2963057 -R) closed 08:03.
+- 08:19 `p6r13` (CUDA t0 67.24 s, Vulkan t1 61.47 s, counts = M4; CUDA rc 0, Vulkan rc 139 after recording; jobs 0),
+  `p6r14` (65.99 / 60.83 s, same counts, both rc 0), `p6r18` (b65: CUDA t0 102.00 s 69504455263/2219452781, Vulkan
+  t1 96.01 s 69609136709/2222831066, both rc 0, jobs as p3r18). `p6b13`–`p6b20` all green (lint; 301/0/9 at 13, 306/0/9
+  in 8 at 14–20; builds; client tests `gpu,midout-fault` 47/0 at 13, 50/0 at 18; Cargo.lock unchanged by builds).
+- 08:41 `p6v` (interleaved Vulkan normal ends, pre-fix `bin/p5x/series_client` vs fixed `bin/p6s/nice_client`, 10
+  each, load 1.1–5.5): **pre-fix 2/10 SIGSEGV, fixed 1/10**, 20 fields recorded; cores at the driver's sites. →
+  normal-end crash unchanged by the fix. Written up in `../BUILD/NOTES-EXIT139.md` "After the fix".
+- 08:41:12 **`dd8d9188` pushed** to fork `dev/mo-server` (fast-forward; ls-remote before `f5a82640`, after `dd8d9188`).
+  Local `prs3/midout-13…20` moved to the new commits (ivory + eventeo clone). Bodies 13, 14, 18, 15–20 CPU bullets,
+  overview updated. Cores kept: `p6s2/vulkan_normal_1`, `p6v/old_6`, `p6v/new_10` (others deleted).
+- 08:43 FINAL table written (top).
+- 08:44 cleanup: runner 5's three cores in `runs/p5x` deleted (addendum allows); ivory temp refs `refs/p6/*` removed;
+  nothing of mine running on eventeo or the M4; no container of mine left (p6-pg, p3-pg, p3r-pg, p3m-pg removed by
+  their scripts). Leftovers: eventeo scripts `~/research/prs3/{stop6,stop6b,cmp6,chain6_src,chain6_cpu,chain6_real,
+  chain6_s2,chain6_s2b}.sh`, `runone.py`; worktree `.worktrees/p6s`, target `t/p6s`; dir `prs3/ins6`; refs
+  `wip/mo-server-p6`, `wip/p6-NN`; 3 cores (~1.4 GB: `p6s2/vulkan_normal_1`, `p6v/old_6`, `p6v/new_10`), deletable.
+  M4: `xfer/prs3v6.bundle`, branches `p6-13`, `p6-18`, worktrees `src/p6c13`, `src/p6c18`, targets `t/p6c13`,
+  `t/p6c18`. `keep-up.prs` left. **Next (director): verify; push `prs3/midout-13…20`; dispatch the parity workflow;
+  the bodies' parity sentence then gets its run id.**
+
+## History: runner 5's FINAL table (2026-12-03 07:11 UTC), superseded by runner 6's FINAL above (13–20 ids are pre-08:41)
 
 **Source of truth:** fork `dev/mo-server` = **`f5a82640`** (tree `33a99604`; pushed 2026-12-02 21:26:48 UTC; checks
 `srcP3`, `srcP3db`, `srcP3dev`, see runner 4's history below). **Base** `origin/main` `4c4432fa`. **Series**

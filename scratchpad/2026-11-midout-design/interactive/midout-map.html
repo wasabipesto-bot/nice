@@ -198,7 +198,7 @@ const N=[
  con:`From the server; → the per-base join. Under <code>--repeat</code> the next claim is made while this field is searched (one held ahead). Any refusal exits non-zero and submits nothing.`,
  cost:`Milliseconds; a 204 (nothing claimable) waits 1 s, doubling to 256 s.`,
  chk:`The coordinate must be one of the base's known ones, the field whole quanta, <code>range_size</code> equal to the coordinate's count of n. A claim 404 is one error (a server without the endpoint). A <code>midout-fault</code> build refuses any <code>--api-base</code> not on this machine (review finding of 2026-11-26). On an Apple Metal device the mode runs with one warning at start (checked on an Apple M4 under macOS 27.2 only).`,
- refs:[['common/src/client_api_async.rs',274,'pub async fn claim_midout_async'],[CR,686,'pub fn field_of'],[CR,167,'pub fn is_loopback_base'],[WI,256,'pub fn parse_coordinate_id'],[CR,735,'fn is_metal']]},
+ refs:[['common/src/client_api_async.rs',274,'pub async fn claim_midout_async'],[CR,714,'pub fn field_of'],[CR,167,'pub fn is_loopback_base'],[WI,256,'pub fn parse_coordinate_id'],[CR,763,'fn is_metal']]},
 {id:'route',x:X1,y:268,h:58,L:'host',S:'dec',fq:'F',t:'FieldJoin per base',s:['64 → 64-bit path · 65 → wide path','66–70 refused'],
  why:`One entry point for the client: the device path per base, telemetry, and whether the sampled CPU check is on (bases 64 and 65 since 2026-11-20, when the CPU slice went onto several threads).`,
  con:`→ <code>search_field</code> (base 64, the lanes below) or <code>search_field_wide</code> (base 65). A change of base drops the old join first.`,
@@ -379,7 +379,7 @@ const N=[
  con:`→ the server, in the background while the next field is searched (at most one submission in flight).`,
  cost:`Network, off the card's path: the card waits only if a submission outlasts a whole field.`,
  chk:`Nothing more is submitted after a failed search, failed accounts, a failed sampled check, a panic on any thread (a panic hook, installed before the device context; a panic in the search is a failed search) or a refused submission; health is asked again just before each submission. Retried with identical bytes for an hour on 5xx, network errors and a reply cut short; <code>already_recorded</code> is success; 409 and 422 stop the client. SIGTERM and SIGINT finish the submission in flight, then exit.`,
- refs:[['common/src/client_api_async.rs',301,'pub async fn submit_midout_async'],[CR,378,'pub fn submission'],[CR,670,'fn no_panic_so_far'],[CR,656,'fn install_panic_hook'],[C,914,'pub struct FieldOutcome']]},
+ refs:[['common/src/client_api_async.rs',301,'pub async fn submit_midout_async'],[CR,378,'pub fn submission'],[CR,698,'fn no_panic_so_far'],[CR,684,'fn install_panic_hook'],[C,914,'pub struct FieldOutcome']]},
 // ---- lane 3: today's overlap join (origin/main)
 {id:'o_claim',x:X3,y:160,h:64,L:'old',S:'proc',fq:'F',t:'claim a 1e17 range of n',s:['/claim/niceonly · field = interval of n'],
  why:`Today a field is a contiguous range of n; its tops are certified per field and its bottoms rebuilt per partition.`,

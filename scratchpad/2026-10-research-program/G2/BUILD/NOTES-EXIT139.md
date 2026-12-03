@@ -86,3 +86,55 @@ the 1–2 in 10 crashes at a normal end, which belong to the driver.
   non-zero; `main`'s client shows the same crash on this driver (see 13)."
 - **18 (wide fields, base 65):** no change needed for its own runs (`p3r18`: both clients exited 0); if a sentence
   is wanted, the same as 13 in one line, since base 65 uses the same client and the same exit path.
+
+## After the fix (runner 6, ADDENDUM-V2-5 Job 1, 2026-12-03)
+
+**The fix:** `dev/mo-server` `dd8d9188` ("client: end a stopped midout client by the signal, not exit()"; pushed to the
+fork 08:41:12 UTC as a fast-forward from `f5a82640`). After the gate has closed, `stop_on_signal` flushes the log and
+stdout/stderr, puts the signal's default action back and raises it again (`libc::signal(sig, SIG_DFL)`;
+`libc::raise(sig)`), with `_exit(128 + sig)` only as the fallback should the raised signal be blocked. No exit handler
+runs; a shell sees 143 (SIGTERM) or 130 (SIGINT); a supervisor sees "terminated by signal". Chosen over `_exit(143)`
+because the process then ends exactly as `main`'s client (no handler) does, and a supervisor can tell a stop from an
+error exit. `libc` is a new optional direct dependency of the client on Unix (with `signal-hook-registry`, under
+`cubecl`); `Cargo.lock` changes only by `"libc"` in `nice_client`'s list. Nothing printed or recorded on a stop changed.
+
+**What ran** (eventeo, RTX 3060, driver 550.163.01, same set-up as above): client and `nice_api` of `dd8d9188`
+(`--features gpu,cubecl-spirv`, LTO off, binary sha256 `69449b88a1a8…`), own PostgreSQL 17 (container `p6-pg`,
+127.0.0.1:55440, from that tree's `schema.sql`, base 64 inserted by its script, 262,144 fields), API on
+127.0.0.1:18696. Each run started and signalled by `~/research/prs3/runone.py`, which reports whether the process
+died by a signal or exited (Python's `returncode`), so "ended by SIGTERM" and "exited 143" are told apart. Scripts
+`~/research/prs3/stop6.sh` (run `p6s`: its CUDA rows), `stop6b.sh` (run `p6s2`: the Vulkan rows; `p6s`'s Vulkan rows
+are void, my command line's unquoted `DiscreteGpu(1)` made `bash -c` fail before the client started), `cmp6.sh`
+(run `p6v`). Stop = signal 30 s after start (mid-field); `--repeat` stop = SIGTERM 95 s after start (first field
+recorded, second mid-search, a third claimed ahead).
+
+| runtime | way of ending | runs | how the process ended | cores | server after each |
+|---|---|---|---|---|---|
+| Vulkan | SIGTERM mid-field | 10 | 10 × killed by SIGTERM (shell 143) | 0 | +1 claim, no submission |
+| Vulkan | SIGINT mid-field | 3 | 3 × killed by SIGINT (shell 130) | 0 | +1 claim, no submission |
+| Vulkan | `--repeat`, SIGTERM at 95 s | 2 | 2 × killed by SIGTERM | 0 | +3 claims, +1 submission (canon) |
+| CUDA | SIGTERM mid-field | 10 | 10 × killed by SIGTERM (shell 143) | 0 | +1 claim, no submission |
+| CUDA | SIGINT mid-field | 3 | 3 × killed by SIGINT (shell 130) | 0 | +1 claim, no submission |
+| CUDA | `--repeat`, SIGTERM at 95 s | 2 | 2 × killed by SIGTERM | 0 | +3 claims, +1 submission (canon) |
+| Vulkan | normal end, one field (`p6s2`) | 10 | **10 × SIGSEGV (139)** after "1 field(s) searched and recorded" | 10 | +1 claim, +1 submission (canon) |
+
+Every stopped run logged both stop lines ("stop signal N; finishing the submission in flight, then exiting", "no
+submission in flight; exiting") as its last lines; in the `--repeat` runs the first field's "recorded (submission
+N, canon)" came before them. The server's state after a stop is as before the fix: the stopped field's claim stays
+without a submission (the field is claimable again when the claim expires) and a finished field is recorded.
+**No stop ended with 139** (before the fix: 10 of 10 through Vulkan).
+
+**Normal ends, before and after, interleaved (run `p6v`):** the 10 of 10 crashes of `p6s2` came while the machine
+was building and testing other branches (load averages 4.7 / 4.6 / 5.9 at its end, 08:02:50), against 2 of 10 for runner 5's pre-fix client. To see whether
+the fix changes the normal end (its code is unchanged), the pre-fix series client (`bin/p5x/series_client`, tree
+`f5a82640`) and the fixed one (`bin/p6s/nice_client`) were run alternately, 10 each, one real field per run,
+08:20–08:41 (1-min load 1.1–5.5): **pre-fix 2 × SIGSEGV of 10, fixed 1 × SIGSEGV of 10**; all 20 fields recorded.
+Every normal-end core read (`p6s2` run 1, `p6v` new 10, `p6v` old 3 and 6) faults inside the NVIDIA driver while
+`main` is in libc's exit path: three at the code address runner 5 found (`…bf1bc0`, return `…f26f54`, in the unmapped
+`libnvidia-eglcore`), one (`p6v` old 6) in `libnvidia-eglcore` itself (`gettimeofday@plt`, return near `…f26f68`) with
+the main thread in ld.so. So the normal-end crash is the driver's, unchanged by the fix, and its rate depends on
+conditions on the machine (1–2 in 10 when quiet, up to 10 in 10 under load here). Cores kept: `p6s2/vulkan_normal_1`,
+`p6v/old_6`, `p6v/new_10`; the others deleted.
+
+**What the descriptions say now:** 13: the way a stop ends, the table's numbers, and that at a normal end NVIDIA's
+Vulkan driver can crash in its own exit handler with nothing lost. 14 and 18: one short sentence where they mention it.
