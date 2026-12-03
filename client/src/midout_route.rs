@@ -616,9 +616,10 @@ static STOPPING: AtomicBool = AtomicBool::new(false);
 static STOP_SIGNAL: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
 
 /// On SIGTERM or SIGINT: no new submission, wait for the one in flight
-/// (finished, or reported if it fails), then exit with 128 + the signal.
-/// The field being searched and the claim held ahead are left to expire on
-/// the server, as before. (Unix only; elsewhere the process ends at once.)
+/// (finished, or reported if it fails), then end by the signal itself
+/// ([`end_by_signal`]). The field being searched and the claim held ahead
+/// are left to expire on the server, as before. (Unix only; elsewhere the
+/// process ends at once.)
 #[cfg(feature = "cubecl")]
 fn stop_on_signal(rt: &Handle, gate: SubmitGate) {
     #[cfg(unix)]
@@ -645,8 +646,35 @@ fn stop_on_signal(rt: &Handle, gate: SubmitGate) {
         warn!("middle-out: stop signal {sig}; finishing the submission in flight, then exiting");
         gate.close().await;
         info!("middle-out: no submission in flight; exiting");
-        std::process::exit(128 + sig);
+        end_by_signal(sig);
     });
+}
+
+/// End the process as the signal `sig` would have without a handler: its
+/// default action is put back and the signal raised again, so a shell sees
+/// 128 + `sig` and a supervisor sees the process terminated by `sig`.
+/// Unlike `std::process::exit`, no library's exit handler runs: the search
+/// thread is still on the device, and a driver torn down under a call in
+/// flight can crash the process on its way out.
+#[cfg(all(feature = "cubecl", unix))]
+fn end_by_signal(sig: i32) -> ! {
+    use std::io::Write;
+    log::logger().flush();
+    let _ = std::io::stdout().flush();
+    let _ = std::io::stderr().flush();
+    // Safety: `signal` and `raise` are called with a valid signal number;
+    // `_exit` only ends the process (if the signal is blocked on this thread)
+    unsafe {
+        libc::signal(sig, libc::SIG_DFL);
+        libc::raise(sig);
+        libc::_exit(128 + sig)
+    }
+}
+
+/// Without Unix signals no stop signal is recorded, so this is not reached.
+#[cfg(all(feature = "cubecl", not(unix)))]
+fn end_by_signal(sig: i32) -> ! {
+    std::process::exit(128 + sig)
 }
 
 static PANICS: Mutex<Vec<String>> = Mutex::new(Vec::new());

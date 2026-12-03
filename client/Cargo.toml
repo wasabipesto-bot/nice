@@ -21,7 +21,7 @@ cuda = ["nice_common/cuda", "dep:cudarc"]
 # dlopens its driver at runtime — and that is the contract: a feature that
 # needs an SDK to compile does not belong in the umbrella.
 gpu = ["cuda", "cubecl", "cubecl-cuda"]
-cubecl = ["nice_common/cubecl", "dep:signal-hook-registry"]
+cubecl = ["nice_common/cubecl", "dep:signal-hook-registry", "dep:libc"]
 # Must also enable this crate's own cubecl gate: feature cfgs do not
 # propagate upward from nice_common.
 cubecl-cuda = ["cubecl", "nice_common/cubecl-cuda"]
@@ -54,6 +54,7 @@ tokio = { version = "1.0", features = ["rt-multi-thread", "macros"] }
 
 # The midout mode's stop on SIGTERM/SIGINT: a handler that only sets a flag (tokio's
 # signal driver would be built into every mode's runtime, and needs a socketpair some
-# CI containers refuse).
+# CI containers refuse); after a stop the process ends by the signal itself (libc).
 [target.'cfg(unix)'.dependencies]
 signal-hook-registry = { version = "1.4", optional = true }
+libc = { version = "0.2", optional = true }
