@@ -530,3 +530,19 @@ prs3/midout-20-audit-extras 1b97bc7f -> 56b2fc87 same tree
   (0179e8db: 2 cubecl_midout_ + gpu_slices_equal_cpu both runtimes, counts = CPU), p5db09–11 done. p5d05 running
   (one Vulkan binary rc=139 after "test result: ok", field_only_defect). Bodies 01–04 refilled from p5 runs
   (helper ivory session scratchpad `p5/fill5.py NN…` for CPU + database bullets; device bullets by hand).
+- 06:04 runner 5: **device chain done, all green**: p5d05 (f2a2eaa9: all 11 filters both runtimes; Vulkan binaries
+  rc=139 after "test result: ok" ×3: field_only, check_input, accounts_faults), p5w06 (90294af1: 2 dumps ok, 41
+  shaders, 0 flagged, rc 0), p5d06 (4 + gpu_slices both runtimes), p5d07 (cfa452c1: 5 both runtimes), p5e07 (clippy +
+  builds both, --help, field 77777 128 slices CUDA 10.80 s / Vulkan 10.32 s / --host-tops 17.66 s, same counts as
+  p3e07). p5b03–05 green. Bodies 03–07 device/bench bullets refilled. Job C (`p5x`) on the card from 06:03.
+- 06:12 runner 5: Job C first data. Series client (56b2fc87, tree 33a99604 = f5a82640), Vulkan, normal end: run 7 of
+  8 so far rc=139 after "1 field(s) searched and recorded". Core dumped (`runs/p5x/series_vulkan_normal_7/core.*`;
+  core_uses_pid=1). gdb (unpacked without root from `apt-get download gdb` into `~/research/dbg/root`): the SIGSEGV
+  is in a thread of `libnvidia-eglcore.so.550.163.01`; the main thread is in libc `exit()` → an exit handler of
+  `libEGL_nvidia.so.0` (the hand-unpacked copy `env_vulkan.sh` points glvnd at) → `dlclose` → ld.so; cubecl-wgpu's
+  poll thread is parked (no device call in flight). Main's client comparison still to run.
+- 06:37 runner 5: Job C series rows done: Vulkan normal 2/10 rc=139 (runs 7, 10), Vulkan SIGTERM 10/10 rc=139;
+  CUDA normal 10/10 rc=0, CUDA SIGTERM 10/10 rc=143. SIGTERM core (`series_vulkan_term_1`): the exiting thread is a
+  tokio worker in `stop_on_signal`'s task → `std::process::exit` → libc `exit` → `libEGL_nvidia.so.0`'s exit handler
+  (munmap/dlclose of the driver); the crashing thread is CubeCL's device thread inside `Queue::submit` →
+  `get_fence_value` in `libnvidia-eglcore`. Main's client rows running.

@@ -1,0 +1,19 @@
+bookkeeping at k=720: (True, 475, 702)  k=721: (True, 475, 701)
+first k (4!|k, k>=720) with B2&B3: 36369
+failures after first: [] 0
+36361 k%4= 1 kappa=0.3333860 B2 False B3 margin 0.0079 log2Esmall*sqrtb -54097 log2Ebig*sqrtb -54059
+36362 k%4= 2 kappa=0.3333776 B2 False B3 margin 0.0079 log2Esmall*sqrtb -54098 log2Ebig*sqrtb -54062
+36363 k%4= 3 kappa=0.3333693 B2 False B3 margin 0.0079 log2Esmall*sqrtb -54100 log2Ebig*sqrtb -54064
+36365 k%4= 1 kappa=0.3333527 B2 False B3 margin 0.0079 log2Esmall*sqrtb -54103 log2Ebig*sqrtb -54069
+36366 k%4= 2 kappa=0.3333444 B2 False B3 margin 0.0079 log2Esmall*sqrtb -54104 log2Ebig*sqrtb -54071
+36367 k%4= 3 kappa=0.3333360 B2 False B3 margin 0.0079 log2Esmall*sqrtb -54106 log2Ebig*sqrtb -54074
+36369 k%4= 1 kappa=0.3333194 B2 True B3 margin 0.0079 log2Esmall*sqrtb -54109 log2Ebig*sqrtb -54079
+36370 k%4= 2 kappa=0.3333111 B2 True B3 margin 0.0079 log2Esmall*sqrtb -54110 log2Ebig*sqrtb -54081
+36371 k%4= 3 kappa=0.3333028 B2 True B3 margin 0.0079 log2Esmall*sqrtb -54112 log2Ebig*sqrtb -54084
+first k with B3 alone: 13381
+k 720 d/dk ln(G^2358 b^-5/2) = 1.5290599175991855
+k 1000 d/dk ln(G^2358 b^-5/2) = 0.6183478737780492
+k 1300 d/dk ln(G^2358 b^-5/2) = 0.07696123077555139
+k 1360 d/dk ln(G^2358 b^-5/2) = -0.002715132123906505
+k 1362 d/dk ln(G^2358 b^-5/2) = -0.005250367436480774
+k 1400 d/dk ln(G^2358 b^-5/2) = -0.052046398427139096

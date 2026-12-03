@@ -1,0 +1,56 @@
+**1. Item checks**
+
+- Lemma 1.1: correct
+- Lemma 1.2: correct
+- Lemma 2.1: correct
+- §2.2: correct
+- §2.3: correct
+- Lemma 3.1: correct
+- Lemma 3.2: correct
+- Lemma 3.3: correct
+- Lemma 4.1: correct
+- Lemma 4.2: **REPAIRABLE** if “\(M\ge1\)” allows real \(M\). The diagonal in the expansion is \(\lceil M\rceil\), not \(M\); for \(M=3/2,\ P=0\) the displayed inequality reads \(4\le3/2\). Specify integer lengths, as in every application to the theorem, or use \(N=\lceil M\rceil\) in both places on the right.
+- Lemma 4.3: correct
+- Proposition 4.4 (integer \(M\)): correct
+- Proposition 4.4 (literal real \(M\)): **REPAIRABLE**. The first failing estimate is \(|S_h|\le M-h\). Use \(N-h\), and take all \(1\le h\le H=N-1\), retaining the threshold \(\delta^2M/8\). In the large case,
+  \[
+  2N\#\mathcal G\ \ge\ \delta^2M^2-N-H\delta^2M/4\ \ge\ N\delta^2M/2
+  \]
+  since \(H\le M,\ N\le1.001M,\ \delta^2M\ge1025\). Thus the same density works; \(H\ge M-1\), and the variation bound still uses \(m<M\). No enlargement of the final constants is needed.
+- Proposition 4.5, Step 1 (integer \(M\)): correct
+- Proposition 4.5, Step 1 (literal real \(M\)): **REPAIRABLE**. Use the corrected differencing count above and replace “\(M_h:=M-h\ge |S_h|\)” by \(M_h:=N-h\ge |S_h|\). Since \(h\ge1\), still \(M_h\le M\).
+- Proposition 4.5, Step 2 (with \(H=N-1\) for real lengths): correct
+- Proposition 4.5, Step 3: correct
+- Proposition 4.5, Step 4: correct
+- Proposition 4.5, small-\(M\) case: correct
+- Lemma 5.1(a): correct
+- Lemma 5.1(b): correct
+- Lemma 6.1: correct
+- Lemma 6.2 (integer \(K\), as implicit in “\(K+1\) consecutive integers”): correct
+- §7 opening bookkeeping: correct
+- §7.1: correct
+- §7.2: correct
+- Proposition 7.3: correct
+- Lemma 8.1: correct
+- Lemma 8.2: correct
+- §8 proof of the theorem: correct
+- §9: **REPAIRABLE**. “Each left side minus right side is monotone in \(k\) from \(k=720\) on” is false. Even after scaling (B3) by \(\sqrt b\), the claimed decrease of \(G_b^{2358}b^{-5/2}\) fails at 720: its logarithmic derivative there is \(2358/(720+2/\ln2)-(5/2)\ln2>0\). Nor does decrease of \(\rho^{N_\rho}\) alone justify decrease after multiplication by the growing prefactor.
+
+  For a direct threshold check, \(k\ln2-2328\ln G_b\) lies in \((1.05,1.06)\) at 36369 and in \((-0.21,-0.20)\) at 36367. These enclosures can be obtained by reducing logarithm arguments by powers of two to \([1,2]\) and using the first 12 terms of \(2\sum_{j\ge0}z^{2j+1}/(2j+1)\), \(z=(x-1)/(x+1)\), with remainder at most \(3z^{25}/25\). Since \((\ln G_b)/k\) decreases here, (B2) holds throughout the required range.
+
+  Now \(G_b\le b^{1/2328}\) by (B2). The displayed floor bound gives \(N_\rho\ge b/1000\), so \(\rho^{N_\rho}\le\exp(-0.04b/1000)\le b^{-3}\) for \(b\ge2^{720}\). Thus the two errors in (B3), **after scaling by \(\sqrt b\)**, total at most
+  \[
+  174b^{-3/2+28/2328}+64\pi b^{-5/2+2358/2328}<400/b.
+  \]
+  The scaled binomial lower bound exceeds \(0.797\) in this range, proving (B3) without the faulty monotonicity assertion.
+
+**2. Verdict: REPAIRABLE.** The \(0.79/\sqrt b\) theorem follows with the stated threshold by the §9 correction. The comparison is uniform in \(\theta\); the half-digit factors need evenness, and the power-of-two denominator argument is explicit in Lemma 6.2.
+
+**REPAIRABLE — ancillary §0 claim.** The *defined* \(E_{\rm tot}\) is not \(O((\log b)^{2358}b^{-3})\): it includes \(174G^{28}b^{-2}\). To obtain the claimed order for the actual comparison error, retain the sharper line of §7.1 before replacing \(T_j^{\kappa-1}\) by \(T_j^{-2/3}\). Summation gives
+\[
+\frac{32\,2^\kappa}{1-2^{\kappa-1}}G^{28}b^{-3+3\kappa}
+\le 174G^{2356}b^{-3},
+\]
+since \(b^{3\kappa}=G^{2328}\). Use this as \(E_{\rm small}\) in the definition of \(E_{\rm tot}\); \(E_{\rm big}\) already has the required order. The coarser bound remains available for (B3).
+
+**3.** Not known to me.
