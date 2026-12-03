@@ -4,6 +4,17 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-03, 11:23 UTC: the build is reported ready; it now waits for the user
+
+- Final head `dd8d9188` (the stop-path fix, after the investigation of the exit status 139). Twenty review
+  branches `prs3/midout-01…20` on the fork, unopened. Definition of done verified item by item by me
+  (`G2/BUILD-B.md`, log entry of today): my own database pass, the end-to-end proof repeated at the final head with
+  the 69 row read by me, CI's device job passing on nine of ten device branches including the final tree.
+- Readiness report sent and saved (`REPORTS/2026-12-03.md`). `DECISIONS.md` brought to that state (item 5 is now
+  "when to open the pull requests"). The two-hourly task is disabled until the window is granted; the daily
+  routine's prompt carries the finished state. eventeo powered off (holds removed, `SYSTEM_STATE.md` noted).
+- From here the day belongs to research again: next candidates in `DAN12/README.md` and in the routine's prompt.
+
 ## 2026-12-03, 07:06 UTC: conjecture 10 proved in writing
 
 - C10.1 (`EXPERIMENTS.md`). Opened at 05:45 with a probe and an exact lemma; stuck on the leading digits; the
