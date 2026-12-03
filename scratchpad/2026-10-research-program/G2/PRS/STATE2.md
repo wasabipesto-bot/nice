@@ -546,3 +546,10 @@ prs3/midout-20-audit-extras 1b97bc7f -> 56b2fc87 same tree
   tokio worker in `stop_on_signal`'s task → `std::process::exit` → libc `exit` → `libEGL_nvidia.so.0`'s exit handler
   (munmap/dlclose of the driver); the crashing thread is CubeCL's device thread inside `Queue::submit` →
   `get_fence_value` in `libnvidia-eglcore`. Main's client rows running.
+- 06:58 runner 5: **Job C done** (`runs/p5x`, card 06:03:47–06:57:00): series Vulkan normal 2/10 rc=139, SIGTERM 10/10
+  rc=139; series CUDA 10×0 / 10×143; main's client (`4c4432fa`, `niceonly --benchmark`, offline) Vulkan normal 1/10
+  rc=139, SIGTERM 10×143; main CUDA 10×0 / 10×143. Same crash address in libnvidia-eglcore for main and series →
+  **not the series' defect** (driver's exit handler); the series' SIGTERM handler (`process::exit` while a device call
+  is in flight) makes it certain on Vulkan stops. Written up: `../BUILD/NOTES-EXIT139.md` (no diff proposed; one
+  option described for the director). 3 cores kept, 10 deleted. Bodies 13/14/18 not changed (notes say what they
+  should say). Bodies 08–10 refilled from p5b/p5db.

@@ -4,6 +4,19 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-03, 07:06 UTC: conjecture 10 proved in writing
+
+- C10.1 (`EXPERIMENTS.md`). Opened at 05:45 with a probe and an exact lemma; stuck on the leading digits; the
+  advisor's answer at 05:58 gave the route (stratify by the size of the exponential sum; inverse theorem; arc
+  mass from a prefix and a suffix of digits); prover 06:00–06:31; my reading; outside referee and independent
+  checker by 07:10: no error, three small repairs applied by me. Not in Lean; not read by a human.
+- The second outside referee (another lab) returned nothing for $0.86: one attempt, not retried; lesson in
+  `README.md`.
+- `DAN12/FOR-DAN.md` and the Claude doc: conjecture 10 added as a fifth settled statement, written-only.
+- Lesson: ask the advisor about the obstacle, not about the whole problem; the answer that mattered was a change of
+  what to stratify by. And an inverse theorem with explicit constants can be proved in a page when the divisor
+  bound is avoided.
+
 ## 2026-12-03, 06:00 UTC: cycle 24. Build: final head, series verified, rechecks and a crash investigation running. Research: conjecture 10 opened
 
 - Reconcile: nothing rented (December $0.00, credit $34.81); no open non-draft pull request; main `4c4432fa`; no

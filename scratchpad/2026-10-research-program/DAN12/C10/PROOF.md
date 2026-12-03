@@ -1,6 +1,8 @@
 # Conjecture 10: a proof
 
-Written 2026-12-03 (06:00–06:31 UTC). Machine checks: `check.py` (run `nice -n 19 python3 -I -u check.py`, output
+Written 2026-12-03 (06:00–06:31 UTC); second version of the same day after three independent readings (three
+points repaired, none in the argument of §§1–8: integer lengths said in §4; a wrong remark on the order of E_tot in
+§0; §9's monotonicity claim replaced by a direct proof; the first version is kept as `PROOF-v1.md`). Machine checks: `check.py` (run `nice -n 19 python3 -I -u check.py`, output
 `check_out.txt`). Changes from the proposed route and the weak points: `NOTES.md`.
 
 ## 0. Statement, the Lean target, notation
@@ -12,7 +14,7 @@ b = 2ᵏ with k ≥ k₀ and 4 ∤ k,
 
 where S(n) is the number of base-b digits of n² and of n³ (counted with multiplicity, leading digits included) that
 are < b/2, I_b = {n : ℓ_b(n²) + ℓ_b(n³) = b} and A_b = {n ∈ I_b : n² + n³ ≡ b(b−1)/2 (mod b−1)}. In fact, for
-k ≥ 720 with 4 ∤ k and (B2) of §9, |P_{n∈A_b}(S(n) = b/2) − P(S_mod = b/2)| ≤ E_tot = O((log b)^{2358}b^{−3}) and
+k ≥ 720 with 4 ∤ k and (B2) of §9, |P_{n∈A_b}(S(n) = b/2) − P(S_mod = b/2)| ≤ E_tot = O((log b)^{28}b^{−2}) and
 √(2/(π(b+1)))(1 − 16·705²/(b − 2820)) ≤ P(S_mod = b/2) ≤ √(2/(π(b − 2820))), so P(S = b/2) ~ √(2/(πb)) (§8).
 
 **The theorem is exactly `conj10`** (`Statements.lean` l.224–233, definitions in `Basic.lean`).
@@ -146,7 +148,8 @@ The last claim: by §2 the factor at position i has its argument in [a_{i+1}/b, 
 
 ## 4. An inverse theorem for cubic Weyl sums (proved here, explicit constants)
 
-All sums over "an interval [0, M)" are over the integers 0 ≤ m < M; M ≥ 1.
+All sums over "an interval [0, M)" are over the integers 0 ≤ m < M; M ≥ 1 is an integer throughout this section
+(a number of terms), as it is wherever the section is applied.
 
 **Lemma 4.1 (Vinogradov-type lemma).** Let β ∈ ℝ, H ≥ 1 an integer, 0 < η ≤ 1, 0 < ε ≤ η/16, H ≥ 64/η². If at
 least ηH integers h ∈ [1, H] satisfy ‖hβ‖ ≤ ε, then some integer 1 ≤ q ≤ 8/η has ‖qβ‖ ≤ 8qε/(ηH) ≤ 64ε/(η²H).
@@ -376,12 +379,23 @@ Conditions, all explicit in k (b = 2ᵏ, G ≤ G_b := 2k ln 2 + 4, D = 705, K₁
 - (B3) √(2/(π(b+1)))(1 − 16D²/(b − 4D)) − 174G_b²⁸b^{−2} − 32G_b²³⁵⁸·max(2πb^{−3}, 2ρ^{N_ρ}) ≥ 0.79/√b,
   N_ρ ≥ ((2b − 7)/5 − 2D)/239 − 1.
 
-Each left side minus right side is monotone in k from k = 720 on (ln G_b/k decreases; b^{1/2}·G_b^{A}b^{−a} with
-a > 1/2 decreases once k ≥ 720 since d ln G_b/dk ≤ 1/k; ρ^{N_ρ} decreases). `check.py` §9 evaluates them in
-logarithms (floating point, not interval arithmetic) for every k ≤ 400000 and at k = 10⁶+1, 10⁷+1, 10⁹+1: all hold
-for 36369 ≤ k ≤ 400000 and fail at k = 36367; the binding condition is (B2). So **B = 2^{36369}: effective,
-astronomically large** (nothing here tries to make it small: the exponents 78 and 232 of Proposition 4.5 drive it). As c ↑ √(2/π)
-only (B3) changes, so every c < √(2/π) is admissible with a larger effective B.
+**(B2) holds for every k ≥ 36369.** (B2) reads Φ(k) := k ln 2 − 2328·ln(2k ln 2 + 4) ≥ 0. Its derivative is
+ln 2 − 2328·2 ln 2/(2k ln 2 + 4) ≥ ln 2 − 2328/k > 0 for k ≥ 3359, so Φ increases there, and Φ(36369) = 1.05 > 0
+(k ln 2 = 25209.07, G_b = 50422.14, ln G_b = 10.82819, 2328 ln G_b = 25208.02). (Φ(36367) = −0.20, and 36368 is a
+multiple of 4: 36369 is the least admissible k for this argument.)
+
+**(B3) follows from (B1) and (B2).** By (B2), G_b ≤ b^{1/2328}. For b ≥ 2⁷²⁰, N_ρ ≥ ((2b − 7)/5 − 1410)/239 − 1 ≥
+b/1000, so ρ^{N_ρ} ≤ exp(−0.04·b/1000) ≤ b^{−3} (−ln 0.96 > 0.04), and η = 2πb^{−3}. Then
+√b·E_small = 174·G_b²⁸·b^{−3/2} ≤ 174·b^{−3/2+28/2328} and √b·E_big = 64π·G_b²³⁵⁸·b^{−5/2} ≤ 64π·b^{−5/2+2358/2328};
+both exponents are below −1.48, so the two together are below 400·b^{−1.48} < 10^{−300}. And
+√b·√(2/(π(b+1)))·(1 − 16D²/(b − 4D)) ≥ √(2/π)·(1 − 1/(2b))·(1 − 2²⁴/b) > 0.7978 (16D² = 7,952,400 < 2²³,
+b − 4D ≥ b/2, √(2/π) = 0.79788…). So the left side of (B3) times √b exceeds 0.7978 − 10^{−300} > 0.79.
+
+Hence the theorem holds for every k ≥ 36369 with 4 ∤ k: **B = 2^{36369}, effective, astronomically large** (nothing
+here tries to make it small: the exponents 78 and 232 of Proposition 4.5 drive it through (B2)). `check.py` §9
+evaluates the three conditions in floating-point logarithms for every k ≤ 400000 and at a few larger k, in
+agreement. As c ↑ √(2/π) only the last comparison changes (0.7978 against c), so every c < √(2/π) is admissible
+with a larger effective B.
 
 **Smallest cases.** Nothing is proved for k < k₀. `check.py` §10 (sampling n uniform on A_b) gives
 P(S = b/2)/√(2/(πb)) = 0.94–1.00 for b = 32, 64, 128, 512, and agreement with the model S_edge + Bin(b − 8, 1/2)

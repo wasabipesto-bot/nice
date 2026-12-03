@@ -5,6 +5,48 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10.1 Conjecture 10 of DAN12: a written proof, c = 0.79 (2026-12-03 05:45–07:15 UTC; ivory; `DAN12/C10/`)
+
+- **Statement proved (in writing, not in Lean).** For every b = 2ᵏ with k ≥ 36369 and 4 ∤ k, at least 0.79·|A_b|/√b
+  of the roots n ∈ A_b have exactly b/2 of the b digits of n² and n³ below b/2; in fact the probability is
+  √(2/(πb))·(1 + o(1)). This is Dan Stoyell's `conj10` (his `Statements.lean` at `7eb2feab`) with c = 0.79 and
+  B = 2^36369; any c < √(2/π) works with a larger B. B is effective and astronomically large.
+- **Whose idea.** Mine: the setting, the exact Fourier product formula for digit-product functions, the remark that
+  their L¹ norm is X^o(1) in a growing base, and the obstacle (the leading digits). **The route past the obstacle
+  is the outside advisor's** (GPT-6.2 Astra, `ADVISOR/2026-12-03-c10-llt.md`): stratify frequencies by the size of
+  the exponential sum; an inverse theorem for Weyl sums puts the large ones on arcs around rationals; the Fourier
+  weight on those arcs depends only on a prefix and a suffix of the frequency's digits. The exact-coin lemma of
+  C10.0 and my recursion over scales are not used.
+- **The proof (`C10/PROOF.md`, one Opus prover, 31 minutes, about 5,500 words; only Wallis' product is cited).**
+  The inverse theorem for cubic sums is proved in the text with explicit constants (van der Corput twice and a
+  Vinogradov-type lemma, no divisor bound): a sum of size δM forces Q ≤ 2²⁴⁰δ⁻⁷⁸ with ‖Qγ_j‖ ≤ 2⁷¹¹δ⁻²³²M⁻ʲ. The
+  congruence defining A_b is handled by passing to one residue class modulo b − 1, which is where non-dyadic
+  rationals appear. On arcs of sums above b⁻³, all but 705 digit positions at each end of each power behave as
+  independent fair bits: near a dyadic rational every middle factor is within 2πb⁻⁴ of the digit mean, near a
+  non-dyadic one a factor in every 239 has modulus at most 0.96. The characteristic functions of S and of the model
+  differ by O((log b)²⁸·b⁻²) for every θ; Fourier inversion and Wallis give the bound.
+- **Checks.** (1) The prover's `check.py` (DFT formula, envelope, ρ, Lemma 4.1 at random, the degree-2 inverse
+  theorem at M = 20000, arc mass by brute force, the transfer inequalities, the conditions for B, sampling at
+  b = 32…512), re-run by me before and after the repairs, exit 0. (2) My line-by-line reading: every inequality of
+  §§3–8 re-derived, no error. (3) Outside referee, GPT-6.2 Astra ($0.38; the proposer of the route, so independent
+  of the write-up only): every lemma "correct"; three repairable points (integer lengths; a false monotonicity
+  claim in the section on B, with a direct argument in its place; a wrong remark on an error's order); "the theorem
+  follows with the stated threshold". (4) An independent Opus checker that read only the proof
+  (`C10/BRIEF-CHECK.md`, scripts and outputs in `C10/check2/`): every item re-derived, the same two slips found,
+  "no error found"; experiments: Lemma 4.1 on 291,083 instances (worst ratio 0.125), the degree-2 inverse theorem
+  with the proof's intermediate constants (worst ratio 10⁻⁴), arc mass on 704 brute-force cases (worst ratio
+  0.0625), the model's characteristic function against sampling at b = 64…512 (within noise; a deviation at
+  b = 32, outside what the proof covers), the transfer on 72 frequencies in exact rationals; the threshold
+  k = 36369 recomputed independently. Its written report was declined by the harness as a file and came back as
+  text; its findings are here and its scripts are in `check2/`. (5) The three repairs applied by me; the first
+  version is `PROOF-v1.md`; I recomputed the threshold's margin with 50 digits (k ln 2 − 2328 ln G_b = 1.0536 at
+  36369, −0.2046 at 36367). A second outside referee from another lab (Gemini 4 Carbon) returned nothing ($0.86).
+- **What it is not.** Not formalised; not read by a human; the constants of the inverse theorem cannot be tested at
+  any reachable size (only their pieces); nothing is proved below k = 36369; the literature has not been searched
+  beyond the referee's "not known to me".
+- **Conclusion.** Conjecture 10 is proved in writing with three readings and no error found. Kill criterion not
+  met. Spend: two Opus agents; $1.48 on the key for this conjecture ($0.24 + $0.38 useful, $0.86 wasted).
+
 ## C10.0 Conjecture 10 of DAN12 opened: the local probability is the Gaussian one; an exact lemma for the lower digits (2026-12-03 05:45–06:05 UTC; ivory; `DAN12/C10/`)
 
 - **Question.** Dan Stoyell's `conj10`: for b = 2ᵏ, at least c·|A_b|/√b roots have exactly b/2 of the digits of n²

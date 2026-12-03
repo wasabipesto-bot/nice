@@ -33,10 +33,12 @@ def setup(k):
     t = b - (5 * L - 3)
     exps = [(L - 1, 1), (3 * L - 2, 3), (2 * L - 1, 2), (3 * L - 1, 3), (L, 1)]  # beta_i = b^(num/den)
     def ceil_root(num, den):  # smallest n with n^den >= b^num
-        x = int(round(2 ** (k * num / den)))
-        while x ** den < b ** num: x += 1
-        while x > 1 and (x - 1) ** den >= b ** num: x -= 1
-        return x
+        T = b ** num; lo_, hi_ = 1, 1 << (k * num // den + 2)
+        while lo_ < hi_:
+            mid = (lo_ + hi_) // 2
+            if mid ** den >= T: hi_ = mid
+            else: lo_ = mid + 1
+        return lo_
     assert lo == ceil_root(*exps[t]) and hi == ceil_root(*exps[t + 1]), (k, lo, hi)
     w2 = ln(lo * lo, b); w3 = ln(lo ** 3, b)
     assert ln((hi - 1) ** 2, b) == w2 and ln((hi - 1) ** 3, b) == w3 and w2 + w3 == b
@@ -65,7 +67,7 @@ def S_and_edge(n, b, k, w2, w3, D):
 
 if __name__ == '__main__':
     rng = random.Random(11)
-    for k, N, D in [(5, 400000, 2), (6, 200000, 2), (6, 200000, 4), (7, 100000, 3), (9, 30000, 4)]:
+    for k, N, D in [(5, 400000, 2), (6, 200000, 2), (6, 200000, 4), (7, 100000, 3), (9, 30000, 4)][int(sys.argv[1]) if len(sys.argv) > 1 else 0:]:
         b, lo, hi, w2, w3, R = setup(k)
         ns = sample(b, lo, hi, R, N, rng)
         Mp = b - 4 * D

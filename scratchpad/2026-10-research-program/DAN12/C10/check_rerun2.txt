@@ -1,0 +1,81 @@
+check.py for C10/PROOF.md
+
+§0/§1  I_b and A_b against the Lean definitions
+  b=8: I_b = [16,23) brute force, t=1
+  b=16: I_b empty (4 | k), as Lemma 1.1 says
+  k=5: t=0, w2=13, w3=19, endpoints exact, |I_b| >= max(I_b)/2
+  k=6: t=2, w2=26, w3=38, endpoints exact, |I_b| >= max(I_b)/2
+  k=7: t=1, w2=51, w3=77, endpoints exact, |I_b| >= max(I_b)/2
+  k=9: t=0, w2=205, w3=307, endpoints exact, |I_b| >= max(I_b)/2
+  k=10: t=2, w2=410, w3=614, endpoints exact, |I_b| >= max(I_b)/2
+  k=11: t=1, w2=819, w3=1229, endpoints exact, |I_b| >= max(I_b)/2
+  4 | k  <=>  b = 1 (mod 5), k = 3..39
+
+§2  exact DFT of a digit-product function (Lemma 2.1)
+  b=4 w=2: |direct DFT - product formula| < 1e-9 (3 random product functions)
+  b=4 w=3: |direct DFT - product formula| < 1e-9 (3 random product functions)
+  b=8 w=2: |direct DFT - product formula| < 1e-9 (3 random product functions)
+  b=8 w=3: |direct DFT - product formula| < 1e-9 (3 random product functions)
+  b=6 w=3: |direct DFT - product formula| < 1e-9 (3 random product functions)
+
+§3  envelope g (Lemma 3.1), G <= 2 ln b + 4, rho (Lemma 3.2), Lipschitz (Lemma 3.3)
+  b=8: max |phi|/g = 0.9157 <= 1;  G = 5.667 <= 2 ln b + 4 = 8.159
+  b=16: max |phi|/g = 0.8919 <= 1;  G = 7.186 <= 2 ln b + 4 = 9.545
+  b=32: max |phi|/g = 0.9412 <= 1;  G = 8.636 <= 2 ln b + 4 = 10.931
+  b=64: max |phi|/g = 0.9995 <= 1;  G = 10.054 <= 2 ln b + 4 = 12.318
+  b=2^6: sup psi_b on ||t|| >= 1/(3b) = 0.95497 <= rho = 0.96 (limit 3/pi = 0.95493)
+  b=2^10: sup psi_b on ||t|| >= 1/(3b) = 0.95493 <= rho = 0.96 (limit 3/pi = 0.95493)
+  b=2^14: sup psi_b on ||t|| >= 1/(3b) = 0.95493 <= rho = 0.96 (limit 3/pi = 0.95493)
+  b=64: |phi|,|mu phi1| <= psi_b (max excess 0.0e+00); |phi(t)-mu|/(pi b|t|) max 0.794 <= 1
+  b=128: |phi|,|mu phi1| <= psi_b (max excess 0.0e+00); |phi(t)-mu|/(pi b|t|) max 0.844 <= 1
+
+§4  Lemma 4.1 (Vinogradov-type lemma), vdC, W2 main case, W3 identities
+  Lemma 4.1: 640 random instances satisfying the hypotheses; conclusion held in all
+  Lemma 4.2 (van der Corput): 30 random cubic sums, inequality holds
+  W2 main case: 8 sums with M = 20000 and M >= 1025 delta^-4; conclusion (sharp intermediate constants) held
+  §4.3/§4.4 class identities (exact rationals, 2000 cases each): hold
+  Abel summation bound: 300 random cases hold
+
+§5  arc-mass lemma (Lemma 5.1), brute force
+  b=8 w=5 Q=2 V=1: |arcs|=6, sum Gamma = 4.00 <= bound 128.4 (p=1, s=1, max strings/prefix=1)
+  b=8 w=5 Q=3 V=2: |arcs|=18, sum Gamma = 6.31 <= bound 727.9 (p=2, s=1, max strings/prefix=1)
+  b=8 w=6 Q=2 V=3: |arcs|=14, sum Gamma = 7.11 <= bound 128.4 (p=1, s=1, max strings/prefix=1)
+  b=8 w=6 Q=3 V=1: |arcs|=10, sum Gamma = 4.07 <= bound 727.9 (p=2, s=1, max strings/prefix=1)
+  b=8 w=6 Q=4 V=0.5: |arcs|=6, sum Gamma = 2.86 <= bound 727.9 (p=2, s=1, max strings/prefix=1)
+  b=4 w=8 Q=3 V=2: |arcs|=18, sum Gamma = 18.00 <= bound 4096.0 (p=3, s=2, max strings/prefix=1)
+  b=16 w=4 Q=2 V=2: |arcs|=10, sum Gamma = 5.14 <= bound 206.5 (p=1, s=1, max strings/prefix=1)
+  b=8 w=4 Q=5 V=3: |arcs|=64, sum Gamma = 19.66 <= bound 727.9 (p=2, s=1, max strings/prefix=2)
+  b=4 w=10 Q=6 V=5: |arcs|=124, sum Gamma = 124.00 <= bound 16384.0 (p=4, s=2, max strings/prefix=2)
+  b=4 w=9 Q=8 V=7: |arcs|=316, sum Gamma = 316.00 <= bound 16384.0 (p=4, s=2, max strings/prefix=2)
+  b=2 w=14 Q=5 V=3: |arcs|=64, sum Gamma = 64.00 <= bound 2048.0 (p=6, s=3, max strings/prefix=2)
+
+§6  chain lemma (Lemma 6.2): non-dyadic r, den <= b^K1  =>  every K1+1 consecutive i >= K1 has ||b^i r|| >= 1/(2b)
+  b=4 K1=1: 2 non-dyadic rationals, every window of K1+1 consecutive indices has a far point
+  b=4 K1=2: 64 non-dyadic rationals, every window of K1+1 consecutive indices has a far point
+  b=8 K1=1: 14 non-dyadic rationals, every window of K1+1 consecutive indices has a far point
+  b=8 K1=2: 1148 non-dyadic rationals, every window of K1+1 consecutive indices has a far point
+  b=16 K1=1: 64 non-dyadic rationals, every window of K1+1 consecutive indices has a far point
+  b=16 K1=2: 5798 non-dyadic rationals, every window of K1+1 consecutive indices has a far point
+  b=64 K1=1: 1145 non-dyadic rationals, every window of K1+1 consecutive indices has a far point
+
+§7.2/§8  telescoping (§7.2), Wallis lower bound (Lemma 8.1), binomial shift (Lemma 8.2)
+  C(2m,m)/4^m * sqrt(pi(m+1/2)) >= 1.000006 >= 1 for m = 1..20000
+  C(M',M'/2+x) >= C(M',M'/2)(1 - 4x^2/M') in exact integers: 19356 cases (M' even <= 3000, 0 <= x <= 12, 2x <= M'/2)
+
+§6  transfer to A_b (Lemma 6.1): b^w2/M_r^2 <= 16 b^3, b^w3/M_r^3 <= 64 b^4, n_1 <= 4 b M_r
+  k = 6, 7, 9, 10, 11: all three hold (exact integers)
+
+§9  explicit constants (§9 of PROOF.md) and the least admissible k
+  with c = 0.79: every k in [36369, 400000] with 4 ∤ k satisfies (B1)-(B3); least such k0 = 36369
+  conditions at k0: {'k>=720': True, 'kappa<=1/3': True, 'final': True}
+  spot checks k = 10^6+1, 10^7+1, 10^9+1: all hold
+  at k >= 720: Q_{b^3} <= b^238 (K1), V_{b^3} <= b^701 (K2), p <= 477, s <= 702 <= D = 705
+  W3 exponent arithmetic: Q <= 2^240 delta^-78, E = 2^711 delta^-232 (recomputed)
+
+§10  sampling: P(S = b/2) on A_b vs sqrt(2/(pi b)), and vs the model S_edge + Bin(b-4D, 1/2) (D = 2)
+  b=32: |R|=2, P(S=b/2)=0.1321±0.0014  model(D=2)=0.1325  sqrt(2/(pi b))=0.1410  ratio 0.937
+  b=64: |R|=8, P(S=b/2)=0.0966±0.0012  model(D=2)=0.0966  sqrt(2/(pi b))=0.0997  ratio 0.968
+  b=128: |R|=2, P(S=b/2)=0.0693±0.0010  model(D=2)=0.0703  sqrt(2/(pi b))=0.0705  ratio 0.983
+  b=512: |R|=4, P(S=b/2)=0.0352±0.0015  model(D=2)=0.0352  sqrt(2/(pi b))=0.0353  ratio 0.998
+
+all checks passed

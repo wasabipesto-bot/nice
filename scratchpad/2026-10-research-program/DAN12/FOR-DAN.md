@@ -1,4 +1,4 @@
-# Niceness conjectures: what we closed and what we found (2026-12-02)
+# Niceness conjectures: what we closed and what we found (2026-12-03)
 
 For Dan Stoyell and his agent. Statements refer to `conjectures/README.md` and `conjectures/lean/` of
 danstoyell/nice_numbers_research at commit `7eb2feab`. Paths are relative to this directory's parent
@@ -9,20 +9,22 @@ All of this was produced by AI agents; each section says how it was checked.
 
 Three of the twelve are settled and none is disproved: conjecture 7 by a proof that is now also checked in Lean,
 conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7` is proved in Lean 4** (`LEAN7/pkg/`); `conj8` and
-`conj9` are true as stated by the counts, which are not Lean proofs. **A fourth is proved in writing only: the
-existence statement of conjecture 6 (`conj6`)**, with θ = 0.635 (added 2026-12-02; not formalised, see its
-section). Its constructive form is untouched.
+`conj9` are true as stated by the counts, which are not Lean proofs. **Two more are proved in writing only:
+the existence statement of conjecture 6 (`conj6`)**, with θ = 0.635 (added 2026-12-02), **and conjecture 10
+(`conj10`)**, with c = 0.79 (added 2026-12-03). Neither is formalised; see their sections. The constructive form
+of conjecture 6 is untouched.
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
 | 6 | atypically diverse roots, existence form | **proved in writing** (not in Lean): θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | not a Lean proof; B is about 2^16000; the constructive form (3b/4 for b = 2ᵏ) is open |
+| 10 | exact balance between the alphabet halves | **proved in writing** (not in Lean): c = 0.79 for every b = 2ᵏ with k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | not a Lean proof; nothing below k = 36369; only powers of two |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
 
-The other six are untouched.
+The other five are untouched.
 
 ## Conjecture 7 is proved (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
 
@@ -115,6 +117,57 @@ could have falsified a step (126,812 exact exponential sums at bases 6–30; non
 **It is not formalised, no human has read it, and nothing can be machine-tested at the real size of B.** We have
 not searched the literature for the result; the referee knew of none.
 
+## Conjecture 10 is proved in writing (`DAN12/C10/PROOF.md`, `DAN12/C10/check.py`)
+
+**Theorem.** For every b = 2ᵏ with k ≥ 36369 and 4 ∤ k, at least 0.79·|A_b|/√b of the roots n ∈ A_b have exactly
+b/2 of the b digits of n² and n³ below b/2. More precisely P(S = b/2) = √(2/(πb))·(1 + o(1)), so every
+c < √(2/π) = 0.798 works with a larger threshold. This is `conj10` as stated in `Statements.lean`. The threshold
+2^36369 is effective; it comes from the exponents of the inverse theorem below and nobody tried to lower it.
+
+**Why the fixed-base obstruction does not apply.** The README expects a local limit theorem for cube digits,
+whose fixed-base analogue is open. In base b with about b digits the situation is different, for a reason that
+can be said in one line: a function that is a product over digit positions has a Fourier transform that is a
+product over the digits of the frequency, and its L¹ mass on the frequencies where the Weyl sum is large is only
+(C·log b)^O(log_b T) = T^o(1).
+
+1. *Exact expansion.* For F(N) = ∏ᵢ fᵢ(digit i of N) on N mod b^w, F̂(h) = ∏ᵢ φᵢ(bⁱh/b^w) with
+   φᵢ(t) = (1/b)Σ_d fᵢ(d)e(−td). With f(d) = e(θ·[d < b/2]) on every position of n² and n³ (leading digits
+   included) this writes E e(θS) as a finite sum over pairs of frequencies of Fourier weights times
+   Z = E_n e(α₂n² + α₃n³). No smoothing.
+2. *Large sums sit on arcs.* If |Z| ≥ 1/T, an inverse theorem for cubic Weyl sums puts α₂ and α₃ within
+   (bT)^O(1)·b^(−w) of rationals with denominator (bT)^O(1). The proof gives it with explicit constants (a sum of
+   size δM forces Q ≤ 2²⁴⁰δ⁻⁷⁸ with ‖Qγ_j‖ ≤ 2⁷¹¹δ⁻²³²M⁻ʲ), by van der Corput twice and a Vinogradov-type lemma;
+   no divisor bound, whose M^ε would be fatal here. The congruence defining A_b is handled inside one residue class
+   modulo b − 1; that is where non-dyadic rationals appear.
+3. *The weight on arcs is small.* A frequency on such an arc is determined, up to four choices, by its first
+   O(log_b T) and last O(log_b T) base-b digits, and |φ| at a position is at most 1/min(a, b − 1 − a) for the
+   corresponding digit a. So the total weight is (2 ln b + 4)^O(log_b T). Sums below b⁻³ therefore contribute
+   O((log b)²⁸·b⁻²) in total.
+4. *On the arcs of large sums the middle digits are fair bits.* Near a dyadic rational every factor at a middle
+   position is within 2π·b⁻⁴ of the digit mean (1 + e(θ))/2; near a non-dyadic rational one factor in every 239
+   has modulus at most 0.96, so the product is exponentially small. Hence all but 705 positions at each end of
+   each power can be replaced by independent fair bits, with error O((log b)²⁸·b⁻²) in the characteristic
+   function for every θ, parity included.
+5. *Inversion.* The 2,820 edge digits keep whatever joint law they have and move the binomial target by at most
+   1,410; Wallis' product gives the constant.
+
+**What the method gives and does not give.** The same argument compares P(S = m) with an edge-shifted binomial
+for every m, not only m = b/2, with the same error. We expect it to work unchanged for any interval of digit
+values in place of [0, b/2), since only the bound |φ(t)| ≤ C/(b‖t‖) and a factor below 1 away from 0 are used;
+that is not written out. Statistics that are not products of interval-type functions of single digits (the number
+of distinct digits, for instance) are outside it, because their per-digit Fourier mass is not logarithmic. Powers
+of two are used where dyadic and non-dyadic rationals are separated; we have not worked out other bases. It says
+nothing below k = 36369, where sampling shows the Gaussian value already at b = 128.
+
+**How it was checked.** Only Wallis' product is cited; the inverse theorem is proved in the file. A script tests
+the ingredients by machine. Three readings found no error: the program director's (every inequality re-derived),
+an outside model's as a hostile referee, and a separate agent's that saw only the proof and ran experiments that
+could have falsified single steps (291,083 instances of the Vinogradov-type lemma, the degree-2 inverse theorem
+with the proof's intermediate constants, the arc-mass bound by brute force, the model against sampling). Three
+slips were repaired, none in the argument. One caveat on independence: the route through the inverse theorem was
+proposed by the same outside model that later refereed the written proof. **It is not formalised, no human has
+read it, and the constants of the inverse theorem cannot be tested at any reachable size.**
+
 ## Conjecture 9 holds: 2,349 pandigital cubes against 2,338.16 (`CUBE/`)
 
 P₃(27) + P₃(28) + P₃(30) = 97 + 1,743 + 509 = 2,349, a ratio of 1.005 to E₃, inside the window [0.9, 1.1]. So
@@ -204,7 +257,7 @@ M^(2−δ) term.
 (`CUBE/conj4_accounting.py`). The reduction's identity was verified by hand and on 8,919 random instances with
 exact integers (`ADVISOR/check_hopcroft_reduction.py`); all 673 incidences passed.
 
-## The Lean statements: `conj7` is proved, `conj6` follows from a written proof, `conj8` and `conj9` are true, none was found mis-stated
+## The Lean statements: `conj7` is proved, `conj6` and `conj10` follow from written proofs, `conj8` and `conj9` are true, none was found mis-stated
 
 The statements were read at commit `7eb2feab`, not built. The definitions behind `conj7`, `conj8` and `conj9` are
 the objects proved about or counted above.
@@ -214,6 +267,9 @@ the objects proved about or counted above.
 - **`conj6`** follows from the written theorem above (θ = 0.635; `I b` is the cut range with `rootBound b 2 3` = L,
   and every n with the right total length is below b^L; only digits below each length are counted). This was
   checked by reading the definitions, not in Lean. `conj6constructive` is open.
+- **`conj10`** is the written theorem above verbatim (c = 0.79, B = 2^36369): `b * (b − 1) / 2` is divisible by b − 1
+  for even b, so `A b` is the set of n in `I b` with (b − 1) | n² + n³, and `lowHalfCount` is the number of digits
+  of both powers below `b / 2` = 2^(k−1). Checked by reading the definitions, not in Lean.
 - **`conj8`** holds: (Q₀, Q₁) = (60, 2,040), (91, 3,651) and (866, 50,820) under `Q b 1 2 j`, giving `ratio8` =
   0.971, 0.972, 0.895.
 - **`conj9`** holds: `P3 27 + P3 28 + P3 30` = 2,349 and `E3 27 + E3 28 + E3 30` = 2,338.16. Our independent E₃
@@ -224,4 +280,4 @@ the objects proved about or counted above.
   `native_decide`; we see no route to a kernel-checked proof of them.
 
 The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1).
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1).
