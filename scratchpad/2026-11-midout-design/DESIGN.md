@@ -2,13 +2,14 @@
 
 *A description of what is on the branch and why, for a reader who knows the project and today's overlap join and has
 seen none of this work. Written 2026-11-19, kept current; it describes the fork branch `dev/mo-server` at its last
-source commit `f5a82640` (2026-12-02: `dev/mo-mode` `7f210a01`, `main` `4c4432fa` merged in, the server side and two
-rounds of fixes after review, then three cleanup commits on `02b1916a` that change no behaviour: `8fa1b88d`, wording
-and changelog; `caec0a8a`, an uncalled query function and a stale lint attribute removed; `f5a82640`, the (4, 9, 6)
-coordinate named `K9`, two tests that needed data from outside the repository and a profile that asserted nothing
-removed, the development server's `--legacy-path` renamed `--n-range-paths`, comments that state facts, and a lint
-step that compiles the card-only tests; every file:line below is at `f5a82640`; each measurement names the commit it
-was made at; the tree is cut into twenty stacked branches for review, §11)
+commit `dd8d9188` (2026-12-03: `dev/mo-mode` `7f210a01`, `main` `4c4432fa` merged in, the server side and two
+rounds of fixes after review, then four commits on `02b1916a`: three cleanups that change no behaviour, `8fa1b88d`,
+wording and changelog; `caec0a8a`, an uncalled query function and a stale lint attribute removed; `f5a82640`, the
+(4, 9, 6) coordinate named `K9`, two tests that needed data from outside the repository and a profile that asserted
+nothing removed, the development server's `--legacy-path` renamed `--n-range-paths`, comments that state facts, and
+a lint step that compiles the card-only tests; and one fix, `dd8d9188`, a client stopped by SIGTERM or SIGINT ends
+by the signal itself instead of through `exit()`, §6.11; every file:line below is at `dd8d9188`; each measurement
+names the commit it was made at; the tree is cut into twenty stacked branches for review, on the fork and unopened, §11)
 and the measurements recorded beside it. The open decisions are not repeated here; they are in
 `~/projects/nice/scratchpad/2026-10-research-program/DECISIONS.md`, and the answers already given in `DECIDED.md`
 beside it.*
@@ -633,7 +634,11 @@ counts come from an exact CPU prototype on real slices.
 - **The stop rule:** after a failed search, failed accounts, a differing sampled check, a panic or a refused
   submission, nothing more is submitted and the exit is non-zero. A submission is retried with identical bytes for
   an hour on 5xx, network errors or a cut reply; `already_recorded` is success; 409 and 422 stop the client; SIGTERM
-  and SIGINT finish the submission in flight, then exit. A test build (`midout-fault`) refuses any address not on
+  and SIGINT finish the submission in flight, then flush the log, put the signal's default action back and raise it
+  again (`end_by_signal`, since `dd8d9188`), so a shell sees 143 or 130 and a supervisor sees the process ended by
+  the signal, as with `main`'s client, which has no handler. Through `f5a82640` it ended through
+  `std::process::exit(128 + sig)`, whose exit handlers let NVIDIA's Vulkan driver tear itself down under the search
+  thread's device call in flight, and every Vulkan stop crashed (§8; `G2/BUILD/NOTES-EXIT139.md`). A test build (`midout-fault`) refuses any address not on
   the machine. On Apple Metal the mode runs with one warning.
 - **The development server** (`scripts/midout_coordinator.py`: standard library, 127.0.0.1, a work list and state
   files) serves the two endpoints with the proposal's checks, for development without a database. Attacked with fake
@@ -689,7 +694,8 @@ counts come from an exact CPU prototype on real slices.
 no production system was contacted. Unless marked, every measurement below is from a local PostgreSQL 17 container
 on ivory (1 GB, `shared_buffers` 128 MB, all data in cache), 2026-12-02. The build's notes are
 `G2/BUILD/NOTES-S1.md`, `-S2`, `-S3A`, `-S4FIX`, `-S4FIX2`; its independent review, soundness pass and second review
-`G2/BUILD/REVIEW-S4A.md`, `SOUNDNESS-S4B.md`, `REVIEW-S4C.md`. Everything here is as built at `02b1916a`.*
+`G2/BUILD/REVIEW-S4A.md`, `SOUNDNESS-S4B.md`, `REVIEW-S4C.md`. Everything here is as built at `02b1916a`; the four later commits changed no
+behaviour of the server (the last, `dd8d9188`, only how a stopped client ends).*
 
 **The tables** (one additive migration, `schema/migrations/2026-12-02_midout.sql`; no existing table gains a column,
 constraint or index; rows written elsewhere are one `bases` row per base and the mode's credit in
@@ -899,11 +905,16 @@ base, lock its fields, then delete; the second review's finding).
   (`eb4df1fc`): slow macOS runners need about 33 minutes for its unchanged tests (`G2/BUILD/NOTES-S5CI.md`). **At
   `caec0a8a`** (runs 46924834356, 46924836814; `G2/BUILD-B.md` log, 19:02 UTC, after one rerun) every job passed
   except the two macOS jobs, the Metal job and `Build macOS-x86_64`, cancelled for lack of runners. **At
-  `f5a82640`** both workflows were dispatched at 22:46 UTC (46988331768, 46988336438); their results are not in as
-  this is written.
+  `f5a82640`** (46988331768, 46988336438; `G2/BUILD-B.md` log, 2026-12-03 04:22 UTC, after one rerun) every job
+  passed except the Metal job and the macOS-aarch64 build, cancelled for runner capacity. **On the series** (fork,
+  `G2/PRS/STATE2.md`, director's section of 08:31 UTC): the device-parity workflow passed in both jobs, lavapipe on
+  Linux and Metal on GitHub's macOS runner, on the five base-64 device branches: 03 `9198fda7` (run 47056228964),
+  04 `0179e8db` (47056233172), 05 `f2a2eaa9` (47060158129), 06 `90294af1` (47060183640), 07 `cfa452c1`
+  (47064194883). **At `dd8d9188`** both workflows (47069528470, 47069532984) and the parity workflow on the wide
+  branches 16–20 were dispatched at 08:45 UTC on 2026-12-03; their results are not in as this is written.
 
 **The server's tests** (real PostgreSQL, skipped unless `NICE_TEST_DATABASE_URL` is set; CI has no database, so they
-run by hand; all pass at `02b1916a` and at `f5a82640`; how to run them is in the operator's notes since
+run by hand; all pass at `02b1916a`, `f5a82640` and `dd8d9188`; how to run them is in the operator's notes since
 `f5a82640`):
 
 - **Database** (`common/tests/midout_queries.rs`): claims in `(base, id)` order; 8 threads × 100 claims on their own
@@ -930,7 +941,8 @@ run by hand; all pass at `02b1916a` and at `f5a82640`; how to run them is in the
 - Whole workspace at `02b1916a`: 365 passed, 0 failed, 52 ignored (the device tiers); `just lint` clean [measured,
   2026-12-02, `G2/BUILD/NOTES-S4FIX2.md`]. The same at `f5a82640` (365 / 0 / 52, no test skipped; the database
   integration tests 5 of 5), `just lint` clean with its new step [measured, eventeo, 2026-12-02 18:09–19:38 UTC,
-  `G2/PRS/STATE2.md` log].
+  `G2/PRS/STATE2.md` log]. Again at `dd8d9188`: 365 / 0 / 52, the database integration tests 5 of 5 [measured,
+  eventeo, 2026-12-03 07:54 UTC, `STATE2.md` runner 6, `srcP6db`].
 
 **End to end without a card** [measured, 2026-12-02, `G2/BUILD/NOTES-S3A.md`; the first two items rerun at
 `02b1916a`, `NOTES-S4FIX2.md`; every address 127.0.0.1]:
@@ -997,9 +1009,10 @@ how a field is claimed or a valid result recorded [by reading]):
   result was recorded. Jobs incremental and `--full` give identical chunk rows.
 - **Finding, not fixed:** the Vulkan client exited with status 139 (SIGSEGV) after a clean stop, where CUDA gives
   143; seen once; nothing was lost (the submission was recorded and logged). The same exit-time crash appears in the
-  device tests through Vulkan since November. A supervisor reading the exit status would see a crash.
+  device tests through Vulkan since November. A supervisor reading the exit status would see a crash. (Explained
+  and, for stops, fixed at `dd8d9188`: below.)
 
-*At `f5a82640`, and on the series* (the last round, 2026-12-02 18:00–22:24 UTC; `G2/PRS/STATE2.md`, section "RUNNER
+*At `f5a82640`, and on the series as it was then* (the round before the last, 2026-12-02 18:00–22:24 UTC; `G2/PRS/STATE2.md`, section "RUNNER
 3" and its log; raw logs under `~/research/prs3/runs/` on eventeo and `~/claude/runs/` on the M4) [measured]:
 
 - **Device tests at `f5a82640` on the RTX 3060** (eventeo, 20:07–21:19 UTC), through CUDA and through Vulkan: the
@@ -1010,14 +1023,52 @@ how a field is claimed or a valid result recorded [by reading]):
 - **CPU at `f5a82640`** (eventeo): lint with its new step; the default members' tests 306 passed, 0 failed, 9
   ignored; the GPU library's tests 314 passed, 77 ignored; both client builds; clippy of both device feature sets
   and of the bench examples. The database tests are in the list above.
-- **Metal on the Apple M4** (macOS 27.2, WGSL): the parity workflow's macOS test step on branch 07 of the series
-  (`c6449451` when run; the base-64 device path with its bench): 47 passed, 0 failed, 234 s. The same step on branch
-  20 (whose tree is `f5a82640`'s), and whole fields searched by the real client on the M4 against a local API (base
-  64 at branch 13, base 65 at branch 18) also ran, on commit ids that the re-cut of branch 09 at 22:26 UTC replaced
-  (the trees from 10 on unchanged); STATE2 marks them superseded and they are being redone, so no result of theirs
-  is quoted here.
-- **The series' per-branch checks** (§11): branches 01–08 (lint, tests, GPU library tests, both client builds) and
-  the device tests of 03 and 04 on the RTX 3060 passed; the others were still running on eventeo at 22:47 UTC.
+
+*At `dd8d9188`, and on the final series* (2026-12-03 04:24–08:41 UTC; `G2/PRS/STATE2.md`, the FINAL table at its
+top and the sections of runners 5 and 6; `G2/BUILD/NOTES-EXIT139.md`; raw logs under `~/research/prs3/runs/` on
+eventeo and `~/claude/runs/` on the M4) [measured]:
+
+- **How the client ends, before the fix** (eventeo, RTX 3060, NVIDIA driver 550.163.01, Vulkan through the EGL
+  loader; 10 runs per cell; one real base-64 field against a local `nice_api` and PostgreSQL; SIGTERM 30 s after
+  start, mid-field). The series' client at branch 20 `56b2fc87` (tree equal to `f5a82640`'s): through Vulkan, normal
+  end 8 × 0 and 2 × 139, SIGTERM **10 × 139**; through CUDA 10 × 0 and 10 × 143. `main`'s client (`4c4432fa`, its
+  offline `niceonly --benchmark`): through Vulkan normal end 9 × 0 and 1 × 139, SIGTERM 10 × 143; through CUDA 10 × 0
+  and 10 × 143. Every 139 came after the run's last log line, and the cores show the same thing: an exit handler of
+  NVIDIA's EGL library unloads the driver while a thread still runs in it, at the same code address in both clients.
+  At a stop the series' client reached that handler through `std::process::exit` with a device call always in
+  flight, hence every time; `main`'s, which has no handler, is ended by the kernel and runs none.
+- **After the fix, at `dd8d9188`** (same machine and set-up; each run's ending read as "died by a signal" or "exited"):
+  through Vulkan and through CUDA alike, SIGTERM mid-field 10 of 10 ended by SIGTERM (shell 143), SIGINT 3 of 3 by
+  SIGINT (130), `--repeat` with SIGTERM at 95 s 2 of 2 by SIGTERM; **no stop ended with 139, no core**. Both stop
+  lines were each run's last; a stopped field's claim stayed without a submission (claimable again when it expires),
+  and under `--repeat` the first field was recorded as canon before the stop.
+- **The normal end through Vulkan still crashes, in the driver** (a known limitation that `main`'s client shares):
+  the fixed client and the pre-fix one (tree `f5a82640`) run alternately, 10 fields each, one per process: pre-fix
+  2 × SIGSEGV, fixed 1 × SIGSEGV, every field recorded; 10 of 10 earlier while the machine was loaded (load about 5).
+  The cores fault inside `libnvidia-eglcore` while the main thread is in libc's exit path; nothing is lost, the
+  server holds every field, but a supervisor reading the status sees a crash. CUDA never crashed.
+- **CPU at `dd8d9188`** (eventeo): lint; the default members' tests 306 passed, 0 failed, 9 ignored; the GPU
+  library's tests 314 passed, 77 ignored; both client builds; clippy of both device feature sets and the bench
+  examples; the client's tests 50 of 50 with `gpu,midout-fault` and with `gpu,cubecl-spirv`. The database tests are
+  in the list above.
+- **The real client on the RTX 3060** (eventeo, own database and API of the branch): at branch 13 `4954442a` (base 64,
+  inserted by 14's script) one field through CUDA in 67.24 s and one through Vulkan in 61.47 s; at 14 `e7c1d43f`
+  65.99 / 60.83 s; at 18 `11f2a5c2` base 65, CUDA 102.00 s (69,504,455,263 survivors, 2,219,452,781 checked) and
+  Vulkan 96.01 s; all recorded, every exit status 0 except branch 13's Vulkan client, 139 after recording (the
+  driver's crash above).
+- **The Apple M4** (macOS 27.2, Metal through wgpu, WGSL): the parity workflow's macOS test step at branch 07
+  `cfa452c1`, 47 passed, 0 failed, 150 s after a 124 s build; at branch 20, run at its earlier commit `1b97bc7f` on the
+  same `common/` tree as the final one, 52 passed, 0 failed, 174 s. With the real client against the branch's API
+  (on eventeo, over a forwarded port): at branch 13 `4954442a` two base-64 fields in 242.22 s and 234.68 s
+  (47,956,803,400 / 1,376,600,006 and 48,153,982,105 / 1,382,847,834 survivors / checked), both canon, counts equal
+  to the RTX 3060's at 13; at branch 18 `11f2a5c2` one base-65 field in 310.25 s, 4,225 slices, counts equal to the
+  RTX 3060's at 18; its first reply timed out at 5 s and the retry was answered `already_recorded` (one submission).
+- **The series' per-branch checks** (FINAL table): all passed. 01–12 at their final commits: lint, tests, GPU
+  library tests, both client builds; database tests at 09–12; device tests through CUDA and Vulkan on the RTX 3060 at
+  03–07, the WGSL lint at 06, the bench at 07. 13–20 at their final commits: lint, the default members' tests, both
+  client builds; their device and database runs were made on the same trees of `common/`, `api/`, `jobs/`, `schema/`,
+  `web/` and `scripts/` before the fix (which changed only `client/` and one line of `Cargo.lock`) and stand by tree
+  hash. Vulkan device-test processes still exit 139 after printing their passing result (the driver's crash).
 
 Seconds per field through the real path are in §9.
 
@@ -1067,6 +1118,9 @@ CPU check on, the client's "searched in"; 2^57 n a field) [measured, 2026-12-02,
 | Metal (wgpu, WGSL), M4 | `ad3dbac6` | 5 | **234.24 s** (233.75–242.27) | macOS 27.2 | same |
 | CUDA, RTX 3060 | `02b1916a` | 7 | 61.40 s (60.74–74.23; steady state 61.20) | another agent's build at load 10–11 on the 6 host cores | `G2/BUILD/NOTES-S3C.md` §6 |
 | Vulkan (SPIR-V), RTX 3060 | `02b1916a` | 5 | 59.59 s (59.44–65.59) | the same load | same |
+| CUDA, RTX 3060 | branches 13 `4954442a`, 14 `e7c1d43f` (2026-12-03) | 2 | 67.24 s, 65.99 s | the first field of each process (kernel compile included); other builds on the host | `G2/PRS/STATE2.md` runner 6, `p6r13`, `p6r14` |
+| Vulkan (SPIR-V), RTX 3060 | the same | 2 | 61.47 s, 60.83 s | the same | same |
+| Metal (wgpu, WGSL), M4 | branch 13 `4954442a` (2026-12-03) | 2 | 242.22 s, 234.68 s | macOS 27.2; API on eventeo over a forwarded port | same, `p6c13` |
 
 The real path is as fast as the bench: it overlaps the next claim and the previous submission with the search. The
 2 % at `02b1916a` is put down to the loaded host (the sampled check shares its cores) [judged; no bench was run
@@ -1106,16 +1160,17 @@ costs; a review corrected it to ×5) and ×4.6–5.5 (kernels plus an assumed 0.
 0.45 fs on the card; the first end-to-end number was ×3.78 on the 3080). The size of the branch was reported as
 6,500–7,000 lines; it was 13,525 insertions in 21 files at `5a048669` against v3.4.8's `be9cc923`, 20,439 in 29 at
 `90d58d81` against `fdbe07d3`, with the server side at `09f1c641` 26,964 in 50 against `4c4432fa`, at `02b1916a`
-28,201 in 50, and at the last source commit `f5a82640` 27,970 in 51 (101 lines removed) [measured by `git diff
---stat`].
+28,201 in 50, at `f5a82640` 27,970 in 51 (101 lines removed), and at the head `dd8d9188` 28,000 in 51 (101
+removed) [measured by `git diff --stat`].
 
 ---
 
 ## 10. What is not done, or not known
 
 - **The server has met one machine's clients for about two hours at `ad3dbac6`, and for half an hour at `02b1916a`**
-  (§8: four backends then; at `02b1916a` the RTX 3060 alone, through CUDA and Vulkan; the runs of the last round on
-  the series are not counted here until they are redone, §8). Not tried: many clients, runs of days, a restart of
+  (§8: four backends then; at `02b1916a` the RTX 3060 alone, through CUDA and Vulkan), and since then for single
+  fields and stop tests on the series and at `dd8d9188` (§8: the RTX 3060 and the M4, each against its own local
+  server). Not tried: many clients, runs of days, a restart of
   the database (only a 41 s stop), credit with real clients past the 10,000-submission margin, a second search of a
   field by the server's own choice (checks arise only by accident). By reading the client [judged]: a searched
   field's result is held in memory only, so a crash or a server down for over an hour loses it and the field is
@@ -1130,13 +1185,20 @@ costs; a review corrected it to ×5) and ×4.6–5.5 (kernels plus an assumed 0.
   whether a check must come from another user; whether a check that disagrees sends its field back to unsearched.
 - **CI** (§8): at `02b1916a` the device run passed (Metal on its third attempt) and the cross-platform run's `Build
   macOS-x86_64` was cancelled by GitHub on every attempt; at `caec0a8a` every job passed except the two macOS jobs,
-  cancelled for lack of runners; the runs on `f5a82640` (dispatched 22:46 UTC) are not in yet. Metal is covered this
-  round only by the same test step run by hand on an Apple M4, on branch 07 (§8).
-- **Nothing is pushed or opened from the series.** The work is cut into twenty branches for review (§11); none is on
-  the fork and none is a pull request, by your instruction.
+  cancelled for lack of runners; at `f5a82640` every job passed except the Metal job and the macOS-aarch64 build,
+  cancelled for runner capacity. The parity workflow passed in both jobs, Metal included, on the five base-64 device
+  branches 03–07 of the series. On `dd8d9188` and on the wide branches 16–20 the runs were dispatched at 08:45 UTC
+  on 2026-12-03 and are not in yet; the wide path's Metal coverage is so far the test step run by hand on an Apple
+  M4 at branch 20 (§8).
+- **No pull request is open.** The twenty review branches are on the fork (§11); none is opened, by your
+  instruction.
+- **The Vulkan client can crash at a normal end, in NVIDIA's driver** (§8): on the RTX 3060 with driver 550.163.01,
+  1–2 normal ends in 10 when the machine is quiet and up to 10 in 10 under load end with status 139 after the field
+  is recorded; `main`'s client shows the same crash (1 in 10). Nothing is lost, but a supervisor sees a crash. Not
+  seen through CUDA; not tried on other drivers. Stops no longer crash since `dd8d9188`.
 - **The 64-lane run is planned and waits for your card** (`G2/WINDOW4-PLAN.md`: about two hours on the RX 9070 XT,
   the claims it needs already banked on eventeo). It will show whether base 64 and base 65 are exact at 64 lanes at
-  the last source commit, and whether the real client on that card and on the RTX 3060 agree field for field through
+  the head, and whether the real client on that card and on the RTX 3060 agree field for field through
   the real server in both directions (a 64-lane AMD result compared by the server with a 32-lane NVIDIA one).
 - **Nothing has run at 64 lanes since 2026-11-25** (the RX 9070 XT last ran `66305ada`): not the batched wide reads,
   the wide shared parents and tops list, the per-lane counts, the group of 128, nor the checks of 2026-11-29; the
@@ -1166,7 +1228,9 @@ costs; a review corrected it to ×5) and ×4.6–5.5 (kernels plus an assumed 0.
 - **Metal: exact on an Apple M4** (macOS 27.2, WGSL, plane width 32; 2026-11-26): the device tier, base-64 slices n
   for n, the fault tests, parent sharing, wide parity at 40 and 65; whole fields at 12.94 fs, about ×3.9 against
   production's join there [measured; one bracket field]; on 2026-11-29 at `ed701d6d` the tier and the new tests
-  pass; on 2026-12-02 the device tests of branch 07 of the series, 47 of 47 (§8). The mode's refusal of Metal is a
+  pass; on 2026-12-03 the device tests of branches 07 (47 of 47) and 20 (52 of 52), and whole base-64 and base-65
+  fields with the real client, counts equal to the RTX 3060's (§8); GitHub's macOS runner passed the parity
+  workflow's Metal job on branches 03–07. The mode's refusal of Metal is a
   warning at start. Not checked: other Apple GPUs, older macOS (the Metal
   compiler defect of 2026 miscompiled some divisions by a constant; fixed in the OS), CubeCL's own MSL compiler. The
   project's WGSL lint for that defect covers the middle-out kernels since `c16d48e9` and **flags nothing** (§8; a
@@ -1191,8 +1255,8 @@ costs; a review corrected it to ×5) and ×4.6–5.5 (kernels plus an assumed 0.
 - **Smaller:** `run_slice` and `run_slice_dev` are public and return one slice, not a field; lavapipe at 16 lanes
   aborts in lavapipe itself; the shared lists are sized for 3.4M roots each (an overrun is an error; the longest
   seen is 1.89M); the mode does not refuse a software renderer (that refusal comes with upstream #277, which this
-  branch predates); a few Vulkan processes segfault at exit after printing their results, the `midout` client among
-  them after a clean stop (status 139 instead of 143; §8; not investigated); five
+  branch predates); Vulkan test processes on the RTX 3060 segfault at exit after printing their results (the
+  driver's exit-time crash above); five
   commits of the branch's history (`364776b1`..`8b34cd68`) do not compile (fixed by `ed701d6d`), which matters only
   to a bisect.
 
@@ -1200,25 +1264,26 @@ costs; a review corrected it to ×5) and ×4.6–5.5 (kernels plus an assumed 0.
 
 ## 11. Where the code is, and how to run it
 
-**Branch** `dev/mo-server` on the fork `wasabipesto-bot/nice`, head `f5a82640`, the last source commit (2026-12-02,
-pushed 21:26 UTC; `02b1916a` plus three cleanup commits that change no behaviour: `8fa1b88d`, wording and changelog,
-8 files, 33 lines added and 43 removed; `caec0a8a`, an uncalled query function and a stale attribute removed, 16
-lines; `f5a82640`, the items of the head note, 17 files, 134 lines added and 339 removed): `dev/mo-mode` at
+**Branch** `dev/mo-server` on the fork `wasabipesto-bot/nice`, head `dd8d9188` (2026-12-03, pushed 08:41 UTC;
+`02b1916a` plus three cleanup commits that change no behaviour: `8fa1b88d`, wording and changelog, 8 files, 33 lines
+added and 43 removed; `caec0a8a`, an uncalled query function and a stale attribute removed, 16 lines; `f5a82640`,
+the cleanup items of the head note, 17 files, 134 lines added and 339 removed; then one fix, `dd8d9188`, the stopped
+client ends by the signal instead of `exit()` (§6.11), 3 files, 36 lines added and 6 removed): `dev/mo-mode` at
 `7f210a01` (the join and the client mode, on the cleanup `dev/mo-clean` `66305ada`), `main` at `4c4432fa` merged in
 (`5cdb1746`), fourteen commits of the server side, one of them CI-only (`c8f77cea..09f1c641`), then the two client
 fixes of the card run merged (`74b11cd7`) and three commits of the second fix round (`..02b1916a`); worktree
-`~/projects/nice/.worktrees/mo-server`. Against `main` (`4c4432fa`, also the merge base), at `f5a82640`: 51 files,
-27,970 lines added, 101 removed. The history before the cleanup stays on `dev/middle-out-join`.
+`~/projects/nice/.worktrees/mo-server`. Against `main` (`4c4432fa`, also the merge base), at `dd8d9188`: 51 files,
+28,000 lines added, 101 removed. The history before the cleanup stays on `dev/middle-out-join`.
 
-**Cut for review** (`…/G2/PRS/STATE2.md`, section "RUNNER 3" and after; descriptions in `…/G2/PRS/bodies2/`, with
-`00-series-overview.md`): twenty stacked local branches `prs3/midout-NN-…`, one commit each, the first on `main`
-`4c4432fa`; **the tree of the last equals `f5a82640`** (`git diff` empty, checked again for this document). The
-series was cut three times because two independent reviews of it (`G2/PRS/REVIEW.md`, `REVIEW2.md`) each asked for
-changes to the source and to where things are placed; the two earlier cuts are on the fork as `prs/midout-…` (19
-branches) and `prs2/midout-…` (01 and 02 only) and are superseded. **None of the twenty is pushed or opened as a
-pull request**, by your instruction (`DECIDED.md`); their commit ids may still change (branch 09 was re-cut at 22:26
-UTC and 10–20 re-parented on unchanged trees), so they are not given here: `STATE2.md` has them, with each branch's
-checks (§8 says which have passed). *Device code* = the kernels and their drivers (`gpu.rs`, `gpu_wide.rs`,
+**Cut for review** (`…/G2/PRS/STATE2.md`, the FINAL table at its top; descriptions in `…/G2/PRS/bodies2/`, with
+`00-series-overview.md`): twenty stacked branches `prs3/midout-NN-…` on the fork, one commit each, the first on
+`main` `4c4432fa`; **the tree of the last equals `dd8d9188`** (`git diff` empty, checked again for this document).
+01–12 were pushed at 07:13 UTC and 13–20 at 08:45 UTC on 2026-12-03, after the fix was folded into 13 and 14–20
+re-cut on it. The series was cut three times because two independent reviews of it (`G2/PRS/REVIEW.md`,
+`REVIEW2.md`) each asked for changes to the source and to where things are placed; the two earlier cuts are on the
+fork as `prs/midout-…` (19 branches) and `prs2/midout-…` (01 and 02 only) and are superseded. **None of the twenty
+is opened as a pull request**, by your instruction (`DECIDED.md`). Their commit ids and each branch's checks are in
+`STATE2.md` (§8 says which have passed). *Device code* = the kernels and their drivers (`gpu.rs`, `gpu_wide.rs`,
 `audit.rs`, `cubecl_join.rs`).
 
 | # | branch | what it adds | device code |
@@ -1247,7 +1312,7 @@ checks (§8 says which have passed). *Device code* = the kernels and their drive
 Order: the wire before the server, the development server before the client mode (the mode's tests start it), base
 65 last; 08 needs only 01, 09–11 only 01, 02 and 08, 15 only 09 and 11 (`00-series-overview.md`).
 
-**The files at `f5a82640`:**
+**The files at `dd8d9188`:**
 
 | file | lines | what |
 |---|---|---|
@@ -1277,8 +1342,8 @@ Order: the wire before the server, the development server before the client mode
 | `common/src/lib.rs`, `Cargo.toml` | +1, +19 | `pub mod midout`; features `midout-bench`, `midout-box-tests`, `midout-fault` |
 | `common/examples/midout_bench.rs`, `midout_wide_bench.rs`, `support/args.rs` | 314, 300, 145 | whole-field timing (feature `midout-bench`); one option reader for the three examples |
 | `common/examples/midout_fields.rs` | 88 | a work list of fields for the development server |
-| `client/src/midout_route.rs`, `midout_route/tests.rs`, `tests/local_api.rs` | 951, 1,220, 911 | the mode: options, the loop, guards, stop on a signal, panic hook; its tests; the loop against a local API (§8) |
-| `client/src/main.rs`, `bench.rs`, `Cargo.toml`; `README.md`; `CHANGELOG.md` | +90/−11, +7/−6, +10/−1; +6; +6 | the mode on the command line (`ClientMode`); the README's lines on it; one line per change |
+| `client/src/midout_route.rs`, `midout_route/tests.rs`, `tests/local_api.rs` | 979, 1,220, 911 | the mode: options, the loop, guards, stop on a signal, panic hook; its tests; the loop against a local API (§8) |
+| `client/src/main.rs`, `bench.rs`, `Cargo.toml`; `README.md`; `CHANGELOG.md` | +90/−11, +7/−6, +11/−1; +6; +6 | the mode on the command line (`ClientMode`); `libc` and `signal-hook-registry` for the stop; the README's lines on it; one line per change |
 | `scripts/midout_coordinator.py` | 591 | the development server (standard library, 127.0.0.1; durable records, a lock, the proposal's checks) |
 | `scripts/midout_audit.py` | 206 | checks a development server's state directory against its work list |
 | `scripts/wgsl-lint.py`, `.github/workflows/gpu-parity.yml`, `justfile` | +45/−19, +55/−11, +3 | the lint reads the middle-out kernels' base and comptime values; CI's lint step dumps and requires them; the Metal job's 45 minutes; `just lint` compiles the `midout-box-tests` tests |
