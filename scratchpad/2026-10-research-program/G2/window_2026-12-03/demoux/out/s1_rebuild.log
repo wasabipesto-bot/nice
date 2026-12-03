@@ -1,0 +1,10 @@
+START s1_rebuild 12:26:48 md5=8e779929 test=midout::gpu::tests::cubecl_midout_check_rebuilds_the_survivors env=[]
+
+running 1 test
+test midout::gpu::tests::cubecl_midout_check_rebuilds_the_survivors ... WARNING: radv is not a conformant Vulkan implementation, testing use only.
+class 0 of slice 712012851: 5413 survivors, the check rebuilt 5413
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 375 filtered out; finished in 1.04s
+
+END s1_rebuild 12:26:49 rc=0 1 s

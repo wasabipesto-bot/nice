@@ -1,0 +1,14 @@
+START s4_w65 12:43:10 md5=bb6ba2b3 exe=mo_wide_bench env=[] args=[--base 65 --fields 13731,77777 --cpu-check] load=3.16 3.08 3.26
+coordinate midout:4,8,5
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+prefilter base b^2 (pf_w2)
+parent sharing true
+device AMD Radeon RX 9070 XT (RADV GFX1201) (Vulkan, wgpu<spirv>); base 65 shape (4, 10); group 16; wide caps WideCaps { parents: 4000000, tops: 3000000, survivors: 40000000, classes: 64, nice: 4096, ninst: 2, maxpop: 18, probe: false }; wide W Some(64); narrow false
+WIDE b65 t 13731 sampled CPU check: slice 375755653 equal (cpu 8.6 s, host waited 0.0 s, device rerun 0.37 s; field alone 32.73 s)
+WIDE b65 t 13731 v [105841786625910140287348, +1011440672213400000) n 1011440671053109375: 33.10 s = 2.0946 fs per admissible n | slices 4225 survivors 69600528738 checked 2222514230 nice [] | tops 7192354299 children 178151447152 chunks 2792269446 flat 1142637336327 kept 703104231230 | key 0.77 s, sync+reads 25.93 s
+WIDE SHARE t 13731: 65 shared lists, 148014347 roots listed
+WIDE b65 t 77777 sampled CPU check: slice 58607439 equal (cpu 8.4 s, host waited 0.0 s, device rerun 0.26 s; field alone 31.81 s)
+WIDE b65 t 77777 v [170620515918489556687348, +1011440672213400000) n 1011440671053109375: 32.07 s = 2.0293 fs per admissible n | slices 4225 survivors 69601522205 checked 2222575676 nice [] | tops 7192166620 children 178162117559 chunks 2792433057 flat 1142674290025 kept 703165505469 | key 0.17 s, sync+reads 30.66 s
+WIDE SHARE t 77777: 65 shared lists, 148030927 roots listed
+TOTAL WIDE b65 2 fields: 65.17 s, 2.0619 fs per admissible n
+END s4_w65 12:44:16 rc=0 load=2.77 3.01 3.23

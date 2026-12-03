@@ -1,0 +1,11 @@
+START s1_checkin 12:27:14 md5=8e779929 test=midout::gpu::tests::check_input_defect_is_loud env=[]
+
+running 1 test
+test midout::gpu::tests::check_input_defect_is_loud ... WARNING: radv is not a conformant Vulkan implementation, testing use only.
+clean, 64 slices of field 77777: survivors 755023261 checked 21679313
+F_CHECK_N: loud: middle-out: sampled check of slice 4977729: the final check rebuilt 338124 of 338124 entries as another n than the list's
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 375 filtered out; finished in 9.93s
+
+END s1_checkin 12:27:24 rc=0 10 s

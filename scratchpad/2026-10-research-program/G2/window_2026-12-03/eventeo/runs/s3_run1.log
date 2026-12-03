@@ -1,0 +1,76 @@
+START s3_run1 2026-12-03T12:36:14.410 md5=0f485eaa core_pattern=core args=[midout --api-base http://127.0.0.1:18700 --username w4-demoux --gpu-backend cubecl --repeat]
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+[2026-12-03T12:36:14Z INFO  wgpu_hal::vulkan::adapter] Found 2 cooperative matrix configurations supported by wgpu
+[2026-12-03T12:36:14Z INFO  wgpu_hal::vulkan::adapter] Found 2 cooperative matrix configurations supported by wgpu
+[2026-12-03T12:36:14Z INFO  cubecl_wgpu::runtime] Using adapter AdapterInfo { name: "AMD Radeon RX 9070 XT (RADV GFX1201)", vendor: 4098, device: 30032, device_type: DiscreteGpu, device_pci_bus_id: "0000:09:00.0", driver: "radv", driver_info: "Mesa 26.1.6-1", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 64, transient_saves_memory: false }
+[2026-12-03T12:36:14Z INFO  cubecl_wgpu::runtime] Created wgpu compute server on device Device { inner: Core(CoreDevice { context: ContextWgpuCore { type: "Native" }, id: Id(0,1), error_sink: Mutex { data: ErrorSink }, features: Features { features_wgpu: FeaturesWGPU(SHADER_FLOAT32_ATOMIC | TEXTURE_FORMAT_16BIT_NORM | TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES | PIPELINE_STATISTICS_QUERY | TIMESTAMP_QUERY_INSIDE_ENCODERS | TIMESTAMP_QUERY_INSIDE_PASSES | TEXTURE_BINDING_ARRAY | BUFFER_BINDING_ARRAY | STORAGE_RESOURCE_BINDING_ARRAY | SAMPLED_TEXTURE_AND_STORAGE_BUFFER_ARRAY_NON_UNIFORM_INDEXING | STORAGE_TEXTURE_ARRAY_NON_UNIFORM_INDEXING | PARTIALLY_BOUND_BINDING_ARRAY | MULTI_DRAW_INDIRECT_COUNT | ADDRESS_MODE_CLAMP_TO_ZERO | ADDRESS_MODE_CLAMP_TO_BORDER | POLYGON_MODE_LINE | POLYGON_MODE_POINT | CONSERVATIVE_RASTERIZATION | VERTEX_WRITABLE_STORAGE | CLEAR_TEXTURE | MULTIVIEW | TEXTURE_ATOMIC | TEXTURE_FORMAT_NV12 | TEXTURE_FORMAT_P010 | EXPERIMENTAL_RAY_QUERY | SHADER_F64 | SHADER_I16 | SHADER_EARLY_DEPTH_TEST | SHADER_INT64 | SUBGROUP | SUBGROUP_VERTEX | SUBGROUP_BARRIER | PIPELINE_CACHE | SHADER_INT64_ATOMIC_MIN_MAX | SHADER_INT64_ATOMIC_ALL_OPS | TEXTURE_INT64_ATOMIC | EXPERIMENTAL_MESH_SHADER | EXPERIMENTAL_RAY_HIT_VERTEX_RETURN | EXPERIMENTAL_MESH_SHADER_MULTIVIEW | EXTENDED_ACCELERATION_STRUCTURE_VERTEX_FORMATS | PASSTHROUGH_SHADERS | SHADER_BARYCENTRICS | SELECTIVE_MULTIVIEW | EXPERIMENTAL_MESH_SHADER_POINTS | MULTISAMPLE_ARRAY | EXPERIMENTAL_COOPERATIVE_MATRIX | SHADER_PER_VERTEX | SHADER_DRAW_INDEX | ACCELERATION_STRUCTURE_BINDING_ARRAY | MEMORY_DECORATION_COHERENT | MEMORY_DECORATION_VOLATILE), features_webgpu: FeaturesWebGPU(DEPTH_CLIP_CONTROL | DEPTH32FLOAT_STENCIL8 | TEXTURE_COMPRESSION_BC | TEXTURE_COMPRESSION_BC_SLICED_3D | TIMESTAMP_QUERY | INDIRECT_FIRST_INSTANCE | SHADER_F16 | RG11B10UFLOAT_RENDERABLE | BGRA8UNORM_STORAGE | FLOAT32_FILTERABLE | FLOAT32_BLENDABLE | DUAL_SOURCE_BLENDING | CLIP_DISTANCES | IMMEDIATES | PRIMITIVE_INDEX) } }) } => AdapterInfo { name: "AMD Radeon RX 9070 XT (RADV GFX1201)", vendor: 4098, device: 30032, device_type: DiscreteGpu, device_pci_bus_id: "0000:09:00.0", driver: "radv", driver_info: "Mesa 26.1.6-1", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 64, transient_saves_memory: false }
+[2026-12-03T12:36:14Z INFO  nice_client::midout_route] Nice Client v3.4.9-dev started in midout mode: API http://127.0.0.1:18700, device AMD Radeon RX 9070 XT (RADV GFX1201) (Vulkan, wgpu<spirv>)
+[2026-12-03T12:36:14Z WARN  rustls_platform_verifier::verification::others] Error loading CA root certificate: failed to read PEM from file: Permission denied (os error 13) at '/etc/ssl/certs/proton-bridge.pem'
+[2026-12-03T12:36:14Z WARN  rustls_platform_verifier::verification::others] Error loading CA root certificate: failed to read PEM from file: Permission denied (os error 13) at '/etc/ssl/certs/5ef9b632.0'
+[2026-12-03T12:36:14Z INFO  nice_client::midout_route] middle-out: claim 1000000000000019 base 64 fields t [11, 12) v [37780517130025996124160, +144115188075855872)
+[2026-12-03T12:36:33Z INFO  nice_client::midout_route] middle-out: claim 1000000000000019 searched in 18.39 s: survivors 48193255851 checked 1384096421 slices 4096 nice []
+[2026-12-03T12:36:33Z INFO  nice_client::midout_route] middle-out: claim 1000000000000020 base 64 fields t [12, 13) v [37780661245214071980032, +144115188075855872)
+[2026-12-03T12:36:33Z INFO  nice_client::midout_route] middle-out: claim 1000000000000019 recorded as a check of a field searched before (submission 24)
+[2026-12-03T12:36:51Z INFO  nice_client::midout_route] middle-out: claim 1000000000000020 searched in 17.87 s: survivors 48237707169 checked 1385328315 slices 4096 nice []
+[2026-12-03T12:36:51Z INFO  nice_client::midout_route] middle-out: claim 1000000000000021 base 64 fields t [13, 14) v [37780805360402147835904, +144115188075855872)
+[2026-12-03T12:36:51Z INFO  nice_client::midout_route] middle-out: claim 1000000000000020 recorded as a check of a field searched before (submission 25)
+[2026-12-03T12:37:08Z INFO  nice_client::midout_route] middle-out: claim 1000000000000021 searched in 17.86 s: survivors 48221139039 checked 1384928080 slices 4096 nice []
+[2026-12-03T12:37:08Z INFO  nice_client::midout_route] middle-out: claim 1000000000000022 base 64 fields t [14, 15) v [37780949475590223691776, +144115188075855872)
+[2026-12-03T12:37:09Z INFO  nice_client::midout_route] middle-out: claim 1000000000000021 recorded as a check of a field searched before (submission 26)
+[2026-12-03T12:37:26Z INFO  nice_client::midout_route] middle-out: claim 1000000000000022 searched in 17.78 s: survivors 48229632949 checked 1385168386 slices 4096 nice []
+[2026-12-03T12:37:26Z INFO  nice_client::midout_route] middle-out: claim 1000000000000023 base 64 fields t [15, 16) v [37781093590778299547648, +144115188075855872)
+[2026-12-03T12:37:27Z INFO  nice_client::midout_route] middle-out: claim 1000000000000022 recorded as a check of a field searched before (submission 27)
+[2026-12-03T12:37:44Z INFO  nice_client::midout_route] middle-out: claim 1000000000000023 searched in 17.76 s: survivors 48221166622 checked 1384784315 slices 4096 nice []
+[2026-12-03T12:37:44Z INFO  nice_client::midout_route] middle-out: claim 1000000000000024 base 64 fields t [16, 17) v [37781237705966375403520, +144115188075855872)
+[2026-12-03T12:37:44Z INFO  nice_client::midout_route] middle-out: claim 1000000000000023 recorded as a check of a field searched before (submission 28)
+[2026-12-03T12:38:01Z INFO  nice_client::midout_route] middle-out: claim 1000000000000024 searched in 17.45 s: survivors 48213985419 checked 1384641339 slices 4096 nice []
+[2026-12-03T12:38:01Z INFO  nice_client::midout_route] middle-out: claim 1000000000000025 base 64 fields t [17, 18) v [37781381821154451259392, +144115188075855872)
+[2026-12-03T12:38:02Z INFO  nice_client::midout_route] middle-out: claim 1000000000000024 recorded as a check of a field searched before (submission 29)
+[2026-12-03T12:38:19Z INFO  nice_client::midout_route] middle-out: claim 1000000000000025 searched in 17.51 s: survivors 48213989701 checked 1384657392 slices 4096 nice []
+[2026-12-03T12:38:19Z INFO  nice_client::midout_route] middle-out: claim 1000000000000026 base 64 fields t [18, 19) v [37781525936342527115264, +144115188075855872)
+[2026-12-03T12:38:19Z INFO  nice_client::midout_route] middle-out: claim 1000000000000025 recorded as a check of a field searched before (submission 30)
+[2026-12-03T12:38:37Z INFO  nice_client::midout_route] middle-out: claim 1000000000000026 searched in 17.56 s: survivors 48217166138 checked 1384821446 slices 4096 nice []
+[2026-12-03T12:38:37Z INFO  nice_client::midout_route] middle-out: claim 1000000000000027 base 64 fields t [19, 20) v [37781670051530602971136, +144115188075855872)
+[2026-12-03T12:38:37Z INFO  nice_client::midout_route] middle-out: claim 1000000000000026 recorded as a check of a field searched before (submission 31)
+[2026-12-03T12:38:54Z INFO  nice_client::midout_route] middle-out: claim 1000000000000027 searched in 17.48 s: survivors 48226463951 checked 1385034264 slices 4096 nice []
+[2026-12-03T12:38:54Z INFO  nice_client::midout_route] middle-out: claim 1000000000000028 base 64 fields t [20, 21) v [37781814166718678827008, +144115188075855872)
+[2026-12-03T12:38:54Z INFO  nice_client::midout_route] middle-out: claim 1000000000000027 recorded as a check of a field searched before (submission 32)
+[2026-12-03T12:39:12Z INFO  nice_client::midout_route] middle-out: claim 1000000000000028 searched in 17.75 s: survivors 48220494423 checked 1384825080 slices 4096 nice []
+[2026-12-03T12:39:12Z INFO  nice_client::midout_route] middle-out: claim 1000000000000051 base 64 fields t [21, 22) v [37781958281906754682880, +144115188075855872)
+[2026-12-03T12:39:12Z INFO  nice_client::midout_route] middle-out: claim 1000000000000028 recorded as a check of a field searched before (submission 33)
+[2026-12-03T12:39:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000051 searched in 17.66 s: survivors 48215718590 checked 1384665969 slices 4096 nice []
+[2026-12-03T12:39:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000052 base 64 fields t [22, 23) v [37782102397094830538752, +144115188075855872)
+[2026-12-03T12:39:30Z INFO  nice_client::midout_route] middle-out: claim 1000000000000051 recorded (submission 34, canon)
+[2026-12-03T12:39:47Z INFO  nice_client::midout_route] middle-out: claim 1000000000000052 searched in 17.59 s: survivors 48197757660 checked 1384199688 slices 4096 nice []
+[2026-12-03T12:39:47Z INFO  nice_client::midout_route] middle-out: claim 1000000000000053 base 64 fields t [23, 24) v [37782246512282906394624, +144115188075855872)
+[2026-12-03T12:39:47Z INFO  nice_client::midout_route] middle-out: claim 1000000000000052 recorded (submission 35, canon)
+[2026-12-03T12:40:05Z INFO  nice_client::midout_route] middle-out: claim 1000000000000053 searched in 17.71 s: survivors 48203308658 checked 1384382963 slices 4096 nice []
+[2026-12-03T12:40:05Z INFO  nice_client::midout_route] middle-out: claim 1000000000000054 base 64 fields t [24, 25) v [37782390627470982250496, +144115188075855872)
+[2026-12-03T12:40:05Z INFO  nice_client::midout_route] middle-out: claim 1000000000000053 recorded (submission 36, canon)
+[2026-12-03T12:40:22Z INFO  nice_client::midout_route] middle-out: claim 1000000000000054 searched in 17.54 s: survivors 48216539066 checked 1384731450 slices 4096 nice []
+[2026-12-03T12:40:22Z INFO  nice_client::midout_route] middle-out: claim 1000000000000055 base 64 fields t [25, 26) v [37782534742659058106368, +144115188075855872)
+[2026-12-03T12:40:23Z INFO  nice_client::midout_route] middle-out: claim 1000000000000054 recorded (submission 37, canon)
+[2026-12-03T12:40:40Z INFO  nice_client::midout_route] middle-out: claim 1000000000000055 searched in 17.73 s: survivors 48214824984 checked 1384676324 slices 4096 nice []
+[2026-12-03T12:40:40Z INFO  nice_client::midout_route] middle-out: claim 1000000000000056 base 64 fields t [26, 27) v [37782678857847133962240, +144115188075855872)
+[2026-12-03T12:40:40Z INFO  nice_client::midout_route] middle-out: claim 1000000000000055 recorded (submission 38, canon)
+[2026-12-03T12:40:58Z INFO  nice_client::midout_route] middle-out: claim 1000000000000056 searched in 17.53 s: survivors 48215683186 checked 1384748427 slices 4096 nice []
+[2026-12-03T12:40:58Z INFO  nice_client::midout_route] middle-out: claim 1000000000000057 base 64 fields t [27, 28) v [37782822973035209818112, +144115188075855872)
+[2026-12-03T12:40:58Z INFO  nice_client::midout_route] middle-out: claim 1000000000000056 recorded (submission 39, canon)
+[2026-12-03T12:41:15Z INFO  nice_client::midout_route] middle-out: claim 1000000000000057 searched in 17.54 s: survivors 48210932414 checked 1384587301 slices 4096 nice []
+[2026-12-03T12:41:15Z INFO  nice_client::midout_route] middle-out: claim 1000000000000058 base 64 fields t [28, 29) v [37782967088223285673984, +144115188075855872)
+[2026-12-03T12:41:15Z INFO  nice_client::midout_route] middle-out: claim 1000000000000057 recorded (submission 40, canon)
+[2026-12-03T12:41:33Z INFO  nice_client::midout_route] middle-out: claim 1000000000000058 searched in 17.54 s: survivors 48226421590 checked 1385036318 slices 4096 nice []
+[2026-12-03T12:41:33Z INFO  nice_client::midout_route] middle-out: claim 1000000000000059 base 64 fields t [29, 30) v [37783111203411361529856, +144115188075855872)
+[2026-12-03T12:41:33Z INFO  nice_client::midout_route] middle-out: claim 1000000000000058 recorded (submission 41, canon)
+[2026-12-03T12:41:50Z INFO  nice_client::midout_route] middle-out: claim 1000000000000059 searched in 17.75 s: survivors 48222868602 checked 1384862990 slices 4096 nice []
+[2026-12-03T12:41:50Z INFO  nice_client::midout_route] middle-out: claim 1000000000000060 base 64 fields t [30, 31) v [37783255318599437385728, +144115188075855872)
+[2026-12-03T12:41:51Z INFO  nice_client::midout_route] middle-out: claim 1000000000000059 recorded (submission 42, canon)
+[2026-12-03T12:42:08Z INFO  nice_client::midout_route] middle-out: claim 1000000000000060 searched in 17.55 s: survivors 48217839652 checked 1384752584 slices 4096 nice []
+[2026-12-03T12:42:08Z INFO  nice_client::midout_route] middle-out: claim 1000000000000061 base 64 fields t [31, 32) v [37783399433787513241600, +144115188075855872)
+[2026-12-03T12:42:08Z INFO  nice_client::midout_route] middle-out: claim 1000000000000060 recorded (submission 43, canon)
+[2026-12-03T12:42:10Z WARN  nice_client::midout_route] middle-out: stop signal 15; finishing the submission in flight, then exiting
+[2026-12-03T12:42:10Z INFO  nice_client::midout_route] middle-out: no submission in flight; exiting
+END s3_run1 2026-12-03T12:42:10.375 rc=143
+total 8
+drwxr-xr-x 2 justin justin 4096 Dec  3 07:36 .
+drwxr-xr-x 4 justin justin 4096 Dec  3 07:36 ..

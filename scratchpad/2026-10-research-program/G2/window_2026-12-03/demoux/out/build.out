@@ -1,0 +1,11 @@
+BUILD START 12:21:07
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+head=dd8d91880100d682721022bf27e77079bc2aee95 rustc=rustc 1.100.0 (0ef1bc386 2026-11-09)
+build1 rc=0 215 s 12:24:43
+build2 rc=0 99 s 12:26:22
+build3 rc=0 194 s 12:29:36
+0f485eaa60a01f1ce934bc71b3845d3f  /home/justin/claude-exp-2026-12-03-w4/bin/client
+eca9614f8b0e13d723b8b49b1fdfb692  /home/justin/claude-exp-2026-12-03-w4/bin/mo_bench
+bb6ba2b364e00b683b010aaa1e141a77  /home/justin/claude-exp-2026-12-03-w4/bin/mo_wide_bench
+8e7799291c19ae6cc6e68c5ad28dd5a5  /home/justin/claude-exp-2026-12-03-w4/bin/t_mo
+BUILD DONE 12:29:37

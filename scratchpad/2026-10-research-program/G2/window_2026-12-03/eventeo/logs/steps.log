@@ -1,0 +1,8 @@
+2026-12-02T09:32:42.584 podman start smoke-pg
+2026-12-02T09:33:17.375 start API 18700 (nice_smoke)
+2026-12-02T09:33:53.211 relay 18701 -> 18700 (pass-through)
+2026-12-02T09:33:54.216 client p4_cuda3060 via 18701 --repeat
+2026-12-02T09:33:56.231 stop_after 10
+2026-12-02T09:44:16.864 kill -TERM relay 143183
+2026-12-02T09:44:41.844 kill -TERM api 142771
+2026-12-02T09:44:44.853 podman stop smoke-pg

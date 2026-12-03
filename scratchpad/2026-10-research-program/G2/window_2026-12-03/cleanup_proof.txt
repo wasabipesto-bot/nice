@@ -1,0 +1,18 @@
+### proof of cleanup on demoux, 2026-12-03T12:58:15 UTC
+2026-12-03T12:58:16
+workspace: ls: cannot access '/home/justin/claude-exp-2026-12-03-w4': No such file or directory
+any claude-exp dirs in home: 0
+watchdog files in /tmp: 0
+groups/pids checked: 11 (none alive unless listed above)
+processes whose command line holds the workspace name: 0
+processes running watchdog script: 0
+processes named nice_client: 0
+listeners on 18700: 0
+nice-client service: inactive
+gpu_busy_percent: 0 
+### ivory
+forward ssh processes alive: 0
+listeners on 127.0.0.1:18724: 0
+pull loop alive: 0
+### eventeo
+listeners on 18701: 0

@@ -1,0 +1,15 @@
+START s5_r2_b_g128 12:55:00 md5=eca9614f exe=mo_bench env=[] args=[--fields 4095,13107,131072 --group 128] load=11.06 8.74 6.18
+coordinate midout:4,8,5
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+device AMD Radeon RX 9070 XT (RADV GFX1201) (Vulkan, wgpu<spirv>); W 64; group 128; host threads 15; classes per batch 63; cpu check true (4 threads); timing stop None; slices per field None; parent sharing true
+FIELD t 4095 v [38369083558127791505408, +144115188075855872) n 144115188075855872: 23.74 s = 1.2973 fs per admissible n | slices 4096 survivors 48219475732 checked 1384796927 nice [] | tops 978212963 tested 1662677952 children 138040394953 chunks 2165009508 flat 1025894616987 kept 506513942171 | host wait 1.06 s, sync+reads 2.11 s
+SHARE t 4095: 64 depth-8 lists, 121075836 roots listed
+SAMPLE t 4095 slice 721682374: equal; field 23.32 s, CPU thread 7.46 s, waited 0.00 s for it, device rerun 0.417 s
+FIELD t 13107 v [39667849633067404623872, +144115188075855872) n 144115188075855872: 22.39 s = 1.2234 fs per admissible n | slices 4096 survivors 48226335283 checked 1384994357 nice [] | tops 978126592 tested 1662679424 children 138071909582 chunks 2165502895 flat 1026037884752 kept 504742052749 | host wait 0.90 s, sync+reads 2.30 s
+SHARE t 13107: 64 depth-8 lists, 121107714 roots listed
+SAMPLE t 13107 slice 101502193: equal; field 22.14 s, CPU thread 8.15 s, waited 0.00 s for it, device rerun 0.247 s
+FIELD t 131072 v [56668397794435742564352, +144115188075855872) n 144115188075855872: 22.14 s = 1.2100 fs per admissible n | slices 4096 survivors 48172947169 checked 1383457272 nice [] | tops 977940752 tested 1662394176 children 138018367394 chunks 2164663318 flat 1025447490475 kept 505920275344 | host wait 0.99 s, sync+reads 2.07 s
+SHARE t 131072: 64 depth-8 lists, 121055870 roots listed
+SAMPLE t 131072 slice 461373455: equal; field 21.90 s, CPU thread 7.07 s, waited 0.00 s for it, device rerun 0.235 s
+TOTAL 3 fields: 68.27 s, 1.2436 fs per admissible n
+END s5_r2_b_g128 12:56:09 rc=0 load=14.43 10.27 6.90

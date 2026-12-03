@@ -1,0 +1,17 @@
+md5sum: /home/justin/claude-exp-2026-12-03-w4/bin/t_mo: No such file or directory
+STEP1 START 12:25:03 t_mo=
+	apiVersion         = 1.4.354
+	deviceName         = AMD Radeon RX 9070 XT (RADV GFX1201)
+	driverName         = radv
+	driverInfo         = Mesa 26.1.6-1
+	apiVersion         = 1.4.354
+	deviceName         = llvmpipe (LLVM 21.1.8, 256 bits)
+	driverName         = llvmpipe
+	driverInfo         = Mesa 26.1.6-1 (LLVM 21.1.8)
+md5sum: /home/justin/claude-exp-2026-12-03-w4/bin/t_mo: No such file or directory
+12:25:03 s1_slices rc=127 0 s  samples=0
+FAIL s1_slices: 
+md5sum: /home/justin/claude-exp-2026-12-03-w4/bin/t_mo: No such file or directory
+12:25:03 s1_slices_again rc=127 0 s  samples=0
+AGAIN s1_slices failed
+STOP after s1_slices 12:25:03

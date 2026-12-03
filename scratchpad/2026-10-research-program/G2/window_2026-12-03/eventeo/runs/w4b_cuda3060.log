@@ -1,0 +1,36 @@
+START w4b_cuda3060 2026-12-03T12:58:28.181 bin=nice_client_cuda md5=e715c702 args=[midout --api-base http://127.0.0.1:18702 --username w4-cuda3060 --gpu-backend cubecl-cuda --gpu-device 1 --repeat]
+[2026-12-03T12:58:28Z INFO  nice_client::midout_route] Nice Client v3.4.9-dev started in midout mode: API http://127.0.0.1:18702, device NVIDIA GeForce RTX 3060
+[2026-12-03T12:58:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000029 base 64 fields t [21, 22) v [37781958281906754682880, +144115188075855872)
+[2026-12-03T12:59:32Z INFO  nice_client::midout_route] middle-out: claim 1000000000000029 searched in 63.50 s: survivors 48215718590 checked 1384665969 slices 4096 nice []
+[2026-12-03T12:59:32Z INFO  nice_client::midout_route] middle-out: claim 1000000000000030 base 64 fields t [22, 23) v [37782102397094830538752, +144115188075855872)
+[2026-12-03T12:59:32Z INFO  nice_client::midout_route] middle-out: claim 1000000000000029 recorded as a check of a field searched before (submission 45)
+[2026-12-03T13:00:31Z INFO  nice_client::midout_route] middle-out: claim 1000000000000030 searched in 59.13 s: survivors 48197757660 checked 1384199688 slices 4096 nice []
+[2026-12-03T13:00:31Z INFO  nice_client::midout_route] middle-out: claim 1000000000000031 base 64 fields t [23, 24) v [37782246512282906394624, +144115188075855872)
+[2026-12-03T13:00:31Z INFO  nice_client::midout_route] middle-out: claim 1000000000000030 recorded as a check of a field searched before (submission 46)
+[2026-12-03T13:01:30Z INFO  nice_client::midout_route] middle-out: claim 1000000000000031 searched in 59.49 s: survivors 48203308658 checked 1384382963 slices 4096 nice []
+[2026-12-03T13:01:30Z INFO  nice_client::midout_route] middle-out: claim 1000000000000032 base 64 fields t [24, 25) v [37782390627470982250496, +144115188075855872)
+[2026-12-03T13:01:30Z INFO  nice_client::midout_route] middle-out: claim 1000000000000031 recorded as a check of a field searched before (submission 47)
+[2026-12-03T13:02:30Z INFO  nice_client::midout_route] middle-out: claim 1000000000000032 searched in 59.59 s: survivors 48216539066 checked 1384731450 slices 4096 nice []
+[2026-12-03T13:02:30Z INFO  nice_client::midout_route] middle-out: claim 1000000000000033 base 64 fields t [25, 26) v [37782534742659058106368, +144115188075855872)
+[2026-12-03T13:02:30Z INFO  nice_client::midout_route] middle-out: claim 1000000000000032 recorded as a check of a field searched before (submission 48)
+[2026-12-03T13:03:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000033 searched in 59.61 s: survivors 48214824984 checked 1384676324 slices 4096 nice []
+[2026-12-03T13:03:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000034 base 64 fields t [26, 27) v [37782678857847133962240, +144115188075855872)
+[2026-12-03T13:03:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000033 recorded as a check of a field searched before (submission 49)
+[2026-12-03T13:04:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000034 searched in 59.63 s: survivors 48215683186 checked 1384748427 slices 4096 nice []
+[2026-12-03T13:04:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000035 base 64 fields t [27, 28) v [37782822973035209818112, +144115188075855872)
+[2026-12-03T13:04:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000034 recorded as a check of a field searched before (submission 50)
+[2026-12-03T13:05:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000035 searched in 59.66 s: survivors 48210932414 checked 1384587301 slices 4096 nice []
+[2026-12-03T13:05:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000036 base 64 fields t [28, 29) v [37782967088223285673984, +144115188075855872)
+[2026-12-03T13:05:29Z INFO  nice_client::midout_route] middle-out: claim 1000000000000035 recorded as a check of a field searched before (submission 51)
+[2026-12-03T13:06:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000036 searched in 59.59 s: survivors 48226421590 checked 1385036318 slices 4096 nice []
+[2026-12-03T13:06:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000037 base 64 fields t [29, 30) v [37783111203411361529856, +144115188075855872)
+[2026-12-03T13:06:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000036 recorded as a check of a field searched before (submission 52)
+[2026-12-03T13:07:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000037 searched in 59.70 s: survivors 48222868602 checked 1384862990 slices 4096 nice []
+[2026-12-03T13:07:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000038 base 64 fields t [30, 31) v [37783255318599437385728, +144115188075855872)
+[2026-12-03T13:07:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000037 recorded as a check of a field searched before (submission 53)
+[2026-12-03T13:08:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000038 searched in 59.77 s: survivors 48217839652 checked 1384752584 slices 4096 nice []
+[2026-12-03T13:08:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000065 base 64 fields t [35, 36) v [37783975894539816665088, +144115188075855872)
+[2026-12-03T13:08:28Z INFO  nice_client::midout_route] middle-out: claim 1000000000000038 recorded as a check of a field searched before (submission 54)
+[2026-12-03T13:08:28Z WARN  nice_client::midout_route] middle-out: stop signal 15; finishing the submission in flight, then exiting
+[2026-12-03T13:08:28Z INFO  nice_client::midout_route] middle-out: no submission in flight; exiting
+END w4b_cuda3060 2026-12-03T13:08:28.667 rc=143 wall=600438 ms

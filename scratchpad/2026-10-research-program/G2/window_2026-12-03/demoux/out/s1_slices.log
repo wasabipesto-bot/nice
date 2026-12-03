@@ -1,0 +1,25 @@
+START s1_slices 12:25:15 md5=8e779929 test=midout::gpu::tests::gpu_slices_equal_cpu env=[MIDOUT_GPU_SLICES=712012851,270093339,116403413,0,1073741823]
+
+running 1 test
+test midout::gpu::tests::gpu_slices_equal_cpu ... WARNING: radv is not a conformant Vulkan implementation, testing use only.
+device AMD Radeon RX 9070 XT (RADV GFX1201) (Vulkan, wgpu<spirv>) W 64 prefilter 24-bit
+slice 712012851: device tops = host tops (238813)
+slice 712012851: device DevCounts { children: 33705647, chunks: 528635, flat: 250486772, kept: 123163397, survivors: 11768560, checked: 337904, slices: 1, tops: 238813, tested: 405811, slabs_max: 48991, list_max: 337904, flat_d_max: 4043406, surv_d_max: 190706 }
+slice 712012851: cpu    Counts { tops_tested: 2097152, tops: 238813, parents: 1042046, children: 33705647, chunks: 528635, pairs: 15970966125, flat: 250486772, kept: 123163397, words: 10929765, survivors: 11768560, checked: 337904, clipped: 0 }
+slice 270093339: device tops = host tops (239501)
+slice 270093339: device DevCounts { children: 33644592, chunks: 527692, flat: 250757488, kept: 123289114, survivors: 11779441, checked: 337909, slices: 1, tops: 239501, tested: 406446, slabs_max: 48990, list_max: 337909, flat_d_max: 4035482, surv_d_max: 188933 }
+slice 270093339: cpu    Counts { tops_tested: 2097152, tops: 239501, parents: 1040818, children: 33644592, chunks: 527692, pairs: 15987797825, flat: 250757488, kept: 123289114, words: 10938881, survivors: 11779441, checked: 337909, clipped: 0 }
+slice 116403413: device tops = host tops (239169)
+slice 116403413: device DevCounts { children: 33706322, chunks: 528637, flat: 250859022, kept: 123197641, survivors: 11781084, checked: 338378, slices: 1, tops: 239169, tested: 406888, slabs_max: 49087, list_max: 338378, flat_d_max: 4042548, surv_d_max: 191522 }
+slice 116403413: cpu    Counts { tops_tested: 2097152, tops: 239169, parents: 1042176, children: 33706322, chunks: 528637, pairs: 15994951844, flat: 250859022, kept: 123213890, words: 10940494, survivors: 11781084, checked: 338378, clipped: 0 }
+slice 0: device tops = host tops (191628)
+slice 0: device DevCounts { children: 25398288, chunks: 398762, flat: 157406427, kept: 0, survivors: 0, checked: 0, slices: 1, tops: 191628, tested: 358520, slabs_max: 0, list_max: 0, flat_d_max: 3243266, surv_d_max: 0 }
+slice 0: cpu    Counts { tops_tested: 2097152, tops: 191628, parents: 816645, children: 25398288, chunks: 398762, pairs: 10025769870, flat: 157406427, kept: 0, words: 0, survivors: 0, checked: 0, clipped: 0 }
+slice 1073741823: device tops = host tops (190581)
+slice 1073741823: device DevCounts { children: 25362171, chunks: 398238, flat: 157262759, kept: 45317999, survivors: 5552884, checked: 144425, slices: 1, tops: 190581, tested: 355721, slabs_max: 25452, list_max: 144425, flat_d_max: 3242952, surv_d_max: 134422 }
+slice 1073741823: cpu    Counts { tops_tested: 2097152, tops: 190581, parents: 815154, children: 25362171, chunks: 398238, pairs: 10015978735, flat: 157262759, kept: 45317999, words: 5066885, survivors: 5552884, checked: 144425, clipped: 0 }
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 375 filtered out; finished in 42.21s
+
+END s1_slices 12:25:57 rc=0 42 s

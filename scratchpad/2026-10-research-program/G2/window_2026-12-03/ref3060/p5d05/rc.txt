@@ -1,0 +1,25 @@
+2026-12-03T04:37:12 start p5d05 head=f2a2eaa9 filters=cubecl_midout_ field_parent_sharing_is_exact_and_loud gpu_slices_equal_cpu field_only_defect_is_loud check_input_defect_is_loud transpose_bit_defect_is_loud counter_wrap_is_loud_for_survivors_only accounts_faults_are_loud field_485_equals_496_slice_by_slice group128_equals_group1_and_cpu
+04:39:53 tbin cuda features cubecl-cuda,midout-box-tests rc=0 161 s
+04:42:19 tbin spirv features cubecl-spirv,midout-box-tests rc=0 146 s
+04:42:19 card free, device tests start
+04:44:25 dev cuda cubecl_midout_ rc=0 126 s test result: ok. 4 passed; 0 failed; 0 ignored
+04:46:28 dev spirv cubecl_midout_ rc=0 123 s test result: ok. 4 passed; 0 failed; 0 ignored
+04:46:58 dev cuda field_parent_sharing_is_exact_and_loud rc=0 30 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:47:27 dev spirv field_parent_sharing_is_exact_and_loud rc=0 29 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:48:08 dev cuda gpu_slices_equal_cpu rc=0 41 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:48:46 dev spirv gpu_slices_equal_cpu rc=0 38 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:49:27 dev cuda field_only_defect_is_loud rc=0 41 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:50:08 dev spirv field_only_defect_is_loud rc=139 41 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:50:51 dev cuda check_input_defect_is_loud rc=0 43 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:51:34 dev spirv check_input_defect_is_loud rc=139 43 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:51:46 dev cuda transpose_bit_defect_is_loud rc=0 12 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:51:55 dev spirv transpose_bit_defect_is_loud rc=0 9 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:52:03 dev cuda counter_wrap_is_loud_for_survivors_only rc=0 8 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:52:08 dev spirv counter_wrap_is_loud_for_survivors_only rc=0 5 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:52:27 dev cuda accounts_faults_are_loud rc=0 19 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:52:45 dev spirv accounts_faults_are_loud rc=139 18 s test result: ok. 1 passed; 0 failed; 0 ignored
+04:56:27 dev cuda field_485_equals_496_slice_by_slice rc=0 222 s test result: ok. 1 passed; 0 failed; 0 ignored
+05:00:17 dev spirv field_485_equals_496_slice_by_slice rc=0 230 s test result: ok. 1 passed; 0 failed; 0 ignored
+05:23:01 dev cuda group128_equals_group1_and_cpu rc=0 1364 s test result: ok. 1 passed; 0 failed; 0 ignored
+05:44:06 dev spirv group128_equals_group1_and_cpu rc=0 1265 s test result: ok. 1 passed; 0 failed; 0 ignored
+05:44:06 done p5d05 head=f2a2eaa9

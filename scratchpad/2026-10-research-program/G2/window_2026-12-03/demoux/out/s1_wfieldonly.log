@@ -1,0 +1,11 @@
+START s1_wfieldonly 12:28:07 md5=8e779929 test=midout::gpu_wide::tests::wide_field_only_defect_is_loud env=[]
+
+running 1 test
+test midout::gpu_wide::tests::wide_field_only_defect_is_loud ... WARNING: radv is not a conformant Vulkan implementation, testing use only.
+wide clean, 65 slices of field 77777: survivors 1069826315 checked 34160048
+wide F_PF_FIELD: loud: middle-out wide: sampled CPU check of slice 5055560: the field run counted survivors 16441877 checked 524871, CPU survivors 16441877 checked 525370
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 375 filtered out; finished in 27.27s
+
+END s1_wfieldonly 12:28:34 rc=0 27 s

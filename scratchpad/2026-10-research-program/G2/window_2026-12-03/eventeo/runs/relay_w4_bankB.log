@@ -1,0 +1,23 @@
+2026-12-03T12:58:27.219 relay listening 127.0.0.1:18702 -> 127.0.0.1:18700, 10 banked claims
+2026-12-03T12:58:28.625 GET /claim/midout 200 0.007ms req=0B resp=173B bank(9 left) body={"claim_id":1000000000000029,"base":64,"range_start":37781958281906754682880,"range_end":37782102397094830538752,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T12:58:28.626 GET /claim/midout 200 0.010ms req=0B resp=173B bank(8 left) body={"claim_id":1000000000000030,"base":64,"range_start":37782102397094830538752,"range_end":37782246512282906394624,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T12:59:32.128 GET /claim/midout 200 0.004ms req=0B resp=173B bank(7 left) body={"claim_id":1000000000000031,"base":64,"range_start":37782246512282906394624,"range_end":37782390627470982250496,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T12:59:32.129 POST /submit/midout 200 10.853ms req=1067B resp=37B api
+2026-12-03T13:00:31.259 GET /claim/midout 200 0.004ms req=0B resp=173B bank(6 left) body={"claim_id":1000000000000032,"base":64,"range_start":37782390627470982250496,"range_end":37782534742659058106368,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T13:00:31.259 POST /submit/midout 200 11.562ms req=1063B resp=37B api
+2026-12-03T13:01:30.749 GET /claim/midout 200 0.005ms req=0B resp=173B bank(5 left) body={"claim_id":1000000000000033,"base":64,"range_start":37782534742659058106368,"range_end":37782678857847133962240,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T13:01:30.749 POST /submit/midout 200 7.858ms req=1061B resp=37B api
+2026-12-03T13:02:30.343 GET /claim/midout 200 0.004ms req=0B resp=173B bank(4 left) body={"claim_id":1000000000000034,"base":64,"range_start":37782678857847133962240,"range_end":37782822973035209818112,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T13:02:30.344 POST /submit/midout 200 6.058ms req=1067B resp=37B api
+2026-12-03T13:03:29.953 GET /claim/midout 200 0.005ms req=0B resp=173B bank(3 left) body={"claim_id":1000000000000035,"base":64,"range_start":37782822973035209818112,"range_end":37782967088223285673984,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T13:03:29.953 POST /submit/midout 200 14.533ms req=1067B resp=37B api
+2026-12-03T13:04:29.578 GET /claim/midout 200 0.008ms req=0B resp=173B bank(2 left) body={"claim_id":1000000000000036,"base":64,"range_start":37782967088223285673984,"range_end":37783111203411361529856,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T13:04:29.580 POST /submit/midout 200 17.114ms req=1060B resp=37B api
+2026-12-03T13:05:29.234 GET /claim/midout 200 0.007ms req=0B resp=173B bank(1 left) body={"claim_id":1000000000000037,"base":64,"range_start":37783111203411361529856,"range_end":37783255318599437385728,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T13:05:29.234 POST /submit/midout 200 10.514ms req=1066B resp=37B api
+2026-12-03T13:06:28.826 GET /claim/midout 200 0.004ms req=0B resp=173B bank(0 left) body={"claim_id":1000000000000038,"base":64,"range_start":37783255318599437385728,"range_end":37783399433787513241600,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T13:06:28.826 POST /submit/midout 200 14.935ms req=1060B resp=37B api
+2026-12-03T13:07:28.531 GET /claim/midout 200 7.516ms req=0B resp=173B api body={"claim_id":1000000000000065,"base":64,"range_start":37783975894539816665088,"range_end":37784120009727892520960,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}
+2026-12-03T13:07:28.530 POST /submit/midout 200 13.773ms req=1060B resp=37B api
+2026-12-03T13:08:28.297 POST /submit/midout 200 7.337ms req=1063B resp=37B api
+2026-12-03T13:08:28.298 GET /claim/midout 200 8.453ms req=0B resp=173B api body={"claim_id":1000000000000066,"base":64,"range_start":37784120009727892520960,"range_end":37784264124915968376832,"range_size":144115188075855872,"coordinate":"midout:4,8,5"}

@@ -1,0 +1,115 @@
+#### s1_faults vs p5d05 (f2a2eaa9) dev_spirv_accounts_faults_are_loud
+SAME fault #: accounts pass: DevCounts { children: #, chunks: #, flat: #, kept: #, survivors: #, checked: #, slices: #, tops: #, tested: #, slabs_max: #, list_max: #, flat_d_max: #, surv_d_max: # }
+SAME split emulation build, no fault: accounts pass, counts equal to production's build
+SAME F_SKIP_MAIN (#): accounts LOUD: middle-out: slice #: main-kernel job instances done: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_SKIP_TOPS (#): accounts LOUD: middle-out: slice #: tops# valid parents examined: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_DROP_PROBE (#): accounts LOUD: middle-out: slice #: probes run = # x tops: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_DROP_PARENT (#): accounts LOUD: middle-out: slice #: parents certified (hist#) = listed: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_EXP_SPLIT (#): accounts LOUD: middle-out: expansion appended # survivors, its lanes counted #
+SAME F_SLAB_SPLIT (#): accounts LOUD: middle-out: # survivors read by the prefilter, the kernel counted #
+SAME F_PF_DROP (#): accounts pass: survivors # vs #, checked # vs #
+SAME split emulation build, no fault: sampled slice # equal
+SAME sampled check, no fault: slice # equal (survivors # checked #)
+SAME F_PF_DROP: sampled check LOUD: middle-out: sampled CPU check of slice # differs: device survivors # checked # list #, CPU survivors # checked # list #
+VERDICT same messages (12 lines demoux, 12 lines RTX 3060)
+#### s1_transpose vs p5d05 (f2a2eaa9) dev_spirv_transpose_bit_defect_is_loud
+SAME clean (# slices of field #, emulation build): survivors # checked #
+SAME F_T#_BIT (every slice, sampled check off): loud: middle-out kernel errors: plane # pmax # slab # class index # child list # transpose bits #
+SAME F_T#_BIT (one slice in #, sampled check off): loud: middle-out kernel errors: plane # pmax # slab # class index # child list # transpose bits #
+SAME F_T#_BIT (one slice in #, sampled check on): loud: middle-out kernel errors: plane # pmax # slab # class index # child list # transpose bits #
+VERDICT same messages (4 lines demoux, 4 lines RTX 3060)
+#### s1_checkin vs p5d05 (f2a2eaa9) dev_spirv_check_input_defect_is_loud
+SAME clean, # slices of field #: survivors # checked #
+SAME F_CHECK_N: loud: middle-out: sampled check of slice #: the final check rebuilt # of # entries as another n than the list's
+VERDICT same messages (2 lines demoux, 2 lines RTX 3060)
+#### s1_fieldonly vs p5d05 (f2a2eaa9) dev_spirv_field_only_defect_is_loud
+SAME clean, # slices of field #: survivors # checked #
+SAME F_PF_FIELD: loud: middle-out: sampled CPU check of slice #: the field run counted survivors # checked #, CPU survivors # checked #
+VERDICT same messages (2 lines demoux, 2 lines RTX 3060)
+#### s1_wrap vs p5d05 (f2a2eaa9) dev_spirv_counter_wrap_is_loud_for_survivors_only
+SAME W # field # slices #..# one group: clean DevCounts { children: #, chunks: #, flat: #, kept: #, survivors: #, checked: #, slices: #, tops: #, tested: #, slabs_max: #, list_max: #, flat_d_max: #, surv_d
+SAME wrap children: # of # units wrapped
+SAME wrap children: passes (telemetry only), the same outcome survivors # checked # slices # (clean # # #); counts - clean: children -# chunks # flat # kept # survivors # checked #
+SAME wrap chunks: # of # units wrapped
+SAME wrap chunks: passes (telemetry only), the same outcome survivors # checked # slices # (clean # # #); counts - clean: children # chunks -# flat # kept # survivors # checked #
+SAME wrap flat: # of # units wrapped
+SAME wrap flat: passes (telemetry only), the same outcome survivors # checked # slices # (clean # # #); counts - clean: children # chunks # flat -# kept # survivors # checked #
+SAME wrap kept: # of # units wrapped
+SAME wrap kept: passes (telemetry only), the same outcome survivors # checked # slices # (clean # # #); counts - clean: children # chunks # flat # kept -# survivors # checked #
+SAME wrap survivors: loud: middle-out: # survivors read by the prefilter, the kernel counted #
+VERDICT same messages (10 lines demoux, 10 lines RTX 3060)
+#### s1_share vs p5d05 (f2a2eaa9) dev_spirv_field_parent_sharing_is_exact_and_loud
+SAME equal slice by slice with and without sharing: survivors #, checked #
+SAME split emulation build, no fault: equal slice by slice to production's build
+SAME F_SKIP_ANC: loud: middle-out: anc# (digits #-# #): cubes done: #, want # (account [#, #, #, #])
+SAME F_ANC_SPLIT: loud: middle-out: anc# (digits #-# #): roots certified # = listed #
+SAME F_SKIP_MAIN: loud: middle-out: slice #: main-kernel job instances done: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_SKIP_TOPS: loud: middle-out: slice #: tops# valid parents examined: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_DROP_PROBE: loud: middle-out: slice #: probes run = # x tops: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_DROP_PARENT: loud: middle-out: slice #: parents certified (hist#) = listed: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+VERDICT same messages (8 lines demoux, 8 lines RTX 3060)
+#### s1_wtranspose vs AUD2 runs-notes n1 (7f210a01) vk_n1-t-spv_wt2
+SAME wide clean (# slices of field #, emulation build): survivors # checked #
+SAME wide F_T#_BIT (every slice), sampled check off: loud: middle-out wide kernel errors: plane # pmax # slab # class # child list # transpose bits #
+SAME wide F_T#_BIT (one slice), sampled check off: loud: middle-out wide kernel errors: plane # pmax # slab # class # child list # transpose bits #
+VERDICT same messages (3 lines demoux, 3 lines RTX 3060)
+#### s1_wcheckin vs AUD2 runs-notes n1 (7f210a01) vk_n1-t-spv_wchk
+SAME wide clean, # slices of field #: survivors # checked #
+SAME wide F_CHECK_N: loud: middle-out wide: sampled check of slice #: the final check judged # of # entries otherwise than the host (first: n Some(#), the check's distinct digits Some(#))
+VERDICT same messages (2 lines demoux, 2 lines RTX 3060)
+#### s1_wfieldonly vs AUD2 runs-notes n1 (7f210a01) vk_n1-t-spv_wfo
+SAME wide clean, # slices of field #: survivors # checked #
+SAME wide F_PF_FIELD: loud: middle-out wide: sampled CPU check of slice #: the field run counted survivors # checked #, CPU survivors # checked #
+VERDICT same messages (2 lines demoux, 2 lines RTX 3060)
+#### s1_wwrap vs AUD2 runs-notes n1 (7f210a01) vk_n1-t-spv_wwrap
+SAME wide W # b# field # slices #..# one group: clean WCounts { children: #, chunks: #, flat: #, kept: #, survivors: #, checked: #, slices: #, tops: # }; outcome survivors # checked #
+SAME wide wrap children: # of # units wrapped
+SAME wide wrap children: passes (telemetry only), the same outcome survivors # checked # slices # (clean # # #); counts - clean: children -# chunks # flat # kept # survivors # checked #
+SAME wide wrap chunks: # of # units wrapped
+SAME wide wrap chunks: passes (telemetry only), the same outcome survivors # checked # slices # (clean # # #); counts - clean: children # chunks -# flat # kept # survivors # checked #
+SAME wide wrap flat: # of # units wrapped
+SAME wide wrap flat: passes (telemetry only), the same outcome survivors # checked # slices # (clean # # #); counts - clean: children # chunks # flat -# kept # survivors # checked #
+SAME wide wrap kept: # of # units wrapped
+SAME wide wrap kept: passes (telemetry only), the same outcome survivors # checked # slices # (clean # # #); counts - clean: children # chunks # flat # kept -# survivors # checked #
+SAME wide wrap survivors: loud: middle-out wide: # survivor bits read by the expansion, the kernel counted #
+VERDICT same messages (10 lines demoux, 10 lines RTX 3060)
+#### s1_clip vs AUD2 runs-notes n1 (7f210a01) vk_n1-t-spv_clip
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+SAME b# shape (#, #): # slices (# with entries, # entries, the clipped first and last included) through the sampled rerun's comparison: equal
+VERDICT same messages (9 lines demoux, 9 lines RTX 3060)
+#### s2_wfaults vs AUD2 runs-notes n1 (7f210a01) vk_n1-t-spv_wfaults
+SAME fault #: accounts pass: WCounts { children: #, chunks: #, flat: #, kept: #, survivors: #, checked: #, slices: #, tops: # }
+SAME split emulation build, no fault: accounts pass, counts equal to production's build
+SAME F_SKIP_MAIN (#): accounts LOUD: middle-out wide: # of # job instances ran
+SAME F_SKIP_TOPS (#): accounts LOUD: middle-out wide: slice #: wtops# valid parents examined: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_DROP_PROBE (#): accounts LOUD: middle-out wide: slice #: probes run = nroot x tops: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_DROP_PARENT (#): accounts LOUD: middle-out wide: slice #: parents certified (whist) = listed: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_T#_SPLIT (#): accounts LOUD: middle-out wide: slice #: wtops# valid parents listed = counted by its lanes: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_EXP_SPLIT (#): accounts LOUD: middle-out wide: expansion appended # survivors, its lanes counted #
+SAME F_SLAB_SPLIT (#): accounts LOUD: middle-out wide: # survivor bits read by the expansion, the kernel counted #
+SAME F_BAD_PARENT (#): accounts pass: survivors # vs #
+SAME F_PF_DROP (#): accounts pass: survivors # vs #
+SAME split emulation build, no fault: sampled slice # equal
+SAME sampled check, no fault: slice # equal (survivors #)
+SAME F_BAD_PARENT: sampled check LOUD: middle-out wide: sampled CPU check of slice # differs: device survivors # checked # list #, CPU survivors # checked #
+SAME F_PF_DROP: sampled check LOUD: middle-out wide: sampled CPU check of slice # differs: device survivors # checked # list #, CPU survivors # checked #
+VERDICT same messages (15 lines demoux, 15 lines RTX 3060)
+#### s2_wshare vs AUD2 runs-notes n1 (7f210a01) vk_n1-t-spv_wshare
+SAME equal slice by slice with and without sharing: survivors #, checked #
+SAME split emulation build, no fault: equal slice by slice to production's build
+SAME F_SKIP_ANC: loud: middle-out wide: wanc (key #): cubes done: #, want # (account [#, #, #, #])
+SAME F_ANC_SPLIT: loud: middle-out wide: wanc (key #): roots certified # = listed #
+SAME F_SKIP_MAIN: loud: middle-out wide: # of # job instances ran
+SAME F_SKIP_TOPS: loud: middle-out wide: slice #: wtops# valid parents examined: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_DROP_PROBE: loud: middle-out wide: slice #: probes run = nroot x tops: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_DROP_PARENT: loud: middle-out wide: slice #: parents certified (whist) = listed: #, want # (account [#, #, #, #, #, #, #, #, #, #, #, #, #, #, #, #])
+SAME F_ANC_DROP: loud: middle-out wide: sampled CPU check of slice #: the field run counted survivors # checked #, CPU survivors # checked #
+SAME clean rerun with the sampled check: equal
+VERDICT same messages (10 lines demoux, 10 lines RTX 3060)
