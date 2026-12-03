@@ -1,0 +1,13 @@
+b=8 m=2: patterns 4/4 min 8 max 8 -> EXACTLY UNIFORM
+b=8 m=3: patterns 16/16 min 16 max 16 -> EXACTLY UNIFORM
+b=8 m=4: patterns 64/64 min 32 max 32 -> EXACTLY UNIFORM
+b=16 m=2: patterns 4/4 min 32 max 32 -> EXACTLY UNIFORM
+b=16 m=3: patterns 16/16 min 128 max 128 -> EXACTLY UNIFORM
+b=32 m=2: patterns 4/4 min 128 max 128 -> EXACTLY UNIFORM
+b=32 m=3: patterns 16/16 min 1024 max 1024 -> EXACTLY UNIFORM
+b=64 m=2: patterns 4/4 min 512 max 512 -> EXACTLY UNIFORM
+b=8: P(S=b/2)=0.4991  sqrt(2/(pi b))=0.2821  ratio 1.769  mean S - b/2 = +0.501  var/(b/4) = 0.125  (N=200000)
+b=32: P(S=b/2)=0.1325  sqrt(2/(pi b))=0.1410  ratio 0.939  mean S - b/2 = +1.040  var/(b/4) = 0.986  (N=200000)
+b=64: P(S=b/2)=0.0947  sqrt(2/(pi b))=0.0997  ratio 0.949  mean S - b/2 = +0.941  var/(b/4) = 1.005  (N=200000)
+b=128: P(S=b/2)=0.0702  sqrt(2/(pi b))=0.0705  ratio 0.995  mean S - b/2 = +0.577  var/(b/4) = 0.988  (N=200000)
+b=512: P(S=b/2)=0.0352  sqrt(2/(pi b))=0.0353  ratio 0.997  mean S - b/2 = +0.808  var/(b/4) = 0.993  (N=40000)

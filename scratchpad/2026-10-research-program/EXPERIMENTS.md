@@ -5,6 +5,24 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10.0 Conjecture 10 of DAN12 opened: the local probability is the Gaussian one; an exact lemma for the lower digits (2026-12-03 05:45–06:05 UTC; ivory; `DAN12/C10/`)
+
+- **Question.** Dan Stoyell's `conj10`: for b = 2ᵏ, at least c·|A_b|/√b roots have exactly b/2 of the digits of n²
+  and n³ below b/2. A local limit lower bound; his note says it needs a local limit theorem for cube digits.
+- **Probe** (`python3 -I coins.py`, output `coins.out`; roots of A_b sampled uniformly, 200,000 at b ≤ 128 and
+  40,000 at b = 512, seed 7): P(S = b/2)·√(πb/2) = 0.939, 0.949, 0.995, 0.997 at b = 32, 64, 128, 512; variance of
+  S over b/4 = 0.986, 1.005, 0.988, 0.993; mean of S minus b/2 = +1.04, +0.94, +0.58, +0.81. (b = 8 is degenerate:
+  0.499 against 0.282.) So the conjecture holds numerically with c → √(2/π) = 0.798.
+- **Exact lemma** (same script, exhaustive over all odd n < bᵐ at (b, m) = (8, 2…4), (16, 2…3), (32, 2…3),
+  (64, 2): every pattern of the 2(m − 1) bits occurs equally often): for odd n the top bits of digits 1…m−1 of n²
+  and of n³ are independent fair bits, exactly; from the digit recursion of the conjecture-6 proof.
+- **Obstacle and lead.** My Weyl-sum treatment controls every position except a band of leading digits of each
+  power; a recursion over scales did not close. The outside advisor (GPT-6.2 Astra, $0.24,
+  `ADVISOR/2026-12-03-c10-llt.md`) proposed stratifying frequencies by the size of the exponential sum and using
+  an inverse theorem for Weyl sums; I checked its steps and found no hole. A prover is writing it out
+  (`BRIEF-PROVER.md`). Kill criterion: `SKETCH.md`, last section.
+- **Conclusion so far:** nothing proved; a numerical confirmation, one exact lemma, one lead.
+
 ## C6.1 Conjecture 6 of DAN12, existence form: a written proof, θ = 0.635 (2026-12-02 14:40–16:10 UTC; ivory; `DAN12/C6/`)
 
 - **Statement proved (in writing, not in Lean).** There is B such that every base b ≥ B with b mod 5 ≠ 1 has a

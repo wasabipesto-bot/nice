@@ -4,6 +4,22 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-03, 06:00 UTC: cycle 24. Build: final head, series verified, rechecks and a crash investigation running. Research: conjecture 10 opened
+
+- Reconcile: nothing rented (December $0.00, credit $34.81); no open non-draft pull request; main `4c4432fa`; no
+  release since v3.4.8; no note from the user since 2026-12-02 03:40 UTC.
+- Build (log in `G2/BUILD-B.md`): the dev branch is final at `f5a82640` (three cleanup commits after `02b1916a`,
+  no behaviour change). Two independent reviews of the review branches; the series was cut three times; the final
+  one, `prs3/midout-01…20`, is local, complete (every check on its final commits, Metal on the M4, descriptions),
+  verified by me, with one doc line fixed by me in 01–12 this morning. Running: the fifth runner repeats the
+  checks of 01–12 and investigates the Vulkan client's exit status 139. Then: push, parity runs, and the
+  readiness report with the RX 9070 XT window as the one open item.
+- Research: C6.1 (conjecture 6, existence form, proved in writing; yesterday after the report). Today C10.0:
+  conjecture 10. Plan for the day: collect the prover's write-up, read it, commission an independent check;
+  update the document for Dan only if it survives.
+- Lesson kept: review before the last checks (yesterday's order cost one full pass of checks); look in every
+  branch for every line a source commit removed (found what two reviews and a relay missed).
+
 ## 2026-12-02, 16:13 UTC: conjecture 6 (existence form) proved in writing; second cut half way
 
 - **C6.1** (`EXPERIMENTS.md`): the plan of 14:58 held. Prover's proof (θ = 0.635, nothing cited) → my reading (no

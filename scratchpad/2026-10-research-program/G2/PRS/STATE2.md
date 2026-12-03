@@ -25,6 +25,19 @@ and its traps still hold. Times UTC (`date -u`).
   `gh workflow run "GPU Device Parity" -R wasabipesto-bot/nice --ref prs2/…` and record the run id (macOS jobs are
   being cancelled in GitHub's queue today: a cancelled macOS job is "not run").
 
+## RUNNER 5 (ADDENDUM-V2-4), in progress — read this first
+
+Started 04:22 UTC. Jobs: (A) checks of 01–12 again on the director's new commits; (B) commit + tree per branch,
+13–20's runs stand for their trees, own commit ids out of the descriptions; (C) the Vulkan client's exit 139 →
+`../BUILD/NOTES-EXIT139.md`. eventeo's clone: new commits pushed as `wip/p3v5-NN` (04:23), then local
+`git branch -f prs3/…` there (no push to the fork). Job A chains (eventeo `~/research/prs3/`, started 04:24):
+`chain5_cpu.sh` (p5b01–p5b12), `chain5_db.sh` (p5db09–p5db12), `chain5_dev.sh` (p5d03, p5d04, p5d05, p5w06, p5d06,
+p5d07, p5e07; each waits for the card). M4: `p5m07` (branch fetched from bundle `xfer/prs3v5.bundle` as local
+`p5-07` = cfa452c1; `scripts/p3_metal.sh p5-07 p5m07`, started 04:24). Job C: `jobc.sh p5x 10` (started 04:27;
+builds at once, card runs after `chain5_dev.done`). Bodies: own commit ids replaced by "on this branch" in all 20
+(04:26; originals in ivory session scratchpad `p5/bodies.orig/`); 01–12's run tags and numbers still the old
+round's until p5 runs are in.
+
 ## FINAL (runner 4, 2026-12-03 04:19 UTC): the series as handed back — this table replaces every earlier table
 
 **Source of truth:** fork `dev/mo-server` = **`f5a82640`** (pushed 2026-12-02 21:26:48 UTC as a fast-forward from
@@ -511,3 +524,9 @@ prs3/midout-18-wide-field 856a4dc6 -> 0463fd80 same tree
 prs3/midout-19-wide-bench b6e39193 -> 35b557d5 same tree
 prs3/midout-20-audit-extras 1b97bc7f -> 56b2fc87 same tree
 ```
+- 04:30 runner 5: **p5m07 green** (M4, macOS 27.2, cfa452c1 = 07's new commit, tree 376bd850): build 124 s; `cargo test --release --features cubecl -p nice_common -- --ignored --nocapture` rc=0 150 s, 47 passed / 0 failed in 5 binaries; device "Apple M4 (Metal, wgpu<wgsl>)".
+- 05:08 runner 5: green on the new commits: p5b01 (e336a1cb: lint, 241/0/9 in 6, gpu 271/66 ign., builds), p5b02
+  (fcb1ee47: 261/0/9, gpu 291/66), p5d03 (9198fda7: tops test CUDA 4 s / Vulkan 3 s, both binaries rc 0), p5d04
+  (0179e8db: 2 cubecl_midout_ + gpu_slices_equal_cpu both runtimes, counts = CPU), p5db09–11 done. p5d05 running
+  (one Vulkan binary rc=139 after "test result: ok", field_only_defect). Bodies 01–04 refilled from p5 runs
+  (helper ivory session scratchpad `p5/fill5.py NN…` for CPU + database bullets; device bullets by hand).

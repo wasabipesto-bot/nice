@@ -41,7 +41,7 @@ error; a server with them but no middle-out base answers 204, and the mode ends 
 
 On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 
-- The real client against the real API (run `p3r13b`, commit `3c8ca797`), all on 127.0.0.1: PostgreSQL 17 from
+- The real client against the real API (run `p3r13b`, on this branch), all on 127.0.0.1: PostgreSQL 17 from
   this branch's `schema/schema.sql` (no error); base 64 inserted by the insertion script of the next branch (this one
   has none; 262,144 fields, 100 chunks), a second insertion refused; `nice_api` started; `nice_client midout` once
   through CUDA and once through Vulkan, one claimed field each. CUDA: field t 0, 65.22 s, survivors
@@ -50,16 +50,16 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
   `nice_jobs` (exit 0).
 - Apple Metal (the warning the mode prints on Metal says the join was checked on an Apple M4 under macOS 27.2,
   through WGSL, by the device tests and whole base-64 fields; these are this branch's runs of that): on an Apple M4
-  (macOS 27.2), `nice_client` built at this commit with `--features cubecl` (wgpu, WGSL → Metal; 123 s), run as
+  (macOS 27.2), `nice_client` built on this branch with `--features cubecl` (wgpu, WGSL → Metal; 123 s), run as
   `nice_client midout --api-base http://127.0.0.1:… --gpu-backend cubecl` twice against this branch's `nice_api`
   on the Linux machine (its own PostgreSQL 17 from this branch's `schema/schema.sql`, base 64 inserted by the next
   branch's script, a second insertion refused), reached through ssh forwards bound to loopback at every end (runs
   `p3c13b`, `p3a13b`). Field 1 (t 0): 242.21 s, survivors 47,956,803,400, checked 1,376,600,006, 4,096 slices, no
   nice number; field 2 (t 1): 234.55 s, survivors 48,153,982,105, checked 1,382,847,834, 4,096 slices, none. The
   server recorded both as canon (submissions 1 and 2). These are the counts
-  the RTX 3060 gave for the same two fields (p3r13b). The device tests on Metal: run `p3m07` at the bench's branch (07) and `p3m20c` at the last.
+  the RTX 3060 gave for the same two fields (p3r13b). The device tests on Metal: run `p5m07` at the bench's branch (07) and `p3m20c` at the last.
 - Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db13b`): PostgreSQL 17, a database built from this branch's `schema/schema.sql` (no error), then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace`: 358 passed, 0 failed, 47 ignored in 11 binaries, no test skipped for want of a database; `cargo test --release -p nice_common --features database --test '*'`: 4 passed, 0 failed; the migration applies to main's schema without error, and the schema dumps of the two are equal.
-- CPU and lint (run `p3b13`, commit `3c8ca797`): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 301 passed, 0 failed, 9 ignored in 7 binaries; `cargo test --release -p nice_common --features gpu --lib`: 311 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
+- CPU and lint (run `p3b13`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 301 passed, 0 failed, 9 ignored in 7 binaries; `cargo test --release -p nice_common --features gpu --lib`: 311 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
 
 ### Not in this PR

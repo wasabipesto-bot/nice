@@ -1,0 +1,31 @@
+**PROVED-IN-YOUR-HEAD — scope.** Literally there is no such \(I\) when \(k\equiv0\pmod4\): then \(b\equiv1\pmod5\) and \(5L=b-1\). For admissible \(I\), without the optional congruence, I get the Gaussian local asymptotic. The key is to stratify by **size of the polynomial sum**, not by denominator of the dyadic frequency.
+
+**PROVED-IN-YOUR-HEAD — A.** Averaging is valid, but the first unsupported step is the overlap estimate: for each parent target \(m\) you need positive child mass with \(|m-\mu_{\rm child}|\le C\sigma_{\rm child}\). Concentration of child means around the parent mean does not imply this near the parent window’s endpoints, particularly if child variances shrink. Also, exact marginal coins give no convolution without decoupling.
+
+**PROVED-IN-YOUR-HEAD — B/C/E, argument below (using quantitative Weyl inversion).** Write \(w_d\) for the fixed digit lengths, \(d=2,3\), and \(\alpha_d=h_d/b^{w_d}\). Put
+\[
+ Z(\alpha)=\mathbb E_I e(\alpha_2 n^2+\alpha_3 n^3).
+\]
+I claim one may replace **all but a constant number of digits at either end of each power** by independent fair bits in the count, with characteristic-function error \(o(b^{-1})\) uniformly in \(\theta\). This is not conditional independence of those digits.
+
+1. **Inverse estimate.** If \(|Z|\ge1/T\), \(T\ge2\), each \(\alpha_d\) lies within \(V b^{-w_d}\) of a rational of denominator \(\le Q\), where \(Q\ll T^C,\ V\ll b^C T^C\) for absolute \(C\). Use the one-parameter quantitative Leibman theorem on the circle (Green–Tao, *The quantitative behaviour of polynomial orbits on nilmanifolds*): testing with \(e(x)\) gives a nonzero multiplier \(\ll T^{O(1)}\) with scaled coefficient errors \(\ll T^{O(1)}\) on the translated interval. Converting binomial to monomial coefficients clears a bounded denominator; translating back costs only powers of \(b\), since \(\max I/|I|\ll b\) and \(b^{w_d}/|I|^d\ll b^{O(1)}\).
+
+2. **Mass on these arcs.** In one coordinate of length \(w\), the Fourier weight has factors \(\phi_f(b^i\alpha)\), \(0\le i<w\), for the half-step phase \(f\) or a constant of modulus \(\le1\). If \(u\) is fractional digit \(i+1\) of the grid point \(\alpha\) (terminating expansion), the geometric-sum bound majorizes this factor in modulus by
+\[
+ g(u)=\min(1,C'/(1+\min(u,b-1-u))),\qquad \sum g\ll\log b.
+\]
+Use \(p=\lceil\log_b Q^2\rceil,\ s=\lceil\log_b(1+2V)\rceil\). If \(p+s<w\), each \(p\)-digit prefix meets arcs of only \(O(1)\) distinct reduced rationals, by spacing \(Q^{-2}\); each such arc meets \(O(1)\) cells of depth \(w-s\). Sum the prefix and suffix envelopes, discarding every intervening factor. This costs \((C'\log b)^{O(1+p+s)}\). If \(p+s\ge w\), the full grid satisfies the same bound. Thus even in **both** coordinates the cost is \(b^{o(1)}T^{o(1)}\), uniformly in \(T\).
+
+3. **Small sums.** On \(1/(2T)\le |Z|\le1/T\) multiply that cost (using \(2T\)) by \(1/T\). Dyadic summation shows \(|Z|<b^{-3}\) contributes at most \(b^{-3+o(1)}\), for either the original or replacement model.
+
+4. **Large sums.** Now take \(T=b^3\), so \(p,s=O(1)\) and \(V,Q\le b^K\) for fixed \(K\). Keep \(D\) edge positions at each end, with \(D>\max(p,s,K+10)\) fixed. In the middle replace \(f\) by its digit mean \(\mu=(1+e(\theta))/2\), i.e. replace \(\phi_f(t)\) by \(\mu\phi_1(t)\).
+
+   For a dyadic approximating rational \(r\), \(b^ir\) is integral throughout the middle. There \(b\|b^i\alpha\|\le b^{K-D}\); both factors differ from \(\mu\) by \(O(b^{K-D})\) by Lipschitz continuity. Telescoping costs \(O(b^{1+K-D})\).
+
+   For a nondyadic \(r\), at least once every \(\lceil K\rceil+2\) successive indices, \(\|b^ir\|\ge1/(2b)\): the distance is always \(\ge1/Q\) and multiplies by \(b\) while below that threshold. Hence at those middle indices \(\|b^i\alpha\|\ge1/(3b)\). Both factors then have modulus \(\le\rho<1\) uniformly: bound the two half-interval geometric sums separately (their normalized magnitudes are uniformly below one at this distance). Thus both middle products are exponentially small in \(b\).
+
+   These comparison errors multiply the **edge envelopes**, whose summed cost on the large-sum set is only polylogarithmic by step 2: its proof used just the prefix and suffix. This gives the claimed uniform error.
+
+**PROVED-IN-YOUR-HEAD — conclusion.** The replacement characteristic function is exactly that of the unchanged joint edge count plus an independent \(\mathrm{Bin}(b-4D,1/2)\). Fourier inversion transfers individual point probabilities with error \(o(b^{-1})\). Every possible edge count shifts the central binomial target by only \(O(D)\) from its mean, so \(\Pr(S=b/2)\sim\sqrt{2/(\pi b)}\). Neither the bottom-level induction nor the odd-input lemma is needed. The growing-base gain essential here is \((C'\log b)^{O(\log_b T)}=T^{o(1)}\), applied on inverse-theorem arcs rather than globally.
+
+**PROVED-IN-YOUR-HEAD — D.** A fixed-base local comparison is Drmota–Mauduit–Rivat, *The sum-of-digits function of squares*, Acta Math. 207 (2011), 107–143. The external input in the argument above is Green–Tao, not a cube-digit limit theorem.
