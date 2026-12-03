@@ -4,6 +4,17 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-03, 13:21 UTC: the window ran; the build's last exception is closed
+
+- The user granted demoux for three hours at about 12:16 UTC (verbatim in `DECIDED.md`). One engineer on
+  `G2/BUILD/BRIEF-W4.md`: 42 minutes of the card, every step of the runbook passed (`G2/BUILD/NOTES-W4.md`): 64 lanes
+  exact, the two cards agree on twenty fields in both directions, 17.6 s a base-64 field. Cleanup verified by me;
+  evidence written into the descriptions and the design document (`DOC/NOTES-8.md`, checked); eventeo off; the
+  two-hourly task disabled and finished; the daily routine's prompt carries the new state.
+- Open for the user: their word to open the pull requests; five optional choices in `DECISIONS.md` (the group size
+  128 or 256 is new, item 10).
+- Harness: a deletion of a scheduled reminder was declined; not retried, not worked around; said to the user.
+
 ## 2026-12-03, 11:23 UTC: the build is reported ready; it now waits for the user
 
 - Final head `dd8d9188` (the stop-path fix, after the investigation of the exit status 139). Twenty review
