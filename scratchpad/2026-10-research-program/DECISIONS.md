@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-03 11:21 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-03 13:12 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -17,9 +17,9 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   `REPORTS/2026-12-03.md`; log and definition of done: `G2/BUILD-B.md`). Code: fork branch `dev/mo-server` at
   `dd8d9188`. For review: twenty stacked branches `prs3/midout-01…20` on the fork, unopened, each with a drafted
   description (`G2/PRS/bodies2/`, start with `00-series-overview.md`); the design document and its map
-  (`../2026-11-midout-design/`). **Two things wait for you: the window on the RX 9070 XT** for the 64-lane run
-  (`G2/WINDOW4-PLAN.md`, about two hours), **and your word to open the pull requests** when you want them (§5).
-  Nothing is deployed and no production system is touched.
+  (`../2026-11-midout-design/`). **The 64-lane run on the RX 9070 XT is done** (2026-12-03, in the window you
+  granted; every step passed; `G2/BUILD/NOTES-W4.md`). **One thing waits for you: your word to open the pull
+  requests** when you want them (§5). Nothing is deployed and no production system is touched.
 - The Lean proof of Dan's `conj7` is done (`LEAN7/`).
 - Main is at `4c4432fa` (your merges of 2026-12-02); #277 was closed and is treated as declined.
 - **Dan's conjectures:** five of the twelve are settled here: 7 proved in Lean; 8 and 9 by count; and two proved in
@@ -119,9 +119,25 @@ requests (`G2/PRS/bodies2/00-series-overview.md`).
 
 **If you say nothing:** (a).
 
+## 10. Slices per group on the device route: 128 or 256? (new 2026-12-03, from the window)
+
+**Context.** The route searches a field in groups of slices; the group size is 128 today (`route.rs`). The window
+measured it on the RX 9070 XT at base 64 with the sampled check on (`G2/window_2026-12-03/step5_table.md`, two
+rounds): on a quiet host 128 and 256 are equal (0.975 against 0.973 fs per admissible n); with ten busy host
+threads 256 is about 7 % faster (1.109 against 1.195). 16 is 8–10 % slower than 128 either way. A larger group
+leaves a thinner margin on the per-group counters, which the audit sized for 128.
+
+- **(a) Stay at 128 (the default).** Nothing changes; the series is as reviewed and tested.
+- **(b) 256.** Worth about 7 % on a machine whose CPU is busy, nothing on a quiet one. It is a one-constant change
+  plus a re-check of the counter margins and of the device tests at both lane widths, and a re-cut of the branch
+  that sets it; a day of an agent's work. I would do it only if the card that carries base 64 shares its CPU with
+  other work most of the time, which on your desktop it does (load 2–3 during the window).
+
+**If you say nothing:** (a). It can also be a small pull request after the series.
+
 ## What happens next if you say nothing
 
-1. The build is finished and waits for your review and for the window on the RX 9070 XT; I do not write about
-   it again until you grant the window or write.
+1. The build is finished and tested at 64 lanes; it waits for your review. I do not write about it again until
+   you write.
 2. Nothing is opened from the middle-out work; nothing is deployed.
-3. No validation change (item 3) without your word; demoux only in the window you grant at the end.
+3. No validation change (item 3) without your word; demoux is not used again without a new grant.
