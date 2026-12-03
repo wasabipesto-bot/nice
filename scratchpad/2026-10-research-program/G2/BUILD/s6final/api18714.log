@@ -1,0 +1,266 @@
+[2m2026-12-03T08:59:57.199448Z[0m [32m INFO[0m [2mnice_api::field_queue[0m[2m:[0m Pre-filling claim queues on startup
+[2m2026-12-03T08:59:57.208352Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-thin"
+[2m2026-12-03T08:59:57.209234Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T08:59:57.210015Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-recheck"
+[2m2026-12-03T08:59:57.210050Z[0m [32m INFO[0m [2mnice_api::benchmark_cache[0m[2m:[0m Pre-filling benchmark cache on startup
+[2m2026-12-03T08:59:57.210958Z[0m [32m INFO[0m [2mnice_api::benchmark_cache[0m[2m:[0m benchmark cache refreshed [3mrows[0m[2m=[0m0 [3msamples[0m[2m=[0m0 [3melapsed_ms[0m[2m=[0m0
+[2m2026-12-03T08:59:57.213951Z[0m [32m INFO[0m [2mrocket::launch[0m[2m:[0m Configured for debug.
+[2m2026-12-03T08:59:57.213977Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m address: 127.0.0.1
+[2m2026-12-03T08:59:57.213991Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m port: 18714
+[2m2026-12-03T08:59:57.214005Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m workers: 6
+[2m2026-12-03T08:59:57.214018Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m max blocking threads: 512
+[2m2026-12-03T08:59:57.214030Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m ident: Rocket
+[2m2026-12-03T08:59:57.214044Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m IP header: X-Real-IP
+[2m2026-12-03T08:59:57.214057Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m limits: bytes = 8KiB, data-form = 2MiB, file = 1MiB, form = 32KiB, json = 1MiB, msgpack = 1MiB, string = 8KiB
+[2m2026-12-03T08:59:57.214081Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m temp dir: /tmp
+[2m2026-12-03T08:59:57.214095Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m http/2: true
+[2m2026-12-03T08:59:57.214108Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m keep-alive: 5s
+[2m2026-12-03T08:59:57.214121Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m tls: disabled
+[2m2026-12-03T08:59:57.214134Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m shutdown: ctrlc = true, force = true, signals = [SIGTERM], grace = 2s, mercy = 3s
+[2m2026-12-03T08:59:57.214153Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m log level: normal
+[2m2026-12-03T08:59:57.214166Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m cli colors: true
+[2m2026-12-03T08:59:57.214291Z[0m [32m INFO[0m [2mrocket::launch[0m[2m:[0m Routes:
+[2m2026-12-03T08:59:57.214377Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (index) GET /
+[2m2026-12-03T08:59:57.214427Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (ping) GET /ping
+[2m2026-12-03T08:59:57.214445Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (options_handler) OPTIONS /<_..>
+[2m2026-12-03T08:59:57.214460Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (submit) POST /submit
+[2m2026-12-03T08:59:57.214474Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (status) GET /status
+[2m2026-12-03T08:59:57.214488Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (post_estimate) POST /estimate
+[2m2026-12-03T08:59:57.214502Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (post_benchmark) POST /benchmark
+[2m2026-12-03T08:59:57.214517Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (claim_midout) GET /claim/midout
+[2m2026-12-03T08:59:57.214531Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (submit_midout_route) POST /submit/midout
+[2m2026-12-03T08:59:57.214546Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (claim_detailed) GET /claim/detailed
+[2m2026-12-03T08:59:57.214561Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (claim_niceonly) GET /claim/niceonly
+[2m2026-12-03T08:59:57.214575Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (validate) GET /claim/validate
+[2m2026-12-03T08:59:57.214600Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m GET /metrics/
+[2m2026-12-03T08:59:57.214616Z[0m [32m INFO[0m [2mrocket::launch[0m[2m:[0m Catchers:
+[2m2026-12-03T08:59:57.214629Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m (not_found) 404
+[2m2026-12-03T08:59:57.214656Z[0m [32m INFO[0m [2mrocket::launch[0m[2m:[0m Fairings:
+[2m2026-12-03T08:59:57.214672Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m Prometheus metric collection (request, response)
+[2m2026-12-03T08:59:57.214688Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m CORS (response)
+[2m2026-12-03T08:59:57.214701Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m Shield (liftoff, response, singleton)
+[2m2026-12-03T08:59:57.214715Z[0m [32m INFO[0m [2mrocket::launch::_[0m[2m:[0m Request timing (request, response)
+[2m2026-12-03T08:59:57.214900Z[0m [32m INFO[0m [2mrocket::shield::shield[0m[2m:[0m Shield:
+[2m2026-12-03T08:59:57.214922Z[0m [32m INFO[0m [2mrocket::shield::shield::_[0m[2m:[0m X-Frame-Options: SAMEORIGIN
+[2m2026-12-03T08:59:57.214936Z[0m [32m INFO[0m [2mrocket::shield::shield::_[0m[2m:[0m Permissions-Policy: interest-cohort=()
+[2m2026-12-03T08:59:57.214949Z[0m [32m INFO[0m [2mrocket::shield::shield::_[0m[2m:[0m X-Content-Type-Options: nosniff
+[2m2026-12-03T08:59:57.214975Z[0m [33m WARN[0m [2mrocket::launch[0m[2m:[0m Rocket has launched from http://127.0.0.1:18714
+[2m2026-12-03T09:00:02.237383Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:02.237562Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:02.240770Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:02.240869Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:02.243304Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:02.243684Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m6
+[2m2026-12-03T09:00:02.243983Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:03.249560Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:03.249715Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:03.252762Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:03.252848Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:03.255228Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:03.255472Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m5
+[2m2026-12-03T09:00:03.255738Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:05.261916Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:05.262084Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:05.265263Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:05.265350Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:05.267776Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:05.268022Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m6
+[2m2026-12-03T09:00:05.268303Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:05.353550Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:05.353715Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:05.355275Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:05.355311Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:05.356207Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:05.356305Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m2
+[2m2026-12-03T09:00:05.356415Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:06.361042Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:06.361188Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:06.364254Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-thin"
+[2m2026-12-03T09:00:06.364360Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-thin queue exhausted, falling back to direct database claim
+[2m2026-12-03T09:00:06.366644Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:06.366891Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m5
+[2m2026-12-03T09:00:06.367153Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:08.372806Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:08.372961Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:08.375883Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:08.375968Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:08.378323Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:08.378595Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m5
+[2m2026-12-03T09:00:08.378880Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:08.480188Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:08.480353Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:08.483382Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:08.483468Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:08.485863Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:08.486100Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m5
+[2m2026-12-03T09:00:08.486367Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:09.492291Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:09.492441Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:09.495391Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:09.495472Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:09.497821Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:09.498053Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m5
+[2m2026-12-03T09:00:09.498316Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:11.503115Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:11.503279Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:11.506193Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:11.506265Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:11.508657Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:11.508910Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m5
+[2m2026-12-03T09:00:11.509176Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:11.608767Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/niceonly:
+[2m2026-12-03T09:00:11.608934Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_niceonly) GET /claim/niceonly
+[2m2026-12-03T09:00:11.611024Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"niceonly"
+[2m2026-12-03T09:00:11.628145Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Claim [3msearch_mode[0m[2m=[0mNiceonly [3mclaim_strategy[0m[2m=[0mNext [3mmax_check_level[0m[2m=[0m0 [3mfield_id[0m[2m=[0m1 [3mclaim_id[0m[2m=[0m1
+[2m2026-12-03T09:00:11.628386Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:11.628721Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/niceonly [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m19
+[2m2026-12-03T09:00:11.629002Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:11.649171Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:11.649309Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:11.659347Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mNiceonly [3mfield_id[0m[2m=[0m1 [3mclaim_id[0m[2m=[0m1 [3musername[0m[2m=[0m"s6f"
+[2m2026-12-03T09:00:11.659551Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:11.659902Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m10
+[2m2026-12-03T09:00:11.660185Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:11.793146Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/niceonly:
+[2m2026-12-03T09:00:11.793234Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_niceonly) GET /claim/niceonly
+[2m2026-12-03T09:00:11.794153Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"niceonly"
+[2m2026-12-03T09:00:11.800244Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Claim [3msearch_mode[0m[2m=[0mNiceonly [3mclaim_strategy[0m[2m=[0mNext [3mmax_check_level[0m[2m=[0m0 [3mfield_id[0m[2m=[0m2 [3mclaim_id[0m[2m=[0m2
+[2m2026-12-03T09:00:11.800347Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:11.800439Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/niceonly [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m7
+[2m2026-12-03T09:00:11.800554Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:11.819800Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:11.819940Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:11.825416Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mNiceonly [3mfield_id[0m[2m=[0m2 [3mclaim_id[0m[2m=[0m2 [3musername[0m[2m=[0m"s6f"
+[2m2026-12-03T09:00:11.825545Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:11.825630Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m5
+[2m2026-12-03T09:00:11.825729Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:11.967508Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/niceonly:
+[2m2026-12-03T09:00:11.967674Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_niceonly) GET /claim/niceonly
+[2m2026-12-03T09:00:11.969724Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"niceonly"
+[2m2026-12-03T09:00:11.976675Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Claim [3msearch_mode[0m[2m=[0mNiceonly [3mclaim_strategy[0m[2m=[0mNext [3mmax_check_level[0m[2m=[0m0 [3mfield_id[0m[2m=[0m3 [3mclaim_id[0m[2m=[0m3
+[2m2026-12-03T09:00:11.976912Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:11.977135Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/niceonly [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m9
+[2m2026-12-03T09:00:11.977396Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:11.997504Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:11.997641Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:12.005127Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mNiceonly [3mfield_id[0m[2m=[0m3 [3mclaim_id[0m[2m=[0m3 [3musername[0m[2m=[0m"s6f"
+[2m2026-12-03T09:00:12.005332Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:12.005544Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m8
+[2m2026-12-03T09:00:12.005832Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:12.141548Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:12.141715Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:12.144877Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:12.144959Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:12.147423Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:12.147670Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m6
+[2m2026-12-03T09:00:12.147941Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:13.153861Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:13.154006Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:13.156986Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:13.157067Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:13.159525Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:13.159768Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m5
+[2m2026-12-03T09:00:13.160025Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.165970Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:15.166141Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:15.169198Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"detailed-next"
+[2m2026-12-03T09:00:15.169284Z[0m [33m WARN[0m [2mnice_api[0m[2m:[0m Detailed-next queue exhausted, falling back to direct database claim [3mmax_check_level[0m[2m=[0m1
+[2m2026-12-03T09:00:15.171761Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(503 Service Unavailable)
+[2m2026-12-03T09:00:15.172009Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m503 [3melapsed_ms[0m[2m=[0m6
+[2m2026-12-03T09:00:15.172281Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.271292Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/niceonly:
+[2m2026-12-03T09:00:15.271497Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_niceonly) GET /claim/niceonly
+[2m2026-12-03T09:00:15.272769Z[0m [33m WARN[0m [2mnice_api::field_queue[0m[2m:[0m Bulk claim returned no fields [3mqueue[0m[2m=[0m"niceonly"
+[2m2026-12-03T09:00:15.278370Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Claim [3msearch_mode[0m[2m=[0mNiceonly [3mclaim_strategy[0m[2m=[0mNext [3mmax_check_level[0m[2m=[0m0 [3mfield_id[0m[2m=[0m4 [3mclaim_id[0m[2m=[0m4
+[2m2026-12-03T09:00:15.278502Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.278603Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/niceonly [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m7
+[2m2026-12-03T09:00:15.278736Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.297709Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:15.297767Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:15.302439Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mNiceonly [3mfield_id[0m[2m=[0m4 [3mclaim_id[0m[2m=[0m4 [3musername[0m[2m=[0m"s6f"
+[2m2026-12-03T09:00:15.302525Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.302613Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m4
+[2m2026-12-03T09:00:15.302712Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.490186Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:15.490296Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:15.496288Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Claim [3msearch_mode[0m[2m=[0mDetailed [3mclaim_strategy[0m[2m=[0mNext [3mmax_check_level[0m[2m=[0m1 [3mfield_id[0m[2m=[0m1 [3mclaim_id[0m[2m=[0m5
+[2m2026-12-03T09:00:15.496433Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.496645Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m6
+[2m2026-12-03T09:00:15.496813Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.503531Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:15.503613Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:15.510297Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mDetailed [3mfield_id[0m[2m=[0m1 [3mclaim_id[0m[2m=[0m5 [3musername[0m[2m=[0m"s6f"
+[2m2026-12-03T09:00:15.510461Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.510597Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m7
+[2m2026-12-03T09:00:15.510752Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.652710Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/niceonly:
+[2m2026-12-03T09:00:15.652806Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_niceonly) GET /claim/niceonly
+[2m2026-12-03T09:00:15.661938Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Claim [3msearch_mode[0m[2m=[0mNiceonly [3mclaim_strategy[0m[2m=[0mNext [3mmax_check_level[0m[2m=[0m0 [3mfield_id[0m[2m=[0m5 [3mclaim_id[0m[2m=[0m6
+[2m2026-12-03T09:00:15.662040Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.662131Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/niceonly [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m9
+[2m2026-12-03T09:00:15.662238Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.681273Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:15.681335Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:15.685992Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mNiceonly [3mfield_id[0m[2m=[0m5 [3mclaim_id[0m[2m=[0m6 [3musername[0m[2m=[0m"s6f"
+[2m2026-12-03T09:00:15.686079Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.686167Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m4
+[2m2026-12-03T09:00:15.686268Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.829034Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/detailed:
+[2m2026-12-03T09:00:15.829198Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (claim_detailed) GET /claim/detailed
+[2m2026-12-03T09:00:15.837966Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Claim [3msearch_mode[0m[2m=[0mDetailed [3mclaim_strategy[0m[2m=[0mNext [3mmax_check_level[0m[2m=[0m1 [3mfield_id[0m[2m=[0m2 [3mclaim_id[0m[2m=[0m7
+[2m2026-12-03T09:00:15.838205Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.838465Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/detailed [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m9
+[2m2026-12-03T09:00:15.838740Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.846659Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:15.846795Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:15.854879Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mDetailed [3mfield_id[0m[2m=[0m2 [3mclaim_id[0m[2m=[0m7 [3musername[0m[2m=[0m"s6f"
+[2m2026-12-03T09:00:15.855087Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.855299Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m8
+[2m2026-12-03T09:00:15.855558Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.922984Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /ping:
+[2m2026-12-03T09:00:15.923067Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (ping) GET /ping
+[2m2026-12-03T09:00:15.923109Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:15.923260Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/ping [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m0
+[2m2026-12-03T09:00:15.923369Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.938104Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /:
+[2m2026-12-03T09:00:15.938177Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (index) GET /
+[2m2026-12-03T09:00:15.938266Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(404 Not Found)
+[2m2026-12-03T09:00:15.938433Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/ [3mstatus[0m[2m=[0m404 [3melapsed_ms[0m[2m=[0m0
+[2m2026-12-03T09:00:15.938545Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.964998Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /no/such/path:
+[2m2026-12-03T09:00:15.965168Z[0m [31mERROR[0m [2mrocket::server::_[0m[2m:[0m No matching routes for GET /no/such/path.
+[2m2026-12-03T09:00:15.965239Z[0m [33m WARN[0m [2mrocket::server::_[0m[2m:[0m Responding with registered (not_found) 404 catcher.
+[2m2026-12-03T09:00:15.965584Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/no/such/path [3mstatus[0m[2m=[0m404 [3melapsed_ms[0m[2m=[0m0
+[2m2026-12-03T09:00:15.965830Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:15.989782Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m GET /claim/validate:
+[2m2026-12-03T09:00:15.989867Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (validate) GET /claim/validate
+[2m2026-12-03T09:00:15.990980Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(500 Internal Server Error)
+[2m2026-12-03T09:00:15.991135Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/claim/validate [3mstatus[0m[2m=[0m500 [3melapsed_ms[0m[2m=[0m1
+[2m2026-12-03T09:00:15.991246Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:16.003704Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:16.003799Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:16.003879Z[0m [33m WARN[0m [2mnice_api::_[0m[2m:[0m Data guard `Json < DataToServer >` failed: Parse("{", Error("EOF while parsing an object", line: 1, column: 1)).
+[2m2026-12-03T09:00:16.003917Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Error(400 Bad Request)
+[2m2026-12-03T09:00:16.003944Z[0m [33m WARN[0m [2mrocket::server::_[0m[2m:[0m No 400 catcher registered. Using Rocket default.
+[2m2026-12-03T09:00:16.004127Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m400 [3melapsed_ms[0m[2m=[0m0
+[2m2026-12-03T09:00:16.004238Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:16.018543Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:16.018623Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:16.019197Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(400 Bad Request)
+[2m2026-12-03T09:00:16.019307Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m400 [3melapsed_ms[0m[2m=[0m0
+[2m2026-12-03T09:00:16.019408Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:16.033842Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:16.033931Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:16.038309Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mNiceonly [3mfield_id[0m[2m=[0m1 [3mclaim_id[0m[2m=[0m1 [3musername[0m[2m=[0m"s3a"
+[2m2026-12-03T09:00:16.038437Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:16.038551Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m4
+[2m2026-12-03T09:00:16.038660Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:16.052853Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m POST /submit application/json:
+[2m2026-12-03T09:00:16.052945Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Matched: (submit) POST /submit
+[2m2026-12-03T09:00:16.055679Z[0m [32m INFO[0m [2mnice_api[0m[2m:[0m New Submission [3msearch_mode[0m[2m=[0mNiceonly [3mfield_id[0m[2m=[0m1 [3mclaim_id[0m[2m=[0m1 [3musername[0m[2m=[0m"s3a"
+[2m2026-12-03T09:00:16.055779Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Outcome: Success(200 OK)
+[2m2026-12-03T09:00:16.055878Z[0m [32m INFO[0m [2mnice_api::helpers[0m[2m:[0m Request Completed [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/submit [3mstatus[0m[2m=[0m200 [3melapsed_ms[0m[2m=[0m3
+[2m2026-12-03T09:00:16.055980Z[0m [32m INFO[0m [2mrocket::server::_[0m[2m:[0m Response succeeded.
+[2m2026-12-03T09:00:17.026519Z[0m [33m WARN[0m [2mrocket::server[0m[2m:[0m Received SIGTERM. Requesting shutdown.
+[2m2026-12-03T09:00:17.026665Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m Shutdown requested. Waiting for pending I/O...
+[2m2026-12-03T09:00:17.026822Z[0m [32m INFO[0m [2mrocket::server[0m[2m:[0m Graceful shutdown completed successfully.

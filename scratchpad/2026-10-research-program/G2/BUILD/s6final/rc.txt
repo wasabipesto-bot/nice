@@ -1,0 +1,31 @@
+2026-12-03T08:51:31 build start (src dd8d9188)
+2026-12-03T08:54:01 build api+jobs+client rc=0
+2026-12-03T08:55:04 build client tests rc=0
+2026-12-03T08:56:12 build insert_midout_fields rc=0
+2026-12-03T08:56:13 build insert_new_fields rc=0
+2026-12-03T08:56:34 container s6f-pg up: Up 2 seconds 127.0.0.1:55437->5432/tcp
+2026-12-03T08:56:34 schema into s6f_small: ERROR lines 0
+2026-12-03T08:56:35 schema into s6f_refusals: ERROR lines 1
+2026-12-03T08:56:35 insert base 10 midout:0,1,0 into s6f_small rc=0
+2026-12-03T08:56:35 insert base 12 midout:1,2,1 into s6f_small rc=0
+2026-12-03T08:56:35 insert base 13 midout:1,2,1 into s6f_small rc=0
+2026-12-03T08:56:35 s6f_small fields per base: 10|10 12|12 13|13  chunks: 35
+2026-12-03T08:56:35 insert base 10 midout:0,1,0 into s6f_refusals rc=0
+2026-12-03T08:56:35 insert base 12 midout:1,2,1 into s6f_refusals rc=0
+2026-12-03T08:56:35 insert base 13 midout:1,2,1 into s6f_refusals rc=0
+2026-12-03T08:56:35 s6f_refusals fields per base: 10|10 12|12 13|13  chunks: 35
+2026-12-03T08:56:39 api 18710 pid 1482037
+2026-12-03T08:57:47 local_api tests rc=0 64 s test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 46 filtered out SKIPPED-lines: 0
+2026-12-03T08:58:40 api 18713 pid 1482663
+2026-12-03T08:58:58 refusals rc=0 79 of 79 as expected
+2026-12-03T08:58:58 api 18713 stopped by pid
+2026-12-03T08:59:03 insert_new_fields base 17 5e2 rc=0 fields=16 chunks=16
+2026-12-03T08:59:18 old-path client runs: 7 exit 0, 4 nonzero; exchanges 34
+2026-12-03T08:59:18 jobs incremental rc=0
+2026-12-03T08:59:19 jobs --full rc=0
+2026-12-03T08:59:19 old.sh done
+2026-12-03T09:00:01 insert_new_fields base 17 5e2 rc=0 fields=16 chunks=16
+2026-12-03T09:00:16 old-path client runs: 7 exit 0, 4 nonzero; exchanges 34
+2026-12-03T09:00:16 jobs incremental rc=0
+2026-12-03T09:00:16 jobs --full rc=0
+2026-12-03T09:00:17 old.sh done

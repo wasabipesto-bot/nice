@@ -1,0 +1,15 @@
+Base 10, coordinate midout:0,1,0:
+  n range:  [47, 100), 53 n
+  v range:  [47, 107)
+  quantum:  6 of v
+  fields:   10 (one quantum each; every one checked)
+  chunks:   10
+    chunk 0: v [47, 53), 5 n
+    chunk 1: v [53, 59), 5 n
+    chunk 2: v [59, 65), 5 n
+    ...
+    chunk 7: v [89, 95), 6 n
+    chunk 8: v [95, 101), 6 n
+    chunk 9: v [101, 107), 6 n
+
+Add to database? [y/N] Inserted base 10: 10 chunks, 10 fields, in 0.0s.

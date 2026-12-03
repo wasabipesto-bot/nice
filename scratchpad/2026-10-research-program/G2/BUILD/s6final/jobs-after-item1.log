@@ -1,0 +1,12 @@
+Database connection established. Scheduled jobs started.
+Mode: incremental. Processing submissions 1 through 0.
+Skipped middle-out bases: [10, 12, 13]
+=== MIDOUT PROGRESS ===
+Middle-out submissions 1 through 70: 35 chunks recomputed, 35 updated, 3 bases updated.
+Middle-out totals: 0 fields whose check disagrees with the canon; 1 submissions with nice numbers; 0 searched fields whose canon row is missing.
+WARN: Middle-out, new since the last report (submissions 1 through 70): 1 submissions report nice numbers [submission 43 (base 10, field 10): ["69"]].
+Middle-out findings reported through submission 70.
+Watermark advanced: 0 -> 0.
+=== REFRESHING SEARCH CACHES ===
+Search caches refreshed.
+Done in 0.0s: 0 fields evaluated (0 updated), 0 chunks updated, 35 middle-out chunks updated.

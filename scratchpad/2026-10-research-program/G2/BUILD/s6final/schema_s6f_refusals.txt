@@ -1,0 +1,90 @@
+psql:/home/claude/research/s6f/src/schema/schema.sql:2: NOTICE:  table "midout_job_state" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:3: NOTICE:  table "midout_submissions" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:4: NOTICE:  table "midout_claims" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:5: NOTICE:  table "midout_fields" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:6: NOTICE:  table "midout_chunks" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:7: NOTICE:  table "midout_bases" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:8: NOTICE:  table "cache_notable_numbers" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:9: NOTICE:  table "cache_search_daily_totals" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:10: NOTICE:  table "cache_search_rate_daily" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:11: NOTICE:  table "cache_search_leaderboard" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:12: NOTICE:  table "submissions" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:13: NOTICE:  table "claims" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:14: NOTICE:  table "fields" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:15: NOTICE:  table "chunks" does not exist, skipping
+DROP TABLE
+psql:/home/claude/research/s6f/src/schema/schema.sql:16: NOTICE:  table "bases" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+psql:/home/claude/research/s6f/src/schema/schema.sql:107: ERROR:  role "web_anon" already exists
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+GRANT
+GRANT
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE SEQUENCE
+CREATE TABLE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+GRANT

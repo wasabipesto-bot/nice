@@ -1,0 +1,17 @@
+Database connection established. Scheduled jobs started.
+Mode: FULL SWEEP. Processing submissions 1 through 7.
+=== BASE 17 CONSENSUS ===
+Consensus: 6 fields evaluated, 0 updated.
+=== BASE 17 DOWNSAMPLING ===
+Downsampling: 16 of 16 chunks recomputed, 0 updated.
+Base 17: CL0, Checked 38.9%, Mean 0.63, StDev 0.09, No change.
+
+Skipped middle-out bases: [10, 12, 13]
+=== MIDOUT PROGRESS ===
+Every middle-out chunk: 35 chunks recomputed, 0 updated, 0 bases updated.
+Middle-out totals: 0 fields whose check disagrees with the canon; 1 submissions with nice numbers; 0 searched fields whose canon row is missing.
+Watermark advanced: 0 -> 0.
+=== REFRESHING SEARCH CACHES ===
+Search totals rebuilt through submission 0.
+Search caches refreshed.
+Done in 0.1s: 6 fields evaluated (0 updated), 0 chunks updated, 0 middle-out chunks updated.

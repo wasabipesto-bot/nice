@@ -1,0 +1,15 @@
+Base 12, coordinate midout:1,2,1:
+  n range:  [144, 330), 186 n
+  v range:  [144, 432)
+  quantum:  24 of v
+  fields:   12 (one quantum each; every one checked)
+  chunks:   12
+    chunk 0: v [144, 168), 24 n
+    chunk 1: v [168, 192), 24 n
+    chunk 2: v [192, 216), 24 n
+    ...
+    chunk 9: v [360, 384), 12 n
+    chunk 10: v [384, 408), 12 n
+    chunk 11: v [408, 432), 12 n
+
+Add to database? [y/N] Inserted base 12: 12 chunks, 12 fields, in 0.0s.

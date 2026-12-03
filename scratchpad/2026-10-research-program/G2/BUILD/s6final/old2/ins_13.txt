@@ -1,0 +1,15 @@
+Base 13, coordinate midout:1,2,1:
+  n range:  [398, 610), 212 n
+  v range:  [398, 736)
+  quantum:  26 of v
+  fields:   13 (one quantum each; every one checked)
+  chunks:   13
+    chunk 0: v [398, 424), 13 n
+    chunk 1: v [424, 450), 13 n
+    chunk 2: v [450, 476), 13 n
+    ...
+    chunk 10: v [658, 684), 13 n
+    chunk 11: v [684, 710), 13 n
+    chunk 12: v [710, 736), 13 n
+
+Add to database? [y/N] Inserted base 13: 13 chunks, 13 fields, in 0.0s.

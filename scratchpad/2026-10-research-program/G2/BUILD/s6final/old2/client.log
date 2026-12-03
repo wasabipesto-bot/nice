@@ -1,0 +1,59 @@
+--- run 1: detailed
+[2026-12-03T09:00:02Z INFO  nice_client] Nice Client v3.4.9-dev started in Detailed mode, using CPU with 1 threads.
+[2026-12-03T09:00:02Z WARN  nice_common::client_api_async] Server error (503 Service Unavailable {"error":"service_unavailable","message":"No claimable field is available right now: every candidate is held by another client. Retry shortly."}), retrying in 1 seconds... (attempt 1/3)
+[2026-12-03T09:00:03Z WARN  nice_common::client_api_async] Server error (503 Service Unavailable {"error":"service_unavailable","message":"No claimable field is available right now: every candidate is held by another client. Retry shortly."}), retrying in 2 seconds... (attempt 2/3)
+Error: Server error after 3 attempts: 503 Service Unavailable
+exit 1
+--- run 2: detailed
+[2026-12-03T09:00:05Z INFO  nice_client] Nice Client v3.4.9-dev started in Detailed mode, using CPU with 1 threads.
+[2026-12-03T09:00:05Z WARN  nice_common::client_api_async] Server error (503 Service Unavailable {"error":"service_unavailable","message":"No claimable field is available right now: every candidate is held by another client. Retry shortly."}), retrying in 1 seconds... (attempt 1/3)
+[2026-12-03T09:00:06Z WARN  nice_common::client_api_async] Server error (503 Service Unavailable {"error":"service_unavailable","message":"No claimable field is available right now: every candidate is held by another client. Retry shortly."}), retrying in 2 seconds... (attempt 2/3)
+Error: Server error after 3 attempts: 503 Service Unavailable
+exit 1
+--- run 3: detailed
+[2026-12-03T09:00:08Z INFO  nice_client] Nice Client v3.4.9-dev started in Detailed mode, using CPU with 1 threads.
+[2026-12-03T09:00:08Z WARN  nice_common::client_api_async] Server error (503 Service Unavailable {"error":"service_unavailable","message":"No claimable field is available right now: every candidate is held by another client. Retry shortly."}), retrying in 1 seconds... (attempt 1/3)
+[2026-12-03T09:00:09Z WARN  nice_common::client_api_async] Server error (503 Service Unavailable {"error":"service_unavailable","message":"No claimable field is available right now: every candidate is held by another client. Retry shortly."}), retrying in 2 seconds... (attempt 2/3)
+Error: Server error after 3 attempts: 503 Service Unavailable
+exit 1
+--- run 4: niceonly
+[2026-12-03T09:00:11Z INFO  nice_client] Nice Client v3.4.9-dev started in Nice-only mode, using CPU with 1 threads.
+[2026-12-03T09:00:11Z INFO  nice_client] Acquired claim:  1, Base 17
+[2026-12-03T09:00:11Z INFO  nice_client] ✓ Processed 5.00e2 numbers in 0.02s (3.24e4 numbers/sec)
+exit 0
+--- run 5: niceonly
+[2026-12-03T09:00:11Z INFO  nice_client] Nice Client v3.4.9-dev started in Nice-only mode, using CPU with 1 threads.
+[2026-12-03T09:00:11Z INFO  nice_client] Acquired claim:  2, Base 17
+[2026-12-03T09:00:11Z INFO  nice_client] ✓ Processed 5.00e2 numbers in 0.02s (3.23e4 numbers/sec)
+exit 0
+--- run 6: niceonly
+[2026-12-03T09:00:11Z INFO  nice_client] Nice Client v3.4.9-dev started in Nice-only mode, using CPU with 1 threads.
+[2026-12-03T09:00:11Z INFO  nice_client] Acquired claim:  3, Base 17
+[2026-12-03T09:00:11Z INFO  nice_client] ✓ Processed 5.00e2 numbers in 0.02s (3.25e4 numbers/sec)
+exit 0
+--- run 7: detailed
+[2026-12-03T09:00:12Z INFO  nice_client] Nice Client v3.4.9-dev started in Detailed mode, using CPU with 1 threads.
+[2026-12-03T09:00:12Z WARN  nice_common::client_api_async] Server error (503 Service Unavailable {"error":"service_unavailable","message":"No claimable field is available right now: every candidate is held by another client. Retry shortly."}), retrying in 1 seconds... (attempt 1/3)
+[2026-12-03T09:00:13Z WARN  nice_common::client_api_async] Server error (503 Service Unavailable {"error":"service_unavailable","message":"No claimable field is available right now: every candidate is held by another client. Retry shortly."}), retrying in 2 seconds... (attempt 2/3)
+Error: Server error after 3 attempts: 503 Service Unavailable
+exit 1
+--- run 8: niceonly
+[2026-12-03T09:00:15Z INFO  nice_client] Nice Client v3.4.9-dev started in Nice-only mode, using CPU with 1 threads.
+[2026-12-03T09:00:15Z INFO  nice_client] Acquired claim:  4, Base 17
+[2026-12-03T09:00:15Z INFO  nice_client] ✓ Processed 5.00e2 numbers in 0.02s (3.25e4 numbers/sec)
+exit 0
+--- run 9: detailed
+[2026-12-03T09:00:15Z INFO  nice_client] Nice Client v3.4.9-dev started in Detailed mode, using CPU with 1 threads.
+[2026-12-03T09:00:15Z INFO  nice_client] Acquired claim:  5, Base 17
+[2026-12-03T09:00:15Z INFO  nice_client] ✓ Processed 5.00e2 numbers in 0.00s (1.82e5 numbers/sec)
+exit 0
+--- run 10: niceonly
+[2026-12-03T09:00:15Z INFO  nice_client] Nice Client v3.4.9-dev started in Nice-only mode, using CPU with 1 threads.
+[2026-12-03T09:00:15Z INFO  nice_client] Acquired claim:  6, Base 17
+[2026-12-03T09:00:15Z INFO  nice_client] ✓ Processed 5.00e2 numbers in 0.02s (3.22e4 numbers/sec)
+exit 0
+--- run 11: detailed
+[2026-12-03T09:00:15Z INFO  nice_client] Nice Client v3.4.9-dev started in Detailed mode, using CPU with 1 threads.
+[2026-12-03T09:00:15Z INFO  nice_client] Acquired claim:  7, Base 17
+[2026-12-03T09:00:15Z INFO  nice_client] ✓ Processed 5.00e2 numbers in 0.00s (1.82e5 numbers/sec)
+exit 0
