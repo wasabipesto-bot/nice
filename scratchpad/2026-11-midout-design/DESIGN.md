@@ -910,8 +910,12 @@ base, lock its fields, then delete; the second review's finding).
   `G2/PRS/STATE2.md`, director's section of 08:31 UTC): the device-parity workflow passed in both jobs, lavapipe on
   Linux and Metal on GitHub's macOS runner, on the five base-64 device branches: 03 `9198fda7` (run 47056228964),
   04 `0179e8db` (47056233172), 05 `f2a2eaa9` (47060158129), 06 `90294af1` (47060183640), 07 `cfa452c1`
-  (47064194883). **At `dd8d9188`** both workflows (47069528470, 47069532984) and the parity workflow on the wide
-  branches 16–20 were dispatched at 08:45 UTC on 2026-12-03; their results are not in as this is written.
+  (47064194883). **The wide branches and `dd8d9188`** (dispatched 08:45–10:05 UTC on 2026-12-03, each macOS job
+  that never got a runner rerun once): the parity workflow passed in both jobs on 16 `e1ddddc9` (run 47069569566),
+  17 `b8a2d4d6` (47069597063), 18 `11f2a5c2` (47074882445) and 20 `b226f8d7` (47082509332; its tree is `dd8d9188`'s:
+  Metal 31 minutes, lavapipe 21); on 19 `330cb38b` (47074911559) the lavapipe job passed and the Metal job never got
+  a macOS runner in two attempts. On `dd8d9188` itself (47069528470, 47069532984) every job passed except the Metal
+  job and `Build macOS-x86_64`, which never got a runner in two attempts; `Build macOS-aarch64` passed there.
 
 **The server's tests** (real PostgreSQL, skipped unless `NICE_TEST_DATABASE_URL` is set; CI has no database, so they
 run by hand; all pass at `02b1916a`, `f5a82640` and `dd8d9188`; how to run them is in the operator's notes since
@@ -1187,9 +1191,10 @@ removed) [measured by `git diff --stat`].
   macOS-x86_64` was cancelled by GitHub on every attempt; at `caec0a8a` every job passed except the two macOS jobs,
   cancelled for lack of runners; at `f5a82640` every job passed except the Metal job and the macOS-aarch64 build,
   cancelled for runner capacity. The parity workflow passed in both jobs, Metal included, on the five base-64 device
-  branches 03–07 of the series. On `dd8d9188` and on the wide branches 16–20 the runs were dispatched at 08:45 UTC
-  on 2026-12-03 and are not in yet; the wide path's Metal coverage is so far the test step run by hand on an Apple
-  M4 at branch 20 (§8).
+  branches 03–07 of the series. On the wide branches it passed in both jobs on 16, 17, 18 and 20 (the last has the head's
+  tree, so the final code has passed lavapipe and Metal on GitHub's runners); on 19 only the Metal job is missing
+  (no macOS runner in two attempts). On `dd8d9188` itself the Metal job and `Build macOS-x86_64` never got a runner
+  in two attempts; everything else passed (§8).
 - **No pull request is open.** The twenty review branches are on the fork (§11); none is opened, by your
   instruction.
 - **The Vulkan client can crash at a normal end, in NVIDIA's driver** (§8): on the RTX 3060 with driver 550.163.01,

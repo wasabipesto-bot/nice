@@ -59,7 +59,7 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
   client's timeout; its retry was answered "already recorded", one submission on the server, as designed). Its counts equal those of
   the RTX 3060's CUDA run of the same field (p6r18). The device tests on Metal: run `p3m20c` at the last branch of the series.
 - CPU and lint (run `p6b18`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 306 passed, 0 failed, 9 ignored in 8 binaries; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. `cargo test --release -p nice_client --features gpu,midout-fault`: 50 passed, 0 failed. On the same `common/` as this branch (run `p3b18`): `cargo test --release -p nice_common --features gpu --lib`: 314 passed, 0 failed, 77 ignored; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
-- The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it has not run on this branch yet (it runs when the branch is pushed).
+- The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; on this branch both jobs passed (run 47074882445 on the fork, 2026-12-03; the Metal job on its second attempt, the first never got a macOS runner).
 - Not yet run at 64 lanes.
 
 ### Not in this PR

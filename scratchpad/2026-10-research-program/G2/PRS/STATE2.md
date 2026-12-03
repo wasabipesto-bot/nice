@@ -752,3 +752,22 @@ Metal on macOS) passed on every one; GitHub's macOS runners were available this 
 | prs3/midout-07-bench | cfa452c1 | 47064194883 | success (lavapipe, Metal) |
 
 The five descriptions carry the run ids.
+
+## DIRECTOR, 2026-12-03 11:20 UTC: branches 13–20 pushed; parity on the wide branches; CI on the final head
+
+Pushed by me at 08:45 UTC after verification (chain; tree of 20 equal to `dd8d9188`; 13–20 differ from their
+predecessors by exactly the fix's three files; scan clean). Parity workflow dispatched two at a time; each macOS
+job that never got a runner was rerun once.
+
+| branch | commit | run | lavapipe | Metal |
+|---|---|---|---|---|
+| prs3/midout-16-wide-slice | e1ddddc9 | 47069569566 | passed | passed (second attempt) |
+| prs3/midout-17-wide-lint | b8a2d4d6 | 47069597063 | passed | passed |
+| prs3/midout-18-wide-field | 11f2a5c2 | 47074882445 | passed | passed (second attempt) |
+| prs3/midout-19-wide-bench | 330cb38b | 47074911559 | passed | no macOS runner in two attempts |
+| prs3/midout-20-audit-extras | b226f8d7 | 47082509332 | passed (21 min) | passed (31 min) |
+| dev/mo-server | dd8d9188 | 47069528470 | passed | no macOS runner in two attempts (same tree as branch 20) |
+
+Cross-platform workflow on `dd8d9188` (47069532984): every job passed except `Build macOS-x86_64` (no runner in
+two attempts; it passed at `f5a82640`; `Build macOS-aarch64` passed at `dd8d9188`). The descriptions of 16–20
+carry these results; the ten non-device descriptions now say the parity workflow was not dispatched on them.
