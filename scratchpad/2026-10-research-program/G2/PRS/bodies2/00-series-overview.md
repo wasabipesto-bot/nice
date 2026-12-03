@@ -24,12 +24,16 @@ range of n. The device search pairs a top and a bottom of each n, so it stays in
 GPU-library tests, both client builds. Device tests through CUDA and Vulkan: 03–07, 16–20. Database tests
 (`--workspace`, PostgreSQL; CI has none): 09–15. Real client, API and fields: 13, 14,
 18. Apple M4 (macOS 27.2, WGSL): the parity workflow's macOS tests at 07 and 20; real fields at 13 and 18, equal
-to the RTX 3060's. Stopped mid-field (13 times per runtime), the client ends by the
-signal; after a normal end NVIDIA's Vulkan driver may crash at exit (139), as with `main`'s client.
+to the RTX 3060's. AMD RX 9070 XT (Mesa RADV, Vulkan through wgpu, 64 lanes), with the series' final tree: the
+device tests named at 04, 05, 16 and 18, both benches (07, 19), and the real client (13) exchanging checks with an
+RTX 3060 through one API, 20 of 20 agreeing. Stopped mid-field (13 times per runtime), the client ends by the
+signal; after a normal end NVIDIA's Vulkan driver may crash at exit (139), as with `main`'s client; on RADV a
+normal end gave 0.
 
-**Not run anywhere:** 64 lanes (requested on the maintainer's RX 9070 XT);
-the fork's parity workflow on these branches (it runs when they are pushed); CubeCL's MSL compiler
-(`cubecl-metal`); execution on Windows.
+The fork's parity workflow (lavapipe on Linux, Metal on macOS) passed in both jobs on nine of the ten device
+branches, the last among them; on 19 its Metal job never got a runner.
+
+**Not run anywhere:** CubeCL's MSL compiler (`cubecl-metal`); execution on Windows.
 
 **A merge must not:** apply `schema/migrations/2026-12-02_midout.sql` to production before the schema has been
 reviewed; insert fields (`scripts/insert_midout_fields.rs`) before the field definition is agreed (bases 64 and

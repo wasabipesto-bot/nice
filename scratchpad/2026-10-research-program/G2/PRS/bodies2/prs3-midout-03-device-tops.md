@@ -43,7 +43,9 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 - Device tests on the RTX 3060 (run `p5d03`, on this branch; test binaries built with `cubecl-cuda,midout-box-tests` and `cubecl-spirv,midout-box-tests`): `cubecl_midout_device_tops_equal_host` passes through CUDA (4 s) and through Vulkan (3 s): on slices 712012851, 712012850 and 712012915 the device's tops equal the host's (238,813, 238,872 and 239,016 tops). Both test binaries exited 0.
 - CPU and lint (run `p5b03`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 261 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 293 passed, 0 failed, 67 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; on this branch both jobs passed (run 47056228964 on the fork, 2026-12-03).
-- Not yet run at 64 lanes.
+- At 64 lanes: this branch's device test was not run there, since the next branch replaces it. The slice tests
+  that replace it, which compare device and host tops on every slice, passed at 64 lanes on an AMD RX 9070 XT (see
+  the next two descriptions).
 
 ### Not in this PR
 

@@ -99,8 +99,10 @@ join, **×4.79** (2026-11-19, trunk `66259bb0`); the cleaned code on 2026-11-25 
 (×4.1) and Apple M4 through Metal 12.9 fs (×3.9), against scaled baselines; GTX 1060 3 GB 8.77 fs. Exact on every
 device. Base 65, which production has no join for: 3.29 fs on the 3080 (2026-11-20), 3.12 on the RX 9070 XT
 (2026-11-19), on an RTX 3060 6.02 through CUDA and 5.76 through Vulkan (2026-11-28; the checks added on 2026-11-29
-cost about 1 % more through CUDA and nothing measurable through Vulkan, §9). Nothing written since 2026-11-25 has
-run on the RX 9070 XT (§10). The real `midout` client has searched base-64 fields on the RTX 3060 and the M4 against
+cost about 1 % more through CUDA and nothing measurable through Vulkan, §9). On 2026-12-03 the head `dd8d9188` ran
+on the RX 9070 XT at 64 lanes: every device test of the run passed, base 64 took 0.963 fs per admissible n through
+the real client and base 65 2.029 fs (one field), and twenty fields exchanged with an RTX 3060 through the server
+agreed counter for counter (§8, §9). The real `midout` client has searched base-64 fields on the RTX 3060 and the M4 against
 the development server (§6.11); the server side has run end to end on one machine with the CPU reference in place of
 a card, and the client binary against it on the RTX 3060, the GTX 1060 and the M4, with every check agreeing, and
 again at `02b1916a` on the RTX 3060 with the same counts (§8).
@@ -385,7 +387,7 @@ through CUDA and Vulkan, M4]:
   8.1 times at base 65 on average [measured].
 
 **What each catches** [measured by fault injection, `audit.rs`, on CUDA at 32 lanes, lavapipe at 8, and at 64 lanes
-on the RX 9070 XT up to 2026-11-25]: a dropped main kernel ("job instances done: 0, want 8064"), dropped tops, a
+on the RX 9070 XT up to 2026-11-25 and again at `dd8d9188` on 2026-12-03, §8]: a dropped main kernel ("job instances done: 0, want 8064"), dropped tops, a
 dropped probe per job (−0.21 % of survivors), a dropped parent, a failed allocation ("expansion ran 0 of 4096
 cubes"), a dropped shared-list build, a stop variable in the environment (now ignored), a lost record, a stale slab
 count, every cap overrun; since 2026-11-27 a split plane in each appending kernel (three pass the old counts),
@@ -880,7 +882,8 @@ base, lock its fields, then delete; the second review's finding).
   a wrapped telemetry counter passes with the clean outcome and a wrapped survivors counter fails; every slice of
   the small-base shapes with clipped range ends (1,976) passes the rerun's comparison on a production join (no entry
   came back clipped, so the clip rule's other direction rests on reading). From the audit, a group of 128 equals 128
-  groups of 1 and the CPU reference (420 slices, six seeds, `AUD2/AUDIT.md` §5; not rerun since). All pass through
+  groups of 1 and the CPU reference (420 slices, six seeds, `AUD2/AUDIT.md` §5; its test passed again at 64 lanes on
+2026-12-03, below). All pass through
   CUDA and Vulkan (RTX 3060) and Metal (M4) at `ed701d6d`, the middle-out code of `90d58d81`, and the brute-force
   test of bases 10–25 on a GTX 1060 [measured]. On 2026-12-01 (`7f210a01`) the wrap tests also assert that the word
   wrapped, the fault tests end with a clean run, and the transpose test runs once with the sampled check on; 19 of
@@ -1074,6 +1077,34 @@ eventeo and `~/claude/runs/` on the M4) [measured]:
   `web/` and `scripts/` before the fix (which changed only `client/` and one line of `Cargo.lock`) and stand by tree
   hash. Vulkan device-test processes still exit 139 after printing their passing result (the driver's crash).
 
+*At 64 lanes, at `dd8d9188`* (2026-12-03, card work 12:25–12:57 UTC, the RTX 3060's follow-up to 13:09; the RX 9070 XT
+on demoux, Mesa RADV 26.1.6, Vulkan through wgpu, SPIR-V, every device log reporting `W 64`; the server on eventeo;
+`…/G2/BUILD/NOTES-W4.md`, raw logs, tables and scripts in `…/G2/window_2026-12-03/`; the production API never
+contacted) [measured]. Every step passed; no test or check failed and nothing was repeated:
+
+- **Device tests, 20 of 20 runs passed**, one process each, every test binary exit 0. Base 64: `gpu_slices_equal_cpu`
+  on five slices (712012851, 270093339, 116403413, 0, 1073741823; two drawn from seed 20261203) without and with
+  shared lists, `cubecl_midout_check_rebuilds_the_survivors`, `accounts_faults_are_loud` (`F_PF_DROP` caught by the
+  sampled check), `field_parent_sharing_is_exact_and_loud`, the transpose, check-input, field-only and counter-wrap
+  tests, and `group128_equals_group1_and_cpu` (seed 20261203, field t 85019, slices 2688..2816: "128 slices' counts
+  and 8 lists n for n equal the CPU's", 374 s). Base 65 and the wide path: `wide_slices_equal_cpu` without and with
+  shared lists, `wide_faults_are_loud`, `wide_field_parent_sharing_is_exact_and_loud`, the four wide twins of the
+  defect tests, `cubecl_midout_wide_b10_sampled_nice_reported_once`, `wide_sampled_rerun_with_clipping_equals_cpu`.
+  Every fault was loud with the RTX 3060's messages through Vulkan, line for line with digits masked (13 tests, 0
+  differing lines; references at `f2a2eaa9` and `7f210a01`).
+- **Two cards through one server** (database `nice_smoke`, the API of `dd8d9188`; the RX 9070 XT's client through a
+  loopback forward): fields 12–21, canons of the RTX 3060 (CUDA), checked by the RX 9070 XT; fields 22–31, canons of
+  the RX 9070 XT, checked by the RTX 3060. **20 canons, 20 agreeing checks, 0 disagreeing**, every field at level 2,
+  survivors, checked and slices (4,096) equal between the cards in every row; the server's rows equal each client's
+  log. Jobs incremental and `--full` exit 0, reporting only field 1's check crafted by hand on 2026-12-02.
+- **Exit statuses on RADV:** a normal end 0; SIGTERM under `--repeat` 1.64 s after a recorded submission, and SIGTERM
+  8 s into a field, each ended by the signal (143) with both stop lines; no 139 in any run, and no core in the runs'
+  empty working directories (`core_pattern` `core`, `ulimit -c unlimited` requested; whether the hard limit allowed
+  cores was not recorded).
+- **A whole base-65 field** (77777, `midout_wide_bench --cpu-check`): survivors 69,601,522,205, checked
+  2,222,575,676, equal to the RTX 3060's; the sampled slice equal, the host waited 0.0 s; the warm-up field 13731's
+  counts equal to the card's run of 2026-11-25.
+
 Seconds per field through the real path are in §9.
 
 The runs without a card (the list before these) use the mode's loop with a test searcher, not the `nice_client`
@@ -1101,7 +1132,9 @@ it) in the same session.
 | RTX 3080 240 W, b65 | **3.468 fs** (×2.17 of b64's 1.600 in the same session) | none (production has no join above 64) | | 2026-11-19 10:21–10:33; five warm fields; sampled check off | slices n for n against the CPU reference incl. both range ends; whole small bases against brute force | `G2/build5l/raw/m4/` |
 | RTX 3080 240 W, b65, a day later | **3.290 fs** against 3.655 fs for the head of the day before (−10.0 %) | none | | 2026-11-20 09:41–09:57; head `10ddbf17` against `c2152084`, five warm fields, alternating, on a box 5 % slower than the one above; sampled check on (4 threads) | counts equal in every run; slices n for n incl. both range ends; wide fault test | `G2/build9w/raw/five_d/` |
 | RTX 3080 240 W, b64, a day later | 1.769 fs against 1.807 fs for `c2152084` (−2.1 %: device time equal; the threaded check no longer makes the host wait on this box) | | | 2026-11-20, same session | counts equal | `G2/build9w/raw/` |
-| RX 9070 XT, b65 | **3.12 fs** (two fields incl. warm-up; 3.02 the warm one) | none | | 2026-11-19 14:16; wide path untuned for this card (since fitted to it offline, not re-run: predicted 2.4–3.0 fs [judged]) | b40 and b65 slices at 64 lanes | `…/window_1119/w_65.log` |
+| RX 9070 XT, b65 | **3.12 fs** (two fields incl. warm-up; 3.02 the warm one) | none | | 2026-11-19 14:16; wide path untuned for this card (since fitted to it offline: predicted 2.4–3.0 fs [judged]; at `dd8d9188` 2.029 fs, two rows below) | b40 and b65 slices at 64 lanes | `…/window_1119/w_65.log` |
+| RX 9070 XT, b64, head `dd8d9188` | **0.963 fs** (20 fields through the real client: median 17.63 s, 17.45–18.39) | not measured | | 2026-12-03 12:36–12:43; RADV 26.1.6, 64 lanes, 2,819 MHz median, 303 W (680 of 700 samples ≥ 90 % busy); sampled check on; the desktop in use (load about 2–3) | every field equal to the RTX 3060's through the server, counter for counter; the device tests of §8 | `…/G2/window_2026-12-03/` |
+| RX 9070 XT, b65, head `dd8d9188` | **2.029 fs** (field 77777, 32.07 s; the warm-up field 13731 33.10 s) | none | | 2026-12-03 12:43–12:44; the same card and driver, 2,906 MHz, 304 W; `midout_wide_bench --cpu-check` | counts equal to the RTX 3060's; the sampled slice equal | `…/window_2026-12-03/demoux/out/s4_w65.log` |
 | RTX 3060, b65 | CUDA 6.30, 6.44 fs; Vulkan (SPIR-V) 6.32, 6.36 (trunk `66259bb0`: 6.98, 7.12 and 7.33, 7.25) | none | | 2026-11-26 05:49–08:00; head `f61cf79e`; field 77777 after a warm-up; sampled check off; quiet host | counts equal in every run and to the RX 9070 XT's of 2026-11-25 | `…/B65/runs/`, `B65/RESULTS.md` |
 | RTX 3060, b65, reads batched | Vulkan (SPIR-V) quiet 6.191, 6.172 fs (6.381 before); six busy host threads **6.35** (14.25 before) | none | | 2026-11-26 08:03–09:19; `0b6e22e1` against `4fff25e7` | counts equal; wide tests and fault messages identical through CUDA, WGSL, SPIR-V | `…/B65/runs/reads-*`, `B65/READS-RESULTS.md` |
 | RTX 3060, b64 and b65, code of 2026-11-28 | CUDA: b64 3.294 fs (mean of 5), b65 **6.019, 6.021**; Vulkan (SPIR-V): b64 3.265 (mean of 5), b65 **5.759, 5.759** (at `0b6e22e1` on 2026-11-27: b65 6.427, 6.424 and 6.201, 6.202) | none | | 2026-11-28 05:52–09:34; `6abf5743` (the kernels and drivers of `23823929`; 16 slices per group); field 77777 after a warm-up; sampled check off; quiet host | counts equal to every earlier run; the device tests through CUDA and Vulkan; on the M4 a b65 field with the sampled check | `…/B65/runs/hooks/`, `B65/HOOKS-NOTES.md`, `B65/LEVERS-RESULTS.md` |
@@ -1125,6 +1158,8 @@ CPU check on, the client's "searched in"; 2^57 n a field) [measured, 2026-12-02,
 | CUDA, RTX 3060 | branches 13 `4954442a`, 14 `e7c1d43f` (2026-12-03) | 2 | 67.24 s, 65.99 s | the first field of each process (kernel compile included); other builds on the host | `G2/PRS/STATE2.md` runner 6, `p6r13`, `p6r14` |
 | Vulkan (SPIR-V), RTX 3060 | the same | 2 | 61.47 s, 60.83 s | the same | same |
 | Metal (wgpu, WGSL), M4 | branch 13 `4954442a` (2026-12-03) | 2 | 242.22 s, 234.68 s | macOS 27.2; API on eventeo over a forwarded port | same, `p6c13` |
+| Vulkan (SPIR-V), RX 9070 XT, 64 lanes | `dd8d9188` (2026-12-03) | 20 | **17.63 s** (17.45–18.39; the first 18.39) | RADV 26.1.6, 2,819 MHz, 303 W; API on eventeo over a loopback forward; the desktop in use | `…/G2/BUILD/NOTES-W4.md` |
+| CUDA, RTX 3060 | `dd8d9188` (2026-12-03) | the same 20 | 59.1–63.5 s | the other card's checks and canons | same |
 
 The real path is as fast as the bench: it overlaps the next claim and the previous submission with the search. The
 2 % at `02b1916a` is put down to the loaded host (the sampled check shares its cores) [judged; no bench was run
@@ -1132,6 +1167,23 @@ beside it]. The first field of a process includes the kernel compile. Claim and 
 API's log at `ad3dbac6`. Through the pull-request branches against the development server (not the server):
 field 77777 67.9 s through CUDA and 77778 62.0 s through Vulkan at branch 11; two base-65 fields 98.4 s and 91.0 s
 at branch 18 (`G2/PRS/STATE.md`; one field per backend).
+
+**Slices per group on the RX 9070 XT** [measured, 2026-12-03 12:44–12:57 UTC, `dd8d9188`, RADV 26.1.6, 64 lanes;
+`…/G2/window_2026-12-03/step5_table.md`]: `midout_bench`, base 64, the sampled check on as on the route, fields
+13107 and 131072 after a warm-up (4095, dropped), one process per run, two rounds; "busy" is ten spinning `sh` loops
+on the host; the desktop in use for every run. Fs per admissible n:
+
+| host | group | round 1 | round 2 | mean | against 128 | sclk MHz / W (samples ≥ 90 % busy), rounds 1, 2 |
+|---|---|---|---|---|---|---|
+| quiet | 16 | 1.1355 | 1.0088 | 1.0721 | 1.100 | 2886/300 (22 such samples), 2829/304 |
+| quiet | 128 | 0.9894 | 0.9607 | 0.9750 | 1.000 | 2804/303, 2798/303 |
+| quiet | 256 | 0.9731 | 0.9735 | 0.9733 | 0.998 | 2800/304, 2792/304 |
+| ten busy threads | 16 | 1.2635 | 1.3086 | 1.2860 | 1.076 | 2553/226, 2801/272 |
+| ten busy threads | 128 | 1.1729 | 1.2167 | 1.1948 | 1.000 | 2816/296, 2836/300 |
+| ten busy threads | 256 | 1.1301 | 1.0880 | 1.1091 | 0.928 | 2828/302, 2827/302 |
+
+Quiet, 128 and 256 are equal within noise; with ten busy host threads 256 is about 7 % faster than 128. The first
+round's quiet group-16 run was mostly off the operating point. The choice between 128 and 256 is left open.
 
 **What the numbers mean for the choice of base** [judged from measured rates and the project's published odds model;
 table in `~/projects/nice/scratchpad/2026-10-research-program/YIELD/yield2.txt`, corrected 2026-11-28: an earlier
@@ -1144,7 +1196,9 @@ base 65 the other 27 % in 73 % of it** (about 150 days; on an RTX 3060 the split
 base 64 yields 7.3 times what base 65 does on the RX 9070 XT and 4.5 times on an RTX 3060. Base 68 costs 19 times
 more per unit of odds than base 65 and nothing after it is within reach. Consequences: base 64 runs first on every
 card; a percent gained on base 64's path buys 2.7 times the odds per day that a percent on the wide path does, and a
-percent gained on the wide path shortens the whole run 2.7 times as much as one on base 64's.
+percent gained on the wide path shortens the whole run 2.7 times as much as one on base 64's. (At `dd8d9188` on
+2026-12-03 the RX 9070 XT measured base 65 at 2.029 and base 64 at 0.963 fs per admissible n, nearer twice
+than three times; the split above has not been recomputed from these.)
 
 **A store the SPIR-V compiler dropped** [measured, 2026-11-29, `AUD2/FIXES-NOTES.md` S3]: the wide kernel stored one
 value into both common-digit masks in one block, and the SPIR-V module kept only the first (7 atomic stores at
@@ -1174,7 +1228,8 @@ removed) [measured by `git diff --stat`].
 - **The server has met one machine's clients for about two hours at `ad3dbac6`, and for half an hour at `02b1916a`**
   (§8: four backends then; at `02b1916a` the RTX 3060 alone, through CUDA and Vulkan), and since then for single
   fields and stop tests on the series and at `dd8d9188` (§8: the RTX 3060 and the M4, each against its own local
-  server). Not tried: many clients, runs of days, a restart of
+  server), and on 2026-12-03 two machines' cards through one server, 20 fields between 12:36 and 13:09 UTC (§8:
+  the RX 9070 XT and the RTX 3060). Not tried: many clients, runs of days, a restart of
   the database (only a 41 s stop), credit with real clients past the 10,000-submission margin, a second search of a
   field by the server's own choice (checks arise only by accident). By reading the client [judged]: a searched
   field's result is held in memory only, so a crash or a server down for over an hour loses it and the field is
@@ -1200,24 +1255,17 @@ removed) [measured by `git diff --stat`].
 - **The Vulkan client can crash at a normal end, in NVIDIA's driver** (§8): on the RTX 3060 with driver 550.163.01,
   1–2 normal ends in 10 when the machine is quiet and up to 10 in 10 under load end with status 139 after the field
   is recorded; `main`'s client shows the same crash (1 in 10). Nothing is lost, but a supervisor sees a crash. Not
-  seen through CUDA; not tried on other drivers. Stops no longer crash since `dd8d9188`.
-- **The 64-lane run is planned and waits for your card** (`G2/WINDOW4-PLAN.md`: about two hours on the RX 9070 XT,
-  the claims it needs already banked on eventeo). It will show whether base 64 and base 65 are exact at 64 lanes at
-  the head, and whether the real client on that card and on the RTX 3060 agree field for field through
-  the real server in both directions (a 64-lane AMD result compared by the server with a 32-lane NVIDIA one).
-- **Nothing has run at 64 lanes since 2026-11-25** (the RX 9070 XT last ran `66305ada`): not the batched wide reads,
-  the wide shared parents and tops list, the per-lane counts, the group of 128, nor the checks of 2026-11-29; the
-  64-lane builds have only been compiled (forced widths, the lint's dump), the emulation build not even that. A run
-  on that card must cover `AUD2/AUDIT.md` §6 (slice parity with and without shared lists on both paths, the check's
-  probe test, the fault tests with the emulation, the group-128 tests, the brute-force test, a base-65 field with
-  the sampled check) and the tests added on 2026-11-29 (§8) [judged]. Open on that card: **base 65 has no result
-  since the wide path was fitted to it** (2026-11-20, offline: 120 registers, 21.4 KB of shared memory, 12 waves per
-  SIMD instead of 192, 23.7 KB and 8; predicted 2.4–3.0 fs from 3.02 [judged]; on 2026-11-25, with the desktop in
-  use, the card ran at half clock, 4.8–4.9 fs), and **base 64 lost 6–10 %** in that session. Likely causes [measured
-  on an RTX 3060, inferred for that card]: the wide driver's 29,600 blocking reads per base-65 field (fixed in
-  `0b6e22e1`: 14.25 → 6.35 fs under a busy host, `B65/READS-RESULTS.md`), and the pause between groups (§6.12), a
-  3.3 times larger share of that card's shorter slices. **Whether it wants 128 or 256 slices per group is
-  unmeasured.**
+  seen through CUDA. On RADV (RX 9070 XT, Mesa 26.1.6, 2026-12-03) one normal end gave 0 and two stops 143, no 139
+  (§8); three runs, not a rate. Stops no longer crash since `dd8d9188`.
+- **At 64 lanes, what the run of 2026-12-03 left out** (§8; the RX 9070 XT at `dd8d9188`, where every step passed):
+  the brute-force tests (`wide_whole_small_bases_vs_brute_force`), the 485-against-496 tests on both paths, the
+  tier-(b) tests other than the check rebuild and the base-10 nice number, the lint's dumps on that card, base 65
+  through the real client, and the benches' other options (`MIDOUT_STOP`, `--narrow`, `--pf-digits`,
+  `--host-tops`). One card and one driver (RADV 26.1.6), the desktop in use. **Base 65 there** is one field
+  (2.029 fs at 2,906 MHz), below the offline fit's prediction of 2.4–3.0 fs [judged then]; base 64 0.963 fs
+  through the real client, 0.975 in the bench at 128 per group (§9), against 0.99 on 2026-11-19 and 1.063 on
+  2026-11-25. **128 or 256 slices per group on that card is measured and not chosen** (§9: equal on a quiet host,
+  256 about 7 % faster with ten busy host threads); the route uses 128.
 - **What the checks of 2026-11-29 leave uncovered** (§4; `AUD2/FIXES-NOTES.md`): a transpose bit stored at a wrong
   position or a false common digit from correct registers (sampled check only; a weighted count would see the first,
   estimated at another 1–3 % through CUDA [judged], not built); a miscompile of the check's hits variant alone, and
@@ -1404,5 +1452,5 @@ can be a nice number's. *Canon*: a field's first accepted submission. *Check*: a
 their review, the per-lane counts, the pause between groups); `LINT/NOTES.md`; `AUD2/` (the audit of 2026-11-29, its
 fixes, their review, brute force at bases 64 and 65); `G2/PROPOSAL-B.md`, `G2/BUILD-B.md` and `G2/BUILD/` (the
 server's specification, plan and build notes, its reviews and soundness pass, the card runs); `G2/PRS/` (the cut for
-review: `STATE.md`, the drafted bodies); `G2/WINDOW4-PLAN.md` (the 64-lane run); and `EXPERIMENTS.md` for every
+review: `STATE.md`, the drafted bodies); `G2/WINDOW4-PLAN.md` and `G2/BUILD/NOTES-W4.md` (the 64-lane run of 2026-12-03 and its record); and `EXPERIMENTS.md` for every
 number with its raw data.

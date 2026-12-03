@@ -70,6 +70,28 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
   nice number; field 2 (t 1): 234.68 s, survivors 48,153,982,105, checked 1,382,847,834, 4,096 slices, none. The
   server recorded both as canon (submissions 1 and 2). These are the counts
   the RTX 3060 gave for the same two fields (p6r13). The device tests on Metal: run `p5m07` at the bench's branch (07) and `p3m20c` at the last.
+- AMD RX 9070 XT at 64 lanes (Mesa RADV 26.1.6, Vulkan through wgpu, SPIR-V), 2026-12-03, with the series' final
+  tree, not this branch's commit (the client's code differs from this branch's only in its help text):
+  `nice_client midout` against a `nice_api` and PostgreSQL on another Linux machine, reached through a loopback
+  forward, beside an RTX 3060 client (CUDA) on the same server. Twenty base-64 fields, each searched by both
+  cards: ten RTX 3060 canons checked by the RX 9070 XT and ten RX 9070 XT canons checked by the RTX 3060. All 20
+  checks agree with their canons counter for counter (survivors, checked, 4,096 slices), none disagrees, and the
+  server's rows equal the client's log. On the RX 9070 XT a field took 17.63 s median (17.45–18.39 s over its
+  20; 0.963 fs per admissible n) at 2,819 MHz median and 303 W; the RTX 3060 took 59.1–63.5 s on the same fields.
+  Exit statuses on RADV: 0 at a normal end; after SIGTERM, under `--repeat` 1.64 s after a recorded submission and
+  without it 8 s into a field, ended by the signal (143) with both stop lines last; no 139, no core file. Then
+  `nice_jobs`, incremental and `--full`: exit 0.
+- Slices per group on that card (the route's 128 against 16 and 256): `midout_bench`, base 64, the sampled CPU
+  check on as on the route, fields 13107 and 131072 after a warm-up, one process per run, two rounds; "busy" is ten
+  spinning shell loops on the host, whose desktop was in use throughout. Fs per admissible n, mean of the two
+  rounds (relative to 128):
+
+  | host | 16 | 128 | 256 |
+  |---|---|---|---|
+  | quiet | 1.0721 (1.100) | 0.9750 | 0.9733 (0.998) |
+  | ten busy threads | 1.2860 (1.076) | 1.1948 | 1.1091 (0.928) |
+
+  The quiet group-16 run of the first round (1.1355) was mostly off the card's operating point.
 - Database: CI has no database and never runs `nice_api`'s or `nice_jobs`' tests. Run by hand (run `p3db13b`, on the same `api/`, `jobs/`, `common/` and `schema/` as this branch): PostgreSQL 17, a database built from this branch's `schema/schema.sql` (no error), then `NICE_TEST_DATABASE_URL=postgres://…/db cargo test --release --workspace`: 358 passed, 0 failed, 47 ignored in 11 binaries, no test skipped for want of a database; `cargo test --release -p nice_common --features database --test '*'`: 4 passed, 0 failed; the migration applies to main's schema without error, and the schema dumps of the two are equal.
 - CPU and lint (run `p6b13`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 301 passed, 0 failed, 9 ignored in 7 binaries; `cargo test --release -p nice_client --features gpu,midout-fault`: 47 passed, 0 failed; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. `cargo test --release -p nice_common --features gpu --lib`: 311 passed, 0 failed, 72 ignored (run `p3b13`, on the same `common/` as this branch). The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; it was not dispatched on this branch, which changes no device code; it passed on the device branches of this series (run ids in their descriptions).

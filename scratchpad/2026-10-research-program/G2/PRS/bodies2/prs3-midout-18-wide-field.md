@@ -60,7 +60,16 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
   the RTX 3060's CUDA run of the same field (p6r18). The device tests on Metal: run `p3m20c` at the last branch of the series.
 - CPU and lint (run `p6b18`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 306 passed, 0 failed, 9 ignored in 8 binaries; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. `cargo test --release -p nice_client --features gpu,midout-fault`: 50 passed, 0 failed. On the same `common/` as this branch (run `p3b18`): `cargo test --release -p nice_common --features gpu --lib`: 314 passed, 0 failed, 77 ignored; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; on this branch both jobs passed (run 47074882445 on the fork, 2026-12-03; the Metal job on its second attempt, the first never got a macOS runner).
-- Not yet run at 64 lanes.
+- At 64 lanes, on an AMD RX 9070 XT (Mesa RADV 26.1.6, Vulkan through wgpu, SPIR-V; every log reports plane
+  width 64), 2026-12-03, with the series' final tree, not this branch's commit (these tests are this branch's,
+  unchanged there). Each passes, and each test binary exited 0: `wide_slices_equal_cpu` with shared parents
+  (`MIDOUT_WIDE_SHARE=1`, 37 s); `wide_faults_are_loud` (13 s); `wide_field_parent_sharing_is_exact_and_loud`
+  (41 s); `wide_transpose_bit_defect_is_loud` (4 s); `wide_check_input_defect_is_loud` (28 s);
+  `wide_field_only_defect_is_loud` (27 s); `wide_counter_wrap_is_loud_for_survivors_only` (3 s);
+  `cubecl_midout_wide_b10_sampled_nice_reported_once` (1 s); `wide_sampled_rerun_with_clipping_equals_cpu` (61 s).
+  Every fault is loud with the same messages as on the RTX 3060 through Vulkan, line for line with the digits
+  masked. Not run there: `wide_field_485_equals_496_slice_by_slice`, `wide_whole_small_bases_vs_brute_force`, the
+  real client at base 65. A whole base-65 field at 64 lanes is in the next description.
 
 ### Not in this PR
 

@@ -3,8 +3,8 @@
 Twentieth and last of the middle-out series (stacked on the wide bench). This pull request adds tests behind the
 feature `midout-box-tests` (in no default or umbrella set): the long CUDA audits and the memory tests; and it
 makes `just lint` (CI's lint job) compile every test of that feature, so that they cannot stop compiling
-unseen. CI still never runs them. No production code changes. The maintainer can
-decline it without losing anything the other pull requests need.
+unseen. CI still never runs them. No production code changes. It can be declined
+without losing anything the other pull requests need.
 
 ### What it changes
 
@@ -28,7 +28,8 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060 and on an Apple M4 (
 - Metal: on the Apple M4 the first macOS step of the parity workflow, `cargo test --release --features cubecl -p nice_common -- --ignored --nocapture` (wgpu → Metal, WGSL) (run `p3m20c` on the M4, macOS 27.2, on the same `common/` as this branch): 52 passed, 0 failed in 7 binaries, 174 s after a 140 s build; device "Apple M4 (Metal, wgpu<wgsl>)". CubeCL's MSL compiler (`cubecl-metal`) was not run.
 - CPU and lint (run `p6b20`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 306 passed, 0 failed, 9 ignored in 8 binaries; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. On the same `common/` as this branch (run `p3b20`): `cargo test --release -p nice_common --features gpu --lib`: 314 passed, 0 failed, 77 ignored; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean; clippy `-D warnings` on the examples with `cubecl,midout-bench` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; on this branch both jobs passed (run 47082509332 on the fork, 2026-12-03).
-- Not yet run at 64 lanes.
+- At 64 lanes: the long audits this branch adds were not run. This branch's tree is the series' final tree, whose
+  runs on an AMD RX 9070 XT at 64 lanes are given in the descriptions of the branches that add those tests.
 
 ### Not in this PR
 

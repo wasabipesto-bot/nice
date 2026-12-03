@@ -24,7 +24,8 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 - The workflow's WGSL lint step as written on this branch (run `p3w17b`, on the same `common/` as this branch): the `wgsl_dump_for_lint` tests it names on the RTX 3060 through Vulkan, then its own `wgsl-lint.py` command, on this branch: the three dump tests pass; the lint reads 61 shaders, every kernel the step requires is among them (exit 0), and it flags 0 sites. (This machine runs the dumps through Vulkan on the card, where CI uses lavapipe.)
 - CPU and lint (run `p6b17`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 306 passed, 0 failed, 9 ignored in 8 binaries; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`. On the same `common/` as this branch (run `p3b17`): `cargo test --release -p nice_common --features gpu --lib`: 314 passed, 0 failed, 74 ignored; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; on this branch both jobs passed (run 47069597063 on the fork, 2026-12-03).
-- Not yet run at 64 lanes.
+- At 64 lanes: `wgsl_dump_for_lint` was not run on a 64-lane device; the wide path's run at 64 lanes is in the
+  previous description and the next two.
 
 ### Not in this PR
 

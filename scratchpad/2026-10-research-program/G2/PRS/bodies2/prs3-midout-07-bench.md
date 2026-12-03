@@ -29,7 +29,11 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060 and on an Apple M4 (
 - Metal: on the Apple M4 the first macOS step of the parity workflow, `cargo test --release --features cubecl -p nice_common -- --ignored --nocapture` (wgpu → Metal, WGSL) (run `p5m07` on the M4, macOS 27.2, on this branch): 47 passed, 0 failed in 5 binaries, 150 s after a 124 s build; device "Apple M4 (Metal, wgpu<wgsl>)". CubeCL's MSL compiler (`cubecl-metal`) was not run.
 - CPU and lint (run `p5b07`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 261 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 294 passed, 0 failed, 72 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean; clippy `-D warnings` on the examples with `cubecl,midout-bench` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; on this branch both jobs passed (run 47064194883 on the fork, 2026-12-03).
-- Not yet run at 64 lanes.
+- At 64 lanes, on an AMD RX 9070 XT (Mesa RADV 26.1.6, Vulkan through wgpu, SPIR-V), 2026-12-03, built from the
+  series' final tree, not from this branch's commit: `midout_bench` with the sampled CPU check, base-64 fields
+  13107 and 131072 after a warm-up field, at `--group` 16, 128 and 256, two rounds, twelve processes, every one
+  exit 0. Its times are in the client mode's description, beside the route's group size.
+  `cubecl_midout_timing_stop_is_refused` was not run there.
 
 ### Not in this PR
 

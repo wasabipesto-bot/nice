@@ -59,7 +59,19 @@ On one Linux x86_64 machine (Rust 1.100.0) with an RTX 3060.
 - Device tests on the RTX 3060 (run `p5d05`, on this branch; test binaries built with `cubecl-cuda,midout-box-tests` and `cubecl-spirv,midout-box-tests`). Each passes through CUDA and through Vulkan (time CUDA / Vulkan): `cubecl_midout_slice_part_equals_cpu`, `cubecl_midout_shared_parents_slice_part_equals_cpu`, `cubecl_midout_check_rebuilds_the_survivors`, `cubecl_midout_faults_are_loud` (126 s / 123 s for the four); `field_parent_sharing_is_exact_and_loud` (30 s / 29 s); `gpu_slices_equal_cpu` (41 s / 38 s); `field_only_defect_is_loud` (41 s / 41 s); `check_input_defect_is_loud` (43 s / 43 s); `transpose_bit_defect_is_loud` (12 s / 9 s); `counter_wrap_is_loud_for_survivors_only` (8 s / 5 s); `accounts_faults_are_loud` (19 s / 18 s); `field_485_equals_496_slice_by_slice` (222 s / 230 s); `group128_equals_group1_and_cpu` (1,364 s / 1,265 s). Three Vulkan test binaries (`field_only_defect_is_loud`, `check_input_defect_is_loud`, `accounts_faults_are_loud`) exited with status 139 after `test result: ok`: a crash at process exit that the Vulkan test binaries show on this machine in many runs, after every test has reported.
 - CPU and lint (run `p5b05`, on this branch): `just lint` passes; `cargo test --release` (default members: `nice_client`, `nice_common`): 261 passed, 0 failed, 9 ignored in 6 binaries; `cargo test --release -p nice_common --features gpu --lib`: 294 passed, 0 failed, 70 ignored; `nice_client` builds with `gpu` and with `gpu,cubecl-spirv`; clippy `-D warnings` on `nice_common` lib and tests with `cubecl-cuda,midout-box-tests` and with `cubecl-spirv` is clean. The test builds ran with LTO off.
 - The fork's GPU Device Parity workflow runs the ignored device tests on lavapipe and on Metal; on this branch both jobs passed (run 47060158129 on the fork, 2026-12-03).
-- Not yet run at 64 lanes.
+- At 64 lanes, on an AMD RX 9070 XT (Mesa RADV 26.1.6, Vulkan through wgpu, SPIR-V; every log reports plane
+  width 64), 2026-12-03. These runs were made with the series' final tree, not on this branch's commit; the tests
+  are this branch's, and the final tree's copies differ only in two `GpuOptions` fields that the bench adds
+  (`host_threads`, `device_tops`), set to device tops, this branch's only kind. Each passes, and each test binary
+  exited 0: `gpu_slices_equal_cpu` on five slices (712012851, 270093339, 116403413, 0, 1073741823) without and
+  with shared parents (42 s, 51 s); `field_parent_sharing_is_exact_and_loud` (15 s); `accounts_faults_are_loud`
+  (6 s); `transpose_bit_defect_is_loud` (4 s); `check_input_defect_is_loud` (10 s); `field_only_defect_is_loud`
+  (10 s); `counter_wrap_is_loud_for_survivors_only` (1 s); `cubecl_midout_check_rebuilds_the_survivors` (1 s);
+  `group128_equals_group1_and_cpu` (374 s: 128 slices' counts and 8 lists equal to the CPU's, n for n). Every
+  fault is loud with the same messages as this branch's Vulkan run on the RTX 3060 (`p5d05`), line for line with
+  the digits masked. Not run there: `cubecl_midout_slice_part_equals_cpu`,
+  `cubecl_midout_shared_parents_slice_part_equals_cpu`, `cubecl_midout_faults_are_loud`,
+  `field_485_equals_496_slice_by_slice`.
 
 ### Not in this PR
 
