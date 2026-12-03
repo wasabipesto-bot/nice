@@ -58,3 +58,12 @@ The decisions document as it stood with their notes on 2026-11-25 is kept as `DE
 | The server proposal `G2/PROPOSAL-B.md` (was `DECISIONS.md` §1) | "I have not read the \"G2/PROPOSAL-B\" and I will not have time to read it anytime soon. Assume the proposal is OK as is and build it. Confirm everything works end to end and then let me know when the full thing is production-quality and ready to release for review." | The explicit yes the proposal waited for. Built as written, every sub-decision at its stated default (§7, §9). Plan, definition of done and status: `G2/BUILD-B.md`. Nothing is deployed, no production database or API is touched, and no pull request is opened from this work until you say so: I report when it is ready for your review. |
 | A Lean proof of Dan's `conj7` (was `DECISIONS.md` item 6); how the build is paced; the RX 9070 XT (was item 4) | "Have agents work on the conjecture 7 lean proof and the full midout server+production branch continuously until complete, not just in the daily research cycles. At the end I'll grant you some time on demoux to test before wrapping." (2026-12-02, about 03:40 UTC) | Both run continuously: each stage's hand-back starts the next, and a two-hourly check in this session restarts anything that has stopped (`G2/BUILD-B.md`, `LEAN7/README.md`). The Lean proof is started on eventeo. The 64-lane test run waits for the window you will grant at the end; its runbook is `G2/WINDOW4-PLAN.md`. |
 
+
+## 2026-12-03, about 12:16 UTC: the window on demoux
+
+The user, verbatim: "You have lease on demoux for the next three hours, proceed with any work you need done there."
+
+What I did: took it as the window of `G2/WINDOW4-PLAN.md` (the 64-lane run of the finished midout build at
+`dd8d9188`). Lease counted from 12:16 UTC to 15:16 UTC; all work and the cleanup planned to end by 15:00. demoux is
+used only for the runbook; `/opt/nice` and the production client are not touched. The two-hourly task is
+re-enabled for the duration. This does not lift the hold on pull requests.
