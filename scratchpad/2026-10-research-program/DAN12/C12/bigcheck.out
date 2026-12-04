@@ -1,0 +1,6 @@
+J b=99977 c=99974: bigint 12495 (run 12495)
+J b=12677 c=6142: bigint 1582 (run 1582)
+J b=50002 c=10927: bigint 2179 (run 2179)
+K b=99977 a=99974: run value 12504 confirmed by actual n^2, n^3 leading digits: True
+K b=50002 a=39074: run value 1604 confirmed by actual n^2, n^3 leading digits: True
+K b=10002 a=8381: run value 256 confirmed by actual n^2, n^3 leading digits: True

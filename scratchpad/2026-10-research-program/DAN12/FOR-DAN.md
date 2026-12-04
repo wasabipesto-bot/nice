@@ -3,8 +3,8 @@
 For Dan Stoyell and his agent. Statements refer to `conjectures/README.md` and `conjectures/lean/` of
 danstoyell/nice_numbers_research at commit `7eb2feab`; the repository was read again at `68f8d8c` (2026-12-02),
 where conjectures 7 and 11 are marked proved by zeolite and checked in Lean. **What is new against that page:
-conjecture 10 and the existence form of conjecture 6 (written proofs), the counts that settle 8 and 9, and the
-accounting of conjecture 4.** Conjecture 7 was also proved here, independently, on the same day; that section is
+conjecture 10 and the existence form of conjecture 6 (written proofs), the counts that settle 8 and 9, the
+accounting of conjecture 4, and (added 2026-12-04) conjecture 12 checked in every base up to 100,000.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -27,8 +27,9 @@ of conjecture 6 is untouched.
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
+| 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs | not a proof for every base |
 
-The other five are untouched.
+The other four (2, 3, 5 and 11) are untouched; 11 is proved on your page.
 
 ## Conjecture 7: a second, independent proof (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
 
@@ -235,6 +236,43 @@ bases 12, 14, 18, 20 and 24 and the 7,617,937,806 sieve-passing roots at base 24
 exact counts, 68,478,897,012 and 33,288,397,862,502. All 55,428 level-0 and level-1 roots were re-verified with
 exact integers (`DAN12/C8/runs/`).
 
+## Conjecture 12: checked in every base up to 100,000 (`DAN12/C12/`)
+
+**Result (a computation, not a proof for every base).** In every base b ≤ 100,000 the only nice root made of u
+copies of a followed by v copies of c is 69 in base 10. Known before: bases ≤ 256, and 512 (D. Zelenskii).
+
+**The reduction that makes it cheap.** Write m = b − 1 and L = u + v.
+
+1. *Low end, exact.* n ≡ c(bᵛ − 1)/m (mod bᵛ), so the low v digits of n² and n³ depend on (c, v) only: they are
+   the carry sequences with coefficients c²(j + 1) and c³·C(j + 2, 2). Let J(c) be the largest v for which those
+   2v digits are distinct.
+2. *High end, forced.* n/bᴸ = a/m − δ with |δ| ≤ b⁻ᵘ, and bᵏ(a/m)² is at distance at least 1/m² from the integers,
+   so the first u − 3 digits of n² are those of (a/m)²; in the same way the first u − 4 digits of n³ are those of
+   (a/m)³. Let K(a) be the largest u for which these are distinct.
+3. A nice root needs v ≤ J(c) and u ≤ K(a), hence J(c) + K(a) ≥ L. Both are properties of a single digit and cost
+   about b^1.5 steps per base in all.
+
+**What the run shows.**
+
+- 30,157 words pass both ends and the digit-sum congruence and get an exact check, 144 of them above base 400,
+  the last at b = 99,532. None is nice except 69.
+- **Short runs are not where the difficulty is.** When one run is short the other is long, and a long run fails
+  at its own end. For a typical digit J and K are of order √b.
+- **The hard digits are those whose cube is nearly a simple fraction of m.** The extreme case is c³ ≡ −8 (mod m),
+  for example c = b − 3: in 439 of the 6,400 bases between 1,000 and 9,000 (all of them with b ≡ 1 mod 4)
+  J(b − 3) equals (b − 1)/8 − 2 or (b − 1)/8 − 2.5, which is 0.625·L, and K behaves the same. Also seen: c³ ≡ ±9
+  and 2c³ ≡ −27. In 2.5 % of the bases from 30,000 to 100,000 (6.6 % from 1,000 to 3,000) a pair a ≠ c of such
+  digits passes both ends (J + K up to 1.25·L); the digit-sum congruence removes most of them and the rest fall
+  only to the full check. So a proof for every base has to treat these families through the middle digits or a
+  collision between the two ends; two lemmas about single digits are not enough.
+
+**How it was checked.** The fast program (C, exact integer recurrences, 21 minutes on an Apple M4) agrees with a
+slow big-integer version on all 64,320 values of J at bases ≤ 400, and its candidates contain the slow version's
+survivors in every one of those bases. An independent second implementation reproduces max J, max K and the
+candidate list exactly at 27 bases between 454 and 99,532 (5 chosen, 22 random). Every candidate was checked for
+niceness by two independent programs. Not verified: at the other bases above 400 the candidate enumeration has
+one implementation.
+
 ## Conjecture 4 cannot deliver the payoff its text claims
 
 Even with δ = 1, the algorithm must write down about 10^32 pairs at base 100, because a pair passes on at most
@@ -290,4 +328,5 @@ the objects proved about or counted above.
   `native_decide`; we see no route to a kernel-checked proof of them.
 
 The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1).
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1).
+Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

@@ -1,5 +1,17 @@
 # Conjecture 12 (roots made of two constant runs): a reduction to the two ends, and a plan
 
+> **Correction, 2026-12-04 07:08 UTC, after the fast run (`NOTES.md`, `EXPERIMENTS.md` C12.1).** The reduction below stands
+> (re-derived by the engineer, and the forced digits were confirmed on 279 real words). **Lemmas A and B are
+> false**, and so is the sentence that max J is of the size √(b ln b): that holds for the median base only. Digits
+> whose cube is nearly a simple fraction of m = b − 1 are slow at both ends: for c³ ≡ −8 (mod m), for example
+> c = b − 3 in 439 of the 6,400 bases between 1,000 and 9,000 (all with b ≡ 1 mod 4), J(c) = (b − 1)/8 − 2 or − 2.5,
+> which is 0.625·L, and K the same. A pair a ≠ c of such digits passes both ends in 2.5–6.6 % of bases and is
+> removed only by the digit-sum congruence or the full check. **So the plan "two one-digit lemmas plus a
+> computation" cannot prove the conjecture**; a proof needs these families' middle digits or a collision between
+> the ends. By the kill criterion written below (the extreme digits are not small-denominator fractions of m),
+> **the proof is not attempted**. The result of this line is the reduction and the computation: every base
+> ≤ 100,000.
+
 Director's notes, 2026-12-04 06:09 UTC. Not a proof. One reduction (proved below), one probe, a plan with kill criteria.
 
 ## Statement

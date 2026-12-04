@@ -5,6 +5,42 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.1 Conjecture 12 of DAN12: no nice two-run root in any base ≤ 100,000 (2026-12-04 06:11–07:08 UTC; ivory and the Apple M4; `DAN12/C12/`)
+
+- **Result (a computation, not a proof for every base).** In every base b ≤ 100,000 the only nice root made of u
+  copies of a followed by v copies of c is 69 in base 10. Known before: bases ≤ 256, and 512.
+- **How.** One Opus engineer on `C12/BRIEF-FAST.md`: `halfblock.c` computes J(c) and K(a) of C12.0's reduction by
+  exact integer recurrences (no big integers), lists every (a, c, u) with u ≤ K(a), v = L − u ≤ J(c) that passes
+  the digit-sum congruence, and `exact.py` checks those with big integers. Run: `run.sh`, 100 chunks, 20 min 52 s
+  on the M4 with 8 threads (9,970 CPU-seconds); outputs `chunks/`, `all_cands.txt`, `NOTES.md`.
+- **Counts.** 30,157 candidates reach the exact check (30,013 at bases ≤ 400, 144 above, the last at b = 99,532);
+  only (b, a, c, u, v) = (10, 6, 9, 1, 1) is nice.
+
+| b | max J/L | max K/L | max (max J + max K)/L | max of max J/√(b ln b) |
+|---|---|---|---|---|
+| 10–99 | 0.950 | 0.950 | 1.900 | 0.90 |
+| 100–999 | 0.967 | 0.970 | 1.913 | 1.45 |
+| 1,000–9,999 | 0.719 | 0.657 | 1.294 | 4.11 |
+| 10,000–100,000 | 0.625 | 0.628 | 1.253 | 11.65 |
+
+- **My sketch was wrong in its plan** (the engineer's finding, confirmed by me): J(c) < L/2 fails. Digits whose
+  cube is nearly a simple fraction of m = b − 1 are slow: c³ ≡ −8 (c = b − 3 in 439 of the 6,400 bases between
+  1,000 and 9,000, all with b ≡ 1 mod 4: J = (b − 1)/8 − 2 or − 2.5, my own count), c³ ≡ ±9, 2c³ ≡ −27. Bases in
+  which some pair a ≠ c passes both ends: 105 of 1,600 (1,000–2,999), 251 of 5,600, 507 of 16,000, 1,388 of 56,001
+  (30,000–100,000). The median of max J/√(b ln b) stays near 0.9.
+- **Checks.** The engineer's: all 64,320 J(c) at bases ≤ 400 equal the big-integer probe's; the probe's 456
+  survivors are inside the candidate lists in every base ≤ 400; forced digits confirmed on 279 real words; J and K
+  against big-integer versions at 8 large bases. **Mine, with my own code (`verify_director.py`, outputs
+  `verify_p1.out`, `verify_p2*.out`):** every one of the 30,157 candidates re-checked for niceness (only 69); max
+  J, max K, their positions and the candidate list recomputed from the definitions at 27 bases between 454 and
+  99,532 (5 chosen for having candidates, 22 random), all equal to the run's.
+- **Not verified:** at the other bases above 400 the enumeration has one implementation (validated as above). The
+  engineer wrote two scratch files outside `C12/` by mistake and deleted them.
+- **Conclusion.** The kill criterion of the sketch is met for the proof (the extreme digits are not
+  small-denominator fractions of m, and pairs of them pass both ends): **no proof for every base is attempted.**
+  What stands: the reduction, and the conjecture in every base ≤ 100,000. Reaching 10⁶ would cost about 110 hours
+  of the M4 (cost ∝ B^2.5) and is not planned.
+
 ## C12.0 Conjecture 12 of DAN12 (two-run roots): a reduction to the two ends, and a probe (2026-12-04 05:58–06:11 UTC; ivory; `DAN12/C12/`)
 
 - **Statement.** Dan Stoyell's conjecture 12: a root whose base-b digits are u copies of a followed by v copies of c
@@ -33,7 +69,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Conclusion.** The kill criterion asked for a bounded number of surviving families; there are none from base
   150 on, so the line is opened. What a proof for every base needs is two one-digit lemmas (J(c) < L/2 and
   K(a) ≤ L/2 for b ≥ B₀) and a computation below B₀; my rough count puts an explicit B₀ at 10⁶–10⁸. A rigorous fast
-  version without big integers is running to base 10⁵ (`C12/BRIEF-FAST.md`). Not a proof of the conjecture.
+  version without big integers went to base 10⁵ the same morning (C12.1, which also corrects the plan: the two
+  lemmas are false). Not a proof of the conjecture.
 
 ## KM.1 Dan's key-major join and GPU ceiling against the middle-out join (2026-12-04 05:46–05:55 UTC; review, nothing measured; `../2026-11-external/dan-1204-REVIEW.md`)
 

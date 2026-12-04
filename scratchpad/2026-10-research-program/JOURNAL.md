@@ -4,6 +4,17 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-04, 07:08 UTC: conjecture 12 holds in every base ≤ 100,000; my proof plan was wrong
+
+- C12.1: the engineer's exact program ran every base to 10⁵ in 21 minutes on the M4; only 69. I re-checked every
+  candidate and recomputed 27 bases with my own code: equal.
+- The engineer found, and I confirmed, that the two lemmas of my sketch are false: digits with c³ ≡ −8 (mod b − 1)
+  and the like are slow at both ends (J = (b − 1)/8 − 2). By the kill criterion no proof for every base is
+  attempted. Sketch corrected at its top; `DAN12/FOR-DAN.md` and the Claude doc (rev 28) carry the result.
+- Lesson: a probe to base 900 cannot show a structure that needs b − 1 to have the right divisors and only
+  matters once √(b ln b) has fallen well below b/8; the fast exact run to 10⁵ was what showed it. Size the probe
+  to the claim before writing a lemma from it.
+
 ## 2026-12-04, 06:11 UTC: cycle 25: Dan's join is ours; conjecture 12 opened
 
 - Reconcile: nothing from the user since the window; main unchanged at `4c4432fa`; five dependency pull requests

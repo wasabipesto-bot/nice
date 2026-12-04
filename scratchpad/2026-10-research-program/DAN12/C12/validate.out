@@ -1,0 +1,5 @@
+part3: bases [997, 2003, 5003, 10007, 20000, 49999, 65537, 99998]: J == __int128 carry sequences, J(c) == big-int x^2,x^3 digits for 20 c each (top-5 J + 15 random), K == big-int long division; failures []
+part1: bases 320, J values compared 64320, mismatches/inclusion failures []
+part1: probe survivors 456 (nice [(10, 6, 9, 1, 1)]); halfblock CAND 30013 (nice after exact [(10, 6, 9, 1, 1)])
+part1: last base <= 400 with a CAND line: 394
+part1: explicit inclusion (b: probe survivors subset of CAND count): 10: 15<=21, 14: 7<=29, 22: 4<=169, 28: 16<=274, 32: 3<=148, 37: 1<=258, 44: 11<=270, 49: 1<=118, 53: 2<=293, 58: 1<=658

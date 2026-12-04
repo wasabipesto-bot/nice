@@ -28,7 +28,8 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   been sent to him.
 - **New 2026-12-04:** Dan published a join of the same design as the middle-out join, a GPU port and a ceiling
   argument on 2026-12-02; a third party proved his conjectures 7 and 11 in Lean. Whether to tell him about our
-  work is item 11. His conjecture 12 is opened here (`DAN12/C12/SKETCH.md`).
+  work is item 11. His conjecture 12 is verified here in every base ≤ 100,000 (a computation, not a proof:
+  `DAN12/C12/NOTES.md`); the document for him carries it.
 - Odds: base 64 holds 73 % of the odds within reach; the model behind them has now passed two exact-event tests
   (cubes, and (n, n²) near misses) with no correction.
 
