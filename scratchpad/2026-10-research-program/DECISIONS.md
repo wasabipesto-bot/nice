@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-03 13:12 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-04 06:11 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -26,6 +26,9 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   writing with three independent readings each, not formalised: the existence form of 6 (2026-12-02,
   `DAN12/C6/PROOF.md`) and 10 (2026-12-03, `DAN12/C10/PROOF.md`). The document for him is `DAN12/FOR-DAN.md` (and the Claude doc of the same content). Nothing has
   been sent to him.
+- **New 2026-12-04:** Dan published a join of the same design as the middle-out join, a GPU port and a ceiling
+  argument on 2026-12-02; a third party proved his conjectures 7 and 11 in Lean. Whether to tell him about our
+  work is item 11. His conjecture 12 is opened here (`DAN12/C12/SKETCH.md`).
 - Odds: base 64 holds 73 % of the odds within reach; the model behind them has now passed two exact-event tests
   (cubes, and (n, n²) near misses) with no correction.
 
@@ -134,6 +137,33 @@ leaves a thinner margin on the per-group counters, which the audit sized for 128
   other work most of the time, which on your desktop it does (load 2–3 during the window).
 
 **If you say nothing:** (a). It can also be a small pull request after the series.
+
+## 11. Tell Dan about the middle-out join? (new 2026-12-04)
+
+**Context.** On 2026-12-02 Dan published a CPU join, a GPU port and a ceiling note ("key-major"). It is the
+middle-out join found independently: the same key digits, the same sharing, and his own frontier ranks our shape
+best (review: `../2026-11-external/dan-1204-REVIEW.md`, 217 lines; conclusions in its first 200 words). His
+README says that using it in the public search "needs a new kind of work unit". Ours is built and waits for your
+review. Nothing is sent to him from the program.
+
+**Why it is a decision.** While neither side knows of the other, two incompatible work-unit proposals for the
+same bases can reach you, and a base's coordinate is fixed by the first field handed out. His page also lists
+conjectures 6, 8, 9 and 10 as open, which the document for him answers.
+
+- **(a) Nothing (the default).**
+- **(b) You pass him the one-page note `DAN12/FOR-DAN-JOIN.md`** (what is the same, how our shape runs with
+  32-bit keys, measured rates, where it sits under his ceiling), with the conjecture document `DAN12/FOR-DAN.md`
+  or without it. I recommend this: it costs you one message and saves him the work unit.
+- **(c) Also point him at the design document and the fork's branches**, so that his port can target the same
+  coordinate. I would do this only after you have looked at the design, since it shows unreviewed code.
+
+**A side question only you can answer.** His results page calls one number "not explained": the public median
+of M4 machines on base-62 fields (8.4×10¹³ n/s, client 3.4.8, 126 fields), a third of what his own M4 does. The
+only M4 account in his sample is mayalaran. If a production client ran there while my Metal tests did (the lease
+since 2026-11-26), my tests are a likely cause [not verified; no client runs there now]. Say so if you want
+my runs there scheduled around it.
+
+**If you say nothing:** (a).
 
 ## What happens next if you say nothing
 

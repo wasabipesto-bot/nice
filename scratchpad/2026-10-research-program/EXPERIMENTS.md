@@ -5,6 +5,55 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.0 Conjecture 12 of DAN12 (two-run roots): a reduction to the two ends, and a probe (2026-12-04 05:58–06:11 UTC; ivory; `DAN12/C12/`)
+
+- **Statement.** Dan Stoyell's conjecture 12: a root whose base-b digits are u copies of a followed by v copies of c
+  is nice only for 69 in base 10. Before today: repdigits excluded in every base (his proof), two-run roots brute
+  forced in bases ≤ 256 and 512 (D. Zelenskii).
+- **Reduction (mine, proved in `C12/SKETCH.md`).** The low v digits of n² and n³ depend on (c, v) only; the first
+  u − 3 digits of n² and u − 4 of n³ are those of (a/m)² and (a/m)³, m = b − 1. With J(c) and K(a) the longest
+  runs whose own digits are distinct, a nice root needs J(c) + K(a) ≥ L = ⌈b/5⌉. Each is a property of one digit.
+  His page expects "short runs are the real work"; the reduction says there is no short-run problem, because a
+  short run leaves the other one long.
+- **Probe (`C12/probe.py`, exact big integers; kill criterion in its header, written before the first run).**
+  Filters that never lose a nice root: digit-sum congruence, low end, high end forced on the interval of n,
+  disjointness of the two; survivors fully checked. Commands: `python3 -I probe.py $(seq 10 400)` and
+  `… 500 512 600 640 700 800 900 1000 1024`; outputs `probe_10_400.out`, `probe_big.out`.
+
+| bases | bases with a possible length | words surviving the four filters | nice |
+|---|---|---|---|
+| 10–49 | 32 | 333 | 69 (base 10) |
+| 50–99 | 40 | 102 | none |
+| 100–149 | 40 | 18 (last base with any: 148) | none |
+| 150–400 | 201 | 0 | none |
+| 500, 512, 600, 640, 700, 800, 900 | 7 | 0 | none |
+
+- max over c of J(c): 17 of L = 20 at base 100, 34 of 50 at 250, 50 of 100 at 500, 54 of 160 at 800: the size of
+  the largest of b first-collision times of random sequences, √(b ln b/2)·(1.1–1.3).
+- **Conclusion.** The kill criterion asked for a bounded number of surviving families; there are none from base
+  150 on, so the line is opened. What a proof for every base needs is two one-digit lemmas (J(c) < L/2 and
+  K(a) ≤ L/2 for b ≥ B₀) and a computation below B₀; my rough count puts an explicit B₀ at 10⁶–10⁸. A rigorous fast
+  version without big integers is running to base 10⁵ (`C12/BRIEF-FAST.md`). Not a proof of the conjecture.
+
+## KM.1 Dan's key-major join and GPU ceiling against the middle-out join (2026-12-04 05:46–05:55 UTC; review, nothing measured; `../2026-11-external/dan-1204-REVIEW.md`)
+
+- One Opus reviewer on `../2026-11-external/BRIEF-dan-1204.md`; his repository read at `68f8d8c` with `git show`
+  only, nothing built or run. I checked the conversions it rests on: 17.63 s per 2⁵⁷ field × 63/8 = 0.963 fs per
+  admissible n; his 6.31×10¹⁴ n/s on an M4 at base 62 = 48.3 fs per admissible n; ours 234.2 s per field = 12.8 fs.
+- **Same design, found independently:** key digits 4–8, digit-8 parent sharing, affine last bottom digit, class
+  pairing. His shape (9, 9); ours (9, 10), which his frontier ranks best (19× against 12×, realistic) and his port
+  cannot form.
+- **Counts agree:** base 62, shape (9, 10): pairs per admissible n 4.18e-3 (his sampling) against 3.9e-3 (ours,
+  exact); survivors 3.78e-6 against 3.3e-6.
+- **Under his ceiling:** his realistic cost model on our counts gives 0.47 fs per admissible n at base 64; measured
+  0.963 (×2.04). The gap is lane occupancy (60.5 %), closed in the ledger (CEIL, CW, PS, SIG). His ×55 holds in
+  order of magnitude, not as a bound (one byte per pair is a design assumption; his baseline is a wall-clock day).
+- **Our ×4.79 fits his 3–15× estimate** (his own model with our measured AND share gives ×5.5).
+- **One idea not priced here before:** four-Russians tables over tops, children probing: lead 4R, parked the same
+  day by arithmetic (`LEDGER.md`).
+- **For the maintainer:** two incompatible work-unit proposals for one base are possible while neither side knows
+  of the other (`DECISIONS.md` §11).
+
 ## C10.1 Conjecture 10 of DAN12: a written proof, c = 0.79 (2026-12-03 05:45–07:15 UTC; ivory; `DAN12/C10/`)
 
 - **Statement proved (in writing, not in Lean).** For every b = 2ᵏ with k ≥ 36369 and 4 ∤ k, at least 0.79·|A_b|/√b

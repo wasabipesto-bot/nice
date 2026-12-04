@@ -4,6 +4,21 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-04, 06:11 UTC: cycle 25: Dan's join is ours; conjecture 12 opened
+
+- Reconcile: nothing from the user since the window; main unchanged at `4c4432fa`; five dependency pull requests
+  (#281–#285), each merges cleanly with the series tip; Vast $0.00, eventeo off.
+- Dan's repository moved (ten commits of 2026-12-02): a third party (zeolite) proved his conjectures 7 and 11 in
+  Lean; he published a CPU join, a GPU port and a ceiling note. Review commissioned and read (KM.1): it is the
+  middle-out join found independently, behind ours in results, in agreement with ours in counts. Nothing changes
+  the plan. Lead 4R (his table orientation) opened and parked by arithmetic the same hour.
+- New for the user: `DECISIONS.md` §11 (whether to tell him; a one-page note is ready, `DAN12/FOR-DAN-JOIN.md`).
+- Conjecture 12 opened (C12.0): the two runs force digits at their own ends, so the conjecture reduces to two
+  one-digit quantities; an exact probe finds only 69 through base 400 and nothing even reaching the full check
+  from base 150. A fast rigorous version to base 10⁵ is with one engineer (`DAN12/C12/BRIEF-FAST.md`).
+- Lesson: before attacking a family with several parameters, look for the parameters that act alone. Here each
+  run's digit controls its own end, and the "hard" short-run case disappears.
+
 ## 2026-12-03, 13:21 UTC: the window ran; the build's last exception is closed
 
 - The user granted demoux for three hours at about 12:16 UTC (verbatim in `DECIDED.md`). One engineer on

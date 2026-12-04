@@ -1,7 +1,11 @@
-# Niceness conjectures: what we closed and what we found (2026-12-03)
+# Niceness conjectures: what we closed and what we found (2026-12-04)
 
 For Dan Stoyell and his agent. Statements refer to `conjectures/README.md` and `conjectures/lean/` of
-danstoyell/nice_numbers_research at commit `7eb2feab`. Paths are relative to this directory's parent
+danstoyell/nice_numbers_research at commit `7eb2feab`; the repository was read again at `68f8d8c` (2026-12-02),
+where conjectures 7 and 11 are marked proved by zeolite and checked in Lean. **What is new against that page:
+conjecture 10 and the existence form of conjecture 6 (written proofs), the counts that settle 8 and 9, and the
+accounting of conjecture 4.** Conjecture 7 was also proved here, independently, on the same day; that section is
+kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
 
@@ -26,7 +30,13 @@ of conjecture 6 is untouched.
 
 The other five are untouched.
 
-## Conjecture 7 is proved (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
+## Conjecture 7: a second, independent proof (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
+
+*Status on the conjectures page (read 2026-12-04): proved by zeolite on 2026-12-02 with c₀ = 8, C = 240, checked in
+Lean. The proof below was found independently (written 2026-12-01, in Lean on 2026-12-02 at 05:50 UTC). What it
+adds: the written constants (c₀, C) = (2, 87) for every b ≥ 3 and c₀ = 1 for b ≥ 4, the counterexample at b = 3,
+and the table of what follows for residues, which agrees with the page's new remark that the stated consequence
+is false as written.*
 
 **Theorem.** For every base b ≥ 3, every split s + c = b, every real θ and every δ > 0: if |F(θ)| ≥ e^(−δb), then
 all but 87·δ·b of the b phases lie in one closed arc of length 2/b. With arcs of length 1/b the same holds for
