@@ -119,6 +119,31 @@ the equidistribution argument needs the free part to be longer than the prescrib
 The README calls such a root an exponentially rare digit event; we did not prove the rarity, only the existence.
 It is an existence proof: finding x is a search, and nothing here bears on the constructive form.
 
+**The constructive form (3b/4 for b = 2ᵏ): explicit rational families do not reach it** (probe of 2026-12-05,
+`DAN12/C6C/NOTES.md`). Best fraction of distinct digits in explicit polynomial-size families of roots: repdigits
+P(bᴸ − 1)/m with small shifts, two-run numbers, and n = ⌊P·bᴸ/Q⌋ for Q = m², b + 1, b² + 1, b² ± b + 1, m(b + 1).
+
+| k (b = 2ᵏ) | repdigits ± 2 | two runs | repdigits + a shift up to b | other denominators (best of six) | best of 20,000 random roots |
+|---|---|---|---|---|---|
+| 7 | 0.727 | 0.758 | 0.758 | 0.750 | 0.734 |
+| 9 | 0.684 | 0.705 | 0.717 | 0.691 | 0.689 |
+| 10 | 0.691 | 0.706 | 0.706 | 0.695 | 0.678 |
+| 11 | 0.685 | 0.695 | 0.699 | 0.680 | 0.664 |
+| 13 | 0.684 | 0.691 | 0.697 | 0.681 | 0.647 |
+| 14 | 0.680 | 0.681 | 0.683 | 0.678 (sampled) | 0.643 |
+
+- At k ≤ 7 some family reaches 3/4, but so does the best of 20,000 random roots at k = 5 and 6 (0.84, 0.78), so
+  the witnesses at b = 8 and 32 say little about large k.
+- From k = 9 on no family reaches 3/4, and the best falls with k (repdigits at k = 15, 17, 18: 0.675, 0.673,
+  0.673). The limit is 1 − 0.6·e^(−0.6) = 0.671, the "about 0.67b" of your page: the winners have a square with
+  no repeated digit (0.4b), and a cube whose three windows behave like random sets, inside (0.906·L distinct each)
+  and against each other and the square.
+- The arithmetic of 3/4: if a method makes a fraction x of the output digits distinct by design and the rest are
+  random, the coverage is 1 − (1 − x)·e^(−(1 − x)). 3/4 needs x ≥ 0.643; the digits of n control at most 0.4 (two
+  output digits per digit of n, from either end). So θ = 3/4 seems to need the control of the cube's middle that
+  every search method lacks, and 0.671 is the natural threshold for a construction from the known handles.
+- This is a computation on these families only, not a proof that no polynomial-time construction exists.
+
 **How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
 bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
 ingredients by machine (the greedy count is attained with slack 0 for every b in 7…130). Three independent

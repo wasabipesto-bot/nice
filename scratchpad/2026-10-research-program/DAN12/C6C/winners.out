@@ -1,0 +1,69 @@
+k=5 A: 3 P in root range [1,3]; top 6 P by best cov:
+   P=2 cov=23 (0.719) P^2 mod m=4 P^3 mod m=8 P^3/m~1/4 (off 0) pow2=True
+   P=3 cov=23 (0.719) P^2 mod m=9 P^3 mod m=-4 P^3/m~7/8 (off 0) pow2=False
+   P=1 cov=20 (0.625) P^2 mod m=1 P^3 mod m=1 P^3/m~0/1 (off 1) pow2=True
+   powers of two in range: [2, 1], ranks [1, 3] of 3
+k=5 E top: 26(0.812) P=3 t=7; 25(0.781) P=3 t=-29; 24(0.750) P=2 t=-12; 24(0.750) P=3 t=-21; 24(0.750) P=3 t=5; 23(0.719) P=2 t=-19
+k=6 A: 8 P in root range [8,15]; top 6 P by best cov:
+   P=8 cov=47 (0.734) P^2 mod m=1 P^3 mod m=8 P^3/m~1/8 (off 0) pow2=True
+   P=10 cov=45 (0.703) P^2 mod m=-26 P^3 mod m=-8 P^3/m~7/8 (off 0) pow2=False
+   P=13 cov=44 (0.688) P^2 mod m=-20 P^3 mod m=-8 P^3/m~7/8 (off 0) pow2=False
+   P=15 cov=44 (0.688) P^2 mod m=-27 P^3 mod m=-27 P^3/m~4/7 (off 0) pow2=False
+   P=9 cov=43 (0.672) P^2 mod m=18 P^3 mod m=-27 P^3/m~4/7 (off 0) pow2=False
+   P=14 cov=43 (0.672) P^2 mod m=7 P^3 mod m=-28 P^3/m~4/7 (off 1) pow2=False
+   powers of two in range: [8], ranks [1] of 8
+k=6 E top: 49(0.766) P=13 t=19; 48(0.750) P=8 t=5; 48(0.750) P=8 t=54; 48(0.750) P=10 t=57; 47(0.734) P=8 t=-9; 47(0.734) P=8 t=-1
+k=7 A: 6 P in root range [6,11]; top 6 P by best cov:
+   P=9 cov=93 (0.727) P^2 mod m=-46 P^3 mod m=-33 P^3/m~3/4 (off 1) pow2=False
+   P=8 cov=90 (0.703) P^2 mod m=-63 P^3 mod m=4 P^3/m~0/1 (off 4) pow2=True
+   P=10 cov=89 (0.695) P^2 mod m=-27 P^3 mod m=-16 P^3/m~7/8 (off 0) pow2=False
+   P=6 cov=86 (0.672) P^2 mod m=36 P^3 mod m=-38 P^3/m~5/7 (off 2) pow2=False
+   P=7 cov=86 (0.672) P^2 mod m=49 P^3 mod m=-38 P^3/m~5/7 (off 2) pow2=False
+   P=11 cov=81 (0.633) P^2 mod m=-6 P^3 mod m=61 P^3/m~1/2 (off 2) pow2=False
+   powers of two in range: [8], ranks [2] of 6
+k=7 E top: 97(0.758) P=7 t=-100; 96(0.750) P=10 t=20; 95(0.742) P=10 t=-12; 95(0.742) P=10 t=4; 94(0.734) P=8 t=6; 94(0.734) P=9 t=19
+k=9 A: 7 P in root range [1,7]; top 6 P by best cov:
+   P=4 cov=350 (0.684) P^2 mod m=16 P^3 mod m=64 P^3/m~1/8 (off 0) pow2=True
+   P=6 cov=347 (0.678) P^2 mod m=36 P^3 mod m=216 P^3/m~3/7 (off 3) pow2=False
+   P=3 cov=343 (0.670) P^2 mod m=9 P^3 mod m=27 P^3/m~0/1 (off 27) pow2=False
+   P=5 cov=342 (0.668) P^2 mod m=25 P^3 mod m=125 P^3/m~1/4 (off 3) pow2=False
+   P=2 cov=292 (0.570) P^2 mod m=4 P^3 mod m=8 P^3/m~0/1 (off 8) pow2=True
+   P=7 cov=286 (0.559) P^2 mod m=49 P^3 mod m=-168 P^3/m~2/3 (off 2) pow2=False
+   powers of two in range: [4, 2, 1], ranks [1, 5, 7] of 7
+k=9 E top: 367(0.717) P=6 t=-182; 364(0.711) P=6 t=-176; 364(0.711) P=6 t=-128; 362(0.707) P=6 t=-200; 361(0.705) P=4 t=-77; 361(0.705) P=4 t=-3
+k=10 A: 70 P in root range [32,101]; top 6 P by best cov:
+   P=35 cov=708 (0.691) P^2 mod m=202 P^3 mod m=-91 P^3/m~7/8 (off 37) pow2=False
+   P=101 cov=706 (0.689) P^2 mod m=-29 P^3 mod m=140 P^3/m~1/7 (off 6) pow2=False
+   P=75 cov=705 (0.688) P^2 mod m=510 P^3 mod m=399 P^3/m~2/5 (off 10) pow2=False
+   P=83 cov=705 (0.688) P^2 mod m=-272 P^3 mod m=-70 P^3/m~7/8 (off 58) pow2=False
+   P=85 cov=704 (0.688) P^2 mod m=64 P^3 mod m=325 P^3/m~1/3 (off 16) pow2=False
+   P=61 cov=703 (0.687) P^2 mod m=-371 P^3 mod m=-125 P^3/m~7/8 (off 3) pow2=False
+   powers of two in range: [32, 64], ranks [58, 63] of 70
+k=10 E top: 723(0.706) P=63 t=39; 723(0.706) P=73 t=376; 722(0.705) P=52 t=-470; 722(0.705) P=63 t=721; 722(0.705) P=73 t=855; 722(0.705) P=83 t=465
+k=11 A: 33 P in root range [13,45]; top 6 P by best cov:
+   P=44 cov=1402 (0.685) P^2 mod m=-111 P^3 mod m=-790 P^3/m~5/8 (off 22) pow2=False
+   P=24 cov=1399 (0.683) P^2 mod m=576 P^3 mod m=-505 P^3/m~3/4 (off 7) pow2=False
+   P=13 cov=1394 (0.681) P^2 mod m=169 P^3 mod m=150 P^3/m~1/8 (off 106) pow2=False
+   P=38 cov=1390 (0.679) P^2 mod m=-603 P^3 mod m=-397 P^3/m~4/5 (off 12) pow2=False
+   P=45 cov=1388 (0.678) P^2 mod m=-22 P^3 mod m=-990 P^3/m~1/2 (off 34) pow2=False
+   P=31 cov=1386 (0.677) P^2 mod m=961 P^3 mod m=-914 P^3/m~4/7 (off 37) pow2=False
+   powers of two in range: [16, 32], ranks [29, 32] of 33
+k=11 E top: 1431(0.699) P=14 t=-267; 1425(0.696) P=42 t=1387; 1425(0.696) P=43 t=-1338; 1425(0.696) P=44 t=-396; 1425(0.696) P=44 t=-177; 1424(0.695) P=13 t=-1900
+k=13 A: 20 P in root range [1,20]; top 6 P by best cov:
+   P=16 cov=5607 (0.684) P^2 mod m=256 P^3 mod m=-4095 P^3/m~1/2 (off 0) pow2=True
+   P=20 cov=5545 (0.677) P^2 mod m=400 P^3 mod m=-191 P^3/m~1/1 (off 191) pow2=False
+   P=4 cov=5541 (0.676) P^2 mod m=16 P^3 mod m=64 P^3/m~0/1 (off 64) pow2=True
+   P=7 cov=5531 (0.675) P^2 mod m=49 P^3 mod m=343 P^3/m~0/1 (off 343) pow2=False
+   P=9 cov=5531 (0.675) P^2 mod m=81 P^3 mod m=729 P^3/m~1/8 (off 295) pow2=False
+   P=8 cov=5530 (0.675) P^2 mod m=64 P^3 mod m=512 P^3/m~1/8 (off 512) pow2=True
+   powers of two in range: [16, 4, 8, 2, 1], ranks [1, 3, 6, 19, 20] of 20
+k=13 E top: 5706(0.697) P=1 t=1637; 5705(0.696) P=1 t=-6579; 5704(0.696) P=1 t=6882; 5702(0.696) P=1 t=-6330; 5697(0.695) P=1 t=-1092; 5697(0.695) P=1 t=-860
+k=14 A: 518 P in root range [128,645]; top 6 P by best cov:
+   P=200 cov=11143 (0.680) P^2 mod m=7234 P^3 mod m=5096 P^3/m~1/3 (off 365) pow2=False
+   P=244 cov=11112 (0.678) P^2 mod m=-5996 P^3 mod m=-4937 P^3/m~5/7 (off 256) pow2=False
+   P=370 cov=11110 (0.678) P^2 mod m=5836 P^3 mod m=-3236 P^3/m~4/5 (off 41) pow2=False
+   P=486 cov=11110 (0.678) P^2 mod m=6834 P^3 mod m=-4425 P^3/m~5/7 (off 256) pow2=False
+   P=434 cov=11104 (0.678) P^2 mod m=8143 P^3 mod m=-4666 P^3/m~5/7 (off 15) pow2=False
+   P=192 cov=11094 (0.677) P^2 mod m=4098 P^3 mod m=432 P^3/m~0/1 (off 432) pow2=False
+   powers of two in range: [128, 256, 512], ranks [499, 500, 509] of 518
+k=14 E top: 11197(0.683) P=431 t=-5874; 11179(0.682) P=636 t=1531; 11178(0.682) P=636 t=-9415; 11177(0.682) P=155 t=-3944; 11176(0.682) P=297 t=-12028; 11176(0.682) P=636 t=-3993

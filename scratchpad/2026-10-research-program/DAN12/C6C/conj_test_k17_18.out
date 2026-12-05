@@ -1,0 +1,2 @@
+k=17 b=131072 members=250 mean|S|/b=0.3343 square windows disjoint in 64/250; mean cube-window distinct/L=0.905; (cov-cov_ind)/sqrt(b): mean -0.358 sd 3.370 min -37.36 max +2.42; best cov/b=0.6732 at [4, -1] (<= 0.6928? True)
+k=18 b=262144 members=399 mean|S|/b=0.2630 square windows disjoint in 238/399; mean cube-window distinct/L=0.902; (cov-cov_ind)/sqrt(b): mean -0.110 sd 3.886 min -58.74 max +17.50; best cov/b=0.6730 at [1432, 0] (<= 0.6928? True)

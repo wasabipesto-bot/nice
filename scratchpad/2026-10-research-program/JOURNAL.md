@@ -4,6 +4,22 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-05, 07:01 UTC: cycle 26: the constructive form of conjecture 6 probed and parked
+
+- Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off
+  (0.05 kWh standby). Dan's repository: one commit (two last-digit filters for conjecture 12, special cases of
+  C12.0's low end).
+- C6C.0: kill criterion first, then one engineer's probe of nine explicit families at k = 5…14 (and repdigits to
+  k = 18). Negative: no family holds 3b/4 from k = 9; the best falls to 0.671. Parked. My own spot checks agree.
+- What it says: 3/4 by construction needs 64.3 % of the output digits distinct by design; n controls 40 %. The
+  constructive form is behind the same wall as the search. In the document for Dan (file and Claude doc rev 29).
+- My sketch had assumed the cube's windows are nearly distinct inside; in bases 2ᵏ they are random-like. Second
+  day running that a probe corrected a structural assumption of mine: check the assumption with a ten-line
+  count before building a plan on it.
+- Next: the weekly literature sweep (due 12-06), with the owed search for prior work on the conjecture 6 and 10
+  results; then the next row of `DAN12/README.md` with an untried angle (raising θ toward 0.671 in the existence
+  form is the one the arithmetic above points at).
+
 ## 2026-12-04, 07:08 UTC: conjecture 12 holds in every base ≤ 100,000; my proof plan was wrong
 
 - C12.1: the engineer's exact program ran every base to 10⁵ in 21 minutes on the M4; only 69. I re-checked every

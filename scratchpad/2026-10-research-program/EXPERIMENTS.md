@@ -5,6 +5,49 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6C.0 Conjecture 6 of DAN12, constructive form: no explicit rational family holds 3b/4 in bases 2ᵏ (2026-12-05 05:46–07:01 UTC; ivory; `DAN12/C6C/`)
+
+- **Question.** His `conj6constructive`: a poly(b) program that outputs, for every b = 2ᵏ (4 ∤ k), a root with at
+  least 3b/4 distinct digits among n² and n³. Equivalent: some fixed polynomial-size explicit family has such a
+  member in every such base. Kill criterion written first (`C6C/SKETCH.md`): pursued only if some family reaches
+  0.75b at every k in {5, 6, 7, 9, 10, 11, 13, 14} and is still ≥ 0.76 at k = 13 and 14.
+- **Method.** One Opus engineer on `C6C/BRIEF-PROBE.md`: `probe.py` with a C digit helper; families A (repdigits
+  P(bᴸ − 1)/m + e, |e| ≤ 2), B (two runs), C (denominator m²), D0–D4 (denominators b + 1, b² + 1, b² ± b + 1,
+  m(b + 1)), E (the engineer's own: repdigits + t, |t| ≤ b), R (20,000 random roots). Every root of each family
+  except C and D at k = 14 (200,000 sampled) and B at k ≥ 9 (pairs from the 60 best repdigits). Sizes up to
+  1.7×10⁷ (E, k = 14). Outputs `out/`, `report.out`, `winners.out`, `conj_*.out`; summary `NOTES.md`.
+
+Best fraction of distinct digits:
+
+| k (b = 2ᵏ) | repdigits ± 2 | two runs | repdigits + a shift up to b | other denominators (best of six) | best of 20,000 random roots |
+|---|---|---|---|---|---|
+| 7 | 0.727 | 0.758 | 0.758 | 0.750 | 0.734 |
+| 9 | 0.684 | 0.705 | 0.717 | 0.691 | 0.689 |
+| 10 | 0.691 | 0.706 | 0.706 | 0.695 | 0.678 |
+| 11 | 0.685 | 0.695 | 0.699 | 0.680 | 0.664 |
+| 13 | 0.684 | 0.691 | 0.697 | 0.681 | 0.647 |
+| 14 | 0.680 | 0.681 | 0.683 | 0.678 (sampled) | 0.643 |
+
+- **Verdict: negative; the kill criterion is met and the line is parked.** From k = 9 on no family reaches 0.75
+  (best 0.717, E at k = 9); at k = 13 and 14 the best is 0.697 and 0.683. On bases not used to form the model
+  (k = 15, 17, 18) the best repdigit is 0.675, 0.673, 0.673.
+- **Why.** The winners share one feature: a square with no repeated digit (both windows distinct and disjoint,
+  0.4b; 496 of the 2,590 repdigit roots at k = 14). Their cube windows are random-like: 0.90–0.91·L distinct inside
+  each (random: 0.906), pairwise intersections ≈ L²/b, no member with pairwise disjoint cube windows at any k. That
+  gives 0.4 + 0.6(1 − e^(−0.6)) = 0.671 plus O(√b) from selection. P/m, P² mod m and P³ mod m of the winners show
+  no pattern.
+- **The arithmetic of 3/4 (mine).** With a fraction x of the output digits distinct by design and the rest
+  random, coverage is 1 − (1 − x)e^(−(1 − x)): 3/4 needs x ≥ 0.643 against the 0.4 that the digits of n control.
+  The constructive form at θ = 3/4 therefore sits behind the same wall as the search (BX): control of the cube's
+  middle.
+- **Checks.** The engineer's: coverage and windows against a plain digit loop on 200 roots per base, the root
+  filter on 50 per base, 0 mismatches; witnesses n = 20 (b = 8, 6 digits) and n = 2,047,783,347 (b = 32, 24
+  digits). **Mine (`C6C/verify_director.py`, plain big integers):** both witnesses; the k = 14 repdigit winner
+  (P = 200, e = −1) has 11,143 distinct digits; family A at k = 13 recomputed whole: 100 roots, best 5,607
+  (0.684). All equal to the probe's.
+- **Not verified:** families other than these; the O(√b) term is empirical. Incidents the engineer reported: four
+  processes for about 5 s (the limit was three); two runs killed by the harness's 30-minute limit and re-run.
+
 ## C12.1 Conjecture 12 of DAN12: no nice two-run root in any base ≤ 100,000 (2026-12-04 06:11–07:08 UTC; ivory and the Apple M4; `DAN12/C12/`)
 
 - **Result (a computation, not a proof for every base).** In every base b ≤ 100,000 the only nice root made of u

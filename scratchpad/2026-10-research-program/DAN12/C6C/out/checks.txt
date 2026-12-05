@@ -1,0 +1,11 @@
+k=3 b=8 L=2 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (25 of the 50 were roots); root interval bits [5,5]
+k=5 b=32 L=7 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (25 of the 50 were roots); root interval bits [31,32]
+k=6 b=64 L=13 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (26 of the 50 were roots); root interval bits [76,76]
+k=7 b=128 L=26 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (24 of the 50 were roots); root interval bits [178,179]
+k=9 b=512 L=103 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (28 of the 50 were roots); root interval bits [919,921]
+k=10 b=1024 L=205 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (24 of the 50 were roots); root interval bits [2046,2047]
+k=11 b=2048 L=410 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (24 of the 50 were roots); root interval bits [4503,4505]
+k=13 b=8192 L=1639 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (23 of the 50 were roots); root interval bits [21295,21299]
+k=14 b=16384 L=3277 cov-vs-plain mismatches 0/200; root-filter mismatches 0/50 (24 of the 50 were roots); root interval bits [45872,45874]
+b=8: roots n in [16,22] (7); with cov>=6: 3; first [20, 21, 22]; e.g. n=20 sq=[6, 2, 0] cu=[1, 7, 5, 0, 0]
+b=32: witness after 40 random roots: n=2047783347 cov=24 sq=[3, 20, 12, 16, 2, 6, 26, 3, 14, 26, 0, 25, 9] cu=[6, 29, 31, 5, 16, 23, 21, 31, 17, 28, 19, 28, 7, 22, 18, 13, 3, 21, 11] (re-verified by plain loop)
