@@ -5,6 +5,53 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10J.1 Theorem J: exact balance among 2ʲ blocks of the alphabet, an extension of conjecture 10 (2026-12-06 05:45–06:11 UTC; ivory; `DAN12/C10J/`)
+
+- **Statement proved (in writing, not in Lean).** b = 2ᵏ, 4 ∤ k, m = 2ʲ, 1 ≤ j ≤ k/2328 − log₂(k ln 2 + 2) (equivalently
+  k ≥ k₀(j), k₀(j) ≤ 2400j + 36369). The proportion of n ∈ A_b whose b digits of n² and n³ fall exactly b/m into each
+  of the m blocks of b/m consecutive labels is M_j(b)(1 + ε), M_j(b) = b!/((b/m)!ᵐmᵇ),
+  |ε| ≤ 2(m + 2)(932m + 32)²/b + 220·b^(−m/6−0.4879). Also: the same for every target within C√b of the centre, and
+  sup|χ − χ_mod| ≤ 175·b^(−2m/3+28/2328). j = 1 is conjecture 10.
+- **Whose idea.** Mine: the statement (a ladder of levels with niceness at j = k and the odds model's b!/bᵇ as
+  M_k), and the reading of which lemmas of the conjecture-10 proof carry over (`C10J/SKETCH.md`, kill criterion
+  first). The prover's: ρ_j = 1 − 1/(6m²) uniform in the angles (my worry about that step did not arise), the
+  exact product identity for the edge shift, the constants.
+- **Probe before the proof (`C10J/probe.py`, 10⁶ sampled roots of A_b at b ≤ 128, 2×10⁵ at 512, 4×10⁴ at 2048):**
+
+| b | P(balance)/M₁ | P(balance)/M₂ | Pearson statistic at j = 3: mean (model 7), variance (model ≈ 13.9) |
+|---|---|---|---|
+| 32 | 0.937 ± 0.003 | 0.921 ± 0.013 | 7.51, 17.98 |
+| 64 | 0.970 ± 0.003 | 0.950 ± 0.022 | 7.16, 14.63 |
+| 128 | 1.002 ± 0.004 | 1.025 ± 0.038 | 7.04, 14.11 |
+| 512 | 0.998 ± 0.012 | 0.92 ± 0.23 (16 hits) | 7.01, 14.02 |
+| 2048 | 0.994 ± 0.038 | (too rare to sample) | 7.00, 14.14 |
+
+  The lowest block receives about one digit more than its share at every base (an edge effect); departures
+  shrink with b. Kill criterion (a) not triggered.
+- **The proof (`C10J/PROOF.md`, one Opus prover, 11 minutes, about 3,500 words; cites the conjecture-10 proof by
+  lemma and Robbins' Stirling bounds).** Envelope and L¹ norm grow by m; non-dyadic arcs with ρ_j = 1 − 1/(6m²);
+  threshold T₀ = bᵐ, edge D = 233m + 8; inversion on the m-torus; the binding condition is κ = 776 ln G/ln b ≤ 1/3
+  with G = m(ln b + 2).
+- **Readings.** (1) Mine, line by line, every inequality of the new lemmas, §7, §8 and §9 re-derived: no error
+  found, **but I missed a mis-stated inequality** (below). (2) Outside referee, GPT-6.2 Astra, $0.52
+  (`ADVISOR/2026-12-06-c10j-referee.md`): every item correct, two repairable slips (Lemma 8.1′ states
+  −y − y² ≤ log(1 + y), false at y = −1/2; the meant y − y² ≤ log(1 + y) gives the same bound; and 1.25331 is
+  √(π/2) rounded down), three cosmetic points; "Theorem J follows, no change to its range or constants". (3)
+  Independent checker (one Opus agent that read only the two proofs; `C10J/BRIEF-CHECK.md`, scripts and outputs in
+  `C10J/check2/`): **"no error found"**, three cosmetic points; experiments: envelope and ρ_j by brute force up to
+  m = 4096 (the aligned angles attain the supremum, (1 − sup)·m² ∈ [0.1776, 0.1828] ≥ 1/6), arc mass at b = 8, 16,
+  the edge-shift and off-centre lemmas on 6,000 exact cases each (worst ratio to the bound 0.908), §9's
+  arithmetic for j = 1 … 30, sampling at b = 64, 128 (0.975 ± 0.032, 0.976 ± 0.054). It did not catch the two
+  slips the referee found. Its report file could not be written (the harness declined the write; not worked
+  around); this entry is the record of its verdict.
+- **Repairs applied by me at 06:11 UTC** (`PROOF.md`; the prover's text is `PROOF-v1.md`): the two slips and the
+  cosmetic rewordings; `check.py` re-run, exit 0. No statement changed.
+- **Limits.** Rests on the conjecture-10 proof (its inverse theorem's constants cannot be tested at any
+  reachable size). Bases are astronomically large (k ≥ 36369). Nothing at the level of single labels: the range
+  of j stops at k/2328. Not formalised; no human has read it.
+- **Harness note.** The prover reported one declined shell edit of its own proof file and then made the edit
+  with the editing tool; only its four deliverables changed (checked by file times).
+
 ## C6C.0 Conjecture 6 of DAN12, constructive form: no explicit rational family holds 3b/4 in bases 2ᵏ (2026-12-05 05:46–07:01 UTC; ivory; `DAN12/C6C/`)
 
 - **Question.** His `conj6constructive`: a poly(b) program that outputs, for every b = 2ᵏ (4 ∤ k), a root with at

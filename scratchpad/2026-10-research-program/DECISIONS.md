@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-04 06:11 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-06 06:12 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -30,6 +30,9 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   argument on 2026-12-02; a third party proved his conjectures 7 and 11 in Lean. Whether to tell him about our
   work is item 11. His conjecture 12 is verified here in every base ≤ 100,000 (a computation, not a proof:
   `DAN12/C12/NOTES.md`); the document for him carries it.
+- **New 2026-12-06:** the conjecture-10 theorem is extended to 2ʲ blocks of the alphabet (written proof, checked
+  as the others; `DAN12/C10J/PROOF.md`), and a literature search found no prior work for the conjecture 6 and 10
+  results (`L7/2026-12-06.md`). Item 8 (Lean for the written proofs) now also covers this one; default unchanged.
 - Odds: base 64 holds 73 % of the odds within reach; the model behind them has now passed two exact-event tests
   (cubes, and (n, n²) near misses) with no correction.
 

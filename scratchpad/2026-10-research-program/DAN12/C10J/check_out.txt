@@ -1,0 +1,78 @@
+check.py for C10J/PROOF.md
+
+§2  e(theta.N) = F(N), DFT = product of phi(b^i alpha), model transform = (mu phi1)
+  b=8 m=4 w=2: ok
+  b=8 m=2 w=3: ok
+  b=16 m=4 w=2: ok
+  b=4 m=4 w=3: ok
+
+§3.1  envelope |phi(t)|, |phi1(t)| <= psi_B(t) and <= g_j(a) on [a/b,(a+1)/b);  G_j <= m(ln b + 2)
+  b= 16 m=  2: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.6e-15
+  b= 16 m=  4: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.2e-15
+  b= 16 m=  8: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.3e-15
+  b= 32 m=  2: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.7e-15
+  b= 32 m=  4: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.7e-15
+  b= 32 m=  8: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.3e-15
+  b= 32 m= 16: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.2e-15
+  b= 64 m=  2: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 3.1e-15
+  b= 64 m=  4: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.7e-15
+  b= 64 m=  8: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 2.7e-15
+  b= 64 m= 16: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.8e-15
+  b= 64 m= 32: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 1.7e-15
+  b=128 m=  2: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 5.1e-15
+  b=128 m=  4: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 5.0e-15
+  b=128 m=  8: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 5.5e-15
+  b=128 m= 16: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 5.6e-15
+  b=128 m= 32: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 9.2e-15
+  b=128 m= 64: max |phi|/g_j = 1.0000, max (|phi| - psi_B) = 7.1e-15
+  G_j <= m(ln b + 2) for all b = 2^k, k = 3..40, m = 2..b/2
+
+§3.2  sup_{||t|| >= 1/(3b)} psi_B(t) <= rho_j = 1 - 1/(6 m^2)   (B = b/m >= 8)
+  m=    2 B=       8: sup psi = 0.95561177, rho_j = 0.95833333, (1-sup)*m^2 = 0.17755
+  m=    2 B= 1048576: sup psi = 0.95492966, rho_j = 0.95833333, (1-sup)*m^2 = 0.18028
+  m=    4 B=       8: sup psi = 0.98879241, rho_j = 0.98958333, (1-sup)*m^2 = 0.17932
+  m=    4 B= 1048576: sup psi = 0.98861593, rho_j = 0.98958333, (1-sup)*m^2 = 0.18215
+  m=    8 B=       8: sup psi = 0.99719115, rho_j = 0.99739583, (1-sup)*m^2 = 0.17977
+  m=    8 B= 1048576: sup psi = 0.99714666, rho_j = 0.99739583, (1-sup)*m^2 = 0.18261
+  m=   64 B=       8: sup psi = 0.99995608, rho_j = 0.99995931, (1-sup)*m^2 = 0.17991
+  m=   64 B= 1048576: sup psi = 0.99995538, rho_j = 0.99995931, (1-sup)*m^2 = 0.18277
+  m= 4096 B=       8: sup psi = 0.99999999, rho_j = 0.99999999, (1-sup)*m^2 = 0.17991
+  m= 4096 B= 1048576: sup psi = 0.99999999, rho_j = 0.99999999, (1-sup)*m^2 = 0.18277
+  (1-sup)m^2 -> pi^2/54 = 0.18277: the gap below 1 is of exact order 1/m^2; no m-free rho exists
+
+§3.2 remark  r = 1/(b-1): ||b^i r|| = 1/(b-1) for all i; max_theta |phi(r)| = psi_B(r) close to 1
+  b=1024 m=  2: max_theta |phi(1/(b-1))| = 0.635998, 1 - pi^2/(6m^2) = 0.588766
+  b=1024 m=  4: max_theta |phi(1/(b-1))| = 0.900129, 1 - pi^2/(6m^2) = 0.897192
+  b=1024 m=  8: max_theta |phi(1/(b-1))| = 0.974447, 1 - pi^2/(6m^2) = 0.974298
+  b=1024 m= 16: max_theta |phi(1/(b-1))| = 0.993576, 1 - pi^2/(6m^2) = 0.993574
+  b=1024 m= 32: max_theta |phi(1/(b-1))| = 0.998393, 1 - pi^2/(6m^2) = 0.998394
+  b=1024 m= 64: max_theta |phi(1/(b-1))| = 0.999599, 1 - pi^2/(6m^2) = 0.999598
+  b=1024 m=128: max_theta |phi(1/(b-1))| = 0.999901, 1 - pi^2/(6m^2) = 0.999900
+
+§5  arc mass (Lemma 5.1'), brute force with the new g_j
+  b=8 w=5 Q=2 V=1 m=4: sum Gamma = 5.00 <= 215.1
+  b=8 w=6 Q=3 V=2 m=4: sum Gamma = 15.33 <= 1577.5
+  b=16 w=4 Q=2 V=2 m=4: sum Gamma = 6.43 <= 430.3
+  b=16 w=4 Q=2 V=2 m=8: sum Gamma = 7.86 <= 792.6
+  b=8 w=5 Q=3 V=1 m=2: sum Gamma = 4.15 <= 727.9
+  b=16 w=5 Q=3 V=3 m=8: sum Gamma = 14.95 <= 11156.2
+  b=4 w=9 Q=5 V=3 m=2: sum Gamma = 64.00 <= 4096.0
+
+§8  multinomial: Lemma 8.1 (edge shift), Lemma 8.2 (Robbins bracket), Lemma 8.3 (off-centre), mode
+  5375 random cases: |log ratio| <= eps1 (max ratio 0.818); off-centre bound holds
+  Robbins bracket for M_j(b) holds for m = 2..1024, b up to 2^40 (to float accuracy)
+  the balanced vector is the mode (exhaustive, small cases)
+  max_m (2pi)^((m-1)/2) m^(-m/2) = 1.25331 (at m = 2)
+
+§7/§9  exponent bookkeeping and the conditions
+  K1 = 78m+4, K2 = 232m+5, D = 233m+8, p <= 156m+7, s <= 232m+5 verified for m = 2..2^39
+  k0(j) = least k with Phi_j(k) >= 0: {1: 36368, 2: 38924, 3: 41464, 4: 43991, 5: 46506, 6: 49010, 8: 53991, 10: 58941, 20: 83387, 100: 273617, 1000: 2376077, 3000: 7035723}
+  k0(j) <= 2400 j + 36369 for j <= 3000; derived conditions (B4), (C2) hold at k0(j)
+  psi(j) = Phi_j(2400j+36369) is convex with minimum 569.2 at j = 31
+  j=1: at k=36369: eps_j(b) = 10^-10940.7 + 10^-8988.7
+  j=2: at k=38925: eps_j(b) = 10^-11709.4 + 10^-13526.4
+  j=3: at k=41465: eps_j(b) = 10^-12473.2 + 10^-22730.7
+  j=5: at k=46506: eps_j(b) = 10^-13988.9 + 10^-81493.2
+  j=10: at k=58941: eps_j(b) = 10^-17727.7 + 10^-3036794.7
+
+all checks passed

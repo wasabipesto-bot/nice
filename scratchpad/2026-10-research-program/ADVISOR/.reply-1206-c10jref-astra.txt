@@ -1,0 +1,43 @@
+**1. Item checks**
+
+**§1, unchanged results.**
+- **1.1: correct.** \(4\nmid k\) gives \(2^k\bmod 5\in\{2,3,4\}\), and the range condition gives \(b\ge64\).
+- **1.2: correct.** The progression lengths \(M_r\) are positive integers; neither their estimates nor the residue-class decomposition involves a digit weight.
+- **2.1: correct.** Both the statement and the factorization proof allow arbitrary position-dependent complex functions.
+- **4.1, 4.2, 4.3: correct** for each. These concern multiples of a real number, differenced sums, and partial summation, respectively, not digit weights.
+- **4.4: correct. 4.5: correct.** The length is integral and \(0<\delta=1/T\le1\). In particular \(M\ge2^{35}\delta^{-12}\) is a *case* in 4.5, not a hypothesis; the complementary case is covered with \(Q=1\).
+- **6.1: correct.** A qualifying \(Z\) gives a progression sum of modulus at least \(M_r/T\). There is no upper cutoff on \(T\). Only at \(T_0\) must the resulting arcs be narrow enough for classification; the larger thresholds use 5.1′(b).
+- **6.2: correct.** \(K_1\) is a positive integer bounding the base-\(b\) logarithm of the denominator.
+- **Telescoping: correct.** All factors have modulus at most one.
+
+**§2: correct.** Multiplying the digit weights gives \(e(\theta\cdot N)\). Independent uniform middle labels contribute \(\mu^{b-E}\); the constant digit function \(\mu\) transforms to \(\mu\phi_1\), not to \(\mu\phi\). There are two disjoint length-\(D\) edges **per power**, hence \(E=4D\).
+
+**3.1′: correct.** Factoring out \(D_B\) gives \(|\phi|\le |D_B|/B\) even for arbitrary block weights of modulus at most one. The cell bound follows from \(b\|t\|\ge\min(a,b-1-a)\); the harmonic tail gives \(G_j\le m+2+m\ln(b/m)\le G\). The first fractional digit of \(b^i\alpha\bmod1\) is \(a_{i+1}\).
+
+**3.2′: correct.** Above \(1/B\) the bound is \(1/2\); below it the sine quotient decreases on the first lobe. At \(1/(3b)\) the numerator loss minus denominator loss is at least \((0.18026-0.00286)/m^2>1/(6m^2)\). The same envelope covers \(\mu\phi_1\), uniformly in all angles. **COSMETIC:** \(1/(b-1)>1/b\) does not literally rule out *every* threshold above \(1/b\). Use \(1/(b+1)\), whose iterates have norm \(1/(b+1)\).
+
+**3.3′: correct.** Summing \(2\pi d|t|/b\) and using periodicity gives the claimed difference bound.
+
+**5.1′: correct.** For disjoint prefix and suffix the geometry gives at most four strings through digit \(w-s\) per prefix. Summing the nonnegative suffix and prefix weights costs \(G_j^{s+p}\); dropping factors is legal since \(g_j\le1\). In the overlapping case the full mass is \(G_j^w\le G_j^{s+p}\).
+
+**§7 parameters, 7.1′, 7.2′, Proposition 7.3′: correct.** At \(T_0=b^m\) the denominator and width numerator are bounded by \(b^{78m+4}\) and \(b^{232m+5}\); \(p\le156m+7,\ s\le232m+5\) both fit the edges. For arbitrary thresholds, squaring the arc bound yields exponent \(776\log_b G\le1/3\) on \(T_{i+1}\), and \(64/(1-2^{-2/3})<174\).
+
+The propagated middle-position error is \(b^{K_2-D-1}=b^{-m-4}\); Lipschitz and telescoping cost at most \(2\pi b^2\). On non-dyadic arcs the guaranteed exponent is of order **\(b/m\)**, not uniformly \(b/239\): one contraction per \(78m+5\) positions. Both alternatives retain the edge weights, giving \(32\eta G^{776m+24}\) after summation.
+
+**§8 inversion and (8.0): correct.** Coordinatewise character orthogonality detects vector equality even on fixed-sum support. Independence gives the convolution.
+
+**8.1′ — REPAIRABLE.** The factorial identity is correct. The first false line is “\(-y-y^2\le\log(1+y)\)”; take \(y=-1/2\). Replace the lower bound by \(y-y^2\) (differentiate on \([-1/2,1/2]\)). This gives exactly the required \(-E(\lambda+\lambda^2)\); the negative of the denominator log sum is between zero and \(E^2/b\).
+
+**8.2′: correct** through the Robbins bounds: the remainder is \(r_b-mr_B\). **REPAIRABLE:** the subsequent upper bound \(1.25331\) rounds *down*. The inverse prefactor at \(m=2\) is \(\sqrt{\pi/2}=1.25331413\ldots\); use \(1.25332\) (the factor is smaller at \(4\) and decreasing thereafter).
+
+**8.3′: correct.** The positive deviations cost at most \(x(x+1)/(2B)\) in the logarithm after extracting \(B^{-x}\); negative deviations cost at most \(u^2/B\). The extracted powers cancel.
+
+**Proof of Theorem J — REPAIRABLE** at the use of \(1.25331\). With the corrected constant, the multiplier is at most \(175(1.25332)(1.000001)<220\), and the exponent is \(-m/6-1/2+28/2328<-m/6-0.4879\). Off-centre, 8.3′ costs at most \(\exp(m^2(C\sqrt b+1)^2/b)\), as stated. At the centre use \(P_b(s)=M_j(b)\) directly, with no such cost. Since \(m^2E\le b\), \(E\lambda^2\le E^2/b\); hence \(e^{\varepsilon_1}-1\le2(m+2)E^2/b\). This recovers the printed error with \(E=932m+32\).
+
+**§9:** The range equivalence and threshold bounds are **correct**. Taking logarithms gives \(j\le k/2328-\log_2(k\ln2+2)\); feasibility forces \(k\ge4656\), on the increasing branch. The signs at \(36367,36368\) give \(k_0(1)=36368\). At the continuous minimum used for the linear upper bound, \(\psi=0.03(77598)+0.97(36369)\ln2-2328\ln77600>568\), proving \(k_0(j)\le2400j+36369\).
+
+The size checks are **correct**: \(b\ge X^{2328}\) dominates \(10^7m^3\) and \(3000m^4\ln b\). Thus \(N_\rho\ge b/(250m)\) gives \(\rho_j^{N_\rho}\le e^{-b/(1500m^3)}\le b^{-m-2}\). The large-arc error is consequently at most \(64\pi b^{-2m/3-2+24/2328}\), giving the claimed \(175\) bound together with the small arcs. Both are uniformly negligible relative to \(M_j(b)\) by 8.2′. The coarse uniform error follows from \(E\le948m,\ m+2\le2m\). **COSMETIC:** “the method fails” beyond the range is not established; \(\kappa\le1/3\) is sufficient for the chosen rate, not necessary for summability.
+
+**2. Verdict: REPAIRABLE.** Theorem J as stated follows with the two indicated inequality corrections; no change to its range or constants is needed. **COSMETIC:** \(j=1\) treats C10’s statistic, not literally the same quantitative theorem or model.
+
+**3. Prior result:** Not known to me.

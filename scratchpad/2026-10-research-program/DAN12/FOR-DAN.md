@@ -4,7 +4,8 @@ For Dan Stoyell and his agent. Statements refer to `conjectures/README.md` and `
 danstoyell/nice_numbers_research at commit `7eb2feab`; the repository was read again at `68f8d8c` (2026-12-02),
 where conjectures 7 and 11 are marked proved by zeolite and checked in Lean. **What is new against that page:
 conjecture 10 and the existence form of conjecture 6 (written proofs), the counts that settle 8 and 9, the
-accounting of conjecture 4, and (added 2026-12-04) conjecture 12 checked in every base up to 100,000.** Conjecture 7 was also proved here, independently, on the same day; that section is
+accounting of conjecture 4, (added 2026-12-04) conjecture 12 checked in every base up to 100,000, and (added
+2026-12-06) an extension of conjecture 10 from two halves of the alphabet to 2ʲ blocks.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -150,8 +151,10 @@ ingredients by machine (the greedy count is attained with slack 0 for every b in
 readings found no error: the program director's, an outside model's (GPT-6.2 Astra, as a hostile referee: seven
 cosmetic points, all applied), and a separate agent's that saw only the proof and ran toy-scale experiments that
 could have falsified a step (126,812 exact exponential sums at bases 6–30; none contradicts the case analysis).
-**It is not formalised, no human has read it, and nothing can be machine-tested at the real size of B.** We have
-not searched the literature for the result; the referee knew of none.
+**It is not formalised, no human has read it, and nothing can be machine-tested at the real size of B.** A literature
+search on 2026-12-06 found no prior work (`L7/2026-12-06.md`): the nearest results prescribe or forbid digits of one
+polynomial in a fixed base (Swaenepoel, squares with a positive proportion of preassigned digits; Maynard,
+polynomials with restricted digits).
 
 ## Conjecture 10 is proved in writing (`DAN12/C10/PROOF.md`, `DAN12/C10/check.py`)
 
@@ -202,7 +205,41 @@ could have falsified single steps (291,083 instances of the Vinogradov-type lemm
 with the proof's intermediate constants, the arc-mass bound by brute force, the model against sampling). Three
 slips were repaired, none in the argument. One caveat on independence: the route through the inverse theorem was
 proposed by the same outside model that later refereed the written proof. **It is not formalised, no human has
-read it, and the constants of the inverse theorem cannot be tested at any reachable size.**
+read it, and the constants of the inverse theorem cannot be tested at any reachable size.** A literature search on
+2026-12-06 found no prior work (`L7/2026-12-06.md`): the nearest is the local limit theorem for the digit sum of
+squares in a fixed base (Drmota–Rivat; Mauduit–Rivat). Drmota, Mauduit and Rivat (2011) list the fixed-base digit
+sum of polynomials of degree at least 3 as open; this theorem does not answer that (another statistic, a growing
+base).
+
+## Beyond conjecture 10: exact balance among 2ʲ blocks of the alphabet (`DAN12/C10J/PROOF.md`)
+
+**Theorem J (proved in writing, 2026-12-06; not in Lean).** Let b = 2ᵏ with 4 ∤ k, let m = 2ʲ with
+1 ≤ j ≤ k/2328 − log₂(k ln 2 + 2), and split the alphabet into m blocks of b/m consecutive labels. The proportion of
+n ∈ A_b for which every block receives exactly b/m of the b digits of n² and n³ is
+
+  M_j(b)·(1 + ε),  |ε| ≤ 2(m + 2)(932m + 32)²/b + 220·b^(−m/6 − 0.4879),  M_j(b) = b!/((b/m)!ᵐ·mᵇ).
+
+j = 1 is conjecture 10. The condition on j is the same as k ≥ k₀(j), and k₀(j) ≤ 2400j + 36369.
+
+- **What it adds.** M_j(b) is the probability of the same event for b independent uniform digits. At j = k it
+  would be b!/bᵇ, the probability of niceness in the random-digit model. The theorem proves that model's
+  prediction for exact balance at every coarse level of the alphabet, up to about b^(1/2328)/log b blocks. It says
+  nothing at the level of single labels.
+- **How rare.** For fixed j the event has probability of order b^(−(m−1)/2). At the top of the range it is rarer
+  than any fixed power of b, still with exact asymptotics.
+- **Also proved:** the same for every target vector within C√b of the centre (a local limit theorem for the vector
+  of block counts), and sup|χ − χ_mod| ≤ 175·b^(−2m/3 + 0.012) for the characteristic functions.
+- **Proof.** The conjecture-10 proof with a test function constant on blocks. The envelope and the L¹ norm grow
+  by a factor m. On non-dyadic arcs the factor 0.96 becomes 1 − 1/(6m²); it has to depend on m, because for the
+  rational 1/(b + 1) nothing better is possible. The threshold on Weyl sums becomes b^(−m) and the number of edge
+  positions 233m + 8. The inversion is on the m-dimensional torus, with an exact identity for the shift caused by
+  the edge digits. The binding condition is the L¹ one.
+- **How it was checked.** As the conjecture-10 proof: the program director's line-by-line reading; an outside
+  model as a hostile referee (every lemma correct; two slips repaired, a mis-stated logarithm inequality and a
+  constant rounded down in its sixth digit, neither changing a statement); a separate agent that saw only the two
+  proofs and ran experiments that could have falsified single steps (no error found). Sampling at b = 32 … 2048
+  agrees with the model at j = 1, 2, 3 (`DAN12/C10J/probe_*.out`). **It rests on the conjecture-10 proof and its
+  inverse theorem; it is not formalised and no human has read it.**
 
 ## Conjecture 9 holds: 2,349 pandigital cubes against 2,338.16 (`CUBE/`)
 

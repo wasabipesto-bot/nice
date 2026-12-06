@@ -4,6 +4,23 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-06, 06:12 UTC: cycle 27: Theorem J proved in writing; no prior work found for the two earlier proofs
+
+- Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off.
+- Weekly sweep (one Opus agent, `L7/2026-12-06.md`): no prior work for the conjecture 6 and 10 results; nearest
+  papers are fixed-base and single-polynomial. Drmota–Mauduit–Rivat 2011 list the digit sum of polynomials of
+  degree ≥ 3 in a fixed base as open: the pointer for the next line. Nothing bears on the search.
+- C10J.1: the conjecture-10 theorem extended to 2ʲ blocks of the alphabet (exact balance has the multinomial
+  probability, j up to about k/2328). Sketch and kill criterion, sampling probe, prover (11 minutes), my reading,
+  outside referee ($0.52: two slips, repaired), independent checker (no error found). In the document for Dan
+  (file and Claude doc rev 32).
+- My reading missed a mis-stated inequality that the referee caught: I verified the step's conclusion with the
+  right inequality without comparing it to the line as written. Read what is written, not what is meant.
+- Harness: the checker's report file was declined again (its verdict is recorded in `EXPERIMENTS.md`); the prover
+  made one edit with the editing tool after a shell edit was declined, to its own file only.
+- Next (written kill criterion first): the local limit theorem for the digit sum of n³, or of n² and n³, in a
+  growing base. Different from C10 in one place: the arcs around j/(b − 1) are main terms.
+
 ## 2026-12-05, 07:01 UTC: cycle 26: the constructive form of conjecture 6 probed and parked
 
 - Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off

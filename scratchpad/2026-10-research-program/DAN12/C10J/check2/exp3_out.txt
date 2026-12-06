@@ -1,0 +1,385 @@
+b= 8 m=2 w=1 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      22.667  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=2 w=1 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     128.444
+b= 8 m=2 w=1 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     128.444
+b= 8 m=2 w=1 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    5.333 4G^(p+s)=     128.444
+b= 8 m=2 w=1 Q=1 V=7    p=1 s=2 |A|=    8 sumGamma=    5.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=1 V=20   p=1 s=2 |A|=    8 sumGamma=    5.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.333 4G^(p+s)=      22.667  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=1 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.333 4G^(p+s)=     128.444
+b= 8 m=2 w=1 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    4.167 4G^(p+s)=     128.444
+b= 8 m=2 w=1 Q=2 V=3    p=1 s=1 |A|=    8 sumGamma=    5.667 4G^(p+s)=     128.444
+b= 8 m=2 w=1 Q=2 V=7    p=1 s=2 |A|=    8 sumGamma=    5.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=2 V=20   p=1 s=2 |A|=    8 sumGamma=    5.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.333 4G^(p+s)=     128.444
+b= 8 m=2 w=1 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    2.167 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=3 V=1    p=2 s=1 |A|=    8 sumGamma=    5.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=3 V=3    p=2 s=1 |A|=    8 sumGamma=    5.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=3 V=7    p=2 s=2 |A|=    8 sumGamma=    5.667 4G^(p+s)=    4124.494
+b= 8 m=2 w=1 Q=3 V=20   p=2 s=2 |A|=    8 sumGamma=    5.667 4G^(p+s)=    4124.494
+b= 8 m=2 w=1 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    2.833 4G^(p+s)=     128.444
+b= 8 m=2 w=1 Q=5 V=1/2  p=2 s=1 |A|=    6 sumGamma=    3.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=5 V=1    p=2 s=1 |A|=    8 sumGamma=    5.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=5 V=3    p=2 s=1 |A|=    8 sumGamma=    5.667 4G^(p+s)=     727.852
+b= 8 m=2 w=1 Q=5 V=7    p=2 s=2 |A|=    8 sumGamma=    5.667 4G^(p+s)=    4124.494
+b= 8 m=2 w=1 Q=5 V=20   p=2 s=2 |A|=    8 sumGamma=    5.667 4G^(p+s)=    4124.494
+b= 8 m=2 w=2 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      22.667  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=2 w=2 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     128.444  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=2 w=2 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     128.444  (a): sum_omega=    3.000 max strings/prefix=1
+b= 8 m=2 w=2 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    5.333 4G^(p+s)=     128.444  (a): sum_omega=    5.333 max strings/prefix=1
+b= 8 m=2 w=2 Q=1 V=7    p=1 s=2 |A|=   15 sumGamma=   10.333 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   25.667 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.333 4G^(p+s)=      22.667  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=2 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.333 4G^(p+s)=     128.444  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=2 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    4.000 4G^(p+s)=     128.444  (a): sum_omega=    4.000 max strings/prefix=1
+b= 8 m=2 w=2 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    7.111 4G^(p+s)=     128.444  (a): sum_omega=    7.111 max strings/prefix=1
+b= 8 m=2 w=2 Q=2 V=7    p=1 s=2 |A|=   30 sumGamma=   13.778 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=2 V=20   p=1 s=2 |A|=   64 sumGamma=   32.111 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.333 4G^(p+s)=     128.444  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=2 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.750 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    5.167 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=   10.861 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=3 V=7    p=2 s=2 |A|=   50 sumGamma=   22.778 4G^(p+s)=    4124.494
+b= 8 m=2 w=2 Q=3 V=20   p=2 s=2 |A|=   64 sumGamma=   32.111 4G^(p+s)=    4124.494
+b= 8 m=2 w=2 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    2.833 4G^(p+s)=     128.444  (a): sum_omega=    2.833 max strings/prefix=1
+b= 8 m=2 w=2 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    4.583 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=   12.333 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=5 V=3    p=2 s=1 |A|=   52 sumGamma=   23.111 4G^(p+s)=     727.852
+b= 8 m=2 w=2 Q=5 V=7    p=2 s=2 |A|=   64 sumGamma=   32.111 4G^(p+s)=    4124.494
+b= 8 m=2 w=2 Q=5 V=20   p=2 s=2 |A|=   64 sumGamma=   32.111 4G^(p+s)=    4124.494
+b= 8 m=2 w=3 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      22.667  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=2 w=3 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     128.444  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=2 w=3 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     128.444  (a): sum_omega=    3.000 max strings/prefix=1
+b= 8 m=2 w=3 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    5.333 4G^(p+s)=     128.444  (a): sum_omega=    5.333 max strings/prefix=1
+b= 8 m=2 w=3 Q=1 V=7    p=1 s=2 |A|=   15 sumGamma=   10.333 4G^(p+s)=     727.852  (a): sum_omega=   10.333 max strings/prefix=1
+b= 8 m=2 w=3 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   25.667 4G^(p+s)=     727.852  (a): sum_omega=   25.667 max strings/prefix=1
+b= 8 m=2 w=3 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.333 4G^(p+s)=      22.667  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=3 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.333 4G^(p+s)=     128.444  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=3 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    4.000 4G^(p+s)=     128.444  (a): sum_omega=    4.000 max strings/prefix=1
+b= 8 m=2 w=3 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    7.111 4G^(p+s)=     128.444  (a): sum_omega=    7.111 max strings/prefix=1
+b= 8 m=2 w=3 Q=2 V=7    p=1 s=2 |A|=   30 sumGamma=   13.778 4G^(p+s)=     727.852  (a): sum_omega=   13.778 max strings/prefix=1
+b= 8 m=2 w=3 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   34.222 4G^(p+s)=     727.852  (a): sum_omega=   34.222 max strings/prefix=1
+b= 8 m=2 w=3 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.333 4G^(p+s)=     128.444  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=3 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.542 4G^(p+s)=     727.852  (a): sum_omega=    1.542 max strings/prefix=1
+b= 8 m=2 w=3 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    4.583 4G^(p+s)=     727.852  (a): sum_omega=    4.583 max strings/prefix=1
+b= 8 m=2 w=3 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=    8.986 4G^(p+s)=     727.852  (a): sum_omega=    8.986 max strings/prefix=1
+b= 8 m=2 w=3 Q=3 V=7    p=2 s=2 |A|=   58 sumGamma=   19.111 4G^(p+s)=    4124.494
+b= 8 m=2 w=3 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=   51.417 4G^(p+s)=    4124.494
+b= 8 m=2 w=3 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    2.833 4G^(p+s)=     128.444  (a): sum_omega=    2.833 max strings/prefix=1
+b= 8 m=2 w=3 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    3.819 4G^(p+s)=     727.852  (a): sum_omega=    3.819 max strings/prefix=1
+b= 8 m=2 w=3 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=   10.750 4G^(p+s)=     727.852  (a): sum_omega=   10.750 max strings/prefix=1
+b= 8 m=2 w=3 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   22.931 4G^(p+s)=     727.852  (a): sum_omega=   22.931 max strings/prefix=1
+b= 8 m=2 w=3 Q=5 V=7    p=2 s=2 |A|=  144 sumGamma=   48.306 4G^(p+s)=    4124.494
+b= 8 m=2 w=3 Q=5 V=20   p=2 s=2 |A|=  362 sumGamma=  115.870 4G^(p+s)=    4124.494
+b= 8 m=2 w=4 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      22.667  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=2 w=4 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     128.444  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=2 w=4 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     128.444  (a): sum_omega=    3.000 max strings/prefix=1
+b= 8 m=2 w=4 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    5.333 4G^(p+s)=     128.444  (a): sum_omega=    5.333 max strings/prefix=1
+b= 8 m=2 w=4 Q=1 V=7    p=1 s=2 |A|=   15 sumGamma=   10.333 4G^(p+s)=     727.852  (a): sum_omega=   10.333 max strings/prefix=1
+b= 8 m=2 w=4 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   25.667 4G^(p+s)=     727.852  (a): sum_omega=   25.667 max strings/prefix=1
+b= 8 m=2 w=4 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.333 4G^(p+s)=      22.667  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=4 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.333 4G^(p+s)=     128.444  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=4 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    4.000 4G^(p+s)=     128.444  (a): sum_omega=    4.000 max strings/prefix=1
+b= 8 m=2 w=4 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    7.111 4G^(p+s)=     128.444  (a): sum_omega=    7.111 max strings/prefix=1
+b= 8 m=2 w=4 Q=2 V=7    p=1 s=2 |A|=   30 sumGamma=   13.778 4G^(p+s)=     727.852  (a): sum_omega=   13.778 max strings/prefix=1
+b= 8 m=2 w=4 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   34.222 4G^(p+s)=     727.852  (a): sum_omega=   34.222 max strings/prefix=1
+b= 8 m=2 w=4 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.333 4G^(p+s)=     128.444  (a): sum_omega=    1.333 max strings/prefix=1
+b= 8 m=2 w=4 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.438 4G^(p+s)=     727.852  (a): sum_omega=    1.542 max strings/prefix=1
+b= 8 m=2 w=4 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    4.292 4G^(p+s)=     727.852  (a): sum_omega=    4.583 max strings/prefix=1
+b= 8 m=2 w=4 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=    8.049 4G^(p+s)=     727.852  (a): sum_omega=    9.069 max strings/prefix=2
+b= 8 m=2 w=4 Q=3 V=7    p=2 s=2 |A|=   58 sumGamma=   16.444 4G^(p+s)=    4124.494  (a): sum_omega=   16.444 max strings/prefix=1
+b= 8 m=2 w=4 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=   42.819 4G^(p+s)=    4124.494  (a): sum_omega=   42.819 max strings/prefix=1
+b= 8 m=2 w=4 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    2.833 4G^(p+s)=     128.444  (a): sum_omega=    2.833 max strings/prefix=1
+b= 8 m=2 w=4 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    3.382 4G^(p+s)=     727.852  (a): sum_omega=    3.819 max strings/prefix=1
+b= 8 m=2 w=4 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=    9.681 4G^(p+s)=     727.852  (a): sum_omega=   10.750 max strings/prefix=1
+b= 8 m=2 w=4 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   19.660 4G^(p+s)=     727.852  (a): sum_omega=   22.514 max strings/prefix=2
+b= 8 m=2 w=4 Q=5 V=7    p=2 s=2 |A|=  144 sumGamma=   40.620 4G^(p+s)=    4124.494  (a): sum_omega=   40.620 max strings/prefix=1
+b= 8 m=2 w=4 Q=5 V=20   p=2 s=2 |A|=  404 sumGamma=  108.125 4G^(p+s)=    4124.494  (a): sum_omega=  108.125 max strings/prefix=1
+b= 8 m=4 w=1 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      29.333  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=4 w=1 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     215.111
+b= 8 m=4 w=1 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     215.111
+b= 8 m=4 w=1 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    6.667 4G^(p+s)=     215.111
+b= 8 m=4 w=1 Q=1 V=7    p=1 s=2 |A|=    8 sumGamma=    7.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=1 V=20   p=1 s=2 |A|=    8 sumGamma=    7.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.667 4G^(p+s)=      29.333  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=1 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.667 4G^(p+s)=     215.111
+b= 8 m=4 w=1 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    5.333 4G^(p+s)=     215.111
+b= 8 m=4 w=1 Q=2 V=3    p=1 s=1 |A|=    8 sumGamma=    7.333 4G^(p+s)=     215.111
+b= 8 m=4 w=1 Q=2 V=7    p=1 s=2 |A|=    8 sumGamma=    7.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=2 V=20   p=1 s=2 |A|=    8 sumGamma=    7.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.667 4G^(p+s)=     215.111
+b= 8 m=4 w=1 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    3.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=3 V=1    p=2 s=1 |A|=    8 sumGamma=    7.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=3 V=3    p=2 s=1 |A|=    8 sumGamma=    7.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=3 V=7    p=2 s=2 |A|=    8 sumGamma=    7.333 4G^(p+s)=   11568.198
+b= 8 m=4 w=1 Q=3 V=20   p=2 s=2 |A|=    8 sumGamma=    7.333 4G^(p+s)=   11568.198
+b= 8 m=4 w=1 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    3.667 4G^(p+s)=     215.111
+b= 8 m=4 w=1 Q=5 V=1/2  p=2 s=1 |A|=    6 sumGamma=    5.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=5 V=1    p=2 s=1 |A|=    8 sumGamma=    7.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=5 V=3    p=2 s=1 |A|=    8 sumGamma=    7.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=1 Q=5 V=7    p=2 s=2 |A|=    8 sumGamma=    7.333 4G^(p+s)=   11568.198
+b= 8 m=4 w=1 Q=5 V=20   p=2 s=2 |A|=    8 sumGamma=    7.333 4G^(p+s)=   11568.198
+b= 8 m=4 w=2 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      29.333  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=4 w=2 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     215.111  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=4 w=2 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     215.111  (a): sum_omega=    3.000 max strings/prefix=1
+b= 8 m=4 w=2 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    6.667 4G^(p+s)=     215.111  (a): sum_omega=    6.667 max strings/prefix=1
+b= 8 m=4 w=2 Q=1 V=7    p=1 s=2 |A|=   15 sumGamma=   13.667 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   37.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.667 4G^(p+s)=      29.333  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=2 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.667 4G^(p+s)=     215.111  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=2 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    5.000 4G^(p+s)=     215.111  (a): sum_omega=    5.000 max strings/prefix=1
+b= 8 m=4 w=2 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=   11.111 4G^(p+s)=     215.111  (a): sum_omega=   11.111 max strings/prefix=1
+b= 8 m=4 w=2 Q=2 V=7    p=1 s=2 |A|=   30 sumGamma=   22.778 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=2 V=20   p=1 s=2 |A|=   64 sumGamma=   53.778 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.667 4G^(p+s)=     215.111  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=2 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    3.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    8.667 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=   21.444 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=3 V=7    p=2 s=2 |A|=   50 sumGamma=   41.111 4G^(p+s)=   11568.198
+b= 8 m=4 w=2 Q=3 V=20   p=2 s=2 |A|=   64 sumGamma=   53.778 4G^(p+s)=   11568.198
+b= 8 m=4 w=2 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    3.667 4G^(p+s)=     215.111  (a): sum_omega=    3.667 max strings/prefix=1
+b= 8 m=4 w=2 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    8.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=   20.333 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=5 V=3    p=2 s=1 |A|=   52 sumGamma=   42.778 4G^(p+s)=    1577.481
+b= 8 m=4 w=2 Q=5 V=7    p=2 s=2 |A|=   64 sumGamma=   53.778 4G^(p+s)=   11568.198
+b= 8 m=4 w=2 Q=5 V=20   p=2 s=2 |A|=   64 sumGamma=   53.778 4G^(p+s)=   11568.198
+b= 8 m=4 w=3 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      29.333  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=4 w=3 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     215.111  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=4 w=3 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     215.111  (a): sum_omega=    3.000 max strings/prefix=1
+b= 8 m=4 w=3 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    6.667 4G^(p+s)=     215.111  (a): sum_omega=    6.667 max strings/prefix=1
+b= 8 m=4 w=3 Q=1 V=7    p=1 s=2 |A|=   15 sumGamma=   13.667 4G^(p+s)=    1577.481  (a): sum_omega=   13.667 max strings/prefix=1
+b= 8 m=4 w=3 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   37.333 4G^(p+s)=    1577.481  (a): sum_omega=   37.333 max strings/prefix=1
+b= 8 m=4 w=3 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.667 4G^(p+s)=      29.333  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=3 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.667 4G^(p+s)=     215.111  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=3 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    5.000 4G^(p+s)=     215.111  (a): sum_omega=    5.000 max strings/prefix=1
+b= 8 m=4 w=3 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=   11.111 4G^(p+s)=     215.111  (a): sum_omega=   11.111 max strings/prefix=1
+b= 8 m=4 w=3 Q=2 V=7    p=1 s=2 |A|=   30 sumGamma=   22.778 4G^(p+s)=    1577.481  (a): sum_omega=   22.778 max strings/prefix=1
+b= 8 m=4 w=3 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   62.222 4G^(p+s)=    1577.481  (a): sum_omega=   62.222 max strings/prefix=1
+b= 8 m=4 w=3 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.667 4G^(p+s)=     215.111  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=3 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    3.333 4G^(p+s)=    1577.481  (a): sum_omega=    3.333 max strings/prefix=1
+b= 8 m=4 w=3 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    8.667 4G^(p+s)=    1577.481  (a): sum_omega=    8.667 max strings/prefix=1
+b= 8 m=4 w=3 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=   21.444 4G^(p+s)=    1577.481  (a): sum_omega=   21.444 max strings/prefix=1
+b= 8 m=4 w=3 Q=3 V=7    p=2 s=2 |A|=   58 sumGamma=   45.778 4G^(p+s)=   11568.198
+b= 8 m=4 w=3 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=  125.778 4G^(p+s)=   11568.198
+b= 8 m=4 w=3 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    3.667 4G^(p+s)=     215.111  (a): sum_omega=    3.667 max strings/prefix=1
+b= 8 m=4 w=3 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    7.778 4G^(p+s)=    1577.481  (a): sum_omega=    7.778 max strings/prefix=1
+b= 8 m=4 w=3 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=   19.333 4G^(p+s)=    1577.481  (a): sum_omega=   19.333 max strings/prefix=1
+b= 8 m=4 w=3 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   50.222 4G^(p+s)=    1577.481  (a): sum_omega=   50.222 max strings/prefix=1
+b= 8 m=4 w=3 Q=5 V=7    p=2 s=2 |A|=  144 sumGamma=  110.778 4G^(p+s)=   11568.198
+b= 8 m=4 w=3 Q=5 V=20   p=2 s=2 |A|=  362 sumGamma=  275.630 4G^(p+s)=   11568.198
+b= 8 m=4 w=4 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      29.333  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=4 w=4 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     215.111  (a): sum_omega=    1.000 max strings/prefix=1
+b= 8 m=4 w=4 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     215.111  (a): sum_omega=    3.000 max strings/prefix=1
+b= 8 m=4 w=4 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    6.667 4G^(p+s)=     215.111  (a): sum_omega=    6.667 max strings/prefix=1
+b= 8 m=4 w=4 Q=1 V=7    p=1 s=2 |A|=   15 sumGamma=   13.667 4G^(p+s)=    1577.481  (a): sum_omega=   13.667 max strings/prefix=1
+b= 8 m=4 w=4 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   37.333 4G^(p+s)=    1577.481  (a): sum_omega=   37.333 max strings/prefix=1
+b= 8 m=4 w=4 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.667 4G^(p+s)=      29.333  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=4 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.667 4G^(p+s)=     215.111  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=4 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    5.000 4G^(p+s)=     215.111  (a): sum_omega=    5.000 max strings/prefix=1
+b= 8 m=4 w=4 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=   11.111 4G^(p+s)=     215.111  (a): sum_omega=   11.111 max strings/prefix=1
+b= 8 m=4 w=4 Q=2 V=7    p=1 s=2 |A|=   30 sumGamma=   22.778 4G^(p+s)=    1577.481  (a): sum_omega=   22.778 max strings/prefix=1
+b= 8 m=4 w=4 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   62.222 4G^(p+s)=    1577.481  (a): sum_omega=   62.222 max strings/prefix=1
+b= 8 m=4 w=4 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.667 4G^(p+s)=     215.111  (a): sum_omega=    1.667 max strings/prefix=1
+b= 8 m=4 w=4 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    3.333 4G^(p+s)=    1577.481  (a): sum_omega=    3.333 max strings/prefix=1
+b= 8 m=4 w=4 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    8.667 4G^(p+s)=    1577.481  (a): sum_omega=    8.667 max strings/prefix=1
+b= 8 m=4 w=4 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=   21.444 4G^(p+s)=    1577.481  (a): sum_omega=   21.778 max strings/prefix=2
+b= 8 m=4 w=4 Q=3 V=7    p=2 s=2 |A|=   58 sumGamma=   45.778 4G^(p+s)=   11568.198  (a): sum_omega=   45.778 max strings/prefix=1
+b= 8 m=4 w=4 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=  125.778 4G^(p+s)=   11568.198  (a): sum_omega=  125.778 max strings/prefix=1
+b= 8 m=4 w=4 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    3.667 4G^(p+s)=     215.111  (a): sum_omega=    3.667 max strings/prefix=1
+b= 8 m=4 w=4 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    7.333 4G^(p+s)=    1577.481  (a): sum_omega=    7.778 max strings/prefix=1
+b= 8 m=4 w=4 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=   18.444 4G^(p+s)=    1577.481  (a): sum_omega=   19.333 max strings/prefix=1
+b= 8 m=4 w=4 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   47.444 4G^(p+s)=    1577.481  (a): sum_omega=   49.556 max strings/prefix=2
+b= 8 m=4 w=4 Q=5 V=7    p=2 s=2 |A|=  144 sumGamma=  104.074 4G^(p+s)=   11568.198  (a): sum_omega=  104.074 max strings/prefix=1
+b= 8 m=4 w=4 Q=5 V=20   p=2 s=2 |A|=  404 sumGamma=  292.778 4G^(p+s)=   11568.198  (a): sum_omega=  292.778 max strings/prefix=1
+b=16 m=2 w=1 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      28.743  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=2 w=1 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    5.333 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=1 V=7    p=1 s=1 |A|=   15 sumGamma=    7.043 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=1 V=20   p=1 s=2 |A|=   16 sumGamma=    7.186 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.143 4G^(p+s)=      28.743  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=1 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.143 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    3.452 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    6.602 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=2 V=7    p=1 s=1 |A|=   16 sumGamma=    7.186 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=2 V=20   p=1 s=2 |A|=   16 sumGamma=    7.186 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.143 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.593 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    4.269 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=3 V=3    p=2 s=1 |A|=   16 sumGamma=    7.186 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=3 V=7    p=2 s=1 |A|=   16 sumGamma=    7.186 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=3 V=20   p=2 s=2 |A|=   16 sumGamma=    7.186 4G^(p+s)=   10664.482
+b=16 m=2 w=1 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    1.726 4G^(p+s)=     206.538
+b=16 m=2 w=1 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    3.376 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=5 V=1    p=2 s=1 |A|=   14 sumGamma=    5.686 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=5 V=3    p=2 s=1 |A|=   16 sumGamma=    7.186 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=5 V=7    p=2 s=1 |A|=   16 sumGamma=    7.186 4G^(p+s)=    1484.123
+b=16 m=2 w=1 Q=5 V=20   p=2 s=2 |A|=   16 sumGamma=    7.186 4G^(p+s)=   10664.482
+b=16 m=2 w=2 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      28.743  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=2 w=2 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     206.538  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=2 w=2 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     206.538  (a): sum_omega=    3.000 max strings/prefix=1
+b=16 m=2 w=2 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    5.333 4G^(p+s)=     206.538  (a): sum_omega=    5.333 max strings/prefix=1
+b=16 m=2 w=2 Q=1 V=7    p=1 s=1 |A|=   15 sumGamma=    7.043 4G^(p+s)=     206.538  (a): sum_omega=    7.043 max strings/prefix=1
+b=16 m=2 w=2 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   20.288 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.143 4G^(p+s)=      28.743  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=2 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.143 4G^(p+s)=     206.538  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=2 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    3.429 4G^(p+s)=     206.538  (a): sum_omega=    3.429 max strings/prefix=1
+b=16 m=2 w=2 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    6.095 4G^(p+s)=     206.538  (a): sum_omega=    6.095 max strings/prefix=1
+b=16 m=2 w=2 Q=2 V=7    p=1 s=1 |A|=   30 sumGamma=    8.049 4G^(p+s)=     206.538  (a): sum_omega=    8.049 max strings/prefix=1
+b=16 m=2 w=2 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   23.327 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.143 4G^(p+s)=     206.538  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=2 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.233 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    3.592 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=    6.661 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=3 V=7    p=2 s=1 |A|=   58 sumGamma=   10.607 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=   30.317 4G^(p+s)=   10664.482
+b=16 m=2 w=2 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    1.726 4G^(p+s)=     206.538  (a): sum_omega=    1.726 max strings/prefix=1
+b=16 m=2 w=2 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    2.155 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=    5.927 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   12.067 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=5 V=7    p=2 s=1 |A|=  140 sumGamma=   21.670 4G^(p+s)=    1484.123
+b=16 m=2 w=2 Q=5 V=20   p=2 s=2 |A|=  234 sumGamma=   44.180 4G^(p+s)=   10664.482
+b=16 m=2 w=3 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      28.743  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=2 w=3 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     206.538  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=2 w=3 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     206.538  (a): sum_omega=    3.000 max strings/prefix=1
+b=16 m=2 w=3 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    5.333 4G^(p+s)=     206.538  (a): sum_omega=    5.333 max strings/prefix=1
+b=16 m=2 w=3 Q=1 V=7    p=1 s=1 |A|=   15 sumGamma=    7.043 4G^(p+s)=     206.538  (a): sum_omega=    7.043 max strings/prefix=1
+b=16 m=2 w=3 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   20.288 4G^(p+s)=    1484.123  (a): sum_omega=   20.288 max strings/prefix=1
+b=16 m=2 w=3 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.143 4G^(p+s)=      28.743  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=3 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.143 4G^(p+s)=     206.538  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=3 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    3.429 4G^(p+s)=     206.538  (a): sum_omega=    3.429 max strings/prefix=1
+b=16 m=2 w=3 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    6.095 4G^(p+s)=     206.538  (a): sum_omega=    6.095 max strings/prefix=1
+b=16 m=2 w=3 Q=2 V=7    p=1 s=1 |A|=   30 sumGamma=    8.049 4G^(p+s)=     206.538  (a): sum_omega=    8.049 max strings/prefix=1
+b=16 m=2 w=3 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   23.186 4G^(p+s)=    1484.123  (a): sum_omega=   23.186 max strings/prefix=1
+b=16 m=2 w=3 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.143 4G^(p+s)=     206.538  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=3 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.161 4G^(p+s)=    1484.123  (a): sum_omega=    1.161 max strings/prefix=1
+b=16 m=2 w=3 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    3.461 4G^(p+s)=    1484.123  (a): sum_omega=    3.461 max strings/prefix=1
+b=16 m=2 w=3 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=    6.208 4G^(p+s)=    1484.123  (a): sum_omega=    6.208 max strings/prefix=1
+b=16 m=2 w=3 Q=3 V=7    p=2 s=1 |A|=   58 sumGamma=    8.561 4G^(p+s)=    1484.123  (a): sum_omega=    8.561 max strings/prefix=1
+b=16 m=2 w=3 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=   24.584 4G^(p+s)=   10664.482
+b=16 m=2 w=3 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    1.726 4G^(p+s)=     206.538  (a): sum_omega=    1.726 max strings/prefix=1
+b=16 m=2 w=3 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    1.847 4G^(p+s)=    1484.123  (a): sum_omega=    1.847 max strings/prefix=1
+b=16 m=2 w=3 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=    5.387 4G^(p+s)=    1484.123  (a): sum_omega=    5.387 max strings/prefix=1
+b=16 m=2 w=3 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   10.021 4G^(p+s)=    1484.123  (a): sum_omega=   10.021 max strings/prefix=1
+b=16 m=2 w=3 Q=5 V=7    p=2 s=1 |A|=  144 sumGamma=   14.755 4G^(p+s)=    1484.123  (a): sum_omega=   14.755 max strings/prefix=1
+b=16 m=2 w=3 Q=5 V=20   p=2 s=2 |A|=  404 sumGamma=   42.250 4G^(p+s)=   10664.482
+b=16 m=2 w=4 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      28.743  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=2 w=4 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     206.538  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=2 w=4 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     206.538  (a): sum_omega=    3.000 max strings/prefix=1
+b=16 m=2 w=4 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    5.333 4G^(p+s)=     206.538  (a): sum_omega=    5.333 max strings/prefix=1
+b=16 m=2 w=4 Q=1 V=7    p=1 s=1 |A|=   15 sumGamma=    7.043 4G^(p+s)=     206.538  (a): sum_omega=    7.043 max strings/prefix=1
+b=16 m=2 w=4 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   20.288 4G^(p+s)=    1484.123  (a): sum_omega=   20.288 max strings/prefix=1
+b=16 m=2 w=4 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.143 4G^(p+s)=      28.743  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=4 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.143 4G^(p+s)=     206.538  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=4 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    3.429 4G^(p+s)=     206.538  (a): sum_omega=    3.429 max strings/prefix=1
+b=16 m=2 w=4 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    6.095 4G^(p+s)=     206.538  (a): sum_omega=    6.095 max strings/prefix=1
+b=16 m=2 w=4 Q=2 V=7    p=1 s=1 |A|=   30 sumGamma=    8.049 4G^(p+s)=     206.538  (a): sum_omega=    8.049 max strings/prefix=1
+b=16 m=2 w=4 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   23.186 4G^(p+s)=    1484.123  (a): sum_omega=   23.186 max strings/prefix=1
+b=16 m=2 w=4 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.143 4G^(p+s)=     206.538  (a): sum_omega=    1.143 max strings/prefix=1
+b=16 m=2 w=4 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.146 4G^(p+s)=    1484.123  (a): sum_omega=    1.161 max strings/prefix=1
+b=16 m=2 w=4 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    3.435 4G^(p+s)=    1484.123  (a): sum_omega=    3.461 max strings/prefix=1
+b=16 m=2 w=4 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=    6.118 4G^(p+s)=    1484.123  (a): sum_omega=    6.208 max strings/prefix=1
+b=16 m=2 w=4 Q=3 V=7    p=2 s=1 |A|=   58 sumGamma=    8.151 4G^(p+s)=    1484.123  (a): sum_omega=    8.531 max strings/prefix=2
+b=16 m=2 w=4 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=   23.466 4G^(p+s)=   10664.482  (a): sum_omega=   23.466 max strings/prefix=1
+b=16 m=2 w=4 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    1.726 4G^(p+s)=     206.538  (a): sum_omega=    1.726 max strings/prefix=1
+b=16 m=2 w=4 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    1.762 4G^(p+s)=    1484.123  (a): sum_omega=    1.847 max strings/prefix=1
+b=16 m=2 w=4 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=    5.241 4G^(p+s)=    1484.123  (a): sum_omega=    5.387 max strings/prefix=1
+b=16 m=2 w=4 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=    9.452 4G^(p+s)=    1484.123  (a): sum_omega=   10.021 max strings/prefix=1
+b=16 m=2 w=4 Q=5 V=7    p=2 s=1 |A|=  144 sumGamma=   12.904 4G^(p+s)=    1484.123  (a): sum_omega=   14.423 max strings/prefix=2
+b=16 m=2 w=4 Q=5 V=20   p=2 s=2 |A|=  404 sumGamma=   37.091 4G^(p+s)=   10664.482  (a): sum_omega=   37.091 max strings/prefix=1
+b=16 m=4 w=1 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      41.486  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=4 w=1 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    6.667 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=1 V=7    p=1 s=1 |A|=   15 sumGamma=   10.086 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=1 V=20   p=1 s=2 |A|=   16 sumGamma=   10.371 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.286 4G^(p+s)=      41.486  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=1 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.286 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    3.905 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    9.205 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=2 V=7    p=1 s=1 |A|=   16 sumGamma=   10.371 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=2 V=20   p=1 s=2 |A|=   16 sumGamma=   10.371 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.286 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    2.186 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    5.538 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=3 V=3    p=2 s=1 |A|=   16 sumGamma=   10.371 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=3 V=7    p=2 s=1 |A|=   16 sumGamma=   10.371 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=3 V=20   p=2 s=2 |A|=   16 sumGamma=   10.371 4G^(p+s)=   46282.234
+b=16 m=4 w=1 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    2.452 4G^(p+s)=     430.266
+b=16 m=4 w=1 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    5.752 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=5 V=1    p=2 s=1 |A|=   14 sumGamma=    8.371 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=5 V=3    p=2 s=1 |A|=   16 sumGamma=   10.371 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=5 V=7    p=2 s=1 |A|=   16 sumGamma=   10.371 4G^(p+s)=    4462.474
+b=16 m=4 w=1 Q=5 V=20   p=2 s=2 |A|=   16 sumGamma=   10.371 4G^(p+s)=   46282.234
+b=16 m=4 w=2 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      41.486  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=4 w=2 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     430.266  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=4 w=2 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     430.266  (a): sum_omega=    3.000 max strings/prefix=1
+b=16 m=4 w=2 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    6.667 4G^(p+s)=     430.266  (a): sum_omega=    6.667 max strings/prefix=1
+b=16 m=4 w=2 Q=1 V=7    p=1 s=1 |A|=   15 sumGamma=   10.086 4G^(p+s)=     430.266  (a): sum_omega=   10.086 max strings/prefix=1
+b=16 m=4 w=2 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   28.576 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.286 4G^(p+s)=      41.486  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=2 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.286 4G^(p+s)=     430.266  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=2 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    3.857 4G^(p+s)=     430.266  (a): sum_omega=    3.857 max strings/prefix=1
+b=16 m=4 w=2 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    8.571 4G^(p+s)=     430.266  (a): sum_omega=    8.571 max strings/prefix=1
+b=16 m=4 w=2 Q=2 V=7    p=1 s=1 |A|=   30 sumGamma=   12.967 4G^(p+s)=     430.266  (a): sum_omega=   12.967 max strings/prefix=1
+b=16 m=4 w=2 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   37.114 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.286 4G^(p+s)=     430.266  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=2 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.646 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    4.510 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=   10.834 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=3 V=7    p=2 s=1 |A|=   58 sumGamma=   20.098 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=   58.041 4G^(p+s)=   46282.234
+b=16 m=4 w=2 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    2.452 4G^(p+s)=     430.266  (a): sum_omega=    2.452 max strings/prefix=1
+b=16 m=4 w=2 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    4.168 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=   10.350 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   25.793 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=5 V=7    p=2 s=1 |A|=  140 sumGamma=   51.284 4G^(p+s)=    4462.474
+b=16 m=4 w=2 Q=5 V=20   p=2 s=2 |A|=  234 sumGamma=   95.657 4G^(p+s)=   46282.234
+b=16 m=4 w=3 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      41.486  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=4 w=3 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     430.266  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=4 w=3 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     430.266  (a): sum_omega=    3.000 max strings/prefix=1
+b=16 m=4 w=3 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    6.667 4G^(p+s)=     430.266  (a): sum_omega=    6.667 max strings/prefix=1
+b=16 m=4 w=3 Q=1 V=7    p=1 s=1 |A|=   15 sumGamma=   10.086 4G^(p+s)=     430.266  (a): sum_omega=   10.086 max strings/prefix=1
+b=16 m=4 w=3 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   28.576 4G^(p+s)=    4462.474  (a): sum_omega=   28.576 max strings/prefix=1
+b=16 m=4 w=3 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.286 4G^(p+s)=      41.486  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=3 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.286 4G^(p+s)=     430.266  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=3 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    3.857 4G^(p+s)=     430.266  (a): sum_omega=    3.857 max strings/prefix=1
+b=16 m=4 w=3 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    8.571 4G^(p+s)=     430.266  (a): sum_omega=    8.571 max strings/prefix=1
+b=16 m=4 w=3 Q=2 V=7    p=1 s=1 |A|=   30 sumGamma=   12.967 4G^(p+s)=     430.266  (a): sum_omega=   12.967 max strings/prefix=1
+b=16 m=4 w=3 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   36.741 4G^(p+s)=    4462.474  (a): sum_omega=   36.741 max strings/prefix=1
+b=16 m=4 w=3 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.286 4G^(p+s)=     430.266  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=3 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.430 4G^(p+s)=    4462.474  (a): sum_omega=    1.430 max strings/prefix=1
+b=16 m=4 w=3 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    4.118 4G^(p+s)=    4462.474  (a): sum_omega=    4.118 max strings/prefix=1
+b=16 m=4 w=3 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=    9.477 4G^(p+s)=    4462.474  (a): sum_omega=    9.477 max strings/prefix=1
+b=16 m=4 w=3 Q=3 V=7    p=2 s=1 |A|=   58 sumGamma=   15.820 4G^(p+s)=    4462.474  (a): sum_omega=   15.820 max strings/prefix=1
+b=16 m=4 w=3 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=   45.112 4G^(p+s)=   46282.234
+b=16 m=4 w=3 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    2.452 4G^(p+s)=     430.266  (a): sum_omega=    2.452 max strings/prefix=1
+b=16 m=4 w=3 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    3.419 4G^(p+s)=    4462.474  (a): sum_omega=    3.419 max strings/prefix=1
+b=16 m=4 w=3 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=    9.028 4G^(p+s)=    4462.474  (a): sum_omega=    9.028 max strings/prefix=1
+b=16 m=4 w=3 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   21.529 4G^(p+s)=    4462.474  (a): sum_omega=   21.529 max strings/prefix=1
+b=16 m=4 w=3 Q=5 V=7    p=2 s=1 |A|=  144 sumGamma=   39.251 4G^(p+s)=    4462.474  (a): sum_omega=   39.251 max strings/prefix=1
+b=16 m=4 w=3 Q=5 V=20   p=2 s=2 |A|=  404 sumGamma=  111.074 4G^(p+s)=   46282.234
+b=16 m=4 w=4 Q=1 V=0    p=1 s=0 |A|=    1 sumGamma=    1.000 4G^(p+s)=      41.486  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=4 w=4 Q=1 V=1/2  p=1 s=1 |A|=    1 sumGamma=    1.000 4G^(p+s)=     430.266  (a): sum_omega=    1.000 max strings/prefix=1
+b=16 m=4 w=4 Q=1 V=1    p=1 s=1 |A|=    3 sumGamma=    3.000 4G^(p+s)=     430.266  (a): sum_omega=    3.000 max strings/prefix=1
+b=16 m=4 w=4 Q=1 V=3    p=1 s=1 |A|=    7 sumGamma=    6.667 4G^(p+s)=     430.266  (a): sum_omega=    6.667 max strings/prefix=1
+b=16 m=4 w=4 Q=1 V=7    p=1 s=1 |A|=   15 sumGamma=   10.086 4G^(p+s)=     430.266  (a): sum_omega=   10.086 max strings/prefix=1
+b=16 m=4 w=4 Q=1 V=20   p=1 s=2 |A|=   41 sumGamma=   28.576 4G^(p+s)=    4462.474  (a): sum_omega=   28.576 max strings/prefix=1
+b=16 m=4 w=4 Q=2 V=0    p=1 s=0 |A|=    2 sumGamma=    1.286 4G^(p+s)=      41.486  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=4 Q=2 V=1/2  p=1 s=1 |A|=    2 sumGamma=    1.286 4G^(p+s)=     430.266  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=4 Q=2 V=1    p=1 s=1 |A|=    6 sumGamma=    3.857 4G^(p+s)=     430.266  (a): sum_omega=    3.857 max strings/prefix=1
+b=16 m=4 w=4 Q=2 V=3    p=1 s=1 |A|=   14 sumGamma=    8.571 4G^(p+s)=     430.266  (a): sum_omega=    8.571 max strings/prefix=1
+b=16 m=4 w=4 Q=2 V=7    p=1 s=1 |A|=   30 sumGamma=   12.967 4G^(p+s)=     430.266  (a): sum_omega=   12.967 max strings/prefix=1
+b=16 m=4 w=4 Q=2 V=20   p=1 s=2 |A|=   82 sumGamma=   36.741 4G^(p+s)=    4462.474  (a): sum_omega=   36.741 max strings/prefix=1
+b=16 m=4 w=4 Q=3 V=0    p=2 s=0 |A|=    2 sumGamma=    1.286 4G^(p+s)=     430.266  (a): sum_omega=    1.286 max strings/prefix=1
+b=16 m=4 w=4 Q=3 V=1/2  p=2 s=1 |A|=    4 sumGamma=    1.343 4G^(p+s)=    4462.474  (a): sum_omega=    1.430 max strings/prefix=1
+b=16 m=4 w=4 Q=3 V=1    p=2 s=1 |A|=   10 sumGamma=    3.962 4G^(p+s)=    4462.474  (a): sum_omega=    4.118 max strings/prefix=1
+b=16 m=4 w=4 Q=3 V=3    p=2 s=1 |A|=   26 sumGamma=    8.933 4G^(p+s)=    4462.474  (a): sum_omega=    9.477 max strings/prefix=1
+b=16 m=4 w=4 Q=3 V=7    p=2 s=1 |A|=   58 sumGamma=   14.108 4G^(p+s)=    4462.474  (a): sum_omega=   15.700 max strings/prefix=2
+b=16 m=4 w=4 Q=3 V=20   p=2 s=2 |A|=  162 sumGamma=   40.089 4G^(p+s)=   46282.234  (a): sum_omega=   40.089 max strings/prefix=1
+b=16 m=4 w=4 Q=5 V=0    p=2 s=0 |A|=    4 sumGamma=    2.452 4G^(p+s)=     430.266  (a): sum_omega=    2.452 max strings/prefix=1
+b=16 m=4 w=4 Q=5 V=1/2  p=2 s=1 |A|=   10 sumGamma=    3.031 4G^(p+s)=    4462.474  (a): sum_omega=    3.419 max strings/prefix=1
+b=16 m=4 w=4 Q=5 V=1    p=2 s=1 |A|=   24 sumGamma=    8.351 4G^(p+s)=    4462.474  (a): sum_omega=    9.028 max strings/prefix=1
+b=16 m=4 w=4 Q=5 V=3    p=2 s=1 |A|=   64 sumGamma=   19.391 4G^(p+s)=    4462.474  (a): sum_omega=   21.529 max strings/prefix=1
+b=16 m=4 w=4 Q=5 V=7    p=2 s=1 |A|=  144 sumGamma=   33.024 4G^(p+s)=    4462.474  (a): sum_omega=   37.627 max strings/prefix=2
+b=16 m=4 w=4 Q=5 V=20   p=2 s=2 |A|=  404 sumGamma=   93.328 4G^(p+s)=   46282.234  (a): sum_omega=   93.328 max strings/prefix=1
+cases=384 violations=0
