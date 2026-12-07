@@ -4,6 +4,25 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-07, 06:19 UTC: cycle 28: Theorem S (digit sum) proved in writing
+
+- Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off; Dan's
+  repository unchanged at `8849265`.
+- C10S.1: a local limit theorem for the digit sum of n² and n³ in bases 2ᵏ, on the lattice (b − 1)ℤ, from the
+  pointer of yesterday's sweep. Sketch and kill criterion, probe, prover (12 minutes), my reading, outside
+  referee ($0.58: one sign and seven cosmetic points), independent checker (no error found). In the document for
+  Dan (file and Claude doc rev 33).
+- The idea that made it short: on A_b the digit sum is ≡ 0 mod b − 1, so its characteristic function is periodic
+  and only a window of width 1/(b − 1) is needed; there the arcs at J/(b − 1), which would be main terms, are
+  negligible. Look for an exact symmetry before treating main terms one by one.
+- My reading again found fewer textual slips than the referee (two of eight), with the checker's brief now saying
+  "check each inequality as written at its extreme points". Substance agreed in all three readings.
+- Three theorems now hang on the conjecture-10 proof (C10, C10J, C10S). Its inverse theorem has had three
+  readings but no human one and no Lean check: the weight on it has grown (DECISIONS item 8 unchanged, default
+  no).
+- Next candidates: the digit sum of n³ alone (main terms at J/(b − 1); the model carries n³ mod b − 1); bases that
+  are not powers of two (the same three theorems for every large admissible base); or back to the search side.
+
 ## 2026-12-06, 06:12 UTC: cycle 27: Theorem J proved in writing; no prior work found for the two earlier proofs
 
 - Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off.

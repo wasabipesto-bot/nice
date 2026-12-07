@@ -1,0 +1,39 @@
+**1. Item checks**
+
+**§1.** C10 Lemmas 1.1 and 1.2: correct; \(4\nmid k\) excludes \(b\equiv1\bmod5\), and 1.2 ensures the averaging set is nonempty. Lemma 2.1: correct for both choices of local functions, including constant complex functions. Lemmas 4.1, 4.2, 4.3 and Propositions 4.4, 4.5: correct as imports; their use is internal to the unchanged transfer argument, with integer progression length \(M_r\). Lemma 6.1: correct, including arbitrarily large \(T_j\). Lemma 6.2(a) and the first assertion of (b): correct for the reduced denominators used here. Lemma 3.2: correct; setting C10’s test parameter to zero gives the *unshifted* kernel bound at any real argument. C10 §7 bookkeeping, telescoping, and §9 bounds on \(G_b,N_\rho,\eta\): correct; the fixed bounds \(477,702\) are needed only at \(T=b^3\).
+
+**§2.** Lemma 2.0 and (2.1): correct. Reduction modulo \(b-1\) sums the digits, and it is the *whole integrand* that is periodic for the indicated \(s\). The unit interval integrates exactly \(b-1\) periods; closed endpoints do not change either integral. Test function and model: correct. The negative DFT sign gives \(t-\theta\); a constant middle function gives \(\mu\phi_1(t)\), not a shifted kernel. There are \(b-2820\) independent replacement digits, not constrained to preserve the congruence.
+
+**3.1′:** correct under the standing even-base assumption (retain “even” if quoting it separately). The cell is selected by \(b^i\alpha\bmod1\), **before** subtracting \(\theta\). Its distance from zero is at least \(m/b\); the shift costs at most \(1/b\). The four cells with \(m\le1\) require only the trivial bound. Counting each \(m\) twice gives \(4+H_{b/2-2}\le\ln b+4.307\le G_b\).
+
+**3.2′:** correct, by the unshifted estimate at \(t-\theta,t,-\theta\), respectively. **3.3′:** correct; each difference from its value at zero costs at most \(\pi(b-1)|t|\), then periodicity permits the nearest representative.
+
+**5.1′:** correct. Four strings per prefix is independent of the weights; summing suffix and prefix weights supplies \(G'^sG'^p\). For overlap use \(G'^w\le G'^{p+s}\).
+
+**6.2′:** correct. Two successive strict failures force multiplication of the distance by \(b\): the folded alternative gives distance \(>1-b\tau\ge\tau\). \(K\) multiplications contradict the initial lower bound \(b^{-K}\). Nonintegral \(J/(b-1)\) has constant distance at least \(1/(b-1)\); \(1/(b+1)\) attains equality at the sharp threshold (admissible for \(K\ge2\)).
+
+**7.1′:** correct. Twice the digit exponent gives \(28+776\log_b T_{j+1}\); (B2) gives geometric summation with constant \(64/(1-2^{-2/3})<174\).
+
+**7.2′:** correct bounds. Middle-position approximation costs \(b^{701-705-1}=b^{-5}\); dyadic telescoping therefore costs \(2\pi b^{-3}\). **COSMETIC:** \(128^{-4}=3.7253\ldots\,10^{-9}\), not \(2.7\,10^{-9}\). The scaled shifted lower bound is still \(>0.33606\) at 128, increasing thereafter, but below \(1/3\) at 64. The unshifted bound is larger, so each disjoint block contracts **both** products. Prefix and suffix are covered by the common edges, giving \(32\eta G_b^{2358}\).
+
+**7.3′:** correct. No count or bound depends on the chosen point of \(W\). Both exponents \(-2+28/2328,-3+2358/2328\) are below \(-1.987\), and \(174+64\pi<376\).
+
+**8.1:** correct. The window error costs \(E_{\rm tot}\), not \((b-1)E_{\rm tot}\). Outside it the model alone is integrated; the bound on \(\mu=\phi_1(-\theta)\) applies there directly by C10 3.2 at test parameter zero.
+
+**Lemma U.** (a) correct, taking removable values by continuity. Even \(N\) ensures integer centring; the Gaussian transform has the stated normalization. (b) correct for both signs: the expansion uses even powers, the upper bound throughout \(b|\theta|<1\), the quartic lower bound only through \(b|\theta|=1/2\). (c) correct: the normalized fourth-moment bound is \(0.2(1-b^{-2})^{-2}/N<0.2001/N\). (d) correct inequalities on both tail pieces. **COSMETIC:** the endpoint exponent at 64 is \(0.411133\ldots\), still above \(0.4111\); \(\sqrt{\pi/6}<0.7237\). (e) **REPAIRABLE:** “so \(\sigma_N\sqrt{2\pi}T_3=\)” must be “\(\le\)”; the preceding integral majorant is strict. This direction suffices. Addition and simplification: correct; the decreasing tail allowance after multiplication by \(N\) is below \(1.9\,10^{-7}\) at 64. Lemma U follows. **COSMETIC:** the post-proof “true constant” \(3/20\) needs a large-base qualification: at fixed \(b\) the quartic log term gives central correction coefficient \(-3(b^2+1)/(20(b^2-1))\).
+
+**8.2:** correct two-sided estimate: multiply \(1\pm0.21/b\) by the exact factor \(\sqrt{(b-1)/(b+1)}\) relative to \(\sqrt{6/(\pi b)}\). **COSMETIC:** the direct squared lower-factor check is \(b^2\ge(b-1)(b+1)\).
+
+**8.3:** **COSMETIC:** “otherwise \(y_0^2-2|y_0|X<0\)” needs \(\le0\) at zero. The bounds follow directly by expanding \((y_0+X-v)^2\). Both laws average over the same *permitted interval* \(0\le v\le2X\), not necessarily with the same support. Even \(N=b-E\) gives integer offsets. The common interval bounds and division by its positive lower endpoint give (8.3): correct.
+
+**8.4:** correct subject to the stated denominator conditions, not an unconditional far-tail ratio.
+
+**8.5:** **COSMETIC:** “In (8.6)” means (8.4). Otherwise correct: \(1.5E^2=11,928,600\), so the numerator costs at most \(11,928,601/N\); the denominator loss is below \(10^{-10940}\). Converting to \(b\) gives \(11,929,000/b\). The inversion remainder costs at most \(274b^{-1.487}\), since \(b\rho^N\le b^{-2}\). Their sum is below \(12,000,000/b\); multiplying by the §8.2 bounds gives the stated \(12,100,000/b\).
+
+**8.6:** correct. The restriction gives \(e^u\le b^{0.2404}\); \(6E=16920\) gives the \(16921C/\sqrt b\) allowance. For the denominator, the explicit bound on \(\nu_-\) is even below \(10^{-5400}\) (use decreasing \(\sqrt{\ln b/b}\)), leaving room for the subtracted \(0.22b^{-0.7596}\). Thus \(1.0001(33842)<33850\) with room for division; the remaining edge terms cost at most \(2b^{-0.75}\). The inversion exponent is \(-1.2466\), with coefficient \(377(0.7238)/0.99<276\). These imply \(34000(C+1)/\sqrt b\); the additive Gaussian remainder follows directly at \(N=b\).
+
+**§9:** correct threshold check; \(b\le2N\) as required. The small-base probe is empirical, not verified here. **COSMETIC:** “Nothing is claimed for \(k<36369\)” in §0 must exclude the independent uniform-digit estimate.
+
+**2. Verdict.** Theorem S follows with the indicated repairs; no fatal objection.
+
+**3. Literature.** A prior growing-base local theorem of the stated kind is not known to me. A general fixed-base exact-sum local theorem for cubes, in particular for binary cubes, is also not known to me. Distinguish Drmota–Mauduit–Rivat, *The sum-of-digits function of polynomial sequences* (2011), with its fixed-base results, from Spiegelhofer, *Thue–Morse along the sequence of cubes*: the latter addresses binary digit-sum **parity**, not individual digit-sum probabilities.

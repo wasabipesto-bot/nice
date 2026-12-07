@@ -1,0 +1,94 @@
+== S1 lattice and test function
+ok   b=32: Sigma(n) in (b-1)Z and l(n^2)+l(n^3)=b on 2000 random n in A_b
+ok   b=64: Sigma(n) in (b-1)Z and l(n^2)+l(n^3)=b on 2000 random n in A_b
+ok   b=128: Sigma(n) in (b-1)Z and l(n^2)+l(n^3)=b on 2000 random n in A_b
+ok   phi_theta(t) = phi_1(t-theta) and mu(theta) = phi_1(-theta): max dev 7.3e-15
+== S3 local factors
+ok   Lemma 3.1' b=64: |phi_theta|,|mu phi_1| <= g'(a) on cells, theta in W incl. endpoints (max excess 0.0e+00)
+ok   G'(b=64) = 4 + H_(b/2-2) = 7.9950 <= ln b + 4.307 = 8.4659 <= 2 ln b + 4
+ok   Lemma 3.1' b=128: |phi_theta|,|mu phi_1| <= g'(a) on cells, theta in W incl. endpoints (max excess 0.0e+00)
+ok   G'(b=128) = 4 + H_(b/2-2) = 8.7124 <= ln b + 4.307 = 9.1590 <= 2 ln b + 4
+ok   Lemma 3.1' b=256: |phi_theta|,|mu phi_1| <= g'(a) on cells, theta in W incl. endpoints (max excess 0.0e+00)
+ok   G'(b=256) = 4 + H_(b/2-2) = 9.4175 <= ln b + 4.307 = 9.8522 <= 2 ln b + 4
+ok   sup |phi_1(u)| on ||u|| >= 1/(3b), b=64: 0.82703 <= 0.96
+ok   sup |phi_1(u)| on ||u|| >= 1/(3b), b=128: 0.82700 <= 0.96
+ok   sup |phi_1(u)| on ||u|| >= 1/(3b), b=1024: 0.82699 <= 0.96
+ok   0.84/b - b^-5 - 1/(2(b-1)) >= 1/(3b) for b = 2^7..2^39 (exact), false at b = 64; LHS-RHS decreasing in b? see next
+ok   b*(LHS-RHS) = 0.84 - b^-4 - b/(2(b-1)) - 1/3 is increasing in b (so b=128 is the extreme)
+ok   0.84/b <= 1/(b+1) for b >= 8
+ok   Lemma 3.3': |phi_theta(t)-mu|, |mu phi_1(t)-mu| <= pi b |t| (max ratio 0.264)
+== S6 Lemma 6.2'
+ok   b=8, K=1: 14 non-b-adic r, ||b^i r|| >= b^-K and every K+1 consecutive i>=K has ||b^i r|| >= 1/(b+1)
+ok   b=8, K=2: 1196 non-b-adic r, ||b^i r|| >= b^-K and every K+1 consecutive i>=K has ||b^i r|| >= 1/(b+1)
+ok   b=16, K=1: 64 non-b-adic r, ||b^i r|| >= b^-K and every K+1 consecutive i>=K has ||b^i r|| >= 1/(b+1)
+ok   b=16, K=2: 19692 non-b-adic r, ||b^i r|| >= b^-K and every K+1 consecutive i>=K has ||b^i r|| >= 1/(b+1)
+ok   b=4, K=3: 1196 non-b-adic r, ||b^i r|| >= b^-K and every K+1 consecutive i>=K has ||b^i r|| >= 1/(b+1)
+ok   sharpness: r=1/(b+1), b=8: ||b^i r|| = 1/(b+1) for all i (no tau > 1/(b+1) works)
+ok   sharpness: r=1/(b+1), b=16: ||b^i r|| = 1/(b+1) for all i (no tau > 1/(b+1) works)
+ok   sharpness: r=1/(b+1), b=64: ||b^i r|| = 1/(b+1) for all i (no tau > 1/(b+1) works)
+ok   sharpness: r=1/(b+1), b=1024: ||b^i r|| = 1/(b+1) for all i (no tau > 1/(b+1) works)
+== S8 Lemma U
+ok   c4*27/pi^4 = (2 zeta(4)/3)*27/pi^4 = 1/5 exactly; 0.2*(4096/4095)^2 = 0.200098 <= 0.2001
+ok   pi^2(1-1/4096)/24 >= 0.4111, sqrt(pi/6) <= 0.7237, exp(-0.4111) > 1/2
+ok   b=64: log D <= -zeta(2)(b^2-1)th^2 on |th|<1/b [1.5e-18], >= that - (2zeta(4)/3)(b th)^4 on |b th|<=1/2 [1.1e-16], |D| <= e^-0.4111 on [1/(2b),1/2] [-0.026]
+ok   b=65: log D <= -zeta(2)(b^2-1)th^2 on |th|<1/b [-1.7e-16], >= that - (2zeta(4)/3)(b th)^4 on |b th|<=1/2 [2.1e-16], |D| <= e^-0.4111 on [1/(2b),1/2] [-0.026]
+ok   b=128: log D <= -zeta(2)(b^2-1)th^2 on |th|<1/b [3.6e-17], >= that - (2zeta(4)/3)(b th)^4 on |b th|<=1/2 [-2.7e-18], |D| <= e^-0.4111 on [1/(2b),1/2] [-0.026]
+ok   b=1024: log D <= -zeta(2)(b^2-1)th^2 on |th|<1/b [2.2e-17], >= that - (2zeta(4)/3)(b th)^4 on |b th|<=1/2 [2.0e-17], |D| <= e^-0.4111 on [1/(2b),1/2] [-0.026]
+ok   b=1048576: log D <= -zeta(2)(b^2-1)th^2 on |th|<1/b [5.5e-17], >= that - (2zeta(4)/3)(b th)^4 on |b th|<=1/2 [9.5e-17], |D| <= e^-0.4111 on [1/(2b),1/2] [-0.026]
+ok   Lemma U b=64 N=4: max_y |sigma sqrt(2pi) U - gauss| = 3.520e-02 <= eps_U = 1.833e+01 (N*dev = 0.1408); max at centre
+ok   Lemma U b=64 N=6: max_y |sigma sqrt(2pi) U - gauss| = 2.516e-02 <= eps_U = 9.832e+00 (N*dev = 0.1510); max at centre
+ok   Lemma U b=64 N=8: max_y |sigma sqrt(2pi) U - gauss| = 1.891e-02 <= eps_U = 4.986e+00 (N*dev = 0.1513); max at centre
+ok   Lemma U b=64 N=10: max_y |sigma sqrt(2pi) U - gauss| = 1.511e-02 <= eps_U = 2.454e+00 (N*dev = 0.1511); max at centre
+ok   Lemma U b=64 N=12: max_y |sigma sqrt(2pi) U - gauss| = 1.258e-02 <= eps_U = 1.187e+00 (N*dev = 0.1510); max at centre
+ok   Lemma U b=64 N=16: max_y |sigma sqrt(2pi) U - gauss| = 9.423e-03 <= eps_U = 2.730e-01 (N*dev = 0.1508); max at centre
+ok   Lemma U b=64 N=20: max_y |sigma sqrt(2pi) U - gauss| = 7.531e-03 <= eps_U = 6.619e-02 (N*dev = 0.1506); max at centre
+ok   Lemma U b=64 N=24: max_y |sigma sqrt(2pi) U - gauss| = 6.273e-03 <= eps_U = 2.022e-02 (N*dev = 0.1505); max at centre
+ok   Lemma U b=64 N=32: max_y |sigma sqrt(2pi) U - gauss| = 4.701e-03 <= eps_U = 6.764e-03 (N*dev = 0.1504); max at centre
+ok   Lemma U b=64 N=48: max_y |sigma sqrt(2pi) U - gauss| = 3.131e-03 <= eps_U = 4.170e-03 (N*dev = 0.1503); max at centre
+ok   Lemma U b=64 N=64: max_y |sigma sqrt(2pi) U - gauss| = 2.348e-03 <= eps_U = 3.127e-03 (N*dev = 0.1503); max at centre
+ok   Lemma U b=64 N=96: max_y |sigma sqrt(2pi) U - gauss| = 1.565e-03 <= eps_U = 2.084e-03 (N*dev = 0.1502); max at centre
+ok   Lemma U b=64 N=128: max_y |sigma sqrt(2pi) U - gauss| = 1.173e-03 <= eps_U = 1.563e-03 (N*dev = 0.1502); max at centre
+ok   Lemma U b=128 N=4: max_y |sigma sqrt(2pi) U - gauss| = 3.520e-02 <= eps_U = 3.622e+01 (N*dev = 0.1408); max at centre
+ok   Lemma U b=128 N=8: max_y |sigma sqrt(2pi) U - gauss| = 1.891e-02 <= eps_U = 9.872e+00 (N*dev = 0.1513); max at centre
+ok   Lemma U b=128 N=16: max_y |sigma sqrt(2pi) U - gauss| = 9.419e-03 <= eps_U = 5.308e-01 (N*dev = 0.1507); max at centre
+ok   Lemma U b=128 N=32: max_y |sigma sqrt(2pi) U - gauss| = 4.699e-03 <= eps_U = 7.271e-03 (N*dev = 0.1504); max at centre
+ok   Lemma U b=128 N=64: max_y |sigma sqrt(2pi) U - gauss| = 2.347e-03 <= eps_U = 3.127e-03 (N*dev = 0.1502); max at centre
+ok   Lemma U b=256 N=4: max_y |sigma sqrt(2pi) U - gauss| = 3.520e-02 <= eps_U = 7.200e+01 (N*dev = 0.1408); max at centre
+ok   Lemma U b=256 N=8: max_y |sigma sqrt(2pi) U - gauss| = 1.891e-02 <= eps_U = 1.964e+01 (N*dev = 0.1513); max at centre
+ok   Lemma U b=256 N=16: max_y |sigma sqrt(2pi) U - gauss| = 9.418e-03 <= eps_U = 1.046e+00 (N*dev = 0.1507); max at centre
+ok   Lemma U b=256 N=32: max_y |sigma sqrt(2pi) U - gauss| = 4.699e-03 <= eps_U = 8.285e-03 (N*dev = 0.1504); max at centre
+ok   Lemma U b=100 N=4: max_y |sigma sqrt(2pi) U - gauss| = 3.520e-02 <= eps_U = 2.839e+01 (N*dev = 0.1408); max at centre
+ok   Lemma U b=100 N=10: max_y |sigma sqrt(2pi) U - gauss| = 1.511e-02 <= eps_U = 3.804e+00 (N*dev = 0.1511); max at centre
+ok   Lemma U b=100 N=50: max_y |sigma sqrt(2pi) U - gauss| = 3.005e-03 <= eps_U = 4.003e-03 (N*dev = 0.1503); max at centre
+ok   eps_U(N=64, b=64) = 3.1266e-03 <= 0.21/N
+ok   eps_U(N=64, b=128) = 3.1266e-03 <= 0.21/N
+ok   eps_U(N=128, b=256) = 1.5633e-03 <= 0.21/N
+ok   eps_U(N=1000, b=2000) = 2.0010e-04 <= 0.21/N
+ok   N*(2 + 0.7237*2N*sqrt N)*e^-0.4111N decreasing for N >= 64 (so eps_U(N, b<=2N) <= 0.21/N for all N >= 64)
+ok   edge-average ratio bound at the extreme points (max |R-1|/bound = 1.000000)
+ok   1 - e^-l <= l, e^-l >= 1 - l
+ok   inclusion-exclusion formula agrees with the polynomial power (b=64, N=32)
+ok   b=64: (b-1)U_b(c)/sqrt(6/(pi b)) = 0.9821839 in [0.9811450, 1.0032812]
+ok   b=128: (b-1)U_b(c)/sqrt(6/(pi b)) = 0.9910542 in [0.9905597, 1.0016406]
+ok   b=256: (b-1)U_b(c)/sqrt(6/(pi b)) = 0.9955175 in [0.9952766, 1.0008203]
+ok   b=512: (b-1)U_b(c)/sqrt(6/(pi b)) = 0.9977563 in [0.9976375, 1.0004102]
+ok   b=1024: (b-1)U_b(c)/sqrt(6/(pi b)) = 0.9988776 in [0.9988186, 1.0002051]
+== S9 constants
+ok   (B2) at k=36369: kappa = 0.333319 <= 1/3 (G <= b^(1/2328))
+ok   E_tot <= 376 b^-1.987
+ok   1.5 E^2 = 11928600 <= 11928600
+ok   log10 b = 10948.2 > 10000, so E/b, 1.2e7/b, b^-0.48 etc. are < 1e-10000
+ok   centre: 11928601/(1-tiny) <= 1.1929e7; 0.7238*377/(1-0.21/b) <= 274; 274 b^-0.487 < 1e-5000 (so total <= 1.2e7/b)
+ok   sqrt(pi/6) = 0.723601 (x sqrt((b+1)/(b-1)) -> 0.7238 for huge b)
+ok   b*0.96^(b/2) <= b^-2 at k0 (0.0408 b/2 >= 3 ln b)
+ok   Lemma U last claim at N=64
+ok   (b-1)/(b+1) >= (1-1/b)^2
+ok   (ii) constants 33850, 276, 1.193e7
+ok   (ii): 6E(1+d)^2 <= 16921, 2.0001*16921*1.0001 <= 33850
+ok   (ii): 6.01 C^2 <= ln b/4 when C <= sqrt(ln b)/5
+== S10 probe sanity (no claim at these b)
+  b=32: sampled P = 0.19985 +- 0.00040; (b-1)U_b(c) = 0.23567; ratio = 0.8480 +- 0.0017
+  b=64: sampled P = 0.15648 +- 0.00036; (b-1)U_b(c) = 0.16967; ratio = 0.9223 +- 0.0021
+  b=128: sampled P = 0.11817 +- 0.00032; (b-1)U_b(c) = 0.12106; ratio = 0.9761 +- 0.0027
+  b=512: sampled P = 0.06100 +- 0.00054; (b-1)U_b(c) = 0.06094; ratio = 1.0010 +- 0.0088
+FAILURES: 0

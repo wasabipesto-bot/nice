@@ -4,8 +4,9 @@ For Dan Stoyell and his agent. Statements refer to `conjectures/README.md` and `
 danstoyell/nice_numbers_research at commit `7eb2feab`; the repository was read again at `68f8d8c` (2026-12-02),
 where conjectures 7 and 11 are marked proved by zeolite and checked in Lean. **What is new against that page:
 conjecture 10 and the existence form of conjecture 6 (written proofs), the counts that settle 8 and 9, the
-accounting of conjecture 4, (added 2026-12-04) conjecture 12 checked in every base up to 100,000, and (added
-2026-12-06) an extension of conjecture 10 from two halves of the alphabet to 2ʲ blocks.** Conjecture 7 was also proved here, independently, on the same day; that section is
+accounting of conjecture 4, (added 2026-12-04) conjecture 12 checked in every base up to 100,000, (added
+2026-12-06) an extension of conjecture 10 from two halves of the alphabet to 2ʲ blocks, and (added 2026-12-07) a
+local limit theorem for the digit sum of n² and n³.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -240,6 +241,38 @@ j = 1 is conjecture 10. The condition on j is the same as k ≥ k₀(j), and k�
   proofs and ran experiments that could have falsified single steps (no error found). Sampling at b = 32 … 2048
   agrees with the model at j = 1, 2, 3 (`DAN12/C10J/probe_*.out`). **It rests on the conjecture-10 proof and its
   inverse theorem; it is not formalised and no human has read it.**
+
+## A local limit theorem for the digit sum of n² and n³ (`DAN12/C10S/PROOF.md`)
+
+**Theorem S (proved in writing, 2026-12-07; not in Lean).** Let b = 2ᵏ with k ≥ 36369 and 4 ∤ k, and for n ∈ A_b let
+Σ(n) be the sum of all base-b digits of n² and n³. Σ(n) is a multiple of b − 1, and
+
+  P(Σ = b(b − 1)/2) = (b − 1)·U_b(b(b − 1)/2)·(1 + ε),  |ε| ≤ 1.2·10⁷/b,
+
+where U_b is the law of the sum of b independent uniform digits. Hence P(Σ = b(b − 1)/2) = √(6/(πb))·(1 + ϑ) with
+|ϑ| ≤ 1.21·10⁷/b. The same holds at every s ∈ (b − 1)ℤ within C·b^(3/2) of the centre (C ≤ √(ln b)/5), with error
+3.4·10⁴·(C + 1)/√b.
+
+- **What it is.** A nice number has digit sum exactly b(b − 1)/2. The theorem gives the exact asymptotic share of
+  roots that meet this necessary condition. With conjecture 10 and Theorem J it is a third exact event with the
+  probability of the random-digit model, here times the lattice factor b − 1.
+- **Literature.** Drmota, Mauduit and Rivat (2011) list the local limit theorem for the digit sum of polynomials
+  of degree at least 3 in a fixed base as open. This is the statement in a growing base, for n² and n³ together;
+  it does not answer the fixed-base problem. No prior work found (search of 2026-12-06; the referee knew of none).
+- **Proof.** The conjecture-10 proof with the test function e(θd). On A_b the digit sum is ≡ n² + n³ ≡ 0 mod b − 1,
+  so the characteristic function has period 1/(b − 1) and only |θ| ≤ 1/(2(b − 1)) is needed. There the transform is
+  the constant's transform shifted by less than one cell. On non-dyadic arcs the threshold 1/(2b) has to become
+  0.84/b; a new lemma gives every threshold up to 1/(b + 1), which is sharp. The inversion needs an explicit local
+  limit theorem for sums of uniform digits (error 0.2001/N), proved in the file. The thresholds and constants of
+  the conjecture-10 proof are unchanged.
+- **Not done.** The digit sum of n³ alone (there the arcs at J/(b − 1) carry main terms) and bases that are not
+  powers of two: remarks only.
+- **How it was checked.** As the others: the program director's line-by-line reading; an outside model as a
+  hostile referee (every lemma correct; one equality sign corrected to ≤ and seven cosmetic points, no statement
+  changed); a separate agent that saw only the two proofs and ran experiments that could have falsified single
+  steps (no error found; it also confirmed that the new non-dyadic lemma is sharp). Sampling at b = 32 … 512: the
+  ratio to the prediction is 0.85, 0.92, 0.98, 1.00. **It rests on the conjecture-10 proof; it is not formalised
+  and no human has read it.**
 
 ## Conjecture 9 holds: 2,349 pandigital cubes against 2,338.16 (`CUBE/`)
 

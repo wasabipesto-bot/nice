@@ -5,6 +5,48 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10S.1 Theorem S: a local limit theorem for the digit sum of n² and n³ in base 2ᵏ (2026-12-07 05:42–06:18 UTC; ivory; `DAN12/C10S/`)
+
+- **Statement proved (in writing, not in Lean).** b = 2ᵏ, k ≥ 36369, 4 ∤ k; Σ(n) = sum of the base-b digits of n² and
+  n³, a multiple of b − 1 on A_b. |P(Σ = b(b−1)/2)/((b−1)U_b(b(b−1)/2)) − 1| ≤ 1.2·10⁷/b, U_b the law of the sum of b
+  independent uniform digits; √(6/(πb))(1 − 1/b)(1 − 0.21/b) ≤ (b−1)U_b(centre) ≤ √(6/(πb))(1 + 0.21/b) for every
+  even b ≥ 64. Off-centre: every s ∈ (b−1)ℤ with |s − b(b−1)/2| ≤ C·b^(3/2), C ≤ √(ln b)/5, error
+  3.4·10⁴(C + 1)/√b. Comparison on the window |θ| ≤ 1/(2(b−1)): sup|χ − χ_mod| ≤ 376·b^(−1.987).
+- **Whose idea.** Mine, from the literature sweep's pointer (Drmota–Mauduit–Rivat 2011 list the fixed-base digit
+  sum of degree ≥ 3 as open): the statement on the lattice (b − 1)ℤ, the reduction to the window by periodicity
+  (which makes the arcs at J/(b − 1) negligible instead of main terms), the threshold 0.84/b for non-dyadic arcs,
+  the comparison of the two edge averages (`C10S/SKETCH.md`, kill criterion first). The prover's: one envelope
+  for the true and the model factor, the sharp form of the non-dyadic lemma (every τ ≤ 1/(b + 1)), the explicit
+  local limit theorem for uniform digit sums by the ζ-series of log(sin πz/πz).
+- **Probe before the proof (`C10S/probe.py`; 10⁶ sampled roots of A_b at b ≤ 128, 2×10⁵ at 512; every sampled Σ on
+  the lattice):**
+
+| b | P(Σ = b(b−1)/2) | √(6(b−1)/(πb(b+1))) | ratio | mean of Σ − centre, in units of b − 1 |
+|---|---|---|---|---|
+| 32 | 0.19985 | 0.23678 | 0.844 ± 0.002 | −0.94 |
+| 64 | 0.15648 | 0.17007 | 0.920 ± 0.002 | −0.87 |
+| 128 | 0.11817 | 0.12120 | 0.975 ± 0.003 | −0.64 |
+| 512 | 0.06100 | 0.06096 | 1.001 ± 0.009 | −0.81 |
+
+- **The proof (`C10S/PROOF.md`, one Opus prover, 12 minutes, about 4,500 words; cites the conjecture-10 proof by
+  lemma and standard facts).** C10's k₀, D = 705, K₁, K₂, T = b³ unchanged.
+- **Readings.** (1) Mine, line by line, every inequality re-derived as written: no error; I found two of the
+  textual slips. (2) Outside referee, GPT-6.2 Astra, $0.58 (`ADVISOR/2026-12-07-c10s-referee.md`): every item
+  correct; one repairable ("=" for "≤" in Lemma U (e)) and seven cosmetic points; "Theorem S follows"; no prior
+  growing-base theorem known to it, nor a fixed-base one for cubes. (3) Independent checker (one Opus agent that
+  read only the two proofs; `C10S/BRIEF-CHECK.md`, scripts and outputs in `C10S/check2/`; its hand-back is the
+  report): **"no error found"**. Its experiments: envelope by brute force at b = 64 … 4096 (largest ratio 0.999);
+  the non-dyadic lemma exhaustively for eleven (b, K) and by sampling: the minimum over r of the window maximum is
+  never below 1/(b + 1) and equals it at r = 1/(b + 1), so the lemma is sharp; bounds on D(θ) for b up to 2²⁰;
+  Lemma U and the edge-average bound against exact big-integer distributions (N·max error 0.141–0.156 against
+  0.2001; largest |R − 1|/bound 0.745); the centre value at b = 64, 128, 256; sampling (0.914, 0.974, 0.999); the
+  arithmetic at k = 36369.
+- **Repairs applied by me at 06:18 UTC** (`PROOF.md`; the prover's text is `PROOF-v1.md`): the equality sign and six
+  cosmetic corrections; `check.py` re-run, exit 0. No statement changed.
+- **Limits.** Rests on the conjecture-10 proof. Astronomically large bases. The sum over both powers only (the
+  digit sum of n³ alone and bases other than powers of two are remarks). Does not answer the fixed-base problem.
+  Not formalised; no human has read it.
+
 ## C10J.1 Theorem J: exact balance among 2ʲ blocks of the alphabet, an extension of conjecture 10 (2026-12-06 05:45–06:11 UTC; ivory; `DAN12/C10J/`)
 
 - **Statement proved (in writing, not in Lean).** b = 2ᵏ, 4 ∤ k, m = 2ʲ, 1 ≤ j ≤ k/2328 − log₂(k ln 2 + 2) (equivalently

@@ -1,0 +1,37 @@
+exhaustive: (b,K), #r, min worst(r), 1/(b+1), argmin, any < 1/(b+1)?, any < 0.84/b?
+(4,1) n=2 min=0.333333 1/(b+1)=0.2 arg=1/3 fail_tau=False fail_0.84/b=n/a
+(4,2) n=64 min=0.2 1/(b+1)=0.2 arg=1/5 fail_tau=False fail_0.84/b=n/a
+(4,3) n=1196 min=0.2 1/(b+1)=0.2 arg=1/5 fail_tau=False fail_0.84/b=n/a
+(8,1) n=14 min=0.142857 1/(b+1)=0.111111 arg=1/7 fail_tau=False fail_0.84/b=False
+(8,2) n=1196 min=0.111111 1/(b+1)=0.111111 arg=1/9 fail_tau=False fail_0.84/b=False
+(8,3) n=79340 min=0.111111 1/(b+1)=0.111111 arg=1/9 fail_tau=False fail_0.84/b=False
+(16,1) n=64 min=0.0666667 1/(b+1)=0.0588235 arg=1/15 fail_tau=False fail_0.84/b=False
+(16,2) n=19692 min=0.0588235 1/(b+1)=0.0588235 arg=1/17 fail_tau=False fail_0.84/b=False
+(32,1) n=292 min=0.0322581 1/(b+1)=0.030303 arg=1/31 fail_tau=False fail_0.84/b=False
+(64,1) n=1196 min=0.015873 1/(b+1)=0.0153846 arg=1/63 fail_tau=False fail_0.84/b=False
+(128,1) n=4894 min=0.00787402 1/(b+1)=0.00775194 arg=1/127 fail_tau=False fail_0.84/b=False
+sampled (b,K): random non-dyadic r with q <= b^K, plus special r
+(32,2) min worst=0.969697/b at r=1/33  1/(b+1)=0.969697/b  fail=False
+(64,2) min worst=0.984615/b at r=1/65  1/(b+1)=0.984615/b  fail=False
+(64,3) min worst=0.984615/b at r=1/65  1/(b+1)=0.984615/b  fail=False
+(128,2) min worst=0.992248/b at r=1/129  1/(b+1)=0.992248/b  fail=False
+(256,2) min worst=0.996109/b at r=1/257  1/(b+1)=0.996109/b  fail=False
+(1024,2) min worst=0.999024/b at r=1/1025  1/(b+1)=0.999024/b  fail=False
+slightly larger tau = 1.001/(b+1): counterexample r = 1/(b+1)?
+b=8: worst(1/(b+1))*(b+1) = 1.0, so tau=1.001/(b+1) fails: True
+b=64: worst(1/(b+1))*(b+1) = 1.0, so tau=1.001/(b+1) fails: True
+b=128: worst(1/(b+1))*(b+1) = 1.0, so tau=1.001/(b+1) fails: True
+b=1024: worst(1/(b+1))*(b+1) = 1.0, so tau=1.001/(b+1) fails: True
+derived bound (tau-line): 0.84/b - b^-5 - 1/(2(b-1)) >= 1/(3b) ?  value*b - 1/3
+b=64: -1.269901e-03 holds=False
+b=96: +1.403497e-03 holds=True
+b=127: +2.698409e-03 holds=True
+b=128: +2.729655e-03 holds=True
+b=256: +4.705882e-03 holds=True
+b=1048576: +6.666190e-03 holds=True
+direct: min over r, windows, theta=+-w, delta sign of max_i ||b^i r + e - theta|| * b  (e = +-b^-5)
+(64,1) min = 0.507936  (need >= 0.333333)  at r=1/63
+(64,2) min = 0.507936  (need >= 0.333333)  at r=1/63
+(128,1) min = 0.503937  (need >= 0.333333)  at r=1/127
+(128,2) min = 0.503937  (need >= 0.333333)  at r=1/127
+(256,2) min = 0.501961  (need >= 0.333333)  at r=1/255
