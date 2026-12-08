@@ -1,0 +1,4 @@
+b=8 w=5 D=1 M_w=16: model identity max err 1.89e-12; Fourier expansions max err 9.66e-13; inversion max err over s in [-5,40] 3.93e-13 at s=17
+b=8 w=6 D=1 M_w=32: model identity max err 2.49e-11; Fourier expansions max err 0.00e+00 (not run); inversion max err over s in [-5,47] 2.78e-12 at s=20
+b=8 w=6 D=2 M_w=32: model identity max err 2.37e-11; Fourier expansions max err 0.00e+00 (not run); inversion max err over s in [-5,47] 2.79e-12 at s=20
+b=16 w=4 D=1 M_w=25: model identity max err 4.34e-12; Fourier expansions max err 0.00e+00 (not run); inversion max err over s in [-5,65] 5.05e-13 at s=32

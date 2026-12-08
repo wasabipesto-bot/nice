@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-07 06:18 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-08 06:29 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -35,6 +35,9 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
   results (`L7/2026-12-06.md`). Item 8 (Lean for the written proofs) now also covers this one; default unchanged.
 - **New 2026-12-07:** a local limit theorem for the digit sum of n² and n³ in bases 2ᵏ (written proof, checked as
   the others; `DAN12/C10S/PROOF.md`). Four written proofs now wait under item 8 (Lean: default no).
+- **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
+  (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
+  default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
 - Odds: base 64 holds 73 % of the odds within reach; the model behind them has now passed two exact-event tests
   (cubes, and (n, n²) near misses) with no correction.
 

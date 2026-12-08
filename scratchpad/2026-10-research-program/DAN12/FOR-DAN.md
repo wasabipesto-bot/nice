@@ -5,8 +5,9 @@ danstoyell/nice_numbers_research at commit `7eb2feab`; the repository was read a
 where conjectures 7 and 11 are marked proved by zeolite and checked in Lean. **What is new against that page:
 conjecture 10 and the existence form of conjecture 6 (written proofs), the counts that settle 8 and 9, the
 accounting of conjecture 4, (added 2026-12-04) conjecture 12 checked in every base up to 100,000, (added
-2026-12-06) an extension of conjecture 10 from two halves of the alphabet to 2ʲ blocks, and (added 2026-12-07) a
-local limit theorem for the digit sum of n² and n³.** Conjecture 7 was also proved here, independently, on the same day; that section is
+2026-12-06) an extension of conjecture 10 from two halves of the alphabet to 2ʲ blocks, (added 2026-12-07) a
+local limit theorem for the digit sum of n² and n³, and (added 2026-12-08) the same for the digit sum of cubes alone, in
+bases as small as a power of log N.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -210,7 +211,10 @@ read it, and the constants of the inverse theorem cannot be tested at any reacha
 2026-12-06 found no prior work (`L7/2026-12-06.md`): the nearest is the local limit theorem for the digit sum of
 squares in a fixed base (Drmota–Rivat; Mauduit–Rivat). Drmota, Mauduit and Rivat (2011) list the fixed-base digit
 sum of polynomials of degree at least 3 as open; this theorem does not answer that (another statistic, a growing
-base).
+base). The inverse theorem for Weyl sums that the proof establishes with explicit constants is, without
+explicit exponents, a known result (Green and Tao, *The quantitative behaviour of polynomial orbits on
+nilmanifolds*, Ann. of Math. 175 (2012), Proposition 4.3); an error in our constants would move the threshold on
+k, not the theorem. The same holds for the two theorems below that build on this proof.
 
 ## Beyond conjecture 10: exact balance among 2ʲ blocks of the alphabet (`DAN12/C10J/PROOF.md`)
 
@@ -273,6 +277,43 @@ where U_b is the law of the sum of b independent uniform digits. Hence P(Σ = b(
   steps (no error found; it also confirmed that the new non-dyadic lemma is sharp). Sampling at b = 32 … 512: the
   ratio to the prediction is 0.85, 0.92, 0.98, 1.00. **It rests on the conjecture-10 proof; it is not formalised
   and no human has read it.**
+
+## The digit sum of cubes alone, in bases as small as a power of log N (`DAN12/C10S3/PROOF.md`)
+
+**Theorem S₃ (proved in writing, 2026-12-08; not in Lean).** Let b = 2ᵏ with k ≥ 15599, let A ≥ 1, and let n be
+uniform on the integers whose cube has exactly w base-b digits, with W_low(A, k) ≤ w ≤ b^A (W_low(1, k) ≈ 41,636·k).
+Let s₃(n) be the sum of the base-b digits of n³, ν(s) = P(n³ ≡ s mod b − 1), and U_w the law of the sum of w
+independent uniform digits. For every integer s within C·b·√w of w(b − 1)/2, C ≤ 0.33·√(ln w):
+
+  P(s₃(n) = s) = (b − 1)·ν(s)·U_w(s)·(1 + ϑ),  |ϑ| ≤ 25(C + 1)D/√w + 0.43·w^(−1/3) + 1.48·b^(−1/2)
+
+if s is a cube residue modulo b − 1 (D = 1874 for A = 1; it needs (C + 1)D/√w ≤ 10⁻³), and P(s₃(n) = s) = 0 if it is
+not.
+
+- **The range of bases.** With N = b^(w/3): every b = 2ᵏ with max(2^15599, (3 ln N)^(1/A)) ≤ b ≤ 2^√(3·log₂ N/c₃(A)),
+  c₃(1) = 45855.4. So the base may be as small as an arbitrarily small power of log N, and as large as
+  exp(c·√(log N)).
+- **What it is.** The local limit theorem for the digit sum of cubes, on an interval of n, in a growing base. In a
+  fixed base it is listed as open (Drmota, Mauduit and Rivat 2011, for polynomials of degree at least 3); this
+  does not answer the fixed-base problem, and it needs b to be a power of two.
+- **The structure.** The digit sum is ≡ n³ modulo b − 1, so its law lives on the cube residues modulo b − 1, and
+  (b − 1)ν(s) is the number of cube roots of s (to within 2b^(1−w/3)).
+- **Proof.** The conjecture-10 machinery with the test function e(θd), n on an interval. The characteristic
+  function is not periodic here; the model is a sum over J of b − 1 terms, the J-th carrying the character
+  e(J·n³/(b − 1)), and its inversion is exact. For each frequency at most one J matters (a dichotomy for rationals
+  against the fixed points J/(b − 1) of x ↦ bx), and the other b − 2 model terms are bounded by a Dirichlet kernel.
+  **The number of digits decouples from the base** because the Fourier mass is only ever summed over arcs, never
+  over all frequencies; that is what gives w up to b^A. The threshold k ≥ 15599 is again the L¹ condition and does
+  not depend on A.
+- **Not proved.** w below W_low (about 4·10⁴·log₂ b digits for A = 1): there the written argument stops; no claim
+  either way. Bases that are not powers of two.
+- **How it was checked.** As the others: the program director's line-by-line reading; an outside model as a
+  hostile referee (every lemma correct; two constants rounded in the unsafe direction, repaired, no statement
+  changed); a separate agent that saw only the three proofs and ran experiments that could have falsified single
+  steps (no error found). Sampling at b = 32, 64, 128 with 30 to 480 digits: the distance between the sample and
+  the predicted law halves when the number of digits is multiplied by 4 (0.084, 0.042, 0.025 at b = 64), against
+  0.86 for a model without the cube-residue factor. **It rests on the conjecture-10 proof's inverse theorem (a
+  known result without explicit constants); it is not formalised and no human has read it.**
 
 ## Conjecture 9 holds: 2,349 pandigital cubes against 2,338.16 (`CUBE/`)
 

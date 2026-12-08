@@ -1,0 +1,32 @@
+b=4 w=6 Q=2 V=0 |A|=2 p=2 s=0 p+s<=w:True: (b) random 0.0001; (b) adv G=1 0.2500; (b) adv G=2 0.1250; (b) adv G=3 0.0556; (a) random 0.0463; (a) adv G=1 0.2500; (a) adv G=2 0.1250; (a) adv G=3 0.0556
+b=4 w=6 Q=2 V=2 |A|=10 p=2 s=2 p+s<=w:True: (b) random 0.0016; (b) adv G=1 0.2500; (b) adv G=2 0.0625; (b) adv G=3 0.0216; (a) random 0.0103; (a) adv G=1 0.2500; (a) adv G=2 0.0625; (a) adv G=3 0.0216
+b=4 w=6 Q=3 V=1 |A|=10 p=3 s=1 p+s<=w:True: (b) random 0.0005; (b) adv G=1 0.2500; (b) adv G=2 0.0625; (b) adv G=3 0.0216; (a) random 0.0113; (a) adv G=1 0.2500; (a) adv G=2 0.0625; (a) adv G=3 0.0216
+b=8 w=4 Q=2 V=1 |A|=6 p=1 s=1 p+s<=w:True: (b) random 0.0009; (b) adv G=1 0.2500; (b) adv G=2 0.2500; (b) adv G=3 0.1389; (a) random 0.0232; (a) adv G=1 0.2500; (a) adv G=2 0.2500; (a) adv G=3 0.1389
+b=8 w=4 Q=3 V=0 |A|=2 p=2 s=0 p+s<=w:True: (b) random 0.0065; (b) adv G=1 0.2500; (b) adv G=2 0.1250; (b) adv G=3 0.0556; (a) random 0.0094; (a) adv G=1 0.2500; (a) adv G=2 0.1250; (a) adv G=3 0.0556
+b=8 w=5 Q=2 V=1 |A|=6 p=1 s=1 p+s<=w:True: (b) random 0.0046; (b) adv G=1 0.2500; (b) adv G=2 0.2500; (b) adv G=3 0.1111; (a) random 0.0416; (a) adv G=1 0.2500; (a) adv G=2 0.2500; (a) adv G=3 0.1389
+b=8 w=5 Q=3 V=3 |A|=26 p=2 s=1 p+s<=w:True: (b) random 0.0049; (b) adv G=1 0.2500; (b) adv G=2 0.1250; (b) adv G=3 0.0741; (a) random 0.0190; (a) adv G=1 0.2500; (a) adv G=2 0.1250; (a) adv G=3 0.0833
+b=4 w=7 Q=2 V=5 |A|=22 p=2 s=2 p+s<=w:True: (b) random 0.0000; (b) adv G=1 0.2500; (b) adv G=2 0.1250; (b) adv G=3 0.0401; (a) random 0.0077; (a) adv G=1 0.2500; (a) adv G=2 0.1250; (a) adv G=3 0.0401
+b=16 w=3 Q=2 V=1 |A|=6 p=1 s=1 p+s<=w:True: (b) random 0.0020; (b) adv G=1 0.2500; (b) adv G=2 0.2500; (b) adv G=3 0.1111; (a) random 0.0118; (a) adv G=1 0.2500; (a) adv G=2 0.2500; (a) adv G=3 0.1111
+b=4 w=7 Q=4 V=8 |A|=100 p=3 s=3 p+s<=w:True: (b) random 0.0013; (b) adv G=1 0.2500; (b) adv G=2 0.0469; (b) adv G=3 0.0134; (a) random 0.0008; (a) adv G=1 0.2500; (a) adv G=2 0.0469; (a) adv G=3 0.0127
+b=4 w=8 Q=5 V=10 |A|=204 p=3 s=3 p+s<=w:True: (b) random 0.0001; (b) adv G=1 0.2500; (b) adv G=2 0.0469; (b) adv G=3 0.0243; (a) random 0.0016; (a) adv G=1 0.2500; (a) adv G=2 0.0781; (a) adv G=3 0.0243
+b=8 w=5 Q=5 V=20 |A|=404 p=2 s=2 p+s<=w:True: (b) random 0.0076; (b) adv G=1 0.2500; (b) adv G=2 0.1250; (b) adv G=3 0.1111; (a) random 0.0113; (a) adv G=1 0.2500; (a) adv G=2 0.1562; (a) adv G=3 0.1173
+b=4 w=4 Q=4 V=8 |A|=100 p=3 s=3 p+s<=w:False: (b) random 0.0550; (b) adv G=1 0.2500; (b) adv G=2 0.0469; (b) adv G=3 0.0144
+b=8 w=3 Q=3 V=5 |A|=42 p=2 s=2 p+s<=w:False: (b) random 0.0112; (b) adv G=1 0.2500; (b) adv G=2 0.0625; (b) adv G=3 0.0278
+b=4 w=8 Q=3 V=40 |A|=322 p=3 s=4 p+s<=w:True: (b) random 0.0046; (b) adv G=1 0.2500; (b) adv G=2 0.0469; (b) adv G=3 0.0119; (a) random 0.0001; (a) adv G=1 0.2500; (a) adv G=2 0.0312; (a) adv G=3 0.0119
+max ratio sum/(4G^(p+s)) over all = 0.2500 (>1 would falsify)
+count b=4 w=6 Q=2 V=0: |A|=2 max strings per prefix 1
+count b=4 w=6 Q=2 V=2: |A|=10 max strings per prefix 1
+count b=4 w=6 Q=3 V=1: |A|=10 max strings per prefix 1
+count b=8 w=4 Q=2 V=1: |A|=6 max strings per prefix 1
+count b=8 w=4 Q=3 V=0: |A|=2 max strings per prefix 1
+count b=8 w=5 Q=2 V=1: |A|=6 max strings per prefix 1
+count b=8 w=5 Q=3 V=3: |A|=26 max strings per prefix 2
+count b=4 w=7 Q=2 V=5: |A|=22 max strings per prefix 1
+count b=16 w=3 Q=2 V=1: |A|=6 max strings per prefix 1
+count b=4 w=7 Q=4 V=8: |A|=100 max strings per prefix 1
+count b=4 w=8 Q=5 V=10: |A|=204 max strings per prefix 1
+count b=8 w=5 Q=5 V=20: |A|=404 max strings per prefix 2
+count b=4 w=8 Q=3 V=40: |A|=322 max strings per prefix 1
+count b=4 w=9 Q=6 V=30: |A|=724 max strings per prefix 2
+count b=8 w=6 Q=7 V=40: |A|=1444 max strings per prefix 1
+max strings per prefix overall 2 (>4 would falsify)

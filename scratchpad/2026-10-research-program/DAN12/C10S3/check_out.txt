@@ -1,0 +1,97 @@
+P. parameters
+  least k >= 1197 with 1164 ln(k ln2 + 4) <= k ln2 : k0 = 15599
+  A=1: m0=6 K1=469 K2=1393 D=1874 c1=88.40 W_low(A,k0)=6.4949e+08 c3=45855
+  A=1.3: m0=7 K1=547 K2=1625 D=2188 c1=100.19 W_low(A,k0)=8.5799e+08 c3=59927
+  A=2: m0=8 K1=625 K2=1857 D=2499 c1=120.13 W_low(A,k0)=1.1750e+09 c3=80949
+  A=3.7: m0=11 K1=859 K2=2553 D=3438 c1=171.81 W_low(A,k0)=2.3076e+09 c3=155668
+  A=5: m0=13 K1=1015 K2=3017 D=4063 c1=209.67 W_low(A,k0)=3.3262e+09 c3=222374
+  A=10: m0=22 K1=1717 K2=5105 D=6877 c1=362.67 W_low(A,k0)=9.7248e+09 c3=638897
+  A=47.2: m0=89 K1=6943 K2=20649 D=27828 c1=1501.21 W_low(A,k0)=1.6263e+11 c3=10488528
+  A=100: m0=184 K1=14353 K2=42689 D=57529 c1=3116.67 W_low(A,k0)=6.9790e+11 c3=44869163
+  A=1000: m0=1804 K1=140713 K2=418529 D=564049 c1=30656.67 W_low(A,k0)=6.7292e+13 c3=4315121663
+  -log(0.96)*17 = 0.693974 >= ln2 = 0.693147
+  13.62 >= 4*2^(1/3)/(1-2^(-2/3)) = 13.61932
+1. expansion of chi, of each chi_mod_J, and the exact inversion identity (b=8, w=5, D=1)
+  theta=0.6229: |chi direct - Fourier| = 7.6e-13; model J identities ok
+  theta=0.7418: |chi direct - Fourier| = 3.9e-13; model J identities ok
+  theta=0.7952: |chi direct - Fourier| = 4.6e-13; model J identities ok
+  inversion identity: max |int chi_mod e(-theta s) - (b-1)E[1[n^3=s]U_M'(s-v)]| = 3.9e-13
+2. envelope g_c: |phi1(t - c)| <= g_c(cell of t); G_* = 3 + H_{b/2-2} + 1/(b-2) <= ln b + 3.33
+  b=64: G_*=7.0111 <= ln b + 3.33 = 7.4889; max |phi1|/g = 1.0000
+  b=128: G_*=7.7203 <= ln b + 3.33 = 8.1820; max |phi1|/g = 1.0000
+  b=256: G_*=8.4214 <= ln b + 3.33 = 8.8752; max |phi1|/g = 0.9990
+  b=1024: G_*=9.8136 <= ln b + 3.33 = 10.2615; max |phi1|/g = 0.9979
+3. Lemma 5.1* (position-dependent envelopes) by brute force
+  b=4 w=5 Q=2 V=1: |A|=6, p+s=3: ok
+  b=4 w=6 Q=3 V=2: |A|=18, p+s=5: ok
+  b=8 w=4 Q=2 V=1: |A|=6, p+s=2: ok
+  b=8 w=4 Q=3 V=3: |A|=26, p+s=3: ok
+  b=4 w=7 Q=4 V=5: |A|=64, p+s=5: ok
+  b=16 w=3 Q=2 V=1: |A|=6, p+s=2: ok
+  b=8 w=5 Q=5 V=2: |A|=44, p+s=3: ok
+4. M = #I_w >= b^(w/3)/2, i.e. 8 M^3 >= b^w (exact integers)
+  ok for b in {64,128,256,1024,2^16}, w = 1..60
+5. Lemma 6.3: r of denominator <= b^K, x_J = J/(b-1); r - x_J dyadic => b^i r = x_J (i >= K+1);
+   else ||b^i(r - x_J)|| >= b^(-K-1) (i >= K+1) and every K+2 consecutive i >= K+1 contain one with >= 1/(b+1);
+   at most one J*; J* exists iff (b-1) r dyadic
+  b=4 K=1: 6 rationals x 3 windows ok
+  b=4 K=2: 80 rationals x 3 windows ok
+  b=4 K=3: 1260 rationals x 3 windows ok
+  b=8 K=1: 22 rationals x 7 windows ok
+  b=8 K=2: 1260 rationals x 7 windows ok
+  b=16 K=1: 80 rationals x 15 windows ok
+  b=16 K=2: 19948 rationals x 15 windows ok
+  b=64 K=1: 1260 rationals x 63 windows ok
+6. prod_{i=D}^{D+L-1} phi1(b^i y) = b^-L sum_{d<b^L} e(-d b^D y); |.| <= 1/(2 b^L ||b^D y||); |phi1(x)-phi1(y)| <= pi b |x-y|
+  ok; Lipschitz ratio max 0.825
+7. Lemma U*: |sigma_N sqrt(2pi) U_N(x) - exp(-y^2/(2 sigma_N^2))| <= eps_U*(N), every integer x, y = x - c_N
+  b=64 N=4: N*err = 0.1408, N*eps_U* = 2.3320
+  b=64 N=5: N*err = 0.1544, N*eps_U* = 2.0026
+  b=64 N=64: N*err = 0.1503, N*eps_U* = 0.2001
+  b=64 N=65: N*err = 0.1502, N*eps_U* = 0.2001
+  b=128 N=4: N*err = 0.1408, N*eps_U* = 2.3320
+  b=128 N=5: N*err = 0.1544, N*eps_U* = 2.0026
+  b=128 N=64: N*err = 0.1502, N*eps_U* = 0.2001
+  b=256 N=4: N*err = 0.1408, N*eps_U* = 2.3320
+  b=256 N=5: N*err = 0.1544, N*eps_U* = 2.0026
+  b=256 N=64: N*err = 0.1502, N*eps_U* = 0.2001
+  b=4096 N=4: N*err = 0.1408, N*eps_U* = 2.3320
+  b=4096 N=5: N*err = 0.1544, N*eps_U* = 2.0026
+  b=4096 N=6: N*err = 0.1509, N*eps_U* = 1.6785
+  b=4096 N=7: N*err = 0.1516, N*eps_U* = 1.3830
+  b=4096 N=8: N*err = 0.1512, N*eps_U* = 1.1275
+  b=4096 N=11: N*err = 0.1510, N*eps_U* = 0.6091
+  b=4096 N=16: N*err = 0.1507, N*eps_U* = 0.2869
+  b=32768 N=4: N*err = 0.1408, N*eps_U* = 2.3320
+  b=32768 N=5: N*err = 0.1544, N*eps_U* = 2.0026
+  b=32768 N=6: N*err = 0.1509, N*eps_U* = 1.6785
+  (C10S's eps_U at b=2^15, N=4: 9160.2; eps_U*(4) = 0.5830)
+8. eq. (8.3) at the extreme points; the simplified bound 25 lambda + 0.43 w^(-1/3) at extreme parameters
+  (8.3): worst |R-1|/bound = 1.000000
+  simplified bound: 110 extreme cases, worst exact/simplified = 0.6939
+9. (b-1) nu(s) >= R(s)(1 - (b-1)/M) and <= R(s)(1 + (b-1)/M), R(s) = #cube roots of s mod b-1
+  b=64: ok (w = 7..10); cube residues mod 63: 9
+  b=128: ok (w = 7..10); cube residues mod 127: 43
+10. the window-boundary example: theta = 1/(2(b-1)), alpha = 1/(b^2-1): every factor |phi1(b^i alpha - theta)| = |phi1(1/(2(b+1)))|
+  b=2^7: b^i alpha - theta = +-1/(2(b+1)) for all i; |phi1| = 0.641562 (2/pi = 0.636620)
+  b=2^10: b^i alpha - theta = +-1/(2(b+1)) for all i; |phi1| = 0.637241 (2/pi = 0.636620)
+  b=2^20: b^i alpha - theta = +-1/(2(b+1)) for all i; |phi1| = 0.636620 (2/pi = 0.636620)
+  b=2^40: b^i alpha - theta = +-1/(2(b+1)) for all i; |phi1| = 0.636620 (2/pi = 0.636620)
+11. exact distributions of s3(n), n uniform on I_w, against the main term (b-1) nu(s) U_w(s) (exact U_w)
+  b=8 w=9: #I_w=256; TV(exact, (b-1)nu U_w)=0.1832; TV(exact, U_w)=0.5937; mean rel. error near centre +0.0321; mean - c_w = -3.39; sqrt(w)*TV = 0.550
+  b=8 w=12: #I_w=2048; TV(exact, (b-1)nu U_w)=0.1480; TV(exact, U_w)=0.5959; mean rel. error near centre -0.1068; mean - c_w = -3.24; sqrt(w)*TV = 0.513
+  b=8 w=15: #I_w=16384; TV(exact, (b-1)nu U_w)=0.1408; TV(exact, U_w)=0.5913; mean rel. error near centre -0.0795; mean - c_w = -3.47; sqrt(w)*TV = 0.545
+  b=8 w=18: #I_w=131072; TV(exact, (b-1)nu U_w)=0.1299; TV(exact, U_w)=0.5897; mean rel. error near centre -0.1018; mean - c_w = -3.41; sqrt(w)*TV = 0.551
+  b=8 w=21: #I_w=1048576; TV(exact, (b-1)nu U_w)=0.1199; TV(exact, U_w)=0.5883; mean rel. error near centre -0.1137; mean - c_w = -3.43; sqrt(w)*TV = 0.549
+  b=16 w=6: #I_w=154; TV(exact, (b-1)nu U_w)=0.2307; TV(exact, U_w)=0.2288; mean rel. error near centre +0.0340; mean - c_w = -5.40; sqrt(w)*TV = 0.565
+  b=16 w=9: #I_w=2470; TV(exact, (b-1)nu U_w)=0.1188; TV(exact, U_w)=0.1189; mean rel. error near centre -0.0830; mean - c_w = -4.52; sqrt(w)*TV = 0.356
+  b=16 w=12: #I_w=39528; TV(exact, (b-1)nu U_w)=0.1093; TV(exact, U_w)=0.1094; mean rel. error near centre -0.0684; mean - c_w = -4.81; sqrt(w)*TV = 0.379
+  b=16 w=15: #I_w=632448; TV(exact, (b-1)nu U_w)=0.0996; TV(exact, U_w)=0.0996; mean rel. error near centre -0.0535; mean - c_w = -4.80; sqrt(w)*TV = 0.386
+  director's probe_128_240.out: b=128 w=240 N=200000: off-lattice 0; TV(sample, model)=0.0340 (sampling noise ~0.043); TV(sample, model without the cube-residue factor)=0.6620; model mass 1.0000; mean-centre=-33.8 (sd 572); cube residues mod 127: 43 of 127
+  director's probe_128_60.out: b=128 w=60 N=400000: off-lattice 0; TV(sample, model)=0.0496 (sampling noise ~0.022); TV(sample, model without the cube-residue factor)=0.6618; model mass 1.0000; mean-centre=-35.0 (sd 286); cube residues mod 127: 43 of 127
+  director's probe_32_200.out: b=32 w=200 N=400000: off-lattice 0; TV(sample, model)=0.0309 (sampling noise ~0.015); TV(sample, model without the cube-residue factor)=0.6461; model mass 1.0000; mean-centre=-9.8 (sd 131); cube residues mod 31: 11 of 31
+  director's probe_64_120.out: b=64 w=120 N=400000: off-lattice 0; TV(sample, model)=0.0416 (sampling noise ~0.012); TV(sample, model without the cube-residue factor)=0.8571; model mass 1.0000; mean-centre=-20.9 (sd 202); cube residues mod 63: 9 of 63
+  director's probe_64_30.out: b=64 w=30 N=400000: off-lattice 0; TV(sample, model)=0.0836 (sampling noise ~0.008); TV(sample, model without the cube-residue factor)=0.8572; model mass 1.0000; mean-centre=-21.3 (sd 101); cube residues mod 63: 9 of 63
+  director's probe_64_480.out: b=64 w=480 N=200000: off-lattice 0; TV(sample, model)=0.0252 (sampling noise ~0.024); TV(sample, model without the cube-residue factor)=0.8572; model mass 1.0000; mean-centre=-21.4 (sd 405); cube residues mod 63: 9 of 63
+
+ALL CHECKS PASSED

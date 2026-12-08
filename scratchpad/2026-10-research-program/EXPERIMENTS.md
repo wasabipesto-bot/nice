@@ -5,6 +5,60 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10S3.1 Theorem S₃: a local limit theorem for the digit sum of cubes when w ≤ b^A (2026-12-08 05:42–06:29 UTC; ivory; `DAN12/C10S3/`)
+
+- **Statement proved (in writing, not in Lean).** b = 2ᵏ, k ≥ 15599; A ≥ 1; n uniform on 𝓘_w = {n : b^(w−1) ≤ n³ < b^w};
+  W_low(A, k) ≤ w ≤ b^A with W_low = 2D + (K₁ + 2)⌈c₁k⌉ (A = 1: D = 1874, K₁ = 469, c₁ = 88.4, W_low ≈ 41,636·k).
+  |P(s₃ = s) − (b−1)ν(s)U_w(s)| ≤ ε·(b−1)ν(s)U_w(s) + 2b^(−1.2A−3/2); for |s − w(b−1)/2| ≤ C·b√w, C ≤ 0.33√(ln w),
+  (C+1)D/√w ≤ 10⁻³: ε ≤ 25(C+1)D/√w + 0.43w^(−1/3), and on cube residues the additive error is ≤ 1.48b^(−1/2) of the
+  main term; P = 0 off the cube residues. Corollary: every base b = 2ᵏ with
+  max(2^15599, (3 ln N)^(1/A)) ≤ b ≤ 2^√(3 log₂ N/c₃(A)), N = b^(w/3), c₃(1) = 45855.4.
+- **Whose idea.** Mine: the statement (cubes alone, an interval, the lattice factor (b−1)ν(s)), the remark that the
+  number of digits decouples from the base because the L¹ mass is only summed over arcs (hence w ≤ b^A and bases
+  down to (log N)^ε), the J-models carrying e(J·n³/(b−1)) (`C10S3/SKETCH.md`, kill criterion first). The prover's,
+  and better than my sketch: one global model Σ_J χ_J at every θ with an exact inversion (no windows, no counting
+  lemma), the Dirichlet-kernel bound for the b − 2 unselected model terms, a uniform-in-b local limit theorem for
+  uniform digit sums (Lemma U*), and the honest lower end W_low ≍ A²·log b instead of my constant w₀(A).
+- **Probe before the proof (`C10S3/probe.py`; 2–4×10⁵ sampled n; total-variation distance between the sample and
+  (b−1)ν(s)·Gaussian; no sample off the lattice):**
+
+| b | w | TV to the model | sampling noise (rough) | TV to the model without the cube-residue factor | mean − centre |
+|---|---|---|---|---|---|
+| 64 | 30 | 0.084 | 0.008 | 0.857 | −21 |
+| 64 | 120 | 0.042 | 0.012 | 0.857 | −21 |
+| 64 | 480 | 0.025 | 0.024 | 0.857 | −21 |
+| 128 | 60 | 0.050 | 0.022 | 0.662 | −35 |
+| 128 | 240 | 0.034 | 0.043 | 0.662 | −34 |
+| 32 | 200 | 0.031 | 0.015 | 0.646 | −10 |
+
+  (Cube residues: 9 of 63, 43 of 127, 11 of 31.) **My slip:** the first five long runs hung in my integer
+  cube-root routine (a linear search from a float estimate); stopped by PID, routine replaced by an exact Newton
+  iteration and tested, runs repeated; the table is from the repeat.
+- **The proof (`C10S3/PROOF.md`, one Opus prover, 29 minutes, about 5,400 words; cites C10 and C10S by lemma).**
+- **Readings.** (1) Mine, line by line, every lemma and every number of §7–§9 re-derived: no error in substance;
+  I passed two unsafe roundings. (2) Outside referee, GPT-6.2 Astra, $0.68
+  (`ADVISOR/2026-12-08-c10s3-referee.md`): every item correct; two repairable roundings (ln(1/0.96) rounded up;
+  a bound on w^(−0.3466) used for w^(−0.3465999)); the commentary on the gap to be softened; "Theorem S₃ follows";
+  not known to it in the literature. (3) Independent checker (one Opus agent that read only the three proofs;
+  `C10S3/BRIEF-CHECK.md`; scripts and outputs in `C10S3/check2/`; its hand-back is the report): **"no error
+  found"**. Its experiments: the model and inversion identities exactly at toy size (errors ≤ 3·10⁻¹¹); the
+  envelope by brute force (max ratio 1.000, reached only where the envelope is 1); the arc-mass lemma with random
+  and adversarial position-dependent envelopes (15 cases, at most 2 strings per prefix); the dichotomy
+  exhaustively and by sampling over about 2.3·10⁷ windows (0 violations; raising τ by 10⁻⁶ does fail);
+  |φ₁(j/(b−1))| = 1/b exactly; Lemma U* against exact laws with N from 4 to 400 and b up to 2¹⁵ (max error 0.751
+  of the bound); sampling (TV 0.086 → 0.043 at b = 64); the parameters at eight values of A and four of k
+  (Φ(15598) = −0.401, Φ(15599) = +0.218).
+- **Repairs applied by me at 06:29 UTC** (`PROOF.md`; the prover's text is `PROOF-v1.md`): the two roundings,
+  c₃(1) = 45855.4, the commentary of §10, four clarifications; `check.py` re-run under a time limit, exit 0. No
+  statement changed.
+- **Limits.** Powers of two only; astronomically large bases and lengths (N ≥ 2^(1.4·10⁴·k²)); w ≥ W_low; rests on
+  the inverse theorem of C10 (known in the literature without explicit constants: Green–Tao 2012, Proposition
+  4.3, read today). Does not answer the fixed-base problem. Not formalised; no human has read it.
+- **Harness.** The prover's first run of its check script hung (its own slow cube root); the harness declined its
+  `pkill`. The prover expected the process to end at a 30-minute limit; **it did not** (still running at 2026-12-08 06:41 UTC,
+  PID 1202619 on ivory, one core at nice 19, writing nothing). I have not stopped it, because a stop of it was
+  declined to the agent; it waits for the user's word. The final `check.py` runs in seconds.
+
 ## C10S.1 Theorem S: a local limit theorem for the digit sum of n² and n³ in base 2ᵏ (2026-12-07 05:42–06:18 UTC; ivory; `DAN12/C10S/`)
 
 - **Statement proved (in writing, not in Lean).** b = 2ᵏ, k ≥ 36369, 4 ∤ k; Σ(n) = sum of the base-b digits of n² and

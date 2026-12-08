@@ -1,0 +1,10 @@
+b=64 w=30 M_w=864691128455135232 samples=100000: model mass 1.000000; cube residues 9/63; samples off-lattice 0 (>0 falsifies Lemma 2.0); TV(sample,model)=0.0861  noise floor 0.0085  sqrt(w)*TV=0.472; TV(sample,U_w alone)=0.8572; mean(s3-c_w)/(b-1)=-0.350
+b=64 w=120 M_w=1325135298583788247187473125557188886870612922656714218591204650969464832 samples=100000: model mass 1.000000; cube residues 9/63; samples off-lattice 0 (>0 falsifies Lemma 2.0); TV(sample,model)=0.0431  noise floor 0.0130  sqrt(w)*TV=0.472; TV(sample,U_w alone)=0.8572; mean(s3-c_w)/(b-1)=-0.339
+Traceback (most recent call last):
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/DAN12/C10S3/check2/t7_sampling.py", line 58, in <module>
+    run(64,480,30000)
+    ~~~^^^^^^^^^^^^^^
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/DAN12/C10S3/check2/t7_sampling.py", line 32, in run
+    model={s:(m*nu[s%m]*c[s]/tot) for s in range(len(c)) if nu[s%m]>0}
+              ~~~~~~~~~~~~~~^~~~
+OverflowError: int too large to convert to float

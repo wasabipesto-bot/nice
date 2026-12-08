@@ -4,6 +4,29 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-08, 06:30 UTC: cycle 29: Theorem S₃ (digit sum of cubes, small bases) proved in writing
+
+- Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off; Dan's
+  repository unchanged at `8849265`.
+- Foundation: the inverse theorem under C10, C10J, C10S (and today's proof) is Green–Tao 2012, Proposition 4.3,
+  without explicit constants; read in the paper today. Noted in the document for Dan.
+- C10S3.1: the digit sum of n³ alone, n on an interval, b = 2ᵏ, any w from about 4·10⁴·log₂ b to b^A: the law is
+  (b − 1)·P(n³ ≡ s)·U_w(s). The base may be as small as (log N)^ε. Sketch and kill criterion, probe, prover
+  (29 minutes; its global model with exact inversion is better than my windows), my reading, outside referee
+  ($0.68: two unsafe roundings), independent checker (no error found). In the document for Dan (Claude doc rev 35).
+- The observation that opened the range: the conjecture-10 accounting never sums the L¹ mass over all
+  frequencies, only over arcs, so the number of digits is free of the base. It was there on 12-03 and I did not
+  see it until I asked what the natural statement for cubes alone would be.
+- My slips: five probe runs hung on my own cube-root routine (fixed, rerun); my reading passed two unsafe
+  roundings again. From now on my reading recomputes every rounded constant to two more digits and notes its
+  direction.
+- Harness: the prover's hung check run (PID 1202619 on ivory, one core at nice 19) did **not** end at the 30-minute
+  limit the prover expected; its `pkill` had been declined, so I have not stopped it either. Put to the user in
+  the report (2026-12-08 06:41 UTC). Lesson: every script an agent starts runs under `timeout` (now in the briefs).
+- Next candidates: bases that are not powers of two (for S₃ first: it would make the theorem about every large
+  base); the lower end w < W_low (needs an L¹ comparison or bounds for Z at the bad frequencies); squares and
+  general polynomials come free from the same proof and could be stated.
+
 ## 2026-12-07, 06:19 UTC: cycle 28: Theorem S (digit sum) proved in writing
 
 - Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off; Dan's

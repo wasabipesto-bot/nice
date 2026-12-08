@@ -1,0 +1,8 @@
+5a b=64: |phi1(j/(b-1))|, j=1..b-2: min 1.562500e-02 max 1.562500e-02  (1/b = 1.562500e-02)
+5a b=256: |phi1(j/(b-1))|, j=1..b-2: min 3.906250e-03 max 3.906250e-03  (1/b = 3.906250e-03)
+5a b=1024: |phi1(j/(b-1))|, j=1..b-2: min 9.765625e-04 max 9.765625e-04  (1/b = 9.765625e-04)
+5b b=64 J*=39 v=3: max |Mid-mu^M'Mid_J*|/(2pi M' b^(K2-D)) = 1.081e-08 (>1 falsifies); max over J'!=J* of log_b|Mid_J'| - (K1+1-M') = -3.00 (>0 falsifies)
+5b b=64 J*=49 v=2: max |Mid-mu^M'Mid_J*|/(2pi M' b^(K2-D)) = 1.440e-08 (>1 falsifies); max over J'!=J* of log_b|Mid_J'| - (K1+1-M') = -3.00 (>0 falsifies)
+5b b=64 J*=15 v=1: max |Mid-mu^M'Mid_J*|/(2pi M' b^(K2-D)) = 2.328e-09 (>1 falsifies); max over J'!=J* of log_b|Mid_J'| - (K1+1-M') = -3.00 (>0 falsifies)
+5b b=64 J*=8 v=5: max |Mid-mu^M'Mid_J*|/(2pi M' b^(K2-D)) = 3.945e-05 (>1 falsifies); max over J'!=J* of log_b|Mid_J'| - (K1+1-M') = -3.00 (>0 falsifies)
+5c b=128: windows 112875, windows with no index at distance >= 1/(3b): 0 (>0 falsifies); min over windows of 3b*max dist = 9.0000

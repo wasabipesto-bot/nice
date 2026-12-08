@@ -1,0 +1,19 @@
+Phi(15598)=-0.401051  Phi(15599)=0.217501  Phi(1674)=-7057.39  (need Phi(15598)<0<=Phi(15599))
+first k>=1197 with Phi>=0: 15599
+13.62 const: 13.619315071354523  17*ln(1/0.96)= 0.6939739068443385 >= ln2 True
+A=1 k=15599: m0=6 K1=469 K2=1393 D=1874 c1=88.4000 c3=45855.4000 W_low=6.494901e+08 N_rho=1378952; margins (log2, in units of k): Esmall -0.2972, Ebig -0.4981, ii -0.0062; failing: []
+A=1.3 k=15599: m0=7 K1=547 K2=1625 D=2188 c1=100.1867 c3=59927.4800 W_low=8.579882e+08 N_rho=1562812; margins (log2, in units of k): Esmall -0.6038, Ebig -0.4981, ii -0.0070; failing: []
+A=2 k=15599: m0=8 K1=625 K2=1857 D=2499 c1=120.1333 c3=80948.6000 W_low=1.174978e+09 N_rho=1873960; margins (log2, in units of k): Esmall -0.4305, Ebig -0.4981, ii -0.0084; failing: []
+A=3.7 k=15599: m0=11 K1=859 K2=2553 D=3438 c1=171.8133 c3=155668.2800 W_low=2.307588e+09 N_rho=2680117; margins (log2, in units of k): Esmall -0.3905, Ebig -0.4981, ii -0.0121; failing: []
+A=5 k=15599: m0=13 K1=1015 K2=3017 D=4063 c1=209.6667 c3=222374.0000 W_low=3.326199e+09 N_rho=3270591; margins (log2, in units of k): Esmall -0.1638, Ebig -0.4981, ii -0.0147; failing: []
+A=10 k=15599: m0=22 K1=1717 K2=5105 D=6877 c1=362.6667 c3=638897.0000 W_low=9.724806e+09 N_rho=5657238; margins (log2, in units of k): Esmall -0.1638, Ebig -0.4982, ii -0.0254; failing: []
+A=47.2 k=15599: m0=89 K1=6943 K2=20649 D=27828 c1=1501.2133 c3=10488527.6000 W_low=1.626341e+11 N_rho=23417427; margins (log2, in units of k): Esmall -0.1905, Ebig -0.4986, ii -0.1053; failing: []
+A=100 k=15599: m0=184 K1=14353 K2=42689 D=57529 c1=3116.6667 c3=44869163.0000 W_low=6.978955e+11 N_rho=48616884; margins (log2, in units of k): Esmall -0.1638, Ebig -0.4993, ii -0.2187; failing: []
+all parameter conditions hold: True
+(tau) at b=128: True  at b=64: False
+Lemma 4.6 8M^3>=b^w failures: []
+max N*epsU*(N) over N in [64,10^5]: 0.200100001627656  sqrt(pi/6)= 0.7236012545582676
+(ii): max eps(b,w,s)/(25 lam + 0.43 w^-1/3) = 0.6820 at (A,w,C,b)=(5, 16507968999999967512756224, 2.514632165393789, 1099511627776.0) (>1 falsifies)
+(ii) check w^-0.3466 at w=1e6*1874^2: 4.4845216251724395e-05  24.153/0.98789= 24.44907833868143  0.4201/0.98789= 0.42524977477249487
+(iii) consts: 0.999*0.99/0.7237= 1.3666021832250932  2/1.36= 1.4705882352941175  w0 for 0.21/w<=0.01 w^-0.6534001: 6529
+c3(1) exact = 45855.4 ; c3(1)*k0^2 = 11157939501375.4
