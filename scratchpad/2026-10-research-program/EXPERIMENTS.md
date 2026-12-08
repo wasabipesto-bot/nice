@@ -55,9 +55,9 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   the inverse theorem of C10 (known in the literature without explicit constants: Green–Tao 2012, Proposition
   4.3, read today). Does not answer the fixed-base problem. Not formalised; no human has read it.
 - **Harness.** The prover's first run of its check script hung (its own slow cube root); the harness declined its
-  `pkill`. The prover expected the process to end at a 30-minute limit; **it did not** (still running at 2026-12-08 06:41 UTC,
-  PID 1202619 on ivory, one core at nice 19, writing nothing). I have not stopped it, because a stop of it was
-  declined to the agent; it waits for the user's word. The final `check.py` runs in seconds.
+  `pkill`. The process (PID 1202619 on ivory, one core at nice 19, writing nothing) was not stopped by the agent or
+  by me; it outlived the 30-minute limit the prover expected and was gone by 06:42 UTC, about 40 minutes after
+  it started, when the agent's session ended. The final `check.py` runs in seconds.
 
 ## C10S.1 Theorem S: a local limit theorem for the digit sum of n² and n³ in base 2ᵏ (2026-12-07 05:42–06:18 UTC; ivory; `DAN12/C10S/`)
 

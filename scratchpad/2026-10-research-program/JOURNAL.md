@@ -20,9 +20,9 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - My slips: five probe runs hung on my own cube-root routine (fixed, rerun); my reading passed two unsafe
   roundings again. From now on my reading recomputes every rounded constant to two more digits and notes its
   direction.
-- Harness: the prover's hung check run (PID 1202619 on ivory, one core at nice 19) did **not** end at the 30-minute
-  limit the prover expected; its `pkill` had been declined, so I have not stopped it either. Put to the user in
-  the report (2026-12-08 06:41 UTC). Lesson: every script an agent starts runs under `timeout` (now in the briefs).
+- Harness: the prover's hung check run (PID 1202619 on ivory, one core at nice 19) outlived the 30-minute limit the
+  prover expected; its `pkill` had been declined, so I did not stop it either; it was gone by 06:42 UTC, when the
+  agent's session ended. Lesson: every script an agent starts runs under `timeout` (now in the briefs).
 - Next candidates: bases that are not powers of two (for S₃ first: it would make the theorem about every large
   base); the lower end w < W_low (needs an L¹ comparison or bounds for Z at the bad frequencies); squares and
   general polynomials come free from the same proof and could be stated.
