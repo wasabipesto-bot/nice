@@ -100,6 +100,11 @@ adding work at full load, not by removing it. Its corrected profile is NVIDIA's 
 check and prefilter (the "base is a third of a field" claim of 11-11 was an artefact). The harness for
 that card is fork `exp/n16-join-base` with `N16/WINDOW-PLAN.md` (doubling modes, clock check).
 
+## Standing re-checks
+
+- **google/anneal** (the user, 2026-12-09): re-read on 2027-01-09, then monthly; criteria and log in
+  `TOOLS/ANNEAL.md`; tell the user when they are met. No pilot before the user's yes.
+
 ## Working without the user (2026-11-10)
 
 The user checks in when they can and may miss several days. Decide inside the rails without

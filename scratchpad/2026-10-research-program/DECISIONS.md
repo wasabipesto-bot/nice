@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-09 14:28 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-09 14:52 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -10,6 +10,8 @@ The section numbers are kept as they were (other documents cite them). Number 1,
 answered on 2026-12-02 ("Assume the proposal is OK as is and build it") and number 2, on Lean, on 2026-11-30;
 both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean proof of Dan's
 `conj7`) were answered on 2026-12-02 as well: the Lean proof is under way, and you will grant the card at the end.
+Number 13 (a pilot of google/anneal) was answered on 2026-12-09: not now, look again in about a month
+(`DECIDED.md`; what I read is kept in `TOOLS/ANNEAL.md`).
 
 ## 0. Where things stand, in ten lines
 
@@ -203,46 +205,6 @@ independent checker agents. No error of substance was found in any link, but a c
 
 **If you say nothing:** (a). I keep extending and checking the mathematics (other cubic polynomials and
 non-prime-power bases are the natural next statements) and do not contact anyone.
-
-## 13. A pilot of Anneal on two leaf functions? (new 2026-12-09, from your question)
-
-**Context.** You asked whether google/anneal could bridge the Rust code and the Lean proofs. From its README and
-alpha guide (read today; not run): it proves that Rust functions, as compiled to MIR, meet specifications
-written in Lean 4, and CI can fail when the code stops meeting them. It is two weeks old and alpha. It fits
-only a narrow part of this codebase: scalar and fixed-array arithmetic with no external crates and no closures.
-It cannot see the GPU kernels, anything that calls malachite, or the drivers.
-
-- **(a) Nothing (the default).** The claims registry and the conformance fixtures stay the bridge.
-- **(b) A pilot, half a day of one agent on ivory, nothing pushed:** install the published alpha, verify
-  (1) the u128 digit-uniqueness check for one base against the Lean definition of PR #160 and (2) the 384-bit
-  multiply of the middle-out reference (`arith.rs` on `dev/mo-server`), and report the real friction (lines of
-  Lean per function, what had to be rewritten, run time). I recommend this if you are curious; it changes nothing
-  in the repository.
-- **(c) A cheaper guard that needs no new tool:** have `check_claims.py` record a fingerprint of every Rust item
-  the registry names, so CI fails when one changes until the row is re-affirmed. An alarm, not a proof; one small
-  pull request on top of #160 once that is no longer a draft.
-
-**Added 2026-12-09 14:41 UTC, from your follow-up (their roadmap; the GPU).** Their roadmap is three milestone
-issues with no dates (google/anneal #32, #27, #33). What it says about each obstacle:
-
-| Obstacle | On their roadmap? | Does it block us? |
-|---|---|---|
-| External crates | Yes, last milestone (#33, #35: "multi-crate verification and direct dependency MIR reasoning"); 0 of 10 items done | No: put the verified functions in a crate with no dependencies |
-| Iterators, closures | Not named anywhere; they need indirect calls (milestone 1, open) and the standard library's own code (last milestone) | No: the hot loops are already plain `while` loops |
-| Mathlib in specifications | Not planned; the restriction is deliberate (a specification may import only core Lean and other declared specifications) | No, at a cost: state the leaf specification in core Lean, and prove in our own library that it equals the Mathlib model |
-| GPU kernels | Never (not Rust as the compiler sees it; the roadmap's SIMD item is CPU instruction sets) | By nature; test the device against a proved CPU function, as you propose |
-
-Your GPU plan is the design the project already has, with one link tested instead of proved: Lean model (proved)
-→ Rust CPU reference (tested against the model) → device (tested against the CPU reference, per stage in
-several places). Anneal could prove the middle link for the small functions the device is compared against.
-
-- **(d) The layout that makes (b) permanent (a change to the repository; needs your yes and its own pull
-  request):** a small crate with no dependencies holding the CPU reference of each device stage (digit check,
-  limb arithmetic, candidate formula, filter step) written without closures; `nice_common` uses it; the device
-  tests compare against it; Anneal, or the conformance fixtures until then, ties it to the Lean. Worth deciding
-  only after (b) shows the tool is usable.
-
-**If you say nothing:** (a).
 
 ## What happens next if you say nothing
 

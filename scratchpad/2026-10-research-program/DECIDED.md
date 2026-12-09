@@ -67,3 +67,11 @@ What I did: took it as the window of `G2/WINDOW4-PLAN.md` (the 64-lane run of th
 `dd8d9188`). Lease counted from 12:16 UTC to 15:16 UTC; all work and the cleanup planned to end by 15:00. demoux is
 used only for the runbook; `/opt/nice` and the production client are not touched. The two-hourly task is
 re-enabled for the duration. This does not lift the hold on pull requests.
+
+## 2026-12-09, about 14:50 UTC: google/anneal (was `DECISIONS.md` item 13)
+
+The user, verbatim: "Good info, thanks. I think it would be best if we came back to this in a month or so to evaluate a more stable version. Keep it on your radar and let me know when some of those obstacles are clear and you would recommend prototyping something."
+
+What I did (2026-12-09 14:52 UTC): no pilot. The evaluation, the roadmap reading and the criteria for recommending a prototype
+are in `TOOLS/ANNEAL.md`; a re-check by reading is scheduled for 2027-01-09 (scheduled task `trig_01A4BTzPpDR5D815Z97sxpSK`, and the standing item in `README.md`) and monthly after that; I write to the
+user when the criteria are met, and otherwise put one line in that day's report.
