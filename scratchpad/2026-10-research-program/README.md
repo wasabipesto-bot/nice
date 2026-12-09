@@ -100,6 +100,14 @@ adding work at full load, not by removing it. Its corrected profile is NVIDIA's 
 check and prefilter (the "base is a third of a field" claim of 11-11 was an artefact). The harness for
 that card is fork `exp/n16-join-base` with `N16/WINDOW-PLAN.md` (doubling modes, clock check).
 
+## The middle-out pull request (2026-12-09)
+
+- **Draft #286** on `wasabipesto/nice`, head `wasabipesto-bot:prs3/midout-20-audit-extras`, opened on the user's
+  word ("One PR sounds fine, go ahead with that … Open as a draft please"). The hold of 2026-11-19 is lifted
+  for this one pull request only: open nothing else from the middle-out work. It stays a draft until the user
+  changes that. On its branch: only what the user asks for in review, fixes for red CI (reported), and merge-ups
+  by merge commit when `main` moves; never force-push. Worktree: `~/projects/nice/.worktrees/midout-pr286`.
+
 ## Standing re-checks
 
 - **google/anneal** (the user, 2026-12-09): re-read on 2027-01-09, then monthly; criteria and log in

@@ -4,6 +4,21 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-09, 15:19 UTC: the user's afternoon: Anneal deferred; the middle-out work opened as draft #286
+
+- Anneal (the user's two questions): evaluated by reading, roadmap read; the user: come back in about a month.
+  Evaluation, criteria and log in `TOOLS/ANNEAL.md`; re-check 2027-01-09 (scheduled task
+  `trig_01A4BTzPpDR5D815Z97sxpSK`), then monthly.
+- The user asked for the state of the two efforts (answered from the records), then how to review the middle-out
+  work. GitHub's stacked pull requests cannot be used from a fork (same-repository rule; my account reads
+  upstream only) and show per-layer diffs only. The user: "One PR sounds fine, go ahead with that. The one with 20
+  commits would be preferred. Open as a draft please. I will review in my own IDE".
+- **Draft #286 opened 15:18 UTC** from `prs3/midout-20-audit-extras` (`b226f8d7`), plus `20f2a8c2` (changelog
+  number). Before opening: `main` still `4c4432fa`, the branch's tree equal to `dev/mo-server`, the description
+  checked against the records (three statements corrected: two of the four speed ratios are scaled, a disagreeing
+  check is logged not refused, fault kinds not enumerated). CI being watched.
+- For the next director: the hold is lifted for #286 only. The routine's prompt is updated to say so.
+
 ## 2026-12-09, 06:24 UTC: cycle 30: the cube digit-sum theorem holds in a fixed base (a published open problem, for cubes)
 
 - Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off; Dan's

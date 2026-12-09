@@ -75,3 +75,17 @@ The user, verbatim: "Good info, thanks. I think it would be best if we came back
 What I did (2026-12-09 14:52 UTC): no pilot. The evaluation, the roadmap reading and the criteria for recommending a prototype
 are in `TOOLS/ANNEAL.md`; a re-check by reading is scheduled for 2027-01-09 (scheduled task `trig_01A4BTzPpDR5D815Z97sxpSK`, and the standing item in `README.md`) and monthly after that; I write to the
 user when the criteria are met, and otherwise put one line in that day's report.
+
+## 2026-12-09, about 15:12 UTC: the middle-out work goes up as ONE draft pull request (was `DECISIONS.md` item 5)
+
+The user, verbatim, after my answer on GitHub's stacked pull requests: "One PR sounds fine, go ahead with that. The one with 20 commits would be preferred. Open as a draft please. I will review in my own IDE, so the GH diff display is not an issue."
+
+What I did (2026-12-09 15:19 UTC): opened **draft pull request #286** (https://github.com/wasabipesto/nice/pull/286, created
+15:18 UTC) against `main` `4c4432fa` from the fork branch `prs3/midout-20-audit-extras` (`b226f8d7`: twenty commits,
+tree equal to `dev/mo-server` `dd8d9188`); description from `G2/PRS/bodies2/ONE-PR.md`. Then one more commit on the
+branch, `20f2a8c2`, which only puts #286 into the six changelog lines (21 commits now).
+
+How I read the scope: the hold is lifted for this one pull request and nothing else. The other nineteen `prs3/…`
+branches and every other middle-out branch stay unopened. It is a draft at the user's request: I do not mark it
+ready. On its branch I push only what the user asks for in review, fixes for red CI (each reported), and a
+merge-up by merge commit when `main` moves. Nothing is deployed; no production system is touched.

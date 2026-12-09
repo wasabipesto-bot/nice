@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-09 15:07 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-09 15:19 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -10,18 +10,21 @@ The section numbers are kept as they were (other documents cite them). Number 1,
 answered on 2026-12-02 ("Assume the proposal is OK as is and build it") and number 2, on Lean, on 2026-11-30;
 both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean proof of Dan's
 `conj7`) were answered on 2026-12-02 as well: the Lean proof is under way, and you will grant the card at the end.
-Number 13 (a pilot of google/anneal) was answered on 2026-12-09: not now, look again in about a month
+Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one draft pull request, #286
+(`DECIDED.md`). Number 13 (a pilot of google/anneal) was answered on 2026-12-09: not now, look again in about a month
 (`DECIDED.md`; what I read is kept in `TOOLS/ANNEAL.md`).
 
 ## 0. Where things stand, in ten lines
 
-- **The server side of `midout` is built, verified and ready for your review** (readiness report: the addendum of
-  `REPORTS/2026-12-03.md`; log and definition of done: `G2/BUILD-B.md`). Code: fork branch `dev/mo-server` at
-  `dd8d9188`. For review: twenty stacked branches `prs3/midout-01…20` on the fork, unopened, each with a drafted
-  description (`G2/PRS/bodies2/`, start with `00-series-overview.md`); the design document and its map
-  (`../2026-11-midout-design/`). **The 64-lane run on the RX 9070 XT is done** (2026-12-03, in the window you
-  granted; every step passed; `G2/BUILD/NOTES-W4.md`). **One thing waits for you: your word to open the pull
-  requests** when you want them (§5). Nothing is deployed and no production system is touched.
+- **The middle-out work is draft pull request #286** (https://github.com/wasabipesto/nice/pull/286), opened
+  2026-12-09 on your word: one pull request, 21 commits (the twenty pieces in reading order and one that sets the
+  changelog's number), 51 files, 28,000 lines, the same tree as `dev/mo-server` `dd8d9188` apart from that
+  changelog commit. To read it locally: `gh pr checkout 286`. Reading aids, on ivory:
+  `../2026-11-midout-design/static/midout-overview.png`, `interactive/midout-map.html`, `DESIGN.md`; the fuller
+  description of each commit: `G2/PRS/bodies2/prs3-midout-NN-….md`. **It is yours now:** the review, marking it
+  ready, merging. Nothing is deployed and no production system is touched. The other `prs3/…` branches stay
+  unopened. Timeline [judged 2026-12-03, not re-checked]: base 62 ends in late December; for base 64 to start on
+  the new join the review would have to be done by then.
 - The Lean proof of Dan's `conj7` is done (`LEAN7/`).
 - Main is at `4c4432fa` (your merges of 2026-12-02); #277 was closed and is treated as declined.
 - **Dan's conjectures:** five of the twelve are settled here: 7 proved in Lean; 8 and 9 by count; and two proved in
@@ -55,32 +58,6 @@ Number 13 (a pilot of google/anneal) was answered on 2026-12-09: not now, look a
   a CPU and are compiled into the client; a device that drops candidates fails by its counts. No server
   change, about 150 lines, one pull request.
 - **If you do not answer:** nothing is built.
-
-## 5. The pull requests of the middle-out work: cut, not opened (updated 2026-12-03)
-
-- **What exists:** twenty stacked branches on the fork, `prs3/midout-01…20`, one commit each on `main` `4c4432fa`,
-  the last one's tree equal to the dev branch. Both questions of the earlier version of this item were taken at
-  their defaults: the base-64 device code is in four reviewable pieces (branches 03–06), and base 65 comes after
-  everything base 64 needs (branches 16–19). Two independent reviews shaped the cut. Each branch has a description
-  ready to paste (`G2/PRS/bodies2/`); `00-series-overview.md` is the reading guide. The largest is branch 16
-  (4,300 lines, the wide device path), with a reading map in its description.
-- **What you decide:** when to lift the hold. On your word I open them in order, each based on the one before (or
-  only the first few, or as drafts: say which). Until then nothing is opened.
-- **The timeline** [judged, unchanged]: base 62 ends in late December; for base 64 to start on the new join and
-  not on the old one, the review would have to begin by about mid-December.
-- **Added 2026-12-09 15:07 UTC, from your question about GitHub's stacked pull requests and one large pull request.**
-  Your words: "In general I'd like to be able to see the whole thing at once so I can understand how everything
-  fits together … I'm not opposed to just opening one huge PR and working through it on my own."
-  - GitHub's stacked pull requests (generally available since 2026-10-06) need every branch in the same
-    repository; stacks across forks are not supported, and my account can only read `wasabipesto/nice`. Each layer
-    also shows only its own diff, never the whole.
-  - **One pull request (what I recommend for what you describe):** head `prs3/midout-20-audit-extras`, which has
-    the same tree as `dev/mo-server` in twenty commits instead of 188. Description drafted:
-    `G2/PRS/bodies2/ONE-PR.md`. The whole diff is 28,926 lines and 1.2 MB, above what GitHub documents it renders
-    in one view (20,000 lines, 1 MB), so the browser shows it in full only commit by commit; a local checkout
-    shows all of it.
-  - Still your word to give: "open it" (one pull request), or the series, or nothing.
-- **If you say nothing:** nothing is opened.
 
 ## 7. Four things the server proposal leaves as they are, which the independent review and the soundness pass flagged (new 2026-12-02)
 
@@ -220,7 +197,7 @@ non-prime-power bases are the natural next statements) and do not contact anyone
 
 ## What happens next if you say nothing
 
-1. The build is finished and tested at 64 lanes; it waits for your review. I do not write about it again until
-   you write.
-2. Nothing is opened from the middle-out work; nothing is deployed.
+1. Pull request #286 stays a draft. I watch its CI, fix a red check with a new commit and say so, answer review
+   comments, and merge `main` into it by merge commit when `main` moves. I change nothing else on its branch.
+2. Nothing else is opened from the middle-out work; nothing is deployed.
 3. No validation change (item 3) without your word; demoux is not used again without a new grant.
