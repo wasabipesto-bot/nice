@@ -222,6 +222,26 @@ It cannot see the GPU kernels, anything that calls malachite, or the drivers.
   the registry names, so CI fails when one changes until the row is re-affirmed. An alarm, not a proof; one small
   pull request on top of #160 once that is no longer a draft.
 
+**Added 2026-12-09 14:41 UTC, from your follow-up (their roadmap; the GPU).** Their roadmap is three milestone
+issues with no dates (google/anneal #32, #27, #33). What it says about each obstacle:
+
+| Obstacle | On their roadmap? | Does it block us? |
+|---|---|---|
+| External crates | Yes, last milestone (#33, #35: "multi-crate verification and direct dependency MIR reasoning"); 0 of 10 items done | No: put the verified functions in a crate with no dependencies |
+| Iterators, closures | Not named anywhere; they need indirect calls (milestone 1, open) and the standard library's own code (last milestone) | No: the hot loops are already plain `while` loops |
+| Mathlib in specifications | Not planned; the restriction is deliberate (a specification may import only core Lean and other declared specifications) | No, at a cost: state the leaf specification in core Lean, and prove in our own library that it equals the Mathlib model |
+| GPU kernels | Never (not Rust as the compiler sees it; the roadmap's SIMD item is CPU instruction sets) | By nature; test the device against a proved CPU function, as you propose |
+
+Your GPU plan is the design the project already has, with one link tested instead of proved: Lean model (proved)
+→ Rust CPU reference (tested against the model) → device (tested against the CPU reference, per stage in
+several places). Anneal could prove the middle link for the small functions the device is compared against.
+
+- **(d) The layout that makes (b) permanent (a change to the repository; needs your yes and its own pull
+  request):** a small crate with no dependencies holding the CPU reference of each device stage (digit check,
+  limb arithmetic, candidate formula, filter step) written without closures; `nice_common` uses it; the device
+  tests compare against it; Anneal, or the conformance fixtures until then, ties it to the Lean. Worth deciding
+  only after (b) shows the tool is usable.
+
 **If you say nothing:** (a).
 
 ## What happens next if you say nothing
