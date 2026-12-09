@@ -5,6 +5,44 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10F.1 The digit sum of cubes in a fixed base, prime-power bases, and all n ≤ m (2026-12-09 05:42–06:23 UTC; ivory; `DAN12/C10S3/`)
+
+- **What was established (written, not in Lean).** (1) `PROOF-PRIMES.md`: Theorem S₃ holds for every prime power
+  b = pʲ ≥ B₀ = e^10812.159… = 2^15598.648… (same parameters and constants; "dyadic" becomes "denominator a power of p";
+  odd-b versions of three local lemmas). (2) Corollary F: with A := max(1, log_b w) it is a local limit theorem in a
+  **fixed** base: |ϑ| ≤ 25(C + 1)D/√w + 0.43w^(−1/3) + 1.48b^(−1/2)w^(−0.0465), D ≤ 563·log_b w + 1563 for w ≥ b; for
+  W_low(1, b) ≤ w < b it needs 1874(C + 1)/√w ≤ 10⁻³ as well. (3) `PROOF-NX.md`: the same for n uniform on {1, …, m} (w the
+  number of digits of m³; cubes padded with leading zeros; the transfer lemma loses b^κ₀, κ₀ = 1, absorbed by the
+  existing slack in D) and for sub-intervals of length ≥ m/b: #{n ≤ m : s₃(n) = s} = m(b − 1)ν_m(s)U_w(s)(1 + ϑ),
+  (b − 1)ν_m(s) = R(s)(1 + η), |η| < b^((4−w)/3).
+- **Whose idea.** Mine: that Theorem S₃, stated for every real A with a base threshold free of A, already covers a
+  fixed base when A = log_b w (`C10S3/FIXED-BASE.md`, with its kill criterion; I had reported the opposite on
+  12-08), and that prime bases are what the literature's setting needs. The prover's: the audit and the odd-b
+  lemmas, and one correction to my note (the case w < b). The outside referee's: the route to n ≤ m by padding.
+- **Literature (`L7/2026-12-09-dmr-problem2.md`, one Opus agent, 4 minutes; their preprint read in full).** Drmota,
+  Mauduit, Rivat 2011: Theorem for primes q ≥ q₀(d) (q₀(3) ≤ e^2183 by their Remark 1), constant depending on α;
+  Problem 2 (the number of n ≤ x with s_q(P(n)) = k near the mean) "remains open for d ≥ 3"; nothing later found
+  (52 citing papers; arXiv to 2026-08; nearest: Spiegelhofer 2023, parity of the binary digit sum of cubes). A
+  negative search, not a priority determination.
+- **Readings.** `PROOF-PRIMES.md` (one Opus prover, 17 minutes): mine, line by line, constants recomputed with
+  their direction: no error; outside referee GPT-6.2 Astra, $0.79 (`ADVISOR/2026-12-09-c10f-referee.md`): both
+  claims correct, "no hidden deterioration" in A, two justifications repaired (the reason for (iii); a mis-stated
+  logarithmic derivative, which I had not checked); independent checker (`C10S3/check3/`): **"no error found"** on
+  both claims, with the list of every place where A enters; experiments: the dichotomy lemma on 9.9·10⁶ (r, J)
+  pairs for prime powers up to 343 (threshold sharp), the odd-b envelope in exact rationals, |φ₁| ≤ 0.8270 for
+  every b from 64 to 5000, Lemma U* at odd b, Corollary F's arithmetic at 80 digits for 968 values of A up to
+  10⁶, and the exact law in the fixed bases 7 and 8 (TV 0.129 → 0.048 for w = 9 → 27 at b = 7) and by sampling at
+  b = 127 (0.052, 0.026, 0.0155 at w = 30, 120, 480; 0.857 without the cube-residue factor). `PROOF-NX.md` (one
+  Opus prover, 8 minutes): mine, line by line: no error; independent checker (`C10S3/check4/`): **"no error
+  found"**, two cosmetic points; padded identities exact to 2·10⁻¹³ on 14 intervals; the length condition in exact
+  integers on 10,246 cases (κ₀ = 3 would fail, 4 is needed for sub-intervals); every parameter margin at 60
+  digits (least: 0, as stated, then 0.155); TV on [1, m] decreasing in w at b = 7, 8, 67. No outside referee for
+  this file (its route was the referee's).
+- **Repairs applied by me** (`PROOF-PRIMES.md`, `PROOF-NX.md`; the provers' texts kept as `…-v1.md`): two
+  justifications and five cosmetic points; check scripts re-run, exit 0. No statement changed.
+- **Limits.** P = X³ only; prime powers ≥ e^10812; the central window C ≤ 0.33√(ln w); rests on the chain C10 → S₃ →
+  primes → n ≤ m, every link read only by AI systems. Not formalised; no human has read any of it.
+
 ## C10S3.1 Theorem S₃: a local limit theorem for the digit sum of cubes when w ≤ b^A (2026-12-08 05:42–06:29 UTC; ivory; `DAN12/C10S3/`)
 
 - **Statement proved (in writing, not in Lean).** b = 2ᵏ, k ≥ 15599; A ≥ 1; n uniform on 𝓘_w = {n : b^(w−1) ≤ n³ < b^w};

@@ -1,0 +1,4 @@
+b=127 sampled, 1000000 n per w
+  w=120 TV(sample, model)=0.0261  floor(model-vs-own-sample)=0.0071,0.0068  TV(sample, U_w)=0.8571  [14.2s]
+  w=480 TV(sample, model)=0.0155  floor(model-vs-own-sample)=0.0096,0.0096  TV(sample, U_w)=0.8572  [88.4s]
+exit 0

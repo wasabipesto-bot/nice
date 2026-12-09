@@ -1,0 +1,23 @@
+x0 = 10812.15913939292824  log2 B0 = 15598.64837170446001
+4*2^(1/3)/(1-2^(-2/3)) = 13.619315071354523 <= 13.62: True
+(K) ln b - 1164 ln G                                    least margin +0 at ('15598.648371',)
+item1: L-711 (V), L-240 (Q)                             least margin +14887.6 at ('15598.648371',)
+item2/4: 1 - 713/L ; 1 - 1194/L                         least margin +0.923455 at ('15598.648371',)
+item3a: D - s0x                                         least margin +471 at (1.0, 10)
+item3b: 2D - p0 - s0x                                   least margin +1408 at (1.0, 10)
+item3c: D - p0                                          least margin +937 at (1.0, 0)
+item5: D - K1 - K2x - 2                                 least margin +0 at (1.0, 10)
+item6: D - K2x - 4                                      least margin +467 at (1.0, 10)
+item6b: D - K1 - 1                                      least margin +1404 at (1.0, 0)
+E_small: -1.5 - (exp+1.2A) [true G]                     least margin +0.155257 at (8.88888888888889, 10, '15598.6483')
+E_small: -1.5 - (exp+1.2A) [G<=b^(1/1164)]              least margin +0.155257 at (8.88888888888889, 10, '15598.6483')
+(i): D-K2x - (2.2A+m0/3+3)                              least margin +463.8 at (1.0, 10)
+E_big: -1.5 - (exp+1.2A) [true G]                       least margin +0.489461 at (584358.037912, 10, '15598.6483')
+E_big: -1.5 - (exp+1.2A) [bound]                        least margin +0.489461 at (167336.213943, 10, '15598.6483')
+(ii): c1*L*ln(1/0.96) - (m0/3+1.2A+2) L ln2             least margin +67.0582 at (1.0,)
+(iii): M'min - (K1+4+m0/3+1.2A)                         least margin +6.49471e+08 at (1.000000001,)
+NEGATIVE: none
+A= 1.0 a,m0= 1 6 D-K1-K2-2 = 10
+A= 1.000000001 a,m0= 2 6 D-K1-K2-2 = 13
+A= 1.1111111111111112 a,m0= 2 6 D-K1-K2-2 = 13
+A= 2.0 a,m0= 2 8 D-K1-K2-2 = 15

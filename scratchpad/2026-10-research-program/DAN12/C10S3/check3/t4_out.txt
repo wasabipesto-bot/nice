@@ -1,0 +1,83 @@
+B0: f(x) = x - 1164 ln(x+4), x = ln B
+  L=15598.64 f=-0.00517834212
+  L=15598.648 f=-0.00022991888
+  L=15598.65 f=0.001007186978
+  L=15599 f=0.217501006918
+  x0 = 10812.1591393929, log2 B0 = 15598.6483717044, log10 B0 = 4695.6610516
+  f decreasing on (-4,1160): f(ln2)=-1798.9712 f(1160)=-7057.3949
+  W_low(1, B0) = 649475539  lambda(C=0) there = 0.073533
+  min w for lambda<=1e-3 at A=1, C=0: 1874^2*1e6 = 3.512e+12
+grid of A: 968 values in [1, 1e6]
+L=log2 b=15598.65: (K) G<=b^(1/1164): True; failures: 0 []
+    worst (i) exp - target                 = -474.7998300 at A=1
+    worst (ii) exp - target                = -0.006203394 at A=1.000000001
+    worst (iii) exp - target               = -649471314.7 at A=1.000000001
+    worst D/(562.8A+1563)                  = 0.9999999999 at A=55.000000000
+    worst E_big exp + 1.2A (<= -1.5)       = -1.998052148 at A=1
+    worst E_small exp + 1.2A (<= -1.5)     = -1.663847810 at A=100.00000000
+    worst log10 lambda                     = -2343.009360 at A=1.0000000000
+L=log2 b=15599: (K) G<=b^(1/1164): True; failures: 0 []
+    worst (i) exp - target                 = -474.7998300 at A=1
+    worst (ii) exp - target                = -0.006203621 at A=1.000000001
+    worst (iii) exp - target               = -649485915.7 at A=1.000000001
+    worst D/(562.8A+1563)                  = 0.9999999999 at A=55.000000000
+    worst E_big exp + 1.2A (<= -1.5)       = -1.998092233 at A=1
+    worst E_small exp + 1.2A (<= -1.5)     = -1.663847867 at A=1000000.0000
+    worst log10 lambda                     = -2343.062036 at A=1.0000000000
+L=log2 b=20000: (K) G<=b^(1/1164): True; failures: 0 []
+    worst (i) exp - target                 = -474.7998674 at A=1
+    worst (ii) exp - target                = -0.006202112 at A=1
+    worst (iii) exp - target               = -832727523.8 at A=1
+    worst D/(562.8A+1563)                  = 0.9999999999 at A=55.000000000
+    worst E_big exp + 1.2A (<= -1.5)       = -2.396855053 at A=1
+    worst E_small exp + 1.2A (<= -1.5)     = -1.664414379 at A=8.8888888888
+    worst log10 lambda                     = -3005.426014 at A=1.0000000000
+L=log2 b=1000000: (K) G<=b^(1/1164): True; failures: 0 []
+    worst (i) exp - target                 = -474.7999973 at A=1
+    worst (ii) exp - target                = -0.006202112 at A=1
+    worst (iii) exp - target               = -41636399523 at A=1
+    worst D/(562.8A+1563)                  = 0.9999999999 at A=55.000000000
+    worst E_big exp + 1.2A (<= -1.5)       = -3.954787866 at A=1
+    worst E_small exp + 1.2A (<= -1.5)     = -1.666604690 at A=8.8888888888
+    worst log10 lambda                     = -150509.2838 at A=1.0000000000
+L=log2 b=15598.648371: (K) G<=b^(1/1164): True; failures: 0 []
+    worst (i) exp - target                 = -474.7998300 at A=1
+    worst (ii) exp - target                = -0.006203938 at A=1.000000001
+    worst (iii) exp - target               = -649471314.7 at A=1.000000001
+    worst D/(562.8A+1563)                  = 0.9999999999 at A=55.000000000
+    worst E_big exp + 1.2A (<= -1.5)       = -1.998051961 at A=1
+    worst E_small exp + 1.2A (<= -1.5)     = -1.663847809 at A=12.777777777
+    worst log10 lambda                     = -2343.009115 at A=1.0000000000
+exact epsilon(b,w,s) vs 25 lambda + 0.43 w^(-1/3):
+  beta: L=15598.65 C=0 w=3.512e+12 eps=6.00002e-06 bound=0.0250283 ratio=0.0002
+  beta: L=15598.65 C=1 w=1.405e+13 eps=0.0120738 bound=0.0250178 ratio=0.4826
+  beta: L=15598.65 C=1.836542 w=2.826e+13 eps=0.01567 bound=0.0250141 ratio=0.6264
+  alpha: L=15598.65 A=1 C=0 eps=4.593551E-4689 bound=2.587942E-1566 ratio=0.0000
+  alpha: L=15598.65 A=1 C=max eps=1.218952E-1628 bound=2.587942E-1566 ratio=0.0000
+  alpha: L=15598.65 A=2.5 C=0 eps=3.331471E-11732 bound=3.821057E-3914 ratio=0.0000
+  alpha: L=15598.65 A=2.5 C=max eps=6.479643E-4070 bound=3.821057E-3914 ratio=0.0000
+  alpha: L=15598.65 A=10 C=0 eps=6.879085E-46949 bound=2.681198E-15653 ratio=0.0000
+  alpha: L=15598.65 A=10 C=max eps=2.750255E-16276 bound=2.681198E-15653 ratio=0.0000
+  alpha: L=15598.65 A=1000 C=0 eps=5.481772E-4695650 bound=1.316782E-1565221 ratio=0.0000
+  alpha: L=15598.65 A=1000 C=max eps=2.050534E-1627517 bound=1.316782E-1565221 ratio=0.0000
+  alpha: L=15598.65 A=1000000 C=0 eps=2.599567E-4695661524 bound=4.773259E-1565220515 ratio=0.0000
+  alpha: L=15598.65 A=1000000 C=max eps=1.556784E-1627516291 bound=4.773259E-1565220515 ratio=0.0000
+  beta: L=20000 C=0 w=3.512e+12 eps=6.00002e-06 bound=0.0250283 ratio=0.0002
+  beta: L=20000 C=1 w=1.405e+13 eps=0.0120738 bound=0.0250178 ratio=0.4826
+  beta: L=20000 C=1.836542 w=2.826e+13 eps=0.01567 bound=0.0250141 ratio=0.6264
+  alpha: L=20000 A=1 C=0 eps=5.293917E-6014 bound=5.845622E-2008 ratio=0.0000
+  alpha: L=20000 A=1 C=max eps=7.283618E-2088 bound=5.845622E-2008 ratio=0.0000
+  alpha: L=20000 A=2.5 C=0 eps=1.502130E-15044 bound=2.930043E-5018 ratio=0.0000
+  alpha: L=20000 A=2.5 C=max eps=5.655255E-5218 bound=2.930043E-5018 ratio=0.0000
+  alpha: L=20000 A=10 C=0 eps=2.843260E-60198 bound=9.270237E-20070 ratio=0.0000
+  alpha: L=20000 A=10 C=max eps=1.595797E-20868 bound=9.270237E-20070 ratio=0.0000
+  alpha: L=20000 A=1000 C=0 eps=2.330802E-6020588 bound=9.901673E-2006868 ratio=0.0000
+  alpha: L=20000 A=1000 C=max eps=4.702560E-2086741 bound=9.901673E-2006868 ratio=0.0000
+  alpha: L=20000 A=1000000 C=0 eps=9.982457E-6020599896 bound=7.474701E-2006866639 ratio=0.0000
+  alpha: L=20000 A=1000000 C=max eps=4.566247E-2086739931 bound=7.474701E-2006866639 ratio=0.0000
+2/1.36 = 1.470588 (<= 1.48); 0.999*0.99/0.7237 = 1.366602 (>= 1.36); sqrt(pi/6) = 0.723601 (<= 0.7237)
+  x=4: d/dx ln(0.33 sqrt x+1) = 4.9699e-02, stated bound 0.165/x = 4.1250e-02 (FAILS); 0.5/x = 1.2500e-01; total log-deriv bound -2.0030e-01
+  x=100: d/dx ln(0.33 sqrt x+1) = 3.8372e-03, stated bound 0.165/x = 1.6500e-03 (FAILS); 0.5/x = 5.0000e-03; total log-deriv bound -4.8616e-01
+  x=10812: d/dx ln(0.33 sqrt x+1) = 4.4935e-05, stated bound 0.165/x = 1.5261e-05 (FAILS); 0.5/x = 4.6245e-05; total log-deriv bound -4.9986e-01
+done
+exit 0

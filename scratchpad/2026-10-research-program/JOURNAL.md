@@ -4,6 +4,30 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-09, 06:24 UTC: cycle 30: the cube digit-sum theorem holds in a fixed base (a published open problem, for cubes)
+
+- Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off; Dan's
+  repository unchanged at `8849265`; no stray processes.
+- C10F.1. Planning the extension to other bases, I saw that Theorem S₃ is stated for every real A with a threshold
+  on the base that does not involve A, so with A = log_b w it covers a fixed base; on 12-08 I had reported the
+  opposite ("does not settle the fixed-base case"). Deduction written with a kill criterion
+  (`DAN12/C10S3/FIXED-BASE.md`); literature note (`L7/2026-12-09-dmr-problem2.md`: Problem 2 of Drmota–Mauduit–Rivat
+  2011, open for d ≥ 3, nothing later found); prover 1: prime-power bases and the corollary (one correction to my
+  note); outside referee ($0.79: "no hidden deterioration"; two justifications repaired; a route to n ≤ x by
+  padding with zeros); prover 2: all n ≤ m by that route, constants unchanged; two independent checkers: no error
+  found. In the document for Dan (Claude doc rev 37) with its limits; decision item 12 for the user.
+- What it is: for P = X³ and every prime-power base q ≥ e^10812, #{n ≤ m : s_q(n³) = k} = m·R(k)·U_w(k)(1 + o(1)) as m → ∞
+  in the fixed base. What it is not: other polynomials, smaller bases, a result any human has read.
+- Lesson: a theorem "for every A" has to be read for what A may depend on. I wrote the statement on 12-08 and
+  still described its range by the corollary with A fixed. After a proof is accepted, ask of each free parameter
+  what happens when it is tied to the main variable.
+- My reading today recomputed every constant with its direction and found no slip of that kind; it still passed
+  one mis-stated derivative (I did not differentiate it myself) and one thin justification.
+- Outside-model spend is at $5.41 of $10 for December: no further paid consultation this week unless a result of
+  this weight needs it.
+- Next: other cubic polynomials a·n³ + … (the transfer lemma with a general cubic; the residue structure modulo
+  q − 1 changes), then bases that are not prime powers; and whatever the user decides under item 12.
+
 ## 2026-12-08, 06:30 UTC: cycle 29: Theorem S₃ (digit sum of cubes, small bases) proved in writing
 
 - Reconcile: nothing from the user; main unchanged at `4c4432fa`; #281–#285 green; Vast $0.00; eventeo off; Dan's

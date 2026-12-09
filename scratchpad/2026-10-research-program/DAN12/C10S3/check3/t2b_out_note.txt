@@ -1,0 +1,1 @@
+--- first run (before the exact reduction fix) printed spurious ratios > 1 at cells with g = 1: float cancellation in sin(pi u), u near 1; |phi1| <= 1 always

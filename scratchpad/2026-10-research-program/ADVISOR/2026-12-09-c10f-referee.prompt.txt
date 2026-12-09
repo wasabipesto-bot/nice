@@ -1,0 +1,1453 @@
+You are asked to referee a proof as a hostile but fair reader. Find errors; do not summarise and do not praise. DOCUMENT 1 makes two claims that build on DOCUMENT 2. DOCUMENT 2 ("S3") proves, for b = 2^k with k >= 15599 and every real A >= 1, a local limit theorem for the sum s3(n) of the base-b digits of n^3, n uniform on the integers whose cube has exactly w digits, W_low(A,k) <= w <= b^A: P(s3 = s) = (b-1) nu(s) U_w(s) (1 + small) + additive error, nu(s) = P(n^3 = s mod b-1), U_w the law of the sum of w independent uniform digits. DOCUMENTS 3 and 4 ("C10", "C10S") are the earlier proofs S3 builds on. DOCUMENTS 2, 3, 4 have each been refereed: take their lemmas as proved AS STATED, but check every use.
+
+Claim 1 of DOCUMENT 1 (Theorem S3^p): the theorem of DOCUMENT 2 holds verbatim for every prime-power base b = p^j >= B0 (B0 about 2^15598.65), with "dyadic" replaced by "denominator a power of p", and with odd-b versions of three local lemmas.
+
+Claim 2 of DOCUMENT 1 (Corollary F): taking A := max(1, log_b w), the theorem gives, in a FIXED base b = p^j >= B0 and for w -> infinity, P(s3 = s) = (b-1) nu(s) U_w(s) (1 + theta) with |theta| <= 25 (C+1) D / sqrt(w) + 0.43 w^(-1/3) + 1.48 b^(-1/2) w^(-0.0465), D <= 563 log_b w + 1563 for w >= b: a local limit theorem for the digit sum of cubes in a fixed base.
+
+Your task, in this order:
+1. Claim 1. (a) The audit (section 1 of DOCUMENT 1): go through DOCUMENT 2 and the lemmas of DOCUMENTS 3 and 4 that it cites, and find every place where b being a power of 2, or b being even, is used; say whether DOCUMENT 1's list is complete. (b) Lemma 6.3^p: every part, including the claim that part (c) holds for all i >= 0, the index from which b^i r is fixed when r - x_J has denominator a power of p, and part (d) (uses gcd(p, b-1) = 1). (c) The odd-b envelope and its sum; the direct proof that |phi_1(t)| <= 0.96 (indeed 0.8287) for ||t|| >= 1/(3b) and every integer b >= 64; Lemma U* for odd b. (d) The threshold B0 and the redefinition of W_low and G with log_2 b real. (e) Does Theorem S3^p follow?
+2. Claim 2. This is the important one. (a) Go through the proof of the theorem in DOCUMENT 2 and list every place where A or a parameter depending on A (m0, K1, K2, D, c1, W_low) enters: the standing hypotheses of its section 7, Lemma 4.6, the inequalities (i)-(iii) of its Proposition 7.3*, the use of w <= b^A, its sections 8.4-8.5. Is any of them false, or does any hidden constant degrade, when A is allowed to depend on w and tend to infinity with the base FIXED? Is the condition on the base (the L1 condition) really independent of A? (b) Check the arithmetic of Corollary F: the bounds on m0, D, K1, c1, W_low in terms of A; that W_low(A,b) <= w = b^A for every A >= 1; that lambda = (C+1)D/sqrt(w) <= 10^-3 for every w >= b; the term 1.48 b^(-1/2) w^(-0.0465); and the separate case W_low(1,b) <= w < b with its extra condition. (c) Is the conclusion a genuine fixed-base statement: for fixed b and fixed C, does the bound tend to 0 as w -> infinity, uniformly for |s - c_w| <= C b sqrt(w)?
+3. The literature. Drmota, Mauduit and Rivat ("The sum-of-digits function of polynomial sequences", J. London Math. Soc. 84 (2011)) prove, for a prime q >= q0(d) (q0(3) <= e^2183 by their remark) not dividing the leading coefficient and (q-1) alpha not an integer, sum_{n<x} e(alpha s_q(P(n))) << x^(1-sigma) with a constant depending on q, d and alpha, and state: "Problem 2. For any integer valued polynomial P of degree d and for any integer k close to (q-1)/2 d log_q x, give the number of integers n <= x such that s_q(P(n)) = k. [...] as the estimate (2.1) is not uniform in alpha Problem 2 remains open for d >= 3." Question: if Claims 1 and 2 hold, is it accurate to say that Corollary F answers Problem 2 for P = X^3 in every prime-power base q >= B0, in the normalisation "n whose cube has exactly w digits" (and what, precisely, is still needed for "n <= x" with arbitrary x)? Do you know of any result since 2011 that already gives a local limit theorem for s_q(P(n)), deg P >= 3, in a fixed base? Do not invent references.
+
+Rules: at most 1,900 words. Label every objection FATAL, REPAIRABLE or COSMETIC. If you find nothing wrong in an item, say "correct"; do not pad. Check every stated inequality in the form written, at its extreme points, and the direction of every rounding. If you cannot verify a numerical constant, say so.
+
+===== DOCUMENT 1 (the claims to referee) =====
+# Theorem S₃ for prime-power bases, and Corollary F (fixed base)
+
+Written 2026-12-09 (started 05:46 UTC, this text 06:01 UTC). Extends `PROOF.md` (cited as **S3**, by section and lemma
+number), `../C10/PROOF.md` (**C10**) and `../C10S/PROOF.md` (**C10S**), and checks `FIXED-BASE.md` (**FB**). Machine
+checks: `check_primes.py` (`timeout 300 nice -n 19 python3 -I -u check_primes.py`, output `check_primes_out.txt`,
+exit 0, 148 s). Sections of the script are cited as [§x].
+
+**Result.** (1) **Proved**: Theorem S₃, its parts (ii), (iii) and Corollary S₃ hold for every prime power b = pʲ ≥ B₀
+with the same parameters and constants; the only changes are k ↦ log₂ b (real) in W_low, G := ln b + 4, k ≥ k₀ ↦
+b ≥ B₀, "dyadic" ↦ "denominator a power of p". (2) **FB stands**, with one correction to its parenthetical remark
+(w < b needs λ ≤ 10⁻³ as an extra hypothesis) and one to the definition of B₀ (§0). Nothing in the proof of S3 fails
+when A grows with w (§4, item by item).
+
+## 0. Statements
+
+Notation as in S3 §0 (digit_i, 𝓘_w, M_w, s₃, ν, R, U_N, c_N, σ_N, ε_U*), for an integer base b ≥ 2. Parameters from
+A ≥ 1 exactly as in S3 §0: a = ⌈A⌉, m₀ = ⌈1.8A⌉ + 4, K₁ = 78m₀ + 1, K₂ = 232m₀ + 1, D = 311m₀ + 3a + 5,
+c₁ = 17(m₀/3 + 1.2A + 2). New: with **L := log₂ b** (a real number),
+
+  W_low(A, b) := 2D + (K₁ + 2)·⌈c₁·log₂ b⌉,   G := ln b + 4
+
+(for b = 2ᵏ these are S3's W_low(A, k) and G = k ln 2 + 4).
+
+**B₀.** Let f(x) := x − 1164 ln(x + 4) (x > −4). f′(x) = 1 − 1164/(x + 4) is < 0 on (−4, 1160) and > 0 on (1160, ∞);
+f(ln 2) < 0 and f(1160) < 0, f(x) → ∞. So f has exactly one zero x₀ > ln 2, and for real B ≥ 2:
+1164·ln(ln B + 4) ≤ ln B ⟺ B ≥ B₀ := e^{x₀}. Numerically x₀ = 10812.1591…, i.e.
+
+  **B₀ = e^{10812.159…} = 2^{15598.648…} ≈ 10^{4695.66}**,  and 2^{15598.64} < B₀ < 2^{15598.65}
+
+([§P]: f(15598.64·ln 2) = −0.0052 < 0 < f(15598.65·ln 2) = +0.0010; float error ≤ 10⁻⁹). For b = 2ᵏ: b ≥ B₀ ⟺ k ≥ 15599 = k₀.
+*Correction to the brief's wording:* "the least real B₀ with 1164 ln(ln B₀ + 4) ≤ ln B₀" does not exist as written:
+the inequality also holds on (e^{−4}, e^{−3.0026}] (there ln(ln B + 4) → −∞). B₀ is the least such B **≥ 2**.
+
+**Theorem S₃ᵖ.** Let p be prime, j ≥ 1, b = pʲ ≥ B₀, A ≥ 1 real, and w an integer with W_low(A, b) ≤ w ≤ b^A. Then
+the statement of S3 §0 (Theorem S₃, with (ii) and (iii)) holds verbatim: with N := w − 2D, X := D(b − 1) and y₀, u, ν₊,
+ν₋, ε_U as there, if e^{−ν₋} > ε_U e^u then
+
+  |P(s₃(n) = s) − (b − 1)ν(s)U_w(s)| ≤ ε(b, w, s)·(b − 1)ν(s)U_w(s) + E_add,  E_add := 2b^{−1.2A−3/2};
+
+(ii) if |s − c_w| ≤ C·b√w, 0 ≤ C ≤ 0.33√(ln w) and λ := (C + 1)D/√w ≤ 10⁻³, the hypothesis holds and
+ε(b, w, s) ≤ 25λ + 0.43w^{−1/3};
+(iii) under (ii): P(s₃ = s) = 0 = ν(s) if s is not a cube residue mod b − 1; otherwise
+(b − 1)ν(s) ∈ [R(s)(1 − 2b^{1−w/3}), R(s)(1 + 2b^{1−w/3})], (b − 1)ν(s)U_w(s) ≥ 1.36·b^{−1}w^{−1.1535},
+E_add ≤ 1.48·b^{−1.2A−1/2}w^{1.1535}·(b − 1)ν(s)U_w(s) ≤ 1.48·b^{−1/2}·(b − 1)ν(s)U_w(s), and
+
+  P(s₃(n) = s) = (b − 1)ν(s)U_w(s)(1 + ϑ),  |ϑ| ≤ 25(C + 1)D/√w + 0.43w^{−1/3} + 1.48·b^{−1.2A−1/2}w^{1.1535}.
+
+(The middle form of the E_add bound is S3 §8.5's intermediate step; S3's statement keeps only its consequence 1.48b^{−1/2}.)
+
+**Corollary S₃ᵖ.** S3's Corollary S₃ holds for b = pʲ ≥ B₀ with k := log₂ b (real) throughout: if
+max(B₀, (3 ln N_w)^{1/A}) ≤ b ≤ 2^{√(3 log₂ N_w/c₃(A))}, N_w := b^{w/3}, then W_low(A, b) ≤ w ≤ b^A. *Proof.* S3's
+proof verbatim: W_low ≤ 2D + (K₁ + 2)(c₁L + 1) ≤ c₃(A)·L (L ≥ 1), and w = 3 log₂ N_w/L ≥ c₃L ⟺ L² ≤ 3 log₂ N_w/c₃;
+w = 3 ln N_w/ln b ≤ 3 ln N_w ≤ b^A. ∎
+
+**Corollary F (fixed base).** Let b = pʲ ≥ B₀ (b = 2ᵏ, k ≥ 15599, included), w an integer, A := max(1, log_b w) and
+D := D(A); so D = 1874 if w ≤ b and **D ≤ 562.8·log_b w + 1563 ≤ 563·log_b w + 1563 if w ≥ b**. Let 0 ≤ C ≤ 0.33√(ln w)
+and |s − c_w| ≤ C·b√w. Assume either (α) w ≥ b, or (β) W_low(1, b) ≤ w < b and 1874(C + 1)/√w ≤ 10⁻³. Then
+P(s₃(n) = s) = 0 if s is not a cube residue mod b − 1, and otherwise
+
+  P(s₃(n) = s) = (b − 1)ν(s)U_w(s)(1 + ϑ),  |ϑ| ≤ 25(C + 1)D/√w + 0.43·w^{−1/3} + 1.48·b^{−1/2}·w^{−0.0465}.
+
+For fixed b the bound tends to 0 as w → ∞, uniformly in 0 ≤ C ≤ 0.33√(ln w) (as (0.33√ln w + 1)(563 log_b w + 1563)/√w → 0).
+Proof in §4.
+
+## 1. Audit of `PROOF.md` for b = pʲ: what is used unchanged
+
+Each item below is used verbatim; the line says why its hypotheses hold for every integer b ≥ B₀ (in particular b = pʲ).
+
+- **S3 Lemma 2.0** (s₃ ≡ n³ mod b − 1): b ≡ 1 mod b − 1, any b ≥ 2.
+- **C10 Lemma 2.1** (DFT of a digit-product function): N ↔ (d₀,…,d_{w−1}) is a bijection for any base; finite Fourier
+  inversion on ℤ/b^wℤ. The cell statement bⁱα ∈ [a_{i+1}/b, (a_{i+1}+1)/b) (C10 §2) is base-free.
+- **S3 §2** (χ, the model F_J, χ_J, Lemma 2.2, (2.1)): uses only (bⁱ − 1)x_J ∈ ℤ (b ≡ 1 mod b − 1), the 1-periodicity
+  of μ, and Σ_{J<b−1} e(Jm/(b − 1)) = (b − 1)·1[(b − 1) | m]. Any b ≥ 2. [§1: the expansions of χ, χ_J and the identity
+  of Lemma 2.2 at b = 5, 7, 9, error ≤ 1.6·10⁻¹³.]
+- **S3 Lemma 3.3*** (Lipschitz): (1/b)Σ_{d<b}2πd = π(b − 1). Any b. [§6]
+- **C10 §4, Proposition 4.5**: no base appears. **S3 Lemma 4.6**: uses b ≥ 64 only (b^{−1/3} ≤ 1/4, b^{w/3} ≥ 4);
+  N₁ = ⌈b^{(w−1)/3}⌉, N₂ = ⌈b^{w/3}⌉ are ceilings of reals for any b. [§4: 8M_w³ ≥ b^w exactly for
+  b ∈ {67, 81, 125, 127, 243, 257, 343, 1021, 3²⁰, 65537}, w ≤ 60, integer Newton cube roots.]
+- **C10 Lemma 5.1's counting and S3 Lemma 5.1***: uses b^p ≥ 2Q², 2V < b^s, p + s ≤ w and the spacing 1/Q² of
+  rationals; any integer b ≥ 2. [§3: brute force at b = 3, 5, 7, 9, including "≤ 4 strings per prefix".]
+- **S3 Lemma 6.4** (Dirichlet kernel): expanding ∏φ₁(b^{D′+l}y) runs d = Σd_{D′+l}b^l once over [0, b^L); any b. [§6]
+- **S3 §7.1, §7.2 and Proposition 7.3***: used verbatim once the standing hypotheses (§2.5 below), Lemma 3.1ᵖ, Lemma
+  3.2ᵖ and Lemma 6.3ᵖ replace their b = 2ᵏ versions; I re-read every line: the base enters only through those four.
+  In particular "τ = 0.84/b ≤ 1/(b + 1)" (b ≥ 5.25) and (τ) of C10S §7.2′ ("0.84 − b^{−4} − b/(2(b − 1)) ≥ 1/3,
+  increasing in b, 0.336063 at b = 128") are statements about the real number b ≥ 128.
+- **C10S Lemma U (b), (c), (e) and the first estimate of (d)**, as used in S3 Lemma U*: (b) is the product formula
+  for sin, valid for 0 < |θ| < 1/b and any integer b; (c), (e) use b ≥ 64 and N ≥ 4 only; (d)'s first estimate uses
+  log 𝒟 ≤ −ζ(2)(b² − 1)θ² and π²(1 − b^{−2})/24 ≥ 0.4111 (b ≥ 64).
+- **S3 Lemma 8.2, the proof of the Theorem, §8.4, §8.5**: b enters only through b ≥ 64, b/(b + 1) ≤ 1,
+  b²/(b² − 1) ≤ 1 + 10^{−9000} (b ≥ B₀ > 10^{4695}), M_w ≥ b^{w/3}/2 (Lemma 4.6), and the count of n ∈ 𝓘_w per class
+  mod b − 1 (consecutive integers). [§8: exact ε(b, w, s) ≤ 0.717·(25λ + 0.43w^{−1/3}) at 67 extreme cases with D up
+  to 5.6·10¹¹; §9: (b − 1)ν(s) ∈ R(s)[1 ∓ (b − 1)/M_w] in exact integers for b = 67, 81, 125, 127, 343.]
+
+**Places that use b = 2ᵏ (all of them; nothing else found):** (1) Lemma 3.1*'s count (b even) and G = k ln 2 + 4;
+(2) C10 Lemma 3.2 (cited "at θ_C10 = 0"; C10 proves it for b = 2ᵏ via half-sums); (3) Lemma 6.3 (via C10 Lemma 6.2(a),
+first half of 6.2(b), C10S Lemma 6.2′; and the oddness of b − 1 in (d)); (4) the word "even" in Lemma U*'s statement;
+(5) k as an integer in §0 (W_low), §7's standing hypotheses and §9 ((K), k ≥ 714, 716, 1197). §2 replaces each.
+
+## 2. The changed lemmas
+
+### 2.1 Lemma 3.1ᵖ (envelope, any parity)
+
+With γ, m″, a_c, g_c as in S3 Lemma 3.1*: let b ≥ 5 be an integer. If t ∈ [a/b, (a + 1)/b) (mod 1) then
+|φ₁(t − c)| ≤ g_c(a), and for |μ| ≤ 1, |μφ₁(t − c)| ≤ g_c(a). Σ_a g_c(a) = G_* with
+
+  G_* = 3 + H_{b/2−2} + 1/(b − 2) (b even, b ≥ 64),  G_* = 3 + H_{(b−3)/2} (b odd),
+
+and 1 ≤ G_* ≤ ln b + 3.33 ≤ G = ln b + 4 for every integer b ≥ 64.
+
+*Proof.* The pointwise part is S3's proof verbatim: t − c ≡ j/b + ξ (mod 1), |ξ| < 1/b, j = (a − a_c) mod b, and
+‖j/b‖ = min(j, b − j)/b = m″(j)/b for every integer b, so ‖t − c‖ > (m″(j) − 1)/b and |φ₁(t − c)| ≤ 1/(2b‖t − c‖) <
+1/(2(m″(j) − 1)) = γ(m″(j)) when m″(j) ≥ 2; |φ₁| ≤ 1 otherwise. a ↦ j is a bijection of {0,…,b − 1}. *Count, b odd:*
+m″(j) = 0 for j = 0 only; for 1 ≤ l ≤ (b − 1)/2, m″(j) = l exactly for j = l and j = b − l (distinct since b is odd);
+that is 1 + (b − 1) = b values. So G_* = γ(0) + 2γ(1) + 2Σ_{l=2}^{(b−1)/2} 1/(2(l − 1)) = 3 + H_{(b−3)/2}. With
+H_n ≤ 1 + ln n (n = (b − 3)/2 ≥ 1, i.e. b ≥ 5): G_* ≤ 4 + ln((b − 3)/2) < 4 − ln 2 + ln b = ln b + 3.30685… ≤ ln b + 3.31
+(rounded up: the safe direction for an upper bound). *b even:* S3. G_* ≥ γ(0) = 1. ∎
+[§2: G_* exact for b ∈ {5, 7, 9, 27, 67, 81, 125, 127, 243, 257, 343, 1021}; pointwise envelope at 3000 random (t, c)
+per base in exact rationals with cell ends included, max |φ₁|/g = 1.0000 (ratio → 1 at the cell ends).]
+
+### 2.2 Lemma 3.2ᵖ (ρ, any parity)
+
+Let b ≥ 64 be an integer. If ‖t‖ ≥ 1/(3b) then |φ₁(t)| ≤ 0.8287 ≤ ρ := 0.96; hence for |μ| ≤ 1, |μφ₁(t)| ≤ ρ.
+
+*Proof.* |φ₁(t)| = |sin πbt|/(b|sin πt|) (geometric sum; any integer b), even and 1-periodic, so take
+t ∈ [1/(3b), 1/2], x := bt ≥ 1/3. *Case x ≥ 2:* sin πt ≥ 2t on [0, 1/2], so |φ₁| ≤ 1/(2bt) = 1/(2x) ≤ 1/4.
+*Case 1/3 ≤ x ≤ 2:* t ≤ 2/b ≤ 1/32, so sin πt ≥ πt(1 − (πt)²/6) ≥ πt(1 − (π/32)²/6) = 0.998394…·πt ≥ 0.998πt
+(0.998 rounded down: safe for a lower bound of sin), and |φ₁| ≤ |sin πx|/(0.998πx). For x ∈ [1/3, 1], sin(πx)/(πx) is
+decreasing (y ↦ sin y/y decreases on (0, π]), so |φ₁| ≤ sin(π/3)/(0.998·π/3) = 0.828651… ≤ 0.8287 (rounded up:
+safe). For x ∈ [1, 2], |φ₁| ≤ 1/(0.998πx) ≤ 0.319. Extreme points: x = 1/3 gives the maximum 0.8287; at x = 2 the two
+cases give 0.160 and 0.25. ∎ (C10 Lemma 3.2's proof also works for odd b, but goes through ψ, defined from the
+half-sums; this direct proof avoids it.) [§2: sup of |φ₁| on ‖t‖ ≥ 1/(3b) over a fine grid: 0.82699–0.82703 for
+b = 67, …, 1021.]
+
+S3 uses ρ = 0.96 (via c₁: 17·ln(1/0.96) ≥ ln 2); I keep it, so **every constant of S3 is unchanged**.
+
+### 2.3 Lemma 6.3ᵖ (dichotomy, uniform in J)
+
+Call a rational **p-adic** if its reduced denominator is a power of p (1 included). Let b = pʲ ≥ 3, K ≥ 0, r rational
+with reduced denominator q ≤ b^K, J ∈ {0,…,b − 2}, x_J = J/(b − 1), and y := r − x_J.
+(a) bⁱr − x_J ≡ bⁱy (mod 1) for every i ≥ 0; den(y) divides q(b − 1), so den(y) ≤ b^K(b − 1) < b^{K+1}.
+(b) If y is p-adic, bⁱr ≡ x_J (mod 1) for every i ≥ K + 1.
+(c) Otherwise ‖bⁱr − x_J‖ ≥ 1/den(y) > b^{−K−1} for **every** i ≥ 0, and for every 0 < τ ≤ 1/(b + 1), among any K + 2
+consecutive integers i ≥ 0 there is one with ‖bⁱr − x_J‖ ≥ τ.
+(d) y is p-adic for at most one J; such a J (called J*) exists iff (b − 1)r is p-adic.
+
+*Proof.* (a) (bⁱ − 1)x_J = J(bⁱ − 1)/(b − 1) ∈ ℤ. y = (r_num(b − 1) − Jq)/(q(b − 1)).
+(b) den(y) = p^v < b^{K+1} = p^{j(K+1)} gives v ≤ j(K + 1) − 1 < ji for i ≥ K + 1, so p^v | bⁱ, bⁱy ∈ ℤ, and by (a)
+bⁱr − x_J ∈ ℤ.
+(c) Write den(y) = p^v·q₀ with p ∤ q₀; y not p-adic means q₀ ≥ 2. For i ≥ 0, den(bⁱy) = den(y)/gcd(den(y), bⁱ) is a
+multiple of q₀ (bⁱ is a power of p), so bⁱy ∉ ℤ, and a non-integer rational z has ‖z‖ ≥ 1/den(z) ≥ 1/den(y) (den(bⁱy) |
+den(y)). With (a): ‖bⁱr − x_J‖ = ‖bⁱy‖ ≥ 1/den(y) > b^{−K−1}. *Recurrence* (C10S Lemma 6.2′'s argument, which uses
+only this lower bound and τ ≤ 1/(b + 1)): let z be real with ‖z‖ < τ, z = m + η, m ∈ ℤ, |η| = ‖z‖; then bz = bm + bη,
+|bη| < bτ ≤ b/(b + 1) < 1. If |bη| ≤ 1/2, ‖bz‖ = b‖z‖; if 1/2 < |bη| < 1, ‖bz‖ = 1 − b|η| > 1 − bτ ≥ τ (as τ(b + 1) ≤ 1).
+So ‖z‖ < τ and ‖bz‖ < τ imply ‖bz‖ = b‖z‖. If ‖bⁱy‖ < τ for the K + 2 indices i, …, i + K + 1, then
+‖b^{i+K+1}y‖ = b^{K+1}‖bⁱy‖ ≥ b^{K+1}/den(y) > 1, contradicting ‖·‖ ≤ 1/2.
+(d) If y_J and y_{J′} are p-adic, so is their difference (J′ − J)/(b − 1), whose reduced denominator divides b − 1;
+gcd(p, b − 1) = 1 (b ≡ 0 mod p), so that denominator is 1, (J′ − J)/(b − 1) ∈ ℤ and J = J′ (|J − J′| < b − 1). If y_J = d′
+is p-adic, (b − 1)r = J + (b − 1)d′ is p-adic. Conversely, if (b − 1)r = m/p^v (m ∈ ℤ), p is invertible mod b − 1, so
+some J ∈ {0,…,b − 2} has p^vJ ≡ m (mod b − 1), and y_J = (m − p^vJ)/(p^v(b − 1)) = (integer)/p^v is p-adic. ∎
+[§5: every reduced r with q ≤ b^K and every J, exhaustively for (b, K) = (3, 1…4), (5, 1), (5, 2), (7, 1), (7, 2), (9, 1),
+(9, 2), (11, 1), (13, 1), (25, 1), (27, 1), (49, 1), (4, 3), (8, 2), at the extreme τ = 1/(b + 1); sampled for
+b ∈ {67, 81, 125, 127, 243, 257, 343, 1021} (K = 1) and 81, 125 (K = 2) with constructed J*-cases and r = 1/(b + 1).
+Observed: stabilisation index ≤ K (≤ K + 1 claimed), longest run below τ ≤ K (≤ K + 1 claimed).]
+
+S3 §7.2 uses Lemma 6.3 only with K = K₁ at indices i ∈ 𝓜 (i ≥ D ≥ K₁ + 1) and with τ = 0.84/b; Lemma 6.3ᵖ gives
+exactly the same conclusions there, with "dyadic" read as "p-adic", so S3 §7.2 is unchanged. (For b = 2ᵏ, Lemma 6.3ᵖ
+is S3 Lemma 6.3, slightly strengthened: i ≥ 0 in (c).)
+
+### 2.4 Lemma U* without "even"
+
+S3 Lemma U* holds for every integer b ≥ 64: its proof never uses the parity (S3 says so: "removes its parity
+hypothesis"; the statement's word "even" is a leftover). Check: for a uniform digit d, E e(θ(d − (b − 1)/2)) =
+e(−θ(b − 1)/2)(e(bθ) − 1)/(b(e(θ) − 1)) = sin(πbθ)/(b sin πθ) = 𝒟(θ) for every integer b; Y_N − x is an integer, so
+U_N(x) = ∫_{−1/2}^{1/2} E e(θ(Y_N − x))dθ = ∫𝒟^N cos(2πθy)dθ (𝒟 real and even; y = x − c_N need not be an integer). The
+rest is base-free by §1. [§7: every x, b = 67 (N = 4…40, 64, 65, 101), 81, 125, 127, 243, 343, 1021, 65; N·error ∈
+[0.140, 0.155] against N·ε_U* ≥ 0.2001.]
+
+### 2.5 The standing hypotheses of S3 §7 with L = log₂ b
+
+For b ≥ B₀: L > 15598.64, so L ≥ 1197 ≥ 716 ≥ 714 ≥ 481 ≥ 240, b ≥ 128, and (K): G = ln b + 4 ≤ b^{1/1164}. Then:
+- Q_{T₀} = 2²⁴⁰b^{78m₀} ≤ b^{78m₀+1} = b^{K₁} (2²⁴⁰ ≤ b), V_{T₀} = 2⁷¹⁴b^{232m₀} ≤ b^{K₂} (2⁷¹⁴ ≤ b);
+- p₀ = ⌈481/L + 156m₀⌉ ≤ 156m₀ + 1 (0 < 481/L ≤ 1), s₀ ≤ ⌈716/L + 232m₀⌉ ≤ 232m₀ + 1 (2V + 1 ≤ 3V ≤ 2⁷¹⁶b^{232m₀});
+- for every T ≥ 1: p_T + s_T ≤ (481 + 716)/L + 388 log_b T + 2 ≤ 3 + 388 log_b T (L ≥ 1197);
+- D ≥ K₁ + K₂ + 2, D ≥ K₂ + 4, D ≥ K₁ + 1 (identities in A); M′ = w − 2D ≥ (K₁ + 2)⌈c₁L⌉ (from W_low(A, b) ≤ w).
+- 7.2(ii): N_ρ = ⌊M′/(K₁ + 2)⌋ ≥ ⌈c₁L⌉, so ρ^{N_ρ} ≤ exp(−0.04082·c₁L) ≤ exp(−ln 2·(m₀/3 + 1.2A + 2)L) =
+  b^{−(m₀/3+1.2A+2)} (17·0.04082 = 0.69394 ≥ ln 2; 0.04082 ≤ ln(1/0.96) = 0.0408219…, rounded down: safe).
+- 7.2(iii): M′ ≥ (K₁ + 2)c₁L ≥ K₁ + 4 + m₀/3 + 1.2A.
+These are S3's lines with k ↦ L; the integrality of k is never used. [§P: all of them, A ∈ [1, 10⁹], L ∈ [log₂ B₀, 10⁹].]
+
+## 3. Proof of Theorem S₃ᵖ
+
+S3 §§2–8 verbatim, with: Lemma 3.1ᵖ for 3.1* (same G_* ≤ ln b + 3.33 ≤ G, now G := ln b + 4); Lemma 3.2ᵖ for C10
+Lemma 3.2 at θ_C10 = 0 (same ρ = 0.96); Lemma 6.3ᵖ for 6.3 (K = K₁; "dyadic" ↦ "p-adic"; J* from (d)); Lemma U* without
+"even"; §2.5 for the standing hypotheses. In detail: §7.1 holds as written (b products, each of the form of Lemma
+5.1*(b) with envelopes of sum G_* ≤ G; κ = 388 ln G/ln b ≤ 1/3 by (K)); E_small ≤ 13.62·bG³b^{−2m₀/3} ≤ b^{−1.2A−3/2}
+(13.62 ≤ b^{0.164}, G³ ≤ b^{3/1164}, 1 + 0.002578 − 2/3·m₀ ≤ −1.2A − 1.664); §7.2: non-p-adic model terms ≤ b^{K₁+2−M′}
+by Lemma 6.3ᵖ(c) at i = D and Lemma 6.4; the J* case by Lemma 6.3ᵖ(a), (b) and Lemma 3.3*, ≤ 2πw·b^{K₂−D}; the no-J*
+case by Lemma 6.3ᵖ(c) with τ = 0.84/b, (τ), and Lemma 3.2ᵖ, ≤ ρ^{N_ρ}; Proposition 7.3*'s numbers (i)–(iii) as in §2.5
+and S3 §7. §8 unchanged (§1). The intermediate bound E_add/((b − 1)ν(s)U_w(s)) ≤ (2/1.36)b^{−1.2A−1/2}w^{1.1535} ≤
+1.48·b^{−1.2A−1/2}w^{1.1535} (2/1.36 = 1.4706, rounded up) is S3 §8.5's first inequality; the second, ≤ 1.48b^{−1/2},
+uses w ≤ b^A (1.1535A − 1.2A ≤ 0). ∎
+
+## 4. Corollary F: A = log_b w, uniformity in A
+
+**The question** is whether any step of S3 uses A bounded, or a constant depending on A in a way the statement does not
+show. I list every place where A, m₀, K₁, K₂, D, c₁ enter, with its form and its extreme points (A = 1 and A → ∞; b = B₀
+and b → ∞). [§P runs each at A ∈ {1, 1.0001, 1.3, …, 10⁹}, L ∈ {log₂ B₀, …, 10⁹}; §F at 3427 values of A in [1, 10⁹].]
+
+1. *k₀ / B₀ and (K)* (κ ≤ 1/3): G ≤ b^{1/1164}; no A. *Lemma 4.6, Lemma 5.1*, Lemma 6.4, Proposition 4.5*: valid for
+   every T ≥ 1, every Q, V, w; no A.
+2. *Q_{T₀} ≤ b^{K₁}, V_{T₀} ≤ b^{K₂}, p₀ ≤ 156m₀ + 1, s₀ ≤ 232m₀ + 1*: the slack (2²⁴⁰ ≤ b etc.) does not involve A.
+   p₀, s₀ ≤ D and p₀ + s₀ ≤ 388m₀ + 2 ≤ 2D ≤ w for every A (D = 311m₀ + 3a + 5).
+3. *E_small ≤ b^{−1.2A−3/2}*: exponent 1 + 3/1164 + log_b 13.62 − 2m₀/3 ≤ 1.0026 + 0.0004 − 1.2A − 8/3 ≤ −1.2A − 1.66;
+   the margin 0.16 is the same for every A (m₀ ≥ 1.8A + 4 exactly; at A = 1, m₀ = 6 and the margin is larger).
+4. *(i)* 2πw·b^{K₂−D} ≤ 2πb^{A+K₂−D} uses **w ≤ b^A** (equality when A = log_b w). Need
+   D − K₂ ≥ 2.2A + m₀/3 + 2 + log_b 2π; D − K₂ = K₁ + 3a + m₀ + 3 ≥ 78m₀ + 3A + m₀ + 4 ≥ 2.2A + m₀/3 + 3: margin grows
+   with A.
+5. *(ii)* ρ^{N_ρ} ≤ b^{−(m₀/3+1.2A+2)} from N_ρ ≥ ⌈c₁L⌉, i.e. from **W_low(A, b) ≤ w**; the constant 17 in c₁ is
+   A-free.
+6. *(iii)* M′ ≥ K₁ + 4 + m₀/3 + 1.2A: from M′ ≥ (K₁ + 2)⌈c₁L⌉, true for every A since c₁L ≥ 1.
+7. *E_big* = 4G^{p₀+s₀}η′ ≤ 4b^{m₀/3+1/582}·3b^{−m₀/3−1.2A−2} = 12b^{1/582−1.2A−2} ≤ b^{−1.2A−3/2}: the growth
+   G^{388m₀} of the edge mass is cancelled by η′ exactly, for every A.
+8. *(τ)* needs D ≥ K₂ + 4: identity. *§8.4* needs λ ≤ 10⁻³ (then D² ≤ 10⁻⁶w, 2D/w ≤ 2·10⁻⁹, w ≥ 3.5·10¹²) and
+   C ≤ 0.33√(ln w): no A elsewhere. *§8.5*: b^{1−w/3}, w ≥ 6600, and w ≤ b^A in the last step only.
+
+So the proof of S3 never uses A bounded: A enters only through the two hypotheses W_low(A, b) ≤ w ≤ b^A and through
+the explicit D. **The deduction of FB is correct.** Its four steps, re-checked with L = log₂ b for b = pʲ:
+
+*(1) Sizes.* m₀ ≤ 1.8A + 5; D ≤ 311(1.8A + 5) + 3(A + 1) + 5 = 562.8A + 1563 ≤ 2125.8A; K₁ + 2 = 78m₀ + 3 ≤ 140.4A + 393 ≤
+533.4A ≤ 534A; c₁ ≤ 17(1.8A + 11/3) = 30.6A + 62.33… ≤ 92.94A ≤ 93A. All at their extreme A = 1 (for A ≥ 1 the ratios
+(αA + β)/A decrease). Upper bounds, rounded up.
+*(2) W_low(A, b) ≤ w.* W_low ≤ 2·2125.8A + 534A(93AL + 1) = 4785.6A + 49662A²L ≤ 5·10⁴A²L (4785.6 ≤ 338AL, as L ≥ 15).
+And ln(5·10⁴A²L) ≤ AL ln 2 = ln w: at A = 1, ln(5·10⁴·L) ≤ 20.6 + ln(L/15598) ≪ L ln 2 for L ≥ 15598 (the
+difference L ln 2 − ln L is increasing); d/dA[AL ln 2 − 2 ln A] = L ln 2 − 2/A > 0.
+*(3) λ ≤ 10⁻³.* λ = (C + 1)D/√w ≤ (0.33√(ln w) + 1)(562.8A + 1563)·w^{−1/2}; with x := ln w ≥ ln b ≥ 10812 and A ≤ x:
+λ ≤ (0.33√x + 1)·2125.8x·e^{−x/2}, decreasing for x ≥ 4 (logarithmic derivative ≤ 0.165/x + 1/x − 1/2 < 0), and
+< 10^{−2338} at x = 10812 (e^{−5406} < 10^{−2347.7}, the prefactor < 10^{8.95}). [§F, with A in place of x: max over
+the grid 10^{−2343}.]
+*(4) The conclusion.* (ii) gives ε ≤ 25λ + 0.43w^{−1/3}; (iii)'s intermediate bound with b^{−1.2A} = w^{−1.2}:
+1.48b^{−1/2}w^{1.1535−1.2} = 1.48b^{−1/2}w^{−0.0465}.
+
+**Corrections to FB.**
+- *The parenthetical* "(For W_low(1, k) ≤ w < b the same holds with A = 1, by the Theorem as stated.)" is **incomplete**:
+  with A = 1 the hypothesis λ = (C + 1)·1874/√w ≤ 10⁻³ of (ii) is **not** automatic there. At w = W_low(1, B₀) =
+  6.49·10⁸ and C = 0, λ = 0.0735 [§F]; (ii) needs w ≥ 3.51·10¹²(C + 1)². With that extra hypothesis (β) the bound holds,
+  including the third term: for w < b, A = 1, 1.48b^{−1.7}w^{1.1535} = 1.48b^{−1/2}w^{−0.0465}·(w/b)^{1.2} ≤
+  1.48b^{−1/2}w^{−0.0465}. Without it, only the general form (Theorem, first display) is available. Corollary F above
+  states this.
+- *B₀ / k₀*: FB's "k ≥ 15599" is right for b = 2ᵏ; for general b the threshold is b ≥ B₀ = 2^{15598.648…} (§0).
+- Everything else in FB's statement and proof stands as written (its "λ ≤ (0.33√(kA) + 1)·2126A·2^{−kA/2}" and its
+  monotonicity claim are correct; for b = pʲ replace k by log₂ b).
+
+## 5. Remarks (not proofs)
+
+**(a) A general integer base.** Lemma 6.3ᵖ(a), (c), (d) hold for every b (with "b-smooth" for "p-adic": (c) needs only
+den(bⁱy) ≥ q₀ ≥ 2 for the part q₀ of den(y) coprime to b; (d) needs gcd(b, b − 1) = 1). Part (b) fails: a b-smooth
+denominator q′ < b^{K+1} divides bⁱ only for i ≥ max_ℓ ⌈v_ℓ/e_ℓ⌉ (b = ∏ℓ^{e_ℓ}, q′ = ∏ℓ^{v_ℓ}), which can be as large as
+about (K + 1)·log₂ b (b = 10, K = 1, r = 1/8: index 3 > K + 1 [§5]). So the low edge must cover the stabilisation index:
+D ≥ (K₁ + 1)⌈log₂ b⌉ + K₂ + 3 or so, i.e. D ≍ m₀·log₂ b, and every bound in which D appears (the J* case, D − K₂ in (i),
+W_low, λ = (C + 1)D/√w) must be re-derived. For a fixed base the error term would become O((C + 1)·log_b w·log₂ b/√w).
+Not checked.
+
+**(b) From 𝓘_w to n ≤ x.** Write [1, x] as the union of the complete 𝓘_w, w < w_x, and 𝓘_{w_x} ∩ [1, x]. Needed:
+(1) Lemma 4.6 for a sub-interval of 𝓘_w of length M′′: Proposition 4.5 gives ‖Qα‖ ≤ 2⁷¹¹T²³²M′′^{−3}, a loss
+(b^{w/3}/M′′)³ in V, absorbed into K₂ (and D) when M′′ ≥ b^{w/3−m₁}; shorter pieces have weight ≤ b^{−m₁} and go into
+E_add (m₁ ≈ 1.2A + 2). (2) ν(s) and the edge law of the sub-interval (Lemma 8.2 allows any edge law). (3) The sum:
+P_{n≤x}(s₃ = s) = Σ_w π_w·P_w(s), π_w ∝ #(𝓘_w ∩ [1, x]) decaying like b^{−(w_x−w)/3}; the blocks w < W_low carry
+weight b^{−(w_x−W_low)/3}. The main term is then a mixture Σ_w π_w(b − 1)ν_w(s)U_w(s), not one Gaussian; since
+c_w − c_{w−1} = (b − 1)/2 ≪ σ_w, it is (b − 1)ν(s)U_{w_x}(s)(1 + O((C + 1)/√w_x)) only if the ν_w agree. Not done.
+
+## 6. The checks
+
+`check_primes.py`, 12 sections, exit 0 (`check_primes_out.txt`): [§P] B₀, (K), §2.5, (i)–(iii), E_small, E_big on
+A ∈ [1, 10⁹]; [§F] FB steps (1)–(4) and the counterexample to its parenthetical; [§1] Lemma 2.2 at b = 5, 7, 9;
+[§2] Lemmas 3.1ᵖ, 3.2ᵖ; [§3] Lemma 5.1*; [§4] Lemma 4.6's size; [§5] Lemma 6.3ᵖ and the b = 10 failure of (b);
+[§6] Lemmas 6.4, 3.3*; [§7] Lemma U* at odd b; [§8] §8.4's ε at extreme parameters with D up to 5.6·10¹¹; [§9] ν(s);
+[§10] sampling, 2·10⁶ n per case, TV(sample, R(s)·Gaussian): b = 67: 0.049 (w = 30) → 0.025 (w = 120); b = 127:
+0.051 → 0.026 (without the cube-residue factor 0.857); b = 125: 0.079 → 0.040 (without: 0.735); sampling floor
+0.003–0.009. TV halves when w is multiplied by 4, the 1/√w edge effect. b = 125 = 5³ is worse at both w: the low digits of
+n³ are not uniform (5 | n ⟹ 125 | n³), an edge effect the edge law ω_s absorbs. These bases are far below B₀: no claim.
+
+## 7. What is cited
+
+S3: Lemmas 2.0, 2.2, 3.3*, 4.6, 5.1*, 6.4, U* (proof), 8.2, §§7–8 (with the replacements of §3), Corollary S₃'s proof.
+C10: Lemma 2.1, §4 (Proposition 4.5), Lemma 5.1's counting, the telescoping inequality. C10S: Lemma U (b), (c), (e),
+first estimate of (d), §8.3's computation, (τ) of §7.2′, the recurrence of Lemma 6.2′ (re-proved in 2.3). No longer
+cited: C10 Lemma 3.2, C10 Lemma 6.2, C10S Lemma 6.2′ as statements (replaced by 3.2ᵖ, 6.3ᵖ). Standard: H_n ≤ 1 + ln n,
+|sin πt| ≥ 2‖t‖, sin y ≥ y − y³/6 (y ≥ 0), sin y/y decreasing on (0, π].
+
+
+===== DOCUMENT 2 ("S3"; already refereed) =====
+# Theorem S₃: a local limit theorem for the digit sum of n³ when w ≤ b^A
+
+Written 2026-12-08 (started 05:48 UTC, this text 06:14 UTC). Cites `../C10/PROOF.md` as **C10**, `../C10S/PROOF.md` as
+**C10S**, by lemma number. Machine checks: `check.py` (run `nice -n 19 python3 -I -u check.py`, output
+`check_out.txt`, exit 0). Weak points and changes against `SKETCH.md`: `NOTES.md`.
+
+**Revision of 2026-12-08 06:28 UTC** (the director, after the outside referee and the independent checker; the prover's text is
+`PROOF-v1.md`): two constants rounded in the unsafe direction corrected (0.040822 → 0.04082 in §7.3*(ii); the exponent
+in §8.4); c₃(1) written as 45855.4; the commentary of §10 softened (no necessity claimed; the mean shift corrected);
+four cosmetic clarifications. No statement of the Theorem or the Corollary changed.
+
+**Result in one line.** Proved for W_low(A, k) ≤ w ≤ b^A, where W_low(A, k) ≍ A²·k = A²·log₂ b (explicit below);
+**not** proved for w₀ ≤ w < W_low(A, k) (a precise gap, §10). The corollary covers bases
+(3 ln N)^{1/A} ≤ b ≤ 2^{√(3 log₂ N/c₃(A))}, i.e. from an arbitrarily small power of log N up to exp(c√log N).
+
+## 0. Statement
+
+b = 2ᵏ, e(x) = exp(2πix), ‖x‖ = distance to the nearest integer, digit_i(N) = ⌊N/bⁱ⌋ mod b. For w ≥ 1:
+𝓘_w := {n ∈ ℕ : b^{w−1} ≤ n³ < b^w}, M_w := #𝓘_w, n uniform on 𝓘_w, s₃(n) := Σ_{i<w} digit_i(n³),
+ν(s) := P(n³ ≡ s mod b − 1), R(s) := #{x mod b − 1 : x³ ≡ s}. U_N(x) := the probability that N independent digits
+uniform on {0,…,b−1} sum to x; c_N := N(b − 1)/2, σ_N² := N(b² − 1)/12.
+
+**Parameters** (from A ≥ 1 only): a := ⌈A⌉, m₀ := ⌈1.8A⌉ + 4, K₁ := 78m₀ + 1, K₂ := 232m₀ + 1,
+D := 311m₀ + 3a + 5 (= K₁ + K₂ + 3a + m₀ + 3), c₁ := 17(m₀/3 + 1.2A + 2), and
+
+  W_low(A, k) := 2D + (K₁ + 2)·⌈c₁k⌉,   k₀ := 15599,   ε_U*(N) := 0.2001/N + (1 + 0.7237√N)e^{−0.4111N} + 0.7237√N·2^{1−N}/(N − 1).
+
+(A = 1: m₀ = 6, K₁ = 469, D = 1874, c₁ = 88.4, W_low(1, k₀) = 6.49·10⁸.)
+
+**Theorem S₃.** Let A ≥ 1, b = 2ᵏ with k ≥ k₀, and w an integer with W_low(A, k) ≤ w ≤ b^A. Put N := w − 2D,
+X := D(b − 1), and for an integer s: y₀ := s − c_w, u := y₀²/(2σ_N²), ν₊ := |y₀|X/σ_N², ν₋ := (2|y₀|X + X²)/(2σ_N²),
+ε_U := ε_U*(N). If e^{−ν₋} > ε_U e^u, then
+
+  |P(s₃(n) = s) − (b − 1)ν(s)U_w(s)| ≤ ε(b, w, s)·(b − 1)ν(s)U_w(s) + E_add,
+  ε(b, w, s) := (e^{ν₊} − e^{−ν₋} + 2ε_U e^u)/(e^{−ν₋} − ε_U e^u),   E_add := 2b^{−1.2A−3/2}.
+
+(ii) If |s − c_w| ≤ C·b√w with 0 ≤ C ≤ 0.33√(ln w) and λ := (C + 1)D/√w ≤ 10^{−3}, the hypothesis holds and
+ε(b, w, s) ≤ 25λ + 0.43w^{−1/3}.
+
+(iii) Under (ii): if s is not a cube residue mod b − 1, P(s₃ = s) = 0 = ν(s); if it is, (b − 1)ν(s) ∈
+[R(s)(1 − 2b^{1−w/3}), R(s)(1 + 2b^{1−w/3})], (b − 1)ν(s)U_w(s) ≥ 1.36·b^{−1}w^{−1.1535}, E_add ≤ 1.48b^{−1/2}·(b − 1)ν(s)U_w(s), so
+
+  P(s₃(n) = s) = (b − 1)ν(s)U_w(s)·(1 + ϑ),  |ϑ| ≤ 25(C + 1)D/√w + 0.43w^{−1/3} + 1.48b^{−1/2},
+
+and b^{−1/2} ≤ w^{−1/(2A)}: ϑ → 0 as w → ∞, uniformly in b (for fixed A and C in the range).
+
+In the brief's terms: ε(b, w, C) = 25(C + 1)D/√w + 0.43w^{−1/3} → 0 as w → ∞ uniformly in k ≥ k₀;
+E_add = 2b^{−1.2A−3/2} and E_add·b√w ≤ 2b^{−0.7A−1/2}, so E_add = o(w^{−1/2}b^{−1}).
+
+**Which condition fixes what.** k₀ = 15599 is fixed by the L¹ condition (K): 1164·ln(k ln 2 + 4) ≤ k ln 2 (κ ≤ 1/3 in
+§7.1); it does **not** depend on A. The lower end W_low(A, k) is fixed by the non-dyadic middle product (condition
+(ii) of §7.2). The smallness of ε needs only λ = (C + 1)D/√w → 0 (the edge count). See §9.
+
+**Corollary S₃.** Let A ≥ 1, c₃(A) := (K₁ + 2)(c₁ + 1) + 2D (c₃(1) = 45855.4), b = 2ᵏ with k ≥ k₀, w ≥ 1, and
+N_w := b^{w/3} (so 𝓘_w = [N_w b^{−1/3}, N_w) ∩ ℕ up to rounding at the ends). If
+
+  max(2^{k₀}, (3 ln N_w)^{1/A}) ≤ b ≤ 2^{√(3 log₂ N_w / c₃(A))},
+
+then W_low(A, k) ≤ w ≤ b^A, so the Theorem applies. *Proof.* w = 3 ln N_w/ln b ≤ 3 ln N_w ≤ b^A (ln b ≥ 1). And
+W_low ≤ 2D + (K₁ + 2)(c₁k + 1) ≤ c₃(A)·k (k ≥ 1), while w = 3 log₂ N_w/k ≥ c₃k ⟺ k² ≤ 3 log₂ N_w/c₃. ∎
+The upper limit 2^{√(3 log₂ N/c₃)} grows faster than every power of log N, so for N ≥ N₀(A, A′) the range contains
+every base b = 2ᵏ ≥ 2^{k₀} between (3 ln N)^{1/A} and (ln N)^{A′} (N of the form b^{w/3}). The range is non-empty only when 3 log₂ N ≥ c₃k₀² ≈ 1.1·10¹³ (A = 1).
+
+## 1. What is used unchanged
+
+- **C10 Lemma 2.1** (DFT of a digit-product function): arbitrary local functions f_i : {0,…,b−1} → ℂ.
+- **C10 §4** (Lemmas 4.1–4.3, Propositions 4.4, **4.5**): Weyl sums over 0 ≤ m < M, any real coefficients.
+- **C10 Lemma 6.2(a), first assertion of 6.2(b)**, and **C10S Lemma 6.2′** (threshold 0 < τ ≤ 1/(b + 1)): about
+  rationals only; used with K := K₁ + 1 ≥ 1 and b = 2ᵏ ≥ 8.
+- **C10 Lemma 3.2 at θ_C10 = 0** (as in C10S §1): b ≥ 64, ‖u‖ ≥ 1/(3b) ⟹ |φ₁(u)| ≤ ρ := 0.96.
+- **C10 Lemma 5.1's counting** ("≤ 4 strings per prefix"), reproved with position-dependent envelopes in §5.
+- **The telescoping inequality** |∏x_i − ∏y_i| ≤ Σ|x_i − y_i| for |x_i|, |y_i| ≤ 1 (C10 §7.2).
+- **C10S Lemma U's proof** (parts (b), (c), (e), and the first estimate of (d)), and **C10S §8.3's computation** (the edge average), restated in §8
+  for general N and E (C10S states them for N = b − 2820).
+
+Everything else is proved below.
+
+## 2. The characteristic function, the global model, exact inversion
+
+φ₁(t) := (1/b)Σ_{d<b} e(−dt), |φ₁(t)| = |sin πbt|/(b|sin πt|) ≤ min(1, 1/(2b‖t‖)) (t ∉ ℤ; |sin πt| ≥ 2‖t‖);
+μ(y) := (1/b)Σ_{d<b} e(yd) = φ₁(−y), so μ(y)^L = E e(y·Y_L) for Y_L a sum of L uniform digits.
+
+**Lemma 2.0.** s₃(n) ≡ n³ (mod b − 1). *Proof.* N = Σd_ibⁱ ≡ Σd_i as b ≡ 1, and n³ < b^w has all its digits at
+positions < w. ∎ Hence P(s₃ = s) = 0 when R(s) = 0 (then ν(s) = 0).
+
+**The true function.** For θ ∈ ℝ, f(d) = e(θd) at every position: e(θs₃(n)) = F(n³), F(N) := ∏_{i<w} e(θ·digit_i N).
+C10 Lemma 2.1 (local transform (1/b)Σ_d e(θd)e(−dt) = φ₁(t − θ)):
+
+  χ(θ) := E e(θs₃(n)) = Σ_{h<b^w} F̂_θ(h)Z(h),  F̂_θ(h) = ∏_{i<w} φ₁(bⁱα − θ),  α := h/b^w,  Z(h) := E_{n∈𝓘_w} e(αn³).
+
+**The model.** Edge positions 𝓔 := [0, D) ∪ [w − D, w), middle 𝓜 := [D, w − D) (2D ≤ w), M′ := #𝓜 = w − 2D = N;
+Σ^edge(n) := Σ_{i∈𝓔} digit_i(n³) ∈ [0, 2D(b − 1)]. For J ∈ {0,…,b − 2} put x_J := J/(b − 1), μ_J := μ(θ − x_J), and
+the digit-product function F_J(N′) := ∏_{i∈𝓔} e(θ·d_i)·∏_{i∈𝓜} μ_J e(x_J d_i) (d_i = digit_i N′). Its middle local
+function d ↦ μ_J e(x_Jd) has transform μ_Jφ₁(t − x_J). Since Σ_{i∈𝓜}d_i = s₃ − Σ^edge ≡ n³ − Σ^edge (mod b − 1) for
+N′ = n³ (Lemma 2.0) and e(x_J·m) depends on m mod b − 1 only,
+
+  F_J(n³) = μ_J^{M′} e((θ − x_J)Σ^edge(n)) e(Jn³/(b − 1)),
+
+so by C10 Lemma 2.1
+
+  χ_J(θ) := μ_J^{M′}·E_n[e((θ − x_J)Σ^edge(n))·e(Jn³/(b − 1))] = Σ_h F̂_{θ,J}(h)Z(h),
+  F̂_{θ,J}(h) := ∏_{i∈𝓔}φ₁(bⁱα − θ)·∏_{i∈𝓜}μ_Jφ₁(bⁱα − x_J),     χ_mod := Σ_{J=0}^{b−2} χ_J.
+
+(No windows: every J is summed at every θ.)
+
+**Lemma 2.2 (exact inversion).** For every integer s,
+∫₀¹χ_mod(θ)e(−θs)dθ = (b − 1)·E_n[1[n³ ≡ s (mod b−1)]·U_{M′}(s − Σ^edge(n))].
+
+*Proof.* Each χ_J(θ)e(−θs) is 1-periodic in θ (μ is 1-periodic, Σ^edge and s are integers). Substitute θ = x_J + φ:
+∫₀¹χ_J(θ)e(−θs)dθ = e(−x_Js)·E_n[e(Jn³/(b−1))∫₀¹μ(φ)^{M′}e(φ(Σ^edge − s))dφ] and
+∫₀¹μ(φ)^{M′}e(φ(v − s))dφ = ∫₀¹E e(φ(Y_{M′} + v − s))dφ = U_{M′}(s − v). Summing over J,
+Σ_J e(J(n³ − s)/(b − 1)) = (b − 1)·1[n³ ≡ s]. ∎ (`check.py` §1: the expansions of χ and of each χ_J, and this
+identity, at b = 8, w = 5, D = 1, exactly up to 10⁻¹².)
+
+Since s₃ is integer-valued, P(s₃ = s) = ∫₀¹χ(θ)e(−θs)dθ, hence with ω_s := the law of Σ^edge(n) given
+n³ ≡ s (mod b − 1) (any law if ν(s) = 0):
+
+  |P(s₃ = s) − (b − 1)ν(s)·Σ_v ω_s(v)U_{M′}(s − v)| ≤ sup_θ |χ(θ) − χ_mod(θ)|.                           (2.1)
+
+## 3. Local factors
+
+**Lemma 3.1* (envelope for any centre).** For c ∈ ℝ let a_c := ⌊b·{c}⌋ (the cell of c mod 1). Put
+γ(0) = γ(1) := 1, γ(j) := 1/(2(j − 1)) for j ≥ 2, m″(j) := min(j, b − j) for j ∈ {0,…,b−1}, and
+g_c(a) := γ(m″((a − a_c) mod b)). Let b ≥ 64. If t ∈ [a/b, (a + 1)/b) (mod 1) then |φ₁(t − c)| ≤ g_c(a); in particular,
+for |μ| ≤ 1, |μφ₁(t − c)| ≤ g_c(a). Σ_a g_c(a) = G_* := 3 + H_{b/2−2} + 1/(b − 2), and 1 ≤ G_* ≤ ln b + 3.33 ≤ G :=
+k ln 2 + 4, for every c.
+
+*Proof.* With representatives t ∈ [a/b, (a+1)/b), c ∈ [a_c/b, (a_c+1)/b): t − c ∈ ((a − a_c − 1)/b, (a − a_c + 1)/b),
+an open interval; with j := (a − a_c) mod b, t − c ≡ j/b + ξ (mod 1), |ξ| < 1/b, so ‖t − c‖ ≥ ‖j/b‖ − |ξ| >
+(m″(j) − 1)/b. For m″(j) ≥ 2: |φ₁(t − c)| ≤ 1/(2b‖t − c‖) < 1/(2(m″(j) − 1)); otherwise |φ₁| ≤ 1. a ↦ (a − a_c) mod b
+is a bijection; m″ = 0 once (j = 0), = b/2 once, = l twice for 1 ≤ l ≤ b/2 − 1, so
+G_* = 1 + 2 + Σ_{l=2}^{b/2−1} 1/(l − 1) + 1/(b − 2) = 3 + H_{b/2−2} + 1/(b − 2) ≤ 4 + ln(b/2) + 1/62 ≤ ln b + 3.33
+(H_n ≤ 1 + ln n), and ln b + 3.33 ≤ k ln 2 + 4. ∎ (`check.py` §2: b = 64…1024, 4000 random (t, c) each, cell ends
+included; G_* exact.)
+
+The factor at position i of any of our transforms has argument bⁱα − (centre) with bⁱα in the cell a_{i+1}(h)
+(C10 §2: the fractional digits a_1,…,a_w of α, a₁ most significant). So, position by position:
+
+  |F̂_θ(h)| ≤ Γ_θ(h) := ∏_{i<w} g_θ(a_{i+1}),  |F̂_{θ,J}(h)| ≤ Γ_{θ,J}(h) := ∏_{i∈𝓔} g_θ(a_{i+1})·∏_{i∈𝓜} g_{x_J}(a_{i+1}),
+
+and both share the edge product, of modulus ≤ Γ^edge_θ(h) := ∏_{i∈𝓔} g_θ(a_{i+1}).
+
+**Lemma 3.3* (Lipschitz).** |φ₁(x) − φ₁(y)| ≤ πb|x − y| for real x, y. *Proof.* (1/b)Σ_{d<b}|e(−dx) − e(−dy)| ≤
+(1/b)Σ_d 2πd|x − y| = π(b − 1)|x − y|. ∎
+
+## 4. Transfer
+
+**Lemma 4.6.** Let b ≥ 64, w ≥ 1, T ≥ 1, h ∈ [0, b^w), α = h/b^w. If |Z(h)| ≥ 1/T, there is a rational r with
+denominator ≤ Q_T := 2²⁴⁰T⁷⁸ and |α − r| ≤ V_T b^{−w}, V_T := 2⁷¹⁴T²³². In particular h ∈ 𝒜(w, Q_T, V_T) (C10 §5).
+
+*Proof.* 𝓘_w = {N₁ ≤ n < N₂}, N₁ := ⌈b^{(w−1)/3}⌉, N₂ := ⌈b^{w/3}⌉, M := M_w = N₂ − N₁ ≥ b^{w/3}(1 − b^{−1/3}) − 1 ≥
+(3/4)b^{w/3} − 1 ≥ b^{w/3}/2 (b^{−1/3} ≤ 1/4 and b^{w/3} ≥ 4 for b ≥ 64), so M³ ≥ b^w/8. With n = N₁ + m,
+αn³ = P(m) := αm³ + 3αN₁m² + 3αN₁²m + αN₁³, and |Σ_{0≤m<M} e(P(m))| = M|Z(h)| ≥ M/T. C10 Proposition 4.5 with
+δ = 1/T ∈ (0, 1], γ₃ = α: some integer 1 ≤ Q ≤ 2²⁴⁰T⁷⁸ has ‖Qα‖ ≤ 2⁷¹¹T²³²M^{−3} ≤ 2⁷¹⁴T²³²b^{−w}. With a the integer
+nearest Qα and r := a/Q, |α − r| = ‖Qα‖/Q ≤ ‖Qα‖. ∎ (`check.py` §4: 8M_w³ ≥ b^w exactly for b ∈ {64,…,2¹⁶}, w ≤ 60.)
+
+(Simpler than C10 Lemma 6.1: one polynomial, an interval, no residue classes; only γ₃ is used.)
+
+## 5. Arc mass with position-dependent envelopes
+
+𝒜(w, Q, V), p := ⌈log_b(2Q²)⌉, s := ⌈log_b(2V + 1)⌉ as in C10 §5.
+
+**Lemma 5.1*.** Let g^{(1)},…,g^{(w)} : {0,…,b−1} → [0, 1] with Σ_a g^{(j)}(a) ≤ G for every j, G ≥ 1.
+(a) If p + s ≤ w and ω(h) ≤ ∏_{j≤p} g^{(j)}(a_j)·∏_{j>w−s} g^{(j)}(a_j) for all h, then Σ_{h∈𝒜} ω(h) ≤ 4G^{p+s}.
+(b) Always Σ_{h∈𝒜} ∏_{j=1}^w g^{(j)}(a_j(h)) ≤ 4G^{p+s}.
+
+*Proof.* (a) C10 Lemma 5.1's argument, which does not involve g, shows: the h ∈ 𝒜 with a given prefix
+π = (a₁,…,a_p) have (a₁,…,a_{w−s}) among ≤ 4 strings, each beginning with π, and (a_{w−s+1},…,a_w) arbitrary. So
+Σ_{h∈𝒜, prefix π} ω(h) ≤ 4∏_{j≤p} g^{(j)}(π_j)·∏_{j>w−s} Σ_a g^{(j)}(a) ≤ 4∏_{j≤p} g^{(j)}(π_j)·G^s, and summing over π,
+Σ_π ∏_{j≤p} g^{(j)}(π_j) = ∏_{j≤p} Σ_a g^{(j)}(a) ≤ G^p. (b) If p + s ≤ w, apply (a) (the dropped factors are ≤ 1).
+Otherwise Σ over all h of ∏_j g^{(j)}(a_j) = ∏_{j≤w} Σ_a g^{(j)}(a) ≤ G^w ≤ G^{p+s}. ∎
+(`check.py` §3: brute force over all h, seven (b, w, Q, V), random envelopes, both parts.)
+
+## 6. Rationals near the fixed points x_J; the Dirichlet kernel
+
+**Lemma 6.3 (dichotomy, uniform in J).** Let b = 2ᵏ ≥ 8, K ≥ 1, r rational with denominator ≤ b^K, J ∈ {0,…,b − 2}.
+(a) bⁱr − x_J ≡ bⁱ(r − x_J) (mod 1) for every i ≥ 0.
+(b) If r − x_J is dyadic, bⁱr ≡ x_J (mod 1) for every i ≥ K + 1.
+(c) Otherwise ‖bⁱr − x_J‖ ≥ b^{−K−1} for every i ≥ K + 1, and for every 0 < τ ≤ 1/(b + 1), among any K + 2 consecutive
+integers i ≥ K + 1 there is one with ‖bⁱr − x_J‖ ≥ τ.
+(d) r − x_J is dyadic for at most one J; such a J (called J*) exists iff (b − 1)r is dyadic.
+
+*Proof.* (a) (bⁱ − 1)x_J = J(bⁱ − 1)/(b − 1) ∈ ℤ. The denominator of r − x_J divides q(b − 1) < b^{K+1}
+(q ≤ b^K the denominator of r). (b) C10 Lemma 6.2(a) with K + 1, and (a). (c) C10 Lemma 6.2(b), first assertion, and
+C10S Lemma 6.2′, both with K + 1 in place of K, and (a). (d) If r − x_J and r − x_{J′} are dyadic, so is
+(J − J′)/(b − 1), whose reduced denominator is odd; hence it is an integer and J = J′ (|J − J′| < b − 1). If
+r − x_J = d′ is dyadic, (b − 1)r = J + (b − 1)d′ is dyadic. Conversely, if (b − 1)r = j/2^v (j ∈ ℤ), choose
+J ∈ {0,…,b−2} with 2^vJ ≡ j (mod b − 1) (2 is invertible mod the odd b − 1); then r − x_J = (j − 2^vJ)/(2^v(b − 1)) is
+an integer over 2^v. ∎ (`check.py` §5: every reduced r of denominator ≤ b^K and every J, for (b, K) = (4,1), (4,2),
+(4,3), (8,1), (8,2), (16,1), (16,2) and a sample for (64,1), with the extreme τ = 1/(b + 1).)
+
+**Lemma 6.4 (Dirichlet kernel).** For integers D′ ≥ 0, L ≥ 1 and real y,
+∏_{i=D′}^{D′+L−1} φ₁(bⁱy) = b^{−L}Σ_{d<b^L} e(−d·b^{D′}y), of modulus ≤ min(1, 1/(2b^L‖b^{D′}y‖)) (read as 1 when b^{D′}y is an integer).
+*Proof.* Expanding the product, d = Σ_{l<L} d_{D′+l}b^l runs once over [0, b^L). |Σ_{d<L′}e(−dz)| =
+|sin πL′z|/|sin πz| ≤ 1/(2‖z‖). ∎ (`check.py` §6.)
+
+Since bⁱx_J ≡ x_J, the model's middle product is such a kernel: ∏_{i∈𝓜}φ₁(bⁱα − x_J) = ∏_{i∈𝓜}φ₁(bⁱ(α − x_J)).
+
+## 7. The comparison χ − χ_mod
+
+**Standing hypotheses** (all from §0, verified in §9): k ≥ k₀ (so b ≥ 2^{15599}; in particular k ≥ 1197, b ≥ 128,
+and (K): G = k ln 2 + 4 ≤ b^{1/1164}); W_low(A, k) ≤ w ≤ b^A. T₀ := b^{m₀}. Then:
+- Q_{T₀} = 2²⁴⁰b^{78m₀} ≤ b^{K₁}, V_{T₀} = 2⁷¹⁴b^{232m₀} ≤ b^{K₂} (k ≥ 714);
+- p₀ := ⌈log_b(2Q_{T₀}²)⌉ = ⌈481/k + 156m₀⌉ = 156m₀ + 1 and s₀ := ⌈log_b(2V_{T₀} + 1)⌉ ≤ ⌈716/k + 232m₀⌉ = 232m₀ + 1
+  (2V + 1 ≤ 3V ≤ 2⁷¹⁶b^{232m₀}); so p₀, s₀ ≤ D and p₀ + s₀ ≤ 388m₀ + 2 ≤ 2D ≤ w;
+- for every T ≥ 1: p_T + s_T ≤ (481 + 716)/k + 388 log_b T + 2 ≤ 3 + 388 log_b T (k ≥ 1197);
+- D ≥ K₁ + K₂ + 2, D ≥ K₂ + 4, D ≥ K₁ + 1; M′ = w − 2D ≥ (K₁ + 2)⌈c₁k⌉.
+
+Δ_θ(h) := F̂_θ(h) − Σ_J F̂_{θ,J}(h), so χ − χ_mod = Σ_h Δ_θ(h)Z(h).
+
+**7.1 Small sums.** T_j := T₀2^j, 𝓗_j := {h : 1/T_{j+1} ≤ |Z(h)| < 1/T_j} (j ≥ 0). By Lemma 4.6 (T = T_{j+1}),
+𝓗_j ⊂ 𝒜(w, Q_{T_{j+1}}, V_{T_{j+1}}). By §3, |Δ_θ(h)| ≤ Γ_θ(h) + Σ_J Γ_{θ,J}(h); each of these b products is of the
+form of Lemma 5.1*(b) (envelopes g_θ or g_{x_J}, each with sum G_* ≤ G, Lemma 3.1*). So
+
+  Σ_{h∈𝓗_j}|Δ_θ(h)Z(h)| ≤ (1/T_j)·b·4G^{p+s} ≤ 4bG³·T_{j+1}^κ/T_j,  κ := 388 ln G/ln b ≤ 1/3 by (K),
+
+≤ 4bG³2^{1/3}T_j^{−2/3}; summing, Σ_j ≤ 4·2^{1/3}/(1 − 2^{−2/3})·bG³T₀^{−2/3} ≤ 13.62·bG³b^{−2m₀/3} =: E_small.
+(Lemma 5.1*(b) covers T so large that p_T + s_T > w, as in C10 §7.1.) The factor b — the b − 1 model terms — is the
+price of summing over all J; it is absorbed by m₀.
+
+**7.2 Large sums.** 𝓗_big := {h : |Z(h)| ≥ 1/T₀}. For h ∈ 𝓗_big, Lemma 4.6 (T = T₀) gives r of denominator
+≤ b^{K₁} with |α − r| ≤ b^{K₂−w} (choose the representative of r with |α − r| = ‖α − r‖); so for i ∈ 𝓜
+(D ≤ i ≤ w − D − 1), |bⁱ(α − r)| ≤ b^{K₂−D−1}. Write F̂_θ(h) = Edge·Mid, F̂_{θ,J}(h) = Edge·μ_J^{M′}Mid_J with
+Edge := ∏_{i∈𝓔}φ₁(bⁱα − θ) (|Edge| ≤ Γ^edge_θ(h)), Mid := ∏_{i∈𝓜}φ₁(bⁱα − θ), Mid_J := ∏_{i∈𝓜}φ₁(bⁱα − x_J).
+Apply Lemma 6.3 with K := K₁.
+
+*Model terms that are not dyadic.* If r − x_J is not dyadic: by Lemma 6.3(c) at i = D ≥ K₁ + 1,
+‖b^D(r − x_J)‖ ≥ b^{−K₁−1}, so ‖b^D(α − x_J)‖ ≥ b^{−K₁−1} − b^{D+K₂−w} ≥ b^{−K₁−1} − b^{−K₁−2} ≥ b^{−K₁−1}/2
+(w − D ≥ D ≥ K₁ + K₂ + 2), and by Lemma 6.4 |μ_J^{M′}Mid_J| ≤ |Mid_J| ≤ b^{K₁+1−M′}. At most b − 1 such J:
+together ≤ b^{K₁+2−M′}.
+
+*Case J* exists* (Lemma 6.3(d)). For i ∈ 𝓜 (i ≥ K₁ + 1), bⁱα − x_{J*} ≡ uᵢ := bⁱ(α − r) (mod 1) (Lemma 6.3(a),(b)),
+|uᵢ| ≤ b^{K₂−D−1}. With θ″ := θ − x_{J*}: φ₁(bⁱα − θ) = φ₁(uᵢ − θ″) and μ_{J*}φ₁(bⁱα − x_{J*}) = φ₁(−θ″)φ₁(uᵢ). By
+Lemma 3.3*, |φ₁(uᵢ − θ″) − φ₁(−θ″)| ≤ πb|uᵢ| and |φ₁(−θ″)φ₁(uᵢ) − φ₁(−θ″)| ≤ |φ₁(uᵢ) − φ₁(0)| ≤ πb|uᵢ|. Telescoping
+over the M′ ≤ w middle factors: |Mid − μ_{J*}^{M′}Mid_{J*}| ≤ 2πw·b^{K₂−D}. (This holds for **every** θ: no window.)
+
+*Case no J*.* Let J be nearest to θ: θ = x_J + θ′, |θ′| ≤ 1/(2(b − 1)) (the arcs x_J + [−1/(2(b−1)), 1/(2(b−1))) tile
+the circle). r − x_J is not dyadic; by Lemma 6.3(c) with τ = 0.84/b (≤ 1/(b + 1) as b ≥ 6), every K₁ + 2 consecutive
+indices of 𝓜 contain an i with ‖bⁱr − x_J‖ ≥ 0.84/b, and since bⁱα − θ = bⁱ(α − r) + (bⁱr − x_J) − θ′,
+
+  ‖bⁱα − θ‖ ≥ 0.84/b − b^{K₂−D−1} − 1/(2(b − 1)) ≥ 1/(3b)                                              (τ)
+
+(C10S §7.2′, (τ): valid for b ≥ 128 when b^{K₂−D−1} ≤ b^{−5}, i.e. D ≥ K₂ + 4). So |φ₁(bⁱα − θ)| ≤ ρ (C10 Lemma 3.2,
+θ_C10 = 0). 𝓜 contains N_ρ := ⌊M′/(K₁ + 2)⌋ disjoint blocks of K₁ + 2 consecutive indices: |Mid| ≤ ρ^{N_ρ}.
+
+Hence in both cases |Mid − Σ_J μ_J^{M′}Mid_J| ≤ η′ := 2πw·b^{K₂−D} + ρ^{N_ρ} + b^{K₁+2−M′}, and
+|Δ_θ(h)| ≤ η′·Γ^edge_θ(h) on 𝓗_big ⊂ 𝒜(w, Q_{T₀}, V_{T₀}). Γ^edge_θ satisfies the hypothesis of Lemma 5.1*(a)
+(p₀ + s₀ ≤ w; prefix digits a₁..a_{p₀} ↔ positions 0..p₀ − 1 ⊂ [0, D); suffix digits ↔ positions in [w − s₀, w) ⊂
+[w − D, w); the other factors are ≤ 1). With |Z| ≤ 1:
+
+  Σ_{h∈𝓗_big}|Δ_θ(h)Z(h)| ≤ 4G^{p₀+s₀}·η′ =: E_big.
+
+**Proposition 7.3*.** Under the standing hypotheses, sup_{θ∈ℝ}|χ(θ) − χ_mod(θ)| ≤ E_small + E_big ≤ 2b^{−1.2A−3/2}.
+(Every h with Z(h) ≠ 0 is in 𝓗_big or in exactly one 𝓗_j; all bounds are uniform in θ.)
+
+*The numbers.* (K) gives G³ ≤ b^{3/1164} and G^{p₀+s₀} ≤ G^{388m₀+2} ≤ b^{m₀/3+1/582}. Since m₀ ≥ 1.8A + 4,
+2m₀/3 ≥ 1.2A + 8/3, so E_small ≤ 13.62·b^{1 + 0.0026 − 1.2A − 8/3} ≤ b^{−1.2A−3/2} (13.62 ≤ b^{0.164}). Each term
+of η′ is ≤ b^{−m₀/3−1.2A−2}:
+(i) 2πw b^{K₂−D} ≤ 2πb^{A+K₂−D} and D − K₂ = K₁ + 3a + m₀ + 3 ≥ 3A + m₀ + 3 ≥ 2.2A + m₀/3 + 3 (2π ≤ b);
+(ii) N_ρ ≥ ⌈c₁k⌉, so ρ^{N_ρ} ≤ exp(−0.04082·17(m₀/3 + 1.2A + 2)k) ≤ exp(−ln 2·(m₀/3 + 1.2A + 2)k) (ln(1/0.96) =
+0.0408219… ≥ 0.04082, and 17·0.04082 = 0.69394 ≥ ln 2 = 0.693147);
+(iii) M′ ≥ (K₁ + 2)c₁k ≥ K₁ + 4 + m₀/3 + 1.2A.
+So E_big ≤ 4·b^{m₀/3+1/582}·3b^{−m₀/3−1.2A−2} = 12b^{1/582−1.2A−2} ≤ b^{−1.2A−3/2}. ∎
+(`check.py` §P: these inequalities for A ∈ {1, 1.3, 2, 3.7, 5, 10, 47.2, 100, 1000}, k ∈ {k₀, k₀ + 1, 40000, 10⁶}.)
+
+## 8. Inversion and the main term
+
+**Lemma U* (uniform digit sums, uniform in b, any N).** Let b ≥ 64 be even, N ≥ 4 an integer. For every integer x,
+with y := x − c_N,
+
+  |σ_N√(2π)·U_N(x) − e^{−y²/(2σ_N²)}| ≤ ε_U*(N) = 0.2001/N + (1 + 0.7237√N)e^{−0.4111N} + 0.7237√N·2^{1−N}/(N − 1),
+
+and ε_U*(N) ≤ 0.21/N for N ≥ 64.
+
+*Proof.* Let 𝒟(θ) := sin(πbθ)/(b sin πθ) (𝒟(0) := 1); E e(θ(d − (b−1)/2)) = 𝒟(θ) for a uniform digit d (geometric sum),
+so E e(θ(Y_N − x)) = 𝒟(θ)^N e(−θy) for all θ (y need not be an integer), and U_N(x) = ∫_{−1/2}^{1/2} E e(θ(Y_N − x))dθ =
+∫_{−1/2}^{1/2}𝒟^N cos(2πθy)dθ (𝒟 real and even). This replaces C10S Lemma U (a) and removes its parity hypothesis.
+Then |U_N(x) − Γ(y)| ≤ T₁ + T₂ + T₃ exactly as there (θ₀ = 1/(2b), a = π²N(b² − 1)/6), with T₁, T₃ bounded by C10S
+Lemma U (c), (e) verbatim: σ_N√(2π)T₁ ≤ 0.2001/N, σ_N√(2π)T₃ ≤ e^{−0.4111N} (these use b ≥ 64, N ≥ 4 only).
+*T₂, the change.* On θ₀ ≤ |θ| < 1/b (total length 1/b), 0 ≤ 𝒟 ≤ e^{−0.4111} (C10S (d)); on 1/b ≤ |θ| ≤ 1/2,
+|𝒟(θ)| ≤ 1/(2b|θ|), and 2∫_{1/b}^∞(2bθ)^{−N}dθ = 2^{1−N}/(b(N − 1)). So T₂ ≤ b^{−1}(e^{−0.4111N} + 2^{1−N}/(N − 1)), and
+σ_N√(2π) = √(πN(b² − 1)/6) ≤ 0.7237·b√N gives σ_N√(2π)T₂ ≤ 0.7237√N(e^{−0.4111N} + 2^{1−N}/(N − 1)): **no factor b**
+(C10S bounded T₂ by e^{−0.4111N} on the whole circle and kept b√N, which is not uniform in b). For N ≥ 64:
+N(1 + 0.7237√N)e^{−0.4111N} and N·0.7237√N·2^{1−N}/(N − 1) decrease (logarithmic derivatives ≤ 1.5/N − 0.4111 < 0
+and = 1.5/N − ln 2 − 1/(N − 1) < 0), and at N = 64 their sum is < 10^{−8} ≤ 0.0099. ∎
+(`check.py` §7: every x, b = 64 (N = 4…40, 64, 65, 127, 200), 128, 256, 4096 (N = 4…16), 2¹⁵ (N = 4, 5, 6), odd N
+included; N·error ∈ [0.14, 0.155] against N·ε_U*. At b = 2¹⁵, N = 4 C10S's ε_U is 9160, ε_U*(4) = 0.583.)
+
+**Lemma 8.2 (edge average, general).** Let E′ ≥ 1, N ≥ 4, X := E′(b − 1)/2, s ∈ ℤ, y₀ := s − c_{N+E′}, ω any probability on
+{0,…,E′(b − 1)}, u, ν₊, ν₋ as in §0 (with this X, N), ε := ε_U*(N). Then
+σ_N√(2π)·Σ_v ω(v)U_N(s − v) ∈ [g₀e^{−ν₋} − ε, g₀e^{ν₊} + ε], g₀ := e^{−u}. If e^{−ν₋} > εe^u, then for any two such
+laws ω, ω′, R := Σω(v)U_N(s − v)/Σω′(v)U_N(s − v) satisfies
+
+  |R − 1| ≤ (e^{ν₊} − e^{−ν₋} + 2εe^u)/(e^{−ν₋} − εe^u).                                                  (8.3)
+
+*Proof.* C10S §8.3 verbatim with Lemma U* for Lemma U: c_{N+E′} − c_N = X, s − v = c_N + y with y := y₀ + X − v,
+|y − y₀| ≤ X, y₀² − 2|y₀|X ≤ y² ≤ y₀² + 2|y₀|X + X²; apply Lemma U* termwise and average. Both sums lie in [L, H]/(σ_N√(2π))
+with L = g₀e^{−ν₋} − ε > 0, H = g₀e^{ν₊} + ε, so R − 1 ≤ (H − L)/L, 1 − R ≤ (H − L)/H ≤ (H − L)/L; divide by g₀. ∎
+(`check.py` §8: (8.3) at the extreme configurations of 20000 random parameter sets, ratio 1.000000.)
+
+**Proof of the Theorem.** (E′ := 2D, so X = D(b − 1), N = M′ = w − 2D ≥ 64, c_{N+E′} = c_w.) By (2.1) and
+Proposition 7.3*, |P(s₃ = s) − (b − 1)ν(s)Σ_vω_s(v)U_N(s − v)| ≤ E_add. U_w(s) = Σ_v U_{2D}(v)U_N(s − v) (w digits =
+2D edge + N middle digits), so Lemma 8.2 with ω = ω_s, ω′ = U_{2D} gives |Σ_vω_sU_N(s − v) − U_w(s)| ≤ ε(b, w, s)U_w(s).
+Multiply by (b − 1)ν(s) and add. (If ν(s) = 0 the main terms vanish.) ∎
+
+**8.4 Proof of (ii).** Let r := w/N. λ ≤ 10^{−3} gives D² ≤ 10^{−6}w, 2D/w ≤ 2·10^{−6}/D ≤ 2·10^{−9}, r ≤ 1.00000001;
+b²/(b² − 1) ≤ 1 + 10^{−9000}; σ_N² = w(b² − 1)/(12r).
+- u = 6y₀²r/(w(b² − 1)) ≤ 6.0000001C² ≤ 6.0000001·0.1089·ln w ≤ 0.6534001 ln w, so e^u ≤ w^{0.6534001};
+- ν₊ = 12r|y₀|D(b − 1)/(w(b² − 1)) ≤ 12rCD·b/((b + 1)√w) ≤ 12.0000002λ ≤ 0.0121;
+- X²/(2σ_N²) = 6rD²(b − 1)/((b + 1)w) ≤ 6.0000001λ² ≤ 0.0061λ; ν₋ ≤ ν₊ + 0.0061λ ≤ 12.0062λ ≤ 0.0121;
+- ε_U ≤ 0.21/N ≤ 0.2100001/w; ε_Ue^u ≤ 0.2100001·w^{−0.3465999} ≤ 0.2100001·w^{−1/3}, and as w ≥ 10⁶D² ≥ 3.5·10¹²,
+  w^{−0.3465999} ≤ (3.5·10¹²)^{−0.3465999} ≤ 4.6·10^{−5}.
+Numerator of ε: ≤ ν₊e^{ν₊} + ν₋ + 2ε_Ue^u ≤ 12.0000002·1.01218λ + 12.0062λ + 0.4200002w^{−1/3} ≤ 24.153λ + 0.4201w^{−1/3}
+(e^{0.0121} ≤ 1.01218). Denominator: ≥ 1 − ν₋ − ε_Ue^u ≥ 1 − 0.0121 − 10^{−5} ≥ 0.98789. Quotient ≤ 24.45λ + 0.4253w^{−1/3}.
+∎ (`check.py` §8: the exact expression ε(b, w, s) at 110 extreme cases — D up to 10⁸, λ = 10^{−3}, C = 0, 1, 2 and the
+largest C allowed — is at most 0.694 times 25λ + 0.43w^{−1/3}.)
+
+**8.5 Proof of (iii).** The n ∈ 𝓘_w in one class mod b − 1 number ⌊M_w/(b − 1)⌋ or ⌈M_w/(b − 1)⌉, so
+(b − 1)ν(s) ∈ R(s)·[1 − (b − 1)/M_w, 1 + (b − 1)/M_w], and (b − 1)/M_w ≤ 2b^{1−w/3} (Lemma 4.6's M_w ≥ b^{w/3}/2).
+If R(s) ≥ 1: (b − 1)ν(s) ≥ 0.999. By Lemma U* with N = w, y = y₀: y₀²/(2σ_w²) ≤ 6.0000001C² ≤ 0.6534001 ln w, so
+σ_w√(2π)U_w(s) ≥ w^{−0.6534001} − 0.21/w ≥ 0.99w^{−0.6534001} (w ≥ 6600), and σ_w√(2π) ≤ 0.7237b√w; so
+(b − 1)ν(s)U_w(s) ≥ 0.999·0.99/0.7237·b^{−1}w^{−1.1534001} ≥ 1.36b^{−1}w^{−1.1535}. Then
+E_add/((b − 1)ν(s)U_w(s)) ≤ (2/1.36)b^{−1.2A−1/2}w^{1.1535} ≤ 1.48b^{−1.2A−1/2+1.1535A} ≤ 1.48b^{−1/2} (w ≤ b^A).
+If R(s) = 0, Lemma 2.0. ∎ (`check.py` §9: the ν bounds exactly for b = 64, 128, w = 7…10.)
+
+## 9. The conditions
+
+Used: k ≥ 1197 (p_T + s_T ≤ 3 + 388 log_b T), k ≥ 716 (K₁, K₂, p₀, s₀), b ≥ 128 ((τ)), b ≥ 64 (Lemmas 3.1*, U*, 4.6,
+C10 3.2), and
+
+- **(K)** κ = 388 ln G/ln b ≤ 1/3 with G = k ln 2 + 4, i.e. Φ(k) := k ln 2 − 1164 ln(k ln 2 + 4) ≥ 0. Φ′(k) =
+  ln 2·(1 − 1164/(k ln 2 + 4)) > 0 for k ≥ 1674, and the least k ≥ 1197 with Φ(k) ≥ 0 is **k₀ = 15599**
+  (`check.py` §P: Φ(15598) < 0 ≤ Φ(15599), and Φ ≥ 0 on [15599, 35599]; monotone beyond). This is the only condition on k
+  and it does not involve A: the comparison has one exponent (n³) instead of C10's two, so the L¹ condition is
+  G ≤ b^{1/1164} instead of b^{1/2328}, and T₀ = b^{m₀} enters E_small only through T₀^{−2/3}.
+- **(W)** W_low(A, k) ≤ w: only for (ii) of §7.2, the non-dyadic middle product ρ^{N_ρ} ≤ b^{−(m₀/3+1.2A+2)}.
+- **w ≤ b^A**: only in (i) of §7.2 (the telescoping over ≤ w middle factors, absorbed by D − K₂ ≥ 2.2A + m₀/3 + 3) and in
+  the comparison of E_add with w^{−1/2}b^{−1}.
+- **λ ≤ 10^{−3}, C ≤ 0.33√(ln w)**: only for the simplified form (ii); the general form needs e^{−ν₋} > ε_Ue^u.
+
+What was chosen: m₀ from A so that E_small ≤ b^{−1.2A−3/2} (target b^{−1.2A}, not b^{−A/2}, so that (iii) holds for C up to
+0.33√ln w, where U_w(s) can be as small as w^{−1.15}/b); D from m₀ and A so that D ≥ K₁ + K₂ + 2 (Lemma 6.4) and (i).
+
+## 10. The gap: w₀ ≤ w < W_low(A, k)
+
+**Not proved:** the statement for w below W_low(A, k) ≈ (K₁ + 2)c₁·k·(1 + o(1)) — 41636·log₂ b at A = 1, about
+4300A²·log₂ b for large A (for instance a fixed large w and b → ∞). The brief's w₀(A) ≤ w is **not** reached; the corollary's base range is capped at 2^{√(3log₂N/c₃(A))}.
+
+**Exactly what fails.** Only the case "no J*" of §7.2: the bound |Mid| ≤ ρ^{N_ρ} must beat b^{−m₀/3−1.2A−2}, which needs
+N_ρ ≫ k. Everything else (§§2–6, 7.1, the J* case, the model terms, §8) holds for every w ≥ 2D + max(64, K₁ + 4 + m₀/3 + 1.2A)
+(D, K₁ depend on A only).
+
+**Where the written argument stops (commentary; no necessity is claimed).** Take θ = 1/(2(b − 1)) (the boundary
+between the arcs of x₀ and x₁) and α = 1/(b² − 1). Then bⁱα − θ ≡ ∓1/(2(b + 1)) for every i (`check.py` §10), so every
+factor of F̂_θ has modulus |φ₁(1/(2(b + 1)))| → 2/π, while (b − 1)α = 1/(b + 1) is not dyadic, so no model term is near
+1 (all are ≤ b^{K₁+2−M′}). For the h with h/b^w nearest to α (|α − h/b^w| ≤ b^{−w}, perturbing only the top few
+positions), |Δ_θ(h)| ≈ (2/π)^{w−O(1)}. A comparison that bounds |Δ_θ(h)Z(h)| term by term would therefore need (2/π)^w·|Z(h)| ≪ 1/(b√w) for such h, that
+is, a bound for |Z(h)| at these frequencies (Z(h) is taken at the rounded frequency, not at the rational itself).
+Cancellation in the signed sum over h, or a comparison in L¹(dθ), might avoid this. None of it is attempted. Nothing here says the theorem fails for
+small w; and for fixed w (not tending to ∞) a relative error → 0 is impossible anyway (the leading digit of n³ is not
+uniform: the mean of s₃ − c_w stays near −b/4 to −b/3 in the samples, the leading digit of n³ having mean about b/4 instead of
+b/2; `check.py` §11 and the probes).
+
+**What is proved in that range instead:** nothing beyond the trivial; the weaker statement the argument gives is the
+Theorem itself with the hypothesis (W).
+
+## 11. Small bases (no claim)
+
+`check.py` §11 computes the exact law of s₃ on 𝓘_w for b = 8 (w = 9…21, up to 10⁶ values of n) and b = 16 (w = 6…15)
+against (b − 1)ν(s)U_w(s) with the exact U_w: the total variation distance is 0.183 → 0.120 (b = 8) and 0.231 → 0.100
+(b = 16), with √w·TV roughly constant (0.55 at b = 8; 0.36–0.39 at b = 16 for w ≥ 9): the 1/√w edge effect of
+Lemma 8.2, ν₊ ≍ D/√w with D = O(1) at these b. Without the factor (b − 1)ν(s) (the U_w alone) the distance stays ≈ 0.59 at
+b = 8 (7 has 3 cube residues), while at b = 16 cubing is a bijection mod 15 and the two models nearly
+coincide (the class counts differ by at most one). The director's
+probes (b = 32, 64, 128, w = 30…480, sampled) show the same: TV 0.084, 0.042, 0.025 at b = 64, w = 30, 120, 480 (halving
+per factor 4 in w), against 0.857 without the cube-residue factor.
+
+## Appendix: what is cited
+
+C10 Lemma 2.1, §4 (Proposition 4.5), Lemma 3.2 (θ_C10 = 0), Lemma 5.1's counting, Lemma 6.2(a) and the first half of
+6.2(b), the telescoping inequality; C10S Lemma 6.2′, Lemma U parts (b), (c), (e), §8.3's computation and (τ) of §7.2′.
+Standard: finite Fourier inversion on ℤ and on ℤ/b^wℤ, H_n ≤ 1 + ln n, |sin πt| ≥ 2‖t‖. Nothing else.
+
+
+===== DOCUMENT 3 ("C10"; already refereed) =====
+# Conjecture 10: a proof
+
+Written 2026-12-03 (06:00–06:31 UTC); second version of the same day after three independent readings (three
+points repaired, none in the argument of §§1–8: integer lengths said in §4; a wrong remark on the order of E_tot in
+§0; §9's monotonicity claim replaced by a direct proof; the first version is kept as `PROOF-v1.md`). Machine checks: `check.py` (run `nice -n 19 python3 -I -u check.py`, output
+`check_out.txt`). Changes from the proposed route and the weak points: `NOTES.md`.
+
+## 0. Statement, the Lean target, notation
+
+**Theorem.** Let c = 0.79 (any c < √(2/π) = 0.79788… works with a larger B) and k₀ = 36369 (§9). For every
+b = 2ᵏ with k ≥ k₀ and 4 ∤ k,
+
+  #{n ∈ A_b : S(n) = b/2} ≥ c·|A_b|/√b,
+
+where S(n) is the number of base-b digits of n² and of n³ (counted with multiplicity, leading digits included) that
+are < b/2, I_b = {n : ℓ_b(n²) + ℓ_b(n³) = b} and A_b = {n ∈ I_b : n² + n³ ≡ b(b−1)/2 (mod b−1)}. In fact, for
+k ≥ 720 with 4 ∤ k and (B2) of §9, |P_{n∈A_b}(S(n) = b/2) − P(S_mod = b/2)| ≤ E_tot = O((log b)^{28}b^{−2}) and
+√(2/(π(b+1)))(1 − 16·705²/(b − 2820)) ≤ P(S_mod = b/2) ≤ √(2/(π(b − 2820))), so P(S = b/2) ~ √(2/(πb)) (§8).
+
+**The theorem is exactly `conj10`** (`Statements.lean` l.224–233, definitions in `Basic.lean`).
+(i) `powTwoFamily = {b | ∃ k, 3 ≤ k ∧ ¬ 4 ∣ k ∧ b = 2^k}`; we take B := 2^{k₀}. Since k ↦ 2ᵏ is increasing, b ∈
+`powTwoFamily` with B ≤ b means b = 2ᵏ, 4 ∤ k, k ≥ k₀.
+(ii) `A b = sieveRoots b 2 3 = (lengthRoots b 2 3).filter (DigitSumOK b 2 3)`, `lengthRoots b 2 3 =
+(Finset.range (b ^ rootBound b 2 3)).filter (fun n => len b (n^2) + len b (n^3) = b)`, `rootBound b 2 3 =
+(b − 2)/5 + 1` (natural division) = ⌊(b+3)/5⌋ = L. By Lemma 1.1 every n with ℓ(n²) + ℓ(n³) = b is < b^L, so the
+range cut loses nothing: `I b` = I_b. `len b x = (Nat.digits b x).length` = ℓ_b(x).
+(iii) `DigitSumOK b 2 3 n` is `n^2 + n^3 ≡ b*(b−1)/2 [MOD b−1]`. b(b−1) is even, so the natural division is exact,
+and b(b−1)/2 = (b/2)(b−1) ≡ 0 (mod b−1) because b/2 is an integer. So A_b = {n ∈ I_b : (b−1) | n² + n³}.
+(iv) `lowHalfCount b n = (word b 2 3 n).countP (· < b/2)` with `word b 2 3 n = Nat.digits b (n^2) ++ Nat.digits b (n^3)`:
+the digits of n² and n³ at positions 0,…,ℓ−1, without leading zeros, i.e. exactly S(n). The natural division
+b/2 = 2^{k−1} is exact. (v) `conj10` asks for real c > 0 and B with c·|A_b|/√b ≤ #{n ∈ A_b : lowHalfCount = b/2};
+this is the displayed inequality. Hence the theorem implies `conj10` with c = 0.79, B = 2^{k₀}.
+
+**Notation.** b = 2ᵏ, k ≥ 6, 4 ∤ k (so b ≥ 64 and b mod 5 ∈ {2, 3, 4}). e(x) = exp(2πix). ‖x‖ = distance from x to the
+nearest integer; ‖mx‖ ≤ |m|·‖x‖ for m ∈ ℤ; ‖x + y‖ ≤ ‖x‖ + ‖y‖. digit_i(N) = ⌊N/bⁱ⌋ mod b. A rational's
+*denominator* is its reduced denominator; it is *dyadic* if that is a power of 2. #X is the size of a finite set.
+For a finite set X and a function f, E_{x∈X} f = (1/#X)Σ_{x∈X} f(x), P likewise.
+
+---
+
+## 1. I_b and A_b
+
+**Lemma 1.1** (C6 `PROOF.md` Lemma 1.1, proof repeated). Let b ≥ 64, b mod 5 ≠ 1, L = ⌊(b+3)/5⌋, t = b − (5L − 3)
+∈ {0,1,2,3}, β₀ = b^{L−1}, β₁ = b^{L−2/3}, β₂ = b^{L−1/2}, β₃ = b^{L−1/3}, β₄ = b^L. Then
+I_b = {n ∈ ℤ : β_t ≤ n < β_{t+1}}; on I_b the lengths w₂ := ℓ(n²) = 2L − 1 + [β₂ ≤ β_t] and
+w₃ := ℓ(n³) = 3L − 2 + [β₁ ≤ β_t] + [β₃ ≤ β_t] do not depend on n; and β_{t+1}/β_t ≥ b^{1/6} ≥ 2.
+If b mod 5 = 1, I_b = ∅.
+
+*Proof.* ℓ(m) ≥ j iff m ≥ b^{j−1}. If n < b^{L−1}, ℓ(n²) + ℓ(n³) ≤ 5L − 5 < 5L − 3 ≤ b; if n ≥ b^L the total is
+≥ 5L + 2 > b (5L = b + 3 − t ≥ b). For b^{L−1} ≤ n < b^L,
+ℓ(n²) = 2L − 1 + [n ≥ β₂], ℓ(n³) = 3L − 2 + [n ≥ β₁] + [n ≥ β₃], total 5L − 3 + #{i ∈ {1,2,3} : n ≥ β_i}, which
+equals b = 5L − 3 + t iff β_t ≤ n < β_{t+1}; on that range the indicators are constant. The ratios β_{i+1}/β_i are
+b^{1/3}, b^{1/6}, b^{1/6}, b^{1/3}. If b ≡ 1 (mod 5), L = (b − 1)/5, the totals on [b^{L−1}, b^L) are
+5L − 3,…,5L = b − 4,…,b − 1, below b^{L−1} at most b − 6 and from b^L on at least b + 1: I_b = ∅. ∎
+
+For b = 2ᵏ: 2ᵏ mod 5 = 2, 4, 3, 1 for k ≡ 1, 2, 3, 0 (mod 4), so **4 | k ⟺ b ≡ 1 (mod 5) ⟺ I_b = ∅**; these
+are exactly the k that `conj10` excludes (for them A_b = ∅ and the inequality is 0 ≤ 0 anyway).
+(`check.py` §0/§1: I_b by brute force at b = 8 and b = 16 (empty); for k = 5, 6, 7, 9, 10, 11 the endpoints of I_b
+by exact integer sixth roots, constancy of w₂, w₃, and the Lean range.)
+
+**Notation for the rest.** N₂ := ⌈β_{t+1}⌉, so max I_b = N₂ − 1 < β_{t+1}. R := {r ∈ ℤ/(b−1) : r²(r+1) ≡ 0};
+A_b = ⋃_{r∈R} A_r with A_r := {n ∈ I_b : n ≡ r (mod b−1)}; 0 ∈ R. M_r := #A_r, and n₁(r) := min A_r.
+
+**Lemma 1.2.** For b ≥ 64 and every r ∈ ℤ/(b−1): M_r ≥ β_{t+1}/(4b) (≥ 1); n₁(r) < 4b·M_r;
+b^{w₂} ≤ 16b³M_r² and b^{w₃} ≤ 64b⁴M_r³. A_r = {n₁(r) + (b−1)m : 0 ≤ m < M_r}.
+
+*Proof.* #I_b ≥ β_{t+1} − β_t − 1 ≥ β_{t+1}/2 − 1 (Lemma 1.1, β_t ≤ β_{t+1}/2). An interval of N consecutive
+integers contains ≥ ⌊N/(b−1)⌋ ≥ N/(b−1) − 1 members of each class, so M_r ≥ (β_{t+1}/2 − 1)/(b−1) − 1 ≥
+β_{t+1}/(2b) − 2 ≥ β_{t+1}/(4b), the last step because β_{t+1} ≥ b^{L−1} ≥ 8b (L ≥ 13 for b ≥ 64). Then
+n₁ ≤ max I_b < β_{t+1} ≤ 4bM_r. For any n ∈ I_b, b^{w_e − 1} ≤ n^e < β_{t+1}^e, so b^{w₂} ≤ bβ_{t+1}² ≤ 16b³M_r²
+and b^{w₃} ≤ bβ_{t+1}³ ≤ 64b⁴M_r³. The last statement is the definition of a residue class in an interval. ∎
+
+(`check.py` §6 checks the three inequalities with exact integers for k = 6, 7, 9, 10, 11.)
+
+So A_b ≠ ∅ and all probabilities below are over n uniform on A_b.
+
+---
+
+## 2. The exact Fourier expansion
+
+**Lemma 2.1 (DFT of a digit-product function).** Let w ≥ 1, f₀,…,f_{w−1} : {0,…,b−1} → ℂ, and
+F(N) := ∏_{i<w} f_i(digit_i N) for N ∈ {0,…,b^w − 1}. For h ∈ ℤ put α = h/b^w and
+F̂(h) := b^{−w}Σ_N F(N)e(−hN/b^w). Then F̂(h) = ∏_{i<w} φ_i(bⁱα) with φ_i(t) := (1/b)Σ_{d<b} f_i(d)e(−dt), and
+F(N) = Σ_{h=0}^{b^w−1} F̂(h)e(hN/b^w) for every N < b^w.
+
+*Proof.* N ↔ (d₀,…,d_{w−1}) is a bijection, N = Σd_ibⁱ, and e(−hN/b^w) = ∏_i e(−d_i·bⁱα); the sum over N factorises.
+The inversion formula is the finite Fourier inversion on ℤ/b^wℤ. ∎ (`check.py` §2: direct DFT against the product
+for b = 4, 6, 8, w = 2, 3.)
+
+φ_i is 1-periodic. Write α = h/b^w = Σ_{j=1}^w a_j b^{−j} (a_j = the digits of h, a₁ the most significant). Then
+bⁱα ≡ Σ_{j>i} a_j b^{i−j} (mod 1) ∈ [a_{i+1}/b, (a_{i+1}+1)/b): **the factor at position i is governed by the
+fractional digit a_{i+1} of α**: low positions of N ↔ leading digits of α; high positions ↔ trailing digits.
+
+**2.2 The characteristic function.** Fix θ ∈ ℝ, f(d) := e(θ·[d < b/2]), μ := (1 + e(θ))/2 (|μ| ≤ 1), and
+φ(t) := (1/b)Σ_{d<b} f(d)e(−dt), φ₁(t) := (1/b)Σ_{d<b}e(−dt). Note φ(0) = μ (b/2 digits are < b/2) and φ₁(0) = 1.
+For e ∈ {2,3} let F_e(N) := ∏_{i<w_e} f(digit_i N). For n ∈ I_b, n^e < b^{w_e} and digit_i(n^e), i < w_e, are the
+digits listed by `Nat.digits`, so e(θS(n)) = F₂(n²)F₃(n³). By Lemma 2.1,
+
+  χ(θ) := E_{n∈A_b} e(θS(n)) = Σ_{h₂<b^{w₂}} Σ_{h₃<b^{w₃}} F̂₂(h₂)F̂₃(h₃)·Z(h),
+  Z(h) := E_{n∈A_b} e(α₂n² + α₃n³), α_e := h_e/b^{w_e},  F̂_e(h_e) = ∏_{i<w_e} φ(bⁱα_e).
+
+(The sum is finite and exact; no smoothing.)
+
+**2.3 The model.** Fix an integer D (D = 705 from §7 on) with 4D < b and 2D ≤ w₂. For e ∈ {2,3} the *edge* positions
+are 𝓔_e := [0, D) ∪ [w_e − D, w_e) and the *middle* positions 𝓜_e := [D, w_e − D); #𝓔₂ + #𝓔₃ = 4D and
+#𝓜₂ + #𝓜₃ = w₂ + w₃ − 4D = b − 4D =: M′ (even). Let S_edge(n) := Σ_e Σ_{i∈𝓔_e}[digit_i(n^e) < b/2] ∈ [0, 4D]. On
+the product space A_b × {0,1}^{M′} with the uniform measure let S_mod(n, ε) := S_edge(n) + Σ_l ε_l. Then
+S_edge and Y := Σε_l ~ Bin(M′, 1/2) are independent and
+
+  χ_mod(θ) := E e(θS_mod) = μ^{M′}·E_{n∈A_b} e(θS_edge(n)) = Σ_h F̂₂^m(h₂)F̂₃^m(h₃)Z(h),
+  F̂_e^m(h_e) := ∏_{i∈𝓔_e} φ(bⁱα_e)·∏_{i∈𝓜_e} μφ₁(bⁱα_e),
+
+the last identity by Lemma 2.1 applied to F_e^m(N) := ∏_{i∈𝓔_e} f(digit_i N)·∏_{i∈𝓜_e} μ (whose middle local
+functions are the constant μ, with transform μφ₁), since μ^{M′}e(θS_edge(n)) = F₂^m(n²)F₃^m(n³).
+
+**Goal of §§3–7:** sup_θ |χ(θ) − χ_mod(θ)| ≤ E_tot = O((log b)^{O(1)}b^{−2}) (Proposition 7.3).
+
+---
+
+## 3. Local factors
+
+**Lemma 3.1 (envelope).** Let g(a) := min(1, 1/min(a, b−1−a)) for a ∈ {0,…,b−1} (1/0 := ∞) and
+G := Σ_a g(a). If t ∈ [a/b, (a+1)/b) (mod 1) then |φ(t)| ≤ g(a) and |μφ₁(t)| ≤ g(a). Moreover
+1 ≤ G ≤ 2 ln b + 4. Consequently |F̂_e(h)|, |F̂_e^m(h)| ≤ Γ_e(h) := ∏_{j=1}^{w_e} g(a_j(h)).
+
+*Proof.* |φ| ≤ 1 and |φ₁| ≤ 1 trivially. φ(t) = (1/b)[e(θ)Σ_{d<b/2}e(−dt) + Σ_{b/2≤d<b}e(−dt)] and each geometric
+sum of consecutive terms has modulus |sin(πt·b/2)/sin(πt)| ≤ 1/|sin πt| ≤ 1/(2‖t‖); so |φ(t)| ≤ 1/(b‖t‖);
+|φ₁(t)| = |sin(πbt)|/(b|sin πt|) ≤ 1/(2b‖t‖). If a ≤ b/2 − 1 then t ∈ [a/b, 1/2) and ‖t‖ ≥ a/b; if a ≥ b/2 then
+1 − t > (b−1−a)/b and ‖t‖ ≥ (b−1−a)/b. So ‖t‖ ≥ min(a, b−1−a)/b and both bounds give ≤ 1/min(a, b−1−a).
+G = 2Σ_{j=0}^{b/2−1} min(1, 1/j) = 2(1 + H_{b/2−1}) ≤ 2(2 + ln(b/2)) ≤ 2 ln b + 4 (H_m ≤ 1 + ln m), and G ≥ g(0) = 1.
+The last claim: by §2 the factor at position i has its argument in [a_{i+1}/b, (a_{i+1}+1)/b). ∎
+
+**Lemma 3.2 (ρ).** Let b ≥ 64, ρ := 0.96. If ‖t‖ ≥ 1/(3b) then |φ(t)| ≤ ρ and |μφ₁(t)| ≤ ρ.
+
+*Proof.* By the proof of 3.1, |φ(t)| ≤ ψ(t) := (2/b)|sin(πbt/2)|/|sin πt|, and |φ₁(t)| = ψ(t)|cos(πbt/2)| ≤ ψ(t)
+(sin 2y = 2 sin y cos y). By symmetry and periodicity take t ∈ [1/(3b), 1/2], x := bt. If x ≥ 2: sin πt ≥ 2t on
+[0, 1/2], so ψ ≤ (2/b)/(2t) = 1/x ≤ 1/2. If 1/3 ≤ x ≤ 2: t ≤ 2/b ≤ 1/32, sin(πt) ≥ πt(1 − (πt)²/6) ≥ 0.998πt, so
+ψ ≤ (2/π)·sin(πx/2)/(0.998x). y ↦ sin(y)/y is decreasing on (0, π] (its derivative is cos y(y − tan y)/y² ≤ 0 on
+(0, π/2) and (y cos y − sin y)/y² < 0 on [π/2, π]), so sin(πx/2)/x ≤ 3 sin(π/6) = 1.5 and ψ ≤ 3/(0.998π) ≤ 0.9569. ∎
+(`check.py` §3: sup ψ on ‖t‖ ≥ 1/(3b) is 0.95497 at b = 64 and → 3/π = 0.95493.)
+
+**Lemma 3.3 (Lipschitz).** For real t: |φ(t) − μ| ≤ πb|t| and |μφ₁(t) − μ| ≤ πb|t|. Hence
+|φ(t) − μφ₁(t)| ≤ 2πb‖t‖ (apply it to the representative of t mod 1 in [−1/2, 1/2]).
+
+*Proof.* φ(t) − φ(0) = (1/b)Σ_d f(d)(e(−dt) − 1), |e(−dt) − 1| ≤ 2πd|t|, Σ_{d<b} d < b²/2. Same for μφ₁. ∎
+
+---
+
+## 4. An inverse theorem for cubic Weyl sums (proved here, explicit constants)
+
+All sums over "an interval [0, M)" are over the integers 0 ≤ m < M; M ≥ 1 is an integer throughout this section
+(a number of terms), as it is wherever the section is applied.
+
+**Lemma 4.1 (Vinogradov-type lemma).** Let β ∈ ℝ, H ≥ 1 an integer, 0 < η ≤ 1, 0 < ε ≤ η/16, H ≥ 64/η². If at
+least ηH integers h ∈ [1, H] satisfy ‖hβ‖ ≤ ε, then some integer 1 ≤ q ≤ 8/η has ‖qβ‖ ≤ 8qε/(ηH) ≤ 64ε/(η²H).
+
+*Proof.* Let Q₁ := ⌊8/η⌋ ≥ 8. Dirichlet: of the Q₁ + 2 numbers {jβ} (0 ≤ j ≤ Q₁) and 1 in [0, 1], two lie in one of
+the Q₁ + 1 closed intervals [i/(Q₁+1), (i+1)/(Q₁+1)]; their difference gives 1 ≤ q ≤ Q₁ with ‖qβ‖ ≤ 1/(Q₁+1) < η/8
+(Q₁ + 1 > 8/η). Write qβ = a + ν, a ∈ ℤ, |ν| = ‖qβ‖ < η/8. If ν = 0 we are done. Otherwise split [1, H] into the q residue classes mod q; in class j the
+elements are h = j + qu with u in a set T_j of consecutive integers, Σ_j #T_j = H, and hβ ≡ jβ + uν (mod 1). The real
+numbers c_j + uν (u ∈ T_j) lie in a real interval of length λ_j ≤ |ν|·#T_j. The integers m whose window
+[m − ε, m + ε] meets that interval number ≤ λ_j + 2ε + 1 ≤ λ_j + 2, and for each such m at most 2ε/|ν| + 1 values u
+have c_j + uν ∈ [m − ε, m + ε]. So the number of good h is ≤ Σ_j(λ_j + 2)(2ε/|ν| + 1) ≤ (|ν|H + 2q)(2ε/|ν| + 1)
+= 2εH + |ν|H + 4qε/|ν| + 2q. Here 2ε ≤ η/8, |ν| < η/8 and 2q ≤ 16/η ≤ ηH/4. If 4qε/|ν| < ηH/2 the total would be
+< ηH. Hence |ν| ≤ 8qε/(ηH), and q ≤ 8/η gives the second form. ∎
+
+**Lemma 4.2 (van der Corput).** For real P and S = Σ_{0≤m<M} e(P(m)):
+|S|² ≤ M + 2Σ_{h=1}^{M−1}|S_h|, S_h := Σ_{0≤m<M−h} e(P(m+h) − P(m)).
+
+*Proof.* C6 `PROOF.md` Lemma 3.3: expand |S|², group by h = m′ − m; ±h are conjugate. ∎
+
+**Lemma 4.3 (Abel summation).** For complex x₀,…,x_{n−1}, y₀,…,y_{n−1} with |y_{n−1}| ≤ 1:
+|Σ x_u y_u| ≤ max_{1≤U≤n}|Σ_{u<U} x_u|·(1 + Σ_{u<n−1}|y_{u+1} − y_u|).
+
+*Proof.* Σ_{u<n} x_u y_u = X_n y_{n−1} − Σ_{u=0}^{n−2} X_{u+1}(y_{u+1} − y_u), X_U := Σ_{u<U} x_u. ∎
+
+**Proposition 4.4 (W2).** Let P(m) = γ₂m² + γ₁m + γ₀ (real), 0 < δ ≤ 1, |Σ_{0≤m<M} e(P(m))| ≥ δM. Then there is
+an integer 1 ≤ q ≤ 64δ^{−2} with ‖qγ₂‖ ≤ 2²³δ^{−8}M^{−2} and ‖qγ₁‖ ≤ 2²³δ^{−8}M^{−1}.
+
+*Proof.* If M < 1025δ^{−4}, q = 1 works: 2²³δ^{−8}M^{−2} > 2²³/1025² > 1/2 and 2²³δ^{−8}M^{−1} > 2²³/1025 > 1/2.
+Let M ≥ 1025δ^{−4}. P(m+h) − P(m) = 2γ₂h·m + const, so |S_h| ≤ min(M − h, 1/(2‖2γ₂h‖)) (geometric sum,
+|sin πx| ≥ 2‖x‖). Let 𝒢 := {1 ≤ h ≤ M − 1 : |S_h| ≥ δ²M/8}. Lemma 4.2: δ²M² ≤ M + 2(M−1)δ²M/8 + 2M·#𝒢, so
+#𝒢 ≥ (3δ²M/4 − 1)/2 ≥ δ²M/4 (as δ²M ≥ 4). For h ∈ 𝒢, ‖2γ₂h‖ ≤ 4/(δ²M). Apply Lemma 4.1 with β = 2γ₂,
+H = M − 1, η = δ²/4 (#𝒢 ≥ ηH), ε = 4δ^{−2}M^{−1}: ε ≤ η/16 ⟺ M ≥ 256δ^{−4}, and H ≥ 64/η² = 1024δ^{−4} hold.
+So some q₁ ≤ 32δ^{−2} has ‖2q₁γ₂‖ ≤ 64ε/(η²H) = 4096δ^{−6}/(M(M−1)) ≤ 8192δ^{−6}M^{−2}. Put q := 2q₁ ≤ 64δ^{−2}.
+For the linear coefficient write qγ₂ = a + ν, a ∈ ℤ, |ν| ≤ 8192δ^{−6}M^{−2}. For v ∈ [0, q) and m = qu + v,
+γ₂(m² − v²) = γ₂·qu(qu + 2v) = (a + ν)u(qu + 2v) ≡ ν(m² − v²)/q (mod 1). So on the class v, P(m) ≡ c_v + γ₁m +
+(ν/q)m² (mod 1). Lemma 4.3 with x_u = e(γ₁(qu + v)), y_u = e((ν/q)(qu+v)²), whose total variation is ≤
+2π(|ν|/q)Σ_u((q(u+1)+v)² − (qu+v)²) ≤ 2π|ν|M²/q, and |Σ_{u<U} x_u| ≤ 1/(2‖qγ₁‖), gives
+δM ≤ Σ_v (1 + 2π|ν|M²/q)/(2‖qγ₁‖) = (q + 2π|ν|M²)/(2‖qγ₁‖). Hence
+‖qγ₁‖ ≤ (64δ^{−2} + 2π·8192δ^{−6})/(2δM) ≤ 25768δ^{−7}M^{−1} ≤ 2²³δ^{−8}M^{−1}; also 8192δ^{−6} ≤ 2²³δ^{−8}. ∎
+
+**Proposition 4.5 (W3: inverse theorem, degree 3).** Let P(m) = γ₃m³ + γ₂m² + γ₁m + γ₀ (real), 0 < δ ≤ 1 and
+|Σ_{0≤m<M} e(P(m))| ≥ δM. Then there is an integer 1 ≤ Q ≤ 2²⁴⁰δ^{−78} with
+
+  ‖Qγ₃‖ ≤ 2⁷¹¹δ^{−232}M^{−3}  and  ‖Qγ₂‖ ≤ 2⁷¹¹δ^{−232}M^{−2}.
+
+*Proof.* If M < 2³⁵δ^{−12}, Q = 1 works (2⁷¹¹δ^{−232}M^{−3} > 2⁷¹¹·2^{−105}δ^{−196} > 1/2, and likewise for M^{−2}).
+Let M ≥ 2³⁵δ^{−12}; then M ≥ 4δ^{−2}, M² ≥ 2⁶⁵δ^{−22}, M − 1 ≥ 2³⁴δ^{−12} and M ≥ 2.
+
+*Step 1 (differencing).* Δ_hP(m) := P(m+h) − P(m) = 3γ₃h·m² + (3γ₃h² + 2γ₂h)m + const. With S_h as in Lemma 4.2
+and 𝒢 := {1 ≤ h ≤ M−1 : |S_h| ≥ δ²M/8}, as in 4.4, #𝒢 ≥ δ²M/4. For h ∈ 𝒢 put M_h := M − h ≥ |S_h| ≥ δ²M/8
+and δ_h := |S_h|/M_h ∈ (0, 1]. Proposition 4.4 for Δ_hP on [0, M_h): some q_h ≤ 64δ_h^{−2} = 64M_h²/|S_h|² ≤
+4096δ^{−4} has ‖q_h·3γ₃h‖ ≤ 2²³δ_h^{−8}M_h^{−2} = 2²³M_h⁶/|S_h|⁸ ≤ 2²³M⁶(8/(δ²M))⁸ = 2⁴⁷δ^{−16}M^{−2}.
+
+*Step 2 (pigeonhole and Lemma 4.1).* Some value q₀ ≤ 4096δ^{−4} is taken by q_h for ≥ #𝒢/(4096δ^{−4}) ≥ δ⁶M/2¹⁴
+values h ∈ 𝒢. Lemma 4.1 with β = 3q₀γ₃, H = M − 1, η = δ⁶/2¹⁴, ε = 2⁴⁷δ^{−16}M^{−2} (ε ≤ η/16 ⟺
+M² ≥ 2⁶⁵δ^{−22}; H ≥ 64/η² = 2³⁴δ^{−12}): some q₁ ≤ 8/η = 2¹⁷δ^{−6} has ‖3q₀q₁γ₃‖ ≤ 64ε/(η²H) ≤
+2⁶·2⁴⁷δ^{−16}M^{−2}·2²⁸δ^{−12}·2M^{−1} = 2⁸²δ^{−28}M^{−3}. Put q′ := 3q₀q₁ ≤ 3·2¹²·2¹⁷δ^{−10} < 2³¹δ^{−10}.
+
+*Step 3 (removing the cubic term).* Write q′γ₃ = a + ν, a ∈ ℤ, |ν| ≤ 2⁸²δ^{−28}M^{−3}. For v ∈ [0, q′) and
+m = q′u + v: γ₃(m³ − v³) = γ₃q′u(m² + mv + v²) = (a + ν)u(m² + mv + v²) ≡ ν(m³ − v³)/q′ (mod 1). So on the class v,
+P(m) ≡ c_v + (ν/q′)m³ + p_v(u) with p_v(u) := γ₂(q′u + v)² + γ₁(q′u + v) = γ₂q′²u² + q′(2γ₂v + γ₁)u + γ₂v² + γ₁v.
+Lemma 4.3 (y_u = e((ν/q′)m³), total variation ≤ 2π|ν|M³/q′) and summing over the q′ classes:
+δM ≤ (q′ + 2π|ν|M³)·Π, Π := max_{v, 1≤U≤U_v}|Σ_{0≤u<U} e(p_v(u))| (U_v = size of class v ≤ M). As
+q′ + 2π·2⁸²δ^{−28} ≤ 2⁸⁶δ^{−28}, Π ≥ 2^{−86}δ²⁹M. Fix v, U attaining Π.
+
+*Step 4 (the quadratic coefficient).* Proposition 4.4 for p_v on [0, U) with δ₁ := Π/U: some q₂ ≤ 64δ₁^{−2} =
+64U²/Π² ≤ 64M²/Π² ≤ 2¹⁷⁸δ^{−58} has ‖q₂q′²γ₂‖ ≤ 2²³δ₁^{−8}U^{−2} = 2²³U⁶/Π⁸ ≤ 2²³M⁶/Π⁸ ≤ 2²³·2⁶⁸⁸δ^{−232}M^{−2}.
+Put Q := q₂q′² ≤ 2¹⁷⁸δ^{−58}·2⁶²δ^{−20} = 2²⁴⁰δ^{−78}. Then ‖Qγ₂‖ ≤ 2⁷¹¹δ^{−232}M^{−2} and
+‖Qγ₃‖ ≤ q₂q′·‖q′γ₃‖ ≤ 2¹⁷⁸δ^{−58}·2³¹δ^{−10}·2⁸²δ^{−28}M^{−3} = 2²⁹¹δ^{−96}M^{−3} ≤ 2⁷¹¹δ^{−232}M^{−3}. ∎
+
+(Remarks. This is the degree-3 case of the "quantitative Weyl" inverse theorem, cf. B. Green and T. Tao, *The
+quantitative behaviour of polynomial orbits on nilmanifolds*, Ann. of Math. 175 (2012), Proposition 4.3, whose
+constants are not explicit; it is **not** used — the proof above is complete. No divisor bound enters: Lemma 4.1
+replaces the grouping by products h₁h₂ of the classical Weyl inequality, whose τ(m) ≤ M^ε loss would be fatal here.
+`check.py` §4 tests Lemma 4.1 on random instances, Lemma 4.2, the main case of 4.4 with the intermediate constants
+8192δ^{−6}, 25768δ^{−7} at M = 20000, the class identities of Steps 3/4.4 in exact rationals, Lemma 4.3, and the
+exponent arithmetic of 4.5 (§9). The constants of 4.5 themselves cannot be tested at reachable M.)
+
+---
+
+## 5. Fourier mass on arcs
+
+For w ≥ 1, Q ≥ 1, V ≥ 0 let 𝒜(w, Q, V) := {h ∈ [0, b^w) : ‖h/b^w − r‖ ≤ V b^{−w} for some rational r with
+denominator ≤ Q}, p := ⌈log_b(2Q²)⌉, s := ⌈log_b(2V + 1)⌉. Digits a_j = a_j(h) as in §2.
+
+**Lemma 5.1 (arc mass).** (a) If p + s ≤ w and ω ≥ 0 satisfies ω(h) ≤ ∏_{j=1}^{p} g(a_j)·∏_{j=w−s+1}^{w} g(a_j)
+for all h, then Σ_{h∈𝒜} ω(h) ≤ 4G^{p+s}. (b) In all cases Σ_{h∈𝒜} Γ(h) ≤ 4G^{p+s}, Γ(h) := ∏_{j=1}^w g(a_j).
+
+*Proof.* (a) Group h ∈ 𝒜 by the prefix π = (a₁,…,a_p). Then α = h/b^w lies in the arc C_π = [π/b^p, (π+1)/b^p) of
+ℝ/ℤ (π read as an integer), and some rational r with denominator ≤ Q lies in the arc C_π⁺ obtained by widening C_π by
+Vb^{−w} on both sides, of length b^{−p} + 2Vb^{−w} ≤ b^{−p} + b^{s−w} ≤ 2b^{−p} ≤ Q^{−2} (2V < b^s, p + s ≤ w,
+b^p ≥ 2Q²). Distinct rationals with denominators ≤ Q are at circle distance ≥ 1/Q² (‖a/q − a′/q′‖ ≥ 1/(qq′) when
+nonzero), so C_π⁺ contains at most 2 of them. For each such r the α with ‖α − r‖ ≤ Vb^{−w} form an arc of length
+2Vb^{−w} < b^{s−w}, which meets at most 2 of the arcs [cb^{s−w}, (c+1)b^{s−w}); such an arc fixes (a₁,…,a_{w−s}).
+So the h ∈ 𝒜 with prefix π have (a₁,…,a_{w−s}) among ≤ 4 strings, each beginning with π (w − s ≥ p), and
+(a_{w−s+1},…,a_w) arbitrary. Hence Σ_{h∈𝒜, prefix π} ω(h) ≤ 4∏_{j≤p}g(π_j)·Σ_{a_{w−s+1},…,a_w}∏_{j>w−s} g(a_j)
+= 4∏_{j≤p}g(π_j)G^s; summing over π gives 4G^pG^s.
+(b) If p + s ≤ w, apply (a) to ω = Γ (g ≤ 1). Otherwise Σ_h Γ(h) = G^w ≤ G^{p+s} (G ≥ 1). ∎
+
+(`check.py` §5: brute force over all h for 8 cases with b = 4, 8, 16, including the "≤ 4 strings per prefix" claim.)
+
+---
+
+## 6. From a large sum over A_b to arcs; dyadic and non-dyadic rationals
+
+For T ≥ 1 put Q_T := 2²⁴⁰b³T⁷⁸ and V_T := 2⁷¹⁹b⁴T²³², and 𝒜_e(T) := 𝒜(w_e, Q_T, V_T).
+
+**Lemma 6.1 (transfer).** Let b ≥ 64 and T ≥ 1. If |Z(h)| ≥ 1/T, then for e = 2, 3 there is a rational r_e with
+denominator ≤ Q_T and ‖α_e − r_e‖ ≤ V_T b^{−w_e}. In particular h₂ ∈ 𝒜₂(T) and h₃ ∈ 𝒜₃(T).
+
+*Proof.* |A_b|·|Z(h)| ≤ Σ_{r∈R}|Σ_{n∈A_r} e(α₂n² + α₃n³)|, so some r has |Σ_{n∈A_r}| ≥ M_r/T (else the total is
+< |A_b|/T). By Lemma 1.2, n = n₁ + (b−1)m, 0 ≤ m < M := M_r, n₁ := n₁(r), and α₂n² + α₃n³ = P(m) with
+γ₃ = (b−1)³α₃, γ₂ = (b−1)²(α₂ + 3n₁α₃). Proposition 4.5 with δ = 1/T: some 1 ≤ Q ≤ 2²⁴⁰T⁷⁸ has ‖Qγ_j‖ ≤ EM^{−j}
+(j = 2, 3), E := 2⁷¹¹T²³². Put Q′ := Q(b−1)³ ≤ Q_T. Then ‖Q′α₃‖ = ‖Qγ₃‖ ≤ EM^{−3}, and from
+Q′α₂ = (b−1)·Qγ₂ − 3n₁·Qγ₃: ‖Q′α₂‖ ≤ (b−1)EM^{−2} + 3n₁EM^{−3} ≤ bEM^{−2} + 12bEM^{−2} = 13bEM^{−2}
+(n₁ < 4bM). Let a_e be the integer nearest Q′α_e and r_e := a_e/Q′ (denominator | Q′). Then ‖α_e − r_e‖ ≤
+|α_e − r_e| = ‖Q′α_e‖/Q′, so ‖α₃ − r₃‖ ≤ EM^{−3} ≤ 64b⁴E·b^{−w₃} and ‖α₂ − r₂‖ ≤ 13bE·M^{−2} ≤ 208b⁴E·b^{−w₂}
+(Lemma 1.2). 208b⁴E ≤ 2⁸b⁴·2⁷¹¹T²³² = V_T. ∎
+
+**Lemma 6.2 (dyadic / non-dyadic).** Let b = 2ᵏ, K ≥ 1, r rational with denominator q ≤ b^K.
+(a) If q is a power of 2, then bⁱr ∈ ℤ for all i ≥ K.
+(b) Otherwise ‖bⁱr‖ ≥ b^{−K} for all i ≥ K, and among any K + 1 consecutive integers i ≥ K there is one with
+‖bⁱr‖ ≥ 1/(2b).
+
+*Proof.* (a) q = 2^v ≤ 2^{kK} divides b^K. (b) q = 2^v q₀ with q₀ ≥ 3 odd and v ≤ kK. For i ≥ K, 2^v | bⁱ and
+bⁱr = a′/q₀ with gcd(a′, q₀) = 1 (bⁱ/2^v is a power of 2, prime to q₀), so ‖bⁱr‖ ≥ 1/q₀ ≥ b^{−K}. If
+‖bⁱr‖ < 1/(2b), say bⁱr = m + y with |y| < 1/(2b), then b^{i+1}r = bm + by with |by| < 1/2, so
+‖b^{i+1}r‖ = b‖bⁱr‖. If i, …, i + K all had ‖·‖ < 1/(2b), then ‖b^{i+K}r‖ = b^K‖bⁱr‖ ≥ 1, impossible. ∎
+(`check.py` §6: all non-dyadic r with denominator ≤ b^K for (b, K) = (4,1), (4,2), (8,1), (8,2), (16,1), (16,2), and
+a sample for (64, 1).)
+
+---
+
+## 7. The comparison χ − χ_mod
+
+From now on **k ≥ 720** (so b ≥ 2⁷²⁰), D := 705, K₁ := 238, K₂ := 701. Then:
+- Q_{b³} = 2²⁴⁰b²³⁷ ≤ b²³⁸ = b^{K₁} and V_{b³} = 2⁷¹⁹b⁷⁰⁰ ≤ b⁷⁰¹ = b^{K₂};
+- for T = b³: p = ⌈log_b(2Q²)⌉ ≤ 477 ≤ D and s = ⌈log_b(2V + 1)⌉ ≤ 702 ≤ D;
+- for every T ≥ 1: p_T + s_T ≤ log_b(2Q_T²) + log_b(2V_T + 1) + 2 ≤ log_b(2⁴⁸¹b⁶T¹⁵⁶) + log_b(2⁷²¹b⁴T²³²) + 2
+  = 12 + 1202/k + 388·log_b T ≤ 14 + 388·log_b T (2V + 1 ≤ 3V as V ≥ 1);
+- w₂ ≥ 2L − 1 ≥ (2b − 7)/5 ≥ 2D + 477 + 702, so 2D ≤ w_e and p + s ≤ w_e − 2D for T = b³.
+
+Write Δ(h) := F̂₂(h₂)F̂₃(h₃) − F̂₂^m(h₂)F̂₃^m(h₃), so χ − χ_mod = Σ_h Δ(h)Z(h). By Lemma 3.1, |Δ(h)| ≤ 2Γ₂(h₂)Γ₃(h₃).
+
+**7.1 Small sums.** Let T_j := b³2^j and 𝓗_j := {h : 1/T_{j+1} ≤ |Z(h)| < 1/T_j}, j ≥ 0. Every h with
+0 < |Z(h)| < b^{−3} lies in exactly one 𝓗_j. By Lemma 6.1 (T = T_{j+1}) 𝓗_j ⊂ 𝒜₂(T_{j+1}) × 𝒜₃(T_{j+1}), so by
+Lemma 5.1(b)
+
+  Σ_{h∈𝓗_j}|Δ(h)Z(h)| ≤ (2/T_j)·(4G^{p+s})² ≤ 32G^{28}·G^{776 log_b T_{j+1}}/T_j = 32G^{28}T_{j+1}^{κ}/T_j,
+  κ := 776 ln G/ln b.
+
+(*Range of T.* Proposition 4.5, hence Lemma 6.1, holds for every T ≥ 1. When T is so large that the arcs are no longer
+informative, i.e. p_T + s_T > w_e (roughly T > b^{w_e/388}), Lemma 5.1(b) falls back on the total L¹ bound
+Σ_h Γ_e = G^{w_e} ≤ G^{p_T+s_T}; the displayed bound covers both regimes, so no separate treatment is needed.)
+
+**(B2)** κ ≤ 1/3. Then the term is ≤ 32G²⁸·2^{1/3}T_j^{−2/3} ≤ 64G²⁸b^{−2}2^{−2j/3}, and
+Σ_j ≤ 64G²⁸b^{−2}/(1 − 2^{−2/3}) ≤ 174G²⁸b^{−2} =: E_small.
+
+**7.2 Large sums.** Let 𝓗_big := {h : |Z(h)| ≥ b^{−3}}. For h ∈ 𝓗_big Lemma 6.1 (T = b³) gives, for each e, a rational
+r_e with denominator ≤ b^{K₁} and ‖α_e − r_e‖ ≤ b^{K₂−w_e}. Fix e and drop it from the notation (α, w, r, 𝓔, 𝓜).
+Both F̂ and F̂^m equal ∏_{i∈𝓔}φ(bⁱα) times a middle product, ∏_{i∈𝓜}φ(bⁱα) resp. ∏_{i∈𝓜}μφ₁(bⁱα), all factors of
+modulus ≤ 1; with Γ^edge(h) := ∏_{i∈𝓔} g(a_{i+1}(h)), Lemma 3.1 gives |F̂|, |F̂^m| ≤ Γ^edge. We show
+|F̂ − F̂^m| ≤ η·Γ^edge with η := max(2πb^{−3}, 2ρ^{N_ρ}), N_ρ := ⌊(2L − 1 − 2D)/(K₁ + 1)⌋, ρ = 0.96.
+
+*Dyadic r.* For i ∈ 𝓜, i ≥ D ≥ K₁, so bⁱr ∈ ℤ (Lemma 6.2(a)) and ‖bⁱα‖ = ‖bⁱ(α − r)‖ ≤ bⁱ‖α − r‖ ≤
+b^{i+K₂−w} ≤ b^{K₂−D−1} = b^{−5} (i ≤ w − D − 1). By Lemma 3.3 |φ(bⁱα) − μφ₁(bⁱα)| ≤ 2πb^{−4}. For complex numbers
+of modulus ≤ 1, |∏x_i − ∏y_i| ≤ Σ|x_i − y_i| (telescoping), so the two middle products differ by ≤ #𝓜·2πb^{−4}
+≤ 2πb^{−3}.
+
+*Non-dyadic r.* By Lemma 6.2(b) with K = K₁, every K₁ + 1 consecutive indices of 𝓜 (all ≥ K₁) contain an i with
+‖bⁱr‖ ≥ 1/(2b); for it ‖bⁱα‖ ≥ 1/(2b) − b^{−5} ≥ 1/(3b), so both middle factors at i have modulus ≤ ρ (Lemma 3.2).
+𝓜 contains ⌊#𝓜/(K₁+1)⌋ ≥ N_ρ disjoint such blocks, so each middle product has modulus ≤ ρ^{N_ρ} and they differ by
+≤ 2ρ^{N_ρ}.
+
+Hence, as |F̂₂F̂₃ − F̂₂^mF̂₃^m| ≤ |F̂₂ − F̂₂^m||F̂₃| + |F̂₂^m||F̂₃ − F̂₃^m|, |Δ(h)| ≤ 2ηΓ₂^edge(h₂)Γ₃^edge(h₃) for
+h ∈ 𝓗_big, and 𝓗_big ⊂ 𝒜₂(b³) × 𝒜₃(b³). For T = b³ the edge envelope satisfies the hypothesis of Lemma 5.1(a)
+(p ≤ D, s ≤ D, p + s ≤ w_e, g ≤ 1: the prefix digits a₁..a_p belong to positions 0..p−1 ⊂ [0, D) and the suffix digits
+to positions ⊂ [w − D, w)). With |Z| ≤ 1:
+
+  Σ_{h∈𝓗_big}|Δ(h)Z(h)| ≤ 2η(4G^{477+702})² = 32ηG^{2358} =: E_big.
+
+**Proposition 7.3.** For k ≥ 720 with 4 ∤ k and (B2): sup_θ|χ(θ) − χ_mod(θ)| ≤ E_tot := E_small + E_big, with
+G ≤ 2 ln b + 4. (Every h with Z(h) ≠ 0 is in 𝓗_big or in one 𝓗_j; h with Z(h) = 0 contribute nothing.) ∎
+
+---
+
+## 8. Fourier inversion and the binomial
+
+**Lemma 8.1 (Wallis).** c_m := C(2m, m)4^{−m} > 1/√(π(m + 1/2)) for m ≥ 1.
+
+*Proof.* c_m = ∏_{n≤m}(2n−1)/(2n), so u_m := c_m²(2m+1) = 1/W_m with W_m := ∏_{n≤m}(2n)²/((2n−1)(2n+1)) (use
+∏_{n≤m}(2n−1)(2n+1) = (∏_{n≤m}(2n−1))²(2m+1)). Every factor of W_m exceeds 1, and W_m → π/2 (Wallis' product,
+J. Wallis, *Arithmetica infinitorum* (1656); e.g. Whittaker–Watson, *A Course of Modern Analysis*, §12.42). So
+W_m < π/2 and c_m² > 2/(π(2m+1)). ∎
+
+**Lemma 8.2.** For even M′ = 2m and an integer x with 2|x| ≤ m: C(M′, m + x) ≥ C(M′, m)(1 − 4x²/M′).
+
+*Proof.* By symmetry x ≥ 0. C(2m, m+x)/C(2m, m) = ∏_{i=1}^{x}(m − i + 1)/(m + i) ≥ ((m − x)/(m + x))^x ≥
+(1 − 2x/m)^x ≥ 1 − 2x²/m (Bernoulli, 2x/m ≤ 1). ∎ (`check.py` §7.2/§8 checks 8.1 for m ≤ 20000 and 8.2 for
+M′ ≤ 4000, |x| ≤ 12, and the telescoping inequality of §7.2.)
+
+**Proof of the theorem.** S and S_mod are integer-valued, so P(S = b/2) = ∫₀¹χ(θ)e(−θb/2)dθ and
+P(S_mod = b/2) = ∫₀¹χ_mod(θ)e(−θb/2)dθ; hence |P(S = b/2) − P(S_mod = b/2)| ≤ E_tot (Proposition 7.3). By the
+independence in 2.3, P(S_mod = b/2) = Σ_{j=0}^{4D} P(S_edge = j)·P(Y = M′/2 + (2D − j)) with |2D − j| ≤ 2D ≤ M′/4, so
+by Lemmas 8.1–8.2
+
+  P(S_mod = b/2) ≥ c_{M′/2}(1 − 16D²/M′) ≥ √(2/(π(b+1)))·(1 − 16D²/(b − 4D)).
+
+(The joint law of the 4D edge digits on A_b is arbitrary; it only moves the binomial target by ≤ 2D.) Therefore
+
+  P_{n∈A_b}(S(n) = b/2) ≥ √(2/(π(b+1)))·(1 − 16D²/(b − 4D)) − E_small − E_big.
+
+**(B3)** The right side is ≥ c/√b with c = 0.79. Under (B1) k ≥ 720, (B2), (B3) the theorem follows:
+#{n ∈ A_b : S(n) = b/2} = |A_b|·P(S = b/2) ≥ c|A_b|/√b. ∎
+
+*Remark (matching upper bound, not needed).* v_m := c_m²·m is increasing (v_{m+1}/v_m = (2m+1)²/(4m(m+1)) > 1) with
+limit 1/π (Wallis), so c_m < 1/√(πm) and every P(Y = j) ≤ c_{M′/2} < √(2/(πM′)); hence
+P(S = b/2) ≤ √(2/(π(b − 4D))) + E_tot and P(S = b/2)·√(πb/2) → 1.
+
+---
+
+## 9. The constants and B
+
+Conditions, all explicit in k (b = 2ᵏ, G ≤ G_b := 2k ln 2 + 4, D = 705, K₁ = 238, ρ = 0.96, L ≥ (b−1)/5):
+- (B1) k ≥ 720, 4 ∤ k (gives b ≥ 64, Lemma 1.2's β_{t+1} ≥ 8b, and the bookkeeping at the head of §7);
+- (B2) κ = 776 ln G_b/(k ln 2) ≤ 1/3;
+- (B3) √(2/(π(b+1)))(1 − 16D²/(b − 4D)) − 174G_b²⁸b^{−2} − 32G_b²³⁵⁸·max(2πb^{−3}, 2ρ^{N_ρ}) ≥ 0.79/√b,
+  N_ρ ≥ ((2b − 7)/5 − 2D)/239 − 1.
+
+**(B2) holds for every k ≥ 36369.** (B2) reads Φ(k) := k ln 2 − 2328·ln(2k ln 2 + 4) ≥ 0. Its derivative is
+ln 2 − 2328·2 ln 2/(2k ln 2 + 4) ≥ ln 2 − 2328/k > 0 for k ≥ 3359, so Φ increases there, and Φ(36369) = 1.05 > 0
+(k ln 2 = 25209.07, G_b = 50422.14, ln G_b = 10.82819, 2328 ln G_b = 25208.02). (Φ(36367) = −0.20, and 36368 is a
+multiple of 4: 36369 is the least admissible k for this argument.)
+
+**(B3) follows from (B1) and (B2).** By (B2), G_b ≤ b^{1/2328}. For b ≥ 2⁷²⁰, N_ρ ≥ ((2b − 7)/5 − 1410)/239 − 1 ≥
+b/1000, so ρ^{N_ρ} ≤ exp(−0.04·b/1000) ≤ b^{−3} (−ln 0.96 > 0.04), and η = 2πb^{−3}. Then
+√b·E_small = 174·G_b²⁸·b^{−3/2} ≤ 174·b^{−3/2+28/2328} and √b·E_big = 64π·G_b²³⁵⁸·b^{−5/2} ≤ 64π·b^{−5/2+2358/2328};
+both exponents are below −1.48, so the two together are below 400·b^{−1.48} < 10^{−300}. And
+√b·√(2/(π(b+1)))·(1 − 16D²/(b − 4D)) ≥ √(2/π)·(1 − 1/(2b))·(1 − 2²⁴/b) > 0.7978 (16D² = 7,952,400 < 2²³,
+b − 4D ≥ b/2, √(2/π) = 0.79788…). So the left side of (B3) times √b exceeds 0.7978 − 10^{−300} > 0.79.
+
+Hence the theorem holds for every k ≥ 36369 with 4 ∤ k: **B = 2^{36369}, effective, astronomically large** (nothing
+here tries to make it small: the exponents 78 and 232 of Proposition 4.5 drive it through (B2)). `check.py` §9
+evaluates the three conditions in floating-point logarithms for every k ≤ 400000 and at a few larger k, in
+agreement. As c ↑ √(2/π) only the last comparison changes (0.7978 against c), so every c < √(2/π) is admissible
+with a larger effective B.
+
+**Smallest cases.** Nothing is proved for k < k₀. `check.py` §10 (sampling n uniform on A_b) gives
+P(S = b/2)/√(2/(πb)) = 0.94–1.00 for b = 32, 64, 128, 512, and agreement with the model S_edge + Bin(b − 8, 1/2)
+(D = 2) within sampling error; conj10's B is free, so these do not matter for the statement.
+
+## Appendix: what is cited
+
+Only (1) Wallis' product W_m → π/2 (Lemma 8.1), classical; (2) Dirichlet's pigeonhole and finite Fourier inversion,
+proved in place. The inverse theorem (Proposition 4.5) is proved in §4; Green–Tao is mentioned for orientation only.
+Lemmas 1.1 and 4.2 are reproved from C6. No divisor bound, no Erdős–Turán, no smoothing, no Lean.
+
+
+===== DOCUMENT 4 ("C10S"; already refereed) =====
+# Theorem S: a local limit theorem for the digit sum of n² and n³ in base 2ᵏ
+
+Written 2026-12-07 (started 05:55 UTC). Extends `../C10/PROOF.md` (cited as **C10**, by lemma number) from the test
+function e(θ·[d < b/2]) to e(θd). Machine checks: `check.py` (run `nice -n 19 python3 -I -u check.py`, output
+`check_out.txt`, exit 0). Weak points: `NOTES.md`.
+
+**Revision of 2026-12-07 06:17 UTC** (the director, after the outside referee and the independent checker; the prover's text is
+`PROOF-v1.md`): in Lemma U (e) an equality sign corrected to ≤; six cosmetic corrections (a digit in 7.2′, a
+non-strict inequality in 8.3, the equivalence in 8.2, a cross-reference in 8.5, the remark on the constant 3/20, the
+scope sentence of §0). No statement changed.
+
+## 0. Statement
+
+Notation of C10: b = 2ᵏ, 4 ∤ k, L, I_b, A_b = {n ∈ I_b : (b − 1) | n² + n³} (C10 §0 (iii)), w₂ = ℓ_b(n²),
+w₃ = ℓ_b(n³) (constant on I_b, w₂ + w₃ = b, C10 Lemma 1.1), Z(h), e(x) = exp(2πix), ‖·‖. For n ∈ A_b,
+
+  Σ(n) := Σ_{i<w₂} digit_i(n²) + Σ_{i<w₃} digit_i(n³).
+
+U_N(x) := the probability that N independent digits uniform on {0,…,b−1} sum to x; c_N := N(b−1)/2,
+σ_N² := N(b² − 1)/12 (mean and variance of that sum). c_b = b(b − 1)/2. G_b := 2k ln 2 + 4 (C10's bound for G).
+
+**Theorem S.** Let b = 2ᵏ with k ≥ k₀ := 36369 and 4 ∤ k. Then
+
+  |P_{n∈A_b}(Σ(n) = b(b−1)/2) / ((b − 1)·U_b(b(b−1)/2)) − 1| ≤ ε(b) := 1.2·10⁷/b,
+
+and for **every** even b ≥ 64 (in particular every b = 2ᵏ ≥ 64)
+
+  √(6/(πb))·(1 − 1/b)(1 − 0.21/b) ≤ (b − 1)·U_b(b(b−1)/2) ≤ √(6/(πb))·(1 + 0.21/b).
+
+Hence, for k ≥ 36369, 4 ∤ k: P_{n∈A_b}(Σ(n) = b(b−1)/2) = √(6/(πb))·(1 + ϑ) with |ϑ| ≤ 1.21·10⁷/b.
+
+(i) (the comparison) For k ≥ 36369, 4 ∤ k: sup_{|θ|≤1/(2(b−1))} |χ(θ) − χ_mod(θ)| ≤ E_tot :=
+174G_b²⁸b^{−2} + 64πG_b²³⁵⁸b^{−3} ≤ 376·b^{−1.987}, with χ, χ_mod as in §2. (C10's E_tot, unchanged.)
+
+(ii) (off-centre) For k ≥ 36369, 4 ∤ k, every C with 0 ≤ C ≤ √(ln b)/5 and every s ∈ (b − 1)ℤ with
+|s − b(b−1)/2| ≤ C·b^{3/2}:
+
+  |P_{n∈A_b}(Σ(n) = s) / ((b − 1)·U_b(s)) − 1| ≤ 3.4·10⁴·(C + 1)/√b,
+
+and (b − 1)U_b(s) = √(6/(πb))·√((b−1)/(b+1))·(e^{−(s−c_b)²/(2σ_b²)} + r), |r| ≤ 0.21/b (Lemma U). A version with
+explicit dependence on every parameter, without the restriction on C, is (8.4) with (8.3).
+
+(iii) is a remark (§10), not a proof.
+
+Nothing is claimed for k < 36369, except the estimate of (b − 1)U_b above, which holds for every even b ≥ 64. The
+threshold is C10's (its condition (B2)); see §9 for why no new condition
+binds. The constant 1.2·10⁷ ≈ 1.5E² with E = 2820 the number of edge digits: it comes from treating the joint law
+of the edge digits as arbitrary.
+
+## 1. What is used from C10 unchanged
+
+- **Lemmas 1.1, 1.2** (I_b, A_b, lengths, M_r, n₁(r)): about n only; b ≥ 64, b mod 5 ≠ 1 hold (k ≥ 36369, 4 ∤ k).
+- **Lemma 2.1** (DFT of a digit-product function): stated for arbitrary f_i : {0,…,b−1} → ℂ.
+- **§4** (Lemmas 4.1–4.3, Propositions 4.4, 4.5): Weyl sums only, no f.
+- **Lemma 6.1** (transfer): b ≥ 64, T ≥ 1, |Z(h)| ≥ 1/T; Z does not involve f. Used with T = b³ and T = b³2^j.
+- **Lemma 6.2(a)** and the first assertion of **6.2(b)** (‖bⁱr‖ ≥ b^{−K} for i ≥ K): about rationals only.
+- **Lemma 3.2** in the special case θ_C10 = 0 (then C10's f ≡ 1, μ = 1, φ = φ₁): for b ≥ 64 and ‖u‖ ≥ 1/(3b),
+  |φ₁(u)| ≤ ρ := 0.96.
+- **The bookkeeping at the head of C10 §7** (k ≥ 720, D = 705, K₁ = 238, K₂ = 701, p ≤ 477, s ≤ 702 at T = b³,
+  p_T + s_T ≤ 14 + 388 log_b T, 2D ≤ w_e, p + s ≤ w_e − 2D): about b, Q_T, V_T only.
+- **The telescoping inequality** |∏x_i − ∏y_i| ≤ Σ|x_i − y_i| for |x_i|, |y_i| ≤ 1 (C10 §7.2).
+- **C10 §9** facts: (B2) G_b ≤ b^{1/2328} for k ≥ 36369; N_ρ ≥ b/1000 and ρ^{N_ρ} ≤ b^{−3} for k ≥ 720 (so C10's
+  η = 2πb^{−3}).
+
+Lemmas 3.1, 3.3, 5.1 and the second assertion of 6.2(b) are restated and proved below; §§7–8 are redone.
+
+## 2. The lattice, the characteristic function, the model
+
+**Lemma 2.0 (lattice).** For n ∈ A_b, Σ(n) ≡ 0 (mod b − 1).
+
+*Proof.* For N = Σ_i d_ibⁱ, b ≡ 1 (mod b−1) gives N ≡ Σ_i d_i; the digits at positions < w_e are all the digits of
+n^e (n^e < b^{w_e}); so Σ(n) ≡ n² + n³ ≡ 0 (mod b − 1) by the definition of A_b. ∎ (`check.py` §1: 2000 random
+n ∈ A_b for b = 32, 64, 128.)
+
+**The window.** χ(θ) := E_{n∈A_b} e(θΣ(n)). By Lemma 2.0, χ(θ + 1/(b−1)) = χ(θ), and for s ∈ (b − 1)ℤ the function
+θ ↦ χ(θ)e(−θs) has period 1/(b − 1). Σ is integer-valued, so for s ∈ (b − 1)ℤ, with W := [−1/(2(b−1)), 1/(2(b−1))],
+
+  P(Σ = s) = ∫_{−1/2}^{1/2} χ(θ)e(−θs)dθ = (b − 1)·∫_W χ(θ)e(−θs)dθ                                   (2.1)
+
+(an interval of length 1 is b − 1 periods; the endpoints of W have measure 0).
+
+**The test function.** Fix θ ∈ W. f(d) := e(θd), φ_θ(t) := (1/b)Σ_{d<b} f(d)e(−dt) = φ₁(t − θ) with
+φ₁(t) := (1/b)Σ_{d<b}e(−dt), |φ₁(u)| = |sin πbu|/(b|sin πu|) (u ∉ ℤ), and μ = μ(θ) := φ_θ(0) = φ₁(−θ), |μ| ≤ 1.
+φ_θ is 1-periodic. With F_e(N) := ∏_{i<w_e} f(digit_i N), e(θΣ(n)) = F₂(n²)F₃(n³), so by C10 Lemma 2.1, exactly as
+in C10 §2.2,
+
+  χ(θ) = Σ_{h₂<b^{w₂}}Σ_{h₃<b^{w₃}} F̂₂(h₂)F̂₃(h₃)Z(h),  F̂_e(h_e) = ∏_{i<w_e} φ_θ(bⁱα_e),  α_e = h_e/b^{w_e}.
+
+**The model.** D := 705, edge positions 𝓔_e := [0, D) ∪ [w_e − D, w_e), middle positions 𝓜_e := [D, w_e − D) (as
+C10 §2.3); E := #𝓔₂ + #𝓔₃ = 4D = 2820; M′ := #𝓜₂ + #𝓜₃ = b − E (even). Σ^edge(n) := Σ_eΣ_{i∈𝓔_e} digit_i(n^e)
+∈ [0, E(b−1)]. On A_b × {0,…,b−1}^{M′} with the uniform measure, Σ_mod(n, ε) := Σ^edge(n) + Y(ε), Y := Σ_l ε_l.
+Y is independent of n and has law U_{M′}; E e(θε_l) = μ(θ). Hence
+
+  χ_mod(θ) := E e(θΣ_mod) = μ^{M′}·E_n e(θΣ^edge(n)) = Σ_h F̂₂^m(h₂)F̂₃^m(h₃)Z(h),
+  F̂_e^m(h_e) := ∏_{i∈𝓔_e}φ_θ(bⁱα_e)·∏_{i∈𝓜_e}μφ₁(bⁱα_e),
+
+by C10 Lemma 2.1 applied to F_e^m(N) := ∏_{i∈𝓔_e}f(digit_i N)·∏_{i∈𝓜_e}μ (the constant local function μ has transform
+μφ₁), since μ^{M′}e(θΣ^edge(n)) = F₂^m(n²)F₃^m(n³). Σ_mod is integer-valued but **not** on (b − 1)ℤ, and χ_mod is not
+1/(b−1)-periodic: the model is compared with χ on W only (§7), and the rest of the circle is handled in §8.1.
+
+## 3. Local factors
+
+Write m(a) := min(a, b − 1 − a) for a ∈ {0,…,b−1}, and
+
+  g′(a) := 1 if m(a) ≤ 1,  g′(a) := 1/(2(m(a) − 1)) if m(a) ≥ 2;   G′ := Σ_{a<b} g′(a).
+
+**Lemma 3.1′ (envelope).** Let b ≥ 8 and θ ∈ W. If t ∈ [a/b, (a+1)/b) (mod 1) then |φ_θ(t)| ≤ g′(a) and
+|μφ₁(t)| ≤ g′(a). G′ = 4 + H_{b/2−2} and 1 ≤ G′ ≤ ln b + 4.307 ≤ G_b. Consequently |F̂_e(h)|, |F̂_e^m(h)| ≤
+Γ′_e(h) := ∏_{j=1}^{w_e} g′(a_j(h)) (a_j(h) the fractional digits of α_e, C10 §2).
+
+*Proof.* |φ₁| ≤ 1, and |φ₁(u)| ≤ 1/(2b‖u‖) since |sin πbu| ≤ 1 and |sin πu| ≥ 2‖u‖. By the proof of C10 Lemma 3.1,
+‖t‖ ≥ m(a)/b. As |θ| ≤ 1/(2(b−1)) ≤ 1/b, ‖t − θ‖ ≥ ‖t‖ − |θ| ≥ (m(a) − 1)/b. So for m(a) ≥ 2,
+|φ_θ(t)| = |φ₁(t − θ)| ≤ 1/(2(m(a) − 1)) and |μφ₁(t)| ≤ |φ₁(t)| ≤ 1/(2m(a)) ≤ 1/(2(m(a) − 1)); for m(a) ≤ 1 the
+bound 1 holds. Each value j ∈ {0,…,b/2 − 1} of m(a) is taken twice, so
+G′ = 2(1 + 1 + Σ_{j=2}^{b/2−1} 1/(2(j−1))) = 4 + H_{b/2−2} ≤ 5 + ln(b/2) ≤ ln b + 4.307 (H_n ≤ 1 + ln n), and
+ln b + 4.307 ≤ 2 ln b + 4 = G_b as ln b ≥ 0.307. G′ ≥ g′(0) = 1. The last claim: the factor at position i has its
+argument in [a_{i+1}/b, (a_{i+1}+1)/b) (C10 §2). ∎
+(`check.py` §3: b = 64, 128, 256, θ ∈ {±1/(2(b−1)), 0, random}, 41 points per cell including both cell ends; G′ exact.)
+
+(The shift costs nothing because C10's φ had the bound 1/(b‖t‖) from its two half-sums, whereas here both φ_θ and
+μφ₁ have 1/(2b‖·‖); the window |θ| ≤ 1/(2(b−1)) < 1/b moves the envelope by less than one cell.)
+
+**Lemma 3.2′ (ρ).** Let b ≥ 64, ρ = 0.96. If ‖t − θ‖ ≥ 1/(3b) then |φ_θ(t)| ≤ ρ; if ‖t‖ ≥ 1/(3b) then |μφ₁(t)| ≤ ρ;
+if ‖θ‖ ≥ 1/(3b) then |μ(θ)| ≤ ρ.
+
+*Proof.* φ_θ(t) = φ₁(t − θ), |μφ₁(t)| ≤ |φ₁(t)|, μ(θ) = φ₁(−θ); apply C10 Lemma 3.2 with θ_C10 = 0 (§1). ∎
+
+**Lemma 3.3′ (Lipschitz).** For real t: |φ_θ(t) − μ| ≤ πb|t|, |μφ₁(t) − μ| ≤ πb|t|; hence
+|φ_θ(t) − μφ₁(t)| ≤ 2πb‖t‖.
+
+*Proof.* C10 Lemma 3.3's proof, which uses only |f| ≤ 1 and φ(0) = μ: φ_θ(t) − φ_θ(0) = (1/b)Σ_d f(d)(e(−dt) − 1),
+|e(−dt) − 1| ≤ 2πd|t|, Σ_{d<b} d < b²/2; likewise μφ₁ (μφ₁(0) = μ). Both are 1-periodic, so the last bound follows
+with the representative of t in [−1/2, 1/2]. ∎ (`check.py` §3: 2000 random (θ, t).)
+
+## 5. Arc mass
+
+**Lemma 5.1′.** C10 Lemma 5.1, (a) and (b), holds with g replaced by g′ and G by G′.
+
+*Proof.* C10's proof uses g only through 0 ≤ g ≤ 1 and Σ_a g(a) = G ≥ 1 (the count "≤ 4 strings per prefix" does
+not involve g); g′ has both properties (Lemma 3.1′). (This is `../C10J/PROOF.md` Lemma 5.1′'s observation.) ∎
+
+Since 1 ≤ G′ ≤ G_b and all exponents below are ≥ 0, every bound 4G′^{p+s} is ≤ 4G_b^{p+s}.
+
+## 6. Non-dyadic rationals: the threshold τ
+
+**Lemma 6.2′.** Let b = 2ᵏ, K ≥ 1, r rational, non-dyadic, with denominator ≤ b^K, and 0 < τ ≤ 1/(b + 1). Among any
+K + 1 consecutive integers i ≥ K there is one with ‖bⁱr‖ ≥ τ. In particular this holds with τ = 0.84/b for b ≥ 8
+(0.84(b + 1) ≤ b ⟺ b ≥ 5.25).
+
+*Proof.* By C10 Lemma 6.2(b), ‖bⁱr‖ ≥ b^{−K} for i ≥ K. Suppose ‖bʲr‖ < τ, bʲr = m + y, m ∈ ℤ, |y| = ‖bʲr‖ < τ. Then
+b^{j+1}r = bm + by with b|y| < bτ ≤ b/(b+1) < 1. If b|y| ≤ 1/2, ‖b^{j+1}r‖ = b‖bʲr‖. If 1/2 < b|y| < bτ,
+‖b^{j+1}r‖ = 1 − b|y| > 1 − bτ ≥ τ (as τ ≤ 1/(b+1)). So if ‖bʲr‖ < τ and ‖b^{j+1}r‖ < τ then ‖b^{j+1}r‖ = b‖bʲr‖. If
+i, …, i + K all had ‖·‖ < τ, then ‖b^{i+K}r‖ = b^K‖bⁱr‖ ≥ 1, impossible. ∎
+(`check.py` §6: every non-dyadic r with denominator ≤ b^K for (b, K) = (8,1), (8,2), (16,1), (16,2), (4,3), with
+τ = 1/(b + 1).) *Sharpness:* r = 1/(b + 1) is non-dyadic and ‖bⁱr‖ = 1/(b + 1) for every i (b ≡ −1 mod b + 1), so no
+τ > 1/(b + 1) works; C10's 1/(2b) is not enough here (§7.2′), 0.84/b is.
+
+## 7. The comparison χ − χ_mod on the window
+
+From now on k ≥ 720 and 4 ∤ k, with C10's D = 705, K₁ = 238, K₂ = 701, and θ ∈ W. Δ(h) := F̂₂F̂₃ − F̂₂^mF̂₃^m, so
+χ − χ_mod = Σ_hΔ(h)Z(h), and |Δ(h)| ≤ 2Γ′₂(h₂)Γ′₃(h₃) (Lemma 3.1′).
+
+**7.1′ Small sums.** Exactly C10 §7.1 with Γ′ for Γ and Lemma 5.1′(b) for 5.1(b): with T_j := b³2^j and
+𝓗_j := {h : 1/T_{j+1} ≤ |Z(h)| < 1/T_j}, 𝓗_j ⊂ 𝒜₂(T_{j+1}) × 𝒜₃(T_{j+1}) (C10 Lemma 6.1) and
+
+  Σ_{h∈𝓗_j}|Δ(h)Z(h)| ≤ (2/T_j)(4G_b^{p+s})² ≤ 32G_b²⁸T_{j+1}^{κ}/T_j,  κ := 776 ln G_b/ln b.
+
+Under (B2) (κ ≤ 1/3; C10 §9) the sum over j is ≤ 174G_b²⁸b^{−2} =: E_small (C10's computation verbatim).
+
+**7.2′ Large sums.** 𝓗_big := {h : |Z(h)| ≥ b^{−3}}. For h ∈ 𝓗_big, C10 Lemma 6.1 (T = b³) gives for each e a
+rational r_e of denominator ≤ b^{K₁} with ‖α_e − r_e‖ ≤ b^{K₂−w_e}. Fix e and drop it. F̂ and F̂^m share the edge
+product, of modulus ≤ Γ′^edge(h) := ∏_{i∈𝓔}g′(a_{i+1}(h)) (Lemma 3.1′); all middle factors have modulus ≤ 1. With
+N_ρ := ⌊(2L − 1 − 2D)/(K₁ + 1)⌋ and η := max(2πb^{−3}, 2ρ^{N_ρ}) (C10's), claim: |F̂ − F̂^m| ≤ ηΓ′^edge.
+
+For i ∈ 𝓜, D ≤ i ≤ w − D − 1, so ‖bⁱ(α − r)‖ ≤ bⁱ‖α − r‖ ≤ b^{K₂−D−1} = b^{−5}.
+
+*Dyadic r.* bⁱr ∈ ℤ for i ≥ D ≥ K₁ (C10 Lemma 6.2(a)), so ‖bⁱα‖ ≤ b^{−5}, and by Lemma 3.3′
+|φ_θ(bⁱα) − μφ₁(bⁱα)| ≤ 2πb^{−4}; telescoping over #𝓜 ≤ b factors, the middle products differ by ≤ 2πb^{−3}.
+
+*Non-dyadic r.* By Lemma 6.2′ (K = K₁, τ = 0.84/b), every K₁ + 1 consecutive indices of 𝓜 (all ≥ K₁) contain an i
+with ‖bⁱr‖ ≥ 0.84/b. For it, ‖bⁱα‖ ≥ 0.84/b − b^{−5} ≥ 1/(3b), and
+
+  ‖bⁱα − θ‖ ≥ ‖bⁱr‖ − ‖bⁱ(α − r)‖ − |θ| ≥ 0.84/b − b^{−5} − 1/(2(b − 1)) ≥ 1/(3b).                     (τ)
+
+(τ) is equivalent to 0.84 − b^{−4} − b/(2(b−1)) ≥ 1/3; the left side increases with b; at b = 128 it is
+0.84 − 3.7·10^{−9} − 0.503937 = 0.336063 ≥ 0.333334, so (τ) holds for every b ≥ 128 (at b = 64 it fails:
+0.332063). With C10's threshold 1/(2b) in place of 0.84/b, (τ) would read 1/(2b) − 1/(2(b−1)) − b^{−5} ≥ 1/(3b),
+false: that is why Lemma 6.2′ is needed. By Lemma 3.2′ both middle factors at i, φ_θ(bⁱα) and μφ₁(bⁱα), have modulus
+≤ ρ. 𝓜 contains ≥ ⌊#𝓜/(K₁ + 1)⌋ ≥ N_ρ disjoint such blocks (#𝓜 ≥ w₂ − 2D ≥ 2L − 1 − 2D), so each middle
+product has modulus ≤ ρ^{N_ρ} and they differ by ≤ 2ρ^{N_ρ}.
+
+Hence |Δ(h)| ≤ 2ηΓ′₂^edge(h₂)Γ′₃^edge(h₃) on 𝓗_big ⊂ 𝒜₂(b³) × 𝒜₃(b³). Γ′^edge satisfies the hypothesis of
+Lemma 5.1′(a) (p ≤ 477 ≤ D, s ≤ 702 ≤ D, p + s ≤ w_e, g′ ≤ 1: the prefix digits a₁..a_p belong to positions
+0..p−1 ⊂ [0, D), the suffix digits to positions in [w − D, w)). With |Z| ≤ 1:
+
+  Σ_{h∈𝓗_big}|Δ(h)Z(h)| ≤ 2η(4G_b^{477+702})² = 32ηG_b²³⁵⁸ =: E_big.
+
+**Proposition 7.3′.** For k ≥ 720, 4 ∤ k and (B2): sup_{θ∈W}|χ(θ) − χ_mod(θ)| ≤ E_tot := E_small + E_big. (Every h
+with Z(h) ≠ 0 is in 𝓗_big or in one 𝓗_j; every bound is uniform in θ ∈ W.) For k ≥ 36369, η = 2πb^{−3} and
+G_b ≤ b^{1/2328} (C10 §9), so E_tot ≤ 174b^{−2+28/2328} + 64πb^{−3+2358/2328} ≤ (174 + 201.1)b^{−1.987} ≤ 376b^{−1.987}
+(−2 + 28/2328 = −1.98797, −3 + 2358/2328 = −1.98711). ∎ This is (i).
+
+## 8. Inversion
+
+**8.1 From the window to the circle.** For s ∈ (b − 1)ℤ:
+
+  |P(Σ = s) − (b − 1)·P(Σ_mod = s)| ≤ E_tot + (b − 1)ρ^{M′}.                                         (8.1)
+
+*Proof.* Σ_mod is integer-valued, so P(Σ_mod = s) = ∫_{−1/2}^{1/2}χ_mod(θ)e(−θs)dθ. With (2.1),
+P(Σ = s) − (b−1)P(Σ_mod = s) = (b−1)∫_W(χ − χ_mod)e(−θs)dθ − (b−1)∫_{[−1/2,1/2]∖W}χ_mod(θ)e(−θs)dθ. The first term
+is ≤ (b−1)|W|·E_tot = E_tot (Proposition 7.3′). On [−1/2, 1/2] ∖ W, ‖θ‖ = |θ| > 1/(2(b−1)) > 1/(3b), so
+|χ_mod(θ)| ≤ |μ(θ)|^{M′} ≤ ρ^{M′} (Lemma 3.2′), and the second term is ≤ (b−1)ρ^{M′}. ∎
+
+**Lemma U (uniform digit sums, explicit local limit theorem).** Let b ≥ 64 be an integer, N ≥ 4 even, and
+D(θ) := sin(πbθ)/(b sin πθ). For every integer y,
+
+  |σ_N√(2π)·U_N(c_N + y) − e^{−y²/(2σ_N²)}| ≤ ε_U(N, b) := 0.2001/N + (2 + 0.7237·b√N)·e^{−0.4111N}.
+
+If moreover N ≥ 64 and b ≤ 2N, then ε_U(N, b) ≤ 0.21/N.
+
+*Proof.* (a) *Fourier.* For a digit d uniform on {0,…,b−1}, E e(θ(d − (b−1)/2)) = D(θ) (geometric sum), real and even.
+Let Y be the sum of the N digits. N is even, so c_N ∈ ℤ and Y − c_N is integer-valued; its characteristic function
+E e(θ(Y − c_N)) = D(θ)^N (independence) is therefore 1-periodic, real and even. Fourier inversion on ℤ: U_N(c_N + y) = ∫_{−1/2}^{1/2}D(θ)^N e(−θy)dθ = ∫_{−1/2}^{1/2}D(θ)^N cos(2πθy)dθ =: I(y).
+Put a := π²N(b² − 1)/6 = 2π²σ_N². Then Γ(y) := ∫_ℝ e^{−aθ²}cos(2πθy)dθ = √(π/a)·e^{−π²y²/a} and
+√(π/a) = 1/(σ_N√(2π)), π²y²/a = y²/(2σ_N²). So the claim is σ_N√(2π)|I(y) − Γ(y)| ≤ ε_U. With θ₀ := 1/(2b),
+
+  |I(y) − Γ(y)| ≤ T₁ + T₂ + T₃,  T₁ := ∫_{|θ|≤θ₀}|D^N − e^{−aθ²}|,  T₂ := ∫_{θ₀<|θ|≤1/2}|D|^N,  T₃ := ∫_{|θ|>θ₀}e^{−aθ²}.
+
+(b) *D near 0.* For |z| < 1, log(sin πz/(πz)) = Σ_{n≥1} log(1 − z²/n²) = −Σ_{j≥1} ζ(2j)z^{2j}/j (product formula for
+sine; absolute convergence allows the interchange). D(θ) = [sin(πbθ)/(πbθ)]/[sin(πθ)/(πθ)], so for 0 < |θ| < 1/b
+(D > 0 there, every factor of the product being positive), with x := b|θ|,
+
+  log D(θ) = −Σ_{j≥1} ζ(2j)(b^{2j} − 1)θ^{2j}/j.
+
+Every term is ≤ 0, so **log D(θ) ≤ −ζ(2)(b² − 1)θ²**, i.e. D^N ≤ e^{−aθ²} (Nζ(2)(b²−1) = a). For j ≥ 2,
+ζ(2j) ≤ ζ(4), 1/j ≤ 1/2 and (b^{2j} − 1)θ^{2j} ≤ x^{2j}; so for x ≤ 1/2,
+Σ_{j≥2} ≤ (ζ(4)/2)x⁴/(1 − x²) ≤ (2ζ(4)/3)x⁴ =: c₄x⁴ and **log D(θ) ≥ −ζ(2)(b² − 1)θ² − c₄x⁴**. (Both checked at
+the extreme x → 1 resp. x = 1/2 in `check.py` §8 for b = 64, 65, 128, 1024, 2²⁰.)
+
+(c) *T₁.* On |θ| ≤ θ₀ (x ≤ 1/2): 0 ≤ e^{−aθ²} − D^N ≤ e^{−aθ²}(1 − e^{−c₄Nx⁴}) ≤ e^{−aθ²}c₄Nb⁴θ⁴. Hence
+T₁ ≤ c₄Nb⁴∫_ℝθ⁴e^{−aθ²}dθ = c₄Nb⁴·(3/4)√π·a^{−5/2}, and σ_N√(2π)T₁ = √(a/π)T₁ ≤ (3/4)c₄Nb⁴/a² =
+(2ζ(4)/3)·27b⁴/(π⁴N(b² − 1)²) = (1/5)·(b²/(b² − 1))²/N ≤ 0.2001/N (ζ(4) = π⁴/90; b ≥ 64 gives
+(b²/(b²−1))² ≤ (4096/4095)², and 0.2·(4096/4095)² = 0.200098).
+
+(d) *T₂.* On θ₀ ≤ |θ| < 1/b, 0 ≤ D ≤ exp(−ζ(2)(b² − 1)θ₀²) = exp(−π²(1 − b^{−2})/24) ≤ e^{−0.4111}
+(π²(1 − 1/4096)/24 = 0.411134). On 1/b ≤ |θ| ≤ 1/2, |D| ≤ 1/(2b|θ|) ≤ 1/2 < e^{−0.4111} (|sin πθ| ≥ 2|θ|). So
+T₂ ≤ e^{−0.4111N} (total length < 1), and σ_N√(2π) = √(πN(b² − 1)/6) ≤ 0.7237·b√N gives
+σ_N√(2π)T₂ ≤ 0.7237·b√N·e^{−0.4111N}.
+
+(e) *T₃.* T₃ = 2∫_{θ₀}^∞e^{−aθ²}dθ ≤ 2∫_{θ₀}^∞(θ/θ₀)e^{−aθ²}dθ = e^{−aθ₀²}/(aθ₀), so σ_N√(2π)T₃ ≤
+e^{−aθ₀²}/(√π·√(aθ₀²)). aθ₀² = π²N(b² − 1)/(24b²) ≥ 0.4111N ≥ 1.64 (N ≥ 4), so this is ≤ e^{−0.4111N}.
+
+Adding: σ_N√(2π)|I − Γ| ≤ 0.2001/N + (1 + 0.7237b√N)e^{−0.4111N} ≤ ε_U. For the last claim, with b ≤ 2N,
+N(2 + 0.7237b√N)e^{−0.4111N} ≤ N(2 + 1.4474N^{3/2})e^{−0.4111N}, whose logarithmic derivative is
+≤ 1/N + 1.5/N − 0.4111 < 0 for N ≥ 64, and whose value at N = 64 is 1.8·10^{−7} ≤ 0.0099; so ε_U ≤ (0.2001 + 0.0099)/N. ∎
+(`check.py` §8: the lemma for every y against exact distributions, b = 64 (N = 4…128), 128, 256, 100; observed
+N·max_y|…| = 0.140–0.151, against 0.2001 + exponentially small terms; for large b the constant tends to 3/20 = 0.15; at fixed b it is
+3(b² + 1)/(20(b² − 1)).)
+
+**8.2 The centre value.** Lemma U with N = b, y = 0 (b ≥ 64 even, b ≤ 2N): (b − 1)U_b(c_b) =
+(b − 1)/(σ_b√(2π))·(1 + r), |r| ≤ 0.21/b, and (b − 1)/(σ_b√(2π)) = √(6(b−1)/(πb(b+1))) = √(6/(πb))·√((b−1)/(b+1)),
+with 1 − 1/b ≤ √((b−1)/(b+1)) ≤ 1 ((b−1)/(b+1) ≥ (1 − 1/b)² ⟺ b² ≥ (b − 1)(b + 1)). This is the two-sided estimate of the
+theorem. (`check.py` §8: exact values for b = 64…1024, e.g. 0.9821839 ∈ [0.9811450, 1.0032812] at b = 64.)
+
+**8.3 Lemma (edge average).** Let N := M′ = b − E, X := E(b−1)/2, s ∈ ℤ, y₀ := s − c_b, and let ω be any probability
+on {0, 1, …, E(b−1)}. Put g₀ := e^{−y₀²/(2σ_N²)}, u := y₀²/(2σ_N²), ν₋ := (2|y₀|X + X²)/(2σ_N²),
+ν₊ := |y₀|X/σ_N², ε := ε_U(N, b). Then
+
+  σ_N√(2π)·Σ_v ω(v)U_N(s − v) ∈ [g₀e^{−ν₋} − ε, g₀e^{ν₊} + ε].
+
+*Proof.* c_b − c_N = E(b−1)/2 = X, so s − v = c_N + y with y := y₀ + X − v, |y − y₀| ≤ X. Then
+y² ≤ y₀² + 2|y₀|X + X² and y² ≥ y₀² − 2|y₀|X (if |y₀| ≥ X, y² ≥ (|y₀| − X)²; otherwise y₀² − 2|y₀|X ≤ 0 ≤ y²); so
+e^{−y²/(2σ_N²)} ∈ [g₀e^{−ν₋}, g₀e^{ν₊}]. Apply Lemma U to each term (N = b − 2820 ≥ 4 even) and average. ∎
+
+Both P(Σ_mod = s) = Σ_v P(Σ^edge = v)U_N(s − v) (independence in §2) and U_b(s) = Σ_v U_E(v)U_N(s − v) (b digits =
+E + N digits) are of this form. If L := g₀e^{−ν₋} − ε > 0 and H := g₀e^{ν₊} + ε, both lie in [L, H]/(σ_N√(2π)),
+and R := P(Σ_mod = s)/U_b(s) satisfies R − 1 ≤ H/L − 1 = (H − L)/L and 1 − R ≤ 1 − L/H = (H − L)/H ≤ (H − L)/L, so
+
+  |R − 1| ≤ (e^{ν₊} − e^{−ν₋} + 2εe^{u}) / (e^{−ν₋} − εe^{u})   (when the denominator is > 0).          (8.3)
+
+(`check.py` §8: (8.3) at the extreme points P = L, U = H and P = H, U = L of 20000 random parameter sets; ratio 1.000000.)
+
+**8.4 Assembly.** For s ∈ (b − 1)ℤ, by (8.1),
+P(Σ = s)/((b−1)U_b(s)) = R + err/((b−1)U_b(s)) with |err| ≤ E_tot + (b−1)ρ^{M′}, so
+
+  |P(Σ = s)/((b−1)U_b(s)) − 1| ≤ |R − 1| + (E_tot + bρ^{M′})·σ_b√(2π)/((b − 1)(e^{−y₀²/(2σ_b²)} − ε_U(b, b))),   (8.4)
+
+using Lemma U with N = b for the lower bound on U_b(s) (when e^{−y₀²/(2σ_b²)} > ε_U(b, b)), and (8.3) for |R − 1|.
+(8.4) with (8.3) is the fully explicit form of (ii). σ_b√(2π)/(b − 1) = √(πb(b+1)/(6(b−1))).
+
+**8.5 Proof of Theorem S (centre).** Let k ≥ 36369, 4 ∤ k, s = c_b: y₀ = 0, g₀ = 1, u = ν₊ = 0,
+ν₋ = λ := X²/(2σ_N²) = 3E²(b−1)/(2N(b+1)) ≤ 1.5E²/N = 11,928,600/N. b ≥ 2^{36369} > 10^{10948}, so
+N = b − 2820 ≥ b/2 ≥ 64 (b ≤ 2N) and ε = ε_U(N, b) ≤ 0.21/N. By (8.3), as 1 − e^{−λ} ≤ λ and e^{−λ} ≥ 1 − λ,
+
+  |R − 1| ≤ (λ + 2ε)/(1 − λ − ε) ≤ (11,928,601/N)/(1 − 10^{−10940}) ≤ 1.1929·10⁷/b
+
+(N/b ≥ 1 − 10^{−10944}). In (8.4), ε_U(b, b) ≤ 0.21/b, σ_b√(2π)/(b−1) ≤ 0.7237·√b·√((b+1)/(b−1)) ≤ 0.7238√b,
+E_tot ≤ 376b^{−1.987} (Proposition 7.3′), and bρ^{M′} ≤ b·0.96^{b/2} ≤ b^{−2} (0.0408·b/2 ≥ 3 ln b). So the second
+term is ≤ 0.7238·(376 + b^{−0.013})·b^{0.5−1.987}/(1 − 0.21/b) ≤ 274b^{−1.487}, and the total is
+≤ 1.1929·10⁷/b + 274b^{−1.487} ≤ 1.2·10⁷/b (274b^{−0.487} < 10^{−5000}). With 8.2,
+P(Σ = c_b)/√(6/(πb)) ∈ [(1 − 1.2·10⁷/b)(1 − 1/b)(1 − 0.21/b), (1 + 1.2·10⁷/b)(1 + 0.21/b)] ⊂ [1 − 1.21·10⁷/b,
+1 + 1.21·10⁷/b]. ∎
+
+**8.6 Proof of (ii).** Let 0 ≤ C ≤ √(ln b)/5, |y₀| ≤ Cb^{3/2}. Write δ := 10^{−10940}; σ_N² = N(b² − 1)/12 ≥
+b³(1 − δ)/12 and X ≤ Eb/2.
+- u ≤ 6C²b³/(b³(1 − δ)) ≤ 6.01C² ≤ (6.01/25)ln b ≤ 0.2404 ln b, so e^u ≤ b^{0.2404}; also y₀²/(2σ_b²) ≤ u.
+- ν₊ ≤ CE b^{5/2}·6/(b³(1 − δ)) ≤ 16921C/√b; ν₋ ≤ ν₊ + E²b²/4·6/(b³(1 − δ)) ≤ 16921C/√b + 1.193·10⁷/b
+  (6E = 16920). Since C ≤ √(ln b)/5, ν₋ ≤ 10^{−5000}.
+- e^{ν₊} − e^{−ν₋} = (e^{ν₊} − 1) + (1 − e^{−ν₋}) ≤ ν₊e^{ν₊} + ν₋ ≤ 1.0001(ν₊ + ν₋) ≤ 1.0001(33842C/√b + 1.193·10⁷/b);
+  2εe^u ≤ 0.42b^{0.2404}/N ≤ 0.43b^{−0.7596}; the denominator of (8.3) is ≥ 1 − ν₋ − 0.22b^{−0.7596} ≥ 1 − 10^{−5000}.
+  So |R − 1| ≤ 33850C/√b + 2b^{−0.75}.
+- In (8.4): e^{−y₀²/(2σ_b²)} − ε_U(b, b) ≥ b^{−0.2404} − 0.21/b ≥ 0.99b^{−0.2404}, so the second term is
+  ≤ 377b^{−1.987}·0.7238√b/(0.99b^{−0.2404}) ≤ 276b^{−1.246}.
+Total ≤ 33850C/√b + 2b^{−0.75} + 276b^{−1.246} ≤ 3.4·10⁴(C + 1)/√b. The formula for (b − 1)U_b(s) is Lemma U with
+N = b and 8.2's identity for (b − 1)/(σ_b√(2π)). ∎
+
+## 9. The constants, and what was chosen
+
+Conditions used: C10's (B1) k ≥ 720, 4 ∤ k, and (B2) G_b ≤ b^{1/2328}, which holds for every k ≥ 36369 (C10 §9);
+b ≥ 128 for (τ); N = b − 2820 ≥ 64, b ≤ 2N, b ≥ 64 for Lemma U; η = 2πb^{−3} (C10 §9). All hold for k ≥ 36369.
+**k₀ = 36369, D = 705, K₁ = 238, K₂ = 701, T = b³ are C10's, unchanged.** Reason: the target is a relative error
+o(1) against a main term of size b^{−1/2}; C10's E_tot = O(b^{−1.987}) contributes O(b^{−1.487}) relative error, far
+below the edge term 1.5E²/b, so nothing is gained by retuning, and (B2), which fixes k₀, is the L¹ condition of
+C10, untouched by the change of test function (G′ ≤ G_b). The only new numerical conditions, (τ) (b ≥ 128) and
+Lemma U's (N ≥ 64, b ≥ 64), are far weaker. `check.py` §9 evaluates the arithmetic of §§7–8 at k = 36369.
+
+**Small b (no claim).** The probe (`probe_*.out`) against the exact (b − 1)U_b(c_b) (`check.py` §10):
+P(Σ = c_b)/((b−1)U_b(c_b)) = 0.848 ± 0.002 (b = 32), 0.922 ± 0.002 (64), 0.976 ± 0.003 (128), 1.001 ± 0.009 (512).
+The deficit at small b fits an edge effect (the probe's mean of Σ − c_b is ≈ −0.8(b − 1), from the small leading
+digits), which enters at relative order (mean shift)²/σ² ≍ 1/b, as the theorem's O(1/b) allows.
+
+## 10. Remarks (iii): not proofs
+
+**The digit sum of n³ alone.** Σ₃(n) ≡ n³ (mod b − 1), and n³ mod (b − 1) is not constant on A_b (n runs over
+classes r ∈ R, r³ varies). So χ₃(θ) := E e(θΣ₃) is not 1/(b−1)-periodic, and at θ = J/(b − 1) the arc r₃ = J/(b − 1)
+has every factor φ_θ(bⁱr₃) = φ₁((bⁱ − 1)J/(b − 1)) = 1 (bⁱ ≡ 1 mod b − 1): these arcs carry main terms
+χ₃(J/(b−1)) ≈ E e(Jn³/(b−1)), and (τ) fails there (‖bⁱr − θ‖ = 0). The expected statement is
+P(Σ₃ = s) ≈ (b − 1)·P_{n∈A_b}(n³ ≡ s mod (b − 1))·U_{w₃}(s); a proof would treat each window around J/(b − 1) like W,
+with a model that carries n³ mod (b − 1), and would need the analogue of Lemma 6.2′ for rationals of denominator
+2^v(b − 1) (which are b-periodic like the dyadic ones). Not attempted.
+
+**Bases that are not powers of two.** The places that use b = 2ᵏ: Lemma 6.2 (dyadic = denominator dividing a power of
+b; for general b, a b-smooth denominator q₁ ≤ b^K divides bⁱ only for i ≥ K log₂ b, so K₁ and D grow like log b;
+E² ≍ (log b)² is still o(b)); the parity of M′ (b even; for odd b one can take E odd); Lemma 1.1 (b mod 5 ≠ 1). Lemma
+U and §8 are stated for any b ≥ 64. Unchecked beyond this.
+
+## Appendix: what is cited
+
+C10 Lemmas 1.1, 1.2, 2.1, 3.2 (θ_C10 = 0), §4, 6.1, 6.2(a) and the first half of 6.2(b), the head of §7, the
+telescoping inequality and the §9 facts, all unchanged (§1). Standard facts: the product formula for sin, the series
+of log(sin πz/(πz)) in ζ(2j), ζ(4) = π⁴/90, the Gaussian integrals ∫e^{−aθ²}cos(2πθy)dθ = √(π/a)e^{−π²y²/a} and
+∫θ⁴e^{−aθ²}dθ = (3/4)√π a^{−5/2}, H_n ≤ 1 + ln n, Fourier inversion on ℤ. Nothing else.

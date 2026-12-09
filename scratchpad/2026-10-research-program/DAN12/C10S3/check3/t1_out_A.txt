@@ -1,0 +1,15 @@
+exhaustive b=3 K=1 {'max_stab': 1, 'max_run': 1, 'max_run_tau2': 1, 'n_nonpadic': 4, 'n_padicJ': 4, 'n_r': 4}
+exhaustive b=3 K=2 {'max_stab': 2, 'max_run': 2, 'max_run_tau2': 40, 'n_nonpadic': 44, 'n_padicJ': 12, 'n_r': 28}
+exhaustive b=3 K=3 {'max_stab': 3, 'max_run': 3, 'max_run_tau2': 40, 'n_nonpadic': 424, 'n_padicJ': 36, 'n_r': 230}
+exhaustive b=5 K=1 {'max_stab': 1, 'max_run': 1, 'max_run_tau2': 40, 'n_nonpadic': 32, 'n_padicJ': 8, 'n_r': 10}
+exhaustive b=5 K=2 {'max_stab': 2, 'max_run': 2, 'max_run_tau2': 40, 'n_nonpadic': 760, 'n_padicJ': 40, 'n_r': 200}
+exhaustive b=7 K=1 {'max_stab': 1, 'max_run': 1, 'max_run_tau2': 1, 'n_nonpadic': 96, 'n_padicJ': 12, 'n_r': 18}
+exhaustive b=7 K=2 {'max_stab': 2, 'max_run': 2, 'max_run_tau2': 40, 'n_nonpadic': 4440, 'n_padicJ': 84, 'n_r': 754}
+exhaustive b=9 K=1 {'max_stab': 1, 'max_run': 1, 'max_run_tau2': 40, 'n_nonpadic': 206, 'n_padicJ': 18, 'n_r': 28}
+exhaustive b=9 K=2 {'max_stab': 2, 'max_run': 2, 'max_run_tau2': 40, 'n_nonpadic': 15998, 'n_padicJ': 162, 'n_r': 2020}
+exhaustive b=25 K=1 {'max_stab': 1, 'max_run': 1, 'max_run_tau2': 40, 'n_nonpadic': 4732, 'n_padicJ': 68, 'n_r': 200}
+exhaustive b=27 K=1 {'max_stab': 1, 'max_run': 1, 'max_run_tau2': 1, 'n_nonpadic': 5920, 'n_padicJ': 60, 'n_r': 230}
+exhaustive b=49 K=1 {'max_stab': 1, 'max_run': 1, 'max_run_tau2': 40, 'n_nonpadic': 36054, 'n_padicJ': 138, 'n_r': 754}
+exhaustive b=25 K=2 {'max_stab': 2, 'max_run': 2, 'max_run_tau2': 40, 'n_nonpadic': 2853916, 'n_padicJ': 1700, 'n_r': 118984}
+ALL ASSERTIONS PASSED
+exit 0

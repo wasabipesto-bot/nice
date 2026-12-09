@@ -1,0 +1,105 @@
+P. B0, and the standing hypotheses of Sec. 7 with L := log2 b real
+  ln B0 = 10812.159139393, log2 B0 = 15598.648372, log10 B0 = 4695.661052
+  margins: f(15598.64 ln2) = -0.00518 < 0 < f(15598.65 ln2) = 0.00101
+  (K), K1/K2, p0/s0, (i), (ii), (iii), E_small, E_big: ok for A in [1, 1e9], L in [log2 B0, 1e9]
+  W_low(1, B0) = 6.494755e+08 (b = 2^15599: 6.494901e+08)
+F. Corollary F (A = log_b w): FIXED-BASE.md steps (1)-(4), L = log2 b real >= log2 B0
+  L=15598.6: max over A of log10(lambda bound) = -2343.0
+  L=15599: max over A of log10(lambda bound) = -2343.0
+  L=20000: max over A of log10(lambda bound) = -3005.4
+  L=100000: max over A of log10(lambda bound) = -15046.2
+  L=1e+07: max over A of log10(lambda bound) = -1505143.7
+  steps (1)-(4): ok; D <= 562.8 A + 1563 <= 563 log_b w + 1563, K1+2 <= 534A, c1 <= 93A, W_low <= 5e4 A^2 log2 b <= w
+  w < b, A = 1: at w = W_low(1, B0) = 6.4948e+08, C = 0: lambda = 1874/sqrt(w) = 0.0735 > 1e-3; (ii) needs w >= 1e6*1874^2*(C+1)^2 = 3.5119e+12*(C+1)^2
+1. expansions of chi and chi_J, and the exact inversion identity (Lemma 2.2), odd b
+  b=5 w=4 D=1: expansions max err 3.3e-14; inversion identity max err 1.4e-14
+  b=7 w=4 D=1: expansions max err 1.6e-13; inversion identity max err 3.2e-14
+  b=9 w=3 D=1: expansions max err 6.4e-14; inversion identity max err 9.9e-15
+2. Lemma 3.1^p: envelope at odd b, G_* = 3 + H_{(b-3)/2} <= ln b + 3.31; Lemma 3.2^p: sup |phi1| on ||t|| >= 1/(3b)
+  b=5: G_*=4.0000 <= ln b + 3.31 = 4.9194; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = nan
+  b=7: G_*=4.5000 <= ln b + 3.31 = 5.2559; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = nan
+  b=9: G_*=4.8333 <= ln b + 3.31 = 5.5072; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = nan
+  b=27: G_*=6.1032 <= ln b + 3.31 = 6.6058; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = nan
+  b=67: G_*=7.0585 <= ln b + 3.31 = 7.5147; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = 0.82703
+  b=81: G_*=7.2535 <= ln b + 3.31 = 7.7044; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = 0.82702
+  b=125: G_*=7.6963 <= ln b + 3.31 = 8.1383; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = 0.82700
+  b=127: G_*=7.7124 <= ln b + 3.31 = 8.1542; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = 0.82700
+  b=243: G_*=8.3689 <= ln b + 3.31 = 8.8031; max|phi1|/g = 0.9999; sup_(||t||>=1/(3b)) |phi1| = 0.82700
+  b=257: G_*=8.4253 <= ln b + 3.31 = 8.8591; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = 0.82700
+  b=343: G_*=8.7160 <= ln b + 3.31 = 9.1477; max|phi1|/g = 1.0000; sup_(||t||>=1/(3b)) |phi1| = 0.82699
+  b=1021: G_*=9.8106 <= ln b + 3.31 = 10.2385; max|phi1|/g = 0.9940; sup_(||t||>=1/(3b)) |phi1| = 0.82699
+  limit sin(pi/3)/(pi/3) = 0.826993; bound used 0.8287 = that/0.998 rounded up (0.828651)
+3. Lemma 5.1* by brute force at odd b
+  b=3 w=7 Q=2 V=1: |A|=5, p+s=3: ok
+  b=3 w=8 Q=3 V=2: |A|=19, p+s=5: ok
+  b=5 w=5 Q=2 V=1: |A|=5, p+s=3: ok
+  b=5 w=5 Q=3 V=3: |A|=25, p+s=4: ok
+  b=7 w=4 Q=2 V=1: |A|=5, p+s=3: ok
+  b=9 w=4 Q=3 V=2: |A|=19, p+s=3: ok
+  b=3 w=9 Q=4 V=4: |A|=51, p+s=6: ok
+4. Lemma 4.6's size: 8 M_w^3 >= b^w (exact; integer Newton cube roots)
+  ok for b in {67, 81, 125, 127, 243, 257, 343, 1021, 3^20, 65537}, w = 1..60
+5. Lemma 6.3^p, b = p^j: y := r - x_J; den(y) a power of p => b^i r = x_J mod 1 for i >= K+1;
+   else ||b^i r - x_J|| > b^(-K-1) for EVERY i >= 0 and every K+2 consecutive i >= 0 contain one with >= 1/(b+1);
+   at most one J*; J* exists iff (b-1) r has p-power denominator
+  b=3 K=1: all 4 reduced r with q <= b^K, every J: ok; #(r, J*) = 4; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=3 K=2: all 28 reduced r with q <= b^K, every J: ok; #(r, J*) = 12; max stabilisation index 2 (<= K+1 = 3); longest run below 1/(b+1): 2 (<= K+1)
+  b=3 K=3: all 230 reduced r with q <= b^K, every J: ok; #(r, J*) = 36; max stabilisation index 3 (<= K+1 = 4); longest run below 1/(b+1): 3 (<= K+1)
+  b=3 K=4: all 2020 reduced r with q <= b^K, every J: ok; #(r, J*) = 108; max stabilisation index 4 (<= K+1 = 5); longest run below 1/(b+1): 4 (<= K+1)
+  b=5 K=1: all 10 reduced r with q <= b^K, every J: ok; #(r, J*) = 8; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=5 K=2: all 200 reduced r with q <= b^K, every J: ok; #(r, J*) = 40; max stabilisation index 2 (<= K+1 = 3); longest run below 1/(b+1): 2 (<= K+1)
+  b=7 K=1: all 18 reduced r with q <= b^K, every J: ok; #(r, J*) = 12; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=7 K=2: all 754 reduced r with q <= b^K, every J: ok; #(r, J*) = 84; max stabilisation index 2 (<= K+1 = 3); longest run below 1/(b+1): 2 (<= K+1)
+  b=9 K=1: all 28 reduced r with q <= b^K, every J: ok; #(r, J*) = 18; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=9 K=2: all 2020 reduced r with q <= b^K, every J: ok; #(r, J*) = 162; max stabilisation index 2 (<= K+1 = 3); longest run below 1/(b+1): 2 (<= K+1)
+  b=11 K=1: all 42 reduced r with q <= b^K, every J: ok; #(r, J*) = 20; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=13 K=1: all 58 reduced r with q <= b^K, every J: ok; #(r, J*) = 24; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=25 K=1: all 200 reduced r with q <= b^K, every J: ok; #(r, J*) = 68; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=27 K=1: all 230 reduced r with q <= b^K, every J: ok; #(r, J*) = 60; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=49 K=1: all 754 reduced r with q <= b^K, every J: ok; #(r, J*) = 138; max stabilisation index 1 (<= K+1 = 2); longest run below 1/(b+1): 1 (<= K+1)
+  b=4 K=3: all 1260 reduced r with q <= b^K, every J: ok; #(r, J*) = 96; max stabilisation index 3 (<= K+1 = 4); longest run below 1/(b+1): 3 (<= K+1)
+  b=8 K=2: all 1260 reduced r with q <= b^K, every J: ok; #(r, J*) = 112; max stabilisation index 2 (<= K+1 = 3); longest run below 1/(b+1): 2 (<= K+1)
+  b=67 K=1: 702 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 217; max stab. index 1; longest run 1
+  b=81 K=1: 727 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 289; max stab. index 1; longest run 1
+  b=125 K=1: 579 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 176; max stab. index 1; longest run 1
+  b=127 K=1: 588 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 150; max stab. index 1; longest run 1
+  b=243 K=1: 284 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 70; max stab. index 1; longest run 1
+  b=343 K=1: 219 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 59; max stab. index 1; longest run 1
+  b=257 K=1: 231 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 55; max stab. index 0; longest run 1
+  b=1021 K=1: 105 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 23; max stab. index 0; longest run 1
+  b=81 K=2: 161 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 54; max stab. index 2; longest run 2
+  b=125 K=2: 106 sampled r (incl. constructed J* cases and 1/(b+1)), every J: ok; #(r, J*) = 30; max stab. index 2; longest run 2
+  Remark (a): b = 10, K = 1: largest stabilisation index 3 > K + 1 = 2 (r = 1/8, J = 0): part (b) fails for a base that is not a prime power
+6. Lemma 6.4 (Dirichlet kernel) and Lemma 3.3* (Lipschitz) at odd b
+  ok; Lipschitz ratio max 0.454
+7. Lemma U* at odd b: |sigma_N sqrt(2 pi) U_N(x) - exp(-y^2/(2 sigma_N^2))| <= eps_U*(N), every x
+  b=67 (N*err / N*eps_U*): N=4: 0.1408/2.3320; N=5: 0.1544/2.0026; N=6: 0.1510/1.6785; N=7: 0.1517/1.3830; ...; N=65: 0.1502/0.2001; N=101: 0.1502/0.2001
+  b=81 (N*err / N*eps_U*): N=4: 0.1408/2.3320; N=5: 0.1544/2.0026; N=6: 0.1509/1.6785; N=7: 0.1517/1.3830; ...; N=16: 0.1507/0.2869; N=33: 0.1504/0.2003
+  b=125 (N*err / N*eps_U*): N=4: 0.1408/2.3320; N=5: 0.1544/2.0026; N=7: 0.1516/1.3830; N=16: 0.1507/0.2869; N=31: 0.1504/0.2006
+  b=127 (N*err / N*eps_U*): N=4: 0.1408/2.3320; N=5: 0.1544/2.0026; N=6: 0.1509/1.6785; N=9: 0.1512/0.9153; N=16: 0.1507/0.2869; N=64: 0.1502/0.2001
+  b=243 (N*err / N*eps_U*): N=4: 0.1408/2.3320; N=5: 0.1544/2.0026; N=6: 0.1509/1.6785; N=8: 0.1513/1.1275
+  b=343 (N*err / N*eps_U*): N=4: 0.1408/2.3320; N=5: 0.1544/2.0026; N=7: 0.1516/1.3830
+  b=1021 (N*err / N*eps_U*): N=4: 0.1408/2.3320; N=5: 0.1544/2.0026
+  b=65 (N*err / N*eps_U*): N=4: 0.1408/2.3320; N=5: 0.1544/2.0026; N=64: 0.1502/0.2001; N=65: 0.1502/0.2001
+8. Sec. 8.4: exact epsilon(b, w, s) <= 25 lambda + 0.43 w^(-1/3) at extreme parameters (b/(b+1) -> 1 for b >= B0)
+  67 extreme cases, worst exact/simplified = 0.7170
+  8.5: 0.999*0.99/0.7237 = 1.3666 >= 1.36; 2/1.36 = 1.4706 <= 1.48
+9. (b-1) nu(s) in R(s)[1 - (b-1)/M_w, 1 + (b-1)/M_w], odd b
+  b=67: ok (w = 7..10, 30); cube residues mod 66: 66 of 66
+  b=81: ok (w = 7..10, 30); cube residues mod 80: 50 of 80
+  b=125: ok (w = 7..10, 30); cube residues mod 124: 33 of 124
+  b=127: ok (w = 7..10, 30); cube residues mod 126: 18 of 126
+  b=343: ok (w = 7..10, 30); cube residues mod 342: 42 of 342
+10. sampling sanity: s3(n), n uniform on I_w, against R(s) x Gaussian(c_w, sigma_w); TV and sampling floor
+  b=67 w=30 n_samples=2000000: TV(sample, model)=0.0486 (sampling floor ~0.0065); TV without the cube-residue factor=0.0486; (mean - c_w)/sigma_w = -0.123; cube residues 66 of 66   [16s]
+  b=67 w=120 n_samples=2000000: TV(sample, model)=0.0252 (sampling floor ~0.0092); TV without the cube-residue factor=0.0252; (mean - c_w)/sigma_w = -0.061; cube residues 66 of 66   [52s]
+    excess over floor: w=30 +0.0422, w=120 +0.0160
+  b=127 w=30 n_samples=2000000: TV(sample, model)=0.0514 (sampling floor ~0.0033); TV without the cube-residue factor=0.8571; (mean - c_w)/sigma_w = -0.129; cube residues 18 of 126   [62s]
+  b=127 w=120 n_samples=2000000: TV(sample, model)=0.0258 (sampling floor ~0.0047); TV without the cube-residue factor=0.8571; (mean - c_w)/sigma_w = -0.064; cube residues 18 of 126   [99s]
+    excess over floor: w=30 +0.0481, w=120 +0.0211
+  b=125 w=30 n_samples=2000000: TV(sample, model)=0.0789 (sampling floor ~0.0045); TV without the cube-residue factor=0.7352; (mean - c_w)/sigma_w = -0.199; cube residues 33 of 124   [109s]
+  b=125 w=120 n_samples=2000000: TV(sample, model)=0.0396 (sampling floor ~0.0063); TV without the cube-residue factor=0.7346; (mean - c_w)/sigma_w = -0.099; cube residues 33 of 124   [148s]
+    excess over floor: w=30 +0.0744, w=120 +0.0333
+
+elapsed 148s
+ALL CHECKS PASSED

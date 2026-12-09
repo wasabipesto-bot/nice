@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-08 06:29 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-09 06:23 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -38,6 +38,9 @@ both are in `DECIDED.md`. Number 4 (time on the RX 9070 XT) and number 6 (a Lean
 - **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
+- **New 2026-12-09:** the digit-sum theorem for cubes holds in every **fixed** prime-power base above e^10812, for all
+  n ≤ m: the statement a 2011 paper (Drmota, Mauduit, Rivat) lists as open for degree 3 and higher. Written proofs,
+  checked only by AI readers. How to handle it is item 12.
 - Odds: base 64 holds 73 % of the odds within reach; the model behind them has now passed two exact-event tests
   (cubes, and (n, n²) near misses) with no correction.
 
@@ -173,6 +176,33 @@ since 2026-11-26), my tests are a likely cause [not verified; no client runs the
 my runs there scheduled around it.
 
 **If you say nothing:** (a).
+
+## 12. A result that may answer a published open problem: how should it be handled? (new 2026-12-09)
+
+**Context.** The program now has written proofs of a local limit theorem for the sum of digits of n³ in every
+fixed prime-power base q ≥ e^10812 (about 10^4696), counting all n ≤ m, with explicit errors
+(`DAN12/C10S3/PROOF.md`, `PROOF-PRIMES.md`, `PROOF-NX.md`, resting on `DAN12/C10/PROOF.md`). Drmota, Mauduit and
+Rivat (J. London Math. Soc. 84 (2011)) state exactly this count as their Problem 2 and say it "remains open for
+d ≥ 3"; a literature search found nothing later (`L7/2026-12-09-dmr-problem2.md`). It is for cubes only and for
+astronomically large bases. The summary for a reader outside the project is the section "The digit sum of cubes
+in a fixed base" of `DAN12/FOR-DAN.md` (and the Claude doc).
+
+**Why it is a decision.** Every reader so far was an AI system: my own line-by-line readings (which passed
+several rounding and wording slips that the outside referee then caught), an outside model as referee, and
+independent checker agents. No error of substance was found in any link, but a chain of four proofs of about
+17,000 words with no human reader is not something to announce. Nothing is sent to anyone from the program.
+
+- **(a) Nothing (the default).** It stays in the scratchpad and in the document for Dan.
+- **(b) A human expert reads it.** You pass the section and the four files to Dan, or to someone who works on
+  digits of polynomial values; I recommend this as the first step whatever comes after.
+- **(c) A formal proof of the chain** (Lean, against a short statement of the theorem). It would be several times
+  the conjecture-7 formalisation (the inverse theorem for cubic Weyl sums with explicit constants is the bulk);
+  a relay of formalisers on the owned machines for some weeks, no money beyond the subscription. This is also
+  item 8's question, with a better reason than before.
+- **(d) A write-up for the arXiv** by another agent or by you, after (b) or (c).
+
+**If you say nothing:** (a). I keep extending and checking the mathematics (other cubic polynomials and
+non-prime-power bases are the natural next statements) and do not contact anyone.
 
 ## What happens next if you say nothing
 

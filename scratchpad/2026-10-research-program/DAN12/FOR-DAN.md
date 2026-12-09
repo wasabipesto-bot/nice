@@ -6,8 +6,9 @@ where conjectures 7 and 11 are marked proved by zeolite and checked in Lean. **W
 conjecture 10 and the existence form of conjecture 6 (written proofs), the counts that settle 8 and 9, the
 accounting of conjecture 4, (added 2026-12-04) conjecture 12 checked in every base up to 100,000, (added
 2026-12-06) an extension of conjecture 10 from two halves of the alphabet to 2ʲ blocks, (added 2026-12-07) a
-local limit theorem for the digit sum of n² and n³, and (added 2026-12-08) the same for the digit sum of cubes alone, in
-bases as small as a power of log N.** Conjecture 7 was also proved here, independently, on the same day; that section is
+local limit theorem for the digit sum of n² and n³, (added 2026-12-08) the same for the digit sum of cubes alone, and
+(added 2026-12-09) the same in every fixed prime-power base above e^10812, which is the statement a 2011 paper lists
+as open for degree 3 and higher.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -278,6 +279,46 @@ where U_b is the law of the sum of b independent uniform digits. Hence P(Σ = b(
   ratio to the prediction is 0.85, 0.92, 0.98, 1.00. **It rests on the conjecture-10 proof; it is not formalised
   and no human has read it.**
 
+## The digit sum of cubes in a fixed base: an answer to Problem 2 of Drmota–Mauduit–Rivat for X³ in large prime-power bases (`DAN12/C10S3/PROOF-NX.md`, `PROOF-PRIMES.md`, `PROOF.md`)
+
+**Theorem (written proofs, 2026-12-08 and 2026-12-09; not in Lean; no human has read them).** Let q be a prime
+power with q ≥ B₀ = e^10812.159… ≈ 10^4695.66 (for q = 2ᵏ: k ≥ 15599). Let m ≥ 1, let w be the number of base-q digits
+of m³, s_q(n³) the sum of the base-q digits of n³, R(k) the number of cube roots of k modulo q − 1, and U_w the law
+of the sum of w independent uniform digits. Let 0 ≤ C ≤ 0.33·√(ln w) and |k − w(q − 1)/2| ≤ C·q·√w, and assume w ≥ q,
+or W_low(1, q) ≤ w < q with 1874(C + 1)/√w ≤ 10⁻³ (W_low(1, q) = 3748 + 471·⌈88.4·log₂ q⌉). Then
+
+  #{1 ≤ n ≤ m : s_q(n³) = k} = m·R(k)·U_w(k)·(1 + η)(1 + ϑ),
+  |ϑ| ≤ 25(C + 1)D/√w + 0.43·w^(−1/3) + 1.48·q^(−1/2)·w^(−0.0465),  |η| < q^((4−w)/3),
+
+with D = 1874 for w ≤ q and D ≤ 563·log_q w + 1563 beyond; and the count is 0 when k is not a cube residue modulo
+q − 1. **For a fixed base q the error tends to 0 as m → ∞.** (U_w(k)·σ_w·√(2π) = e^(−(k−c_w)²/(2σ_w²)) + r with
+|r| ≤ 0.21/w, c_w = w(q − 1)/2, σ_w² = w(q² − 1)/12.) The same holds for sub-intervals of length at least m/q.
+
+- **What it answers.** Drmota, Mauduit and Rivat, *The sum-of-digits function of polynomial sequences* (J. London
+  Math. Soc. 84 (2011)), prove Σ_{n<x} e(α·s_q(P(n))) ≪ x^(1−σ) for a prime q ≥ q₀(d) not dividing the leading
+  coefficient, with a constant that depends on α, and state: "Problem 2. For any integer valued polynomial P of
+  degree d and for any integer k close to ((q − 1)/2)·d·log_q x, give the number of integers n ≤ x such that
+  s_q(P(n)) = k. […] as the estimate (2.1) is not uniform in α Problem 2 remains open for d ≥ 3." The theorem above
+  is that count for P = X³ in the stated bases (their centre differs from ours by at most (q − 1)/2).
+- **What it does not.** Other polynomials; bases below e^10812 (their own threshold for d = 3 is at most e^2183,
+  and they call small bases open); bases that are not prime powers; values of k outside the central window.
+- **Is it new?** A literature search on 2026-12-09 (their preprint read in full; the list of 52 citing papers;
+  arXiv to August 2026; `L7/2026-12-09-dmr-problem2.md`) found no local limit theorem for s_q(P(n)), deg P ≥ 3, in
+  any base, and no bound uniform in α; the nearest is Spiegelhofer's result on the parity of the binary digit sum
+  of cubes (2023). The outside referee knew of none. **That is a negative search, not a priority determination.**
+- **Why it works in a large fixed base.** The Fourier transform of e(θ·digit sum) has L¹ norm N^(3·ln(ln q + 4)/ln q),
+  a small power of N when q is large; the proof only ever sums that mass over arcs, where an inverse theorem for
+  cubic Weyl sums (known, Green–Tao 2012; proved here with explicit constants) confines the frequencies; a single
+  condition on the base, 1164·ln(ln q + 4) ≤ ln q, makes the arcs' mass lose against the saving, uniformly in θ. The
+  parameter A of Theorem S₃ may be taken as log_q w, which is how the fixed base is reached.
+- **The chain of proofs and how each link was checked.** (1) the conjecture-10 proof (inverse theorem, arc mass);
+  (2) Theorem S₃ (n with w-digit cubes, q = 2ᵏ, w ≤ q^A); (3) prime-power bases and the fixed-base corollary; (4) all
+  n ≤ m. Links 1–3 were each read by the program director, by an outside model as a hostile referee, and by an
+  independent agent with experiments that could have falsified single steps; link 4 by the director and an
+  independent agent (its route was the referee's suggestion). Repairs so far were of roundings and justifications,
+  never of a statement. **All readers were AI systems. Before any public claim this needs a human expert or a
+  formal proof.**
+
 ## The digit sum of cubes alone, in bases as small as a power of log N (`DAN12/C10S3/PROOF.md`)
 
 **Theorem S₃ (proved in writing, 2026-12-08; not in Lean).** Let b = 2ᵏ with k ≥ 15599, let A ≥ 1, and let n be
@@ -295,7 +336,8 @@ not.
   exp(c·√(log N)).
 - **What it is.** The local limit theorem for the digit sum of cubes, on an interval of n, in a growing base. In a
   fixed base it is listed as open (Drmota, Mauduit and Rivat 2011, for polynomials of degree at least 3); this
-  does not answer the fixed-base problem, and it needs b to be a power of two.
+  section's range (w ≤ b^A with A fixed) is for growing bases; the fixed-base reading and prime-power bases are in
+  the section above (added 2026-12-09).
 - **The structure.** The digit sum is ≡ n³ modulo b − 1, so its law lives on the cube residues modulo b − 1, and
   (b − 1)ν(s) is the number of cube roots of s (to within 2b^(1−w/3)).
 - **Proof.** The conjecture-10 machinery with the test function e(θd), n on an interval. The characteristic
