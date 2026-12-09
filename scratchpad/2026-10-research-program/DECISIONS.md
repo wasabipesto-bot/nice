@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-09 14:52 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-09 15:07 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -68,6 +68,18 @@ Number 13 (a pilot of google/anneal) was answered on 2026-12-09: not now, look a
   only the first few, or as drafts: say which). Until then nothing is opened.
 - **The timeline** [judged, unchanged]: base 62 ends in late December; for base 64 to start on the new join and
   not on the old one, the review would have to begin by about mid-December.
+- **Added 2026-12-09 15:07 UTC, from your question about GitHub's stacked pull requests and one large pull request.**
+  Your words: "In general I'd like to be able to see the whole thing at once so I can understand how everything
+  fits together … I'm not opposed to just opening one huge PR and working through it on my own."
+  - GitHub's stacked pull requests (generally available since 2026-10-06) need every branch in the same
+    repository; stacks across forks are not supported, and my account can only read `wasabipesto/nice`. Each layer
+    also shows only its own diff, never the whole.
+  - **One pull request (what I recommend for what you describe):** head `prs3/midout-20-audit-extras`, which has
+    the same tree as `dev/mo-server` in twenty commits instead of 188. Description drafted:
+    `G2/PRS/bodies2/ONE-PR.md`. The whole diff is 28,926 lines and 1.2 MB, above what GitHub documents it renders
+    in one view (20,000 lines, 1 MB), so the browser shows it in full only commit by commit; a local checkout
+    shows all of it.
+  - Still your word to give: "open it" (one pull request), or the series, or nothing.
 - **If you say nothing:** nothing is opened.
 
 ## 7. Four things the server proposal leaves as they are, which the independent review and the soundness pass flagged (new 2026-12-02)
