@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-09 06:23 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-09 14:28 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -203,6 +203,26 @@ independent checker agents. No error of substance was found in any link, but a c
 
 **If you say nothing:** (a). I keep extending and checking the mathematics (other cubic polynomials and
 non-prime-power bases are the natural next statements) and do not contact anyone.
+
+## 13. A pilot of Anneal on two leaf functions? (new 2026-12-09, from your question)
+
+**Context.** You asked whether google/anneal could bridge the Rust code and the Lean proofs. From its README and
+alpha guide (read today; not run): it proves that Rust functions, as compiled to MIR, meet specifications
+written in Lean 4, and CI can fail when the code stops meeting them. It is two weeks old and alpha. It fits
+only a narrow part of this codebase: scalar and fixed-array arithmetic with no external crates and no closures.
+It cannot see the GPU kernels, anything that calls malachite, or the drivers.
+
+- **(a) Nothing (the default).** The claims registry and the conformance fixtures stay the bridge.
+- **(b) A pilot, half a day of one agent on ivory, nothing pushed:** install the published alpha, verify
+  (1) the u128 digit-uniqueness check for one base against the Lean definition of PR #160 and (2) the 384-bit
+  multiply of the middle-out reference (`arith.rs` on `dev/mo-server`), and report the real friction (lines of
+  Lean per function, what had to be rewritten, run time). I recommend this if you are curious; it changes nothing
+  in the repository.
+- **(c) A cheaper guard that needs no new tool:** have `check_claims.py` record a fingerprint of every Rust item
+  the registry names, so CI fails when one changes until the row is re-affirmed. An alarm, not a proof; one small
+  pull request on top of #160 once that is no longer a draft.
+
+**If you say nothing:** (a).
 
 ## What happens next if you say nothing
 
