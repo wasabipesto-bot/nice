@@ -18,6 +18,9 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   checked against the records (three statements corrected: two of the four speed ratios are scaled, a disagreeing
   check is logged not refused, fault kinds not enumerated). CI being watched.
 - For the next director: the hold is lifted for #286 only. The routine's prompt is updated to say so.
+- CI on #286 (2026-12-09 16:17 UTC): upstream 7 pass, 2 skipped, the two macOS jobs cancelled without a runner (I cannot
+  re-run upstream); the parity workflow on the fork at `20f2a8c2` passes on Metal and lavapipe (run 48340072916).
+  Not run at this commit: the GPU build on stock macOS (`documented-deps.yml` is not on the fork's `main`).
 
 ## 2026-12-09, 06:24 UTC: cycle 30: the cube digit-sum theorem holds in a fixed base (a published open problem, for cubes)
 
