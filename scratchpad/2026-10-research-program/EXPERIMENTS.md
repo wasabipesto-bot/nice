@@ -5,6 +5,84 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C1.0 Conjecture 1 at base 32: counter adapted and validated, prediction frozen, count launched on the M4 (2026-12-10 05:55–06:28 UTC; one Sonnet engineer, 33 minutes; `DAN12/C1/`)
+
+- **What runs.** The pair-balanced level counts Q_j(32) for (n, n²): 338,267,855,850,524 candidates
+  (n from 1,125,899,906,842,624 to 6,369,051,672,525,772, 11 + 21 digits, n ≡ 0 or 30 mod 31), in 720 restartable
+  pieces, six processes at low priority on the M4, `~/claude/runs/pairs32-1210/` there. Launched
+  2026-12-10T06:17:55Z; after ten minutes 7.93 × 10⁸ candidates/s (7.6 ns per candidate per process), no error
+  line; expected finish about 2026-12-15 05:00 UTC. Collect with `bash DAN12/C1/src/collect32.sh` (it deletes
+  nothing on the M4); it has been tested on synthetic input only.
+- **The counter** (`C1/src/pairs.c`, from C8's): sixteen 4-bit fields fill the 64-bit word. The argument the
+  counter relies on (no field above 14 on the counted path) holds; the side argument of C8's README (a total
+  below 2⁶⁴) does not hold at sixteen fields and is not relied on: every counted verdict is redone exactly
+  (`C1/NOTES.md`). Base 16 has no candidates at all (no length split), so it cannot serve as a check.
+- **Validation before the count** (`C1/README.md`, `C1/runs/`): bases 12, 14, 18, 20 in full against the Python
+  reference, equal; base 24 in full (7,617,937,806 candidates) identical to C8's log line for line; base 32, five
+  windows of 2.7 × 10⁸ candidates with every candidate through the exact path, on ivory and on the M4: no
+  MISMATCH, equal checksums and histograms; one window of 2.1 × 10⁶ candidates against pure Python, equal. Not
+  exercised at base 32: a root of level 0 or 1 (none fell in a window; same code as at bases 24–30).
+- **Prediction frozen at 2026-12-10T06:17:20Z**, 35 s before the launch (`C1/model/pred_v3_b32.txt`, hashes in
+  `pred_done_b32.txt`): Q₀ = 1,594.03, Q₁ = 96,475.39, m(m − 1)Q₀/(4Q₁) = 0.9914; total pair-balanced 15,132,298.
+  My brief named `edge_model3.py` as the frozen model; that file was written after the base-30 count. The engineer
+  froze the right one (`edge_model2.py 32 3`, the run behind base 30's prediction); the other gives the same
+  numbers at the same setting (`model/check_model3_b32.txt`, checked by me). Rule 1 of `C1/SKETCH.md` corrected.
+- **Verdict rules** (fixed before the count, `C1/SKETCH.md`): pooled last step over bases 30 and 32: deficit if
+  ≤ 1 − 3σ, none at the level measured if within 2σ of 1. Nothing is known yet.
+
+## C10D.1 The digit-sum local limit theorem for every degree and every integer polynomial; the cube threshold at e^946 (2026-12-10 05:50–06:26 UTC; ivory; `DAN12/C10D/`)
+
+- **What was established (written, not in Lean).** `C10D/PROOF.md`. Part I, **Proposition W_d**: if
+  |Σ_{0≤m<M} e(P(m))| ≥ δM for a real polynomial of degree ≤ d with coefficient γ_d at m^d (any M ≥ 1, 0 < δ ≤ 1), some
+  1 ≤ Q ≤ 2^(a_d)·δ^(−e_d) has ‖Qγ_d‖ ≤ 2^(c_d)·δ^(−f_d)·M^(−d); (a, e, c, f) = (6, 2, 16, 6), (31, 10, 74, 26),
+  (129, 42, 403, 134), (518, 170, 2087, 690) for d = 2…5; e_d = (2/3)(4^(d−1) − 1), f_d = (d − 1)e_d + 2d. Part II,
+  **Theorem S_P and its Corollary**: for d ≥ 2, P ∈ ℤ[X] of degree d, leading coefficient 1 ≤ ℓ ≤ b^a′ (a′ ≤ log₂ b),
+  P ≥ 0 on ℕ, prime power b ≥ B₀(d) = e^151.38, e^946.23, e^5650.73 (d = 2, 3, 4), m ≥ (dH)², w the digit length of
+  P(m): #{0 ≤ n < m : s_b(P(n)) = s} = m·R_P(s)·U_w(s)·(1 + η)(1 + ϑ) in the window |s − c_w| ≤ C·b·√w,
+  C ≤ 0.33√(ln w), with |ϑ| ≤ 25(C + 1)D/√w + 0.43w^(−1/3) + 1.48b^(−1/2)w^(−0.0465), |η| ≤ (b − 1)/m, for w ≥ b (or
+  W_low ≤ w < b and (C + 1)D/√w ≤ 10⁻³); 0 when R_P(s) = 0. At d = 3, a′ = 0: D = 228 (was 1874) for w ≤ b,
+  ≤ 67.6·log_b w + 190.1 beyond; W_low(1, b) = 456 + 63⌈88.77·log₂ b⌉. It contains C10F.1's statement.
+- **Whose idea.** Mine, this morning, from re-reading S3 §4 and §7 and C10 §4: (1) the polynomial enters the cube
+  proof only through the transfer lemma; (2) that lemma uses only the top coefficient, while the constants 78 and
+  232 it quoted are those of the second coefficient (Step 4 of C10 Proposition 4.5); Steps 1–2 give an induction
+  on the degree for the top coefficient (`C10D/SKETCH.md`, with kill criteria K1–K4; my recursion
+  `C10D/director_w.py`: f = 8, 36, 176, thresholds e^190, e^1190, e^6895). The prover's: Dirichlet's lemma in the
+  small-M case, which lowers f_d by e_d (thresholds e^151, e^946, e^5651); the parameter τ₁ that keeps the edge
+  mass under control for large leading coefficients; the lemma m₀(P) = (dH)². Two numbers in my sketch were
+  mis-evaluated (e^152, e^6600 for my own recursion) and are corrected there with a note.
+- **Probe before the prover** (`C10D/probe.py`, `probe_1.out`–`probe_3.out`; 400,000 random n per case): no
+  off-lattice value in any case; with E edge digits kept at each end and the middle uniform, the total-variation
+  distance from the sample falls toward the sampling noise as E grows for nine (base, P) cases, degrees 2–5,
+  bases 6–27, non-monic and composite included (table in `SKETCH.md`); one row measured nothing (an interval of
+  4,915 integers) and is marked so.
+- **Readings.** Prover: one Opus agent, 18 minutes, 304k tokens. **Mine:** Part I line by line against my own
+  derivation (every exponent, both hypotheses of Lemma 4.1, the table to d = 4 by hand); every changed inequality
+  of Part II recomputed (parameters at d = 2, 3, 4; items 1–7; E_small, E_big; §8.4 at D ≥ 60; (iii); m₀(P); the
+  Corollary's chain); my own list of every place where S3, SP, NX use a numerical size: no error found. **I did
+  compute the logarithmic derivative in II.7, saw that it is negative only from x > 5, and did not record that
+  the text said "x ≥ 4"**: the referee did. **Outside referee** GPT-6.2 Astra, $1.01
+  (`ADVISOR/2026-12-10-c10d-referee.md`): Part I "correct"; Part II correct with two numerical arguments to
+  repair (D ≥ 60 was only true for the table's exponents, the abstract input allowed D = 54; the derivative
+  claim); the audit "correct for the imported analytic steps", with S3 §8.5's two base-dependent facts to
+  re-justify; the corollary's cap a′ ≤ log₂ b made explicit; a qualified answer to the 2011 problem (prime-power
+  bases, ℤ[X], the central window, effective). **Independent checker** (one Opus agent that saw only the proofs,
+  7 minutes, `C10D/check2/`): **"no error found"**; re-derived the induction before reading it (same recursion);
+  Table I to d = 7 in exact integers; the audit list ("no place is missed"); the same D = 54 slip; adversarial
+  polynomials (bX³, (b − 1)X² + 1, non-monotone); exact identities at bases 3–9 to 6·10⁻¹³; exact laws over 10⁵
+  values. (It wrote one scratch file with a shell heredoc instead of the file tool and said so.)
+- **Repairs applied by me** (`PROOF-v1.md` kept): Input W requires e + f ≥ 8; r from the exact bound; S3 §8.5's
+  two facts re-justified; "decreasing for x > 5"; "degree at most d"; the table's rounding directions
+  (1.14·10¹² → 1.141·10¹²; W_low 7,634,859 at the exact threshold, 7,634,922 at the rounded one); a remark for
+  leading coefficients above b^⌊log₂ b⌋; II.8's grid ratios marked as observations. `check.py` re-run by me before
+  and after: exit 0.
+- **Kill criteria.** K1 (induction closes): passed. K2 (no lower coefficient, coprimality or monotonicity
+  needed): passed, confirmed by both outside readings. K3 (agreement with `C10S3/PROOF-NX.md` at P = X³): passed
+  (same statement, smaller constants). K4 (probe): passed before the prover started.
+- **What it is not.** Read by any human; in Lean; a statement about bases below e^151 (d = 2), e^946 (d = 3) or
+  about bases that are not prime powers; about integer-valued polynomials with rational coefficients; about the
+  tails; anything that changes the search.
+- **Cost.** Subagents: one Opus prover, one Opus checker; outside model $1.01 (December $6.42 of $10).
+
 ## C10F.1 The digit sum of cubes in a fixed base, prime-power bases, and all n ≤ m (2026-12-09 05:42–06:23 UTC; ivory; `DAN12/C10S3/`)
 
 - **What was established (written, not in Lean).** (1) `PROOF-PRIMES.md`: Theorem S₃ holds for every prime power

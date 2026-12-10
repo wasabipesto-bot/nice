@@ -1,0 +1,70 @@
+1. **Part I — correct.** The decisive point is the use of the *actual* density \(\delta_h=|S_h|/M_h\) before replacing \(M_h\) by \(M\); this avoids assuming that a good shift leaves an interval of length comparable to \(M\).
+
+   - The diagonal in the differencing identity is \(M\). Bounding the bad correlations by \(\delta^2M/8\) and the good ones by \(M\) gives \(\#\mathcal G\ge(3\delta^2M/4-1)/2\ge\delta^2M/4\). The last inequality needs \(\delta^2M\ge4\), supplied by \(X_1\).
+   - The coefficient at \(m^{d-1}\) is \(d h\gamma_d\), including when it is zero. The error from \(W_{d-1}\) is bounded using \(M_h^{f-(d-1)}|S_h|^{-f}\), with the inequality in the correct direction because \(f\ge d-1\).
+   - Pigeonholing costs at most \(2^{a+3e}\delta^{-2e}\), hence gives at least \(\eta M\) shifts, not just \(\eta(M-1)\). With \(H=M-1\), \(M\ge X_1\) gives \(H\ge M/2\ge64/\eta^2\); \(M\ge X_2\) is precisely the other condition \(\varepsilon\le\eta/16\). The resulting denominator exponents are \(2a+6e+5+\lceil\log_2d\rceil,\ 4e+2\); the error exponents before the maxima are \(2a+6e+3f+c+11,\ 2f+4e+4\).
+   - In the complement of the main case it suffices that **one** of the two Dirichlet comparisons holds. With \(N=\lfloor 2^{a_d}\delta^{-e_d}\rfloor\), \(N\ge1\) and \(1/(N+1)<2^{-a_d}\delta^{e_d}\), also at integral endpoints. Raising the failed threshold \(X_i\) to the \(d\)-th power gives exactly the corresponding constraints on \(a_d+c_d,\ e_d+f_d\). This covers \(M=1\) and \(\delta=1\).
+   - The recursion gives \((0,0,0,1),(6,2,16,6),(31,10,74,26),(129,42,403,134)\). For \(d\ge3\) the second \(f\)-entry exceeds the first by \((2d-4)e-2>0\), and is at least the third even after the ceiling; at \(d=2\) all three are 6. Thus the displayed closed form for \(f_d\) holds **for \(d\ge2\)**. There is no conflict with quantitative Weyl inversion: only one coefficient is recovered, with degree-dependent powers, not a sharp simultaneous approximation.
+
+2. **Part II — two defective numerical arguments, both repairable.** The failures are “Here \(D\ge60\)” in II.6 for the **abstract** input \(W\), and “decreasing for \(x\ge4\)” in II.7. Neither requires changing the error constants of the theorem.
+
+   **Residues and transfer — correct.** The interval is consecutive, and \(P\in\mathbb Z[X]\) makes its residue depend only on the input class. Summing the class-count discrepancies, each of absolute value \(<1\), gives the stated *relative* discrepancy \((b-1)/M\) for positive \(R_P(s)\). After the shift the top coefficient is \(\ell\alpha\); \(r=z/(Q\ell)\) costs \(\ell\) in the denominator but **divides** the error by \(Q\ell\). Thus \(Q_T=2^a b^{a'}T^e\), and (S), in the form \(1/(\ell M^d)\le2b^{\kappa_0-w}\), gives \(V_T=2^{c+1}b^{\kappa_0}T^f\). No removal of a lower-degree term is needed.
+
+   **II.4, items 1–7 — correct.** In order:
+   1. \(L\ge 2a+c+4\) absorbs \(2^a\) and \(2^{c+1}\) separately.
+   2. The integer offsets in the ceilings give \(p_0=2K_1-1,\ s_0\le K_2\); their sum is at most \(gm_0+2a'+\kappa_0+2\).
+   3. For variable \(T\) the two ceiling losses cost at most 2, the binary constants at most 1, leaving \(3+2a'+\kappa_0+g\log_b T\).
+   4. \(K_1+K_2+a'-(2K_1-1)=(f-e)m_0+\kappa_0+1\ge0\), so the two required digit strings fit the two edges.
+   5. \(D-K_1-K_2\ge7\) suffices for all three separation inequalities.
+   6. \(\tau_1\le a'/15+0.4\) and \(\log_b(2\pi)<0.05\) give the claimed telescoping margin.
+   7. The ceiling in \(m_0\) gives the stated lower bound on \(2m_0/3\), with no rounding loss.
+
+   **II.5 — correct.** In the small sums the dyadic ratio is \(2^{-2/3}\), and the constant \(4\cdot2^{1/3}/(1-2^{-2/3})<13.62\). The exponent including the \(b\) products but before absorbing 13.62 is at most
+   \[
+   1+\frac{3+2a'+\kappa_0}{3g}-\frac{2m_0}{3}
+       \le -1.2A-\frac53+\frac1g .
+   \]
+   Absorption needs \(\log_b13.62\le1/6-1/g\), which holds even at \(g=10\). In the large sums, the three bounds are \(2\pi w b^{K_2-D},\ \rho^{\lfloor(w-2D)/(K_1+2)\rfloor},\ b^{K_1+2-(w-2D)}\). Item 6, \(17\log(1/0.96)>\log2\), and \(w-2D\ge K_1+2+Y\), respectively, bound each by \(b^{-Y}\). The remaining exponent is \(m_0/3+\tau_1-Y=-1.2A-2\), with prefactor \(12\le b^{1/2}\).
+
+   **II.6(ii) — repair the domain and one rounding.** For the Table I input, \(D\ge60\) is correct. Then \(2D/w\le1/(30\,000\,000)\), so \(r\le1.0000000334\). The coefficients \(6.0000003\) in \(u\), \(12.0000006\) in \(\nu_+\), and \(0.0061\) for the extra term in \(\nu_-/\lambda\) suffice. The power in the bound on \(\varepsilon_U e^u\) is **\(-0.3465999\)**; keep that power also when substituting \(3.6\cdot10^9\). The result is still \(<1.03\cdot10^{-4}\). The numerator coefficients are at most \(24.1523,\ 0.4200002\); division by \(0.98779\) gives at most \(24.451,\ 0.4252\).
+
+   For the theorem as quantified, \(g\ge10,\ f\ge e\) gives \(e+f\ge7\), not \(e+f\ge8\); the parameter inequalities do not exclude \(e=3,f=4\). Use \(D\ge 6\cdot7+3+5+4=54\), without making any claim about optimal inverse exponents. Then \(w\ge2.916\cdot10^9,\ r<1.000000038\); the same \(6.0000003,\ 12.0000006,\ 0.0061\) work, since \(b\ge e^{151}\). Now \(\varepsilon_U e^u<1.2\cdot10^{-4}\), and the denominator is at least \(0.98778\). The quotient is still below \(25\lambda+0.43w^{-1/3}\).
+
+   **II.6(iii) and the \(m_0(P)\) lemma — correct.** \(D\ge\kappa_0+a'+6d\) and \(w\ge10^6D^2\) more than suffice for \((b-1)/M<0.001\). At \(N=w\), the Gaussian lower bound loses at most \(0.21/w\), which is at most \(0.01w^{-0.6534001}\) for \(w\ge6600\). Thus the main-term constant is at least \(0.999\cdot0.99/0.7237>1.36\); \(2/1.36<1.48\). In the polynomial lemma, \(m-1\ge2H\) controls the geometric tail, \(P'>0\) beyond \(x_1\), and the separate estimate for \(n<x_1\) is at most \(\ell(dH)^{d+1}/2\le P(m)\). Eventual increase **alone** would not have justified the last comparison with the early values.
+
+   **II.7, \(w\ge b\) — repair the derivative, not the range.** With \(x=\ln w\ge151\), the estimates \(a'\le1.4427x,\ g\le x/15\) are valid under the corollary's cap on \(a'\). Recomputing:
+   - \(m_0\le1.8A+a'/g+5.05\). In \(D\) the coefficient of \(m_0\) is at most \(1.034g\), giving \((1.8612g+2.2)A+3.034a'+5.2217g+8\). Here \(1.8612+5.2217/151<1.9\) and \(2.2+3.034(1.4427)+8/151<6.7\). Thus \(D\le2.57gx\le0.172x^2\).
+   - The logarithmic derivative of the resulting \(\lambda\)-majorant is
+     \[
+     \frac{0.165}{\sqrt x(0.33\sqrt x+1)}+\frac2x-\frac12.
+     \]
+     It is **positive at 4**. The given upper bound \(5/(2x)-1/2\) is negative for \(x>5\), sufficient here. The majorant at 151 is about \(3.2\cdot10^{-29}\).
+   - \(K_1+2\le0.9gA+1.5a'+2.525g+3\le(0.92g+2.2)x\le1.14gx\). For \(c_1\) the coefficient check is \(17(1.8+0.1(1.4427)+3.784/151)<33.48\). Hence \(c_1L+1\le48.4x^2\), and \(1.14(48.4)<55.2\). This gives \(W_{\rm low}\le0.35x^2+55.2gx^3\le4x^4\). The last exponential comparison has derivative \(1-4/x>0\) on the range used.
+   - The additive-to-relative exponent is \(1.1535-1.2=-0.0465\); for \(w<b\) there is the additional factor \((w/b)^{1.2}\le1\). The separate \(\lambda\) hypothesis in that case must be retained.
+
+3. **Audit — correct for the imported analytic steps; not literally “verbatim” for the numerical deductions.** I find no additional cube-dependent lemma needed for the comparison. The points at which a hidden old lower bound would matter are these:
+
+   | Place checked | Actual requirement |
+   |---|---|
+   | S3 §2, NX §1 | The DFT is evaluated on a string in \([0,b^w)\), not necessarily of exact length \(w\); inversion uses \(P(n)-s\bmod b-1\). No injectivity, monotonicity or uniform distribution of \(P(n)\) is used. |
+   | S3 §§3, 5, SP §§2.1–2.2 | The cells are those of the **frequency** digits \(a_{i+1}(h)\). The envelope and \(\rho\) estimates need only \(b\ge64\); the prefix count uses spacing of rationals. For unbounded dyadic \(T\), it is part **(b)** of 5.1*, not part (a), that covers \(p+s>w\). |
+   | S3 §§6–7, SP §2.3 | SP's lemma takes any integer \(K\ge0\). At \(K=K_1\) it needs neither 469 nor a block of length 471. Stabilisation uses \(D\ge K_1+1\), the kernel uses \(w-D\ge K_1+K_2+2\), and \((\tau)\) uses \(b\ge128,\ D\ge K_2+4\). The *number* of blocks, not an absolute minimum size per block, pays for the power of \(b\). |
+   | S3 §8, SP §§1, 2.4, NX §4 | U* uses \(b\ge64,\ N\ge64\) for \(0.21/N\), with the odd-base extension in SP. Here \(N\ge(K_1+2)\lceil c_1L\rceil\). The edge law may be arbitrary (choose any law on a null conditioning event). S3 **§8.5 as well as §8.4** uses a large-base variance comparison: at \(N=w\) one must rejustify \(6b^2/(b^2-1)\le6.0000001\); \(b\ge e^{151}\) suffices. One cannot import SP's \(1+10^{-9000}\). |
+   | S3 §§4, 8.5, SP §§2.5, 4, NX §§2–5 | The special length estimate occurs both in transfer and in the residue lower bound; both have been replaced. The old binary cutoffs pay for \(Q,V,p,s\); they are not hypotheses of the arc or kernel lemmas. SP's fixed-base size estimates and NX's least-\(m\), centre-shift and relative-subinterval calculations are **not** base-free lemmas to cite unchanged. |
+
+   In particular NX §5's shift by at most \((b-1)/2\) from the centre based on \(3\log_b m\) is specific to the cube. It is not needed when the centre is defined from \(w\). Neither S3's corollary for \(N_w=b^{w/3}\) nor its small-\(w\) examples are steps of this proof.
+
+4. **Statement — the unrestricted leading-coefficient wording is not the finite corollary as stated.** The condition \(\ell\le b^{a'}\) **and** \(a'\le\log_2 b\) can be impossible at a fixed admissible base. Taking \(m\) larger does not make such an \(a'\) exist. Either advertise that cap for the explicit two-case corollary, or distinguish it from the following unrestricted **eventual** conclusion: choose any fixed integer \(a'\ge\max(0,\lceil\log_b\ell\rceil)\) in the interval theorem. For fixed \(b,P\), with \(A=\log_b w\) eventually, \(D=O_{b,P}(1+A)\) and \(W_{\rm low}=O_{b,P}((1+A)^2)\). Hence both the width and the \(\lambda\) conditions eventually hold throughout the stated window, effectively. This repair does not assert that \(w\ge b\) alone works uniformly with the cap removed.
+
+   Under the written hypotheses the corollary follows: \(0\le P(n)\le P(m)<b^w\) on either interval and \(2\ell m^d>P(m)\ge b^{w-1}\). Padding changes no sum, even if \(m\) is **not** sampled. Use the residue probability of the interval actually sampled. There is no missing coprimality condition with \(b\) or \(b-1\), or global monotonicity condition. Lower coefficients do affect \(R_P,\nu_m\) and the actual edge law; it is the analytic **bounds** that are independent of them.
+
+5. **Problem 2 — only a qualified answer.** For fixed sufficiently large **prime-power** base, \(P\in\mathbb Z[X]\) of the specified sign and degree, and sufficiently large \(m\), the count is relative to \(mR_P(s)U_w(s)\) on supported residue classes and zero on the others. The relative asymptotic is in the window \(|s-c_w|\le0.33b\sqrt{w\ln w}\), with the finite-size conditions of item 4, not throughout the tails. Here \(w=d\log_b m+O_{b,P}(1)\); changing to a literature centre requires allowing that bounded digit-length shift. U* permits a Gaussian equivalent in this window. The integer-valued case in \(\mathbb Q[X]\) is **not** proved: in particular its residue law need not be a count of input classes modulo \(b-1\). The bounds are effective, not a practical sample-size estimate or a uniform unrestricted threshold in the coefficients. The cited open-problem statement is historical, not evidence of current priority.
+
+   The DMR number \(\exp(67d^3(\ln d)^2)\) is a **sufficient upper bound** on a threshold for a different exponential-sum assertion, not a necessary base size for a local limit law. Beating its numerical cubic value is not a contradiction. The checks relevant to that improvement are precisely whether the denominator must also approximate the quadratic coefficient (it need not), whether the small-sum arc mass really costs \(T^{(2e+f)\ln G/\ln b}\) including all \(b\) products (it does), and whether the resulting additive error remains relative at the window edge (the positive margin is \(1.2-1.1535\)).
+
+**Further slips and numerical repairs**
+
+- II.3: “of degree \(d\)” should be “of degree at most \(d\)” at \(h=0\).
+- Distinguish the exact \(B_0\) from its rounded-up sufficient replacement. In the cubic case \(x_0\simeq946.22434\); \(W_{\rm low}(1,b)=7{,}634{,}922\) at the **rounded** real \(b=e^{946.23}\), but \(7{,}634{,}859\) at \(e^{x_0}\). The one-decimal binary exponents are approximations, not equalities or all safe thresholds.
+- For \(a'=0,\kappa_0=1,A=1\) the exact coefficients of \((C+1)^2\) in the \(\lambda\) width test are \(3.6\cdot10^9,\ 5.1984\cdot10^{10},\ 1.140624\cdot10^{12}\). In particular \(1.14\cdot10^{12}\) rounds **down** if intended as sufficient.
+- II.8: a finite grid does not prove the universal ratios \(0.146,0.168\). For the first, writing \(t=m_{0,\rm NX}\), handle \(t=6\) by \(D_{\rm new}\le273\); for \(t\ge7\) use \(A\le(t-4)/1.8\) in the displayed upper bound to get \(D_{\rm new}<37.56t+49.45<0.146(311t)\). For the second, include the ceiling loss: the middle-length ratio is at most \((73/471)(1.083+1/(c_{1,\rm NX}L))<0.168\) on the claimed range. “Verbatim” also overstates the residue bracket: the new (S) is weaker, and the sharper NX bound on \((b-1)/M\) follows when one reinstates NX's (S).

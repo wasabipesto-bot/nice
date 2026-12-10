@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-09 15:19 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-10 06:26 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -43,6 +43,10 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
 - **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
+- **New 2026-12-10:** the same theorem for **every integer polynomial of every degree** d ≥ 2, in prime-power bases above
+  e^151, e^946, e^5651 (d = 2, 3, 4); for cubes the threshold falls from e^10812 to e^946 (`DAN12/C10D/PROOF.md`; three
+  AI readings, no error found). Item 12 is updated. A count for Dan's conjecture 1 at base 32 is running on the M4
+  (about six days; `DAN12/C1/`).
 - **New 2026-12-09:** the digit-sum theorem for cubes holds in every **fixed** prime-power base above e^10812, for all
   n ≤ m: the statement a 2011 paper (Drmota, Mauduit, Rivat) lists as open for degree 3 and higher. Written proofs,
   checked only by AI readers. How to handle it is item 12.
@@ -177,6 +181,15 @@ Rivat (J. London Math. Soc. 84 (2011)) state exactly this count as their Problem
 d ≥ 3"; a literature search found nothing later (`L7/2026-12-09-dmr-problem2.md`). It is for cubes only and for
 astronomically large bases. The summary for a reader outside the project is the section "The digit sum of cubes
 in a fixed base" of `DAN12/FOR-DAN.md` (and the Claude doc).
+
+**Added 2026-12-10 06:26 UTC: the result is now for every degree, and the cube threshold is e^946.** `DAN12/C10D/PROOF.md`
+(one proof, three AI readings, no error found, five small slips repaired) gives the same count for every
+P ∈ ℤ[X] of degree d ≥ 2 with positive leading coefficient, in every prime-power base above e^151, e^946, e^5651
+for d = 2, 3, 4. It rests on a new inverse theorem for the top coefficient of an exponential sum of any degree,
+by induction on the degree, and it contains the cube theorem. The options below are unchanged; (b) now has more
+to read (five files, about 24,000 words) and more reason. The outside referee's wording of what may be claimed:
+a qualified answer to the 2011 problem (prime-power bases, integer coefficients, the central window, effective),
+and "the cited open-problem statement is historical, not evidence of current priority".
 
 **Why it is a decision.** Every reader so far was an AI system: my own line-by-line readings (which passed
 several rounding and wording slips that the outside referee then caught), an outside model as referee, and

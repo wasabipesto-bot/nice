@@ -110,6 +110,10 @@ that card is fork `exp/n16-join-base` with `N16/WINDOW-PLAN.md` (doubling modes,
 
 ## Standing re-checks
 
+- **C1, the base-32 count on the M4** (launched 2026-12-10 06:17 UTC, expected to finish about 2026-12-15
+  05:00 UTC): each day one look at `~/claude/runs/pairs32-1210/logs/progress.txt` on mayalaran (pieces done, any
+  rc ≠ 0, six counters alive); when it says `all done`, run `bash DAN12/C1/src/collect32.sh` on ivory and apply
+  the verdict rules of `DAN12/C1/SKETCH.md`. If the launcher died, rerunning `src/run_m4_32.sh` there resumes.
 - **google/anneal** (the user, 2026-12-09): re-read on 2027-01-09, then monthly; criteria and log in
   `TOOLS/ANNEAL.md`; tell the user when they are met. No pilot before the user's yes.
 

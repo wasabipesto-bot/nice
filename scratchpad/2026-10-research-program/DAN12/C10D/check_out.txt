@@ -1,0 +1,83 @@
+[I] Part I: the recursion for (a_d, e_d, c_d, f_d), exact
+   d  a_d  e_d  c_d  f_d  g=2e+f   f-branches(main,s1,s2)   c-branches(main,s1,s2)
+   2    6    2   16    6     10   (6, 6, 6)                (14, 16, 12)
+   3   31   10   74   26     46   (24, 26, 17)             (69, 74, 47)
+   4  129   42  403  134    218   (96, 134, 57)            (285, 403, 163)
+   5  518  170 2087  690   1030   (440, 690, 273)          (1326, 2087, 815)
+   6 2064  682 10338 3422   4786   (2064, 3422, 1385)       (6224, 10338, 4166)
+  closed forms: e_d = (2/3)(4^(d-1) - 1), f_d = (d-1) e_d + 2d (d = 2..6): checked
+  SKETCH: e = [2, 10, 42, 170, 682], f = [8, 36, 176, 860, 4104], 2e+f = [12, 56, 260, 1200, 5468]
+  here:   e = [2, 10, 42, 170, 682], f = [6, 26, 134, 690, 3422], 2e+f = [10, 46, 218, 1030, 4786]
+
+[I2] differencing identity (exact), Lemma 4.2 (numerical), Dirichlet (exact)
+  Delta_h P has degree <= d-1 and top coefficient d*gamma_d*h: 60 random rational P (d = 4, 5), exact
+  Lemma 4.2 |S|^2 <= M + 2 sum|S_h|: 80 cases (d = 4, 5; M <= 500), max ratio 1.0000
+  Dirichlet: some 1 <= Q <= N has ||Q gamma|| <= 1/(N+1): 300 random rationals, exact
+
+[B] B0(d): least B >= 2 with 3g ln(ln B + 4) <= ln B (and side conditions); x0 rounded UP
+  d=2 g=  10: x0 in (151.37, 151.38] -> B0(d) = e^151.38 = 2^218.4 = 10^65.7 (rounded up); phi(x0^) = 0.0038; side 2a+c+4 = 32 <= log2 B0
+  d=3 g=  46: x0 in (946.22, 946.23] -> B0(d) = e^946.23 = 2^1365.1 = 10^410.9 (rounded up); phi(x0^) = 0.0048; side 2a+c+4 = 140 <= log2 B0
+  d=4 g= 218: x0 in (5650.72, 5650.73] -> B0(d) = e^5650.73 = 2^8152.3 = 10^2454.1 (rounded up); phi(x0^) = 0.0080; side 2a+c+4 = 665 <= log2 B0
+  d=5 g=1030: x0 in (32060.28, 32060.29] -> B0(d) = e^32060.29 = 2^46253.2 = 10^13923.6 (rounded up); phi(x0^) = 0.0005; side 2a+c+4 = 3127 <= log2 B0
+  d=6 g=4786: x0 in (173188.47, 173188.48] -> B0(d) = e^173188.48 = 2^249858.2 = 10^75214.8 (rounded up); phi(x0^) = 0.0031; side 2a+c+4 = 14470 <= log2 B0
+  PROOF-PRIMES (g = 388): x0 = 10812.1591 (10812.159 there)
+
+[P] Part II changed inequalities at extreme parameters, d = 2..6
+  9408 parameter sets (d, L, A, a', kappa0); least margins (all must be >= 0):
+    (K): 1/(3g) - log_b G                      1.26409e-12
+    (i) D-K2-(A+Y+log_b 2pi)                   15.621
+    (iii) (K1+2)ceil(c1 L) - (K1+2+Y)          295150
+    1 - (2a+c+4)/L (p_T + s_T)                 0.853477
+    2D - p0 - s0                               57
+    2m0/3 - (1.2A + (2a'+k0)/(3g) + 8/3)       0
+    D - (K1+1)                                 46
+    D - (K1+K2+2)                              7
+    D - (K2+4)                                 18
+    D - p0                                     35
+    D - s0                                     22
+    E_big: (-1.2A-1.5) - exp                   0.483585
+    E_small: (-1.2A-1.5) - exp                 0.0494151
+    L - (c+1) (V_T0 <= b^K2)                   201.395
+    L - a (Q_T0 <= b^K1)                       212.395
+    p0+s0 - (g m0 + 2a'+k0+2) (=0)             0
+  (ii): 17*0.04082 = 0.69394 >= ln 2; 0.04082 <= ln(1/0.96) = 0.0408220; 4*2^(1/3)/(1-2^(-2/3)) = 13.61932 <= 13.62
+
+[K] kill criterion: d = 3, P = X^3, a' = 0 against PROOF-NX (kappa0 <= 10)
+  over 324 values of A in [1, 1e9], kappa0 = 1..10, L from log2 B0(3) to 1e9:
+  max D_new/D_NX = 0.1454, max W_low_new/W_low_NX = 0.1674 (both < 1: the new theorem applies wherever NX does, with smaller error)
+  A = 1, kappa0 = 1: m0 = 6, K1 = 61, K2 = 158, D = 228 (NX: 1874), c1 = 88.7696 (NX: 88.4), K1 + 2 = 63 (NX: 471)
+
+[C] Corollary: w >= b (A = log_b w), kappa0 = 1, a' <= log2 b => W_low(A,b) <= w and lambda <= 1e-3
+  d=2: max ln(W_low/w) = -134.2, max ln(lambda/1e-3) = -60.6 (both < 0)
+  d=3: max ln(W_low/w) = -925.2, max ln(lambda/1e-3) = -455.5 (both < 0)
+  d=4: max ln(W_low/w) = -5625.9, max ln(lambda/1e-3) = -2805.1 (both < 0)
+  d=5: max ln(W_low/w) = -32031.9, max ln(lambda/1e-3) = -16007.3 (both < 0)
+  d=6: max ln(W_low/w) = -173156.6, max ln(lambda/1e-3) = -86568.9 (both < 0)
+  D <= (6.85g + 17) ln w and W_low <= 4 (ln w)^4 < w: checked on the grid, d = 2..6
+  d=3, a'=0, kappa0=1: D(1) = 228; D(A) - 67.6A <= 189.856 <= 190.1 for A in [1, 101] step 1/50
+  d=3: c1(1) = 88.7696, W_low(1, b) = 456 + 63*ceil(88.7696*log2 b); at b = B0(3): 7634922
+  d=2, A=1, a'=0, kappa0=1: m0=6 K1=13 K2=38 D=60 c1=90.1000 W_low(1,B0(d))=295290; (ii) needs w >= 3.6e+09 (C+1)^2
+  d=3, A=1, a'=0, kappa0=1: m0=6 K1=61 K2=158 D=228 c1=88.7696 W_low(1,B0(d))=7634922; (ii) needs w >= 5.198e+10 (C+1)^2
+  d=4, A=1, a'=0, kappa0=1: m0=6 K1=253 K2=806 D=1068 c1=88.4780 W_low(1,B0(d))=183933126; (ii) needs w >= 1.141e+12 (C+1)^2
+
+[8] S3 Sec. 8.4 for D >= 60: exact eps(b, w, s) <= 25 lambda + 0.43 w^(-1/3) (b -> oo limit, |1-b/(b+1)|<1e-65)
+  93 extreme cases (D from 60 to 1e12, lambda = 1e-3 at its extreme), worst exact/simplified = 0.7183
+  w >= 1e6 D^2 >= 3.6e+09; r = w/N <= 1.0000000333; w^-0.3465999 <= 0.000487; 0.21 w^-0.3466 <= 0.000102; 6r*0.1089 = 0.65340002 <= 0.6534001
+  numerator coefficient 24.15228, denominator >= 0.98780: quotient <= 24.4506 lambda + 0.4252 w^-1/3
+
+[1] product formula and exact inversion for a general P (S3 Sec. 2 with P(n)), toy sizes
+  b=5 P=n^2+n+1            I={0..39} w=5 (25 of 40 values padded) D=1: |chi-sum|=6.5e-14 max_J|chi_J-sum|=1.4e-14 Lemma 2.2 err=9.2e-15
+  b=7 P=2n^3-n+3           I={0..9} w=4 (6 of 10 values padded) D=1: |chi-sum|=3.3e-14 max_J|chi_J-sum|=1.3e-14 Lemma 2.2 err=1.1e-14
+  b=8 P=n^4+3              I={0..12} w=5 (8 of 13 values padded) D=1: |chi-sum|=5.1e-13 max_J|chi_J-sum|=8.1e-14 Lemma 2.2 err=1.6e-13
+  b=9 P=3n^2+2             I={0..45} w=4 (16 of 46 values padded) D=1: |chi-sum|=8.2e-14 max_J|chi_J-sum|=1.3e-13 Lemma 2.2 err=5.1e-14
+  b=7 P=n^4                I={0..10} w=5 (7 of 11 values padded) D=2: |chi-sum|=6.3e-13 max_J|chi_J-sum|=4.8e-13 Lemma 2.2 err=1.0e-13
+  b=8 P=n^4-n^2+7n         I={0..6} w=4 (5 of 7 values padded) D=1: |chi-sum|=8.2e-14 max_J|chi_J-sum|=1.7e-14 Lemma 2.2 err=3.1e-14
+
+[3] residue law: (b-1) nu_I(s) in R_P(s)[1 - (b-1)/M, 1 + (b-1)/M], exact
+  270 (b, P, I) cases, every s: bracket holds; R_P(s) = 0 => count 0
+
+[M] m0(P) = (dH)^2: for m >= m0, P(n) <= P(m) (0 <= n <= m) and a_d m^d/2 <= P(m) < 2 a_d m^d
+  10400 (P, m) cases with d = 2..5, heights up to 30, a_d up to 6: all hold
+
+elapsed 6.8 s; ALL OK
+EXIT 0  (run 2026-12-10 06:10 UTC: timeout 300 nice -n 19 python3 -I -u check.py; output copied here verbatim)

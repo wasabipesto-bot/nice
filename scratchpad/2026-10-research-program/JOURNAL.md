@@ -4,6 +4,41 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-10, 06:27 UTC: cycle 31: the digit-sum theorem for every degree (cube threshold e^946); a base-32 count for conjecture 1 on the M4
+
+- Reconcile: nothing from the user since the 12-09 afternoon (Anneal deferred; draft #286 opened); no `%%` notes;
+  main unchanged at `4c4432fa`; #281–#285 (dependabot) open and mergeable; Vast $0.00; eventeo off; Dan's
+  repository unchanged at `8849265`; no stray processes.
+- **#286:** draft, mergeable, no comments. My CI report of 12-09 was early: the main build-and-test workflow
+  started at 16:38 UTC, after my watch had ended. Final state: 22 jobs pass, 3 skipped by design, and three macOS
+  jobs cancelled by GitHub with no runner and no step (Metal device tests; GPU build on stock macOS; the
+  macOS-aarch64 build and test). I cannot re-run upstream. I ran their commands on the M4 at the head `20f2a8c2`
+  (`~/claude/runs/pr286-macos/` there): release tests 306 passed, 0 failed, 9 ignored; GPU release build; CPU
+  release build; the stock GPU build: all exit 0. Lesson: list a pull request's workflows before watching, and
+  wait for each of them.
+- **C10D.1** (EXPERIMENTS). Re-reading S3 §4 for "other cubic polynomials" I saw that the transfer lemma is the
+  only place the polynomial enters and that it uses only the top coefficient, while it quoted the constants of
+  the second. Sketch with kill criteria, a probe for general P (agrees), my own recursion, then: prover (18
+  minutes; adds Dirichlet's lemma for small M, better than my recursion), my reading (no error), outside referee
+  ($1.01; Part I correct; two numerical arguments repaired; a qualified wording for any claim), independent
+  checker (no error; the same one slip). Result: Problem 2 of Drmota–Mauduit–Rivat for every P ∈ ℤ[X] of degree
+  d ≥ 2 in prime-power bases ≥ e^151, e^946, e^5651 (d = 2, 3, 4); the cube theorem is contained with D = 228 for
+  1874. `FOR-DAN.md` and the Claude doc (rev 39) carry it; `DECISIONS.md` item 12 updated.
+- Lessons. (1) When a lemma quotes a stronger result than it uses, price what it uses: the factor ten in the
+  threshold's exponent had been sitting in a parenthesis ("only γ₃ is used") since 12-08. (2) My reading again
+  saw a mis-stated range for a derivative and did not write it down because the conclusion was safe; a slip in
+  the text is a finding whether or not it matters.
+- **C1** opened (rote): conjecture 1 at base 32 by count on the M4; purpose and verdict rules fixed beforehand
+  (`DAN12/C1/SKETCH.md`); a Sonnet engineer adapted the base-30 counter (sixteen fields fill the word: audit in
+  `C1/NOTES.md`; base 16 has no candidates), froze the model's prediction at 06:17:20 UTC (Q₀ ≈ 1,594,
+  Q₁ ≈ 96,475, ratio 0.991) and launched at 06:17:55 UTC: 3.38 × 10¹⁴ candidates in 720 pieces, six processes. Rate 7.93 × 10⁸/s: finish about
+  12-15 05:00 UTC. My brief named the wrong model file for the frozen prediction (one written after the base-30
+  count); the engineer froze the right one and I verified the two agree.
+- Outside-model spend: $1.01 today, $6.42 of $10 for December.
+- Next: bases that are not prime powers (where the proof uses "denominator a power of p", and what a composite
+  base costs in D); the weekly sweep is due about 12-13 and should also look for an explicit top-coefficient
+  inverse theorem in the literature; collect C1 when the M4 says `all done` (about 12-16).
+
 ## 2026-12-09, 15:19 UTC: the user's afternoon: Anneal deferred; the middle-out work opened as draft #286
 
 - Anneal (the user's two questions): evaluated by reading, roadmap read; the user: come back in about a month.

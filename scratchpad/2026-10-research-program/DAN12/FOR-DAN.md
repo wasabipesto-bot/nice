@@ -8,7 +8,8 @@ accounting of conjecture 4, (added 2026-12-04) conjecture 12 checked in every ba
 2026-12-06) an extension of conjecture 10 from two halves of the alphabet to 2ʲ blocks, (added 2026-12-07) a
 local limit theorem for the digit sum of n² and n³, (added 2026-12-08) the same for the digit sum of cubes alone, and
 (added 2026-12-09) the same in every fixed prime-power base above e^10812, which is the statement a 2011 paper lists
-as open for degree 3 and higher.** Conjecture 7 was also proved here, independently, on the same day; that section is
+as open for degree 3 and higher, and (added 2026-12-10) that statement for every integer polynomial of every degree
+d ≥ 2, with the threshold for cubes lowered to e^946.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -279,6 +280,52 @@ where U_b is the law of the sum of b independent uniform digits. Hence P(Σ = b(
   ratio to the prediction is 0.85, 0.92, 0.98, 1.00. **It rests on the conjecture-10 proof; it is not formalised
   and no human has read it.**
 
+## The digit sum of P(n) for every integer polynomial of degree d ≥ 2, in large prime-power bases (`DAN12/C10D/PROOF.md`)
+
+**Theorem (written proof, 2026-12-10; not in Lean; no human has read it).** Let d ≥ 2 and P ∈ ℤ[X] of degree d with
+leading coefficient ℓ ≥ 1 and P(n) ≥ 0 for every integer n ≥ 0. Let q be a prime power with q ≥ B₀(d), where
+B₀(2) = e^151.38, B₀(3) = e^946.23, B₀(4) = e^5650.73 (in general the root of ln q = 3g_d·ln(ln q + 4) with
+g_d = (d + 1)e_d + 2d, e_d = (2/3)(4^(d−1) − 1)), and let ℓ ≤ q^a′ for an integer 0 ≤ a′ ≤ log₂ q. Let H ≥ 1 bound
+the absolute values of the lower coefficients, m ≥ (dH)², w the number of base-q digits of P(m), R_P(k) the number
+of residues x modulo q − 1 with P(x) ≡ k, and U_w the law of the sum of w independent uniform digits. Let
+0 ≤ C ≤ 0.33·√(ln w) and |k − w(q − 1)/2| ≤ C·q·√w, and assume w ≥ q, or W_low ≤ w < q with (C + 1)D/√w ≤ 10⁻³. Then
+
+  #{0 ≤ n < m : s_q(P(n)) = k} = m·R_P(k)·U_w(k)·(1 + η)(1 + ϑ),
+  |ϑ| ≤ 25(C + 1)D/√w + 0.43·w^(−1/3) + 1.48·q^(−1/2)·w^(−0.0465),  |η| ≤ (q − 1)/m,
+
+with D ≤ (1.9g_d + 6.7)·ln w for w ≥ q; and the count is 0 when R_P(k) = 0. **For fixed q and P the error tends to 0
+as m → ∞.** For cubes (d = 3, a′ = 0): D = 228 for w ≤ q and D ≤ 67.6·log_q w + 190.1 beyond, against 1874 and
+563·log_q w + 1563 in the section below, whose statement this one contains.
+
+- **What is new against the cube theorem below.** Every degree and every integer polynomial: no condition on the
+  common factors of ℓ with q or q − 1, none on the lower coefficients, no monotonicity. For cubes the base threshold
+  falls from e^10812 to e^946.
+- **The two observations behind it.** (1) The polynomial enters the cube proof in one lemma only, the one that
+  turns a large exponential sum Σ e(α·P(n)) into "α is close to a rational with a small denominator"; everything
+  on the digit side never sees P. (2) That lemma needs only the top coefficient, while the constants it had
+  carried (78 and 232) were those of the second coefficient. For the top coefficient alone there is a two-step
+  induction on the degree: **if |Σ_{m<M} e(P(m))| ≥ δM for a real polynomial of degree ≤ d with coefficient γ_d at
+  m^d, then some 1 ≤ Q ≤ 2^(a_d)·δ^(−e_d) has ‖Qγ_d‖ ≤ 2^(c_d)·δ^(−f_d)·M^(−d)**, with (a, e, c, f) = (6, 2, 16, 6),
+  (31, 10, 74, 26), (129, 42, 403, 134) for d = 2, 3, 4 and f_d = (d − 1)e_d + 2d (difference once, pigeonhole the
+  denominator, a Vinogradov-type lemma; Dirichlet's lemma when M is small). No divisor bound enters.
+- **What it answers, with the qualifications a careful statement needs.** Problem 2 of Drmota, Mauduit and Rivat
+  (2011), quoted in the next section, for: prime-power bases q ≥ B₀(d); P ∈ ℤ[X] (integer-valued polynomials with
+  rational coefficients are not covered: their residue law is different); k in the central window
+  |k − c_w| ≤ 0.33·q·√(w·ln w); all sufficiently large m, effectively. Their own threshold exp(67d³(log d)²)
+  (e^2183 at d = 3) bounds a different assertion, so a smaller number here is no contradiction; for large d ours
+  grows like exp(c·d·4^d) and is far above theirs.
+- **What it does not.** Bases below B₀(d) or not prime powers; tails outside the window; integer-valued rational
+  polynomials; the count of digit vectors (your conjecture 5), of which this is the one-dimensional analogue.
+- **How it was checked.** The program director read it line by line (the induction against a derivation made
+  before the prover's; every changed inequality recomputed). An outside model as hostile referee: the induction
+  "correct", two numerical arguments repaired, the audit of what the cube proofs use "correct for the imported
+  analytic steps". An independent agent that saw only the proofs re-derived the induction before reading it,
+  listed every place where the three cube proofs use the cube or the size of a constant ("no place is missed"),
+  and ran exact toy-scale experiments with adversarial polynomials (q·X³, (q − 1)X² + 1, non-monotone ones). Both
+  found the same slip (one hypothesis of the abstract form), now repaired; the first version is kept. A sampling
+  probe at bases 6–27 shows the main term's shape for nine polynomials of degrees 2–5 (`DAN12/C10D/SKETCH.md`).
+  **All readers were AI systems. Before any public claim this needs a human expert or a formal proof.**
+
 ## The digit sum of cubes in a fixed base: an answer to Problem 2 of Drmota–Mauduit–Rivat for X³ in large prime-power bases (`DAN12/C10S3/PROOF-NX.md`, `PROOF-PRIMES.md`, `PROOF.md`)
 
 **Theorem (written proofs, 2026-12-08 and 2026-12-09; not in Lean; no human has read them).** Let q be a prime
@@ -300,8 +347,8 @@ q − 1. **For a fixed base q the error tends to 0 as m → ∞.** (U_w(k)·σ_w
   degree d and for any integer k close to ((q − 1)/2)·d·log_q x, give the number of integers n ≤ x such that
   s_q(P(n)) = k. […] as the estimate (2.1) is not uniform in α Problem 2 remains open for d ≥ 3." The theorem above
   is that count for P = X³ in the stated bases (their centre differs from ours by at most (q − 1)/2).
-- **What it does not.** Other polynomials; bases below e^10812 (their own threshold for d = 3 is at most e^2183,
-  and they call small bases open); bases that are not prime powers; values of k outside the central window.
+- **What it does not.** (Since 2026-12-10 the section above covers other polynomials and bases down to e^946.)
+  Bases below that; bases that are not prime powers; values of k outside the central window.
 - **Is it new?** A literature search on 2026-12-09 (their preprint read in full; the list of 52 citing papers;
   arXiv to August 2026; `L7/2026-12-09-dmr-problem2.md`) found no local limit theorem for s_q(P(n)), deg P ≥ 3, in
   any base, and no bound uniform in α; the nearest is Spiegelhofer's result on the parity of the binary digit sum
