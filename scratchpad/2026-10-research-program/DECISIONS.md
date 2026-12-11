@@ -44,7 +44,7 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
 - **New 2026-12-11, evening: the Lean formalisation runs** (your order: Theorem A, then Theorem C with cruder numbers,
-  then Theorems B and C as written; `LEANC/README.md`). **Theorem A is done** (16:50 UTC: `LEANC/weyl-top/`, no
+  then Theorems B and C as written; `LEANC/README.md`). **Theorem A is done** (16:44 UTC: `LEANC/weyl-top/`, no
   `sorry`, standard axioms, independently rebuilt and its statement audited); the other two are being designed. **And a date:** the market on the twelve conjectures
   resolves unresolved answers NO at the end of 2026; four of them are answered in the unpublished document for
   its author (item 11).
@@ -247,7 +247,7 @@ independent checker agents. No error of substance was found in any link, but a c
 - **(c) A formal proof: decided 2026-12-11.** You ordered all three Lean packages (Theorem A; Theorem C with cruder
   numbers; Theorems B and C as written), continually until complete (`DECIDED.md`; state `LEANC/README.md`). When a
   package is done you are told in a message that stands alone. A formal proof would reduce (b) to reading the
-  Lean statements. **State 2026-12-11 16:50 UTC: the first package (Theorem A, the inverse theorem) is done**
+  Lean statements. **State 2026-12-11 16:44 UTC: the first package (Theorem A, the inverse theorem) is done**
   (`LEANC/weyl-top/`; audit `LEANC/weyl-top/AUDIT.md`). Theorems B and C are not in Lean.
 - **(d) A write-up for the arXiv** by another agent or by you, after (b) or (c).
 
