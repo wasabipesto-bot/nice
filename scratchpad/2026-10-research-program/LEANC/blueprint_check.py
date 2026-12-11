@@ -24,7 +24,10 @@ def check(name, ok, info=""):
 
 def clog(b, x):
     """least k with x <= b^k (Nat.clog for b >= 2)"""
-    k, p = 0, 1
+    if x <= 1:
+        return 0
+    k = max(0, (x.bit_length() - 1) // b.bit_length())   # b^k < 2^(k*bitlen b) <= 2^(bitlen x - 1) <= x
+    p = b ** k
     while p < x:
         p *= b
         k += 1

@@ -1,0 +1,120 @@
+# What was tried and did not work
+
+Non-trivial attempts that failed or were closed, so that nobody repeats them without a new idea. Each item says
+what was tried, why it stopped, and where the record is. Labels: **[P]** proved or plain computation, **[M]**
+measured, **[J]** judged. `EXPERIMENTS.md` entries are cited by their identifiers (for example BX.1). "The search"
+is the nice-number search of [wasabipesto/nice](https://github.com/wasabipesto/nice); L is the number of digits of
+n, b the base, and "output digits" are the digits of n² and n³.
+
+A negative here means "this approach, as tried, does not work", not "impossible", unless a proof is cited.
+
+## 1. Methods below exhaustive search (conjectures 2 and 4)
+
+The common obstacle: fixing one digit of n at the low or the high end fixes two output digits; the other 3L
+output digits are known only when n is complete. Every method tried does work proportional to the number of
+candidates that pass both ends.
+
+| attempt | outcome | record |
+|---|---|---|
+| **Prescribe middle digits and solve for n**: treat the middle output digits as digits of polynomial progressions and congruences; enumerate, invert, look for joint lattice structure | [M] The middle digits behave as random functions of every digit of n; prescribe-and-solve loses by a counting identity. One exception without use: ramified slices pʲ ∣ n | BX.1; `BX/a1-progressions/NOTES.md` |
+| **Niceness as an exact cover**: pairing through digit sets, complement conditions as join keys, inclusion–exclusion, the representation technique, SAT and constraint solvers | [M] The exact-cover form adds no usable condition; solvers and counting identities are no better than enumeration | BX.1; `BX/a2-digitsets/NOTES.md` |
+| **Hidden structure**: does any cheap feature of n predict niceness; is the middle uniform given both ends | [M] None found in 7 × 10⁹ exhaustive candidates; given both ends the uncertified digits are uniform and independent to 10⁻⁴ per digit at every order tested (bases ≤ 62); the uniform-digit model holds to 10–20 % down to probabilities of 10⁻⁶ | BX.1; `BX/a3-adversary/NOTES.md`; N5.1 |
+| **The pairing step as an orthogonal-vectors problem on digit masks** (test fewer pairs of a low part and a high part) | [M] An ideal method would gain ×8–27 on the pair term; on real masks the best order, key or skip test gains ×1.14 over the search's chunk skip at base 64, with a ceiling of ×1.36 given free auxiliary data. 91 % of the kept words hold no passing pair, and certifying that needs 5–8 digits specific to each high part | BX.2 (2026-11-17) |
+| **Batch rejection through "affine" middle digits** | [P] The affine middle digits are the low-end digit tree continued: the overlap join the search already uses, in other words | BX.2 (2026-11-21); `BX/ROUND2.md` |
+| **A replicated signature join** (signatures of about 8 digits per entry, a repacked list per signature; proposed by an outside model) | [M] Closed on real base-64 units: entries of one job share only 2–5 digits, so a signature is shared by 0.24 other entries on average; what signatures could give, the chunk skip already gives | the search program's ledger (entry SIG, 2026-11-30; not in this repository) |
+| **A lower bound** (any exact method costs at least the number of surviving pairs) | [P/M] Holds in a "view" model (a method examines nodes of the two digit trees and discards only on a repeat among certified digits): there the flat join is within ×1.03–1.11 of the exact optimum at bases 20–33. Not a theorem about all methods. One correction found later: "every certificate is a tree node" is too strong, since a middle digit can be constant over a gap of free digits between two fixed ends (probability about 1/(63·64) per pair and position at base 64: real and negligible) | BX.3; `BX/ROUND3.md`; `N5/REVIEW.md` |
+| **Counting without visiting** (Ryser-type and Fourier identities for the number of nice n) | [P] The identities exist but need about 2⁶⁴ exact cancelling counts at base 64 | BX.3 |
+| **An adversarial review of the "no shortcut" argument** | [P/J] No exponent-changing hole. Floors at base 62 for a prefix–suffix join: about 2 × 10¹⁸ unit operations flat, 3.4 × 10¹⁷ output-sensitive; an information floor of 4 × 10¹⁰ that list building makes unreachable | N5.1; `N5/REVIEW.md` |
+
+Specific to **conjecture 4** (a join through s middle digits of the cube):
+
+- [P] Its output term Z is about 10³² pairs at base 100: a pair passes on at most 2.5·L forced digits, half the
+  alphabet. So even δ = 1 does not make base 100 searchable (`FINDINGS.md`, `CUBE/conj4_accounting.py`).
+- [P] The blocks at digits s…2s−1 are the low-end tree continued. Leading digits beyond the prefix are
+  one-dimensional ranges in the second factor, equal in work to a deeper high-end list.
+- [P] Range searching does not apply to an interior block of a product (the passing set is a union of periodic
+  strips). Counting along an interval of x by stepping the convex hull fails when the curvature is of order 1.
+- [P] For arbitrary lists, an interval test on frac(xy/B) encodes point–line incidences (Hopcroft's problem), so
+  an exponent δ > 2/3 is not to be expected without using what the lists are (`FINDINGS.md`;
+  `ADVISOR/check_hopcroft_reduction.py`).
+- [J, literature] No algorithm and no lower bound was found for a sparse test on an interior block of a product
+  (`ADVISOR/2026-12-01-middle-join.md`).
+
+## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
+
+| attempt | outcome | record |
+|---|---|---|
+| **Explicit families at b = 2ᵏ**: repdigits P(bᴸ − 1)/m with small shifts, two-run numbers, n = ⌊P·bᴸ/Q⌋ for Q = m², b + 1, b² + 1, b² ± b + 1, m(b + 1) | [M] None reaches 0.75·b distinct digits from k = 9 on; the best falls with k (0.697 at k = 13, 0.683 at k = 14, repdigits 0.673 at k = 17–18) toward 1 − 0.6·e^(−0.6) = 0.671: a square with no repeated digit (0.4·b) and a cube that behaves like random digits. At k ≤ 7 some family reaches 3/4, but so does the best of 20,000 random roots | C6C.0; `C6C/NOTES.md` |
+| **Why 3/4 is out of reach of the known handles** | [P] If a method makes a fraction x of the output digits distinct by design and the rest are random, coverage is 1 − (1 − x)·e^(−(1 − x)); 3/4 needs x ≥ 0.643, and the digits of n control at most 0.4 (two output digits per digit of n, from either end) | C6C.0 |
+| **A second nice number by design** (the heuristic expects nice numbers in plenty only from about base 130) | [P/M] Generic n has no locality; carry-free forms run into a digit-sum identity on an elliptic curve; rational-type n gives designed digits for n² but the digits of n³ are quadratic expressions that cannot be the complement. Measured at bases 17–329: periodic n make squares with no repeated digit, and the windows of the cube are independent of them; the best structured n at bases 100–160 miss 22 % of the digits; the Q = b + 1 family has odds e^(−0.2b) per member and only 2b members | CX.0, CX.2; `CX/NOTES.md` |
+| **How much must be controlled** | [M/J] Any constructive method must control about 90 % of the output digits before it gambles; the two ends give 40 %; every local move on n scrambles 60 % of the outputs; the best sparse family found controls 53 % and exists only above base 1,808. Sampling at bases 62–200 shows a small excess of repeated digits (+0.16 to +0.38 pairs), no bias in favour | BX.2 (2026-11-21); `BX/ROUND2.md` |
+
+For the **existence form** of conjecture 6: the proof's method stops at θ < 0.6386. Prescribing all but two of
+the root's digits measures 0.659·b–0.663·b at bases 49–85, but the equidistribution argument needs the free part
+of the root to be longer than the prescribed part, so that is not proved (`C6/NOTES.md`, `FINDINGS.md`).
+
+## 3. Conjecture 12: a proof for every base from two lemmas about single digits
+
+The reduction (`C12/SKETCH.md`) gives two one-digit quantities, J(c) for the low run and K(a) for the high run,
+with J(c) + K(a) ≥ L necessary for niceness. The plan was to prove J ≤ αL and K ≤ βL with α + β < 1.
+
+[M] False as a plan. Digits whose cube is nearly a simple fraction of b − 1 are slow: for c³ ≡ −8 (mod b − 1), for
+instance c = b − 3, J equals (b − 1)/8 − 2 or (b − 1)/8 − 2.5, which is 0.625·L, in 439 of the 6,400 bases between
+1,000 and 9,000; K behaves the same; c³ ≡ ±9 and 2c³ ≡ −27 also occur. Pairs of such digits pass both ends in
+2.5 % of the bases from 30,000 to 100,000 (6.6 % from 1,000 to 3,000). The digit-sum congruence removes most and
+the rest fall only to the full check. A proof has to go through the middle digits of these families or a
+collision between the two ends (C12.0, C12.1; `C12/NOTES.md`).
+
+## 4. Conjecture 10: routes left behind on the way to the proof
+
+- **Controlling every digit position by Weyl sums directly.** [J] It handles every position except a band of
+  leading digits of each power; a recursion over scales did not close. The proof instead stratifies frequencies by
+  the size of the exponential sum and uses an inverse theorem (C10.0).
+- **Weyl's inequality with a divisor bound.** [P] Its M^ε loss is fatal here; hence the inverse theorem with every constant explicit and no divisor bound
+  (`C10/PROOF.md` §4; now `C10U/PROOF.md` §1).
+- **An exact lemma that was true and not needed.** [P] For odd n the top bits of digits 1…m−1 of n² and of n³
+  are independent fair bits, exactly (exhaustive at small sizes, `C10/coins.py`). It does not reach the leading
+  digits.
+- **Statistics that are not products over digit positions** (the number of distinct digits, for instance) are
+  outside the method: their per-digit Fourier mass is not logarithmic.
+
+## 5. Conjectures 1 and 8: shortfalls that turned out not to be there, and one that is undecided
+
+- **Fair labels alone** are 15 % off for the level counts of (n, n²) at base 30 (5,887,409 predicted, 5,033,535
+  counted). [M] Not a penalty: an edge model with the true joint law of the low three and leading three digits
+  predicts the total to 0.18 % (C8.1; `C8/model/`).
+- **"Near-nice numbers with two missing digits are 12 % rarer than the model"** (512 seen against 582 expected at
+  bases 12–50). [M] Two proposed mechanisms were killed by exact computation (a linear relation in the fourth
+  low-digit pair: 598.3 against 598.6; the split of the digit sum between the two powers: ratio 1.0000 at every
+  base). A blind held-out test on 3.0 × 10¹¹ never-counted n showed no deficit (1,012 against 1,004.9; 2,074
+  against 2,133.8). With selection allowed for, the original deficit has p = 0.068 (REP.0–REP.2).
+- **Undecided:** the last step at base 30 is 2.1σ below the edge model (866 exact hits against 926.9). The
+  base-32 count (`C1/`) is running to decide whether that is a penalty of a few percent or a fluctuation.
+
+## 6. Conjecture 7: what is false or unproved around the statement
+
+- [P] c₀ = 1 fails at b = 3 (a two-element example); the pair-by-pair step of the swap-averaging sketch is false
+  as sketched (even digits unused, phase difference 1/2); both are repaired in `C7/PROOF.md`.
+- [P] The stated consequence for residues is too strong as worded: for unrestricted splits it is false, since
+  the modulus can exceed the range. Exponentially small error at exponentially large moduli is neither proved
+  nor refuted; moduli bʲ − 1 are the obstacle.
+
+## 7. The digit-sum theorem: limits met
+
+- **Short numbers.** Below W_low digits (in the cube theorem of `C10S3/`: about 4 × 10⁴·log₂ b digits) the argument
+  stops; no claim either way.
+- **Small bases.** The threshold B₀(d) comes from one inequality, ln q ≥ 3g_d·ln(ln q + 4), with
+  g_d = (d + 1)e_d + 2d and e_d = (2/3)(4^(d−1) − 1); it grows like exp(c·d·4^d). Nothing is proved below it,
+  and the constants of the inverse theorem cannot be tested at any reachable size.
+- **Only the top coefficient.** Theorem A controls γ_d alone. All coefficients would need the usual downward
+  induction, which this argument does not supply (`LEANC/IDEAS.md`).
+- **Not covered:** integer-valued polynomials with rational coefficients (their residue law is different);
+  values of k outside the central window.
+
+## 8. Two lessons about the process
+
+- An ingredient (the inverse theorem for the top coefficient) was first described as new; a literature search a
+  day later found its statement, without explicit exponents, as an exercise in Tao's 2010 notes. "What is new"
+  is now written only after the search.
+- Writing the whole proof as one self-contained document and having it read cold by agents that could open only
+  that file exposed slips that several rounds of auditing the layered proofs had passed (none affected a theorem).

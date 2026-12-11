@@ -37,7 +37,7 @@ of conjecture 6 is untouched.
 | 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
 | 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs | not a proof for every base |
 
-The other four (2, 3, 5 and 11) are untouched; 11 is proved on your page.
+The other four (2, 3, 5 and 11) are untouched; 11 is proved on the conjectures page.
 
 ## Conjecture 7: a second, independent proof (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
 
@@ -100,7 +100,7 @@ least 0.635·b distinct digit values among the digits of n² and n³. This gives
 condition b mod 4 ≠ 3 of `Admissible` is not used. B is effective but about 2^16000 (a crude explicit divisor
 bound; nobody tried to make it small).
 
-**Why standard exponential sums suffice.** The README's status note expects the proof to need equidistribution
+**Why standard exponential sums suffice.** The conjectures page's status note expects the proof to need equidistribution
 along orbits of b modulo q³. This route avoids rational roots altogether:
 
 1. *The low digits can be prescribed.* If a′ = n mod bᵏ and d is digit k of n, then digit k of n² is
@@ -124,7 +124,7 @@ the same proof (P₄ is the order-4 truncation of 1 − e^(−γ)); the heuristi
 0.2 + 0.8(1 − e^(−0.8)) = 0.6405. Prescribing more digits would give more (a probe at bases 49–85 with all but two
 of the root's digits prescribed measured 0.659·b–0.663·b, and for gcd(b, 6) = 1 the greedy bound allows it), but
 the equidistribution argument needs the free part to be longer than the prescribed part, so that is not proved.
-The README calls such a root an exponentially rare digit event; we did not prove the rarity, only the existence.
+The conjectures page calls such a root an exponentially rare digit event; we did not prove the rarity, only the existence.
 It is an existence proof: finding x is a search, and nothing here bears on the constructive form.
 
 **The constructive form (3b/4 for b = 2ᵏ): explicit rational families do not reach it** (probe of 2026-12-05,
@@ -143,7 +143,7 @@ P(bᴸ − 1)/m with small shifts, two-run numbers, and n = ⌊P·bᴸ/Q⌋ for 
 - At k ≤ 7 some family reaches 3/4, but so does the best of 20,000 random roots at k = 5 and 6 (0.84, 0.78), so
   the witnesses at b = 8 and 32 say little about large k.
 - From k = 9 on no family reaches 3/4, and the best falls with k (repdigits at k = 15, 17, 18: 0.675, 0.673,
-  0.673). The limit is 1 − 0.6·e^(−0.6) = 0.671, the "about 0.67b" of your page: the winners have a square with
+  0.673). The limit is 1 − 0.6·e^(−0.6) = 0.671, the "about 0.67b" of the conjectures page: the winners have a square with
   no repeated digit (0.4b), and a cube whose three windows behave like random sets, inside (0.906·L distinct each)
   and against each other and the square.
 - The arithmetic of 3/4: if a method makes a fraction x of the output digits distinct by design and the rest are
@@ -170,7 +170,7 @@ b/2 of the b digits of n² and n³ below b/2. More precisely P(S = b/2) = √(2/
 c < √(2/π) = 0.798 works with a larger threshold. This is `conj10` as stated in `Statements.lean`. The threshold
 2^36369 is effective; it comes from the exponents of the inverse theorem below and nobody tried to lower it.
 
-**Why the fixed-base obstruction does not apply.** The README expects a local limit theorem for cube digits,
+**Why the fixed-base obstruction does not apply.** The conjectures page expects a local limit theorem for cube digits,
 whose fixed-base analogue is open. In base b with about b digits the situation is different, for a reason that
 can be said in one line: a function that is a product over digit positions has a Fourier transform that is a
 product over the digits of the frequency, and its L¹ mass on the frequencies where the Weyl sum is large is only
@@ -343,7 +343,7 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   (e^2183 at d = 3) bounds a different assertion, so a smaller number here is no contradiction; for large d ours
   grows like exp(c·d·4^d) and is far above theirs.
 - **What it does not.** Bases below B₀(d); tails outside the window; integer-valued rational
-  polynomials; the count of digit vectors (your conjecture 5), of which this is the one-dimensional analogue.
+  polynomials; the count of digit vectors (conjecture 5), of which this is the one-dimensional analogue.
 - **How it was checked.** The program director read it line by line (the induction against a derivation made
   before the prover's; every changed inequality recomputed). An outside model as hostile referee: the induction
   "correct", two numerical arguments repaired, the audit of what the cube proofs use "correct for the imported
@@ -489,7 +489,7 @@ reproduced.
   with a checksum before the base-30 count, it predicted the total to 0.18 % and every level from 1 to 7 within
   0.6 %. With one leading digit instead of three the model is 0.9 % off at base 30 and 1.6 % off at base 26.
 - **The last step is 2.1σ low.** The model puts Q₀/Q₁ at 0.960 of the fair value; the count gives 0.895 ± 0.031.
-  The whole gap is Q₀(30) = 866 against 926.9. The D1 report shows the same shortfall at this base and none when
+  The whole gap is Q₀(30) = 866 against 926.9. The conjectures repository's D1 report shows the same shortfall at this base and none when
   all bases are pooled.
 - **For conjecture 1:** no penalty for completing the last pair is supported, about 6 % cannot be excluded, and
   nothing near the fourfold allowance appears in this setting. Base 32, with 3.4 × 10¹⁴ candidates and about
@@ -540,11 +540,11 @@ one implementation.
 ## Conjecture 4 cannot deliver the payoff its text claims
 
 Even with δ = 1, the algorithm must write down about 10^32 pairs at base 100, because a pair passes on at most
-5s = 2.5L forced digits, half the alphabet. That is more than the deep overlap join of the November 29 report
-needs. The claims that δ near 1 reaches the meet-in-the-middle line and makes base 100 searchable count only the
+5s = 2.5L forced digits, half the alphabet. That is more than the overlap join of the nice-number search (two digit trees whose lists
+overlap; cost table of 2026-11-29) needs. The claims that δ near 1 reaches the meet-in-the-middle line and makes base 100 searchable count only the
 M^(2−δ) term.
 
-| base | M = b^(L/2) | Z, pairs passing the conjecture's test | ideal clash-free join (Nov 29 table), per expected nice number | today's overlap join (same table) |
+| base | M = b^(L/2) | Z, pairs passing the conjecture's test | ideal clash-free join (the search's cost table of 2026-11-29), per expected nice number | the search's overlap join (same table) |
 |---|---|---|---|---|
 | 64 | 10^11.7 | 10^18.1, or 10^21.1 per expected nice number | 10^19.5 | 10^21.7 |
 | 100 | 10^20.0 | 10^32.3, or 10^33.5 per expected nice number | 10^30.9 | 10^34.7 |
@@ -585,7 +585,7 @@ the objects proved about or counted above.
 - **`conj8`** holds: (Q₀, Q₁) = (60, 2,040), (91, 3,651) and (866, 50,820) under `Q b 1 2 j`, giving `ratio8` =
   0.971, 0.972, 0.895.
 - **`conj9`** holds: `P3 27 + P3 28 + P3 30` = 2,349 and `E3 27 + E3 28 + E3 30` = 2,338.16. Our independent E₃
-  values equal the README's: 384.32, 112.03, 1,728.83, 497.29.
+  values equal the conjectures page's: 384.32, 112.03, 1,728.83, 497.29.
 - **No mis-statement found** in any of the twelve by reading. The counters used here agree with `Checks.lean`
   where they overlap: (Q₀, Q₁) = (0, 9) at bases 12 and 14.
 - **Lean proofs of 8 and 9.** The counts behind them run over 3.3 × 10¹³ and 2.1 × 10¹³ candidates, far beyond

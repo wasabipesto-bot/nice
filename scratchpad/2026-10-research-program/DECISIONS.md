@@ -43,6 +43,9 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
 - **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
+- **New 2026-12-11 17:07 UTC: the work on the conjectures is public**, by your order:
+  https://github.com/wasabipesto-bot/niceness-conjectures (built from the working files by `PUBLIC/publish.py`;
+  kept current with each result). Still yours: telling anyone about it (items 11 and 12).
 - **New 2026-12-11, evening: the Lean formalisation runs** (your order: Theorem A, then Theorem C with cruder numbers,
   then Theorems B and C as written; `LEANC/README.md`). **Theorem A is done** (16:44 UTC: `LEANC/weyl-top/`, no
   `sorry`, standard axioms, independently rebuilt and its statement audited); the other two are being designed. **And a date:** the market on the twelve conjectures
@@ -204,7 +207,16 @@ thread. None of this is public, and you trade on those markets; whether to submi
 that are yours alone. I do not post, bet or send anything. If you want it submitted before the year ends, say so
 and say in whose name; the document `DAN12/FOR-DAN.md` is written for exactly that reader.
 
-**If you say nothing:** (a).
+**Added 2026-12-11 17:07 UTC: the conjecture results are now public, by your order.** You asked for a public
+repository framed for anyone working on the problems (`DECIDED.md`):
+https://github.com/wasabipesto-bot/niceness-conjectures (status of each conjecture, the proofs, the Lean
+packages, the counts, the experiment records, what failed). So the paragraph above is out of date in one
+respect: conjectures 6, 8, 9, 10 and the check of 12 are public, with the label "AI-checked only" on the written
+proofs. It names nobody as addressee and I have told nobody. What is still yours: whether to point Dan at it or
+submit anything through his site before his market closes (anyone can now do so with a link); and the separate
+note on the middle-out join, `DAN12/FOR-DAN-JOIN.md`, which is not in that repository.
+
+**If you say nothing:** (a) for the join note; the repository stays public and is kept current.
 
 ## 12. A result that may answer a published open problem: how should it be handled? (new 2026-12-09)
 
@@ -251,7 +263,14 @@ independent checker agents. No error of substance was found in any link, but a c
   (`LEANC/weyl-top/`; audit `LEANC/weyl-top/AUDIT.md`). Theorems B and C are not in Lean.
 - **(d) A write-up for the arXiv** by another agent or by you, after (b) or (c).
 
-**If you say nothing:** nothing is sent to anyone; the formalisation runs; (b) and (d) wait for you.
+**Added 2026-12-11 17:07 UTC: published, with its limits stated.** By your order the proof and everything around
+it is in the public repository https://github.com/wasabipesto-bot/niceness-conjectures (`C10U/PROOF.md` there;
+the README says that no human has read it, that the literature search is not a priority determination, and that
+only Theorem A is in Lean). So (a) is no longer "it stays in the scratchpad"; (b) and (d) are unchanged and
+still yours.
+
+**If you say nothing:** nothing is sent to anyone; the repository is kept current; the formalisation runs; (b)
+and (d) wait for you.
 
 ## What happens next if you say nothing
 

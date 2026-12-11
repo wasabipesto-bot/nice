@@ -15,3 +15,40 @@ PASS base 2gt+5 <= 2^t, step condition n+5 >= 4g, and (n+5)^(2g) <= 2^n at n = E
 PASS (m+1)^k <= 2 m^k for m >= 2k (k <= 60, m = 2k..2k+50)
    E(g_d) in bits, d = 2..6: [220, 1380, 8284, 51500, 277588]  2a+c+4: [32, 140, 665, 3127, 14470]
 == §4 crude parameters: the hypotheses of the generic core (CoreHyp) and E_small + E_big <= b^-(A+2)
+PASS all crude parameter sets (64 sets, d = 2..6; shells exact for d <= 3)
+== §5 sums of uniform digits (exact counts): unimodal, V, F <= 3V^2, max, Lipschitz, lower bound
+PASS symmetric unimodal
+PASS variance: sum U (2x-S)^2 = N(b^2-1)/3
+PASS fourth moment: F <= 3 V^2
+PASS max U_N <= 13/(b R), R = isqrt N (largest observed max*b*R)   1.3868117806391316
+PASS lower bound U_N(x) >= 1/(48 b R) for |2x-S| <= bR/4 (least observed U*b*R)   0.7421875
+PASS |U(x+1)-U(x)| <= 2 max U_N1 max U_N2 and <= 3042/(b R)^2 (largest observed lip*(bR)^2)   2.9232969145085397
+PASS (1-x)^N <= 1/(1+N x) on a grid
+PASS sum_{j=1}^{R} 1/j^2 <= 2 (R <= 2000)
+PASS c_b = (b-1)^3/(2 b^3) >= 9/25 for 10 <= b <= 5000
+PASS flatness constant: 2*3042*48 = 292032 and 292032/0.9 + 96 <= 4*10^5
+PASS crude C: R >= 0.9 sqrt w, D <= sqrt(w)/80, sqrt(w)/5 + 2D <= R/4, (R/2)^2 <= N/2, N < 4R^2
+PASS Chebyshev: 4/75 <= 1/16 and 6 b R >= 5 b R + 1; PZ: (3/4)^2/3 = 3/16
+== §6 Lemma 10.1 without derivatives
+PASS P(m)-P(n) >= (m-n) m^(d-2) (m - H(d-1)^2) >= 0 and l m^d/2 <= P(m) < 2 l m^d (4000 random P)
+== §7 model coefficients and inversion on Z/N1 (N1 = w(b-1)+1)
+PASS chi_mod(theta) = sum_v q(v) e(theta v), chi = sum_v p(v) e(theta v), inversion (4 examples, max error)   7.027871925074185e-14
+== §8 exact package: the numerical facts in the form the blueprint proposes to prove them
+PASS x0(g) > 151: e^(151/30) < 155 by exp_hi   153.44364001705017
+PASS thresholds: phi_g(x0bar) >= 0 > phi_g(x0bar - 0.01) by rational exp bounds, d = 2..6 (relative margins)   [(0.00012627815759330599, 0.00014269199649983116), (3.507014308150018e-05, 2.6869392901929023e-05), (1.2296393147695069e-05, 1.2248860625861465e-06), (1.524771256866258e-07, 2.7707878882318332e-06), (2.1822397909052271e-07, 4.191881940175683e-07)]
+PASS 0.2 (b^2/(b^2-1))^2 <= 0.2001 at b = 64
+PASS cube roots: 1.26^3 >= 2, 0.63^3 >= 1/4, 2*1.26/(1-0.63) <= 6.82
+PASS 6.82^15 <= 2^151 and 6^2 <= 2^151
+PASS pi^2 (1 - 1/4096)/24 >= 0.4111 with pi > 3.141592
+PASS pi/6 <= 0.7237^2 with pi < 3.141593
+PASS pi * 1.6444 > 1 (for T3)
+PASS N eps_U*(N) <= 0.2001 + 0.0099 for N >= 64 via Taylor term 8 of exp and 2^N >= N^3
+PASS §9.3 relaxed: e^0.0121 <= 1.0122 (1/(1-x)), 12.0000006*1.0122 + 12.0062 <= 24.153, /den <= 25, 0.4200002/den <= 0.43   0.9877599999333333
+PASS 1500^3 <= 3.6*10^9 and 1500 >= 21 (w^(1/3) >= 1500 for w >= 10^6 D^2 >= 3.6*10^9)
+PASS 0.999*0.99/0.7237 >= 1.36 and 2/1.36 <= 1.48
+PASS 6.0000003*0.1089 <= 0.6534001
+PASS §10.2: (0.33 sqrt x + 1) 0.111 x^3 12! 2^12/x^12 <= 10^-3 and 4x^4 <= x^6/6! for x >= 151
+PASS 1/ln 2 <= 1.4427 from ln 2 > 0.6931471803; e^5 < 155 (ln 155 >= 5)
+PASS §11 d = 3: m0, K1, K2, c_rho, D = 228 / 370, W_low = 7,639,836 / 7,636,277 with 13301/4004 < log2 10 < 2136/643   (228, 370, 7639836, 7636277)
+PASS least powers: 1365 ln2 < 946.23 <= 1366 ln2 with the d9 bounds
+TOTAL FAILS: 0

@@ -122,3 +122,18 @@ What I did (2026-12-11 15:57 UTC), and how I read it:
 - **Manifold:** read through the public API, without credentials and without posting anything; the raw comments
   are kept outside the synced directory (`../2026-12-manifold/`), a digest goes into the report. Nothing is
   posted, bet or sent from the program.
+
+## 2026-12-11 ≈16:53 UTC: a public repository for the work on the niceness conjectures
+
+The user, verbatim: "Great. Set up a new public repo with your relevant notes, lean formalizations, tests and
+experiment reports around the niceness conjectures. Include a readme with high-level status for each conjecture and
+any other relevant side work. Avoid talking "to" Dan or his agent, frame this as work on a set of open problems
+you've made progress on with high-level notes for anyone working on them. Update this repo as you work on the
+conjectures, and include the current lean work when complete as well as any other future progress on this front.
+Include summaries of non-trivial work you've done which didn't pan out so that others don't duplicate work in the
+search."
+
+My reading: this decides the handling of the results as far as publication goes (items 11 and 12 of
+`DECISIONS.md`: the results become public, framed for anyone, not addressed to Dan); it does not ask me to submit
+anything to his site, post on Manifold, or contact anyone, and I do none of that. The middle-out join is not part
+of it (not a conjecture; item 11's question about it stays open).

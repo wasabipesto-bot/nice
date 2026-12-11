@@ -33,7 +33,8 @@ If the blueprint shows this split does not work, it says so and proposes another
 4. A README in the package: how to build, the outline against the written proof, the constants, what differs
    from the written proof and why.
 5. The sources are mirrored in the directory above (no build products), which the fork's public branch
-   carries; `DAN12/FOR-DAN.md`, the Claude doc and `DECISIONS.md` say what is now proved in Lean.
+   carries; `DAN12/FOR-DAN.md`, the Claude doc and `DECISIONS.md` say what is now proved in Lean; the public
+   repository is rebuilt (`python3 PUBLIC/publish.py --push "…"`; README section "The public repository").
 
 ## How it runs
 

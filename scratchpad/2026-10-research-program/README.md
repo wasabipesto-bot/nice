@@ -108,6 +108,34 @@ that card is fork `exp/n16-join-base` with `N16/WINDOW-PLAN.md` (doubling modes,
   changes that. On its branch: only what the user asks for in review, fixes for red CI (reported), and merge-ups
   by merge commit when `main` moves; never force-push. Worktree: `~/projects/nice/.worktrees/midout-pr286`.
 
+## The public repository on the niceness conjectures
+
+By the user's order of 2026-12-11 (`DECIDED.md`): https://github.com/wasabipesto-bot/niceness-conjectures, a
+public repository "with your relevant notes, lean formalizations, tests and experiment reports around the
+niceness conjectures", with "a readme with high-level status for each conjecture and any other relevant side
+work", not addressed to Dan ("frame this as work on a set of open problems you've made progress on with
+high-level notes for anyone working on them"), kept current ("Update this repo as you work on the conjectures,
+and include the current lean work when complete as well as any other future progress on this front"), with
+"summaries of non-trivial work you've done which didn't pan out".
+
+- **It is generated.** `python3 PUBLIC/publish.py` builds the tree into the working copy
+  `~/projects/niceness-conjectures` from: the directories listed in its `COPY` table (`DAN12/C*`, `CUBE`,
+  `LEAN7`, `LEANC`, and selected files of `BX`, `CX`, `N5`, `REP`, `L7`, `L8`, `ADVISOR`); `DAN12/FOR-DAN.md`
+  (published as `FINDINGS.md` under the header `PUBLIC/FINDINGS-HEAD.md`); the entries of `EXPERIMENTS.md` whose
+  identifiers are listed or start with a listed prefix; and the hand-written `PUBLIC/README.md` (status table,
+  side results, open leads, layout, vocabulary) and `PUBLIC/DEAD-ENDS.md`. `--push "message"` commits and pushes.
+  Never edit the working copy.
+- **What it changes on the way:** the prefix `DAN12/` is dropped; account names in ssh strings and home paths are
+  removed; "the user" becomes "the project owner"; the names of the Anthropic models that ran sub-agents are
+  dropped; mentions of the Claude doc are dropped. Lean sources are copied byte for byte. The build stops, and
+  nothing is written, if a forbidden pattern (a name, a key, a model name, Manifold) survives.
+- **When to run it:** at the end of any cycle in which a published source changed, after `./sync.sh`. When a
+  result changes a conjecture's row, edit `DAN12/FOR-DAN.md` (in neutral voice: no "you") **and**
+  `PUBLIC/README.md`; when an attempt is closed as a negative, add it to `PUBLIC/DEAD-ENDS.md`; a new directory
+  goes into `COPY`. When a Lean package is done it is published by the same run (`LEANC/` is in `COPY`).
+- **Not in it:** the Manifold folder, the note on the middle-out join (`DAN12/FOR-DAN-JOIN.md`), the decision and
+  journal files, anything of the search's code. Nobody is told about the repository from the program.
+
 ## The Lean formalisation program (the user, 2026-12-11)
 
 - `LEANC/README.md` is its state of record (three packages; definition of done; milestones; log). It runs

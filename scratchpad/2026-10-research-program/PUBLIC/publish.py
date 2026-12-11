@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+"""Build the public repository `niceness-conjectures` from the research program's working directory.
+
+    python3 PUBLIC/publish.py            # build into the working copy, lint, show what changed; no commit
+    python3 PUBLIC/publish.py --push "message"   # the same, then commit and push
+
+The working copy is ~/projects/niceness-conjectures (override with NC_OUT). The tree there is generated: every
+run rebuilds it from the sources named in COPY, the hand-written files in PUBLIC/, the findings document
+(DAN12/FOR-DAN.md) and selected entries of EXPERIMENTS.md. Edit the sources, never the working copy.
+
+A build fails (nothing is committed) if a forbidden pattern survives in any published text file.
+"""
+import hashlib
+import io
+import lzma
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[1]
+OUT = Path(os.environ.get("NC_OUT", str(Path.home() / "projects/niceness-conjectures")))
+REMOTE = "git@github.com:wasabipesto-bot/niceness-conjectures.git"
+
+# (source relative to SRC, destination relative to the repository root)
+COPY = [
+    ("DAN12/C1", "C1"), ("DAN12/C6", "C6"), ("DAN12/C6C", "C6C"), ("DAN12/C7", "C7"), ("DAN12/C8", "C8"),
+    ("DAN12/C10", "C10"), ("DAN12/C10J", "C10J"), ("DAN12/C10S", "C10S"), ("DAN12/C10S3", "C10S3"),
+    ("DAN12/C10D", "C10D"), ("DAN12/C10U", "C10U"), ("DAN12/C12", "C12"),
+    ("CUBE", "CUBE"), ("LEAN7", "LEAN7"), ("LEANC", "LEANC"),
+    ("CX", "CX"), ("N5/REVIEW.md", "N5/REVIEW.md"),
+    ("BX/COMMON.md", "BX/COMMON.md"), ("BX/ROUND2.md", "BX/ROUND2.md"), ("BX/ROUND3.md", "BX/ROUND3.md"),
+    ("BX/a1-progressions/NOTES.md", "BX/a1-progressions/NOTES.md"),
+    ("BX/a2-digitsets/NOTES.md", "BX/a2-digitsets/NOTES.md"),
+    ("BX/a3-adversary/NOTES.md", "BX/a3-adversary/NOTES.md"),
+    ("L7/2026-12-06.md", "L7/2026-12-06.md"), ("L7/2026-12-09-dmr-problem2.md", "L7/2026-12-09-dmr-problem2.md"),
+    ("L7/2026-12-11.md", "L7/2026-12-11.md"),
+    ("L7/BRIEF-2026-12-06.md", "L7/BRIEF-2026-12-06.md"),
+    ("L7/BRIEF-2026-12-09-problem2.md", "L7/BRIEF-2026-12-09-problem2.md"),
+    ("L7/BRIEF-2026-12-11.md", "L7/BRIEF-2026-12-11.md"),
+    ("L8/RESULTS.md", "L8/RESULTS.md"), ("L8/models.py", "L8/models.py"),
+    ("BX/round2/sample.py", "BX/round2/sample.py"), ("BX/round2/window.py", "BX/round2/window.py"),
+    ("REP/BRIEF-COUNT.md", "REP/BRIEF-COUNT.md"), ("REP/BRIEF-MODEL.md", "REP/BRIEF-MODEL.md"),
+    ("REP/compare.py", "REP/compare.py"), ("REP/compare.out", "REP/compare.out"),
+    ("REP/exposure.py", "REP/exposure.py"), ("REP/two_sum.py", "REP/two_sum.py"),
+    ("REP/two_sum_large.txt", "REP/two_sum_large.txt"),
+    ("ADVISOR/check_hopcroft_reduction.py", "ADVISOR/check_hopcroft_reduction.py"),
+] + [(f"ADVISOR/{n}", f"ADVISOR/{n}") for n in [
+    "2026-12-01-c7-referee.md", "2026-12-01-middle-join.md", "2026-12-02-c6-referee.md", "2026-12-03-c10-llt.md",
+    "2026-12-03-c10-referee.md", "2026-12-06-c10j-referee.md", "2026-12-07-c10s-referee.md",
+    "2026-12-08-c10s3-referee.md", "2026-12-09-c10f-referee.md", "2026-12-10-c10d-referee.md",
+    "2026-12-11-c10u-referee.md",
+    ".reply-1201-1.txt", ".reply-1201-2.txt", ".reply-1201-c7.txt", ".reply-1202-c6.txt", ".reply-1203-c10.txt",
+    ".reply-1203-c10ref-astra.txt", ".reply-1206-c10jref-astra.txt", ".reply-1207-c10sref-astra.txt",
+    ".reply-1208-c10s3ref-astra.txt", ".reply-1209-c10fref-astra.txt", ".reply-1210-c10dref-astra.txt",
+    ".reply-1211-c10uref-astra.txt",
+]]
+
+# Entries of EXPERIMENTS.md that are published (by identifier), in the order of the source file.
+EXPERIMENT_IDS = {
+    "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
+    "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.3", "BX.2", "BX.1", "N5.1", "L8.1",
+}
+# Any other entry whose identifier starts with one of these is published too (future work on the same lines).
+EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
+                       "C12.", "CUBE.", "LEAN7.")
+
+SKIP_DIRS = {"__pycache__", "target", ".lake", ".git", "chunks", "audit-checkout"}
+SKIP_SUFFIX = (".pyc", ".so", ".pid", ".o")
+SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
+TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
+NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum")   # Lean sources stay byte-identical
+
+
+def is_binary(path: Path) -> bool:
+    with open(path, "rb") as f:
+        head = f.read(4096)
+    return head.startswith(b"\x7fELF") or head[:4] in (b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe") or b"\0" in head
+
+
+MODEL = r"(?:Opus|Sonnet|Haiku|Fable)"
+
+
+def _article(m):
+    art, word = m.group(1), m.group(2)
+    vowel = word[0].lower() in "aeiou"
+    base = "an" if vowel else "a"
+    return (base.capitalize() if art[0].isupper() else base) + " " + word
+
+
+RULES = [
+    # layout
+    (re.compile(r"DAN12/FOR-DAN\.md|FOR-DAN\.md"), "FINDINGS.md"),
+    (re.compile(r"DAN12/README\.md"), "README.md"),
+    (re.compile(r"DAN12/"), ""),
+    (re.compile(r"\(DAN12\)"), "(the niceness conjectures)"),
+    (re.compile(r" of DAN12\b"), ""),
+    (re.compile(r"\bDAN12\b"), "the niceness conjectures"),
+    # accounts and home directories
+    (re.compile(r"justin@mayalaran"), "m4"),
+    (re.compile(r"claude@eventeo"), "eventeo"),
+    (re.compile(r"/home/claude/"), "~/"),
+    (re.compile(r"/home/claude\b"), "the home directory"),
+    (re.compile(r"/Users/justin/"), "~/"),
+    # people
+    (re.compile(r"\bthe user's\b"), "the project owner's"),
+    (re.compile(r"\bThe user's\b"), "The project owner's"),
+    (re.compile(r"\bthe user\b"), "the project owner"),
+    (re.compile(r"\bThe user\b"), "The project owner"),
+    (re.compile(r"\bthe document for (?:Dan|him)\b"), "the findings document"),
+    (re.compile(r"\bThe document for (?:Dan|him)\b"), "The findings document"),
+    # the private copy of the findings document
+    (re.compile(r",? and the Claude doc(?: \(rev \d+\))?"), ""),
+    (re.compile(r"; the Claude doc(?: \(rev \d+\))?[^.;\n]*"), ""),
+    (re.compile(r", the Claude doc(?: \(rev \d+\))?"), ""),
+    (re.compile(r"`FINDINGS\.md` and a Claude doc of the same content"), "`FINDINGS.md`"),
+    # which model ran which agent is not recorded here
+    (re.compile(r"\b(a|an|A|An) " + MODEL + r" (\w+)"), _article),
+    (re.compile(r" ?\(" + MODEL + r"\)"), ""),
+    (re.compile(r"\(" + MODEL + r", "), "("),
+    (re.compile(r"\(" + MODEL + r"; "), "("),
+    (re.compile(r"\b" + MODEL + r" (agent|agents|engineer|formaliser|formalisers|auditor|checker|reviewer|prover|runner|runners)\b"), r"\1"),
+    (re.compile(r"(?<=\w) " + MODEL + r"\b(?! \d)"), ""),
+]
+# Applied to every published text file except Lean sources (outputs and logs keep everything else).
+HOME_RULES = [
+    (re.compile(r"/home/claude/projects/nice/scratchpad/2026-10-research-program/DAN12/"), ""),
+    (re.compile(r"/home/claude/projects/nice/scratchpad/2026-10-research-program/"), ""),
+    (re.compile(r"justin@mayalaran"), "m4"),
+    (re.compile(r"/home/claude/"), "~/"),
+    (re.compile(r"/Users/justin/"), "~/"),
+]
+LINE_DROPS = [
+    re.compile(r"^- \*\*Models:\*\*"),
+]
+
+# A published text file may not contain any of these (after the rewriting above).
+FORBIDDEN = [
+    r"justin", r"pesto\.email", r"sk-or-", r"gh[opsu]_[A-Za-z0-9]{20}", r"ntfy\.sh", r"\btrig_0", r"\bsession_0",
+    r"/home/claude", r"/Users/", r"\b(?:Opus|Sonnet|Haiku|Fable)\b", r"[Mm]anifold\.markets", r"\bManifold\b",
+    r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b", r"OPENROUTER_API_KEY", r"BEGIN [A-Z ]*PRIVATE KEY",
+]
+FORBIDDEN_RE = re.compile("|".join(f"(?:{p})" for p in FORBIDDEN))
+# Reported for a human look, not fatal.
+WATCH_RE = re.compile(r"Claude doc|\bfor Dan\b|\bto Dan\b|\byour\b|\bhis agent\b")
+
+
+def transform(text: str) -> str:
+    out = []
+    for line in text.split("\n"):
+        if any(r.search(line) for r in LINE_DROPS):
+            continue
+        out.append(line)
+    text = "\n".join(out)
+    for rx, repl in RULES:
+        text = rx.sub(repl, text)
+    return text
+
+
+def wants_transform(rel: str) -> bool:
+    if any(rel.startswith(d) for d in NEVER_TRANSFORM_DIRS):
+        return False
+    return rel.endswith(TRANSFORM_SUFFIX) or rel == "EXPERIMENTS.md"
+
+
+def copy_file(src: Path, dst: Path, rel: str):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if wants_transform(rel):
+        try:
+            text = src.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            shutil.copy2(src, dst)
+            return
+        dst.write_text(transform(text), encoding="utf-8")
+        shutil.copymode(src, dst)
+    elif not any(rel.startswith(d) for d in NEVER_TRANSFORM_DIRS) and src.stat().st_size < 2_000_000:
+        try:
+            text = src.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            shutil.copy2(src, dst)
+            return
+        new = text
+        for rx, repl in HOME_RULES:
+            new = rx.sub(repl, new)
+        if new == text:
+            shutil.copy2(src, dst)
+        else:
+            dst.write_text(new, encoding="utf-8")
+            shutil.copymode(src, dst)
+    else:
+        shutil.copy2(src, dst)
+
+
+def copy_tree(stage: Path):
+    skipped = []
+    for s, d in COPY:
+        sp = SRC / s
+        if not sp.exists():
+            sys.exit(f"missing source: {s}")
+        if sp.is_file():
+            copy_file(sp, stage / d, d)
+            continue
+        for root, dirs, files in os.walk(sp):
+            dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
+            for name in sorted(files):
+                p = Path(root) / name
+                rel = d + "/" + str(p.relative_to(sp))
+                if p.is_symlink() or name in SKIP_NAMES or name.endswith(SKIP_SUFFIX):
+                    skipped.append(rel)
+                    continue
+                if p.stat().st_size > 5_000_000:
+                    skipped.append(rel + " (over 5 MB)")
+                    continue
+                if not name.endswith((".md", ".py", ".sh", ".c", ".lean", ".toml", ".json", ".txt", ".out", ".log",
+                                      ".err", ".sums")) and is_binary(p):
+                    skipped.append(rel + " (binary)")
+                    continue
+                copy_file(p, stage / rel, rel)
+    return skipped
+
+
+def chunks_archive(stage: Path):
+    """C12's per-base output: 100 text files of 0.4 MB, published as one xz archive (kept when unchanged)."""
+    src = SRC / "DAN12/C12/chunks"
+    files = sorted(p for p in src.iterdir() if p.is_file())
+    h = hashlib.sha256()
+    for p in files:
+        h.update(p.name.encode()); h.update(b"\0"); h.update(p.read_bytes())
+    digest = h.hexdigest()
+    dst, tag = stage / "C12/chunks.tar.xz", stage / "C12/chunks.tar.xz.source-sha256"
+    old, oldtag = OUT / "C12/chunks.tar.xz", OUT / "C12/chunks.tar.xz.source-sha256"
+    if old.exists() and oldtag.exists() and oldtag.read_text().split()[0] == digest:
+        shutil.copy2(old, dst)
+    else:
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as tar:
+            for p in files:
+                ti = tarfile.TarInfo("chunks/" + p.name)
+                data = p.read_bytes()
+                ti.size, ti.mtime, ti.mode = len(data), 0, 0o644
+                tar.addfile(ti, io.BytesIO(data))
+        dst.write_bytes(lzma.compress(buf.getvalue(), preset=6))
+    tag.write_text(f"{digest}  sha256 over name and content of the {len(files)} files of chunks/, in name order\n")
+
+
+def experiments(stage: Path):
+    text = (SRC / "EXPERIMENTS.md").read_text(encoding="utf-8")
+    parts = re.split(r"(?m)^(?=## )", text)
+    kept, ids = [], []
+    for part in parts[1:]:
+        m = re.match(r"## ([A-Z0-9]+\.[0-9A-Za-z]+) ", part)
+        if not m:
+            continue
+        ident = m.group(1)
+        if ident in EXPERIMENT_IDS or ident.startswith(EXPERIMENT_PREFIXES):
+            kept.append(part.rstrip("\n") + "\n")
+            ids.append(ident)
+    head = (
+        "# Experiment records\n\n"
+        "The laboratory record of each experiment behind this repository, newest first: what was asked, the\n"
+        "commands, the numbers, the verdict. These are entries of the research program's notebook, published as\n"
+        "written apart from mechanical edits; entries on other subjects are left out. Identifiers (for example\n"
+        "`C10D.1`) are the ones the other files cite. See the README for the vocabulary.\n\n"
+    )
+    (stage / "EXPERIMENTS.md").write_text(transform(head + "\n".join(kept)), encoding="utf-8")
+    return ids
+
+
+def findings(stage: Path):
+    text = (SRC / "DAN12/FOR-DAN.md").read_text(encoding="utf-8")
+    cut = text.index("## What is closed")
+    head = (SRC / "PUBLIC/FINDINGS-HEAD.md").read_text(encoding="utf-8")
+    (stage / "FINDINGS.md").write_text(transform(head.rstrip("\n") + "\n\n" + text[cut:]), encoding="utf-8")
+
+
+def handwritten(stage: Path, date: str):
+    readme = (SRC / "PUBLIC/README.md").read_text(encoding="utf-8").replace("@DATE@", date)
+    (stage / "README.md").write_text(readme, encoding="utf-8")
+    shutil.copy2(SRC / "PUBLIC/DEAD-ENDS.md", stage / "DEAD-ENDS.md")
+    shutil.copy2(SRC / "PUBLIC/LICENSE", stage / "LICENSE")
+    (stage / ".gitignore").write_text(".lake/\n__pycache__/\ntarget/\n*.pyc\n", encoding="utf-8")
+
+
+def text_files(root: Path):
+    for p in sorted(root.rglob("*")):
+        if p.is_file() and ".git" not in p.relative_to(root).parts and p.suffix != ".xz":
+            try:
+                yield p, p.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+
+
+def lint(stage: Path):
+    bad, watch = [], []
+    for p, text in text_files(stage):
+        rel = str(p.relative_to(stage))
+        for i, line in enumerate(text.split("\n"), 1):
+            m = FORBIDDEN_RE.search(line)
+            if m:
+                bad.append(f"{rel}:{i}: [{m.group(0)}] {line.strip()[:150]}")
+            if rel in ("README.md", "FINDINGS.md", "DEAD-ENDS.md") or rel == "EXPERIMENTS.md":
+                w = WATCH_RE.search(line)
+                if w:
+                    watch.append(f"{rel}:{i}: [{w.group(0)}] {line.strip()[:150]}")
+    return bad, watch
+
+
+PATH_RE = re.compile(r"`((?:\.\./)?[A-Za-z0-9_.\-]+(?:/[A-Za-z0-9_.\-*<>]+)*\.(?:md|py|c|sh|txt|out|lean|json|toml))`")
+
+
+def dangling(stage: Path):
+    """Backticked file paths in the top-level documents that do not exist in the published tree."""
+    miss = {}
+    for name in ("README.md", "FINDINGS.md", "DEAD-ENDS.md", "EXPERIMENTS.md"):
+        text = (stage / name).read_text(encoding="utf-8")
+        for m in PATH_RE.finditer(text):
+            ref = m.group(1)
+            if "*" in ref or "<" in ref or "/" not in ref or ref.startswith("conjectures/"):
+                continue
+            if not (stage / ref).exists():
+                miss.setdefault(ref, set()).add(name)
+    return miss
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, check=True, text=True, capture_output=True, **kw).stdout
+
+
+def main():
+    push_msg = None
+    if len(sys.argv) >= 2 and sys.argv[1] == "--push":
+        push_msg = sys.argv[2] if len(sys.argv) > 2 else "update"
+    if not (OUT / ".git").is_dir():
+        sys.exit(f"{OUT} is not a git working copy; create it first (git init, remote origin {REMOTE})")
+    url = run(["git", "-C", str(OUT), "remote", "get-url", "origin"]).strip()
+    if "niceness-conjectures" not in url:
+        sys.exit(f"refusing to write into {OUT}: its origin is {url}")
+    date = run(["date", "-u", "+%Y-%m-%d"]).strip()
+    with tempfile.TemporaryDirectory(prefix="nc-stage-") as tmp:
+        stage = Path(tmp)
+        skipped = copy_tree(stage)
+        chunks_archive(stage)
+        ids = experiments(stage)
+        findings(stage)
+        handwritten(stage, date)
+        bad, watch = lint(stage)
+        miss = dangling(stage)
+        nfiles = sum(1 for p in stage.rglob("*") if p.is_file())
+        size = sum(p.stat().st_size for p in stage.rglob("*") if p.is_file())
+        print(f"staged {nfiles} files, {size/1e6:.1f} MB; {len(skipped)} skipped; {len(ids)} experiment entries")
+        if os.environ.get("NC_VERBOSE"):
+            for s in skipped:
+                print("  skipped", s)
+        if watch:
+            print(f"watch list ({len(watch)}):")
+            for w in watch[:60]:
+                print("  ", w)
+        if miss:
+            print(f"paths cited in the top-level documents that are not published ({len(miss)}):")
+            for ref in sorted(miss):
+                print("  ", ref, "<-", ", ".join(sorted(miss[ref])))
+        if bad:
+            print(f"FORBIDDEN patterns ({len(bad)}); nothing written:")
+            for b in bad[:200]:
+                print("  ", b)
+            sys.exit(1)
+        subprocess.run(["rsync", "-a", "--delete", "--exclude", ".git", f"{stage}/", f"{OUT}/"], check=True)
+    status = run(["git", "-C", str(OUT), "status", "--short"])
+    print(f"working copy: {len(status.splitlines())} paths changed")
+    if push_msg is None:
+        print("built; not committed (use --push \"message\")")
+        return
+    if not status.strip():
+        print("publish: no changes")
+        return
+    subprocess.run(["git", "-C", str(OUT), "add", "-A"], check=True)
+    msg = push_msg + "\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n"
+    subprocess.run(["git", "-C", str(OUT), "commit", "-q", "-m", msg], check=True)
+    for i in range(5):
+        r = subprocess.run(["git", "-C", str(OUT), "push", "-q", "-u", "origin", "main"])
+        if r.returncode == 0:
+            print("publish: pushed", run(["git", "-C", str(OUT), "rev-parse", "--short", "HEAD"]).strip())
+            return
+        subprocess.run(["sleep", str(2 ** (i + 1))])
+    sys.exit("publish: push failed after retries")
+
+
+if __name__ == "__main__":
+    main()

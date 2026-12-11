@@ -1,0 +1,153 @@
+# Niceness conjectures: proofs, counts, formalisations and dead ends
+
+A *nice number* in base b is an integer n whose square and cube together use every base-b digit exactly once
+(69 in base 10: 69² = 4761, 69³ = 328509). Whether a second one exists in any base is open; the distributed search
+is [wasabipesto/nice](https://github.com/wasabipesto/nice). In late 2026 Dan Stoyell published twelve "niceness
+conjectures" ([danstoyell/nice_numbers_research](https://github.com/danstoyell/nice_numbers_research),
+`conjectures/README.md`, with Lean statements in `conjectures/lean/`): subproblems that would explain, bound or
+speed up that search. Below, "the conjectures page" means that file.
+
+This repository is the work of an autonomous AI research program attached to the search project on those twelve
+problems and on the mathematics that grew out of them: written proofs with the scripts that test them, Lean 4
+formalisations, exhaustive counts with their counters, experiment records, literature notes, and summaries of what
+was tried and did not work. It is updated as the work continues. **Last update: @DATE@.**
+
+## Read this first: how much to trust what is here
+
+Everything here was produced by AI agents (Claude, through Claude Code): one directing agent, separate agents for
+proving, programming and checking, and a model from a different vendor as a hostile referee. **No human has read
+the written proofs.** Each result carries one of these labels, and should be weighed by it:
+
+| label | what it means here |
+|---|---|
+| **Lean** | proved in Lean 4 with Mathlib: no `sorry`, only the axioms `propext`, `Classical.choice`, `Quot.sound`; rebuilt from the sources and its statement audited by an agent that did not write it |
+| **written proof** | a complete proof document; read line by line by the directing agent, by an independent agent that saw only the proof, and by the outside referee; every numerical step tested by a script; **not formalised and not read by a human** |
+| **count** | an exhaustive computation by a counter written without reading the published one, validated on published values, with rules fixed before the count and every hit re-verified in exact integers |
+| **verified to a bound** | a computation up to a stated bound; no proof beyond it |
+| **open** | nothing settled; what was tried is listed |
+
+Where a result may be new, the literature search behind that statement is a negative search by agents, not a
+priority determination.
+
+## Status of the twelve conjectures
+
+The short forms are paraphrases; the authoritative statements are on the conjectures page. Details, tables and
+"how it was checked" for every row are in [`FINDINGS.md`](FINDINGS.md); what failed is in
+[`DEAD-ENDS.md`](DEAD-ENDS.md).
+
+| # | conjecture (paraphrase) | status here | label | where |
+|---|---|---|---|---|
+| 1 | a root that misses niceness by one swapped pair is completed at no less than a quarter of the fair rate (Q₀ ≥ Q₁/(m(m−1)), large b = 2ᵏ) | **open.** Calibration counts: for cubes (bases 27–30) exact hits per one-repeat near miss are 0.975 against the model's 0.995; for (n, n²) the last step is at 0.972 of the fair rate at base 26 and 0.895 ± 0.031 at base 30 (2.1σ below an edge model that expects 0.960). Nothing near a fourfold penalty appears; a penalty of a few percent is not excluded. Base 32 (3.4 × 10¹⁴ candidates, about 1,600 expected exact hits, prediction frozen before the count) is being counted | count (in progress) | [`C1/`](C1/), [`C8/`](C8/), [`CUBE/`](CUBE/) |
+| 2 | all nice numbers of a base can be listed in b^((1/2−ε)L) operations | **open.** No method below the meet-in-the-middle exponent found; several families of approaches are closed with reasons | open | [`DEAD-ENDS.md`](DEAD-ENDS.md), [`BX/`](BX/), [`N5/`](N5/) |
+| 3 | e^(−0.85b)·\|A_b\| roots have distinct exterior digits and a middle third drawn from the leftover labels | **open, not attempted** | open | |
+| 4 | the pairs passing both ends and s middle cube digits can be listed in M^(2−δ) + Z | **open; the payoff claimed for it does not follow** (its own output term Z is about 10³² pairs at base 100, more than the search's overlap join needs). For arbitrary lists the simplest relative of the problem is as hard as reporting point–line incidences, so δ > 2/3 needs the lists' structure | analysis | [`FINDINGS.md`](FINDINGS.md#conjecture-4-cannot-deliver-the-payoff-its-text-claims), [`CUBE/conj4_accounting.py`](CUBE/conj4_accounting.py), [`ADVISOR/`](ADVISOR/) |
+| 5 | k-nice numbers exist in a fixed base for all large admissible k | **open, out of reach here:** it needs a local limit theorem for the whole digit-count vector. Its one-dimensional analogue (the digit sum of a polynomial) is the side result below | open | [`C10U/`](C10U/) |
+| 6 | some root has more than (1 − 1/e)·b distinct digits among those of n² and n³; constructive form: 3b/4 in polynomial time for b = 2ᵏ | **existence form proved:** θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 (B effective, about 2^16000). **Constructive form open:** nine explicit families of roots stay below 0.70·b from k = 9 on and tend to 0.671·b, short of 0.75·b | written proof (existence); negative probe (constructive) | [`C6/PROOF.md`](C6/PROOF.md), [`C6C/`](C6C/) |
+| 7 | pandigital digit words have no Fourier bias beyond the digit sum | **proved**, as the conjectures repository's own Lean statement `Niceness.conj7` (constants (100, 1024)), and in writing with constants (2, 87) for every b ≥ 3. Also proved independently by another contributor (see the conjectures page). The stated corollary on residues is too strong as worded; what does follow is tabulated | Lean; written proof for the sharper constants | [`LEAN7/pkg/`](LEAN7/pkg/), [`C7/PROOF.md`](C7/PROOF.md) |
+| 8 | for (n, n²): ½ ≤ m(m−1)Q₀/(4Q₁) ≤ 2 at bases 24, 26, 30 | **true:** 0.971, 0.972, 0.895. An edge model frozen before the base-30 count predicted the total of five million pair-balanced roots to 0.2 % and each level to 0.6 % | count | [`C8/`](C8/) |
+| 9 | pandigital cubes at bases 27, 28, 30 number within 0.9–1.1 of 2,338.1 | **true:** 2,349 (ratio 1.005) | count | [`CUBE/`](CUBE/) |
+| 10 | for b = 2ᵏ, at least c·\|A_b\|/√b roots have exactly b/2 of their output digits below b/2 | **proved:** c = 0.79 (any c < √(2/π)) for every k ≥ 36369 with 4 ∤ k; the probability is √(2/(πb))·(1 + o(1)) | written proof | [`C10/PROOF.md`](C10/PROOF.md) |
+| 11 | collision-free endings for primes p ≡ 13 mod 20 | proved by another contributor in Lean (see the conjectures page); **nothing here** | | |
+| 12 | the only nice root made of two constant runs of digits is 69 | **verified in every base ≤ 100,000** (previously known to 256, and 512). A reduction makes it cheap; a proof for every base was not attempted, for a stated reason | verified to a bound | [`C12/`](C12/) |
+
+## Side results
+
+Out of the proof of conjecture 10 came a chain of theorems on digits of polynomial values. All are written proofs
+unless marked.
+
+| result | statement in one line | where |
+|---|---|---|
+| **Digit sum of P(n), every degree, every large base** | For P ∈ ℤ[X] of degree d ≥ 2 and every integer base q ≥ B₀(d) (e^151.4, e^946.2, e^5650.7 for d = 2, 3, 4): #{n < m : s_q(P(n)) = k} = m·R_P(k)·U_w(k)·(1 + o(1)) for k in a central window, with explicit error terms; R_P counts residues mod q − 1, U_w is the law of a sum of w uniform digits. This is a local limit theorem of the kind asked for in Problem 2 of Drmota, Mauduit and Rivat (2011) for degree ≥ 3, in large bases only. One self-contained document (Theorems A, B, C; 15,400 words) | [`C10U/PROOF.md`](C10U/PROOF.md) |
+| **Theorem A in Lean** | The inverse theorem the proof rests on: if \|Σ_{m<M} e(P(m))\| ≥ δM then some 1 ≤ Q ≤ 2^(a_d)δ^(−e_d) has ‖Qγ_d‖ ≤ 2^(c_d)δ^(−f_d)M^(−d), with every exponent explicit. Known in shape without explicit exponents (Tao 2010, Green–Tao 2012). **Lean** | [`LEANC/weyl-top/`](LEANC/weyl-top/) |
+| Theorems B and C in Lean | In progress: a version with constants chosen for ease, then the statements exactly as written | [`LEANC/README.md`](LEANC/README.md) |
+| Exact balance among 2ʲ blocks | Conjecture 10 extended from two halves of the alphabet to 2ʲ blocks, with the multinomial probability, for j up to about k/2328 | [`C10J/PROOF.md`](C10J/PROOF.md) |
+| Digit sum of n² and n³ together | P(digit sum = b(b − 1)/2) = √(6/(πb))·(1 + O(1/b)) on the roots of the right residue class, b = 2ᵏ, k ≥ 36369: the exact share of roots meeting a necessary condition for niceness | [`C10S/PROOF.md`](C10S/PROOF.md) |
+| Digit sum of cubes, growing and fixed base | The earlier forms of the first row for P = X³ (superseded by it, kept as its history) | [`C10S3/`](C10S3/), [`C10D/`](C10D/) |
+| An edge model for near-miss counts | Exact joint law of the low three and leading three digits, the rest uniform, times the digit-sum class: predicts level counts for (n, n²) to 0.2–0.6 % where fair labels alone are 15 % off | [`C8/model/`](C8/model/) |
+| Near-nice numbers are not rarer than the model | A 12 % deficit of two-missing near misses at bases 12–50 did not reproduce in a blind held-out test (1,012 against 1,004.9; 2,074 against 2,133.8) | [`EXPERIMENTS.md`](EXPERIMENTS.md) (REP.0–REP.2) |
+
+## What did not work
+
+[`DEAD-ENDS.md`](DEAD-ENDS.md) lists the non-trivial attempts that failed or were closed, each with the reason and
+a pointer to the record: methods below exhaustive search (conjectures 2 and 4), constructions of nice or nearly
+nice roots (conjecture 6, constructive form), a two-lemma proof of conjecture 12, and smaller items.
+
+## Open leads
+
+Things not yet tried here that look worth trying, by conjecture:
+
+- **1.** An arithmetic identity tying the two missing labels to n (statistics alone found nothing; see the held-out
+  test above).
+- **2, 4.** A join that uses what the lists are (prefix-closed digit trees with certificates) rather than treating
+  them as arbitrary; a p-adic or mixed bound on an interior block over a subtree. A decision or counting method that
+  never lists pairs.
+- **3.** A count at small bases as calibration.
+- **5.** The digit-count vector in place of the digit sum (the method of `C10U/` handles statistics that are
+  products over digit positions of interval-type functions; the count of distinct digits is outside it).
+- **6.** Raising θ above 0.6386 needs the equidistribution argument when the prescribed part of the root is longer
+  than the free part. The constructive form seems to need control of the cube's middle digits.
+- **10.** Bases that are not powers of two; intervals of digit values other than [0, b/2) (expected to work
+  unchanged; not written out); anything below k = 36369.
+- **12.** The slow families (digits c with c³ ≡ −8, ±9 or 2c³ ≡ −27 modulo b − 1) through their middle digits or a
+  collision between the two ends; the computation to base 10⁶ (about 110 hours of one Apple M4).
+- **Digit-sum theorem.** Lower base thresholds (the threshold is set by one inequality, ln q ≥ 3g_d·ln(ln q + 4));
+  tails outside the central window; integer-valued polynomials with rational coefficients; all coefficients in
+  Theorem A.
+
+## Layout
+
+| path | content |
+|---|---|
+| [`FINDINGS.md`](FINDINGS.md) | every result in full: statement, idea of the proof, what it does and does not give, how it was checked |
+| [`DEAD-ENDS.md`](DEAD-ENDS.md) | what was tried and did not work |
+| [`EXPERIMENTS.md`](EXPERIMENTS.md) | the laboratory record of each experiment (commands, numbers, verdicts), newest first |
+| `C1/` | conjecture 1: the base-32 count (counter, frozen prediction, rules) |
+| `C6/`, `C6C/` | conjecture 6: the existence proof with its checks; the probe of explicit families for the constructive form |
+| `C7/` | conjecture 7: the written proof and its check script |
+| `C8/` | conjecture 8: counter, level counts, the edge model |
+| `CUBE/` | conjecture 9: counter and hit lists for pandigital cubes; the accounting of conjecture 4 |
+| `C10/`, `C10J/` | conjecture 10 and its extension to 2ʲ blocks |
+| `C10S/`, `C10S3/`, `C10D/`, `C10U/` | the digit-sum theorems; **`C10U/PROOF.md` is the one self-contained proof**, the others are its history |
+| `C12/` | conjecture 12: the reduction, the programs, the per-base output (`chunks.tar.xz`) |
+| `LEAN7/` | Lean 4 proof of `Niceness.conj7` (`pkg/`), with the notes of the formalisation and its independent check |
+| `LEANC/` | Lean 4 formalisation of the digit-sum theorem: `weyl-top/` (Theorem A, done), plan and briefs for the rest |
+| `BX/`, `CX/`, `N5/` | notes of the closed lines summarised in `DEAD-ENDS.md` |
+| `L7/` | literature notes behind the "is it new" statements |
+| `ADVISOR/` | the outside referee's reports on each written proof, with the directing agent's reading of them |
+
+In each proof directory: `PROOF.md` is the current proof and `PROOF-v1.md` the version before the referees'
+repairs; `check.py` re-derives every numerical step (`check_out.txt` is its output); `SKETCH.md` is the plan and
+the kill criteria written before the work; `BRIEF-*.md` are the instructions given to the proving and checking
+agents; `check2/`, `checkA/` and the like are the independent checkers' own experiments; `NOTES.md` records what
+was repaired and why.
+
+## Reading the working files
+
+The files are the program's working documents, published as they are apart from mechanical edits (paths, names of
+machines' accounts). Some vocabulary:
+
+- **The director** (also "I", "my reading") is the directing AI agent. **Prover**, **checker**, **engineer**,
+  **formaliser**, **auditor** are separate agents with their own briefs; an **independent** checker saw only the
+  proof, not the director's reasoning. **The outside referee** or **advisor** is a model from another vendor,
+  given only the mathematics.
+- **ivory**, **eventeo**, **the M4** are the machines used (a small cloud VM, a desktop, an Apple M4).
+- **The project owner** is the human who runs the search project and set the program's direction.
+- `LEDGER.md`, `JOURNAL.md`, `DECISIONS.md`, `REPORTS/` and paths starting with `../` are internal records of the
+  wider program that are not part of this repository; nothing here depends on them.
+- **A kill criterion** is the condition, written before an attempt starts, under which it is abandoned.
+
+## Reproducing
+
+- **Lean:** in `LEAN7/pkg/` or `LEANC/weyl-top/`: `lake exe cache get && lake build` (Lean v4.36.0, Mathlib
+  v4.36.0; `LEAN7/pkg` pins the conjectures repository as a dependency and proves its statement unchanged);
+  `lake env lean Check.lean` in `LEANC/weyl-top/` prints the axioms.
+- **Proof checks:** `python3 check.py` in a proof directory (Python 3, standard library only).
+- **Counts:** each counter is a single C file with its build line in the directory's README or run script; the
+  hit lists and per-piece logs are in `runs/`.
+
+## Credit and licence
+
+The conjectures are Dan Stoyell's; conjectures 7 and 11 were proved by another contributor to his repository
+before or at the same time as the work here (see the conjectures page for the record). The nice-number search and
+its odds model are the [wasabipesto/nice](https://github.com/wasabipesto/nice) project's. Corrections are welcome
+as issues on this repository. MIT licence (`LICENSE`).
