@@ -85,6 +85,22 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   journal. Checked after the push: public, MIT, the three top documents render with well-formed tables, Lean
   sources identical to the audited mirror. `DECISIONS.md` items 11 and 12 say what is now public and what is
   still the user's (telling anyone; a human reader; a write-up). I contacted nobody.
+- **2026-12-11 17:15 UTC, the blueprint for Theorems B and C is in and the skeleton runner is started**
+  (`LEANC/BLUEPRINT.md`, 20,200 words, one Fable designer, 72 minutes; `blueprint_check.py` 0 fails; my reading:
+  verdict, architecture, crude theorem, milestones, risks, open choices; decisions in the log of
+  `LEANC/README.md`). The generic core stands (`core_main` under a structure of inequalities between naturals;
+  Theorem A as a hypothesis; the uniform-sum law through two bounds). The crude package gets its own elementary
+  window (0.35 σ) so that it does not wait for the local limit theorem: my choice, reversible, told to the user.
+  Estimated size: core 3,900 lines, crude 1,400, exact 3,650. Runner C0 (Opus) builds the skeleton; C1 (the
+  comparison, the riskiest) and X0/X1 (the local limit theorem) start when it hands back. Published.
+- **Leads from `LEANC/IDEAS.md` for the next research cycle** (the user asked the formalisers to note
+  opportunities; none is verified yet): (1) the base threshold can fall at the price of a larger D: the proof
+  uses G^(g/κ) ≤ b with κ = 1/3, and any κ < 1 works; κ = 1/2 gives x = 2g·ln(x + 4) (e^91 instead of e^151 for
+  squares; for cubes about e^590 instead of e^946 by my arithmetic, to be checked), κ → 1 tends to e^37 for
+  squares; (2) the comparison needs only b ≥ 10, large b enters through two conditions only; (3) W_low about four
+  times smaller (ρ⁴ ≤ 1/2 with the 0.8287 the proof already has); (4) Lemma 10.1 holds for
+  m ≥ max(2H + 1, H(d − 1)²). Candidate line "C10T: a lower threshold" with a kill criterion to be written
+  first; `C10U/PROOF.md` stays the proof of record and the target of the exact package meanwhile.
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line
