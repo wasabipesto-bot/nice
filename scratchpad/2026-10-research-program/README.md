@@ -138,6 +138,9 @@ and include the current lean work when complete as well as any other future prog
 
 ## The Lean formalisation program (the user, 2026-12-11)
 
+**Complete since 2026-12-11 20:50 UTC** (all three packages done and audited; `LEANC/README.md` has the table and the log; EXPERIMENTS LEANC.A, LEANC.C, LEANC.X). The two-hourly task is disabled, eventeo is off. What follows describes how it ran, for the next formalisation.
+
+
 - `LEANC/README.md` is its state of record (three packages; definition of done; milestones; log). It runs
   continually: each hand-back starts the next runner; the scheduled task "Continuous work check: Lean
   formalisation (LEANC)" (`trig_01NHBmLwh2RQn4hMS6euJe27`, every two hours) restarts what has stopped.
