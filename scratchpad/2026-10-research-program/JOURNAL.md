@@ -4,6 +4,41 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-11, 06:10 UTC: cycle 32: every integer base; the inverse theorem is Tao's exercise with constants; a driver fix to know about
+
+- Reconcile: nothing from the user; no `%%` notes; main unchanged at `4c4432fa`; **#286** draft, no comments, CI as
+  before (22 pass, 3 skipped, 3 macOS jobs never got a runner; their commands pass on the M4); Vast $0.00; eventeo
+  off; Dan's repository unchanged at `8849265`.
+- **C1** (the base-32 count on the M4): 108 of 720 pieces at 05:17 UTC, every rc = 0, six counters alive, no error
+  line; 4.7 pieces an hour, so about 12-16 14:00 UTC, a day and a half later than the first estimate.
+- **C10B.1** (EXPERIMENTS): the C10D theorem in every integer base ≥ B₀(d). One lemma changes (when the
+  denominator of r − J/(b − 1) has only primes of b, powers of b clear it from index λ_b·K on, not K), one parameter
+  grows. I wrote it myself (two pages), brute-forced the lemma first, and one independent checker read it: no
+  error; three wording slips. No outside referee.
+- **Sweep 10** (EXPERIMENTS L7.10): the top-coefficient inverse theorem is Exercise 21 of Tao's 2010 notes without
+  explicit exponents; I read the page. Yesterday I called it "the new ingredient" in the document for Dan and in
+  the decisions file: corrected in the proof (I.3), `FOR-DAN.md`, the Claude doc (rev 48) and item 12. The local
+  limit theorem was again not found, in any degree ≥ 3; for squares no written theorem with a quotable main term.
+  A Lean statement of the inverse theorem with unspecified constants was merged into a public roadmap on 12-01
+  (verified): a small formal proof of our explicit version is now an option under item 12.
+- **Mesa 26.3.2** (from the sweep, commit read by me): fixes a code-generation bug for RDNA4 present in every
+  earlier stable version, including the 26.1.6 of the 12-03 window. Nothing suggests our kernels are affected
+  (their device tests passed on that version). Noted under the known-answer item of `DECISIONS.md`.
+- **Declined to a subagent:** the sweep's command to extract text from PDFs (`uv run --with pypdf`) was refused by
+  the harness; it stopped, and I did not do it another way. So no PDF-only source was read this week
+  (Green–Tao 2012, the 2011 paper's §3, Baker–Chen–Shparlinski). Told to the user in the report.
+- Lessons. (1) Search the literature for an ingredient before calling it new: the sweep ran a day after the claim
+  went into two documents. From now on a result's "what is new" sentence is written after its prior-work search,
+  or says "not yet searched". (2) A checker cannot prove a lemma "before reading it" when the lemma is in the
+  file it must read: put the bare statement in the brief.
+- **Where the line stands.** With C10B the digit-sum theorem has its natural scope (every degree, every integer
+  polynomial, every base above the threshold). What is left on it is not more mathematics but checkability: the
+  proof is spread over seven files in layers of "used unchanged" and "replaced".
+- Next: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
+  constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
+  human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line
+  from the table (candidates in the report). Daily look at the M4 count.
+
 ## 2026-12-10, 06:27 UTC: cycle 31: the digit-sum theorem for every degree (cube threshold e^946); a base-32 count for conjecture 1 on the M4
 
 - Reconcile: nothing from the user since the 12-09 afternoon (Anneal deferred; draft #286 opened); no `%%` notes;

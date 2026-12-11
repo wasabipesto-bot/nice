@@ -8,8 +8,9 @@ accounting of conjecture 4, (added 2026-12-04) conjecture 12 checked in every ba
 2026-12-06) an extension of conjecture 10 from two halves of the alphabet to 2ʲ blocks, (added 2026-12-07) a
 local limit theorem for the digit sum of n² and n³, (added 2026-12-08) the same for the digit sum of cubes alone, and
 (added 2026-12-09) the same in every fixed prime-power base above e^10812, which is the statement a 2011 paper lists
-as open for degree 3 and higher, and (added 2026-12-10) that statement for every integer polynomial of every degree
-d ≥ 2, with the threshold for cubes lowered to e^946.** Conjecture 7 was also proved here, independently, on the same day; that section is
+as open for degree 3 and higher, (added 2026-12-10) that statement for every integer polynomial of every degree
+d ≥ 2, with the threshold for cubes lowered to e^946, and (added 2026-12-11) in every integer base above the threshold,
+not only prime powers.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -280,10 +281,11 @@ where U_b is the law of the sum of b independent uniform digits. Hence P(Σ = b(
   ratio to the prediction is 0.85, 0.92, 0.98, 1.00. **It rests on the conjecture-10 proof; it is not formalised
   and no human has read it.**
 
-## The digit sum of P(n) for every integer polynomial of degree d ≥ 2, in large prime-power bases (`DAN12/C10D/PROOF.md`)
+## The digit sum of P(n) for every integer polynomial of degree d ≥ 2, in every large base (`DAN12/C10D/PROOF.md`, `PROOF-ALLBASES.md`)
 
-**Theorem (written proof, 2026-12-10; not in Lean; no human has read it).** Let d ≥ 2 and P ∈ ℤ[X] of degree d with
-leading coefficient ℓ ≥ 1 and P(n) ≥ 0 for every integer n ≥ 0. Let q be a prime power with q ≥ B₀(d), where
+**Theorem (written proofs, 2026-12-10 for prime powers and 2026-12-11 for every base; not in Lean; no human has read
+them).** Let d ≥ 2 and P ∈ ℤ[X] of degree d with leading coefficient ℓ ≥ 1 and P(n) ≥ 0 for every integer n ≥ 0. Let
+q be an integer with q ≥ B₀(d), where
 B₀(2) = e^151.38, B₀(3) = e^946.23, B₀(4) = e^5650.73 (in general the root of ln q = 3g_d·ln(ln q + 4) with
 g_d = (d + 1)e_d + 2d, e_d = (2/3)(4^(d−1) − 1)), and let ℓ ≤ q^a′ for an integer 0 ≤ a′ ≤ log₂ q. Let H ≥ 1 bound
 the absolute values of the lower coefficients, m ≥ (dH)², w the number of base-q digits of P(m), R_P(k) the number
@@ -293,9 +295,12 @@ of residues x modulo q − 1 with P(x) ≡ k, and U_w the law of the sum of w in
   #{0 ≤ n < m : s_q(P(n)) = k} = m·R_P(k)·U_w(k)·(1 + η)(1 + ϑ),
   |ϑ| ≤ 25(C + 1)D/√w + 0.43·w^(−1/3) + 1.48·q^(−1/2)·w^(−0.0465),  |η| ≤ (q − 1)/m,
 
-with D ≤ (1.9g_d + 6.7)·ln w for w ≥ q; and the count is 0 when R_P(k) = 0. **For fixed q and P the error tends to 0
-as m → ∞.** For cubes (d = 3, a′ = 0): D = 228 for w ≤ q and D ≤ 67.6·log_q w + 190.1 beyond, against 1874 and
-563·log_q w + 1563 in the section below, whose statement this one contains.
+and the count is 0 when R_P(k) = 0. **For fixed q and P the error tends to 0 as m → ∞.** For a prime power q,
+D ≤ (1.9g_d + 6.7)·ln w for w ≥ q; for cubes (d = 3, a′ = 0) D = 228 for w ≤ q and D ≤ 67.6·log_q w + 190.1 beyond,
+against 1874 and 563·log_q w + 1563 in the section below, whose statement this one contains. For a general base
+D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln q/(v_p(q)·ln p) over the primes p dividing q
+(1 for a prime power, at most log₂ q) and K₁ is a parameter of the proof (61 for cubes with w ≤ q): for cubes
+228 becomes 167 + ⌈61·λ_q⌉, which is 370 for q a power of ten.
 
 - **What is new against the cube theorem below.** Every degree and every integer polynomial: no condition on the
   common factors of ℓ with q or q − 1, none on the lower coefficients, no monotonicity. For cubes the base threshold
@@ -307,14 +312,19 @@ as m → ∞.** For cubes (d = 3, a′ = 0): D = 228 for w ≤ q and D ≤ 67.6�
   induction on the degree: **if |Σ_{m<M} e(P(m))| ≥ δM for a real polynomial of degree ≤ d with coefficient γ_d at
   m^d, then some 1 ≤ Q ≤ 2^(a_d)·δ^(−e_d) has ‖Qγ_d‖ ≤ 2^(c_d)·δ^(−f_d)·M^(−d)**, with (a, e, c, f) = (6, 2, 16, 6),
   (31, 10, 74, 26), (129, 42, 403, 134) for d = 2, 3, 4 and f_d = (d − 1)e_d + 2d (difference once, pigeonhole the
-  denominator, a Vinogradov-type lemma; Dirichlet's lemma when M is small). No divisor bound enters.
+  denominator, a Vinogradov-type lemma; Dirichlet's lemma when M is small). No divisor bound enters. **This
+  statement is known without explicit exponents:** it is Exercise 21 of T. Tao's notes *Equidistribution of
+  polynomial sequences in tori* (2010; *Higher order Fourier analysis* §1.1), proved there by the same route, and
+  Green–Tao (2012) control all coefficients; the classical versions with explicit exponents carry N^ε losses. What
+  is done here is every constant and exponent, for every M and δ, which the application needs
+  (`L7/2026-12-11.md`).
 - **What it answers, with the qualifications a careful statement needs.** Problem 2 of Drmota, Mauduit and Rivat
-  (2011), quoted in the next section, for: prime-power bases q ≥ B₀(d); P ∈ ℤ[X] (integer-valued polynomials with
+  (2011), quoted in the next section, for: integer bases q ≥ B₀(d); P ∈ ℤ[X] (integer-valued polynomials with
   rational coefficients are not covered: their residue law is different); k in the central window
   |k − c_w| ≤ 0.33·q·√(w·ln w); all sufficiently large m, effectively. Their own threshold exp(67d³(log d)²)
   (e^2183 at d = 3) bounds a different assertion, so a smaller number here is no contradiction; for large d ours
   grows like exp(c·d·4^d) and is far above theirs.
-- **What it does not.** Bases below B₀(d) or not prime powers; tails outside the window; integer-valued rational
+- **What it does not.** Bases below B₀(d); tails outside the window; integer-valued rational
   polynomials; the count of digit vectors (your conjecture 5), of which this is the one-dimensional analogue.
 - **How it was checked.** The program director read it line by line (the induction against a derivation made
   before the prover's; every changed inequality recomputed). An outside model as hostile referee: the induction
@@ -324,6 +334,10 @@ as m → ∞.** For cubes (d = 3, a′ = 0): D = 228 for w ≤ q and D ≤ 67.6�
   and ran exact toy-scale experiments with adversarial polynomials (q·X³, (q − 1)X² + 1, non-monotone ones). Both
   found the same slip (one hypothesis of the abstract form), now repaired; the first version is kept. A sampling
   probe at bases 6–27 shows the main term's shape for nine polynomials of degrees 2–5 (`DAN12/C10D/SKETCH.md`).
+  The step from prime powers to every base (2026-12-11) changes one lemma: a rational whose denominator has only
+  primes of q is cleared by qⁱ only from i ≈ λ_q·K on, so the proof's edge must be longer. It was written by the
+  director and read by one independent agent (no error found); the changed lemma was tested exhaustively by two
+  independent programs at composite bases up to 2310.
   **All readers were AI systems. Before any public claim this needs a human expert or a formal proof.**
 
 ## The digit sum of cubes in a fixed base: an answer to Problem 2 of Drmota–Mauduit–Rivat for X³ in large prime-power bases (`DAN12/C10S3/PROOF-NX.md`, `PROOF-PRIMES.md`, `PROOF.md`)

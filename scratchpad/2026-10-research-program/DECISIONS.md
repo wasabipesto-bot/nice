@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-10 06:26 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-11 06:09 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -43,6 +43,11 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
 - **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
+- **New 2026-12-11:** it holds in **every integer base** above the same thresholds, not only prime powers
+  (`DAN12/C10D/PROOF-ALLBASES.md`; author and one independent checker). The weekly literature sweep found the
+  inverse theorem behind it in T. Tao's 2010 notes without explicit exponents (so that ingredient is not new in
+  shape) and again no local limit theorem of this kind (`L7/2026-12-11.md`). Item 12 has a new, small option: a
+  formal proof of the inverse theorem alone.
 - **New 2026-12-10:** the same theorem for **every integer polynomial of every degree** d ≥ 2, in prime-power bases above
   e^151, e^946, e^5651 (d = 2, 3, 4); for cubes the threshold falls from e^10812 to e^946 (`DAN12/C10D/PROOF.md`; three
   AI readings, no error found). Item 12 is updated. A count for Dan's conjecture 1 at base 32 is running on the M4
@@ -61,6 +66,14 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
   refused and runs a few fixed fields whose two counts (join survivors, candidates checked) were computed on
   a CPU and are compiled into the client; a device that drops candidates fails by its counts. No server
   change, about 150 lines, one pull request.
+- **A further reason (added 2026-12-11 05:59 UTC).** Mesa 26.3.2 (released 2026-12-09) fixes a code-generation bug for RDNA4 in
+  the driver's compiler: two instructions were fused although one read the other's result through a part of a
+  register ("aco/sched_vopd: fix independence checks", marked for all stable branches, so it is in every earlier
+  version, including the 26.1.6 your RX 9070 XT ran on 2026-12-03). It was found through wrong results in an
+  unrelated workload. Nothing suggests our kernels are affected: their device tests passed on that card and
+  version at 64 lanes, and such a fault would be the same on every run. But a driver update can change what the
+  compiler does with unchanged kernels, and nice-only results still have no check in production. Until there is
+  one, the protection is to run the device tests on that card after every Mesa change.
 - **If you do not answer:** nothing is built.
 
 ## 7. Four things the server proposal leaves as they are, which the independent review and the soundness pass flagged (new 2026-12-02)
@@ -185,8 +198,10 @@ in a fixed base" of `DAN12/FOR-DAN.md` (and the Claude doc).
 **Added 2026-12-10 06:26 UTC: the result is now for every degree, and the cube threshold is e^946.** `DAN12/C10D/PROOF.md`
 (one proof, three AI readings, no error found, five small slips repaired) gives the same count for every
 P ∈ ℤ[X] of degree d ≥ 2 with positive leading coefficient, in every prime-power base above e^151, e^946, e^5651
-for d = 2, 3, 4. It rests on a new inverse theorem for the top coefficient of an exponential sum of any degree,
-by induction on the degree, and it contains the cube theorem. The options below are unchanged; (b) now has more
+for d = 2, 3, 4. It rests on an inverse theorem for the top coefficient of an exponential sum of any degree,
+by induction on the degree, and it contains the cube theorem. (Corrected 2026-12-11: that inverse theorem is not
+new in shape. It is an exercise in T. Tao's 2010 notes, without explicit exponents; here it is proved with every
+constant explicit. The local limit theorem itself was again not found in the literature: `L7/2026-12-11.md`.) The options below are unchanged; (b) now has more
 to read (five files, about 24,000 words) and more reason. The outside referee's wording of what may be claimed:
 a qualified answer to the 2011 problem (prime-power bases, integer coefficients, the central window, effective),
 and "the cited open-problem statement is historical, not evidence of current priority".
@@ -203,6 +218,12 @@ independent checker agents. No error of substance was found in any link, but a c
   the conjecture-7 formalisation (the inverse theorem for cubic Weyl sums with explicit constants is the bulk);
   a relay of formalisers on the owned machines for some weeks, no money beyond the subscription. This is also
   item 8's question, with a better reason than before.
+- **(c′) A formal proof of the inverse theorem only (new 2026-12-11).** The top-coefficient inverse theorem is one
+  page, self-contained, and the one ingredient with new content (explicit constants for a known statement). A
+  public Lean roadmap, TauCetiProject/TauCetiRoadmap ("an AIs-welcome Lean library downstream of Mathlib"), merged
+  a statement of this theorem with unspecified constants on 2026-12-01 (its pull request 3267, checked by me). A
+  formal proof with explicit constants would be a day or two of one formaliser on the owned machines; whether to
+  offer it to that project afterwards would be your decision, not mine. I have not started it.
 - **(d) A write-up for the arXiv** by another agent or by you, after (b) or (c).
 
 **If you say nothing:** (a). I keep extending and checking the mathematics (other cubic polynomials and

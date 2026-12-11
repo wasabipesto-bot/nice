@@ -5,6 +5,64 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10B.1 The digit-sum theorem in every integer base above the threshold, not only prime powers (2026-12-11 05:43–06:09 UTC; ivory; `DAN12/C10D/PROOF-ALLBASES.md`)
+
+- **What was established (written, not in Lean).** Theorem S_P and Corollary S_P of C10D.1 hold for every integer
+  base b ≥ B₀(d) (e^151.38, e^946.23, e^5650.73 for d = 2, 3, 4) with the same statement, except that the number of
+  edge positions D becomes D_b = D + ⌈λ_b·K₁⌉ − K₁, λ_b = max over primes p | b of ln b/(v_p(b)·ln p) (1 for a prime
+  power, log₂ b exactly when b ≡ 2 mod 4). At d = 3 (a′ = 0, A = 1): D_b = 167 + ⌈61λ_b⌉: 228 for prime powers, 370
+  for powers of ten. The clean condition "w ≥ b" still suffices; for fixed b, D_b = O_b(ln w).
+- **Why it is short.** `C10S3/PROOF-PRIMES.md` §1 had already audited every lemma for "any integer b"; the prime
+  power is used in one lemma only, the dichotomy for a rational r of denominator ≤ b^K against the points J/(b − 1)
+  (SP Lemma 6.3ᵖ). Its general form (Lemma 6.3^b): if r − J/(b − 1) has only primes of b in its denominator, bⁱr
+  reaches J/(b − 1) modulo 1 from i ≥ λ_bK on (instead of K); otherwise ‖bⁱr − J/(b − 1)‖ ≥ b^(−K−1) for every i, with
+  the same recurrence; at most one J is of the first kind (gcd(b, b − 1) = 1). Only the first index moves, so the
+  middle positions must start at D_b ≥ λ_bK₁; every other inequality is monotone in D.
+- **Kill criteria** (`C10D/SKETCH-ALLBASES.md`, written first). K1 (no other use of the prime power): passed, by
+  the checker's audit and SP §1. K2 (the lemma by brute force at composite bases): passed twice
+  (`C10D/check_allbases.py`: every reduced r and every J at 17 (b, K) pairs, strided at 4 more, 600,000 pairs,
+  61 s; the checker's own program: 14 pairs exhaustively and bases up to 2310, up to 37 million pairs a run; no
+  violation; the stabilisation index equals max_p ⌈⌊K·log_p b⌋/v_p(b)⌉ ≤ ⌈λ_bK⌉). K3 ("w ≥ b" survives): passed
+  (the chain of §3; grid `[§C]`, margins ln(λ/10⁻³) ≤ −56, ln(W_low,b/w) ≤ −134).
+- **Readings.** Written by me (the first proof in this line not written by a prover agent). One independent Opus
+  checker that saw only the proofs (16 minutes, `C10D/check5/`): **"no error found"**; the audit of every step that
+  uses arithmetic of the base; every constant of §3 recomputed; exact identities and the edge-aware model at
+  bases 6, 10, 12, 15; three wording slips (O_b(ln w) for fixed b, not O((ln w)²); the worst-case number is a value
+  at the threshold, not a bound; equality λ_b = log₂ b iff b ≡ 2 mod 4), repaired by me (`PROOF-ALLBASES-v1.md`
+  kept). My brief asked the checker to prove the lemma before reading it, which it could not do since the lemma
+  is in the file it had to read first; it derived the exact index independently instead. **No outside referee**
+  (budget: December is at $6.42 of $10; the extension is two pages and its one lemma is elementary).
+- **What it is not.** A statement below B₀(d); a result any human has read; anything for the search.
+
+## L7.10 Literature sweep #10, 2026-12-06 to 2026-12-11: the inverse theorem's statement is in Tao's notes; nothing found for the local limit theorem (2026-12-11 05:46–05:58 UTC; one Opus agent, 10 minutes; `L7/BRIEF-2026-12-11.md`, `L7/2026-12-11.md`)
+
+- **Statement A (the top-coefficient inverse theorem of C10D, Part I): known in shape.** T. Tao, *254B Notes 1:
+  Equidistribution of polynomial sequences in tori* (2010; *Higher order Fourier analysis* §1.1): Lemma 10 (the
+  Vinogradov lemma), **Exercise 21 (the top coefficient only: a non-zero k ≪ δ^(−O(1)) with ‖k·α_s‖ ≪ δ^(−O(1))/N^s)**,
+  Lemma 11 (all coefficients); the route is ours. I read the page myself (the three statements and the sentence
+  "The above exercise only controls the top degree coefficient…"): confirmed. Explicit, ε-free exponents for every
+  degree were not found; the classical explicit inverse theorems (Baker 1982, corrected 1992; Baker–Chen–
+  Shparlinski 2024; Hu, arXiv:2609.02478) have exponent about d with N^ε losses and δ above a power of N.
+  A Lean statement of the same theorem with unspecified constants was merged into TauCetiProject/TauCetiRoadmap on
+  2026-12-01 (pull request 3267; verified by me through the GitHub API).
+- **Statement B (the local limit theorem of C10D, Part II): not found**, for any degree ≥ 3, in any base; nothing
+  from 2025–2026. For squares no written theorem over ℤ with a quotable main term was found (only a claim that the
+  methods permit it, and Morgenbesser 2010 for ℤ[i], not read), so there is no published main term to compare with.
+- **A lead, not verified:** the 2011 paper's own "q large" hypothesis may come from the same mechanism as ours (the
+  L¹ norm of the digit function's Fourier transform is q^(o(λ))); to be read in the paper before any description
+  of where our mechanism comes from.
+- **Not read this week:** every source that is a PDF only (Green–Tao 2012, the Drmota–Mauduit–Rivat papers,
+  Baker–Chen–Shparlinski). The agent's attempt to extract PDF text with `uv run --with pypdf` was declined by the
+  harness; it stopped, and I have not tried another route.
+- **Listings:** arXiv math.NT (195), cs.DS (137), cs.CC (89) for the week: nothing on digits of polynomial values
+  or on joins. Mesa 26.3.2 (2026-12-09) fixes an RDNA4 code-generation bug: "aco/sched_vopd: fix
+  independence checks. We must ignore potential byte offsets." (commit `1346a1a` on the 26.3 branch, read by me from
+  the branch's log; Cc: mesa-stable, no Fixes tag, so every earlier stable version has it, 26.1.6 included); found
+  through wrong results in an unrelated workload on an R9700. Our device tests passed on the RX 9070 XT at 26.1.6
+  on 2026-12-03, so nothing suggests our kernels are affected; noted under the known-answer item of `DECISIONS.md`. Dan's repository unchanged at `8849265`.
+- **What changed here because of it:** Part I is now described as the explicit-constant version of a known
+  statement, in `C10D/PROOF.md` (I.3), `DAN12/FOR-DAN.md`, the Claude doc (rev 41) and `DECISIONS.md` item 12.
+
 ## C1.0 Conjecture 1 at base 32: counter adapted and validated, prediction frozen, count launched on the M4 (2026-12-10 05:55–06:28 UTC; one Sonnet engineer, 33 minutes; `DAN12/C1/`)
 
 - **What runs.** The pair-balanced level counts Q_j(32) for (n, n²): 338,267,855,850,524 candidates

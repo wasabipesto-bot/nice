@@ -125,6 +125,16 @@ differencing, fixes f_d. At d = 2 all three f-entries equal 6.
 
 ### I.3 Against C10 and SKETCH
 
+- **Provenance (added 2026-12-11 05:57 UTC, from the literature sweep `L7/2026-12-11.md`; the page was read again by the director).**
+  The statement of Proposition W_d without explicit exponents is known: it is the one-dimensional case of Exercise 21
+  of T. Tao, *254B Notes 1: Equidistribution of polynomial sequences in tori* (2010; §1.1 of *Higher order Fourier
+  analysis*), with q ≪ δ^(−O(1)) and ‖qα_s‖ ≪ δ^(−O(1))/N^s, proved there by the same route (van der Corput, the
+  Vinogradov lemma, which is Lemma 10 there, induction on the degree); Lemma 11 there and Green–Tao (2012),
+  Proposition 4.3, control all coefficients. What is done here is the bookkeeping: every constant and exponent, for
+  every M ≥ 1 and every 0 < δ ≤ 1, which Part II needs. The classical inverse theorems with explicit exponents
+  (Baker 1982 and later) have exponent about d but carry N^ε losses and a restricted range of δ, so they cannot be
+  used in Part II; no ε-free statement with explicit exponents for every degree was found.
+
 - d = 2: (6, 2, 16, 6) against C10 Prop 4.4's top coefficient q ≤ 64δ^{−2}, 2²³δ^{−8}M^{−2} (its small-M case needs f = 8
   without Lemma D). d = 3: (31, 10, 74, 26) for every M, against C10 4.5 Steps 1–2 (2³¹δ^{−10}, 2⁸²δ^{−28}M^{−3} for
   M ≥ 2³⁵δ^{−12}, about 2¹⁰⁴δ^{−36}M^{−3} for every M) and Step 4 (2²⁴⁰δ^{−78}, 2⁷¹¹δ^{−232}).
