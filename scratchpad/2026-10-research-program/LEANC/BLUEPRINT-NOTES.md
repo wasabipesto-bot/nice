@@ -18,6 +18,12 @@ as found.
 | `Scratch/Defs.lean` | a stub of package A's interface (copied), every definition of BLUEPRINT §2, and with `sorry`: `dsum_eq_digits_sum`, `core_main`, `core_B`, `crude_C`, `x0_spec`, `B0_le_iff`, `theoremB_i`, `theoremB_ii`, `theoremB_iii`, `theoremC`, `U_gaussian`, `invTop` | compiles: 12 `sorry` warnings, 0 errors |
 | `Scratch/Try1.lean` | proofs: `sum_digitProd` (Lemma 2.1 at frequency 0, via `finFunctionFinEquiv` + `Fintype.prod_sum`), `digit_rec`, `dsum_succ`, `dsum_eq_digits_sum`, `U_succ` (via `Fin.consEquiv`), `sum_exp_div` (orthogonality on ℤ/n), two `decide` examples | compiles with no `sorry` and no error (second attempt; the first needed two tactic fixes) |
 
+`Scratch/Defs2.lean` (17:12 UTC): the definitions `xJ`, `gam`, `env`, `chi`, `Fhat`, `FhatJ`, `chiJ`, `Delta`,
+`Dker` (with the casts `(xJ b J : ℝ)` written out: copy them from this file), the statements `norm_phi_le_near`,
+`norm_phi_le_rho` (`sorry`), and full proofs of `tau_ineq` (D2.3: substitution b = 10 + k, `field_simp`,
+`div_le_iff₀`, `le_div_iff₀`, `nlinarith`) and `(24/25)^17 ≤ 1/2` (`norm_num`). Compiles: 2 `sorry` warnings,
+0 errors.
+
 Not tried in Lean: any lemma of `Core/Compare`, `Core/Arc`, `Core/Model`, `Core/Smooth`, the `LLT` modules, any
 `norm_num` evaluation of the exact package's numerics.
 

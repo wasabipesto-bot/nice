@@ -56,7 +56,7 @@ Namespace for everything below: `DigitSum`.
 | module | contents (PROOF §) | lines | imports |
 |---|---|---|---|
 | `Basic` | digits, `dsum`, bridge to `Nat.digits`; `avg`, `prob`; `pval`, `sP`, `sEdge`, `sMid`, `nu`, `RP`, `Zc`, `PolyData`, `InArc`, `QT`, `VT`, `pT`, `sT` (§0.1; `CoreHyp`, `Ebig` are in `Compare`) | 180 | WeylTop.Basic |
-| `Dist` | `distInt`: triangle, multiples, rationals, `‖x‖ = |x − n|` if `|x − n| ≤ 1/2` (§0.1, A6, A10) | 160 | Basic |
+| `Dist` | `distInt`: triangle, multiples, rationals, `‖x‖ = abs (x − n)` if `abs (x − n) ≤ 1/2` (§0.1, A6, A10) | 160 | Basic |
 | `Fourier` | orthogonality on ℤ/n; digit-product transform and inversion (Lemma 2.1); extraction of a coefficient (D1) | 220 | Basic |
 | `Phi` | φ₁: periodicity, `≤ 1`, `≤ 1/(2b‖t‖)`, Lipschitz (3.3), Dirichlet kernel (3.4), telescoping (3.5), near bound and ρ = 24/25 (D2) | 320 | Dist, Fourier |
 | `Envelope` | γ, the one-digit envelope, cells (2.2), `Σ_a ≤ ln b + 4` (3.1) | 260 | Phi |
@@ -124,7 +124,9 @@ beside everything else from C0 on (it needs only the statement `U_char` of `Core
 ## 2. Representations, decided once
 
 All of this section was compiled in the scratch package (`Scratch/Defs.lean`: 12 statements with `sorry`,
-no error; `Scratch/Try1.lean`: six small lemmas proved). Do not change these without a note in the package's
+no error; `Scratch/Try1.lean`: six small lemmas proved; `Scratch/Defs2.lean`: `xJ` and the definitions `gam`,
+`env`, `chi`, `Fhat`, `FhatJ`, `chiJ`, `Delta`, `Dker` of §3, with `tau_ineq` (D2.3) and `(24/25)^17 ≤ 1/2`
+proved). Do not change these without a note in the package's
 `NOTES.md`; the audit compares the final statements with this section.
 
 **2.1 e(x) and ‖x‖: package A's.** `WeylTop.ee (x : ℝ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * (x : ℂ))`,
@@ -352,10 +354,10 @@ formaliser (binders, casts) but not in content; record the final form in `NOTES.
 | name | statement | needs | |
 |---|---|---|---|
 | `distInt_neg`, `distInt_sub_int` | `distInt (-x) = distInt x`, `distInt (x - z) = distInt x` | `distInt_le` both ways (Mathlib has no `round_neg`) | ★ |
-| `distInt_le_abs` | `distInt x ≤ |x|` | `distInt_le x 0` | ★ |
+| `distInt_le_abs` | `distInt x ≤ abs x` | `distInt_le x 0` | ★ |
 | `distInt_add_le` | `distInt (x + y) ≤ distInt x + distInt y` | `distInt_le` with `round x + round y` | ★ |
-| `distInt_ge_sub` | `distInt x - |y| ≤ distInt (x + y)` | previous | ★ |
-| `distInt_eq_abs` | `|x - (n:ℤ)| ≤ 1/2 → distInt x = |x - n|` | `distInt_le`; for m ≠ n, `|x - m| ≥ 1 - |x - n|` | ★★ |
+| `distInt_ge_sub` | `distInt x - abs y ≤ distInt (x + y)` | previous | ★ |
+| `distInt_eq_abs` | `abs (x - (n:ℤ)) ≤ 1/2 → distInt x = abs (x - n)` | `distInt_le`; for m ≠ n, `abs (x - m) ≥ 1 - abs (x - n)` | ★★ |
 | `distInt_rat_ge` | `0 < q → (∃ n : ℤ, x * q = n) → (¬ ∃ z : ℤ, x = z) → 1 / (q:ℝ) ≤ distInt x` | `Int.one_le_abs`, `Int.cast_abs` | ★★ |
 | `norm_geom_ee_le` | `0 < distInt t → ‖∑ a ∈ range k, ee (-(a:ℝ) * t)‖ ≤ 1 / (2 * distInt t)` (A6) | `geom_sum_eq`, `four_distInt_le_norm_ee_sub_one`, `norm_ee` | ★★ |
 
@@ -376,7 +378,7 @@ formaliser (binders, casts) but not in content; record the final form in `NOTES.
 | `phi_add_int`, `phi_neg` | `phi b (t + (z:ℤ)) = phi b t`; `phi b (-t) = conj (phi b t)` | `ee_add`, `ee_intCast`, `Complex.exp_conj` | ★ |
 | `norm_phi_le_one`, `phi_zero` | `0 < b → ‖phi b t‖ ≤ 1`, `phi b 0 = 1` | `norm_sum_le`, `norm_ee` | ★ |
 | `norm_phi_le_inv` | `0 < b → 0 < distInt t → ‖phi b t‖ ≤ 1 / (2 * b * distInt t)` | `norm_geom_ee_le` | ★ |
-| `norm_phi_sub_le` | `‖phi b x - phi b y‖ ≤ Real.pi * b * |x - y|` (Lemma 3.3) | `Real.norm_exp_I_mul_ofReal_sub_one_le`, `Finset.sum_range_id_mul_two` | ★★ |
+| `norm_phi_sub_le` | `‖phi b x - phi b y‖ ≤ Real.pi * b * abs (x - y)` (Lemma 3.3) | `Real.norm_exp_I_mul_ofReal_sub_one_le`, `Finset.sum_range_id_mul_two` | ★★ |
 | `prod_phi_pow` | `∏ i ∈ range k, phi b ((b:ℝ)^(D+i) * y) = phi (b^k) ((b:ℝ)^D * y)` (Lemma 3.4) | `digitProd_transform` with `f = 1` | ★★ |
 | `norm_prod_sub_prod_le` | `(∀ i < n, ‖x i‖ ≤ 1) → (∀ i < n, ‖y i‖ ≤ 1) → ‖∏ i ∈ range n, x i - ∏ i ∈ range n, y i‖ ≤ ∑ i ∈ range n, ‖x i - y i‖` (Lemma 3.5; Mathlib has no such lemma) | `Finset.prod_range_succ`, `norm_mul` | ★ |
 | `norm_phi_le_near` | `2 ≤ b → distInt t ≤ 1 / b → ‖phi b t‖ ≤ 1 - ((b:ℝ) - 1)^3 * distInt t ^ 2 / (2 * b)` (D2) | `four_distInt_le_norm_ee_sub_one`, `distInt_eq_abs`, parallelogram identity `‖1 + z‖^2 + ‖1 - z‖^2 = 4` for `‖z‖ = 1` | ★★★ |
@@ -403,8 +405,8 @@ noncomputable def env (b : ℕ) (c : ℝ) (a : ℕ) : ℝ :=
 
 | name | statement | needs | |
 |---|---|---|---|
-| `rat_sep` | `r.den ≤ Q → r'.den ≤ Q → r ≠ r' → 1 / (Q:ℝ)^2 ≤ |(r:ℝ) - r'|` (A10) | `Rat.num_div_den`, `Rat.cast_def`, `Int.one_le_abs` | ★★ |
-| `arc_close` | `2 ≤ b → 1 ≤ Q → 2*Q^2 ≤ b^p → 2*V+1 ≤ b^s → p + s ≤ w → h < b^w → h' < b^w → InArc b w Q V h → InArc b w Q V h' → h / b^(w-p) = h' / b^(w-p) → |(h:ℤ) - h'| ≤ 2 * V` | `rat_sep` | ★★ |
+| `rat_sep` | `r.den ≤ Q → r'.den ≤ Q → r ≠ r' → 1 / (Q:ℝ)^2 ≤ abs ((r:ℝ) - r')` (A10) | `Rat.num_div_den`, `Rat.cast_def`, `Int.one_le_abs` | ★★ |
+| `arc_close` | `2 ≤ b → 1 ≤ Q → 2*Q^2 ≤ b^p → 2*V+1 ≤ b^s → p + s ≤ w → h < b^w → h' < b^w → InArc b w Q V h → InArc b w Q V h' → h / b^(w-p) = h' / b^(w-p) → abs ((h:ℤ) - h') ≤ 2 * V` | `rat_sep` | ★★ |
 | `arc_mass` | hypotheses of `arc_close` (not `h, h'`), `1 ≤ G`, `g : ℕ → ℕ → ℝ` with `0 ≤ g i a ≤ 1`, `∀ i, ∑ a ∈ range b, g i a ≤ G` ⟹ `∑ h ∈ (range (b^w)).filter (InArc b w Q V), (∏ i ∈ Ico (w-p) w, g i (digit b i h)) * ∏ i ∈ range s, g i (digit b i h) ≤ 2 * G^(p+s)` (Lemma 4.1 (a)) | `arc_close`, `sum_digitProd`, `Finset.sum_fiberwise_of_maps_to`, `Finset.card_le_two`, `Nat.div_add_mod` | ★★★ |
 | `arc_mass_full` | same without `p + s ≤ w`: `∑ h ∈ filter, ∏ i ∈ range w, g i (digit b i h) ≤ 2 * G^(p+s)` (Lemma 4.1 (b)) | `arc_mass`, `Finset.prod_le_one₀`, `sum_digitProd`, `pow_le_pow_right₀` | ★ |
 
@@ -469,7 +471,7 @@ noncomputable def chiJ (b w D) (P) (m₁) (M) (θ : ℝ) (J : ℕ) : ℂ :=
 | `chiJ_expansion` | `2*D ≤ w → 3 ≤ b → J < b - 1 → chiJ … θ J = ∑ h ∈ range (b^w), FhatJ b w D θ J h * Zc … h` (7.2) | `digitProd_inversion` with `f i a = ee (θ a)` on the edge and `μ_J * ee (x_J a)` in the middle; `dsum_modEq`, `xJ` periodicity | ★★★ |
 | `chi_coeff` | `chi … θ = ∑ v ∈ range (w*(b-1)+1), (prob M (fun t => sP … t = v) : ℂ) * ee (θ * v)` | `Finset.sum_fiberwise_of_maps_to`, `dsum_le` | ★ |
 | `chiMod_coeff` | `2*D ≤ w → 3 ≤ b → ∑ J ∈ range (b-1), chiJ … θ J = ∑ v ∈ range (w*(b-1)+1), (qmod v : ℂ) * ee (θ * v)` with `qmod v := ((b:ℝ)-1) * avg M (fun t => if ((b:ℤ)-1) ∣ ((sP … t : ℤ) - v) then U b N' (v - sEdge … t) else 0)` (D1) | `U_char`, `sum_ee_div` (modulus b − 1), `sP_eq`, `U_support` | ★★★ |
-| `inversion` | `2*D ≤ w → 3 ≤ b → PD.range → (∀ θ, ‖chi … θ - ∑ J ∈ range (b-1), chiJ … θ J‖ ≤ E) → |prob M (fun t => (sP … t : ℤ) = s) - ((b:ℝ)-1) * avg M (fun t => if P.eval (m₁+t) ≡ s [ZMOD ((b:ℤ)-1)] then U b N' (s - sEdge … t) else 0)| ≤ E` for every `s : ℤ` (7.1) | `coeff_extract` with `n = w*(b-1)+1`, `chi_coeff`, `chiMod_coeff`, `dsum_modEq`; `s ∉ [0, w(b−1)]`: both terms 0 | ★★ |
+| `inversion` | `2*D ≤ w → 3 ≤ b → PD.range → (∀ θ, ‖chi … θ - ∑ J ∈ range (b-1), chiJ … θ J‖ ≤ E) → abs (prob M (fun t => (sP … t : ℤ) = s) - ((b:ℝ)-1) * avg M (fun t => if P.eval (m₁+t) ≡ s [ZMOD ((b:ℤ)-1)] then U b N' (s - sEdge … t) else 0)) ≤ E` for every `s : ℤ` (7.1) | `coeff_extract` with `n = w*(b-1)+1`, `chi_coeff`, `chiMod_coeff`, `dsum_modEq`; `s ∉ [0, w(b−1)]`: both terms 0 | ★★ |
 
 ### 3.11 `Core/Compare` (Proposition 7.5 in raw form, D4) ★★★
 
@@ -490,7 +492,7 @@ Sub-lemmas (all under `H`, `PD`; `Z h := Zc b w P m₁ M h`):
 | `norm_Fhat_le`, `norm_FhatJ_le` | `‖Fhat b w θ h‖ ≤ ∏ i ∈ range w, env b θ (digit b (w-1-i) h)`; same for `FhatJ` with centre `xJ` on `Ico D (w-D)` | `cell`, `norm_phi_le_env`, `Finset.prod_le_prod₀` | ★★ |
 | `level_mass` | `1 ≤ T' → ∑ h ∈ (range (b^w)).filter (fun h => 1/(T':ℝ) ≤ ‖Z h‖), ‖Delta b w D θ h‖ ≤ 2 * b * G^(pT b a e a' T' + sT b c f κ₀ T')` | `transfer`, `arc_mass_full` for the b envelopes (`Finset.sum_range_reflect` to pass from position i to digit index w−1−i), `sum_env_le`, `Nat.le_pow_clog` | ★★ |
 | `shells` | `∑ h ∈ (range (b^w)).filter (fun h => ‖Z h‖ < 1/(T₀:ℝ)), ‖Delta b w D θ h‖ * ‖Z h‖ ≤ Esmall` | `level_mass`, `H.hsmall`, `H.hTmono` (`StrictMono.id_le`), `Nat.find` (D4) | ★★★ |
-| `mid_nonsmooth` | `r.den ≤ b^K₁ → |α - r| ≤ b^K₂/b^w → ¬ BSmooth b (r - xJ b J) → ‖∏ i ∈ Ico D (w-D), phi b ((b:ℝ)^i * α - xJ b J)‖ ≤ (b:ℝ)^(K₁+1) / (2 * (b:ℝ)^N')` | `prod_phi_pow`, `norm_phi_le_inv`, `not_smooth_dist`, `distInt_ge_sub`, `xJ_fixed` | ★★ |
+| `mid_nonsmooth` | `r.den ≤ b^K₁ → abs (α - r) ≤ b^K₂/b^w → ¬ BSmooth b (r - xJ b J) → ‖∏ i ∈ Ico D (w-D), phi b ((b:ℝ)^i * α - xJ b J)‖ ≤ (b:ℝ)^(K₁+1) / (2 * (b:ℝ)^N')` | `prod_phi_pow`, `norm_phi_le_inv`, `not_smooth_dist`, `distInt_ge_sub`, `xJ_fixed` | ★★ |
 | `mid_smooth` | `… → BSmooth b (r - xJ b J) → ‖∏ i ∈ Ico D (w-D), phi b ((b:ℝ)^i*α - θ) - ∏ i ∈ Ico D (w-D), (phi b (xJ b J - θ) * phi b ((b:ℝ)^i*α - xJ b J))‖ ≤ 2 * Real.pi * N' * (b:ℝ)^K₂ / (b:ℝ)^D` | `smooth_stab` (`H.hLam`, `H.hLamD`), `norm_phi_sub_le`, `norm_prod_sub_prod_le`, `phi_add_int` | ★★★ |
 | `mid_none` | `… → (∀ J < b - 1, ¬ BSmooth b (r - xJ b J)) → ‖∏ i ∈ Ico D (w-D), phi b ((b:ℝ)^i*α - θ)‖ ≤ (24/25)^(N' / (K₁+2))` | `not_smooth_recur`, `tau_ineq`, `norm_phi_le_rho`, a block lemma `prod_le_pow_of_blocks` (induction, `Finset.prod_Ico_consecutive`) | ★★★ |
 | `mid_bound` | for `h` with `1/(T₀:ℝ) ≤ ‖Z h‖`: `‖Mid − ∑ J, μ_J^N' Mid_J‖ ≤ 2π N' b^K₂/b^D + (24/25)^(N'/(K₁+2)) + b^(K₁+2)/b^N'` | the three previous, `smooth_unique`, `transfer` at `T₀`, `H.hQ`, `H.hV` | ★★ |
@@ -502,7 +504,7 @@ Sub-lemmas (all under `H`, `PD`; `Z h := Zc b w P m₁ M h`):
 | name | statement | needs | |
 |---|---|---|---|
 | `eval_modEq` | `n ≡ n' [ZMOD q] → P.eval n ≡ P.eval n' [ZMOD q]` | `Polynomial.sub_dvd_eval_sub`, `Int.modEq_iff_dvd` | ★ |
-| `nu_bracket` | `2 ≤ b → 1 ≤ M → |((b:ℝ)-1) * nu b P m₁ M s - RP b P s| ≤ RP b P s * (((b:ℝ)-1) / M)` | `Int.Ico_filter_modEq_card`, `Int.ceil_le`, `Int.lt_ceil`; b = 2 separately (modulus 1) | ★★ |
+| `nu_bracket` | `2 ≤ b → 1 ≤ M → abs (((b:ℝ)-1) * nu b P m₁ M s - RP b P s) ≤ RP b P s * (((b:ℝ)-1) / M)` | `Int.Ico_filter_modEq_card`, `Int.ceil_le`, `Int.lt_ceil`; b = 2 separately (modulus 1) | ★★ |
 | `RP_zero` | `2 ≤ b → PD.range → RP b P s = 0 → nu b P m₁ M s = 0 ∧ prob M (fun t => (sP b w P m₁ t : ℤ) = s) = 0` | `eval_modEq`, `dsum_modEq`, `Int.emod_emod_of_dvd` | ★★ |
 
 ### 3.13 `Core/Generic` (generic Theorem B)
@@ -536,7 +538,7 @@ Proof of `core_B` (§9.2 made generic): `U b w s = ∑ v ∈ Icc 0 (2D(b−1)), 
 | name | statement | needs | |
 |---|---|---|---|
 | `pow_sub_pow_le` | `n ≤ m → (m:ℤ)^i - n^i ≤ i * (m - n) * m^(i-1)` and `(m - n) * m^i ≤ m^(i+1) - n^(i+1)` (ℤ, `0 ≤ n`) | induction | ★ |
-| `poly_size` | `P.natDegree = d → 2 ≤ d → 0 < P.leadingCoeff → 1 ≤ H → (∀ i < d, |P.coeff i| ≤ H) → (d*H)^2 ≤ m → P.leadingCoeff * m^d ≤ 2 * P.eval (m:ℤ) ∧ P.eval (m:ℤ) < 2 * P.leadingCoeff * m^d` (10.1 (b)) | `Polynomial.eval_eq_sum_range`, `Finset.sum_range_succ`, `geom_sum_mul` | ★★ |
+| `poly_size` | `P.natDegree = d → 2 ≤ d → 0 < P.leadingCoeff → 1 ≤ H → (∀ i < d, abs (P.coeff i) ≤ H) → (d*H)^2 ≤ m → P.leadingCoeff * m^d ≤ 2 * P.eval (m:ℤ) ∧ P.eval (m:ℤ) < 2 * P.leadingCoeff * m^d` (10.1 (b)) | `Polynomial.eval_eq_sum_range`, `Finset.sum_range_succ`, `geom_sum_mul` | ★★ |
 | `poly_mono` | same hypotheses, `n ≤ m` ⟹ `P.eval (n:ℤ) ≤ P.eval (m:ℤ)` (10.1 (a), D7) | `pow_sub_pow_le` | ★★ |
 | `polyData_C` | hypotheses of Theorem C (`hpos`, `ha'`, `m₁ ≤ 1`, `w = (Nat.digits b (P.eval m).toNat).length`, `2 ≤ b`) ⟹ `PolyData b w d a' 1 P m₁ m` | `poly_size`, `poly_mono`, `Nat.digits_length_le_iff`, `Nat.lt_digits_length_iff` | ★★ |
 | `count_eq` | under `PolyData`: `(((Ico m₁ (m₁+m)).filter fun n => ((Nat.digits b (P.eval n).toNat).sum : ℤ) = s).card : ℝ) = m * prob m (fun t => (sP b w P m₁ t : ℤ) = s)` | `dsum_eq_digits_sum`, `Finset.card_nbij'` (shift by m₁) | ★ |
@@ -546,14 +548,14 @@ Proof of `core_B` (§9.2 made generic): `U b w s = ∑ v ∈ Icc 0 (2D(b−1)), 
 | module | name | statement | |
 |---|---|---|---|
 | Unimodal | `U_symm` | `0 < b → U b N (N*((b:ℤ)-1) - x) = U b N x` | ★ |
-| | `U_unimodal` | `0 < b → |2*x - N*((b:ℤ)-1)| ≤ |2*y - N*((b:ℤ)-1)| → U b N y ≤ U b N x` | ★★ |
-| | `U_tv` | `0 < b → (∀ x, U b N x ≤ m) → ∑ x ∈ Icc (-1) (N*((b:ℤ)-1)), |U b N (x+1) - U b N x| ≤ 2 * m` | ★★ |
+| | `U_unimodal` | `0 < b → abs (2*x - N*((b:ℤ)-1)) ≤ abs (2*y - N*((b:ℤ)-1)) → U b N y ≤ U b N x` | ★★ |
+| | `U_tv` | `0 < b → (∀ x, U b N x ≤ m) → ∑ x ∈ Icc (-1) (N*((b:ℤ)-1)), abs (U b N (x+1) - U b N x) ≤ 2 * m` | ★★ |
 | Moments | `U_var` | `0 < b → ∑ x ∈ Icc 0 (N*((b:ℤ)-1)), U b N x * (2*x - N*(b-1))^2 = N * (b^2-1) / 3` | ★★ |
 | | `U_fourth` | `2 ≤ b → ∑ x ∈ Icc 0 (N*((b:ℤ)-1)), U b N x * (2*x - N*(b-1))^4 ≤ N^2 * (b^2-1)^2 / 3` | ★★ |
-| | `U_lower` | `2 ≤ b → 1 ≤ N.sqrt → 4 * |2*x - N*((b:ℤ)-1)| ≤ b * N.sqrt → 1 / (48 * b * N.sqrt) ≤ U b N x` | ★★★ |
+| | `U_lower` | `2 ≤ b → 1 ≤ N.sqrt → 4 * abs (2*x - N*((b:ℤ)-1)) ≤ b * N.sqrt → 1 / (48 * b * N.sqrt) ≤ U b N x` | ★★★ |
 | MaxLip | `U_le` | `10 ≤ b → 1 ≤ R → R^2 ≤ N → 4*b*N ≤ 2^N → U b N x ≤ 13 / (b * R)` | ★★★ |
-| | `U_lip` | `0 < b → (∀ x, U b N₁ x ≤ m₁) → (∀ x, U b N₂ x ≤ m₂) → |U b (N₁+N₂) (x+1) - U b (N₁+N₂) x| ≤ 2 * m₁ * m₂` | ★★ |
-| Flat | `U_flat` | `10 ≤ b → 3 ≤ N.sqrt → 8*b*N ≤ 2^(N/2) → (∀ v : ℤ, 0 ≤ v → v ≤ 2*D*((b:ℤ)-1) → 4 * |2*(s - v) - N*((b:ℤ)-1)| ≤ b * N.sqrt) → ∃ Lo Hi : ℝ, 1/(48*b*N.sqrt) ≤ Lo ∧ (Hi - Lo)/Lo ≤ 292032 * D / N.sqrt ∧ ∀ v : ℤ, 0 ≤ v → v ≤ 2*D*((b:ℤ)-1) → Lo ≤ U b N (s - v) ∧ U b N (s - v) ≤ Hi` | ★★ |
+| | `U_lip` | `0 < b → (∀ x, U b N₁ x ≤ m₁) → (∀ x, U b N₂ x ≤ m₂) → abs (U b (N₁+N₂) (x+1) - U b (N₁+N₂) x) ≤ 2 * m₁ * m₂` | ★★ |
+| Flat | `U_flat` | `10 ≤ b → 3 ≤ N.sqrt → 8*b*N ≤ 2^(N/2) → (∀ v : ℤ, 0 ≤ v → v ≤ 2*D*((b:ℤ)-1) → 4 * abs (2*(s - v) - N*((b:ℤ)-1)) ≤ b * N.sqrt) → ∃ Lo Hi : ℝ, 1/(48*b*N.sqrt) ≤ Lo ∧ (Hi - Lo)/Lo ≤ 292032 * D / N.sqrt ∧ ∀ v : ℤ, 0 ≤ v → v ≤ 2*D*((b:ℤ)-1) → Lo ≤ U b N (s - v) ∧ U b N (s - v) ≤ Hi` | ★★ |
 | Params | `crude_threshold` | `10 ≤ g → 2^(2*g*(2*Nat.clog 2 g+3)) ≤ b → ((Nat.log 2 b : ℝ) + 5)^(2*g) ≤ b` | ★★ |
 | | `log_le_G` | `2 ≤ b → Real.log b + 4 ≤ (Nat.log 2 b : ℝ) + 5` | ★ |
 | | `crude_coreHyp` | the `CoreHyp` instance of §5.2 with `Esmall = 8 / b^(A+3)` | ★★★ |
@@ -597,9 +599,9 @@ Internal lemmas, by module:
 | Params | `item1`…`item8` | Lemma 7.4 (c) 1–8 for `params d b a' κ₀ A`, as written (item 6 with the bound `log_b(2π) ≤ 1`) | ★★ each |
 | | `exact_coreHyp` | `HypB → CoreHyp b w p.D a e c f a' κ₀ p.K₁ p.K₂ ⌈lam b * p.K₁⌉₊ (b^p.m₀) (log b + 4) (fun j => b^p.m₀ * 2^j) Es` with `Es := 6.82 * b * (log b + 4)^(3+2a'+κ₀) * (b:ℝ)^(-(2*p.m₀:ℝ)/3)` (D4) | ★★★ |
 | Eadd | `Es_le`, `Ebig_le`, `Eadd_le` | `Es ≤ (b:ℝ)^(-1.2*A-3/2)`, `Ebig … ≤ (b:ℝ)^(-1.2*A-3/2)` (end of Prop. 7.5) | ★★★ |
-| LLT.Kernel | `Dker`, `phi_eq_Dker` | `Dker b θ := if θ = 0 then 1 else sin (π*b*θ) / (b * sin (π*θ))`; `|θ| ≤ 1/2 → phi b (-θ) = ee (θ*(b-1)/2) * Dker b θ` | ★★ |
+| LLT.Kernel | `Dker`, `phi_eq_Dker` | `Dker b θ := if θ = 0 then 1 else sin (π*b*θ) / (b * sin (π*θ))`; `abs θ ≤ 1/2 → phi b (-θ) = ee (θ*(b-1)/2) * Dker b θ` | ★★ |
 | | `U_eq_integral` | `2 ≤ b → U b N x = ∫ θ in (-1/2:ℝ)..(1/2), Dker b θ ^ N * cos (2*π*θ*((x:ℝ) - cen b N))` (8.1 (a)) (`integral_exp_mul_complex`, `U_char`) | ★★★ |
-| | `Dker_le`, `Dker_ge` | `0 < |θ| → |θ| < 1/b → 0 < Dker b θ ∧ Dker b θ ≤ exp (-(π^2/6)*(b^2-1)*θ^2)`; `|θ| ≤ 1/(2b) → exp (-(π^2/6)*(b^2-1)*θ^2 - (π^4/135)*(b*θ)^4) ≤ Dker b θ` (8.1 (b), D8) | ★★★ |
+| | `Dker_le`, `Dker_ge` | `0 < abs θ → abs θ < 1/b → 0 < Dker b θ ∧ Dker b θ ≤ exp (-(π^2/6)*(b^2-1)*θ^2)`; `abs θ ≤ 1/(2b) → exp (-(π^2/6)*(b^2-1)*θ^2 - (π^4/135)*(b*θ)^4) ≤ Dker b θ` (8.1 (b), D8) | ★★★ |
 | LLT.Integrals | `gauss_cos`, `gauss_fourth` | `0 < a → ∫ θ : ℝ, exp (-a*θ^2) * cos (2*π*θ*y) = √(π/a) * exp (-π^2*y^2/a)`; `∫ θ : ℝ, θ^4 * exp (-a*θ^2) = (3/4) * √π * a^(-(5/2:ℝ))` (A5) | ★★ |
 | | `T1_le`, `T2_le`, `T3_le` | 8.1 (c), (d), (e) | ★★★ |
 | LLT.Main | `U_gaussian`, `epsU_le` | Lemma 8.1 | ★★ |
