@@ -172,3 +172,7 @@
   ≤ K·w^{−0.0465}; a clean general fact "polylog(w)/√w ≤ K·w^{−c}" via `Real.log_le_rpow_div` made it short.
 - Theorem C with (α) stated as "w ≥ b and a′ ≤ log₂ w" (`theoremC_core`) contains both Theorem C and the Remark;
   the written statement could be phrased that way.
+- 2026-12-11 (runner X7): the headline corollaries need nothing beyond `theoremC_tendsto` read at C = 0: the bound's
+  term 0.43·w^{−1/3} alone forces w → ∞, so a separate "w → ∞" lemma is unnecessary. A statement of Theorem C with
+  a′ := ℓ.toNat built in (no a′ at all, (α) as w ≥ max(b, 2^ℓ)) would be a simpler public form; ⌈log_b ℓ⌉ is sharper
+  but needs `Nat.clog`.

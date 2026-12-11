@@ -628,3 +628,29 @@ theorem digit_sum_local_limit_gaussian (same hypotheses) :
 
 They are part of the final list of the package (in `Check.lean`, in the README, in the audit).
 
+
+## Runner X7 (2026-12-11, finished 20:22 UTC by `date -u`): `Headline` and the package README
+
+Clone `~/research/leanc/dx-x7` (eventeo), commits `bb5d8e4` (Headline), `77896bc` (README); integration at `77896bc`,
+full `nice -n 10 lake build` exit 0 under the lock (only `Numbers` has `sorry`, X5's). Logs `dx-x7/x7build.log`,
+`handin1.log`, `handin2.log`.
+
+| module | name | status | how |
+|---|---|---|---|
+| Headline | `le_pow_toNat` (new) | proved | z ≤ z.toNat < 2^z.toNat ≤ b^z.toNat |
+| Headline | `abs_mul_one_add_sub`, `abs_prod_sub_one` (new) | proved | abstract reals |
+| Headline | `headline_core` (new, internal) | proved | a′ := ℓ.toNat; `theoremC_tendsto` at ε″ = min(e, 0.43·X^{−1/3}), X = max(2^a′, e^{C²/0.1089}); at C′ = 0 the bound ≥ 0.43w^{−1/3} gives X ≤ w (`Real.rpow_le_rpow_iff_of_neg`), hence 2^a′ ≤ w and C ≤ 0.33√(ln w) (`Real.le_log_iff_exp_le`, one `nlinarith`); m₀ also ≥ (d·height P)²; `theoremC_large` with m₁ = 0, (α) as `max b (2^a') ≤ w`; `Ico 0 (0+m) = range m`; count = mR_PU(1 + δ), δ = (1+η)(1+ϑ) − 1 (`linear_combination`); `theoremC_gaussian` (w ≥ b ≥ 2^151 ≥ 64), r ≤ 0.21w^{−0.3465999} ≤ 0.43w^{−1/3} ≤ e, `Real.sqrt_mul` for √(2πσ²) |
+| Headline | `digit_sum_local_limit` | **proved, statement exactly decision 7** | e = min(1, ε/7), \|δ\| ≤ 3e |
+| Headline | `digit_sum_local_limit_gaussian` | **proved, statement exactly decision 7** (count written out) | \|(1+δ)(1+r) − 1\| ≤ 7e |
+
+`#print axioms`: both `[propext, Classical.choice, Quot.sound]`. `DigitSumExact.lean` imports `Headline`;
+`Check.lean` lists both first. No deviation, no request; no other module touched.
+
+**README** (`README.md`, in the integration repository and mirrored): build, the two headline statements in words and
+Lean with `gE x0 B0 cen sig2 RP U` quoted, conventions (B0 real, `toNat`, `Nat.digits`, U outside its support, C
+fixed before m₀), Theorems B and C next to §0.3/§0.4 and the Remark, module outline, departures D1–D4, D7–D9 and the
+cruder constants of X3/X4, "Numbers of §11" left as the placeholder line for the director, what is not in Lean.
+The README's sentence "Check.lean prints the three axioms for every statement it lists" is true only once X5 is done
+(the `Numbers` lines now print `sorryAx`).
+
+**Next for X7: nothing.** X6's audit should include `Headline` (decision 7).

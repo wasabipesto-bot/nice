@@ -3,6 +3,8 @@ import DigitSumExact
 /-! Run with `lake env lean Check.lean` after `lake build`. At X6 every line must print only
 `propext`, `Classical.choice`, `Quot.sound`. -/
 
+#print axioms DigitSum.digit_sum_local_limit
+#print axioms DigitSum.digit_sum_local_limit_gaussian
 #print axioms DigitSum.theoremB_i
 #print axioms DigitSum.theoremB_ii
 #print axioms DigitSum.theoremB_iii
