@@ -468,3 +468,60 @@ then times out: `generalize (b:ℝ)^w = B at …` first. `field_simp; ring` on a
 `Nat.mod_mod_of_dvd`, `Finset.prod_Ico_eq_prod_range`, `Finset.prod_sdiff`, `Finset.sum_image` all exist as used.
 
 Next for the core: nothing left in C2.
+
+## Runner C4 (2026-12-11, from 18:10 UTC): `Core/Phi`, `Core/Envelope`
+
+Clone `~/research/leanc/dc-c4` on eventeo. Proof plans:
+
+- `phi_add_int`: termwise `ee(−a(t+z)) = ee(−at)·ee(−az)`, `−az` an integer (`ee_add`, `ee_intCast`).
+- `phi_neg`: `conj (ee x) = ee (−x)` (`Complex.exp_conj`), `map_mul`, `map_sum`, `map_inv₀`, `Complex.conj_natCast`.
+- `norm_phi_le_one`, `phi_zero`: `norm_sum_le`, `norm_ee`, `card_range`; `ee 0 = 1`, `b⁻¹·b = 1`.
+- `norm_phi_le_inv`: `norm_geom_ee_le` (Dist) with `k = b`, then `‖b⁻¹‖ = 1/b`.
+- `norm_phi_sub_le`: termwise `‖ee u − ee v‖ = ‖ee(u−v) − 1‖ ≤ 2π|u − v|` (`Real.norm_exp_I_mul_ofReal_sub_one_le`),
+  `Σ_{a<b} a ≤ b²/2` (`Finset.sum_range_id_mul_two`).
+- `prod_phi_pow`: `digitProd_transform` with `f = 1`, `w = k`, `x = b^D y`; `b^i·b^D = b^(D+i)`; cast `(b^k : ℂ)⁻¹ = ∏ b⁻¹`.
+- `norm_prod_sub_prod_le`: induction on `n`; `∏x·x n − ∏y·y n = (∏x − ∏y)·x n + ∏y·(x n − y n)`.
+- `norm_phi_le_near` (D2.1): `H = b/2`, `b = 2H + b%2`; `Finset.sum_range_add` twice gives
+  `Σ = (1 + ee(−Ht))·Σ_{a<H} + Σ_{x<b%2}`; `‖1 + z‖² + ‖1 − z‖² = 4` (re/im), `four_distInt_le_norm_ee_sub_one`,
+  `‖1+ee u‖ ≤ 2 − 4‖u‖²`; `‖Ht‖ = H‖t‖` by `distInt_eq_abs` at `n = H·round t`; `8H³ ≥ (b−1)³`.
+- `norm_phi_le_rho` (D2.2): split at `‖t‖ ≥ 1/b` (`norm_phi_le_inv` ≤ 1/2) else `norm_phi_le_near` and
+  `25(b−1)³ ≥ 18b³` (`b = 10 + k`).
+- `env_nonneg`, `env_le_one`: unfold `gam`; `m ≥ 2` gives `0 < 1/(2(m−1)) ≤ 1/2`.
+- `cell`: `w = i + 1 + m`, `z = h / b^(m+1)`; `b^i·h/b^w − z = (h % b^(m+1))/b^(m+1)`; `(h % b^(m+1))/b^m = digit`
+  (`Nat.mod_mul_right_div_self`), `Nat.div_add_mod`.
+- `norm_phi_le_env`: `k = ⌊b·fract c⌋₊ < b`; `t − c − n₀ ∈ ((j−1)/b, (j+1)/b)` with `n₀ = z − ⌊c⌋` (or `− 1` if
+  `a < k`); helper: an `x` with `x − n₀ ∈ (lo, hi)`, `δ ≤ lo`, `hi ≤ 1 − δ` has `δ ≤ distInt x`; so
+  `‖t−c‖ ≥ (m−1)/b` and `norm_phi_le_inv`; `m ≤ 1` by `norm_phi_le_one`.
+- `sum_env_le` (D9, a shorter route): `a ↦ (a + b − k) % b` is a bijection of `range b` (injective + card);
+  `gam(min j (b−j)) ≤ gam j + gam (b − j)`; `Σ_{j<b} gam j ≤ 2 + H_{b−1}/2`, `Σ_{j<b} gam(b−j) = 1 + H_{b−1}/2`,
+  `H_{b−1} ≤ 1 + log(b−1) ≤ 1 + log b` (`harmonic_le_one_add_log`). No parity cases.
+
+### C3 result (18:14 UTC): complete, no `sorry` in `Uniform` or `Model`
+
+All 7 open statements of `Uniform` and all 5 of `Model` proved **as stated** (no deviation, no request; `Smooth`
+not used at all: `chiJ_expansion` needs no `xJ_fixed`, the integer `J(s_P − P)/(b − 1)` comes from `dsum_modEq`).
+Commits in `dc-c3`: `67c4980` (Uniform), `907a8e5` (Model); handed in (integration merge `e6c2b18`), full
+`nice -n 10 lake build` exit 0, 47 `sorry` warnings, none in `Uniform`/`Model`. D1 went through as written.
+
+| module | name | status |
+|---|---|---|
+| Core.Uniform | `U_zero`, `U_support`, `sum_U_mul`, `sum_U_mul'`, `sum_U`, `U_char`, `U_conv` | proved |
+| Core.Model | `chi_expansion`, `chiJ_expansion`, `chi_coeff`, `chiMod_coeff`, `inversion` | proved |
+
+Auxiliary lemmas (public, namespace `DigitSum`): Uniform `sum_fin_mem_Icc`, `sum_card_smul` (the counting identity
+for any `AddCommMonoid`), `ee_sum` (`e(Σ) = Π e`), `card_append` (via `Fin.appendEquiv`, `Fin.sum_univ_add`); Model
+`pval_cast`, `pval_lt` (from the range clause), `ee_dsum`, `local_transform` (`b⁻¹Σ_a e(ca)e(−ax) = φ(x − c)`),
+`fJ` (a definition: the digit weights of `χ_J`), `mid_filter`, `edge_filter`, `edge_disj`, `fJ_transform`,
+`fJ_prod`, `FhatJ_eq`, `phase` (the identity of Lemma 7.2), `sum_U_shift` (reindex `y = v − e` over a superset of
+the support), `chiMod_term` (D1 (ii) for one `t`).
+
+Imported statements used as they stand (still `sorry` in their modules at C3's start): `dsum_le`, `dsum_modEq`,
+`sP_eq`, `sEdge_le` (Basic); `digitProd_inversion`, `sum_ee_div`, `coeff_extract` (Fourier, proved meanwhile by C2).
+All were strong enough.
+
+Pitfalls met: `simp only at h` with no lemmas fails ("no progress") when `digitProd_inversion`/
+`sum_fiberwise_of_maps_to'` are applied to explicit lambdas: their types are already beta-reduced, just `rw`.
+`Complex.ofReal_inv` (not `ofReal_div`) after `div_eq_inv_mul` inside `simp only`. `Finset.sum_fiberwise_of_maps_to'`
+(the primed form, `f` of the fibre value) is the right tool for "group by the value". `linarith` multiplies out
+products such as `(w − 2D)(b − 1)` (nonlinear monomials become atoms), so the support bounds needed no `nlinarith`.
+Do not write to `/tmp` on eventeo (the brief: home only); build logs went to `~/research/leanc/c3build.log`.

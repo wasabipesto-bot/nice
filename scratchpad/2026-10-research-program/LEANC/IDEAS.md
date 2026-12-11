@@ -99,3 +99,9 @@
   residue ⇒ equal), so `Σ ≤ (Σ_π A)(Σ_l B) ≤ G^(p+s)`; no `T_π`, no `G ≥ 1`, no `g ≤ 1` needed in (c). The written
   Lemma 4.1 (constant 4) can be stated with 1 at no cost; this halves the "Ebig" leading constant 2·G^(p+s) and the
   level-mass term if anyone wants sharper constants (not done: statements unchanged).
+- **C3, 2026-12-11.** (1) `Model` does not need `Smooth`: Lemma 7.2's χ_J identity uses only `(b − 1) | s_P(n) − P(n)`
+  (Lemma 7.1), not the periodicity of x_J, so the import `Model → Smooth` (C0 deviation 1) is only for the
+  definition `xJ`; moving `xJ` into `Basic` would remove the coupling of C3 and C5. (2) `sum_U_mul` holds for
+  weights in any `AddCommMonoid` (`sum_card_smul`): one lemma serves the real and the complex version.
+  (3) D1 (ii) is cleaner per `t` (`chiMod_term`) and the shift `y = v − Σ^edge` is a sum over a superset of the
+  support (`sum_U_shift`); no case split on the window.
