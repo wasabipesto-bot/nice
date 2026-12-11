@@ -59,13 +59,13 @@ If the blueprint shows this split does not work, it says so and proposes another
 | A1 | Lemmas 1.1–1.4 (Dirichlet from Mathlib, the Vinogradov-type lemma, van der Corput, differencing) | done 16:17 UTC (A-1) |
 | A2 | the induction step, the small-M case, Theorem A | done 16:28 UTC (A-1) |
 | A3 | Lemma 1.5: closed forms, table, the four properties; README; mirror | done 16:33 UTC (A-1): no `sorry`, clean build, axioms standard |
-| A4 | independent rebuild and statement audit | running since 16:38 UTC |
+| A4 | independent rebuild and statement audit | running since 16:35 UTC |
 | B0 | `LEANC/BLUEPRINT.md`: the generic theorem, the crude constants, the module layout, every lemma's statement | |
 | C1… | set by the blueprint | |
 
 ## Log (newest first)
 
-- 2026-12-11 16:38 UTC: hand-back of A-1 verified by me on eventeo (nine commits, 986 lines with `Check.lean`; no forbidden word; `lake env lean Check.lean` prints the three standard axioms for the five main statements; the statement of `top_coefficient_inverse` is the brief's, with `expA…expF` for the exponents; the table is proved by `decide`). 33 minutes of one Opus agent against my estimate of one to two days. A4 (independent rebuild and statement audit, `BRIEF-AUDIT.md`) commissioned from a fresh Opus agent.
+- 2026-12-11 16:35 UTC: hand-back of A-1 verified by me on eventeo (nine commits, 986 lines with `Check.lean`; no forbidden word; `lake env lean Check.lean` prints the three standard axioms for the five main statements; the statement of `top_coefficient_inverse` is the brief's, with `expA…expF` for the exponents; the table is proved by `decide`). 33 minutes of one Opus agent against my estimate of one to two days. A4 (independent rebuild and statement audit, `BRIEF-AUDIT.md`) commissioned from a fresh Opus agent.
 - 2026-12-11 16:34 UTC: runner A-1: package A complete (A0–A3), 974 lines in five modules, no `sorry`, clean `lake build`, `#print axioms` = propext/Classical.choice/Quot.sound for Theorem A and Lemma 1.5; mirrored to `weyl-top/`; A4 open.
 - 2026-12-11 16:10 UTC: formaliser A-1 (Opus) and the blueprint designer (Fable) running since 16:03; at 16:09 package A's skeleton was five files, 362 lines. Brief for the independent rebuild and statement audit written ahead (`BRIEF-AUDIT.md`). The daily routine's prompt carries the program.
 - 2026-12-11 15:57 UTC: opened; brief for A (`BRIEF-A.md`), brief for the blueprint (`BRIEF-BLUEPRINT.md`).
