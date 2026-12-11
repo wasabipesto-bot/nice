@@ -407,3 +407,68 @@ casts, so cancel `sin πθ` by hand (`mul_inv_cancel₀`) instead; `set t : ℝ 
 leaves `↑(-↑N) + 1`, not `↑(-↑N + 1)`.
 
 Time: 19:05–19:26 UTC (about 20 minutes). Scratch files in `~/research/leanc/dx-x1/x1scratch/` (untracked).
+
+
+## Runner X3 (from 2026-12-11 19:35 UTC): `Edge`, `TheoremB`
+
+Clone `~/research/leanc/dx-x3` (eventeo). Uses X2's `item4`, `item8`, `exact_coreHyp`, `Eadd_le`, `K_of_B0` as stated.
+
+### Proof plan (written before proving)
+
+Constants: the written intermediate values of §9.3/§9.4 are replaced by cruder ones (allowed, §6.1): only D ≥ 1
+(not 60), so w ≥ 10⁶D² ≥ 10⁶, N := w − 2D ≥ 0.99999·w; b² − 1 ≥ 0.99999·b² (b ≥ 2^151); one exponent
+κ := 0.6535 for both u and u_w (6·0.1089/0.99999² ≤ 0.6535), so e^u ≤ w^0.6535; q := w^(−1/3) ≤ 1/100.
+- `edge_pair` (Lemma 8.2): S := √σ_N²·√(2π) > 0; `U_gaussian` at N, x = s − v; y := s − v − c_N = y₀ + X − v
+  (c_w − c_N = X, cast of w − 2D), |X − v| ≤ X ⟹ y₀² − 2|y₀|X ≤ y² ≤ y₀² + 2|y₀|X + X² (nlinarith), so
+  e^{−u}e^{−ν₋} ≤ e^{−y²/(2σ²)} ≤ e^{−u}e^{ν₊}; Lo > 0 from hpos × e^{−u}; (Hi−Lo)/Lo = epsB by e^{−u}e^{u} = 1, field_simp.
+- `epsB_le` (§9.3): from hlam, √w ≥ 1000(C+1)D ⟹ w ≥ 10⁶D²; helper `u_le` (abstract reals): u ≤ 0.6535·ln w;
+  ν₊ ≤ 12.0001λ, ν₋ ≤ 12.0062λ (D²/w ≤ 10⁻³λ), E := ε_U e^u ≤ (0.21/N)·w·w^(−0.3465) ≤ 0.2101·q (`epsU_le`, N ≥ 64);
+  numerator ≤ ν₊/(1−ν₊) + ν₋ + 2E (1 − x ≤ e^{−x}), denominator ≥ 1 − ν₋ − E ≥ 0.9858;
+  24.153/0.9858 ≤ 25, 0.4202/0.9858 ≤ 0.43.
+- `theoremB_i`: `core_B` (invTop d, `exact_coreHyp`) with the pair of `edge_pair` (b ≥ 64 from `K_of_B0`,
+  2D ≤ w from W_low, 64 ≤ N from `item8`), then `Eadd_le`.
+- `theoremB_bracket`: `nu_bracket` (M ≥ 1 from PD.size); N32: b^{w−κ₀−a'} ≤ 2M^d ≤ (2M)^d (rpow), so b^E ≤ 2M,
+  E = (w−κ₀−a')/d, and (b−1)/M < b/M ≤ 2b^{1−E}.
+- `main_lower` (§9.4): M ≥ b² (as crude `m_large`: D ≥ K₂ + a' ≥ 2d + κ₀ + a', w ≥ 10⁶D²) ⟹ (b−1)/M ≤ 10⁻³,
+  (b−1)ν ≥ 0.999 (`nu_bracket`); `U_gaussian` at N = w with `u_le` and `epsU_le`: S_w U_w ≥ 0.99·w^(−0.6535);
+  S_w ≤ 0.7237·b√w (copied from `T2_le`); 0.999·0.99/0.7237 ≥ 1.36, w^(−0.6535)/√w = w^(−1.1535).
+- `theoremB_iii`: zero case `RP_zero`; otherwise `main_lower` and `core_rel` with mlow = 1.36b⁻¹w^(−1.1535),
+  Eadd = 2b^(−1.2A−3/2), `epsB_le`; Eadd/mlow ≤ 1.48b^(−1.2A−1/2)w^(1.1535) (2/1.36 ≤ 1.48, rpow_add/neg);
+  last clause: w^1.1535 ≤ b^(1.1535A) (w ≤ b^A), exponent −0.0465A − 1/2 ≤ −1/2.
+
+### X2 result (19:36 UTC): complete, no `sorry` in `Threshold`, `Lambda`, `Params`, `Eadd`
+
+Integration `725f27a` (after merges of X1's work), full `nice -n 10 lake build` exit 0; `#print axioms` of
+`exact_coreHyp`, `Eadd_le`, `item3`, `item6`, `params_D_primePow`, `x0_spec`, `B0_le_iff`:
+`[propext, Classical.choice, Quot.sound]`. Clone commits `9964694` (Threshold), `a8af459` (Lambda), `209711c`, `88d2b43`
+(Params), `725f27a` (Eadd).
+
+| module | name | status |
+|---|---|---|
+| Threshold | `phi_g_strictMono`, `x0_spec`, `x0_gt`, `B0_le_iff`, `K_of_B0` | proved |
+| Lambda | `one_le_lam`, `lam_le_logb`, `lam_prime_pow`, `stabIndex_lam`, `params_D_primePow` | proved |
+| Params | `item1` … `item8`, `exact_coreHyp` | proved |
+| Eadd | `Es_le`, `Ebig_le` (and `Eadd_le` as before) | proved |
+
+**Every statement held as X0 stated it: no restated lemma, no deviation, no request.** Every inequality of Lemma 7.4
+(c) is true as written in Lean (the real m₀/3, the ceilings, the natural subtraction w − 2D all honest); item 2's
+p₀ = 2K₁ − 1 holds with equality (`Nat.clog` pinned from both sides). `Es_le` is tight exactly as written:
+1/15 + 1 + 1/g − 8/3 ≤ −3/2 with equality at g = 10.
+
+Public helper lemmas added (usable by X3–X5): Threshold `x0_le_iff` (x₀(g) ≤ t ⟺ 3g − 4 < t ∧ 3g·ln(t+4) ≤ t),
+`gE_ge_ten`; Lambda `lam_eq` (the `dif` unfolded); Params `params_m₀ params_K₁ params_K₂ params_τ₁ params_Y params_cρ
+params_D params_Wlow` (each `rfl`), `standing` (hd, B0 ≤ b ⟹ (K), ln b > 151, 2^151 ≤ b, 2^{2a+c+4} ≤ b, 10 ≤ g, e ≤ f),
+`b_ge_of_B0`, `K₁_le_ceil`, `D_ge` (K₁ + K₂ + a' + ⌈2.2A + m₀/3⌉ + 4 ≤ D), `m₀_ge` (6 ≤ m₀), `Y_ge` (Y ≥ m₀/3 + 1.2A + 2,
+Y ≥ 2), `one_le_L`, `two_pows_le`, `r_le` (2^{−2/3} ≤ 0.63), `cube_root_ratio`, `exact_term`; Eadd `G_pow_le_rpow`
+(G^n ≤ b^{n/(3g)}).
+
+Pitfalls: `item2 … hd hb hκ hA` leaves `a'` undetermined (it occurs in no hypothesis): pass `(a' := a')`, else omega
+fails mysteriously. `set B := (b:ℝ)` makes later `Real.log b` elaborate as `↑b`, not `B`: `gcongr` then fails to close
+a side goal with a hypothesis; use `mul_le_mul …` by `exact`. `rw [Real.rpow_add hbR]` rewrites the first match, which
+may be on the wrong side: give the arguments. `norm_num` on `x ^ (1/15 * ((15:ℕ):ℝ))` goals derailed (recursion depth
+on a mistyped calc): rewrite the exponent to 1 by `show … = 1 by norm_num, Real.rpow_one`. `Real.exp_le_iff_le_log`
+does not exist (use `Real.le_log_iff_exp_le (hy : 0 < y)`); `Nat.factorization_eq_zero_of_non_prime` does not exist
+(`Nat.factorization_eq_zero_of_not_prime`).
+
+**Next for X2: nothing.** X3 may use `item4`, `item5`, `item8` (N ≥ 64, D ≥ K₁ + K₂ + 2), `standing` (b ≥ 2^151)
+for §9.3 (director's decision 1 allows `Edge` to import `Params`).

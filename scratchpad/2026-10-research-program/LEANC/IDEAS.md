@@ -143,3 +143,13 @@
   ≤ 0.0099. The written proof could say this in two lines.
 - 𝒟 is a trigonometric polynomial on [−1/2, 1/2] (𝒟 = Σ_y U_1(y)cos(2πθ(y − c_1))): continuity at 0 and every
   integrability side goal come for free; no removable-singularity argument is needed.
+
+## Runner X2, 2026-12-11
+
+- Lemma 7.4 (a): x₀(g) exists by the intermediate value theorem on [3g − 4, e^g − 4] (φ_g(e^g − 4) = e^g − 4 − 3g² ≥ 0
+  from e^g ≥ g⁴/24, g ≥ 10); no limit φ_g(x)/x → 1 and no derivative are needed (monotonicity from ln t < t − 1).
+- Proposition 7.5, small sums: 2^{1/3} need not appear: from X³ ≤ 2T and 1.26³ ≥ 2 one gets X ≤ 1.26·T^{1/3} directly;
+  with r = 2^{−2/3} ≤ 0.63 (0.63³ ≥ 1/4) the constant is 2·1.26/0.37 ≤ 6.82 (core's factor 2; written 4·…≤13.62).
+- Lemma 7.4 (c) 6 needs far less than log_b(2π) ≤ 0.05: τ₁ ≤ a′ + 1 and log_b(2π) ≤ 1 suffice (K₁ ≥ a′ + 1).
+- Lemma 7.4 (c) 3 is not used by the formalisation (the core's `G_pow_le` does its work); it was proved anyway, by
+  multiplying the two clog bounds in ℕ (b^{p−1}·b^{s−1} < 2Q²·4V ≤ b^{1+2a′+κ₀}T^g) and taking one logarithm.
