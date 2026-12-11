@@ -1,0 +1,13 @@
+⚠ [18250/18262] Built WeylTop.Basic (13s)
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18262] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18262] Built WeylTop.Expo (14s)
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18262] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18254/18262] Built WeylTop.VanDerCorput (6.3s)
+✔ [18256/18262] Built WeylTop.Vinogradov (19s)
+✔ [18258/18262] Built WeylTop.Main (22s)
+✔ [18260/18262] Built WeylTop (4.6s)
+Build completed successfully (18262 jobs).

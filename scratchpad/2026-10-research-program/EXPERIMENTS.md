@@ -5,6 +5,34 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LEANC.A Theorem A (the inverse theorem for the top coefficient, explicit exponents) proved in Lean 4 and audited (2026-12-11 16:00–16:50 UTC; eventeo; `LEANC/weyl-top/`)
+
+- **What.** Lake package `WeylTop` (Lean v4.36.0, Mathlib v4.36.0): `WeylTop.top_coefficient_inverse` (d ≥ 1, real
+  coefficients γ₀…γ_d, M ≥ 1, 0 < δ ≤ 1: |Σ_{m<M} e(P(m))| ≥ δM ⟹ ∃ 1 ≤ Q ≤ 2^(a_d)δ^(−e_d), ‖Qγ_d‖ ≤
+  2^(c_d)δ^(−f_d)M^(−d)), with `expo` the recursion of `DAN12/C10U/PROOF.md` §0.2; `expE_closed`, `expF_closed`,
+  `expo_table` (d ≤ 6, by `decide`), `expo_props` (g_d ≥ 10, f_d ≥ e_d, f_d ≥ d, e_d + f_d ≥ 8 for d ≥ 2).
+  Modules: Basic 187, Expo 187, VanDerCorput 127, Vinogradov 120, Main 353 lines.
+- **How.** One Opus formaliser (brief `LEANC/BRIEF-A.md`): 33 minutes, 271k tokens, nine local commits (skeleton
+  with `sorry`s at 16:09; Lemmas 1.1–1.4 at 16:17; the induction at 16:28; Lemma 1.5 at 16:33). My check of the
+  hand-back on eventeo: no forbidden word in any source; `lake env lean Check.lean` prints
+  `[propext, Classical.choice, Quot.sound]` for the five statements; the main statement is the brief's.
+- **Audit** (a fresh Opus agent, brief `LEANC/BRIEF-AUDIT.md`, 10 minutes, 144k tokens; `LEANC/weyl-top/AUDIT.md`,
+  logs `LEANC/weyl-top/audit/`): rebuild of the mirror in its own checkout, exit 0, "Build completed successfully
+  (18262 jobs)", no Mathlib file compiled; axioms as above; `expo` = the written recursion for every d ≥ 1 (proof
+  by induction; Python agreement for d ≤ 40); every difference from the written statement equivalent (Q ∈ ℕ;
+  γ : ℕ → ℝ; `δ⁻¹ ^ n` = (δ⁻¹)ⁿ; `distInt x = |x − round x|`); content at d = 2: γ₂ = 1/4, M = 4000, δ = 0.7 gives
+  |S| = 2828.4 ≥ 2800, bound 0.0348 with Q ≤ 130, so 4 | Q (re-derived by me by hand).
+- **Routes that differ from the written proof** (statements unchanged): d = 1 by the chord bound |e(x) − 1| ≥ 4‖x‖;
+  f_{d−1} ≥ d − 1 from the recursion directly; Lemma 1.2 allows ε = 0. **Not proved:** the side remarks of
+  Lemma 1.5 (which entry of each maximum is largest; closed form of g_d; monotonicity).
+- **Opportunities noted** (`LEANC/IDEAS.md`): δ ≤ 1 is redundant in Theorem A; the d = 1 case has a factor 2 of
+  slack that integer exponents cannot carry. Neither changes a threshold (for cubes the threshold is set by
+  x₀(g), not by 2^(2a+c+4)).
+- **Verdict.** Package A meets its definition of done. My estimate was one to two days; it took under an hour
+  including the audit. Theorem A needed no analysis outside Mathlib's elementary library; the two packages for
+  Theorems B and C do (a local limit theorem, product formulas, many numerical inequalities), so I do not scale
+  their estimates by this ratio yet.
+
 ## C10U.1 One self-contained proof of the digit-sum theorem: written, read four ways, repaired (2026-12-11 14:45–15:22 UTC; ivory; `DAN12/C10U/`)
 
 - **Why.** The user, 2026-12-11: "Continue that work now until the final self-contained proof and statement is

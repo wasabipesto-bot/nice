@@ -65,6 +65,12 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   unpublished results bear on 6, 8, 9, 10 and partly 12, the user trades there, and whether anything is
   submitted is theirs. Nothing was posted, bet or sent. The key's own limit is $25 a month ($17.58 left); my
   ceiling is the user's $20.
+- **2026-12-11 16:52 UTC, package A of the formalisation is done** (EXPERIMENTS LEANC.A): Theorem A in Lean,
+  about 1,000 lines, one Opus formaliser for 33 minutes, then a fresh Opus auditor for 10 (rebuild from the
+  mirror, axioms, statement audit: all equivalent, nothing vacuous). `FOR-DAN.md`, the Claude doc (rev 51),
+  `DECISIONS.md` updated. Lesson for the briefs to come: every Lean checkout carries 7.4 GB of Mathlib and
+  eventeo had 19 GB free; audit checkouts lose their `.lake` once their logs are in the mirror. The blueprint for
+  Theorems B and C is still being written.
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line
