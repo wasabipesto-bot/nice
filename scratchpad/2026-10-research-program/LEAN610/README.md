@@ -1,0 +1,81 @@
+# LEAN610: Lean proofs of the conjectures repository's `conj10` and `conj6` (opened 2026-12-11 21:15 UTC)
+
+**Authority (the user, 2026-12-11, verbatim in `DECIDED.md`):** "Proceed with the lean proofs for 6 and 10".
+
+**Targets.** The two statements of `conjectures/lean/NicenessConjectures/Statements.lean` in
+danstoyell/nice_numbers_research at commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (unchanged upstream since
+2026-12-01), **imported unchanged as a pinned Lake dependency**, exactly as `LEAN7/pkg/` did for `conj7`:
+
+```lean
+def conj10 : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∃ B : ℕ, ∀ b ∈ powTwoFamily, B ≤ b →
+    c * (A b).card / Real.sqrt b ≤ ((A b).filter (fun n => lowHalfCount b n = b / 2)).card
+
+def conj6 : Prop :=
+  ∃ θ : ℝ, 1 - Real.exp (-1) < θ ∧ ∃ B : ℕ, ∀ b : ℕ, B ≤ b → Admissible b →
+    ∃ n ∈ I b, θ * b ≤ distinctLetters b n
+```
+
+(`powTwoFamily` = {2ᵏ : k ≥ 3, 4 ∤ k}; `Admissible b` = b mod 5 ≠ 1 ∧ b mod 4 ≠ 3.) `conj6constructive` is open
+mathematics and not part of this.
+
+**The mathematics** (written proofs, each read three ways by AI agents, not by a human):
+`DAN12/C10/PROOF.md` (conjecture 10: c = 0.79, k ≥ 36369; exact Fourier product formula over digit positions of n²
+and n³, an inverse theorem for cubic Weyl sums in BOTH coefficients, arc mass, fair bits in the middle, Wallis)
+and `DAN12/C6/PROOF.md` (conjecture 6, existence: θ = 0.635; low digits prescribed greedily, Weyl differencing
+with exact rational coefficients, a divisor bound, the Fejér kernel, Bonferroni of order 4). The Lean statements
+ask only for *some* c > 0 and *some* B (conjecture 10) and for *some* θ > 1 − 1/e and *some* B (conjecture 6): the
+designs are free to use crude constants wherever the written proofs are sharp, except that conjecture 6 needs
+θ > 0.63212…, where the written margin is thin (0.6378).
+
+## Packages (Lean v4.36.0, Mathlib v4.36.0, on eventeo under `~/research/leanc/`)
+
+| package | directory (mirror) | final theorem | may import |
+|---|---|---|---|
+| `conj10` | `LEAN610/conj10/` | `theorem conj10_holds : Niceness.conj10` | Mathlib; his package (pinned); `WeylTop` (`LEANC/weyl-top`); `DigitSumCore`, `DigitSumCrude` (`LEANC/digitsum-crude`) |
+| `conj6` | `LEAN610/conj6/` | `theorem conj6_holds : Niceness.conj6` | the same |
+
+What exists and can be reused (all proved, audited): van der Corput's inequality for finite sums, the
+Vinogradov-type counting lemma, Dirichlet, the top-coefficient inverse theorem for every degree (`WeylTop`); the
+Fourier product formula for digit-product functions and its inversion, lemmas on `distInt` and geometric sums of
+`ee`, the arc-mass lemma, the dichotomy for rationals with b-smooth denominators, the law of a sum of uniform
+digits with symmetry, unimodality, moments and flatness (`DigitSumCore`, `DigitSumCrude`); and the LEAN7 bridge
+from his `splits` to embeddings (`LEAN7/pkg/`), which shows how his definitions (`word`, `I b`, `A b`, digits)
+are handled.
+
+## Definition of done (each package)
+
+1. `theorem conjN_holds : Niceness.conjN` with his statement imported unchanged (a pinned dependency, compared
+   byte for byte with a fresh clone by the auditor).
+2. `lake build` from a clean checkout succeeds; no `sorry`, `admit`, new `axiom`, `native_decide`, `unsafe`,
+   `implemented_by`/`extern`; `#print axioms conjN_holds` shows only `propext`, `Classical.choice`, `Quot.sound`.
+3. A fresh agent that did not write it rebuilds it from the mirrored sources in its own root, confirms item 2
+   by its own commands, and checks that nothing in the package redefines or shadows a name of his statement.
+4. A README in the package: how to build, the outline against the written proof, the constants used, what
+   differs from the written proof and why.
+5. Mirrored here; `DAN12/FOR-DAN.md`, the Claude doc, `PUBLIC/README.md`, `DECISIONS.md` updated; published
+   (`python3 PUBLIC/publish.py --push`; add `LEAN610` to its `COPY` table); the user told.
+
+## How it runs
+
+The method of `LEANC` (its `README.md`, `BRIEF-C.md`, `BRIEF-AUDIT.md`): a design ("blueprint") with every
+definition and statement first, by one Fable agent per conjecture (`BRIEF-BLUEPRINT.md` here;
+`BLUEPRINT-10.md`, `BLUEPRINT-6.md`); a skeleton in which every statement compiles with `sorry`; then parallel
+Opus legs, each in its own clone with the Mathlib directory linked, hand-ins under
+`~/research/leanc/integration.lock`; an independent audit. At most two builders at once on eventeo (hold file
+`~/research/keep-up.lean610`). The two-hourly task `trig_01NHBmLwh2RQn4hMS6euJe27` restarts what has stopped.
+Runners note opportunities in `LEAN610/IDEAS.md`. Nothing is pushed to any git remote from eventeo; nothing is
+submitted to the conjectures' site, posted or sent: that is the user's decision.
+
+## Milestones and state
+
+| id | content | state |
+|---|---|---|
+| B10 | `BLUEPRINT-10.md`: the design for `conj10` | |
+| B6 | `BLUEPRINT-6.md`: the design for `conj6` | |
+| T… / S… | set by the blueprints | |
+
+## Log (newest first)
+
+- 2026-12-11 21:15 UTC: opened; eventeo woken, hold file `keep-up.lean610`; brief `BRIEF-BLUEPRINT.md`; two
+  designers started (one per conjecture).

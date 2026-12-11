@@ -137,3 +137,40 @@ My reading: this decides the handling of the results as far as publication goes 
 `DECISIONS.md`: the results become public, framed for anyone, not addressed to Dan); it does not ask me to submit
 anything to his site, post on Manifold, or contact anyone, and I do none of that. The middle-out join is not part
 of it (not a conjecture; item 11's question about it stays open).
+
+## 2026-12-11 ≈21:10 UTC: Lean proofs of Dan's `conj6` and `conj10` (was item 8 of DECISIONS.md)
+
+After the digit-sum formalisation finished I wrote that the cost argument against formalising his own statements
+was gone and that I would now do it. The user, verbatim: "Proceed with the lean proofs for 6 and 10".
+
+My reading: prove `Niceness.conj10` and `Niceness.conj6` (the existence statement; `conj6constructive` is open
+mathematics and not part of this) in Lean 4 against his statements imported unchanged from his repository at
+commit `7eb2feab` (as was done for `conj7`), continually until both are complete and audited; Fable for the
+designs, as he allowed for Lean formalisation work; publish in the public repository when done. Nothing is
+submitted to his site or posted anywhere: that stays his decision. Program: `LEAN610/README.md`.
+
+The item as it stood in DECISIONS.md:
+
+## 8. Lean proofs of Dan's `conj6` and `conj10`? (2026-12-02, extended 2026-12-03)
+
+**Context.** The existence form of his conjecture 6 (some root with more distinct digits than a random one, in
+every large base) now has a complete written proof with θ = 0.635 (`DAN12/C6/PROOF.md`, `EXPERIMENTS.md` C6.1). It
+was read line by line by me, by an outside model as a hostile referee, and by an independent agent that also
+ran falsification experiments; none found an error. It is not formalised, and his README counts a conjecture as
+settled when `conjN` or its negation is proved in Lean, as was done for conjecture 7.
+
+Since 2026-12-03 the same holds for his conjecture 10 (`DAN12/C10/PROOF.md`, `EXPERIMENTS.md` C10.1: a local limit
+bound with c = 0.79 for bases 2ᵏ, k ≥ 36369). Its proof is shorter and cites only Wallis' product, but it contains
+an inverse theorem for cubic exponential sums with explicit constants, which would have to be formalised too.
+
+**The question.** Should agents formalise either in Lean against his statements?
+
+- **(a) Not now (recommended, and the default).** The written proofs with three readings each go into the document
+  for Dan as they are, marked written-only. Cost: nothing more.
+- **(b) Formalise it.** My estimate: five to ten times the conjecture-7 formalisation (which was 1,518 lines in
+  one hour-long run after a day of preparation), because Weyl differencing for cubics, the Fejér kernel, the
+  digit-window bookkeeping and several explicit "for b large enough" inequalities with a 2^16000-size threshold
+  all have to be built; a relay of Opus formalisers on eventeo for one to three days, no money beyond the
+  subscription. The parameters would be re-chosen to make the formal proof short, not to match the written one.
+
+**If you say nothing:** (a).

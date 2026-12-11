@@ -43,6 +43,9 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
 - **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
+- **New 2026-12-11 21:16 UTC: Lean proofs of Dan's own `conj10` and `conj6` are under way**, by your word
+  ("Proceed with the lean proofs for 6 and 10"; the item left this file for `DECIDED.md`; state
+  `LEAN610/README.md`). You are told when each is proved and audited.
 - **New 2026-12-11 17:07 UTC: the work on the conjectures is public**, by your order:
   https://github.com/wasabipesto-bot/niceness-conjectures (built from the working files by `PUBLIC/publish.py`;
   kept current with each result). Still yours: telling anyone about it (items 11 and 12).
@@ -115,30 +118,6 @@ differently before release. Sources: `G2/BUILD/REVIEW-S4A.md`, `G2/BUILD/SOUNDNE
   that a third run decides. *Recommendation:* (b): two runs of a deterministic search that differ mean one device
   was wrong, and under the proposal checks happen only by accident, so this is the one moment a faulty result
   can be caught. *If you say nothing:* (a).
-
-## 8. Lean proofs of Dan's `conj6` and `conj10`? (2026-12-02, extended 2026-12-03)
-
-**Context.** The existence form of his conjecture 6 (some root with more distinct digits than a random one, in
-every large base) now has a complete written proof with θ = 0.635 (`DAN12/C6/PROOF.md`, `EXPERIMENTS.md` C6.1). It
-was read line by line by me, by an outside model as a hostile referee, and by an independent agent that also
-ran falsification experiments; none found an error. It is not formalised, and his README counts a conjecture as
-settled when `conjN` or its negation is proved in Lean, as was done for conjecture 7.
-
-Since 2026-12-03 the same holds for his conjecture 10 (`DAN12/C10/PROOF.md`, `EXPERIMENTS.md` C10.1: a local limit
-bound with c = 0.79 for bases 2ᵏ, k ≥ 36369). Its proof is shorter and cites only Wallis' product, but it contains
-an inverse theorem for cubic exponential sums with explicit constants, which would have to be formalised too.
-
-**The question.** Should agents formalise either in Lean against his statements?
-
-- **(a) Not now (recommended, and the default).** The written proofs with three readings each go into the document
-  for Dan as they are, marked written-only. Cost: nothing more.
-- **(b) Formalise it.** My estimate: five to ten times the conjecture-7 formalisation (which was 1,518 lines in
-  one hour-long run after a day of preparation), because Weyl differencing for cubics, the Fejér kernel, the
-  digit-window bookkeeping and several explicit "for b large enough" inequalities with a 2^16000-size threshold
-  all have to be built; a relay of Opus formalisers on eventeo for one to three days, no money beyond the
-  subscription. The parameters would be re-chosen to make the formal proof short, not to match the written one.
-
-**If you say nothing:** (a).
 
 ## 9. A design note inside the repository? (new 2026-12-02)
 

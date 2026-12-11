@@ -125,6 +125,18 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   (Lean for conjectures 6 and 10): the cost argument behind "default no" is gone; conjecture 10 is a digit-product
   statistic the core's machinery was built from, and a Lean proof of his `conj10` and `conj6` statements is now
   a matter of days at most: re-raise it to the user with the new cost. (3) Choose the next deep line.
+- **2026-12-11 21:16 UTC, a new order: Lean proofs of `conj10` and `conj6`** (the user: "Proceed with the lean
+  proofs for 6 and 10"; item 8 moved from `DECISIONS.md` to `DECIDED.md`). Program `LEAN610/README.md`: his
+  statements imported unchanged at `7eb2feab`; the method of LEANC (a design per conjecture by a Fable agent,
+  starting with the bridge to his definitions; skeleton; parallel Opus legs; audit); eventeo woken, hold file
+  `keep-up.lean610`; the two-hourly task `trig_01NHBmLwh2RQn4hMS6euJe27` re-armed with a new prompt. Both
+  designers started 21:15. Known differences from the digit-sum work: conjecture 10 needs the cubic inverse
+  theorem in both coefficients (the Lean one controls the top coefficient only), a block-constant test function,
+  two powers at once and the set A_b; conjecture 6 is a different proof (greedy low digits, equidistribution of
+  four digit positions, Bonferroni) with a thin margin above 1 − 1/e. **To do at the next daily cycle:** the daily
+  routine's prompt still says under the Lean paragraph, item (c), that this is "to re-raise with the user": it
+  is decided; rewrite that item to point at `LEAN610/README.md` (and add `LEAN610` to the public repository's
+  sources when a package is done).
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line
