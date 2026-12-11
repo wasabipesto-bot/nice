@@ -1,6 +1,6 @@
 # LEANC blueprint: Theorems B and C in Lean (`DigitSumCore`, `DigitSumCrude`, `DigitSumExact`)
 
-Written 2026-12-11 16:00–17:40 UTC by the blueprint runner. The mathematics is `DAN12/C10U/PROOF.md` (cited as
+Written 2026-12-11 16:00–17:15 UTC by the blueprint runner. The mathematics is `DAN12/C10U/PROOF.md` (cited as
 "PROOF §x"); Theorem A is package `WeylTop` (taken as given). Checks behind this file: `LEANC/blueprint_check.py`
 (output `blueprint_check_out.txt`, cited as [bc §n]) and the scratch Lake package `~/research/leanc/scratch/` on
 eventeo (what was compiled there: `LEANC/BLUEPRINT-NOTES.md`). Lean 4 v4.36.0, Mathlib v4.36.0 (rev fc4f59e5).
@@ -55,13 +55,13 @@ Namespace for everything below: `DigitSum`.
 
 | module | contents (PROOF §) | lines | imports |
 |---|---|---|---|
-| `Basic` | digits, `dsum`, bridge to `Nat.digits`; `avg`, `prob`; `pval`, `sP`, `sEdge`, `sMid`, `nu`, `RP` (§0.1) | 180 | WeylTop.Basic |
+| `Basic` | digits, `dsum`, bridge to `Nat.digits`; `avg`, `prob`; `pval`, `sP`, `sEdge`, `sMid`, `nu`, `RP`, `Zc`, `PolyData`, `InArc`, `QT`, `VT`, `pT`, `sT` (§0.1; `CoreHyp`, `Ebig` are in `Compare`) | 180 | WeylTop.Basic |
 | `Dist` | `distInt`: triangle, multiples, rationals, `‖x‖ = |x − n|` if `|x − n| ≤ 1/2` (§0.1, A6, A10) | 160 | Basic |
 | `Fourier` | orthogonality on ℤ/n; digit-product transform and inversion (Lemma 2.1); extraction of a coefficient (D1) | 220 | Basic |
 | `Phi` | φ₁: periodicity, `≤ 1`, `≤ 1/(2b‖t‖)`, Lipschitz (3.3), Dirichlet kernel (3.4), telescoping (3.5), near bound and ρ = 24/25 (D2) | 320 | Dist, Fourier |
 | `Envelope` | γ, the one-digit envelope, cells (2.2), `Σ_a ≤ ln b + 4` (3.1) | 260 | Phi |
 | `Arc` | separation of rationals, the arc-mass lemma with constant 2 (4.1, D3) | 320 | Fourier |
-| `Transfer` | Lemma 5.1 from `InvTop` | 200 | Basic, Dist, Arc (for `InArc`), WeylTop.Main |
+| `Transfer` | Lemma 5.1 from `InvTop` | 200 | Basic, Dist, WeylTop.Main |
 | `Smooth` | `BSmooth`, `xJ`, Lemma 6.1 (a)–(d), `StabIndex`, the crude stabilisation index (D5) | 380 | Dist |
 | `Uniform` | `U`: recursion, support, mass, convolution, characteristic function | 280 | Fourier, Phi |
 | `Model` | χ, χ_J, the two expansions (7.2), the model's coefficients, inversion on ℤ/N₁ (7.1, 7.3, D1) | 420 | Uniform, Phi |
@@ -606,7 +606,7 @@ Internal lemmas, by module:
 | Edge | `edge_pair` | `64 ≤ b → 4 ≤ N' → hpos → flatness pair for `core_B` with `Lo := (exp (-uB) * exp (-nuM) - epsU N') / (√(sig2 b N') * √(2π))`, `Hi := (exp (-uB) * exp nuP + epsU N') / (…)`, and `(Hi - Lo)/Lo = epsB b w D s` (Lemma 8.2) | ★★ |
 | | `epsB_le` | §9.3 (= `theoremB_ii`) | ★★★ |
 | TheoremB | `main_lower` | §9.4: `1.36 * b⁻¹ * w^(-1.1535) ≤ (b-1)*nu*U b w s` | ★★ |
-| Range | `range_alpha` | §10.2: `HypC → b ≤ w → (params d b a' 1 A).Wlow ≤ w ∧ (C+1)*(params …).D/√w ≤ 1/1000` | ★★★ |
+| Range | `range_alpha` | §10.2: under the hypotheses of `theoremC` with `b ≤ w` (so `A = logb b w`): `(params d b a' 1 A).Wlow ≤ w ∧ (C+1)*(params d b a' 1 A).D/√w ≤ 1/1000` | ★★★ |
 | Numbers | §6.4 | | ★★ each |
 
 ## 4. Departures from the written proof, proved in full
@@ -910,7 +910,7 @@ Facts about the exponents used (from `WeylTop.expo_props`, `expE_succ`): g ≥ 1
 and 2e + 2f + 4 ≤ 2g), e + f ≥ 8. Facts about b: from b ≥ 2^(2g(2⌈log₂g⌉+3)): b ≥ 2^220; from b ≥ 2^(2a+c+4):
 2^a ≤ b, 2^(2a+1) ≤ b, 2^(c+1) ≤ b, 2^(c+3) ≤ b; and b < 2^L₂.
 
-**(K₂) G^(2g) ≤ b** (`crude_threshold`). Let n := ⌊log₂ b⌋ ≥ E := 2g·t, t := 2⌈log₂ g⌉ + 3; G = n + 5 and
+**(K′) G^(2g) ≤ b** (`crude_threshold`; the crude form of (K), exponent 2g instead of 3g). Let n := ⌊log₂ b⌋ ≥ E := 2g·t, t := 2⌈log₂ g⌉ + 3; G = n + 5 and
 b ≥ 2^n. Claim: (n + 5)^(2g) ≤ 2^n for all n ≥ E. Base: 2^t = 8·(2^⌈log₂g⌉)² ≥ 8g² and
 E + 5 = 4g⌈log₂ g⌉ + 6g + 5 ≤ 4g² + 6g + 5 ≤ 8g² (⌈log₂ g⌉ ≤ g by `Nat.clog_le_iff_le_pow`, `Nat.lt_two_pow_self`;
 g ≥ 3), so (E + 5)^(2g) ≤ (2^t)^(2g) = 2^E. Step: for μ := n + 5 ≥ 4g, (μ + 1)^(2g) ≤ 2μ^(2g), because
