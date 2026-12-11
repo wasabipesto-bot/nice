@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks behind LEAN610/BLUEPRINT-10.md (standard library only).
+"""Checks behind LEAN610/BLUEPRINT-10.md (standard library only; about 15 s).
 
 Run:  nice -n 19 timeout 300 python3 -I LEAN610/blueprint10_check.py > LEAN610/blueprint10_check_out.txt
 
@@ -83,12 +83,14 @@ def lowcE(b, w, D, N):
 def iroot6_ceil(x):                    # least n with n^6 >= x
     if x <= 1:
         return x
-    n = int(round(x ** (1.0 / 6))) if x < 10 ** 300 else 1 << (x.bit_length() // 6)
-    while n ** 6 < x:
-        n = max(n + 1, (5 * n + x // n ** 5) // 6)
-    while n > 0 and (n - 1) ** 6 >= x:
-        n -= 1
-    return n
+    n = 1 << ((x.bit_length() + 5) // 6)          # n >= x^(1/6); Newton from above gives the floor root
+    while True:
+        m = (5 * n + x // n ** 5) // 6
+        if m >= n:
+            break
+        n = m
+    assert n ** 6 <= x < (n + 1) ** 6
+    return n if n ** 6 == x else n + 1
 
 
 def structure(b):
@@ -263,8 +265,9 @@ for b in list(range(20, 80, 2)) + [128, 512, 4096]:
         worst_rho = max(worst_rho, abs(phi(b // 2, t)))
 check("dist(t) >= 1/(b+1) - 1/b^3  =>  |phi_(b/2)(t)| <= 24/25 (and 1/(b+1)-1/b^3 >= 1/(3(b/2)))",
       worst_rho <= 0.96, f"sup = {worst_rho:.5f}")
-check("1/(b+1) - 1/b^3 >= 2/(3b) for 3 <= b <= 10^5",
-      all(Fraction(1, b + 1) - Fraction(1, b ** 3) >= Fraction(2, 3 * b) for b in range(3, 100001)))
+check("1/(b+1) - 1/b^3 >= 2/(3b) for 4 <= b <= 20000 (false at b = 3)",
+      all(Fraction(1, b + 1) - Fraction(1, b ** 3) >= Fraction(2, 3 * b) for b in range(4, 20001))
+      and not Fraction(1, 4) - Fraction(1, 27) >= Fraction(2, 9))
 
 # ---------------------------------------------------------------------------------------------
 print("[bc §4] the two-coefficient inverse theorem (D3): exponents and the two auxiliary lemmas")
@@ -459,6 +462,54 @@ for _ in range(300):
         continue
     oks = oks and lhs <= sum(Lv[j] / T[j] for j in range(Jbig)) + 1e-12
 check("shells_abs on random instances", oks)
+
+# ---------------------------------------------------------------------------------------------
+print("[bc §9] inversion without an integral (D7) at b = 6, w2 = 2, w3 = 4, D = 1, N1 = 1, M = 5")
+b, w2, w3, D, N1, M = 6, 2, 4, 1, 1, 5
+Np = b - 4 * D
+Acong = [t for t in range(M) if ((N1 + t) ** 2 + (N1 + t) ** 3) % (b - 1) == 0]
+Sc = {t: lowc(b, w2, (N1 + t) ** 2) + lowc(b, w3, (N1 + t) ** 3) for t in Acong}
+Se = {t: lowcE(b, w2, D, (N1 + t) ** 2) + lowcE(b, w3, D, (N1 + t) ** 3) for t in Acong}
+cv = [sum(1 for t in Acong if Sc[t] == v) for v in range(b + 1)]
+qv = [sum(math.comb(Np, v - Se[t]) / 2 ** Np for t in Acong if Se[t] <= v) for v in range(b + 1)]
+check("0 <= Scnt <= b and 0 <= Sedge <= 4D on A", all(0 <= Sc[t] <= b and 0 <= Se[t] <= 4 * D for t in Acong))
+okc = okq = True
+random.seed(12)
+for th in [random.random() for _ in range(5)] + [k / (b + 1) for k in range(b + 1)]:
+    chi = sum(e(th * Sc[t]) for t in Acong)
+    chiM = sum(mu(th) ** Np * e(th * Se[t]) for t in Acong)
+    okc = okc and abs(chi - sum(cv[v] * e(th * v) for v in range(b + 1))) < 1e-9
+    okq = okq and abs(chiM - sum(qv[v] * e(th * v) for v in range(b + 1))) < 1e-9
+check("chi10(theta) = sum_{v<=b} c_v e(theta v)", okc)
+check("chiM10(theta) = sum_{v<=b} qmod10(v) e(theta v)   (binomial theorem for mu^N')", okq)
+n = b + 1
+okx = True
+for s_ in range(b + 1):
+    ext = sum((sum(e(k / n * Sc[t]) for t in Acong) - sum(mu(k / n) ** Np * e(k / n * Se[t]) for t in Acong))
+              * e(-k * s_ / n) for k in range(n)) / n
+    okx = okx and abs(ext - (cv[s_] - qv[s_])) < 1e-9
+check("coefficient extraction on Z/(b+1): c_s - q(s) = (1/n) sum_k (chi - chiM)(k/n) e(-ks/n)", okx,
+      f"sum q = {sum(qv):.6f} = |A| = {len(Acong)}")
+
+# ---------------------------------------------------------------------------------------------
+print("[bc §10] dyadic / non-dyadic through BSmooth at J = 0 (D5), b = 2^k")
+okd = okn = True
+for (k_, K) in ((1, 1), (1, 3), (2, 1), (2, 2), (3, 1), (3, 2), (4, 1)):
+    b = 2 ** k_
+    for q in range(1, b ** K + 1):
+        dyadic = (q & (q - 1)) == 0
+        for a_ in range(1, q + 1):
+            if math.gcd(a_, q) != 1:
+                continue
+            r = Fraction(a_, q)
+            if dyadic:      # stabIndex_two_pow: b^i r is an integer for i >= K
+                okd = okd and all((b ** i * r).denominator == 1 for i in range(K, K + 3))
+            else:           # not_smooth_recur: in K + 2 consecutive i one has dist >= 1/(b+1)
+                for i0 in range(0, 6):
+                    ds = [abs(b ** i * r - round(b ** i * r)) for i in range(i0, i0 + K + 2)]
+                    okn = okn and max(ds) >= Fraction(1, b + 1)
+check("den | (2^k)^i and den <= b^K  =>  b^i r integer for i >= K", okd)
+check("den not a power of 2, den <= b^K  =>  every K+2 consecutive i contain one with ||b^i r|| >= 1/(b+1)", okn)
 
 print()
 if FAIL:

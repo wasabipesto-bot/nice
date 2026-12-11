@@ -1,4 +1,82 @@
+[bc §1] the bridge: his definitions against D1, brute force
+  ok   b=4: I_b = [N1,N2) = sixth-power set, lengths (2,2), lowHalfCount = lowc+lowc, DigitSumOK <-> (b-1)|n^2+n^3   |I_b|=1
+  ok   b=5: I_b = [N1,N2) = sixth-power set, lengths (2,3), lowHalfCount = lowc+lowc   |I_b|=2
+  ok   b=6: b%5=1, I_b empty
+  ok   b=7: I_b = [N1,N2) = sixth-power set, lengths (3,4), lowHalfCount = lowc+lowc   |I_b|=7
+  ok   b=8: I_b = [N1,N2) = sixth-power set, lengths (3,5), lowHalfCount = lowc+lowc, DigitSumOK <-> (b-1)|n^2+n^3   |I_b|=7
+  ok   b=9: I_b = [N1,N2) = sixth-power set, lengths (4,5), lowHalfCount = lowc+lowc   |I_b|=12
+  ok   b=10: I_b = [N1,N2) = sixth-power set, lengths (4,6), lowHalfCount = lowc+lowc, DigitSumOK <-> (b-1)|n^2+n^3   |I_b|=53
+  ok   b=11: b%5=1, I_b empty
+  ok   b=12: I_b = [N1,N2) = sixth-power set, lengths (5,7), lowHalfCount = lowc+lowc, DigitSumOK <-> (b-1)|n^2+n^3   |I_b|=186
+  ok   b=13: I_b = [N1,N2) = sixth-power set, lengths (5,8), lowHalfCount = lowc+lowc   |I_b|=212
+  ok   b=14: I_b = [N1,N2) = sixth-power set, lengths (6,8), lowHalfCount = lowc+lowc, DigitSumOK <-> (b-1)|n^2+n^3   |I_b|=405
+  ok   b=15: I_b = [N1,N2) = sixth-power set, lengths (6,9), lowHalfCount = lowc+lowc   |I_b|=2006
+  ok   b=16: b%5=1, I_b empty
+  ok   b=17: I_b = [N1,N2) = sixth-power set, lengths (7,10), lowHalfCount = lowc+lowc   |I_b|=7720
+  ok   b=18: I_b = [N1,N2) = sixth-power set, lengths (7,11), lowHalfCount = lowc+lowc, DigitSumOK <-> (b-1)|n^2+n^3   |I_b|=9459
+  ok   b=19: I_b = [N1,N2) = sixth-power set, lengths (8,11), lowHalfCount = lowc+lowc   |I_b|=18941
+  ok   b=20: I_b = [N1,N2) = sixth-power set, lengths (8,12), lowHalfCount = lowc+lowc, DigitSumOK <-> (b-1)|n^2+n^3   |I_b|=101055
+  info b=8: |A_b|=2, #(lowHalfCount = b/2)=1, A_b=[20, 21]
+[bc §1b] D1 for 64 <= b <= 2100, b%5 != 1, and powers of two: Setup's inequalities, exact
+  ok   275 bases: u+1<=v, N1<=M+1, lengths, s2, s3, hw2, hw3, range cut   max N1/M = 1.0000
+  ok   3w2 - 2w3 in {-1,0,1,2} for 4 <= b < 10^5, b%5 != 1
+  ok   2^k % 5 != 1 iff 4 does not divide k (k < 400)
+[bc §2] the expansion (chi_sub10) at b = 6, w2 = 2, w3 = 4, D = 1, N1 = 1, M = 5
+  ok   theta=0.5000: chi - chiM = (b-1)^-1 sum_j M sum_h Delta Z_j   |A|=2, |lhs|=2.000000, diff=3.79e-13
+  ok   theta=0.5714: chi - chiM = (b-1)^-1 sum_j M sum_h Delta Z_j   |A|=2, |lhs|=1.901040, diff=3.00e-13
+  ok   theta=0.4286: chi - chiM = (b-1)^-1 sum_j M sum_h Delta Z_j   |A|=2, |lhs|=1.900969, diff=4.10e-13
+[bc §3] the local factor (D4)
+  ok   philow = phi_(b/2) (e(theta) + e(-(b/2)t))/2   max err 1.3e-14
+  ok   philow - mu phi_b = phi_(b/2) (e(theta)-1)(1-e(-(b/2)t))/4   max err 1.3e-14
+  ok   |philow| <= |phi_(b/2)| and |mu phi_b| <= |phi_(b/2)|
+  ok   |philow - mu phi_b| <= pi b |t|
+  ok   t in the base-b cell a  =>  |phi_(b/2)(t)| <= env (b/2) 0 (a/2) = g10 b a
+  ok   sum_a g10 b a <= 2 (log b + 4)
+  ok   dist(t) >= 1/(b+1) - 1/b^3  =>  |phi_(b/2)(t)| <= 24/25 (and 1/(b+1)-1/b^3 >= 1/(3(b/2)))   sup = 0.67062
+  ok   1/(b+1) - 1/b^3 >= 2/(3b) for 4 <= b <= 20000 (false at b = 3)
+[bc §4] the two-coefficient inverse theorem (D3): exponents and the two auxiliary lemmas
+  ok   1 + 6 pi 2^74 <= 2^79
+  info: partial sum >= M/(2^79 X^27); twisted quadratic sum >= M/(2^110 X^37); Q2 <= 2^226 X^74; ||Q2 g2|| <= 2^676 X^222 M^-2
+  ok   InvTwo 257 84 707 232   Q <= 2^257 X^84; ||Q g2|| <= 2^707 X^232 M^-2; ||Q g3|| <= 2^300 X^100 M^-3
+  ok   periodic_fourier: f(m) = sum_l c_l e(l m/Q), |c_l| <= 1
+  ok   e(a m^3/Q) is Q-periodic
+  ok   abel_bound on 200 random instances
+  ok   (m+1)^3 - m^3 <= 3 M^2 for m + 1 <= M
+  ok   sanity: rational coefficients with denominator Q0 are caught by Q = Q0
+[bc §5] transfer (D2): the algebra
+  ok   beta2 n^2 + beta3 n^3 = sum_i gamma_i t^i with gamma_3 = beta3, gamma_2 = beta2 + 3 N1 beta3
+  ok   1 + 3 N1/M <= 7 <= 2^3 - 1 when N1 <= M + 1, M >= 1
+  ok   (1/q) sum_j e(j X/q) = [q | X]
+[bc §6] the constants (BLUEPRINT §5), exact integers at k = k0 and beyond
+  ok   4 (2e + f) = 1600 and 2a + (c+2) + 4 = 1227
+  ok   threshold_nat with g = 1600: k0 = 2g(2 clog2 g + 3) = 80000
+  ok   k = 80000: threshold, hQ, hV, hp, hs, hsmall terms, Esmall, Ebig, binomial window   pT0=1011, sT0=1395, log_b Ebig = -6.970
+  ok   k = 80001: threshold, hQ, hV, hp, hs, hsmall terms, Esmall, Ebig, binomial window   pT0=1011, sT0=1395, log_b Ebig = -6.970
+  ok   k = 80002: threshold, hQ, hV, hp, hs, hsmall terms, Esmall, Ebig, binomial window   pT0=1011, sT0=1395, log_b Ebig = -6.970
+  ok   k = 80003: threshold, hQ, hV, hp, hs, hsmall terms, Esmall, Ebig, binomial window   pT0=1011, sT0=1395, log_b Ebig = -6.970
+  ok   k = 100003: threshold, hQ, hV, hp, hs, hsmall terms, Esmall, Ebig, binomial window   pT0=1011, sT0=1395, log_b Ebig = -7.162
+  ok   k = 1000001: threshold, hQ, hV, hp, hs, hsmall terms, Esmall, Ebig, binomial window   pT0=1011, sT0=1395, log_b Ebig = -7.909
+  info: (k+5)^3200 <= 2^k still holds at k = 50000, fails at k = 49000
+  info: least k >= 60000 with (2k+10)^1600 <= 2^k: k = 60000
+  ok   (24/25)^17 <= 1/2
+  ok   2^k >= 3 (508 (136 k + 1) + 3000) for k >= 30 (checked to 5000)
+[bc §7] the binomial lemmas (D8), exact
+  ok   central_sq: 16^m <= C(2m,m)^2 4m, 1 <= m <= 1500
+  ok   the step of central_sq: (2m+1)^2 >= 4m(m+1)
+  ok   choose_ratio: C(2m,m)(m - y^2) <= C(2m,m+y) m, y^2 <= m <= 400
+  ok   the step of choose_ratio: (m-y^2)(m-y) - (m-(y+1)^2)(m+y+1) = y^3 + (y+1)^3
+  ok   choose_near_central: 4^m/(4 sqrt m) <= C(2m,x), |x-m| <= d, 2d^2 <= m <= 300
+[bc §8] the last step and the abstract shell lemma (D6)
+  ok   1/(4 sqrt b) - 2/b >= 1/(8 sqrt b) for b >= 256
+  ok   shells_abs on random instances
+[bc §9] inversion without an integral (D7) at b = 6, w2 = 2, w3 = 4, D = 1, N1 = 1, M = 5
+  ok   0 <= Scnt <= b and 0 <= Sedge <= 4D on A
+  ok   chi10(theta) = sum_{v<=b} c_v e(theta v)
+  ok   chiM10(theta) = sum_{v<=b} qmod10(v) e(theta v)   (binomial theorem for mu^N')
+  ok   coefficient extraction on Z/(b+1): c_s - q(s) = (1/n) sum_k (chi - chiM)(k/n) e(-ks/n)   sum q = 2.000000 = |A| = 2
+[bc §10] dyadic / non-dyadic through BSmooth at J = 0 (D5), b = 2^k
+  ok   den | (2^k)^i and den <= b^K  =>  b^i r integer for i >= K
+  ok   den not a power of 2, den <= b^K  =>  every K+2 consecutive i contain one with ||b^i r|| >= 1/(b+1)
 
-real	5m0.004s
-user	4m59.916s
-sys	0m0.016s
+all checks passed
+exit 0

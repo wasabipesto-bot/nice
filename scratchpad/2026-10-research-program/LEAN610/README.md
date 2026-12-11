@@ -71,12 +71,13 @@ submitted to the conjectures' site, posted or sent: that is the user's decision.
 
 | id | content | state |
 |---|---|---|
-| B10 | `BLUEPRINT-10.md`: the design for `conj10` | |
+| B10 | `BLUEPRINT-10.md`: the design for `conj10` | **done 2026-12-11 23:26 UTC** (24,600 words; the bridge holds; `conj10_holds` already compiles from the main theorem and six bridge lemmas in the scratch package; `blueprint10_check.py` passes in 12 s) |
 | B6 | `BLUEPRINT-6.md`: the design for `conj6` | |
 | T… / S… | set by the blueprints | |
 
 ## Log (newest first)
 
+- 2026-12-11 23:26 UTC: **the design for `conj10` is in** (`BLUEPRINT-10.md`; I read its verdict, architecture, milestones and open choices). The bridge holds: the written theorem implies his statement through his definitions, with one trap handled (`lowHalfCount` counts digits without padding, so the digit lengths must be exact). The theorem to prove (`main10`): for b = 2ᵏ, k ≥ 80000, on an interval of n with fixed digit lengths w₂ + w₃ = b, at least 1/(8√b) of the n with (b − 1) | n² + n³ have exactly b/2 digits below b/2; `conj10` follows with c = 1/8, B = 2^80000. Reused: `invTop` at degrees 3 and 2, the core's inversion, arc mass, cell, b-smooth and threshold lemmas, every `phi` lemma in base b/2. New: the bridge (I_b by sixth powers), a two-coefficient inverse theorem deduced from `invTop` by a finite Fourier expansion and Abel summation, expansion and transfer for two powers, the comparison, a discrete inversion, two binomial inequalities (no Wallis). Estimated 3,700 lines in 11 modules, seven legs. **My decisions on its open choices:** import his `Lemmas.lean` for `mem_lengthRoots`; constants as designed; powers of two only (the remark that the proof would cover every even base with b mod 5 ≠ 1 goes to `IDEAS.md`); `invTwo` stays in this package. Brief for the formalisers: `BRIEF-T.md`. Runner S0 (skeleton of `conj10`) started; the designer for `conj6` is still at work.
 - 2026-12-11 22:45 UTC: both designers of 21:15 died at about 21:44 from an authentication failure of the session ("this login reached its time limit"), before either wrote blueprint text; the session was back by 22:45 and the user said "Try again". What they left: the scratch packages `scratch-10` and `scratch-6` on eventeo, built, with draft definitions and a draft bridge; `blueprint10_check.py` (its run hit the 300 s limit). **Two new Fable designers started**, told to continue from those drafts and to write the blueprint files early and grow them, so that a cut-off loses less. eventeo was up with its hold file throughout.
 - 2026-12-11 21:15 UTC: opened; eventeo woken, hold file `keep-up.lean610`; brief `BRIEF-BLUEPRINT.md`; two
   designers started (one per conjecture).
