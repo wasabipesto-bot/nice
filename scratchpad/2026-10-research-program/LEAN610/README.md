@@ -78,13 +78,15 @@ submitted to the conjectures' site, posted or sent: that is the user's decision.
 | T2 (10) | `Basic`, `Bridge`: the bridge lemmas, `I_structure` (D1) | |
 | T3 (10) | `Local`, `Expand`: D4, the two expansions, `chi_sub10` (D2.1) | |
 | T4 (10) | `Transfer`, `Invert`, `Binom`: `transfer10` (D2.2), `inversion10` (D7), D8 | |
-| T5 (10) | `Compare`: `shells_abs`, `mid_bound10`, `level_mass10`, `big_sum10` (D5, D6) | |
+| T5 (10) | `Compare`: `shells_abs`, `mid_bound10`, `level_mass10`, `big_sum10` (D5, D6) | **done** 2026-12-11 23:49 UTC (runner T5; no `sorry` in `Compare`, from the unproved `Local`/`Expand`/`Transfer` statements as stated; D5, D6 as written; no interface defect) |
 | T6 (10) | `Params`, `Main`: `hyp10`, `eadd10`, `card_cong_lower`, `qmod_lower` | |
 | A (10) | audit of `conj10` (clean rebuild, axioms, his statement byte-identical, no shadowing, README) | |
 | S… / T… (6) | set by `BLUEPRINT-6.md` | |
 
 ## Log (newest first)
 
+- 2026-12-11 23:50 UTC: **T5 complete: `Compare` is proved** (checked in the integration repository at `97aa5db`: no `sorry` in `Compare` or `Weyl2`; 1,711 lines; 55 statements open: `Basic` 3, `Binom` 2, `Bridge` 13, `Expand` 7, `Invert` 4, `Local` 13, `Main` 2, `Params` 8, `Transfer` 3). No statement changed, no interface defect: every imported statement had exactly the hypotheses the comparison needs; D5 and D6 as written. Both legs without precedent are done. Runner T2 (`Basic`, `Bridge`: the bridge to his definitions) started beside T3.
+- 2026-12-11 23:49 UTC, runner T5: `Compare` complete (13 statements proved + helpers `range_split'`, `disj_split'`), handed in at `97aa5db` (merge with T1's work); full `lake build` exit 0, 55 `sorry` warnings left, none in `Compare`/`Weyl2`. No interface defect found in the imported statements of `Local`, `Expand`, `Transfer`.
 - 2026-12-11 23:48 UTC: **T1 complete: the two-coefficient inverse theorem `invTwo : InvTwo 257 84 707 232` is proved** (checked in the integration repository at `7500d2a`: `Weyl2` has no `sorry`; 68 statements open; the step without precedent, `strip_cubic`, took about 110 lines and went as the design wrote it). Runner T3 (`Local`, `Expand`) started beside T5 (`Compare`). The design for `conj6` has appeared as a file (`BLUEPRINT-6.md`); its designer has not handed back yet.
 - 2026-12-11 23:47 UTC, runner T1: `Weyl2` complete (`invTwo : InvTwo 257 84 707 232` and the six open helpers proved, D3 as written, 2π form of `strip_cubic`); handed in at `7500d2a`, integration `lake build` exit 0 with 68 `sorry` left (none in `Weyl2`); mirrored.
 - 2026-12-11 23:37 UTC: **S0 of `conj10` checked by me** on eventeo (integration repository at `f2a8ee0`: 11 modules, 1,053 lines, 76 statements open, no forbidden construct, nothing in his namespace, his package at `7eb2feab…`; `conj10_holds : Niceness.conj10` is in `Main`, derived from `main10` and the bridge lemmas with c = 1/8, B = 2^80000). Round 1 started, the two legs with the least precedent: runner T1 (`Weyl2`: the two-coefficient inverse theorem) and runner T5 (`Compare`), both Opus, in clones `t10-t1`, `t10-t5`. The designer for `conj6` is still at work.

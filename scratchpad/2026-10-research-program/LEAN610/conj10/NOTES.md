@@ -153,19 +153,19 @@ Milestones (BLUEPRINT-10 §7): T1 `Weyl2`; T2 `Basic`, `Bridge`; T3 `Local`, `Ex
 | `Compare` | `Hyp10` | def | §6.7, D5, D6 | definition | T5 |
 | `Compare` | `eta10` | def | §6.7, D5, D6 | definition | T5 |
 | `Compare` | `Ebig10` | def | §6.7, D5, D6 | definition | T5 |
-| `Compare` | `shell_point'` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `shells_abs` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `prod_le_pow_of_blocks'` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `stabIndex_mono` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `norm_Flow_le` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `norm_FlowM_le` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `Flow_split` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `FlowM_split` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `norm_edge_le` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `mid_bound10` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `big_rat` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `level_mass10` | theorem | §6.7, D5, D6 | **sorry** | T5 |
-| `Compare` | `big_sum10` | theorem | §6.7, D5, D6 | **sorry** | T5 |
+| `Compare` | `shell_point'` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `shells_abs` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `prod_le_pow_of_blocks'` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `stabIndex_mono` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `norm_Flow_le` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `norm_FlowM_le` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `Flow_split` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `FlowM_split` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `norm_edge_le` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `mid_bound10` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `big_rat` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `level_mass10` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
+| `Compare` | `big_sum10` | theorem | §6.7, D5, D6 | proved (T5) | T5 (done) |
 | `Compare` | `compare10` | theorem | §6.7, D5, D6 | proved (S0) | T5 (S0 done) |
 | `Compare` | `chi_compare` | theorem | §6.7, D5, D6 | proved (S0) | T5 (S0 done) |
 | `Invert` | `qmod10` | def | §6.8, D7 | definition | T4 |
@@ -250,6 +250,38 @@ step `2^300 ≤ 2^707` by `pow_le_pow_right₀`. `nlinarith` hit "maximum recurs
 - `invTwo`: X := δ⁻¹; `invTop 3` → Q₃; `strip_cubic` with Q₃ → M ≤ 2¹¹⁰X³⁷·S (1 + 2π·2⁷⁴X²⁶ ≤ 2⁷⁹X²⁶);
   `quad_top` with Y := 2¹¹⁰X³⁷; Q := Q₂Q₃; `distInt_nat_mul_le` twice; powers only.
 
+## T3 (`Local`, `Expand`): proof plan (runner T3, 2026-12-11 23:48 UTC; clone `t10-t3`)
+
+Every statement checked on paper against D4/D2.1 before starting: all true as stated (no repair expected).
+
+`Local` (model: core `Phi.lean`, `Envelope.lean`):
+- `phi_eq_half`: `philow_eq` at θ = 0 after `philow b 0 t = phi b t` (`flow b 0 a = 1` since `ee 0 = 1`).
+- `philow_sub_eq`: rewrite `philow_eq`, `phi_eq_half`, unfold `mu`, generalise the exponentials, `ring`.
+- `norm_mu_le`: `‖1 + ee θ‖ ≤ 1 + 1`, `norm_div`.
+- `norm_philow_le`, `norm_mu_phi_le`: `philow_eq` / `phi_eq_half`, `norm_mul`; the second factor ≤ 1
+  (`norm_add_le`, `norm_ee`), `mul_le_of_le_one_right`; for μφ: ‖μ‖ ≤ 1 and the second.
+- `norm_philow_le_one`: previous + `norm_phi_le_one` (b/2 > 0). `norm_mu_phi_le_one`: `norm_mu_le`, `norm_phi_le_one`.
+- `philow_add_int`: as the core's `phi_add_int`, termwise.
+- `norm_philow_sub_le`: `philow_sub_eq`; ‖ee θ − 1‖ ≤ 2; ‖1 − ee(−b′t)‖ ≤ 2π b′|t| (from
+  `Real.norm_exp_I_mul_ofReal_sub_one_le` via `ee_eq`, local lemma); ‖phi b′‖ ≤ 1; b′ ≤ b.
+- `norm_phihalf_le_g`: core `norm_phi_le_env (b := b/2) (a := a/2) (c := 0)`; cell inequalities from
+  `a = 2(a/2) + a%2`, `(b/2 : ℝ) = b/2` (`Nat.cast_div`).
+- `sum_range_two_mul`: induction, `mul_succ`, `sum_range_succ` twice, `(2n)/2 = n`, `(2n+1)/2 = n`.
+- `sum_g10_le`: `b = 2*(b/2)`, `sum_range_two_mul`, `sum_env_le`, `Real.log_le_log`.
+- `norm_phihalf_le_rho`: core `norm_phi_le_rho (b := b/2)`; scalar `2/(3b) ≤ 1/(b+1) − 1/b³` for b ≥ 20.
+
+`Expand` (model: core `Model.lean` `ee_dsum`, `fJ_prod`, `chi_expansion`):
+- `ee_lowc`: `ee_sum`, termwise `split_ifs` (`ee θ`, `ee 0 = 1`).
+- `lowc_expansion`: `ee_lowc`, `digitProd_inversion hb hN (fun _ a => flow b θ a)`; the factor is `philow` (`rfl`).
+- `ee_lowcE`: `prod_ite`, `mid_filter`, `edge_filter`, `prod_const`, `Nat.card_Ico`; edge: `sum_union edge_disj`, `ee_sum`.
+- `lowcE_expansion`: `ee_lowcE`, `digitProd_inversion` with `f i a := if mid then mu θ else flow b θ a`; local transform
+  per `split_ifs` (`mul_sum`).
+- `cong_char`: `sum_ee_div (b - 1)` at `t := (X : ℤ)`, cast `((b-1 : ℕ) : ℝ) = b - 1`, `Int.natCast_dvd_natCast`.
+- `norm_Z10_le_one`: as the core's `norm_Zc_le_one`.
+- `chi_sub10`: per t < M: `ee(θ Scnt) − μ^(b−4D) ee(θ Sedge) = Σ_{h∈R} Δ(h) e₂(h.1) e₃(h.2)` (two expansions each,
+  `sum_mul_sum`, `sum_product`); `sum_filter` → `Σ_{t<M} [Cong]·…`; `cong_char`; exchange (`sum_comm`, `mul_sum`),
+  `M · M⁻¹ = 1`, `ee_add` to merge the three phases.
+
 ## Requests
 
 None.
@@ -279,7 +311,27 @@ stated, still `sorry` in their files):
 - `big_sum10`: Δ = Edge₂(Mid₂ − Mid₂ᵐ)F₃ + F₂ᵐ Edge₃(Mid₃ − Mid₃ᵐ); ‖F‖, ‖Fᵐ‖ ≤ P (edge bound, middle ≤ 1);
   `big_rat` + `mid_bound10`; ‖Z‖ ≤ 1 (`norm_Z10_le_one`); subset of the arc product; `arc_mass` twice.
 
+**T5 result (2026-12-11 23:49 UTC): `Compare` complete, no `sorry`** (commits `7816ef4`, `5779d10`, `446284d` in
+`t10-t5`; handed in, integration at `97aa5db`, full `lake build` exit 0, 55 `sorry` warnings, none in `Compare`).
+All 13 statements proved as written in §6.7 (no change of statement, no deviation): `shell_point'`, `shells_abs`,
+`prod_le_pow_of_blocks'`, `stabIndex_mono`, `norm_Flow_le`, `norm_FlowM_le`, `Flow_split`, `FlowM_split`,
+`norm_edge_le`, `mid_bound10`, `big_rat`, `level_mass10`, `big_sum10` (+ `compare10`, `chi_compare` from S0).
+New public helpers in `Compare`: `range_split'`, `disj_split'` (restated private core lemmas; no name clash).
+- D5 and D6 went through exactly as written; the plans above are what was compiled.
+- **Interface check: no defect.** Used from other modules, as stated: `philow_add_int`, `norm_philow_sub_le`,
+  `norm_philow_le(_one)`, `norm_mu_phi_le(_one)`, `norm_phihalf_le_g`, `norm_phihalf_le_rho`, `g10_nonneg`,
+  `g10_le_one`, `sum_g10_le` (Local); `Flow`, `FlowM`, `Delta10`, `norm_Z10_le_one`, `chi_sub10` (Expand);
+  `transfer10` (Transfer). Their hypotheses (`2 ∣ b`, `2 ≤ b`/`4 ≤ b`/`20 ≤ b`, `Setup`, `1 ≤ T`) were all at hand.
+  Hence the results of `Compare` hold as soon as these are proved with their current statements: T3/T4 must not
+  strengthen them (in particular `norm_FlowM_le` needs `norm_mu_phi_le` with only `2 ∣ b`, `2 ≤ b`, and
+  `norm_mu_phi_le_one` with only `0 < b`).
+- Pitfalls: `Finset.prod_le_one` is the ordered-monoid version; for reals use `Finset.prod_le_one₀`; `if_pos`/`if_neg`
+  are deprecated here (use `simp only [h, ↓reduceIte]`); in `∀ w x, … (x : ℝ) …` Lean infers `x : ℝ`: write
+  `∀ w x : ℕ`; `rw [norm_prod]` rewrites the first product norm it meets (the edge one), not the middle one.
+- Fast loop: `lake env lean Conj10/Compare.lean` in the clone (9 s) instead of `lake build`.
+
 ## Log
 
+- 2026-12-11 23:49 UTC, T5: `Compare` complete (13 statements), handed in at `97aa5db`, mirrored.
 - 2026-12-11 23:36 UTC, S0: package created from `scratch-10` (scratch package untouched), split into the 11 modules
   + `Check.lean`, built green, committed `f2a8ee0`, clone `t10-test` tested, mirrored.

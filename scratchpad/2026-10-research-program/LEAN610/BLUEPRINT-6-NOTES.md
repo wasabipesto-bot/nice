@@ -61,6 +61,17 @@ events + the inverse theorem), but nothing was written down, so nothing is inher
 | `logs/build-04.log` | `Probe2`: 75 names | exist: `harmonic_le_one_add_log`, `Real.log_le_sub_one_of_pos`, `Equiv.piSplitAt`, `Finset.prod_univ_sum`, `Finset.prod_coe_sort`, `Fintype.mem_piFinset`, `Nat.Coprime.gcd_mul_left_cancel`, `Int.gcd_dvd_left`, `Int.gcd_eq_natAbs`, `Nat.count_modEq_card`, `Int.Ico_filter_modEq_card`, `Finset.card_powersetCard`, `Finset.mem_powersetCard`, `Finset.sum_boole`, `Finset.exists_mem_eq_sup`, `Finset.exists_le_of_sum_le`, `Nat.sqrt_le'`, `Nat.lt_succ_sqrt'`, `Nat.add_mul_div_right`, `Nat.pow_mod`, `Nat.mod_mod_of_dvd`, `Nat.mod_mul_right_div_self`, `Nat.lt_pow_succ_log_self`, `Nat.pow_log_le_self`, `Finset.card_biUnion_le`, `Finset.card_insert_of_notMem`, `Finset.sum_comm'`, `Nat.Ico_succ_right_eq_insert_Ico`, `Finset.image_insert`, `Int.natAbs_dvd_natAbs`, `Finset.sum_fiberwise_of_maps_to`, `Finset.card_eq_sum_card_fiberwise`. **Do not exist:** `Nat.gcd_mul_dvd_mul_gcd`, `Nat.sqrt_lt_sqrt`, `Nat.div_mod_eq_mod_mul_div`, `Nat.gcd_le_of_dvd`, `Int.gcd_le_natAbs`. Deprecated: `Finset.Ico_insert_right` (use `Finset.insert_right_Ico`). |
 | `logs/build-05..07.log` | `Defs` (all statements of the blueprint, `sorry`) | 05: `𝐡` (U+1D421) is not an identifier character: frequency vectors are named `fq`. 06: the linter `constructorNameAsVariable` hits the recursion limit on the statement of `es_chain` (numerals `2 ^ 80`): put `set_option linter.constructorNameAsVariable false in` **before the docstring**. |
 | `logs/build-08.log` | `Defs` | **success**: every definition and main statement of blueprint §5 type-checks |
+| `logs/build-09.log` | `Probe3` (`exact?` for gcd/choose facts) | found `Nat.gcd_mul_right_dvd_mul_gcd`, `Nat.gcd_mul_left`, `Nat.gcd_le_right`, `Int.gcd_dvd_right`, `Nat.sqrt_le_sqrt`, `Nat.choose_le_pow_div`, `Nat.choose_le_pow`, `Nat.descFactorial_eq_factorial_mul_choose`; `exact?` found nothing for "d ∣ b, d ≠ b ⇒ d ≤ b/2" and for C(n,2) ≤ n²/2 (use `Nat.choose_le_pow_div`) |
+| `logs/build-10..11.log` | `Defs2` (helper statements; five proofs) | 10: `rw [pow_succ]` rewrote `10 ^ 8`. 11: **success**; proved: `int_of_dist_lt`, `bonferroni4'`, `big_ell`, `big_b`, `numerics'` |
+| `logs/build-12.log` | `Probe4`: 79 names cited in blueprint §5 | all exist except `Finset.sum_eq_add_sum_diff_singleton` (use `Finset.add_sum_erase`) and `Finset.sum_int_cast` (use `Int.cast_sum`) |
+| `logs/build-13..14.log` | `Try1` | 13: `push_cast` rewrote `((n/2 : ℕ) : ℤ)`. 14: **success, no `sorry`**: `weyl3_eq`, `weyl2_eq`, `inv3`, `inv2`, `cen_eq_image`, `sum_ee_cen'`, `abs_le_of_mem_cen'` |
+| `logs/build-15..20.log` | `Try2` (`es_stage1'`), `Try3` (tests with `2 ^ 80`) | 15, 17, 18: "maximum recursion depth" in `positivity` and in `lt_of_le_of_lt h0 hX3` (both sides mention `(2:ℝ)^80`); 16: `norm_num`, explicit `pow_nonneg`, `positivity` under `maxRecDepth 10000` are fine; 19: with `set_option maxRecDepth 20000 in` the unification passes; `rw [inv_pow]` hit the wrong power. 20: **success, no `sorry`**: `es_stage1'` |
+
+Files in `scratch-6/Scratch6/` at the end: `Bridge.lean` (proved), `Defs.lean`, `Defs2.lean` (statements),
+`Try1.lean`, `Try2.lean` (proved), `Try3.lean`, `Probe*.lean` (throw-away). `Scratch6.lean` still imports only
+`Scratch6.Probe` (first designer); build modules by name (`lake build Scratch6.Try2` builds everything needed).
+The primed names (`bonferroni4'`, `numerics'`, `sum_ee_cen'`, `abs_le_of_mem_cen'`, `es_stage1'`) are the proved
+copies of the `sorry` statements of `Defs.lean`/`Defs2.lean`; the skeleton leg should merge them.
 
 ## 3. Log
 
@@ -68,3 +79,17 @@ events + the inverse theorem), but nothing was written down, so nothing is inher
   `Statements.lean`, `WeylTop` (all statements; `Basic`, `VanDerCorput`, `Vinogradov` in full),
   `DigitSumCore/Basic.lean`, `Dist.lean`.
 - 22:53 UTC rebuilt `Scratch6.Bridge` on eventeo: success.
+- 22:54–23:12 UTC design of the departures (decisions 2–5 above), on paper.
+- 23:13 UTC blueprint file started (§0, §1); 23:18 UTC `Defs.lean` compiles.
+- 23:28 UTC `blueprint6_check.py` passes (4 s; the first version tried to write b^L for b = 2^300 and ran into
+  the 300 s limit: for large b only the reduced inequalities (R) of D1 are checked). Note 2^100 ≡ 1 (mod 5):
+  the least admissible base ≥ B is 2^100 + 1.
+- 23:30–23:48 UTC blueprint §2–§7 and Appendix A written; `Defs2`, `Try1`, `Try2` compiled.
+- 23:50 UTC `IDEAS.md` appended (blueprint 6).
+
+## 5. For a successor
+
+The blueprint is complete as a design. What a successor could still do before the skeleton leg, in order of
+value: (1) have §4 (D2–D4) read by an independent agent; (2) prove `exists_class` and `es_stage3` in the scratch
+package (they complete the pattern of `es_stage1`); (3) prove `card_lin_cong_le`; (4) decide between literal
+`2 ^ 80` with `maxRecDepth` and named constants `CC`, `QQ` (blueprint §5, conventions).

@@ -42,9 +42,9 @@ section and is consistent at every save.
      O(log b) instead of O(b/log b).
 3. **Constants (all chosen for the shortest proof):** θ = 633/1000; **B = 2^100** (the written B ≈ 2^16000);
    δ = b^−14; κ = 365; λ = 800(⌊log₂ b⌋ + 1); s = ⌊(L − 1 − λ − κ)/2⌋; 2(s − λ) controlled values;
-   g = 5L − 2s − 2λ − 2κ − 7 good positions. The method gives 0.6383·b − O(1) (§5.4), so θ = 633/1000
-   leaves a margin of 0.005·b for crude estimates; [bc §9].
-4. **Size:** 13 modules, ≈ 3,100 lines, 6–7 relay legs after the skeleton (§6). Reused: `WeylTop.invTop`,
+   g = 5L − 2s − 2λ − 2κ − 7 good positions. The method gives 0.638613·b − O(log b) (§2.3), the lemma
+   `numerics` proves 0.637·b, so θ = 633/1000 leaves a margin of 0.004·b for crude estimates; [bc §9].
+4. **Size:** 14 modules, ≈ 3,400 lines (120 exist), 6–7 relay legs after the skeleton (§6). Reused: `WeylTop.invTop`,
    `WeylTop.expo_table`, `WeylTop.linear_sum_bound`, the `distInt`/`ee` lemmas, `DigitSum.sum_ee_div`,
    `DigitSum.norm_geom_ee_le`, `DigitSum.distInt_rat_ge`, `DigitSum.distInt_eq_abs`, `DigitSum.digit`.
    Nothing else of the core (φ, envelope, arcs, `Smooth`, `Uniform`) is used.
@@ -133,7 +133,7 @@ T6 directly, by a shorter route.
 | symbol | Lean | value | role |
 |---|---|---|---|
 | B | | 2^100 | threshold of T6 (`conj6` gets max(B, 2) = 2^100) |
-| θ | | 633/1000 | the method gives 0.6383 (§5.4); `numerics` proves 0.637 |
+| θ | | 633/1000 | the method gives 0.638613 − O(log b / b) (§2.3); `numerics` proves 0.637 |
 | ℓ | `ell b` | `Nat.log 2 b` | 2^ℓ ≤ b < 2^(ℓ+1) |
 | λ | `lam b` | 800(ℓ + 1) | number of free low digits (the prefix); also the depth of every resonance condition; 2^λ > b^800 |
 | κ | `kap` | 365 | 2^80·δ^−26 ≤ b^κ; κ + 2 positions are discarded at the top of each power |
@@ -293,8 +293,9 @@ t = 2 (e₂ = 2, e₃ = 2, c₀ = r + 1): b < (r+1)² = c₀²; (c₀+1)² = (r+
 (c₀+1)³ = (r+2)³ ≤ (2r)³ = 8r·r² ≤ b·b (r ≥ 8, so 8r ≤ r² ≤ b and r + 2 ≤ 2r).
 t = 3 (e₂ = 2, e₃ = 3, c₀ = b − 1): b ≤ (b−1)²; (c₀+1)² = b²; b² ≤ (b−1)³ (b ≥ 4: (b−1)³ ≥ 3(b−1)² ≥ b² since
 3(b−1)² − b² = 2b² − 6b + 3 > 0); (c₀+1)³ = b³.
-The sums: 5L − 3, 5L − 2, 5L − 1, 5L equal b in the four cases. ∎ ([bc §1]: (R) for 440 bases near 2^100 and
-2^300; the four inequalities on the numbers themselves for all b in 64…699, b mod 5 ≠ 1.)
+The sums: 5L − 3, 5L − 2, 5L − 1, 5L equal b in the four cases. ∎ ([bc §1], 858 bases: (R) for random bases
+near 2^100 and 2^300 and for 2^100 + i, i < 40; the four inequalities on the numbers themselves for all b in
+64…699 with b mod 5 ≠ 1.)
 
 **Use.** s + T₀ = L − 1, so for x < b^T₀ and a < b^s: 0 ≤ x·b^s + a < b^(L−1), and n = c₀·b^(L−1) + x·b^s + a
 lies in the interval. The x-range is `range (b ^ T₀)`, X = b^T₀, for every a: no Corollary 1.2. Positions
