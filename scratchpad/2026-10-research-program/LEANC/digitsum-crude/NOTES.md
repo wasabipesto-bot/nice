@@ -166,15 +166,15 @@ C7 `crude_C`; C8 `crude_C_tendsto`).
 | Core.PolySize | `poly_mono` | §3.14 | sorry | C5 |
 | Core.PolySize | `polyData_C` | §3.14 | sorry | C5 |
 | Core.PolySize | `count_eq` | §3.14 | sorry | C5 |
-| Crude.Unimodal | `U_symm` | §3.15 | sorry | U1 |
-| Crude.Unimodal | `U_unimodal` | §3.15 | sorry | U1 |
-| Crude.Unimodal | `U_tv` | §3.15 | sorry | U1 |
-| Crude.Moments | `U_var` | §3.15 | sorry | U1 |
-| Crude.Moments | `U_fourth` | §3.15 | sorry | U1 |
-| Crude.Moments | `U_lower` | §3.15 | sorry | U1 |
-| Crude.MaxLip | `U_le` | §3.15 | sorry | U1 |
-| Crude.MaxLip | `U_lip` | §3.15 | sorry | U1 |
-| Crude.Flat | `U_flat` | §3.15 | sorry | U1 |
+| Crude.Unimodal | `U_symm` | §3.15 | proved (U1) | U1 |
+| Crude.Unimodal | `U_unimodal` | §3.15 | proved (U1) | U1 |
+| Crude.Unimodal | `U_tv` | §3.15 | proved (U1) | U1 |
+| Crude.Moments | `U_var` | §3.15 | proved (U1) | U1 |
+| Crude.Moments | `U_fourth` | §3.15 | proved (U1) | U1 |
+| Crude.Moments | `U_lower` | §3.15 | proved (U1) | U1 |
+| Crude.MaxLip | `U_le` | §3.15 | proved (U1) | U1 |
+| Crude.MaxLip | `U_lip` | §3.15 | proved (U1) | U1 |
+| Crude.Flat | `U_flat` | §3.15 | proved (U1) | U1 |
 | Crude.Params | `crude_threshold` | §3.15 | sorry | C6 |
 | Crude.Params | `log_le_G` | §3.15 | sorry | C6 |
 | Crude.Params | `crude_coreHyp` | §3.15 | sorry | C6 |
@@ -265,3 +265,124 @@ C1 (`Compare`, `Generic`) and the other milestones as the director assigns. Pitf
    link to the integration repository's (tested: a module with its imports builds in 45 s, a clone is 43 MB) and
    hands in with `git pull`. `LEANC/BRIEF-C.md` has the commands.
 
+
+## Runner U1 (2026-12-11, from 17:35 UTC): Unimodal, Moments, MaxLip, Flat
+
+Statements checked against D6 (all match; the real casts of `Moments` are the right ones). Proof plans:
+
+- `U_symm`: from the definition; `f ↦ Fin.rev ∘ f` is an involution of `Fin N → Fin b` sending digit sum
+  `t` to `N(b−1) − t`, so the two filters have equal card (`Finset.card_nbij'`).
+- `U_unimodal`: induction on N, `x y` generalised. N = 0 by `U_zero`. Step: `U_succ` + telescoping gives
+  `U_{N+1}(x+1) − U_{N+1}(x) = b⁻¹(U_N(x+1) − U_N(x+1−b))`, ≥ 0 when `2x+1 ≤ S'` by IH (M); then reflect x, y
+  into the lower half with `U_symm` and chain (M) from y to x (induction on the gap).
+- `U_tv`: split `Icc (-1) S` by `2x+1 ≤ S`; differences ≥ 0 on the lower part, ≤ 0 on the upper (unimodality);
+  two telescoping sums over integer intervals, each `U(k) − 0` with `k = (S+1)/2`, `U(−1) = U(S+1) = 0`
+  (`U_support`).
+- `U_var`, `U_fourth`: induction on N with (R) = `U_succ` + shift `x = y + a` + `U_support` (helper
+  `sum_succ_mul`); swap sums, expand `(z + ξ_a)^k`; power sums of `ξ_a = 2a − (b−1)` by closed forms
+  (induction on the number of terms with a free constant c, then c := b − 1); `ξ_a⁴ ≤ (b−1)²ξ_a²`; `sum_U`.
+- `U_lower`: D6.5 verbatim: Cauchy–Schwarz in squared form on `A₁ = {z² > V/4}` gives `π ≥ 3/16`; Chebyshev
+  at `t = 5bR` gives `≤ 4/75`; on `B = A₁ ∩ {|z| < t}` each value ≤ `U(x₀)` (unimodality), `#B ≤ 6bR`.
+- `U_le`: D6.6: `sum_ee_div` + `U_char` at `y = k/n`, `n = bR`, give `U(x₀) ≤ n⁻¹ Σ_{k<n} ‖φ(k/n)‖^N`;
+  each term bounded by `ψ(k) + ψ(n−k)` (`norm_phi_le_near` + Bernoulli, or `norm_phi_le_inv`).
+- `U_lip`: `U_conv`, pull out `U_{N₁} ≤ m₁`, reindex `y = x − v` into `Icc (-1) S₂`, `U_tv`.
+- `U_flat`: D6.7 verbatim (`N₁ = N/2`, `R' = R/2`, `U_le` twice, `U_lip`, telescoping along the window,
+  `Lo` = the least value (`Finset.exists_min_image`), `Hi = Lo + 6084 D/(bR²)`, `U_lower`).
+
+## Runner C1 (2026-12-11, from 17:35 UTC): `Core/Compare`, `Core/Generic`
+
+Clone `~/research/leanc/dc-c1` on eventeo. Proof plan (one entry per lemma; status kept in the table below
+once proved):
+
+- `norm_Zc_le_one`: `norm_mul`, `norm_sum_le`, `norm_ee`; `M = 0` gives `0`.
+- `norm_Fhat_le` / `norm_FhatJ_le`: `norm_prod`, `Finset.prod_le_prod₀`; factor `i < w`: `cell` gives `z`,
+  `norm_phi_le_env` (t = b^iα, c = θ or x_J); μ_J factor by `norm_phi_le_one`.
+- `chi_sub`: `chi_expansion`, `chiJ_expansion` for each `J < b − 1` (`H.hb` gives `3 ≤ b`, `PD.range`),
+  `Finset.sum_comm`, `Finset.sum_sub_distrib`, `Finset.sum_mul`.
+- `level_mass`: `‖Δ‖ ≤ ‖F̂‖ + Σ_J ‖F̂_J‖`; each of the `b` envelope products reindexed by
+  `Finset.prod_range_reflect` to `∏_{j<w} g j (digit b j h)` (for `F̂_J`: `g j = env x_J` if `w−1−j ∈ [D, w−D)`,
+  else `env θ`); filter ⊆ `InArc` by `transfer`; `arc_mass_full` with `p = pT T'`, `s = sT T'`
+  (`Nat.le_pow_clog`), `G ≥ 1` and `Σ env ≤ G` from `H.hG`, `sum_env_le`.
+- `shells`: pointwise `|Z| ≤ Σ_{j<J} [1/T(j+1) ≤ |Z|]/T(j)` when `|Z| < 1/T 0`, `1/T J ≤ |Z|` (induction on
+  `J`, no `Nat.find`); one `J` for all `h` (`Finset.sup`, `T j ≥ j`); swap sums, `level_mass` at `T (j+1)`,
+  `H.hsmall`.
+- `mid_nonsmooth`: `xJ_fixed` + `phi_add_int` turn the factor into `phi b (b^i(α − x_J))`; `prod_phi_pow`
+  (Ico D (w−D) ↦ range N'), `norm_phi_le_inv` at base `b^N'`; `distInt(b^D(α−x_J)) ≥ 1/b^(K₁+1)` from
+  `not_smooth_dist` (i = D), `distInt_ge_sub`, `|b^D(α − r)| ≤ b^(−K₁−2)` (`hw`, `hD`).
+- `mid_smooth`: `norm_prod_sub_prod_le` over range N'; per factor both `b^iα − θ ≡ x_J − θ + b^i(α − r)` and
+  `b^iα − x_J ≡ b^i(α − r)` mod 1 (`smooth_stab` with `H.hLam`, `i ≥ D ≥ Lam`; `xJ_fixed`), then
+  `norm_phi_sub_le` twice and `phi_zero`; `b^(i+1) ≤ b^(w−D)`.
+- `mid_none`: pick `J = (round(θ(b−1))) mod (b−1)`, `θ = x_J + n + θ'`, `|θ'| ≤ 1/(2(b−1))`;
+  `not_smooth_recur` in each block of `K₁ + 2` positions gives `‖b^iα − θ‖ ≥ 1/(b+1) − b⁻³ − 1/(2(b−1)) ≥
+  1/(3b)` (`tau_ineq`), `norm_phi_le_rho`; other factors ≤ 1; block induction over `N' / (K₁+2)` blocks.
+- `mid_bound`: `transfer` at `T₀`, `H.hQ`, `H.hV` give `r`; case on a smooth `J*` (`smooth_unique`):
+  `mid_smooth` + `mid_nonsmooth` for `J ≠ J*`; else `mid_none` + `mid_nonsmooth` for all `J`;
+  `(b−1)·b^(K₁+1)/2 ≤ b^(K₁+2)`.
+- `big_sum`: `Δ = Edge · (Mid − Σ_J Mid_J)` (split `range w`), `‖Z‖ ≤ 1`, `mid_bound`; edge envelope ≤
+  `∏_{Ico (w−p) w} · ∏_{range s}` (`p, s ≤ D`, env ≤ 1); `arc_mass` (`H.hp`, `H.hs`, `H.hw`).
+- `compare`: `chi_sub`, `norm_sum_le`, split the filter by `‖Z‖ < 1/T₀`, `shells` + `big_sum`.
+- `G_pow_le`: D4's proof (`Nat.pow_pred_clog_lt_self`, `b^n < T'^g`, `lt_of_pow_lt_pow_left₀`).
+- `core_main`: `inversion` with `E = Esmall + Ebig`, `compare`.
+- `core_B`: `U_conv` (w = 2D + N'), `sum_U` ⇒ `Lo ≤ U_w(s) ≤ Hi`; `sEdge_le` ⇒ each model term in
+  `[Lo, Hi]`; `|avg − ν U_w| ≤ ν(Hi − Lo) ≤ ν U_w (Hi − Lo)/Lo`; `core_main`.
+- `core_rel`: `ϑ := (prob − X)/X`, `X ≥ mlow > 0`; `Eadd ≥ 0` (`Esmall ≥ 0` from `hsmall 0`, `Ebig ≥ 0`).
+
+**U1 result (17:56 UTC): milestone complete.** All nine statements of `Unimodal`, `Moments`, `MaxLip`, `Flat`
+proved, no `sorry` in the four modules; statements unchanged (no deviation); no request. Commits in
+`dc-u1`: `e6b516c` (Unimodal), `c364565` + `2cea47d` (Moments), `ac6ecec` (MaxLip), `666c25a` (Flat), all
+handed in; integration `lake build` exit 0. D6 went through as written; the only changes of route:
+D6.6's `(1 − y)^N ≤ 1/(1 + Ny)` via `Real.add_one_le_exp` twice instead of Bernoulli; `‖k/n‖ = j/n` via a
+local `distInt_of_le_half` (0 ≤ x ≤ 1/2 → distInt x = x, proved from `round`) and the reflection
+`φ(k/n) = conj φ((n − k)/n)` (`phi_add_int`, `phi_neg`), so no `Core.Dist` lemma is used.
+
+**Core statements used as they stand** (still `sorry` in their own files; the U1 proofs depend on them):
+`U_zero`, `U_support`, `sum_U`, `U_char`, `U_conv` (Uniform), `sum_ee_div` (Fourier), `phi_zero`,
+`phi_neg`, `phi_add_int`, `norm_phi_le_near`, `norm_phi_le_inv` (Phi). All were strong enough as stated.
+
+**Auxiliary lemmas** (each module, public, in namespace `DigitSum`): Unimodal `sum_rev`, `U_succ_sub`,
+`exists_low`, `U_step`, `tele`, `tele'`; Moments `sum_U_supp`, `sum_succ_mul` (the recursion (R)),
+`psum1..3`, `xi1..4`, `pow2_sum`, `pow4_sum`, `z_succ`, `mass_far` (π ≥ 3/16 from the 2nd and 4th
+moments for any probability weights), `mass_cheb`, `card_window`, `mass_split`; MaxLip
+`distInt_of_le_half`, `U_le_fourier`, `phi_pow_le_near`, `phi_pow_le_far`, `psiM`, `phi_pow_le_psi`,
+`phi_pow_le_psi2`, `sum_inv_sq`, `U_eq_zero_of`; Flat `lip_path`, `lip_int`.
+
+**Pitfalls met:** `maxHeartbeats` is per declaration: the first one-piece `U_lower` timed out (whnf) with
+many `set`s; splitting it into four generic lemmas fixed it. `rw [← e]` with `e : √u * √u = u` rewrites
+inside the square roots too: use `linear_combination (k) * e`. `positivity` on a `set` variable can loop:
+give the bound by `linarith` from a named positivity fact. `le_or_lt` is gone (use `le_or_gt`); `if_pos` /
+`if_neg` are deprecated (use `simp only [h, ↓reduceIte]`). `Finset.card_nbij'` takes membership in the
+`↑s` form (`simp only [mem_coe, mem_filter, ...]`). Git in a fresh clone needs
+`git config user.name/user.email` (C0 used "LEANC runner C0" / noreply@anthropic.com).
+
+### C1 result (17:57 UTC): complete, no `sorry` in `Compare` or `Generic`
+
+Every lemma proved from the (still `sorry`) statements of the imported modules; handed in to the
+integration repository (merge commit `24d6a67`, with U1's work); full `nice -n 10 lake build` exit 0,
+74 `sorry` warnings, none in `Compare`/`Generic`. Commits in `dc-c1`: `e64d1f0` … `5fc0da3`.
+
+| module | name | status |
+|---|---|---|
+| Core.Compare | `chi_sub`, `norm_Zc_le_one`, `norm_Fhat_le`, `norm_FhatJ_le` | proved |
+| Core.Compare | `level_mass`, `shells`, `big_sum`, `compare` | proved |
+| Core.Compare | `mid_nonsmooth`, `mid_smooth`, `mid_none`, `mid_bound` | proved |
+| Core.Compare | `G_pow_le` | proved |
+| Core.Generic | `core_main`, `core_B`, `core_rel` | proved |
+
+Private helpers added (Compare): `range_split`, `disj_split` (range w = edge ∪ middle), `gJ` and `prod_gJ`
+(the envelope weights of `F̂_{θ,J}` re-indexed by the digit index of `h`), `shell_point` (D4 pointwise,
+by induction on `J`: no `Nat.find`; one `J` for all `h` from `Finset.sup` of `⌈1/|Z(h)|⌉₊` and `T j ≥ j`),
+`prod_le_pow_of_blocks` (the block lemma of `mid_none`). Generic: `avg_mul_left`.
+
+**Interfaces: `CoreHyp` and every imported statement held as stated.** No deviation, no request, no
+statement of another module changed. Every field of `CoreHyp` is used (`hb` only via `mid_none`:
+`norm_phi_le_rho`, `tau_ineq`; elsewhere `3 ≤ b` suffices). Facts the core derives instead of assuming:
+`Lo ≤ Hi` (from `hflat 0`), `0 ≤ Esmall` (`hsmall 0`), `0 ≤ Ebig`, `1 ≤ G`, `1 ≤ Q_T`, `1 ≤ V_T`.
+
+Pitfalls met: `Nat.pow_pred_clog_lt_self` takes `b` explicitly and **no** `1 < b` (`(b : ℕ) {x} (hx : 1 < x)`;
+BLUEPRINT §2.8 lists a `1 < b` argument); `if_pos`/`if_neg` are deprecated (`simp only [h, ↓reduceIte]`);
+`mul_le_one₀` deprecated; `rw [Finset.sum_filter]` rewrites a `set` filter on the wrong side (give
+`(s := S)`); `∀ h, … (h : ℝ) …` elaborates `h : ℝ` (annotate `h : ℕ`); `omega` treats `k * (K₁ + 2)` as
+an atom (fine); `mid_none` picks `J = round(θ(b − 1)) mod (b − 1)` with `Int.mul_ediv_add_emod`,
+`Int.emod_nonneg`, `Int.emod_lt_of_pos`, `abs_sub_round`.
+
+Next for the core: C2–C5 (their statements are now validated by use). Nothing in C1 is left.

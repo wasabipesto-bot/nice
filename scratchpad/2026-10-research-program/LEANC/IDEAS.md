@@ -61,3 +61,35 @@
     U_w = U_{2D} ∗ U_N and 0 ≤ Σ^edge ≤ 2D(b − 1) for padded digits (stated in one clause each).
 11. Several rounded intermediate constants of §9.3 have room: the final 25 and 0.43 survive with
     ε_U·e^u ≤ 1.41·10⁻⁴ instead of 1.03·10⁻⁴, and b²/(b² − 1) ≤ 1 + 10⁻⁸ instead of 1 + 10⁻¹³¹.
+
+## Runner U1, 2026-12-11 (D6 in Lean)
+
+1. **D6.5's window is wider than used.** The proof needs only z(x₀)² ≤ V/4 (V = N(b² − 1)/3), not
+   4|z(x₀)| ≤ bR: that is |x₀ − S/2| ≤ 0.5σ (σ² = N(b² − 1)/12) against the hypothesis's ≈ 0.43σ. More
+   generally the same Paley–Zygmund step with threshold θV (0 < θ < 1) gives mass ≥ (1 − θ)²/3 outside
+   {z² ≤ θV}, hence U_N ≥ c(θ)/(bR) on |z|² ≤ θV for every fixed θ < 1 (explicit c(θ) > 0, Chebyshev cut at a larger t),
+   i.e. any fixed fraction of σ below 1; not beyond σ by this argument. The Lean lemma `mass_far` is the
+   θ = 1/4 case and generalises verbatim.
+2. **Constants with room, at no cost:** in D6.6 Σ 1/j² ≤ π²/6 instead of 2 gives 1 + 25π²/27 + ½ ≈ 10.6
+   (≤ 11 instead of 13); in D6.7 R′ = ⌊R/2⌋ ≥ R/3 is the lossy step (R′ ≥ (R − 1)/2), and the Lipschitz
+   bound 2m₁m₂ applies to any split, so 3042 can drop to ≈ 4·13²·(1 + o(1)) = 676 + o(1) for large R.
+   None of this matters for the crude theorem.
+3. **Lemmas of general use absent from Mathlib, now in Lean** (`DigitSumCrude`): symmetric unimodality of
+   the law of a sum of i.i.d. uniform digits (`U_unimodal`), its total variation ≤ 2·max (`U_tv`), the
+   Paley–Zygmund-type lower mass bound from the second and fourth moments for arbitrary finite weights
+   (`mass_far`), and the counting bound for integers with |2y − c| < t (`card_window`).
+
+## Runner C1, 2026-12-11
+
+- **The comparison needs `b ≥ 10` only in "no J*"** (`mid_none`: ρ = 24/25 and (τ)); every other step of
+  Proposition 7.5 and Lemma 7.3 goes through with `3 ≤ b` (and Lemma 5.1, the arc lemma with `2 ≤ b`).
+- **D4 needs neither `Nat.find` nor a minimum over h**: for one frequency, `z < 1/T(0)` and `1/T(J) ≤ z`
+  give `z ≤ Σ_{j<J} [1/T(j+1) ≤ z]/T(j)` by a three-line induction on `J`; one `J` for all h is
+  `max ⌈1/|Z(h)|⌉`, since `T(j) ≥ j`.
+- **`core_B` gets `Lo ≤ Hi`, `0 ≤ Esmall`, `0 ≤ Ebig` for free** (from `hflat 0`, `hsmall 0`), so the
+  packages need not supply them.
+- **The edge positions are symmetric under i ↦ w − 1 − i** ([0, D) ∪ [w − D, w) and [D, w − D) are fixed
+  sets), which makes the passage from position index to the digit index of h a bijection of the edge set
+  onto itself (`Finset.prod_nbij'`), not a reflection of the whole range.
+- **A small general lemma absent from Mathlib:** a product of factors in [0, 1] with one factor ≤ ρ in each
+  of n disjoint consecutive blocks is ≤ ρⁿ (`prod_le_pow_of_blocks`, 25 lines).
