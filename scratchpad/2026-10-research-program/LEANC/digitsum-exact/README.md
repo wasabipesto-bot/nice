@@ -319,7 +319,25 @@ carry the hypotheses (b > 0, b ≥ 2, a > 0) that their written versions state i
 
 ## Numbers of §11
 
-(to be filled in by the director from runner X5's hand-back)
+Every number of §11 that is stated in `DigitSumExact/Numbers.lean` is proved there (no `sorry`, standard
+axioms; the module compiles in about ten seconds, with rational certificates and `norm_num`, never
+`native_decide`):
+
+| statement | what it says |
+|---|---|
+| `exponent_table` | (a_d, e_d, c_d, f_d) for d ≤ 6, from package A |
+| `threshold_d2` … `threshold_d6` | the zero x₀(g_d) to two decimals: 151.37 < x₀ ≤ 151.38 (d = 2), 946.22…946.23 (d = 3), 5650.72…5650.73 (d = 4), 32060.28…32060.29 (d = 5), 173188.47…173188.48 (d = 6), with what each statement bundles about B₀(d) |
+| `params_table_d2`, `_d3`, `_d4` | the parameters m₀, K₁, K₂, c_ρ, D of §0.3 for prime-power bases (D = 228 for cubes) |
+| `D_d3`, `D_d3_le`, `D_d3_pow_ten` | D = 167 + ⌈61·λ_b⌉ for cubes in a general base; its bound for prime powers and A ≥ 1; D = 370 for powers of ten |
+| `lam_pow_ten`, `lam_two_mod_four` | λ_b = log₂ 10 for b = 10ʲ; λ_b = log₂ b for b ≡ 2 (mod 4) |
+| `Wlow_d3_two`, `Wlow_d3_ten` | W_low = 7,639,836 at b = 2^1366 and 7,636,277 at b = 10^411 |
+| `least_powers` | the least power of 2 and of 10 above the cube threshold |
+| `beta_cond_iff` | the reading of condition (β) |
+| `theoremC_d3` | Theorem C specialised to cubes in prime-power bases |
+
+Not stated in Lean, hence not machine-checked: the approximations of §11 written with "≈" (for instance
+B₀(2) ≈ 2^218.40 and the decimal forms 10^…); they are consequences of the thresholds above and carry no
+weight in any theorem.
 
 ## What is NOT in Lean
 

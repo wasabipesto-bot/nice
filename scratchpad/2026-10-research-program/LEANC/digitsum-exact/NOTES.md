@@ -654,3 +654,43 @@ The README's sentence "Check.lean prints the three axioms for every statement it
 (the `Numbers` lines now print `sorryAx`).
 
 **Next for X7: nothing.** X6's audit should include `Headline` (decision 7).
+
+
+### X5 result (2026-12-11 20:26 UTC): complete, no `sorry` in `Numbers`; nothing moved to a "not proved" block
+
+Integration repository at `f9ec8e1` (merge of X5 into X7's `77896bc`), full `nice -n 10 lake build` exit 0 under the
+lock (log `dx-x5/handin.log`); `lake env lean Check.lean` there: **no `sorryAx` anywhere**, every listed statement
+`[propext, Classical.choice, Quot.sound]`. Clone commits `b20f97f`, `8439496`, `85442df`, `0fdf64a`, `0400d0a`.
+`git diff 559283a` on `Numbers.lean` removes only the `sorry` lines: **every statement kept as X0 stated it; none
+found false; no deviation, no request.** `Check.lean` unchanged.
+
+| name | status | certificate |
+|---|---|---|
+| `params_table_d2/3/4`, `D_d3` | proved | `m0_one` (⌈1.8 + 1/(2g)⌉ = 2), e/f by `decide`, `params_D_primePow`, `nceil` (⌈x⌉₊ = n from n − 1 < x ≤ n) |
+| `lam_pow_ten` | proved | primeFactors 10^j = {2, 5} (`Nat.primeFactors_pow/_mul`, `Prime.primeFactors`), v_p = j; `generalize` 10^j = b first (else `le_sup'` times out in `isDefEq`) |
+| `lam_two_mod_four` | proved | v₂(b) = 1, `le_sup'` at 2, `lam_le_logb` |
+| `D_d3_pow_ten` | proved | 93/28 < log₂10 < 196/59 (2^93 < 10^28, 10^59 < 2^196) |
+| `beta_cond_iff`, `D_d3_le` | proved | `Real.sqrt_sq`, `mul_self_le_mul_self`; `Nat.ceil_lt_add_one`, linarith (D ≤ 67.6A + 190.06) |
+| `Wlow_d3_two` | proved | ⌈(88.4 + 17/46)·1366⌉ = 121260 |
+| `Wlow_d3_ten` | proved | 2621/789 < log₂10 < 1166/351 (2^2621 < 10^789, 10^351 < 2^1166 by `norm_num` with `exponentiation.threshold 3000` set locally) |
+| `least_powers` | proved | d9 bounds of ln 2; ln 10 = log₂10·ln 2 with 485/146 < log₂10 < 196/59 (threshold 3000 locally) |
+| `threshold_d2 … d6` | proved | `x0_between` (x̄ + 4 ≤ e^{x̄/(3g)} and e^{y/(3g)} < y + 4 ⟹ y < x₀ ≤ x̄); `exp_lower`/`exp_upper`: e^{n+r} with 2.7182818283ⁿ/2.7182818286ⁿ (`Real.exp_one_gt_d9/lt_d9`) times the Taylor sum (`Real.sum_le_exp_of_nonneg`, `Real.exp_bound'`), k = 5, 9, 9, 9, 7 terms; r exact rationals (d = 6: 12 + 11156/179475); `B0_eq_of` (2^{2a+c+4} ≤ e^{2a+c+4} ≤ e^{x₀}, 40 < 151 < x₀) |
+| `theoremC_d3` | proved | `theoremC` at d = 3, a′ = 0, A = max(1, log_b w); w < b ⟹ A = 1, D = 228, 25·228 = 5700; else `D_d3_le` |
+
+**Times:** the whole module compiles in about 10 s (`Built DigitSumExact.Numbers (9.9s)`); each threshold about 1–2 s
+(scratch files of one threshold: 8 s each including the 6 s import). No `maxHeartbeats` raised anywhere. The
+blueprint's worry (N34, N38: 100-digit `norm_num`, 4004-digit comparisons) did not materialise: the thresholds need
+~130-digit rationals, and smaller convergent-type fractions (2621/789, 1166/351) replace 13301/4004.
+
+Private helpers in `Numbers`: `nceil`, `m0_one`, `exp_lower`, `exp_upper`, `x0_between`, `B0_eq_of`,
+`logb_two_ten_gt`, `logb_two_ten_lt`, `cρ_d3`, `K1_d3`.
+
+**Pitfalls:** `norm_num` does not evaluate `2^2621` above `exponentiation.threshold` (256): set it locally with
+`set_option … in`; once raised, `push_cast` evaluates `((10^411 : ℕ) : ℝ)` to a literal (use `rw [Nat.cast_pow]`).
+`Nat.ceil` has no `norm_num` extension (only `Int.ceil`): use `Nat.ceil_eq_iff`. `decide` does not prove
+`Nat.primeFactors 10 = {2, 5}`. `Real.logb_self_eq_one` after `Nat.cast_ofNat` needs `(n := 2)`.
+
+**Next:** X6 (audit). The README section "Numbers of §11" can say: every number of §11 stated in `Numbers` is
+machine-checked (thresholds d = 2…6, the parameter tables d = 2, 3, 4, λ_b and D for powers of ten and b ≡ 2 mod 4,
+W_low at 2^1366 and 10^411, the least powers, (β)'s reading, D(A) ≤ 67.6A + 190.1 and Theorem C for cubes); not
+stated: the "≈ 2^{218.40}" approximations (N35).

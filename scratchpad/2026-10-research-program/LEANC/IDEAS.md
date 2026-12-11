@@ -176,3 +176,9 @@
   term 0.43·w^{−1/3} alone forces w → ∞, so a separate "w → ∞" lemma is unnecessary. A statement of Theorem C with
   a′ := ℓ.toNat built in (no a′ at all, (α) as w ≥ max(b, 2^ℓ)) would be a simpler public form; ⌈log_b ℓ⌉ is sharper
   but needs `Nat.clog`.
+
+- X5, 2026-12-11: for the §11 thresholds, the sign test of x − 3g·ln(x + 4) at two rationals reduces to e^{n+r}
+  bounds with ~130-digit rationals (d = 6 included); log₂ 10 to 3·10⁻⁶ needs only 2621/789 and 1166/351
+  (≈790-digit comparisons), not the 4004-digit pair 13301/4004 that the blueprint (N38) proposed. For d = 5 the
+  upper bound x₀(1030) ≤ 32060.29 is the tightest (φ margin 1.5·10⁻⁷ relative: x₀ sits just below 32060.29);
+  with only 7 Taylor terms the certificate margin is 2·10⁻⁹, so use ≥ 9 terms. Nothing false.
