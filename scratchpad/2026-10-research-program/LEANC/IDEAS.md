@@ -132,3 +132,14 @@
 - §5.4: the step "U_w(s) ≥ Lo" is inside `core_B`'s proof but not exported; a public `U_ge_of_flat` in
   `Core/Generic` would save the crude and exact packages a copy (the crude package now has one in `Crude/Main`).
 - The crude error constant has slack: the Lean proof gives |ϑ| ≤ 324490·D/√w (blueprint: 4·10⁵).
+
+## Runner X1 (2026-12-11)
+
+- Lemma 8.1 (b), lower bound: the written double series and D8's `Real.abs_log_sub_add_sum_range_le` are both
+  avoidable: e^{−u−(2/3)u²} ≤ 1 − u for 0 ≤ u ≤ 1/4 follows from e^t ≥ 1 + t + t²/2 and the polynomial
+  (1 − u)(1 + t + t²/2) − 1 = u²(1/6 − u/2 − 4u²/9 − 2u³/9) ≥ 0 (t = u + 2u²/3). One line of `nlinarith`.
+- Lemma 8.1 end (N21): the monotonicity argument by logarithmic derivatives is unnecessary: 2^{−N} ≤ e^{−0.4111N}
+  (ln 2 > 0.4111) and e^{0.4111N} ≥ (0.4111N)⁸/8! ≥ 304N² for N ≥ 64 give N·(ε_U* − 0.2001/N) ≤ 3N²e^{−0.4111N}
+  ≤ 0.0099. The written proof could say this in two lines.
+- 𝒟 is a trigonometric polynomial on [−1/2, 1/2] (𝒟 = Σ_y U_1(y)cos(2πθ(y − c_1))): continuity at 0 and every
+  integrability side goal come for free; no removable-singularity argument is needed.

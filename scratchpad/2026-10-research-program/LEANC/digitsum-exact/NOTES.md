@@ -323,3 +323,87 @@ Main:
 - `epsU_le` (N21): 2^{−N} ≤ e^{−0.4111N} (ln 2 > 0.4111, `Real.log_two_gt_d9`), √N ≤ N, so
   N·(ε_U* − 0.2001/N) ≤ 3N²e^{−0.4111N}; e^{0.4111N} ≥ (0.4111N)⁸/8! (`Real.pow_div_factorial_le_exp`) ≥ 400N² for
   N ≥ 64.
+
+
+## Runner X2 (from 2026-12-11 19:15 UTC): `Threshold`, `Lambda`, `Params`, `Eadd`
+
+Clone `~/research/leanc/dx-x2` (eventeo). Not mine: `height_spec` (Defs, X4). `params_D_primePow` (Lambda) is mine.
+
+### Proof plan (written before proving)
+
+Threshold (φ(x) := x − 3g·ln(x + 4)):
+- `phi_g_strictMono`: φ(y) − φ(x) = (y − x) − 3g·ln((y+4)/(x+4)); `Real.log_lt_sub_one_of_pos` (t ≠ 1) gives
+  ln((y+4)/(x+4)) < (y − x)/(x + 4) ≤ (y − x)/(3g) since x + 4 ≥ 3g > 0.
+- `x0_spec`: φ(3g − 4) = 3g − 4 − 3g·ln(3g) < 0 (ln 30 > 1: e < 30); φ(X) ≥ 0 at X := e^g − 4 (φ = e^g − 4 − 3g²,
+  e^g ≥ g⁴/24 by `Real.pow_div_factorial_le_exp`, g ≥ 10); `intermediate_value_Icc` (φ continuous on [3g−4, X],
+  `ContinuousOn.log` with x + 4 > 0) gives c, c ≠ 3g − 4; S = {c ≤ x}-part by strict monotonicity, so
+  `IsLeast S c` and `IsLeast.csInf_eq`; uniqueness by trichotomy + strict monotonicity.
+- `x0_gt`: if 3g − 4 ≥ 151 done; else φ(151) = 151 − 3g·ln 155 < 0 because ln 155 > 151/30 ⟸ e^{151/30} < 155
+  (N1: e⁵ < 2.7182818286⁵ by `Real.exp_one_lt_d9`, e^{1/30} ≤ 30/29 by `Real.one_sub_le_exp_neg`), then strict mono.
+- `B0_le_iff`: max ≤ b ⟺ each; e^{x₀} ≤ b ⟺ x₀ ≤ ln b (`Real.exp_le_iff_le_log`) ⟺ (3g − 4 < ln b ∧ 0 ≤ φ(ln b)) by
+  `x0_spec` + strict mono; (2:ℝ)^n ≤ b ⟺ 2^n ≤ b by `Nat.cast_le`; e^40 ≤ b ⟺ 40 ≤ ln b.
+- `K_of_B0`: from `B0_le_iff`: (K) by `Real.log_pow`, `Real.log_le_log_iff`/`Real.exp_log`; 151 < ln b from
+  x₀ > 151 and x₀ ≤ ln b; 2^151 ≤ b from b = e^{ln b} ≥ e^151 ≥ 2^151 (`Real.add_one_le_exp` at 1: e ≥ 2), cast.
+Lambda:
+- `one_le_lam`: pick p ∈ primeFactors; p^{v_p(b)} ∣ b so v·ln p ≤ ln b (`Nat.ordProj_le`); `Finset.le_sup'`.
+- `lam_le_logb`: `Finset.sup'_le`; each term ≤ ln b/ln 2 as v ≥ 1, ln p ≥ ln 2 (`Real.logb` unfolds to ln b/ln 2).
+- `lam_prime_pow`: primeFactors (p^j) = {p} (`Nat.primeFactors_prime_pow`), factorization = j, `Real.log_pow`.
+- `stabIndex_lam`: δ ≠ 0; `Nat.factorization_le_iff_dvd`; for p ∣ b: p^v ≤ δ ≤ b^K ⟹ v·ln p ≤ K ln b ≤
+  Λ·v_p(b)·ln p (Λ ≥ λK, λ ≥ ln b/(v_p(b) ln p) by `le_sup'`); for p ∤ b, v_p(δ) = 0 since δ ∣ b^i.
+- `params_D_primePow`: `isPrimePow_nat_iff`, `lam_prime_pow`, `one_mul`, `Nat.ceil_natCast`.
+Params (g ≥ 10, e ≤ f, e ≥ 2 from `expo_props`/`expE_ge_two`; 2^{2a+c+4} ≤ b and 2^151 ≤ b from `K_of_B0`):
+- item1: 2^a ≤ b, 2^{c+1} ≤ b in ℕ; `pow_mul`, `gcongr`, `ring` (as `crude_hQ`).
+- item2: clog upper by `Nat.clog_le_iff_le_pow`; p₀ lower by b^{2K₁−2} < 2Q² (`Nat.lt_clog_iff_pow_lt` or the
+  contrapositive of `Nat.clog_le_iff_le_pow`); sum by omega.
+- item3: clog_b n ≤ log_b n + 1 (`Nat.pow_pred_clog_lt_self`, `Real.logb_lt_logb_iff`), log_b of products,
+  (2a + c + 4)·log_b 2 ≤ 1 from 2^{2a+c+4} ≤ b.
+- item4, item5: ⌈λK₁⌉ ≥ K₁ (`one_le_lam`, `Nat.le_ceil`), K₂ + a' ≥ K₁ (f ≥ e), omega.
+- item6: ⌈·⌉ ≥ ·, τ₁ ≤ a'/15 + 0.4, log_b(2π) ≤ 1 (2π < b), linarith.
+- item7: `Nat.le_ceil`, division by g > 0, linarith.
+- item8: omega for the ℕ parts (`Nat.le_div_iff_mul_le`); x·y ≥ x + y with x = K₁+2, y = ⌈c_ρL⌉ ≥ Y ≥ 2 (L ≥ 1).
+- `exact_coreHyp`: fields as BLUEPRINT §6.1; `hsmall`: `G_pow_le` with k = 3 gives X³ ≤ T_{j+1} = 2T_j for
+  X := G^{p+s−c₀}, so X ≤ 1.26·T_j^{1/3} (1.26³ ≥ 2; no 2^{1/3}); T_j^{1/3}/T_j = b^{−2m₀/3}·r^j with
+  r = 2^{−2/3} ≤ 0.63 (0.63³ ≥ 1/4); geometric sum ≤ 1/(1 − 0.63); 2·1.26/0.37 ≤ 6.82.
+Eadd:
+- `Es_le`: G^n ≤ b^{n/(3g)} from (K); exponent ≤ −1.2A − 5/3 + 1/g by item7; 6.82 ≤ b^{1/15} ≤ b^{1/6−1/g}
+  (6.82^15 ≤ 2^151 ≤ b).
+- `Ebig_le`: G^{p₀+s₀} ≤ b^{m₀/3+τ₁} (item2, (K)); the three terms ≤ b^{−Y}: (i) item6 with 2π = b^{log_b 2π},
+  N' ≤ w ≤ b^A; (ii) N_ρ ≥ 17YL, (24/25)^17 ≤ 1/2, 2^L = b; (iii) item8; then 6·b^{−1.2A−2} ≤ b^{−1.2A−3/2} (36 ≤ b).
+
+### X1 result (2026-12-11 19:26 UTC): complete, no `sorry` in `LLT.Kernel`, `LLT.Integrals`, `LLT.Main`
+
+Integration repository at `20c50de` (merge with X2's hand-in), full `lake build` exit 0 under the lock;
+`#print axioms` for `U_gaussian` and `epsU_le`: `[propext, Classical.choice, Quot.sound]`. 987 lines in the three
+modules. **Every statement kept exactly as X0 compiled it** (including the internal `T1_le`, `T2_le`, `T3_le`,
+`phi_eq_Dker`, `U_eq_integral`, `Dker_le`, `Dker_ge`, `gauss_cos`, `gauss_fourth`); `U_gaussian` and `epsU_le`
+diffed against `cd6a8e5`: identical. No deviation, no request, no import of the crude library.
+
+| module | statement | status | how |
+|---|---|---|---|
+| Kernel | `phi_eq_Dker` | proved | `geom_sum_mul`, helpers `ee_half_sub` (ee(t/2) − ee(−t/2) = 2i sin πt), `ee_sub_one`, `ee_natMul` |
+| Kernel | `U_eq_integral` | proved | real form kept; `Dker_pow_mul_cos` (pointwise real part of `U_char`), `integral_cos_int`, `intervalIntegral.integral_finsetSum`, `Finset.sum_ite_eq'`, `U_support` |
+| Kernel | `Dker_le`, `Dker_ge` | proved | **D8 as written**: `Dker_tendsto` (Euler product, ratio of the two `Real.tendsto_euler_sin_prod`), `rho_le`, `rho_ge`, `tendsto_sum_inv_pow` + `hasSum_zeta_two/four`, `le_of_tendsto_of_tendsto'`; (L) without `Real.abs_log_sub_add_sum_range_le`: `one_sub_ge_exp` (e^{−u−(2/3)u²} ≤ 1 − u, 0 ≤ u ≤ 1/4) from `Real.quadratic_le_exp_of_nonneg` + one `nlinarith` |
+| Integrals | `gauss_cos` | proved | `fourierIntegral_gaussian`, `integrable_cexp_quadratic`, `integral_re`, `RCLike.re_to_complex`, `Complex.ofReal_cpow` |
+| Integrals | `gauss_fourth` | proved | `integral_comp_abs`, `integral_rpow_mul_exp_neg_mul_rpow` (p = 2, q = 4), `Real.Gamma_nat_add_half 2` |
+| Integrals | `T1_le` | proved | `T1_pt` (pointwise), `intervalIntegral.integral_mono_on`, `setIntegral_le_integral`, `integrable_pow4_gauss`, `sig_eq` (σ√(2π) = √(a/π)), `rpow_neg_five_halves` |
+| Integrals | `T2_le` | proved | `Dker_neg` + `integral_comp_neg` (left = right), split at 1/b, `Dker_near` (`n17`), `Dker_far` (`Real.mul_le_sin`), `n22` (`integral_comp_mul_left` + `integral_zpow`), √(π/6) ≤ 0.7237 from `Real.pi_lt_d6` |
+| Integrals | `T3_le` | proved | `integral_Ioi_mul_gauss` (`integral_Ioi_of_hasDerivAt_of_tendsto'`), `integral_Ioi_gauss_le`, `aN_theta0` |
+| Main | `U_gaussian` | proved | `U_eq_integral`, `gauss_cos`, three interval pieces, `integral_add_compl` on `Icc (−θ₀) θ₀`, `integral_compl_gauss` (= 2∫_{Ioi}), `abs_interval_le`, T1 + T2 + T3 |
+| Main | `epsU_le` | proved | `two_pow_ge_exp` (`Real.log_two_gt_d9`), `exp_ge_sq` (e^{0.4111t} ≥ 304t², t ≥ 64, from `Real.pow_div_factorial_le_exp` with n = 8), √N ≤ N |
+
+New internal lemmas (all in the three modules): Kernel `ee_half_sub ee_sub_one ee_natMul ee_ne_zero sin_pi_ne_zero
+ee_re Dker_pow_mul_cos integral_cos_int tendsto_sum_inv_pow rho_le one_sub_ge_exp rho_ge Dker_tendsto Dker_pos`;
+Integrals `aN_pos sig_eq n17 aN_theta0 integral_Ioi_mul_gauss integral_Ioi_gauss_le Dker_contOn Dker_neg
+integrable_pow4_gauss T1_pt rpow_neg_five_halves Dker_far Dker_near n22`; Main `compl_Icc_eq integral_compl_gauss
+abs_integral_compl_le abs_interval_le two_pow_ge_exp exp_ge_sq`.
+
+**Useful for X3 (`Edge`):** `sig_eq` (σ_N√(2π) = √(aN/π)), `aN_pos`, `Dker_contOn`; the bound σ_N√(2π) ≤ 0.7237·b√N
+is proved inline in `T2_le` (`hS`), not exported: copy it or export it if §9.4 needs it.
+
+**Pitfalls met:** `Finset.prod_le_prod` is the ordered-monoid one (use `prod_le_prod₀`); `Set.compl_Icc` does not
+exist (proved `compl_Icc_eq`); `intervalIntegral.integral_finsetSum` (not `integral_finset_sum`);
+`integral_comp_abs` needs `(f := …)` to rewrite; `field_simp` normalises `sin (π*b*θ)` to `sin (θ*b*π)` inside
+casts, so cancel `sin πθ` by hand (`mul_inv_cancel₀`) instead; `set t : ℝ := N` must be `(N : ℝ)`; `integral_zpow`
+leaves `↑(-↑N) + 1`, not `↑(-↑N + 1)`.
+
+Time: 19:05–19:26 UTC (about 20 minutes). Scratch files in `~/research/leanc/dx-x1/x1scratch/` (untracked).
