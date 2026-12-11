@@ -1,0 +1,17 @@
+name = "digitsumCrude"
+defaultTargets = ["DigitSumCore", "DigitSumCrude"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "WeylTop"
+path = "../weyl-top"
+
+[[lean_lib]]
+name = "DigitSumCore"
+
+[[lean_lib]]
+name = "DigitSumCrude"

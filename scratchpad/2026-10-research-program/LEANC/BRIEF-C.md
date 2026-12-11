@@ -42,19 +42,31 @@ Read first, on this host (ivory), in `~/projects/nice/scratchpad/2026-10-researc
   did not start; never use `pkill` or `pgrep -f`; kill your own only by its recorded PID.
 - **Packages:** `~/research/leanc/digitsum-crude/` (libraries `DigitSumCore`, `DigitSumCrude`; requires mathlib
   and `WeylTop` by path `../weyl-top`) and `~/research/leanc/digitsum-exact/` (library `DigitSumExact`; requires
-  mathlib, `WeylTop`, and `digitsum-crude` by path). Two runners may be in the same package at the same time:
-  **edit only the modules of your milestone**; if you need a change in another module (a statement, an import),
-  record it in `NOTES.md` under "Requests" and, if the module is unowned, make it and say so.
-- **Disk.** Every checkout with its own copy of Mathlib costs 7.4 GB and the disk is tight. The runner of C0
-  moves the finished scratch package's dependency directory instead of downloading:
-  `mv ~/research/leanc/scratch/.lake/packages ~/research/leanc/digitsum-crude/.lake/packages` (the scratch
-  package of the blueprint is then sources only: leave them). The runner of X0 runs `lake exe cache get` in
-  the new package, after `df -h /home` shows at least 12 GB free; otherwise stop and say so.
-- **Git:** a local repository inside each package (no remote); commit after every lemma or small group. Your
-  commits must not include another runner's uncommitted work in files you do not own (`git add` your files by
-  name).
-- **Mirror:** after every milestone and before you stop, copy the package's sources (no `.lake`) to
-  `LEANC/digitsum-crude/` or `LEANC/digitsum-exact/` on ivory with rsync, excluding `.lake` and `.git`.
+  mathlib, `WeylTop`, and `digitsum-crude` by path). **These two directories are integration repositories:
+  nobody edits or builds in them while proving.** Several runners work at the same time, each in its own clone:
+  - Make your clone once: `cd ~/research/leanc && git clone -q digitsum-crude dc-<milestone>` (lower case, for
+    example `dc-c1`; for the exact package `dx-<milestone>` from `digitsum-exact`), then
+    `mkdir -p dc-<milestone>/.lake && ln -s ../../digitsum-crude/.lake/packages dc-<milestone>/.lake/packages`
+    (the 7.4 GB of Mathlib are shared through this link and never copied; never run `lake update` or
+    `lake exe cache get` in a clone). If the director's message says your clone exists, use it after
+    `git pull -q ../digitsum-crude master`. A first build of one module with its imports takes about a minute.
+  - **Edit only the modules of your milestone.** If you need a change in another module (a statement, an
+    import, a missing hypothesis), record it in `NOTES.md` under "Requests"; make it yourself only if the brief's
+    rules about statements allow it and it cannot wait, keep it minimal, and name it in your hand-back.
+  - Commit in your clone after every lemma or small group (`git add` your files by name).
+  - **To hand your work in** (at every milestone and before you stop): in your clone
+    `git pull -q --no-edit ../digitsum-crude master` (take in what others handed in; resolve nothing by force: if
+    there is a conflict in a file you do not own, stop and report), build your modules again, then
+    `cd ../digitsum-crude && git pull -q --no-edit ../dc-<milestone> master` and a full
+    `nice -n 10 lake build` there (it must exit 0; if git reports that the index is locked, another runner is
+    handing in: wait a minute and try again).
+- **Disk.** The dependency directory exists once, in `digitsum-crude/.lake/packages`; clones link to it. The
+  runner of X0 creates `digitsum-exact` with `.lake/packages` as the same kind of link
+  (`ln -s ../../digitsum-crude/.lake/packages`), after checking that its manifest pins the same revisions; only
+  if that fails, and `df -h /home` shows at least 12 GB free, `lake exe cache get`; otherwise stop and say so.
+- **Mirror:** after every hand-in, copy the integration repository's sources to `LEANC/digitsum-crude/` or
+  `LEANC/digitsum-exact/` on ivory with rsync, excluding `.lake` and `.git` (and never deleting `NOTES.md` or
+  `AUDIT.md` there: they live on ivory only).
 
 ## What "done" means for a milestone
 
