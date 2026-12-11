@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-11 15:22 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-11 15:43 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -237,6 +237,23 @@ independent checker agents. No error of substance was found in any link, but a c
   a statement of this theorem with unspecified constants on 2026-12-01 (its pull request 3267, checked by me). A
   formal proof with explicit constants would be a day or two of one formaliser on the owned machines; whether to
   offer it to that project afterwards would be your decision, not mine. I have not started it.
+- **What formalising would cost (added 2026-12-11 15:43 UTC, from your question; an estimate, not a measurement).** Calibration: the
+  conjecture-7 proof (4,950 words, finite sums) became 1,518 lines of Lean in one agent run of under an hour after a
+  day's preparation. The unified proof is 15,400 words and much heavier in analysis. Checked today in the Mathlib
+  on eventeo (16 November version): present are ζ(2) and ζ(4), Euler's sine product, the Gaussian integral and its
+  Fourier transform, Dirichlet approximation, the finite Fourier transform on ℤ/N with its inverse, digit sums
+  modulo b − 1, harmonic-number bounds; absent are Weyl sums, van der Corput's inequality for finite sums, any
+  local limit theorem, and a general tactic for inequalities between explicit values of exp, log and sin.
+
+  | target | size | time (relay of formalisers on eventeo) | confidence |
+  |---|---|---|---|
+  | (c′) Theorem A only (the inverse theorem, explicit exponents) | 1,500–2,000 lines | 1–2 days | high |
+  | Theorem C with constants re-chosen for ease (same theorem, cruder numbers) | 7,000–11,000 lines | 2–4 weeks | medium |
+  | Theorem C exactly as written (every constant) | 12,000–20,000 lines | 4–8 weeks | low on the schedule |
+
+  The cost is agent time on the subscription (the largest sustained use so far: tens of agent-runs a week) and
+  eventeo powered on; no other money. The numbers are what makes the third row long: about sixty inequalities
+  between explicit transcendental values. The second row buys the same certainty about the theorem.
 - **(d) A write-up for the arXiv** by another agent or by you, after (b) or (c).
 
 **If you say nothing:** (a). I keep extending and checking the mathematics (other cubic polynomials and
