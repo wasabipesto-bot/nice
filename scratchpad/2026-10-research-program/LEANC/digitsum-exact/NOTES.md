@@ -535,3 +535,96 @@ context time out at `whnf` on the declaration line; move numerical steps into sm
 W/N ≤ 1/c into W ≤ 1 (prove the quotient separately).
 
 **Next:** X4 (`Range`, `TheoremC`) and X5 (`Numbers`) per §7; nothing of X3 is open.
+
+
+## Runner X5 (from 2026-12-11 20:06 UTC): `Numbers`
+
+Clone `~/research/leanc/dx-x5` (eventeo). Only `Numbers.lean` (and `Check.lean` if a statement must move).
+
+### Proof plan (written before proving; certificates checked in exact rationals by a Python script)
+
+- `params_table_d2/3/4`, `D_d3`: `expo_table` gives (e, f) = (2, 6), (10, 26), (42, 134); `params_D_primePow` /
+  `lam_eq`; ceilings by `Nat.ceil_eq_iff` + `norm_num` (m₀: ⌈1.8 + 1/(2g)⌉ = 2; D: ⌈2.2 + 2⌉ = 5).
+- `lam_pow_ten`: primeFactors 10^j = {2, 5}, v_2 = v_5 = j; sup' over a pair = max(ln10/ln2, ln10/ln5) = ln10/ln2.
+  `lam_two_mod_four`: v_2(b) = 1, the term at p = 2 is log₂ b; `le_sup'` and `lam_le_logb`.
+- `D_d3_pow_ten`: ⌈61 log₂ 10⌉ = 203 from 2^202 < 10^61 ≤ 2^203 (196/59 bound suffices).
+- `beta_cond_iff`: `div_le_iff₀`, `Real.le_sqrt`. `D_d3_le`: ceilings, linarith (D ≤ 67.6A + 190.06).
+- `least_powers`: 1365 ln2 < 946.23 ≤ 1366 ln2 (d9 bounds); ln 10 ∈ (485/146·ln2, 196/59·ln2) from 2^485 < 10^146,
+  10^59 < 2^196.
+- `Wlow_d3_two`: λ = 1, D = 228, log₂ b = 1366, ⌈(88.4 + 17/46)·1366⌉ = 121260.
+  `Wlow_d3_ten`: D = 370, ⌈c_ρ·411·log₂10⌉ = 121199 needs 2621/789 < log₂ 10 < 1166/351 (2^2621 < 10^789,
+  10^351 < 2^1166: ~790-digit integers, smaller than the blueprint's 4004-digit pair).
+- thresholds: `x0_le_iff`; upper by x̄ + 4 ≤ e^{x̄/(3g)}, lower by e^{(x̄−0.01)/(3g)} < x̄ + 3.99; e^{n+r} with
+  e¹ ∈ (2.7182818283, 2.7182818286)^n and `Real.sum_le_exp_of_nonneg` / `Real.exp_bound'` (k = 10 terms; minimal
+  k is 4–7, margins down to 2·10⁻⁹ at k = 7 for d = 5). B₀ = e^{x₀}: 2^{2a+c+4} ≤ e^{2a+c+4} ≤ e^{x₀}, 40 ≤ x₀.
+- `theoremC_d3`: `theoremC` at d = 3, a' = 0; w < b ⟹ A = 1, D = 228; else A = log_b w, `D_d3_le`.
+
+### X4 result (2026-12-11 20:12 UTC): complete, no `sorry` in `Range`, `TheoremC`, `Defs`
+
+Integration `0511902` (after merges of X3, X5 work), full `nice -n 10 lake build` exit 0 (only `Numbers` has `sorry`,
+X5's). `#print axioms` for `range_alpha`, `last_term_le`, `height_spec`, `theoremC`, `theoremC_tendsto`,
+`theoremC_gaussian`: `[propext, Classical.choice, Quot.sound]`. Clone commits `c594bc3` (height_spec), `19d58cf` (Range), `151902a` (theoremC', theoremC_large), `2a03b0c` (tendsto), `4d1f2b0` (gaussian).
+**Every statement byte-identical to `725f27a`** (script: each `theorem … :=` header of the old file is a substring
+of the new). No restated lemma, no deviation, no request.
+
+| module | name | status | how |
+|---|---|---|---|
+| Defs | `height_spec` | proved | `Finset.le_sup`, `le_max_right`, `Int.abs_eq_natAbs` |
+| Range | `last_term_le` | proved | `b^{−1.2A−1/2} = b^{−1/2}b^{−1.2A}`, `w^{1.1535} = w^{−0.0465}w^{1.2}`; A = 1 ⟹ w ≤ b (`Real.logb_le_iff_le_rpow`); else `Real.rpow_logb` (equality) |
+| Range | `range_alpha` | proved | as written but cruder intermediates (§6.1): g ≤ x/3 (from (K) with ln(ln b + 4) ≥ 1, not ≥ 5), A ≤ x/151, m₀ ≤ 0.2x, K₁ ≤ 0.035x², D ≤ 0.06x³, W_low ≤ 0.2x⁴ ≤ x⁵/5! ≤ e^x; 1000(C+1)D ≤ 60x⁴ ≤ (x/2)¹⁰/10! ≤ e^{x/2} (no monotonicity of Λ). Arithmetic in `range_num` over abstract reals |
+| TheoremC | `theoremC_core` (new, internal) | proved | Theorem C with (α) as `b ≤ w ∧ a' ≤ log₂ w`, any `H`; `polyData_C`, `count_eq`, `nu_bracket`, `RP_zero`, `HypB` with κ₀ = 1, `range_alpha` / case (β) hypotheses, `theoremB_iii`, `last_term_le` |
+| TheoremC | `theoremC'` | proved | `theoremC_core` (a' ≤ log₂ b ≤ log₂ w by `Real.logb_le_logb`) |
+| TheoremC | `theoremC_large` | proved | `theoremC_core` with `height_spec`; 2^{a'} ≤ w ⟹ a' ≤ log₂ w (`Real.le_logb_iff_rpow_le`) |
+| TheoremC | `theoremC_tendsto` | proved | for any b ≥ 2: D ≤ K₀(1 + ln w) (`D_lin_num`, `D_le_K0`, A ≤ 1 + 2 ln w), C + 1 ≤ 1 + ln w ≤ 11w^{0.1} (`Real.log_le_rpow_div`), bound ≤ (3025K₀ + 1.91)w^{−0.0465}; `tendsto_rpow_neg_atTop`; m large ⟹ w large as in `crude_C_tendsto` |
+| TheoremC | `theoremC_gaussian` | proved | `U_gaussian` at N = w, `epsU_le`, E ≥ w^{−0.6534001} from b² ≥ 6534001; r′ := (σ√(2π)U − E)/E |
+
+Helpers added: Range `m₀_le_real`, `D_le_real` (any b ≥ 2, A ≥ 0: D ≤ λK₁ + K₂ + a′ + 2.2A + m₀/3 + 6), `range_num`,
+`sixty_le`; TheoremC `theoremC_core`, `D_lin_num`, `C_add_one_le`, `D_le_K0`.
+
+**Forms of `theoremC_large` and `theoremC_tendsto` (decision 4):** both proved exactly as X0 stated them; I found no
+problem. `theoremC_large` is the Remark clause by clause (a′ ≤ log₂ b dropped, (α) ⟹ w ≥ max(b, 2^{a′}), (β)
+unchanged). `theoremC_tendsto` holds in X0's stronger generality (b ≥ 2, any a′, no `hpos`); it bounds the
+*bounds* on |ϑ| and |η|, which with `theoremC` is the written sentence (ϑ is existential, so "ϑ → 0" can only mean
+this). For X6 to note: it does not by itself say the hypotheses of `theoremC` (B₀ ≤ b, a′ ≤ log₂ b, `hpos`) hold.
+
+**Pitfalls:** `nlinarith` with many `params` terms in context times out (`isDefEq`/`whnf` on `params` unfolding):
+move arithmetic into lemmas over abstract reals (`range_num`, `D_lin_num`) and pass the facts; `linarith` handles
+products of atoms as monomials. `Real.pow_div_factorial_le_exp` takes `x` explicitly in v4.36 Mathlib's file layout
+(use `(x := x)`). `exact_mod_cast` fails through a `set y := (w : ℝ)`: prove cast facts before the `set`.
+`λ` cannot be an identifier.
+
+**Next for X4: nothing.** X6 may use `theoremC_core` to state the a′-free form if wanted.
+
+## Director's decision 7 (2026-12-11 20:38 UTC): two headline corollaries, in a new module `DigitSumExact/Headline.lean`
+
+`theoremC` has many parameters and `theoremC_tendsto` bounds the error expressions without restating the
+theorem, so no single Lean statement says "for a fixed base and polynomial the count is asymptotic to the main
+term". A human reader should have one. The statements are fixed by the director (they are corollaries of
+`theoremC_large`, `theoremC_tendsto`, `theoremC_gaussian` / `U_gaussian`, `epsU_le`); the count is over
+`Finset.range m`, the main term uses `RP` directly (the factor (b − 1)ν is absorbed with its error):
+
+```lean
+/-- The local limit theorem in a fixed base, in one statement. -/
+theorem digit_sum_local_limit (d : ℕ) (hd : 2 ≤ d) (b : ℕ) (hb : B0 d ≤ b)
+    (P : ℤ[X]) (hdeg : P.natDegree = d) (hlead : 0 < P.leadingCoeff)
+    (hpos : ∀ n : ℕ, 0 ≤ P.eval (n : ℤ)) (C : ℝ) (hC : 0 ≤ C) :
+    ∀ ε : ℝ, 0 < ε → ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m →
+      ∀ w : ℕ, w = (Nat.digits b (P.eval (m : ℤ)).toNat).length →
+      ∀ s : ℤ, |(s : ℝ) - cen b w| ≤ C * b * Real.sqrt w →
+        |((((Finset.range m).filter fun n : ℕ =>
+              ((Nat.digits b (P.eval (n : ℤ)).toNat).sum : ℤ) = s).card : ℕ) : ℝ)
+            - m * RP b P s * U b w s| ≤ ε * (m * RP b P s * U b w s)
+
+/-- The same with the Gaussian main term. -/
+theorem digit_sum_local_limit_gaussian (same hypotheses) :
+    ∀ ε : ℝ, 0 < ε → ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m →
+      ∀ w : ℕ, w = (Nat.digits b (P.eval (m : ℤ)).toNat).length →
+      ∀ s : ℤ, |(s : ℝ) - cen b w| ≤ C * b * Real.sqrt w →
+        |(count : ℝ) - m * RP b P s *
+            (Real.exp (-((s : ℝ) - cen b w) ^ 2 / (2 * sig2 b w)) / Real.sqrt (2 * Real.pi * sig2 b w))|
+          ≤ ε * (m * RP b P s *
+            (Real.exp (-((s : ℝ) - cen b w) ^ 2 / (2 * sig2 b w)) / Real.sqrt (2 * Real.pi * sig2 b w)))
+```
+
+They are part of the final list of the package (in `Check.lean`, in the README, in the audit).
+

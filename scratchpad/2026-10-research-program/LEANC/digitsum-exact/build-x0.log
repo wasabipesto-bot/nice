@@ -1,0 +1,86 @@
+⚠ [18252/18320] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18320] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18320] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18320] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18320] Replayed DigitSumExact.Defs
+warning: DigitSumExact/Defs.lean:76:8: declaration uses `sorry`
+⚠ [18262/18320] Replayed DigitSumExact.Threshold
+warning: DigitSumExact/Threshold.lean:14:8: declaration uses `sorry`
+warning: DigitSumExact/Threshold.lean:18:8: declaration uses `sorry`
+warning: DigitSumExact/Threshold.lean:22:8: declaration uses `sorry`
+warning: DigitSumExact/Threshold.lean:25:8: declaration uses `sorry`
+warning: DigitSumExact/Threshold.lean:30:8: declaration uses `sorry`
+⚠ [18268/18320] Replayed DigitSumExact.Lambda
+warning: DigitSumExact/Lambda.lean:15:8: declaration uses `sorry`
+warning: DigitSumExact/Lambda.lean:18:8: declaration uses `sorry`
+warning: DigitSumExact/Lambda.lean:21:8: declaration uses `sorry`
+warning: DigitSumExact/Lambda.lean:24:8: declaration uses `sorry`
+warning: DigitSumExact/Lambda.lean:27:8: declaration uses `sorry`
+⚠ [18294/18320] Replayed DigitSumExact.LLT.Kernel
+warning: DigitSumExact/LLT/Kernel.lean:21:8: declaration uses `sorry`
+warning: DigitSumExact/LLT/Kernel.lean:25:8: declaration uses `sorry`
+warning: DigitSumExact/LLT/Kernel.lean:30:8: declaration uses `sorry`
+warning: DigitSumExact/LLT/Kernel.lean:34:8: declaration uses `sorry`
+⚠ [18296/18320] Replayed DigitSumExact.LLT.Integrals
+warning: DigitSumExact/LLT/Integrals.lean:22:8: declaration uses `sorry`
+warning: DigitSumExact/LLT/Integrals.lean:27:8: declaration uses `sorry`
+warning: DigitSumExact/LLT/Integrals.lean:31:8: declaration uses `sorry`
+warning: DigitSumExact/LLT/Integrals.lean:38:8: declaration uses `sorry`
+warning: DigitSumExact/LLT/Integrals.lean:45:8: declaration uses `sorry`
+⚠ [18298/18320] Replayed DigitSumExact.LLT.Main
+warning: DigitSumExact/LLT/Main.lean:14:8: declaration uses `sorry`
+warning: DigitSumExact/LLT/Main.lean:19:8: declaration uses `sorry`
+⚠ [18300/18320] Replayed DigitSumExact.Edge
+warning: DigitSumExact/Edge.lean:18:8: declaration uses `sorry`
+warning: DigitSumExact/Edge.lean:31:8: declaration uses `sorry`
+⚠ [18306/18320] Replayed DigitSumExact.Params
+warning: DigitSumExact/Params.lean:29:8: declaration uses `sorry`
+warning: DigitSumExact/Params.lean:34:8: declaration uses `sorry`
+warning: DigitSumExact/Params.lean:42:8: declaration uses `sorry`
+warning: DigitSumExact/Params.lean:47:8: declaration uses `sorry`
+warning: DigitSumExact/Params.lean:56:8: declaration uses `sorry`
+warning: DigitSumExact/Params.lean:63:8: declaration uses `sorry`
+warning: DigitSumExact/Params.lean:68:8: declaration uses `sorry`
+warning: DigitSumExact/Params.lean:73:8: declaration uses `sorry`
+warning: DigitSumExact/Params.lean:87:8: declaration uses `sorry`
+⚠ [18308/18320] Replayed DigitSumExact.Eadd
+warning: DigitSumExact/Eadd.lean:17:8: declaration uses `sorry`
+warning: DigitSumExact/Eadd.lean:21:8: declaration uses `sorry`
+⚠ [18310/18320] Replayed DigitSumExact.TheoremB
+warning: DigitSumExact/TheoremB.lean:19:8: declaration uses `sorry`
+warning: DigitSumExact/TheoremB.lean:39:8: declaration uses `sorry`
+warning: DigitSumExact/TheoremB.lean:45:8: declaration uses `sorry`
+warning: DigitSumExact/TheoremB.lean:52:8: declaration uses `sorry`
+⚠ [18312/18320] Replayed DigitSumExact.Range
+warning: DigitSumExact/Range.lean:19:8: declaration uses `sorry`
+warning: DigitSumExact/Range.lean:26:8: declaration uses `sorry`
+⚠ [18314/18320] Replayed DigitSumExact.TheoremC
+warning: DigitSumExact/TheoremC.lean:21:8: declaration uses `sorry`
+warning: DigitSumExact/TheoremC.lean:71:8: declaration uses `sorry`
+warning: DigitSumExact/TheoremC.lean:95:8: declaration uses `sorry`
+warning: DigitSumExact/TheoremC.lean:107:8: declaration uses `sorry`
+⚠ [18316/18320] Built DigitSumExact.Numbers (4.0s)
+warning: DigitSumExact/Numbers.lean:27:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:31:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:35:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:39:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:43:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:47:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:53:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:60:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:66:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:69:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:73:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:78:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:81:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:84:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:87:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:92:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:96:8: declaration uses `sorry`
+warning: DigitSumExact/Numbers.lean:101:8: declaration uses `sorry`
+✔ [18318/18320] Built DigitSumExact (4.6s)
+Build completed successfully (18320 jobs).

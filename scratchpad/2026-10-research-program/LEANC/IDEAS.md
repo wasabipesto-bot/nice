@@ -162,3 +162,13 @@
   ν₊ ≤ 12.001λ, ν₋ ≤ 12.008λ, denominator ≥ 0.98589, and 25, 0.43 still follow with room (24.16/0.9859 ≤ 24.51).
 - §9.4: "(w − κ₀ − a′)/d ≥ 6·10⁶" is more than needed; M ≥ b² follows in ℕ from w ≥ a′ + κ₀ + 2d + 2 alone (as the
   crude `m_large`), and gives η_I ≤ 1/b ≤ 10⁻³. The bound 0.21/w ≤ 0.01·w^{−0.6535} needs only w ≥ 10⁶.
+
+## Runner X4 (2026-12-11)
+
+- §10.2 needs much less than written: g ≤ ln b/3 (from (K) with ln(ln b + 4) ≥ 1) and A = ln w/ln b ≤ x/151 already
+  give D ≤ 0.06x³ and W_low ≤ 0.2x⁴; the monotonicity of Λ(x) can be replaced by e^{x/2} ≥ (x/2)¹⁰/10!. The
+  written bound A ≤ x throws away the factor ln b > 151.
+- §10.3 for fixed b holds for every b ≥ 2 (no B₀), any a′, with D ≤ K₀(1 + ln w): the error bound is
+  ≤ K·w^{−0.0465}; a clean general fact "polylog(w)/√w ≤ K·w^{−c}" via `Real.log_le_rpow_div` made it short.
+- Theorem C with (α) stated as "w ≥ b and a′ ≤ log₂ w" (`theoremC_core`) contains both Theorem C and the Remark;
+  the written statement could be phrased that way.
