@@ -595,7 +595,7 @@ products of atoms as monomials. `Real.pow_div_factorial_le_exp` takes `x` explic
 
 **Next for X4: nothing.** X6 may use `theoremC_core` to state the a′-free form if wanted.
 
-## Director's decision 7 (2026-12-11 20:38 UTC): two headline corollaries, in a new module `DigitSumExact/Headline.lean`
+## Director's decision 7 (2026-12-11 20:12 UTC): two headline corollaries, in a new module `DigitSumExact/Headline.lean`
 
 `theoremC` has many parameters and `theoremC_tendsto` bounds the error expressions without restating the
 theorem, so no single Lean statement says "for a fixed base and polynomial the count is asymptotic to the main
