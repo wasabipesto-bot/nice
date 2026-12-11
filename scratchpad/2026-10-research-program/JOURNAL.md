@@ -41,6 +41,30 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   `PROOF-v1.md` kept, `check.py` exit 0. Four slips surfaced in the sources, two of them from my own repairs of
   12-10. Lesson: a consolidation read cold is a better test than another audit of the layers; and a referee's
   "ERROR" on a sentence nothing depends on is still a sentence a human reader would stop at.
+- **2026-12-11 16:10 UTC, the Lean formalisation program opened and the Manifold markets read** (the user, in
+  DECIDED.md: "Please proceed with the three items you outlined: Theorem A, followed by C with cruder numbers,
+  then another package with C as-written. … Work on this continually until all three are complete. You may use a
+  Fable subagent if you think it would be beneficial, and I'll raise the openrouter key budget to $20/month. In
+  parallel, use the Manifold API … to read the comments of the conjectures market … and other nice
+  numbers-related markets"). **LEANC:** plan, packages, definition of done and milestone table in
+  `LEANC/README.md`; briefs `LEANC/BRIEF-A.md` and `LEANC/BRIEF-BLUEPRINT.md`; eventeo woken and held on by
+  `~/research/keep-up.leanc`; formaliser A-1 (Opus) on package `WeylTop` (at 16:09 UTC: five files, 362 lines, the
+  skeleton with `sorry`s); the blueprint designer (Fable) on the design of Theorems B and C (generic core,
+  discharged twice); a two-hourly task (`trig_01NHBmLwh2RQn4hMS6euJe27`) restarts what stops; runners note
+  opportunities in `LEANC/IDEAS.md`. The daily routine's prompt now carries the program. **Manifold:** all 220
+  comments of the 19 markets under the topic read through the public API without credentials
+  (`../2026-12-manifold/`, deliberately not synced; `DIGEST.md` mine for the four current markets,
+  `DIGEST-older.md` by a Sonnet agent for the fifteen older ones). What matters: the conjectures market is the
+  conjectures' author's own; an answer resolves YES on a submission through his site that satisfies a model
+  judge, and **everything unresolved resolves NO at the end of 2026**; conjectures 7 and 11 were resolved by one
+  participant (ChatGPT and Lean); another brute-forced conjecture 12 to base 352 (ours: every base to 100,000)
+  and asked the question about roots in A_b that our proof of 10 answers; one has an undisclosed constructive
+  method; nobody reports work on 6 or 10. The older threads hold nothing new for the search (a proof that no
+  nice number exists for b ≡ 3 mod 4, which the residue filter already uses; the remark that only the mod b − 1
+  filter is valid; SAT and Z3 attempts on small bases). Put under `DECISIONS.md` item 11: the program's
+  unpublished results bear on 6, 8, 9, 10 and partly 12, the user trades there, and whether anything is
+  submitted is theirs. Nothing was posted, bet or sent. The key's own limit is $25 a month ($17.58 left); my
+  ceiling is the user's $20.
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line
