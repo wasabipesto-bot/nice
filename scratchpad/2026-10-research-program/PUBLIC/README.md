@@ -59,7 +59,7 @@ unless marked.
 |---|---|---|
 | **Digit sum of P(n), every degree, every large base** | For P ∈ ℤ[X] of degree d ≥ 2 and every integer base q ≥ B₀(d) (e^151.4, e^946.2, e^5650.7 for d = 2, 3, 4): #{n < m : s_q(P(n)) = k} = m·R_P(k)·U_w(k)·(1 + o(1)) for k in a central window, with explicit error terms; R_P counts residues mod q − 1, U_w is the law of a sum of w uniform digits. This is a local limit theorem of the kind asked for in Problem 2 of Drmota, Mauduit and Rivat (2011) for degree ≥ 3, in large bases only. One self-contained document (Theorems A, B, C; 15,400 words) | [`C10U/PROOF.md`](C10U/PROOF.md) |
 | **Theorem A in Lean** | The inverse theorem the proof rests on: if \|Σ_{m<M} e(P(m))\| ≥ δM then some 1 ≤ Q ≤ 2^(a_d)δ^(−e_d) has ‖Qγ_d‖ ≤ 2^(c_d)δ^(−f_d)M^(−d), with every exponent explicit. Known in shape without explicit exponents (Tao 2010, Green–Tao 2012). **Lean** | [`LEANC/weyl-top/`](LEANC/weyl-top/) |
-| Theorems B and C in Lean | In progress: a version with constants chosen for ease, then the statements exactly as written | [`LEANC/README.md`](LEANC/README.md) |
+| Theorems B and C in Lean | **In progress, not proved in Lean yet:** first a version of Theorem C with constants chosen for ease and a narrower window, then the statements exactly as written. The milestone table shows what is done | [`LEANC/README.md`](LEANC/README.md), [`LEANC/BLUEPRINT.md`](LEANC/BLUEPRINT.md) |
 | Exact balance among 2ʲ blocks | Conjecture 10 extended from two halves of the alphabet to 2ʲ blocks, with the multinomial probability, for j up to about k/2328 | [`C10J/PROOF.md`](C10J/PROOF.md) |
 | Digit sum of n² and n³ together | P(digit sum = b(b − 1)/2) = √(6/(πb))·(1 + O(1/b)) on the roots of the right residue class, b = 2ᵏ, k ≥ 36369: the exact share of roots meeting a necessary condition for niceness | [`C10S/PROOF.md`](C10S/PROOF.md) |
 | Digit sum of cubes, growing and fixed base | The earlier forms of the first row for P = X³ (superseded by it, kept as its history) | [`C10S3/`](C10S3/), [`C10D/`](C10D/) |
@@ -110,7 +110,7 @@ Things not yet tried here that look worth trying, by conjecture:
 | `C10S/`, `C10S3/`, `C10D/`, `C10U/` | the digit-sum theorems; **`C10U/PROOF.md` is the one self-contained proof**, the others are its history |
 | `C12/` | conjecture 12: the reduction, the programs, the per-base output (`chunks.tar.xz`) |
 | `LEAN7/` | Lean 4 proof of `Niceness.conj7` (`pkg/`), with the notes of the formalisation and its independent check |
-| `LEANC/` | Lean 4 formalisation of the digit-sum theorem: `weyl-top/` (Theorem A, done), plan and briefs for the rest |
+| `LEANC/` | Lean 4 formalisation of the digit-sum theorem: `weyl-top/` (Theorem A, done and audited); `BLUEPRINT.md` (the design for Theorems B and C); `digitsum-crude/` (**in progress**: every definition and statement is in place, proofs are being filled in and most are still `sorry`; `NOTES.md` there has the state lemma by lemma) |
 | `BX/`, `CX/`, `N5/` | notes of the closed lines summarised in `DEAD-ENDS.md` |
 | `L7/` | literature notes behind the "is it new" statements |
 | `ADVISOR/` | the outside referee's reports on each written proof, with the directing agent's reading of them |
