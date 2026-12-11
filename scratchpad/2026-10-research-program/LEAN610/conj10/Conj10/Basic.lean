@@ -54,12 +54,31 @@ theorem lowc_succ (b w N : ℕ) :
     rw [digit_succ]
 
 theorem lowc_le (b w N : ℕ) : lowc b w N ≤ w := by
-  sorry
+  unfold lowc
+  calc (∑ i ∈ range w, if digit b i N < b / 2 then 1 else 0) ≤ ∑ _i ∈ range w, 1 :=
+        Finset.sum_le_sum fun i _ => by split_ifs <;> omega
+    _ = w := by simp
 
 theorem Scnt_le {b w₂ w₃ N₁ : ℕ} (hw : w₂ + w₃ = b) (t : ℕ) : Scnt b w₂ w₃ N₁ t ≤ b := by
-  sorry
+  unfold Scnt
+  have h2 := lowc_le b w₂ ((N₁ + t) ^ 2)
+  have h3 := lowc_le b w₃ ((N₁ + t) ^ 3)
+  omega
+
+/-- helper: the edge count is at most `2 D` (no hypothesis on `w`) -/
+theorem lowcE_le (b w D N : ℕ) : lowcE b w D N ≤ 2 * D := by
+  unfold lowcE
+  calc (∑ i ∈ range D ∪ Ico (w - D) w, if digit b i N < b / 2 then 1 else 0)
+        ≤ ∑ _i ∈ range D ∪ Ico (w - D) w, 1 :=
+        Finset.sum_le_sum fun i _ => by split_ifs <;> omega
+    _ = (range D ∪ Ico (w - D) w).card := by simp
+    _ ≤ (range D).card + (Ico (w - D) w).card := Finset.card_union_le _ _
+    _ ≤ 2 * D := by simp only [card_range, Nat.card_Ico]; omega
 
 theorem Sedge_le (b w₂ w₃ D N₁ t : ℕ) : Sedge b w₂ w₃ D N₁ t ≤ 4 * D := by
-  sorry
+  unfold Sedge
+  have h2 := lowcE_le b w₂ D ((N₁ + t) ^ 2)
+  have h3 := lowcE_le b w₃ D ((N₁ + t) ^ 3)
+  omega
 
 end Conj10

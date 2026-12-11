@@ -83,25 +83,25 @@ Milestones (BLUEPRINT-10 §7): T1 `Weyl2`; T2 `Basic`, `Bridge`; T3 `Local`, `Ex
 | `Basic` | `Cong` | def | §6.1 | definition | T2 |
 | `Basic` | `(instance) DecidablePred (Cong b N₁)` | def | §6.1 | definition | T2 |
 | `Basic` | `lowc_succ` | theorem | §6.1 | proved (S0) | T2 (S0 done) |
-| `Basic` | `lowc_le` | theorem | §6.1 | **sorry** | T2 |
-| `Basic` | `Scnt_le` | theorem | §6.1 | **sorry** | T2 |
-| `Basic` | `Sedge_le` | theorem | §6.1 | **sorry** | T2 |
+| `Basic` | `lowc_le` | theorem | §6.1 | proved (T2) | T2 done |
+| `Basic` | `Scnt_le` | theorem | §6.1 | proved (T2) | T2 done |
+| `Basic` | `Sedge_le` | theorem | §6.1 | proved (T2) | T2 done |
 | `Bridge` | `countP_digits` | theorem | §1.3 | proved (S0) | T2 (S0 done) |
-| `Bridge` | `lowHalfCount_eq` | theorem | §1.3 | **sorry** | T2 |
-| `Bridge` | `two_pow_mod_five` | theorem | §1.3 | **sorry** | T2 |
-| `Bridge` | `digitSumOK_iff` | theorem | §1.3 | **sorry** | T2 |
-| `Bridge` | `card_filter_shift` | theorem | §1.3 | **sorry** | T2 |
-| `Bridge` | `len_eq_iff` | theorem | §1.3, §6.2 | **sorry** | T2 |
-| `Bridge` | `sq_lt_iff_six` | theorem | §1.3, §6.2 | **sorry** | T2 |
-| `Bridge` | `le_sq_iff_six` | theorem | §1.3, §6.2 | **sorry** | T2 |
-| `Bridge` | `cube_lt_iff_six` | theorem | §1.3, §6.2 | **sorry** | T2 |
-| `Bridge` | `le_cube_iff_six` | theorem | §1.3, §6.2 | **sorry** | T2 |
-| `Bridge` | `lens_iff_six` | theorem | §1.3, §6.2 | **sorry** | T2 |
+| `Bridge` | `lowHalfCount_eq` | theorem | §1.3 | proved (T2) | T2 done |
+| `Bridge` | `two_pow_mod_five` | theorem | §1.3 | proved (T2) | T2 done |
+| `Bridge` | `digitSumOK_iff` | theorem | §1.3 | proved (T2) | T2 done |
+| `Bridge` | `card_filter_shift` | theorem | §1.3 | proved (T2) | T2 done |
+| `Bridge` | `len_eq_iff` | theorem | §1.3, §6.2 | proved (T2) | T2 done |
+| `Bridge` | `sq_lt_iff_six` | theorem | §1.3, §6.2 | proved (T2) | T2 done |
+| `Bridge` | `le_sq_iff_six` | theorem | §1.3, §6.2 | proved (T2) | T2 done |
+| `Bridge` | `cube_lt_iff_six` | theorem | §1.3, §6.2 | proved (T2) | T2 done |
+| `Bridge` | `le_cube_iff_six` | theorem | §1.3, §6.2 | proved (T2) | T2 done |
+| `Bridge` | `lens_iff_six` | theorem | §1.3, §6.2 | proved (T2) | T2 done |
 | `Bridge` | `lens_arith` | theorem | §6.2 (the `example` of D1 (c)) | proved (S0) | T2 (S0 done) |
-| `Bridge` | `lens_of_sum` | theorem | §1.3, §6.2 | **sorry** | T2 |
-| `Bridge` | `sixth_root_interval` | theorem | §1.3, §6.2 | **sorry** | T2 |
+| `Bridge` | `lens_of_sum` | theorem | §1.3, §6.2 | proved (T2) | T2 done |
+| `Bridge` | `sixth_root_interval` | theorem | §1.3, §6.2 | proved (T2) | T2 done |
 | `Bridge` | `structure_arith` | theorem | §1.3, §6.2 | proved (S0) | T2 (S0 done) |
-| `Bridge` | `I_structure` | theorem | §1.3 | **sorry** | T2 |
+| `Bridge` | `I_structure` | theorem | §1.3 | proved (T2) | T2 done |
 | `Weyl2` | `InvTwo` | def | D3 (§4) | definition | T1 |
 | `Weyl2` | `norm_ee_sub_le` | theorem | §6.3, D3 | proved (T1) | T1 done |
 | `Weyl2` | `distInt_nat_mul_le` | theorem | §6.3, D3 | proved (T1) | T1 done |
@@ -304,6 +304,23 @@ Every statement checked on paper against §1.3, §6.1, §6.2 and D1 before start
 - `sixth_root_interval`: `Nat.find` on `x ≤ n^6` (witness x); monotone by `Nat.pow_le_pow_left`.
 - `I_structure`: D1 (d) as written: N₁, N₂ from `sixth_root_interval (b^u)`, `(b^v)`; M := N₂ − N₁; his `Niceness.mem_lengthRoots`.
 
+
+**T2 result (2026-12-11 23:56 UTC): `Basic` and `Bridge` complete, no `sorry`** (commits `d7443f7`, `ef70a47` in
+`t10-t2`; handed in, integration at `77b8de7` (merge with T3's `Local`), full `lake build` exit 0, 26 `sorry` warnings
+left, none in `Basic`/`Bridge`). All 16 statements proved exactly as written; no statement false, no deviation.
+`#print axioms` of `I_structure`, `lowHalfCount_eq`, `digitSumOK_iff`, `card_filter_shift`, `Scnt_le`, `Sedge_le`:
+`propext`, `Classical.choice`, `Quot.sound` (`two_pow_mod_five`: `propext`, `Quot.sound`).
+- D1 went through as written. `I_structure` = `structure_arith` + `I_structure_aux`, a new helper stating D1 (d) for
+  abstract `w₂ w₃` with the facts of `structure_arith` and `hlen : ∀ n, len² + len³ = b ↔ (len² = w₂ ∧ len³ = w₃)` as
+  hypotheses (keeps `(2*b+3)/5` out of the context); u, v introduced as variables with defining equations.
+- His names used by import, never restated: `Niceness.mem_lengthRoots` (membership in `I b`), `Niceness.len_eq_log`
+  (lengths ≥ 1 in `lens_of_sum`), `Niceness.len`, `Niceness.lowHalfCount`, `Niceness.word`, `Niceness.DigitSumOK`,
+  `Niceness.I`, `Niceness.lengthRoots`. Nothing worked around; `I b` (an `abbrev`) is unfolded by `change`.
+- New public helpers: `lowcE_le` (Basic; hypothesis-free, as NOTES item 2 allowed), `bpow_max_le_iff`,
+  `lt_bpow_min_iff`, `I_structure_aux` (Bridge). No clash with his, `DigitSum` or `WeylTop` names.
+- Pitfalls: `Set.mem_setOf_eq` is deprecated here (`Set.mem_ofPred_eq`); `Finset.card_nbij'` leaves goals with `↑(filter …)`
+  (`coe_filter`); `Nat.le_self_pow (hn : n ≠ 0) m : m ≤ m ^ n` exists; `git pull` needs `--no-rebase` when branches diverge.
+
 ## Requests
 
 None.
@@ -354,6 +371,7 @@ New public helpers in `Compare`: `range_split'`, `disj_split'` (restated private
 
 ## Log
 
+- 2026-12-11 23:57 UTC, T2: `Basic`, `Bridge` complete (16 statements), handed in at `77b8de7`, mirrored.
 - 2026-12-11 23:49 UTC, T5: `Compare` complete (13 statements), handed in at `97aa5db`, mirrored.
 - 2026-12-11 23:36 UTC, S0: package created from `scratch-10` (scratch package untouched), split into the 11 modules
   + `Check.lean`, built green, committed `f2a8ee0`, clone `t10-test` tested, mirrored.

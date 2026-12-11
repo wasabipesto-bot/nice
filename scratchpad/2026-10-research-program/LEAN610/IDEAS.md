@@ -109,3 +109,5 @@
     (`es_chain`), the bound den(α₂) ≤ X^(2−4δ) of Case 2 (the place the written NOTES call the second weakest
     step) becomes the remark that γ₂ = b^(2s)E₂ + 3n₀γ₃/b^s has denominator dividing b^max(μ₂−2s, s) once Q₃
     clears γ₃.
+
+- T2 (conj10), 2026-12-11: D1 needed nothing beyond monotonicity; a general Mathlib-style lemma `b ^ max x y ≤ z ↔ b ^ x ≤ z ∧ b ^ y ≤ z` (and the `min`/`<` dual) for `1 ≤ b` seems absent (proved as `Conj10.bpow_max_le_iff`, `lt_bpow_min_iff`). No simplification of the written proof found beyond what D1 already does.
