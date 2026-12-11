@@ -114,3 +114,8 @@
   `m ≥ d(d − 1)H` (counting the vanishing `i = 0` term; `H(d − 1)²` with D7's count). Not used: statements unchanged.
   (2) Lemma 9.1 is Mathlib's `Nat.count_modEq_card` (`count = M/q + [v % q < M % q]`) plus a fibre sum over
   residues; no case `b = 2` needed.
+- **C5b, 2026-12-11.** (1) Lemma 6.1 (c)'s recurrence needs no "z′ nearest integer" case split on |bη| ≤ 1/2: compare
+  `round(bz)` with `b·round(z)`; if equal, ‖bz‖ = b‖z‖ at once; if not, `1 ≤ |round(bz) − b·round z| ≤ ‖bz‖ + b‖z‖ < (b+1)τ ≤ 1`.
+  (2) Lemma 6.1 (b)'s first half needs no prime factorisation: `den(y) ∣ b^i` and `gcd(b^i, b − 1) = 1` give
+  `gcd(den y, b − 1) = 1`, then `den(y) ∣ den(r)(b − 1)` gives `den(y) ∣ den(r)`. (3) Lemma 5.1 uses `Q ≥ 1` only to drop
+  `Q` from `‖Qℓα‖/(Qℓ)`; the arc radius could be `V_T/Q` at no cost (not used).

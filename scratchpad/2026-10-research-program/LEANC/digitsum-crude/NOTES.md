@@ -618,3 +618,82 @@ Pitfalls met: `Finset.card_eq_sum_card_fiberwise`'s maps-to hypothesis arrives i
 repository a `git pull` that needs a merge commit fails (no committer identity there): pull the integration
 repository into the clone first so the hand-in fast-forwards. I set `pull.rebase false` in both repositories' local
 config (Git now refuses divergent pulls without it).
+
+## Runner C5b (2026-12-11, from 18:30 UTC): `Core/Smooth`, `Core/Transfer`
+
+Clone `~/research/leanc/dc-c5b` on eventeo. Proof plans:
+
+- `xJ_fixed`: `(b − 1) ∣ b^i − 1` (`nat_sub_dvd_pow_sub_pow` / `sub_one_dvd_pow_sub_one` in ℤ), `z = J·(b^i − 1)/(b − 1)`;
+  `field_simp` with `(b : ℚ) − 1 ≠ 0`.
+- `den_sub_xJ_dvd`: `Rat.sub_den_dvd` gives `∣ r.den * (xJ).den`; `(xJ).den ∣ b − 1` since `xJ·(b−1) = J` is an integer
+  (helper: `q * n = z` with `n : ℕ`, `0 < n` ⟹ `q.den ∣ n`).
+- `smooth_den_dvd`: `δ ∣ b^i`, `δ ∣ r.den·(b − 1)`, `Coprime (b^i) (b − 1)` ⟹ `Coprime δ (b − 1)` ⟹ `δ ∣ r.den`.
+- `smooth_stab`: `δ ∣ r.den ≤ b^K` so `δ ≤ b^K`, `hS` ⟹ `δ ∣ b^Λ ∣ b^i`; `q·n` integer when `q.den ∣ n` (`Rat.mul_den_eq_num`).
+- `smooth_unique`: `xJ J' − xJ J = y_J − y_{J'}` has den `∣ b^(i+i')` and `∣ b − 1`: coprime ⟹ den 1 ⟹ `(J' − J)/(b − 1)` an
+  integer with `|J' − J| < b − 1` ⟹ `J = J'`.
+- `not_smooth_dist`: `x = b^i·y`, `x·(r.den(b−1))` an integer; `x` not an integer (else `y.den ∣ b^i`); `distInt_rat_ge`.
+- `dist_mul_step`: `z = n + η`, `|η| < τ`; `round(bz) ≠ bn` would give `‖bz‖ ≥ 1 − b|η| > τ`; so `‖bz‖ = |bη| = b‖z‖`.
+- `not_smooth_recur`: by contradiction all `K + 2` values `< τ`; `dist_mul_step` iterated gives `‖b^(i₀+K+1)y‖ =
+  b^(K+1)‖b^(i₀)y‖ ≥ b^(K+1)/(b^K(b − 1)) > 1/2`.
+- `stabIndex_log` (D5): induction on `n`: `δ ∣ b^i ∧ δ < 2^n ⟹ δ ∣ b^n` via `γ = gcd δ b ≥ 2`; then `b^K < 2^(K(log₂b+1))`
+  for `K ≥ 1` (`Nat.lt_pow_succ_log_self`), `K = 0` directly.
+- `transfer`: `γ i := α·(taylor m₁ P).coeff i`; `weyl d γ M = M·Zc` (`taylor_eval`, `eval_eq_sum_range`, `natDegree_taylor`,
+  `Int.toNat_of_nonneg`); `hA` at `δ = 1/T` gives `Q`; `r := round(Qℓα)/(Qℓ)`, `r.den ∣ Qℓ`; `|α − r| = ‖Qℓα‖/(Qℓ)`;
+  `PD.size` ⟹ `1/(ℓM^d) ≤ 2b^κ₀/b^w`.
+
+## Runner C6 (2026-12-11, from 18:30 UTC): `Crude/Params`, `Crude/Main` (C6, C7, C8)
+
+Clone `~/research/leanc/dc-c6` on eventeo.
+
+**Job 1 (director's decision 4): the hypothesis list of `crude_coreHyp` / `crude_Eadd` fits; no mismatch.**
+`crude_C` supplies `hd`, `hb1`, `hb2` verbatim; `A := max 1 (Nat.clog b w)` gives `1 ≤ A` and `w ≤ b^A`
+(`Nat.le_pow_clog`, `pow_le_pow_right₀`); `crW ≤ D² ≤ 10¹²D² ≤ w` (§5.3 last line) gives `hw`. Every field of
+`CoreHyp` depends only on `d, b, a', A` except `hw : 2D ≤ w` (from `2D ≤ crW ≤ w`); `crude_Eadd` uses `hwA` for
+term (i) and `crW ≤ w` for terms (ii), (iii). `core_B`/`core_rel` need exactly `CoreHyp … (Dcr d b a' A) (expA d)
+(expE d) (expC d) (expF d) a' 1 …` with `InvTop d (expA d) …` (`WeylTop.invTop d`) and `PolyData b w d a' 1 P m₁ m`
+(`polyData_C`): the instance's arguments are the ones `crude_C` uses (`D = Dcr d b a' A`, κ₀ = 1). Statement kept.
+
+Proof plans:
+- `crude_threshold`: n := ⌊log₂ b⌋ ≥ E := 2g·t, t := 2k + 3, k := ⌈log₂ g⌉ ≥ 4 (g ≥ 10 > 2³); claim
+  (n+5)^(2g) ≤ 2^n for n ≥ E by `Nat.le_induction`. Base: E + 5 = 4gk + 6g + 5 ≤ 3·4^k ≤ 2^t (g ≤ 2^k, 4k ≤ 2^k);
+  step: (μ+1)^K·(μ−K) ≤ μ^(K+1) for K ≤ μ (induction on K), with K = 2g, μ = n + 5 ≥ 4g. Then b ≥ 2^n.
+- `log_le_G`: b < 2^(n+1) ⇒ log b < (n+1)·log 2 ≤ n + 1.
+- `crude_coreHyp`: §5.3 field by field; facts: g ≥ 10, f ≥ e ≥ 2 (`expo_props`, `expE_ge_two`), 2^(2a+c+4) ≤ b,
+  b < 2^L₂, A + 3 ≤ m₁, a' + 1 ≤ m₁. `hp`/`hs` by `Nat.clog_le_iff_le_pow`; `hLam` = `stabIndex_log`;
+  `hsmall` by `G_pow_le` (k = 2, T(j+1) = (b^m₁·2^(j+1))², so G^n ≤ b^m₁·2^(j+1) by `pow_le_pow_left` inverse),
+  G^(p+s) ≤ G^(2a'+4)·G^n, G^(2a'+4) ≤ b^(a'+1) (crude_threshold), geometric sum Σ 2^(−j) ≤ 2.
+- `crude_Eadd`: p₀ + s₀ ≤ 2g(m₁ + a' + 1) ⇒ G^(p₀+s₀) ≤ b^(m₁+a'+1); the three terms ≤ b^(−2m₁) each (π ≤ 4;
+  N′/(K₁+2) ≥ 34L₂m₁ and (24/25)^17 ≤ 1/2, 2^L₂ > b; N′ ≥ K₁ + 2 + 2m₁); 8b + 6 ≤ b².
+- `crude_C` (§5.4): `polyData_C`, `count_eq`; `crude_coreHyp`, `crude_Eadd`; `U_flat` at N = w − 2D (window from
+  25X² ≤ b²w in ℝ, R ≥ 0.9√w, √w ≥ 10⁶D; 8bN ≤ 2^(N/2) from 4j + 1 ≤ 2^j); U_w(s) ≥ Lo by `U_conv`+`sum_U`
+  (as in `core_B`); (b−1)ν ≥ 1/2 from `nu_bracket` and m ≥ b² (`PD.size`, w ≥ D ≥ a' + 2d + 2); `core_rel` with
+  mlow = 1/(96bR), Eadd = 1/b^(A+2); η-clause from `nu_bracket`; zero case from `RP_zero`.
+- `crude_C_tendsto` (§5.5): D ≤ c₁(clog₂ w + c₂); k⁴/2^k → 0; P(m) ≥ ℓm^d/2 → ∞.
+
+### C5b result (18:41 UTC): complete, no `sorry` in `Smooth` or `Transfer`; `DigitSumCore` has no `sorry`
+
+Commits in `dc-c5b`: `f52b893` (Smooth, all nine), `9111db9` (Transfer); handed in after each module under the lock;
+integration at `9111db9`, full `nice -n 10 lake build` exit 0, `sorry` warnings only in `Params` (4) and `Main` (2);
+`grep -rn sorry DigitSumCore/ | wc -l` = 0. Every statement proved exactly as C0 compiled it: **no deviation, no request**.
+
+| module | name | status |
+|---|---|---|
+| Core.Smooth | `xJ_fixed`, `den_sub_xJ_dvd`, `smooth_den_dvd`, `smooth_stab`, `smooth_unique` | proved |
+| Core.Smooth | `not_smooth_dist`, `dist_mul_step`, `not_smooth_recur`, `stabIndex_log` | proved |
+| Core.Transfer | `transfer` | proved |
+
+**D5 went through as written** (induction on `n` with `γ = gcd(δ, b) ≥ 2`, then `b^K < 2^(K(log₂b + 1))` for `K ≥ 1`;
+`K = 0` separately, where `b^K < 2^0` fails but `δ ≤ 1` forces `δ = 1`). Lemma 5.1 as in §3.7.
+
+Auxiliary lemmas (public in `Smooth`, namespace `DigitSum`): `den_dvd_of_mul_eq` (`q·n = z`, `0 < n` ⟹ `q.den ∣ n`, via
+`Rat.den_dvd` + `Rat.divInt_eq_div`), `mul_int_of_den_dvd` (converse, `Rat.mul_den_eq_num`), `coprime_pow_sub_one`
+(`Coprime (b^i) (b − 1)`, `Nat.coprime_self_sub_right`), `xJ_mul` (`xJ·(b − 1) = J`), `dvd_pow_of_lt_two_pow` (D5's
+induction). Private in `Transfer`: `den_le_of_mul_eq` (a copy of the first, since `Transfer` does not import `Smooth`),
+`pval_eq_sum` (the values as `Σ_{i ≤ d} (taylor m₁ P).coeff i · t^i`).
+
+Pitfalls met: `Polynomial.leadingCoeff_taylor` takes `r f` **explicitly** (`leadingCoeff_taylor m₁ P`; without them
+"typeclass instance problem is stuck"); a `(J' : ℤ)` inside a rational expression leaves `↑↑J'` that `ring` does not
+identify with `↑J'` (state it over ℚ and `exact_mod_cast` down). `distInt x = |x − round x|` is `rfl` (useful for
+`dist_mul_step` and `transfer`).
+
+Next for the core: nothing. The package's remaining `sorry`s are C6's (`Params`) and C7/C8's (`Main`).
