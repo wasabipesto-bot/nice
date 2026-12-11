@@ -551,6 +551,78 @@ def check11():
           + f"   (1-1/e = {1 - 1 / math.e:.4f})")
 
 
+# ---------------------------------------------------------------- §12 toy exponential sums
+def expsum(b, s, T, pos, fq, n0):
+    """|sum_{x < b^T} e(phase(fq, n0 + x b^s))| / b^T, phases reduced exactly modulo 1"""
+    X = b ** T
+    D = b ** (max(t for _, t in pos) + 1)
+    S = 0
+    for x in range(X):
+        n = n0 + x * b ** s
+        num = sum(h * n ** e * (D // b ** (t + 1)) for (e, t), h in zip(pos, fq)) % D
+        S += cmath.exp(2j * math.pi * num / D)
+    return abs(S) / X
+
+
+def check12():
+    """Toy scale only (the theorem's constants start at b = 2^100).  (a) Random frequency vectors with no
+    small Q clearing γ3, γ2 (and γ1 when the level is below 2s+λ) have small sums: the direction used
+    (es_chain / es_res).  (b) A planted resonance (two positions of the same height in [s+λ, 2s), n0 with
+    2 h2 + 3 n0 h3 = 0 mod b^(λ+1)) gives |S| = X and satisfies Res with c = 2, Q = 1."""
+    worst = 0.0
+    cnt_none = cnt_q = 0
+    for (b, s, l, T) in ((6, 1, 1, 4), (10, 1, 1, 3), (4, 2, 1, 5)):
+        for _ in range(120):
+            j = random.randrange(1, 4)
+            pos = set()
+            while len(pos) < j:
+                e = random.choice([2, 3])
+                pos.add((e, random.randrange(s + l, e * (s + T) - 1)))
+            pos = sorted(pos)
+            fq = []
+            for _p in pos:
+                h = random.choice([-5, -3, -2, -1, 1, 2, 3, 5, 7])
+                while h % b == 0:
+                    h += 1
+                fq.append(h)
+            n0 = random.randrange(b ** (s + T), 2 * b ** (s + T))
+            while gcd(n0, b) != 1:
+                n0 += 1
+            E2 = sum(Fr(h, b ** (t + 1)) for (e, t), h in zip(pos, fq) if e == 2)
+            E3 = sum(Fr(h, b ** (t + 1)) for (e, t), h in zip(pos, fq) if e == 3)
+            g3 = b ** (3 * s) * E3
+            g2 = b ** (2 * s) * (E2 + 3 * n0 * E3)
+            g1 = b ** s * (2 * n0 * E2 + 3 * n0 * n0 * E3)
+            mu = max(t + 1 for (e, t) in pos)
+            Q = None
+            for q in range(1, 61):
+                if frac_is_int(q * g3) and frac_is_int(q * g2) and (mu >= 2 * s + l or frac_is_int(q * g1)):
+                    Q = q
+                    break
+            if Q is None:
+                r = expsum(b, s, T, pos, fq, n0)
+                worst = max(worst, r)
+                cnt_none += 1
+            else:
+                cnt_q += 1
+    assert worst <= 0.25, worst
+    # (b) planted resonance
+    b, s, l, T = 10, 2, 1, 4
+    t = s + l
+    h2, h3 = 7, 2                                   # b = 10 is even and n0 is odd, so h3 must be even
+    rs = [r for r in range(b ** (l + 1)) if gcd(r, b) == 1 and (2 * h2 + 3 * r * h3) % b ** (l + 1) == 0]
+    assert rs
+    n0 = rs[0] + 3 * b ** (s + T)
+    assert gcd(n0, b) == 1 and (2 * h2 + 3 * n0 * h3) % b ** (l + 1) == 0
+    pos, fq = [(2, t), (3, t)], [h2, h3]
+    r = expsum(b, s, T, pos, fq, n0)
+    assert abs(r - 1) < 1e-9
+    A, B = h2, h3                                   # level = t + 1, numE 2 = h2, numE 3 = h3
+    assert (1 * (2 * A + (n0 % b ** l) * 3 * B)) % b ** l == 0      # Res with c = 2, Q = 1
+    print(f"[info] §12 toy exponential sums: {cnt_none} random vectors with no clearing Q <= 60: max |S|/X = "
+          f"{worst:.3f} ({cnt_q} others not summed); planted resonance: |S|/X = {r:.6f}, Res holds")
+
+
 if __name__ == "__main__":
     check1()
     check2()
@@ -563,4 +635,5 @@ if __name__ == "__main__":
     check9()
     check10()
     check11()
+    check12()
     print("ALL CHECKS PASSED")

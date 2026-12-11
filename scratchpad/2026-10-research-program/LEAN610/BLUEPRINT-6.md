@@ -390,6 +390,15 @@ make the *top* frequency of each power small, so that gcd(N_e, b^∞) is control
 is used about a frequency vector of non-zero weight is (F5): its non-zero frequencies are not divisible by b.
 D4 shows that this is enough. ([bc §4]: (F0)–(F6) numerically for b ∈ {2,…,12}, t ≤ 2.)
 
+**Why not the core's product formula.** `DigitSum.digitProd_inversion` expands a product over *all* digits
+i < w of one number with a single frequency h < b^w. It could express a joint event of one power (f_i = the
+indicator at the chosen positions, 1 elsewhere), but the event here involves two numbers (n², n³), the proof
+needs one frequency per chosen position with its own weight (for the ℓ¹ bound and for (F5)), and centred
+frequencies (for 1/(2|h|)). The per-digit expansion (F1) costs 40 lines and gives all three directly. From
+the core only the orthogonality `sum_ee_div`, the geometric sum `norm_geom_ee_le` and the `distInt` lemmas are
+used; from `WeylTop` only `invTop` (d = 2, 3), `expo_table`, `linear_sum_bound` and `Basic.lean` (van der Corput
+and the Vinogradov-type lemma are used only inside `invTop`).
+
 ### D4. A free prefix; resonances are congruences on the prefix; the prefix is chosen by averaging (replaces PROOF §5, §6 and Lemma 2.4)
 
 Setting: b ≥ 2^100; natural numbers s, T, λ with 1 ≤ λ, s + λ + κ ≤ T (κ = 365); X = b^T; n₀ a natural number
@@ -427,7 +436,9 @@ b^(μ−s) | Q·n₀·(2𝐀 + 3n₀𝐁), and since gcd(n₀, b) = 1, b^(μ−s
 b^λ | Q·(2·𝐀 + 3n₀·𝐁): Res(𝐡, n₀) with c = 2. ∎
 
 (The proposition uses neither the injectivity of pos nor anything about a. [bc §6] checks D4.1, D4.2 and the
-two implications on 3,800 random vectors, including composite b.)
+two implications on 3,800 random vectors, including composite b. [bc §12], at toy scale only (b ∈ {4, 6, 10},
+X ≤ 1296): 331 random frequency vectors for which no Q ≤ 60 clears the denominators all have |S| ≤ 0.08·X, and
+a planted resonance has |S| = X and satisfies Res with c = 2, Q = 1.)
 
 **Lemma D4.5 (`numE_not_dvd`).** If pos is injective, 𝐡 ∈ Freq, 𝐡 ≠ 0 and Wt(𝐡) ≠ 0, then b ∤ 𝐀 or b ∤ 𝐁.
 

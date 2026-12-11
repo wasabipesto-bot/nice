@@ -282,6 +282,28 @@ Every statement checked on paper against D4/D2.1 before starting: all true as st
   `sum_mul_sum`, `sum_product`); `sum_filter` → `Σ_{t<M} [Cong]·…`; `cong_char`; exchange (`sum_comm`, `mul_sum`),
   `M · M⁻¹ = 1`, `ee_add` to merge the three phases.
 
+## T2 (`Basic`, `Bridge`): proof plan (runner T2, 2026-12-11 23:50 UTC; clone `t10-t2`)
+
+Every statement checked on paper against §1.3, §6.1, §6.2 and D1 before starting: true as stated (riskiest: `I_structure`
+`hN`/`s2`/`s3`; D1 (d) argument rechecked, no off-by-one found).
+
+`Basic`:
+- `lowc_le`: `Finset.sum_le_card_nsmul` (each summand ≤ 1), `card_range`.
+- `Scnt_le`: `lowc_le` twice, `hw`.
+- `Sedge_le`: helper `lowcE_le : lowcE b w D N ≤ 2 * D` (summands ≤ 1, `card_union_le`, `Nat.card_Ico`, `w - (w - D) ≤ D`).
+
+`Bridge`:
+- `lowHalfCount_eq`: unfold `Niceness.lowHalfCount`, `Niceness.word`; `List.countP_append`; `countP_digits` twice; `h2`, `h3`.
+- `two_pow_mod_five`: k = 4q + r; `2^(4q+r) % 5 = 2^r % 5` by induction on q (`pow_add`, `pow_mul`, `Nat.mul_mod`); r ∈ {1,2,3}.
+- `digitSumOK_iff`: b = 2c; `b*(b-1)/2 = c*(b-1)`; `Nat.ModEq`, `Nat.modEq_zero_iff_dvd`.
+- `card_filter_shift`: `Finset.card_nbij'` (t ↦ N₁ + t, n ↦ n − N₁).
+- `len_eq_iff`: `Nat.digits_length_le_iff`, `Nat.lt_digits_length_iff`, `omega`.
+- `sq_lt_iff_six` … `le_cube_iff_six`: `n^6 = (n^2)^3`, `b^(3w) = (b^w)^3` (`pow_mul`), `Nat.pow_lt_pow_iff_left`/`Nat.pow_le_pow_iff_left`.
+- `lens_iff_six`: `len_eq_iff` twice + the four; `b^max ≤ y ↔ …` via `max_def` cases and `Nat.pow_le_pow_right`.
+- `lens_of_sum`: n ≠ 0 (else lengths 0); ℓ₂, ℓ₃ ≥ 1; bounds by `len_eq_iff`, cross to sixth powers; `Nat.pow_lt_pow_iff_right`; `lens_arith`.
+- `sixth_root_interval`: `Nat.find` on `x ≤ n^6` (witness x); monotone by `Nat.pow_le_pow_left`.
+- `I_structure`: D1 (d) as written: N₁, N₂ from `sixth_root_interval (b^u)`, `(b^v)`; M := N₂ − N₁; his `Niceness.mem_lengthRoots`.
+
 ## Requests
 
 None.

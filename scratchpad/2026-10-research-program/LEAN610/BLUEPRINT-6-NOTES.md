@@ -86,6 +86,8 @@ copies of the `sorry` statements of `Defs.lean`/`Defs2.lean`; the skeleton leg s
   the least admissible base ≥ B is 2^100 + 1.
 - 23:30–23:48 UTC blueprint §2–§7 and Appendix A written; `Defs2`, `Try1`, `Try2` compiled.
 - 23:50 UTC `IDEAS.md` appended (blueprint 6).
+- 23:51 UTC check script extended by §12 (toy exponential sums; a planted resonance needs an even h₃ when b is
+  even, because n₀ is odd) and rerun: 10 `[ok]`, 2 `[info]`, 5 s.
 
 ## 5. For a successor
 
