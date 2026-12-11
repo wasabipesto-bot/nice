@@ -153,3 +153,12 @@
 - Lemma 7.4 (c) 6 needs far less than log_b(2π) ≤ 0.05: τ₁ ≤ a′ + 1 and log_b(2π) ≤ 1 suffice (K₁ ≥ a′ + 1).
 - Lemma 7.4 (c) 3 is not used by the formalisation (the core's `G_pow_le` does its work); it was proved anyway, by
   multiplying the two clog bounds in ℕ (b^{p−1}·b^{s−1} < 2Q²·4V ≤ b^{1+2a′+κ₀}T^g) and taking one logarithm.
+
+## Runner X3, 2026-12-11 (Theorem B, §9.3–§9.4)
+
+- §9.3 needs neither D ≥ 60 nor b²/(b² − 1) ≤ 1 + 10⁻¹³¹: with only D ≥ 1 (so w ≥ 10⁶, w/N ≤ 1/0.99999) and
+  b² ≥ 10⁵, one exponent κ = 0.6535 bounds both u (at N = w − 2D) and u_w (at N = w): 6·0.1089/0.99999² ≤ 0.6535.
+  Then ε_U·e^u ≤ 0.2101·w^{−1/3} directly (w^{0.6535}/w = w^{−0.3465} ≤ w^{−1/3}), with no evaluation at 3.6·10⁹;
+  ν₊ ≤ 12.001λ, ν₋ ≤ 12.008λ, denominator ≥ 0.98589, and 25, 0.43 still follow with room (24.16/0.9859 ≤ 24.51).
+- §9.4: "(w − κ₀ − a′)/d ≥ 6·10⁶" is more than needed; M ≥ b² follows in ℕ from w ≥ a′ + κ₀ + 2d + 2 alone (as the
+  crude `m_large`), and gives η_I ≤ 1/b ≤ 10⁻³. The bound 0.21/w ≤ 0.01·w^{−0.6535} needs only w ≥ 10⁶.

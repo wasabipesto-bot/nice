@@ -74,7 +74,13 @@ noncomputable def height (P : ℤ[X]) : ℕ := max 1 ((range P.natDegree).sup fu
 
 /-- what `height` is (F5) -/
 theorem height_spec (P : ℤ[X]) :
-    1 ≤ height P ∧ ∀ i < P.natDegree, |P.coeff i| ≤ (height P : ℤ) := sorry
+    1 ≤ height P ∧ ∀ i < P.natDegree, |P.coeff i| ≤ (height P : ℤ) := by
+  refine ⟨le_max_left _ _, fun i hi => ?_⟩
+  have h1 : (P.coeff i).natAbs ≤ (range P.natDegree).sup fun i => (P.coeff i).natAbs :=
+    Finset.le_sup (f := fun i => (P.coeff i).natAbs) (Finset.mem_range.mpr hi)
+  have h2 : (P.coeff i).natAbs ≤ height P := h1.trans (le_max_right _ _)
+  rw [Int.abs_eq_natAbs]
+  exact_mod_cast h2
 
 /-- the hypotheses of Theorem B (PROOF §0.3) -/
 structure HypB (d b a' κ₀ w M : ℕ) (A : ℝ) (P : ℤ[X]) (m₁ : ℤ) : Prop where

@@ -472,3 +472,66 @@ does not exist (use `Real.le_log_iff_exp_le (hy : 0 < y)`); `Nat.factorization_e
 
 **Next for X2: nothing.** X3 may use `item4`, `item5`, `item8` (N ≥ 64, D ≥ K₁ + K₂ + 2), `standing` (b ≥ 2^151)
 for §9.3 (director's decision 1 allows `Edge` to import `Params`).
+
+
+## Runner X4 (from 2026-12-11 19:45 UTC): `height_spec`, `Range`, `TheoremC`
+
+Clone `~/research/leanc/dx-x4` (eventeo). Uses `theoremB_iii` as X3's skeleton states it (sorry until X3 hands in).
+
+### Proof plan (written before proving)
+
+- `height_spec`: `le_max_left`; `|coeff i| = natAbs` (`Int.abs_eq_natAbs`), `Finset.le_sup` on `range natDegree`,
+  `le_max_right`, cast.
+- `last_term_le`: if `log_b w ≤ 1` then `A = 1`, `w ≤ b`, and the claim is `w^{1.2} ≤ b^{1.2}` after moving powers
+  (`Real.rpow_add`, `Real.rpow_le_rpow`); else `A = log_b w`, `b^{−1.2A} = w^{−1.2}` (`Real.rpow_logb`,
+  `Real.rpow_mul`), equality.
+- `range_alpha` (§10.2, with cruder intermediate constants, allowed by §6.1): x := ln w ≥ ln b > 151 (`standing`);
+  A = log_b w ≤ x/151; a′, L = log₂ b, λ_b ≤ x/ln 2 ≤ 1.4427x (`Real.log_two_gt_d9`, `lam_le_logb`); e ≤ g/2, f ≤ g
+  (gE = 2e + f), and g ≤ x/3 from (K) (3g·ln(ln b + 4) ≤ ln b, ln(ln b + 4) ≥ 1) — cruder than the written g ≤ x/15.
+  Then m₀ ≤ 0.2x, K₁ ≤ 0.08x², K₂ ≤ 0.07x², D ≤ 0.12x³, Y ≤ 0.2x, ⌈c_ρL⌉ ≤ 5x², W_low ≤ x⁴ ≤ x⁵/120 ≤ e^x = w
+  (`Real.pow_div_factorial_le_exp`); C + 1 ≤ x, 1000·(C+1)·D ≤ 120x⁴ ≤ (x/2)^10/10! ≤ e^{x/2} = √w (x⁶ ≥ 151⁶).
+  Helper lemmas `m₀_le`, `D_le_real` (D ≤ λK₁ + K₂ + a′ + 2.2A + m₀/3 + 6, any b ≥ 2) shared with `theoremC_tendsto`.
+- `theoremC'`: through an internal `theoremC_of_range` taking `hcase : (b ≤ w ∧ a′ ≤ log₂ w) ∨ (β)`, modelled on
+  `crude_C`: `polyData_C`, `count_eq`, `nu_bracket` (η), `RP_zero` (zero case); main case: `HypB` with κ₀ = 1 and
+  A = max(1, log_b w) (case α: A = log_b w, b^A = w, `range_alpha`; case β: A = 1), `theoremB_iii`, `last_term_le`.
+  `theoremC_large` the same with a′ ≤ log₂ w from 2^{a′} ≤ w.
+- `theoremC_tendsto`: for w ≥ 1, ln w ≤ 10·w^{0.1} (`Real.log_le_rpow_div`), D ≤ c₀ + c₁·ln w (fixed b, a′, d), so
+  the bound is ≤ K·w^{−0.0465}; `tendsto_rpow_neg_atTop` gives W₀; m large gives w ≥ max(b, W₀) as in
+  `crude_C_tendsto` (H := 1 + Σ|γ_i|, `poly_size`, `Nat.lt_digits_length_iff`), and (b − 1)/m ≤ ε.
+- `theoremC_gaussian` (extra, last): `U_gaussian` at N = w, `epsU_le`, E := e^{−y²/(2σ²)} ≥ w^{−0.6534001} since
+  y² ≤ 0.1089·ln w·b²w and b²/(b² − 1) ≤ 1 + 10⁻⁷ (b ≥ 2^151); r′ := (σ√(2π)U − E)/E.
+
+### X3 result (2026-12-11 20:04 UTC): complete, no `sorry` in `Edge`, `TheoremB`
+
+Integration repository at `559283a`, full `lake build` exit 0 under the lock; `lake env lean Check.lean`: the three
+standard axioms for `theoremB_i`, `theoremB_ii`, `theoremB_iii`, `theoremB_bracket` (and `theoremC`). Every statement
+kept exactly as X0 compiled it (`git diff 20c50de` on the two files removes only `sorry` lines). `Edge` imports
+`Params` (director's decision 1). Uses X2's `K_of_B0`, `item4`, `item5`, `item8`, `exact_coreHyp`, `Eadd_le` as stated.
+
+| module | statement | status | how |
+|---|---|---|---|
+| Edge | `edge_pair` | proved | `U_gaussian` at N = w − 2D, x = s − v; y = y₀ + (X − v), `nlinarith` for the two bounds on y²; Lo > 0 from hpos·e^{−u}; ratio by `div_div_div_cancel_right₀`, `div_eq_div_iff`, `linear_combination` with e^{−u}e^u = 1 |
+| Edge | `epsB_le` | proved | helpers below; D ≥ 4 by `simp only [params]; omega`; 2D ≤ w (`item4`), N ≥ 64 (`item8`), b ≥ 2^151 (`K_of_B0`) |
+| TheoremB | `theoremB_i` | proved | `core_B` + `edge_pair` + `Eadd_le` |
+| TheoremB | `theoremB_ii` | proved (X0: = `epsB_le`) | – |
+| TheoremB | `theoremB_bracket` | proved | `nu_bracket` (M ≥ 1 from `PD.size`); N32 by (b^E)^d = b^{w−κ₀−a'} ≤ 2M^d ≤ (2M)^d, `pow_le_pow_iff_left₀` |
+| TheoremB | `main_lower` | proved | `M_ge_sq`, `nu_bracket` ⟹ (b−1)ν ≥ 0.999; `U_gaussian` at N = w, `u_le`, `epsU_le`, `S_le`; w^(−1.1535) = w^(−0.6535)·(√w)⁻¹ |
+| TheoremB | `theoremB_iii` | proved | `RP_zero`; `core_rel` with mlow = 1.36b⁻¹w^(−1.1535), `eadd_ratio`, `err_le_half` |
+
+New internal lemmas: Edge `u_le` (abstract u ≤ 0.6535·L), `rpow_third_le` (w ≥ 10⁶ ⟹ w^(−1/3) ≤ 1/100),
+`exp_le_mul_third` (e^u ≤ w·w^(−1/3)), `nuP_bound` (ν₊ ≤ 12.001λ), `nuX_bound` (X²/(2σ²) ≤ 0.007λ), `quot_bound` (the
+quotient and hpos); TheoremB `S_le` (σ_N√(2π) ≤ 0.7237·b√N, copied from `T2_le`'s `hS`), `w_ge_sq` (λ ≤ 10⁻³ ⟹
+w ≥ 10⁶D², √w ≥ 1000D), `M_ge_sq` (M ≥ b², as the crude `m_large`), `err_le_half`, `eadd_ratio`.
+
+**Constants:** §9.3 and §9.4 close with the written final constants (25, 0.43, 1.36, 1.48, b^{−1/2}); intermediates
+cruder, as §6.1 allows: D ≥ 1 (not 60), w/N ≤ 1/0.99999, b² − 1 ≥ 0.99999b², one exponent 0.6535 for u and u_w
+(written 0.6534001), ν₊ ≤ 12.001λ, ν₋ ≤ 12.008λ, ε_Ue^u ≤ 0.2101w^{−1/3}, denominator ≥ 0.98589. No deviation, no request.
+
+**Pitfalls met:** `maxHeartbeats` counts the whole declaration: long proofs with many `nlinarith` calls in a big
+context time out at `whnf` on the declaration line; move numerical steps into small lemmas over abstract reals, use
+`linarith only [...]`/`nlinarith only [...]`; `(2:ℝ)^151 ≤ b` in context makes `nlinarith` hit max recursion depth
+(derive `1000 ≤ b`, then `clear`); `exact_mod_cast` fails through a `set W := (w:ℝ)` (rewrite `hWdef` back first);
+`item5` needs `(a' := a')` (a' does not occur in its conclusion's head); `gcongr` on `x·(W/N)·q ≤ x·(1/c)·q` splits
+W/N ≤ 1/c into W ≤ 1 (prove the quotient separately).
+
+**Next:** X4 (`Range`, `TheoremC`) and X5 (`Numbers`) per §7; nothing of X3 is open.
