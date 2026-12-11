@@ -1,0 +1,68 @@
+# LEANC: Lean proofs of the digit-sum theorem (opened 2026-12-11 15:57 UTC)
+
+**Authority (the user, 2026-12-11, verbatim in `DECIDED.md`):** "Please proceed with the three items you outlined:
+Theorem A, followed by C with cruder numbers, then another package with C as-written. […] Work on this continually
+until all three are complete. You may use a Fable subagent if you think it would be beneficial".
+
+**The mathematics** is `DAN12/C10U/PROOF.md` (one self-contained written proof; Theorems A, B, C). Its section
+numbers are used below.
+
+## The three packages (Lean v4.36.0, Mathlib v4.36.0: the versions cached on eventeo)
+
+| package | directory | main statements | depends on |
+|---|---|---|---|
+| **A** `WeylTop` | `LEANC/weyl-top/` | Theorem A (§0.2, §1): the exponents by the recursion, the inverse theorem for the top coefficient, the closed forms, the table for d ≤ 6, the four properties for d ≥ 2 | Mathlib |
+| **C-crude** `DigitSumCrude` | `LEANC/digitsum-crude/` | a generic form of Theorems B and C with abstract constants and a list of hypotheses on them (library `DigitSumCore`), and Theorem C with constants chosen for ease (`LEANC/BLUEPRINT.md` says which) | Mathlib, A |
+| **C-exact** `DigitSumExact` | `LEANC/digitsum-exact/` | Theorems B and C exactly as written (§0.3, §0.4), the thresholds and tables of §11 | Mathlib, A, C-crude's core |
+
+The generic core is what makes the third package cheap: the written proof already isolates its numerical
+inequalities (Lemma 7.4 and the computations of §8, §9.3, §10.2); the core proves the theorem from them as
+hypotheses, the crude package discharges them with easy constants, the exact package with the written ones.
+If the blueprint shows this split does not work, it says so and proposes another.
+
+## Definition of done (each package)
+
+1. A Lake package with the main statements above, stated as in the written proof (the crude package: as in the
+   blueprint), on the pinned versions.
+2. `lake build` from a clean checkout succeeds; no `sorry`, no `admit`, no new `axiom`, no `native_decide`, no
+   `unsafe`, no `implemented_by`/`extern`; `#print axioms` of every main theorem shows only `propext`,
+   `Classical.choice`, `Quot.sound`.
+3. A fresh agent that did not write the proof rebuilds it from the mirrored sources on another checkout,
+   confirms item 2 by its own commands, and audits the statements: does each Lean statement say what the written
+   theorem says (quantifiers, ranges, the meaning of every defined term), with nothing weakened or vacuous?
+4. A README in the package: how to build, the outline against the written proof, the constants, what differs
+   from the written proof and why.
+5. The sources are mirrored in the directory above (no build products), which the fork's public branch
+   carries; `DAN12/FOR-DAN.md`, the Claude doc and `DECISIONS.md` say what is now proved in Lean.
+
+## How it runs
+
+- **Where:** eventeo (`ssh -o BatchMode=yes claude@eventeo`; 15 GB, 6 slow cores; no sudo; only `/home/claude`);
+  toolchain under `~/.elan`; work under `~/research/leanc/`; hold file `~/research/keep-up.leanc` while the
+  program runs. Builds under `nice -n 10`. At most two formalisers build at the same time.
+- **Relay:** a formaliser works until about two thirds of its context is used, updates the package's `NOTES.md`
+  (every lemma's statement and status, Mathlib names and pitfalls, what to do next), the milestone table below
+  and the mirror, and hands back. I verify the hand-back (the build's last lines, the count of `sorry`s, the
+  axioms) myself, then start the next runner. A two-hourly task in this session restarts what has stopped.
+- **Models:** Opus for formalisers; Fable for the blueprint and for a lemma that has stopped two runners.
+- **Opportunities:** every brief asks the runner to note, without pursuing them, simplifications, sharper
+  constants, generalisations and lemmas of general use that it sees; collected in `LEANC/IDEAS.md`.
+- **Rules:** no pushes to any git remote from eventeo; no contact with any service other than the Lean and
+  Mathlib download hosts and GitHub; nothing is offered to any outside project (that would be the user's
+  decision); times from `date -u`.
+
+## Milestones and state
+
+| id | content | state |
+|---|---|---|
+| A0 | package, the exponents, every lemma of §1 stated with `sorry`, builds | |
+| A1 | Lemmas 1.1–1.4 (Dirichlet from Mathlib, the Vinogradov-type lemma, van der Corput, differencing) | |
+| A2 | the induction step, the small-M case, Theorem A | |
+| A3 | Lemma 1.5: closed forms, table, the four properties; README; mirror | |
+| A4 | independent rebuild and statement audit | |
+| B0 | `LEANC/BLUEPRINT.md`: the generic theorem, the crude constants, the module layout, every lemma's statement | |
+| C1… | set by the blueprint | |
+
+## Log (newest first)
+
+- 2026-12-11 15:57 UTC: opened; brief for A (`BRIEF-A.md`), brief for the blueprint (`BRIEF-BLUEPRINT.md`).

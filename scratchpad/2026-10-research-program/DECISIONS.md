@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-11 15:43 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-11 16:04 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -43,6 +43,10 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
 - **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
+- **New 2026-12-11, evening: the Lean formalisation runs** (your order: Theorem A, then Theorem C with cruder numbers,
+  then Theorems B and C as written; `LEANC/README.md`). **And a date:** the market on the twelve conjectures
+  resolves unresolved answers NO at the end of 2026; four of them are answered in the unpublished document for
+  its author (item 11).
 - **New 2026-12-11, afternoon: the whole proof is one self-contained document**, `DAN12/C10U/PROOF.md` (15,400 words),
   written at your word and read four ways (mine, two independent agents who could open only that file, an outside
   referee): no mathematical error and no gap found. It is what a human expert or a formaliser would be given
@@ -187,6 +191,18 @@ only M4 account in his sample is mayalaran. If a production client ran there whi
 since 2026-11-26), my tests are a likely cause [not verified; no client runs there now]. Say so if you want
 my runs there scheduled around it.
 
+**Added 2026-12-11 16:04 UTC: his market sets a date.** From the Manifold comments you asked me to read
+(`../2026-12-manifold/DIGEST.md`, kept out of the public branch): the market on the twelve conjectures is his. An
+answer resolves YES when he receives, through his site, a submission that settles the conjecture "to the
+satisfaction of Claude Opus 5.5 or greater" (a Lean proof is sufficient, an informal proof acceptable; for
+conjecture 6 either statement counts), with a bounty; **everything unresolved resolves NO at the end of 2026**.
+Conjectures 7 and 11 are resolved (another participant, with a different model, in Lean). The document for him
+holds what would bear on four more answers: the existence form of 6 and conjecture 10 (written proofs, three AI
+readings each), 8 and 9 (counts), and a check of 12 in every base to 100,000 against the 352 reached in that
+thread. None of this is public, and you trade on those markets; whether to submit, when, and what to do before
+that are yours alone. I do not post, bet or send anything. If you want it submitted before the year ends, say so
+and say in whose name; the document `DAN12/FOR-DAN.md` is written for exactly that reader.
+
 **If you say nothing:** (a).
 
 ## 12. A result that may answer a published open problem: how should it be handled? (new 2026-12-09)
@@ -227,37 +243,13 @@ independent checker agents. No error of substance was found in any link, but a c
 - **(a) Nothing (the default).** It stays in the scratchpad and in the document for Dan.
 - **(b) A human expert reads it.** You pass the section and the four files to Dan, or to someone who works on
   digits of polynomial values; I recommend this as the first step whatever comes after.
-- **(c) A formal proof of the chain** (Lean, against a short statement of the theorem). It would be several times
-  the conjecture-7 formalisation (the inverse theorem for cubic Weyl sums with explicit constants is the bulk);
-  a relay of formalisers on the owned machines for some weeks, no money beyond the subscription. This is also
-  item 8's question, with a better reason than before.
-- **(c′) A formal proof of the inverse theorem only (new 2026-12-11).** The top-coefficient inverse theorem is one
-  page, self-contained, and the one ingredient with new content (explicit constants for a known statement). A
-  public Lean roadmap, TauCetiProject/TauCetiRoadmap ("an AIs-welcome Lean library downstream of Mathlib"), merged
-  a statement of this theorem with unspecified constants on 2026-12-01 (its pull request 3267, checked by me). A
-  formal proof with explicit constants would be a day or two of one formaliser on the owned machines; whether to
-  offer it to that project afterwards would be your decision, not mine. I have not started it.
-- **What formalising would cost (added 2026-12-11 15:43 UTC, from your question; an estimate, not a measurement).** Calibration: the
-  conjecture-7 proof (4,950 words, finite sums) became 1,518 lines of Lean in one agent run of under an hour after a
-  day's preparation. The unified proof is 15,400 words and much heavier in analysis. Checked today in the Mathlib
-  on eventeo (16 November version): present are ζ(2) and ζ(4), Euler's sine product, the Gaussian integral and its
-  Fourier transform, Dirichlet approximation, the finite Fourier transform on ℤ/N with its inverse, digit sums
-  modulo b − 1, harmonic-number bounds; absent are Weyl sums, van der Corput's inequality for finite sums, any
-  local limit theorem, and a general tactic for inequalities between explicit values of exp, log and sin.
-
-  | target | size | time (relay of formalisers on eventeo) | confidence |
-  |---|---|---|---|
-  | (c′) Theorem A only (the inverse theorem, explicit exponents) | 1,500–2,000 lines | 1–2 days | high |
-  | Theorem C with constants re-chosen for ease (same theorem, cruder numbers) | 7,000–11,000 lines | 2–4 weeks | medium |
-  | Theorem C exactly as written (every constant) | 12,000–20,000 lines | 4–8 weeks | low on the schedule |
-
-  The cost is agent time on the subscription (the largest sustained use so far: tens of agent-runs a week) and
-  eventeo powered on; no other money. The numbers are what makes the third row long: about sixty inequalities
-  between explicit transcendental values. The second row buys the same certainty about the theorem.
+- **(c) A formal proof: decided 2026-12-11.** You ordered all three Lean packages (Theorem A; Theorem C with cruder
+  numbers; Theorems B and C as written), continually until complete (`DECIDED.md`; state `LEANC/README.md`). When a
+  package is done you are told in a message that stands alone. A formal proof would reduce (b) to reading the
+  Lean statements.
 - **(d) A write-up for the arXiv** by another agent or by you, after (b) or (c).
 
-**If you say nothing:** (a). I keep extending and checking the mathematics (other cubic polynomials and
-non-prime-power bases are the natural next statements) and do not contact anyone.
+**If you say nothing:** nothing is sent to anyone; the formalisation runs; (b) and (d) wait for you.
 
 ## What happens next if you say nothing
 

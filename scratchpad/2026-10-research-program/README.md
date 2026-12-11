@@ -108,6 +108,17 @@ that card is fork `exp/n16-join-base` with `N16/WINDOW-PLAN.md` (doubling modes,
   changes that. On its branch: only what the user asks for in review, fixes for red CI (reported), and merge-ups
   by merge commit when `main` moves; never force-push. Worktree: `~/projects/nice/.worktrees/midout-pr286`.
 
+## The Lean formalisation program (the user, 2026-12-11)
+
+- `LEANC/README.md` is its state of record (three packages; definition of done; milestones; log). It runs
+  continually: each hand-back starts the next runner; the scheduled task "Continuous work check: Lean
+  formalisation (LEANC)" (`trig_01NHBmLwh2RQn4hMS6euJe27`, every two hours) restarts what has stopped.
+  eventeo stays on while `~/research/keep-up.leanc` exists. Subagents: Opus by default, **Fable allowed for this
+  program** where it helps; no nesting. Opportunities the runners see go to `LEANC/IDEAS.md`.
+- **Outside models: $20 a month from 2026-12-11** (the user); about $2 a consultation as before.
+- **Manifold** (the user, 2026-12-11): the nice-numbers markets are read through the public API, read-only;
+  data and digests in `../2026-12-manifold/` (not synced). Re-read with each weekly sweep. Nothing is posted or bet.
+
 ## Standing re-checks
 
 - **C1, the base-32 count on the M4** (launched 2026-12-10 06:17 UTC, expected to finish about 2026-12-15

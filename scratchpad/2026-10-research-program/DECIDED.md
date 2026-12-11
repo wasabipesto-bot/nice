@@ -100,3 +100,25 @@ What I did (2026-12-11 14:47 UTC): opened C10U the same hour instead of the next
 done-criteria fixed first): a prover consolidates the seven proof files into one document, then my reading, two
 checkers who see only that document, one outside referee, repairs, and the final statement in the document for
 Dan. I report when it is complete, not before.
+
+## 2026-12-11, about 15:50 UTC: formalise all three; a wider budget; read the Manifold discussions
+
+The user, verbatim, after my estimate of what formalising would cost:
+
+"Please proceed with the three items you outlined: Theorem A, followed by C with cruder numbers, then another package with C as-written. I think it could be good to ask your agents while formalizing to note if they see any further opportunity for advancement on these items or associated useful routes, but I'll leave that up to you. Work on this continually until all three are complete. You may use a Fable subagent if you think it would be beneficial, and I'll raise the openrouter key budget to $20/month.
+In parallel, use the Manifold API (https://docs.manifold.markets/api, https://github.com/manifoldmarkets/manifold/tree/main/backend/api) to read the comments of the conjectures market (https://manifold.markets/Sketchy/which-of-the-12-niceness-conjecture) and other nice numbers-related markets (https://manifold.markets/topic/nice-numbers). Much discussion is happening there and while I don't think any of it is directly relevant it could be helpful in some indirect way."
+
+What I did (2026-12-11 15:57 UTC), and how I read it:
+- **The formalisation program is opened** (`LEANC/README.md`: authority, the three packages, definition of done,
+  milestones, state). It runs continually, as the conjecture-7 proof and the build did: each hand-back starts the
+  next runner, and a two-hourly task in this session restarts anything that stopped. It answers `DECISIONS.md`
+  item 12's options (c) and (c′) and item 8 as far as this theorem goes; the other written proofs (conjectures 6
+  and 10 and their extensions) are not part of it.
+- **Every formaliser's brief asks for a list of opportunities** (simplifications, sharper constants,
+  generalisations, lemmas of general use), noted and not pursued; I collect them in `LEANC/IDEAS.md`.
+- **Subagents:** Fable is allowed for this program where it helps (the blueprint and the hardest proofs); Opus
+  stays the default. The earlier rule (Opus or Sonnet only, no nesting) stands for everything else.
+- **Outside models:** the monthly ceiling on the OpenRouter key is $20 from now (December so far: $7.43).
+- **Manifold:** read through the public API, without credentials and without posting anything; the raw comments
+  are kept outside the synced directory (`../2026-12-manifold/`), a digest goes into the report. Nothing is
+  posted, bet or sent from the program.
