@@ -525,3 +525,96 @@ Pitfalls met: `simp only at h` with no lemmas fails ("no progress") when `digitP
 (the primed form, `f` of the fibre value) is the right tool for "group by the value". `linarith` multiplies out
 products such as `(w − 2D)(b − 1)` (nonlinear monomials become atoms), so the support bounds needed no `nlinarith`.
 Do not write to `/tmp` on eventeo (the brief: home only); build logs went to `~/research/leanc/c3build.log`.
+
+## Runner C5a (2026-12-11, from 18:16 UTC): `Core/Basic`, `Core/Residue`, `Core/PolySize`
+
+Clone `~/research/leanc/dc-c5a` on eventeo. Proof plans:
+
+- `sum_digit_mul_pow`: induction on `w` generalising `N`; `sum_range_succ'`, `digit_succ`, `N%b + b·(N/b) = N`
+  (`Nat.mod_add_div`); `b = 0` contradicts `N < 0^(w+1)`.
+- `dsum_le`: `Finset.sum_le_card_nsmul`, `digit_lt` ⟹ `digit ≤ b − 1`. `sEdge_le`: same on both sums,
+  `card (Ico (w−D) w) ≤ D`.
+- `dsum_modEq`: cast `sum_digit_mul_pow`; `(b−1) ∣ Σ digit·(b^i − 1)` by `Finset.dvd_sum`, `sub_dvd_pow_sub_pow b 1 i`.
+- `prob_eq_avg` (`Finset.sum_boole`), `avg_mono` (`sum_le_sum`, divide by `M ≥ 0`), `prob_le_one`
+  (`card_filter_le`, `div_le_one`, `M = 0` gives 0), `avg_const` (`sum_const`, `card_range`).
+- `sP_eq`: `Finset.sum_range_add_sum_Ico` (`D ≤ w`) and `Finset.sum_Ico_consecutive` (`D ≤ w − D ≤ w`).
+- `nu_bracket`: count = Σ over residues `x < b − 1` with `P(x) ≡ s` of `#{t < M : t ≡ x − m₁}`; each count `c`
+  satisfies `|(b−1)c − M| ≤ b − 1` (`Int.Ico_filter_modEq_card` or a direct floor argument); sum over `RP` residues.
+- `RP_zero`: `P(m₁+t) ≡ P(x)` for `x = (m₁+t) mod (b−1)` (`eval_modEq`, `Int.emod_emod_of_dvd`), so no `t` counts
+  for `ν`; `sP ≡ P(m₁+t)` (`dsum_modEq`, `pval` cast from `hR`), so `sP = s` is impossible too.
+- `pow_sub_pow_le`: induction on `i` with `m^(i+1) − n^(i+1) = m(m^i − n^i) + n^i(m − n)`.
+- `poly_size`, `poly_mono`: D7 verbatim (`eval_eq_sum_range`, split off the top term, `geom_sum_mul`).
+- `polyData_C`: `poly_mono` at `m₁ + t ≤ m`, `P(m) < b^w` (`Nat.lt_base_pow_length_digits`), `b^(w−1) ≤ P(m)`
+  (`Nat.base_pow_length_digits_le`) with `poly_size`.
+- `count_eq`: `card_nbij'` by `n = m₁ + t`, `dsum_eq_digits_sum` with `PD.range`; `m · (c/m) = c` (`m = 0` trivial).
+
+### C4 result (18:29 UTC): complete, no `sorry` in `Phi` or `Envelope`
+
+Commits in `dc-c4`: `40fb418` (Phi, all ten), `9523e85` (Envelope, all five), both handed in; full
+`nice -n 10 lake build` in the integration repository exit 0. Every statement proved exactly as C0 compiled
+it: **no deviation, no request.** (One commit per module rather than per lemma: every lemma of each module
+compiled in the first or second build.)
+
+| module | name | status |
+|---|---|---|
+| Core.Phi | `phi_add_int`, `phi_neg`, `norm_phi_le_one`, `phi_zero`, `norm_phi_le_inv` | proved |
+| Core.Phi | `norm_phi_sub_le`, `prod_phi_pow`, `norm_prod_sub_prod_le`, `norm_phi_le_near`, `norm_phi_le_rho` | proved |
+| Core.Phi | `tau_ineq`, `rho_pow` | proved (C0) |
+| Core.Envelope | `env_nonneg`, `env_le_one`, `cell`, `norm_phi_le_env`, `sum_env_le` | proved |
+
+**D2** went through as written (pairing `a ↔ a + H` with `b = H + H + r`, `Finset.sum_range_add` twice; the
+parallelogram identity by `re`/`im`; `‖Ht‖ = H‖t‖` by `distInt_eq_abs` at `n = H·round t`). **D9** went through
+by a shorter route: `γ(min(j, b − j)) ≤ γ(j) + γ(b − j)`, then `Σ_{j<b} γ(j) = 2 + H_{b−2}/2` and
+`Σ_{j<b} γ(b − j) = 1 + H_{b−1}/2` (reflection), total `≤ 3 + H_{b−1} ≤ 4 + log b`: no parity cases, no
+`⌊b/2⌋`.
+
+Private helpers: Phi `ee_zero'`, `conj_ee` (`conj (ee x) = ee (−x)` from `ee_mul_conj 0 x`), `norm_sum_ee_le`
+(`‖Σ_{a<n} ee(g a)‖ ≤ n`), `norm_ee_sub_le` (`‖ee u − ee v‖ ≤ 2π|u − v|`), `norm_one_add_ee_le`
+(`‖1 + ee u‖ ≤ 2 − 4‖u‖²`); Envelope `gam_nonneg`, `gam_le_one`, `gam_two`, `distInt_ge_of_mem`
+(`x − n₀ ∈ (lo, hi)`, `δ ≤ lo`, `hi ≤ 1 − δ` ⇒ `δ ≤ ‖x‖`), `sum_gam_two` (`Σ_{j<m} γ(j+2) = H_m/2`).
+
+**Pitfalls met:** `gcongr`/`congr 1` on goals with `(b:ℂ)⁻¹ * Σ …` and `phi (b^k)` timed out (`whnf`/`isDefEq`):
+use `mul_le_mul_of_nonneg_left` and `congrArg (fun z => ((b:ℂ)^k)⁻¹ * z)` instead. `rw [inv_pow]` in `prod_phi_pow`
+leaves `((b:ℂ)^k)⁻¹`, not `(b⁻¹)^k`. `push_cast` on `(((h / B : ℕ) : ℤ) : ℝ)` produced a real division of casts:
+`rw [Int.cast_natCast]` and `generalize` the two casts first. `by have … := by exact_mod_cast hb; linarith`
+on one line binds `linarith` to the inner `by`. `div_add_div_same` does not exist (use `← add_div`);
+`Finset.sum_image` needs `(f := …)` when used with `exact … .symm`. `harmonic_succ`, `harmonic_le_one_add_log`,
+`Finset.sum_range_reflect`, `Nat.mod_mul_right_div_self`, `Nat.ModEq.add_right_cancel'`, `min_choice`,
+`div_le_div_iff₀`, `div_lt_div_iff₀`, `div_le_iff₀'`, `pow_le_pow_iff_left₀`, `Real.norm_exp_I_mul_ofReal_sub_one_le`
+exist as used. A concurrent full build by another runner in the integration repository made one of my full
+builds fail (`Params.olean` missing); a rebuild a minute later was clean.
+
+Next for the core: nothing left in C4.
+
+### C5a result (18:29 UTC): `Basic`, `Residue`, `PolySize` complete, no `sorry`
+
+All 16 open statements proved **as stated** (no deviation, no request). Commits in `dc-c5a`: `1733e70` (Basic),
+`5cb5edb` (Residue), `4507e64` + `7af44c4` (PolySize); handed in after each module; last integration merge
+`946b692`, full `nice -n 10 lake build` exit 0, `sorry` warnings left only in `Smooth` (9), `Transfer` (1),
+`Params` (4), `Main` (2).
+
+| module | name | status |
+|---|---|---|
+| Core.Basic | `sum_digit_mul_pow`, `dsum_le`, `dsum_modEq`, `prob_eq_avg`, `avg_mono`, `prob_le_one`, `avg_const`, `sP_eq`, `sEdge_le` | proved |
+| Core.Residue | `nu_bracket`, `RP_zero` | proved |
+| Core.PolySize | `pow_sub_pow_le`, `poly_size`, `poly_mono`, `polyData_C`, `count_eq` | proved |
+
+Auxiliary lemmas (public, namespace `DigitSum`): Basic `digit_le` (`digit ≤ b − 1`); Residue `count_res_bound`
+(`|q·#{t < M : c + t ≡ x (q)} − M| ≤ q`, from Mathlib's `Nat.count_modEq_card` after reducing the condition to
+`t ≡ ((x − c) % q).toNat [MOD q]`), `card_fiber_res` (the count of `P(m₁ + t) ≡ s` as a sum over the residues
+counted by `R_P`, `Finset.card_eq_sum_card_fiberwise` with `t ↦ ((m₁ + t) % q).toNat`); PolySize `eval_split`
+(`P(x) = ℓx^d + Σ_{i<d} γ_i x^i`), `low_sum_bound` (`2|Σ_{i<d} γ_i m^i| < m^d` for `m ≥ 2H + 1`, `geom_sum_mul`),
+`two_H_lt` (`(dH)² ≤ m ⟹ 2H + 1 ≤ m`).
+
+**D7 went through as written**, with one cosmetic change: the low terms are bounded over all `i < d` (the `i = 0`
+term is 0), so the sum is `≤ d·H(d − 1)(m − n)m^(d−2)` and the step needs `m ≥ d(d − 1)H` (from `(dH)² ≤ m`)
+instead of `H(d − 1)²`. Lemma 9.1: `b = 2` needed no separate case (modulus 1 is handled by the same count).
+
+**`gE`:** nothing in `Basic`, `Residue` or `PolySize` uses `gE` or `WeylTop.Expo`; these modules do not need it.
+
+Pitfalls met: `Finset.card_eq_sum_card_fiberwise`'s maps-to hypothesis arrives in the `↑s` (coe) form: include
+`Finset.mem_coe` in the `simp only`, else `⟨_, _⟩` meets `List.Mem`. `rw [← ih]` with `ih : … = N / b` rewrites every
+`N / b` in the goal: prove the side identity by `calc … _ = b * (N / b) := by rw [ih hN]`. In the integration
+repository a `git pull` that needs a merge commit fails (no committer identity there): pull the integration
+repository into the clone first so the hand-in fast-forwards. I set `pull.rebase false` in both repositories' local
+config (Git now refuses divergent pulls without it).

@@ -58,8 +58,10 @@ Read first, on this host (ivory), in `~/projects/nice/scratchpad/2026-10-researc
     `git pull -q --no-edit ../digitsum-crude master` (take in what others handed in; resolve nothing by force: if
     there is a conflict in a file you do not own, stop and report), build your modules again, then
     `cd ../digitsum-crude && git pull -q --no-edit ../dc-<milestone> master` and a full
-    `nice -n 10 lake build` there (it must exit 0; if git reports that the index is locked, another runner is
-    handing in: wait a minute and try again).
+    `nice -n 10 lake build` there (it must exit 0). **Two full builds in the integration repository at the same
+    time break each other** (a missing `.olean`): run the pull and the build under one lock,
+    `flock ~/research/leanc/integration.lock sh -c 'cd ~/research/leanc/digitsum-crude && git pull -q --no-edit ../dc-<milestone> master && nice -n 10 lake build'`
+    (it waits while another runner holds the lock). Write build logs under your clone, never in `/tmp`.
 - **Disk.** The dependency directory exists once, in `digitsum-crude/.lake/packages`; clones link to it. The
   runner of X0 creates `digitsum-exact` with `.lake/packages` as the same kind of link
   (`ln -s ../../digitsum-crude/.lake/packages`), after checking that its manifest pins the same revisions; only
