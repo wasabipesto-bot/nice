@@ -107,7 +107,7 @@ A = max(1, ⌈log_b w⌉) gives w ≤ b^A and W ≤ D² ≤ w, so `crude_coreHyp
 
 - **Narrower window:** |s − w(b − 1)/2| ≤ b√w/10 (about 0.35 standard deviations), against
   C·b·√w with 0 ≤ C ≤ 0.33√(ln w) in the written theorem; no Gaussian form of U_w(s).
-- **Larger constants:** |ϑ| ≤ 4·10⁵·D/√w with D = 2g(⌊log₂ b⌋ + 2)(a′ + A + 5), against
+- **A different error term** (larger for moderate w, smaller for very large w, so the two are not comparable): |ϑ| ≤ 4·10⁵·D/√w with D = 2g(⌊log₂ b⌋ + 2)(a′ + A + 5), against
   25(C + 1)D/√w + 0.43w^(−1/3) + 1.48b^(−1/2)w^(−0.0465) with the written D (≈ 67.6A + 190 at d = 3).
 - **Thresholds:** b ≥ 2^(2g(2⌈log₂ g⌉ + 3)) and b ≥ 2^(2a+c+4) (2^220, 2^1380, 2^8284 for d = 2, 3, 4), against
   B₀(d) (2^218.4, 2^1365.1, 2^8152.3); and the range hypothesis w ≥ 10¹²D² against (α) w ≥ b or (β).

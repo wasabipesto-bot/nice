@@ -1,0 +1,219 @@
+'DigitSum.crude_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.crude_C_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.core_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.core_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.core_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.U_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+crude_C : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (b : ℕ),
+      (((2 ^ ((2 * (gE d)) * ((2 * (Nat.clog 2 (gE d))) + 3))) ≤ b) →
+        (((2 ^ (((2 * (expA d)) + (expC d)) + 4)) ≤ b) →
+          (∀ (P : ℤ[X]),
+            ((P.natDegree = d) →
+              ((0 < P.leadingCoeff) →
+                ((∀ (n : ℕ), (0 ≤ (eval (↑n) P))) →
+                  (∀ (a' : ℕ),
+                    ((P.leadingCoeff ≤ (↑b ^ a')) →
+                      (∀ (H : ℕ),
+                        ((1 ≤ H) →
+                          ((∀ i < d, (|(P.coeff i)| ≤ ↑H)) →
+                            (∀ (m : ℕ),
+                              ((((d * H) ^ 2) ≤ m) →
+                                (∀ m₁ ≤ 1,
+                                  (∀ (w : ℕ),
+                                    ((w = (b.digits (eval (↑m) P).toNat).length) →
+                                      (∀ (D : ℕ),
+                                        ((D = (Dcr d b a' (max 1 (Nat.clog b w)))) →
+                                          ((((10 ^ 12) * (D ^ 2)) ≤ w) →
+                                            (∀ (s : ℤ),
+                                              (((25 * (((2 * s) - (↑w * (↑b - 1))) ^ 2)) ≤ ((↑b ^ 2) * ↑w)) →
+                                                (have count :=
+                                                  (#({n ∈ (Ico m₁ (m₁ + m)) |
+                                                      (↑(b.digits (eval (↑n) P).toNat).sum = s)}));
+                                                ((∃ η,
+                                                    ((|η| ≤ ((↑b - 1) / ↑m)) ∧
+                                                      (((↑b - 1) * (nu b P (↑m₁) m s)) = (↑(RP b P s) * (1 + η))))) ∧
+                                                  ((((RP b P s) = 0) → (count = 0)) ∧
+                                                    (((RP b P s) ≠ 0) →
+                                                      (∃ ϑ,
+                                                        ((|ϑ| ≤ (((4 * (10 ^ 5)) * ↑D) / √↑w)) ∧
+                                                          (↑count =
+                                                            ((((↑m * (↑b - 1)) * (nu b P (↑m₁) m s)) * (U b w s)) *
+                                                              (1 + ϑ))))))))))))))))))))))))))))))))
+crude_C_tendsto : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (b : ℕ),
+      ((2 ≤ b) →
+        (∀ (P : ℤ[X]),
+          ((P.natDegree = d) →
+            ((0 < P.leadingCoeff) →
+              (∀ (a' : ℕ) (ε : ℝ),
+                ((0 < ε) →
+                  (∃ m₀,
+                    (∀ (m : ℕ),
+                      ((m₀ ≤ m) →
+                        (∀ (w : ℕ),
+                          ((w = (b.digits (eval (↑m) P).toNat).length) →
+                            ((((10 ^ 12) * ((Dcr d b a' (max 1 (Nat.clog b w))) ^ 2)) ≤ w) ∧
+                              (((((4 * (10 ^ 5)) * ↑(Dcr d b a' (max 1 (Nat.clog b w)))) / √↑w) ≤ ε) ∧
+                                (((↑b - 1) / ↑m) ≤ ε))))))))))))))))
+@core_main : ∀ {b w D d a e c f a' κ₀ K₁ K₂ Lam T₀ M : ℕ} {G Esmall : ℝ} {T : ℕ → ℕ} {P : ℤ[X]} {m₁ : ℤ},
+  InvTop d a e c f →
+    1 ≤ d →
+      CoreHyp b w D a e c f a' κ₀ K₁ K₂ Lam T₀ G T Esmall →
+        PolyData b w d a' κ₀ P m₁ M →
+          ∀ (s : ℤ),
+            |(prob M fun t => ↑(sP b w P m₁ t) = s) -
+                  (↑b - 1) *
+                    avg M fun t =>
+                      if eval (m₁ + ↑t) P ≡ s [ZMOD ↑b - 1] then U b (w - 2 * D) (s - ↑(sEdge b w D P m₁ t)) else 0| ≤
+              Esmall + Ebig b w D a e c f a' κ₀ K₁ K₂ T₀ G
+@core_B : ∀ {b w D d a e c f a' κ₀ K₁ K₂ Lam T₀ M : ℕ} {G Esmall : ℝ} {T : ℕ → ℕ} {P : ℤ[X]} {m₁ : ℤ},
+  InvTop d a e c f →
+    1 ≤ d →
+      CoreHyp b w D a e c f a' κ₀ K₁ K₂ Lam T₀ G T Esmall →
+        PolyData b w d a' κ₀ P m₁ M →
+          ∀ (s : ℤ) (Lo Hi : ℝ),
+            0 < Lo →
+              (∀ (v : ℤ), 0 ≤ v → v ≤ 2 * ↑D * (↑b - 1) → Lo ≤ U b (w - 2 * D) (s - v) ∧ U b (w - 2 * D) (s - v) ≤ Hi) →
+                |(prob M fun t => ↑(sP b w P m₁ t) = s) - (↑b - 1) * nu b P m₁ M s * U b w s| ≤
+                  (Hi - Lo) / Lo * ((↑b - 1) * nu b P m₁ M s * U b w s) + (Esmall + Ebig b w D a e c f a' κ₀ K₁ K₂ T₀ G)
+@core_rel : ∀ {b w D d a e c f a' κ₀ K₁ K₂ Lam T₀ M : ℕ} {G Esmall : ℝ} {T : ℕ → ℕ} {P : ℤ[X]} {m₁ : ℤ},
+  InvTop d a e c f →
+    1 ≤ d →
+      CoreHyp b w D a e c f a' κ₀ K₁ K₂ Lam T₀ G T Esmall →
+        PolyData b w d a' κ₀ P m₁ M →
+          ∀ (s : ℤ) (Lo Hi : ℝ),
+            0 < Lo →
+              (∀ (v : ℤ), 0 ≤ v → v ≤ 2 * ↑D * (↑b - 1) → Lo ≤ U b (w - 2 * D) (s - v) ∧ U b (w - 2 * D) (s - v) ≤ Hi) →
+                ∀ (mlow Eadd : ℝ),
+                  0 < mlow →
+                    mlow ≤ (↑b - 1) * nu b P m₁ M s * U b w s →
+                      Esmall + Ebig b w D a e c f a' κ₀ K₁ K₂ T₀ G ≤ Eadd →
+                        ∃ ϑ,
+                          |ϑ| ≤ (Hi - Lo) / Lo + Eadd / mlow ∧
+                            (prob M fun t => ↑(sP b w P m₁ t) = s) = (↑b - 1) * nu b P m₁ M s * U b w s * (1 + ϑ)
+@DigitSum.compare : ∀ {b w D d a e c f a' κ₀ K₁ K₂ Lam T₀ M : ℕ} {G Esmall : ℝ} {T : ℕ → ℕ} {P : ℤ[X]} {m₁ : ℤ},
+  InvTop d a e c f →
+    1 ≤ d →
+      CoreHyp b w D a e c f a' κ₀ K₁ K₂ Lam T₀ G T Esmall →
+        PolyData b w d a' κ₀ P m₁ M →
+          ∀ (θ : ℝ),
+            ‖chi b w P m₁ M θ - ∑ J ∈ range (b - 1), chiJ b w D P m₁ M θ J‖ ≤
+              Esmall + Ebig b w D a e c f a' κ₀ K₁ K₂ T₀ G
+@inversion : ∀ {b w D M : ℕ} {P : ℤ[X]} {m₁ : ℤ},
+  2 * D ≤ w →
+    3 ≤ b →
+      (∀ t < M, 0 ≤ eval (m₁ + ↑t) P ∧ eval (m₁ + ↑t) P < ↑b ^ w) →
+        ∀ (E : ℝ),
+          (∀ (θ : ℝ), ‖chi b w P m₁ M θ - ∑ J ∈ range (b - 1), chiJ b w D P m₁ M θ J‖ ≤ E) →
+            ∀ (s : ℤ),
+              |(prob M fun t => ↑(sP b w P m₁ t) = s) -
+                    (↑b - 1) *
+                      avg M fun t =>
+                        if eval (m₁ + ↑t) P ≡ s [ZMOD ↑b - 1] then U b (w - 2 * D) (s - ↑(sEdge b w D P m₁ t)) else 0| ≤
+                E
+@transfer : ∀ {b w d a e c f a' κ₀ M T h : ℕ} {P : ℤ[X]} {m₁ : ℤ},
+  InvTop d a e c f →
+    1 ≤ d →
+      2 ≤ b →
+        PolyData b w d a' κ₀ P m₁ M →
+          1 ≤ T → h < b ^ w → 1 / ↑T ≤ ‖Zc b w P m₁ M h‖ → InArc b w (QT b a e a' T) (VT b c f κ₀ T) h
+@U_flat : ∀ {b N : ℕ} (D : ℕ) (s : ℤ),
+  10 ≤ b →
+    3 ≤ N.sqrt →
+      8 * b * N ≤ 2 ^ (N / 2) →
+        (∀ (v : ℤ), 0 ≤ v → v ≤ 2 * ↑D * (↑b - 1) → 4 * |2 * (s - v) - ↑N * (↑b - 1)| ≤ ↑b * ↑N.sqrt) →
+          ∃ Lo Hi,
+            1 / (48 * ↑b * ↑N.sqrt) ≤ Lo ∧
+              (Hi - Lo) / Lo ≤ 292032 * ↑D / ↑N.sqrt ∧
+                ∀ (v : ℤ), 0 ≤ v → v ≤ 2 * ↑D * (↑b - 1) → Lo ≤ U b N (s - v) ∧ U b N (s - v) ≤ Hi
+def DigitSum.U : ℕ → ℕ → ℤ → ℝ :=
+fun b N x => ↑(#{f | ∑ i, ↑↑(f i) = x}) / ↑b ^ N
+def DigitSum.nu : ℕ → ℤ[X] → ℤ → ℕ → ℤ → ℝ :=
+fun b P m₁ M s => prob M fun t => eval (m₁ + ↑t) P ≡ s [ZMOD ↑b - 1]
+def DigitSum.RP : ℕ → ℤ[X] → ℤ → ℕ :=
+fun b P s => #({x ∈ range (b - 1) | eval (↑x) P ≡ s [ZMOD ↑b - 1]})
+def DigitSum.Dcr : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun d b a' A => 2 * gE d * (Nat.log 2 b + 2) * (a' + A + 5)
+def DigitSum.gE : ℕ → ℕ :=
+fun d => 2 * expE d + expF d
+def DigitSum.dsum : ℕ → ℕ → ℕ → ℕ :=
+fun b w N => ∑ i ∈ range w, digit b i N
+def DigitSum.digit : ℕ → ℕ → ℕ → ℕ :=
+fun b i N => N / b ^ i % b
+def DigitSum.prob : ℕ → (p : ℕ → Prop) → [DecidablePred p] → ℝ :=
+fun M p [DecidablePred p] => ↑(#(filter p (range M))) / ↑M
+def DigitSum.avg : ℕ → (ℕ → ℝ) → ℝ :=
+fun M F => (∑ t ∈ range M, F t) / ↑M
+structure DigitSum.PolyData (b w d a' κ₀ : ℕ) (P : ℤ[X]) (m₁ : ℤ) (M : ℕ) : Prop
+number of parameters: 8
+fields:
+  DigitSum.PolyData.deg : P.natDegree = d
+  DigitSum.PolyData.lead_pos : 0 < P.leadingCoeff
+  DigitSum.PolyData.lead_le : P.leadingCoeff ≤ ↑b ^ a'
+  DigitSum.PolyData.range : ∀ t < M, 0 ≤ eval (m₁ + ↑t) P ∧ eval (m₁ + ↑t) P < ↑b ^ w
+  DigitSum.PolyData.size : ↑b ^ w ≤ 2 * P.leadingCoeff * ↑M ^ d * ↑b ^ κ₀
+constructor:
+  DigitSum.PolyData.mk {b w d a' κ₀ : ℕ} {P : ℤ[X]} {m₁ : ℤ} {M : ℕ} (deg : P.natDegree = d)
+    (lead_pos : 0 < P.leadingCoeff) (lead_le : P.leadingCoeff ≤ ↑b ^ a')
+    (range : ∀ t < M, 0 ≤ eval (m₁ + ↑t) P ∧ eval (m₁ + ↑t) P < ↑b ^ w)
+    (size : ↑b ^ w ≤ 2 * P.leadingCoeff * ↑M ^ d * ↑b ^ κ₀) : PolyData b w d a' κ₀ P m₁ M
+structure DigitSum.CoreHyp (b w D a e c f a' κ₀ K₁ K₂ Lam T₀ : ℕ) (G : ℝ) (T : ℕ → ℕ) (Esmall : ℝ) : Prop
+number of parameters: 16
+fields:
+  DigitSum.CoreHyp.hb : 10 ≤ b
+  DigitSum.CoreHyp.hw : 2 * D ≤ w
+  DigitSum.CoreHyp.hG : Real.log ↑b + 4 ≤ G
+  DigitSum.CoreHyp.hT0 : 1 ≤ T₀
+  DigitSum.CoreHyp.hQ : QT b a e a' T₀ ≤ b ^ K₁
+  DigitSum.CoreHyp.hV : VT b c f κ₀ T₀ ≤ b ^ K₂
+  DigitSum.CoreHyp.hD : K₁ + K₂ + 2 ≤ D
+  DigitSum.CoreHyp.hLam : StabIndex b K₁ Lam
+  DigitSum.CoreHyp.hLamD : Lam ≤ D
+  DigitSum.CoreHyp.hp : pT b a e a' T₀ ≤ D
+  DigitSum.CoreHyp.hs : sT b c f κ₀ T₀ ≤ D
+  DigitSum.CoreHyp.hTmono : StrictMono T
+  DigitSum.CoreHyp.hT : T 0 = T₀
+  DigitSum.CoreHyp.hsmall : ∀ (J : ℕ),
+      ∑ j ∈ range J, 2 * ↑b * G ^ (pT b a e a' (T (j + 1)) + sT b c f κ₀ (T (j + 1))) / ↑(T j) ≤ Esmall
+constructor:
+  DigitSum.CoreHyp.mk {b w D a e c f a' κ₀ K₁ K₂ Lam T₀ : ℕ} {G : ℝ} {T : ℕ → ℕ} {Esmall : ℝ} (hb : 10 ≤ b)
+    (hw : 2 * D ≤ w) (hG : Real.log ↑b + 4 ≤ G) (hT0 : 1 ≤ T₀) (hQ : QT b a e a' T₀ ≤ b ^ K₁)
+    (hV : VT b c f κ₀ T₀ ≤ b ^ K₂) (hD : K₁ + K₂ + 2 ≤ D) (hLam : StabIndex b K₁ Lam) (hLamD : Lam ≤ D)
+    (hp : pT b a e a' T₀ ≤ D) (hs : sT b c f κ₀ T₀ ≤ D) (hTmono : StrictMono T) (hT : T 0 = T₀)
+    (hsmall :
+      ∀ (J : ℕ), ∑ j ∈ range J, 2 * ↑b * G ^ (pT b a e a' (T (j + 1)) + sT b c f κ₀ (T (j + 1))) / ↑(T j) ≤ Esmall) :
+    CoreHyp b w D a e c f a' κ₀ K₁ K₂ Lam T₀ G T Esmall
+def DigitSum.Ebig : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun b w D a e c f a' κ₀ K₁ K₂ T₀ G =>
+  2 * G ^ (pT b a e a' T₀ + sT b c f κ₀ T₀) *
+    (2 * Real.pi * ↑(w - 2 * D) * ↑b ^ K₂ / ↑b ^ D + (24 / 25) ^ ((w - 2 * D) / (K₁ + 2)) +
+      ↑b ^ (K₁ + 2) / ↑b ^ (w - 2 * D))
+def DigitSum.sP : ℕ → ℕ → ℤ[X] → ℤ → ℕ → ℕ :=
+fun b w P m₁ t => dsum b w (pval P m₁ t)
+def DigitSum.pval : ℤ[X] → ℤ → ℕ → ℕ :=
+fun P m₁ t => (eval (m₁ + ↑t) P).toNat
+def DigitSum.sEdge : ℕ → ℕ → ℕ → ℤ[X] → ℤ → ℕ → ℕ :=
+fun b w D P m₁ t => ∑ i ∈ range D, digit b i (pval P m₁ t) + ∑ i ∈ Ico (w - D) w, digit b i (pval P m₁ t)
+def WeylTop.InvTop : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun d a e c f =>
+  ∀ (γ : ℕ → ℝ) (M : ℕ),
+    1 ≤ M →
+      ∀ (δ : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            δ * ↑M ≤ ‖weyl d γ M‖ →
+              ∃ Q, 1 ≤ Q ∧ ↑Q ≤ 2 ^ a * δ⁻¹ ^ e ∧ distInt (↑Q * γ d) ≤ 2 ^ c * δ⁻¹ ^ f * (↑M)⁻¹ ^ d
+def WeylTop.expA : ℕ → ℕ :=
+fun d => (expo d).1
+def WeylTop.expE : ℕ → ℕ :=
+fun d => (expo d).2.1
+def WeylTop.expC : ℕ → ℕ :=
+fun d => (expo d).2.2.1
+def WeylTop.expF : ℕ → ℕ :=
+fun d => (expo d).2.2.2

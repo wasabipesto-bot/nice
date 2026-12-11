@@ -5,6 +5,50 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LEANC.C The digit-sum theorem with crude constants proved in Lean 4 and audited: the generic core and `crude_C` (2026-12-11 17:13–19:13 UTC; eventeo; `LEANC/digitsum-crude/`)
+
+- **What.** Lake package `digitsum-crude` on top of `weyl-top` (Lean v4.36.0, Mathlib v4.36.0), 5,202 lines:
+  library `DigitSumCore` (15 modules: the product formula for digit-product functions, the local factor φ with
+  ρ = 24/25 and τ = 1/(b + 1) for b ≥ 10, the envelope, arc mass, the transfer from Theorem A, the dichotomy for
+  rationals with b-smooth denominators, the law U_N, the model and its exact inversion on ℤ/(w(b − 1) + 1), the
+  comparison, the generic Theorem B: `core_main`, `core_B`, `core_rel` under a structure `CoreHyp` of
+  inequalities between naturals, with Theorem A as the hypothesis `InvTop d a e c f`) and library `DigitSumCrude`
+  (symmetry, unimodality, moments, maximum and flatness of U_N by finite sums only; the crude parameters;
+  `crude_C`; `crude_C_tendsto`).
+- **Statement of `crude_C`.** d ≥ 2, g = 2e_d + f_d, b ≥ 2^(2g(2⌈log₂ g⌉ + 3)) and b ≥ 2^(2a_d + c_d + 4) (2^220, 2^1380,
+  2^8284 for d = 2, 3, 4), P ∈ ℤ[X] of degree d, 1 ≤ ℓ ≤ b^a′, P ≥ 0 on ℕ, |γ_i| ≤ H, m ≥ (dH)², w = digits of P(m),
+  D = 2g(⌊log₂ b⌋ + 2)(a′ + max(1, ⌈log_b w⌉) + 5), w ≥ 10¹²D², 25(2s − w(b − 1))² ≤ b²w: the count over
+  {m₁, …, m₁ + m − 1}, m₁ ≤ 1, equals m(b − 1)ν(s)U_w(s)(1 + ϑ) with |ϑ| ≤ 4·10⁵·D/√w; (b − 1)ν = R_P(1 + η),
+  |η| ≤ (b − 1)/m; count 0 when R_P(s) = 0.
+- **How.** A relay on eventeo, each runner in its own clone with the Mathlib directory linked: the design
+  (`LEANC/BLUEPRINT.md`, one Fable agent, 72 minutes, 560k tokens); skeleton C0 (13 minutes: 42 definitions,
+  111 statements, 99 `sorry`); then eight Opus legs, two at a time: C1 `Compare`, `Generic` (27 min), U1 the four
+  uniform-sum modules (27), C2 `Dist`, `Fourier`, `Arc` (12), C3 `Uniform`, `Model` (17), C4 `Phi`, `Envelope`
+  (19), C5a `Basic`, `Residue`, `PolySize` (14), C5b `Smooth`, `Transfer` (11), C6–C8 `Params`, `Main` (33).
+  About 2.0 million subagent tokens for the proofs, 0.56 million for the design. Every hand-back checked by me
+  on eventeo (`sorry` counts, forbidden constructs, at the end `lake env lean Check.lean`: the three standard
+  axioms for ten statements).
+- **What the relay found in the design.** Two statements false as printed (a missing range clause in
+  `chiJ_expansion`, `chiMod_coeff`) and five missing positivity hypotheses, all caught by the skeleton's runner;
+  after that **no statement was changed by any runner**: the structure `CoreHyp` and every interface held. The
+  nine departures from the written proof (D1–D9) went through as written or by shorter routes (the arc lemma
+  with constant 1; the envelope sum without parity cases).
+- **Audit C9** (a fresh Opus agent, 9 minutes, 197k tokens; `LEANC/digitsum-crude/AUDIT.md`, artifacts in
+  `LEANC/digitsum-crude/audit/`): rebuild of both packages from the mirrors in its own root, exit 0, no Mathlib
+  file compiled; axioms standard; `crude_C` and `Dcr` character for character the blueprint's Appendix B;
+  against the written Theorem C: weaker by design (window b√w/10; thresholds; w ≥ 10¹²D²; D; no Gaussian form),
+  not comparable in the error term (smaller than the written one once w > 2.3·10⁶² at d = 2, b = 2^220),
+  stronger in needing no a′ ≤ log₂ b; nothing vacuous (P = X², b = 2^220: g = 10, D = 26,640, w ≥ 7.1·10²⁰,
+  ϑ ≤ 0.38); toy checks compiled in Lean (`dsum`, `U 2 2 1 = 1/2`, `U 3 2 2 = 1/3`, `RP 4 X² 1 = 2`,
+  `RP 11 X² 3 = 0`, `nu`); thresholds recomputed.
+- **Verdict.** The crude package meets its definition of done. My estimate was two to four weeks; it took two
+  hours from the design's arrival. What a human now has to trust for this theorem: Lean's kernel and Mathlib,
+  and that the Lean statement and its definitions (about forty lines) say what is claimed.
+- **Opportunities noted by the runners** (`LEANC/IDEAS.md`, unverified, for the research cycle): a lower base
+  threshold at the price of a larger D (the exponent κ of condition (K)); the comparison needs only b ≥ 10;
+  W_low about four times smaller; Lemma 10.1 from m ≥ max(2H + 1, H(d − 1)²); the elementary flatness bound
+  works for any window below one standard deviation.
+
 ## LEANC.A Theorem A (the inverse theorem for the top coefficient, explicit exponents) proved in Lean 4 and audited (2026-12-11 16:03–16:44 UTC; eventeo; `LEANC/weyl-top/`)
 
 - **What.** Lake package `WeylTop` (Lean v4.36.0, Mathlib v4.36.0): `WeylTop.top_coefficient_inverse` (d ≥ 1, real

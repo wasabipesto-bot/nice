@@ -59,7 +59,7 @@ unless marked.
 |---|---|---|
 | **Digit sum of P(n), every degree, every large base** | For P ∈ ℤ[X] of degree d ≥ 2 and every integer base q ≥ B₀(d) (e^151.4, e^946.2, e^5650.7 for d = 2, 3, 4): #{n < m : s_q(P(n)) = k} = m·R_P(k)·U_w(k)·(1 + o(1)) for k in a central window, with explicit error terms; R_P counts residues mod q − 1, U_w is the law of a sum of w uniform digits. This is a local limit theorem of the kind asked for in Problem 2 of Drmota, Mauduit and Rivat (2011) for degree ≥ 3, in large bases only. One self-contained document (Theorems A, B, C; 15,400 words) | [`C10U/PROOF.md`](C10U/PROOF.md) |
 | **Theorem A in Lean** | The inverse theorem the proof rests on: if \|Σ_{m<M} e(P(m))\| ≥ δM then some 1 ≤ Q ≤ 2^(a_d)δ^(−e_d) has ‖Qγ_d‖ ≤ 2^(c_d)δ^(−f_d)M^(−d), with every exponent explicit. Known in shape without explicit exponents (Tao 2010, Green–Tao 2012). **Lean** | [`LEANC/weyl-top/`](LEANC/weyl-top/) |
-| Theorem C in Lean with crude constants | A Lean proof of the digit-sum local limit theorem for every integer polynomial of degree d ≥ 2 and every base b ≥ 2^220, 2^1380, 2^8284 (d = 2, 3, 4), in a narrower window (\|s − w(b − 1)/2\| ≤ b√w/10) and with larger constants than the written Theorem C: relative error at most 4·10⁵·D/√w. No `sorry`, standard axioms; **its independent audit is running** | [`LEANC/digitsum-crude/`](LEANC/digitsum-crude/) |
+| Theorem C in Lean with crude constants | A Lean proof of the digit-sum local limit theorem for every integer polynomial of degree d ≥ 2 and every base b ≥ 2^220, 2^1380, 2^8284 (d = 2, 3, 4), in a narrower window (\|s − w(b − 1)/2\| ≤ b√w/10) and with larger constants than the written Theorem C: relative error at most 4·10⁵·D/√w, tending to 0 in a fixed base. **Lean** (rebuilt and statement-audited by an agent that did not write it: `AUDIT.md` there) | [`LEANC/digitsum-crude/`](LEANC/digitsum-crude/) |
 | Theorems B and C in Lean as written | **In progress, not proved yet**: the statements are fixed; the local limit theorem for sums of uniform digits is being formalised first | [`LEANC/README.md`](LEANC/README.md), [`LEANC/BLUEPRINT.md`](LEANC/BLUEPRINT.md) |
 | Exact balance among 2ʲ blocks | Conjecture 10 extended from two halves of the alphabet to 2ʲ blocks, with the multinomial probability, for j up to about k/2328 | [`C10J/PROOF.md`](C10J/PROOF.md) |
 | Digit sum of n² and n³ together | P(digit sum = b(b − 1)/2) = √(6/(πb))·(1 + O(1/b)) on the roots of the right residue class, b = 2ᵏ, k ≥ 36369: the exact share of roots meeting a necessary condition for niceness | [`C10S/PROOF.md`](C10S/PROOF.md) |
@@ -111,7 +111,7 @@ Things not yet tried here that look worth trying, by conjecture:
 | `C10S/`, `C10S3/`, `C10D/`, `C10U/` | the digit-sum theorems; **`C10U/PROOF.md` is the one self-contained proof**, the others are its history |
 | `C12/` | conjecture 12: the reduction, the programs, the per-base output (`chunks.tar.xz`) |
 | `LEAN7/` | Lean 4 proof of `Niceness.conj7` (`pkg/`), with the notes of the formalisation and its independent check |
-| `LEANC/` | Lean 4 formalisation of the digit-sum theorem: `weyl-top/` (Theorem A, done and audited); `BLUEPRINT.md` (the design for Theorems B and C); `digitsum-crude/` (the generic core and Theorem C with crude constants: **proved, no `sorry`; its independent audit is running**); `digitsum-exact/` (Theorems B and C exactly as written: **in progress**, statements in place, most proofs still `sorry`; `NOTES.md` there has the state lemma by lemma) |
+| `LEANC/` | Lean 4 formalisation of the digit-sum theorem: `weyl-top/` (Theorem A, done and audited); `BLUEPRINT.md` (the design for Theorems B and C); `digitsum-crude/` (the generic core and Theorem C with crude constants: **done and audited**); `digitsum-exact/` (Theorems B and C exactly as written: **in progress**, statements in place, most proofs still `sorry`; `NOTES.md` there has the state lemma by lemma) |
 | `BX/`, `CX/`, `N5/` | notes of the closed lines summarised in `DEAD-ENDS.md` |
 | `L7/` | literature notes behind the "is it new" statements |
 | `ADVISOR/` | the outside referee's reports on each written proof, with the directing agent's reading of them |
@@ -139,9 +139,10 @@ machines' accounts). Some vocabulary:
 
 ## Reproducing
 
-- **Lean:** in `LEAN7/pkg/` or `LEANC/weyl-top/`: `lake exe cache get && lake build` (Lean v4.36.0, Mathlib
+- **Lean:** in `LEAN7/pkg/`, `LEANC/weyl-top/` or `LEANC/digitsum-crude/` (which needs `LEANC/weyl-top/` beside
+  it): `lake exe cache get && lake build` (Lean v4.36.0, Mathlib
   v4.36.0; `LEAN7/pkg` pins the conjectures repository as a dependency and proves its statement unchanged);
-  `lake env lean Check.lean` in `LEANC/weyl-top/` prints the axioms.
+  `lake env lean Check.lean` in the two `LEANC` packages prints the axioms.
 - **Proof checks:** `python3 check.py` in a proof directory (Python 3, standard library only).
 - **Counts:** each counter is a single C file with its build line in the directory's README or run script; the
   hit lists and per-piece logs are in `runs/`.

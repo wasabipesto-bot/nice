@@ -101,6 +101,17 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   times smaller (ρ⁴ ≤ 1/2 with the 0.8287 the proof already has); (4) Lemma 10.1 holds for
   m ≥ max(2H + 1, H(d − 1)²). Candidate line "C10T: a lower threshold" with a kill criterion to be written
   first; `C10U/PROOF.md` stays the proof of record and the target of the exact package meanwhile.
+- **2026-12-11 19:15 UTC, the second Lean package is done: the digit-sum theorem with crude constants**
+  (EXPERIMENTS LEANC.C; `LEANC/digitsum-crude/`): generic core and `crude_C`, 5,200 lines, nine relay legs of
+  11–33 minutes after a 13-minute skeleton, two at a time in separate clones; the independent audit passed
+  (statement equal to the design; weaker than the written Theorem C only in the designed ways; definitions
+  tested on small cases). Lessons: (1) the skeleton-first relay worked: every interface defect surfaced in the
+  skeleton, and no runner had to change a statement afterwards; (2) clones with a linked Mathlib directory make
+  parallel legs cheap (43 MB each); (3) simultaneous builds in one repository break each other: hand-ins go
+  under a lock; (4) my time estimates for formalisation were off by two orders of magnitude and should not be
+  used for planning. `FOR-DAN.md`, the Claude doc (rev 52), `PUBLIC/README.md`, `DECISIONS.md` updated; published.
+  The exact package: skeleton done, X1 (the local limit theorem with integrals) and X2 (thresholds, λ_b, the
+  eight standing inequalities) running.
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line

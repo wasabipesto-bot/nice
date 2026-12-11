@@ -1,0 +1,11 @@
+1 (0, 0, 0, 1) g= 1 hb1 exp 6 hb2 exp 4 threshold 2^ 6
+2 (6, 2, 16, 6) g= 10 hb1 exp 220 hb2 exp 32 threshold 2^ 220
+3 (31, 10, 74, 26) g= 46 hb1 exp 1380 hb2 exp 140 threshold 2^ 1380
+4 (129, 42, 403, 134) g= 218 hb1 exp 8284 hb2 exp 665 threshold 2^ 8284
+5 (518, 170, 2087, 690) g= 1030 hb1 exp 51500 hb2 exp 3127 threshold 2^ 51500
+6 (2064, 682, 10338, 3422) g= 4786 hb1 exp 277588 hb2 exp 14470 threshold 2^ 277588
+g= 10 log2b= 220 Dcr(A=1)= 26640
+D= 26640 wmin= 709689600000000000000 wmin<=b: True log2 wmin= 70
+log2 m needed ~ 78065855999999999999890
+error bound 4e5*D/sqrt(w) at wmin: 0.4
+window half-width / b = sqrt(w)/10 = 2664000000.0
