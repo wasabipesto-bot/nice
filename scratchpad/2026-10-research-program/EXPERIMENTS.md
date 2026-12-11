@@ -5,6 +5,44 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LEANC.X Theorems B and C exactly as written proved in Lean 4 and audited: the whole digit-sum theorem is machine-checked (2026-12-11 18:43–20:50 UTC; eventeo; `LEANC/digitsum-exact/`)
+
+- **What.** Lake package `digitsum-exact` (library `DigitSumExact`, 15 modules, 4,107 lines) on the generic core
+  of `digitsum-crude` and on `weyl-top`: `theoremB_i`, `theoremB_ii`, `theoremB_iii`, `theoremB_bracket` (§0.3);
+  `theoremC`, `theoremC'` (any H), `theoremC_large` (the Remark), `theoremC_tendsto`, `theoremC_gaussian` (§0.4);
+  `U_gaussian`, `epsU_le` (Lemma 8.1, with interval integrals and the Gaussian Fourier transform);
+  `Threshold` (x₀, B₀), `Lambda` (λ_b), `Params` (the eight standing inequalities, `exact_coreHyp`), `Eadd`,
+  `Edge` (§9.3), `Range` (§10.2); `Numbers` (§11: 19 statements, the thresholds for d = 2…6 to two decimals,
+  the parameter tables, D = 228 and 370, W_low at 2^1366 and 10^411, the least powers, `theoremC_d3`); and my
+  addition `Headline`: `digit_sum_local_limit` and `digit_sum_local_limit_gaussian` (for fixed b ≥ B₀(d), P, C:
+  |count − m·R_P(s)·U_w(s)| ≤ ε·m·R_P(s)·U_w(s) for all large m and all s with |s − c_w| ≤ C·b·√w; and with the
+  Gaussian density).
+- **How.** Skeleton X0 (14 minutes: 17 definitions, 67 statements, with a clause-by-clause comparison of the final
+  statements against §0.3, §0.4), then six Opus legs in linked clones, two at a time: X1 the local limit theorem
+  (29 minutes; the design's riskiest module), X2 thresholds, λ_b, parameters, error bound (23), X3 edge average
+  and Theorem B (38), X4 range and Theorem C (33), X5 the numbers (22; every one certified by `norm_num` with
+  rational bounds, the module compiles in ten seconds), X7 the headline corollaries and the README (10). About
+  1.8 million subagent tokens. **No statement of the skeleton was changed by any runner**; every written
+  inequality of Lemma 7.4, §9.3, §9.4, §10.2 is true in Lean as written; no number of §11 was found wrong.
+  My checks: `sorry` counts and forbidden constructs after every hand-back; at the end 0 `sorry`,
+  `lake env lean Check.lean` with the three standard axioms for 31 statements; the compiled `theoremC` and
+  `digit_sum_local_limit` read against the written statement and my own.
+- **Audit X6** (a fresh Opus agent, 21 minutes, 288k tokens; `LEANC/digitsum-exact/AUDIT.md`, artifacts in
+  `LEANC/digitsum-exact/audit/`): rebuild of the three packages from the mirrors, exit 0; 34 statements on the
+  standard axioms; Theorem B, Theorem C, the Remark and Lemma 8.1 equivalent to the written text clause by
+  clause (the η clause of Theorem C, `theoremC_gaussian`, `theoremC_tendsto` stronger); `params` against §0.3
+  symbol by symbol: no discrepancy; every number recomputed in Python: agreement; hypotheses of `theoremC`
+  discharged in Lean for P = X³, b = 2^1366 in both cases; headline statements true and non-trivial, with one
+  caveat for the reader (an empty window at C = 0 when w(b − 1) is odd). No Lean counterpart: the "≈"
+  approximations, x₀ beyond two decimals, some intermediate remarks of §11.
+- **Verdict.** The exact package meets its definition of done, and with it the user's order of 2026-12-11
+  (Theorem A; Theorem C with cruder numbers; Theorems B and C as written) is complete, 4 hours 47 minutes after
+  it was given. Total: about 10,300 lines of Lean in three packages (1,000 + 5,200 + 4,100), one design document
+  of 20,000 words, 21 agent legs (1 Fable, 20 Opus), about 5.5 million subagent tokens.
+- **What this changes.** The digit-sum theorem of `DAN12/C10U/PROOF.md` no longer rests on AI readings of a long
+  written proof. Left for a human: to read the Lean statements and the definitions they use, and the question
+  of priority.
+
 ## LEANC.C The digit-sum theorem with crude constants proved in Lean 4 and audited: the generic core and `crude_C` (2026-12-11 17:13–19:13 UTC; eventeo; `LEANC/digitsum-crude/`)
 
 - **What.** Lake package `digitsum-crude` on top of `weyl-top` (Lean v4.36.0, Mathlib v4.36.0), 5,202 lines:

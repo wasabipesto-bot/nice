@@ -1,0 +1,7 @@
+case (beta): b=2^1366, d=3, a'=0, D(1)=228, W_low(1)=7639836
+ m = b^20000000000: w = 60000000001; W_low<=w True; w<b True; C=0.07 <= 0.33 sqrt(ln w)=1.6440: True; lambda=9.959625e-4 <= 1e-3: True; theta bound = 0.025009
+ m = b^333333333333: w = 1000000000000; W_low<=w True; w<b True; C=1.7 <= 0.33 sqrt(ln w)=1.7347: True; lambda=6.156000e-4 <= 1e-3: True; theta bound = 0.015433
+ m = b^20000000000: w = 60000000001; W_low<=w True; w<b True; C=0 <= 0.33 sqrt(ln w)=1.6440: True; lambda=9.308061e-4 <= 1e-3: True; theta bound = 0.023380
+least w for (beta) with C = 0: 10^6*228^2 = 51984000000
+case (alpha): m = b^k with k = 2^1366, w = 3*2^1366 + 1 >= b; A = log_b w = 1.00116029
+ theta bound at C = 0.33 sqrt(ln w) with D = 228: 2.544e-138

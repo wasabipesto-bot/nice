@@ -112,6 +112,19 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   used for planning. `FOR-DAN.md`, the Claude doc (rev 52), `PUBLIC/README.md`, `DECISIONS.md` updated; published.
   The exact package: skeleton done, X1 (the local limit theorem with integrals) and X2 (thresholds, λ_b, the
   eight standing inequalities) running.
+- **2026-12-11 20:51 UTC, THE FORMALISATION ORDER IS COMPLETE: all three Lean packages are done and audited**
+  (EXPERIMENTS LEANC.A, LEANC.C, LEANC.X): Theorem A; the generic core and the theorem with crude constants;
+  Theorems B and C exactly as written with Lemma 8.1, every number of §11 and two one-line corollaries. About
+  10,300 lines, 21 agent legs, 4 h 47 min from the user's order. The last audit found every final statement
+  equivalent to or stronger than the written one. The two-hourly check task is disabled, eventeo's hold file
+  removed. `FOR-DAN.md`, the Claude doc (rev 53), `PUBLIC/README.md`, `DECISIONS.md` say so; published.
+  **For the next cycle:** (1) the research line "C10T: a lower base threshold" from `LEANC/IDEAS.md` (the exponent
+  κ of condition (K); the comparison needs only b ≥ 10; W_low four times smaller; D6's window up to one standard
+  deviation): with a formal core in place, a changed parameter set can be re-proved by re-discharging `CoreHyp`,
+  so an improved theorem could be formalised in hours; write the kill criterion first. (2) `DECISIONS.md` item 8
+  (Lean for conjectures 6 and 10): the cost argument behind "default no" is gone; conjecture 10 is a digit-product
+  statistic the core's machinery was built from, and a Lean proof of his `conj10` and `conj6` statements is now
+  a matter of days at most: re-raise it to the user with the new cost. (3) Choose the next deep line.
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line

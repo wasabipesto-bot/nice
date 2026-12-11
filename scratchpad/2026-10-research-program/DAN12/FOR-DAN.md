@@ -12,8 +12,9 @@ as open for degree 3 and higher, (added 2026-12-10) that statement for every int
 d ≥ 2, with the threshold for cubes lowered to e^946, and (added 2026-12-11) in every integer base above the threshold,
 not only prime powers; the whole proof is now one self-contained document, `DAN12/C10U/PROOF.md`, and (added
 2026-12-11) the inverse theorem it rests on, its Theorem A, is proved in Lean 4 (`LEANC/weyl-top/`), and so is a
-form of its final theorem with cruder constants and a narrower window (`LEANC/digitsum-crude/`); the theorems
-exactly as written are not yet.** Conjecture 7 was also proved here, independently, on the same day; that section is
+form of its final theorem with cruder constants and a narrower window (`LEANC/digitsum-crude/`), and (the same
+evening) so are Theorems B and C exactly as written (`LEANC/digitsum-exact/`): the whole digit-sum theorem is now
+checked by Lean.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -286,9 +287,8 @@ where U_b is the law of the sum of b independent uniform digits. Hence P(Σ = b(
 
 ## The digit sum of P(n) for every integer polynomial of degree d ≥ 2, in every large base (`DAN12/C10U/PROOF.md`: one self-contained proof)
 
-**Theorem (written proofs, 2026-12-10 for prime powers and 2026-12-11 for every base; no human has read them. In
-Lean since 2026-12-11: the inverse theorem, Theorem A, and a form of Theorem C with cruder constants and a
-narrower window; not yet the statement below as written).** Let d ≥ 2 and P ∈ ℤ[X] of degree d with leading coefficient ℓ ≥ 1 and P(n) ≥ 0 for every integer n ≥ 0. Let
+**Theorem (written proofs, 2026-12-10 for prime powers and 2026-12-11 for every base; no human has read them;
+proved in Lean on 2026-12-11 exactly as stated here, `LEANC/digitsum-exact/`).** Let d ≥ 2 and P ∈ ℤ[X] of degree d with leading coefficient ℓ ≥ 1 and P(n) ≥ 0 for every integer n ≥ 0. Let
 q be an integer with q ≥ B₀(d), where
 B₀(2) = e^151.38, B₀(3) = e^946.23, B₀(4) = e^5650.73 (in general the root of ln q = 3g_d·ln(ln q + 4) with
 g_d = (d + 1)e_d + 2d, e_d = (2/3)(4^(d−1) − 1)), and let ℓ ≤ q^a′ for an integer 0 ≤ a′ ≤ log₂ q. Let H ≥ 1 bound
@@ -345,8 +345,28 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   differs from the written proof in nine places, each proved on paper first (`LEANC/BLUEPRINT.md` §4): among
   them a finite Fourier inversion instead of an integral, and an elementary proof that the law of a sum of
   uniform digits is flat near its centre, in place of a local limit theorem for it.
-  **Theorems B and C exactly as written (the wide window, the written constants) are not in Lean yet;** that
-  package is in progress (`LEANC/README.md`).
+- **In Lean (2026-12-11): Theorems B and C exactly as written.** `LEANC/digitsum-exact/` (library `DigitSumExact`,
+  4,100 lines, on top of the generic core of the package above): `theoremB_i`, `theoremB_ii`, `theoremB_iii`,
+  `theoremB_bracket` (Theorem B of the written proof: n on an interval, with its parameters m₀, K₁, K₂, c_ρ, D,
+  W_low as written), `theoremC` (the statement at the head of this section: the window C ≤ 0.33·√(ln w), the
+  three error terms 25(C + 1)D/√w + 0.43·w^(−1/3) + 1.48·q^(−1/2)·w^(−0.0465), the threshold B₀(d), both cases on
+  w), `theoremC_large` (the remark that the cap a′ ≤ log₂ q may be replaced by w ≥ max(q, 2^a′)), `U_gaussian` and
+  `epsU_le` (the explicit local limit theorem for a sum of N uniform digits, error ≤ 0.21/N), and every number of
+  the written tables: the thresholds x₀(g_d) to two decimals for d = 2, …, 6 (151.37…, 946.22…, 5650.72…,
+  32060.28…, 173188.47…), D = 228 for cubes in prime-power bases and 370 for powers of ten, W_low at 2^1366 and
+  10^411. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`. **Two corollaries state the result in
+  one line each:** for fixed d ≥ 2, q ≥ B₀(d), P and C ≥ 0, for every ε > 0 and all large m, for every k with
+  |k − w(q − 1)/2| ≤ C·q·√w,
+
+    |#{0 ≤ n < m : s_q(P(n)) = k} − m·R_P(k)·U_w(k)| ≤ ε·m·R_P(k)·U_w(k)   (`digit_sum_local_limit`),
+
+  and the same with exp(−(k − c_w)²/(2σ_w²))/√(2πσ_w²) in place of U_w(k) (`digit_sum_local_limit_gaussian`).
+  An agent that did not write the package rebuilt all three packages from the sources and tried to break the
+  claim that the Lean statements say what the written ones say: Theorem B, Theorem C, the remark and the
+  uniform-digit lemma are equivalent to the written text clause by clause (two clauses are stronger), the
+  parameters agree symbol by symbol, an independent recomputation agrees with every number, and the hypotheses
+  were discharged inside Lean for P = X³ at q = 2^1366 in both cases on w (`LEANC/digitsum-exact/AUDIT.md`). What
+  has no Lean counterpart: the approximations written with "≈" and some intermediate remarks of the tables.
 - **What is new against the cube theorem below.** Every degree and every integer polynomial: no condition on the
   common factors of ℓ with q or q − 1, none on the lower coefficients, no monotonicity. For cubes the base threshold
   falls from e^10812 to e^946.
@@ -389,9 +409,11 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   primes of q is cleared by qⁱ only from i ≈ λ_q·K on, so the proof's edge must be longer. It was written by the
   director and read by one independent agent (no error found); the changed lemma was tested exhaustively by two
   independent programs at composite bases up to 2310.
-  **All readers of the written proof were AI systems.** Since 2026-12-11 Theorem A and the crude-constant form of
-  Theorem C have formal proofs, so for those a human need only read the Lean statements and definitions; the
-  statement as written above still needs a human expert or the completed formalisation.
+  **All readers of the written proof were AI systems. Since 2026-12-11 the theorem does not rest on those
+  readings: it is proved in Lean as stated.** What a human still has to check is that the Lean statements and
+  the definitions they use (the two one-line corollaries and about sixty lines of definitions are enough) say
+  what is claimed; that check has so far been made by AI agents only. The priority question (is it new) is
+  untouched by the formal proof.
 
 ## The digit sum of cubes in a fixed base: an answer to Problem 2 of Drmota–Mauduit–Rivat for X³ in large prime-power bases (`DAN12/C10S3/PROOF-NX.md`, `PROOF-PRIMES.md`, `PROOF.md`)
 
@@ -430,8 +452,8 @@ q − 1. **For a fixed base q the error tends to 0 as m → ∞.** (U_w(k)·σ_w
   n ≤ m. Links 1–3 were each read by the program director, by an outside model as a hostile referee, and by an
   independent agent with experiments that could have falsified single steps; link 4 by the director and an
   independent agent (its route was the referee's suggestion). Repairs so far were of roundings and justifications,
-  never of a statement. **All readers were AI systems. Before any public claim this needs a human expert or a
-  formal proof.**
+  never of a statement. **All readers were AI systems.** The theorem of the section above, which contains this
+  one with better constants, is proved in Lean since 2026-12-11 (`theoremC_d3` there is the cube case).
 
 ## The digit sum of cubes alone, in bases as small as a power of log N (`DAN12/C10S3/PROOF.md`)
 
@@ -619,9 +641,10 @@ the objects proved about or counted above.
 - **Lean proofs of 8 and 9.** The counts behind them run over 3.3 × 10¹³ and 2.1 × 10¹³ candidates, far beyond
   `native_decide`; we see no route to a kernel-checked proof of them.
 
-The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). A second
-package, `LEANC/weyl-top/`, proves Theorem A of the digit-sum proof, and a third, `LEANC/digitsum-crude/`, the
-digit-sum theorem with crude constants (in each: `lake exe cache get && lake build`, then
-`lake env lean Check.lean` for the axioms; the third needs the second beside it). The
+The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). Three more
+packages prove the digit-sum theorem: `LEANC/weyl-top/` (Theorem A), `LEANC/digitsum-crude/` (the generic core and
+the theorem with crude constants) and `LEANC/digitsum-exact/` (Theorems B and C as written); in each:
+`lake exe cache get && lake build`, then `lake env lean Check.lean` for the axioms (each needs the earlier ones
+beside it). The
 full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

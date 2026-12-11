@@ -47,9 +47,9 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
   https://github.com/wasabipesto-bot/niceness-conjectures (built from the working files by `PUBLIC/publish.py`;
   kept current with each result). Still yours: telling anyone about it (items 11 and 12).
 - **New 2026-12-11, evening: the Lean formalisation runs** (your order: Theorem A, then Theorem C with cruder numbers,
-  then Theorems B and C as written; `LEANC/README.md`). **Theorem A is done** (16:44 UTC: `LEANC/weyl-top/`) **and so is Theorem C with crude constants** (19:13 UTC:
-  `LEANC/digitsum-crude/`; both without `sorry`, standard axioms, independently rebuilt, statements audited);
-  the package with the theorems exactly as written is in progress. **And a date:** the market on the twelve conjectures
+  then Theorems B and C as written; `LEANC/README.md`). **All three are done and audited** (Theorem A 16:44 UTC, the theorem with crude constants 19:13 UTC,
+  Theorems B and C exactly as written 20:50 UTC; `LEANC/weyl-top/`, `LEANC/digitsum-crude/`, `LEANC/digitsum-exact/`):
+  the digit-sum theorem is machine-checked as stated in `DAN12/C10U/PROOF.md`. **And a date:** the market on the twelve conjectures
   resolves unresolved answers NO at the end of 2026; four of them are answered in the unpublished document for
   its author (item 11).
 - **New 2026-12-11, afternoon: the whole proof is one self-contained document**, `DAN12/C10U/PROOF.md` (15,400 words),
@@ -260,12 +260,14 @@ independent checker agents. No error of substance was found in any link, but a c
 - **(c) A formal proof: decided 2026-12-11.** You ordered all three Lean packages (Theorem A; Theorem C with cruder
   numbers; Theorems B and C as written), continually until complete (`DECIDED.md`; state `LEANC/README.md`). When a
   package is done you are told in a message that stands alone. A formal proof would reduce (b) to reading the
-  Lean statements. **State 2026-12-11 19:14 UTC: two of the three packages are done and audited:**
-  Theorem A (`LEANC/weyl-top/`) and Theorem C with crude constants (`LEANC/digitsum-crude/`: every degree, every
-  base above 2^220 / 2^1380 / 2^8284, a window of 0.35 standard deviations, error tending to 0; audit
-  `LEANC/digitsum-crude/AUDIT.md`). So a machine-checked local limit theorem of the kind the 2011 problem asks
-  for now exists, in a narrower window than the written one; what a human has to read is its Lean statement and
-  about forty lines of definitions. Theorems B and C exactly as written are in progress.
+  Lean statements. **Done 2026-12-11 20:50 UTC: all three packages are finished and audited.** Theorem A
+  (`LEANC/weyl-top/`), the theorem with crude constants (`LEANC/digitsum-crude/`), and **Theorems B and C exactly as
+  written, with every number of the tables** (`LEANC/digitsum-exact/`; audit `LEANC/digitsum-exact/AUDIT.md`:
+  equivalent to the written statements clause by clause, parameters symbol by symbol, numbers recomputed,
+  nothing vacuous). Two corollaries state the result in one line each (`Headline.lean`). So the result no longer
+  rests on AI readings of a 15,000-word proof; what is left for a human is to read the Lean statements and about
+  sixty lines of definitions (so far read by AI agents only), and the priority question, which a formal proof
+  does not touch.
 - **(d) A write-up for the arXiv** by another agent or by you, after (b) or (c).
 
 **Added 2026-12-11 17:07 UTC: published, with its limits stated.** By your order the proof and everything around

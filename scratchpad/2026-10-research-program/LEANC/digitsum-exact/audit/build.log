@@ -1,0 +1,46 @@
+Fri Dec 11 08:31:13 PM UTC 2026
+cmd: taskset -c 0-2 nice -n 10 lake build
+⚠ [18252/18322] Built WeylTop.Basic (18s)
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18322] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18322] Built WeylTop.Expo (18s)
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18322] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18256/18322] Built DigitSumCore.Exponents (9.5s)
+✔ [18258/18322] Built DigitSumCore.Basic (11s)
+✔ [18260/18322] Built WeylTop.VanDerCorput (12s)
+✔ [18261/18322] Built DigitSumCore.Dist (12s)
+✔ [18264/18322] Built DigitSumExact.Defs (13s)
+✔ [18266/18322] Built DigitSumCore.Fourier (15s)
+✔ [18268/18322] Built DigitSumCore.Residue (22s)
+✔ [18269/18322] Built DigitSumExact.Threshold (23s)
+✔ [18272/18322] Built WeylTop.Vinogradov (55s)
+✔ [18274/18322] Built DigitSumCore.Smooth (33s)
+✔ [18276/18322] Built DigitSumExact.Lambda (21s)
+✔ [18278/18322] Built DigitSumCore.Arc (49s)
+✔ [18280/18322] Built DigitSumCore.PolySize (75s)
+✔ [18282/18322] Built DigitSumCore.Phi (64s)
+✔ [18284/18322] Built WeylTop.Main (42s)
+✔ [18286/18322] Built DigitSumCore.Uniform (9.3s)
+✔ [18288/18322] Built DigitSumCore.Envelope (15s)
+✔ [18290/18322] Built DigitSumCore.Transfer (11s)
+✔ [18292/18322] Built DigitSumExact.LLT.Kernel (17s)
+✔ [18294/18322] Built DigitSumCore.Model (41s)
+✔ [18296/18322] Built DigitSumExact.LLT.Integrals (26s)
+✔ [18298/18322] Built DigitSumCore.Compare (17s)
+✔ [18300/18322] Built DigitSumExact.LLT.Main (21s)
+✔ [18302/18322] Built DigitSumCore.Generic (14s)
+✔ [18304/18322] Built DigitSumExact.Params (16s)
+✔ [18306/18322] Built DigitSumExact.Eadd (21s)
+✔ [18308/18322] Built DigitSumExact.Edge (58s)
+✔ [18310/18322] Built DigitSumExact.Range (62s)
+✔ [18312/18322] Built DigitSumExact.TheoremB (26s)
+✔ [18314/18322] Built DigitSumExact.TheoremC (34s)
+✔ [18316/18322] Built DigitSumExact.Numbers (15s)
+✔ [18318/18322] Built DigitSumExact.Headline (28s)
+✔ [18320/18322] Built DigitSumExact (4.6s)
+Build completed successfully (18322 jobs).
+EXIT 0
+Fri Dec 11 08:37:29 PM UTC 2026

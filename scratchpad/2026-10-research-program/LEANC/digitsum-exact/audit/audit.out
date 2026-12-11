@@ -1,0 +1,445 @@
+'DigitSum.digit_sum_local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.digit_sum_local_limit_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremB_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremB_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremB_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremB_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremC'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremC_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremC_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremC_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.U_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.epsU_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.exponent_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.threshold_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.threshold_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.threshold_d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.threshold_d5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.threshold_d6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.params_table_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.params_table_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.params_table_d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.D_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.lam_pow_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.D_d3_pow_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.lam_two_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.Wlow_d3_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.Wlow_d3_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.least_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.beta_cond_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.D_d3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.theoremC_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.x0_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.height_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+digit_sum_local_limit : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (b : ℕ),
+      (((B0 d) ≤ ↑b) →
+        (∀ (P : ℤ[X]),
+          ((P.natDegree = d) →
+            ((0 < P.leadingCoeff) →
+              ((∀ (n : ℕ), (0 ≤ (eval (↑n) P))) →
+                (∀ (C : ℝ),
+                  ((0 ≤ C) →
+                    (∀ (ε : ℝ),
+                      ((0 < ε) →
+                        (∃ m₀,
+                          (∀ (m : ℕ),
+                            ((m₀ ≤ m) →
+                              (∀ (w : ℕ),
+                                ((w = (b.digits (eval (↑m) P).toNat).length) →
+                                  (∀ (s : ℤ),
+                                    ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                                      (|(↑(#({n ∈ (range m) | (↑(b.digits (eval (↑n) P).toNat).sum = s)})) -
+                                            ((↑m * ↑(RP b P s)) * (U b w s)))| ≤
+                                        (ε * ((↑m * ↑(RP b P s)) * (U b w s))))))))))))))))))))))
+digit_sum_local_limit_gaussian : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (b : ℕ),
+      (((B0 d) ≤ ↑b) →
+        (∀ (P : ℤ[X]),
+          ((P.natDegree = d) →
+            ((0 < P.leadingCoeff) →
+              ((∀ (n : ℕ), (0 ≤ (eval (↑n) P))) →
+                (∀ (C : ℝ),
+                  ((0 ≤ C) →
+                    (∀ (ε : ℝ),
+                      ((0 < ε) →
+                        (∃ m₀,
+                          (∀ (m : ℕ),
+                            ((m₀ ≤ m) →
+                              (∀ (w : ℕ),
+                                ((w = (b.digits (eval (↑m) P).toNat).length) →
+                                  (∀ (s : ℤ),
+                                    ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                                      (|(↑(#({n ∈ (range m) | (↑(b.digits (eval (↑n) P).toNat).sum = s)})) -
+                                            ((↑m * ↑(RP b P s)) *
+                                              ((Real.exp ((-((↑s - (cen b w)) ^ 2)) / (2 * (sig2 b w)))) /
+                                                √((2 * Real.pi) * (sig2 b w)))))| ≤
+                                        (ε *
+                                          ((↑m * ↑(RP b P s)) *
+                                            ((Real.exp ((-((↑s - (cen b w)) ^ 2)) / (2 * (sig2 b w)))) /
+                                              √((2 * Real.pi) * (sig2 b w))))))))))))))))))))))))
+@theoremB_i : ∀ {d b a' κ₀ w M : ℕ} {A : ℝ} {P : ℤ[X]} {m₁ : ℤ},
+  ((HypB d b a' κ₀ w M A P m₁) →
+    (∀ (s : ℤ),
+      ((((epsU (w - (2 * (params d b a' κ₀ A).D))) * (Real.exp (uB b w (params d b a' κ₀ A).D s))) <
+          (Real.exp (-(nuM b w (params d b a' κ₀ A).D s)))) →
+        (|((prob M fun t => (↑(sP b w P m₁ t) = s)) - (((↑b - 1) * (nu b P m₁ M s)) * (U b w s)))| ≤
+          (((epsB b w (params d b a' κ₀ A).D s) * (((↑b - 1) * (nu b P m₁ M s)) * (U b w s))) +
+            (2 * (↑b ^ (((-1.2) * A) - (3 / 2)))))))))
+@theoremB_ii : ∀ {d b a' κ₀ w M : ℕ} {A : ℝ} {P : ℤ[X]} {m₁ : ℤ},
+  ((HypB d b a' κ₀ w M A P m₁) →
+    (∀ (s : ℤ) (C : ℝ),
+      ((0 ≤ C) →
+        ((C ≤ (0.33 * √(Real.log ↑w))) →
+          ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+            (((((C + 1) * ↑(params d b a' κ₀ A).D) / √↑w) ≤ (1 / 1000)) →
+              ((((epsU (w - (2 * (params d b a' κ₀ A).D))) * (Real.exp (uB b w (params d b a' κ₀ A).D s))) <
+                  (Real.exp (-(nuM b w (params d b a' κ₀ A).D s)))) ∧
+                ((epsB b w (params d b a' κ₀ A).D s) ≤
+                  ((25 * (((C + 1) * ↑(params d b a' κ₀ A).D) / √↑w)) + (0.43 * (↑w ^ (-(1 / 3)))))))))))))
+@theoremB_iii : ∀ {d b a' κ₀ w M : ℕ} {A : ℝ} {P : ℤ[X]} {m₁ : ℤ},
+  ((HypB d b a' κ₀ w M A P m₁) →
+    (∀ (s : ℤ) (C : ℝ),
+      ((0 ≤ C) →
+        ((C ≤ (0.33 * √(Real.log ↑w))) →
+          ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+            (((((C + 1) * ↑(params d b a' κ₀ A).D) / √↑w) ≤ (1 / 1000)) →
+              ((((RP b P s) = 0) → (((prob M fun t => (↑(sP b w P m₁ t) = s)) = 0) ∧ ((nu b P m₁ M s) = 0))) ∧
+                ((((RP b P s) ≠ 0) →
+                    ((((1.36 * (↑b)⁻¹) * (↑w ^ (-1.1535))) ≤ (((↑b - 1) * (nu b P m₁ M s)) * (U b w s))) ∧
+                      (∃ ϑ,
+                        ((|ϑ| ≤
+                            (((25 * (((C + 1) * ↑(params d b a' κ₀ A).D) / √↑w)) + (0.43 * (↑w ^ (-(1 / 3))))) +
+                              ((1.48 * (↑b ^ (((-1.2) * A) - (1 / 2)))) * (↑w ^ 1.1535)))) ∧
+                          ((prob M fun t => (↑(sP b w P m₁ t) = s)) =
+                            ((((↑b - 1) * (nu b P m₁ M s)) * (U b w s)) * (1 + ϑ))))))) ∧
+                  (((1.48 * (↑b ^ (((-1.2) * A) - (1 / 2)))) * (↑w ^ 1.1535)) ≤ (1.48 * (↑b ^ (-(1 / 2)))))))))))))
+@theoremB_bracket : ∀ {d b a' κ₀ w M : ℕ} {A : ℝ} {P : ℤ[X]} {m₁ : ℤ},
+  ((HypB d b a' κ₀ w M A P m₁) →
+    (∀ (s : ℤ),
+      ((|(((↑b - 1) * (nu b P m₁ M s)) - ↑(RP b P s))| ≤ (↑(RP b P s) * ((↑b - 1) / ↑M))) ∧
+        (((↑b - 1) / ↑M) < (2 * (↑b ^ (1 - (((↑w - ↑κ₀) - ↑a') / ↑d))))))))
+theoremC : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (b : ℕ),
+      (((B0 d) ≤ ↑b) →
+        (∀ (P : ℤ[X]),
+          ((P.natDegree = d) →
+            ((0 < P.leadingCoeff) →
+              ((∀ (n : ℕ), (0 ≤ (eval (↑n) P))) →
+                (∀ (a' : ℕ),
+                  ((P.leadingCoeff ≤ (↑b ^ a')) →
+                    ((↑a' ≤ (Real.logb 2 ↑b)) →
+                      (∀ (m : ℕ),
+                        ((((d * (height P)) ^ 2) ≤ m) →
+                          (∀ m₁ ≤ 1,
+                            (∀ (w : ℕ),
+                              ((w = (b.digits (eval (↑m) P).toNat).length) →
+                                (∀ (A : ℝ),
+                                  ((A = (max 1 (Real.logb ↑b ↑w))) →
+                                    (∀ (C : ℝ),
+                                      ((0 ≤ C) →
+                                        ((C ≤ (0.33 * √(Real.log ↑w))) →
+                                          (∀ (s : ℤ),
+                                            ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                                              (((b ≤ w) ∨
+                                                  (((params d b a' 1 1).Wlow ≤ w) ∧
+                                                    ((w < b) ∧
+                                                      ((((C + 1) * ↑(params d b a' 1 1).D) / √↑w) ≤ (1 / 1000))))) →
+                                                (have count :=
+                                                  (#({n ∈ (Ico m₁ (m₁ + m)) |
+                                                      (↑(b.digits (eval (↑n) P).toNat).sum = s)}));
+                                                ((∃ η,
+                                                    ((|η| ≤ ((↑b - 1) / ↑m)) ∧
+                                                      (((↑b - 1) * (nu b P (↑m₁) m s)) = (↑(RP b P s) * (1 + η))))) ∧
+                                                  ((((RP b P s) = 0) → (count = 0)) ∧
+                                                    (((RP b P s) ≠ 0) →
+                                                      (∃ ϑ,
+                                                        ((|ϑ| ≤
+                                                            (((((25 * (C + 1)) * ↑(params d b a' 1 A).D) / √↑w) +
+                                                                (0.43 * (↑w ^ (-(1 / 3))))) +
+                                                              ((1.48 * (↑b ^ (-(1 / 2)))) * (↑w ^ (-465e-4))))) ∧
+                                                          (↑count =
+                                                            ((((↑m * (↑b - 1)) * (nu b P (↑m₁) m s)) * (U b w s)) *
+                                                              (1 + ϑ))))))))))))))))))))))))))))))))
+theoremC_large : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (b : ℕ),
+      (((B0 d) ≤ ↑b) →
+        (∀ (P : ℤ[X]),
+          ((P.natDegree = d) →
+            ((0 < P.leadingCoeff) →
+              ((∀ (n : ℕ), (0 ≤ (eval (↑n) P))) →
+                (∀ (a' : ℕ),
+                  ((P.leadingCoeff ≤ (↑b ^ a')) →
+                    (∀ (m : ℕ),
+                      ((((d * (height P)) ^ 2) ≤ m) →
+                        (∀ m₁ ≤ 1,
+                          (∀ (w : ℕ),
+                            ((w = (b.digits (eval (↑m) P).toNat).length) →
+                              (∀ (A : ℝ),
+                                ((A = (max 1 (Real.logb ↑b ↑w))) →
+                                  (∀ (C : ℝ),
+                                    ((0 ≤ C) →
+                                      ((C ≤ (0.33 * √(Real.log ↑w))) →
+                                        (∀ (s : ℤ),
+                                          ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                                            ((((max b (2 ^ a')) ≤ w) ∨
+                                                (((params d b a' 1 1).Wlow ≤ w) ∧
+                                                  ((w < b) ∧
+                                                    ((((C + 1) * ↑(params d b a' 1 1).D) / √↑w) ≤ (1 / 1000))))) →
+                                              (have count :=
+                                                (#({n ∈ (Ico m₁ (m₁ + m)) |
+                                                    (↑(b.digits (eval (↑n) P).toNat).sum = s)}));
+                                              ((∃ η,
+                                                  ((|η| ≤ ((↑b - 1) / ↑m)) ∧
+                                                    (((↑b - 1) * (nu b P (↑m₁) m s)) = (↑(RP b P s) * (1 + η))))) ∧
+                                                ((((RP b P s) = 0) → (count = 0)) ∧
+                                                  (((RP b P s) ≠ 0) →
+                                                    (∃ ϑ,
+                                                      ((|ϑ| ≤
+                                                          (((((25 * (C + 1)) * ↑(params d b a' 1 A).D) / √↑w) +
+                                                              (0.43 * (↑w ^ (-(1 / 3))))) +
+                                                            ((1.48 * (↑b ^ (-(1 / 2)))) * (↑w ^ (-465e-4))))) ∧
+                                                        (↑count =
+                                                          ((((↑m * (↑b - 1)) * (nu b P (↑m₁) m s)) * (U b w s)) *
+                                                            (1 + ϑ)))))))))))))))))))))))))))))))
+theoremC_tendsto : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (b : ℕ),
+      ((2 ≤ b) →
+        (∀ (P : ℤ[X]),
+          ((P.natDegree = d) →
+            ((0 < P.leadingCoeff) →
+              (∀ (a' : ℕ) (ε : ℝ),
+                ((0 < ε) →
+                  (∃ m₀,
+                    (∀ (m : ℕ),
+                      ((m₀ ≤ m) →
+                        (∀ (w : ℕ),
+                          ((w = (b.digits (eval (↑m) P).toNat).length) →
+                            ((b ≤ w) ∧
+                              ((((↑b - 1) / ↑m) ≤ ε) ∧
+                                (∀ (C : ℝ),
+                                  ((0 ≤ C) →
+                                    ((C ≤ (0.33 * √(Real.log ↑w))) →
+                                      ((((((25 * (C + 1)) * ↑(params d b a' 1 (max 1 (Real.logb ↑b ↑w))).D) / √↑w) +
+                                            (0.43 * (↑w ^ (-(1 / 3))))) +
+                                          ((1.48 * (↑b ^ (-(1 / 2)))) * (↑w ^ (-465e-4)))) ≤
+                                        ε)))))))))))))))))))
+theoremC_gaussian : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (b : ℕ),
+      (((B0 d) ≤ ↑b) →
+        (∀ (w : ℕ),
+          ((64 ≤ w) →
+            (∀ (C : ℝ),
+              ((0 ≤ C) →
+                ((C ≤ (0.33 * √(Real.log ↑w))) →
+                  (∀ (s : ℤ),
+                    ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                      (∃ r',
+                        ((|r'| ≤ (0.21 * (↑w ^ (-0.3465999)))) ∧
+                          ((U b w s) =
+                            (((Real.exp ((-((↑s - (cen b w)) ^ 2)) / (2 * (sig2 b w)))) /
+                                (√(sig2 b w) * √(2 * Real.pi))) *
+                              (1 + r')))))))))))))))
+U_gaussian : ∀ (b N : ℕ),
+  ((64 ≤ b) →
+    ((4 ≤ N) →
+      (∀ (x : ℤ),
+        (|(((√(sig2 b N) * √(2 * Real.pi)) * (U b N x)) - (Real.exp ((-((↑x - (cen b N)) ^ 2)) / (2 * (sig2 b N)))))| ≤
+          (epsU N)))))
+@epsU_le : ∀ {N : ℕ}, ((64 ≤ N) → ((epsU N) ≤ (0.21 / ↑N)))
+x0_spec : ∀ (g : ℝ),
+  ((10 ≤ g) →
+    ((((3 * g) - 4) < (x0 g)) ∧
+      ((((x0 g) - ((3 * g) * (Real.log ((x0 g) + 4)))) = 0) ∧
+        (∀ (y : ℝ), ((((3 * g) - 4) < y) → (((y - ((3 * g) * (Real.log (y + 4)))) = 0) → (y = (x0 g))))))))
+exponent_table : gE 2 = 10 ∧
+  gE 3 = 46 ∧
+    gE 4 = 218 ∧
+      gE 5 = 1030 ∧
+        gE 6 = 4786 ∧
+          2 * expA 2 + expC 2 + 4 = 32 ∧
+            2 * expA 3 + expC 3 + 4 = 140 ∧
+              2 * expA 4 + expC 4 + 4 = 665 ∧ 2 * expA 5 + expC 5 + 4 = 3127 ∧ 2 * expA 6 + expC 6 + 4 = 14470
+threshold_d2 : 151.37 < x0 ↑(gE 2) ∧ x0 ↑(gE 2) ≤ 151.38 ∧ B0 2 = Real.exp (x0 ↑(gE 2)) ∧ B0 2 ≤ Real.exp 151.38
+threshold_d3 : 946.22 < x0 ↑(gE 3) ∧ x0 ↑(gE 3) ≤ 946.23 ∧ B0 3 = Real.exp (x0 ↑(gE 3)) ∧ B0 3 ≤ Real.exp 946.23
+threshold_d4 : 5650.72 < x0 ↑(gE 4) ∧ x0 ↑(gE 4) ≤ 5650.73 ∧ B0 4 = Real.exp (x0 ↑(gE 4)) ∧ B0 4 ≤ Real.exp 5650.73
+threshold_d5 : 32060.28 < x0 ↑(gE 5) ∧ x0 ↑(gE 5) ≤ 32060.29 ∧ B0 5 = Real.exp (x0 ↑(gE 5)) ∧ B0 5 ≤ Real.exp 32060.29
+threshold_d6 : 173188.47 < x0 ↑(gE 6) ∧
+  x0 ↑(gE 6) ≤ 173188.48 ∧ B0 6 = Real.exp (x0 ↑(gE 6)) ∧ B0 6 ≤ Real.exp 173188.48
+@params_table_d2 : ∀ {b : ℕ},
+  IsPrimePow b →
+    (params 2 b 0 1 1).m₀ = 6 ∧
+      (params 2 b 0 1 1).K₁ = 13 ∧
+        (params 2 b 0 1 1).K₂ = 38 ∧
+          (params 2 b 0 1 1).D = 60 ∧ (params 2 b 0 1 1).cρ = 90.1 ∧ 10 ^ 6 * (params 2 b 0 1 1).D ^ 2 = 3600000000
+@params_table_d3 : ∀ {b : ℕ},
+  IsPrimePow b →
+    (params 3 b 0 1 1).m₀ = 6 ∧
+      (params 3 b 0 1 1).K₁ = 61 ∧
+        (params 3 b 0 1 1).K₂ = 158 ∧
+          (params 3 b 0 1 1).D = 228 ∧
+            (params 3 b 0 1 1).cρ = 88.4 + 17 / 46 ∧ 10 ^ 6 * (params 3 b 0 1 1).D ^ 2 = 51984000000
+@params_table_d4 : ∀ {b : ℕ},
+  IsPrimePow b →
+    (params 4 b 0 1 1).m₀ = 6 ∧
+      (params 4 b 0 1 1).K₁ = 253 ∧
+        (params 4 b 0 1 1).K₂ = 806 ∧
+          (params 4 b 0 1 1).D = 1068 ∧
+            (params 4 b 0 1 1).cρ = 88.4 + 17 / 218 ∧ 10 ^ 6 * (params 4 b 0 1 1).D ^ 2 = 1140624000000
+D_d3 : ∀ (b : ℕ), (params 3 b 0 1 1).D = 167 + ⌈61 * lam b⌉₊
+@lam_pow_ten : ∀ {j : ℕ}, 1 ≤ j → lam (10 ^ j) = Real.logb 2 10
+@D_d3_pow_ten : ∀ {j : ℕ},
+  1 ≤ j → (params 3 (10 ^ j) 0 1 1).D = 370 ∧ 10 ^ 6 * (params 3 (10 ^ j) 0 1 1).D ^ 2 = 136900000000
+@lam_two_mod_four : ∀ {b : ℕ}, b % 4 = 2 → lam b = Real.logb 2 ↑b
+Wlow_d3_two : (params 3 (2 ^ 1366) 0 1 1).Wlow = 7639836
+Wlow_d3_ten : (params 3 (10 ^ 411) 0 1 1).Wlow = 7636277
+least_powers : 2 ^ 1365 < Real.exp 946.23 ∧
+  Real.exp 946.23 ≤ 2 ^ 1366 ∧ 10 ^ 410 < Real.exp 946.23 ∧ Real.exp 946.23 ≤ 10 ^ 411
+@beta_cond_iff : ∀ {C D w : ℝ}, 0 ≤ C → 0 ≤ D → 0 < w → ((C + 1) * D / √w ≤ 1 / 1000 ↔ 10 ^ 6 * D ^ 2 * (C + 1) ^ 2 ≤ w)
+@D_d3_le : ∀ {b : ℕ}, IsPrimePow b → ∀ {A : ℝ}, 1 ≤ A → ↑(params 3 b 0 1 A).D ≤ 67.6 * A + 190.1
+theoremC_d3 : ∀ (b : ℕ),
+  (((B0 3) ≤ ↑b) →
+    ((IsPrimePow b) →
+      (∀ (P : ℤ[X]),
+        ((P.natDegree = 3) →
+          ((0 < P.leadingCoeff) →
+            ((∀ (n : ℕ), (0 ≤ (eval (↑n) P))) →
+              ((P.leadingCoeff ≤ 1) →
+                (∀ (m : ℕ),
+                  ((((3 * (height P)) ^ 2) ≤ m) →
+                    (∀ m₁ ≤ 1,
+                      (∀ (w : ℕ),
+                        ((w = (b.digits (eval (↑m) P).toNat).length) →
+                          (∀ (C : ℝ),
+                            ((0 ≤ C) →
+                              ((C ≤ (0.33 * √(Real.log ↑w))) →
+                                (∀ (s : ℤ),
+                                  ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                                    (((b ≤ w) ∨
+                                        (((params 3 b 0 1 1).Wlow ≤ w) ∧
+                                          ((w < b) ∧ ((((C + 1) * ↑(params 3 b 0 1 1).D) / √↑w) ≤ (1 / 1000))))) →
+                                      (have count :=
+                                        (#({n ∈ (Ico m₁ (m₁ + m)) | (↑(b.digits (eval (↑n) P).toNat).sum = s)}));
+                                      ((∃ η,
+                                          ((|η| ≤ ((↑b - 1) / ↑m)) ∧
+                                            (((↑b - 1) * (nu b P (↑m₁) m s)) = (↑(RP b P s) * (1 + η))))) ∧
+                                        ((((RP b P s) = 0) → (count = 0)) ∧
+                                          (((RP b P s) ≠ 0) →
+                                            (∃ ϑ,
+                                              ((|ϑ| ≤
+                                                  (((if (w < b) then ((5700 * (C + 1)) / √↑w)
+                                                      else
+                                                        (((25 * (C + 1)) * ((67.6 * (Real.logb ↑b ↑w)) + 190.1)) /
+                                                          √↑w)) +
+                                                      (0.43 * (↑w ^ (-(1 / 3))))) +
+                                                    ((1.48 * (↑b ^ (-(1 / 2)))) * (↑w ^ (-465e-4))))) ∧
+                                                (↑count =
+                                                  ((((↑m * (↑b - 1)) * (nu b P (↑m₁) m s)) * (U b w s)) *
+                                                    (1 + ϑ)))))))))))))))))))))))))))
+def DigitSum.params : ℕ → (ℕ → (ℕ → (ℕ → (ℝ → Params)))) :=
+fun d b a' κ₀ A =>
+  (have g := (gE d);
+  (have m₀ := (⌈((1.8 * A) + (((2 * ↑a') + ↑κ₀) / (2 * ↑g)))⌉₊ + 4);
+  (have K₁ := ((((expE d) * m₀) + a') + 1);
+  (have K₂ := ((((expF d) * m₀) + κ₀) + 1);
+  (have τ₁ := ((((2 * ↑a') + ↑κ₀) + 2) / (3 * ↑g));
+  (have Y := ((((↑m₀ / 3) + (1.2 * A)) + 2) + τ₁);
+  (have cρ := (17 * Y);
+  (have D := ((((⌈((lam b) * ↑K₁)⌉₊ + K₂) + a') + ⌈((2.2 * A) + (↑m₀ / 3))⌉₊) + 4);
+  { m₀ := m₀, K₁ := K₁, K₂ := K₂, D := D, Wlow := ((2 * D) + ((K₁ + 2) * ⌈(cρ * (Real.logb 2 ↑b))⌉₊)), τ₁ := τ₁, Y := Y,
+    cρ := cρ }))))))))
+structure DigitSum.Params : Type
+number of parameters: 0
+fields:
+  DigitSum.Params.m₀ : ℕ
+  DigitSum.Params.K₁ : ℕ
+  DigitSum.Params.K₂ : ℕ
+  DigitSum.Params.D : ℕ
+  DigitSum.Params.Wlow : ℕ
+  DigitSum.Params.τ₁ : ℝ
+  DigitSum.Params.Y : ℝ
+  DigitSum.Params.cρ : ℝ
+constructor:
+  DigitSum.Params.mk (m₀ K₁ K₂ D Wlow : ℕ) (τ₁ Y cρ : ℝ) : Params
+def DigitSum.B0 : ℕ → ℝ :=
+fun d => max (Real.exp (x0 ↑(gE d))) (max (2 ^ (2 * expA d + expC d + 4)) (Real.exp 40))
+def DigitSum.x0 : ℝ → ℝ :=
+fun g => sInf {x | 3 * g - 4 < x ∧ 0 ≤ x - 3 * g * Real.log (x + 4)}
+def DigitSum.gE : ℕ → ℕ :=
+fun d => 2 * expE d + expF d
+def DigitSum.lam : ℕ → ℝ :=
+fun b => if h : 1 < b then b.primeFactors.sup' ⋯ fun p => Real.log ↑b / (↑(b.factorization p) * Real.log ↑p) else 1
+def DigitSum.epsU : ℕ → ℝ :=
+fun N =>
+  (((0.2001 / ↑N) + ((1 + (0.7237 * √↑N)) * (Real.exp ((-0.4111) * ↑N)))) +
+    (((0.7237 * √↑N) * (2 ^ (1 - ↑N))) / (↑N - 1)))
+def DigitSum.cen : ℕ → ℕ → ℝ :=
+fun b N => ↑N * (↑b - 1) / 2
+def DigitSum.sig2 : ℕ → ℕ → ℝ :=
+fun b N => ↑N * (↑b ^ 2 - 1) / 12
+def DigitSum.uB : ℕ → (ℕ → (ℕ → (ℤ → ℝ))) :=
+fun b w D s => (((↑s - (cen b w)) ^ 2) / (2 * (sig2 b (w - (2 * D)))))
+def DigitSum.nuP : ℕ → ℕ → ℕ → ℤ → ℝ :=
+fun b w D s => |↑s - cen b w| * (↑D * (↑b - 1)) / sig2 b (w - 2 * D)
+def DigitSum.nuM : ℕ → ℕ → ℕ → ℤ → ℝ :=
+fun b w D s => (2 * |↑s - cen b w| * (↑D * (↑b - 1)) + (↑D * (↑b - 1)) ^ 2) / (2 * sig2 b (w - 2 * D))
+def DigitSum.epsB : ℕ → (ℕ → (ℕ → (ℤ → ℝ))) :=
+fun b w D s =>
+  ((((Real.exp (nuP b w D s)) - (Real.exp (-(nuM b w D s)))) + ((2 * (epsU (w - (2 * D)))) * (Real.exp (uB b w D s)))) /
+    ((Real.exp (-(nuM b w D s))) - ((epsU (w - (2 * D))) * (Real.exp (uB b w D s)))))
+def DigitSum.height : ℤ[X] → ℕ :=
+fun P => max 1 ((range P.natDegree).sup fun i => (P.coeff i).natAbs)
+structure DigitSum.HypB (d b a' κ₀ w M : ℕ) (A : ℝ) (P : ℤ[X]) (m₁ : ℤ) : Prop
+number of parameters: 9
+fields:
+  DigitSum.HypB.hd : 2 ≤ d
+  DigitSum.HypB.hb : B0 d ≤ ↑b
+  DigitSum.HypB.PD : PolyData b w d a' κ₀ P m₁ M
+  DigitSum.HypB.hκ : 1 ≤ κ₀ ∧ κ₀ ≤ gE d
+  DigitSum.HypB.hA : 1 ≤ A
+  DigitSum.HypB.hw : (params d b a' κ₀ A).Wlow ≤ w ∧ ↑w ≤ ↑b ^ A
+constructor:
+  DigitSum.HypB.mk {d b a' κ₀ w M : ℕ} {A : ℝ} {P : ℤ[X]} {m₁ : ℤ} (hd : 2 ≤ d) (hb : B0 d ≤ ↑b)
+    (PD : PolyData b w d a' κ₀ P m₁ M) (hκ : 1 ≤ κ₀ ∧ κ₀ ≤ gE d) (hA : 1 ≤ A)
+    (hw : (params d b a' κ₀ A).Wlow ≤ w ∧ ↑w ≤ ↑b ^ A) : HypB d b a' κ₀ w M A P m₁
+structure DigitSum.PolyData (b w d a' κ₀ : ℕ) (P : ℤ[X]) (m₁ : ℤ) (M : ℕ) : Prop
+number of parameters: 8
+fields:
+  DigitSum.PolyData.deg : P.natDegree = d
+  DigitSum.PolyData.lead_pos : 0 < P.leadingCoeff
+  DigitSum.PolyData.lead_le : P.leadingCoeff ≤ ↑b ^ a'
+  DigitSum.PolyData.range : ∀ t < M, 0 ≤ eval (m₁ + ↑t) P ∧ eval (m₁ + ↑t) P < ↑b ^ w
+  DigitSum.PolyData.size : ↑b ^ w ≤ 2 * P.leadingCoeff * ↑M ^ d * ↑b ^ κ₀
+constructor:
+  DigitSum.PolyData.mk {b w d a' κ₀ : ℕ} {P : ℤ[X]} {m₁ : ℤ} {M : ℕ} (deg : P.natDegree = d)
+    (lead_pos : 0 < P.leadingCoeff) (lead_le : P.leadingCoeff ≤ ↑b ^ a')
+    (range : ∀ t < M, 0 ≤ eval (m₁ + ↑t) P ∧ eval (m₁ + ↑t) P < ↑b ^ w)
+    (size : ↑b ^ w ≤ 2 * P.leadingCoeff * ↑M ^ d * ↑b ^ κ₀) : PolyData b w d a' κ₀ P m₁ M
+def DigitSum.RP : ℕ → ℤ[X] → ℤ → ℕ :=
+fun b P s => #({x ∈ range (b - 1) | eval (↑x) P ≡ s [ZMOD ↑b - 1]})
+def DigitSum.nu : ℕ → ℤ[X] → ℤ → ℕ → ℤ → ℝ :=
+fun b P m₁ M s => prob M fun t => eval (m₁ + ↑t) P ≡ s [ZMOD ↑b - 1]
+def DigitSum.U : ℕ → ℕ → ℤ → ℝ :=
+fun b N x => ↑(#{f | ∑ i, ↑↑(f i) = x}) / ↑b ^ N
+def DigitSum.dsum : ℕ → ℕ → ℕ → ℕ :=
+fun b w N => ∑ i ∈ range w, digit b i N
+def DigitSum.digit : ℕ → ℕ → ℕ → ℕ :=
+fun b i N => N / b ^ i % b
+def DigitSum.prob : ℕ → (p : ℕ → Prop) → [DecidablePred p] → ℝ :=
+fun M p [DecidablePred p] => ↑(#(filter p (range M))) / ↑M
+def DigitSum.sP : ℕ → ℕ → ℤ[X] → ℤ → ℕ → ℕ :=
+fun b w P m₁ t => dsum b w (pval P m₁ t)
+def DigitSum.pval : ℤ[X] → ℤ → ℕ → ℕ :=
+fun P m₁ t => (eval (m₁ + ↑t) P).toNat
+def WeylTop.expA : ℕ → ℕ :=
+fun d => (expo d).1
+def WeylTop.expE : ℕ → ℕ :=
+fun d => (expo d).2.1
+EXIT 0
