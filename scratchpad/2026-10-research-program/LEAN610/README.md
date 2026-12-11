@@ -77,5 +77,6 @@ submitted to the conjectures' site, posted or sent: that is the user's decision.
 
 ## Log (newest first)
 
+- 2026-12-11 22:45 UTC: both designers of 21:15 died at about 21:44 from an authentication failure of the session ("this login reached its time limit"), before either wrote blueprint text; the session was back by 22:45 and the user said "Try again". What they left: the scratch packages `scratch-10` and `scratch-6` on eventeo, built, with draft definitions and a draft bridge; `blueprint10_check.py` (its run hit the 300 s limit). **Two new Fable designers started**, told to continue from those drafts and to write the blueprint files early and grow them, so that a cut-off loses less. eventeo was up with its hold file throughout.
 - 2026-12-11 21:15 UTC: opened; eventeo woken, hold file `keep-up.lean610`; brief `BRIEF-BLUEPRINT.md`; two
   designers started (one per conjecture).
