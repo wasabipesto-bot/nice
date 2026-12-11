@@ -386,3 +386,85 @@ an atom (fine); `mid_none` picks `J = round(θ(b − 1)) mod (b − 1)` with `In
 `Int.emod_nonneg`, `Int.emod_lt_of_pos`, `abs_sub_round`.
 
 Next for the core: C2–C5 (their statements are now validated by use). Nothing in C1 is left.
+
+## Runner C2 (2026-12-11, from 18:00 UTC): `Core/Dist`, `Core/Fourier`, `Core/Arc`
+
+Clone `~/research/leanc/dc-c2` on eventeo. Proof plans:
+
+- Dist: `distInt_neg`, `distInt_sub_int` by `distInt_le` both ways (`-round x`, `round x - z`); `distInt_add_le` by
+  `distInt_le` at `round x + round y` and `abs_add`; `distInt_ge_sub` from `distInt_add_le` at `(x+y) + (-y)`.
+  `distInt_eq_abs`: `≤` by `distInt_le`; if `round x ≠ n` then `|round x - n| ≥ 1` so `|x - round x| ≥ 1/2`.
+  `distInt_rat_ge`: `(x - round x)·q = n - round x·q` is a non-zero integer, `Int.one_le_abs`.
+  `norm_geom_ee_le`: `geom_sum_eq` with `z = ee(-t)`, `‖z^k - 1‖ ≤ 2`, `‖z - 1‖ ≥ 4 distInt t` (`distInt_neg`).
+- Fourier: `sum_ee_div` by `geom_sum_eq` on `ee(t/n)` (≠ 1 iff `¬ n ∣ t`), `(ee(t/n))^n = ee t = 1`;
+  `digitProd_transform` = `sum_digitProd` with `f i a · ee(-a b^i x)` after `ee(-N x) = ∏ ee(-digit_i b^i x)`
+  (`sum_digit_mul_pow`, `ee` of a sum = product); `digitProd_inversion`: expand the product by the transform,
+  swap sums, `sum_ee_div` at modulus `b^w` with `t = N - M`, only `M = N` survives; `coeff_extract`:
+  `c s = n⁻¹ Σ_k (Σ_v c v e(kv/n)) e(-ks/n)` by `sum_ee_div`, then `norm_sum_le`.
+- Arc: `rat_sep`: `r - r' = (num·den' - num'·den)/(den·den')`, numerator a non-zero integer.
+  `arc_close`: D3 (a) verbatim (`rat_sep` forces `r = r'`). `arc_mass`: **route shorter than D3 (b),(c)**:
+  `h ↦ (h / b^(w-p), h % b^s)` is injective on the arc set (same prefix ⇒ `|h - h'| ≤ 2V < b^s`, same residue
+  mod `b^s` ⇒ equal), so the sum is `≤ Σ_{π<b^p} Σ_{l<b^s} A(π)B(l) = (∏Σg)(∏Σg) ≤ G^p G^s` (constant 1, the
+  claimed 2 follows). `arc_mass_full`: if `p + s ≤ w` drop the factors outside `Ico (w-p) w ∪ range s` (g ≤ 1);
+  else the whole sum is `∏_{i<w} Σ_a g ≤ G^w ≤ G^(p+s)`.
+
+## Runner C3 (2026-12-11, from 17:58 UTC): `Core/Uniform`, `Core/Model`
+
+Clone `~/research/leanc/dc-c3` on eventeo. Proof plan:
+
+- `U_zero`: `Fin 0 → Fin b` is a singleton with digit sum 0; `simp` on the filter card.
+- `U_support`: a nonzero `U` gives some `f` in the filter; `0 ≤ f i ≤ b − 1` termwise, `Finset.sum_le_sum`.
+- `sum_U_mul`, `sum_U_mul'`: one counting lemma `∑ x ∈ S, card{f | Σf = x} • F x = ∑ f, F (Σf)` for any
+  `AddCommMonoid` (`Finset.sum_fiberwise_of_maps_to`, the image of Σ lies in `Icc 0 (N(b−1))` ⊆ S), then
+  divide by `b^N`.
+- `sum_U`: `sum_U_mul` with `F = 1`, `card (Fin N → Fin b) = b^N`.
+- `U_char`: `φ(−y) = b⁻¹ Σ_a e(ay)`, `Fintype.prod_sum`, `∏ e = e(Σ)`, then `sum_U_mul'` with `F x = e(yx)`.
+- `U_conv`: count through `Fin.appendEquiv` (`Fin.sum_univ_add`): `card{g | Σg = x} = Σ_{f₁} card{f₂ | Σf₂ = x − Σf₁}`;
+  the right side is `sum_U_mul` with `F v = U N₂ (x − v)`.
+- `chi_coeff`: `sum_fiberwise_of_maps_to` with `g = sP` into `range (w(b−1)+1)` (`dsum_le`).
+- `chi_expansion`: `digitProd_inversion` with `f i a = e(θa)`; `b⁻¹Σ_a e(θa)e(−a bⁱα) = φ(bⁱα − θ)`; swap `t`, `h`.
+- `chiJ_expansion`: same with `f i a = if i ∈ [D, w−D) then μ_J e(x_J a) else e(θa)`; split `range w` into edge ∪
+  middle; on the left `e(x_J·sMid) = e(−x_J sEdge)·e(J·P/(b−1))` because `(b−1) ∣ sP − P` (`dsum_modEq`, `sP_eq`)
+  gives an integer `J(sP − P)/(b−1)` (`ee_intCast`); the cast of `xJ` by `push_cast`.
+- `chiMod_coeff`: `U_char` at `y = θ − x_J` expands `μ_J^{N'}`; sum over `J` by `sum_ee_div` (modulus `b − 1`) gives
+  `(b−1)·[(b−1) ∣ P − e − y]`; reindex `y = v − e` (sum over a superset of the support is unchanged, `U_support`;
+  `Finset.sum_image`), `sEdge_le`, `P ≡ sP`.
+- `inversion`: `coeff_extract` with `n = w(b−1)+1`, `c = p − q` (`chi_coeff`, `chiMod_coeff` at `θ = k/n`); for
+  `0 ≤ s < n` translate `(b−1) ∣ sP − s ⟺ P ≡ s`; for `s` outside both terms are 0 (`dsum_le`, `sEdge_le`, `U_support`)
+  and `0 ≤ E` from `hE 0`.
+
+### C2 result (18:09 UTC): complete, no `sorry` in `Dist`, `Fourier`, `Arc`
+
+Commits in `dc-c2`: `dbd9f92` (Dist), `5786c96` (Fourier), `5fd48e2` (Arc + a lint), merged with C3's work as
+`4225508` and handed in; full `nice -n 10 lake build` in the integration repository exit 0 (52 `sorry` warnings,
+none in these modules). Every statement proved exactly as C0 compiled it: no deviation, no request.
+
+| module | name | status |
+|---|---|---|
+| Core.Dist | `distInt_neg`, `distInt_sub_int`, `distInt_le_abs`, `distInt_add_le`, `distInt_ge_sub` | proved |
+| Core.Dist | `distInt_eq_abs`, `distInt_rat_ge`, `norm_geom_ee_le` | proved |
+| Core.Fourier | `sum_ee_div`, `sum_digitProd`, `digitProd_transform`, `digitProd_inversion`, `coeff_extract` | proved |
+| Core.Arc | `rat_sep`, `arc_close`, `arc_mass`, `arc_mass_full` | proved |
+
+**Uses of unproved statements of other modules:** `digitProd_transform` uses `sum_digit_mul_pow` (Core.Basic,
+C5) as stated; nothing else. Private helpers (Fourier): `ee_pow_eq` (`ee x ^ k = ee (k x)`), `ee_sum`
+(`ee` of a finite sum is the product), `natDvd_sub_iff` (`(n:ℤ) ∣ a - c ↔ a = c` for `a, c < n`), `sum_ee_nat`
+(`sum_ee_div` at `t = a - c`, as `if a = c`). None in Dist or Arc (Arc uses `set`/`generalize` locally).
+
+**D1 / D3.** The D1 pieces of this milestone (`sum_ee_div`, `coeff_extract`, `digitProd_inversion`) went
+through as written. D3 went through with a shorter route for (b)–(c): on the arc set, `h ↦ (h / b^(w−p), h % b^s)`
+is injective (same prefix ⇒ `|h − h'| ≤ 2V < b^s` by `arc_close`; same residue mod `b^s` ⇒ equal), so the sum is
+at most `(Σ_π A π)(Σ_l B l) ≤ G^p G^s`: constant **1**, the stated `2·G^(p+s)` follows (statement unchanged).
+`T_π` and the two-element argument are not needed, nor are `1 ≤ G` and `g ≤ 1` in `arc_mass` (they are hypotheses
+of the statement and stay).
+
+**Pitfalls met:** `rw [← abs_of_pos hB]` with `hB : 0 < b^w` rewrites every `b^w` (also inside `h / b^w`) and
+then times out: `generalize (b:ℝ)^w = B at …` first. `field_simp; ring` on an identity with `h / b^w` timed out;
+`sub_mul, div_mul_cancel₀` then `ring` is instant. `omega` with `b ^ (w − p)` failed (it sees the ℕ power and its
+ℤ cast as different atoms): `obtain ⟨U, hU⟩ : ∃ U, U = b ^ (w − p)` first. `rw` of an `↔` inside `if` fails
+(motive / `Decidable` instance): rewrite the whole `ite` by a `by_cases … <;> simp [iff]` lemma (`sum_ee_nat`).
+`Nat.pos_pow_of_pos` does not exist (use `pow_pos`); `Set.mem_setOf_eq` is deprecated (`Set.mem_ofPred_eq`);
+`Rat.eq_iff_mul_eq_mul`, `Int.eq_zero_of_abs_lt_dvd`, `Nat.modEq_iff_dvd`, `Nat.mod_mul_right_div_self`,
+`Nat.mod_mod_of_dvd`, `Finset.prod_Ico_eq_prod_range`, `Finset.prod_sdiff`, `Finset.sum_image` all exist as used.
+
+Next for the core: nothing left in C2.

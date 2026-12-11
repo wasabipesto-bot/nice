@@ -93,3 +93,9 @@
   onto itself (`Finset.prod_nbij'`), not a reflection of the whole range.
 - **A small general lemma absent from Mathlib:** a product of factors in [0, 1] with one factor ≤ ρ in each
   of n disjoint consecutive blocks is ≤ ρⁿ (`prod_le_pow_of_blocks`, 25 lines).
+
+- **C2, 2026-12-11.** D3 (arc lemma) holds with constant **1** instead of 2, by a shorter argument than D3 (b)–(c):
+  on the arc set the map `h ↦ (⌊h/b^(w−p)⌋, h mod b^s)` is injective (same prefix ⇒ `|h − h'| ≤ 2V < b^s`, same
+  residue ⇒ equal), so `Σ ≤ (Σ_π A)(Σ_l B) ≤ G^(p+s)`; no `T_π`, no `G ≥ 1`, no `g ≤ 1` needed in (c). The written
+  Lemma 4.1 (constant 4) can be stated with 1 at no cost; this halves the "Ebig" leading constant 2·G^(p+s) and the
+  level-mass term if anyone wants sharper constants (not done: statements unchanged).
