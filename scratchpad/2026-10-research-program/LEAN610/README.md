@@ -74,7 +74,7 @@ submitted to the conjectures' site, posted or sent: that is the user's decision.
 | B10 | `BLUEPRINT-10.md`: the design for `conj10` | **done 2026-12-11 23:26 UTC** (24,600 words; the bridge holds; `conj10_holds` already compiles from the main theorem and six bridge lemmas in the scratch package; `blueprint10_check.py` passes in 12 s) |
 | B6 | `BLUEPRINT-6.md`: the design for `conj6` | |
 | S0 (10) | skeleton of `conj10` from `scratch-10`: 11 modules + `Check.lean`, every statement of BLUEPRINT-10 §6, `conj10_holds` against his statement | **done 2026-12-11 23:36 UTC** (commit `f2a8ee0`; build green; 24 defs, 16 proved, 76 `sorry`; `conj10/NOTES.md`) |
-| T1 (10) | `Weyl2`: `invTwo` (D3) | |
+| T1 (10) | `Weyl2`: `invTwo` (D3) | **done** 2026-12-11 23:47 UTC (runner T1; no `sorry` in `Weyl2`, D3 as written) |
 | T2 (10) | `Basic`, `Bridge`: the bridge lemmas, `I_structure` (D1) | |
 | T3 (10) | `Local`, `Expand`: D4, the two expansions, `chi_sub10` (D2.1) | |
 | T4 (10) | `Transfer`, `Invert`, `Binom`: `transfer10` (D2.2), `inversion10` (D7), D8 | |
@@ -85,6 +85,8 @@ submitted to the conjectures' site, posted or sent: that is the user's decision.
 
 ## Log (newest first)
 
+- 2026-12-11 23:48 UTC: **T1 complete: the two-coefficient inverse theorem `invTwo : InvTwo 257 84 707 232` is proved** (checked in the integration repository at `7500d2a`: `Weyl2` has no `sorry`; 68 statements open; the step without precedent, `strip_cubic`, took about 110 lines and went as the design wrote it). Runner T3 (`Local`, `Expand`) started beside T5 (`Compare`). The design for `conj6` has appeared as a file (`BLUEPRINT-6.md`); its designer has not handed back yet.
+- 2026-12-11 23:47 UTC, runner T1: `Weyl2` complete (`invTwo : InvTwo 257 84 707 232` and the six open helpers proved, D3 as written, 2π form of `strip_cubic`); handed in at `7500d2a`, integration `lake build` exit 0 with 68 `sorry` left (none in `Weyl2`); mirrored.
 - 2026-12-11 23:37 UTC: **S0 of `conj10` checked by me** on eventeo (integration repository at `f2a8ee0`: 11 modules, 1,053 lines, 76 statements open, no forbidden construct, nothing in his namespace, his package at `7eb2feab…`; `conj10_holds : Niceness.conj10` is in `Main`, derived from `main10` and the bridge lemmas with c = 1/8, B = 2^80000). Round 1 started, the two legs with the least precedent: runner T1 (`Weyl2`: the two-coefficient inverse theorem) and runner T5 (`Compare`), both Opus, in clones `t10-t1`, `t10-t5`. The designer for `conj6` is still at work.
 - 2026-12-11 23:36 UTC (runner S0): **skeleton of `conj10` done.** `eventeo:~/research/leanc/conj10/` (local git, commit `f2a8ee0`) from `scratch-10` (untouched): linked `.lake/packages` + copied clone of his repository at `7eb2feab`; nothing downloaded, no Mathlib file compiled. 11 modules + `Check.lean`; every statement of BLUEPRINT-10 §1.3/§6 present and textually identical to the blueprint; 16 proved, 76 `sorry`; `conj10_holds : Niceness.conj10` proved from `main10` and the bridge lemmas. `lake build` exits 0; a runner clone (`t10-test`) builds. Mirror and statement table: `conj10/NOTES.md`.
 

@@ -465,7 +465,7 @@ The set 𝒫 = {a′ < b^λ : a′ mod b = b − 1} has b^(λ−1) elements, res
 Σ_J resW_J(a′) ≤ 6·b^(2κ+14)/2^λ ≤ b^−14, because 2^λ ≥ (2^(ℓ+1))^800 > b^800 ≥ 6·b^(2κ+28) = 6·b^758. Each
 resW_J(a′) is ≤ the sum. ∎
 
-**Proposition D4.9 (`joint_count`; PROOF Proposition 6.2 with ε_b = 2b^−4·b^(4−j)).** In the setting above, let
+**Proposition D4.9 (`joint_count`; the conclusion of PROOF Proposition 6.2).** In the setting above, let
 J be a set of j ≤ 4 good positions with every t + 1 ≤ b, suppose resW_J(n₀) ≤ b^−14, and let v < b. Then
 |#{x < X : digit_t(n^e) = v ∀(e,t) ∈ J} − X·b^−j| ≤ 2X·b^−6.
 
@@ -502,4 +502,605 @@ a. With only b ∤ 𝐀 known, the number of residues a mod b^λ that satisfy it
 proportion 2^−λ: far too many to remove from a greedy tree of density ≈ e^(−b/10) (this is why PROOF needs
 gcd(N_e, b^∞) ≤ H* for all primes at once, hence windows). But a proportion 2^−λ of *all* prefixes is
 negligible as soon as 2^λ ≥ b^(2κ+29), and the greedy block can be built above any prefix.
+
+## 5. Every lemma, module by module
+
+All statements below compile with `sorry` in `scratch-6` (`Scratch6/Defs.lean` for the definitions and main
+statements, `Scratch6/Defs2.lean` for the helpers; logs `build-08`, `build-11`), under
+
+```lean
+import Mathlib
+import NicenessConjectures.Statements
+import WeylTop
+import DigitSumCore
+set_option linter.unusedVariables false
+open Finset WeylTop
+namespace Conj6
+```
+
+Conventions. Frequency vectors are `fq : ι → ℤ` (the character `𝐡` is not a Lean identifier). A configuration
+is `{ι : Type*} [Fintype ι] [DecidableEq ι] (pos : ι → ℕ × ℕ)`; `(pos i).1` is the power, `(pos i).2` the
+position. `DigitSum.digit b i N = N / b ^ i % b` (argument order: base, position, number), so
+`DigitSum.digit b i (n ^ 2)` is definitionally the `n ^ 2 / b ^ i % b` of T6. "x ∈ ℤ" is `∃ z : ℤ, x = z`.
+**Theorems whose statement or proof contains `2 ^ 80` (or `2 ^ 74`, `2 ^ 68`, …) in ℝ need two options before
+their docstring:** `set_option linter.constructorNameAsVariable false in` and `set_option maxRecDepth 20000 in`;
+without them the linter, `positivity` and even the unification of two syntactically equal terms containing
+`(2:ℝ) ^ 80` fail with "maximum recursion depth has been reached" (NOTES §4; `es_stage1` was proved this way).
+The skeleton leg may instead hide the constants behind `noncomputable def CC (δ : ℝ) : ℝ := 2 ^ 80 * δ⁻¹ ^ 26`
+and `QQ δ := 2 ^ 68 * δ⁻¹ ^ 22` with two or three lemmas about them (then change `es_chain`, `es_stage*` and
+their use in `es_res` consistently; nothing else sees these constants).
+Proved in the scratch package already (copy them): everything in `Bridge.lean`; `int_of_dist_lt`,
+`bonferroni4`, `big_ell`, `big_b`, `numerics` (in `Defs2.lean`); `weyl3_eq`, `weyl2_eq`, `inv3`, `inv2` (the
+instantiation of `WeylTop.invTop` at d = 3, 2 with the exponents (31, 10, 74, 26) and (6, 2, 16, 6)),
+`cen_eq_image`, `sum_ee_cen`, `abs_le_of_mem_cen` (in `Try1.lean`); `es_stage1` (in `Try2.lean`).
+
+### 5.1 `Lead` (D1) ★★
+
+```lean
+theorem lead_ok {b : ℕ} (hb : 2 ^ 100 ≤ b) (h5 : b % 5 ≠ 1) :
+    ∃ c₀ ℓ₂ ℓ₃ : ℕ, ℓ₂ + ℓ₃ = b ∧ 1 ≤ c₀ ∧ c₀ < b ∧ 2 * LL b - 1 ≤ ℓ₂ ∧ 3 * LL b - 2 ≤ ℓ₃ ∧
+      ∀ n : ℕ, c₀ * b ^ (LL b - 1) ≤ n → n < (c₀ + 1) * b ^ (LL b - 1) →
+        b ^ ℓ₂ ≤ b * n ^ 2 ∧ n ^ 2 < b ^ ℓ₂ ∧ b ^ ℓ₃ ≤ b * n ^ 3 ∧ n ^ 3 < b ^ ℓ₃
+```
+(`LL b = (b + 3) / 5`; the module defines it locally or imports `Params`.) Plan: one generic lemma
+`lead_reduce (c₀ L e₂ e₃) (hL : 1 ≤ L) (R : b^(e₂-1) ≤ c₀^2 ∧ (c₀+1)^2 ≤ b^e₂ ∧ b^(e₃-1) ≤ c₀^3 ∧ (c₀+1)^3 ≤ b^e₃)
+(1 ≤ e₂) (1 ≤ e₃)` giving the four inequalities with ℓ₂ = 2L − 2 + e₂, ℓ₃ = 3L − 3 + e₃ (write n-bounds as
+`c₀^2 * (b^(L-1))^2 ≤ n^2` by `Nat.pow_le_pow_left`, then `pow_add`, `pow_mul`, `Nat.mul_le_mul`), then the
+four cases by `obtain` on `(b + 3) % 5` (`omega` gives 5L = b + 3 − t and excludes t = 4), with (R) of §4 D1:
+`Nat.sqrt_le' : n.sqrt ^ 2 ≤ n`, `Nat.lt_succ_sqrt' : n < n.sqrt.succ ^ 2`, and r ≥ 2^50 from
+`Nat.sqrt_le_sqrt` or directly from `Nat.lt_succ_sqrt'` (if r < 8 then b < 81). Polynomial inequalities in
+r, b by `nlinarith` with the listed products. Pitfall: natural subtraction in `2 * L - 1`, `r - 1`: introduce
+L = L' + 1, r = r' + 1 first.
+
+### 5.2 `Digits` ★
+
+```lean
+theorem digit_mod (b i m : ℕ) : DigitSum.digit b i m = DigitSum.digit b i (m % b ^ (i + 1))
+theorem digit_pow_congr {b k i : ℕ} (hi : i < k) {m m' : ℕ} (h : m % b ^ k = m' % b ^ k) (e : ℕ) :
+    DigitSum.digit b i (m ^ e) = DigitSum.digit b i (m' ^ e)
+theorem digit_step {b k : ℕ} (hb : 2 ≤ b) (hk : 1 ≤ k) {a d : ℕ} (ha : a < b ^ k) :
+    DigitSum.digit b k ((a + d * b ^ k) ^ 2) = (a ^ 2 / b ^ k + 2 * a * d) % b ∧
+      DigitSum.digit b k ((a + d * b ^ k) ^ 3) = (a ^ 3 / b ^ k + 3 * a ^ 2 * d) % b
+theorem root_mod {b L s c₀ x a : ℕ} (hs : s ≤ L - 1) (ha : a < b ^ s) :
+    (c₀ * b ^ (L - 1) + x * b ^ s + a) % b ^ s = a
+```
+`digit_mod`: `Nat.mod_mul_right_div_self : m % (n * k) / n = m / n % k` with n = b^i, k = b (`pow_succ`).
+`digit_pow_congr`: `digit_mod`, then `Nat.pow_mod` and `Nat.mod_mod_of_dvd` (b^(i+1) ∣ b^k). `digit_step`
+(PROOF Lemma 2.1; the hypothesis `ha` is not needed): (a + d·b^k)² = a² + (2ad + d²·b^k)·b^k by `ring`,
+`Nat.add_mul_div_right`, and d²·b^k ≡ 0 (mod b) since k ≥ 1 (`Nat.add_mul_mod_self_left` after writing
+b^k = b·b^(k−1)); the cube: a³ + (3a²d + 3ad²·b^k + d³·b^(2k))·b^k. `root_mod`: b^s ∣ b^(L−1),
+`Nat.add_mul_mod_self_right`, `Nat.mod_eq_of_lt`. Also from the core: `DigitSum.digit_lt (i N) (hb : 0 < b)`.
+
+### 5.3 `LinCong` (D4.6) ★★
+
+```lean
+theorem card_lin_cong_le (M : ℕ) (hM : 0 < M) (u v : ℤ) :
+    ((range M).filter (fun a : ℕ => (M : ℤ) ∣ u + a * v)).card ≤ Int.gcd v M ∧
+      ((range M).filter (fun a : ℕ => (M : ℤ) ∣ u + a * v)).card ≤ Int.gcd u M
+theorem int_gcd_mul_le {x : ℕ} (hx : 0 < x) (y : ℤ) (m : ℕ) : Int.gcd ((x : ℤ) * y) m ≤ x * Int.gcd y m
+theorem gcd_pow_le_of_not_dvd {b : ℕ} (hb : 2 ≤ b) {N : ℤ} (h : ¬ (b : ℤ) ∣ N) (k : ℕ) :
+    Int.gcd N ((b ^ k : ℕ) : ℤ) ≤ (b / 2) ^ k
+theorem card_prefix {b lam : ℕ} (hb : 2 ≤ b) (hl : 1 ≤ lam) :
+    ((range (b ^ lam)).filter (fun a => a % b = b - 1)).card = b ^ (lam - 1)
+```
+`card_lin_cong_le`: g := `Int.gcd v M` > 0, M′ := M / g. Two solutions a₁, a₂ give (M:ℤ) ∣ (a₁ − a₂)·v, hence
+(M′:ℤ) ∣ a₁ − a₂ (cancel g: `Int.gcd_dvd_left`, `Int.gcd_dvd_right`, coprimality of the quotients
+`Int.gcd_div_gcd_div_gcd`, then `Int.dvd_of_dvd_mul_left_of_gcd_one` (to prove if absent: `IsCoprime` and
+`IsCoprime.dvd_of_dvd_mul_right`)); so a ↦ a / M′ is injective on the solution set with values in `range g`
+(`Finset.card_le_card_of_injOn`; a₁ ≡ a₂ mod M′ and equal quotients give a₁ = a₂ by `Nat.div_add_mod`).
+Second bound: if the set is empty, trivial; else g ∣ u (from g ∣ M ∣ u + a₀v and g ∣ v), so g ∣ gcd(u, M) and
+`Nat.le_of_dvd`. `int_gcd_mul_le`: `Int.gcd_eq_natAbs`, `Int.natAbs_mul`, gcd(xy, m) ∣ gcd(xy, xm) =
+x·gcd(y, m) (`Nat.gcd_mul_left`, `Nat.gcd_dvd_gcd_of_dvd_right`), `Nat.le_of_dvd`. `gcd_pow_le_of_not_dvd`:
+induction with `Nat.gcd_mul_right_dvd_mul_gcd k m n : k.gcd (m * n) ∣ k.gcd m * k.gcd n` giving
+gcd(N, b^k) ∣ gcd(N, b)^k; gcd(N, b) ∣ b and ≠ b (else b ∣ N), so ≤ b/2 (d ∣ b, d ≠ b ⇒ b = d·q with q ≥ 2;
+no Mathlib name found by `exact?`: prove it, 5 lines). `card_prefix`: bijection q ↦ b·q + (b − 1) from
+`range (b^(lam−1))` (`Finset.card_bij` or `Finset.card_nbij'`), or `Nat.count_modEq_card`.
+
+### 5.4 `Greedy` (D4.10) ★★
+
+```lean
+theorem greedy_step {b k : ℕ} (hb : 16 ≤ b) (hk : 1 ≤ k) {a : ℕ} (ha : a < b ^ k) (h1 : a % b = b - 1)
+    (U : Finset ℕ) (hU : ∀ u ∈ U, u < b) (hc : 5 * U.card + 5 < b) :
+    ∃ d < b, (a ^ 2 / b ^ k + 2 * a * d) % b ∉ U ∧ (a ^ 3 / b ^ k + 3 * a ^ 2 * d) % b ∉ U ∧
+      (a ^ 2 / b ^ k + 2 * a * d) % b ≠ (a ^ 3 / b ^ k + 3 * a ^ 2 * d) % b
+theorem exists_completion {b lam s : ℕ} (hb : 16 ≤ b) (hl : 1 ≤ lam) (hls : lam ≤ s)
+    (hs : 10 * (s - lam) ≤ b) {a' : ℕ} (ha' : a' < b ^ lam) (h1 : a' % b = b - 1) :
+    ∃ a : ℕ, a < b ^ s ∧ a % b ^ lam = a' ∧
+      ((Ico lam s).image (fun i => DigitSum.digit b i (a ^ 2)) ∪
+        (Ico lam s).image (fun i => DigitSum.digit b i (a ^ 3))).card = 2 * (s - lam)
+```
+`greedy_step` (PROOF Lemma 2.2): the bad set is contained in
+`U.biUnion (fun u => {d < b | (b:ℤ) ∣ (c₂ - u) + d * (2a)}) ∪ U.biUnion (… 3a²) ∪ {d < b | (b:ℤ) ∣ (c₂ - c₃) + d * (2a - 3a²)}`
+(translate `x % b = u` for u < b into divisibility in ℤ: `Int.emod_emod_of_dvd`, `Int.natCast_mod`,
+`Nat.modEq_iff_dvd`), its cardinality is ≤ 2·#U + 3·#U + 5 by `Finset.card_union_le`, `Finset.card_biUnion_le`,
+`card_lin_cong_le` and the three gcd bounds of D4.10 (gcd(a, b) = 1 from a % b = b − 1: `Nat.Coprime`,
+`Nat.Coprime.gcd_mul_left_cancel`; gcd(3a − 2, b) ∣ 5 because b ∣ 3(a + 1)); a d outside it exists because
+5·#U + 5 < b (`Finset.exists_mem_notMem_of_card_lt_card` on `range b`, to check). Note the hypothesis is
+stated as `5 * U.card + 5 < b` with #U = 2(k − lam).
+`exists_completion`: induction on k (`Nat.le_induction` from lam to s) of
+`∃ a < b^k, a % b^lam = a' ∧ (… Ico lam k …).card = 2 * (k - lam)`; step by `greedy_step` (U = the union of
+the two images, elements < b by `DigitSum.digit_lt`), `digit_step`, `digit_pow_congr`,
+`Nat.Ico_succ_right_eq_insert_Ico`, `Finset.image_insert`, `Finset.card_insert_of_notMem`.
+
+### 5.5 `Fourier` (D3) ★★
+
+```lean
+def cen (n : ℕ) : Finset ℤ := Finset.Ico (-((n / 2 : ℕ) : ℤ)) ((n : ℤ) - ((n / 2 : ℕ) : ℤ))
+theorem abs_le_of_mem_cen {n : ℕ} {h : ℤ} (hh : h ∈ cen n) : 2 * |h| ≤ n
+theorem sum_ee_cen (n : ℕ) (hn : 0 < n) (t : ℤ) :
+    ∑ h ∈ cen n, ee ((h : ℝ) * (t : ℝ) / n) = if (n : ℤ) ∣ t then (n : ℂ) else 0            -- (F0)
+noncomputable def dcoef (b t c : ℕ) (h : ℤ) : ℂ :=
+  ((b : ℂ) ^ (t + 1))⁻¹ * ∑ k ∈ (range (b ^ (t + 1))).filter (fun k => DigitSum.digit b t k = c),
+      ee (-(h : ℝ) * (k : ℝ) / (b : ℝ) ^ (t + 1))
+noncomputable def wt (b t : ℕ) (h : ℤ) : ℝ :=
+  ((b : ℝ) ^ (t + 1))⁻¹ * ‖∑ k ∈ range (b ^ t), ee (-(h : ℝ) * (k : ℝ) / (b : ℝ) ^ (t + 1))‖
+theorem digit_expand {b : ℕ} (hb : 2 ≤ b) (t c m : ℕ) :
+    (if DigitSum.digit b t m = c then (1 : ℂ) else 0) =
+      ∑ h ∈ cen (b ^ (t + 1)), dcoef b t c h * ee ((h : ℝ) * (m : ℝ) / (b : ℝ) ^ (t + 1))   -- (F1)
+theorem dcoef_zero {b : ℕ} (hb : 2 ≤ b) (t : ℕ) {c : ℕ} (hc : c < b) : dcoef b t c 0 = (b : ℂ)⁻¹  -- (F2)
+theorem norm_dcoef_le {b : ℕ} (hb : 2 ≤ b) (t : ℕ) {c : ℕ} (hc : c < b) (h : ℤ) :
+    ‖dcoef b t c h‖ ≤ wt b t h                                                               -- (F2)
+theorem wt_nonneg (b t : ℕ) (h : ℤ) : 0 ≤ wt b t h
+theorem wt_le_inv {b : ℕ} (hb : 2 ≤ b) (t : ℕ) (h : ℤ) : wt b t h ≤ (b : ℝ)⁻¹               -- (F3)
+theorem wt_le_abs {b : ℕ} (hb : 2 ≤ b) (t : ℕ) {h : ℤ} (hh : h ∈ cen (b ^ (t + 1))) (h0 : h ≠ 0) :
+    wt b t h ≤ 1 / (2 * |(h : ℝ)|)                                                           -- (F4)
+theorem wt_eq_zero_of_dvd {b : ℕ} (hb : 2 ≤ b) (t : ℕ) {h : ℤ} (hh : h ∈ cen (b ^ (t + 1)))
+    (h0 : h ≠ 0) (hd : (b : ℤ) ∣ h) : wt b t h = 0                                           -- (F5)
+theorem sum_wt_le {b : ℕ} (hb : 2 ≤ b) {t : ℕ} (ht : t + 1 ≤ b) :
+    ∑ h ∈ cen (b ^ (t + 1)), wt b t h ≤ (b : ℝ) ^ 2                                          -- (F6)
+
+def Freq (b : ℕ) (pos : ι → ℕ × ℕ) : Finset (ι → ℤ) :=
+  Fintype.piFinset (fun i => cen (b ^ ((pos i).2 + 1)))
+noncomputable def Wt (b : ℕ) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) : ℝ := ∏ i, wt b (pos i).2 (fq i)
+noncomputable def phase (b : ℕ) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) (n : ℕ) : ℝ :=
+  ∑ i, (fq i : ℝ) * (n : ℝ) ^ (pos i).1 / (b : ℝ) ^ ((pos i).2 + 1)
+theorem joint_expand {b : ℕ} (hb : 2 ≤ b) (pos : ι → ℕ × ℕ) (v : ι → ℕ) (n : ℕ) :
+    (if ∀ i, DigitSum.digit b (pos i).2 (n ^ (pos i).1) = v i then (1 : ℂ) else 0) =
+      ∑ fq ∈ Freq b pos, (∏ i, dcoef b (pos i).2 (v i) (fq i)) * ee (phase b pos fq n)       -- (F7)
+theorem sum_Wt_le {b : ℕ} (hb : 2 ≤ b) (pos : ι → ℕ × ℕ) (hp : ∀ i, (pos i).2 + 1 ≤ b) :
+    ∑ fq ∈ Freq b pos, Wt b pos fq ≤ ((b : ℝ) ^ 2) ^ Fintype.card ι                          -- (F8)
+```
+Proofs: §4 D3. `sum_ee_cen`: reindex `cen n` as the image of `range n` under k ↦ (k:ℤ) − ⌊n/2⌋
+(`Finset.sum_bij'`/`sum_nbij'`, or `Finset.sum_Ico_eq_sum_range` after `Int` ↔ `ℕ`), `ee_add`, `sum_ee_div`,
+and `ee_intCast` when n ∣ t. `digit_expand`: unfold `dcoef`, `Finset.mul_sum`, `Finset.sum_comm`, `← ee_add`,
+`sum_ee_cen` with t := m − k, then the sum over k is `Finset.sum_ite`-style with the single k = m % n
+(`Nat.modEq`/`Int.emod_emod_of_dvd`; the model is `DigitSum.digitProd_inversion`'s proof in
+`DigitSumCore/Fourier.lean`), and `digit_mod`. `norm_dcoef_le`: the filter set is the image of `range (b^t)`
+under k′ ↦ c·b^t + k′ (digit t of c·b^t + k′ is c for k′ < b^t, c < b: `Nat.add_mul_div_right`), `sum_image`,
+factor out `ee (-(h)·c·b^t/n)` of norm 1 (`norm_ee`). `wt_le_abs`: `DigitSum.norm_geom_ee_le`,
+`DigitSum.distInt_eq_abs x 0`, `abs_le_of_mem_cen`. `wt_eq_zero_of_dvd`: `sum_ee_div (b^t)` at t := −h₁.
+`sum_wt_le`: split off h = 0; bound the rest by `harmonic (b^(t+1))` through |h| (the map h ↦ |h| is at most
+2-to-1 on `cen n`; or split `cen n` into negative and positive parts, each ≤ harmonic); `harmonic_eq_sum_Icc`,
+`harmonic_le_one_add_log`, `Real.log_pow`, `Real.log_le_sub_one_of_pos`. `joint_expand`:
+`Finset.prod_ite`-free route: rewrite the indicator of ∀ as `∏ i, if … then 1 else 0` (`Finset.prod_ite_zero`
+or induction), `digit_expand` in each factor, `Finset.prod_univ_sum`, `Finset.prod_mul_distrib`, and
+`ee (∑ …) = ∏ ee …` (prove `ee_sum` as in the core's private lemma). `sum_Wt_le`:
+`(Finset.prod_univ_sum …).symm`, `Finset.prod_le_pow_card`/`Finset.prod_le_prod` with `sum_wt_le`.
+
+### 5.6 `ExpSum` (D2) ★★★
+
+```lean
+theorem sum_classes (F : ℕ → ℂ) (X Q : ℕ) (hQ : 0 < Q) :
+    ∑ x ∈ range X, F x = ∑ r ∈ range Q, ∑ y ∈ range ((X + Q - 1 - r) / Q), F (Q * y + r)
+theorem exists_class (F : ℕ → ℂ) (X Q : ℕ) (hQ : 0 < Q) (hQX : Q ≤ X) (δ : ℝ) (hδ : 0 < δ)
+    (hS : δ * X ≤ ‖∑ x ∈ range X, F x‖) :
+    ∃ r < Q, ∃ Y : ℕ, 1 ≤ Y ∧ (X : ℝ) ≤ 2 * Q * Y ∧ δ * Y ≤ ‖∑ y ∈ range Y, F (Q * y + r)‖
+theorem int_of_dist_lt (x : ℝ) (M : ℕ) (hM : 0 < M) (h : ∃ z : ℤ, x * M = z)
+    (hd : distInt x < 1 / (M : ℝ)) : ∃ z : ℤ, x = z                                  -- proved
+theorem es_stage1 (γ : ℕ → ℝ) (X : ℕ) (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (hS : δ * X ≤ ‖∑ x ∈ range X, ee (γ 0 + γ 1 * x + γ 2 * (x : ℝ) ^ 2 + γ 3 * (x : ℝ) ^ 3)‖)
+    (M₃ : ℕ) (hM₃ : 0 < M₃) (h3 : ∃ z : ℤ, γ 3 * M₃ = z)
+    (hX3 : 2 ^ 80 * δ⁻¹ ^ 26 * M₃ < (X : ℝ) ^ 3) :
+    ∃ Q₃ : ℕ, 1 ≤ Q₃ ∧ (Q₃ : ℝ) ≤ 2 ^ 31 * δ⁻¹ ^ 10 ∧ ∃ z : ℤ, (Q₃ : ℝ) * γ 3 = z
+theorem es_stage2 (γ : ℕ → ℝ) (X : ℕ) (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (hS : …same…)
+    (Q₃ : ℕ) (hQ₃ : 1 ≤ Q₃) (hQ₃le : (Q₃ : ℝ) ≤ 2 ^ 31 * δ⁻¹ ^ 10) (hz : ∃ z : ℤ, (Q₃ : ℝ) * γ 3 = z)
+    (M₂ : ℕ) (hM₂ : 0 < M₂) (h2 : ∃ z : ℤ, (Q₃ : ℝ) ^ 2 * γ 2 * M₂ = z)
+    (hX2 : 2 ^ 80 * δ⁻¹ ^ 26 * M₂ < (X : ℝ) ^ 2) :
+    ∃ Q' : ℕ, 1 ≤ Q' ∧ (Q' : ℝ) ≤ 2 ^ 6 * δ⁻¹ ^ 2 ∧ ∃ z : ℤ, (Q' : ℝ) * ((Q₃ : ℝ) ^ 2 * γ 2) = z
+theorem es_stage3 (γ : ℕ → ℝ) (X : ℕ) (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (hS : …same…)
+    (Q : ℕ) (hQ : 1 ≤ Q) (hQle : (Q : ℝ) ≤ 2 ^ 68 * δ⁻¹ ^ 22)
+    (hz3 : ∃ z : ℤ, (Q : ℝ) * γ 3 = z) (hz2 : ∃ z : ℤ, (Q : ℝ) * γ 2 = z)
+    (M₁ : ℕ) (hM₁ : 0 < M₁) (h1 : ∃ z : ℤ, γ 1 * M₁ = z) (hX1 : 2 ^ 80 * δ⁻¹ ^ 26 * M₁ < (X : ℝ)) :
+    ∃ z : ℤ, (Q : ℝ) * γ 1 = z
+theorem es_chain (γ : ℕ → ℝ) (X : ℕ) (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (hS : …same…)
+    (M₃ M₂ : ℕ) (hM₃ : 0 < M₃) (hM₂ : 0 < M₂)
+    (h3 : ∃ z : ℤ, γ 3 * M₃ = z) (hX3 : 2 ^ 80 * δ⁻¹ ^ 26 * M₃ < (X : ℝ) ^ 3)
+    (h2 : ∀ Q₃ : ℕ, (∃ z : ℤ, (Q₃ : ℝ) * γ 3 = z) → ∃ z : ℤ, (Q₃ : ℝ) ^ 2 * γ 2 * M₂ = z)
+    (hX2 : 2 ^ 80 * δ⁻¹ ^ 26 * M₂ < (X : ℝ) ^ 2) :
+    ∃ Q : ℕ, 1 ≤ Q ∧ (Q : ℝ) ≤ 2 ^ 68 * δ⁻¹ ^ 22 ∧ (∃ z : ℤ, (Q : ℝ) * γ 3 = z) ∧
+      (∃ z : ℤ, (Q : ℝ) * γ 2 = z) ∧
+      ∀ M₁ : ℕ, 0 < M₁ → (∃ z : ℤ, γ 1 * M₁ = z) → 2 ^ 80 * δ⁻¹ ^ 26 * M₁ < (X : ℝ) →
+        ∃ z : ℤ, (Q : ℝ) * γ 1 = z
+```
+Also in this module, proved in `Try1.lean`/`Try2.lean`:
+```lean
+theorem weyl3_eq (γ : ℕ → ℝ) (X : ℕ) :
+    weyl 3 γ X = ∑ x ∈ range X, ee (γ 0 + γ 1 * x + γ 2 * (x : ℝ) ^ 2 + γ 3 * (x : ℝ) ^ 3)
+theorem weyl2_eq (γ : ℕ → ℝ) (X : ℕ) :
+    weyl 2 γ X = ∑ x ∈ range X, ee (γ 0 + γ 1 * x + γ 2 * (x : ℝ) ^ 2)
+theorem inv3 (γ : ℕ → ℝ) (M : ℕ) (hM : 1 ≤ M) (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (h : δ * M ≤ ‖weyl 3 γ M‖) :
+    ∃ Q : ℕ, 1 ≤ Q ∧ (Q : ℝ) ≤ 2 ^ 31 * δ⁻¹ ^ 10 ∧
+      distInt (Q * γ 3) ≤ 2 ^ 74 * δ⁻¹ ^ 26 * ((M : ℝ)⁻¹) ^ 3
+theorem inv2 (γ : ℕ → ℝ) (M : ℕ) (hM : 1 ≤ M) (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (h : δ * M ≤ ‖weyl 2 γ M‖) :
+    ∃ Q : ℕ, 1 ≤ Q ∧ (Q : ℝ) ≤ 2 ^ 6 * δ⁻¹ ^ 2 ∧
+      distInt (Q * γ 2) ≤ 2 ^ 16 * δ⁻¹ ^ 6 * ((M : ℝ)⁻¹) ^ 2
+```
+(`inv3`: `have h3 := invTop 3 (by norm_num)`, `have ht := expo_table`, `expA 3 = 31` by
+`unfold expA; rw [ht.2.2.1]`, etc., `rw … at h3`, `exact h3 γ M hM δ hδ hδ1 h`.) For stage 2 apply `inv2` to
+`γ' := fun i => if i = 0 then φ r else if i = 1 then β_r else Q₃ ^ 2 * γ 2` (or `![…]`-free: any function
+ℕ → ℝ with the right values at 0, 1, 2).
+
+Proofs: §4 D2. `sum_classes`: `Finset.sum_fiberwise_of_maps_to` with g x = x % Q into `range Q`, then for each
+r a bijection y ↦ Q·y + r between `range ((X + Q − 1 − r)/Q)` and `{x < X | x % Q = r}` (`Finset.sum_nbij'`,
+inverse x ↦ x / Q; `Nat.div_add_mod`, `Nat.div_lt_iff_lt_mul`, `omega` does most of it once Q·y is named).
+`exists_class`: by contradiction with `norm_sum_le` and `Finset.sum_lt_sum`; Y_r ≥ X / Q ≥ 1 and
+X ≤ 2·Q·(X/Q) from `Nat.div_add_mod`, `Nat.mod_lt`. `es_stage1`: X ≥ 1 from hX3; `invTop 3 (by norm_num)`
+applied to γ, M := X after rewriting the phase as `∑ i ∈ range 4, γ i * x ^ i`
+(`simp [Finset.sum_range_succ]`; `weyl` unfolds to it); the exponents by
+`have := WeylTop.expo_table` and `simp [WeylTop.expA, WeylTop.expE, WeylTop.expC, WeylTop.expF, this]`
+(`expA 3 = (expo 3).1` etc.); then `int_of_dist_lt (Q₃ * γ 3) M₃` and the arithmetic
+2^74·δ⁻¹^26·(X⁻¹)^3 < 1/M₃ (`div_lt_div_iff₀`, `pow_le_pow_left₀`, `one_le_inv₀` for δ⁻¹ ≥ 1). `es_stage2`:
+`exists_class` with Q := Q₃ (Q₃ ≤ X from hX2: X² > 2^62·δ⁻¹^20 ≥ Q₃², `pow_le_pow_left₀`,
+`lt_of_pow_lt_pow_left₀`/`abs_lt_of_sq_lt_sq`), the integer-valued difference (`ee_add`, `ee_intCast`; write
+the difference as `((z * (Q₃^2 * y^3 + 3*Q₃*r*y^2 + 3*r^2*y) : ℤ) : ℝ)` and close by `push_cast; ring_nf`
+after substituting `hz`), `invTop 2`, `int_of_dist_lt`. `es_stage3`: the same with `linear_sum_bound`.
+`es_chain`: assemble (Q := Q' * Q₃ ^ 2; bounds by `mul_le_mul` and `ring_nf`/`norm_num` on
+2^6·δ⁻¹^2·(2^31·δ⁻¹^10)^2 = 2^68·δ⁻¹^22).
+**Risk** (see §7): the casts ℕ → ℝ → ℂ in the phases, and `δ⁻¹ ^ k` arithmetic. Budget one full leg.
+
+### 5.7 `Phase` (D4.1–D4.4) ★★★
+
+```lean
+noncomputable def EE (b : ℕ) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) (e : ℕ) : ℝ :=
+  ∑ i, if (pos i).1 = e then (fq i : ℝ) / (b : ℝ) ^ ((pos i).2 + 1) else 0
+def lvl (pos : ι → ℕ × ℕ) (fq : ι → ℤ) : ℕ :=
+  (univ.filter (fun i => fq i ≠ 0)).sup (fun i => (pos i).2 + 1)
+def numE (b : ℕ) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) (e : ℕ) : ℤ :=
+  ∑ i, if (pos i).1 = e then fq i * (b : ℤ) ^ (lvl pos fq - ((pos i).2 + 1)) else 0
+def Res (b lam : ℕ) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) (a : ℕ) : Prop :=
+  ∃ c ∈ ({1, 2} : Finset ℤ), ∃ Q ∈ Icc 1 (b ^ kap),
+    ((b : ℤ) ^ lam) ∣ (Q : ℤ) * (c * numE b pos fq 2 + (a : ℤ) * (3 * numE b pos fq 3))
+theorem phase_poly (b s : ℕ) (pos : ι → ℕ × ℕ) (hpw : ∀ i, (pos i).1 = 2 ∨ (pos i).1 = 3)
+    (fq : ι → ℤ) (n₀ x : ℕ) :
+    phase b pos fq (n₀ + x * b ^ s) =
+      ((n₀ : ℝ) ^ 2 * EE b pos fq 2 + (n₀ : ℝ) ^ 3 * EE b pos fq 3)
+      + (b : ℝ) ^ s * (2 * n₀ * EE b pos fq 2 + 3 * (n₀ : ℝ) ^ 2 * EE b pos fq 3) * x
+      + (b : ℝ) ^ (2 * s) * (EE b pos fq 2 + 3 * n₀ * EE b pos fq 3) * (x : ℝ) ^ 2
+      + (b : ℝ) ^ (3 * s) * EE b pos fq 3 * (x : ℝ) ^ 3                                -- D4.1
+theorem numE_spec {b : ℕ} (hb : 2 ≤ b) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) (e : ℕ) :
+    (numE b pos fq e : ℝ) = (b : ℝ) ^ lvl pos fq * EE b pos fq e                       -- D4.2
+theorem lvl_ge (pos : ι → ℕ × ℕ) {fq : ι → ℤ} (h0 : fq ≠ 0) {lo : ℕ} (hlo : ∀ i, lo ≤ (pos i).2) :
+    lo + 1 ≤ lvl pos fq
+theorem EE_denom {b : ℕ} (hb : 2 ≤ b) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) (e U : ℕ)
+    (hU : ∀ i, (pos i).1 = e → (pos i).2 + 1 ≤ U) : ∃ z : ℤ, (b : ℝ) ^ U * EE b pos fq e = z
+theorem es_res {b s T lam : ℕ} (hb : 2 ^ 80 ≤ b) (pos : ι → ℕ × ℕ)
+    (hpw : ∀ i, (pos i).1 = 2 ∨ (pos i).1 = 3)
+    (hlo : ∀ i, s + lam ≤ (pos i).2)
+    (hhi2 : ∀ i, (pos i).1 = 2 → (pos i).2 + kap + 2 ≤ 2 * s + 2 * T)
+    (hhi3 : ∀ i, (pos i).1 = 3 → (pos i).2 + kap + 2 ≤ 3 * s + 3 * T)
+    (hT : s + lam + kap ≤ T) (hl : 1 ≤ lam)
+    {n₀ : ℕ} (hn₀ : Nat.Coprime n₀ b) {fq : ι → ℤ} (hfq : fq ∈ Freq b pos) (h0 : fq ≠ 0)
+    (hres : ¬ Res b lam pos fq n₀) :
+    ‖∑ x ∈ range (b ^ T), ee (phase b pos fq (n₀ + x * b ^ s))‖
+      < ((b : ℝ) ^ 14)⁻¹ * ((b ^ T : ℕ) : ℝ)                                           -- D4.4
+```
+`phase_poly`: split the sum over i by the power (`Finset.sum_ite`/`hpw`), `Finset.mul_sum`, then per term
+`push_cast; ring` (the cast of `n₀ + x * b ^ s`). `numE_spec`: termwise; for fq i ≠ 0, (pos i).2 + 1 ≤ lvl
+(`Finset.le_sup`), so b^(lvl − (t+1)) = b^lvl / b^(t+1) (`pow_sub₀`); for fq i = 0 both sides vanish.
+`lvl_ge`: `Function.ne_iff` gives i with fq i ≠ 0, `Finset.le_sup`. `EE_denom`: termwise
+b^U / b^(t+1) = b^(U−t−1) (`← pow_sub₀`, `Int.cast_pow`, `Int.cast_sum`). `es_res`: by
+contradiction (`not_lt`), `es_chain` with γ := the four coefficients of `phase_poly` (as a function
+`![γ₀, γ₁, γ₂, γ₃]` or `fun i => if i = 0 then … `), δ := (b^14)⁻¹ (so δ⁻¹ = b^14, `inv_inv`),
+M₃ := b^(3T−κ−1), M₂ := b^(2T−κ−1); the integrality of γ₃M₃ and of Q₃²γ₂M₂ by `EE_denom` with
+U := 3s+3T−κ−1 and U := 2s+2T−κ−1 (exponent bookkeeping by `← pow_add` and `omega`); the size conditions
+from `hb : 2^80 ≤ b` (2^80·(b^14)^26·b^(3T−κ−1) < (b^T)^3: cast to ℕ with `exact_mod_cast` and prove in ℕ by
+`Nat.pow_lt_pow_right`/`calc`); Q ≤ b^κ from Q ≤ 2^68·(b^14)^22 ≤ b^365 (`Nat.cast_le`); then the two cases
+of D4.4. Turning `∃ z : ℤ, (Q:ℝ) * γ₂ = z` into `(b:ℤ)^(lvl − 2s) ∣ Q * (numE 2 + 3 * n₀ * numE 3)`: multiply
+by b^lvl and use `numE_spec`, then `exact_mod_cast` to an equation in ℤ, e.g.
+`(Q:ℤ) * (b:ℤ)^(2*s) * (A + 3*n₀*B) = z * (b:ℤ)^lvl`, and cancel b^(2s) (`mul_left_cancel₀`,
+`pow_add`); `Int.pow_dvd_pow_iff`-free: write lvl = 2s + λ + r. The coprimality step:
+`IsCoprime.dvd_of_dvd_mul_left` or `Int.dvd_of_dvd_mul_right_of_gcd_one` with
+`Nat.Coprime.pow_right`/`Nat.Coprime.symm` (n₀ coprime to b^(μ−s)). **This is the longest proof of the
+package; budget a full leg and split it into the lemmas `res_of_g2` (case μ ≥ 2s+λ) and `res_of_g1`.**
+
+### 5.8 `Resonance` (D4.5–D4.8) ★★
+
+```lean
+theorem numE_not_dvd {b : ℕ} (hb : 2 ≤ b) (pos : ι → ℕ × ℕ) (hinj : Function.Injective pos)
+    (hpw : ∀ i, (pos i).1 = 2 ∨ (pos i).1 = 3) {fq : ι → ℤ} (hfq : fq ∈ Freq b pos) (h0 : fq ≠ 0)
+    (hW : Wt b pos fq ≠ 0) : ¬ (b : ℤ) ∣ numE b pos fq 2 ∨ ¬ (b : ℤ) ∣ numE b pos fq 3
+theorem Res_congr {b lam : ℕ} (pos : ι → ℕ × ℕ) (fq : ι → ℤ) {a a' : ℕ}
+    (h : a % b ^ lam = a' % b ^ lam) : Res b lam pos fq a ↔ Res b lam pos fq a'
+open Classical in
+theorem card_res_le {b : ℕ} (hb : 2 ≤ b) (lam : ℕ) (pos : ι → ℕ × ℕ) (hinj : Function.Injective pos)
+    (hpw : ∀ i, (pos i).1 = 2 ∨ (pos i).1 = 3) {fq : ι → ℤ} (hfq : fq ∈ Freq b pos) (h0 : fq ≠ 0)
+    (hW : Wt b pos fq ≠ 0) :
+    (((range (b ^ lam)).filter (fun a => Res b lam pos fq a)).card : ℝ)
+      ≤ 6 * (b : ℝ) ^ (2 * kap) * ((b : ℝ) / 2) ^ lam
+open Classical in
+noncomputable def resW (b lam : ℕ) (pos : ι → ℕ × ℕ) (a : ℕ) : ℝ :=
+  ∑ fq ∈ (Freq b pos).filter (fun fq => fq ≠ 0 ∧ Res b lam pos fq a), Wt b pos fq
+open Classical in
+theorem sum_resW_le {b : ℕ} (hb : 2 ≤ b) (lam : ℕ) (pos : ι → ℕ × ℕ) (hinj : Function.Injective pos)
+    (hpw : ∀ i, (pos i).1 = 2 ∨ (pos i).1 = 3) (hp : ∀ i, (pos i).2 + 1 ≤ b) :
+    ∑ a ∈ range (b ^ lam), resW b lam pos a
+      ≤ ((b : ℝ) ^ 2) ^ Fintype.card ι * (6 * (b : ℝ) ^ (2 * kap) * ((b : ℝ) / 2) ^ lam)
+theorem exists_prefix {b lam : ℕ} (hb : 2 ^ 100 ≤ b) (hlam : 800 * (Nat.log 2 b + 1) ≤ lam)
+    (𝒥 : Finset (Finset (ℕ × ℕ))) (h𝒥 : (𝒥.card : ℝ) ≤ (b : ℝ) ^ 5)
+    (hJ : ∀ J ∈ 𝒥, J.card ≤ 4 ∧ ∀ p ∈ J, (p.1 = 2 ∨ p.1 = 3) ∧ p.2 + 1 ≤ b) :
+    ∃ a' : ℕ, a' < b ^ lam ∧ a' % b = b - 1 ∧
+      ∀ J ∈ 𝒥, resW b lam (fun p : J => (p : ℕ × ℕ)) a' ≤ ((b : ℝ) ^ 14)⁻¹
+```
+`numE_not_dvd` (D4.5): `Finset.exists_mem_eq_sup` on the non-empty filter gives i*; `wt_eq_zero_of_dvd` and
+`Finset.prod_ne_zero_iff` give ¬ b ∣ fq i*; split the sum defining `numE b pos fq (pos i*).1` at i*
+(`Finset.add_sum_erase`), every other term is divisible by b
+(`Finset.dvd_sum`, `dvd_mul_of_dvd_right`, `dvd_pow_self` with exponent ≠ 0: for fq i ≠ 0, same power,
+i ≠ i*, injectivity gives (pos i).2 ≠ (pos i*).2, and (pos i).2 + 1 ≤ lvl). `Res_congr`: (a:ℤ) ≡ a′ mod b^lam
+(`Nat.modEq_iff_dvd`, `Int.natCast_dvd_natCast`), `dvd_add`, `Dvd.dvd.mul_left`. `card_res_le` (D4.7): the
+filter is contained in the `biUnion` over c ∈ {1,2}, Q ∈ Icc 1 (b^κ) of
+`{a < b^lam | (b^lam : ℤ) ∣ Q*c*A + a*(3*Q*B)}`; `Finset.card_biUnion_le`, `card_lin_cong_le`,
+`int_gcd_mul_le`, `gcd_pow_le_of_not_dvd`, `Nat.cast_le`; the real bound ((b/2 : ℕ) : ℝ) ≤ (b:ℝ)/2 by
+`Nat.cast_div_le`. `sum_resW_le`: `Finset.sum_comm`-style exchange (write `resW` as
+`∑ fq ∈ Freq, Wt fq * if (fq ≠ 0 ∧ Res …) then 1 else 0` by `Finset.sum_filter`, then `Finset.sum_comm`,
+`Finset.sum_boole`), `card_res_le` when Wt fq ≠ 0 (else the term is 0), `sum_Wt_le`. `exists_prefix` (D4.8):
+`Finset.exists_le_of_sum_le` on `𝒫 = (range (b^lam)).filter (· % b = b − 1)` (non-empty, `card_prefix`)
+comparing `∑ a′ ∈ 𝒫, ∑ J ∈ 𝒥, resW_J a′` with `∑ a′ ∈ 𝒫, (b^14)⁻¹`; `Finset.sum_le_sum_of_subset_of_nonneg`
+(𝒫 ⊆ range), `sum_resW_le` for ι = ↥J (`Fintype.card_coe : Fintype.card ↥J = J.card`,
+`Subtype.val_injective`), and the inequality 6·b^(2κ+14)·b^lam / 2^lam ≤ b^(lam−1)·b^−14, proved in ℕ as
+`6 * b ^ 759 ≤ 2 ^ lam` from `Nat.lt_pow_succ_log_self : x < 2 ^ (Nat.log 2 x).succ` (so b^800 < 2^lam).
+The dependent sum over J ∈ 𝒥 of a term whose type depends on ↥J is unproblematic (the summand is a real).
+
+### 5.9 `Equi` (D4.9) ★★
+
+```lean
+theorem joint_count {b s T lam : ℕ} (hb : 2 ^ 100 ≤ b) (J : Finset (ℕ × ℕ)) (hJ4 : J.card ≤ 4)
+    (hpw : ∀ p ∈ J, p.1 = 2 ∨ p.1 = 3) (hlo : ∀ p ∈ J, s + lam ≤ p.2)
+    (hhi2 : ∀ p ∈ J, p.1 = 2 → p.2 + kap + 2 ≤ 2 * s + 2 * T)
+    (hhi3 : ∀ p ∈ J, p.1 = 3 → p.2 + kap + 2 ≤ 3 * s + 3 * T)
+    (hpb : ∀ p ∈ J, p.2 + 1 ≤ b) (hT : s + lam + kap ≤ T) (hl : 1 ≤ lam)
+    {n₀ : ℕ} (hn₀ : Nat.Coprime n₀ b)
+    (hW : resW b lam (fun p : J => (p : ℕ × ℕ)) n₀ ≤ ((b : ℝ) ^ 14)⁻¹) {v : ℕ} (hv : v < b) :
+    |(((range (b ^ T)).filter
+          (fun x => ∀ p ∈ J, DigitSum.digit b p.2 ((n₀ + x * b ^ s) ^ p.1) = v)).card : ℝ)
+        - ((b ^ T : ℕ) : ℝ) * ((b : ℝ)⁻¹) ^ J.card|
+      ≤ ((b ^ T : ℕ) : ℝ) * (2 * ((b : ℝ) ^ 6)⁻¹)
+```
+Proof: §4 D4.9. The count as a complex number: `Finset.sum_boole` backwards, `(∀ p ∈ J, …) ↔ ∀ p : ↥J, …`
+(`Subtype.forall`), `joint_expand` with ι = ↥J, `Finset.sum_comm`; isolate fq = 0 (`Finset.sum_erase`-style:
+`0 ∈ Freq` because 0 ∈ cen n for n ≥ 1), `dcoef_zero`, `Finset.prod_const`, `Finset.card_univ`,
+`Fintype.card_coe`; `norm_sum_le`, `norm_mul`, `Finset.norm_prod_le`/`norm_prod`, `norm_dcoef_le`; for the
+exponential sum: `es_res` if ¬Res, else the trivial bound `norm_sum_le` with `norm_ee`. Real part: the count
+is real, so |count − main| = ‖(count : ℂ) − main‖ (`Complex.norm_real`/`Complex.ofReal` casts). Finally
+(b^14)⁻¹·(b²)^#J + (b^14)⁻¹ ≤ 2·(b^6)⁻¹ since #J ≤ 4 (`pow_le_pow_right₀`, `inv_le_inv₀`).
+
+### 5.10 `Bonferroni` (PROOF §7.3) ★★
+
+```lean
+theorem bonferroni4 (c : ℕ) :
+    c + c.choose 3 ≤ (if c = 0 then 0 else 1) + c.choose 2 + c.choose 4                  -- proved
+theorem sum_choose_count {P : Type*} [DecidableEq P] (G : Finset P) (X : ℕ) (val : P → ℕ → ℕ) (v j : ℕ) :
+    ∑ x ∈ range X, ((G.filter (fun p => val p x = v)).card.choose j)
+      = ∑ J ∈ G.powersetCard j, ((range X).filter (fun x => ∀ p ∈ J, val p x = v)).card
+theorem bonferroni_count {P : Type*} [DecidableEq P] (G : Finset P) (X b : ℕ) (hb : 0 < b)
+    (val : P → ℕ → ℕ) (V : Finset ℕ) (ε : ℝ) (hε : 0 ≤ ε)
+    (h : ∀ J ∈ G.powerset, 1 ≤ J.card → J.card ≤ 4 → ∀ v ∈ V,
+      |(((range X).filter (fun x => ∀ p ∈ J, val p x = v)).card : ℝ) - X * ((b : ℝ)⁻¹) ^ J.card|
+        ≤ X * ε) :
+    (X : ℝ) * V.card *
+        ((G.card : ℝ) / b - (G.card.choose 2 : ℝ) / (b : ℝ) ^ 2 + (G.card.choose 3 : ℝ) / (b : ℝ) ^ 3
+          - (G.card.choose 4 : ℝ) / (b : ℝ) ^ 4
+          - ε * ((G.card : ℝ) + G.card.choose 2 + G.card.choose 3 + G.card.choose 4))
+      ≤ ∑ x ∈ range X, ((V.filter (fun v => ∃ p ∈ G, val p x = v)).card : ℝ)
+```
+`sum_choose_count`: `← Finset.card_powersetCard`, then `Finset.card_eq_sum_ones`/`Finset.sum_boole` on both
+sides and `Finset.sum_comm`; the membership fact `J ∈ powersetCard j (G.filter q) ↔ J ∈ powersetCard j G ∧
+∀ p ∈ J, q p` (`Finset.mem_powersetCard`, `Finset.subset_filter`-style: `Finset.subset_iff`,
+`Finset.mem_filter`); no Mathlib lemma `powersetCard_filter` exists. `bonferroni_count`: for each x and v,
+with c := #(G.filter (val · x = v)): `(V.filter (∃ p ∈ G, …)).card = ∑ v ∈ V, if c_v ≠ 0 then 1 else 0`
+(`Finset.card_filter`, `Finset.card_pos`), `bonferroni4` cast to ℝ, sum over x and v, `sum_choose_count`
+for j = 1, 2, 3, 4 (`Nat.choose_one_right` for j = 1), the hypothesis `h` on each J ∈ powersetCard j G
+(|J| = j), `Finset.card_powersetCard`, `abs_le` to split the two-sided bound; signs: lower bounds for
+j = 1, 3, upper bounds for j = 2, 4.
+
+### 5.11 `Params` (PROOF §7.2, §7.4, §7.5) ★
+
+```lean
+def ell (b : ℕ) : ℕ := Nat.log 2 b
+def lam (b : ℕ) : ℕ := 800 * (ell b + 1)
+def kap : ℕ := 365
+def LL (b : ℕ) : ℕ := (b + 3) / 5
+def ss (b : ℕ) : ℕ := (LL b - 1 - lam b - kap) / 2
+def TT (b : ℕ) : ℕ := LL b - 1 - ss b
+def good (b : ℕ) : Finset (ℕ × ℕ) :=
+  ({2} : Finset ℕ) ×ˢ Icc (ss b + lam b) (2 * LL b - kap - 4) ∪
+    ({3} : Finset ℕ) ×ˢ Icc (ss b + lam b) (3 * LL b - kap - 5)
+def P2 (b : ℕ) : Finset ℕ := Ico (lam b) (ss b) ∪ Icc (ss b + lam b) (2 * LL b - kap - 4)
+def P3 (b : ℕ) : Finset ℕ := Ico (lam b) (ss b) ∪ Icc (ss b + lam b) (3 * LL b - kap - 5)
+theorem big_ell (l : ℕ) (hl : 100 ≤ l) : 8 * 10 ^ 8 * (l + 1) ≤ 2 ^ l                    -- proved
+theorem big_b {b : ℕ} (hb : 2 ^ 100 ≤ b) : 8 * 10 ^ 8 * (Nat.log 2 b + 1) ≤ b             -- proved
+theorem params_ok {b : ℕ} (hb : 2 ^ 100 ≤ b) (h5 : b % 5 ≠ 1) :
+    1 ≤ lam b ∧ lam b ≤ ss b ∧ ss b + lam b + kap ≤ TT b ∧ ss b + TT b = LL b - 1 ∧
+      10 * (ss b - lam b) ≤ b ∧ b ≤ 5 * LL b ∧ 3 * LL b ≤ b ∧
+      (good b).card = 5 * LL b - 2 * ss b - 2 * lam b - 2 * kap - 7 ∧
+      1996 * b ≤ 10000 * (2 * (ss b - lam b)) ∧ 2 * (ss b - lam b) ≤ b ∧
+      7999 * b + 30000 ≤ 10000 * (good b).card ∧ 10 * (good b).card ≤ 8 * b
+theorem numerics {y G β : ℝ} (hy : (1996 : ℝ) / 10000 ≤ y) (hy1 : y ≤ 1)
+    (hG : (7999 : ℝ) / 10000 ≤ G - β) (hG1 : G ≤ 8 / 10) (hβ : 0 ≤ β) (hβ1 : β ≤ 1 / 10000) :
+    (637 : ℝ) / 1000 ≤ y + (1 - y) * (G - G ^ 2 / 2 + (G - β) ^ 3 / 6 - G ^ 4 / 24 - β)  -- proved
+```
+`params_ok`: `have h := big_b hb` (so 800·10⁶·(ℓ+1) ≤ b, i.e. 10⁶·lam b ≤ b), unfold everything, and
+`omega` (it handles `/ 5`, `/ 2`, `% 5`, truncated subtraction; give it `2^100 ≤ b` as
+`1267650600228229401496703205376 ≤ b` by `norm_num at hb`). The cardinality of `good b`:
+`Finset.card_union_of_disjoint` (the first components differ: `Finset.disjoint_left`), `Finset.card_product`,
+`Finset.card_singleton`, `Nat.card_Icc`, then `omega`. If one `omega` call is too slow, split into the
+linear facts about L, λ, s, T first. [bc §8] checks all twelve facts on 388 bases from 2^100 to 2^420.
+Also needed by `Main` and immediate from the definitions (`simp [good]` + `omega`): for p ∈ good b:
+p.1 = 2 ∨ p.1 = 3, ss b + lam b ≤ p.2, the two top inequalities (with s + T = L − 1), p.2 + 1 ≤ b
+(3L ≤ b), and p.2 < 2L − 1 resp. < 3L − 2 (state them as one lemma `good_spec`).
+
+### 5.12 `Main` (PROOF §7.6) ★★
+
+`theorem T6_holds : T6`, by `refine ⟨2 ^ 100, fun b hb h5 => ?_⟩` and then, in this order:
+
+1. `obtain ⟨hl1, hls, hT, hsT, hgr, h5L, h3L, hcard, hy, hy1, hG, hG1⟩ := params_ok hb h5`;
+   `obtain ⟨c₀, ℓ₂, ℓ₃, hsum, hc1, hcb, hℓ₂, hℓ₃, hlen⟩ := lead_ok hb h5`.
+2. 𝒥 := `(good b).powerset.filter (fun J => 1 ≤ J.card ∧ J.card ≤ 4)`; #𝒥 ≤ b⁵ (𝒥 ⊆ ⋃_{j=1..4}
+   `powersetCard j`, `Finset.card_powersetCard`, `Nat.choose_le_pow`, g ≤ b, 4·b⁴ ≤ b⁵).
+   `obtain ⟨a', ha', ha'1, hres⟩ := exists_prefix hb le_rfl 𝒥 … …` (with `lam := lam b`; `ell` unfolds).
+3. `obtain ⟨a, ha, haa', hctl⟩ := exists_completion (by omega) hl1 hls hgr ha' ha'1`.
+4. n₀ := c₀ * b ^ (LL b − 1) + a; `Nat.Coprime n₀ b` (n₀ % b = b − 1 because a % b = a′ % b = b − 1 and
+   b ∣ b^(L−1), L − 1 ≥ 1; then `Nat.Coprime` from n₀ + 1 ≡ 0: gcd(n₀, b) ∣ 1). n(x) := n₀ + x * b ^ ss b =
+   the root `c₀ * b ^ (LL b − 1) + x * b ^ ss b + a` (`ring`/`omega`); for x < b^(TT b):
+   c₀·b^(L−1) ≤ n(x) < (c₀+1)·b^(L−1) (x·b^s + a < b^T·b^s = b^(L−1), `pow_add`), so `hlen` applies.
+5. For J ∈ 𝒥: `resW … n₀ = resW … a'` by `Res_congr` (n₀ % b^lam = a % b^lam = a′: `root_mod`-style), so
+   `joint_count` gives the hypothesis `h` of `bonferroni_count` with G := good b, X := b^(TT b),
+   val p x := `DigitSum.digit b p.2 (n(x) ^ p.1)`, V := `range b \ S` where
+   S := `(Ico (lam b) (ss b)).image (digit of a²) ∪ … (a³)` (#S = 2(s − λ), S ⊆ range b, so
+   #V = b − 2(s − λ): `Finset.card_sdiff`), ε := 2·(b^6)⁻¹.
+6. For every x < X the T6-count D(x) := `(P2 b).image (fun i => n(x)^2 / b^i % b) ∪ (P3 b).image (…^3…)`
+   has `2 * (ss b - lam b) + (V.filter (fun v => ∃ p ∈ good b, val p x = v)).card ≤ D(x).card`: S ⊆ D(x)
+   (digits of n(x)^e at positions i < s are those of a^e: `digit_pow_congr` with `root_mod`), the hit values
+   are in D(x) (a good position (2, t) has t ∈ P2 b, etc.), and S is disjoint from V
+   (`Finset.card_union_of_disjoint`, `Finset.card_le_card`).
+7. Sum over x, `bonferroni_count`, then the real-number inequality: with g := (good b).card,
+   y := 2(s−λ)/b, G := g/b, β := 2/b + 8/b²: C(g,2)/b² ≤ G²/2 and C(g,4)/b⁴ ≤ G⁴/24
+   (`Nat.choose_le_pow_div`), C(g,3)/b³ ≥ (G − 2/b)³/6 (`Nat.descFactorial_eq_factorial_mul_choose`:
+   6·C(g,3) = g(g−1)(g−2) ≥ (g−2)³; or by `Nat.choose_succ_succ'` thrice), ε·(g + C(g,2) + C(g,3) + C(g,4)) ≤
+   2b^−6·4g⁴ ≤ 8/b² (`Nat.choose_le_pow`), then `numerics` (its hypotheses are `hy`, `hy1`, `hG`, `hG1` of
+   `params_ok` divided by b; β ≤ 10⁻⁴ from b ≥ 2^100) gives
+   ∑_{x<X} D(x).card ≥ X·b·637/1000.
+8. `Finset.exists_le_of_sum_le` (or by contradiction with `Finset.sum_lt_sum`): some x < X has
+   633·b ≤ 1000·D(x).card. Witness: n(x), ℓ₂, ℓ₃, `hsum`, the four inequalities from `hlen`, P₂ := P2 b,
+   P₃ := P3 b, positions below the lengths (`good_spec`, s ≤ 2L − 1 ≤ ℓ₂), and the count.
+
+`theorem conj6_holds : Niceness.conj6 := conj6_of_T6 T6_holds`. `Check.lean`: `#print axioms Conj6.conj6_holds`.
+
+## 6. Milestones
+
+One leg ≈ 500–900 proved lines. At most two builders at a time on eventeo; each in its own clone of the
+package with `.lake/packages` linked as in `scratch-6`; hand-ins under `~/research/leanc/integration.lock`.
+
+| id | content | depends on | parallel with | legs |
+|---|---|---|---|---|
+| **S0** | Skeleton: the package `conj6` with the 14 modules, every definition and statement of §5 with `sorry`, `Bridge.lean` copied (proved), the five proved lemmas copied; `lake build` green; `#print axioms conj6_holds` shows only `sorryAx` besides the three standard axioms. Source: `scratch-6/Scratch6/{Bridge,Defs,Defs2}.lean` split into modules. | — | — | ½ |
+| **S1** | `ExpSum` (the riskiest: casts, `InvTop` instantiation, class splitting). | S0 | S2 | 1 |
+| **S2** | `Fourier`. | S0 | S1 | 1 |
+| **S3** | `Phase` (`es_res`: the longest single proof). | S0 (statements of S1, S2) | S4 | 1 |
+| **S4** | `LinCong`, `Digits`, `Greedy`. | S0 | S3 | 1 |
+| **S5** | `Resonance`, `Equi`. | S0 (statements of S2–S4) | S6 | 1 |
+| **S6** | `Lead`, `Bonferroni`, `Params`. | S0 | S5 | 1 |
+| **S7** | `Main`, `Check`, the package README (how to build, the outline against PROOF.md, the constants, the departures D1–D4). | all | — | ½–1 |
+| **A** | Audit by a fresh agent (definition of done, items 2–3 of `LEAN610/README.md`): clean rebuild in its own root, `#print axioms`, no `sorry`/`native_decide`/new axioms, his statement byte-identical with a fresh clone, no name of his shadowed (the package defines nothing in namespace `Niceness`). | S7 | — | ½ |
+
+Estimate: **6–7 legs** after S0, in four rounds of two builders (S1 ∥ S2, S3 ∥ S4, S5 ∥ S6, S7), then the
+audit. The order puts the two modules that touch `WeylTop` and complex sums first (S1, S2): if the design has a
+flaw it is most likely to show there or in S3. S4 and S6 are routine and can be given to the second builder at
+any time.
+
+Acceptance of each leg: its modules build with no `sorry`; no statement of §5 changed (a changed statement is
+reported in the package's `NOTES.md` with the reason and the modules affected; the hypotheses of `es_chain`,
+`es_res`, `card_res_le`, `joint_count`, `bonferroni_count` are interfaces between legs).
+
+## 7. Risks and open choices
+
+### 7.1 Risks, most serious first
+
+1. **The departures have been read by nobody but their author.** D2–D4 replace the heart of a written proof
+   that three AI readers checked; the replacement was designed and proved in one sitting (§4), checked
+   numerically only on its ingredients ([bc §2–§7]: the real parameters start at b = 2^100, where nothing can
+   be computed), and its statements type-check, but no proof of D2–D4 has been compiled. The places where an
+   error would hide: (a) `es_chain`, stage 2: the hypothesis (ii) is stated for *every* Q₃ that clears γ₃, and
+   in `es_res` it is verified through γ₂ = b^(2s)E₂ + 3n₀γ₃/b^s, which needs 2T − κ − 1 ≥ s; (b) `es_res`,
+   the split at μ = 2s + λ and the size condition 2^80·δ^−26·b^(μ−s) < X, which is where T ≥ s + λ + κ is
+   used; (c) `numE_not_dvd`, which needs the injectivity of `pos` and (F5). A formaliser who finds one of
+   these false should stop and report, not patch. **Recommended before S1: one independent reading of §4 by a
+   fresh agent** (an hour), in parallel with S0.
+2. **`ExpSum`/`Phase` are heavy on casts** (ℕ → ℤ → ℝ → ℂ, `δ⁻¹ ^ k`, powers of b with truncated
+   subtraction in exponents). The mathematics is short; the Lean may take 1.5 times the estimate. Mitigation:
+   the exponents are introduced as sums (write T = s + λ + κ + r, positions as lower bound + offset) so that
+   no truncated subtraction survives, and every size condition is proved in ℕ and cast once.
+3. **The dependent index type ↥J.** `Freq`, `Wt`, `resW` live over `ι = ↥J`; `exists_prefix` sums over J ∈ 𝒥 a
+   real number defined with ↥J. This type-checks (`Defs.lean`), and no equality between different ↥J is ever
+   needed, but `simp` can be slow or stuck on `Finset.univ : Finset ↥J`. Fallback: index configurations by
+   `Fin j` with an injective `pos : Fin j → ℕ × ℕ` obtained from `J.equivFin` (the general-ι lemmas of
+   `Fourier`, `Phase`, `Resonance` do not change; only `exists_prefix`, `joint_count` and `Main` do).
+4. **`omega` on `params_ok`** (twelve conjuncts, divisions by 5 and 2, a 31-digit constant) may be slow;
+   split as said in §5.11.
+5. **Classical decidability of `Res`.** `card_res_le`, `resW` use `open Classical in`; `Main` must use the same
+   instance (state the lemmas of `Resonance`/`Equi` inside one `open Classical` section, as `Defs.lean` does,
+   or make `Res` decidable: it is a bounded existential over finsets of a divisibility in ℤ, so
+   `inferInstance` may work; not tried).
+
+### 7.2 Open choices (the director's)
+
+- **O1. θ.** 633/1000 is kept because the bridge is proved with it. The same proof gives any θ ≤ 0.637 by
+  changing two numerals (`T6`, `theta_ok`); 0.638 needs `numerics` with tighter intervals (the limit is
+  0.638613). Recommendation: keep 0.633.
+- **O2. B.** 2^100. It could be lowered to about 2^80 at no cost and further by taking κ larger; nothing needs
+  it. A *much* smaller B (hundreds) would need a different treatment of the exponential sums (real exponents
+  in `invTop` are 26 and 10).
+- **O3. Whether to keep the written route as a second, independent formalisation target.** Not recommended:
+  §3 and §4.2–4.5 of PROOF.md would cost roughly three times the lines (Fejér kernel and integrals on 𝕋^d,
+  the divisor bound with π(2^16000), the window ladder).
+- **O4. Tell the author of the conjectures about B = 2^100 and the simpler proof?** The written proof could be
+  rewritten along §4 (shorter, B = 2^100 instead of ≈ 2^16000, θ up to 0.6386 − ε). That is a decision about
+  `DAN12/C6/PROOF.md`, not about this package; noted in `IDEAS.md`.
+
+### 7.3 What would change the architecture
+
+- `WeylTop.invTop` is instantiated at d = 3 and d = 2 with the exponents assumed (`inv3`, `inv2`, proved in
+  `Try1.lean`), and stage 1 of the chain is proved (`Try2.lean`), so D2 stands on compiled ground. If stages
+  2–3 met an obstacle, the fallback is PROOF §3 (differencing by hand with `WeylTop.van_der_corput`), adding
+  ≈ 600 lines and a divisor bound.
+- If the free prefix had to be given up (no reason is known), the resonance count would need
+  gcd(numerator, b^∞) bounds for most of the weight: a "non-tame weight" lemma by induction on prefix sums of
+  the frequency vector plus a count of the divisors of b^λ (NOTES §2 item 4), about 500 more lines and
+  λ = O(b/log b) again.
+- A change of his statement upstream (new commit) changes only `Bridge.lean`.
+
+### 7.4 Not settled by this blueprint
+
+- No proof of §5 beyond `Bridge.lean` and five small lemmas has been compiled; line counts are estimates from
+  the `LEANC` packages (the comparable modules there: `Core/Fourier` 167 lines, `Core/Transfer` 136,
+  `Core/Arc` 229).
+- The Mathlib route for `sum_wt_le` (through `harmonic`) and for `card_lin_cong_le` is sketched, not tried;
+  both are elementary and have fallbacks (a dyadic bound; a direct injection).
+- Whether `Res` can be made decidable without `Classical` (risk 5).
+
+## Appendix A. Mathlib names that do **not** exist in v4.36.0 (tried), and pitfalls
+
+- Do not exist: `Nat.digits_len`, `Nat.lt_base_pow_iff_digits_le`, `Finset.sum_Ioc_inv_sq_le_sub`,
+  `Finset.sum_range_mul`, `Finset.range_mul`, `Finset.sum_range_choose_mul_neg_one_pow`,
+  `Nat.gcd_mul_dvd_mul_gcd` (it is `Nat.gcd_mul_right_dvd_mul_gcd`), `Nat.sqrt_lt_sqrt` (use
+  `Nat.sqrt_le_sqrt`), `Nat.div_mod_eq_mod_mul_div` (use `Nat.mod_mul_right_div_self`), `Nat.gcd_le_of_dvd`,
+  `Int.gcd_le_natAbs`, `Finset.filter_powersetCard`, `Finset.powersetCard_filter`,
+  `Finset.sum_eq_add_sum_diff_singleton` (use `Finset.add_sum_erase`), `Finset.sum_int_cast` (use
+  `Int.cast_sum`). No lemma "d ∣ b, d ≠ b ⇒ d ≤ b / 2" was found by `exact?`.
+- Deprecated: `Finset.Ico_insert_right` (now `Finset.insert_right_Ico`), `if_false` in `simp only` (use
+  `↓reduceIte`).
+- `𝐡` (U+1D421) and the other mathematical bold letters are not identifier characters; `𝒥` (script) is.
+- `set_option linter.constructorNameAsVariable false in` and `set_option maxRecDepth 20000 in` must precede
+  the docstring; both are needed on theorems with `2 ^ 80` etc. in ℝ (otherwise "maximum recursion depth has
+  been reached": in the linter; in `positivity`; in `lt_of_le_of_lt h0 hX3` where both mention `2 ^ 80`).
+  `norm_num` proves `(0:ℝ) ≤ 2 ^ 80` and `(2:ℝ) ^ 74 ≤ 2 ^ 80` without the options.
+- `rw [pow_succ]` rewrites the first power it finds (it rewrote `10 ^ 8`), and `rw [inv_pow]` rewrote
+  `δ⁻¹ ^ 26` instead of `(X:ℝ)⁻¹ ^ 3`: give the arguments.
+- `push_cast` turns `((n / 2 : ℕ) : ℤ)` into `(n : ℤ) / 2`; `generalize ((n / 2 : ℕ) : ℤ) = c` first.
+- `Nat.choose_succ_succ' n k : (n + 1).choose (k + 1) = n.choose k + n.choose (k + 1)` unifies with literal
+  `2`, `3`, `4` in a `have … := Nat.choose_succ_succ' c 1`.
+- `DigitSum.digit b i N` has the base first and the *position* second.
+- From `LEANC/digitsum-crude/NOTES.md`: `lake build` one module at a time with `nice -n 10`; never
+  `lake update`; the imports of `Mathlib` print a "module system" warning on every file (harmless).
+
+## What is finished, what is missing (state at the last save)
+
+Finished: §0–§7, Appendix A; the check script and its output; the scratch package with `Bridge.lean` (proved),
+`Defs.lean` and `Defs2.lean` (every definition and statement of §5; five small lemmas proved), `Try1.lean`
+(the `invTop` instantiation and (F0), proved) and `Try2.lean` (`es_stage1`, proved). Missing: nothing that
+the brief asks for; see §7.4 for what is designed but not compiled.
 

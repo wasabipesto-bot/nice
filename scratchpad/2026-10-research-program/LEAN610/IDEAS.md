@@ -50,3 +50,62 @@
     (I_b = {n : b^u ≤ n⁶ < b^v}, D1); Lemmas 3.1–3.3 follow from the uniform local factor of base b/2 (D4).
 13. No gap was found in the written argument while re-deriving the steps the design uses; the steps taken over from
     the audited Lean packages (`invTop`, the core's arc and smoothness lemmas) were not re-read in the written form.
+
+## 2026-12-11 23:50 UTC — blueprint 6 (noted while designing `BLUEPRINT-6.md`; none pursued)
+
+**Strengthenings the redesign makes visible**
+
+1. *A much smaller threshold for conjecture 6: B = 2^100 instead of ≈ 2^16000.* The written B comes from the
+   explicit divisor bound (C_ε with π(2^16000) in the exponent) and from λ ≈ 0.55·b/ln b. With the inverse
+   theorem `WeylTop.invTop` (losses polynomial in δ = b^−14) in place of Weyl differencing, and a free prefix of
+   λ = 800(⌊log₂ b⌋ + 1) digits in place of the count against the greedy tree, every condition is of the form
+   poly(log b) ≤ b; the binding ones are b ≥ 2^80 (for 2^80·δ^−26 ≤ b^365) and nothing else of note
+   (BLUEPRINT-6 §2.1, D2, D4). With a larger κ the threshold could go lower still; a threshold in the hundreds
+   would need sharper exponents in the inverse theorem.
+2. *A better θ.* The discarded positions drop from ≈ 0.0015·b + O(b/log b) to O(log b), so the method's constant
+   is 2σ + (1 − 2σ)P₄(1 − 2σ) at σ = 0.1, i.e. **0.638613 − O(log b / b)** instead of 0.6378 (order-4 Bonferroni);
+   order 6 would give ≈ 0.6405, and the uniform-digit model 0.2 + 0.8(1 − e^−0.8) = 0.6405 is the limit of all
+   orders at s = b/10. `numerics` proves 0.637 with interval arithmetic; T6 is stated with 0.633.
+3. *The condition b mod 4 ≠ 3 of `Admissible` is not used* (already in the written proof), and the proof never uses
+   that n ranges over all of I_b: one leading digit c₀ ∈ {1, ⌊√b⌋ ∓ 1, b − 1} suffices.
+4. *Joint equidistribution of any bounded number j of digits of n² and n³* (not only j ≤ 4) at positions
+   ≥ s + λ and ≤ top − κ(j), for n = n₀ + x·b^s with x < b^T, for all but a proportion b^−14 of the low parts mod
+   b^λ: the same proof with δ = b^−(2j+6) (`joint_count` is stated for #J ≤ 4 only because Bonferroni of order 4
+   needs no more). No windows are needed for close positions.
+5. *The written proof can be rewritten along BLUEPRINT-6 §4* (shorter; no divisor bound, no Fejér kernel, no window
+   ladder, no list 𝓛; B = 2^100): a decision about `DAN12/C6/PROOF.md` and about what is sent to the conjectures'
+   author, not about the Lean package.
+
+**Lemmas of general use absent from Mathlib (v4.36.0)**
+
+6. `card_lin_cong_le`: #{a < M : M ∣ u + a·v} ≤ gcd(v, M) and ≤ gcd(u, M) (the count of solutions of a linear
+   congruence, in the `Finset.range` form). `gcd_pow_le_of_not_dvd`: b ∤ N ⇒ gcd(N, b^k) ≤ (b/2)^k. No lemma
+   "d ∣ b, d ≠ b ⇒ d ≤ b / 2" was found.
+7. Finite Fourier inversion on ℤ/n with a *centred* system of residues (`sum_ee_cen`, `digit_expand`), and the
+   three facts about the coefficients of a base-b digit indicator on ℤ/b^(t+1): modulus ≤ 1/(2|h|), ℓ¹ norm
+   ≤ 2 + (t+1)·ln b, and **vanishing at every non-zero multiple of b**. These belong next to the core's
+   `digitProd_inversion` (`DigitSumCore/Fourier.lean`) and may serve `conj10` (its test function is another
+   function of one digit).
+8. `es_chain` (BLUEPRINT-6 D2): for a cubic phase with *rational* coefficients, |S| ≥ δX forces one Q ≤ 2^68·δ^−22
+   clearing all three denominators (given size conditions on the denominators). It is the rational special
+   case of the "one Q for all coefficients" theorem of item 10 above (blueprint 10's `invTwo`), with a
+   three-line step from each coefficient to the next because a rational is an integer or far from ℤ. If the
+   general theorem enters `WeylTop`, `es_chain` could be derived from it; the direct proof is shorter than the
+   derivation and `conj6` should not wait for it.
+9. `sum_choose_count` (Σ_x C(c(x), j) = Σ over j-subsets of the number of x where all of the subset agree) and
+   order-4 Bonferroni in the `Finset` form (`bonferroni_count`).
+10. Tooling: literal `(2:ℝ) ^ 80` in statements makes a linter, `positivity` and the unifier hit the recursion
+    limit; `set_option maxRecDepth 20000 in` cures it (BLUEPRINT-6 Appendix A).
+
+**Places where the written proof (`DAN12/C6/PROOF.md`) needed an argument it does not give, or is heavier than needed**
+
+11. None found missing: every step the design keeps (Lemmas 2.1, 2.2, 4.1, 5.2, §7.3) was re-derived and
+    checked numerically. Two remarks. (a) Lemma 2.4's count and the hypothesis (B6) are needed only because the
+    low part is chosen inside the greedy tree; with a free prefix the tree needs one element. (b) Lemma 4.2 and
+    the ladder D₀ < … < D₄ exist only to bound gcd(N_e, b^∞) for the truncated frequencies of the Fejér
+    smoothing; with exact coefficients, "b ∤ numerator" is automatic and suffices. NOTES item 1 of the written
+    proof ("No free prefix … Not needed") is right for the written route and is the reason for its large λ.
+12. Proposition 6.2's three cases on den(α₃), den(α₂) are the contrapositive of a chain; stated as a chain
+    (`es_chain`), the bound den(α₂) ≤ X^(2−4δ) of Case 2 (the place the written NOTES call the second weakest
+    step) becomes the remark that γ₂ = b^(2s)E₂ + 3n₀γ₃/b^s has denominator dividing b^max(μ₂−2s, s) once Q₃
+    clears γ₃.

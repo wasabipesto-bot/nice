@@ -103,16 +103,16 @@ Milestones (BLUEPRINT-10 §7): T1 `Weyl2`; T2 `Basic`, `Bridge`; T3 `Local`, `Ex
 | `Bridge` | `structure_arith` | theorem | §1.3, §6.2 | proved (S0) | T2 (S0 done) |
 | `Bridge` | `I_structure` | theorem | §1.3 | **sorry** | T2 |
 | `Weyl2` | `InvTwo` | def | D3 (§4) | definition | T1 |
-| `Weyl2` | `norm_ee_sub_le` | theorem | §6.3, D3 | **sorry** | T1 |
-| `Weyl2` | `distInt_nat_mul_le` | theorem | §6.3, D3 | **sorry** | T1 |
+| `Weyl2` | `norm_ee_sub_le` | theorem | §6.3, D3 | proved (T1) | T1 done |
+| `Weyl2` | `distInt_nat_mul_le` | theorem | §6.3, D3 | proved (T1) | T1 done |
 | `Weyl2` | `abel_bound` | theorem | §6.3, D3 | proved (S0) | T1 (S0 done) |
 | `Weyl2` | `periodic_fourier` | theorem | §6.3, D3 | proved (S0) | T1 (S0 done) |
-| `Weyl2` | `weyl_three_eq` | theorem | §6.3, D3 | **sorry** | T1 |
-| `Weyl2` | `weyl_two_eq` | theorem | §6.3, D3 | **sorry** | T1 |
-| `Weyl2` | `cube_mod_periodic` | theorem | §6.3, D3 | **sorry** | T1 |
-| `Weyl2` | `strip_cubic` | theorem | §6.3, D3 | **sorry** | T1 |
-| `Weyl2` | `quad_top` | theorem | §6.3, D3 | **sorry** | T1 |
-| `Weyl2` | `invTwo` | theorem | §6.3, D3 | **sorry** | T1 |
+| `Weyl2` | `weyl_three_eq` | theorem | §6.3, D3 | proved (T1) | T1 done |
+| `Weyl2` | `weyl_two_eq` | theorem | §6.3, D3 | proved (T1) | T1 done |
+| `Weyl2` | `cube_mod_periodic` | theorem | §6.3, D3 | proved (T1) | T1 done |
+| `Weyl2` | `strip_cubic` | theorem | §6.3, D3 | proved (T1) | T1 done |
+| `Weyl2` | `quad_top` | theorem | §6.3, D3 | proved (T1) | T1 done |
+| `Weyl2` | `invTwo` | theorem | §6.3, D3 | proved (T1) | T1 done |
 | `Local` | `flow` | def | §6.4, D4 | definition | T3 |
 | `Local` | `mu` | def | §6.4, D4 | definition | T3 |
 | `Local` | `philow` | def | §6.4, D4 | definition | T3 |
@@ -224,9 +224,60 @@ Milestones (BLUEPRINT-10 §7): T1 `Weyl2`; T2 `Basic`, `Bridge`; T3 `Local`, `Ex
   B = 2^80000), O3 not done, O4 (`norm_ee_sub_le` restated in `Weyl2`; `Local` does not import `Weyl2`), O5
   (`InvTwo`/`invTwo` stay here).
 
+## T1 (`Weyl2`): proof plan (runner T1, 2026-12-11 23:38 UTC; clone `t10-t1`)
+
+**Done 2026-12-11 23:47 UTC** (commits `fafef9f`, `86e4a59`, `fdabd57`, `7500d2a`; handed in, integration build
+exit 0, 68 `sorry` left, none in `Weyl2`). `#print axioms Conj10.invTwo`: `propext`, `Classical.choice`,
+`Quot.sound`. D3 went through as written, with the 2π (telescoped) form of `strip_cubic`; no statement changed,
+no deviation. Pitfalls met: `ring` cannot close `2^226·2^31 = 2^257` etc. (exponents > 256 are not evaluated):
+prove the identity for a variable base `∀ t : ℝ, … t ^ 226 … = …` by `ring` and apply it at `t = 2`; a monotone
+step `2^300 ≤ 2^707` by `pow_le_pow_right₀`. `nlinarith` hit "maximum recursion depth" on an inequality with
+`2^74`, `2^79` (it was in fact false without `1 ≤ t`; once isolated over abstract `t, Z`, `linarith` does it).
+`expA 3 = 31` etc.: `simp [expA, expE, expC, expF, expo_table.2.2.1]`.
+
+- `norm_ee_sub_le`: copy of the core's private proof (`Phi.lean` l. 60): `ee u - ee v = ee v * (ee (u - v) - 1)`,
+  `Real.norm_exp_I_mul_ofReal_sub_one_le`.
+- `distInt_nat_mul_le`: `distInt_le (n*x) (n * round x)`; `|n x − n r| = n |x − r|`.
+- `weyl_three_eq`, `weyl_two_eq`: unfold `weyl`, `Finset.sum_range_succ`, `simp`/`ring` per summand.
+- `cube_mod_periodic`: r := m % Q, m = Q q + r; z m³/Q − z r³/Q = z (Q²q³ + 3Qq²r + 3qr²) ∈ ℤ; `ee_add`, `ee_intCast`.
+- `strip_cubic` (riskiest, done first): z := round(Q₃γ₃), ν := Q₃γ₃ − z; f m := ee(z m³/Q₃) is Q₃-periodic
+  (`cube_mod_periodic`), `periodic_fourier` gives c; ee(P(m)) = Σ_l c_l·y_m·x_l(m), y_m = ee(ν m³/Q₃),
+  x_l(m) = ee(γ₀ + (γ₁ + l/Q₃)m + γ₂m²). Pick (l*, U*) maximising ‖Σ_{m<U} x_l‖ over range Q₃ ×ˢ range (M+1)
+  (`exists_max_image`). `abel_bound` per l with X := that max, V := 2π·distInt·M³ (variation by `norm_ee_sub_le`,
+  |ν|/Q₃ ≤ |ν|, telescoping Σ_{m<M−1}((m+1)³ − m³) = (M−1)³ ≤ M³ by `Finset.sum_range_sub`); sum over l < Q₃.
+- `quad_top`: S := ‖Σ_{m<U}‖; M ≤ Y S and M ≥ 1 give S > 0, Y > 0; S ≤ U so U ≥ 1; δ₁ := S/U ∈ (0,1];
+  `invTop 2` via `weyl_two_eq`; δ₁⁻¹ = U/S ≤ Y; δ₁⁻⁶U⁻² = U⁴/S⁶ ≤ M⁴/S⁶ ≤ Y⁶M⁻² (from M ≤ YS).
+- `invTwo`: X := δ⁻¹; `invTop 3` → Q₃; `strip_cubic` with Q₃ → M ≤ 2¹¹⁰X³⁷·S (1 + 2π·2⁷⁴X²⁶ ≤ 2⁷⁹X²⁶);
+  `quad_top` with Y := 2¹¹⁰X³⁷; Q := Q₂Q₃; `distInt_nat_mul_le` twice; powers only.
+
 ## Requests
 
 None.
+
+## Runner T5 (`Compare`, from 2026-12-11 23:38 UTC; clone `t10-t5`)
+
+Proof plans (model: `DigitSumCore/Compare.lean`; imported statements of `Local`, `Expand`, `Transfer` used as
+stated, still `sorry` in their files):
+
+- `shell_point'`, `prod_le_pow_of_blocks'`: verbatim copies of the core's private proofs.
+- `stabIndex_mono`: `(h δ hδ hi).trans (pow_dvd_pow b hΛ)`.
+- `shells_abs` (D6): S' := S.filter (z < 1/T 0); J := S'.sup ⌈1/z⌉₊; per point: z ≤ 0 → RHS ≥ 0, else
+  1/z ≤ ⌈1/z⌉ ≤ J ≤ T J (`StrictMono.id_le`) and `shell_point'`; multiply by Δ ≥ 0, `sum_comm`, the inner sum is
+  over `S'.filter ⊆ S.filter` (Δ ≥ 0), `hlev`, `hE J`.
+- `norm_Flow_le`, `norm_FlowM_le`: `norm_prod`, `prod_le_prod₀`, core `cell`, `norm_philow_le` /
+  `norm_mu_phi_le` + `norm_phihalf_le_g` (at digit `w-1-i`), then `Finset.prod_range_reflect`.
+- `Flow_split`, `FlowM_split`: restated `range_split`/`disj_split`, `prod_union`; for `FlowM` evaluate the `if`.
+- `norm_edge_le`: as `hedge` of the core's `big_sum`, with `norm_philow_le` + `norm_phihalf_le_g`, `g10_le_one`.
+- `mid_bound10` (D5): `by_cases BSmooth b (r - xJ b 0)`. Smooth: `smooth_stab` (J = 0, `hLam`, i ≥ D), `xJ b 0 = 0`,
+  `philow_add_int`/`phi_add_int` to move to u = bⁱ(α − r), `norm_philow_sub_le` ≤ πb|u| ≤ πb^K₂/b^D,
+  `norm_prod_sub_prod_le` with `norm_philow_le_one`, `norm_mu_phi_le_one`. Not smooth: blocks of length K₁+2,
+  `not_smooth_recur` (J = 0), `distInt_ge_sub`, `norm_phihalf_le_rho` through `norm_philow_le` / `norm_mu_phi_le`;
+  `prod_le_pow_of_blocks'` for both products; `norm_sub_le`; each case ≤ one summand of `eta10`.
+- `big_rat`: `transfer10` at T₀, unfold `InArc`, `H.hQ`, `H.hV`.
+- `level_mass10`: filter ⊆ (filter InArc₂) ×ˢ (filter InArc₃) (`transfer10`); ‖Δ‖ ≤ 2Γ₂Γ₃ (`norm_Flow_le`,
+  `norm_FlowM_le`); `sum_product`, `sum_mul_sum`; `arc_mass_full` twice with `g i a := g10 b a`, `sum_g10_le`, `H.hG`.
+- `big_sum10`: Δ = Edge₂(Mid₂ − Mid₂ᵐ)F₃ + F₂ᵐ Edge₃(Mid₃ − Mid₃ᵐ); ‖F‖, ‖Fᵐ‖ ≤ P (edge bound, middle ≤ 1);
+  `big_rat` + `mid_bound10`; ‖Z‖ ≤ 1 (`norm_Z10_le_one`); subset of the arc product; `arc_mass` twice.
 
 ## Log
 
