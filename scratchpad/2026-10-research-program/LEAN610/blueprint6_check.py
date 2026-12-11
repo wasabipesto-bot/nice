@@ -6,12 +6,14 @@ Standard library only.  Every section prints one line "[ok] §n ..." or raises.
 Sections are cited in the blueprint as [bc §n].
 """
 import cmath
+import functools
 import math
 import random
 from fractions import Fraction as Fr
 from math import comb, gcd, isqrt
 
 random.seed(610)
+print = functools.partial(print, flush=True)
 KAP = 365
 
 
@@ -66,30 +68,40 @@ def lead(b):
 
 # ---------------------------------------------------------------- §1 lead digit
 def check1():
-    bases = [b for b in range(64, 1300) if b % 5 != 1]
-    bases += [random.randrange(2 ** 100, 2 ** 101) for _ in range(40)]
-    bases += [random.randrange(2 ** 300, 2 ** 301) for _ in range(10)]
-    bases += [2 ** 100 + i for i in range(12)]
+    """For n in [c0 b^(L-1), (c0+1) b^(L-1)):  b^l2 <= b n^2, n^2 < b^l2, b^l3 <= b n^3, n^3 < b^l3.
+    With e2 = l2 - (2L-2), e3 = l3 - (3L-3) these four inequalities follow from
+        b^(e2-1) <= c0^2,  (c0+1)^2 <= b^e2,  b^(e3-1) <= c0^3,  (c0+1)^3 <= b^e3
+    (the reduction used in the Lean proof).  Small b: checked on the numbers themselves; large b (where
+    b^L cannot be written down): the four reduced inequalities."""
+    small = [b for b in range(64, 700) if b % 5 != 1]
+    large = [random.randrange(2 ** 100, 2 ** 101) for _ in range(300)]
+    large += [random.randrange(2 ** 300, 2 ** 301) for _ in range(100)]
+    large += [2 ** 100 + i for i in range(40)]
     n = 0
-    for b in bases:
+    for b in small + large:
         if b % 5 == 1:
             continue
         L = LL(b)
         c0, l2, l3 = lead(b)
         assert l2 + l3 == b and 1 <= c0 < b
         assert 2 * L - 1 <= l2 and 3 * L - 2 <= l3
-        lo = c0 * b ** (L - 1)
-        hi = (c0 + 1) * b ** (L - 1) - 1
-        for x in (lo, hi):
-            # the form used in T6:  b^l <= b * x^e  and  x^e < b^l
-            assert b ** l2 <= b * x ** 2 < b ** (l2 + 1) and x ** 2 < b ** l2
-            assert b ** l3 <= b * x ** 3 and x ** 3 < b ** l3
-        if b < 400:                      # compare with the true digit lengths
+        e2, e3 = l2 - (2 * L - 2), l3 - (3 * L - 3)
+        assert e2 in (1, 2) and e3 in (1, 2, 3)
+        assert b ** (e2 - 1) <= c0 ** 2 and (c0 + 1) ** 2 <= b ** e2
+        assert b ** (e3 - 1) <= c0 ** 3 and (c0 + 1) ** 3 <= b ** e3
+        if b < 700:
+            lo = c0 * b ** (L - 1)
+            hi = (c0 + 1) * b ** (L - 1) - 1
             for x in (lo, hi):
-                assert length(b, x * x) == l2 and length(b, x ** 3) == l3
+                assert b ** l2 <= b * x ** 2 and x ** 2 < b ** l2
+                assert b ** l3 <= b * x ** 3 and x ** 3 < b ** l3
+            if b < 200:                    # compare with the true digit lengths
+                for x in (lo, hi):
+                    assert length(b, x * x) == l2 and length(b, x ** 3) == l3
         n += 1
     print(f"[ok] §1 leading digit: lengths constant on [c0 b^(L-1), (c0+1) b^(L-1)), sum = b ({n} bases, "
-          f"all residues mod 5 except 1; incl. b near 2^100, 2^300)")
+          f"all residues mod 5 except 1; 64..699 on the numbers, near 2^100 and 2^300 on the reduced "
+          f"inequalities)", flush=True)
 
 
 # ---------------------------------------------------------------- §2 linear congruences
@@ -411,10 +423,11 @@ def check8():
         n += 1
     # induction used for the threshold: 8·10^8 (l+1) <= 2^l from l = 100 on
     assert 8 * 10 ** 8 * 101 <= 2 ** 100
-    b = 2 ** 100
+    b = 2 ** 100 + 1                    # 2^100 = 1 mod 5 is not admissible; the least admissible base
+    assert (2 ** 100) % 5 == 1 and b % 5 == 2
     print(f"[ok] §8 parameters for b >= 2^100 ({n} bases): 1 <= λ <= s, s+λ+κ <= T, s+T = L-1, "
           f"10(s-λ) <= b, g = 5L-2s-2λ-2κ-7, positions real, y >= 0.1996, 0.7999 <= G-β, G <= 0.8; "
-          f"at b = 2^100: λ = {lam(b)}, s/b = {ss(b) / b:.6f}, g/b = {params_ok(b) / b:.6f}")
+          f"at b = 2^100+1: λ = {lam(b)}, s/b = {ss(b) / b:.6f}, g/b = {params_ok(b) / b:.6f}")
 
 
 # ---------------------------------------------------------------- §9 the numbers
@@ -441,7 +454,7 @@ def check9():
         assert f >= 0.637
     # what the method gives: limit and the value at b = 2^100
     lim = 0.2 + 0.8 * P4(0.8)
-    b = 2 ** 100
+    b = 2 ** 100 + 1
     L, s, l = LL(b), ss(b), lam(b)
     g = 5 * L - 2 * s - 2 * l - 2 * KAP - 7
     yb = Fr(2 * (s - l), b)
@@ -456,8 +469,8 @@ def check9():
         assert Fr(comb(gg, 3), bb ** 3) >= (G - Fr(2, bb)) ** 3 / 6
         assert Fr(comb(gg, 4), bb ** 4) <= G ** 4 / 24
     print(f"[ok] §9 numbers: 1-1/e < 0.633 from e < 2.7182818286; corner value of `numerics` = {float(val):.7f} "
-          f">= 0.637 (random min {worst:.6f}); limit of the method {lim:.6f}; at b = 2^100 the bound is "
-          f"{float(fb):.6f}·b; 1-1/e = {1 - 1 / math.e:.6f}")
+          f">= 0.637 (random min {worst:.6f}); limit of the method {lim:.6f}; the bound of Main is "
+          f"{float(fb):.6f}·b (b = 2^100+1); 1-1/e = {1 - 1 / math.e:.6f}")
 
 
 # ---------------------------------------------------------------- §10 Bonferroni
@@ -502,41 +515,39 @@ def check10():
 # ---------------------------------------------------------------- §11 a toy run of the whole construction
 def check11():
     """Not a check of the proof (the real parameters start at b = 2^100): the construction with toy
-    parameters (λ = 2 free digits, no positions discarded at the top), to see that nothing in the
-    architecture (leading digit, free prefix, greedy block, free middle) misbehaves at small size."""
+    parameters (λ = 1, i.e. only the lowest digit b-1 is fixed; no positions discarded), to see that nothing
+    in the architecture (leading digit, prefix, greedy block, free middle) misbehaves at small size.
+    `model` = y + (1-y)(1 - exp(-(1-y))), y = 2(s-λ)/b: the value if the other digits were uniform."""
     out = []
-    for b in (40, 60, 64, 85):
+    for b in (60, 85, 120, 160):
         if b % 5 == 1:
             continue
         L = LL(b)
-        l = 2
+        l = 1
         s = (L - 1 - l) // 2
         T = L - 1 - s
         c0, l2, l3 = lead(b)
         tot = 0
-        trials = 300
+        trials = 200
         for _ in range(trials):
-            a = random.randrange(b ** (l - 1)) * b + (b - 1)
+            a = b - 1
             U = set()
-            ok = True
             for k in range(l, s):
                 c2, c3 = a * a // b ** k, a ** 3 // b ** k
                 good = [d for d in range(b)
                         if (c2 + 2 * a * d) % b != (c3 + 3 * a * a * d) % b
                         and (c2 + 2 * a * d) % b not in U and (c3 + 3 * a * a * d) % b not in U]
-                if not good:
-                    ok = False
-                    break
+                assert good
                 a += random.choice(good) * b ** k
                 U |= {digit(b, k, a * a), digit(b, k, a ** 3)}
-            assert ok
             x = random.randrange(b ** T)
             n = c0 * b ** (L - 1) + x * b ** s + a
             assert length(b, n * n) == l2 and length(b, n ** 3) == l3 and l2 + l3 == b
             vals = {digit(b, i, n * n) for i in range(l2)} | {digit(b, i, n ** 3) for i in range(l3)}
             tot += len(vals)
-        out.append(f"b={b}: {tot / trials / b:.4f}")
-    print("[info] §11 toy run (λ = 2, random x, 300 samples): mean distinct/b  " + ", ".join(out)
+        y = 2 * (s - l) / b
+        out.append(f"b={b}: {tot / trials / b:.4f} (model {y + (1 - y) * (1 - math.exp(-(1 - y))):.4f})")
+    print("[info] §11 toy run (λ = 1, random x, 200 samples): mean distinct/b  " + ", ".join(out)
           + f"   (1-1/e = {1 - 1 / math.e:.4f})")
 
 

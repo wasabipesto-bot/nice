@@ -37,6 +37,31 @@ events + the inverse theorem), but nothing was written down, so nothing is inher
 3. **Roots restricted to one leading digit:** n = c·b^{L−1} + x·b^s + a, x < b^{L−1−s}, with an explicit
    leading digit c depending on b mod 5 (so X = b^{L−1−s} exactly, no real roots b^{L−1/2}, no Lemma 1.1).
 
+4. **Free prefix (the sketch's idea, dropped by the written proof, taken back).** (23:05 UTC) With the exact
+   expansion the frequencies are not truncated, so "gcd(N_e, b^∞) ≤ H*" (PROOF Lemma 4.2) is not available;
+   I first designed a weighted replacement (a lemma bounding the total weight of frequency vectors whose top
+   numerator has a large b-smooth divisor, by an induction on prefix sums, with a count of the divisors of
+   b^λ) and found it needs the same polylog ladder as the windows, hidden in a proof. Then: if the lowest λ
+   digits of a are free, a resonance is a congruence mod b^λ on a uniformly distributed prefix, and
+   "b ∤ numerator" (automatic: the Fourier coefficient of a digit vanishes at non-zero multiples of b) already
+   gives a proportion ≤ b^(2κ)·2^−λ of resonant prefixes. No tameness lemma, no divisor count, no tree count,
+   λ = O(log b), B = 2^100. The weighted lemma is NOT in the blueprint (not needed); the idea is recorded
+   here in case the free prefix has to be given up.
+5. **Frequencies are centred integers** (`cen n = Ico (−⌊n/2⌋) (n − ⌊n/2⌋)`), so |h| ≤ n/2, the weight bound is
+   1/(2|h|), and the numerators are integers. Configurations are a finite index type ι with an injective
+   `pos : ι → ℕ × ℕ`; `Main` uses ι = ↥J for J a `Finset (ℕ × ℕ)`.
+6. **θ stays 633/1000** (the bridge is proved with it); the lemma `numerics` proves 0.637.
+
+## 4. What was compiled in `scratch-6` (eventeo), in order
+
+| log | module | result |
+|---|---|---|
+| `logs/build-01..03.log` | `Probe`, `Bridge` (first designer) | see §1 |
+| 22:53 UTC (no log kept) | `Bridge` rebuilt | success, only `T6_holds` is `sorry` |
+| `logs/build-04.log` | `Probe2`: 75 names | exist: `harmonic_le_one_add_log`, `Real.log_le_sub_one_of_pos`, `Equiv.piSplitAt`, `Finset.prod_univ_sum`, `Finset.prod_coe_sort`, `Fintype.mem_piFinset`, `Nat.Coprime.gcd_mul_left_cancel`, `Int.gcd_dvd_left`, `Int.gcd_eq_natAbs`, `Nat.count_modEq_card`, `Int.Ico_filter_modEq_card`, `Finset.card_powersetCard`, `Finset.mem_powersetCard`, `Finset.sum_boole`, `Finset.exists_mem_eq_sup`, `Finset.exists_le_of_sum_le`, `Nat.sqrt_le'`, `Nat.lt_succ_sqrt'`, `Nat.add_mul_div_right`, `Nat.pow_mod`, `Nat.mod_mod_of_dvd`, `Nat.mod_mul_right_div_self`, `Nat.lt_pow_succ_log_self`, `Nat.pow_log_le_self`, `Finset.card_biUnion_le`, `Finset.card_insert_of_notMem`, `Finset.sum_comm'`, `Nat.Ico_succ_right_eq_insert_Ico`, `Finset.image_insert`, `Int.natAbs_dvd_natAbs`, `Finset.sum_fiberwise_of_maps_to`, `Finset.card_eq_sum_card_fiberwise`. **Do not exist:** `Nat.gcd_mul_dvd_mul_gcd`, `Nat.sqrt_lt_sqrt`, `Nat.div_mod_eq_mod_mul_div`, `Nat.gcd_le_of_dvd`, `Int.gcd_le_natAbs`. Deprecated: `Finset.Ico_insert_right` (use `Finset.insert_right_Ico`). |
+| `logs/build-05..07.log` | `Defs` (all statements of the blueprint, `sorry`) | 05: `𝐡` (U+1D421) is not an identifier character: frequency vectors are named `fq`. 06: the linter `constructorNameAsVariable` hits the recursion limit on the statement of `es_chain` (numerals `2 ^ 80`): put `set_option linter.constructorNameAsVariable false in` **before the docstring**. |
+| `logs/build-08.log` | `Defs` | **success**: every definition and main statement of blueprint §5 type-checks |
+
 ## 3. Log
 
 - 22:46 UTC read the brief, README, PROOF.md (all), NOTES/SKETCH/check output, his `Basic.lean` and

@@ -1,0 +1,13 @@
+⚠ [18252/18257] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18257] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18257] Built Conj10.Basic (4.7s)
+warning: Conj10/Basic.lean:56:8: declaration uses `sorry`
+warning: Conj10/Basic.lean:59:8: declaration uses `sorry`
+warning: Conj10/Basic.lean:62:8: declaration uses `sorry`
+Build completed successfully (18257 jobs).
+
+real	0m23.025s
+user	0m27.271s
+sys	0m5.470s

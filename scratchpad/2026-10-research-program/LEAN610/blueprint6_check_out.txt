@@ -1,0 +1,12 @@
+[ok] §1 leading digit: lengths constant on [c0 b^(L-1), (c0+1) b^(L-1)), sum = b (858 bases, all residues mod 5 except 1; 64..699 on the numbers, near 2^100 and 2^300 on the reduced inequalities)
+[ok] §2 #{a<M : M | u+av} <= gcd(v,M), <= gcd(u,M) (6000 cases, max count 58); gcd(xy,m) <= x gcd(y,m); b∤N => gcd(N,b^k) <= (b//2)^k (4000 cases)
+[ok] §3 digit recursion (3000 cases); greedy completion of a random prefix a' = -1 mod b: bad digits <= 10(k-lam)+5 at every step, 2(s-lam) distinct values (1188 runs, b in 16..510, min slack 0)
+[ok] §4 digit indicator = sum over centred h of dcoef(h) e(hm/b^(t+1)); |dcoef(h)| = wt(h) <= 1/b, <= 1/(2|h|), = 0 for b | h != 0; l1 <= 2+(t+1)ln b <= b^2 (78 (b,t,c); max l1/bound 0.371)
+[ok] §5 chain: exponents (2^18 δ^-6 Q3^2 <= 2^80 δ^-26, Q <= 2^68 δ^-22, <= b^365 at δ = b^-14, b >= 2^80); substitutions x = Q3 y + r and x = Q z + ρ leave integer-valued differences (600 cases); class sizes
+[ok] §6 phase = γ0+γ1x+γ2x²+γ3x³, numE = b^lvl·E_e, b ∤ numE of the top power (3821 vectors); Qγ2 ∈ ℤ, lvl ≥ 2s+λ ⇒ b^λ | Q(A+3aB) (2173 cases); Qγ1 ∈ ℤ ⇒ b^λ | Q(2A+3aB) (279 cases)
+[ok] §7 #{a < b^λ : b^λ | Q(cA + 3aB)} <= 3Q (b//2)^λ when b ∤ A or b ∤ B (2776 cases, max ratio 0.667); 2^λ >= 6 b^(2κ+28) for b >= 2^100
+[ok] §8 parameters for b >= 2^100 (388 bases): 1 <= λ <= s, s+λ+κ <= T, s+T = L-1, 10(s-λ) <= b, g = 5L-2s-2λ-2κ-7, positions real, y >= 0.1996, 0.7999 <= G-β, G <= 0.8; at b = 2^100+1: λ = 80800, s/b = 0.100000, g/b = 0.800000
+[ok] §9 numbers: 1-1/e < 0.633 from e < 2.7182818286; corner value of `numerics` = 0.6383270 >= 0.637 (random min 0.638350); limit of the method 0.638613; the bound of Main is 0.638613·b (b = 2^100+1); 1-1/e = 0.632121
+[ok] §10 Bonferroni: c + C(c,3) <= [c>=1] + C(c,2) + C(c,4), difference C(c-1,4) (c < 200); double counting (716 cases); `bonferroni_count` on 60 random tables
+[info] §11 toy run (λ = 1, random x, 200 samples): mean distinct/b  b=60: 0.6341 (model 0.6357), b=85: 0.6323 (model 0.6362), b=120: 0.6349 (model 0.6378), b=160: 0.6360 (model 0.6385)   (1-1/e = 0.6321)
+ALL CHECKS PASSED
