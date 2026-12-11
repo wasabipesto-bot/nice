@@ -249,7 +249,7 @@ None.
 X1 (`LLT.*`, the riskiest; independent of everything but the statement `U_char` of the core and the definitions),
 X2 (`Threshold, Lambda, Params, Eadd`) in parallel, in clones `dx-x1`, `dx-x2`. Then X3, X4, X5 as §7 says.
 
-## Director's decisions on runner X0's items (2026-12-11 18:58 UTC)
+## Director's decisions on runner X0's items (2026-12-11 18:57 UTC)
 
 1. `Edge` may import `Params` (for `epsB_le`): accepted.
 2. `theoremC_gaussian` (Theorem C with the Gaussian main term, the parenthesis after the statement in §0.4 read
@@ -270,3 +270,56 @@ X2 (`Threshold, Lambda, Params, Eadd`) in parallel, in clones `dx-x1`, `dx-x2`. 
    every build of a clone of this package under that lock too (a build can rebuild modules of
    `../digitsum-crude` in that repository's own build directory).
 
+
+## Runner X1 (from 2026-12-11 19:05 UTC): `LLT.Kernel`, `LLT.Integrals`, `LLT.Main`
+
+Clone `~/research/leanc/dx-x1` (eventeo). Builds under the lock (crude package not yet complete).
+
+### Proof plan (written before proving; Mathlib names checked by grep in v4.36.0)
+
+**Form of `U_eq_integral`: kept as X0 stated it (real integrand, interval integral).** Route: everything real
+after one pointwise identity, so no complex integral is ever taken.
+
+Kernel:
+- `phi_eq_Dker`: θ = 0 by `phi_zero`; θ ≠ 0: with w := cexp(πiθ), `geom_sum_mul` on q = w² = ee θ gives
+  (Σ_{a<b} q^a)(q − 1) = q^b − 1; q − 1 = w·2i·sin(πθ), q^b − 1 = w^b·2i·sin(πbθ) (`Complex.sin` unfolded,
+  `Complex.ofReal_sin`); sin(πθ) ≠ 0 for 0 < |θ| ≤ 1/2 (`Real.sin_pos_of_pos_of_lt_pi` / odd).
+- helper `Dker_pow_eq_sum` (new, internal): for |θ| ≤ 1/2, `Dker b θ ^ N = Σ_{y ∈ Icc 0 (N(b−1))} U b N y ·
+  cos(2πθ(y − c_N))`: `U_char` at θ, `phi_eq_Dker`, multiply by ee(−Nθ(b−1)/2), real parts (`Complex.ofReal`,
+  `Complex.exp_ofReal_mul_I_re`). Consequences: `Dker` is continuous on [−1/2, 1/2] (N = 1), hence every interval
+  integrability side goal is `ContinuousOn.intervalIntegrable`.
+- `U_eq_integral`: rewrite the integrand on `uIcc` by the helper times cos (`intervalIntegral.integral_congr`),
+  product-to-sum cos·cos = (cos(+) + cos(−))/2 (or directly: Re of ee(θ(y−c))·ee(−θ(x−c)) = cos(2πθ(y − x))),
+  `intervalIntegral.integral_finsetSum`, ∫_{−1/2}^{1/2} cos(2πkθ) = [k = 0] (`integral_cos`,
+  `intervalIntegral.integral_comp_mul_left`, `Real.sin_int_mul_pi`), `U_support` for x outside Icc.
+- `Dker_le`, `Dker_ge` (D8): `Real.tendsto_euler_sin_prod` at bθ and θ, `Tendsto.div` (limit sin(πθ)·… ≠ 0),
+  so 𝒟 = lim ∏_{k<n} ρ_{k+1}; (U) ρ_k ≤ 1 − (b²−1)θ²/k² ≤ exp(..) (`Real.add_one_le_exp`), `Real.exp_sum`,
+  `hasSum_zeta_two.tendsto_sum_nat` (shifted index: `HasSum` over ℕ includes n = 0 with 1/0² = 0),
+  `le_of_tendsto_of_tendsto'`. (L) instead of `Real.abs_log_sub_add_sum_range_le`: exp(u + (2/3)u²)(1 − u) ≥ 1
+  for 0 ≤ u ≤ 1/4 from `Real.quadratic_le_exp_of_nonneg` and a polynomial inequality (nlinarith), and
+  1 − v ≤ exp(−v); then `hasSum_zeta_four`. Positivity: sin of same sign (`Real.sin_pos_of_pos_of_lt_pi`).
+
+Integrals:
+- `gauss_cos`: `fourierIntegral_gaussian` (b = a, t = 2πy), take real parts: re ∫ = ∫ re
+  (`integral_re` / `reCLM.integral_comp_comm`), `Complex.exp_ofReal_mul_I_re`; `(π/a)^(1/2:ℂ)` to `√(π/a)` by
+  `Complex.ofReal_cpow`, `Real.sqrt_eq_rpow`.
+- `gauss_fourth`: `integral_comp_abs` (θ⁴ = |θ|⁴) + `integral_rpow_mul_exp_neg_mul_rpow` (p = 2, q = 4) +
+  `Real.Gamma_nat_add_half 2` (Γ(5/2) = 3√π/4).
+- `T1_le`: pointwise 0 ≤ e^{−aθ²} − 𝒟^N ≤ e^{−aθ²}·(π⁴/135)N b⁴θ⁴ (`Dker_le`, `Dker_ge`, `pow_le_pow_left₀`,
+  1 − e^{−t} ≤ t), `intervalIntegral.integral_mono_on`, interval ≤ line (`setIntegral_le_integral`,
+  `integrable_rpow_mul_exp_neg_mul_sq`), `gauss_fourth`; arithmetic with σ√(2π) = √(a/π), N16.
+- `T2_le`: left half = right half (`intervalIntegral.integral_comp_neg`, 𝒟 even); split at 1/b
+  (`integral_add_adjacent_intervals`); on [θ₀, 1/b] 𝒟 ≤ e^{−0.4111} (`Dker_le`, N17, `Real.pi_gt_d6`); on [1/b, 1/2]
+  |𝒟| ≤ 1/(2bθ) (`Real.mul_le_sin`); N22 by `intervalIntegral.integral_comp_mul_left` + `integral_zpow`; N18.
+- `T3_le`: e^{−aθ²} ≤ (θ/θ₀)e^{−aθ²} on Ioi θ₀ (`setIntegral_mono_on`), N23 by
+  `integral_Ioi_of_hasDerivAt_of_tendsto` with primitive −e^{−aθ²}/(2a), `integrable_mul_exp_neg_mul_sq`; N19.
+  May be restated if Main's split of ∫_ℝ needs another shape (internal; decision 5).
+
+Main:
+- `U_gaussian`: σ√(2π)·Γ(y) = e^{−y²/(2σ²)} (`gauss_cos`, a = 2π²σ²); I = ∫_{−1/2}^{−θ₀} + ∫_{−θ₀}^{θ₀} + ∫_{θ₀}^{1/2}
+  (`integral_add_adjacent_intervals`); Γ = ∫_{Icc} + ∫_{Iio −θ₀} + ∫_{Ioi θ₀} (`integral_add_compl`,
+  `setIntegral_union`); |cos| ≤ 1; the Iio part equals the Ioi part (`integral_comp_neg_Ioi`,
+  `integral_Iic_eq_integral_Iio`); then T1 + T2 + T3.
+- `epsU_le` (N21): 2^{−N} ≤ e^{−0.4111N} (ln 2 > 0.4111, `Real.log_two_gt_d9`), √N ≤ N, so
+  N·(ε_U* − 0.2001/N) ≤ 3N²e^{−0.4111N}; e^{0.4111N} ≥ (0.4111N)⁸/8! (`Real.pow_div_factorial_le_exp`) ≥ 400N² for
+  N ≥ 64.

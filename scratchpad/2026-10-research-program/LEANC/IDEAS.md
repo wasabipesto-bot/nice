@@ -124,3 +124,11 @@
   lemma that way (`range_alpha`) makes the Remark of §0.4 (large leading coefficients, (α) replaced by
   w ≥ max(b, 2^{a′})) a corollary with no second proof. Also the limit sentence of Theorem C holds for every b ≥ 2
   (D(A) = O_b(log w)), not only b ≥ B₀(d) (`theoremC_tendsto` is stated so).
+
+## Runner C6 (2026-12-11)
+
+- §5.3: p_{T₀} ≤ 2K₁ + 1 and s_{T₀} ≤ K₂ + 1 (from 2 ≤ b and 2V + 1 ≤ 4V ≤ b^K₂) suffice everywhere; the bounds
+  2K₁ − 1, K₂ and the facts 2^(2a+1) ≤ b, 2^(c+3) ≤ b are not needed (only 2^a ≤ b and 2^(c+1)·4 ≤ b).
+- §5.4: the step "U_w(s) ≥ Lo" is inside `core_B`'s proof but not exported; a public `U_ge_of_flat` in
+  `Core/Generic` would save the crude and exact packages a copy (the crude package now has one in `Crude/Main`).
+- The crude error constant has slack: the Lean proof gives |ϑ| ≤ 324490·D/√w (blueprint: 4·10⁵).

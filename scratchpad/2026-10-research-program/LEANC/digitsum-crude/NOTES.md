@@ -702,3 +702,37 @@ Next for the core: nothing. The package's remaining `sorry`s are C6's (`Params`)
 (imports `WeylTop.Expo` only; added to `DigitSumCore.lean`; commit `0fa92bf`), removed from `Crude/Params`; same
 name, same definition. Handed in with `crude_threshold`, `log_le_G`, `crude_coreHyp` proved (integration
 `57b86f4`, full build exit 0; `sorry` left: `crude_Eadd`, `crude_C`, `crude_C_tendsto`).
+
+### C6/C7/C8 result (19:02 UTC): complete, no `sorry` in the package
+
+Commits in `dc-c6`: `0fa92bf` (`gE` → `Core/Exponents`), `d74dd62` (`crude_threshold`, `log_le_G`), `d952353`
+(`crude_coreHyp`), `434f5bb` (`crude_Eadd`), `56b811c` + `10b6c4a` (`crude_C`), `88195c9` (`crude_C_tendsto`),
+`01ff141` (README). Last integration hand-in `01ff141`: full `lake build` exit 0, no `sorry` warning;
+`lake env lean Check.lean` prints `[propext, Classical.choice, Quot.sound]` for all ten lines. `git diff 946b692`
+on `Params`/`Main` removes only the `:= sorry`s (and the old `gE`): **no statement changed; no deviation; no request.**
+
+| module | name | status |
+|---|---|---|
+| Core.Exponents | `gE` (definition, moved) | — |
+| Crude.Params | `crude_threshold`, `log_le_G`, `crude_coreHyp`, `crude_Eadd` | proved |
+| Crude.Main | `crude_C`, `crude_C_tendsto` | proved |
+
+Helpers (public, namespace `DigitSum`): Params `four_mul_le_two_pow`, `succ_pow_mul_le`, `succ_pow_le_two_mul`,
+`threshold_nat` ((n+5)^(2g) ≤ 2^n), `crude_arith` (every linear inequality of §5.3 between e, f, a′, A, L, m₁ as one
+pure-ℕ lemma), `expo_facts`, `crude_b_ge` (b ≥ 2^60), `crG_ge_one`, `crG_pow_le`, `crude_hQ`, `crude_hV4`,
+`crude_hp` (p₀ ≤ 2K₁ + 1, cruder than §5.3's 2K₁ − 1, enough), `crude_hs` (s₀ ≤ K₂ + 1), `crude_term` (one term of
+`hsmall` ≤ 4·2^(−j)/b^(A+3)), `eadd_final`; Main `U_ge_of_flat` (the `Lo ≤ U_w(s)` step of `core_B`'s proof, which
+is not exported), `crW_le_sq`, `four_mul_add_one_le`, `mul_le_two_pow_half`, `crude_R_facts`, `crude_D_facts`,
+`m_large`, `eventually_sq_le_two_pow`.
+
+§5.3/§5.4/§5.5 went through as written; route changes: p₀ ≤ 2K₁ + 1 and s₀ ≤ K₂ + 1 (no `2^(2a+1) ≤ b` needed);
+8bN ≤ 2^⌊N/2⌋ via 2^c·N ≤ 2^⌊N/2⌋ for N ≥ 4c + 11 (c = D + 3); `crude_C_tendsto` takes H := 1 + Σ|γ_i| and
+k := ⌈log₂ w⌉ with A ≤ k, D ≤ 2g(L₂+1)(a′+6)(k+1).
+
+Pitfalls met: `nlinarith` inside a proof with many hypotheses (`hb1` with its huge power, `Polynomial` facts)
+times out (`whnf`/`isDefEq`): move each numeric step into a small lemma over plain naturals/reals
+(`crude_arith`, `crude_D_facts`, `eadd_final`) or give the product as a `have` and close with `linarith`.
+`omega` sees `(2:ℤ)^K` as an atom that may be negative: add `have : 0 < 2 ^ K := by positivity`.
+`Nat.pos_pow_of_pos` does not exist; `field_simp` already closes some goals (`ring` after it then errors).
+
+Next: C9 (independent audit of `crude_C`, `crude_C_tendsto` against §2, §5.1, PROOF §0.4).
