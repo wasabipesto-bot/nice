@@ -118,24 +118,70 @@ theorem le_expF (d : ℕ) (hd : 1 ≤ d) : d ≤ expF d := by
 
 /-! ## Lemma 1.5: closed forms, the table, the four properties -/
 
+theorem expE_closed_aux (k : ℕ) : 3 * expE (k + 1) + 2 = 2 * 4 ^ k := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    show 3 * expE (k + 2) + 2 = 2 * 4 ^ (k + 1)
+    rw [expE_succ, pow_succ]
+    omega
+
 /-- Lemma 1.5(a): `e_d = (2/3)(4^(d−1) − 1)`, written without division. -/
 theorem expE_closed (d : ℕ) (hd : 1 ≤ d) : 3 * expE d = 2 * (4 ^ (d - 1) - 1) := by
-  sorry
+  obtain ⟨k, rfl⟩ : ∃ k, d = k + 1 := ⟨d - 1, by omega⟩
+  have h := expE_closed_aux k
+  have hp : 1 ≤ 4 ^ k := Nat.one_le_pow _ _ (by norm_num)
+  rw [Nat.add_sub_cancel]
+  omega
+
+theorem expE_ge_two (n : ℕ) : 2 ≤ expE (n + 2) := by rw [expE_succ]; omega
+
+/-- Lemma 1.5(b) with `d = n + 2`; in the step the second entry of the maximum is the largest. -/
+theorem expF_closed_aux (n : ℕ) : expF (n + 2) = (n + 1) * expE (n + 2) + 2 * (n + 2) := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    have ih' : expF (n + 1 + 1) = (n + 1) * expE (n + 1 + 1) + 2 * (n + 2) := ih
+    have he : 2 ≤ expE (n + 1 + 1) := expE_ge_two n
+    rw [expF_succ (n + 1), expE_succ (n + 1)]
+    generalize expF (n + 1 + 1) = f at *
+    generalize expE (n + 1 + 1) = e at *
+    subst ih'
+    have h2 : (n + 1 + 2) * (4 * e + 4) - (4 * e + 2) = (n + 1 + 1) * (4 * e + 2) + 2 * (n + 1 + 2) := by
+      apply Nat.sub_eq_of_eq_add; ring
+    have h1 : 2 * ((n + 1) * e + 2 * (n + 2)) + 4 * e + 4 ≤
+        (n + 1 + 1) * (4 * e + 2) + 2 * (n + 1 + 2) := by
+      nlinarith [Nat.zero_le (n * e)]
+    have hin : 2 * ((n + 1) * e + 2 * (n + 2)) + 2 * e + 2 ≤ (n + 1 + 1) * (4 * e + 4) := by
+      nlinarith [Nat.zero_le (n * e)]
+    have h3 : ((n + 1 + 2) * (2 * ((n + 1) * e + 2 * (n + 2)) + 2 * e + 2)) ⌈/⌉ (n + 1 + 1) ≤
+        (n + 1 + 2) * (4 * e + 4) := by
+      rw [ceilDiv_le_iff_le_mul (by omega)]
+      calc (n + 1 + 2) * (2 * ((n + 1) * e + 2 * (n + 2)) + 2 * e + 2)
+          ≤ (n + 1 + 2) * ((n + 1 + 1) * (4 * e + 4)) := Nat.mul_le_mul_left _ hin
+        _ = (n + 1 + 1) * ((n + 1 + 2) * (4 * e + 4)) := by ring
+    omega
 
 /-- Lemma 1.5(b): `f_d = (d − 1)e_d + 2d` for `d ≥ 2`. -/
 theorem expF_closed (d : ℕ) (hd : 2 ≤ d) : expF d = (d - 1) * expE d + 2 * d := by
-  sorry
+  obtain ⟨n, rfl⟩ : ∃ n, d = n + 2 := ⟨d - 2, by omega⟩
+  rw [expF_closed_aux n, show n + 2 - 1 = n + 1 by omega]
 
 /-- The table of §0.2 for `d ≤ 6`. -/
 theorem expo_table :
     expo 1 = (0, 0, 0, 1) ∧ expo 2 = (6, 2, 16, 6) ∧ expo 3 = (31, 10, 74, 26) ∧
     expo 4 = (129, 42, 403, 134) ∧ expo 5 = (518, 170, 2087, 690) ∧
     expo 6 = (2064, 682, 10338, 3422) := by
-  sorry
+  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 /-- Lemma 1.5(c): the four properties for `d ≥ 2` (`g_d := 2e_d + f_d`). -/
 theorem expo_props (d : ℕ) (hd : 2 ≤ d) :
     10 ≤ 2 * expE d + expF d ∧ expE d ≤ expF d ∧ d ≤ expF d ∧ 8 ≤ expE d + expF d := by
-  sorry
+  obtain ⟨n, rfl⟩ : ∃ n, d = n + 2 := ⟨d - 2, by omega⟩
+  have hf := expF_closed_aux n
+  have he := expE_ge_two n
+  have hne : (n + 1) * expE (n + 2) = n * expE (n + 2) + expE (n + 2) := by ring
+  rw [hne] at hf
+  omega
 
 end WeylTop
