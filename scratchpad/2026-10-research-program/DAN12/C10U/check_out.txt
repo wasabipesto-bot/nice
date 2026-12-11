@@ -1,0 +1,126 @@
+[§A] Theorem A: recursion and every exponent inequality of the induction step (exact)
+  d=2: f-entries (main, X1, X2) = (6, 6, 6); c-entries = (14, 16, 12)
+  d=3: f-entries (main, X1, X2) = (24, 26, 17); c-entries = (69, 74, 47)
+  d=4: f-entries (main, X1, X2) = (96, 134, 57); c-entries = (285, 403, 163)
+  d=5: f-entries (main, X1, X2) = (440, 690, 273); c-entries = (1326, 2087, 815)
+  d=6: f-entries (main, X1, X2) = (2064, 3422, 1385); c-entries = (6224, 10338, 4166)
+   d   a_d   e_d    c_d    f_d    g_d  2a+c+4
+   1     0     0      0      1      1      4
+   2     6     2     16      6     10     32
+   3    31    10     74     26     46    140
+   4   129    42    403    134    218    665
+   5   518   170   2087    690   1030   3127
+   6  2064   682  10338   3422   4786  14470
+  closed forms e_d = (2/3)(4^(d-1)-1), f_d = (d-1)e_d + 2d; f >= d, f >= e, g >= 10, e+f >= 8: ok (d <= 6)
+
+[§A2] Lemmas 1.1-1.4
+  Lemma 1.1: 300 random rationals, exact: ok
+  Lemma 1.2: 88 random instances with >= eta H good h: conclusion holds in each
+  Lemma 1.4: 60 random rational P (d = 4, 5), exact: ok
+  Lemma 1.3: 80 random real polynomials, max |S|^2/(M + 2 sum|S_h|) = 1.0000
+
+[§2] Lemma 2.1 (product formula) and Lemma 2.2 (cells)
+  b=3 w=3: max |direct - product| = 1.9e-15, inversion error 1.0e-14; cells: ok
+  b=4 w=2: max |direct - product| = 4.8e-16, inversion error 1.9e-15; cells: ok
+  b=4 w=3: max |direct - product| = 1.1e-15, inversion error 7.2e-15; cells: ok
+  b=6 w=2: max |direct - product| = 1.2e-15, inversion error 7.0e-15; cells: ok
+  b=6 w=3: max |direct - product| = 4.1e-15, inversion error 5.7e-14; cells: ok
+  b=10 w=2: max |direct - product| = 3.3e-15, inversion error 3.2e-14; cells: ok
+
+[§3] Lemmas 3.1-3.5
+  b=64: G_* = 7.01112 <= ln b + 3.33 = 7.48888; max |phi1(t-c)|/g_c = 1.0000
+  b=65: G_* = 7.02725 <= ln b + 3.33 = 7.50439; max |phi1(t-c)|/g_c = 1.0000
+  b=1021: G_* = 9.81065 <= ln b + 3.33 = 10.25854; max |phi1(t-c)|/g_c = 0.9714
+  b=64: sup |phi1| on ||t|| >= 1/(3b) (grid) = 0.82703 <= 0.8287
+  b=67: sup |phi1| on ||t|| >= 1/(3b) (grid) = 0.82703 <= 0.8287
+  b=100: sup |phi1| on ||t|| >= 1/(3b) (grid) = 0.82701 <= 0.8287
+  b=1021: sup |phi1| on ||t|| >= 1/(3b) (grid) = 0.82699 <= 0.8287
+  Lemma 3.3 max ratio 1.000; Lemmas 3.4, 3.5: ok
+
+[§4] Lemma 4.1 (arc mass) by brute force
+  b=3 w=6 Q=2 V=1: #A=5, p=2, s=1: ok
+  b=4 w=5 Q=2 V=1: #A=6, p=2, s=1: ok
+  b=4 w=6 Q=3 V=2: #A=18, p=3, s=2: ok
+  b=6 w=4 Q=2 V=1: #A=6, p=2, s=1: ok
+  b=8 w=4 Q=3 V=3: #A=26, p=2, s=1: ok
+  b=4 w=7 Q=4 V=5: #A=64, p=3, s=2: ok
+  b=10 w=3 Q=2 V=1: #A=6, p=1, s=1: ok
+  b=10 w=4 Q=3 V=4: #A=34, p=2, s=1: ok
+  b=6 w=5 Q=4 V=2: #A=30, p=2, s=1: ok
+
+[§6] Lemma 6.1 (b-smooth dichotomy) by brute force; Lemma 6.2 ((tau))
+  b=  3 K=1:       8 pairs (r, J); ceil(lambda_b K) = 1 (lambda_b = 1.000); largest stabilisation index 1; longest run below 1/(b+1): 1 (<= K+1)
+  b=  3 K=3:     460 pairs (r, J); ceil(lambda_b K) = 3 (lambda_b = 1.000); largest stabilisation index 3; longest run below 1/(b+1): 3 (<= K+1)
+  b=  4 K=2:     240 pairs (r, J); ceil(lambda_b K) = 2 (lambda_b = 1.000); largest stabilisation index 2; longest run below 1/(b+1): 2 (<= K+1)
+  b=  5 K=2:     800 pairs (r, J); ceil(lambda_b K) = 2 (lambda_b = 1.000); largest stabilisation index 2; longest run below 1/(b+1): 2 (<= K+1)
+  b=  6 K=1:      60 pairs (r, J); ceil(lambda_b K) = 3 (lambda_b = 2.585); largest stabilisation index 2; longest run below 1/(b+1): 1 (<= K+1)
+  b=  6 K=2:    1980 pairs (r, J); ceil(lambda_b K) = 6 (lambda_b = 2.585); largest stabilisation index 5; longest run below 1/(b+1): 2 (<= K+1)
+  b=  7 K=2:    4524 pairs (r, J); ceil(lambda_b K) = 2 (lambda_b = 1.000); largest stabilisation index 2; longest run below 1/(b+1): 2 (<= K+1)
+  b=  8 K=2:    8820 pairs (r, J); ceil(lambda_b K) = 2 (lambda_b = 1.000); largest stabilisation index 2; longest run below 1/(b+1): 2 (<= K+1)
+  b=  9 K=2:   16160 pairs (r, J); ceil(lambda_b K) = 2 (lambda_b = 1.000); largest stabilisation index 2; longest run below 1/(b+1): 2 (<= K+1)
+  b= 10 K=1:     288 pairs (r, J); ceil(lambda_b K) = 4 (lambda_b = 3.322); largest stabilisation index 3; longest run below 1/(b+1): 1 (<= K+1)
+  b= 10 K=2:   27396 pairs (r, J); ceil(lambda_b K) = 7 (lambda_b = 3.322); largest stabilisation index 6; longest run below 1/(b+1): 2 (<= K+1)
+  b= 12 K=2:   69630 pairs (r, J); ceil(lambda_b K) = 5 (lambda_b = 2.262); largest stabilisation index 4; longest run below 1/(b+1): 2 (<= K+1)
+  b= 15 K=2:   54880 pairs (r, J); ceil(lambda_b K) = 5 (lambda_b = 2.465); largest stabilisation index 4; longest run below 1/(b+1): 2 (<= K+1)  [every 3-th q]
+  b= 30 K=1:    8062 pairs (r, J); ceil(lambda_b K) = 5 (lambda_b = 4.907); largest stabilisation index 4; longest run below 1/(b+1): 1 (<= K+1)
+  b=100 K=1:   39204 pairs (r, J); ceil(lambda_b K) = 4 (lambda_b = 3.322); largest stabilisation index 0; longest run below 1/(b+1): 1 (<= K+1)  [every 7-th q]
+  (tau): k(128) = 0.336063 >= 1/3, k(64) = 0.332063 < 1/3; holds at b = 128 ... 1e30
+
+[§7] Lemmas 7.1-7.3: expansions and exact inversion for general P, toy sizes
+  b= 5 P=n^2+n+1      I={0..39} w=5 (25 of 40 values padded) D=1: |chi - sum| 5.8e-14, max_J |chi_J - sum| 1.1e-14, Lemma 7.3 error 9.2e-15
+  b= 7 P=2n^3-n+3     I={0..9} w=4 ( 6 of 10 values padded) D=1: |chi - sum| 6.5e-14, max_J |chi_J - sum| 3.7e-14, Lemma 7.3 error 1.1e-14
+  b= 8 P=n^4+3        I={0..12} w=5 ( 8 of 13 values padded) D=1: |chi - sum| 3.3e-13, max_J |chi_J - sum| 1.6e-13, Lemma 7.3 error 1.6e-13
+  b= 9 P=3n^2+2       I={0..45} w=4 (16 of 46 values padded) D=1: |chi - sum| 1.3e-13, max_J |chi_J - sum| 2.8e-14, Lemma 7.3 error 5.1e-14
+  b= 6 P=n^3+2n       I={1..10} w=4 ( 5 of 10 values padded) D=1: |chi - sum| 3.9e-14, max_J |chi_J - sum| 4.6e-15, Lemma 7.3 error 1.1e-14
+  b=10 P=n^2+1        I={0..98} w=4 (32 of 99 values padded) D=1: |chi - sum| 9.8e-14, max_J |chi_J - sum| 7.4e-14, Lemma 7.3 error 1.2e-13
+  b= 6 P=n^3          I={5..12} w=5 ( 6 of  8 values padded) D=1: |chi - sum| 6.3e-14, max_J |chi_J - sum| 5.2e-14, Lemma 7.3 error 2.7e-14
+
+[§7.4] Lemma 7.4 (b), (c) and the exponents of Proposition 7.5 at extreme parameters
+  phi_10(151) = -0.3028 < 0, so x0(g) > 151 for g >= 10
+  32256 parameter sets (d, ln b, A, a', kappa0, lambda_b); least margins (each must be >= 0):
+    (K): 1/(3g) - log_b G                        1.26409e-12
+    0.05 - log_b(2pi)                            0.0378592
+    1/15 - log_b 13.62                           0.0494151
+    E_big: (-1.2A-1.5) - exponent                0.483585
+    E_small: (-1.2A-1.5) - exponent              0.0494151
+    L - (2a+c+4)                                 186.395
+    item 2: p0+s0 = g m0 + 2a'+k0+2 (0)          0
+    item 4: D - p0                               35
+    item 4: D - s0                               22
+    item 5: D - (K1+K2) - 9                      0
+    item 5: D - ceil(lambda K1)                  47
+    item 6: D-K2-(A+Y+log_b 2pi)                 15.621
+    item 7 (0 = exact)                           0
+    item 8: (K1+2)ceil(c1 L) - (K1+2+Y)          295150
+  4*2^(1/3)/(1-2^(-2/3)) = 13.61932 <= 13.62; 17*0.04082 = 0.69394 >= ln 2; ln(1/0.96) = 0.0408220; 15 ln 13.62 = 39.173
+
+[§8] Lemma 8.1 against exact distributions; eps_U* <= 0.21/N; (8.1)
+  every x, 77 (b, N) cases with b in {64, 65, 67, 100, 127, 128, 1000, 4096, 2^15}: N*error in [0.141, 0.154]
+  eps_U*(N) <= 0.21/N for 64 <= N < 20000; k1(64) + k2(64) = 1.63e-09; constants 0.2001, 0.4111, 0.7237: ok
+  (8.1) at the extreme configurations of 20000 random parameter sets: worst |R-1|/bound = 1.000000
+
+[§9] Lemma 9.1 (exact); constants of 9.3, 9.4; exact eps(b,w,s) at extreme parameters
+  Lemma 9.1: 390 (b, P, I) cases (composite b included), every s: ok
+  9.3: r <= 1.0000000333; numerator coeff 24.15228 <= 24.1523; eps_U e^u <= 1.0233e-04; denominator >= 0.98780; quotient <= 24.4508 lambda + 0.4252 w^-1/3
+  9.4: 0.21/w <= 0.01 w^-0.6534001 iff w >= 6528.7 (<= 6600); 0.999*0.99/0.7237 = 1.3666 >= 1.36; 2/1.36 = 1.4706 <= 1.48
+  exact eps(b, w, s) at |y0| = C b sqrt(w): 103 extreme cases (D from 60 to 1e12), worst eps/(25 lambda + 0.43 w^-1/3) = 0.7183
+
+[§10] Lemma 10.1 (exact); the range conditions of 10.2 on a grid; Lambda(151)
+  Lemma 10.1: 10400 (P, m) cases, d = 2..5, H <= 30, l <= 6: ok
+  grid: max D/((1.9g+6.7)x + 1.645 g x^2) = 0.1588; max of D/(0.111x^3), D1/((1.9g+6.7)x), (K1+2)/(1.14gx), c1/(33.48x) = 0.1745; max ln(W_low/w) = -134.2; max ln(lambda/1e-3) = -56.2
+  Lambda(151) = 3.14e-27 < 1e-26; 151 - ln 4 - 4 ln 151 = 129.54 > 0; arithmetic of 10.2: ok
+
+[§11] B0(d) and the tables of Section 11
+  d=2 g=   10: x0 = 151.375305 -> B0(d) <= e^151.38 (rounded up) = 2^218.40; 2a+c+4 = 32; side conditions: ok
+  d=3 g=   46: x0 = 946.224338 -> B0(d) <= e^946.23 (rounded up) = 2^1365.12; 2a+c+4 = 140; side conditions: ok
+  d=4 g=  218: x0 = 5650.720906 -> B0(d) <= e^5650.73 (rounded up) = 2^8152.28; 2a+c+4 = 665; side conditions: ok
+  d=5 g= 1030: x0 = 32060.289477 -> B0(d) <= e^32060.29 (rounded up) = 2^46253.22; 2a+c+4 = 3127; side conditions: ok
+  d=6 g= 4786: x0 = 173188.476573 -> B0(d) <= e^173188.48 (rounded up) = 2^249858.16; 2a+c+4 = 14470; side conditions: ok
+  d=2 A=1 a'=0 k0=1 prime power: m0=6 K1=13 K2=38 D=60 K1+2=15 c1=90.100000 1e6 D^2 = 3.6e+09
+  d=3 A=1 a'=0 k0=1 prime power: m0=6 K1=61 K2=158 D=228 K1+2=63 c1=88.769565 1e6 D^2 = 5.1984e+10
+  d=4 A=1 a'=0 k0=1 prime power: m0=6 K1=253 K2=806 D=1068 K1+2=255 c1=88.477982 1e6 D^2 = 1.14062e+12
+  d=3: D = 370 at b = 10^j; W_low(1) = 7639836 at b = 2^1366, 7636277 at b = 10^411, 7634922 at b = e^946.23 (D = 228)
+  1e6 * 370^2 = 1.369e+11
+  d=3, a'=0, k0=1, prime power: max_A (D(A) - 67.6A) = 189.856 <= 190.1 on A in [1, 101] step 1/50
+
+elapsed 33.5 s; ALL OK

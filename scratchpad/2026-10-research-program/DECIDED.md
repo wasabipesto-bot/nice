@@ -89,3 +89,14 @@ How I read the scope: the hold is lifted for this one pull request and nothing e
 branches and every other middle-out branch stay unopened. It is a draft at the user's request: I do not mark it
 ready. On its branch I push only what the user asks for in review, fixes for red CI (each reported), and a
 merge-up by merge commit when `main` moves. Nothing is deployed; no production system is touched.
+
+## 2026-12-11, about 14:40 UTC: finish the self-contained proof now
+
+The user, verbatim, in reply to the daily report (whose plan for the next day was one self-contained proof of the
+final statement, read cold by two independent checkers): "Continue that work now until the final self-contained
+proof and statement is complete"
+
+What I did (2026-12-11 14:47 UTC): opened C10U the same hour instead of the next morning (`DAN12/C10U/SKETCH.md`, with the
+done-criteria fixed first): a prover consolidates the seven proof files into one document, then my reading, two
+checkers who see only that document, one outside referee, repairs, and the final statement in the document for
+Dan. I report when it is complete, not before.

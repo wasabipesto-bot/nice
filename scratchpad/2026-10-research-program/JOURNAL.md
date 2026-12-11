@@ -34,7 +34,14 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Where the line stands.** With C10B the digit-sum theorem has its natural scope (every degree, every integer
   polynomial, every base above the threshold). What is left on it is not more mathematics but checkability: the
   proof is spread over seven files in layers of "used unchanged" and "replaced".
-- Next: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
+- **2026-12-11 15:22 UTC, C10U done the same day** (the user: "Continue that work now until the final self-contained proof and
+  statement is complete"): `DAN12/C10U/PROOF.md`, Theorems A, B, C, 15,400 words, nothing cited but classical
+  facts; prover 21 minutes; my reading, two cold checkers restricted to that one file, the outside referee
+  ($1.01; December $7.43 of $10): no mathematical error, no gap; repairs of wording and notation applied,
+  `PROOF-v1.md` kept, `check.py` exit 0. Four slips surfaced in the sources, two of them from my own repairs of
+  12-10. Lesson: a consolidation read cold is a better test than another audit of the layers; and a referee's
+  "ERROR" on a sentence nothing depends on is still a sentence a human reader would stop at.
+- Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line
   from the table (candidates in the report). Daily look at the M4 count.

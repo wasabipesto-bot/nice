@@ -10,7 +10,7 @@ local limit theorem for the digit sum of n² and n³, (added 2026-12-08) the sam
 (added 2026-12-09) the same in every fixed prime-power base above e^10812, which is the statement a 2011 paper lists
 as open for degree 3 and higher, (added 2026-12-10) that statement for every integer polynomial of every degree
 d ≥ 2, with the threshold for cubes lowered to e^946, and (added 2026-12-11) in every integer base above the threshold,
-not only prime powers.** Conjecture 7 was also proved here, independently, on the same day; that section is
+not only prime powers; the whole proof is now one self-contained document, `DAN12/C10U/PROOF.md`.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -281,7 +281,7 @@ where U_b is the law of the sum of b independent uniform digits. Hence P(Σ = b(
   ratio to the prediction is 0.85, 0.92, 0.98, 1.00. **It rests on the conjecture-10 proof; it is not formalised
   and no human has read it.**
 
-## The digit sum of P(n) for every integer polynomial of degree d ≥ 2, in every large base (`DAN12/C10D/PROOF.md`, `PROOF-ALLBASES.md`)
+## The digit sum of P(n) for every integer polynomial of degree d ≥ 2, in every large base (`DAN12/C10U/PROOF.md`: one self-contained proof)
 
 **Theorem (written proofs, 2026-12-10 for prime powers and 2026-12-11 for every base; not in Lean; no human has read
 them).** Let d ≥ 2 and P ∈ ℤ[X] of degree d with leading coefficient ℓ ≥ 1 and P(n) ≥ 0 for every integer n ≥ 0. Let
@@ -302,6 +302,12 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
 (1 for a prime power, at most log₂ q) and K₁ is a parameter of the proof (61 for cubes with w ≤ q): for cubes
 228 becomes 167 + ⌈61·λ_q⌉, which is 370 for q a power of ten.
 
+- **Where the proof is.** `DAN12/C10U/PROOF.md` (15,400 words, 2026-12-11) proves the theorem from scratch in one
+  document: Theorem A (the inverse theorem for the top coefficient), Theorem B (an interval of n), Theorem C (the
+  statement above; its remark shows that the cap a′ ≤ log₂ q may be replaced by w ≥ max(q, 2^a′)). It cites nothing
+  but a list of classical facts in its appendix; the seven earlier files (`DAN12/C10/`, `C10S/`, `C10S3/`, `C10D/`) are
+  its history. `check.py` beside it re-verifies every exact identity at toy size and every numerical inequality at
+  its extreme parameters.
 - **What is new against the cube theorem below.** Every degree and every integer polynomial: no condition on the
   common factors of ℓ with q or q − 1, none on the lower coefficients, no monotonicity. For cubes the base threshold
   falls from e^10812 to e^946.
@@ -334,6 +340,12 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   and ran exact toy-scale experiments with adversarial polynomials (q·X³, (q − 1)X² + 1, non-monotone ones). Both
   found the same slip (one hypothesis of the abstract form), now repaired; the first version is kept. A sampling
   probe at bases 6–27 shows the main term's shape for nine polynomials of degrees 2–5 (`DAN12/C10D/SKETCH.md`).
+  **The unified document was then read four ways** (2026-12-11): by the director line by line; by two independent
+  agents who were allowed to open only that one file, one on the analytic half and one on the probabilistic half
+  and the assembly (both: no error and no gap; a handful of slips); and by the outside referee (every numbered
+  part "correct"; four sentences false as written on which nothing depended, and notation collisions, all
+  repaired; the first version is kept). Consolidating also exposed four slips in the earlier files, none
+  affecting a theorem.
   The step from prime powers to every base (2026-12-11) changes one lemma: a rational whose denominator has only
   primes of q is cleared by qⁱ only from i ≈ λ_q·K on, so the proof's edge must be longer. It was written by the
   director and read by one independent agent (no error found); the changed lemma was tested exhaustively by two

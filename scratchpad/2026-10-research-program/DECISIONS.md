@@ -1,4 +1,4 @@
-# Open decisions for the maintainer (kept current; last updated 2026-12-11 06:09 UTC)
+# Open decisions for the maintainer (kept current; last updated 2026-12-11 15:22 UTC)
 
 Only what is still open is here. What you have already decided, with your words and what I did about each, is
 in `DECIDED.md` beside this file. To answer, write a note under an entry (a line starting with `%%`), or reply in
@@ -43,6 +43,10 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
 - **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
+- **New 2026-12-11, afternoon: the whole proof is one self-contained document**, `DAN12/C10U/PROOF.md` (15,400 words),
+  written at your word and read four ways (mine, two independent agents who could open only that file, an outside
+  referee): no mathematical error and no gap found. It is what a human expert or a formaliser would be given
+  (item 12).
 - **New 2026-12-11:** it holds in **every integer base** above the same thresholds, not only prime powers
   (`DAN12/C10D/PROOF-ALLBASES.md`; author and one independent checker). The weekly literature sweep found the
   inverse theorem behind it in T. Tao's 2010 notes without explicit exponents (so that ingredient is not new in
@@ -205,6 +209,15 @@ constant explicit. The local limit theorem itself was again not found in the lit
 to read (five files, about 24,000 words) and more reason. The outside referee's wording of what may be claimed:
 a qualified answer to the 2011 problem (prime-power bases, integer coefficients, the central window, effective),
 and "the cited open-problem statement is historical, not evidence of current priority".
+
+**Added 2026-12-11 15:22 UTC: one document.** Everything above is now proved from scratch in `DAN12/C10U/PROOF.md` (Theorems A, B, C;
+15,400 words; nothing cited but classical facts), which replaces "five files, about 24,000 words" as the thing to
+hand over under (b) and the thing to formalise under (c). Its final statement: for every degree d ≥ 2, every
+integer base b above e^151 / e^946 / e^5651 (d = 2, 3, 4), and every polynomial P with integer coefficients, positive
+leading coefficient and non-negative values, the number of n < m whose base-b digit sum of P(n) equals s is
+m·R_P(s)·U_w(s)·(1 + o(1)) for s within 0.33·b·√(w·ln w) of the mean, where w is the digit length of P(m), R_P(s)
+counts the residues x mod b − 1 with P(x) ≡ s, and U_w is the law of a sum of w uniform digits; the error is
+explicit. Four readings found no mathematical error; all four readers were AI systems.
 
 **Why it is a decision.** Every reader so far was an AI system: my own line-by-line readings (which passed
 several rounding and wording slips that the outside referee then caught), an outside model as referee, and

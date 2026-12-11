@@ -5,6 +5,50 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10U.1 One self-contained proof of the digit-sum theorem: written, read four ways, repaired (2026-12-11 14:45–15:22 UTC; ivory; `DAN12/C10U/`)
+
+- **Why.** The user, 2026-12-11: "Continue that work now until the final self-contained proof and statement is
+  complete". The theorem was proved across seven files in layers of "used unchanged" and "replaced"
+  (34,000 words). Done-criteria fixed first: `C10U/SKETCH.md`.
+- **What exists.** `C10U/PROOF.md` (15,400 words; first version `PROOF-v1.md`): **Theorem A** (inverse theorem for
+  the top coefficient of an exponential sum with a polynomial phase, explicit exponents, every degree),
+  **Theorem B** (the local limit theorem for s_b(P(n)) on an interval of n), **Theorem C** (the final statement:
+  for d ≥ 2, every integer b ≥ B₀(d), every P ∈ ℤ[X] of degree d with leading coefficient ℓ ≥ 1 and P ≥ 0 on ℕ, all
+  0 ≤ n < m: the count of n with s_b(P(n)) = s is m·R_P(s)·U_w(s)·(1 + η)(1 + ϑ) in the central window, with explicit
+  ϑ, η → 0; a remark gives the range w ≥ max(b, 2^a′) for any leading coefficient). Nothing is cited but classical
+  facts (A0)–(A10) of its appendix. `check.py` (exit 0, 34 s) re-verifies every exact identity at toy size, the
+  exponent arithmetic of Theorem A for d ≤ 6, every numerical inequality at extreme parameters, B₀(d) and the
+  tables. No mathematics was added and no constant re-tuned.
+- **Who did what.** Prover: one Opus agent, 21 minutes, 430k tokens, from my brief (statements fixed by me;
+  `BRIEF-PROVER.md`). **Readings of the unified text:** (1) mine, every section line by line, every constant of
+  §§1–11 recomputed: no error found; I passed one wrong decimal (15·ln 13.62) and four sentences that were false
+  as written. (2) Cold checker A (Opus, 5 minutes, allowed to open only `PROOF.md`; analytic half, §§1–7): **no
+  error and no gap**; own experiments (`checkA/`: Theorem A's arithmetic to d = 7, the arc lemma by brute force
+  over 2,025 cases, the dichotomy at twelve bases, every rounded constant two digits further). (3) Cold checker B
+  (Opus, 5 minutes, same rule; §§7–11 and the assembly): **no error and no gap in Theorems B and C**; three slips;
+  own experiments (`checkB/`: exact U_N against the Gaussian at seven bases, the edge average on 400 instances,
+  part (ii) in 60-digit decimals, the range grid, the lemma on m₀(P) over 136,440 cases). (4) Outside referee
+  GPT-6.2 Astra, $1.01 (`ADVISOR/2026-12-11-c10u-referee.md`): all seven parts "correct"; "no missing specialist
+  estimate or unverified substantive lemma hypothesis"; four sentences false as written on which nothing
+  depends; notation collisions; a sharper remark (the cap on the leading coefficient can be replaced by
+  w ≥ max(b, 2^a′)); a more careful description of the 2011 paper.
+- **Slips the consolidation exposed in the sources** (none changes a theorem): `C10D/PROOF.md` used
+  b²/(b² − 1) ≤ 1 + 10⁻¹⁰⁰ without a reason (true since ln b > 151) and took "x₀(g) ≥ 151" from a table for d ≤ 6
+  (now proved for every g ≥ 10); a value I had inserted on 12-10 was rounded the wrong way (1.0234 for 1.0233…);
+  `C10/PROOF.md` counted two rationals in an arc that holds one.
+- **Repairs applied by me** (first version kept; script re-run, exit 0): the false sentences (the sum of a product
+  envelope; the centred one-digit identity at non-zero integers; "=" for "≤"; the sign of a derivative below 7);
+  the parameter 17Y renamed c_ρ; "b-smooth" defined for integers; laws on integer points; prerequisites (A0);
+  bracketed test labels declared evidence, not premises; §0.6 quotes the 2011 problem and says what that paper
+  proves; the remark with the explicit range; rounded values restated as inequalities.
+- **Done-criteria** (`SKETCH.md`): (a) my reading, (b) two cold checkers, (c) outside referee, (d) repairs with
+  the first version kept and the checks re-run: all met. Rule 3 (an error in a source that changes the theorem):
+  did not occur.
+- **What it still is not.** Read by a human; formalised; a statement below B₀(d), outside the window, or for
+  integer-valued polynomials with rational coefficients. The constants of Theorem A cannot be tested at
+  reachable sizes; its proof is two pages and was read by four readers.
+- **Cost.** Subagents: three Opus (prover, two checkers). Outside model $1.01 (December $7.43 of $10).
+
 ## C10B.1 The digit-sum theorem in every integer base above the threshold, not only prime powers (2026-12-11 05:43–06:09 UTC; ivory; `DAN12/C10D/PROOF-ALLBASES.md`)
 
 - **What was established (written, not in Lean).** Theorem S_P and Corollary S_P of C10D.1 hold for every integer
