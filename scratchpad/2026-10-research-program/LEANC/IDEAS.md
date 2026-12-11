@@ -119,3 +119,8 @@
   (2) Lemma 6.1 (b)'s first half needs no prime factorisation: `den(y) ∣ b^i` and `gcd(b^i, b − 1) = 1` give
   `gcd(den y, b − 1) = 1`, then `den(y) ∣ den(r)(b − 1)` gives `den(y) ∣ den(r)`. (3) Lemma 5.1 uses `Q ≥ 1` only to drop
   `Q` from `‖Qℓα‖/(Qℓ)`; the arc radius could be `V_T/Q` at no cost (not used).
+
+- X0 (2026-12-11): §10.2 needs only a′ ≤ log₂ w (it uses a′ ≤ 1.4427·ln w), not a′ ≤ log₂ b; stating the range
+  lemma that way (`range_alpha`) makes the Remark of §0.4 (large leading coefficients, (α) replaced by
+  w ≥ max(b, 2^{a′})) a corollary with no second proof. Also the limit sentence of Theorem C holds for every b ≥ 2
+  (D(A) = O_b(log w)), not only b ≥ B₀(d) (`theoremC_tendsto` is stated so).

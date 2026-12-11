@@ -1,0 +1,272 @@
+# digitsum-exact: hand-over notes
+
+## Runner X0 (2026-12-11 18:43–18:56 UTC): the skeleton
+
+**State:** X0 done. Integration repository `~/research/leanc/digitsum-exact/` on eventeo, local git (no remote,
+`pull.rebase false`), commit `cd6a8e5`. `flock ~/research/leanc/integration.lock nice -n 10 lake build` exits 0
+(18320 jobs, no Mathlib file and no file of `digitsum-crude` compiled; WeylTop and the core replayed), warnings only
+`declaration uses 'sorry'` (63) and Mathlib's "module system" notice. 17 definitions, 67 statements (63 `sorry`,
+4 proved: `Eadd_le`, `theoremB_ii`, `theoremC` (each one line from sorry'd lemmas), `exponent_table` by `decide`).
+`lake env lean Check.lean` prints `[propext, sorryAx, Classical.choice, Quot.sound]` for the 29 statements listed
+there (expected), except `exponent_table` (no `sorryAx`). Free on eventeo `/home` at the end: 33 GB.
+
+**Dependencies, not downloaded:** `.lake/packages` is the link `../../digitsum-crude/.lake/packages`. The manifest
+is `../digitsum-crude/lake-manifest.json` copied with `name` changed and two path entries added (`digitsumCrude` →
+`../digitsum-crude`, `WeylTop` → `../weyl-top`): every shared package pins the same revision (mathlib
+`fc4f59e5…`). No `lake update` was run; Lake left the manifest byte-identical (md5 checked after the first build)
+and touched nothing in the shared directory.
+
+## Layout and how to build
+
+```
+lakefile.toml        package digitsumExact; lib DigitSumExact; requires mathlib (git v4.36.0),
+                     WeylTop (path ../weyl-top), digitsumCrude (path ../digitsum-crude; only DigitSumCore imported)
+lake-manifest.json   as above
+lean-toolchain       leanprover/lean4:v4.36.0
+DigitSumExact.lean   root: imports the 13 modules
+DigitSumExact/       Defs Threshold Lambda Params Eadd LLT/{Kernel,Integrals,Main} Edge TheoremB Range
+                     TheoremC Numbers
+Check.lean           #print axioms (not in the library)
+Sanity.lean          four checks of casts in the definitions (not in the library; see "Checks")
+```
+
+```
+ssh -o BatchMode=yes claude@eventeo
+export PATH=$HOME/.elan/bin:$PATH; cd ~/research/leanc/digitsum-exact      # or your clone dx-<milestone>
+flock ~/research/leanc/integration.lock nice -n 10 lake build DigitSumExact.LLT.Kernel   # one module
+flock ~/research/leanc/integration.lock nice -n 10 lake build                            # everything
+nice -n 10 lake env lean Check.lean
+```
+
+**Every** `lake build` of this package runs under the lock while `digitsum-crude` is still being finished: a build
+here can rebuild modules of `../digitsum-crude` in that repository's build directory. Clones `dx-<milestone>`:
+`git clone -q digitsum-exact dx-<m>`, then `mkdir -p dx-<m>/.lake && ln -s ../../digitsum-crude/.lake/packages
+dx-<m>/.lake/packages`. **Caution for clones:** the path requires `../weyl-top` and `../digitsum-crude` are relative,
+so a clone must sit next to them in `~/research/leanc/` (it does if made with the command above).
+
+Every file: `namespace DigitSum`, `open Finset WeylTop Polynomial`, `set_option linter.unusedVariables false`.
+`gE` is the core's (`DigitSumCore/Exponents.lean`, arrived before X0 needed it): no second definition, nothing to
+replace.
+
+## Checks done at X0
+
+- Every definition and statement of `Scratch/Defs.lean` that belongs to this package (`lam x0 x0_spec B0 B0_le_iff
+  Params params epsU cen sig2 uB nuP nuM epsB HypB theoremB_i theoremB_ii theoremB_iii height theoremC U_gaussian`)
+  occurs **verbatim** in the package (script: comments stripped, whitespace normalised, substring test; all found).
+- `Sanity.lean` (compiles, `lake env lean Sanity.lean` exit 0): `(params …).Y = ((params …).m₀ : ℝ)/3 + 1.2A + 2 + τ₁`
+  by `rfl` (so `m₀ / 3` in `params` is a **real** division, not ℕ division); `epsU N` unfolds by `rfl` to the form
+  with `(2:ℝ)^(1 − (N:ℤ)) / ((N:ℝ) − 1)` (real `N − 1`); `-(2:ℝ)^2 = -4` (so `-(x − c)^2/…` in `U_gaussian`,
+  `theoremC_gaussian` is `−((x − c)²)/…`); `gE 6 = 4786 ∧ 2a₆ + c₆ + 4 = 14470` by `decide`.
+
+## Every statement
+
+Milestones (BLUEPRINT §7): X1 = `LLT.*`; X2 = `Threshold, Lambda, Params, Eadd`; X3 = `Edge, TheoremB`;
+X4 = `Range, TheoremC` (and `height_spec`); X5 = `Numbers`. "Bp" = BLUEPRINT section; "PROOF" = `DAN12/C10U/PROOF.md`.
+
+| module | name | Bp | PROOF | status | ms |
+|---|---|---|---|---|---|
+| Defs | defs `lam x0 B0 Params params epsU cen sig2 uB nuP nuM epsB height HypB` | §2.10 | §0.1, §0.3, §0.4 | defined (verbatim) | – |
+| Defs | `height_spec` | §2.10 F5 | §0.4 (H) | sorry | X4 |
+| Threshold | `phi_g_strictMono` | §3.16 | 7.4 (a) | sorry | X2 |
+| Threshold | `x0_spec` | §2.10 F1 | §0.3, 7.4 (a) | sorry | X2 |
+| Threshold | `x0_gt` | §3.16 | 7.4 (a) | sorry | X2 |
+| Threshold | `B0_le_iff` | §2.10 F2 | §0.3 | sorry | X2 |
+| Threshold | `K_of_B0` | §3.16 | 7.4 (b) | sorry | X2 |
+| Lambda | `one_le_lam`, `lam_le_logb`, `lam_prime_pow` | §3.16 | §0.1 | sorry | X2 |
+| Lambda | `stabIndex_lam` | §3.16 | 6.1 (b) | sorry | X2 |
+| Lambda | `params_D_primePow` | (added) | §0.3 parenthesis | sorry | X2 |
+| Params | def `Esm` | §3.16, §6.1 | 7.5 (small sums) | defined | – |
+| Params | `item1` … `item8` | §3.16 | 7.4 (c) 1–8 | sorry | X2 |
+| Params | `exact_coreHyp` | §3.16, §6.1 | 7.4, 7.5 | sorry | X2 |
+| Eadd | `Es_le`, `Ebig_le` | §3.16, §6.1 | end of 7.5 | sorry | X2 |
+| Eadd | `Eadd_le` | §3.16 | end of 7.5 | **proved** (from the two) | X2 |
+| LLT.Kernel | def `Dker` | §3.16 | 8.1 (a) | defined (as `Defs2.lean`) | – |
+| LLT.Kernel | `phi_eq_Dker`, `U_eq_integral` | §3.16 | 8.1 (a) | sorry | X1 |
+| LLT.Kernel | `Dker_le`, `Dker_ge` | §3.16, D8 | 8.1 (b) | sorry | X1 |
+| LLT.Integrals | def `aN` | (added) | 8.1 (a) `a` | defined | – |
+| LLT.Integrals | `gauss_cos`, `gauss_fourth` | §3.16, N20 | A5 | sorry | X1 |
+| LLT.Integrals | `T1_le`, `T2_le`, `T3_le` | §3.16, N22, N23 | 8.1 (c), (d), (e) | sorry | X1 |
+| LLT.Main | `U_gaussian` | §3.16, App. B | Lemma 8.1 | sorry | X1 |
+| LLT.Main | `epsU_le` | §3.16, N21 | Lemma 8.1 end | sorry | X1 |
+| Edge | `edge_pair` | §3.16, §6.1 | Lemma 8.2 | sorry | X3 |
+| Edge | `epsB_le` | §3.16 | §9.3 | sorry | X3 |
+| TheoremB | `theoremB_i` | §3.16, App. B | §0.3 (i), §9.2 | sorry | X3 |
+| TheoremB | `theoremB_ii` | §3.16, App. B | §0.3 (ii), §9.3 | **proved** (= `epsB_le`) | X3 |
+| TheoremB | `theoremB_bracket` | §3.16 | §0.3 (iii) first sentence, §9.1 | sorry | X3 |
+| TheoremB | `main_lower` | §3.16 | §9.4 | sorry | X3 |
+| TheoremB | `theoremB_iii` | §3.16, App. B | §0.3 (iii), §9.4 | sorry | X3 |
+| Range | `range_alpha` | §3.16, N33 | §10.2 | sorry | X4 |
+| Range | `last_term_le` | (added) | §10.1 last two paragraphs | sorry | X4 |
+| TheoremC | `theoremC'` | §2.10 F5 | §0.4, §10.1 | sorry | X4 |
+| TheoremC | `theoremC` | §3.16, App. B | §0.4 | **proved** (from `theoremC'`, `height_spec`) | X4 |
+| TheoremC | `theoremC_large` | §3.16 (words) | §0.4 Remark | sorry | X4 |
+| TheoremC | `theoremC_tendsto` | §3.16, F8 (words) | §0.4 last sentence, §10.3 | sorry | X4 |
+| TheoremC | `theoremC_gaussian` | (added) | §0.4 paragraph after the theorem, §9.4 | sorry | X4 |
+| Numbers | `exponent_table` | N36 | §0.2 table, §11 | **proved** (`decide`) | X5 |
+| Numbers | `threshold_d2` … `threshold_d6` | N34, O4 | §0.4 Numbers, §11 | sorry | X5 |
+| Numbers | `params_table_d2`, `_d3`, `_d4` | N36 | §11 table | sorry | X5 |
+| Numbers | `D_d3`, `lam_pow_ten`, `D_d3_pow_ten`, `lam_two_mod_four` | N37 | §0.4, §11 | sorry | X5 |
+| Numbers | `Wlow_d3_two`, `Wlow_d3_ten`, `least_powers` | N38 | §0.4, §11 | sorry | X5 |
+| Numbers | `beta_cond_iff` | N24 | §0.4 Numbers ((β) needs w ≥ 10⁶D²(C+1)²) | sorry | X5 |
+| Numbers | `D_d3_le`, `theoremC_d3` | N39 | §11 last paragraph | sorry | X5 |
+
+Counts per module (definitions / statements / `sorry`): Defs 14/1/1, Threshold 0/5/5, Lambda 0/5/5, Params 1/9/9,
+Eadd 0/3/2, LLT.Kernel 1/4/4, LLT.Integrals 1/5/5, LLT.Main 0/2/2, Edge 0/2/2, TheoremB 0/5/4, Range 0/2/2,
+TheoremC 0/5/4, Numbers 0/19/18. Total 17/67/63.
+
+## Deviations in form from the blueprint's text (none in meaning of a final statement)
+
+1. **`LLT.Kernel` imports `Defs`** (BLUEPRINT §1.3 has `Core.Uniform` only): `U_eq_integral` uses `cen`, and
+   `U_gaussian`/`epsU_le` (LLT.Main) use `sig2`, `cen`, `epsU`, which §1.2 puts in `Defs`. No cycle; `Defs` has only
+   definitions and `height_spec`, so X1 still runs against statements only.
+2. **Hypotheses added to internal LLT lemmas**: `phi_eq_Dker` takes `0 < b` (false at `b = 0, θ = 0`: `phi 0 0 = 0`,
+   `Dker 0 0 = 1`); `Dker_le`, `Dker_ge` take `2 ≤ b` (D8's own hypothesis); `gauss_cos`, `gauss_fourth` take
+   `0 < a` (A5's). Each use is at `b ≥ 64`, `a > 0`.
+3. **Forms chosen where the blueprint refers only to PROOF:** `T1_le`, `T2_le`, `T3_le` (8.1 (c)–(e)): T₁ as an interval
+   integral over `[−θ₀, θ₀]`, T₂ as the two interval integrals over `[−1/2, −θ₀]`, `[θ₀, 1/2]`, T₃ as
+   `2·∫_{Ioi θ₀}` (the written `∫_{|θ|>θ₀}`, by evenness); `aN b N := π²N(b² − 1)/6` is named. X1 may restate these
+   three freely (no final statement depends on them). `item1`…`item8` are 7.4 (c) 1–8 written out with the binders
+   `hd hb hκ hA` (and `hw : Wlow ≤ w` for items 4, 8, which need it); item 6 keeps the written `log_b(2π)` (the proof
+   may use `≤ 1`, N5). `exact_coreHyp` takes all of `HypB` (it needs `hd hb hκ hA hw`, not `PD`). `Esm` is the
+   blueprint's inline `Es`. `edge_pair` takes `2D ≤ w` (needed for `c_{N+2D} = c_w`); `epsB_le` has exactly the
+   hypotheses of `theoremB_ii`. `K_of_B0` also returns `151 < ln b` (7.4 (b)).
+4. **`range_alpha` takes `a' ≤ log₂ w` instead of `a' ≤ log₂ b`** (and `A = max 1 (log_b w)` with `b ≤ w`): a
+   weaker hypothesis, so a stronger lemma; it is what §10.2 uses (`a' ≤ 1.4427 ln w`), and it serves both
+   `theoremC` (`a' ≤ log₂ b ≤ log₂ w`) and `theoremC_large` (`2^{a'} ≤ w`).
+5. **Added statements not named in the blueprint:** `height_spec` (what F5 needs to derive `theoremC` from
+   `theoremC'`), `params_D_primePow` (§0.3's parenthesis), `last_term_le` (§10.1's bound on the last term, both
+   cases), `theoremC_gaussian` (§0.4's paragraph after Theorem C), `aN`.
+6. `theoremB_ii` is proved as `epsB_le` (the blueprint says "`epsB_le` = `theoremB_ii`"); `theoremC` is proved from
+   `theoremC'` with `H := height P` (F5: "`theoremC` is its instance").
+
+## Stated by X0, to be audited
+
+| name | the sentence of PROOF it formalises | Lean form |
+|---|---|---|
+| `theoremC_large` | §0.4 Remark: "Theorem C holds for every integer a′ ≥ 0 with ℓ ≤ b^{a′} when (α) is replaced by w ≥ max(b, 2^{a′}) … and (β) needs no condition on a′." | `theoremC` without `ha2`, with `hcase : max b (2^a') ≤ w ∨ (β)` (β unchanged) |
+| `theoremC_tendsto` | §0.4: "For fixed b and P, ϑ → 0 and η → 0 as m → ∞, uniformly in 0 ≤ C ≤ 0.33√(ln w)." (§10.3) | for `2 ≤ d`, `2 ≤ b`, `natDegree P = d`, `0 < ℓ`, any `a'`: `∀ ε > 0, ∃ m₀, ∀ m ≥ m₀, ∀ w = digits length of P(m)`: `b ≤ w` (case (α) holds) `∧ (b−1)/m ≤ ε ∧ ∀ C ∈ [0, 0.33√ln w]`, the bound on `|ϑ|` of `theoremC` (with `A = max 1 (log_b w)`) is `≤ ε`. With `theoremC` this gives |ϑ|, |η| ≤ ε for all large m, both index sets, uniformly in C. Hypotheses are weaker than Theorem C's (`2 ≤ b`, no `hpos`, no `a' ≤ log₂ b`), so the statement is stronger than the sentence needs. |
+| `theoremC_gaussian` | §0.4: "in the window of Theorem C, e^{−(s−c_w)²/(2σ_w²)} ≥ w^{−0.6534001} (§9.4), so U_w(s) = e^{−(s−c_w)²/(2σ_w²)}/(σ_w√(2π))·(1 + r′) with \|r′\| ≤ 0.21·w^{−0.3465999}." | `2 ≤ d`, `B0 d ≤ b`, `64 ≤ w`, `0 ≤ C ≤ 0.33√ln w`, `\|s − c_w\| ≤ Cb√w` ⟹ `∃ r', \|r'\| ≤ 0.21·w^{−0.3465999} ∧ U b w s = exp(−(s − c_w)²/(2σ_w²))/(σ_w√(2π))·(1 + r')`. Theorem C's hypotheses give `w ≥ 64` (case (α): w ≥ b ≥ e^{151}; case (β): w ≥ W_low(1) ≥ 64, item 8). The first form (U_w = (e^{…} + r)/(σ_w√2π), \|r\| ≤ ε_U*(w) ≤ 0.21/w) is `U_gaussian` at N = w with `epsU_le`. |
+| `exponent_table` | §0.2 table / §11 columns g_d and 2a + c + 4, d = 2…6 | conjunction of ten equalities (proved by `decide`) |
+| `threshold_d2` … `_d6` | §0.4 Numbers / §11: "x₀(g) … rounded up to 0.01 (so b ≥ e^{x̄} is a sufficient condition), and in each case the maximum defining B₀(d) is e^{x₀(g)}"; table rows d = 2…6 | `x̄ − 0.01 < x0 (gE d) ≤ x̄ ∧ B0 d = exp (x0 (gE d)) ∧ B0 d ≤ exp x̄`, x̄ = 151.38, 946.23, 5650.73, 32060.29, 173188.48 |
+| `params_table_d2/3/4` | §11 table "Parameters at A = 1, a′ = 0, κ₀ = 1, prime-power b": m₀, K₁, K₂, D(1), c_ρ(1), 10⁶D(1)² | for `IsPrimePow b`: the six equalities; c_ρ(1) exactly (90.1, 88.4 + 17/46, 88.4 + 17/218; the table prints 88.4779… for d = 4); K₁ + 2 is not restated |
+| `D_d3` | §11: "D(1) = 167 + ⌈61λ_b⌉" (d = 3, a′ = 0, κ₀ = 1) | for every `b` |
+| `lam_pow_ten`, `D_d3_pow_ten` | §0.4/§11: "D = 370 for every power of ten (λ_b = log₂ 10)"; "1.369·10¹¹(C + 1)² (power of ten)" | `j ≥ 1`: `lam (10^j) = log₂ 10`; `D(1) = 370 ∧ 10⁶D(1)² = 136900000000` |
+| `lam_two_mod_four` | §11: "the worst family b ≡ 2 (mod 4) (λ_b = L exactly then)" | `b % 4 = 2 → lam b = logb 2 b` |
+| `Wlow_d3_two`, `Wlow_d3_ten` | §0.4/§11: "W_low = … 7,639,836 at b = 2^{1366} and 7,636,277 at b = 10^{411}" | two equalities of naturals (checked by hand: ⌈c_ρ·1366⌉ = 121260, ⌈c_ρ·411 log₂ 10⌉ = 121199) |
+| `least_powers` | §11: "the least power of 2, resp. of 10, that is ≥ e^{946.23} (ln 2^{1365} = 946.15 < … ≤ ln 2^{1366}; ln 10^{410} = 944.06, ln 10^{411} = 946.36)" | `2^1365 < e^{946.23} ≤ 2^1366 ∧ 10^410 < e^{946.23} ≤ 10^411` |
+| `beta_cond_iff` | §0.4: "(β)'s condition λ ≤ 10⁻³ needs w ≥ 10⁶D²(C + 1)²" | `0 ≤ C, 0 ≤ D, 0 < w`: `(C+1)D/√w ≤ 1/1000 ↔ 10⁶D²(C+1)² ≤ w` (with the tables this gives 5.1984·10¹⁰(C+1)² and 1.369·10¹¹(C+1)²) |
+| `D_d3_le` | §11: "d = 3, a′ = 0, κ₀ = 1, prime power, every A ≥ 1 … D(A) ≤ 67.6A + 190.1" | `IsPrimePow b → 1 ≤ A → D(A) ≤ 67.6A + 190.1` |
+| `theoremC_d3` | §11: "Theorem C's error is then \|ϑ\| ≤ 5700(C+1)/√w + … (case (β), w < b), \|ϑ\| ≤ 25(C+1)(67.6·log_b w + 190.1)/√w + … (case (α), w ≥ b)" | `theoremC` at d = 3, a′ = 0 (`ℓ ≤ 1`), `IsPrimePow b`, with the first error term replaced by `if w < b then 5700(C+1)/√w else 25(C+1)(67.6 log_b w + 190.1)/√w` |
+
+Not stated (decide if wanted): the "≈ 2^{218.40}" approximations (N35; not theorems, as §11 says); the instance
+"a′ := ⌈log_b ℓ⌉" of the Remark (it is `theoremC_large` with `a' = Nat.clog b ℓ.toNat`); the converse "λ_b = 1 ⟹ b is
+a prime power" of §0.1 (used nowhere); the side facts of 7.4 (b) "12 ≤ b^{1/2}, 13.62 ≤ b^{1/15}, b² − 1 ≥ 10^{131}"
+(replaced by N2: `K_of_B0` gives 2^151 ≤ b).
+
+## Comparison, clause by clause, of the compiled final statements with PROOF §0.3, §0.4
+
+Definitions first (they carry the meaning): `params` is §0.3 term by term (m₀ with `Nat.ceil` of a positive real =
+⌈·⌉; K₁, K₂, τ₁, Y with **real** m₀/3 (checked by `rfl`), c_ρ = 17Y, D with ⌈λ_bK₁⌉ and ⌈2.2A + m₀/3⌉,
+W_low = 2D + (K₁ + 2)⌈c_ρ·log₂ b⌉); `epsU` is ε_U*(N) (real N − 1, zpow 2^{1−N}); `uB, nuP, nuM, epsB` are u, ν₊, ν₋,
+ε(b, w, s) with y₀ = s − c_w, N = w − 2D, X = D(b − 1) (the natural subtraction w − 2D is honest because W_low ≥ 2D
+and W_low ≤ w is a hypothesis); `B0` is max(e^{x₀(g)}, 2^{2a+c+4}, e^{40}) with `x0` characterised by `x0_spec`; `lam`
+is λ_b; `height` is H. Equivalent.
+
+**Theorem B** (`HypB` + `theoremB_i/ii/iii/bracket`):
+
+| written | Lean | verdict |
+|---|---|---|
+| d ≥ 2 | `hd : 2 ≤ d` | equivalent |
+| b ≥ B₀(d) an integer | `b : ℕ`, `hb : B0 d ≤ b` (real) | equivalent |
+| P ∈ ℤ[X] of degree d, 1 ≤ ℓ ≤ b^{a′}, a′ ≥ 0 integer | `PD.deg : natDegree = d`, `PD.lead_pos`, `PD.lead_le`, `a' : ℕ` | equivalent |
+| I = {m₁, …, m₁ + M − 1}, M ≥ 1 | `m₁ : ℤ`, `M : ℕ`, averages over `t < M` of `m₁ + t`; M ≥ 1 not stated: forced by `PD.size` (b^w ≥ 1, d ≥ 1 ⟹ M ≠ 0) | equivalent |
+| w ≥ 1 integer, 0 ≤ P(n) < b^w on I | `w : ℕ`; `PD.range`; w ≥ 1 forced by `Wlow ≤ w` (W_low ≥ 2D ≥ 2) | equivalent |
+| κ₀ ∈ {1, …, g} | `hκ : 1 ≤ κ₀ ∧ κ₀ ≤ gE d` | equivalent |
+| (S) 2ℓM^d ≥ b^{w−κ₀} | `PD.size : b^w ≤ 2ℓM^d·b^{κ₀}` (ℤ) | equivalent (multiply by b^{κ₀} > 0; also when κ₀ > w) |
+| A ≥ 1 real, W_low ≤ w ≤ b^A | `hA`, `hw` (`(w:ℝ) ≤ (b:ℝ)^A`, rpow) | equivalent |
+| s_P(n) = Σ_{i<w} digit_i(P(n)); Pr_{n∈I} | `sP b w P m₁ t` (`dsum` of `toNat`, nonnegative by PD.range); `prob M` | equivalent |
+| ν_I(s), R_P(s), U_w(s) | `nu` (congruence mod b − 1 over t < M), `RP` (count over residues 0…b−2), `U` (count of digit strings / b^N) | equivalent |
+| (i) s an integer, hypothesis e^{−ν₋} > ε_U e^u; conclusion \|Pr − (b−1)νU_w\| ≤ ε·(b−1)νU_w + 2b^{−1.2A−3/2} | `s : ℤ`, `hpos` (strict, same quantities), same conclusion, `(b:ℝ)^(-1.2*A - 3/2)` rpow | equivalent |
+| (ii) \|s − c_w\| ≤ Cb√w, 0 ≤ C ≤ 0.33√(ln w), λ = (C+1)D/√w ≤ 10⁻³ ⟹ hypothesis of (i) and ε ≤ 25λ + 0.43w^{−1/3} | `hs, hC0, hC, hlam`; conclusion `hpos ∧ epsB ≤ 25·λ + 0.43·w^(−1/3)` | equivalent |
+| (iii) bracket (b−1)ν ∈ [R_P(1 − η_I), R_P(1 + η_I)], η_I = (b−1)/M < 2b^{1−(w−κ₀−a′)/d} | `theoremB_bracket`: \|(b−1)ν − R_P\| ≤ R_P·(b−1)/M ∧ (b−1)/M < 2b^{1−(w−κ₀−a′)/d}; needs only `HypB`, as written (no window) | equivalent |
+| (iii) under (ii)'s hypotheses: R_P = 0 ⟹ Pr = 0 = ν | first conjunct, under the same hypotheses | equivalent |
+| otherwise (b−1)νU_w ≥ 1.36b^{−1}w^{−1.1535} and Pr = (b−1)νU_w(1 + ϑ), \|ϑ\| ≤ 25λ + 0.43w^{−1/3} + 1.48b^{−1.2A−1/2}w^{1.1535} | second conjunct, `RP ≠ 0 →` both | equivalent |
+| and 1.48b^{−1.2A−1/2}w^{1.1535} ≤ 1.48b^{−1/2} | third conjunct (under all hypotheses of (iii); true already under `HypB`) | equivalent |
+
+**Theorem C** (`theoremC`):
+
+| written | Lean | verdict |
+|---|---|---|
+| d ≥ 2; b ≥ B₀(d) an integer | `hd`, `b : ℕ`, `hb : B0 d ≤ b` | equivalent |
+| P ∈ ℤ[X] of degree d, ℓ ≥ 1, P(n) ≥ 0 for every integer n ≥ 0 | `hdeg`, `hlead : 0 < leadingCoeff`, `hpos : ∀ n : ℕ, 0 ≤ P.eval n` | equivalent |
+| a′ ≥ 0 integer, ℓ ≤ b^{a′}, a′ ≤ log₂ b | `a' : ℕ`, `ha'`, `ha2 : (a':ℝ) ≤ logb 2 b` | equivalent |
+| H := max(1, \|γ₀\|, …, \|γ_{d−1}\|), m ≥ (dH)² an integer | `height P` (= max 1 (sup_{i<natDegree} \|coeff i\|)), `hm : (d·height P)² ≤ m`, `m : ℕ` | equivalent |
+| w := number of base-b digits of P(m) | `hw : w = (Nat.digits b (P(m)).toNat).length` (P(m) ≥ 0 by hpos, > 0 by Lemma 10.1) | equivalent |
+| A := max(1, log_b w); D := D(A), W_low(1), D(1) with κ₀ = 1 | `hA : A = max 1 (logb b w)`; `params d b a' 1 A`, `params d b a' 1 1` | equivalent |
+| 0 ≤ C ≤ 0.33√(ln w); s integer, \|s − w(b−1)/2\| ≤ Cb√w | `hC0, hC`, `s : ℤ`, `hs` with `cen b w = w(b−1)/2` | equivalent |
+| (α) w ≥ b or (β) W_low(1) ≤ w < b and (C+1)D(1)/√w ≤ 10⁻³ | `hcase` | equivalent |
+| #{0 ≤ n < m : s_b(P(n)) = s}; "the same for {1, …, m} (ν over {1, …, m})" | `count` over `Ico m₁ (m₁ + m)`, `m₁ : ℕ`, `m₁ ≤ 1`; `nu b P m₁ m s`; s_b = `(Nat.digits b ·).sum` (Mathlib's) | equivalent (both index sets in one statement) |
+| = 0 if R_P(s) = 0 | `RP b P s = 0 → count = 0` | equivalent |
+| otherwise count = m(b−1)ν_mU_w(1 + ϑ), \|ϑ\| ≤ 25(C+1)D/√w + 0.43w^{−1/3} + 1.48b^{−1/2}w^{−0.0465} | `RP ≠ 0 → ∃ ϑ, …` | equivalent |
+| (b−1)ν_m(s) = R_P(s)(1 + η), \|η\| ≤ (b−1)/m (in the "otherwise" display) | first conjunct, **for every s** (also when R_P(s) = 0, where η = 0 works) | equivalent (Lean slightly stronger in form) |
+| "For fixed b and P, ϑ → 0 and η → 0 …" | `theoremC_tendsto` (above) | stated by X0; to be audited |
+| Gaussian form of U_w(s) in the window | `U_gaussian` (N = w), `epsU_le`, `theoremC_gaussian` | stated; the last by X0 |
+| Remark | `theoremC_large` | stated by X0 |
+
+**No clause of `theoremC`, `theoremB_i`, `theoremB_ii`, `theoremB_iii` is weaker than the written theorem; none is
+vacuous** (every hypothesis is satisfiable: e.g. P = X^d, b a power of 2 above B₀(d), m large, s = round(c_w)). The
+only differences are of form: the bundled `HypB`, M ≥ 1 and w ≥ 1 implied rather than stated, (S) multiplied out,
+the bracket of (iii) as its own theorem, the η clause unconditional in s.
+
+## For the director
+
+1. **Import graph (§1.3):** the LLT chain cannot import only `Core.Uniform`: `cen`, `sig2`, `epsU` live in `Defs`
+   (§1.2). Done: `LLT.Kernel` imports `Defs` (Deviation 1). Harmless for parallelism.
+2. **`epsB_le` (= `theoremB_ii`, X3) sits in `Edge`, which per §1.3 imports only `LLT.Main` and `Defs`**, but §9.3
+   uses D ≥ 60 and N ≥ 64 (Lemma 7.4 (c) 5, 8 → `Params`) and b ≥ 2^151 (`K_of_B0` → `Threshold`). The X3 runner can
+   re-derive them from the definitions, or add `import DigitSumExact.Params` to `Edge` (no cycle). I left the graph as
+   designed; recommend allowing that import.
+3. **`range_alpha` generalised** to `a' ≤ log₂ w` (Deviation 4) so that `theoremC_large` needs no second range lemma.
+4. **Statements added beyond §3.16:** `theoremC_gaussian` (§0.4 contains the sentence; the blueprint did not list
+   it), `height_spec`, `params_D_primePow`, `last_term_le`. Decide whether `theoremC_gaussian` belongs in the
+   final list (it is in `Check.lean`).
+5. **O4:** `threshold_d5`, `threshold_d6` are stated (two of the ten expensive evaluations each, N34); dropping them
+   at X5 needs your decision.
+6. **`theoremC_tendsto` is stronger than the written sentence needs** (`2 ≤ b` instead of `B0 d ≤ b`, no `hpos`, no
+   `a' ≤ log₂ b`). It is true in that generality (D(A) = O_b(log w) for any b ≥ 2, §10.3), but if X4 finds the
+   `2 ≤ b` form costly, `B0 d ≤ b` may be added without weakening anything that the written sentence says.
+7. Nothing in the blueprint's definitions of §2.10 or in the five final statements of Appendix B was found
+   inconsistent with PROOF §0.3–§0.4; every one compiled verbatim. Minor: §3.16's `Dker_le`/`Dker_ge`,
+   `phi_eq_Dker`, `gauss_*` omit hypotheses that D8/A5 state (Deviation 2); §11's table value c_ρ(1) = 88.4779… for
+   d = 4 is 88.4 + 17/218 exactly (stated exactly).
+
+## Requests
+
+None.
+
+## Next
+
+X1 (`LLT.*`, the riskiest; independent of everything but the statement `U_char` of the core and the definitions),
+X2 (`Threshold, Lambda, Params, Eadd`) in parallel, in clones `dx-x1`, `dx-x2`. Then X3, X4, X5 as §7 says.
+
+## Director's decisions on runner X0's items (2026-12-11 18:58 UTC)
+
+1. `Edge` may import `Params` (for `epsB_le`): accepted.
+2. `theoremC_gaussian` (Theorem C with the Gaussian main term, the parenthesis after the statement in §0.4 read
+   with Lemma 8.1) stays as an **extra** statement: prove it after X4 if it is short; it is not part of the
+   definition of done.
+3. The thresholds for d = 5, 6 in `Numbers` (open choice O4): try them at X5; if `norm_num` cannot close one in
+   reasonable time, it is removed from the final list **and listed in the package README as not proved**, never
+   left as `sorry` and never dropped silently.
+4. `theoremC_tendsto` (it takes `2 ≤ b`) and `theoremC_large` were stated by X0 from the written sentences: the
+   audit (X6) compares them with §0.4 and its Remark; a runner who proves them and finds the form wrong reports
+   it before changing it.
+5. The forms X0 chose for `T1_le`, `T2_le`, `T3_le` are internal: the runner of X1 may restate them, keeping
+   `U_gaussian` and `epsU_le` exactly as they are.
+6. **Sharing the package:** as in the crude package: `~/research/leanc/digitsum-exact/` is the integration
+   repository; each runner works in its own clone `~/research/leanc/dx-<milestone>` with
+   `ln -s ../../digitsum-crude/.lake/packages dx-<milestone>/.lake/packages`, and hands in under the lock
+   `~/research/leanc/integration.lock`. Until the crude package is reported complete in `LEANC/README.md`, run
+   every build of a clone of this package under that lock too (a build can rebuild modules of
+   `../digitsum-crude` in that repository's own build directory).
+

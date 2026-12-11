@@ -12,3 +12,4 @@ import DigitSumCore.Compare
 import DigitSumCore.Residue
 import DigitSumCore.Generic
 import DigitSumCore.PolySize
+import DigitSumCore.Exponents

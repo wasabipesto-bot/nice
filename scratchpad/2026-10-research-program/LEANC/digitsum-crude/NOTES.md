@@ -697,3 +697,8 @@ identify with `↑J'` (state it over ℚ and `exact_mod_cast` down). `distInt x 
 `dist_mul_step` and `transfer`).
 
 Next for the core: nothing. The package's remaining `sorry`s are C6's (`Params`) and C7/C8's (`Main`).
+
+**C6 hand-in 1 (18:45 UTC, at the director's request):** `gE` now lives in `DigitSumCore/Exponents.lean`
+(imports `WeylTop.Expo` only; added to `DigitSumCore.lean`; commit `0fa92bf`), removed from `Crude/Params`; same
+name, same definition. Handed in with `crude_threshold`, `log_le_G`, `crude_coreHyp` proved (integration
+`57b86f4`, full build exit 0; `sorry` left: `crude_Eadd`, `crude_C`, `crude_C_tendsto`).
