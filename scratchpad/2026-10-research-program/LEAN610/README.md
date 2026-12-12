@@ -61,9 +61,9 @@ are handled.
 The method of `LEANC` (its `README.md`, `BRIEF-C.md`, `BRIEF-AUDIT.md`): a design ("blueprint") with every
 definition and statement first, by one Fable agent per conjecture (`BRIEF-BLUEPRINT.md` here;
 `BLUEPRINT-10.md`, `BLUEPRINT-6.md`); a skeleton in which every statement compiles with `sorry`; then parallel
-Opus legs, each in its own clone with the Mathlib directory linked, hand-ins under
+proving legs (Opus), each in its own clone with the Mathlib directory linked, hand-ins under
 `~/research/leanc/integration.lock`; an independent audit. At most two builders at once on eventeo (hold file
-`~/research/keep-up.lean610`). The two-hourly task `trig_01NHBmLwh2RQn4hMS6euJe27` restarts what has stopped.
+`~/research/keep-up.lean610`). The two-hourly check task of the director's session restarts what has stopped.
 Runners note opportunities in `LEAN610/IDEAS.md`. Nothing is pushed to any git remote from eventeo; nothing is
 submitted to the conjectures' site, posted or sent: that is the user's decision.
 
