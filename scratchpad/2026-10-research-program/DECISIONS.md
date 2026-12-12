@@ -264,6 +264,8 @@ and (d) wait for you.
 
 ## 13. Conjecture 5 has a written proof: anything you want done differently? (new 2026-12-12 10:56 UTC)
 
+**Update 2026-12-12 17:49 UTC: overtaken for bases from 4096.** `Conj5.conj5_holds : Niceness.conj5` is proved in Lean and audited (`F5/conj5/AUDIT.md`: no error, no gap; the theorem's type is the imported statement; the dependency is byte-identical to the upstream repository). What is left of this question: the written proof still stands alone for bases 216–4095 (three AI referee reports); Dan's page does not know any of this yet and nothing was sent; his page repeats the conjecture 4 sentence corrected here.
+
 On 2026-12-12 a construction proved `conj5` as Dan's Lean file states it, with b₀ = 216 (`PUSH24/V2/PROOF.md`,
 about 14,000 words). The route came from an outside model; a prover wrote the proof; three independent AI
 referees found no error (a cold line-by-line reading; the construction built on real integers stage by stage;
