@@ -1,0 +1,11 @@
+Theorem V R0=1 j=0: G = floor(log2 b)+6; least b = (5567)^447, floor(log2 b) = 5561, log2 b = 5561.8799
+Theorem V R0=1 j=1: G = floor(log2 b)+21; least b = (5584)^447, floor(log2 b) = 5563, log2 b = 5563.8462
+Theorem V R0=1 j=4: G = floor(log2 b)+36; least b = (5601)^447, floor(log2 b) = 5565, log2 b = 5565.8065
+Theorem V R0=1 j=100: G = floor(log2 b)+156; least b = (5737)^447, floor(log2 b) = 5581, log2 b = 5581.2781
+Theorem V R0=2 j=0: G = floor(log2 b)+7; least b = (5568)^447, floor(log2 b) = 5561, log2 b = 5561.9957
+Theorem V R0=10 j=0: G = floor(log2 b)+15; least b = (5578)^447, floor(log2 b) = 5563, log2 b = 5563.1529
+Theorem V R0=100 j=0: G = floor(log2 b)+105; least b = (5679)^447, floor(log2 b) = 5574, log2 b = 5574.7253
+Theorem R: least b with (floor(log2 b)+17)^447 <= b: floor(log2 b) = 5563, b = (5580)^447
+5567^447 <= 2^5562-1: True ; 5567^447 >= 2^5561: True
+J = all digits, b up to 10^6 (sampled): False
+b = 2^20000, R0 = 1: largest j allowed = 999998000001 (b^(1/447) = 2^44.74 = 29437681972695.9)

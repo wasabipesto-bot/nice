@@ -64,3 +64,16 @@ other slow digit to be either short or closed in the same way. The liaison's cor
 4. **Exhaustiveness.** Even after all named families, the reduction from "a long end" to "a digit in a named
    family" is dialogue Lemma 1. That lemma is qualitative (its threshold is m > 8.3·10⁸ at α = 0.1). So "every base"
    needs either an effective Lemma 1 or a computation to its threshold.
+
+## After the check (2026-12-12 07:13 UTC)
+
+The independent check (`CHECK2.md`) found Theorem M2 sound: no ERROR, no GAP, two SLIPs. The first version is kept
+as `PROOF2-v1.md`. Repairs in `PROOF2.md`, with no statement of a theorem changed:
+1. **R6 step 2.** The case d ≥ 3.75 now states the range Cov2 guarantees, Z/M ∈ (0.2552, 0.2868), and the cell
+   coordinates stay ≥ 0.0052 from ℤ. Only > 12b⁻³ is needed. (v1's "0.005" was false for the quoted Z-box itself,
+   which gives 0.003.)
+2. **Collision criterion.** It now requires Z₂ ∈ [1, M − 2], the range it actually needs (so that Z₂ + σ is the
+   reduced residue Z₁). The circular case guarantees [2, M − 2] and Lemma Ω guarantees [2, M − 3]; both lie inside
+   [1, M − 2]. Nothing else used M − 3.
+
+Reruns: `cert.py` 12,500–200,000, exit 0 (8,252 primes, 0 failures); `check2.py`, exit 0.

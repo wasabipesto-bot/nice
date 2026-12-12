@@ -1,0 +1,43 @@
+b=8 p=7 prime: min entry*p = 0.1455, threshold*p = 0.5833: FAILS
+b=9 p=8 composite (lifted): min entry*p = -0.8010, threshold*p = 0.5714: FAILS
+b=10 p=9 composite (lifted): min entry*p = -2.4493, threshold*p = 0.5625: FAILS
+b=11 p=10 composite (lifted): min entry*p = -0.4985, threshold*p = 0.5556: FAILS
+b=12 p=11 prime: min entry*p = 0.3636, threshold*p = 0.5500: FAILS
+b=13 p=12 composite (lifted): min entry*p = -0.6288, threshold*p = 0.5455: FAILS
+b=14 p=13 prime: min entry*p = 0.4330, threshold*p = 0.5417: FAILS
+b=15 p=14 composite (lifted): min entry*p = -0.1284, threshold*p = 0.5385: FAILS
+b=16 p=15 composite (lifted): min entry*p = -1.1667, threshold*p = 0.5357: FAILS
+b=17 p=16 composite (lifted): min entry*p = -0.0077, threshold*p = 0.5333: FAILS
+b=18 p=17 prime: min entry*p = 0.5298, threshold*p = 0.5312: FAILS
+b=19 p=18 composite (lifted): min entry*p = -0.1424, threshold*p = 0.5294: FAILS
+b=20 p=19 prime: min entry*p = 0.5648, threshold*p = 0.5278: holds
+b=21 p=20 composite (lifted): min entry*p = 0.1652, threshold*p = 0.5263: FAILS
+b=22 p=21 composite (lifted): min entry*p = -0.5916, threshold*p = 0.5250: FAILS
+b=23 p=22 composite (lifted): min entry*p = 0.2291, threshold*p = 0.5238: FAILS
+b=24 p=23 prime: min entry*p = 0.6181, threshold*p = 0.5227: holds
+b=25 p=24 composite (lifted): min entry*p = 0.1099, threshold*p = 0.5217: FAILS
+b=26 p=25 composite (lifted): min entry*p = 0.6389, threshold*p = 0.5208: holds
+b=27 p=26 composite (lifted): min entry*p = 0.3287, threshold*p = 0.5200: FAILS
+b=28 p=27 composite (lifted): min entry*p = -0.2664, threshold*p = 0.5192: FAILS
+b=29 p=28 composite (lifted): min entry*p = 0.3681, threshold*p = 0.5185: FAILS
+b=30 p=29 prime: min entry*p = 0.6725, threshold*p = 0.5179: holds
+b=31 p=30 composite (lifted): min entry*p = 0.2640, threshold*p = 0.5172: FAILS
+b=32 p=31 prime: min entry*p = 0.6863, threshold*p = 0.5167: holds
+b=33 p=32 composite (lifted): min entry*p = 0.4327, threshold*p = 0.5161: FAILS
+b=34 p=33 composite (lifted): min entry*p = -0.0575, threshold*p = 0.5156: FAILS
+b=35 p=34 composite (lifted): min entry*p = 0.4595, threshold*p = 0.5152: FAILS
+b=36 p=35 composite (lifted): min entry*p = 0.7094, threshold*p = 0.5147: holds
+b=37 p=36 composite (lifted): min entry*p = 0.3678, threshold*p = 0.5143: FAILS
+b=38 p=37 prime: min entry*p = 0.7192, threshold*p = 0.5139: holds
+b=39 p=38 composite (lifted): min entry*p = 0.5048, threshold*p = 0.5135: FAILS
+b=40 p=39 composite (lifted): min entry*p = 0.0880, threshold*p = 0.5132: FAILS
+b=64 p=63 composite (lifted): min entry*p = 0.3950, threshold*p = 0.5081: FAILS
+b=65 p=64 composite (lifted): min entry*p = 0.6631, threshold*p = 0.5079: holds
+b=100 p=99 composite (lifted): min entry*p = 0.5778, threshold*p = 0.5051: holds
+b=101 p=100 composite (lifted): min entry*p = 0.7476, threshold*p = 0.5051: holds
+b=128 p=127 prime: min entry*p = 0.8454, threshold*p = 0.5040: holds
+b=129 p=128 composite (lifted): min entry*p = 0.7807, threshold*p = 0.5039: holds
+b=200 p=199 prime: min entry*p = 0.8650, threshold*p = 0.5025: holds
+b=257 p=256 composite (lifted): min entry*p = 0.8402, threshold*p = 0.5020: holds
+b=500 p=499 prime: min entry*p = 0.8859, threshold*p = 0.5010: holds
+b=1001 p=1000 composite (lifted): min entry*p = 0.8846, threshold*p = 0.5005: holds

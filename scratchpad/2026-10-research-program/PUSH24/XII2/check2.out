@@ -6,3 +6,10 @@ C (Cov2, Cov3, relations, spacing): 300 Cov2 tests, 16 relations, 192 Cov3 tests
    part C: 0.2 s, failures so far 0
 W (core, omega-omega): 4048 primes in [12500, 100000); worst best-pair intercept distance 0.748 (<= 0.8 needed); 408 words with the collision found
    part W: 90.4 s, failures so far 0
+R (R1): 1353 core primes [12500, 40000); ordered R1 pairs: 5144 violate (6), 268 satisfy (6) ((7) checked, box collision found in both extreme u); 708 words built
+   part R: 117.6 s, failures so far 0
+   cert.py 12500 200000: primes P = 1 mod 3 in [12500, 200000): 8252; (prime, box, slope) failures: 0; worst certified gap/M 0.2792 (need <= Nw/M ~ 0.288); max points used 128 exit 0 (5.6 s)
+L (Lemma Box (10) and the certificate)
+   part L: 5.6 s, failures so far 0
+ALL PASS
+[shell: exit code of check2.py = 0]

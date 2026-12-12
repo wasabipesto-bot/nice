@@ -1,0 +1,14 @@
+c1=3 c2=7 seed=1 SEP=40 scale=100000 tries=18: top=5697508 digits (cube of H ~ 17092524 octal digits); switch1 [1, -1, 0, -1, 1, 0, 0, 0]/[1, -1, 0, -1, 1, 0, 0, 0] pred [1, -1, 0, -1, 1, 0, 0, 0]; switch2 [2, -1, -1, 1, 0, 0, 0, -1]/[2, -1, -1, 1, 0, 0, 0, -1] pred [2, -1, -1, 1, 0, 0, 0, -1]; interaction [0, 0, 0, 0, 0, 0, 0, 0]: OK (12 s)
+c1=1 c2=5 seed=2 SEP=40 scale=100000 tries=8: top=3157060 digits (cube of H ~ 9471180 octal digits); switch1 [1, -2, 1, 0, 0, 0, 0, 0]/[1, -2, 1, 0, 0, 0, 0, 0] pred [1, -2, 1, 0, 0, 0, 0, 0]; switch2 [1, -1, 0, 0, 0, -1, 1, 0]/[1, -1, 0, 0, 0, -1, 1, 0] pred [1, -1, 0, 0, 0, -1, 1, 0]; interaction [0, 0, 0, 0, 0, 0, 0, 0]: OK (6 s)
+c1=2 c2=6 seed=3 SEP=40 scale=100000 tries=2: top=6242836 digits (cube of H ~ 18728508 octal digits); switch1 [1, -1, -1, 1, 0, 0, 0, 0]/[1, -1, -1, 1, 0, 0, 0, 0] pred [1, -1, -1, 1, 0, 0, 0, 0]; switch2 [1, -1, 0, 0, 0, 0, -1, 1]/[1, -1, 0, 0, 0, 0, -1, 1] pred [1, -1, 0, 0, 0, 0, -1, 1]; interaction [0, 0, 0, 0, 0, 0, 0, 0]: OK (13 s)
+c1=4 c2=7 seed=4 SEP=40 scale=100000 tries=2: top=5039410 digits (cube of H ~ 15118230 octal digits); switch1 [1, -1, 0, 0, -1, 1, 0, 0]/[1, -1, 0, 0, -1, 1, 0, 0] pred [1, -1, 0, 0, -1, 1, 0, 0]; switch2 [2, -1, -1, 1, 0, 0, 0, -1]/[2, -1, -1, 1, 0, 0, 0, -1] pred [2, -1, -1, 1, 0, 0, 0, -1]; interaction [0, 0, 0, 0, 0, 0, 0, 0]: OK (10 s)
+no configuration found
+bare c1=1 c2=5 seed=6 SEP=40 scale=10000 tries=158: top=593950 digits (cube of H ~ 1781850 octal digits); switch1 [1, -2, 1, 0, 0, 0, 0, 0]/[1, -2, 1, 0, 0, 0, 0, 0] pred [1, -2, 1, 0, 0, 0, 0, 0]; switch2 [1, -1, 0, 0, 0, -1, 1, 0]/[1, -1, 0, 0, 0, -1, 1, 0] pred [1, -1, 0, 0, 0, -1, 1, 0]; interaction [0, 0, 0, 0, 0, 0, 0, 0]: OK (1 s)
+no configuration found
+no configuration found
+no configuration found
+no configuration found
+no configuration found
+background c1=1 c2=5 seed=6 SEP=40 scale=10000 tries=158: top=593950 digits (cube of H ~ 1781850 octal digits); switch1 [1, -2, 1, 0, 0, 0, 0, 0]/[1, -2, 1, 0, 0, 0, 0, 0] pred [1, -2, 1, 0, 0, 0, 0, 0]; switch2 [0, 2, 10, -15, -3, 0, 14, -8]/[0, 2, 10, -15, -3, 0, 14, -8] pred [1, -1, 0, 0, 0, -1, 1, 0]; interaction [0, 0, 0, 0, 0, 0, 0, 0]: MISMATCH (151 s)
+background(V=5*top) c1=1 c2=5 seed=6 SEP=40 scale=10000 tries=158: top=593950 digits (cube of H ~ 1781850 octal digits); switch1 [1, -2, 1, 0, 0, 0, 0, 0]/[1, -2, 1, 0, 0, 0, 0, 0] pred [1, -2, 1, 0, 0, 0, 0, 0]; switch2 [0, 2, 10, -15, -3, 0, 14, -8]/[0, 2, 10, -15, -3, 0, 14, -8] pred [1, -1, 0, 0, 0, -1, 1, 0]; interaction [0, 0, 0, 0, 0, 0, 0, 0]: MISMATCH (214 s)
+background(no C offset, V=5*top) c1=1 c2=5 seed=6 SEP=40 scale=10000 tries=158: top=593950 digits (cube of H ~ 1781850 octal digits); switch1 [1, -2, 1, 0, 0, 0, 0, 0]/[1, -2, 1, 0, 0, 0, 0, 0] pred [1, -2, 1, 0, 0, 0, 0, 0]; switch2 [1, -1, 0, 0, 0, -1, 1, 0]/[1, -1, 0, 0, 0, -1, 1, 0] pred [1, -1, 0, 0, 0, -1, 1, 0]; interaction [0, 0, 0, 0, 0, 0, 0, 0]: OK (181 s)

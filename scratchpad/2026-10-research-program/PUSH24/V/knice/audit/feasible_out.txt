@@ -1,0 +1,7 @@
+interval method agrees with brute force on 118 pairs (b <= 40, roots below 2*10^4)
+pairs checked: 6169 (b = 2..200, k = 0..30)
+mismatches (b, k, KFeasible, criterion): [(2, 2, False, True), (2, 4, False, True), (2, 5, False, True), (4, 2, False, True), (5, 1, False, True)]
+
+real	0m23.158s
+user	0m23.148s
+sys	0m0.007s

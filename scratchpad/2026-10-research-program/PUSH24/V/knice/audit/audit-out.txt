@@ -1,0 +1,149 @@
+'KNice5.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.feasible_iff_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.knice_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.len_sum_mod5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.theoremV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.theoremV_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.theoremV_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.reductionR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.conj5_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.kernel_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.model_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.grid_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.loc_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.compare_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.inversionR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.major0_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.hypR_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KNice5.Ak_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KNice5.feasible_iff : ∀ {b k : ℕ}, 64 ≤ b → (Niceness.KFeasible b k ↔ k * b % 5 ≠ 1 ∧ ¬(b % 4 = 3 ∧ k % 2 = 1))
+@KNice5.feasible_iff_six : ∀ {b k : ℕ}, 6 ≤ b → (Niceness.KFeasible b k ↔ k * b % 5 ≠ 1 ∧ ¬(b % 4 = 3 ∧ k % 2 = 1))
+@KNice5.knice_feasible : ∀ {b k n : ℕ}, 2 ≤ b → Niceness.KNice b k n → Niceness.KFeasible b k
+@KNice5.len_sum_mod5 : ∀ {b n : ℕ}, 2 ≤ b → (Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3)) % 5 ≠ 1
+@KNice5.theoremV : ∀ {b R₀ j k : ℕ},
+  1 ≤ R₀ →
+    KNice5.GV b R₀ j ^ 447 ≤ b →
+      ∀ J ⊆ Finset.range b,
+        #J = j →
+          b ^ 4 ≤ k →
+            Niceness.KFeasible b k →
+              ∃ n,
+                Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = k * b ∧
+                  n ^ 2 + n ^ 3 ≡ k * (b * (b - 1) / 2) [MOD b - 1] ∧
+                    (∀ c ∈ J, List.count c (Niceness.word b 2 3 n) = k) ∧
+                      ∑ c ∈ Finset.range b \ J, (↑(List.count c (Niceness.word b 2 3 n)) - ↑k) ^ 2 <
+                        (46 * (↑b - 1) / ↑R₀) ^ 2
+@KNice5.theoremV_all : ∀ {b R₀ k : ℕ},
+  1 ≤ R₀ → KNice5.GV b R₀ b ^ 447 ≤ b → b ^ 4 ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+@KNice5.theoremV_class : ∀ {b R₀ j k N₁ M w₂ w₃ r : ℕ},
+  1 ≤ R₀ →
+    KNice5.GV b R₀ j ^ 447 ≤ b →
+      b ^ 4 ≤ k →
+        KNice5.BigClass b (k * b) N₁ M w₂ w₃ →
+          (∃ t < M, KNice5.CongR b N₁ r t) →
+            ∀ {J : Finset (Fin b)},
+              #J = j →
+                ∃ t < M,
+                  KNice5.CongR b N₁ r t ∧
+                    (∀ c ∈ J, KNice5.cnt b (N₁ + t) ↑c = k) ∧
+                      ∑ c ∈ univ \ J, (↑(KNice5.cnt b (N₁ + t) ↑c) - ↑k) ^ 2 < KNice5.DeltaT b R₀ ^ 2
+@KNice5.reductionR : ∀ {b k : ℕ},
+  (Nat.log 2 b + 17) ^ 447 ≤ b →
+    b ^ 4 ≤ k → Niceness.KFeasible b k → KNice5.MinorArcBound b k → ∃ n, Niceness.KNice b k n
+KNice5.conj5_of_minor : (∃ b₀,
+    ∀ (b : ℕ), b₀ ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → KNice5.MinorArcBound b k) →
+  Niceness.conj5
+@KNice5.inversionR : ∀ {b k m : ℕ},
+  2 ≤ b →
+    k * b < m →
+      ↑(#({n ∈ KNice5.Ak b k | Niceness.KNice b k n})) = 1 / ↑m ^ (b - 1) * ∑ a ∈ KNice5.gridR b m, KNice5.FR b k m a
+@KNice5.grid_decomp : ∀ {b k m : ℕ},
+  18 ≤ b →
+    b - 1 ∣ m →
+      0 < m →
+        ∑ a ∈ KNice5.gridR b m, KNice5.FR b k m a =
+          (↑b - 1) * ∑ a ∈ KNice5.gridR b m with (KNice5.Major0 b m) a, KNice5.FR b k m a +
+            ∑ a ∈ KNice5.gridR b m with (KNice5.Minor b m) a, KNice5.FR b k m a
+@KNice5.major0_lower : ∀ {b k m : ℕ},
+  (Nat.log 2 b + 17) ^ 447 ≤ b →
+    b ^ 4 ≤ k →
+      Niceness.KFeasible b k →
+        b - 1 ∣ m →
+          2 * (k * b) < m →
+            ↑(#(KNice5.Ak b k)) / (4 * ↑(k * b) ^ (b - 1)) ≤
+              (1 / ↑m ^ (b - 1) * ∑ a ∈ KNice5.gridR b m with (KNice5.Major0 b m) a, KNice5.FR b k m a).re
+def KNice5.MinorArcBound : ℕ → ℕ → Prop :=
+fun b k =>
+  ∃ m,
+    b - 1 ∣ m ∧
+      2 * (k * b) < m ∧
+        1 / ↑m ^ (b - 1) * ∑ a ∈ KNice5.gridR b m with (KNice5.Minor b m) a, ‖KNice5.chiA b k m a‖ <
+          (↑b - 1) * ↑(#(KNice5.Ak b k)) / (4 * ↑(k * b) ^ (b - 1))
+def KNice5.Ak : ℕ → ℕ → Finset ℕ :=
+fun b k =>
+  {n ∈ range (b ^ (k * b)) |
+    Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = k * b ∧ n ^ 2 + n ^ 3 ≡ k * (b * (b - 1) / 2) [MOD b - 1]}
+def KNice5.gridR : (b : ℕ) → ℕ → Finset (Fin b → ℕ) :=
+fun b m => Fintype.piFinset fun c => if ↑c < b - 1 then range m else {0}
+def KNice5.chiA : (b : ℕ) → ℕ → ℕ → (Fin b → ℕ) → ℂ :=
+fun b k m a => ∑ n ∈ KNice5.Ak b k, WeylTop.ee (∑ c, ↑(a c) / ↑m * ↑(KNice5.cnt b n ↑c))
+def KNice5.FR : (b : ℕ) → ℕ → ℕ → (Fin b → ℕ) → ℂ :=
+fun b k m a => WeylTop.ee (-(↑k * ∑ c, ↑(a c) / ↑m)) * KNice5.chiA b k m a
+def KNice5.Minor : (b : ℕ) → ℕ → (Fin b → ℕ) → Prop :=
+fun b m a => ∀ J < b - 1, 1 / 16 < ∑ c, WeylTop.distInt (↑(a c) / ↑m - ↑J * ↑↑c / (↑b - 1)) ^ 2
+def KNice5.Major0 : (b : ℕ) → ℕ → (Fin b → ℕ) → Prop :=
+fun b m a => ∑ c, WeylTop.distInt (↑(a c) / ↑m) ^ 2 ≤ 1 / 16
+def KNice5.cnt : ℕ → ℕ → ℕ → ℕ :=
+fun b n c => List.count c (Niceness.word b 2 3 n)
+def KNice5.GV : ℕ → ℕ → ℕ → ℕ :=
+fun b R₀ j => Nat.log 2 b + 5 + R₀ + 15 * ⌈√↑j⌉₊
+def KNice5.DeltaT : ℕ → ℕ → ℝ :=
+fun b R₀ => 46 * (↑b - 1) / ↑R₀
+def WeylTop.distInt : ℝ → ℝ :=
+fun x => |x - ↑(round x)|
+def WeylTop.ee : ℝ → ℂ :=
+fun x => Complex.exp (2 * ↑Real.pi * Complex.I * ↑x)
+def Niceness.KNice : ℕ → ℕ → ℕ → Prop :=
+fun b k n => ∀ d < b, List.count d (Niceness.word b 2 3 n) = k
+def Niceness.KFeasible : ℕ → ℕ → Prop :=
+fun b k =>
+  ∃ n, Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = k * b ∧ n ^ 2 + n ^ 3 ≡ k * (b * (b - 1) / 2) [MOD b - 1]
+def Niceness.conj5 : Prop :=
+∃ b₀, ∀ (b : ℕ), b₀ ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+FOREIGN: Niceness.word.eq_1 in KNice5.Feasible
+FOREIGN: Niceness.len.eq_1 in KNice5.Classes
+Niceness.* constants: 193, declared outside NicenessConjectures.*: 2
+names containing `.Niceness.` inside another namespace: 0
+KNice5.feasible_iff uses Niceness.KFeasible from NicenessConjectures.Statements
+KNice5.feasible_iff_six uses Niceness.KFeasible from NicenessConjectures.Statements
+KNice5.knice_feasible uses Niceness.KNice from NicenessConjectures.Statements
+KNice5.knice_feasible uses Niceness.KFeasible from NicenessConjectures.Statements
+KNice5.len_sum_mod5 uses Niceness.len from NicenessConjectures.Basic
+KNice5.theoremV uses Niceness.KFeasible from NicenessConjectures.Statements
+KNice5.theoremV uses Niceness.len from NicenessConjectures.Basic
+KNice5.theoremV uses Niceness.word from NicenessConjectures.Basic
+KNice5.theoremV_all uses Niceness.KFeasible from NicenessConjectures.Statements
+KNice5.theoremV_all uses Niceness.KNice from NicenessConjectures.Statements
+KNice5.reductionR uses Niceness.KFeasible from NicenessConjectures.Statements
+KNice5.reductionR uses Niceness.KNice from NicenessConjectures.Statements
+KNice5.conj5_of_minor uses Niceness.KFeasible from NicenessConjectures.Statements
+KNice5.conj5_of_minor uses Niceness.conj5 from NicenessConjectures.Statements
+MinorArcBound closure (14): [KNice5.Ak, KNice5.Major0._proof_1, KNice5.Minor, KNice5.MinorArcBound, KNice5.MinorArcBound._proof_1, KNice5.chiA, KNice5.cnt, KNice5.gridR, KNice5.instDecidablePredForallFinNatMinor, Niceness.len, Niceness.word, WeylTop.distInt, WeylTop.ee, WeylTop.ee._proof_1]
+mentions Niceness.KNice: false
+KNice5.conj5_of_minor: 1 binders, conclusion Niceness.conj5
+audit/Audit.lean:157:34: warning: exponent 447 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/Audit.lean:162:50: warning: exponent 5562 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/Audit.lean:164:2: warning: exponent 5562 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/Audit.lean:170:25: warning: exponent 447 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/Audit.lean:172:25: warning: exponent 447 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/Audit.lean:174:49: warning: exponent 447 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+audit/Audit.lean:177:53: warning: exponent 447 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'theoremV_inst' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m30.479s
+user	0m29.765s
+sys	0m2.187s

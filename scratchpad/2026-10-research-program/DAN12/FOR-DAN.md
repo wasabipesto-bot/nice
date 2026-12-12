@@ -23,7 +23,8 @@ uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 
 (`PUSH24/E/edge/`); and a partial theorem on conjecture 12 for its main slow family, first outside an explicit exceptional set and then
 (Theorem M2) in every base (written, independently checked; `PUSH24/XII2/`; conjecture 12 is not proved); a central
 limit theorem for the number of distinct digits of a root (written, independently checked; `PUSH24/CLT/`); and three
-partial theorems on conjecture 5 (written, independently checked; `PUSH24/V/`; conjecture 5 is not proved); and
+partial theorems on conjecture 5 (written, independently checked, and since then proved in Lean and audited;
+`PUSH24/V/`, `PUSH24/V/knice/`; conjecture 5 is not proved); and
 (later still) the digit-sum local limit theorem in its ε-form, proved in Lean and audited, for every base ≥ 2^28
 (degree 2), 2^166 (degree 3), 2^848 (degree 4) (`PUSH24/T/digitsum-low/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
@@ -48,7 +49,7 @@ proofs. The constructive form of conjecture 6 (`conj6constructive`) is untouched
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
 | 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512); beyond it, partial theorems (written, independently checked): in every base, no nice root has both digits in the main slow family F(m) (Theorem M2, which closes the exceptional set 𝓔 of Theorem M for this family) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorems, effective bounds on the run lengths, an Eisenstein-lattice covering and a finite certificate | not a proof for every base: the other slow families (g = 3 with τ = ±9, the g = 4 digits outside F(m), g = 9, g = 8) are open, and so is an effective form of the lemma that every long end comes from a named family |
-| 5 | k-nice numbers in a fixed base for all large feasible k | open; **three partial theorems** (written, independently checked; not in Lean): the closed form of `KFeasible`; for b ≥ 2^5562 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to one minor-arc estimate | the comparison of the `ladder` package re-read in a fixed base, a test function on the count vector, the major arcs added coherently | not a proof: the minor-arc estimate is open, and the method used cannot give it |
+| 5 | k-nice numbers in a fixed base for all large feasible k | open; **three partial theorems** (written, independently checked; proved in Lean and audited, `PUSH24/V/knice/`): the closed form of `KFeasible` (b ≥ 6); for b ≥ 5567^447 ≈ 2^5561.88 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to one minor-arc estimate, `MinorArcBound`, which is open | the comparison of the `ladder` package re-read in a fixed base, a test function on the count vector, the major arcs added coherently | not a proof: the minor-arc estimate is open, and the method used cannot give it |
 
 The other four (2, 3, 5 and 11) are not settled here; 11 is proved on the conjectures page; conjecture 2 has a
 section below on what its statement can mean, and conjecture 5 one on what is proved and where it stops.
@@ -832,8 +833,9 @@ with a threshold near m > 8.3·10⁸ at α = 0.1). No human has read it.
 
 ## Conjecture 5: what is proved and where it stops (`PUSH24/V/PROOF.md`)
 
-*Not proved.* Three partial theorems were proved in writing on 2026-12-12 and independently checked; they are not
-in Lean. Notation: N_c(n) is the number of occurrences of the digit c among the digits of n² followed by those of
+*Not proved.* Three partial theorems were proved in writing on 2026-12-12 and independently checked; all three are
+now also proved in Lean and audited (paragraph "In Lean" below), the third as a reduction to an explicit open
+hypothesis. Notation: N_c(n) is the number of occurrences of the digit c among the digits of n² followed by those of
 n³, ℓ(N) the number of digits of N, ℒ = ⌊log₂ b⌋, t_k = k·b(b − 1)/2 mod (b − 1).
 
 - **Theorem F (feasibility).** "(a) For every b ≥ 2 and every n ≥ 1: Σ_c N_c(n) = ℓ(n²) + ℓ(n³) and
@@ -845,8 +847,8 @@ n³, ℓ(N) the number of digits of N, ℒ = ⌊log₂ b⌋, t_k = k·b(b − 1)
 - **Theorem V (bounded defect, unconditional).** "Let b ≥ 2, R₀ ≥ 1, j ≥ 0 be integers with G^447 ≤ b,
   G := ℒ + 5 + R₀ + 15⌈√j⌉ (L¹). Let J ⊂ {0, …, b − 1} be any set of j digits. Then for every integer k ≥ b⁴ with
   `KFeasible b k` there is a root n with 1. ℓ(n²) + ℓ(n³) = kb and n² + n³ ≡ k·b(b − 1)/2 (mod b − 1); 2. N_c(n) = k for
-  every c ∈ J; 3. Σ_{c∉J} (N_c(n) − k)² < Δ², Δ := 46(b − 1)/R₀." The hypothesis holds for every b ≥ 2^5562 when
-  (R₀, j) = (1, 0).
+  every c ∈ J; 3. Σ_{c∉J} (N_c(n) − k)² < Δ², Δ := 46(b − 1)/R₀." When (R₀, j) = (1, 0) the hypothesis holds from
+  b = 5567^447 ≈ 2^5561.88 on; 2^5562 is the least power of two that satisfies it.
 - **Theorem R (the reduction).** "Let b satisfy (L¹) with R₀ = 12, j = 0 (every b ≥ 2^5564), k ≥ b⁴ with
   `KFeasible b k`, 𝒞 the class of Theorem F (c), A := {n ∈ 𝒞 : n² + n³ ≡ t_k (mod b − 1)}, and for θ ∈ ℝ^{b−1} let
   θ̃ := (θ, 0) ∈ ℝ^b and χ(θ) := Σ_{n∈A} e(θ̃·N(n)). Let P_J := (J·c/(b − 1))_{c<b−1} ∈ ℝ^{b−1} (J = 0, …, b − 2), and the
@@ -869,6 +871,27 @@ n³, ℓ(N) the number of digits of N, ℒ = ⌊log₂ b⌋, t_k = k·b(b − 1)
   standard axioms (`PUSH24/V/check2/VCheck.lean`); three slips, none affecting a theorem. It reproduced the
   feasibility form on 16,457 pairs, the lattice and the k-nice counts in bases 3–8, and the constants. Theorem V
   cannot be tested at any computable base; whether (MIN) holds was not examined.
+
+**In Lean (`PUSH24/V/knice/`, 2026-12-12).** The package `knice` (library `KNice5`, twelve modules, 5,768 lines, on
+`ladder`) proves, through the repository's own definitions `KFeasible`, `KNice`, `word`, `len` and `conj5` at the
+pinned commit: `KNice5.feasible_iff_six`, for every b ≥ 6, `KFeasible b k` ⟺ kb mod 5 ≠ 1 and not (b ≡ 3 mod 4 and k
+odd) (`feasible_iff` for b ≥ 64; the criterion is false at exactly (b, k) = (2, 2), (2, 4), (2, 5), (4, 2), (5, 1));
+`knice_feasible` and `len_sum_mod5` for b ≥ 2; `KNice5.theoremV`: for R₀ ≥ 1, J ⊆ {0, …, b − 1} with |J| = j,
+(⌊log₂ b⌋ + 5 + R₀ + 15⌈√j⌉)^447 ≤ b, k ≥ b⁴ and k feasible, some n has ℓ(n²) + ℓ(n³) = kb, the residue condition,
+every digit of J exactly k times in `word`, and Σ over the other digits of (N_c − k)² < (46(b − 1)/R₀)² (with J all
+the digits the hypothesis cannot hold, so it gives no k-nice number); and `KNice5.reductionR`: under
+(⌊log₂ b⌋ + 17)^447 ≤ b, k ≥ b⁴, k feasible and the hypothesis `MinorArcBound b k`, a k-nice number exists, with
+`KNice5.conj5_of_minor` deriving `Niceness.conj5` if `MinorArcBound` holds for all large b and all large feasible k.
+`MinorArcBound b k` says: there is m with (b − 1) | m and m > 2kb such that the average over the minor grid points a
+(those at ℓ²-distance > 1/4 from each of the b − 1 points (Jc/(b − 1))_c) of |Σ_{n∈A} e(a·N(n)/m)| is below
+(b − 1)|A|/(4(kb)^(b−1)), A being the roots with both necessary conditions; it is the estimate (MIN) on a finite grid
+with P₀ replaced by its lower bound. **Conjecture 5 is not proved: `MinorArcBound` is an explicit hypothesis**, which
+the auditor judged a genuine open estimate: it does not mention `KNice`, and it is not trivially true (it fails at
+every tiny instance computed in bases 3 and 4, including ones where k-nice numbers exist, so it is sufficient, not
+necessary). The design replaces the written proof's torus integrals by finite sums (finite kernels, a grid instead
+of the torus, no measure theory; `PUSH24/V/BLUEPRINT-V.md`). No `sorry`, standard axioms; rebuilt and audited by an
+agent that did not write it, with two qualifiers of wording (the least b above, and the hypotheses R₀ ≥ 1 and
+J ⊆ {0, …, b − 1}) (`PUSH24/V/knice/AUDIT.md`).
 
 ## Conjecture 2: what the statement can mean
 
@@ -925,6 +948,9 @@ the objects proved about or counted above.
 - **`conj6`** is proved in Lean since 2026-12-12 (`Conj6.conj6_holds`, θ = 633/1000, B = 2^100; section above), and
   its body with θ = 6405/10000 is `Edge.conj6_theta` (explicitly from 2^100: `Edge.theta_I`); the written theorem
   gives θ = 0.635 with a far larger B. `conj6constructive` is open.
+- **`conj5`** is not proved. In Lean: `KNice5.feasible_iff_six` (the closed form of `KFeasible` for b ≥ 6);
+  `KNice5.theoremV` (bounded defect of the count vector; from b = 5567^447 when R₀ = 1 and no digit is prescribed); and, **conditional on the open hypothesis
+  `MinorArcBound`**, `KNice5.conj5_of_minor` (`MinorArcBound` for all large b and feasible k implies `Niceness.conj5`).
 - **`conj10`** is the written theorem above verbatim (c = 0.79, B = 2^36369): `b * (b − 1) / 2` is divisible by b − 1
   for even b, so `A b` is the set of n in `I b` with (b − 1) | n² + n³, and `lowHalfCount` is the number of digits
   of both powers below `b / 2` = 2^(k−1). **Proved in Lean since 2026-12-12** (`Conj10.conj10_holds`, with c = 1/8 and
@@ -948,6 +974,7 @@ base, and m blocks; it needs `LEAN610/conj10/` and the first two `LEANC` package
 names), `PUSH24/T/digitsum-low/` (lower thresholds, and the ε-form for every base ≥ 2^28, 2^166, 2^848 in
 degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
-packages). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1, C12.2, CLT.1, C5.1, LOW.2, C12.3, LOW.3).
+packages); a fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
+`PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1, C12.2, CLT.1, C5.1, LOW.2, C12.3, LOW.3, C5.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

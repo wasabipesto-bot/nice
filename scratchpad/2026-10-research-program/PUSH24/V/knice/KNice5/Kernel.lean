@@ -138,7 +138,10 @@ theorem chiR_fth {b k w₂ w₃ N₁ M r : ℕ} (hb : 2 ≤ b) (C : ClassData b 
     (θ : Fin b → ℝ) :
     chiR b w₂ w₃ N₁ M r (fth θ)
       = ∑ t ∈ (range M).filter (CongR b N₁ r), ee (∑ c : Fin b, θ c * (cnt b (N₁ + t) c : ℝ)) := by
-  sorry
+  unfold chiR
+  refine Finset.sum_congr rfl fun t ht => ?_
+  have ht' : t < M := Finset.mem_range.1 (Finset.mem_filter.1 ht).1
+  exact pdig_word hb (C.l2 t ht') (C.l3 t ht') θ
 
 theorem chiMR_fth {b w₂ w₃ D N₁ M r : ℕ} (hb : 2 ≤ b) (θ : Fin b → ℝ) :
     chiMR b w₂ w₃ D N₁ M r (fth θ)
@@ -146,7 +149,24 @@ theorem chiMR_fth {b w₂ w₃ D N₁ M r : ℕ} (hb : 2 ≤ b) (θ : Fin b → 
           ∑ y ∈ (Finset.univ : Finset (Fin b)).piAntidiag (w₂ + w₃ - 4 * D),
             (Mult b (w₂ + w₃ - 4 * D) y : ℂ)
               * ee (∑ c : Fin b, θ c * ((y c : ℝ) + ecnt b w₂ w₃ D (N₁ + t) c)) := by
-  sorry
+  unfold chiMR
+  refine Finset.sum_congr rfl fun t _ => ?_
+  rw [lmean_pow_fth (by omega) θ, pdigE_word hb θ, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun y _ => ?_
+  rw [mul_assoc, ← ee_add]
+  congr 2
+  rw [← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun c _ => by ring
+
+/-- `e(θ·(v − k)) = e(−k Σθ)·e(θ·v)` -/
+theorem ee_shift {b : ℕ} (θ : Fin b → ℝ) (v : Fin b → ℤ) (k : ℕ) :
+    ee (∑ c, θ c * (((v c - k : ℤ)) : ℝ))
+      = ee (-(k : ℝ) * ∑ c, θ c) * ee (∑ c, θ c * (v c : ℝ)) := by
+  rw [← ee_add]
+  congr 1
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  push_cast; ring
 
 /-- **the comparison through a kernel** (V-D3): a finite trigonometric kernel `Φ` evaluated at
 the count vectors minus `k`, against the same kernel under the model -/
@@ -162,6 +182,45 @@ theorem kernel_compare {b k G w₂ w₃ N₁ M r : ℕ} {P : (Fin b → ℝ) →
             (Mult b (NV b k) y : ℂ)
               * Φ (fun c => (y c : ℤ) + ecnt b w₂ w₃ (DV b k) (N₁ + t) c - k)‖
       ≤ Cw * (M * (1 / (b : ℝ) ^ (YV b k - 2))) := by
-  sorry
+  obtain ⟨-, -, -, hb0, hb2⟩ := sizeV hG hG1
+  have hb : 2 ≤ b := le_trans (by norm_num : 2 ≤ 2 ^ 1)
+    ((Nat.pow_le_pow_right (by norm_num) (by norm_num : 1 ≤ 5364)).trans hb2)
+  obtain ⟨ι, hι, θ, W, h1, h2, h3⟩ := hΦ
+  have hN : NV b k = w₂ + w₃ - 4 * DV b k := by unfold NV; rw [B.hw]
+  set A := (range M).filter (CongR b N₁ r)
+  set V : ι → ℂ := fun i => W i * ee (-(k : ℝ) * ∑ c, θ i c) with hV
+  have hL : ∑ t ∈ A, Φ (fun c => (cnt b (N₁ + t) c : ℤ) - k)
+      = ∑ i, V i * chiR b w₂ w₃ N₁ M r (fth (θ i)) := by
+    simp_rw [h3, chiR_fth hb B.toClassData]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    rw [ee_shift (θ i) (fun c => (cnt b (N₁ + t) c : ℤ)) k, hV]
+    push_cast; ring
+  have hR : ∑ t ∈ A, ∑ y ∈ (Finset.univ : Finset (Fin b)).piAntidiag (NV b k),
+            (Mult b (NV b k) y : ℂ) * Φ (fun c => (y c : ℤ) + ecnt b w₂ w₃ (DV b k) (N₁ + t) c - k)
+      = ∑ i, V i * chiMR b w₂ w₃ (DV b k) N₁ M r (fth (θ i)) := by
+    simp_rw [h3, chiMR_fth hb, Finset.mul_sum, ← hN]
+    conv_rhs => rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    conv_rhs => rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun i _ => ?_
+    rw [ee_shift (θ i) (fun c => (y c : ℤ) + ecnt b w₂ w₃ (DV b k) (N₁ + t) c) k, hV]
+    push_cast; ring
+  rw [hL, hR, ← Finset.sum_sub_distrib]
+  have hE : (0 : ℝ) ≤ M * (1 / (b : ℝ) ^ (YV b k - 2)) := by positivity
+  calc ‖∑ i, (V i * chiR b w₂ w₃ N₁ M r (fth (θ i))
+          - V i * chiMR b w₂ w₃ (DV b k) N₁ M r (fth (θ i)))‖
+      ≤ ∑ i, ‖V i * chiR b w₂ w₃ N₁ M r (fth (θ i))
+          - V i * chiMR b w₂ w₃ (DV b k) N₁ M r (fth (θ i))‖ := norm_sum_le _ _
+    _ ≤ ∑ i, ‖W i‖ * (M * (1 / (b : ℝ) ^ (YV b k - 2))) := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        rw [← mul_sub, norm_mul, hV]
+        simp only [norm_mul, norm_ee, mul_one]
+        exact mul_le_mul_of_nonneg_left
+          (compare_fixed hG hG1 hk B (norm_fth_le (θ i)) (hP _ (h1 i))) (norm_nonneg _)
+    _ = (∑ i, ‖W i‖) * (M * (1 / (b : ℝ) ^ (YV b k - 2))) := by rw [Finset.sum_mul]
+    _ ≤ Cw * (M * (1 / (b : ℝ) ^ (YV b k - 2))) := mul_le_mul_of_nonneg_right h2 hE
 
 end KNice5

@@ -1,0 +1,5 @@
+b=26 p=25 d=25 m=480: offsets t1=0.15, z=0.270036, 3-sums distinct: True
+  interior: min entry*p 0.6383 vs 0.5208: holds
+   engine: power 2: 375521 sites, F=0 gaps (resolved by sign) total length 0 V (0 gaps)
+   engine: power 3: 570329 sites, F=0 gaps (resolved by sign) total length 0.00481216 V (1 gaps)
+  sum N = 2405 (expected 2405); rank 25/25; max|N - target| = 26.98 V (target 92.50); max|dt| = 1.96; global constraints False (8 s)

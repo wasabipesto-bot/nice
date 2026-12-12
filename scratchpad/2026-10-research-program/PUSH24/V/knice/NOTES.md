@@ -178,10 +178,10 @@ Leg = the blueprint's §6 legs (F, W, P, L, K, V, R); `CompareV` is the checker'
 | Kernel | `TrigRep.mul` | thm | §5.8, V-D3 | proved | K |
 | Kernel | `TrigRep.prod` | thm | §5.8, V-D3 | proved | K |
 | Kernel | `G_le_sqrt` | thm | §5.8, V-D3 | proved | K |
-| Kernel | `compare_fixed` | thm | §5.8, V-D3 | proved* (from `chiR_fth`, `chiMR_fth`, `loc_F`, `hypV`, `eaddV`) | K |
-| Kernel | `chiR_fth` | thm | §5.8, V-D3 | sorry | K |
-| Kernel | `chiMR_fth` | thm | §5.8, V-D3 | sorry | K |
-| Kernel | `kernel_compare` | thm | §5.8, V-D3 | sorry | K |
+| Kernel | `compare_fixed` | thm | §5.8, V-D3 | proved (its lemmas all proved after VW, VL, VP, VK) | K |
+| Kernel | `chiR_fth` | thm | §5.8, V-D3 | **proved** (VK) | K |
+| Kernel | `chiMR_fth` | thm | §5.8, V-D3 | **proved** (VK) | K |
+| Kernel | `kernel_compare` | thm | §5.8, V-D3 | **proved** (VK) | K |
 | Jackson | `tri` | def | §5.9, V-D8 | — | K |
 | Jackson | `Ptri` | def | §5.9, V-D8 | — | K |
 | Jackson | `kap1` | def | §5.9, V-D8 | — | K |
@@ -197,38 +197,64 @@ Leg = the blueprint's §6 legs (F, W, P, L, K, V, R); `CompareV` is the checker'
 | Jackson | `Box` | def | §5.9, V-D8 | — | K |
 | Jackson | `rhoV` | def | §5.9, V-D8 | — | K |
 | Jackson | `tri_le` | thm | §5.9, V-D8 | proved | K |
-| Jackson | `Etri_sub_E1` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `Etri_ge` | thm | §5.9, V-D8 | sorry | K |
+| Jackson | `Etri_sub_E1` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `Etri_ge` | thm | §5.9, V-D8 | **proved** (VK) | K |
 | Jackson | `E1tri_nonneg` | thm | §5.9, V-D8 | proved | K |
-| Jackson | `sum_kap1` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `sum_ee_kap1` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `sum_tau2_kap1` | thm | §5.9, V-D8 | sorry | K |
+| Jackson | `sum_kap1` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `sum_ee_kap1` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `sum_tau2_kap1` | thm | §5.9, V-D8 | **proved** (VK) | K |
 | Jackson | `kap1_nonneg` | thm | §5.9, V-D8 | proved | K |
-| Jackson | `kap1_periodic` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `tau2_periodic` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `tau2_nonneg` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `tau2_ge_jordan` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `tau2_ge_fine` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `sum_kapI` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `sum_QI_kapI_le` | thm | §5.9, V-D8 | sorry | K |
+| Jackson | `kap1_periodic` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `tau2_periodic` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `tau2_nonneg` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `tau2_ge_jordan` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `tau2_ge_fine` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `sum_kapI` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `sum_QI_kapI_le` | thm | §5.9, V-D8 | **proved** (VK) | K |
 | Jackson | `Box.add` | thm | §5.9, V-D8 | proved | K |
-| Jackson | `trig_PsiJ` | thm | §5.9, V-D8 | sorry | K |
-| Jackson | `Sq_box` | thm | §5.9, V-D8 | sorry | K |
+| Jackson | `trig_PsiJ` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Jackson | `Sq_box` | thm | §5.9, V-D8 | **proved** (VK) | K |
+| Kernel | `ee_shift` | thm (aux, VK) | V-D3 | proved | K |
+| Jackson | `sum_sq_succ` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `Ptri_periodic` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `tau2_eq_sin` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `sin_sq_abs` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `tau2_eq_sin_abs` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `kap1_expand` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `sum_ee_kap1_gen` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `grid_prod_sum` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `pow_sub_pow_le'` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `sum_tau2c_kapI` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `sum_tau2S_kapI` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `Box.mono` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `TrigRep.ofFinset` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `TrigRep.zero` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `TrigRep.sum` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `TrigRep.prod_box` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `trig_kap1` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `dm_eq` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `trig_dm` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `ee_add_ee_neg` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `tau2_complex` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `trig_tau2` | thm (aux, VK) | V-D8 | proved | K |
+| Jackson | `trig_Q` | thm (aux, VK) | V-D8 | proved | K |
 | TheoremV | `sV` | def | §1.2, §5.10 | — | V |
 | TheoremV | `HV` | def | §1.2, §5.10 | — | V |
 | TheoremV | `mmV` | def | §1.2, §5.10 | — | V |
 | TheoremV | `Δ2V` | def | §1.2, §5.10 | — | V |
 | TheoremV | `DeltaT` | def | §1.2, §5.10 | — | V |
 | TheoremV | `GV` | def | §1.2, §5.10 | — | V |
-| TheoremV | `Δ2V_le` | thm | §1.2, §5.10 | sorry | V |
-| TheoremV | `box_ok` | thm | §1.2, §5.10 | sorry | V |
-| TheoremV | `psiJ_pos_imp` | thm | §1.2, §5.10 | sorry | V |
-| TheoremV | `model_lower` | thm | §1.2, §5.10 | sorry | V |
-| TheoremV | `card_cong_ge` | thm | §1.2, §5.10 | sorry | V |
-| TheoremV | `final_ineqV` | thm | §1.2, §5.10 | sorry | V |
-| TheoremV | `theoremV_class` | thm | §1.2, §5.10 | sorry | V |
-| TheoremV | `theoremV` | thm | §1.2, §5.10 | sorry | V |
-| TheoremV | `theoremV_all` | thm | §1.2, §5.10 | proved* (from `theoremV`) | V |
+| TheoremV | `Δ2V_le` | thm | §1.2, §5.10 | **proved** (VV) | V |
+| TheoremV | `box_ok` | thm | §1.2, §5.10 | **proved** (VV) | V |
+| TheoremV | `psiJ_pos_imp` | thm | §1.2, §5.10 | **proved** (VV) | V |
+| TheoremV | `model_lower` | thm | §1.2, §5.10 | **proved** (VV) | V |
+| TheoremV | `card_cong_ge` | thm | §1.2, §5.10 | **proved** (VV) | V |
+| TheoremV | `final_ineqV` | thm | §1.2, §5.10 | **proved** (VV) | V |
+| TheoremV | `theoremV_class` | thm | §1.2, §5.10 | **proved** (VV) | V |
+| TheoremV | `theoremV` | thm | §1.2, §5.10 | **proved** (VV) | V |
+| TheoremV | `theoremV_all` | thm | §1.2, §5.10 | **proved** (from `theoremV`) | V |
+| TheoremV | `GV_ge`, `R0_le_GV`, `sV_pos`, `le_sV_sq`, `bigV`, `cast_b_sub_one`, `parV`, `NV_add`, `Δ2V_eq`, `Δ2V_nonneg`, `Δ2V_small`, `DeltaT_sq_le`, `tau2_neg`, `kapI_nonneg`, `QI_nonneg`, `QI_lt_of_PsiI_pos`, `QI_congr`, `PsiI_congr`, `sum_univ_sdiff_J`, `card_I_le`, `defect_core`, `sum_sq_sub_le`, `uV_facts`, `model_weight`, `model_pt`, `model_inj`, `model_surj` | thm (aux, VV) | V-D8 | proved | V |
+| TheoremV | `uV`, `resI`, `gcl` | def (aux, VV) | V-D8 (viii) | — | V |
 | Arcs | `Ak` | def | §1.3, §5.11, V-D9 | — | R |
 | Arcs | `gridR` | def | §1.3, §5.11, V-D9 | — | R |
 | Arcs | `chiA` | def | §1.3, §5.11, V-D9 | — | R |
@@ -239,22 +265,27 @@ Leg = the blueprint's §6 legs (F, W, P, L, K, V, R); `CompareV` is the checker'
 | Arcs | `(instance)` | def | §1.3, §5.11, V-D9 | — | R |
 | Arcs | `(instance)` | def | §1.3, §5.11, V-D9 | — | R |
 | Arcs | `(instance)` | def | §1.3, §5.11, V-D9 | — | R |
-| Arcs | `inversionR` | thm | §1.3, §5.11, V-D9 | sorry | R |
-| Arcs | `FR_shift` | thm | §1.3, §5.11, V-D9 | sorry | R |
-| Arcs | `shiftR_mem` | thm | §1.3, §5.11, V-D9 | sorry | R |
-| Arcs | `shiftR_injOn` | thm | §1.3, §5.11, V-D9 | sorry | R |
-| Arcs | `sum_dist_ge` | thm | §1.3, §5.11, V-D9 | sorry | R |
-| Arcs | `l2_dist_triangle` | thm | §1.3, §5.11, V-D9 | sorry | R |
-| Arcs | `grid_decomp` | thm | §1.3, §5.11, V-D9 | sorry | R |
-| Arcs | `norm_lmean_sq_le` | thm | §1.3, §5.11, V-D9 | sorry | R |
-| Arcs | `major0_lower` | thm | §1.3, §5.11, V-D9 | sorry | R |
+| Arcs | `inversionR` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
+| Arcs | `FR_shift` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
+| Arcs | `shiftR_mem` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
+| Arcs | `shiftR_injOn` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
+| Arcs | `sum_dist_ge` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
+| Arcs | `l2_dist_triangle` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
+| Arcs | `grid_decomp` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
+| Arcs | `norm_lmean_sq_le` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
+| Arcs | `major0_lower` | thm | §1.3, §5.11, V-D9 | **proved** (VR) | R |
 | TheoremR | `MinorArcBound` | def | §1.3, §5.12 | — | R |
-| TheoremR | `Ak_nonempty` | thm | §1.3, §5.12 | sorry | R |
-| TheoremR | `reductionR` | thm | §1.3, §5.12 | proved* (from `inversionR`, `grid_decomp`, `major0_lower`, `Ak_nonempty`, …) | R |
-| TheoremR | `hypR_of_large` | thm | §1.3, §5.12 | sorry | R |
-| TheoremR | `conj5_of_minor` | thm | §1.3, §5.12 | proved* (from `reductionR`, `hypR_of_large`) | R |
+| TheoremR | `Ak_nonempty` | thm | §1.3, §5.12 | **proved** (VR) | R |
+| TheoremR | `reductionR` | thm | §1.3, §5.12 | **proved** (its lemmas proved by VR; no `sorryAx`) | R |
+| TheoremR | `hypR_of_large` | thm | §1.3, §5.12 | **proved** (VR) | R |
+| TheoremR | `conj5_of_minor` | thm | §1.3, §5.12 | **proved** (its lemmas proved by VR; no `sorryAx`) | R |
+| Arcs | `ee_add_intR`, `ee_zeroR`, `ee_fsumR`, `norm_ee_sub_one_le`, `norm_sub_one_sq`, `eq_last_of_sum`, `prod_fin_ite`, `mem_gridR`, `card_gridR`, `grid_char`, `FR_eq`, `n_lt_of_len`, `le_of_sum_eq`, `sum_cnt_Ak`, `shiftR_val`, `shift_dist`, `shiftR_shiftR`, `PJ` (def + instance), `PJ_disj`, `congR_iff`, `Ak_eq_image`, `sum_Ak`, `card_Ak`, `card_S_ge`, `PR` (def), `PhiR` (def), `card_le_grid`, `trig_PhiR`, `PR_ok`, `model_full`, `mult_ys`, `model_off`, `tail_real`, `tail_num`, `err_num`, `err_real`, `assemble_R` | aux (VR) | V-D9 | proved | R |
 
 
+Counts after leg V (VV): TheoremV 9/36/0 (auxiliary lemmas included). After the VV hand-in the integration build shows
+11 `sorry` declarations: Arcs 9, TheoremR 2 (every module of legs F, W, P, L, K, V is free of `sorry`).
+Counts after leg K (VK): Kernel 1/14/0, Jackson 14/41/0 (auxiliary lemmas included). After the VK hand-in the integration
+build shows 19 `sorry` declarations: Arcs 9, TheoremR 2, TheoremV 8 (every module of legs F, W, P, L, K is free of `sorry`).
 Counts after leg L (VL): LocF 4/17/0 (auxiliary lemmas included). After the VL hand-in the integration build shows 36 `sorry`
 declarations: Arcs 9, Jackson 14, Kernel 3, TheoremR 2, TheoremV 8.
 Counts after leg P (VP): ParamsV 5/22/0 (auxiliary lemmas included). After the VP hand-in the integration build shows 44 `sorry`
@@ -387,7 +418,119 @@ statements Appendix C prints. Only `lakefile.toml`/`lake-manifest.json` names ch
   this Mathlib (warnings only).
 - Nothing false or inconsistent found. The blueprint's fallback (two sample points per cell) was not needed.
 
+## VK (2026-12-12): leg K
+
+- **Leg K complete**: `Kernel` (`chiR_fth`, `chiMR_fth`, `kernel_compare`) and `Jackson` (all 14), commits `b9047cb`,
+  `a17e1b7`, `7f86e03`, `cda86b7`, `a26d568`; handed in under the lock (merge `981e653`), integration build exit 0,
+  19 `sorry` warnings, all in `Arcs`, `TheoremR`, `TheoremV`. `#print axioms` of all 17 statements (after the W, L, P
+  hand-ins): only `propext`, `Classical.choice`, `Quot.sound`. +663 lines. No statement or definition changed.
+- `kernel_compare`: obtain the representation, `ee_shift` (e(θ·(v − k)) = e(−kΣθ)e(θ·v)), both sides become
+  Σ_i V_i·χ(f_{θ_i}) by `simp_rw [h3, chiR_fth]` + `Finset.sum_comm` (for the model side `conv_rhs` twice: the order
+  t, y, i), then `norm_sum_le` and `compare_fixed` per i. `NV b k = w₂ + w₃ − 4·DV b k` from `B.hw`; `2 ≤ b` from `sizeV`.
+- `Jackson` route: `Etri_sub_E1` via Σ(tri(h+1) − tri(h))² = 2E − 1 − 2E₁ (each difference ±1 by `omega` on `min`);
+  `Etri_ge` via the first half (tri h = h + 1) and Σ(h+1)² closed form. Parseval: one lemma `sum_ee_kap1_gen a`
+  (Σ_x e(ax/m)κ₁(x) = mΣ_h p_h p_{h+a}, needs 2H + a ≤ m) from `kap1_expand` (|P|² = P·conj P, `ee_mul_conj`),
+  `sum_ee_div` and `Int.eq_zero_of_abs_lt_dvd`; a = 0, 1 give `sum_kap1`, `sum_ee_kap1`; `sum_tau2_kap1` by taking real
+  parts. Grid: `grid_prod_sum` (Σ_{gridI} Π_{c∈I} g_c(v_c) = Π_{c∈I} Σ_{y<m} g_c(y), any comm. semiring, from
+  `Finset.prod_univ_sum` with explicit `t`, `f` — the implicit form does not unify). `sum_QI_kapI_le`: exact values
+  `sum_tau2c_kapI`, `sum_tau2S_kapI` (the coupling term as Re Π_c Σ_x e(x/m)κ₁ = (mE₁)^q), then x^q − y^q ≤ q(x−y)x^{q−1}
+  (`pow_sub_pow_le'`) and H³ ≤ 3E. `tau2_ge_fine` uses `Real.sin_ge_sub_cube` (sin x ≥ x − x³/6 for x ≥ 0; the
+  `sin_gt_sub_cube` of Appendix A.5 needs x > 0). `trig_PsiJ`: helpers `TrigRep.ofFinset` (a sum over a finset),
+  `TrigRep.sum`, `TrigRep.prod_box` (product over coordinates, boxes add by `Box.add`), atoms `trig_kap1` (radius
+  (2H−1)/m, mass (2H·H)²), `trig_dm` (radius 1, mass 1), `trig_tau2` (any integer linear form; mass m²/π²), `trig_Q`;
+  the radii add to exactly `rhoV` on I (1/m + (2H−1)/m) because J ∩ I = ∅.
+- Pitfalls met: `field_simp` now closes goals that used to need `ring` after it ("no goals" errors); `rw` cannot match
+  `Finset.prod_univ_sum` with implicit `?f i (x i)` (give `t` and `f`); named implicit arguments must come before
+  positional `by omega` arguments (`sum_ee_kap1_gen (m := m) (H := H) 1 (by omega) …`); `dsimp only` after
+  `TrigRep.ofFinset`'s `intro u` makes no progress (already beta-reduced), but is needed after `.add`/`.mul`.
+- Next: nothing in K. Leg V uses `kernel_compare` with `trig_PsiJ` (Φ = Ψ_J, P = Box rhoV, hP from `Sq_box` + `box_ok`),
+  and `sum_kapI`, `sum_QI_kapI_le` for `model_lower`.
+
+## VV (2026-12-12): leg V
+
+- **Leg V complete**: all 8 statements of `TheoremV` proved, ending with `theoremV` exactly as BLUEPRINT-V §1.2 states it;
+  no statement or definition changed. Commits `60eb0aa` (model_lower, psiJ_pos_imp, Δ2V_le), `3b9f630` (the rest);
+  handed in under the lock (merge `f353a34`), integration build exit 0, 11 `sorry` warnings (Arcs 9, TheoremR 2).
+  `#print axioms` of all 8 and of `theoremV_all`: only `propext`, `Classical.choice`, `Quot.sound` (`Check.lean` agrees
+  for `theoremV`, `theoremV_all`, `theoremV_class`). **Theorem V is proved with no `sorryAx`.** +1,043 lines net.
+- `model_lower` route (V-D8 (viii), as designed): `uV k e y = y + e − k`, `resI m I u` (residues on I, 0 elsewhere),
+  `gcl x = if 0 < x then 19/20·x else x`. `model_pt`: Mult(y)·Ψ_J(u(y)) ≥ P₀·[u_J = 0]·gcl(Ψ(resI u(y))) (Ψ_J = 0 when
+  some u_c ≠ 0 on J, since |u_c| ≤ kb < m; periodicity `PsiI_congr`; weight 19/20 at Ψ > 0 by `model_weight` = `defect_core`
+  + `sum_sq_sub_le` (Σ(u−e)² ≤ (46b + 4D)² without square roots) + `mult_ge`; Mult ≤ P₀ at Ψ ≤ 0). Then
+  `Finset.sum_filter` + `Finset.sum_image` with `model_inj` (residues equal on I ⇒ equal, J zero, c₀ from Σu = 0), and
+  `sum_sdiff` with `model_surj` off the image (centred representative w, S = Σ_I w with 2|S| ≤ m by
+  `sq_sum_le_card_mul_sum_sq` + Jordan, u = w − S·e_{c₀}, `defect_core`, y = (u − e + k).toNat). Finally gcl(Ψ) ≥
+  (19/20)Δ₂κ − Qκ pointwise, `sum_kapI`, `sum_QI_kapI_le`, Δ₂ = (9/8)R′ (`Δ2V_eq`).
+- `defect_core` is the τ-step shared by `psiJ_pos_imp` and `model_lower`: Σ_{c∉J}τ(u_c)² = Q (`sum_univ_sdiff_J`, `tau2_neg`),
+  Jordan per coordinate, then `tau2_ge_fine` with π⁴Δ₂(b+1) ≤ 12m² (`Δ2V_small`, which also gives π²q²Δ₂ ≤ m²).
+- `card_cong_ge`: t₀ % (b−1) + i(b−1), i < M/(b−1), all satisfy `CongR` (`Nat.ModEq.pow`/`add`, `Nat.modEq_iff_dvd`);
+  M ≤ 2b·⌊M/(b−1)⌋. `final_ineqV`: the reduced form of V-D8 (ix) (64(q+1)b(kb)^{b−1}H² < 3q·b^{Y−2}).
+  `theoremV`: r := k·(b(b−1)/2) itself (no `residue_exists` needed: the `KFeasible` witness lies in the class by
+  `ClassData.mem`), `class_big`, `Finset.attachFin` for J, `Fin.sum_univ_eq_sum_range` + `Finset.sum_bij` for the sums.
+- Pitfalls met: after `set x := …`, hypotheses produced later still carry the unfolded term (linarith sees two atoms):
+  obtain them before the `set`, or `rw [← hx] at h`; a `nlinarith` in a context with many power hypotheses timed out
+  (replace by explicit products and `linarith`); `linarith` did not identify `2*(Q+1)*m^2/π^2` with twice
+  `(Q+1)*m^2/π^2` (rewrite by `ring` first); `split_ifs` left the `if` of a `set` function unsplit (use `rw [if_pos h]`);
+  `Int.dvd_sub_of_emod_eq` does not exist (use `Int.emod_def`); `omega` treats `#I` of a `set I` and its body as
+  different atoms.
+- Next: nothing in V. Only `Arcs`/`TheoremR` (leg R) carry `sorry`.
+
+## VR (2026-12-12): leg R
+
+- **Leg R complete**: all 9 statements of `Arcs` and the 2 of `TheoremR` proved; no statement or definition of the
+  blueprint changed (only auxiliary lemmas and the two auxiliary definitions `PJ`, `PR`, `PhiR` added in `Arcs`).
+  Commits `a62384a` (8 of Arcs), `cc91a85` (TheoremR), `f2f986f` (`major0_lower`); handed in under the lock (the
+  integration repository's head is merge `81d175f`), full build exit 0, **no `sorry` warning left in the package**.
+  `#print axioms` of all 11, of `reductionR` and of `conj5_of_minor`: only `propext`, `Classical.choice`,
+  `Quot.sound` (`Check.lean` agrees). +918 lines net in `Arcs`/`TheoremR`.
+- **What this is.** `reductionR` and `conj5_of_minor` are a *reduction* of conjecture 5 to the explicit hypothesis
+  `MinorArcBound`, not a proof of conjecture 5: `conj5_of_minor` proves `Niceness.conj5` *assuming* that for all large
+  b and all large feasible k, `MinorArcBound b k` holds. Nothing in the package proves or bears on `MinorArcBound`,
+  and nothing was added to `Check.lean`.
+- **What `MinorArcBound b k` asserts, in plain mathematics.** Let A be the set of n whose square and cube together
+  have exactly kb base-b digits and with n² + n³ ≡ k·b(b−1)/2 (mod b − 1) (these are the only candidates for a k-nice
+  number), and for n ∈ A let N(n) = (N_0(n), …, N_{b−1}(n)) count each digit in the base-b expansions of n² and n³.
+  For θ ∈ ℝ^b put χ(θ) = Σ_{n∈A} e(θ·N(n)), e(x) = exp(2πix). Call a grid point θ = a/m, a ∈ {0,…,m−1}^{b−1}
+  (last coordinate 0), *minor* if its ℓ²-distance (coordinatewise modulo 1) from each of the b − 1 points
+  P_J = (Jc/(b−1))_c, J < b − 1, exceeds 1/4. The hypothesis says: for some modulus m divisible by b − 1 with
+  m > 2kb, m^{−(b−1)}·Σ_{minor θ}|χ(θ)| < (b − 1)·|A|/(4(kb)^{b−1}), i.e. the digit-count character sum over A is,
+  on the minor points and on average over the grid, smaller than (b − 1)/4 times |A|·(kb)^{−(b−1)}. It is an open
+  estimate (the (MIN) of PROOF §8 on a grid); it is not vacuous (for each b, k both sides are definite finite
+  quantities, and the bound
+  fails e.g. if A were empty, since the right side is then 0) and it is not provable by anything in this package.
+- Route (as V-D9): `grid_char` (the grid sum of a character is m^{b−1}·[m divides the first b − 1 coordinates], via
+  `Finset.prod_univ_sum` + `sum_ee_div`) gives `inversionR` and the full-grid model (`model_full`: the single
+  composition y = k·1 − e). `FR_shift` through `shiftR_val` (the shift adds Jc/(b−1) mod 1) and the divisibility
+  b − 1 | Σ c(N_c − k) (`sum_mul_cnt_modEq` + the residue of `Ak`). `sum_dist_ge` without the gcd case split:
+  ‖x‖² ≥ |e(x) − 1|²/(4π²) = (1 − cos 2πx)/(2π²) and Σ_c e(ic/d) = 0, so the sum is ≥ d/(2π²) ≥ d/64.
+  `grid_decomp`: `Finset.sum_nbij'` with shiftR J and shiftR (b−1−J) (`shiftR_shiftR`) maps Major0 onto the J-th arc
+  `PJ`; arcs are disjoint by `l2_dist_triangle` + `sum_dist_ge` (17/64 > 1/4); then a pointwise identity
+  F(a) = Σ_J [PJ]F(a) + [Minor]F(a) and `Finset.sum_comm`. `norm_lmean_sq_le`: |w|² = |w − 1|² + 2Re w − 1 with
+  |w − 1| ≤ b − 1 (last phase 0) and Σ|z_c − 1|² = 2b − 2Re w (no Lagrange identity needed). `major0_lower`:
+  `kernel_compare` with Φ_R = `PhiR` (uncentred frequencies a/m suffice: Sq ≤ 4π²Σ‖θ‖² ≤ π²/4 because |e(x)−1| ≤ 2π‖x‖),
+  `class_big` + `Ak_eq_image` (A = the class's CongR-filter at r = k·b(b−1)/2), full model ≥ (19/20)P₀ (`mult_ys`),
+  off-arc model ≤ (1/2)^q ≤ (kb)^{−(b−1)}/4 with q = 3 + (ℒ+1)λb (`tail_real`, `tail_num` from `k_master`),
+  comparison error ≤ |A|(kb)^{−(b−1)}/4 from |A| ≥ ⌊M/(b−1)⌋ (`card_S_ge`) and `err_num` (b^{Y−2} ≥ 8b(kb)^{b−1}).
+  `Ak_nonempty`: the `KFeasible` witness itself lies in `Ak` (needs only b ≥ 2). `hypR_of_large`: `crude_threshold` at
+  g = 450 (clog₂ 450 ≤ 9 by `Nat.clog_le_iff_le_pow`), then (ℒ+17)^447 ≤ 2^447(ℒ+5)^447 ≤ (ℒ+5)^894 ≤ (ℒ+5)^900.
+- Pitfalls met: an `nlinarith`/`linarith` call anywhere in a context holding `(Nat.log 2 b + 17) ^ 447 ≤ b` times out
+  (whnf, 200000 heartbeats: it expands the 447th power); move the final real arithmetic into a separate lemma
+  (`assemble_R`) and avoid `nlinarith` in such contexts. `omega` with `x % (b-1)` and a beta-unreduced `(fun j => …) j`
+  failed: `beta_reduce` and `generalize` the terms first. An implicit `N` left to unification by a later `by omega`
+  was resolved to `1`: pass `(N := NV b k)`. `push_cast` turns `(((x / m : ℕ) : ℤ) : ℝ)` into an integer division:
+  use `Int.cast_natCast` instead. `Real.norm_exp_I_mul_ofReal_sub_one_le` (namespace `Real`). In `hypR_of_large`,
+  `set_option maxRecDepth 20000 in` (before the docstring) for `2 ^ 18900`.
+- Next: nothing in R. The package has no `sorry`.
+
 ## For the director
+
+- (VR) Nothing false or inconsistent found in leg R. `Ak_nonempty` needs only 2 ≤ b (its 64 ≤ b and 1 ≤ k are unused); `FR_shift`'s and `shiftR_injOn`'s `hdiv` are used only by `FR_shift`. `MinorArcBound` remains a hypothesis: it is used only as the premise of `reductionR`/`conj5_of_minor`.
+
+- (VV) Nothing false or inconsistent found in leg V. `theoremV` does not need `residue_exists`; `Δ2V_le`'s
+  second half holds in the stronger form R₀ ≤ s (`bigV`).
+
+- (VK) Blueprint Appendix A.5 lists `Real.sin_gt_sub_cube` for V-D8 (iv); it needs x > 0. The leg used
+  `Real.sin_ge_sub_cube` (x ≥ 0), which exists in this Mathlib. Nothing false or inconsistent found in leg K.
 
 - The blueprint (§0, V-D2, §7.2) says 6 ≤ b < 64 "would need a finite list of witnesses of large size" and calls it
   low value: in fact it needs three one-line witnesses (b = 8, 9, 10, k = 1) and a 100-line gap lemma; done as

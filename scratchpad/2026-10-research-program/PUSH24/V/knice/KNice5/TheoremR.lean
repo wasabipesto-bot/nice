@@ -23,7 +23,8 @@ def MinorArcBound (b k : ℕ) : Prop :=
 /-- `A` is not empty for a feasible `k ≥ 1` (Theorem F's class contains every residue) -/
 theorem Ak_nonempty {b k : ℕ} (hb : 64 ≤ b) (hk : 1 ≤ k) (hF : Niceness.KFeasible b k) :
     (Ak b k).Nonempty := by
-  sorry
+  obtain ⟨n, hlen, hmod⟩ := hF
+  exact ⟨n, mem_filter.2 ⟨mem_range.2 (n_lt_of_len (by omega) hlen), hlen, hmod⟩⟩
 
 /-- **Theorem R**: under the minor-arc bound, a `k`-nice number exists -/
 theorem reductionR {b k : ℕ} (hG : (Nat.log 2 b + 17) ^ 447 ≤ b) (hk : b ^ 4 ≤ k)
@@ -79,9 +80,26 @@ theorem reductionR {b k : ℕ} (hG : (Nat.log 2 b + 17) ^ 447 ≤ b) (hk : b ^ 4
   rw [e2] at key
   linarith
 
+set_option maxRecDepth 20000 in
 /-- every base `b ≥ 2^18900` satisfies the hypothesis of Theorem R (through `crude_threshold`) -/
 theorem hypR_of_large {b : ℕ} (hb : 2 ^ 18900 ≤ b) : (Nat.log 2 b + 17) ^ 447 ≤ b := by
-  sorry
+  have hcl : Nat.clog 2 450 ≤ 9 := (Nat.clog_le_iff_le_pow (by norm_num)).2 (by norm_num)
+  have he : 2 * 450 * (2 * Nat.clog 2 450 + 3) ≤ 18900 := by omega
+  have hb' : 2 ^ (2 * 450 * (2 * Nat.clog 2 450 + 3)) ≤ b :=
+    le_trans (Nat.pow_le_pow_right (by norm_num) he) hb
+  have hc := crude_threshold (g := 450) (by norm_num) hb'
+  have hL : 18900 ≤ Nat.log 2 b := Nat.le_log_of_pow_le (by norm_num) hb
+  have hcN : (Nat.log 2 b + 5) ^ 900 ≤ b := by
+    have : (((Nat.log 2 b + 5) ^ 900 : ℕ) : ℝ) ≤ b := by push_cast; simpa using hc
+    exact_mod_cast this
+  have h2 : 2 ≤ Nat.log 2 b + 5 := by omega
+  calc (Nat.log 2 b + 17) ^ 447 ≤ (2 * (Nat.log 2 b + 5)) ^ 447 := Nat.pow_le_pow_left (by omega) _
+    _ = 2 ^ 447 * (Nat.log 2 b + 5) ^ 447 := by rw [mul_pow]
+    _ ≤ (Nat.log 2 b + 5) ^ 447 * (Nat.log 2 b + 5) ^ 447 :=
+        Nat.mul_le_mul_right _ (Nat.pow_le_pow_left h2 _)
+    _ = (Nat.log 2 b + 5) ^ 894 := by rw [← pow_add]
+    _ ≤ (Nat.log 2 b + 5) ^ 900 := Nat.pow_le_pow_right (by omega) (by norm_num)
+    _ ≤ b := hcN
 
 /-- **the reduction**: `conj5` follows from the minor-arc bound for all large `b` and all large
 feasible `k` -/

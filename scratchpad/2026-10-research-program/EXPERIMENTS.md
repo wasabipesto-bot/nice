@@ -5,6 +5,41 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C5.2 Conjecture 5: Theorems F, V and the reduction R proved in Lean 4 and audited; conjecture 5 is not proved (2026-12-12 05:40–08:02 UTC; eventeo; `PUSH24/V/knice/`)
+
+- **What** (in the audit's words, `PUSH24/V/knice/AUDIT.md` §3). Package `knice` (library `KNice5`, twelve modules,
+  5,768 lines, on `ladder`), through the imported `KNice`, `KFeasible`, `word`, `len`, `conj5` at
+  `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`:
+  - **`feasible_iff`** (b ≥ 64) and **`feasible_iff_six`** (b ≥ 6): `KFeasible b k` ⟺ kb mod 5 ≠ 1 and not (b mod 4 = 3
+    and k odd), every k. **`knice_feasible`**, **`len_sum_mod5`** for b ≥ 2. The criterion is false at exactly
+    (b, k) = (2, 2), (2, 4), (2, 5), (4, 2), (5, 1) (the audit's test on 6,169 pairs).
+  - **`theoremV`:** for R₀ ≥ 1, J ⊆ {0, …, b − 1} with #J = j, (⌊log₂ b⌋ + 5 + R₀ + 15⌈√j⌉)^447 ≤ b, b⁴ ≤ k and k
+    feasible: some n has ℓ(n²) + ℓ(n³) = kb, n² + n³ ≡ k·b(b − 1)/2 (mod b − 1), N_c(n) = k for c ∈ J, and
+    Σ_{c∉J}(N_c(n) − k)² < (46(b − 1)/R₀)². `theoremV_all` (J all digits) is vacuous (proved in the audit).
+  - **`reductionR`:** under (⌊log₂ b⌋ + 17)^447 ≤ b, b⁴ ≤ k, k feasible and **`MinorArcBound b k`**, a k-nice number
+    exists. **`conj5_of_minor`:** if `MinorArcBound b k` holds for all large b and all large feasible k, then
+    `Niceness.conj5`. No constant of the environment has type `Niceness.conj5`.
+  - **`MinorArcBound b k`:** there is m with (b − 1) | m and m > 2kb such that m^−(b−1)·Σ over the minor grid points a
+    of |Σ_{n∈A} e(a·N(n)/m)| < (b − 1)|A|/(4(kb)^(b−1)); A = the roots with both necessary conditions, a minor = at
+    ℓ²-distance > 1/4 from each of the b − 1 points (Jc/(b − 1))_c. The written (MIN) on a grid, with P₀ replaced by
+    (kb)^−(b−1) (so slightly stronger).
+- **Design** `PUSH24/V/BLUEPRINT-V.md` (from 05:40 UTC; check script 127,642 checks, 0 failed): no measure theory;
+  finite kernels (a `TrigRep` comparison, a Jackson-type kernel with exact Parseval moments); Theorem R on a grid
+  (ℤ/m)^(b−1) instead of the torus; Theorem F with an explicit residue for b ≥ 64. Legs on eventeo: P `ParamsV`, L
+  `LocF` (to 07:08), K `Kernel`, `Jackson` (to 07:18), V `TheoremV` (to 07:39), R `Arcs`, `TheoremR` (to 07:40,
+  integration head `81d175f`).
+- **Audit** (a fresh agent, build 07:41–07:44, report 08:02 UTC; evidence `PUSH24/V/knice/audit/`): mirror = head by
+  sha256; build exit 0, 18,353 jobs, no `sorry`; standard axioms for every listed theorem; no forbidden construct
+  (one `irreducible_def`, small `decide`, decidability instances: harmless); nothing declared in `Niceness` except
+  two auto-generated equation lemmas. Non-vacuity in Lean: the hypothesis of `theoremV` at b = 2^5562 with a
+  feasible k = 2b⁴ and the instance with J = ∅. `MinorArcBound`: does not mention `KNice`; fails at every tiny
+  instance computed (b = 3, 4, k ≤ 8; left/right 66–930), including ones with k-nice numbers, so it is sufficient,
+  not necessary; judged a genuine open estimate. **No ERROR; two GAPs of wording:** the least b for `theoremV` with
+  (R₀, j) = (1, 0) is 5567^447 ≈ 2^5561.88 (2^5562 is the least power of two); `theoremV` also assumes R₀ ≥ 1 and
+  J ⊆ {0, …, b − 1}.
+- **Verdict.** In Lean: the feasibility criterion, the bounded-defect theorem, and the reduction of `conj5` to the
+  explicit hypothesis `MinorArcBound`, which is open. **Conjecture 5 is not proved.**
+
 ## LOW.3 The digit-sum local limit theorem in its ε-form for every base ≥ 2^28, 2^166, 2^848 (d = 2, 3, 4), thresholds discharged in Lean, audited; gap H1 of LOW.2 closed (2026-12-12 06:21–06:29 UTC; eventeo; `PUSH24/T/digitsum-low/DigitSumLow/HeadlineBest.lean`)
 
 - **What** (`PUSH24/T/digitsum-low/AUDIT-HEADLINE.md`, section "HeadlineBest (gap H1)"; design `PUSH24/TH/DESIGN.md`

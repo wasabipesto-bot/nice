@@ -57,7 +57,7 @@ COPY = [
     ("PUSH24/XII2", "PUSH24/XII2"), ("PUSH24/CLT", "PUSH24/CLT"), ("PUSH24/TH", "PUSH24/TH"),
     ("ADVISOR/2026-12-12-c12-tests", "ADVISOR/2026-12-12-c12-tests"),
     ("ADVISOR/2026-12-12-c12-round2-tests", "ADVISOR/2026-12-12-c12-round2-tests"),
-    ("PUSH24/V", "PUSH24/V"),   # a design in progress (BLUEPRINT-V*, blueprintV*, scratch-v-snapshot): EXCLUDE_PREFIXES
+    ("PUSH24/V", "PUSH24/V"),   # without scratch-v-snapshot and BRIEF-LEG.md: EXCLUDE_PREFIXES
 ] + [(f"PUSH24/E/{n}", f"PUSH24/E/{n}") for n in [   # not scratch-e-snapshot/, not BRIEF-LEG.md
     "BLUEPRINT-E.md", "BLUEPRINT-E-NOTES.md", "blueprintE_check.py", "blueprintE_check_out.txt", "PROOF.md",
     "CHECK.md", "check.py", "check_out.txt", "SKETCH.md", "LOG.md", "probe.py", "probe_out.txt", "probe_occ.py",
@@ -87,7 +87,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -97,11 +97,12 @@ SKIP_DIRS = {"__pycache__", "target", ".lake", ".git", "chunks", "audit-checkout
 SKIP_SUFFIX = (".pyc", ".so", ".pid", ".o")
 SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
 # Paths (published form) never copied: work in progress inside a copied directory.
-EXCLUDE_PREFIXES = ("PUSH24/V/BLUEPRINT-V", "PUSH24/V/blueprintV", "PUSH24/V/scratch-v-snapshot")
+EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",
-                         "PUSH24/T/digitsum-low/DigitSumLow", "PUSH24/E/edge/Edge")   # Lean sources stay byte-identical
+                         "PUSH24/T/digitsum-low/DigitSumLow", "PUSH24/E/edge/Edge",
+                         "PUSH24/V/knice/KNice5")   # Lean sources stay byte-identical
 
 
 def is_binary(path: Path) -> bool:
