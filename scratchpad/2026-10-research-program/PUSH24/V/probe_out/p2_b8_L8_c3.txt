@@ -1,0 +1,28 @@
+# base 8 L=8 class 3: roots [8388608,16777216) = 8388608, w2=16 w3=24 w=40, distinct vectors 2195086 (19.0 s)
+# empirical mean per digit: 5.900 5.366 4.862 4.854 5.017 4.766 4.522 4.713 | w/b = 5.000
+# empirical sd per digit:   2.840 2.151 2.044 2.071 2.102 2.059 2.029 2.076 | multinomial sd = 2.092
+# (1) lattice points with naive E >= 20 in the box of radius 2: checked 28223, not attained 0
+# (2) |chi(theta)| against |mu_theta|^w
+#     dual point J=0: |chi|=1.000000  predicted by the congruence 1.000000  |mu|^w=1.00e+00
+#     dual point J=1: |chi|=0.241717  predicted by the congruence 0.241717  |mu|^w=7.52e-37
+#     dual point J=2: |chi|=0.193843  predicted by the congruence 0.193843  |mu|^w=7.52e-37
+#     dual point J=3: |chi|=0.435560  predicted by the congruence 0.435560  |mu|^w=7.52e-37
+#     dual point J=4: |chi|=0.435560  predicted by the congruence 0.435560  |mu|^w=7.52e-37
+#     dual point J=5: |chi|=0.193843  predicted by the congruence 0.193843  |mu|^w=7.52e-37
+#     dual point J=6: |chi|=0.241717  predicted by the congruence 0.241717  |mu|^w=7.52e-37
+#     sub-base q=2 (b=q^3), theta_c = s_q(c)/q: |chi|=0.000598  |mu|^w=0.00e+00  1/sqrt(roots)=3.45e-04
+#     random theta #0: |chi|=0.000105  |mu|^w=4.47e-19
+#     random theta #1: |chi|=0.000209  |mu|^w=1.29e-21
+#     random theta #2: |chi|=0.000367  |mu|^w=1.09e-23
+#     random theta #3: |chi|=0.000317  |mu|^w=2.44e-09
+#     random theta #4: |chi|=0.000381  |mu|^w=1.13e-36
+#     largest |chi| over 20 random theta: 0.000775   (1/sqrt(roots) = 3.45e-04)
+# (3) #{n : sum_c (N_c - k)^2 <= Delta^2} against roots * P(multinomial in the ball)
+#     Delta^2=0: observed 183, model 119.8, ratio 1.528
+#     Delta^2=2: observed 4245, model 5708.2, ratio 0.744
+#     Delta^2=4: observed 33533, model 40636.1, ratio 0.825
+#     Delta^2=6: observed 85545, model 102597.1, ratio 0.834
+#     Delta^2=10: observed 333079, model 398681.1, ratio 0.835
+#     Delta^2=16: observed 1085353, model 1271611.8, ratio 0.854
+#     Delta^2=24: observed 2479827, model 2840219.1, ratio 0.873
+# done in 95.9 s

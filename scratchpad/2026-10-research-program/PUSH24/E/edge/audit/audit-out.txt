@@ -1,0 +1,182 @@
+'Edge.E1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.E1_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.card_excE_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.fibre_lln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.LLN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.almost_all_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.theta_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.theta_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.conj6_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.E3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.LLN_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.distinct_vs_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.card_block_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.joint_countK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.count_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.fibre_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Edge.E1 : ∀ {b : ℕ},
+  2 ^ 100 ≤ b →
+    ∀ (j ρ σ : ℕ) {s T n₀ : ℕ} (J : Finset (ℕ × ℕ)),
+      J.card ≤ j →
+        (∀ p ∈ J, p.1 = 2 ∨ p.1 = 3) →
+          (∀ p ∈ J, s + 2 * Edge.lamE b j ρ σ ≤ p.2) →
+            (∀ p ∈ J, p.1 = 2 → p.2 + Edge.kapE j ρ + 2 ≤ 2 * (s + T)) →
+              (∀ p ∈ J, p.1 = 3 → p.2 + Edge.kapE j ρ + 2 ≤ 3 * (s + T)) →
+                (∀ p ∈ J, p.2 + 1 ≤ b) →
+                  s + Edge.lamE b j ρ σ + Edge.kapE j ρ ≤ T →
+                    n₀ % b ^ Edge.lamE b j ρ σ ∉ Edge.excE b j ρ σ →
+                      ∀ (v : ℕ × ℕ → ℕ),
+                        (∀ p ∈ J, v p < b) →
+                          |↑{x ∈ Finset.range (b ^ T) | ∀ p ∈ J, (n₀ + x * b ^ s) ^ p.1 / b ^ p.2 % b = v p}.card -
+                                ↑b ^ T / ↑b ^ J.card| ≤
+                            2 * ↑b ^ T / ↑b ^ (J.card + ρ)
+@Edge.E1_block : ∀ {b : ℕ},
+  2 ^ 100 ≤ b →
+    ∀ (j ρ σ : ℕ) {s m H a : ℕ},
+      Edge.lamE b j ρ σ ≤ s →
+        2 * s + Edge.lamE b j ρ σ + Edge.kapE j ρ ≤ m →
+          3 * m ≤ b →
+            a % b ^ Edge.lamE b j ρ σ ∉ Edge.excE b j ρ σ →
+              ∀ J ⊆ Edge.midE (Edge.lamE b j ρ σ) (Edge.kapE j ρ) s m,
+                J.card ≤ j →
+                  ∀ (v : ℕ × ℕ → ℕ),
+                    (∀ p ∈ J, v p < b) →
+                      |↑{x ∈ Finset.range (b ^ (m - s)) |
+                                  ∀ p ∈ J, (H * b ^ m + x * b ^ s + a) ^ p.1 / b ^ p.2 % b = v p}.card -
+                            ↑b ^ (m - s) / ↑b ^ J.card| ≤
+                        2 * ↑b ^ (m - s) / ↑b ^ (J.card + ρ)
+@Edge.card_excE_le : ∀ {b : ℕ}, 2 ^ 100 ≤ b → ∀ (j ρ σ : ℕ), (Edge.excE b j ρ σ).card * b ^ σ ≤ b ^ Edge.lamE b j ρ σ
+@Edge.fibre_lln : ∀ {b σ s T n₀ : ℕ},
+  2 ^ 100 ≤ b →
+    ∀ {G : Finset (ℕ × ℕ)},
+      Edge.GoodFibre b (Edge.KL b) 2 σ s T n₀ G →
+        G.card ≤ b →
+          ∀ {t : ℝ},
+            0 < t →
+              ↑{x ∈ Finset.range (b ^ T) |
+                      t * √↑b < |↑(Edge.missing b G (n₀ + x * b ^ s)) - ↑b * (1 - 1 / ↑b) ^ G.card|}.card ≤
+                3 / 2 / t ^ 2 * ↑b ^ T
+@Edge.LLN : ∀ {b : ℕ},
+  2 ^ 100 ≤ b →
+    b % 5 ≠ 1 →
+      ∀ {t : ℝ},
+        0 < t →
+          ↑{n ∈ Niceness.I b |
+                  t * √↑b + 4000 * (↑(Nat.log 2 b) + 1) ^ 2 <
+                    |↑(Niceness.distinctLetters b n) - (1 - Real.exp (-1)) * ↑b|}.card ≤
+            3 / t ^ 2 * ↑(Niceness.I b).card
+@Edge.almost_all_lower : ∀ {b : ℕ},
+  2 ^ 100 ≤ b →
+    b % 5 ≠ 1 →
+      ∀ {ε : ℝ},
+        0 < ε →
+          8000 * (↑(Nat.log 2 b) + 1) ^ 2 ≤ ε * ↑b →
+            ↑{n ∈ Niceness.I b | ↑(Niceness.distinctLetters b n) < (1 - Real.exp (-1) - ε) * ↑b}.card ≤
+              12 / (ε ^ 2 * ↑b) * ↑(Niceness.I b).card
+Edge.theta_holds : Edge.Theta 6405 10000
+@Edge.theta_I : ∀ {b : ℕ}, 2 ^ 100 ≤ b → b % 5 ≠ 1 → ∃ n ∈ Niceness.I b, 6405 * b ≤ 10000 * Niceness.distinctLetters b n
+Edge.conj6_theta : ∃ B,
+  ∀ (b : ℕ), B ≤ b → Niceness.Admissible b → ∃ n ∈ Niceness.I b, 6405 / 10000 * ↑b ≤ ↑(Niceness.distinctLetters b n)
+@Edge.E3 : ∀ {b : ℕ},
+  2 ^ 100 ≤ b →
+    ∀ (j ρ σ : ℕ) {s T : ℕ} (J : Finset (ℕ × ℕ)),
+      J.card ≤ j →
+        (∀ p ∈ J, p.1 = 2 ∨ p.1 = 3) →
+          (∀ p ∈ J, s + 2 * Edge.lamE b j ρ σ ≤ p.2) →
+            (∀ p ∈ J, p.1 = 2 → p.2 + Edge.kapE j ρ + 2 ≤ 2 * (s + T)) →
+              (∀ p ∈ J, p.1 = 3 → p.2 + Edge.kapE j ρ + 2 ≤ 3 * (s + T)) →
+                (∀ p ∈ J, p.2 + 1 ≤ b) →
+                  Edge.lamE b j ρ σ ≤ s →
+                    s + Edge.lamE b j ρ σ + Edge.kapE j ρ ≤ T →
+                      ∀ (v : ℕ × ℕ → ℕ),
+                        (∀ p ∈ J, v p < b) →
+                          ∀ (𝓗 : Finset ℕ) (P : ℕ → ℕ → Prop) [inst : (H a : ℕ) → Decidable (P H a)] (S : Finset ℕ),
+                            S =
+                                {n ∈ 𝓗.biUnion fun H => Finset.Ico (H * b ^ (s + T)) ((H + 1) * b ^ (s + T)) |
+                                  P (n / b ^ (s + T)) (n % b ^ s)} →
+                              |↑{n ∈ S | ∀ p ∈ J, n ^ p.1 / b ^ p.2 % b = v p}.card - ↑S.card / ↑b ^ J.card| ≤
+                                2 * ↑S.card / ↑b ^ (J.card + ρ) +
+                                  ↑{n ∈ S | n % b ^ Edge.lamE b j ρ σ ∈ Edge.excE b j ρ σ}.card
+def Edge.excE : ℕ → ℕ → ℕ → ℕ → Finset ℕ :=
+fun b j ρ σ =>
+  {a ∈ Finset.range (b ^ Edge.lamE b j ρ σ) |
+    (∃ p ∈ b.primeFactors, p ^ Edge.lamE b j ρ σ ∣ a) ∨
+      (↑b ^ (j + ρ))⁻¹ < ∑ J ∈ Edge.famE b j, Edge.resWK b (Edge.lamE b j ρ σ) (b ^ Edge.kapE j ρ) (fun p => ↑p) a}
+def Edge.lamE : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b j ρ σ => (161 * j + 53 * ρ + σ + 3) * (Nat.log 2 b + 1)
+def Edge.kapE : ℕ → ℕ → ℕ :=
+fun j ρ => 26 * (3 * j + ρ) + 1
+def Edge.famE : ℕ → ℕ → Finset (Finset (ℕ × ℕ)) :=
+fun b j => {J ∈ (Edge.posE b).powerset | J.card ≤ j}
+def Edge.posE : ℕ → Finset (ℕ × ℕ) :=
+fun b => {2, 3} ×ˢ Finset.range b
+def Edge.ResK.{u_1} : {ι : Type u_1} → [Fintype ι] → ℕ → ℕ → ℕ → (ι → ℕ × ℕ) → (ι → ℤ) → ℕ → Prop :=
+fun {ι} [Fintype ι] b lam K pos fq a =>
+  ∃ c ∈ {1, 2}, ∃ Q ∈ Finset.Icc 1 K, ↑b ^ lam ∣ ↑Q * (c * Conj6.numE b pos fq 2 + ↑a * (3 * Conj6.numE b pos fq 3))
+def Edge.resWK.{u_1} : {ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → ℕ → ℕ → ℕ → (ι → ℕ × ℕ) → ℕ → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] b lam K pos a =>
+  ∑ fq ∈ Conj6.Freq b pos with fq ≠ 0 ∧ Edge.ResK b lam K pos fq a, Conj6.Wt b pos fq
+def Edge.GoodFibre : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset (ℕ × ℕ) → Prop :=
+fun b j ρ σ s T n₀ G =>
+  (∀ p ∈ G,
+      (p.1 = 2 ∨ p.1 = 3) ∧
+        s + 2 * Edge.lamE b j ρ σ ≤ p.2 ∧
+          (p.1 = 2 → p.2 + Edge.kapE j ρ + 2 ≤ 2 * (s + T)) ∧
+            (p.1 = 3 → p.2 + Edge.kapE j ρ + 2 ≤ 3 * (s + T)) ∧ p.2 + 1 ≤ b) ∧
+    s + Edge.lamE b j ρ σ + Edge.kapE j ρ ≤ T ∧ n₀ % b ^ Edge.lamE b j ρ σ ∉ Edge.excE b j ρ σ
+def Edge.missing : ℕ → Finset (ℕ × ℕ) → ℕ → ℕ :=
+fun b G n => {v ∈ Finset.range b | ∀ p ∈ G, Edge.dg b p n ≠ v}.card
+def Edge.dg : ℕ → ℕ × ℕ → ℕ → ℕ :=
+fun b p n => n ^ p.1 / b ^ p.2 % b
+def Edge.midE : ℕ → ℕ → ℕ → ℕ → Finset (ℕ × ℕ) :=
+fun lamv kapv s m =>
+  {2} ×ˢ Finset.Icc (s + 2 * lamv) (2 * m - kapv - 2) ∪ {3} ×ˢ Finset.Icc (s + 2 * lamv) (3 * m - kapv - 2)
+def Edge.Theta : ℕ → ℕ → Prop :=
+fun num den =>
+  ∃ B,
+    ∀ (b : ℕ),
+      B ≤ b →
+        b % 5 ≠ 1 →
+          ∃ n ℓ₂ ℓ₃,
+            ℓ₂ + ℓ₃ = b ∧
+              b ^ ℓ₂ ≤ b * n ^ 2 ∧
+                n ^ 2 < b ^ ℓ₂ ∧
+                  b ^ ℓ₃ ≤ b * n ^ 3 ∧
+                    n ^ 3 < b ^ ℓ₃ ∧
+                      ∃ P₂ P₃,
+                        (∀ i ∈ P₂, i < ℓ₂) ∧
+                          (∀ i ∈ P₃, i < ℓ₃) ∧
+                            num * b ≤
+                              den *
+                                (Finset.image (fun i => n ^ 2 / b ^ i % b) P₂ ∪
+                                    Finset.image (fun i => n ^ 3 / b ^ i % b) P₃).card
+@[reducible] def Niceness.I : ℕ → Finset ℕ :=
+fun b => Niceness.lengthRoots b 2 3
+def Niceness.distinctLetters : ℕ → ℕ → ℕ :=
+fun b n => (Niceness.word b 2 3 n).toFinset.card
+def Niceness.Admissible : ℕ → Prop :=
+fun b => b % 5 ≠ 1 ∧ b % 4 ≠ 3
+def Niceness.conj6 : Prop :=
+∃ θ,
+  1 - Real.exp (-1) < θ ∧
+    ∃ B, ∀ (b : ℕ), B ≤ b → Niceness.Admissible b → ∃ n ∈ Niceness.I b, θ * ↑b ≤ ↑(Niceness.distinctLetters b n)
+Niceness.* constants: 192; declared outside his modules: 1 [Niceness.len.eq_1 <- Edge.Roots]
+constants declared in Edge.* modules: 333; outside namespace Edge: 1 [Niceness.len.eq_1 <- Edge.Roots]
+constants with a non-root `Niceness` component: 0 []
+Niceness.I <- NicenessConjectures.Basic
+Niceness.distinctLetters <- NicenessConjectures.Basic
+Niceness.Admissible <- NicenessConjectures.Basic
+Niceness.len <- NicenessConjectures.Basic
+Niceness.word <- NicenessConjectures.Basic
+Conj6.LL <- Conj6.Params
+Conj6.numE <- Conj6.Phase
+Conj6.Freq <- Conj6.Fourier
+Conj6.Wt <- Conj6.Fourier
+Conj6.T6 <- Conj6.Bridge
+DigitSum.digit <- DigitSumCore.Basic
+'audit_E1_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.len.eq_1 : ∀ (b x : ℕ), Niceness.len b x = (b.digits x).length
+0
+0
+53
+EXIT=0

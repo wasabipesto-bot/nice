@@ -1,0 +1,20 @@
+# base 6 L=10 class 2: roots [24685213,33275820) = 8590607, w2=20 w3=29 w=49, distinct vectors 258844 (13.9 s)
+# empirical mean per digit: 8.592 9.018 7.855 7.838 8.402 7.294 | w/b = 8.167
+# empirical sd per digit:   3.252 2.521 2.552 2.598 2.754 2.537 | multinomial sd = 2.609
+# (1) lattice points with naive E >= 20 in the box of radius 4: checked 24768, not attained 3
+#     missing (8, 4, 4, 11, 8, 14) naive E=23.8 z-scores (empirical): -0.2 -2.0 -1.5 +1.2 -0.1 +2.6
+#     missing (8, 4, 6, 12, 5, 14) naive E=22.2 z-scores (empirical): -0.2 -2.0 -0.7 +1.6 -1.2 +2.6
+#     missing (8, 4, 10, 9, 4, 14) naive E=29.1 z-scores (empirical): -0.2 -2.0 +0.8 +0.4 -1.6 +2.6
+# (2) |chi(theta)| against |mu_theta|^w
+#     dual point J=0: |chi|=1.000000  predicted by the congruence 1.000000  |mu|^w=1.00e+00
+#     dual point J=1: |chi|=0.447214  predicted by the congruence 0.447214  |mu|^w=7.42e-39
+#     dual point J=2: |chi|=0.447213  predicted by the congruence 0.447213  |mu|^w=7.42e-39
+#     dual point J=3: |chi|=0.447213  predicted by the congruence 0.447213  |mu|^w=7.42e-39
+#     dual point J=4: |chi|=0.447214  predicted by the congruence 0.447214  |mu|^w=7.42e-39
+#     random theta #0: |chi|=0.000262  |mu|^w=4.07e-21
+#     random theta #1: |chi|=0.000231  |mu|^w=6.48e-21
+#     random theta #2: |chi|=0.000187  |mu|^w=5.58e-35
+#     random theta #3: |chi|=0.000134  |mu|^w=3.06e-27
+#     random theta #4: |chi|=0.000236  |mu|^w=1.36e-12
+#     largest |chi| over 20 random theta: 0.000613   (1/sqrt(roots) = 3.41e-04)
+# done in 19.8 s

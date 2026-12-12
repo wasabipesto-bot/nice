@@ -53,7 +53,12 @@ COPY = [
     ("PUSH24/X/X1", "PUSH24/X/X1"), ("PUSH24/X/X2", "PUSH24/X/X2"), ("PUSH24/X/X3", "PUSH24/X/X3"),
     ("PUSH24/X/X4", "PUSH24/X/X4"), ("PUSH24/X/X5", "PUSH24/X/X5"), ("PUSH24/X/X6", "PUSH24/X/X6"),
     ("ADVISOR/2026-12-12-subexp-tests", "ADVISOR/2026-12-12-subexp-tests"),
-] + [(f"PUSH24/X/X6b/{n}", f"PUSH24/X/X6b/{n}") for n in [   # not src/: code of the search program
+    ("PUSH24/E/edge", "PUSH24/E/edge"), ("PUSH24/E/check2", "PUSH24/E/check2"),
+] + [(f"PUSH24/E/{n}", f"PUSH24/E/{n}") for n in [   # not scratch-e-snapshot/, not BRIEF-LEG.md
+    "BLUEPRINT-E.md", "BLUEPRINT-E-NOTES.md", "blueprintE_check.py", "blueprintE_check_out.txt", "PROOF.md",
+    "CHECK.md", "check.py", "check_out.txt", "SKETCH.md", "LOG.md", "probe.py", "probe_out.txt", "probe_occ.py",
+    "probe_occ_out.txt",
+]] + [(f"PUSH24/X/X6b/{n}", f"PUSH24/X/X6b/{n}") for n in [   # not src/: code of the search program
     "NOTES.md", "SKETCH.md", "out_check.txt", "out_first.txt", "out_main.txt", "out_small.txt", "out_small2.txt",
     "pips_main.txt", "rss_main.log", "table.py", "table_main.md",
 ]] + [(f"ADVISOR/{n}", f"ADVISOR/{n}") for n in [
@@ -73,11 +78,11 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
-                       "C12.", "CUBE.", "LEAN7.", "LEAN610.", "LADDER.", "LOW.")
+                       "C12.", "CUBE.", "LEAN7.", "LEAN610.", "LADDER.", "LOW.", "EDGE.")
 
 SKIP_DIRS = {"__pycache__", "target", ".lake", ".git", "chunks", "audit-checkout"}
 SKIP_SUFFIX = (".pyc", ".so", ".pid", ".o")
@@ -85,7 +90,7 @@ SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",
-                         "PUSH24/T/digitsum-low/DigitSumLow")   # Lean sources stay byte-identical
+                         "PUSH24/T/digitsum-low/DigitSumLow", "PUSH24/E/edge/Edge")   # Lean sources stay byte-identical
 
 
 def is_binary(path: Path) -> bool:

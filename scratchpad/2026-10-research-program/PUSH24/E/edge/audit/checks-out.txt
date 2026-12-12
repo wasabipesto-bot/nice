@@ -1,0 +1,36 @@
+== I_b sizes for small bases (his definition)
+2 2 1
+3 3 0
+4 4 1
+5 0 2
+6 1 0
+7 2 7
+8 3 7
+9 4 12
+10 0 53
+11 1 0
+12 2 186
+13 3 212
+14 4 405
+15 0 2006
+16 1 0
+sum residues mod 5: [0, 2, 3, 4]
+E1 j=1 rho=1 sigma=1: lam=22018 kap=105 T=22123 e=2 positions [44036,44139] (104) e=3 [44036,66262] (22227); #E <= b^(lam-sigma)
+   s=lam: T=44141, m=66159, 2s+lam+kap=66159 <= m: True, e=2 positions [66054,132211], 3m<=b: True
+E1 j=2 rho=2 sigma=1: lam=43632 kap=209 T=43841 e=2 positions [87264,87471] (208) e=3 [87264,131312] (44049); #E <= b^(lam-sigma)
+   s=lam: T=87473, m=131105, 2s+lam+kap=131105 <= m: True, e=2 positions [130896,261999], 3m<=b: True
+E1 j=10 rho=1 sigma=2: lam=168468 kap=807 T=169275 e=2 positions [336936,337741] (806) e=3 [336936,507016] (170081); #E <= b^(lam-sigma)
+   s=lam: T=337743, m=506211, 2s+lam+kap=506211 <= m: True, e=2 positions [505404,1011613], 3m<=b: True
+LLN b=2^100 t=2: threshold/b = 1.776e-15, 3/t^2 = 0.75
+LLN b=2^100 t=10: threshold/b = 8.882e-15, 3/t^2 = 0.03
+  almost_all_lower: eps >= 6.438e-23; at eps=0.001 fraction bound 12/(eps^2 b) = 9.466e-24
+LLN b=2^200 t=2: threshold/b = 1.578e-30, 3/t^2 = 0.75
+LLN b=2^200 t=10: threshold/b = 7.889e-30, 3/t^2 = 0.03
+  almost_all_lower: eps >= 2.011e-52; at eps=0.001 fraction bound 12/(eps^2 b) = 7.468e-54
+LLN b=2^1000 t=2: threshold/b = 6.110e-151, 3/t^2 = 0.75
+LLN b=2^1000 t=10: threshold/b = 3.055e-150, 3/t^2 = 0.03
+  almost_all_lower: eps >= 7.481e-292; at eps=0.001 fraction bound 12/(eps^2 b) = 1.120e-294
+1-1/e = 0.6321205588285577  0.6405 - (1-1/e) = 0.008379441171442292
+numericsT at the edge: 0.6405279407119622
+KL 208 lamL 3393398 kapL 16277 3lamL+kapL+2 <= LL: True
+lamT at 2^100: 168468 = 1668*101: 168468

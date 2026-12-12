@@ -1,0 +1,35 @@
+# base 9; chunk 5 digits; classes with at most 5000000 roots; hist=False
+# columns: L w2 w3 w roots | k feas_brute feas_closed | knice first | model: naive, lead-corrected | ratios
+L=1 w2=1 w3=1 w=2 roots=2
+L=1 w2=2 w3=2 w=4 roots=2
+L=1 w2=2 w3=3 w=5 roots=4
+L=2 w2=3 w3=4 w=7 roots=10
+L=2 w2=3 w3=5 w=8 roots=8
+L=2 w2=4 w3=5 w=9 roots=12 | k=1 feas_brute=True feas_closed=True | knice=0 first=None
+L=2 w2=4 w3=6 w=10 roots=42
+L=3 w2=5 w3=7 w=12 roots=88
+L=3 w2=5 w3=8 w=13 roots=74
+L=3 w2=6 w3=8 w=14 roots=108
+L=3 w2=6 w3=9 w=15 roots=378
+L=4 w2=7 w3=10 w=17 roots=788
+L=4 w2=7 w3=11 w=18 roots=670 | k=2 feas_brute=True feas_closed=True | knice=0 first=None
+L=4 w2=8 w3=11 w=19 roots=968
+L=4 w2=8 w3=12 w=20 roots=3406
+L=5 w2=9 w3=13 w=22 roots=7087
+L=5 w2=9 w3=14 w=23 roots=6035
+L=5 w2=10 w3=14 w=24 roots=8705
+L=5 w2=10 w3=15 w=25 roots=30661
+L=6 w2=11 w3=16 w=27 roots=63778 | k=3 feas_brute=True feas_closed=True | knice=7 first=72150
+L=6 w2=11 w3=17 w=28 roots=54320
+L=6 w2=12 w3=17 w=29 roots=78344
+L=6 w2=12 w3=18 w=30 roots=275950
+L=7 w2=13 w3=19 w=32 roots=574001
+L=7 w2=13 w3=20 w=33 roots=488881
+L=7 w2=14 w3=20 w=34 roots=705089
+L=7 w2=14 w3=21 w=35 roots=2483557
+L=8 w2=15 w3=23 w=38 roots=4399930
+# summary of classes with b | w:  k w roots feas_brute feas_closed knice first
+#   1 9 12 True True 0 None
+#   2 18 670 True True 0 None
+#   3 27 63778 True True 7 72150
+# done in 0.1 s

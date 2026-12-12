@@ -5,6 +5,56 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## EDGE.1 The uniform-digit model for the middle digits as theorems: joint equidistribution (E1), the law of large numbers for the number of distinct digits over I_b, θ = 0.6405, conditional uniformity (E3), proved in Lean 4 and audited (2026-12-12 02:24–04:58 UTC; ivory, eventeo; `PUSH24/E/`)
+
+- **What** (in the audit's words, `PUSH24/E/edge/AUDIT.md` §4; b ≥ 2^100 throughout, ℓ = ⌊log₂ b⌋, "digit t of x"
+  = ⌊x/bᵗ⌋ mod b, zero-padded). Package `edge` (library `Edge`, 2,877 lines in eleven modules) on `conj6`,
+  `weyl-top`, `digitsum-crude` and the conjectures repository pinned at `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`:
+  - **`E1`, `card_excE_le`:** for all j, ρ, σ put κ = 26(3j + ρ) + 1, λ = (161j + 53ρ + σ + 3)(ℓ + 1); an explicit
+    set excE of residues mod b^λ, depending only on (b, j, ρ, σ), has #excE·b^σ ≤ b^λ; for all s, T, n₀ with
+    s + λ + κ ≤ T and n₀ mod b^λ ∉ excE, every set J of at most j positions (e, t) with e ∈ {2, 3}, s + 2λ ≤ t,
+    t + κ + 2 ≤ e(s + T), t + 1 ≤ b (GAP 3: this exact range, digits zero-padded), and every v < b on J:
+    |#{x < b^T : digit t of (n₀ + x·bˢ)^e = v(e, t) on J} − b^T/b^#J| ≤ 2b^T/b^(#J+ρ). s ≥ λ is not assumed;
+    `E1_block` is the block form.
+  - **`LLN`:** for b mod 5 ≠ 1 and every real t > 0, #{n ∈ I_b : |D(n) − (1 − 1/e)b| > t√b + 4000(ℓ + 1)²} ≤
+    (3/t²)·#I_b, with I_b = `Niceness.I b` and D = `Niceness.distinctLetters b` imported from the conjectures
+    repository. **`almost_all_lower`:** for b mod 5 ≠ 1, ε > 0 **and 8000(ℓ + 1)² ≤ εb** (GAP 1),
+    #{n ∈ I_b : D(n) < (1 − 1/e − ε)b} ≤ 12/(ε²b)·#I_b. Behind them, on every fibre: `fibre_lln`, `fibre_var`.
+  - **θ:** `theta_I`: for every b ≥ 2^100 with b mod 5 ≠ 1 some n ∈ I_b has D(n) ≥ 0.6405·b. `theta_holds` and
+    `conj6_theta` say "there is some B" (GAP 2: 2^100 is the proof's witness there); `conj6_theta` assumes the
+    conjectures' `Admissible` (b mod 5 ≠ 1 and b mod 4 ≠ 3) and is literally the body of `Niceness.conj6` with
+    θ = 6405/10000 (it implies `Niceness.conj6`; that corollary is not stated in the package). This improves the
+    constant 633/1000 of `Conj6.conj6_holds`; the method's limit is 0.64053.
+  - **`E3`:** with E1's position conditions, λ ≤ s and s + λ + κ ≤ T, for S a union of whole blocks
+    [H·b^(s+T), (H + 1)·b^(s+T)) filtered by any event in (⌊n/b^(s+T)⌋, n mod bˢ):
+    |#{n ∈ S : pattern v on J} − #S/b^#J| ≤ 2#S/b^(#J+ρ) + #{n ∈ S : n mod b^λ ∈ excE} (content only when σ > #J).
+  - Not in the package: the central limit theorem (the paper proof reduces it to the uniform model, not proved),
+    and the counts of values occurring exactly r ≥ 1 times.
+- **Paper proof and check.** `PUSH24/E/PROOF.md` (a prover, 02:24–02:40 UTC; `check.py` exit 0, probes):
+  E1 with j up to about b/(10⁴·log₂ b), factorial moments, the law of large numbers, E3. Independent check
+  `PUSH24/E/CHECK.md` (02:33–02:55 UTC, experiments `PUSH24/E/check2/`): all three sound, no ERROR, two GAPs with
+  repairs (lemmas of the conjecture-6 design used outside their stated setting, which their proofs allow; the
+  variance step needs Efron–Stein, 3/t² for 2/t²).
+- **How.** Design `PUSH24/E/BLUEPRINT-E.md` (one Fable designer, from 03:00, back 04:05 UTC; check script
+  509,834 checks, 0 failed; E1 and the fibre law already compiled in a scratch package). Departures from the paper
+  proof, each proved in the design: the middle starts at s + 2λ (no gcd, λ a quarter of the paper's); moments from
+  one Bonferroni inequality for products (gives every binomial moment of the missing-value count, not the counts
+  of values occurring r ≥ 1 times); the variance by μ₂ ≤ μ² instead of Efron–Stein; roots through I_b's
+  order-convexity, not the four shapes; θ from the moment lemma with K = j = 10; E1 for every fibre. Assembly E-M0
+  (04:05–04:16; 39 proved, 18 `sorry`); legs on eventeo: EA = M1 `Roots` (to 04:28) then M4 `LLN` (to 04:52), EB =
+  M2 `Theta`, M3 `E3`, `binom_moment`, `E1_block` (04:18–04:37).
+- **Audit** (a fresh Opus agent, build 04:54–04:56, report 04:58 UTC; `PUSH24/E/edge/AUDIT.md`, evidence `audit/`):
+  rebuild from the mirror (sha256 of all 17 tracked files equal to the integration head `2edca0a`; pinned clone
+  clean, dependencies untouched), exit 0, 18,330 jobs, no `sorry`; 29 `#print axioms` lines and 17 more of its own,
+  standard axioms only; `decide` not used; one auto-generated equation lemma `Niceness.len.eq_1` (states the
+  imported definition); E1 instantiated in Lean at every b ≥ 2^100 (j = ρ = σ = 1, a residue outside excE produced
+  from `card_excE_le`); I_b non-empty (`card_I_ge`); b = 2^100 + 1 satisfies every hypothesis of `LLN` and
+  `theta_I`. **Every claimed theorem proved; no ERROR; three GAPs of wording** (above).
+- **Verdict.** The uniform-digit model for the middle digits of roots holds as theorems for b ≥ 2^100: joint
+  equidistribution outside an explicit exceptional set of low parts, the law of large numbers for the number of
+  distinct digits over the conjectures' I_b, and conditional uniformity on whole blocks; and the existence form of
+  conjecture 6 with θ = 0.6405 for every b ≥ 2^100 with b mod 5 ≠ 1.
+
 ## LOW.1 Lower base thresholds for the digit-sum theorem in three stages, proved in Lean 4 and audited: ln b ≥ 27.64, 163.96, 824.24 for d = 2, 3, 4 at k = 4, against 151.38, 946.23, 5650.73 (2026-12-12 02:12–04:15 UTC; eventeo; `PUSH24/T/digitsum-low/`)
 
 - **What** (in the audit's words, `PUSH24/T/digitsum-low/AUDIT.md` §4). Package `digitsum-low` (libraries

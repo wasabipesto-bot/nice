@@ -1,0 +1,4 @@
+bases [12000,40002) counts {'walls': 1096474, 'S1': 7675318, 'S2': 7675318, 'P': 4768630, 'C_small': 291282, 'C_large': 805192, 'NEGtests': 406090}
+failures {'S1': 0, 'S2': 0, 'P': 0, 'C_small': 0, 'C_large': 226856, 'NEGfail': 202508, 'Ebound': 0, 'Gbound': 0, 'star': 0}  (C_large and NEGfail are not lemma failures: outside Lemma E's hypothesis / wrong step)
+examples []
+time 211.6s

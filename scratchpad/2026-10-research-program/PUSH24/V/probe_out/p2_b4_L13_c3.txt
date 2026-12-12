@@ -1,0 +1,16 @@
+# base 4 L=13 class 3: roots [42275936,67108864) = 24832928, w2=26 w3=39 w=65, distinct vectors 11239 (38.0 s)
+# empirical mean per digit: 17.234 16.361 16.015 15.389 | w/b = 16.250
+# empirical sd per digit:   4.210 3.506 3.520 3.559 | multinomial sd = 3.491
+# (1) lattice points with naive E >= 20 in the box of radius 26: checked 5720, not attained 0
+# (2) |chi(theta)| against |mu_theta|^w
+#     dual point J=0: |chi|=1.000000  predicted by the congruence 1.000000  |mu|^w=1.00e+00
+#     dual point J=1: |chi|=0.577350  predicted by the congruence 0.577350  |mu|^w=7.35e-40
+#     dual point J=2: |chi|=0.577350  predicted by the congruence 0.577350  |mu|^w=7.35e-40
+#     sub-base q=2 (b=q^2), theta_c = s_q(c)/q: |chi|=0.000159  |mu|^w=0.00e+00  1/sqrt(roots)=2.01e-04
+#     random theta #0: |chi|=0.000265  |mu|^w=2.37e-50
+#     random theta #1: |chi|=0.000243  |mu|^w=4.21e-17
+#     random theta #2: |chi|=0.000220  |mu|^w=5.44e-24
+#     random theta #3: |chi|=0.000171  |mu|^w=1.07e-46
+#     random theta #4: |chi|=0.000232  |mu|^w=8.92e-35
+#     largest |chi| over 20 random theta: 0.000657   (1/sqrt(roots) = 2.01e-04)
+# done in 38.3 s

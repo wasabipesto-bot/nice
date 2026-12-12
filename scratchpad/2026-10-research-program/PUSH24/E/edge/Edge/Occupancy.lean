@@ -3,7 +3,7 @@ import Edge.Bonf
 
 /-! # Edge.Occupancy: the moment lemma and the law of large numbers on a fibre (BLUEPRINT-E §1.4, §5.7)
 
-Proved (scratch `Try2`, `Try3`, `Try4`, `Try8`, `Final`) except `binom_moment` (`sorry`, M3). -/
+Proved (scratch `Try2`, `Try3`, `Try4`, `Try8`, `Final`) and `binom_moment` (M3, runner EB). -/
 
 set_option linter.unusedVariables false
 
@@ -208,7 +208,43 @@ theorem binom_moment {b j ρ σ s T n₀ : ℕ} (hb : 2 ^ 100 ≤ b) (hρ : 1 �
     |∑ x ∈ range (b ^ T), ((missing b G (n₀ + x * b ^ s)).choose q : ℝ)
         - (b : ℝ) ^ T * (b.choose q : ℝ) * (1 - (q : ℝ) / b) ^ G.card|
       ≤ (b : ℝ) ^ T * (b.choose q : ℝ) * (2 / (b : ℝ) ^ ρ * (1 + (q : ℝ) / b) ^ G.card
-          + 3 * (G.card.choose K : ℝ) * ((q : ℝ) / b) ^ K) := sorry
+          + 3 * (G.card.choose K : ℝ) * ((q : ℝ) / b) ^ K) := by
+  classical
+  have hcount : ∀ x, ((missing b G (n₀ + x * b ^ s)).choose q : ℝ)
+      = ∑ U ∈ (range b).powersetCard q,
+          (if ∀ p ∈ G, dg b p (n₀ + x * b ^ s) ∉ U then (1 : ℝ) else 0) := by
+    intro x
+    unfold missing
+    rw [Conj6.powersetCard_filter_card, card_filter, Nat.cast_sum]
+    refine sum_congr rfl (fun U _ => ?_)
+    have hiff : (∀ v ∈ U, ∀ p ∈ G, dg b p (n₀ + x * b ^ s) ≠ v)
+        ↔ (∀ p ∈ G, dg b p (n₀ + x * b ^ s) ∉ U) :=
+      ⟨fun h p hp hU => h _ hU p hp rfl, fun h v hv p hp e => h p hp (e ▸ hv)⟩
+    by_cases h : ∀ p ∈ G, dg b p (n₀ + x * b ^ s) ∉ U
+    · rw [if_pos (hiff.2 h), if_pos h, Nat.cast_one]
+    · rw [if_neg (fun h2 => h (hiff.1 h2)), if_neg h, Nat.cast_zero]
+  have hsum : ∑ x ∈ range (b ^ T), ((missing b G (n₀ + x * b ^ s)).choose q : ℝ)
+      = ∑ U ∈ (range b).powersetCard q,
+          (((range (b ^ T)).filter (fun x => ∀ p ∈ G, dg b p (n₀ + x * b ^ s) ∉ U)).card : ℝ) := by
+    rw [sum_congr rfl (fun x _ => hcount x), sum_comm]
+    refine sum_congr rfl (fun U _ => ?_)
+    rw [card_filter, Nat.cast_sum]
+    refine sum_congr rfl (fun x _ => ?_)
+    split_ifs <;> simp
+  have hmodel : (b : ℝ) ^ T * (b.choose q : ℝ) * (1 - (q : ℝ) / b) ^ G.card
+      = ∑ U ∈ (range b).powersetCard q, (b : ℝ) ^ T * (1 - (q : ℝ) / b) ^ G.card := by
+    rw [sum_const, card_powersetCard, card_range, nsmul_eq_mul]; ring
+  have herr : (b : ℝ) ^ T * (b.choose q : ℝ) * (2 / (b : ℝ) ^ ρ * (1 + (q : ℝ) / b) ^ G.card
+          + 3 * (G.card.choose K : ℝ) * ((q : ℝ) / b) ^ K)
+      = ∑ U ∈ (range b).powersetCard q, (b : ℝ) ^ T * (2 / (b : ℝ) ^ ρ * (1 + (q : ℝ) / b) ^ G.card
+          + 3 * (G.card.choose K : ℝ) * ((q : ℝ) / b) ^ K) := by
+    rw [sum_const, card_powersetCard, card_range, nsmul_eq_mul]; ring
+  rw [hsum, hmodel, herr, ← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun U hU => ?_)
+  obtain ⟨hUs, hUc⟩ := mem_powersetCard.1 hU
+  have h := count_avoid hb hρ hG hUs hK
+  rw [hUc] at h
+  exact h
 
 theorem one_add_pow_le {b g q : ℕ} (hb : 2 ≤ b) (hg : g ≤ b) (hq : q ≤ 2) :
     (1 + (q : ℝ) / b) ^ g ≤ 9 := by

@@ -1,0 +1,67 @@
+# base 4; chunk 8 digits; classes with at most 20000000 roots; hist=True
+# columns: L w2 w3 w roots | k feas_brute feas_closed | knice first | model: naive, lead-corrected | ratios
+L=1 w2=1 w3=1 w=2 roots=1 | congruence_ok=True lattice_det_by_residue=[None, None, None] (predicted 3) | TV_naive=0.8125 distinct_vectors=1 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=1 w2=2 w3=2 w=4 roots=1 | k=1 feas_brute=True feas_closed=True | knice=0 first=None | congruence_ok=True lattice_det_by_residue=[None, None, None] (predicted 3) | centre: observed=0 naive=0.281 lead=0.250 ratio_naive=0.000 ratio_lead=0.000 | TV_naive=0.8594 distinct_vectors=1 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=1 w2=2 w3=3 w=5 roots=1 | congruence_ok=True lattice_det_by_residue=[None, None, None] (predicted 3) | TV_naive=0.9121 distinct_vectors=1 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=2 w2=3 w3=4 w=7 roots=3 | congruence_ok=True lattice_det_by_residue=[0, None, None] (predicted 3) | TV_naive=0.9090 distinct_vectors=3 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=2 w2=3 w3=5 w=8 roots=1 | k=2 feas_brute=False feas_closed=True | knice=0 first=None | congruence_ok=True lattice_det_by_residue=[None, None, None] (predicted 3) | centre: observed=0 naive=0.000 lead=0.000 | TV_naive=0.9923 distinct_vectors=1 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=2 w2=4 w3=5 w=9 roots=3 | congruence_ok=True lattice_det_by_residue=[0, None, None] (predicted 3) | TV_naive=0.9591 distinct_vectors=3 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=2 w2=4 w3=6 w=10 roots=5 | congruence_ok=True lattice_det_by_residue=[9, None, None] (predicted 3) | TV_naive=0.8810 distinct_vectors=5 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=3 w2=5 w3=7 w=12 roots=10 | k=3 feas_brute=True feas_closed=True | knice=1 first=23 | congruence_ok=True lattice_det_by_residue=[9, None, 6] (predicted 3) | centre: observed=1 naive=0.397 lead=0.385 ratio_naive=2.522 ratio_lead=2.601 | TV_naive=0.8859 distinct_vectors=9 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=3 w2=5 w3=8 w=13 roots=6 | congruence_ok=True lattice_det_by_residue=[3, None, 0] (predicted 3) | TV_naive=0.9309 distinct_vectors=6 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=3 w2=6 w3=8 w=14 roots=9 | congruence_ok=True lattice_det_by_residue=[3, None, 0] (predicted 3) | TV_naive=0.9625 distinct_vectors=8 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=3 w2=6 w3=9 w=15 roots=23 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.8047 distinct_vectors=22 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=4 w2=7 w3=10 w=17 roots=38 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.8148 distinct_vectors=31 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=4 w2=7 w3=11 w=18 roots=26 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.8321 distinct_vectors=25 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=4 w2=8 w3=11 w=19 roots=34 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.8547 distinct_vectors=29 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=4 w2=8 w3=12 w=20 roots=94 | k=5 feas_brute=True feas_closed=True | knice=4 first=170 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=4 naive=2.017 lead=1.981 ratio_naive=1.983 ratio_lead=2.019 | TV_naive=0.6551 distinct_vectors=74 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=5 w2=9 w3=13 w=22 roots=151 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.6093 distinct_vectors=110 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=5 w2=9 w3=14 w=23 roots=105 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.6095 distinct_vectors=93 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=5 w2=10 w3=14 w=24 roots=134 | k=6 feas_brute=True feas_closed=True | knice=1 first=633 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=1 naive=2.215 lead=2.183 ratio_naive=0.452 ratio_lead=0.458 | TV_naive=0.6475 distinct_vectors=102 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=5 w2=10 w3=15 w=25 roots=378 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.4588 distinct_vectors=217 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=6 w2=11 w3=16 w=27 roots=602 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.4530 distinct_vectors=296 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=6 w2=11 w3=17 w=28 roots=422 | k=7 feas_brute=True feas_closed=True | knice=4 first=1734 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=4 naive=5.528 lead=5.460 ratio_naive=0.724 ratio_lead=0.733 | TV_naive=0.4679 distinct_vectors=250 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=6 w2=12 w3=17 w=29 roots=533 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.4651 distinct_vectors=289 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=6 w2=12 w3=18 w=30 roots=1515 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.3049 distinct_vectors=515 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=7 w2=13 w3=19 w=32 roots=2406 | k=8 feas_brute=True feas_closed=True | knice=22 first=4323 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=22 naive=25.971 lead=25.692 ratio_naive=0.847 ratio_lead=0.856 | TV_naive=0.3441 distinct_vectors=657 | support: lattice_points_with_E>=20 checked=5 missing=0 worst_z=2.98
+L=7 w2=13 w3=20 w=33 roots=1690 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.3313 distinct_vectors=565 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=7 w2=14 w3=20 w=34 roots=2130 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.3435 distinct_vectors=651 | support: lattice_points_with_E>=20 checked=0 missing=0 worst_z=0.00
+L=7 w2=14 w3=21 w=35 roots=6062 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2316 distinct_vectors=1015 | support: lattice_points_with_E>=20 checked=70 missing=0 worst_z=3.39
+L=8 w2=15 w3=22 w=37 roots=9624 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2806 distinct_vectors=1257 | support: lattice_points_with_E>=20 checked=137 missing=0 worst_z=4.57
+L=8 w2=15 w3=23 w=38 roots=6760 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2370 distinct_vectors=1142 | support: lattice_points_with_E>=20 checked=82 missing=0 worst_z=3.33
+L=8 w2=16 w3=23 w=39 roots=8518 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2823 distinct_vectors=1240 | support: lattice_points_with_E>=20 checked=105 missing=0 worst_z=4.45
+L=8 w2=16 w3=24 w=40 roots=24250 | k=10 feas_brute=True feas_closed=True | knice=176 first=41418 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=176 naive=188.775 lead=187.161 ratio_naive=0.932 ratio_lead=0.940 | TV_naive=0.1748 distinct_vectors=1798 | support: lattice_points_with_E>=20 checked=347 missing=0 worst_z=8.02
+L=9 w2=17 w3=25 w=42 roots=38496 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2456 distinct_vectors=2125 | support: lattice_points_with_E>=20 checked=509 missing=0 worst_z=13.42
+L=9 w2=17 w3=26 w=43 roots=27040 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.1905 distinct_vectors=1965 | support: lattice_points_with_E>=20 checked=378 missing=0 worst_z=9.65
+L=9 w2=18 w3=26 w=44 roots=34069 | k=11 feas_brute=True feas_closed=True | knice=185 first=131661 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=185 naive=230.533 lead=228.746 ratio_naive=0.802 ratio_lead=0.809 | TV_naive=0.2463 distinct_vectors=2093 | support: lattice_points_with_E>=20 checked=450 missing=0 worst_z=11.65
+L=9 w2=18 w3=27 w=45 roots=97003 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.1501 distinct_vectors=2850 | support: lattice_points_with_E>=20 checked=862 missing=0 worst_z=15.77
+L=10 w2=19 w3=28 w=47 roots=153984 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2249 distinct_vectors=3314 | support: lattice_points_with_E>=20 checked=1073 missing=0 worst_z=26.74
+L=10 w2=19 w3=29 w=48 roots=108160 | k=12 feas_brute=True feas_closed=True | knice=598 first=417035 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=598 naive=643.834 lead=639.268 ratio_naive=0.929 ratio_lead=0.935 | TV_naive=0.1636 distinct_vectors=3122 | support: lattice_points_with_E>=20 checked=917 missing=0 worst_z=19.08
+L=10 w2=20 w3=29 w=49 roots=136274 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2274 distinct_vectors=3279 | support: lattice_points_with_E>=20 checked=1046 missing=0 worst_z=23.71
+L=10 w2=20 w3=30 w=50 roots=388014 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.1378 distinct_vectors=4289 | support: lattice_points_with_E>=20 checked=1585 missing=0 worst_z=32.73
+L=11 w2=21 w3=31 w=52 roots=615935 | k=13 feas_brute=True feas_closed=True | knice=2604 first=1049585 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=2604 naive=3258.158 lead=3236.863 ratio_naive=0.799 ratio_lead=0.804 | TV_naive=0.2113 distinct_vectors=4860 | support: lattice_points_with_E>=20 checked=1922 missing=0 worst_z=50.88
+L=11 w2=21 w3=32 w=53 roots=432641 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.1510 distinct_vectors=4633 | support: lattice_points_with_E>=20 checked=1729 missing=0 worst_z=36.70
+L=11 w2=22 w3=32 w=54 roots=545094 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2155 distinct_vectors=4823 | support: lattice_points_with_E>=20 checked=1900 missing=2 worst_z=46.48
+L=11 w2=22 w3=33 w=55 roots=1552058 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.1293 distinct_vectors=6119 | support: lattice_points_with_E>=20 checked=2580 missing=0 worst_z=72.74
+L=12 w2=23 w3=34 w=57 roots=2463739 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2022 distinct_vectors=6829 | support: lattice_points_with_E>=20 checked=3037 missing=1 worst_z=116.87
+L=12 w2=23 w3=35 w=58 roots=1730565 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.1422 distinct_vectors=6563 | support: lattice_points_with_E>=20 checked=2871 missing=3 worst_z=69.75
+L=12 w2=24 w3=35 w=59 roots=2180376 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.2059 distinct_vectors=6742 | support: lattice_points_with_E>=20 checked=3078 missing=2 worst_z=109.34
+L=12 w2=24 w3=36 w=60 roots=6208232 | k=15 feas_brute=True feas_closed=True | knice=23235 first=10569762 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=23235 naive=26581.221 lead=26431.045 ratio_naive=0.874 ratio_lead=0.879 | TV_naive=0.1237 distinct_vectors=8442 | support: lattice_points_with_E>=20 checked=3932 missing=0 worst_z=140.49
+L=13 w2=25 w3=37 w=62 roots=9854955 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.1944 distinct_vectors=9254 | support: lattice_points_with_E>=20 checked=4560 missing=0 worst_z=226.37
+L=13 w2=25 w3=38 w=63 roots=6922261 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | TV_naive=0.1357 distinct_vectors=8940 | support: lattice_points_with_E>=20 checked=4366 missing=1 worst_z=143.47
+L=13 w2=26 w3=38 w=64 roots=8721504 | k=16 feas_brute=True feas_closed=True | knice=28707 first=33560211 | congruence_ok=True lattice_det_by_residue=[3, None, 3] (predicted 3) | centre: observed=28707 naive=33940.674 lead=33761.093 ratio_naive=0.846 ratio_lead=0.850 | TV_naive=0.1984 distinct_vectors=9179 | support: lattice_points_with_E>=20 checked=4640 missing=8 worst_z=205.01
+# summary of classes with b | w:  k w roots feas_brute feas_closed knice first
+#   1 4 1 True True 0 None
+#   2 8 1 False True 0 None
+#   3 12 10 True True 1 23
+#   5 20 94 True True 4 170
+#   6 24 134 True True 1 633
+#   7 28 422 True True 4 1734
+#   8 32 2406 True True 22 4323
+#   10 40 24250 True True 176 41418
+#   11 44 34069 True True 185 131661
+#   12 48 108160 True True 598 417035
+#   13 52 615935 True True 2604 1049585
+#   15 60 6208232 True True 23235 10569762
+#   16 64 8721504 True True 28707 33560211
+# done in 62.0 s

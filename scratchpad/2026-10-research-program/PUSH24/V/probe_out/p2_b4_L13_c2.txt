@@ -1,0 +1,32 @@
+# base 4 L=13 class 2: roots [33554432,42275936) = 8721504, w2=26 w3=38 w=64, distinct vectors 9179 (12.0 s)
+# empirical mean per digit: 17.329 16.684 15.381 14.606 | w/b = 16.000
+# empirical sd per digit:   4.253 3.445 3.419 3.419 | multinomial sd = 3.464
+# (1) lattice points with naive E >= 20 in the box of radius 26: checked 4640, not attained 8
+#     missing (10, 7, 22, 25) naive E=20.4 z-scores (empirical): -1.7 -2.8 +1.9 +3.0
+#     missing (10, 9, 28, 17) naive E=22.8 z-scores (empirical): -1.7 -2.2 +3.7 +0.7
+#     missing (11, 7, 19, 27) naive E=24.4 z-scores (empirical): -1.5 -2.8 +1.1 +3.6
+#     missing (12, 8, 29, 15) naive E=29.1 z-scores (empirical): -1.3 -2.5 +4.0 +0.1
+#     missing (13, 6, 18, 27) naive E=20.8 z-scores (empirical): -1.0 -3.1 +0.8 +3.6
+#     missing (13, 8, 15, 28) naive E=32.5 z-scores (empirical): -1.0 -2.5 -0.1 +3.9
+#     missing (16, 6, 16, 26) naive E=25.6 z-scores (empirical): -0.3 -3.1 +0.2 +3.3
+#     missing (22, 5, 14, 23) naive E=21.4 z-scores (empirical): +1.1 -3.4 -0.4 +2.5
+# (2) |chi(theta)| against |mu_theta|^w
+#     dual point J=0: |chi|=1.000000  predicted by the congruence 1.000000  |mu|^w=1.00e+00
+#     dual point J=1: |chi|=0.577350  predicted by the congruence 0.577350  |mu|^w=2.94e-39
+#     dual point J=2: |chi|=0.577350  predicted by the congruence 0.577350  |mu|^w=2.94e-39
+#     sub-base q=2 (b=q^2), theta_c = s_q(c)/q: |chi|=0.000083  |mu|^w=0.00e+00  1/sqrt(roots)=3.39e-04
+#     random theta #0: |chi|=0.000837  |mu|^w=1.38e-49
+#     random theta #1: |chi|=0.000311  |mu|^w=7.51e-17
+#     random theta #2: |chi|=0.000280  |mu|^w=1.24e-23
+#     random theta #3: |chi|=0.000120  |mu|^w=5.45e-46
+#     random theta #4: |chi|=0.000261  |mu|^w=2.98e-34
+#     largest |chi| over 20 random theta: 0.001229   (1/sqrt(roots) = 3.39e-04)
+# (3) #{n : sum_c (N_c - k)^2 <= Delta^2} against roots * P(multinomial in the ball)
+#     Delta^2=0: observed 28707, model 16970.3, ratio 1.692
+#     Delta^2=2: observed 150400, model 208635.3, ratio 0.721
+#     Delta^2=4: observed 230117, model 298830.6, ratio 0.770
+#     Delta^2=6: observed 595112, model 638315.6, ratio 0.932
+#     Delta^2=10: observed 960942, model 1098687.4, ratio 0.875
+#     Delta^2=16: observed 1462188, model 1787643.0, ratio 0.818
+#     Delta^2=24: observed 2499448, model 2766522.6, ratio 0.903
+# done in 12.2 s

@@ -1,0 +1,22 @@
+# base 3 L=17 class 2: roots [74559108,89540788) = 14981680, w2=34 w3=50 w=84, distinct vectors 792 (20.3 s)
+# empirical mean per digit: 29.015 27.997 26.988 | w/b = 28.000
+# empirical sd per digit:   5.128 4.398 4.478 | multinomial sd = 4.320
+# (1) lattice points with naive E >= 20 in the box of radius 193: checked 472, not attained 0
+# (2) |chi(theta)| against |mu_theta|^w
+#     dual point J=0: |chi|=1.000000  predicted by the congruence 1.000000  |mu|^w=1.00e+00
+#     dual point J=1: |chi|=1.000000  predicted by the congruence 1.000000  |mu|^w=8.35e-41
+#     random theta #0: |chi|=0.000052  |mu|^w=2.57e-55
+#     random theta #1: |chi|=0.000427  |mu|^w=1.54e-04
+#     random theta #2: |chi|=0.000439  |mu|^w=2.64e-34
+#     random theta #3: |chi|=0.000241  |mu|^w=2.23e-22
+#     random theta #4: |chi|=0.000337  |mu|^w=6.00e-58
+#     largest |chi| over 20 random theta: 0.005670   (1/sqrt(roots) = 2.58e-04)
+# (3) #{n : sum_c (N_c - k)^2 <= Delta^2} against roots * P(multinomial in the ball)
+#     Delta^2=0: observed 260928, model 146331.1, ratio 1.783
+#     Delta^2=2: observed 769065, model 994042.3, ratio 0.774
+#     Delta^2=4: observed 769065, model 994042.3, ratio 0.774
+#     Delta^2=6: observed 1238511, model 1784265.0, ratio 0.694
+#     Delta^2=10: observed 2614977, model 2547205.0, ratio 1.027
+#     Delta^2=16: observed 3448666, model 3920327.4, ratio 0.880
+#     Delta^2=24: observed 4914398, model 5135936.1, ratio 0.957
+# done in 20.3 s

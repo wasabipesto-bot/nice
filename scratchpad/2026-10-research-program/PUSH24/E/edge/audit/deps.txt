@@ -1,0 +1,31 @@
+conj6 newer-than-start: 0
+weyl-top newer-than-start: 0
+digitsum-crude newer-than-start: 0
+conj6/.lake/packages/niceness-conjectures newer-than-start: 0
+digitsum-crude/.lake/packages/mathlib newer-than-start: 0
+conj6 HEAD be3ca577459baacbb3d9f15b3329e77fba70809e status-lines 0
+weyl-top HEAD 4b8af129fc8c9b03888e950a851db269cc6e8e18 status-lines 0
+digitsum-crude HEAD f92b3c0dd5cdabb47906833655e8ca3e6175a18f status-lines 0
+conj6/.lake/packages/niceness-conjectures HEAD 7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c status-lines 0
+digitsum-crude/.lake/packages/mathlib HEAD fc4f59e577feb1a4956671bc04ac18aaaf8cd842 status-lines 0
+edge HEAD 2edca0a63c923f95b95a4bc7fcfedc3cb223e1cb status-lines 0
+origin	https://github.com/danstoyell/nice_numbers_research (fetch) [tree:0]
+
+IDENTICAL
+84cd6e8c4a13d19f68e8ef0d07941cf975ff9698e1a0c38ac45116b0ff1b095d  .gitignore
+7b4042a72521173071e79020b727ded1769b788c55727bae5ce3f857efe61930  Check.lean
+155530cce2f7bac4478f5ee12488b9b602b49ac96cd4418701d50265dba5cb70  Edge.lean
+1221430e5f928641eb51b6114db3674c2f708c2a462d1ca35f2b72adcafac88b  Edge/Arith.lean
+492d9a3ec55a2698a6ad4a8d7a2d7cfb2ac44702bbd47bdfeba16c9e3f292994  Edge/Bonf.lean
+62d7d2453c33959b706c0c4b7ed3e7a569e87eb1c162fa2627a08bfce8e962e1  Edge/Defs.lean
+d87ad7e0185a5bb604b84734ccf9d4b5d871daf1d5dadf8a4b5c9d5963cbf2cc  Edge/E3.lean
+b4ace70ad3ece4beee2b35bbe4140c996c4a462d6dcb352c9f79bf87cae3c972  Edge/EquiK.lean
+4f7ffc9250a74e978d2116007878268d54200f605621e70d3cc00fe51db90bb8  Edge/LLN.lean
+d5a520657cc885c0db636e68844e6d2e9003a554433bbe93f8f85d23a6f31153  Edge/Occupancy.lean
+191f01d6efda58b02c2ef0b907fc7e09fc7ee3f7b7de0b66f4741f47726d3a95  Edge/PhaseK.lean
+27982f684af4bc82cc4918ee7403f63930baf452549f49c263fe546d32aa438d  Edge/ResonanceK.lean
+9bbe9b0258fbb03798b61333b4868aa6f0fe51f53089bc916d7f2264c84584a4  Edge/Roots.lean
+dd595f2b599bec8ee8a8b0365563eca84c8a3d5c4c4889378d0304924509c2a0  Edge/Theta.lean
+287cdbc7fe5e2f59cc89d56dfcfab3ae1268a1f51caa19ef63cf15e26cdf4776  lake-manifest.json
+f9fcf296122e973878c278b027dc0cea5e0702b3721918ab8ddab318d45161b5  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain

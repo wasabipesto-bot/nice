@@ -18,7 +18,9 @@ checked by Lean; and (added 2026-12-12) conjectures 10 and 6 (existence form) ar
 statements (`LEAN610/conj10/`, `LEAN610/conj6/`), conjecture 6 from the base 2^100 on; and (added later on 2026-12-12)
 in Lean and audited, conjecture 10's statement for every even base with b mod 5 ≠ 1, a form of the extension to
 m blocks with a wider range (`PUSH24/L/ladder/`), and lower base thresholds for the digit-sum theorem
-(`PUSH24/T/digitsum-low/`); with a model-based framing remark on conjecture 2.** Conjecture 7 was also proved here, independently, on the same day; that section is
+(`PUSH24/T/digitsum-low/`); with a model-based framing remark on conjecture 2; and (added later still) the
+uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 for conjecture 6
+(`PUSH24/E/edge/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -28,13 +30,13 @@ All of this was produced by AI agents; each section says how it was checked.
 Five of the twelve are settled and none is disproved: conjectures 6 (existence form), 7 and 10 by proofs checked
 in Lean against the repository's own statements, conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7`
 is proved in Lean 4** (`LEAN7/pkg/`), **and so are `Niceness.conj10`** (`LEAN610/conj10/`) **and `Niceness.conj6`**
-(`LEAN610/conj6/`; both 2026-12-12); `conj8` and `conj9` are true as stated by the counts, which are not Lean
+(`LEAN610/conj6/`; both 2026-12-12; its body with θ = 0.6405 is `Edge.conj6_theta`, `PUSH24/E/edge/`); `conj8` and `conj9` are true as stated by the counts, which are not Lean
 proofs. The constructive form of conjecture 6 (`conj6constructive`) is untouched.
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
-| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is open |
+| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; θ = 0.6405 for the same bases by `Edge.theta_I`; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is open |
 | 10 | exact balance between the alphabet halves | **closed: proved in Lean 4** as `Conj10.conj10_holds : Niceness.conj10` (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), no `sorry`, standard axioms only; and in writing with c = 0.79 for every k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | the Lean proofs have the cruder constants; the written proof covers only powers of two and nothing below k = 36369; in Lean the statement also holds for every even b with b mod 5 ≠ 1 (`Ladder.conj10_even`) |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
@@ -129,6 +131,18 @@ trivially, and checked the definitions at base 10 inside Lean (69 ∈ I₁₀ wi
 6) (`LEAN610/conj6/AUDIT.md`). The main theorem is slightly stronger than the statement: it does not use
 b mod 4 ≠ 3.
 
+**In Lean, θ = 0.6405 (`PUSH24/E/edge/`, 2026-12-12).** `Edge.theta_I`: for every b ≥ 2^100 with b mod 5 ≠ 1 some
+n ∈ I_b has at least 0.6405·b distinct digit values among the digits of n² and n³, with I_b and the count of
+distinct digits the repository's own `Niceness.I` and `Niceness.distinctLetters`. This improves the constant
+633/1000 of `Conj6.conj6_holds`; the route's limit is 0.64053, and 0.6405·b lies above the typical value
+(1 − 1/e)·b ≈ 0.632·b given by the law of large numbers of the next section. `Edge.conj6_theta` is literally the
+body of `Niceness.conj6` with θ = 6405/10000: it says "there is some B" (the proof's witness is 2^100) and assumes
+`Admissible`, b mod 4 ≠ 3 included; it implies `Niceness.conj6`, but that corollary is not stated in the package.
+θ comes from the moment lemma of the next section (binomial moments of the number of missing digit values up to
+order 10), used from one side. The package (2,877 lines in eleven modules, on `LEAN610/conj6/`) has no `sorry`
+and uses the axioms `propext`, `Classical.choice`, `Quot.sound`; an agent that did not write it rebuilt it from the
+sources and read each statement against the imported definitions (`PUSH24/E/edge/AUDIT.md`).
+
 **Why standard exponential sums suffice.** The conjectures page's status note expects the proof to need equidistribution
 along orbits of b modulo q³. This route avoids rational roots altogether:
 
@@ -150,7 +164,7 @@ along orbits of b modulo q³. This route avoids rational roots altogether:
 
 **What the method gives and does not give.** θ can be pushed to any value below 0.2 + 0.8·P₄(0.8) = 0.6386 with
 the same proof (P₄ is the order-4 truncation of 1 − e^(−γ)); the heuristic mean of this family is
-0.2 + 0.8(1 − e^(−0.8)) = 0.6405. Prescribing more digits would give more (a probe at bases 49–85 with all but two
+0.2 + 0.8(1 − e^(−0.8)) = 0.6405, which the Lean package `edge` reaches by another route (above). Prescribing more digits would give more (a probe at bases 49–85 with all but two
 of the root's digits prescribed measured 0.659·b–0.663·b, and for gcd(b, 6) = 1 the greedy bound allows it), but
 the equidistribution argument needs the free part to be longer than the prescribed part, so that is not proved.
 The conjectures page calls such a root an exponentially rare digit event; we did not prove the rarity, only the existence.
@@ -191,6 +205,42 @@ could have falsified a step (126,812 exact exponential sums at bases 6–30; non
 search on 2026-12-06 found no prior work (`L7/2026-12-06.md`): the nearest results prescribe or forbid digits of one
 polynomial in a fixed base (Swaenepoel, squares with a positive proportion of preassigned digits; Maynard,
 polynomials with restricted digits).
+
+## The uniform-digit model for the middle digits, as theorems (`PUSH24/E/PROOF.md`, `PUSH24/E/edge/`)
+
+**Proved in Lean on 2026-12-12 and audited; proved on paper first, with an independent check.** Throughout
+b ≥ 2^100, ℓ = ⌊log₂ b⌋, and digit t of x means ⌊x/bᵗ⌋ mod b, read zero-padded. The search's odds and the edge
+model of conjecture 8 assume that, apart from a few digits at each end, the digits of n² and n³ behave like
+independent uniform digits. Three statements of that model are now theorems.
+
+- **Joint equidistribution (`Edge.E1`), in place of "the middle digits are independent and uniform".** For
+  j, ρ, σ ≥ 0 let κ = 26(3j + ρ) + 1 and λ = (161j + 53ρ + σ + 3)(ℓ + 1). An explicit set E of residues modulo b^λ,
+  depending only on (b, j, ρ, σ), has #E·b^σ ≤ b^λ; for all s, T, n₀ with s + λ + κ ≤ T and n₀ mod b^λ outside E,
+  every set J of at most j positions (e, t) with e ∈ {2, 3}, s + 2λ ≤ t, t + κ + 2 ≤ e(s + T) and t + 1 ≤ b, and
+  every choice v of digit values on J: |#{x < b^T : digit t of (n₀ + x·bˢ)^e = v(e, t) on J} − b^T/b^#J| ≤
+  2b^T/b^(#J+ρ). The upper end of the range may exceed the length of nᵉ for small x; such a digit reads 0. In the
+  paper proof j may be as large as about b/(10⁴·log₂ b).
+- **The law of large numbers (`Edge.LLN`), in place of "the number of distinct digits is that of b uniform
+  digits".** For b mod 5 ≠ 1 and every real t > 0: #{n ∈ I_b : |D(n) − (1 − 1/e)·b| > t√b + 4000(ℓ + 1)²} ≤
+  (3/t²)·#I_b, with I_b and D (the number of distinct digit values among the digits of n² and n³) the conjectures'
+  own `Niceness.I` and `Niceness.distinctLetters`. `Edge.almost_all_lower`: for ε > 0 with 8000(ℓ + 1)² ≤ εb, all
+  n ∈ I_b outside a proportion 12/(ε²b) have D(n) ≥ (1 − 1/e − ε)·b. The hypothesis b mod 5 ≠ 1 loses nothing:
+  I_b is empty otherwise.
+- **Conditional uniformity (`Edge.E3`), in place of "given both ends, the middle is uniform".** With E1's position
+  conditions, λ ≤ s and s + λ + κ ≤ T, for S any union of whole blocks [H·b^(s+T), (H + 1)·b^(s+T)) filtered by any
+  event in the top block H and the low s digits: |#{n ∈ S : the pattern v on J} − #S/b^#J| ≤ 2#S/b^(#J+ρ) +
+  #{n ∈ S : n mod b^λ ∈ E}. It has content against the main term only when σ > #J.
+- **Not proved:** the central limit theorem for D(n) (the paper proof reduces it to the uniform model, where it
+  is not proved either), and the counts of digit values occurring exactly r ≥ 1 times. Nothing is proved below
+  b = 2^100; the agreement measured at small bases (`EXPERIMENTS.md` C8.1, [`DEAD-ENDS.md`](DEAD-ENDS.md) §1) is a
+  separate, empirical matter.
+- **How it was checked.** The paper proof (`PUSH24/E/PROOF.md`, with `check.py` and probes) was read by an
+  independent agent with its own exact experiments: sound, no error, two gaps repaired (`PUSH24/E/CHECK.md`). The
+  Lean design departs from it in six places, each proved in the design (`PUSH24/E/BLUEPRINT-E.md` §0, §4): among
+  them the middle starting at s + 2λ, which removes every gcd condition, and the moments from one Bonferroni
+  inequality for products. The package has no `sorry` and uses the standard axioms; an agent that did not write
+  it rebuilt it, read each statement literally, instantiated E1 inside Lean at every b ≥ 2^100 and found the
+  qualifiers above necessary (`PUSH24/E/edge/AUDIT.md`).
 
 ## Conjecture 10 is proved, in writing and in Lean (`DAN12/C10/PROOF.md`, `DAN12/C10/check.py`, `LEAN610/conj10/`)
 
@@ -739,8 +789,9 @@ the objects proved about or counted above.
 
 - **`conj7`** is proved in Lean (above) with c₀ = 100 and C = 1024; the written proof gives c₀ = 2 and C = 87. With
   c₀ = 1 it would fail at b = 3. At b = 2 `splits` is empty, `splitFourier` is 0 and the hypothesis never holds.
-- **`conj6`** is proved in Lean since 2026-12-12 (`Conj6.conj6_holds`, θ = 633/1000, B = 2^100; section above); the
-  written theorem gives θ = 0.635 with a far larger B. `conj6constructive` is open.
+- **`conj6`** is proved in Lean since 2026-12-12 (`Conj6.conj6_holds`, θ = 633/1000, B = 2^100; section above), and
+  its body with θ = 6405/10000 is `Edge.conj6_theta` (explicitly from 2^100: `Edge.theta_I`); the written theorem
+  gives θ = 0.635 with a far larger B. `conj6constructive` is open.
 - **`conj10`** is the written theorem above verbatim (c = 0.79, B = 2^36369): `b * (b − 1) / 2` is divisible by b − 1
   for even b, so `A b` is the set of n in `I b` with (b − 1) | n² + n³, and `lowHalfCount` is the number of digits
   of both powers below `b / 2` = 2^(k−1). **Proved in Lean since 2026-12-12** (`Conj10.conj10_holds`, with c = 1/8 and
@@ -759,8 +810,10 @@ The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the 
 packages prove the digit-sum theorem: `LEANC/weyl-top/` (Theorem A), `LEANC/digitsum-crude/` (the generic core and
 the theorem with crude constants) and `LEANC/digitsum-exact/` (Theorems B and C as written); in each:
 `lake exe cache get && lake build`, then `lake env lean Check.lean` for the axioms (each needs the earlier ones
-beside it). Two packages of 2026-12-12 extend them: `PUSH24/L/ladder/` (conjecture 10's statement for every even
+beside it). Three packages of 2026-12-12 extend them: `PUSH24/L/ladder/` (conjecture 10's statement for every even
 base, and m blocks; it needs `LEAN610/conj10/` and the first two `LEANC` packages at the paths its `lakefile.toml`
-names) and `PUSH24/T/digitsum-low/` (lower thresholds; it needs the three `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4).
+names), `PUSH24/T/digitsum-low/` (lower thresholds; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
+(the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
+packages). The
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.
