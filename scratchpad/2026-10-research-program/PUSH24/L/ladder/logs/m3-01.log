@@ -1,0 +1,15 @@
+⚠ [18253/18300] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18300] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18300] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18300] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18291/18300] Replayed Ladder.ExpandL
+warning: Ladder/ExpandL.lean:42:8: declaration uses `sorry`
+warning: Ladder/ExpandL.lean:45:8: declaration uses `sorry`
+warning: Ladder/ExpandL.lean:49:8: declaration uses `sorry`
+warning: Ladder/ExpandL.lean:54:8: declaration uses `sorry`
+✔ [18299/18300] Built Ladder.CompareL (12s)
+Build completed successfully (18300 jobs).

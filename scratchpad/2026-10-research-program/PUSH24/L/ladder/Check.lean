@@ -26,6 +26,7 @@ import Ladder
 #print axioms Ladder.eaddJ
 #print axioms Ladder.sideJ
 #print axioms Ladder.final_arithJ
+#print axioms Ladder.countP_digits_gen  -- (M7)
 
 -- every theorem proved at S0 (must print no `sorryAx`), module by module
 #print axioms Ladder.two_pow_le_bE  -- Even

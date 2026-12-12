@@ -1,0 +1,73 @@
+⚠ [18253/18340] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18340] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18340] Replayed WeylLow.Vinogradov2
+warning: WeylLow/Vinogradov2.lean:18:8: declaration uses `sorry`
+warning: WeylLow/Vinogradov2.lean:23:8: declaration uses `sorry`
+⚠ [18259/18340] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18340] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18340] Replayed WeylLow.Quadratic
+warning: WeylLow/Quadratic.lean:19:8: declaration uses `sorry`
+warning: WeylLow/Quadratic.lean:23:8: declaration uses `sorry`
+warning: WeylLow/Quadratic.lean:27:8: declaration uses `sorry`
+warning: WeylLow/Quadratic.lean:33:8: declaration uses `sorry`
+⚠ [18267/18340] Replayed WeylLow.Expo2
+warning: WeylLow/Expo2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: WeylLow/Expo2.lean:55:8: declaration uses `sorry`
+warning: WeylLow/Expo2.lean:57:8: declaration uses `sorry`
+warning: WeylLow/Expo2.lean:60:8: declaration uses `sorry`
+warning: WeylLow/Expo2.lean:62:8: declaration uses `sorry`
+warning: WeylLow/Expo2.lean:65:8: declaration uses `sorry`
+warning: WeylLow/Expo2.lean:69:8: declaration uses `sorry`
+warning: WeylLow/Expo2.lean:76:8: declaration uses `sorry`
+warning: WeylLow/Expo2.lean:79:8: declaration uses `sorry`
+⚠ [18268/18340] Ran WeylLow.Expo2:irArts
+warning: WeylLow/Expo2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18269/18340] Replayed WeylLow.Main
+warning: WeylLow/Main.lean:18:8: declaration uses `sorry`
+warning: WeylLow/Main.lean:28:8: declaration uses `sorry`
+warning: WeylLow/Main.lean:33:8: declaration uses `sorry`
+⚠ [18306/18340] Replayed DigitSumLow.Params
+warning: DigitSumLow/Params.lean:37:8: declaration uses `sorry`
+warning: DigitSumLow/Params.lean:42:8: declaration uses `sorry`
+warning: DigitSumLow/Params.lean:46:8: declaration uses `sorry`
+warning: DigitSumLow/Params.lean:50:8: declaration uses `sorry`
+warning: DigitSumLow/Params.lean:54:8: declaration uses `sorry`
+warning: DigitSumLow/Params.lean:59:8: declaration uses `sorry`
+warning: DigitSumLow/Params.lean:66:8: declaration uses `sorry`
+warning: DigitSumLow/Params.lean:70:8: declaration uses `sorry`
+warning: DigitSumLow/Params.lean:80:8: declaration uses `sorry`
+⚠ [18324/18340] Replayed DigitSumLow.Flat
+warning: DigitSumLow/Flat.lean:16:8: declaration uses `sorry`
+warning: DigitSumLow/Flat.lean:24:8: declaration uses `sorry`
+⚠ [18328/18340] Replayed DigitSumLow.Main
+warning: DigitSumLow/Main.lean:19:8: declaration uses `sorry`
+warning: DigitSumLow/Main.lean:36:8: declaration uses `sorry`
+⚠ [18330/18340] Replayed DigitSumLow.Dyadic.Level
+warning: DigitSumLow/Dyadic/Level.lean:62:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Level.lean:68:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Level.lean:76:8: declaration uses `sorry`
+⚠ [18332/18340] Replayed DigitSumLow.Dyadic.Big
+warning: DigitSumLow/Dyadic/Big.lean:40:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Big.lean:45:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Big.lean:52:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Big.lean:61:16: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Big.lean:66:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Big.lean:73:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Big.lean:84:8: declaration uses `sorry`
+⚠ [18334/18340] Replayed DigitSumLow.Dyadic.Generic
+warning: DigitSumLow/Dyadic/Generic.lean:24:16: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Generic.lean:34:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Generic.lean:41:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Generic.lean:48:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Generic.lean:56:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Generic.lean:65:8: declaration uses `sorry`
+⚠ [18336/18340] Replayed DigitSumLow.Dyadic.Main
+warning: DigitSumLow/Dyadic/Main.lean:18:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Main.lean:33:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Main.lean:45:8: declaration uses `sorry`
+warning: DigitSumLow/Dyadic/Main.lean:61:8: declaration uses `sorry`
+Build completed successfully (18340 jobs).

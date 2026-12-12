@@ -6,6 +6,14 @@ Authority: `PUSH24/T/BLUEPRINT-T.md` (cited "§"). Designer's notes: `PUSH24/T/N
 
 ## Log (UTC, `date -u`)
 
+- 2026-12-12 03:36–03:48 **D3** (stage S3): `Dyadic/Main` sorry-free (`sum_lin_geom`, `low_coreHypD`,
+  `low_EaddD`, `low_C_dy` + 10 aux.); no statement or definition changed; integration build exit 0,
+  18340 jobs, **0 `sorry` warnings, no `sorry` in any source of the package**; `low_C_dy` prints only
+  propext, Classical.choice, Quot.sound; commit `4d85fd0` (merge `667bc6d`).
+- 2026-12-12 03:33–03:41 **W3** (Expo2, Main): all eleven statements proved, no statement or definition
+  changed (no † restated); +302/−13 lines; integration build exit 0 (18340 jobs, 4 `sorry` warnings, all in
+  `Dyadic/Main`); `invTopLow` and `DigitSum.low_C` print only propext, Classical.choice, Quot.sound
+  (**stage S2 done**); commits `6675a93`, `19fcf71` (merge `706fdcf`).
 - 2026-12-12 03:04–03:15 **T0** (skeleton): package created from `scratch-t` (scratch untouched); every
   definition and statement of §3 in the modules of §3.1; full build exit 0 (50 `sorry` warnings, no
   error, no Mathlib file compiled); `Check.lean` runs; commits `3d916b3`, `2f5210a`; clone `tl-test`
@@ -106,14 +114,15 @@ statement here is T0's and a leg may restate it (none is a final theorem). Stage
 | WeylLow/Quadratic | `invTop_two` | 1.4 | **proved** (W2) | W2 | S2 |
 | WeylLow/Expo2 | `lowExpo`, `lowA`, `lowE`, `lowC`, `lowF` (defs) | 1.5 | def | — | S2 |
 | WeylLow/Expo2 | `lowExpo_table` | 1.5 | **proved** (`decide`, from scratch) | — | S2 |
-| WeylLow/Expo2 | `lstep_f1`, `lstep_c1` † | 1.5 | sorry | W3 | S2 |
-| WeylLow/Expo2 | `lstep_ef1`, `lstep_ac1` † | 1.5 | sorry | W3 | S2 |
-| WeylLow/Expo2 | `lstep_ef2`, `lstep_ac2` † | 1.5 | sorry | W3 | S2 |
-| WeylLow/Expo2 | `le_lowF` † | 3.3 | sorry | W3 | S2 |
-| WeylLow/Expo2 | `lowExpo_props` | 1.5 | sorry | W3 | S2 |
-| WeylLow/Main | `main_case2` | 1.5 | sorry | W3 | S2 |
-| WeylLow/Main | `invTopLow_step` † | 3.1 | sorry | W3 | S2 |
-| WeylLow/Main | `invTopLow` | 1.5 | sorry | W3 | S2 |
+| WeylLow/Expo2 | `lstep_f1`, `lstep_c1` † | 1.5 | **proved** (W3, statement unchanged; axioms clean) | W3 | S2 |
+| WeylLow/Expo2 | `lstep_ef1`, `lstep_ac1` † | 1.5 | **proved** (W3, statement unchanged; axioms clean) | W3 | S2 |
+| WeylLow/Expo2 | `lstep_ef2`, `lstep_ac2` † | 1.5 | **proved** (W3, statement unchanged; axioms clean) | W3 | S2 |
+| WeylLow/Expo2 | `le_lowF` † | 3.3 | **proved** (W3, statement unchanged; axioms clean) | W3 | S2 |
+| WeylLow/Expo2 | aux. `lowE_succ`, `lowA_succ`, `lowF_succ`, `lowC_succ` (rfl), `lowE_le_lowF`, `lowA_le_lowC`, **`six_le_lowE_add_lowF`** (6 ≤ e′_d + f′_d = `gD d`, d ≥ 2; for D3) | 1.5 | **proved** (W3; axioms clean) | W3 | S2 |
+| WeylLow/Expo2 | `lowExpo_props` | 1.5 | **proved** (W3, statement unchanged; axioms clean) | W3 | S2 |
+| WeylLow/Main | `main_case2` | 1.5 | **proved** (W3, statement unchanged; axioms clean) | W3 | S2 |
+| WeylLow/Main | `invTopLow_step` † | 3.1 | **proved** (W3, statement unchanged; axioms clean) | W3 | S2 |
+| WeylLow/Main | `invTopLow` | 1.5 | **proved** (W3; axioms clean with W2's `invTop_two`) | W3 | S2 |
 | DigitSumLow/Params | `LowParams`, `lowParams`, `lowT` (defs) | 2.1, App. A | def | — | S1 |
 | DigitSumLow/Params | `G_le` † | 2.2 | **proved** (T1; axioms clean) | T1 | S1 |
 | DigitSumLow/Params | `b_ge` † | 2.2 | **proved** (T1; axioms clean) | T1 | S1 |
@@ -132,7 +141,7 @@ statement here is T0's and a leg may restate it (none is a final theorem). Stage
 | DigitSumLow/Main | `low_C_gen` | 2.1 | **proved** (T23; `sorryAx` only through `low_B`'s Params uses) | T3 | S1 |
 | DigitSumLow/Main | `low_C_written` | 2.1, App. A | instance of `low_C_gen` (from scratch); **axioms clean since T1's hand-in (stage S1 done)** | T3 | S1 |
 | DigitSumLow/Main | `gL` (def) | App. A | def | — | S2 |
-| DigitSumLow/Main | `low_C` | 2.1, App. A | instance of `low_C_gen`, `invTopLow`, `lowExpo_props` (from scratch) | W3 | S2 |
+| DigitSumLow/Main | `low_C` | 2.1, App. A | instance of `low_C_gen`, `invTopLow`, `lowExpo_props` (from scratch); **axioms clean (propext, Classical.choice, Quot.sound) since W3's hand-in: stage S2 done** | W3 | S2 |
 | Dyadic/Level | `QD`, `VD`, `massD` (defs) | 1.6 | def | — | S3 |
 | Dyadic/Level | private `range_split`, `disj_split`, `gJ` (def), `prod_gJ` | 3.2, App. B | **proved** (verbatim copies of `Core/Compare`) | — | S3 |
 | Dyadic/Level | `transfer_dy` | 1.6 | **proved** (D1; axioms clean) | D1 | S3 |
@@ -155,11 +164,12 @@ statement here is T0's and a leg may restate it (none is a final theorem). Stage
 | Dyadic/Generic | `core_B_dy` | 3.3 | **proved** (D2; via `level_mass_dy`) | D2 | S3 |
 | Dyadic/Generic | `core_rel_dy` | 3.3 | **proved** (D2; via `level_mass_dy`) | D2 | S3 |
 | Dyadic/Generic | `low_B_dy`, `low_C_gen_dy` (new at D2) | 2.1, 2.3 | **proved** (D2; `sorryAx` only via `level_mass_dy`) | D2 | S3 |
-| Dyadic/Main | `sum_lin_geom` † | 1.6, 3.3 | sorry | D3 | S3 |
+| Dyadic/Main | `sum_lin_geom` † | 1.6, 3.3 | **proved** (D3; statement unchanged; axioms clean) | D3 | S3 |
 | Dyadic/Main | `lowParamsD`, `gD` (defs) | 2.3, App. A | def | — | S3 |
-| Dyadic/Main | `low_coreHypD` | 2.3, 3.1 | sorry (statement new at T0) | D3 | S3 |
-| Dyadic/Main | `low_EaddD` | 2.3, 3.1 | sorry (statement new at T0) | D3 | S3 |
-| Dyadic/Main | `low_C_dy` | 2.1, App. A | sorry | D3 | S3 |
+| Dyadic/Main | `low_coreHypD` | 2.3, 3.1 | **proved** (D3; T0's statement unchanged; axioms clean) | D3 | S3 |
+| Dyadic/Main | `low_EaddD` | 2.3, 3.1 | **proved** (D3; T0's statement unchanged; axioms clean) | D3 | S3 |
+| Dyadic/Main | aux. `sum_lin_geom_eq`, `classes_le`, `low_termD`, `low_N_le`, `lowE_step`, `lowF_step`, `one_le_lowF`, `gD_ge`, `lowE_le_lowF'`, `lowA_le_lowC'` (D3) | 1.5, 1.6, 2.3 | **proved** (axioms clean) | D3 | S3 |
+| Dyadic/Main | `low_C_dy` | 2.1, App. A | **proved** (D3; statement unchanged; **axioms clean after the hand-in: stage S3 done**) | D3 | S3 |
 
 Counts (theorems; defs separately). S1: 3 defs, 14 theorems, 0 proved, 1 instance, 13 sorry.
 S2: 6 defs, 19 theorems, 1 proved, 1 instance, 17 sorry. S3: 6 defs + private `gJ`, 24 theorems, 4
@@ -325,3 +335,42 @@ three bracket bounds are the local `t1`, `t2`, `t3` inside `low_Eadd`, not separ
   `le_trans (Finset.sum_le_sum (g := const) …) (le_of_eq (by rw [sum_const, card_range, nsmul_eq_mul]))`
   works. Everything else compiled first time.
 - Nothing false or inconsistent found; no statement or definition changed.
+
+## W3 (2026-12-12, milestone W3, stage S2)
+
+- `Expo2`: `rfl` equations `lowE_succ`, `lowA_succ`, `lowF_succ`, `lowC_succ` (with `- lowE (d + 3)`,
+  `- lowA (d + 3)` inside the maxima so `omega` sees one atom), then the six `lstep_*` exactly as
+  `WeylTop/Expo` (`omega`; `le_smul_ceilDiv` for `ef2`, `ac2`). `le_lowF`, `lowE_le_lowF`:
+  `Nat.le_induction` from 2 with `lstep_f1` (goals need `show … (m + 3)`: omega treats `m + 2 + 1` and
+  `m + 3` as different atoms). `lowA_le_lowC` is not inductive: the table at d = 2, 3; for d ≥ 4 the second
+  entry of c′ (`lstep_ac1`), `4X + 4m ≤ (m + 4)X` and `clog 2 (m + 4) ≤ m + 3` (`Nat.clog_le_of_le_pow`,
+  `Nat.lt_two_pow_self`). (The first entry alone does not give a′ ≤ c′ + 1: it would need clog ≤ 0.)
+- **For D3:** `WeylLow.six_le_lowE_add_lowF (d) (hd : 2 ≤ d) : 6 ≤ lowE d + lowF d`, i.e. `6 ≤ gD d`
+  after `unfold gD` (CHECK.md gap 2; gives the `5 ≤ e + f` of `low_coreHypD`/`low_EaddD`).
+- `Main`: `main_case2` = `WeylTop.main_case` with: M ≥ 2⁴δ⁻² from `hX1` (so δ²M ≥ 4, M ≥ 16); ηM ≥ 4 from
+  `hX1` via 4/η = 2^(a+3e+4)δ⁻¹^(2e+2); η(M−1) ≥ 2 from M − 1 ≥ M/2; `vinogradov2` for `vinogradov`;
+  the last bound 4ε/(η(M−1)) ≤ 4ε/(η·M/2), then `field_simp; ring`. Compiled first time.
+  `invTopLow_step d`: introduce k = d + 1, rewrite d + 2 = k + 1, d + 3 = k + 2 in `ih`, the goal and the
+  step inequalities, then `invTop_step`'s body with `main_case2`, `lstep_ac1/ef1` (first small case) and
+  `lstep_ac2/ef2` (second). `invTopLow`: `Nat.le_induction` from 1, `invTop_two` at 2, the step above.
+- Nothing false or inconsistent found.
+
+## D3 (2026-12-12, milestone D3, stage S3)
+
+- `low_coreHypD` = `low_coreHyp` (Params) with `b_ge`/`G_le` at g = e + f; `hsmall` from D1's `massD_le`
+  at X = b^m·2^(j+1) (`low_termD`: one shell ≤ 2^k·b·G^c₀/b^m · (A₀ + B₀j)/2^j with
+  A₀ = a + 1 + ek(m(L+1)+1), B₀ = ek; the class count via `classes_le`: Nat.log 2 (2^a·T^e) ≤
+  a + ek(m(L+1)+j+1) from b ≤ 2^(L+1), `Nat.log_mono_right`, `Nat.log_pow`), then `sum_lin_geom`
+  (closed form `sum_lin_geom_eq` by induction: Σ = 2A₀ + 2B₀ − (2A₀ + B₀(2J+2))/2^J).
+- `low_EaddD` = `low_Eadd` with two changes: E_small″ via `low_N_le` (N ≤ b^(k₂+h+4) where m = 2h; uses
+  a + 1 ≤ 2^a ≤ b, e < 2^e ≤ 4^(e+f) ≤ G^(e+f) ≤ b, k < 2^(k+1) ≤ b^k₂, L + 1 ≤ b, 2h + 2 ≤ b^(h+1);
+  the exponent budget is then exactly m = 2h), and E_big with G^(k(2e+f)) ≤ G^(2k(e+f)) ≤ (b^(k−1))²
+  (CHECK gap 2: the exponent stays 2e + f, paid by the 2(k−1)m in Y). `hac`, `hef` unused there.
+- `low_C_dy` = `low_C_gen_dy` after `subst hD`, as D2's recipe says. Exponent facts: `gD_ge`
+  (6 ≤ gD d for d ≥ 2) is proved **from the definitions alone** (`lowE_step` is `rfl`, `lowF_step` is
+  the first entry of the max, `one_le_lowF` by cases d = 2 / d + 3; the d = 2 cases by `decide`), so it
+  does not use W3's `six_le_lowE_add_lowF`; e ≤ f, a ≤ c + 1, d ≤ f from `lowExpo_props` as stated
+  (enough: no request).
+- `Check.lean` (not mine) does not print `low_C_dy`, `low_C_gen_dy`: worth adding.
+- Compiled first time; module build ≈ 70 s. Nothing false or inconsistent found.
+

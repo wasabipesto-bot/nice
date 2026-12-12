@@ -1,0 +1,254 @@
+There is a very simple obstruction to the exceptional conic at \(b=693\) that I missed in the previous answer. In fact it eliminates **every anisotropic exception with \(M\) odd**, in both R1 and R2, regardless of the slow congruences.
+
+There is also a middle-square argument that eliminates R1 without any assumption on the discriminant, including when \(M\) is even. I think this second argument is the more valuable discovery, since it gives a method of bringing the middle into the phase-strip framework without having to analyze any middle cube segments.
+
+# 1. The anisotropic exception
+
+## 1.1 The digit-sum obstruction is automatic when \(M\) is odd
+
+**Lemma 5 (proved).** Suppose \(a,c\) are even and \(4\mid m\). A necessary condition for niceness is
+\[
+\boxed{v_2(m)\text{ is odd and at least }3.}
+\]
+
+More precisely,
+\[
+\boxed{2v_2(n)=v_2(m)-1.}
+\]
+
+**Proof.** Write \(m=2^e d\), with \(d\) odd. The digit-sum congruence gives
+\[
+ n^2(n+1)\equiv 2^{e-1}\pmod{2^e}.
+\]
+Since \(b\) is odd and both root digits are even, \(n\) is even. Thus \(n+1\) is odd, and the left side has valuation exactly \(2v_2(n)\). This must equal \(e-1\). \(\square\)
+
+In particular, if \(m=4P\) for an odd prime \(P\), the contradiction is simply
+\[
+0\equiv2\pmod4.
+\]
+
+So the death of \(b=693\) by the digit-sum congruence is **not a numerical coincidence or a rare arithmetic event**. It is forced before either slow quotient is computed.
+
+Consequences for the previous answer:
+
+* **R2 is closed asymptotically** under its stated slow-congruence hypotheses. The reflection and parity arguments there forced \(M\) odd; Lemma 5 finishes it. There is no need to analyze its singular conic.
+* **R1 with \(M=P\) is closed**, including every possible solution of (40).
+* For \(M=2P\), a surviving word must have \(n\equiv2\pmod4\). When both digits are \(2\bmod4\), this requires \(L\) odd.
+
+This observation also explains something striking about your eleven triples. Ten have \(M\) odd. They are all eliminated by this same two-bit obstruction, independently of their cross-end repeat counts. Only \(M=362\) needs further investigation by this route.
+
+## 1.2 Can (40) itself hold infinitely often?
+
+I do not know. In particular, I would distinguish the existence of infinitely many solutions of the conic condition from the existence of infinitely many nice roots satisfying it. The latter is now excluded in the prime-\(M\) case.
+
+There is a reason I am skeptical of reducing (40) to a fixed low-degree polynomial in \(r_c\bmod P\).
+
+Write \(r=r_c\), \(p=p_c\). The skeleton discriminant involves
+\[
+ p=\frac{r^3-t}{2P}.
+\]
+Its residue modulo \(P\) is a first-order lift of the cubic congruence: it depends on \(r^3\bmod P^2\), not merely on the cubic equation over \(\mathbb F_P\). Indeed,
+\[
+ \frac{(r+2Pz)^3-t}{2P}
+ \equiv p+3r^2z\pmod P.
+\]
+For \(P\nmid 3r\), changing the lift runs through every quotient residue while keeping the same root modulo \(P\).
+
+This does not prove that the canonical representative \(0<r<2P\) cannot satisfy some additional identity. But such an identity cannot follow from the cubic equation over the prime field alone.
+
+My heuristic is that an anisotropic singularity has probability of order \(1/P\) conditional on a geometrically admissible overlap. If there are a positive proportion of eligible primes and a bounded number of candidates per prime, this heuristic is compatible with infinitely many, very sparse exceptions. I would not try to prove finiteness of (40) before exploiting the following stronger obstruction.
+
+---
+
+# 2. A middle-square closure of R1
+
+Here is an argument involving three square segments and just the high cube of \(a=m-2\).
+
+The useful fact is that their three intercepts satisfy a linear identity modulo 4. The individual intercepts must all lie in the same short arc, and their sum cannot do so.
+
+## Lemma 6 — the three-intercept obstruction (proved)
+
+Suppose along a sequence \(m\to\infty\) that
+
+* \(4\mid m\), \(a=m-2\), and \(c\) is even;
+* \(u/m\to\alpha\), \(v/m\to\beta\), where
+  \[
+  3/40\le\alpha,\beta\le1/8;
+  \]
+* the three square steps
+  \[
+  c^2,\qquad 2ac-c^2,\qquad 2ac-a^2
+  \tag{46}
+  \]
+  have gcd 4 with \(m\), and their reduced inverses modulo \(M=m/4\) are individually nonresonant in the sense of (20) in my first answer.
+
+Then the digits of \(n^2,n^3\) cannot be pairwise distinct.
+
+No joint nonresonance assumption is required.
+
+### Step 1. Identify the three intercepts
+
+Use the following square segments, deleting a bounded number of positions at their boundaries:
+
+| Segment | Positions from bottom | Intercept modulo 4 |
+|---|---|---|
+| \(S_1\) | \(0\le k<v\) | \(d_1=-c^2/m\) |
+| \(S_2\) | \(v\le k<\min(2v,L)\) | \(d_2=-(2ac-c^2)/m\) |
+| \(S_3\) | \(\max(2v,L)\le k<L+v\) | \(d_3=(2ac-a^2)/m\) |
+
+The first two follow by expanding the contributions from exponents below the position. The third follows by expanding the contributions from \(L+v,2L\) above it.
+
+All exponent-dependent integer translations disappear modulo 4 because \(a,c\) are even.
+
+Each segment has positive limiting relative length. At macroscopic digit coordinate \(Y\in(0,1)\), its underlying complete AP supplies the class
+\[
+\lfloor d_i+Y\rfloor\pmod4.
+\]
+The actual segment supplies a positive-density selection of that AP.
+
+Most importantly,
+\[
+\boxed{
+d_1+d_2+d_3=-a^2/m
+\equiv-4/m\pmod4.
+}
+\tag{47}
+\]
+
+### Step 2. Compare each segment to the high cube
+
+Put \(A=8\alpha\), so \(0.6\le A\le1\).
+
+The high cube of \(a=m-2\) has limiting slow-intercept path
+\[
+[2-A,2]\pmod4.
+\]
+
+Apply the phase-strip argument separately to each of the three square segments and this one cube. The proof of that argument does not require the AP to start at the end of the number. It only requires a positive relative length, the stated nonresonance, and gcd 4.
+
+Avoidance therefore requires
+\[
+\boxed{d_i\in[-1,1-A]\pmod4.}
+\tag{48}
+\]
+
+For clarity, these representatives are obtained by deleting the open radius-1 neighborhoods of all points of \([2-A,2]\) from the circle of circumference 4.
+
+### Step 3. Compare each segment to the high square
+
+The high square of \(a=m-2\) contains every class-0 digit with macroscopic coordinate in
+\[
+0<Y<A/2,
+\]
+apart from bounded endpoint errors: its forced digits are \(4j-8\).
+
+Consequently none of the three nonresonant segments can supply class 0 on an open subinterval there.
+
+Indeed, if it did, enumerate the class-0 digits in that subinterval. The inverse AP positions are equidistributed modulo \(M\) by ordinary linear equidistribution and individual nonresonance. A positive proportion must belong to the segment.
+
+Thus
+\[
+d_i\notin(-A/2,1)\pmod4.
+\]
+
+Together with (48) this gives the stronger restriction
+\[
+\boxed{-1\le d_i\le-A/2,\qquad i=1,2,3,}
+\tag{49}
+\]
+using suitable limiting representatives.
+
+### Step 4. Sum the intercepts
+
+Equation (49) implies
+\[
+-3\le d_1+d_2+d_3\le-3A/2\le-0.9.
+\]
+
+This closed interval contains no multiple of 4, contradicting (47). \(\square\)
+
+The proof has a substantial fixed margin. It would still work if every one of the three intervals (49) were enlarged by \(0.2\) at each end.
+
+## 2.1 Applying this to the anisotropic R1 families
+
+For \(M=P\) or \(2P\), write \(c=2r\). Modulo the large prime \(P\), the three reduced steps in (46) are
+\[
+r^2,\qquad -(r^2+2r),\qquad -(2r+1).
+\]
+
+If \(r^3\equiv\pm2\), individual resonance of any of their inverses would imply a fixed polynomial equation of degree at most two for \(r\) modulo infinitely many primes. Taking its resultant against \(X^3\mp2\), irreducible over \(\mathbb Q\), rules this out.
+
+If \(r^3\equiv1\) and \(r\) is not the rational root, reduce the three steps modulo
+\[
+r^2+r+1=0.
+\]
+They are all nonconstant linear functions of \(r\), so the same resultant argument works. Likewise for \(r^3\equiv-1\) using \(r^2-r+1=0\).
+
+There is a small gcd qualification for \(M=2P\): the second step is odd after division by 4 when \(r\) is odd, and so are the other two. Thus the required gcds are indeed 4 in that case for sufficiently large \(P\).
+
+Hence Lemma 6 eliminates the non-rational-offset R1 branch, including its anisotropic singularities.
+
+This is independent of Lemma 5. It also works without requiring that the low cube be collision-free, once the stated size and arithmetic conditions hold.
+
+## 2.2 Exact computational test
+
+For each of your R1 triples up to \(20{,}000\), without imposing the digit-sum congruence, calculate the three rational intercepts in (47).
+
+Put \(A=8u/m\), and calculate
+\[
+ E=\max_{i=1,2,3}
+ \operatorname{dist}_{\mathbb R/4\mathbb Z}
+ \bigl(d_i,[-1,-A/2]\bigr).
+\]
+
+**Exact prediction from the intercept identity:** for \(0.6\le A\le1\),
+\[
+\boxed{E\ge\min(A/2,1/3)-O(1/m).}
+\]
+In particular some intercept misses its allowed arc by almost \(0.3\) or more.
+
+For that worst segment, check its collisions against just:
+
+* high square digits \(3\le j\le u-3\);
+* high cube digits \(3\le j\le u-4\).
+
+Use the position ranges in the table above, deleting five positions at each boundary.
+
+**Finite-range prediction, not proved:** among non-rational-offset R1 candidates above \(10{,}000\) satisfying the gcd hypotheses, the worst segment will almost always collide with one of those two forced high segments. I would predict at least 95%.
+
+I would be particularly interested in the result for \(b=693\). The conic obstruction there should have no bearing on this test.
+
+---
+
+# 3. The residual asymptotic classes
+
+I need to qualify the request for a complete list. The previous lemmas do **not** establish that the observed small slow list is exhaustive, or that every relevant modulus is prime or twice a prime outside the specific \(g=4\) families treated. A finite table of explicit surviving \((g,\tau)\) pairs for the entire problem would overstate what has been proved.
+
+Here is the exhaustive *parametric* classification I can justify for runs of length at least \(3m/40\), together with the status of the named subfamilies. Rows describing specific families refine the general rows.
+
+| Class | Necessary conditions | Status / missing statement |
+|---|---|---|
+| Individually nonresonant digit | \(3\le g\le13\), \(H\mid g,\ H\mid\tau,\ H=\gcd(P,g)\), \(2Q+3|\tau|/40\le H\) | Finite numerical list: \(Q\le6,\ |\tau|\le146\). Need self-reflection and cross-segment exclusions for the remaining entries. |
+| Individually resonant digit | \(x=\lambda m+w\), \(\lambda,w\in\mathbb Q\) fixed along a subsequence, \(w^3=\tau/Q\), \(g\le13\) | Open generally. Need a bound on the rational-offset families or a uniform collision argument for them. |
+| \(g=1,2\) | Only resonant branch possible | Open generally; excluded in the nonresonant branch by the strip. |
+| \(g=3,\tau=\pm9\) | Necessarily nonresonant; \(Q=1,\ 3\mid P\) | Equal-\(g\) jointly nonresonant pairs closed by (41). Jointly resonant and mixed pairs remain. |
+| \(g=4,\tau=\pm8,\pm16\), R1 | One end \(m-2\), other non-rational-offset slow | Closed for high \(m-2\) by Lemma 6; odd \(M\) closed in either orientation by Lemma 5. |
+| Same, R2 | \(a+c=m\) | Closed by reflection parity and Lemma 5. |
+| Same, R3 | Jointly nonresonant, both \(|\tau|=8\) | Closed by the cube-root-of-unity argument under the factorization reduction. |
+| Other jointly resonant \(g=4\) pairs | Includes relations between distinct nontrivial cube roots of unity; also \(|\tau|=24\) not excluded by the strip alone | Not exhaustively closed. Need an analysis of the remaining inverse-step relations, preferably using the middle squares. |
+| \(g=8,\tau=\pm64\) | Nonresonant or offset \(\pm4\); in the nonresonant case \(H=8,Q=1\) | Open. Need an analogue of the reflection-wall classification at modulus \(m/8\). |
+| \(g=9,\tau=\pm27\) | Nonresonant or offset \(\pm3\); square period gives \(\alpha\le1/9\) | Open. Need the corresponding reflection and rational-offset analysis at modulus \(m/9\). |
+| \(g=16,\tau=\pm64\) | Square period at most \(m/16\) | **Excluded**, since \(1/16<3/40\). |
+| Unequal gcds, other allowed \(g,Q,\tau\) | Cartesian products of the first two rows, subject to the digit-sum congruence | Open generally. Need a cross-segment strip criterion allowing different gcds. |
+
+Two points deserve emphasis.
+
+First, **joint resonance is broader than complementarity**. The argument excluding R3 proves that certain inverse relations must exist; it does not prove that they all reduce to \(a+c=m\) or to an individual rational offset.
+
+Second, the most promising generalization of Lemma 6 is the intercept identity itself. For arbitrary even \(a,c\), it remains exactly
+\[
+d_1+d_2+d_3=-a^2/m.
+\]
+It is independent of run lengths and of the ordering of \(2v,L\). Thus the two middle squares provide two additional phase constraints whose intercepts are not free parameters. That is a structural feature absent from the two-end analysis.
+
+My priority would now be to exploit those identities for the remaining jointly resonant pairs, rather than to pursue the infinitude of the anisotropic discriminant condition. The latter is an interesting arithmetic question, but in the prime-\(M\) branch it is no longer an obstruction to the conjecture.

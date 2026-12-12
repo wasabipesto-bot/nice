@@ -1,0 +1,17 @@
+Your tests came out decisively, including the one you flagged as most interesting.
+
+VERIFIED (exact integer computation)
+
+- Normal form (2): 125,580 cube digits (both ends, 40 positions each, every digit x of that shape in every base 400–1,500 with 4 | m): 0 mismatches mod m. The closed form (25) for a + c = m is right (algebra checked).
+- Lemma 3 consequences. For every slow digit (x = 2r, x³ = Pm + 8t, 4 | P, t ∈ {±1, ±2}) in every base 1,000–18,000 with 4 | m, I took the true J(x) and K(x), cube–cube included. All 2,365 ends of length ≥ 0.075·m have M = m/4 prime (1,667) or twice a prime (698). Parity rule (14) holds in all 2,142 cases with |t| = 1. The max end length per m is 0.1315, then 0.1262, then 0.1256 (in 1–6k, 6–12k, 12–18k), so it tends to 1/8. With M of any other shape the max is 0.064 (M = 4·prime and similar). With M a power of 2 it is ≤ 0.025. Test A on the 11 triples is exactly as you listed.
+- R3 exclusion: the cube-root-of-unity argument checks.
+- Test B, on all 190 distinct end-passing triples in bases 400–2,999 where both digits are of this shape: exactly ONE has a singular anisotropic conic for an admissible h. It is b = 693 (M = 173 prime, a = m − 2 with t_a = −1, c = 668 with t_c = +2, so t_c/t_a = −2 is a nonsquare mod 173, h = 16), the one triple with ZERO cross-end cube–cube coincidences against a volume of 14.9. Your algebraic explanation of the exceptional base is confirmed. (That word dies by the digit-sum congruence n²(n + 1) ≡ m(m+1)/2 mod m.)
+- Test C: the other 10 triples have nonsingular conics, with actual/volume between 0.67 and 1.47. Over all 77 nonsingular triples with volume ≥ 10, the ratio is 0.54–1.46. Of the 40 triples with zero cross cube–cube coincidences, 28 have no admissible h (paths ≥ 1 apart), 1 is b = 693, and 11 have volume ≤ 1.27.
+
+ONE SHARP QUESTION, IN TWO PARTS (please answer in at most about 2,500 words; depth on part 1)
+
+1. The anisotropic singular case is real, so it has to be killed by something else. In R1 (a = m − 2, high end; c with t_c ∈ {+1, ±2}, low end, M = P), the condition is your (40), (p_c − t)² + 4t(2 + h) ≡ 0 (mod P), with h fixed by the path overlap, together with −t a nonsquare. In R2 it is (30). Can you
+   (a) decide whether (40) can hold for infinitely many P, given r_c³ = 2p_cM + t, h in its geometric range, and the square-side constraints (38)/(36)? Is there an identity among p_c, t, r_c and M that makes (p_c − t)² + 4t(2 + h) a fixed expression in r_c mod P, so that the condition becomes "r_c is a root of an explicit low-degree polynomial mod P", i.e. a rational-offset family again?
+   (b) If it can hold infinitely often: which further constraint kills it? The candidates are the digit-sum congruence (b = 693 died by it), written in the normal-form variables with n ≡ u·a + v·c (mod m); cube–square collisions involving the middle segments; or a second-order term in the singular vertex. Please state the collision or contradiction you would prove, with index ranges, and a test I can run at b ≤ 20,000 that would refute it.
+
+2. In one table: the complete list of residual asymptotic classes for a pair (a, c) with both runs ≥ 3/40·m, after Lemmas 1–4 and Section 5. For example, are there analogues of R1–R3 for g = 9, τ = ±27 (x = λm ± 3, resonant), for g = 8 or 16 with τ = ±64, or for g = 3 with τ = ±9? For each class say whether your arguments close it, and if not, what single statement would.

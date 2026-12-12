@@ -1,0 +1,9 @@
+max run/m by (class of M, |t|):
+  ('2P', 1) 0.1319 (1017, 1014, 'high', -1, '2P')
+  ('P', 1) 0.1315 (1005, 1002, 'high', -1, 'P')
+  ('P', 2) 0.1282 (1733, 144, 'high', 2, 'P')
+  ('other', 1) 0.069 (1073, 1070, 'high', -1, 'other(spf_odd=67)')
+  ('other', 2) 0.0468 (1069, 680, 'high', -2, 'other(spf_odd=3)')
+  ('pow2', 1) 0.0254 (1025, 1022, 'high', -1, 'pow2')
+runs >= 0.075 m: 788 by class: {'P': 555, '2P': 233}
+t=+-1 runs >= 0.075m violating parity rule (14): 0 obeying: 710

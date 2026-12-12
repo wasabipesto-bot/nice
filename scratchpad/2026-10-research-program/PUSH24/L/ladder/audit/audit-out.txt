@@ -1,0 +1,148 @@
+'Ladder.conj10_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.main10_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.mainJ_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.mainJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.mainJ_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.theoremJ_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.inversionJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.compareL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.loc_blk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.conj10_even : ∃ c,
+  0 < c ∧
+    ∃ B,
+      ∀ (b : ℕ),
+        2 ∣ b →
+          b % 5 ≠ 1 →
+            B ≤ b → c * ↑(Niceness.A b).card / √↑b ≤ ↑{n ∈ Niceness.A b | Niceness.lowHalfCount b n = b / 2}.card
+@Ladder.main10_even : ∀ {b w₂ w₃ N₁ M : ℕ},
+  2 ^ 80000 ≤ b →
+    2 ∣ b →
+      Conj10.Setup b w₂ w₃ N₁ M →
+        ↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card / (8 * √↑b) ≤
+          ↑{t ∈ Finset.range M | Conj10.Cong b N₁ t ∧ Conj10.Scnt b w₂ w₃ N₁ t = b / 2}.card
+@Ladder.mainJ_r : ∀ {b m r w₂ w₃ N₁ M : ℕ},
+  2 ≤ m →
+    m ∣ b →
+      1 ≤ r →
+        r ≤ 446 →
+          Ladder.GJ b m ^ (446 * (r + 1)) ≤ b ^ r →
+            Conj10.Setup b w₂ w₃ N₁ M →
+              |↑{t ∈ Finset.range M | Conj10.Cong b N₁ t ∧ Ladder.Bal b m w₂ w₃ N₁ t}.card -
+                    ↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card * Ladder.Mcen b m| ≤
+                2 * (↑(m * (4 * Ladder.DJ b m r) ^ 2) / ↑b) *
+                  (↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card * Ladder.Mcen b m)
+@Ladder.mainJ : ∀ {b m w₂ w₃ N₁ M : ℕ},
+  2 ≤ m →
+    m ∣ b →
+      Ladder.GJ b m ^ 447 ≤ b →
+        Conj10.Setup b w₂ w₃ N₁ M →
+          |↑{t ∈ Finset.range M | Conj10.Cong b N₁ t ∧ Ladder.Bal b m w₂ w₃ N₁ t}.card -
+                ↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card * Ladder.Mcen b m| ≤
+            2 * (↑(m * (4 * Ladder.DJ b m 446) ^ 2) / ↑b) *
+              (↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card * Ladder.Mcen b m)
+@Ladder.mainJ_lower : ∀ {b m w₂ w₃ N₁ M : ℕ},
+  2 ≤ m →
+    m ∣ b →
+      Ladder.GJ b m ^ 447 ≤ b →
+        Conj10.Setup b w₂ w₃ N₁ M →
+          ↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card * (↑m.factorial / ↑m ^ m / 2) / √(↑b ^ (m - 1)) ≤
+            ↑{t ∈ Finset.range M | Conj10.Cong b N₁ t ∧ Ladder.Bal b m w₂ w₃ N₁ t}.card
+@Ladder.theoremJ_A : ∀ {b m : ℕ},
+  2 ≤ m →
+    m ∣ b →
+      2 ∣ b →
+        b % 5 ≠ 1 →
+          Ladder.GJ b m ^ 447 ≤ b →
+            ↑(Niceness.A b).card * (↑m.factorial / ↑m ^ m / 2) / √(↑b ^ (m - 1)) ≤
+              ↑{n ∈ Niceness.A b |
+                    ∀ c < m,
+                      List.countP (fun d => Decidable.decide (d / (b / m) = c)) (Niceness.word b 2 3 n) = b / m}.card
+def Ladder.blk : ℕ → ℕ → ℕ → ℕ :=
+fun b m d => d / (b / m)
+def Ladder.blkc : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b m c w N => ∑ i ∈ Finset.range w, if Ladder.blk b m (DigitSum.digit b i N) = c then 1 else 0
+def Ladder.Ncnt : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b m w₂ w₃ N₁ t c => Ladder.blkc b m c w₂ ((N₁ + t) ^ 2) + Ladder.blkc b m c w₃ ((N₁ + t) ^ 3)
+def Ladder.Bal : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b m w₂ w₃ N₁ t => ∀ c < m, Ladder.Ncnt b m w₂ w₃ N₁ t c = b / m
+def Ladder.Mcen : ℕ → ℕ → ℝ :=
+fun b m => ↑b.factorial / (↑(b / m).factorial ^ m * ↑m ^ b)
+def Ladder.GJ : ℕ → ℕ → ℕ :=
+fun b m => m * (Nat.log 2 b + 5)
+def Ladder.DJ : ℕ → ℕ → ℕ → ℕ :=
+fun b m r => Ladder.K1J m r * (Nat.log 2 b + 1)
+def Ladder.K1J : ℕ → ℕ → ℕ :=
+fun m r => 84 * Ladder.tauJ m r + 2
+def Ladder.tauJ : ℕ → ℕ → ℕ :=
+fun m r => (m + 4) * (r + 1)
+structure Conj10.Setup (b w₂ w₃ N₁ M : ℕ) : Prop
+number of parameters: 5
+fields:
+  Conj10.Setup.hw : w₂ + w₃ = b
+  Conj10.Setup.hw2 : b ≤ 3 * w₂
+  Conj10.Setup.hw3 : b ≤ 3 * w₃
+  Conj10.Setup.hM : 1 ≤ M
+  Conj10.Setup.hN : N₁ ≤ M + 1
+  Conj10.Setup.r2 : ∀ t < M, (N₁ + t) ^ 2 < b ^ w₂
+  Conj10.Setup.r3 : ∀ t < M, (N₁ + t) ^ 3 < b ^ w₃
+  Conj10.Setup.s2 : b ^ w₂ ≤ b ^ 2 * M ^ 2
+  Conj10.Setup.s3 : b ^ w₃ ≤ b ^ 2 * M ^ 3
+constructor:
+  Conj10.Setup.mk {b w₂ w₃ N₁ M : ℕ} (hw : w₂ + w₃ = b) (hw2 : b ≤ 3 * w₂) (hw3 : b ≤ 3 * w₃) (hM : 1 ≤ M)
+    (hN : N₁ ≤ M + 1) (r2 : ∀ t < M, (N₁ + t) ^ 2 < b ^ w₂) (r3 : ∀ t < M, (N₁ + t) ^ 3 < b ^ w₃)
+    (s2 : b ^ w₂ ≤ b ^ 2 * M ^ 2) (s3 : b ^ w₃ ≤ b ^ 2 * M ^ 3) : Conj10.Setup b w₂ w₃ N₁ M
+def Conj10.Cong : ℕ → ℕ → ℕ → Prop :=
+fun b N₁ t => b - 1 ∣ (N₁ + t) ^ 2 + (N₁ + t) ^ 3
+def Conj10.Scnt : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b w₂ w₃ N₁ t => Conj10.lowc b w₂ ((N₁ + t) ^ 2) + Conj10.lowc b w₃ ((N₁ + t) ^ 3)
+def Conj10.lowc : ℕ → ℕ → ℕ → ℕ :=
+fun b w N => ∑ i ∈ Finset.range w, if DigitSum.digit b i N < b / 2 then 1 else 0
+def DigitSum.digit : ℕ → ℕ → ℕ → ℕ :=
+fun b i N => N / b ^ i % b
+@[reducible] def Niceness.A : ℕ → Finset ℕ :=
+fun b => Niceness.sieveRoots b 2 3
+@[reducible] def Niceness.I : ℕ → Finset ℕ :=
+fun b => Niceness.lengthRoots b 2 3
+def Niceness.sieveRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ => Finset.filter (Niceness.DigitSumOK b e₁ e₂) (Niceness.lengthRoots b e₁ e₂)
+def Niceness.lengthRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ =>
+  {n ∈ Finset.range (b ^ Niceness.rootBound b e₁ e₂) | Niceness.len b (n ^ e₁) + Niceness.len b (n ^ e₂) = b}
+def Niceness.rootBound : ℕ → ℕ → ℕ → ℕ :=
+fun b e₁ e₂ => (b - 2) / (e₁ + e₂) + 1
+def Niceness.DigitSumOK : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b e₁ e₂ n => n ^ e₁ + n ^ e₂ ≡ b * (b - 1) / 2 [MOD b - 1]
+def Niceness.lowHalfCount : ℕ → ℕ → ℕ :=
+fun b n => List.countP (fun d => decide (d < b / 2)) (Niceness.word b 2 3 n)
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+def Niceness.conj10 : Prop :=
+∃ c,
+  0 < c ∧
+    ∃ B,
+      ∀ b ∈ Niceness.powTwoFamily,
+        B ≤ b → c * ↑(Niceness.A b).card / √↑b ≤ ↑{n ∈ Niceness.A b | Niceness.lowHalfCount b n = b / 2}.card
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+Niceness.* constants: 227, declared outside NicenessConjectures.*: 0
+names containing `.Niceness.` inside another namespace: 0
+Ladder.conj10_even uses Niceness.A from NicenessConjectures.Basic
+Ladder.conj10_even uses Niceness.lowHalfCount from NicenessConjectures.Statements
+Ladder.theoremJ_A uses Niceness.A from NicenessConjectures.Basic
+Ladder.theoremJ_A uses Niceness.word from NicenessConjectures.Basic
+Audit.lean:106:52: warning: exponent 6101 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Audit.lean:108:25: warning: exponent 6400 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Audit.lean:111:52: warning: exponent 6701 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+@Conj10.I_structure : ∀ {b : ℕ},
+  64 ≤ b →
+    b % 5 ≠ 1 →
+      ∃ N₁ M,
+        Conj10.Setup b ((2 * b + 3) / 5) (b - (2 * b + 3) / 5) N₁ M ∧
+          (∀ (n : ℕ), n ∈ Niceness.I b ↔ N₁ ≤ n ∧ n < N₁ + M) ∧
+            ∀ t < M,
+              Niceness.len b ((N₁ + t) ^ 2) = (2 * b + 3) / 5 ∧ Niceness.len b ((N₁ + t) ^ 3) = b - (2 * b + 3) / 5
+@Conj10.card_cong_lower : ∀ {b w₂ w₃ N₁ M : ℕ},
+  64 ≤ b → Conj10.Setup b w₂ w₃ N₁ M → ↑M ≤ 2 * ↑b * ↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card
+exit 0

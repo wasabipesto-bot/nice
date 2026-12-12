@@ -777,3 +777,531 @@ rises from 0.640 to 0.6405.
 4. **Natural-number form of #E:** #E·b^σ ≤ b^λ.
 5. **The edge term of the law of large numbers** is the explicit 4000(ℓ+1)² (PROOF: 2(b − g) + 1 with
    b − g ≤ 4λ + 2κ + 5h + 7); the design's b − g is at most 6λ + 2κ + 12 with its own λ, κ.
+
+## 5. Every lemma, module by module
+
+Conventions as in `conj6`: every module starts with `set_option linter.unusedVariables false`,
+`open Finset WeylTop`, `namespace Edge`; lemmas about a configuration sit in a section with
+`variable {ι : Type*} [Fintype ι] [DecidableEq ι]`. "compiled" = the statement type-checks in `scratch-e` with
+`sorry`; "**proved**" = it compiles there without `sorry` (file named; copy the proof). Statements already
+printed in §1 are not repeated. Mathlib names in `code font` were checked in this Mathlib (by compiling a proof
+that uses them, or with `#check`, `scratch-e/ScratchE/Names.lean`), unless marked (to prove).
+
+### 5.1 `Edge.Defs` ★ (compiled)
+
+The definitions of §1.2, and for θ (compiled in `Try4.lean`):
+
+```lean
+def lamT (b : ℕ) : ℕ := lamE b 10 1 2            -- = 1668 * (Nat.log 2 b + 1)
+def kapT : ℕ := kapE 10 1                        -- = 807 (`rfl`)
+def ssT (b : ℕ) : ℕ := (Conj6.LL b - 1 - lamT b - kapT) / 2
+def TTT (b : ℕ) : ℕ := Conj6.LL b - 1 - ssT b
+def midT (b : ℕ) : Finset (ℕ × ℕ) := midE (lamT b) kapT (ssT b) (Conj6.LL b - 1)
+def P2T (b : ℕ) : Finset ℕ :=
+  Ico (lamT b) (ssT b) ∪ Icc (ssT b + 2 * lamT b) (2 * (Conj6.LL b - 1) - kapT - 2)
+def P3T (b : ℕ) : Finset ℕ :=
+  Ico (lamT b) (ssT b) ∪ Icc (ssT b + 2 * lamT b) (3 * (Conj6.LL b - 1) - kapT - 2)
+theorem Res_iff_ResK … : Conj6.Res b lam pos fq a ↔ ResK b lam (b ^ Conj6.kap) pos fq a := Iff.rfl  -- proved
+theorem T6_iff : Conj6.T6 ↔ Theta 633 1000 := Iff.rfl                                              -- proved
+```
+
+### 5.2 `Edge.Arith` ★★ (E-D1's arithmetic; mostly **proved**)
+
+```lean
+theorem gcd_dvd_of_primepow_free {b lam n₀ : ℕ} (hb : 2 ≤ b) (hl : 1 ≤ lam)
+    (hdiv : ∀ p ∈ b.primeFactors, ¬ p ^ lam ∣ n₀) (N : ℕ) : Nat.gcd n₀ (b ^ N) ∣ b ^ (lam - 1)
+theorem dvd_of_mul_primepow_free {b lam n₀ N : ℕ} (hb : 2 ≤ b) (hl : 1 ≤ lam)
+    (hdiv : ∀ p ∈ b.primeFactors, ¬ p ^ lam ∣ n₀) (hN : 2 * lam ≤ N + 1) {Z : ℤ}
+    (h : (b : ℤ) ^ N ∣ Z * (n₀ : ℤ)) : (b : ℤ) ^ lam ∣ Z
+theorem big_ltK {b : ℕ} (hb : 2 ^ 80 ≤ b) (d m : ℕ) :
+    2 ^ 80 * (b ^ d) ^ 26 * b ^ m < b ^ (m + (26 * d + 1) + 1)
+theorem big_leK {b : ℕ} (hb : 2 ^ 80 ≤ b) (d : ℕ) : 2 ^ 68 * (b ^ d) ^ 22 ≤ b ^ (26 * d + 1)
+theorem card_div_le {b : ℕ} (hb : 2 ≤ b) (lam : ℕ) :
+    ((range (b ^ lam)).filter (fun a => ∃ p ∈ b.primeFactors, p ^ lam ∣ a)).card ≤ b * (b / 2) ^ lam
+theorem card_famE_le {b : ℕ} (hb : 4 ≤ b) (j : ℕ) : (famE b j).card ≤ b ^ (2 * j)
+theorem big_ell2 (l : ℕ) (hl : 100 ≤ l) : 10 ^ 9 * (l + 1) ^ 2 ≤ 2 ^ l
+theorem block_mod {b lam s T : ℕ} (hs : lam ≤ s) (H a : ℕ) :
+    (H * b ^ (s + T) + a) % b ^ lam = a % b ^ lam
+```
+
+- `gcd_dvd_of_primepow_free`, `dvd_of_mul_primepow_free`: **proved** (`Try1.lean`; Lemma D1.1).
+  `Nat.factorization_prime_le_iff_dvd`, `Nat.factorization_pow`, `Nat.factorization_le_iff_dvd`,
+  `Nat.Prime.pow_dvd_iff_le_factorization`, `Nat.Prime.factorization_pos_of_dvd`,
+  `Nat.factorization_eq_zero_of_not_dvd`, `Nat.exists_prime_and_dvd`, `Nat.gcd_eq_gcd_ab`,
+  `Int.natCast_dvd_natCast`, `mul_dvd_mul_iff_right`.
+- `card_div_le`, `card_famE_le`, `big_ell2`, `block_mod`: **proved** (`Try4.lean`, `Try2.lean`; Proposition X′
+  (a), (b)). `Nat.le_of_mem_primeFactors`, `Finset.card_biUnion_le`, `Finset.sum_le_card_nsmul`,
+  `Nat.choose_le_pow`, `Nat.lt_two_pow_self`.
+- `big_ltK`, `big_leK` ★: the proofs of `Conj6.big_lt`, `Conj6.big_le` with `14` ↦ `d`: 2^80 < b² and
+  b²·(b^d)^26·b^m = b^(m + 26d + 2) (`ring`); 2^68 ≤ b and b·(b^d)^22 = b^(22d+1) ≤ b^(26d+1)
+  (`← pow_mul`, `← pow_succ'`, `Nat.pow_le_pow_right`).
+
+### 5.3 `Edge.PhaseK` ★★ (Lemma P′)
+
+```lean
+theorem res_of_g1K {b : ℕ} (hb : 2 ≤ b) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) {s lam n₀ Q : ℕ} (hl : 1 ≤ lam)
+    (hdiv : ∀ p ∈ b.primeFactors, ¬ p ^ lam ∣ n₀) (hμ : s + 2 * lam + 1 ≤ Conj6.lvl pos fq)
+    (hz : ∃ z : ℤ, (Q : ℝ) * ((b : ℝ) ^ s * (2 * n₀ * Conj6.EE b pos fq 2
+      + 3 * (n₀ : ℝ) ^ 2 * Conj6.EE b pos fq 3)) = z) :
+    ((b : ℤ) ^ lam) ∣ (Q : ℤ) * (2 * Conj6.numE b pos fq 2 + (n₀ : ℤ) * (3 * Conj6.numE b pos fq 3))
+
+set_option maxRecDepth 20000 in
+theorem es_resK {b s T lam d : ℕ} (hb : 2 ^ 80 ≤ b) (pos : ι → ℕ × ℕ)
+    (hpw : ∀ i, (pos i).1 = 2 ∨ (pos i).1 = 3)
+    (hlo : ∀ i, s + 2 * lam ≤ (pos i).2)
+    (hhi2 : ∀ i, (pos i).1 = 2 → (pos i).2 + (26 * d + 1) + 2 ≤ 2 * s + 2 * T)
+    (hhi3 : ∀ i, (pos i).1 = 3 → (pos i).2 + (26 * d + 1) + 2 ≤ 3 * s + 3 * T)
+    (hT : s + lam + (26 * d + 1) ≤ T) (hl : 1 ≤ lam)
+    {n₀ : ℕ} (hdiv : ∀ p ∈ b.primeFactors, ¬ p ^ lam ∣ n₀) {fq : ι → ℤ} (h0 : fq ≠ 0)
+    (hres : ¬ ResK b lam (b ^ (26 * d + 1)) pos fq n₀) :
+    ‖∑ x ∈ range (b ^ T), ee (Conj6.phase b pos fq (n₀ + x * b ^ s))‖
+      < ((b : ℝ) ^ d)⁻¹ * ((b ^ T : ℕ) : ℝ)
+```
+
+- `res_of_g1K`: the proof of `Conj6.res_of_g1` down to
+  `hdvd : (b : ℤ) ^ m ∣ (Q : ℤ) * (2 * numE … 2 + (n₀ : ℤ) * (3 * numE … 3)) * (n₀ : ℤ)` with `lvl = s + m`
+  (unchanged: `numE_spec`, cast to ℤ, cancel `b ^ s`); then
+  `exact dvd_of_mul_primepow_free hb hl hdiv (by omega : 2 * lam ≤ m + 1) hdvd` replaces the two lines with
+  `IsCoprime`.
+- `es_resK`: the proof of `Conj6.es_res` (`Conj6/Phase.lean`, lines 205–289) with: `((b : ℝ) ^ 14)⁻¹` ↦
+  `((b : ℝ) ^ d)⁻¹` (`hδ1` by `inv_le_one_of_one_le₀ (one_le_pow₀ …)`); `kap` ↦ `26 * d + 1` (so
+  `hk : kap = 365` disappears and the `omega` calls see a linear term in d); `big_lt hb m` ↦ `big_ltK hb d m`
+  (the rewrite `m + 366 = T * 3` becomes `3 * T - (26 * d + 1) - 1 + (26 * d + 1) + 1 = T * 3`, by `omega`);
+  `big_le hb` ↦ `big_leK hb d`; the first case `refine ⟨1, …, res_of_g2 hb2 pos fq hμ ?_⟩` unchanged
+  (`Conj6.res_of_g2` proves the divisibility by `b ^ lam` from `2 * s + lam ≤ lvl`); in the second case
+  `hμ1 := Conj6.lvl_ge pos h0 hlo : s + 2 * lam + 1 ≤ lvl` and `res_of_g1K hb2 pos fq hl hdiv hμ1 ?_`; the `M₁`
+  clause as before (`Conj6.g1_int`, `big_ltK hb d (lvl - s)`, `lvl - s + (26 d + 1) + 1 ≤ T` by `omega` from
+  `¬ 2 * s + lam ≤ lvl` and `hT`). The membership `Q ∈ Icc 1 (b ^ (26 * d + 1))` from `big_leK`.
+  `hl` is used now (for `res_of_g1K`); `hfq` is dropped (it was unused).
+
+### 5.4 `Edge.ResonanceK` ★★ (Lemma C′, Proposition X′)
+
+```lean
+theorem ResK_congr {b lam K : ℕ} (pos : ι → ℕ × ℕ) (fq : ι → ℤ) {a a' : ℕ}
+    (h : a % b ^ lam = a' % b ^ lam) : ResK b lam K pos fq a ↔ ResK b lam K pos fq a'
+theorem resWK_congr {b lam K : ℕ} (pos : ι → ℕ × ℕ) {a a' : ℕ} (h : a % b ^ lam = a' % b ^ lam) :
+    resWK b lam K pos a = resWK b lam K pos a'
+theorem resWK_nonneg (b lam K : ℕ) (pos : ι → ℕ × ℕ) (a : ℕ) : 0 ≤ resWK b lam K pos a
+open Classical in
+theorem card_resK_le {b : ℕ} (hb : 2 ≤ b) (lam K : ℕ) (pos : ι → ℕ × ℕ)
+    (hinj : Function.Injective pos) (hpw : ∀ i, (pos i).1 = 2 ∨ (pos i).1 = 3) {fq : ι → ℤ}
+    (hfq : fq ∈ Conj6.Freq b pos) (h0 : fq ≠ 0) (hW : Conj6.Wt b pos fq ≠ 0) :
+    (((range (b ^ lam)).filter (fun a => ResK b lam K pos fq a)).card : ℝ)
+      ≤ 6 * (K : ℝ) ^ 2 * ((b : ℝ) / 2) ^ lam
+theorem sum_resWK_le {b : ℕ} (hb : 2 ≤ b) (lam K : ℕ) (pos : ι → ℕ × ℕ)
+    (hinj : Function.Injective pos) (hpw : ∀ i, (pos i).1 = 2 ∨ (pos i).1 = 3)
+    (hp : ∀ i, (pos i).2 + 1 ≤ b) :
+    ∑ a ∈ range (b ^ lam), resWK b lam K pos a
+      ≤ ((b : ℝ) ^ 2) ^ Fintype.card ι * (6 * (K : ℝ) ^ 2 * ((b : ℝ) / 2) ^ lam)
+theorem card_excE_le …                                            -- §1.3
+```
+
+- `ResK_congr`, `resWK_congr`, `card_resK_le`, `sum_resWK_le`: the texts of `Conj6.Res_congr`,
+  `Conj6.resW_congr`, `Conj6.card_res_le`, `Conj6.sum_resW_le` with `Res` ↦ `ResK`, `b ^ kap` ↦ `K`
+  (`I := {1, 2} ×ˢ Icc 1 K`, `hIcard : I.card = 2 * K`, each `F cq` has at most `3 * K * (b / 2) ^ lam`
+  elements, total `6 * K ^ 2 * (b / 2) ^ lam` in ℕ, then the cast with `Nat.cast_div_le`). `K = 0` is harmless
+  (`Icc 1 0 = ∅`). `resWK_nonneg`: `Finset.sum_nonneg`, `Conj6.wt_nonneg`.
+- `card_excE_le` ★★ (Proposition X′; `open Classical`): write λ, κ for `lamE b j ρ σ`, `kapE j ρ`.
+  1. `excE ⊆ Ediv ∪ Eres` (`Finset.filter_or`), `Ediv` bounded by `card_div_le` and
+     `Nat.cast_div_le` (as reals: ≤ b·(b/2)^λ).
+  2. `hsum : ∑ a ∈ range (b ^ λ), ∑ J ∈ famE b j, resWK … a ≤ (b : ℝ) ^ (2 * j) * ((b : ℝ) ^ (2 * j) * (6 * ((b ^ κ : ℕ) : ℝ) ^ 2 * ((b : ℝ) / 2) ^ λ))`:
+     `Finset.sum_comm`, per J `sum_resWK_le hb2 λ (b ^ κ) (fun p : J => (p : ℕ × ℕ)) Subtype.val_injective …`
+     (the hypotheses from `J ⊆ posE b`: `mem_product`, `mem_insert`, `mem_range`), `Fintype.card_coe`,
+     `(b²)^#J ≤ b^(2j)`, then `card_famE_le` cast.
+  3. Markov: for `a ∈ Eres` the inner sum exceeds `((b : ℝ) ^ (j + ρ))⁻¹`; `Finset.card_nsmul_le_sum`, then
+     `Finset.sum_le_sum_of_subset_of_nonneg (filter_subset …)` with `resWK_nonneg`.
+  4. Arithmetic in ℝ, then back to ℕ with `exact_mod_cast`: with N = 5j + ρ + 2κ,
+     `#E ≤ (6·b^N + b)·(b/2)^λ`, `6·b^N + b ≤ b^(N+1)` (b ≥ 7), and
+     `hkey : b ^ (161 * j + 53 * ρ + σ + 3) ≤ 2 ^ lamE b j ρ σ` from `Nat.lt_pow_succ_log_self` exactly as
+     `hkey` in `Conj6.exists_prefix` (`Nat.pow_le_pow_left`, `← pow_mul`); `N + 1 + σ = 161j + 53ρ + σ + 3`
+     by `unfold kapE; ring`/`omega`. The shape of the final step is that of `harith` in `Conj6.exists_prefix`
+     (`div_pow`, `field_simp`).
+  The longest lemma of the E1 group (about 110 lines); statement and exponents are fixed by [bc §1].
+
+### 5.5 `Edge.EquiK` ★★ (E1)
+
+`joint_countK` (statement in `scratch-e/ScratchE/Defs.lean`, compiled):
+
+```lean
+theorem joint_countK {b s T lam j ρ : ℕ} (hb : 2 ^ 100 ≤ b) (J : Finset (ℕ × ℕ)) (hJ : J.card ≤ j)
+    (hpw : ∀ p ∈ J, p.1 = 2 ∨ p.1 = 3) (hlo : ∀ p ∈ J, s + 2 * lam ≤ p.2)
+    (hhi2 : ∀ p ∈ J, p.1 = 2 → p.2 + kapE j ρ + 2 ≤ 2 * s + 2 * T)
+    (hhi3 : ∀ p ∈ J, p.1 = 3 → p.2 + kapE j ρ + 2 ≤ 3 * s + 3 * T)
+    (hpb : ∀ p ∈ J, p.2 + 1 ≤ b) (hT : s + lam + kapE j ρ ≤ T) (hl : 1 ≤ lam)
+    {n₀ : ℕ} (hdiv : ∀ p ∈ b.primeFactors, ¬ p ^ lam ∣ n₀)
+    (hW : resWK b lam (b ^ kapE j ρ) (fun p : J => (p : ℕ × ℕ)) n₀ ≤ ((b : ℝ) ^ (j + ρ))⁻¹)
+    (v : J → ℕ) (hv : ∀ p, v p < b) :
+    |(((range (b ^ T)).filter
+          (fun x => ∀ p : J, DigitSum.digit b p.1.2 ((n₀ + x * b ^ s) ^ p.1.1) = v p)).card : ℝ)
+        - ((b ^ T : ℕ) : ℝ) * ((b : ℝ)⁻¹) ^ J.card|
+      ≤ ((b ^ T : ℕ) : ℝ) * (2 * ((b : ℝ) ^ (J.card + ρ))⁻¹)
+```
+
+- `joint_countK`: the proof of `Conj6.joint_count` (`Conj6/Equi.lean`) with: `c fq := ∏ i, dcoef b (pos i).2 (v i) (fq i)`;
+  `joint_expand hb2 pos v (n₀ + x * b ^ s)` (the filter is already over `p : J`, so the two `by_cases` on
+  `∀ p ∈ J` are not needed: `Finset.card_filter`, then `joint_expand` directly); `hc0` by
+  `dcoef_zero hb2 _ (hv i)`; `hcW` by `norm_dcoef_le hb2 _ (hv i) _`; δ = `((b : ℝ) ^ (3 * j + ρ))⁻¹`;
+  `hSres` by `es_resK (d := 3 * j + ρ) hb80 pos … hl hdiv h0 hres` (`kapE j ρ` unfolds to `26 * (3 * j + ρ) + 1`);
+  `hsumWt : ∑ … Wt ≤ ((b : ℝ) ^ 2) ^ J.card` (`sum_Wt_le`, `Fintype.card_coe`); the final step:
+  `δ * (b²)^#J ≤ (b^(#J+ρ))⁻¹` because `2 * #J + (#J + ρ) ≤ 3 * j + ρ`, and `(b^(j+ρ))⁻¹ ≤ (b^(#J+ρ))⁻¹`
+  (`inv_anti₀`, `pow_le_pow_right₀`); stated with a helper
+  `have : ((b : ℝ) ^ (3 * j + ρ))⁻¹ * ((b : ℝ) ^ 2) ^ J.card ≤ ((b : ℝ) ^ (J.card + ρ))⁻¹` proved by
+  `rw [inv_mul_le_iff₀, …]` and `pow_le_pow_right₀` after `← pow_mul, ← pow_add`.
+- `E1` ★: (1) from `hn₀` and `mem_filter`, `mem_range` (with `Nat.mod_lt`): `hdiv' : ∀ p ∈ b.primeFactors,
+  ¬ p ^ λ ∣ n₀ % b ^ λ` and `hsum : ∑ J' ∈ famE b j, resWK … (n₀ % b ^ λ) ≤ ((b : ℝ) ^ (j + ρ))⁻¹`
+  (`not_or`, `not_lt`). (2) `hdiv` for `n₀`: p ∣ b gives `p ^ λ ∣ b ^ λ` (`pow_dvd_pow_of_dvd`), so
+  `p ^ λ ∣ n₀ ↔ p ^ λ ∣ n₀ % b ^ λ` (`(Nat.dvd_mod_iff h).symm`). (3) `J ∈ famE b j` (`mem_filter`,
+  `mem_powerset`, `mem_product`: from `hpw`, `hpb`), `Finset.single_le_sum` with `resWK_nonneg`, then
+  `resWK_congr` with `Nat.mod_mod`. (4) `joint_countK` with `lam := lamE b j ρ σ` (`1 ≤ lamE`: the first factor
+  is ≥ 3), `v := fun p : J => v p`; convert the filter (`∀ p ∈ J` ↔ `∀ p : J`, `DigitSum.digit` unfolded) and
+  the two real expressions (`X * (b⁻¹)^k = b^T / b^k`, `X * (2 * (b^(k+ρ))⁻¹) = 2 * b^T / b^(k+ρ)`;
+  `push_cast`, `field_simp`).
+- `E1_block` ★: E-D6 item 1; `add_right_comm` for `H * b^m + x * b^s + a`; `omega` for the positions after
+  `simp only [midE, mem_union, mem_product, mem_singleton, mem_Icc]`; `block_mod` with `s + (m - s) = m`.
+
+### 5.6 `Edge.Bonf` ★ (**proved**: `Try1.lean`)
+
+```lean
+theorem bonf_sign {P : Type*} [DecidableEq P] (a : P → ℝ) (G : Finset P)
+    (h0 : ∀ p ∈ G, 0 ≤ a p) (h1 : ∀ p ∈ G, a p ≤ 1) :
+    ∀ K : ℕ, 0 ≤ (-1 : ℝ) ^ K * (∏ p ∈ G, (1 - a p)
+        - ∑ J ∈ G.powerset, if J.card < K then (-1 : ℝ) ^ J.card * ∏ p ∈ J, a p else 0)
+theorem prod_one_sub_bonf {P : Type*} [DecidableEq P] (G : Finset P) (a : P → ℝ)
+    (h0 : ∀ p ∈ G, 0 ≤ a p) (h1 : ∀ p ∈ G, a p ≤ 1) (K : ℕ) :
+    |∏ p ∈ G, (1 - a p)
+        - ∑ J ∈ G.powerset.filter (fun J => J.card < K), (-1 : ℝ) ^ J.card * ∏ p ∈ J, a p|
+      ≤ ∑ J ∈ G.powersetCard K, ∏ p ∈ J, a p
+```
+
+Lemma D2.1. `Finset.induction_on`, `Finset.sum_powerset_insert`, `Finset.powersetCard_eq_filter`,
+`Even.neg_one_pow`, `Odd.neg_one_pow`. Imports only Mathlib.
+
+### 5.7 `Edge.Occupancy` ★★ (half **proved**)
+
+- `count_in_set`: **proved** (`Try2.count_in_set'`; Lemma D2.2). `Fintype.piFinset (fun _ : J => U)`,
+  `Fintype.card_piFinset`, `Finset.card_eq_sum_card_fiberwise`; the pattern w : ↥J → ℕ is extended to ℕ × ℕ by
+  `fun p => if h : p ∈ J then w ⟨p, h⟩ else 0` to call `E1`.
+- `count_avoid`: **proved** (`Try3.count_avoid'`; Lemma D2.3). `Finset.prod_boole`, `Finset.card_filter`,
+  `Finset.sum_comm`, `Finset.sum_pow_mul_eq_add_pow`, `Finset.abs_sum_le_sum_abs`; the last step is
+  `nlinarith` from three two-sided bounds.
+- `binom_moment` ★ (Corollary D2.4; optional): `missing b G n` is `((range b).filter q).card` with
+  `q v := ∀ p ∈ G, dg b p n ≠ v`; `Conj6.powersetCard_filter_card (range b) q k` turns `C(missing, k)` into the
+  number of `U ∈ (range b).powersetCard k` with `∀ v ∈ U, q v`; `Finset.sum_comm`; for each U the inner count
+  is the avoid-count (`∀ v ∈ U, ∀ p ∈ G, dg ≠ v` ↔ `∀ p ∈ G, dg ∉ U`); `count_avoid` with `U.card = k`
+  (`mem_powersetCard`), `card_powersetCard`, `card_range`.
+- `tail_small`, `one_add_pow_le`: **proved** (`Try4.lean`; Lemma D2.5). `Nat.choose_le_pow_div`,
+  `Nat.factorial_mul_pow_le_factorial`, `Nat.lt_pow_succ_log_self`, `Real.add_one_le_exp`, `Real.exp_nat_mul`,
+  `Real.exp_one_lt_d9`.
+- `avoid_small` ★: `count_avoid` with `j := KL b`, `ρ := 2`, `K := KL b`; `one_add_pow_le` and `tail_small`
+  with `q := U.card`; `2 / b² * 9 + 1 / (2 b²) ≤ 19 / b²`.
+
+```lean
+theorem avoid_small {b σ s T n₀ : ℕ} (hb : 2 ^ 100 ≤ b) {G : Finset (ℕ × ℕ)}
+    (hG : GoodFibre b (KL b) 2 σ s T n₀ G) (hGb : G.card ≤ b) {U : Finset ℕ} (hU : U ⊆ range b)
+    (hq : U.card ≤ 2) :
+    |(((range (b ^ T)).filter (fun x => ∀ p ∈ G, dg b p (n₀ + x * b ^ s) ∉ U)).card : ℝ)
+        - (b : ℝ) ^ T * (1 - (U.card : ℝ) / b) ^ G.card| ≤ (b : ℝ) ^ T * (19 / (b : ℝ) ^ 2)
+theorem moment1 … :
+    |∑ x ∈ range (b ^ T), (missing b G (n₀ + x * b ^ s) : ℝ)
+        - (b : ℝ) ^ T * (b * (1 - 1 / (b : ℝ)) ^ G.card)| ≤ (b : ℝ) ^ T * (19 / b)
+theorem moment2 … :
+    ∑ x ∈ range (b ^ T), (missing b G (n₀ + x * b ^ s) : ℝ) ^ 2
+      ≤ (b : ℝ) ^ T * (b * (1 - 1 / (b : ℝ)) ^ G.card + 19 / b
+          + (b : ℝ) ^ 2 * (1 - 2 / (b : ℝ)) ^ G.card + 19)
+```
+
+- `moment1` ★★: `(missing b G n : ℝ) = ∑ v ∈ range b, if ∀ p ∈ G, dg b p n ≠ v then 1 else 0`
+  (`Finset.card_filter`, cast); `Finset.sum_comm`; the inner sum over x is the avoid-count for `U = {v}`
+  (`∀ p ∈ G, dg ∉ {v}` ↔ `∀ p ∈ G, dg ≠ v`, `mem_singleton`); `avoid_small` with `card_singleton`;
+  `abs_sum_le_sum_abs`; `b · 19/b² = 19/b`.
+- `moment2` ★★: `N₀² = ∑ v, ∑ w, 1[v missing]·1[w missing]` (`Finset.sum_mul_sum`, `← ite_and`/`mul_ite`); the
+  inner sum over x is the avoid-count for `U = {v, w}`; `card_pair` (v ≠ w) or `pair_eq_singleton` (v = w);
+  bound each by `X·((1 − #U/b)^g + 19/b²)` (upper half of `avoid_small`); split the double sum into the
+  diagonal (`b` terms, #U = 1) and the rest (at most `b²` terms, #U = 2, value ≥ 0); e.g. bound the summand by
+  `if v = w then X·(π₁ + 19/b²) else X·(π₂ + 19/b²)` and use `Finset.sum_ite_eq`. Budget 80 lines.
+- `fibre_var` ★: Lemma D3.1; expand `(N − μ)² = N² − 2μN + μ²` under the sum (`Finset.sum_sub_distrib`,
+  `← Finset.mul_sum`), then `nlinarith` with `moment1`, `moment2`, `π₂ ≤ π₁²` (`pow_le_pow_left₀` on
+  `1 − 2/b ≤ (1 − 1/b)²`, `← pow_mul`), `0 ≤ π₁ ≤ 1`, `58 ≤ b / 2`.
+- `fibre_lln` ★: `Finset.card_nsmul_le_sum` on the filter with the bound `t² · b < (N − μ)²`
+  (`abs_lt`/`sq_lt_sq'`, `Real.sq_sqrt`), `Finset.sum_le_sum_of_subset_of_nonneg`, then divide.
+
+### 5.8 `Edge.Roots` ★★ (E-D4; independent of E1)
+
+Statements in §4 E-D4 and in `scratch-e/ScratchE/Roots.lean` (compiled):
+
+```lean
+theorem root_len {b n : ℕ} (hb : 2 ≤ b) (h : n ∈ Niceness.I b) :
+    b ^ (Conj6.LL b - 1) ≤ n ∧ n < b ^ Conj6.LL b
+theorem I_convex {b n₁ n n₂ : ℕ} (hb : 2 ≤ b) (h₁ : n₁ ∈ Niceness.I b) (h₂ : n₂ ∈ Niceness.I b)
+    (h1 : n₁ ≤ n) (h2 : n ≤ n₂) : n ∈ Niceness.I b
+theorem card_I_ge {b : ℕ} (hb : 2 ^ 100 ≤ b) (h5 : b % 5 ≠ 1) :
+    b ^ (Conj6.LL b - 1) ≤ (Niceness.I b).card
+open Classical in
+theorem card_partial_le {b m : ℕ} (hb : 2 ≤ b) :
+    ((Niceness.I b).filter (fun n =>
+        ¬ ∀ n' ∈ Finset.Ico (n / b ^ m * b ^ m) ((n / b ^ m + 1) * b ^ m), n' ∈ Niceness.I b)).card
+      ≤ 2 * b ^ m
+theorem card_block_fibres (b s T H : ℕ) (hb : 1 ≤ b) (P : ℕ → Prop) [DecidablePred P] :
+    ((Ico (H * b ^ (s + T)) ((H + 1) * b ^ (s + T))).filter P).card
+      = ∑ a ∈ range (b ^ s),
+          ((range (b ^ T)).filter (fun x => P (H * b ^ (s + T) + a + x * b ^ s))).card
+theorem distinctLetters_eq {b : ℕ} (hb : 2 ≤ b) (n : ℕ) :
+    Niceness.distinctLetters b n =
+      ((range (Niceness.len b (n ^ 2))).image (fun i => n ^ 2 / b ^ i % b) ∪
+        (range (Niceness.len b (n ^ 3))).image (fun i => n ^ 3 / b ^ i % b)).card
+theorem distinct_vs_missing {b n : ℕ} (hb : 2 ≤ b) (hn : n ∈ Niceness.I b) (G : Finset (ℕ × ℕ))
+    (hG : ∀ p ∈ G, (p.1 = 2 ∧ p.2 < 2 * Conj6.LL b - 1) ∨ (p.1 = 3 ∧ p.2 < 3 * Conj6.LL b - 2)) :
+    b - missing b G n ≤ Niceness.distinctLetters b n ∧
+      Niceness.distinctLetters b n + G.card ≤ (b - missing b G n) + b
+theorem mu_near {b g : ℕ} (hb : 2 ≤ b) (hg : g ≤ b) :
+    -1 ≤ (b : ℝ) * (1 - 1 / (b : ℝ)) ^ g - b * Real.exp (-1) ∧
+      (b : ℝ) * (1 - 1 / (b : ℝ)) ^ g - b * Real.exp (-1) ≤ (b : ℝ) - g
+```
+
+- `root_len` ★★ (D4.1): `Niceness.I b` unfolds to `lengthRoots b 2 3` (`mem_filter`, `mem_range`); n ≠ 0 since
+  `len b 0 = 0`. With `N := Nat.log b n + 1` (`Nat.length_digits b n hb hn`): `b^(N−1) ≤ n < b^N`
+  (`Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`); `len b (n^e) = Nat.log b (n^e) + 1` and
+  `e·(N−1) ≤ Nat.log b (n^e) < e·N` (`Nat.le_log_of_pow_le`, `Nat.log_lt_of_lt_pow`; the lower half is the
+  `key` inside `Conj6.mem_I`, not exported: re-prove). Then `omega` after `unfold Conj6.LL`.
+- `I_convex` ★ (D4.2): `Nat.length_digits` and `Nat.log_mono_right` (with `Nat.pow_le_pow_left`); the case
+  n₁ = 0 cannot occur (b ≥ 2); `Conj6.mem_I hb`.
+- `card_I_ge` ★ (D4.3): `Conj6.lead_ok hb h5`; `Ico (c₀ * b^(L−1)) ((c₀+1) * b^(L−1)) ⊆ I b` by
+  `Conj6.len_eq` twice and `Conj6.mem_I`; `Nat.card_Ico`, `card_le_card`.
+- `card_partial_le` ★★ (D4.4): if `I b` is empty, `simp`; else `Finset.min'`, `Finset.max'`
+  (`Finset.min'_le`, `Finset.le_max'`), the filter ⊆ `Ico (H₋ b^m) ((H₋+1) b^m) ∪ Ico (H₊ b^m) ((H₊+1) b^m)`;
+  `Nat.div_mul_le_self`, `Nat.lt_succ_mul…`/`Nat.div_add_mod` for `n ∈ [⌊n/b^m⌋ b^m, (⌊n/b^m⌋+1) b^m)`, and
+  "two numbers in one block with n′ < n₋ ≤ n ⇒ ⌊n₋/b^m⌋ = ⌊n/b^m⌋" (`Nat.div_le_div_right`, antisymmetry, or
+  `Nat.div_eq_of_lt_le`); `card_union_le`, `Nat.card_Ico`.
+- `card_block_fibres` ★★ (D4.5): `Finset.card_eq_sum_card_fiberwise` with `f n := n % b^s` into
+  `range (b^s)`; for each a a bijection x ↦ `H * b^(s+T) + a + x * b^s` between `range (b^T)` filtered and the
+  fibre (`Finset.card_bij` or `card_nbij'` with inverse `n ↦ (n - H * b^(s+T)) / b^s`); `pow_add`,
+  `Nat.add_mul_mod_self_right`, `Nat.mod_eq_of_lt`. The pattern is `Conj6.sum_classes` (for `range X` and ℂ).
+- `distinctLetters_eq`, `distinct_vs_missing` ★★ (D4.6): for b ≥ 2 and any x,
+  `(Nat.digits b x).toFinset = (range (Nat.digits b x).length).image (fun i => x / b^i % b)`: ⊇ is
+  `Conj6.digit_mem_digits`; ⊆ by `List.mem_iff_getElem` and `Nat.getD_digits` (`List.getD_eq_getElem`).
+  `List.toFinset_append`. For the second lemma: `root_len` gives `2L − 1 ≤ len b (n²)`, `3L − 2 ≤ len b (n³)`
+  (`Nat.le_log_of_pow_le` again); the values at G: `(range b).filter (∃ p ∈ G, dg b p n = ·)` has
+  `b − missing` elements (`Finset.filter_not`, `card_sdiff`/`filter_card_add_filter_neg_card_eq_card`) and
+  equals `G.image (dg b · n)` (digits `< b`: `Nat.mod_lt`); split `range ℓ₂ = P₂ ∪ (range ℓ₂ ∖ P₂)` with
+  `P₂ = {t : (2, t) ∈ G}` (as `G.filter (·.1 = 2)` mapped by `Prod.snd`), `Finset.image_union`,
+  `card_union_le`, `card_image_le`, and `#G = #P₂ + #P₃`. The longest lemma of the module (about 90 lines).
+- `mu_near`: **proved** (`Try2.mu_near'`; D4.7).
+
+### 5.9 `Edge.LLN` ★★
+
+```lean
+theorem card_midE (lamv kapv s m : ℕ) : (midE lamv kapv s m).card
+      = (2 * m - kapv - 2 + 1 - (s + 2 * lamv)) + (3 * m - kapv - 2 + 1 - (s + 2 * lamv))  -- proved
+set_option maxRecDepth 20000 in
+theorem paramsL {b : ℕ} (hb : 2 ^ 100 ≤ b) (h5 : b % 5 ≠ 1) :
+    3 * lamL b + kapL b + 2 ≤ Conj6.LL b ∧ (midL b).card ≤ b ∧
+      b ≤ (midL b).card + 6 * lamL b + 2 * kapL b + 12 ∧
+      12 * lamL b + 4 * kapL b + 25 ≤ 4000 * (Nat.log 2 b + 1) ^ 2 ∧
+      (∀ p ∈ midL b, (p.1 = 2 ∧ p.2 < 2 * Conj6.LL b - 1) ∨ (p.1 = 3 ∧ p.2 < 3 * Conj6.LL b - 2)) ∧
+      ∀ H a : ℕ, a % b ^ lamL b ∉ excE b (KL b) 2 1 →
+        GoodFibre b (KL b) 2 1 (lamL b) (Conj6.LL b - 2 - lamL b)
+          (H * b ^ (lamL b + (Conj6.LL b - 2 - lamL b)) + a) (midL b)
+```
+
+- `paramsL`: the first five conjuncts **proved** (`Try2.paramsL'`): `big_ell2` gives 10^9(ℓ+1)² ≤ b; rewrite
+  `lamL b = 322 * (ℓ+1)^2 + 1076 * (ℓ+1)`, `kapL b = 156 * (ℓ+1) + 521` (`unfold …; ring`), generalise
+  `(ℓ+1)^2 = q` and then `ℓ`, with `101 * (ℓ+1) ≤ q`; `omega`. The sixth conjunct ★: `unfold GoodFibre`; the
+  positions by the same `simp only [midE, …]` + `omega` (`lamE b (KL b) 2 1` is `lamL b` by `rfl`); the residue
+  by `block_mod le_rfl H a`.
+- `LLN_cov` ★★★ (D4.9; about 130 lines; the main assembly). With m = L − 2, λ = `lamL b`, T = m − λ,
+  X = b^T, G = `midL b`, g = `G.card`, μ = b(1 − 1/b)^g, `bad n` the predicate of the statement:
+  1. `hdev : ∀ n ∈ I b, bad n → t * √b < |(missing b G n : ℝ) − μ|` from `distinct_vs_missing`, `mu_near`,
+     `paramsL` (cast the ℕ inequalities; `abs_lt`/`abs_sub_abs_le_abs_sub`, `linarith`).
+  2. `𝓗 := ((I b).image (· / b^m)).filter (fun H => ∀ n' ∈ Finset.Ico (H b^m) ((H+1) b^m), n' ∈ I b)`;
+     `(I b).filter bad ⊆ partial ∪ 𝓗.biUnion (fun H => (Ico (H b^m) ((H+1) b^m)).filter bad)`;
+     `card_union_le`, `card_biUnion_le`, `card_partial_le`.
+  3. For H ∈ 𝓗: `card_block_fibres b λ T H` (m = λ + T), split `range (b^λ)` by `a ∈ excE …`:
+     the part in E contributes at most `#E · b^T` (`card_filter_le`), `card_excE_le hb (KL b) 2 1` gives
+     `#E · b ≤ b^λ`; the rest by `fibre_lln (paramsL … H a ha) hGb ht` after `hdev` (monotonicity of the
+     filter: `card_le_card (monotone_filter_right …)`; every element of the fibre is in `I b` because the block
+     is full).
+  4. `#𝓗 · b^m ≤ #(I b)`: the blocks are pairwise disjoint subsets of `I b` (`card_biUnion` with disjointness
+     from `Nat.div` being constant on a block, or `Finset.card_eq_sum_card_fiberwise` for `n ↦ n / b^m` on
+     `I b`, which gives `#(I b) = Σ_H #{n ∈ I b : n / b^m = H} ≥ Σ_{H ∈ 𝓗} b^m`).
+  5. `2 b^m ≤ (2/b)·#(I b)` from `card_I_ge` (b^(L−1) = b · b^(L−2)); add.
+- `LLN` ★ (D4.10): `by_cases h : t ^ 2 ≤ b / 2`; first case from `LLN_cov` (`3 / b ≤ 3 / 2 / t ^ 2`:
+  `div_le_div_iff₀`); second case: the filter is empty (`Finset.filter_eq_empty_iff`): `distinctLetters b n ≤ b`
+  (`List.toFinset_card_le`, `List.length_append`, the two lengths sum to b for n ∈ I b), `Real.exp_one_gt_d9`,
+  `Real.exp_one_lt_d9` for 0.36 < e⁻¹ < 0.37 (`Real.exp_neg`), `0.7 * b < t * √b` from `t² > b/2`
+  (`Real.sq_sqrt`, `abs_lt_of_sq_lt_sq'` or `lt_of_pow_lt_pow_left₀`).
+- `almost_all_lower` ★ (D4.11): `LLN` at `t := ε * √b / 2`; `Real.mul_self_sqrt`; the filter is a subset.
+
+### 5.10 `Edge.Theta` ★★ (E-D5)
+
+```lean
+set_option maxRecDepth 20000 in
+theorem paramsT {b : ℕ} (hb : 2 ^ 100 ≤ b) (h5 : b % 5 ≠ 1) :                    -- proved (`Try4.lean`)
+    1 ≤ lamT b ∧ lamT b ≤ ssT b ∧ ssT b + lamT b + kapT ≤ TTT b ∧
+      ssT b + TTT b = Conj6.LL b - 1 ∧ lamT b ≤ Conj6.LL b - 1 ∧ 10 * (ssT b - lamT b) ≤ b ∧
+      19999 * b ≤ 100000 * (2 * (ssT b - lamT b)) ∧ 2 * (ssT b - lamT b) ≤ b ∧
+      79999 * b ≤ 100000 * (midT b).card ∧ (midT b).card ≤ b ∧
+      (∀ p ∈ midT b, (p.1 = 2 ∨ p.1 = 3) ∧ ssT b + 2 * lamT b ≤ p.2 ∧
+        (p.1 = 2 → p.2 + kapT + 2 ≤ 2 * (ssT b + TTT b)) ∧
+        (p.1 = 3 → p.2 + kapT + 2 ≤ 3 * (ssT b + TTT b)) ∧ p.2 + 1 ≤ b ∧
+        (p.1 = 2 → p.2 ∈ P2T b) ∧ (p.1 = 3 → p.2 ∈ P3T b)) ∧
+      (∀ i ∈ P2T b, i < 2 * Conj6.LL b - 1) ∧ (∀ i ∈ P3T b, i < 3 * Conj6.LL b - 2)
+theorem exists_prefixE {b : ℕ} (hb : 2 ^ 100 ≤ b) :                              -- proved from `card_excE_le`
+    ∃ a' : ℕ, a' < b ^ lamT b ∧ a' % b = b - 1 ∧ a' ∉ excE b 10 1 2
+theorem count_geT {b c₀ a x : ℕ} (hb : 2 ^ 100 ≤ b) (h5 : b % 5 ≠ 1) (ha : a < b ^ ssT b) :
+    ((Ico (lamT b) (ssT b)).image (fun i => DigitSum.digit b i (a ^ 2)) ∪
+        (Ico (lamT b) (ssT b)).image (fun i => DigitSum.digit b i (a ^ 3))).card +
+      ((range b \ ((Ico (lamT b) (ssT b)).image (fun i => DigitSum.digit b i (a ^ 2)) ∪
+          (Ico (lamT b) (ssT b)).image (fun i => DigitSum.digit b i (a ^ 3)))).filter
+        (fun v => ∃ p ∈ midT b, dg b p (c₀ * b ^ (Conj6.LL b - 1) + a + x * b ^ ssT b) = v)).card
+      ≤ ((P2T b).image (fun i => (c₀ * b ^ (Conj6.LL b - 1) + a + x * b ^ ssT b) ^ 2 / b ^ i % b) ∪
+          (P3T b).image (fun i => (c₀ * b ^ (Conj6.LL b - 1) + a + x * b ^ ssT b) ^ 3 / b ^ i % b)).card
+```
+
+- `paramsT`, `exists_prefixE`, `numericsT`: **proved** (`Try4.lean`, `Try1.lean`).
+- `count_geT` ★: the proof of `Conj6.count_ge` with the new names (`digit_pow_congr`, `root_mod`,
+  `card_union_of_disjoint`, `card_le_card`); `dg` unfolds to the digit expression.
+- `theta_holds` ★★★ (about 170 lines): the structure of `Conj6.T6_holds` (`Conj6/Main.lean`, steps 1–8):
+  step 1 `paramsT`, `Conj6.lead_ok`; step 2 `exists_prefixE`; step 3 `Conj6.exists_completion (lam := lamT b)`;
+  step 4 `Conj6.root_spec` and `GoodFibre b 10 1 2 (ssT b) (TTT b) n₀ (midT b)` (the residue:
+  `hpre`, `haa'`, `Nat.mod_eq_of_lt`); step 5 for `v ∈ range b \ S`: `count_avoid hb (by norm_num) hGood
+  (singleton_subset_iff.2 …) (K := 10) le_rfl` gives the upper bound on the avoid-count; with
+  `hπ : (1 − 1/b)^g ≤ Real.exp (−(g/b))` (`Real.one_sub_le_exp_neg`, `Real.exp_nat_mul`, as in `mu_near`) and
+  `hη : 2/b · (1+1/b)^g + 3·C(g,10)·(1/b)^10 ≤ 10⁻⁶` (`(1+1/b)^g ≤ e ≤ 3` as `one_add_pow_le`;
+  `Nat.choose_le_pow_div 10 g`, `(g/b)^10 ≤ 1`; `norm_num [Nat.factorial]`; `6/b ≤ 10⁻⁷`);
+  the hit-count is `X − avoid` per v (`Finset.filter_not`/`card_filter` complement over `range (b^T)`), sum over
+  `v ∈ V` and `Finset.sum_comm` to `∑ x, #{v ∈ V : hit}`; step 6 `count_geT`; step 7 `numericsT` with
+  `y := 2(s−λ)/b`, `G := g/b`, `π := (1 − 1/b)^g`, `η` as above, multiplied by b; step 8
+  `Finset.exists_le_of_sum_le`, `lead_ok`'s interval, `P2T`, `P3T`.
+- `T6_of_theta` ★: unfold both; `omega` on the last conjunct (`633 * b * 10 ≤ 6405 * b`).
+- `theta_I`, `conj6_theta` ★: as `Conj6.conj6_of_T6` (`len_eq`, `mem_I`, `card_le_distinctLetters`), with
+  `B := max (2^100) 2` and 6405/10000.
+
+### 5.11 `Edge.E3` ★★ (optional; about 110 lines)
+
+Statement in §1.7. Proof: `S.filter pat` and `S` are sums over `H ∈ 𝓗` of block counts (`Finset.filter_biUnion`
+/ `card_biUnion` with the blocks disjoint: `Finset.disjoint_left`, `Nat.div` constant on a block);
+`card_block_fibres b s T H` for `fun n => P (n / b^(s+T)) (n % b^s) ∧ pat n`: on the fibre a,
+`(H b^(s+T) + a + x b^s) / b^(s+T) = H` and `… % b^s = a` (a < b^s), so the fibre a contributes
+`if P H a then #{x : pat (n₀ + x b^s)} else 0` with n₀ = H b^(s+T) + a, and `n₀ % b^λ = a % b^λ`
+(`block_mod hs`). For `a % b^λ ∉ excE`: `E1`; else the trivial bound `|c − X/b^k| ≤ X` for `0 ≤ c ≤ X`. Sum
+with `abs_sum_le_sum_abs`. The count of the exceptional fibres is `X` times their number
+(`card_block_fibres` again for `fun n => P … ∧ n % b^λ ∈ excE`, where `(n₀ + x b^s) % b^λ = a % b^λ`).
+
+## 6. Milestones
+
+One leg ≈ 500–900 proved lines (the legs of `conj6` took 10–15 minutes each from a design of this kind).
+
+| | what | modules | depends on | size | parallel with |
+|---|---|---|---|---|---|
+| **M0** | skeleton: the package, every module with every statement of §1/§5 and `sorry`, the **proved** lemmas copied from `scratch-e` (`Try1`–`Try4`), `Check.lean`; full build | all | | 600 (existing) | |
+| **M1** | Lemma P′ | `Arith` (rest: `big_ltK`, `big_leK`), `PhaseK` | M0 | 200 | M2, M3, M4 |
+| **M2** | Lemma C′, Proposition X′, **E1** | `ResonanceK`, `EquiK` | M0 (statement of `es_resK`) | 520 | M1, M3, M4 |
+| **M3** | fibre moments and the fibre law of large numbers | `Occupancy` (rest) | M0 | 210 | M1, M2, M4 |
+| **M4** | roots of I_b | `Roots` (rest) | M0 | 260 | M1, M2, M3 |
+| **M5** | **the law of large numbers** | `LLN` | M3, M4 (statements) | 260 | M6, M7 |
+| **M6** | **θ = 0.6405** | `Theta` | M0 (`count_avoid`, `card_excE_le` statements) | 310 | M5, M7 |
+| **M7** | E3 | `E3` | M0 (`E1`, `card_block_fibres` statements) | 110 | M5, M6 |
+| **A** | audit as `LEANC/BRIEF-AUDIT.md` (axioms, statement against this blueprint, no `sorry`) | | all | | |
+
+Order of priority if legs are scarce: M0, M1, M2 (E1 complete); M3, M4, M5 (the law of large numbers);
+M6; M7. With two builders: {M1, M2} then {M3, M4} then {M5, M6}, M7 with the audit. M6 can start right after
+M0 (it uses `count_avoid`, already proved from the statement of `E1`), so θ does not wait for the law of large
+numbers. Estimate: M0 plus **seven legs** (M1–M7), about 1,900 new proved lines.
+
+Riskiest first inside each: M2 `card_excE_le` (long arithmetic), M5 `LLN_cov` (assembly), M6 `theta_holds`
+(assembly), M4 `distinct_vs_missing` (lists against finsets).
+
+## 7. Risks and open choices
+
+### 7.1 Risks, most serious first
+
+1. **The three assemblies are not test-proved:** `LLN_cov` (fibres to roots), `theta_holds`, `card_excE_le`.
+   Each is bookkeeping over lemmas whose statements compile and whose mathematics is in §4 with [bc] checks,
+   but each is 110–170 lines with casts between ℕ and ℝ and filters over dependent sums. If one stalls: for
+   `LLN_cov`, the fallback statement is the fibre law `fibre_lln` plus `E3`-style counting (no loss of
+   mathematics, a weaker headline); for `theta_holds`, 640/1000; for `card_excE_le`, nothing weaker is useful
+   (E1 depends on it), but its exponents are exact identities [bc §1].
+2. **The E1 group is a re-proof, not a reuse.** Five proved lemmas of `conj6` (`es_res`, `card_res_le`,
+   `sum_resW_le`, `exists_prefix`, `joint_count`) must be re-proved with parameters. The proofs are known to
+   compile for the old constants and the changes are listed line by line (§3.4, §5.3–§5.5), but `es_resK`
+   has symbolic exponents (26d + 1) where `es_res` had literals, so some `omega`/`norm_num` steps of the old
+   proof will need `ring_nf` or explicit `pow_add`. Not tried in the scratch package.
+3. **`omega` and recursion depth.** `paramsL`, `paramsT` need `set_option maxRecDepth 20000`; they pass, in 2–6
+   s. A formaliser who changes a parameter must rerun [bc §6], [bc §9] first.
+4. **θ's margin is 2.7·10^−5.** The numerical lemma is proved, and `paramsT` is proved with the bounds it
+   needs (0.19999, 0.79999), so the risk is confined to the two estimates of `theta_holds` step 5
+   (π ≤ e^(−g/b), η ≤ 10^−6), each with a factor of room.
+5. **Decidability.** `excE`, `resWK` are defined under `open Classical`; statements that mention them must be
+   elaborated with the same instances (as `Conj6.resW` and `Main.resW_congr` do: `classical` in proofs,
+   `open Classical in` before statements with filters over real inequalities). `card_partial_le` needs it too.
+
+### 7.2 Open choices (the director's)
+
+1. **θ: 6405/10000 or 640/1000.** Designed for 0.6405; the lower constant changes one line.
+2. **Whether to keep `h5` in `LLN`.** For b ≡ 1 (mod 5), I_b is empty (`root_len`'s inequality 5N − 3 ≤ b ≤ 5N)
+   and the statement holds trivially; dropping `h5` costs about ten lines. Kept, to match `Conj6`.
+3. **`binom_moment` and `E3`** are optional: neither is used by the law of large numbers or θ.
+4. **The edge constant 4000(ℓ+1)²** could be 2000(ℓ+1)² (§2.5) at the cost of using signs instead of the
+   triangle inequality in `LLN_cov` step 1.
+5. **A threshold below 2^100** is possible for everything except what `Conj6.lead_ok` and `Conj6.es_chain`
+   (2^80) impose; the parameter sets are consistent from about 2^22 [bc §6]. Not designed.
+
+### 7.3 What would change the architecture
+
+- If N_A for A ≠ {0} is wanted (values occurring exactly r times), E-D2 does not suffice: PROOF's Lemma B and
+  Lemma F are needed (a new module of about 250 lines, j ≥ 2K − 1; the variance then needs Efron–Stein or
+  μ₂ ≤ μ² for each r, CHECK G2).
+- If the middle must start at s + λ (PROOF's buffer), E-D1 must be replaced by PROOF's Lemma C(ii) and Lemma R
+  (divisor sums of b^λ with real exponents; about 200 more lines). No statement of the law of large numbers or
+  of θ would improve.
+- If a central limit theorem is wanted, the model's limit law must be formalised first (PROOF §8 item 1).
+
+### 7.4 Not settled by this blueprint
+
+- `LLN_cov`, `theta_holds`, `card_excE_le`, `es_resK`, `joint_countK`, `E1`, `E3`, `moment2`, `fibre_var`,
+  `distinct_vs_missing`, `card_partial_le`, `card_block_fibres`, `root_len` are designed and their statements
+  compile, but no proof of them was attempted.
+- Whether `Finset.card_eq_sum_card_fiberwise` or an explicit `card_biUnion` is shorter for the disjoint blocks
+  in `LLN_cov` step 4 and in `E3`.
+- The exact form of the final cast in `E1` from `joint_countK` (`X * (b⁻¹)^k` against `b^T / b^k`).
+
+## Appendix A. Mathlib names and pitfalls (v4.36.0, rev fc4f59e5)
+
+**Do not exist** (tried with `#check`): `Nat.le_digits_len_le`, `Nat.digits_len`,
+`Nat.digits_length_le_iff_lt_base_pow`, `Nat.lt_base_pow_iff_digits_length_le`, `Nat.card_primeFactors_le_log`.
+Use `Nat.length_digits b n hb hn : (Nat.digits b n).length = Nat.log b n + 1` with `Nat.log_mono_right`, and
+`b.primeFactors.card ≤ b` through `Icc 1 b` (as in `card_div_le`).
+
+**Exist** (checked): those listed in §5, and `Nat.card_multiples`, `Nat.getD_digits`, `Nat.digits_lt_base`,
+`List.mem_iff_getElem`, `List.toFinset_card_le`, `Nat.lt_base_pow_length_digits`,
+`Finset.exists_mem_notMem_of_card_lt_card`, `Finset.card_le_card_of_injOn`, `Finset.exists_le_of_sum_le`,
+`Finset.card_nsmul_le_sum`, `Finset.sum_le_card_nsmul`, `Finset.card_sdiff_of_subset`, `Finset.filter_or`,
+`Finset.card_union_le`, `Finset.card_image_le`, `Finset.sum_boole`, `Finset.card_filter`, `Nat.cast_div_le`,
+`Real.sqrt_le_sqrt`, `Real.sq_sqrt`, `Real.mul_self_sqrt`, `abs_sub_abs_le_abs_sub`,
+`Real.exp_one_lt_d9 : Real.exp 1 < 2.7182818286`, `Real.exp_one_gt_d9 : 2.7182818283 < Real.exp 1`,
+`Real.sum_le_exp_of_nonneg`, `Nat.factorial_mul_pow_le_factorial : m ! * (m + 1) ^ n ≤ (m + n)!`,
+`Nat.choose_le_pow_div (r n : ℕ) : (n.choose r : α) ≤ n ^ r / r !`.
+
+**Pitfalls** (beyond those of `LEAN610/conj6/NOTES.md`, which all apply):
+1. `∀ n' ∈ Finset.Ico …, n' ∈ Niceness.I b` inside a `filter` did not synthesise `DecidablePred`:
+   `open Classical in` before the statement.
+2. `omega` reported "maximum recursion depth" with the 31-digit literal and `10 ^ 9 * q ≤ b` in context:
+   `set_option maxRecDepth 20000 in` before the theorem.
+3. `Finset.card_eq_sum_card_fiberwise` takes `Set.MapsTo f ↑s ↑t`: use `Finset.mem_coe`.
+4. Two rewrites with nested left sides (`e1 : A = …`, `e2 : A * c = …`): `rw [e2, e1]`.
+5. `if_pos`, `if_neg`, `if_true`, `if_false`, `dif_pos` are deprecated (still work): `ite_cond_eq_true`,
+   `ite_true`, `dite_eq_left`, or `simp [h]`. `push_neg` is deprecated: `push Not`.
+6. To keep `set`/`simp` from unfolding long real expressions, introduce them as opaque variables
+   (`obtain ⟨r, hr⟩ : ∃ r : ℝ, r = … := ⟨_, rfl⟩; rw [← hr]`), as `count_avoid'` does.
+7. `Nat.factorial_mul_pow_le_factorial (m := 3) (n := n)` has `Nat.factorial 3` reduced to `6` by
+   unification with `6 * 4 ^ n ≤ (3 + n)!`; state the target with the literal.
+
+## What is finished, what is missing (state at the last save)
+
+- 2026-12-12 03:50 UTC: §0–§7 and Appendix A written. Every statement of §1 and §5 compiles in `scratch-e`
+  (`Defs.lean`, `Moments.lean`, `Roots.lean`, θ's definitions and `paramsT` in `Try4.lean`); proved there
+  without `sorry` of their own: `gcd_dvd_of_primepow_free`, `dvd_of_mul_primepow_free`, `bonf_sign`,
+  `prod_one_sub_bonf`, `numericsT` (`Try1`); `big_ell2`, `card_midE`, `paramsL` (five conjuncts), `mu_near`,
+  `count_in_set` (`Try2`); `count_avoid` (`Try3`); `block_mod`, `card_famE_le`, `card_div_le`,
+  `one_add_pow_le`, `tail_small`, `paramsT`, `exists_prefixE` (`Try4`). The check script passes
+  (`blueprintE_check_out.txt`). Missing: nothing of the brief's list; not attempted: the proofs named in §7.4.

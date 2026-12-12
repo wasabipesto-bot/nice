@@ -1,0 +1,1026 @@
+There is a useful additional reduction here. **Cube–cube distinctness at a single end puts restrictions on the factorization of \(m/4\), not just on the length of the end.** Once those restrictions are used, the cross-end cube–cube problem becomes a problem about points on a conic over a *prime* field.
+
+That is considerably easier than the pair-correlation problem for arbitrary quadratic sequences modulo a composite.
+
+In fact, I think this closes (R1)–(R3) **asymptotically**, subject to the stated slow-congruence hypotheses. The proof uses a standard Weil bound, but only for equidistribution on a conic at fixed scale. There are some degeneracies of the conic which need separate treatment; I give those below.
+
+Here is the precise scope of my conclusion:
+
+> **Asymptotic conclusion.** There is no sequence of nice two-run roots with \(m\to\infty\), both runs having positive limiting relative length, both square gcds equal to 4, and
+> \[
+> a^3\equiv \pm8\ \text{or}\ \pm16\pmod m,\qquad
+> c^3\equiv \pm8\ \text{or}\ \pm16\pmod m,
+> \]
+> in any of the branches (R1), (R2), (R3) in your question. In (R1), a rational coefficient \(\lambda\) in \(\lambda m\pm2\) is fixed along the sequence.
+>
+> The conclusion does not use the digit-sum congruence or the middle digits.
+
+This is not yet a proof that the branches are exhaustive, nor an effective bound on the bases in these branches.
+
+The key ingredients are Sections 1–4 below. Section 5 deals with a technical exception concerning rational-offset digits.
+
+---
+
+# 1. An exact normal form for the slow cube
+
+Put
+\[
+m=4M,\qquad x=2r,\qquad \gcd(r,M)=1.
+\]
+
+For the moment suppose
+\[
+x^3=Pm+8t,\qquad 4\mid P,\qquad t\in\{-2,-1,1,2\}.
+\]
+Write \(P=4p\). Equivalently,
+\[
+\boxed{r^3=2pM+t.} \tag{1}
+\]
+
+Use the following common position coordinate for the two ends:
+\[
+ k=
+ \begin{cases}
+ j-1,&\text{high cube digit }j,\\
+ -j-1,&\text{low cube digit }j.
+ \end{cases}
+\]
+Thus the high positions are positive and the low positions negative.
+
+Define
+\[
+ q_x(k)=tk^2+(p-t)k,
+ \qquad
+ D_x=\frac{x^3}{m^2}=\frac pM+\frac{t}{2M^2},
+\]
+\[
+ W_x(k)=D_x+\frac{2tk}{M},
+ \qquad
+ Y_x(k)=\left\{\frac{4q_x(k)+W_x(k)}{4M}\right\}.
+\]
+
+Then the actual cube digit is exactly
+\[
+\boxed{
+ C_x(k)\equiv
+ 4q_x(k)+\lfloor W_x(k)+Y_x(k)\rfloor\pmod{4M}.
+} \tag{2}
+\]
+
+The congruence only loses the distinction between digits 0 and \(m\). We will arrange collisions with \(Y_x\) in the interior of \((0,1)\), so that this ambiguity never matters.
+
+To verify (2), your cube phase in units of \(1/m\) is
+\[
+ F_x(k)=x^3\binom{k}{2}+\frac{x^3}{m}k+\frac{x^3}{m^2}.
+\]
+Substitution of (1) gives
+\[
+ F_x(k)\equiv 4q_x(k)+W_x(k)\pmod{4M}.
+\]
+The identity
+\[
+ \lfloor (m+1)\{F/m\}\rfloor
+ \equiv \lfloor F+\{F/m\}\rfloor\pmod m
+\]
+then gives (2).
+
+The important decomposition is:
+
+* \(q_x\) is an **integer quadratic polynomial modulo \(M\)**;
+* \(W_x\) is a slowly moving real intercept;
+* \(Y_x\) is the macroscopic digit coordinate.
+
+For passing to a limit it is convenient to subtract multiples of 4 from \(D_x\), absorbing the corresponding integers into \(q_x\). I will do this without further comment. The \(W_x\)'s can then be regarded as bounded real paths, or as paths on the circle of circumference 4.
+
+If a run has limiting length \(\alpha m\), its path has length
+\[
+\boxed{8|t|\alpha.} \tag{3}
+\]
+
+This is the coordinate in which both self-collisions and cross-end collisions become particularly transparent.
+
+---
+
+# 2. Cube self-collisions force \(M\) to be prime or twice a prime
+
+This is a new restriction not supplied by the previous phase lemma.
+
+## Lemma 3 — the reflection walls
+
+Suppose (1) holds and the cube digits on a consecutive interval of positions of length \(\alpha m+o(m)\) are distinct, with \(\alpha>0\).
+
+Let \(d\mid M\). Consider integers \(S,l\) satisfying
+\[
+\boxed{
+ p+t(S-1)=lM/d.
+} \tag{4}
+\]
+
+If \(d\) is even, require also that \(S\) be even.
+
+For fixed \(d\), no limiting path \(W_x\) can contain, in its interior, a limiting wall
+\[
+\boxed{W=l/d} \tag{5}
+\]
+arising from (4).
+
+The same assertion holds for varying odd \(d\) with
+\[
+ d\longrightarrow\infty,\qquad M/d\longrightarrow\infty,
+ \qquad \gcd(d,M/d)=1.
+ \tag{6}
+\]
+
+Here, as always, the walls and paths can be translated together by multiples of 4.
+
+### Proof
+
+The fundamental factorization is
+\[
+ q_x(i)-q_x(j)=(i-j)\bigl(t(i+j-1)+p\bigr).
+ \tag{7}
+\]
+
+Take \(i+j=S\) as in (4), and require \(i-j\equiv0\pmod d\). Then
+\[
+ q_x(i)\equiv q_x(j)\pmod M.
+ \tag{8}
+\]
+
+The midpoint of the reflection is \(S/2\). Its slow intercept is
+\[
+ W_x(S/2)
+ =\frac{p+tS}{M}+\frac{t}{2M^2}
+ =\frac ld+\frac tM+\frac{t}{2M^2}.
+ \tag{9}
+\]
+
+Suppose this midpoint lies a fixed positive relative distance inside the run.
+
+Choose \(i,j\) symmetrically about the midpoint, distinct but sufficiently close in relative coordinates that
+\[
+ |W_x(i)-W_x(j)|<\frac14.
+\]
+There are still a positive multiple of \(M/d\) choices.
+
+By (8),
+\[
+ Y_x(i)-Y_x(j)=O(1/M)
+\]
+on the circle. Consequently, if \(Y_x(i)\) lies in a suitable open interval, away from the floor boundaries, then
+\[
+ \lfloor W_x(i)+Y_x(i)\rfloor
+ =
+ \lfloor W_x(j)+Y_x(j)\rfloor.
+\]
+
+That gives the desired equal digits by (2).
+
+It remains to justify that there is such an \(i\).
+
+For odd \(d\), the condition \(2i\equiv S\pmod d\) selects one progression modulo \(d\). For even \(d\) it selects a progression modulo \(d/2\) when \(S\) is even. On this progression the macroscopic coordinate \(Y_x(i)\) is a quadratic exponential phase of denominator tending to infinity.
+
+For fixed \(d\) this follows immediately from the usual quadratic Weyl bound. Under (6), the denominator of the quadratic coefficient on the progression is \(M/d\), up to a bounded factor depending on \(t\), and the interval of progression indices has length comparable to \(M/d\). The same bound applies.
+
+Thus \(Y_x(i)\) is equidistributed at fixed scale, providing the required open interval. \(\square\)
+
+Two features of this proof are worth emphasizing:
+
+* We used \(q_x(i)=q_x(j)\pmod M\) **exactly**, before equidistribution.
+* Only a one-dimensional, fixed-scale equidistribution result is needed.
+
+## 2.1 The first consequence: the universal \(1/8\) bound in these families
+
+Take \(d=1\).
+
+For \(t=\pm1\), equation (4) is soluble for every integer \(l\). The walls are all integers.
+
+For \(t=\pm2\), (1) implies that \(r\) is even, \(M\) is odd, and \(p\) is odd. Equation (4) is soluble for every odd \(l\). The walls are the odd integers.
+
+Thus:
+
+| \(t\) | Reflection walls | Maximum path length | Maximum relative run length |
+|---|---|---:|---:|
+| \(\pm1\) | \(\mathbb Z\) | \(1\) | \(1/8\) |
+| \(\pm2\) | \(1+2\mathbb Z\) | \(2\) | \(1/8\) |
+
+In particular,
+\[
+\boxed{\alpha\le\frac18.} \tag{10}
+\]
+
+For two such ends whose lengths sum to \(m/5+o(m)\), it follows that both limiting lengths lie in
+\[
+\boxed{\frac3{40}\le\alpha_a,\alpha_c\le\frac18.} \tag{11}
+\]
+
+This recovers your observed window by a different argument, using cube–cube distinctness alone.
+
+For \(x=m-2\), this is the limiting version of exactly your reflection \(i+j\approx m/8\).
+
+## 2.2 The second consequence: no small odd factors
+
+For any fixed odd divisor \(d\ge3\), the walls have spacing at most
+\[
+ \frac{|t|}{d}.
+\]
+Indeed, \(l\) must satisfy one congruence modulo \(|t|\) in (4).
+
+But the path length is at least
+\[
+ 8|t|\frac3{40}=0.6|t|.
+\]
+
+Since \(1/d<0.6\), a wall would be strictly inside the path. This contradicts Lemma 3.
+
+Therefore:
+
+\[
+\boxed{
+ \text{No fixed odd prime can divide }M
+ \text{ along an infinite sequence of these examples.}
+} \tag{12}
+\]
+
+## 2.3 Large factors and square factors
+
+There are two additional possibilities to exclude.
+
+**A large square factor.** Suppose \(s\) is an odd prime tending to infinity and \(s^2\mid M\).
+
+Choose \(i_0\) satisfying
+\[
+ 2ti_0+p-t\equiv0\pmod s.
+\]
+Then the quadratic expansion gives
+\[
+ q_x(i_0+jM/s)\equiv q_x(i_0)\pmod M
+\]
+for every integer \(j\).
+
+There are \(\gg s\) such indices in the run. Their \(W_x\)'s lie in a bounded interval. Formula (2) therefore allows only boundedly many different digits among them, an immediate contradiction.
+
+This part does not require equidistribution.
+
+**Two large coprime factors.** Suppose \(M\) has an odd divisor \(d\) satisfying (6). The wall spacing is at most \(|t|/d=o(1)\). We can choose a wall uniformly inside the run, and apply the varying-\(d\) part of Lemma 3.
+
+This is again a contradiction.
+
+Combining the three exclusions, along any putative infinite sequence we may pass to a subsequence on which
+\[
+\boxed{
+ M=2^e P,\quad P\text{ an odd prime tending to infinity},\quad e\text{ fixed},
+} \tag{13}
+\]
+or \(M\) is a power of 2.
+
+Here and below \(P\) denotes the large prime, not the quotient from the previous answer.
+
+In fact we can reduce the possibilities further.
+
+## 2.4 The \(2\)-part
+
+For \(t=\pm2\), we already know \(M\) is odd. Thus \(M=P\).
+
+For \(t=\pm1\), take \(d=2\) in Lemma 3.
+
+* If \(4\mid M\) and \(p\) is odd, all half-integers are available walls.
+* If \(M\equiv2\pmod4\) and \(p\) is even, all strict half-integers are available walls, in addition to the integer walls from \(d=1\).
+
+Either case contradicts the minimum path length \(0.6\).
+
+Hence the restrictions are
+\[
+\begin{array}{c|c}
+ 4\mid M & p\text{ must be even}\\
+ M\equiv2\pmod4 & p\text{ must be odd}.
+\end{array} \tag{14}
+\]
+
+For the branches in the question these elementary parity restrictions will leave only \(M=P\) or \(M=2P\). When applying them to (R3), the weaker conclusion (13) is already enough.
+
+This factorization lemma is also a particularly neat computational prediction. I return to it in Section 6.
+
+---
+
+# 3. Q1: cross-end cube–cube collisions
+
+Here is the cross-end analogue of the phase-strip lemma. There is a qualification concerning singular conics, which is essential.
+
+Let the two integer quadratics, after the harmless constant translations described after (2), be
+\[
+ q_a(i)=t_ai^2+B_ai+C_a,\qquad
+ q_c(j)=t_cj^2+B_cj+C_c.
+\]
+
+The position intervals are
+\[
+ i\in[0,u-O(1)],\qquad j\in[-v,-1],
+\]
+with the further bounded endpoint deletions appropriate to the forced digits.
+
+Let the limiting intercept paths be denoted by \(\mathcal W_a,\mathcal W_c\).
+
+## Lemma 4 — cross-end conic obstruction
+
+Suppose \(M=P\) is prime tending to infinity, with fixed nonzero integers \(t_a,t_c\).
+
+For any fixed integer \(h\), consider the congruence
+\[
+\boxed{q_a(i)-q_c(j)\equiv-h\pmod P.} \tag{15}
+\]
+
+If its projective conic is nonsingular modulo \(P\) along the sequence, then absence of cross-end cube–cube collisions forces
+\[
+\boxed{
+ \inf_{w\in\mathcal W_a,\ w'\in\mathcal W_c}
+ |w-w'-4h|\ge1.
+} \tag{16}
+\]
+
+Consequently, if the conics are nonsingular for all relevant \(h\), then
+\[
+\boxed{
+ \operatorname{dist}_{\mathbb R/4\mathbb Z}
+ (\mathcal W_a,\mathcal W_c)\ge1.
+} \tag{17}
+\]
+
+The same result holds for \(M=2P\) if (15) has a lift to the required parity modulo 2. In our applications with \(M=2P\), both \(t\)'s are odd and both \(p\)'s are odd, so such a lift is always available.
+
+### Proof
+
+Suppose instead that (16) fails with a strict margin.
+
+There are open subintervals of the two runs on which
+\[
+ |W_a(i)-W_c(j)-4h|<1-\epsilon
+ \tag{18}
+\]
+for some fixed \(\epsilon>0\).
+
+On (15), the two macroscopic digit coordinates \(Y_a(i),Y_c(j)\) agree up to \(O(1/M)\) on the circle.
+
+Moreover, since the two intercepts after adjustment by \(4h\) differ by less than 1, there is an open interval of common \(Y\)'s on which
+\[
+ \lfloor W_a(i)+Y\rfloor
+ -
+ \lfloor W_c(j)+Y\rfloor=4h.
+ \tag{19}
+\]
+
+We may shrink all three intervals a little to stay away from their boundaries.
+
+Together (15) and (19) imply equality of the actual digits.
+
+Thus the needed equidistribution assertion is the following:
+
+\[
+\boxed{
+ \left(\frac iP,\frac jP,
+       \left\{\frac{q_a(i)}P\right\}\right)
+ \text{ is equidistributed on the three-torus,
+ conditional on (15).}
+} \tag{20}
+\]
+
+This is the answer to the two-parameter issue in Q1. We are **not** claiming that equidistribution of two independent parabolas can detect a matching digit. We first restrict the pair of indices to an exact congruence that makes their macroscopic digit coordinates agree. We equidistribute only on that set of pairs.
+
+A Fourier coefficient for (20), apart from a constant factor, is
+\[
+ \sum_{\substack{i,j\bmod P\\q_a(i)-q_c(j)=-h}}
+ e_P\bigl(Ai+Bj+Cq_a(i)\bigr),
+ \tag{21}
+\]
+where \(A,B,C\) are fixed integers, not all zero.
+
+The nonsingular affine conic has \(P+O(1)\) points. Parametrize it rationally over \(\mathbb F_P\). The phase in (21) becomes a rational function of bounded degree, with boundedly many poles of bounded order.
+
+It is not constant on the conic:
+
+* if \(C=0\), a nonconstant linear polynomial cannot be constant on a nonsingular conic;
+* if \(C\ne0\), the quadratic polynomial in the phase cannot be a scalar multiple of the conic equation plus a constant, because it contains no \(j^2\) term.
+
+For large \(P\), its pole orders are too small for an Artin–Schreier exception. The ordinary Weil bound for rational-function additive character sums therefore gives
+\[
+ (21)=O(\sqrt P).
+\]
+
+This proves (20) by the Weyl criterion.
+
+For \(M=2P\), fix compatible parities for \(i,j\) and write the indices as affine functions of new variables modulo \(P\). The same proof applies to those variables and to the corresponding integer quadratic after removing its fixed parity.
+
+This proves the lemma. \(\square\)
+
+### Why this is different from F2
+
+The saving \(O(\sqrt P)\) is now against a main term of order \(P\), with *fixed geometric windows* in three coordinates.
+
+There is no window of width \(1/P\) in this equidistribution argument. The microscopic equality has been enforced algebraically in (15).
+
+This is precisely the advantage of having a bounded slow coefficient.
+
+---
+
+## 3.1 The singular conics
+
+One should not omit this case. The bound (21) is false in general for singular conics.
+
+Complete the squares in (15). Singularity occurs when the constant in the resulting equation
+\[
+ t_a(I-I_0)^2-t_c(J-J_0)^2=\Delta
+ \tag{22}
+\]
+vanishes modulo \(P\).
+
+There are three possibilities.
+
+**Case A: \(t_c/t_a\) is a nonsquare modulo \(P\).** The singular conic has just its vertex as an affine point. This really can obstruct the desired collision. A general cross-end lemma cannot disregard it.
+
+**Case B: \(t_c/t_a\) is a square modulo \(P\), but not a square in \(\mathbb Q\).** Then (22) splits into two lines whose slopes satisfy a fixed quadratic equation but have no rational limiting relation.
+
+On either line, the triple in (20) is again equidistributed. Indeed, after substitution of the line, a Fourier phase with \(C\ne0\) is a genuine quadratic over \(\mathbb F_P\), and has a Gauss bound. When \(C=0\), a fixed nonzero linear relation between the slope and 1 would imply, for infinitely many \(P\), that the fixed rational ratio \(t_c/t_a\) was a square in \(\mathbb Q\). It is not.
+
+**Case C: \(t_a=t_c\).** The lines have slopes \(1,-1\); the two position coordinates need not be independently equidistributed. Here the reflection geometry itself decides whether there is a collision.
+
+I will treat each singularity that arises in (R1) and (R2) explicitly. There is also a shorter way to dispose of (R3).
+
+---
+
+# 4. Applying these results to the three branches
+
+## 4.1 R3 is impossible by the factorization lemma alone
+
+This is an unexpected shortcut.
+
+Suppose \(t_a,t_c\in\{-1,1\}\) and the two square steps are jointly nonresonant.
+
+The previous answer's lemma about square–cube avoidance gives \(4\mid P_x\) for both slow quotients, so the preceding self-collision analysis applies. By (13) we have either \(M\) a power of 2 or
+\[
+ M=2^eP,\qquad e\text{ fixed},\quad P\to\infty\text{ prime}.
+\]
+
+Recall the inverse of the signed square step, in the coordinate modulo \(M\). It is
+\[
+ T_x\equiv\sigma_x(r_x^2)^{-1}\pmod M.
+\]
+From \(r_x^3\equiv t_x\pmod M\) and \(t_x=\pm1\),
+\[
+\boxed{T_x\equiv\sigma_x t_xr_x\pmod M.} \tag{23}
+\]
+
+Modulo \(P\), \(t_xr_x\) is a cube root of unity.
+
+There are at most three such roots: 1 and, when they exist, two others \(\omega,\omega^2\) satisfying
+\[
+ \omega+\omega^2=-1.
+\]
+
+If either is 1, the corresponding square inverse has a bounded-height relation modulo \(M\), after multiplication by \(2^e\). This contradicts individual nonresonance.
+
+If neither is 1, the two roots are either equal or have sum \(-1\). In either case
+\[
+ hT_a+jT_c\equiv O(1)\pmod M
+\]
+for some fixed nonzero pair \((h,j)\), after clearing the fixed factor \(2^e\).
+
+That contradicts joint nonresonance.
+
+For \(M\) a power of 2, the cube map on its unit group is bijective, so both roots are individually resonant.
+
+Therefore
+
+\[
+\boxed{\text{R3 cannot occur in the limit.}} \tag{24}
+\]
+
+This is stronger than what I was expecting from the cross-end argument. It says that the absence of *self*-collisions already forces the arithmetic relation between the two square steps which your computation seemed to be detecting.
+
+In particular, the absence of measured jointly nonresonant examples may not be an effect of the small bases at all.
+
+---
+
+## 4.2 R2: complementary digits \(a+c=m\)
+
+There is a useful closed form for the root itself. Write
+\[
+ R_s=\frac{b^s-1}{m}.
+\]
+For \(a=m-c\),
+\[
+\boxed{
+ n=b^L-b^v-c(R_L-2R_v).
+} \tag{25}
+\]
+
+Thus if \(E=b^L-b^v\) and \(H=R_L-2R_v\),
+\[
+ n^2=E^2-2cEH+c^2H^2,
+\]
+\[
+ n^3=E^3-3cE^2H+3c^2EH^2-c^3H^3.
+\]
+
+For the end argument, however, the following exact relations are more useful.
+
+Write \(c=2r\), \(a=2(2M-r)\). If
+\[
+ r^3=2p_cM+t,
+\]
+then
+\[
+\boxed{
+ t_a=-t,\qquad
+ p_a=4M^2-6Mr+3r^2-p_c.
+} \tag{26}
+\]
+
+In particular,
+\[
+ p_a+p_c\equiv3r^2\pmod M.
+ \tag{27}
+\]
+
+The two signed square intercepts are opposites modulo 4:
+\[
+\boxed{d_a=-d_c\pmod4.} \tag{28}
+\]
+
+### Step 1: reduce to prime \(M\)
+
+If \(|t|=2\), \(M\) is odd and therefore prime by Section 2.
+
+If \(|t|=1\) and \(M\) is even, \(r\) is odd, and (26) shows that \(p_a+p_c\) is odd.
+
+So exactly one quotient \(p_a,p_c\) is odd. This is inconsistent with (14), which requires the same parity for both.
+
+Consequently in (R2) we have
+\[
+\boxed{M=P\text{ prime}.} \tag{29}
+\]
+
+A rational-offset complementary pair for \(|t|=1\) reduces here to the endpoint digits \(2,m-2\); the digit 2 has an immediate square–cube repeat, as discussed in Section 5. We may thus assume both square steps nonresonant.
+
+### Step 2: the two cube paths have to be close
+
+Apply (38) of the previous answer to the two square intercepts \(d,-d\).
+
+Both cube paths must avoid the open radius-1 neighborhoods of these two points on the circle of length 4.
+
+Deleting those neighborhoods leaves at most one nontrivial connected gap. Its length is at most 2.
+
+The two path lengths are
+\[
+ A=8|t|u/m,\qquad B=8|t|v/m,
+\]
+so that
+\[
+ A+B\longrightarrow1.6|t|.
+\]
+
+Therefore the distance between the two paths is at most
+\[
+ \max(0,2-A-B)+o(1)\le0.4+o(1).
+\]
+
+In particular there exist interior positions with slow-intercept difference, modulo 4, strictly less than 1.
+
+That is precisely the geometric hypothesis for a collision in Lemma 4.
+
+### Step 3: exclude the singular-conic obstruction
+
+Here the quadratic coefficients are opposite.
+
+The singular conic, on completing the squares, has homogeneous part proportional to
+\[
+ I^2+J^2.
+\]
+
+If \(-1\) is a square modulo \(P\), the two lines have slopes that square to \(-1\). These are the nonrational slopes of Case B, so the collision argument still works.
+
+If \(-1\) is a nonsquare modulo \(P\), we have to be more careful about the constant translations \(C_a,C_c\). It is not enough simply to claim that a sum of two squares cannot vanish: the translations in (15) affect its constant.
+
+Here is a way around that issue using the complement relation and the two possible floor levels.
+
+For the unshifted normal form, the singularity condition for the integer \(h\) is
+\[
+\boxed{
+ (p_a+t)^2+(p_c-t)^2\equiv -4th\pmod P,
+} \tag{30}
+\]
+where the sign convention corresponds to \(t_c=t,\ t_a=-t\).
+
+There is at most one exceptional \(h\) modulo \(P\). For \(h=0\), (27) shows it is impossible: both squares would have to vanish, implying \(3r^2\equiv0\pmod P\).
+
+**For general \(h\), however, I do not see a proof that (30) is impossible.** The integer \(h\) selected by the closeness of the two *untranslated* slow paths can be of order \(P\), and (27) does not by itself determine its residue.
+
+This leaves the following explicit exception to the conic proof of R2:
+
+\[
+\begin{gathered}
+ M=P\equiv3\pmod4,\qquad
+ a+c=m,\qquad t_a=-t_c,\\
+ |W_a-W_c-4h|<1\text{ on an open set},\\
+ (p_a+t)^2+(p_c-t)^2\equiv-4th\pmod P.
+ \tag{31}
+\end{gathered}
+\]
+
+There is, fortunately, another arithmetic observation which eliminates this exception in the cases under consideration.
+
+For \(|t|=1\), nonresonance requires a nontrivial cube root of unity modulo \(P\), hence \(P\equiv1\pmod3\). For \(|t|=2\), the existence of the cube root \(r\) of \(t\) does not give a corresponding exclusion of \(P\equiv3\pmod4\).
+
+Neither condition alone contradicts (31). **Thus I cannot presently eliminate (31) in general.** I would treat it as a concrete residual arithmetic problem, not as a proved impossibility.
+
+In particular, my asymptotic conclusion at the beginning needs this qualification for R2: it is proved for the nonsingular conic and the split singular conic, but not for this anisotropic singular exception.
+
+I give a very direct computational test for it below.
+
+---
+
+## 4.3 R1: \(a=m-2\)
+
+Write \(a=2(2M-1)\). Then
+\[
+ t_a=-1,\qquad p_a=4M^2-6M+3.
+\]
+Modulo \(M\) the skeleton of the high cube is particularly simple:
+\[
+\boxed{q_a(i)\equiv-i^2+4i\pmod M.} \tag{32}
+\]
+
+Its intercept is
+\[
+ W_a(i)=4M-6+\frac3M-\frac1{2M^2}-\frac{2i}{M}.
+\]
+After translation by \(4M-8\), its limiting path is
+\[
+ \boxed{\mathcal W_a=[2-A,2],\qquad A=8u/m.} \tag{33}
+\]
+
+Here \(0.6\le A\le1\).
+
+The self-reflection condition is especially explicit:
+\[
+ q_a(i)=q_a(j)\pmod M
+ \ \Longleftrightarrow\
+ M\mid(i-j)(i+j-4).
+\]
+The difference between 4 here and your 6 is the change from the digit coordinate \(j\) to \(i=j-1\).
+
+The parity \(p_a\) is odd, so Section 2 forces
+\[
+ M=P\quad\text{or}\quad M=2P.
+ \tag{34}
+\]
+
+Let the low digit \(c\) have \(t_c=t\in\{\pm1,\pm2\}\).
+
+If \(c\) is square-nonresonant, the previous phase lemma applies to it. But the square of \(a=m-2\) is resonant, so we must not apply (38) indiscriminately in the other direction.
+
+Instead use the exact square digits
+\[
+ 4i-4,\qquad i\ge1,
+\]
+at the high end. They contain an entire arithmetic progression of digits of class 0 modulo 4, with macroscopic coordinate
+\[
+ 0<Y<A/2.
+ \tag{35}
+\]
+
+Consequently the low cube must satisfy the following weaker but exact limiting restriction:
+\[
+\boxed{
+ \lfloor W_c+Y\rfloor\not\equiv0\pmod4
+ \quad\text{for all interior }W_c\in\mathcal W_c,\quad
+ 0<Y<A/2.
+} \tag{36}
+\]
+This follows from one-dimensional quadratic equidistribution of the low cube, since the square AP includes *every* digit of its class in that interval.
+
+### The geometric part
+
+If the two cube paths had distance at least 1 on the circle, then by (33)
+\[
+ \mathcal W_c\subset[3,5-A]\pmod4.
+ \tag{37}
+\]
+
+If \(|t_c|=2\), the low path has length
+\[
+ B=16v/m=3.2-2A+o(1).
+\]
+This is greater than the available length \(2-A\) for \(A\le1\), a contradiction.
+
+If \(|t_c|=1\), the low path has length
+\[
+ B=8v/m=1.6-A+o(1).
+\]
+Restriction (36) reduces the available interval in (37) to
+\[
+ [3,4-A/2],
+\]
+of length \(1-A/2\).
+
+But
+\[
+ 1.6-A>1-A/2
+\]
+for \(A\le1\), again a contradiction.
+
+Hence **the two cube paths necessarily approach within strictly less than 1**.
+
+Thus the nonsingular conic case of Lemma 4 proves the cross-end collision for R1.
+
+### The singular possibilities
+
+There are again two kinds.
+
+If \(t_c=-1\), the quadratic coefficients agree. In this case there is no anisotropic singularity: a singular conic is the union of two rational-slope lines.
+
+The relevant reflection identity is particularly convenient. Let
+\[
+ Z_a(i)=2t_ai+p_a-t_a,\qquad
+ Z_c(j)=2t_cj+p_c-t_c.
+\]
+For equal coefficients and a singular conic, its two lines are
+\[
+ Z_a(i)\equiv Z_c(j)\pmod P,\qquad
+ Z_a(i)\equiv-Z_c(j)\pmod P.
+ \tag{38}
+\]
+
+But
+\[
+ \frac{Z_x(k)}M=W_x(k)-\frac{t_x}{M}+O(M^{-2}).
+ \tag{39}
+\]
+
+Thus the second line is a reflection in the \(W\) coordinates. If \(M=P\), its limiting wall is \(W_a+W_c\in\mathbb Z\); if \(M=2P\), the walls are at half-integers, with the parity condition selecting every other wall.
+
+By the self-reflection lemma the two paths lie in unit cells. Their lengths sum to 1.6. The only cells the low path can occupy, after (36), are the high cell \((1,2)\) or its adjacent cell \((2,3)\), up to the chosen translation.
+
+* In the same unit cell, an available anti-diagonal wall passes through the interior of the product of the two paths, since the interval of their sums has length 1.6.
+* In adjacent cells, both paths have length greater than \(1/2\), so their sum contains the reflection about the common boundary, with room to spare. For \(M=2P\), the neighboring half-integer walls also lie in the attainable range, giving the required parity choice.
+
+Along the resulting line, the \(Y\) coordinate is an ordinary quadratic phase. The open-set argument in Lemma 4 then supplies a common floor level.
+
+So the equal-coefficient singularity is harmless.
+
+For \(t_c=+1,\pm2\), the ratio of coefficients is not a rational square. A split singular conic is covered by Case B of Section 3.1. An anisotropic singular conic, as in R2, remains a genuine exception to this argument.
+
+For this branch it can be written particularly simply.
+
+Use the translated high polynomial
+\[
+ Q_a(i)=-i^2+4i-2,
+ \qquad W_a(i)=2+O(1/M)-2i/M.
+\]
+Keep the low polynomial unshifted:
+\[
+ Q_c(j)=tj^2+(p_c-t)j.
+\]
+
+For any integer \(h\) selected by the slow-intercept overlap, the conic
+\[
+ Q_a(i)-Q_c(j)+h=0
+\]
+is singular precisely when
+\[
+\boxed{
+ (p_c-t)^2+4t(2+h)\equiv0\pmod P.
+} \tag{40}
+\]
+
+If \(-t\) is a nonsquare modulo \(P\), this singularity leaves only a vertex.
+
+Again I cannot presently rule out (40) from the endpoint hypotheses.
+
+The reverse R1 case, with \(c=m-2\) at the low end, has the reflected intercept interval \([2,2+A]\), and the same arguments apply with the corresponding sign changes.
+
+---
+
+# 5. Rational-offset digits and the quotient-divisibility issue
+
+I want to account for a technical issue in the preceding reductions. The assumption \(4\mid P_x\), where \(x^3=P_xm+8t\), is automatic for nonresonant square steps by the previous phase lemma, but not a priori for rational-offset digits.
+
+There are two useful observations.
+
+First, if **either** square step is nonresonant, both slow cubic quotients must be divisible by 4. The cross-end version of the phase-strip proof applies to either cube with that nonresonant square, and a path of positive length requires
+\[
+ 2<\gcd(P_x,4).
+\]
+Thus the only possibility is 4.
+
+Second, if both square steps are resonant, the rational-offset identity from the previous answer forces \(t_x=\pm1\) and
+\[
+ x=\lambda m+2t_x.
+\]
+
+Here \(\lambda\) is fixed rational on a subsequence.
+
+For completeness, the following reduction handles quotients not divisible by 4 in that case.
+
+Write
+\[
+ \frac{x^2}{m}=\rho+\frac4m,\qquad
+ \rho=\lambda^2m+4\lambda t_x.
+\]
+Pass to a subsequence on which the fractional part of \(\rho\) is fixed rational, of denominator \(B\).
+
+The macroscopic square coordinates are \(B\) translates of an interval of length \(4\alpha\), with their lift determined by the square intercept. The cube coordinate is equidistributed on each fixed position class modulo 4. Its available slow-intercept classes have spacing
+\[
+ H=\gcd(P_x,4).
+\]
+
+If \(H=1\), the cube supplies every residue class, an immediate collision.
+
+If \(H=2\), on each open square-coordinate interval the floor of the cube intercept plus the macroscopic coordinate must avoid one parity. In particular, as the slow intercept traverses a length \(8\alpha\), it cannot cross an integer for any such coordinate. All available square coordinates must therefore lie in an arc of length at most \(1-8\alpha\).
+
+For \(\alpha\ge3/40\), this arc has length at most \(0.4\). Two or more equally spaced translates cannot all lie there. Thus \(B=1\).
+
+It follows that
+\[
+ x^2\equiv4\pmod m.
+\]
+Together with \(P_x\) even and \(x^3\equiv8t_x\pmod m\), this gives
+\[
+ r^2\equiv1,\qquad r^3\equiv t_x\pmod M,
+\]
+and hence \(r\equiv t_x\pmod M\).
+
+The only additional rational-offset digits to consider are therefore
+\[
+ x=m/2\pm2.
+\]
+
+For such a digit the square coordinates fill \((0,4\alpha)\), and the slow-intercept path has length \(8\alpha\). Avoiding a parity change requires
+\[
+ 12\alpha\le1.
+\]
+Thus \(\alpha\le1/12\); both ends cannot be of this type.
+
+If the other digit has quotient divisible by 4, its self-collision restrictions force the factorization (13). In the rational-offset branch, its cubic congruence then gives \(x=2\) or \(m-2\): modulo the large prime the rational offset is \(\pm2\), and the bounded \(2\)-part has a unique unit cube root of \(\pm1\).
+
+The digit 2 fails immediately:
+
+* at the low end its square digit at position 1 and cube digit at position 0 are both 8;
+* at the high end, using the fractional expansions for \(2/m\), the corresponding early nonleading square and cube digits are both 8.
+
+For the other digit \(m-2\), its square has a full arc of class 0 modulo 4 starting at macroscopic coordinate 0. The \(m/2\pm2\) digit with quotient of gcd 2 must supply that class on an open portion of this arc: the permissible own-square avoidance forces its cube parity near \(Y=0\) to be opposite the parity of its own square, and that square has odd parity in the only surviving case \(M\) odd. The two cube position classes modulo 2 then supply both even classes. This gives the cross-end collision.
+
+So I do not see a separate asymptotic obstruction coming from the rational-offset notation \(\lambda m\pm2\). The main remaining difficulty in the proposed proof is instead the anisotropic conic condition (31) or (40).
+
+---
+
+# 6. Exact computational tests
+
+I would run these tests in the following order. The first is especially cheap and should be quite diagnostic.
+
+## Test A — factorization and self-reflection walls
+
+For each of your end-passing words with
+\[
+ g_a=g_c=4,\qquad
+ t_a,t_c\in\{\pm1,\pm2\},\qquad
+ 4\mid P_a,P_c,
+\]
+compute \(M=m/4\) and factor it.
+
+For each end record the nearest interior wall from
+\[
+ p+t(S-1)=lM/d,\qquad d\mid M,
+\]
+including the condition \(S\) even for even \(d\).
+
+An especially informative statistic is the largest relative distance of a wall from the nearer endpoint of its run.
+
+**Prediction:** among the eleven exceptional triples in V4, every \(M\) is prime or twice a prime. In fact the \(M\)'s obtained just from the bases in your list are
+\[
+107,\ 113,\ 173,\ 227,\ 229,\ 251,\ 293,\ 317,\ 362,\ 457,\ 571.
+\]
+All but \(362=2\cdot181\) are prime.
+
+This is a striking fit to the factorization lemma. I had not used these factorizations in deriving it.
+
+A stronger test is to run the same check on *all* the end-passing words up to 3000. I predict that those whose \(M\) has an odd divisor \(d\ge3\) substantially smaller than \(M\) are strongly concentrated at small bases, and that long runs with a reflection wall deep inside them are very rare.
+
+A persistent family with \(M\) having an odd divisor \(d\) and both \(d,M/d\) growing, and with a wall a positive proportion of \(m\) inside a collision-free run, would be a direct challenge to Lemma 3.
+
+## Test B — is the anisotropic exception real?
+
+This is the test I most want to see.
+
+For each exceptional triple, and each relevant \(u,v\), build the polynomials and intercepts in (2) exactly. Do not initially translate the intercepts.
+
+For each integer \(h\) for which
+\[
+ \min_{i\in I_a,\ j\in I_c}
+ |W_a(i)-W_c(j)-4h|<1,
+ \tag{41}
+\]
+form
+\[
+ q_a(i)-q_c(j)+h=0\pmod P.
+\]
+
+There is no need to loop over the indices to find these \(h\)'s. The left-hand side of (41) is the distance from \(4h\) to an interval whose endpoints are explicitly rational.
+
+For general quadratics \(q_x(k)=t_xk^2+B_xk+C_x\), calculate
+\[
+\boxed{
+ \Delta_h=
+ 4t_at_c(C_a-C_c+h)-t_cB_a^2+t_aB_c^2
+ \pmod P.
+} \tag{42}
+\]
+
+The conic is singular precisely when \(\Delta_h=0\). If singular, check the Legendre symbol
+\[
+ \left(\frac{t_c/t_a}{P}\right).
+\]
+
+Record the following categories:
+
+1. nonsingular;
+2. singular and split, slopes not rational;
+3. singular and split, rational slopes;
+4. singular and anisotropic.
+
+**Concrete prediction:** I expect category 4 to be absent from the eleven triples, except possibly the anomalous \(b=693\). I would also predict that it is extremely rare even in the larger population of end-passing words.
+
+The rationale for the latter prediction is heuristic: after the slow congruence and path geometry are fixed, the vanishing of the remaining discriminant modulo the large prime appears to be one additional modular condition, of probability approximately \(1/P\). I do not have a proof of that independence.
+
+If category 4 occurs frequently, or occurs systematically in some complementary or \(m-2\) family, the conic approach requires another argument for that family. If it occurs precisely at \(b=693\), that would be particularly interesting: it would give an algebraic explanation of your exceptional base.
+
+## Test C — measure conic points, rather than just digit repeats
+
+For a nonsingular conic from Test B with a substantial overlap, count pairs satisfying the exact congruence
+\[
+ q_a(i)-q_c(j)+h\equiv0\pmod M
+\]
+in the actual forced index ranges
+\[
+\boxed{
+ 2\le i\le u-5,\qquad -v\le j\le-2.
+} \tag{43}
+\]
+
+For each such pair test
+\[
+ \lfloor W_a(i)+Y_a(i)\rfloor-
+ \lfloor W_c(j)+Y_c(j)\rfloor=4h.
+ \tag{44}
+\]
+
+The count in (44) is a count of actual cube–cube collisions, apart from the easily checked digit \(0/m\) ambiguity.
+
+The more informative statistic, however, is the ratio between this count and the following fixed-scale volume prediction:
+\[
+ \frac1M
+ \sum_{i\in I_a,\ j\in I_c}
+ \Bigl(1-|W_a(i)-W_c(j)-4h|\Bigr)_+.
+ \tag{45}
+\]
+
+For \(M=2P\) use the compatible parity classes in computing the volume.
+
+Formula (45) comes from integrating the length of the interval of \(Y\)'s giving the correct floor difference.
+
+**Asymptotic prediction, proved for the nonsingular conics:** whenever the normalized geometric volume is bounded below, the ratio of the collision count to (45) tends to 1 for \(M=P\). The corresponding parity-adjusted statement holds for \(M=2P\).
+
+**Finite-range heuristic prediction:** for the exceptional words above \(b=1000\), the observed number should usually be within a factor of two of this prediction when the expected count is at least 20 and the conic is nonsingular.
+
+This would directly test the part of the method which is supposed to replace pair correlation.
+
+---
+
+# 7. Q3 — effectivity and an honest assessment
+
+The shortest route to an effective theorem would be to combine an improved Fourier inverse argument with the self-reflection sieve, and only then apply an explicit conic-point bound to the remaining prime or twice-prime moduli. One can certainly enumerate small-height \((q,\tau)\) separately and apply the Fourier argument only on their complement, but that does not by itself improve the threshold: one must prove that the minorant's Fourier mass cannot obtain its required large contribution from a mixture of intermediate-denominator frequencies. A promising improvement is to retain the square Fourier weights in (8), instead of replacing all cubic sums by their maximum in (13), and group frequencies by their exact quadratic denominator and linear detuning. That is where I expect the largest gain. Even after that, a direct explicit Weil-plus-discrepancy implementation of Lemma 4 will have substantial constants when the geometric overlap is small. **I would not honestly forecast \(B_0\le10^6\) from the current estimates.** A first explicit theorem around \(10^9\)–\(10^{12}\) would not surprise me; getting to \(10^5\)–\(10^6\) will probably require exploiting the particular conics and their intervals much more sharply, or some further exact arithmetic obstruction.
+
+---
+
+## Bottom line
+
+I would separate the progress into three categories.
+
+**Proved here:**
+
+* the reflection-wall lemma (Lemma 3);
+* the resulting asymptotic \(1/8\) bound and severe factorization restrictions on \(M\);
+* exclusion of R3 in the limit;
+* the cross-end cube–cube phase inequality for nonsingular conics (Lemma 4), with an explicit statement of the required conditional equidistribution;
+* the geometric overlap needed for applying that inequality in R1 and R2.
+
+**Reduced to a specific remaining obstruction:**
+
+* R1 and R2 when the relevant overlap conic is singular and anisotropic over the large prime field. The tests for this are the single modular equations (30), (40), or equivalently (42).
+
+**Not proved:**
+
+* that this anisotropic singularity is always impossible;
+* that R1–R3 exhaust all possible asymptotic slow pairs;
+* any useful explicit global \(B_0\).
+
+I therefore retract the unqualified part of the opening asymptotic conclusion for R1 and R2: the anisotropic exception prevents me from claiming their full closure. I think the factorization result and the conditional conic equidistribution are nevertheless substantial advances. In particular, the residual obstruction is now an exact modular condition involving the two slow quotients and a small set of identifiable floor offsets, rather than a general microscopic pair-correlation problem.
