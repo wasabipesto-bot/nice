@@ -23,7 +23,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
     comparison is not a Lean statement); g = 8, 34, 134; separate 2^23, 2^93, 2^379.
   - **Stage 3, `low_C_dy`:** dyadic arcs; g = e′ + f′ = 6, 24, 92; separate 5·2^(2a′ + c′ + 4) ≤ b.
 - **Thresholds** (least ln b allowed by the first hypothesis; claimed = evaluated by the audit from the Lean
-  hypotheses, `audit/numbers.py`, every entry to two decimals), at k = 4 and, in brackets, the infimum as k → ∞
+  hypotheses, `PUSH24/T/digitsum-low/audit/numbers.py`, every entry to two decimals), at k = 4 and, in brackets, the infimum as k → ∞
   (not attained):
 
   | stage | d = 2 | d = 3 | d = 4 |
@@ -56,7 +56,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   d ≤ 8, but not in Lean: the theorems carry it.
 - **Verdict.** In Lean, the explicit local limit theorem for the digit sum of P(n) now holds from ln b ≥ 27.64,
   163.96, 824.24 (d = 2, 3, 4, k = 4), with the range conditions and the separate hypothesis as above; squares in
-  base 2^64 are covered (stage 2 at k = 4). Bases 2 and 10 remain out of reach of the method.
+  base 2^64 are covered (stage 2 at k = 4). [J] Bases 2 and 10 stay out of reach of the method (the design's heuristic floor, BLUEPRINT-T §1.8).
 
 ## BX.4 Below exhaustive, round 4: six lenses and an outside consultation, all closed (2026-12-12 02:32–03:54 UTC; ivory; `PUSH24/X/BRIEF.md`, `PUSH24/X/X1` … `X6b`, `ADVISOR/2026-12-12-subexp.md`)
 

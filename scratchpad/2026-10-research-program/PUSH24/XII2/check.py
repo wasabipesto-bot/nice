@@ -144,6 +144,11 @@ def part_B(hi=6001):
         tor = any(p % 3 == 1 for p in factor(M)) or M % 9 == 0
         ok((sorted(x for x, t, p in f1) == sorted({2, m - 2})) == (not tor), 'B', ("torsion", b))
         ok(all(math.gcd(x * x, m) == 4 for x, t, p in fb), 'B', ("g", b))
+        d1 = {x: p for x, t, p in f1}
+        ok(all((d1[x] + d1[m - x]) % 2 == 1 for x in d1), 'B', ("complementary parity", b))
+        f = factor(M)
+        if M % 4 == 2 and len(f) == 2 and (M // 2) % 3 == 1 and f.get(M // 2) == 1:
+            ok(sum(1 for x in d1 if d1[x] % 2) == 3 and d1.get(m - 2, 0) % 2 == 1, 'B', ("M=2P three odd-p digits", b))
         ok(all((x ** 3 - 8 * t) % m == 0 and ((x ** 3 - 8 * t) // m) % 4 == 0 for x, t, p in fb), 'B', ("P", b))
     print("B (Cor. 1, Lemma 7, family): %d bases with 4 | m up to %d" % (nb, hi))
 

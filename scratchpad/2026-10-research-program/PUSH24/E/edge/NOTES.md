@@ -75,7 +75,7 @@ came from the scratch package. 23 definitions (all in `Defs`), 39 proved stateme
 | ResonanceK | **`card_excE_le`** (Proposition X′) | §1.3 | proved | M0 |
 | EquiK | `joint_countK` | §5.5 | proved | M0 |
 | EquiK | **`E1`** | §1.3 | proved | M0 |
-| EquiK | `E1_block` | §1.3, §5.5 | **sorry** | M0 per §6, not done (see director); suggest M3 |
+| EquiK | `E1_block` | §1.3, §5.5 | proved (EB, `7b3de8e`) | EB |
 | Bonf | `bonf_sign` | §5.6 | proved | M0 |
 | Bonf | `prod_one_sub_bonf` | §5.6, D2.1 | proved | M0 |
 | Occupancy | `count_in_set` | §5.7, D2.2 | proved | M0 |

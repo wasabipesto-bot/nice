@@ -239,6 +239,32 @@ theorem E1_block {b : ℕ} (hb : 2 ^ 100 ≤ b) (j ρ σ : ℕ) {s m H a : ℕ}
     |(((range (b ^ (m - s))).filter
           (fun x => ∀ p ∈ J, (H * b ^ m + x * b ^ s + a) ^ p.1 / b ^ p.2 % b = v p)).card : ℝ)
         - (b : ℝ) ^ (m - s) / (b : ℝ) ^ J.card|
-      ≤ 2 * (b : ℝ) ^ (m - s) / (b : ℝ) ^ (J.card + ρ) := sorry
+      ≤ 2 * (b : ℝ) ^ (m - s) / (b : ℝ) ^ (J.card + ρ) := by
+  have hl : 1 ≤ lamE b j ρ σ := by unfold lamE; exact Nat.mul_pos (by omega) (by omega)
+  have hpos : ∀ p ∈ J, (p.1 = 2 ∨ p.1 = 3) ∧ s + 2 * lamE b j ρ σ ≤ p.2 ∧
+      (p.1 = 2 → p.2 + kapE j ρ + 2 ≤ 2 * (s + (m - s))) ∧
+      (p.1 = 3 → p.2 + kapE j ρ + 2 ≤ 3 * (s + (m - s))) ∧ p.2 + 1 ≤ b := by
+    intro p hp
+    have h := hJm hp
+    obtain ⟨e, t⟩ := p
+    simp only [midE, mem_union, mem_product, mem_singleton, mem_Icc] at h
+    simp only
+    omega
+  have hmod : (H * b ^ m + a) % b ^ lamE b j ρ σ ∉ excE b j ρ σ := by
+    have := block_mod (b := b) (lam := lamE b j ρ σ) (s := s) (T := m - s) hs H a
+    rw [show s + (m - s) = m by omega] at this
+    rw [this]; exact ha
+  have key := E1 hb j ρ σ (s := s) (T := m - s) (n₀ := H * b ^ m + a) J hJ
+    (fun p hp => (hpos p hp).1) (fun p hp => (hpos p hp).2.1) (fun p hp => (hpos p hp).2.2.1)
+    (fun p hp => (hpos p hp).2.2.2.1) (fun p hp => (hpos p hp).2.2.2.2) (by omega) hmod v hv
+  have hfilt : (range (b ^ (m - s))).filter
+        (fun x => ∀ p ∈ J, (H * b ^ m + x * b ^ s + a) ^ p.1 / b ^ p.2 % b = v p)
+      = (range (b ^ (m - s))).filter
+        (fun x => ∀ p ∈ J, (H * b ^ m + a + x * b ^ s) ^ p.1 / b ^ p.2 % b = v p) := by
+    apply Finset.filter_congr
+    intro x _
+    rw [add_right_comm]
+  rw [hfilt]
+  exact key
 
 end Edge

@@ -1,6 +1,8 @@
 A (Lemma 5): exhaustive over even n mod m, 4 | m <= 4000, plus 29995 random words, 3899 satisfy the congruence; exact small words checked
    part A: 0.3 s, failures so far 0
 B (Cor. 1, Lemma 7, family): 1497 bases with 4 | m up to 6001
-   part B: 0.9 s, failures so far 0
+   part B: 0.7 s, failures so far 0
 C (Lemma N): 35700 positions (both ends) in 300 random bases 1601..60000
-   part C: 0.6 s, failures so far 0
+   part C: 0.5 s, failures so far 0
+D (Lemmas N3-N5): 752216 walls checked in 9601 bases 1601..40001
+   part D: 23.7 s, failures so far 0

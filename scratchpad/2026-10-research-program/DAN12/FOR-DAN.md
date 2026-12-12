@@ -15,7 +15,10 @@ not only prime powers; the whole proof is now one self-contained document, `DAN1
 form of its final theorem with cruder constants and a narrower window (`LEANC/digitsum-crude/`), and (the same
 evening) so are Theorems B and C exactly as written (`LEANC/digitsum-exact/`): the whole digit-sum theorem is now
 checked by Lean; and (added 2026-12-12) conjectures 10 and 6 (existence form) are proved in Lean against the repository's own
-statements (`LEAN610/conj10/`, `LEAN610/conj6/`), conjecture 6 from the base 2^100 on.** Conjecture 7 was also proved here, independently, on the same day; that section is
+statements (`LEAN610/conj10/`, `LEAN610/conj6/`), conjecture 6 from the base 2^100 on; and (added later on 2026-12-12)
+in Lean and audited, conjecture 10's statement for every even base with b mod 5 ≠ 1, a form of the extension to
+m blocks with a wider range (`PUSH24/L/ladder/`), and lower base thresholds for the digit-sum theorem
+(`PUSH24/T/digitsum-low/`); with a model-based framing remark on conjecture 2.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -32,14 +35,15 @@ proofs. The constructive form of conjecture 6 (`conj6constructive`) is untouched
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
 | 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is open |
-| 10 | exact balance between the alphabet halves | **closed: proved in Lean 4** as `Conj10.conj10_holds : Niceness.conj10` (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), no `sorry`, standard axioms only; and in writing with c = 0.79 for every k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | the Lean proof has the cruder constants; nothing below k = 36369; only powers of two |
+| 10 | exact balance between the alphabet halves | **closed: proved in Lean 4** as `Conj10.conj10_holds : Niceness.conj10` (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), no `sorry`, standard axioms only; and in writing with c = 0.79 for every k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | the Lean proofs have the cruder constants; the written proof covers only powers of two and nothing below k = 36369; in Lean the statement also holds for every even b with b mod 5 ≠ 1 (`Ladder.conj10_even`) |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
 | 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs | not a proof for every base |
 
-The other four (2, 3, 5 and 11) are untouched; 11 is proved on the conjectures page.
+The other four (2, 3, 5 and 11) are not settled here; 11 is proved on the conjectures page; conjecture 2 has a
+section below on what its statement can mean.
 
 ## Conjecture 7: a second, independent proof (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
 
@@ -214,6 +218,19 @@ is literally `Niceness.conj10`, that nothing in the package is declared in the n
 the theorem has content (|A_b| ≥ b/2 > 0), and checked the definitions at b = 8 inside Lean (I₈ = {16, …, 22},
 A₈ = {20, 21}, of which 21 is balanced) (`LEAN610/conj10/AUDIT.md`).
 
+**In Lean, every even base (`PUSH24/L/ladder/`, 2026-12-12).** `Ladder.conj10_even` proves the statement of
+`Niceness.conj10` with b = 2ᵏ replaced by every even b with b mod 5 ≠ 1: there are a real c > 0 and a natural B
+such that for every even b ≥ B with b mod 5 ≠ 1, c·|A_b|/√b ≤ #{n ∈ A_b : lowHalfCount(b, n) = b/2}, through the
+repository's own definitions of A_b and lowHalfCount at the pinned commit. The proof's witnesses are c = 1/8 and
+B = 2^80000; they are not part of the theorem's type. The form with explicit constants is `Ladder.main10_even`:
+for every even b ≥ 2^80000 and every interval of n on which n² and n³ have fixed digit lengths adding up to b
+(digits counted zero-padded), at least 1/(8√b) of the n with (b − 1) | n² + n³ have exactly b/2 digits below b/2;
+it needs no hypothesis on b mod 5. Nothing is said about A_b for b ≡ 1 mod 5. The package (3,031 lines in ten
+modules, on `LEAN610/conj10/`, whose proof used b = 2ᵏ in three places only) has no `sorry` and uses the axioms
+`propext`, `Classical.choice`, `Quot.sound`. An agent that did not write it rebuilt it from the sources, read each
+statement against the imported definitions, and derived `Niceness.conj10` from `conj10_even` inside Lean
+(`PUSH24/L/ladder/AUDIT.md`).
+
 **Why the fixed-base obstruction does not apply.** The conjectures page expects a local limit theorem for cube digits,
 whose fixed-base analogue is open. In base b with about b digits the situation is different, for a reason that
 can be said in one line: a function that is a product over digit positions has a Fourier transform that is a
@@ -246,7 +263,8 @@ for every m, not only m = b/2, with the same error. We expect it to work unchang
 values in place of [0, b/2), since only the bound |φ(t)| ≤ C/(b‖t‖) and a factor below 1 away from 0 are used;
 that is not written out. Statistics that are not products of interval-type functions of single digits (the number
 of distinct digits, for instance) are outside it, because their per-digit Fourier mass is not logarithmic. Powers
-of two are used where dyadic and non-dyadic rationals are separated; we have not worked out other bases. It says
+of two are used where dyadic and non-dyadic rationals are separated; the written proof does not treat other bases
+(the Lean form above covers every even base with b mod 5 ≠ 1, with cruder constants). It says
 nothing below k = 36369, where sampling shows the Gaussian value already at b = 128.
 
 **How it was checked.** Only Wallis' product is cited; the inverse theorem is proved in the file. A script tests
@@ -267,7 +285,7 @@ k, not the theorem. The same holds for the two theorems below that build on this
 
 ## Beyond conjecture 10: exact balance among 2ʲ blocks of the alphabet (`DAN12/C10J/PROOF.md`)
 
-**Theorem J (proved in writing, 2026-12-06; not in Lean).** Let b = 2ᵏ with 4 ∤ k, let m = 2ʲ with
+**Theorem J (proved in writing, 2026-12-06; not in Lean as stated here; a different form is in Lean, below).** Let b = 2ᵏ with 4 ∤ k, let m = 2ʲ with
 1 ≤ j ≤ k/2328 − log₂(k ln 2 + 2), and split the alphabet into m blocks of b/m consecutive labels. The proportion of
 n ∈ A_b for which every block receives exactly b/m of the b digits of n² and n³ is
 
@@ -294,6 +312,20 @@ j = 1 is conjecture 10. The condition on j is the same as k ≥ k₀(j), and k�
   proofs and ran experiments that could have falsified single steps (no error found). Sampling at b = 32 … 2048
   agrees with the model at j = 1, 2, 3 (`DAN12/C10J/probe_*.out`). **It rests on the conjecture-10 proof and its
   inverse theorem; it is not formalised and no human has read it.**
+
+**In Lean (`PUSH24/L/ladder/`, 2026-12-12): m blocks, a wider range, a different counted set.** For every m ≥ 2
+with m ∣ b and (m(⌊log₂ b⌋ + 5))^447 ≤ b, and every interval of n on which n² and n³ have fixed digit lengths w₂,
+w₃ adding up to b, `Ladder.mainJ` proves: if C counts the n of the interval with (b − 1) | n² + n³, and X those of
+them for which every block of b/m consecutive labels receives exactly b/m of the w₂ lowest digits of n² and the w₃
+lowest digits of n³ (zero-padded), then |X − C·M| ≤ 2(m(4D)²/b)·C·M, with M = b!/((b/m)!ᵐ·mᵇ) (M_j(b) when m = 2ʲ)
+and D = (37548(m + 4) + 2)(⌊log₂ b⌋ + 1); `mainJ_lower` gives X ≥ (m!/(2mᵐ))·C/√(b^(m−1)), and `mainJ_r` is a family
+that trades the exponent 447 against D. These theorems count the congruence set of an interval, not A_b, and b
+need not be even. The link to A_b is `Ladder.theoremJ_A`, a lower bound only, which needs in addition b even and
+b mod 5 ≠ 1: (m!/(2mᵐ))·|A_b|/√(b^(m−1)) ≤ #{n ∈ A_b : every block receives exactly b/m of the digits of n² and n³};
+the two-sided estimate through A_b is not proved in Lean. For m = 2ʲ and b = 2ᵏ the condition allows j up to about
+k/447 (k/2328 for the written theorem), and any m dividing b is allowed; the smallest admissible ⌊log₂ b⌋ is 6064
+for m = 2. No `sorry`, standard axioms; rebuilt and audited by an agent that did not write it, which found the
+statements true as stated and these qualifiers necessary in any statement of them (`PUSH24/L/ladder/AUDIT.md`).
 
 ## A local limit theorem for the digit sum of n² and n³ (`DAN12/C10S/PROOF.md`)
 
@@ -409,6 +441,32 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   parameters agree symbol by symbol, an independent recomputation agrees with every number, and the hypotheses
   were discharged inside Lean for P = X³ at q = 2^1366 in both cases on w (`LEANC/digitsum-exact/AUDIT.md`). What
   has no Lean counterpart: the approximations written with "≈" and some intermediate remarks of the tables.
+- **In Lean (2026-12-12): lower base thresholds.** `PUSH24/T/digitsum-low/` (libraries `WeylLow` and `DigitSumLow`,
+  3,800 lines, on the three packages above): `DigitSum.low_C_written`, `low_C` and `low_C_dy` prove the explicit
+  form of Theorem C with range conditions on w: for n in {0, …, m − 1} and in {1, …, m}, m ≥ (dH)² with H the
+  height of the lower coefficients, the window C ≤ 0.33·√(ln w), the count is m·(b − 1)·ν(s)·U_w(s)·(1 + ϑ) with
+  |ϑ| ≤ 25(C + 1)D/√w + 0.45·w^(−1/3), as in `crude_C`, provided W ≤ w and (C + 1)D/√w ≤ 10⁻³, for every base b with
+  (ln b + 4)^(k·g) ≤ b^(k−1) for some integer k ≥ 2 and a **separate hypothesis** 2^(2a+c+4) ≤ b (in stage 3,
+  5·2^(2a′+c′+4) ≤ b). Stage 1 uses κ = 1 − 1/k in condition (K) (g = 10, 46, 218 for d = 2, 3, 4); stage 2 adds a
+  sharper top-coefficient inverse theorem, `WeylLow.invTopLow` ((a′, e′, c′, f′) = (3, 2, 13, 4), (25, 10, 39, 14),
+  (117, 42, 141, 50): a, c, f smaller than in Theorem A, e the same; g = 8, 34, 134); stage 3 adds dyadic arcs
+  (g = 6, 24, 92). The least ln b at k = 4, and in brackets the infimum as k → ∞ (not attained):
+
+  | | d = 2 | d = 3 | d = 4 |
+  |---|---|---|---|
+  | Theorem C as written (B₀(d)) | 151.38 | 946.23 | 5650.73 |
+  | stage 1 | 54.19 (37.18) | 362.04 (255.75) | 2243.21 (1610.29) |
+  | stage 2 | 40.49 (27.63) | 251.25 (176.69) | 1278.67 (914.20) |
+  | stage 3 | 27.64 (18.75) | 163.96 (114.62) | 824.24 (587.15) |
+
+  What is proved is the explicit form only: there is no case "w ≥ b suffices" and no Lean statement of the
+  asymptotic form (for fixed b, P and C it follows on paper, not in Lean); D grows linearly in k and in
+  ⌈log_b w⌉, so a smaller base costs a later range of w. The separate 2-power hypothesis is implied numerically by
+  the first one (checked for d ≤ 8), not in Lean: it remains a hypothesis of the theorems. The new paper arguments
+  (Lemma V′, Theorem A′, the dyadic arcs) were checked by an independent reader before formalisation (no error;
+  about 77,000 exact instances, 0 failures; `PUSH24/T/CHECK.md`). No `sorry`, standard axioms; rebuilt and
+  audited by an agent that did not write it, which re-evaluated every threshold from the Lean hypotheses and found
+  the theorems non-vacuous at powers of 2 and of 6 above each threshold (`PUSH24/T/digitsum-low/AUDIT.md`).
 - **What is new against the cube theorem below.** Every degree and every integer polynomial: no condition on the
   common factors of ℓ with q or q − 1, none on the lower coefficients, no monotonicity. For cubes the base threshold
   falls from e^10812 to e^946.
@@ -629,6 +687,19 @@ candidate list exactly at 27 bases between 454 and 99,532 (5 chosen, 22 random).
 niceness by two independent programs. Not verified: at the other bases above 400 the candidate enumeration has
 one implementation.
 
+## Conjecture 2: what the statement can mean
+
+*Not settled; nothing below exhaustive search was found.* A framing remark from an outside consultation
+(2026-12-12, `ADVISOR/2026-12-12-subexp.md`), **based on the uniform-digit model, not a proof**: the known methods
+do not cost b^(L/2) but N_b·e^(−cb) with a modest c, N_b being the number of candidates in base b (base 64:
+10^18–10^19 operations, against N_b = 10^22.6 and b^(L/2) = 10^11.7). Under the uniform-digit model the expected
+number of nice numbers in base b exceeds b^((1/2−ε)L) once b is above about 2 × 10⁴, so the literal statement
+cannot hold there. The meaningful targets are a larger c (the limits are 0.187 for plain pair testing and 0.478
+for ideal reporting, with I(u) = u + (1 − u)·ln(1 − u): the rates 2·I(0.4) and I(0.8)) or a cost far below the
+number of pairs tested at bases 60–200. A fourth round of attempts (six angles and the same consultation,
+2026-12-12) found nothing below exhaustive search; each angle is listed with the number that decided it in
+[`DEAD-ENDS.md`](DEAD-ENDS.md) §1 (records in `PUSH24/X/`, `EXPERIMENTS.md` BX.4).
+
 ## Conjecture 4 cannot deliver the payoff its text claims
 
 Even with δ = 1, the algorithm must write down about 10^32 pairs at base 100, because a pair passes on at most
@@ -673,7 +744,7 @@ the objects proved about or counted above.
 - **`conj10`** is the written theorem above verbatim (c = 0.79, B = 2^36369): `b * (b − 1) / 2` is divisible by b − 1
   for even b, so `A b` is the set of n in `I b` with (b − 1) | n² + n³, and `lowHalfCount` is the number of digits
   of both powers below `b / 2` = 2^(k−1). **Proved in Lean since 2026-12-12** (`Conj10.conj10_holds`, with c = 1/8 and
-  B = 2^80000; section above).
+  B = 2^80000; section above), and its statement for every even b with b mod 5 ≠ 1 is `Ladder.conj10_even`.
 - **`conj8`** holds: (Q₀, Q₁) = (60, 2,040), (91, 3,651) and (866, 50,820) under `Q b 1 2 j`, giving `ratio8` =
   0.971, 0.972, 0.895.
 - **`conj9`** holds: `P3 27 + P3 28 + P3 30` = 2,349 and `E3 27 + E3 28 + E3 30` = 2,338.16. Our independent E₃
@@ -688,6 +759,8 @@ The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the 
 packages prove the digit-sum theorem: `LEANC/weyl-top/` (Theorem A), `LEANC/digitsum-crude/` (the generic core and
 the theorem with crude constants) and `LEANC/digitsum-exact/` (Theorems B and C as written); in each:
 `lake exe cache get && lake build`, then `lake env lean Check.lean` for the axioms (each needs the earlier ones
-beside it). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1).
+beside it). Two packages of 2026-12-12 extend them: `PUSH24/L/ladder/` (conjecture 10's statement for every even
+base, and m blocks; it needs `LEAN610/conj10/` and the first two `LEANC` packages at the paths its `lakefile.toml`
+names) and `PUSH24/T/digitsum-low/` (lower thresholds; it needs the three `LEANC` packages). The
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.
