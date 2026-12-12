@@ -1,0 +1,15 @@
+⚠ [18253/18348] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18348] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18348] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18348] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18267/18348] Replayed WeylLow.Expo2
+warning: WeylLow/Expo2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18268/18348] Ran WeylLow.Expo2:irArts
+warning: WeylLow/Expo2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18344/18348] Built DigitSumLow.Headline (43s)
+✔ [18346/18348] Built DigitSumLow (4.5s)
+Build completed successfully (18348 jobs).

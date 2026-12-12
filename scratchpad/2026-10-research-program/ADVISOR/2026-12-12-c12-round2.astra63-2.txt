@@ -1,0 +1,401 @@
+I get a rather different exceptional set for \(g=9\) than for \(g=4\). In particular, **there is no analogue of the infinite \(M=2P\) core with a large Eisenstein prime \(P\)**, at least for the precise family considered here. The transverse-wall argument eliminates that sort of modulus altogether.
+
+What remains consists of a large power of \(2\) or \(3\) times a bounded cofactor. Consequently the remaining square APs are *rationally resonant*, rather than Eisenstein-resonant.
+
+Here is my proposed analogue of Theorem M. The constants are conservative, chosen to make the proof short and uniform. I have not computationally tested this new theorem.
+
+# 1. Family and theorem
+
+Write
+\[
+m=9M,\qquad f=v_3(M),\qquad B=M/3^f.
+\]
+
+Define \(\mathcal F_9(m)\) by
+\[
+x=3r,\qquad 0<r\le 3M,\qquad (r,M)=1,
+\]
+and
+\[
+r^3\equiv t\pmod{M/(M,3)},\qquad t\in\{1,-1\}.
+\]
+Put
+\[
+p=\frac{3(r^3-t)}M,\qquad
+h=(p,27,m).
+\]
+
+These conditions are exactly
+\[
+(x^2,m)=9,\qquad x^3=pm+27t.
+\]
+
+The distinction between \(M\) and \(M/(M,3)\) is important. In particular, when \(3\mid M\), the cube-root condition loses one power of \(3\).
+
+## Proposed Theorem M9
+
+Suppose \(b>100{,}001\) and a nice two-run root has both digits in \(\mathcal F_9(m)\). Then:
+
+1. Both runs have length greater than \(0.798M\).
+2. Neither digit is \(3\) or \(m-3\).
+3. Neither digit has \(h=27\).
+4. The modulus belongs to one of the following two sets.
+
+**Type II (large power of two):**
+\[
+\boxed{
+M=2^s C,\quad s\ge3,\quad (C,6)=1,\quad C\le71.
+}
+\]
+Moreover, each digit individually satisfies
+\[
+hC\le216,\qquad h\in\{3,9\}.
+\]
+In particular, an \(h=9\) digit requires \(C\le23\).
+
+**Type III (large power of three):**
+\[
+\boxed{
+M=3^f B,\quad f\ge2,\quad (B,3)=1,\quad B\le108.
+}
+\]
+Each digit individually satisfies
+\[
+hB\le108,\qquad h\in\{1,3,9\}.
+\]
+In particular, an \(h=9\) digit requires \(B\le12\), and an \(h=3\) digit requires \(B\le36\).
+
+There are **no survivors with \(v_3(M)=1\)**.
+
+In addition, for Type III with \(f\ge4\), the two signs must be opposite, and
+\[
+\boxed{2u\equiv L\pmod{3^{\lceil f/2\rceil}}.}
+\]
+
+Combined with your existing computation through base \(100{,}000\), this is an effective exceptional-set reduction to \(O(\log X)\) candidate moduli up to \(X\), as opposed to the positive-count prime core of \(\mathcal E\).
+
+I am not claiming that these remaining moduli support long runs, much less nice words.
+
+# 2. Proof: the useful wall lemma
+
+The square gives us more leverage here than it did for \(g=4\).
+
+Since \((x^2,m)=9\), both square ends have period \(M\) in their forced digits. This follows directly from the rational expansions, or from the square AP formula. Thus
+\[
+J(x)\le M,\qquad K(x)\le M+5.
+\]
+Since \(L>1.8M\), both runs exceed \(0.8M-5\). Even after removing the high cube's endpoint margins, each provides a distinct cube interval of length greater than \(0.798M\) at the stated threshold.
+
+It therefore suffices to force a cube collision in any such interval.
+
+## Lemma 9A (transverse walls for a prime-power obstruction)
+
+Use the general normal form
+\[
+F(k)\equiv27t\binom{k}{2}+pk+
+\frac{p+27tk}{m}+\frac{27t}{m^2}\pmod m,
+\]
+and \(D(k),\psi(k)\) as before.
+
+Suppose a fixed positive separation \(d\) and an AP of lower positions
+\[
+k_i=k_0+iR
+\]
+satisfy
+\[
+2m\mid d[2p+27t(2k_i+d-1)]
+\]
+for every \(i\).
+
+Write
+\[
+w=\frac{27bd}{m^2},\qquad
+\frac{27R^2}{m}=\frac{A}{D}
+\]
+in lowest terms.
+
+If
+\[
+w<\frac14,\qquad D>1,
+\]
+then any \(N\) consecutive noncolliding pairs in this AP satisfy
+\[
+\boxed{
+\frac{\lfloor(N-1)/2\rfloor^2}{D}\le2w.
+}
+\]
+
+**Proof.** The divisibility condition makes the integer quadratic parts of \(F(k_i+d)\) and \(F(k_i)\) equal modulo \(m\). Noncollision therefore confines every \(\psi(k_i)\) to one fixed circular interval of length \(w\).
+
+The phase has quadratic coefficient \(27t/(2m)\), so at step \(R\),
+\[
+\Delta_i^2\psi(k_i)\equiv\frac{27tR^2}{m}\pmod1.
+\]
+Lift the phases into that interval. Since \(4w<1\), the real second differences are constant, of absolute value at least \(1/D\). Apply the three-point second-difference identity at indices \(0,n,2n\), with \(n=\lfloor(N-1)/2\rfloor\). \(\square\)
+
+This is exactly the transverse mechanism you checked, but phrased independently of the particular factorization of the quadratic coefficient.
+
+## 2.1 Type III: strip off the entire three-part
+
+Suppose \(f\ge2\), and put
+\[
+\ell=\frac{3^{f+2}}h.
+\]
+Take separation \(d=\ell\), which is odd.
+
+Choose odd wall sums satisfying
+\[
+27t(S-1)+2p\equiv0\pmod{2B}.
+\]
+They form one class modulo \(2B\), since \(27t\) is invertible modulo \(2B\). The three-part of the pair divisibility condition is supplied by \(d\) and \(h\).
+
+The lower positions are therefore an AP of step \(R=B\).
+
+Now
+\[
+w=\frac{27(1+1/m)}{hB},
+\qquad
+\frac{27R^2}{m}=\frac{B}{3^{f-1}}.
+\]
+The reduced denominator is exactly
+\[
+D=3^{f-1}\ge3.
+\]
+
+If \(hB\ge109\), then \(w<1/4\).
+
+An interval of length \(0.798M\) contains at least
+\[
+N\ge0.798\cdot3^f-\frac{\ell}{B}-1
+=2.394D-\frac{27D}{hB}-1
+>2.14D-1
+\]
+consecutive pairs.
+
+Already at \(D=3\) this contradicts Lemma 9A: there are at least six pairs, giving \(n^2/D\ge4/3\), whereas \(2w<1/2\). The discrepancy only increases with \(D\).
+
+Consequently
+\[
+hB\le108.
+\]
+
+The important feature is that one does not need any distribution theorem modulo the large power of three. Its exact denominator in the transverse second difference does the work.
+
+## 2.2 Type II: strip off the entire two-part
+
+Now suppose \(f=0\), so
+\[
+M=2^sC,\qquad (C,6)=1.
+\]
+Here \(3\mid p\), hence \(h=3\) or \(9\).
+
+Put
+\[
+\ell=9/h,\qquad d=2^{s+1}\ell.
+\]
+Take even wall sums satisfying
+\[
+27t(S-1)+2p\equiv0\pmod C.
+\]
+The even solutions form one class modulo \(2C\); the lower positions have step \(R=C\).
+
+The factor \(2^{s+1}\) in \(d\) supplies the full two-part of \(2m\). We obtain
+\[
+w=\frac{54(1+1/m)}{hC},
+\qquad
+\frac{27R^2}{m}=\frac{3C}{2^s}.
+\]
+
+If \(s\ge3\) and \(hC\ge217\), Lemma 9A applies with denominator \(D=2^s\). The number of consecutive pairs is at least
+\[
+N\ge0.798D-\frac{2\ell D}{C}-1
+\ge\left(0.798-\frac{18}{217}\right)D-1.
+\]
+
+At \(D=8\), this gives \(N\ge5\), hence \(n^2/D\ge1/2>2w\). At \(D\ge16\) the contradiction is stronger.
+
+This establishes the claimed Type II restriction.
+
+## 2.3 The small exponents and \(h=27\)
+
+For completeness, the small-exponent cases use the fixed-separation sweep, not the transverse argument.
+
+A convenient sharpened version of the sweep you tested is the following. At a wall with admissible separation \(d\), take
+\[
+E/d=
+\begin{cases}
+17&d=1,\\
+9&d=2,\\
+5&d=3,4,\\
+3&d\ge5.
+\end{cases}
+\]
+Both separations are admissible at the same wall. Their phase difference is
+\[
+\Theta\equiv
+27t\left(
+\frac{(E-d)(E+d-4)}{8m}
+-\frac{E-d}{2m^2}
+\right)\pmod1.
+\]
+For \(d\le27\) and \(m>100{,}000\), direct substitution gives
+\[
+\lambda(E)<|\Theta|<1/2
+\]
+using the displayed real representative. Thus at least one of the two pairs collides.
+
+Apply it as follows:
+
+| Case | Separation \(d\) | Spacing of wall centers |
+|---|---:|---:|
+| \(h=27\) | \(1\) | \(m/27=M/3\) |
+| \(f=1\) | \(27/h\) | \(B=M/3\) |
+| \(f=0,\ s=1,2\) | \(2^{s+1}(9/h)\) | \(C\le M/2\) |
+| \(f=0,\ s=0\) | \(9/h\) or \(18/h\) according to parity | \(M/2\) |
+
+The last row uses both parities of the wall sums: the odd separation requires the congruence modulo \(2M\), the even separation modulo \(M\).
+
+In every row, the distinct-run bound is the center spacing plus at most \(81+1\), well below \(0.798M\).
+
+That proves the modulus restrictions.
+
+# 3. The resonant digits and 3-adic information
+
+## 3.1 Neither endpoint digit is \(3\) or \(m-3\)
+
+For \(3\), the high square and cube already share digit \(27\) at square normal-form index \(3\) and cube index \(2\). At the low end the square index \(-3\) and cube index \(-1\) yield the same digit.
+
+For \(m-3\), there is an equally elementary collision slightly farther inside the ends.
+
+Its quotient is
+\[
+p=m^2-9m+27,\qquad t=-1.
+\]
+After absorbing the integral part of \(W\), its cube digit index is
+\[
+z(k)\equiv\frac{-3k^2+9k}{2}-1\pmod M,
+\]
+and its digit is
+\[
+9z(k)+\left\lfloor
+\frac{z(k)}M+\frac{3-3k}{M}
+-\frac{27}{m^2}+O(m^{-2}|k|/M)
+\right\rfloor .
+\]
+More precisely, the small correction is obtained by multiplying the residual \((3-3k)/M-27/m^2\) by \(1+1/m\).
+
+Take \(k=\pm\lfloor\sqrt{M/3}\rfloor\), with the sign appropriate to the endpoint. Then
+\[
+0.4M<z(k)<0.6M
+\]
+at our threshold, and the floor is zero. The same-end square contains all multiples \(9z\) in this range: its AP has unit slope and only a bounded index offset.
+
+Hence neither endpoint can have length \(0.798M\).
+
+This is a difference from \(g=4\): **the direct analogue of the troublesome \(m-2\) partner is dead.**
+
+## 3.2 The three-adic restriction
+
+Since \(3\mid n\), the digit sum implies
+\[
+v_3(n)\ge\left\lceil\frac{f+2}{2}\right\rceil.
+\]
+Dividing by \(3\) gives
+\[
+ur_a+vr_c\equiv0\pmod{3^{\lceil f/2\rceil}}.
+\]
+
+For \(f\ge2\), the family condition and LTE give
+\[
+r\equiv t\pmod{3^{f-2}},
+\]
+because
+\[
+v_3(r^3-t)=v_3(r-t)+1
+\]
+whenever \(r\equiv t\bmod3\).
+
+For \(f\ge4\) it follows that
+\[
+ut_a+vt_c\equiv0\pmod{3^{\lceil f/2\rceil}}.
+\]
+Equal signs would require \(9\mid L\), impossible since \(5L-m\in\{1,\ldots,5\}\). Thus the signs are opposite and \(2u\equiv L\) as asserted.
+
+There is also an exact way to read off \(h\) in this range:
+\[
+v_3(p)=2+v_3(r-t)-f,
+\]
+with the usual infinite-valuation convention. Thus the surviving \(h=1,3,9\) correspond respectively to
+\[
+v_3(r-t)=f-2,\ f-1,\ f.
+\]
+
+# 4. What is the core case? What happens to the square-plane method?
+
+There are now two natural cores.
+
+**Type II, \(M=2^s\).** Cubing is an automorphism on the units modulo \(2^s\). Thus
+\[
+r=iM+t,\qquad x=i\,m/3+3t.
+\]
+After removing \(3,m-3\), exactly four candidate digits remain:
+\[
+\boxed{m/3\pm3,\quad 2m/3\pm3.}
+\]
+All four have \(h=3\).
+
+**Type III, \(M=3^f\).** For \(f\ge4\),
+\[
+r=t+iM/9,\qquad x=i\,m/27+3t.
+\]
+The range condition gives 27 candidates per sign before the endpoint exclusions. Here \(h=1,3,9,27\) is determined by the valuation of \(i\), capped at \(27\). The \(h=27\) candidates are excluded by the walls. The signs of the two surviving digits must be opposite.
+
+For general Type II and III cofactors, these parametrizations become
+\[
+x=\frac{i}{3C}m+3t,\qquad
+x=\frac{i}{27B}m+3t,
+\]
+respectively, with additional finite congruences on \(i\).
+
+This answers the ring question rather decisively. Before the wall reduction, a large prime supporting a nontrivial cube root would indeed give the same Eisenstein ring \(\mathbb Z[\omega]\), not a new conductor. **After the reduction, there is no unbounded such prime left.**
+
+Instead the remaining square slopes, modulo the large prime power, are
+\[
+r_x^2\equiv1,\qquad
+2r_ar_c-r_x^2\equiv2t_at_c-1\in\{1,-3\},
+\]
+modulo \(2^s\) in Type II and \(3^{f-2}\) in Type III.
+
+So I would not develop a new hexagonal plane-covering lemma yet. The natural replacement is to split the square positions into residue classes modulo a bounded denominator. On each class their digit indices follow an ordinary linear path of slope \(1\) or \(-3\) on the normalized circle. The cube side is a quadratic path with bounded-denominator rational offsets.
+
+**Heuristic:** this should make a finite collection of real interval-intersection arguments possible. The principal difficulty is the singular slope \(-3\) in Type III, exactly where the digit sum forces opposite signs. I do not yet have that intersection argument.
+
+# 5. First proof and computation I recommend
+
+I would write **Lemma 9A and its two specializations** first. They replace a potentially large search over Eisenstein primes by a bounded-cofactor problem.
+
+The following test does not require constructing roots or their powers.
+
+For every family digit at bases up to \(30{,}000\):
+
+* In Type III with \(f\ge2,\ hB\ge109\), take \(d=3^{f+2}/h,\ R=B\).
+* In Type II with \(s\ge3,\ hC\ge217\), take \(d=2^{s+1}(9/h),\ R=C\).
+* Construct the indicated wall AP, compute the phases exactly, and find the longest block \(N\) of consecutive noncolliding pairs.
+
+The predictions are
+\[
+\Delta^2\psi=
+\begin{cases}
+tB/3^{f-1}&\text{Type III},\\
+3tC/2^s&\text{Type II},
+\end{cases}
+\pmod1,
+\qquad
+\frac{\lfloor(N-1)/2\rfloor^2}{2Dw}\le1.
+\]
+
+Either a failed identity or a ratio exceeding one refutes the lemma. Separately, test the small-exponent table by checking the two prescribed separations at each wall. The numerical \(100{,}000\) threshold there can be replaced in testing by the actual inequality \(\lambda(E)<\|\Theta\|\).
+
+For the next stage, I would measure the two pure-power cores separately, recording which of the four square segments and two endpoint cubes supply the first collision. The bounded-denominator parametrizations predict very stable patterns as the exponent increases.
+
+**Other families:** \(g=8,\tau=\pm64\) looks closer to the transverse-wall reduction because the arithmetic obstruction and quadratic coefficient are both two-primary, but its square-period bound is weaker relative to \(L\). For \(g=3,\tau=\pm9\), the square period alone does not force both ends anywhere near as long as \(0.798\) of a period; I would prioritize \(g=9\).

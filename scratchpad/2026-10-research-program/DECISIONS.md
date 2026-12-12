@@ -154,6 +154,8 @@ leaves a thinner margin on the per-group counters, which the audit sized for 128
 
 ## 11. Tell Dan about the middle-out join? (new 2026-12-04)
 
+**Update 2026-12-12 05:43 UTC: partly overtaken.** Dan's repository (commits `af379f4`…`a85038f` of 2026-12-12) now lists conjectures 6, 8, 9 and 10 as settled by this work, credits it by name and links the public repository `wasabipesto-bot/niceness-conjectures`; he rebuilt the Lean proof of `conj10` and re-read the proof of 6 himself. Nothing was sent to him from the program. What is left of this question is only the note on the middle-out join (`DAN12/FOR-DAN-JOIN.md`), which is still unsent and unpublished, and whether to tell him that the Lean proof of `conj6` is finished (his page says "in progress"; the public repository has carried it since 2026-12-12 01:35 UTC, so he will find it).
+
 **Context.** On 2026-12-02 Dan published a CPU join, a GPU port and a ceiling note ("key-major"). It is the
 middle-out join found independently: the same key digits, the same sharing, and his own frontier ranks our shape
 best (review: `../2026-11-external/dan-1204-REVIEW.md`, 217 lines; conclusions in its first 200 words). His

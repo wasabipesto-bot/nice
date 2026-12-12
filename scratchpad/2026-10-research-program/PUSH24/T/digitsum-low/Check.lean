@@ -33,3 +33,21 @@ that stage must print only `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms DigitSum.low_coreHypD
 #print axioms DigitSum.low_EaddD
 #print axioms DigitSum.low_C_dy
+-- TH: the headline forms at the lower thresholds (audit G1)
+#print axioms DigitSum.range_large
+#print axioms DigitSum.range_tendsto
+#print axioms DigitSum.low_gaussian
+#print axioms DigitSum.hK_mono
+#print axioms DigitSum.low_headline_core
+#print axioms DigitSum.low_C_written_large
+#print axioms DigitSum.digit_sum_local_limit_written
+#print axioms DigitSum.digit_sum_local_limit_gaussian_written
+#print axioms DigitSum.low_C_large
+#print axioms DigitSum.digit_sum_local_limit_low
+#print axioms DigitSum.digit_sum_local_limit_gaussian_low
+#print axioms DigitSum.low_C_dy_large
+#print axioms DigitSum.digit_sum_local_limit_dy
+#print axioms DigitSum.digit_sum_local_limit_gaussian_dy
+#print axioms DigitSum.dy_k4
+#print axioms DigitSum.digit_sum_local_limit_pow2
+#print axioms DigitSum.digit_sum_local_limit_gaussian_pow2

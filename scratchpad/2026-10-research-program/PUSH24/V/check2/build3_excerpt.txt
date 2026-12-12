@@ -1,0 +1,20 @@
+Sat Dec 12 05:19:58 AM UTC 2026
+rc=0
+ℹ [18303/18304] Built Ladder.VCheck (8.7s)
+info: Ladder/VCheck.lean:319:0: 'VCheck.arcsW' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ladder/VCheck.lean:320:0: 'VCheck.chi_subR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ladder/VCheck.lean:321:0: 'VCheck.chi_compareR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ladder/VCheck.lean:322:0: 'VCheck.fixed_base_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18304 jobs).
+
+real	0m24.093s
+user	0m30.764s
+sys	0m5.387s
+0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+563008a40322f4a61abfc68f131e410a1a6082ff
+563008a40322f4a61abfc68f131e410a1a6082ff
+?? Ladder/VCheck.lean
+?? build1.log
+?? build2.log
+?? build3.log

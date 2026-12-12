@@ -1,0 +1,6 @@
+b=60 g=61: deg=60 (min(g,b)=60), sign changes on (-inf,0) = 59 (need 59), grid R=16; Bernoulli convolution vs exact law: max |diff| = 1.11e-16; sum p = 37.477254, E O - 1 = 37.477254; p range [0.002,1]
+b=60 g=120: deg=60 (min(g,b)=60), sign changes on (-inf,0) = 59 (need 59), grid R=16; Bernoulli convolution vs exact law: max |diff| = 5.55e-17; sum p = 51.015594, E O - 1 = 51.015594; p range [0.323,1]
+b=100 g=100: deg=100 (min(g,b)=100), sign changes on (-inf,0) = 99 (need 99), grid R=16
+b=100 g=60: deg=60 (min(g,b)=60), sign changes on (-inf,0) = 59 (need 59), grid R=16
+b=120 g=120: deg=120 (min(g,b)=120), sign changes on (-inf,0) = 119 (need 119), grid R=16
+ALL OK

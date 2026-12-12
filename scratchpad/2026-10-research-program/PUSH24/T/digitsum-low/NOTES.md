@@ -6,6 +6,11 @@ Authority: `PUSH24/T/BLUEPRINT-T.md` (cited "§"). Designer's notes: `PUSH24/T/N
 
 ## Log (UTC, `date -u`)
 
+- 2026-12-12 05:15–05:43 **TH** (audit G1, headline forms): new module `DigitSumLow/Headline` (1116 lines,
+  design `PUSH24/TH/DESIGN.md`), sorry-free; per stage the case "w ≥ b" under (R), the ε-form local limit
+  theorem and its Gaussian form; stage 3 at k = 4 for b ≥ 2^40, 2^237, 2^1190; no existing statement or
+  definition changed; integration build exit 0 (18348 jobs); all 17 new `Check.lean` lines print only propext,
+  Classical.choice, Quot.sound; commit `78ea8f6` (fast-forward).
 - 2026-12-12 03:36–03:48 **D3** (stage S3): `Dyadic/Main` sorry-free (`sum_lin_geom`, `low_coreHypD`,
   `low_EaddD`, `low_C_dy` + 10 aux.); no statement or definition changed; integration build exit 0,
   18340 jobs, **0 `sorry` warnings, no `sorry` in any source of the package**; `low_C_dy` prints only
@@ -58,6 +63,7 @@ DigitSumLow/Dyadic/Level    QD, VD, massD, transfer_dy, level_mass_dy, massD_le 
 DigitSumLow/Dyadic/Big      CoreHypD and the copied big half of Compare          (S3, D2)
 DigitSumLow/Dyadic/Generic  shells_dy, compare_dy, core_*_dy                     (S3, D2)
 DigitSumLow/Dyadic/Main     lowParamsD, low_coreHypD, low_EaddD, gD, low_C_dy    (S3, D3)
+DigitSumLow/Headline        headline forms at the lower thresholds (all stages; TH, audit G1)
 Check.lean           #print axioms of the final and main intermediate theorems (not in a library)
 ```
 
@@ -170,6 +176,15 @@ statement here is T0's and a leg may restate it (none is a final theorem). Stage
 | Dyadic/Main | `low_EaddD` | 2.3, 3.1 | **proved** (D3; T0's statement unchanged; axioms clean) | D3 | S3 |
 | Dyadic/Main | aux. `sum_lin_geom_eq`, `classes_le`, `low_termD`, `low_N_le`, `lowE_step`, `lowF_step`, `one_le_lowF`, `gD_ge`, `lowE_le_lowF'`, `lowA_le_lowC'` (D3) | 1.5, 1.6, 2.3 | **proved** (axioms clean) | D3 | S3 |
 | Dyadic/Main | `low_C_dy` | 2.1, App. A | **proved** (D3; statement unchanged; **axioms clean after the hand-in: stage S3 done**) | D3 | S3 |
+| Headline | `lowParams_D_le`, `lowParams_W_le`, `lowParamsD_D_le`, `lowParamsD_W_le` (D(A) ≤ A·D(1), W(A) ≤ A²·W(1), A ≥ 1) | TH | **proved** (axioms clean) | TH | all |
+| Headline | `A_cases`, `C_sq_le`, `range_large` ((R) ⇒ W ≤ w and (C+1)D/√w ≤ 10⁻³ for every w ≥ b) | TH | **proved** (axioms clean) | TH | all |
+| Headline | `A_le_log`, `range_tendsto` (all large w: range hypotheses + error ≤ e) | TH | **proved** (axioms clean) | TH | all |
+| Headline | `low_gaussian` (= `theoremC_gaussian` with 4096 ≤ b for B₀(d) ≤ b), `b_ge4096`, `hK_mono`, `gL_ge`, `gE_ge` | TH | **proved** (axioms clean) | TH | all |
+| Headline | `low_headline_core`, `low_local_limit_gen`, `low_local_limit_gaussian_gen` (generic in the stage, through its Theorem T) | TH | **proved** (axioms clean) | TH | all |
+| Headline | **`low_C_written_large`, `digit_sum_local_limit_written`, `digit_sum_local_limit_gaussian_written`** | TH | **proved** (axioms clean) | TH | S1 |
+| Headline | **`low_C_large`, `digit_sum_local_limit_low`, `digit_sum_local_limit_gaussian_low`** | TH | **proved** (axioms clean) | TH | S2 |
+| Headline | **`low_C_dy_large`, `digit_sum_local_limit_dy`, `digit_sum_local_limit_gaussian_dy`** | TH | **proved** (axioms clean) | TH | S3 |
+| Headline | `dy_k4`, **`digit_sum_local_limit_pow2`, `digit_sum_local_limit_gaussian_pow2`** (stage 3, k = 4, b ≥ 2^40, 2^237, 2^1190) | TH | **proved** (axioms clean) | TH | S3 |
 
 Counts (theorems; defs separately). S1: 3 defs, 14 theorems, 0 proved, 1 instance, 13 sorry.
 S2: 6 defs, 19 theorems, 1 proved, 1 instance, 17 sorry. S3: 6 defs + private `gJ`, 24 theorems, 4
@@ -217,6 +232,12 @@ three bracket bounds are the local `t1`, `t2`, `t3` inside `low_Eadd`, not separ
    needed by `big_sum`, checked).
 4. Nothing inconsistent found between the blueprint's statements and the scratch file; all scratch
    statements are verbatim. Disk on eventeo: 31 GB free.
+5. **TH (G1):** the case "every w ≥ b" is proved under the explicit condition (R) only, because at the
+   lowest stage-3 thresholds it is false for Theorem T (squares, k = 4, 2^40 ≤ b < 2^47: the least admissible
+   w ≈ 2·10¹² exceeds b); elsewhere (R) holds at the least admissible powers of two (`PUSH24/TH/DESIGN.md` §0).
+   The ε-form and the Gaussian form need no extra hypothesis. The separate 2-power hypothesis (audit G2) is
+   still carried by every new theorem (not derived from (K_k)), except in the k = 4 corollary, where it is
+   proved from b ≥ 2^40, 2^237, 2^1190.
 
 ## T23 (2026-12-12, milestones T2, T3)
 
@@ -374,3 +395,34 @@ three bracket bounds are the local `t1`, `t2`, `t3` inside `low_Eadd`, not separ
 - `Check.lean` (not mine) does not print `low_C_dy`, `low_C_gen_dy`: worth adding.
 - Compiled first time; module build ≈ 70 s. Nothing false or inconsistent found.
 
+## TH (2026-12-12, audit gap G1: the headline forms)
+
+Design (written first): `PUSH24/TH/DESIGN.md`; numbers `PUSH24/TH/range_large.py` → `range_large_out.txt`.
+All in the new module `DigitSumLow/Headline` (imports `DigitSumLow.Dyadic.Main`, `DigitSumExact.Headline`).
+For each stage s (S1 written exponents / S2 Theorem A′ / S3 dyadic), with the stage's own hypotheses
+(K_k) `(ln b + 4)^(k·g) ≤ b^(k−1)` (g = gE, gL, gD) and its separate 2-power condition:
+
+- (i) `low_C_written_large` / `low_C_large` / `low_C_dy_large`: the stage's Theorem T verbatim with `hW`,
+  `hlam` replaced by **`b ≤ w`** and **(R)**: `4·10⁶·D₁²·(2 + 0.44·ln b) ≤ b ∧ 4·W₁ ≤ b`, D₁, W₁ the stage's
+  parameters at A = 1 (same a′). (R) is implied by the thresholds at the least admissible 2-power in every
+  row d = 2, 3, 4, k = 2, 3, 4, 8, 16 except S2 d = 2 k = 16 and **S3 d = 2, k ≥ 4** (S3, k = 4: hK from 2^40,
+  (R) from 2^47); at 2^40 "every w ≥ b" is genuinely false for Theorem T (w = b: 1119/2^20 > 10⁻³).
+- (ii) `digit_sum_local_limit_written` / `_low` / `_dy`: `DigitSumExact.digit_sum_local_limit` verbatim with
+  `B0 d ≤ b` replaced by the stage's two hypotheses (k a parameter). (iii) `digit_sum_local_limit_gaussian_*`:
+  the same for `digit_sum_local_limit_gaussian`. No range condition: `range_tendsto` uses D(A) ≤ A·D₁,
+  W(A) ≤ A²·W₁, A ≤ 1 + 2 ln w (v = w^(1/30): w = v³⁰, √w = v¹⁵, ln w ≤ 30v).
+- Corollary (stage 3, k = 4): `digit_sum_local_limit_pow2`, `digit_sum_local_limit_gaussian_pow2` for
+  (d = 2, b ≥ 2^40), (d = 3, b ≥ 2^237), (d = 4, b ≥ 2^1190): hK at the base point by
+  (ln 2^n + 4) ≤ 32, 169, 829 (`Real.log_two_lt_d9`) and 32²⁴ = 2¹²⁰, 169⁹⁶ ≤ 2⁷¹¹, 829³⁶⁸ ≤ 2³⁵⁷⁰ (ℕ,
+  `norm_num` under `set_option exponentiation.threshold 4000 in` on `dy_k4` only), then `hK_mono`
+  (k·g ≤ (k−1)(ln b₀ + 4) ⇒ (K_k) persists above b₀).
+- Reused by import: `low_C_written`, `low_C`, `low_C_dy`, `G_le`, `gD_ge`, `lowExpo_table`, `expo_props`,
+  `U_gaussian`, `epsU_le`, `poly_size`, `height_spec`, `one_le_lam`, `le_pow_toNat`, `abs_mul_one_add_sub`,
+  `abs_prod_sub_one`. Re-proved: `theoremC_gaussian` (as `low_gaussian`: it used B₀(d) ≤ b only for
+  4096 ≤ b), `theoremC_tendsto` (as `range_tendsto`), `headline_core` (as `low_headline_core`, generic).
+- Names: stage 2's ε-form is `digit_sum_local_limit_low` (`digit_sum_local_limit` is digitsum-exact's).
+- Pitfalls: `nlinarith` on `lowParams` fields timed out until `clear_value p q` after the `rfl` field
+  equations (then `linarith` with `Nat.le_mul_of_pos_left` hints, 10 s); `rw [mul_add]` hit
+  `17 * (K₁ + 2)` first (use `calc`); `Nat.pow_pred_clog_lt_self` takes `b` explicitly and needs `1 < w`;
+  `push_cast` evaluates `((2^40 : ℕ) : ℝ)` to a literal (use `Nat.cast_pow, Real.log_pow`).
+- Nothing false or inconsistent found in the existing package.

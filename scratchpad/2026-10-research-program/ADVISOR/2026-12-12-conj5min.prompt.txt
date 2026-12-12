@@ -1,0 +1,116 @@
+A minor-arc estimate for the joint digit-count vector of n^2 and n^3 in a fixed large base
+
+I am asking for help with one estimate in analytic number theory (digits of polynomial values). Please read the whole statement: it lists what is known, what has been tried and why it failed, so that you can spend your effort on something new. I would rather have depth on your best one or two ideas than a list.
+
+=== 1. The problem ===
+
+Notation. e(x) = exp(2 pi i x). b >= 2 is an integer base; digit_i(N) = floor(N / b^i) mod b; l(N) = number of base-b digits of N >= 1. For a positive integer n ("root") let word(n) be the base-b digits of n^2 followed by those of n^3 (no leading zeros), and N_c(n) the number of occurrences of the digit c in word(n), c = 0..b-1. N(n) = (N_0(n), ..., N_{b-1}(n)) in Z^b.
+
+n is "k-nice" if N_c(n) = k for every c (every digit occurs exactly k times in n^2 and n^3 together; the word has kb digits).
+
+Necessary conditions (proved, elementary): sum_c N_c(n) = l(n^2) + l(n^3), and sum_c c N_c(n) = n^2 + n^3 (mod b - 1). For a root with L digits, l(n^2) + l(n^3) is one of 5L-3, 5L-2, 5L-1, 5L on four consecutive intervals of n (cut at b^(L-2/3), b^(L-1/2), b^(L-1/3)); so for kb not = 1 (mod 5) the roots with total length kb form an interval C of M >= 2 b^(L-1) consecutive integers, L = ceil(kb/5). Call k feasible if some root in C has n^2 + n^3 = t_k (mod b-1), t_k := k b(b-1)/2 mod (b-1). For b >= 4096: k is feasible iff kb is not 1 mod 5 and not (b = 3 mod 4 and k odd).
+
+Conjecture. There is b_0 such that for every b >= b_0 there is K(b) such that every feasible k >= K(b) has a k-nice root.
+
+The regime is: base b fixed (and huge if useful, e.g. b >= 2^6000), k -> infinity. So the roots have L ~ kb/5 digits, L -> infinity with b fixed. The number of roots is about b^L; the expected number of k-nice roots in the uniform-digit model is about b^L (kb)^(-(b-1)/2) times a constant depending on b, which tends to infinity.
+
+Measured (exact enumeration of whole classes, bases 3-10): every feasible k from a small k_0(b) on has k-nice roots (e.g. base 4: k = 3, 5, 6, 7, 8, ... all have some; base 8: k = 4 has 7, k = 5 has 183). The attained count vectors, for each residue t, span a lattice of index exactly b-1 in {sum = 0} (the one forced by the congruence), in every class with more than 74 roots in bases 3-8: no further obstruction. The number of k-nice roots is 0.73-0.92 times the naive uniform-digit model.
+
+=== 2. The reduction (claimed, under independent check) ===
+
+Fix b, feasible k, A := {n in C : n^2 + n^3 = t_k (mod b-1)}. For theta in R^(b-1) put theta~ = (theta, 0) in R^b (the last digit's phase is fixed at 0) and
+
+  chi(theta) := sum_{n in A} e(theta~ . N(n)) = sum_{n in A} prod_i g(digit_i n^2) prod_i g(digit_i n^3),   g(c) := e(theta~_c),
+
+the products running over all digits of n^2 and of n^3. Let P_J := (J c/(b-1))_{c < b-1} for J = 0..b-2 (these are the b-1 phase vectors through which the residue mod b-1 acts: g_J(c) = e(Jc/(b-1)) gives prod g_J(digits of N) = e(J N/(b-1))). Minor set:
+
+  m := { theta in [-1/2,1/2)^(b-1) : ||theta - P_J - z||_2 > 1/4 for every J and every z in Z^(b-1) }.
+
+Let P_0 := (kb-4D)! k^(4D) / ((k!)^b b^(kb-4D)), the central multinomial point probability with 4D edge digits removed, where D ~ 5.4*10^4 * b * ln(kb) (only the order matters: P_0 >= (kb)^(-(b-1)), and P_0 is of order (kb)^(-(b-1)/2) up to a constant depending on b).
+
+Theorem R (claimed). For b >= 2^5564 and every feasible k >= b^4:
+
+  #{n in A : N(n) = k(1,...,1)} >= (b-1) |A| P_0 / 4 - integral over m of |chi(theta)| d theta.
+
+So the conjecture follows from
+
+  (MIN)  integral over m of |chi(theta)| d theta < (b-1) |A| P_0 / 4   for every feasible k >= K(b).
+
+Proof idea of Theorem R: inversion over the torus; chi(theta + P_J) e(-k(theta+P_J).1) = chi(theta) e(-k theta.1) exactly (the congruence), so the b-1 major balls are exact copies and add coherently exactly for the feasible residue; on the ball around 0 a comparison theorem (below) replaces chi by a model in which the 4D edge digits (D lowest and D highest of each power) are kept exactly and the middle digits are independent uniform; the model's integral is |A| P_0 (1 + O(D^2/k)).
+
+What (MIN) needs, in its simplest form. Since log(1/P_0) ~ (b/2) log(kb) while log|A| ~ L log b ~ (kb/5) log b, it is enough to have, for each fixed b, ANY exponential decay in the number of digits, uniform on the minor set:
+
+  (MIN')  there are eps(b) > 0 and L_0(b) such that |chi(theta)| <= |A| exp(-eps(b) L) for all theta in m and all L >= L_0(b),
+
+or the same for the L^1 norm over m. The constant eps(b) may be as small as you like (e.g. exp(-b^100)) and K(b) as large as you like. For comparison, the uniform-digit model gives |chi| ~ |A| |mu_theta|^(kb), mu_theta = (1/b) sum_c g(c), and on m one has 1 - |mu_theta| >= c/b^2 (e.g. |sum z_c|^2 = b^2 - sum_{c<c'} |z_c - z_c'|^2 for unimodular z), so the model decays like exp(-c' L/b) on m.
+
+One may also restrict the family A: any subfamily works if the model comparison still applies to it, e.g. a residue class of n modulo b^s for fixed s, a short interval of leading digits (n in an interval of length b^(L - O(1))), or a fixed residue class mod b-1. Only existence of one k-nice n is needed, so a lower bound for a smoothed or weighted count would do as well.
+
+Equivalent pointwise formulation: for fixed large b, and a "digit function" g: {0..b-1} -> unit circle that is at distance > 1/4 (in the phase vector, as above) from every e(Jc/(b-1)), show that
+
+  sum_{n in A} G(n^2) G(n^3) = O_b(|A|^(1 - delta(b))),   G(N) := prod_i g(digit_i N),
+
+uniformly in g. This contains, for special b and g, Gelfond-type problems for cubes: b = 2^r, g(c) = (-1)^(binary digit sum of c) makes G the Thue-Morse sequence; b = 3^r, g(c) = e(s_3(c)/3) gives the ternary digit sum mod 3. As far as I know, results of this kind along cubes for arbitrary digit functions in a fixed base are not known; Drmota-Mauduit-Rivat (2011) treat e(alpha s_q(P(n))) for one polynomial in a prime base q >= q_0(d), not uniformly in alpha; Mauduit-Rivat (2009) treat squares in any base for the digit sum. I believe there is recent work on Thue-Morse along cubes by a method specific to it, but I have not checked. Our situation differs: the base may be taken as large as we like and composite bases are allowed, g is an arbitrary unimodular digit function (one at a time, but uniformly), and we have both powers at once. And (MIN) is an integral over the (b-1)-torus, which may be easier than the pointwise bound.
+
+=== 3. The tools that exist (claimed, with exact parameters) ===
+
+T1 (exact Fourier expansion of digit functions). For 0 <= N < b^w:
+
+  prod_{i<w} g(digit_i N) = sum_{h < b^w} F_w(h) e(hN/b^w),  F_w(h) = prod_{i<w} phi_g(b^i h / b^w),  phi_g(x) := (1/b) sum_{a<b} g(a) e(-a x).
+
+T2 (inverse theorem for the Weyl sums, explicit). Let M, N_1 be the length and start of C (N_1 <= M + 1) and w_2 = l(n^2), w_3 = l(n^3), with b^(w_2) <= b^2 M^2 and b^(w_3) <= b^2 M^3. For integers T >= 1, j >= 0 and any (h_2, h_3): if
+
+  |(1/M) sum_{n in C} e( j(n^2+n^3)/(b-1) + h_2 n^2/b^(w_2) + h_3 n^3/b^(w_3) )| >= 1/T,
+
+then for e = 2, 3 there is a rational r_e with denominator <= Q_e(T) and |h_e/b^(w_e) - r_e| <= V_e(T)/b^(w_e), where Q_2 = 2^257 b T^84, V_2 = 2^710 b^2 T^232 (from the two-coefficient inverse theorem for the quadratic part), Q_3 = 2^31 b T^10, V_3 = 2^74 b^2 T^26 (from the top coefficient of the cubic). Behind it: an explicit inverse theorem for the top coefficient of a Weyl sum of degree d: if |sum_{m<M} e(P(m))| >= delta M then some 1 <= Q <= 2^(a_d) delta^(-e_d) has ||Q gamma_d|| <= 2^(c_d) delta^(-f_d) M^(-d), with (a,e,c,f) = (6,2,16,6) for d = 2 and (31,10,74,26) for d = 3 (van der Corput plus a Vinogradov-type lemma; the shape is classical, only the constants are new).
+
+T3 (the comparison, uniform in g). Expand chi via T1 for both powers, split the frequencies (h_2, h_3) into levels T_0 < T_1 < ... by the size of the Weyl sum; frequencies with small Weyl sum are handled in L^1 using a cell envelope: a function gg on {0..b-1} with |phi_g(x)| <= gg(a) on the cell a/b <= x mod 1 < (a+1)/b. The result: chi(theta) = model(theta) + O(M b^(-Y)) for any Y (keeping an edge of D = (37548 Y + 2)(floor(log_2 b) + 1) digits exactly at each end of each power), PROVIDED the envelope sum G := sum_a gg(a) satisfies G^447 <= b. (447 = 1 + (2*84 + 232) + (2*10 + 26).)
+
+T4 (envelope near 1). If S(g) := (sum_a |g(a) - 1|^2)^(1/2) is the l^2 distance of g from the constant 1, then one can take G <= ln b + 4 + (1 + 2 pi) S(g). With T3 this proves:
+
+Theorem V (claimed). For b >= 2^5562 and every feasible k >= b^4 there is a root n with both necessary conditions, any prescribed j digits (j up to about b^(2/447)/225) occurring exactly k times, and sum_{c not prescribed} (N_c(n) - k)^2 < (46(b-1)/R_0)^2 with R_0 ~ b^(1/447). I.e. the count vector can be pinned to within a Euclidean distance of order b^(1 - 1/447), independent of k, but not exactly.
+
+T5 (joint equidistribution of a few middle digits, proved for words of total length about b, i.e. in a different setting; its extension to our long words is plausible but NOT checked). For a position p = (e, t) (e in {2,3} the power, t the digit index) and parameters j, rho, sigma >= 0: kappa = 26(3j + rho) + 1, lambda = (161 j + 53 rho + sigma + 3)(floor(log_2 b) + 1), b >= 2^100. There is an explicit set E of residues mod b^lambda with |E| b^sigma <= b^lambda such that for all s, T, n_0 with s + lambda + kappa <= T and n_0 mod b^lambda not in E, every set J of at most j positions with s + 2 lambda <= t, t + kappa + 2 <= e(s+T) (and t < b in the proved version), and every pattern v on J:
+
+  | #{x < b^T : digit_t((n_0 + x b^s)^e) = v(p) for all p = (e,t) in J} - b^T / b^|J| | <= 2 b^T / b^(|J| + rho).
+
+The proof is exact orthogonality over the complete residue system x mod b^T: a frequency vector on J gives a complete polynomial exponential sum that vanishes unless a resonance condition b^lambda | Q (c numE_2 + a 3 numE_3) holds for small Q, c; the total weight of resonating frequency vectors is small for most n_0 (Markov over n_0 mod b^lambda), which defines E. Summed over patterns this gives |E_x prod_{p in J} g(digit_p) - mu^|J|| <= 2 b^(-rho) for |J| <= j.
+
+=== 4. What failed, and why ===
+
+F1. L^1 (the envelope). T3 needs G^447 <= b, i.e. G <= b^(1/447). But for any unimodular g, G >= sum_a |phi_g(a/b)| >= 1/max_a|phi_g(a/b)| with sum_a |phi_g(a/b)|^2 = 1. For random phases G ~ 0.886 sqrt(b) (measured, b = 256 to 4096). For b = 2^r and the Thue-Morse digit function, max_a |phi_g(a/b)| <= (4/(3 sqrt 3))^floor(r/2), so G >= b^0.188 (proved). So the "expand, then triangle inequality over frequencies" method reaches only g within l^2 distance ~ b^(1/447) of 1 (Theorem V); almost all of m is out of reach. Any variant of T3 that sums |F_w(h)| over frequencies pays G per digit against a Weyl-sum saving of at most b^(-1/46) per digit for cubes.
+
+F2. L^2 (Parseval) on the joint low digits. Treating the joint low t digits of (n^2, n^3) by Parseval: (n^2 mod b^t, n^3 mod b^t) visits only b^t of the b^(2t) pairs, so Cauchy-Schwarz loses b^(t/2), which is the whole saving.
+
+F3. Second moment. integral |chi|^2 = sum_v c_v^2 (collision count of count vectors). Even with an optimal upper bound for collisions, integral over m of |chi| <= |A| k^(-(b-1)/4) roughly: half the needed exponent. Higher moments are worse.
+
+F4. Decoupling by prescribed digits / repair of a bounded defect. For roots n != n', |n^2 - n'^2| >= n and |n^3 - n'^3| >= n^2: any change of the root changes about L digits of each power. For n = A + g b^u the digits [u, 2u) of n^2 and of n^3 are exactly linear in g ((floor(A^2/b^u) + 2Ag) mod b^u and (floor(A^3/b^u) + 3A^2 g) mod b^u), hence exactly uniform as g runs over residues; but every position from 2u up to the top also depends on g: with b^v values of g there are at least 5v "wild" positions, against fewer than 2v that an L^1 method can afford. Conditioning on the rest does not help: sup over unimodular W of |E_g F(alpha g) F(beta g) W(g)| = 1.
+
+F5. Sparse or periodic roots (blocks separated so that products do not overlap) need zero padding that exceeds the share 1/b of zeros by a constant factor.
+
+F6. Block contraction from T5, naively. T5 makes |E prod_{p in J} g(digit_p)| <= |mu|^|J| + 2 b^(-rho) for a set J of up to j middle positions; in our long-word regime lambda ~ 161 j log_2 b is tiny against L, so j could be a positive proportion 1/(10^3 log_2 b) of all positions if T5 extends, and then |mu|^j would be far below P_0. But chi is the product over ALL positions; the positions outside J (including all positions above 2(s+T), which depend on x through the cross terms) form an arbitrary unimodular weight correlated with the J-digits, and T5 says nothing about E_x [prod_{p in J} g(digit_p) * W(x)] for such W.
+
+Measured (exact enumeration of whole classes): at random theta and at digit-sum points in bases 4 and 8, |chi|/#roots is 0.5-4 times #roots^(-1/2) at 10^7 roots: square-root cancellation, far above the model value at that tiny scale (where #roots is small), so small-base data cannot by itself confirm or refute (MIN'). Sup over m (random search plus hill-climbing, every class with >= 2000 roots, bases 3-6, words of 37-65 digits, up to 10^6 roots per class): the maximum of |chi|/|A| on m is always attained at the boundary of a major ball (distance 0.25) and agrees within about 25% with the model twisted by the nearest P_J there (e.g. base 6: 0.20-0.28 against model 0.18-0.27; base 5: 0.07-0.12 against 0.06-0.10); at distance > 0.35 from all P_J it is 1-6 times |A|^(-1/2). No theta with anomalously large |chi| was found.
+
+Also (claimed): T3+T4 actually hold on the larger balls ||theta - P_J||_2 <= R_0/46 with R_0 ~ b^(1/447) (where the l^2 distance of g from the twisted character is <= R_0/(1+2pi)), and the model decays there; so (MIN) is only needed for theta at distance >= R_0/46 from every P_J, i.e. for g whose l^2 distance from every e(Jc/(b-1)) is at least about b^(1/447)/8. A generic g has l^2 distance about sqrt(2b).
+
+=== 5. The obstruction as I see it ===
+
+Every method we have turns chi into sum over frequencies of (Fourier coefficient of the digit function) x (Weyl sum) and bounds it with absolute values. The Fourier coefficients of a generic digit product have L^1 norm b^(w/2) (w digits), while the Weyl sums in n^2, n^3 (degree 3) save at most a small power b^(-w/46) on generic frequencies. So one needs either (i) to exploit cancellation among the Fourier coefficients' phases (structure of g-products, e.g. that F_w is itself a product over digit positions), or (ii) a method that never expands the digit function over Z/b^w (a carry/van der Corput argument that differences n -> n + r and reduces to a short window of digits, as Mauduit-Rivat do), or (iii) an existence argument that avoids the local limit theorem.
+
+=== 6. What I ask ===
+
+In this order of preference:
+
+(a) A proof of (MIN) or (MIN') - or of any version sufficient for existence: you may restrict the family (prescribed low digits of n, short range of leading digits, residue class), use weights, use the integral over theta rather than the sup, take b as large and of whatever shape (prime, prime power, highly composite) you like, take K(b) as large as you like. If the base can be restricted to a special shape (e.g. b prime, or b = q^r), say so: the conjecture is for every large b, but a proof for an infinite set of bases would already be worth having.
+
+(b) Failing that, a route with its FIRST LEMMA stated precisely (hypotheses, quantifiers, constants or at least exponents), and the reason it avoids F1-F6. Candidates I would like your opinion on:
+   - a van der Corput / carry-property treatment of G(n^2) G(n^3) in a large base: difference n -> n + r b^u to make the high digits of the two products cancel (carry property), reducing to digits in a window, then a "Fourier property" (uniform L^infinity smallness of the window's Fourier coefficients, which a digit function far from the characters e(Jc/(b-1)) has: max_a |phi_g(a/b)| < 1 - c/b^?) instead of an L^1 bound. Which step breaks for cubes, and does a large base help?
+   - a per-block contraction: can a contraction on blocks of j middle digits (T5) be multiplied over many disjoint blocks? This needs approximate independence between blocks, i.e. joint equidistribution of j digits in each of many blocks simultaneously, AND control of the remaining positions (F6). Is there a sub-family (n in a fibre n_0 + x b^s with x restricted further) on which the positions outside the blocks are frozen or cancel after one Cauchy-Schwarz?
+   - a different way to existence without the full local limit theorem: e.g. a second-moment method on a smoothed target, or a repair step that corrects a bounded defect (Theorem V gives defect O(b) in l^2 with j digits exact) by moving to another root in a controlled way, despite F4.
+
+(c) In every case: a prediction that can be tested by exact computation in bases 3 to 8 (all roots with up to about 7-13 digits, i.e. up to a few million roots per class, words of 35-65 digits), or with small k, within minutes; say which computation, and what outcome would refute the idea. For instance a statement about the size of a differenced sum, a block-correlation statistic, or a moment.
+
+(d) If you think (MIN') is as hard as a named open problem (e.g. a Gelfond-type problem for cubes in a fixed base for all digit functions), give the reduction precisely, and say whether the integral over theta changes that.
+
+Please say plainly what you are unsure of, mark which steps you have checked and which are guesses, and do not restate F1-F6 as new ideas.

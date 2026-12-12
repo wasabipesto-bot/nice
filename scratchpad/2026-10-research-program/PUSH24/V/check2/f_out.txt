@@ -1,0 +1,13 @@
+pairs checked 3960 b<=100 k<=40
+disagreements (b, k, kb, KFeasible, class size if infeasible): 5
+   (2, 2, 4, False, 0)
+   (2, 4, 8, False, 0)
+   (2, 5, 10, False, 0)
+   (4, 2, 8, False, 1)
+   (5, 1, 5, False, 2)
+max kb among disagreements: 10
+max b among disagreements: 5
+pairs checked 4000 b<=200 k<=40
+disagreements (b, k, kb, KFeasible, class size if infeasible): 0
+max kb among disagreements: None
+max b among disagreements: None

@@ -1,0 +1,59 @@
+== §1 occupancy: exact law and factorial moments (brute force)
+PASS b=3 g=4: P(occ=m)=S(g,m)(b)_m/b^g and E C(N,k)=C(b,k)(1-k/b)^g for all k
+PASS b=4 g=4: P(occ=m)=S(g,m)(b)_m/b^g and E C(N,k)=C(b,k)(1-k/b)^g for all k
+PASS b=4 g=6: P(occ=m)=S(g,m)(b)_m/b^g and E C(N,k)=C(b,k)(1-k/b)^g for all k
+PASS b=5 g=5: P(occ=m)=S(g,m)(b)_m/b^g and E C(N,k)=C(b,k)(1-k/b)^g for all k
+PASS b=6 g=5: P(occ=m)=S(g,m)(b)_m/b^g and E C(N,k)=C(b,k)(1-k/b)^g for all k
+PASS b=5 g=7: P(occ=m)=S(g,m)(b)_m/b^g and E C(N,k)=C(b,k)(1-k/b)^g for all k
+== §1 Lemma 2: recurrence and real-rootedness (Sturm, exact)
+PASS A_g(x)=sum_m S(g,m)(b)_m x^m satisfies A_{g+1}=x[(1-x)A_g'+b A_g], b<=10, g<=14
+PASS A_g has exactly min(g,b) distinct real zeros in (-inf,0], b<=10, g<=14
+== §1 Lemma 3: model mean/variance formulas and bounds
+PASS b=4 g=4: Var N = b(b-1)(1-2/b)^g + b(1-1/b)^g - b^2(1-1/b)^(2g)
+PASS b=5 g=5: Var N = b(b-1)(1-2/b)^g + b(1-1/b)^g - b^2(1-1/b)^(2g)
+PASS b=5 g=7: Var N = b(b-1)(1-2/b)^g + b(1-1/b)^g - b^2(1-1/b)^(2g)
+PASS stable variance formula agrees with exact rationals (max err 7.11e-14)
+PASS |sigma_b^2 - b e^-1(1-2e^-1)| <= 1 (max 0.0191; limit value of the difference -> 0.0191)
+PASS |d sigma_t^2/dt| <= 4.03 for t in [0.99b, b] (max 0.0399)
+PASS e^-1(1-2e^-1) = 0.097209
+== §1 Lemma 4: E Z^(2k) <= e sqrt(2k) (2k)^k in the model (exact)
+PASS E Z^(2k) <= e sqrt(2k)(2k)^k, b in {30,60,100,200}, k <= 6
+   model b=30: var=2.9358 skew=+0.0239 kurt=2.9632
+   model b=60: var=5.8518 skew=+0.0169 kurt=2.9815
+   model b=100: var=9.7401 skew=+0.0131 kurt=2.9889
+   model b=200: var=19.4609 skew=+0.0092 kurt=2.9944
+== §1 Lemma 5: |phi(u) - e^(-u^2/2)| <= 0.19|u|^3/sigma e^(-0.405u^2), |u| <= sigma/2
+PASS char. function bound on exact occupancy laws (b=20,60,120) and 30 random Bernoulli sums (max ratio 0.285)
+PASS 0.19 * int u^2 e^(-0.405u^2) du = 0.6533 <= 0.66
+PASS 24/(pi sqrt(2pi)) = 3.04769
+PASS model b=60: Kolmogorov distance 0.0829 <= 0.56/sigma = 0.2315
+PASS model b=120: Kolmogorov distance 0.0590 <= 0.56/sigma = 0.1638
+PASS model b=200: Kolmogorov distance 0.0458 <= 0.56/sigma = 0.1269
+== §2 Lemma 6: binom_moment error <= 5 e^k C(b,k) b^-rho
+PASS Lemma 6 inequality on a grid (b up to 2^40, q <= 10, rho <= 5, k <= q)
+== §2 Lemma 7: identities and the B_{i+1} bound
+PASS n^r = sum_k S(r,k)(n)_k; B_{i+1} = sum_r C(i,r)B_r; B_n <= n^n; (i+1)^(i+1)/i! <= (i+1)e^(i+1)
+PASS central-moment chain bound (300 random cases)
+PASS Taylor remainder bound for e^{iy}
+PASS constants 2e/sqrt(2pi) <= 2.169, e^2/0.3 <= 24.64
+== §3 parameters: hypotheses of Theorem A and the bound of Corollary A (log space)
+PASS Theorem A hypotheses and Corollary A bound <= 180 (ln b)^(2/3) b^(-1/6) on the grid b in [2^100, 2^3000]
+   b=2^100: Omega=157 q=7.31e+05 rho=5.92e+05 j=4.1e+07 lambda=6.7e+11 eta=4.03e+12 bound=0.0289 (= 178.2 (ln b)^(2/3) b^(-1/6))
+   b=2^199: Omega=9.21e+06 q=2.51e+15 rho=2.03e+15 j=2.8e+17 lambda=9.04e+21 eta=5.43e+22 bound=4.92e-07 (= 177.7 (ln b)^(2/3) b^(-1/6))
+   b=2^400: Omega=7.02e+16 q=1.46e+35 rho=1.18e+35 j=3.28e+37 lambda=2.12e+42 eta=1.27e+43 bound=6.44e-17 (= 177.5 (ln b)^(2/3) b^(-1/6))
+   b=2^992: Omega=1.93e+46 q=1.1e+94 rho=8.91e+93 j=6.12e+96 lambda=9.79e+101 eta=5.88e+102 bound=2.34e-46 (= 177.3 (ln b)^(2/3) b^(-1/6))
+== §4 probe: D(n) over random roots of I_b against the uniform model (g = b)
+    b  #I_b(log10)  mean    model_mu  d/se   var    model_var ratio  skew   m_skew  kurt   m_kurt
+    20     5.0    12.644  12.830  -17.8   2.180  1.964  1.110  -0.125 -0.029  3.164  2.945
+    22     5.6    13.927  14.094  -15.4   2.352  2.158  1.090  -0.131 -0.028  3.246  2.950
+    23     5.7    14.650  14.726   -6.9   2.437  2.256  1.081  -0.081 -0.027  3.059  2.952
+    24     6.1    15.097  15.358  -23.1   2.547  2.353  1.083  -0.099 -0.027  3.111  2.954
+    40    12.7    25.342  25.471   -9.1   4.024  3.908  1.030  -0.015 -0.021  2.974  2.972
+    42    13.4    26.606  26.735   -8.9   4.173  4.102  1.017  -0.051 -0.020  2.962  2.974
+    43    13.6    27.325  27.367   -2.8   4.324  4.199  1.030  -0.024 -0.020  2.991  2.974
+    44    13.9    27.916  27.999   -5.6   4.392  4.297  1.022  -0.013 -0.020  3.015  2.975
+    60    21.2    38.013  38.112   -5.8   5.882  5.852  1.005  -0.022 -0.017  3.006  2.982
+PASS probe: |mean-mu_b|<=0.5, var ratio in [0.85,1.15], |skew diff|<=0.15, |kurt diff|<=0.3 (loose: the theorem is asymptotic)
+
+ALL PASSED
+EXIT=0

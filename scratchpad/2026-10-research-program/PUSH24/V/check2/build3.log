@@ -1,0 +1,18 @@
+⚠ [18253/18304] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18304] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18304] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18304] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18303/18304] Built Ladder.VCheck (8.7s)
+info: Ladder/VCheck.lean:319:0: 'VCheck.arcsW' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ladder/VCheck.lean:320:0: 'VCheck.chi_subR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ladder/VCheck.lean:321:0: 'VCheck.chi_compareR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ladder/VCheck.lean:322:0: 'VCheck.fixed_base_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18304 jobs).
+
+real	0m24.093s
+user	0m30.764s
+sys	0m5.387s

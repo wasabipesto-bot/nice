@@ -4,6 +4,16 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-12, 05:43 UTC: cycle 33: the relay's first night: three Lean packages audited, a shortcut round closed, partial theorems on conjectures 12 and 5; Dan's repository now credits the results
+
+- **How the program runs now** (the user, 2026-12-12, verbatim in `DECIDED.md`): a weekly cadence that runs until a token budget; two meters (all models: budget 75 %; Fable: ceiling 95 % this week, 80 % from the reset on Sunday 09:00 New York time); Fable subagents for design; formalise by default; no write-ups; an outside model (`openai/gpt-6.3-astra`) for stubborn problems. Standing instructions: `../2026-12-routine/ROUTINE.md`; the plan and its hour-by-hour log: `PUSH24/PLAN.md`.
+- **Done and audited in Lean since yesterday's report:** `conj10`, `conj6` (LEAN610.10, LEAN610.6); `ladder` (LADDER.1: conjecture 10's statement for every even base with b mod 5 ≠ 1; exact balance among m blocks); `digitsum-low` (LOW.1: thresholds on ln b down to 27.64 / 163.96 / 824.24); `edge` (EDGE.1: joint equidistribution of middle digits, a law of large numbers for distinct digits, θ = 0.6405 in conjecture 6).
+- **Closed:** the fourth round below exhaustive search (BX.4: six lenses and a consultation; one sound new pruning rule worth a few percent, parked until the user's review of #286); conjecture 12's two-lemma plan (XII) and conjecture 3 (III), both assessed.
+- **Proved in writing and independently checked, not in Lean:** a partial theorem on conjecture 12 for the main slow family (C12.2); on conjecture 5 a feasibility criterion, near-k-nice numbers and a reduction to one minor-arc estimate (`PUSH24/V/`, a Lean design is in progress).
+- **In flight:** the check of a central limit theorem for distinct digits (`PUSH24/CLT/`); headline forms for `digitsum-low` (`PUSH24/TH/`); two dialogues with the outside model (conjecture 12 round 2; conjecture 5's minor arcs).
+- **Dan's repository moved to `a85038f` (four commits of 2026-12-12 03:47–04:13 UTC):** it lists conjectures 6, 8, 9, 10 as settled by this work, credits it by name, links the public repository, and reports its own checks (conj10's Lean proof rebuilt; the proof of 6 re-read; every listed hit of 8 and 9 re-verified). It still says the Lean proof of 6 is in progress (it is done and public since 2026-12-12). Nothing was sent to him from here.
+- **To know:** the M4 count for conjecture 1 was at piece 215 of 720 at 04:37 UTC, no errors. `DECISIONS.md` §11 is partly overtaken (he has the public repository; the note on the join is still unsent).
+
 ## 2026-12-11, 06:10 UTC: cycle 32: every integer base; the inverse theorem is Tao's exercise with constants; a driver fix to know about
 
 - Reconcile: nothing from the user; no `%%` notes; main unchanged at `4c4432fa`; **#286** draft, no comments, CI as

@@ -1,0 +1,14 @@
+== rand 1 40
+c=1 offs s=3165 u=358 v=1144 w=7983 Z=150 top=24349: aligned-separated=[1, -2, 1, 0, 0, 0, 0, 0] predicted=[1, -2, 1, 0, 0, 0, 0, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (48702, 73053) vs (48702, 73053); res 1,1
+c=2 offs s=3909 u=2343 v=1508 w=7866 Z=150 top=23998: aligned-separated=[1, -1, -1, 1, 0, 0, 0, 0] predicted=[1, -1, -1, 1, 0, 0, 0, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (48000, 72000) vs (48000, 72000); res 1,1
+c=3 offs s=3836 u=1235 v=541 w=9722 Z=250 top=29566: aligned-separated=[1, -1, 0, -1, 1, 0, 0, 0] predicted=[1, -1, 0, -1, 1, 0, 0, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (59136, 88704) vs (59136, 88704); res 1,1
+c=4 offs s=3986 u=1967 v=556 w=9425 Z=150 top=28675: aligned-separated=[1, -1, 0, 0, -1, 1, 0, 0] predicted=[1, -1, 0, 0, -1, 1, 0, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (57354, 86031) vs (57354, 86031); res 1,1
+c=5 offs s=3100 u=746 v=298 w=8246 Z=200 top=25138: aligned-separated=[1, -1, 0, 0, 0, -1, 1, 0] predicted=[1, -1, 0, 0, 0, -1, 1, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (50280, 75420) vs (50280, 75420); res 1,1
+c=6 offs s=3701 u=2243 v=2798 w=6052 Z=250 top=18556: aligned-separated=[1, -1, 0, 0, 0, 0, -1, 1] predicted=[1, -1, 0, 0, 0, 0, -1, 1] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (37116, 55674) vs (37116, 55674); res 1,1
+c=7 offs s=3395 u=1188 v=538 w=8449 Z=200 top=25747: aligned-separated=[2, -1, -1, 1, 0, 0, 0, -1] predicted=[2, -1, -1, 1, 0, 0, 0, -1] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (51498, 77247) vs (51498, 77247); res 1,1
+== bg 3 40
+c=1 offs s=3943 u=908 v=1770 w=9141 Z=150 top=27823: aligned-separated=[1, -2, 1, 0, 0, 0, 0, 0] predicted=[1, -2, 1, 0, 0, 0, 0, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (1239882, 1859823) vs (1239882, 1859823); res 2,2
+c=2 offs s=2544 u=928 v=634 w=6060 Z=200 top=18580: aligned-separated=[1, -1, -1, 1, 0, 0, 0, 0] predicted=[1, -1, -1, 1, 0, 0, 0, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (1221396, 1832094) vs (1221396, 1832094); res 2,2
+c=3 offs s=3831 u=485 v=2803 w=8195 Z=150 top=24985: aligned-separated=[-2, 1, -1, -2, 2, 0, 1, 1] predicted=[1, -1, 0, -1, 1, 0, 0, 0] MISMATCH; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (1234206, 1851309) vs (1234206, 1851309); res 2,2
+c=4 offs s=2891 u=694 v=745 w=7224 Z=200 top=22072: aligned-separated=[1, -1, 0, 0, -1, 1, 0, 0] predicted=[1, -1, 0, 0, -1, 1, 0, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (1228380, 1842570) vs (1228380, 1842570); res 2,2
+c=5 offs s=3998 u=596 v=1254 w=10134 Z=150 top=30802: aligned-separated=[1, -1, 0, 0, 0, -1, 1, 0] predicted=[1, -1, 0, 0, 0, -1, 1, 0] OK; square part [0, 0, 0, 0, 0, 0, 0, 0]; lengths (1245840, 1868760) vs (1245840, 1868760); res 2,2

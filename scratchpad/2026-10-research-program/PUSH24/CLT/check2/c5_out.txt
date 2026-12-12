@@ -1,0 +1,5 @@
+max |f(b)-c0 b|, 10<=b<400 (exact rationals): 0.02071  at b=10: 0.02071
+max |f(b)-c0 b|, 400<=b<=1e5 (float): 0.0191
+b=1000: max |f'(t)| on [0,b] = 0.1397 at t/b=0.357
+b=10000: max |f'(t)| on [0,b] = 0.1396 at t/b=0.357
+b=1000000: max |f'(t)| on [0,b] = 0.1397 at t/b=0.345

@@ -1,0 +1,595 @@
+I think there is a way around the minor-arc problem by a construction. The bases for which I get it are
+\[
+                         b=p+1,\qquad p\ge101\text{ prime}.
+\]
+In particular, this is an infinite set of bases. The construction is very inefficient in \(K(b)\). It is not a method of proving cancellation in \(\chi\).
+
+The two ingredients are:
+
+* Use a root with **two long repdigit blocks**, together with a sparse polynomial in powers of \(b\). The repdigit blocks fill the gaps in the products. In the square, almost all the long gaps have constant digits that we can control. In the cube, almost all the long gaps have periodic digits with a particularly simple count vector.
+* Use isolated collisions of monomials in the cube to correct the bounded rounding error in the construction. The changes from these collisions generate exactly the lattice of index \(b-1\) in the question.
+
+There is an important distinction here from trying to repair a root supplied by Theorem V. The root must be built to admit the repairs, *before* one obtains the bounded error.
+
+I give the argument below. This is a new construction in this answer, not a result I am quoting. I have worked through the digit and lattice calculations algebraically; I have not run a computational verification or had the construction independently checked. The part I would most want independently checked is the isolation of the repairs in Sections 6–7, including the order of choice of the parameters.
+
+## 1. A periodic-gap calculation
+
+Put \(p=b-1\) and \(P=p^2\). We will use exponents that are multiples of \(P\). In particular,
+\[
+ b^P\equiv1\pmod {p^3}.
+\]
+
+Here is a useful elementary rule for doing digit calculations with sparse *rational* polynomials. Suppose
+\[
+                  U=\sum_\nu a_\nu b^{t_\nu}
+\]
+is a positive integer, where the \(a_\nu\) are fixed rational numbers with denominators dividing \(p^3\). In a gap between consecutive exponents, the digits, apart from bounded neighborhoods of the ends of the gap, are the digits of the fractional part of the upper sum, viewed from the cut.
+
+More precisely, at position \(i\), let
+\[
+                  H_i=\sum_{t_\nu>i}a_\nu b^{t_\nu-i-1}.
+\]
+If \(\{H_i\}\ne0\), the digit is \(\lfloor b\{H_i\}\rfloor\), provided the distance from \(i\) to the lower end of the gap is sufficiently large. If \(\{H_i\}=0\), it is 0 or \(p\) according as the lower sum is positive or negative. A zero lower sum gives 0.
+
+This follows by writing \(U/b^{i+1}\) as the upper sum plus the lower sum. The nonzero fractional parts are separated from the endpoints of the digit cells by a positive constant depending only on \(b\). The sign of a sufficiently separated nonzero lower sum is the sign of its highest coefficient.
+
+Two consequences will be used repeatedly.
+
+1. The digits in such a gap are periodic with period dividing \(P\).
+2. If the exponents depend linearly on integer parameters that vary in multiples of \(P\), and their order stays fixed, the count vector is **exactly affine** in those parameters once the gaps are sufficiently large. This includes the bounded neighborhoods of the exponents: their digits are unchanged by the variation.
+
+The second assertion also holds for clusters of exponents at fixed distances from one another. Treat each cluster together. Its finite digit pattern, with a fixed amount of the adjoining periodic strings, is independent of the varying parameters. This observation is useful because there will be many such clusters, but only finitely many for fixed \(b\).
+
+The special calculation for our construction is the following. If \(r\not\equiv0\pmod p\), the orbit of \(r/p^2\) under multiplication by \(b\), modulo 1, consists of
+\[
+             \frac{a+pj}{p^2},\quad 0\le j<p,\qquad
+             a\in\{1,\ldots,p-1\},\quad a\equiv r\pmod p.
+\]
+The digits along this orbit are
+\[
+              j+\left\lfloor\frac{j+a}{p}+\frac{a}{p^2}\right\rfloor.
+\]
+Thus their multiset is
+\[
+                \boxed{\{0,1,\ldots,p\}\setminus\{p-a\}.}       \tag{1}
+\]
+There are \(p\) digits, each occurring once except for the single omitted digit.
+
+Both endpoints, 0 and \(p\), always occur. If \(a\) is uniform on the nonzero residues, the mean digit-frequency vector of the orbit is
+\[
+       u_0=u_p=\frac1p,\qquad
+       u_c=\frac{p-2}{p(p-1)}\quad(1\le c<p).                  \tag{2}
+\]
+
+The fact that the omitted digit is an **interior** digit is important for the construction.
+
+## 2. The root and its long digit strings
+
+Let \(m\) be a large integer, fixed eventually, and let \(V\) tend to infinity through multiples of \(P\). Put \(B=b^V\).
+
+Use a root of the following form:
+\[
+\begin{split}
+ n&=R+C+H B^{m+1},\\
+ R&=\frac{(B-1)(1+B^m)}p,\\
+ C&=\sum_{i=0}^{m-1} C_i B^i+
+       \sum_{j=1}^{q} b^{x_j}\sum_{i=0}^{m-1}D_{ij}B^i ,
+                                                               \tag{3}
+\end{split}
+\]
+where
+\[
+       0<x_1<\cdots<x_q<2x_1<V,\qquad 3x_q<V,
+\]
+and all the \(x_j\) are multiples of \(P\).
+
+We use \(C_i>0\), \(D_{ij}<0\), with the possible exception of zero coefficients in a bounded number of boundary columns. The integer \(H>0\) will be fixed after the other parts of the construction. It can be extremely large, but is independent of \(V\).
+
+There are \(m\) columns of width \(V\) in \(C\). For \(0<y<V\), define the column state
+\[
+ c_i(y)=C_i+
+       \sum_{x_j<y}D_{ij}+\sum_{x_j>y}D_{i-1,j}
+                         \pmod p,                              \tag{4}
+\]
+with coefficients outside the range of columns taken to be zero.
+
+The state is constant between successive \(x_j\)'s.
+
+Here and below, a statement about the interior of a column discards bounded neighborhoods of the finitely many transition positions. Statements about all but \(O(1)\) columns discard a bounded number of columns at the ends of each band of \(m\) columns.
+
+### The square
+
+Expand
+\[
+                  n^2=R^2+2R(C+HB^{m+1})+(C+HB^{m+1})^2.
+\]
+
+In columns \(i\) and \(m+i\), for all but \(O(1)\) values of \(i\in[0,m-1]\), the fractional part of the upper sum at offset \(y\) is determined by
+\[
+                              2c_i(y)/p.
+\]
+In particular, if \(2c_i(y)\not\equiv0\pmod p\), both columns have the constant digit
+\[
+                              [2c_i(y)]_p,                     \tag{5}
+\]
+where brackets denote the least nonnegative residue.
+
+For clarity, the calculation underlying (4)–(5) is that in
+\[
+                          (B-1)C
+\]
+a monomial at offset \(x_j\) in column \(i\) contributes to the cut if \(x_j<y\), and a monomial in column \(i-1\) contributes if \(x_j>y\). Higher complete pairs cancel modulo \(p\). The two translates of \(B-1\) in \(R\) give the two bands. The terms \(R^2\) only contribute fractional parts in the boundary columns.
+
+For the zero residue in (5), we must distinguish 0 from \(p\). We can arrange that the digit is
+\[
+ \begin{cases}
+    p,&x_1<y<2x_1,\\
+    0,&0<y<x_1\ \text{or}\ 2x_1<y<V.
+ \end{cases}                                                   \tag{6}
+\]
+
+Here is the sign check for this assertion. Choose the representatives of the \(C_i\) large positive and those of the \(D_{ij}\) large negative. In the integer part \(C^2\) the coefficient at offset 0 is positive, all coefficients at the offsets \(x_j\) are negative, and all at the offsets \(x_j+x_{j'}\) are positive. Since \(x_q<2x_1\), these come in the indicated order. In the interior columns the three types of coefficients are present, including the coefficient at \(2x_1\). Taking the representatives sufficiently large makes the quadratic terms dominate the linear terms from \(2RC\) at coincident positions. The additional terms from \(H\) have the same respective signs. The translates involving \(R^2\) are confined to boundary columns. This proves (6) by the periodic-gap rule.
+
+This is a way to obtain large stretches of either endpoint digit without making the root itself contain a comparable stretch of zeros.
+
+### The cube
+
+Write \(S=C+HB^{m+1}\). In
+\[
+                      n^3=R^3+3R^2S+3RS^2+S^3
+\]
+the only term that matters for the numerator modulo \(p\) of an upper fractional part with denominator \(p^2\), in the bulk of the columns, is \(3R^2C\).
+
+In the three bands \(i,m+i,2m+i\), respectively, these numerators are
+\[
+       3(c_{i-1}(y)-c_i(y)),\quad
+       6(c_{i-1}(y)-c_i(y)),\quad
+       3(c_{i-1}(y)-c_i(y))\pmod p.                            \tag{7}
+\]
+
+Indeed, taking a cut in \((B-1)^2C\) gives the first difference of (4); the translates have multiplicities \(1,2,1\). The terms \(3RS^2\) have denominator just \(p\). For \(R^3\), full groups of coefficients cancel modulo \(p^3\) since \(B\equiv1\pmod {p^3}\); its incomplete groups lie only at the band boundaries.
+
+Whenever adjacent states differ, (1) now applies. The contribution of the denominator-\(p\) terms can rotate the orbit but cannot change its count vector. In particular, if the adjacent differences are uniformly distributed on the nonzero residues, all three bands have the frequency vector (2).
+
+This is the feature of the cube that makes the construction work. We do not have to prescribe the value of the quadratic convolution \(S^2\) modulo \(p\), much less control its digits individually.
+
+## 3. Prescribing the states
+
+There are two elementary flexibility facts.
+
+**Fact 1.** For each of the \(q+1\) successive states in (4), one can prescribe an arbitrary vector of \(m\) residues, subject only to their having the same sum modulo \(p\).
+
+In fact, a transition from \(c\) to \(c'\) requires
+\[
+                         D_i-D_{i-1}=c'_i-c_i\pmod p.
+\]
+Take partial sums, putting \(D_{-1}=D_{m-1}=0\) modulo \(p\). Then choose the \(C_i\) to realize the initial state. Representatives of all these residues can be taken with the signs and large magnitudes used in Section 2.
+
+The common-sum restriction costs at most one altered column in each state.
+
+**Fact 2.** Let \(v\) be a probability vector on \(\mathbb Z/p\mathbb Z\) satisfying
+\[
+                       v_a>\frac{1}{2(p-1)}\quad\text{for all }a.
+                                                               \tag{8}
+\]
+There are arbitrarily long column vectors with empirical distribution approaching \(v\) and with adjacent differences approaching the uniform distribution on the nonzero residues. The proportion of equal adjacent entries tends to zero.
+
+Here is a particularly simple proof. For each \(a\), use long repeating strings
+\[
+                   a,r_1,a,r_2,\ldots,a,r_{p-1},
+\]
+where \(r_1,\ldots,r_{p-1}\) list the residues other than \(a\). Each such cyclic string has uniform nonzero differences. Its marginal gives mass \(1/2\) to \(a\) and \(1/(2(p-1))\) to each other residue. The convex hull of these \(p\) marginals is exactly the simplex cut out by (8), with non-strict inequalities on its boundary.
+
+Concatenate strings in appropriate proportions. There are only \(O_b(1)\) junctions and rounding errors in the counts if one uses whole periods.
+
+We apply this fact to the residues \(2c_i\), which is equivalent since multiplication by 2 permutes the residues. Multiplication by 3 or 6 in (7) then preserves uniformity of the differences.
+
+The point is that **the marginal distribution of the square's constant digits can be varied in an open set, while the cube's bulk digit frequencies stay fixed**.
+
+## 4. A full-dimensional family of mean count vectors
+
+I give the details here because it is not enough just to make the expected frequencies close to uniform. We need full rank in the \(b-1=p\) count coordinates to absorb the effects of the ends of all the strings.
+
+Normalize lengths by \(V\), writing \(t_j=x_j/V\). Use
+\[
+             q=p+1,\qquad t_1\ \text{near }0.15,\qquad
+             t_q=z\ \text{near }0.27,
+\]
+with the intermediate \(t_j\)'s strictly increasing.
+
+We can and will choose the nominal parameters generically in these small neighborhoods, so that distinct linear forms in the offsets that occur in the square and cube do not accidentally coincide. In particular \(t_q<2t_1\) and \(3t_q<1\). The parameter \(z\) will subsequently be fixed.
+
+Use the same marginal \(A_*\) in the first and last state. Use marginals \(A_1,\ldots,A_p\) in the \(p\) intermediate states. All are probability vectors on the \(p\) residues of the square.
+
+Ignoring the vanishing proportion of exceptional columns, the cube contributes \(3u\) per unit of \(mV\). The square contributes twice the time-averaged marginal
+\[
+          \bar A=(t_1+1-z)A_*+
+                    \sum_{j=1}^{p}(t_{j+1}-t_j)A_j,            \tag{9}
+\]
+with the zero residue split between the two endpoint digits by (6).
+
+The target for the combined powers is \(5/(p+1)\) per digit per unit of \(mV\).
+
+Consequently the desired marginal, before the split of the zero residue, is
+\[
+\begin{split}
+ Q:=\bar A_0&=\frac5{p+1}-\frac3p,\\
+ \bar A_c&=\frac12\left(\frac5{p+1}
+                       -\frac{3(p-2)}{p(p-1)}\right),
+                    &&1\le c<p.                               \tag{10}
+\end{split}
+\]
+These entries sum to 1. Each of the endpoint digits should receive square marginal \(Q/2\).
+
+The positive-sign portion of the zero residue has marginal
+\[
+                             (1-t_1)(A_*)_0.
+\]
+Thus set, at the nominal parameters,
+\[
+                       (A_*)_0=\frac{Q}{2(1-t_1)}.             \tag{11}
+\]
+Distribute the remaining mass of \(A_*\) equally over the other residues.
+
+Define
+\[
+                         A'=\frac{\bar A-(t_1+1-z)A_*}{z-t_1}.
+                                                               \tag{12}
+\]
+For \(p\ge101\), with the indicated choices of \(t_1,z\), both \(A_*\) and \(A'\) satisfy the strict inequalities (8).
+
+For example, the asymptotics of their zero entries at \(t_1=0.15,z=0.27\) are \(1.1765\ldots/p\) and \(8.039\ldots/p\), respectively. Their nonzero entries are close to \(1/p\). The large zero entry of \(A'\) is still an interior point of the simplex (8), not near its upper boundary.
+
+Choose the \(A_j\)'s to be affinely independent, sufficiently close to \(A'\), with weighted barycenter \(A'\) for the positive weights
+\[
+                         \frac{t_{j+1}-t_j}{z-t_1}.
+\]
+Such a simplex can be obtained by a sufficiently small affine perturbation of \(p\) vectors with the prescribed barycenter.
+
+This realizes exactly (9)–(11) in the limiting calculation.
+
+Now vary the \(p\) parameters \(t_1,\ldots,t_p\), keeping \(z\) fixed. The resulting limiting count map has rank \(p\):
+
+* Keeping \(t_1\) fixed and varying the \(p-1\) internal breakpoints varies the marginal over its full \((p-1)\)-dimensional affine span.
+* The additional coordinate \((1-t_1)(A_*)_0\), measuring the split of the zero residue, has nonzero derivative in \(t_1\) and zero derivatives in the internal breakpoints.
+
+This proves the required rank assertion. In particular, uniform digit counts are in the **interior**, not just the closure, of the attainable limiting continuous count vectors.
+
+One numerical detail in this calculation: the exact expression for the second zero entry at the displayed nominal parameters is
+\[
+              A'_0=\frac{Q-(1-0.12)Q/1.70}{0.12}.
+\]
+It is this expression, rather than its limiting numerical approximation, that is used in checking (8).
+
+## 5. From the limiting calculation to a bounded error
+
+Here is how to make the preceding limiting argument into a discrete statement.
+
+Choose column vectors for each state by Facts 1 and 2, with length \(m\). Let \(m\) be sufficiently large, but then fix it. Choose a small closed neighborhood of the nominal \(t\)'s in which the order of all distinct macro exponents is unchanged. Macro exponents here mean expressions of the form
+\[
+                     aV+\sum_j d_jx_j,\qquad
+                       d_j\ge0,\quad \sum_jd_j\le3.           \tag{13}
+\]
+All identities between such expressions are grouped before using the gap calculation.
+
+For each power the count map on this neighborhood, divided by \(mV\), has an affine limiting map as \(V\to\infty\). Its difference from the affine map in Section 4 is \(O_b(1/m)\), including its linear coefficients. The reasons are:
+
+* an \(O_b(1)\) error in the count of states and adjacent differences in each prescribed column vector;
+* \(O_b(1)\) exceptional columns;
+* the endpoints of the bands, including the two additional columns in the square and three in the cube from the \(m+1\) in (3).
+
+The estimates are uniform on the chosen neighborhood because all the relevant strings have lengths given by linear forms (13). Exceptional columns can contribute at most \(O_b(V)\) digits altogether.
+
+In particular, for sufficiently large fixed \(m\), the exact limiting affine map still has rank \(p\), and its image contains the equal-count target for total length \(5(m+1)V\) in its interior. One can see this directly by taking an invertible \(p\)-by-\(p\) minor of the limiting linear map and using continuity of the inverse. Here and below we discard one count coordinate, the sum of the counts being known.
+
+For fixed choices of all coefficients, the actual count map, for \(V,x_j\) in the indicated congruence classes, is
+\[
+                   N=N_{\rm lin}(V,x_1,\ldots,x_p)+E,         \tag{14}
+\]
+where \(E\) is a fixed vector. This is the exact affine assertion of Section 1, not an asymptotic equidistribution assertion. The final offset \(x_q=zV\) can be rounded to a multiple of \(P\); equivalently it is treated as an additional parameter fixed within \(P\) of its preferred value.
+
+In (14) a fixed but very large value of \(H\) only changes the intercept and possibly the slopes of the exceptional strings. The latter are bounded in terms of the number of macro exponents (13), not the size or number of digits of \(H\).
+
+Solve the affine equations for real \(x_1,\ldots,x_p\), with the desired equal-count right side, and then round each to a multiple of \(P\). The real solutions lie in the prescribed neighborhood for all sufficiently large \(V\), since the intercept is fixed and the limiting solution is interior.
+
+The result is a root with
+\[
+                           |N_c-k|\le B_*                    \tag{15}
+\]
+for a constant \(B_*\) depending on \(b,m\) and the construction of the macro terms, **but not on the number of digits or the complexity of the fixed coefficient \(H\)**.
+
+For use below, one need not know a good bound for \(B_*\). A crude bound can be obtained by counting the distinct forms (13) before expansion and charging each endpoint of each interval a displacement of at most \(3P\) upon rounding, for each power. The digit-frequency vector of an interval has entries between 0 and 1. The finite patterns at the endpoints are unchanged. This gives a bound depending only on the finite macro construction.
+
+This independence is needed to avoid circularity when we allocate the repair operations in \(H\).
+
+## 6. Repair vectors
+
+Let \(e_0,\ldots,e_p\) now denote the coordinate vectors of the count lattice, not the exponential notation.
+
+Consider the following vectors, for \(1\le c<p\):
+\[
+                   d_c=e_{c+1}-e_c-e_1+e_0.                  \tag{16}
+\]
+They represent adding one to a digit \(c\) where previously the digit 1 and the digit \(c\) occupied separate places.
+
+We will also need a carry vector. Put
+\[
+                   X=p^6.
+\]
+The low digit of \(X\) is 1, and its next digit is \(j=b-6\), since
+\[
+                        (b-1)^6\equiv1-6b\pmod {b^2}.
+\]
+In particular \(j<p\). Set
+\[
+                 d_p=e_0-e_p+e_{j+1}-e_j-e_1+e_0.            \tag{17}
+\]
+This is the count change obtained by adding \(p=b-1\) to the units position of \(X\), instead of having the two integers in separate positions.
+
+The following lattice identity is exact:
+\[
+ \left\langle d_1,\ldots,d_p\right\rangle_{\mathbb Z}
+       =\left\{v\in\mathbb Z^{p+1}:
+                     \sum v_c=0,\quad \sum c v_c=0\pmod p\right\}.
+                                                               \tag{18}
+\]
+
+Indeed, modulo the first \(p-1\) vectors, the classes of \(e_c-e_0\) are \(c\) times the class of \(e_1-e_0\). Under the ordinary first moment \(\sum c v_c\), the last vector in (17) has value \(-p\). This proves (18).
+
+It remains to realize these count changes without making uncontrolled changes in other digits.
+
+### An isolated collision
+
+Reserve four positive monomials in \(H\), with respective high exponents \(s,u,v,w\), of coefficients
+\[
+                       p^2,\quad p^2,\quad p^2,\quad p^2 a,
+\]
+where \(a\) is a positive integer to be chosen. The common factor \(B^{m+1}\) in (3) is understood.
+
+Choose a fixed multiple \(h\) of \(P\) such that \(b^h>6p^6\), and take
+\[
+                     a=\left\lceil\frac{c b^h}{6p^6}\right\rceil .
+\]
+Then
+\[
+                      Y=6p^6a=c b^h+r,\quad 0\le r<b^h.
+\]
+Arrange the exponents so that
+\[
+                               u+v+w=3s-h.                    \tag{19}
+\]
+
+The cube contains the two terms
+\[
+                          X b^{3s},\qquad Y b^{3s-h}
+\]
+in its highest band. Change \(s\) to \(s+P\), without changing the other three exponents. This separates the two terms, since \(3P\) is much longer than the expansion of \(X\).
+
+In the aligned configuration, the low digit of \(X\) receives the addition \(c\); in the separated configuration, it does not. The \(r\) part of \(Y\) is unchanged. Thus the difference vector, aligned minus separated, is exactly (16) or (17).
+
+No estimate on the total count vector has been used in this calculation.
+
+## 7. Isolating all the other monomials
+
+Here is the detail that matters in using that collision. Moving the exponent \(s\) also moves a large number of other terms in the expansion of (3). Simply saying they are sparse is not sufficient: a positive integer inserted in a long string of \(p\)'s can create an arbitrarily long carry.
+
+Use a **fixed lower copy** of the movable monomial. More explicitly, instead of the contribution \(p^2 b^s\) to \(H\), use the pair
+\[
+                       p^2(b^{s-Z}+b^{s+\eta}),\qquad
+                             \eta\in\{0,P\},                  \tag{20}
+\]
+with \(Z\) a sufficiently large multiple of \(P\). Only the second term moves.
+
+All other high monomials used in \(H\), except for its constant term, have coefficients divisible by \(p^2\).
+
+I spell out the isolation argument as a lemma.
+
+**Isolation lemma.** For any finite number of requested collisions of types \(1,\ldots,p\), one can choose the exponents of the high terms in \(H\), and a leading term of \(H\) higher than all of them, such that:
+
+* all choices of the switches \(\eta\in\{0,P\}\) leave the lengths of the square and cube unchanged;
+* they leave the residue of the root modulo \(p\) unchanged;
+* changing one switch from \(P\) to 0 changes the combined count vector by its corresponding \(d_c\), independently of the other switches.
+
+This holds throughout a sufficiently small neighborhood of the macro parameters used in Section 5, for all sufficiently large \(V\).
+
+**Proof.** First choose the various \(s,u,v,w\) as widely separated high offsets, subject to (19) for each requested collision. Apart from these relations, require all distinct sums of at most three high offsets to be separated by a large constant. Terms in which a movable offset occurs with multiplicity are grouped with its lower copies (20). The required separation is between different such groups.
+
+These choices exist. With one \(w\) eliminated by (19) in each group, an unwanted bounded difference is a bounded neighborhood of a proper affine hyperplane in the remaining variables. There are only finitely many such conditions. Positive real choices avoiding the homogeneous hyperplanes can be dilated, rounded to multiples of \(P\), and the eliminated variables recovered by (19). The prescribed relation has three terms on each side, so it forces no other equality among distinct sums of at most three offsets. One can choose all the offsets positive.
+
+Take the separation greater than \(10Z+10h\) and greater than the digit lengths of the coefficients in the expanded groups, with a sufficient fixed margin. \(Z\) itself is chosen large compared with the digit lengths of those coefficients and \(h\). The coefficients of the high terms, unlike their offsets, have already been specified. A leading term may be chosen still higher, with its offset also avoiding the finite conditions.
+
+For a fixed macro exponent (13), collect the expansion by its high offsets. Every group involving a positive high offset is an integer, because its coefficient contains \(p^2\), canceling even the denominator of \(R^2\) in the cube.
+
+Consider a group involving \(r'\ge1\) copies of a particular switch pair (20). With all the other factors fixed, the group is a translate of
+\[
+                            A(b^{s-Z}+b^{s+\eta})^{r'}
+\]
+for some integer \(A\); here the other fixed offsets and the macro exponent are included in the translation. If \(A=0\) there is nothing to check. Otherwise, the separated copies in the binomial expansion have the same sign. In particular, **each moving site has a fixed or moving site of the same sign immediately below it within this group**.
+
+For products involving several switch pairs, use the same argument, grouping the copies by the number of lower offsets chosen. One may take the guard distances \(Z\) of the different switches distinct and successively widely separated, to make the ordering within groups unambiguous. All the coefficients in each such group have the same sign. Choose the intergroup separations after the guard distances have been fixed.
+
+Moving one of the sites by a multiple of \(P\) leaves the digit counts unchanged:
+
+* If the upper background has a nonzero fractional part, the upper and lower background strings are the same periodic orbit. The local digit pattern caused by the integer site is translated by a whole number of periods.
+* If the upper background has zero fractional part, the lower copy of the same sign ensures that the signs immediately below and above the moving site agree. Both background strings are then the same constant string, 0 or \(p\).
+
+These assertions also follow directly from the cut formula in Section 1 by taking small neighborhoods of the separated sites. The bottommost site in each group is fixed, including when several switches occur in a product. Thus a possible boundary between opposite signs at the bottom of a group does not move.
+
+There is just one exceptional comparison, where the two terms in (19) are deliberately brought together. It is in the top band of the cube. At that comparison all the coefficients are positive, the lower copies are positive, and the higher terms are integers, so the local background is zero. The calculation of Section 6 applies without any periodic-background correction. The lower copies are far below this collision.
+
+A sufficiently high leading monomial makes the lengths independent of the switches. Finally, all the moved terms have the same residue modulo \(p\), even without the coefficient \(p^2\), since \(b\equiv1\pmod p\). This proves the lemma. \(\square\)
+
+Notice that the proof uses integer sites in a rational expansion, not a claim that moving a monomial leaves the digits of a generic polynomial value unchanged. The fixed lower copies are necessary in the zero-fractional-part case.
+
+## 8. Completing the existence construction
+
+The order in which parameters are fixed is as follows.
+
+1. Choose the nominal marginals and offsets of Section 4, and then the sufficiently large fixed number of columns \(m\).
+2. Choose the macro coefficients \(C_i,D_{ij}\). Determine the rounding bound \(B_*\) from Section 5, enlarged if necessary.
+3. In the lattice (18) there are finitely many \(v\) with \(\max|v_c|\le B_*\). Express each as an integer combination of the \(d_c\)'s. Let \(J\) exceed the largest absolute coefficient appearing in these expressions.
+4. Allocate \(2J\) collisions of each type, with \(J\) initially aligned and \(J\) initially separated. The isolation lemma permits any combination of changes with coefficients between \(-J\) and \(J\).
+5. Choose the leading term and constant term of \(H\) to arrange the lengths and the residue, as described next.
+
+The choices in steps 3–5 do not affect the availability of the rounding bound in step 2. They change fixed-size clusters at macro exponents, not the number or possible velocities of the macro exponents.
+
+### The lengths
+
+From (3),
+\[
+                   n=B^{m+1}(H+1/p+o(1)).
+\]
+Consequently its combined length is
+\[
+                 5(m+1)V+\ell_*(H),
+\]
+where
+\[
+ \ell_*(H)=
+     \lfloor2\log_b(H+1/p)\rfloor+
+     \lfloor3\log_b(H+1/p)\rfloor+2                         \tag{21}
+\]
+provided \(H+1/p\) is away from the finitely many relevant thresholds.
+
+By placing an additional positive leading monomial of \(H\) at a sufficiently high position, one can realize every sufficiently large value of \(\ell_*\) that is not \(1\bmod5\). For example, choose its leading mantissa strictly inside the appropriate one of the four intervals cut out by \(b^{1/3}, b^{1/2}, b^{2/3}\) in \([1,b)\). The coefficient can be required to be divisible by \(p^2\): use a fixed, sufficiently long coefficient and select a multiple of \(p^2\) in the desired open interval of mantissas.
+
+The lower high terms of \(H\) are fixed and much smaller. As there are only finitely many of them, the leading position can also be chosen above all their sums of at most three offsets; this ensures the isolation requirements involving the leading monomial.
+
+For each attainable residue of \(kb\) modulo \(5(m+1)P\), choose one such sufficiently large fixed value of \(\ell_*\) in that residue class. This is possible because precisely the forbidden residue \(1\bmod5\) has been excluded.
+
+Thereafter
+\[
+                             V=\frac{kb-\ell_*}{5(m+1)}
+\]
+is an integer multiple of \(P\), tending to infinity. There are only finitely many choices of the fixed coefficient data needed for this operation.
+
+### The residue
+
+Since \(V\) is a multiple of \(p^2\), \(R\equiv0\pmod p\), and \(C\) has a fixed residue independent of the chosen offsets. The constant term of \(H\) can be chosen to give \(n\) any desired residue modulo \(p\), without affecting the length choice.
+
+In the bases under consideration \(p\) is odd, so \(b=p+1\) is even and \(t_k=0\pmod p\). We may simply choose \(n\equiv0\pmod p\). More generally one can choose any feasible residue.
+
+### The final rounding and repair
+
+Use the affine solution and rounding of Section 5 with the reference settings of all the switches. We have
+\[
+                  \sum_c(N_c-k)=0,\qquad
+                  \sum_c c(N_c-k)=0\pmod p,\qquad
+                  |N_c-k|\le B_*.
+\]
+By (18) and the allocation of the switches, the vector
+\[
+                              k\mathbf1-N
+\]
+is a permitted sum of switch changes. Perform those changes. The isolation lemma ensures that the resulting integer still has the same two lengths and now has
+\[
+                               N_c=k\quad(0\le c<b).
+\]
+
+All the lower bounds on \(V\) used in the proof involve only fixed data, with finitely many choices for the length residue class. They can be absorbed into \(K(b)\).
+
+Thus the conclusion of the construction is the following:
+
+> **Existence conclusion.** For \(b=p+1\), with \(p\ge101\) prime, every sufficiently large \(k\) with \(kb\not\equiv1\pmod5\) has a \(k\)-nice root.
+
+This is the part of your question I would pursue first rather than trying to establish (MIN') for arbitrary \(g\). It gives an infinite family of bases, although it does not give every sufficiently large base.
+
+## 9. Why this approach differs from the failed approaches
+
+The essential difference from ordinary sparse-root constructions is that the sparsity is in a **rational representation** of the root:
+\[
+                    \frac{(b^V-1)(1+b^{mV})}{b-1}+C+Hb^{(m+1)V}.
+\]
+The long gaps in the expanded powers are not mostly zeros.
+
+In the square, the fractional coefficients in those gaps give the controllable digits (5). In the cube they give the almost-complete digit alphabets (1). We actually use the quadratic convolution in the cube being multiplied by \(1/p\), whereas the part that decides the omitted digit is multiplied by \(1/p^2\).
+
+Also, a repair does not require controlling a generic change of the root. The special root has a large number of terms that can move by a full period of every background string. Most of the moved digits need not stay in the same positions; it is their **count vector** that stays unchanged.
+
+No Fourier envelope, joint equidistribution estimate, or independence hypothesis is used.
+
+## 10. Short computational checks
+
+There are several exact tests that would be considerably cheaper than enumerating nice roots. I especially recommend the third one, because it checks a part of the argument where hidden carries would be consequential.
+
+### Test 1: the cube orbit
+
+Take \(b=6,8\), so \(p=5,7\), respectively. For every \(r\) modulo \(p^2\) not divisible by \(p\), compute
+\[
+                  \left\lfloor b\frac{[b^ir]_{p^2}}{p^2}\right\rfloor,
+                       \qquad 0\le i<p.
+\]
+The multiset should be exactly \(\{0,\ldots,p\}\setminus\{p-[r]_p\}\).
+
+This tests the basic arithmetic but not the interaction of the powers.
+
+### Test 2: exact finite differences of the column construction
+
+Use \(b=6\) or 8, \(m=10\), \(V=40P\), and first just one movable offset \(x=7P\). For example, take
+\[
+                     C_i=100p+i,\qquad D_i=-100p+i^2
+                  \quad(0\le i<m),
+\]
+and \(H=1\), with \(R\) and \(C\) as in (3).
+
+Compute the words for the three roots with \(x=7P,8P,9P\). The precise prediction is
+\[
+                    N(9P)-2N(8P)+N(7P)=0.                    \tag{22}
+\]
+The same prediction applies to each power separately, provided the separated-site neighborhoods have room to fit. One can increase \(V\) and the three offsets proportionally, keeping the step \(P\), if needed.
+
+There is a stronger test in the interior columns: the square's nonzero-residue digits should be \(2(1-i)\) before the offset and \(2i\) after it, reduced modulo \(p\). In the cube the two nonzero adjacent differences, when nonzero, should give the two omitted digits prescribed by (7). One should omit fixed neighborhoods of all the offsets \(0,x,2x,3x,V\).
+
+The prediction of exact zero in (22), rather than just a small second difference, is important. A persistent nonzero difference as the spacings are increased would refute the affine-gap step.
+
+### Test 3: the isolated collision, including the other terms
+
+For \(b=8\), set \(p=7,\ P=49,\ X=7^6\). For each \(1\le c\le7\), use the following smaller test of the switching mechanism. Here there is no need for the exponents to be multiples of \(P\) initially; what matters is that the switch displacement is \(P\).
+
+Choose \(h=10,\ Z=30\), and
+\[
+       s=1000,\qquad u=580,\qquad v=870,\qquad
+       w=3s-h-u-v,
+       \qquad a=\left\lceil\frac{c8^h}{6X}\right\rceil .
+\]
+Set
+\[
+       H_\eta=1+p^2\big(8^u+8^v+a8^w+8^{s-Z}+8^{s+\eta}\big)
+                          +p^2 8^{6000}.
+\]
+For this small test one should first increase the separations (or choose the exponents randomly subject to (19)) to ensure that the shifted sites and all the other sums of at most three exponents are disjoint. In particular, \(Z\) can be increased and the offsets rescaled before imposing (19).
+
+Compute the difference
+\[
+                    N(H_0^2,H_0^3)-N(H_P^2,H_P^3).
+\]
+It should equal (16) or (17). Next repeat with the rational background, taking for example
+\[
+                       n_\eta=R+C+H_\eta B^{m+1}
+\]
+with a small \(m\) and \(V\) much larger than all the exponents in \(H_\eta\). This latter test checks the guards and the periodic-background argument, not merely the intended collision.
+
+The predicted vector for \(c=7\) in base 8, for instance, is
+\[
+                   2e_0-e_7-e_1+e_3-e_2,
+\]
+because \(8-6=2\).
+
+A different count change, after verifying the prescribed separations, would refute the isolation lemma. I would regard that as a serious issue with the construction, not as a small numerical discrepancy.
+
+These tests use long integers but very few of them; they do not require enumerating exponentially many roots. The first two should be particularly inexpensive with exact integer arithmetic. They are also tests in the small bases you have already investigated, even though the interior-of-the-simplex argument above used a larger prime.
+
+## 11. What remains of the analytic question
+
+This does not resolve the proposed uniform minor-arc estimate. I would be cautious about identifying (MIN') itself with the ordinary Gelfond problem for cubes: the direct specialization gives a *joint correlation*, not a single cubic sum.
+
+For example, when \(b=2^r\), put \(g(c)=(-1)^{s_2(c)}\), multiplying \(g\) by a constant phase if necessary to meet the normalization \(g(b-1)=1\). On a fixed length class (MIN') would give a power saving for
+\[
+                    \sum_{n\in A}(-1)^{s_2(n^2)+s_2(n^3)}.
+\]
+The extra square factor cannot simply be discarded to give a bound for \(\sum(-1)^{s_2(n^3)}\). The two assertions are different.
+
+Nor would your integral (MIN) by itself give such a pointwise bound. A phase neighborhood of radius \(1/L\) in \(b-1\) dimensions already has volume of order \(L^{-(b-1)}\), well below the central probability scale \(L^{-(b-1)/2}\). The elementary Lipschitz bound for the normalized characteristic function therefore allows isolated large values that would not violate (MIN).
+
+I do not have a proof of either analytic estimate. My positive proposal is the rational sparse-root construction above, with the periodic-gap and collision calculations providing the alternative to those estimates. The prime condition enters very concretely in (1), in the permutation of nonzero differences in (7), and in the state-distribution construction. Extending the method to arbitrary \(b-1\) would require a replacement for those orbit calculations; I have not established that extension.

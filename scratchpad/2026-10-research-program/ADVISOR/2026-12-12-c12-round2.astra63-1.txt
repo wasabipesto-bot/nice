@@ -1,0 +1,1257 @@
+I get a substantial reduction of the exceptional set. In particular, I think there are two useful ways to avoid the proposed equidistribution problem:
+
+1. **For the composite part of \(\mathcal E\), keep the separation of a reflected pair fixed and vary the wall**, rather than keeping the wall fixed and varying the separation. The second difference of the resulting phases gives a contradiction.
+2. **For the prime part, use square–square collisions on a two-dimensional lattice in three-dimensional space.** The three coordinates are the two positions and the common digit. The lattice lies in a rational plane whose normal comes from \(\mathbb Z[\omega]\). Importantly, one should not try to prove that these three coordinates are jointly equidistributed: they generally aren't.
+
+The second method gives an unconditional elimination of the \(\omega\)–\(\omega\) pair. For R1, it reduces the problem to a particularly simple quadratic equidistribution statement, with just three fixed boxes to check. I get an explicit analytic threshold of \(M=400{,}000\) for that statement.
+
+Here is my status, distinguishing the analytic arguments from computation:
+
+| Part of \(\mathcal E\) | Result below |
+|---|---|
+| \(Q\) composite | Eliminated analytically |
+| \(v_2(M)\ge3\) | Eliminated analytically |
+| \(M=2P\), \(\omega\)–\(\omega\) | Eliminated analytically |
+| \(M=2P\), R1, either order, \(M\ge400{,}000\) | Eliminated analytically |
+| \(M=2P\), R1, \(25{,}000\le M<400{,}000\) | Reduced to a small, explicit finite certificate; verification code given, **not executed here** |
+
+Thus I am not claiming a computationally completed proof of the entire family. The outstanding finite check is quite a bit smaller than checking the original words, and in particular it doesn't involve \(u,v\), the digit sum, or construction of the large integers \(n^2,n^3\).
+
+All the arguments below are my derivations, not independently line-by-line checked proofs in the sense of your definition of “proved.”
+
+---
+
+# 1. The composite exceptional set: sweep the walls, not the separation
+
+I use your Lemmas N and P without modification.
+
+## Lemma 1 (transverse wall sweep)
+
+Suppose
+\[
+M=DH,\qquad D\text{ odd},\quad H\text{ even},\quad
+(D,H)=1,\quad D\ge23,\quad H\ge32.
+\]
+For a digit in your \(t=\pm1\) family, there is no interval of \(0.29M\) consecutive positions on which all the cube digits are distinct.
+
+This is a more useful bound for two large coprime factors than the ordinary single-wall bound.
+
+### Proof
+
+Take the walls
+\[
+S_i=S_0+iH,\qquad S_0\equiv1-tp\pmod H.
+\]
+They all have the same parity. Consequently the same separation
+\[
+d\in\{D,2D\}
+\]
+works at every wall: choose \(d\) to have the parity of \(S_0\).
+
+The lower positions of the corresponding symmetric pairs are
+\[
+k_i=\frac{S_i-d}{2}=k_0+iH/2.
+\]
+Every pair \((k_i,k_i+d)\) satisfies the quadratic congruence of Lemma P.
+
+If an interval of length \(0.29M\) contains no collision, all the phases
+\[
+\psi(k_i)
+\]
+for which both positions are in the interval must belong to a single circular interval of length
+\[
+w=\lambda(d)
+\le \frac{2D(4M+1)}{2M^2}
+<\frac{4.001}{H}.
+\]
+This is true for either sign of \(t\); only the location of the interval changes.
+
+The number \(N\) of consecutive such \(i\)'s satisfies
+\[
+N\ge 0.58D-\frac{4D}{H}-1
+\ge0.455D-1.
+\]
+
+Now use the fact that \(\psi(k)\) is a quadratic polynomial modulo one. Its leading coefficient is \(t/M\). Therefore
+\[
+\Delta_i^2\psi(k_i)
+\equiv \frac{tH}{2D}\pmod1.
+\]
+
+Lift the \(N\) phases into a real interval of length \(w\), denoting the lifts by \(y_i\). Their second differences are in \([-2w,2w]\). Since
+\[
+4w<1,
+\]
+all these second differences have to be the **same real number**, say \(\eta\).
+
+Furthermore,
+\[
+|\eta|\ge\frac1D,
+\]
+because \(H\) is even and \((D,H/2)=1\).
+
+Put
+\[
+n=\left\lfloor\frac{N-1}{2}\right\rfloor.
+\]
+The constant-second-difference identity gives
+\[
+y_{2n}-2y_n+y_0=n^2\eta.
+\]
+The left-hand side has absolute value at most \(2w\). Hence
+\[
+\frac{n^2}{D}\le 2w<\frac{8.002}{H}.
+\]
+
+But
+\[
+n\ge0.2275D-1.5,
+\]
+and for \(D\ge23\),
+\[
+\frac{(0.2275D-1.5)^2}{D}>0.60,
+\]
+whereas \(8.002/H<0.251\). This is impossible. \(\square\)
+
+The constants have considerable slack.
+
+## Application to \(\mathcal E\)
+
+If \(Q\) is composite, choose its smallest prime factor as \(D\), and put \(H=M/D\). Squarefreeness gives coprimality, and the size restrictions in \(\mathcal E\) give \(D\ge23\) and \(H\ge2D\).
+
+If \(Q\) is prime and \(v_2(M)\ge3\), take \(D=Q\) and \(H=2^{v_2(M)}\). Condition (d) gives \(H\ge32\), and condition (b) gives \(D\ge23\).
+
+Thus in either case Lemma 1 applies to **each** family digit.
+
+In the notation of your reduction,
+\[
+J(x)<0.29M+1,\qquad K(x)<0.29M+7.
+\]
+This is incompatible with \(u+v=L>0.8M\).
+
+**Consequently the only remaining exceptional moduli are \(M=2P\), with \(P\) prime.**
+
+One noteworthy feature is that this proof uses no Gauss sums, no equidistribution estimate, and no special information about the cube roots other than the normal form.
+
+---
+
+# 2. A square-collision lemma over \(\mathbb Z[\omega]\)
+
+For the rest of the answer let
+\[
+M=2P,\qquad m=4M=8P,\qquad P\equiv1\pmod3.
+\]
+In particular \(P\ge12{,}500\).
+
+The ordinary run bound implies, for any putative nice word,
+\[
+\min(u,v)>0.8M-(M/2+\sqrt M+11)>0.293M.
+\]
+
+I will use the same internal position interval in every relevant square segment:
+\[
+\mathcal I=(0.002M,0.290M).
+\]
+Its normalized length is \(0.288\).
+
+The reason for leaving margins is to make the endpoint carries harmless without any delicate endpoint conventions.
+
+## 2.1 Exact form of a square segment
+
+Write
+\[
+m^2 n^2=\sum_e h_e b^e.
+\]
+Here the \(h_e\)'s are the six coefficients of the square of
+\[
+a b^L+(c-a)b^v-c.
+\]
+They are all divisible by \(4\), and
+\[
+\sum_e h_e=\sum_e eh_e=0.
+\]
+
+For the digit at exponent \(\ell\), expand the terms above \(\ell\) using
+\[
+b^j=(1+m)^j\equiv1+jm\pmod{m^2}.
+\]
+The two zero-sum identities then give
+\[
+\frac{n^2}{b^{\ell+1}}
+\equiv
+\frac1m\left(
+\sum_{e\le\ell}h_e(\ell+1-e)
+-\frac{\sum_{e\le\ell}h_e}{m}
+\right)
++\epsilon_\ell
+\pmod1,
+\]
+where
+\[
+\epsilon_\ell=\sum_{e\le\ell}\frac{h_e b^{e-\ell-1}}{m^2}.
+\]
+
+Inside the position intervals used here we are at least a fixed positive fraction of \(M\) from the relevant preceding endpoint. In particular \(b|\epsilon_\ell|\) is much smaller than \(10^{-4}\). The same formula, using the complementary sum, works for coordinates measured from the top.
+
+It follows that a square segment can be written in the following form:
+\[
+\boxed{\quad
+z\equiv Aj+C\pmod M,\qquad
+\text{digit}=
+4z+\left\lfloor d+\frac zM+\varepsilon\right\rfloor,\qquad
+|\varepsilon|<0.001.
+\quad} \tag{1}
+\]
+Here \(j\in\mathcal I\), the AP slope \(A\) is odd, \(d\) is its intercept modulo \(4\), and \(C\) is an integer.
+
+One may replace \(d\) by \(d+4s\) and adjust \(C\) by the corresponding integer. This is useful for comparing intercepts close to one another on the circle. Formula (1) is used only away from the resulting wrap of the digit range; the margins below ensure that.
+
+Put
+\[
+R=\frac{c^2}{4},\qquad T=\frac{a^2}{4},\qquad U=\frac{ac}{4},
+\]
+and write
+\[
+A_*=\frac{a^2}{m},\quad B_*=\frac{2ac}{m},\quad C_*=\frac{c^2}{m}.
+\]
+
+There are four square segments of length at least \(\min(u,v)\) that suffice for the argument:
+
+| Segment | Direction of coordinate | Slope modulo \(M\) | Intercept modulo \(4\) |
+|---|---|---:|---:|
+| Bottom end | Upwards | \(R\) | \(-C_*\) |
+| Next from bottom | Upwards | \(2U-R\) | \(C_*-B_*\) |
+| Next from top | Downwards | \(2U-T\) | \(B_*-A_*\) |
+| Top end | Downwards | \(T\) | \(A_*\) |
+
+This table works irrespective of whether \(u\le v\) or \(v\le u\). In particular, we need not use the variable-length central segment.
+
+## 2.2 The plane containing simultaneous AP positions
+
+Fix a primitive cube root \(\omega\bmod P\), and let the same letter denote the complex Eisenstein integer satisfying
+\[
+\omega^2+\omega+1=0.
+\]
+Reduction at the chosen prime above \(P\) will be understood.
+
+For two AP slopes \(A,B\), choose Eisenstein representatives, also written \(A,B\), nonzero modulo \(P\).
+
+Suppose there is a primitive integer relation
+\[
+\frac{\alpha}{A}+\frac{\beta}{B}=\gamma
+\qquad\text{in }\mathbb Q(\omega). \tag{2}
+\]
+This is the key relation.
+
+If two APs have a common index \(z\), their positions \(j,k\) satisfy
+\[
+z\equiv Aj+C_1\equiv Bk+C_2\pmod {2P}.
+\]
+Thus their triples \((j,k,z)\), modulo \(P\), satisfy a plane equation with normal
+\[
+(\alpha,\beta,-\gamma).
+\]
+
+Here is a quantitative way of lifting that observation.
+
+### Lemma 2 (plane covering)
+
+Let \(A,B\in\mathbb Z[\omega]\) be nonproportional over \(\mathbb Q\), and suppose (2) is primitive. Fix arbitrary AP shifts modulo \(2P\), with odd AP slopes reducing to \(A,B\) modulo \(P\).
+
+In normalized coordinates
+\[
+(J,K,Z)=(j/M,k/M,z/M),
+\]
+the available planes have equations
+\[
+\alpha J+\beta K-\gamma Z=\xi+\ell s,\qquad \ell\in\mathbb Z,
+\]
+where
+\[
+s=\begin{cases}
+1/2,&\alpha+\beta-\gamma\text{ odd},\\
+1,&\alpha+\beta-\gamma\text{ even}.
+\end{cases}
+\]
+
+On each such plane, every real point is within coordinatewise distances
+\[
+\boxed{
+\frac{2|B|}{3\sqrt P},\qquad
+\frac{2|A|}{3\sqrt P},\qquad
+\frac{2|AB|}{3\sqrt P}
+} \tag{3}
+\]
+of a triple of integer AP solutions. Absolute values here are the complex absolute values.
+
+### Proof
+
+First fix the parity of \(z\). Since both slopes are odd, the parities of \(j\) and \(k\) are then fixed as well.
+
+Modulo \(P\), the allowed triples form an affine line with direction
+\[
+(B,A,AB).
+\]
+The primitive plane relation shows that the permissible values of
+\(\alpha j+\beta k-\gamma z\) form one class modulo \(2P\) when the parities are fixed.
+
+To see that every plane of this class is populated, start with any solution of the two AP congruences, and add \(2P\) times an arbitrary integer vector. The primitivity of the plane normal gives all translates of the plane by \(2P\).
+
+Changing the parity of \(z\) changes each of the three parities. Hence it inserts the half-spacing planes precisely when \(\alpha+\beta-\gamma\) is odd.
+
+For the covering assertion, write \([x+y\omega]=x\) for the constant coefficient of an Eisenstein integer. Consider the lattice
+\[
+\Lambda=\{x+y\omega:y+\omega_P x\equiv0\pmod P\},
+\]
+where \(\omega_P\) is the selected finite-field root.
+
+For \(h\in\Lambda\) and any Eisenstein integer \(V\),
+\[
+[Vh]\equiv V(\omega_P)[h]\pmod P.
+\]
+Consequently
+\[
+2\bigl([Bh],[Ah],[ABh]\bigr),\qquad h\in\Lambda,
+\]
+are homogeneous AP solutions preserving all the parity conditions. Equation (2) puts them in the exact plane through the origin.
+
+The lattice \(\Lambda\) is an ideal of norm \(P\) in \(\mathbb Z[\omega]\), up to the choice of conjugate prime. The Eisenstein integers are Euclidean, so it is a rotated and scaled copy of the hexagonal lattice, of covering radius \(\sqrt{P/3}\).
+
+The map
+\[
+h\longmapsto \bigl([Bh],[Ah],[ABh]\bigr)
+\]
+has real rank two, since \(A,B\) are not rationally proportional. Its image is the whole real plane of the relation.
+
+Finally,
+\[
+|[Vh]|\le \frac2{\sqrt3}|V|\,|h|.
+\]
+Covering in the \(h\)-plane, multiplying by 2 to preserve parity and dividing the resulting coordinate errors by \(M=2P\), gives exactly (3). \(\square\)
+
+### How to use the lemma
+
+If two intercepts \(d_1,d_2\) have circular distance \(\rho<1\) modulo \(4\), choose their representatives to have ordinary distance \(\rho\).
+
+Ignoring margins for a moment, the set
+\[
+\{Z\in[0,1):\lfloor d_1+Z\rfloor=\lfloor d_2+Z\rfloor\}
+\]
+has total length \(1-\rho\). It is one interval or two intervals joined across the endpoint of the circle.
+
+We seek a plane meeting
+\[
+(0.002,0.290)^2\times\{\text{allowed }Z\}.
+\]
+After shrinking all three coordinates by the covering errors in Lemma 2 and the small carry margin, intersection with a plane gives an actual digit collision.
+
+For a rectangular box of side lengths \(w_1,w_2,w_3\), the range of the plane normal on that box has length
+\[
+|\alpha|w_1+|\beta|w_2+|\gamma|w_3.
+\]
+Thus it suffices that this length exceed the plane spacing. This is independent of both AP shifts.
+
+That independence is why the calculation turns out not to require pinning \(u\) by the digit sum.
+
+---
+
+# 3. Elimination of the \(\omega\)–\(\omega\) pair
+
+This is the part for which the strong joint resonance is actually helpful.
+
+Choose the naming so that, modulo \(P\),
+\[
+R=\omega,\qquad T=\omega^2,\qquad U=\epsilon,\quad \epsilon\in\{1,-1\}.
+\]
+The four slopes of the table are therefore represented by
+\[
+A=\omega,\quad B=\omega^2,\quad
+C=2\epsilon-\omega,\quad D=2\epsilon-\omega^2.
+\]
+Write \(N=5+2\epsilon\), so \(N\in\{3,7\}\).
+
+The relevant plane normals are as follows. I give the triples \((\alpha,\beta,\gamma)\) in the convention of (2).
+
+| Pair | \((\alpha,\beta,\gamma)\) |
+|---|---|
+| \(A,B\) | \((1,1,-1)\) |
+| \(A,C\) | \((1,N,2\epsilon)\) |
+| \(B,D\) | \((1,N,2\epsilon)\) |
+| \(A,D\) | \((1,-N,-1-2\epsilon)\) |
+| \(B,C\) | \((1,-N,-1-2\epsilon)\) |
+
+For example,
+\[
+\frac1A=\omega^2,\qquad
+\frac1C=\frac{2\epsilon-\omega^2}{N},
+\]
+which proves the second row immediately.
+
+All the listed pairs are independent over \(\mathbb Q\).
+
+## 3.1 A numerical consequence of Lemma 2
+
+For every listed pair, intercept distance at most \(0.80\) forces a collision.
+
+Indeed, the \(j,k\) errors of (3) are at most
+\[
+\frac{2\sqrt7}{3\sqrt{12500}}<0.016,
+\]
+and the \(Z\)-error for these pairs is also at most \(0.016\).
+
+We may safely erode the two position intervals by \(0.017\) on either side, leaving width \(0.254\). From the allowed digit-coordinate set of length at least \(0.20\), take its longer ordinary interval, of length at least \(0.10\), and erode by \(0.019\) on each side. This leaves positive width at least \(0.062\).
+
+For the \(A,B\) pair the plane spacing is \(1/2\), whereas the position contribution alone is
+\[
+2(0.254)=0.508>1/2.
+\]
+For every other listed pair the position contribution is at least
+\[
+(1+3)(0.254)=1.016>1.
+\]
+So Lemma 2 always supplies a collision. The digit-coordinate erosion is more than sufficient for (1).
+
+## 3.2 The intercept obstruction
+
+We have
+\[
+B_*=2ac/m=\frac{r_ar_c}{P}.
+\]
+Because \(r_ar_c\equiv\epsilon\pmod P\) and both \(r_a,r_c\) are odd, one has
+\[
+B_*\equiv0\pmod 2
+\]
+up to the error \(\epsilon/P\). In fact the quotient is divisible by \(4\): the \(p\)-odd condition gives \(r_x\equiv5t_x\pmod8\), so \(r_ar_c\equiv t_at_c=\epsilon\pmod8\).
+
+Thus
+\[
+B_*\equiv\epsilon/P\pmod4. \tag{4}
+\]
+
+Also,
+\[
+A_*+C_*=\frac{r_a^2+r_c^2}{2P}.
+\]
+The numerator plus one is divisible by \(P\), and is odd. Consequently
+\[
+A_*+C_*=\text{an odd half-integer}-\frac1{2P}. \tag{5}
+\]
+
+By (4), the four intercepts are, to within \(1/P\),
+\[
+-C_*,\quad C_*,\quad -A_*,\quad A_*.
+\]
+
+Use \(\|y\|_4\) for distance to \(4\mathbb Z\).
+
+If the sum in (5) has distance approximately \(1/2\) from \(4\mathbb Z\), the pair \(A,B\) already has intercept distance less than \(0.80\).
+
+Otherwise, up to changing signs,
+\[
+A_*+C_*\equiv1.5+O(1/P)\pmod4.
+\]
+Put
+\[
+d=\|A_*-C_*\|_4\in[0,2].
+\]
+
+* If \(d\le0.79\), one of the pairs \(A,D\) or \(B,C\) has intercept distance less than \(0.80\).
+* If \(d>0.79\), at least one of \(2A_*,2C_*\) has distance at most
+  \[
+  |1.5-d|+O(1/P)\le0.71+O(1/P)
+  \]
+  from \(4\mathbb Z\). The corresponding pair is \(A,C\) or \(B,D\).
+
+Every possibility contradicts distinctness by the preceding calculation.
+
+**This eliminates the \(\omega\)–\(\omega\) pair for every \(P\) in the exceptional range.**
+
+The argument is entirely about the square. It does not use any coincidence between the two cube ends.
+
+---
+
+# 4. R1: a replacement for the three-intercept Step 2
+
+Here the same square-plane method removes most of what the original Step 2 needed to establish. The remaining cube calculation can be done using only the resonant cube \(m-2\), which has a particularly simple quadratic.
+
+I use \(d_1,d_2,d_3\) for the three nonresonant square intercepts, in either orientation. Their sum modulo \(4\) is within \(1/M\) of zero.
+
+## 4.1 The three nonresonant APs
+
+Write \(R=\omega\) for the square of the nontrivial root modulo \(P\). In either orientation the three nonresonant slopes are
+\[
+A=\omega,\qquad
+C=2t+(2t-1)\omega,\qquad
+D=2t-1+2t\omega,
+\]
+where \(t=\pm1\) is the sign belonging to the nontrivial root.
+
+This follows from
+\[
+U\equiv-r\equiv t(1+\omega)\pmod P.
+\]
+
+Set \(N=5-2t\), so again \(N=3\) or \(7\). For \(A,C\) and \(A,D\) the relations are
+\[
+\begin{array}{c|c}
+A,C &(1-2t,N,2t)\\
+A,D &(-2t,N,2t-1).
+\end{array}
+\]
+For \(C,D\) the primitive relations are
+\[
+\begin{array}{c|c}
+t=1 &(2,-1,1)\\
+t=-1 &(-14,21,-5).
+\end{array}
+\]
+
+I get the following two restrictions from the square alone:
+\[
+\boxed{\quad
+0.95<d_i<3.75,\qquad
+\|d_i-d_j\|_4>0.72\quad(i\ne j),
+\quad} \tag{6}
+\]
+where the representatives are in \([0,4)\).
+
+### Proof of the first restriction
+
+The square end of \(m-2\), in either orientation, contains every digit divisible by \(4\) in the normalized digit-index interval
+\[
+0.003<z/M<0.289.
+\]
+
+For instance, at the high end its slope modulo \(M\) is \(1\) and its intercept is \(1/M\) modulo \(4\). At the low end the intercept is \(-1/M\) modulo \(4\), and again all the indicated multiples of \(4\) occur. The shift of the AP is just an integer and can be read directly from the endpoint formula.
+
+For a single nontrivial AP of slope \(V\), the two-coordinate version of Lemma 2 has covering errors
+\[
+\frac2{3\sqrt P},\qquad
+\frac{2|V|}{3\sqrt P}.
+\]
+This follows by the same proof, using the map \(h\mapsto([h],[Vh])\).
+
+If \(d_i\le0.95\), choose the normalized digit-index interval
+\[
+0.005<Z<0.040.
+\]
+The digit is then \(4z\), and the interval length \(0.035\) exceeds twice the largest digit-coordinate covering error, even with the carry margin.
+
+If \(d_i\ge3.75\), replace the intercept by \(d_i-4\) and shift the integer AP appropriately. Now choose
+\[
+0.253<Z<0.289.
+\]
+Again the digit is \(4z\) and the interval length is sufficient.
+
+Both alternatives collide with the resonant square.
+
+### Proof of the second restriction
+
+For \(A,C\) and \(A,D\), the position contribution after the previous erosion is at least \(4(0.254)>1\). The available digit-coordinate interval when the distance is at most \(0.72\) has total length at least \(0.28\), so even its longer piece provides ample room.
+
+For \(C,D\) with \(t=-1\), the position contribution is much larger. Its digit-coordinate covering error is at most
+\[
+\frac{14}{3\sqrt{12500}}<0.042.
+\]
+The longer digit interval has length at least \(0.14\), so this also suffices.
+
+There is one slightly tighter case, \(C,D\) with \(t=1\). Here the normal is \((2,-1,-1)\) and the spacing is \(1\). The position covering errors are below \(0.011\), and the digit-coordinate error is below \(0.018\).
+
+Erode the positions by \(0.012\) on each side and the allowed digit-coordinate arcs by \(0.020\) at each endpoint. The position contribution is then
+\[
+3(0.288-0.024)=0.792.
+\]
+The allowed digit-coordinate set is a circular interval of length at least \(0.28\). Since the coefficient of \(Z\) in the normal is \(1\), its projection modulo one can be treated directly as a circular interval. After erosion it has length at least \(0.24\).
+
+The total projected length is at least
+\[
+0.792+0.24=1.032>1.
+\]
+In using this circular projection one can either change the intercept representatives at the wrap, or retain the two pieces and note that the position projection covers the small extra endpoint gaps. Thus a plane meets the eroded set, as required.
+
+This proves (6).
+
+## 4.2 The only intercept configuration that survives
+
+Order the three representatives:
+\[
+x<y<z.
+\]
+
+Their sum is congruent to zero modulo \(4\), with an error at most \(1/M\). By (6),
+\[
+x+y+z>3(0.95)+3(0.72)=5.01,
+\]
+and \(x+y+z<11.25\).
+
+It follows that
+\[
+x+y+z=8+O(1/M).
+\]
+
+The inequalities in (6) now give the useful bounds
+\[
+\boxed{
+1.21<x<1.96,\qquad
+2.48<y<3.03.
+} \tag{7}
+\]
+For example,
+\[
+x>8-2(3.75)+0.72-O(1/M),
+\]
+and
+\[
+x<\frac{8-3(0.72)}3+O(1/M).
+\]
+Similarly,
+\[
+y>\frac{8-3.75+0.72}{2}-O(1/M),
+\qquad y<3.75-0.72.
+\]
+
+The important point is that we do **not** have to handle arbitrary intercept distances from the cube path. We only need to handle these two fixed, fairly broad ranges.
+
+---
+
+# 5. The resonant cube: just three fixed boxes
+
+For \(x=m-2\) your normal form has
+\[
+p=4M^2-6M+3,\qquad t=-1.
+\]
+Thus
+\[
+q(k)\equiv-k^2+4k\pmod M
+\]
+and
+\[
+W(k)=4M-6+\frac{3-2k}{M}.
+\]
+
+Absorb the integer multiple of \(4\) into the digit index and put
+\[
+z(k)\equiv-k^2+4k-2\pmod M.
+\]
+
+Away from digit wrap, the high cube digits take the form
+\[
+4z(k)+
+\left\lfloor 2-\frac{2k}{M}+\frac{z(k)}M+\varepsilon_k\right\rfloor,
+\qquad |\varepsilon_k|<0.001.
+\]
+For the low cube put \(k=-s\), giving
+\[
+z_-(s)\equiv-s^2-4s-2\pmod M
+\]
+and
+\[
+4z_-(s)+
+\left\lfloor 2+\frac{2s}{M}+\frac{z_-(s)}M+\varepsilon_s\right\rfloor.
+\]
+
+Consider the following three boxes. The AP position coordinate \(j/M\) is always in \((0.002,0.290)\).
+
+| Box | Cube orientation | \(k/M\) or \(s/M\) | \(Z=z/M\) | Square intercept |
+|---|---|---|---|---|
+| H1 | High | \((0.15,0.29)\) | \((0.005,0.285)\) | \(1.21<x\le1.70\) |
+| H2 | High | \((0.15,0.29)\) | \((0.61,0.90)\) | \(1.70<x<1.96\) |
+| L | Low | \((0.15,0.29)\) | \((0.715,0.960)\) | \(2.48<y<3.03\) |
+
+In H1 the two floors are both \(1\); in H2 they are both \(2\); in L they are both \(3\). All these statements have positive slack in excess of the \(0.001\) carry error.
+
+For example, in L,
+\[
+3.015<2+2s/M+Z<3.54,
+\]
+while
+\[
+3.195<y+Z<3.99.
+\]
+
+Thus it suffices to prove the following very specific finite-field assertion.
+
+> For every allowed nontrivial slope \(V\in\{A,C,D\}\), every shift \(C_0\bmod M\), and each of the relevant boxes, there is an integer \(k\) in the cube-position interval for which
+> \[
+> Z=\frac{z_\pm(k)\bmod M}{M}
+> \]
+> lies in the stated digit-index interval and
+> \[
+> \frac{V^{-1}(z_\pm(k)-C_0)\bmod M}{M}
+> \in(0.002,0.290).
+> \]
+
+This is considerably more elementary than a general joint equidistribution theorem for a lifted AP and a cube.
+
+## 5.1 A complete-sum estimate with a parity saving
+
+Here is the analytic estimate I get.
+
+### Lemma 3 (quadratic box bound)
+
+Let \(M=2P\), \(P\) an odd prime, and \(V\) an odd unit modulo \(M\) represented modulo \(P\) by an Eisenstein integer of absolute value at most \(\sqrt7\).
+
+Let
+\[
+f(k)=-k^2+ak+c
+\]
+with \(a\) even. Let \(I,K,H\) be circular intervals of lengths \(l_I,l_K,l_H\), respectively, all less than \(1/2\).
+
+For a fixed shift \(C_0\), there exists a \(k\) such that
+\[
+k/M\in I,\quad
+f(k)/M\bmod1\in H,\quad
+V^{-1}(f(k)-C_0)/M\bmod1\in K
+\]
+provided
+\[
+\boxed{
+\frac{l_I}{2}
+\left(\frac{l_K}{2}-\frac{2}{3\sqrt P}\right)
+\left(\frac{l_H}{2}-\frac{2|V|}{3\sqrt P}\right)
+>
+\frac1{2\sqrt P}.
+} \tag{8}
+\]
+
+All three factors on the left are assumed positive.
+
+### Proof
+
+For a circular interval of length \(l\), use the tent function of height 1 supported on the interval, with its maximum at the midpoint. Its Fourier coefficients have absolute sum \(1\) and the constant coefficient is \(l/2\).
+
+Write \(F,G,H_0\) for the three tents.
+
+Average the nonnegative product
+\[
+F(k/M)\,G(V^{-1}(f(k)-C_0)/M)\,H_0(f(k)/M)
+\]
+over \(k\bmod M\).
+
+After Fourier expansion, the normalized complete sums are quadratic sums modulo \(2P\). If the quadratic frequency is nonzero modulo \(P\), the absolute value is either \(0\) or \(1/\sqrt P\).
+
+For each fixed pair of frequencies from \(G,H_0\), precisely one parity of the frequency from \(F\) can give a nonzero sum. This follows by pairing \(k\) and \(k+P\), since \(a\) is even and \(P\) is odd.
+
+The total absolute mass of either parity of the coefficients of \(F\) is \(1/2\): translating a tent of length less than \(1/2\) to be centered at zero, this is just
+\[
+\frac{F(0)\pm F(1/2)}2=\frac12.
+\]
+
+Consequently all the nondegenerate quadratic frequencies contribute an error bounded in absolute value by
+\[
+\frac1{2\sqrt P}. \tag{9}
+\]
+
+For the frequencies degenerate modulo \(P\), it is helpful not to bound their Fourier coefficients individually. Project them instead onto the uniform distribution of the AP line
+\[
+j\equiv V^{-1}(z-C_0)\pmod M.
+\]
+
+To justify this projection exactly, note that the degenerate quadratic frequencies are those for which the combined coefficient of \(f\) is divisible by \(P\). A coefficient congruent to \(P\bmod 2P\) is a parity character. Since \(f(k)\equiv k+c\pmod2\), this parity character produces an alternating average of the \(F(k/M)\) samples rather than its ordinary average.
+
+Equivalently, the degenerate part is the average over the two parity classes of \(k\) of the \(F\)-average on that class times the uniform AP-line average on the corresponding parity class of \(z\).
+
+For either parity class of \(z\), the two-coordinate covering argument following Lemma 2 gives rectangular covering errors
+\[
+\rho_J=\frac2{3\sqrt P},\qquad
+\rho_Z=\frac{2|V|}{3\sqrt P}.
+\]
+
+Use the corresponding hexagonal Voronoi cells to couple uniform continuous area on the two-torus to uniform measure on that parity class of AP-line points. The integral of a tent after taking its minimum over a displacement of size \(\rho\) is at least
+\[
+\frac l2-\rho'
+\]
+with \(\rho'=2\rho\) for this particular minimum-over-displacements argument.
+
+This last factor deserves care: a linear tent of base \(l\) loses up to \(2\rho\), not merely \(\rho\), under a worst-case two-sided erosion. A sharper bound of \(l/2-\rho\) follows by using the **mean absolute displacement** instead of the covering radius. The Voronoi cell is centrally symmetric and convex, so each coordinate displacement has a symmetric unimodal distribution supported on \([-\rho,\rho]\). Its mean absolute value is at most \(\rho/2\).
+
+For a tent \(T\), its total variation is \(2\), and
+\[
+\int|T(x+h)-T(x)|\,dx\le2|h|.
+\]
+Alternatively, for a direct lower bound with no weighted-discrepancy issue, use a tent majorized pointwise by the target indicator: uniform AP-line mass in an interval product is at least the area of the product of intervals eroded by the covering radii.
+
+For the Fourier proof with the tents themselves, one can obtain the required bound particularly cleanly by a layer-cake calculation. The level sets of a tent of base \(l\) are nested intervals of lengths \(l(1-s)\), \(0<s<1\). Covering gives the bound
+\[
+\begin{aligned}
+\mathbb E_{\text{AP line}} GH_0
+&\ge
+\int_0^1\int_0^1
+\bigl(l_K(1-s)-2\rho_J\bigr)_+
+\bigl(l_H(1-t)-2\rho_Z\bigr)_+\,ds\,dt\\
+&=
+\frac{(l_K-2\rho_J)^2}{2l_K}
+\frac{(l_H-2\rho_Z)^2}{2l_H}.
+\end{aligned}
+\]
+This is at least
+\[
+\left(\frac{l_K}{2}-2\rho_J\right)
+\left(\frac{l_H}{2}-2\rho_Z\right).
+\]
+
+So the immediate covering proof actually gives the slightly weaker, but fully sufficient, condition
+\[
+\boxed{
+\left(\frac{l_I}{2}-\frac1P\right)
+\left(\frac{l_K}{2}-\frac{4}{3\sqrt P}\right)
+\left(\frac{l_H}{2}-\frac{4|V|}{3\sqrt P}\right)
+>
+\frac1{2\sqrt P}.
+} \tag{10}
+\]
+
+Here the \(1/P\) allows the elementary Riemann-sum error for the \(F\)-average on either parity class.
+
+Combining the degenerate lower bound with (9) proves (10). \(\square\)
+
+**I use (10), not the sharper displayed condition (8).** The layer-cake argument is the one I would retain for a written proof; (8) would require an additional improvement to the covering estimate.
+
+## 5.2 Explicit threshold
+
+For the three boxes above the smallest lengths are
+\[
+l_I=0.14,\qquad l_K=0.288,\qquad l_H=0.245.
+\]
+At \(P=200{,}000\), the left side of (10), with \(|V|=\sqrt7\), is greater than
+\[
+(0.069995)(0.1410)(0.1146)>0.00113,
+\]
+while
+\[
+\frac1{2\sqrt{200000}}<0.001119.
+\]
+The left side increases with \(P\) and the right side decreases.
+
+Therefore (10) holds for all \(P\ge200{,}000\).
+
+This proves the desired R1 exclusion in both orientations for
+\[
+\boxed{M\ge400{,}000.}
+\]
+
+In terms of the original base this is \(b\ge1{,}600{,}001\).
+
+The advantage over a general version of your Step 2 is that there is no arbitrarily small distance-to-the-boundary parameter. The prior square-only exclusions give the fixed boxes, with explicit positive volume.
+
+---
+
+# 6. The remaining finite certificate
+
+The following is the computation I would run next. It verifies a statement **stronger** than needed: the fixed boxes work for every AP shift, even shifts that cannot arise from an actual word.
+
+For a fixed box and slope, form
+\[
+\mathcal S=\{V^{-1}z_\pm(k)\bmod M:
+       k/M\in I,\ z_\pm(k)/M\in H\}.
+\]
+Every AP shift works if the largest circular gap in \(\mathcal S\) is less than \(0.288M\), with a tiny margin for open endpoints.
+
+There is no need to iterate over shifts.
+
+Here is standalone Python using only integer arithmetic. The early-exit test is important for speed. It can usually certify the result from a very small subset of the \(k\)'s.
+
+```python
+from math import isqrt
+
+LO = 12500
+HI = 200000
+
+def primes_upto(n):
+    sieve = bytearray(b'\x01') * (n + 1)
+    sieve[0:2] = b'\x00\x00'
+    for d in range(2, isqrt(n) + 1):
+        if sieve[d]:
+            count = (n - d*d) // d + 1
+            sieve[d*d:n+1:d] = b'\x00' * count
+    return [i for i in range(2, n + 1) if sieve[i]]
+
+def cube_root_of_unity(p):
+    # p prime, p == 1 mod 3
+    e = (p - 1) // 3
+    g = 2
+    while True:
+        w = pow(g, e, p)
+        if w != 1:
+            assert (w*w + w + 1) % p == 0
+            return w
+        g += 1
+
+def odd_lift(x, p):
+    x %= p
+    return x if x & 1 else x + p
+
+def gap_ok(points, M):
+    if not points:
+        return False
+    a = sorted(set(points))
+    gap = a[0] + M - a[-1]
+    for x, y in zip(a, a[1:]):
+        gap = max(gap, y - x)
+    # Slightly stronger than the required 0.288*M.
+    return 1000 * gap < 287 * M
+
+# Bounds have denominator 1000.
+# sign is the coefficient of 4*k in z.
+BOXES = (
+    ("H1", +1,   5, 285),
+    ("H2", +1, 610, 900),
+    ("L",  -1, 715, 960),
+)
+
+def certify_box(p, slopes, sign, h0, h1):
+    M = 2*p
+    invs = {V: pow(V, -1, M) for V in slopes}
+    active = dict(invs)
+    points = {V: [] for V in slopes}
+
+    first = 150*M // 1000 + 1
+    last = (290*M - 1) // 1000
+
+    accepted = 0
+    checkpoint = 32
+
+    for k in range(first, last + 1):
+        z = (-k*k + sign*4*k - 2) % M
+        if not (h0*M < 1000*z < h1*M):
+            continue
+
+        accepted += 1
+        for V, inv in active.items():
+            points[V].append((inv*z) % M)
+
+        if accepted == checkpoint:
+            done = [
+                V for V in active
+                if gap_ok(points[V], M)
+            ]
+            for V in done:
+                del active[V]
+            if not active:
+                return []
+            checkpoint *= 2
+
+    return [
+        (V, points[V])
+        for V in active
+        if not gap_ok(points[V], M)
+    ]
+
+def verify():
+    failures = []
+    tested_primes = 0
+
+    for p in primes_upto(HI - 1):
+        if p < LO or p % 3 != 1:
+            continue
+
+        tested_primes += 1
+        w = cube_root_of_unity(p)
+
+        slopes = set()
+        for R in (w, w*w % p):
+            for t in (-1, +1):
+                slopes.add(odd_lift(R, p))
+                slopes.add(odd_lift(
+                    2*t + (2*t - 1)*R, p
+                ))
+                slopes.add(odd_lift(
+                    2*t - 1 + 2*t*R, p
+                ))
+
+        for name, sign, h0, h1 in BOXES:
+            bad = certify_box(p, slopes, sign, h0, h1)
+            for V, pts in bad:
+                failures.append((p, name, V, len(pts)))
+                print("FAILED:", failures[-1])
+
+    print("Primes tested:", tested_primes)
+    print("Failures:", len(failures))
+    return failures
+
+if __name__ == "__main__":
+    verify()
+```
+
+### What the output would mean
+
+* **Zero failures** supplies the finite certificate that, in conjunction with the analytic arguments above, completes the elimination of \(\mathcal E\).
+* A failure here does not exhibit a nice word. It only says that my stronger all-shifts certificate was too strong for that prime and slope. One would then check the actual shifts using the digit-sum-pinned words.
+* A failure at \(P\ge200{,}000\), if the check is extended there, would directly refute the analytic box conclusion or reveal an implementation discrepancy.
+
+I expect zero failures, but that is a prediction, not a measured result. The early exit uses a monotonicity fact: inserting more points cannot increase the largest circular gap.
+
+---
+
+# 7. A uniform normal form and wall rule for the other slow families
+
+There is a fairly clean generalization of your normal form, including a minor strengthening of the ordinary sweep bound. I would separate this from the prime-case calculation above.
+
+Suppose
+\[
+X=x^3=pm+\tau,\qquad 0<|\tau|<m,
+\]
+with \(p,\tau\in\mathbb Z\). Here \(p\) denotes the full quotient, not the rescaled quotient in your \(g=4\) notation.
+
+Define
+\[
+F(k)=X\binom{k}{2}+\frac{Xk}{m}+\frac{X}{m^2},
+\qquad
+D(k)=\left\lfloor b\{F(k)/m\}\right\rfloor.
+\]
+The digit interpretation is identical to Lemma N. Reduction modulo \(m\) gives the general normal form
+\[
+\boxed{
+F(k)\equiv
+\tau\binom{k}{2}+pk+
+\frac{p+\tau k}{m}+\frac{\tau}{m^2}
+\pmod m.
+} \tag{11}
+\]
+Also, since \(bF(k)\equiv F(k+1)\pmod m\),
+\[
+\boxed{
+\psi(k)\equiv
+\frac{\tau\binom{k+1}{2}+p(k+1)}m+
+\frac{p+\tau(k+1)}{m^2}+
+\frac{\tau}{m^3}
+\pmod1.
+} \tag{12}
+\]
+
+These two formulas do not require a special relation between \(g\) and \(\tau\).
+
+## 7.1 The explicit \(g=9\) normal form
+
+Take
+\[
+m=9M,\qquad x=3r,\qquad x^3=pm+27t,\qquad t=\pm1.
+\]
+Then
+\[
+Mp=3(r^3-t).
+\]
+
+Put
+\[
+h=\gcd(p,27,m),\qquad N=m/h,\qquad
+a=27t/h,\qquad s=p/h.
+\]
+Notice that \(a\) is odd.
+
+The normal form is
+\[
+F(k)\equiv hq(k)+W(k)\pmod m,
+\]
+where
+\[
+\boxed{
+q(k)=a\binom{k}{2}+sk,\qquad
+W(k)=\frac{p+27tk}{m}+\frac{27t}{m^2}.
+} \tag{13}
+\]
+
+The corresponding phase is
+\[
+\psi(k)\equiv
+\frac{a\binom{k+1}{2}+s(k+1)}N+
+\frac{p+27t(k+1)}{m^2}+
+\frac{27t}{m^3}
+\pmod1.
+\]
+
+For \(k_1-k_2=d>0\), if
+\[
+q(k_1)\equiv q(k_2)\pmod N,
+\]
+the two digits collide unless the lower phase belongs to a particular interval of length
+\[
+\boxed{\lambda(d)=\frac{27bd}{m^2}.} \tag{14}
+\]
+For \(t=1\) this is the upper endpoint interval, and for \(t=-1\) it is the lower endpoint interval, just as in Lemma P.
+
+### Wall rule
+
+Let \(D\) be an odd divisor of \(N\). Take odd wall sums
+\[
+S=2w+1
+\]
+satisfying
+\[
+\boxed{
+aw+s\equiv0\pmod{N/D}.
+} \tag{15}
+\]
+For every positive odd multiple \(d\) of \(D\),
+\[
+q((S+d)/2)\equiv q((S-d)/2)\pmod N.
+\]
+
+Indeed,
+\[
+q(k_1)-q(k_2)
+=d\left(a\frac{S-1}{2}+s\right).
+\]
+
+If \((a,N/D)=1\), the walls are one class modulo
+\[
+\sigma=2N/D.
+\]
+More generally the linear congruence (15) either has no solution or has the usual \(\gcd(a,N/D)\) solution classes.
+
+This is one place where I would not silently assume a \(g=4\)-like wall spacing. For \(g=9\), the remaining powers of \(3\) in \(a\) and \(N\) matter.
+
+## 7.2 A constant-size sweep
+
+In fact the sweep argument need not go out to a separation of order \(\sqrt m\).
+
+Let
+\[
+d_0=D,\qquad E=17D.
+\]
+For fixed \(S\), use the two symmetric pairs with these separations.
+
+Directly from (12) and (15), their lower phases differ by
+\[
+\Theta\equiv
+\frac{\tau(E-d_0)(E+d_0-4)}{8m}
+-\frac{\tau(E-d_0)}{2m^2}
+\pmod1. \tag{16}
+\]
+
+This is the general version of your sweep formula.
+
+If
+\[
+m\ge100|\tau|D^2,
+\]
+then the absolute value of the displayed real representative is less than \(1/2\), while
+\[
+|\Theta|>\frac{|\tau|bE}{m^2}.
+\]
+
+For the latter inequality, after multiplying by \(m/|\tau|\), it is enough to check
+\[
+\frac{16D(18D-4)}8-\frac{8D}{m}
+>17D(1+1/m),
+\]
+which already holds at \(D=1\) for the stated range, and only improves as \(D\) increases.
+
+The two phases therefore cannot both be in their respective exceptional collision-avoidance intervals. At least one pair collides.
+
+### Resulting run bound for \(g=9\)
+
+If (15) is solvable and its walls have largest spacing \(\sigma\), then
+\[
+\boxed{
+|\text{distinct cube run}|
+\le \frac{\sigma}{2}+17D+1
+}
+\qquad(m\ge2700D^2). \tag{17}
+\]
+
+In particular, if \((a,N/D)=1\),
+\[
+|\text{run}|\le \frac ND+17D+1.
+\]
+
+The proof is just that an interval longer than this contains a wall center at distance at least \(17D/2\) from both ends.
+
+There may be substantially better bounds when other parities of the walls can be used. But (13)–(17) give a precise first lemma without presuming which powers of \(3\) survive in the quotient.
+
+The same calculation also gives a potential improvement to your \(g=4\) Lemma W: with \(d_0\le2D\) and \(E=d_0+16D\), the fixed-separation sweep gives an additive \(18D+O(1)\) in place of the \(\sqrt M+4D+1\) term whenever \(m\) is sufficiently large compared to \(|\tau|D^2\). I have not used that improvement in the exceptional-set argument above.
+
+## 7.3 Other \(g,\tau\)
+
+Equations (11)–(12) work verbatim for \(g=3,\tau=\pm9\) and \(g=8,\tau=\pm64\).
+
+The universal quadratic-congruence rule, with no parity conventions suppressed, is
+\[
+\boxed{
+2m\mid d\,[2p+\tau(S-1)],
+\qquad S\equiv d\pmod2.
+} \tag{18}
+\]
+For each permitted \(d\), this is just a linear congruence in \(S\). It is the starting point I would use for automated classification of the wall spacings in those families.
+
+The corresponding phase bound is always
+\[
+\lambda(d)=|\tau|bd/m^2,
+\]
+and the transverse-wall argument in Section 1 generalizes whenever the wall-spacing progression has a nonintegral quadratic second difference of sufficiently large denominator.
+
+What does **not** carry over uniformly is the arithmetic obstruction of Lemma 5.
+
+For any prime \(\ell\mid m\) with \(\ell\mid a,c\), one has \(\ell\mid n\), so
+\[
+v_\ell(n^2(n+1))=2v_\ell(n).
+\]
+The digit-sum right-hand side has valuation
+\[
+v_\ell\bigl(m(m+1)/2\bigr)
+=
+\begin{cases}
+v_\ell(m),&\ell\ne2,\\
+v_2(m)-1,&\ell=2.
+\end{cases}
+\]
+For \(\ell=2\) the one-unit deficit forces equality of valuations. For odd primes it forces only
+\[
+2v_\ell(n)\ge v_\ell(m).
+\]
+
+So there is no direct odd-prime counterpart of the parity obstruction. A uniform closure of the other slow families would require more than this valuation calculation. I have not derived such a closure.
+
+---
+
+# 8. Exact falsification tests
+
+Here are the tests I would prioritize before doing further theoretical work.
+
+### Test A — transverse walls
+
+For each measured \(M=DH\) meeting Lemma 1's hypotheses:
+
+* Choose either admissible \(d=D\) or \(2D\) from the wall parity.
+* Generate the lower positions \(k_0+iH/2\).
+* Compute the phases exactly as rationals.
+* Check
+  \[
+  \Delta_i^2\psi(k_0+iH/2)\equiv tH/(2D)\pmod1.
+  \]
+
+**Refutation:** a failure of this identity, or a distinct cube run of length at least \(0.29M\).
+
+### Test B — square-plane collision
+
+For an \(\omega\)–\(\omega\) pair, independently generate the four internal square AP digit sets using only the interval \(\mathcal I\).
+
+For every listed pair of APs with intercept distance at most \(0.80\), check that its two digit sets intersect.
+
+For R1 do the same with the \(0.72\) threshold, and check the class-zero exclusions in (6).
+
+**Refutation:** even one AP pair meeting the specified intercept condition and having disjoint internal digit sets.
+
+The numerical threshold \(P\ge12{,}500\) is used in the proof. At smaller primes, one can either test the statement empirically or recalculate the erosion constants for that prime.
+
+### Test C — the all-shifts box certificate
+
+Run the verifier of Section 6, first at the primes corresponding to your nine measured \(\omega\)–\(\omega\) bases, or any selected R1 bases, then over the full range.
+
+**Prediction:** the maximal circular gap is less than \(0.287M\) for each of H1, H2, L and every lifted slope.
+
+This is my preferred computational test: it checks the one finite assertion needed for the remaining R1 words, without relying on the rarity of digit-sum-passing words.
+
+### Test D — \(g=9\) fixed sweep
+
+For admissible \(g=9\) examples, calculate \(h,N,a,s\), solve (15), and compare the two pairs at separations \(D\) and \(17D\).
+
+**Prediction:** at least one pair collides at every such wall whenever \(m\ge2700D^2\).
+
+Any failure is a direct refutation of the proposed constant-size sweep lemma, independent of whether the root is nice.
+
+---
+
+The main conceptual result here is the square-plane method. The obstruction to naive joint equidistribution—the algebraic dependence of the inverse AP steps—is real, but it can be exploited rather than overcome. In the \(\omega\)–\(\omega\) case the permitted plane normals are small enough that a very coarse intercept pigeonhole argument forces a square collision. For R1 the same geometry leaves only two small intercept ranges, allowing the cube calculation to be made with fixed, explicit boxes.
+
+The part I would want checked most carefully before regarding this as a completed proof is the passage from the lifted AP formulas to the plane-covering collision inequalities, especially the circular endpoint convention in the \(C,D\), \(t=1\) case. The finite all-shifts certificate is the other outstanding item; I have deliberately not represented its predicted output as a measurement.
