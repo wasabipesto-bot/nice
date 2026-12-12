@@ -21,9 +21,9 @@ m blocks with a wider range (`PUSH24/L/ladder/`), and lower base thresholds for 
 (`PUSH24/T/digitsum-low/`); with a model-based framing remark on conjecture 2; and (added later still) the
 uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 for conjecture 6
 (`PUSH24/E/edge/`); and a partial theorem on conjecture 12 for its main slow family, first outside an explicit exceptional set and then
-(Theorem M2) in every base (written, independently checked; `PUSH24/XII2/`; conjecture 12 is not proved); a central
-limit theorem for the number of distinct digits of a root (written, independently checked; `PUSH24/CLT/`); and three
-partial theorems on conjecture 5 (written, independently checked, and since then proved in Lean and audited;
+(Theorem M2) in every base (written proofs, checked once; `PUSH24/XII2/`; conjecture 12 is not proved); a central
+limit theorem for the number of distinct digits of a root (written proof, checked once; `PUSH24/CLT/`); and three
+partial theorems on conjecture 5 (written proofs, checked once, and since then proved in Lean and audited;
 `PUSH24/V/`, `PUSH24/V/knice/`; conjecture 5 is not proved); and
 (later still) the digit-sum local limit theorem in its ε-form, proved in Lean and audited, for every base ≥ 2^28
 (degree 2), 2^166 (degree 3), 2^848 (degree 4) (`PUSH24/T/digitsum-low/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
@@ -37,7 +37,7 @@ Five of the twelve are settled and none is disproved: conjectures 6 (existence f
 in Lean against the repository's own statements, conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7`
 is proved in Lean 4** (`LEAN7/pkg/`), **and so are `Niceness.conj10`** (`LEAN610/conj10/`) **and `Niceness.conj6`**
 (`LEAN610/conj6/`; both 2026-12-12; its body with θ = 0.6405 is `Edge.conj6_theta`, `PUSH24/E/edge/`); `conj8` and `conj9` are true as stated by the counts, which are not Lean
-proofs. The constructive form of conjecture 6 (`conj6constructive`) is untouched.
+proofs. The constructive form of conjecture 6 (`conj6constructive`) is open; a probe of explicit families is negative (below).
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
@@ -47,11 +47,11 @@ proofs. The constructive form of conjecture 6 (`conj6constructive`) is untouched
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
-| 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
-| 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512); beyond it, partial theorems (written, independently checked): in every base, no nice root has both digits in the main slow family F(m) (Theorem M2, which closes the exceptional set 𝓔 of Theorem M for this family) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorems, effective bounds on the run lengths, an Eisenstein-lattice covering and a finite certificate | not a proof for every base: the other slow families (g = 3 with τ = ±9, the g = 4 digits outside F(m), g = 9, g = 8) are open, and so is an effective form of the lemma that every long end comes from a named family |
-| 5 | k-nice numbers in a fixed base for all large feasible k | open; **three partial theorems** (written, independently checked; proved in Lean and audited, `PUSH24/V/knice/`): the closed form of `KFeasible` (b ≥ 6); for b ≥ 5567^447 ≈ 2^5561.88 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to one minor-arc estimate, `MinorArcBound`, which is open | the comparison of the `ladder` package re-read in a fixed base, a test function on the count vector, the major arcs added coherently | not a proof: the minor-arc estimate is open, and the method used cannot give it |
+| 1 | recover the last two labels | open; two calibration points: for cubes (bases 27–30) exact hits per one-repeat near miss are 0.975 against the model's 0.995; for (n, n²) at base 30 the last step is at 0.895 ± 0.031 of the fair-label rate, 2.1σ below the edge model's 0.960; the base-32 count is running | counts for cubes and for (n, n²) | no evidence at large b; a penalty of a few percent is not excluded |
+| 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512); beyond it, partial theorems (written proofs, checked once): in every base, no nice root has both digits in the main slow family F(m) (Theorem M2, which closes the exceptional set 𝓔 of Theorem M for this family) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorems, effective bounds on the run lengths, an Eisenstein-lattice covering and a finite certificate | not in Lean; Theorem M2 rests on the computation to base 100,000 and a finite certificate; not a proof for every base: the other slow families (g = 3 with τ = ±9, the g = 4 digits outside F(m), g = 9, g = 8) are open, and so is an effective form of the lemma that every long end comes from a named family |
+| 5 | k-nice numbers in a fixed base for all large feasible k | open; **three partial theorems** (written proofs, checked once; proved in Lean and audited, `PUSH24/V/knice/`): the closed form of `KFeasible` (b ≥ 6); for b ≥ 5567^447 ≈ 2^5561.88 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to one minor-arc estimate, `MinorArcBound`, which is open | the comparison of the `ladder` package re-read in a fixed base, a test function on the count vector, the major arcs added coherently | not a proof: the minor-arc estimate is open, and the method used cannot give it |
 
-The other four (2, 3, 5 and 11) are not settled here; 11 is proved on the conjectures page; conjecture 2 has a
+Conjectures 2, 3 and 11 are not in the table: 2 and 3 are open here (3 is assessed in [`DEAD-ENDS.md`](DEAD-ENDS.md) §3a), and 11 is proved on the conjectures page; conjecture 2 has a
 section below on what its statement can mean, and conjecture 5 one on what is proved and where it stops.
 
 ## Conjecture 7: a second, independent proof (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
@@ -117,9 +117,7 @@ bound; nobody tried to make it small).
 
 **In Lean (`LEAN610/conj6/`, 2026-12-12), with a much smaller threshold.** `theorem Conj6.conj6_holds :
 Niceness.conj6` is proved against the statement imported unchanged from commit
-`7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (a pinned Lake dependency; Lean v4.36.0, Mathlib v4.36.0): 2,760 lines
-in 13 modules, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. Its main theorem: **for every
-b ≥ 2^100 with b mod 5 ≠ 1 some n has ℓ_b(n²) + ℓ_b(n³) = b and at least 0.633·b distinct digit values among the
+`7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (a pinned Lake dependency; Lean v4.36.0, Mathlib v4.36.0): 2,756 lines in 13 modules, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. Its main theorem, `T6`, says "there is B such that for every b ≥ B with b mod 5 ≠ 1 …", and its proof takes B = 2^100: **for every b ≥ 2^100 with b mod 5 ≠ 1 some n has ℓ_b(n²) + ℓ_b(n³) = b and at least 0.633·b distinct digit values among the
 digits of n² and n³** (1 − 1/e < 633/1000 is proved inside the package from Mathlib's bounds on e). The first
 half is the written proof's (the low digits prescribed one at a time; Bonferroni of order 4 at the end). **The
 equidistribution half is a different argument**, designed for the formalisation (`LEAN610/BLUEPRINT-6.md` §4) and
@@ -237,7 +235,7 @@ independent uniform digits. Three statements of that model are now theorems.
   conditions, λ ≤ s and s + λ + κ ≤ T, for S any union of whole blocks [H·b^(s+T), (H + 1)·b^(s+T)) filtered by any
   event in the top block H and the low s digits: |#{n ∈ S : the pattern v on J} − #S/b^#J| ≤ 2#S/b^(#J+ρ) +
   #{n ∈ S : n mod b^λ ∈ E}. It has content against the main term only when σ > #J.
-- **The central limit theorem (proved in writing on 2026-12-12 and independently checked; not in Lean;
+- **The central limit theorem (written proof, checked once, 2026-12-12; not in Lean;
   `PUSH24/CLT/PROOF.md`).** With μ_b = b(1 − (1 − 1/b)^b) and σ_b² the exact occupancy variance of b balls in b
   boxes, Corollary A: "For every b ≥ 2^100 with b mod 5 ≠ 1 (2^100 ≡ 1 mod 5 itself is excluded; the least
   admissible base is 2^100 + 1), sup_x |P_{n∈I_b}(D(n) ≤ μ_b + xσ_b) − Φ(x)| ≤ 180·(ln b)^(2/3)·b^(−1/6)." The bound is
@@ -268,12 +266,11 @@ c < √(2/π) = 0.798 works with a larger threshold. This is `conj10` as stated 
 
 **In Lean (`LEAN610/conj10/`, 2026-12-12).** `theorem Conj10.conj10_holds : Niceness.conj10` is proved against the
 statement imported unchanged from commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (a pinned Lake dependency;
-Lean v4.36.0, Mathlib v4.36.0): 2,670 lines in 11 modules, no `sorry`, axioms `propext`, `Classical.choice`,
+Lean v4.36.0, Mathlib v4.36.0): 2,671 lines in 11 modules, no `sorry`, axioms `propext`, `Classical.choice`,
 `Quot.sound`. The statement asks for some c > 0 and some threshold; the formal proof takes **c = 1/8 and
 B = 2^80000**, with every constant chosen for brevity. Its main theorem: for b = 2ᵏ, k ≥ 80000, on an interval of n
 on which n² and n³ have fixed digit lengths adding up to b, at least 1/(8√b) of the n with (b − 1) | n² + n³ have
-exactly b/2 digits below b/2. The route differs from the written proof in eight places, each proved on paper
-first (`LEAN610/BLUEPRINT-10.md` §4): I_b is described through sixth powers; the congruence is expanded into
+exactly b/2 digits below b/2. The route differs from the written proof in eight places, each proved on paper first (`LEAN610/BLUEPRINT-10.md` §4); among them: I_b is described through sixth powers; the congruence is expanded into
 additive characters; **the inverse theorem for both top coefficients of a cubic sum is deduced from the
 top-coefficient theorem** (already in Lean, `LEANC/weyl-top/`) by a finite Fourier expansion and Abel summation;
 the local factor of the low-half indicator is the uniform factor of base b/2 times a factor of modulus at most
@@ -516,12 +513,12 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   Gaussian density in place of U_w(s); no parity, primality or monic condition. These are the least powers of two
   at k = 4 (2^39, 2^236, 2^1189 fail there). **With larger k, `digit_sum_local_limit_pow2_best` and
   `digit_sum_local_limit_gaussian_pow2_best` give the same for every natural base b ≥ 2^28 (d = 2), 2^166 (d = 3),
-  2^848 (d = 4)** (at k = 40, 332, 1272; thresholds discharged inside Lean); 2^27, 2^165, 2^847 fail for every k
-  (an exact argument of the audit, not a Lean statement). The price is the constant D: 13399, 488655, 6339607 against
+  2^848 (d = 4)** (the proof uses k = 40, 332, 1272; the least k at these bases are 40, 328, 1091; thresholds discharged inside Lean); 2^27, 2^165, 2^847 fail for every k
+  (an exact argument of the audit, not a Lean statement). The price is the constant D, at the proof's k: 13399, 488655, 6339607 against
   1119, 4383, 17055 at k = 4, so the ε-form takes hold for much larger m; above 2^40, 2^237, 2^1190 the k = 4 corollary
   keeps the smaller D. For comparison, B₀(d) = e^151.38, e^946.23, e^5650.73 is
   about 2^219, 2^1366, 2^8153. `PUSH24/T/digitsum-low/` (libraries `WeylLow` and `DigitSumLow`,
-  about 4,900 lines, on the three packages above): `DigitSum.low_C_written`, `low_C` and `low_C_dy` prove the explicit
+  about 5,060 lines, on the three packages above): `DigitSum.low_C_written`, `low_C` and `low_C_dy` prove the explicit
   form of Theorem C with range conditions on w: for n in {0, …, m − 1} and in {1, …, m}, m ≥ (dH)² with H the
   height of the lower coefficients, the window C ≤ 0.33·√(ln w), the count is m·(b − 1)·ν(s)·U_w(s)·(1 + ϑ) with
   |ϑ| ≤ 25(C + 1)D/√w + 0.45·w^(−1/3), as in `crude_C`, provided W ≤ w and (C + 1)D/√w ≤ 10⁻³, for every base b with
@@ -573,14 +570,14 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   is done here is every constant and exponent, for every M and δ, which the application needs
   (`L7/2026-12-11.md`).
 - **What it answers, with the qualifications a careful statement needs.** Problem 2 of Drmota, Mauduit and Rivat
-  (2011), quoted in the next section, for: integer bases q ≥ B₀(d); P ∈ ℤ[X] (integer-valued polynomials with
+  (2011), quoted in the next section, for: integer bases q ≥ B₀(d); P ∈ ℤ[X] with positive leading coefficient and P ≥ 0 on ℕ (integer-valued polynomials with
   rational coefficients are not covered: their residue law is different); k in the central window
   |k − c_w| ≤ 0.33·q·√(w·ln w); all sufficiently large m, effectively. Their own threshold exp(67d³(log d)²)
   (e^2183 at d = 3) bounds a different assertion, so a smaller number here is no contradiction; for large d ours
   grows like exp(c·d·4^d) and is far above theirs. **In Lean since 2026-12-12** (lower-thresholds bullet above): the
   ε-form holds for every base ≥ 2^166 for every P ∈ ℤ[X] of degree 3 with positive leading coefficient and P ≥ 0 on
   ℕ, and for every base ≥ 2^28 in degree 2.
-- **What it does not.** Bases below B₀(d); tails outside the window; integer-valued rational
+- **What it does not.** Bases below B₀(d) in writing (in Lean the ε-form reaches every base ≥ 2^28, 2^166, 2^848 for d = 2, 3, 4, bullet above; nothing below those); tails outside the window; integer-valued rational
   polynomials; the count of digit vectors (conjecture 5), of which this is the one-dimensional analogue.
 - **How it was checked.** The program director read it line by line (the induction against a derivation made
   before the prover's; every changed inequality recomputed). An outside model as hostile referee: the induction
@@ -608,7 +605,7 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
 
 ## The digit sum of cubes in a fixed base: an answer to Problem 2 of Drmota–Mauduit–Rivat for X³ in large prime-power bases (`DAN12/C10S3/PROOF-NX.md`, `PROOF-PRIMES.md`, `PROOF.md`)
 
-**Theorem (written proofs, 2026-12-08 and 2026-12-09; not in Lean; no human has read them).** Let q be a prime
+**Theorem (written proofs, 2026-12-08 and 2026-12-09; no human has read them; not in Lean in this form, but contained, with better constants, in the theorem of the previous section, which is proved in Lean).** Let q be a prime
 power with q ≥ B₀ = e^10812.159… ≈ 10^4695.66 (for q = 2ᵏ: k ≥ 15599). Let m ≥ 1, let w be the number of base-q digits
 of m³, s_q(n³) the sum of the base-q digits of n³, R(k) the number of cube roots of k modulo q − 1, and U_w the law
 of the sum of w independent uniform digits. Let 0 ≤ C ≤ 0.33·√(ln w) and |k − w(q − 1)/2| ≤ C·q·√w, and assume w ≥ q,
@@ -627,8 +624,7 @@ q − 1. **For a fixed base q the error tends to 0 as m → ∞.** (U_w(k)·σ_w
   degree d and for any integer k close to ((q − 1)/2)·d·log_q x, give the number of integers n ≤ x such that
   s_q(P(n)) = k. […] as the estimate (2.1) is not uniform in α Problem 2 remains open for d ≥ 3." The theorem above
   is that count for P = X³ in the stated bases (their centre differs from ours by at most (q − 1)/2).
-- **What it does not.** (Since 2026-12-10 the section above covers other polynomials and bases down to e^946.)
-  Bases below that; bases that are not prime powers; values of k outside the central window.
+- **What it does not.** (Since 2026-12-10 the section above covers other polynomials and bases down to e^946; since 2026-12-12 its ε-form holds in Lean for cubes from 2^166.) Bases below that; bases that are not prime powers; values of k outside the central window.
 - **Is it new?** A literature search on 2026-12-09 (their preprint read in full; the list of 52 citing papers;
   arXiv to August 2026; `L7/2026-12-09-dmr-problem2.md`) found no local limit theorem for s_q(P(n)), deg P ≥ 3, in
   any base, and no bound uniform in α; the nearest is Spiegelhofer's result on the parity of the binary digit sum
@@ -736,8 +732,7 @@ reproduced.
   The whole gap is Q₀(30) = 866 against 926.9. The conjectures repository's D1 report shows the same shortfall at this base and none when
   all bases are pooled.
 - **For conjecture 1:** no penalty for completing the last pair is supported, about 6 % cannot be excluded, and
-  nothing near the fourfold allowance appears in this setting. Base 32, with 3.4 × 10¹⁴ candidates and about
-  1,400 expected exact hits, would decide a penalty of a few percent.
+  nothing near the fourfold allowance appears in this setting. Base 32, with 3.4 × 10¹⁴ candidates and 1,594 expected exact hits (prediction frozen before the count), is being counted since 2026-12-10 (`C1/`, `EXPERIMENTS.md` C1.0) to decide a penalty of a few percent.
 
 **How it was checked.** The counter was written without reading `pair_counts.cpp`. It reproduces (Q₀, Q₁) at
 bases 12, 14, 18, 20 and 24 and the 7,617,937,806 sieve-passing roots at base 24. Candidate totals equal the
@@ -781,8 +776,7 @@ candidate list exactly at 27 bases between 454 and 99,532 (5 chosen, 22 random).
 niceness by two independent programs. Not verified: at the other bases above 400 the candidate enumeration has
 one implementation.
 
-**A partial theorem for the main slow family (proved in writing on 2026-12-12 and independently checked; not in
-Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
+**A partial theorem for the main slow family (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
 `PUSH24/XII2/PROOF.md` §0 and §5, with m = b − 1 and [a]^u [c]^v the number of u digits a followed by v digits c:
 "Let 4 | m, M = m/4. F(m) is the set of x = 2r with 0 < r < 2M and r³ ≡ t (mod 2M) for some t ∈ {±1, ±2}; put
 p = (r³ − t)/(2M) ∈ ℤ." (Then x³ = P·m + τ with τ = 8t ∈ {±8, ±16} and 4 | P; t_x and p_x are the t and p of the
@@ -809,8 +803,7 @@ reduction, re-checked the theorem directly in every relevant base up to 100,001 
 end-passing words, none nice) and the wall lemmas on 1.68 million walls (`PUSH24/XII2/CHECK.md`); it did not re-run
 the computation for words with a digit outside F(m). No human has read it.
 
-**Theorem M2: the main slow family in every base (proved in writing on 2026-12-12 and independently checked; not
-in Lean; it relies on the computation above for bases up to 100,000, on Theorem M and on a finite certificate; it
+**Theorem M2: the main slow family in every base (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000, on Theorem M and on a finite certificate; it
 does not settle the conjecture).** From `PUSH24/XII2/PROOF2.md`: "**Theorem M2.** In every base b, no nice two-run
 number [a]^u [c]^v has both digits a ≠ c in F(m) (the g = 4, τ ∈ {±8, ±16}, 4 | P family of `PROOF.md` §0). There is no
 residual range." This closes the exceptional set 𝓔 of Theorem M for this family. The proof: Lemma T (a transverse
@@ -833,7 +826,7 @@ with a threshold near m > 8.3·10⁸ at α = 0.1). No human has read it.
 
 ## Conjecture 5: what is proved and where it stops (`PUSH24/V/PROOF.md`)
 
-*Not proved.* Three partial theorems were proved in writing on 2026-12-12 and independently checked; all three are
+*Not proved.* Three partial theorems were proved in writing on 2026-12-12 (written proofs, checked once); all three are
 now also proved in Lean and audited (paragraph "In Lean" below), the third as a reduction to an explicit open
 hypothesis. Notation: N_c(n) is the number of occurrences of the digit c among the digits of n² followed by those of
 n³, ℓ(N) the number of digits of N, ℒ = ⌊log₂ b⌋, t_k = k·b(b − 1)/2 mod (b − 1).
@@ -909,8 +902,7 @@ number of pairs tested at bases 60–200. A fourth round of attempts (six angles
 ## Conjecture 4 cannot deliver the payoff its text claims
 
 Even with δ = 1, the algorithm must write down about 10^32 pairs at base 100, because a pair passes on at most
-5s = 2.5L forced digits, half the alphabet. That is more than the overlap join of the nice-number search (two digit trees whose lists
-overlap; cost table of 2026-11-29) needs. The claims that δ near 1 reaches the meet-in-the-middle line and makes base 100 searchable count only the
+5s = 2.5L forced digits, half the alphabet. That is more than an ideal overlap join of two digit trees needs (about 10^28.9 at base 100 in the random-digit model, `CUBE/conj4_accounting.txt`; 10^30.9 per expected nice number for the ideal clash-free join of the search's cost table of 2026-11-29). The search's present overlap join costs more than Z (last column), so the comparison is with what a join can reach, not with today's code. The claims that δ near 1 reaches the meet-in-the-middle line and makes base 100 searchable count only the
 M^(2−δ) term.
 
 | base | M = b^(L/2) | Z, pairs passing the conjecture's test | ideal clash-free join (the search's cost table of 2026-11-29), per expected nice number | the search's overlap join (same table) |
@@ -940,7 +932,7 @@ exact integers (`ADVISOR/check_hopcroft_reduction.py`); all 673 incidences passe
 
 ## The Lean statements: `conj6`, `conj7` and `conj10` are proved, `conj8` and `conj9` are true, none was found mis-stated
 
-The statements were read at commit `7eb2feab`, not built. The definitions behind `conj7`, `conj8` and `conj9` are
+The statements were read at commit `7eb2feab`; those of `conj5`, `conj6`, `conj7` and `conj10` were also built, unchanged, as the pinned dependency of the Lean packages here. The definitions behind `conj7`, `conj8` and `conj9` are
 the objects proved about or counted above.
 
 - **`conj7`** is proved in Lean (above) with c₀ = 100 and C = 1024; the written proof gives c₀ = 2 and C = 87. With
@@ -976,5 +968,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
 packages); a fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1, C12.2, CLT.1, C5.1, LOW.2, C12.3, LOW.3, C5.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.3, C6.1, C6C.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

@@ -113,7 +113,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   ε = 1/100; the thresholds re-checked with exact integers (margins 0.30, 1.11, 2.26 bits). One `set_option`
   outside the allowed list (`exponentiation.threshold 4000` on `dy_k4`), harmless. **No ERROR; one GAP, H1:** "least
   powers of two" holds at k = 4 only; with larger k `digit_sum_local_limit_dy` gives bases from 2^28 (k = 40), 2^166
-  (k = 328), 2^848 (k = 1091), not discharged in Lean. REMARKs: C = 0 may leave the window empty; (R) is an extra
+  (k = 328), 2^848 (k = 1091), not discharged in Lean (closed by LOW.3: 2^28, 2^166, 2^848 discharged in Lean). REMARKs: C = 0 may leave the window empty; (R) is an extra
   hypothesis, not exact's unconditional case w ≥ b; LOW.1's G1 is closed and G2 is discharged in the corollary.
 - **Verdict.** In Lean, the digit-sum local limit theorem (ε-form and Gaussian form) holds for every base ≥ 2^40,
   2^237, 2^1190 in degrees 2, 3, 4, for every integer polynomial of that degree with positive leading coefficient and
@@ -179,7 +179,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   55 digit functions; constants L* = 5562 … 5582 reproduced. Not checked: the audited Lean packages' proofs; §§4–8
   beyond paper (Theorem V cannot be tested at any computable base); whether (MIN) holds.
 - **Verdict.** Proved in writing and checked, not in Lean as a whole: the closed form of `KFeasible`, a bounded-defect
-  form of conjecture 5 for b ≥ 2^5562, and its reduction for b ≥ 2^5564 to one minor-arc estimate, which is open.
+  form of conjecture 5 for b ≥ 2^5562, and its reduction for b ≥ 2^5564 to one minor-arc estimate, which is open. (Superseded the same day by C5.2: all three are in Lean and audited, Theorem R as a reduction to the open hypothesis `MinorArcBound`.)
 
 ## C12.2 Conjecture 12: a partial theorem for the main slow family beyond base 100,000 (Theorem M), proved in writing and independently checked; the exceptional set 𝓔 and the other slow families stay open (2026-12-12 03:16–05:09 UTC; ivory; `PUSH24/XII2/`, `ADVISOR/2026-12-12-c12.md`)
 
@@ -216,7 +216,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   𝓔 (stated without proof).
 - **Verdict.** For pairs with both digits in F(m), conjecture 12 holds in every base outside 𝓔; it is not settled.
   Open: 𝓔 (infinite; for M = 2P three digits and at most 12 words per base remain, needing a middle-segment or
-  cross-end argument), and the slow families with gcd(x², m) = 9, 3, 8 and the rest. Not in Lean; no human has read it.
+  cross-end argument), and the slow families with gcd(x², m) = 9, 3, 8 and the rest. Not in Lean; no human has read it. (Superseded by C12.3: 𝓔 is closed for this family by Theorem M2.)
 
 ## EDGE.1 The uniform-digit model for the middle digits as theorems: joint equidistribution (E1), the law of large numbers for the number of distinct digits over I_b, θ = 0.6405, conditional uniformity (E3), proved in Lean 4 and audited (2026-12-12 02:24–04:58 UTC; ivory, eventeo; `PUSH24/E/`)
 
@@ -242,7 +242,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
     [H·b^(s+T), (H + 1)·b^(s+T)) filtered by any event in (⌊n/b^(s+T)⌋, n mod bˢ):
     |#{n ∈ S : pattern v on J} − #S/b^#J| ≤ 2#S/b^(#J+ρ) + #{n ∈ S : n mod b^λ ∈ excE} (content only when σ > #J).
   - Not in the package: the central limit theorem (the paper proof reduces it to the uniform model, not proved),
-    and the counts of values occurring exactly r ≥ 1 times.
+    and the counts of values occurring exactly r ≥ 1 times. (The central limit theorem was then proved in writing, not in Lean: CLT.1.)
 - **Paper proof and check.** `PUSH24/E/PROOF.md` (a prover, 02:24–02:40 UTC; `check.py` exit 0, probes):
   E1 with j up to about b/(10⁴·log₂ b), factorial moments, the law of large numbers, E3. Independent check
   `PUSH24/E/CHECK.md` (02:33–02:55 UTC, experiments `PUSH24/E/check2/`): all three sound, no ERROR, two GAPs with
@@ -316,7 +316,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   asymptotic theorem follows on paper for fixed b, P, C, not in Lean). **G2**, the thresholds are the k = 4 values;
   the least ln b decreases strictly in k with an infimum that is not attained, and D ∝ k, so a smaller base costs
   a later range of w; the separate 2-power hypothesis is implied numerically by the first for every k ≥ 2 and
-  d ≤ 8, but not in Lean: the theorems carry it.
+  d ≤ 8, but not in Lean: the theorems carry it. (G1 closed by LOW.2; the separate hypothesis is discharged in the corollaries of LOW.2 and LOW.3.)
 - **Verdict.** In Lean, the explicit local limit theorem for the digit sum of P(n) now holds from ln b ≥ 27.64,
   163.96, 824.24 (d = 2, 3, 4, k = 4), with the range conditions and the separate hypothesis as above; squares in
   base 2^64 are covered (stage 2 at k = 4). [J] Bases 2 and 10 stay out of reach of the method (the design's heuristic floor, BLUEPRINT-T §1.8).
@@ -415,7 +415,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   (a large sum forces 1 ≤ Q ≤ 2^68·δ^−22 clearing the denominators; no divisor bound, hence B = 2^100 against
   about 2^16000); D3 the exact finite Fourier expansion of a digit event on ℤ/b^(t+1), weights of ℓ¹ norm ≤ b²
   vanishing at non-zero frequencies divisible by b; D4 a free prefix of λ = 800(⌊log₂ b⌋ + 1) digits chosen by
-  averaging, resonances as congruences modulo b^λ. The method gives 0.6386·b − O(log b); `numerics` proves 0.637.
+  averaging, resonances as congruences modulo b^λ. The method gives 0.6386·b − O(log b); `numerics` proves 0.637; the final statement uses θ = 633/1000, with room.
 - **Checked on paper before any proving** (an independent Opus reader, 10 minutes, no Lean;
   `LEAN610/BLUEPRINT-6-CHECK.md`, experiments `LEAN610/check6/`): the four departures sound; four one-line
   reasons supplied (J1–J4); exact experiments that could have failed: lengths for every b ≤ 6000; 776 greedy
@@ -433,13 +433,11 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   with his repository fetched fresh; byte-for-byte identity with an independent clone; unchanged upstream; the
   theorem's stored type is his constant; the proof term is `conj6_of_T6 T6_holds`; 191 `Niceness.*` constants
   all from his modules; his statement agrees with his prose and is not trivially satisfiable; `theta_ok` from
-  Mathlib's `exp_one_lt_d9`; toy checks in Lean at base 10. Items 1–4 of the definition of done met.
+  Mathlib's `exp_one_lt_d9`; toy checks in Lean at base 10. The audit's checklist was met.
 - **Verdict.** The existence form of conjecture 6 is closed in the sense of its author's repository, and the
   theorem itself is stronger than the written one in its threshold (2^100 for about 2^16000) at θ = 0.633 for
   0.635. **The new equidistribution argument has no human-readable write-up beyond the design document**; it
-  has been checked by one AI reader on paper and by Lean's kernel. With LEAN610.10 the user's order of
-  2026-12-11 ("Proceed with the lean proofs for 6 and 10") is complete, 4 h 25 min after it was given
-  (including an hour lost to a session authentication failure).
+  has been checked by one AI reader on paper and by Lean's kernel. With LEAN610.10 both packages are done.
 
 ## LEAN610.10 The conjectures repository's own `conj10` proved in Lean 4 and audited (2026-12-11 22:46 – 2026-12-12 00:22 UTC; eventeo; `LEAN610/conj10/`)
 
@@ -463,15 +461,14 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   clone at the pinned commit: identical; upstream `Statements.lean` and `Basic.lean` unchanged at HEAD
   `8849265`; the theorem's stored type is literally `Niceness.conj10`; all 227 `Niceness.*` constants come from
   his modules; his statement agrees with his prose; content: |A_b| ≥ b/2 > 0 (`card_cong_lower`); toy checks at
-  b = 8 in Lean (I₈ = {16..22}, A₈ = {20, 21}, balanced: {21}). Items 1–4 of the definition of done met.
+  b = 8 in Lean (I₈ = {16..22}, A₈ = {20, 21}, balanced: {21}). The audit's checklist was met.
 - **Departures from the written proof** (`DAN12/C10/PROOF.md`), each proved on paper in the design first: I_b
   through sixth powers; the congruence by additive characters modulo b − 1; the two-coefficient inverse theorem
   from Theorem A; the low-half local factor through base b/2; dyadic rationals through the core's b-smooth
   dichotomy; natural-number levels; inversion on ℤ/(b + 1); C(2m, m)²·4m ≥ 16ᵐ instead of Wallis.
 - **Verdict.** Conjecture 10 is closed in the sense of its author's repository: his Lean statement is proved.
   Second of the twelve proved here against his own statement (after `conj7`). Noted, not pursued
-  (`LEAN610/IDEAS.md`): the same proof would cover every even base with b mod 5 ≠ 1; B = 2^60000 with one
-  sharper lemma.
+  (`LEAN610/IDEAS.md`): the same proof would cover every even base with b mod 5 ≠ 1; B = 2^60000 with one sharper lemma. (Done the same day: LADDER.1, `Ladder.conj10_even`.)
 
 ## LEANC.X Theorems B and C exactly as written proved in Lean 4 and audited: the whole digit-sum theorem is machine-checked (2026-12-11 18:43–20:50 UTC; eventeo; `LEANC/digitsum-exact/`)
 
@@ -503,9 +500,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   discharged in Lean for P = X³, b = 2^1366 in both cases; headline statements true and non-trivial, with one
   caveat for the reader (an empty window at C = 0 when w(b − 1) is odd). No Lean counterpart: the "≈"
   approximations, x₀ beyond two decimals, some intermediate remarks of §11.
-- **Verdict.** The exact package meets its definition of done, and with it the user's order of 2026-12-11
-  (Theorem A; Theorem C with cruder numbers; Theorems B and C as written) is complete, 4 hours 47 minutes after
-  it was given. Total: about 10,300 lines of Lean in three packages (1,000 + 5,200 + 4,100), one design document
+- **Verdict.** The exact package meets its definition of done; with it Theorem A, Theorem C with cruder numbers, and Theorems B and C as written are all in Lean. Total: about 10,300 lines of Lean in three packages (1,000 + 5,200 + 4,100), one design document
   of 20,000 words, 21 agent legs (1 Fable, 20 Opus), about 5.5 million subagent tokens.
 - **What this changes.** The digit-sum theorem of `DAN12/C10U/PROOF.md` no longer rests on AI readings of a long
   written proof. Left for a human: to read the Lean statements and the definitions they use, and the question
@@ -585,8 +580,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 ## C10U.1 One self-contained proof of the digit-sum theorem: written, read four ways, repaired (2026-12-11 14:45–15:22 UTC; ivory; `DAN12/C10U/`)
 
-- **Why.** The user, 2026-12-11: "Continue that work now until the final self-contained proof and statement is
-  complete". The theorem was proved across seven files in layers of "used unchanged" and "replaced"
+- **Why.** To have one self-contained proof and statement. The theorem was proved across seven files in layers of "used unchanged" and "replaced"
   (34,000 words). Done-criteria fixed first: `C10U/SKETCH.md`.
 - **What exists.** `C10U/PROOF.md` (15,400 words; first version `PROOF-v1.md`): **Theorem A** (inverse theorem for
   the top coefficient of an exponential sum with a polynomial phase, explicit exponents, every degree),
@@ -652,8 +646,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   bases 6, 10, 12, 15; three wording slips (O_b(ln w) for fixed b, not O((ln w)²); the worst-case number is a value
   at the threshold, not a bound; equality λ_b = log₂ b iff b ≡ 2 mod 4), repaired by me (`PROOF-ALLBASES-v1.md`
   kept). My brief asked the checker to prove the lemma before reading it, which it could not do since the lemma
-  is in the file it had to read first; it derived the exact index independently instead. **No outside referee**
-  (budget: December is at $6.42 of $10; the extension is two pages and its one lemma is elementary).
+  is in the file it had to read first; it derived the exact index independently instead. **No outside referee** (the extension is two pages and its one lemma is elementary).
 - **What it is not.** A statement below B₀(d); a result any human has read; anything for the search.
 
 ## L7.10 Literature sweep #10, 2026-12-06 to 2026-12-11: the inverse theorem's statement is in Tao's notes; nothing found for the local limit theorem (2026-12-11 05:46–05:58 UTC; one Opus agent, 10 minutes; `L7/BRIEF-2026-12-11.md`, `L7/2026-12-11.md`)
@@ -681,15 +674,15 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   independence checks. We must ignore potential byte offsets." (commit `1346a1a` on the 26.3 branch, read by me from
   the branch's log; Cc: mesa-stable, no Fixes tag, so every earlier stable version has it, 26.1.6 included); found
   through wrong results in an unrelated workload on an R9700. Our device tests passed on the RX 9070 XT at 26.1.6
-  on 2026-12-03, so nothing suggests our kernels are affected; noted under the known-answer item of `DECISIONS.md`. Dan's repository unchanged at `8849265`.
+  on 2026-12-03, so nothing suggests our kernels are affected. Dan's repository unchanged at `8849265`.
 - **What changed here because of it:** Part I is now described as the explicit-constant version of a known
-  statement, in `C10D/PROOF.md` (I.3), `DAN12/FOR-DAN.md`, the Claude doc (rev 41) and `DECISIONS.md` item 12.
+  statement, in `C10D/PROOF.md` (I.3), `DAN12/FOR-DAN.md`, and the Claude doc (rev 41).
 
 ## C1.0 Conjecture 1 at base 32: counter adapted and validated, prediction frozen, count launched on the M4 (2026-12-10 05:55–06:28 UTC; one Sonnet engineer, 33 minutes; `DAN12/C1/`)
 
 - **What runs.** The pair-balanced level counts Q_j(32) for (n, n²): 338,267,855,850,524 candidates
   (n from 1,125,899,906,842,624 to 6,369,051,672,525,772, 11 + 21 digits, n ≡ 0 or 30 mod 31), in 720 restartable
-  pieces, six processes at low priority on the M4, `~/claude/runs/pairs32-1210/` there. Launched
+  pieces, six processes at low priority on the M4, in a run directory there. Launched
   2026-12-10T06:17:55Z; after ten minutes 7.93 × 10⁸ candidates/s (7.6 ns per candidate per process), no error
   line; expected finish about 2026-12-15 05:00 UTC. Collect with `bash DAN12/C1/src/collect32.sh` (it deletes
   nothing on the M4); it has been tested on synthetic input only.
@@ -3709,7 +3702,7 @@ than 10²⁰ at every base checked.
 - Unmeasured: the RX 9070 XT (LDS-bound kernel; 32 KB LDS against production's 18.9 KiB sweet spot; RDNA4's LDS
   throughput could favour or hurt it), Metal, a CubeCL port.
 
-## BX.2 The pairing gap on real masks: closed (2026-11-17 05:50–08:20 UTC, the adversary resumed; `BX/a3-adversary/NOTES.md` "Day 2", `BX/a3-adversary/day2/`; real super-units b64 712012851 and 400000017, b62 696365039 and 123456791, shape (4, 10))
+## BX.2a The pairing gap on real masks: closed (2026-11-17 05:50–08:20 UTC, the adversary resumed; `BX/a3-adversary/NOTES.md` "Day 2", `BX/a3-adversary/day2/`; real super-units b64 712012851 and 400000017, b62 696365039 and 123456791, shape (4, 10))
 
 - **The gap, per admissible n at b64** [M; b62 has the same ratios]: pairs 3.58e-3; passing pairs 2.64e-6; G2 flat
   64-pair words 5.61e-5; G2 kept words 2.76e-5 (kept fraction 0.492, reproducing the staged unit and the
@@ -5592,7 +5585,7 @@ added since give 0.96 [0.82–1.12]; no arithmetic cause found. One/zero missing
 → **~4.7 % best guess (3.7–5.3 %)**; nothing shows under-prediction; costs and search order
 unchanged; METHODOLOGY's "the tail is untested" → "tested to two missing digits; may be up to
 ~1.5× optimistic"; 77 % of today's odds come from bases 12–25. Per-base factors: `L8/data/top_factor.csv`.
-Proposed (needs the user's OK: it changes the published headline): add the leading-digit factor to
+Proposed: add the leading-digit factor to
 `scratchpad/2026-08-cost-probability/build.py` and the METHODOLOGY note.
 
 ## L9.1 H100 SXM and L40S on the join and detailed mode (2026-11-01, agent; `L9/RESULTS.md`, `L9/raw/`)

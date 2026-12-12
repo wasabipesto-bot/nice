@@ -87,7 +87,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -130,6 +130,10 @@ RULES = [
     (re.compile(r" of DAN12\b"), ""),
     (re.compile(r"\bDAN12\b"), "the niceness conjectures"),
     (re.compile(r"PUBLIC/DEAD-ENDS\.md"), "DEAD-ENDS.md"),
+    # an internal review outside this repository (CUBE/README.md)
+    (re.compile(r"\(see the\s+review, `\.\./2026-11-external/dan-1130-REVIEW\.md`\)"),
+     '(see FINDINGS.md, "Conjecture 4 cannot deliver the payoff its text claims")'),
+    (re.compile(r"`~/claude/runs/cube-1130/`"), "a run directory on the M4"),
     # accounts and home directories
     (re.compile(r"justin@mayalaran"), "m4"),
     (re.compile(r"claude@eventeo"), "eventeo"),
