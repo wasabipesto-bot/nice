@@ -31,7 +31,7 @@ COPY = [
     ("DAN12/C1", "C1"), ("DAN12/C6", "C6"), ("DAN12/C6C", "C6C"), ("DAN12/C7", "C7"), ("DAN12/C8", "C8"),
     ("DAN12/C10", "C10"), ("DAN12/C10J", "C10J"), ("DAN12/C10S", "C10S"), ("DAN12/C10S3", "C10S3"),
     ("DAN12/C10D", "C10D"), ("DAN12/C10U", "C10U"), ("DAN12/C12", "C12"),
-    ("CUBE", "CUBE"), ("LEAN7", "LEAN7"), ("LEANC", "LEANC"),
+    ("CUBE", "CUBE"), ("LEAN7", "LEAN7"), ("LEANC", "LEANC"), ("LEAN610", "LEAN610"),
     ("CX", "CX"), ("N5/REVIEW.md", "N5/REVIEW.md"),
     ("BX/COMMON.md", "BX/COMMON.md"), ("BX/ROUND2.md", "BX/ROUND2.md"), ("BX/ROUND3.md", "BX/ROUND3.md"),
     ("BX/a1-progressions/NOTES.md", "BX/a1-progressions/NOTES.md"),
@@ -68,13 +68,13 @@ EXPERIMENT_IDS = {
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
-                       "C12.", "CUBE.", "LEAN7.")
+                       "C12.", "CUBE.", "LEAN7.", "LEAN610.")
 
 SKIP_DIRS = {"__pycache__", "target", ".lake", ".git", "chunks", "audit-checkout"}
 SKIP_SUFFIX = (".pyc", ".so", ".pid", ".o")
 SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
-NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum")   # Lean sources stay byte-identical
+NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6")   # Lean sources stay byte-identical
 
 
 def is_binary(path: Path) -> bool:

@@ -137,6 +137,15 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   routine's prompt still says under the Lean paragraph, item (c), that this is "to re-raise with the user": it
   is decided; rewrite that item to point at `LEAN610/README.md` (and add `LEAN610` to the public repository's
   sources when a package is done).
+- **2026-12-12 00:23 UTC: `Niceness.conj10` is proved in Lean and audited** (EXPERIMENTS LEAN610.10; `LEAN610/conj10/`): his
+  statement imported unchanged, c = 1/8, B = 2^80000, 2,671 lines, six legs of 7–12 minutes after the design and
+  the skeleton; the audit compared his files byte for byte with a fresh clone. `FOR-DAN.md`, the Claude doc
+  (rev 54), `PUBLIC/README.md`, `DECISIONS.md` updated; `LEAN610` is now a source of the public repository;
+  published. A session authentication failure at 21:44 UTC on 12-11 killed the first two designers; the user
+  said "Try again" at about 22:45 and the second pair continued from the first pair's drafts. **`conj6`:** its
+  design is a new proof in its equidistribution half (threshold 2^100 instead of about 2^16000), checked by an
+  independent reader with exact experiments (sound); skeleton done; S1 and S2 running. If it completes, the
+  written statement of conjecture 6 in `FOR-DAN.md` and the public README improves to b ≥ 2^100.
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line

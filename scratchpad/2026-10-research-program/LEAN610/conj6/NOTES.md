@@ -223,6 +223,48 @@ Places where the compiled text differs in form from the design (none in meaning)
 - `es_res`, `card_res_le` and the other interfaces are untouched; nothing in the design was found false or
   ill-typed at S0 (every §5 statement type-checks as written).
 
+## S1 (`ExpSum`): proof plan (runner S1, clone `t6-s1`)
+
+- `sum_classes`: `Finset.sum_fiberwise_of_maps_to` (g x = x % Q into `range Q`), then per r `Finset.sum_nbij'`
+  y ↦ Q·y + r / x ↦ x / Q between `range ((X+Q-1-r)/Q)` and `{x < X | x % Q = r}`; `Nat.div_add_mod`, `omega`.
+- `exists_class`: Y_r := (X+Q-1-r)/Q ≥ X/Q ≥ 1 and X < Q·(X/Q+1) ≤ 2Q·(X/Q) ≤ 2Q·Y_r for every r < Q;
+  Σ_r Y_r = X by `sum_classes` with F = 1 (cast back to ℕ); by contradiction: ‖S‖ ≤ Σ‖S_r‖ < δ·ΣY_r = δX
+  (`norm_sum_le`, `Finset.sum_lt_sum_of_nonempty`).
+- `es_stage2`: Q₃² ≤ 2^62δ⁻¹^20 ≤ 2^80δ⁻¹^26M₂ < X² gives Q₃ ≤ X; `exists_class` with F = ee ∘ φ, Q = Q₃;
+  rewrite ee(φ(Q₃y+r)) = ee(φ(r) + β y + Q₃²γ₂ y²) (difference (Q₃γ₃)·(Q₃²y³+3Q₃ry²+3r²y) ∈ ℤ, `ee_add`,
+  `ee_intCast`), which is `weyl 2 γ' Y` (`weyl2_eq`, γ' i = if i=0 … ); `inv2`; then `int_of_dist_lt` with M₂:
+  2^16δ⁻¹^6M₂·(2^64δ⁻¹^20) < X² ≤ 4Q₃²Y² ≤ 2^64δ⁻¹^20·Y².
+- `es_stage3`: Q ≤ 2^68δ⁻¹^22 ≤ 2^80δ⁻¹^26M₁ < X; `exists_class` with Q; ee(φ(Qz+ρ)) = ee(φ(ρ) + (Qγ₁)z)
+  (difference (Qγ₃)(Q²z³+3Qρz²+3ρ²z) + (Qγ₂)(Qz²+2ρz) ∈ ℤ); `linear_sum_bound`: δZ·d ≤ 1/2, so δX·d ≤ Q
+  (X ≤ 2QZ); Q·M₁ ≤ 2^68δ⁻¹^22M₁ ≤ 2^80δ⁻¹^25M₁ < δX; so d·M₁ < 1; `int_of_dist_lt` with M₁.
+- `es_chain`: `es_stage1` → Q₃; `h2 Q₃` → stage-2 hypothesis; `es_stage2` → Q'; Q := Q'·Q₃²
+  (≤ 2^6δ⁻¹^2·2^62δ⁻¹^20); Qγ₃ = Q'Q₃·(Q₃γ₃), Qγ₂ = Q'·(Q₃²γ₂) ∈ ℤ; the M₁ clause is `es_stage3`.
+
+## S2 (`Fourier`): proof plan (runner S2, clone `t6-s2`)
+
+n = b^(t+1) throughout. Helpers (internal, new): `ee_fsum` (e of a `Finset` sum over any type = product),
+`filter_digit_eq` ({k < b^(t+1) : digit_t k = c} = image of `range (b^t)` under k′ ↦ c·b^t + k′, for c < b),
+`dcoef_eq` (dcoef = n⁻¹·e(−h·c·b^t/n)·Σ_{k′<b^t} e(−hk′/n)), `digit_mod_pow` (digit_t(m % b^(t+1)) = digit_t m,
+`Nat.mod_mul_right_div_self`).
+- `digit_expand`: unfold `dcoef`, `Finset.sum_mul`, `Finset.mul_sum`, `Finset.sum_comm`; inner Σ_h
+  e(−hk/n)e(hm/n) = Σ_h e(h(m−k)/n) = n·[n | m−k] (`sum_ee_cen`); for k < n, n | m − k ↔ k = m % n
+  (`Int.emod_emod_of_dvd`/`Int.ModEq`); `Finset.sum_ite_eq`; `digit_mod_pow`.
+- `dcoef_zero`: `dcoef_eq` at h = 0: n⁻¹·b^t = b⁻¹.
+- `norm_dcoef_le`: `dcoef_eq`, `norm_mul`, `norm_ee` (equality, so ≤).
+- `wt_le_inv`: `norm_sum_le` + `norm_ee`: ‖Σ‖ ≤ b^t; b^t/b^(t+1) = b⁻¹.
+- `wt_le_abs`: rewrite the sum as Σ e(−k·(h/n)); `DigitSum.distInt_eq_abs (h/n) 0` with |h/n| ≤ 1/2
+  (`abs_le_of_mem_cen`), `DigitSum.norm_geom_ee_le`: ‖Σ‖ ≤ n/(2|h|).
+- `wt_eq_zero_of_dvd`: h = b·h₁; the sum is `sum_ee_div (b^t) (−h₁)`; if b^t | −h₁ then b^(t+1) | h, h ≠ 0 gives
+  |h| ≥ b^(t+1) > n/2, against `abs_le_of_mem_cen`.
+- `sum_wt_le`: split h = 0 (`Finset.sum_erase_add`... via `add_sum_erase`), wt 0 ≤ b⁻¹; cen n \ {0} ⊆ P ∪ N with
+  P = (Icc 1 n).image (↑), N = (Icc 1 n).image (−↑) (disjoint), wt h ≤ 1/(2|h|) on each; each part sums to
+  ½·Σ_{j∈Icc 1 n} 1/j; total ≤ harmonic n ≤ 1 + log n = 1 + (t+1)·log b ≤ 1 + b(b−1)
+  (`harmonic_le_one_add_log`, `Real.log_pow`, `Real.log_le_sub_one_of_pos`); 1/b + 1 + b² − b ≤ b².
+- `joint_expand`: `Fintype.prod_boole` backwards; `digit_expand` per factor (m = n^e, `Nat.cast_pow`);
+  `Finset.prod_univ_sum`; `Finset.prod_mul_distrib`; `ee_fsum`.
+- `sum_Wt_le`: `(Finset.prod_univ_sum _ _).symm`, `Finset.prod_le_prod` (nonneg by `wt_nonneg`/`sum_nonneg`)
+  with `sum_wt_le`, `Finset.prod_const`, `Finset.card_univ`.
+
 ## What to do next
 
 Rounds of §6: S1 (`ExpSum`) ∥ S2 (`Fourier`); S3 (`Phase`) ∥ S4 (`LinCong`, `Digits`, `Greedy`); S5

@@ -14,25 +14,26 @@ not only prime powers; the whole proof is now one self-contained document, `DAN1
 2026-12-11) the inverse theorem it rests on, its Theorem A, is proved in Lean 4 (`LEANC/weyl-top/`), and so is a
 form of its final theorem with cruder constants and a narrower window (`LEANC/digitsum-crude/`), and (the same
 evening) so are Theorems B and C exactly as written (`LEANC/digitsum-exact/`): the whole digit-sum theorem is now
-checked by Lean.** Conjecture 7 was also proved here, independently, on the same day; that section is
+checked by Lean; and (added 2026-12-12) conjecture 10 is proved in Lean against the repository's own statement
+(`LEAN610/conj10/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
 
 ## What is closed
 
-Three of the twelve are settled and none is disproved: conjecture 7 by a proof that is now also checked in Lean,
-conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7` is proved in Lean 4** (`LEAN7/pkg/`); `conj8` and
-`conj9` are true as stated by the counts, which are not Lean proofs. **Two more are proved in writing only:
-the existence statement of conjecture 6 (`conj6`)**, with θ = 0.635 (added 2026-12-02), **and conjecture 10
-(`conj10`)**, with c = 0.79 (added 2026-12-03). Neither is formalised; see their sections. The constructive form
-of conjecture 6 is untouched.
+Four of the twelve are settled and none is disproved: conjectures 7 and 10 by proofs checked in Lean against the
+repository's own statements, conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7` is proved in Lean 4**
+(`LEAN7/pkg/`) **and so is `Niceness.conj10`** (`LEAN610/conj10/`, 2026-12-12); `conj8` and `conj9` are true as stated
+by the counts, which are not Lean proofs. **One more is proved in writing only: the existence statement of
+conjecture 6 (`conj6`)**, with θ = 0.635 (2026-12-02); its Lean proof is in progress. The constructive form of
+conjecture 6 is untouched.
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
 | 6 | atypically diverse roots, existence form | **proved in writing** (not in Lean): θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | not a Lean proof; B is about 2^16000; the constructive form (3b/4 for b = 2ᵏ) is open |
-| 10 | exact balance between the alphabet halves | **proved in writing** (not in Lean): c = 0.79 for every b = 2ᵏ with k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | not a Lean proof; nothing below k = 36369; only powers of two |
+| 10 | exact balance between the alphabet halves | **closed: proved in Lean 4** as `Conj10.conj10_holds : Niceness.conj10` (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), no `sorry`, standard axioms only; and in writing with c = 0.79 for every k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | the Lean proof has the cruder constants; nothing below k = 36369; only powers of two |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
@@ -165,12 +166,31 @@ search on 2026-12-06 found no prior work (`L7/2026-12-06.md`): the nearest resul
 polynomial in a fixed base (Swaenepoel, squares with a positive proportion of preassigned digits; Maynard,
 polynomials with restricted digits).
 
-## Conjecture 10 is proved in writing (`DAN12/C10/PROOF.md`, `DAN12/C10/check.py`)
+## Conjecture 10 is proved, in writing and in Lean (`DAN12/C10/PROOF.md`, `DAN12/C10/check.py`, `LEAN610/conj10/`)
 
 **Theorem.** For every b = 2ᵏ with k ≥ 36369 and 4 ∤ k, at least 0.79·|A_b|/√b of the roots n ∈ A_b have exactly
 b/2 of the b digits of n² and n³ below b/2. More precisely P(S = b/2) = √(2/(πb))·(1 + o(1)), so every
 c < √(2/π) = 0.798 works with a larger threshold. This is `conj10` as stated in `Statements.lean`. The threshold
 2^36369 is effective; it comes from the exponents of the inverse theorem below and nobody tried to lower it.
+
+**In Lean (`LEAN610/conj10/`, 2026-12-12).** `theorem Conj10.conj10_holds : Niceness.conj10` is proved against the
+statement imported unchanged from commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (a pinned Lake dependency;
+Lean v4.36.0, Mathlib v4.36.0): 2,670 lines in 11 modules, no `sorry`, axioms `propext`, `Classical.choice`,
+`Quot.sound`. The statement asks for some c > 0 and some threshold; the formal proof takes **c = 1/8 and
+B = 2^80000**, with every constant chosen for brevity. Its main theorem: for b = 2ᵏ, k ≥ 80000, on an interval of n
+on which n² and n³ have fixed digit lengths adding up to b, at least 1/(8√b) of the n with (b − 1) | n² + n³ have
+exactly b/2 digits below b/2. The route differs from the written proof in eight places, each proved on paper
+first (`LEAN610/BLUEPRINT-10.md` §4): I_b is described through sixth powers; the congruence is expanded into
+additive characters; **the inverse theorem for both top coefficients of a cubic sum is deduced from the
+top-coefficient theorem** (already in Lean, `LEANC/weyl-top/`) by a finite Fourier expansion and Abel summation;
+the local factor of the low-half indicator is the uniform factor of base b/2 times a factor of modulus at most
+1; the inversion is a finite Fourier transform; and Wallis' product is replaced by the elementary
+C(2m, m)²·4m ≥ 16ᵐ. An agent that did not write the package rebuilt it from the sources with the conjectures
+repository fetched fresh, compared that copy byte for byte with an independent clone at the pinned commit
+(identical; the statement and the definitions it uses are unchanged upstream), confirmed that the theorem's type
+is literally `Niceness.conj10`, that nothing in the package is declared in the namespace `Niceness`, and that
+the theorem has content (|A_b| ≥ b/2 > 0), and checked the definitions at b = 8 inside Lean (I₈ = {16, …, 22},
+A₈ = {20, 21}, of which 21 is balanced) (`LEAN610/conj10/AUDIT.md`).
 
 **Why the fixed-base obstruction does not apply.** The conjectures page expects a local limit theorem for cube digits,
 whose fixed-base analogue is open. In base b with about b digits the situation is different, for a reason that
@@ -619,7 +639,7 @@ M^(2−δ) term.
 (`CUBE/conj4_accounting.py`). The reduction's identity was verified by hand and on 8,919 random instances with
 exact integers (`ADVISOR/check_hopcroft_reduction.py`); all 673 incidences passed.
 
-## The Lean statements: `conj7` is proved, `conj6` and `conj10` follow from written proofs, `conj8` and `conj9` are true, none was found mis-stated
+## The Lean statements: `conj7` and `conj10` are proved, `conj6` follows from a written proof, `conj8` and `conj9` are true, none was found mis-stated
 
 The statements were read at commit `7eb2feab`, not built. The definitions behind `conj7`, `conj8` and `conj9` are
 the objects proved about or counted above.
@@ -631,7 +651,8 @@ the objects proved about or counted above.
   checked by reading the definitions, not in Lean. `conj6constructive` is open.
 - **`conj10`** is the written theorem above verbatim (c = 0.79, B = 2^36369): `b * (b − 1) / 2` is divisible by b − 1
   for even b, so `A b` is the set of n in `I b` with (b − 1) | n² + n³, and `lowHalfCount` is the number of digits
-  of both powers below `b / 2` = 2^(k−1). Checked by reading the definitions, not in Lean.
+  of both powers below `b / 2` = 2^(k−1). **Proved in Lean since 2026-12-12** (`Conj10.conj10_holds`, with c = 1/8 and
+  B = 2^80000; section above).
 - **`conj8`** holds: (Q₀, Q₁) = (60, 2,040), (91, 3,651) and (866, 50,820) under `Q b 1 2 j`, giving `ratio8` =
   0.971, 0.972, 0.895.
 - **`conj9`** holds: `P3 27 + P3 28 + P3 30` = 2,349 and `E3 27 + E3 28 + E3 30` = 2,338.16. Our independent E₃
@@ -641,7 +662,8 @@ the objects proved about or counted above.
 - **Lean proofs of 8 and 9.** The counts behind them run over 3.3 × 10¹³ and 2.1 × 10¹³ candidates, far beyond
   `native_decide`; we see no route to a kernel-checked proof of them.
 
-The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). Three more
+The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). `LEAN610/conj10/` proves `Niceness.conj10`
+(it needs `LEANC/weyl-top/` and `LEANC/digitsum-crude/` beside it, as they are laid out here). Three more
 packages prove the digit-sum theorem: `LEANC/weyl-top/` (Theorem A), `LEANC/digitsum-crude/` (the generic core and
 the theorem with crude constants) and `LEANC/digitsum-exact/` (Theorems B and C as written); in each:
 `lake exe cache get && lake build`, then `lake env lean Check.lean` for the axioms (each needs the earlier ones

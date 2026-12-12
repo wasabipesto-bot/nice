@@ -5,6 +5,38 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LEAN610.10 The conjectures repository's own `conj10` proved in Lean 4 and audited (2026-12-11 22:46 – 2026-12-12 00:22 UTC; eventeo; `LEAN610/conj10/`)
+
+- **What.** `theorem Conj10.conj10_holds : Niceness.conj10`, his statement imported unchanged from
+  danstoyell/nice_numbers_research at `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (a pinned Lake dependency):
+  ∃ c > 0, ∃ B, ∀ b = 2ᵏ (k ≥ 3, 4 ∤ k), b ≥ B: c·|A_b|/√b ≤ #{n ∈ A_b : exactly b/2 digits of n², n³ below b/2}.
+  Proved with c = 1/8, B = 2^80000. Package `conj10`: 2,671 lines, 11 modules (`Basic`, `Bridge`, `Weyl2`, `Local`,
+  `Expand`, `Transfer`, `Compare`, `Invert`, `Binom`, `Params`, `Main`), on `WeylTop` and `DigitSumCore`.
+- **How.** The design `LEAN610/BLUEPRINT-10.md` (24,600 words, one Fable designer, 40 minutes, after a first
+  designer was cut off by a session authentication failure; `conj10_holds` compiled from the main theorem and
+  the bridge already in the design's scratch package); skeleton S0 (10 minutes; 24 definitions, 92 statements,
+  76 open); six Opus legs, two at a time: T1 `Weyl2` (11 min: `invTwo : InvTwo 257 84 707 232`, both top
+  coefficients of a cubic Weyl sum from `invTop` by a finite Fourier expansion and Abel summation), T5 `Compare`
+  (12), T3 `Local`, `Expand` (11), T2 `Basic`, `Bridge` (7), T4 `Transfer`, `Invert`, `Binom` (11), T6 `Params`,
+  `Main` (11). About 1.9 million subagent tokens with the design. **No statement of the skeleton was changed by
+  any runner; no bridge lemma was false.** My checks after every hand-back, and at the end on eventeo: 0 `sorry`,
+  no forbidden construct, nothing in his namespace, his package at the pinned commit with a clean status,
+  `#print axioms`: the three standard ones.
+- **Audit A10** (a fresh Opus agent, 10 minutes; `LEAN610/conj10/AUDIT.md`, evidence `LEAN610/conj10/audit/`):
+  rebuild from the mirrors with his repository fetched fresh; `diff -r` of Lake's copy against an independent
+  clone at the pinned commit: identical; upstream `Statements.lean` and `Basic.lean` unchanged at HEAD
+  `8849265`; the theorem's stored type is literally `Niceness.conj10`; all 227 `Niceness.*` constants come from
+  his modules; his statement agrees with his prose; content: |A_b| ≥ b/2 > 0 (`card_cong_lower`); toy checks at
+  b = 8 in Lean (I₈ = {16..22}, A₈ = {20, 21}, balanced: {21}). Items 1–4 of the definition of done met.
+- **Departures from the written proof** (`DAN12/C10/PROOF.md`), each proved on paper in the design first: I_b
+  through sixth powers; the congruence by additive characters modulo b − 1; the two-coefficient inverse theorem
+  from Theorem A; the low-half local factor through base b/2; dyadic rationals through the core's b-smooth
+  dichotomy; natural-number levels; inversion on ℤ/(b + 1); C(2m, m)²·4m ≥ 16ᵐ instead of Wallis.
+- **Verdict.** Conjecture 10 is closed in the sense of its author's repository: his Lean statement is proved.
+  Second of the twelve proved here against his own statement (after `conj7`). Noted, not pursued
+  (`LEAN610/IDEAS.md`): the same proof would cover every even base with b mod 5 ≠ 1; B = 2^60000 with one
+  sharper lemma.
+
 ## LEANC.X Theorems B and C exactly as written proved in Lean 4 and audited: the whole digit-sum theorem is machine-checked (2026-12-11 18:43–20:50 UTC; eventeo; `LEANC/digitsum-exact/`)
 
 - **What.** Lake package `digitsum-exact` (library `DigitSumExact`, 15 modules, 4,107 lines) on the generic core

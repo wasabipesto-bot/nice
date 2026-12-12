@@ -46,7 +46,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 | 7 | pandigital digit words have no Fourier bias beyond the digit sum | **proved**, as the conjectures repository's own Lean statement `Niceness.conj7` (constants (100, 1024)), and in writing with constants (2, 87) for every b ≥ 3. Also proved independently by another contributor (see the conjectures page). The stated corollary on residues is too strong as worded; what does follow is tabulated | Lean; written proof for the sharper constants | [`LEAN7/pkg/`](LEAN7/pkg/), [`C7/PROOF.md`](C7/PROOF.md) |
 | 8 | for (n, n²): ½ ≤ m(m−1)Q₀/(4Q₁) ≤ 2 at bases 24, 26, 30 | **true:** 0.971, 0.972, 0.895. An edge model frozen before the base-30 count predicted the total of five million pair-balanced roots to 0.2 % and each level to 0.6 % | count | [`C8/`](C8/) |
 | 9 | pandigital cubes at bases 27, 28, 30 number within 0.9–1.1 of 2,338.1 | **true:** 2,349 (ratio 1.005) | count | [`CUBE/`](CUBE/) |
-| 10 | for b = 2ᵏ, at least c·\|A_b\|/√b roots have exactly b/2 of their output digits below b/2 | **proved:** c = 0.79 (any c < √(2/π)) for every k ≥ 36369 with 4 ∤ k; the probability is √(2/(πb))·(1 + o(1)) | written proof | [`C10/PROOF.md`](C10/PROOF.md) |
+| 10 | for b = 2ᵏ, at least c·\|A_b\|/√b roots have exactly b/2 of their output digits below b/2 | **proved**, as the conjectures repository's own Lean statement `Niceness.conj10` imported unchanged (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), and in writing with c = 0.79 (any c < √(2/π)) for every k ≥ 36369 with 4 ∤ k; the probability is √(2/(πb))·(1 + o(1)) | Lean; written proof for the sharper constants | [`LEAN610/conj10/`](LEAN610/conj10/), [`C10/PROOF.md`](C10/PROOF.md) |
 | 11 | collision-free endings for primes p ≡ 13 mod 20 | proved by another contributor in Lean (see the conjectures page); **nothing here** | | |
 | 12 | the only nice root made of two constant runs of digits is 69 | **verified in every base ≤ 100,000** (previously known to 256, and 512). A reduction makes it cheap; a proof for every base was not attempted, for a stated reason | verified to a bound | [`C12/`](C12/) |
 
@@ -113,6 +113,7 @@ Things not yet tried here that look worth trying, by conjecture:
 | `C12/` | conjecture 12: the reduction, the programs, the per-base output (`chunks.tar.xz`) |
 | `LEAN7/` | Lean 4 proof of `Niceness.conj7` (`pkg/`), with the notes of the formalisation and its independent check |
 | `LEANC/` | Lean 4 formalisation of the digit-sum theorem: `weyl-top/` (Theorem A, done and audited); `BLUEPRINT.md` (the design for Theorems B and C); `digitsum-crude/` (the generic core and Theorem C with crude constants: **done and audited**); `digitsum-exact/` (Theorems B and C exactly as written, Lemma 8.1, the numbers of §11, and two one-statement corollaries: **done and audited**; start with its `README.md`) |
+| `LEAN610/` | Lean 4 proofs of the conjectures repository's own statements: `conj10/` (**done and audited**: `conj10_holds : Niceness.conj10`); `conj6/` (**in progress**: the design is `BLUEPRINT-6.md`, checked independently in `BLUEPRINT-6-CHECK.md`; statements in place, most proofs still `sorry`) |
 | `BX/`, `CX/`, `N5/` | notes of the closed lines summarised in `DEAD-ENDS.md` |
 | `L7/` | literature notes behind the "is it new" statements |
 | `ADVISOR/` | the outside referee's reports on each written proof, with the directing agent's reading of them |
@@ -140,8 +141,10 @@ machines' accounts). Some vocabulary:
 
 ## Reproducing
 
-- **Lean:** in `LEAN7/pkg/`, `LEANC/weyl-top/`, `LEANC/digitsum-crude/` or `LEANC/digitsum-exact/` (the `LEANC`
-  packages need the earlier ones beside them, as they are laid out here): `lake exe cache get && lake build` (Lean v4.36.0, Mathlib
+- **Lean:** in `LEAN7/pkg/`, `LEAN610/conj10/`, `LEANC/weyl-top/`, `LEANC/digitsum-crude/` or `LEANC/digitsum-exact/`
+  (the `LEANC` packages and `LEAN610/conj10/` need the earlier `LEANC` ones at their relative paths; in a copy of
+  this repository `LEAN610/conj10/lakefile.toml` must point at `../../LEANC/weyl-top` and
+  `../../LEANC/digitsum-crude`): `lake exe cache get && lake build` (Lean v4.36.0, Mathlib
   v4.36.0; `LEAN7/pkg` pins the conjectures repository as a dependency and proves its statement unchanged);
   `lake env lean Check.lean` in each `LEANC` package prints the axioms.
 - **Proof checks:** `python3 check.py` in a proof directory (Python 3, standard library only).
