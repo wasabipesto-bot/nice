@@ -1,0 +1,1237 @@
+Your V1 is particularly useful. There is a way of exploiting the nonunit orbits, rather than trying to eliminate them. It involves an additional freedom in the choice of the representatives of the column coefficients.
+
+I have three conclusions, of rather different strengths:
+
+* **For composite \(b-1\), I think there is an extension to all sufficiently large bases.** It uses a denominator \(2(b-1)\) for odd bases, and a randomization followed by a deterministic choice of the representatives of the column coefficients. The randomization is in the construction of the root, not in an estimate for polynomial exponential sums.
+* **For the isolation lemma, I can give a finite sufficient separation certificate.** It is considerably more conservative than the separations in V6. In particular it controls the order of sites *during all switch choices*, not just separation in each individual expansion.
+* **For a practical base-32 example, I have not got the construction down to a few million digits.** I can give completely specified state vectors by an algorithm, an explicit (very large) sufficient \(m\), and the remaining choices including the switch budget. There is a serious size problem with this implementation, even before allocating the switches. I will quantify it rather than give you an unsupported guess for a small \(m\).
+
+I have checked the arguments below algebraically, not by executing integer computations. The composite-base extension and the explicit isolation certificate are new arguments in this answer. They warrant independent checking, especially before treating the all-bases conclusion as a theorem.
+
+I'll use \(p=b-1\), including when \(p\) is composite.
+
+---
+
+# 1. Composite bases: a lift of the column coefficients
+
+The problem with nonunit numerators is not actually that the orbits are short. It is that their digit distributions can depend on the part of the upper fractional numerator that was discarded in (7).
+
+We can randomize precisely that part, without changing the square's prescribed states.
+
+## 1.1. Choice of denominator
+
+Define
+\[
+ d=\begin{cases}
+ p,&p\text{ odd},\\
+ 2p,&p\text{ even},
+ \end{cases}
+ \qquad P=d^3.
+\]
+
+Here \(P\) is deliberately not optimized. We have
+\[
+ \gcd(b,d)=1,\qquad b^P\equiv1\pmod{d^3}.
+\]
+For odd \(p\) the latter follows from the binomial expansion of \((1+p)^P\). For even \(p\), \(d^3=8p^3\), and the same expansion works: the first term after 1 is divisible by \(8p^3\), as is the quadratic term since \(p\) is even; the higher terms are divisible by \(8p^3\) as well (or use the prime-power lifting of the exponent separately for primes dividing \(p\)).
+
+Use
+\[
+ R=\frac{(B-1)(1+B^m)}d,\qquad B=b^V
+\]
+with \(V\) a multiple of \(P\), and leave the form of \(C\) and \(H\) as before.
+
+Write
+\[
+ C=\sum_{i=0}^{m-1}C_iB^i+
+       \sum_{j=1}^{q}b^{x_j}\sum_{i=0}^{m-1}D_{ij}B^i,
+ \qquad S=C+HB^{m+1}.
+\]
+
+All macro offsets \(x_j\) are multiples of \(P\).
+
+Let \(c_i(y)\) be the state in (4), initially regarded as an integer, and subsequently reduced modulo \(p\).
+
+The square's bulk digit is now given by the residue
+\[
+ a_i(y)=
+ \begin{cases}
+ 2c_i(y)\pmod p,&p\text{ odd},\\
+ c_i(y)\pmod p,&p\text{ even}.
+ \end{cases}                                                   \tag{23}
+\]
+
+Indeed, its controlling fractional part is \(2c_i(y)/d\).
+
+In both cases (23) is an invertible prescription of the square states modulo \(p\). The \(0/p\) sign split is unchanged.
+
+This solves the loss of half the square alphabet that would otherwise arise for odd \(b\).
+
+## 1.2. The extra freedom
+
+After prescribing all the states modulo \(p\), replace
+\[
+                            C_i\longmapsto C_i+pL_i,          \tag{24}
+\]
+where the \(L_i\) are nonnegative bounded integers to be chosen.
+
+This does not change any of the prescribed states.
+
+In the cube, write the expansion as
+\[
+                    R^3+3R^2S+3RS^2+S^3.
+\]
+
+The crucial calculation is that the change to the third term, \(3RS^2\), is an **integer polynomial in the macro monomials**. In fact, putting \(T=\sum L_iB^i\), the change is
+\[
+ \frac{3(B-1)(1+B^m)}d(2pST+p^2T^2).
+\]
+Both \(2p/d\) and \(p^2/d\) are integers.
+
+Thus the lift (24):
+
+* leaves the square's bulk fractional part unchanged;
+* leaves the \(3RS^2\) contribution to the cube's upper fractional part unchanged;
+* changes the \(3R^2S\) contribution by a linear expression in the \(L_i\).
+
+The fact that the quadratic convolution disappears from the *change* is what makes the following lemma possible.
+
+## 1.3. First lemma: uniform grids from the lifts
+
+Here is the precise version I get.
+
+**Lifted-column lemma.** Let \(p=b-1\ge 5\), with \(d,P\) as above. Fix the macro column construction, initially with any integer coefficients \(C_i,D_{ij}\), all offsets multiples of \(P\). Fix \(H\). In the three bulk bands of the cube, put \(k'=1,2,1\), respectively, and define \(a,s\) by reducing
+\[
+                        \frac{3k'p^2}{d^2}=\frac as,
+                  \qquad \gcd(a,s)=1.
+\]
+Put
+\[
+                   g=\gcd(a,p),\qquad
+                   U=\frac{s p^2}{g},\qquad Q=\frac Up.
+                                                               \tag{25}
+\]
+
+Take the \(L_i\) in (24) independently and uniformly modulo \(4p\), with representatives in \(\{0,\ldots,4p-1\}\).
+
+At any fixed interior digit offset \(y\) of a macro gap, in any nonboundary column \(i\) at which
+\[
+                          c_{i-1}(y)\ne c_i(y)\pmod p,
+\]
+the upper fractional part determining that digit is uniform on one coset
+\[
+ \left\{\frac{r+pj}{U}\pmod1:0\le j<Q\right\},                \tag{26}
+\]
+where \(r\bmod p\) is a nonzero residue equal to a unit multiple of \(c_{i-1}(y)-c_i(y)\). The unit may depend on the band and the digit offset, but not on \(i\).
+
+In particular, if the empirical distribution of the adjacent differences is uniform on the nonzero residues modulo \(p\), then the column-averaged expected digit distribution is the distribution of
+\[
+             \boxed{\ \left\lfloor\frac{bR'}U\right\rfloor,
+                \quad R'\text{ uniform on }
+                \{0,\ldots,U-1\}\setminus p\mathbb Z.\ }       \tag{27}
+\]
+
+A discrepancy \(\eta\) in total variation of the adjacent-difference distribution produces at most \(\eta\) discrepancy in total variation in this conclusion.
+
+Here are the parameters in (25):
+
+| \(p\) | Band multiplicity \(k'\) | \(a\) | \(s\) | \(g\) |
+|---|---:|---:|---:|---:|
+| odd | 1 | 3 | 1 | \(\gcd(3,p)\) |
+| odd | 2 | 6 | 1 | \(\gcd(3,p)\) |
+| even | 1 | 3 | 4 | \(\gcd(3,p)\) |
+| even | 2 | 3 | 2 | \(\gcd(3,p)\) |
+
+In all four cases \(a/g\) is a unit modulo \(p\), and \(Q\) divides \(4p\).
+
+### Proof
+
+Work at a cut just after a digit position, measuring the upper contribution in units in which its fractional part determines that digit.
+
+As in (7), the contribution from \(3R^2S\) to the upper fractional part is
+\[
+ \frac{a}{s p^2}(c_{i-1}-c_i)b^{-y-1}\pmod1,                 \tag{28}
+\]
+where the inverse power of \(b\) is interpreted modulo the relevant denominator. The last factor is a unit. All the macro exponents in the upper sum are multiples of \(P\), so there is no further dependence on the absolute column number in this factor.
+
+The term \(3RS^2\) contributes some multiple of \(3/d\). Expressed with denominator \(U\), this numerator is a multiple of \(p\), since
+\[
+                         \frac{3U}{d}
+                    =p\,\frac{3sp}{gd}\in p\mathbb Z.
+\]
+The term \(R^3\) contributes nothing to the fractional part away from the boundary columns.
+
+Before the lift, therefore, the numerator modulo \(p\), at denominator \(U\), is
+\[
+                     \frac ag(c_{i-1}-c_i)b^{-y-1}\pmod p.
+\]
+
+The lift changes that numerator modulo \(U\) by
+\[
+                   p\,\frac ag(L_{i-1}-L_i)b^{-y-1}.
+\]
+Since \(\gcd(a/g,Q)=1\) in the four cases in the table, this is uniform on the multiples of \(p\) modulo \(U\).
+
+That proves (26). Averaging over the nonzero residue classes proves (27).
+
+The argument uses the upper fractional part only where it is nonzero. The nonzero-residue hypothesis guarantees this, so the signs of any integer coefficients in the expansion are irrelevant to the lemma. \(\square\)
+
+This is a replacement for (1), not a generalization asserting that individual short orbits have the same digit multiset.
+
+## 1.4. The new cube distribution is close enough to uniform
+
+Define \(u^{(U)}\) to be the digit distribution in (27).
+
+There is a very simple bound, uniform in the arithmetic of \(p\):
+\[
+ \boxed{\qquad
+       \left|u^{(U)}_c-\frac1b\right|
+       \le \frac{2}{U-U/p}
+       \le \frac6{p(p-1)}.
+       \qquad}                                                 \tag{29}
+\]
+
+Indeed, the count of grid points in the digit cell \([c/b,(c+1)/b)\) among all \(U\) grid points differs from \(U/b\) by at most one. The count among the excluded multiples of \(p\) differs from \((U/p)/b\) by at most one. Subtract.
+
+Also,
+\[
+                          u^{(U)}_c=u^{(U)}_{p-c},             \tag{30}
+\]
+by \(r\mapsto U-r\). No included grid point is a digit-cell boundary, since \(\gcd(b,U)=1\).
+
+For the three cube bands put
+\[
+                              u=\frac{2u^{(U_1)}+u^{(U_2)}}3,
+                                                               \tag{31}
+\]
+where \(U_1,U_2\) are the values for the outer and middle bands.
+
+For an odd prime \(p>3\), (27) gives exactly the distribution (2) of the previous answer. In particular this extension is consistent with that calculation.
+
+## 1.5. A single deterministic choice of all the lifts
+
+One must not replace a column average by its expectation separately for each macro gap and inadvertently choose different roots for different gaps.
+
+Here is a way to make the choice simultaneous.
+
+For fixed \(b\), there are only \(O_b(1)\) types of offsets within a column:
+\[
+                 0,\quad x_j,\quad x_j+x_l,\quad
+                 x_j+x_l+x_r,\quad V.
+\]
+Divide the columns into the three bands and the intervals cut out by those offsets. For each such interval also distinguish the digit positions modulo \(P\).
+
+The number of these tests is finite and depends only on \(b,q,P\), not on \(m\).
+
+For one test and one digit, the sum of its indicators over the bulk columns has the form
+\[
+                        \sum_i F_i(L_{i-1},L_i),              \tag{32}
+\]
+where the functions \(F_i\) may be arbitrary functions into \([0,1]\). All the apparently nonlocal quadratic convolutions in the coefficients enter as **fixed** parameters of these functions, by the integer-polynomial calculation above.
+
+Consequently the variance of (32) is at most \(3m\), since summands at distance greater than one are independent.
+
+A union bound and Chebyshev give, for \(D_{\rm tests}\) tests including the digit choices,
+\[
+ \Pr\left(\text{some test differs from its expectation by }
+                         >\eta m\right)
+                 \le\frac{3D_{\rm tests}}{\eta^2m}.           \tag{33}
+\]
+
+Thus, for any fixed \(\eta>0\) and all sufficiently large \(m\), there is a single choice of the lifts making every test accurate within \(\eta m\).
+
+This is also a finite deterministic prescription: search the lift vectors, or use conditional expectations on the sum of squared deviations. The latter objective has only local dependencies once the fixed convolutions are computed.
+
+There is one order-of-choices detail:
+
+* The residue-setting constant term of \(H\) should be fixed before choosing the lifts.
+* All other high terms of \(H\) should have coefficients divisible by \(d^2\).
+
+The latter terms then make only integer contributions to the upper fractional parts under discussion. Their number, sizes and offsets need not be known at the lift-selection stage.
+
+---
+
+# 2. Does the interior argument now work for every sufficiently large base?
+
+Yes, with the lifted-column lemma, the same simplex argument appears to work. One no longer needs to restrict adjacent differences to units.
+
+In particular, Fact 2 from the previous answer is valid for **every integer \(p\ge3\)** if the required difference distribution is uniform on all nonzero residues. Its proof only uses the fact that, with \(a\) fixed, the differences \(a-r\) as \(r\ne a\) run through the nonzero residues.
+
+The only multiplication needed in converting square states to column states in (23) is by a unit.
+
+## 2.1. Modified target marginals
+
+Replace (10) by
+\[
+ \begin{split}
+       \bar A_0&=\frac5b-3u_0,\\
+       \bar A_c&=\frac12\left(\frac5b-3u_c\right)
+                                  \qquad (1\le c<p).
+ \end{split}                                                   \tag{34}
+\]
+By (30) the endpoint digits have equal required contributions from the square, so the prescribed split of the residue zero is again half and half.
+
+From (29),
+\[
+            \bar A_0=\frac2p+O(p^{-2}),\qquad
+            \bar A_c=\frac1p+O(p^{-2})\quad(c\ne0),            \tag{35}
+\]
+with absolute constants.
+
+Choose \(t_1=0.15,\ z=0.27\), or sufficiently small perturbations of these values to avoid macro exponent coincidences. Define \(A_*\) and \(A'\) exactly as in (11)–(12), using (34).
+
+Then, uniformly in the factorization of \(p\),
+\[
+ \begin{array}{ll}
+ (A_*)_0=(1.17647\ldots+O(p^{-1}))/p,&
+ (A_*)_c=(1+O(p^{-1}))/p,\\[2mm]
+ A'_0=(8.0392\ldots+O(p^{-1}))/p,&
+ A'_c=(1+O(p^{-1}))/p
+ \end{array}                                                   \tag{36}
+\]
+for \(c\ne0\).
+
+In particular all entries satisfy
+\[
+                             v_c>\frac{1}{2(p-1)}
+\]
+for all sufficiently large \(p\), with a margin of order \(1/p\).
+
+One can take, for example, \(p\ge 1000\) in these checks using (29), without attempting to optimize the threshold.
+
+The full-rank argument is unchanged. It is important that the cube's *limiting* distribution in (31) is independent of the chosen square marginal, since all the state vectors have the same adjacent-difference distribution.
+
+## 2.2. From approximate column statistics to an affine map
+
+For fixed \(b\), choose the nominal interior marginals and the simplex of intermediate marginals. Fix a small neighborhood of the nominal offsets on which the macro order is fixed.
+
+Use the state construction, then (33), with \(m\) sufficiently large. In that neighborhood the limiting, normalized, actual count map is affine and arbitrarily close to the ideal affine map of Section 2.1.
+
+Here it is enough to have uniform closeness in value; one can avoid separately estimating the derivatives:
+
+* Let \(F\) be the invertible ideal affine map in \(p\) independent count coordinates.
+* Let \(F_m\) be the actual normalized limiting map.
+* Take a small closed box \(\mathcal B\) about the solution \(t^0\) of \(F(t^0)=y\), inside the fixed-order region.
+* If
+  \[
+          \sup_{t\in\mathcal B}
+          \left\|F_{\rm lin}^{-1}(F_m(t)-F(t))\right\|_\infty
+                    < \operatorname{radius}(\mathcal B),
+  \]
+  then
+  \[
+                t\longmapsto t^0-
+                     F_{\rm lin}^{-1}(F_m(t)-F(t))
+  \]
+  maps the box into its interior.
+
+The fixed-point theorem gives a solution, and the strict inequality gives the same conclusion for nearby targets. Since \(F_m\) is affine, this also proves that it has full rank.
+
+The remaining steps are rounding and the lattice repairs. Section 4 below gives an isolation certificate that also works with the new denominator.
+
+## 2.3. What about restricting to unit differences when \(\gcd(p,6)=1\)?
+
+This is another possible route. There is a caveat: Fact 2 does **not** transfer verbatim with its old simplex of allowable marginals.
+
+Here is a useful substitute.
+
+Let \(\mathcal U\) be the group of units modulo \(p\), and let \(W\) denote convolution by the uniform measure on \(\mathcal U\). A sufficient condition on a marginal \(v\) for obtaining uniform unit differences is
+\[
+                           v=\frac{w+Ww}{2}                   \tag{37}
+\]
+for some probability vector \(w\).
+
+To prove this, for each center \(a\) make the alternating cyclic string
+\[
+                 a,\ a+u_1,\ a,\ a+u_2,\ \ldots,\ a,\ a+u_{\varphi(p)},
+\]
+where the \(u_i\)'s enumerate the units. Its differences are uniform on the units and its marginal is
+\[
+                           \tfrac12(\delta_a+W\delta_a).
+\]
+Mix these strings with weights \(w_a\).
+
+For \(\gcd(p,6)=1\), every nontrivial eigenvalue \(\lambda\) of \(W\) satisfies \(\lambda\ge-1/4\). This follows from the usual Ramanujan-sum formula, since the least prime divisor is at least 5. Thus \(I+W\) is invertible.
+
+In the unit-difference proposal the cube distribution would be
+\[
+ u_c=\begin{cases}
+   1/p,&c=0,p\text{ or }c\text{ is a nonunit modulo }p,\\
+   (1-1/\varphi(p))/p,&c\text{ is a unit}.
+ \end{cases}
+\]
+
+The target marginals constructed from it are linear combinations of \(\mathbf1,\delta_0,W\delta_0\). For sufficiently large \(p\) they admit strictly positive preimages \(w\) in (37). One way of checking positivity is to use
+\[
+  (I+W)^{-1}\delta_0=\delta_0-(I+W)^{-1}W\delta_0,\qquad
+  \|(I+W)^{-1}W\delta_0\|_\infty
+                           \le\frac{4}{3\sqrt{\varphi(p)}}.
+\]
+The coefficient of the concentrated \(\delta_0\) part of each desired marginal is positive, its size is \(O(1/p)\), and the constant part has a positive lower bound of order \(1/p\). The residual error is \(o(1/p)\). Strict positivity permits an open simplex of intermediate marginals.
+
+So I think the unit-only route also works for sufficiently large \(p\) coprime to 6. But it is unnecessary if the lifted-column lemma is used, and it does not address the factors 2 and 3.
+
+---
+
+# 3. The adjustments needed for the repair lattice in arbitrary bases
+
+The vectors (16)–(18) themselves do not require primality.
+
+We do, however, need a minor modification of the high monomial coefficients, because they should now be divisible by \(d^2\), not merely by \(p^2\).
+
+Choose a positive integer \(L_0\) satisfying
+\[
+                         d^2\mid L_0,\qquad
+                         L_0\equiv p^2\pmod {b^2}.             \tag{38}
+\]
+
+Such an integer exists by \(\gcd(d,b)=1\). An explicit choice is
+\[
+                 L_0=d^2 [p^2(d^2)^{-1}]_{b^2},
+\]
+with the least positive representative in the brackets.
+
+Then
+\[
+                  X=L_0^3\equiv p^6
+                         \equiv1+(b-6)b\pmod {b^2}.
+\]
+In particular, its low two digits are exactly the same as those used in the previous collision calculation.
+
+Use the coefficients \(L_0,L_0,L_0,L_0a\) at the four high monomials forming a collision. Choose \(h\) a multiple of \(P\) such that \(b^h>6X\), and let
+\[
+                    a=\left\lceil\frac{c b^h}{6X}\right\rceil.
+\]
+The collision calculation is identical, with \(6X a\) in place of \(6p^6a\).
+
+The available changes are therefore still
+\[
+ \begin{split}
+ d_c&=e_{c+1}-e_c-e_1+e_0 && (1\le c<p),\\
+ d_p&=2e_0-e_p-e_1+e_{b-5}-e_{b-6}.
+ \end{split}                                                   \tag{39}
+\]
+
+The residue-setting step deserves mention for even \(p\). In the new construction \(R\equiv0\bmod p\), since \(B\equiv1\bmod d^3\), and all high terms of \(H\) except its constant term vanish modulo \(p\).
+
+For each feasible \(k\), choose a solution \(r\) of
+\[
+                        r^2+r^3\equiv t_k\pmod p
+\]
+and set
+\[
+                        H_{\rm const}\equiv r-C\pmod p.       \tag{40}
+\]
+The lifts (24) and subsequent movements of the high terms leave (40) unchanged.
+
+There are finitely many such residue choices for each fixed base.
+
+**My conclusion from Sections 1–3, conditional only on the construction details being correct, is that the rational-gap method extends to every sufficiently large base, not just to \(b-1\) prime.** In particular there is no need for an orbit identity asserting that every nonunit numerator separately gives near-uniform digits. The lifts average the different short orbits.
+
+This is the main new mathematical point of this answer.
+
+---
+
+# 4. An explicit isolation certificate
+
+I agree that the previous isolation lemma was too informal for implementation. In particular, a phrase like “well separated” needs both a numerical bound and a statement of what is being separated.
+
+Here is a deliberately conservative version.
+
+## 4.1. A digit-site bound
+
+First consider a rational expansion
+\[
+                             U=\sum_t A_t b^t
+\]
+of a positive integer, with
+\[
+                   A_t\in D^{-1}\mathbb Z,\quad
+                   |A_t|\le A,\quad
+                   \gcd(b,D)=1.
+\]
+
+Combine all terms at identical exponents and discard zero coefficients.
+
+Suppose distinct sites are separated by at least \(W\), where
+\[
+                      \boxed{\quad b^{W-2}>4D(A+1).\quad}      \tag{41}
+\]
+
+At a cut at or above a site \(t\), the contribution from all sites strictly below \(t\), measured in units of \(b^t\), has absolute value at most
+\[
+                        \frac{A b^{-W}}{1-b^{-W}}<
+                                    \frac1{2D}.
+\]
+Moreover its sign, if nonzero, is the sign of the nearest lower site's coefficient.
+
+After division by a further \(b^r\), the bound becomes \(<1/(2Db^r)\).
+
+The rest of the expansion, at that cut, has denominator dividing \(Db^r\). Thus whenever a digit threshold is not hit exactly, the lower sites cannot move it across the threshold. At an exact hit the sign of the nearest lower site settles which side is attained.
+
+This gives the following precise local principle.
+
+**Site translation principle.** Suppose that a nonzero integer site \(A_tb^t\) is moved by a multiple of a period \(P\) with \(b^P\equiv1\bmod D\). Suppose throughout:
+
+1. all distinct sites obey (41);
+2. their order is unchanged;
+3. there is a lower site, and the nearest lower site's coefficient has the same sign as \(A_t\);
+4. the moving site's coefficient is unchanged.
+
+Then the digit counts of the integer are unchanged, provided the leading length is unchanged.
+
+To see this, compare the periodic strings on the two sides of the site. An integer coefficient contributes nothing to the nonintegral upper background below the site. If that background is nonzero, it is the same periodic digit string on the two sides. If it is zero, the equal-sign hypothesis gives the same constant background on the two sides. The finite pattern generated by the coefficient is translated by a whole number of periods. The digits near the next higher site are unchanged by the lower-tail bound.
+
+The same proof applies to a set of simultaneously moving sites in a fixed order when their individual sign hypotheses hold. One can also move them one at a time in an order preserving the separations.
+
+This formulation makes the purpose of the guard explicit: it supplies the sign condition, not merely a lower bound on distances.
+
+## 4.2. Data for the certificate
+
+Suppose there are \(n_s\) switches. For switch \(\nu\) use offsets
+\[
+                 s_\nu,\quad u_\nu,\quad v_\nu,\quad w_\nu,
+ \qquad       u_\nu+v_\nu+w_\nu=3s_\nu-h,
+\]
+and introduce the two sites
+\[
+                   s_\nu-Z_\nu,\qquad s_\nu+\eta_\nu,
+                       \qquad \eta_\nu\in\{0,P\}.             \tag{42}
+\]
+
+Use the coefficients specified in Section 3, or \(L_0=p^2\) for the original prime construction.
+
+Also include a constant term \(H_{\rm const}\) and a leading monomial \(A_{\rm top}b^T\) in \(H\), with \(d^2\mid A_{\rm top}\).
+
+The certificate below is independent of the number of macro digits \(V\) once \(V\) is sufficiently large.
+
+### Bound on the coefficients
+
+Form the sum of absolute values of the coefficients of the *unexpanded* symbolic root,
+\[
+ \mathcal A=
+     1+\frac4d+\sum_i|C_i|+\sum_{ij}|D_{ij}|
+              +|H_{\rm const}|+|A_{\rm top}|
+              +\sum_\nu L_0(4+a_\nu).
+                                                               \tag{43}
+\]
+The added 1 and the harmless extra \(L_0\) per switch make this a convenient overestimate.
+
+Before merging a designed collision, every coefficient in either expanded power has magnitude at most \(\mathcal A^3\). This follows from the triangle inequality applied to the symbolic polynomial product, including all multiplicities.
+
+Set
+\[
+ \begin{split}
+        D&=d^3,\\
+        A&= 2\mathcal A^3 b^{h+3P},\\
+        W&=\text{the least positive multiple of }P
+                  \text{ such that } b^{W-2}>4D(A+1).
+ \end{split}                                                   \tag{44}
+\]
+
+The factor \(b^{h+3P}\) allows us to treat the whole designed collision, aligned or separated, as one coefficient at its lower exponent.
+
+For a practical implementation \(W\) will often be much too conservative. It has the advantage that it can be computed before choosing any high offsets.
+
+## 4.3. The finite inequalities
+
+Here is one sufficient list. None of the constants in it have been optimized.
+
+**I. Guards.** Set
+\[
+           Z_1=10(W+h+P),\qquad
+           Z_\nu=10(W+h+P)\,8^{\nu-1}.
+                                                               \tag{45}
+\]
+The \(Z_\nu\) can all be rounded upward to multiples of \(P\) if necessary. Let \(Z_{\max}\) be the largest one.
+
+A less wasteful alternative is to search for guard distances for which all distinct sums of up to three guards are separated by more than \(2W+6P+h\). This is a finite check and (45) is simply an easy way to guarantee it.
+
+**II. Unguarded center separation.** Form the multiset of formal center labels
+\[
+                       0,\quad T,\quad
+                       s_\nu,u_\nu,v_\nu,w_\nu
+                               \quad(1\le\nu\le n_s).
+\]
+
+List all distinct formal multisets of at most three positive center labels, allowing repetitions. Include the empty multiset. For a multiset \(E\), let \(\sigma(E)\) be its sum.
+
+Require
+\[
+ |\sigma(E)-\sigma(F)|>
+              10(Z_{\max}+W+h+3P)                             \tag{46}
+\]
+for every pair \(E\ne F\), except the prescribed pairs
+\[
+                       \{s_\nu,s_\nu,s_\nu\},
+                       \quad \{u_\nu,v_\nu,w_\nu\}.            \tag{47}
+\]
+
+All the positive center offsets themselves must be multiples of \(P\); take \(h\) a multiple of \(P\) also.
+
+The designed pairs in (47) have difference exactly \(h\).
+
+**III. Positivity and leading separation.** Require
+\[
+ \min_\nu(s_\nu,u_\nu,v_\nu,w_\nu)>4Z_{\max}+4W,
+ \qquad
+ T>4\max_\nu(s_\nu,u_\nu,v_\nu,w_\nu)+10(Z_{\max}+W+h).
+                                                               \tag{48}
+\]
+
+**IV. Macro separation.** Form the list of distinct macro exponents
+\[
+              aV+\sum_j n_jx_j,\qquad
+                0\le a\le3(m+1),\quad
+                n_j\ge0,\quad \sum n_j\le3.
+\]
+It is enough to include the forms actually present in the expansions, but including all such forms is a simple safe choice.
+
+Combine identical formal forms. Require that the difference of any two numerically distinct remaining exponents be greater than
+\[
+                                  4T+10W.                     \tag{49}
+\]
+
+If you work in a neighborhood of the offsets, require (49) throughout that neighborhood.
+
+These are all finite machine-checkable inequalities. The coefficient data occur only in (43)–(44), and the required macro separation is explicit.
+
+## 4.4. Why the certificate suffices
+
+Expand the square and the cube. Group the sites first by macro exponent and then by their multiset of unguarded centers.
+
+Within one group, the actual high exponent is
+\[
+                    \sigma(E)-\sum_\nu l_\nu Z_\nu
+                             +\sum_\nu r_\nu\eta_\nu,          \tag{50}
+\]
+where the nonnegative integers \(l_\nu,r_\nu\) count the lower and movable copies of a given switch label in the multiset, and their total is at most three.
+
+For any fixed choices of the \(l_\nu\), the \(r_\nu\)'s are determined by the label multiplicities.
+
+Now:
+
+* Distinct unguarded center multisets are separated by (46), despite all possible guard and switch displacements.
+* Within one multiset, distinct lower-copy selections are separated by (45), despite all switch displacements.
+* The order of all these sites is consequently independent of the switch settings.
+* A multiset involving at least one positive high label has an integer coefficient, since at least one root coefficient is divisible by \(d^2\). The worst remaining rational denominator is that of \(R^2\) in the cube.
+* For a fixed multiset and macro exponent, the coefficients of all its lower-copy selections have the same sign. More precisely, the common coefficient is multiplied by positive binomial coefficients when expanding
+  \[
+           \prod_\nu(b^{s_\nu-Z_\nu}+b^{s_\nu+\eta_\nu})^{j_\nu}.
+  \]
+  This remains true after combining terms with coincident macro exponents, because these binomial factors can be taken outside the common coefficient.
+* The bottom site of each such group uses only lower copies of the movable labels. It is fixed.
+* Every moving site therefore has a nearest lower site of the same sign in its group.
+
+The only exception to the regular ordering is the designed collision.
+
+For that collision the uppermost copy of the \(s_\nu^3\) group and the \(u_\nu v_\nu w_\nu\) group are treated together as the coefficient
+\[
+             6X a_\nu+Xb^{h+3\eta_\nu}                       \tag{51}
+\]
+at exponent
+\[
+                       3(m+1)V+3s_\nu-h.
+\]
+All its neighboring guard groups are separated by the above inequalities.
+
+This coefficient and the terms immediately below it have positive sign. They lie in the highest macro band, where the upper background is integral, and all terms of that macro exponent are from the cube of the positive leading coefficient polynomial. Thus the background there is zero, with no borrowing from a negative lower group.
+
+The count difference between the two versions of (51), padded to the same length, is exactly (39). The rest of the groups obey the site translation principle. Condition (49) separates this entire argument from sites at other macro exponents.
+
+This proves the desired switch independence under the displayed certificate.
+
+## 4.5. Are offsets satisfying these inequalities guaranteed to exist?
+
+Yes, although their sizes are unpleasant.
+
+After eliminating
+\[
+                       w_\nu=3s_\nu-h-u_\nu-v_\nu
+\]
+the forbidden differences in (46) are nonconstant affine linear forms, except for the specified pairs.
+
+Here one should check that there are no extra identically constant relations after elimination. A relation among two sums of at most three positive center labels has coefficient \(\ell^1\)-norm at most six. A nonzero combination of the independent homogeneous relations
+\[
+                        3s_\nu-u_\nu-v_\nu-w_\nu=0
+\]
+requires norm at least six in each involved switch, because the label sets are disjoint. Thus the only possible such identities are the individual, prescribed relations and their negatives.
+
+There is an open cone of positive real choices of \(s_\nu,u_\nu,v_\nu\) with \(3s_\nu>u_\nu+v_\nu\). Remove the finitely many forbidden homogeneous hyperplanes from it. Choose a rational point left over, dilate by a sufficiently large common multiple of \(P\), determine each \(w_\nu\) by the exact affine relation, and then choose \(T\) sufficiently large.
+
+This supplies a terminating search algorithm; one need not enumerate all offset tuples in increasing order without a proof of termination.
+
+## 4.6. Interpreting your failed \(c=3\) experiment
+
+I would **not** regard that experiment as evidence that a lower copy can never protect a carry through a run of \(p\)'s.
+
+But neither can I diagnose the exact failure from the separations alone.
+
+The test with separation 40 and \(Z=150\) does not verify the certificate above. In particular:
+
+* a switch displacement is 49, with possible relative displacements up to 147 in a cube;
+* two different groups can be separated in both endpoint configurations but change order between those configurations;
+* a nearest-lower site in the full rational expansion need not be the lower copy of the same group merely because all positive high sums are separated;
+* separation of the high offsets has to be supplemented by separation from the nonzero macro offsets of the other terms in the background.
+
+The failed difference having square part zero is consistent with a defect in the cubic site isolation, but does not identify which of those possibilities occurred.
+
+For the saved failing configuration, the most informative diagnostic would be:
+
+1. Expand its cube symbolically into macro and high exponents.
+2. Multiply coefficients by \(d^3\) to store them as integers.
+3. Combine identical sites in both switch configurations.
+4. Match the formal groups between the configurations.
+5. For every moving site outside (51), record its immediate lower neighbor, the signs of both coefficients, the two distances to neighbors, and whether the order of its neighbors changes.
+
+A violation of the equal-sign or order conditions is an actual explanation to investigate. Conversely, a failure satisfying (41) and all the order and sign conditions would refute the site translation argument itself.
+
+---
+
+# 5. A fully specified, but very large, base-32 construction
+
+Here I specialize to the original prime case. We can use the smaller period \(P=31^2=961\), the original denominator \(d=31\), and no random lifts.
+
+The following is one prescription for the state vectors. I use a slightly perturbed collection of nominal offsets to make the macro-order test unambiguous.
+
+## 5.1. Nominal offsets
+
+Take \(q=32\). For \(j=0,\ldots,31\), put
+\[
+ \begin{split}
+ r_j&=109[j^2]_{37}+[j^3]_{37},\\
+ t_{j+1}^0&=\frac3{20}+\frac{3j}{775}+\frac{r_j}{10^8}.
+ \end{split}                                                   \tag{52}
+\]
+Set \(z=t_{32}^0\).
+
+These offsets are increasing,
+\[
+                 t_1^0=0.15,\qquad 0.27\le z<0.27004.
+\]
+The consecutive differences are between \(0.00383\) and \(0.00392\).
+
+The useful separation property of (52) is that all distinct formal sums of up to three of the offsets have distinct values, and their separation is at least \(10^{-8}\).
+
+Here is the check:
+
+* For two sums with different numbers of summands, the separation in the unperturbed arithmetic progression is at least a quarter of a step, whenever the respective ranges overlap. Indeed
+  \[
+                         \frac{3/20}{3/775}=38.75.
+  \]
+  The perturbations are too small to cancel this.
+* For equal numbers of summands, different sums of the indices \(j\) also give separation larger than the perturbations.
+* If the sums of the indices agree and the perturbations agree, then the sums of their squares and their cubes agree modulo 37. There is no carry between the two components of the \(r_j\)'s in sums of at most three terms, since \(3\cdot36<109\). Newton's identities modulo 37 recover the multiset of up to three indices from these power sums and its cardinality.
+
+The total of three offsets is less than one, so adjoining the integer column exponents does not cause an additional coincidence.
+
+An explicit fixed-order neighborhood is
+\[
+      \mathcal B=\left\{t:\ |t_j-t_j^0|\le 5\cdot10^{-10}
+                          \quad(1\le j\le31)\right\},          \tag{53}
+\]
+with \(z\) held fixed. This choice is very conservative.
+
+## 5.2. The marginals
+
+For \(b=32,p=31\), put
+\[
+ \begin{split}
+ Q&=\frac5{32}-\frac3{31},\\
+ \bar A_0&=Q,\qquad
+ \bar A_c=\frac{1-Q}{30}\quad(1\le c\le30),\\
+ (A_*)_0&=\frac{Q}{1.7},\qquad
+ (A_*)_c=\frac{1-(A_*)_0}{30}\quad(1\le c\le30).
+ \end{split}
+\]
+Define
+\[
+ A'=\frac{\bar A-(1+t_1^0-z)A_*}{z-t_1^0},
+ \qquad
+ w_j=\frac{t_{j+1}^0-t_j^0}{z-t_1^0},\quad1\le j\le31.
+\]
+Let \(w\) be the 31-coordinate vector with entries \(w_1,\ldots,w_{31}\), in that order, indexed by the digits \(0,\ldots,30\).
+
+An explicit choice of the intermediate simplex is
+\[
+                    \boxed{\quad A_j=A'
+                              +\frac1{10}(e_{j-1}-w),
+                                  \quad 1\le j\le31.\quad}     \tag{54}
+\]
+
+It has weighted barycenter \(A'\) and is affinely independent. In particular
+\[
+                         A_j-A_{j'}=\frac1{10}(e_{j-1}-e_{j'-1}).
+\]
+
+The smallest ordinary nonzero entry of \(A'\) is greater than \(0.025\); the subtracted part in (54) is less than \(0.0034\). Thus all these marginals have entries strictly greater than \(1/60\), as required. The same is true of \(A_*\).
+
+All these definitions can be evaluated in rational arithmetic.
+
+## 5.3. Explicit state strings
+
+The following specifies the state vectors without printing them.
+
+For a probability vector \(v\) among the \(A_j,A_*\), define
+\[
+                 \lambda_a(v)=
+                   \frac{v_a-1/60}{1/2-1/60}
+                   =\frac{60v_a-1}{29}
+                    \qquad(0\le a\le30).
+\]
+These are nonnegative and sum to one.
+
+Take \(m\) a multiple of 60, and put \(M_0=m/60\).
+
+Choose the integer counts \(n_a(v)\) by the largest-remainder rule:
+\[
+ n_a(v)=\lfloor M_0\lambda_a(v)\rfloor
+\]
+initially, then assign the remaining units to the largest fractional parts, breaking ties by increasing \(a\).
+
+For each \(a\), form the 60-symbol word
+\[
+                  W_a=(a,0,a,1,\ldots,a,30)
+\]
+where the pair \((a,a)\) is omitted; equivalently concatenate \((a,r)\) for \(r=0,\ldots,30,\ r\ne a\), in increasing order of \(r\).
+
+The raw square state string for \(v\) is
+\[
+                 {\cal W}(v)=
+                   W_0^{n_0(v)}W_1^{n_1(v)}\cdots W_{30}^{n_{30}(v)}.
+                                                               \tag{55}
+\]
+
+Use these 33 states, indexed by \(l=0,\ldots,32\):
+\[
+ \begin{split}
+                  A^{(0)}&=A_*,\\
+                  A^{(l)}&=A_l\quad(1\le l\le31),\\
+                  A^{(32)}&=A_*.
+ \end{split}
+\]
+
+Let \(a_i^{(l)}\) be the \(i\)-th symbol of (55) for \(A^{(l)}\), starting with \(i=0\). Set
+\[
+                         c_i^{(l)}=[16a_i^{(l)}]_{31},         \tag{56}
+\]
+because \(16=2^{-1}\pmod {31}\).
+
+Correct the final column of each \(c^{(l)}\) so that
+\[
+                           \sum_{i=0}^{m-1}c_i^{(l)}
+                                       \equiv0\pmod {31}.
+\]
+This changes at most one entry of each vector.
+
+These are explicit state vectors satisfying both Fact 1 and Fact 2, with bounded statistical errors.
+
+## 5.4. Coefficients realizing the states
+
+For \(j=1,\ldots,32\), define residues
+\[
+          d_{ij}=
+             \left[\sum_{r=0}^{i}
+                     (c_r^{(j)}-c_r^{(j-1)})\right]_{31}.
+                                                               \tag{57}
+\]
+In particular \(d_{m-1,j}=0\). Set \(d_{-1,j}=0\).
+
+Take, for example, \(K_0=10^6\), and choose
+\[
+ \begin{split}
+         D_{ij}&=-31K_0+d_{ij},\\
+         C_i&=31K_0+
+                 \left[c_i^{(0)}-\sum_{j=1}^{32}d_{i-1,j}
+                  \right]_{31}.
+ \end{split}                                                   \tag{58}
+\]
+
+Notice that the final-column \(D_{m-1,j}\)'s are negative multiples of 31, not zero. Keeping them negative helps the sign argument, and does not affect the residue calculations.
+
+For the initial state, allow an incoming outside column with coefficients zero, rather than using the formula for an actual \(D_{-1,j}\).
+
+Equations (57)–(58) give
+\[
+ \begin{split}
+ c_i(0+)&\equiv C_i+\sum_jD_{i-1,j}
+                                      \equiv c_i^{(0)},\\
+ c_i(x_j+)-c_i(x_j-)&\equiv D_{ij}-D_{i-1,j}
+                              \equiv c_i^{(j)}-c_i^{(j-1)}
+                              \pmod {31}.
+ \end{split}
+\]
+This verifies the full set of states simultaneously.
+
+The representatives in (58) have ample magnitude for the sign calculation: in the bulk the \(C^2\) terms at zero and two-offset sites are positive products, and at one-offset sites negative products of size at least \((31K_0-30)^2\) each. The competing linear terms from \(2RC\) are of order \(K_0\), with bounded multiplicities per site. Where \(H\) contributes to those bulk sites, its contributions have the same signs as the corresponding products.
+
+## 5.5. An explicit sufficient \(m\), not a practical one
+
+For these choices a conservative sufficient value is
+\[
+                              \boxed{m=6\cdot10^{16}.}         \tag{59}
+\]
+
+I am **not** claiming that this is close to minimal. The purpose of (59) is to make the continuous-to-discrete rank argument numerical, rather than merely existential.
+
+Here are the estimates behind it.
+
+For each state:
+
+* The largest-remainder rounding in (55) gives an \(\ell^1\) error of at most \(31\cdot60/m\) in the square marginal.
+* The cyclic adjacent differences within each \(W_a\) are exactly uniform on the nonzero residues. Concatenating the repeated blocks loses at most 31 joins, plus the effect of the final corrected symbol and the discarded end columns.
+* In each band one can discard the first and last five columns to avoid the boundary terms from \(R^2,R^3\) and their translates.
+
+The distributions (1) in the cube are exact in the remaining good columns. The normalized count map, per unit \(mV\), therefore differs in each coordinate from its ideal affine map by less than
+\[
+                                 \frac{10^4}{m}.              \tag{60}
+\]
+This includes the discrepancy between the target lengths \(5mV\) and \(5(m+1)V\).
+
+For the ideal affine map, an upper bound of 400 for the relevant inverse operator norm suffices. To see the scale of this bound:
+
+* The separate count of digit 0 varies as \(2(1-t_1)(A_*)_0\) plus its constant cube contribution. Its derivative in \(t_1\) has magnitude greater than \(0.069\).
+* After recovering the change in \(t_1\), the variations in the internal interval widths are recovered from (54) by division by \(2/10\).
+* Recovering a breakpoint from the interval widths sums at most 31 entries. When the two endpoint counts are combined for the zero residue, the marginal errors have total absolute value at most 32 times the individual count error.
+
+For example, writing the breakpoint changes as \(\delta t_j\), and the width changes as \(\delta l_j=\delta t_{j+1}-\delta t_j\) with \(\delta t_{32}=0\), the square marginal change before the factor 2 is
+\[
+ \delta t_1(A_*-A')+
+                \frac1{10}\big(\delta l+w\delta t_1\big).
+\]
+The \(\ell^1\) norm of \(A_*-A'\) is less than \(0.42\), which makes the bound 400 generous.
+
+In particular
+\[
+                     400\frac{10^4}{6\cdot10^{16}}
+                       < 5\cdot10^{-10}.
+\]
+The box argument of Section 2.2 proves that the actual limiting map covers the target in the neighborhood (53).
+
+This derivation is a **sufficient bound**, not an experimental estimate. There is no reason for the rank to fail at vastly smaller \(m\).
+
+## 5.6. Obtaining the affine map by finite differences
+
+Once the integer coefficients, the high polynomial and its reference switch configuration are fixed, do the following.
+
+Choose \(V\) a sufficiently large multiple of 961.
+
+Use the rounded reference point
+\[
+                x_j^0=961\,\operatorname{round}(Vt_j^0/961)
+                                       \qquad(1\le j\le32).
+\]
+Fix \(x_{32}\) at this rounded value.
+
+For \(j=1,\ldots,31\) evaluate
+\[
+          \Delta_j=N(V,x^0+961e_j)-N(V,x^0).                  \tag{61}
+\]
+
+To ensure that these are valid differences, enumerate the sorted macro exponent forms before and after the displacement. It is enough that:
+
+* their formal order is unchanged;
+* all neighboring distinct macro exponents satisfy (49);
+* the lengths are unchanged.
+
+Equivalently, for a prescribed large \(V\), the margin from (52) gives a simple sufficient step bound: a displacement of one parameter by 961 changes a macro difference by at most \(3\cdot961\). Thus a pre-step minimum gap greater than \(4T+10W+3\cdot961\) is sufficient for (61).
+
+More generally, for displacements in multiple parameters the change in a difference is at most \(6\max_j|\delta x_j|\).
+
+Under these conditions the exact affine equation is
+\[
+                N(V,x)=N(V,x^0)+
+                            \sum_{j=1}^{31}
+                             \Delta_j\frac{x_j-x_j^0}{961}.    \tag{62}
+\]
+
+Delete the final count coordinate, solve the resulting \(31\)-by-\(31\) rational linear system with right side \(k\mathbf1-N(V,x^0)\), and round the 31 solutions \((x_j-x_j^0)/961\) to nearest integers.
+
+Before using the result, check the macro order and the length again. For sufficiently large \(V\) the existence proof ensures the solution is in the same order region.
+
+You can test whether a particular smaller \(m\) works by doing exactly this rank and feasibility test on the limiting gap map instead, *before* any switch allocation. An observed nonsingular matrix alone is not enough; the inverse image of the target must also lie in the correct macro-order chamber.
+
+## 5.7. Computing counts without constructing the many-digit integers
+
+At the scale of (59) the integer \(b^V\) should never be materialized.
+
+There is an exact symbolic counting algorithm using the digit-site bound.
+
+At a cut at position \(i\), the digit is
+\[
+                   \left\lfloor\frac{U}{b^i}\right\rfloor
+                                            \pmod b.          \tag{63}
+\]
+
+Suppose a macro gap starts at \(t\), after all its fixed high-offset sites are accounted for. Put
+\[
+                        A_i=\sum_{v\ge i} A_v b^{v-i}.
+\]
+Compute \(A_i\) modulo \(b\) using arithmetic with denominator \(d^3\); modular exponentiation suffices. When the distance to the last lower site is at least \(W\), the digit is obtained by
+\[
+             \lfloor A_i\rfloor\bmod b
+\]
+unless \(A_i\) is an integer and the lower sign is negative, in which case subtract one before reducing modulo \(b\).
+
+The digit repeats with period \(P\) through the straight part of the gap. Compute one period, multiply its count vector by the number of complete periods, and count the finite ends separately using (63) and the lower-tail bound. At a site one can compute a window of \(W\) digits using the finitely many coefficients in the window; a sufficiently distant nonzero lower tail is needed only for its sign when a threshold is hit exactly.
+
+The result is exact, with cost independent of the number of complete periods in the gap.
+
+This does not by itself make the very large number of columns in (59) computationally feasible, but it removes the dependence on the astronomical leading offsets and \(V\) once a manageable column construction has been found.
+
+---
+
+# 6. The rounding bound, switch budget, leading and constant terms for base 32
+
+## 6.1. A noncircular bound for \(B_*\)
+
+For \(q=32\), the number of possible distinct macro forms for power \(e\) is at most
+\[
+                 K_e=(e(m+1)+1)\binom{32+e}{e}.
+\]
+
+Rounding each \(x_j\) by at most \(961/2\) changes the position of any macro endpoint by at most \(e\cdot961/2\). The finite patterns at that endpoint do not change, and the adjacent periodic strings can gain or lose at most the displacement, for each digit count.
+
+Thus a safe bound is
+\[
+ \begin{split}
+ B_*&=\left\lceil961(2K_2+3K_3)\right\rceil\\
+     &\le 10^8m\qquad(m\ge100).
+ \end{split}                                                   \tag{64}
+\]
+
+The extra factor relative to nearest rounding allows room for the fixed rounding of \(x_{32}\) if it has not already been incorporated into the affine intercept.
+
+In particular, at (59), \(B_*\le6\cdot10^{24}\).
+
+This is where one should distinguish the **worst-case budget** from the actual residual. After computing the actual finite-difference matrix, a dramatically better certified bound is
+\[
+                         B_{\rm actual}
+                      =\left\lceil\frac12
+                              \max_c\sum_j|\Delta_{j,c}|
+                        \right\rceil,                         \tag{65}
+\]
+provided the matrix is known to be valid independently of the switch settings that have not yet been allocated. To avoid circularity in such an improvement one may separately bound the contribution of the finitely many exceptional columns. Equation (64) avoids that issue entirely.
+
+## 6.2. Computing the integer repair coefficients
+
+There is no need to enumerate all vectors in the box in (15).
+
+For a desired correction \(v=k\mathbf1-N\), set
+\[
+                 a_p=-\frac1p\sum_{c=0}^p c v_c,\qquad
+                 v'=v-a_p d_p.
+\]
+Then for \(1\le i<p\) put
+\[
+                       a_i=\sum_{c=i+1}^p v'_c.               \tag{66}
+\]
+One has the exact identity
+\[
+                              v=\sum_{i=1}^p a_i d_i .
+\]
+
+For \(p=31\),
+\[
+                 |a_p|\le16 B_*,\qquad
+                 |a_i|\le 31B_*+2|a_p|.
+\]
+It is therefore safe to choose
+\[
+                              J=100B_* .                     \tag{67}
+\]
+
+Allocate \(2J\) switches for each of the 31 types, half initially aligned, half initially separated. Use the isolation certificate of Section 4 to choose their offsets. In (43)–(44) the reference root coefficients are now completely specified apart from the leading term, which is specified next.
+
+This is an explicit switch budget; it is also absurdly large as a practical bound. At (59) the total number of switches allowed by (64)–(67) exceeds \(10^{28}\).
+
+## 6.3. A particularly simple leading and constant term
+
+For base 32 we only need residue zero, since \(b\) is even. Set
+\[
+                       H_{\rm const}=[-C]_{31}.               \tag{68}
+\]
+In fact (57)–(58) and the condition on the sums of the states imply that the residue of \(C\) can be computed without evaluating \(B\), by replacing all powers of 32 by 1 modulo 31.
+
+Use the leading monomial
+\[
+                              961\cdot32^T.                   \tag{69}
+\]
+
+Choose \(T\) to be a multiple of 961, sufficiently large for (46), (48), and satisfying
+\[
+                              T\equiv30\pmod {32}.            \tag{70}
+\]
+The last two congruences are compatible since \(961\equiv1\bmod32\).
+
+The other terms of \(H\) are so much smaller than this leading monomial that
+\[
+ \begin{split}
+          \lfloor2\log_{32}(H+1/31)\rfloor&=2T+3,\\
+          \lfloor3\log_{32}(H+1/31)\rfloor&=3T+5.
+ \end{split}
+\]
+These follow from \(32^{3/2}<961<32^2\) and \(32^{5/3}<961<32^2\), with the upper bounds having fixed positive slack.
+
+Now take \(V\) a sufficiently large multiple of \(32\cdot961\). Then the combined digit length is
+\[
+                           5(m+1)V+5T+10.
+\]
+This is a multiple of 32 by (70). Define
+\[
+                       \boxed{\quad
+                         k=\frac{5(m+1)V+5T+10}{32}.
+                               \quad}                         \tag{71}
+\]
+
+Thus for the purpose of producing **one** \(k\)-nice example it is unnecessary to search over length residues at all. Take increasing multiples of \(32\cdot961\) for \(V\), test the affine solution and separation, and terminate at the first successful one.
+
+The general all-sufficiently-large-\(k\) version uses the four leading-mantissa intervals as in the previous answer. The high leading coefficient can be chosen from multiples of \(d^2\) inside a suitably scaled fixed mantissa interval, and its exponent can be chosen after the switch offsets. There are finitely many required length classes for fixed \(b,m,P\).
+
+---
+
+# 7. Why I do not yet have the practical base-32 example
+
+There is a lower bound on the size of the straightforward implementation that is easy to overlook.
+
+In (52) there are
+\[
+                            \binom{34}{3}=5984
+\]
+distinct sums of three of the 32 offsets, with repetition allowed.
+
+All lie between 0 and \(V\) in unnormalized coordinates. If the offsets are multiples of 961 and the sums are distinct, then already
+\[
+                              V\ge5983\cdot961
+                                =5{,}749{,}663.               \tag{72}
+\]
+This is just the pigeonhole principle, without any separation margin for the high polynomial or any requirement on the number \(m\) of columns.
+
+Moreover the root has about \((m+1)V\) digits. Even \(m=10\) would put this version of the construction well beyond your stated range.
+
+The problem is therefore not that base 32 is too small for the rank argument. Its marginals have comfortable positive slack. The problem is the combination of:
+
+1. a full-dimensional family using 31 independently variable breakpoints;
+2. a common safe period for those breakpoints;
+3. separating the three-offset sites;
+4. an independently encoded supply of all repair vectors.
+
+A larger prime would make the size issue worse.
+
+I would not give you a numerical claim such as “try \(m=120\), it should work” without first computing the actual limiting affine map. The very small neighborhood chosen in (53) is an artifact of one proof of rank stability, and in an actual computation the target may lie in a quite different macro-order chamber.
+
+There are two computational reductions that seem worth trying.
+
+### Reduction A: allow macro coincidences and use the exact piecewise-affine map
+
+For the prime base case the cube's good-column distributions are independent of the positions of all the convolution sites. Those sites matter to the ideal calculation only through the square sign changes at \(x_1\) and \(2x_1\).
+
+It follows that the *large* part of the rank-producing map is the same in every chamber. The small exceptional part is piecewise affine.
+
+One could solve the actual limiting count equations by crossing walls rather than insisting on staying in a tiny generic fixed-order box. For example, a numerical iteration using precisely the ideal inverse from Section 5.5 can take a step into a different chamber; the true affine map is then recomputed there.
+
+For a rigorous implementation, at macro coincidences one has to distinguish the limiting continuous map from the bounded finite patterns that arise from clusters splitting or joining. I have not completed a small-size exact construction using that freedom.
+
+### Reduction B: test rank and conditioning with the high polynomial absent
+
+For \(m=60,120,240,480,\ldots\), construct (55)–(58) with \(H_{\rm const}\) and the fixed leading coefficient only. Calculate the **limiting map**, not the entire integer expansion, by iterating over columns and macro gaps.
+
+Report, for each \(m\),
+
+* the rank of the count Jacobian;
+* the smallest singular value, with lengths normalized by \(mV\);
+* the solution of the real affine equations;
+* whether the solution respects its presumed order;
+* the actual error vector at the nominal parameters;
+* the rounding norm (65).
+
+This is the first computation I would do. It will tell us whether the empirical \(m\) required for rank and interior feasibility is in the hundreds, thousands, or much larger.
+
+But even a successful small \(m\) in this test would not by itself cure (72) or the size of the independent switch supply. A genuinely compact example needs an additional idea on encoding the adjustable exponents or the repair operations.
+
+---
+
+# 8. Short tests for the new claims
+
+The following tests target the composite-base advance, where an error would be much more consequential than the impracticality of the base-32 constants.
+
+## Test A. Exhaust the lift grid, without building a root
+
+For each
+\[
+                         b=7,9,10,13,16,19,21,25,31,
+\]
+each band multiplicity \(k'=1,2\), and every nonzero difference \(\delta\bmod p\), compute (25).
+
+Choose any fixed shift \(z_0\) that is a multiple of \(p\) modulo \(U\). Vary \(l\) uniformly over \(0,\ldots,4p-1\) and examine the numerator
+\[
+                   \frac ag\delta+z_0+p\frac ag l\pmod U.
+\]
+
+The output histogram must be exactly uniform on the \(Q\) residues in its class modulo \(p\).
+
+Average the digit histogram over all \(\delta\ne0\). It must be exactly the histogram in (27), separately for each band. The histogram must satisfy (29) and (30).
+
+This is an exact, small computation even for fairly large bases.
+
+## Test B. Check that the quadratic convolution is invisible under the lift
+
+Use a small column construction, with \(m=8\) or 10 and two offsets. Take one base with odd \(p\) divisible by 3, for example \(b=10\), and one with even \(p\) divisible by 3, for example \(b=7\) or 13.
+
+Use \(d\) from Section 1, and choose \(V,x_1,x_2\) as multiples of a period of \(b\bmod d^3\). The actual multiplicative order can be used to shorten the test.
+
+Fix one bulk column \(i\), and vary \(C_{i-1}\) by \(pl\), \(0\le l<4p\), keeping all other coefficients fixed.
+
+At a digit position in a macro gap where the adjacent states differ, the exact predicted histogram of the cube digit is
+\[
+ \#\left\{0\le l<4p:
+      \left\lfloor b\frac{[r+pl]_{U}}{U}\right\rfloor=c\right\},
+                                                               \tag{73}
+\]
+where \(r\) is the initial upper numerator modulo \(U\), with the appropriate fixed unit factor absorbed into the order of the lifts.
+
+Every sample must agree with that histogram. The square's bulk digit must be unchanged.
+
+In particular, you can make this check at positions *above* \(2x_1\) and \(3x_1\), where the quadratic convolution in the cube is present in the upper sum. Persistent failures there, away from coefficient neighborhoods and boundary columns, would refute the lifted-column lemma.
+
+## Test C. A two-switch isolation test
+
+Use the smaller prime base 8 and two different types, say \(c=3\) and \(c=7\).
+
+For machine testing, you need not use the exponential growth rule (45); instead verify directly for the two switches that every distinct lower-copy selection in (50) preserves its order and has the required separations.
+
+Place the two switch systems on the same rational background. Compute the four count vectors \(N_{00},N_{01},N_{10},N_{11}\), where 0 means aligned and 1 means separated.
+
+The exact prediction is
+\[
+ \begin{split}
+       N_{00}-N_{10}&=N_{01}-N_{11}=d_3,\\
+       N_{00}-N_{01}&=N_{10}-N_{11}=d_7,\\
+       N_{00}-N_{01}-N_{10}+N_{11}&=0.
+ \end{split}                                                   \tag{74}
+\]
+
+The final equality is important: it checks the interaction through all the mixed monomials, not just the one-switch calculation that your V6 already tested.
+
+---
+
+# 9. Status of the conclusions
+
+To distinguish the mathematical claims from the computational hopes:
+
+| Claim | Status in this answer |
+|---|---|
+| Replacing \(p\) by \(2p\) for even \(p\) restores all square residues | Algebraically checked |
+| The lift \(C_i\mapsto C_i+pL_i\) makes the change in \(3RS^2\) integral | Algebraically checked |
+| Distribution (26)–(27) and bound (29), including \(2,3\mid p\) | Proof given; not computationally tested |
+| Simultaneous choice of lifts by (32)–(33) | Variance and existence argument given |
+| Interior of the full-dimensional family for every sufficiently large \(p\) | Follows from (29), (34)–(36), subject to the column and gap arguments |
+| Isolation under (41)–(49) | Explicit sufficient conditions and proof given; not independently tested |
+| The precise cause of your \(c=3\) failure | Not determined |
+| Base-32 state vectors and a terminating large construction | Explicit prescription given |
+| A practical base-32 example of a few million digits | **Not obtained** |
+| Smallest empirically successful \(m\) | Unknown; (59) is only a proof-oriented upper bound |
+
+The result I would prioritize checking is the lifted-column lemma. If it survives both the symbolic review and Test B, it removes what looked like the main arithmetic restriction on the rational-gap construction. The full conjecture would then appear accessible by this existence method, without a minor-arc estimate for arbitrary digit functions.
+
+The compact base-32 example is a separate challenge. The present construction is an existence proof designed around finite-dimensional perturbations and a finite repair lattice. Turning it into a reasonably small witness requires substantially more efficient encoding of those perturbations and repairs than I have supplied here.

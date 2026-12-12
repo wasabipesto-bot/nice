@@ -66,10 +66,18 @@ theorem class_exists {b w : ℕ} (hb : 64 ≤ b) (h5 : w % 5 ≠ 1) (h7 : 7 ≤ 
     ∃ N₁ M w₂ w₃, ClassData b w N₁ M w₂ w₃ := by
   sorry
 
+/-- the class with the size facts of PROOF Lemma 1.1 (b) -/
+structure BigClass (b w N₁ M w₂ w₃ : ℕ) : Prop extends ClassData b w N₁ M w₂ w₃ where
+  hN : N₁ ≤ M + 1
+  s2 : b ^ w₂ ≤ b ^ 2 * M ^ 2
+  s3 : b ^ w₃ ≤ b ^ 2 * M ^ 3
+  h2b : 2 * b ≤ M
+  hw2 : w ≤ 3 * w₂
+  hw23 : w₂ ≤ w₃
+
 /-- Lemma 1.1 (b) (V-D1), for `b ≥ 4096` and `w ≥ 15` -/
 theorem class_big {b w : ℕ} (hb : 4096 ≤ b) (h5 : w % 5 ≠ 1) (h15 : 15 ≤ w) :
-    ∃ N₁ M w₂ w₃, ClassData b w N₁ M w₂ w₃ ∧ N₁ ≤ M + 1 ∧ b ^ w₂ ≤ b ^ 2 * M ^ 2 ∧
-      b ^ w₃ ≤ b ^ 2 * M ^ 3 ∧ 2 * b ≤ M ∧ w ≤ 3 * w₂ ∧ w₂ ≤ w₃ := by
+    ∃ N₁ M w₂ w₃, BigClass b w N₁ M w₂ w₃ := by
   sorry
 
 /-- the class is unique: two `ClassData` for the same `w` have the same interval -/

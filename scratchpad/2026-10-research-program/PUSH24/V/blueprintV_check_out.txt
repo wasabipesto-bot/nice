@@ -1,0 +1,48 @@
+
+== V-D1 classes: thresholds, lengths, M >= b (b >= 64), Lemma 1.1 (b) facts (b >= 4096) ==
+classes checked: 6920
+
+== V-D1 the Nat inequality chains at their extremes (b = 64, 4096; L = 2) ==
+
+== V-D2 Theorem F against brute force (KFeasible through the class, every residue) ==
+Theorem F pairs: 2182
+
+== V-D2 the explicit residue r = (b-1)/2 - 1 for b = 1 mod 4, k odd; r = 0 otherwise ==
+
+== Theorem F (b): total length never 1 mod 5 ==
+
+== V-D4 LocF: e^(pi/2) < 5, the Taylor remainder, Bcell against sampled sup, sum <= 5S+1 ==
+exp(pi/2) = 4.810477380965351
+max(eps - Bcell) = 0.0
+
+== PROOF Lemma 3.2: |phi(t)| <= 6/7 for ||t|| >= 1/(b+1) - 1/b^3, b >= 8 ==
+
+== V-D8 the triangle kernel: Etri, E1tri, finite Parseval, the second moment ==
+
+== V-D8 tau bounds (Jordan, near 0) and periodicity ==
+
+== V-D5 parameters at the extremes (exact integers; b = 2^L, L = 5364, 5562, 6000) ==
+(Y, D at b = 2^5364, k = b^4): 5367 bits; 5394 bits
+
+== V-D5 G: thresholds L* for G = L + 5 + R0 + 15 ceil(sqrt j), and for Theorem R (L + 17) ==
+  L* (R0=1, j=0) = 5562
+  L* (R0=1, j=1) = 5564
+  L* (R0=12, j=0) = 5564
+  L* (R0=12, j=1) = 5566
+  L* (R0=100, j=0) = 5575
+  L* (R0=1, j=100) = 5582
+  L* for (L+17)^447 <= 2^L: 5564
+  least L with (L+5)^447 <= 2^(L+1): 5561
+
+== V-D8 the constants of Theorem V (Delta_K, the box budget, the final inequality) ==
+  Delta2V = 27 q (72 s)^2/(8 pi^2 R0^2); vs Delta^2 = 2116 (b-1)^2/R0^2: ratio constant 0.837767215976532
+   Lb=5364: ratio 0.837767
+   Lb=5562: ratio 0.837767
+   Lb=6000: ratio 0.837767
+   Lb=20000: ratio 0.837767
+  5*2pi/36 = 0.8726646259971648
+Traceback (most recent call last):
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/PUSH24/V/blueprintV_check.py", line 372, in <module>
+    rhs_bits = math.log2(128 / 3) + Lb + 2 * math.log2(H) + (b - 1) * math.log2(k * b)
+                                                            ~~~~~~~~^~~~~~~~~~~~~~~~~~
+OverflowError: int too large to convert to float

@@ -22,8 +22,9 @@ def YV (b k : ℕ) : ℕ := 8 + (b + 1) * lamV b k
 /-- ladder's `m` -/
 def mV (b k : ℕ) : ℕ := YV b k - 4
 
-/-- the edge `D = (37548 Y + 2)(⌊log₂ b⌋ + 1)` -/
-def DV (b k : ℕ) : ℕ := DJ b (mV b k) 446
+/-- the edge `D = (37548 Y + 2)(⌊log₂ b⌋ + 1)`; irreducible: elaborating `x ^ DV b k` must not
+unfold the literal `446` (maximum recursion, BLUEPRINT-V Appendix A) -/
+irreducible_def DV (b k : ℕ) : ℕ := DJ b (mV b k) 446
 
 /-- `N′ = kb − 4D` -/
 def NV (b k : ℕ) : ℕ := k * b - 4 * DV b k
