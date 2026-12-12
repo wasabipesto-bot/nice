@@ -68,6 +68,19 @@ download.
 | `ScratchE/Try1.lean` (165) | **proved:** `gcd_dvd_of_primepow_free'`, `dvd_of_mul_primepow_free'` (E-D1's arithmetic), `bonf_sign`, `prod_one_sub_bonf'` (E-D2's inequality), `numericsT'` (θ = 0.6405) | no `sorry`, first attempt | `t01-try1.log` |
 | `ScratchE/Try2.lean` (179) | **proved:** `big_ell2`, `card_midE`, `paramsL'` (the first five conjuncts; needs `set_option maxRecDepth 20000`), `mu_near'`, `count_in_set'` (from `E1` as stated) | no `sorry` of their own | `t03-try2.log` |
 | `ScratchE/Try3.lean` (140) | **proved:** `count_avoid'` (the moment lemma, from `E1` as stated, with `hρ : 1 ≤ ρ`) | no `sorry` of its own, first attempt | `t04-try3.log` |
+| `ScratchE/Try4.lean` (241) | **proved:** `block_mod`, `card_famE_le'`, `card_div_le'`, `one_add_pow_le'`, `tail_small'`; θ's definitions `lamT kapT ssT TTT midT P2T P3T`; `paramsT` (all 13 conjuncts, `omega`), `exists_prefixE` (from `card_excE_le`), `T6_of_theta'`; statement of `count_geT` (`sorry`) | one fix (`2 ≤ lamT b` by `omega` after `generalize`) | `t06-try4.log` |
+| `ScratchE/Try5.lean` (149) | **proved:** `big_ltK'`, `big_leK'`, `res_of_g1K'`, **`es_resK'` (Lemma P′)** | first attempt | `t07-try5.log` |
+| `ScratchE/Try6.lean` (300) | **proved:** `ResK_congr'`, `resWK_congr'`, `resWK_nonneg'`, `card_resK_le'` (Lemma C′), `sum_resWK_le'`, `joint_countK'` | first attempt | `t08-try6.log` |
+| `ScratchE/Try7.lean` (204) | **proved:** **`card_excE_le'` (Proposition X′), `E1'` (Theorem E1)** | first attempt (after one false start with `generalize`) | `t09-try7.log` |
+| `ScratchE/Final.lean` (222) | `count_in_set''`, `count_avoid''`, `exists_prefixE''`: the texts of `Try2`/`Try3`/`Try4` on top of the proved `E1'`, `card_excE_le'` | no `sorryAx` | `t10-final.log` |
+| `ScratchE/Try8.lean` (271) | **proved:** `avoid_small'`, `missing_eq_sum`, `moment1'`, `moment2'`, **`fibre_var'`, `fibre_lln'`** | three fixes (below) | `t13-try8.log` |
+| `ScratchE/Axioms.lean`, `Names.lean` | `#print axioms` of 25 proved theorems: all `[propext, Classical.choice, Quot.sound]`; `#check` of the Mathlib names of Appendix A | | `a02-axioms.log`, `n01-names.log` |
+
+Full build of everything: `nice -n 10 lake build ScratchE`, exit 0, 28 s from the warm cache (`logs/b11-all.log`):
+the only `sorry` warnings are the statements of `Defs.lean`, `Moments.lean`, `Roots.lean` and `count_geT`.
+Nothing was fetched or built outside `scratch-e` (0 lines matching clone/fetch/download; `git status` of
+`conj6` clean). A copy of the sources is in this session's scratch directory on ivory
+(`/tmp/claude-1000/-home-claude/324735b8-5439-5545-8cc9-5971228cc742/scratchpad/se/`), which is temporary.
 
 Pitfalls met in the scratch package:
 
@@ -80,11 +93,31 @@ Pitfalls met in the scratch package:
 - When two equations rewrite nested patterns (`e1 : A = …`, `e2 : A * c = …`), `rw [e2, e1]`, not `rw [e1, e2]`.
 - `if_pos`, `if_neg`, `if_true`, `if_false`, `dif_pos` are deprecated (they still work): `ite_cond_eq_true`,
   `ite_true`, `dite_eq_left`, or `simp [h]`.
-- `count_avoid` needs `1 ≤ ρ` for the constant 3 (2/b^ρ ≤ 1); the first statement (in `Moments.lean`) lacks it.
+- `count_avoid` needs `1 ≤ ρ` for the constant 3 (2/b^ρ ≤ 1); added to the statements in `Moments.lean`.
+- `Try8`: (1) after `Finset.sum_mul_sum` the product of two indicators is closed case by case with
+  `rw [if_pos h1, if_pos h2, if_pos ⟨h1, h2⟩]` (and `if_neg (show ¬(… ∧ …) from …)` with the type given, or
+  `rw` picks the wrong `ite`); `simp [h1, h2]` fails because simp rewrites `∀ p ∈ G` over pairs into
+  `∀ a b, (a, b) ∈ G → …`. (2) `le_trans (by norm_num) hbR` with `hbR : (2:ℝ)^100 ≤ b` and `nlinarith` with
+  that hypothesis in context hit "maximum recursion depth": prove `116 ≤ b` in ℕ and cast; use
+  `mul_le_of_le_one_right`. (3) rewrite `μ = b * π₁` in *every* hypothesis before `linarith`.
+- `Try7`: do not `generalize kapE j ρ = κ at *` before stating a lemma that mentions `kapE j ρ` again; introduce
+  `κ`, `lam` with `obtain ⟨κ, hκ⟩ : ∃ κ, κ = kapE j ρ := ⟨_, rfl⟩` and rewrite where needed.
+
+## 5. What the check script covers (`blueprintE_check.py`, 10 s, exit 0)
+
+§1 exponents of `card_excE_le` (identity, #famE, exact integers); §2 the cancellation lemma exhaustively at toy
+sizes, sharpness of the buffer, the count of prime-power-divisible residues; §3 Lemma P′'s algebra in both
+cases, with failures when the hypothesis on n₀ is dropped; §4 Bonferroni for products, the model truncation, the
+uniform toy fibre, the second-moment identity; §5 tail, error and variance budget; §6 `paramsL` (and the
+polynomial inequality for every ℓ in [100, 30000)); §7 `mu_near`; §8 the constant 3/t²; §9 θ's parameters and
+numerics; §10 the design's λ against PROOF's and the range of j. First version of §3 exercised only case 1
+(positions t ≥ s + 2λ force s ≥ λ + 2 for case 2): fixed, both cases now have thousands of hits.
 
 ## State
 
 - 2026-12-12 03:31 UTC: scratch package builds (three statement files, three files of test proofs); check script
-  written and passing (`blueprintE_check_out.txt`, 509,834 checks, 10 s); blueprint: §0 only. Next: write the
-  blueprint §1–§7; then more test proofs if there is room (`tail_small`, `card_div_le`, `card_famE_le`,
-  `es_resK`).
+  written and passing; blueprint: §0 only.
+- 2026-12-12 03:50 UTC: blueprint §0–§7 and Appendix A written.
+- 2026-12-12 04:04 UTC: **finished.** Scratch package: E1 group and fibre law proved without `sorry`
+  (`Try5`–`Try8`, `Final`); blueprint and these notes brought up to date; `LEAN610/IDEAS.md` appended.
+  A successor would start at the blueprint's §6 (M0: assemble the package `edge` from the scratch files).

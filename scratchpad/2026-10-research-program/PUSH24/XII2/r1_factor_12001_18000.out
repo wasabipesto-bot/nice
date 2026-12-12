@@ -1,0 +1,5 @@
+range 12001 18000 ends computed 18948
+runs >= 0.075 m by class of M: {'P': 536, '2P': 215}
+(M mod 4, p mod 2) of the long runs: {(1, 0): 25, (1, 1): 247, (3, 1): 238, (2, 1): 215, (3, 0): 26}
+max run/m by (class, |t|): {('2P', 1): 0.1256, ('P', 1): 0.1255, ('P', 2): 0.1254, ('other', 1): 0.0631, ('other', 2): 0.0418, ('pow2', 1): 0.0052}
+long runs with M not prime or 2*prime: []

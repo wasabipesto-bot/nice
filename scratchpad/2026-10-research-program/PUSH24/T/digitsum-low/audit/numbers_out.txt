@@ -1,0 +1,80 @@
+== exponents ==
+d | written (a,e,c,f) gE 2a+c+4 | low (a',e',c',f') gL=2e'+f' gD=e'+f' 2a'+c'+4 | low <= written componentwise
+1 (0, 0, 0, 1) 1 4 | (0, 0, 0, 1) 1 1 4 | True
+2 (6, 2, 16, 6) 10 32 | (3, 2, 13, 4) 8 6 23 | True
+3 (31, 10, 74, 26) 46 140 | (25, 10, 39, 14) 34 24 93 | True
+4 (129, 42, 403, 134) 218 665 | (117, 42, 141, 50) 134 92 379 | True
+5 (518, 170, 2087, 690) 1030 3127 | (494, 170, 741, 260) 600 430 1733 | True
+6 (2064, 682, 10338, 3422) 4786 14470 | (2016, 682, 4032, 1370) 2734 2052 8068 | True
+7 (8228, 2730, 49389, 16394) 21854 65849 | (8132, 2730, 20330, 6832) 12292 9562 36598 | True
+8 (32844, 10922, 229932, 76470) 98314 295624 | (32652, 10922, 97956, 32774) 54618 43696 163264 | True
+
+== thresholds: least ln b with the Lean hypothesis hK (rounded up to 0.01) ==
+S1 (low_C_written, gE) d=2 g=10: k=4: x*=54.180720 -> 54.19 (claimed 54.19); least integer b at k=4 has ln b = 54.180720 (b-1: 54.180720; 24 digits); least 2^n at k=4: n=79
+    by k: [(2, '91.10'), (3, '63.10'), (4, '54.19'), (8, '44.32'), (16, '40.49'), (100, '37.68'), (1000, '37.23')]; k->inf limit 37.1794 (not attained); separate hyp. on b needs ln b >= 22.1807: implied by hK for every k>=2: True
+S1 (low_C_written, gE) d=3 g=46: k=4: x*=362.033850 -> 362.04 (claimed 362.04); least integer b at k=4 has ln b = 362.033850 (b-1: 362.033850; 158 digits); least 2^n at k=4: n=523
+    by k: [(2, '587.16'), (3, '416.94'), (4, '362.04'), (8, '300.67'), (16, '276.59'), (100, '258.89'), (1000, '256.06')]; k->inf limit 255.7465 (not attained); separate hyp. on b needs ln b >= 97.0406: implied by hK for every k>=2: True
+S1 (low_C_written, gE) d=4 g=218: k=4: x*=2243.203032 -> 2243.21 (claimed 2243.21); least integer b at k=4 has ln b = 2243.203032 (b-1: 2243.203032; 975 digits); least 2^n at k=4: n=3237
+    by k: [(2, '3566.71'), (3, '2567.72'), (4, '2243.21'), (8, '1878.65'), (16, '1734.94'), (100, '1629.11'), (1000, '1612.16')]; k->inf limit 1610.2898 (not attained); separate hyp. on b needs ln b >= 460.9429: implied by hK for every k>=2: True
+S2 (low_C, gL) d=2 g=8: k=4: x*=40.480556 -> 40.49 (claimed 40.49); least integer b at k=4 has ln b = 40.480556 (b-1: 40.480556; 18 digits); least 2^n at k=4: n=59
+    by k: [(2, '68.55'), (3, '47.24'), (4, '40.49'), (8, '33.02'), (16, '30.13'), (100, '28.01'), (1000, '27.68')]; k->inf limit 27.6338 (not attained); separate hyp. on b needs ln b >= 15.9424: implied by hK for every k>=2: True
+S2 (low_C, gL) d=3 g=34: k=4: x*=251.248018 -> 251.25 (claimed 251.25); least integer b at k=4 has ln b = 251.248018 (b-1: 251.248018; 110 digits); least 2^n at k=4: n=363
+    by k: [(2, '409.72'), (3, '289.84'), (4, '251.25'), (8, '208.18'), (16, '191.29'), (100, '178.90'), (1000, '176.91')]; k->inf limit 176.6908 (not attained); separate hyp. on b needs ln b >= 64.4627: implied by hK for every k>=2: True
+S2 (low_C, gL) d=4 g=134: k=4: x*=1278.662537 -> 1278.67 (claimed 1278.67); least integer b at k=4 has ln b = 1278.662537 (b-1: 1278.662537; 556 digits); least 2^n at k=4: n=1845
+    by k: [(2, '2043.31'), (3, '1465.89'), (4, '1278.67'), (8, '1068.61'), (16, '985.90'), (100, '925.03'), (1000, '915.28')]; k->inf limit 914.2043 (not attained); separate hyp. on b needs ln b >= 262.7028: implied by hK for every k>=2: True
+S3 (low_C_dy, gD) d=2 g=6: k=4: x*=27.633813 -> 27.64 (claimed 27.64); least integer b at k=4 has ln b = 27.633813 (b-1: 27.633813; 13 digits); least 2^n at k=4: n=40
+    by k: [(2, '47.24'), (3, '32.34'), (4, '27.64'), (8, '22.47'), (16, '20.47'), (100, '19.01'), (1000, '18.78')]; k->inf limit 18.7465 (not attained); separate hyp. on b needs ln b >= 17.5518: implied by hK for every k>=2: True
+S3 (low_C_dy, gD) d=3 g=24: k=4: x*=163.959046 -> 163.96 (claimed 163.96); least integer b at k=4 has ln b = 163.959046 (b-1: 163.959046; 72 digits); least 2^n at k=4: n=237
+    by k: [(2, '269.31'), (3, '189.57'), (4, '163.96'), (8, '135.44'), (16, '124.27'), (100, '116.08'), (1000, '114.77')]; k->inf limit 114.6228 (not attained); separate hyp. on b needs ln b >= 66.0721: implied by hK for every k>=2: True
+S3 (low_C_dy, gD) d=4 g=92: k=4: x*=824.233541 -> 824.24 (claimed 824.24); least integer b at k=4 has ln b = 824.233541 (b-1: 824.233541; 358 digits); least 2^n at k=4: n=1190
+    by k: [(2, '1323.10'), (3, '946.23'), (4, '824.24'), (8, '687.52'), (16, '633.74'), (100, '594.18'), (1000, '587.85')]; k->inf limit 587.1505 (not attained); separate hyp. on b needs ln b >= 264.3122: implied by hK for every k>=2: True
+
+== D rows (a'=0, kappa0=1, A=1, b = least power of 2 allowed at k=4, lam = 1) ==
+S1 d=2 b=2^79 L=79: {'k2': 1, 'm': 7, 'K1': 57, 'K2': 170, 'Y': 28, 'D': 372, 'W': 2247464}; 10^6 D^2 = 1.3838e+11
+S2 d=2 b=2^59 L=59: {'k2': 1, 'm': 7, 'K1': 57, 'K2': 114, 'Y': 28, 'D': 316, 'W': 1685672}; 10^6 D^2 = 9.9856e+10
+S3 d=2 b=2^40 L=40: {'k2': 1, 'm': 24, 'K1': 193, 'K2': 386, 'Y': 151, 'D': 1119, 'W': 20525403}; 10^6 D^2 = 1.2522e+12
+S1 d=3 b=2^523 L=523: {'k2': 1, 'm': 7, 'K1': 281, 'K2': 730, 'Y': 28, 'D': 1604, 'W': 70590200}; 10^6 D^2 = 2.5728e+12
+S2 d=3 b=2^363 L=363: {'k2': 1, 'm': 7, 'K1': 281, 'K2': 394, 'Y': 28, 'D': 1268, 'W': 49036248}; 10^6 D^2 = 1.6078e+12
+S3 d=3 b=2^237 L=237: {'k2': 1, 'm': 24, 'K1': 961, 'K2': 1346, 'Y': 151, 'D': 4383, 'W': 588349764}; 10^6 D^2 = 1.9211e+13
+S1 d=4 b=2^3237 L=3237: {'k2': 1, 'm': 7, 'K1': 1177, 'K2': 3754, 'Y': 28, 'D': 7316, 'W': 1817193184}; 10^6 D^2 = 5.3524e+13
+S2 d=4 b=2^1845 L=1845: {'k2': 1, 'm': 7, 'K1': 1177, 'K2': 1402, 'Y': 28, 'D': 4964, 'W': 1035992512}; 10^6 D^2 = 2.4641e+13
+S3 d=4 b=2^1190 L=1190: {'k2': 1, 'm': 24, 'K1': 4033, 'K2': 4802, 'Y': 151, 'D': 17055, 'W': 12336227505}; 10^6 D^2 = 2.9087e+14
+S2 d=2,3,4 k=16 b=2^64: [1240, 5048, 19832]
+
+hand row S2 d=2 k=4 b=2^59: {'k2': 1, 'm': 7, 'K1': 57, 'K2': 114, 'Y': 28, 'D': 316, 'W': 1685672}
+hand row S3 d=2 k=4 b=2^40: {'k2': 1, 'm': 24, 'K1': 193, 'K2': 386, 'Y': 151, 'D': 1119, 'W': 20525403}
+k2 at k=4 for L = 3,4,5,6,59: [2, 2, 2, 1, 1]
+
+== non-vacuity instances (P = X^d, height 1, m = b^j, w = dj+1, a'=0, m1=0) ==
+S1 d=2 b=2^79 (ln b=54.759, lam=1.0000): hK(k=4) True, sep True; w=159541101091 (A=1, D=372, W=2247464), hlam 9.965e-4<=1e-3, hC True, theta bound 0.0250, window width 2Cb sqrt(w) >= b-1: True
+S1 d=2 b=6^31 (ln b=55.545, lam=2.5850): hK(k=4) True, sep True; w=247179831243 (A=1, D=463, W=2275730), hlam 9.965e-4<=1e-3, hC True, theta bound 0.0250, window width 2Cb sqrt(w) >= b-1: True
+S1 d=3 b=2^523 (ln b=362.516, lam=1.0000): hK(k=4) True, sep True; w=2966684829925 (A=1, D=1604, W=70590200), hlam 9.964e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S1 d=3 b=6^203 (ln b=363.727, lam=2.5850): hK(k=4) True, sep True; w=4830796313440 (A=1, D=2050, W=70725800), hlam 9.980e-4<=1e-3, hC True, theta bound 0.0250, window width 2Cb sqrt(w) >= b-1: True
+S1 d=4 b=2^3237 (ln b=2243.717, lam=1.0000): hK(k=4) True, sep True; w=61646625911601 (A=1, D=7316, W=1817193184), hlam 9.970e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S1 d=4 b=6^1252 (ln b=2243.283, lam=2.5850): hK(k=4) True, sep True; w=97429955784429 (A=1, D=9182, W=1816635712), hlam 9.953e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S2 d=2 b=2^59 (ln b=40.896, lam=1.0000): hK(k=4) True, sep True; w=114886037435 (A=1, D=316, W=1685672), hlam 9.976e-4<=1e-3, hC True, theta bound 0.0250, window width 2Cb sqrt(w) >= b-1: True
+S2 d=2 b=6^23 (ln b=41.210, lam=2.5850): hK(k=4) True, sep True; w=190834685319 (A=1, D=407, W=1685854), hlam 9.969e-4<=1e-3, hC True, theta bound 0.0250, window width 2Cb sqrt(w) >= b-1: True
+S2 d=3 b=2^363 (ln b=251.612, lam=1.0000): hK(k=4) True, sep True; w=1858518305713 (A=1, D=1268, W=49036248), hlam 9.952e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S2 d=3 b=6^141 (ln b=252.638, lam=2.5850): hK(k=4) True, sep True; w=3376364070082 (A=1, D=1714, W=49171848), hlam 9.981e-4<=1e-3, hC True, theta bound 0.0250, window width 2Cb sqrt(w) >= b-1: True
+S2 d=4 b=2^1845 (ln b=1278.857, lam=1.0000): hK(k=4) True, sep True; w=28368877790393 (A=1, D=4964, W=1035992512), hlam 9.972e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S2 d=4 b=6^714 (ln b=1279.316, lam=2.5850): hK(k=4) True, sep True; w=53630281742465 (A=1, D=6830, W=1035996244), hlam 9.979e-4<=1e-3, hC True, theta bound 0.0250, window width 2Cb sqrt(w) >= b-1: True
+S3 d=2 b=2^40 (ln b=27.726, lam=1.0000): hK(k=4) True, sep True; w=1958207808533 (A=2, D=1306, W=28007375), hlam 9.986e-4<=1e-3, hC True, theta bound 0.0250, window width 2Cb sqrt(w) >= b-1: True
+S3 d=2 b=6^16 (ln b=28.668, lam=2.5850): hK(k=4) True, sep True; w=2342305327027 (A=1, D=1425, W=21026580), hlam 9.963e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S3 d=3 b=2^237 (ln b=164.276, lam=1.0000): hK(k=4) True, sep True; w=22140575990902 (A=1, D=4383, W=588349764), hlam 9.967e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S3 d=3 b=6^92 (ln b=164.842, lam=2.5850): hK(k=4) True, sep True; w=40222711306849 (A=1, D=5907, W=588352812), hlam 9.966e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S3 d=4 b=2^1190 (ln b=824.845, lam=1.0000): hK(k=4) True, sep True; w=334613034549045 (A=1, D=17055, W=12336227505), hlam 9.976e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+S3 d=4 b=6^461 (ln b=826.001, lam=2.5850): hK(k=4) True, sep True; w=632573182845605 (A=1, D=23448, W=12346598136), hlam 9.975e-4<=1e-3, hC True, theta bound 0.0249, window width 2Cb sqrt(w) >= b-1: True
+all instances satisfy every hypothesis with theta bound < 1: True
+
+== separate hypothesis vs the k -> inf limit of hK, d = 2..8 (is hb2/hb3 implied for every k?) ==
+2 S1 True S2 True S3 True (S3: 17.55 vs limit 18.75)
+3 S1 True S2 True S3 True (S3: 66.07 vs limit 114.62)
+4 S1 True S2 True S3 True (S3: 264.31 vs limit 587.15)
+5 S1 True S2 True S3 True (S3: 1202.83 vs limit 3510.84)
+6 S1 True S2 True S3 True (S3: 5593.92 vs limit 20358.85)
+7 S1 True S2 True S3 True (S3: 25369.41 vs limit 111092.82)
+8 S1 True S2 True S3 True (S3: 113167.59 vs limit 579870.71)
+
+real	1m26.907s
+user	1m26.852s
+sys	0m0.028s

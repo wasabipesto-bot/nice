@@ -1,0 +1,84 @@
+ScratchE/Try8.lean:111:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try8.lean:111:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try8.lean:111:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try8.lean:112:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try8.lean:112:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ScratchE/Try8.lean:112:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ScratchE/Try8.lean:113:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ScratchE/Try8.lean:113:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ScratchE/Try8.lean:113:41: error: Invalid projection: Projections cannot be used on functions, and
+  h
+has function type `∀ p ∈ G, dg b p n ≠ w`
+ScratchE/Try8.lean:113:4: error: unsolved goals
+case neg
+b σ s T n₀ : ℕ
+hb : 2 ^ 100 ≤ b
+G : Finset (ℕ × ℕ)
+hG : GoodFibre b (KL b) 2 σ s T n₀ G
+hGb : #G ≤ b
+hb2 : 2 ≤ b
+hbpos : 0 < ↑b
+hb2R : 2 ≤ ↑b
+X : ℝ
+hX : X = ↑b ^ T
+hX0 : 0 ≤ X
+η : ℝ
+hη : η = 19 / ↑b ^ 2
+hη0 : 0 ≤ η
+c₁ : ℝ
+hc₁ : c₁ = (1 - 1 / ↑b) ^ #G + η
+c₂ : ℝ
+hc₂ : c₂ = (1 - 2 / ↑b) ^ #G + η
+h1b : 0 ≤ 1 - 1 / ↑b
+h2b : 0 ≤ 1 - 2 / ↑b
+hc₁0 : 0 ≤ c₁
+hc₂0 : 0 ≤ c₂
+n v : ℕ
+x✝¹ : v ∈ range b
+w : ℕ
+x✝ : w ∈ range b
+hiff : (∀ p ∈ G, dg b p n ∉ {v, w}) ↔ (∀ p ∈ G, dg b p n ≠ v) ∧ ∀ p ∈ G, dg b p n ≠ w
+h1 : ¬∀ p ∈ G, dg b p n ≠ v
+⊢ (∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v) → ∃ x x_1, (x, x_1) ∈ G ∧ dg b (x, x_1) n = w
+ScratchE/Try8.lean:136:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try8.lean:141:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ScratchE/Try8.lean:153:37: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Edge.fibre_var'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Edge.fibre_lln'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+real	0m9.425s
+user	0m11.355s
+sys	0m2.089s

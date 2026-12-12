@@ -99,7 +99,7 @@ def xstar(k, g):
     hi = lo + 1
     while f(hi) < 0:
         hi *= 2
-    for _ in range(300):
+    for _ in range(int(getcontext().prec * 3.33) + 20):
         mid = (lo + hi) / 2
         if f(mid) >= 0:
             hi = mid
@@ -125,6 +125,7 @@ def least_b(k, g):
     xs = xstar(k, g)
     digits = int(xs / Dc(10).ln()) + 30
     getcontext().prec = digits + 20
+    xs = xstar(k, g)  # again, at the high precision
     b0 = int(xs.exp())  # floor(e^x*) (x* computed at 80 digits; b0 within a few units)
     getcontext().prec = 80
     lo = b0 - 5
@@ -166,8 +167,9 @@ for st, gs in stages.items():
         lnbm = Dc(b - 1).ln()
         getcontext().prec = 80
         # least power of two
-        n = 1
-        while not holds_hK(2 ** n, 4, g, pr):
+        n = max(1, int(xstar(4, g) / Dc(2).ln()) - 2)
+        assert not holds_hK(2 ** n, 4, g, 80)
+        while not holds_hK(2 ** n, 4, g, 80):
             n += 1
         least_pow2[(st, d)] = n
         x4 = xstar(4, g)
@@ -258,7 +260,7 @@ def instance(st, d, base, ex, k=4):
     b = base ** ex
     key = [s for s in stages if s.startswith(st)][0]
     g = stages[key][(2, 3, 4).index(d)]
-    okK = holds_hK(b, k, g, 120 + int(ex * math.log10(base)))
+    okK = holds_hK(b, k, g, 80)
     if st == "S3":
         a, e, c, f = lowExpo(d)
         ok2 = 5 * 2 ** (2 * a + c + 4) <= b
@@ -285,7 +287,7 @@ def instance(st, d, base, ex, k=4):
             break
         j = max(j + 1, int(j * 1.01))
     # remaining hypotheses
-    m = b ** j  # never materialised beyond the exponent: digits of m^d = b^(dj) is dj+1
+    # m = b^j is not materialised: the digits of m^d = b^(dj) number dj+1
     hm = (d * 1) ** 2 <= 4  # m >= 4 trivially (b >= 2, j >= 1)
     hC = C0 <= Dc("0.33") * Dc(w).ln().sqrt()
     err = 25 * (C0 + 1) * D / Dc(w).sqrt() + Dc("0.45") * (Dc(w) ** (Dc(-1) / 3))
@@ -303,9 +305,20 @@ for st in ("S1", "S2", "S3"):
         n = least_pow2[(key, d)]
         ok &= instance(st, d, 2, n)
         # a non-prime-power base: 6^j, least j with hK at k = 4
-        jj = 1
         g = stages[key][(2, 3, 4).index(d)]
-        while not holds_hK(6 ** jj, 4, g, 200 + 2 * jj):
+        jj = max(1, int(xstar(4, g) / Dc(6).ln()) - 2)
+        assert not holds_hK(6 ** jj, 4, g, 80)
+        while not holds_hK(6 ** jj, 4, g, 80):
             jj += 1
         ok &= instance(st, d, 6, jj)
 print("all instances satisfy every hypothesis with theta bound < 1:", ok)
+
+print("\n== separate hypothesis vs the k -> inf limit of hK, d = 2..8 (is hb2/hb3 implied for every k?) ==")
+for d in range(2, 9):
+    a, e, c, f = expo(d); gw = 2 * e + f
+    la, le_, lc, lf = lowExpo(d)
+    r1 = Dc(2 * a + c + 4) * Dc(2).ln() < xstar(None, gw)
+    r2 = Dc(2 * la + lc + 4) * Dc(2).ln() < xstar(None, 2 * le_ + lf)
+    r3 = Dc(5).ln() + Dc(2 * la + lc + 4) * Dc(2).ln() < xstar(None, le_ + lf)
+    print(d, "S1", r1, "S2", r2, "S3", r3,
+          f"(S3: {Dc(5).ln() + Dc(2 * la + lc + 4) * Dc(2).ln():.2f} vs limit {xstar(None, le_ + lf):.2f})")

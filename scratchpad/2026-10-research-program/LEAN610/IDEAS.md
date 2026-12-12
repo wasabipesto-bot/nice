@@ -185,3 +185,52 @@
 13. §9: "(B2_j) is the only binding condition" is true for the parameters chosen there; with κ close to 1 and the
     top-coefficient arc for h₃ the binding condition becomes G^{446+ε} ≤ b (item 1). No gap was found in the
     written argument.
+
+## Blueprint E (2026-12-12, designer of `PUSH24/E/BLUEPRINT-E.md`; not pursued)
+
+**Strengthenings the redesign makes visible**
+
+1. **PROOF's E_gcd, Lemma C(ii) and Lemma R are not needed.** If the middle starts at s + 2λ and the low part is
+   divisible by p^λ for no prime p | b, then b^(2λ−1) | Z·n₀ implies b^λ | Z (blueprint E-D1; proved in Lean,
+   sharp at 2λ − 2), so the factor n₀ of Res⁺ cancels and the resonance is the two-shape one of `conj6`. λ drops
+   to a quarter (no 2^(3λ/4) lost to divisors of b^∞): λ = (161j + 53ρ + σ + 3)(ℓ+1), and the range of j grows
+   from b/(10,240·log₂ b) to b/(2,443·log₂ b) at b = 2^100 (check script §10). The exceptional set becomes
+   {a : p^λ | a for a prime p | b} ∪ {a : resonant weight > b^−(j+ρ)}: its first part is fully explicit.
+2. **E1 holds on every arithmetic progression n₀ + x·b^s, x < b^T** (any n₀ with n₀ mod b^λ outside the
+   exceptional set, any s, T with T ≥ s + λ + κ, positions t < b): the proof never uses I_b, the leading digit
+   or the shape of n₀. So "middle digits of n², n³ are jointly uniform" is available for any family of roots
+   that is a union of such progressions (other length classes, the sieve A_b with a suitable modulus, E3).
+3. **θ = 0.6405 is the method's limit, not 0.640:** 0.2 + 0.8(1 − e^−0.8) = 0.640537. Allowing T < s + λ + κ
+   (a longer controlled low block) is possible if the positions avoid the window of levels
+   s + T − κ ≤ μ < 2s + λ where neither case of Lemma P applies, but it does not help: per unit of s it gains 2
+   controlled values and loses 6 middle positions; the derivative of the bound in s is −1.26 at s = L/2.
+4. **The law of large numbers over all of I_b with the clean constant 3/t²** (no exceptional proportion beside
+   it): the fibre variance is ≤ b + 58, so the uncovered roots (≤ 3/b) are absorbed for t² ≤ b/2, and for
+   t² > b/2 the statement is empty. The edge term 4000(ℓ+1)² could be 2000(ℓ+1)² (use the signs of
+   D − D_mid ≥ 0 and μ − b/e ≤ b − g instead of the triangle inequality).
+5. **Every binomial moment of the number of missing values** follows from one lemma for a set U of values
+   (`count_avoid`: |#{x : no middle digit in U} − X(1 − q/b)^g| ≤ X(2b^−ρ(1 + q/b)^g + 3C(g, K)(q/b)^K), K ≤ j),
+   with j ≥ K instead of PROOF's j ≥ 2K − 1. With a closed form of the error for q ≤ q₀ (needs
+   q^K/K! ≤ b^−ρ, i.e. K ≥ e²q + ρ ln b) this is PROOF's Corollary 6.2 for A = {0}, and with the classical
+   occupancy CLT for the model (Weiss 1958, Rényi 1962: not formalised) the CLT for the number of distinct
+   digit values. The counts N_r (values occurring exactly r times) are **not** reached this way.
+6. **Thresholds:** the parameter set of the law of large numbers is consistent from b = 2^22 (check script §6);
+   what keeps 2^100 is `Conj6.lead_ok` and the 2^80 of `Conj6.es_chain`'s use in Lemma P.
+
+**Lemmas of general use absent from Mathlib (proved in `scratch-e`)**
+
+7. `prod_one_sub_bonf`: for 0 ≤ a_p ≤ 1, |Π_{p∈G}(1 − a_p) − Σ_{J⊆G, #J<K} (−1)^#J Π_{p∈J} a_p| ≤
+   Σ_{#J=K} Π_{p∈J} a_p, with the sign statement (−1)^K(Π − T_K) ≥ 0 (Bonferroni for products; 60 lines by
+   `Finset.sum_powerset_insert`). It gives the Bonferroni inequalities of every order for events (a_p ∈ {0, 1})
+   and the truncation of (1 − r)^g at once; `Conj6.bonferroni4` is its case K = 5 on indicators.
+8. `gcd_dvd_of_primepow_free` / `dvd_of_mul_primepow_free` (item 1); `card_div_le`
+   (#{a < b^λ : ∃ p | b prime, p^λ | a} ≤ b·⌊b/2⌋^λ).
+9. Mathlib has no `Nat.le_digits_len_le`-type monotonicity of the digit length under these names; the route is
+   `Nat.length_digits` + `Nat.log_mono_right`.
+
+**Places where the written proof (`PUSH24/E/PROOF.md`) needed something it does not give**
+
+10. Nothing beyond CHECK's G1, G2. Two remarks: (a) Lemma P (i), (ii) are stated after "n₀ any integer" but
+    cite D4.1/D4.2 from a setting with coprimality (G1): the Lean statements `phase_poly`, `numE_spec`,
+    `EE_denom`, `res_of_g2`, `g1_int` have no such hypothesis, so G1 costs nothing in Lean. (b) Corollary 6.1's
+    edge term 2(b − g) + 1 is not optimal for the same reason as item 4.

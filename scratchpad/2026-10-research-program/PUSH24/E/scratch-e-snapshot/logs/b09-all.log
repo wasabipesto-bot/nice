@@ -1,0 +1,194 @@
+⚠ [18254/18328] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18328] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18328] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18328] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18328] Replayed Conj6.Bridge
+warning: Conj6/Bridge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18328] Ran Conj6.Bridge:irArts
+warning: Conj6/Bridge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18328] Replayed Conj6.Params
+warning: Conj6/Params.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18328] Ran Conj6.Params:irArts
+warning: Conj6/Params.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18328] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18267/18328] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18328] Replayed Conj6.LinCong
+warning: Conj6/LinCong.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18328] Ran Conj6.LinCong:irArts
+warning: Conj6/LinCong.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18282/18328] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18283/18328] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18294/18328] Replayed Conj6.Phase
+warning: Conj6/Phase.lean:44:0: automatically included section variable(s) unused in theorem `Conj6.phase_poly`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Conj6/Phase.lean:65:0: automatically included section variable(s) unused in theorem `Conj6.le_lvl`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Conj6/Phase.lean:97:0: automatically included section variable(s) unused in theorem `Conj6.EE_denom`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Conj6/Phase.lean:201:19: exponent 309 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18296/18328] Replayed Conj6.Resonance
+warning: Conj6/Resonance.lean:68:0: automatically included section variable(s) unused in theorem `Conj6.Res_congr`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Conj6/Resonance.lean:227:6: exponent 800 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18300/18328] Replayed Conj6.Bonferroni
+warning: Conj6/Bonferroni.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18301/18328] Ran Conj6.Bonferroni:irArts
+warning: Conj6/Bonferroni.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18306/18328] Replayed ScratchE.Defs
+warning: ScratchE/Defs.lean:37:0: automatically included section variable(s) unused in theorem `Edge.Res_iff_ResK`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ScratchE/Defs.lean:40:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:43:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:46:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:49:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:55:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:62:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:67:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:72:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:75:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:78:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:87:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:101:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:125:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:127:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:132:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:137:8: declaration uses `sorry`
+warning: ScratchE/Defs.lean:157:8: declaration uses `sorry`
+⚠ [18308/18328] Replayed ScratchE.Moments
+warning: ScratchE/Moments.lean:27:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:34:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:42:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:50:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:62:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:65:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:69:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:77:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:84:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:91:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:98:8: declaration uses `sorry`
+warning: ScratchE/Moments.lean:105:8: declaration uses `sorry`
+⚠ [18310/18328] Replayed ScratchE.Roots
+warning: ScratchE/Roots.lean:14:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:18:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:22:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:27:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:33:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:39:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:45:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:57:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:67:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:74:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:82:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:102:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:107:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:109:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:112:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:116:8: declaration uses `sorry`
+warning: ScratchE/Roots.lean:122:8: declaration uses `sorry`
+⚠ [18312/18328] Replayed ScratchE.Try1
+warning: ScratchE/Try1.lean:82:34: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: ScratchE/Try1.lean:92:51: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: ScratchE/Try1.lean:93:51: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [18314/18328] Replayed ScratchE.Try2
+warning: ScratchE/Try2.lean:145:25: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ScratchE/Try2.lean:149:27: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ScratchE/Try2.lean:154:27: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ScratchE/Try2.lean:166:21: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [18316/18328] Replayed ScratchE.Try3
+warning: ScratchE/Try3.lean:56:10: `ite_cond_eq_true` has been deprecated: Use `ite_eq_left_of_eq_true` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲_̲o̲f̲_̲e̲q̲_̲t̲r̲u̲e̲
+warning: ScratchE/Try3.lean:59:10: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+⚠ [18318/18328] Replayed ScratchE.Try4
+warning: ScratchE/Try4.lean:225:8: declaration uses `sorry`
+⚠ [18322/18328] Replayed ScratchE.Try6
+warning: ScratchE/Try6.lean:14:0: automatically included section variable(s) unused in theorem `Edge.ResK_congr'`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ScratchE/Try6.lean:190:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ScratchE/Try6.lean:190:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ScratchE/Try6.lean:193:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ScratchE/Try6.lean:193:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ScratchE/Try6.lean:247:68: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: ScratchE/Try6.lean:252:52: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [18324/18328] Built ScratchE.Try7 (7.0s)
+✔ [18326/18328] Built ScratchE (4.5s)
+Build completed successfully (18328 jobs).
+
+real	0m28.312s
+user	0m31.872s
+sys	0m6.736s

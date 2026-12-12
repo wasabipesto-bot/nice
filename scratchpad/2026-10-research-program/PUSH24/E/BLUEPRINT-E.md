@@ -12,9 +12,11 @@ reading the Lean text in `LEAN610/conj6/Conj6/`. Difficulty: ★ routine, ★★
 
 ## 0. Verdict
 
-1. **E1, the law of large numbers, θ = 0.6405 and E3 all fit in one package `edge` of about 2,450 lines**
-   (about 500 of them already compile in the scratch package) that imports `Conj6` and edits nothing. About
-   seven relay legs after the skeleton.
+1. **E1, the law of large numbers, θ = 0.6405 and E3 all fit in one package `edge` of about 2,500 lines** that
+   imports `Conj6` and edits nothing. **About 1,450 of these lines are already proved in the scratch package**
+   (item 4): **Theorem E1 with its exceptional set, and the law of large numbers on every fibre, compile
+   there without `sorry`** (axioms `propext`, `Classical.choice`, `Quot.sound`). What remains is the passage
+   from fibres to the roots of I_b, θ's assembly and E3: about four relay legs after the package is assembled.
 2. **The four results as designed** (b ≥ 2^100 throughout; ℓ = ⌊log₂ b⌋; a position is p = (e, t), e ∈ {2, 3},
    and its digit is n^e / b^t % b):
    - **E1.** For all j, ρ, σ ≥ 0 put κ = 26(3j + ρ) + 1 and λ = (161j + 53ρ + σ + 3)(ℓ + 1). There is an
@@ -54,13 +56,20 @@ reading the Lean text in `LEAN610/conj6/Conj6/`. Difficulty: ★ routine, ★★
    - **E-D6 (E1 for every fibre).** E1 is stated for arbitrary n₀, s, T; the size hypothesis (S) is replaced
      by the two facts it was used for (`hT`, `hpb`), as CHECK asks. The family of position sets contains the
      empty set and is bounded by b^(2j).
-4. **Compiled in the scratch package:** every statement of §1 and §5 (with `sorry`); and, **without `sorry`**:
-   the arithmetic of E-D1 (`gcd_dvd_of_primepow_free`, `dvd_of_mul_primepow_free`), the Bonferroni inequality
-   of E-D2 (`bonf_sign`, `prod_one_sub_bonf`), E1 summed over patterns (`count_in_set`) and the moment lemma
-   (`count_avoid`), both from `E1` as stated, the model mean (`mu_near`), the parameter lemma of the law of
-   large numbers (`paramsL`, five conjuncts), `card_midE`, `big_ell2`, and the numerics of θ (`numericsT`).
-   So the two new arguments (E-D1, E-D2) are checked by the kernel down to the statement of E1, and what
-   remains for E1 is the generalisation of four proved lemmas of `conj6`.
+4. **Compiled in the scratch package** (`eventeo:~/research/leanc/scratch-e/`, full build exit 0, log
+   `logs/b11-all.log`; axioms `logs/a02-axioms.log`): every statement of §1 and §5 (with `sorry`, in
+   `Defs.lean`, `Moments.lean`, `Roots.lean`); and, **proved without `sorry`** (primed names, files
+   `Try1`–`Try8`, `Final`; each depends only on `propext`, `Classical.choice`, `Quot.sound`):
+   - **the whole E1 group:** `dvd_of_mul_primepow_free` (E-D1), `big_ltK`, `big_leK`, `res_of_g1K`, **`es_resK`
+     (Lemma P′)**, `ResK_congr`, `resWK_congr`, `card_resK_le` (Lemma C′), `sum_resWK_le`, `card_div_le`,
+     `card_famE_le`, **`card_excE_le` (Proposition X′)**, `joint_countK`, **`E1`**;
+   - **the moment group:** `bonf_sign`, `prod_one_sub_bonf` (E-D2), `count_in_set`, **`count_avoid`**,
+     `one_add_pow_le`, `tail_small`, `avoid_small`, `moment1`, `moment2`, **`fibre_var`, `fibre_lln`**;
+   - **parameters and numerics:** `big_ell2`, `card_midE`, `paramsL` (five conjuncts), `paramsT` (all),
+     `exists_prefixE`, `mu_near`, `numericsT`, `block_mod`, `T6_of_theta`.
+   Not proved (statements compile): `E1_block`, `binom_moment`, the lemmas about I_b (`Roots`), `LLN_cov`,
+   `LLN`, `almost_all_lower`, `count_geT`, `theta_holds`, `theta_I`, `conj6_theta`, `E3`. These scratch proofs
+   are test proofs by the designer: they have not been audited, and they live only on eventeo.
 5. **The check's instructions are followed:** `phase_poly`, `numE_spec`, `numE_not_dvd` are used as they stand
    (their Lean statements already have no coprimality and no goodness hypothesis); the exceptional set is one
    Markov bound over the sum over all position sets; Lemma R is not needed at all; the variance is direct;
@@ -402,21 +411,26 @@ Module headers as in `conj6`: `set_option linter.unusedVariables false`, `open F
 
 ### 3.2 Modules, contents, sizes
 
-| module | content | lines (est.) | of which compiled in scratch |
+| module | content | lines (est.) | proved in scratch (file) |
 |---|---|---|---|
-| `Edge.Defs` | the definitions of §1.2; `Res_iff_ResK`, `T6_iff` | 90 | 90 |
-| `Edge.Arith` | `gcd_dvd_of_primepow_free`, `dvd_of_mul_primepow_free`, `big_ltK`, `big_leK`, `card_div_le`, `card_famE_le`, `big_ell2`, `block_mod` | 150 | 75 |
-| `Edge.PhaseK` | `res_of_g1K`, `es_resK` (Lemma P′) | 170 | 0 |
-| `Edge.ResonanceK` | `ResK_congr`, `resWK_congr`, `resWK_nonneg`, `card_resK_le`, `sum_resWK_le`, `card_excE_le` (Proposition X′) | 280 | 0 |
-| `Edge.EquiK` | `joint_countK`, `E1`, `E1_block` | 240 | 0 |
-| `Edge.Bonf` | `bonf_sign`, `prod_one_sub_bonf` | 100 | 100 |
-| `Edge.Occupancy` | `count_in_set`, `count_avoid`, `binom_moment`, `tail_small`, `one_add_pow_le`, `avoid_small`, `moment1`, `moment2`, `fibre_var`, `fibre_lln` | 400 | 190 |
-| `Edge.Roots` | `root_len`, `I_convex`, `card_I_ge`, `card_partial_le`, `card_block_fibres`, `distinctLetters_eq`, `distinct_vs_missing`, `mu_near` | 330 | 70 |
-| `Edge.LLN` | `card_midE`, `paramsL`, `LLN_cov`, `LLN`, `almost_all_lower` | 300 | 45 |
-| `Edge.Theta` | `paramsT`, `numericsT`, `exists_prefixE`, `count_geT`, `theta_holds`, `T6_of_theta`, `theta_I`, `conj6_theta` | 330 | 20 |
+| `Edge.Defs` | the definitions of §1.2; `Res_iff_ResK`, `T6_iff` | 90 | 90 (`Defs`, `Moments`, `Roots`, `Try4`) |
+| `Edge.Arith` | `gcd_dvd_of_primepow_free`, `dvd_of_mul_primepow_free`, `big_ltK`, `big_leK`, `card_div_le`, `card_famE_le`, `big_ell2`, `block_mod` | 150 | 150: all (`Try1`, `Try2`, `Try4`, `Try5`) |
+| `Edge.PhaseK` | `res_of_g1K`, `es_resK` (Lemma P′) | 130 | 130: all (`Try5`) |
+| `Edge.ResonanceK` | `ResK_congr`, `resWK_congr`, `resWK_nonneg`, `card_resK_le`, `sum_resWK_le`, `card_excE_le` (Proposition X′) | 260 | 260: all (`Try6`, `Try7`) |
+| `Edge.EquiK` | `joint_countK`, `E1`, `E1_block` | 280 | 240: `joint_countK`, `E1` (`Try6`, `Try7`) |
+| `Edge.Bonf` | `bonf_sign`, `prod_one_sub_bonf` | 100 | 100: all (`Try1`) |
+| `Edge.Occupancy` | `count_in_set`, `count_avoid`, `binom_moment`, `tail_small`, `one_add_pow_le`, `avoid_small`, `moment1`, `moment2`, `fibre_var`, `fibre_lln` | 500 | 470: all but `binom_moment` (`Final`, `Try4`, `Try8`) |
+| `Edge.Roots` | `root_len`, `I_convex`, `card_I_ge`, `card_partial_le`, `card_block_fibres`, `distinctLetters_eq`, `distinct_vs_missing`, `mu_near` | 330 | 70: `mu_near` (`Try2`) |
+| `Edge.LLN` | `card_midE`, `paramsL`, `LLN_cov`, `LLN`, `almost_all_lower` | 300 | 45: `card_midE`, `paramsL` (five conjuncts) (`Try2`) |
+| `Edge.Theta` | `paramsT`, `numericsT`, `exists_prefixE`, `count_geT`, `theta_holds`, `T6_of_theta`, `theta_I`, `conj6_theta` | 330 | 100: `paramsT`, `exists_prefixE`, `numericsT`, `T6_of_theta` (`Try4`, `Final`, `Try1`) |
 | `Edge.E3` | `E3` | 110 | 0 |
 | `Edge.lean`, `Check.lean` | imports; `#print axioms` | 30 | |
-| | **total** | **≈ 2,500** | **≈ 590** |
+| | **total** | **≈ 2,600** | **≈ 1,650** (of which ≈ 1,450 are proofs) |
+
+In the scratch package the proved lemmas carry a prime (`E1'`, `card_excE_le'`, …) because the unprimed names
+are the `sorry` statements of `Defs.lean`, `Moments.lean`, `Roots.lean`; `Final.lean` repeats `count_in_set`,
+`count_avoid`, `exists_prefixE` on top of the proved `E1'`, `card_excE_le'` (double primes). Assembling the
+package (M0) is: one module per row, the primed proofs under the unprimed names, in the order of §3.3.
 
 ### 3.3 Dependency graph, and what runs in parallel
 
@@ -787,6 +801,18 @@ Conventions as in `conj6`: every module starts with `set_option linter.unusedVar
 printed in §1 are not repeated. Mathlib names in `code font` were checked in this Mathlib (by compiling a proof
 that uses them, or with `#check`, `scratch-e/ScratchE/Names.lean`), unless marked (to prove).
 
+**Status after the last scratch build (2026-12-12 04:00 UTC), which overrides the per-lemma plans below:** the plans of
+§5.3 (`res_of_g1K`, `es_resK`), §5.4 (all six lemmas), §5.5 (`joint_countK`, `E1`) and §5.7 (`avoid_small`,
+`moment1`, `moment2`, `fibre_var`, `fibre_lln`) were carried out as written and **compile without `sorry`**
+(`Try5.lean`, `Try6.lean`, `Try7.lean`, `Try8.lean`); the plans are kept as the description of those proofs.
+Three things differed from the plans: in `joint_countK` the two `ite`s are rewritten with `if_pos h`,
+`if_pos h'` where `h'` restates `h` through `pos`; in `card_excE_le` the parameters are introduced as opaque
+variables (`obtain ⟨κ, hκ⟩ : ∃ κ, κ = kapE j ρ := ⟨_, rfl⟩`, likewise `lam`, `Ediv`, `Eres`, `f`, `C`) and the
+membership in `excE` is unfolded once (`hmem`); in `fibre_var` the hypotheses with `2 ^ 100` in ℝ must be kept
+out of the context of `nlinarith`/`norm_num` ("maximum recursion depth": derive `116 ≤ b` in ℕ and cast).
+Still to prove: `E1_block` (§5.5), `binom_moment` (§5.7), §5.8 except `mu_near`, §5.9 except `card_midE` and
+five conjuncts of `paramsL`, §5.10 `count_geT`, `theta_holds`, `theta_I`, `conj6_theta`, §5.11.
+
 ### 5.1 `Edge.Defs` ★ (compiled)
 
 The definitions of §1.2, and for θ (compiled in `Try4.lean`):
@@ -805,7 +831,7 @@ theorem Res_iff_ResK … : Conj6.Res b lam pos fq a ↔ ResK b lam (b ^ Conj6.ka
 theorem T6_iff : Conj6.T6 ↔ Theta 633 1000 := Iff.rfl                                              -- proved
 ```
 
-### 5.2 `Edge.Arith` ★★ (E-D1's arithmetic; mostly **proved**)
+### 5.2 `Edge.Arith` ★★ (E-D1's arithmetic; all **proved**: `Try1`, `Try2`, `Try4`, `Try5`)
 
 ```lean
 theorem gcd_dvd_of_primepow_free {b lam n₀ : ℕ} (hb : 2 ≤ b) (hl : 1 ≤ lam)
@@ -836,7 +862,7 @@ theorem block_mod {b lam s T : ℕ} (hs : lam ≤ s) (H a : ℕ) :
   b²·(b^d)^26·b^m = b^(m + 26d + 2) (`ring`); 2^68 ≤ b and b·(b^d)^22 = b^(22d+1) ≤ b^(26d+1)
   (`← pow_mul`, `← pow_succ'`, `Nat.pow_le_pow_right`).
 
-### 5.3 `Edge.PhaseK` ★★ (Lemma P′)
+### 5.3 `Edge.PhaseK` ★★ (Lemma P′; **proved**: `Try5.lean`)
 
 ```lean
 theorem res_of_g1K {b : ℕ} (hb : 2 ≤ b) (pos : ι → ℕ × ℕ) (fq : ι → ℤ) {s lam n₀ Q : ℕ} (hl : 1 ≤ lam)
@@ -874,7 +900,7 @@ theorem es_resK {b s T lam d : ℕ} (hb : 2 ^ 80 ≤ b) (pos : ι → ℕ × ℕ
   `¬ 2 * s + lam ≤ lvl` and `hT`). The membership `Q ∈ Icc 1 (b ^ (26 * d + 1))` from `big_leK`.
   `hl` is used now (for `res_of_g1K`); `hfq` is dropped (it was unused).
 
-### 5.4 `Edge.ResonanceK` ★★ (Lemma C′, Proposition X′)
+### 5.4 `Edge.ResonanceK` ★★ (Lemma C′, Proposition X′; **proved**: `Try6.lean`, `Try7.lean`)
 
 ```lean
 theorem ResK_congr {b lam K : ℕ} (pos : ι → ℕ × ℕ) (fq : ι → ℤ) {a a' : ℕ}
@@ -918,7 +944,7 @@ theorem card_excE_le …                                            -- §1.3
      (`div_pow`, `field_simp`).
   The longest lemma of the E1 group (about 110 lines); statement and exponents are fixed by [bc §1].
 
-### 5.5 `Edge.EquiK` ★★ (E1)
+### 5.5 `Edge.EquiK` ★★ (E1; `joint_countK`, `E1` **proved**: `Try6.lean`, `Try7.lean`)
 
 `joint_countK` (statement in `scratch-e/ScratchE/Defs.lean`, compiled):
 
@@ -976,7 +1002,7 @@ theorem prod_one_sub_bonf {P : Type*} [DecidableEq P] (G : Finset P) (a : P → 
 Lemma D2.1. `Finset.induction_on`, `Finset.sum_powerset_insert`, `Finset.powersetCard_eq_filter`,
 `Even.neg_one_pow`, `Odd.neg_one_pow`. Imports only Mathlib.
 
-### 5.7 `Edge.Occupancy` ★★ (half **proved**)
+### 5.7 `Edge.Occupancy` ★★ (**proved** except `binom_moment`: `Final.lean`, `Try4.lean`, `Try8.lean`)
 
 - `count_in_set`: **proved** (`Try2.count_in_set'`; Lemma D2.2). `Fintype.piFinset (fun _ : J => U)`,
   `Fintype.card_piFinset`, `Finset.card_eq_sum_card_fiberwise`; the pattern w : ↥J → ℕ is extended to ℕ × ℕ by
@@ -1191,43 +1217,41 @@ with `abs_sum_le_sum_abs`. The count of the exceptional fibres is `X` times thei
 
 One leg ≈ 500–900 proved lines (the legs of `conj6` took 10–15 minutes each from a design of this kind).
 
-| | what | modules | depends on | size | parallel with |
+| | what | modules | depends on | new proved lines | parallel with |
 |---|---|---|---|---|---|
-| **M0** | skeleton: the package, every module with every statement of §1/§5 and `sorry`, the **proved** lemmas copied from `scratch-e` (`Try1`–`Try4`), `Check.lean`; full build | all | | 600 (existing) | |
-| **M1** | Lemma P′ | `Arith` (rest: `big_ltK`, `big_leK`), `PhaseK` | M0 | 200 | M2, M3, M4 |
-| **M2** | Lemma C′, Proposition X′, **E1** | `ResonanceK`, `EquiK` | M0 (statement of `es_resK`) | 520 | M1, M3, M4 |
-| **M3** | fibre moments and the fibre law of large numbers | `Occupancy` (rest) | M0 | 210 | M1, M2, M4 |
-| **M4** | roots of I_b | `Roots` (rest) | M0 | 260 | M1, M2, M3 |
-| **M5** | **the law of large numbers** | `LLN` | M3, M4 (statements) | 260 | M6, M7 |
-| **M6** | **θ = 0.6405** | `Theta` | M0 (`count_avoid`, `card_excE_le` statements) | 310 | M5, M7 |
-| **M7** | E3 | `E3` | M0 (`E1`, `card_block_fibres` statements) | 110 | M5, M6 |
-| **A** | audit as `LEANC/BRIEF-AUDIT.md` (axioms, statement against this blueprint, no `sorry`) | | all | | |
+| **M0** | **assemble the package from the scratch files:** `lakefile.toml`, manifest, packages links (§3.1); one module per row of §3.2 with the proved lemmas under their unprimed names (`Try1`–`Try8`, `Final`), every other statement of §1/§5 with `sorry`; `E1_block` (short); `Check.lean`; full build; **after M0, E1 (`card_excE_le`, `E1`) and the fibre law (`count_avoid`, `fibre_var`, `fibre_lln`) are complete in the package** | all | | 60 (the rest is copying 1,650 lines) | |
+| **M1** | roots of I_b | `Roots` (all but `mu_near`) | M0 | 260 | M2, M3 |
+| **M2** | **θ = 0.6405** | `Theta` (`count_geT`, `theta_holds`, `theta_I`, `conj6_theta`) | M0 | 230 | M1, M3 |
+| **M3** | E3; `binom_moment` | `E3`, `Occupancy` | M0 (statement of `card_block_fibres`) | 140 | M1, M2 |
+| **M4** | **the law of large numbers** | `LLN` (`paramsL` sixth conjunct, `LLN_cov`, `LLN`, `almost_all_lower`) | M1 (statements) | 250 | M2, M3 |
+| **A** | audit as `LEANC/BRIEF-AUDIT.md` (axioms, statements against §1, no `sorry`, the scratch proofs re-read) | | all | | |
 
-Order of priority if legs are scarce: M0, M1, M2 (E1 complete); M3, M4, M5 (the law of large numbers);
-M6; M7. With two builders: {M1, M2} then {M3, M4} then {M5, M6}, M7 with the audit. M6 can start right after
-M0 (it uses `count_avoid`, already proved from the statement of `E1`), so θ does not wait for the law of large
-numbers. Estimate: M0 plus **seven legs** (M1–M7), about 1,900 new proved lines.
+Order of priority if legs are scarce: M0 (which completes E1 and the fibre law); M1, M4 (the law of large
+numbers over I_b); M2 (θ); M3. With two builders: M0, then {M1, M2}, then {M4, M3}, then the audit. M2 does not
+wait for the law of large numbers. Estimate: M0 plus **four legs**, about 900 new proved lines.
 
-Riskiest first inside each: M2 `card_excE_le` (long arithmetic), M5 `LLN_cov` (assembly), M6 `theta_holds`
-(assembly), M4 `distinct_vs_missing` (lists against finsets).
+Riskiest first inside each: M4 `LLN_cov` (assembly), M2 `theta_holds` (assembly), M1 `distinct_vs_missing`
+(lists against finsets) and `card_block_fibres` (a bijection).
 
 ## 7. Risks and open choices
 
 ### 7.1 Risks, most serious first
 
-1. **The three assemblies are not test-proved:** `LLN_cov` (fibres to roots), `theta_holds`, `card_excE_le`.
-   Each is bookkeeping over lemmas whose statements compile and whose mathematics is in §4 with [bc] checks,
-   but each is 110–170 lines with casts between ℕ and ℝ and filters over dependent sums. If one stalls: for
-   `LLN_cov`, the fallback statement is the fibre law `fibre_lln` plus `E3`-style counting (no loss of
-   mathematics, a weaker headline); for `theta_holds`, 640/1000; for `card_excE_le`, nothing weaker is useful
-   (E1 depends on it), but its exponents are exact identities [bc §1].
-2. **The E1 group is a re-proof, not a reuse.** Five proved lemmas of `conj6` (`es_res`, `card_res_le`,
-   `sum_resW_le`, `exists_prefix`, `joint_count`) must be re-proved with parameters. The proofs are known to
-   compile for the old constants and the changes are listed line by line (§3.4, §5.3–§5.5), but `es_resK`
-   has symbolic exponents (26d + 1) where `es_res` had literals, so some `omega`/`norm_num` steps of the old
-   proof will need `ring_nf` or explicit `pow_add`. Not tried in the scratch package.
-3. **`omega` and recursion depth.** `paramsL`, `paramsT` need `set_option maxRecDepth 20000`; they pass, in 2–6
-   s. A formaliser who changes a parameter must rerun [bc §6], [bc §9] first.
+1. **The two assemblies over I_b are not test-proved:** `LLN_cov` (fibres to roots) and `theta_holds`. Each is
+   bookkeeping over lemmas that are proved or whose statements compile, and whose mathematics is in §4 with
+   [bc] checks, but each is 130–170 lines with casts between ℕ and ℝ and filters over dependent sums; and
+   `LLN_cov` rests on the seven unproved lemmas of `Roots` (his `Nat.digits` lists against positions; blocks
+   as `Finset.Ico`). If one stalls: for `LLN_cov` the fallback headline is the proved fibre law `fibre_lln`
+   (the same mathematics for every fibre outside the exceptional set, without the count over I_b); for
+   `theta_holds`, 640/1000.
+2. **The scratch proofs are unaudited and exist in one place.** E1 and the fibre law compile with the standard
+   axioms (`logs/a02-axioms.log`), but nobody has re-read the statements against PROOF beyond this blueprint,
+   and the files are only on eventeo (`~/research/leanc/scratch-e/ScratchE/`, 2,355 lines; no git, no mirror
+   on ivory: the designer may write only its own files there). M0 should start by putting them under
+   version control.
+3. **`omega`, `nlinarith` and recursion depth.** `paramsL`, `paramsT` need `set_option maxRecDepth 20000`; they
+   pass, in 2–6 s. `2 ^ 100` as a real hypothesis makes `norm_num`/`nlinarith` overflow: keep it in ℕ. A
+   formaliser who changes a parameter must rerun [bc §6], [bc §9] first.
 4. **θ's margin is 2.7·10^−5.** The numerical lemma is proved, and `paramsT` is proved with the bounds it
    needs (0.19999, 0.79999), so the risk is confined to the two estimates of `theta_holds` step 5
    (π ≤ e^(−g/b), η ≤ 10^−6), each with a factor of room.
@@ -1258,12 +1282,14 @@ Riskiest first inside each: M2 `card_excE_le` (long arithmetic), M5 `LLN_cov` (a
 
 ### 7.4 Not settled by this blueprint
 
-- `LLN_cov`, `theta_holds`, `card_excE_le`, `es_resK`, `joint_countK`, `E1`, `E3`, `moment2`, `fibre_var`,
-  `distinct_vs_missing`, `card_partial_le`, `card_block_fibres`, `root_len` are designed and their statements
-  compile, but no proof of them was attempted.
+- `LLN_cov`, `LLN`, `almost_all_lower`, `theta_holds`, `count_geT`, `theta_I`, `conj6_theta`, `E3`, `E1_block`,
+  `binom_moment`, `root_len`, `I_convex`, `card_I_ge`, `card_partial_le`, `card_block_fibres`,
+  `distinctLetters_eq`, `distinct_vs_missing` and the sixth conjunct of `paramsL` are designed and their
+  statements compile, but no proof of them was attempted. A statement among them may need a hypothesis
+  adjusted when it is proved (`distinct_vs_missing` and `card_partial_le` are the likeliest).
 - Whether `Finset.card_eq_sum_card_fiberwise` or an explicit `card_biUnion` is shorter for the disjoint blocks
   in `LLN_cov` step 4 and in `E3`.
-- The exact form of the final cast in `E1` from `joint_countK` (`X * (b⁻¹)^k` against `b^T / b^k`).
+- The central limit theorem (PROOF §6.2) and N_A for A ≠ {0} are outside this design (§7.3).
 
 ## Appendix A. Mathlib names and pitfalls (v4.36.0, rev fc4f59e5)
 
@@ -1298,10 +1324,11 @@ Use `Nat.length_digits b n hb hn : (Nat.digits b n).length = Nat.log b n + 1` wi
 
 ## What is finished, what is missing (state at the last save)
 
-- 2026-12-12 03:50 UTC: §0–§7 and Appendix A written. Every statement of §1 and §5 compiles in `scratch-e`
-  (`Defs.lean`, `Moments.lean`, `Roots.lean`, θ's definitions and `paramsT` in `Try4.lean`); proved there
-  without `sorry` of their own: `gcd_dvd_of_primepow_free`, `dvd_of_mul_primepow_free`, `bonf_sign`,
-  `prod_one_sub_bonf`, `numericsT` (`Try1`); `big_ell2`, `card_midE`, `paramsL` (five conjuncts), `mu_near`,
-  `count_in_set` (`Try2`); `count_avoid` (`Try3`); `block_mod`, `card_famE_le`, `card_div_le`,
-  `one_add_pow_le`, `tail_small`, `paramsT`, `exists_prefixE` (`Try4`). The check script passes
-  (`blueprintE_check_out.txt`). Missing: nothing of the brief's list; not attempted: the proofs named in §7.4.
+- 2026-12-12 04:04 UTC: §0–§7 and Appendix A written and brought up to date with the scratch package. Every
+  statement of §1 and §5 compiles in `scratch-e` (`Defs.lean`, `Moments.lean`, `Roots.lean`, θ's definitions
+  in `Try4.lean`). Proved there without `sorry` (list in §0 item 4; files `Try1`–`Try8`, `Final`; full build
+  `logs/b11-all.log`; axioms `logs/a02-axioms.log`): the whole E1 group including **`E1'` and
+  `card_excE_le'`**, the moment group including **`count_avoid''`, `fibre_var'`, `fibre_lln'`**, the parameter
+  lemmas and numerics. The check script passes (`blueprintE_check_out.txt`: 509,834 checks, 0 failed, 10 s).
+  Missing from the brief's list: nothing. Not attempted: the proofs named in §7.4 (the roots of I_b, the
+  law of large numbers over I_b, θ's assembly, E3).

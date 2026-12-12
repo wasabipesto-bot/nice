@@ -1,0 +1,13 @@
+ScratchE/Try4.lean:208:73: error: linarith failed to find a contradiction
+case h1
+b : ℕ
+hb : 2 ^ 100 ≤ b
+hb2 : 2 ≤ b
+this : 0 ≤ Nat.log 2 b
+a✝ : (161 * 10 + 53 * 1 + 2 + 3) * (Nat.log 2 b + 1) < (161 * 10 + 53 * 1 + 2 + 3) * (Nat.log 2 b + 1) - 2 + 2
+⊢ False
+failed
+
+real	0m14.682s
+user	0m18.071s
+sys	0m2.280s

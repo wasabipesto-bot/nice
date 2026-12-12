@@ -1,0 +1,227 @@
+ScratchE/Try8.lean:99:74: error: unsolved goals
+case pos
+b σ s T n₀ : ℕ
+hb : 2 ^ 100 ≤ b
+G : Finset (ℕ × ℕ)
+hG : GoodFibre b (KL b) 2 σ s T n₀ G
+hGb : #G ≤ b
+hb2 : 2 ≤ b
+hbpos : 0 < ↑b
+hb2R : 2 ≤ ↑b
+X : ℝ
+hX : X = ↑b ^ T
+hX0 : 0 ≤ X
+η : ℝ
+hη : η = 19 / ↑b ^ 2
+hη0 : 0 ≤ η
+c₁ : ℝ
+hc₁ : c₁ = (1 - 1 / ↑b) ^ #G + η
+c₂ : ℝ
+hc₂ : c₂ = (1 - 2 / ↑b) ^ #G + η
+h1b : 0 ≤ 1 - 1 / ↑b
+h2b : 0 ≤ 1 - 2 / ↑b
+hc₁0 : 0 ≤ c₁
+hc₂0 : 0 ≤ c₂
+n v : ℕ
+x✝¹ : v ∈ range b
+w : ℕ
+x✝ : w ∈ range b
+hiff : (∀ p ∈ G, dg b p n ∉ {v, w}) ↔ (∀ p ∈ G, dg b p n ≠ v) ∧ ∀ p ∈ G, dg b p n ≠ w
+h1 : ∀ p ∈ G, dg b p n ≠ v
+h2 : ∀ p ∈ G, dg b p n ≠ w
+⊢ (if ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = w then
+      if ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v then 1 else 0
+    else 0) =
+    if (∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v) ∧ ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = w then 1
+    else 0
+
+case neg
+b σ s T n₀ : ℕ
+hb : 2 ^ 100 ≤ b
+G : Finset (ℕ × ℕ)
+hG : GoodFibre b (KL b) 2 σ s T n₀ G
+hGb : #G ≤ b
+hb2 : 2 ≤ b
+hbpos : 0 < ↑b
+hb2R : 2 ≤ ↑b
+X : ℝ
+hX : X = ↑b ^ T
+hX0 : 0 ≤ X
+η : ℝ
+hη : η = 19 / ↑b ^ 2
+hη0 : 0 ≤ η
+c₁ : ℝ
+hc₁ : c₁ = (1 - 1 / ↑b) ^ #G + η
+c₂ : ℝ
+hc₂ : c₂ = (1 - 2 / ↑b) ^ #G + η
+h1b : 0 ≤ 1 - 1 / ↑b
+h2b : 0 ≤ 1 - 2 / ↑b
+hc₁0 : 0 ≤ c₁
+hc₂0 : 0 ≤ c₂
+n v : ℕ
+x✝¹ : v ∈ range b
+w : ℕ
+x✝ : w ∈ range b
+hiff : (∀ p ∈ G, dg b p n ∉ {v, w}) ↔ (∀ p ∈ G, dg b p n ≠ v) ∧ ∀ p ∈ G, dg b p n ≠ w
+h1 : ∀ p ∈ G, dg b p n ≠ v
+h2 : ¬∀ p ∈ G, dg b p n ≠ w
+⊢ (if ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = w then
+      if ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v then 1 else 0
+    else 0) =
+    if (∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v) ∧ ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = w then 1
+    else 0
+
+case pos
+b σ s T n₀ : ℕ
+hb : 2 ^ 100 ≤ b
+G : Finset (ℕ × ℕ)
+hG : GoodFibre b (KL b) 2 σ s T n₀ G
+hGb : #G ≤ b
+hb2 : 2 ≤ b
+hbpos : 0 < ↑b
+hb2R : 2 ≤ ↑b
+X : ℝ
+hX : X = ↑b ^ T
+hX0 : 0 ≤ X
+η : ℝ
+hη : η = 19 / ↑b ^ 2
+hη0 : 0 ≤ η
+c₁ : ℝ
+hc₁ : c₁ = (1 - 1 / ↑b) ^ #G + η
+c₂ : ℝ
+hc₂ : c₂ = (1 - 2 / ↑b) ^ #G + η
+h1b : 0 ≤ 1 - 1 / ↑b
+h2b : 0 ≤ 1 - 2 / ↑b
+hc₁0 : 0 ≤ c₁
+hc₂0 : 0 ≤ c₂
+n v : ℕ
+x✝¹ : v ∈ range b
+w : ℕ
+x✝ : w ∈ range b
+hiff : (∀ p ∈ G, dg b p n ∉ {v, w}) ↔ (∀ p ∈ G, dg b p n ≠ v) ∧ ∀ p ∈ G, dg b p n ≠ w
+h1 : ¬∀ p ∈ G, dg b p n ≠ v
+h2 : ∀ p ∈ G, dg b p n ≠ w
+⊢ (if ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = w then
+      if ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v then 1 else 0
+    else 0) =
+    if (∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v) ∧ ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = w then 1
+    else 0
+
+case neg
+b σ s T n₀ : ℕ
+hb : 2 ^ 100 ≤ b
+G : Finset (ℕ × ℕ)
+hG : GoodFibre b (KL b) 2 σ s T n₀ G
+hGb : #G ≤ b
+hb2 : 2 ≤ b
+hbpos : 0 < ↑b
+hb2R : 2 ≤ ↑b
+X : ℝ
+hX : X = ↑b ^ T
+hX0 : 0 ≤ X
+η : ℝ
+hη : η = 19 / ↑b ^ 2
+hη0 : 0 ≤ η
+c₁ : ℝ
+hc₁ : c₁ = (1 - 1 / ↑b) ^ #G + η
+c₂ : ℝ
+hc₂ : c₂ = (1 - 2 / ↑b) ^ #G + η
+h1b : 0 ≤ 1 - 1 / ↑b
+h2b : 0 ≤ 1 - 2 / ↑b
+hc₁0 : 0 ≤ c₁
+hc₂0 : 0 ≤ c₂
+n v : ℕ
+x✝¹ : v ∈ range b
+w : ℕ
+x✝ : w ∈ range b
+hiff : (∀ p ∈ G, dg b p n ∉ {v, w}) ↔ (∀ p ∈ G, dg b p n ≠ v) ∧ ∀ p ∈ G, dg b p n ≠ w
+h1 : ¬∀ p ∈ G, dg b p n ≠ v
+h2 : ¬∀ p ∈ G, dg b p n ≠ w
+⊢ (if ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = w then
+      if ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v then 1 else 0
+    else 0) =
+    if (∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = v) ∧ ∀ (a b_1 : ℕ), (a, b_1) ∈ G → ¬dg b (a, b_1) n = w then 1
+    else 0
+ScratchE/Try8.lean:133:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try8.lean:138:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ScratchE/Try8.lean:150:37: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try8.lean:110:12: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ScratchE/Try8.lean:110:16: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ScratchE/Try8.lean:173:14: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+ScratchE/Try8.lean:208:34: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+ScratchE/Try8.lean:224:13: error: linarith failed to find a contradiction
+b σ s T n₀ : ℕ
+hb : 2 ^ 100 ≤ b
+G : Finset (ℕ × ℕ)
+hG : GoodFibre b (KL b) 2 σ s T n₀ G
+hGb : #G ≤ b
+hbR : 2 ^ 100 ≤ ↑b
+hb116 : 116 ≤ ↑b
+hbpos : 0 < ↑b
+h1b : 0 ≤ 1 - 1 / ↑b
+h2b : 0 ≤ 1 - 2 / ↑b
+π₁ : ℝ
+hπ₁1 : π₁ ≤ 1
+hπ₁ : π₁ = (1 - 1 / ↑b) ^ #G
+π₂ : ℝ
+hπ21 : π₂ ≤ π₁ ^ 2
+hπ₂ : π₂ = (1 - 2 / ↑b) ^ #G
+X : ℝ
+hX : X = ↑b ^ T
+hπ₁0 : 0 ≤ π₁
+hX0 : 0 ≤ X
+S1 : ℝ
+hS1 : S1 = ∑ x ∈ range (b ^ T), ↑(missing b G (n₀ + x * b ^ s))
+S2 : ℝ
+m2 : S2 ≤ X * (↑b * π₁ + 19 / ↑b + ↑b ^ 2 * π₂ + 19)
+hS2 : S2 = ∑ x ∈ range (b ^ T), ↑(missing b G (n₀ + x * b ^ s)) ^ 2
+e : ∑ x ∈ range (b ^ T), (↑(missing b G (n₀ + x * b ^ s)) - ↑b * π₁) ^ 2 = S2 - 2 * (↑b * π₁) * S1 + X * (↑b * π₁) ^ 2
+μ : ℝ
+m1 : |S1 - X * μ| ≤ X * (19 / ↑b)
+hμ : μ = ↑b * π₁
+hμ0 : 0 ≤ μ
+hμb : μ ≤ ↑b
+a1 : -(X * (19 / ↑b)) ≤ S1 - X * μ
+hS1lo : X * μ - X * (19 / ↑b) ≤ S1
+h2 : 2 * μ * (X * μ - X * (19 / ↑b)) ≤ 2 * μ * S1
+h19 : 19 / ↑b ≤ 1
+hμdiv : μ * (19 / ↑b) = 19 * π₁
+hbπ : ↑b ^ 2 * π₂ ≤ μ ^ 2
+hbr : μ + 19 / ↑b + ↑b ^ 2 * π₂ + 19 - μ ^ 2 + 2 * (19 * π₁) ≤ 3 / 2 * ↑b
+e3 :
+  X * (μ + 19 / ↑b + ↑b ^ 2 * π₂ + 19 - μ ^ 2 + 2 * (19 * π₁)) =
+    X * (μ + 19 / ↑b + ↑b ^ 2 * π₂ + 19) - 2 * μ * (X * μ - X * (19 / ↑b)) + X * μ ^ 2
+a✝ : X * (μ + 19 / ↑b + ↑b ^ 2 * π₂ + 19) - 2 * μ * (X * μ - X * (19 / ↑b)) + X * μ ^ 2 < S2 - 2 * μ * S1 + X * μ ^ 2
+⊢ False
+failed
+'Edge.fibre_var'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Edge.fibre_lln'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+real	0m8.899s
+user	0m10.610s
+sys	0m2.098s

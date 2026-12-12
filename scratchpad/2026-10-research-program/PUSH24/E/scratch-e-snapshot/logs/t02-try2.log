@@ -1,0 +1,112 @@
+ScratchE/Try2.lean:51:13: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+ScratchE/Try2.lean:51:43: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+ScratchE/Try2.lean:76:52: error: unsolved goals
+b g : ℕ
+hb : 2 ≤ b
+hg : g ≤ b
+hbR : 2 ≤ ↑b
+hb0 : 0 < ↑b
+hgR : ↑g ≤ ↑b
+hg0 : 0 ≤ ↑g
+u : ℝ
+hu : u = 1 / ↑b
+hbu : ↑b * u = 1
+hu0 : 0 < u
+hu1 : u ≤ 1 / 2
+h1u : 0 < 1 - u
+he1 : Real.exp (-1) ≤ 1
+he0 : 0 < Real.exp (-1)
+hb1 : 0 < ↑b - 1
+h : 1 / (↑b - 1) + 1 ≤ Real.exp (1 / (↑b - 1))
+⊢ ↑b = 1 + (↑b - 1)
+ScratchE/Try2.lean:144:25: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try2.lean:148:27: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try2.lean:153:27: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try2.lean:156:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.431 ∈ Fintype.piFinset ?m.430
+in the target expression
+  (fun x p => dg b (↑p) (n₀ + x * b ^ s)) x ∈ ↑(Fintype.piFinset fun x => U)
+
+b j ρ σ s T n₀ : ℕ
+hb : 2 ^ 100 ≤ b
+G J : Finset (ℕ × ℕ)
+hJG : J ⊆ G
+hJ : #J ≤ j
+U : Finset ℕ
+hU : U ⊆ range b
+hpos :
+  ∀ p ∈ G,
+    (p.1 = 2 ∨ p.1 = 3) ∧
+      s + 2 * lamE b j ρ σ ≤ p.2 ∧
+        (p.1 = 2 → p.2 + kapE j ρ + 2 ≤ 2 * (s + T)) ∧ (p.1 = 3 → p.2 + kapE j ρ + 2 ≤ 3 * (s + T)) ∧ p.2 + 1 ≤ b
+hT : s + lamE b j ρ σ + kapE j ρ ≤ T
+hn₀ : n₀ % b ^ lamE b j ρ σ ∉ excE b j ρ σ
+hbpos : 0 < ↑b
+W : Finset (↥J → ℕ) := Fintype.piFinset fun x => U
+hW : W = Fintype.piFinset fun x => U
+hWcard : #W = #U ^ #J
+ext : (↥J → ℕ) → ℕ × ℕ → ℕ := fun w p => if h : p ∈ J then w ⟨p, h⟩ else 0
+hext : ext = fun w p => if h : p ∈ J then w ⟨p, h⟩ else 0
+x : ℕ
+hx : x ∈ ↑({x ∈ range (b ^ T) | ∀ p ∈ J, dg b p (n₀ + x * b ^ s) ∈ U})
+⊢ (fun x p => dg b (↑p) (n₀ + x * b ^ s)) x ∈ ↑(Fintype.piFinset fun x => U)
+ScratchE/Try2.lean:166:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ScratchE/Try2.lean:176:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑b ^ T * (↑(#U) / ↑b) ^ #J * (2 / ↑b ^ ρ)
+in the target expression
+  |∑ x ∈ W, ↑(#({x_1 ∈ range (b ^ T) | ∀ p ∈ J, (n₀ + x_1 * b ^ s) ^ p.1 / b ^ p.2 % b = ext x p})) -
+        ∑ w ∈ W, ↑b ^ T / ↑b ^ #J| ≤
+    (∑ w ∈ W, ↑b ^ T / ↑b ^ #J) * (2 / ↑b ^ ρ)
+
+b j ρ σ s T n₀ : ℕ
+hb : 2 ^ 100 ≤ b
+G J : Finset (ℕ × ℕ)
+hJG : J ⊆ G
+hJ : #J ≤ j
+U : Finset ℕ
+hU : U ⊆ range b
+hpos :
+  ∀ p ∈ G,
+    (p.1 = 2 ∨ p.1 = 3) ∧
+      s + 2 * lamE b j ρ σ ≤ p.2 ∧
+        (p.1 = 2 → p.2 + kapE j ρ + 2 ≤ 2 * (s + T)) ∧ (p.1 = 3 → p.2 + kapE j ρ + 2 ≤ 3 * (s + T)) ∧ p.2 + 1 ≤ b
+hT : s + lamE b j ρ σ + kapE j ρ ≤ T
+hn₀ : n₀ % b ^ lamE b j ρ σ ∉ excE b j ρ σ
+hbpos : 0 < ↑b
+W : Finset (↥J → ℕ) := Fintype.piFinset fun x => U
+hW : W = Fintype.piFinset fun x => U
+hWcard : #W = #U ^ #J
+ext : (↥J → ℕ) → ℕ × ℕ → ℕ := fun w p => if h : p ∈ J then w ⟨p, h⟩ else 0
+hext : ext = fun w p => if h : p ∈ J then w ⟨p, h⟩ else 0
+hfib :
+  #({x ∈ range (b ^ T) | ∀ p ∈ J, dg b p (n₀ + x * b ^ s) ∈ U}) =
+    ∑ w ∈ W, #({x ∈ range (b ^ T) | ∀ p ∈ J, (n₀ + x * b ^ s) ^ p.1 / b ^ p.2 % b = ext w p})
+hE :
+  ∀ w ∈ W,
+    |↑(#({x ∈ range (b ^ T) | ∀ p ∈ J, (n₀ + x * b ^ s) ^ p.1 / b ^ p.2 % b = ext w p})) - ↑b ^ T / ↑b ^ #J| ≤
+      2 * ↑b ^ T / ↑b ^ (#J + ρ)
+e1 : ↑b ^ T * (↑(#U) / ↑b) ^ #J = ∑ w ∈ W, ↑b ^ T / ↑b ^ #J
+e2 : ↑b ^ T * (↑(#U) / ↑b) ^ #J * (2 / ↑b ^ ρ) = ∑ w ∈ W, 2 * ↑b ^ T / ↑b ^ (#J + ρ)
+⊢ |∑ x ∈ W, ↑(#({x_1 ∈ range (b ^ T) | ∀ p ∈ J, (n₀ + x_1 * b ^ s) ^ p.1 / b ^ p.2 % b = ext x p})) -
+        ∑ w ∈ W, ↑b ^ T / ↑b ^ #J| ≤
+    (∑ w ∈ W, ↑b ^ T / ↑b ^ #J) * (2 / ↑b ^ ρ)
+
+real	0m12.488s
+user	0m15.674s
+sys	0m2.268s

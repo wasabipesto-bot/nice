@@ -5,6 +5,137 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LOW.1 Lower base thresholds for the digit-sum theorem in three stages, proved in Lean 4 and audited: ln b ≥ 27.64, 163.96, 824.24 for d = 2, 3, 4 at k = 4, against 151.38, 946.23, 5650.73 (2026-12-12 02:12–04:15 UTC; eventeo; `PUSH24/T/digitsum-low/`)
+
+- **What** (in the audit's words, `PUSH24/T/digitsum-low/AUDIT.md` §4). Package `digitsum-low` (libraries
+  `WeylLow`, `DigitSumLow`; 11 modules, 3,815 lines, 3,861 with the roots and `Check.lean`) on `weyl-top`,
+  `digitsum-crude` and `digitsum-exact`. Three final statements, each the explicit Theorem C of `digitsum-exact` in
+  case (β) form: for d ≥ 2, an integer k ≥ 2 and b with **(ln b + 4)^(k·g) ≤ b^(k−1)** and a separate 2-power
+  hypothesis; P ∈ ℤ[X] of degree d, leading coefficient 0 < ℓ ≤ b^a′, P ≥ 0 on ℕ; m ≥ (dH)² with H the height of
+  the lower coefficients; m₁ ∈ {0, 1}; w the number of digits of P(m), A = max(1, ⌈log_b w⌉); **W ≤ w**;
+  0 ≤ C ≤ 0.33√(ln w), |s − w(b − 1)/2| ≤ C·b·√w and **(C + 1)D/√w ≤ 10⁻³**: N_s = m(b − 1)ν·U_w(s)(1 + ϑ) with
+  |ϑ| ≤ 25(C + 1)D/√w + 0.45·w^(−1/3), (b − 1)ν = R_P(s)(1 + η), |η| ≤ (b − 1)/m, and N_s = 0 when R_P(s) = 0.
+  - **Stage 1, `low_C_written`:** κ = 1 − 1/k in condition (K), the written exponents of Theorem A; g = 10, 46, 218;
+    separate hypothesis 2^(2a_d + c_d + 4) ≤ b (2^32, 2^140, 2^665).
+  - **Stage 2, `low_C`:** a sharper top-coefficient inverse theorem, `invTopLow` (Theorem A′, with `vinogradov2`
+    = Lemma V′ and `invTop_two`): (a′, e′, c′, f′) = (3, 2, 13, 4), (25, 10, 39, 14), (117, 42, 141, 50) for d = 2, 3, 4
+    against the written (6, 2, 16, 6), (31, 10, 74, 26), (129, 42, 403, 134): a, c, f smaller, e the same (the
+    comparison is not a Lean statement); g = 8, 34, 134; separate 2^23, 2^93, 2^379.
+  - **Stage 3, `low_C_dy`:** dyadic arcs; g = e′ + f′ = 6, 24, 92; separate 5·2^(2a′ + c′ + 4) ≤ b.
+- **Thresholds** (least ln b allowed by the first hypothesis; claimed = evaluated by the audit from the Lean
+  hypotheses, `audit/numbers.py`, every entry to two decimals), at k = 4 and, in brackets, the infimum as k → ∞
+  (not attained):
+
+  | stage | d = 2 | d = 3 | d = 4 |
+  |---|---|---|---|
+  | packages of 2026-12-11 (B₀(d)) | 151.38 | 946.23 | 5650.73 |
+  | S1 | 54.19 (37.18) | 362.04 (255.75) | 2243.21 (1610.29) |
+  | S2 | 40.49 (27.63) | 251.25 (176.69) | 1278.67 (914.20) |
+  | S3 | 27.64 (18.75) | 163.96 (114.62) | 824.24 (587.15) |
+
+- **How.** Design `PUSH24/T/BLUEPRINT-T.md` (one Fable designer, 42 minutes, back 02:54 UTC; kill criterion, a gain
+  under ×1.5 in ln B₀, not met). Independent paper check `PUSH24/T/CHECK.md` (one Opus reader, 02:54–03:20 UTC,
+  scripts `PUSH24/T/check2/`): all three stages sound, no ERROR; 76,901 adversarial instances of Lemma V′, 230
+  sums for Theorem A′₂, 432 parameter sets at bases that are not powers of 2, 0 failures; one slip that matters
+  (the blueprint's tables rounded to nearest, so never into Lean unrounded) and two thin justifications
+  supplied. Skeleton T0 (03:04–03:15, 57 theorems, 50 `sorry`); eight Opus legs on eventeo, up to six at once: T1
+  `Params` (03:16–03:26), T23 `Flat`, `Main` (03:17–03:24), W1 `Vinogradov2` (03:22–03:31), D2 `Dyadic/Big`,
+  `Generic` (to 03:32), D1 `Dyadic/Level` (03:26–03:35), W2 `Quadratic` (to 03:36), W3 `Expo2`, `Main`
+  (03:33–03:41), D3 `Dyadic/Main` (03:36–03:48). **No statement or definition was changed by any leg.**
+- **Audit TA** (a fresh agent, 03:49–04:15 UTC; `PUSH24/T/digitsum-low/AUDIT.md`, evidence `audit/`): rebuild from
+  the mirror (sha256 equal to the integration head `667bc6d`; dependencies identical to the audited mirrors),
+  exit 0, 18,340 jobs, nothing of Mathlib compiled; 13 statements on the three standard axioms; no forbidden
+  construct; the definitions read from `#print` and the D rows recomputed (316 and 1119 also in Lean); all nine
+  thresholds re-evaluated; non-vacuous for P = X^d at the least power of 2 and of 6 above each threshold
+  (|ϑ| ≤ 0.025; for example stage 2, d = 2, b = 2^59 from w ≈ 1.1·10¹¹). **No ERROR; two GAPs:** **G1**, the
+  theorems are the explicit form only: the range of w is the two hypotheses W ≤ w and (C + 1)D/√w ≤ 10⁻³ (D grows
+  linearly in k and in A); there is no case "w ≥ b suffices", no ∀ε∃m₀ and no tendsto statement in Lean (the
+  asymptotic theorem follows on paper for fixed b, P, C, not in Lean). **G2**, the thresholds are the k = 4 values;
+  the least ln b decreases strictly in k with an infimum that is not attained, and D ∝ k, so a smaller base costs
+  a later range of w; the separate 2-power hypothesis is implied numerically by the first for every k ≥ 2 and
+  d ≤ 8, but not in Lean: the theorems carry it.
+- **Verdict.** In Lean, the explicit local limit theorem for the digit sum of P(n) now holds from ln b ≥ 27.64,
+  163.96, 824.24 (d = 2, 3, 4, k = 4), with the range conditions and the separate hypothesis as above; squares in
+  base 2^64 are covered (stage 2 at k = 4). Bases 2 and 10 remain out of reach of the method.
+
+## BX.4 Below exhaustive, round 4: six lenses and an outside consultation, all closed (2026-12-12 02:32–03:54 UTC; ivory; `PUSH24/X/BRIEF.md`, `PUSH24/X/X1` … `X6b`, `ADVISOR/2026-12-12-subexp.md`)
+
+- **Set-up.** One explorer per lens, each obliged to end with an exact probe or a proof of failure against
+  `PUBLIC/DEAD-ENDS.md`, with tools the earlier rounds lacked (the exact finite Fourier expansion of a digit
+  event, the inverse theorem for cubic sums with explicit exponents, the prescribable low digits). Bar for a
+  structural gain: ×1.3.
+- **X1, lattices** [M]: fails. A lattice call finds a planted root only when the prescribed block is about 3u
+  digits (squares) or 5–6u (cubes) for u unknown digits; 232 of 232 pairs tested lose, by ×1.3–11
+  (`PUSH24/X/X1/NOTES.md`).
+- **X2, the two ends together** [P/M]: fails. Every batch test on the bilinear structure is one digit tree
+  deepened by k levels; ×1.000 against the best-shaped overlap join at bases 10–25 (`PUSH24/X/X2/NOTES.md`).
+- **X3, carries as a finite machine** [P/M]: fails. Beyond a tree node only the next digit's coset of
+  gcd(2a₀, b) or gcd(3a₀², b) is known; it removes 1.8 % and 0.7 % of pairs at bases 64 and 65 in a model
+  (`PUSH24/X/X3/NOTES.md`).
+- **X4, counting without visiting with the exact expansion** [P/M]: fails. No main-term-plus-sizes bound can
+  certify an empty subtree; an exact truncation needs 10³–10⁹ times more frequencies than the subtree has points
+  (`PUSH24/X/X4/NOTES.md`).
+- **X5, where the odds are** [M]: fails. Production's fields at bases 64 and 65 differ by at most about 1 %;
+  reordering by leading digits gives ×1.01–1.02 on a first pass for +7.7 % on the whole base
+  (`PUSH24/X/X5/NOTES.md`).
+- **X6 and X6b, top certificates on root cells** [M]: sound and outside the view model, but fails by the rule fixed
+  beforehand: the best hybrid order keeps ×1.136 fewer words on 25 whole base-64 slices against the ×1.15 line;
+  without reordering ×1.077 (a small optimisation, not a structural gain) (`PUSH24/X/X6/NOTES.md`,
+  `PUSH24/X/X6b/NOTES.md`).
+- **Outside consultation** (an outside model, two turns, $1.69; `ADVISOR/2026-12-12-subexp.md`, tests
+  `ADVISOR/2026-12-12-subexp-tests/`) [P/M]: resonant progressions and denominator indexes; its lemmas verified
+  exactly, then closed by its own overlap-exchange argument: k extra certified digits per low entry compete with
+  b^⌈k/2⌉ (deepening the low tree), not with the completions avoided; cheap runs only on a cone of 123 of
+  1.15·10⁶ low residues at base 40. Kept as the benchmark for future certificate ideas.
+- **Framing of conjecture 2** (from the consultation; a model-based remark, not a proof): the known methods cost
+  N_b·e^(−cb), not b^(L/2) (base 64: 10^18–10^19 against N = 10^22.6 and b^(L/2) = 10^11.7); under the uniform-digit
+  model the expected number of nice numbers exceeds b^((1/2−ε)L) once b is above about 2 × 10⁴, so the literal
+  statement cannot hold there; meaningful targets are a larger c (limits 0.187 for plain pair testing, 0.478 for
+  ideal reporting, I(u) = u + (1 − u)ln(1 − u)) or a cost far below the pair count at bases 60–200.
+- **Verdict.** Line X closed: six lenses and the consultation, seven rows in `PUBLIC/DEAD-ENDS.md` §1. Nothing
+  below exhaustive search; a negative for these approaches as tried, not a theorem about all methods.
+
+## LADDER.1 Conjecture 10's statement for every even base, and exact balance among m blocks of the alphabet, proved in Lean 4 and audited (2026-12-12 02:19–03:53 UTC; eventeo; `PUSH24/L/ladder/`)
+
+- **What** (in the audit's words, `PUSH24/L/ladder/AUDIT.md` §3). Package `ladder` (library `Ladder`, 3,031 lines
+  in ten modules) on `conj10`, `weyl-top`, `digitsum-crude` and the conjectures repository pinned at
+  `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`:
+  - **`conj10_even`:** there are a real c > 0 and a natural B such that for every natural b with 2 ∣ b, b mod 5 ≠ 1,
+    b ≥ B: c·|A_b|/√b ≤ #{n ∈ A_b : lowHalfCount(b, n) = b/2}, through the imported `Niceness.A` and
+    `Niceness.lowHalfCount`. c = 1/8 and B = 2^80000 are the proof's witnesses, not in the theorem's type (GAP 1);
+    the explicit form is **`main10_even`**: for b ≥ 2^80000, 2 ∣ b and any `Setup b w₂ w₃ N₁ M`,
+    #{t < M : Cong}/(8√b) ≤ #{t < M : Cong ∧ Scnt = b/2} (zero-padded digits, no b mod 5 hypothesis). The audit
+    derived `Niceness.conj10` from `conj10_even` in Lean in four lines.
+  - **`mainJ_r`, `mainJ`, `mainJ_lower`:** for m ≥ 2, m ∣ b, (m(⌊log₂ b⌋ + 5))^447 ≤ b and a `Setup` interval, with
+    C = #{t < M : (b − 1) ∣ n² + n³}, X the number of those t for which every block c < m of b/m consecutive
+    labels receives exactly b/m of the w₂ lowest digits of n² and the w₃ lowest of n³ (zero-padded),
+    P = b!/((b/m)!^m·m^b) and D = (37548(m + 4) + 2)(⌊log₂ b⌋ + 1): |X − C·P| ≤ 2(m(4D)²/b)·C·P, and
+    C·(m!/(2m^m))/√(b^(m−1)) ≤ X. C and X count the congruence set of an interval, not A_b, and b need not be even
+    (GAP 2); the stated D is `mainJ_r` at r = 446 (`mainJ_r`: 1 ≤ r ≤ 446, D = (84(m + 4)(r + 1) + 2)(⌊log₂ b⌋ + 1)
+    under (m(⌊log₂ b⌋ + 5))^(446(r+1)) ≤ b^r; GAP 4).
+  - **`theoremJ_A`:** for m ≥ 2, m ∣ b, 2 ∣ b, b mod 5 ≠ 1, (m(⌊log₂ b⌋ + 5))^447 ≤ b:
+    (m!/(2m^m))·|A_b|/√(b^(m−1)) ≤ #{n ∈ A_b : every block receives exactly b/m of the digits of n² and n³}. The
+    lower bound only, through A_b; it needs b even (GAP 3).
+- **Range.** (m(⌊log₂ b⌋ + 5))^447 ≤ b allows m = 2ʲ up to j ≈ k/447 at b = 2ᵏ, against k/2328 in the written
+  Theorem J (C10J.1), and any m dividing b; the smallest admissible ⌊log₂ b⌋ is 6064 (m = 2), 6356 (m = 3), 6562
+  (m = 4). Two arguments compiled in the design give the wider range: any κ < 1 in the level sum, and the cube's
+  arc from the top coefficient alone.
+- **How.** Design `PUSH24/L/BLUEPRINT-L.md` (one Fable designer, 67 minutes, back 03:19 UTC; scratch package with
+  36 lemmas proved; the third rung, the digit sum in this frame, left out: about 550 more lines for a weaker error
+  than the written one). Skeleton S0 (03:19–03:27; ten modules, 52 `sorry`); six Opus legs on eventeo: M1 `Even`
+  (03:28–03:36), M6 `ParamsJ` (to 03:39), M2 `ExpandL`, `Blocks` (to 03:42), M3 `CompareL` (to 03:44), M7 `MainJ`
+  (to 03:46), M5 `CountJ` (to 03:48). **No statement was changed by any leg.**
+- **Audit** (a fresh Opus agent, build 03:49–03:50, report 03:53 UTC; `PUSH24/L/ladder/AUDIT.md`, evidence
+  `audit/`): rebuild from the mirror (sha256 of all 16 tracked files equal to the integration head `563008a`;
+  pinned clone clean), exit 0, 18,350 jobs, only the `Ladder` targets built; 66 `#print axioms` lines, standard
+  axioms only; no forbidden construct; nothing declared in `Niceness`; non-vacuous: (m, b) = (2, 2^6101),
+  (3, 3·2^6400), (4, 2^6701) satisfy every hypothesis (`decide +kernel`), and the hypotheses force the relative
+  error 2m(4D)²/b ≤ 1/2. **Every claimed theorem proved; no ERROR; four GAPs of wording** (above).
+- **Verdict.** Conjecture 10's statement holds in Lean for every even base with b mod 5 ≠ 1 (not only b = 2ᵏ).
+  Exact balance among m blocks is proved in Lean two-sided over the congruence set of an interval, and as a lower
+  bound over A_b, with a wider range of m than the written Theorem J. Not proved: the two-sided estimate through
+  A_b; anything about A_b for b ≡ 1 mod 5.
+
 ## LEAN610.6 The conjectures repository's own `conj6` (existence form) proved in Lean 4 and audited, from the base 2^100 on (2026-12-11 22:46 – 2026-12-12 01:35 UTC; eventeo; `LEAN610/conj6/`)
 
 - **What.** `theorem Conj6.conj6_holds : Niceness.conj6`, his statement imported unchanged from

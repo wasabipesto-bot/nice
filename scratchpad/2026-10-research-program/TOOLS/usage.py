@@ -17,10 +17,13 @@ CAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "usage_calibratio
 
 
 def week_start(t):
-    d = t.replace(minute=0, second=0, microsecond=0)
-    while not (d.weekday() == RESET_WEEKDAY and d.hour == RESET_HOUR_UTC):
-        d -= dt.timedelta(hours=1)
-    return d
+    """The last weekly reset: Sunday 09:00 in New York (the user, 2026-12-12: "it resets Sunday 9am Eastern")."""
+    from zoneinfo import ZoneInfo
+    ny = t.astimezone(ZoneInfo("America/New_York"))
+    d = ny.replace(hour=9, minute=0, second=0, microsecond=0)
+    while d.weekday() != 6 or d > ny:
+        d -= dt.timedelta(days=1)
+    return d.astimezone(dt.timezone.utc)
 
 
 def family(model):
@@ -133,9 +136,13 @@ def main():
         fm = cal.get("fable_meter") or {}
         fu = sum(units(v) for (where, fam), v in tot.items() if fam == "fable") / 1e6
         fest = fm.get("pct_per_Munit", 0) * fu
-        print(f"estimated Fable meter: {fest:.0f}%  (ceiling {fm.get('ceiling_pct')}%; {fu:.1f} M Fable units; "
-              f"no Fable subagents from {fm.get('no_subagents_from_pct')}%)")
-        hit = est >= cal.get("budget_pct", 100) or (fm and fest >= fm.get("ceiling_pct", 100))
+        ceil, nosub = fm.get("ceiling_pct"), fm.get("no_subagents_from_pct")
+        ov = fm.get("override") or {}
+        if ov and until < dt.datetime.fromisoformat(ov["until"]):
+            ceil, nosub = ov.get("ceiling_pct", ceil), ov.get("no_subagents_from_pct", nosub)
+        print(f"estimated Fable meter: {fest:.0f}%  (ceiling {ceil}%; {fu:.1f} M Fable units; "
+              f"no Fable subagents from {nosub}%)")
+        hit = est >= cal.get("budget_pct", 100) or (fm and fest >= (ceil or 100))
         print("BUDGET " + ("REACHED" if hit else "not reached"))
 
 

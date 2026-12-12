@@ -238,3 +238,24 @@ winds down the same way; from 70 % on the Fable meter no subagent runs on Fable 
 Fable design in flight, the edge model's, finishes) and this thread works in single steps per hand-back with
 short messages. I still do not ask for readings.
 
+## 2026-12-12 (a second meter reading, recorded 2026-12-12 04:09 UTC)
+
+"Current: 48% all 72% fable"
+
+What I did: the tool read 49 % and 71 % at that minute; calibration nudged (0.245 and 0.73 % per million units).
+The Fable meter is rising about 1.5 points an hour from this thread alone while hand-backs are frequent; with
+the last Fable subagent finished, the 80 % ceiling is about five busy hours away. Legs are now sized larger so
+that fewer hand-backs reach this thread.
+
+## 2026-12-12 (the Fable ceiling and the reset time, recorded 2026-12-12 04:18 UTC)
+
+"Plan to run fable up to 95% of the allowance this week, it resets Sunday 9am Eastern. Next week reset to the
+80% cap."
+
+What I did: `TOOLS/usage.py` now starts the week on Sunday 09:00 in New York (14:00 UTC; I had assumed 05:00
+UTC) and takes a Fable ceiling of 95 % until 2026-12-13 14:00 UTC, 80 % after (`TOOLS/usage_calibration.json`,
+recalibrated on the reading of 04:08 UTC with the corrected week). The all-models budget stays 75 %. With the
+room: Fable subagents are allowed again below 86 % for work where design insight decides the outcome; the
+first is line V (conjecture 5 through a local limit theorem for the digit-count vector in a fixed large
+base), started the same hour.
+

@@ -1,0 +1,12 @@
+import ScratchE.Defs
+import ScratchE.Moments
+import ScratchE.Roots
+import ScratchE.Try1
+import ScratchE.Try2
+import ScratchE.Try3
+import ScratchE.Try4
+import ScratchE.Try5
+import ScratchE.Try6
+import ScratchE.Try7
+import ScratchE.Final
+import ScratchE.Try8

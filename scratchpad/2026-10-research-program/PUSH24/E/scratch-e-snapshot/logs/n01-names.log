@@ -1,0 +1,58 @@
+@Nat.factorial_mul_pow_le_factorial : ∀ {m n : ℕ}, m.factorial * (m + 1) ^ n ≤ (m + n).factorial
+@Nat.choose_le_pow_div : ∀ {α : Type u_1} [inst : Semifield α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α]
+  (r n : ℕ), ↑(n.choose r) ≤ ↑n ^ r / ↑r.factorial
+ScratchE/Names.lean:4:8: error(lean.unknownIdentifier): Unknown constant `Nat.le_digits_len_le`
+Nat.getD_digits : ∀ (n i : ℕ) {b : ℕ}, 2 ≤ b → (b.digits n).getD i 0 = n / b ^ i % b
+@List.toFinset_card_le : ∀ {α : Type u_1} [inst : DecidableEq α] (l : List α), l.toFinset.card ≤ l.length
+Real.exp_one_lt_d9 : Real.exp 1 < 2.7182818286
+Real.exp_one_gt_d9 : 2.7182818283 < Real.exp 1
+@Finset.exists_mem_notMem_of_card_lt_card : ∀ {α : Type u_1} {s t : Finset α}, s.card < t.card → ∃ e ∈ t, e ∉ s
+@Finset.card_le_card_of_injOn : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β),
+  Set.MapsTo f ↑s ↑t → Set.InjOn f ↑s → s.card ≤ t.card
+@Nat.lt_pow_succ_log_self : ∀ {b : ℕ}, 1 < b → ∀ (x : ℕ), x < b ^ (Nat.log b x).succ
+@Finset.exists_le_of_sum_le : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] [inst_1 : LinearOrder M]
+  {f g : ι → M} {s : Finset ι} [IsOrderedCancelAddMonoid M],
+  s.Nonempty → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i → ∃ i ∈ s, f i ≤ g i
+Nat.card_multiples : ∀ (n p : ℕ), {e ∈ Finset.range n | p ∣ e + 1}.card = n / p
+ScratchE/Names.lean:14:8: error(lean.unknownIdentifier): Unknown constant `Nat.card_primeFactors_le_log`
+@Finset.card_biUnion_le : ∀ {ι : Type u_1} {M : Type u_2} [inst : DecidableEq M] {s : Finset ι} {t : ι → Finset M},
+  (s.biUnion t).card ≤ ∑ a ∈ s, (t a).card
+@Finset.sum_le_card_nsmul : ∀ {ι : Type u_1} {N : Type u_2} [inst : AddCommMonoid N] [inst_1 : Preorder N]
+  [AddLeftMono N] (s : Finset ι) (f : ι → N) (n : N), (∀ x ∈ s, f x ≤ n) → s.sum f ≤ s.card • n
+Nat.choose_le_pow : ∀ (n k : ℕ), n.choose k ≤ n ^ k
+@Finset.card_powersetCard : ∀ {α : Type u_1} (n : ℕ) (s : Finset α), (Finset.powersetCard n s).card = s.card.choose n
+@Finset.min'_le : ∀ {α : Type u_1} [inst : LinearOrder α] (s : Finset α) (x : α) (H2 : x ∈ s), s.min' ⋯ ≤ x
+@Finset.le_max' : ∀ {α : Type u_1} [inst : LinearOrder α] (s : Finset α) (x : α) (H2 : x ∈ s), x ≤ s.max' ⋯
+ScratchE/Names.lean:21:8: error(lean.unknownIdentifier): Unknown constant `Nat.digits_len`
+@Nat.digits_lt_base : ∀ {b m d : ℕ}, 1 < b → d ∈ b.digits m → d < b
+@List.mem_iff_getElem : ∀ {α : Type u_1} {a : α} {l : List α}, a ∈ l ↔ ∃ i, ∃ (h : i < l.length), l[i] = a
+@Nat.lt_base_pow_length_digits : ∀ {b m : ℕ}, 1 < b → m < b ^ (b.digits m).length
+ScratchE/Names.lean:25:8: error(lean.unknownIdentifier): Unknown constant `Nat.digits_length_le_iff_lt_base_pow`
+ScratchE/Names.lean:26:8: error(lean.unknownIdentifier): Unknown constant `Nat.lt_base_pow_iff_digits_length_le`
+@Real.sqrt_le_sqrt : ∀ {x y : ℝ}, x ≤ y → √x ≤ √y
+@Real.sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x
+@Real.mul_self_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x * √x = x
+@Finset.card_sdiff_of_subset : ∀ {α : Type u_1} {s t : Finset α} [inst : DecidableEq α],
+  s ⊆ t → (t \ s).card = t.card - s.card
+@Finset.sum_card_inter : ∀ {α : Type u_1} [inst : DecidableEq α] {s : Finset α} {B : Finset (Finset α)} {n : ℕ},
+  (∀ a ∈ s, {b ∈ B | a ∈ b}.card = n) → ∑ t ∈ B, (s ∩ t).card = s.card * n
+@Finset.card_filter_le : ∀ {α : Type u_1} (s : Finset α) (p : α → Prop) [inst : DecidablePred p],
+  (Finset.filter p s).card ≤ s.card
+@Finset.filter_or : ∀ {α : Type u_1} (p q : α → Prop) [inst : DecidablePred p] [inst_1 : DecidablePred q]
+  [inst_2 : DecidableEq α] (s : Finset α), {a ∈ s | p a ∨ q a} = Finset.filter p s ∪ Finset.filter q s
+@Finset.card_union_le : ∀ {α : Type u_1} [inst : DecidableEq α] (s t : Finset α), (s ∪ t).card ≤ s.card + t.card
+@Nat.primeFactors_mono : ∀ {m n : ℕ}, m ∣ n → n ≠ 0 → m.primeFactors ⊆ n.primeFactors
+@Nat.le_of_mem_primeFactors : ∀ {n p : ℕ}, p ∈ n.primeFactors → p ≤ n
+@Nat.Prime.two_le : ∀ {p : ℕ}, Nat.Prime p → 2 ≤ p
+@Finset.sum_boole : ∀ {ι : Type u_1} {R : Type u_2} [inst : AddCommMonoidWithOne R] (p : ι → Prop)
+  [inst_1 : DecidablePred p] (s : Finset ι), (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card
+@Nat.cast_div_le : ∀ {α : Type u_1} [inst : Semifield α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α] {m n : ℕ},
+  ↑(m / n) ≤ ↑m / ↑n
+@Finset.card_image_le : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [inst : DecidableEq β],
+  (Finset.image f s).card ≤ s.card
+@Finset.card_nsmul_le_sum : ∀ {ι : Type u_1} {N : Type u_2} [inst : AddCommMonoid N] [inst_1 : Preorder N]
+  [AddLeftMono N] (s : Finset ι) (f : ι → N) (n : N), (∀ x ∈ s, n ≤ f x) → s.card • n ≤ s.sum f
+@abs_sub_abs_le_abs_sub : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]
+  (a b : G), |a| - |b| ≤ |a - b|
+@Finset.card_filter : ∀ {ι : Type u_1} (p : ι → Prop) [inst : DecidablePred p] (s : Finset ι),
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
