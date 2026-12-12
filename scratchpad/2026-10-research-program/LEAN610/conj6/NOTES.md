@@ -147,12 +147,12 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Phase | `es_res` (D4.4) | thm | §5.7 | proved (S3) | S3 |
 | Phase | `le_lvl`, `res_of_g2`, `res_of_g1`, `g1_int`, `big_lt`, `big_le` | thm | helpers (S3) | proved | S3 |
 | Resonance | `resW` | def | §5.8 | def | S5 |
-| Resonance | `numE_not_dvd` (D4.5) | thm | §5.8 | sorry | S5 |
-| Resonance | `Res_congr` (D4.3) | thm | §5.8 | sorry | S5 |
-| Resonance | `card_res_le` (D4.7) | thm | §5.8 | sorry | S5 |
-| Resonance | `sum_resW_le` | thm | §5.8 | sorry | S5 |
-| Resonance | `exists_prefix` (D4.8) | thm | §5.8 | sorry | S5 |
-| Equi | `joint_count` (D4.9) | thm | §5.9 | sorry | S5 |
+| Resonance | `numE_not_dvd` (D4.5) | thm | §5.8 | proved (S5) | S5 |
+| Resonance | `Res_congr` (D4.3) | thm | §5.8 | proved (S5) | S5 |
+| Resonance | `card_res_le` (D4.7) | thm | §5.8 | proved (S5) | S5 |
+| Resonance | `sum_resW_le` | thm | §5.8 | proved (S5) | S5 |
+| Resonance | `exists_prefix` (D4.8) | thm | §5.8 | proved (S5) | S5 |
+| Equi | `joint_count` (D4.9) | thm | §5.9 | proved (S5) | S5 |
 | Bonferroni | `bonferroni4` | thm | §5.10 | proved | S6 |
 | Bonferroni | `sum_choose_count` | thm | §5.10 | sorry | S6 |
 | Bonferroni | `bonferroni_count` | thm | §5.10 | sorry | S6 |
@@ -162,7 +162,7 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Main | `conj6_holds` | thm | §1.2, §5.12 | proved (via `T6_holds`) | S7 |
 
 Per module (defs / proved / `sorry`): Bridge 1/6/0, Params 9/3/2, Lead 0/0/1, Digits 0/0/4 (after S4: 0/4/0), LinCong 0/0/4 (after S4: 0/4/0, 1 helper),
-Greedy 0/0/2 (after S4: 0/2/0, 5 helpers), Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5 (after S1: 0/15/0, with 4 helpers), Phase 4/2/5 (after S3: 4/13/0, 6 helpers), Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
+Greedy 0/0/2 (after S4: 0/2/0, 5 helpers), Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5 (after S1: 0/15/0, with 4 helpers), Phase 4/2/5 (after S3: 4/13/0, 6 helpers), Resonance 1/0/5 (after S5: 1/5/0), Equi 0/0/1 (after S5: 0/1/0), Bonferroni 0/1/2,
 Main 0/1/3. Total 21 / 23 / 43.
 
 ## Deviations
@@ -396,6 +396,42 @@ harmless warning remains (`big_le`, "exponent 309 exceeds the threshold 256 … 
   (`dcoef_zero`, phase 0 = 0); the rest ≤ Σ_{fq≠0} Wt·‖S‖ ≤ Σ_{¬Res} Wt·δX + Σ_{Res} Wt·X ≤ δX·b⁸ + X·resW
   (`norm_dcoef_le`, `es_res`, trivial bound) ≤ 2X·b^−6.
 
+## S6 (`Params`, `Bonferroni`, `Lead`): proof plan (runner S6, clone `t6-s6`, started 2026-12-12 00:45 UTC)
+
+- `params_ok`: `big_b hb` gives 8·10⁸·(ℓ+1) ≤ b (ℓ an atom: everything is linear in b, ℓ); `2^100 ≤ b` as a
+  literal; unfold `lam kap LL ss TT`, `omega` (h5 gives 5L ≥ b). `(good b).card`: a helper `card_good` =
+  `card_union_of_disjoint` (first components differ) + `card_product` + `Nat.card_Icc`, then `omega`.
+  Margins: 10000g − 7999b ≥ b − 10⁴(λ + κ + 9) and 20000(s−λ) − 1996b ≥ 4b − 10⁴(3λ + κ + 4): both need
+  only b ≥ 10⁵·(ℓ+1)-ish; `big_b` gives 8·10⁸.
+- `good_spec`: `simp [good, P2, P3, mem_union, mem_product, mem_Icc, mem_Ico]` then `omega` per conjunct with the
+  linear facts of `params_ok`.
+- `sum_choose_count`: per x, C(#(G.filter q_x), j) = #(powersetCard j (G.filter q_x)) = #{J ∈ powersetCard j G :
+  ∀ p ∈ J, q_x p} (helper `powersetCard_filter_eq`); both sides become Σ_x Σ_J 1[∀ p ∈ J, val p x = v]
+  (`card_eq_sum_ones`, `sum_filter`), `sum_comm`.
+- `bonferroni_count`: RHS = Σ_x Σ_{v∈V} 1[c_v(x) ≠ 0] with c_v(x) = #(G.filter (val · x = v)); `bonferroni4` cast
+  to ℝ gives 1[c ≠ 0] ≥ c − C(c,2) + C(c,3) − C(c,4); sum over x (swap with v), `sum_choose_count` for
+  j = 1..4 turns Σ_x C(c,j) into Σ_{J ∈ powersetCard j G} N_J(v); bound each N_J by `h` (|J| = j, `abs_le`):
+  lower for j = 1, 3, upper for j = 2, 4; `card_powersetCard`; sum over v ∈ V (constant in v).
+- `lead_ok`: generic `lead_reduce` (from (R) with ℓ₂ = 2L−2+e₂, ℓ₃ = 3L−3+e₃: multiply the bounds on c₀, c₀+1 by
+  (b^(L−1))^e) and four cases on (b+3) % 5 with r = `Nat.sqrt b` ≥ 8 (as §4 D1, J1); polynomial facts by
+  `nlinarith` after writing r = r' + 1 etc.
+
+### S5 result (runner S5, 2026-12-12 00:55 UTC)
+
+All six open statements proved exactly as stated (`git diff bd4d0ff` of `Resonance.lean`, `Equi.lean` removes
+only the six `:= sorry`); no helper lemmas, no deviation, no request. D4.5–D4.9 went through as written; the plan
+above is what compiled. The dependent index type ↥J gave no trouble (no `Fin j` fallback): `Fintype.card_coe`,
+`Subtype.val_injective`, and `Finset.single_le_sum (f := fun J => resW … (fun p : J => ↑p) a')` with `f` given
+explicitly. Axioms of all six: `propext`, `Classical.choice`, `Quot.sound` (`logs/s5-axioms.lean`, run after
+`Phase` was handed in). Module builds 5–9 s each. Pitfalls met: (1) `Function.ne_iff` gives `fq i ≠ 0 i`
+(Pi zero): `simpa`; (2) in `joint_count`, which is not under `open Classical`, the `classical` tactic in the proof
+was enough: `rw [Finset.sum_filter]` on `resW` and `simp only [hR]` matched the `ite` with the classical
+instance; (3) `field_simp` closes `(b^14)⁻¹·b^8 = (b^6)⁻¹` alone (a following `ring` errors "no goals");
+(4) `Finset.prod_le_prod₀` for the norm of a product of `dcoef`; (5) `if_pos`/`if_neg` deprecated: `ite_eq_left`/
+`ite_eq_right` take the same arguments; (6) `Nat.lt_pow_succ_log_self (by norm_num) b` gives b < 2^(log₂ b + 1);
+the exponent-threshold warning on `b ^ 800` is harmless. Remaining warning: `Res_congr` does not use the
+section's `[DecidableEq ι]` (linter only; the statement is the design's).
+
 ## What to do next
 
 Rounds of §6: S1 (`ExpSum`) ∥ S2 (`Fourier`); S3 (`Phase`) ∥ S4 (`LinCong`, `Digits`, `Greedy`); S5
@@ -415,3 +451,6 @@ Each module depends only on the statements of its imports, so S4 and S6 can run 
   `logs/s4-handin.log`), mirror synced.
 - 2026-12-12 00:44 UTC, runner S3: `Phase` done (5 statements proved as stated, 6 helpers), clone `t6-s3`, handed in at
   `2109655` (integration full build exit 0, 14 `sorry` warnings left, none in `Phase`; log `logs/s3-handin.log`), mirror synced.
+- 2026-12-12 00:55 UTC, runner S5: `Resonance`, `Equi` done (6 statements proved as stated, no helpers, no deviation), clone
+  `t6-s5`, handed in at `2ac851e` (integration full build exit 0, 4 `sorry` warnings left: `Lead` 1, `Main` 3; log
+  `logs/s5-handin2.log`), mirror synced.

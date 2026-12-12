@@ -3,7 +3,8 @@ import Mathlib
 /-!
 # `Conj6.Params`: the parameters as functions of `b` (BLUEPRINT-6 §2.1, §5.11; PROOF §7.2, §7.4, §7.5)
 
-Milestone S6. Proved at S0 (copied from `scratch-6`): `big_ell`, `big_b`, `numerics`.
+Milestone S6. Proved at S0 (copied from `scratch-6`): `big_ell`, `big_b`, `numerics`; at S6: `params_ok`,
+`good_spec` (both `omega` with `ℓ = Nat.log 2 b` as an atom and `big_b`), helper `card_good`.
 `good_spec` carries `lam b ≤ LL b - 1` (BLUEPRINT-6-CHECK, finding J4; used by `Res_congr` in `Main`).
 -/
 
@@ -48,13 +49,31 @@ theorem big_b {b : ℕ} (hb : 2 ^ 100 ≤ b) : 8 * 10 ^ 8 * (Nat.log 2 b + 1) �
   have hl : 100 ≤ Nat.log 2 b := Nat.le_log_of_pow_le (by norm_num) hb
   exact (big_ell _ hl).trans (Nat.pow_log_le_self 2 hb0)
 
+/-- the number of good positions (helper for `params_ok`) -/
+theorem card_good (b : ℕ) :
+    (good b).card = (2 * LL b - kap - 4 + 1 - (ss b + lam b)) + (3 * LL b - kap - 5 + 1 - (ss b + lam b)) := by
+  unfold good
+  rw [card_union_of_disjoint]
+  · simp only [card_product, card_singleton, Nat.card_Icc, one_mul]
+  · rw [disjoint_left]
+    intro p hp hq
+    simp only [mem_product, mem_singleton] at hp hq
+    omega
+
 /-- everything `Main` needs to know about the parameters -/
 theorem params_ok {b : ℕ} (hb : 2 ^ 100 ≤ b) (h5 : b % 5 ≠ 1) :
     1 ≤ lam b ∧ lam b ≤ ss b ∧ ss b + lam b + kap ≤ TT b ∧ ss b + TT b = LL b - 1 ∧
       10 * (ss b - lam b) ≤ b ∧ b ≤ 5 * LL b ∧ 3 * LL b ≤ b ∧
       (good b).card = 5 * LL b - 2 * ss b - 2 * lam b - 2 * kap - 7 ∧
       1996 * b ≤ 10000 * (2 * (ss b - lam b)) ∧ 2 * (ss b - lam b) ≤ b ∧
-      7999 * b + 30000 ≤ 10000 * (good b).card ∧ 10 * (good b).card ≤ 8 * b := sorry
+      7999 * b + 30000 ≤ 10000 * (good b).card ∧ 10 * (good b).card ≤ 8 * b := by
+  have h := big_b hb
+  have hb' : 1267650600228229401496703205376 ≤ b := by norm_num at hb; exact hb
+  rw [card_good]
+  unfold TT ss LL lam kap
+  unfold ell at *
+  generalize Nat.log 2 b = l at *
+  omega
 
 /-- the facts about the good positions and the counted positions used in `Main` (blueprint §5.11, last
 paragraph); the first conjunct `lam b ≤ LL b - 1` is BLUEPRINT-6-CHECK J4 (`b ^ lam ∣ b ^ (L - 1)`, so the root
@@ -65,7 +84,19 @@ theorem good_spec {b : ℕ} (hb : 2 ^ 100 ≤ b) (h5 : b % 5 ≠ 1) :
         (p.1 = 2 → p.2 + kap + 2 ≤ 2 * ss b + 2 * TT b) ∧
         (p.1 = 3 → p.2 + kap + 2 ≤ 3 * ss b + 3 * TT b) ∧ p.2 + 1 ≤ b ∧
         (p.1 = 2 → p.2 ∈ P2 b) ∧ (p.1 = 3 → p.2 ∈ P3 b)) ∧
-      (∀ i ∈ P2 b, i < 2 * LL b - 1) ∧ (∀ i ∈ P3 b, i < 3 * LL b - 2) := sorry
+      (∀ i ∈ P2 b, i < 2 * LL b - 1) ∧ (∀ i ∈ P3 b, i < 3 * LL b - 2) := by
+  have h := big_b hb
+  have hb' : 1267650600228229401496703205376 ≤ b := by norm_num at hb; exact hb
+  simp only [good, P2, P3, mem_union, mem_product, mem_singleton, mem_Icc, mem_Ico]
+  unfold TT ss LL lam kap
+  unfold ell at *
+  generalize Nat.log 2 b = l at *
+  refine ⟨by omega, ?_, ?_, ?_⟩
+  · rintro ⟨e, t⟩ hp
+    simp only at hp ⊢
+    omega
+  · intro i hi; omega
+  · intro i hi; omega
 
 /-- the final inequality: `y = 2(s-λ)/b`, `G = g/b` -/
 theorem numerics {y G β : ℝ} (hy : (1996 : ℝ) / 10000 ≤ y) (hy1 : y ≤ 1)
