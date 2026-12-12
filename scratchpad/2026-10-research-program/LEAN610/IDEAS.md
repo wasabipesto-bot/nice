@@ -118,3 +118,8 @@
   g = 1600: 2·1600·(2·11 + 3) = 80000). Everything else in `Params` has slack: `eadd10` closes with p₀, s₀ ≤ 1500, and
   G^6000 ≤ (G^1600)^4 is enough. Per [bc §6], (2k+10)^1600 ≤ 2ᵏ already holds at k = 60000. A sharper threshold
   lemma, for G^1600 directly instead of (k+5)^3200, would give B = 2^60000 with no other change. Not pursued.
+
+- (runner S2, conj6, 2026-12-12) `sum_wt_le` proves Σ wt ≤ 1/b + 1 + (t+1)·ln b, and only rounds it to b² at the
+  end; the ℓ¹ bound b² per position (so b^8 for four positions) could be 2 + (t+1)·ln b ≤ 2 + b·ln b at no cost
+  if a later step wants a sharper constant. `dcoef_eq` (dcoef factored through the shift by c·b^t) is the
+  reusable form; `ee_fsum` (e of a Finset sum over any type) is a general lemma the core keeps private.

@@ -117,16 +117,16 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Fourier | `cen_eq_image` | thm | helper (scratch `Try1`) | proved | S2 |
 | Fourier | `abs_le_of_mem_cen` | thm | §5.5 | proved | S2 |
 | Fourier | `sum_ee_cen` (F0) | thm | §5.5 | proved | S2 |
-| Fourier | `digit_expand` (F1) | thm | §5.5 | sorry | S2 |
-| Fourier | `dcoef_zero` (F2) | thm | §5.5 | sorry | S2 |
-| Fourier | `norm_dcoef_le` (F2) | thm | §5.5 | sorry | S2 |
+| Fourier | `digit_expand` (F1) | thm | §5.5 | proved (S2) | S2 |
+| Fourier | `dcoef_zero` (F2) | thm | §5.5 | proved (S2) | S2 |
+| Fourier | `norm_dcoef_le` (F2) | thm | §5.5 | proved (S2) | S2 |
 | Fourier | `wt_nonneg` | thm | §5.5 | proved (one line, S0) | S2 |
-| Fourier | `wt_le_inv` (F3) | thm | §5.5 | sorry | S2 |
-| Fourier | `wt_le_abs` (F4) | thm | §5.5 | sorry | S2 |
-| Fourier | `wt_eq_zero_of_dvd` (F5) | thm | §5.5 | sorry | S2 |
-| Fourier | `sum_wt_le` (F6) | thm | §5.5 | sorry | S2 |
-| Fourier | `joint_expand` (F7) | thm | §5.5 | sorry | S2 |
-| Fourier | `sum_Wt_le` (F8) | thm | §5.5 | sorry | S2 |
+| Fourier | `wt_le_inv` (F3) | thm | §5.5 | proved (S2) | S2 |
+| Fourier | `wt_le_abs` (F4) | thm | §5.5 | proved (S2) | S2 |
+| Fourier | `wt_eq_zero_of_dvd` (F5) | thm | §5.5 | proved (S2) | S2 |
+| Fourier | `sum_wt_le` (F6) | thm | §5.5 | proved (S2) | S2 |
+| Fourier | `joint_expand` (F7) | thm | §5.5 | proved (S2) | S2 |
+| Fourier | `sum_Wt_le` (F8) | thm | §5.5 | proved (S2) | S2 |
 | ExpSum | `sum_classes` | thm | §5.6 | sorry | S1 |
 | ExpSum | `exists_class` | thm | §5.6 | sorry | S1 |
 | ExpSum | `int_of_dist_lt` | thm | §5.6 | proved | S1 |
@@ -160,7 +160,7 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Main | `conj6_holds` | thm | §1.2, §5.12 | proved (via `T6_holds`) | S7 |
 
 Per module (defs / proved / `sorry`): Bridge 1/6/0, Params 9/3/2, Lead 0/0/1, Digits 0/0/4, LinCong 0/0/4,
-Greedy 0/0/2, Fourier 6/4/9, ExpSum 0/6/5, Phase 4/2/5, Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
+Greedy 0/0/2, Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5, Phase 4/2/5, Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
 Main 0/1/3. Total 21 / 23 / 43.
 
 ## Deviations
@@ -265,6 +265,23 @@ n = b^(t+1) throughout. Helpers (internal, new): `ee_fsum` (e of a `Finset` sum 
 - `sum_Wt_le`: `(Finset.prod_univ_sum _ _).symm`, `Finset.prod_le_prod` (nonneg by `wt_nonneg`/`sum_nonneg`)
   with `sum_wt_le`, `Finset.prod_const`, `Finset.card_univ`.
 
+### S2 result (runner S2, 2026-12-12 00:31 UTC)
+
+All nine open statements proved exactly as stated (the `git diff` of `Fourier.lean` removes only the nine
+`:= sorry`); D3 went through as written, no step needed an argument the design does not give. Helpers added
+(internal, not in §5.5; not a deviation in meaning): `ee_fsum` (any index type), `digit_mod_pow`,
+`filter_digit_eq` (needs `hb`, `hc : c < b`), `dcoef_eq` (dcoef = n⁻¹·(e(−h·(c·b^t)/n)·Σ_{k′<b^t} e(−hk′/n))).
+Axioms of all nine: `propext`, `Classical.choice`, `Quot.sound` (`logs/s2-axioms.lean`). Module build ≈ 1 min.
+Pitfalls met: (1) under `open Finset`, `Set.InjOn f (range n)` elaborates `range` as `Set.range` and gives a stuck
+`AddCommMonoid ?m` — write `(↑(Finset.range n) : Set ℕ)` and pass the `InjOn` as a named `have` to
+`Finset.sum_image`; (2) `simp only [Finset.mem_filter, …]` after `ext` on a filter left the membership unrewritten
+(it then destructured a `List.Mem`): use `rw [Finset.mem_filter, Finset.mem_range, Finset.mem_image]` and
+`simp only [Finset.mem_range]` for the binder; (3) `if_pos`/`if_neg` are deprecated in this toolchain: use
+`ite_eq_left`/`ite_eq_right` (same arguments); (4) `omega` does not see through `|h|`: `rw [abs_of_neg]`/
+`abs_of_pos` first; (5) `Finset.prod_le_prod₀` (not `prod_le_prod`) for products of nonnegative reals;
+`harmonic_le_one_add_log` + `simpa only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]`
+gives Σ_{j∈Icc 1 n} (j:ℝ)⁻¹ ≤ 1 + log n.
+
 ## What to do next
 
 Rounds of §6: S1 (`ExpSum`) ∥ S2 (`Fourier`); S3 (`Phase`) ∥ S4 (`LinCong`, `Digits`, `Greedy`); S5
@@ -275,3 +292,5 @@ Each module depends only on the statements of its imports, so S4 and S6 can run 
 
 - 2026-12-12 00:19 UTC, runner S0-6: package created from scratch-6, 13 modules + `Check.lean`, build exit 0
   (43 `sorry`), `Check.lean` run, test clone `t6-test` built `Conj6.Phase`, commit `15a25c3`, mirror synced.
+- 2026-12-12 00:31 UTC, runner S2: `Fourier` done (9 statements proved as stated, 4 helpers), clone `t6-s2`, handed in at
+  `c6195be` (integration full build exit 0, 34 `sorry` left, none in `Fourier`; log `logs/s2-handin.log`), mirror synced.
