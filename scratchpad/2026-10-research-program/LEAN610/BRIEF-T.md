@@ -16,7 +16,7 @@ opportunities, the hand-over and the hand-back), **with these substitutions:**
 | the written proof `DAN12/C10U/PROOF.md` | `DAN12/C10/PROOF.md` (N = 10), `DAN12/C6/PROOF.md` (N = 6) |
 | the packages `digitsum-crude`, `digitsum-exact` | the integration repository `~/research/leanc/conjN/` on eventeo (library `ConjN`); mirror `LEAN610/conjN/` on ivory; hand-over notes `LEAN610/conjN/NOTES.md` |
 | clones `dc-<milestone>`, `dx-<milestone>` | `cd ~/research/leanc && git clone -q conjN tN-<milestone> && mkdir -p tN-<milestone>/.lake && ln -s ../../conjN/.lake/packages tN-<milestone>/.lake/packages` (lower case, e.g. `t10-t1`) |
-| hand-in | `flock ~/research/leanc/integration.lock sh -c 'cd ~/research/leanc/conjN && git pull -q --no-edit ../tN-<milestone> master && nice -n 10 lake build'` |
+| hand-in | first, in your clone, take in the others' work: `git -c user.name="$(git log -1 --format=%an)" -c user.email="$(git log -1 --format=%ae)" pull -q --no-rebase --no-edit ../conjN master`, rebuild your modules; then `flock ~/research/leanc/integration.lock sh -c 'cd ~/research/leanc/conjN && git -c user.name="$(git log -1 --format=%an)" -c user.email="$(git log -1 --format=%ae)" pull -q --no-rebase --no-edit ../tN-<milestone> master && nice -n 10 lake build'` (no git identity is configured on the machine, and once branches have diverged a pull needs one and `--no-rebase`) |
 | `LEANC/IDEAS.md` | `LEAN610/IDEAS.md` |
 | the hold file `keep-up.leanc` | `~/research/keep-up.lean610` |
 

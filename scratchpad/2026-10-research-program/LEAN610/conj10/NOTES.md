@@ -118,34 +118,34 @@ Milestones (BLUEPRINT-10 §7): T1 `Weyl2`; T2 `Basic`, `Bridge`; T3 `Local`, `Ex
 | `Local` | `philow` | def | §6.4, D4 | definition | T3 |
 | `Local` | `g10` | def | §6.4, D4 | definition | T3 |
 | `Local` | `philow_eq` | theorem | §6.4, D4 | proved (S0) | T3 (S0 done) |
-| `Local` | `phi_eq_half` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `philow_sub_eq` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `norm_mu_le` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `norm_philow_le` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `norm_mu_phi_le` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `norm_philow_le_one` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `norm_mu_phi_le_one` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `philow_add_int` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `norm_philow_sub_le` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `norm_phihalf_le_g` | theorem | §6.4, D4 | **sorry** | T3 |
+| `Local` | `phi_eq_half` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `philow_sub_eq` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `norm_mu_le` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `norm_philow_le` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `norm_mu_phi_le` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `norm_philow_le_one` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `norm_mu_phi_le_one` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `philow_add_int` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `norm_philow_sub_le` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `norm_phihalf_le_g` | theorem | §6.4, D4 | proved (T3) | T3 done |
 | `Local` | `g10_nonneg` | theorem | §6.4, D4 | proved (S0) | T3 (S0 done) |
 | `Local` | `g10_le_one` | theorem | §6.4, D4 | proved (S0) | T3 (S0 done) |
-| `Local` | `sum_range_two_mul` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `sum_g10_le` | theorem | §6.4, D4 | **sorry** | T3 |
-| `Local` | `norm_phihalf_le_rho` | theorem | §6.4, D4 | **sorry** | T3 |
+| `Local` | `sum_range_two_mul` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `sum_g10_le` | theorem | §6.4, D4 | proved (T3) | T3 done |
+| `Local` | `norm_phihalf_le_rho` | theorem | §6.4, D4 | proved (T3) | T3 done |
 | `Expand` | `Flow` | def | §6.5, D2.1 | definition | T3 |
 | `Expand` | `FlowM` | def | §6.5, D2.1 | definition | T3 |
 | `Expand` | `Delta10` | def | §6.5, D2.1 | definition | T3 |
 | `Expand` | `Z10` | def | §6.5, D2.1 | definition | T3 |
 | `Expand` | `chi10` | def | §6.5, D2.1 | definition | T3 |
 | `Expand` | `chiM10` | def | §6.5, D2.1 | definition | T3 |
-| `Expand` | `ee_lowc` | theorem | §6.5, D2.1 | **sorry** | T3 |
-| `Expand` | `lowc_expansion` | theorem | §6.5, D2.1 | **sorry** | T3 |
-| `Expand` | `ee_lowcE` | theorem | §6.5, D2.1 | **sorry** | T3 |
-| `Expand` | `lowcE_expansion` | theorem | §6.5, D2.1 | **sorry** | T3 |
-| `Expand` | `cong_char` | theorem | §6.5, D2.1 | **sorry** | T3 |
-| `Expand` | `norm_Z10_le_one` | theorem | §6.5, D2.1 | **sorry** | T3 |
-| `Expand` | `chi_sub10` | theorem | §6.5, D2.1 | **sorry** | T3 |
+| `Expand` | `ee_lowc` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
+| `Expand` | `lowc_expansion` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
+| `Expand` | `ee_lowcE` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
+| `Expand` | `lowcE_expansion` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
+| `Expand` | `cong_char` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
+| `Expand` | `norm_Z10_le_one` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
+| `Expand` | `chi_sub10` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
 | `Transfer` | `phase_poly` | theorem | §6.6, D2.2 | proved (S0) | T4 (S0 done) |
 | `Transfer` | `Z10_eq_weyl` | theorem | §6.6, D2.2 | **sorry** | T4 |
 | `Transfer` | `arc_of_dist` | theorem | §6.6, D2.2 | **sorry** | T4 |
@@ -252,6 +252,17 @@ step `2^300 ≤ 2^707` by `pow_le_pow_right₀`. `nlinarith` hit "maximum recurs
 
 ## T3 (`Local`, `Expand`): proof plan (runner T3, 2026-12-11 23:48 UTC; clone `t10-t3`)
 
+**Done 2026-12-11 23:59 UTC** (commits `eb06063` Local, `d73ab25` + `07906df` Expand; handed in, integration at
+`675d288`, full build exit 0; no `sorry` in `Local`, `Expand`). All 20 statements proved as stated; D4 and D2.1 went
+through as written; no deviation. `#print axioms` of `chi_sub10`, `norm_phihalf_le_rho`, `sum_g10_le`,
+`norm_philow_sub_le`, `norm_phihalf_le_g`: `propext`, `Classical.choice`, `Quot.sound`. Private helpers (not in the
+blueprint): `Local`: `ee_zero''`, `philow_zero` (philow at θ = 0 is phi), `norm_one_sub_ee_le` (‖1 − e(u)‖ ≤ 2π|u|),
+`cast_half` (`((b/2 : ℕ) : ℝ) = b/2` for even b); `Expand`: `ee_zero''`, `ee_count` (e(θ·#{i ∈ s : digit < b/2}) as a
+product of `flow`, for any finset s: gives `ee_lowc` and the edge part of `ee_lowcE`). Pitfalls met: `congr 1` on
+`(b:ℂ)⁻¹ * ∑ …` timed out again (`philow_add_int`): rewrite with `Finset.sum_congr rfl key` instead; `if_pos`/`if_neg`
+are deprecated here (use `simp only [h, ↓reduceIte]`); hand-in pulls need `--no-rebase` and an identity
+(`git -c user.name=… -c user.email=… pull --no-rebase --no-edit`) once the branches have diverged.
+
 Every statement checked on paper against D4/D2.1 before starting: all true as stated (no repair expected).
 
 `Local` (model: core `Phi.lean`, `Envelope.lean`):
@@ -320,6 +331,32 @@ left, none in `Basic`/`Bridge`). All 16 statements proved exactly as written; no
   `lt_bpow_min_iff`, `I_structure_aux` (Bridge). No clash with his, `DigitSum` or `WeylTop` names.
 - Pitfalls: `Set.mem_setOf_eq` is deprecated here (`Set.mem_ofPred_eq`); `Finset.card_nbij'` leaves goals with `↑(filter …)`
   (`coe_filter`); `Nat.le_self_pow (hn : n ≠ 0) m : m ≤ m ^ n` exists; `git pull` needs `--no-rebase` when branches diverge.
+
+## T4 (`Binom`, `Invert`, `Transfer`): proof plan (runner T4, 2026-12-12; clone `t10-t4`)
+
+Statements checked on paper against D2.2, D7, D8 before starting: true as stated (no repair expected).
+
+`Binom` (D8):
+- `choose_ratio`: auxiliary `∀ y, y ≤ m → (C : ℤ)(m − y²) ≤ C(2m, m+y)·m` by induction on y (y² ≤ m implies
+  y ≤ m). Step: cast `Nat.choose_succ_right_eq (2m) (m+y)` to ℤ with `2m − (m+y) = m − y`; multiply IH by m − y ≥ 0;
+  identity (m−y²)(m−y) − (m−(y+1)²)(m+y+1) = y³+(y+1)³ ≥ 0 by `nlinarith`/`ring`; cancel m+y+1 > 0.
+- `choose_near_central`: y := |x − m| (≤ d, 2y² ≤ m), `Nat.choose_symm` for x < m; in ℝ C(2m,x)·m ≥ C·(m − y²) ≥ C·m/2;
+  `central_sq` cast to ℝ: (C·2√m)² = C²·4m ≥ 16ᵐ = (4ᵐ)², so C ≥ 4ᵐ/(2√m); combine.
+
+`Invert` (D7; model core `chi_coeff`, `inversion`):
+- `chi10_coeff`: `Finset.sum_fiberwise_of_maps_to` (maps to range (b+1) by `Scnt_le`), fibres constant, `filter_filter`.
+- `mu_pow`: `mu θ = (1 + ee θ)/2`, `add_pow`, `ee θ ^ y = ee (θ y)`, `div_pow`, casts.
+- `chiM10_coeff`: per t, `mu_pow` (N = b−4D), `ee_add`; rewrite Σ_{y≤N} as Σ_{v≤b} [Sedge ≤ v]·C(N, v−Sedge)/2ᴺ
+  (shift with `Finset.sum_bij`/ extend by zeros: `Nat.choose_eq_zero_of_lt`, `Sedge_le`); `sum_comm`, cast of qmod10.
+- `inversion10`: `coeff_extract (b+1)` with c v := c_v − q v; hypothesis from `hE (k/(b+1))`.
+
+`Transfer` (D2.2; model core `transfer`):
+- `Z10_eq_weyl`: γ i := [β₂N₁² + β₃N₁³, 2β₂N₁ + 3β₃N₁², β₂ + 3β₃N₁, β₃]; `weyl_three_eq`, `phase_poly`, `M·M⁻¹`
+  (M = 0: both sides 0).
+- `arc_of_dist`: r := (z(b−1) − Qj)/(Q(b−1)), z = round(Qβ); den ≤ Q(b−1) ≤ Qb (`den_le_of_mul_eq` restated);
+  α − r = (Qβ − z)/Q.
+- `transfer10`: `invTwo`-style use of `hW` with δ = 1/T; ‖Qβ₃‖ ≤ E/M³, ‖Qβ₂‖ ≤ 7E/M²; `S.s2`, `S.s3`; `arc_of_dist`
+  with X := 7E/M^{e′}·…, then enlarge Q·b ≤ QT b a e 1 T.
 
 ## Requests
 

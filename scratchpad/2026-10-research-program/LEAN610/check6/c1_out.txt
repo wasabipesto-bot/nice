@@ -1,0 +1,4 @@
+D1 endpoint test b in 2..6000 (b%5!=1): failures 5 largest failing b: 13 list: [(3, 1), (4, 2), (8, 1), (9, 2), (13, 1)]
+D1: the root length L is forced: only L = (b+3)//5 is compatible with l2+l3=b (b<3000)
+D4.10: 776 full completions; max #d with digit_k(m^2)=digit_k(m^3), by gcd(30,b): {1: 1, 2: 1, 3: 1, 5: 5, 6: 1, 10: 5, 15: 5, 30: 5}
+without the prefix condition the 'equal digits' condition can exclude up to 120 of b values of d (b in 30..120); with a = -1 mod b it is gcd(5,b) <= 5
