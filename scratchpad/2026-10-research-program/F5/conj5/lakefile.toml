@@ -1,0 +1,37 @@
+name = "conj5"
+defaultTargets = ["Conj5"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "niceness-conjectures"
+git = "https://github.com/danstoyell/nice_numbers_research"
+rev = "7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c"
+subDir = "conjectures/lean"
+
+[[require]]
+name = "WeylTop"
+path = "../weyl-top"
+
+[[require]]
+name = "digitsumCrude"
+path = "../digitsum-crude"
+
+[[require]]
+name = "conj10"
+path = "../conj10"
+
+[[require]]
+name = "ladder"
+path = "../ladder"
+
+[[require]]
+name = "knice"
+path = "../knice"
+
+[[lean_lib]]
+name = "Conj5"
+leanOptions = {autoImplicit = false}

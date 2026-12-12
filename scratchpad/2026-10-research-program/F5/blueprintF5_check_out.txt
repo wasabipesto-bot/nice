@@ -1,0 +1,74 @@
+Sat Dec 12 01:37:28 PM UTC 2026
+[S] PASS  count_formula (zero sites, inherited signs): 390 ok, 0 failed (zero sites used: 395)
+[S] PASS  len_U: 390 ok, 0 failed 
+[S] PASS  digit_gap + digit_win (every position): 53914 ok, 0 failed 
+[S] PASS  negLe_iff (dominance): 1782 ok, 0 failed 
+[S] PASS  count_move (summation by parts): 7326 ok, 0 failed 
+[S] PASS  count_move_zero (local criterion): 247 ok, 0 failed 
+[S] PASS  count_recoef: 356 ok, 0 failed 
+[A] PASS  pow_PP_mod, dd_coprime, twoP_mul_ups (3 <= b < 300): 297 ok, 0 failed 
+[A] PASS  perVec_const (Lemma 2.2): 3661 ok, 0 failed 
+[A] PASS  perVec_scale, perVec_zero: 460 ok, 0 failed 
+[A] PASS  dvec_mem, lam_decomp with |a_c| <= b(b+1)max|v| (Lemma 2.7): 3286 ok, 0 failed 
+[A] PASS  L0_props, hh_props (F5-D7), rC_lt, X = 1 + (b-6)b mod b^2: 8 ok, 0 failed 
+[A] PASS  winVec_int (Remark 1.5): 300 ok, 0 failed 
+[A] PASS  collision (Lemma 2.9) on real integers with the package's h, b = 7..10: 30 ok, 0 failed 
+[K] PASS  Kset_card, zero_mem_Kset, mul_b_mem_Kset, Kset_disjoint (7 <= b < 61): 3618 ok, 0 failed 
+[K] PASS  lift_average (Lemma 2.4 (e), Delta in [0, 4p)): 96 ok, 0 failed 
+[K] PASS  orbit_identity (Lemma 2.4 (f), p prime): 124 ok, 0 failed 
+[K] PASS  sum_omg, uk = law of Lemma 2.5, uk_close, uk_symm, uu_close/symm/sum (7 <= b < 61): 162 ok, 0 failed 
+[K] PASS  uu bound and symmetry at b >= 4096 (law formula): 9 ok, 0 failed 
+[D] PASS  t0_shape (Lemma 5.1 (a), (b) second part): 48 ok, 0 failed 
+[D] PASS  t0_sums_sep: multisets of <= 3 nominal offsets are eps0 apart (20 <= b <= 40, exhaustive): 21 ok, 0 failed 
+[D] PASS  Sid_sum, Fid_t0, jac_lower (random tau, exact), Sid_lip, iota_pos (b with IC): 6 ok, 0 failed 
+[D] PASS  IC(b) exact at sampled b >= 4096: 11 ok, 0 failed (smallest entry / threshold = 1.8827)
+[D] PASS  ic_of_large hand chain (sigma, z - t1, wt, Q, (A*)_0, (A*)_c, A'_c, (A_l)_c, (A_l)_0, iota): 6 ok, 0 failed [('margin (A_l)_c at p=4095', 1.8534034676434676)]
+[G] PASS  strings_exist (Lemma 4.1 as restated): 150 ok, 0 failed 
+[H] PASS  code_decode (Lemma 6.2): 4183 ok, 0 failed 
+[H] PASS  code_le: 1865 ok, 0 failed 
+[H] PASS  pattern_sep (Lemma 6.3 (a)), package's w, G: 10936 ok, 0 failed 
+[H] PASS  designed_gap: 44 ok, 0 failed 
+[H] PASS  pattern_near_code (Lemma 6.3 (b), F5-D2 form): 11000 ok, 0 failed 
+[H] PASS  pattern_lower: 1537 ok, 0 failed 
+[H] PASS  pattern_le_top (Lemma 6.3 (c)): 11000 ok, 0 failed 
+  [E] b=8: root built, 9520 monomials in n^3, 0 s
+  [E] b=7: root built, 7520 monomials in n^3, 9 s
+  [E] b=10: root built, 14478 monomials in n^3, 20 s
+[E] PASS  support_npoly_pow: 35228 ok, 0 failed 
+[E] PASS  coeff_npoly_pow_int: 35228 ok, 0 failed 
+[E] PASS  coeff_npoly_pow_macro: 15185 ok, 0 failed 
+[E] PASS  macroOf_bounds: 24 ok, 0 failed 
+[E] PASS  cst_macroOf (Lemma 4.3): 224 ok, 0 failed 
+[E] PASS  chamber point found: 9 ok, 0 failed 
+[E] PASS  siteList_ok (S1) separation >= w: 18 ok, 0 failed 
+[E] PASS  siteList_ok P | pos, site at 0: 18 ok, 0 failed 
+[E] PASS  siteList_ok (S2): 18 ok, 0 failed 
+[E] PASS  siteList_ok (S3) D | val: 18 ok, 0 failed 
+[E] PASS  siteList_ok (S4) top = Y^{j(m+1)} T^j, num = d^j Atop^j, below +: 18 ok, 0 failed 
+[E] PASS  macroSet below the top site: 18 ok, 0 failed 
+[E] PASS  chamber_order: 18 ok, 0 failed 
+[E] PASS  same order at two chamber points: 6 ok, 0 failed 
+[E] PASS  count_affine (Lemma 7.2) with Fcnt/upF/sgnTop/succM: 3 ok, 0 failed 
+[E] PASS  negLe_clusterTop (sign and upper fraction at cluster tops): 18063 ok, 0 failed 
+[E] PASS  Fcnt_sum = 5(m+1): 3 ok, 0 failed 
+[E] PASS  Fcnt_affine: 3 ok, 0 failed 
+[E] PASS  Gam_prob (columns are probability vectors): 135 ok, 0 failed 
+[E] PASS  Gam_sq (column formula (i)): 33 ok, 0 failed 
+[E] PASS  upF_sq (Lemma 3.5 (a)): 1617 ok, 0 failed 
+[E] PASS  sgnTop_sq (Lemma 3.6): 1617 ok, 0 failed 
+[E] PASS  coeff_sq_sign (Lemma 3.6): 1617 ok, 0 failed 
+[E] PASS  upF_cu (Lemma 3.5 (b)): 8565 ok, 0 failed 
+[E] PASS  switch keeps the order: 6 ok, 0 failed 
+[E] PASS  moved_site_ok (F5-D2 criterion): 3955 ok, 0 failed 
+[E] PASS  merged site: K^sep -> K^al, upper fraction 0, sign +: 3 ok, 0 failed 
+[E] PASS  upF_lift (Lemma 3.8): 6090 ok, 0 failed 
+[L] PASS  sum_sq_indep (exact second moment): 40 ok, 0 failed 
+[L] PASS  liftOf_lt, liftOf_diff: 80 ok, 0 failed 
+[L] PASS  solve_round constants: 4*iota*c2 <= m*rho, 40*iota <= m*rho, |tau'| <= rho/4, budget < rho: 4 ok, 0 failed 
+[M] PASS  class_big interval holds a multiple of d^2 for w >= 30 (F5-D8): 4 ok, 0 failed 
+[M] PASS  theoremC length bookkeeping (w, V from k): 1676 ok, 0 failed 
+[M] PASS  sizes at b = 4096 (not used by any step): 1 ok, 0 failed (log10 iota = 5.32, log10 1/rho = 2472.9, log10 m-threshold 7.5 = 2486.8, 7.4 = 4980.5)
+
+TOTAL: 66 checks, 246808 instances ok, 0 failed; 0 checks not passing; 141 s
+exit 0
+Sat Dec 12 01:39:49 PM UTC 2026

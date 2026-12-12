@@ -259,3 +259,14 @@ room: Fable subagents are allowed again below 86 % for work where design insight
 first is line V (conjecture 5 through a local limit theorem for the digit-count vector in a fixed large
 base), started the same hour.
 
+## 2026-12-12 (a third reading and an order, recorded 2026-12-12 12:45 UTC)
+
+"Usage is at 67/89, keep going"
+
+What I did: the tool had read 75 % and 88 %; recalibrated on this reading (the all-models estimate over-counted a
+relay made mostly of Opus subagents). The relay is running again under the same limits (all models 75 %, Fable
+95 % until the reset of Sunday 14:00 UTC, then 80 %): about 8 points of room on all models and 6 on Fable. Fable
+is the binding meter: no Fable subagents; this thread takes one step per hand-back. Work started: next week's
+first line brought forward, a Lean formalisation of the conjecture 5 construction (`PLAN-2026-12-13.md`, F5),
+designed on Opus.
+

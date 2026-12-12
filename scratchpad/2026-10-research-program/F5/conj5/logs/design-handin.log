@@ -1,0 +1,297 @@
+⚠ [18256/18340] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18340] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18340] Replayed Conj5.Sites
+warning: Conj5/Sites.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conj5/Sites.lean:119:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:124:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:131:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:137:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:143:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:148:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:155:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:162:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:172:8: declaration uses `sorry`
+warning: Conj5/Sites.lean:180:8: declaration uses `sorry`
+⚠ [18259/18340] Ran Conj5.Sites:irArts
+warning: Conj5/Sites.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18340] Replayed Conj5.Arith
+warning: Conj5/Arith.lean:93:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:93:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:115:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:124:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:131:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:132:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:127:31: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conj5/Arith.lean:152:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:155:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:149:41: Variable name `hc1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conj5/Arith.lean:149:55: Variable name `hc2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conj5/Arith.lean:167:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:170:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:178:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:184:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:184:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:184:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:232:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:246:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:250:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:251:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:269:44: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:291:22: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Conj5/Arith.lean:293:22: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Conj5/Arith.lean:305:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:309:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Arith.lean:405:86: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Conj5/Arith.lean:526:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Arith.lean:539:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18262/18340] Replayed Conj5.Cosets
+warning: Conj5/Cosets.lean:302:52: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18264/18340] Replayed Conj5.Formal
+warning: Conj5/Formal.lean:168:8: declaration uses `sorry`
+warning: Conj5/Formal.lean:174:8: declaration uses `sorry`
+warning: Conj5/Formal.lean:181:8: declaration uses `sorry`
+warning: Conj5/Formal.lean:186:8: declaration uses `sorry`
+⚠ [18266/18340] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18267/18340] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18276/18340] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18277/18340] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18306/18340] Replayed KNice5.Mult
+warning: KNice5/Mult.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18307/18340] Ran KNice5.Mult:irArts
+warning: KNice5/Mult.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18310/18340] Replayed KNice5.Classes
+warning: KNice5/Classes.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KNice5/Classes.lean:29:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [18311/18340] Ran KNice5.Classes:irArts
+warning: KNice5/Classes.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18312/18340] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18313/18340] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18316/18340] Replayed KNice5.Feasible
+warning: KNice5/Feasible.lean:29:10: This simp argument is unused:
+  Finset.sum_ite_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18318/18340] Built Conj5.Design (34s)
+warning: Conj5/Design.lean:561:90: Variable name `hΘ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΘ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conj5/Design.lean:668:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:668:31: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Design.lean:689:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:739:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:739:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:741:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Design.lean:748:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:748:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conj5/Design.lean:752:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:752:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:795:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:859:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conj5/Design.lean:1092:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18320/18340] Built Conj5.Solve (5.7s)
+warning: Conj5/Solve.lean:25:8: declaration uses `sorry`
+warning: Conj5/Solve.lean:33:8: declaration uses `sorry`
+warning: Conj5/Solve.lean:41:8: declaration uses `sorry`
+⚠ [18322/18340] Built Conj5.Macro (6.3s)
+warning: Conj5/Macro.lean:40:8: declaration uses `sorry`
+warning: Conj5/Macro.lean:49:8: declaration uses `sorry`
+warning: Conj5/Macro.lean:123:8: declaration uses `sorry`
+warning: Conj5/Macro.lean:131:8: declaration uses `sorry`
+warning: Conj5/Macro.lean:139:8: declaration uses `sorry`
+warning: Conj5/Macro.lean:145:8: declaration uses `sorry`
+warning: Conj5/Macro.lean:153:8: declaration uses `sorry`
+⚠ [18324/18340] Built Conj5.Strings (4.7s)
+warning: Conj5/Strings.lean:21:8: declaration uses `sorry`
+warning: Conj5/Strings.lean:35:8: declaration uses `sorry`
+warning: Conj5/Strings.lean:48:8: declaration uses `sorry`
+✔ [18326/18340] Built Conj5.HighPart (41s)
+⚠ [18328/18340] Built Conj5.Expansion (6.0s)
+warning: Conj5/Expansion.lean:53:8: declaration uses `sorry`
+warning: Conj5/Expansion.lean:59:8: declaration uses `sorry`
+warning: Conj5/Expansion.lean:68:8: declaration uses `sorry`
+warning: Conj5/Expansion.lean:75:8: declaration uses `sorry`
+warning: Conj5/Expansion.lean:81:8: declaration uses `sorry`
+warning: Conj5/Expansion.lean:91:8: declaration uses `sorry`
+warning: Conj5/Expansion.lean:95:8: declaration uses `sorry`
+warning: Conj5/Expansion.lean:101:8: declaration uses `sorry`
+warning: Conj5/Expansion.lean:115:8: declaration uses `sorry`
+⚠ [18330/18340] Built Conj5.Switch (5.6s)
+warning: Conj5/Switch.lean:18:8: declaration uses `sorry`
+warning: Conj5/Switch.lean:27:8: declaration uses `sorry`
+warning: Conj5/Switch.lean:37:8: declaration uses `sorry`
+⚠ [18332/18340] Built Conj5.Compare (5.8s)
+warning: Conj5/Compare.lean:22:8: declaration uses `sorry`
+warning: Conj5/Compare.lean:27:8: declaration uses `sorry`
+warning: Conj5/Compare.lean:41:8: declaration uses `sorry`
+warning: Conj5/Compare.lean:51:8: declaration uses `sorry`
+warning: Conj5/Compare.lean:67:8: declaration uses `sorry`
+⚠ [18334/18340] Built Conj5.Lifts (5.2s)
+warning: Conj5/Lifts.lean:22:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Conj5/Lifts.lean:37:8: declaration uses `sorry`
+warning: Conj5/Lifts.lean:52:8: declaration uses `sorry`
+warning: Conj5/Lifts.lean:57:8: declaration uses `sorry`
+warning: Conj5/Lifts.lean:64:8: declaration uses `sorry`
+⚠ [18336/18340] Built Conj5.Main (4.8s)
+warning: Conj5/Main.lean:91:8: declaration uses `sorry`
+✔ [18338/18340] Built Conj5 (4.6s)
+Build completed successfully (18340 jobs).
