@@ -5,6 +5,57 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C5.3 Conjecture 5 proved in writing by an explicit construction (`conj5` with b₀ = 216); three independent AI referee reports, no error; not formalised; not read by a human; no explicit k-nice number (2026-12-12 05:22–10:47 UTC; ivory; `PUSH24/V2/`, `ADVISOR/2026-12-12-conj5min.md`)
+
+- **Label:** proved in writing; three independent AI referee reports, no error; not formalised; not read by a human;
+  no explicit k-nice number is produced (the threshold K(b) is finite but astronomically large and not evaluated).
+- **Consultation** (an outside model, two turns, 05:22–06:08 UTC, $1.76 printed plus one aborted call of unknown
+  cost, at most about $0.75; tests `ADVISOR/2026-12-12-conj5min-tests/`). Asked for the minor-arc estimate (MIN) of
+  C5.1, it proposed instead an explicit sparse rational root with prescribed square digits in periodic gaps, an
+  exactly affine count map, and switches that correct the rounding (turn 1: prime b − 1; turn 2: every large base by
+  lifted coefficients, an isolation certificate, a recipe for b = 32 with m = 6·10¹⁶ and more than 10²⁸ switches).
+  Tested exactly: the orbit identity, the lattice of index b − 1, affineness in an offset, the column digits in
+  interior columns, single switches at adequate separation, the lifted-column lemma on real roots in bases 10 and 7
+  (120/120). Corrected: the interior condition holds for prime b − 1 ≥ 19, not only ≥ 101. On (MIN) itself: no
+  estimate.
+- **Kill test, Reduction B** (06:21–07:41 UTC, plan written before any run): the exact limiting count map at b = 32
+  (prime branch) has full rank 31 for m ≥ 480 (rank drops at m = 60, 240 from coarse state strings); the affine
+  solution approaches the nominal offsets like c/m (c ≈ 1,000–2,300) and enters the global valid region at
+  m ≈ 5·10⁵; composite branch b = 26 full rank at m = 480–1,920; validated against real roots in base 8. **No kill
+  criterion met.**
+- **Proof** (`PUSH24/V2/PROOF.md`, one prover, 07:43–09:06 UTC; `check.py` 13/13 exact tests, never used as steps):
+  Theorem C (every b ≥ 20 with the interior condition IC(b): there is K(b) such that every feasible k ≥ K(b) has a
+  k-nice number), Proposition IC (b ≥ 216 by hand; b − 1 prime ≥ 19), Theorem A (`conj5` with b₀ = 216), Theorem B
+  (b − 1 prime ≥ 19). IC fails exactly for b ∈ {21, 22, 23, 25, 27, 28, 29, 31, 33, 34, 35, 37, 40, 43, 46, 52, 58,
+  64, 70} in [20, 400] (exact computation, not part of the proof), so b ≥ 71 is covered computer-assisted. Feasibility
+  enters only through Theorem F (a), (b) of C5.1, proved in Lean (C5.2). Nine stated departures from the model's text.
+- **Referee A** (`PUSH24/V2/CHECK-A.md`, 09:07–10:10 UTC, code `checkA/`): cold line-by-line reading, every lemma
+  re-derived; **sound, no error**; two small gaps closed in two lines (positivity of n; consecutive sites in Lemma
+  6.6); six slips. Would sign `conj5` with b₀ = 216 as the Lean file states it (quantifier order, every base ≥ 216,
+  every feasible k, the unpadded word, n ∈ ℕ). Experiments: the count formula on 2,188 site expansions (262,026
+  positions); structured roots on real integers in nine bases (up to 830,478 digits); one and two switches on real
+  integers (a word of 91.8 million digits); IC exact for 20 ≤ b ≤ 400 (smallest margin 1.040 at b = 76 on
+  [71, 400]). Not checked: Lemmas 7.4–7.6 and §9 at their real scale (reading only), IC for b > 400 by experiment,
+  more than four switches, real integers with more than three offsets.
+- **Referee B** (`PUSH24/V2/CHECK-B.md`, 09:07–10:29 UTC, code `checkB/`): built the construction stage by stage in
+  eight bases; **no error, no gap in any stage it could build**. Real integers: count formula, roots (cubes up to
+  4.3·10⁷ digits), bulk digits (3,579 square gaps, 13,851 cube gaps), affineness, chamber walls, one switch (cube
+  1.06·10⁸ digits), lengths and residue; count formula only: one to four switches with Definition 6.1 literally;
+  modelled only: Lemmas 7.4–7.6 at scale (at small m the solution is far outside the region, as the proof says).
+  **No k-nice number can be produced by this method at any computable size** (base 6: about 3.6·10⁵ switches,
+  log₁₀ T > 1.3·10⁶). Not checked: §§7–9 at real scale, Definition 6.1 on real integers, b = 20 for switches.
+- **Referee C** (`PUSH24/V2/CHECK-C.md`, 10:28–10:47 UTC, code `checkC/`): §7 and §9 re-derived and evaluated in
+  exact arithmetic at the proof's real m for b = 20, 24, 26, 30, 39, 49, 76, 216: non-singular; |t* − t⁰|∞/ρ between
+  8.0·10⁻⁵ and 7.3·10⁻³ for b ≤ 76 and ≤ 0.0625 at b = 216 (needed < 1/2); ‖F − F^id‖₁ within the bound; the lift
+  selection for composite b − 1 correct as written (mechanism exact, statistics by Monte Carlo, not instantiated at
+  m ≈ 10⁴⁸⁺). **No error, no gap; two harmless slips** (§9 imposes the composite threshold for prime b − 1 too; §10's
+  size estimate too small by a factor of order 10³·p², unused). Not checked: the boundary columns at real m (bounded
+  as unknowns), the lift choice at scale, b = 216 by exact inversion, everything outside §7/§9.
+- The repairs are applied to the text (the first version is kept as `PUSH24/V2/PROOF-v1.md`).
+- **Verdict.** Conjecture 5 as stated (b₀ = 216) holds by a written proof that three independent AI referees found
+  free of error. Not formalised; not read by a human; no explicit k-nice number. Open: bases below 20 and the 19
+  failing bases ≤ 70; a Lean formalisation; an explicit witness; `MinorArcBound` in itself.
+
 ## C12.4 Conjecture 12, round three: Theorem M3 for the family G3 (g = 3, τ = ±9) and the g = 4 digits outside F(m), proved in writing and checked once; conjecture 12 is not settled (2026-12-12 08:15–09:06 UTC; ivory; `PUSH24/XII2/PROOF3.md`)
 
 - **What** (`PUSH24/XII2/PROOF3.md` §1–§3; `check3.py` exit 0). Reflection walls for any τ (Lemmas P_τ, S_τ, E′_τ,

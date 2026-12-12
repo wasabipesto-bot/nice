@@ -1,0 +1,15 @@
+b=20 p=19 m=72: n0 1514 terms, n0^2 33077, n0^3 379500  (27s)
+  macro sites with clusters: square 33077, cube 379500  (34s)
+  ||F(t0)-F_id(t0)||_1 = 100.402 ; sum_j ||gamma_j||_1 = 503.8 ; sup over the box K_rho <= 100.402 ; Lemma 7.3 bound 3p^2 = 1083 (before simplification 2p^2+5p+25 = 842) ; total mass 5(m+1) = 365
+  B singular at this m
+  34s
+b=20 p=19 m=108: n0 2270 terms, n0^2 49709, n0^3 570768  (68s)
+  macro sites with clusters: square 49709, cube 570768  (76s)
+  ||F(t0)-F_id(t0)||_1 = 139.827 ; sum_j ||gamma_j||_1 = 1214.0 ; sup over the box K_rho <= 139.827 ; Lemma 7.3 bound 3p^2 = 1083 (before simplification 2p^2+5p+25 = 842) ; total mass 5(m+1) = 545
+  t*: |t*-t0|_inf = 2.098e+00 ; m*|t*-t0|_inf = 226.57 ; proof bound (valid for m >= 24 iota p^2/rho) iota*(5+3p^2) = 1.227e+06 ; rho = 3.056e-17 ; needed m >= 3.196e+23
+  76s
+b=20 p=19 m=180: n0 3782 terms, n0^2 82973, n0^3 953304  (162s)
+  macro sites with clusters: square 82973, cube 953304  (178s)
+  ||F(t0)-F_id(t0)||_1 = 214.498 ; sum_j ||gamma_j||_1 = 1057.1 ; sup over the box K_rho <= 214.498 ; Lemma 7.3 bound 3p^2 = 1083 (before simplification 2p^2+5p+25 = 842) ; total mass 5(m+1) = 905
+  t*: |t*-t0|_inf = 3.185e+00 ; m*|t*-t0|_inf = 573.21 ; proof bound (valid for m >= 24 iota p^2/rho) iota*(5+3p^2) = 1.227e+06 ; rho = 3.056e-17 ; needed m >= 3.196e+23
+  178s

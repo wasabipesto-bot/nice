@@ -1,0 +1,8 @@
+b=10 q=1 m=8 P=81 w=81 T=162 (Atop only): n has 316551 digits; N(V+aP, x+P*move) = N + aP*alpha + sum move_j P beta_j exactly for 6 moves  (9s)
+b=10 q=1 m=8 P=81 w=81 T=567 (Atop + extra monomials): n has 655941 digits; N(V+aP, x+P*move) = N + aP*alpha + sum move_j P beta_j exactly for 6 moves  (35s)
+b=7 q=1 m=8 P=72 w=72 T=144 (Atop only): n has 281380 digits; N(V+aP, x+P*move) = N + aP*alpha + sum move_j P beta_j exactly for 6 moves  (13s)
+b=7 q=1 m=8 P=72 w=72 T=504 (Atop + extra monomials): n has 583059 digits; N(V+aP, x+P*move) = N + aP*alpha + sum move_j P beta_j exactly for 6 moves  (55s)
+b=8 q=2 m=8 P=49 w=49 T=98 (Atop only): n has 506369 digits; N(V+aP, x+P*move) = N + aP*alpha + sum move_j P beta_j exactly for 6 moves  (3s)
+b=8 q=2 m=8 P=49 w=49 T=343 (Atop + extra monomials): n has 1049044 digits; N(V+aP, x+P*move) = N + aP*alpha + sum move_j P beta_j exactly for 6 moves  (11s)
+b=8 q=3 m=8 P=49 w=49 T=98 (Atop only): n has 506368 digits; N(V+aP, x+P*move) = N + aP*alpha + sum move_j P beta_j exactly for 6 moves  (3s)
+b=8 q=3 m=8 P=49 w=49 T=343 (Atop + extra monomials): n has 1049044 digits; N(V+aP, x+P*move) = N + aP*alpha + sum move_j P beta_j exactly for 6 moves  (11s)

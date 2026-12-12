@@ -1,0 +1,8 @@
+b=26 m=48: claim (i) exact in all 91 bulk square columns  (24s)
+   boundary square columns: [0, 1, 48, 49, 95, 96, 97] (count 7)
+   composite p, lifts none: aggregate ||sum_i (Gamma_i - pred_i)||_1 per band = [3.04, 2.56, 3.04] (this includes the <= p-1 columns per state with p | delta)
+   composite p: sum over 135 bulk cube columns of ||Gamma - sum_l seg_l omega(delta_l)||_1 = 38.400 (max 1.600); 0 columns with a state p | delta  (29s)
+b=26 m=48: claim (i) exact in all 91 bulk square columns  (23s)
+   boundary square columns: [0, 1, 48, 49, 95, 96, 97] (count 7)
+   composite p, lifts random: aggregate ||sum_i (Gamma_i - pred_i)||_1 per band = [4.88, 2.96, 4.88] (this includes the <= p-1 columns per state with p | delta)
+   composite p: sum over 135 bulk cube columns of ||Gamma - sum_l seg_l omega(delta_l)||_1 = 38.400 (max 1.600); 0 columns with a state p | delta  (28s)

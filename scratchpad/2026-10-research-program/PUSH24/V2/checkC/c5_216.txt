@@ -1,0 +1,8 @@
+b=216 p=215 (composite) IC=True rho=2.6260e-136 iota=11113.4 eta=4.5581e-144  m=5.3855e+295  [0.3s]
+  omega common denominator 215 [0.5s]
+  known part built; Lemma 4.1 (i) max error 135.534 (< p-2 = 213) [15.6s]
+  1726669 formal sites sorted; max_j Lambda_j = 47734 [22.4s]
+  ||F(t0)-F_id(t0)||_1: known part 36707.2, unknown mass 22 + 1.5907e+155 ; Lemma 7.3 bound 2p^2+5p+25 (+3b eta m) = 93550 (+1.5907e+155)
+  max_j ||gamma_j||_1: known 47270.1, + unknown <= 7.5929e+159 ; proof bound 2c2/rho = 1.2115e+291
+  ||E|| <= 1.1482e-130 (proof: <= 1/4) ; |t* - t0|_inf <= 1.6412e-137 = 0.0625 rho (proof: < rho/2; uses iota, not the exact J^-1)
+  [137.3s]

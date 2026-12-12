@@ -1,0 +1,16 @@
+== 9 3 1 ord 7
+b=9 p=8 d=16 P=512 q=3 m=14 w=512 T=512 V=409600 M=6144000 H_c=6 r=2 lifts=yes
+  PASS real==formula: N(n^2)=[257188, 1177536, 1331130, 1100829, 3814091, 2150359, 1100860, 1100878, 256160] l=12289031; N(n^3)=[2064933, 2009627, 2090320, 1966453, 2167950, 2022333, 2121731, 1953701, 2036498] l=18433546
+  PASS lengths (6.5d), residue (8.2), Lemma 4.3, Lemma 3.6 signs; Cor 3.7a on 274 square bulk gaps (0 with residue 0); Lemma 3.5b coset + Cor 3.7b counts on 904 cube bulk gaps (0 with p | delta skipped); t_formula=1.2s t_real=295.9s
+== 12 3 1 ord 8
+b=12 p=11 d=11 P=121 q=3 m=20 w=121 T=121 V=96800 M=2032800 H_c=6 r=9 lifts=no
+  PASS real==formula: N(n^2)=[53190, 228893, 266570, 333451, 246429, 246423, 246435, 246443, 1281696, 634446, 228907, 52966] l=4065849; N(n^3)=[545116, 508461, 498461, 500066, 496516, 501951, 495493, 492039, 510848, 500132, 505005, 544685] l=6098773
+  PASS lengths (6.5d), residue (8.2), Lemma 4.3, Lemma 3.6 signs; Cor 3.7a on 418 square bulk gaps (0 with residue 0); Lemma 3.5b coset + Cor 3.7b counts on 1408 cube bulk gaps (0 with p | delta skipped); t_formula=0.2s t_real=44.7s
+== 16 2 1 ord 9
+b=16 p=15 d=15 P=225 q=2 m=28 w=225 T=225 V=58500 M=1696500 H_c=13 r=0 lifts=yes
+  PASS real==formula: N(n^2)=[23958, 132632, 136541, 140436, 140437, 140455, 140445, 518214, 221259, 140439, 140423, 140471, 140442, 1081058, 132725, 23522] l=3393457; N(n^3)=[284688, 410008, 334779, 221656, 358597, 390691, 204173, 367779, 366686, 205716, 339440, 347387, 229266, 366506, 377407, 285406] l=5090185
+  PASS lengths (6.5d), residue (8.2), Lemma 4.3, Lemma 3.6 signs; Cor 3.7a on 381 square bulk gaps (0 with residue 0); Lemma 3.5b coset + Cor 3.7b counts on 1117 cube bulk gaps (0 with p | delta skipped); t_formula=0.3s t_real=15.8s
+== 20 2 1 ord 10
+b=20 p=19 d=19 P=361 q=2 m=36 w=361 T=361 V=93860 M=3472820 H_c=10 r=9 lifts=no
+  PASS real==formula: N(n^2)=[30498, 2228514, 212479, 217422, 217419, 390453, 217401, 217396, 217407, 217391, 1025824, 217401, 217380, 217413, 217394, 217417, 217393, 212473, 207558, 29736] l=6946369; N(n^3)=[546218, 516692, 516173, 526576, 518520, 515556, 518897, 518330, 523558, 516122, 515569, 523542, 515589, 516117, 516962, 518538, 518880, 516646, 515887, 545181] l=10419553
+  PASS lengths (6.5d), residue (8.2), Lemma 4.3, Lemma 3.6 signs; Cor 3.7a on 501 square bulk gaps (0 with residue 0); Lemma 3.5b coset + Cor 3.7b counts on 1477 cube bulk gaps (0 with p | delta skipped); t_formula=1.6s t_real=220.8s

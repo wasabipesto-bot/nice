@@ -4,7 +4,9 @@ Written 2026-12-12 08:36–09:05 UTC by one prover, alone (plan: `SKETCH.md`, 07
 (`conj5` as stated, b₀ = 216), not yet read by anyone else and not formalised.** Every lemma is proved below; the
 exact tests in `check.py` (output `check_out.txt`) were used to look for errors and are never used as a step. No
 k-nice number produced by the construction has been computed (its smallest instance is far beyond exact
-arithmetic; §10). Nothing here should be claimed outside this directory before an independent check.
+arithmetic; §10). Nothing here should be claimed outside this directory before an independent check. (This paragraph and the
+account of checks in §10 describe the first version; for the state after the three referee checks see the section
+"Status" at the end.)
 
 The idea of the construction (a root R + C + H·B^{m+1} with two repunit blocks, periodic gaps, switches by
 monomial collisions, lifts for composite b − 1) is due to an outside model (`P/ADVISOR/2026-12-12-conj5min.*`). The
@@ -263,7 +265,8 @@ difference is (e_0 − e_1 + e_{b−5} − e_{b−6}) − e_p + e_0. ∎
 
   **n := R + C + H·B^{m+1},   R := (B − 1)(1 + B^m)/d,   C := Σ_{i=0}^{m−1} s_i B^i.**
 
-n is a positive integer: B ≡ 1 (mod d³) by Lemma 2.1 (P | V). Put n₀ := R + C + H_c B^{m+1} (the **macro root**), so
+n is an integer: B ≡ 1 (mod d³) by Lemma 2.1 (P | V). It is positive under the hypotheses of Lemma 6.5 (proof of
+(S3) there), which hold wherever N(n) is used below. Put n₀ := R + C + H_c B^{m+1} (the **macro root**), so
 n = n₀ + H⁺B^{m+1}, and S₀ := C + H_c B^{m+1} = Σ_{i=0}^{m+1} s_i B^i with s_{m+1} := H_c.
 
 A **macro site** is an exponent aV + Σ_{j∈S} x_j with a ≥ 0 and S a multiset of at most three offsets; n₀² and n₀³ are
@@ -398,7 +401,9 @@ strings ("square residues of state l") and L = (L_0, …, L_{m−1}) ∈ {0, …
   d_{ij} := [Σ_{r=0}^{i} (c^{(j)}_r − c^{(j−1)}_r)]_p  (0 ≤ i ≤ m − 1, 1 ≤ j ≤ q),  d_{−1,j} := 0,
   **D_{ij} := −2p + d_{ij},   C_i := 2p + [c^{(0)}_i − Σ_{j=1}^{q} d_{i−1,j}]_p + p·L_i.**
 
-So −2p ≤ D_{ij} ≤ −p − 1 and 2p ≤ C_i < 3p + 4p² (the hypotheses of Lemma 3.6 with K₀ = 2).
+So −2p ≤ D_{ij} ≤ −p − 1 and 2p ≤ C_i < 3p + 4p² (the hypotheses of Lemma 3.6). Here **K₀ := 2** denotes the multiple
+of p in the base values, D_{ij} = −K₀p + d_{ij} and C_i = K₀p + [·]_p + pL_i; it is fixed at 2 throughout and enters
+nothing else (Lemma 3.6 is stated for this value).
 
 **Lemma 4.3.** With Definition 4.2, for 0 ≤ i ≤ m − 1 and y in the state interval l: c_i(y) ≡ c^{(l)}_i (mod p), hence
 [(2p/d)c_i(y)]_p = a^{(l)}_i; and for 1 ≤ i ≤ m − 1: δ_i(y) ≡ υ(a^{(l)}_{i−1} − a^{(l)}_i) (mod p).
@@ -505,8 +510,9 @@ integer j_max ≥ 3; a *leading coefficient* A_top, a positive multiple of d² w
 - **H⁺ := A_top·b^T + Σ_{ν=1}^{n_s} L₀·( b^{u_ν} + b^{v_ν} + a_{c(ν)}·b^{w_ν} + b^{s_ν − Z_ν} + b^{s_ν + η_ν} )**,  Θ := 3T + 2w.
 
 All exponents of H⁺ are positive multiples of P (s_ν − Z_ν ≥ G − Z_max > 0, w_ν ≥ G − h > 0), all its coefficients are
-positive multiples of d² and are ≤ A_max (L₀a_c ≤ L₀(c·b^h/(6X) + 1) ≤ L₀b^h). None of w, Z_ν, G, the exponents depends
-on V, on the offsets, or on the settings η.
+positive multiples of d² and are ≤ A_max (L₀a_c ≤ L₀(c·b^h/(6X) + 1) ≤ L₀b^h). None of w, Z_ν, G, T, Θ depends on V,
+on the offsets, or on the settings η. The exponents of H⁺ do not depend on V or on the offsets, and all of them except
+the upper-copy exponents s_ν + η_ν are also independent of the settings.
 
 **Patterns.** The *labels* are the symbols s_ν, u_ν, v_ν, w_ν (1 ≤ ν ≤ n_s) and T, with codes σ_ν, α_ν, β_ν, γ_ν, θ. A
 *pattern* is a pair (E, l): E a multiset of at most three labels, and l = (l_ν) with 0 ≤ l_ν ≤ r_ν(E) := multiplicity of
@@ -577,9 +583,16 @@ coef({u_ν, v_ν, w_ν}) = 6L₀³a_c = c·b^h + r_c at 3s_ν − h; their sum i
 cluster by Lemma 6.3 (a) — a site other than the two members of a designed pair is ≥ w + h from both members, hence
 ≥ w from the merged site, which sits at the lower member — and between clusters by μ′ − μ − 3T ≥ 2w. (S2): the
 coefficients of n₀^{j−s} are bounded by 𝒜₀^{j−s} (triangle inequality), so |κ^{(s)}_μ·coef(E, l)| ≤ 3(1 + 𝒜₀)³·6A_max³ ≤ 𝒜; a merged
-coefficient is < 2X·b^{h+3P} ≤ 𝒜. (S3): n^j ≥ 1. (S4): the cluster of μ = jM has κ^{(s)}_{jM} = C(j, s)(1/d + H_c)^{j−s} > 0 for all
+coefficient is < 2X·b^{h+3P} ≤ 𝒜. (S3): n^j is an integer because n is (Definition 3.0); it remains to show n ≥ 1.
+Expand n = R + C + H·B^{m+1} with R = (B^{m+1} + B − B^m − 1)/d. Its only negative terms are −B^m/d, −1/d and
+D_{ij}b^{x_j}B^i (0 ≤ i ≤ m − 1, 1 ≤ j ≤ q); the terms B^{m+1}/d, B/d, C_iB^i, H_cB^{m+1}, H⁺B^{m+1} are ≥ 0. Since x_j < V,
+b^{x_j}B^i < B^{i+1} ≤ B^m, so the negative terms have total absolute value < (2/d + Σ_{i,j}|D_{ij}|)·B^m ≤ 𝒜₀·B^m. Further
+𝒜₀ < 𝒜 < b^w ≤ B (V ≥ V − 3x_q ≥ Θ > w), so 𝒜₀B^m < B^{m+1} ≤ H⁺B^{m+1} (H⁺ ≥ d²b^P ≥ 1). Hence n > 0, so n ≥ 1 and
+n^j ≥ 1. (S4): the cluster of μ = jM has κ^{(s)}_{jM} = C(j, s)(1/d + H_c)^{j−s} > 0 for all
 s, so all its sites are positive; its highest site is {T}^j at jM + jT with coefficient A_top^j (Lemma 6.3 (c)); it is
-the highest site of n^j, and the site below it belongs to the same cluster (e.g. the pattern {T}^{j−1}). (c) Lemma 3.1
+the highest site of n^j (jM is the highest macro site, and by (c) every other cluster lies below jM). The site
+immediately below it is not, in general, the pattern {T}^{j−1}; but it also belongs to the cluster of jM, because that
+cluster has other sites (the macro site jM itself, E = ∅, coefficient (1/d + H_c)^j > 0). So its coefficient is positive. (c) Lemma 3.1
 and coef > 0; Lemma 6.3 (c) for the highest site ({T}^s is the highest pattern with |E| ≤ s by Lemma 6.2, 6.3 (b));
 the rest is (a). (d) Lemma 1.2. ∎
 
@@ -598,9 +611,14 @@ r_{ν₀}(E) − l_{ν₀} ≥ 1, in which case it is higher by (r_{ν₀}(E) �
 3M + 3s_{ν₀} − h in both.
 
 *Clusters other than the top cluster of the cube.* Fix such a cluster μ and a multiset E with r_{ν₀}(E) ≥ 1 and
-κ^{(|E|)}_μ ≠ 0; let 𝒢 be the set of sites (μ, E, l), all l (the *group* of E). No designed pair occurs here (Lemma 6.5 (a)),
-so by Lemma 6.3 (b) the group consists of consecutive sites of the expansion; by Lemma 6.5 (c) its coefficients are
-integers of one sign; its lowest site is the one with l_ν = r_ν for all ν (all lower copies), which does not move;
+κ^{(|E|)}_μ ≠ 0; let 𝒢 be the set of sites (μ, E, l), all l (the *group* of E). The group consists of consecutive sites
+of the expansion, in either setting. Indeed, a site of another cluster μ′ ≠ μ is not between two sites of 𝒢: the
+cluster of μ′ lies in [μ′, μ′ + 3T], that of μ in [μ, μ + 3T], and |μ′ − μ| ≥ Θ > 3T (Lemma 6.5 (c) and its proof). A site
+(μ, E′, l′) of the same cluster with E′ ≠ E has code(E′) ≠ code(E): by Lemma 6.2 equal codes would make {E, E′} a designed
+pair {{s_ν, s_ν, s_ν}, {u_ν, v_ν, w_ν}}, so |E| = 3 and κ^{(3)}_μ ≠ 0, which by Lemma 6.5 (a) happens only for the top
+cluster of the cube (j = 3, μ = 3M), excluded here. Then by Lemma 6.3 (b) (valid in every setting) the site (μ, E′, l′)
+lies below all sites of 𝒢 if code(E′) < code(E), and above all of them if code(E′) > code(E). By Lemma 6.5 (c) the
+coefficients of 𝒢 are integers of one sign; its lowest site is the one with l_ν = r_ν for all ν (all lower copies), which does not move;
 and the highest site of the whole expansion is not in 𝒢. So Corollary 1.4 applies with k₁ := the lowest site of 𝒢 and
 k₁ + 1, …, k₂ := the other sites of 𝒢: the moving sites of 𝒢 stay strictly between the lowest site of 𝒢 and the first
 site above 𝒢, with (S1) (Lemma 6.3 for both settings). Hence moving the sites of 𝒢 from their positions in n^j to
@@ -769,6 +787,10 @@ Let b ≥ 20 satisfy IC(b). All of the following depends on b only.
 
 1. p, d, P (2.0); q = p + 1; t⁰, z, ε₀, ρ (5.1); u (2.6); the marginals A^{(l)} (5.2); ι (5.4); η := ρ/(24bι).
 2. M₀ := the least integer with m := 2(p − 1)M₀ ≥ max(24ιp²/ρ, 3b·C(q + 3, 3)/η² + 1, 8).
+   (The second term is the composite-case threshold of Lemma 7.4. It is imposed here for every b, including b − 1
+   prime, where it is not needed: there L = 0 satisfies (Lift_0), hence (Lift_η), and Lemma 7.5 allows η := 0, so
+   m ≥ max(24ιp²/ρ, 8) would suffice. Taking the larger m is harmless, since every lemma used asks only for m at least
+   a threshold.)
 3. Strings a^{(0)}, …, a^{(q)} by Lemma 4.1 for the marginals A^{(0)}, …, A^{(q)}.
 4. For every residue r ∈ {0, …, p − 1}: H_c^{(r)} := [r − Σ_i (C_i + Σ_j D_{ij})]_p (computed with L = 0; the lifts change
    Σ_i C_i by a multiple of p); lifts L^{(r)} with (Lift_η) for the macro data with H_c = H_c^{(r)} (Lemma 7.4). This is
@@ -798,7 +820,7 @@ in the reference setting. Σ_c E_c = 5T_r + ℓ(A_{λ,j}²) + ℓ(A_{λ,j}³) = 
 v = Σ_{c=1}^{p} a_c d_c with integers |a_c| ≤ (p + 1)(p + 2)B_* ≤ J. Change the setting: for every c with a_c > 0 make a_c of the
 J separated switches of type c aligned; for every c with a_c < 0 make |a_c| of the J aligned switches of type c
 separated. Let n′ be the root with the new setting (same V, x, macro data, A_top). (V, x) is Θ_r-separated and
-Definition 6.1 does not depend on the setting, so Lemma 6.6 applies: ℓ(n′²) = ℓ(n²), ℓ(n′³) = ℓ(n³), and
+the parameters w, Z_ν, G, T_r, Θ_r of Definition 6.1 do not depend on the setting, so Lemma 6.6 applies: ℓ(n′²) = ℓ(n²), ℓ(n′³) = ℓ(n³), and
 
   N(n′) = N(n) + Σ_c a_c d_c = N(n) + v = k·**1**.
 
@@ -845,8 +867,10 @@ composite b − 1 the comparison of Lemma 7.3 was not tested in aggregate, only 
 
 **Thresholds.** b₀ = 216 (by hand); every b ≥ 71 if the exact computation of T8 for 71 ≤ b ≤ 215 is accepted;
 b − 1 prime ≥ 19. K(b) is finite and determined by the steps of §9 but astronomically large and not evaluated:
-ρ⁻¹ ≈ 100p·4^{p+3}; m ≥ 24ιp²/ρ ≈ 3·10⁵·p⁴·4^{p+3} (for composite b − 1 also m > 3b·C(p + 4, 3)/η² ≈ p^{8}·16^{p}·10^{11}); B_* is
-of order P·m·p³; n_s = 2p(p + 1)(p + 2)B_*; T = G·16^{3n_s+1}; and K(b) > T. So log K(b) is exponential in b. Nothing was
+ρ⁻¹ ≈ 100p·4^{p+3}; m ≥ 24ιp²/ρ ≈ 3·10⁵·p⁴·4^{p+3} (§9 step 2 as written also imposes m > 3b·C(p + 4, 3)/η²
+≈ 2·10¹⁴·p¹⁰·16^p with ι ≈ 120p; the exact value at b = 26 is 7.4·10⁵⁷); B_* ≤ 4P·p·m (by the proof of Lemma 7.5,
+‖β_j‖₁ ≤ 2m·3 + 2c₂/ρ ≤ 6m + m/(2ι) ≤ 7m); n_s = 2p(p + 1)(p + 2)B_*; T = G·16^{3n_s+1}; and K(b) > T. These
+estimates are rough and are not used by any step of the proof. So log K(b) is exponential in b. Nothing was
 optimised; the liaison's exact tests suggest that m of order 10⁶ suffices at b = 32 if chamber changes are
 treated, which this proof deliberately does not do.
 
@@ -866,3 +890,12 @@ of supports; §5 is linear algebra over ℚ with explicit inverses; Lemma 7.4 ne
 (or, for b − 1 prime, nothing); §6 is the largest piece of bookkeeping (patterns, codes, order). The statement
 `conj5` itself needs only Theorem A and Lemma 0.1.
 
+---
+
+## Status
+
+1. Written 2026-12-12 by one author, alone.
+2. Read by three independent AI referees, with no error found: a cold line-by-line reading (`CHECK-A.md`); a construction on real integers, stage by stage (`CHECK-B.md`); the central step, §7 and §9, at the proof's real parameters in exact arithmetic (`CHECK-C.md`).
+3. Repairs applied after the checks (the old text is in `PROOF-v1.md`): positivity of n proved in Lemma 6.5 (S3), with Definition 3.0 pointing to it; the consecutiveness of a group proved in Lemma 6.6, first case; K₀ defined in Definition 4.2; wording corrected in Definition 6.1, Lemma 6.5 (S4) and §9 (end of the proof of Theorem C); a note on the prime-case threshold in §9 step 2; the size estimates in §10 corrected; a pointer to this section at the top. No statement of a theorem or lemma changed.
+4. Not formalised, and not read by a human.
+5. No explicit k-nice number is produced: the sizes forbid it (§10).

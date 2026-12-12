@@ -181,7 +181,9 @@ its scripts).
   of that kind, so the method reaches only a bounded-defect form and a reduction to one open estimate
   (`PUSH24/V/PROOF.md` §0.5). [J] The second moment (Parseval over count vectors) gives about half the needed
   exponent, and prescribing digits to repair a defect fails because any change of the root changes about L digits of
-  each power (`PUSH24/V/NOTES.md` §6).
+  each power (`PUSH24/V/NOTES.md` §6). Conjecture 5 was then proved in writing by another route, an explicit
+  construction (`PUSH24/V2/PROOF.md`; three independent AI referee reports, no error; not formalised), so this
+  obstruction is a statement about the analytic method, not about the conjecture.
 
 ## 8. Two lessons about the process
 

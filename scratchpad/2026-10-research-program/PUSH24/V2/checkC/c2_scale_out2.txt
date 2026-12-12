@@ -1,0 +1,30 @@
+=== b=49 p=48 (composite) q=49 P=884736  mode=proof
+  IC=True  rho=4.0916e-35  iota=2515.68  eta=rho/(24 b iota)=1.3830e-41  |G|<=C(q+3,3)=22100
+  thresholds: 24 iota p^2/rho = 3.3998e+42 ; 3b C(q+3,3)/eta^2 + 1 = 1.6984e+88
+  M0=1.8068e+86  m=2(p-1)M0=1.6984e+88  (eta used in (Lift_eta): 1.3830e-41)
+  Lemma 4.1 (i): max_l max_a |#a - m v_a| = 28.5827  (< p-2 = 46)   adjacent state strings all distinct: True
+  zero-delta (column,state) pairs per band: 50 ; unknown mass at t0: columns 22 + lift deviation 3.4530e+49
+  slope bound of the unknown part: max_j S_j = 9.1297e+52  (Lambda_j over all formal gaps: max 2644)
+  ||F(t0)-F_id(t0)||_1 in [-3.4530e+49, 3.4530e+49]  (known part 1799.02; Lemma 7.3 bound 2p^2+5p+25+3b eta m = 3.4530e+49; c2 = 3.4530e+49; total mass 8.4922e+88)
+  mass check: sum F_K(t0) + unknown column mass = 8.4922e+88 ; 5(m+1) = 8.4922e+88 ; equal: True
+  max_j ||gamma_j||_1 <= 9.1297e+52 (known 2189.99 + unknown <= 9.1297e+52);  proof controls it by 2 c2/rho = 1.6878e+84
+  B_K invertible; kappa = max|B_K^{-1}| = 4.6467e-87 ; m*kappa = 78.9215 (proof: |B^{-1}r| <= (iota/m)|r|_1, iota=2515.68); e = kappa*sum S_j = 1.4799e-32  [0.1s]
+  B invertible for every admissible unknown part (e < 1).
+  |t*_K - t0|_inf = 5.0754e-85 = 1.2404e-50 rho ; true |t* - t0|_inf <= 1.6045e-37 = 0.00392148 rho  (|t* - t*_K| <= 0.00392148 rho)
+  proof: t* in K_{rho/2}, bound (iota/m)(5 + c2) = 0.125 rho ; needed: < rho/2 ; margin factor (rho/2)/bound = 127.503
+  [2.6s]
+=== b=76 p=75 (composite) q=76 P=421875  mode=proof
+  IC=True  rho=1.4675e-51  iota=3815.98  eta=rho/(24 b iota)=2.1084e-58  |G|<=C(q+3,3)=79079
+  thresholds: 24 iota p^2/rho = 3.5104e+59 ; 3b C(q+3,3)/eta^2 + 1 = 4.0560e+122
+  M0=2.7405e+120  m=2(p-1)M0=4.0560e+122  (eta used in (Lift_eta): 2.1084e-58)
+  Lemma 4.1 (i): max_l max_a |#a - m v_a| = 58.7612  (< p-2 = 73)   adjacent state strings all distinct: True
+  zero-delta (column,state) pairs per band: 77 ; unknown mass at t0: columns 22 + lift deviation 1.9498e+67
+  slope bound of the unknown part: max_j S_j = 1.1999e+71  (Lambda_j over all formal gaps: max 6154)
+  ||F(t0)-F_id(t0)||_1 in [-1.9498e+67, 1.9498e+67]  (known part 3019.12; Lemma 7.3 bound 2p^2+5p+25+3b eta m = 1.9498e+67; c2 = 1.9498e+67; total mass 2.0280e+123)
+  mass check: sum F_K(t0) + unknown column mass = 2.0280e+123 ; 5(m+1) = 2.0280e+123 ; equal: True
+  max_j ||gamma_j||_1 <= 1.1999e+71 (known 4619.69 + unknown <= 1.1999e+71);  proof controls it by 2 c2/rho = 2.6572e+118
+  B_K invertible; kappa = max|B_K^{-1}| = 2.1998e-121 ; m*kappa = 89.2216 (proof: |B^{-1}r| <= (iota/m)|r|_1, iota=3815.98); e = kappa*sum S_j = 1.3997e-48  [0.5s]
+  B invertible for every admissible unknown part (e < 1).
+  |t*_K - t0|_inf = 2.8718e-119 = 1.9569e-68 rho ; true |t* - t0|_inf <= 4.2890e-54 = 0.00292263 rho  (|t* - t*_K| <= 0.00292263 rho)
+  proof: t* in K_{rho/2}, bound (iota/m)(5 + c2) = 0.125 rho ; needed: < rho/2 ; margin factor (rho/2)/bound = 171.079
+  [11.2s]

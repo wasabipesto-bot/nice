@@ -1,0 +1,50 @@
+b=10 p=9 d=9 P=81 w=81 m=8 q=2 V=33210  n has 298973 digits
+  count formula == real digits for n^2 and n^3 (125, 365 sites)
+  Lemma 3.3 (a),(b): 394 (column, offset) pairs, all columns
+  Cor 3.7(a)+Lemma 3.6: 66 bulk square gaps (30 with residue 0), digits as predicted
+  Cor 3.7(b)+Lemma 3.5(b): 150 bulk cube gaps (63 with p | delta): coset membership, periodic counts
+  Lemma 3.8: 150 bulk cube gaps, xi shifts by 3k'p(L_{i-1}-L_i) mod d^2 exactly
+  time 26.7s
+b=7 p=6 d=12 P=72 w=72 m=8 q=2 V=29520  n has 265755 digits
+  count formula == real digits for n^2 and n^3 (125, 365 sites)
+  Lemma 3.3 (a),(b): 394 (column, offset) pairs, all columns
+  Cor 3.7(a)+Lemma 3.6: 66 bulk square gaps (27 with residue 0), digits as predicted
+  Cor 3.7(b)+Lemma 3.5(b): 150 bulk cube gaps (60 with p | delta): coset membership, periodic counts
+  Lemma 3.8: 150 bulk cube gaps, xi shifts by 3k'p(L_{i-1}-L_i) mod d^2 exactly
+  time 20.6s
+b=12 p=11 d=11 P=121 w=121 m=8 q=2 V=49610  n has 446614 digits
+  count formula == real digits for n^2 and n^3 (125, 365 sites)
+  Lemma 3.3 (a),(b): 394 (column, offset) pairs, all columns
+  Cor 3.7(a)+Lemma 3.6: 66 bulk square gaps (11 with residue 0), digits as predicted
+  Cor 3.7(b)+Lemma 3.5(b): 150 bulk cube gaps (33 with p | delta): coset membership, periodic counts, orbit identity
+  Lemma 3.8: 150 bulk cube gaps, xi shifts by 3k'p(L_{i-1}-L_i) mod d^2 exactly
+  time 45.0s
+b=16 p=15 d=15 P=225 w=225 m=8 q=2 V=92250  n has 830478 digits
+  count formula == real digits for n^2 and n^3 (125, 365 sites)
+  Lemma 3.3 (a),(b): 394 (column, offset) pairs, all columns
+  Cor 3.7(a)+Lemma 3.6: 66 bulk square gaps (15 with residue 0), digits as predicted
+  Cor 3.7(b)+Lemma 3.5(b): 150 bulk cube gaps (33 with p | delta): coset membership, periodic counts
+  Lemma 3.8: 150 bulk cube gaps, xi shifts by 3k'p(L_{i-1}-L_i) mod d^2 exactly
+  time 3.2s
+b=9 p=8 d=16 P=512 w=512 m=8 q=1 V=79360  n has 714756 digits
+  count formula == real digits for n^2 and n^3 (70, 170 sites)
+  Lemma 3.3 (a),(b): 169 (column, offset) pairs, all columns
+  Cor 3.7(a)+Lemma 3.6: 33 bulk square gaps (6 with residue 0), digits as predicted
+  Cor 3.7(b)+Lemma 3.5(b): 60 bulk cube gaps (12 with p | delta): coset membership, periodic counts
+  Lemma 3.8: 60 bulk cube gaps, xi shifts by 3k'p(L_{i-1}-L_i) mod d^2 exactly
+  time 70.1s
+FAILED 13 9 8 1
+b=20 p=19 d=19 P=361 w=361 m=8 q=1 V=55955  n has 503959 digits
+  count formula == real digits for n^2 and n^3 (70, 170 sites)
+  Lemma 3.3 (a),(b): 169 (column, offset) pairs, all columns
+  Cor 3.7(a)+Lemma 3.6: 33 bulk square gaps (6 with residue 0), digits as predicted
+  Cor 3.7(b)+Lemma 3.5(b): 60 bulk cube gaps (12 with p | delta): coset membership, periodic counts, orbit identity
+  Lemma 3.8: 60 bulk cube gaps, xi shifts by 3k'p(L_{i-1}-L_i) mod d^2 exactly
+  time 69.0s
+b=22 p=21 d=21 P=441 w=441 m=8 q=1 V=68355  n has 615639 digits
+  count formula == real digits for n^2 and n^3 (70, 170 sites)
+  Lemma 3.3 (a),(b): 169 (column, offset) pairs, all columns
+  Cor 3.7(a)+Lemma 3.6: 33 bulk square gaps (4 with residue 0), digits as predicted
+  Cor 3.7(b)+Lemma 3.5(b): 60 bulk cube gaps (12 with p | delta): coset membership, periodic counts
+  Lemma 3.8: 60 bulk cube gaps, xi shifts by 3k'p(L_{i-1}-L_i) mod d^2 exactly
+  time 120.8s

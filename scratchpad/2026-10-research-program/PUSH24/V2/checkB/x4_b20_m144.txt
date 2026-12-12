@@ -1,0 +1,9 @@
+X4 b=20 p=19 m=144 q=20 P=361: F from (7.1) in the chamber of t0 [180s]
+   Lemma 5.4(b) F_id(t0) = 5m/b: PASS; sum F = 5(m+1): PASS
+   ||F(t0) - F_id(t0)||_1 = 180.536   (Lemma 7.3 bound 2p^2+5p+25 = 842; total mass 725)
+   max_j ||gamma_j||_1 = 219.921  (slope defect, per unit t; Lemma 7.5 uses <= 2c2/rho = 5.510e+19)
+   rho = e0/12 = 3.056e-17; iota = 1127.4 (<= 120p = 2280)
+   t* (t*_q = z): |t* - t0|_inf = 2.6877e+00  = 8.795e+16 rho;  (iota/m)(5+||G||) = 1.453e+03
+   adjacent-sum order inversions between t0 and t*: 961 of 1770  (0 would mean t* in the chamber of t0)
+   m needed by Lemma 7.5 (24 iota p^2/rho) = 3.196e+23
+   (309s)

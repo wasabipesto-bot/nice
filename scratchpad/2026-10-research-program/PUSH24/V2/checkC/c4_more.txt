@@ -1,0 +1,21 @@
+b=39 p=38 d=76 d^2=5776 P=438976: pi computed for all xi [0.2s]
+Lemma 2.4 (d),(e): verified for 74 (k', delta) cosets, every element [0.8s]
+  max per-column deviation |pi/P - omega| (k'=1) = 0.4803  (this is what the lifts must average out)
+  M0=100 m=7400 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0624  (Chebyshev scale sqrt(Var/m) <= 0.866)  [7.9s]
+  M0=100 m=7400 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.0541  (Chebyshev scale sqrt(Var/m) <= 0.866)  [8.7s]
+  M0=1000 m=74000 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0605  (Chebyshev scale sqrt(Var/m) <= 0.866)  [14.8s]
+  M0=1000 m=74000 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.0540  (Chebyshev scale sqrt(Var/m) <= 0.866)  [20.8s]
+b=49 p=48 d=96 d^2=9216 P=884736: pi computed for all xi [0.5s]
+Lemma 2.4 (d),(e): verified for 94 (k', delta) cosets, every element [0.9s]
+  max per-column deviation |pi/P - omega| (k'=1) = 0.9844  (this is what the lifts must average out)
+  M0=100 m=9400 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0803  (Chebyshev scale sqrt(Var/m) <= 0.866)  [5.9s]
+  M0=100 m=9400 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.1218  (Chebyshev scale sqrt(Var/m) <= 0.866)  [6.8s]
+  M0=1000 m=94000 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0547  (Chebyshev scale sqrt(Var/m) <= 0.866)  [15.6s]
+  M0=1000 m=94000 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.0815  (Chebyshev scale sqrt(Var/m) <= 0.866)  [23.8s]
+b=76 p=75 d=75 d^2=5625 P=421875: pi computed for all xi [0.3s]
+Lemma 2.4 (d),(e): verified for 148 (k', delta) cosets, every element [0.6s]
+  max per-column deviation |pi/P - omega| (k'=1) = 0.9600  (this is what the lifts must average out)
+  M0=100 m=14800 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0756  (Chebyshev scale sqrt(Var/m) <= 0.866)  [7.8s]
+  M0=100 m=14800 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.0806  (Chebyshev scale sqrt(Var/m) <= 0.866)  [10.1s]
+  M0=1000 m=148000 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0733  (Chebyshev scale sqrt(Var/m) <= 0.866)  [30.4s]
+  M0=1000 m=148000 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.0681  (Chebyshev scale sqrt(Var/m) <= 0.866)  [51.7s]

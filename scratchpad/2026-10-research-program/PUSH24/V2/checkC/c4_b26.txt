@@ -1,0 +1,9 @@
+b=26 p=25 d=25 d^2=625 P=15625: pi computed for all xi [0.0s]
+Lemma 2.4 (d),(e): verified for 48 (k', delta) cosets, every element [0.0s]
+  max per-column deviation |pi/P - omega| (k'=1) = 0.1600  (this is what the lifts must average out)
+  M0=100 m=4800 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0635  (Chebyshev scale sqrt(Var/m) <= 0.866)  [0.5s]
+  M0=100 m=4800 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.0895  (Chebyshev scale sqrt(Var/m) <= 0.866)  [0.7s]
+  M0=1000 m=48000 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0885  (Chebyshev scale sqrt(Var/m) <= 0.866)  [2.9s]
+  M0=1000 m=48000 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.0803  (Chebyshev scale sqrt(Var/m) <= 0.866)  [5.1s]
+  M0=10000 m=480000 k'=1: max_c |X_c - Xbar_c|/sqrt(m) = 0.0704  (Chebyshev scale sqrt(Var/m) <= 0.866)  [27.7s]
+  M0=10000 m=480000 k'=2: max_c |X_c - Xbar_c|/sqrt(m) = 0.0762  (Chebyshev scale sqrt(Var/m) <= 0.866)  [49.6s]

@@ -115,3 +115,72 @@ aggregate (only its ingredients: T1, T4).
 - An independent line-by-line check of `PROOF.md` (first: §7 and §6).
 - Bases below 71 that fail IC, and bases below 20: other marginals / other (t_1, z).
 - A proof with chamber changes (small m) and an economical supply of switches — the only route to a witness.
+
+## After the checks
+
+Edited 2026-12-12 10:48–10:54 UTC after `CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md` (three independent AI referees, no
+error found). The unchanged first version is `PROOF-v1.md`. **No statement of a theorem or lemma changed.** One
+definition-level remark was weakened (Definition 3.0, below). Line numbers refer to the new `PROOF.md`.
+
+Gaps found by referee A and closed by A; I checked each argument line by line before writing it in:
+
+1. **Lemma 6.5, proof of (S3)** (line ≈586): "n^j ≥ 1" asserted without argument. Inserted the proof. The negative
+   terms of n are −B^m/d, −1/d and D_{ij}b^{x_j}B^i, with total < (2/d + Σ|D_{ij}|)B^m ≤ 𝒜₀B^m. Also 𝒜₀ < 𝒜 < b^w ≤ B
+   (V > Θ > w) and H⁺ ≥ 1, so n > 0. Note: A's line "< 𝒜₀B^m < B^{m+1}" needs 𝒜₀ < B. That holds only under the
+   hypotheses of Lemma 6.5 (it uses w from Definition 6.1 and Θ-separation), not in the generality of Definition 3.0.
+2. **Definition 3.0** (line ≈269): "n is a positive integer" became "n is an integer …; it is positive under the
+   hypotheses of Lemma 6.5 (proof of (S3) there), which hold wherever N(n) is used below". This is why: with
+   Definition 3.0 alone (no bound on the D_{ij} relative to B) positivity does not follow, and the text never argued
+   it. Every use of N(n) (Corollary 3.7, Lemmas 6.6, 7.2, 7.6, 8.2, §9) is under Lemma 6.5's hypotheses (or on 𝒬_Θ, a
+   subset of them). It is a definition, not a theorem or lemma statement.
+3. **Lemma 6.6, first case** (lines ≈614–621): "by Lemma 6.3 (b) the group consists of consecutive sites" became an
+   argument. Other clusters lie in disjoint ranges [μ′, μ′ + 3T] (Lemma 6.5 (c), Θ > 3T). In the same cluster, E′ ≠ E
+   has a different code (Lemma 6.2: equal codes only for a designed pair, which needs |E| = 3 and κ^{(3)}_μ ≠ 0, i.e.
+   the cube's top cluster, Lemma 6.5 (a)), so it lies entirely below or above 𝒢 by Lemma 6.3 (b), in every setting.
+
+Slips:
+
+4. **Definition 4.2** (line ≈404): K₀ was undefined (referee A, slip 2). The proof text uses K₀ nowhere else, and
+   Lemma 3.6's hypotheses are stated with explicit numbers. The meaning is clear from Definition 4.2's own formulas
+   (D_{ij} = −2p + d_{ij}, C_i = 2p + …): K₀ is the multiple of p in the base values. This matches `check.py`'s
+   `macro()`/`switch_design()` (`Dm = -p*K0 + …`, `C = p*K0 + …`). Defined there as K₀ := 2.
+5. **Definition 6.1** (line ≈513): "None of w, Z_ν, G, the exponents depends … on the settings" became: w, Z_ν, G, T, Θ
+   are independent of V, the offsets and the settings; the exponents of H⁺ are independent of V and the offsets; all
+   except the upper-copy exponents s_ν + η_ν are also independent of the settings (A, slip 3). The same imprecision in
+   **§9, proof of Theorem C** (line ≈823), "Definition 6.1 does not depend on the setting", became "the parameters w,
+   Z_ν, G, T_r, Θ_r of Definition 6.1 do not depend on the setting".
+6. **Lemma 6.5, proof of (S4)** (line ≈592): "the site below it belongs to the same cluster (e.g. the pattern
+   {T}^{j−1})" became: the site immediately below is not in general {T}^{j−1}. It lies in the cluster of jM because
+   that cluster has other sites (jM itself) and every other cluster lies below jM. So it is positive (A, slip 4).
+7. **§9 step 2** (line ≈789): added a parenthesis (C, S1). The composite threshold 3b·C(q + 3, 3)/η² + 1 is imposed
+   for every b. For b − 1 prime it is unnecessary (L = 0 gives (Lift_0); Lemma 7.5 allows η = 0; m ≥ max(24ιp²/ρ, 8)
+   would do). The larger m is harmless.
+8. **§10, Thresholds** (line ≈870): the composite m estimate "≈ p⁸·16^p·10¹¹" (too small by ≈10³·p²; C, S2; A, slip
+   6) became "≈ 2·10¹⁴·p¹⁰·16^p with ι ≈ 120p; exact 7.4·10⁵⁷ at b = 26". I recomputed the constant: it lies between
+   1.8 and 2.9·10¹⁴ for p ∈ [19, 215] with ι = 120p, and tends to 1.7·10¹⁴. C's "1.6·10¹⁴" is the same order.
+   "B_* of order P·m·p³" (unproved) became "B_* ≤ 4P·p·m", from ‖β_j‖₁ ≤ 6m + 2c₂/ρ ≤ 7m in the proof of Lemma 7.5.
+   The paragraph now says these estimates are rough and used by no step.
+9. **Top of PROOF.md** (line 7): a sentence saying the first paragraph and §10's account of checks describe the
+   first version, pointing to "Status".
+10. **New section "Status"** at the end of PROOF.md (five items).
+
+Tested parameters that differ from the proof's (nothing added to the proof; A, slip 5):
+
+- `check.py` uses P = the multiplicative order of b modulo d³ (`mult_order(b, d**3)`), not the proof's P := d³.
+  Examples: P = 49 in base 8 (proof: 343), 25 in base 6 (125), 81 in base 10 (729), 72 in base 7 (1728), 121 in base 12
+  (1331), 512 in base 9 (4096). This applies to T4, T5, T6a, T6b, T7, T12. Setting 1.0 needs only b^P ≡ 1 (mod D), so
+  the lemmas of §1 are tested in their own generality. But T6a's "with Definition 6.1's parameters" (here §2, §6,
+  and PROOF §10) is not literally true: w = 392 = 8·49 in base 8. Referee A's tests 3b, 13 and referee B's x2/x5
+  runs (b = 6, 8) do use P = d³.
+- `check.py` builds its coefficients with K₀ = 3 (T4 also uses K₀ = 2 and 5; T6a, T6b use K₀ = 3). With K₀ = 3 the
+  stated hypotheses of Lemma 3.6 (−2p ≤ D_{ij} ≤ −p − 1) do not hold. The sign rule is checked directly on the
+  polynomials there, so the tests exercise the mechanism, not Lemma 3.6 as stated (K₀ = 2).
+- Referee B's T6b note: macro separation 2T + 3P + w in the test, against Θ = 3T + 2w in the proof.
+
+Not changed: CHECK-B asks for no change to the text. Its two remarks, on small-m degeneracy and on the defect not
+being flat at small m, are about behaviour below the proof's thresholds. Referee A's observation (the lower guard
+copies were never shown to be necessary) is not a defect.
+
+`check.py` re-run after the edits (unchanged script): see the last line of this section.
+
+`check.py` re-run 10:51:08–10:53:49 UTC (`nice -n 19 timeout 300 python3 -I check.py`, script unchanged): exit code 0, 13/13 PASS in 161.1 s.

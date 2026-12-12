@@ -1,0 +1,6 @@
+  x1: first difference [0, 49, 0, -2744, 2842, -49, -98, 0]; second difference [0, 0, 0, 0, 0, 0, 0, 0]
+  x2: first difference [0, 784, -49, 2646, -49, -98, 196, -3430]; second difference [0, 0, 0, 0, 0, 0, 0, 0]
+  x3: first difference [0, -833, -2695, 0, -49, 196, -49, 3430]; second difference [0, 0, 0, 0, 0, 0, 0, 0]
+  V: first difference [2121, 2604, 5257, 2639, 2611, 2478, 2464, 2121]; second difference [0, 0, 0, 0, 0, 0, 0, 0]
+  mixed move (x1+3P, x2-2P, x3+4P, V+5P): real [1772652, 2131512, 3653806, 2209646, 2747459, 2090447, 2066755, 1945780] predicted [1772652, 2131512, 3653806, 2209646, 2747459, 2090447, 2066755, 1945780] -> OK
+X3a PASS: base 8, q=3, m=12, P=d^3=343, real integers (n ~ 3700970 digits), 10 roots  (367s)

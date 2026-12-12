@@ -1,0 +1,12 @@
+20 omega closed form OK; IC True min marginal*(p-1)=0.5888 iota=1127.43
+24 omega closed form OK; IC True min marginal*(p-1)=0.6434 iota=1329.40
+26 IC True min marginal*(p-1)=0.6610 iota=1430.64
+39 IC True min marginal*(p-1)=0.5423 iota=2032.62
+b=20 M0=1 m=36 compressed == direct: True  zero-delta counts per state [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+b=20 M0=2 m=72 compressed == direct: True  zero-delta counts per state [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+b=20 M0=4 m=144 compressed == direct: True  zero-delta counts per state [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+b=20 M0=5 m=180 compressed == direct: True  zero-delta counts per state [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+b=26 M0=1 m=48 compressed == direct: True  zero-delta counts per state [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+b=26 M0=3 m=144 compressed == direct: True  zero-delta counts per state [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+b=39 M0=1 m=74 compressed == direct: True  zero-delta counts per state [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+C1 done 6.3s
