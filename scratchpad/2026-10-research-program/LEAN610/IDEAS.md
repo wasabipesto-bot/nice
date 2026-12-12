@@ -113,3 +113,8 @@
 - T2 (conj10), 2026-12-11: D1 needed nothing beyond monotonicity; a general Mathlib-style lemma `b ^ max x y ≤ z ↔ b ^ x ≤ z ∧ b ^ y ≤ z` (and the `min`/`<` dual) for `1 ≤ b` seems absent (proved as `Conj10.bpow_max_le_iff`, `lt_bpow_min_iff`). No simplification of the written proof found beyond what D1 already does.
 
 - T3 (2026-12-11): D4 made `Local` almost free: every bound on the low-half local factor came from the core's `phi` lemmas in base b/2, with no new estimate; the 20 statements took one build each. A core lemma `ee_count` (e(θ·#{i ∈ s : P(digit_i N)}) = ∏_{i∈s} f(digit_i N)) for any digit predicate would serve every "count digits in a set" character (conj 6 too).
+
+- T6 (2026-12-12): in `conj10`, the only step that binds at k₀ = 80000 is `G10_pow_le` (the crude threshold lemma at
+  g = 1600: 2·1600·(2·11 + 3) = 80000). Everything else in `Params` has slack: `eadd10` closes with p₀, s₀ ≤ 1500, and
+  G^6000 ≤ (G^1600)^4 is enough. Per [bc §6], (2k+10)^1600 ≤ 2ᵏ already holds at k = 60000. A sharper threshold
+  lemma, for G^1600 directly instead of (k+5)^3200, would give B = 2^60000 with no other change. Not pursued.

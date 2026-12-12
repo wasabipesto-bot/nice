@@ -178,16 +178,16 @@ Milestones (BLUEPRINT-10 §7): T1 `Weyl2`; T2 `Basic`, `Bridge`; T3 `Local`, `Ex
 | `Binom` | `choose_near_central` | theorem | §6.9, D8 | proved (T4) | T4 done |
 | `Params` | `G10` | def | §6.10 | definition | T6 |
 | `Params` | `T10` | def | §6.10 | definition | T6 |
-| `Params` | `stabIndex_two_pow` | theorem | §6.10 | **sorry** | T6 |
-| `Params` | `G10_eq` | theorem | §6.10 | **sorry** | T6 |
-| `Params` | `G10_pow_le` | theorem | §6.10 | **sorry** | T6 |
-| `Params` | `T10_strictMono` | theorem | §6.10 | **sorry** | T6 |
-| `Params` | `hsmall_term` | theorem | §6.10 | **sorry** | T6 |
-| `Params` | `hyp10` | theorem | §6.10 | **sorry** | T6 |
-| `Params` | `eta10_le` | theorem | §6.10 | **sorry** | T6 |
-| `Params` | `eadd10` | theorem | §6.10 | **sorry** | T6 |
-| `Main` | `card_cong_lower` | theorem | §6.11, §1.3 | **sorry** | T6 |
-| `Main` | `qmod_lower` | theorem | §6.11, §1.3 | **sorry** | T6 |
+| `Params` | `stabIndex_two_pow` | theorem | §6.10 | proved (T6) | T6 done |
+| `Params` | `G10_eq` | theorem | §6.10 | proved (T6) | T6 done |
+| `Params` | `G10_pow_le` | theorem | §6.10 | proved (T6) | T6 done |
+| `Params` | `T10_strictMono` | theorem | §6.10 | proved (T6) | T6 done |
+| `Params` | `hsmall_term` | theorem | §6.10 | proved (T6) | T6 done |
+| `Params` | `hyp10` | theorem | §6.10 | proved (T6) | T6 done |
+| `Params` | `eta10_le` | theorem | §6.10 | proved (T6) | T6 done |
+| `Params` | `eadd10` | theorem | §6.10 | proved (T6) | T6 done |
+| `Main` | `card_cong_lower` | theorem | §6.11, §1.3 | proved (T6) | T6 done |
+| `Main` | `qmod_lower` | theorem | §6.11, §1.3 | proved (T6) | T6 done |
 | `Main` | `final_arith` | theorem | §6.11, §1.3 | proved (S0) | T6 (S0 done) |
 | `Main` | `main10` | theorem | §1.3, §6.11 | proved (S0) | T6 (S0 done) |
 | `Main` | `conj10_holds` | theorem | §1.3, §6.11 | proved (S0) | T6 (S0 done) |
@@ -360,6 +360,19 @@ Statements checked on paper against D2.2, D7, D8 before starting: true as stated
 
 ## T6 (`Params`, `Main`): proof plan (runner T6, 2026-12-12; clone `t10-t6`)
 
+**T6 result (2026-12-12 00:11 UTC): `Params` and `Main` complete; the package has no `sorry`.** Commits `22a51fd`
+(Main), `fbbb24b` (Params), `ce2c67e` (README) in `t10-t6`; handed in, integration at `ce2c67e` (after merging T4's
+`61f56f9`), full `lake build` exit 0, 0 `sorry` warnings (log `logs/t6-handin2.log`). `lake env lean Check.lean`
+(log `logs/t6-check.log`): every line, `conj10_holds` included, prints `[propext, Classical.choice, Quot.sound]`
+(`lens_arith`: `[propext, Quot.sound]`). All ten statements proved as stated; no deviation, no request; `hyp10` and
+`eadd10` exactly as `main10` uses them. The plans below are what was compiled. New public helpers in `Params` (no name
+clash): `two_pow_le_b`, `b_ge`, `G10_ge_two`, `two_mul_pow_le`, `hQ10`, `hV10`, `hp10`, `hs10`, `eta_term1`,
+`esmall_le`, `eadd_final10`. Slack: `eadd10` uses p₀, s₀ ≤ 1500 (from `hp10`, `hs10`) and G^6000 ≤ (G^1600)^4 ≤ b⁴,
+not the sharper 1011/1395 of §5.7. Tightest step at k = 80000: `G10_pow_le` (crude threshold at g = 1600, equality
+2·1600·25 = 80000). Pitfalls met: `omega` hit "maximum recursion depth" with `2 ^ 26 ≤ b` in context (clear it after
+deriving `67108864 ≤ b`); `lake` inside `flock … sh -c` needs `PATH` exported in the outer shell. Linter notes
+"exponent 1227/1013/1396 exceeds the threshold" in `Params` are expected (nothing evaluated). `README.md` written.
+
 Checked on paper against §5.5–5.7, §6.10–6.11 before starting: all ten true as stated. Numerals: never evaluate
 2^k; one helper `two_pow_le_b (hk : 80000 ≤ k) (hb : b = 2^k) (hn : n ≤ 80000) : 2^n ≤ b` feeds every
 `2^257 ≤ b`, `2^515 ≤ b`, `2^712 ≤ b`, `2^1227 ≤ b`, `2^26 ≤ b`.
@@ -447,6 +460,7 @@ New public helpers in `Compare`: `range_split'`, `disj_split'` (restated private
 
 ## Log
 
+- 2026-12-12 00:11 UTC, T6: `Params` (8) and `Main` (2) proved as stated; package has no `sorry`; handed in at `ce2c67e`, full build exit 0; `#print axioms Conj10.conj10_holds`: `[propext, Classical.choice, Quot.sound]`; `README.md` written; mirrored.
 - 2026-12-12 00:08 UTC, T4: `Transfer`, `Invert`, `Binom` complete (9 statements), handed in at `61f56f9`, mirrored.
 - 2026-12-11 23:57 UTC, T2: `Basic`, `Bridge` complete (16 statements), handed in at `77b8de7`, mirrored.
 - 2026-12-11 23:49 UTC, T5: `Compare` complete (13 statements), handed in at `97aa5db`, mirrored.

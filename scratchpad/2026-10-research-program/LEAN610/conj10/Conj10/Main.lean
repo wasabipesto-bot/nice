@@ -20,12 +20,84 @@ namespace Conj10
 
 theorem card_cong_lower {b w₂ w₃ N₁ M : ℕ} (hb : 64 ≤ b) (S : Setup b w₂ w₃ N₁ M) :
     (M : ℝ) ≤ 2 * b * (((range M).filter (Cong b N₁)).card : ℝ) := by
-  sorry
+  have hq : 0 < b - 1 := by omega
+  have h := count_res_bound hq M (N₁ : ℤ) 0
+  have hsub : ((range M).filter fun t : ℕ => (N₁ : ℤ) + t ≡ 0 [ZMOD ((b - 1 : ℕ) : ℤ)]).card
+      ≤ ((range M).filter (Cong b N₁)).card := by
+    apply Finset.card_le_card
+    intro t ht
+    simp only [Finset.mem_filter] at ht ⊢
+    refine ⟨ht.1, ?_⟩
+    have h1 : ((b - 1 : ℕ) : ℤ) ∣ ((N₁ + t : ℕ) : ℤ) := by
+      have := (Int.modEq_zero_iff_dvd).1 ht.2
+      push_cast; exact this
+    have h2 : (b - 1) ∣ N₁ + t := Int.natCast_dvd_natCast.1 h1
+    unfold Cong
+    have e : (N₁ + t) ^ 2 + (N₁ + t) ^ 3 = (N₁ + t) * ((N₁ + t) * (1 + (N₁ + t))) := by ring
+    rw [e]; exact Dvd.dvd.mul_right h2 _
+  -- `M ≥ b²` from `s2`
+  have hw2 : 6 ≤ w₂ := by have := S.hw2; omega
+  have hb6 : b ^ 6 ≤ b ^ 2 * M ^ 2 := (Nat.pow_le_pow_right (by omega) hw2).trans S.s2
+  have hbM : b ^ 2 ≤ M := by
+    have hsq : (b ^ 2) ^ 2 ≤ M ^ 2 := by
+      have e : b ^ 6 = b ^ 2 * (b ^ 2) ^ 2 := by ring
+      rw [e] at hb6
+      exact Nat.le_of_mul_le_mul_left hb6 (by positivity)
+    exact (Nat.pow_le_pow_iff_left (by norm_num)).1 hsq
+  have hM2b : 2 * b ≤ M := by nlinarith
+  have hM2bR : (2 * b : ℝ) ≤ M := by exact_mod_cast hM2b
+  generalize ((range M).filter fun t : ℕ => (N₁ : ℤ) + t ≡ 0 [ZMOD ((b - 1 : ℕ) : ℤ)]).card = c
+    at h hsub
+  generalize ((range M).filter (Cong b N₁)).card = A at hsub ⊢
+  have hcast : ((b - 1 : ℕ) : ℝ) = (b : ℝ) - 1 := by
+    rw [Nat.cast_sub (by omega)]; simp
+  rw [hcast] at h
+  have hcA : (c : ℝ) ≤ A := by exact_mod_cast hsub
+  have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg _
+  have hbR : (64 : ℝ) ≤ b := by exact_mod_cast hb
+  have h1 := (abs_le.1 h).1
+  nlinarith [mul_le_mul_of_nonneg_left hcA (by linarith : (0 : ℝ) ≤ b)]
 
 theorem qmod_lower {b k w₂ w₃ N₁ M : ℕ} (hk : 80000 ≤ k) (hb : b = 2 ^ k) :
     (((range M).filter (Cong b N₁)).card : ℝ) / (4 * Real.sqrt b)
       ≤ qmod10 b w₂ w₃ 1500 N₁ M (b / 2) := by
-  sorry
+  have hb26 : 2 ^ 26 ≤ b := by rw [hb]; exact Nat.pow_le_pow_right (by norm_num) (by omega)
+  have hb26' : 67108864 ≤ b := by
+    have : (2 : ℕ) ^ 26 = 67108864 := by norm_num
+    omega
+  have heven : 2 ∣ b := by rw [hb]; exact dvd_pow_self 2 (by omega)
+  clear hb hk hb26
+  obtain ⟨m, hm⟩ : ∃ m, m = b / 2 - 3000 := ⟨_, rfl⟩
+  have hN : b - 4 * 1500 = 2 * m := by omega
+  have hm1 : 1 ≤ m := by omega
+  have hd : 2 * 3000 ^ 2 ≤ m := by
+    have : 2 * 3000 ^ 2 = 18000000 := by norm_num
+    omega
+  have hmb : (m : ℝ) ≤ b := by exact_mod_cast (by omega : m ≤ b)
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm1
+  have hsqm : Real.sqrt m ≤ Real.sqrt b := Real.sqrt_le_sqrt hmb
+  have hsqm0 : 0 < Real.sqrt m := Real.sqrt_pos.2 hm0
+  have key : ∀ t ∈ (range M).filter (Cong b N₁), 1 / (4 * Real.sqrt b) ≤
+      (if Sedge b w₂ w₃ 1500 N₁ t ≤ b / 2 then
+        ((b - 4 * 1500).choose (b / 2 - Sedge b w₂ w₃ 1500 N₁ t) : ℝ) / 2 ^ (b - 4 * 1500)
+        else 0) := by
+    intro t _
+    have hs := Sedge_le b w₂ w₃ 1500 N₁ t
+    have hif : Sedge b w₂ w₃ 1500 N₁ t ≤ b / 2 := by omega
+    simp only [hif, ↓reduceIte]
+    rw [hN]
+    have hc := choose_near_central (m := m) (x := b / 2 - Sedge b w₂ w₃ 1500 N₁ t) (d := 3000)
+      hm1 hd (by omega) (by omega)
+    have h4 : (2 : ℝ) ^ (2 * m) = 4 ^ m := by rw [pow_mul]; norm_num
+    rw [h4, le_div_iff₀ (by positivity)]
+    calc 1 / (4 * Real.sqrt b) * 4 ^ m ≤ 1 / (4 * Real.sqrt m) * 4 ^ m := by gcongr
+      _ = (4 : ℝ) ^ m / (4 * Real.sqrt m) := by ring
+      _ ≤ _ := hc
+  unfold qmod10
+  calc (((range M).filter (Cong b N₁)).card : ℝ) / (4 * Real.sqrt b)
+      = ∑ t ∈ (range M).filter (Cong b N₁), 1 / (4 * Real.sqrt b) := by
+        rw [Finset.sum_const, nsmul_eq_mul]; ring
+    _ ≤ _ := Finset.sum_le_sum key
 
 /-- the last step in real numbers: `C ≥ q − M/b²`, `M ≤ 2bA`, `q ≥ A/(4√b)`, `b ≥ 256` -/
 theorem final_arith {A C q M b : ℝ} (hb : 256 ≤ b) (hA0 : 0 ≤ A)
