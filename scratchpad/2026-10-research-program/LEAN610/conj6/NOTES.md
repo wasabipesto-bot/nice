@@ -99,10 +99,12 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Params | `ell`, `lam`, `kap`, `LL`, `ss`, `TT`, `good`, `P2`, `P3` | 9 defs | §5.11 | def | S6 |
 | Params | `big_ell` | thm | §5.11 | proved | S6 |
 | Params | `big_b` | thm | §5.11 | proved | S6 |
-| Params | `params_ok` | thm | §5.11 | sorry | S6 |
-| Params | `good_spec` | thm | §5.11 (named, not stated) | sorry | S6 |
+| Params | `params_ok` | thm | §5.11 | proved (S6) | S6 |
+| Params | `good_spec` | thm | §5.11 (named, not stated) | proved (S6) | S6 |
+| Params | `card_good` | thm | helper (S6) | proved | S6 |
 | Params | `numerics` | thm | §5.11 | proved | S6 |
-| Lead | `lead_ok` | thm | §5.1 | sorry | S6 |
+| Lead | `lead_ok` | thm | §5.1 | proved (S6) | S6 |
+| Lead | `lead_reduce` | thm | helper (S6) | proved | S6 |
 | Digits | `digit_mod` | thm | §5.2 | proved (S4) | S4 |
 | Digits | `digit_pow_congr` | thm | §5.2 | proved (S4) | S4 |
 | Digits | `digit_step` | thm | §5.2 | proved (S4) | S4 |
@@ -154,8 +156,9 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Resonance | `exists_prefix` (D4.8) | thm | §5.8 | proved (S5) | S5 |
 | Equi | `joint_count` (D4.9) | thm | §5.9 | proved (S5) | S5 |
 | Bonferroni | `bonferroni4` | thm | §5.10 | proved | S6 |
-| Bonferroni | `sum_choose_count` | thm | §5.10 | sorry | S6 |
-| Bonferroni | `bonferroni_count` | thm | §5.10 | sorry | S6 |
+| Bonferroni | `sum_choose_count` | thm | §5.10 | proved (S6) | S6 |
+| Bonferroni | `bonferroni_count` | thm | §5.10 | proved (S6) | S6 |
+| Bonferroni | `powersetCard_filter_card`, `sum_choose_bounds` | thm | helpers (S6) | proved | S6 |
 | Main | `root_spec` | thm | §3.2 named, §5.12 step 4 (statement S0's) | sorry | S7 |
 | Main | `count_ge` | thm | §3.2 named, §5.12 step 6 (statement S0's) | sorry | S7 |
 | Main | `T6_holds` | thm | §1.2, §5.12 | sorry | S7 |
@@ -416,6 +419,25 @@ harmless warning remains (`big_le`, "exponent 309 exceeds the threshold 256 … 
   (b^(L−1))^e) and four cases on (b+3) % 5 with r = `Nat.sqrt b` ≥ 8 (as §4 D1, J1); polynomial facts by
   `nlinarith` after writing r = r' + 1 etc.
 
+### S6 result (runner S6, 2026-12-12 00:58 UTC)
+
+All five open statements proved exactly as stated (the diffs remove only the five `:= sorry`, add helpers and a
+docstring sentence per module); no deviation, no request. D1 went through as written (with J1: r = `Nat.sqrt b` ≥ 8
+from b ≥ 81; t = 1 uses r ≥ 9 via `nlinarith`, t = 2 the chain (r+2)³ ≤ (2r)³ = 8r·r² ≤ r²·r² ≤ b²). The plan above is
+what compiled. Helpers (internal, new): `Params.card_good` (#good = (2L−κ−4+1−(s+λ)) + (3L−κ−5+1−(s+λ))),
+`Bonferroni.powersetCard_filter_card` (C(#(G.filter q), j) = #((G.powersetCard j).filter (∀ p ∈ J, q p))),
+`Bonferroni.sum_choose_bounds` (two-sided bound on Σ_x C(c_v(x), j) for 1 ≤ j ≤ 4), `Lead.lead_reduce` (D1's
+reduction to (R) with ℓ₂ = 2m+f₂+1, ℓ₃ = 3m+f₃+1, m = L−1). Axioms of all five: `propext`, `Classical.choice`,
+`Quot.sound` (`logs/s6-axioms.lean`, `.log`). Module builds 10–25 s; `params_ok`/`good_spec` `omega` calls take
+≈ 2 s each. Pitfalls met: (1) `unfold ss TT` in that order leaves `ss b` inside `TT` — unfold `TT` first;
+(2) `generalize Nat.log 2 b = l at *` after `unfold ell at *` makes everything linear for `omega` (with `big_b`
+and `2^100 ≤ b` as a literal from `norm_num at hb`); (3) `lead_reduce ?_ … n h1 h2` against a goal with literal
+exponents `… + 0 + 1` fails to unify the numerals: pass `(m := …) (f₂ := …) (f₃ := …)` explicitly; (4) `set r :=
+Nat.sqrt b` blocks `obtain ⟨q, rfl⟩ : ∃ q, r = q + 1`: introduce r by `obtain ⟨r, hr1, hr2⟩ : ∃ r, r*r ≤ b ∧ …`;
+(5) `simp only [powersetCard_filter_card]` did not fire under the sum: `rw [sum_congr rfl (fun x _ => …)]`.
+The tight inequalities of `params_ok` (10000g ≥ 7999b + 30000 and 20000(s−λ) ≥ 1996b) need only
+b ≥ ≈ 10⁴·(3λ + κ + 9); `big_b` gives 10⁶·λ ≤ b, so nothing is near the edge.
+
 ### S5 result (runner S5, 2026-12-12 00:55 UTC)
 
 All six open statements proved exactly as stated (`git diff bd4d0ff` of `Resonance.lean`, `Equi.lean` removes
@@ -431,6 +453,37 @@ instance; (3) `field_simp` closes `(b^14)⁻¹·b^8 = (b^6)⁻¹` alone (a follo
 `ite_eq_right` take the same arguments; (6) `Nat.lt_pow_succ_log_self (by norm_num) b` gives b < 2^(log₂ b + 1);
 the exponent-threshold warning on `b ^ 800` is harmless. Remaining warning: `Res_congr` does not use the
 section's `[DecidableEq ι]` (linter only; the statement is the design's).
+
+## S7 (`Main`): fit check and proof plan (runner S7, clone `t6-s7`, started 2026-12-12 00:57 UTC)
+
+**Fit check** (statements read against §2.2, §5.12 and the compiled statements they connect; done before proving):
+
+- `exists_prefix`: `hlam` is `lam b` itself (`unfold lam ell`); 𝒥 := `(good b).powerset.filter (1 ≤ #J ≤ 4)`,
+  `hJ` from `good_spec`; #𝒥 ≤ b⁵ via 𝒥 ⊆ ⋃_{j<5} `powersetCard j` (Σ_{j<5} C(g,j) ≤ 5b⁴ ≤ b⁵, g ≤ b). Fits.
+- `exists_completion`: hypotheses `16 ≤ b`, `1 ≤ lam`, `lam ≤ s`, `10(s − lam) ≤ b` are in `params_ok`. Fits.
+- `joint_count`: `hpw`, `hlo`, `hhi2`, `hhi3`, `hpb` are `good_spec`'s conjuncts on J ⊆ good b; `hT`, `hl` from
+  `params_ok`; `hn₀` and `hW` at the root n₀ = c₀b^(L−1) + a. `hW` is given by `exists_prefix` at a′, so a
+  helper `resW_congr` (same residue mod b^lam ⇒ same `resW`, from `Res_congr` by `filter_congr`) is needed; the
+  residue fact n₀ % b^lam = a′ is `root_spec`'s second conjunct + `haa'`. The count's predicate is
+  syntactically Bonferroni's `val p x = v` with `val p x := digit b p.2 ((n₀ + x·b^s)^p.1)`. Fits.
+- `bonferroni_count`: `h` quantifies over `J ∈ G.powerset` with 1 ≤ #J ≤ 4 = membership in 𝒥. Fits.
+- `lead_ok` (S6's, used as it stands): its interval is exactly `root_spec`'s third conjunct; `2L − 1 ≤ ℓ₂`,
+  `3L − 2 ≤ ℓ₃` with `good_spec`'s position bounds give `∀ i ∈ P2 b, i < ℓ₂` etc. Fits.
+- `digit_pow_congr` + `root_mod` (k = s, i < s): the controlled digits of a^e are those of n(x)^e. `root_mod`'s root
+  is written `c₀b^(L−1) + x b^s + a`; reorder by `add_right_comm`. Fits.
+- `numerics`: y = 2(s−λ)/b, G = g/b, β = 2/b + 8/b²; `hG` from `7999b + 30000 ≤ 10000g` needs 8/b² ≤ 1/b (b ≥ 8).
+  The bracket of `bonferroni_count` ≥ G − G²/2 + (G−β)³/6 − G⁴/24 − β by `Nat.choose_le_pow_div` (j = 2, 4),
+  6·C(g,3) = g(g−1)(g−2) ≥ (g−2)³ in ℝ, and ε·Σ_{j≤4} C(g,j) ≤ 2b⁻⁶·4b⁴. Fits.
+- `root_spec` (S0's): true and of the right shape (coprimality, prefix, interval); kept. `count_ge` (S0's): true and
+  exactly step 6 in the syntactic form of Bonferroni's `val` and T6's count; kept. `good_spec`: proved by S6, used
+  as it stands.
+
+**Verdict: no proved statement is too weak; all three open statements kept as stated.** Helpers to add in `Main`:
+`resW_congr`, `card_J_le` (#𝒥 ≤ b⁵), `bracket_ge` (the real inequality of step 7), `choose3_ge`.
+
+**Plan.** `root_spec`: n₀ % b = b − 1 (`Nat.add_mul_mod_self`-style, b ∣ b^(L−1)), coprime since gcd ∣ n₀ + 1 and
+n₀; prefix by b^lam ∣ b^(L−1); interval: x·b^s + a < b^T·b^s = b^(L−1). `count_ge`: S ⊆ D(x) and the hit set ⊆
+D(x), disjoint, `card_union_of_disjoint` + `card_le_card`. `T6_holds`: §5.12 steps 1–8 verbatim.
 
 ## What to do next
 
@@ -454,3 +507,6 @@ Each module depends only on the statements of its imports, so S4 and S6 can run 
 - 2026-12-12 00:55 UTC, runner S5: `Resonance`, `Equi` done (6 statements proved as stated, no helpers, no deviation), clone
   `t6-s5`, handed in at `2ac851e` (integration full build exit 0, 4 `sorry` warnings left: `Lead` 1, `Main` 3; log
   `logs/s5-handin2.log`), mirror synced.
+- 2026-12-12 00:58 UTC, runner S6: `Params`, `Bonferroni`, `Lead` done (5 statements proved as stated, 4 helpers, no
+  deviation), clone `t6-s6`, handed in at `789fc9b` (integration full build exit 0, 3 `sorry` warnings left, all in
+  `Main`; logs `logs/s6-handin-{params,bonf,lead}.log`), mirror synced.

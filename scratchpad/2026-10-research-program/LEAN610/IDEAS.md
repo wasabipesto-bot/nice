@@ -132,3 +132,5 @@
 - runner S3 (conj6), 2026-12-12: `es_res` (D4.4) uses neither `hl : 1 ≤ lam` nor `hfq : fq ∈ Freq b pos`; both could be dropped from its statement (and from the calls in `Equi`) at no cost. The size margin is ample: only 2^80 < b² is used for M₃, M₂ and 2^80 ≤ b for M₁, Q.
 
 - runner S5 (conj6), 2026-12-12: `card_res_le` never needs `hfq` beyond `numE_not_dvd`, and `sum_resW_le`/`exists_prefix` use the resonance count for all a < b^λ, so the restriction a′ ≡ −1 (mod b) costs exactly the factor b the design budgets; the inequality actually used is 6·b^758 ≤ 2^λ (the check's S1), with b^800 < 2^λ leaving 42 powers of b spare, so λ = 760(ℓ+1) would do. `joint_count` uses `es_res` only through ¬Res ⇒ small sum, and `hJ4` only for (b²)^#J ≤ b⁸.
+
+- runner S6 (conj6), 2026-12-12: `powersetCard_filter_card` (C(#(G.filter q), j) = #{J ∈ powersetCard j G : q on J}) is absent from Mathlib (no `powersetCard_filter`), a small general lemma worth upstreaming; `params_ok` needs only b ≥ ≈10⁴·(3λ+κ+9), so `big_b`'s 8·10⁸ factor has five orders of room.
