@@ -1,0 +1,43 @@
+
+== §1. the exceptional set: exponent bookkeeping of card_excE_le (blueprint E-D1, §5.3)
+  §1: 6645 checks, 0 failed. #E·b^σ ≤ b^λ with λ = (161j+53ρ+σ+3)(ℓ+1), for every j, ρ, σ ≥ 0.
+
+== §2. E-D1: the cancellation lemma and the count of prime-power-divisible low parts (toy sizes, exhaustive)
+  §2: 185977 checks, 0 failed. 92952 low parts; the buffer 2λ−1 is sharp (664 failures at N = 2λ−2).
+
+== §3. Lemma P as designed: cleared denominators give the resonance, with the factor n0 cancelled (toy)
+  §3: 82371 checks, 0 failed. case 1: 77536 hits, case 2: 4834 hits (all resonant); 41 case-2 premises with n0 divisible by some p^λ where the conclusion fails.
+
+== §4. E-D2: Bonferroni for products (prod_one_sub_bonf), exact rationals
+  §4: 5258 checks, 0 failed. 
+
+== §5. the law of large numbers on a fibre: tail, error and variance budget (K = 2(l+1)+6, rho = 2)
+  §5: 2879 checks, 0 failed. 
+
+== §6. parameters of the law of large numbers over I_b (paramsL)
+  information: the LLN parameter set is consistent from b = 2^22 on (the design assumes 2^100).
+  at b = 2^100: K = j = 208, λ = 3393398, κ = 16277, edge 12λ+4κ+25 = 40785909 = 3998.2·(ℓ+1)², sqrt(b) = 1125899906842624
+  §6: 62361 checks, 0 failed. 
+
+== §7. the model mean against b/e (mu_near):  -1 <= b(1-1/b)^g - b/e <= b - g
+  §7: 163792 checks, 0 failed. min of the difference -0.2358 (≥ −1); max of difference − (b−g) = -0.1841 (≤ 0).
+
+== §8. from fibres to I_b: the constant 3/t² for every t > 0
+  §8: 12 checks, 0 failed. 
+
+== §9. θ = 0.6405: parameters (j = K = 10, ρ = 1, σ = 2) and numerics (numericsT)
+  Σ_(i<9) x^i/i! = 2.225518271 ≥ 10^6/449335 = 2.225511033; exp(0.79999) = 2.225518673
+  y + (1−y)(1 − π − η) ≥ 0.6405267 ≥ 0.6405 (margin 2.67e-05); the method's supremum 0.2 + 0.8(1 − e^−0.8) = 0.6405368
+  §9: 533 checks, 0 failed. 
+
+== §10. E1 against PROOF: the two parameter sets side by side (information) and the range of j
+  j=1 ρ=1 σ=0: PROOF λ = 88092 (buffer λ); design λ = 21917 (buffer 2λ = 43834); κ = 105
+  j=6 ρ=1 σ=2: PROOF λ = 412120 (buffer λ); design λ = 103424 (buffer 2λ = 206848); κ = 495
+  j=10 ρ=1 σ=2: PROOF λ = 670696 (buffer λ); design λ = 168468 (buffer 2λ = 336936); κ = 807
+  j=4 ρ=2 σ=1: PROOF λ = 303840 (buffer λ); design λ = 76154 (buffer 2λ = 152308); κ = 365
+  b = 2^100: largest j with 3λ+κ+2 ≤ L (ρ = σ = 1): 5.189e+24 = b/(2443·log₂ b)
+  b = 2^200: largest j with 3λ+κ+2 ≤ L (ρ = σ = 1): 3.308e+54 = b/(2429·log₂ b)
+  §10: 6 checks, 0 failed. 
+
+total checks: 509834, failed: 0; time 10.4 s
+ALL CHECKS PASSED

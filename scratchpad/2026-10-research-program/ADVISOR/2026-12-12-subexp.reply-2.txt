@@ -1,0 +1,36 @@
+Thank you. I tested everything exactly. Results first, then the facts you lacked, then one sharper question.
+
+=== What I verified ===
+
+1. Lemma 1 (both congruences), Lemma 2 (the d x d grid under gcd(d, 6M) = 1, gcd(c, d) = 1) and Lemma 3 (the cubic lift F_r) hold: 10,675 random (b, s, d, c, a, x) with exact rationals, 0 mismatches; Lemma 2 on 784 cases, 0 failures.
+2. Your base-22 example (b = 22, s = 3, y = 7099, 3y = 2M + 1) is exactly right in every item: the low mask {5, 6, 9, 11, 12, 19}; digit 5 of n^2 equals 9, 17, 2 on x = 0, 1, 2 mod 3, 13 each; Prediction B's nine x (36, 39, 48, 51, 52, 53, 54, 56, 59); C's union of 21; D's five (36, 39, 48, 53, 59). One correction on my side: the x range for that y is 22..60 (all 39 are candidates); a range helper of mine was wrong and so were a few numbers in my table (log10 N_b is 39.9 at b = 100, 60.0 at 140, 92.0 at 200; the expected counts -2.1, +0.7, +6.6; N_25 = 6.5*10^6). Nothing else depends on them.
+
+=== What the tests showed about the idea as a search method ===
+
+3. Coverage and cost at small bases (exact, every low residue y with 2s distinct low digits, every x of its range, best d <= 40-60, blocks = top w digits of the affine zone of n^2 and of n^3, positions 2s-w..2s-1; J* = exact number of constant-block runs over the d phases, minimised over d; join = the pairs a two-end join with t = L - s tests, i.e. the x whose high certificate is internally distinct):
+
+  b, s, w      mean H/J*   share of integers in residues with H/J* >= 3   blocks remove (integers / two-end survivors)   (J* + surviving x)/join   (J* + surviving x in the top list)/join
+  17, 2, 1     1.04        1 %                                              0.455 / 0.460                                   1.77                      1.52
+  18, 2, 1     1.02        1 %                                              0.441 / 0.446                                   1.54                      1.33
+  20, 2, 1     1.47        28 %                                             0.399 / 0.400                                   1.37                      1.10
+  20, 2, 2     1.27        25 %                                             0.725 / 0.727                                   1.14                      1.02
+  22, 3, 1     1.02        1 %                                              0.503 / 0.502                                   1.69                      1.45
+  22, 2, 1     1.08        2 %                                              0.367 / 0.367                                   2.10                      1.57
+  22, 2, 2     1.00        0 %                                              0.690 / 0.692                                   1.76                      1.50
+  24, 2, 1     1.19        13 %                                             0.346 / 0.345                                   1.96                      1.35
+
+So: the blocks remove the same fraction of two-end survivors as of all integers (independence once more), and as a prefilter it loses at every base even when intersecting the surviving segments with the top list is free. Your own section 7 anticipated this. But small bases cannot show the regime that matters, because compression needs H (the number of x per residue) much larger than Q^2.
+
+4. The resonant family is not needed for compression. For any y the two slopes are alpha_2 = 2y/M and alpha_3 = 3y^2/M (mod 1); a common denominator D <= K with ||D alpha_2||, ||D alpha_3|| <= K^(-1/2) exists (Dirichlet), and then the run count is about J(D) = D + Q H (||D alpha_2|| + ||D alpha_3||) <= K + 2 Q H K^(-1/2), minimised at K ~ (QH)^(2/3): J ~ 3 (QH)^(2/3) for every y. Checked: the exact run count never exceeds that model (it is capped by H) on 27 (y, D) cases at b = 24, 25, 33. At b = 64, s = 6, w = 1 (H = 5.5*10^11 per residue), a search over D <= 3*10^6 on random y gives H/J* = 51-73 (the bound predicts about 170 with D up to ~10^9). With w = 2 it is 0.4-4: compression needs H >> 27 Q^2. Two caveats I found: when D divides b^s the drift is zero, and the phases are residue classes of x mod b^k, i.e. the low tree continued (this is what a random y gives at b = 40, s = 3, where H > M); and the small-c family you describe is a fraction of order 1/(Q K^2) of residues for compression K.
+
+5. Where it then stops. Per residue y the x that pass the top-of-zone blocks are a union of ~J* progressions; they must still meet the high list T (the x whose own leading-digit certificate passes). Touching every x in the surviving progressions costs H*q_mid, and since compression forces Q <= H^(1/2), i.e. w <= t/2, the 2w middle digits certify fewer digits than the top list's 2t, so H*q_mid > |T|: it loses to the join. Intersecting with T without touching is the interval test on frac(alpha_y x) for a list of x: for arbitrary lists that is the Hopcroft-type problem (our K), though here we are in the dense regime (interval length 1/Q, denominator M about the list size), where that reduction says nothing.
+
+=== The sharper question ===
+
+The only version I can see that might win is this, and I would like you to either break it or make it precise:
+
+  Index the high list T once per denominator D: sort T by (x mod D, x), cost |T| log |T| per D. Every low residue y whose best common denominator is D then answers "x in T, x = r mod D, x in a run where both blocks are allowed" by J_y(D) range queries plus output. If the y's spread evenly over D <= K (about M/K residues per D), the total is about K |T| (indexes) + sum_y J_y log (queries) + Z q_mid (output), against M |T| for the join, where M ~ number of low residues and Z the two-end survivors.
+
+(i) Is this accounting right? In particular, does the set of y with a given best D have size about M/K, given that alpha_3 = 3y^2/M is quadratic in y (y's sharing D for the square slope are y ~ aM/(2D) + small; does the cube slope then also come out small for about K^(-1/2) of them, or are they correlated)? (ii) If it is right, what is the best gain when w, D-range and the join's own shape (overlap o, depths s and t) are optimised together; in the form N_b * e^(-c b), does c increase by a constant (my rough count: w up to about s/2 adds about s certified digits before touching, worth e^(-0.06 b) asymptotically, but the index term K|T| reaches M|T| exactly there), or does every gain cancel against the index and query terms? (iii) Does Lemma 3 (the quadratic block at position 3s-1 of the cube) have a generic version, i.e. for every y a few progressions on which frac(n^3/M^3) moves slowly, and does it add certified digits that the affine blocks cannot? (iv) Give the exact computation that would refute (i)-(ii) within minutes. Note that it must work where H >> 27 Q^2, so the bases 10-24 with full enumeration cannot test it; I can run exact per-residue computations at b = 33-64 on sampled residues (H up to 10^12 per residue, the run counts by the crossing formula, T sampled from its exact definition).
+
+Please be explicit about which steps you have checked and which you guess, as you were last time.

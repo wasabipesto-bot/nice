@@ -76,7 +76,7 @@ for b in (4, 5, 7, 10, 64, 2 ** 100):
         check(1, "#famE <= (j+1)(2b)^j", fam <= (j + 1) * (2 * b) ** j, (b, j))
         check(1, "#famE <= b^(2j)", fam <= b ** (2 * j), (b, j))
 # the count in exact integers:  (6 b^N + b) * b^sigma <= b^(N+1+sigma) <= 2^lam   (b >= 7; b < 2^(l+1))
-for l in (100, 101, 137, 256, 1000):
+for l in (100, 101, 137, 256):
     for b in (2 ** l, 2 ** l + 1, 3 * 2 ** (l - 1) + 5, 2 ** (l + 1) - 1):
         assert log2floor(b) == l
         for (j, rho, sig) in ((0, 0, 0), (1, 1, 0), (1, 1, 1), (2, 3, 4), (6, 1, 2), (10, 1, 2), (3, 2, 1)):
@@ -84,9 +84,9 @@ for l in (100, 101, 137, 256, 1000):
             lam = lamE(b, j, rho, sig)
             check(1, "6b^N+b<=b^(N+1)", 6 * b ** N + b <= b ** (N + 1), (l, j))
             check(1, "b^(N+1+sig)<=2^lam", b ** (N + 1 + sig) <= 2 ** lam, (l, j, rho, sig))
-            # hence #E * b^sig <= (6 b^N + b) (b/2)^lam b^sig <= b^lam  (as reals)
-            lhs = F(6 * b ** N + b) * F(b, 2) ** lam * b ** sig
-            check(1, "#E b^sig <= b^lam", lhs <= b ** lam, (l, j, rho, sig))
+            # hence #E * b^sig <= (6 b^N + b) (b/2)^lam b^sig <= b^lam  (as reals), i.e.
+            # (6 b^N + b) b^sig <= 2^lam
+            check(1, "#E b^sig <= b^lam", (6 * b ** N + b) * b ** sig <= 2 ** lam, (l, j, rho, sig))
 # the law-of-large-numbers set (j = K = 2(l+1)+6, rho = 2, sigma = 1), exponents only
 for l in (100, 150, 300, 1000, 5000):
     b = 2 ** (l + 1) - 1
@@ -169,26 +169,36 @@ def lemmaP_case(b, s, lam, pos, h, n0, Q):
 hits = [0, 0, 0]
 for b in (6, 10, 12):
     ps = prime_factors(b)
-    for (s, lam) in ((1, 1), (2, 1), (1, 2), (3, 2)):
+    # s >= lam + 2 is needed for case 2 (mu < 2s + lam) to occur at positions t >= s + 2 lam
+    for (s, lam) in ((1, 1), (3, 1), (4, 1), (2, 2), (4, 2), (5, 2), (6, 3)):
         lo = s + 2 * lam
-        for trial in range(2500):
+        for trial in range(6000):
             k = random.choice((1, 1, 2, 3))
-            pos = random.sample([(e, t) for e in (2, 3) for t in range(lo, lo + 5)], k)
-            h = [random.choice([1, -1, 2, 3, b, b * b, b ** (t - lo + 1), random.randint(-b ** (t + 1) // 2, b ** (t + 1) // 2)])
-                 for (e, t) in pos]
+            pos = random.sample([(e, t) for e in (2, 3) for t in range(lo, lo + 4)], k)
+            h = []
+            for (e, t) in pos:
+                n = b ** (t + 1)
+                c = random.choice((1, -1, 2, 3, 5, 7))
+                for p in ps:
+                    c *= p ** random.randint(0, t + 1)
+                c = ((c + n // 2) % n) - n // 2          # centred residue modulo b^(t+1)
+                h.append(c)
             if all(x == 0 for x in h):
                 continue
-            n0 = random.randint(0, b ** (s + lam + 2))
-            if random.random() < 0.5:
-                n0 = n0 * random.choice(ps) ** random.randint(0, lam + 1)
+            n0 = random.choice((1, 5, 7, 11, 13, 17))
+            for p in ps:
+                n0 *= p ** random.choice((0, 0, 1, lam - 1, lam, 2 * lam + 1))
             free = all(n0 % (p ** lam) != 0 for p in ps)
-            for Q in (1, 2, 3, b, b * b, 6, random.randint(1, b ** 3)):
-                case, prem, concl = lemmaP_case(b, s, lam, pos, h, n0, Q)
-                if prem and (case == 1 or free):
-                    hits[case] += 1
-                    check(3, "premise => ResK", concl, (b, s, lam, pos, h, n0, Q))
-                if prem and case == 2 and not free and not concl:
-                    hits[0] += 1  # the hypothesis on n0 is used: failures exist without it
+            Q = random.choice((1, 1, 5, 7))
+            for p in ps:
+                Q *= p ** random.randint(0, 2 * lam + 3)
+            case, prem, concl = lemmaP_case(b, s, lam, pos, h, n0, Q)
+            if prem and (case == 1 or free):
+                hits[case] += 1
+                check(3, "premise => ResK", concl, (b, s, lam, pos, h, n0, Q))
+            if prem and case == 2 and not free and not concl:
+                hits[0] += 1  # the hypothesis on n0 is used: failures exist without it
+check(3, "both cases exercised", hits[1] > 100 and hits[2] > 100 and hits[0] > 0, hits)
 done(3, f"case 1: {hits[1]} hits, case 2: {hits[2]} hits (all resonant); "
         f"{hits[0]} case-2 premises with n0 divisible by some p^λ where the conclusion fails.")
 

@@ -49,12 +49,13 @@ def info(b, x, end, N):
         Tp = F(tgt) / abs(step)
     return dict(b=b, x=x, end=end, N=N, Nm=float(al), g=g, P=P, gP=(P % g == 0), tau=tau, Q=Q, tauQ=tq, R=R,
                 Ep=float(Ep), Tp=None if Tp is None else float(Tp))
-lo, hi, frac = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3])
-for b in range(lo, hi+1):
-    if b % 5 == 1: continue
-    m = b-1; cap = m//4
-    for x in range(1, m):
-        for end, f in (('low', low_run), ('high', high_run)):
-            N = f(b, x, cap)
-            if N >= frac*m:
-                print(info(b, x, end, N), flush=True)
+if __name__ == "__main__":
+  lo, hi, frac = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3])
+  for b in range(lo, hi+1):
+      if b % 5 == 1: continue
+      m = b-1; cap = m//4
+      for x in range(1, m):
+          for end, f in (('low', low_run), ('high', high_run)):
+              N = f(b, x, cap)
+              if N >= frac*m:
+                  print(info(b, x, end, N), flush=True)

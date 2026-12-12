@@ -128,9 +128,15 @@ def main():
     est = estimate(tot)
     if est is not None:
         cal = json.load(open(CAL))
-        print(f"estimated share of the weekly allowance: {est:.0f}%  (budget {cal.get('budget_pct')}%; "
+        print(f"estimated all-models meter: {est:.0f}%  (budget {cal.get('budget_pct')}%; "
               f"calibration of {cal.get('as_of')}: an estimate, the plan's meter cannot be read from here)")
-        print("BUDGET " + ("REACHED" if est >= cal.get("budget_pct", 100) else "not reached"))
+        fm = cal.get("fable_meter") or {}
+        fu = sum(units(v) for (where, fam), v in tot.items() if fam == "fable") / 1e6
+        fest = fm.get("pct_per_Munit", 0) * fu
+        print(f"estimated Fable meter: {fest:.0f}%  (ceiling {fm.get('ceiling_pct')}%; {fu:.1f} M Fable units; "
+              f"no Fable subagents from {fm.get('no_subagents_from_pct')}%)")
+        hit = est >= cal.get("budget_pct", 100) or (fm and fest >= fm.get("ceiling_pct", 100))
+        print("BUDGET " + ("REACHED" if hit else "not reached"))
 
 
 if __name__ == "__main__":

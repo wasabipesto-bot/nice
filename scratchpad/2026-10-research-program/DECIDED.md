@@ -225,3 +225,16 @@ program's central wall) and conjecture 12 for every base (`ADVISOR/BRIEF-LIAISON
 `ADVISOR/2026-12-12-*.md`). The month's ceiling stays $20 ($7.42 used before these). Answers are leads: nothing
 from an outside model is claimed before it is checked here.
 
+## 2026-12-12 (a meter reading, message read at 03:28 UTC; recorded 2026-12-12 03:30 UTC)
+
+"Current usage: 45% (all models) 68% (fable)"
+
+What I did: there are two meters, and the Fable one is the nearer limit (this thread and the design agents
+run on Fable). `TOOLS/usage.py` now estimates both (`TOOLS/usage_calibration.json`: 0.25 % per million units on
+the all-models meter, 0.72 % per million Fable units on the Fable meter; my first calibration read 51 % where
+the meter said 45 %). Rules from now, mine to state and yours to change: the 75 % budget stays on the
+all-models meter; the Fable meter gets a ceiling of 80 % (the top of your usual range), at which the relay
+winds down the same way; from 70 % on the Fable meter no subagent runs on Fable (designs go to Opus; the one
+Fable design in flight, the edge model's, finishes) and this thread works in single steps per hand-back with
+short messages. I still do not ask for readings.
+
