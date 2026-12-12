@@ -1,5 +1,20 @@
-== b18 extra 0
-pairs where the fair hybrid beats the cheaper tree: 26/30
+== cfg (b t r pairs wmax seed extra): 18 1 1 30 4 1 0
+base 18: n in [15285, 24744), L = 4, t = 1, r = 1, gap g = 2, X = b^g = 324
+pairs passing both ends sampled: 30 (tries 185); synthetic extra used digits: 0
+TOTALS over pairs: {'tree_bot': 7434, 'tree_top': 8388, 'tree_min': 7344, 'I': 7022, 'B': 5903, 'fairI': 8442.735714285714, 'fairB': 7232.583333333332, 'hyb': 6849.289285714284, 'tree_skip': 4758, 'hyb_skip': 6772.22976190476}
+hybrid total by switch depth d (d = 0: cover at once): [7232.583333333332, 7194.860714285712]
+hybrid (ideal-skip prefix) total by switch depth d: [7067.860714285713]
+pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: 0/30
+ratios to tree_skip: fair interval 1.774, fair box 1.520, fair hybrid(skip prefix) 1.423; tree_skip/tree_min 0.648
 ratios to tree_min: oracle-window interval 0.956, oracle-window box 0.804, fair interval 1.150, fair box 0.985, fair hybrid 0.933
 mean |U| = 2.00 of b = 18 (p = 0.111)
-== b18 extra 2
+== cfg (b t r pairs wmax seed extra): 18 1 1 30 4 1 6
+base 18: n in [15285, 24744), L = 4, t = 1, r = 1, gap g = 2, X = b^g = 324
+pairs passing both ends sampled: 30 (tries 155); synthetic extra used digits: 6
+TOTALS over pairs: {'tree_bot': 3222, 'tree_top': 8802, 'tree_min': 3222, 'I': 2747, 'B': 2417, 'fairI': 4000.740476190477, 'fairB': 3817.5119047619046, 'hyb': 2296.930952380953, 'tree_skip': 791, 'hyb_skip': 1940.9095238095242}
+hybrid total by switch depth d (d = 0: cover at once): [3798.3404761904762, 2301.909523809524]
+hybrid (ideal-skip prefix) total by switch depth d: [1940.9095238095242]
+pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: 0/30
+ratios to tree_skip: fair interval 5.058, fair box 4.826, fair hybrid(skip prefix) 2.454; tree_skip/tree_min 0.245
+ratios to tree_min: oracle-window interval 0.853, oracle-window box 0.750, fair interval 1.242, fair box 1.185, fair hybrid 0.713
+mean |U| = 8.00 of b = 18 (p = 0.444)

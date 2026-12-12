@@ -1,0 +1,60 @@
+== cfg (b t r pairs wmax seed extra): 20 1 1 30 4 1 0
+base 20: n in [58945, 160000), L = 4, t = 1, r = 1, gap g = 2, X = b^g = 400
+pairs passing both ends sampled: 30 (tries 50); synthetic extra used digits: 0
+TOTALS over pairs: {'tree_bot': 10920, 'tree_top': 9880, 'tree_min': 9060, 'I': 8723, 'B': 7678, 'fairI': 10580.915854978353, 'fairB': 9475.233333333334, 'hyb': 9144.32874902875, 'tree_skip': 7224, 'hyb_skip': 9113.32874902875}
+hybrid total by switch depth d (d = 0: cover at once): [9475.233333333334, 10784.300133200135]
+hybrid (ideal-skip prefix) total by switch depth d: [10730.300133200135]
+pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: 0/30
+ratios to tree_skip: fair interval 1.465, fair box 1.312, fair hybrid(skip prefix) 1.262; tree_skip/tree_min 0.797
+ratios to tree_min: oracle-window interval 0.963, oracle-window box 0.847, fair interval 1.168, fair box 1.046, fair hybrid 1.009
+mean |U| = 2.10 of b = 20 (p = 0.105)
+== cfg (b t r pairs wmax seed extra): 20 1 1 30 4 1 6
+base 20: n in [58945, 160000), L = 4, t = 1, r = 1, gap g = 2, X = b^g = 400
+pairs passing both ends sampled: 30 (tries 46); synthetic extra used digits: 6
+TOTALS over pairs: {'tree_bot': 4600, 'tree_top': 10440, 'tree_min': 4560, 'I': 3730, 'B': 3243, 'fairI': 5672.924783549784, 'fairB': 5155.008333333333, 'hyb': 3466.9059523809524, 'tree_skip': 1308, 'hyb_skip': 3117.9059523809524}
+hybrid total by switch depth d (d = 0: cover at once): [5155.008333333333, 3562.5017857142852]
+hybrid (ideal-skip prefix) total by switch depth d: [3192.5017857142852]
+pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: 0/30
+ratios to tree_skip: fair interval 4.337, fair box 3.941, fair hybrid(skip prefix) 2.384; tree_skip/tree_min 0.287
+ratios to tree_min: oracle-window interval 0.818, oracle-window box 0.711, fair interval 1.244, fair box 1.130, fair hybrid 0.760
+mean |U| = 8.03 of b = 20 (p = 0.402)
+== cfg (b t r pairs wmax seed extra): 24 2 1 30 4 1 0
+base 24: n in [1625364, 2760488), L = 5, t = 2, r = 1, gap g = 2, X = b^g = 576
+pairs passing both ends sampled: 30 (tries 66); synthetic extra used digits: 0
+TOTALS over pairs: {'tree_bot': 11064, 'tree_top': 12120, 'tree_min': 9024, 'I': 8599, 'B': 7266, 'fairI': 13572.480298549917, 'fairB': 11642.909452883718, 'hyb': 9548.199728986185, 'tree_skip': 6169, 'hyb_skip': 9314.199728986185}
+hybrid total by switch depth d (d = 0: cover at once): [11642.909452883718, 10549.18246532879]
+hybrid (ideal-skip prefix) total by switch depth d: [10290.18246532879]
+pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: 0/30
+ratios to tree_skip: fair interval 2.200, fair box 1.887, fair hybrid(skip prefix) 1.510; tree_skip/tree_min 0.684
+ratios to tree_min: oracle-window interval 0.953, oracle-window box 0.805, fair interval 1.504, fair box 1.290, fair hybrid 1.058
+mean |U| = 4.03 of b = 24 (p = 0.168)
+== cfg (b t r pairs wmax seed extra): 24 2 1 30 4 1 6
+base 24: n in [1625364, 2760488), L = 5, t = 2, r = 1, gap g = 2, X = b^g = 576
+pairs passing both ends sampled: 30 (tries 68); synthetic extra used digits: 6
+TOTALS over pairs: {'tree_bot': 7152, 'tree_top': 12504, 'tree_min': 6456, 'I': 4448, 'B': 3911, 'fairI': 7760.454172006184, 'fairB': 7122.4332645338845, 'hyb': 4880.150452200878, 'tree_skip': 1870, 'hyb_skip': 4504.127416413136}
+hybrid total by switch depth d (d = 0: cover at once): [7122.4332645338845, 5335.507828214098]
+hybrid (ideal-skip prefix) total by switch depth d: [4913.5078282140985]
+pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: 0/30
+ratios to tree_skip: fair interval 4.150, fair box 3.809, fair hybrid(skip prefix) 2.409; tree_skip/tree_min 0.290
+ratios to tree_min: oracle-window interval 0.689, oracle-window box 0.606, fair interval 1.202, fair box 1.103, fair hybrid 0.756
+mean |U| = 10.13 of b = 24 (p = 0.422)
+== cfg (b t r pairs wmax seed extra): 30 2 2 20 4 1 0
+base 30: n in [234613921, 729000000), L = 6, t = 2, r = 2, gap g = 2, X = b^g = 900
+pairs passing both ends sampled: 20 (tries 34); synthetic extra used digits: 0
+TOTALS over pairs: {'tree_bot': 11490, 'tree_top': 11340, 'tree_min': 8700, 'I': 8267, 'B': 7135, 'fairI': 13727.231490675458, 'fairB': 12076.237002585514, 'hyb': 10349.291218326664, 'tree_skip': 6238, 'hyb_skip': 10169.960597657342}
+hybrid total by switch depth d (d = 0: cover at once): [12076.237002585514, 10919.083463417612]
+hybrid (ideal-skip prefix) total by switch depth d: [10702.083463417612]
+pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: 0/20
+ratios to tree_skip: fair interval 2.201, fair box 1.936, fair hybrid(skip prefix) 1.630; tree_skip/tree_min 0.717
+ratios to tree_min: oracle-window interval 0.950, oracle-window box 0.820, fair interval 1.578, fair box 1.388, fair hybrid 1.190
+mean |U| = 5.90 of b = 30 (p = 0.197)
+== cfg (b t r pairs wmax seed extra): 30 2 2 20 4 1 6
+base 30: n in [234613921, 729000000), L = 6, t = 2, r = 2, gap g = 2, X = b^g = 900
+pairs passing both ends sampled: 20 (tries 50); synthetic extra used digits: 6
+TOTALS over pairs: {'tree_bot': 6690, 'tree_top': 11970, 'tree_min': 5790, 'I': 3950, 'B': 3312, 'fairI': 8656.313396905809, 'fairB': 7591.5137210615485, 'hyb': 5247.876175068183, 'tree_skip': 2098, 'hyb_skip': 4881.876175068183}
+hybrid total by switch depth d (d = 0: cover at once): [7591.5137210615485, 5289.648144765153]
+hybrid (ideal-skip prefix) total by switch depth d: [4912.648144765153]
+pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: 0/20
+ratios to tree_skip: fair interval 4.126, fair box 3.618, fair hybrid(skip prefix) 2.327; tree_skip/tree_min 0.362
+ratios to tree_min: oracle-window interval 0.682, oracle-window box 0.572, fair interval 1.495, fair box 1.311, fair hybrid 0.906
+mean |U| = 11.95 of b = 30 (p = 0.398)

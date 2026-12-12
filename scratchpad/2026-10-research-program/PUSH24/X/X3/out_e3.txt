@@ -1,0 +1,24 @@
+b=64 k=5 survivors=83371 of 200000; certified-per-pair model 37
+  coset sizes (8, 4): share 0.1492  node-kill 0.00080  pair-kill 0.11746
+  coset sizes (16, 16): share 0.2940  node-kill 0.00000  pair-kill 0.00020
+  coset sizes (32, 64): share 0.5568  node-kill 0.00000  pair-kill 0.00000
+  overall node-kill 0.000120  pair-kill 0.017584
+  digit k+1 domain sizes (first nodes): {(64, 64): 6}
+b=65 k=5 survivors=92206 of 200000; certified-per-pair model 37
+  coset sizes (5, 5): share 0.0541  node-kill 0.00040  pair-kill 0.11245
+  coset sizes (13, 13): share 0.1787  node-kill 0.00000  pair-kill 0.00115
+  coset sizes (65, 65): share 0.7672  node-kill 0.00000  pair-kill 0.00000
+  overall node-kill 0.000022  pair-kill 0.006290
+  digit k+1 domain sizes (first nodes): {(65, 65): 5, (65, 25): 1}
+b=64 k=8 survivors=22592 of 200000; certified-per-pair model 37
+  coset sizes (8, 4): share 0.1463  node-kill 0.00363  pair-kill 0.12345
+  coset sizes (16, 16): share 0.2916  node-kill 0.00000  pair-kill 0.00015
+  coset sizes (32, 64): share 0.5621  node-kill 0.00000  pair-kill 0.00000
+  overall node-kill 0.000531  pair-kill 0.018104
+  digit k+1 domain sizes (first nodes): {(64, 64): 6}
+b=65 k=8 survivors=25105 of 200000; certified-per-pair model 37
+  coset sizes (5, 5): share 0.0566  node-kill 0.00352  pair-kill 0.11831
+  coset sizes (13, 13): share 0.1773  node-kill 0.00000  pair-kill 0.00112
+  coset sizes (65, 65): share 0.7661  node-kill 0.00000  pair-kill 0.00000
+  overall node-kill 0.000199  pair-kill 0.006891
+  digit k+1 domain sizes (first nodes): {(65, 65): 6}

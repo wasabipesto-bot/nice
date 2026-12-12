@@ -38,3 +38,19 @@ Kept current so that a successor can continue. Times are `date -u`.
 ## Log
 
 - 02:19 scratch package set up; 02:22 probe build ok.
+- 02:26–02:46 scratch package: `ScratchL/Defs.lean` (L1 statements; `main10_even`, `conj10_even` proved from four
+  `sorry` lemmas; the abstract `Loc`, `Arcs`, `HypL`; `compareL`, `chi_compareL` proved from `level_massL`,
+  `big_sumL`, `chi_subL`), `Defs2.lean` (Theorem J: all statements; `arcsJ`, `mainJ_r`, `mainJ`, `mainJ_lower`
+  proved from the `sorry` lemmas), `Proofs.lean` (**proved, no sorry**: `transfer_top3'`, `bpow_ps_le'`,
+  `G_pow_arcs'`, `pair_ge`, `prod_sq_ge`, `central_mult_sq'`), `Extra.lean` (helper statements), `Names.lean`
+  (82 library names; the only unknown ones: `DigitSum.U_flat` (not imported by `Conj10`; it is
+  `DigitSumCrude.Flat`) and one name I guessed). Logs `logs/defs-01`, `defs2-04`, `proofs-02`, `extra-01`,
+  `names-01`. Full build: exit 0.
+- Pitfalls met (also in the blueprint, Appendix A): (1) `nlinarith`/`linarith` in a context that contains
+  `hG : GJ b m ^ (446 * (r + 1)) ≤ b ^ r` hits `maximum recursion depth`: prove the small arithmetic facts in
+  separate lemmas (`side_aux`) or `clear hG` first. (2) `ring` cannot expand `(x * (x + y)) ^ k` for a variable
+  `k`: rewrite the base to a product and use `mul_pow` (`hbase` in `central_mult_sq'`). (3) `omega` does not see
+  `2 * m * x ^ 2 = 2 * (m * x ^ 2)`: give it by `ring` first. (4) `Finset.prod_le_prod'` is deprecated in this
+  Mathlib; `Finset.prod_le_prod` is now the ordered-monoid lemma (ℕ), `Finset.prod_le_prod₀` the one with zero.
+- 02:40 `blueprintL_check.py`: ALL CHECKS PASSED, 7 s (`blueprintL_check_out.txt`).
+- 02:46 writing `BLUEPRINT-L.md`.

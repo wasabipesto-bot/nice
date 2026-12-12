@@ -136,6 +136,30 @@ def tree_bottom(E, U, xlo_digits_fixed=0, prefix=0):
     return cost
 
 
+def tree_bottom_skip(E, U):
+    """IDEAL child skipping (A1 D3, generous): per expanded node cost 1 + number of children whose two new low
+    digits pass (they are enumerated, not generated); at the last level the passing children are full-checked."""
+    b, g, r = E.b, E.g, E.r
+    cost = 0
+    level = [(0, set(U))]
+    for d in range(1, g + 1):
+        nxt = []
+        for (xl, used) in level:
+            cost += 1
+            for dig in range(b):
+                x = xl + dig * b ** (d - 1)
+                m = E.R + x * b ** r
+                pos = r + d - 1
+                a2 = (m * m) // b ** pos % b
+                a3 = (m ** 3) // b ** pos % b
+                if a2 == a3 or a2 in used or a3 in used:
+                    continue
+                cost += 1
+                nxt.append((x, used | {a2, a3}))
+        level = nxt
+    return cost
+
+
 def tree_top(E):
     b, g, r = E.b, E.g, E.r
     cost = 0
@@ -414,14 +438,17 @@ def main():
                 E.U = E.U | set(rng.sample(pool, extra))
             pairs.append(E)
     print(f"pairs passing both ends sampled: {len(pairs)} (tries {tries}); synthetic extra used digits: {extra}")
-    tot = {'tree_bot': 0, 'tree_top': 0, 'tree_min': 0, 'I': 0, 'B': 0, 'fairI': 0, 'fairB': 0, 'hyb': 0}
+    tot = {'tree_bot': 0, 'tree_top': 0, 'tree_min': 0, 'I': 0, 'B': 0, 'fairI': 0, 'fairB': 0, 'hyb': 0, 'tree_skip': 0, 'hyb_skip': 0}
     hyb_by_d = [0] * g
+    hyb_skip_d = [0] * g
     wins = 0
     for E in pairs:
         X = b ** g
         tb = tree_bottom(E, E.U)
         tt = tree_top(E)
         tm = min(tb, tt)
+        ts = tree_bottom_skip(E, E.U)
+        tot['tree_skip'] += ts
         xs = [x for x in range(X) if E.lo <= E.n_of(x) < E.hi]
         bi, bb, fI, fB = cover_costs(E, E.U, xs, wmax)
         # hybrid: bottom tree to depth d (d = 1..g-1), then cover the rest at each survivor (fair choice)
@@ -429,6 +456,7 @@ def main():
         hyb_by_d[0] += best_h
         tot['fairI'] += fI
         tot['fairB'] += fB
+        best_hs = best_h
         for d in range(1, g):
             cost = 0
             level = [(0, set(E.U))]
@@ -446,6 +474,7 @@ def main():
                             continue
                         nxt.append((x, used | {a2, a3}))
                 level = nxt
+            prefix_cost_plain = cost
             for (xl, used) in level:
                 xs2 = [xl + y * b ** d for y in range(b ** (g - d))]
                 xs2 = [x for x in xs2 if E.lo <= E.n_of(x) < E.hi]
@@ -457,20 +486,44 @@ def main():
                 cost += min(fi2, fb2)
             hyb_by_d[d] += cost
             best_h = min(best_h, cost)
+            # same hybrid with the ideal-skip prefix tree: prefix cost = nodes expanded + children passing
+            pc = 0
+            lv = [(0, set(E.U))]
+            for dd in range(1, d + 1):
+                nx = []
+                for (xl, used) in lv:
+                    pc += 1
+                    for dig in range(b):
+                        x = xl + dig * b ** (dd - 1)
+                        m = E.R + x * b ** r
+                        pos = r + dd - 1
+                        a2 = (m * m) // b ** pos % b
+                        a3 = (m ** 3) // b ** pos % b
+                        if a2 == a3 or a2 in used or a3 in used:
+                            continue
+                        pc += 1
+                        nx.append((x, used | {a2, a3}))
+                lv = nx
+            hyb_skip_d[d] += pc + (cost - prefix_cost_plain)
+            best_hs = min(best_hs, pc + (cost - prefix_cost_plain))
         tot['tree_bot'] += tb
         tot['tree_top'] += tt
         tot['tree_min'] += tm
         tot['I'] += bi[0]
         tot['B'] += bb[0]
         tot['hyb'] += best_h
-        if best_h < tm:
+        tot['hyb_skip'] += best_hs
+        if best_hs < ts:
             wins += 1
         print(f"  pair T={E.base // b**(g+r)} R={E.R}: |U|={len(E.U)} tree bot {tb} top {tt}; "
               f"oracle-window interval {bi}; box {bb}; fair interval {fI:.0f} box {fB:.0f}; fair hybrid best {best_h:.0f}")
         sys.stdout.flush()
     print("TOTALS over pairs:", tot)
     print("hybrid total by switch depth d (d = 0: cover at once):", hyb_by_d)
-    print(f"pairs where the fair hybrid beats the cheaper tree: {wins}/{len(pairs)}")
+    print("hybrid (ideal-skip prefix) total by switch depth d:", hyb_skip_d[1:])
+    print(f"pairs where the fair hybrid (skip prefix) beats the ideal-skip tree: {wins}/{len(pairs)}")
+    print(f"ratios to tree_skip: fair interval {tot['fairI']/tot['tree_skip']:.3f}, fair box {tot['fairB']/tot['tree_skip']:.3f}, "
+          f"fair hybrid(skip prefix) {tot['hyb_skip']/tot['tree_skip']:.3f}; tree_skip/tree_min {tot['tree_skip']/tot['tree_min']:.3f}")
     print(f"ratios to tree_min: oracle-window interval {tot['I']/tot['tree_min']:.3f}, oracle-window box "
           f"{tot['B']/tot['tree_min']:.3f}, fair interval {tot['fairI']/tot['tree_min']:.3f}, fair box "
           f"{tot['fairB']/tot['tree_min']:.3f}, fair hybrid {tot['hyb']/tot['tree_min']:.3f}")

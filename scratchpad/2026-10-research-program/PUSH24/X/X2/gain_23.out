@@ -1,0 +1,16 @@
+== base 23: range [795831,1342070] (546240 n), L=5; top depths [1, 2, 3, 4, 5] sizes [3, 46, 871, 13523, 0]; bottom depths [1, 2, 3, 4, 5] sizes [21, 386, 5752, 68149, 622258]
+  plain shapes evaluated 19; nice found by every shape: {()}
+  pair weight w=1:
+    best PLAIN    PLAIN         shape(D,s)=(4, 3) cost=1.778e+05 pairs=147309 surv=22177 extra-nodes=0  gain vs best plain x1.000
+    best LAZYBOT  LAZYBOT k=2   shape(D,s)=(4, 1) cost=1.778e+05 pairs=147309 surv=22177 extra-nodes=9361  gain vs best plain x1.000
+    best LAZYTOP  LAZYTOP j=2   shape(D,s)=(2, 3) cost=1.778e+05 pairs=147309 surv=22177 extra-nodes=21066  gain vs best plain x1.000
+    best MULT     MULT k=1      shape(D,s)=(3, 3) cost=2.165e+05 pairs=161223 surv=None extra-nodes=44822  gain vs best plain x0.821
+    OVERALL best (plain, lazy and mult together): LAZYTOP j=2 (2, 3) gain x1.000
+  pair weight w=0.015625:
+    best PLAIN    PLAIN         shape(D,s)=(3, 2) cost=6841 pairs=336206 surv=159048 extra-nodes=0  gain vs best plain x1.000
+    best LAZYBOT  LAZYBOT k=1   shape(D,s)=(3, 2) cost=1.387e+04 pairs=217944 surv=68436 extra-nodes=8878  gain vs best plain x0.493
+    best LAZYTOP  LAZYTOP j=1   shape(D,s)=(2, 3) cost=1.387e+04 pairs=217944 surv=68436 extra-nodes=1033  gain vs best plain x0.493
+    best MULT     MULT k=1      shape(D,s)=(3, 2) cost=2.555e+04 pairs=277907 surv=None extra-nodes=19617  gain vs best plain x0.268
+    OVERALL best (plain, lazy and mult together): PLAIN (3, 2) gain x1.000
+  lazy nodes / full extension build, per shape: min 0.000 ('bot', 5, 1, 1), median 0.507, max 1.000
+  time 67.3s

@@ -1,0 +1,26 @@
+b=12 k=1 nodes=6 SING 0.1667 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(6, 4): 3, (3, 1): 2, (2, 4): 1}
+b=12 k=2 nodes=45 SING 0.0000 COSET 0.1333 coset-claim failures 0; (|sq|,|cu|) sizes {(6, 4): 21, (2, 4): 12, (3, 1): 12}
+b=16 k=1 nodes=11 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(8, 16): 7, (4, 4): 4}
+b=16 k=2 nodes=111 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(8, 16): 79, (4, 4): 32}
+b=16 k=3 nodes=908 SING 0.0000 COSET 0.0187 coset-claim failures 0; (|sq|,|cu|) sizes {(8, 16): 652, (4, 4): 256}
+b=16 k=4 nodes=5155 SING 0.0000 COSET 0.0444 coset-claim failures 0; (|sq|,|cu|) sizes {(8, 16): 3719, (4, 4): 1436}
+b=18 k=1 nodes=10 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(9, 3): 5, (9, 6): 5}
+b=18 k=2 nodes=125 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(9, 6): 65, (9, 3): 60}
+b=18 k=3 nodes=1279 SING 0.0000 COSET 0.0219 coset-claim failures 0; (|sq|,|cu|) sizes {(9, 6): 673, (9, 3): 606}
+b=18 k=4 nodes=9306 SING 0.0000 COSET 0.0472 coset-claim failures 0; (|sq|,|cu|) sizes {(9, 6): 4898, (9, 3): 4408}
+b=18 k=5 nodes=46424 SING 0.0000 COSET 0.0889 coset-claim failures 0; (|sq|,|cu|) sizes {(9, 6): 24488, (9, 3): 21936}
+b=20 k=1 nodes=14 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(10, 20): 7, (5, 5): 6, (2, 4): 1}
+b=20 k=2 nodes=229 SING 0.0000 COSET 0.0175 coset-claim failures 0; (|sq|,|cu|) sizes {(10, 20): 121, (5, 5): 88, (2, 4): 20}
+b=20 k=3 nodes=2740 SING 0.0000 COSET 0.0179 coset-claim failures 0; (|sq|,|cu|) sizes {(10, 20): 1440, (5, 5): 1060, (2, 4): 240}
+b=20 k=4 nodes=25118 SING 0.0000 COSET 0.0301 coset-claim failures 0; (|sq|,|cu|) sizes {(10, 20): 13105, (5, 5): 9788, (2, 4): 2225}
+b=21 k=1 nodes=17 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(21, 7): 11, (7, 7): 5, (3, 1): 1}
+b=21 k=2 nodes=290 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(21, 7): 191, (7, 7): 78, (3, 1): 21}
+b=21 k=3 nodes=3771 SING 0.0363 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(21, 7): 2498, (7, 7): 972, (3, 1): 301}
+b=21 k=4 nodes=36900 SING 0.0300 COSET 0.0006 coset-claim failures 0; (|sq|,|cu|) sizes {(21, 7): 24893, (7, 7): 9606, (3, 1): 2401}
+b=22 k=1 nodes=18 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(11, 11): 9, (11, 22): 9}
+b=22 k=2 nodes=302 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(11, 22): 156, (11, 11): 146}
+b=22 k=3 nodes=4171 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(11, 22): 2185, (11, 11): 1986}
+b=22 k=4 nodes=45337 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(11, 22): 23853, (11, 11): 21484}
+b=24 k=1 nodes=18 SING 0.0000 COSET 0.0000 coset-claim failures 0; (|sq|,|cu|) sizes {(12, 8): 7, (6, 2): 4, (4, 8): 3, (2, 2): 2, (3, 1): 2}
+b=24 k=2 nodes=329 SING 0.0669 COSET 0.0456 coset-claim failures 0; (|sq|,|cu|) sizes {(12, 8): 133, (4, 8): 60, (6, 2): 56, (2, 2): 48, (3, 1): 32}
+b=24 k=3 nodes=4883 SING 0.0217 COSET 0.0526 coset-claim failures 0; (|sq|,|cu|) sizes {(12, 8): 2115, (4, 8): 948, (6, 2): 860, (2, 2): 720, (3, 1): 240}
