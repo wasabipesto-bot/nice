@@ -341,6 +341,8 @@ def cover_costs(E, U, xs, wmax):
         dig3[x] = d3 + [0] * (E.len3 - len(d3))
     best_I = None
     best_B = None
+    fairI = {}
+    fairB = {}
     A = [d for d in range(b) if d not in U]
     R = runs_count(A, b)
     for (dig, ln, ct) in ((dig2, E.len2, E.ct2), (dig3, E.len3, E.ct3)):
@@ -357,6 +359,7 @@ def cover_costs(E, U, xs, wmax):
                     if in_union(V):
                         out += 1
                 c = n_int + out
+                fairI.setdefault(w, []).append(c)
                 if best_I is None or c < best_I[0]:
                     best_I = (c, n_int, out, 'sq' if dig is dig2 else 'cu', s, w)
                 # boxes: best subset of constrained positions
@@ -372,9 +375,13 @@ def cover_costs(E, U, xs, wmax):
                                 break
                         outb += ok
                     cb = calls + outb
+                    if mask == (1 << w) - 1:
+                        fairB.setdefault(w, []).append(cb)
                     if best_B is None or cb < best_B[0]:
                         best_B = (cb, calls, outb, 'sq' if dig is dig2 else 'cu', s, w, k)
-    return best_I, best_B
+    fI = min(sum(v) / len(v) for v in fairI.values())
+    fB = min(sum(v) / len(v) for v in fairB.values())
+    return best_I, best_B, fI, fB
 
 
 def main():
@@ -384,6 +391,7 @@ def main():
     npairs = int(sys.argv[4])
     wmax = int(sys.argv[5]) if len(sys.argv) > 5 else 5
     seed = int(sys.argv[6]) if len(sys.argv) > 6 else 1
+    extra = int(sys.argv[7]) if len(sys.argv) > 7 else 0  # SYNTHETIC: add this many random digits to U
     rng = random.Random(seed)
     lo_n, hi_n = nice_range(b)
     L = len(digits(lo_n, b))
@@ -401,9 +409,12 @@ def main():
             continue
         E = Ends(b, lo_n, hi_n, T, R, t, r, g)
         if E.ok and E.lo == E.base and E.hi == E.base + b ** (g + r):
+            if extra:
+                pool = [d for d in range(b) if d not in E.U]
+                E.U = E.U | set(rng.sample(pool, extra))
             pairs.append(E)
-    print(f"pairs passing both ends sampled: {len(pairs)} (tries {tries})")
-    tot = {'tree_bot': 0, 'tree_top': 0, 'tree_min': 0, 'I': 0, 'B': 0, 'hyb': 0}
+    print(f"pairs passing both ends sampled: {len(pairs)} (tries {tries}); synthetic extra used digits: {extra}")
+    tot = {'tree_bot': 0, 'tree_top': 0, 'tree_min': 0, 'I': 0, 'B': 0, 'fairI': 0, 'fairB': 0, 'hyb': 0}
     hyb_by_d = [0] * g
     wins = 0
     for E in pairs:
@@ -412,10 +423,12 @@ def main():
         tt = tree_top(E)
         tm = min(tb, tt)
         xs = [x for x in range(X) if E.lo <= E.n_of(x) < E.hi]
-        bi, bb = cover_costs(E, E.U, xs, wmax)
-        # hybrid: bottom tree to depth d (d = 1..g-1), then cover the rest at each survivor
-        best_h = min(bi[0], bb[0])
+        bi, bb, fI, fB = cover_costs(E, E.U, xs, wmax)
+        # hybrid: bottom tree to depth d (d = 1..g-1), then cover the rest at each survivor (fair choice)
+        best_h = min(fI, fB)
         hyb_by_d[0] += best_h
+        tot['fairI'] += fI
+        tot['fairB'] += fB
         for d in range(1, g):
             cost = 0
             level = [(0, set(E.U))]
@@ -440,8 +453,8 @@ def main():
                 E2 = Ends.__new__(Ends)
                 E2.__dict__.update(E.__dict__)
                 E2.r = E.r  # positions: n_of uses r; windows must start at r + d
-                ci, cb = cover_costs_shift(E2, used, xs2, wmax, r + d)
-                cost += min(ci[0], cb[0])
+                ci, cb, fi2, fb2 = cover_costs_shift(E2, used, xs2, wmax, r + d)
+                cost += min(fi2, fb2)
             hyb_by_d[d] += cost
             best_h = min(best_h, cost)
         tot['tree_bot'] += tb
@@ -453,12 +466,15 @@ def main():
         if best_h < tm:
             wins += 1
         print(f"  pair T={E.base // b**(g+r)} R={E.R}: |U|={len(E.U)} tree bot {tb} top {tt}; "
-              f"interval best {bi}; box best {bb}; hybrid best {best_h}")
+              f"oracle-window interval {bi}; box {bb}; fair interval {fI:.0f} box {fB:.0f}; fair hybrid best {best_h:.0f}")
         sys.stdout.flush()
     print("TOTALS over pairs:", tot)
     print("hybrid total by switch depth d (d = 0: cover at once):", hyb_by_d)
-    print(f"pairs where the best lattice-type option beats the cheaper tree: {wins}/{len(pairs)}")
-    print(f"ratio best-cover-per-pair / tree_min = {tot['hyb'] / tot['tree_min']:.3f}")
+    print(f"pairs where the fair hybrid beats the cheaper tree: {wins}/{len(pairs)}")
+    print(f"ratios to tree_min: oracle-window interval {tot['I']/tot['tree_min']:.3f}, oracle-window box "
+          f"{tot['B']/tot['tree_min']:.3f}, fair interval {tot['fairI']/tot['tree_min']:.3f}, fair box "
+          f"{tot['fairB']/tot['tree_min']:.3f}, fair hybrid {tot['hyb']/tot['tree_min']:.3f}")
+    print(f"mean |U| = {sum(len(E.U) for E in pairs)/len(pairs):.2f} of b = {b} (p = {sum(len(E.U) for E in pairs)/len(pairs)/b:.3f})")
 
 
 def cover_costs_shift(E, U, xs, wmax, smin):

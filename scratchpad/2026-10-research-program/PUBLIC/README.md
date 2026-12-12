@@ -115,7 +115,7 @@ Things not yet tried here that look worth trying, by conjecture:
 | `LEAN7/` | Lean 4 proof of `Niceness.conj7` (`pkg/`), with the notes of the formalisation and its independent check |
 | `LEANC/` | Lean 4 formalisation of the digit-sum theorem: `weyl-top/` (Theorem A, done and audited); `BLUEPRINT.md` (the design for Theorems B and C); `digitsum-crude/` (the generic core and Theorem C with crude constants: **done and audited**); `digitsum-exact/` (Theorems B and C exactly as written, Lemma 8.1, the numbers of §11, and two one-statement corollaries: **done and audited**; start with its `README.md`) |
 | `LEAN610/` | Lean 4 proofs of the conjectures repository's own statements: `conj10/` (**done and audited**: `conj10_holds : Niceness.conj10`); `conj6/` (**done and audited**: `conj6_holds : Niceness.conj6`; its design `BLUEPRINT-6.md` and the independent paper check of the new arguments, `BLUEPRINT-6-CHECK.md`, are beside it) |
-| `BX/`, `CX/`, `N5/` | notes of the closed lines summarised in `DEAD-ENDS.md` |
+| `BX/`, `CX/`, `N5/`, `PUSH24/` | notes of the closed lines summarised in `DEAD-ENDS.md` (`PUSH24/XII`: conjecture 12 through explicit digit formulas; `PUSH24/III`: the assessment of conjecture 3) |
 | `L7/` | literature notes behind the "is it new" statements |
 | `ADVISOR/` | the outside referee's reports on each written proof, with the directing agent's reading of them |
 
