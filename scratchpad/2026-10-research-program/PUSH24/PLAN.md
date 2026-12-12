@@ -40,6 +40,10 @@ the work is the director's orchestration, not agents.
 
 ## State (newest first)
 
+- 2026-12-12 05:57 UTC: **Recorder, fifth round: `Headline` recorded** (EXPERIMENTS LOW.2; `DAN12/FOR-DAN.md` lower-thresholds bullet with the corollary, the fixed-base sentences in the unified and the cube sections, head line, package list; `PUBLIC/README.md` side result, lead, reproducing; `DAN12/README.md` row 5 and log; `PUBLIC/publish.py` copies `PUSH24/TH`). Nothing pushed.
+
+- 2026-12-12 05:57 UTC: **Audit TH of `digitsum-low/Headline.lean` (78ea8f6): no ERROR, one GAP** (`T/digitsum-low/AUDIT-HEADLINE.md`). Rebuild exit 0 on eventeo `audit-low2`, axioms standard, nothing earlier changed. The ε-/Gaussian forms equal exact's `digit_sum_local_limit*` with B₀ replaced by (K_k) and the separate condition. The k = 4 corollary holds for every b ≥ 2^40/2^237/2^1190 and every admissible P, discharged in Lean. GAP H1: "least powers of two" only at k = 4 (larger k: 2^28/2^166/2^848, not discharged). (R) fails at S3 d = 2, 2^40 (holds from 2^47).
+
 - 2026-12-12 05:49 UTC: **Recorder, fourth round: CLT and line V recorded** (EXPERIMENTS CLT.1, C5.1; `DAN12/FOR-DAN.md`: the CLT bullet in the uniform-digit section, the new section "Conjecture 5: what is proved and where it stops", head line, row 5, entry list; `PUBLIC/README.md` row 5, side result, leads, layout; `PUBLIC/DEAD-ENDS.md` §7; `DAN12/README.md` row 5 and log; `PUBLIC/publish.py` copies `PUSH24/CLT` and `PUSH24/V`). Nothing pushed.
 
 - 2026-12-12 05:46 UTC: **Line CLT repaired after its independent check** (`CLT/CHECK.md`: no ERROR). The Esseen mean-zero GAP is fixed by centring (Theorem A gains the term (2Ω/π + 0.4)·10e·b^(1−ρ)/σ_g, which is 2^(−5.9·10⁷) at 2^100 + 1). The four slips are fixed. **Corollary A stands: ≤ 180(ln b)^(2/3)b^(−1/6) for b ≥ 2^100, b mod 5 ≠ 1; 0.0292 at b = 2^100 + 1 (computed bound 0.0289).** `check.py` exit 0; v1 kept as `PROOF-v1.md`.

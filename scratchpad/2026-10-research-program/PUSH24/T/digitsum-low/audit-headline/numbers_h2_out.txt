@@ -1,0 +1,6 @@
+S3 d=2 g=6: least 2^n with some k: n=28 (k=40 exact True); at n-1 every k fails: True
+S3 d=3 g=24: least 2^n with some k: n=166 (k=328 exact True); at n-1 every k fails: True
+S3 d=4 g=92: least 2^n with some k: n=848 (k=1091 exact True); at n-1 every k fails: True
+S3 d=2 k=4, b=2p (lambda ~ log2 b): (R) from about 2^54 (D1=11348)
+S3 d=3 k=4, b=2p (lambda ~ log2 b): (R) from about 2^58 (D1=59160)
+S3 d=4 k=4, b=2p (lambda ~ log2 b): (R) from about 2^63 (D1=267101)

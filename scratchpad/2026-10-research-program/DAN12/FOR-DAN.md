@@ -23,7 +23,9 @@ uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 
 (`PUSH24/E/edge/`); and a partial theorem on conjecture 12 beyond base 100,000 for its main slow family, outside an
 explicit exceptional set (written, independently checked; `PUSH24/XII2/`; conjecture 12 is not proved); a central
 limit theorem for the number of distinct digits of a root (written, independently checked; `PUSH24/CLT/`); and three
-partial theorems on conjecture 5 (written, independently checked; `PUSH24/V/`; conjecture 5 is not proved).** Conjecture 7 was also proved here, independently, on the same day; that section is
+partial theorems on conjecture 5 (written, independently checked; `PUSH24/V/`; conjecture 5 is not proved); and
+(later still) the digit-sum local limit theorem in its ε-form, proved in Lean and audited, for every base ≥ 2^40
+(degree 2), 2^237 (degree 3), 2^1190 (degree 4) (`PUSH24/T/digitsum-low/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -505,8 +507,16 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   parameters agree symbol by symbol, an independent recomputation agrees with every number, and the hypotheses
   were discharged inside Lean for P = X³ at q = 2^1366 in both cases on w (`LEANC/digitsum-exact/AUDIT.md`). What
   has no Lean counterpart: the approximations written with "≈" and some intermediate remarks of the tables.
-- **In Lean (2026-12-12): lower base thresholds.** `PUSH24/T/digitsum-low/` (libraries `WeylLow` and `DigitSumLow`,
-  3,800 lines, on the three packages above): `DigitSum.low_C_written`, `low_C` and `low_C_dy` prove the explicit
+- **In Lean (2026-12-12): lower base thresholds.** **Corollary (`DigitSum.digit_sum_local_limit_pow2`,
+  `digit_sum_local_limit_gaussian_pow2`, with the threshold discharged inside Lean): for every natural base
+  b ≥ 2^40 (d = 2), b ≥ 2^237 (d = 3), b ≥ 2^1190 (d = 4), every P ∈ ℤ[X] of degree d with positive leading
+  coefficient and P(n) ≥ 0 on ℕ, and every C ≥ 0: for every ε > 0 there is m₀ such that for all m ≥ m₀ and all s
+  with |s − c_w| ≤ C·b·√w, |#{0 ≤ n < m : s_b(P(n)) = s} − m·R_P(s)·U_w(s)| ≤ ε·m·R_P(s)·U_w(s)**, and the same with the
+  Gaussian density in place of U_w(s); no parity, primality or monic condition. These are the least powers of two
+  at k = 4 (2^39, 2^236, 2^1189 fail there); with larger k the parametric theorem covers bases from 2^28, 2^166,
+  2^848, but those thresholds are not discharged in Lean. For comparison, B₀(d) = e^151.38, e^946.23, e^5650.73 is
+  about 2^219, 2^1366, 2^8153. `PUSH24/T/digitsum-low/` (libraries `WeylLow` and `DigitSumLow`,
+  about 4,900 lines, on the three packages above): `DigitSum.low_C_written`, `low_C` and `low_C_dy` prove the explicit
   form of Theorem C with range conditions on w: for n in {0, …, m − 1} and in {1, …, m}, m ≥ (dH)² with H the
   height of the lower coefficients, the window C ≤ 0.33·√(ln w), the count is m·(b − 1)·ν(s)·U_w(s)·(1 + ϑ) with
   |ϑ| ≤ 25(C + 1)D/√w + 0.45·w^(−1/3), as in `crude_C`, provided W ≤ w and (C + 1)D/√w ≤ 10⁻³, for every base b with
@@ -523,14 +533,23 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   | stage 2 | 40.49 (27.63) | 251.25 (176.69) | 1278.67 (914.20) |
   | stage 3 | 27.64 (18.75) | 163.96 (114.62) | 824.24 (587.15) |
 
-  What is proved is the explicit form only: there is no case "w ≥ b suffices" and no Lean statement of the
-  asymptotic form (for fixed b, P and C it follows on paper, not in Lean); D grows linearly in k and in
-  ⌈log_b w⌉, so a smaller base costs a later range of w. The separate 2-power hypothesis is implied numerically by
-  the first one (checked for d ≤ 8), not in Lean: it remains a hypothesis of the theorems. The new paper arguments
+  The module `DigitSumLow/Headline` (1,116 lines, audited separately) adds, for each stage: the ε-form and the
+  Gaussian form, character for character `digitsum-exact`'s `digit_sum_local_limit` and
+  `digit_sum_local_limit_gaussian` with the hypothesis B₀(d) ≤ b replaced by the stage's two conditions on b
+  (`digit_sum_local_limit_written`, `_low`, `_dy` and their Gaussian forms); and the explicit theorem for every
+  w ≥ b (`low_C_written_large`, `low_C_large`, `low_C_dy_large`) under an extra explicit condition (R),
+  4·10⁶·D₁²·(2 + 0.44·ln b) ≤ b and 4·W₁ ≤ b, which at k = 4 holds at the least admissible power of two in every row
+  except stage 3, d = 2 (there from 2^47). D grows linearly in k and in ⌈log_b w⌉, so a smaller base costs a later
+  range of w. The separate 2-power hypothesis is implied numerically by the first one (checked for d ≤ 8), not in
+  Lean: it remains a hypothesis of the per-stage theorems, and is discharged in the corollary. The new paper arguments
   (Lemma V′, Theorem A′, the dyadic arcs) were checked by an independent reader before formalisation (no error;
   about 77,000 exact instances, 0 failures; `PUSH24/T/CHECK.md`). No `sorry`, standard axioms; rebuilt and
   audited by an agent that did not write it, which re-evaluated every threshold from the Lean hypotheses and found
-  the theorems non-vacuous at powers of 2 and of 6 above each threshold (`PUSH24/T/digitsum-low/AUDIT.md`).
+  the theorems non-vacuous at powers of 2 and of 6 above each threshold (`PUSH24/T/digitsum-low/AUDIT.md`). A
+  second audit of the added module found every claimed theorem proved on the standard axioms, the ε- and Gaussian
+  forms identical to `digitsum-exact`'s apart from the hypothesis on b, and the corollary instantiated inside Lean at
+  b = 2^40 + 1 and P = 3X² + X + 5; its one gap is that "least powers of two" holds at k = 4 only
+  (`PUSH24/T/digitsum-low/AUDIT-HEADLINE.md`).
 - **What is new against the cube theorem below.** Every degree and every integer polynomial: no condition on the
   common factors of ℓ with q or q − 1, none on the lower coefficients, no monotonicity. For cubes the base threshold
   falls from e^10812 to e^946.
@@ -552,7 +571,9 @@ D is replaced by D + ⌈λ_q·K₁⌉ − K₁, where λ_q is the largest of ln 
   rational coefficients are not covered: their residue law is different); k in the central window
   |k − c_w| ≤ 0.33·q·√(w·ln w); all sufficiently large m, effectively. Their own threshold exp(67d³(log d)²)
   (e^2183 at d = 3) bounds a different assertion, so a smaller number here is no contradiction; for large d ours
-  grows like exp(c·d·4^d) and is far above theirs.
+  grows like exp(c·d·4^d) and is far above theirs. **In Lean since 2026-12-12** (lower-thresholds bullet above): the
+  ε-form holds for every base ≥ 2^237 for every P ∈ ℤ[X] of degree 3 with positive leading coefficient and P ≥ 0 on
+  ℕ, and for every base ≥ 2^40 in degree 2.
 - **What it does not.** Bases below B₀(d); tails outside the window; integer-valued rational
   polynomials; the count of digit vectors (conjecture 5), of which this is the one-dimensional analogue.
 - **How it was checked.** The program director read it line by line (the induction against a derivation made
@@ -617,7 +638,10 @@ q − 1. **For a fixed base q the error tends to 0 as m → ∞.** (U_w(k)·σ_w
   independent agent with experiments that could have falsified single steps; link 4 by the director and an
   independent agent (its route was the referee's suggestion). Repairs so far were of roundings and justifications,
   never of a statement. **All readers were AI systems.** The theorem of the section above, which contains this
-  one with better constants, is proved in Lean since 2026-12-11 (`theoremC_d3` there is the cube case).
+  one with better constants, is proved in Lean since 2026-12-11 (`theoremC_d3` there is the cube case). Since
+  2026-12-12 the ε-form for cubes holds in Lean for every base ≥ 2^237 (every P ∈ ℤ[X] of degree 3 with positive
+  leading coefficient and P ≥ 0 on ℕ; `PUSH24/T/digitsum-low/`, section above); this says nothing new about the
+  written proofs.
 
 ## The digit sum of cubes alone, in bases as small as a power of log N (`DAN12/C10S3/PROOF.md`)
 
@@ -894,8 +918,9 @@ the theorem with crude constants) and `LEANC/digitsum-exact/` (Theorems B and C 
 `lake exe cache get && lake build`, then `lake env lean Check.lean` for the axioms (each needs the earlier ones
 beside it). Three packages of 2026-12-12 extend them: `PUSH24/L/ladder/` (conjecture 10's statement for every even
 base, and m blocks; it needs `LEAN610/conj10/` and the first two `LEANC` packages at the paths its `lakefile.toml`
-names), `PUSH24/T/digitsum-low/` (lower thresholds; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
+names), `PUSH24/T/digitsum-low/` (lower thresholds, and the ε-form for every base ≥ 2^40, 2^237, 2^1190 in
+degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
 packages). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1, C12.2, CLT.1, C5.1).
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1, C12.2, CLT.1, C5.1, LOW.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

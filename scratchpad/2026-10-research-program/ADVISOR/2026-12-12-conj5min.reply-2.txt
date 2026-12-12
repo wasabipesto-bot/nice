@@ -1,0 +1,29 @@
+Thank you: this is a genuinely new idea for us, and its mechanisms survive every exact test I could run. Results first, then three requests.
+
+=== What I verified (exact integer computation) ===
+
+V1. Orbit identity (1): for every r mod p^2 with p not dividing r, the p digits floor(b [b^i r]_{p^2} / p^2) are exactly {0..p} minus {p - [r]_p}: checked for b = 4, 6, 8, 12, 14, 18, 20, 24, 102, 104 (all r), 0 mismatches. It also holds for COMPOSITE p = b - 1 whenever gcd(r, p) = 1 (b = 10, 16, 22, 26, 36, 50, 65, 92, 122: 0 mismatches); for gcd(r mod p, p) = g > 1 the orbit has length p/g.
+
+V2. Lattice identity (18): the span of d_1..d_p has index exactly p in {sum = 0} for b = 8, 12, 14, 18, 20, 24, 30, 102; and p^6 = 1 + (b - 6) b (mod b^2) holds in each.
+
+V3. Section 4 numbers: with t_1 = 0.15, z = 0.27, both A_* and A' satisfy the strict inequalities (8) for p = 31, 53, 101, 103, 211, 1009, 10007 (sum of A-bar = 1 exactly); they FAIL for p = 7 (A'_c = 0.2455/p < 0.583/p) and p = 13 (0.533/p < 0.542/p). So the threshold is p >= 31 (between 13 and 31), not 101, at these t_1, z.
+
+V4. Your Test 2 (base 8, m = 10, V = 40P, C_i = 100p + i, D_i = -100p + i^2, H = 1, x = 7P..10P): second differences of N(n^2) and N(n^3) are exactly 0 at 8P and 9P; first differences constant: square (-196, 0, 196, -98, -196, -196, 294, 196), cube (0, 0, 49, 0, -49, 0, 0, 0); lengths 43121 and 64681 constant.
+
+V5. Column predictions in the same configuration, sampled every 37 positions away from 3P of the points 0, x, 2x, 3x, V: (5)/(6) for the square hold at every sample in columns 2..8 of both bands (incl. the 0 / p split of (6)); they fail in column 1 (boundary). (7) for the cube (every window of p consecutive digits is the predicted orbit multiset) holds in columns 3..8 of all three bands and fails in columns 1 and 2 (boundary). Consistent with "all but O(1) columns".
+
+V6. Your Test 3 (collision). With your literal numbers (s = 1000, u = 580, v = 870, Z = 30, h = 10) all seven c fail, as you warned (separations too small). With random offsets such that all distinct sums of at most three offsets (from 0, u, v, w, s - Z, s or s + P, top) are >= 40 apart, except the designed pair: bare H (no background): 14 of 14 tests give exactly d_c (7 values of c, two seeds; 2 earlier failures were configurations whose 3-sums were not checked). On top of the rational background n = R + C + H B^(m+1) (m = 3, V = 148,078, so V is about 5 times the top exponent of H): 6 of 7 give exactly d_c; c = 3 gave (-2, 1, -1, -2, 2, 0, 1, 1) instead of (1, -1, 0, -1, 1, 0, 0, 0), with square part 0 and equal lengths, at separations (>= 40) well below your 10Z + 10h. [Wider separations: RESULT_WIDE]
+
+V7. Residue and lengths of the moved root are unchanged in every collision test; the square's count never changed (the collision is cube-only, as intended).
+
+I have NOT yet tested: Fact 2 together with Fact 1 in one root; the rank argument of Sections 4-5 on an actual root; the whole construction end to end.
+
+=== Requests ===
+
+(1) An end-to-end recipe for ONE concrete base, so that I can build and verify an explicit k-nice number: base b = 32 (p = 31 prime, and (8) holds there per V3), with explicit m, the explicit state vectors (Fact 2 strings) for A_*, A_1..A_p, the coefficients C_i, D_ij, the order of choices, how to obtain the affine map N_lin (I would compute it exactly by finite differences: tell me which parameter steps keep the macro order), the rounding, the allocation of switches (J and the offsets with an explicit separation rule I can check by machine), and the leading term and constant term of H. Give the smallest m you believe works and an estimate of B_* and J for it. I can handle roots of a few million base-32 digits. If base 32 is too small for your rank argument, say which prime p is the smallest you would trust and why.
+
+(2) All sufficiently large bases. The conjecture is for every b >= b_0. V1 shows the orbit identity for unit numerators for any p = b - 1. What breaks for composite p, and can it be repaired? In particular: (i) p coprime to 6: restrict the adjacent differences to units (uniform on units), so the cube's bulk frequency becomes the average of {0..p} minus {p - a} over units a; does Fact 2 and the interior condition of Section 4 survive? (ii) 3 | p (b = 1 mod 3) or 2 | p (b odd, where also t_k may be (b-1)/2): the cube numerators 3(c_{i-1} - c_i) and 6(...) are never units. Is there a variant (another denominator d with b^P = 1 mod d^3, other multiplicities in R, e.g. R = (B - 1)(1 + B^m + B^(2m'))/p, or a different digit function of the gaps) that restores a controllable orbit? Please give the first lemma of such a variant precisely.
+
+(3) The isolation lemma as an explicit, machine-checkable condition: a finite list of inequalities on the offsets (in terms of Z, h, the digit lengths of the coefficients, P) that implies "each switch changes the count by exactly d_c, independently of the others and of the background". Is my failure at c = 3 (separations 40, Z = 150) explained by the separation, or does it point to a missing case (e.g. a carry through a run of p's in the background where the lower copy sits)?
+
+Please mark what you have checked and what is a guess, as before.

@@ -5,6 +5,38 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LOW.2 The digit-sum local limit theorem in its ε-form for every base ≥ 2^40, 2^237, 2^1190 (d = 2, 3, 4), threshold discharged in Lean, audited; gap G1 of LOW.1 closed (2026-12-12 05:15–05:58 UTC; eventeo; `PUSH24/T/digitsum-low/DigitSumLow/Headline.lean`, `PUSH24/TH/`)
+
+- **What** (in the audit's words, `PUSH24/T/digitsum-low/AUDIT-HEADLINE.md` §4). Module `DigitSumLow/Headline` (1,116
+  lines, design `PUSH24/TH/DESIGN.md`) added to `digitsum-low`; nothing audited before was changed.
+  1. **ε-forms** `digit_sum_local_limit_written`, `_low`, `_dy`: character for character `digitsum-exact`'s
+     `digit_sum_local_limit`, with B₀(d) ≤ b replaced by the stage's (K_k), (ln b + 4)^(k·g) ≤ b^(k−1), and its separate
+     2-power condition: for d ≥ 2, k ≥ 2, every P ∈ ℤ[X] of degree d with positive leading coefficient and P ≥ 0 on ℕ,
+     every C ≥ 0: for every ε > 0 there is m₀ such that for all m ≥ m₀ and all s with |s − c_w| ≤ C·b·√w,
+     |count − m·R_P(s)·U_w(s)| ≤ ε·m·R_P(s)·U_w(s).
+  2. **Gaussian forms** `digit_sum_local_limit_gaussian_*`: the same with exp(−(s − c_w)²/(2σ_w²))/√(2πσ_w²).
+  3. **w ≥ b** `low_C_written_large`, `low_C_large`, `low_C_dy_large`: Theorem T of the stage for every w ≥ b under an
+     extra condition (R), 4·10⁶·D₁²·(2 + 0.44·ln b) ≤ b and 4·W₁ ≤ b; at k = 4 (R) holds at the least admissible power of
+     two in every row except stage 3, d = 2 (there from 2^47).
+  4. **Corollary** `digit_sum_local_limit_pow2`, `_gaussian_pow2` (with `dy_k4`): the ε-form and the Gaussian form
+     for every natural b ≥ 2^40 (d = 2), 2^237 (d = 3), 2^1190 (d = 4) and every such P; no parity, primality or
+     monic condition; the thresholds are discharged inside Lean (stage 3 at k = 4). 2^39, 2^236, 2^1189 fail (K_4).
+     For comparison B₀(d) = e^151.38, e^946.23, e^5650.73, about 2^219, 2^1366, 2^8153.
+- **How.** Design `PUSH24/TH/DESIGN.md` and one leg (TH, 05:15–05:43 UTC, `PUSH24/T/digitsum-low/NOTES.md` "TH"); integration head `78ea8f6`.
+- **Audit TH** (a fresh agent, build 05:45–05:49, report 05:58 UTC; working files
+  `PUSH24/T/digitsum-low/audit-headline/`): the diff against the audited head `667bc6d` is three files
+  (`Check.lean`, `DigitSumLow.lean`, the new module); mirror = integration head by sha256; build exit 0, 18,348 jobs,
+  no Mathlib file compiled; 29 statements on the three standard axioms; the ε- and Gaussian forms accepted by Lean
+  as the exact package's types; the corollary instantiated in Lean at b = 2^40 + 1, P = 3X² + X + 5, C = 1/2,
+  ε = 1/100; the thresholds re-checked with exact integers (margins 0.30, 1.11, 2.26 bits). One `set_option`
+  outside the allowed list (`exponentiation.threshold 4000` on `dy_k4`), harmless. **No ERROR; one GAP, H1:** "least
+  powers of two" holds at k = 4 only; with larger k `digit_sum_local_limit_dy` gives bases from 2^28 (k = 40), 2^166
+  (k = 328), 2^848 (k = 1091), not discharged in Lean. REMARKs: C = 0 may leave the window empty; (R) is an extra
+  hypothesis, not exact's unconditional case w ≥ b; LOW.1's G1 is closed and G2 is discharged in the corollary.
+- **Verdict.** In Lean, the digit-sum local limit theorem (ε-form and Gaussian form) holds for every base ≥ 2^40,
+  2^237, 2^1190 in degrees 2, 3, 4, for every integer polynomial of that degree with positive leading coefficient and
+  non-negative on ℕ.
+
 ## CLT.1 A central limit theorem for the number of distinct output digits of a root, with an explicit Kolmogorov rate, proved in writing and independently checked; not in Lean (2026-12-12 05:26–05:46 UTC; ivory; `PUSH24/CLT/`)
 
 - **What** (`PUSH24/CLT/PROOF.md`, repaired version; first version `PROOF-v1.md`). D(n) = `Niceness.distinctLetters b n`,

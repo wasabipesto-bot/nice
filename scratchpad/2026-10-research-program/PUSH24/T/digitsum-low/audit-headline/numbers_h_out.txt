@@ -1,0 +1,37 @@
+== Claim 4: stage 3, k = 4, b = 2^n (exact integer arithmetic, ln2 in [lo,hi], width < 1e-75)
+d=2 g=6 n=39: hK=False sep(5*2^23 <= 2^39)=True
+d=2 g=6 n=40: hK=True sep(5*2^23 <= 2^40)=True
+   margin at 2^40: 3n - 4g*log2(n ln2+4) = 0.298 bits
+   least n >= 10 with hK (float scan, boundary confirmed exactly): 40; least n with sep: 26
+   hK_mono side condition 4g <= 3(n0 ln2 + 4): True
+d=3 g=24 n=236: hK=False sep(5*2^93 <= 2^236)=True
+d=3 g=24 n=237: hK=True sep(5*2^93 <= 2^237)=True
+   margin at 2^237: 3n - 4g*log2(n ln2+4) = 1.110 bits
+   least n >= 10 with hK (float scan, boundary confirmed exactly): 237; least n with sep: 96
+   hK_mono side condition 4g <= 3(n0 ln2 + 4): True
+d=4 g=92 n=1189: hK=False sep(5*2^379 <= 2^1189)=True
+d=4 g=92 n=1190: hK=True sep(5*2^379 <= 2^1190)=True
+   margin at 2^1190: 3n - 4g*log2(n ln2+4) = 2.255 bits
+   least n >= 10 with hK (float scan, boundary confirmed exactly): 1190; least n with sep: 382
+   hK_mono side condition 4g <= 3(n0 ln2 + 4): True
+   (hK at non-powers-of-two: phi(x)=3x-4g ln(x+4) is increasing for x >= 4g/3 - 4 = 4, 28, 118.7; ln 2^40 = 27.7)
+
+== Claim 3: (R) at the least admissible power of two (lambda_b = 1, a' = 0), and least n with (R)
+S1 d=2 k=4: least admissible 2^79; D1=372 W1=2247464; R1: log2(LHS)=43.72 vs n=79 -> True; R2: log2(4W1)=23.10 -> True; least n with (R): 79
+S1 d=3 k=4: least admissible 2^523; D1=1604 W1=70590200; R1: log2(LHS)=50.56 vs n=523 -> True; R2: log2(4W1)=28.07 -> True; least n with (R): 523
+S1 d=4 k=4: least admissible 2^3237; D1=7316 W1=1817193184; R1: log2(LHS)=57.56 vs n=3237 -> True; R2: log2(4W1)=32.76 -> True; least n with (R): 3237
+S2 d=2 k=4: least admissible 2^59; D1=316 W1=1685672; R1: log2(LHS)=42.86 vs n=59 -> True; R2: log2(4W1)=22.68 -> True; least n with (R): 59
+S2 d=3 k=4: least admissible 2^363; D1=1268 W1=49036248; R1: log2(LHS)=49.36 vs n=363 -> True; R2: log2(4W1)=27.55 -> True; least n with (R): 363
+S2 d=4 k=4: least admissible 2^1845; D1=4964 W1=1035992512; R1: log2(LHS)=55.63 vs n=1845 -> True; R2: log2(4W1)=31.95 -> True; least n with (R): 1845
+S3 d=2 k=4: least admissible 2^40; D1=1119 W1=20525403; R1: log2(LHS)=46.02 vs n=40 -> False; R2: log2(4W1)=26.29 -> True; least n with (R): 47
+S3 d=3 k=4: least admissible 2^237; D1=4383 W1=588349764; R1: log2(LHS)=52.34 vs n=237 -> True; R2: log2(4W1)=31.13 -> True; least n with (R): 237
+S3 d=4 k=4: least admissible 2^1190; D1=17055 W1=12336227505; R1: log2(LHS)=58.56 vs n=1190 -> True; R2: log2(4W1)=35.52 -> True; least n with (R): 1190
+
+== (R) for least admissible prime-power-free comparison: other k at S3 d=2 (lambda_b = 1)
+S3 d=2 k=2: hK+sep from 2^69, (R) from 2^69
+S3 d=2 k=3: hK+sep from 2^47, (R) from 2^47
+S3 d=2 k=4: hK+sep from 2^40, (R) from 2^47
+S3 d=2 k=8: hK+sep from 2^33, (R) from 2^49
+S3 d=2 k=16: hK+sep from 2^30, (R) from 2^51
+
+== The case w = b at S3 d=2 k=4 b=2^40, A=1: (C+1)D/sqrt(w) >= D/2^20 = 0.0010671615600585938

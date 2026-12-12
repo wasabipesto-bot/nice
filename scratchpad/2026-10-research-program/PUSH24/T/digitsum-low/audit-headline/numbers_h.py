@@ -3,6 +3,10 @@ Exact rational/integer arithmetic for the threshold claims (claim 4); Decimal (8
 from fractions import Fraction as F
 from decimal import Decimal as Dm, getcontext
 import math
+
+def hK_fl(n, k, g):
+    x = n * math.log(2)
+    return k*g*math.log(x+4) <= (k-1)*x
 getcontext().prec = 80
 
 # rigorous bounds on ln 2 = sum_{j>=1} 1/(j 2^j); tail after N terms <= 1/((N+1) 2^N)
@@ -10,6 +14,7 @@ N = 260
 lo = sum(F(1, j * 2**j) for j in range(1, N + 1))
 hi = lo + F(1, (N + 1) * 2**N)
 assert hi - lo < F(1, 10**75)
+lo = F(math.floor(lo * 10**78), 10**78); hi = F(math.ceil(hi * 10**78), 10**78)  # still rigorous bounds
 
 # exponents (a,e,c,f): written (WeylTop expo) and low (WeylLow lowExpo), from the audited tables
 WRIT = {2: (6, 2, 16, 6), 3: (31, 10, 74, 26), 4: (129, 42, 403, 134)}
@@ -44,9 +49,10 @@ for d, n0 in ((2, 40), (3, 237), (4, 1190)):
     x = float(n0 * lo + 4)
     P(f"   margin at 2^{n0}: 3n - 4g*log2(n ln2+4) = {3*n0 - 4*st['g']*math.log2(x):.3f} bits")
     # least n with hK by scan
-    n = 1
-    while hK_pow2(n, 4, st['g'], True) is not True: n += 1
-    P(f"   least n with hK (scan from 1): {n}; least n with sep: {math.ceil(math.log2(st['sep']))}")
+    n = 10
+    while not hK_fl(n, 4, st['g']): n += 1
+    assert hK_pow2(n, 4, st['g'], True) is True and hK_pow2(n-1, 4, st['g'], True) is False
+    P(f"   least n >= 10 with hK (float scan, boundary confirmed exactly): {n}; least n with sep: {math.ceil(math.log2(st['sep']))}")
     # monotonicity condition of hK_mono: k g <= (k-1)(ln b0 + 4)
     P(f"   hK_mono side condition 4g <= 3(n0 ln2 + 4): {F(4*st['g']) <= 3*(n0*lo + 4)}")
     # check also: every b in [2^n0, 2^n0 * 2^20] at a few non-powers of two -- via monotone function
@@ -78,8 +84,9 @@ for s in (1, 2, 3):
     for d in (2, 3, 4):
         st = stage(s, d)
         for k in (4,):
-            n = 1
-            while not (hK_pow2(n, k, st['g'], True) is True and st['sep'] <= 2**n): n += 1
+            n = 10
+            while not (hK_fl(n, k, st['g']) and st['sep'] <= 2**n): n += 1
+            assert hK_pow2(n, k, st['g'], True) is True
             r1, r2, D1, W1 = R_holds(n, st, k)
             m = n
             while not all(R_holds(m, st, k)[:2]): m += 1
@@ -92,8 +99,9 @@ P("")
 P("== (R) for least admissible prime-power-free comparison: other k at S3 d=2 (lambda_b = 1)")
 for k in (2, 3, 4, 8, 16):
     st = stage(3, 2)
-    n = 1
-    while not (hK_pow2(n, k, st['g'], True) is True and st['sep'] <= 2**n): n += 1
+    n = 10
+    while not (hK_fl(n, k, st['g']) and st['sep'] <= 2**n): n += 1
+    assert hK_pow2(n, k, st['g'], True) is True
     m = n
     while not all(R_holds(m, st, k)[:2]): m += 1
     P(f"S3 d=2 k={k}: hK+sep from 2^{n}, (R) from 2^{m}")

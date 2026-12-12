@@ -34,6 +34,8 @@ def sep_ok(offs, s, u, v, w, h, mn):
         if x2 - x1 < mn:
             if {c1, c2} == {(5, 5, 5), (1, 2, 3)} and offs[5] == s:
                 continue
+            if (c1 == (1, 2, 3) or c2 == (1, 2, 3)) and (set(c1) | set(c2)) & {4, 5} and x2 - x1 >= 40:
+                continue
             if x1 == x2 and sorted(offs[i] for i in c1 if offs[i]) == sorted(offs[i] for i in c2 if offs[i]):
                 continue
             return False
@@ -42,7 +44,7 @@ sepmin = int(sys.argv[3]) if len(sys.argv) > 3 else 40
 mode = sys.argv[1]; CLIST = [int(t) for t in sys.argv[4].split(",")]
 random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
 m = 3
-V = P * (4 * 82000 // P + 1); B = b ** V
+V = P * (4 * 260000 // P + 1); B = b ** V
 R = (B - 1) * (1 + B ** m) // p
 Cs = [100 * p + i for i in range(m)]; Ds = [-100 * p + i * i for i in range(m)]
 Cbg = sum(Cs[i] * B ** i for i in range(m)) + b ** (7 * P) * sum(Ds[i] * B ** i for i in range(m))
@@ -54,8 +56,8 @@ for c in CLIST:
         h = 10; Z = random.choice([150, 200, 250])
         tries = 0
         while True:
-            s = random.randrange(4000, 9000)
-            u = random.randrange(100, 8000); v = random.randrange(100, 8000)
+            Lu = random.randrange(400, 700); dl = random.randrange(0, Lu)
+            u = 4 * Lu + random.randrange(0, 50); v = 16 * Lu + random.randrange(0, 50); s = 64 * Lu + dl
             w = 3 * s - h - u - v
             if w <= 0: continue
             top = 3 * max(u, v, w, s + P) + 400
