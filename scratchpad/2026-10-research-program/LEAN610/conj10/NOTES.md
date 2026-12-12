@@ -358,6 +358,33 @@ Statements checked on paper against D2.2, D7, D8 before starting: true as stated
 - `transfer10`: `invTwo`-style use of `hW` with δ = 1/T; ‖Qβ₃‖ ≤ E/M³, ‖Qβ₂‖ ≤ 7E/M²; `S.s2`, `S.s3`; `arc_of_dist`
   with X := 7E/M^{e′}·…, then enlarge Q·b ≤ QT b a e 1 T.
 
+## T6 (`Params`, `Main`): proof plan (runner T6, 2026-12-12; clone `t10-t6`)
+
+Checked on paper against §5.5–5.7, §6.10–6.11 before starting: all ten true as stated. Numerals: never evaluate
+2^k; one helper `two_pow_le_b (hk : 80000 ≤ k) (hb : b = 2^k) (hn : n ≤ 80000) : 2^n ≤ b` feeds every
+`2^257 ≤ b`, `2^515 ≤ b`, `2^712 ≤ b`, `2^1227 ≤ b`, `2^26 ≤ b`.
+
+`Main`:
+- `card_cong_lower`: core `count_res_bound (q := b-1) M N₁ 0`: `M ≤ (b−1)·cnt + (b−1)`; cnt ≤ |A| (N₁+t ≡ 0 mod b−1 ⟹
+  (b−1) ∣ n²+n³); `M ≥ b²` from `s2` and w₂ ≥ 6 (b⁶ ≤ b^w₂ ≤ b²M² ⟹ b² ≤ M), b ≥ 64 ⟹ M ≥ 2b ⟹ M ≤ 2b·cnt.
+- `qmod_lower`: per t: s := Sedge ≤ 6000 ≤ b/2 (`Sedge_le`), so the `if` holds; b − 6000 = 2m, m = b/2 − 3000;
+  `choose_near_central (d := 3000) (x := b/2 − s)` (2·3000² ≤ m from 2^26 ≤ b); 4^m/2^(2m) = 1; √m ≤ √b; `sum_le_sum`,
+  `sum_const`.
+
+`Params`:
+- `stabIndex_two_pow`: blueprint's (dvd_prime_pow, exponent comparison).
+- `G10_eq`: `Nat.log_pow`. `G10_pow_le`: crude `crude_threshold (g := 1600)` with `Nat.clog 2 1600 ≤ 11`
+  (`Nat.clog_le_of_le_pow`, 1600 ≤ 2^11) ⟹ (k+5)^3200 ≤ b; (2(k+5))^1600 ≤ ((k+5)²)^1600.
+- `T10_strictMono`: `strictMono_nat_of_lt_succ`.
+- `hsmall_term`: core `G_pow_le (k := 4)`, (x²)² ≤ y² ⟹ x² ≤ y via `pow_le_pow_iff_left₀`; 2(p+s) ≤ 14 + 2n; T_j = b⁶4ʲ.
+- `hyp10`: field by field; `hQ` (2^257 ≤ b), `hV` (2^710 ≤ b), `hp` (2Q² ≤ b^1013), `hs` (2V+1 ≤ 4V ≤ b^1396) as separate
+  lemmas `hQ10`, `hV10`, `hp10`, `hs10`; `hLam` = `stabIndex_mono (stabIndex_two_pow k 506)`; `hsmall` by
+  `sum_geometric_two_le`.
+- `eta10_le`: term 1 ≤ π·b·b^1395/b^1500 ≤ 1/b^8; term 2: nb = (w−3000)/508 ≥ 136k because 2^k ≥ 2^20·4(k−20) (crude
+  `four_mul_le_two_pow`), then `pow_le_pow_of_le_one`, `rho_pow`, (1/2)^(8k) = 1/b^8.
+- `eadd10`: 64G¹⁴ ≤ G²⁰ ≤ G¹⁶⁰⁰ ≤ b; G^(2(p₀+s₀)) ≤ G^6000 ≤ (G^1600)^4 ≤ b⁴ (`hp10`, `hs10`: p₀, s₀ ≤ 1500);
+  Ebig ≤ 4b⁴·6/b⁸ = 24/b⁴; 16/b³ + 24/b⁴ ≤ 1/b² — the last as a lemma over a real B.
+
 ## Requests
 
 None.

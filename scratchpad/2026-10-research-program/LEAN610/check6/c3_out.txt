@@ -1,0 +1,10 @@
+128 bases >= 2^100 (2^100+i, 6 primes, multiples of 3,5,6,15,30, powers of 3,5,6,10, 2^k+i up to 2^1000, random): failures 0; least exact bound 0.638613333 (target 0.633)
+at b = 1267650600228229401496703205377 (2^100+1) params (80800, 253530120045645880299340641076, 126765060022822940149670279955) bound 0.6386133333333334 losses (b*(0.638613-bound)) = -4.225502000760765e+23
+least k such that 2^k+i (i<5, b%5!=1) and every larger tested 2^k' satisfy every condition and bound >= 0.633: 80
+  b = 2^39+2: ['2^80<=b (es_res)', 'C<=b^kappa'] bound 0.638613 lean params_ok: True
+  b = 2^40+2: ['2^80<=b (es_res)', 'C<=b^kappa'] bound 0.638613 lean params_ok: True
+  b = 2^41+2: ['2^80<=b (es_res)', 'C<=b^kappa'] bound 0.638613 lean params_ok: True
+  b = 2^60+2: ['2^80<=b (es_res)', 'C<=b^kappa'] bound 0.638613 lean params_ok: True
+  b = 2^80+2: all side conditions hold bound 0.638613 lean params_ok: True
+numerics corner exact: 0.6383269904014666 >= 0.637: True
+1 - bracket > 0: True
