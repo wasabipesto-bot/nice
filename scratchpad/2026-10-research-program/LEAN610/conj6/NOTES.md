@@ -103,16 +103,16 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Params | `good_spec` | thm | §5.11 (named, not stated) | sorry | S6 |
 | Params | `numerics` | thm | §5.11 | proved | S6 |
 | Lead | `lead_ok` | thm | §5.1 | sorry | S6 |
-| Digits | `digit_mod` | thm | §5.2 | sorry | S4 |
-| Digits | `digit_pow_congr` | thm | §5.2 | sorry | S4 |
-| Digits | `digit_step` | thm | §5.2 | sorry | S4 |
-| Digits | `root_mod` | thm | §5.2 | sorry | S4 |
-| LinCong | `card_lin_cong_le` | thm | §5.3 | sorry | S4 |
-| LinCong | `int_gcd_mul_le` | thm | §5.3 | sorry | S4 |
-| LinCong | `gcd_pow_le_of_not_dvd` | thm | §5.3 | sorry | S4 |
-| LinCong | `card_prefix` | thm | §5.3 | sorry | S4 |
-| Greedy | `greedy_step` | thm | §5.4 | sorry | S4 |
-| Greedy | `exists_completion` | thm | §5.4 | sorry | S4 |
+| Digits | `digit_mod` | thm | §5.2 | proved (S4) | S4 |
+| Digits | `digit_pow_congr` | thm | §5.2 | proved (S4) | S4 |
+| Digits | `digit_step` | thm | §5.2 | proved (S4) | S4 |
+| Digits | `root_mod` | thm | §5.2 | proved (S4) | S4 |
+| LinCong | `card_lin_cong_le` | thm | §5.3 | proved (S4) | S4 |
+| LinCong | `int_gcd_mul_le` | thm | §5.3 | proved (S4) | S4 |
+| LinCong | `gcd_pow_le_of_not_dvd` | thm | §5.3 | proved (S4) | S4 |
+| LinCong | `card_prefix` | thm | §5.3 | proved (S4) | S4 |
+| Greedy | `greedy_step` | thm | §5.4 | proved (S4) | S4 |
+| Greedy | `exists_completion` | thm | §5.4 | proved (S4) | S4 |
 | Fourier | `cen`, `dcoef`, `wt`, `Freq`, `Wt`, `phase` | 6 defs | §5.5 | def | S2 |
 | Fourier | `cen_eq_image` | thm | helper (scratch `Try1`) | proved | S2 |
 | Fourier | `abs_le_of_mem_cen` | thm | §5.5 | proved | S2 |
@@ -160,8 +160,8 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Main | `T6_holds` | thm | §1.2, §5.12 | sorry | S7 |
 | Main | `conj6_holds` | thm | §1.2, §5.12 | proved (via `T6_holds`) | S7 |
 
-Per module (defs / proved / `sorry`): Bridge 1/6/0, Params 9/3/2, Lead 0/0/1, Digits 0/0/4, LinCong 0/0/4,
-Greedy 0/0/2, Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5 (after S1: 0/15/0, with 4 helpers), Phase 4/2/5, Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
+Per module (defs / proved / `sorry`): Bridge 1/6/0, Params 9/3/2, Lead 0/0/1, Digits 0/0/4 (after S4: 0/4/0), LinCong 0/0/4 (after S4: 0/4/0, 1 helper),
+Greedy 0/0/2 (after S4: 0/2/0, 5 helpers), Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5 (after S1: 0/15/0, with 4 helpers), Phase 4/2/5, Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
 Main 0/1/3. Total 21 / 23 / 43.
 
 ## Deviations
@@ -318,6 +318,41 @@ gives Σ_{j∈Icc 1 n} (j:ℝ)⁻¹ ≤ 1 + log n.
   the 2(k−lam) digits distinct); step `greedy_step` with U = the union, `digit_step`, `digit_pow_congr` for
   positions < k; card of the new union = old + 2 (`card_insert_of_notMem`).
 
+### S4 result (runner S4, 2026-12-12 00:41 UTC)
+
+All ten open statements proved exactly as stated (the `git diff` of the three files against `15a25c3` removes only
+the ten `:= sorry`); D4.6 and D4.10 went through as written, no step needed an argument the design does not give.
+Helpers (internal, new; not deviations in meaning): `LinCong.lin_cong_diff` (two solutions of M ∣ u + a v differ
+by a multiple of M / gcd(v, M)); `Greedy.isCoprime_of_mod_eq_pred` (a % b = b − 1 ⇒ `IsCoprime (a:ℤ) b`),
+`dvd_of_mod_eq`, `card_sol_le`, `nat_dvd_five_of_int`, and `greedy_core` (the greedy step with the carries c₂, c₃
+as free natural variables, `2 ≤ b`, no `hU`, no `ha`; `greedy_step` is it applied to `a^2/b^k`, `a^3/b^k`).
+Unused hypotheses (kept, as the skeleton has them): `digit_step`'s `ha`; `greedy_step`'s `ha`, `hU`, and
+`16 ≤ b` beyond `2 ≤ b`; `exists_completion` uses `16 ≤ b` only through `greedy_step`. Axioms of all ten:
+`propext`, `Classical.choice`, `Quot.sound` or fewer (`logs/s4-axioms.lean`). Module builds 5–10 s each.
+Pitfalls met: (1) `Nat.cast_div` needs a division semiring: for `ℤ` use `Int.natCast_div`; (2) `rw [hv, hMz]`
+with `v = v / g * g` loops into the `g` inside itself: state the target divisibility and `rw [← hMz, ← hv]`
+instead; (3) `exact_mod_cast` on `↑(Int.gcd (2a − 3a²) b) ∣ 5` rewrote the subtraction to `Int.subNatNat`:
+move the cast through a lemma with an opaque `G : ℕ` (`nat_dvd_five_of_int`); (4) `push_neg` is deprecated
+here: `push Not`; (5) `Nat.Ico_succ_right_eq_insert_Ico` is the `Finset` lemma for `Ico a (b+1)`;
+`Finset.exists_mem_notMem_of_card_lt_card`, `Finset.sum_le_card_nsmul`, `IsCoprime.of_isCoprime_of_dvd_left`
+exist under these names.
+
+## S3 (`Phase`): proof plan (runner S3, clone `t6-s3`, started 2026-12-12 00:33 UTC)
+
+Checked on paper first: all five statements are true as stated (`hl`, `hfq` of `es_res` are unused).
+- `phase_poly`: the RHS is `(n:ℝ)^2·E₂ + (n:ℝ)^3·E₃` with n = n₀ + x·b^s (`push_cast; ring`); unfold `phase`,
+  `EE`, `Finset.mul_sum`, `← Finset.sum_add_distrib`, `sum_congr`, per i `rcases hpw i` and `simp [h]; ring`.
+- `numE_spec`: `push_cast [numE]`, `EE`, `Finset.mul_sum`, termwise: fq i = 0 both 0; else t_i+1 ≤ lvl
+  (`Finset.le_sup` on the filter), b^lvl = b^(lvl−(t+1))·b^(t+1) (`← pow_add`), `field_simp`.
+- `lvl_ge`: `Function.ne_iff` → i with fq i ≠ 0; `Finset.le_sup`.
+- `EE_denom`: z = Σ_i ite (fq i·b^(U−(t_i+1))) 0; `push_cast`, `Finset.mul_sum`, termwise as numE_spec.
+- `es_res`: by contradiction; γ k := the four coefficients of `phase_poly` (an `if` chain on k), δ = (b^14)⁻¹,
+  `es_chain` with M₃ = b^(3T−κ−1), M₂ = b^(2T−κ−1). Integrality by `EE_denom` (U = 3s+3T−κ−1, 2s+2T−κ−1; J2
+  for 2T−κ−1 ≥ s). Size conditions proved in ℕ (2^80·b^364·b^(3T−366) < b^(3T) from 2^80 < b²), cast up.
+  Q ≤ 2^68·b^308 ≤ b^365. Helpers: `res_of_g2` (Q·γ₂ ∈ ℤ, 2s+λ ≤ μ ⇒ b^λ ∣ Q(1·𝐀 + n₀·3𝐁)): multiply by b^μ,
+  `numE_spec`, cast to ℤ, cancel b^(2s); `res_of_g1` (Q·γ₁ ∈ ℤ, s+λ+1 ≤ μ, gcd(n₀,b)=1 ⇒ b^λ ∣ Q(2𝐀 + n₀·3𝐁)):
+  same, cancel b^s, `IsCoprime` of n₀ and b^(μ−s); `g1_int` (γ₁·b^(μ−s) = n₀(2𝐀+3n₀𝐁)) for the M₁ clause.
+
 ## What to do next
 
 Rounds of §6: S1 (`ExpSum`) ∥ S2 (`Fourier`); S3 (`Phase`) ∥ S4 (`LinCong`, `Digits`, `Greedy`); S5
@@ -332,3 +367,6 @@ Each module depends only on the statements of its imports, so S4 and S6 can run 
   `c6195be` (integration full build exit 0, 34 `sorry` left, none in `Fourier`; log `logs/s2-handin.log`), mirror synced.
 - 2026-12-12 00:32 UTC, runner S1: `ExpSum` done (5 statements proved as stated, 4 helpers), clone `t6-s1`, handed in at
   `3bb191f` (integration full build exit 0, 29 `sorry` left, none in `ExpSum`; log `logs/s1-handin.log`), mirror synced.
+- 2026-12-12 00:41 UTC, runner S4: `Digits`, `LinCong`, `Greedy` done (10 statements proved as stated, 6 helpers), clone
+  `t6-s4`, handed in at `bd4d0ff` (integration full build exit 0, 19 `sorry` warnings left, none in S4's modules; log
+  `logs/s4-handin.log`), mirror synced.

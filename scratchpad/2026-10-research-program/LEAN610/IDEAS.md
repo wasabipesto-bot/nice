@@ -123,3 +123,8 @@
   end; the ℓ¹ bound b² per position (so b^8 for four positions) could be 2 + (t+1)·ln b ≤ 2 + b·ln b at no cost
   if a later step wants a sharper constant. `dcoef_eq` (dcoef factored through the shift by c·b^t) is the
   reusable form; `ee_fsum` (e of a Finset sum over any type) is a general lemma the core keeps private.
+
+- Runner S4 (conj6), 2026-12-12: the greedy step holds for every b ≥ 2 with arbitrary carries c₂, c₃ (Lean
+  `Conj6.greedy_core`: no `a < b^k`, no bound on the set U's elements); `16 ≤ b` in `greedy_step`/`exists_completion`
+  and `a < b^k` in `digit_step` are never used (the check's S2 confirmed in Lean). General lemma absent from Mathlib:
+  `Conj6.card_lin_cong_le` (#{a < M : M ∣ u + a v} ≤ gcd(v, M), and ≤ gcd(u, M)).
