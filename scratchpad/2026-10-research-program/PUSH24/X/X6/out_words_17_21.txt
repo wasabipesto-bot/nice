@@ -1,0 +1,21 @@
+b=17 L=4 field size=7720 roots=1
+  t=3 k=2 ov=1 livetops=322 topcost=416 bot=187 pairs plain=219 cell1=106 G=2.066 F=6.73 Fd=1.69 pairs/top=0.7
+    key groups=17 mean tops/group=18.9 | C=1: word touches plain/cell1=2.066 | C=8: word touches plain/cell1=2.066 | C=64: word touches plain/cell1=1.876
+  t=2 k=3 ov=1 livetops=23 topcost=29 bot=1727 pairs plain=147 cell1=116 G=1.267 F=8.09 Fd=1.57 pairs/top=6.4 | plain t+1: topcost=416 pairs=118 G=1.246
+    key groups=17 mean tops/group=1.4 | C=1: word touches plain/cell1=1.267 | C=8: word touches plain/cell1=1.267 | C=64: word touches plain/cell1=1.267
+  t=3 k=3 ov=2 livetops=322 topcost=416 bot=1727 pairs plain=118 cell1=57 G=2.070 F=6.73 Fd=1.70 pairs/top=0.4
+    key groups=262 mean tops/group=1.2 | C=1: word touches plain/cell1=2.070 | C=8: word touches plain/cell1=2.070 | C=64: word touches plain/cell1=2.070
+b=18 L=4 field size=9459 roots=2
+  t=3 k=2 ov=1 livetops=409 topcost=559 bot=125 pairs plain=336 cell1=195 G=1.723 F=6.49 Fd=1.69 pairs/top=0.8
+    key groups=18 mean tops/group=22.7 | C=1: word touches plain/cell1=1.723 | C=8: word touches plain/cell1=1.421 | C=64: word touches plain/cell1=1.183
+  t=2 k=3 ov=1 livetops=30 topcost=33 bot=1279 pairs plain=245 cell1=188 G=1.303 F=8.07 Fd=1.53 pairs/top=8.2 | plain t+1: topcost=559 pairs=191 G=1.283
+    key groups=18 mean tops/group=1.7 | C=1: word touches plain/cell1=1.303 | C=8: word touches plain/cell1=1.221 | C=64: word touches plain/cell1=1.221
+  t=3 k=3 ov=2 livetops=409 topcost=559 bot=1279 pairs plain=191 cell1=115 G=1.661 F=6.49 Fd=1.69 pairs/top=0.5
+    key groups=290 mean tops/group=1.4 | C=1: word touches plain/cell1=1.661 | C=8: word touches plain/cell1=1.546 | C=64: word touches plain/cell1=1.546
+b=20 L=4 field size=101055 roots=2
+  t=3 k=2 ov=1 livetops=3647 topcost=4979 bot=229 pairs plain=4397 cell1=2436 G=1.805 F=4.91 Fd=1.18 pairs/top=1.2
+    key groups=20 mean tops/group=182.3 | C=1: word touches plain/cell1=1.805 | C=8: word touches plain/cell1=1.474 | C=64: word touches plain/cell1=1.016
+  t=2 k=3 ov=1 livetops=236 topcost=266 bot=2740 pairs plain=3408 cell1=2590 G=1.316 F=5.09 Fd=0.86 pairs/top=14.4 | plain t+1: topcost=4979 pairs=2631 G=1.295
+    key groups=20 mean tops/group=11.8 | C=1: word touches plain/cell1=1.316 | C=8: word touches plain/cell1=1.135 | C=64: word touches plain/cell1=1.103
+  t=3 k=3 ov=2 livetops=3647 topcost=4979 bot=2740 pairs plain=2631 cell1=1459 G=1.803 F=4.91 Fd=1.18 pairs/top=0.7
+    key groups=400 mean tops/group=9.1 | C=1: word touches plain/cell1=1.803 | C=8: word touches plain/cell1=1.491 | C=64: word touches plain/cell1=1.460

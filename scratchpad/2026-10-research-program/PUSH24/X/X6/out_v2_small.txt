@@ -1,0 +1,33 @@
+b=14 L=3 field=[734,1139) size=405 roots=[0, 12]
+  t=2 k=2 o=1 bot=97 botcost=154 topcost=33 livetop=27 | plain: top=33 pairs=32 | cell1: top=227 pairs=17 | cell2: top=380 pairs=2 | cap2: top=33 pairs=32 | cap3: top=54 pairs=29
+  brute plain pairs t=2 k=2: 32 (expect 32), nice=[]
+  w=1.0000 best plain 219 (t=2,k=2) | cell1/plain=1.817 (t=2,k=2) | cell2/plain=2.447 (t=2,k=2) | cap2/plain=1.000 (t=2,k=2) | cap3/plain=1.082 (t=2,k=2)
+  w=0.0156 best plain 188 (t=2,k=2) | cell1/plain=2.033 (t=2,k=2) | cell2/plain=2.848 (t=2,k=2) | cap2/plain=1.000 (t=2,k=2) | cap3/plain=1.112 (t=2,k=2)
+  pair ratio t=2 k=2 plainpairs=32: cell1=1.882(topcost x6.88) cell2=16.000(topcost x11.52) cap2=1.000(topcost x1.00) cap3=1.103(topcost x1.64)
+b=17 L=4 field=[4913,12633) size=7720 roots=[7]
+  t=3 k=2 o=1 bot=187 botcost=272 topcost=416 livetop=322 | plain: top=416 pairs=219 | cell1: top=2583 pairs=106 | cell2: top=5686 pairs=7 | cap2: top=426 pairs=218 | cap3: top=573 pairs=210
+  t=2 k=3 o=1 bot=1727 botcost=3451 topcost=29 livetop=23 | plain: top=29 pairs=147 | cell1: top=215 pairs=116 | cell2: top=2454 pairs=59 | cap2: top=29 pairs=147 | cap3: top=41 pairs=144
+  t=3 k=3 o=2 bot=1727 botcost=3451 topcost=416 livetop=322 | plain: top=416 pairs=118 | cell1: top=2583 pairs=57 | cell2: top=5686 pairs=7 | cap2: top=426 pairs=118 | cap3: top=573 pairs=113
+  w=1.0000 best plain 907 (t=3,k=2) | cell1/plain=3.265 (t=3,k=2) | cell2/plain=6.576 (t=2,k=3) | cap2/plain=1.010 (t=3,k=2) | cap3/plain=1.163 (t=3,k=2)
+  w=0.0156 best plain 691 (t=3,k=2) | cell1/plain=4.132 (t=3,k=2) | cell2/plain=8.542 (t=2,k=3) | cap2/plain=1.014 (t=3,k=2) | cap3/plain=1.227 (t=3,k=2)
+  pair ratio t=3 k=2 plainpairs=219: cell1=2.066(topcost x6.21) cell2=31.286(topcost x13.67) cap2=1.005(topcost x1.02) cap3=1.043(topcost x1.38)
+  pair ratio t=2 k=3 plainpairs=147: cell1=1.267(topcost x7.41) cell2=2.492(topcost x84.62) cap2=1.000(topcost x1.00) cap3=1.021(topcost x1.41)
+  pair ratio t=3 k=3 plainpairs=118: cell1=2.070(topcost x6.21) cell2=16.857(topcost x13.67) cap2=1.000(topcost x1.02) cap3=1.044(topcost x1.38)
+b=18 L=4 field=[15285,24744) size=9459 roots=[0, 16]
+  t=3 k=2 o=1 bot=125 botcost=198 topcost=559 livetop=409 | plain: top=559 pairs=336 | cell1: top=3215 pairs=195 | cell2: top=7671 pairs=10 | cap2: top=567 pairs=335 | cap3: top=765 pairs=320
+  t=2 k=3 o=1 bot=1279 botcost=2448 topcost=33 livetop=30 | plain: top=33 pairs=245 | cell1: top=275 pairs=188 | cell2: top=3501 pairs=119 | cap2: top=33 pairs=245 | cap3: top=45 pairs=245
+  t=3 k=3 o=2 bot=1279 botcost=2448 topcost=559 livetop=409 | plain: top=559 pairs=191 | cell1: top=3215 pairs=115 | cell2: top=7671 pairs=12 | cap2: top=567 pairs=190 | cap3: top=765 pairs=181
+  w=1.0000 best plain 1093 (t=3,k=2) | cell1/plain=2.663 (t=2,k=3) | cell2/plain=5.552 (t=2,k=3) | cap2/plain=1.006 (t=3,k=2) | cap3/plain=1.174 (t=3,k=2)
+  w=0.0156 best plain 762 (t=3,k=2) | cell1/plain=3.576 (t=2,k=3) | cell2/plain=7.807 (t=2,k=3) | cap2/plain=1.010 (t=3,k=2) | cap3/plain=1.270 (t=3,k=2)
+  pair ratio t=3 k=2 plainpairs=336: cell1=1.723(topcost x5.75) cell2=33.600(topcost x13.72) cap2=1.003(topcost x1.01) cap3=1.050(topcost x1.37)
+  pair ratio t=2 k=3 plainpairs=245: cell1=1.303(topcost x8.33) cell2=2.059(topcost x106.09) cap2=1.000(topcost x1.00) cap3=1.000(topcost x1.36)
+  pair ratio t=3 k=3 plainpairs=191: cell1=1.661(topcost x5.75) cell2=15.917(topcost x13.72) cap2=1.005(topcost x1.01) cap3=1.055(topcost x1.37)
+b=20 L=4 field=[58945,160000) size=101055 roots=[0, 18]
+  t=3 k=2 o=1 bot=229 botcost=300 topcost=4979 livetop=3647 | plain: top=4979 pairs=4397 | cell1: top=22888 pairs=2436 | cell2: top=77049 pairs=29 | cap2: top=5173 pairs=4349 | cap3: top=9646 pairs=3594
+  t=2 k=3 o=1 bot=2740 botcost=4880 topcost=266 livetop=236 | plain: top=266 pairs=3408 | cell1: top=1468 pairs=2590 | cell2: top=17847 pairs=1541 | cap2: top=266 pairs=3408 | cap3: top=578 pairs=3064
+  t=3 k=3 o=2 bot=2740 botcost=4880 topcost=4979 livetop=3647 | plain: top=4979 pairs=2631 | cell1: top=22888 pairs=1459 | cell2: top=77049 pairs=21 | cap2: top=5173 pairs=2604 | cap3: top=9646 pairs=2146
+  w=1.0000 best plain 8554 (t=2,k=3) | cell1/plain=1.045 (t=2,k=3) | cell2/plain=2.837 (t=2,k=3) | cap2/plain=1.000 (t=2,k=3) | cap3/plain=0.996 (t=2,k=3)
+  w=0.0156 best plain 5199 (t=2,k=3) | cell1/plain=1.229 (t=2,k=3) | cell2/plain=4.376 (t=2,k=3) | cap2/plain=1.000 (t=2,k=3) | cap3/plain=1.059 (t=2,k=3)
+  pair ratio t=3 k=2 plainpairs=4397: cell1=1.805(topcost x4.60) cell2=151.621(topcost x15.47) cap2=1.011(topcost x1.04) cap3=1.223(topcost x1.94)
+  pair ratio t=2 k=3 plainpairs=3408: cell1=1.316(topcost x5.52) cell2=2.212(topcost x67.09) cap2=1.000(topcost x1.00) cap3=1.112(topcost x2.17)
+  pair ratio t=3 k=3 plainpairs=2631: cell1=1.803(topcost x4.60) cell2=125.286(topcost x15.47) cap2=1.010(topcost x1.04) cap3=1.226(topcost x1.94)

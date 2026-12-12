@@ -1,0 +1,18 @@
+base 22 range [234256,656395) f0=2 k=2 m=5 nlead=100 mid digits [2]
+[lead] units 100  n 422139  work 195998  E_nice 0.004007  E_proxy 16475.0  R_proxy 16465  ratio R/E 0.999
+   chi2/dof proxy 146.8/99   work-weighted CV of E_nice/work 0.115  of E_proxy/work 0.310  of R_proxy/work 0.306
+   share of odds in best 10/30/50 % of work:
+     nice  (model, ordered by model)   0.121 0.340 0.543
+     proxy (model, ordered by model)   0.129 0.318 0.497
+     proxy (REALIZED, ordered by model)0.120 0.307 0.488
+     proxy (REALIZED, ordered by nice-model)0.098 0.281 0.464
+   units with zero work: 15; share of raw n in them 0.150
+[mid] units 22  n 422139  work 195998  E_nice 0.004007  E_proxy 16475.0  R_proxy 16465  ratio R/E 0.999
+   chi2/dof proxy 59.0/21   work-weighted CV of E_nice/work 0.031  of E_proxy/work 0.053  of R_proxy/work 0.075
+   share of odds in best 10/30/50 % of work:
+     nice  (model, ordered by model)   0.105 0.310 0.513
+     proxy (model, ordered by model)   0.111 0.320 0.521
+     proxy (REALIZED, ordered by model)0.108 0.317 0.511
+     proxy (REALIZED, ordered by nice-model)0.107 0.310 0.505
+   units with zero work: 0; share of raw n in them 0.000
+nice found: []

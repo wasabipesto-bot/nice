@@ -1,0 +1,9 @@
+# b=10 e=2 s=1 j=0 range=[47,100) w=4 N=10000 subtrees=10
+# r lead | X nice E_e | T maxTranslate | k* kstruct | k*/X  nonzero_ghat
+     2   0 |    5  0    2 |       29.052    5 | - - |      nan 9991
+     3   0 |    5  0    4 |       23.422    5 | - - |      nan 9991
+     4   0 |    5  0    3 |       28.208    5 | - - |      nan 9991
+     7   0 |    6  0    3 |       28.268    5 | - - |      nan 9991
+     8   0 |    6  0    3 |       32.321    5 | - - |      nan 9991
+     9   0 |    6  1    4 |       26.874    6 | - - |      nan 9991
+# subtrees reported 6; with E_e empty 0; min T over all 23.422

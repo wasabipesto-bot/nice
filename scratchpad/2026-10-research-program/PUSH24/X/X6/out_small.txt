@@ -1,0 +1,48 @@
+b=10 L=2 field=[47,100) size=53 roots=[0, 3, 6, 8]
+  t=2 k=1 o=1 bot=6 | plain: top=1 pairs=1 | cell1: top=1 pairs=1 | cell2: top=1 pairs=1 | cap2: top=1 pairs=1 | cap3: top=1 pairs=1
+  t=1 k=2 o=1 bot=36 | plain: top=6 pairs=9 | cell1: top=21 pairs=4 | cell2: top=53 pairs=1 | cap2: top=6 pairs=9 | cap3: top=12 pairs=8
+  brute plain pairs t=1 k=2: 9 (expect 9), nice=[69]
+  t=2 k=2 o=2 bot=36 | plain: top=9 pairs=1 | cell1: top=9 pairs=1 | cell2: top=9 pairs=1 | cap2: top=9 pairs=1 | cap3: top=9 pairs=1
+  w=1.0000 best plain 8 (t=2,k=1) | cell1/plain=1.000 (t=2,k=1) | cell2/plain=1.000 (t=2,k=1) | cap2/plain=1.000 (t=2,k=1) | cap3/plain=1.000 (t=2,k=1)
+  w=0.0156 best plain 7 (t=2,k=1) | cell1/plain=1.000 (t=2,k=1) | cell2/plain=1.000 (t=2,k=1) | cap2/plain=1.000 (t=2,k=1) | cap3/plain=1.000 (t=2,k=1)
+  pair ratio t=2 k=1: cell1=1.000(top x1.00) cell2=1.000(top x1.00) cap2=1.000(top x1.00) cap3=1.000(top x1.00)
+  pair ratio t=1 k=2: cell1=2.250(top x3.50) cell2=9.000(top x8.83) cap2=1.000(top x1.00) cap3=1.125(top x2.00)
+  pair ratio t=2 k=2: cell1=1.000(top x1.00) cell2=1.000(top x1.00) cap2=1.000(top x1.00) cap3=1.000(top x1.00)
+b=12 L=3 field=[144,330) size=186 roots=[0, 10]
+  t=3 k=1 o=1 bot=6 | plain: top=0 pairs=0 | cell1: top=0 pairs=0 | cell2: top=0 pairs=0 | cap2: top=0 pairs=0 | cap3: top=0 pairs=0
+  t=2 k=2 o=1 bot=45 | plain: top=13 pairs=9 | cell1: top=86 pairs=4 | cell2: top=149 pairs=0 | cap2: top=13 pairs=9 | cap3: top=19 pairs=9
+  brute plain pairs t=2 k=2: 9 (expect 9), nice=[]
+  t=3 k=2 o=2 bot=45 | plain: top=7 pairs=0 | cell1: top=7 pairs=0 | cell2: top=7 pairs=0 | cap2: top=7 pairs=0 | cap3: top=7 pairs=0
+  t=1 k=3 o=1 bot=211 | plain: top=2 pairs=1 | cell1: top=14 pairs=1 | cell2: top=138 pairs=0 | cap2: top=2 pairs=1 | cap3: top=2 pairs=1
+  t=2 k=3 o=2 bot=211 | plain: top=13 pairs=1 | cell1: top=86 pairs=1 | cell2: top=134 pairs=0 | cap2: top=13 pairs=1 | cap3: top=19 pairs=1
+  w=1.0000 best plain 6 (t=3,k=1) | cell1/plain=1.000 (t=3,k=1) | cell2/plain=1.000 (t=3,k=1) | cap2/plain=1.000 (t=3,k=1) | cap3/plain=1.000 (t=3,k=1)
+  w=0.0156 best plain 6 (t=3,k=1) | cell1/plain=1.000 (t=3,k=1) | cell2/plain=1.000 (t=3,k=1) | cap2/plain=1.000 (t=3,k=1) | cap3/plain=1.000 (t=3,k=1)
+  pair ratio t=2 k=2: cell1=2.250(top x6.62) cell2=9.000(top x11.46) cap2=1.000(top x1.00) cap3=1.000(top x1.46)
+  pair ratio t=1 k=3: cell1=1.000(top x7.00) cell2=1.000(top x69.00) cap2=1.000(top x1.00) cap3=1.000(top x1.00)
+  pair ratio t=2 k=3: cell1=1.000(top x6.62) cell2=1.000(top x10.31) cap2=1.000(top x1.00) cap3=1.000(top x1.46)
+b=13 L=3 field=[398,610) size=212 roots=[5, 9]
+  t=3 k=1 o=1 bot=11 | plain: top=0 pairs=0 | cell1: top=0 pairs=0 | cell2: top=0 pairs=0 | cap2: top=0 pairs=0 | cap3: top=0 pairs=0
+  t=2 k=2 o=1 bot=95 | plain: top=17 pairs=16 | cell1: top=98 pairs=10 | cell2: top=212 pairs=0 | cap2: top=17 pairs=16 | cap3: top=21 pairs=16
+  brute plain pairs t=2 k=2: 16 (expect 16), nice=[]
+  t=3 k=2 o=2 bot=95 | plain: top=7 pairs=0 | cell1: top=7 pairs=0 | cell2: top=7 pairs=0 | cap2: top=7 pairs=0 | cap3: top=7 pairs=0
+  t=1 k=3 o=1 bot=512 | plain: top=2 pairs=5 | cell1: top=10 pairs=5 | cell2: top=108 pairs=4 | cap2: top=2 pairs=5 | cap3: top=2 pairs=5
+  t=2 k=3 o=2 bot=512 | plain: top=17 pairs=5 | cell1: top=98 pairs=4 | cell2: top=203 pairs=3 | cap2: top=17 pairs=5 | cap3: top=21 pairs=5
+  w=1.0000 best plain 11 (t=3,k=1) | cell1/plain=1.000 (t=3,k=1) | cell2/plain=1.000 (t=3,k=1) | cap2/plain=1.000 (t=3,k=1) | cap3/plain=1.000 (t=3,k=1)
+  w=0.0156 best plain 11 (t=3,k=1) | cell1/plain=1.000 (t=3,k=1) | cell2/plain=1.000 (t=3,k=1) | cap2/plain=1.000 (t=3,k=1) | cap3/plain=1.000 (t=3,k=1)
+  pair ratio t=2 k=2: cell1=1.600(top x5.76) cell2=16.000(top x12.47) cap2=1.000(top x1.00) cap3=1.000(top x1.24)
+  pair ratio t=1 k=3: cell1=1.000(top x5.00) cell2=1.250(top x54.00) cap2=1.000(top x1.00) cap3=1.000(top x1.00)
+  pair ratio t=2 k=3: cell1=1.250(top x5.76) cell2=1.667(top x11.94) cap2=1.000(top x1.00) cap3=1.000(top x1.24)
+b=14 L=3 field=[734,1139) size=405 roots=[0, 12]
+  t=3 k=1 o=1 bot=10 | plain: top=1 pairs=0 | cell1: top=1 pairs=0 | cell2: top=1 pairs=0 | cap2: top=1 pairs=0 | cap3: top=1 pairs=0
+  t=2 k=2 o=1 bot=97 | plain: top=27 pairs=32 | cell1: top=194 pairs=17 | cell2: top=347 pairs=2 | cap2: top=27 pairs=32 | cap3: top=41 pairs=29
+  brute plain pairs t=2 k=2: 32 (expect 32), nice=[]
+  t=3 k=2 o=2 bot=97 | plain: top=6 pairs=1 | cell1: top=6 pairs=1 | cell2: top=6 pairs=1 | cap2: top=6 pairs=1 | cap3: top=6 pairs=1
+  t=1 k=3 o=1 bot=628 | plain: top=3 pairs=12 | cell1: top=23 pairs=9 | cell2: top=268 pairs=6 | cap2: top=3 pairs=12 | cap3: top=5 pairs=10
+  t=2 k=3 o=2 bot=628 | plain: top=27 pairs=11 | cell1: top=194 pairs=6 | cell2: top=342 pairs=1 | cap2: top=27 pairs=11 | cap3: top=41 pairs=10
+  w=1.0000 best plain 11 (t=3,k=1) | cell1/plain=1.000 (t=3,k=1) | cell2/plain=1.000 (t=3,k=1) | cap2/plain=1.000 (t=3,k=1) | cap3/plain=1.000 (t=3,k=1)
+  w=0.0156 best plain 11 (t=3,k=1) | cell1/plain=1.000 (t=3,k=1) | cell2/plain=1.000 (t=3,k=1) | cap2/plain=1.000 (t=3,k=1) | cap3/plain=1.000 (t=3,k=1)
+  pair ratio t=2 k=2: cell1=1.882(top x7.19) cell2=16.000(top x12.85) cap2=1.000(top x1.00) cap3=1.103(top x1.52)
+  pair ratio t=3 k=2: cell1=1.000(top x1.00) cell2=1.000(top x1.00) cap2=1.000(top x1.00) cap3=1.000(top x1.00)
+  pair ratio t=1 k=3: cell1=1.333(top x7.67) cell2=2.000(top x89.33) cap2=1.000(top x1.00) cap3=1.200(top x1.67)
+  pair ratio t=2 k=3: cell1=1.833(top x7.19) cell2=11.000(top x12.67) cap2=1.000(top x1.00) cap3=1.100(top x1.52)
+b=15 L=3 field=[1369,3375) size=2006 roots=[]

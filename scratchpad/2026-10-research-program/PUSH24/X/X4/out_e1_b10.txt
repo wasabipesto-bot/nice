@@ -1,0 +1,13 @@
+# b=10 e=2 s=1 j=1 range=[47,100) w=4 N=10000 subtrees=53
+# r lead | X nice E_e | T maxTranslate | k* kstruct | k*/X  nonzero_ghat
+     9   6 |    1  1    1 |        1.000    1 | - - |      nan 1
+# subtrees reported 1; with E_e empty 0; min T over all 1.000
+# b=10 e=3 s=1 j=0 range=[47,100) w=6 N=1000000 subtrees=10
+# r lead | X nice E_e | T maxTranslate | k* kstruct | k*/X  nonzero_ghat
+     2   0 |    5  0    1 |      133.536    4 | - - |      nan 999991
+     3   0 |    5  0    2 |       95.899    4 | - - |      nan 999991
+     4   0 |    5  0    2 |      126.389    4 | - - |      nan 999991
+     7   0 |    6  0    1 |      117.462    5 | - - |      nan 999991
+     8   0 |    6  0    2 |      146.441    6 | - - |      nan 999991
+     9   0 |    6  1    2 |      104.206    4 | - - |      nan 999991
+# subtrees reported 6; with E_e empty 0; min T over all 95.899
