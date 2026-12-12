@@ -1,6 +1,6 @@
 # PUSH24/V2 — sketch: k-nice numbers by an explicit construction (conjecture 5)
 
-Written 2026-12-12 07:56–08:06 UTC, before any proof text or test of mine. Source of the idea: an outside model's
+Written 2026-12-12 07:43–07:55 UTC (session start to the write), before any proof text or test of mine. Source of the idea: an outside model's
 two answers (`P/ADVISOR/2026-12-12-conj5min.astra63-{1,2}.txt`) and the liaison's tests
 (`P/ADVISOR/2026-12-12-conj5min.md`). Everything below is a plan; nothing in it is a result.
 

@@ -118,7 +118,10 @@ L = m/5. A proof needs a cross-end collision, as Theorem M2 does for M = 2P.
   forces P | 3j³ ∓ z³. Its covering error is therefore only ≈ P^{−1/3}, not P^{−1/2}, and the box/plane inequalities
   of M2 would need P ≳ 10⁹. I did not carry this out.
 
-**Measured:** no end-passing G3–G3 pair exists above b = 42,970 in the enumeration to 60,000 (KILLTEST3).
+**Measured (KILLTEST3, every base with 3 ∥ m to 60,000):** 66 end-passing G3–G3 pairs, the largest at b = 57,262.
+- Their M: 49 have M = P, 15 have M = 2P, plus M = 44 and M = 256 (small bases).
+- All 66 lie in 𝓔₃, as Theorem M3 predicts (check3 M), including those below 33,334.
+- 10 words pass the digit sum; none is nice.
 
 ## 3. The family G4′ (g = 4 outside F(m))
 
@@ -129,16 +132,54 @@ L = m/5. A proof needs a cross-end collision, as Theorem M2 does for M = 2P.
 nice only if v₂(m) is odd and ≥ 3.
 *Proof.* All such digits are even (gcd(x², m) = 4 ⇒ 2 | x), so Lemma 5 of `PROOF.md` applies. ∎
 
-**Where family (ii) stops.** Lemmas P_τ, S_τ, E′_τ and W_τ hold for every G4′ digit [W]. What is missing is a wall
-table (the analogue of G3W) for each subfamily, together with its exceptional set:
-- τ/8 ∈ {±1, ±2} with P ≢ 0 (mod 4);
-- τ/8 = ±3, where r³ ≡ ±3 and the ring is ℤ[ω, ∛3] again;
-- τ/8 = ±4.
+**Lemma H (the rational-offset digits m/2 ± 2).** Let 8 | m, write M = m/4 = 2^f Q with Q odd, f ≥ 1, and let
+x = m/2 + 2σ with σ = ±1, so that r = M + σ.
+(a) x³ = Pm + 8σ with P = 2M² + 6σM + 6. So x ∈ G4′(m): P ≡ 2 (mod 4) for f = 1, and P ≢ 0 (mod 4) in general.
+(b) Digit n after the point of (x/m)² is M + 2σ + 4(n − 1), for 1 ≤ n < (3M − 2)/4.
+(c) The even S with Q | X̃(S) form one class mod 2M/2^f. Each is a wall with e₀ = 2^{f+1} and s = 2^{f+2}. If
+    3s′² ≤ 2M (s′ = s⌈16/s⌉), then J(x), K(x) − 6 ≤ M/2^f + 2^{f+1} + s′.
+(d) **(high m/2 + 2σ, low m − 2) is never nice** when f = 1 (v₂(m) = 3) and M ≥ 526.
 
-I have not derived these tables, so Theorem-M-type run bounds for G4′ are not proved here. The enumeration
-(KILLTEST3) shows that the surviving end-passing pairs are mostly mixed G4′–F pairs of the form (m/2 ± 2, m − 2) with
-m = 8P. These two are rational-offset digits with explicit square and cube digits. They are the natural next target
-for an exact (R1-style) collision lemma.
+*Proof.*
+(a) 8(M + σ)³ = 8M³ + 24σM² + 24M + 8σ = 4M(2M² + 6σM + 6) + 8σ.
+(b) (x/m)² = (1/2 + 2σ/m)² = M/m + 2σ/m + 4/m², since 1/4 = M/m. That equals
+    Σ_{n≥1} (M + 2σ + 4(n − 1)) b^{−n}. The tail after digit n is c/m + 4b/m² with c = M + 2σ + 4n; it is < 1 for
+    n < (3M − 2)/4, and the coefficients are < b there.
+(c) X̃ = 8σ(S − 1) + 4M² + 12σM + 12 = 4[2σS + 3 − 2σ + M(M + 3σ)].
+    - For S even the bracket is odd, so v₂(X̃) = 2.
+    - So 2m = 8M | e₀X̃ ⇔ 2^{f+1} | e₀ and Q | X̃, and 4m | sX̃ ⇔ 2^{f+2} | s and Q | X̃.
+    - Q | X̃ is one class of S mod Q (8σ is invertible mod Q). Its even members form one class mod 2Q = 2M/2^f.
+    - Then apply Lemma W_τ with |τ| = 8, where 4m/|τ| = 2M.
+(d) With f = 1, M ≡ 2 (mod 4), so the forced high square digit n = 1, namely M + 2σ, is ≡ 0 (mod 4).
+    - By XII Theorem A, the low square digits of m − 2 are 4k + 8 for 1 ≤ k ≤ v − 1. The value M + 2σ is among them
+      iff 1 ≤ (M + 2σ − 8)/4 ≤ v − 1, which holds if v ≥ (M + 2)/4.
+    - By (c) (s = 8, s′ = 16, valid for M ≥ 384), u ≤ K(x) ≤ M/2 + 26. So v = L − u ≥ (4M + 1)/5 − M/2 − 26
+      ≥ (M + 2)/4 for M ≥ 526.
+    - If u ≤ 3 the digit is not forced, but then v ≥ L − 3 > J(m − 2), which is impossible (Theorem M's bound).
+    - So the same value occurs as a forced high digit and as a low digit of n². ∎
+[H: (a), (b) by long division to 0.6M; the walls and their spacing; J and K against (c) (4,692 digits); the
+collision range on all 5,459 end-passing words (high m/2 − 2, low m − 2) with v₂(m) = 3.]
+
+**Proposition G4′-H.** In every base, no nice word has {a, c} = {m − 2, m/2 ± 2} in the orientation
+(a = m/2 ± 2, c = m − 2). The cases are:
+- v₂(m) even: Lemma 5.
+- v₂(m) = 3: Lemma H(d) for M ≥ 526; [C12] below.
+- v₂(m) ≥ 5: if s′ ≤ √(2M/3) (s = 2^{v₂(M)+2}, s′ = s⌈16/s⌉), Lemma H(c) bounds the run of m/2 ± 2 by
+  M/8 + 3s′/2 + 6. Theorem M's D = 2 walls (p odd for m − 2, v₂(M) ≥ 3) bound the run of m − 2 by M/4 + √M + 15.
+  For M ≥ 25,000 the sum is < L. **Otherwise not proved** (a thin set with 2^f ≳ √M).
+For the other orientation (a = m − 2 high, c = m/2 ± 2 low) the low square of m/2 ± 2 is 3M + 4k + 2σ + … ≥ 3M,
+disjoint from m − 2's high class-0 digits, and I have no collision. **Not proved.** Measured (recount after the check): end-passing pairs of
+that orientation exist only at small bases. With m/2 ± 2 ∈ G4′ there are 43 (9 with v₂(m) = 3), the largest at
+b = 1,253, and none from there to 30,000. `kt3.py` skips F–F pairs, so pairs where m/2 ± 2 ∈ F(m) are not in this
+count; the independent check found 75 in all. All lie inside [C12]'s range, and no proof uses this sentence. [v1 said
+"none to 30,000".]
+
+**Where family (ii) stops.** Lemmas P_τ, S_τ, E′_τ and W_τ hold for every G4′ digit [W]. A general wall table for
+G4′ is not derived. The measured surviving pairs (KILLTEST3) above b = 3,000 are all mixed pairs with F's m − 2:
+- (high m/2 − 2, low m − 2): closed by Lemma H;
+- pairs of m − 2 with τ = ±24 digits (4 | P) when v₂(m) = 3: **open**. Here r³ ≡ ±3, so the ring is again
+  ℤ[ω, ∛3], and neither a closed-form wall table nor a covering lemma is available;
+- a few pairs of m/2 − 2 with an ω-digit of F: open.
 
 ## 4. Mixed pairs
 
@@ -162,5 +203,6 @@ for an exact (R1-style) collision lemma.
 | Theorem M3 | G3–G3 nice ⇒ M ∈ 𝓔₃ (≈ M ∈ {P, 2P} plus a thin 2-power set) | **proved here** (given [C12]) |
 | G3 cross-end (M ∈ {P, 2P}) | — | **not proved**: the plane covering needs ℤ[ω, ∛3]; only a P^{−1/3} covering is available |
 | G4′-5 | G4′ ∪ F pairs need v₂(m) odd ≥ 3 | **proved here** (Lemma 5) |
-| G4′ wall tables | — | **not attempted** |
+| H (m/2 ± 2) | runs ≤ M/2^f + O(2^f); (high m/2 ± 2, low m − 2) collides for v₂(m) = 3, M ≥ 526 | **proved here** |
+| G4′ wall tables (general), τ = ±24 pairs with m − 2, (high m − 2, low m/2 ± 2) | — | **not attempted / open** |
 | mixed G3–F | — | **not proved** (sketch in §4) |

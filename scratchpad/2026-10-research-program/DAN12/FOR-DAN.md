@@ -819,10 +819,38 @@ base 100,000, Theorem M and the certificate: no error, no gap, two harmless slip
 (`PUSH24/XII2/CHECK2.md`). It classified 𝓔 by the lemma that kills each element (297,712 elements up to 10⁷, none
 uncovered), reproduced the certificate with independent code, re-checked the arithmetic of Lemma Ω and R6/R7 at
 every core prime in [12,500, 10⁷) (331,458 primes, 0 failures), and tested actual words at core bases (none nice,
-every predicted collision present). **What remains of conjecture 12:** the slow family with g = 3 and τ = ±9; the
+every predicted collision present). **What remained of conjecture 12 after Theorem M2:** the slow family with g = 3 and τ = ±9; the
 g = 4 digits outside F(m) (τ = ±24, ±32, and 4 ∤ P); then g = 9 (τ = ±27) and g = 8 (τ = ±64); and, for "every base",
 an effective form of the lemma that every long end comes from a named family (the one available is qualitative,
-with a threshold near m > 8.3·10⁸ at α = 0.1). No human has read it.
+with a threshold near m > 8.3·10⁸ at α = 0.1); the next paragraph narrows the first two. No human has read it.
+
+**Theorem M3 and the g = 4 digits outside F(m) (written proofs, checked once, 2026-12-12; not in Lean; they rely on
+the computation above for bases up to 100,000; they do not settle the conjecture).** From `PUSH24/XII2/PROOF3.md`
+§2–§3. "Let 3 ∥ m and M = m/3 (so 3 ∤ M). Then G3(m) = {x = 3r : 0 < r < M, 3r³ ≡ t (mod M), t = ±1}" (the slow
+digits with gcd(x², m) = 3 and x³ ≡ ±9 mod m). "**Theorem M3.** Let n = [a]^u [c]^v be nice with a ≠ c ∈ G3(m). Then
+b > 100,001 and M = m/3 lies in the explicit set 𝓔₃ of M ≥ 33,334 (3 ∤ M) for which none of the following holds
+(each of these gives K(a) + J(c) < L): 1. **Walls (W3).** For some odd prime d | M′, or d = 1 with f ≥ 2, the step
+s′ (from s = 2^{f+2}d) satisfies 9s′² ≤ 4M and 2R + 6 < (3M + 1)/5, where R is the W3 bound. 2. **Transverse.** Some
+prime D ∥ M′ satisfies T3(D, M); then 0.58M + 6 < (3M + 1)/5. 3. **Square factors.** Some prime D ≥ 37 has D² | M and
+2(8M/D + 1) + 6 < (3M + 1)/5." (M = 2^f·M′ with M′ odd.) In [33,334, 400,000) 𝓔₃ consists of the 46,347 values M = P
+and M = 2P with P prime and 102 others. For the g = 4 digits outside F(m) (G4′(m): gcd(x², m) = 4, x³ ≡ τ (mod m),
+τ ∈ {±8, ±16, ±24, ±32}, x ∉ F(m)): "**Proposition G4′-5 (every base).** Any two-run word with both digits in
+G4′(m) ∪ F(m), not both in F(m), is nice only if v₂(m) is odd and ≥ 3." Lemma H treats the digits m/2 ± 2 (8 | m,
+M = m/4 = 2^f·Q, Q odd): their cube is Pm ± 8 with P ≢ 0 (mod 4), their run lengths satisfy
+J(x), K(x) − 6 ≤ M/2^f + 2^{f+1} + s′ when 3s′² ≤ 2M (s′ = s⌈16/s⌉, s = 2^{f+2}), and the word with high digit m/2 ± 2
+and low digit m − 2 is never nice when v₂(m) = 3 and M ≥ 526. "**Proposition G4′-H.** In every base, no nice word
+has {a, c} = {m − 2, m/2 ± 2} in the orientation (a = m/2 ± 2, c = m − 2)": for v₂(m) even by the 2-adic lemma, for
+v₂(m) = 3 by Lemma H, and for v₂(m) ≥ 5 only when 3s′² ≤ 2M (otherwise not proved). An independent checker found all
+of it sound as written, with no error and no gap; one slip, in a measured sentence that no proof uses (end-passing
+words of the other orientation do occur, 75 pairs at bases 17–1,253,
+none from 1,254 to 9,000), was corrected in the check
+(`PUSH24/XII2/CHECK3.md`). It enumerated every base with 3 ∥ m up to 75,000 (81 end-passing G3 pairs, all in 𝓔₃; 54
+with M prime and 21 with M twice a prime; none nice) and the G4′ ∪ F pairs up to 9,000 (every digit-sum survivor
+with v₂(m) odd ≥ 3, none nice). **What remains of conjecture 12:** the G3 core M ∈ {P, 2P}, where Theorem M2's plane
+covering does not transfer (the slopes lie in ℤ[ω, ∛3] and only a covering of quality P^(−1/3) is available); for
+G4′, a general wall table, the partners of m − 2 with τ = ±24, the orientation (high m − 2, low m/2 ± 2), and the
+cases of G4′-H with v₂(m) ≥ 5 and 3s′² > 2M; the mixed pairs G3–F and G3–G4′; then g = 9 (τ = ±27) and g = 8
+(τ = ±64); and the effective form of the lemma that every long end comes from a named family. No human has read it.
 
 ## Conjecture 5: what is proved and where it stops (`PUSH24/V/PROOF.md`)
 
@@ -968,5 +996,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
 packages); a fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.3, C6.1, C6C.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.4, C6.1, C6C.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

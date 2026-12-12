@@ -1,0 +1,14 @@
+W (P_tau, S_tau, E'_tau): 860 psi values, 980 G3 table walls, 7272 G4' numerical walls (all tau in +-8..+-32)
+   part W: 2.0 s, failures so far 0
+R (Lemma W3): 922 G3 digits (bases 2000..24000 step 6), max run / bound = 0.981
+   part R: 7.0 s, failures so far 0
+T (Lemma T3): 401 bases with a T3 prime, 414 digits; longest distinct run in [-2M, 2M]/M = 0.091 (first 40 bases)
+   part T: 0.4 s, failures so far 0
+Q (Lemma Q3): 492 quadruples
+   part Q: 1.4 s, failures so far 0
+M (Theorem M3): M in [33334, 400000), 3 not | M: {'walls': 166548, 'T3': 31304, 'P or 2P': 46347, 'other': 102, 'Q3': 143}; KT3 G3-G3 end-passing pairs: 68, with M in E3 (closure conditions fail): 68
+   part M: 4.7 s, failures so far 0
+H (Lemma H): 4692 digit bounds checked, 5459 words (high m/2-2, low m-2) with the square collision in range
+   part H: 108.6 s, failures so far 0
+ALL PASS
+[shell: exit code of check3.py = 0]

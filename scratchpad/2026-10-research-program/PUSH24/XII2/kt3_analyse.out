@@ -1,0 +1,36 @@
+distinct end-passing pairs by type: {'G3-G3': 66, 'F-G4p': 488, 'G4p-G4p': 481, 'G4p-F': 487, 'G3-G4p': 4, 'F-G3': 4, 'G4p-G3': 8}
+largest base per type: {'G3-G3': 57262, 'F-G4p': 29397, 'G4p-G4p': 489, 'G4p-F': 28649, 'G3-G4p': 277, 'F-G3': 133, 'G4p-G3': 133}
+digit-sum survivors (words) by type: {'G3-G3': 10, 'F-G4p': 32, 'G4p-G4p': 22, 'G4p-F': 16, 'G3-G4p': 0, 'F-G3': 1, 'G4p-G3': 2}
+G4'/F digit-sum survivors violating Lemma 5: 0
+G3-G3 M shapes: {'G3 M=2P': 15, 'G3 M={2: 2, 11: 1}': 1, 'G3 M=P': 49, 'G3 M={2: 8}': 1}
+G4' digits in end-passing pairs (tau, P mod 4, offset from m/2, v2(m)): top 30
+   (-8, 2, 'm/2-2', 'v2=3') 182
+   (24, 0, 'other', 'v2=2') 116
+   (-16, 2, 'other', 'v2=2') 110
+   (-32, 2, 'other', 'v2=2') 109
+   (-24, 0, 'other', 'v2=2') 108
+   (-8, 2, 'other', 'v2=2') 106
+   (-32, 0, 'other', 'v2=2') 94
+   (16, 2, 'other', 'v2=2') 93
+   (8, 2, 'other', 'v2=2') 79
+   (32, 2, 'other', 'v2=2') 66
+   (-8, 2, 'm/2-2', 'v2=2') 58
+   (8, 2, 'm/2+2', 'v2=2') 58
+   (8, 1, 'other', 'v2=4') 57
+   (32, 0, 'other', 'v2=2') 56
+   (-8, 3, 'other', 'v2=4') 49
+   (-8, 1, 'other', 'v2=4') 48
+   (-24, 0, 'other', 'v2=3') 40
+   (8, 2, 'other', 'v2=4') 38
+   (-8, 2, 'other', 'v2=4') 37
+   (8, 2, 'm/2+2', 'v2=3') 36
+   (24, 0, 'other', 'v2=3') 36
+   (8, 2, 'other', 'v2=3') 34
+   (24, 2, 'other', 'v2=2') 34
+   (-8, 2, 'other', 'v2=3') 31
+   (8, 3, 'other', 'v2=4') 24
+   (-24, 2, 'other', 'v2=2') 22
+   (-8, 2, 'm/2-2', 'v2=4') 20
+   (16, 1, 'other', 'v2=3') 20
+   (32, 1, 'other', 'v2=3') 18
+   (32, 3, 'other', 'v2=3') 15

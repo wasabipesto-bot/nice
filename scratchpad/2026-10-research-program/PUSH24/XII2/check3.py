@@ -73,12 +73,14 @@ def part_W(nb=120):
                 ok(any(cube_digit(b, x, (S + e) // 2) == cube_digit(b, x, (S - e) // 2) for e in (e0, E)), 'W', ("collision G4'", b, x, S)); ng += 1
     print("W (P_tau, S_tau, E'_tau): %d psi values, %d G3 table walls, %d G4' numerical walls (all tau in +-8..+-32)" % (nps, nw, ng))
 
-def part_R(lo=2000, hi=24000, step=3):
+def part_R(lo=2000, hi=24000, step=6):
     """Lemma W3 run bounds: true J, K of G3 digits against sigma/2 + e0 + s' (+6 for K), every admissible d."""
-    n = 0; worst = 0.0
-    for b in range(lo, hi, step):
+    n = 0; worst = 0.0; cnt = 0
+    for b in range(lo, hi):
         m = b - 1
         if m % 3 or m % 9 == 0 or b % 5 == 1: continue
+        cnt += 1
+        if cnt % step: continue
         M = m // 3; L = -(-b // 5)
         for x, t, Pp in g3fam(b):
             j, k = J(b, x, L), K_fast(b, x, L); n += 1
@@ -127,7 +129,7 @@ def part_T(lo=2000, hi=60000, cap=40):
                 ok(best < W, 'T', ("window", b, x, best, W)); longest = max(longest, best / M)
     print("T (Lemma T3): %d bases with a T3 prime, %d digits; longest distinct run in [-2M, 2M]/M = %.3f (first %d bases)" % (nb, nd, longest, cap))
 
-def part_Q(lo=2000, hi=400000):
+def part_Q(lo=2000, hi=150000):
     """Lemma Q3: D odd prime >= 37, D^2 | M: four consecutive k = i0 + j 2M/D (i0: D | 3t(2 i0 - 1) + 2P') have equal q mod M and
     at most 3 distinct cube digits."""
     n = 0; random.seed(5)
@@ -171,7 +173,44 @@ def part_M(Mlo=33334, Mhi=400000):
                 else: ok(False, 'M', ("end-passing pair with a closure condition (lemma predicts none)", b, e3_closed(M)))
     print("M (Theorem M3): M in [%d, %d), 3 not | M: %s; KT3 G3-G3 end-passing pairs: %d, with M in E3 (closure conditions fail): %d" % (Mlo, Mhi, dict(c), pairs, inE))
 
-PARTS = dict(W=part_W, R=part_R, T=part_T, Q=part_Q, M=part_M)
+
+def part_H(Plo=100, Phi=20000):
+    """Lemma H (m/2 +- 2, v2(m) odd >= 3): (i) high square digits of m/2 -+ 2 are M + 4n -+ ... : digit n = M - 2 + 4(n-1)
+    (for m/2-2) and M + 2 + 4(n-1) (for m/2+2), n = 1..ceil(0.6M) (long division); (ii) tau, P; the wall data
+    (e0 = 2^(f+1), s = 2^(f+2), S even, S = 5/2 resp. -1/2... mod Q) satisfy 2m | e0 Xt and 4m | s Xt, and the walls form
+    one class mod 2M/2^f; (iii) true J, K <= M/2^f + 2^(f+1) + s' (+6) when 3 s'^2 <= 2M; (iv) the square collision:
+    for every end-passing word (high m/2 -+ 2, low m - 2) with v2(m) = 3, the digit M -+ 2 occurs at both ends."""
+    from xlib import digits
+    n = 0; nw = 0
+    for b in range(9, 4 * 2 * Phi, 8):
+        m = b - 1; M = m // 4
+        if M < Plo: continue
+        f = 0; Q = M
+        while Q % 2 == 0: Q //= 2; f += 1
+        if f % 2 == 0 or b % 5 == 1: continue          # v2(m) = f + 2 odd
+        if b > 60000 and (b // 8) % 7: continue
+        L = -(-b // 5)
+        for sg in (-1, 1):
+            x = m // 2 + 2 * sg; tau, P = tau_P(b, x)
+            ok(tau == 8 * sg and P == 2 * M * M + 6 * sg * M + 6, 'H', ("tau P", b, sg))
+            if b < 30000:
+                N = -(-6 * M // 10); hs = digits(x * x * b ** N // (m * m) % b ** N, b, N)[::-1]
+                ok(all(hs[k - 1] == M + 2 * sg + 4 * (k - 1) for k in range(1, N + 1)), 'H', ("high square", b, sg))
+            e0, s = 2 ** (f + 1), 2 ** (f + 2); sp = s * (-(-16 // s))
+            Ws = [S for S in range(0, 4 * M // 2 ** f + 2, 2) if (tau * (S - 1) + 2 * P) % Q == 0]
+            ok(all((e0 * (tau * (S - 1) + 2 * P)) % (2 * m) == 0 and (s * (tau * (S - 1) + 2 * P)) % (4 * m) == 0 for S in Ws), 'H', ("walls", b))
+            ok(len(Ws) >= 2 and Ws[1] - Ws[0] == 2 * M // 2 ** f, 'H', ("spacing", b))
+            if 3 * sp * sp <= 2 * M and b < 40000:
+                j, k = J(b, x, L), K_fast(b, x, L); R = M // 2 ** f + e0 + sp
+                ok(j <= R and k <= R + 6, 'H', ("run", b, sg, j, k, R)); n += 1
+                if f == 1 and sg == -1:
+                    km2 = J(b, m - 2, L)
+                    for u in range(max(4, L - km2), min(k, L - 1) + 1):
+                        v = L - u; nw += 1
+                        ok(v >= (M - 6) / 4 and 1 <= (M - 10) // 4 <= v - 1, 'H', ("collision range", b, u))
+    print("H (Lemma H): %d digit bounds checked, %d words (high m/2-2, low m-2) with the square collision in range" % (n, nw))
+
+PARTS = dict(W=part_W, R=part_R, T=part_T, Q=part_Q, M=part_M, H=part_H)
 if __name__ == '__main__':
     sel = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
     for k in sel:

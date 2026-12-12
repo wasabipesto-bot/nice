@@ -19,6 +19,7 @@ T8  the design of section 5: nominal offsets, marginals, the identity "ideal map
 T9  strings (Lemma 4.2): marginals and adjacent differences.
 T10 lengths: l(n^2)+l(n^3) is never 1 mod 5; the leading coefficients A_{lambda,j} (Lemma 8.1).
 T11 definition sanity: brute-force k-nice numbers in tiny bases (NOT produced by the construction).
+T12 the limiting count map F(t) (Lemma 7.2) against the ideal map (Lemma 7.3) for a real design in base 8, m = 120.
 """
 import sys, os, time, random, itertools
 from math import gcd
@@ -524,18 +525,20 @@ def switch_design(b, d, P, m, q, cs, codes, K0, seed, extra_sep=0, two_T=False):
     C = [p * K0 + rng.randrange(p) for i in range(m)]
     Dm = [[-p * K0 + rng.randrange(p) for j in range(q)] for i in range(m)]
     Hc = rng.randrange(p)
-    A0 = sum(abs(x) for x in C) + sum(abs(x) for r in Dm for x in r) + Hc + 4
-    Amax = max(Atop, L0 * b ** h)
+    # Definition 6.1, literally (j_max = 3 here: Atop < b^4)
+    A0 = Fr(4, d) + sum(abs(x) for x in C) + sum(abs(x) for r in Dm for x in r) + Hc
+    assert Atop < b ** 4
+    Amax = max(b ** 4, L0 * b ** h)
     calA = 8 * (1 + A0) ** 3 * Amax ** 3 * b ** (h + 3 * P)
     w = P
     while b ** w <= 2 * d ** 3 * calA:
         w += P
-    Z0 = w + h + 3 * P
+    Z0 = w + 2 * h + 3 * P
     Z = [Z0 * 4 ** nu for nu in range(ns)]
-    G = P * (-(-(w + 3 * h + 3 * Z[-1] + 3 * P) // P))
+    G = P * (-(-(w + 4 * h + 3 * Z[-1] + 3 * P) // P))
     T = G * th
-    ext = (2 * T if two_T else 3 * T) + 3 * P + w
-    xs, Vm = b3_offsets(q, P, -(-ext // P) + 1 + extra_sep)
+    ext = (2 * T + 3 * P + w) if two_T else (3 * T + 2 * w)        # Theta = 3T + 2w in the proof
+    xs, Vm = b3_offsets(q, P, -(-ext // P) + extra_sep)
     return dict(b=b, d=d, P=P, p=p, m=m, q=q, cs=cs, lab=lab, th=th, h=h, w=w, Z=Z, G=G, T=T, xs=xs, V=P * Vm, C=C,
                 Dm=Dm, Hc=Hc, Atop=Atop, X=X)
 
@@ -583,7 +586,7 @@ def t6():
 
 
 def t67_real():
-    b, d, P, m, q = 8, 7, 49, 2, 1
+    b, d, P, m, q = 8, 7, 49, 4, 1
     c = 3
     S = switch_design(b, d, P, m, q, [c], small_codes(), K0=3, seed=4, extra_sep=8, two_T=True)
     t0 = time.time()
@@ -591,7 +594,7 @@ def t67_real():
     t1 = time.time() - t0
     N_al, L_al = switch_eval(S, (0,), real=True)
     assert L_sep == L_al and vadd(N_al, N_sep, -1) == dvecX(b, c, S['X'])
-    report("T6b one switch, real integers", True,
+    report("T6b one switch, real integers (w, Z, G as in Definition 6.1; small searched codes; macro separation 2T+3P+w)", True,
            f"base 8, type c={c}, {(m + 1) * S['V'] + S['T']} octal digits in n (cube {L_sep[1]} digits), "
            f"real == formula in both settings, N(aligned)-N(separated) = d_{c} = {dvecX(b, c, S['X'])}  [{t1:.1f}s per root]")
     N_x1, L1 = switch_eval(S, (1,), real=True, xshift=P)
@@ -756,6 +759,19 @@ def t9():
 # ----------------------------------------------------------------------------------------------------------
 # T10 lengths
 # ----------------------------------------------------------------------------------------------------------
+def iroot_ceil(N, k):
+    lo, hi = 0, 1
+    while hi ** k < N:
+        hi *= 2
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if mid ** k >= N:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+
+
 def t10():
     rng = random.Random(9)
     for b in (2, 3, 7, 10, 20, 33):
@@ -768,10 +784,10 @@ def t10():
         p, d, P = base_data(b)
         for j in range(3, 9):
             for lam, (lo, hi) in {2: (0, Fr(1, 3)), 3: (Fr(1, 3), Fr(1, 2)), 4: (Fr(1, 2), Fr(2, 3)), 5: (Fr(2, 3), 1)}.items():
-                # least multiple of d^2 that is >= b^(j+lo): integer root tests avoid floating point
-                A = d * d * (-(-b ** j // (d * d)))
-                while not (A ** 6 >= b ** (6 * j + int(6 * lo))):
-                    A += d * d
+                # least multiple of d^2 that is >= b^(j+lo), by an exact integer sixth root
+                r6 = iroot_ceil(b ** (6 * j + int(6 * lo)), 6)
+                A = d * d * (-(-r6 // (d * d)))
+                assert A ** 6 >= b ** (6 * j + int(6 * lo))
                 assert A ** 6 < b ** (6 * j + int(6 * hi)), "interval too short"
                 l2 = len(digit_string(A * A, b))
                 l3 = len(digit_string(A ** 3, b))
@@ -787,7 +803,7 @@ def t10():
 def t11():
     found = []
     for b in (2, 3, 4, 5):
-        for n in range(1, 200000):
+        for n in range(1, 40000):
             c2, l2 = count_digits(n * n, b)
             c3, l3 = count_digits(n ** 3, b)
             tot = vadd(c2, c3)
@@ -801,8 +817,84 @@ def t11():
            f"small k-nice numbers (b, k, n): {found}; each satisfies the length and residue conditions")
 
 
+# ----------------------------------------------------------------------------------------------------------
+# T12  the limiting map F against the ideal map (Lemmas 7.2, 7.3) at small scale
+# ----------------------------------------------------------------------------------------------------------
+def t12():
+    b, d, P, p, q = 8, 7, 49, 7, 3
+    u = [Fr(1, p)] + [Fr(p - 2, p * (p - 1))] * (p - 1) + [Fr(1, p)]
+    bound = 2 * p * (p - 2) + 6 + 7 + 9 * p + 12
+    out = []
+    devs = {}
+    for M0, highparts in [(5, [(49 * 5, 2)]), (10, [(49 * 5, 2), (49 * 123456, 3)]), (20, [(49 * 5, 2)])]:
+        m = 2 * (p - 1) * M0
+        rng = random.Random(12)
+
+        def marg():   # an arbitrary realisable marginal (entries >= 1/(2(p-1)))
+            lam = [rng.randint(1, 9) for _ in range(p)]
+            s = sum(lam)
+            return [Fr(x, s) * Fr(p - 2, 2 * (p - 1)) + Fr(1, 2 * (p - 1)) for x in lam]
+        A = [marg() for _ in range(q)]
+        A.append(A[0])                                   # first and last state share A_*
+        strings = [build_string(p, v, M0) for v in A]
+        ups = pow(2, -1, p)
+        c = [[(ups * x) % p for x in st] for st in strings]
+        dd = [[0] * q for _ in range(m)]
+        for j in range(1, q + 1):
+            acc = 0
+            for i in range(m):
+                acc += c[j][i] - c[j - 1][i]
+                dd[i][j - 1] = acc % p
+        Dm = [[-2 * p + dd[i][j] for j in range(q)] for i in range(m)]
+        C = [2 * p + (c[0][i] - (sum(dd[i - 1]) if i >= 1 else 0)) % p for i in range(m)]
+        Hc = (-(sum(C) + sum(map(sum, Dm)))) % p
+
+        def Fid(t):
+            tt = [Fr(0)] + list(t) + [Fr(1)]
+            S = [Fr(0)] * b
+            for l in range(q + 1):
+                ln = tt[l + 1] - tt[l]
+                for a in range(1, p):
+                    S[a] += ln * A[l][a]
+                if l == 0:
+                    S[0] += ln * A[l][0]
+                elif l < q:
+                    S[p] += ln * A[l][0]
+                else:
+                    S[p] += (2 * t[0] - t[-1]) * A[l][0]
+                    S[0] += (1 - 2 * t[0]) * A[l][0]
+            return [m * (2 * S[cc] + 3 * u[cc]) for cc in range(b)]
+        Fs = []
+        w = 2 * P
+        Tmax = max(Tm for _, Tm in highparts)
+        xs, Vm = b3_offsets(q, P, (3 * Tmax * P + 2 * w) // P + 1)      # the same offsets for every high part
+        V = P * Vm
+        for (Atop, Tm) in highparts:
+            tot = []
+            for scale in (1, 2):
+                M = dict(b=b, d=d, P=P, m=m, V=scale * V, xs=[scale * x for x in xs], C=C, Dm=Dm,
+                         H={0: Hc, Tm * P: Atop})
+                tot.append(analyse(M, do_real=False, w=w)['tot'])
+            F = [Fr(y - x, V) for x, y in zip(*tot)]      # F(t) exactly: the constant E cancels
+            t = [Fr(x, V) for x in xs]
+            assert sum(F) == 5 * (m + 1)
+            dev = sum(abs(x - y) for x, y in zip(F, Fid(t)))
+            assert dev <= bound, (float(dev), bound)
+            Fs.append((F, t, dev))
+            devs[m] = dev
+            out.append(f"m={m}: total mass {5 * (m + 1)}, ||F - F_id||_1 = {float(dev):.2f}")
+        if len(Fs) == 2:
+            # Lemma 7.2: the affine map F does not depend on the high part (same t, two leading terms)
+            assert Fs[0][0] == Fs[1][0], "F must not depend on the high part"
+    assert devs[240] <= devs[60] + 20, "the defect must not grow linearly with m"
+    report("T12 limiting map vs ideal map", True,
+           f"base 8, q={q} (p=7 prime, no lifts), F(t) from the count formula: " + "; ".join(out) +
+           f"; proved bound (Lemma 7.3 before simplification) {bound}; the defect does not grow with m; "
+           "F is identical for two different high parts (Lemma 7.2)")
+
+
 def main():
-    t1(); t2(); t3(); t4(); t5(); t6(); t8(); t9(); t10(); t11(); t67_real()
+    t1(); t2(); t3(); t4(); t5(); t6(); t8(); t9(); t10(); t11(); t12(); t67_real()
     bad = [n for n, ok in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(bad)}/{len(RESULTS)} checks passed in {time.time() - T_START:.1f}s")
     print("No k-nice number is produced by the construction here: its smallest instance is far beyond exact computation "

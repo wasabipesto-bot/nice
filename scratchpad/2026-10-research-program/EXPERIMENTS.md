@@ -5,6 +5,30 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.4 Conjecture 12, round three: Theorem M3 for the family G3 (g = 3, τ = ±9) and the g = 4 digits outside F(m), proved in writing and checked once; conjecture 12 is not settled (2026-12-12 08:15–09:06 UTC; ivory; `PUSH24/XII2/PROOF3.md`)
+
+- **What** (`PUSH24/XII2/PROOF3.md` §1–§3; `check3.py` exit 0). Reflection walls for any τ (Lemmas P_τ, S_τ, E′_τ,
+  W_τ); for G3(m) = {x = 3r : 0 < r < M, 3r³ ≡ ±1 (mod M)}, 3 ∥ m, M = m/3: the wall table G3W, run bounds W3,
+  transverse walls T3, square factors Q3, and **Theorem M3**: a nice two-run word with both digits in G3 needs
+  b > 100,001 and M ∈ 𝓔₃, the explicit set of M ≥ 33,334 where none of W3, T3, Q3 applies (in [33,334, 400,000):
+  the 46,347 values P and 2P with P prime, and 102 others). For G4′ (gcd(x², m) = 4, x³ ≡ ±8, ±16, ±24, ±32, x ∉ F(m)):
+  **G4′-5**, a pair in G4′ ∪ F not inside F needs v₂(m) odd ≥ 3; **Lemma H** (the digits m/2 ± 2); **G4′-H**, no nice
+  word with high digit m/2 ± 2 and low digit m − 2, for v₂(m) even, for v₂(m) = 3 (M ≥ 526; C12 below), and for
+  v₂(m) ≥ 5 when 3s′² ≤ 2M. Kill test (`KILLTEST3.md`): every base with 3 ∥ m to 60,000 (66 end-passing G3 pairs,
+  all in 𝓔₃), G4′ and F to 30,000; no nice word.
+- **Check** (`PUSH24/XII2/CHECK3.md`, an independent agent, 08:55–09:06 UTC, code `check3b/`): **all sound as written,
+  no ERROR, no GAP; one SLIP in a measured sentence no proof uses** ("no end-passing word of the orientation (high
+  m − 2, low m/2 ± 2) to b = 30,000": there are 75 such pairs at bases 17–1,253, none from 1,254 to 9,000), corrected
+  in the check. Experiments: the run bounds against windows of distinct cube digits (worst ratio 0.9998, 0 failures);
+  every base with 3 ∥ m to 75,000 (81 end-passing G3 pairs, all in 𝓔₃: 54 with M prime, 21 with M = 2·prime, the
+  rest small; 0 nice); the 𝓔₃ census to 400,000 reproduced; G4′ ∪ F pairs to 9,000 (every digit-sum survivor with
+  v₂(m) odd ≥ 3; 0 nice); Lemma H(d) on 2,867 words. Not checked: T3's window statement directly, Q3 by experiment,
+  G3 beyond 75,000, G4′ beyond 9,000, the mixed G3–F sketch.
+- **Verdict.** Open: the G3 core M ∈ {P, 2P} (the plane covering of Theorem M2 does not transfer: the slopes lie in
+  ℤ[ω, ∛3], with only a P^(−1/3) covering); for G4′ a general wall table, the partners of m − 2 with τ = ±24, the other
+  orientation, G4′-H with v₂(m) ≥ 5 and 3s′² > 2M; the mixed pairs G3–F, G3–G4′; g = 9 and g = 8; the effective
+  long-end lemma. Not in Lean.
+
 ## C5.2 Conjecture 5: Theorems F, V and the reduction R proved in Lean 4 and audited; conjecture 5 is not proved (2026-12-12 05:40–08:02 UTC; eventeo; `PUSH24/V/knice/`)
 
 - **What** (in the audit's words, `PUSH24/V/knice/AUDIT.md` §3). Package `knice` (library `KNice5`, twelve modules,
