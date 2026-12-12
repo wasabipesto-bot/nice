@@ -1,0 +1,59 @@
+⚠ [18253/18327] Built NicenessConjectures.Basic (27s)
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18327] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18327] Built NicenessConjectures.Machine (28s)
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18327] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18327] Built WeylTop.Basic (31s)
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18327] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18327] Built Conj10.Binom (31s)
+warning: Conj10/Binom.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18327] Ran Conj10.Binom:irArts
+warning: Conj10/Binom.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18327] Built WeylTop.Expo (32s)
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18327] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18263/18327] Built NicenessConjectures.Statements (9.0s)
+✔ [18265/18327] Built DigitSumCore.Exponents (9.3s)
+✔ [18267/18327] Built WeylTop.VanDerCorput (10s)
+✔ [18269/18327] Built DigitSumCore.Basic (11s)
+✔ [18271/18327] Built NicenessConjectures.Lemmas (10s)
+✔ [18273/18327] Built DigitSumCore.Dist (11s)
+✔ [18275/18327] Built Conj10.Basic (11s)
+✔ [18277/18327] Built DigitSumCore.Fourier (12s)
+✔ [18279/18327] Built DigitSumCore.Residue (15s)
+✔ [18281/18327] Built WeylTop.Vinogradov (34s)
+✔ [18283/18327] Built DigitSumCore.Smooth (30s)
+✔ [18285/18327] Built Conj10.Bridge (31s)
+✔ [18287/18327] Built DigitSumCore.Arc (37s)
+✔ [18289/18327] Built DigitSumCore.Phi (53s)
+✔ [18291/18327] Built DigitSumCore.Uniform (9.7s)
+✔ [18293/18327] Built WeylTop.Main (54s)
+✔ [18295/18327] Built DigitSumCore.Envelope (13s)
+✔ [18297/18327] Built WeylTop (6.7s)
+✔ [18299/18327] Built DigitSumCore.Transfer (10s)
+✔ [18301/18327] Built Conj10.Local (9.6s)
+✔ [18303/18327] Built Conj10.Weyl2 (9.7s)
+✔ [18305/18327] Built DigitSumCore.Model (31s)
+✔ [18307/18327] Built Conj10.Expand (6.3s)
+✔ [18309/18327] Built Conj10.Invert (6.8s)
+✔ [18311/18327] Built DigitSumCore.Compare (13s)
+✔ [18313/18327] Built Conj10.Transfer (9.9s)
+✔ [18315/18327] Built Conj10.Compare (10s)
+✔ [18317/18327] Built DigitSumCore.Generic (16s)
+✔ [18319/18327] Built DigitSumCrude.Params (32s)
+⚠ [18321/18327] Built Conj10.Params (6.6s)
+warning: Conj10/Params.lean:88:60: exponent 1227 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Conj10/Params.lean:142:20: exponent 1013 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Conj10/Params.lean:160:20: exponent 1396 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18323/18327] Built Conj10.Main (7.9s)
+warning: Conj10/Main.lean:159:53: exponent 80000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+✔ [18325/18327] Built Conj10 (4.6s)
+Build completed successfully (18327 jobs).
+EXIT 0
+Sat Dec 12 12:18:58 AM UTC 2026

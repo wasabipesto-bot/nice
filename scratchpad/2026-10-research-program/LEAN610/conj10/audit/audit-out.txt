@@ -1,0 +1,74 @@
+Sat Dec 12 12:20:04 AM UTC 2026
+'Conj10.conj10_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj10.main10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conj10.conj10_holds : Niceness.conj10
+Conj10.conj10_holds : Niceness.conj10
+type expr: Lean.Expr.const `Niceness.conj10 []  isConst Niceness.conj10: true
+def Niceness.conj10 : Prop :=
+∃ c,
+  0 < c ∧
+    ∃ B,
+      ∀ b ∈ Niceness.powTwoFamily,
+        B ≤ b → c * ↑(Niceness.A b).card / √↑b ≤ ↑{n ∈ Niceness.A b | Niceness.lowHalfCount b n = b / 2}.card
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+@[reducible] def Niceness.A : ℕ → Finset ℕ :=
+fun b => Niceness.sieveRoots b 2 3
+@[reducible] def Niceness.I : ℕ → Finset ℕ :=
+fun b => Niceness.lengthRoots b 2 3
+def Niceness.sieveRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ => Finset.filter (Niceness.DigitSumOK b e₁ e₂) (Niceness.lengthRoots b e₁ e₂)
+def Niceness.lengthRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ =>
+  {n ∈ Finset.range (b ^ Niceness.rootBound b e₁ e₂) | Niceness.len b (n ^ e₁) + Niceness.len b (n ^ e₂) = b}
+def Niceness.rootBound : ℕ → ℕ → ℕ → ℕ :=
+fun b e₁ e₂ => (b - 2) / (e₁ + e₂) + 1
+def Niceness.DigitSumOK : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b e₁ e₂ n => n ^ e₁ + n ^ e₂ ≡ b * (b - 1) / 2 [MOD b - 1]
+def Niceness.lowHalfCount : ℕ → ℕ → ℕ :=
+fun b n => List.countP (fun d => decide (d < b / 2)) (Niceness.word b 2 3 n)
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+Niceness.conj10 : NicenessConjectures.Statements
+Niceness.powTwoFamily : NicenessConjectures.Basic
+Niceness.A : NicenessConjectures.Basic
+Niceness.I : NicenessConjectures.Basic
+Niceness.sieveRoots : NicenessConjectures.Basic
+Niceness.lengthRoots : NicenessConjectures.Basic
+Niceness.rootBound : NicenessConjectures.Basic
+Niceness.DigitSumOK : NicenessConjectures.Basic
+Niceness.lowHalfCount : NicenessConjectures.Statements
+Niceness.word : NicenessConjectures.Basic
+Niceness.len : NicenessConjectures.Basic
+Conj10.conj10_holds : Conj10.Main
+Conj10.main10 : Conj10.Main
+Niceness.* constants: 227, declared outside NicenessConjectures.*: 0
+names containing `.Niceness.` inside another namespace: 0
+[16, 17, 18, 19, 20, 21, 22]
+[20, 21]
+[21]
+2
+@Conj10.main10 : ∀ {b k w₂ w₃ N₁ M : ℕ},
+  80000 ≤ k →
+    b = 2 ^ k →
+      Conj10.Setup b w₂ w₃ N₁ M →
+        ↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card / (8 * √↑b) ≤
+          ↑{t ∈ Finset.range M | Conj10.Cong b N₁ t ∧ Conj10.Scnt b w₂ w₃ N₁ t = b / 2}.card
+@Conj10.I_structure : ∀ {b : ℕ},
+  64 ≤ b →
+    b % 5 ≠ 1 →
+      ∃ N₁ M,
+        Conj10.Setup b ((2 * b + 3) / 5) (b - (2 * b + 3) / 5) N₁ M ∧
+          (∀ (n : ℕ), n ∈ Niceness.I b ↔ N₁ ≤ n ∧ n < N₁ + M) ∧
+            ∀ t < M,
+              Niceness.len b ((N₁ + t) ^ 2) = (2 * b + 3) / 5 ∧ Niceness.len b ((N₁ + t) ^ 3) = b - (2 * b + 3) / 5
+@Conj10.card_cong_lower : ∀ {b w₂ w₃ N₁ M : ℕ},
+  64 ≤ b → Conj10.Setup b w₂ w₃ N₁ M → ↑M ≤ 2 * ↑b * ↑(Finset.filter (Conj10.Cong b N₁) (Finset.range M)).card
+@Conj10.lowHalfCount_eq : ∀ {b n w₂ w₃ : ℕ},
+  2 ≤ b →
+    Niceness.len b (n ^ 2) = w₂ →
+      Niceness.len b (n ^ 3) = w₃ → Niceness.lowHalfCount b n = Conj10.lowc b w₂ (n ^ 2) + Conj10.lowc b w₃ (n ^ 3)
+@Conj10.digitSumOK_iff : ∀ {b n : ℕ}, 2 ≤ b → 2 ∣ b → (Niceness.DigitSumOK b 2 3 n ↔ b - 1 ∣ n ^ 2 + n ^ 3)
+exit 0

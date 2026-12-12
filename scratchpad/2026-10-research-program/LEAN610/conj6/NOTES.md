@@ -1,0 +1,235 @@
+# `conj6`: hand-over notes (LEAN610, conjecture 6)
+
+Integration repository `eventeo:~/research/leanc/conj6/` (library `Conj6`, namespace `Conj6`; local git, branch
+`master`, no remote, `pull.rebase false`). Mirror of the sources (everything except `.lake`, `.git`): this directory.
+This file lives on ivory only. Design: `LEAN610/BLUEPRINT-6.md` (the authority), checked by
+`LEAN610/BLUEPRINT-6-CHECK.md`; brief: `LEAN610/BRIEF-T.md` + `LEANC/BRIEF-C.md`.
+
+## State
+
+- **S0-6 done** 2026-12-12 00:19 UTC (runner S0-6, commit `15a25c3`, identity `LEAN610 runner S0-6
+  <noreply@anthropic.com>`, the e-mail of `digitsum-crude`'s commits and the name pattern of `conj10`).
+  `nice -n 10 lake build` exits 0 (log `logs/s0-full1.log`, 2 min from the warm cache): 43
+  `declaration uses 'sorry'` warnings and Mathlib's module-system notices, nothing else. No file of Mathlib is
+  compiled (no `Built` line outside `Conj6`/`NicenessConjectures`; nothing under `weyl-top/.lake` or
+  `digitsum-crude/.lake/build` written, checked with `find -newer`).
+- 21 definitions, 66 theorems: **23 proved, 43 `sorry`**. Every definition and every statement of BLUEPRINT-6 §5 is
+  present; the texts were compared mechanically (whitespace-normalised, comments dropped) with the blueprint's
+  `lean` blocks: identical, except `es_stage2`, `es_stage3`, `es_chain`, whose blueprint text abbreviates the
+  hypothesis `hS` as `…same…` (written out as in `es_stage1`, as in `scratch-6/Scratch6/Defs*.lean`).
+- `theorem conj6_holds : Niceness.conj6 := conj6_of_T6 T6_holds` is in `Conj6/Main.lean`, stated against his
+  imported definition (never restated); `conj6_of_T6` (`Bridge`) is proved; `T6_holds : T6` is the one `sorry`
+  of the main theorem, to be proved at S7.
+- `Check.lean` (`lake env lean Check.lean`, log `logs/s0-check.log`): `conj6_holds`, `T6_holds` and the 14 main
+  intermediate theorems show `sorryAx` besides `propext`, `Classical.choice`, `Quot.sound`; `conj6_of_T6` and
+  the 16 lemmas proved at S0 show only the standard axioms (`bonferroni4`: `propext`, `Quot.sound`).
+- Packages directory: see Layout. Free disk on eventeo `/`: 24 GB after the build (31 GB before: another agent's
+  `lake exe cache get` in `audit-a10` was running at the same time; nothing of this package is large).
+
+## Layout
+
+```
+lakefile.toml        BLUEPRINT-6 §3.1 (scratch-6's, names changed to conj6 / Conj6); requires mathlib v4.36.0,
+                     niceness-conjectures @ 7eb2feab… (subDir conjectures/lean), WeylTop ../weyl-top,
+                     digitsumCrude ../digitsum-crude
+lake-manifest.json   scratch-6's, only the package name changed ("conj6", line 146)
+lean-toolchain       leanprover/lean4:v4.36.0
+Conj6.lean           imports the thirteen modules
+Conj6/Bridge.lean    T6, len_eq, digit_mem_digits, mem_I, card_le_distinctLetters, theta_ok, conj6_of_T6
+                                                     ← Mathlib, NicenessConjectures.Statements
+Conj6/Params.lean    ell lam kap LL ss TT good P2 P3; big_ell big_b params_ok good_spec numerics   ← Mathlib
+Conj6/Lead.lean      lead_ok (D1)                                    ← Params (for LL)
+Conj6/Digits.lean    digit_mod digit_pow_congr digit_step root_mod   ← DigitSumCore.Basic
+Conj6/LinCong.lean   card_lin_cong_le int_gcd_mul_le gcd_pow_le_of_not_dvd card_prefix (D4.6) ← Mathlib
+Conj6/Greedy.lean    greedy_step exists_completion (D4.10)           ← Digits, LinCong
+Conj6/Fourier.lean   cen dcoef wt Freq Wt phase; F0–F8 (D3)          ← DigitSumCore.{Fourier,Dist}
+Conj6/ExpSum.lean    sum_classes exists_class int_of_dist_lt weyl3_eq weyl2_eq inv3 inv2
+                     es_stage1..3 es_chain (D2)                      ← WeylTop, DigitSumCore.Dist
+Conj6/Phase.lean     EE lvl numE Res; phase_poly numE_spec lvl_ge EE_denom es_res_J2 es_res_J3 es_res
+                     (D4.1–D4.4)                                     ← Fourier, ExpSum, Params (for kap)
+Conj6/Resonance.lean resW; numE_not_dvd Res_congr card_res_le sum_resW_le exists_prefix (D4.5–D4.8)
+                                                                     ← Phase, LinCong
+Conj6/Equi.lean      joint_count (D4.9)                              ← Resonance
+Conj6/Bonferroni.lean bonferroni4 sum_choose_count bonferroni_count  ← Mathlib
+Conj6/Main.lean      root_spec count_ge T6_holds conj6_holds         ← Bridge Lead Greedy Equi Bonferroni Params
+Check.lean           #print axioms (package root, not part of the library)
+logs/                build logs (git-ignored on eventeo; mirrored here)
+```
+
+`.lake/packages` on eventeo is a real directory: symbolic links with absolute targets
+`/home/claude/research/leanc/digitsum-crude/.lake/packages/{aesop,batteries,Cli,importGraph,LeanSearchClient,mathlib,plausible,proofwidgets,Qq}`
+(each checked to resolve), plus `niceness-conjectures`, a `cp -a` copy of scratch-6's clone (HEAD
+`7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`, `git status --short` empty before and after the builds). Nothing was
+downloaded; no `lake update`, no `lake exe cache get`. `scratch-6` was not modified.
+
+Module headers: `set_option linter.unusedVariables false`, `open Finset` (plus `WeylTop` where it is imported),
+`namespace Conj6`. Theorems with `2 ^ 80`, `2 ^ 68`, … in ℝ (`es_stage1..3`, `es_chain`) carry
+`set_option linter.constructorNameAsVariable false in` and `set_option maxRecDepth 20000 in` before the
+docstring (blueprint §5 conventions, Appendix A); `inv3`, `inv2` only the first (as compiled in scratch-6).
+The constants are literal (no `CC`/`QQ` definitions). `card_res_le`, `resW`, `sum_resW_le` are under
+`open Classical in`, as designed (risk 5).
+
+**Build one module:** `cd ~/research/leanc/t6-<milestone> && export PATH=$HOME/.elan/bin:$PATH &&
+nice -n 10 lake build Conj6.<Module>` (e.g. `Conj6.Phase`: 37 s in the test clone, from the warm cache).
+
+**Make a runner's clone** (lower case, e.g. `t6-s1`):
+```
+cd ~/research/leanc && git clone -q conj6 t6-<milestone> && mkdir -p t6-<milestone>/.lake && \
+  ln -s ../../conj6/.lake/packages t6-<milestone>/.lake/packages
+```
+Tested with the clone `t6-test` (left in place): `lake build Conj6.Phase` exit 0 (log `t6-test/logs/test-phase.log`).
+Hand-in as in `BRIEF-T.md` (pull `../conj6` into the clone, rebuild your modules, then under
+`flock ~/research/leanc/integration.lock` pull the clone into `conj6` and run the full `nice -n 10 lake build`).
+Clone names `t6-…` do not collide with `conj10`'s `t10-…`.
+
+## Statements
+
+Status: **proved** = no `sorry` of its own (S0 copied it from scratch-6 or it is a one-liner); "(via X)" = its
+proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
+
+| module | name | kind | design § | status | milestone |
+|---|---|---|---|---|---|
+| Bridge | `T6` | def | §1.2 | def | (S0) |
+| Bridge | `len_eq` | thm | §1.2 | proved | (S0) |
+| Bridge | `digit_mem_digits` | thm | §1.2 | proved | (S0) |
+| Bridge | `mem_I` | thm | §1.2 | proved | (S0) |
+| Bridge | `card_le_distinctLetters` | thm | §1.2 | proved | (S0) |
+| Bridge | `theta_ok` | thm | §1.2 | proved | (S0) |
+| Bridge | `conj6_of_T6` | thm | §1.2 | proved | (S0) |
+| Params | `ell`, `lam`, `kap`, `LL`, `ss`, `TT`, `good`, `P2`, `P3` | 9 defs | §5.11 | def | S6 |
+| Params | `big_ell` | thm | §5.11 | proved | S6 |
+| Params | `big_b` | thm | §5.11 | proved | S6 |
+| Params | `params_ok` | thm | §5.11 | sorry | S6 |
+| Params | `good_spec` | thm | §5.11 (named, not stated) | sorry | S6 |
+| Params | `numerics` | thm | §5.11 | proved | S6 |
+| Lead | `lead_ok` | thm | §5.1 | sorry | S6 |
+| Digits | `digit_mod` | thm | §5.2 | sorry | S4 |
+| Digits | `digit_pow_congr` | thm | §5.2 | sorry | S4 |
+| Digits | `digit_step` | thm | §5.2 | sorry | S4 |
+| Digits | `root_mod` | thm | §5.2 | sorry | S4 |
+| LinCong | `card_lin_cong_le` | thm | §5.3 | sorry | S4 |
+| LinCong | `int_gcd_mul_le` | thm | §5.3 | sorry | S4 |
+| LinCong | `gcd_pow_le_of_not_dvd` | thm | §5.3 | sorry | S4 |
+| LinCong | `card_prefix` | thm | §5.3 | sorry | S4 |
+| Greedy | `greedy_step` | thm | §5.4 | sorry | S4 |
+| Greedy | `exists_completion` | thm | §5.4 | sorry | S4 |
+| Fourier | `cen`, `dcoef`, `wt`, `Freq`, `Wt`, `phase` | 6 defs | §5.5 | def | S2 |
+| Fourier | `cen_eq_image` | thm | helper (scratch `Try1`) | proved | S2 |
+| Fourier | `abs_le_of_mem_cen` | thm | §5.5 | proved | S2 |
+| Fourier | `sum_ee_cen` (F0) | thm | §5.5 | proved | S2 |
+| Fourier | `digit_expand` (F1) | thm | §5.5 | sorry | S2 |
+| Fourier | `dcoef_zero` (F2) | thm | §5.5 | sorry | S2 |
+| Fourier | `norm_dcoef_le` (F2) | thm | §5.5 | sorry | S2 |
+| Fourier | `wt_nonneg` | thm | §5.5 | proved (one line, S0) | S2 |
+| Fourier | `wt_le_inv` (F3) | thm | §5.5 | sorry | S2 |
+| Fourier | `wt_le_abs` (F4) | thm | §5.5 | sorry | S2 |
+| Fourier | `wt_eq_zero_of_dvd` (F5) | thm | §5.5 | sorry | S2 |
+| Fourier | `sum_wt_le` (F6) | thm | §5.5 | sorry | S2 |
+| Fourier | `joint_expand` (F7) | thm | §5.5 | sorry | S2 |
+| Fourier | `sum_Wt_le` (F8) | thm | §5.5 | sorry | S2 |
+| ExpSum | `sum_classes` | thm | §5.6 | sorry | S1 |
+| ExpSum | `exists_class` | thm | §5.6 | sorry | S1 |
+| ExpSum | `int_of_dist_lt` | thm | §5.6 | proved | S1 |
+| ExpSum | `weyl3_eq`, `weyl2_eq` | thm | §5.6 | proved | S1 |
+| ExpSum | `inv3`, `inv2` | thm | §5.6 | proved | S1 |
+| ExpSum | `es_stage1` | thm | §5.6 | proved | S1 |
+| ExpSum | `es_stage2` | thm | §5.6 | sorry | S1 |
+| ExpSum | `es_stage3` | thm | §5.6 | sorry | S1 |
+| ExpSum | `es_chain` | thm | §5.6 | sorry | S1 |
+| Phase | `EE`, `lvl`, `numE`, `Res` | 4 defs | §5.7 | def | S3 |
+| Phase | `phase_poly` (D4.1) | thm | §5.7 | sorry | S3 |
+| Phase | `numE_spec` (D4.2) | thm | §5.7 | sorry | S3 |
+| Phase | `lvl_ge` (D4.2) | thm | §5.7 | sorry | S3 |
+| Phase | `EE_denom` | thm | §5.7 | sorry | S3 |
+| Phase | `es_res_J2` | thm | CHECK J2 (new) | proved (one line) | S3 |
+| Phase | `es_res_J3` | thm | CHECK J3 (new) | proved (one line, via `lvl_ge`) | S3 |
+| Phase | `es_res` (D4.4) | thm | §5.7 | sorry | S3 |
+| Resonance | `resW` | def | §5.8 | def | S5 |
+| Resonance | `numE_not_dvd` (D4.5) | thm | §5.8 | sorry | S5 |
+| Resonance | `Res_congr` (D4.3) | thm | §5.8 | sorry | S5 |
+| Resonance | `card_res_le` (D4.7) | thm | §5.8 | sorry | S5 |
+| Resonance | `sum_resW_le` | thm | §5.8 | sorry | S5 |
+| Resonance | `exists_prefix` (D4.8) | thm | §5.8 | sorry | S5 |
+| Equi | `joint_count` (D4.9) | thm | §5.9 | sorry | S5 |
+| Bonferroni | `bonferroni4` | thm | §5.10 | proved | S6 |
+| Bonferroni | `sum_choose_count` | thm | §5.10 | sorry | S6 |
+| Bonferroni | `bonferroni_count` | thm | §5.10 | sorry | S6 |
+| Main | `root_spec` | thm | §3.2 named, §5.12 step 4 (statement S0's) | sorry | S7 |
+| Main | `count_ge` | thm | §3.2 named, §5.12 step 6 (statement S0's) | sorry | S7 |
+| Main | `T6_holds` | thm | §1.2, §5.12 | sorry | S7 |
+| Main | `conj6_holds` | thm | §1.2, §5.12 | proved (via `T6_holds`) | S7 |
+
+Per module (defs / proved / `sorry`): Bridge 1/6/0, Params 9/3/2, Lead 0/0/1, Digits 0/0/4, LinCong 0/0/4,
+Greedy 0/0/2, Fourier 6/4/9, ExpSum 0/6/5, Phase 4/2/5, Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
+Main 0/1/3. Total 21 / 23 / 43.
+
+## Deviations
+
+From BLUEPRINT-6-CHECK (`LEAN610/BLUEPRINT-6-CHECK.md`, "Findings" and "What the formalisers must be told"):
+
+1. **J2 and J3 inside `es_res`.** Neither had to become a hypothesis: `es_res` already carries
+   `hT : s + lam + kap ≤ T` (J2 is `omega` from it) and `hlo`, from which `lvl_ge` (the conclusion of D4.2)
+   gives J3. They are stated next to `es_res` in `Phase` as `es_res_J2 (hT) : s + kap + 1 ≤ 2 * T ∧ kap + 1 ≤ 3 * T`
+   (2T − κ − 1 ≥ s, and the exponents of M₂, M₃ honest; proved, `unfold kap; omega`) and
+   `es_res_J3 (pos) (h0 : fq ≠ 0) (hlo) : lam + 1 ≤ lvl pos fq - s` (μ − s ≥ λ + 1; proved from `lvl_ge` by
+   `omega`). The statement of `es_res` is the design's, unchanged. The runner of S3 uses them in the proof.
+2. **λ ≤ L − 1 (J4) in `good_spec`.** `good_spec` (named in §5.11 but not stated there) has as its first
+   conjunct `lam b ≤ LL b - 1`; `root_spec` (Main) takes `hlL : lam ≤ L - 1` and gives
+   `(c₀ * b ^ (L - 1) + a) % b ^ lam = a % b ^ lam`, which `Res_congr` needs in Main step 5.
+3. **Prefix condition and injectivity kept exactly as designed.** `greedy_step`/`exists_completion`
+   (`h1 : a % b = b - 1`), `exists_prefix` (conclusion `a' % b = b - 1`), and `hinj : Function.Injective pos`
+   in `numE_not_dvd`, `card_res_le`, `sum_resW_le` are the design's text; module docstrings of `Greedy` and
+   `Resonance` record why (the check's counterexample without injectivity: b = 6, pos = ((2,1),(2,1)),
+   fq = (−17, −13)). The harmless slips S1 (`6·b^759` vs `6·b^758`) and S2 (`16 ≤ b` unused) change no statement.
+
+Places where the compiled text differs in form from the design (none in meaning):
+
+4. `Bridge.lean` is scratch-6's file with the proofs unchanged, but `T6_holds` and `conj6_holds` moved to `Main`
+   (as §3.2/§5.12 and the brief place them; §1.2 lists them in the bridge block), and the unused imports
+   `WeylTop`, `DigitSumCore` dropped (§3.3: Bridge imports only his `Statements`).
+5. Imports beyond §3.3's graph: `Lead` imports `Params` (for `LL`; §5.1 allows this) and `Phase` imports `Params`
+   (for `kap`, used in `Res` and `es_res`; §3.3 does not show this edge). `Params` imports only Mathlib, so the
+   parallelism of §3.3 is unchanged.
+6. `good_spec`, `root_spec`, `count_ge`: named (§3.2, §5.11 last paragraph, §5.12 steps 4 and 6) but not stated
+   by the design; the statements are S0's, written from those steps (each checked on paper to be true under its
+   hypotheses). `good_spec` also gives `p.1 = 2 → p.2 ∈ P2 b`, `p.1 = 3 → p.2 ∈ P3 b`, and
+   `∀ i ∈ P2 b, i < 2 * LL b - 1`, `∀ i ∈ P3 b, i < 3 * LL b - 2` (positions below the lengths, with
+   `lead_ok`'s `2 * LL b - 1 ≤ ℓ₂`, `3 * LL b - 2 ≤ ℓ₃`). `count_ge` writes the root as
+   `c₀ * b ^ (LL b - 1) + a + x * b ^ ss b` (syntactically `n₀ + x * b ^ s` of `joint_count`) and the
+   controlled set `S` out in full (no new definition). The S7 runner may restate them if the proof of `T6_holds`
+   wants another form (they are internal to `Main`).
+7. `es_stage2`, `es_stage3`, `es_chain`: the hypothesis `hS` written out (the design writes `…same…`);
+   `es_stage2`'s conclusion is broken over two lines. Both options (`constructorNameAsVariable`, `maxRecDepth`)
+   precede all four `es_stage*`/`es_chain` docstrings.
+8. Helper `cen_eq_image` (proved in scratch `Try1`) kept in `Fourier` (not in §5's list). `wt_nonneg` proved at S0
+   (`unfold wt; positivity`).
+9. `lake-manifest.json`: the package name on line 146 changed from `scratch6` to `conj6` (as `conj10` did).
+
+## For the director
+
+- The design leaves three statements unwritten (`good_spec`, `root_spec`, `count_ge`; item 6 above). They are
+  internal to `Params`/`Main`; S6 proves `good_spec` as S0 stated it (an `omega` lemma after `simp [good, P2, P3]`),
+  S7 may adjust `root_spec`/`count_ge`.
+- §1.2 puts `T6_holds`/`conj6_holds` in the bridge block and says the file is "copied unchanged"; §3.2/§5.12
+  (and the brief) put them in `Main`. Followed the latter.
+- §3.3's dependency graph omits `Params → Phase` (needed for `kap`). Harmless (Params is Mathlib-only).
+- §6 row S0 says "the 14 modules" and "the five proved lemmas": the library has 13 modules plus `Check.lean` (as
+  in §3.2's table), and scratch-6 had 13 proved lemmas besides the bridge (`int_of_dist_lt`, `bonferroni4`,
+  `big_ell`, `big_b`, `numerics`, `weyl3_eq`, `weyl2_eq`, `inv3`, `inv2`, `cen_eq_image`, `sum_ee_cen`,
+  `abs_le_of_mem_cen`, `es_stage1`; §5's own list). All were copied.
+- The design's audit milestone is called "A", which collides with `conj10`'s "A"; in `LEAN610/README.md` the
+  rows are S0-6, S1…S7 (6), A6.
+- No disagreement between the design's text and the check report on the form of any statement was found.
+- `es_res`, `card_res_le` and the other interfaces are untouched; nothing in the design was found false or
+  ill-typed at S0 (every §5 statement type-checks as written).
+
+## What to do next
+
+Rounds of §6: S1 (`ExpSum`) ∥ S2 (`Fourier`); S3 (`Phase`) ∥ S4 (`LinCong`, `Digits`, `Greedy`); S5
+(`Resonance`, `Equi`) ∥ S6 (`Lead`, `Bonferroni`, `Params`); S7 (`Main`, the package README); A6 (audit).
+Each module depends only on the statements of its imports, so S4 and S6 can run at any time.
+
+## Log
+
+- 2026-12-12 00:19 UTC, runner S0-6: package created from scratch-6, 13 modules + `Check.lean`, build exit 0
+  (43 `sorry`), `Check.lean` run, test clone `t6-test` built `Conj6.Phase`, commit `15a25c3`, mirror synced.
