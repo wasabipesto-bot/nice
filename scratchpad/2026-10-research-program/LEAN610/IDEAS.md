@@ -128,3 +128,5 @@
   `Conj6.greedy_core`: no `a < b^k`, no bound on the set U's elements); `16 ≤ b` in `greedy_step`/`exists_completion`
   and `a < b^k` in `digit_step` are never used (the check's S2 confirmed in Lean). General lemma absent from Mathlib:
   `Conj6.card_lin_cong_le` (#{a < M : M ∣ u + a v} ≤ gcd(v, M), and ≤ gcd(u, M)).
+
+- runner S3 (conj6), 2026-12-12: `es_res` (D4.4) uses neither `hl : 1 ≤ lam` nor `hfq : fq ∈ Freq b pos`; both could be dropped from its statement (and from the calls in `Equi`) at no cost. The size margin is ample: only 2^80 < b² is used for M₃, M₂ and 2^80 ≤ b for M₁, Q.

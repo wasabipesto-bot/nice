@@ -138,13 +138,14 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | ExpSum | `es_chain` | thm | §5.6 | proved (S1) | S1 |
 | ExpSum | `mem_class`, `phase_quad`, `stage2_arith`, `phase_lin` | thm | helpers (S1) | proved | S1 |
 | Phase | `EE`, `lvl`, `numE`, `Res` | 4 defs | §5.7 | def | S3 |
-| Phase | `phase_poly` (D4.1) | thm | §5.7 | sorry | S3 |
-| Phase | `numE_spec` (D4.2) | thm | §5.7 | sorry | S3 |
-| Phase | `lvl_ge` (D4.2) | thm | §5.7 | sorry | S3 |
-| Phase | `EE_denom` | thm | §5.7 | sorry | S3 |
+| Phase | `phase_poly` (D4.1) | thm | §5.7 | proved (S3) | S3 |
+| Phase | `numE_spec` (D4.2) | thm | §5.7 | proved (S3) | S3 |
+| Phase | `lvl_ge` (D4.2) | thm | §5.7 | proved (S3) | S3 |
+| Phase | `EE_denom` | thm | §5.7 | proved (S3) | S3 |
 | Phase | `es_res_J2` | thm | CHECK J2 (new) | proved (one line) | S3 |
 | Phase | `es_res_J3` | thm | CHECK J3 (new) | proved (one line, via `lvl_ge`) | S3 |
-| Phase | `es_res` (D4.4) | thm | §5.7 | sorry | S3 |
+| Phase | `es_res` (D4.4) | thm | §5.7 | proved (S3) | S3 |
+| Phase | `le_lvl`, `res_of_g2`, `res_of_g1`, `g1_int`, `big_lt`, `big_le` | thm | helpers (S3) | proved | S3 |
 | Resonance | `resW` | def | §5.8 | def | S5 |
 | Resonance | `numE_not_dvd` (D4.5) | thm | §5.8 | sorry | S5 |
 | Resonance | `Res_congr` (D4.3) | thm | §5.8 | sorry | S5 |
@@ -161,7 +162,7 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Main | `conj6_holds` | thm | §1.2, §5.12 | proved (via `T6_holds`) | S7 |
 
 Per module (defs / proved / `sorry`): Bridge 1/6/0, Params 9/3/2, Lead 0/0/1, Digits 0/0/4 (after S4: 0/4/0), LinCong 0/0/4 (after S4: 0/4/0, 1 helper),
-Greedy 0/0/2 (after S4: 0/2/0, 5 helpers), Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5 (after S1: 0/15/0, with 4 helpers), Phase 4/2/5, Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
+Greedy 0/0/2 (after S4: 0/2/0, 5 helpers), Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5 (after S1: 0/15/0, with 4 helpers), Phase 4/2/5 (after S3: 4/13/0, 6 helpers), Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
 Main 0/1/3. Total 21 / 23 / 43.
 
 ## Deviations
@@ -353,6 +354,48 @@ Checked on paper first: all five statements are true as stated (`hl`, `hfq` of `
   `numE_spec`, cast to ℤ, cancel b^(2s); `res_of_g1` (Q·γ₁ ∈ ℤ, s+λ+1 ≤ μ, gcd(n₀,b)=1 ⇒ b^λ ∣ Q(2𝐀 + n₀·3𝐁)):
   same, cancel b^s, `IsCoprime` of n₀ and b^(μ−s); `g1_int` (γ₁·b^(μ−s) = n₀(2𝐀+3n₀𝐁)) for the M₁ clause.
 
+### S3 result (runner S3, 2026-12-12 00:44 UTC)
+
+All five open statements proved exactly as stated (the diff of `Phase.lean` replaces only the five `:= sorry`, adds
+`set_option maxRecDepth 20000 in` before `es_res`'s docstring, six helpers, and the module docstring's last
+sentence). D4.1–D4.4 went through as written, with J2/J3 as the check gives them; the plan above is what compiled.
+Helpers (internal, not in §5.7): `le_lvl` (fq i ≠ 0 → t_i+1 ≤ lvl), `res_of_g2`, `res_of_g1`, `g1_int` (statements as in
+the plan), `big_lt (hb : 2^80 ≤ b) (m) : 2^80·(b^14)^26·b^m < b^(m+366)`, `big_le (hb) : 2^68·(b^14)^22 ≤ b^kap` (both
+in ℕ; the ℝ size conditions are `rw [inv_inv]` + `exact_mod_cast` of them, after rewriting `m + 366 = T * 3` and
+`pow_mul`). Axioms of all five: `propext`, `Classical.choice`, `Quot.sound` (`logs/s3-axioms.lean`). Module build ≈ 30 s.
+Pitfalls met: none serious. γ is introduced as an opaque `∃ γ : ℕ → ℝ, γ 0 = … ∧ … ∧ γ 3 = …` (an `if` chain proved by
+`simp`), so no `set`/unfolding noise; the casts ℝ → ℤ are done by stating the equation as `((… : ℤ) : ℝ) = ((… : ℤ) : ℝ)`,
+`push_cast`, `rw [numE_spec …, ← hz, hlvl]`, `ring`, then `exact_mod_cast`; `ring` handles `b^(2s+λ+r)` with
+symbolic exponents. `rw [pow_succ']` also hits `(b^14)^22` on the other side: use `← pow_mul, ← pow_succ'`. One
+harmless warning remains (`big_le`, "exponent 309 exceeds the threshold 256 … not evaluated", from unifying
+`b ^ (14 * 22 + 1) ≤ b ^ kap`). Unused section variable `[DecidableEq ι]` warnings come from the skeleton's
+`variable` line (not changed). `hl`, `hfq` of `es_res` are unused.
+
+## S5 (`Resonance`, `Equi`): proof plan (runner S5, clone `t6-s5`, started 2026-12-12 00:42 UTC)
+
+- `numE_not_dvd` (D4.5): S = univ.filter (fq i ≠ 0) non-empty (h0, `Function.ne_iff`);
+  `Finset.exists_mem_eq_sup` gives i* with lvl = t* + 1 (lvl unfolded directly; no use of the `sorry`'d `lvl_ge`).
+  `hW` + `Finset.prod_ne_zero_iff` give wt t* (fq i*) ≠ 0, so ¬ b ∣ fq i* (`wt_eq_zero_of_dvd`, membership from
+  `Fintype.mem_piFinset`). With e = (pos i*).1 (2 or 3 by `hpw`): numE e = fq i*·b⁰ + Σ_{i ≠ i*} (`add_sum_erase`);
+  each other term is 0 (other power, or fq i = 0) or has exponent lvl − (t_i+1) ≥ 1 because t_i ≠ t* (injectivity)
+  and t_i + 1 ≤ lvl (`le_sup`): b divides it. So b ∣ numE e ⇒ b ∣ fq i*.
+- `Res_congr`: one direction suffices (symmetry); `Nat.ModEq.dvd` gives (b^λ:ℤ) ∣ a' − a; the new expression is
+  the old one plus (a' − a)·(Q·3𝐁): `dvd_add`.
+- `card_res_le` (D4.7): the filter ⊆ biUnion over (c, Q) ∈ {1,2} ×ˢ Icc 1 (b^κ) (in ℕ) of
+  {a < b^λ : (b^λ:ℤ) ∣ ((Qc:ℕ):ℤ)·𝐀 + a·((3Q:ℕ)·𝐁)}; each ≤ 3·b^κ·(b/2)^λ by `card_lin_cong_le` (second bound
+  if b ∤ 𝐀, first if b ∤ 𝐁; `numE_not_dvd`), `int_gcd_mul_le`, `gcd_pow_le_of_not_dvd`; `card_biUnion_le`,
+  `sum_le_card_nsmul`; 2b^κ·3b^κ = 6b^(2κ); cast to ℝ with `Nat.cast_div_le`.
+- `sum_resW_le`: `sum_filter` turns resW into Σ_{fq∈Freq} ite; `sum_comm`; for each fq the inner sum is
+  Wt·#{a : fq ≠ 0 ∧ Res} ≤ Wt·C (0 if fq = 0 or Wt = 0, else `card_res_le`); Σ Wt ≤ (b²)^card (`sum_Wt_le`).
+- `exists_prefix` (D4.8): 𝒫 = filter (· % b = b − 1) (range b^λ), #𝒫 = b^(λ−1) (`card_prefix`, λ ≥ 1 from hlam).
+  Σ_{a∈𝒫} Σ_J resW_J ≤ Σ_J Σ_{a<b^λ} resW_J (`sum_comm`, `sum_le_sum_of_subset_of_nonneg`, resW ≥ 0)
+  ≤ #𝒥·b⁸·C ≤ b^13·C ≤ #𝒫·(b^14)⁻¹ ⟸ 6·b^758 ≤ 2^λ (in ℕ: b < 2^(ℓ+1), so b^800 < 2^λ, and 6 ≤ b^42);
+  `Finset.exists_le_of_sum_le`, then `single_le_sum`.
+- `joint_count` (D4.9): count (in ℂ) = Σ_x Σ_{fq∈Freq} (∏ dcoef)·e(phase) (`sum_boole`, `Subtype.forall`,
+  `joint_expand` with ι = ↥J) = Σ_fq (∏ dcoef)·S(fq) (`sum_comm`, `mul_sum`); the term fq = 0 is X·b^−#J
+  (`dcoef_zero`, phase 0 = 0); the rest ≤ Σ_{fq≠0} Wt·‖S‖ ≤ Σ_{¬Res} Wt·δX + Σ_{Res} Wt·X ≤ δX·b⁸ + X·resW
+  (`norm_dcoef_le`, `es_res`, trivial bound) ≤ 2X·b^−6.
+
 ## What to do next
 
 Rounds of §6: S1 (`ExpSum`) ∥ S2 (`Fourier`); S3 (`Phase`) ∥ S4 (`LinCong`, `Digits`, `Greedy`); S5
@@ -370,3 +413,5 @@ Each module depends only on the statements of its imports, so S4 and S6 can run 
 - 2026-12-12 00:41 UTC, runner S4: `Digits`, `LinCong`, `Greedy` done (10 statements proved as stated, 6 helpers), clone
   `t6-s4`, handed in at `bd4d0ff` (integration full build exit 0, 19 `sorry` warnings left, none in S4's modules; log
   `logs/s4-handin.log`), mirror synced.
+- 2026-12-12 00:44 UTC, runner S3: `Phase` done (5 statements proved as stated, 6 helpers), clone `t6-s3`, handed in at
+  `2109655` (integration full build exit 0, 14 `sorry` warnings left, none in `Phase`; log `logs/s3-handin.log`), mirror synced.
