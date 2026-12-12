@@ -262,6 +262,23 @@ still yours.
 **If you say nothing:** nothing is sent to anyone; the repository is kept current; the formalisation runs; (b)
 and (d) wait for you.
 
+## 13. Conjecture 5 has a written proof: anything you want done differently? (new 2026-12-12 10:56 UTC)
+
+On 2026-12-12 a construction proved `conj5` as Dan's Lean file states it, with b₀ = 216 (`PUSH24/V2/PROOF.md`,
+about 14,000 words). The route came from an outside model; a prover wrote the proof; three independent AI
+referees found no error (a cold line-by-line reading; the construction built on real integers stage by stage;
+the central step evaluated in exact arithmetic at the proof's real parameters). It is published in the public
+repository with the label "proved in writing; three independent AI referee reports, no error; not formalised;
+not read by a human; no explicit k-nice number is produced". Dan's page does not know it yet; nothing was sent.
+
+- **Default (what happens if you say nothing):** a Lean formalisation against his `conj5` is the first line of
+  next week's plan (`PLAN-2026-12-13.md`, line F5); the label changes only when that is audited. If a lemma
+  fails on the way, the public label is corrected the same hour and you are told.
+- **Options that are yours:** take it out of the public repository until it is in Lean (say so and it is done
+  in one publish); ask for a human reading; tell Dan (his market on the conjectures resolves at the end of
+  2026, and his page repeats one sentence about conjecture 4 that the consistency pass of 2026-12-12 corrected
+  here: the number of passing pairs exceeds what an ideal join needs, not the search's present overlap join).
+
 ## What happens next if you say nothing
 
 1. Pull request #286 stays a draft. I watch its CI, fix a red check with a new commit and say so, answer review
