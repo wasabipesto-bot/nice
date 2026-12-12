@@ -11,7 +11,7 @@ composition correction prod_{v in S} (1 - phi(v)) / (1 - 2k/b), phi(v) = P(v in 
 phi sampled from random bottoms.
 
 Part A: units = contiguous slices of the range (they fix leading digits; the old field, or a coordinate on h).
-usage: exp2.py b U ntop nbot seed
+usage: exp2.py b U ntop nbot seed [dumpfile]
 """
 import sys, math, random
 
@@ -172,3 +172,7 @@ for d in range(10):
     kbar = sum(x[4] * x[1] for x in sl) / w if w else 0
     prof.append(f"{d}:{(e / w / mu if w else 0):.2f}(K{kbar:.2f},s{w/(len(sl)*NT):.2f})")
 print("profile along the range, decile: odds/work rel. (mean K, top survival):", " ".join(prof))
+
+if len(sys.argv) > 6:
+    import json
+    json.dump({"b": b, "U": U, "units": units}, open(sys.argv[6], "w"))

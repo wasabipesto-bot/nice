@@ -26,6 +26,18 @@ candidates that pass both ends.
 | **Counting without visiting** (Ryser-type and Fourier identities for the number of nice n) | [P] The identities exist but need about 2⁶⁴ exact cancelling counts at base 64 | BX.3 |
 | **An adversarial review of the "no shortcut" argument** | [P/J] No exponent-changing hole. Floors at base 62 for a prefix–suffix join: about 2 × 10¹⁸ unit operations flat, 3.4 × 10¹⁷ output-sensitive; an information floor of 4 × 10¹⁰ that list building makes unreachable | N5.1; `N5/REVIEW.md` |
 
+A fourth round (2026-12-12) took six further angles, with tools the earlier rounds did not have (an exact
+finite Fourier expansion of a digit event, an inverse theorem for cubic exponential sums with explicit exponents,
+the exact description of which low digits can be prescribed). <!--X-ROUND-INTRO-->
+
+| attempt | outcome | record |
+|---|---|---|
+| **Lattices**: n with a prescribed interior block of digits of n² or n³ as a small-root or closest-vector problem (Coppersmith-type) | [M] One lattice call finds a planted root only when the prescribed block is about 3u digits long for squares and 5–6u for cubes (u the number of unknown digits of n), so the prescriptions outnumber the digit tree by b^u. A call over a convex set of block values must stay inside runs of unused digits and then needs (b·p²)^g times the tree's work (p the share of digits used, g the gap): 232 of 232 pairs tested lose, by ×1.3–11 (exact LLL at base 10, exact covers at bases 18–30) | `PUSH24/X/X1/NOTES.md` |
+| **The two ends together**: a test on a middle output digit computed from a (low part, high part) pair in batches, through the bilinear structure of (high·bᵗ + mid·bˢ + low)² | [P] Every output digit at positions s…s+k−1 of a pair is a digit of A(y) + r·e·c(y) mod bᵏ, so every batch test on the bilinear structure is one digit tree deepened by k levels. [M] Exact unit costs on real lists at bases 10–25: ×1.000 against the best-shaped overlap join; a one-digit interval test loses (×0.14–0.97) | `PUSH24/X/X2/NOTES.md` |
+| **Carries as a finite machine**: dynamic programming over digit positions with a compressed state for carries and used digits, to discard subtrees without listing them | [P] Beyond a tree node the only information is the next digit's coset of gcd(2a₀, b) (for n²) or gcd(3a₀², b) (for n³). [M] It discards 0–9 % of nodes at small bases and, in a model of the high side, 1.8 % and 0.7 % of pairs at bases 64 and 65; moment states of uncertified digits prune only as a hash of the complete n | `PUSH24/X/X3/NOTES.md` |
+| **Counting without visiting, with the exact digit expansion**: certify "this subtree holds no nice number" from a truncated exponential-sum expression | [P] No bound of the form "main term plus bounds on the sizes of the other terms" can certify an empty subtree: the sum of those sizes is at least the largest count over shifted copies of the event, which is at least 1, however strong the exponential-sum input. The frequencies whose sums are cheap reproduce exactly the low tree (frequencies divisible by a high power of b) and the high tree (low frequencies). [M] An exact truncation needs 10³–10⁹ times more frequencies than the subtree has points (bases 12–20) | `PUSH24/X/X4/NOTES.md` |
+<!--X-ROUND-ROWS-->
+
 Specific to **conjecture 4** (a join through s middle digits of the cube):
 
 - [P] Its output term Z is about 10³² pairs at base 100: a pair passes on at most 2.5·L forced digits, half the

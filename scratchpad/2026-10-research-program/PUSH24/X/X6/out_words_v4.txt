@@ -1,0 +1,14 @@
+b=18 L=4 field size=9459 roots=2
+  t=3 k=2 ov=1 livetops=409 topcost=559 bot=125 pairs plain=336 cell1=195 G=1.723 F=6.49 Fd=1.69 pairs/top=0.8 meancert=3.43 G_model=1.632 G_digitres=1.723 norefine=0.000
+  t=2 k=3 ov=1 livetops=30 topcost=33 bot=1279 pairs plain=245 cell1=188 G=1.303 F=8.07 Fd=1.53 pairs/top=8.2 meancert=1.63 G_model=1.278 G_digitres=1.237 norefine=0.000 | plain t+1: topcost=559 pairs=191 G=1.283
+  t=3 k=3 ov=2 livetops=409 topcost=559 bot=1279 pairs plain=191 cell1=115 G=1.661 F=6.49 Fd=1.69 pairs/top=0.5 meancert=3.43 G_model=1.626 G_digitres=1.661 norefine=0.000
+b=20 L=4 field size=101055 roots=2
+  t=3 k=2 ov=1 livetops=3647 topcost=4979 bot=229 pairs plain=4397 cell1=2436 G=1.805 F=4.91 Fd=1.18 pairs/top=1.2 meancert=3.95 G_model=1.655 G_digitres=1.805 norefine=0.000
+  t=2 k=3 ov=1 livetops=236 topcost=266 bot=2740 pairs plain=3408 cell1=2590 G=1.316 F=5.09 Fd=0.86 pairs/top=14.4 meancert=1.97 G_model=1.300 G_digitres=1.269 norefine=0.000 | plain t+1: topcost=4979 pairs=2631 G=1.295
+  t=3 k=3 ov=2 livetops=3647 topcost=4979 bot=2740 pairs plain=2631 cell1=1459 G=1.803 F=4.91 Fd=1.18 pairs/top=0.7 meancert=3.95 G_model=1.655 G_digitres=1.803 norefine=0.000
+b=22 L=5 field size=422139 roots=4
+  t=4 k=2 ov=1 livetops=9950 topcost=15083 bot=302 pairs plain=26031 cell1=12600 G=2.066 F=7.80 Fd=1.83 pairs/top=2.6 meancert=5.10 G_model=1.798 G_digitres=2.066 norefine=0.000
+  t=3 k=3 ov=1 livetops=649 topcost=805 bot=4171 pairs plain=23412 cell1=16050 G=1.459 F=8.61 Fd=1.50 pairs/top=36.1 meancert=3.13 G_model=1.434 G_digitres=1.362 norefine=0.000 | plain t+1: topcost=15083 pairs=16328 G=1.434
+  t=4 k=3 ov=2 livetops=9950 topcost=15083 bot=4171 pairs plain=16328 cell1=7940 G=2.056 F=7.80 Fd=1.83 pairs/top=1.6 meancert=5.10 G_model=1.797 G_digitres=2.056 norefine=0.000
+  t=2 k=4 ov=1 livetops=35 topcost=42 bot=45337 pairs plain=13562 cell1=11199 G=1.211 F=9.54 Fd=1.20 pairs/top=387.5 meancert=1.31 G_model=1.186 G_digitres=1.155 norefine=0.000 | plain t+1: topcost=805 pairs=11531 G=1.176
+  t=3 k=4 ov=2 livetops=649 topcost=805 bot=45337 pairs plain=11531 cell1=7924 G=1.455 F=8.61 Fd=1.50 pairs/top=17.8 meancert=3.13 G_model=1.434 G_digitres=1.360 norefine=0.000 | plain t+1: topcost=15083 pairs=8065 G=1.430

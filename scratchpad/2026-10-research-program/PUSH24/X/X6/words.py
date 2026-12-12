@@ -159,10 +159,11 @@ def run(b):
                 o = P % bo
                 out = []
                 for rt in roots:
-                    lst = grp.get((o, (rt - P) % m1))
+                    cl = (rt - P) % m1
+                    lst = grp.get((o, cl))
                     if lst:
                         i, j = bisect_left(lst, a), bisect_left(lst, z)
-                        out.extend(o * bf + m for m in lst[i:j])
+                        out.extend((o, cl, x) for x in range(i, j))
                 return out
 
             plain_sets = {}
@@ -172,6 +173,7 @@ def run(b):
             pc_sum = 0
             pred = 0.0
             norefine = 0
+            digkept = 0
             for P in live[t]:
                 u, w = max(lo, P * bf), min(hi - 1, P * bf + bf - 1)
                 msk, ok, j2, j3 = cert(u, w, k, b)
@@ -194,6 +196,17 @@ def run(b):
                 edges = [u] + pts + [w + 1]
                 keep = []
                 prev_dead = False
+                # digit-resolution excision: digit value d of m at position f0-1 is excised only if
+                # its whole sub-interval lies in dead pieces
+                bsub = b ** (f0 - 1)
+                deadsub = set()
+                livesub = set()
+                for a, z in zip(edges, edges[1:]):
+                    da, dz = (a - P * bf) // bsub, (z - 1 - P * bf) // bsub
+                    tgt = livesub if cert(a, z - 1, k, b)[1] else deadsub
+                    tgt.update(range(da, dz + 1))
+                ex = deadsub - livesub
+                dig_keep = [e for e in plain_sets[P] if True]
                 for a, z in zip(edges, edges[1:]):
                     npieces += 1
                     if cert(a, z - 1, k, b)[1]:
@@ -204,12 +217,20 @@ def run(b):
                             ndead += 1
                         prev_dead = True
                 cell_sets[P] = keep
+                # count plain entries whose m-digit at f0-1 is not excised
+                o = P % bo
+                for rt in roots:
+                    cl = (rt - P) % m1
+                    lst = grp.get((o, cl))
+                    if lst:
+                        i, j = bisect_left(lst, u - P * bf), bisect_left(lst, w - P * bf + 1)
+                        digkept += sum(1 for m in lst[i:j] if m // bsub not in ex)
             nl = max(1, len(live[t]))
             pp = sum(len(v) for v in plain_sets.values())
             pc = sum(len(v) for v in cell_sets.values())
             line = (f"  t={t} k={k} ov={ov} livetops={len(live[t])} topcost={tc[t]} bot={len(bot)} "
                     f"pairs plain={pp} cell1={pc} G={pp/max(1,pc):.3f} F={npieces/nl:.2f} Fd={ndead/nl:.2f} "
-                    f"pairs/top={pp/nl:.1f} meancert={pc_sum/nl:.2f} G_model={pp/max(1e-9,pred):.3f} norefine={norefine/nl:.3f}")
+                    f"pairs/top={pp/nl:.1f} meancert={pc_sum/nl:.2f} G_model={pp/max(1e-9,pred):.3f} G_digitres={pp/max(1,digkept):.3f} norefine={norefine/nl:.3f}")
             if t + 1 < L:
                 # plain deepening by one digit at the same k (pairs counted directly)
                 bf1 = b ** (f0 - 1)
@@ -233,6 +254,10 @@ def run(b):
                 bykey.setdefault(P % bo, []).append(P)
             gs = [len(v) for v in bykey.values()]
             out = f"    key groups={len(gs)} mean tops/group={sum(gs)/max(1,len(gs)):.1f}"
+            for W in (8, 64):
+                bp = sum(len({(o, cl, x // W) for (o, cl, x) in plain_sets[P]}) for P in plain_sets)
+                bc = sum(len({(o, cl, x // W) for (o, cl, x) in cell_sets[P]}) for P in cell_sets)
+                out += f" | bottom-major W={W}: words plain/cell1={bp/max(1,bc):.3f}"
             for C in (1, 8, 64):
                 wp = wc = 0
                 for v in bykey.values():
