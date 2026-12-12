@@ -1,0 +1,25 @@
+base 20 range [58945,160000) f0=2 k=2 m=5 nlead=40 mid digits [2]
+[lead] units 40  n 101055  work 53963  E_nice 0.003474  E_proxy 9789.2  R_proxy 9681  ratio R/E 0.989
+   chi2/dof proxy 97.8/39   work-weighted CV of E_nice/work 0.177  of E_proxy/work 0.408  of R_proxy/work 0.442
+   share of odds in best 10/30/50 % of work:
+     nice  (model, ordered by model)   0.125 0.355 0.571
+     proxy (model, ordered by model)   0.131 0.334 0.534
+     proxy (REALIZED, ordered by model)0.123 0.318 0.533
+     proxy (REALIZED, ordered by nice-model)0.107 0.312 0.514
+   units with zero work: 0; share of raw n in them 0.000
+[mid] units 20  n 101055  work 53963  E_nice 0.003474  E_proxy 9789.2  R_proxy 9681  ratio R/E 0.989
+   chi2/dof proxy 53.6/19   work-weighted CV of E_nice/work 0.070  of E_proxy/work 0.027  of R_proxy/work 0.084
+   share of odds in best 10/30/50 % of work:
+     nice  (model, ordered by model)   0.109 0.321 0.527
+     proxy (model, ordered by model)   0.104 0.309 0.512
+     proxy (REALIZED, ordered by model)0.105 0.312 0.516
+     proxy (REALIZED, ordered by nice-model)0.101 0.289 0.498
+   units with zero work: 0; share of raw n in them 0.000
+nice found: []
+by top-certificate size (work = n with both certificates distinct):
+  tsize  work-share  nice-odds/work(rel)  proxy-model/work(rel)  proxy-realized/work(rel)  R/E  (R)
+      0     0.0042       1.152       0.992       0.867  0.883  (26)
+      1     0.1316       0.990       0.990       0.983  1.003  (913)
+      2     0.7766       1.000       1.001       1.013  1.021  (5554)
+      3     0.0721       0.916       0.982       0.917  0.942  (467)
+      4     0.0155       1.405       1.113       0.942  0.855  (103)

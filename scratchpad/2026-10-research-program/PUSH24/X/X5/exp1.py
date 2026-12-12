@@ -141,6 +141,7 @@ FB = b ** f0
 t0 = lo // FB
 t1 = (hi - 1) // FB
 nice_found = []
+bysize = {}
 for T0 in range(t0, t1 + 1):
     a = max(lo, T0 * FB)
     z = min(hi, (T0 + 1) * FB)
@@ -171,6 +172,12 @@ for T0 in range(t0, t1 + 1):
         um = 0
         for p in middig:
             um = um * b + (n // b ** p) % b
+        if work:
+            y = bysize.setdefault(tsize, [0, 0.0, 0.0, 0])
+            y[0] += 1
+            y[1] += en
+            y[2] += ep
+            y[3] += rp
         for kind, ui in (("lead", ul), ("mid", um)):
             x = acc[kind][ui]
             x[0] += work
@@ -241,3 +248,12 @@ print(f"base {b} range [{lo},{hi}) f0={f0} k={k} m={m} nlead={nlead} mid digits 
 report("lead")
 report("mid")
 print("nice found:", nice_found)
+Wt = sum(y[0] for y in bysize.values())
+Et = sum(y[1] for y in bysize.values())
+EPt = sum(y[2] for y in bysize.values())
+RPt = sum(y[3] for y in bysize.values())
+print("by top-certificate size (work = n with both certificates distinct):")
+print("  tsize  work-share  nice-odds/work(rel)  proxy-model/work(rel)  proxy-realized/work(rel)  R/E  (R)")
+for ts_ in sorted(bysize):
+    y = bysize[ts_]
+    print(f"  {ts_:5d}  {y[0]/Wt:9.4f}  {y[1]/y[0]/(Et/Wt):10.3f}  {y[2]/y[0]/(EPt/Wt):10.3f}  {y[3]/y[0]/(RPt/Wt):10.3f}  {y[3]/y[2] if y[2] else 0:.3f}  ({y[3]})")

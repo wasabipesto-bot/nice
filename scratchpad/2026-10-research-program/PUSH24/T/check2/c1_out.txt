@@ -1,0 +1,90 @@
+written recursion: {2: (6, 2, 16, 6), 3: (31, 10, 74, 26), 4: (129, 42, 403, 134), 5: (518, 170, 2087, 690), 6: (2064, 682, 10338, 3422)}
+new recursion    : {2: (3, 2, 13, 4), 3: (25, 10, 39, 14), 4: (117, 42, 141, 50), 5: (494, 170, 741, 260), 6: (2016, 682, 4032, 1370)}
+OK   written table reproduced (6,2,16,6) (31,10,74,26) (129,42,403,134) (518,170,2087,690) (2064,682,10338,3422)
+OK   new table (3,2,13,4) (25,10,39,14) (117,42,141,50) (494,170,741,260) (2016,682,4032,1370)
+   d=2 g'=2e+f=8 g''=e+f=6 2a+c+4=23
+   d=3 g'=2e+f=34 g''=e+f=24 2a+c+4=93
+   d=4 g'=2e+f=134 g''=e+f=92 2a+c+4=379
+   d=5 g'=2e+f=600 g''=e+f=430 2a+c+4=1733
+   d=6 g'=2e+f=2734 g''=e+f=2052 2a+c+4=8068
+   d=3 f-entries (14, 8, 11)  c-entries (39, 14, 35)
+   d=4 f-entries (50, 46, 25)  c-entries (141, 119, 73)
+   d=5 f-entries (186, 260, 63)  c-entries (539, 741, 181)
+   d=6 f-entries (862, 1370, 353)  c-entries (2530, 4032, 1022)
+OK   step d-1 -> d re-derived from the proof text, d = 3..7; props f>=d, e<=f, a<=c+1, g'>=5, e+f>=5
+OK   d=2: a+c=16, e+f=6 (small case), main-case constants 2^3 delta^-2 and 2^5 delta^-4 M^-2 fit (3,2,13,4)
+   S1 k=2: 91.0982(2^131.43)  587.1505(2^847.08)  3566.7061(2^5145.67)   blueprint (91.1, 587.15, 3566.71)
+      NOTE: S1 k=2 entry 587.15 is below the exact root 587.150498 (rounded down)
+   S1 k=4: 54.1807(2^78.17)  362.0339(2^522.30)  2243.2030(2^3236.26)   blueprint (54.18, 362.03, 2243.2)
+      NOTE: S1 k=4 entry 54.18 is below the exact root 54.180720 (rounded down)
+      NOTE: S1 k=4 entry 362.03 is below the exact root 362.033850 (rounded down)
+      NOTE: S1 k=4 entry 2243.20 is below the exact root 2243.203032 (rounded down)
+   S1 k=16: 40.4806(2^58.40)  276.5823(2^399.02)  1734.9382(2^2502.99)   blueprint (40.48, 276.58, 1734.94)
+      NOTE: S1 k=16 entry 40.48 is below the exact root 40.480556 (rounded down)
+      NOTE: S1 k=16 entry 276.58 is below the exact root 276.582274 (rounded down)
+   S1 k=None: 37.1794(2^53.64)  255.7465(2^368.96)  1610.2898(2^2323.16)   blueprint (37.18, 255.75, 1610.29)
+   S2 k=2: 68.5480(2^98.89)  409.7115(2^591.09)  2043.3072(2^2947.87)   blueprint (68.55, 409.71, 2043.31)
+      NOTE: S2 k=2 entry 409.71 is below the exact root 409.711480 (rounded down)
+   S2 k=4: 40.4806(2^58.40)  251.2480(2^362.47)  1278.6625(2^1844.72)   blueprint (40.48, 251.25, 1278.66)
+      NOTE: S2 k=4 entry 40.48 is below the exact root 40.480556 (rounded down)
+      NOTE: S2 k=4 entry 1278.66 is below the exact root 1278.662537 (rounded down)
+   S2 k=16: 30.1222(2^43.46)  191.2876(2^275.97)  985.8971(2^1422.35)   blueprint (30.12, 191.29, 985.9)
+      NOTE: S2 k=16 entry 30.12 is below the exact root 30.122233 (rounded down)
+   S2 k=None: 27.6338(2^39.87)  176.6908(2^254.91)  914.2043(2^1318.92)   blueprint (27.63, 176.69, 914.2)
+      NOTE: S2 k=None entry 27.63 is below the exact root 27.633813 (rounded down)
+      NOTE: S2 k=None entry 176.69 is below the exact root 176.690760 (rounded down)
+      NOTE: S2 k=None entry 914.20 is below the exact root 914.204263 (rounded down)
+   S3 k=2: 47.2377(2^68.15)  269.3089(2^388.53)  1323.0980(2^1908.83)   blueprint (47.24, 269.31, 1323.1)
+   S3 k=4: 27.6338(2^39.87)  163.9590(2^236.54)  824.2335(2^1189.12)   blueprint (27.63, 163.96, 824.23)
+      NOTE: S3 k=4 entry 27.63 is below the exact root 27.633813 (rounded down)
+      NOTE: S3 k=4 entry 824.23 is below the exact root 824.233541 (rounded down)
+   S3 k=16: 20.4614(2^29.52)  124.2649(2^179.28)  633.7379(2^914.29)   blueprint (20.46, 124.26, 633.74)
+      NOTE: S3 k=16 entry 20.46 is below the exact root 20.461423 (rounded down)
+      NOTE: S3 k=16 entry 124.26 is below the exact root 124.264900 (rounded down)
+   S3 k=None: 18.7465(2^27.05)  114.6228(2^165.37)  587.1505(2^847.08)   blueprint (18.75, 114.62, 587.15)
+      NOTE: S3 k=None entry 114.62 is below the exact root 114.622761 (rounded down)
+      NOTE: S3 k=None entry 587.15 is below the exact root 587.150498 (rounded down)
+OK   all S1-S3 table entries within 0.006 of the exact root
+   written x0(10) = 151.375305 (PROOF: 151.38)
+   written x0(46) = 946.224338 (PROOF: 946.23)
+   written x0(218) = 5650.720906 (PROOF: 5650.73)
+   S1 k=4 base 2: ['2^78.2', '2^522.3', '2^3236.3']
+   S2 k=4 base 2: ['2^58.4', '2^362.5', '2^1844.7']
+   S3 k=4 base 2: ['2^39.9', '2^236.5', '2^1189.1']
+   S1 k=3: ['63.091', '416.930', '2567.711']
+   S1 k=8: ['44.318', '300.668', '1878.645']
+   S2 k=3: ['47.238', '289.834', '1465.880']
+   S2 k=8: ['33.019', '208.173', '1068.608']
+   S3 k=3: ['32.335', '189.561', '946.224']
+   S3 k=8: ['22.462', '135.430', '687.517']
+   b=2^59 squares S1 (g=10): least k with (K_k): 15
+      margin (k-1) ln b - k g ln(ln b + 4) = 1.88832
+   b=2^59 squares S2 (g=8): least k with (K_k): 4
+      margin (k-1) ln b - k g ln(ln b + 4) = 0.94812
+   b=2^59 squares S3 (g=6): least k with (K_k): 3
+      margin (k-1) ln b - k g ln(ln b + 4) = 13.31322
+   b=2^64 squares S1 (g=10): least k with (K_k): 8
+      margin (k-1) ln b - k g ln(ln b + 4) = 0.23375
+   b=2^64 squares S2 (g=8): least k with (K_k): 4
+      margin (k-1) ln b - k g ln(ln b + 4) = 8.96578
+   b=2^64 squares S3 (g=6): least k with (K_k): 3
+      margin (k-1) ln b - k g ln(ln b + 4) = 18.90620
+OK   2^64 squares: S1 needs k=8, S2 k=4, S3 k=3 (blueprint §0)
+range conditions, d = 2, a' = 0, kappa0 = 1, prime power b = 2^n (lambda_b = 1):
+   b=2^59 S2 k=4: m=7 K1=57 K2=114 Y=28 D=316 W=1685672; least w (C=0) = max(W, 1e6 D^2) = 9.986e+10 (= 2^36.5); A=1 needs w <= b = 2^59: window non-empty
+   b=2^59 S2 k=8: m=7 K1=113 K2=226 Y=56 D=624 W=6570048; least w (C=0) = max(W, 1e6 D^2) = 3.894e+11 (= 2^38.5); A=1 needs w <= b = 2^59: window non-empty
+   b=2^59 S3 k=3: m=24 K1=145 K2=290 Y=103 D=831 W=15445482; least w (C=0) = max(W, 1e6 D^2) = 6.906e+11 (= 2^39.3); A=1 needs w <= b = 2^59: window non-empty
+   b=2^59 S3 k=4: m=24 K1=193 K2=386 Y=151 D=1119 W=30036138; least w (C=0) = max(W, 1e6 D^2) = 1.252e+12 (= 2^40.2); A=1 needs w <= b = 2^59: window non-empty
+   b=2^59 S3 k=8: m=24 K1=385 K2=770 Y=343 D=2271 W=135400362; least w (C=0) = max(W, 1e6 D^2) = 5.157e+12 (= 2^42.2); A=1 needs w <= b = 2^59: window non-empty
+   b=2^64 S1 k=8: m=7 K1=113 K2=338 Y=56 D=736 W=7117672; least w (C=0) = max(W, 1e6 D^2) = 5.417e+11 (= 2^39.0); A=1 needs w <= b = 2^64: window non-empty
+   b=2^64 S2 k=4: m=7 K1=57 K2=114 Y=28 D=316 W=1826092; least w (C=0) = max(W, 1e6 D^2) = 9.986e+10 (= 2^36.5); A=1 needs w <= b = 2^64: window non-empty
+   b=2^64 S2 k=8: m=7 K1=113 K2=226 Y=56 D=624 W=7117448; least w (C=0) = max(W, 1e6 D^2) = 3.894e+11 (= 2^38.5); A=1 needs w <= b = 2^64: window non-empty
+   b=2^64 S3 k=3: m=24 K1=145 K2=290 Y=103 D=831 W=16732467; least w (C=0) = max(W, 1e6 D^2) = 6.906e+11 (= 2^39.3); A=1 needs w <= b = 2^64: window non-empty
+   b=2^64 S3 k=4: m=24 K1=193 K2=386 Y=151 D=1119 W=32538963; least w (C=0) = max(W, 1e6 D^2) = 1.252e+12 (= 2^40.2); A=1 needs w <= b = 2^64: window non-empty
+   b=2^64 S3 k=8: m=24 K1=385 K2=770 Y=343 D=2271 W=146683347; least w (C=0) = max(W, 1e6 D^2) = 5.157e+12 (= 2^42.2); A=1 needs w <= b = 2^64: window non-empty
+OK   S2 D at k=4 = (316, 1268, 4964)   [316, 1268, 4964]
+OK   S2 D at k=16 = (1240, 5048, 19832)   [1240, 5048, 19832]
+OK   S3 D at k=4, d=2 = 1119
+   written D(1), d=2: 60
+   written D(1), d=3: 228
+   written D(1), d=4: 1068

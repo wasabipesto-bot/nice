@@ -69,4 +69,4 @@ for f_ in fails[:10]:
     print("  FAIL", [str(x) for x in f_])
 print("worst ratio min||q beta|| / (4 eps/(eta H)) = %.4f" % float(worst))
 if worst_case:
-    print("  at beta=%s H=%d eps=%s eta=%s best=%s bound=%s" % tuple(str(x) for x in worst_case))
+    print("  at beta=%s H=%s eps=%s eta=%s best=%s bound=%s" % tuple(str(x) for x in worst_case))

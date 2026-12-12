@@ -244,10 +244,16 @@ for st, dy in (("S1", False), ("S2", False), ("S3", True)):
                         okp &= c0 * G.ln() <= (ap + k0 + 1) * lb  # G^c0 <= b^(a'+k0+1)
                         okp &= 2 ** (k + 1) <= b ** k2
                         # hQ, hV, hp, hs in exact integers (T0 = b^(k m))
-                        Q = 2 ** a * b ** (ap + e * k * m)
-                        V = 2 ** (c + 1) * b ** (k0 + f * k * m)
-                        okp &= Q <= b ** K1 and V <= b ** K2
-                        okp &= 2 * Q * Q <= b ** (2 * K1 - 1) and 2 * V + 1 <= b ** K2
+                        if d == 2:   # exact integers (d = 3 in 60-digit logs: the integers are too big)
+                            Q = 2 ** a * b ** (ap + e * k * m)
+                            V = 2 ** (c + 1) * b ** (k0 + f * k * m)
+                            okp &= Q <= b ** K1 and V <= b ** K2
+                            okp &= 2 * Q * Q <= b ** (2 * K1 - 1) and 2 * V + 1 <= b ** K2
+                        else:
+                            lQ = a * LN2 + (ap + e * k * m) * lb
+                            lV = (c + 1) * LN2 + (k0 + f * k * m) * lb
+                            okp &= lQ <= K1 * lb and LN2 + 2 * lQ <= (2 * K1 - 1) * lb
+                            okp &= Dc(4).ln() + lV <= K2 * lb
                         okp &= K1 + K2 + 2 <= D and 2 * K1 - 1 <= D and K2 <= D and 2 * D <= W
                         # E_small exponent
                         if not dy:

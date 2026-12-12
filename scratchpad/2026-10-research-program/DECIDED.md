@@ -210,3 +210,18 @@ What I did with each: (1) the relay (`../2026-12-routine/ROUTINE.md` section B, 
 its basis in `TOOLS/usage_calibration.json`; the reset is assumed on Sunday 05:00 UTC); (2), (3), (4), (5), (7)
 recorded as amendments in section A of that file and in memory; (6) no sudo needed: a local environment
 `~/tools/pdfenv` (pymupdf, pypdf) and the command `pdf2txt`, tested on a 64-page arXiv PDF.
+
+## 2026-12-12 (message during the relay, read at 2026-12-12 03:07 UTC)
+
+"Also: A new frontier model Astra 6.3 is out, feel free to run questions or stubborn problems that way. It seems
+to be quite good at math."
+
+What I did: looked it up before use, as the standing rule asks (OpenRouter lists `openai/gpt-6.3-astra` since
+2026-12-11 at the price of 6.2, $8 / $40 per million tokens in / out; its launch page reports 67.3 % at maximum
+effort on a set of difficult open research problems in mathematics, 78.5 % in a 24-hour mode that the API route
+does not offer; no other non-Anthropic model reported ahead of it). Two consultations started the same hour
+through liaison agents, each a dialogue capped at $3: the sub-exhaustive search question (conjecture 2, the
+program's central wall) and conjecture 12 for every base (`ADVISOR/BRIEF-LIAISON.md`, logs
+`ADVISOR/2026-12-12-*.md`). The month's ceiling stays $20 ($7.42 used before these). Answers are leads: nothing
+from an outside model is claimed before it is checked here.
+
