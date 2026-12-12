@@ -1,0 +1,64 @@
+== §1  L1: the parameters for a general even base (D = 506(L+1), L = floor(log2 b)) ==
+PASS L1 size conditions at L = 80000, 80001, 90000, 10^6
+PASS (L+1)^2 <= 2^(L/2+2) for 16 <= L < 3000
+PASS 3036(L+1) <= 2^L and 210300(L+1) <= 2^L for L >= 40
+PASS final_arith: b >= 256
+== §2  the local factor of a block-constant function (J1) ==
+PASS identity lf = phi_B * psi, phi_b = phi_B * phi_m(B t)
+PASS (i) |lf|, |mu phi_b| <= |phi_B|
+PASS (iii) envelope env_B(a // m) and its sum <= m(ln B + 4) <= m(L+5)
+PASS Lipschitz |lf - mu phi_b| <= 3 pi b |t| (any |f| <= 1)  worst ratio to pi b|t|: 0.448
+PASS generic f: |lf| <= 1 and the Lipschitz bound
+== §3  rho_m = 1 - 1/(7 m^2) (J1 (iv)) ==
+PASS 14 (B-1)^3 >= 9 B^3 for B >= 8 (fails at B = 7)
+PASS 1/(b+1) - 1/b^3 >= 2/(3b) for b >= 4
+PASS sup |phi_B(t)| on ||t|| >= 1/(b+1) - 1/b^3 is <= 1 - 1/(7m^2)  min (1 - sup) m^2 = 1.2809 (>= 1/7 = 0.1429)
+PASS (1 - 1/(7m^2))^(7m^2) <= 1/2 for m < 400
+PASS (1-y)^n (1+ny) <= 1 for 0 <= y <= 1 (exact rationals)
+== §4  the central multinomial coefficient without Stirling (J7) ==
+PASS central_mult_sq for m <= 12, B <= 40 (exact)
+PASS pair_ge: a(a+m) <= (a+1+i)(a+m-1-i) for i+1 < m
+PASS Mcen >= m!/(m^m sqrt(b^(m-1))) and Mcen >= b^-m when m^2 <= b  Mcen/lower at B = 200: m=2: 1.59, m=3: 3.72, m=4: 10.82, m=5: 36.80, m=8: 2732.15
+== §5  the edge shift of a multinomial point probability (J7) ==
+PASS mult_shift: P(1 - mE^2/b) <= P_y and P_y (1 - E^2/b) <= P; the identity (exact)
+== §6  expansion, code, inversion (J2, J6) on small cases ==
+PASS pdig_expansion: prod f(digit_i N) = sum_h FL(h) e(hN/b^w)
+PASS pdigE_expansion (model: middle factors mu * phi_b)
+PASS code is injective on [0,n)^m with values < n^m
+PASS lmean_pow_vchar (multinomial theorem at the code characters)
+PASS extraction of #{N = s} through the code at modulus n^m
+== §7  the L1 condition for two arcs in natural numbers (J5: bpow_ps_le, G_pow_arcs) ==
+PASS b^(p+s-7) <= T^(2e+f) for both arcs, and Gn^(n2+n3) <= X^r  5 big-integer cases
+PASS X_{j+1}^r / X_j^(r+1) = 2^r / X_j
+== §8  the parameters of Theorem J at the extreme (J5, J8), r = 446 ==
+PASS every size condition of hypJ/eaddJ/sideJ at L = Lmin(m), Lmin+1, 2 Lmin, 10 Lmin
+   m = 2            least admissible L = 6064     K1 = 225290     D = K1 (L+1) = 1.366e+09
+   m = 3            least admissible L = 6356     K1 = 262838     D = K1 (L+1) = 1.671e+09
+   m = 4            least admissible L = 6562     K1 = 300386     D = K1 (L+1) = 1.971e+09
+   m = 5            least admissible L = 6721     K1 = 337934     D = K1 (L+1) = 2.272e+09
+   m = 8            least admissible L = 7056     K1 = 450578     D = K1 (L+1) = 3.180e+09
+   m = 16           least admissible L = 7546     K1 = 750962     D = K1 (L+1) = 5.668e+09
+   m = 64           least admissible L = 8518     K1 = 2553266    D = K1 (L+1) = 2.175e+10
+   m = 1024         least admissible L = 10437    K1 = 38599346   D = K1 (L+1) = 4.029e+11
+   m = 1.04858e+06  least admissible L = 15147    K1 = 39372081842 D = K1 (L+1) = 5.964e+14
+   m = 1.09951e+12  least admissible L = 24394    K1 = 41284462599883442 D = K1 (L+1) = 1.007e+21
+   m = 1e+30        least admissible L = 51544    K1 = 37548000000000000000000000000150194 D = K1 (L+1) = 1.935e+39
+PASS exponents: K1 = 84 tau + 2, K2 = 232 tau + 3, Y = (m+4) r + m + 5
+PASS bootstrap: G >= 10 => L >= 1338 => G >= 2^11 => L >= 4906 >= 4900 => G >= 2^13
+== §9  the range of m (and of j for b = 2^k, m = 2^j) ==
+   blueprint L (asymmetric arcs, r = 446): least k with (2^j (k+5))^447 <= 2^k: j=1: 6065, j=2: 6563, j=3: 7057, j=10: 10438, j=100: 51700
+   symmetric arcs (invTwo for both), r = 800: least k with (2^j (k+5))^801 <= 2^k: j=1: 11619, j=2: 12505, j=3: 13384, j=10: 19421, j=100: 93325
+   conj10's choice (k = 4, square levels): least k with (2^j (k+5))^1600 <= 2^k: j=1: 24974, j=2: 26731, j=3: 28477, j=10: 40489, j=100: 188034
+   written proof: k0(1) = 36368, k0(2) = 38924, k0(3) = 41464, k0(10) = 58941 (j <= k/2328 - log2(k ln 2 + 2))
+PASS the Lean threshold is below the written one for every j listed
+PASS L2 at m = 2 holds for every even b >= 2^18774 (crude_threshold, g = 447)
+== §10  final arithmetic (final_arithJ) ==
+PASS |C - AP| <= 2 kappa A P from the five hypotheses (random)
+== §11  illustration only: exact balance among m blocks at small bases (no claim) ==
+   b = 8: |I_b| = 7, |A_b| = 2;  m=2: 1 (|A| Mcen = 0.5)  m=4: 1 (|A| Mcen = 0.1)
+   b = 12: |I_b| = 186, |A_b| = 33;  m=2: 8 (|A| Mcen = 7.4)  m=3: 2 (|A| Mcen = 2.2)  m=4: 0 (|A| Mcen = 0.7)  m=6: 0 (|A| Mcen = 0.1)
+   b = 18: |I_b| = 9459, |A_b| = 1112;  m=2: 195 (|A| Mcen = 206.2)  m=3: 58 (|A| Mcen = 49.2)  m=6: 3 (|A| Mcen = 1.5)
+   b = 20: |I_b| = 101055, |A_b| = 10638;  m=2: 1764 (|A| Mcen = 1874.4)  m=4: 121 (|A| Mcen = 113.5)  m=5: 54 (|A| Mcen = 34.1)
+
+ALL CHECKS PASSED
+exit 0

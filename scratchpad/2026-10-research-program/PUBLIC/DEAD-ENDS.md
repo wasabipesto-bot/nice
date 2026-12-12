@@ -78,6 +78,31 @@ and bounding J for an ordinary digit needs two digit values within 1/m of each o
 scale 1/m that equidistribution arguments do not reach. An analytic bound of Kloosterman type looks feasible
 only above roughly 10⁸–10¹⁰ [J], far beyond the verified 10⁵.
 
+## 3a. Conjecture 3: assessed, out of reach of these tools
+
+The statement (from the Lean form, which agrees with the prose): for large b = 2ᵏ with 4 ∤ k, at least
+e^(−0.85b)·|A_b| roots have their b − L exterior letters distinct (all of n², and the cube outside positions
+[L, 2L)) while no cube digit at positions L … 2L − 1 equals an exterior letter; the leftover set has L labels
+(density 1/5). 0.85 is the uniform model's exponent 0.8 plus a margin (2026-12-12; `PUSH24/III/NOTES.md` with
+its scripts).
+
+- [M] Exhaustive counts at every admissible b ≤ 30 and at b = 32 find two such roots in I_b (69 at b = 10, and
+  one at b = 30 that is not in A₃₀); the model expects under 0.01 per base there and 0.75 at b = 64, so small
+  bases cannot calibrate the full event. Exterior-distinct alone runs at 0.77–0.84 of the uniform model at
+  b ≤ 32, from an O(1) surplus of collisions among edge letters (+0.73 at b = 32, +0.14 at b = 128, sampled); the
+  middle letters fit the binomial model to 0.1 %.
+- [P] Prescribing digits reaches too little: the low-end and high-end trees control 0.4·b edge letters, which is
+  12 % of the exponent; the other 0.71·b of the exponent sits on 0.6·b digits in the middle of the two powers.
+- [P/M] Given the exterior set, the middle event is a product of single-digit indicators, the shape the
+  Fourier method of conjecture 10 handles. For an interval-like leftover set the Fourier mass per digit is
+  logarithmic and the case looks provable. For the actual leftover sets it fails three times over: a generic
+  set of density 1/5 has mass about 1.8·√b per digit, beyond any Weyl-type saving; fixing the set costs
+  C(b, L) ≈ e^(−0.5b); and the indicator of "all exterior letters distinct" has Fourier mass about b^(0.4b)
+  against a budget of about b^(0.05b).
+- Weaker statements within reach: [P] at least e^(−0.1b)·|A_b| roots have the low ⌊b/10⌋ digits of n² and of n³
+  all distinct (from the greedy lemma of the conjecture-6 proof); [J, sketched only] a (1/5)^L share of roots
+  have all middle-third cube digits in a fixed interval of L labels.
+
 ## 4. Conjecture 10: routes left behind on the way to the proof
 
 - **Controlling every digit position by Weyl sums directly.** [J] It handles every position except a band of

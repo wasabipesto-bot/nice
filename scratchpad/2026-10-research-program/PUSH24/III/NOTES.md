@@ -73,7 +73,7 @@ E1 = exterior distinct; E = the full event (`MiddleUsesLeftover`). Model = |·|�
 | 28 | 6 | 38,807,894 | 5,749,318 | 185 (238.92) | 19 (35.40) | 0 (0.023) | 0 | 0.0003 |
 | 29 | 6 | 83,151,498 | 5,939,393 | 259 (236.55) | 22 (16.90) | 0 (0.019) | 0 | 0.0001 |
 | 30 | 6 | 494,386,079 | 34,095,592 | 515 (644.89) | 36 (44.47) | **1** (0.041) | 0 (0.0028) | 0.0003 |
-| 32 ∈ ℬ | 7 | 2,335,175,978 | 150,656,514 | B32_E1I (2,866.23) | B32_E1A (184.92) | B32_EI (0.069) | B32_EA (0.0044) | 0.0002 |
+| 32 ∈ ℬ | 7 | 2,335,175,978 | 150,656,514 | 2,204 (2,866.23) | 138 (184.92) | 0 (0.069) | 0 (0.0044) | 0.0002 |
 
 (b = 4, 5, 9 are in `out_exact_a.txt`: nothing.) The E hit at b = 10 is n = 69 (nice ⇒ E). The E hit at b = 30
 is in I_30 but not in A_30.
@@ -83,7 +83,7 @@ expected number of E-roots, |A_b|·P, *decreases* until b ≈ 60 (|A_b| ≈ b^(b
 0.01 at every base from 12 to 32, and is ≈ 0.75 at b = 64 and e^17.8 at b = 128 [exact, `out_model.txt`]. The
 observed 2 hits at b ≤ 30 against a summed model of ≈ 0.35 (on I) are within Poisson noise for so few. (2) E1
 does calibrate: summed over b = 17–30 the observed/model ratio on I_b is 1121/1340.3 = **0.84**; per base it
-ranges 0.30 (b = 18) … 1.09 (b = 29). The deficit is the edge effect measured in 2.2 (an O(1) factor, shrinking
+ranges 0.30 (b = 18) … 1.09 (b = 29); at b = 32 ∈ ℬ it is 2,204/2,866 = **0.77** on I_32 and 138/184.9 = 0.75 on A_32 (12 parts, all completed, `out_exact_32.txt`). The deficit is the edge effect measured in 2.2 (an O(1) factor, shrinking
 with b). (3) The conditional middle event is on the model: over the E1 roots at b = 25, 28, 29 the number of
 middle letters in the leftover set follows Binomial(L, L/b) (`out_exact_hist.txt`; e.g. b = 29: 66/100/68/24/1
 against 64.5/100.9/65.8/22.9/4.5).

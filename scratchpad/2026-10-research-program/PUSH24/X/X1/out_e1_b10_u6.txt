@@ -1,0 +1,9 @@
+base 10; trials per cell 20; s = 3 (window starts at digit 3)
+deg  u  w   w/u  lin-bound(w>)  hit-rate  mean#found  E#solutions
+  2  6  6  1.00      18          0.00      0.00           1
+  2  6  9  1.50      18          0.00      0.00       0.001
+  2  6 12  2.00      18          0.10      0.10       1e-06
+  2  6 15  2.50      18          0.10      0.10       1e-09
+  2  6 18  3.00      18          0.00      0.00       1e-12
+  2  6 21  3.50      18          0.10      0.10       1e-15
+  2  6 24  4.00      18          0.15      0.15       1e-18

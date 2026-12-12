@@ -31,7 +31,7 @@ COPY = [
     ("DAN12/C1", "C1"), ("DAN12/C6", "C6"), ("DAN12/C6C", "C6C"), ("DAN12/C7", "C7"), ("DAN12/C8", "C8"),
     ("DAN12/C10", "C10"), ("DAN12/C10J", "C10J"), ("DAN12/C10S", "C10S"), ("DAN12/C10S3", "C10S3"),
     ("DAN12/C10D", "C10D"), ("DAN12/C10U", "C10U"), ("DAN12/C12", "C12"),
-    ("CUBE", "CUBE"), ("LEAN7", "LEAN7"), ("LEANC", "LEANC"), ("LEAN610", "LEAN610"),
+    ("CUBE", "CUBE"), ("LEAN7", "LEAN7"), ("LEANC", "LEANC"), ("LEAN610", "LEAN610"), ("PUSH24", "PUSH24"),
     ("CX", "CX"), ("N5/REVIEW.md", "N5/REVIEW.md"),
     ("BX/COMMON.md", "BX/COMMON.md"), ("BX/ROUND2.md", "BX/ROUND2.md"), ("BX/ROUND3.md", "BX/ROUND3.md"),
     ("BX/a1-progressions/NOTES.md", "BX/a1-progressions/NOTES.md"),
