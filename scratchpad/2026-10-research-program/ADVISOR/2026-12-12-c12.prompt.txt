@@ -104,9 +104,10 @@ M | (i − j)(i + j − 6). K(m − 2) = M/2 + 7 (M even) or M/2 + 6.5 (M odd) i
 - CROSS-END collisions (new, measured today): for each of the 92 surviving words above b = 1,000, the 2v low digits
   and the forced leading digits share at least 32 values. Splitting by kind (low square vs high square, low square
   vs high cube, low cube vs high square, low cube vs high cube), each kind alone is 0 in some word: no single kind
-  always fires. Without the digit-sum congruence, all end-passing words in 1,000 ≤ b ≤ 1,100 have ≥ 16 cross-end
-  repeats; but at b = 693 (m = 692, M = 173 prime) the word a = 690 = m − 2, c = 668 (c³ ≡ 16, c² ≡ 576), u = 76..93
-  passes both ends with ZERO cross-end repeats (it dies by the digit-sum congruence or later). [MIN_ROW]
+  always fires. Without the digit-sum congruence, all 8,412 end-passing words in 1,000 ≤ b ≤ 2,999 have ≥ 12
+  cross-end repeats (minimum at b = 1,109, a = m − 2, c = 322 with c³ ≡ −8, u = 142, v = 80); but at b = 693 (m = 692, M = 173 prime) the word a = 690 = m − 2, c = 668 (c³ ≡ 16, c² ≡ 576), u = 76..93
+  passes both ends with ZERO cross-end repeats (it dies by the digit-sum congruence or later).
+  b = 693 is the only base in 400–999 with an end-passing word free of cross-end repeats.
 
 =====================================================================================================
 4. WHAT FAILED, AND WHY

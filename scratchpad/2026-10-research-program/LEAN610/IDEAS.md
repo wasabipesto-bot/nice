@@ -134,3 +134,54 @@
 - runner S5 (conj6), 2026-12-12: `card_res_le` never needs `hfq` beyond `numE_not_dvd`, and `sum_resW_le`/`exists_prefix` use the resonance count for all a < b^λ, so the restriction a′ ≡ −1 (mod b) costs exactly the factor b the design budgets; the inequality actually used is 6·b^758 ≤ 2^λ (the check's S1), with b^800 < 2^λ leaving 42 powers of b spare, so λ = 760(ℓ+1) would do. `joint_count` uses `es_res` only through ¬Res ⇒ small sum, and `hJ4` only for (b²)^#J ≤ b⁸.
 
 - runner S6 (conj6), 2026-12-12: `powersetCard_filter_card` (C(#(G.filter q), j) = #{J ∈ powersetCard j G : q on J}) is absent from Mathlib (no `powersetCard_filter`), a small general lemma worth upstreaming; `params_ok` needs only b ≥ ≈10⁴·(3λ+κ+9), so `big_b`'s 8·10⁸ factor has five orders of room.
+
+## 2026-12-12 03:18 UTC — blueprint L (noted while designing `PUSH24/L/BLUEPRINT-L.md`; none pursued)
+
+**Strengthenings the redesign makes visible**
+
+1. *A lower threshold for conjecture 10 itself.* Two changes that have nothing to do with blocks lower the L¹
+   condition from G^1600 ≤ b (`conj10`) and G^2328 ≤ b (written) to G^447 ≤ b: (a) any κ < 1 will do in the sum over
+   levels (levels T_j = (b^c 2^j)^{r+1} and G^{E₁(r+1)} ≤ b^r give κ = r/(r+1); the written κ ≤ 1/3 was a choice);
+   (b) only h₂ needs the two-coefficient theorem: the arc of h₃ comes from the top coefficient alone
+   (`WeylTop.invTop 3`, exponents (10, 26)), so the level mass has exponent 400 + 46 instead of 800. Both are
+   proved in Lean in the scratch package (`transfer_top3`, `G_pow_arcs`). Consequence: Theorem J at m = 2 is
+   conjecture 10 for every even b ≥ 2^18774 with b mod 5 ≠ 1 and c = 1/4 (least power of two: 2^6065), against
+   B = 2^80000, c = 1/8. The same two remarks apply to the written proofs C10, C10J, C10S (their k₀ = 36369
+   would drop to about 6·10³ with these constants) and to `conj6`'s use of the inverse theorem, if any level sum
+   there has the same shape.
+2. *A further factor 2 in the range of j for Theorem J* (BLUEPRINT-L §8, O2): the envelope of the block function
+   ignores the factor ψ_v(t) = (1/m)Σ_c v(c)e(−cBt); with Parseval and a large-sieve inequality over the m block
+   phases, Σ_a g_v(a) ≍ √m·log b instead of m·log b, i.e. j ≲ 2k/447. Needs an analytic inequality in Lean.
+3. *The abstract comparison (`Loc`, `Arcs`, `HypL`, `chi_compareL`)* serves any function f of one digit with
+   |f| ≤ 1 for which an envelope and a bound ρ away from the integers are known: the low-half indicator (`conj10`
+   is an instance), block functions (L2), e(θ·digit) on a window (L3). Functions of the digit modulo m are *not*
+   instances: their local factor is large near every j/m, so the model needs more major arcs (as the digit sum
+   of n³ alone, C10S §10).
+4. *b = 2ᵏ:* with `Conj10.stabIndex_two_pow` the edge of Theorem J is D = 4K₁ instead of K₁(L+1) and the relative
+   error is O(m³/b) instead of O(m³(log b)²/b).
+5. *The local limit theorem for the vector of block counts* (C10J (ii)): `inversionJ`'s proof gives
+   |#{N = s} − q(s)| ≤ M·b^{−(m+2)} for every target s; only the comparison of q(s) with the multinomial off the
+   centre is missing.
+
+**Lemmas of general use that Mathlib (v4.36.0) does not have** (all proved in `scratch-l`)
+
+6. `central_mult_sq`: (m!)²(B!)^{2m}m^{2mB} ≤ ((mB)!)²B^{m−1}m^{2m}, i.e. the central multinomial probability
+   P(B) = (mB)!/(B!^m m^{mB}) satisfies P(B)²B^{m−1} ≥ P(1)² (P(B)²B^{m−1} is nondecreasing: pair the factors r and
+   m − r). For m = 2 it is blueprint 10's `central_sq`. No Stirling.
+7. `mult_ratio`, `mult_shift`: the ratio of a multinomial point probability E steps from the centre to the
+   central one, as a quotient of falling factorials, with the bounds 1 − mE²/b and (1 − E²/b)⁻¹.
+8. `one_sub_pow_le`: (1 − y)ⁿ(1 + ny) ≤ 1 for 0 ≤ y ≤ 1 (the upper companion of Bernoulli's inequality).
+9. `code_lt`, `code_inj`: uniqueness of base-n digits in the form Σ_{c<m} x_c n^c with `Finset.range`
+   (Mathlib has it for `Nat.ofDigits` on lists). With it, a finite Fourier inversion on (ℤ/n)^m reduces to one
+   on ℤ/n^m (`coeff_extract` at modulus n^m and the frequencies k·n^c/n^m).
+10. `bpow_ps_le`: the first half of the core's `G_pow_le` (b^{p+s−…} ≤ T^{2e+f}) as a lemma of its own; the core
+    could export it.
+
+**Remarks on the written proof (`DAN12/C10J/PROOF.md`)**
+
+11. Lemma 3.2′ (ρ_j by monotonicity of y·cot y and Taylor bounds) follows from two elementary bounds on the
+    Dirichlet kernel that the core already has (`norm_phi_le_near`, `norm_phi_le_inv`), with 1/(7m²) for 1/(6m²).
+12. Lemmas 8.1′–8.3′ (logarithms, Robbins) are not needed for the centre: items 6 and 7.
+13. §9: "(B2_j) is the only binding condition" is true for the parameters chosen there; with κ close to 1 and the
+    top-coefficient arc for h₃ the binding condition becomes G^{446+ε} ≤ b (item 1). No gap was found in the
+    written argument.

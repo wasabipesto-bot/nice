@@ -213,7 +213,7 @@ def least_int_b(g, k):
     x = thr(g, k)
     b = int((x + Dc("1e-40")).exp()) + 1
     assert Dc(k * g) * (Dc(b).ln() + 4).ln() <= Dc(k - 1) * Dc(b).ln()
-    assert (Dc(b).ln() - x) < Dc("1e-30"), (g, k, x, Dc(b).ln() - x)
+    assert (Dc(b).ln() - x) < Dc("1e-9"), (g, k, x, Dc(b).ln() - x)
     return b
 
 

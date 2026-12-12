@@ -6,8 +6,8 @@ basis is the finished package `conj10` (`LEAN610/conj10/`, design `LEAN610/BLUEP
 Checks behind this file: `PUSH24/L/blueprintL_check.py` (output `blueprintL_check_out.txt`, 7 s, cited as
 [Lc §n]) and the scratch Lake package `eventeo:~/research/leanc/scratch-l/` (cited by file: `Defs`, `Defs2`,
 `Extra` for statements; `Proofs`, `Proofs2`, `Proofs3`, `Proofs4` for proofs; `Names`). **Every Lean statement
-printed in a `lean` block below compiles there** (Lean 4 v4.36.0, the Mathlib of `conj10`; full builds
-`logs/full-02.log`, `logs/proofs4-01.log`, exit 0); what is *proved* there, not only stated, is marked
+printed in a `lean` block below compiles there** (Lean 4 v4.36.0, the Mathlib of `conj10`; last full build
+`logs/full-04.log`, exit 0); what is *proved* there, not only stated, is marked
 "**compiled**": the main theorems from their lemmas, and 36 of the lemmas themselves, about 1,100 of the
 ≈ 2,800 lines (list in §7, S0). Every library name in `code font` was run through `#check` (`logs/names-01.log`).
 Difficulty marks: ★ routine, ★★ needs care, ★★★ long or risky. "Core" = `DigitSumCore`; `Conj10.x` = a lemma of
@@ -1151,7 +1151,7 @@ theorem mult_shift {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (hb : 0 < b) (v 
 
 | name | proof | needs | |
 |---|---|---|---|
-| all ten | **compiled with proofs**: `pair_ge`, `prod_sq_ge`, `central_mult_sq'` (`Proofs`), `mult_ratio'`, `mult_shift'` (`Proofs3`), `Mcen_pos'`, `Mcen_sq_lower'`, `Mcen_lower'`, `Mcen_ge_pow'` (`Proofs4`); Appendix B.2, B.4 | `Nat.multinomial_spec`, `Nat.factorial_mul_descFactorial`, `Nat.pow_sub_le_descFactorial`, `Nat.descFactorial_le_pow`, `one_add_mul_le_pow` | done |
+| all ten | **compiled with proofs**: `pair_ge`, `prod_sq_ge`, `central_mult_sq'` (`Proofs`), `Mcen_pos'`, `mult_ratio'`, `mult_shift'` (`Proofs3`), `Mcen_sq_lower'`, `Mcen_lower'`, `Mcen_ge_pow'` (`Proofs4`); Appendix B.2, B.4 | `Nat.multinomial_spec`, `Nat.factorial_mul_descFactorial`, `Nat.pow_sub_le_descFactorial`, `Nat.descFactorial_le_pow`, `one_add_mul_le_pow` | done |
 
 The module `Multi` is finished in the scratch package.
 
@@ -1269,8 +1269,8 @@ unproved ones), and put in the proofs that exist (in `Proofs*.lean` the names ca
 | `Defs2.lean` | `expo3`, `arcsJ`; `side_aux`, `lower_arith`, `mainJ_r`, `mainJ`, `mainJ_lower` | `Transfer3`; `MainJ` |
 | `Proofs.lean` | `transfer_top3`; `bpow_ps_le`, `G_pow_arcs`; `pair_ge`, `prod_sq_ge`, `central_mult_sq` | `Transfer3`; `ParamsJ`; `Multi` |
 | `Proofs2.lean` | `lf_bfun_eq`, `tau_two_thirds`, `rho_scalar`, `norm_phiB_le_rho`, `one_sub_pow_le`, `rhoJ_pow` | `Blocks` |
-| `Proofs3.lean` | `GJ_facts`; `mult_ratio`, `mult_shift` | `ParamsJ`; `Multi` |
-| `Proofs4.lean` | `lf_zero`, `lf_add_int`, `norm_lf_le_one`, `norm_lmean_le_one`, `norm_lmean_phi_le_one`, `norm_lf_sub_lmean_le`, `norm_lf_sub_le`; `Mcen_pos`, `Mcen_sq_lower`, `Mcen_lower`, `Mcen_ge_pow`; `final_arithJ` | `Loc`; `Multi`; `MainJ` |
+| `Proofs3.lean` | `GJ_facts`; `Mcen_pos`, `mult_ratio`, `mult_shift` | `ParamsJ`; `Multi` |
+| `Proofs4.lean` | `lf_zero`, `lf_add_int`, `norm_lf_le_one`, `norm_lmean_le_one`, `norm_lmean_phi_le_one`, `norm_lf_sub_lmean_le`, `norm_lf_sub_le`; `Mcen_sq_lower`, `Mcen_lower`, `Mcen_ge_pow`; `final_arithJ` | `Loc`; `Multi`; `MainJ` |
 | `Proofs5.lean` | `ee_pow_nat'`, `blk_lt`, `code_succ`, `code_lt`, `code_inj`, `code_add`, `pdig_bfun_vchar`, `lmean_pow_vchar`; `lmean_bfun` | `CountJ`; `Blocks` |
 
 So after S0 the modules `Loc`, `Transfer3`, `Multi` are complete, and about 1,100 lines of the package exist.
@@ -1419,7 +1419,8 @@ theorem. Left out of the milestones; if wanted, it goes after M7 as M8 and needs
 
 ## Appendix B. Proofs compiled in the scratch package
 
-All of this compiles in `scratch-l` (`logs/full-02.log`, `proofs4-01.log`, `proofs5-01.log`). In `Proofs*.lean` the
+All of this compiles in `scratch-l` (`logs/full-04.log`; `#print axioms` of 19 of the proved lemmas shows
+`propext`, `Classical.choice`, `Quot.sound` only, `logs/axioms-02.log`). In `Proofs*.lean` the
 lemmas carry a prime because the unprimed names are `sorry` statements in `Defs2.lean`/`Extra.lean`; in the package
 they have no prime. `compareL`,
 `chi_compareL` and `conj10_even` are in `ScratchL/Defs.lean`; they are `Conj10.compare10`, `Conj10.chi_compare`,
@@ -1858,7 +1859,7 @@ theorem rhoJ_pow' {m : ℕ} (hm : 1 ≤ m) : rhoJ m ^ (7 * m ^ 2) ≤ 1 / 2 := b
   linarith
 ```
 
-`ScratchL/Proofs3.lean` (`ParamsJ`: `GJ_facts`; `Multi`: the edge shift):
+`ScratchL/Proofs3.lean` (`ParamsJ`: `GJ_facts`; `Multi`: `Mcen_pos`, the edge shift):
 
 ```lean
 theorem GJ_facts' {b m r : ℕ} (hm : 2 ≤ m) (hr1 : 1 ≤ r)
@@ -1898,6 +1899,13 @@ theorem GJ_facts' {b m r : ℕ} (hm : 2 ≤ m) (hr1 : 1 ≤ r)
   unfold GJ
   calc 2 ^ 13 ≤ 2 * 4911 := by norm_num
     _ ≤ m * (Nat.log 2 b + 5) := Nat.mul_le_mul hm (by omega)
+
+theorem Mcen_pos' {b m : ℕ} (hm : 1 ≤ m) : 0 < Mcen b m := by
+  unfold Mcen
+  have h1 : (0 : ℝ) < (b.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos b
+  have h2 : (0 : ℝ) < ((b / m).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
+  have h3 : (0 : ℝ) < (m : ℝ) := by exact_mod_cast (by omega : 0 < m)
+  positivity
 
 /-- the exact ratio of a shifted multinomial probability to the central one -/
 theorem mult_ratio' {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (v : ℕ → ℕ)
@@ -1956,7 +1964,7 @@ theorem mult_shift' {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (hb : 0 < b) (v
       (Nat.multinomial (range m) (fun c => b / m - v c) : ℝ) / (m : ℝ) ^ (b - E)
         * (1 - ((E ^ 2 : ℕ) : ℝ) / b) ≤ Mcen b m := by
   have hratio := mult_ratio' hm hmb v hv hE
-  have hP0 : 0 < Mcen b m := Mcen_pos hm
+  have hP0 : 0 < Mcen b m := Mcen_pos' hm
   obtain ⟨B, rfl⟩ := hmb
   have hdiv : m * B / m = B := Nat.mul_div_cancel_left B (by omega)
   rw [hdiv] at hratio ⊢
@@ -2139,13 +2147,6 @@ theorem norm_lf_sub_le' {b : ℕ} (hb : 0 < b) {f : ℕ → ℂ} (hf : ∀ a, �
   linarith
 
 /-! ## `Multi`, the rest -/
-
-theorem Mcen_pos' {b m : ℕ} (hm : 1 ≤ m) : 0 < Mcen b m := by
-  unfold Mcen
-  have h1 : (0 : ℝ) < (b.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos b
-  have h2 : (0 : ℝ) < ((b / m).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
-  have h3 : (0 : ℝ) < (m : ℝ) := by exact_mod_cast (by omega : 0 < m)
-  positivity
 
 theorem Mcen_sq_lower' {b m : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (hb : 0 < b) :
     ((m.factorial : ℝ) / (m : ℝ) ^ m) ^ 2 / (((b / m : ℕ) : ℝ)) ^ (m - 1) ≤ Mcen b m ^ 2 := by
@@ -2374,5 +2375,5 @@ theorem lmean_pow_vchar' {b m : ℕ} (hm : 0 < m) (hmb : m ∣ b) (hb : 0 < b) (
 ```
 
 ---
-**State of this file (2026-12-12 02:57 UTC): complete.** Sections 0–9 and the two appendices are written; nothing
+**State of this file (2026-12-12 03:17 UTC): complete.** Sections 0–9 and the two appendices are written; nothing
 is missing. The notes of the design run are in `PUSH24/L/NOTES.md`.

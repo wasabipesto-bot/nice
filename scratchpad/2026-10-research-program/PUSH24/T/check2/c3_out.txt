@@ -1,1 +1,5 @@
-rc=137
+sums: 1597  main-case sums: 14
+passes: {'n': 1597, 'main': 14, 'T1': 119, 'T2': 14, 'T3': 14, 'T4': 14, 'T5': 14, 'trivial': 1478}
+worst ratios (must be <= 1): {'T1': 0.0, 'T2a': 0.005, 'T2b': 0.01, 'T3a': 0.25, 'T3b': 0.01, 'T4': 0.2504, 'T5': 0.0983}
+failures: 0
+rc=0

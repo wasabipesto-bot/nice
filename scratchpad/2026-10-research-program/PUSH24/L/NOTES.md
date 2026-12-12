@@ -54,3 +54,27 @@ Kept current so that a successor can continue. Times are `date -u`.
   Mathlib; `Finset.prod_le_prod` is now the ordered-monoid lemma (ℕ), `Finset.prod_le_prod₀` the one with zero.
 - 02:40 `blueprintL_check.py`: ALL CHECKS PASSED, 7 s (`blueprintL_check_out.txt`).
 - 02:46 writing `BLUEPRINT-L.md`.
+- 02:46–02:57 `BLUEPRINT-L.md` written (sections 0–9, appendices A, B).
+- 02:57–03:17 more proofs in the scratch package, each file compiled (logs `proofs2-04`, `proofs3-02`,
+  `proofs4-01`, `proofs5-01`, full build `full-04`, axioms `axioms-02`): `Proofs2.lean` (`lf_bfun_eq'`,
+  `tau_two_thirds'`, `rho_scalar`, `norm_phiB_le_rho'`, `one_sub_pow_le'`, `rhoJ_pow'`), `Proofs3.lean`
+  (`GJ_facts'`, `Mcen_pos'`, `mult_ratio'`, `mult_shift'`), `Proofs4.lean` (the seven generic lemmas of `Loc`,
+  `Mcen_sq_lower'`, `Mcen_lower'`, `Mcen_ge_pow'`, `final_arithJ'`), `Proofs5.lean` (`ee_pow_nat''`, `blk_lt'`,
+  `code_succ`, `code_lt'`, `code_inj'`, `code_add'`, `pdig_bfun_vchar'`, `lmean_bfun'`, `lmean_pow_vchar'`).
+  36 lemmas proved in all; `#print axioms` on 19 of them: the three standard axioms only. One statement was
+  repaired: `mult_shift` takes `hb : 0 < b` (updated in `Defs2.lean` and in the blueprint).
+- 03:18 blueprint updated (compiled marks, §7 milestones without M4, risks, Appendix A items 11–14, Appendix B.4);
+  `LEAN610/IDEAS.md` appended ("blueprint L").
+
+## State at hand-back (03:18 UTC)
+
+- `BLUEPRINT-L.md`: complete (its last line says so). `blueprintL_check.py` + `blueprintL_check_out.txt`: all pass.
+- Scratch package `eventeo:~/research/leanc/scratch-l/`: builds, exit 0. Statements: `ScratchL/Defs.lean`,
+  `Defs2.lean`, `Extra.lean`. Proofs: `Proofs.lean` … `Proofs5.lean`. `Names.lean`, `Axioms.lean`: run with
+  `lake env lean`.
+- **Not done**: no lemma of `Even` (L1's parameters), `ExpandL`, the copies of `CompareL`, the rest of `CountJ`
+  (`chiL_coeffJ`, `chiML_coeffJ`, `qcoef_bal`, `card_bal`, `inversionJ`, `sum_Nedge`, …) and of `ParamsJ`
+  (`paramJ_le`, `sideJ`, `hsmall_termJ`, `hypJ`, `etaL_leJ`, `eaddJ`) is proved; L3 has an outline only
+  (blueprint §9), not checked.
+- A successor who wants to continue the design work rather than start the relay: the most useful next proofs
+  are `paramJ_le`/`sideJ` (R1) and `qcoef_bal` (R2).

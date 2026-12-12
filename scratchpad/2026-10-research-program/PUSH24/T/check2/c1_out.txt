@@ -88,11 +88,17 @@ OK   S3 D at k=4, d=2 = 1119
    written D(1), d=2: 60
    written D(1), d=3: 228
    written D(1), d=4: 1068
-Traceback (most recent call last):
-  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/PUSH24/T/check2/c1_thresholds_params.py", line 227, in <module>
-    b = least_int_b(g, k)
-  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/PUSH24/T/check2/c1_thresholds_params.py", line 216, in least_int_b
-    assert (Dc(b).ln() - x) < Dc("1e-30")
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
-rc=1
+OK   §2.2/§2.3 at the least INTEGER b for each (stage, d, k): side conditions, hQ/hV/hp/hs exact, E_small <= b^-(2A+1), E_big <= b^-(2A+2) in 60-digit logs: 432 sets
+floor: one-digit L1 envelope sum versus (2/pi) ln b + 2
+   b=2^8: centre on a cell edge 5.2328, centre mid-cell 5.4888, (2/pi)ln b = 3.5302, const = 1.703 / 1.959
+   b=2^10: centre on a cell edge 6.1153, centre mid-cell 6.3743, (2/pi)ln b = 4.4127, const = 1.703 / 1.962
+   b=2^12: centre on a cell edge 6.9979, centre mid-cell 7.2575, (2/pi)ln b = 5.2953, const = 1.703 / 1.962
+   b=2^14: centre on a cell edge 7.8804, centre mid-cell 8.1403, (2/pi)ln b = 6.1778, const = 1.703 / 1.962
+   ideal floor d=2 with constant 2.0: ln b > 7.74
+   ideal floor d=2 with constant 1.0: ln b > 6.59
+   ideal floor d=3 with constant 2.0: ln b > 14.52
+   ideal floor d=3 with constant 1.0: ln b > 13.61
+   ideal floor d=4 with constant 2.0: ln b > 22.27
+   ideal floor d=4 with constant 1.0: ln b > 21.49
+FAILURES: 0 []
+rc=0
