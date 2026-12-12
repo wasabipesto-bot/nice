@@ -241,6 +241,7 @@ the one of `ξ⁰ + 3k′p e` -/
 theorem lift_term {ns m : ℕ} (hb : 20 ≤ b) (hm : 8 ≤ m) (a : Strs) (L : ℕ → ℕ) (Hc : ℕ)
     {β : ℕ} (hβ : β ≤ 2) {μ₀ : Var b ns →₀ ℕ} (hμ₀ : μ₀ ∈ macroSet b ns m 3) (hY : μ₀ .Y = 0)
     {i : ℕ} (hi : i ∈ Icc 3 (m - 1)) (hδ : ¬ (b - 1) ∣ delta (macroOf b a 0 Hc) i (stateOf μ₀))
+    (hL : L i ≤ L (i - 1) + 4 * (b - 1))
     {e : ℕ} (he : (L (i - 1) + 4 * (b - 1) - L i) % (4 * (b - 1)) = e) (c : ℕ) :
     piSl b m (macroOf b a L Hc) 3 (μ₀ + Finsupp.single .Y (β * m + i)) c
       = perVec b (dd b ^ 2) (PP b)
@@ -259,7 +260,7 @@ theorem lift_term {ns m : ℕ} (hb : 20 ≤ b) (hm : 8 ≤ m) (a : Strs) (L : �
     rw [Nat.div_lt_iff_lt_mul (by omega)]
     calc _ < dd b ^ 3 := this
       _ = dd b ^ 2 * dd b := by ring
-  have hlift := upF_lift (by omega) hm a L Hc hμ (by rw [hYμ]; exact h3)
+  have hlift := upF_lift (by omega) hm a L Hc hμ (by rw [hYμ]; exact h3) (by rw [hYμ, h2]; exact hL)
   rw [hYμ, h1, h2, he, Nat.mod_eq_of_lt hlt] at hlift
   rw [hlift]
 
@@ -461,7 +462,8 @@ theorem lifts_exist {ns M₀ m : ℕ} (hb : 20 ≤ b) (hm : m = 2 * (b - 2) * M�
     simp only [Δ', him, ↓reduceDIte]; rw [← hNdef]; exact (Δ ⟨i, him⟩).isLt
   have he : (liftOf b Δ' (i - 1) + 4 * (b - 1) - liftOf b Δ' i) % (4 * (b - 1)) = Δ' i := by
     rw [liftOf_diff (by omega) Δ' (by have := Finset.mem_Icc.mp hi'.1; omega), Nat.mod_eq_of_lt hΔlt]
-  rw [Lifts.lift_term hb hm8 a (liftOf b Δ') Hc hβ hμ₀ hY hi'.1 hi'.2 he c]
+  rw [Lifts.lift_term hb hm8 a (liftOf b Δ') Hc hβ hμ₀ hY hi'.1 hi'.2
+    (by have := liftOf_lt (b := b) (by omega) Δ' i; omega) he c]
 
 /-- Lemma 7.4 for `b − 1` prime: no lifts are needed (orbit identity); not used by `conj5` (b − 1 composite
 occurs), kept as the first deliverable's statement -/

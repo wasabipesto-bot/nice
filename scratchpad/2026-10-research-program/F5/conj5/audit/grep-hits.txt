@@ -1,0 +1,122 @@
+Conj5/Arith.lean: Conj5/Arith.lean:10:namespace Conj5
+Conj5/Arith.lean: Conj5/Arith.lean:12:open Finset
+Conj5/Arith.lean: Conj5/Arith.lean:161:namespace Arith
+Conj5/Arith.lean: Conj5/Arith.lean:362:namespace Arith
+Conj5/Arith.lean: Conj5/Arith.lean:393:namespace Arith
+Conj5/Arith.lean: Conj5/Arith.lean:485:namespace Arith
+Conj5/Cosets.lean: Conj5/Cosets.lean:8:namespace Conj5
+Conj5/Cosets.lean: Conj5/Cosets.lean:10:open Finset
+Conj5/Design.lean: Conj5/Design.lean:11:namespace Conj5
+Conj5/Design.lean: Conj5/Design.lean:13:open Finset
+Conj5/HighPart.lean: Conj5/HighPart.lean:11:namespace Conj5
+Conj5/HighPart.lean: Conj5/HighPart.lean:13:open Finset
+Conj5/Lifts.lean: Conj5/Lifts.lean:11:namespace Conj5
+Conj5/Lifts.lean: Conj5/Lifts.lean:13:open Finset
+Conj5/Lifts.lean: Conj5/Lifts.lean:38:namespace Lifts
+Conj5/Lifts.lean: Conj5/Lifts.lean:123:namespace Lifts
+Conj5/Main.lean: Conj5/Main.lean:10:The order of the choices of PROOF §9, as definitions of `b` alone.  Every size is behind an `irreducible_def`
+Conj5/Main.lean: Conj5/Main.lean:15:namespace Conj5
+Conj5/Main.lean: Conj5/Main.lean:17:open Finset
+Conj5/Main.lean: Conj5/Main.lean:23:noncomputable irreducible_def M0 (b : ℕ) : ℕ :=
+Conj5/Main.lean: Conj5/Main.lean:66:noncomputable def etaRef (b : ℕ) (ν : Fin (nsw b)) : Bool := decide ((ν : ℕ) % (2 * JJ b) < JJ b)
+Conj5/Main.lean: Conj5/Main.lean:91:noncomputable irreducible_def V0 (b : ℕ) : ℕ :=
+Conj5/Main.lean: Conj5/Main.lean:95:noncomputable irreducible_def KK (b : ℕ) : ℕ :=
+Conj5/Main.lean: Conj5/Main.lean:192:  decide ((max (a ((ν : ℕ) / (2 * JJ b) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * JJ b) ∧
+Conj5/Main.lean: Conj5/Main.lean:232:  have h1 := hconv (fun n => decide (n % (2 * J) < J) = true ∧
+Conj5/Main.lean: Conj5/Main.lean:233:      decide ((max (a (n / (2 * J) + 1)) 0).toNat ≤ n % (2 * J) ∧
+Conj5/Main.lean: Conj5/Main.lean:235:  have h2 := hconv (fun n => decide (n % (2 * J) < J) = false ∧
+Conj5/Main.lean: Conj5/Main.lean:236:      decide ((max (a (n / (2 * J) + 1)) 0).toNat ≤ n % (2 * J) ∧
+Conj5/Main.lean: Conj5/Main.lean:239:      = ∑ ν ∈ univ.filter (fun ν : Fin (nsw b) => decide ((ν : ℕ) % (2 * J) < J) = true ∧
+Conj5/Main.lean: Conj5/Main.lean:240:        decide ((max (a ((ν : ℕ) / (2 * J) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * J) ∧
+Conj5/Main.lean: Conj5/Main.lean:243:      = ∑ ν ∈ univ.filter (fun ν : Fin (nsw b) => decide ((ν : ℕ) % (2 * J) < J) = false ∧
+Conj5/Main.lean: Conj5/Main.lean:244:        decide ((max (a ((ν : ℕ) / (2 * J) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * J) ∧
+Conj5/Main.lean: Conj5/Main.lean:258:  have s1 : ∑ q ∈ range (2 * J), (if decide ((c * (2 * J) + q) % (2 * J) < J) = true ∧
+Conj5/Main.lean: Conj5/Main.lean:259:      decide ((max (a ((c * (2 * J) + q) / (2 * J) + 1)) 0).toNat ≤ (c * (2 * J) + q) % (2 * J) ∧
+Conj5/Main.lean: Conj5/Main.lean:271:  have s2 : ∑ q ∈ range (2 * J), (if decide ((c * (2 * J) + q) % (2 * J) < J) = false ∧
+Conj5/Main.lean: Conj5/Main.lean:272:      decide ((max (a ((c * (2 * J) + q) / (2 * J) + 1)) 0).toNat ≤ (c * (2 * J) + q) % (2 * J) ∧
+Conj5/SwitchAux.lean: Conj5/SwitchAux.lean:7:merged-site coefficient `coeff_npoly_cube_triU`, and the namespace `Conj5.SwAux`) was moved unchanged to the end
+Conj5/Macro.lean: Conj5/Macro.lean:4:# The macro root: coefficients, states, bulk fractions, signs, lifts, slopes
+Conj5/Macro.lean: Conj5/Macro.lean:10:namespace Conj5
+Conj5/Macro.lean: Conj5/Macro.lean:12:open Finset MvPolynomial
+Conj5/Macro.lean: Conj5/Macro.lean:177:noncomputable instance {b ns : ℕ} (s s' : Var b ns →₀ ℕ) : Decidable (flt s s') := Classical.dec _
+Conj5/Macro.lean: Conj5/Macro.lean:196:  decide (∃ μ' ∈ macroSet b ns m j, ∃ s ≤ j, ¬ flt μ μ' ∧ kappa b m M j s μ' < 0 ∧
+Conj5/Macro.lean: Conj5/Macro.lean:241:With `φ` the indicator of the macro monomials above `μ` it is the upper mass of `f` above `μ`. -/
+Conj5/Macro.lean: Conj5/Macro.lean:1588:    sgnTop b m M 2 μ = decide (zdeg μ = 1) := by
+Conj5/Macro.lean: Conj5/Macro.lean:1645:(`L_{i} ≤ L_{i−1} + 4p`, e.g. every `L i < 4p`), without the macro-set hypothesis; `upF_lift` is this
+Conj5/Expansion.lean: Conj5/Expansion.lean:8:The sites of `n^j` are the monomials of `npoly ^ j` together with all macro monomials of `n^j` (zero
+Conj5/Expansion.lean: Conj5/Expansion.lean:13:namespace Conj5
+Conj5/Expansion.lean: Conj5/Expansion.lean:15:open Finset MvPolynomial
+Conj5/Expansion.lean: Conj5/Expansion.lean:58:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:60:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:207:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:209:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:363:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:365:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:397:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:501:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:503:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:645:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:647:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:775:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:777:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:901:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:903:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:1088:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:1090:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:1209:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:1211:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:1304:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:1306:open Fm
+Conj5/Expansion.lean: Conj5/Expansion.lean:1608:Plus the position bookkeeping the switch lemma needs (macro parts of sites, the sites between two members of
+Conj5/Expansion.lean: Conj5/Expansion.lean:1609:one group).  Everything is in the namespace `Conj5.SwAux` except the two facts.
+Conj5/Expansion.lean: Conj5/Expansion.lean:1612:namespace Conj5
+Conj5/Expansion.lean: Conj5/Expansion.lean:1614:open Finset MvPolynomial
+Conj5/Expansion.lean: Conj5/Expansion.lean:1616:set_option linter.unusedSectionVars false
+Conj5/Expansion.lean: Conj5/Expansion.lean:1618:namespace SwAux
+Conj5/Expansion.lean: Conj5/Expansion.lean:1995:open SwAux
+Conj5/Expansion.lean: Conj5/Expansion.lean:2097:namespace SwAux
+Conj5/Expansion.lean: Conj5/Expansion.lean:2106:    S.negLe b k = decide (S.num k < 0) := by
+Conj5/Expansion.lean: Conj5/Expansion.lean:2135:    S.negLt b k = decide neg := by
+Conj5/Expansion.lean: Conj5/Expansion.lean:2296:namespace SwAux
+Conj5/Expansion.lean: Conj5/Expansion.lean:2519:namespace SwAux
+Conj5/Expansion.lean: Conj5/Expansion.lean:2684:namespace SwAux
+Conj5/Expansion.lean: Conj5/Expansion.lean:2923:namespace SwAux
+Conj5/Expansion.lean: Conj5/Expansion.lean:3103:namespace SwAux
+Conj5/Expansion.lean: Conj5/Expansion.lean:3332:namespace Conj5
+Conj5/Expansion.lean: Conj5/Expansion.lean:3334:open Finset MvPolynomial
+Conj5/Expansion.lean: Conj5/Expansion.lean:3340:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:3529:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:3662:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:3698:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:3943:  · -- the upper fraction: label sites are `≡ 0 (mod d^j)`, the label-free sites above `k` are the macro
+Conj5/Expansion.lean: Conj5/Expansion.lean:4026:namespace Ex
+Conj5/Expansion.lean: Conj5/Expansion.lean:4317:depending on the macro data, the high part and the setting, not on `(V, x)` -/
+Conj5/Compare.lean: Conj5/Compare.lean:8:namespace Conj5
+Conj5/Compare.lean: Conj5/Compare.lean:10:open Finset
+Conj5/Sites.lean: Conj5/Sites.lean:9:site is *inherited* from the partial sum below it, so that a site with coefficient `0` behaves as a continuation
+Conj5/Sites.lean: Conj5/Sites.lean:14:namespace Conj5
+Conj5/Sites.lean: Conj5/Sites.lean:16:open Finset
+Conj5/Sites.lean: Conj5/Sites.lean:38:  decide (∑ l ∈ univ.filter (fun l => S.pos l ≤ S.pos k), S.num l * (b : ℤ) ^ S.pos l < 0)
+Conj5/Sites.lean: Conj5/Sites.lean:42:  decide (∑ l ∈ univ.filter (fun l => S.pos l < S.pos k), S.num l * (b : ℤ) ^ S.pos l < 0)
+Conj5/Sites.lean: Conj5/Sites.lean:76:  ((X / Q - (if neg && decide (Q ∣ X) then 1 else 0)) % (b : ℤ)).toNat
+Conj5/Sites.lean: Conj5/Sites.lean:119:namespace SitesAux
+Conj5/Sites.lean: Conj5/Sites.lean:121:set_option linter.unusedSectionVars false
+Conj5/Sites.lean: Conj5/Sites.lean:577:      = (gdig b D (b ^ r * fn % D) (decide negP) : ℤ) := by
+Conj5/Sites.lean: Conj5/Sites.lean:621:open SitesAux
+Conj5/Sites.lean: Conj5/Sites.lean:806:namespace SitesAux
+Conj5/Sites.lean: Conj5/Sites.lean:808:set_option linter.unusedSectionVars false
+Conj5/Switch.lean: Conj5/Switch.lean:11:namespace Conj5
+Conj5/Switch.lean: Conj5/Switch.lean:13:open Finset
+Conj5/Switch.lean: Conj5/Switch.lean:38:namespace Switch
+Conj5/Strings.lean: Conj5/Strings.lean:7:namespace Conj5
+Conj5/Strings.lean: Conj5/Strings.lean:9:open Finset
+Conj5/Strings.lean: Conj5/Strings.lean:20:namespace Strings
+Conj5/Strings.lean: Conj5/Strings.lean:283:namespace Strings
+Conj5/Formal.lean: Conj5/Formal.lean:13:so that every monomial of `npoly ^ j` *is* a site (a macro site `Y^a Z^S` times a pattern `(E, l)` of the
+Conj5/Formal.lean: Conj5/Formal.lean:19:namespace Conj5
+Conj5/Formal.lean: Conj5/Formal.lean:21:open Finset MvPolynomial
+Conj5/Formal.lean: Conj5/Formal.lean:129:offsets, and the top macro site `Y^{j(m+1)}` alone (a monomial `Y^{j(m+1)} Z^S`, `S ≠ ∅`, would lie above the
+Conj5/Formal.lean: Conj5/Formal.lean:168:namespace Fm
+Conj5/Formal.lean: Conj5/Formal.lean:170:open scoped Pointwise
+Conj5/Solve.lean: Conj5/Solve.lean:12:namespace Conj5
+Conj5/Solve.lean: Conj5/Solve.lean:14:open Finset

@@ -234,3 +234,9 @@
     cite D4.1/D4.2 from a setting with coprimality (G1): the Lean statements `phase_poly`, `numE_spec`,
     `EE_denom`, `res_of_g2`, `g1_int` have no such hypothesis, so G1 costs nothing in Lean. (b) Corollary 6.1's
     edge term 2(b − g) + 1 is not optimal for the same reason as item 4.
+
+- (SW2, 2026-12-12, F5) The blueprint's F5-D2 phrase "the site just below a moved site is in the same group (one more
+  lower copy)" is imprecise: the nearest site below can be another member of the same group (e.g. an upper copy at a
+  smaller ν). The proof only needs "every site between k and its lower copy is in k's group" (`SwAux.between_lower`).
+  Also: `coeff_add_pow_grade` (binomial theorem restricted to one grade of an additive weight) is a small general
+  `MvPolynomial` lemma absent from Mathlib.

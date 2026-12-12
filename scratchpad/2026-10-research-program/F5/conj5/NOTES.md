@@ -6,6 +6,12 @@ Leg brief: `F5/BRIEF-LEG.md`.
 
 ## State
 
+- 2026-12-12 17:29 UTC, EA2: **package complete.** The last five `Expansion` statements (`negLe_clusterTop`,
+  `Fcnt_sum`, `count_affine`, `Fcnt_ns`, `Fcnt_affine`) proved; no `sorry` anywhere (`grep -rn sorry Conj5/ Conj5.lean`:
+  0 lines). Integration `e9cebd4`, full build exit 0, 18,342 jobs, 0 `sorry` warnings (`logs/ea2-handin.log` in c5-ea2);
+  `Check.lean` exit 0, no `sorryAx` (`logs/ea2-check.log`); `conj5_holds`, `theoremA`, `theoremC` depend on
+  `[propext, Classical.choice, Quot.sound]`. The content of `SwitchAux` moved unchanged into `Expansion` (see EA2).
+
 - 2026-12-12 13:53 UTC, S0: skeleton complete, commit `b193366`. 156 definitions/structures, 104 theorems:
   93 `sorry`, 9 proved, `theoremA`/`conj5_holds` proved from `theoremC` (`proved*`). Full build exit 0
   (`logs/s0-build.log`: 18,340 jobs, only `Conj5.*` compiled, nothing fetched, 1 min 43 s; 93 `sorry` warnings).
@@ -16,6 +22,15 @@ Leg brief: `F5/BRIEF-LEG.md`.
 
 - 2026-12-12 14:28 UTC, SITES: all 10 `sorry`s of `Conj5.Sites` proved, merge `683dcff` (handed in; full build
   exit 0, 18,340 jobs, 39 `sorry` warnings, none in `Sites`; `logs/sites-handin.log`).
+
+- 2026-12-12 15:31 UTC, SW2: `moved_site_ok`, `switch_one` proved (leg SWITCH complete: no `sorry` in `Switch`),
+  new module `Conj5.SwitchAux` (1,737 lines, no `sorry`). Integration `17bb9da`, full build exit 0, 18,342 jobs,
+  16 `sorry` warnings, none in `Switch`/`SwitchAux` (`logs/sw2-handin.log`, `logs/sw2-check.log`).
+
+- 2026-12-12 16:21 UTC, FM: the 4 `Formal` statements (`support_npoly_pow`, `coeff_npoly_pow_int`,
+  `coeff_npoly_pow_macro`, `evalB_npoly`) proved, axiom-clean; no `sorry` left in `Formal`. Proof text is EAF's
+  (c5-eaf `3ec2f2b`), copied unchanged; FM commit `fbb55a8`. Full build exit 0, 18,342 jobs, 9 `sorry` warnings,
+  all in `Expansion` (`logs/fm-handin.log`, `logs/fm-check.log` in c5-fm).
 
 ## Layout
 
@@ -113,10 +128,10 @@ belongs to STRINGS; `Solve` and `Main` to SOLVE+MAIN.
 | `Formal` | `mpos_add` | §5.4, F5-D3 | proved | FORMAL |
 | `Formal` | `zdeg_add` | §5.4 | proved | FORMAL |
 | `Formal` | `ldeg_add` | §5.4 | proved | FORMAL |
-| `Formal` | `support_npoly_pow` | §5.4, F5-D3 | sorry | FORMAL |
-| `Formal` | `coeff_npoly_pow_int` | §5.4, F5-D3 | sorry | FORMAL |
-| `Formal` | `coeff_npoly_pow_macro` | §5.4, F5-D3 | sorry | FORMAL |
-| `Formal` | `evalB_npoly` | §5.4 | sorry | FORMAL |
+| `Formal` | `support_npoly_pow` | §5.4, F5-D3 | proved (EAF's proof, handed in by FM) | FORMAL |
+| `Formal` | `coeff_npoly_pow_int` | §5.4, F5-D3 | proved (EAF's proof, handed in by FM) | FORMAL |
+| `Formal` | `coeff_npoly_pow_macro` | §5.4, F5-D3 | proved (EAF's proof, handed in by FM) | FORMAL |
+| `Formal` | `evalB_npoly` | §5.4 | proved (EAF's proof, handed in by FM) | FORMAL |
 | `Design` | `t0_sums_sep` | §5.5 | proved | DESIGN |
 | `Design` | `t0_shape` | §5.5 | proved | DESIGN |
 | `Design` | `chamber_sep` | §5.5 | proved | DESIGN |
@@ -144,33 +159,33 @@ belongs to STRINGS; `Solve` and `Main` to SOLVE+MAIN.
 | `HighPart` | `pattern_near_code` | §5.8, F5-D10, F5-D2 | proved | HIGH |
 | `HighPart` | `pattern_lower` | §5.8, F5-D2 | proved | HIGH |
 | `HighPart` | `pattern_le_top` | §5.8 | proved | HIGH |
-| `Expansion` | `topSite_mem` | §5.9 | sorry | EXPAND |
-| `Expansion` | `siteList_ok` | §5.9 | sorry | EXPAND |
-| `Expansion` | `len_nR` | §5.9, F5-D4 | sorry | EXPAND |
-| `Expansion` | `nR_mod` | §5.9 | sorry | EXPAND |
-| `Expansion` | `negLe_clusterTop` | §5.9, F5-D10 | sorry | AFFINE |
-| `Expansion` | `Fcnt_ns` | §5.9 | sorry | FORMAL |
-| `Expansion` | `Fcnt_sum` | §5.9, F5-D6 | sorry | AFFINE |
-| `Expansion` | `count_affine` | §5.9, F5-D10 | sorry | AFFINE |
-| `Expansion` | `Fcnt_affine` | §5.9 | sorry | FORMAL |
-| `Switch` | `moved_site_ok` | §5.10, F5-D2 | sorry | SWITCH |
-| `Switch` | `switch_one` | §5.10, F5-D2 | sorry | SWITCH |
+| `Expansion` | `topSite_mem` | §5.9 | proved (E2: + `1 ≤ H.Atop`) | EXPAND |
+| `Expansion` | `siteList_ok` | §5.9 | proved (E2: `RootOk.hch`) | EXPAND |
+| `Expansion` | `len_nR` | §5.9, F5-D4 | proved | EXPAND |
+| `Expansion` | `nR_mod` | §5.9 | proved | EXPAND |
+| `Expansion` | `negLe_clusterTop` | §5.9, F5-D10 | proved (EA2) | AFFINE |
+| `Expansion` | `Fcnt_ns` | §5.9 | proved (EA2) | FORMAL |
+| `Expansion` | `Fcnt_sum` | §5.9, F5-D6 | proved (EA2) | AFFINE |
+| `Expansion` | `count_affine` | §5.9, F5-D10 | proved (EA2) | AFFINE |
+| `Expansion` | `Fcnt_affine` | §5.9 | proved (EA2) | FORMAL |
+| `Switch` | `moved_site_ok` | §5.10, F5-D2 | proved* (SW2, via `SwAux.moved_ok`) | SWITCH |
+| `Switch` | `switch_one` | §5.10, F5-D2 | proved* (SW2, via `SwAux.switch_one_aux`) | SWITCH |
 | `Switch` | `switch_many` | §5.10 | proved* (from `switch_one`) | SWITCH |
-| `Compare` | `Fcnt_cols` | §5.11 | sorry | COMPARE |
-| `Compare` | `Gam_prob` | §5.11 | sorry | COMPARE |
-| `Compare` | `Gam_sq` | §5.11 | sorry | COMPARE |
-| `Compare` | `Gam_cu` | §5.11 | sorry | COMPARE |
-| `Compare` | `F_close` | §5.11 | sorry | COMPARE |
+| `Compare` | `Fcnt_cols` | §5.11 | proved | COMPARE |
+| `Compare` | `Gam_prob` | §5.11 | proved | COMPARE |
+| `Compare` | `Gam_sq` | §5.11 | proved | COMPARE |
+| `Compare` | `Gam_cu` | §5.11 | proved | COMPARE |
+| `Compare` | `F_close` | §5.11 | proved | COMPARE |
 | `Lifts` | `exists_small_of_sum_sq` | §5.12, F5-D5 | proved | STRINGS |
 | `Lifts` | `sum_sq_indep` | §5.12, F5-D5 | proved | STRINGS |
 | `Lifts` | `liftOf_lt` | §5.12 | proved | STRINGS |
 | `Lifts` | `liftOf_diff` | §5.12, F5-D5 | proved | STRINGS |
 | `Lifts` | `lifts_exist` | §5.12, F5-D5 | proved (no sorryAx since FIX1) | STRINGS |
 | `Lifts` | `lifts_prime` | §5.12 | proved (no sorryAx since FIX1) | STRINGS |
-| `Solve` | `slope_of_box` | §5.13, F5-D6 | sorry | SOLVE+MAIN |
-| `Solve` | `sys_lower` | §5.13, F5-D6 | sorry | SOLVE+MAIN |
-| `Solve` | `solve_round` | §5.13 | sorry | SOLVE+MAIN |
-| `Main` | `theoremC` | §5.14, F5-D4 | sorry | SOLVE+MAIN |
+| `Solve` | `slope_of_box` | §5.13, F5-D6 | proved | SOLVE+MAIN |
+| `Solve` | `sys_lower` | §5.13, F5-D6 | proved | SOLVE+MAIN |
+| `Solve` | `solve_round` | §5.13 | proved | SOLVE+MAIN |
+| `Main` | `theoremC` | §5.14, F5-D4 | proved (sorryAx only via Expansion/Formal) | SOLVE+MAIN |
 | `Main` | `theoremA` | §5.14 | proved* | SOLVE+MAIN |
 | `Main` | `conj5_holds` | §5.14 | proved* | SOLVE+MAIN |
 
@@ -182,15 +197,15 @@ belongs to STRINGS; `Solve` and `Main` to SOLVE+MAIN.
 | MACRO | 0 | 7 (`upF_lift` as repaired, E1; + `upF_lift_of_le`) |
 | HIGH | 0 | 7 |
 | EXPAND | 4 | 0 |
-| COMPARE | 5 | 0 |
+| COMPARE | 0 | 5 |
 | DESIGN | 0 | 10 |
-| AFFINE | 3 | 0 |
+| AFFINE | 0 | 3 (EA2) |
 | COSETS | 0 | 13 |
 | STRINGS | 7 | 2 |
-| SWITCH | 3 | 0 |
-| FORMAL | 6 | 4 |
+| SWITCH | 0 | 3 (SW2; + 4 facts and ≈110 aux lemmas in `Conj5.SwitchAux`) |
+| FORMAL | 0 | 10 (`Fcnt_ns`, `Fcnt_affine` by EA2) |
 | ARITH | 0 | 17 |
-| SOLVE+MAIN | 4 | 2 |
+| SOLVE+MAIN | 0 | 6 |
 | total | 39 | 65 |
 
 ### Per module
@@ -200,7 +215,7 @@ belongs to STRINGS; `Solve` and `Main` to SOLVE+MAIN.
 | `Sites` | 18 | 10 (+39 aux in `Conj5.SitesAux`) | 0 |
 | `Arith` | 13 (+1 aux `Arith.pcnt`) | 17 (+13 aux) | 0 |
 | `Cosets` | 5 (+2 aux `csz`, `WW`) | 13 (+28 aux) | 0 |
-| `Formal` | 20 | 4 | 4 |
+| `Formal` | 20 | 8 (+≈40 aux in `Conj5.Fm`) | 0 |
 | `Design` | 22 | 10 | 0 |
 | `Macro` | 21 | 0 | 7 |
 | `Strings` | 4 | 0 | 3 |
@@ -243,6 +258,11 @@ in namespace `Conj5`):
 - `.lake/packages` links point at the final directories (`readlink -f`); for this tree they are the same targets as
   `knice`'s links (those already point at real directories).
 - Added: `Check.lean`, `.gitignore` (`.lake/`, `logs/`).
+- **(EA2) The body of `Conj5/SwitchAux.lean` (SW2's ≈1,720 lines: `coeff_npoly_pow_split`, `coeff_Hplus_pow_pos`,
+  `coeff_npoly_cube_triU`, namespace `Conj5.SwAux`) moved unchanged into `Conj5/Expansion.lean`** (between `nR_mod` and
+  EA2's auxiliary lemmas, wrapped as its own `namespace Conj5 … end Conj5` block), because `negLe_clusterTop` and
+  `count_affine` need it and `SwitchAux` imports `Expansion`. `SwitchAux.lean` is now an import-only stub, so the
+  import chain and every declaration name are unchanged; no statement or definition changed.
 - Not stated (the blueprint names them without a statement): the spec lemmas `liftsOf_spec`, `Eof_spec`,
   `M0_ge`, `KK_ge` that §5.14 asks the SOLVE+MAIN leg to "give first" (state them in `Main` as auxiliary lemmas);
   `mono_split`, `mpos_split` of §7.1 risk 2 (EXPAND states them in `Expansion` or asks FORMAL).
@@ -271,6 +291,10 @@ in namespace `Conj5`):
 
 ## For the director
 
+- **(EAF, 2026-12-12) Erratum E2 applied** (`F5/ERRATA.md`): `RootOk` now carries `hch : Chamber …`; `topSite_mem`
+  takes `(hA : 1 ≤ H.Atop)`. `Main` (`theoremC`) and `SwitchAux` adjusted (one line / three call sites); handed in,
+  full build exit 0. Written proof (Def. 6.4, Def. 6.1) states both conditions: blueprint restatement errors only.
+
 - **(MACRO, 2026-12-12) `upF_lift` is false as stated.** [RESOLVED by FIX1: erratum E1, `F5/ERRATA.md`.] It has no bound on `L`, and the shift is written with the
   truncated natural difference `(L (i−1) + 4p − L i) % 4p` (i := μ.Y % m). Lemma 3.8 (proved here as
   `upF_lift_of_le`) gives `ξ_L ≡ ξ_0 + 3k′p(L_{i−1} − L_i) (mod d²)` for all `L`; when `L i > L (i−1) + 4p` the
@@ -286,6 +310,19 @@ in namespace `Conj5`):
   `upF_lift`, so its proof currently rests on a false statement; switching that call to `upF_lift_of_le` (with
   `liftOf_lt`) removes the problem.**
 
+- (SW2, 2026-12-12) **Resolved**: the two facts below are stated and proved in the new module `Conj5.SwitchAux`
+  (`coeff_npoly_pow_split`, `coeff_Hplus_pow_pos`, `coeff_npoly_cube_triU`, `mem_support_cube_triU`; axiom-clean);
+  `moved_site_ok` and `switch_one` are proved with their statements unchanged. Nothing false found. One remark for
+  EXPAND: `RootOk` gives only `Sep` (Definition 6.4), which does not forbid two *different* offset multisets with the
+  *same* sum (e.g. x₀+x₃ = x₁+x₂ is compatible with every clause of `Sep`); then two macro monomials of `macroSet`
+  would share a position and `siteList_ok`'s injectivity would fail. Under `Chamber` the sums are distinct
+  (`chamber_order`, `t0_sums_sep`), so the route through Main is fine, but `siteList_ok` as stated (hypothesis
+  `RootOk`) may need distinct sums; SW2 uses only `siteList_ok`'s statement (its `inj`) for this, so nothing in
+  `Switch` changes if `Sep`/`RootOk` is strengthened. Counterexample shape (not compiled): x_j = (N + j)·Θ with
+  P | Θ, N > 2b, V a multiple of P with 3x_{b−1} + Θ ≤ V: every clause of `Sep` holds (all offset sums are multiples
+  of Θ), yet `Y^0 Z_0 Z_3` and `Y^0 Z_1 Z_2` are two sites of `siteList … 2` at the same position, so `(siteList_ok …).1.inj`
+  is false. Repair suggestion for EAF: add "distinct multisets have distinct sums" to `Sep`/`RootOk`, or derive
+  `RootOk.hsep` from `Chamber` (which is what Main has).
 - (SS, 2026-12-12) Not false, a statement gap: `switch_one`/`moved_site_ok` need two facts no module states: the
   exact coefficient 6·X·aC of `Y^{3(m+1)} U_ν V_ν W_ν` in `npoly³` (with support membership), and the coefficient
   factorisation of F5-D3.2 with positive label-part coefficients. Suggest FORMAL (or a repair leg) states and proves
@@ -533,3 +570,190 @@ the four-shift rule `Wt_R_mul` repeatedly); `simp` does not fire `OfNat` lemmas 
 (use `Wt_two_mul`); `cosets` defines `gg_dvd` (mine is `gg_dvd_pd`). Auxiliary names in `Macro` that later modules
 must not reuse: `Wt*`, `IsIntP*`, `eY`, `eZ`, `S0`, `P0`, `P1`, `Ecol`, `Gcol`, `phiM`, `ind1`, `t0_pos`,
 `t0_strictMono'`, `tsum_nonneg`, `tsum_add`, `dd_ne_zero`, `dd_ge`, `dd_sq_facts`, `dd_twoP`, `if_pos'`, `if_neg'`.
+
+## FIX1 (2026-12-12, runner FIX1, clone `c5-fix1`): erratum E1
+
+Director's decision: remove the false `upF_lift` and repair its use. The written proof is not affected (PROOF
+Lemma 3.8 is for integer L with the integer difference; Definition 4.2 / Lemma 7.4 take L ∈ {0,…,4p−1}^m): the
+error was the blueprint's ℕ restatement only. `Macro.upF_lift` now has `hL : L (μ .Y % m) ≤ L (μ .Y % m - 1) +
+4 * (b - 1)` and is proved by `upF_lift_of_le` (kept); `Lifts.lift_term` takes the same `hL`, supplied in
+`lifts_exist` from `liftOf_lt`. Statements of `lifts_exist`, `lifts_prime`, `liftsOf_spec` unchanged; their axioms
+(and `upF_lift`'s) are now `[propext, Classical.choice, Quot.sound]`. Commit `0524174`; hand-in full build exit 0,
+18,340 jobs, 24 `sorry` warnings (`logs/fix1-handin.log`). Record: `F5/ERRATA.md`.
+
+## SW2 (2026-12-12, runner SW2, clone `c5-sw2`; leg SWITCH, end)
+
+- **Done**: `moved_site_ok`, `switch_one` proved, statements unchanged (`Switch.lean` now imports `Conj5.SwitchAux`
+  and calls `SwAux.moved_ok`, `SwAux.switch_one_aux`). `SwitchAux` added to `Conj5.lean` and `Check.lean`.
+  Axioms: the four facts below: propext/Classical.choice/Quot.sound only. `moved_site_ok`, `switch_one`,
+  `switch_many`: + `sorryAx`, only through statements of EAF: `siteList_ok`, `topSite_mem` (Expansion),
+  `support_npoly_pow`, `coeff_npoly_pow_int` (Formal).
+- **The two facts of SS's gap**, as stated in `SwitchAux` (namespace `Conj5`):
+  1. `coeff_npoly_pow_split`: for `ldeg s ≤ j`, `(npoly^j).coeff s = C(j, ldeg s) ·
+     (n0poly^(j − ldeg s) · Y^(ldeg s·(m+1))).coeff (macroPart s) · (Hplus^(ldeg s)).coeff (labelPart s)`;
+     `coeff_Hplus_pow_pos`: every label-only `L` has `0 < (Hplus^(ldeg L)).coeff L` (hyp. `7 ≤ b`, `1 ≤ c_ν`, `1 ≤ A_top`).
+  2. `coeff_npoly_cube_triU`: `(npoly³).coeff (topM 3 + triU ν) = 6·XX·aC(c_ν)`; `mem_support_cube_triU`.
+  Both were true as SS formulated them.
+- **How** (for EAF/FORMAL, who may reuse): a generic toolkit on `MvPolynomial σ ℚ` (`SwAux.SuppP`, `HomF` = graded by
+  an additive `f`; `coeff_add_pow_grade` = the binomial theorem restricted to one grade; `Singles.coeff_cube`);
+  `coeff_mul_split` (macro-only × label-only); `wt_npoly`/`zdeg_top_col` (weight 3·deg_Y + deg_Z ≤ 3(m+1) per factor,
+  so the top column carries no `Z`); `macroPart_mem` (the macro part of every site is in `macroSet`, via
+  `exists_optMono`); `macro_sep` (macro parts at different positions are Θ apart, from `Sep`);
+  `same_macro_between`; pattern lemmas `between_lower`, `between_triU`; `num_sign` (sign of a numerator = sign of
+  its macro factor `gc`). **The site just below a moved site is not always "one more lower copy"** (e.g. hi at
+  ν₁ vs lo at ν₀ < ν₁ can lie between); the proof uses instead: every site strictly between `k` and its lower copy
+  has the same macro part and collapsed multiset (hence a numerator of the same strict sign), then
+  `negLt_of_block`. `count_recoef`'s merged site: `up = 0` (all sites above have label degree ≥ 1) and
+  `negLt = false` (the site just below is `topM 3 + lo hi²`, positive).
+- Pitfalls met: `MvPolynomial.coeff_add` is protected (write it in full); `Finset.HasAntidiagonal.mem_antidiagonal`;
+  `Finset.sum_apply'` for Finsupp sums; `set` + later `rw` re-introduces the unfolded term (omega then sees two atoms);
+  `simp` on `Finsupp.single .Y (3*(m+1))` rewrites it into a product (use `simp only`).
+
+## CM (2026-12-12, runner CM, clone `c5-cm`; legs COMPARE and SOLVE+MAIN)
+
+- **All 9 statements proved; no `sorry` in `Compare`, `Solve`, `Main`.** Hand-ins: COMPARE at `3019206`, SOLVE at
+  `8b81088`, MAIN at `7bfbfc5` (full build exit 0, 18,342 jobs; the only `sorry` warnings left in the package are
+  `Formal` 4 and `Expansion` 9). Statements and definitions unchanged (only `sorry` bodies replaced; auxiliary
+  lemmas inserted). Lines: `Compare` 75 → 1577, `Solve` 53 → 521, `Main` 111 → 557 (+2,416 in all).
+- `#print axioms` (`logs/checkcm.log` in the clone, file `logs/CheckCM.lean`): `Fcnt_cols`, `Gam_prob`, `Gam_sq`,
+  `Gam_cu`, `F_close`, `slope_of_box`, `sys_lower`, `solve_round`, `M0_ge`, `KK_ge`, `Eof_spec`, `main_switch`:
+  `propext`, `Classical.choice`, `Quot.sound`. `theoremC`, `theoremA`, `conj5_holds`: those plus `sorryAx`, which
+  enters only through the unproved statements of `Formal` (`support_npoly_pow`, `coeff_npoly_pow_int`,
+  `coeff_npoly_pow_macro`, `evalB_npoly`) and `Expansion` (`topSite_mem`, `siteList_ok`, `len_nR`, `nR_mod`,
+  `negLe_clusterTop`, `Fcnt_ns`, `Fcnt_sum`, `count_affine`, `Fcnt_affine`). `theoremC` uses directly
+  `count_affine`, `len_nR`, `nR_mod`, `Fcnt_sum`, `Fcnt_ns`, `Fcnt_affine`, and the others through `switch_many`.
+- **`theoremC` needed no extra side hypothesis** from any other module (risk 1 of §7.1 did not materialise here).
+  One step the blueprint does not spell out: `Eof` is an ε-choice, so `Σ_c Eof c` is known only via a point of
+  the chamber; `main_chamber` (nominal offsets rounded to multiples of `P`) gives one for the same `V`, and then
+  `Eof = E` of `count_affine` pointwise. Spec lemmas stated in `Main` (blueprint names, no text there):
+  `M0_ge` (1 ≤ M₀, 8 ≤ m, 24ιp²/ρ ≤ m, 3b·C(b+3,3) < η²m, 0 < η), `KK_ge` (`V0of b r A ≤ V0 b` for r < p,
+  A < b^jmax, and `5(m+1)(V₀+P) + 5T_r + 5 jmax + 5 ≤ K(b)`), `Eof_spec` (ε-spec from any existence).
+  `liftsOf_spec` was added in `Main` by the STRINGS runner (SS) and is used as is.
+- Routes. COMPARE: the column order is handled by the key `(Y, tsum)` (`cmpKey`, injective on `macroSet` by
+  `des_sep_counts`); `succM` is characterised by `cmp_succ_spec`/`cmp_succ_eq`; telescoping up to a threshold
+  `cmp_tele` (successor is a bijection `D_θ → (D_θ \ {Y^a}) ∪ {ν}`), whole column `cmp_col_sum = 1`, gaps
+  ≥ 0 on the box (`cmp_gapQ_nonneg`), translation of columns `cmp_gapQ_shift`/`cmp_col_shift`. `Gam_sq` by
+  states (`cmp_state_iff`) and bands (`cmp_sum_band`) with thresholds `t⁰_l`, `3/10`, `1`. `F_close`: the ideal
+  square law is the mixture `cmp_Sid_mix`; square bands `cmp_sq_band` (≤ p(p−2)+3 each), cube bands
+  `cmp_cu_band` (≤ bηm + 2p + 1 each, `LiftOk` + the unit `υ` permuting the residues, `cmp_count` from
+  `strOf_spec`'s difference bound), 7 + 12 boundary columns; total 2p² + 2p + 28 + 3bηm ≤ 3p² + 3bηm.
+  SOLVE: `slv_line` (a map affine along lines through t⁰, bounded on the box, has slope ≤ 2c₂/ρ);
+  `sys_lower` via the maximal coordinate and `jac_lower`; `solve_round` with `Matrix.mulVecLin` and
+  `LinearMap.injective_iff_surjective`, |τ| ≤ ρ/3, rounding to nearest multiples (`slv_round`).
+  MAIN: w = 30 + (kb − 5T − 30) mod 5(m+1)P, V = P·⌊…⌋; A_top = least multiple of d² ≥ N₁ in `class_big`'s
+  interval (M ≥ b⁴ ≥ d²); new setting `etaNew` (in type c, a⁺_c separated → aligned, a⁻_c aligned →
+  separated), counted by `main_sum_blocks` (`main_switch`).
+- Pitfalls: `nlinarith`/`positivity` in a context of ~80 hypotheses time out (whnf on `Thr`, `t0`): give
+  linear facts explicitly and close with `linarith`; `omega` fails on products and on `x % y` with variable `y`:
+  `generalize` them first; `rw [hbp]` with `b = p + 1` also rewrites `t0 b`: rewrite `range b` only.
+- Clone note: `build.sh`-style copying of a stale `Main.lean` over the clone once overwrote another runner's
+  `liftsOf_spec` in the working tree (restored by `git checkout` before any commit; nothing lost).
+- For the director (re SW2's flag on `RootOk`): `theoremC` builds `RootOk` from `chamber_sep` on a point of the
+  chamber (`Chamber b P Θ_r V x`, all `x_j > 0`), so if `RootOk` is strengthened to carry the chamber (or the
+  nominal-order fact), `theoremC` can supply it from `hch`/`hxpos` without changing its statement.
+
+## FM (2026-12-12, runner FM, clone `c5-fm`; leg FORMAL, the four `Formal` statements)
+
+- Found the four already proved in EAF's clone (`c5-eaf` commit `3ec2f2b`, 314 lines, only `sorry` bodies replaced;
+  statements unchanged, checked by diff against the skeleton). Per the director's instruction not to duplicate, FM
+  copied `Conj5/Formal.lean` from that commit unchanged (attribution: **proofs by EAF**), built it, committed
+  (`fbb55a8`) and handed it in. EAF's own hand-in (merge `df21003`, which also carries `3ec2f2b`) followed (merged without
+  conflict, identical file; its build was still running at 16:21 UTC, not checked by FM).
+- Auxiliary names live in `namespace Conj5.Fm` (`AllS` with `.add/.sub/.sum/.mul/.pow/.mono`, `SuppOk`, `IsLab`,
+  `IsIntP` (distinct from `Conj5.IsIntP` in `Macro`), `allS_npoly_pow`, `allS_npoly_pow_sub`, `isIntP_d_n0`,
+  `hplus_dvd`, `coeff_eq_zero_of_allS`).
+- `#print axioms` (integration `Check.lean` after the hand-in): the four show `[propext, Classical.choice,
+  Quot.sound]`; `conj5_holds`/`theoremA`/`theoremC` still carry `sorryAx`, now only through `Expansion`
+  (`topSite_mem`, `siteList_ok`, `len_nR`, `nR_mod`, `negLe_clusterTop`, `count_affine`, `Fcnt_sum`, `Fcnt_ns`,
+  `Fcnt_affine` as of `fbb55a8`; EAF is working there).
+- Nothing false found.
+
+
+## EAF (2026-12-12, runner EAF, clone `c5-eaf`; legs EXPAND, AFFINE, FORMAL-in-Expansion)
+
+**Done.** `Formal`: the four statements (commit `3ec2f2b`; FM handed the same file in). `Expansion`: leg **EXPAND
+complete**: `topSite_mem`, `siteList_ok`, `len_nR`, `nR_mod` proved; `#print axioms` of each = `propext,
+Classical.choice, Quot.sound` (no `sorryAx`). Erratum **E2** (`F5/ERRATA.md`): `RootOk.hch : Chamber …` added,
+`topSite_mem` takes `(hA : 1 ≤ H.Atop)`; `Main` (one line) and `SwitchAux` (three call sites) adjusted. Last hand-in:
+merge after `c97cbbf`, full build exit 0, 18,342 jobs (`logs/eaf-handin.log`); `sorry` only in the 5 statements
+below. `Expansion.lean` 119 → 1,630 lines.
+
+**Not done (the next runner starts here, all in `Conj5/Expansion.lean`):** `negLe_clusterTop`, `Fcnt_sum`,
+`count_affine` (AFFINE), `Fcnt_ns`, `Fcnt_affine` (FORMAL part). None found false; `count_affine` not attempted, so
+whether it needs a side hypothesis is open (at a chamber point with positive offsets, `RootOk` is available from
+`chamber_sep` + the point itself, so `siteList_ok`/`len_nR` can be used inside; nothing missing seen so far).
+
+**Tools already in the file (namespace `Conj5.Ex`):**
+- Key injectivity for **every** b: `cw`, `t0_eq` (t⁰_j = ε₀(cw j − 1)), `keyN`, `sum_t0_eq` (Σ z_j t⁰_j = ε₀·keyN z),
+  `keyN_inj` (mass ≤ 3 ⇒ injective), `sum_t0_sep` (distinct z of mass ≤ 3 ⇒ nominal sums ≥ ε₀ apart, no `hb`),
+  `base4_inj`, `eps0_pos`. **`Fcnt_ns` needs exactly this:** `succM` is a `Classical.choose` of a minimiser of
+  `toLex (Y, tsum)`; distinct monomials of `macroSet` (zdeg ≤ 3 by `macroMono_props`) have distinct keys (`macro_ext`
+  + `sum_t0_eq`/`keyN_inj`), so the minimiser is unique and `succM` commutes with the renaming `Var b 0 → Var b ns`
+  (`Finsupp.mapDomain` of Y ↦ Y, Z j ↦ Z j). `Fcnt_ns` has no `hb`, hence no use of `t0_sums_sep` (b ≥ 20).
+- Macro/label split (`mono_split`, `mpos_split` of §7.1): `macroPart_apply`, `labelPart_apply`, `mono_split`,
+  `mpos_split`, `macroPart_idem`, `macro_ext`, `macro_form`, `mpos_macro` (μ.Y·V + Σ μ(Z j) x_j), `mpos_sum/single/zero`,
+  `zdeg_sum`, `ldeg_sum`, `isPattern_labelPart`, `macroMono_eq`, `macroMono_props`, `gO`.
+- Sites: `site_props`, `macro_sep` (chamber ⇒ distinct macro monomials Θ apart), `site_sep` ((S1)), `le_topSite`,
+  `mpos_topSite`, `PP_dvd_mpos`, `labelPart_ne_triS`, `val_siteList` (val = d^j n^j), `triU_mem`, `coeff_topSite`,
+  `coeff_triS`, `coeff_triU_ne`, `nR_spec` (n rational/integer `nZ`, n ≥ A_top b^T B^{m+1}), `evalB_eq_sum`, norms
+  `n1`, `coeff_mul_le`, `coeff_npoly_pow_le`, `small_siteList`.
+- `SwitchAux` imports `Expansion`, so its `coeff_npoly_pow_split` (F5-D3.2) and `coeff_Hplus_pow_pos` are not
+  usable here unless moved (they need only `Formal`/`HighPart`).
+
+**Routes.**
+1. `Fcnt_affine` (★): gapQ t μ = const_μ + Σ_{l:Fin b} ((succM μ)(Z l) − μ(Z l))·t l, so Fcnt 0 t c = Fcnt 0 0 c +
+   Σ_{l:Fin b} D_l t_l with D_l free of t; then D_j = betaF j c (evaluate at e_j), `Fin.sum_univ_eq_sum_range`.
+2. `Fcnt_sum` (★★): Σ_c piSl μ c = P (`sum_perVec`; `upF < d^j` from `Int.emod_lt`), so Σ_c Fcnt = Σ_j Σ_{μ≠top}
+   gapQ t μ; telescope along the strict order `toLex (Y, tsum)` on `macroSet` (strict by `keyN_inj`) from the
+   bottom `0` (key (0,0)) to `topM j` (key (j(m+1),0)): Σ = j(m+1); j ∈ {2,3} gives 5(m+1). Needs a telescoping lemma
+   for `succM` on a finite chain (`succM` is a bijection `macroSet \ {top} → macroSet \ {0}`).
+3. `count_affine`, `negLe_clusterTop` (★★★): BLUEPRINT §5.9 / F5-D2. For two chamber points the site lists have the
+   same index set and numerators (`siteList.num` is free of V, x) and the same order (`macro_sep` + label positions
+   constant), so `count_move` gives P(N′ − N) = Σ_k Δ(k)(π⁻_k − π⁺_k), Δ(k) = Δ(macroPart k); telescope inside each
+   cluster (`up k = upGe next`, `negLe k = negLt next`); the cluster top's π⁺ is `piSl μ` by `negLe_clusterTop`;
+   regroup by `succM` to V′F(x′/V′) − VF(x/V). E c := cnt − V·F at one chamber point (split on whether one exists);
+   ΣE from `KNice5.sum_cnt`, `len_nR`, `Fcnt_sum`. For `negLe_clusterTop`: `negLe_iff` (SITES) + numerator =
+   d^j·C(j,s)·κ·coef(E,l) with coef > 0 (`SwitchAux.coeff_npoly_pow_split`, `coeff_Hplus_pow_pos`, to be moved);
+   `up` = `upF` since label numerators are ≡ 0 mod d^j (`coeff_npoly_pow_int` (2) and the merge term d³·…) and the
+   macro numerators above μ are exactly `upF`'s summands.
+
+**Pitfalls met.** After `set E := hexp …`, later facts mention `hexp …` literally and `omega` sees different atoms
+(drop the `set`). `Finsupp.filter_apply` does not fire through `simp` on `macroPart` (use `Ex.macroPart_apply`,
+`rfl`). `simp` rewrites `single Y (j*(m+1))` into a product: use `simp only [zdeg_single_Y, …]`. `Finset.antidiagonal`
+is the wrong constant here: `Finset.HasAntidiagonal.antidiagonal`. `Finsupp.finset_sum_apply` is
+`Finsupp.finsetSum_apply`. A `calc` restating the goal after `add_pow` timed out in `whnf`: use
+`(Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (g := …) …)`. `rw [Hplus]` also unfolds `Hplus ^ k`:
+`generalize Hplus b H ^ k = r` first. `X (.lo ν) * r` with `r` generalized: write `X (Var.lo ν : Var b ns)`.
+
+## EA2 (2026-12-12, runner EA2, clone `c5-ea2`; legs AFFINE and FORMAL-in-Expansion: the package is complete)
+
+**Done:** `Fcnt_affine`, `Fcnt_ns`, `Fcnt_sum`, `negLe_clusterTop`, `count_affine`, statements unchanged; nothing false
+found, no erratum. Commits `410ea2c` (the three `Fcnt` statements + the `SwitchAux` move), `d9d43cc`
+(`negLe_clusterTop`), `e9cebd4` (`count_affine`); integration `e9cebd4` (fast-forward), full build exit 0, 18,342 jobs,
+no `sorry` warning; `#print axioms` of `conj5_holds`, `theoremA`, `theoremC` and of the five: `[propext,
+Classical.choice, Quot.sound]`. EA2's own lines ≈1,000 (all in `Expansion`, namespace `Conj5.Ex`).
+
+**Routes taken (auxiliary names in `Conj5.Ex`):**
+- `Fcnt_affine`: `gapQ_lin`, `Fcnt_lin` (`F(t) = F(0) + Σ_{l:Fin b} t_l·DlF l`), then `betaF j = DlF ⟨j,_⟩`.
+- `Fcnt_ns`: renaming `emb : Var b 0 → Var b ns`, `Rn = mapDomain emb`; `macroSet_map`, `rename_n0`, `coeff_n0_Rn`,
+  `upF_Rn`, `kappa_Rn`, `sgnTop_Rn`, `piSl_Rn`; `succM_Rn` from uniqueness of the minimiser (`macro_key_inj`: the key
+  `(Y, tsum)` is injective on `macroSet` for j ≤ 3, every b, from `keyN_inj`; `choose_min`).
+- `Fcnt_sum`: abstract telescoping `scc`/`scc_spec`/`sum_scc` (successor in a finite set with an injective key;
+  `succM_eq_scc` is `rfl`), `sum_gapQ` (Σ gapQ = j(m+1), bottom 0, top `topM`), `sum_perVec` for Σ_c piSl = P.
+- `negLe_clusterTop`: `num_sign_all` (the sign of every numerator is the sign of `κ^{(ldeg)}` of its macro part:
+  label-free via `coeff_npoly_pow_int`, label sites via `SwAux.num_sign`, the merged site via `SwAux.num_k0`),
+  `tsite_mem` (κ ≠ 0 ⇒ the site `μ′ T^s` exists, at `mpos μ′ + s·T`), `site_lt_of_flt` (clusters in the formal order,
+  from `chamber_order` + `macro_sep` + `3T < Θ`), `flt_trich`; then `negLe_iff` both ways; `up = upF` by splitting the
+  sites above `k` into label sites (`SwAux.num_dvd`) and the macro monomials above `μ` (`Finset.sum_bij'`).
+- `count_affine`: `count_pow_move` (two chamber points: same order `hord_pts`, so same `up`/`negLe`/`negLt`/windows;
+  `count_formula` at both; the gap of a site changes by Δ(next) − Δ(site), Δ = macro-position shift (`dpos`,
+  `lab_indep`); non-zero only at cluster tops, where next = bottom of `succM` (`succ_of_next`) and π = `piSl`
+  (`negLe_clusterTop`); reindex cluster tops ↔ `macroSet \ {top}`), `V_gapQ`, `G_indep`; E := cnt − V·F at one chamber
+  point (any constant vector with the right sum if the chamber is empty); ΣE from `KNice5.sum_cnt`, `len_nR`, `Fcnt_sum`.
+
+**Pitfalls met.** `set S := …` before `obtain … := siteList_ok …`: the obtained facts keep the raw expression and
+`simp`/`rw` with facts about `S` make no progress (obtain first, then `set`). `mul_neg_iff_of_pos_left` does not exist
+here (`Ex.mul_neg_iff'`). `push_neg` is deprecated in this Mathlib (`simp only [not_forall, not_le, exists_prop]`).
+`Finsupp.mapDomain_apply` is `mapDomain_apply_of_injective`; `mapDomain_notin_range` → `mapDomain_of_notMem_range`;
+`mapDomain_finset_sum` → `mapDomain_finsetSum`. Building `Expansion` from a fresh clone: ≈6 min.
+

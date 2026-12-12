@@ -25,7 +25,8 @@ uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 
 limit theorem for the number of distinct digits of a root (written proof, checked once; `PUSH24/CLT/`); and three
 partial theorems on conjecture 5 (written proofs, checked once, and since then proved in Lean and audited;
 `PUSH24/V/`, `PUSH24/V/knice/`), and then conjecture 5 itself, `conj5` as stated with b₀ = 216, by a construction
-(`PUSH24/V2/`; proved in writing; three independent AI referee reports, no error; not formalised; not read by a human; no explicit k-nice number is produced (the threshold K(b) is finite but astronomically large and not evaluated)); and
+(`PUSH24/V2/`; proved in writing; three independent AI referee reports, no error; not formalised; not read by a human; no explicit k-nice number is produced (the threshold K(b) is finite but astronomically large and not evaluated)), and later the same day `conj5` in Lean against the conjectures' own statement, with
+b₀ = 4096, audited (`F5/conj5/`); and
 (later still) the digit-sum local limit theorem in its ε-form, proved in Lean and audited, for every base ≥ 2^28
 (degree 2), 2^166 (degree 3), 2^848 (degree 4) (`PUSH24/T/digitsum-low/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
@@ -34,11 +35,12 @@ All of this was produced by AI agents; each section says how it was checked.
 
 ## What is closed
 
-Six of the twelve are settled here and none is disproved: conjectures 6 (existence form), 7 and 10 by proofs checked
-in Lean against the repository's own statements; conjectures 8 and 9 by exhaustive counts; and conjecture 5 by a
-written proof (proved in writing; three independent AI referee reports, no error; not formalised; not read by a human; no explicit k-nice number is produced (the threshold K(b) is finite but astronomically large and not evaluated)). **`Niceness.conj7`
+Six of the twelve are settled here and none is disproved: conjectures 5, 6 (existence form), 7 and 10 by proofs
+checked in Lean against the repository's own statements (conjecture 5 from the base 4096 in Lean; its written proof,
+with three independent AI referee reports and no error, gives 216); conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7`
 is proved in Lean 4** (`LEAN7/pkg/`), **and so are `Niceness.conj10`** (`LEAN610/conj10/`) **and `Niceness.conj6`**
-(`LEAN610/conj6/`; both 2026-12-12; its body with θ = 0.6405 is `Edge.conj6_theta`, `PUSH24/E/edge/`); `conj8` and `conj9` are true as stated by the counts, which are not Lean
+(`LEAN610/conj6/`; its body with θ = 0.6405 is `Edge.conj6_theta`, `PUSH24/E/edge/`) **and `Niceness.conj5`** (`F5/conj5/`;
+all three 2026-12-12); `conj8` and `conj9` are true as stated by the counts, which are not Lean
 proofs. The constructive form of conjecture 6 (`conj6constructive`) is open; a probe of explicit families is negative (below).
 
 | # | conjecture | status after this work | how | what it is not |
@@ -51,7 +53,7 @@ proofs. The constructive form of conjecture 6 (`conj6constructive`) is open; a p
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points: for cubes (bases 27–30) exact hits per one-repeat near miss are 0.975 against the model's 0.995; for (n, n²) at base 30 the last step is at 0.895 ± 0.031 of the fair-label rate, 2.1σ below the edge model's 0.960; the base-32 count is running | counts for cubes and for (n, n²) | no evidence at large b; a penalty of a few percent is not excluded |
 | 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512); beyond it, partial theorems (written proofs, checked once): in every base, no nice root has both digits in the main slow family F(m) (Theorem M2, which closes the exceptional set 𝓔 of Theorem M for this family) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorems, effective bounds on the run lengths, an Eisenstein-lattice covering and a finite certificate | not in Lean; Theorem M2 rests on the computation to base 100,000 and a finite certificate; not a proof for every base: the other slow families (g = 3 with τ = ±9, the g = 4 digits outside F(m), g = 9, g = 8) are open, and so is an effective form of the lemma that every long end comes from a named family |
-| 5 | k-nice numbers in a fixed base for all large feasible k | **proved in writing; three independent AI referee reports, no error; not formalised; not read by a human; no explicit k-nice number is produced (the threshold K(b) is finite but astronomically large and not evaluated)**: `conj5` as stated, with b₀ = 216, and every b ≥ 20 that satisfies the interior condition IC(b). Earlier, by the analytic route, three partial theorems (written proofs, checked once; proved in Lean and audited, `PUSH24/V/knice/`): the closed form of `KFeasible` (b ≥ 6); for b ≥ 5567^447 ≈ 2^5561.88 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to the minor-arc estimate `MinorArcBound`, which is open | an explicit sparse rational root whose digit counts are an exactly affine function of its offsets, solved inside the valid region and corrected by switches (the idea from an outside model); the analytic route: the comparison of the `ladder` package re-read in a fixed base | not formalised; not read by a human; no explicit k-nice number; bases below 20 and the 19 bases in [21, 70] where IC fails are open; `MinorArcBound` remains open in itself |
+| 5 | k-nice numbers in a fixed base for all large feasible k | **closed: proved in Lean 4** as `Conj5.conj5_holds : Niceness.conj5` (every b ≥ 4096; K(b) explicit but not computable), no `sorry`, standard axioms only; and in writing with b₀ = 216 (proved in writing; three independent AI referee reports, no error; not read by a human), also every b ≥ 20 that satisfies the interior condition IC(b). Earlier, by the analytic route, three partial theorems (written proofs, checked once; proved in Lean and audited, `PUSH24/V/knice/`): the closed form of `KFeasible` (b ≥ 6); for b ≥ 5567^447 ≈ 2^5561.88 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to the minor-arc estimate `MinorArcBound`, which is open | an explicit sparse rational root whose digit counts are an exactly affine function of its offsets, solved inside the valid region and corrected by switches (the idea from an outside model); the analytic route: the comparison of the `ladder` package re-read in a fixed base | no explicit k-nice number; the bases 216–4095 are in writing only; bases below 20 and the 19 bases in [21, 70] where IC fails are open; `MinorArcBound` remains open in itself |
 
 Conjectures 2, 3 and 11 are not in the table: 2 and 3 are open here (3 is assessed in [`DEAD-ENDS.md`](DEAD-ENDS.md) §3a), and 11 is proved on the conjectures page; conjecture 2 has a
 section below on what its statement can mean, and conjecture 5, which is in the table, has a section below on its proof and on the analytic route.
@@ -854,9 +856,27 @@ G4′, a general wall table, the partners of m − 2 with τ = ±24, the orienta
 cases of G4′-H with v₂(m) ≥ 5 and 3s′² > 2M; the mixed pairs G3–F and G3–G4′; then g = 9 (τ = ±27) and g = 8
 (τ = ±64); and the effective form of the lemma that every long end comes from a named family. No human has read it.
 
-## Conjecture 5: proved in writing by a construction; the analytic route stops at an open estimate (`PUSH24/V2/PROOF.md`, `PUSH24/V/PROOF.md`)
+## Conjecture 5 is proved in Lean (b₀ = 4096) and in writing (b₀ = 216) by a construction; the analytic route stops at an open estimate (`F5/conj5/`, `PUSH24/V2/PROOF.md`, `PUSH24/V/PROOF.md`)
 
-**Proved in writing (2026-12-12; proved in writing; three independent AI referee reports, no error; not
+**In Lean (`F5/conj5/`, 2026-12-12; proved in Lean and audited).** `theorem Conj5.conj5_holds : Niceness.conj5` is
+proved against the statement imported unchanged from the pinned commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`
+(byte-identical to an independent copy of the upstream repository), on the axioms `propext`, `Classical.choice`,
+`Quot.sound` only. In plain mathematics: for every b ≥ 4096 there is K(b) such that for every k ≥ K(b) with
+`KFeasible b k` some n has every digit 0, …, b − 1 exactly k times among the digits of n² and n³ together (written
+without leading zeros); there is no hypothesis on the primality of b − 1 or the parity of b, and K(b) is an explicit
+definition that contains choices and cannot be computed. The package (library `Conj5`, fifteen modules, 14,938 lines,
+on `knice`) formalises the construction of the written proof below with b₀ = 4096 in place of 216, because the
+interior condition is proved in Lean only for b ≥ 4096 (design `F5/BLUEPRINT-F5.md`). An agent that did not write it
+rebuilt it from the sources, confirmed that the dependency is byte-identical to the upstream repository and that the
+theorem's type is literally `Niceness.conj5`, walked the axioms of all 4,204 constants of the packages involved
+(only the three standard ones), and showed in Lean that the statement is not vacuous (feasible k ≥ K exist for every
+b ≥ 4096); it found no error and no gap (`F5/conj5/AUDIT.md`). During the proving, three statements of the design were
+found false as restated (`upF_lift`; `siteList_ok` and `topSite_mem`) and repaired; in each case the written proof
+states the correct condition and was not affected (`F5/ERRATA.md`). Lean does not cover the bases 216–4095 (there the
+written proof alone stands), Theorems B and C below 4096, or any explicit k-nice number.
+
+**The written proof, b₀ = 216 (2026-12-12; the only proof for the bases 216–4095, and the source of the construction;
+formalised since then for b ≥ 4096, above; proved in writing; three independent AI referee reports, no error; not
 formalised; not read by a human; no explicit k-nice number is produced (the threshold K(b) is finite but
 astronomically large and not evaluated)).** From `PUSH24/V2/PROOF.md` §0, with N_c(n) the number of occurrences of the
 digit c among the digits of n² followed by those of n³, **1** the all-ones vector and p = b − 1: "**Interior condition
@@ -1018,7 +1038,7 @@ M^(2−δ) term.
 (`CUBE/conj4_accounting.py`). The reduction's identity was verified by hand and on 8,919 random instances with
 exact integers (`ADVISOR/check_hopcroft_reduction.py`); all 673 incidences passed.
 
-## The Lean statements: `conj6`, `conj7` and `conj10` are proved, `conj8` and `conj9` are true, none was found mis-stated
+## The Lean statements: `conj5`, `conj6`, `conj7` and `conj10` are proved, `conj8` and `conj9` are true, none was found mis-stated
 
 The statements were read at commit `7eb2feab`; those of `conj5`, `conj6`, `conj7` and `conj10` were also built, unchanged, as the pinned dependency of the Lean packages here. The definitions behind `conj7`, `conj8` and `conj9` are
 the objects proved about or counted above.
@@ -1028,7 +1048,9 @@ the objects proved about or counted above.
 - **`conj6`** is proved in Lean since 2026-12-12 (`Conj6.conj6_holds`, θ = 633/1000, B = 2^100; section above), and
   its body with θ = 6405/10000 is `Edge.conj6_theta` (explicitly from 2^100: `Edge.theta_I`); the written theorem
   gives θ = 0.635 with a far larger B. `conj6constructive` is open.
-- **`conj5`** is not proved in Lean; it is proved in writing by the construction of the conjecture-5 section (proved in writing; three independent AI referee reports, no error; not formalised; not read by a human; no explicit k-nice number is produced (the threshold K(b) is finite but astronomically large and not evaluated)). In Lean: `KNice5.feasible_iff_six` (the closed form of `KFeasible` for b ≥ 6);
+- **`conj5`** is proved in Lean since 2026-12-12 (`Conj5.conj5_holds`, b₀ = 4096; section above); the written proof
+  gives b₀ = 216 (proved in writing; three independent AI referee reports, no error; not read by a human). The
+  analytic route's package adds: `KNice5.feasible_iff_six` (the closed form of `KFeasible` for b ≥ 6);
   `KNice5.theoremV` (bounded defect of the count vector; from b = 5567^447 when R₀ = 1 and no digit is prescribed); and, **conditional on the open hypothesis
   `MinorArcBound`**, `KNice5.conj5_of_minor` (`MinorArcBound` for all large b and feasible k implies `Niceness.conj5`).
 - **`conj10`** is the written theorem above verbatim (c = 0.79, B = 2^36369): `b * (b − 1) / 2` is divisible by b − 1
@@ -1054,7 +1076,8 @@ base, and m blocks; it needs `LEAN610/conj10/` and the first two `LEANC` package
 names), `PUSH24/T/digitsum-low/` (lower thresholds, and the ε-form for every base ≥ 2^28, 2^166, 2^848 in
 degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
-packages); a fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
+packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
+fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.4, C5.3, C6.1, C6C.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.4, C5.3, C5.4, C6.1, C6C.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

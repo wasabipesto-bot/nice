@@ -7,6 +7,7 @@ import Conj5.Macro
 import Conj5.Strings
 import Conj5.HighPart
 import Conj5.Expansion
+import Conj5.SwitchAux
 import Conj5.Switch
 import Conj5.Compare
 import Conj5.Lifts

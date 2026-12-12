@@ -57,7 +57,11 @@ COPY = [
     ("PUSH24/XII2", "PUSH24/XII2"), ("PUSH24/CLT", "PUSH24/CLT"), ("PUSH24/TH", "PUSH24/TH"),
     ("ADVISOR/2026-12-12-c12-tests", "ADVISOR/2026-12-12-c12-tests"),
     ("ADVISOR/2026-12-12-c12-round2-tests", "ADVISOR/2026-12-12-c12-round2-tests"),
-    ("PUSH24/V2", "PUSH24/V2"),   # __pycache__ and files over 5 MB are skipped by copy_tree
+    ("PUSH24/V2", "PUSH24/V2"),
+    ("F5/conj5", "F5/conj5"),
+    ("F5/BLUEPRINT-F5.md", "F5/BLUEPRINT-F5.md"), ("F5/BLUEPRINT-F5-NOTES.md", "F5/BLUEPRINT-F5-NOTES.md"),
+    ("F5/blueprintF5_check.py", "F5/blueprintF5_check.py"), ("F5/blueprintF5_check_out.txt", "F5/blueprintF5_check_out.txt"),
+    ("F5/ERRATA.md", "F5/ERRATA.md"),   # __pycache__ and files over 5 MB are skipped by copy_tree
     ("ADVISOR/2026-12-12-conj5min-tests", "ADVISOR/2026-12-12-conj5min-tests"),   # hist_b7_L7.txt, hist_b8_L7.txt: over 5 MB, skipped
     ("PUSH24/V", "PUSH24/V"),   # without scratch-v-snapshot and BRIEF-LEG.md: EXCLUDE_PREFIXES
 ] + [(f"PUSH24/E/{n}", f"PUSH24/E/{n}") for n in [   # not scratch-e-snapshot/, not BRIEF-LEG.md
@@ -91,7 +95,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -106,7 +110,9 @@ TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: p
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",
                          "PUSH24/T/digitsum-low/DigitSumLow", "PUSH24/E/edge/Edge",
-                         "PUSH24/V/knice/KNice5")   # Lean sources stay byte-identical
+                         "PUSH24/V/knice/KNice5",
+                         "F5/conj5/Conj5", "F5/conj5/Check.lean", "F5/conj5/lakefile.toml",
+                         "F5/conj5/lake-manifest.json", "F5/conj5/lean-toolchain")   # Lean sources stay byte-identical
 
 
 def is_binary(path: Path) -> bool:

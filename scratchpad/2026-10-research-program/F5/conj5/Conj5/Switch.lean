@@ -1,4 +1,4 @@
-import Conj5.Expansion
+import Conj5.SwitchAux
 
 /-!
 # The switches (BLUEPRINT-F5 §4.11, module `Switch`; PROOF Lemma 6.6, via F5-D2)
@@ -19,8 +19,8 @@ theorem moved_site_ok {M : Macro b} {H : High ns} {η : Fin ns → Bool} {V : �
     (h : RootOk m M jmax H V x) {j : ℕ} (hj : j = 2 ∨ j = 3) (k : {s // s ∈ siteSet b m M H j})
     (ν₀ : Fin ns) (hk : 1 ≤ k.1 (.hi ν₀)) (hnd : ∀ ν, k.1 ≠ topM b m 3 + triS ν) :
     (dd b : ℤ) ^ j ∣ (siteList m M jmax H η V x j).num k ∧
-      (siteList m M jmax H η V x j).negLt b k = (siteList m M jmax H η V x j).negLe b k := by
-  sorry
+      (siteList m M jmax H η V x j).negLt b k = (siteList m M jmax H η V x j).negLe b k :=
+  SwAux.moved_ok h hj k ν₀ hk hnd
 
 /-- **Lemma 6.6**: flipping one switch from separated (`true`) to aligned (`false`) adds `d_c` to the count
 vector and keeps both lengths -/
@@ -30,8 +30,8 @@ theorem switch_one {M : Macro b} {H : High ns} {η η' : Fin ns → Bool} {V : �
     Niceness.len b (nR m M jmax H η' V x ^ 2) = Niceness.len b (nR m M jmax H η V x ^ 2) ∧
       Niceness.len b (nR m M jmax H η' V x ^ 3) = Niceness.len b (nR m M jmax H η V x ^ 3) ∧
       ∀ c, (KNice5.cnt b (nR m M jmax H η' V x) c : ℤ)
-        = KNice5.cnt b (nR m M jmax H η V x) c + dvec b (H.ctype ν₀) c := by
-  sorry
+        = KNice5.cnt b (nR m M jmax H η V x) c + dvec b (H.ctype ν₀) c :=
+  SwAux.switch_one_aux h ν₀ h0 h1 hother
 
 /-! ### Auxiliary: the invariant of the switches (leg SWITCH), namespace `Conj5.Switch` -/
 

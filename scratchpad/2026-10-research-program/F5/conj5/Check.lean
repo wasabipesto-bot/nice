@@ -72,7 +72,7 @@ import Conj5
 #print axioms Conj5.exists_small_of_sum_sq
 #print axioms Conj5.liftOf_lt
 
--- STRINGS (proved; lifts_exist, lifts_prime, liftsOf_spec carry sorryAx only through Macro.upF_cu, Macro.upF_lift)
+-- STRINGS (proved; lifts_exist, lifts_prime, liftsOf_spec carry no sorryAx since FIX1: upF_lift repaired, erratum E1)
 #print axioms Conj5.strings_exist
 #print axioms Conj5.strOf_spec
 #print axioms Conj5.Amarg_prob
@@ -82,5 +82,11 @@ import Conj5
 #print axioms Conj5.lifts_prime
 #print axioms Conj5.liftsOf_spec
 
--- SWITCH (switch_many proved from switch_one, which is still sorry)
+-- SWITCH (SW2: moved_site_ok, switch_one proved; the two facts of SwitchAux)
+#print axioms Conj5.moved_site_ok
+#print axioms Conj5.switch_one
 #print axioms Conj5.switch_many
+#print axioms Conj5.coeff_npoly_pow_split
+#print axioms Conj5.coeff_Hplus_pow_pos
+#print axioms Conj5.coeff_npoly_cube_triU
+#print axioms Conj5.mem_support_cube_triU

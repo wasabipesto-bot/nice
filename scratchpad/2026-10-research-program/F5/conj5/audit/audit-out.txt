@@ -1,0 +1,184 @@
+Conj5.conj5_holds : Niceness.conj5
+def Niceness.conj5 : Prop :=
+∃ b₀, ∀ (b : ℕ), b₀ ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+def Niceness.KNice : ℕ → ℕ → ℕ → Prop :=
+fun b k n => ∀ d < b, List.count d (Niceness.word b 2 3 n) = k
+def Niceness.KFeasible : ℕ → ℕ → Prop :=
+fun b k =>
+  ∃ n, Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = k * b ∧ n ^ 2 + n ^ 3 ≡ k * (b * (b - 1) / 2) [MOD b - 1]
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+def KNice5.cnt : ℕ → ℕ → ℕ → ℕ :=
+fun b n c => List.count c (Niceness.word b 2 3 n)
+Conj5.theoremA : ∀ (b : ℕ), 4096 ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+@Conj5.theoremC : ∀ {b : ℕ}, 4096 ≤ b → ∀ (k : ℕ), Conj5.KK b ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+@[irreducible] def Conj5.KK : ℕ → ℕ :=
+Conj5.wrapped✝.1
+Conj5.KK_def : ∀ (b : ℕ),
+  Conj5.KK b =
+    5 * (Conj5.mm b + 1) * (Conj5.V0 b + Conj5.PP b) + 5 * ∑ r ∈ Finset.range (b - 1), Conj5.Tr b r +
+        5 * Conj5.jmaxOf b +
+      5
+structure Conj5.RootOk {b ns : ℕ} (m : ℕ) (M : Conj5.Macro b) (jmax : ℕ) (H : Conj5.High ns) (V : ℕ) (x : ℕ → ℕ) : Prop
+number of parameters: 8
+fields:
+  Conj5.RootOk.hm : 8 ≤ m
+  Conj5.RootOk.hM : Conj5.MacroBounds b m M
+  Conj5.RootOk.hH : Conj5.HighOk b m M jmax ns H
+  Conj5.RootOk.hsep : Conj5.Sep b (Conj5.PP b) (Conj5.Theta m M jmax ns) V x
+  Conj5.RootOk.hch : Conj5.Chamber b (Conj5.PP b) (Conj5.Theta m M jmax ns) V x
+constructor:
+  Conj5.RootOk.mk {b ns m : ℕ} {M : Conj5.Macro b} {jmax : ℕ} {H : Conj5.High ns} {V : ℕ} {x : ℕ → ℕ} (hm : 8 ≤ m)
+    (hM : Conj5.MacroBounds b m M) (hH : Conj5.HighOk b m M jmax ns H)
+    (hsep : Conj5.Sep b (Conj5.PP b) (Conj5.Theta m M jmax ns) V x)
+    (hch : Conj5.Chamber b (Conj5.PP b) (Conj5.Theta m M jmax ns) V x) : Conj5.RootOk m M jmax H V x
+Niceness.conj5 : declared in module NicenessConjectures.Statements
+Niceness.KNice : declared in module NicenessConjectures.Statements
+Niceness.KFeasible : declared in module NicenessConjectures.Statements
+Niceness.word : declared in module NicenessConjectures.Basic
+Niceness.len : declared in module NicenessConjectures.Basic
+Niceness.dig : declared in module NicenessConjectures.Basic
+Nat.digits : declared in module Mathlib.Data.Nat.Digits.Defs
+Nat.ModEq : declared in module Mathlib.Data.Nat.ModEq
+List.count : declared in module Init.Data.List.Basic
+KNice5.cnt : declared in module KNice5.Word
+Conj5.conj5_holds : declared in module Conj5.Main
+Conj5.theoremA : declared in module Conj5.Main
+Conj5.theoremC : declared in module Conj5.Main
+Conj5.KK : declared in module Conj5.Main
+Niceness.* constants declared outside NicenessConjectures.*: [Niceness.len.eq_1 in Conj5.Sites,
+ Niceness.word.eq_1 in KNice5.Feasible]
+12 axioms in the environment: [Classical.choice (Init.Prelude),
+ Quot.lcInv (Init.Prelude),
+ Quot.sound (Init.Prelude),
+ isScalarObj (Init.Prelude),
+ lcAny (Init.Prelude),
+ lcCast (Init.Prelude),
+ lcErased (Init.Prelude),
+ lcProof (Init.Prelude),
+ lcUnreachable (Init.Prelude),
+ lcVoid (Init.Prelude),
+ propext (Init.Core),
+ sorryAx (Init.Prelude)]
+package constants scanned: 4204 (of which in Conj5.*: 3706); flagged: [false-unsafe/partial def Conj5.liftOf._unsafe_rec (Conj5.Lifts),
+ implemented_by Conj5.Var.ctorIdx,
+ implemented_by Niceness.RAM.Instr.ctorIdx,
+ opaque Conj5.wrapped._@.Conj5.Main.2125283533._hygCtx._hyg.2 (Conj5.Main) unsafe=false,
+ opaque Conj5.wrapped._@.Conj5.Main.3294515326._hygCtx._hyg.2 (Conj5.Main) unsafe=false,
+ opaque Conj5.wrapped._@.Conj5.Main.3803279531._hygCtx._hyg.2 (Conj5.Main) unsafe=false,
+ true-unsafe/partial def Conj5.Var.ctorIdx._impl (Conj5.Formal),
+ true-unsafe/partial def Niceness.RAM.Instr.ctorIdx._impl (NicenessConjectures.Machine)]
+union of axioms reached from every package constant (own walk): [propext, Classical.choice, Quot.sound]
+'Conj5.conj5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+own walk, Conj5.conj5_holds: [propext, Classical.choice, Quot.sound]
+'audit_infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.negLe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.negLt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.digit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.digit_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.len_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.count_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.sum_perVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.count_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.count_move_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.count_recoef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.dd_pos' depends on axioms: [propext, Quot.sound]
+'Conj5.dd_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.twoP_mul_ups' depends on axioms: [propext, Quot.sound]
+'Conj5.p_dvd_dd' depends on axioms: [propext]
+'Conj5.pow_PP_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.pow_PP_mod_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.perVec_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.perVec_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.perVec_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.dvec_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.lam_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.L0_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.hh_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.rC_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.winVec_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Kal_lt_Ksep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Kset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.zero_mem_Kset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Kset_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.mul_b_mem_Kset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.lift_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.orbit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.omg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.sum_omg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.uk_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.uk_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.uu_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.uu_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.sum_uu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.evalB_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.mpos_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.zdeg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.ldeg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.support_npoly_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.coeff_npoly_pow_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.coeff_npoly_pow_macro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.evalB_npoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.t0_sums_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.t0_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.chamber_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.chamber_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Sid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Fid_t0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.jac_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Sid_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.iota_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.ic_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.macroOf_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.cst_macroOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.upF_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.upF_cu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.sgnTop_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.coeff_sq_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.upF_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.strings_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.strOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Amarg_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.code_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.code_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.pattern_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.designed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.pattern_near_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.pattern_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.pattern_le_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.topSite_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.siteList_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.len_nR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.nR_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.negLe_clusterTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Fcnt_ns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Fcnt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.count_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Fcnt_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.moved_site_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.switch_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.switch_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Fcnt_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Gam_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Gam_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.Gam_cu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.F_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.exists_small_of_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.sum_sq_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.liftOf_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.liftOf_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.lifts_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.lifts_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.slope_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.sys_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.solve_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj5.conj5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

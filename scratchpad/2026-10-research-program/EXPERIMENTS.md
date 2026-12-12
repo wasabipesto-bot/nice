@@ -5,6 +5,42 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C5.4 Conjecture 5 proved in Lean 4 against the conjectures' own statement and audited: `Conj5.conj5_holds : Niceness.conj5`, b₀ = 4096 (2026-12-12 12:47–17:45 UTC; eventeo; `F5/`)
+
+- **What** (in the audit's words, `F5/conj5/AUDIT.md`). `theorem Conj5.conj5_holds : Niceness.conj5`, the statement
+  imported unchanged from the pinned dependency `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (byte-identical to an
+  independent clone of the upstream repository), on `propext`, `Classical.choice`, `Quot.sound` only. In plain
+  mathematics: for every b ≥ 4096 there is K(b) such that for every k ≥ K(b) with `KFeasible b k` some n has every digit
+  0, …, b − 1 exactly k times in the base-b digits of n² and n³ together (no leading zeros, concatenated). No hypothesis
+  on the primality of b − 1 or the parity of b. K(b) = `KK b` is an explicit definition containing `Classical.epsilon`
+  choices: definite, not computable. `conj5_holds = ⟨4096, theoremA⟩`. Package `conj5` (library `Conj5`, 15 modules,
+  14,938 lines, on `knice`).
+- **b₀.** 4096 in Lean (the interior condition IC(b) is proved in Lean only for b ≥ 4096, by a crude chain), 216 in the
+  written proof of C5.3. The range 216–4095, Theorem B and Theorem C below 4096 are in writing only.
+- **Design** `F5/BLUEPRINT-F5.md` (one designer, 12:47–13:46 UTC; `blueprintF5_check.py` 66 checks, 246,808
+  instances, 0 failures; every statement compiles in a scratch package): nothing in the written proof found false;
+  departures: zero-coefficient sites in the count formula, the switch lemma as a local criterion by summation by
+  parts, the root as a multivariate polynomial, IC from b ≥ 4096. Skeleton S0 13:53 UTC (14 modules, 93 `sorry`).
+- **Legs** (13, on eventeo, 14:12–17:30 UTC): ARITH (14:12), COSETS (14:20), HIGH (14:23), DESIGN (14:24), SITES
+  (14:29), STRINGS (14:51), MACRO (15:05, 6 of 7; `upF_lift` false as restated), FIX1 (15:15, erratum E1 applied),
+  SWITCH (15:31, new module `SwitchAux`), COMPARE and SOLVE+MAIN (15:47), FORMAL (16:21), EXPAND (16:51, erratum E2),
+  AFFINE (17:30: no `sorry` left; integration head `e9cebd4`).
+- **Errata** (`F5/ERRATA.md`): three statements of the design false as restated and repaired: E1 `upF_lift` (an
+  unbounded lift with a truncated natural difference; now with the hypothesis `hL`); E2 `siteList_ok` and
+  `topSite_mem` (the separation allowed equal sums of distinct offset multisets, and A_top = 0; `RootOk` now carries the
+  chamber, `topSite_mem` assumes 1 ≤ A_top). In each case the written proof states the correct condition; the errors
+  were in the formal restatement only.
+- **Audit** (a fresh Opus agent, build 17:31–17:40, report 17:45 UTC; evidence `F5/conj5/audit/`): the theorem's type is
+  literally `Niceness.conj5` through the upstream definitions; the dependency byte-identical to an independent clone;
+  mirror = integration head by sha256; build exit 0, 18,342 jobs, 0 `sorry`; `Check.lean` 79 lines, standard axioms;
+  an own axiom walk over all 4,204 package constants reaches exactly the three standard axioms; no forbidden construct
+  (three `irreducible_def`, compiler auxiliaries: harmless); not vacuous (`KFeasible b (10j)` for every b ≥ 4096, hence
+  k-nice numbers for arbitrarily large k; `¬ KFeasible 4096 1`); the errata's repairs checked in the package. **No ERROR,
+  no GAP.** Not checked: the kernel, toolchain and Mathlib (trusted); whether the upstream Lean statement is the
+  intended mathematics; the written proof and the blueprint.
+- **Verdict.** Conjecture 5 is proved in Lean against the conjectures' own statement, with b₀ = 4096. No explicit
+  k-nice number.
+
 ## C5.3 Conjecture 5 proved in writing by an explicit construction (`conj5` with b₀ = 216); three independent AI referee reports, no error; not formalised; not read by a human; no explicit k-nice number (2026-12-12 05:22–10:47 UTC; ivory; `PUSH24/V2/`, `ADVISOR/2026-12-12-conj5min.md`)
 
 - **Label:** proved in writing; three independent AI referee reports, no error; not formalised; not read by a human;

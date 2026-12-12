@@ -1642,7 +1642,8 @@ theorem coeff_sq_sign {b m ns : ℕ} (hb : 20 ≤ b) (hm : 8 ≤ m) {M : Macro b
   exact coeff_sq_sign_aux hb hm hM hμ hbulk
 
 /-- **Lemma 3.8** with the hypothesis that makes the truncated difference honest
-(`L_{i} ≤ L_{i−1} + 4p`, e.g. every `L i < 4p`); see `upF_lift` and NOTES "For the director" -/
+(`L_{i} ≤ L_{i−1} + 4p`, e.g. every `L i < 4p`), without the macro-set hypothesis; `upF_lift` is this
+statement (erratum E1, `F5/ERRATA.md`) -/
 theorem upF_lift_of_le {b m ns : ℕ} (hb : 20 ≤ b) (hm : 8 ≤ m) (a : Strs) (L : ℕ → ℕ) (Hc : ℕ)
     {μ : Var b ns →₀ ℕ} (hbulk : BulkCu m (μ .Y))
     (hL : L (μ .Y % m) ≤ L (μ .Y % m - 1) + 4 * (b - 1)) :
@@ -1699,18 +1700,18 @@ theorem upF_lift_of_le {b m ns : ℕ} (hb : 20 ≤ b) (hm : 8 ≤ m) (a : Strs) 
   rw [e]
   exact (dvd_mul_right _ _).add ((dd_sq_dvd_12 hb3).mul_right _)
 
--- MACRO (2026-12-12): `upF_lift` is FALSE as stated: without `L (μ.Y % m) ≤ L (μ.Y % m - 1) + 4p` the truncated
--- natural difference loses `−4p·⌈…⌉`, e.g. `L (μ.Y % m) = 4p + 1`, `L (μ.Y % m - 1) = 0` (`b = 20`, `m = 8`,
--- `μ = Y³`: the true shift is `−3·19·77 ≢ 0 (mod 19²)`, the stated one `0`).  Proved with the missing
--- hypothesis as `upF_lift_of_le` above; see NOTES.md "For the director".
 /-- **Lemma 3.8** (lifts): replacing `C_i` by `C_i + pL_i` leaves the square's bulk fractions and signs, and moves
-the cube's bulk `ξ` by `3k′p(L_{i−1} − L_i)` modulo `d²` -/
+the cube's bulk `ξ` by `3k′p(L_{i−1} − L_i)` modulo `d²`.
+ERRATUM (FIX1, 2026-12-12; `F5/ERRATA.md` E1): the blueprint's statement had no hypothesis `hL`; with the truncated
+natural difference it is false (`b = 20`, `m = 8`, `μ = Y³`, `L 3 = 77`, other `L i = 0`).  `hL` holds whenever
+every `L i < 4p` (`Lifts.liftOf_lt`; PROOF Definition 4.2 has `L ∈ {0, …, 4p − 1}^m`). -/
 theorem upF_lift {b m ns : ℕ} (hb : 20 ≤ b) (hm : 8 ≤ m) (a : Strs) (L : ℕ → ℕ) (Hc : ℕ)
-    {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m 3) (hbulk : BulkCu m (μ .Y)) :
+    {μ : Var b ns →₀ ℕ} (_hμ : μ ∈ macroSet b ns m 3) (hbulk : BulkCu m (μ .Y))
+    (hL : L (μ .Y % m) ≤ L (μ .Y % m - 1) + 4 * (b - 1)) :
     (upF b m (macroOf b a L Hc) 3 μ / dd b) % dd b ^ 2
       = (upF b m (macroOf b a 0 Hc) 3 μ / dd b
           + 3 * kpr (μ .Y / m) * (b - 1) * ((L (μ .Y % m - 1) + 4 * (b - 1) - L (μ .Y % m)) % (4 * (b - 1))))
-        % dd b ^ 2 := by
-  sorry
+        % dd b ^ 2 :=
+  upF_lift_of_le hb hm a L Hc hbulk hL
 
 end Conj5
