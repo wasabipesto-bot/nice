@@ -850,11 +850,30 @@ words of the other orientation do occur, 75 pairs at bases 17–1,253,
 none from 1,254 to 9,000), was corrected in the check
 (`PUSH24/XII2/CHECK3.md`). It enumerated every base with 3 ∥ m up to 75,000 (81 end-passing G3 pairs, all in 𝓔₃; 54
 with M prime and 21 with M twice a prime; none nice) and the G4′ ∪ F pairs up to 9,000 (every digit-sum survivor
-with v₂(m) odd ≥ 3, none nice). **What remains of conjecture 12:** the G3 core M ∈ {P, 2P}, where Theorem M2's plane
+with v₂(m) odd ≥ 3, none nice). **What remained after this round:** the G3 core M ∈ {P, 2P}, where Theorem M2's plane
 covering does not transfer (the slopes lie in ℤ[ω, ∛3] and only a covering of quality P^(−1/3) is available); for
 G4′, a general wall table, the partners of m − 2 with τ = ±24, the orientation (high m − 2, low m/2 ± 2), and the
 cases of G4′-H with v₂(m) ≥ 5 and 3s′² > 2M; the mixed pairs G3–F and G3–G4′; then g = 9 (τ = ±27) and g = 8
-(τ = ±64); and the effective form of the lemma that every long end comes from a named family. No human has read it.
+(τ = ±64); and the effective form of the lemma that every long end comes from a named family; the next paragraph
+closes one mixed pair and lists what remains. No human has read it.
+
+**Theorem MixGF (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases
+up to 100,000; it does not settle the conjecture).** From `PUSH24/XII2/PROOF4.md`: "**Theorem MixGF.** Let b be a
+base with 12 | m and 9 ∤ m. The bases where both G3(m) and F(m) can be nonempty are exactly these. Suppose
+n = [a]^u [c]^v is nice, with one digit in G3(m) and the other in F(m), in either order. Then **m = 3·2^f for some f**
+(b = 3·2^f + 1; above 100,001 these are b = 196,609, 393,217, 786,433, …)." An independent checker found it sound
+given the computation to base 100,000 (no error, no gap; one slip in a helper script, without effect) and re-ran the
+census of all 50,000 relevant bases from 100,001 to 10⁶: 49,997 are closed by the lemmas, and the three open bases
+196,609, 393,217 and 786,433 have no end-passing mixed pair (`PUSH24/XII2/CHECK4.md`). **What remains of conjecture
+12** (`PUSH24/XII2/ROADMAP4.md`; its three claims confirmed by the check): (1) the classification, an explicit base
+beyond which every end-passing pair has both digits in an explicit finite list of slow classes: open; the list is so
+far only observed complete, and it is longer than first named (the last two candidates of the computation to
+100,000, at b = 14,644 and 99,532, are pairs of digits with gcd(x², m) = 9 and 2x³ ≡ −27 (mod m), a class not listed
+before), and the wall lemmas as they stand cannot give the classification; (2) a bridging computation over all
+digits from 10⁵ up to that base, at a cost growing like b^2.5 (about 850 core-hours to 10⁶); (3) the open cores and
+families: the G3 core M ∈ {P, 2P}; the rest of G4′; g = 9, including the class 2x³ ≡ −27; g = 8; the smaller slow
+classes; (4) the remaining mixed pairs. A complete proof is not in sight with the present lemmas. No human has read
+it.
 
 ## Conjecture 5 is proved in Lean (b₀ = 4096) and in writing (b₀ = 216) by a construction; the analytic route stops at an open estimate (`F5/conj5/`, `PUSH24/V2/PROOF.md`, `PUSH24/V/PROOF.md`)
 
@@ -1079,5 +1098,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.4, C5.3, C5.4, C6.1, C6C.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.5, C5.3, C5.4, C6.1, C6C.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

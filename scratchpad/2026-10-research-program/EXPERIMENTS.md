@@ -5,6 +5,29 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.5 Conjecture 12, round four: Theorem MixGF (mixed pairs G3–F) checked once, and a roadmap; conjecture 12 is not settled (2026-12-12 19:04–19:25 UTC; ivory; `PUSH24/XII2/PROOF4.md`, `ROADMAP4.md`)
+
+- **Theorem MixGF** (`PUSH24/XII2/PROOF4.md`, `check4.py` exit 0): with 12 | m and 9 ∤ m, a nice two-run word with one
+  digit in G3(m) and the other in F(m), in either order, needs m = 3·2^f (above 100,001: b = 196,609, 393,217,
+  786,433, …). Rests on Lemma F3 (walls of F digits when 3 | m), G3W, T3, Q3 and the C12 computation.
+- **Roadmap** (`PUSH24/XII2/ROADMAP4.md`): a complete proof on this route needs the reduction (proved), the computation
+  to 10⁵ (done), a classification of long ends into an explicit finite list of slow classes beyond an explicit base
+  (open; the list is only observed complete; the C12 candidates at b = 14,644 and 99,532 are pairs with
+  gcd(x², m) = 9 and 2x³ ≡ −27, a class not listed before; the wall lemmas cannot give the classification), each
+  family closed, and a bridging computation (cost about b^2.5: about 850 core-hours to 10⁶).
+- **Check** (`PUSH24/XII2/CHECK4.md`, an independent agent, 19:12–19:25 UTC, code `check4b/`): Theorem MixGF **sound
+  given the C12 computation; no ERROR, no GAP; one SLIP** in a helper script (`lib4.py` cites Lemma W rows for t = ±2
+  F digits, not proved there; the census with Lemma F3 alone closes the same bases). Census re-run on all 50,000
+  bases 100,001 < b ≤ 10⁶ with 12 | m, 9 ∤ m: 49,997 closed, 3 open (196,609, 393,217, 786,433), with no end-passing
+  mixed pair there (largest end 0.0998m, 0.107m, 0.028m against L = 0.2m). The roadmap's three claims confirmed:
+  (i) the q = 2, g = 9 class at 14,644 and 99,532 (the only end-passing pairs above 10⁴ in eight sampled bases, both
+  outside the named families; pairs searched among the 300 digits with the largest J per base); (ii) the wall method
+  as it stands cannot give the classification (an assessment of the tools, not an impossibility theorem); (iii) the
+  cost scaling b^1.5 per base, b^2.5 in all. Not checked: G3W(c) and T3 by experiment; mixed pairs above 1,253 by
+  actual words except at the three open bases; pairs outside the 300 largest-J digits.
+- **Verdict.** One mixed pair closed outside m = 3·2^f. Not in Lean. Conjecture 12 is not settled; a complete proof is
+  not in sight with the present lemmas.
+
 ## C5.4 Conjecture 5 proved in Lean 4 against the conjectures' own statement and audited: `Conj5.conj5_holds : Niceness.conj5`, b₀ = 4096 (2026-12-12 12:47–17:45 UTC; eventeo; `F5/`)
 
 - **What** (in the audit's words, `F5/conj5/AUDIT.md`). `theorem Conj5.conj5_holds : Niceness.conj5`, the statement
