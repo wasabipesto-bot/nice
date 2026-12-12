@@ -162,6 +162,24 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   `LEANC/IDEAS.md`); conjecture 10 for every even base with b mod 5 ≠ 1 (`LEAN610/IDEAS.md`: the Lean proof uses
   b = 2ᵏ in three places only); a human-readable write-up of the new conjecture-6 argument (a write-up belongs
   to other agents: note it to the user); what the new argument gives for raising θ or for other digit events.
+- **2026-12-12 02:13 UTC: A 24-HOUR PUSH IS RUNNING** (the user: "I think we can start by working nonstop for the next 24 hours
+  to soak up some of the spend, I'd like to know where you would spend that effort"; plan and state
+  `PUSH24/PLAN.md`; hourly task `trig_01NHBmLwh2RQn4hMS6euJe27`, renamed and re-armed; eventeo on with
+  `keep-up.push24`; ends 2026-12-13 02:10 UTC). Wave 1 started at 02:10–02:12: E (the edge model as a theorem:
+  joint equidistribution of any bounded number of middle digits, moments of the distinct-digit count; Opus
+  prover), L (the ladder beyond conjecture 10 in Lean: every even base, Theorem J, the two-power digit sum; Fable
+  design), T (lower thresholds for the digit-sum theorem; Fable design), XII (conjecture 12 through the slow
+  families; Opus explorer), III (conjecture 3, first assessment; Opus explorer). Wave 2: X (below exhaustive,
+  round 4, eight explorers), VI (θ = 0.640 in conjecture 6).
+  **What the session log says about token use** (measured 2026-12-12 from the transcript; the plan meter itself
+  cannot be read from here): subagent tokens as reported by task notifications, per week from Monday:
+  11-09: 9.7M (30 agents); 11-16: 15.0M (40); 11-23: 8.5M (27); 11-30: 12.6M (50); 12-07: 13.5M (59), of which
+  11.0M (47 agents) on 12-11/12 alone. Main-thread cache reads per week: 395M, 336M, 335M, 422M, 339M (of which
+  212M on 12-11/12). So from 12-04 to 12-10, after the build ended, the program ran at a third to a half of
+  its earlier daily rate: one mathematical line per daily cycle, 2–3 agents, the turn ended after the report.
+  The bottleneck was cadence and seriality, not tokens. Long-term recommendations made to the user the same
+  day (the reply of 2026-12-12); nothing structural changes without their yes.
+  The user also asked for the estimate post-mortem: memory `feedback_labor_estimates.md`.
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line

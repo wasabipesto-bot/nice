@@ -174,3 +174,20 @@ an inverse theorem for cubic exponential sums with explicit constants, which wou
   subscription. The parameters would be re-chosen to make the formal proof short, not to match the written one.
 
 **If you say nothing:** (a).
+
+## 2026-12-12 ≈02:00 UTC: estimates, token use, a 24-hour push, long-term changes
+
+The user, verbatim: "Good work. First, note the means you used to come up with the original time estimate versus
+the time it actually took. Note the discrepancy in memory so that future labor estimates are more accurate. Next,
+I'll note that this plan's weekly usage is still at around 40% with a reset on Sunday, whereas in the past it
+would routinely get up to 70-80% utilized by the end of the week with the nice research alone. I'm pretty sure
+this is not an increase in allowance but from the research program utilizing fewer tokens. I generally assume
+that the research is bottlenecked on tokens, correct me if I'm wrong. Is there any shift that has caused a
+decrease in token usage? I think we can start by working nonstop for the next 24 hours to soak up some of the
+spend, I'd like to know where you would spend that effort. I'd also like to evaluate any long-term changes to the
+research program you'd request/recommend."
+
+My reading: (1) done (memory `feedback_labor_estimates.md`); (2) answer with numbers from the session log;
+(3) a 24-hour nonstop push is proposed by the user: I say where the effort goes and start it inside the existing
+rails (plan `PUSH24/PLAN.md`), to be redirected at their word; (4) long-term changes are for them to evaluate:
+I recommend, they decide; nothing structural changes without their yes.
