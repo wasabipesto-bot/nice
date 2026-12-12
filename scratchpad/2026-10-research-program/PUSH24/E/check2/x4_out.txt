@@ -1,0 +1,40 @@
+X4: largest j allowed by (S), and the edge there
+  log2 b=100.00 rho=1 sigma=0 h=0: j_max(S)=1.2379e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7473; largest j with s=lam admissible ~ 1.3068e+24 (ratio 1.0556)
+  log2 b=100.00 rho=2 sigma=1 h=0: j_max(S)=1.2379e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7473; largest j with s=lam admissible ~ 1.3068e+24 (ratio 1.0556)
+  log2 b=100.00 rho=30 sigma=100 h=5: j_max(S)=1.2379e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7473; largest j with s=lam admissible ~ 1.3068e+24 (ratio 1.0556)
+  log2 b=100.00 rho=1 sigma=0 h=0: j_max(S)=1.2379e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7473; largest j with s=lam admissible ~ 1.3068e+24 (ratio 1.0556)
+  log2 b=100.00 rho=2 sigma=1 h=0: j_max(S)=1.2379e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7473; largest j with s=lam admissible ~ 1.3068e+24 (ratio 1.0556)
+  log2 b=100.00 rho=30 sigma=100 h=5: j_max(S)=1.2379e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7473; largest j with s=lam admissible ~ 1.3068e+24 (ratio 1.0556)
+  log2 b=101.00 rho=1 sigma=0 h=0: j_max(S)=2.4514e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7474; largest j with s=lam admissible ~ 2.5880e+24 (ratio 1.0557)
+  log2 b=101.00 rho=2 sigma=1 h=0: j_max(S)=2.4514e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7474; largest j with s=lam admissible ~ 2.5880e+24 (ratio 1.0557)
+  log2 b=101.00 rho=30 sigma=100 h=5: j_max(S)=2.4514e+24 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7474; largest j with s=lam admissible ~ 2.5880e+24 (ratio 1.0557)
+  log2 b=200.00 rho=1 sigma=0 h=0: j_max(S)=7.8464e+53 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7487; largest j with s=lam admissible ~ 8.3259e+53 (ratio 1.0611)
+  log2 b=200.00 rho=2 sigma=1 h=0: j_max(S)=7.8464e+53 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7487; largest j with s=lam admissible ~ 8.3259e+53 (ratio 1.0611)
+  log2 b=200.00 rho=30 sigma=100 h=5: j_max(S)=7.8464e+53 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7487; largest j with s=lam admissible ~ 8.3259e+53 (ratio 1.0611)
+  log2 b=158.50 rho=1 sigma=0 h=0: j_max(S)=3.1755e+41 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7491; largest j with s=lam admissible ~ 3.3754e+41 (ratio 1.0630)
+  log2 b=158.50 rho=2 sigma=1 h=0: j_max(S)=3.1755e+41 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7491; largest j with s=lam admissible ~ 3.3754e+41 (ratio 1.0630)
+  log2 b=158.50 rho=30 sigma=100 h=5: j_max(S)=3.1755e+41 = b/(10240 log2 b); 3lam+kap<=m: True; g/b at s=lam: 0.7491; largest j with s=lam admissible ~ 3.3754e+41 (ratio 1.0630)
+X5a: mu2 <= mu^2 and |mu - b/e| <= 1 + (b-g), exact over 2<=g<=b<=200
+  20099 (b, g) pairs, violations: 0
+X5b: model variance of N_r (exactly r occurrences), g = b, vs b (the 'same argument' remark of 6.1)
+  b=10 r=0: mean/b=0.3487 var/b=0.0993  mu2<=mu^2: True
+  b=10 r=1: mean/b=0.3874 var/b=0.2454  mu2<=mu^2: True
+  b=10 r=2: mean/b=0.1937 var/b=0.1157  mu2<=mu^2: True
+  b=10 r=3: mean/b=0.0574 var/b=0.0399  mu2<=mu^2: True
+  b=50 r=0: mean/b=0.3642 var/b=0.0976  mu2<=mu^2: True
+  b=50 r=1: mean/b=0.3716 var/b=0.2349  mu2<=mu^2: True
+  b=50 r=2: mean/b=0.1858 var/b=0.1164  mu2<=mu^2: True
+  b=50 r=3: mean/b=0.0607 var/b=0.0420  mu2<=mu^2: True
+  b=200 r=0: mean/b=0.3670 var/b=0.0973  mu2<=mu^2: True
+  b=200 r=1: mean/b=0.3688 var/b=0.2331  mu2<=mu^2: True
+  b=200 r=2: mean/b=0.1844 var/b=0.1163  mu2<=mu^2: True
+  b=200 r=3: mean/b=0.0612 var/b=0.0424  mu2<=mu^2: True
+  b=1000 r=0: mean/b=0.3677 var/b=0.0972  mu2<=mu^2: True
+  b=1000 r=1: mean/b=0.3681 var/b=0.2327  mu2<=mu^2: True
+  b=1000 r=2: mean/b=0.1840 var/b=0.1163  mu2<=mu^2: True
+  b=1000 r=3: mean/b=0.0613 var/b=0.0425  mu2<=mu^2: True
+X5c: N4 (K = ceil(e^2 q + rho ln b) => q^K/K! <= b^-rho) at b = 2^100, 2^1000, exact lgamma
+  violations: 0
+X5d: 6.3 constant: q_max = j_max/(2 e^2) -> b/(151328 log2 b) (PROOF says b/(2.4e5 log2 b))
+X6: Remark E1.3 with s = lam, a = 0
+  b=7 s=lam=2 a=0 H=3: digit (2, s+lam) histogram [2401, 4802, 4802, 0, 4802, 0, 0] (not constant; x^2 mod b: squares only)

@@ -1,0 +1,16 @@
+X1: D4.4 without gcd(n0, b) = 1
+  b=7 s=3 lam=2 T=6 n0=1715 pos=[(2, 5)] h=1: |S|/X=1.000000, mu=6 (< 2s+lam=8), old Res for some Q < b^lam: False, Res+ with Q=1: True
+  b=10 s=3 lam=2 T=6 n0=20003000 pos=[(2, 5)] h=1: |S|/X=1.000000, mu=6 (< 2s+lam=8), old Res for some Q < b^lam: True, Res+ with Q=1: True
+  b=6 s=3 lam=2 T=6 n0=1080 pos=[(2, 5)] h=1: |S|/X=1.000000, mu=6 (< 2s+lam=8), old Res for some Q < b^lam: True, Res+ with Q=1: True
+X2: Proposition X per-h count (union over Q <= Qmax and both branches, a' outside E_gcd)
+  1158 (b, lam, J, h) cases, max count/bound = 0.0123 (all <= 1)
+X3a: single digits in the linear regime, all a with gcd(a, b^lam) <= 2^(lam/2)
+  b=6 s=5 lam=3: 604 (a, e, t) single-digit tests, non-uniform: 0 []
+  b=10 s=4 lam=3: 602 (a, e, t) single-digit tests, non-uniform: 0 []
+  b=12 s=4 lam=3: 602 (a, e, t) single-digit tests, non-uniform: 0 []
+  b=8 s=5 lam=3: 604 (a, e, t) single-digit tests, non-uniform: 0 []
+X3b: small gcd, 2-position resonance in the linear regime
+  b=7 s=4 lam=2 T=4 a=115 gcd(a,b^lam)=1
+  pair [(2, 6), (3, 6)]: cells hit 14/49, chi2/df = 195.1, max rel dev = 4.71
+  h=(1,-1): mu=7, A=1, B=-1, Res+ with Q=1: True; Wt = 0.0191
+  comparison a=100: chi2/df = 1.75, Res+(h=(1,-1),Q<=7) = False

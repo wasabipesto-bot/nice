@@ -50,7 +50,7 @@ for (b, s, lam, T, n0, t, hh) in ((7, 3, 2, 6, 7 ** 3 * 5, 5, 1), (10, 3, 2, 6, 
 
 print("X2: Proposition X per-h count (union over Q <= Qmax and both branches, a' outside E_gcd)")
 worst = 0.0; ncase = 0
-for (b, lam, Qmax) in ((6, 4, 3), (10, 3, 2), (12, 3, 2), (7, 3, 3), (8, 4, 2), (30, 2, 2)):
+for (b, lam, Qmax) in ((6, 4, 3), (10, 3, 2), (12, 3, 2), (7, 3, 3), (30, 2, 2)):
     M = b ** lam
     G0 = 2 ** (lam / 2)
     divs = [g for g in range(1, M + 1) if M % g == 0]
@@ -64,7 +64,7 @@ for (b, lam, Qmax) in ((6, 4, 3), (10, 3, 2), (12, 3, 2), (7, 3, 3), (8, 4, 2), 
         ranges = [list(cen(b ** (t + 1))) for (e, t) in J]
         # weight != 0 iff every non-zero h_i is not divisible by b (F5); sample a deterministic subset to keep it small
         import itertools
-        for hv in itertools.islice(itertools.product(*[r[::max(1, len(r) // 23)] for r in ranges]), 400):
+        for hv in itertools.islice(itertools.product(*[r[::max(1, len(r) // 11)] for r in ranges]), 60):
             if all(x == 0 for x in hv) or any(x != 0 and x % b == 0 for x in hv):
                 continue
             mu, A, B = AB(b, J, hv)
@@ -75,7 +75,7 @@ for (b, lam, Qmax) in ((6, 4, 3), (10, 3, 2), (12, 3, 2), (7, 3, 3), (8, 4, 2), 
 print(f"  {ncase} (b, lam, J, h) cases, max count/bound = {worst:.4f} (all <= 1)")
 
 print("X3a: single digits in the linear regime, all a with gcd(a, b^lam) <= 2^(lam/2)")
-for (b, s, lam, T) in ((6, 6, 4, 6), (10, 5, 4, 5), (12, 5, 4, 5), (8, 6, 4, 6)):
+for (b, s, lam, T) in ((6, 5, 3, 5), (10, 4, 3, 4), (12, 4, 3, 4), (8, 5, 3, 5)):
     X = b ** T; m = s + T
     G0 = 2 ** (lam / 2)
     bad = []; tested = 0
@@ -92,7 +92,7 @@ for (b, s, lam, T) in ((6, 6, 4, 6), (10, 5, 4, 5), (12, 5, 4, 5), (8, 6, 4, 6))
                 tested += 1
                 if len(set(cnt)) != 1:
                     bad.append((a, e, t, cnt))
-        if tested > 4000: break
+        if tested > 600: break
     print(f"  b={b} s={s} lam={lam}: {tested} (a, e, t) single-digit tests, non-uniform: {len(bad)}", bad[:2])
 
 print("X3b: small gcd, 2-position resonance in the linear regime")

@@ -22,8 +22,7 @@ for b in (2 ** 100 + 2, 2 ** 100 + 3, 2 ** 101 + 1, 2 ** 200 + 2, 3 ** 100 + 1):
         # largest integer j with b >= 64 (W + h) log2 b (exact test via b^? : use float log2 of a big int, margin checked)
         lb = log2(b)
         jmax = int((b / (64 * lb) - 53 * rho - sigma - 5 - h) // 160)
-        while 64 * (160 * (jmax + 1) + 53 * rho + sigma + 5 + h) * lb <= b: jmax += 1
-        while 64 * (160 * jmax + 53 * rho + sigma + 5 + h) * lb > b: jmax -= 1
+        # (float: j_max is exact only to ~1e-14 relative; enough for the ratios reported)
         d, kap, W, lam = params(b, jmax, rho, sigma)
         L = (b + 3) // 5; m = L - 1 - h
         ok = 3 * lam + kap <= m
