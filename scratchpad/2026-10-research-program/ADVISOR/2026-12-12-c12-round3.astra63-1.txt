@@ -1,0 +1,1136 @@
+I get an effective inverse theorem at \(c=1/10\), with a bridge of \(5.77\cdot10^6\). There is an important qualification: **the unrestricted list it gives is much too large for your intended final computation.** The result is considerably better if \(m\) has a large prime factor, and in particular if \(m/g\) is prime.
+
+The useful feature of the argument is that the inverse theorem retains a divisibility condition on the denominator. Dropping that condition would make the result substantially weaker.
+
+Here are the main numerical results. Throughout, \(d=\gcd(x^3,m)\).
+
+| End length | Sufficient size condition, in addition to \(m\ge10^6\) | Denominator cutoff \(R\) | Linear-resonance constant \(H\) |
+|---|---:|---:|---:|
+| \(m/8\) | \(md\ge2,370,000\) | 9,700 | 79 |
+| \(m/10\) | \(md\ge5,770,000\) | 15,200 | 110 |
+| \(m/30\) | \(md\ge467,000,000\) | 203,000 | 570 |
+
+The meaning of the last two columns is given precisely below.
+
+For example, the \(m/10\) result has the following especially simple consequence:
+\[
+\boxed{
+\begin{gathered}
+m\ge5,770,000,\quad m/g\text{ prime},\\
+J(x)\ge m/10\quad\text{or}\quad K(x)\ge m/10\\
+\Longrightarrow\quad
+q x^3\equiv\tau\pmod m,\qquad
+1\le q<2g,\qquad 0<|\tau|\le110g .
+\end{gathered}}
+\]
+Moreover \(g\le10\) and \(g\mid\tau\).
+
+For prime \(m\) this says simply
+\[
+\boxed{x^3\equiv\tau\pmod m,\qquad 0<|\tau|\le110.}
+\]
+
+The argument below is analytic but elementary. Its main improvement over (E1) is an explicit treatment of the lifted AP: it gives a Fourier threshold approximately \(\alpha/12\) instead of \(\alpha/144\), without assuming anything about the position of the lifting discontinuity. A second improvement is that the linear-coefficient inversion uses a complete quadratic Gauss expansion, rather than translation by \(2q\).
+
+I have not independently checked the argument by computation or had it independently reviewed. In your terminology, this is a proposed written proof, not yet a “Proved” result. I identify the numerical inequalities and the places worth checking particularly carefully.
+
+---
+
+# 1. The inverse theorem
+
+I use \(e(z)=\exp(2\pi iz)\), and \(\|z\|\) for distance to the nearest integer.
+
+The following is the more general, parameterized version of the result.
+
+## Theorem
+
+Suppose there is a collision-free end containing \(2T-1\) consecutive square positions and \(2T-1\) consecutive cube positions of the forms in the question. The two intervals of positions need not start at the same index.
+
+Put
+\[
+X=x^3,\qquad g=(x^2,m),\qquad d=(X,m),\qquad
+Y=\frac mT,\qquad \delta=\frac1{6Y}.
+\]
+
+Assume
+\[
+m\ge3000,\qquad T\ge20,\qquad
+md>36Y^4,\qquad m>8d^2.
+\tag{1}
+\]
+
+Define
+\[
+R=\left\lfloor \frac{225}{4}Y^2\right\rfloor,
+\qquad
+H=\sqrt{\frac32Y^3}.
+\tag{2}
+\]
+
+If in addition \(T\delta^2\ge3.3\), one may replace the first bound in (2) by
+\[
+R=\left\lfloor37.8Y^2\right\rfloor.
+\tag{3}
+\]
+
+Then there exist integers \(r,e_0,p\) satisfying
+\[
+\begin{split}
+&r\mid m/d,\qquad 1\le r\le R,\\
+&e_0\mid d,\qquad (e_0r,X)=e_0,\\
+&1\le p<2e_0r,\qquad (p,e_0r)=1,
+\end{split}
+\tag{4}
+\]
+such that one of the following two alternatives holds:
+
+* If \(r\) is odd, then
+  \[
+  q=p,\qquad
+  qX\equiv\tau\pmod m,\qquad
+  0<|\tau|\le H e_0r^{3/4}.
+  \tag{5}
+  \]
+
+* If \(r\) is even, then
+  \[
+  q=2p,\qquad
+  qX\equiv\tau\pmod m,\qquad
+  0<|\tau|\le 2H e_0r^{3/4}.
+  \tag{6}
+  \]
+
+In either case \(d\mid\tau\).
+
+There is a slightly stronger modulus condition in the proof, which can also be used in a computational sieve.
+
+The theorem only uses square–square and square–cube distinctness. It does not use cube–cube distinctness.
+
+---
+
+# 2. A Fourier certificate for the lifted AP
+
+This is the central part of the argument.
+
+Let
+\[
+b=m+1,\qquad s=x^2\bmod m.
+\]
+
+The square digits under consideration can be written in the form
+\[
+y_k\equiv A+l_k\pmod b,\qquad
+l_k=l_0+ks\pmod m,\quad 0\le l_k<m,
+\tag{7}
+\]
+for a fixed integer \(A\). Reversing an interval merely changes the sign of the step.
+
+For instance, for the low square map
+\[
+y=B+[B\ge s],
+\]
+take \(l=B-s\bmod m\) and \(A=s+1\). For a map with another lifting threshold the construction is identical.
+
+The exceptional low position \(k=0\) will be discarded when applying this lemma.
+
+The cube digits are
+\[
+\left\lfloor b\{\phi(j)\}\right\rfloor,
+\qquad
+\phi(j)=\frac Xm\binom j2+\frac X{m^2}j+\text{constant},
+\tag{8}
+\]
+on a suitable interval of integer arguments, possibly read in reverse order.
+
+For \(T\ge1\) define the probability weights
+\[
+w_T(k)=
+\begin{cases}
+(T-|k|)/T^2,& |k|<T,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+Their Fourier transform is the normalized Fejér kernel
+\[
+D_T(z)=\sum_k w_T(k)e(kz)
+=\left|\frac1T\sum_{j=0}^{T-1}e(jz)\right|^2.
+\tag{9}
+\]
+In particular it is nonnegative.
+
+We will prove the following certificate.
+
+## Lemma 1
+
+Under the hypotheses on the two intervals of length \(2T-1\), if \(m\ge3000\) and \(T\ge20\), there is an integer
+\[
+1\le h<2m
+\]
+for which the triangularly weighted cube sum satisfies
+\[
+\boxed{\left|\sum_k w_T(k)e(h\phi(j_0+k))\right|
+\ge \frac{T}{6m}.}
+\tag{10}
+\]
+
+The center \(j_0\) is the center of the chosen cube interval.
+
+### 2.1. The collision minorant
+
+Write
+\[
+\operatorname{sinc}(z)=\frac{\sin\pi z}{\pi z}
+\]
+and use the function
+\[
+f(z)=(1-4z^2)\operatorname{sinc}(z)^4.
+\tag{11}
+\]
+
+This is nonpositive outside \([-1/2,1/2]\), exactly what is needed for digit collision detection.
+
+Its Fourier transform, with convention
+\[
+\widehat f(\xi)=\int_{\mathbb R}f(z)e(-\xi z)\,dz,
+\]
+has the following three properties:
+\[
+\widehat f(\xi)\ge0,\qquad
+\operatorname{supp}\widehat f\subset[-2,2],
+\qquad
+\widehat f(0)=\frac23-\frac2{\pi^2}>0.464.
+\tag{12}
+\]
+
+For completeness, if \(B\) is the centered cubic B-spline, then
+\[
+\widehat f=B+\frac1{\pi^2}B''.
+\]
+On \(0\le \xi\le1\),
+\[
+B(\xi)=\frac23-\xi^2+\frac{\xi^3}{2},
+\qquad B''(\xi)=-2+3\xi;
+\]
+on \(1\le\xi\le2\),
+\[
+B(\xi)=\frac{(2-\xi)^3}{6},
+\qquad B''(\xi)=2-\xi.
+\]
+These formulas give (12), including nonnegativity.
+
+Also, because \(f(0)=1\) and \(f(n)=0\) for every nonzero integer \(n\), Poisson summation gives the useful exact identity
+\[
+\sum_{j\in\mathbb Z}\widehat f(z+j)=1.
+\tag{13}
+\]
+
+For a digit \(y\) and a phase \(z\), the periodic minorant is
+\[
+\sum_{\nu\in\mathbb Z}
+f\bigl(b(z-\nu)-y-\tfrac12\bigr)
+=
+\frac1b\sum_{h\in\mathbb Z}
+\widehat f(h/b)e\left(hz-\frac{h(y+1/2)}b\right).
+\tag{14}
+\]
+
+If \(\lfloor b\{z\}\rfloor\ne y\), the left side is nonpositive. Thus the collision-free hypothesis permits us to average (14) over any probability distribution on the cube positions and any nonnegative weights on the square positions.
+
+We use the triangular cube weights just defined.
+
+Let
+\[
+U(h)=\sum_k w_T(k)e(h\phi(j_0+k)).
+\]
+
+For square weights \(v_k\ge0\), put
+\[
+V(h)=\sum_k v_k e(-hy_k/b),\qquad W=\sum_k v_k.
+\]
+
+The conclusion from (14), after multiplying by \(b\), is
+\[
+\widehat f(0)W
+\le
+\sum_{h\ne0}\widehat f(h/b)|V(h)||U(h)|.
+\tag{15}
+\]
+
+The task is to choose the square weights so that \(W\) is large while the weighted Fourier \(\ell^1\) norm on the right is small.
+
+### 2.2. The case of a small square step
+
+Let \(s_*\) be the centered representative of \(s\).
+
+Suppose first that
+\[
+|s_*|\le m/T.
+\tag{16}
+\]
+
+When the \(l_k\) in (7) are represented as ordinary integers in \([0,m)\), successive wrap points are separated by at least \(T\) indices.
+
+Consequently any interval of \(2T-1\) positions contains a subinterval of at least \(T\) positions with no wrap. Indeed, if there are two wraps, take the interval between them; if there is at most one, take the longer piece.
+
+On this subinterval the digits are an ordinary AP modulo \(b\), not merely a lifted AP modulo \(m\).
+
+Take triangular weights of parameter \(T'\) supported there, with
+\[
+T'\ge T/2.
+\]
+Then \(W=1\), and
+\[
+|V(h)|=D_{T'}(hs_*/b).
+\]
+
+Distinctness of the square digits implies that the order of \(s_*\) modulo \(b\) is at least \(2T'-1\). Therefore Fourier orthogonality in (9) gives
+\[
+\sum_{h\bmod b}D_{T'}(hs_*/b)=\frac b{T'}.
+\]
+
+Using (13),
+\[
+\sum_h \widehat f(h/b)|V(h)|
+=\frac b{T'}
+\le\frac{2b}{T}.
+\tag{17}
+\]
+
+This is already more than good enough for (10).
+
+### 2.3. The case of a general lifted AP
+
+Suppose now
+\[
+|s_*|>m/T.
+\tag{18}
+\]
+
+Here a useful choice is to taper the square weights at the discontinuity of the lift:
+\[
+v_k=w_T(k)\sin(\pi l_k/m).
+\tag{19}
+\]
+The \(l_k\)'s are those in (7), with the AP interval centered at zero.
+
+Since \(\sin(\pi z)\ge \sin^2(\pi z)\) for \(0\le z\le1\),
+\[
+W\ge\frac12\left(1-D_T(s/m)\right).
+\tag{20}
+\]
+
+For \(T\ge20\) and \(T\|s/m\|>1\),
+\[
+\left|\frac{\sin(\pi Ts/m)}{T\sin(\pi s/m)}\right|\le\frac14.
+\tag{21}
+\]
+One elementary verification is to put \(z=T\|s/m\|\). For \(z\ge2\), use \(\sin(\pi z/T)\ge2z/T\). For \(1\le z\le2\), use
+\[
+|\sin\pi z|\le\min(1,\pi(z-1)),
+\]
+and
+\[
+T\sin(\pi z/T)\ge \pi z(1-\pi^2/600).
+\]
+The resulting upper bound is less than \(1/4\).
+
+We obtain
+\[
+W\ge \frac{15}{32}.
+\tag{22}
+\]
+
+The reason for the sine taper is that it handles the discontinuity while keeping the Fourier cost bounded independently of \(m\).
+
+Define the continuous Fourier transform
+\[
+G(t)=\int_0^1\sin(\pi w)e(-tw)\,dw.
+\]
+In particular
+\[
+|G(t)|=\left|\frac{2\cos(\pi t)}
+{\pi(1-4t^2)}\right|,
+\tag{23}
+\]
+with removable singularities understood.
+
+For \(l\in\{0,\ldots,m-1\}\), the identity
+\[
+\frac lb=\frac lm-\frac{l/m}{b}
+\]
+and the Fourier series of the tapered function give
+\[
+\sin(\pi l/m)e(-hl/b)
+=\sum_{n\in\mathbb Z}G(n-h/b)e(-(h-n)l/m).
+\]
+
+Accordingly,
+\[
+|V(h)|
+\le
+\sum_{n\in\mathbb Z}
+|G(n-h/b)|D_T((h-n)s/m).
+\tag{24}
+\]
+
+All the Fourier series here are absolutely convergent.
+
+We need the following uniform bound: for \(\lambda=m/b\),
+\[
+\sup_{z\in\mathbb R}
+\sum_{n\in\mathbb Z}|G(\lambda(n-z))|
+\le1.30.
+\tag{25}
+\]
+
+Here is a proof, to make the constant reproducible.
+
+The function \(\sin(\pi w)\mathbf 1_{[0,1]}(w)\) is supported in an interval of length one. Fourier-series Parseval on an interval of length \(1/\lambda\), with a modulation accounting for the offset \(z\), gives
+\[
+\sum_n|G(\lambda(n-z))|^2=\frac1{2\lambda}.
+\]
+Applying the same calculation to its weak derivative gives
+\[
+\sum_n\lambda^2(n-z)^2|G(\lambda(n-z))|^2
+=\frac1{8\lambda}.
+\]
+
+Use Cauchy–Schwarz with weight
+\[
+a^2+\lambda^2(n-z)^2,\qquad a=\frac35.
+\]
+Then the square of the left side of (25) is at most
+\[
+\frac{a^2/2+1/8}{\lambda}
+\cdot
+\frac{\pi}{a\lambda}\coth(\pi a/\lambda).
+\tag{26}
+\]
+Here we used the standard partial-fraction sum for the reciprocal quadratic, whose maximum over the offset is attained at an integer offset.
+
+For \(\lambda\ge3000/3001\), the expression in (26) is less than \(1.30^2\).
+
+Now sum (24) with weights \(\widehat f(h/b)\). The particular relation \(b=m+1\) allows the following exact reindexing. Write
+\[
+h-n=k_0+jm,\qquad 0\le k_0<m,
+\]
+then put
+\[
+n=u+j,\qquad h=k_0+u+jb.
+\]
+It follows that
+\[
+n-h/b=\frac mb(u-k_0/m).
+\]
+In particular this expression is independent of \(j\). The sum over \(j\) of \(\widehat f(h/b)\) is exactly one by (13).
+
+Thus
+\[
+\begin{aligned}
+\sum_h\widehat f(h/b)|V(h)|
+&\le
+\sum_{k_0\bmod m}D_T(k_0s/m)
+\sum_u|G(\lambda(u-k_0/m))|\\
+&\le1.30\sum_{k_0\bmod m}D_T(k_0s/m).
+\end{aligned}
+\tag{27}
+\]
+
+Distinctness of the square positions says that the order \(m/g\) of the step is at least \(2T-1\). As in the small-step case, Fourier orthogonality gives
+\[
+\sum_{k_0\bmod m}D_T(k_0s/m)=\frac mT.
+\]
+We have proved
+\[
+\boxed{\sum_h \widehat f(h/b)|V(h)|\le1.30\,\frac mT.}
+\tag{28}
+\]
+
+This is the main estimate in the argument.
+
+### 2.4. Finishing the Fourier certificate
+
+There is a small endpoint issue: the kernel nominally permits frequencies up to \(2b\), whereas it is convenient to have \(h<2m\).
+
+From the explicit formula for \(\widehat f\) on \([1,2]\), one has
+\[
+\sum_{2m\le |h|\le2b}\widehat f(h/b)<\frac1b.
+\tag{29}
+\]
+Since \(|U(h)|\le1\) and \(|V(h)|\le W\le1\), these frequencies contribute at most \(1/b\) to (15).
+
+In the general lifted case, if all \(0<|h|<2m\) had
+\[
+|U(h)|<\frac{T}{6m},
+\]
+then (15), (22), and (28) would imply
+\[
+0.464\frac{15}{32}
+<
+\frac{1.30}{6}+\frac1b.
+\]
+But the left side is \(0.2175\), while the right side is less than \(0.2171\) for \(m\ge3000\). This is a contradiction.
+
+In the small-step case the corresponding contradiction follows even more readily from
+\[
+0.464<\frac{2b}{6m}+\frac1b.
+\]
+
+By conjugation the frequency can be taken positive. This proves Lemma 1. \(\square\)
+
+---
+
+# 3. Inverting the quadratic sum without the translation loss
+
+The next step makes use of both coefficients of the cube phase.
+
+## Lemma 2
+
+Suppose
+\[
+U=\sum_k w_T(k)e\left(\frac ar\binom k2+\theta k\right),
+\qquad (a,r)=1.
+\]
+Put
+\[
+\eta=\frac{a(r-1)}2,\qquad
+\beta=\|r\theta+\eta\|.
+\]
+
+Then
+\[
+|U|\le
+\begin{cases}
+\displaystyle \frac{\sqrt r}{T},&r\ge T,\\[6pt]
+\displaystyle \frac1{\sqrt r}\left(1+\frac{r^2}{4T^2}\right),&r\le T,
+\end{cases}
+\tag{30}
+\]
+and, for \(\beta\ne0\),
+\[
+\boxed{|U|\le\frac{r^{3/2}}{4T^2\beta^2}.}
+\tag{31}
+\]
+
+### Proof
+
+The sequence
+\[
+e\left(\frac ar\binom k2\right)
+\]
+has period \(r\) up to the multiplier \(e(\eta)\). Removing the corresponding linear phase makes it \(r\)-periodic, so that one has an expansion
+\[
+e\left(\frac ar\binom k2\right)
+=
+\sum_{j\bmod r}c_j e((j+\eta)k/r).
+\]
+
+All its Fourier coefficients have modulus \(r^{-1/2}\). This follows directly by squaring the complete sum: after a shift by \(v\), the inner sum over \(k\bmod r\) is a linear character sum of slope \(av/r\), which vanishes except for \(v=0\bmod r\).
+
+Hence
+\[
+|U|\le
+\frac1{\sqrt r}
+\sum_{j\bmod r}D_T\left(\theta+\frac{j+\eta}{r}\right).
+\tag{32}
+\]
+
+For the first bound, expand \(D_T\) in its Fourier series (9) and retain only indices divisible by \(r\). Its sum in (32), before the factor \(r^{-1/2}\), is at most
+\[
+\frac r{T^2}\sum_{v\in\mathbb Z}(T-r|v|)_+.
+\tag{33}
+\]
+If \(r\ge T\), this is \(r/T\).
+
+If \(r\le T\), writing \(T/r=L+\rho\), \(0\le\rho<1\), the expression in (33) is exactly
+\[
+1+\rho(1-\rho)\frac{r^2}{T^2}
+\le1+\frac{r^2}{4T^2}.
+\]
+This proves (30).
+
+For the second bound, use
+\[
+D_T(z)\le\frac1{T^2\sin^2\pi z}
+\]
+and the identity
+\[
+\sum_{j\bmod r}\csc^2\left(\pi(z+j/r)\right)
+=r^2\csc^2(\pi rz).
+\]
+Equation (32) becomes
+\[
+|U|\le\frac{r^{3/2}}{T^2\sin^2(\pi\beta)}
+\le\frac{r^{3/2}}{4T^2\beta^2}.
+\]
+This proves (31). \(\square\)
+
+The point of (31) is that it controls the linear resonance at the same time as the denominator; no additional averaging or translation parameter is needed.
+
+---
+
+# 4. Proof of the inverse theorem
+
+By Lemma 1 choose the frequency \(h\) with
+\[
+1\le h<2m,\qquad |U(h)|\ge\delta=\frac{T}{6m}.
+\]
+
+Reduce the rational \(h/m\):
+\[
+\frac hm=\frac p\ell,\qquad (p,\ell)=1.
+\]
+In particular \(\ell\mid m\) and \(p<2\ell\).
+
+Set
+\[
+e_0=(\ell,X),\qquad r=\frac{\ell}{e_0},
+\qquad a=\frac{pX}{e_0}.
+\]
+Then
+\[
+(a,r)=1,\qquad e_0\mid d,\qquad r\mid m/d.
+\tag{34}
+\]
+The last assertion is immediate prime by prime, or from the fact that \(r\) is the reduced denominator of \(hX/m\).
+
+The quadratic coefficient at frequency \(h\) is \(a/r\).
+
+On centering the cube argument at \(j_0\), the linear coefficient becomes
+\[
+\theta=\frac{hXj_0}{m}+\frac{hX}{m^2}.
+\]
+Thus, modulo integers,
+\[
+r\theta\equiv\frac{pX}{e_0m}.
+\tag{35}
+\]
+The arbitrary center of the interval has disappeared. Reversing the interval would only change signs in this calculation.
+
+## 4.1. Bounding \(r\)
+
+If \(r\ge T\), (30) gives
+\[
+\delta\le\frac{\sqrt r}{T}
+\le\frac{\sqrt{m/d}}{T}.
+\]
+This is impossible precisely when
+\[
+md>36(m/T)^4.
+\]
+
+Therefore \(r<T\). Using the second branch of (30),
+\[
+\delta\le\frac{5}{4\sqrt r},
+\]
+whence
+\[
+r\le\frac{25}{16\delta^2}
+=\frac{225}{4}Y^2.
+\tag{36}
+\]
+
+For the improvement (3), put
+\[
+u=r\delta^2,\qquad A=T\delta^2.
+\]
+The sharper version of (30) implies
+\[
+u\le\left(1+\frac{u^2}{4A^2}\right)^2.
+\tag{37}
+\]
+
+Already \(u\le25/16\). If \(A\ge3.3\), the right side of (37) is less than \(u\) throughout \(1.05\le u\le25/16\). For example, at \(u=1.05\) it is less than \(1.052\) for \(A=3.3\), so this particular decimal comparison needs a little care. The stronger sufficient value
+\[
+A\ge3.4
+\tag{38}
+\]
+gives a right side less than \(1.05\) at the endpoint, and the derivative of that right side is less than one on the whole interval.
+
+**Use \(3.4\), rather than \(3.3\), in the sufficient hypothesis for (3).** I use this corrected value in the numerical applications below. It does not change any row of the table.
+
+It follows under (38) that
+\[
+r\le\frac{1.05}{\delta^2}=37.8Y^2.
+\]
+
+## 4.2. Bounding the slow residue
+
+By (31),
+\[
+\left\|\frac{pX}{e_0m}+\frac{a(r-1)}2\right\|
+\le\frac{r^{3/4}}{2T\sqrt\delta}.
+\tag{39}
+\]
+
+If \(r\) is odd, the second term is an integer, and therefore there is an integer \(z\) such that
+\[
+|pX-e_0mz|
+\le
+\frac{e_0m r^{3/4}}{2T\sqrt\delta}.
+\]
+
+This gives the stronger modulus statement
+\[
+pX\equiv\tau\pmod{e_0m},
+\qquad
+|\tau|\le e_0r^{3/4}\sqrt{\frac32Y^3}.
+\tag{40}
+\]
+
+If \(r\) is even, \(a\) is odd. In this case (39) says
+\[
+|2pX-e_0m(2z+1)|
+\le
+\frac{e_0m r^{3/4}}{T\sqrt\delta}.
+\tag{41}
+\]
+
+This gives (6), with the extra information that the multiple of \(e_0m\) in (41) is odd.
+
+### Why the residue is nonzero
+
+It is important not to lose the nonzero requirement in (Inv).
+
+If the resulting residue were zero, \(m/d\) would divide either \(p\) or \(2p\). Since \(r\mid m/d\) and \((p,r)=1\), this forces \(r\mid2\).
+
+But then
+\[
+q\le2p<4e_0r\le8d.
+\]
+Combining \(m/d\mid q\) with \(m>8d^2\) is impossible.
+
+Finally, \(d\mid X\) and \(d\mid m\) imply \(d\mid\tau\).
+
+This completes the proof of the theorem, with the sufficient constant \(3.4\) in (3). \(\square\)
+
+---
+
+# 5. Translation to \(J\) and \(K\), and numerical constants
+
+Let \(E\) denote either \(J(x)\) or \(K(x)\).
+
+From the formulas in the question, an end of length \(E\) supplies at least \(E-6\) common usable positions:
+
+* For a low end, discard the exceptional square position \(k=0\).
+* For a high end, use \(j=3,\ldots,E-4\).
+
+Thus if \(E\ge cm\), it suffices to take
+\[
+T=\left\lfloor\frac{\lceil cm\rceil-5}{2}\right\rfloor.
+\tag{42}
+\]
+In particular,
+\[
+T\ge \frac{cm}{2}-3.
+\tag{43}
+\]
+
+Distinctness of the square AP implies
+\[
+g\le\frac{m}{\lceil cm\rceil-6}.
+\tag{44}
+\]
+
+There is also the elementary relation
+\[
+d\le g^{3/2}.
+\tag{45}
+\]
+Indeed, for each prime \(p\), writing \(v_p(x)=a\), \(v_p(m)=b_0\), the required exponent inequality is
+\[
+\min(3a,b_0)\le\frac32\min(2a,b_0).
+\]
+
+These inequalities supply the modest uniform bounds on \(d\) needed in the theorem.
+
+## 5.1. The case \(c=1/10\)
+
+For \(m\ge10^6\),
+\[
+\frac Tm\ge0.049997,\qquad
+Y\le\frac1{0.049997}.
+\]
+
+Consequently
+\[
+36Y^4<5,770,000,
+\qquad
+T\delta^2=\frac{T^3}{36m^2}>3.4.
+\]
+The improved denominator bound applies:
+\[
+37.8Y^2<15,200.
+\]
+
+Also
+\[
+H=\sqrt{\frac32Y^3}<110.
+\]
+
+By (44), \(g\le10\). The possible excess of \(d\) over \(g\) comes only from primes whose square divides \(g\); equivalently,
+\[
+d\mid g\prod_{p}p^{\lfloor v_p(g)/2\rfloor}.
+\tag{46}
+\]
+For \(g\le10\), the largest possible \(d\) is 27, attained in this upper bound at \(g=9\).
+
+Thus \(m>8d^2\) is automatic.
+
+We have proved the following unrestricted statement:
+
+\[
+\boxed{
+\begin{gathered}
+m\ge10^6,\qquad md\ge5,770,000,\qquad E\ge m/10\\
+\Longrightarrow
+\begin{cases}
+r\mid m/d,\quad r\le15,200,\\
+e_0\mid d,\quad (e_0r,X)=e_0,\\
+q<4e_0r,\\
+0<|\tau|\le220e_0r^{3/4},\\
+qX\equiv\tau\pmod m .
+\end{cases}
+\end{gathered}}
+\tag{47}
+\]
+
+The odd-\(r\) alternative saves the factor two and has the stronger modulus (40).
+
+If one insists on just a rectangular \((Q_0,T_0)\) box, one valid rounding is
+\[
+\boxed{B_1=5,770,000,\qquad Q_0=1,642,000,\qquad T_0=8,200,000.}
+\tag{48}
+\]
+
+Here \(B_1\) is a threshold on \(m\); for a threshold on \(b\), add one.
+
+I would not recommend using (48) computationally. In much of the range near the bridge it is effectively vacuous. The divisor condition and the parity and modulus conditions in (47) are essential parts of the useful result.
+
+## 5.2. The case \(c=1/8\)
+
+The same calculation starting at \(T/m\ge0.062497\) gives
+\[
+36Y^4<2,370,000,\qquad
+37.8Y^2<9700,\qquad
+H<79.
+\]
+Here \(g\le8\) and \(d\le16\).
+
+This is a somewhat smaller all-digit bridge, but the unrestricted residue and denominator lists are still large.
+
+## 5.3. The case \(c=1/30\)
+
+For \(m\ge10^6\) use
+\[
+T/m\ge1/60-3/10^6.
+\]
+This gives
+\[
+36Y^4<467,000,000,\qquad
+\frac{225}{4}Y^2<203,000,\qquad
+H<570.
+\]
+The stronger denominator estimate gives \(R=137,000\) if \(m\ge30,000,000\).
+
+The restriction \(md\ge467,000,000\) is the problem. Even allowing for \(d>1\), it is not a satisfactory uniform bridge.
+
+---
+
+# 6. Where the result is actually strong: the large-prime-factor sieve
+
+The divisibility conclusion \(r\mid m/d\) makes the inverse theorem much more effective than its rectangular version.
+
+Define
+\[
+D_R(n)=\max\{r:r\mid n,\ 1\le r\le R\}.
+\tag{49}
+\]
+
+Then the theorem gives the directly usable bounds
+\[
+q<4dD_R(m/d),\qquad
+|\tau|\le2HdD_R(m/d)^{3/4}.
+\tag{50}
+\]
+
+If every divisor of \(m/d\) at most \(R\) is odd, the factor two can be saved in each of these bounds.
+
+More precisely, one can just enumerate the divisors in (4), preserving their parity.
+
+## 6.1. When \(m/g\) is prime
+
+Suppose \(m/g=P\) is prime with \(P>R\) and \(P>g\).
+
+Then \(P\nmid x\). Otherwise the factor \(P\) would also divide \((x^2,m)=g\). Hence \(d=g\). It follows that
+\[
+r\mid P,\qquad r\le R<P,
+\]
+so \(r=1\).
+
+For \(c=1/10\), the conclusion is therefore
+\[
+1\le q<2g,\qquad
+0<|\tau|\le110g,\qquad g\mid\tau.
+\tag{51}
+\]
+
+Under the uniform size threshold \(m\ge5,770,000\), the condition \(P>R\) is automatic since \(g\le10\).
+
+This is a finite list of quite manageable size. For fixed \(g\), before applying the additional congruence restrictions, it consists of at most
+\[
+(2g-1)\cdot220
+\]
+signed \((q,\tau)\) choices.
+
+For prime \(m\), there is only \(g=1\), so \(q=1\) and
+\[
+0<|\tau|\le110.
+\]
+
+These are genuine small-residue classifications, independent of \(m\).
+
+## 6.2. When \(m\) has a large prime factor
+
+A similar useful statement does not require \(m/g\) to be prime.
+
+For definiteness take \(c=1/10\). Suppose
+\[
+m=AP,\qquad P>15,200\text{ prime},\qquad P\nmid A.
+\]
+Since \(d\le27\), \(P\nmid d\). The divisor \(r\) cannot contain \(P\), so
+\[
+r\mid A/d,\qquad e_0r\mid A.
+\]
+
+Consequently
+\[
+\boxed{
+q<4A,\qquad 0<|\tau|\le220A.
+}
+\tag{52}
+\]
+
+If \(A/d\) is odd, the constants improve to \(2A\) and \(110A\).
+
+The extra factor \(r^{-1/4}\) implicit in (5)–(6) also improves the residue bound if \(r\) is known.
+
+For example, for bases with \(m=AP\), \(A\le20\), and the indicated size and primality conditions, every \(m/10\) end must have
+\[
+q<80,\qquad 0<|\tau|\le4400.
+\]
+This is still larger than your desired list, but it is quite different from a bound of millions. In an enumeration of candidate digits, one would also use \(d\mid\tau\), the possible values of \(g,d,e_0\), and the stronger modulus conditions (40)–(41).
+
+---
+
+# 7. Exactly what creates the remaining loss
+
+The trade-off in this proof is particularly simple.
+
+Ignoring the six discarded positions, put \(T=\alpha m/2\). Then
+\[
+\delta=\frac{\alpha}{12}.
+\]
+
+The bridge condition becomes
+\[
+\boxed{md>\frac{576}{\alpha^4}.}
+\tag{53}
+\]
+
+The denominator and residue constants behave like
+\[
+R\simeq\frac{151.2}{\alpha^2},
+\qquad
+H\simeq\frac{\sqrt{12}}{\alpha^{3/2}},
+\tag{54}
+\]
+using the improved denominator bound where applicable.
+
+For comparison with (E1), the changes are:
+
+| Quantity | (E1), as stated in the question | This argument |
+|---|---:|---:|
+| Fourier threshold | \(\alpha/144\) | approximately \(\alpha/12\) |
+| Large-denominator obstruction | \(\sqrt m<\delta T\) | \(\sqrt{m/d}<\delta T\) |
+| Denominator | \(O(d\,\delta^{-2})\), with large prefactor | reduced \(r\lesssim1.05\delta^{-2}\), \(r\mid m/d\) |
+| Linear inversion | translation bound with \(\delta^{-3}\) | \(e_0r^{3/4}m/(2T\sqrt\delta)\), with a parity factor |
+
+The lifting estimate is responsible for most of the gain in the bridge. In particular, the difference between a Fourier threshold \(\alpha/144\) and \(\alpha/12\) is a factor \(144\) in the bridge condition, not just a factor twelve.
+
+However, there is a significant limitation to any further optimization of just the minorant and the taper.
+
+Suppose one could replace
+\[
+\delta=\frac{\alpha}{12}
+\quad\text{by}\quad
+\delta=\frac{\alpha}{C}.
+\]
+With this style of argument the large-denominator condition would still be approximately
+\[
+md>\frac{4C^2}{\alpha^4}.
+\tag{55}
+\]
+
+At \(\alpha=1/30\):
+
+* To reach \(10^7\) uniformly in \(d\), one would need \(C<1.76\).
+* To reach \(10^6\), one would need \(C<0.56\).
+
+Even the first of these looks very difficult by optimizing this Fourier certificate alone. That is not a proof of impossibility, but it indicates why I would not expect further adjustment of the sine taper to settle the \(m/30\) case.
+
+The other problem is independent of the bridge. Even a threshold as good as \(\delta=\alpha/2\) would naturally give a denominator bound of order \(\alpha^{-2}\), which is already 3600 at \(\alpha=1/30\). A small unrestricted class list needs more than just the largest Fourier coefficient.
+
+**My assessment is that the next substantial step has to use information lost in passing from (15) to a single large \(|U(h)|\).** In this proof the whole pattern of resonant frequencies has been discarded. Cube–cube distinctness is also completely unused.
+
+---
+
+# 8. Exact computational tests
+
+There are two different kinds of tests worth distinguishing. Some test the proposed proof itself below the numerical bridge, and some test the much stronger empirical phenomenon that one actually hopes to prove.
+
+## 8.1. An integer-only test of the parameterized inverse theorem
+
+For any recorded end length \(E\), set
+\[
+T=\left\lfloor\frac{E-5}{2}\right\rfloor.
+\]
+Use \(X=x^3\), \(d=(X,m)\).
+
+The hypothesis involving the bridge has the exact integer form
+\[
+dT^4>36m^3.
+\tag{56}
+\]
+
+The broad denominator bound is exactly
+\[
+4rT^2\le225m^2.
+\tag{57}
+\]
+
+For the improved bound check
+\[
+5T^3\ge612m^2
+\tag{58}
+\]
+which expresses \(T\delta^2\ge3.4\). The improved denominator test is
+\[
+5rT^2\le189m^2.
+\tag{59}
+\]
+
+For each \(r\mid m/d\) satisfying the appropriate bound, and \(e_0\mid d\), enumerate the \(p\)'s in (4).
+
+If \(r\) is odd, compute the absolute centered residue
+\[
+t=\|pX\|_{e_0m}.
+\]
+The exact necessary inequality from (40) is
+\[
+\boxed{2T^3t^2\le3m^3e_0^2r^{3/2}.}
+\tag{60}
+\]
+To avoid the square root, square both sides.
+
+For \(r\) even use the distance
+\[
+t=\min_{z\in\mathbb Z}|2pX-e_0m(2z+1)|.
+\]
+The corresponding test is
+\[
+\boxed{T^3t^2\le6m^3e_0^2r^{3/2}.}
+\tag{61}
+\]
+Again, square both sides to use integers only.
+
+The prediction of the theorem is:
+
+> Whenever \(m\ge3000,\ T\ge20,\ m>8d^2\), and (56) hold, at least one permitted triple \((r,e_0,p)\) passes its test, with \(t\ne0\).
+
+A single counterexample refutes the theorem.
+
+This test can be implemented entirely with integer arithmetic on your existing list of long ends. It does not require a floating-point computation of cube phases.
+
+It is important to be honest about the likely coverage: at \(m\le10^5\), (56) requires unusually long ends or appreciable \(d\). It will not validate the bridge uniformly in the \(m/10\) regime. In particular there is no point claiming that a test of \(m/10\) ends below \(10^5\) verifies a theorem whose relevant threshold for \(d=1\) is \(5.77\cdot10^6\).
+
+## 8.2. A maximum-end bound outside a computable list
+
+The parameterized theorem also gives a function of \(m,d\), rather than only the three fixed fractions in the table.
+
+Let \(T_0\) be the least integer \(T\ge20\) satisfying
+\[
+dT^4>36m^3.
+\]
+Define
+\[
+R_0=\left\lfloor\frac{225m^2}{4T_0^2}\right\rfloor,
+\qquad
+H_0=\sqrt{\frac{3m^3}{2T_0^3}}.
+\]
+
+Form the class list (4)–(6) using \(R_0,H_0\). Then the precise prediction is
+\[
+\boxed{x\text{ outside that list}\quad\Longrightarrow\quad
+\max(J(x),K(x))\le2T_0+4,}
+\tag{62}
+\]
+provided \(m\ge3000\) and \(m>8d^2\).
+
+Indeed an end of length \(2T_0+5\) supplies \(2T_0-1\) usable positions.
+
+Asymptotically the bound on the right is
+\[
+2\sqrt6\,m^{3/4}d^{-1/4}+O(1).
+\tag{63}
+\]
+
+For example, when \(m\) is prime, this list simplifies to \(q=1\) whenever \(R_0<m\). In that case one simply tests whether
+\[
+0<\|x^3\|_m\le H_0.
+\]
+
+The predicted upper bounds for prime \(m\), with rounding, have the following approximate sizes:
+
+| \(m\) near | Maximum end outside the theorem's prime-modulus list | Residue cutoff \(H_0\), approximately |
+|---:|---:|---:|
+| 10,000 | 4,900 | 10 |
+| 30,000 | 11,200 | 15 |
+| 50,000 | 16,400 | 19 |
+| 100,000 | 27,600 | 24 |
+
+These bounds are weak compared with what your measurements suggest. They are predictions of the proof, not estimates of the actual longest end.
+
+## 8.3. A stronger empirical prediction, explicitly not proved
+
+For a quick test of whether the prime-modulus conclusion has much room for improvement, I would record
+\[
+M_{\mathrm{prime}}(m)=
+\max_{\substack{1\le x<m\\\|x^3\|_m>110}}
+\max(J(x),K(x))
+\]
+for sampled prime \(m\) near \(10^4,3\cdot10^4,10^5\).
+
+My heuristic prediction, based on the measurements in the question and not on a computation of my own, is that this maximum is much closer to
+\[
+C\sqrt{m\log m}
+\]
+than to the rigorous \(m^{3/4}\) envelope, and that the \(m/10\) conclusion for prime \(m\) will hold considerably below the proved bridge.
+
+There is a qualification: excluding \(q=1\), \(|\tau|\le110\) does not exclude all conceivable rational-offset slow digits. Discovery of such a family for prime moduli would invalidate this heuristic, but would not refute the theorem unless its end also violated (62), or the fixed-fraction result above its threshold.
+
+---
+
+# 9. What this leaves for the conjecture
+
+The results above give three things that I think are worth retaining:
+
+1. **An improved explicit Fourier certificate** for the lifted square AP, with threshold \(T/(6m)\). This is independent of any assumption about how the AP crosses the lifting discontinuity.
+
+2. **A simultaneous quadratic and linear inverse estimate** giving the stronger divisible-denominator conditions (4), (40), and (41). These are more useful for candidate enumeration than a rectangular \((q,\tau)\) list.
+
+3. **A small-class theorem for prime \(m/g\)** at \(c=1/10\), and a large-prime-factor extension with constants linear in the cofactor.
+
+What it does **not** give is an effective (Cl) for all bases. For unrestricted composite \(m\), the divisor \(r\) can still be a substantial small divisor of \(m/d\). The argument does not force it down to the handful of denominators suggested by your measurements. Nor does it achieve the necessary \(m/30\) bridge.
+
+In particular, I would not recommend committing to an all-digit computation up to \(5.77\cdot10^6\) on the strength of this argument. The improvement in the analytic bridge is real, but the unrestricted residual list is not yet computationally satisfactory. The missing ingredient is a way to exploit the **joint** restrictions on the resonant frequencies, or cube–cube distinctness, before taking the maximum of a single quadratic sum.

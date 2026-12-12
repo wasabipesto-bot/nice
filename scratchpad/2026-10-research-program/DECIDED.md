@@ -270,3 +270,13 @@ is the binding meter: no Fable subagents; this thread takes one step per hand-ba
 first line brought forward, a Lean formalisation of the conjecture 5 construction (`PLAN-2026-12-13.md`, F5),
 designed on Opus.
 
+## 2026-12-12 (a fourth reading and a question, recorded 2026-12-12 18:47 UTC)
+
+"Good work, current usage 73/90. Are any of Dan's remaining theorems still plausible to resolve within a few weeks?"
+
+What I did: recalibrated (the tool had read 78 % and 91 %; with two readings at different mixes the Fable and Opus
+weights on the all-models meter are now separate); the budget is 75 % again, which leaves about two points this
+week: used for the first step of the one line I judge plausible (conjecture 12): a scoping of what a full
+resolution needs (an effective classification lemma, the remaining families, the bridging computation). The
+answer to the question is in my reply of that hour and in `PLAN-2026-12-13.md`.
+

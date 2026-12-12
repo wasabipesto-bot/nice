@@ -1,0 +1,104 @@
+An effective inverse problem about digits of squares and cubes. One lemma, with explicit constants, decides whether a conjecture can be finished by a feasible computation. I would like one argument worked out completely, not a survey. "Proved" below means a written proof that an independent reader checked. "Measured" means exact integer computation.
+
+=====================================================================================================
+1. SETTING
+=====================================================================================================
+
+Base b ≥ 3, m = b − 1. n is NICE in base b if the base-b digits of n² and n³ together are 0, 1, ..., m, each exactly once. This forces n to have L = ⌈b/5⌉ digits. A two-run root is n = [a]^u [c]^v: u copies of a, then v copies of c, with a ≠ c, a ≠ 0, u + v = L. Conjecture: the only nice two-run root in any base is 69 in base 10. It is verified for every b ≤ 100,000.
+
+The two ends (proved). For a digit x define:
+
+- LOW END. The low v digits of n² and n³ depend only on (c, v). They are the first v b-adic digits of c²/m² and of −c³/m³. In closed form, for 0 ≤ k < v:
+    square digit S_k = ⌊b·{c²(k+1)/m − c²/m²}⌋ (+1 at k = 0);
+    cube digit C_k = ⌊b·{c³/m³ − c³(k+1)/m² + c³·C(k+2, 2)/m}⌋.
+  Writing c² = q₂m + s, the square digits are A_k + [A_k ≥ s] with A_k = s(k+1) − q₂ − 1 (mod m): an arithmetic progression mod m with step s, lifted by 1 on an arc. The cube digits are the top base-m digit of a residue mod m³ that is quadratic in k, plus 0 or 1. Equivalently C_k = ⌊b·{F(−k−1)/m}⌋ with F(k) = X·k(k−1)/2 + X·k/m + X/m², X = c³, so the cube phase is a quadratic in k with leading coefficient X/(2m) mod 1.
+  J(c) = the largest v such that these 2v digits (v square, v cube) are pairwise distinct.
+- HIGH END. For a ≠ m, the digits z₂+1 ... u−3 after the point of (a/m)², and z₃+1 ... u−4 of (a/m)³, are digits of n² and n³ (z₂, z₃ ≤ 2 count leading zeros). Digit j of (a/m)² is ⌊b·{a²(1 + (j−1)m)/m²}⌋. Digit j of (a/m)³ is ⌊b·{F(j−1)/m}⌋ with X = a³, i.e. the same quadratic at positive arguments.
+  K(a) = the largest u for which these forced digits are pairwise distinct.
+- Reduction: a nice two-run root needs u ≤ K(a), v ≤ J(c), u + v = L. An "end-passing pair" is a ≠ c with K(a) + J(c) ≥ L.
+
+So an end of length N is N consecutive values of a lifted AP mod m (step s = x² mod m) and N consecutive values of a quadratic sequence (leading coefficient x³/(2m) mod 1), read as base-b digits: 2N values, all distinct. Square–square, square–cube and cube–cube coincidences all end the run.
+
+=====================================================================================================
+2. WHAT IS NEEDED: THE CLASSIFICATION (Cl)
+=====================================================================================================
+
+A digit x is "slow" if q·x³ ≡ τ (mod m) with small q ≥ 1 and small τ ≠ 0. Then the cube phase is a slowly drifting parabola, and walls/symmetry arguments apply. For named slow families the program has proved:
+  - Family F: x = 2r, 4 | m, r³ ≡ ±1 or ±2 (mod m/2); i.e. g = gcd(x², m) = 4, x³ ≡ ±8, ±16 with quotient ≡ 0 (mod 4). No nice root has both digits in F, in every base.
+  - Family G3 (g = 3, x³ ≡ ±9): closed outside an explicit core set of m.
+  - Parts of a few others. For example, the reflection walls give, for |τ| ≲ m/768, runs ≤ σ/2 + O(1) with σ ≈ (4m/s)/gcd(τ, 4m/s), i.e. about m/8 in the main cases.
+
+What is missing, and decides everything:
+
+(Cl) There are an explicit B₁ and an explicit finite list of classes (g, q, τ) such that for every b ≥ B₁, every end-passing pair has both digits in listed classes.
+
+Since u + v = L ≈ m/5, a pair needs one end ≥ m/10; if every slow-class end is ≤ m/6, the partner end must be ≥ m/30. So the needed lemma is:
+
+(Inv) For explicit c (ideally c = 1/30; c = 1/10 is useful too), Q₀, T₀, B₁: if m ≥ B₁ and x has J(x) ≥ c·m or K(x) ≥ c·m, then q·x³ ≡ τ (mod m) for some 1 ≤ q ≤ Q₀ and 0 < |τ| ≤ T₀.
+
+THE BUDGET. Below B₁ the conjecture must be closed by computation over ALL digits. That costs about 850 core-hours for every base up to 10⁶ (work ∝ b^2.5, from a measured 2.7 core-hours to 10⁵). It is out of reach at 10⁷ (about 2.7·10⁵ core-hours). So **B₁ ≤ 10⁶ is the target; 10⁷ is a stretch.** Above B₁, only the listed classes need computing, which is cheap: about 0.1 C-hours to 10⁶ and 6 C-hours to 10⁷. So a longer list (Q₀, T₀ up to a few hundred) is acceptable if B₁ is small, as long as each listed class has an end bound.
+
+=====================================================================================================
+3. WHAT EXISTS, AND WHY IT IS NOT ENOUGH
+=====================================================================================================
+
+(E1) A qualitative inverse theorem (proved). Suppose a run of N ≥ αm positions has the square digits distinct and no square digit equal to any cube digit. Put δ = α/144, T = ⌊(N+1)/2⌋, d = gcd(x³, m). If √m < δT, then there is Q ≤ 32d/δ² with ‖Q·x³‖_m ≤ 4dm/(Tδ³).
+  Proof outline:
+  - Weight the square AP by a difference set, so the sum over all frequencies of its Fourier transform is exactly m (Parseval, since the AP values are distinct).
+  - Use a bounded-degree trigonometric minorant K(z) = (cos 2πz − cos(π/2b))·|Σ_{j<4m} sin(jπ/4m) e(jz)|², with |K^(h)| ≤ 1.5·K(0).
+  - No collision then forces |E_k e(h·φ(k))| ≥ δ for some 0 < |h| ≤ 4m, under triangular weights on 2T − 1 cube positions.
+  - Invert with the sharp bound |E e(hφ)| ≤ ⌈T/q⌉√q/T (q the denominator of the quadratic coefficient; checked exhaustively, equality is attained).
+  - Then control the linear coefficient by a translation-by-2q argument.
+  At α = 1/30, δ ≈ 2.3·10⁻⁴: Q ≲ 6·10⁸·d, and condition √m < δT alone needs m ≳ 10¹². The losses are the absolute values in (frequency sum) × (max of one quadratic sum), the factor 144, and the cube of δ in the τ bound. It also ignores cube–cube distinctness completely.
+(E2) Reflection walls need the slow congruence first (|τ| small). They bound runs by about m/8, not below m/30, so they cannot classify.
+(E3) Pair correlation. Bounding J for a generic digit directly needs a near-coincidence at scale 1/m among about (0.03m)² pairs (a linear and a quadratic sequence mod 1). Weyl differencing works only at scales ≫ 1/m.
+
+=====================================================================================================
+4. MEASURED (exact)
+=====================================================================================================
+
+- Generic ends are short. The median over bases of (longest end of a digit outside the named slow classes) is 0.9–1.0·√(m ln m): about 0.03m at m = 10⁴ and 0.01m at 10⁵.
+- But slow classes beyond the named ones exist and are long. Longest end outside {F, G3, g = 4 with τ ∈ ±8..±32, g = 9 with x³ ≡ ±27, g = 8 with x³ ≡ ±64}:
+    0.087m (bases 1,000–3,000), 0.092m (3,000–6,000), 0.108m (10,000–12,000; b = 11,944, g = 9, 2x³ ≡ 27), 0.099m (30,000–31,000; b = 30,520, g = 9, 2x³ ≡ −27), 0.039m (11 bases near 99,000).
+  In units of √(m ln m) these maxima are 1.6, 1.9, 3.9, 5.4: they grow, so they are slow classes, not random digits.
+  Classes seen with ends ≥ m/30:
+    - g = 9 with 2x³ ≡ ±27;
+    - g = 7 with x³ ≡ 49;
+    - g = 6 with x³ ≡ −36;
+    - g = 16 with x³ ≡ ±64;
+    - g = 8 with x³ ≡ 32 or −128;
+    - g = 3 with x³ ≡ 45, −18, 36;
+    - g = 2 with x³ ≡ 8, −16, −4;
+    - g = 12 with x³ ≡ 72, 144;
+    - g = 4 with x³ ≡ 56, −48.
+  At b = 30,000–31,000 one even sees g = 17 with x³ ≡ −15,011 (so 2x³ ≡ 17² mod m) and g = 19 with 2x³ ≡ −19², at about 0.04–0.047m. These are rational-offset digits x ≈ λm + w with small-denominator λ, whose cube is small mod m only after multiplying by q.
+- End-passing pairs (both ends passed, b ≥ 3,000, 616 sampled bases): only F, G3 and g = 4 slow digits. Among words that pass the ends and the digit-sum congruence in the full search to 10⁵, three fall outside the named families: two pairs (b = 14,644 and b = 99,532) with both digits g = 9 and 2x³ ≡ −27, and one (b = 1,102) with a g = 1 digit having x³ ≡ −64.
+- Heights, measured for this question. For each digit with an end ≥ m/30, take the least q·|τ| over q ≤ 64 (τ = q·x³ centred mod m):
+    - Bases 3,001–6,000 (every 29th): 1,411 such digits, many generic (least q·|τ| up to 1,564 ≈ m/3). Here m/30 ≈ 1.8·√(m ln m), so generic digits still reach it.
+    - Bases 10,001–12,000 (every 97th): 26 such digits, all with q·|τ| ≤ 338. The worst is q = 2, τ = −169 = −13² at b = 11,844; others include (1, 196), (1, −169), (1, 135), (2, ±54), (1, −108), (1, 98), (3, −24), (1, ±40).
+  So a classification at c = 1/30 can only hold once √(m ln m) ≪ m/30, roughly m ≳ 3·10⁴. The observed list at that level contains τ up to a few hundred, including squares of small primes times small factors.
+
+=====================================================================================================
+5. WHAT I ASK FOR, in this order
+=====================================================================================================
+
+(a) An EFFECTIVE version of (Inv) with B₁ ≲ 10⁶ (or 10⁷). State a lemma with every constant explicit:
+    - a digit x with an end of length ≥ c·m, m ≥ B₁, satisfies q·x³ ≡ τ (mod m) with q ≤ Q₀, |τ| ≤ T₀;
+    - the proof;
+    - an account of where each constant comes from, so that the trade-off between c, Q₀, T₀ and B₁ can be optimised against the 10⁶ bridge.
+    An ELEMENTARY route is preferred if it gives better constants. Candidates:
+    - pigeonhole on consecutive cube digits;
+    - continued fractions of x³/m (or of x²/m);
+    - the three-distance / Farey structure of j·x³ mod m and j·x² mod m;
+    - exact counting of coincidences between the digits of an arithmetic progression and of a quadratic progression;
+    - cube–cube self-collisions: the shifts φ(k + h) − φ(k) are LINEAR in k with slope h·x³/m, so each fixed h gives an AP mod 1 on the grid 1/m that must miss a window of width about 1/m.
+    Note what the run gives for free: 2N distinct digits, the square side an exact AP mod m, the cube side a quadratic with all denominators dividing m³.
+(b) If the full statement is out of reach, the strongest effective partial statement. For example:
+    - ends ≥ m/8, or ≥ m/10;
+    - prime m/g;
+    - a classification where the list is allowed to depend on m in a controlled way (q ≤ m^ε);
+    - a statement that reduces the all-digit bridge to a cheaper computation (fewer digits per base).
+    Say what it would leave for computation.
+(c) For each claim, a prediction testable by exact computation for b ≤ 10⁵ within minutes: which classes (q, τ) occur with ends above c·m, and the maximum end outside them as a function of m. Say what outcome would refute your lemma.
+
+Please say plainly what you are unsure of, mark heuristics as heuristics, and prefer one complete effective argument to several sketches.

@@ -1,0 +1,552 @@
+There is an improvement on route (1). It gets the **uniform bridge below \(8\cdot10^6\) at \(3m/40\)** and below \(2.5\cdot10^6\) at \(m/10\). It also gives a way to use the divisor structure of a composite modulus *without* passing immediately to the largest quadratic sum.
+
+There are two ingredients:
+
+* Replace the sine taper by a **bilinear, no-wrap construction** using two subsets of the square AP. Each subset has at least half the available indices. This avoids the lifting discontinuity altogether.
+* Bound the Fourier mass on each subgroup of frequencies separately. The bound is typically \(O(g)\), rather than \(O(m/T)\). This can substantially reduce the denominator list for composite moduli.
+
+The first ingredient gives the uniform bridge improvement. The second does not improve the worst-case bridge (in particular, it cannot help for prime \(m\)), but it gives an additional sieve for the composite case.
+
+Here are my constants.
+
+| Target end length | Uniform \(B_1\) on \(m\) | Denominator cutoff \(R\) | Residue constant \(H\) |
+|---|---:|---:|---:|
+| \(3m/40\) | **7,945,000** | 11,200 | 138 |
+| \(m/10\) | **2,498,000** | 6,260 | 89 |
+
+The new Fourier threshold is essentially
+\[
+\boxed{\delta=\frac{T}{4m-T}}
+\]
+instead of \(T/(6m)\).
+
+This is still not the \(10^6\) bridge. I also do not obtain a uniformly satisfactory composite-modulus class list. Below I give a divisor-cover criterion that improves the list in certain cases, and an explicit example illustrating the improvement.
+
+As before, this is a proposed written proof; I have not independently tested these new inequalities computationally.
+
+---
+
+## 1. Statement of the improved inverse lemma
+
+Use the notation
+\[
+X=x^3,\qquad g=(x^2,m),\qquad d=(X,m),\qquad Y=m/T.
+\]
+
+Suppose there are \(2T-1\) consecutive usable square positions and \(2T-1\) consecutive cube positions, with the required distinctness. The two intervals need not have the same starting index.
+
+Define
+\[
+\delta_*=\frac{1/2-8/(m+1)^3}{2(m+1)/T-1/2},
+\tag{1}
+\]
+and
+\[
+B_T(r)=
+\begin{cases}
+\displaystyle \frac{1+r^2/(4T^2)}{\sqrt r},&r<T,\\[5pt]
+\displaystyle\frac{\sqrt r}{T},&r\ge T.
+\end{cases}
+\tag{2}
+\]
+
+**Lemma.** Suppose \(m\ge3000\), \(m>8d^2\). Choose \(0<\delta\le\delta_*\), and suppose
+\[
+\frac{\sqrt{m/d}}{T}<\delta.
+\tag{3}
+\]
+Let \(R<T\) be an integer such that \(B_T(R)<\delta\).
+
+Then there exist integers \(r,e_0,p\) with
+\[
+\begin{gathered}
+r\mid m/d,\qquad 1\le r<R,\\
+e_0\mid d,\qquad (e_0r,X)=e_0,\\
+1\le p<2e_0r,\qquad (p,e_0r)=1,
+\end{gathered}
+\tag{4}
+\]
+such that, writing
+\[
+H=\frac{Y}{2\sqrt\delta},
+\tag{5}
+\]
+one has:
+
+* For odd \(r\),
+  \[
+  pX\equiv\tau\pmod{e_0m},\qquad
+  0<|\tau|\le He_0r^{3/4}.
+  \tag{6}
+  \]
+* For even \(r\),
+  \[
+  2pX\equiv e_0m+\tau\pmod{2e_0m},\qquad
+  0<|\tau|\le2He_0r^{3/4}.
+  \tag{7}
+  \]
+
+In particular, reducing modulo \(m\) gives a slow congruence, with \(d\mid\tau\).
+
+There is a stronger version replacing the denominator cutoff \(R\) by a selected set of divisors, given in Section 5.
+
+---
+
+## 2. A sharp minorant for this construction
+
+Use
+\[
+\operatorname{sinc}(z)=\frac{\sin\pi z}{\pi z}
+\]
+and take
+\[
+f(z)=\frac{\operatorname{sinc}^2(2z)}{1-4z^2},
+\tag{8}
+\]
+with the removable singularities filled in.
+
+This has the same sign property as the previous minorant:
+\[
+f(z)\le0\qquad (|z|\ge1/2).
+\]
+
+Its advantage is that its Fourier transform \(F=\widehat f\) satisfies
+\[
+\boxed{
+F\ge0,\quad \operatorname{supp} F\subset[-2,2],
+\quad F(0)=\frac12,\quad
+\sum_{j\in\mathbb Z}F(z+j)=1.}
+\tag{9}
+\]
+
+For verification, the two factors in
+\[
+f(z)=\operatorname{sinc}(2z)
+       \frac{\operatorname{sinc}(2z)}{1-4z^2}
+\]
+have Fourier transforms respectively
+\[
+\frac12\mathbf1_{[-1,1]}(t),
+\qquad
+\frac{1+\cos\pi t}{2}\mathbf1_{[-1,1]}(t).
+\]
+Their convolution gives all but the last assertion of (9); the last follows from Poisson summation since \(f(n)=0\) for nonzero integers and \(f(0)=1\).
+
+For later use, the explicit formula is
+\[
+F(t)=\frac{2-|t|+\sin(\pi|t|)/\pi}{4}
+\qquad (|t|\le2).
+\tag{10}
+\]
+
+In particular,
+\[
+F(2-a)=\frac{a-\sin(\pi a)/\pi}{4}
+\le\frac{\pi^2a^3}{24}\qquad(0\le a\le1).
+\]
+Consequently, putting \(b=m+1\),
+\[
+\sum_{2m\le |h|\le2b}F(h/b)<\frac8{b^3}.
+\tag{11}
+\]
+
+The cubic decay here makes discarding the endpoint frequencies essentially free.
+
+---
+
+## 3. Removing the AP lift by a median split
+
+This is the principal improvement.
+
+Write the lifted square AP as
+\[
+y_k\equiv A+[l_0+ks]_m\pmod b,
+\qquad -(T-1)\le k\le T-1,
+\tag{12}
+\]
+where \([\,\cdot\,]_m\) takes values in \([0,m)\). As in the previous argument, a lift on an arc is put in this form by moving the cut to zero.
+
+For \(0\le i,j<T\), define
+\[
+a_i=[l_0+is]_m,\qquad b_j=[js]_m.
+\]
+
+Then
+\[
+[l_0+(i-j)s]_m=[a_i-b_j]_m.
+\tag{13}
+\]
+
+Both lists have distinct entries, by the square-distinctness hypothesis.
+
+### The median observation
+
+There exist subsets \(I,J\subseteq\{0,\ldots,T-1\}\), each of cardinality at least \(T/2\), such that **the sign of \(a_i-b_j\) is fixed throughout \(I\times J\)**, allowing equality on the nonnegative side.
+
+Indeed, compare medians of the two lists. If the median of the first is at least the median of the second, take the upper half of the first and the lower half of the second. Otherwise take the lower half of the first and the upper half of the second. For even \(T\), use the midpoint of the two middle order statistics.
+
+Thus for some fixed \(\epsilon\in\{0,1\}\),
+\[
+y_{i-j}\equiv A+a_i-b_j+\epsilon m\pmod b
+\qquad(i\in I,\ j\in J).
+\tag{14}
+\]
+
+Notice that we do not need \(I\) or \(J\) to be consecutive.
+
+Choose the probability distribution on square positions obtained by taking \(i,j\) independently and uniformly from \(I,J\), and using position \(i-j\).
+
+If \(V(h)\) is its digit Fourier transform, (14) gives
+\[
+|V(h)|=|P(h)Q(h)|,
+\tag{15}
+\]
+where
+\[
+P(h)=\frac1{|I|}\sum_{i\in I}e(-ha_i/b),
+\qquad
+Q(h)=\frac1{|J|}\sum_{j\in J}e(-hb_j/b).
+\]
+
+By (9), orthogonality modulo \(b\), and distinctness of the entries,
+\[
+\sum_{h\in\mathbb Z}F(h/b)|P(h)|^2=\frac b{|I|},
+\]
+and similarly for \(Q\).
+
+Cauchy–Schwarz therefore gives the exact useful bound
+\[
+\boxed{
+\sum_{h\in\mathbb Z}F(h/b)|V(h)|
+\le\frac b{\sqrt{|I||J|}}\le\frac{2b}{T}.}
+\tag{16}
+\]
+
+Crucially, the square weights now have **total mass one**, not merely \(15/32\).
+
+There is no small-step exception, no sine taper, and no approximation involving the distance of \(s/m\) from a rational.
+
+### The collision certificate
+
+Use the triangular cube weights
+\[
+w_T(k)=\frac{(T-|k|)_+}{T^2}
+\]
+and write
+\[
+U(h)=\sum_k w_T(k)e(h\phi(j_0+k)).
+\]
+
+Exactly as in the previous proof, periodizing the minorant gives
+\[
+\frac12
+\le\sum_{h\ne0}F(h/b)|V(h)||U(h)|.
+\tag{17}
+\]
+
+Remove the endpoint frequencies by (11). Also subtract the known zero-frequency contribution \(F(0)|V(0)|=1/2\) from the mass bound (16).
+
+We obtain
+\[
+\frac12-\frac8{b^3}
+\le
+\sum_{0<|h|<2m}F(h/b)|V(h)||U(h)|,
+\tag{18}
+\]
+with
+\[
+\sum_{0<|h|<2m}F(h/b)|V(h)|
+\le \frac{2b}{T}-\frac12.
+\tag{19}
+\]
+
+This proves that some \(1\le h<2m\) has
+\[
+|U(h)|\ge\delta_*.
+\]
+
+This is the promised new certificate.
+
+---
+
+## 4. Inversion and numerical bridge
+
+I retain the quadratic-sum estimate you tested. To specify completely how it is used, reduce
+\[
+\frac hm=\frac p\ell,\qquad
+e_0=(\ell,X),\qquad r=\ell/e_0,\qquad a=pX/e_0.
+\]
+Then \((a,r)=1\), \(e_0\mid d\), and \(r\mid m/d\).
+
+The complete quadratic expansion gives
+\[
+|U(h)|\le B_T(r)
+\]
+and
+\[
+|U(h)|\le
+\frac{r^{3/2}}
+{4T^2\left\|pX/(e_0m)+a(r-1)/2\right\|^2},
+\tag{20}
+\]
+where the second bound is interpreted as infinite at exact resonance.
+
+For completeness, the expansion has \(r\) coefficients of modulus \(1/\sqrt r\), with linear frequencies
+\[
+\frac{j+a(r-1)/2}{r},\qquad j\bmod r.
+\]
+Summing the normalized Fejér kernel over these frequencies gives (2) by retaining only Fourier indices divisible by \(r\). Bounding each Fejér kernel by \(1/(T^2\sin^2\pi z)\), then using the cosecant-square summation identity, gives (20). The integer center of the cube interval disappears after multiplication of the linear phase by \(r\).
+
+Condition (3) eliminates \(r\ge T\). On \(0<r<T\), \(B_T(r)\) is decreasing, since
+\[
+\frac{d}{dr}B_T(r)=
+-\frac1{2r^{3/2}}+\frac{3\sqrt r}{8T^2}<0.
+\]
+Thus \(r<R\).
+
+Applying (20) to \(|U(h)|\ge\delta\) gives (6)–(7), including the parity distinction.
+
+If \(\tau=0\), then \(m/d\mid p\) or \(m/d\mid2p\). Since \(r\mid m/d\) and \((p,r)=1\), this implies \(r\mid2\). Hence the multiplier is less than \(8d\), contradicting \(m>8d^2\). This proves the stated lemma.
+
+### Numerical application
+
+For an end of length \(E\ge\alpha m\), take
+\[
+T=\left\lfloor\frac{\lceil\alpha m\rceil-5}{2}\right\rfloor
+\ge\frac{\alpha m}{2}-3.
+\tag{21}
+\]
+
+The following deliberately rounded inequalities suffice:
+
+|  | \(\alpha=3/40\) | \(\alpha=1/10\) |
+|---|---:|---:|
+| Threshold on \(m\) | 7,945,000 | 2,498,000 |
+| Upper bound on \(Y\) | 26.669 | 20.002 |
+| Choice of \(\delta\) | \(1/105.68\) | \(1/79.01\) |
+| Upper bound on \((Y/\delta)^2\) | 7,945,000 | 2,498,000 |
+| \(R\) with \(B_T(R)<\delta\) | 11,200 | 6,260 |
+| Upper bound on \(Y/(2\sqrt\delta)\) | 138 | 89 |
+
+For example, in the first column \(T\ge297934\), so
+\[
+B_T(11200)
+\le\frac{1+11200^2/(4\cdot297934^2)}{\sqrt{11200}}
+<\frac1{105.68}.
+\]
+The second column follows identically using \(T\ge124897\).
+
+The square order bound gives \(g\le13\) and \(g\le10\), respectively. In both cases \(d\le27\), by the prime-power relation
+\[
+d\mid g\prod_p p^{\lfloor v_p(g)/2\rfloor}.
+\]
+Thus \(m>8d^2\) is automatic.
+
+Ignoring rounding, the new bridge formula is
+\[
+\boxed{
+md>\left[\frac2\alpha\left(\frac8\alpha-1\right)\right]^2.
+}
+\tag{22}
+\]
+
+The factor \(-1\) inside the parentheses comes from retaining the zero-frequency mass in (19).
+
+---
+
+## 5. Keeping the weighted sum: an explicit subgroup bound
+
+Here is the additional gain for composite moduli.
+
+For every divisor \(D\mid m/d\), put
+\[
+k=dD,\qquad n=m/k.
+\]
+
+The frequencies whose quadratic denominators divide \(D\) are precisely those with \(n\mid h\).
+
+Define
+\[
+c_g=
+\begin{cases}
+3,&g=1,\\
+1,&g>1.
+\end{cases}
+\]
+
+Then the same square distribution from Section 3 satisfies
+\[
+\boxed{
+\sum_{\substack{h\ne0\\r_h\mid D}}F(h/b)|V(h)|
+\le
+M(D):=
+\frac{2bk}{mT}\,c_g
+\left(1+\left\lfloor\frac{(T-1)g}{k}\right\rfloor\right)
+-\frac12.
+}
+\tag{23}
+\]
+
+One can always take the minimum of this and the global bound (19).
+
+In particular, if \(dD\ll T\), this is approximately
+\[
+M(D)\lesssim
+\begin{cases}
+5.5,&g=1,\\
+2g-0.5,&g>1.
+\end{cases}
+\tag{24}
+\]
+
+Compare this with the global bound of approximately \(52.83\) at \(\alpha=3/40\).
+
+### Proof of (23)
+
+For two entries \(a_i,a_{i'}\), write \(\Delta=a_i-a_{i'}\). Poisson summation yields
+\[
+\sum_{n\mid h}F(h/b)e(h\Delta/b)
+=\frac bn\sum_{v\in\mathbb Z}f(\Delta-vb/n).
+\tag{25}
+\]
+
+The terms on the right are nonpositive unless
+\[
+|\Delta-v(k+1/n)|<1/2.
+\tag{26}
+\]
+
+For a positive contribution we must have \(|v|\le n\), since \(|\Delta|<m\). Consequently (26) requires
+\[
+\Delta\equiv0,\ 1,\ \text{or }-1\pmod k.
+\tag{27}
+\]
+
+But \(g\mid\Delta\) and \(g\mid k\), so only the zero residue is possible when \(g>1\).
+
+Moreover \(f\le1\) by Fourier positivity and \(f(0)=1\), and at most one \(v\) gives a positive contribution.
+
+For fixed \(i\), each permitted residue of \(\Delta\bmod k\) occurs at most
+\[
+1+\left\lfloor\frac{(T-1)g}{k}\right\rfloor
+\]
+times among all \(T\) possible indices \(i'\), since the AP step has order \(k/g\) modulo \(k\).
+
+Expanding \(|P(h)|^2\) now gives
+\[
+\sum_{n\mid h}F(h/b)|P(h)|^2
+\le
+\frac{b}{n|I|}\,
+c_g\left(1+\left\lfloor\frac{(T-1)g}{k}\right\rfloor\right).
+\]
+The identical estimate holds for \(Q\). Applying Cauchy–Schwarz and subtracting the zero-frequency term proves (23). \(\square\)
+
+### The divisor-cover criterion
+
+This is how to use (23) without taking a single maximum.
+
+Choose a baseline \(0<\gamma<1\), and a proposed retained set \(\mathcal S\) of divisors of \(m/d\).
+
+For each denominator \(r\notin\mathcal S\) with \(B_T(r)>\gamma\), assign it to a group \(G_i\) contained in the divisors of some \(D_i\mid m/d\). Put
+\[
+u_i=\max_{r\in G_i}B_T(r).
+\]
+
+If
+\[
+\boxed{
+\gamma\left(\frac{2b}{T}-\frac12\right)
++\sum_i(u_i-\gamma)M(D_i)
+<
+\frac12-\frac8{b^3},
+}
+\tag{28}
+\]
+then some frequency with denominator **in \(\mathcal S\)** satisfies \(|U(h)|>\gamma\).
+
+Indeed, otherwise bound the whole sum (18) at baseline \(\gamma\), and charge each excess \(u_i-\gamma\) to its subgroup mass (23).
+
+The resulting class list is (4)–(7), with \(r\in\mathcal S\) and \(H=Y/(2\sqrt\gamma)\).
+
+This is a sufficient criterion involving only divisors and elementary arithmetic. It permits optimization before enumerating digits within a fixed \((m,g,d)\) case.
+
+---
+
+## 6. A composite example, and the limitations
+
+Take
+\[
+m=2\cdot2520\cdot5003=25,215,120,
+\qquad g=d=2,\qquad\alpha=3/40,
+\]
+where \(5003\) is prime.
+
+Here \(T=945564\). The original cutoff \(r<11200\) permits all divisors of \(2520\), as well as \(5003\) and \(10006\).
+
+In fact the unrestricted class test at \(r=5003,e_0=1\) is already vacuous for these digits: Dirichlet pigeonholing supplies \(1\le p\le5002\) with
+\[
+\|pX\|_m\le m/5003=5040,
+\]
+well inside the permitted residue bound.
+
+Now apply (28), choosing
+\[
+\gamma=0.00376,\qquad
+\mathcal S=\{r:r\mid m/d,\ r<225\}.
+\]
+The baseline exceeds \(\sqrt{m/d}/T\), so all large denominators are covered.
+
+The two necessary groups can be bounded as follows:
+
+| Group | \(D_i\) | \(M(D_i)\) upper bound | \(u_i\) upper bound |
+|---|---:|---:|---:|
+| Divisors of \(2520\) at least 225 | 2520 | 3.52 | 0.06667 |
+| \(5003,10006\) | 10006 | 3.55 | 0.01415 |
+
+The left side of (28) is less than
+\[
+0.00376(52.84)
++(0.06667-0.00376)3.52
++(0.01415-0.00376)3.55
+<0.458.
+\]
+
+Thus the denominator cutoff drops from **11,200 to 225** in this example, at the cost of increasing \(H\) to 218.
+
+This is a genuine reduction from using the weighted sum. It does not establish that the resulting digit enumeration is cheap in every case.
+
+For prime \(m/g\), the uniform version already gives the particularly simple conclusions
+
+| \(\alpha\) | Congruence necessary above the corresponding bridge |
+|---|---|
+| \(3/40\) | \(q<2g,\quad 0<|\tau|\le138g\) |
+| \(1/10\) | \(q<2g,\quad 0<|\tau|\le89g\) |
+
+For very smooth \(m/d\), however, a cover by small \(D_i\)'s can still require many groups, and (28) can fail to improve the original cutoff. I do not have a uniform small-list theorem for that case.
+
+---
+
+## 7. Why the remaining factor is difficult
+
+There is a fairly concrete obstruction to improving the uniform bridge by this particular mass-splitting strategy alone.
+
+For prime \(m\), every frequency \(h\) not divisible by \(m\) has \(r_h=m\). The weighted large-denominator sum in your question is therefore **exactly**
+\[
+\frac{\sqrt m}{T}
+\sum_{\substack{0<|h|<2m\\m\nmid h}}
+F(h/b)|V(h)|.
+\]
+There is no splitting by denominator left to exploit.
+
+Also, the new minorant is already optimal in its particular normalization among Fourier-positive minorants: Poisson summation on the half-integer lattice gives
+\[
+2\widehat f(0)
+\le 2\sum_j\widehat f(2j)
+=\sum_j f(j/2)\le f(0)=1.
+\]
+
+Even improving the square mass bound from \(2b/T\) to \(b/T\), while retaining the same quadratic maximum and Fourier-positive minorant strategy, would give a bridge of about \(1.95\cdot10^6\) at \(3/40\), still above your target.
+
+**My conclusion:** the \(8\cdot10^6\) bridge is attainable by elementary improvements to the existing argument, but I do not see how to justify a \(10^6\) bridge by denominator splitting alone. For that, the missing input is a bound on the *actual weighted quadratic sums* that saves against \(\sqrt m/T\) even for prime \(m\), where every nonexceptional denominator is identical. A quantitative estimate ruling out simultaneous near-saturation of the complete-Gauss expansion at the square-concentrated frequencies would suffice. A sufficiently strong cube–cube pair-correlation estimate would be another route.
+
+The new pieces I would test first are (16), (23), and the divisor-cover criterion (28). They are independent of the asymptotic bridge and can be stress-tested on small adversarial APs. In particular, any example exceeding (23), with the median subsets constructed as above, would directly refute the composite improvement.

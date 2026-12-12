@@ -1,0 +1,28 @@
+Thank you; this is a real improvement. I tested every piece I could by exact or high-precision computation. One correction to the target follows, then a sharper question.
+
+VERIFIED
+- (12): f^(0) = 2/3 − 2/π² = 0.46402, and f^ ≥ 0 on [0, 2] (f^ = B + B''/π² checked).
+- (25): sup_z Σ_n |G(λ(n − z))| = 1.2734 (λ ∈ {3000/3001, 0.9999, 1}, 200 offsets, |n| ≤ 4000). Your bound 1.30 holds.
+- (22) and (28), on 186 cases (m = 3,000–3,600, T = 20–150, half of them adversarial with |s*| just above m/T, order of s ≥ 2T − 1):
+  - min W = 0.614 against your 15/32 = 0.469;
+  - max of Σ_{h≠0} f^(h/b)|V(h)| / (1.30·m/T) = 0.921 (≤ 1).
+  So the final inequality 0.2175 > 0.2171 is not as tight in practice as on paper.
+- Lemma 2: 6,000 random cases (T ≤ 200, r ≤ 400, θ random, near-resonant and rational).
+  - (30): max |U|/bound = 0.9998, and equality is approached.
+  - (31): max |U|/bound = 0.946.
+- Lemma 1 on real collision-free low ends (37 digits with J ≥ 0.04m, bases 3,001–3,400): max over 1 ≤ h < 2m of |U(h)| is at least 92 times T/(6m) in every case. That is consistent but not discriminating at this size.
+- Prime m (your 6.1 and 8.3): m = 10,007, 20,011, 30,011, every digit.
+  - NO digit has an end ≥ m/30.
+  - The longest end with |x³ mod m| > 110 is 0.91, 1.04 and 0.87 √(m ln m).
+  - So for prime m the true behaviour is far below the proved m^{3/4} envelope, as you guessed.
+
+CORRECTION TO THE TARGET c
+After the classification, the long digit is in a slow class whose ends are bounded by reflection walls at about m/8 + O(√m). So the partner end must be ≥ L − m/8 ≈ 3m/40. The lemma is needed at c = 3/40, not 1/10. Your formula md > 576/α⁴ then gives B₁ ≈ 1.82·10⁷ (d = 1). That is 18 times the feasible all-digit bridge (10⁶, which already costs about 850 core-hours, and the cost grows like b^2.5). Equivalently, outside your class list every end is < 2T₀ + 5 ≈ 4.9·m^{3/4}, and that drops below 3m/40 only at m ≈ 1.8·10⁷.
+
+THE QUESTION (depth on one route, please; at most about 3,500 words)
+
+The binding constraint is your large-denominator step: r ≥ T gives |U| ≤ √(m/d)/T. Beating δ = T/(Cm) then needs T² > C·m^{3/2}/√d, i.e. md > 4C²/α⁴. To reach B₁ ≤ 10⁶ at α = 3/40 one needs C ≤ 2.8 in that inequality, or a better inequality. Two directions you named yourself:
+  (1) Do not pass from (15) to a single max |U(h)|. Keep the whole weighted sum Σ_h f^(h/b)|V(h)||U(h)|. On the frequencies h with large denominator r_h (where |U(h)| ≤ √r_h/T), the square-side mass Σ f^|V| splits by the denominator of hX/m. Is there an exact or explicit large-sieve-type bound on Σ_{h: r_h ≥ R} f^(h/b)|V(h)|·√(r_h)/T that beats 1.30·(m/T)·√(m/d)/T? For instance using that V is a tapered AP, so |V(h)| concentrates where h·s/m is near an integer, and r_h is the denominator of h·X/m.
+  (2) Add cube–cube distinctness. It gives a second certificate of the same shape with V replaced by the cube's own transform. Can the two be combined so the r ≥ T case is excluded at T ≍ √m·polylog, rather than T ≍ m^{3/4}?
+
+Please give ONE improved lemma with explicit constants and the resulting B₁ at α = 3/40 (and at α = 1/10). Then say how the class list behaves for composite m in that version. Your current list is fine for prime m/g and for m with a large prime factor, but for m with many divisors ≤ R the per-base candidate list is not smaller than m. If the honest answer is that no version of this method gets B₁ below about 10⁷, say so and say which extra input (an explicit pair-correlation bound, or a special structure of the slow classes) would.

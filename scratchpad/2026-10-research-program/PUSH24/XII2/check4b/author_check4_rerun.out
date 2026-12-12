@@ -1,0 +1,11 @@
+F (Lemma F3): 342 bases, 2772 F digits, 5544 walls; max run / bound 0.988
+   part F: 2.7 s, failures so far 0
+G (Lemma G3W(c)): 994 bases, 142 G3 digits, 292 walls; max run / bound 0.505
+   part G: 2.4 s, failures so far 0
+T (T3 condition grid): 328394 (D, H) pairs
+   part T: 1.6 s, failures so far 0
+C (census 100001..1000001): {'closed': 49997, 'open': 3}; open bases [196609, 393217, 786433]
+   part C: 2.0 s, failures so far 0
+K (kill test consistency): 37 end-passing mixed pairs, all in bases the lemmas leave open
+   part K: 0.0 s, failures so far 0
+ALL PASS
