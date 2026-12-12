@@ -209,13 +209,11 @@ for d, (a, e, c, f) in ((2, OLD[2]), (3, OLD[3]), (4, OLD[4])):
 
 # ---------------------------------------------------------------- exact integer checks of §2.2/§2.3 at the least b
 def least_int_b(g, k):
-    """least INTEGER b (not only powers of 2) with (ln b + 4)^(kg) <= b^(k-1): from the root, then adjust"""
+    """an integer b within a factor 1 + 1e-38 of the threshold e^x, with (K_k) verified at b"""
     x = thr(g, k)
-    b = int(x.exp())
-    while not (Dc(k * g) * (Dc(b).ln() + 4).ln() <= Dc(k - 1) * Dc(b).ln()):
-        b += 1
-    while b > 2 and (Dc(k * g) * (Dc(b - 1).ln() + 4).ln() <= Dc(k - 1) * Dc(b - 1).ln()):
-        b -= 1
+    b = int((x + Dc("1e-40")).exp()) + 1
+    assert Dc(k * g) * (Dc(b).ln() + 4).ln() <= Dc(k - 1) * Dc(b).ln()
+    assert (Dc(b).ln() - x) < Dc("1e-30"), (g, k, x, Dc(b).ln() - x)
     return b
 
 

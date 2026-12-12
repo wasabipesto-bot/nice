@@ -1,0 +1,189 @@
+# `digitsum-low`: hand-over notes
+
+Integration repository `claude@eventeo:~/research/leanc/digitsum-low/` (local git, no remote,
+`pull.rebase false`); this directory is its mirror (sources only; `NOTES.md` lives here only).
+Authority: `PUSH24/T/BLUEPRINT-T.md` (cited "§"). Designer's notes: `PUSH24/T/NOTES.md`.
+
+## Log (UTC, `date -u`)
+
+- 2026-12-12 03:04–03:15 **T0** (skeleton): package created from `scratch-t` (scratch untouched); every
+  definition and statement of §3 in the modules of §3.1; full build exit 0 (50 `sorry` warnings, no
+  error, no Mathlib file compiled); `Check.lean` runs; commits `3d916b3`, `2f5210a`; clone `tl-test`
+  made and left (builds `WeylLow.Expo2` in 23 s).
+
+## Layout
+
+```
+lakefile.toml        package digitsumLow; requires mathlib v4.36.0, WeylTop (../weyl-top),
+                     digitsumCrude (../digitsum-crude), digitsumExact (../digitsum-exact);
+                     libraries WeylLow, DigitSumLow (default targets)
+lake-manifest.json   = scratch-t's with the package name changed (same revisions as digitsum-exact,
+                     plus the path entry digitsumExact)
+lean-toolchain       leanprover/lean4:v4.36.0
+.lake/packages       symbolic link -> ../../digitsum-crude/.lake/packages (not in git)
+WeylLow.lean         root: imports the four WeylLow modules
+WeylLow/Vinogradov2  Lemma V′                                   (S2, W1)
+WeylLow/Quadratic    Theorem A′ for d = 2                       (S2, W2)
+WeylLow/Expo2        exponents of Theorem A′                    (S2, W3)
+WeylLow/Main         Theorem A′                                 (S2, W3)
+DigitSumLow.lean     root: imports the seven DigitSumLow modules
+DigitSumLow/Params   parameters, CoreHyp instance, errors       (S1, T1)
+DigitSumLow/Flat     §9.3, §9.4 for any D                       (S1, T2)
+DigitSumLow/Main     Theorem T (low_B, low_C_gen, low_C_written: S1, T3; gL, low_C: S2, W3)
+DigitSumLow/Dyadic/Level    QD, VD, massD, transfer_dy, level_mass_dy, massD_le   (S3, D1)
+DigitSumLow/Dyadic/Big      CoreHypD and the copied big half of Compare          (S3, D2)
+DigitSumLow/Dyadic/Generic  shells_dy, compare_dy, core_*_dy                     (S3, D2)
+DigitSumLow/Dyadic/Main     lowParamsD, low_coreHypD, low_EaddD, gD, low_C_dy    (S3, D3)
+Check.lean           #print axioms of the final and main intermediate theorems (not in a library)
+```
+
+Imports (the dependency graph): `Vinogradov2` ← `WeylTop.Vinogradov`; `Quadratic` ← `WeylTop.Main`,
+`Vinogradov2`; `Expo2` ← `Mathlib`; `WeylLow.Main` ← the three. `Params` ← `DigitSumCore.Generic`,
+`DigitSumExact.Lambda`; `Flat` ← `DigitSumExact.Edge`, `DigitSumExact.TheoremB`; `DigitSumLow.Main` ←
+`Params`, `Flat`, `DigitSumCore.PolySize`, `WeylLow.Main`; `Level` ← `DigitSumCore.Compare`; `Big` ←
+`DigitSumCore.Compare`, `Level`; `Generic` ← `DigitSumCore.Generic`, `Level`, `Big`; `Dyadic.Main` ←
+`Generic`, `DigitSumLow.Main`.
+
+## How to build
+
+On eventeo, `export PATH=$HOME/.elan/bin:$PATH`. Never `lake update`, never `lake exe cache get`.
+
+- One module, in your clone: `nice -n 10 lake build DigitSumLow.Params` (or `WeylLow.Quadratic`, …).
+  A first build in a fresh clone replays ≈ 18,250 jobs and takes ≈ 25 s for `WeylLow.Expo2`; a module
+  of `DigitSumLow` ≈ 1 min.
+- Whole package (integration repository only, under the lock): see the hand-in below. First full build
+  here: 54 s, 18,340 jobs, nothing of Mathlib compiled (only `WeylLow.*`, `DigitSumLow.*` "Built").
+- Axioms: `nice -n 10 lake env lean Check.lean` after a full build.
+
+## How to make a clone (one per milestone)
+
+```
+cd ~/research/leanc && git clone -q digitsum-low tl-<milestone> && mkdir -p tl-<milestone>/.lake \
+  && ln -s ../../digitsum-crude/.lake/packages tl-<milestone>/.lake/packages
+cd tl-<milestone> && git config pull.rebase false
+```
+
+Tested: `tl-test` (left in place; `lake build WeylLow.Expo2` exit 0 in 23 s). Hand-in:
+
+```
+flock ~/research/leanc/integration.lock sh -c 'cd ~/research/leanc/digitsum-low && git -c user.name="<runner>" \
+  -c user.email="$(git -C ~/research/leanc/digitsum-crude log -1 --format=%ae)" pull -q --no-rebase --no-edit \
+  ../tl-<milestone> master && nice -n 10 lake build'
+```
+
+`.gitignore`: `.lake/`, `*.log`, `logs/` (write build logs under `logs/` of your clone).
+
+## Every statement
+
+Status: **sorry**; **proved** (no `sorry` of its own); **instance** (a one-line application of a
+sorried theorem). † = a sub-lemma the blueprint names without a compiled statement (§3.3); the
+statement here is T0's and a leg may restate it (none is a final theorem). Stage S2/S3 legs wait for
+`PUSH24/T/CHECK.md` (the independent check of §1.3–§1.6, §2.2–§2.3).
+
+| module | name | § | status | milestone | stage |
+|---|---|---|---|---|---|
+| WeylLow/Vinogradov2 | `coprime_approx` † | 3.3 | sorry | W1 | S2 |
+| WeylLow/Vinogradov2 | `vinogradov2` | 1.3 | sorry | W1 | S2 |
+| WeylLow/Quadratic | `claim_R` † | 1.4 (ii) | sorry | W2 | S2 |
+| WeylLow/Quadratic | `sum_inv_sqrt_le` † | 1.4 (iii) | sorry | W2 | S2 |
+| WeylLow/Quadratic | `quad_main` | 1.4 | sorry | W2 | S2 |
+| WeylLow/Quadratic | `invTop_two` | 1.4 | sorry | W2 | S2 |
+| WeylLow/Expo2 | `lowExpo`, `lowA`, `lowE`, `lowC`, `lowF` (defs) | 1.5 | def | — | S2 |
+| WeylLow/Expo2 | `lowExpo_table` | 1.5 | **proved** (`decide`, from scratch) | — | S2 |
+| WeylLow/Expo2 | `lstep_f1`, `lstep_c1` † | 1.5 | sorry | W3 | S2 |
+| WeylLow/Expo2 | `lstep_ef1`, `lstep_ac1` † | 1.5 | sorry | W3 | S2 |
+| WeylLow/Expo2 | `lstep_ef2`, `lstep_ac2` † | 1.5 | sorry | W3 | S2 |
+| WeylLow/Expo2 | `le_lowF` † | 3.3 | sorry | W3 | S2 |
+| WeylLow/Expo2 | `lowExpo_props` | 1.5 | sorry | W3 | S2 |
+| WeylLow/Main | `main_case2` | 1.5 | sorry | W3 | S2 |
+| WeylLow/Main | `invTopLow_step` † | 3.1 | sorry | W3 | S2 |
+| WeylLow/Main | `invTopLow` | 1.5 | sorry | W3 | S2 |
+| DigitSumLow/Params | `LowParams`, `lowParams`, `lowT` (defs) | 2.1, App. A | def | — | S1 |
+| DigitSumLow/Params | `G_le` † | 2.2 | sorry | T1 | S1 |
+| DigitSumLow/Params | `b_ge` † | 2.2 | sorry | T1 | S1 |
+| DigitSumLow/Params | `G_c0_le` † | 2.2 | sorry | T1 | S1 |
+| DigitSumLow/Params | `two_pow_le` † | 2.2 | sorry | T1 | S1 |
+| DigitSumLow/Params | `bn_lt` † | 1.2, 3.2 | sorry | T1 | S1 |
+| DigitSumLow/Params | `G_pow_low` † | 1.2 | sorry | T1 | S1 |
+| DigitSumLow/Params | `geom` † | 3.3 | sorry | T1 | S1 |
+| DigitSumLow/Params | `low_coreHyp` | 2.2 | sorry | T1 | S1 |
+| DigitSumLow/Params | `low_Eadd` | 2.2 | sorry | T1 | S1 |
+| DigitSumLow/Flat | `epsB_le_gen` | 2.2, 3.2 | sorry | T2 | S1 |
+| DigitSumLow/Flat | `main_lower_gen` | 2.2, 3.2 | sorry | T2 | S1 |
+| DigitSumLow/Main | `low_B` | 2.1 | sorry | T3 | S1 |
+| DigitSumLow/Main | `low_C_gen` | 2.1 | sorry | T3 | S1 |
+| DigitSumLow/Main | `low_C_written` | 2.1, App. A | instance of `low_C_gen` (from scratch) | T3 | S1 |
+| DigitSumLow/Main | `gL` (def) | App. A | def | — | S2 |
+| DigitSumLow/Main | `low_C` | 2.1, App. A | instance of `low_C_gen`, `invTopLow`, `lowExpo_props` (from scratch) | W3 | S2 |
+| Dyadic/Level | `QD`, `VD`, `massD` (defs) | 1.6 | def | — | S3 |
+| Dyadic/Level | private `range_split`, `disj_split`, `gJ` (def), `prod_gJ` | 3.2, App. B | **proved** (verbatim copies of `Core/Compare`) | — | S3 |
+| Dyadic/Level | `transfer_dy` | 1.6 | sorry | D1 | S3 |
+| Dyadic/Level | `level_mass_dy` | 1.6 | sorry | D1 | S3 |
+| Dyadic/Level | `massD_le` † | 1.6, 3.3 | sorry | D1 | S3 |
+| Dyadic/Big | `CoreHypD` (structure) | 3.4 | def | — | S3 |
+| Dyadic/Big | `chi_sub_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
+| Dyadic/Big | `mid_nonsmooth_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
+| Dyadic/Big | `mid_smooth_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
+| Dyadic/Big | private `prod_le_pow_of_blocks` | 3.1 | sorry (copy) | D2 | S3 |
+| Dyadic/Big | `mid_none_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
+| Dyadic/Big | `mid_bound_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
+| Dyadic/Big | `big_sum_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
+| Dyadic/Generic | private `shell_point` | 3.2 | sorry (copy) | D2 | S3 |
+| Dyadic/Generic | private `avg_mul_left` | App. B | **proved** (verbatim copy) | — | S3 |
+| Dyadic/Generic | `shells_dy` | 1.6, 3.3 | sorry | D2 | S3 |
+| Dyadic/Generic | `compare_dy` | 3.3 | sorry | D2 | S3 |
+| Dyadic/Generic | `core_main_dy` | 3.3 | sorry (copy) | D2 | S3 |
+| Dyadic/Generic | `core_B_dy` | 3.3 | sorry (copy) | D2 | S3 |
+| Dyadic/Generic | `core_rel_dy` | 3.3 | sorry (copy) | D2 | S3 |
+| Dyadic/Main | `sum_lin_geom` † | 1.6, 3.3 | sorry | D3 | S3 |
+| Dyadic/Main | `lowParamsD`, `gD` (defs) | 2.3, App. A | def | — | S3 |
+| Dyadic/Main | `low_coreHypD` | 2.3, 3.1 | sorry (statement new at T0) | D3 | S3 |
+| Dyadic/Main | `low_EaddD` | 2.3, 3.1 | sorry (statement new at T0) | D3 | S3 |
+| Dyadic/Main | `low_C_dy` | 2.1, App. A | sorry | D3 | S3 |
+
+Counts (theorems; defs separately). S1: 3 defs, 14 theorems, 0 proved, 1 instance, 13 sorry.
+S2: 6 defs, 19 theorems, 1 proved, 1 instance, 17 sorry. S3: 6 defs + private `gJ`, 24 theorems, 4
+proved (verbatim private copies), 20 sorry. Total 57 theorems, 50 `sorry` (= the build's warnings).
+
+Not stated (informal in the blueprint, left to the leg): `good_class_card`, `good_card_le` (W1);
+`quad_vdc`, `off_class_le`, `on_class_le` (W2; note: `1/(2‖βh‖)` is `0` in Lean when `‖βh‖ = 0`, so
+`min M (1/(2‖βh‖))` needs a case or the form `2‖βh‖·w_h ≤ 1`); `low_term`, `low_br1`, `low_br2`,
+`low_br3` (T1).
+
+## Deviations of form from the blueprint (none in meaning of a blueprint statement)
+
+1. `coprime_approx` has the hypothesis `1 ≤ N` (that of `WeylTop.dirichlet`; false at `N = 0`) and
+   types `q : ℕ`, `z : ℤ`.
+2. `bn_lt` has the hypothesis `0 < n` (`n = p_T + s_T − c₀`): "b^n < T^g" is false at `n = 0`, `T = 1`;
+   the core's proof of `G_pow_le` has the same case split.
+3. The copies in `Dyadic/Big`, `Dyadic/Generic` carry the suffix `_dy` (`chi_sub_dy`, `mid_*_dy`,
+   `big_sum_dy`, `core_main_dy`, `core_B_dy`): the originals are in scope (the blueprint says "one name
+   changed").
+4. Imports: `WeylLow/Quadratic` also imports `WeylLow.Vinogradov2` (`coprime_approx`, §5 row W2);
+   `Dyadic/Big` also imports `Dyadic/Level` (`CoreHypD.hsmall` mentions `massD`); `Dyadic/Generic`
+   also imports `DigitSumCore.Generic` (`avg`, `inversion`, `sEdge`); `Dyadic/Main` imports
+   `DigitSumLow.Main` (for `LowParams`, `lowT`, the reduction lemmas).
+5. `lowExpo_props` is in `Expo2` (as §3.1 says; scratch had it after `invTopLow`).
+6. `Check.lean` prints 25 theorems, not only the four of §3.1.
+7. `E_small″` is written out in `low_coreHypD`, `low_EaddD` (no new definition), as scratch writes
+   `E_small` in `low_coreHyp`.
+
+## For the director
+
+1. **`low_coreHypD` and `low_EaddD` had no compiled statement** (§3.3 lists them only in §3.1). T0's
+   hypotheses: `2 ≤ k`, `5 ≤ e + f`, (K″_k) `(ln b + 4)^(k(e+f)) ≤ b^(k−1)`, `5·2^(2a+c+4) ≤ b`,
+   `a ≤ c + 1`, `e ≤ f`, `1 ≤ A`, `W ≤ w` (and `w ≤ b^A` for `low_EaddD`). `5 ≤ e + f` gives
+   b > 1024 (hence `10 ≤ b`, L ≥ 8 of §2.3, `G^c₀ ≤ b^(a′+κ₀+1)`) the way `5 ≤ 2e + f` does in S1.
+   **Consequence for D3:** `lowExpo_props` gives `5 ≤ 2e′ + f′`, `e′ ≤ f′`, `a′ ≤ c′ + 1` but not
+   `5 ≤ e′ + f′`; the leg of `low_C_dy` needs one more fact (`5 ≤ gD d` for `d ≥ 2`; true: gD = 6, 24,
+   92, and f′_d ≥ 2f′_{d−1} + 2e′_{d−1} + 2 for d ≥ 3), e.g. a fifth conjunct of `lowExpo_props` or a
+   lemma `gD_ge` in `Expo2`. Not added at T0 (no unnamed lemmas).
+2. Stage 3 has no generic-in-exponents theorem (`low_C_gen` analogue): D3 must redo the reduction
+   (`polyData_C`, `count_eq`, `nu_bracket`, `RP_zero`) inside `low_C_dy`, ≈ the body of `low_B` +
+   `low_C_gen` again. A `low_B_dy` / `low_C_gen_dy` pair (statements of `low_B`, `low_C_gen` with
+   `lowParamsD`, `e + f`, `hb3`) would keep D3 small; the director may want it added before D3.
+3. `big_sum`'s copy uses `arc_mass … G hG1 … (sum_env_le …).trans H.hG`; with `G = ln b + 4` the last
+   step becomes `le_refl`: the copies need small edits, not pure renames (and `level_mass` is not
+   needed by `big_sum`, checked).
+4. Nothing inconsistent found between the blueprint's statements and the scratch file; all scratch
+   statements are verbatim. Disk on eventeo: 31 GB free.

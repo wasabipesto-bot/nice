@@ -8,7 +8,8 @@ Checks behind this file: `PUSH24/L/blueprintL_check.py` (output `blueprintL_chec
 `Extra` for statements; `Proofs`, `Proofs2`, `Proofs3`, `Proofs4` for proofs; `Names`). **Every Lean statement
 printed in a `lean` block below compiles there** (Lean 4 v4.36.0, the Mathlib of `conj10`; full builds
 `logs/full-02.log`, `logs/proofs4-01.log`, exit 0); what is *proved* there, not only stated, is marked
-"**compiled**": the three main theorems from their lemmas, and 34 of the lemmas themselves (list in §7, S0). Every library name in `code font` was run through `#check` (`logs/names-01.log`).
+"**compiled**": the main theorems from their lemmas, and 36 of the lemmas themselves, about 1,100 of the
+≈ 2,800 lines (list in §7, S0). Every library name in `code font` was run through `#check` (`logs/names-01.log`).
 Difficulty marks: ★ routine, ★★ needs care, ★★★ long or risky. "Core" = `DigitSumCore`; `Conj10.x` = a lemma of
 the finished package, read in its source.
 
@@ -72,7 +73,7 @@ with the flatness lemma that exists (`DigitSumCrude.U_flat`) it would give the c
 From Mathlib: `Finset.sum_pow_eq_sum_piAntidiag` (the multinomial theorem), `Nat.multinomial_spec`,
 `Nat.descFactorial` bounds.
 
-**What is new** (≈ 2,900 lines, 10 modules): the parameters for a general even base (L1); a comparison theorem for
+**What is new** (≈ 2,800 lines, 10 modules, of which about 1,100 lines are already proved in the scratch package): the parameters for a general even base (L1); a comparison theorem for
 an **arbitrary digit function** f with an abstract list of four local facts (`Loc`) and an abstract transfer
 (`Arcs`), obtained from `conj10`'s `Expand` and `Compare` by replacing the low-half function by f; the local
 factor of a block-constant function (through base b/m); the top-coefficient arc for h₃; the L¹ condition for two
@@ -1025,7 +1026,8 @@ theorem loc_blk {b m : ℕ} (hm : 2 ≤ m) (hmb : m ∣ b) (hB : 8 * m ≤ b) (v
 |---|---|---|---|
 | `sum_range_mul_div` | induction on n: `range (m * (n + 1)) = range (m * n + m)`, `Finset.sum_range_add`, on the new block `(m * n + i) / m = n` for i < m (`Nat.add_div_of_dvd_right`/`Nat.mul_add_div`, `Nat.div_eq_of_lt`), `Finset.sum_const`, `Finset.card_range` (generalises `Conj10.sum_range_two_mul`) | | ★★ |
 | `lf_bfun_eq` | **compiled with proof** (`Proofs2`, Appendix B.4) | | done |
-| `phi_eq_blk`, `lmean_bfun` | `lf_bfun_eq` with v ≡ 1 (`lf b (fun _ => 1) t = phi b t` by `simp [lf, phi]`), resp. at t = 0 with `lf_zero`, `phi_zero`, `ee 0 = 1` | | ★ |
+| `phi_eq_blk` | `lf_bfun_eq` with v ≡ 1 (`lf b (bfun b m fun _ => 1) t = phi b t`: unfold, `one_mul`) | | ★ |
+| `lmean_bfun` | **compiled with proof** (`Proofs5`): `lf_bfun_eq` at t = 0 with `lf_zero`, `phi_zero` | | done |
 | `norm_lf_bfun_le`, `norm_lmean_phi_bfun_le` | J1 (i): `norm_mul`, the second factor ≤ 1 (`norm_inv`, `norm_sum_le`, `norm_ee`, `hv`); for the second, `phi_eq_blk`, `lmean_bfun` and two factors ≤ 1 | | ★ |
 | `norm_phiB_le_g` | J1 (iii), as `Conj10.norm_phihalf_le_g` with 2 ↦ m: `norm_phi_le_env (b := b / m) (a := a / m) (c := 0) (z := z)`; `((b / m : ℕ) : ℝ) = b / m` by `Nat.cast_div hmb`; `m * (a / m) ≤ a` (`Nat.mul_div_le`), `a + 1 ≤ m * (a / m) + m` (`Nat.lt_div_mul_add`, or `Nat.div_add_mod` and `Nat.mod_lt`); `a / m < b / m` by `Nat.div_lt_iff_lt_mul` | core `norm_phi_le_env` | ★★ |
 | `sum_gJ_le` | b = m * B, `sum_range_mul_div (env B 0) m B`, core `sum_env_le (b := B) (by omega) 0`, `Real.log_le_log`, crude `log_le_G`, `GJ` unfolded and `push_cast` | | ★ |
@@ -1100,16 +1102,12 @@ theorem inversionJ {b m w₂ w₃ D N₁ M : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b)
 
 | name | proof | needs | |
 |---|---|---|---|
-| `ee_pow_nat'` | copy of `Conj10`'s private `ee_pow_nat` (`Invert.lean`, 4 lines) | | ★ |
-| `blk_lt` | b = m * B: `Nat.div_lt_iff_lt_mul` (B > 0 as d < b) | | ★ |
+| `ee_pow_nat'`, `blk_lt`, `code_add`, `code_lt`, `code_inj` (with `code_succ`), `pdig_bfun_vchar` | **compiled with proofs** (`Proofs5`, Appendix B.4) | core `ee_sum`, `Finset.sum_ite_eq`, `Nat.add_mul_div_right` | done |
 | `sum_blk_ind` | `Finset.sum_ite_eq (range m) (blk b m d)` and `blk_lt` | | ★ |
-| `pdig_bfun_vchar` | (C5): `bfun`, `vchar` unfolded; `← ee_sum`; inside `ee`: `∑ i ∈ s, k * n ^ κ i / n ^ m = k * (∑ i ∈ s, n ^ κ i) / n ^ m` (`Finset.sum_div`, `Finset.mul_sum`), and `∑ i ∈ s, n ^ κ i = code …` in ℕ: unfold `code`, `Finset.sum_mul`, `Finset.sum_comm`, `ite_mul`, `Finset.sum_ite_eq` with `blk_lt` (`digit_lt`), then `Nat.cast` | core `ee_sum` | ★★ |
-| `code_add` | `Finset.sum_add_distrib`, `add_mul` | | ★ |
-| `code_lt`, `code_inj` | induction on m with `Finset.sum_range_succ`: `code n (m+1) x = code n m x + x m * n ^ m`; (C2): `< n ^ m + (n - 1) * n ^ m`; (C3): from `code n m x < n ^ m` the equation gives `x m = y m` (divide by `n ^ m`: `Nat.add_mul_div_right`, `Nat.div_eq_of_lt`) and then the lower parts | | ★★ |
 | `sum_Nedge`, `Nedge_le` | (C6): exchange `∑ c` with `∑ i` in `blkcE`, `sum_blk_ind` (`digit_lt`), `Finset.card_union_of_disjoint` (core `edge_disj hw`), `Nat.card_Ico`; then `Finset.single_le_sum` | | ★★ |
 | `Ncnt_le` | each `blkc … ≤ w` as `Conj10.lowc_le` | | ★ |
 | `chiL_coeffJ` | as `Conj10.chi10_coeff`: each summand is `ee (k * code (Ncnt …) / n^m)` by `pdig_bfun_vchar` twice, `code_add`, `ee_add`; `Finset.sum_fiberwise_of_maps_to'` with `code_lt` and `Ncnt_le` | | ★★ |
-| `lmean_pow_vchar` | `lmean_bfun`, `mul_pow`, `Finset.sum_pow_eq_sum_piAntidiag (range m) _ N`; `∏ c ∈ range m, ee (…) ^ y c = ee (k * code n m y / n ^ m)` by `ee_pow_nat'`, `← ee_sum`, `code` unfolded; `inv_pow` | Mathlib multinomial theorem | ★★ |
+| `lmean_pow_vchar` | **compiled with proof** (`Proofs5`, Appendix B.4) | `Finset.sum_pow_eq_sum_piAntidiag` | done |
 | `chiML_coeffJ` | J6: summand for t: `lmean ^ (b - 4D) * ee (k * code (Nedge … t) / n^m)` (`pdig_bfun_vchar` for the two edge sets, `code_add`); `lmean_pow_vchar`; `← ee_add`, `← code_add`; regroup by u with `Finset.sum_fiberwise_of_maps_to'` on `piAntidiag` (codes < n^m by `code_lt`: `y c ≤ b - 4D` from `Finset.mem_piAntidiag` and `Finset.single_le_sum`, `Nedge_le`); exchange with `∑ t` | | ★★★ |
 | `qcoef_bal` | J6, last step: for fixed t the inner sum has one non-zero term, at y^t (`Finset.sum_eq_single`; `code_inj`; `Finset.mem_piAntidiag`: support in `range m` and sum = b − 4D by `sum_Nedge` and `Finset.sum_tsub_distrib`-style arithmetic, or by `omega` after `Finset.sum_add_distrib` on `y^t + Nedge = B`); `Nat.multinomial_congr` | | ★★★ |
 | `card_bal` | `Finset.filter_congr`; `code_inj` with `Ncnt_le` and `b / m < b + 1`; converse `congr`/`Finset.sum_congr` | | ★ |
@@ -1257,40 +1255,50 @@ theorem countP_digits_gen {b : ℕ} (hb : 2 ≤ b) (p : ℕ → Bool) (N : ℕ) 
 
 ## 7. Milestones
 
-One leg ≈ 300–500 proved lines here (the modules are smaller than `conj10`'s); the legs of `conj10` took 10–40
-minutes. Two builders at a time on eventeo.
+One leg ≈ 300–500 proved lines; the legs of `conj10` took 10–40 minutes. Two builders at a time on eventeo.
 
 **S0, the skeleton** (one short leg). Create `~/research/leanc/ladder/` (§2.1: copy `scratch-l`'s `lakefile.toml`,
 `lake-manifest.json`, `lean-toolchain`, `.lake/packages` layout; change the names). Split `scratch-l/ScratchL/Defs.lean`,
 `Defs2.lean`, `Extra.lean` into the ten modules of §2.2 (every definition and statement of §1 and §6, `sorry` for the
-unproved ones), and put in the proofs that exist: from `Defs.lean` `main10_even`, `conj10_even`, `compareL`,
-`chi_compareL`; from `Defs2.lean` `expo3`, `arcsJ`, `side_aux`, `lower_arith`, `mainJ_r`, `mainJ`, `mainJ_lower`;
-from `Proofs.lean` `transfer_top3'`, `bpow_ps_le'`, `G_pow_arcs'`, `pair_ge`, `prod_sq_ge`, `central_mult_sq'`
-(drop the primes: they replace the `sorry` statements of the same names). `Check.lean` with `#print axioms` of
-`conj10_even`, `main10_even`, `mainJ`, `mainJ_lower`, `theoremJ_A`. Done when `lake build` exits 0 and the statement
-texts agree with §1 and §6.
+unproved ones), and put in the proofs that exist (in `Proofs*.lean` the names carry a prime, and `ee_zero₀`,
+`ee_zero₁` are private helpers for `ee 0 = 1`; drop the primes, the proofs replace the `sorry` statements):
 
-| milestone | modules | lines to prove | depends on (statements only) | risk |
+| scratch file | proved there | goes to |
+|---|---|---|
+| `Defs.lean` | `main10_even`, `conj10_even`; `compareL`, `chi_compareL` | `Even`; `CompareL` |
+| `Defs2.lean` | `expo3`, `arcsJ`; `side_aux`, `lower_arith`, `mainJ_r`, `mainJ`, `mainJ_lower` | `Transfer3`; `MainJ` |
+| `Proofs.lean` | `transfer_top3`; `bpow_ps_le`, `G_pow_arcs`; `pair_ge`, `prod_sq_ge`, `central_mult_sq` | `Transfer3`; `ParamsJ`; `Multi` |
+| `Proofs2.lean` | `lf_bfun_eq`, `tau_two_thirds`, `rho_scalar`, `norm_phiB_le_rho`, `one_sub_pow_le`, `rhoJ_pow` | `Blocks` |
+| `Proofs3.lean` | `GJ_facts`; `mult_ratio`, `mult_shift` | `ParamsJ`; `Multi` |
+| `Proofs4.lean` | `lf_zero`, `lf_add_int`, `norm_lf_le_one`, `norm_lmean_le_one`, `norm_lmean_phi_le_one`, `norm_lf_sub_lmean_le`, `norm_lf_sub_le`; `Mcen_pos`, `Mcen_sq_lower`, `Mcen_lower`, `Mcen_ge_pow`; `final_arithJ` | `Loc`; `Multi`; `MainJ` |
+| `Proofs5.lean` | `ee_pow_nat'`, `blk_lt`, `code_succ`, `code_lt`, `code_inj`, `code_add`, `pdig_bfun_vchar`, `lmean_pow_vchar`; `lmean_bfun` | `CountJ`; `Blocks` |
+
+So after S0 the modules `Loc`, `Transfer3`, `Multi` are complete, and about 1,100 lines of the package exist.
+`Check.lean` with `#print axioms` of `conj10_even`, `main10_even`, `mainJ`, `mainJ_lower`, `theoremJ_A`. Done when
+`lake build` exits 0 and the statement texts agree with §1 and §6.
+
+| milestone | what remains to prove | lines | depends on (statements only) | risk |
 |---|---|---|---|---|
-| **M1 (L1 complete)** | `Even` | 300 | `Conj10` | ★★ |
-| M2 | `Loc`, `ExpandL` | 300 | core, `Conj10.Expand` | ★★ |
-| M3 | `CompareL` | 430 | `Loc`, `ExpandL` | ★★★ (long, mechanical) |
-| M4 | `Blocks`, `Multi` (rest) | 420 | `Loc` | ★★★ (`lf_bfun_eq`, `norm_phiB_le_rho`, `mult_ratio`) |
-| M5 | `CountJ` | 330 | `ExpandL`, `Blocks` | ★★★ (`chiML_coeffJ`, `qcoef_bal`) |
-| M6 | `ParamsJ` (rest) | 400 | `CompareL`, `Blocks` | ★★★ (the riskiest: arithmetic with symbolic exponents) |
-| M7 | `MainJ` (rest), `Check` | 200 | all | ★★ |
+| **M1 (L1 complete)** | `Even`: the 15 parameter lemmas of §6.1 | 300 | `Conj10` | ★★ |
+| M2 | `ExpandL` (4 lemmas); `Blocks`: `sum_range_mul_div`, `phi_eq_blk`, the two norm bounds, `norm_phiB_le_g`, `sum_gJ_le`, `loc_blk` | 260 | core, `Conj10.Expand` | ★★ |
+| M3 | `CompareL`: the eight copies of §6.4 | 400 | `Loc`, `ExpandL` | ★★★ (long, mechanical) |
+| M5 | `CountJ`: `sum_blk_ind`, `sum_Nedge`, `Nedge_le`, `Ncnt_le`, `chiL_coeffJ`, `chiML_coeffJ`, `qcoef_bal`, `card_bal`, `inversionJ` | 220 | `ExpandL`, `Blocks` | ★★★ (`chiML_coeffJ`, `qcoef_bal`) |
+| M6 | `ParamsJ`: `paramJ_le`, `sideJ`, `TJ_strictMono`, `hsmall_termJ`, `hypJ`, `etaL_leJ`, `eaddJ` | 380 | `CompareL`, `Blocks` | ★★★ (the riskiest) |
+| M7 | `MainJ`: `qmodJ_bounds`, `countP_digits_gen`, `theoremJ_A`; `Check` | 110 | all | ★★ |
+
+(There is no M4: `Multi` and the hard part of `Blocks` are already proved.) Total to prove ≈ 1,670 lines.
 
 **Order.** Round 1: **M1 ∥ M6** (L1 is the first deliverable; `ParamsJ` is the riskiest group of L2 and needs only
-statements). Round 2: M2 ∥ M5. Round 3: M3 ∥ M4. Round 4: M7, then the audit (as `LEANC/BRIEF-AUDIT.md`).
-After M1 the package already proves L1 (`#print axioms Ladder.conj10_even` shows the three standard axioms only);
-nothing of M2–M7 can disturb it (`Even` imports only `Conj10`).
+statements). Round 2: M2 ∥ M5. Round 3: M3 ∥ M7, then the audit (as `LEANC/BRIEF-AUDIT.md`). After M1 the package
+already proves L1 (`#print axioms Ladder.conj10_even` shows the three standard axioms only); nothing of M2–M7 can
+disturb it (`Even` imports only `Conj10`).
 
-**Estimate.** S0 + 7 legs + audit; with two builders about four rounds.
+**Estimate.** S0 + 6 legs + audit; with two builders three rounds.
 
 **Definition of done.** L1: `conj10_even` and `main10_even` proved, axioms checked. L2: `mainJ`, `mainJ_lower`,
 `theoremJ_A` proved, axioms checked; `NOTES.md` in the package with every statement's final form; the mirror on
-ivory. If M5's `qcoef_bal` or the two-sided arithmetic stalls, the fallback of §6.7 still gives `mainJ_lower` and
-`theoremJ_A` (the headline), and `mainJ` is reported as open.
+ivory. If M5's `qcoef_bal` stalls, the fallback of §6.7 still gives `mainJ_lower` and `theoremJ_A` (the headline),
+and the two-sided `mainJ` is reported as open.
 
 ## 8. Risks and open choices
 
@@ -1303,18 +1311,19 @@ ivory. If M5's `qcoef_bal` or the two-sided arithmetic stalls, the fallback of �
   inequality with room; the arithmetic lemmas must be proved in clean contexts (Appendix A, 1). If the general r
   is a burden, fix r = 446 (O3).
 - R2. **`CountJ`**: `chiML_coeffJ` and `qcoef_bal` handle a double sum over t and over `piAntidiag`, regrouped by the
-  code. The Mathlib API for `piAntidiag` is thin (`Finset.mem_piAntidiag` and the multinomial theorem are what is
-  used). Fallback for the headline in §6.7.
-- R3. **`CompareL`** is a 430-line copy of proved code with systematic replacements; the risk is length, and the
+  code. The parts that depend on the Mathlib API (the multinomial theorem at the characters, the code lemmas, the
+  product over digits) are already proved (`Proofs5`); what remains is the regrouping
+  (`Finset.sum_fiberwise_of_maps_to'`, `Finset.sum_eq_single`, `Finset.mem_piAntidiag`). Fallback for the headline
+  in §6.7.
+- R3. **`CompareL`** is a 400-line copy of proved code with systematic replacements; the risk is length, and the
   constant 3π and the two different arcs threading through `mid_boundL`, `level_massL`, `big_sumL`.
-- R4. `Blocks`: `lf_bfun_eq` (a sum over b = mB digits split into m blocks: induction on the number of blocks) and
-  the scalar inequality of `norm_phiB_le_rho` in two parameters (m, B): give `nlinarith` the product
-  `(B − 1)³ ≥ (9/14)B³` and `d² ≥ 4/(9m²B²)` as separate facts.
-- R5. `Multi`: `mult_ratio` (casts between ℕ and ℝ, a product of `descFactorial`s).
-- R6. What was **not** proved in Lean by the designer: every lemma marked ★–★★★ in §6. Proved: the compositions of
-  the three main theorems, and J4, J5.1, J5.2, J7 (a). The statements all type-check, and each was re-derived on
-  paper (§4) and checked numerically where a number is involved; a statement may still need a small repair of
-  form (an extra hypothesis such as `0 < b`).
+- R4. **L1's `Even`** has no mathematical risk, but all fifteen parameter lemmas are still to be written (copies of
+  `Conj10.Params` with `hB`); `DE_facts` (iv) needs the square of L against 2^L.
+- R5. What was **not** proved in Lean by the designer: every lemma still marked ★–★★★ in §6 (all of `Even`'s
+  parameters, `ExpandL`, the copies in `CompareL`, seven easy lemmas of `Blocks`, nine of `CountJ`, seven of
+  `ParamsJ`, three of `MainJ`). Their statements type-check, each was re-derived on paper (§4) and checked
+  numerically where a number is involved; a statement may still need a small repair of form (an extra hypothesis
+  such as `0 < b`: `mult_shift` needed one).
 
 **Open choices for the director.**
 
@@ -1400,11 +1409,19 @@ theorem. Left out of the milestones; if wanted, it goes after M7 as M8 and needs
 10. From `conj10`'s notes, still valid: `congr 1` on `(b:ℂ)⁻¹ * ∑ …` can time out (use `Finset.sum_congr rfl`);
     `if_pos`/`if_neg` are deprecated (`simp only [h, ↓reduceIte]`); powers of two above 2^256 are not evaluated by
     `ring`/`norm_num` (prove the identity for a variable base).
+11. `congr 1` between two sums of the form `X * S + ∑ …` timed out at `whnf` (`lf_bfun_eq`, first attempt): state
+    the equality of the differing summands as a `have` and `rw` it.
+12. After `push_cast; field_simp` the arguments of `ee` on the two sides were reordered differently and the goal
+    did not close: keep the sums opaque (`have e : ((m * B : ℕ) : ℂ)⁻¹ = (m : ℂ)⁻¹ * (B : ℂ)⁻¹`, `rw [e]; ring`).
+13. `rw [← mul_pow]; congr 1; field_simp` leaves `x - y = x + -y`: finish with `ring`.
+14. `obtain ⟨B, rfl⟩ := hmb` turns `b / m` into `m * B / m`: rewrite with
+    `Nat.mul_div_cancel_left B hm` in the goal and in every hypothesis that mentions it.
 
 ## Appendix B. Proofs compiled in the scratch package
 
-All of this compiles in `scratch-l` (`logs/extra-01.log`). In `Proofs.lean` the lemmas carry a prime because the
-unprimed names are `sorry` statements in `Defs2.lean`; in the package they have no prime. `compareL`,
+All of this compiles in `scratch-l` (`logs/full-02.log`, `proofs4-01.log`, `proofs5-01.log`). In `Proofs*.lean` the
+lemmas carry a prime because the unprimed names are `sorry` statements in `Defs2.lean`/`Extra.lean`; in the package
+they have no prime. `compareL`,
 `chi_compareL` and `conj10_even` are in `ScratchL/Defs.lean`; they are `Conj10.compare10`, `Conj10.chi_compare`,
 `Conj10.conj10_holds` with the replacements of §6.4 resp. §1.1 and are not repeated here.
 
@@ -1715,6 +1732,645 @@ theorem mainJ_lower {b m w₂ w₃ N₁ M : ℕ} (hm : 2 ≤ m) (hmb : m ∣ b)
     push_cast at h4R ⊢
     linarith
   exact lower_arith (Nat.cast_nonneg _) (Mcen_pos (by omega)).le hκ hmain hP
+```
+
+### B.4 `Proofs2.lean` … `Proofs5.lean`: J1, J5.4, J7 (b), (c), the module `Loc`, `final_arithJ`, J6's code lemmas
+
+`ScratchL/Proofs2.lean` (module `Blocks`):
+
+```lean
+theorem lf_bfun_eq' {b m : ℕ} (hm : 0 < m) (hmb : m ∣ b) (hb : 0 < b) (v : ℕ → ℂ) (t : ℝ) :
+    lf b (bfun b m v) t = phi (b / m) t *
+      ((m : ℂ)⁻¹ * ∑ c ∈ range m, v c * ee (-((c * (b / m) : ℕ) : ℝ) * t)) := by
+  obtain ⟨B, rfl⟩ := hmb
+  have hB : 0 < B := by
+    rcases Nat.eq_zero_or_pos B with h | h
+    · subst h; simp at hb
+    · exact h
+  have hdiv : m * B / m = B := Nat.mul_div_cancel_left B hm
+  unfold lf phi bfun blk
+  rw [hdiv]
+  have key : ∀ k : ℕ, ∑ a ∈ range (k * B), v (a / B) * ee (-(a : ℝ) * t)
+      = (∑ c ∈ range k, v c * ee (-((c * B : ℕ) : ℝ) * t)) * ∑ u ∈ range B, ee (-(u : ℝ) * t) := by
+    intro k
+    induction k with
+    | zero => rw [Nat.zero_mul, Finset.range_zero, Finset.sum_empty, Finset.sum_empty, zero_mul]
+    | succ k ih =>
+      have h2 : ∑ u ∈ range B, v ((k * B + u) / B) * ee (-((k * B + u : ℕ) : ℝ) * t)
+          = v k * ee (-((k * B : ℕ) : ℝ) * t) * ∑ u ∈ range B, ee (-(u : ℝ) * t) := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun u hu => ?_
+        have hu' := Finset.mem_range.1 hu
+        have hd : (k * B + u) / B = k := by
+          rw [Nat.add_comm, Nat.add_mul_div_right _ _ hB, Nat.div_eq_of_lt hu', zero_add]
+        have harg : -((k * B + u : ℕ) : ℝ) * t = -((k * B : ℕ) : ℝ) * t + -(u : ℝ) * t := by
+          push_cast; ring
+        rw [hd, mul_assoc, ← ee_add, harg]
+      rw [Nat.succ_mul, Finset.sum_range_add, ih, Finset.sum_range_succ, add_mul, h2]
+  rw [key m]
+  have e : ((m * B : ℕ) : ℂ)⁻¹ = (m : ℂ)⁻¹ * (B : ℂ)⁻¹ := by push_cast; rw [mul_inv]
+  rw [e]
+  ring
+
+theorem tau_two_thirds' {b : ℕ} (hb : 4 ≤ b) :
+    2 / (3 * (b : ℝ)) ≤ 1 / ((b : ℝ) + 1) - 1 / (b : ℝ) ^ 3 := by
+  have hb' : (4 : ℝ) ≤ b := by exact_mod_cast hb
+  obtain ⟨k, hk0, hk⟩ : ∃ k : ℝ, 0 ≤ k ∧ (b : ℝ) = 4 + k := ⟨b - 4, by linarith, by ring⟩
+  rw [hk, le_sub_iff_add_le, div_add_div _ _ (by positivity) (by positivity),
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  nlinarith [pow_nonneg hk0 2, pow_nonneg hk0 3, pow_nonneg hk0 4]
+
+theorem rho_scalar {B X : ℝ} (hB : 8 ≤ B) (hX : 0 ≤ X) (h : 4 ≤ 9 * X * B ^ 2) :
+    2 * B ≤ 7 * (B - 1) ^ 3 * X := by
+  have hpoly : 9 * B ^ 3 ≤ 14 * (B - 1) ^ 3 := by
+    obtain ⟨k, hk0, hk⟩ : ∃ k : ℝ, 0 ≤ k ∧ B = 8 + k := ⟨B - 8, by linarith, by ring⟩
+    rw [hk]; nlinarith [pow_nonneg hk0 2, pow_nonneg hk0 3]
+  have hB0 : 0 < B := by linarith
+  have h3 : 0 ≤ (B - 1) ^ 3 := pow_nonneg (by linarith) 3
+  have h1 : 9 * B ^ 3 * 4 ≤ 14 * (B - 1) ^ 3 * (9 * X * B ^ 2) :=
+    mul_le_mul hpoly h (by norm_num) (by positivity)
+  have h2 : 2 * B * (18 * B ^ 2) ≤ 7 * (B - 1) ^ 3 * X * (18 * B ^ 2) := by nlinarith
+  exact le_of_mul_le_mul_right h2 (by positivity)
+
+theorem norm_phiB_le_rho' {b m : ℕ} {t : ℝ} (hm : 2 ≤ m) (hmb : m ∣ b) (hB : 8 * m ≤ b)
+    (ht : 1 / ((b : ℝ) + 1) - 1 / (b : ℝ) ^ 3 ≤ distInt t) : ‖phi (b / m) t‖ ≤ rhoJ m := by
+  obtain ⟨B, rfl⟩ := hmb
+  have hm0 : 0 < m := by omega
+  have hdiv : m * B / m = B := Nat.mul_div_cancel_left B hm0
+  rw [hdiv]
+  have hB8 : 8 ≤ B := by
+    have h : m * 8 ≤ m * B := by rw [mul_comm m 8]; exact hB
+    exact Nat.le_of_mul_le_mul_left h hm0
+  have hmR : (2 : ℝ) ≤ m := by exact_mod_cast hm
+  have hBR : (8 : ℝ) ≤ B := by exact_mod_cast hB8
+  have hb4 : 4 ≤ m * B := by nlinarith
+  have hd := (tau_two_thirds' hb4).trans ht
+  push_cast at hd
+  have hd0 : 0 < distInt t := lt_of_lt_of_le (by positivity) hd
+  have hm2 : (4 : ℝ) ≤ (m : ℝ) ^ 2 := by nlinarith
+  have hρ : (1 : ℝ) / 2 ≤ rhoJ m := by
+    unfold rhoJ
+    have : 1 / (7 * (m : ℝ) ^ 2) ≤ 1 / 2 := by
+      rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
+    linarith
+  rcases le_or_gt (1 / (B : ℝ)) (distInt t) with h | h
+  · refine (norm_phi_le_inv (by omega) hd0).trans (le_trans ?_ hρ)
+    have h1 : 1 ≤ (B : ℝ) * distInt t := by rwa [div_le_iff₀' (by positivity)] at h
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+    linarith
+  · refine (norm_phi_le_near (by omega) h.le).trans ?_
+    unfold rhoJ
+    have hd2 : (2 / (3 * ((m : ℝ) * B))) ^ 2 ≤ distInt t ^ 2 :=
+      pow_le_pow_left₀ (by positivity) hd 2
+    have e : (2 / (3 * ((m : ℝ) * B))) ^ 2 = 4 / (9 * ((m : ℝ) ^ 2 * (B : ℝ) ^ 2)) := by
+      field_simp; ring
+    rw [e, div_le_iff₀ (by positivity)] at hd2
+    have hX : 0 ≤ distInt t ^ 2 * (m : ℝ) ^ 2 := by positivity
+    have hs := rho_scalar hBR hX (by nlinarith)
+    have key : 1 / (7 * (m : ℝ) ^ 2) ≤ ((B : ℝ) - 1) ^ 3 * distInt t ^ 2 / (2 * B) := by
+      rw [div_le_div_iff₀ (by positivity) (by positivity)]
+      nlinarith
+    linarith
+
+theorem one_sub_pow_le' {y : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ 1) (n : ℕ) :
+    (1 - y) ^ n * (1 + n * y) ≤ 1 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hy : 0 ≤ 1 - y := by linarith
+    have hp : 0 ≤ (1 - y) ^ n := pow_nonneg hy n
+    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    have step : (1 - y) * (1 + ((n : ℝ) + 1) * y) ≤ 1 + n * y := by nlinarith [mul_nonneg hn (sq_nonneg y), sq_nonneg y]
+    calc (1 - y) ^ (n + 1) * (1 + ((n + 1 : ℕ) : ℝ) * y)
+        = (1 - y) ^ n * ((1 - y) * (1 + ((n : ℝ) + 1) * y)) := by push_cast; ring
+      _ ≤ (1 - y) ^ n * (1 + n * y) := mul_le_mul_of_nonneg_left step hp
+      _ ≤ 1 := ih
+
+theorem rhoJ_pow' {m : ℕ} (hm : 1 ≤ m) : rhoJ m ^ (7 * m ^ 2) ≤ 1 / 2 := by
+  have hmR : (1 : ℝ) ≤ m := by exact_mod_cast hm
+  have hpos : (0 : ℝ) < 7 * (m : ℝ) ^ 2 := by positivity
+  have h := one_sub_pow_le' (y := 1 / (7 * (m : ℝ) ^ 2)) (by positivity)
+    (by rw [div_le_one hpos]; nlinarith) (7 * m ^ 2)
+  have e : (1 : ℝ) + ((7 * m ^ 2 : ℕ) : ℝ) * (1 / (7 * (m : ℝ) ^ 2)) = 2 := by
+    push_cast; field_simp; norm_num
+  rw [e] at h
+  unfold rhoJ
+  linarith
+```
+
+`ScratchL/Proofs3.lean` (`ParamsJ`: `GJ_facts`; `Multi`: the edge shift):
+
+```lean
+theorem GJ_facts' {b m r : ℕ} (hm : 2 ≤ m) (hr1 : 1 ≤ r)
+    (hG : GJ b m ^ (446 * (r + 1)) ≤ b ^ r) :
+    2 ^ 13 ≤ GJ b m ∧ 4900 ≤ Nat.log 2 b ∧ GJ b m ^ 446 ≤ b := by
+  have hG0 : 2 ^ 3 ≤ GJ b m := by
+    unfold GJ
+    calc 2 ^ 3 ≤ 2 * 5 := by norm_num
+      _ ≤ m * (Nat.log 2 b + 5) := Nat.mul_le_mul hm (by omega)
+  have hGpos : 0 < GJ b m := lt_of_lt_of_le (by norm_num) hG0
+  have hb0 : b ≠ 0 := by
+    rintro rfl
+    rw [zero_pow (by omega)] at hG
+    have : 0 < GJ 0 m ^ (446 * (r + 1)) := pow_pos hGpos _
+    omega
+  have hb1 : 1 ≤ b := by omega
+  have ha : GJ b m ^ 446 ≤ b := by
+    have h1 : (GJ b m ^ 446) ^ (r + 1) ≤ b ^ (r + 1) := by
+      rw [← pow_mul]
+      exact hG.trans (Nat.pow_le_pow_right hb1 (by omega))
+    exact (Nat.pow_le_pow_iff_left (by omega)).1 h1
+  have hlt := Nat.lt_pow_succ_log_self (by norm_num : 1 < 2) b
+  have step : ∀ x : ℕ, 2 ^ x ≤ GJ b m → 446 * x ≤ Nat.log 2 b := by
+    intro x hx
+    have h1 : 2 ^ (x * 446) ≤ b := by
+      rw [pow_mul]; exact (Nat.pow_le_pow_left hx 446).trans ha
+    have h2 : 2 ^ (x * 446) < 2 ^ (Nat.log 2 b).succ := lt_of_le_of_lt h1 hlt
+    have h3 := (Nat.pow_lt_pow_iff_right (by norm_num : 1 < 2)).1 h2
+    omega
+  have hL1 := step 3 hG0
+  have hG1 : 2 ^ 11 ≤ GJ b m := by
+    unfold GJ
+    calc 2 ^ 11 ≤ 2 * 1343 := by norm_num
+      _ ≤ m * (Nat.log 2 b + 5) := Nat.mul_le_mul hm (by omega)
+  have hL2 := step 11 hG1
+  refine ⟨?_, by omega, ha⟩
+  unfold GJ
+  calc 2 ^ 13 ≤ 2 * 4911 := by norm_num
+    _ ≤ m * (Nat.log 2 b + 5) := Nat.mul_le_mul hm (by omega)
+
+/-- the exact ratio of a shifted multinomial probability to the central one -/
+theorem mult_ratio' {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (v : ℕ → ℕ)
+    (hv : ∑ c ∈ range m, v c = E) (hE : m * E ≤ b) :
+    (Nat.multinomial (range m) (fun c => b / m - v c) : ℝ) / (m : ℝ) ^ (b - E)
+        * (b.descFactorial E : ℝ)
+      = Mcen b m * ((m : ℝ) ^ E * ∏ c ∈ range m, ((b / m).descFactorial (v c) : ℝ)) := by
+  obtain ⟨B, rfl⟩ := hmb
+  have hdiv : m * B / m = B := Nat.mul_div_cancel_left B (by omega)
+  unfold Mcen
+  rw [hdiv]
+  have hEB : E ≤ B := Nat.le_of_mul_le_mul_left hE (by omega)
+  have hvc : ∀ c ∈ range m, v c ≤ B := fun c hc =>
+    (hv ▸ Finset.single_le_sum (f := v) (fun i _ => Nat.zero_le _) hc).trans hEB
+  have hEb : E ≤ m * B := le_trans (Nat.le_mul_of_pos_left E (by omega)) hE
+  -- the sum of the shifted vector
+  have hsum : ∑ c ∈ range m, (B - v c) = m * B - E := by
+    have h1 : ∑ c ∈ range m, (B - v c) + ∑ c ∈ range m, v c = m * B := by
+      rw [← Finset.sum_add_distrib]
+      rw [Finset.sum_congr rfl (fun c hc => Nat.sub_add_cancel (hvc c hc))]
+      simp
+    omega
+  -- the three factorial identities
+  have h1 := Nat.multinomial_spec (range m) (fun c => B - v c)
+  rw [hsum] at h1
+  have h2 : (∏ c ∈ range m, (B - v c).factorial) * ∏ c ∈ range m, B.descFactorial (v c)
+      = B.factorial ^ m := by
+    rw [← Finset.prod_mul_distrib,
+      Finset.prod_congr rfl (fun c hc => Nat.factorial_mul_descFactorial (hvc c hc))]
+    simp
+  have h3 := Nat.factorial_mul_descFactorial hEb
+  have hpow : (m : ℝ) ^ (m * B) = (m : ℝ) ^ (m * B - E) * (m : ℝ) ^ E := by
+    rw [← pow_add, Nat.sub_add_cancel hEb]
+  have h1R : ((∏ c ∈ range m, (B - v c).factorial : ℕ) : ℝ)
+      * (Nat.multinomial (range m) (fun c => B - v c) : ℝ) = ((m * B - E).factorial : ℝ) := by
+    exact_mod_cast h1
+  have h2R : ((∏ c ∈ range m, (B - v c).factorial : ℕ) : ℝ)
+      * ∏ c ∈ range m, ((B.descFactorial (v c) : ℕ) : ℝ) = (B.factorial : ℝ) ^ m := by
+    exact_mod_cast h2
+  have h3R : ((m * B - E).factorial : ℝ) * ((m * B).descFactorial E : ℝ)
+      = ((m * B).factorial : ℝ) := by exact_mod_cast h3
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+  have hF0 : (0 : ℝ) < ((∏ c ∈ range m, (B - v c).factorial : ℕ) : ℝ) := by
+    exact_mod_cast Finset.prod_pos fun c _ => Nat.factorial_pos _
+  have hBf : (0 : ℝ) < (B.factorial : ℝ) ^ m := by
+    exact pow_pos (by exact_mod_cast Nat.factorial_pos B) m
+  rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_eq_div_iff (by positivity) (by positivity)]
+  rw [← h3R, ← h1R, ← h2R, hpow]
+  ring
+
+/-- the edge shift: a multinomial point probability `E` digits short of the centre -/
+theorem mult_shift' {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (hb : 0 < b) (v : ℕ → ℕ)
+    (hv : ∑ c ∈ range m, v c = E) (hE : m * E ≤ b) :
+    Mcen b m * (1 - ((m * E ^ 2 : ℕ) : ℝ) / b)
+        ≤ (Nat.multinomial (range m) (fun c => b / m - v c) : ℝ) / (m : ℝ) ^ (b - E) ∧
+      (Nat.multinomial (range m) (fun c => b / m - v c) : ℝ) / (m : ℝ) ^ (b - E)
+        * (1 - ((E ^ 2 : ℕ) : ℝ) / b) ≤ Mcen b m := by
+  have hratio := mult_ratio' hm hmb v hv hE
+  have hP0 : 0 < Mcen b m := Mcen_pos hm
+  obtain ⟨B, rfl⟩ := hmb
+  have hdiv : m * B / m = B := Nat.mul_div_cancel_left B (by omega)
+  rw [hdiv] at hratio ⊢
+  have hEB : E ≤ B := Nat.le_of_mul_le_mul_left hE (by omega)
+  have hvc : ∀ c ∈ range m, v c ≤ E := fun c hc =>
+    hv ▸ Finset.single_le_sum (f := v) (fun i _ => Nat.zero_le _) hc
+  have hEb : E ≤ m * B := le_trans (Nat.le_mul_of_pos_left E (by omega)) hE
+  -- natural-number bounds for the product of falling factorials
+  have hlow : (B - E) ^ E ≤ ∏ c ∈ range m, B.descFactorial (v c) := by
+    calc (B - E) ^ E = ∏ c ∈ range m, (B - E) ^ v c := by
+          rw [Finset.prod_pow_eq_pow_sum, hv]
+      _ ≤ ∏ c ∈ range m, B.descFactorial (v c) := Finset.prod_le_prod fun c hc =>
+          (Nat.pow_le_pow_left (by have := hvc c hc; omega) _).trans
+            (Nat.pow_sub_le_descFactorial B (v c))
+  have hupp : ∏ c ∈ range m, B.descFactorial (v c) ≤ B ^ E := by
+    calc ∏ c ∈ range m, B.descFactorial (v c) ≤ ∏ c ∈ range m, B ^ v c :=
+          Finset.prod_le_prod fun c _ => Nat.descFactorial_le_pow B (v c)
+      _ = B ^ E := by rw [Finset.prod_pow_eq_pow_sum, hv]
+  have hd1 : (m * B).descFactorial E ≤ (m * B) ^ E := Nat.descFactorial_le_pow _ _
+  have hd2 : (m * B - E) ^ E ≤ (m * B).descFactorial E :=
+    (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_sub_le_descFactorial _ _)
+  -- the same in ℝ
+  set Py : ℝ := (Nat.multinomial (range m) (fun c => B - v c) : ℝ) / (m : ℝ) ^ (m * B - E)
+    with hPy
+  set P : ℝ := Mcen (m * B) m with hP
+  set Dd : ℝ := ∏ c ∈ range m, ((B.descFactorial (v c) : ℕ) : ℝ) with hDd
+  set dE : ℝ := ((m * B).descFactorial E : ℝ) with hdE
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+  have hPy0 : 0 ≤ Py := by rw [hPy]; positivity
+  have hbb : (0 : ℝ) < ((m * B : ℕ) : ℝ) := by exact_mod_cast hb
+  set bb : ℝ := ((m * B : ℕ) : ℝ) with hbbdef
+  have hlowR : ((B : ℝ) - E) ^ E ≤ Dd := by
+    have : (((B - E) ^ E : ℕ) : ℝ) ≤ ((∏ c ∈ range m, B.descFactorial (v c) : ℕ) : ℝ) := by
+      exact_mod_cast hlow
+    rw [hDd]; push_cast [Nat.cast_sub hEB] at this ⊢; exact this
+  have huppR : Dd ≤ (B : ℝ) ^ E := by
+    have : ((∏ c ∈ range m, B.descFactorial (v c) : ℕ) : ℝ) ≤ ((B ^ E : ℕ) : ℝ) := by
+      exact_mod_cast hupp
+    rw [hDd]; push_cast at this ⊢; exact this
+  have hd1R : dE ≤ bb ^ E := by rw [hdE, hbbdef]; exact_mod_cast hd1
+  have hd2R : (bb - E) ^ E ≤ dE := by
+    have : (((m * B - E) ^ E : ℕ) : ℝ) ≤ (((m * B).descFactorial E : ℕ) : ℝ) := by
+      exact_mod_cast hd2
+    rw [hdE, hbbdef]; push_cast [Nat.cast_sub hEb] at this ⊢; exact this
+  have hbbm : bb = (m : ℝ) * B := by rw [hbbdef]; push_cast; ring
+  have hEbb : (E : ℝ) ≤ bb := by rw [hbbdef]; exact_mod_cast hEb
+  have hmEbb : (m : ℝ) * E ≤ bb := by rw [hbbdef]; exact_mod_cast hE
+  have hEBR : (E : ℝ) ≤ B := by exact_mod_cast hEB
+  have hbE : (0 : ℝ) < bb ^ E := pow_pos hbb E
+  constructor
+  · -- lower bound
+    have hbern := one_add_mul_le_pow (a := -((m : ℝ) * E / bb))
+      (by rw [neg_le_neg_iff, div_le_iff₀ hbb]; linarith) E
+    have h1 : (bb - m * E) ^ E ≤ (m : ℝ) ^ E * Dd := by
+      calc (bb - m * E) ^ E = (m : ℝ) ^ E * ((B : ℝ) - E) ^ E := by
+            rw [← mul_pow, hbbm]; ring
+        _ ≤ (m : ℝ) ^ E * Dd := mul_le_mul_of_nonneg_left hlowR (by positivity)
+    have h2 : P * (bb - m * E) ^ E ≤ Py * bb ^ E := by
+      calc P * (bb - m * E) ^ E ≤ P * ((m : ℝ) ^ E * Dd) :=
+            mul_le_mul_of_nonneg_left h1 hP0.le
+        _ = Py * dE := hratio.symm
+        _ ≤ Py * bb ^ E := mul_le_mul_of_nonneg_left hd1R hPy0
+    have h3 : (bb - m * E) ^ E = (1 + -((m : ℝ) * E / bb)) ^ E * bb ^ E := by
+      rw [← mul_pow]; congr 1; field_simp; ring
+    have h4 : P * (1 + -((m : ℝ) * E / bb)) ^ E ≤ Py := by
+      rw [h3, ← mul_assoc] at h2
+      exact le_of_mul_le_mul_right h2 hbE
+    have h5 : (1 : ℝ) - ((m * E ^ 2 : ℕ) : ℝ) / bb = 1 + (E : ℝ) * -((m : ℝ) * E / bb) := by
+      push_cast; field_simp; ring
+    rw [h5]
+    exact (mul_le_mul_of_nonneg_left hbern hP0.le).trans h4
+  · -- upper bound
+    have hbern := one_add_mul_le_pow (a := -((E : ℝ) / bb))
+      (by rw [neg_le_neg_iff, div_le_iff₀ hbb]; linarith) E
+    have h1 : (m : ℝ) ^ E * Dd ≤ bb ^ E := by
+      calc (m : ℝ) ^ E * Dd ≤ (m : ℝ) ^ E * (B : ℝ) ^ E :=
+            mul_le_mul_of_nonneg_left huppR (by positivity)
+        _ = bb ^ E := by rw [← mul_pow, hbbm]
+    have h2 : Py * (bb - E) ^ E ≤ P * bb ^ E := by
+      calc Py * (bb - E) ^ E ≤ Py * dE := mul_le_mul_of_nonneg_left hd2R hPy0
+        _ = P * ((m : ℝ) ^ E * Dd) := hratio
+        _ ≤ P * bb ^ E := mul_le_mul_of_nonneg_left h1 hP0.le
+    have h3 : (bb - E) ^ E = (1 + -((E : ℝ) / bb)) ^ E * bb ^ E := by
+      rw [← mul_pow]; congr 1; field_simp; ring
+    have h4 : Py * (1 + -((E : ℝ) / bb)) ^ E ≤ P := by
+      rw [h3, ← mul_assoc] at h2
+      exact le_of_mul_le_mul_right h2 hbE
+    have h5 : (1 : ℝ) - ((E ^ 2 : ℕ) : ℝ) / bb = 1 + (E : ℝ) * -((E : ℝ) / bb) := by
+      push_cast; field_simp; ring
+    rw [h5]
+    exact (mul_le_mul_of_nonneg_left hbern hPy0).trans h4
+```
+
+`ScratchL/Proofs4.lean` (module `Loc`; `Multi`: the centre; `MainJ`: `final_arithJ`):
+
+```lean
+private theorem ee_zero₀ : ee 0 = 1 := by simpa using ee_intCast 0
+
+theorem lf_zero' (b : ℕ) (f : ℕ → ℂ) : lf b f 0 = lmean b f := by
+  have key : ∀ a ∈ range b, f a * ee (-(a : ℝ) * 0) = f a := by
+    intro a _; rw [mul_zero, ee_zero₀, mul_one]
+  unfold lf lmean
+  rw [Finset.sum_congr rfl key]
+
+theorem lf_add_int' (b : ℕ) (f : ℕ → ℂ) (t : ℝ) (z : ℤ) : lf b f (t + z) = lf b f t := by
+  unfold lf
+  have key : ∀ a ∈ range b, f a * ee (-(a : ℝ) * (t + z)) = f a * ee (-(a : ℝ) * t) := by
+    intro a _
+    rw [show -(a : ℝ) * (t + z) = -(a : ℝ) * t + ((-(a : ℤ) * z : ℤ) : ℝ) by push_cast; ring,
+      ee_add, ee_intCast, mul_one]
+  rw [Finset.sum_congr rfl key]
+
+theorem norm_lf_le_one' {b : ℕ} (hb : 0 < b) {f : ℕ → ℂ} (hf : ∀ a, ‖f a‖ ≤ 1) (t : ℝ) :
+    ‖lf b f t‖ ≤ 1 := by
+  unfold lf
+  have hb' : (0 : ℝ) < b := by exact_mod_cast hb
+  rw [norm_mul, norm_inv, Complex.norm_natCast, inv_mul_le_iff₀ hb', mul_one]
+  refine (norm_sum_le _ _).trans ?_
+  calc ∑ a ∈ range b, ‖f a * ee (-(a : ℝ) * t)‖ ≤ ∑ _a ∈ range b, (1 : ℝ) :=
+        Finset.sum_le_sum fun a _ => by rw [norm_mul, norm_ee, mul_one]; exact hf a
+    _ = b := by simp
+
+theorem norm_lmean_le_one' {b : ℕ} (hb : 0 < b) {f : ℕ → ℂ} (hf : ∀ a, ‖f a‖ ≤ 1) :
+    ‖lmean b f‖ ≤ 1 := by
+  unfold lmean
+  have hb' : (0 : ℝ) < b := by exact_mod_cast hb
+  rw [norm_mul, norm_inv, Complex.norm_natCast, inv_mul_le_iff₀ hb', mul_one]
+  refine (norm_sum_le _ _).trans ?_
+  calc ∑ a ∈ range b, ‖f a‖ ≤ ∑ _a ∈ range b, (1 : ℝ) := Finset.sum_le_sum fun a _ => hf a
+    _ = b := by simp
+
+theorem norm_lmean_phi_le_one' {b : ℕ} (hb : 0 < b) {f : ℕ → ℂ} (hf : ∀ a, ‖f a‖ ≤ 1) (t : ℝ) :
+    ‖lmean b f * phi b t‖ ≤ 1 := by
+  rw [norm_mul]
+  exact (mul_le_mul (norm_lmean_le_one' hb hf) (norm_phi_le_one hb t) (norm_nonneg _)
+    zero_le_one).trans (by norm_num)
+
+theorem norm_lf_sub_lmean_le' {b : ℕ} (hb : 0 < b) {f : ℕ → ℂ} (hf : ∀ a, ‖f a‖ ≤ 1) (t : ℝ) :
+    ‖lf b f t - lmean b f‖ ≤ 2 * Real.pi * b * |t| := by
+  have hb' : (0 : ℝ) < b := by exact_mod_cast hb
+  have e : lf b f t - lmean b f
+      = (b : ℂ)⁻¹ * ∑ a ∈ range b, f a * (ee (-(a : ℝ) * t) - ee 0) := by
+    have key : ∀ a ∈ range b, f a * (ee (-(a : ℝ) * t) - ee 0)
+        = f a * ee (-(a : ℝ) * t) - f a := by
+      intro a _; rw [ee_zero₀]; ring
+    unfold lf lmean
+    rw [Finset.sum_congr rfl key, Finset.sum_sub_distrib, mul_sub]
+  rw [e, norm_mul, norm_inv, Complex.norm_natCast, inv_mul_le_iff₀ hb']
+  refine (norm_sum_le _ _).trans ?_
+  have hpi := Real.pi_pos
+  calc ∑ a ∈ range b, ‖f a * (ee (-(a : ℝ) * t) - ee 0)‖
+      ≤ ∑ _a ∈ range b, 2 * Real.pi * b * |t| := by
+        refine Finset.sum_le_sum fun a ha => ?_
+        have ha' : (a : ℝ) ≤ b := by exact_mod_cast (Finset.mem_range.1 ha).le
+        rw [norm_mul]
+        have h1 := norm_ee_sub_le (-(a : ℝ) * t) 0
+        rw [sub_zero, abs_mul, abs_neg, Nat.abs_cast] at h1
+        have h2 : (a : ℝ) * |t| ≤ b * |t| := mul_le_mul_of_nonneg_right ha' (abs_nonneg t)
+        calc ‖f a‖ * ‖ee (-(a : ℝ) * t) - ee 0‖ ≤ 1 * (2 * Real.pi * ((a : ℝ) * |t|)) :=
+              mul_le_mul (hf a) h1 (norm_nonneg _) zero_le_one
+          _ ≤ 2 * Real.pi * b * |t| := by nlinarith
+    _ = b * (2 * Real.pi * b * |t|) := by simp
+
+/-- Lemma 3.3′ for any `f` -/
+theorem norm_lf_sub_le' {b : ℕ} (hb : 0 < b) {f : ℕ → ℂ} (hf : ∀ a, ‖f a‖ ≤ 1) (t : ℝ) :
+    ‖lf b f t - lmean b f * phi b t‖ ≤ 3 * Real.pi * b * |t| := by
+  have e : lf b f t - lmean b f * phi b t
+      = (lf b f t - lmean b f) - lmean b f * (phi b t - phi b 0) := by
+    rw [phi_zero hb]; ring
+  rw [e]
+  refine (norm_sub_le _ _).trans ?_
+  have h1 := norm_lf_sub_lmean_le' hb hf t
+  have h2 : ‖lmean b f * (phi b t - phi b 0)‖ ≤ Real.pi * b * |t| := by
+    rw [norm_mul]
+    have h3 := norm_phi_sub_le b t 0
+    rw [sub_zero] at h3
+    calc ‖lmean b f‖ * ‖phi b t - phi b 0‖ ≤ 1 * (Real.pi * b * |t|) :=
+          mul_le_mul (norm_lmean_le_one' hb hf) h3 (norm_nonneg _) zero_le_one
+      _ = _ := one_mul _
+  linarith
+
+/-! ## `Multi`, the rest -/
+
+theorem Mcen_pos' {b m : ℕ} (hm : 1 ≤ m) : 0 < Mcen b m := by
+  unfold Mcen
+  have h1 : (0 : ℝ) < (b.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos b
+  have h2 : (0 : ℝ) < ((b / m).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
+  have h3 : (0 : ℝ) < (m : ℝ) := by exact_mod_cast (by omega : 0 < m)
+  positivity
+
+theorem Mcen_sq_lower' {b m : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (hb : 0 < b) :
+    ((m.factorial : ℝ) / (m : ℝ) ^ m) ^ 2 / (((b / m : ℕ) : ℝ)) ^ (m - 1) ≤ Mcen b m ^ 2 := by
+  obtain ⟨B, rfl⟩ := hmb
+  have hdiv : m * B / m = B := Nat.mul_div_cancel_left B (by omega)
+  have hB : 1 ≤ B := by
+    rcases Nat.eq_zero_or_pos B with h | h
+    · subst h; simp at hb
+    · exact h
+  unfold Mcen
+  rw [hdiv]
+  have key := central_mult_sq' m B hm hB
+  have keyR : ((m.factorial : ℝ)) ^ 2 * (B.factorial : ℝ) ^ (2 * m) * (m : ℝ) ^ (2 * (m * B))
+      ≤ ((m * B).factorial : ℝ) ^ 2 * (B : ℝ) ^ (m - 1) * (m : ℝ) ^ (2 * m) := by
+    exact_mod_cast key
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+  have hB0 : (0 : ℝ) < B := by exact_mod_cast hB
+  have hBf : (0 : ℝ) < (B.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos B
+  have e1 : ((B.factorial : ℝ) ^ m * (m : ℝ) ^ (m * B)) ^ 2
+      = (B.factorial : ℝ) ^ (2 * m) * (m : ℝ) ^ (2 * (m * B)) := by
+    rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm m 2, mul_comm (m * B) 2]
+  have e2 : ((m : ℝ) ^ m) ^ 2 = (m : ℝ) ^ (2 * m) := by rw [← pow_mul, mul_comm]
+  rw [div_pow, div_pow, div_div, div_le_div_iff₀ (by positivity) (by positivity), e1, e2]
+  calc (m.factorial : ℝ) ^ 2 * ((B.factorial : ℝ) ^ (2 * m) * (m : ℝ) ^ (2 * (m * B)))
+      = (m.factorial : ℝ) ^ 2 * (B.factorial : ℝ) ^ (2 * m) * (m : ℝ) ^ (2 * (m * B)) := by ring
+    _ ≤ ((m * B).factorial : ℝ) ^ 2 * (B : ℝ) ^ (m - 1) * (m : ℝ) ^ (2 * m) := keyR
+    _ = ((m * B).factorial : ℝ) ^ 2 * ((m : ℝ) ^ (2 * m) * (B : ℝ) ^ (m - 1)) := by ring
+
+theorem Mcen_lower' {b m : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (hb : 0 < b) :
+    (m.factorial : ℝ) / (m : ℝ) ^ m / Real.sqrt ((b : ℝ) ^ (m - 1)) ≤ Mcen b m := by
+  have h := Mcen_sq_lower' hm hmb hb
+  have hP := (Mcen_pos' (b := b) hm).le
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+  have hbR : (0 : ℝ) < b := by exact_mod_cast hb
+  have hBb : (((b / m : ℕ)) : ℝ) ≤ b := by exact_mod_cast Nat.div_le_self b m
+  have hB0 : (0 : ℝ) < ((b / m : ℕ) : ℝ) := by
+    exact_mod_cast Nat.div_pos (Nat.le_of_dvd hb hmb) (by omega)
+  have hs : 0 < Real.sqrt ((b : ℝ) ^ (m - 1)) := Real.sqrt_pos.2 (by positivity)
+  have h2 : ((m.factorial : ℝ) / (m : ℝ) ^ m / Real.sqrt ((b : ℝ) ^ (m - 1))) ^ 2
+      ≤ Mcen b m ^ 2 := by
+    rw [div_pow _ (Real.sqrt _), Real.sq_sqrt (by positivity)]
+    refine le_trans ?_ h
+    exact div_le_div_of_nonneg_left (by positivity) (by positivity)
+      (pow_le_pow_left₀ hB0.le hBb _)
+  exact (pow_le_pow_iff_left₀ (by positivity) hP two_ne_zero).1 h2
+
+theorem Mcen_ge_pow' {b m : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (hb : m ^ 2 ≤ b) :
+    1 / (b : ℝ) ^ m ≤ Mcen b m := by
+  have hb0 : 0 < b := lt_of_lt_of_le (by positivity) hb
+  have h := Mcen_sq_lower' hm hmb hb0
+  have hP := (Mcen_pos' (b := b) hm).le
+  have hbR : (0 : ℝ) < b := by exact_mod_cast hb0
+  have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast hb0
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+  have hBb : (((b / m : ℕ)) : ℝ) ≤ b := by exact_mod_cast Nat.div_le_self b m
+  have hB0 : (0 : ℝ) < ((b / m : ℕ) : ℝ) := by
+    exact_mod_cast Nat.div_pos (Nat.le_of_dvd hb0 hmb) (by omega)
+  have hf : (1 : ℝ) ≤ (m.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos m
+  have hmb2 : (m : ℝ) ^ 2 ≤ b := by exact_mod_cast hb
+  have h2 : (1 / (b : ℝ) ^ m) ^ 2 ≤ Mcen b m ^ 2 := by
+    refine le_trans ?_ h
+    rw [div_pow, div_pow, div_div, one_pow, div_le_div_iff₀ (by positivity) (by positivity)]
+    have e1 : ((m : ℝ) ^ m) ^ 2 = ((m : ℝ) ^ 2) ^ m := by rw [← pow_mul, ← pow_mul, mul_comm]
+    have h3 : ((m : ℝ) ^ m) ^ 2 ≤ (b : ℝ) ^ m := by
+      rw [e1]; exact pow_le_pow_left₀ (by positivity) hmb2 m
+    have h4 : (((b / m : ℕ)) : ℝ) ^ (m - 1) ≤ (b : ℝ) ^ m :=
+      (pow_le_pow_left₀ hB0.le hBb _).trans (pow_le_pow_right₀ hb1 (by omega))
+    have h5 : (1 : ℝ) ≤ (m.factorial : ℝ) ^ 2 := by nlinarith
+    calc 1 * (((m : ℝ) ^ m) ^ 2 * (((b / m : ℕ)) : ℝ) ^ (m - 1))
+        ≤ 1 * ((b : ℝ) ^ m * (b : ℝ) ^ m) := by gcongr
+      _ = 1 * ((b : ℝ) ^ m) ^ 2 := by ring
+      _ ≤ (m.factorial : ℝ) ^ 2 * ((b : ℝ) ^ m) ^ 2 := by gcongr
+  exact (pow_le_pow_iff_left₀ (by positivity) hP two_ne_zero).1 h2
+
+/-! ## `MainJ`: the last step in real numbers -/
+
+theorem final_arithJ' {A C q M b P κ : ℝ} {m : ℕ} (hb : 2 ≤ b) (hA0 : 0 ≤ A) (hP0 : 0 ≤ P)
+    (hκ : 2 / b ≤ κ) (hκ1 : κ ≤ 1)
+    (hinv : |C - q| ≤ M * (1 / b ^ (m + 2))) (hA : M ≤ 2 * b * A)
+    (hq1 : A * P * (1 - κ) ≤ q) (hq2 : q * (1 - κ / 2) ≤ A * P) (hP : 1 / b ^ m ≤ P) :
+    |C - A * P| ≤ 2 * κ * (A * P) := by
+  have hb0 : (0 : ℝ) < b := by linarith
+  have hκ0 : 0 ≤ κ := le_trans (by positivity) hκ
+  have hAP : 0 ≤ A * P := mul_nonneg hA0 hP0
+  have hpow : M * (1 / b ^ (m + 2)) ≤ κ * (A * P) := by
+    have h1 : M * (1 / b ^ (m + 2)) ≤ 2 * b * A * (1 / b ^ (m + 2)) :=
+      mul_le_mul_of_nonneg_right hA (by positivity)
+    have h2 : 2 * b * A * (1 / b ^ (m + 2)) = (2 / b) * (A * (1 / b ^ m)) := by
+      rw [pow_add]; field_simp
+    have h3 : (2 / b) * (A * (1 / b ^ m)) ≤ κ * (A * P) :=
+      mul_le_mul hκ (mul_le_mul_of_nonneg_left hP hA0) (by positivity) hκ0
+    linarith
+  have hC := abs_le.1 hinv
+  have hq3 : q ≤ A * P * (1 + κ) := by
+    have h4 : 0 < 1 - κ / 2 := by linarith
+    have h5 : A * P ≤ A * P * (1 + κ) * (1 - κ / 2) := by
+      have e : A * P * (1 + κ) * (1 - κ / 2) - A * P = A * P * (κ * (1 - κ) / 2) := by ring
+      have h6 : 0 ≤ A * P * (κ * (1 - κ) / 2) :=
+        mul_nonneg hAP (by have : 0 ≤ κ * (1 - κ) := mul_nonneg hκ0 (by linarith); linarith)
+      linarith
+    exact le_of_mul_le_mul_right (hq2.trans h5) h4
+  have e1 : A * P * (1 - κ) = A * P - κ * (A * P) := by ring
+  have e2 : A * P * (1 + κ) = A * P + κ * (A * P) := by ring
+  rw [e1] at hq1
+  rw [e2] at hq3
+  rw [abs_le]
+  constructor <;> linarith
+```
+
+`ScratchL/Proofs5.lean` (`CountJ`: the code and the multinomial theorem; `Blocks`: `lmean_bfun`):
+
+```lean
+private theorem ee_zero₁ : ee 0 = 1 := by simpa using ee_intCast 0
+
+theorem ee_pow_nat'' (x : ℝ) (k : ℕ) : ee x ^ k = ee ((k : ℝ) * x) := by
+  induction k with
+  | zero => simp [ee]
+  | succ k ih => rw [pow_succ, ih, ← ee_add]; congr 1; push_cast; ring
+
+theorem blk_lt' {b m d : ℕ} (hmb : m ∣ b) (hd : d < b) : blk b m d < m := by
+  obtain ⟨B, rfl⟩ := hmb
+  unfold blk
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · simp at hd
+  have hB : 0 < B := by
+    rcases Nat.eq_zero_or_pos B with rfl | h
+    · simp at hd
+    · exact h
+  rw [Nat.mul_div_cancel_left B hm, Nat.div_lt_iff_lt_mul hB]
+  exact hd
+
+theorem code_succ (n m : ℕ) (x : ℕ → ℕ) : code n (m + 1) x = code n m x + x m * n ^ m := by
+  unfold code; rw [Finset.sum_range_succ]
+
+theorem code_lt' {n m : ℕ} {x : ℕ → ℕ} (hx : ∀ c < m, x c < n) : code n m x < n ^ m := by
+  induction m with
+  | zero => simp [code]
+  | succ m ih =>
+    have h1 := ih (fun c hc => hx c (by omega))
+    have h2 : x m + 1 ≤ n := hx m (by omega)
+    rw [code_succ]
+    calc code n m x + x m * n ^ m < n ^ m + x m * n ^ m := by omega
+      _ = (x m + 1) * n ^ m := by ring
+      _ ≤ n * n ^ m := Nat.mul_le_mul_right _ h2
+      _ = n ^ (m + 1) := by ring
+
+theorem code_inj' {n m : ℕ} {x y : ℕ → ℕ} (hx : ∀ c < m, x c < n) (hy : ∀ c < m, y c < n)
+    (h : code n m x = code n m y) : ∀ c < m, x c = y c := by
+  induction m with
+  | zero => intro c hc; omega
+  | succ m ih =>
+    have hxl := code_lt' (n := n) (m := m) (x := x) (fun c hc => hx c (by omega))
+    have hyl := code_lt' (n := n) (m := m) (x := y) (fun c hc => hy c (by omega))
+    rw [code_succ, code_succ] at h
+    have hnm : 0 < n ^ m := by
+      have := hx m (by omega)
+      exact pow_pos (by omega) m
+    have hq : x m = y m := by
+      have e1 : (code n m x + x m * n ^ m) / n ^ m = x m := by
+        rw [Nat.add_mul_div_right _ _ hnm, Nat.div_eq_of_lt hxl, zero_add]
+      have e2 : (code n m y + y m * n ^ m) / n ^ m = y m := by
+        rw [Nat.add_mul_div_right _ _ hnm, Nat.div_eq_of_lt hyl, zero_add]
+      rw [← e1, ← e2, h]
+    have hlow : code n m x = code n m y := by rw [hq] at h; omega
+    intro c hc
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hc with hc' | rfl
+    · exact ih (fun c hc => hx c (by omega)) (fun c hc => hy c (by omega)) hlow c hc'
+    · exact hq
+
+theorem code_add' (n m : ℕ) (x y : ℕ → ℕ) :
+    code n m (fun c => x c + y c) = code n m x + code n m y := by
+  unfold code
+  rw [← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun c _ => by ring
+
+theorem pdig_bfun_vchar' {b m : ℕ} (hmb : m ∣ b) (hb : 0 < b) (n k : ℕ) (s : Finset ℕ) (N : ℕ) :
+    ∏ i ∈ s, bfun b m (vchar n m k) (digit b i N)
+      = ee ((k : ℝ) * (code n m
+          (fun c => ∑ i ∈ s, if blk b m (digit b i N) = c then 1 else 0) : ℕ) / (n : ℝ) ^ m) := by
+  have hcode : code n m (fun c => ∑ i ∈ s, if blk b m (digit b i N) = c then 1 else 0)
+      = ∑ i ∈ s, n ^ blk b m (digit b i N) := by
+    unfold code
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hlt : blk b m (digit b i N) ∈ range m :=
+      Finset.mem_range.2 (blk_lt' hmb (digit_lt i N hb))
+    simp_rw [ite_mul, one_mul, zero_mul]
+    rw [Finset.sum_ite_eq (range m) (blk b m (digit b i N)) (fun c => n ^ c)]
+    simp only [hlt, ↓reduceIte]
+  rw [hcode]
+  unfold bfun vchar
+  rw [← ee_sum]
+  congr 1
+  push_cast
+  rw [Finset.mul_sum, Finset.sum_div]
+
+theorem lmean_bfun' {b m : ℕ} (hm : 0 < m) (hmb : m ∣ b) (hb : 0 < b) (v : ℕ → ℂ) :
+    lmean b (bfun b m v) = (m : ℂ)⁻¹ * ∑ c ∈ range m, v c := by
+  have hB : 0 < b / m := Nat.div_pos (Nat.le_of_dvd hb hmb) hm
+  have key : ∀ c ∈ range m, v c * ee (-((c * (b / m) : ℕ) : ℝ) * 0) = v c := by
+    intro c _; rw [mul_zero, ee_zero₁, mul_one]
+  rw [← lf_zero', lf_bfun_eq' hm hmb hb, phi_zero hB, one_mul, Finset.sum_congr rfl key]
+
+/-- the multinomial theorem for `lmean ^ N` at the characters `vchar` -/
+theorem lmean_pow_vchar' {b m : ℕ} (hm : 0 < m) (hmb : m ∣ b) (hb : 0 < b) (n k N : ℕ) :
+    lmean b (bfun b m (vchar n m k)) ^ N
+      = ∑ y ∈ (range m).piAntidiag N,
+          (((Nat.multinomial (range m) y : ℝ) / (m : ℝ) ^ N : ℝ) : ℂ)
+            * ee ((k : ℝ) * (code n m y : ℕ) / (n : ℝ) ^ m) := by
+  rw [lmean_bfun' hm hmb hb, mul_pow, Finset.sum_pow_eq_sum_piAntidiag, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun y _ => ?_
+  have hprod : ∏ c ∈ range m, vchar n m k c ^ y c
+      = ee ((k : ℝ) * (code n m y : ℕ) / (n : ℝ) ^ m) := by
+    unfold vchar code
+    simp_rw [ee_pow_nat'']
+    rw [← ee_sum]
+    congr 1
+    push_cast
+    rw [Finset.mul_sum, Finset.sum_div]
+    exact Finset.sum_congr rfl fun c _ => by ring
+  rw [hprod]
+  push_cast
+  rw [inv_pow]
+  ring
 ```
 
 ---

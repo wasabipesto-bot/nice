@@ -88,3 +88,11 @@ OK   S3 D at k=4, d=2 = 1119
    written D(1), d=2: 60
    written D(1), d=3: 228
    written D(1), d=4: 1068
+Traceback (most recent call last):
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/PUSH24/T/check2/c1_thresholds_params.py", line 227, in <module>
+    b = least_int_b(g, k)
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/PUSH24/T/check2/c1_thresholds_params.py", line 216, in least_int_b
+    assert (Dc(b).ln() - x) < Dc("1e-30")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+rc=1

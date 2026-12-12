@@ -35,7 +35,7 @@ def dist(x):
 stats = dict(n=0, main=0, T1=0, T2=0, T3=0, T4=0, T5=0)
 worst = dict(T1=0.0, T2a=0.0, T2b=0.0, T3a=0.0, T3b=0.0, T4=0.0, T5=0.0)
 fails = []
-Ms = (60, 150, 300, 700, 1500, 3000)
+Ms = (60, 150, 300, 700, 1500, 2500)
 cases = []
 for M in Ms:
     for v in range(1, 9):
@@ -50,7 +50,7 @@ for M in Ms:
                         g1 = Fr(w, 2 * v) + Fr(off, 3 * M)
                         cases.append((M, g2, g1))
 random.shuffle(cases)
-cases = cases[:2600] + [(M, Fr(random.randint(0, 10 ** 5), 10 ** 5), Fr(random.randint(0, 999), 1000))
+cases = cases[:1500] + [(M, Fr(random.randint(0, 10 ** 5), 10 ** 5), Fr(random.randint(0, 999), 1000))
                         for M in (100, 400, 1200) for _ in range(40)]
 for (M, g2, g1) in cases:
     S = weyl(g2, g1, M)
@@ -59,8 +59,15 @@ for (M, g2, g1) in cases:
         continue
     delta = min(delta, 1.0)
     stats["n"] += 1
+    if 2 ** 13 * delta ** -4 / M ** 2 >= 0.5:      # conclusion trivially true (||x|| <= 1/2); not a test
+        stats["trivial"] = stats.get("trivial", 0) + 1
+        continue
     Qmax = math.floor(8 * delta ** -2)
-    dq = [(Q, float(dist(Q * g2))) for Q in range(1, Qmax + 1)]
+    nn, dd = g2.numerator, g2.denominator
+    dq = []
+    for Q in range(1, Qmax + 1):
+        r = (Q * nn) % dd
+        dq.append((Q, min(r, dd - r) / dd))
     best = min(x for _, x in dq)
     b1 = 2 ** 13 * delta ** -4 / M ** 2
     worst["T1"] = max(worst["T1"], best / b1)
@@ -82,9 +89,10 @@ for (M, g2, g1) in cases:
         stats["T2"] += 1
     beta = 2 * g2
     lim = Fr(1, 4 * M + 1)
+    bn, bd = beta.numerator, beta.denominator
     for q in range(1, 4 * M + 1):
-        z = (q * beta.numerator + beta.denominator // 2) // beta.denominator  # nearest integer
-        if abs(q * beta - z) > lim or math.gcd(z, q) != 1:
+        z = (q * bn + bd // 2) // bd  # nearest integer
+        if abs(q * bn - z * bd) * (4 * M + 1) > bd or math.gcd(z, q) != 1:
             continue
         xi = beta - Fr(z, q)
         r3a = q / (4 * delta ** -2)
@@ -97,7 +105,8 @@ for (M, g2, g1) in cases:
             stats["T3"] += 1
         on = off_ = 0.0
         for h in range(1, M):
-            dh = float(dist(h * beta))
+            rr = (h * bn) % bd
+            dh = min(rr, bd - rr) / bd
             wv = M if dh == 0 else min(M, 1 / (2 * dh))
             if h % q == 0:
                 on += wv

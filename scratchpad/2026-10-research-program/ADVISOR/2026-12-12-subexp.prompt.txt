@@ -1,0 +1,86 @@
+I would like your help as a research partner on an algorithmic number theory problem that has resisted four rounds of attack. I give the problem, the known method, everything that has been proved or measured to fail (with the reason, so that you can start from the wall rather than from the beginning), and then what I ask for. Please go deep on your best one or two ideas rather than listing many.
+
+=== 1. The problem ===
+
+Fix a base b >= 2. For a positive integer m let len(m) be its number of base-b digits. Call n "nice" in base b if len(n^2) + len(n^3) = b and the b digits of n^2 and n^3 together are exactly 0, 1, ..., b-1, each once. Example: 69 in base 10 (69^2 = 4761, 69^3 = 328509). No other nice number is known; every base up to about 60 has been searched exhaustively.
+
+The candidates of base b form one interval I_b (the n with len(n^2) + len(n^3) = b; empty when b = 1 mod 5). n has L ~ b/5 digits. Write N_b = |I_b|. Some numbers (log10):
+
+  b    L   log10 N_b   log10 b^(L/2)   log10 of N_b * b!/b^b (expected count under uniform digits)
+  20   4   4.9         2.6             -2.8
+  24   5   6.1         3.5             -3.3
+  33   7   9.5         5.3             -3.7
+  64   13  22.6        11.7            -3.9
+  100  20  39.5        20.0            -2.5
+  140  28  59.8        30.1            +0.4
+  200  40  91.7        46.0            +6.4
+
+So a second nice number is expected near b ~ 120-140 and there are millions by b = 200, among 10^55-10^92 candidates. Two necessary conditions are cheap and already used everywhere: the digit sum gives n^2 + n^3 = b(b-1)/2 mod (b-1), and a few residue conditions mod small divisors of b.
+
+The open problem, as posed: list all nice numbers of base b in time b^((1/2 - eps)L), i.e. below the meet-in-the-middle exponent. Two caveats on that statement, which I want you to take into account:
+ (i) The best known methods do NOT reach b^(L/2). Their cost is about N_b * e^(-c b) for a modest c (see section 2). Since any pruning by "these k digits are distinct" is at least b!/b^b ~ sqrt(2 pi b) e^(-b), every method of the known kind costs N_b^(1 - O(1/log b)) asymptotically, and so does the expected output N_b * e^(-b) * sqrt(2 pi b).
+ (ii) Literally, b^((1/2 - eps)L) is below the expected number of nice numbers once b > ~2*10^4, so the statement only makes sense with an output term, or at the bases that matter (60-200).
+So the meaningful targets are: at bases 60-200, a method whose cost is far below the "two-end survivor" count Z defined below (ideally near b^(L/2) or near the output); asymptotically, cost N_b * e^(-c b) with c strictly larger than what any two-end method can reach, or anything that changes the power of b.
+
+=== 2. The known method and its numbers ===
+
+Low end. n^2 mod b^s and n^3 mod b^s depend only on n mod b^s. So a residue y mod b^s fixes the s lowest digits of n^2 and of n^3. The low tree lists the y mod b^s whose 2s low output digits are pairwise distinct (about b^s * P(2s) of them, where P(m) = b!/((b-m)! b^m) is the chance that m uniform digits are distinct).
+
+High end. A prefix: n in [Q b^(L-t), (Q+1) b^(L-t)) fixes about t leading digits of n^2 and about t of n^3 (measured 2t - 1.6 to 2t - 2.6 at b = 62, 64), and never more than about 2t. The high tree lists the prefixes whose certified leading digits are distinct.
+
+Join. Take a low depth s and a high depth t with s + t = L + o (an overlap of o digits of n known to both). Pairs that agree on the overlap and whose certified digit sets are disjoint are completed and checked. Every output digit of a pair is certified by one end or the other, and the remaining 3L - 2o or so output digits are known only when n is complete. Pairing is a bitmask disjointness test (orthogonal vectors on b-bit masks), done 64 pairs per machine word.
+
+At b = 64 (measured on the real search): pair tests 1.7*10^19 per base; surviving pairs (37 certified digits, all distinct) 1.3*10^16 = Z; integers n whose two ends, each read to full depth, certify 52 distinct digits: about 10^9; expected nice numbers 10^-4. Compare N_64 = 10^22.6 and b^(L/2) = 10^11.7. "Two gaps": an output-sensitive pairing would save x1,300; a method that produced the 10^9 directly would save x10^10.
+
+=== 3. What is proved or measured, and why each approach failed ===
+
+[P] = proved or exact computation; [M] = measured.
+
+A. Locality (window lemma) [P, M]. Changing digit i of n changes n^2 only in a window of about L + 2 positions starting at i, and n^3 in about 2L + 2: about 60 % of all output digits, wherever i is. Measured: 37-39 % of output digits unchanged under a random one-digit change at b = 60-200, flat in i. Fixing K digits from one end fixes 2K outputs; two disjoint ends fix 40 %.
+
+B. No hidden structure [M]. Every candidate of bases 10-33 (7*10^9 integers) and samples at b = 40-62: no residue class (1,643 moduli), digit statistic, position feature or trained classifier predicts niceness or any middle output digit (held-out R^2 equal to a shuffled control). Given both ends to any depth short of all of n, the uncertified output digits are uniform and independent to 10^-4 per digit, pairwise (square-cube pairs included) and in an all-orders test; the near-nice tail (number of distinct digits) matches the product formula to 0.977 +- 0.016; the uniform model of joint two-end survival holds to 10-20 % down to probabilities 10^-6. Squares and cubes repeat digits slightly MORE often than uniform digits (+0.2 to +0.4 equal pairs among b, flat in b): no bias in our favour.
+
+C. Prescribe-and-solve [P, M]. Prescribing middle output digits and solving for n (progressions, congruences, any solver at zero cost) pays one call per allowed prescription while each prescribed digit cuts only one digit of candidates; counting identity: it loses to the trees at every node. Exception without use: n divisible by p^j for b = p*q certifies extra digits, but each digit of slicing gives up a factor b of expected count for about e^1.2.
+
+D. Lattices / Coppersmith [M, P]. One reduction call for "x in [0, b^u), a prescribed block of w interior digits of (n0 + x)^d": exact LLL on the linearised lattice needs w ~ 3u for squares and 5-6u for cubes; Coppersmith shifts might bring this to d*u; any method returning all solutions in polynomial time needs w >= u (that many solutions exist). Then the number of prescriptions exceeds the tree's leaves by b^u. Covering many prescriptions per call by a convex set (interval of window values or box in digit coordinates) must stay inside runs of the unused digits, so each constrained digit costs about b*p(1-p) calls (p = fraction of digits already used) against the tree's 2 certified digits per level: ratio (b p^2)^g on a gap of g digits. Exact covers at bases 18-30: 232 of 232 pairs lose to an equally idealised tree, by x1.3-11.
+
+E. Exact cover, SAT, inclusion-exclusion, representations, k-list, dissection [M, P]. Complement conditions computable per side reject nothing; CP-SAT and CDCL solvers are x1-16 worse than the best adaptive digit tree with no trend. Wagner-type k-list, dissection and the representation technique need a group equation f1(x1) + ... + fk(xk) = target on independent parts; the only additive structure is the digit sum mod b - 1, already used as the join's hash key. Ryser form: #nice = sum over digit sets S of (-1)^(b-|S|) #{n : n^2, n^3 use only digits of S}: 2^b exact counts cancelling from 10^22 to 0; localised to a subtree it needs 2^|C| counts, |C| = 27 at b = 64 for a surviving pair. The balance conditions sum omega^(j*digit) = 0 are implied by distinctness of the certified digits and prune nothing earlier.
+
+F. Pairing as orthogonal vectors [M]. On real masks (64 bits, buckets of 10^5 x 10^6) an ideal output-sensitive pairing would gain x8-27 on the pair term; the best order, key or skip test gains x1.14 over a simple chunk skip, ceiling x1.36 with free auxiliary data; 91 % of kept words hold no passing pair and certifying that needs 5-8 digits specific to each high part. Colour coding and polynomial-method OV algorithms do not pay at this dimension and size. A replicated signature join (8-digit signatures, repacked lists per signature) fails because entries in one bucket share only 2-5 digits.
+
+G. A lower bound in a "view" model [P, M]. Every output digit p of n^2 is a function of n mod b^(p+1) (low view) and of n to relative precision b^(p - len) (high view); a set on which it is constant is a union of low-tree nodes and also a union of intervals. In the model where a method examines nodes of the two trees and discards only on a repeat among certified digits, the exact optimum (fractional cover, bases 20-33) is within x1.03-1.11 of the flat join at production weights, and an ideal join that pays only for survivors lands on it. One correction: a joint two-end certificate exists when the low digits contain zeros (base 64, n = 64^5 H + 64^3 x + 19: digit 5 of n^2 is 38H mod 64 for every x); it occurs with probability about 1/(63*64) per pair and position: real and negligible.
+
+H. The two ends together (bilinear structure) [P, M]. Low part y mod b^s, and e = the k digits of the high part just above position s (k <= s). Then exactly
+    n^r mod b^(s+k) = ( y^r mod b^(s+k) + b^s * ( r * e * y^(r-1) mod b^k ) ) mod b^(s+k),   r = 2, 3,
+so every two-ended middle output digit at positions s..s+k-1 is a digit of A_r(y) + r*e*c_r(y) mod b^k, and when 2y is a unit the cube's residue is a unit multiple (3y/2) of the square's. Unit multiples permute residue classes mod every b^i, so any batch test on this structure (sorting by multiples, lazy deepening along the other side's digits, Fourier over one side) is one of the two trees deepened by k levels. Measured on real lists at bases 10-25: best such scheme x1.000 against the best-shaped overlap join; a one-digit interval test loses (x0.14-0.97). Above the x^2 (x^3) zone, digits are affine in the unknown, so a 2-D lattice (three-distance theorem) enumerates them output-sensitively: that is again the tree continued.
+
+I. Carries as a finite machine [P, M]. An exact carry-state DP is the enumeration (two suffixes never share a future: the cross term 2aN). The only information beyond a low-tree node with lowest-nonzero data a0: the next digit of n^2 lies in a coset of gcd(2a0, b) Z_b, of n^3 in a coset of gcd(3a0^2, b) Z_b; one position further the digit domains are full. Kills 1.8 % of surviving pairs at b = 64, nothing at squarefree bases with large factors. Moments of uncertified digits: no finite automaton reading n computes them (already the binary sum-of-digits parity along squares is normal, Drmota-Mauduit-Rivat); given for free they act only as a hash of the complete n.
+
+J. Counting without visiting, Fourier [P, M]. Write the subtree event (n in a residue class and a prefix interval, every uncertified output digit in the complement C of the certified set) exactly in additive characters mod N2 = b^len(n^2) and N3 = b^len(n^3); the transform factorises digit by digit, so coefficients are free and the cost is in S(A, B) = sum over the subtree of e(A n^2/N2 + B n^3/N3). Theorem: for any function G not identically zero on Z/N2 x Z/N3 and non-empty point set P, T = sum |G^(A,B)| |S(A,B)| is at least the count of P under every translate of G, hence >= 1. So NO certificate of the form "computed main term + sum of upper bounds on the moduli of the other terms" can certify an empty subtree, however strong the Weyl / inverse-theorem input (we have an inverse theorem for cubic sums with explicit exponents; it does not help, by this theorem). The frequency families with cheap sums (A divisible by a high power of b; |A| small) reproduce exactly the low tree and the high tree. An exact truncation (largest terms kept, rest bounded by their exact moduli) needs 10^3-10^9 times more frequencies than the subtree has points (bases 12-20). Not excluded by proof: a majorant with small non-subgroup Fourier support (Beurling-Selberg type in several digits), or anything sign-sensitive.
+
+K. Arbitrary lists are hard [P]. For arbitrary lists X, Y of size M, listing pairs with frac(x*y/B) in an interval of length ~M^(-2) encodes point-line incidences (Hopcroft's problem): point (u,v) -> x = [u] + [v]R + R^2, line au+bv+c=0 -> y = [hc] + [hb]R + [ha]R^2 with R = p^3, B = p R^2, p prime > max(3H^2, 2M^2), h random; then floor(xy/R^2) mod p = h(au+bv+c) mod p. So an exponent better than M^(4/3) for a middle-block join of arbitrary lists would beat Hopcroft. Also: counting x < X with frac(alpha x^2 + beta x + gamma) in an interval by convex-hull stepping fails when alpha is of order 1 (every column is a hull vertex); no sublinear method is known. Matousek-type partition trees do not transfer because the reduction mod B makes one query a periodic family of about B^2 strips. No algorithm and no lower bound is known for a sparse test on an interior block of a product of structured lists.
+
+L. Structured families and construction [P]. Sparse n = [x][0^m][y] (n^2 = [x^2][2xy][y^2] exactly, b = 15m) controls 7/15 of the outputs but has too few members to contain a nice number below b ~ 1800. Carry-free n (digit sum argument) forces s^2(s+1) = b(b-1)/2, only (s, b) = (3, 9) up to s = 2*10^6. Rational-type n (near-repdigits) give n^2 linear digit laws but n^3 quadratic ones; the value sets do not match. A local search sees a fresh lottery on 60 % of the digits per move (A).
+
+M. Under test now (gains at most a constant). Splitting each high-tree prefix at the points sqrt(c*b^j) and cbrt(c*b^j) where its first uncertified output digit changes, and dropping the sub-intervals whose new digit repeats a certified one, removes as many pairs as one more level of high-tree depth (x1.2-2.1 at bases 18-22) for one or two root evaluations per prefix. It is a finer interval view, not a new kind of certificate.
+
+N. Two earlier outside consultations established: the joint two-end certificate in G; the replicated signature join in F (closed); the Hopcroft reduction in K; the failure of hull stepping in K; that the literature has neither an algorithm nor a lower bound for an interior-block test of structured lists.
+
+=== 4. The obstruction as I understand it ===
+
+Every output digit that any cheap description of a set of n fixes is fixed by an end of n read to some depth: a residue class mod b^k (low) or an interval (high, possibly cut at root boundaries). Given both ends, the rest behaves as an independent uniform lottery, measured to 10^-4. A pair of ends that share no digit of n fixes 40 % of the outputs; sharing o digits raises that, but each side's list grows by b^(o/2). Therefore any method in which a set of candidates is discarded only after a repeat among digits certified by ends pays at least Z. To go below, a method must do one of:
+ (1) produce a certificate that is neither a residue class nor an interval of n, yet is cheap to enumerate or to decide (an algebraic set crossing both ends? a set defined through n^2 and n^3 jointly?);
+ (2) decide "this subtree (residue class x prefix interval) contains no n whose uncertified outputs fill exactly the complement set C" without listing it, which by J needs a sign-sensitive argument, not moduli bounds;
+ (3) pay less than one unit per surviving pair by a batch mechanism, which by H, F and K must use what the lists are (digit trees with certificates), not just bilinear structure;
+or the problem is hard, and then I would like a reduction that respects the structure of these lists (the Hopcroft reduction uses arbitrary lists).
+
+=== 5. What I ask for ===
+
+In this order of preference:
+ (a) an algorithm (or a precise route to one) listing all nice numbers of base b, or all n surviving a strictly stronger test than the two ends, at cost far below Z: a different power of b, or a larger c in N_b * e^(-c b), or at least a factor growing with b; or
+ (b) a certified exclusion: a way to prove "no nice number in this structured set of candidates" (a subtree, a family of subtrees, an arithmetic family) at a cost below visiting its two-end survivors, with its first lemma stated precisely; or
+ (c) a reduction: an algorithm with exponent below the two-end floor, for THESE structured lists (or for the digit problem itself), would solve a named open problem (3SUM, orthogonal vectors / SETH, Hopcroft, k-clique, a counting problem for squares with restricted digits, ...).
+
+For each idea: (i) say exactly why it is not one of A-M in other words, naming which of the obstructions in section 4 it steps around and how; (ii) give the first lemma precisely; (iii) give a prediction that can be tested by exact computation at bases 10-24 within minutes (every candidate of base <= 25 can be enumerated, N_25 = 5*10^6; the two trees and their exact pair sets are available to about base 33): which computation, which number it predicts, and what outcome would refute the idea. A negative prediction is as useful as a positive one.
+
+Please say plainly what you are unsure of, and do not restate the closed approaches above except to say how you go beyond them. I will test whatever you propose exactly at small bases and report back.

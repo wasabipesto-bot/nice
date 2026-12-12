@@ -1,0 +1,10 @@
+SMALL b=18 shape=(1,3) n=9459 certified-top n dead_direct=2901 in_runs=2901 dead3=2901 | run!=direct: 0 dead3&!direct: 0 dead&nice: 0 dead&no_repeat: 0 | nice=[]
+JOIN b=18 survivors(brute)=28 join_all=28 equal=true | excised join=24 equal_to_brute_minus_dead3=true removed_not_dead_direct=0 | x_slice: surv_i=28 seen_ii=28 word=24 bit=24 removed_not_dead=0 | kept Key=28 Dig1+dead=24 Dig1 plain=28
+SMALL b=18 shape=(1,4) n=9459 certified-top n dead_direct=2901 in_runs=2901 dead3=2901 | run!=direct: 0 dead3&!direct: 0 dead&nice: 0 dead&no_repeat: 0 | nice=[]
+JOIN b=18 survivors(brute)=4 join_all=4 equal=true | excised join=4 equal_to_brute_minus_dead3=true removed_not_dead_direct=0 | x_slice: surv_i=4 seen_ii=4 word=4 bit=4 removed_not_dead=0 | kept Key=4 Dig1+dead=4 Dig1 plain=4
+SMALL b=20 shape=(2,4) n=101055 certified-top n dead_direct=22133 in_runs=22133 dead3=19815 | run!=direct: 0 dead3&!direct: 0 dead&nice: 0 dead&no_repeat: 0 | nice=[]
+JOIN b=20 survivors(brute)=584 join_all=584 equal=true | excised join=454 equal_to_brute_minus_dead3=true removed_not_dead_direct=0 | x_slice: surv_i=584 seen_ii=584 word=545 bit=454 removed_not_dead=0 | kept Key=378 Dig1+dead=349 Dig1 plain=378
+SMALL b=20 shape=(1,4) n=101055 certified-top n dead_direct=29613 in_runs=29613 dead3=29613 | run!=direct: 0 dead3&!direct: 0 dead&nice: 0 dead&no_repeat: 0 | nice=[]
+JOIN b=20 survivors(brute)=156 join_all=156 equal=true | excised join=106 equal_to_brute_minus_dead3=true removed_not_dead_direct=0 | x_slice: surv_i=156 seen_ii=156 word=106 bit=106 removed_not_dead=0 | kept Key=156 Dig1+dead=106 Dig1 plain=156
+SMALL b=22 shape=(2,4) n=422139 certified-top n dead_direct=96065 in_runs=96065 dead3=81136 | run!=direct: 0 dead3&!direct: 0 dead&nice: 0 dead&no_repeat: 0 | nice=[]
+JOIN b=22 survivors(brute)=2642 join_all=2642 equal=true | excised join=2011 equal_to_brute_minus_dead3=true removed_not_dead_direct=0 | x_slice: surv_i=2642 seen_ii=2642 word=2509 bit=2011 removed_not_dead=0 | kept Key=2293 Dig1+dead=2175 Dig1 plain=2293

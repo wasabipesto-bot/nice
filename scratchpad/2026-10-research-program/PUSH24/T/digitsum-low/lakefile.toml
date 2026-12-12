@@ -1,0 +1,25 @@
+name = "digitsumLow"
+defaultTargets = ["WeylLow", "DigitSumLow"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "WeylTop"
+path = "../weyl-top"
+
+[[require]]
+name = "digitsumCrude"
+path = "../digitsum-crude"
+
+[[require]]
+name = "digitsumExact"
+path = "../digitsum-exact"
+
+[[lean_lib]]
+name = "WeylLow"
+
+[[lean_lib]]
+name = "DigitSumLow"

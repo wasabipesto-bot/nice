@@ -1,0 +1,170 @@
+A problem in elementary number theory about digits of squares and cubes of two-run numbers. I would like your
+best one or two ideas worked out in depth, not a survey. Everything below marked "proved" has a written proof;
+"measured" means exact integer computation; "observed" means a pattern without proof.
+
+=====================================================================================================
+1. THE PROBLEM
+=====================================================================================================
+
+Fix a base b ≥ 3 and write m = b − 1. A positive integer n is NICE in base b if the base-b digits of n² together
+with the base-b digits of n³ (no leading zeros) use every one of the b digits 0, 1, ..., m exactly once. So n² and
+n³ have b digits between them. This forces the number of digits of n to be L = ⌈b/5⌉, and no nice number exists when
+b ≡ 1 (mod 5). Necessary congruence (digit sums mod m): n² + n³ ≡ m(m+1)/2 (mod m).
+
+A TWO-RUN ROOT is n whose base-b digits are u ≥ 1 copies of a digit a followed by v ≥ 1 copies of a digit c,
+with a ≠ c, a ≠ 0, u + v = L. Written as a number:
+
+    n = a·(b^u − 1)/m · b^v + c·(b^v − 1)/m,     equivalently     m·n = a·b^L + (c − a)·b^v − c.
+
+CONJECTURE. The only nice two-run root in any base is n = 69 in base 10 (69² = 4761, 69³ = 328509).
+
+Known: (i) repdigits (u or v = 0) are never nice in any base (a separate, completed proof via carry periods and a
+digit-sum equation); (ii) the conjecture holds in EVERY base b ≤ 100,000 (exact computation; a second implementation
+agrees at sample bases, and every candidate reaching the final check was re-checked independently). The goal is a proof for every base, or for every b ≥ B0 with an explicit
+B0 not far above 10^5 so that the computation closes the rest.
+
+=====================================================================================================
+2. WHAT IS PROVED
+=====================================================================================================
+
+2.1 The reduction to the two ends (proved).
+
+LOW END. In the b-adic integers n ≡ −c/m (mod b^v), so the low v digits of n² and of n³ depend on (c, v) only:
+they are the first v digits of the b-adic expansions of c²/m² and of −c³/m³. Equivalently, the carry sequences
+with coefficients c²(k+1) and c³·C(k+2, 2) at position k. Define
+
+    J(c) = the largest v such that these 2v low digits (v of n², v of n³) are pairwise distinct.
+
+A nice root needs v ≤ J(c).
+
+HIGH END. n/b^L = a/m − δ with 0 ≤ δ ≤ b^(−u). For a < m, the first u − 3 base-b digits of (n/b^L)² after the point
+equal those of (a/m)², and the first u − 4 digits of (n/b^L)³ equal those of (a/m)³ (the expansions of (a/m)^p stay
+at distance ≥ 1/m^p from digit boundaries, the perturbation is ≤ (p+1)·b^(−u)). Leading zeros of these expansions are
+dropped (at most 1 for the square, 2 for the cube). Define
+
+    K(a) = the largest u such that these forced leading digits (u − 3 of the square, u − 4 of the cube, minus leading
+           zeros) are pairwise distinct (K = 7 by convention if they already repeat at u = 8; for a = m the two
+           leading digits of n² are both m, so K(m) = 2).
+
+A nice root needs u ≤ K(a). Hence a nice two-run root needs J(c) + K(a) ≥ L. Both J and K are properties of a single
+digit, so "short runs" are not special: whichever run is long dies at its own end unless its digit is slow.
+
+2.2 Closed forms for every digit (proved, and tested on tens of thousands of digits with zero mismatches).
+
+Use b^t ≡ 1 + t·m + C(t,2)·m² and b^(−t) ≡ 1 − t·m + C(t+1,2)·m² (mod m³).
+
+- Low digit k of n² (0 ≤ k < v): ⌊b·{c²(k+1)/m − c²/m²}⌋, plus 1 at k = 0.
+- Low digit k of n³: ⌊b·{c³/m³ − c³(k+1)/m² + c³·C(k+2,2)/m}⌋.
+- Digit j ≥ 1 after the point of (a/m)²: ⌊b·{a²(1 + (j−1)m)/m²}⌋; of (a/m)³: ⌊b·{a³(1 + (j−1)m + C(j−1,2)m²)/m³}⌋.
+- Reading the floor: for a residue r mod m² written r = A·m + B (0 ≤ A, B < m), ⌊b·r/m²⌋ = A + [A + B ≥ m]. For the low
+  square, with c² = q·m + s (0 ≤ s < m): digit k = A_k + [A_k ≥ s], A_k = s(k+1) − q − 1 mod m. So the low square
+  digits are an arithmetic progression mod m with step s = c² mod m, lifted by 1 on the arc [s, m). The high square
+  digits are likewise an AP mod m with step a² mod m, lifted on one arc. The cube digits are the top base-m digit of a
+  residue mod m³ that is quadratic in the position, plus 0 or 1 (a quadratic sequence mod m with leading coefficient
+  c³/2 resp. a³/2, perturbed).
+
+- MIDDLE DIGITS (proved). Expand m²n² = Σ X_i b^(e_i), exponents e ∈ {0, v, 2v, L, L+v, 2L}, and m³n³ = Σ Y_i b^(f_i),
+  f ∈ {0, v, 2v, 3v, L, L+v, L+2v, 2L, 2L+v, 3L}. For a position k at least 4 (square) or 5 (cube) above the largest
+  exponent ≤ k: digit_k = ⌊b·R_k/m^p⌋ with R_k = Σ_{e_i > k} X_i·b^(e_i − k − 1) mod m^p (p = 2, 3), unless R_k = 0.
+  Consequence: n² consists of five segments (between consecutive exponents), each an AP mod m lifted by 1 on one arc;
+  for u ≥ v the steps from the bottom are c², 2ac − c², a², a² − 2ac, −a² (mod m). The cube's ten segments are
+  quadratic sequences mod m with leading coefficients (partial sums of Y_i mod m)/2.
+
+2.3 The extreme family, exactly (proved). Let 4 | m, M = m/4, c = m − 2 (so c² ≡ 4, c³ ≡ −8 mod m).
+For 0 ≤ k ≤ (m − 13)/8:
+  square low digit S_0 = 9, S_k = 4k + 8 (k ≥ 1)    [c²/m² = 9 + Σ_{k≥1} (4k + 8) b^k in Z_b];
+  cube low digit C_k = m − R_k + ε_k, R_k = (4k² + 24k + 26) mod m, ε_k = [R_k ≤ 8k + 20].
+Since R_k ≡ 2 (mod 4), cube digits are ≡ 2 or 3 (mod 4), square digits ≡ 0 (mod 4) (except S_0 ≡ 1): square and cube
+NEVER collide at this end. Cube–cube: R_i = R_j ⇔ M | (i − j)(i + j + 6). So J(m − 2) is the first ε-matched
+solution; for M prime it is m/8 − 2 or (m − 20)/8, i.e. J/L → 0.625. Tested in all 5,980 admissible bases ≤ 30,000.
+HIGH END of a = m − 2: (a/m)² = 1 + Σ_j (4j − 8) b^(−j) (digits m − 3, 0, then 4j − 8 for j ≥ 3); cube digit j is
+m − R'_j + ε'_j, R'_j = (4j² − 24j + 26) mod m, ε'_j ∈ {−1, 0} for 3 ≤ j ≤ (m+12)/8; cube–cube collisions iff
+M | (i − j)(i + j − 6). K(m − 2) = M/2 + 7 (M even) or M/2 + 6.5 (M odd) is measured in all 1,180 bases b < 6,000 with
+4 | m (proved only up to j ≤ (m+12)/8 + 3; the extreme collision is just beyond, where ε' = −2 can occur).
+
+=====================================================================================================
+3. WHAT IS MEASURED
+=====================================================================================================
+
+- max_c J(c): median over bases ≈ 0.9·√(b ln b) (like the first collision of random sequences), but the maximum over
+  bases grows linearly: J/L = 0.625 at the c = m − 2 family; same for K.
+- Max of J(c)/L over c ≠ m − 2 in 10^4 ≤ b ≤ 10^5: 0.625; max of (J(c) + K(a))/L over a ≠ c: 1.253 (b = 11,385).
+- Pairs a ≠ c with J(c) + K(a) ≥ L exist in 1,388 of the 56,001 bases 30,000–100,000 (2.5 %), 105 of 1,600 bases
+  1,000–2,999 (6.6 %). After the digit-sum congruence, 92 words (a, c, u, v) with b > 1,000 remain for an exact check,
+  the last at b = 99,532; all fail niceness.
+- SLOW DIGITS (observed, not proved). Every digit x with J(x) ≥ 0.3·L or K(x) ≥ 0.3·L found in samples above 10^4
+  satisfies q·x³ ≡ τ (mod m) with q ∈ {1, 2} and |τ| small: τ ∈ {±8, ±16, ±24, ±32} with 4 | m, τ ∈ {±9, ±18, ±27, 81}
+  with 3 | m, and 2x³ ≡ ±27. x² need not be small mod m (example b = 10,013, c = 2,554: c³ ≡ −8, c² ≡ −4,908). Above
+  10^4, J ≥ 0.375·L occurs only for τ = ±8, ±9. All 184 digits of the 92 surviving words above b = 1,000 have q ≤ 2,
+  |τ| ≤ 64. Mechanism (proved only for c = m − 2): the cube's quadratic coefficient is τ/(2m) at scale 1/m, so the
+  cube digits are a slow parabola plus an AP; its first self-collision comes from the symmetry k ↔ const − k at
+  i + j ≈ m/g; square and cube are separated by residue classes mod a divisor of gcd(τ, m).
+- The surviving words die in the middle: in each, about a third of all digit values repeat (e.g. 3,033 repeated
+  values at b = 8,985), spread over all pairs of the 15 segments; no single segment pair carries them all.
+- CROSS-END collisions (new, measured today): for each of the 92 surviving words above b = 1,000, the 2v low digits
+  and the forced leading digits share at least 32 values. Splitting by kind (low square vs high square, low square
+  vs high cube, low cube vs high square, low cube vs high cube), each kind alone is 0 in some word: no single kind
+  always fires. Without the digit-sum congruence, all end-passing words in 1,000 ≤ b ≤ 1,100 have ≥ 16 cross-end
+  repeats; but at b = 693 (m = 692, M = 173 prime) the word a = 690 = m − 2, c = 668 (c³ ≡ 16, c² ≡ 576), u = 76..93
+  passes both ends with ZERO cross-end repeats (it dies by the digit-sum congruence or later). [MIN_ROW]
+
+=====================================================================================================
+4. WHAT FAILED, AND WHY
+=====================================================================================================
+
+(F1) "Two one-digit lemmas" (J(c) < L/2 and K(a) ≤ L/2 for large b): false; the slow families above reach 0.625·L at
+     both ends, in a positive share of bases, so pairs of slow digits pass both ends.
+(F2) Bounding J for a generic digit by equidistribution: v ≤ J(c) says that the 2v numbers ⌊b·{α(i+1) − β}⌋ and
+     ⌊b·{ψ(j)}⌋ (α = c²/m mod 1, ψ quadratic with leading coefficient c³/(2m)) never repeat for i, j < v. Showing
+     J(c) < θL requires a near-coincidence at scale 1/m among ≈ (0.075m)² pairs: a pair-correlation statement.
+     Weyl differencing gives |Σ e(hψ(j))| ≲ √(m log m), which works at scales ≫ 1/m and cannot see residue-class
+     separation (exactly what makes c = m − 2 slow). A Kloosterman-type count with explicit major arcs looks
+     possible only with a threshold near 10^8–10^10, far above 10^5.
+(F3) Killing slow pairs by one segment of the middle (a = m − 2, 4 | m): the square segment of step a² ≡ 4 and the top
+     segment are two arcs of 4·Z/m of total length 2u − v − O(1) ≤ 0.875·L inside a cycle of length M = 1.25·L: no
+     forced collision. The other segments' classes mod 4 depend on c mod 4 and ⌊c²/m⌋ mod 4: case-dependent.
+(F4) Class counts mod 4: a nice root has exactly M + 1 digits ≡ 0 (mod 4) and M in each other class. In the 30 surviving
+     words with 4 | m the class totals are off by 11–40 %, mostly from the square (its class shares are off by ≥ 0.178
+     in every word); but proving it needs the class distribution of all ten cube segments (quadratics with
+     denominator m³): an equidistribution statement per segment, family by family. Not done.
+(F5) The slow list is not visibly finite: τ = 81 appears at θ = 0.25 (b = 15,022, a = 504, m = 9·1669).
+
+=====================================================================================================
+5. THE OBSTRUCTION, AS WE SEE IT
+=====================================================================================================
+
+Generic digits need a pair correlation at scale 1/m between a linear and a quadratic sequence mod 1 (F2); slow digits
+(q·x³ ≡ τ small mod m) defeat the end arguments by residue-class separation, and their pairs die only by collisions
+spread over the middle segments of n², n³ (F3, F4), whose classes mod small divisors of m are family-dependent.
+Nothing here uses the joint structure of the two ends (both are functions of (a, c, u, v) with u + v = L fixed),
+except the trivial disjointness test; the measured cross-end repeats (≥ 32 above b = 1,000 in the 92 survivors) are
+unexploited.
+
+=====================================================================================================
+6. WHAT I ASK FOR, in this order of preference
+=====================================================================================================
+
+(A) A proof that no two-run root is nice for b ≥ B0, B0 explicit and ≲ 10^5–10^6; or a decision procedure whose cost per
+    base is far below the current one, together with a proof that it is complete.
+(B) Failing that, a route with its FIRST LEMMA STATED PRECISELY (hypotheses, constants), with a reason it avoids
+    F1–F5. Candidate directions we have NOT tried and would like your judgement on:
+    - a collision between the two ends (low digits of n², n³ against the forced leading digits), which are explicit
+      APs / quadratics mod m with steps c², a², c³, a³; e.g. a geometry-of-numbers statement on the lattice
+      {(i, j): s·i ≡ t·j (mod m)} saying when two lifted APs of lengths ℓ1, ℓ2 with ℓ1·ℓ2 ≫ m must meet, and the
+      exceptional (short-vector) cases tied to the slow families;
+    - any structure of numbers a·(b^p − 1)/m·b^q + c·(b^q − 1)/m that the attempts missed: closed forms for their
+      squares and cubes, repunit identities, carry patterns, or a second invariant of the digit multiset (beyond the
+      digit sum, which gives the mod-m congruence) that can be computed from (a, c, u, v), such as the sum of squares
+      of the digits, which for a nice number is Σ_{d ≤ m} d² and for a two-run root might be expressible through
+      the carry counts of the segments;
+    - a reduction of the slow pairs to finitely many parametric families in which the middle can be computed.
+(C) If you believe the general case is as hard as a named open problem (a pair-correlation or Kloosterman-type
+    statement at scale 1/m with explicit constants), say which, and why no elementary input suffices.
+
+In every case give a PREDICTION TESTABLE BY EXACT COMPUTATION in bases up to a few thousand within minutes: what to
+compute (for example: for all end-passing words with b ≤ 5,000, the number of cross-end repeats of a certain kind
+is ≥ f(b); or: for every digit with J(x) ≥ θL, some q·x³ ≡ τ with |τ| ≤ T; or: an identity among digits of n², n³),
+and what outcome would refute your idea. I will run it.
+
+Please say plainly what you are unsure of, mark heuristics as heuristics, and do not restate F1–F5 as proposals.
+Depth on one or two ideas is worth far more than a list.
