@@ -17,6 +17,11 @@ for every definition and statement), designer's notes `PUSH24/L/NOTES.md`. Times
   `propext, Classical.choice, Quot.sound` only. Every theorem marked "proved" below prints no `sorryAx`, except the
   seven marked "proved*" (composed from `sorry` lemmas, as in the scratch package).
 
+- **2026-12-12 03:36 UTC, M1 complete** (runner M1, clone `ld-m1`). Commit `177555e` (fast-forward of
+  `ladder`). `Even` is free of `sorry`; `#print axioms` of `main10_even` and **`conj10_even`** (conjecture 10's
+  statement for every even base ≥ 2^80000 with b mod 5 ≠ 1, c = 1/8): `propext, Classical.choice, Quot.sound`
+  (`logs/m1-axioms-even-01.log`, `logs/m1-check-m1.log`). Full build exit 0, 18350 jobs (`logs/m1-handin-01.log`).
+
 ## Layout
 
 ```
@@ -70,7 +75,7 @@ compiled), left in place. `git config pull.rebase false` is set in `ladder`. Nev
 
 | module | definitions | proved | proved* | sorry | milestone of the sorries |
 |---|---|---|---|---|---|
-| `Even` | 1 | 3 | 2 | 13 | M1 |
+| `Even` | 1 | 20 (incl. 2 aux) | 0 | 0 | — (M1 done) |
 | `Loc` | 3 (+1 private helper) | 7 | 0 | 0 | — |
 | `ExpandL` | 7 | 0 | 0 | 4 | M2 |
 | `CompareL` | 5 | 0 | 2 | 9 | M3 |
@@ -80,7 +85,7 @@ compiled), left in place. `git config pull.rebase false` is set in `ladder`. Nev
 | `Multi` | 1 | 9 | 0 | 0 | — |
 | `ParamsJ` | 5 | 3 | 0 | 7 | M6 |
 | `MainJ` | 0 | 3 | 3 | 3 | M7 |
-| **total** | **37** | **43** | **7** | **52** | M1 13, M2 11, M3 9, M5 9, M6 7, M7 3 |
+| **total** | **37** | **60** | **5** | **39** | M2 11, M3 9, M5 9, M6 7, M7 3 (after M1) |
 
 ## Every statement
 
@@ -92,23 +97,25 @@ dropped). Statements agree verbatim (whitespace aside) with the `lean` blocks of
 | module | name | blueprint | status | milestone | source |
 |---|---|---|---|---|---|
 | `Even` | `two_pow_le_bE` | §6.1 | proved | S0 | S0 one-liner |
-| `Even` | `b_geE` | §6.1 | sorry | M1 | `Defs` |
+| `Even` | `b_geE` | §6.1 | proved | M1 | `Defs` |
 | `Even` | `log_geE` | §6.1 | proved | S0 | S0 one-liner |
 | `Even` | `b_lt_two_pow` | §6.1 | proved | S0 | S0 one-liner |
-| `Even` | `G10_pow_leE` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `hsmall_termE` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `hQ10E` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `hV10E` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `hp10E` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `hs10E` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `DE_facts` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `hyp10E` | §6.1 | sorry | M1 | `Defs` |
-| `Even` | `eta_term1E` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `eta10_leE` | §6.1 | sorry | M1 | `Extra` |
-| `Even` | `eadd10E` | §6.1 | sorry | M1 | `Defs` |
-| `Even` | `qmod_lowerE` | §6.1 | sorry | M1 | `Defs` |
-| `Even` | `main10_even` | §1.1, 6.1 | proved* | S0 | `Defs` |
-| `Even` | `conj10_even` | §1.1, 6.1 | proved* | S0 | `Defs` |
+| `Even` | `G10_pow_leE` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `hsmall_termE` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `hQ10E` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `hV10E` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `hp10E` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `hs10E` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `DE_facts` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `hyp10E` | §6.1 | proved | M1 | `Defs` |
+| `Even` | `eta_term1E` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `eta10_leE` | §6.1 | proved | M1 | `Extra` |
+| `Even` | `eadd10E` | §6.1 | proved | M1 | `Defs` |
+| `Even` | `qmod_lowerE` | §6.1 | proved | M1 | `Defs` |
+| `Even` | `DE_lin` (aux) | — | proved | M1 | M1: (ii), (iii) of `DE_facts` in terms of L |
+| `Even` | `DE_quad` (aux) | — | proved | M1 | M1: (iv) of `DE_facts` in terms of L |
+| `Even` | `main10_even` | §1.1, 6.1 | proved | S0 | `Defs` |
+| `Even` | `conj10_even` | §1.1, 6.1 | proved | S0 | `Defs` |
 | `Loc` | `lf_zero` | §6.2 | proved | S0 | `Proofs4` |
 | `Loc` | `lf_add_int` | §6.2 | proved | S0 | `Proofs4` |
 | `Loc` | `norm_lf_le_one` | §6.2 | proved | S0 | `Proofs4` |
@@ -253,6 +260,19 @@ dropped). Statements agree verbatim (whitespace aside) with the `lean` blocks of
    table of §7 matches what the scratch package proves (36 lemmas, with `rho_scalar` and `code_succ`, plus 11
    compositions: 47 theorems, all carried over), and after S0
    `Loc`, `Transfer3`, `Multi` are complete as §7 says.
+
+## M1 (runner M1, 2026-12-12)
+
+All 13 `sorry`s of `Even` proved, statements unchanged; +267 lines. Proofs are `Conj10.Params`/`Conj10.Main`
+copied with `two_pow_le_bE hB`, `b_geE hB`, `G10_pow_leE hB` for the b = 2ᵏ lemmas and `DE b` for 1500.
+- Two auxiliary lemmas (own statements): `DE_lin {b L} (hL : 80000 ≤ L) (hpow : 2 ^ L ≤ b)` gives (ii), (iii);
+  `DE_quad` (same hypotheses) gives (iv) by the blueprint's k₁ = (L − 40)/2 route, all in ℕ, nonlinear
+  terms generalised, then `omega`. `DE_facts` = `generalize Nat.log 2 b = L` + these.
+  All three need `set_option maxRecDepth 20000 in` (omega with the literals 1048576, 2^40).
+- Pitfall: `hB : 2 ^ 80000 ≤ b` is `clear`ed in every proof right after the facts derived from it.
+- Pitfall: `omega` treats `(2 * D) ^ 2` as an atom with no relation to `D`; in `qmod_lowerE` name it `S` and give
+  `D ≤ S` by `nlinarith` (needed for `8 * D ≤ b`, i.e. `Sedge ≤ b/2`).
+- `stabIndex_log hb2 506` closes `hLam` directly (defeq with `DE b`, no `unfold`).
 
 ## Next
 

@@ -1,0 +1,1097 @@
+I think the denominator-index idea works as a data structure, but there is a fairly decisive problem with it as a search algorithm. It is not the distribution of the best denominators. It is the opportunity cost of the range queries themselves.
+
+**In the uniform-survival model, there is a direct transformation from the proposed indexed algorithm into an ordinary overlap join with the same expected survivor count and substantially smaller list-building cost.** This holds even if the denominator indexes are free, and even if the range queries magically incorporate the disjointness condition on the original masks.
+
+There is also a qualified positive answer to (iii). The quadratic block admits a generic compression construction, but it requires *nested* progressions. A single common denominator, as in the affine construction, is provably inadequate in an important regime.
+
+I'll distinguish exact results from cost-model conclusions throughout.
+
+## 1. The accounting for the denominator indexes
+
+I will use slightly different notation to keep the modulus, the list sizes, and the overlap separate.
+
+Let
+
+\[
+\begin{aligned}
+M&=b^s,\\
+h&=L-s,\qquad \ell=L-t,\\
+o&=s+t-L,\\
+Q&=b^w.
+\end{aligned}
+\]
+
+Thus \(h\) is the number of digits of the variable \(x\) in \(n=Mx+y\), and \(\ell\) is the number of digits of \(y\) not in the overlap.
+
+Write:
+
+* \(S\) for the number of low-list entries;
+* \(T\) for the number of high-list entries;
+* \(S_z,T_z\) for their partitions by the overlap value \(z\);
+* \(H\) for the length of the interval of possible \(x\)'s before imposing the high certificate.
+
+Ignoring endpoint effects, \(H=b^h\).
+
+### 1.1 The data structure is valid
+
+For each overlap value \(z\) and denominator \(D\) actually requested by a low entry in \(S_z\), build an index of \(T_z\) ordered by
+
+\[
+(x\bmod D,x).
+\]
+
+A constant-block progression segment is exactly one range in one of these indexes.
+
+If \(\mathcal D_z\) is the set of requested denominators in bucket \(z\), the indexing cost, suppressing logarithms, is
+
+\[
+\boxed{\sum_z |\mathcal D_z|\,|T_z|.}
+\]
+
+The query cost is
+
+\[
+\boxed{\sum_{y\in S} J_y(D_y).}
+\]
+
+These are the right terms. In particular,
+
+\[
+\sum_z |\mathcal D_z|\,|T_z|
+\le KT
+\]
+
+if all denominators are at most \(K\).
+
+**You do not need any equidistribution of the best denominators for this upper bound.** In fact, concentration of the best denominators helps the index term.
+
+Even memory need not be a fundamental problem: one could process all requests with the same \(D\) together and discard the index afterward.
+
+Finding a satisfactory denominator also need not require scanning \(K\) possibilities per \(y\). The simultaneous approximation problem has fixed dimension, and one can use a scaled three-dimensional lattice to find a denominator achieving the Dirichlet order of magnitude. Finding the exact minimizer of the actual run count is a different problem, but is unnecessary for an asymptotic upper bound.
+
+### 1.2 There is a missing output term
+
+The index as specified does not by itself report only the \(Zq_{\rm mid}\) pairs.
+
+Suppose that \(m\) low output digits and \(a\) high output digits have been certified. A constant-block run lets you check the additional \(2w\) digits against the low mask and one another.
+
+But the sorted index contains all the high entries, including those whose original high masks intersect the low mask.
+
+Under the independent-digits model, the number of entries reported by ordinary range reporting is therefore approximately
+
+\[
+\boxed{
+\left(\sum_z |S_z||T_z|\right)
+\frac{P(m+2w)}{P(m)}.
+}
+\]
+
+The number wanted after the full disjointness test is approximately
+
+\[
+\boxed{
+Z\frac{P(m+a+2w)}{P(m+a)}.
+}
+\]
+
+There is a substantial difference between those two expressions.
+
+To get the second output term directly, the data structure must support something like
+
+\[
+\operatorname{Report}
+(D,r,[u,v],\text{forbidden mask}),
+\]
+
+where the forbidden mask varies with both \(y\) and the run. This is a range-restricted orthogonal-vectors reporting problem.
+
+That is still a legitimate potential direction. But for the rest of the answer I will **grant the stronger data structure for free**, because there is an obstruction even under that favorable assumption.
+
+---
+
+## 2. The main obstruction: exchange middle-block queries for additional overlap
+
+This is the result I think most directly answers your sharper question.
+
+### Lemma 4 — overlap exchange
+
+Suppose a join with low depth \(s\) and high depth \(t\) is augmented with a test that certifies two additional \(w\)-digit output blocks per completed pair.
+
+Assume that:
+
+1. The additional blocks are disjoint from the original certified positions.
+2. The test has preprocessing or query cost at least \(b^w\) per active low entry.
+3. \(s+w\le L\).
+
+Then the ordinary join with depths
+
+\[
+\boxed{s'=s+w,\qquad t'=t}
+\]
+
+has the following properties:
+
+* Its low list can be constructed by testing at most \(b^w\) extensions per original low entry.
+* Its high list is unchanged.
+* Its overlap increases by \(w\).
+* It certifies \(2w\) additional output digits, apart from any boundary coincidence of the two certificates.
+* Under the uniform-survival model, its expected number of completed survivors is the same as that of the augmented join.
+
+The first four assertions are deterministic. The last is a model statement, not an arithmetic theorem.
+
+**Proof.** Write
+
+\[
+x=b^w x'+v,\qquad 0\le v<b^w.
+\]
+
+For each original low entry \(y\), the extended low entries are
+
+\[
+y'=y+Mv.
+\]
+
+They certify exactly the next \(w\) low digits of each power. Meanwhile, \(v\) was already part of the high prefix; it is now part of the overlap.
+
+Every original candidate still occurs exactly once in the new join. The cost of constructing the new low list is at most \(b^w\) extensions per old entry. The number of additionally certified digits is the same as in the proposed middle-block test. Under independent uniform output digits their conditional survival probabilities agree. \(\square\)
+
+The essential point is that increasing the overlap does **not** multiply the number of completed candidates by \(b^w\). It multiplies the smaller list-construction problem by that amount.
+
+That is exactly the expense against which your \(J_y\) must compete.
+
+### 2.1 Apply the lemma to the simultaneous Dirichlet method
+
+Your common-denominator construction has characteristic cost
+
+\[
+J\asymp (QH)^{2/3}.
+\]
+
+The ordinary overlap extension has cost at most
+
+\[
+Q=b^w
+\]
+
+per low entry.
+
+Their ratio is
+
+\[
+\boxed{
+\frac{J}{Q}
+\asymp
+\left(\frac{H^2}{Q}\right)^{1/3}.
+}
+\]
+
+In the intended compression regime \(H\gg Q^2\), this ratio is enormous.
+
+Indeed, even ignoring the constants in Dirichlet's theorem,
+
+\[
+H\ge Q^2
+\quad\Longrightarrow\quad
+(QH)^{2/3}\ge Q^2.
+\]
+
+So the characteristic cost of constructing the middle-block runs is enough not merely to extend the low tree by \(w\) digits, but by **\(2w\) digits**.
+
+That second comparison is valid when \(2w\le h\), precisely the compression regime you identified.
+
+| Operation per original low entry | Characteristic construction cost | Additional certified digits |
+|---|---:|---:|
+| Indexed simultaneous affine blocks | \((QH)^{2/3}\) | \(2w\) |
+| Extend low tree by \(w\) | \(Q\) | \(2w\) |
+| Extend low tree by \(2w\) | \(Q^2\) | \(4w\) |
+
+The last row assumes no overlap of certified *output* positions, as distinct from the overlap of input digits.
+
+This is why I think optimizing the denominator method jointly with the join shape changes the conclusion so much compared with comparing it against a fixed join.
+
+### 2.2 Your base-64 measurements already illustrate the size of the problem
+
+For your example,
+
+\[
+b=64,\quad s=6,\quad H=5.5\cdot10^{11},\quad w=1.
+\]
+
+You measured \(H/J^*=51\) to \(73\) with the restricted denominator search.
+
+This gives
+
+\[
+7.5\cdot10^9\lesssim J^*\lesssim1.1\cdot10^{10}.
+\]
+
+The two competing extension costs are
+
+\[
+64,\qquad 4096.
+\]
+
+Even the unrestricted simultaneous Dirichlet estimate gives
+
+\[
+(QH)^{2/3}\approx 1.07\cdot10^9,
+\]
+
+before its constant factor.
+
+The proposed method achieves a meaningful saving over touching all \(5.5\cdot10^{11}\) individually. But the relevant alternative is not touching all those integers. It is constructing 64 low children and using the new overlap as the join key.
+
+That comparison loses by seven or eight orders of magnitude in construction cost.
+
+### 2.3 What about the pair-testing term?
+
+One might reasonably object that the \(Q\) low children still have to be joined against their high buckets.
+
+But this has the same distinction between actual and ideal reporting as the indexed method.
+
+With elementary pair testing, the extended low join has expected pair count
+
+\[
+\left(\sum_z |S_z||T_z|\right)
+\frac{P(m+2w)}{P(m)}.
+\]
+
+That is the same expected count as ordinary range reporting from the denominator indexes.
+
+With ideal disjointness reporting, both have expected output
+
+\[
+Z\frac{P(m+a+2w)}{P(m+a)}.
+\]
+
+Thus the comparison survives either consistent choice of the reporting model.
+
+There could still be a difference in the implementation costs of the two types of reporting. The denominator indexes would need a quite extraordinary advantage there to overcome the construction-cost difference.
+
+---
+
+## 3. What happens to the asymptotic constant \(c\)?
+
+Your estimate of an improvement of about \(0.06b\) in the exponent is correct **relative to a balanced, zero-overlap join**.
+
+It is not an improvement relative to the optimized overlap join.
+
+Define
+
+\[
+I(u)=u+(1-u)\log(1-u).
+\]
+
+By Stirling's formula,
+
+\[
+P(ub)=\exp[-bI(u)+O(\log b)].
+\]
+
+Here and below, logarithms in rate functions are natural logarithms.
+
+### 3.1 Fixed balanced zero-overlap join
+
+Take
+
+\[
+s=t=L/2\sim b/10.
+\]
+
+The original joint certificate has approximately \(0.4b\) digits.
+
+Under the strongest useful affine compression, \(w\) approaches \(h/2\sim b/20\), so that the augmented certificate has approximately \(0.5b\) digits.
+
+The two rates are
+
+\[
+I(0.4)=0.0935046\ldots,
+\]
+
+\[
+I(0.5)=0.1534264\ldots.
+\]
+
+The difference is
+
+\[
+\boxed{0.0599218\ldots}
+\]
+
+in agreement with your rough estimate.
+
+Strictly, one must leave enough slack below \(w=h/2\) to pay the index and query terms. As \(b\to\infty\), slack of order \(b/\log b\) in the depths can pay exponential-in-\(b\) factors without altering the leading value of \(c\).
+
+But the ordinary join with
+
+\[
+s'=3L/4,\qquad t'=L/2
+\]
+
+already certifies \(0.5b\) digits. Its two lists are still far smaller than \(N_b e^{-0.1534b}\) asymptotically.
+
+No new method is needed to get the \(0.0599\) improvement over the original balanced join.
+
+### 3.2 Optimizing the overlap
+
+Under ideal reporting, the limiting two-end rate is
+
+\[
+\boxed{c_{\rm joint}=I(0.8)=0.4781124\ldots.}
+\]
+
+Under elementary pair testing, the analogous independently filtered pair rate is
+
+\[
+\boxed{c_{\rm pair}=2I(0.4)=0.1870092\ldots.}
+\]
+
+These are distinct limits because the first charges only for disjoint pairs, while the second charges for testing pairs of separately surviving entries.
+
+For the asymptotic calculation, one can approach full depth from both ends, leaving \(\Theta(b/\log b)\) digits unspecified on each side to keep the list-building costs affordable.
+
+Now use the notation \(h=L-s,\ \ell=L-t\). The proposed affine certificate has at most
+
+\[
+2s+2t+2w
+=
+4L-2h-2\ell+2w
+\]
+
+certified digits.
+
+The compression requirement \(w\le h/2\) gives
+
+\[
+2s+2t+2w\le 4L-h-2\ell.
+\]
+
+In particular, it cannot increase the limiting certified fraction beyond \(4/5\).
+
+And the overlap-exchange lemma gives the stronger comparison: we need not wait for the asymptotic limit. For every particular shape in the ordinary cost model, the join can move to another shape with at least the same expected filtering power and cheaper construction whenever \(J\ge Q\).
+
+**My answer to (ii) is therefore negative in the stated model:** optimizing \(w,D,s,t\) jointly gives no positive improvement over optimizing the ordinary join. The best choice in the enlarged collection of algorithms is to dispense with the indexed affine test, unless one identifies an exceptional population with \(J_y<Q\), or a qualitatively different range-reporting algorithm.
+
+The latter two possibilities deserve separate examination.
+
+---
+
+## 4. The distribution of denominators, and a stronger exceptional-set bound
+
+There is a real quadratic correlation in the denominator problem. It does not invalidate the indexing upper bound, but it invalidates a literal uniformity assertion about the distribution.
+
+### 4.1 Exact reduction for a fixed denominator
+
+Let \(D\) be fixed and put
+
+\[
+g=(D,M),\qquad m=M/g,\qquad d=D/g.
+\]
+
+Then \(d\) is invertible modulo \(m\).
+
+For uniformly distributed \(y\bmod M\), define
+
+\[
+u=dy\bmod m.
+\]
+
+This is uniform modulo \(m\). The two slopes after multiplication by \(D\) become
+
+\[
+D\alpha_2\equiv\frac{2u}{m}\pmod1,
+\]
+
+\[
+D\alpha_3\equiv
+\frac{3d^{-1}u^2}{m}\pmod1.
+\]
+
+Consequently the exact number of \(y\)'s satisfying a simultaneous drift tolerance \(\rho\) is
+
+\[
+\boxed{
+g\#\left\{
+u\bmod m:
+\left\|\frac{2u}{m}\right\|\le\rho,\quad
+\left\|\frac{3d^{-1}u^2}{m}\right\|\le\rho
+\right\}.
+}
+\]
+
+Thus this is literally a restricted quadratic-residue counting problem.
+
+In a regime of sufficiently large \(m\) and sufficiently wide windows, the conventional quadratic exponential-sum discrepancy estimates support a main term of order
+
+\[
+4\rho^2M.
+\]
+
+For \(\rho=K^{-1/2}\) this is indeed of order \(M/K\).
+
+But the usual square-root-scale discrepancy estimates do not establish that main term uniformly in your regime, where \(K\) can be of order \(M^{2/3}\) or larger. More importantly, if \(D\) shares substantial factors with \(M\), then \(m\) can be small, and the assertion can be drastically false.
+
+For example, take the following parameters, which I use again in section 6:
+
+\[
+b=40,\quad s=4,\quad M=2\,560\,000,\quad D=64\,000.
+\]
+
+Then \(m=40\). At tolerance \(\rho=1/420\), both residues must be exactly zero modulo 40.
+
+The square condition requires \(20\mid y\); the cube condition then follows.
+
+So there are exactly
+
+\[
+128\,000
+\]
+
+acceptable residues before low filtering, against the random-model estimate of about 58 for this tolerance.
+
+But every one of these residues has
+
+\[
+y^2\equiv y^3\equiv0\pmod {40},
+\]
+
+and hence **not one survives the low mask**.
+
+This illustrates both sources of nonuniformity: the quadratic arithmetic, and the subsequent conditioning on low distinctness.
+
+There is an additional selection effect in asking for the *best* denominator, instead of an acceptable denominator. I do not have a useful distribution theorem for that minimizer. Fortunately, it is not required for the proposed accounting.
+
+### 4.2 A necessary condition for beating ordinary overlap extension
+
+The more important distributional question is whether a nonnegligible fraction of low-surviving residues have \(J_y^*<Q\).
+
+Here there is a useful deterministic lemma.
+
+**Lemma 5 — small run count forces simultaneous exceptionally good approximation.**
+
+Let \(X\) be an interval of \(H\) consecutive integers. Let \(J_y(D)\) be the total number of constant ordered-block-pair runs over the progressions \(x\bmod D\), with both blocks of width \(w\).
+
+If
+
+\[
+J_y(D)\le j<H,
+\]
+
+then
+
+\[
+D\le j
+\]
+
+and, for \(i=2,3\),
+
+\[
+\boxed{
+\|D\alpha_i\|
+\le\frac{2j}{Q(H-j)}.
+}
+\]
+
+**Proof.** There are \(D\) nonempty progressions, since \(D\le J_y(D)<H\).
+
+Consider one coordinate. There is at least one pair of consecutive points in the progression decomposition belonging to the same constant run. Their fractional values lie in the same interval of length \(1/Q\). Hence their fixed circular increment has absolute value less than \(1/Q\).
+
+Within any run of length \(r\), the \(r-1\) increments follow this same small signed step without a wrap across a block boundary. Their total displacement is at most \(1/Q\).
+
+Sum over the runs. There are \(H-J_y(D)\) within-run increments, contributing at most \(J_y(D)/Q\) in absolute travel. In particular,
+
+\[
+(H-J_y(D))\|D\alpha_i\|
+\le J_y(D)/Q.
+\]
+
+This actually proves the stronger bound \(j/[Q(H-j)]\); the displayed factor-two version allows the looser convention of charging the boundary increments as well. \(\square\)
+
+Already using just the square slope, a union bound over \(D\le j\) gives
+
+\[
+\begin{aligned}
+\#\{y:J_y^*\le j\}
+&\le
+\frac{4Mj^2}{Q(H-j)}
++\sum_{D\le j}(2D,M)\\
+&\le
+\boxed{\frac{4Mj^2}{Q(H-j)}+2j\tau(M)}.
+\end{aligned}
+\]
+
+Here \(\tau\) is the divisor function, and the second inequality follows by summing the divisors of \(M\) that can divide \(D\).
+
+For \(j=Q\), the resulting fraction of exceptional residues is at most
+
+\[
+\boxed{
+O\left(\frac QH+\frac{Q\tau(M)}M\right).
+}
+\]
+
+This is a bound over all residues, not just surviving low residues.
+
+Nevertheless, suppose \(H\ge Q^2\), \(M/Q=b^{\Omega(b)}\), and \(w=\Theta(b)\), as would be needed to change the leading constant \(c\). Then the exceptional fraction is \(b^{-\Omega(b)}\), whereas the density of low-list entries in your model is merely \(e^{-\Theta(b)}\).
+
+Even if the exceptional population were concentrated entirely in surviving low residues, it would constitute a negligible fraction of them.
+
+This gets considerably closer to ruling out the exceptional-population escape from Lemma 4 than a generic Diophantine approximation estimate does.
+
+### 4.3 The two-slope correlation actually strengthens the exceptional-set bound
+
+Let
+
+\[
+v\equiv 2Dy\pmod M,\qquad
+u\equiv 3Dy^2\pmod M
+\]
+
+denote the least absolute residues.
+
+They satisfy the exact congruence
+
+\[
+\boxed{3v^2\equiv4Du\pmod M.}
+\]
+
+If the run count is very small, Lemma 5 makes both \(v\) and \(u\) small.
+
+Once
+
+\[
+3v^2+4D|u|<M,
+\]
+
+the congruence becomes an integer equality:
+
+\[
+3v^2=4Du.
+\]
+
+So exceptionally compressed affine pairs are not generic simultaneous Dirichlet approximations at all. They lie on a small integer quadratic cone.
+
+This recovers, in a different way, the small-numerator resonance from our previous discussion. And it gives particularly strong finite-base tests.
+
+---
+
+## 5. The quadratic block: a negative result and a generic construction
+
+Here I think there is a distinction worth making between one common denominator and nested denominators.
+
+For the cube block at position \(3s-1\), write
+
+\[
+f(x)=\frac{(Mx+y)^3}{M^3}\pmod1.
+\]
+
+Since \(x^3\) is an integer,
+
+\[
+f(x)\equiv
+\alpha x^2+\beta x+\gamma\pmod1,
+\]
+
+where
+
+\[
+\alpha=\frac{3y}{M},\qquad
+\beta=\frac{3y^2}{M^2},\qquad
+\gamma=\frac{y^3}{M^3}.
+\]
+
+### 5.1 A single progression denominator generically fails
+
+The difference on a progression with step \(D\) is
+
+\[
+f(x+D)-f(x)
+\equiv
+\frac{6yD}{M}x
++\frac{3yD^2}{M}
++\frac{3y^2D}{M^2}
+\pmod1.
+\]
+
+The new feature is the coefficient of \(x\).
+
+For a constant \(w\)-digit block to persist between \(x\) and \(x+D\), the circular distance of this difference from zero must be less than \(1/Q\).
+
+This yields a simple lower bound on the run count.
+
+**Lemma 6 — obstruction to one-denominator quadratic compression.**
+
+Suppose \(H\le M\), and let \(J^{(3)}_y(D)\) be the number of constant \(w\)-digit cube-block runs on progressions modulo \(D\).
+
+For \(D\le H\),
+
+\[
+\boxed{
+J^{(3)}_y(D)
+\ge H-\frac{2M}{Q}-(6yD,M).
+}
+\]
+
+Also \(J^{(3)}_y(D)\ge D\).
+
+In particular, if \((y,M)=1\), then
+
+\[
+\boxed{
+\min_D J^{(3)}_y(D)
+\ge
+\frac{H-2M/Q}{1+(6,M)}.
+}
+\]
+
+**Proof.** Over a full period of \(M\) consecutive \(x\)'s, the difference function visits an equally spaced grid of size \(M/g\), each point \(g\) times, where \(g=(6yD,M)\).
+
+An interval of circular length \(2/Q\) contains at most \(2M/Q+g\) of these \(M\) points, counting multiplicity.
+
+An interval of \(H-D\le M\) eligible consecutive \(x\)'s cannot contain more than that full-period count.
+
+Every within-run transition must be one of these near-zero differences. There are exactly \(H-J^{(3)}_y(D)\) within-run transitions, proving the first bound.
+
+For unit \(y\), use
+
+\[
+(6yD,M)\le (6,M)D\le(6,M)J^{(3)}_y(D)
+\]
+
+and rearrange. \(\square\)
+
+Therefore, when \(H\asymp M\), \(Q\) is large and \(y\) is a unit, **no common denominator whatsoever produces more than a constant-factor compression** of this quadratic block.
+
+This is a deterministic obstruction, not a random-polynomial heuristic.
+
+The small-\(c\) families from the previous answer evade it in the regime \(H\ll M\), where the bound becomes vacuous. That is precisely where their quadratic drift was small.
+
+### 5.2 A generic nested-progression construction does exist
+
+There is nevertheless a generic answer to your question if the denominators are allowed to change between progressions.
+
+The number-theoretic input is Heilbronn's classical small-fractional-parts theorem for squares:
+
+\[
+\min_{1\le q\le B}\|\alpha q^2\|
+\ll_\varepsilon B^{-1/2+\varepsilon}.
+\]
+
+This is a uniform theorem in \(\alpha\).
+
+Choose such a \(q\), and write \(x=r+qj\). On this progression,
+
+\[
+f(r+qj)\equiv
+\eta j^2+\lambda_r j+\mu_r\pmod1,
+\]
+
+where
+
+\[
+|\eta|\ll_\varepsilon B^{-1/2+\varepsilon}.
+\]
+
+The large quadratic coefficient has been removed modulo one.
+
+Now do the following.
+
+1. Split each progression into chunks of \(R\) consecutive \(j\)'s, choosing
+   \[
+   R\lesssim Q^{-1/2}B^{1/4-o(1)}.
+   \]
+   The quadratic remainder across each chunk then varies by \(O(1/Q)\) after subtracting its tangent at the start of the chunk.
+
+2. On each chunk, approximate its *local linear coefficient* by ordinary one-dimensional Dirichlet approximation. Choose a progression step \(p\le P\) with
+   \[
+   \|p\lambda_{\rm local}\|\le 1/P.
+   \]
+
+3. Split the chunk by \(j\bmod p\), and construct the constant-block runs using the crossings of the resulting slowly moving ordinary quadratic lifts.
+
+For a chunk of length \(R\), the total number of segments is
+
+\[
+O\left(P+\frac{QR}{P}\right).
+\]
+
+The quadratic remainder contributes another \(O(P)\) because its variation on the whole chunk is \(O(1/Q)\).
+
+Taking
+
+\[
+P\asymp\sqrt{QR}
+\]
+
+gives
+
+\[
+O(\sqrt{QR})
+\]
+
+segments per chunk.
+
+Balance the number of initial phases and the chunk length by choosing
+
+\[
+B\asymp H^{4/5}Q^{2/5},
+\qquad
+R\asymp H^{1/5}Q^{-2/5}.
+\]
+
+The resulting total complexity is
+
+\[
+\boxed{
+J_{\rm nested}
+\ll
+H^{9/10+o(1)}Q^{7/10}.
+}
+\]
+
+The usual interpretation of the \(o(1)\) here is a small power loss coming from the quoted form of Heilbronn's theorem.
+
+This gives power-saving compression when
+
+\[
+\boxed{H>Q^{7+\delta}}
+\]
+
+for fixed positive \(\delta\).
+
+The arithmetic work of finding \(q\) can even be charged as a brute-force search over \(B\) values within this estimate in that regime. The local linear denominators can similarly be found within the chunk-processing budget.
+
+I have derived this bound using the classical theorem and the variation argument above. I have not implemented it or optimized its constants.
+
+### 5.3 Does it add genuinely new digits?
+
+Yes, geometrically.
+
+The affine cube block ends at position \(2s-1\); the nested construction acts at position \(3s-1\).
+
+For example, at a balanced split \(s\approx L/2\), position \(3s-1\) is well inside the central part of the cube, beyond what the low view can certify even at full input depth, and generally below the certified high prefix.
+
+Thus the construction is not H in alternative notation.
+
+But there are two substantial limitations:
+
+* The secondary denominator \(p\) depends on the progression and the chunk. This makes the denominator-index reuse problem more complicated, not less.
+* Its construction cost is vastly larger than \(Q\), so it again loses the overlap-exchange comparison if the sole purpose is testing \(w\) additional digits.
+
+I would regard this as a positive result about generic compressed representations of an internal quadratic digit block, rather than a promising route to a faster complete search.
+
+---
+
+## 6. A finite computation that tests the obstruction in the correct regime
+
+I suggest using base 40 rather than 64 for the first experiment. It has particularly convenient arithmetic and is already comfortably inside the compression regime.
+
+Take
+
+\[
+\boxed{
+b=40,\quad L=8,\quad s=t=4,\quad w=1.
+}
+\]
+
+Then
+
+\[
+M=40^4=2\,560\,000,\qquad Q=40.
+\]
+
+The candidate interval is
+
+\[
+40^{8-1/3}\le n<40^8.
+\]
+
+Consequently every residue \(y\) has approximately
+
+\[
+H=1\,811\,452
+\]
+
+possible \(x\)'s, with the usual one-integer variation from endpoint rounding.
+
+In particular,
+
+\[
+\frac{H}{27Q^2}>41.
+\]
+
+This is not a small-\(H\) regime.
+
+One can enumerate all \(M\) low residues and the entire high list independently without enumerating their Cartesian product.
+
+### Experiment 1: denominator nonuniformity
+
+Use
+
+\[
+K=420^2=176\,400,\qquad \rho=1/420.
+\]
+
+For each \(D\) of interest, count the \(y\)'s satisfying
+
+\[
+|\operatorname{center}(2Dy,M)|\le M/420,
+\]
+
+\[
+|\operatorname{center}(3Dy^2,M)|\le M/420.
+\]
+
+Count them both before and after the low mask.
+
+**Exact predictions:**
+
+For \(D=64\,000\),
+
+| Population | Number meeting both bounds |
+|---|---:|
+| All \(y\bmod M\) | 128,000 |
+| \(y\) with eight distinct low digits | 0 |
+
+For denominators coprime to \(M\), I would measure the distribution rather than predict an exact value. The random main term is approximately 58, but the arithmetic discrepancy may be substantial. For assessing index cost, the important statistic is the number of occupied denominator buckets, not their individual sizes.
+
+### Experiment 2: an exact bound on exceptionally cheap affine runs
+
+Here is a stronger numerical prediction that uses both slopes.
+
+Let \(J_y^*\) be the minimum over **all positive denominators**, not just those up to the Dirichlet threshold, of the total run count for the top digit of the two affine blocks.
+
+I claim:
+
+\[
+\boxed{
+\#\{y:\text{low mask passes},\ J_y^*<400\}
+\le 8400.
+}
+\]
+
+This is a theorem from Lemma 5, not a fitted estimate.
+
+To see it, suppose \(J_y^*\le399\). Then for some \(D\le399\) the centered residues
+
+\[
+v=\operatorname{center}(2Dy,M),\qquad
+u=\operatorname{center}(3Dy^2,M)
+\]
+
+satisfy
+
+\[
+|v|,|u|\le28,
+\]
+
+using the conservative factor-two bound of Lemma 5.
+
+Since
+
+\[
+3v^2\equiv4Du\pmod M
+\]
+
+and
+
+\[
+3\cdot28^2+4\cdot399\cdot28<M,
+\]
+
+we must have
+
+\[
+3v^2=4Du
+\]
+
+over the integers.
+
+Write \(v=2k\), since \(M\) is even. Then
+
+\[
+|k|\le14,\qquad Du=3k^2.
+\]
+
+If \(k=0\), then \(2Dy\equiv0\bmod M\). For \(D\le399\) and this particular \(M=2^{12}5^4\), that forces \(40\mid y\). Such a residue fails the low mask.
+
+For nonzero \(k\), we have
+
+\[
+D\mid3k^2,\qquad Dy\equiv k\pmod{M/2}.
+\]
+
+The linear congruence has at most \(2|k|\) solutions modulo \(M\), because solvability forces \((D,M/2)\mid k\).
+
+Thus the total number of possible \(y\)'s is at most
+
+\[
+4\sum_{k=1}^{14}k\,\tau(3k^2)
+\le4\cdot105\cdot20=8400.
+\]
+
+The actual number should be much smaller after deduplication and low filtering.
+
+You do not have to optimize denominators for millions of \(y\)'s to check this prediction. Enumerate the small cone just described:
+
+```python
+from math import gcd, isqrt
+
+b = 40
+M = b**4
+m = M // 2
+
+def divisors(n):
+    for d in range(1, isqrt(n) + 1):
+        if n % d == 0:
+            yield d
+            if d*d != n:
+                yield n // d
+
+def low_pass(y):
+    ds = []
+    for z in (y*y, y*y*y):
+        for _ in range(4):
+            ds.append(z % b)
+            z //= b
+    return len(set(ds)) == 8
+
+exception_candidates = set()
+
+for k in range(-14, 15):
+    if k == 0:
+        continue
+    for D in divisors(3*k*k):
+        if D > 399:
+            continue
+
+        g = gcd(D, m)
+        if k % g:
+            continue
+
+        mod = m // g
+        y0 = ((k // g) * pow(D // g, -1, mod)) % mod
+
+        for j in range(2*g):
+            y = y0 + j*mod
+            if low_pass(y):
+                exception_candidates.add(y)
+
+print(len(exception_candidates))
+```
+
+Every low-surviving residue outside this set has \(J_y^*\ge400\).
+
+That means its best affine run decomposition costs at least **ten times** as much as merely considering all 40 ordinary one-digit low extensions, even before charging anything for denominator selection, index construction or range queries.
+
+I would be particularly interested in the exact size of `exception_candidates`, and the number within it actually attaining \(J_y^*<40\). The latter is the population that could evade the basic exchange comparison at this base.
+
+### Experiment 3: compare the two survivor populations directly
+
+This is the model-dependent test, and the most important one algorithmically.
+
+Sample candidates surviving the ordinary \(s=t=4\) join. On each such candidate, compare:
+
+* **Test A:** digit 7 of the square and cube, i.e. your two top-of-affine-zone digits.
+* **Test B:** digit 4 of the square and cube, i.e. the ordinary one-level low extension.
+
+In both cases require the two new digits to be distinct from one another and from all original certified digits.
+
+Stratify by the number \(a\) of high-certified digits.
+
+The uniform model predicts
+
+\[
+\Pr(A\mid\text{join},a)
+=
+\Pr(B\mid\text{join},a)
+=
+\frac{(40-8-a)(39-8-a)}{40^2}.
+\]
+
+For example:
+
+| High-certified digits \(a\) | Predicted survival of A | Predicted survival of B |
+|---:|---:|---:|
+| 5 | 0.43875 | 0.43875 |
+| 6 | 0.40625 | 0.40625 |
+| 7 | 0.37500 | 0.37500 |
+
+Use the paired statistic
+
+\[
+\widehat\Delta=
+\frac{\#(A\text{ passes},B\text{ fails})
+-\#(B\text{ passes},A\text{ fails})}
+{\#\text{sampled join survivors}}.
+\]
+
+You need not assume independence between A and B to test whether the difference is significant.
+
+**My prediction is \(\widehat\Delta\) close to zero**, subject to the small arithmetic biases you have already measured, especially for nonunit \(y\).
+
+A systematic, growing advantage of the affine block over the low extension would refute the probabilistic component of the overlap-exchange argument. It would be especially interesting if the advantage grew with \(w\), because then the equal-digit-count comparison could fail at the exponential scale.
+
+Your existing small-base measurements make that outcome look unlikely, but this experiment tests it directly in the intended compression regime.
+
+### Experiment 4: the quadratic obstruction
+
+At the same base, select any low-surviving \(y\) coprime to 40.
+
+For the cube digit at position 11, Lemma 6 gives
+
+\[
+J^{(3)}_y(D)
+\ge
+\frac{H-2M/40}{3}
+\]
+
+for every \(D\), since \((6,M)=2\).
+
+Thus, numerically,
+
+\[
+\boxed{
+J^{(3)*}_y\ge561\,150,\qquad
+H/J^{(3)*}_y<3.23.
+}
+\]
+
+This is an exact all-denominator obstruction, up to the harmless endpoint rounding in the stated numerical bounds.
+
+A single unit \(y\) and denominator attaining compression greater than 3.23 would refute Lemma 6 or its application to the run-count convention.
+
+Unlike Experiment 3, this prediction has no uniform-digits assumption.
+
+---
+
+## 7. Where this leaves the search
+
+I would separate the conclusions into three categories.
+
+| Conclusion | Status |
+|---|---|
+| Denominator indexing has the proposed indexing and query costs. | Yes, with per-overlap-bucket accounting. |
+| Denominator equidistribution is necessary for the index upper bound. | No. |
+| A plain range-reporting index gives the \(Zq_{\rm mid}\) output term. | No; it still needs mask-disjoint reporting. |
+| The simultaneous affine method improves the optimized overlap-join exponent. | No, under the uniform-survival and stated cost models. |
+| Exceptional denominators could evade the exchange argument. | Yes individually, but Lemma 5 bounds their population. |
+| One denominator generically compresses the quadratic cube block when \(H\asymp M\). | No; Lemma 6 gives an explicit obstruction for unit residues. |
+| Nested progressions generically compress a quadratic block. | Yes, with a power saving in the regime \(H>Q^{7+\delta}\). |
+| Nested progression compression gives a faster nice-number search. | Not established; the same cost comparison is unfavorable. |
+
+The lesson I would take from this round is a sharper necessary condition on any compressed internal-certificate method.
+
+Suppose a new operation on one low-list entry certifies \(k\) extra output digits. If those digits have the same conditional survival statistics as ordinary additional end digits, then the operation must compete with the cost
+
+\[
+\boxed{b^{\lceil k/2\rceil}}
+\]
+
+of constructing an equivalent additional low overlap, not with the cost \(H\) of enumerating all the possible high completions.
+
+For the simultaneous affine method, this changes the target from \(J\ll H\) to \(J\ll Q\). For a single quadratic block it changes the target to approximately \(J\ll\sqrt Q\).
+
+That is a much more demanding benchmark. It also makes precise why finding a genuine non-end certificate, even one with a proved power-saving compressed representation, has so far failed to translate into a faster search.
+
+The one route I would keep open within this framework is **amortization of the run construction itself across different low residues**, not just reuse of the high-list indexes. The proposed denominator indexes amortize the \(KT\) term. They do not amortize the \(\sum_y J_y\) term, which is already too expensive before the index term enters the comparison. Any further development here would need to attack that second term directly.

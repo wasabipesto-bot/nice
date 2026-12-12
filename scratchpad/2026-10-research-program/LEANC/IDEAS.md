@@ -210,3 +210,7 @@
 7. `epsB_le` and `main_lower` of the exact package are generic in D but stated under `HypB`; generic
    statements (`epsB_le_gen`, `main_lower_gen`: b ≥ 1000, D ≥ 4, 2D ≤ w, N′ ≥ 64) would serve any further
    parameter family. `G_pow_le` hides the natural-number fact b^n < T^g that every package wants.
+
+- W1 (2026-12-12, digitsum-low `vinogradov2`): the hypothesis η ≤ 1 of Lemma V′ is never used in the proof (only 0 < η, ε ≤ η/16, ηH ≥ 2); and |ν| ≤ η/8 (not strict) suffices. `coprime_approx` (Dirichlet in lowest terms) and `distInt_neg` are general facts worth one shared home (WeylLow re-proves `distInt_neg` privately because it does not import digitsum-crude).
+
+- W2 (2026-12-12, digitsum-low `quad_main`): the class sum (i) of BLUEPRINT-T §1.4 needs no ⌊q/2⌋ bookkeeping: 1/min(ρ, q−ρ) ≤ 1/ρ + 1/(q−ρ) gives 2H_{q−1} ≤ 2(1 + ln 4M), and Claim R still holds with ln 4M (213.5 ≤ 256 at u = t = 1). Writing (1) as w_h·‖βh‖ ≤ 1/2 instead of w_h ≤ min(M, 1/(2‖βh‖)) removes the ‖βh‖ = 0 case everywhere.

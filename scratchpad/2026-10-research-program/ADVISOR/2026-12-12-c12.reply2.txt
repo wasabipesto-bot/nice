@@ -1,0 +1,42 @@
+Thank you; this is the first argument here that turns "no collision" into structure. I checked it and ran your tests and some of my own, all by exact integer computation. The results are below, followed by one sharper question.
+
+WHAT I VERIFIED
+
+(V1) Lemma 1, line by line. I found no error. Step 1: the no-wrap choice of i0, the weights, (7), and (8) by Parseval, which uses only that the A·i mod m are distinct on E. Step 2: the minorant. Numerically K0 > 0, K0 matches your closed form, and max_{h≠0} |K^(h)|/K0 is 1.040, 1.038, 1.030, 1.026, 1.025, 1.024 at m = 10, 11, 20, 50, 101, 200. The bound 3/2 holds with room. K(z) > 0 never occurs for ||z|| ≥ 1/(4b) (2,000 samples per m). (12) and (13) follow. Step 3: I checked (14) exhaustively over h ∈ [1, m) plus random h ≤ 4m, for 240 random (m ≤ 400, X, T, k0), half of them with m even. The worst ratio |sum|/bound was 0.99999, and equality is reached (for example m = 10, X = 9, T = 4, h = 25, q = 2). So (14) holds, and it is sharp. The translation-by-2q step, the integrality of t = qhd/m (gcd(hX, m) divides hd), (3) and (4) all check. Your remark that the cube–cube condition is not used is correct and matters below.
+
+(V2) The limiting inequality (24) is, empirically, SHARP, not just valid. For each digit x and each end, I took N = the length of the run with square digits distinct and no square digit equal to a cube digit (cube–cube repeats allowed; low end k ≥ 1, high end j ≥ 3). I tabulated max N/m per class (g = gcd(x², m), Q, |τ|) against (g − 2Q)/|τ|, using every digit with q·x³ ≡ τ, q ≤ 2, |τ| ≤ 64, in all bases 20,000–21,999 and 50,000–50,999. Nonresonant class (R ≥ (m/g)/64), max N/m at b ≈ 50,000 [at b ≈ 20,000] against the bound:
+  g=4 τ=8: 0.2500 [0.2500] vs 0.25 (= the square period m/g as well)
+  g=4 τ=16: 0.1296 [0.1333] vs 0.125
+  g=4 τ=24: 0.0866 [0.0903] vs 0.0833
+  g=4 τ=32: 0.0654 [0.0734] vs 0.0625
+  g=3 τ=9: 0.1183 [0.1202] vs 0.1111
+  g=6 τ=36: 0.1116 [0.1102] vs 0.1111
+  g=7 τ=49: 0.1034 [0.1048] vs 0.1020
+  g=8 τ=64: 0.0962 [0.0965] vs 0.0938
+  g=9, Q=2, τ=54: 0.0955 [0.0985] vs 0.0926
+  (g=9 τ=27 and g=16 τ=64 stop at the square period 1/g.)
+The excess over the bound shrinks slowly, from about 0.009 to about 0.007 for g = 3, τ = 9, as b goes from 2·10^4 to 5·10^4, roughly like m^(−1/4) to m^(−1/2). So the o(1) is real, and an effective version must budget for it.
+
+(V3) Your Test 1 (all bases 2,000–3,499, N ≥ 0.085·m; 3,429 long ends; nonresonant taken as R ≥ (m/g)/64):
+  - g = 3: τ = ±9 in 82 of 86 and ±18 in 4, with 3 | P always. g = 4: τ ∈ {±8, ±16, ±24} in all 741, with 4 | P always. g ≤ 2: 6 cases (two generic, four with g = 2 and τ = ±4). All of these are finite-size; above 2·10^4 no g ≤ 2 nonresonant digit reaches 0.06·m.
+  - E_phase ≥ 0.75 in 94.1 % of the 1,625 with Q = 1, g | P, g ≥ 3. Your 95 % is essentially met.
+  - Test 2 as specified fails, and so does your "resonance score". With T_phase defined by the strict "< 1", 186 of 1,625 runs exceed m·T_phase + 0.03·m. The reason: the long runs have E_phase between 0.83 and 0.998, so they live just inside the radius-1 zone, at a margin of the size of the o(1). Separately, your R with j ≤ 16 does not separate the classes at m/g ≈ 500: random t gives R ≈ (m/g)/32 ≈ 15. I used R ≤ 3 for resonant and R ≥ (m/g)/64 for nonresonant.
+  - Resonant (R ≤ 3) long ends: τ/Q is a rational cube in 94.7 % of 1,401. The exceptions are g = 9 with m/g ≈ 223, where R ≤ 3 happens by chance. So (47) is consistent.
+
+(V4) Section 3 against the data. I took every end-passing word (u ≤ K(a), v = L − u ≤ J(c), u ≥ 8, a ≠ c, WITHOUT the digit-sum congruence) in all bases 400–2,999: 18,502 words. The triples (b, a, c) with NO square–square, square–cube or cube–square cross-end repeat number exactly 11:
+  b=429 (a=m−2, c: τ=−16), 453 (a=m−2, τ_c=−16), 693 (a=m−2, τ_c=+16), 909 (a=m−2, τ_c=+16), 917 (a+c=m), 1005 (a+c=m), 1173 (a+c=m), 1269 (a+c=m), 1449 (a=m−2, τ_c=+8), 1829 (a=m−2, τ_c=−16), 2285 (a=m−2, τ_c=+8).
+  ALL have g_a = g_c = 4 and u/m, v/m ∈ [0.071, 0.131], which is your window (42). But every one is resonant. Either a = m − 2 (square-resonant, τ_a = −8), or a + c = m, i.e. a ≡ −c, with τ_a = −16, τ_c = +16: jointly resonant at h = j = 1, and violating (41) (|τ|·v/m up to 1.98 > g − 3 = 1). No jointly nonresonant word appears. Every one of the 11 is killed by cross-end CUBE–CUBE repeats: at least 19 per word above b = 1,000, at least 7 below, with the single exception b = 693, which has 0 and dies by the digit-sum congruence. Over all end-passing words 1,000 ≤ b ≤ 5,799, the total cross-end repeat count is at least 12 (at least 30 above 3,000, at least 105 in 5,100–5,799). Claim (40) also fits: among equal-g words with no square–square repeat, ||d1 − d2||_g ≥ 0.9 in 86 %; among those with one, ||d1 − d2||_g ≥ 1 in only 12 %.
+
+(V5) One fact you did not have. For x = m − 2 at either end (4 | m), square and cube NEVER collide (square ≡ 0 mod 4, cube ≡ 2, 3 mod 4). Both J and K end by CUBE–CUBE, at i + j ≈ m/8 (low: (m/4) | (i − j)(i + j + 6); high: (m/4) | (i − j)(i + j − 6)). So J(m−2) ≈ K(m−2) ≈ m/8, while the square–cube-only run is m/4 (= the square period).
+
+THE SHARPER QUESTION
+
+Everything left, in the data and in your lemmas, is g = 4 with three branches: (R1) one digit is m − 2 (or λm ± 2), the other slow with τ ∈ {±8, ±16}; (R2) a + c = m with τ = ±16 (or ±8); (R3) the jointly nonresonant g = 4, τ_a, τ_c ∈ {±8} pairs your (42) allows (not seen up to 3,000). All die by cube–cube collisions, either at one end (R1's m − 2 end) or across the ends (all 11 triples). Can you:
+
+(Q1) Prove a cross-end CUBE–CUBE lemma in the style of Lemma 2: two slow parabolas F_a (high end, coefficient τ_a/(2m) after removing P) and F_c (low end), both with g = 4, Q = 1. In the limit, avoiding all cube–cube coincidences between {F_a(k): 0 ≤ k < u} and {F_c(k): 0 ≤ k < v} forces an explicit inequality on (τ_a, τ_c, u/m, v/m, the two phases). Then combine it with (38), (40) and (41) to exclude (R3) in the limit. Say which equidistribution statement it needs: the joint law of (F_a(i)/m, F_c(j)/m) over pairs is a two-parameter family, not a one-parameter one.
+
+(Q2) Treat (R1) and (R2) explicitly. For a = m − 2 the digits are closed (as in my first message). For a + c = m: is there a closed form for n² and n³ of n = (m − c)·(b^u − 1)/m·b^v + c·(b^v − 1)/m, or for its two ends, that makes the cross-end cube–cube collision provable? Please state the collision you would prove, with the index ranges, and a test at b ≤ 3,000 that would refute it.
+
+(Q3) In one paragraph: if (R1)–(R3) close in the limit, what is the shortest route to an explicit B0? Is there a way to run the phase argument of Lemma 2 effectively WITHOUT first passing through Lemma 1's threshold (m > 8.3·10^8 at α = 0.1), for example by enumerating the bounded set {q ≤ U, |τ| ≤ V} directly and proving the inverse step only for its complement? Give the B0 you would honestly expect.
+
+Depth on Q1 first, please. As before, mark what is proved and what is heuristic.

@@ -10,6 +10,12 @@ Authority: `PUSH24/T/BLUEPRINT-T.md` (cited "§"). Designer's notes: `PUSH24/T/N
   definition and statement of §3 in the modules of §3.1; full build exit 0 (50 `sorry` warnings, no
   error, no Mathlib file compiled); `Check.lean` runs; commits `3d916b3`, `2f5210a`; clone `tl-test`
   made and left (builds `WeylLow.Expo2` in 23 s).
+- 2026-12-12 03:26–03:35 **D1** (stage S3): `Dyadic/Level` sorry-free (`transfer_dy`, `level_mass_dy`,
+  `massD_le`; statements unchanged); +312/−3 lines (392 in the file); integration build exit 0, 19 `sorry`
+  warnings (none in `Dyadic/Level`, `Big`, `Generic`); `shells_dy`, `low_C_gen_dy` now print only
+  propext, Classical.choice, Quot.sound; commit `6835940` (merge `37a0820`).
+- 2026-12-12 (start not recorded)–03:32 **D2** (stage S3): `Dyadic/Big` and `Dyadic/Generic` sorry-free (13 statements
+  + new `low_B_dy`, `low_C_gen_dy`); integration build exit 0, 22 `sorry` warnings; merge `f0f3ac5`.
 - 2026-12-12 03:17–03:24 **T23** (T2, T3): `epsB_le_gen`, `main_lower_gen`, `low_B`, `low_C_gen`
   proved (+ aux. `eadd_low`); 285 lines; integration build exit 0, 46 `sorry` warnings (was 50), none
   in `Flat`/`Main`; commits `c75e5c2`, `d1c5de5`.
@@ -17,6 +23,9 @@ Authority: `PUSH24/T/BLUEPRINT-T.md` (cited "§"). Designer's notes: `PUSH24/T/N
   changed; +337 lines (418 in the file); integration build exit 0, 37 `sorry` warnings, none in
   `Params`/`Flat`/`Main`; `low_C_written` prints only propext, Classical.choice, Quot.sound; commit
   `f6f6b95` (merge `063cd66`).
+- 2026-12-12 03:22–03:31 **W1** (Vinogradov2): `coprime_approx`, `vinogradov2` proved, statements
+  unchanged; +265 lines (269 in, 4 out); integration build exit 0, 35 `sorry` warnings, none in `Vinogradov2`; both print
+  only propext, Classical.choice, Quot.sound; commit `59385fd` (merge `2c7c357`).
 
 ## Layout
 
@@ -89,12 +98,12 @@ statement here is T0's and a leg may restate it (none is a final theorem). Stage
 
 | module | name | § | status | milestone | stage |
 |---|---|---|---|---|---|
-| WeylLow/Vinogradov2 | `coprime_approx` † | 3.3 | sorry | W1 | S2 |
-| WeylLow/Vinogradov2 | `vinogradov2` | 1.3 | sorry | W1 | S2 |
-| WeylLow/Quadratic | `claim_R` † | 1.4 (ii) | sorry | W2 | S2 |
-| WeylLow/Quadratic | `sum_inv_sqrt_le` † | 1.4 (iii) | sorry | W2 | S2 |
-| WeylLow/Quadratic | `quad_main` | 1.4 | sorry | W2 | S2 |
-| WeylLow/Quadratic | `invTop_two` | 1.4 | sorry | W2 | S2 |
+| WeylLow/Vinogradov2 | `coprime_approx` † | 3.3 | **proved** (statement unchanged) | W1 | S2 |
+| WeylLow/Vinogradov2 | `vinogradov2` | 1.3 | **proved** (+ aux. `m_near`, `good_class_card`, `good_zero_card`, `good_card_le_pos`, `good_card_le`, private `distInt_neg'`) | W1 | S2 |
+| WeylLow/Quadratic | `claim_R` † | 1.4 (ii) | **proved** (W2, statement unchanged) | W2 | S2 |
+| WeylLow/Quadratic | `sum_inv_sqrt_le` † | 1.4 (iii) | **proved** (W2, statement unchanged) | W2 | S2 |
+| WeylLow/Quadratic | `quad_main` | 1.4 | **proved** (W2) | W2 | S2 |
+| WeylLow/Quadratic | `invTop_two` | 1.4 | **proved** (W2) | W2 | S2 |
 | WeylLow/Expo2 | `lowExpo`, `lowA`, `lowE`, `lowC`, `lowF` (defs) | 1.5 | def | — | S2 |
 | WeylLow/Expo2 | `lowExpo_table` | 1.5 | **proved** (`decide`, from scratch) | — | S2 |
 | WeylLow/Expo2 | `lstep_f1`, `lstep_c1` † | 1.5 | sorry | W3 | S2 |
@@ -126,24 +135,26 @@ statement here is T0's and a leg may restate it (none is a final theorem). Stage
 | DigitSumLow/Main | `low_C` | 2.1, App. A | instance of `low_C_gen`, `invTopLow`, `lowExpo_props` (from scratch) | W3 | S2 |
 | Dyadic/Level | `QD`, `VD`, `massD` (defs) | 1.6 | def | — | S3 |
 | Dyadic/Level | private `range_split`, `disj_split`, `gJ` (def), `prod_gJ` | 3.2, App. B | **proved** (verbatim copies of `Core/Compare`) | — | S3 |
-| Dyadic/Level | `transfer_dy` | 1.6 | sorry | D1 | S3 |
-| Dyadic/Level | `level_mass_dy` | 1.6 | sorry | D1 | S3 |
-| Dyadic/Level | `massD_le` † | 1.6, 3.3 | sorry | D1 | S3 |
+| Dyadic/Level | `transfer_dy` | 1.6 | **proved** (D1; axioms clean) | D1 | S3 |
+| Dyadic/Level | `level_mass_dy` | 1.6 | **proved** (D1; axioms clean) | D1 | S3 |
+| Dyadic/Level | `massD_le` † | 1.6, 3.3 | **proved** (D1; axioms clean; T0's statement kept) | D1 | S3 |
+| Dyadic/Level | aux. `arc_class_mass`, `bn_lt_dy`, `class_pow_le`; private copies `den_le_of_mul_eq`, `pval_eq_sum` (`Core/Transfer`) (D1) | 1.6 | **proved** (axioms clean) | D1 | S3 |
 | Dyadic/Big | `CoreHypD` (structure) | 3.4 | def | — | S3 |
-| Dyadic/Big | `chi_sub_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
-| Dyadic/Big | `mid_nonsmooth_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
-| Dyadic/Big | `mid_smooth_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
-| Dyadic/Big | private `prod_le_pow_of_blocks` | 3.1 | sorry (copy) | D2 | S3 |
-| Dyadic/Big | `mid_none_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
-| Dyadic/Big | `mid_bound_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
-| Dyadic/Big | `big_sum_dy` | 1.6, 3.1 | sorry (copy) | D2 | S3 |
-| Dyadic/Generic | private `shell_point` | 3.2 | sorry (copy) | D2 | S3 |
+| Dyadic/Big | `chi_sub_dy` | 1.6, 3.1 | **proved** (D2; axioms clean) | D2 | S3 |
+| Dyadic/Big | `mid_nonsmooth_dy` | 1.6, 3.1 | **proved** (D2; axioms clean) | D2 | S3 |
+| Dyadic/Big | `mid_smooth_dy` | 1.6, 3.1 | **proved** (D2; axioms clean) | D2 | S3 |
+| Dyadic/Big | private `prod_le_pow_of_blocks` | 3.1 | **proved** (D2, verbatim) | D2 | S3 |
+| Dyadic/Big | `mid_none_dy` | 1.6, 3.1 | **proved** (D2; axioms clean) | D2 | S3 |
+| Dyadic/Big | `mid_bound_dy` | 1.6, 3.1 | **proved** (D2; axioms clean) | D2 | S3 |
+| Dyadic/Big | `big_sum_dy` | 1.6, 3.1 | **proved** (D2; axioms clean) | D2 | S3 |
+| Dyadic/Generic | private `shell_point` | 3.2 | **proved** (D2, verbatim) | D2 | S3 |
 | Dyadic/Generic | private `avg_mul_left` | App. B | **proved** (verbatim copy) | — | S3 |
-| Dyadic/Generic | `shells_dy` | 1.6, 3.3 | sorry | D2 | S3 |
-| Dyadic/Generic | `compare_dy` | 3.3 | sorry | D2 | S3 |
-| Dyadic/Generic | `core_main_dy` | 3.3 | sorry (copy) | D2 | S3 |
-| Dyadic/Generic | `core_B_dy` | 3.3 | sorry (copy) | D2 | S3 |
-| Dyadic/Generic | `core_rel_dy` | 3.3 | sorry (copy) | D2 | S3 |
+| Dyadic/Generic | `shells_dy` | 1.6, 3.3 | **proved** (D2; `sorryAx` only via `level_mass_dy`) | D2 | S3 |
+| Dyadic/Generic | `compare_dy` | 3.3 | **proved** (D2; `sorryAx` only via `level_mass_dy`) | D2 | S3 |
+| Dyadic/Generic | `core_main_dy` | 3.3 | **proved** (D2; via `level_mass_dy`) | D2 | S3 |
+| Dyadic/Generic | `core_B_dy` | 3.3 | **proved** (D2; via `level_mass_dy`) | D2 | S3 |
+| Dyadic/Generic | `core_rel_dy` | 3.3 | **proved** (D2; via `level_mass_dy`) | D2 | S3 |
+| Dyadic/Generic | `low_B_dy`, `low_C_gen_dy` (new at D2) | 2.1, 2.3 | **proved** (D2; `sorryAx` only via `level_mass_dy`) | D2 | S3 |
 | Dyadic/Main | `sum_lin_geom` † | 1.6, 3.3 | sorry | D3 | S3 |
 | Dyadic/Main | `lowParamsD`, `gD` (defs) | 2.3, App. A | def | — | S3 |
 | Dyadic/Main | `low_coreHypD` | 2.3, 3.1 | sorry (statement new at T0) | D3 | S3 |
@@ -234,3 +245,83 @@ three bracket bounds are the local `t1`, `t2`, `t3` inside `low_Eadd`, not separ
   `mul_le_mul_of_nonneg_left`); `low_Eadd` carries `set_option maxHeartbeats 400000 in`
   (build of the module ≈ 46 s).
 - Nothing false or inconsistent found.
+
+## W1 (2026-12-12, milestone W1)
+
+- `coprime_approx`: `dirichlet`, z₀ := round(Qβ), g := gcd(z₀, Q); q := Q/g, z := z₀/g;
+  `Int.gcd_ediv_gcd_ediv_gcd_of_ne_zero_right`, `Nat.cast_div`, `Int.cast_div`, `div_le_self`.
+- Sub-lemmas (all public, in `WeylLow/Vinogradov2`; m_h := q·round(hβ) − h·z):
+  `m_near` (|hν − m_h| = q‖hβ‖ for qβ = z + ν); `good_class_card` (any set of good h with one value w of
+  m_h: ≤ 2ε/|ν| + 1; same residue mod q from `Int.dvd_of_dvd_mul_left_of_gcd_one` + `Nat.modEq_iff_dvd`,
+  injection h ↦ h/q, `card_nat_le`); `good_zero_card` (m_h = 0: injection h ↦ h/q into Icc 1 ⌊ε/ν⌋₊);
+  `good_card_le_pos` (ν > 0: `card_filter_add_card_filter_not` on m_h = 0, then
+  `card_eq_sum_card_image` with image ⊆ `Icc 1 ⌊Hν + 1/2⌋`); `good_card_le` (ν ≠ 0, via −β, −z).
+  `vinogradov2` then follows the end of `WeylTop.vinogradov` with the new count (no strict inequalities
+  needed: |ν| ≤ η/8 suffices).
+- `distInt_neg` exists in `DigitSumCore/Dist` but `WeylLow` does not import digitsum-crude, so a private
+  copy `distInt_neg'` is in the file.
+- Hypotheses not used: `hη1` of `vinogradov2` (η ≤ 1). Nothing false or inconsistent found.
+
+
+
+## W2 (2026-12-12, milestone W2)
+
+- `WeylLow/Quadratic` sorry-free (579 lines); `claim_R`, `sum_inv_sqrt_le`, `quad_main`, `invTop_two`
+  proved with statements unchanged; axioms propext/Classical.choice/Quot.sound (after W1's hand-in).
+- Sub-lemmas (public): `quad_vdc` (1): ∃ w, 0 ≤ w_h ≤ M, `w_h * distInt (h*(2γ₂)) ≤ 1/2`, |S|² ≤ M + 2Σw
+  (the product form, so ‖βh‖ = 0 needs no case; `differencing 1`, `van_der_corput`, `linear_sum_bound`);
+  `off_point` (one h with q ∤ h: w ≤ (2q/3)(1/r + 1/(q−r)), r = hz mod q, via `min_emod_le_distInt`,
+  `distInt_add_ge`); `fiber_card_le` (one class of hz mod q in [1, M): ≤ M/q + 1, injection h ↦ h/q);
+  `sum_inv_reflect`, `sum_inv_Ico_le` (`harmonic_le_one_add_log`); `off_class_le` (i): ≤ (20/3)M(1 + ln 4M);
+  `on_point`, `on_class_le` (iii): S ≤ M²/q and S²|ν| ≤ 2M²/q (ν := qβ − z, so q²|ξ| = q|ν|);
+  `abs_le_distInt` (|x| ≤ 1/2 → |x| ≤ ‖x‖), `inv_sqrt_succ_le`.
+- **Route differs from §1.4 (i) in one bound, not in any statement:** 1/min(ρ, q−ρ) ≤ 1/ρ + 1/(q−ρ)
+  and H_{q−1} ≤ 1 + ln 4M, i.e. ln 4M where the blueprint has ln 2M. Claim R holds with ln 4M
+  (`claim_R4`: 213.5 ≤ 256 at u = t = 1); `claim_R` as stated is derived from it and is not used.
+- Nothing false or inconsistent found.
+
+## D2 (2026-12-12, milestone D2, stage S3)
+
+- `Dyadic/Big`: the bodies of `chi_sub`, `mid_nonsmooth`, `mid_smooth`, `prod_le_pow_of_blocks`,
+  `mid_none`, `mid_bound`, `big_sum` (`Core/Compare`) pasted under T0's statements by a script; the only
+  edits: `mid_*` → `mid_*_dy` in the calls, and in `big_sum_dy` `G := Real.log b + 4` (`hG1` from
+  `Real.log_nonneg`; the envelope bound is `sum_env_le hb2 θ` itself, no `.trans H.hG`). Private
+  `range_split`, `disj_split` copied verbatim into `Big` (used by `big_sum_dy`). Compiled first time.
+- `Dyadic/Generic`: `shell_point` verbatim; `shells_dy` = `shells` with
+  `level_mass_dy hA hd H.hb H.hw PD θ (T (j+1)) _` and the summand `massD … (T (j+1)) / T j` (exactly
+  `H.hsmall`); `compare_dy`, `core_main_dy`, `core_B_dy`, `core_rel_dy` = the core's bodies with `_dy`
+  names (`hG0 : 0 ≤ ln b + 4` in `core_rel_dy`). Compiled first time.
+- **New (for D3), in `Dyadic/Generic`; `Generic` now also imports `DigitSumLow.Main`:**
+  `low_B_dy` and `low_C_gen_dy` = `low_B`, `low_C_gen` for any `H : CoreHypD b w D a e c f a' κ₀ K₁ K₂
+  Lam T₀ T Esmall` with `hE : Esmall + Ebig … T₀ (ln b + 4) ≤ 2/b^(2A+1)` and the size facts
+  `hb : 1000 ≤ b`, `hD4 : 4 ≤ D`, `hN64 : 64 ≤ w − 2D`, `hwd : a′ + 2d + 3 ≤ w` (κ₀ = 1 in
+  `low_C_gen_dy`). Conclusion of `low_C_gen_dy` = that of `low_C_dy` verbatim. **D3's `low_C_dy`** is then
+  `low_C_gen_dy d _ _ _ _ (WeylLow.invTopLow d _) hd b hb P … A hAdef D K₁ K₂ (⌈lam b * K₁⌉₊)
+  (b^(k*m)) (lowT b k m) Esmall″ hD4 hN64 hwd (low_coreHypD …) (low_EaddD …) C … ` after `subst hD`
+  (with `p := lowParamsD (lowE d) (lowF d) k b a' 1 A`): `hb` from `b_ge hk (gD ≥ 5) hK`; `hD4`,
+  `hN64`, `hwd` by the same `rfl`-definitions + `Nat.mul_le_mul` + `omega` block as in `low_B`
+  (`DigitSumLow/Main`); `A ≥ 1` and `w ≤ b^A` from `hAdef` as in `low_C_gen`. Still needed from the
+  director's note 1: `5 ≤ gD d`, and `a ≤ c + 1`, `e ≤ f` for the low exponents.
+- `#print axioms`: Big's seven: propext, Classical.choice, Quot.sound. Generic's: the same + `sorryAx`,
+  which enters only through `level_mass_dy` (D1, used in `shells_dy`). `Check.lean` (not mine) does
+  not print `low_C_gen_dy`; worth adding at D3.
+- Nothing false or inconsistent found; no statement or definition of the blueprint changed.
+
+## D1 (2026-12-12, milestone D1, stage S3)
+
+- `transfer_dy`: the body of `transfer` (`Core/Transfer`) with the private helpers `den_le_of_mul_eq`,
+  `pval_eq_sum` copied; after Theorem A's `Q`, `i := Nat.log 2 Q` (`Nat.pow_log_le_self`,
+  `Nat.lt_pow_succ_log_self`, `Nat.log_mono_right` for `i ≤ I_T`); den ≤ Q·L ≤ 2^(i+1)·b^a′ = `QD` (`rfl`);
+  the distance chain ends at `V_T·ℓ` and then `V_T ≤ (V_T/2^i + 1)·2^i ≤ VD·Q` (`Nat.lt_div_mul_add`).
+- `level_mass_dy`: new public helper `arc_class_mass` (the body of the core's `level_mass` for any finset
+  `S` of frequencies all on the arcs `(Q, V)`, G = ln b + 4, `sum_env_le` directly); each `h` of the level
+  set gets a class by `Classical.choose` of `transfer_dy`, and `Finset.sum_fiberwise_of_maps_to` splits the
+  sum into the `I_T + 1` classes, each bounded by `arc_class_mass` (= the summand of `massD`).
+- `massD_le` (T0's statement kept, no restatement): `bn_lt_dy` (ℕ: b^(n_i) < T^(e+f), the chain of §1.6:
+  2^i ≤ 2^a T^e ≤ V_T, x := V_T/2^i ≥ 1, 2(x+1)+1 ≤ 5x, x·2^i ≤ V_T) and `class_pow_le` (= `G_pow_low`'s
+  proof with e + f for 2e + f); then termwise `Finset.sum_le_sum` and `sum_const`. Only 5·2^(a+c+4) ≤ b
+  (§1.6's form) is used, not §2.1's 5·2^(2a+c+4).
+- Pitfall: `rw [← nsmul_eq_mul, ← card_range, ← sum_const]` on the goal gave a stuck `AddLeftMono ?m`;
+  `le_trans (Finset.sum_le_sum (g := const) …) (le_of_eq (by rw [sum_const, card_range, nsmul_eq_mul]))`
+  works. Everything else compiled first time.
+- Nothing false or inconsistent found; no statement or definition changed.

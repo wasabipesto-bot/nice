@@ -4,6 +4,7 @@ Resonant (R <= 16) long ends: tau/Q should be a rational cube (x = lambda m + C/
 import sys, ast, glob
 from collections import Counter
 rows = [ast.literal_eval(l) for f in sys.argv[1:] for l in open(f) if l.startswith('{')]
+for r in rows: r["Rrel"] = r["R"] / ((r["b"]-1)//r["g"])
 print("long ends (N >= 0.085 m):", len(rows), "bases", len({r['b'] for r in rows}))
 def cube_ok(t, q):
     if t is None: return False
@@ -11,7 +12,7 @@ def cube_ok(t, q):
         for C in range(-200, 201):
             if q * C**3 == t * D**3: return True
     return False
-for lab, sel in (("nonresonant R>16", lambda r: r['R'] > 16), ("resonant R<=16", lambda r: r['R'] <= 16)):
+for lab, sel in (("nonresonant Rrel>=1/64", lambda r: r['Rrel'] >= 1/64), ("resonant R<=3", lambda r: r['R'] <= 3)):
     S = [r for r in rows if sel(r)]
     print(f"\n== {lab}: {len(S)}")
     print(" g distribution:", sorted(Counter(r['g'] for r in S).items()))

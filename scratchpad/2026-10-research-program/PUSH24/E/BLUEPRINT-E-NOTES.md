@@ -58,6 +58,33 @@ entry for `conj6` prepended, as `scratch-l` did for `conj10`); `.lake/packages/`
 symbolic links with absolute targets to `~/research/leanc/conj6/.lake/packages/*`. No `lake update`, no cache
 download.
 
+## 4. What compiled in the scratch package (logs under `scratch-e/logs/`)
+
+| file | content | state | log |
+|---|---|---|---|
+| `ScratchE/Defs.lean` (167 lines) | `kapE lamE posE famE ResK resWK excE midE`; the statements of the E1 group (`ResK_congr`, `resWK_congr`, `card_resK_le`, `sum_resWK_le`, `gcd_dvd_of_primepow_free`, `dvd_of_mul_primepow_free`, `big_ltK`, `big_leK`, `res_of_g1K`, `es_resK`, `joint_countK`, `card_famE_le`, `card_div_le`, `card_excE_le`, `E1`, `E1_block`) | all type-check with `sorry`; `Res_iff_ResK` proved (`Iff.rfl`) | `b01-defs.log` |
+| `ScratchE/Moments.lean` (109) | `dg missing GoodFibre KL`; `prod_one_sub_bonf`, `count_in_set`, `count_avoid`, `binom_moment`, `tail_small`, `one_add_pow_le`, `avoid_small`, `moment1`, `moment2`, `fibre_var`, `fibre_lln`, `mu_near` | statements, `sorry` | `b04-all.log` |
+| `ScratchE/Roots.lean` (138) | `root_len`, `I_convex`, `card_I_ge`, `card_partial_le`, `card_block_fibres`, `distinctLetters_eq`, `distinct_vs_missing`, `lamL kapL midL`, `paramsL`, `LLN`, `LLN_cov`, `almost_all_lower`, `Theta`, `numericsT`, `theta_holds`, `T6_of_theta`, `theta_I`, `conj6_theta`, `E3` | statements, `sorry`; `T6_iff : Conj6.T6 ↔ Theta 633 1000` proved (`Iff.rfl`) | `b04-all.log` |
+| `ScratchE/Try1.lean` (165) | **proved:** `gcd_dvd_of_primepow_free'`, `dvd_of_mul_primepow_free'` (E-D1's arithmetic), `bonf_sign`, `prod_one_sub_bonf'` (E-D2's inequality), `numericsT'` (θ = 0.6405) | no `sorry`, first attempt | `t01-try1.log` |
+| `ScratchE/Try2.lean` (179) | **proved:** `big_ell2`, `card_midE`, `paramsL'` (the first five conjuncts; needs `set_option maxRecDepth 20000`), `mu_near'`, `count_in_set'` (from `E1` as stated) | no `sorry` of their own | `t03-try2.log` |
+| `ScratchE/Try3.lean` (140) | **proved:** `count_avoid'` (the moment lemma, from `E1` as stated, with `hρ : 1 ≤ ρ`) | no `sorry` of its own, first attempt | `t04-try3.log` |
+
+Pitfalls met in the scratch package:
+
+- `∀ n' ∈ Finset.Ico …, n' ∈ Niceness.I b` did not synthesise `DecidablePred` inside a `filter`; `open Classical in`
+  before the statement (`card_partial_le`).
+- `omega` hit "maximum recursion depth" in `paramsL'` (hypotheses with `10 ^ 9 * q ≤ b` and the 31-digit literal):
+  `set_option maxRecDepth 20000 in` before the theorem cures it.
+- `Finset.card_eq_sum_card_fiberwise` wants `Set.MapsTo f ↑s ↑t`: give it `fun x hx => Finset.mem_coe.2 (…
+  (Finset.mem_coe.1 hx) …)`.
+- When two equations rewrite nested patterns (`e1 : A = …`, `e2 : A * c = …`), `rw [e2, e1]`, not `rw [e1, e2]`.
+- `if_pos`, `if_neg`, `if_true`, `if_false`, `dif_pos` are deprecated (they still work): `ite_cond_eq_true`,
+  `ite_true`, `dite_eq_left`, or `simp [h]`.
+- `count_avoid` needs `1 ≤ ρ` for the constant 3 (2/b^ρ ≤ 1); the first statement (in `Moments.lean`) lacks it.
+
 ## State
 
-(see the end of the file; updated at every step)
+- 2026-12-12 03:31 UTC: scratch package builds (three statement files, three files of test proofs); check script
+  written and passing (`blueprintE_check_out.txt`, 509,834 checks, 10 s); blueprint: §0 only. Next: write the
+  blueprint §1–§7; then more test proofs if there is room (`tail_small`, `card_div_le`, `card_famE_le`,
+  `es_resK`).

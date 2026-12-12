@@ -67,6 +67,10 @@ import Ladder
 #print axioms Ladder.bpow_ps_le  -- ParamsJ
 #print axioms Ladder.G_pow_arcs  -- ParamsJ
 #print axioms Ladder.GJ_facts  -- ParamsJ
+#print axioms Ladder.paramJ_le  -- ParamsJ (M6)
+#print axioms Ladder.TJ_strictMono  -- ParamsJ (M6)
+#print axioms Ladder.hsmall_termJ  -- ParamsJ (M6)
+#print axioms Ladder.etaL_leJ  -- ParamsJ (M6)
 #print axioms Ladder.side_aux  -- MainJ
 #print axioms Ladder.lower_arith  -- MainJ
 
