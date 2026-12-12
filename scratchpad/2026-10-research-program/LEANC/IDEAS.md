@@ -182,3 +182,31 @@
   (≈790-digit comparisons), not the 4004-digit pair 13301/4004 that the blueprint (N38) proposed. For d = 5 the
   upper bound x₀(1030) ≤ 32060.29 is the tightest (φ margin 1.5·10⁻⁷ relative: x₀ sits just below 32060.29);
   with only 7 Taylor terms the certificate margin is 2·10⁻⁹, so use ≥ 9 terms. Nothing false.
+
+## Blueprint T (PUSH24 line T, lower base thresholds), 2026-12-12; details in `PUSH24/T/BLUEPRINT-T.md`
+
+1. **The Vinogradov-type lemma loses a factor q and a square of η.** With the approximation qβ ≈ z in lowest
+   terms, the good h are counted by the integer m = q·n_h − h·z nearest to hν (ν = qβ − z): at most ε/ν for
+   m = 0 and 2ε/ν + 1 for each of the ≤ Hν + 1/2 other values. Result: ‖qβ‖ ≤ 4ε/(ηH) (written 64ε/(η²H)) and
+   only ηH ≥ 2 is needed (written H ≥ 64/η²). In the recursion: f_d = 2f + 2e + 2 in the main case (written
+   2f + 4e + 4). (§1.3, §1.5.)
+2. **Degree 2 directly:** `InvTop 2 3 2 13 4` (written (6, 2, 16, 6)) from Σ_h min(M, 1/(2‖2γ₂h‖)), Dirichlet
+   with N = 4M, and min(x, y) ≤ √(xy) on the class q | h, which avoids the logarithm of the classical
+   argument; it also gives the joint bound Q·‖Qγ₂‖ ≤ 2⁶δ⁻⁴M⁻² for M ≥ 2⁸δ⁻³. With cube roots: f = 3. (§1.4, §1.9.)
+3. **New exponents** (25, 10, 39, 14) and (117, 42, 141, 50) for d = 3, 4: g = 2e + f = 8, 34, 134 against
+   10, 46, 218. e_d is unchanged; reducing it needs a bilinear Vinogradov lemma with a weighted hypothesis
+   (Σ_h 1/q_h), which I could not prove (§1.9.4).
+4. **Lemma 5.1 throws away a factor Q in the arc radius** (C5b's remark, now used): |α − r| ≤ V_T/(Q·b^w) with
+   the same Q that bounds the denominator; in dyadic classes of Q the envelope mass is T^(e+f), not
+   T^(2e+f) (g = 6, 24, 92). It cannot be had through `CoreHyp`: `big_sum` asks for the whole structure and the
+   field `hsmall` is unsatisfiable when (2e + f)·ln G ≥ ln b. A core split into `CoreHypBig` (structural
+   fields) and a separate small-frequency hypothesis would have made this a new instance instead of a copy:
+   worth doing if the core is ever revised. (§1.6, §3.4.)
+5. **The threshold is one inequality**, κ = g·ln(ln b + 4)/ln b < 1; with κ = 1 − 1/k and levels (b^m·2^j)^k the
+   whole of Lemma 7.4 is natural-number arithmetic for every k (the crude package is k = 2). (§1.2, §2.2.)
+6. **The floor of the method**: (L¹ norm of one digit's kernel)^(2d) < b, i.e. ln b ≳ 7.8, 14.5, 22.3 for
+   d = 2, 3, 4 with ideal inputs (true large-value count T^(2d), kernel norm (2/π) ln b + O(1)). Bases 2 and
+   10 need cancellation over h. (§1.8.)
+7. `epsB_le` and `main_lower` of the exact package are generic in D but stated under `HypB`; generic
+   statements (`epsB_le_gen`, `main_lower_gen`: b ≥ 1000, D ≥ 4, 2D ≤ w, N′ ≥ 64) would serve any further
+   parameter family. `G_pow_le` hides the natural-number fact b^n < T^g that every package wants.

@@ -1,6 +1,6 @@
 # BLUEPRINT-T: the digit-sum theorem with a low base threshold (`digitsum-low`)
 
-Written 2026-12-12 02:15–03:20 UTC by the blueprint runner of line T (PUSH24). The mathematics it changes is
+Written 2026-12-12 02:15–02:55 UTC by the blueprint runner of line T (PUSH24). The mathematics it changes is
 `DAN12/C10U/PROOF.md` (cited "PROOF §x"); the Lean it builds on is `LEANC/weyl-top`, `LEANC/digitsum-crude`
 (`DigitSumCore`, `DigitSumCrude`), `LEANC/digitsum-exact` (cited by declaration name; all names below were
 `#check`ed on eventeo, Lean 4 v4.36.0, Mathlib rev fc4f59e5). Checks: `PUSH24/T/blueprintT_check.py`, output
@@ -35,7 +35,7 @@ S3 5.5, 5.8, 6.9 (k = 4), and up to 8.1, 8.3, 9.6 in the limit.
 
 What each lever contributed (d = 2, limit k → ∞, in ln B₀): κ → 1: 151.4 → 37.2; Theorem A′ (g: 10 → 8):
 → 27.6; dyadic arcs (8 → 6): → 18.8. Levers found but not designed (§1.9) would give g = 5 or 4 for squares
-(ln B₀ → 14.7 or 10.8). **The method itself stops near ln b ≈ 7.8 for squares and 14.5 for cubes** (§1.8): it
+(ln B₀ → 14.6 or 10.8). **The method itself stops near ln b ≈ 7.8 for squares and 14.5 for cubes** (§1.8): it
 bounds Σ_h |F̂(h)|·|Z(h)| by absolute values, and that needs (L¹ norm of one digit's kernel)^(2d) < b.
 
 ## 1. The levers, with the mathematics
@@ -212,7 +212,7 @@ structure without `hsmall` (`CoreHypD`, §3.4): a copy of `Core/Compare` lines 2
 - **2^(2a+c+4) ≤ b** is used for Q_{T₀} ≤ b^K₁, V_{T₀} ≤ b^K₂, p₀ ≤ 2K₁ − 1, s₀ ≤ K₂ and b^n < T^g. With the
   exponents of Theorem A′ it reads b ≥ 2^23, 2^93, 2^379 (d = 2, 3, 4), far below the (K_k) thresholds
   2^39.9, 2^254.9, 2^1318.9 (S2, limit) and 2^27.0, 2^165.4, 2^847.1 (S3, limit; there the condition is
-  5·2^(2a+c+4) ≤ b: 2^25.4, 2^95.4, 2^381.4). So **(K_k) is the only binding condition in every stage**; the
+  5·2^(2a+c+4) ≤ b: 2^25.3, 2^95.3, 2^381.3). So **(K_k) is the only binding condition in every stage**; the
   Lean theorems keep 2^(2a+c+4) ≤ b as a hypothesis (as `crude_C` does). It could be removed altogether by adding
   ⌈(2a + c + 4)/L⌉ to K₁, K₂ and c₀; not designed, since it never binds for d ≤ 4.
 - **e^40** was a convenience of the written numerics (b ≥ 128, 12 ≤ b^(1/2), …); nothing here needs it.
@@ -239,7 +239,7 @@ structure without `hsmall` (`CoreHypD`, §3.4): a copy of `Core/Compare` lines 2
 
 ### 1.9 Levers seen and not designed (with the reason)
 
-1. **f′₂ = 3** (g′₂ = 7, g″₂ = 5; ln B₀ → 23.1 / 14.7 in the limit). In §1.4 (iii) use min(x, y) ≤ x^(1/3)y^(2/3) and
+1. **f′₂ = 3** (g′₂ = 7, g″₂ = 5; ln B₀ → 23.1 / 14.6 in the limit). In §1.4 (iii) use min(x, y) ≤ x^(1/3)y^(2/3) and
    Σ_{j≤J} j^(−2/3) ≤ 3J^(1/3): q|ξ| ≤ 21δ⁻³M⁻²/√q; start the main case at M² ≥ 2¹⁶δ⁻⁵ (Claim R then needs
    84·M^(1/5) ≥ 2 + (80/3)(1 + ln 2M), true for M ≥ 256), so e + f = 5. Sound as far as I checked, but it puts
    fractional powers into the least comfortable Lean file; a follow-up leg once `quad_main` exists.
@@ -327,7 +327,7 @@ a′ ≤ 40, κ₀ ∈ {1, 3}, A ≤ 300); the shell sums with the true p_T, s_T
 
 **The rest is the written §9 with D any integer** (`epsB_le_gen`, `main_lower_gen`): under λ ≤ 10⁻³, D ≥ 4,
 b ≥ 1000, N′ ≥ 64: ε(b, w, s) ≤ 25λ + 0.43w^(−1/3) and (b − 1)ν_I(s)U_w(s) ≥ 1.36·b⁻¹w^(−1.1535) =: m_low (it needs
-M ≥ b², from w ≥ a′ + 2d + κ₀ + 2, true as W ≥ 2K₂ ≥ 4fm ≥ 2d + … with f ≥ d). Then `core_rel`:
+M ≥ b², from w ≥ a′ + 2d + κ₀ + 2, true as W ≥ 2K₂ + 2Y ≥ 4fm + 2(a′ + κ₀ + 6) and f ≥ d). Then `core_rel`:
 |ϑ| ≤ 25λ + 0.43w^(−1/3) + E_add/m_low, and E_add/m_low = (2/1.36)·b^(−2A)·w^(1.1535) ≤ 1.48·w^(−2)·w^(4/3) =
 1.48·w^(−2/3) ≤ 0.0148·w^(−1/3) (w ≤ b^A; w^(−1/3) ≤ 1/100 for w ≥ 10⁶). Total ≤ 25λ + 0.45w^(−1/3). Theorem C's
 reduction (`polyData_C`, `count_eq`, `nu_bracket`, `RP_zero`) is unchanged, with A := max(1, `Nat.clog b w`). ∎
@@ -492,8 +492,8 @@ parameter sets). Output `blueprintT_check_out.txt`: 0 failures.
 | TA | independent rebuild and audit of the statements against §2.1, §1.5 and `LEANC/BLUEPRINT.md` §2 | each stage | | |
 
 Order with two builders: T0 alone; then {T1, T2, T3} ∥ {W1, W2}; then W3; then D1 ∥ D2; then D3. Before W1/W2
-start, an independent paper check of §1.3–§1.5 (one checker, an hour) is worth more than a leg. Total ≈ 3
-legs for stages 1–2, ≈ 2 more for stage 3.
+start, an independent paper check of §1.3–§1.5 (one checker, an hour) is worth more than a leg. Total ≈ 3¾
+legs for stages 1–2 (1¾ + 2), ≈ 1¾ more for stage 3.
 
 ## 6. Risks and open choices
 
@@ -521,3 +521,66 @@ not needed). O4: whether to take lever §1.9.1 (f′₂ = 3) as a fourth stage.
 **Not settled.** Whether e_d can be reduced (§1.9.4); the lowest g for d ≥ 3 by any elementary argument;
 whether "w ≥ b implies the range conditions" holds for the new parameters (it depends on k); timings of
 `decide` for `lowExpo_table` beyond d = 4.
+
+## Appendix A. The final statements, verbatim from the compiled `ScratchT/Defs.lean`
+
+(Inside `namespace DigitSum`, `open Finset WeylTop Polynomial`; `lam`, `cen`, `height`, `nu`, `RP`, `U` are the
+finished packages'. `low_C_written` is the same statement with `gE d`, `expA d`, `expC d`, `expE d`, `expF d`;
+`low_C_dy` the same with `gD d := lowE d + lowF d`, `lowParamsD`, and `hb3 : 5 * 2 ^ (2 * lowA d + lowC d + 4) ≤ b`.)
+
+```lean
+structure LowParams where
+  (k₂ m K₁ K₂ Y D W : ℕ)
+
+noncomputable def lowParams (e f k b a' κ₀ A : ℕ) : LowParams :=
+  let k₂ := (k + 1) / Nat.log 2 b + 1
+  let m := a' + κ₀ + 2 * A + 3 + k₂
+  let K₁ := e * k * m + a' + 1
+  let K₂ := f * k * m + κ₀ + 1
+  let Y := (k - 1) * m + a' + κ₀ + 2 * A + 4
+  let D := ⌈lam b * K₁⌉₊ + 2 * K₁ + K₂ + A + Y + 2
+  { k₂ := k₂, m := m, K₁ := K₁, K₂ := K₂, Y := Y, D := D,
+    W := 2 * D + 17 * (K₁ + 2) * Y * (Nat.log 2 b + 1) }
+
+def gL (d : ℕ) : ℕ := 2 * WeylLow.lowE d + WeylLow.lowF d
+
+theorem low_C (d : ℕ) (hd : 2 ≤ d) (k : ℕ) (hk : 2 ≤ k) (b : ℕ)
+    (hK : (Real.log b + 4) ^ (k * gL d) ≤ (b : ℝ) ^ (k - 1))
+    (hb2 : 2 ^ (2 * WeylLow.lowA d + WeylLow.lowC d + 4) ≤ b)
+    (P : ℤ[X]) (hdeg : P.natDegree = d) (hlead : 0 < P.leadingCoeff)
+    (hpos : ∀ n : ℕ, 0 ≤ P.eval (n : ℤ))
+    (a' : ℕ) (ha' : P.leadingCoeff ≤ (b : ℤ) ^ a')
+    (m : ℕ) (hm : (d * height P) ^ 2 ≤ m) (m₁ : ℕ) (hm₁ : m₁ ≤ 1)
+    (w : ℕ) (hw : w = (Nat.digits b (P.eval (m : ℤ)).toNat).length)
+    (A : ℕ) (hAdef : A = max 1 (Nat.clog b w))
+    (D : ℕ) (hD : D = (lowParams (WeylLow.lowE d) (WeylLow.lowF d) k b a' 1 A).D)
+    (hW : (lowParams (WeylLow.lowE d) (WeylLow.lowF d) k b a' 1 A).W ≤ w)
+    (C : ℝ) (hC0 : 0 ≤ C) (hC : C ≤ 0.33 * Real.sqrt (Real.log w))
+    (s : ℤ) (hs : |s - cen b w| ≤ C * b * Real.sqrt w)
+    (hlam : (C + 1) * D / Real.sqrt w ≤ 1 / 1000) :
+    let count := ((Ico m₁ (m₁ + m)).filter fun n : ℕ =>
+      ((Nat.digits b (P.eval (n : ℤ)).toNat).sum : ℤ) = s).card
+    (∃ η : ℝ, |η| ≤ ((b : ℝ) - 1) / m ∧
+        ((b : ℝ) - 1) * nu b P m₁ m s = RP b P s * (1 + η)) ∧
+    (RP b P s = 0 → count = 0) ∧
+    (RP b P s ≠ 0 → ∃ ϑ : ℝ,
+        |ϑ| ≤ 25 * (C + 1) * D / Real.sqrt w + 0.45 * (w : ℝ) ^ (-(1 / 3 : ℝ)) ∧
+        (count : ℝ) = m * ((b : ℝ) - 1) * nu b P m₁ m s * U b w s * (1 + ϑ))
+```
+
+Notes for the audit: `(Real.log b + 4) ^ (k * gL d) ≤ (b : ℝ) ^ (k - 1)` is (K_k) with natural exponents
+(`k - 1` is a natural subtraction, harmless as `2 ≤ k`); `gL 2 = 8`, `gL 3 = 34`, `gL 4 = 134` by
+`lowExpo_table`; `A` is ⌈log_b w⌉ for w ≥ 2; `count`, `w`, `nu`, `RP`, `U`, `cen`, `height` are as in `theoremC`.
+
+## Appendix B. Names
+
+Checked with `#check` on eventeo (`ScratchT/Probe.lean`, `ScratchT/Names.lean`), all exist: `Int.gcd_div_gcd_div_gcd`,
+`Nat.count_modEq_card`, `Nat.lt_mul_div_succ`, `Real.log_two_lt_d9`, `Finset.card_eq_sum_card_fiberwise`,
+`Finset.sum_fiberwise`, `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`, `Nat.div_mul_le_self`,
+`Nat.log_mono_right`, `harmonic_le_one_add_log`, `Real.log_le_sub_one_of_pos`, `Real.log_mul`, `Real.log_pow`,
+`Real.sqrt_le_sqrt`, `Real.le_sqrt`, `pow_le_pow_iff_left₀`, `Nat.le_induction`, `le_smul_ceilDiv`,
+`Nat.pow_pred_clog_lt_self`, `Real.rpow_le_rpow_of_exponent_le`; of the finished packages: `distInt_neg`,
+`rho_pow`, `crude_term`, `lam_prime_pow`, `height_spec`, `theoremC_core`, and the 31 names of `Probe.lean`
+(`polyData_C`, `count_eq` are in `DigitSumCore.PolySize`; `M_ge_sq`, `w_ge_sq`, `S_le` in
+`DigitSumExact.TheoremB`). Private in the core, hence to be copied where needed: `shell_point`, `gJ`,
+`prod_gJ`, `range_split`, `disj_split`, `prod_le_pow_of_blocks` (`Core/Compare`), `avg_mul_left` (`Core/Generic`).
