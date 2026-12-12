@@ -147,9 +147,9 @@ Milestones (BLUEPRINT-10 §7): T1 `Weyl2`; T2 `Basic`, `Bridge`; T3 `Local`, `Ex
 | `Expand` | `norm_Z10_le_one` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
 | `Expand` | `chi_sub10` | theorem | §6.5, D2.1 | proved (T3) | T3 done |
 | `Transfer` | `phase_poly` | theorem | §6.6, D2.2 | proved (S0) | T4 (S0 done) |
-| `Transfer` | `Z10_eq_weyl` | theorem | §6.6, D2.2 | **sorry** | T4 |
-| `Transfer` | `arc_of_dist` | theorem | §6.6, D2.2 | **sorry** | T4 |
-| `Transfer` | `transfer10` | theorem | §6.6, D2.2 | **sorry** | T4 |
+| `Transfer` | `Z10_eq_weyl` | theorem | §6.6, D2.2 | proved (T4) | T4 done |
+| `Transfer` | `arc_of_dist` | theorem | §6.6, D2.2 | proved (T4) | T4 done |
+| `Transfer` | `transfer10` | theorem | §6.6, D2.2 | proved (T4) | T4 done |
 | `Compare` | `Hyp10` | def | §6.7, D5, D6 | definition | T5 |
 | `Compare` | `eta10` | def | §6.7, D5, D6 | definition | T5 |
 | `Compare` | `Ebig10` | def | §6.7, D5, D6 | definition | T5 |
@@ -169,13 +169,13 @@ Milestones (BLUEPRINT-10 §7): T1 `Weyl2`; T2 `Basic`, `Bridge`; T3 `Local`, `Ex
 | `Compare` | `compare10` | theorem | §6.7, D5, D6 | proved (S0) | T5 (S0 done) |
 | `Compare` | `chi_compare` | theorem | §6.7, D5, D6 | proved (S0) | T5 (S0 done) |
 | `Invert` | `qmod10` | def | §6.8, D7 | definition | T4 |
-| `Invert` | `chi10_coeff` | theorem | §6.8, D7 | **sorry** | T4 |
-| `Invert` | `mu_pow` | theorem | §6.8, D7 | **sorry** | T4 |
-| `Invert` | `chiM10_coeff` | theorem | §6.8, D7 | **sorry** | T4 |
-| `Invert` | `inversion10` | theorem | §6.8, D7 | **sorry** | T4 |
+| `Invert` | `chi10_coeff` | theorem | §6.8, D7 | proved (T4) | T4 done |
+| `Invert` | `mu_pow` | theorem | §6.8, D7 | proved (T4) | T4 done |
+| `Invert` | `chiM10_coeff` | theorem | §6.8, D7 | proved (T4) | T4 done |
+| `Invert` | `inversion10` | theorem | §6.8, D7 | proved (T4) | T4 done |
 | `Binom` | `central_sq` | theorem | §6.9, D8 | proved (S0) | T4 (S0 done) |
-| `Binom` | `choose_ratio` | theorem | §6.9, D8 | **sorry** | T4 |
-| `Binom` | `choose_near_central` | theorem | §6.9, D8 | **sorry** | T4 |
+| `Binom` | `choose_ratio` | theorem | §6.9, D8 | proved (T4) | T4 done |
+| `Binom` | `choose_near_central` | theorem | §6.9, D8 | proved (T4) | T4 done |
 | `Params` | `G10` | def | §6.10 | definition | T6 |
 | `Params` | `T10` | def | §6.10 | definition | T6 |
 | `Params` | `stabIndex_two_pow` | theorem | §6.10 | **sorry** | T6 |
@@ -385,6 +385,18 @@ Checked on paper against §5.5–5.7, §6.10–6.11 before starting: all ten tru
 - `eadd10`: 64G¹⁴ ≤ G²⁰ ≤ G¹⁶⁰⁰ ≤ b; G^(2(p₀+s₀)) ≤ G^6000 ≤ (G^1600)^4 ≤ b⁴ (`hp10`, `hs10`: p₀, s₀ ≤ 1500);
   Ebig ≤ 4b⁴·6/b⁸ = 24/b⁴; 16/b³ + 24/b⁴ ≤ 1/b² — the last as a lemma over a real B.
 
+**T4 result (2026-12-12 00:08 UTC): `Transfer`, `Invert`, `Binom` complete, no `sorry`** (commits `99d7fe8`,
+`ff8c5b1`, `61f56f9` in `t10-t4`; handed in after each module; integration at `61f56f9`, full `lake build` exit 0, 10
+`sorry` warnings left, all in `Params` (8) and `Main` (2)). All 9 statements proved exactly as stated; D2.2, D7, D8 went
+through as written; no deviation. `#print axioms` of `transfer10`, `inversion10`, `choose_near_central`, `compare10`:
+`propext`, `Classical.choice`, `Quot.sound`.
+- New public helpers (no clash): `inArc_mono` (Transfer), `sum_shift_coeff` (Invert: the shift v = e + y of a
+  coefficient sequence supported on [0, N] inside `range (b+1)`, via `Finset.sum_range_add` twice), `choose_ratio_aux`
+  (Binom: D8 (b) for all y ≤ m), `central_ge` (Binom: C(2m,m) ≥ 4ᵐ/(2√m)); private `ee_pow_nat` in Invert (restated core).
+- The plans above are what compiled. `den_dvd_of_mul_eq` (core `Smooth`) is reachable from `Transfer` without a new
+  import. `Z10_eq_weyl`: γ as an `if` chain; after `congr 1`, `simp only [… ↓reduceIte …]; norm_num; ring`.
+- Pitfall: `rw [sum_range_add]` without arguments also rewrites `range (N + 1)` on the other side; give `_ e`.
+
 ## Requests
 
 None.
@@ -435,6 +447,7 @@ New public helpers in `Compare`: `range_split'`, `disj_split'` (restated private
 
 ## Log
 
+- 2026-12-12 00:08 UTC, T4: `Transfer`, `Invert`, `Binom` complete (9 statements), handed in at `61f56f9`, mirrored.
 - 2026-12-11 23:57 UTC, T2: `Basic`, `Bridge` complete (16 statements), handed in at `77b8de7`, mirrored.
 - 2026-12-11 23:49 UTC, T5: `Compare` complete (13 statements), handed in at `97aa5db`, mirrored.
 - 2026-12-11 23:36 UTC, S0: package created from `scratch-10` (scratch package untouched), split into the 11 modules
