@@ -159,10 +159,11 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Bonferroni | `sum_choose_count` | thm | §5.10 | proved (S6) | S6 |
 | Bonferroni | `bonferroni_count` | thm | §5.10 | proved (S6) | S6 |
 | Bonferroni | `powersetCard_filter_card`, `sum_choose_bounds` | thm | helpers (S6) | proved | S6 |
-| Main | `root_spec` | thm | §3.2 named, §5.12 step 4 (statement S0's) | sorry | S7 |
-| Main | `count_ge` | thm | §3.2 named, §5.12 step 6 (statement S0's) | sorry | S7 |
-| Main | `T6_holds` | thm | §1.2, §5.12 | sorry | S7 |
-| Main | `conj6_holds` | thm | §1.2, §5.12 | proved (via `T6_holds`) | S7 |
+| Main | `root_spec` | thm | §3.2 named, §5.12 step 4 (statement S0's) | proved (S7) | S7 |
+| Main | `count_ge` | thm | §3.2 named, §5.12 step 6 (statement S0's) | proved (S7) | S7 |
+| Main | `T6_holds` | thm | §1.2, §5.12 | proved (S7) | S7 |
+| Main | `choose3_ge`, `bracket_ge`, `resW_congr`, `card_J_le` | thm | helpers (S7) | proved | S7 |
+| Main | `conj6_holds` | thm | §1.2, §5.12 | proved | S7 |
 
 Per module (defs / proved / `sorry`): Bridge 1/6/0, Params 9/3/2, Lead 0/0/1, Digits 0/0/4 (after S4: 0/4/0), LinCong 0/0/4 (after S4: 0/4/0, 1 helper),
 Greedy 0/0/2 (after S4: 0/2/0, 5 helpers), Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5 (after S1: 0/15/0, with 4 helpers), Phase 4/2/5 (after S3: 4/13/0, 6 helpers), Resonance 1/0/5 (after S5: 1/5/0), Equi 0/0/1 (after S5: 0/1/0), Bonferroni 0/1/2,
@@ -485,6 +486,25 @@ section's `[DecidableEq ι]` (linter only; the statement is the design's).
 n₀; prefix by b^lam ∣ b^(L−1); interval: x·b^s + a < b^T·b^s = b^(L−1). `count_ge`: S ⊆ D(x) and the hit set ⊆
 D(x), disjoint, `card_union_of_disjoint` + `card_le_card`. `T6_holds`: §5.12 steps 1–8 verbatim.
 
+### S7 result (runner S7, 2026-12-12 01:11 UTC)
+
+**`T6_holds : T6` proved, type unchanged; the package has no `sorry`.** `root_spec`, `count_ge` proved exactly as S0
+stated them; `good_spec` used as S6 proved it; no statement restated, no deviation, no request. No proved statement
+of another module was too weak: every hypothesis of `exists_prefix`, `exists_completion`, `joint_count`,
+`bonferroni_count`, `lead_ok` is supplied by `params_ok`/`good_spec`/`root_spec`, and the conclusions chain as
+§5.12 says. Helpers in `Main` (internal, not in §5.12): `choose3_ge` ((g−2)³ ≤ 6·C(g,3) in ℝ, via
+`Nat.descFactorial_eq_factorial_mul_choose`), `bracket_ge` (the step-7 real inequality: hypotheses in the natural
+numbers' shape, cast to ℝ, then `numerics`), `resW_congr`, `card_J_le`. Hand-ins: integration at `51722db` (Main)
+and `2ca683e` (README), full builds exit 0 with no `sorry` warning (`logs/s7-handin.log`, `logs/s7-handin2.log`);
+`lake env lean Check.lean` (`logs/s7-check.log`): `conj6_holds`, `T6_holds` and every other line
+`[propext, Classical.choice, Quot.sound]` (`root_spec`: `[propext, Quot.sound]`); `Check.lean` unchanged (no
+rename). Package `README.md` written. `Main` builds in ≈ 15 s. Pitfalls met: (1) `add_le_add_left h a` here gives
+`b + a ≤ c + a`: use `add_le_add le_rfl h`; (2) `exists_prefix` needs `(lam := lam b)` named, or the
+`unfold lam` in its `hlam` argument meets a metavariable; (3) `simpa [Nat.factorial]` on `choose_le_pow_div` hit
+the recursion limit: rewrite `((2)! : ℝ) = 2` by `norm_num [Nat.factorial]` first; (4) one `field_simp; nlinarith`
+in `bracket_ge` timed out the whole declaration: state `G²/2 = g²/2/B²` by `ring` and use
+`div_le_div_of_nonneg_right`. `Finset.exists_le_of_sum_le` exists (to_additive of the product form).
+
 ## What to do next
 
 Rounds of §6: S1 (`ExpSum`) ∥ S2 (`Fourier`); S3 (`Phase`) ∥ S4 (`LinCong`, `Digits`, `Greedy`); S5
@@ -510,3 +530,7 @@ Each module depends only on the statements of its imports, so S4 and S6 can run 
 - 2026-12-12 00:58 UTC, runner S6: `Params`, `Bonferroni`, `Lead` done (5 statements proved as stated, 4 helpers, no
   deviation), clone `t6-s6`, handed in at `789fc9b` (integration full build exit 0, 3 `sorry` warnings left, all in
   `Main`; logs `logs/s6-handin-{params,bonf,lead}.log`), mirror synced.
+- 2026-12-12 01:11 UTC, runner S7: `Main` done (`root_spec`, `count_ge`, `T6_holds` proved, statements unchanged, 4
+  helpers, no deviation), clone `t6-s7`, handed in at `51722db` and `2ca683e` (README); integration full build exit 0,
+  **0 `sorry`** (logs `logs/s7-handin.log`, `logs/s7-handin2.log`); `Check.lean`: `conj6_holds`, `T6_holds`:
+  `propext`, `Classical.choice`, `Quot.sound`; package `README.md` written; mirror synced. Remains: audit A6.
