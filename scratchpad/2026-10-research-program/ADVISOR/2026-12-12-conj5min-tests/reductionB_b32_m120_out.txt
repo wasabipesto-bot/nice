@@ -1,0 +1,17 @@
+b=32 m=120: offsets (52): t1=0.15, z=0.27003930, 3-sums distinct: True, min gap 1/100000000 = 1e-08
+  marginals: min entry of A_*, A_j = 0.02211 vs 1/(2(p-1)) = 0.01667: (8) holds
+  states built: 33 strings of length 120; Hc=0; 0.1 s
+   engine: power 2: 138110 sites, F=0 gaps (resolved by sign) total length 0 V (0 gaps)
+   engine: power 3: 209987 sites, F=0 gaps (resolved by sign) total length 0 V (0 gaps)
+   N2/V [51.194, 55.159, 4.394, 4.426, 4.426, 4.427, 4.424, 4.427, 4.425, 4.427, 4.425, 4.427, 4.425, 4.425, 4.425, 4.428, 4.426, 4.426, 4.426, 4.426, 4.426, 4.424, 4.426, 4.426, 4.427, 4.424, 4.427, 4.432, 4.419, 4.385, 2.371, 9.426]
+   N3/V [11.611, 11.228, 11.224, 11.297, 11.224, 11.224, 11.224, 11.224, 11.224, 11.374, 11.224, 11.224, 11.224, 11.224, 11.293, 11.228, 11.224, 11.353, 11.224, 11.954, 11.528, 11.224, 11.224, 11.232, 11.224, 12.715, 11.224, 11.224, 11.314, 11.226, 11.224, 11.611]
+   J col0 ['-1863/31', '1857/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '28/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '-3/31', '59/31', '-3/31', '-3/31', '-3/31', '-3/31', '-2/31', '-3/31', '-3/31', '-1/31', '-3/31', '-65/31', '59/31']
+   J col5 ['0', '0', '0', '0', '58', '-58', '2/31', '2', '2/31', '-63/31', '0', '0', '1/31', '-1/31', '0', '0', '1/31', '0', '0', '0', '-2/31', '0', '-2/31', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+  iteration 0: sum N = 605 (expected 605); rank 31/31; consistent True; sigma_min(J/m) ~ 0.024535772112865673; max|dt| = 1.59; solution in this chamber: False; global order constraints at solution: False; B_actual (65) = 86583; residual at current t: max|N-target| = 47.48 V; 2 s
+   engine: power 2: 138110 sites, F=0 gaps (resolved by sign) total length 0 V (0 gaps)
+   engine: power 3: 209987 sites, F=0 gaps (resolved by sign) total length 1.58492 V (281 gaps)
+  iteration 1: sum N = 473315407820081/775000000000 (expected 605); rank 31/31; consistent True; sigma_min(J/m) ~ 0.001253811932483271; max|dt| = 7.86; solution in this chamber: False; global order constraints at solution: False; B_actual (65) = 1296141; residual at current t: max|N-target| = 53.67 V; 64 s
+   engine: power 2: 138110 sites, F=0 gaps (resolved by sign) total length 0 V (0 gaps)
+   engine: power 3: 209987 sites, F=0 gaps (resolved by sign) total length 11.9519 V (484 gaps)
+  iteration 2: sum N = 506591274679843/775000000000 (expected 605); rank 31/31; consistent True; sigma_min(J/m) ~ 0.0007634334627360377; max|dt| = 23.8; solution in this chamber: False; global order constraints at solution: False; B_actual (65) = 1049924; residual at current t: max|N-target| = 66.53 V; 177 s
+   engine: power 2: 138110 sites, F=0 gaps (resolved by sign) total length 0 V (0 gaps)

@@ -36,7 +36,26 @@ theorem knice_feasible {b k n : ℕ} (hb : 2 ≤ b) (h : Niceness.KNice b k n) :
 /-- the parity obstruction: `b ≡ 3 (mod 4)` and `k` odd exclude every root -/
 theorem not_feasible_parity {b k : ℕ} (hb : 2 ≤ b) (h4 : b % 4 = 3) (hk : k % 2 = 1) (n : ℕ) :
     ¬ n ^ 2 + n ^ 3 ≡ k * (b * (b - 1) / 2) [MOD b - 1] := by
-  sorry
+  intro h
+  have h2 : 2 ∣ b - 1 := by omega
+  have h' := Nat.ModEq.of_dvd h2 h
+  have hev : (n ^ 2 + n ^ 3) % 2 = 0 := by
+    have e : n ^ 2 + n ^ 3 = n ^ 2 * (n + 1) := by ring
+    rw [e, Nat.mul_mod, Nat.pow_mod]
+    rcases Nat.mod_two_eq_zero_or_one n with h0 | h1
+    · simp [h0]
+    · simp [h1, Nat.add_mod]
+  have hodd : (k * (b * (b - 1) / 2)) % 2 = 1 := by
+    obtain ⟨u, rfl⟩ : ∃ u, b = 4 * u + 3 := ⟨b / 4, by omega⟩
+    have e : (4 * u + 3) * (4 * u + 3 - 1) / 2 = (4 * u + 3) * (2 * u + 1) := by
+      rw [show 4 * u + 3 - 1 = 2 * (2 * u + 1) by omega,
+        show (4 * u + 3) * (2 * (2 * u + 1)) = 2 * ((4 * u + 3) * (2 * u + 1)) by ring]
+      exact Nat.mul_div_cancel_left _ (by norm_num)
+    have o1 : (4 * u + 3) % 2 = 1 := by omega
+    have o2 : (2 * u + 1) % 2 = 1 := by omega
+    rw [e, Nat.mul_mod, Nat.mul_mod (4 * u + 3), o1, o2, hk]
+  unfold Nat.ModEq at h'
+  omega
 
 /-- **Theorem F (c)**: the closed form of `KFeasible`, for every `b ≥ 64` and every `k` -/
 theorem feasible_iff {b k : ℕ} (hb : 64 ≤ b) :
@@ -53,10 +72,14 @@ theorem feasible_iff {b k : ℕ} (hb : 64 ≤ b) :
       obtain ⟨N₁, M, w₂, w₃, C⟩ := class_exists hb h5 (by nlinarith)
       -- a root of the class in the residue class of `r` modulo `b − 1`
       have hb1 : 0 < b - 1 := by omega
-      set t := (r % (b - 1) + (b - 1) - N₁ % (b - 1)) % (b - 1) with ht
+      set t := (r + (b - 1) * N₁ - N₁) % (b - 1) with ht
       have htM : t < M := lt_of_lt_of_le (Nat.mod_lt _ hb1) (by have := C.hbM; omega)
       have hcong : N₁ + t ≡ r [MOD b - 1] := by
-        sorry
+        unfold Nat.ModEq
+        rw [ht, Nat.add_mod_mod]
+        have h1 : N₁ ≤ (b - 1) * N₁ := Nat.le_mul_of_pos_left N₁ hb1
+        rw [show N₁ + (r + (b - 1) * N₁ - N₁) = r + (b - 1) * N₁ by omega,
+          Nat.add_mul_mod_self_left]
       refine ⟨N₁ + t, (C.mem _).2 ⟨by omega, by omega⟩, ?_⟩
       exact ((hcong.pow 2).add (hcong.pow 3)).trans hr
 

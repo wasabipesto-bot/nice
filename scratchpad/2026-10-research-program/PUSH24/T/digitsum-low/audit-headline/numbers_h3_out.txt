@@ -1,0 +1,19 @@
+d=2 g=6: hK at 2^28, k=40: True; at 2^27 fails for every k: True; (2^28 itself is not a k-independent fail: True)
+   least k at 2^28 (exact at k and k-1): 40
+   n*ln2+4 <= 23.41: True (value 23.40812); 2341/100^20 <= 2^91: True; p*n = k*g: False, q = k-1: False
+   separate 5*2^23 <= 2^28: True; hK_mono side kg <= (k-1)(n ln2+4): True
+   D (a'=0, A=1, b=2^28, lambda=1): k=40: 13399; k=4 at its own threshold: see AUDIT-HEADLINE
+   limit k->inf: ln b > 18.7465, b > 2^27.045
+d=3 g=24: hK at 2^166, k=332: True; at 2^165 fails for every k: True; (2^166 itself is not a k-independent fail: True)
+   least k at 2^166 (exact at k and k-1): 328
+   n*ln2+4 <= 119.07: True (value 119.06243); 11907/100^48 <= 2^331: True; p*n = k*g: True, q = k-1: True
+   separate 5*2^93 <= 2^166: True; hK_mono side kg <= (k-1)(n ln2+4): True
+   D (a'=0, A=1, b=2^166, lambda=1): k=332: 488655; k=4 at its own threshold: see AUDIT-HEADLINE
+   limit k->inf: ln b > 114.6228, b > 2^165.366
+d=4 g=92: hK at 2^848, k=1272: True; at 2^847 fails for every k: True; (2^848 itself is not a k-independent fail: True)
+   least k at 2^848 (exact at k and k-1): 1091
+   n*ln2+4 <= 592.0: True (value 591.78881); 592^138 <= 2^1271: True; p*n = k*g: True, q = k-1: True
+   separate 5*2^379 <= 2^848: True; hK_mono side kg <= (k-1)(n ln2+4): True
+   D (a'=0, A=1, b=2^848, lambda=1): k=1272: 6339607; k=4 at its own threshold: see AUDIT-HEADLINE
+   limit k->inf: ln b > 587.1505, b > 2^847.079
+k=4 D at 2^40, 2^237, 2^1190: 1119 4383 17055

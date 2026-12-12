@@ -107,7 +107,8 @@ segment position. The digit formula is also used, on its own, in W and R.]
 data (Z₁, d₁, f₁) and (Z₂, d₂, f₂). Choose σ ∈ {−1, 0, 1} with Δ := d₁ + 4σ − d₂ ∈ (−2, 2], and put ρ = |Δ|
 (the distance of d₁ and d₂ mod 4).
 
-If Z₁ = Z₂ + σ, Z₂ ∈ [2, M − 3], and {d₂ + Z₂/M} lies in the arc
+If Z₁ = Z₂ + σ, Z₂ ∈ [1, M − 2] (so that Z₂ + σ ∈ [0, M − 1] is the reduced residue Z₁), and {d₂ + Z₂/M} lies in
+the arc
 𝒜(d₁, d₂) := [4/M, 1 − Δ − 4/M) (if Δ ≥ 0) or [|Δ| + 4/M, 1 − 4/M) (if Δ < 0),
 then the two digits are equal.
 
@@ -210,7 +211,7 @@ ends leaves width 0.25644.
    So some listed pair has ρ ≤ 0.8. [W: on all 4,048 primes P ≡ 1 (mod 3) in [12,500, 100,000), both orders,
    (4), (5) and ρ ≤ 0.748.]
 5. **A collision for that pair.** The good arc has length ≥ 0.2 − 8/M. Cut at Z₂ = 0 and keep the longer piece
-   (length ≥ 0.0998), inside [0, 1). Erode its ends by 2|AB|/(3√P) + 3/M ≤ 0.0159. This keeps Z₂ ∈ [2, M − 3] and
+   (length ≥ 0.0998), inside [0, 1). Erode its ends by 2|AB|/(3√P) + 3/M ≤ 0.0159. This keeps Z₂ ∈ [2, M − 3] ⊂ [1, M − 2] and
    leaves width w₃ > 0.067. Erode 𝓘 for both positions: widths ≥ 0.25644.
    - For (bot, top), ℓ/M ranges over ≥ 2·0.25644 > 1/2 ≥ g/M (α + β − γ odd).
    - For the other pairs it ranges over ≥ (1 + N)·0.25644 ≥ 1.0258 > 1 ≥ g/M.
@@ -256,15 +257,17 @@ of the three segments not carried by m − 2's square (the resonant one is top i
 *Proof.*
 1. **Slopes.** If a = m − 2: r_a ≡ −1 and T ≡ 1. With ω := R and r_c ≡ tω² (t = t_c), U ≡ t(1 + ω), so the
    slopes are ω, C = 2t + (2t − 1)ω and D = (2t − 1) + 2tω. If c = m − 2, the same set arises with ω := T and
-   t = t_a. N(C) = N(D) = 5 − 2t. [R: the actual slopes lie in this set for all 1,820 core primes in
-   [12,500, 40,000).]
+   t = t_a. N(C) = N(D) = 5 − 2t. [R: the actual slopes lie in this set for all 1,353 core primes in
+   [12,500, 40,000), and the 1,354 in [40,000, 70,000) (`check2_R_40000_70000.out`).]
 2. **Class 0.** If d ≤ 0.95, take Z* = 0.0225 (Z-box (0.005, 0.040)) and J* the midpoint of 𝓘. Cov2 gives j ∈ 𝓘
    with Z/M ∈ (0.0067, 0.0383). Then d + (Z + f₀)/M < 0.989, so the digit is 4Z, a class-0 digit of m − 2's square
    by R0(a), at another position.
 
-   If d ≥ 3.75, take the Z-box (0.253, 0.289). Then the floor is 4 and the digit is 4(Z + 1) ≤ 4·0.29M.
+   If d ≥ 3.75, take Z* = 0.271 (Z-box (0.253, 0.289)). Cov2 gives j ∈ 𝓘 with Z/M ∈ (0.2552, 0.2868). Then
+   d + (Z + f₀)/M ∈ (4.0052, 4.2869), so the floor is 4 and the digit is 4(Z + 1) ≤ 4·0.29M.
 
-   The cell coordinates stay ≥ 0.005 from ℤ.
+   With these ranges, the cell coordinates stay ≥ 0.0052 from ℤ (0.0067 in the first case). Only > 12b⁻³ is needed
+   (Lemma Sq(i)). [v1 said 0.005 for the quoted Z-box itself; its lower end gives only 0.003.]
 3. **Pairs.** If ρ ≤ 0.72, the good arc has length ≥ 0.28 − 8/M.
    - (ω, C) and (ω, D): use the longer piece, as in Lemma Ω. ℓ/M ranges over ≥ (|1 − 2t| + N′)·0.25644 ≥ 1.0258,
      respectively (2 + N′)·0.25644.
@@ -274,7 +277,7 @@ of the three segments not carried by m − 2's square (the resonant one is top i
      solution set are invariant under Z ↦ Z + M, since (0, 0, M) ∈ 𝓛. So work on the circle.
      - Positions eroded by 0.010328 give an interval X of length 2·0.26734 + 0.26734 = 0.80203.
      - The good arc eroded by 0.017889 at each end has length ≥ 0.2439. Remove from it the hole
-       (−0.017889 − 2/M, 0.017889 + 2/M) around Z₂ = 0, so that the solution's reduced Z₂ ∈ [2, M − 3]. The hole
+       (−0.017889 − 2/M, 0.017889 + 2/M) around Z₂ = 0, so that the solution's reduced Z₂ ∈ [2, M − 2] ⊂ [1, M − 2], the range the criterion needs. The hole
        has width ≤ 0.0359 < |X|.
      - The two pieces A₁, A₂ satisfy X + A₁ ∪ X + A₂ = X + (arc), because the hole is shorter than X. That is an
        arc of length ≥ 0.80203 + 0.2439 > 1, i.e. all of ℝ/ℤ (if the hole meets only one end, the length is
@@ -291,8 +294,8 @@ of the three segments not carried by m − 2's square (the resonant one is top i
 - Then y < z − 0.72 < 3.03 and x > 8 − 1/M − 3.03 − 3.75. Also x ≤ (8 + 1/M − 2.16)/3, and
   y > (8 − 1/M − 3.03)/2. ∎
 
-[R: on all 7,280 ordered R1 pairs of the 1,820 core primes in [12,500, 40,000): the sum is ±1/M; the 367 pairs
-satisfying (6) all satisfy (7).]
+[R: on all 5,412 ordered R1 pairs of the 1,353 core primes in [12,500, 40,000): the sum is ±1/M; the 268 pairs
+satisfying (6) all satisfy (7). Likewise 5,416 pairs and 269 in [40,000, 70,000).]
 
 **Lemma B (box bound).** Let M = 2P, P an odd prime, and V a slope with |V| ≤ √7. Let f(k) = −k² + ak + c with a
 even, and C₀ a shift. Let I_k, K, Z_H be circular arcs of lengths l_I, l_K, l_H, each < 1/2. If
@@ -338,6 +341,10 @@ choices of ω and both t), every shift C₀, and each of the boxes H1, H2 and L,
   0 failures, 5.4 s**; worst certified gap 0.279M against N_w ≈ 0.288M; at most 128 points needed. Extended as a
   cross-check of Lemma B over [200,000, 10⁶): 30,243 primes, 0 failures (`cert_200000_1000000.out`, 21.9 s). ∎
 
+*Remark (robustness).* Since the certificate also covers [200,000, 10⁶), Lemma B is needed only for P ≥ 10⁶. There
+(10)'s left side is 2.38 times its right side, against 1.012 at P = 200,000. An arithmetic slip of up to a factor 2
+in Lemma B's constants would therefore not affect Theorem M2.
+
 **Lemma R (R1 is impossible).**
 1. **a = m − 2 (top resonant).** By R6/R7 there is no square collision only if x ∈ (1.2199, 1.9467).
    - If x ≤ 1.70, take box H1. B′ gives k with 0.15M < k < 0.29M, z̄ ∈ (0.005M, 0.285M), and the x-segment's
@@ -347,8 +354,8 @@ choices of ω and both t), every shift C₀, and each of the boxes H1, H2 and L,
 2. **c = m − 2.** Use y ∈ (2.4849, 3.03) and box L: argument in (3.1999, 3.9901), so both digits are 4z̄ + 3.
 
 The cube digit is a digit of n³ and the other a digit of n², so n is not nice. ∎
-[R: on the 367 (6)-satisfying pairs in [12,500, 40,000), at both extreme u, the box collision is present in the
-actual digit sets.]
+[R: on the 268 + 269 (6)-satisfying pairs in [12,500, 70,000), at both extreme u, the box collision is present in
+the actual digit sets; for every 60th (80th) violating pair, a square collision is present.]
 
 ## 6. Proof of Theorem M2
 

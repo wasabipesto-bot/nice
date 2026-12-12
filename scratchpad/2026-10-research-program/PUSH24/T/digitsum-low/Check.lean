@@ -51,3 +51,7 @@ that stage must print only `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms DigitSum.dy_k4
 #print axioms DigitSum.digit_sum_local_limit_pow2
 #print axioms DigitSum.digit_sum_local_limit_gaussian_pow2
+-- TH (H1): stage 3 at the best k (b ≥ 2^28, 2^166, 2^848)
+#print axioms DigitSum.dy_kbest
+#print axioms DigitSum.digit_sum_local_limit_pow2_best
+#print axioms DigitSum.digit_sum_local_limit_gaussian_pow2_best

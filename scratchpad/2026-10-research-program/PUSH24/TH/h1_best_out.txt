@@ -1,0 +1,9 @@
+d=2 g=6: k->inf infimum ln b = 18.7465 = 2^27.0454; separate condition from 2^26
+   least n = 28 (= ceil of the infimum), least k = 40; q = 2341/100; integer check 2341^240 <= 2^1092 * 100^240: True
+   n-1 = 27 impossible for every k (below the infimum 27.0454): True
+d=3 g=24: k->inf infimum ln b = 114.6228 = 2^165.3657; separate condition from 2^96
+   least n = 166 (= ceil of the infimum), least k = 328; q = 1905/16; integer check 1905^7872 <= 2^54282 * 16^7872: True
+   n-1 = 165 impossible for every k (below the infimum 165.3657): True
+d=4 g=92: k->inf infimum ln b = 587.1505 = 2^847.0791; separate condition from 2^382
+   least n = 848 (= ceil of the infimum), least k = 1091; q = 59179/100; integer check 59179^100372 <= 2^924320 * 100^100372: True
+   n-1 = 847 impossible for every k (below the infimum 847.0791): True

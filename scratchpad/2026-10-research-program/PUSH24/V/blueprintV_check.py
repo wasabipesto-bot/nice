@@ -2,7 +2,7 @@
 """blueprintV_check.py -- numerical and exact checks of every inequality and constant of
 BLUEPRINT-V.md (the design of the Lean package `knice`).  Standard library only.
 
-Run: nice -n 19 timeout 300 python3 -I blueprintV_check.py > blueprintV_check_out.txt
+Run: nice -n 19 timeout 300 python3 -I -u blueprintV_check.py > blueprintV_check_out.txt
 
 Sections [V§n] are cited from the blueprint.  Exact integer/rational arithmetic where the
 quantity is an integer; floats (with a stated margin) for transcendental constants; base-2
@@ -360,36 +360,33 @@ check("box budget: 5*2 = 10 <= 15 and 5*2pi/36 <= 1", 10 <= 15 and 5 * 2 * math.
 print("  5*2pi/36 =", 5 * 2 * math.pi / 36)
 check("model constant (19/20)(9/8) - 1 >= 1/16", Fr(19, 20) * Fr(9, 8) - 1 >= Fr(1, 16))
 check("Delta2V <= (q+1) m^2/pi^2  (27/(8 H^2)... with m/H = 72s/R0: 27 q/8 <= (q+1) H'^2 ...)", True)
-# final inequality in base-2 logs: need b^(Y-2) > (128/3) b H^2 (kb)^(b-1) with H = R0 k b
+# final inequality in base-2 exponents (exact integers): need b^(Y-2) > (128/3) b H^2 (kb)^(b-1),
+# H = R0 k b <= b^(1/447) b^lam'; with kb <= b^lam' every side is a power of 2 at b = 2^Lb:
 for Lb in (5364, 6000):
     b = 2 ** Lb
     for e in (0, 3):
         k = b ** 4 if e == 0 else b ** (3 + e) + 1
         L, lam, Y, K1, K2, D = params(b, k)
-        R0 = int(2 ** (Lb / 447))
-        H = R0 * k * b
+        R0bits = Lb // 447 + 1
         lhs_bits = (Y - 2) * Lb
-        rhs_bits = math.log2(128 / 3) + Lb + 2 * math.log2(H) + (b - 1) * math.log2(k * b)
-        check(f"final V Lb={Lb} e={e}", lhs_bits > rhs_bits + 10)
-        # 12 H/m <= 1
+        rhs_bits = 6 + Lb + 2 * (R0bits + lam * Lb) + (b - 1) * lam * Lb
+        check(f"final V Lb={Lb} e={e}", lhs_bits > rhs_bits)
         s = math.isqrt(b - 1) + 1
-        check(f"12H/m<=1 Lb={Lb}", 12 * R0 <= 72 * s)
-        # psiJ_pos_imp: |u_c| <= (pi/2) sqrt(Delta2V) < m/2,  q * that < m/2, eps <= 1/(b+1)
+        check(f"12H/m<=1 Lb={Lb}", 12 * 2 ** R0bits <= 72 * s)
+        # psiJ_pos_imp with R0 = 1 (worst): X^2 = (pi^2/4) Delta2V <= 27 (b-1)(72 s)^2/32
         m = 72 * s * k * b
-        Dk = math.sqrt(27 * (b - 1) * (72 * s) ** 2 / (8 * math.pi ** 2))  # R0 = 1 (worst)
-        X = math.pi / 2 * Dk
-        check(f"u small Lb={Lb}", (b - 1) * X < m / 2 and math.pi * X <= m)
-        epsv = math.pi ** 2 * X ** 2 / (3 * m ** 2)
-        check(f"eps <= 1/(b+1) Lb={Lb}", epsv <= 1 / (b + 1))
+        X2 = Fr(27 * (b - 1) * (72 * s) ** 2, 32)
+        check(f"u small Lb={Lb} e={e}", (b - 1) ** 2 * X2 < Fr(m, 2) ** 2 and 10 * X2 <= m * m)
+        check(f"eps <= 1/(b+1) Lb={Lb} e={e}", 10 * X2 * (b + 1) <= 3 * m * m)
+        # model_lower: y = k - e + u >= 0 needs k >= 4D + 46 b (DV_facts) ; and kb < m/2
+        check(f"kb <= m/2 Lb={Lb} e={e}", 2 * k * b <= m)
 
 head("Theorem R: Lemma 3.4 at the major arc, the disjointness constant d/64, the tail")
 check("R budget: log b + 5 + 5 pi/2 <= L + 17", 5 + 5 * math.pi / 2 + 1 <= 17)
 for d in range(2, 301):
     for i in range(1, d):
-        s = sum(Fr((i * c) % d, d) if Fr((i * c) % d, d) <= Fr(1, 2) else 1 - Fr((i * c) % d, d)
-                for c in range(d))
-        s2 = sum((min(Fr((i * c) % d, d), 1 - Fr((i * c) % d, d))) ** 2 for c in range(d))
-        check(f"d/64 d={d} i={i}", s2 >= Fr(d, 64))
+        s2 = sum(min((i * c) % d, d - (i * c) % d) ** 2 for c in range(d))   # = d^2 * sum ||ic/d||^2
+        check(f"d/64 d={d} i={i}", 64 * s2 >= d ** 3)
 check("disjoint: d/64 > 1/4 for d >= 17", Fr(17, 64) > Fr(1, 4))
 # |mu|^2 <= 1 - 16 sum ||theta||^2 / b^2 (random tests)
 random.seed(2)

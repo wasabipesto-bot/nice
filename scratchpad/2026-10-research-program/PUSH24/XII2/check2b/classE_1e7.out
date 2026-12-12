@@ -1,0 +1,12 @@
+script-E on [25000, 10000000]: 297712 elements
+  T-composite  v2=1  omega(Q)=2 : 122174
+  T-composite  v2=5  omega(Q)=2 : 18
+  T-prime2e    v2=5  omega(Q)=1 : 85
+  T-prime2e    v2=7  omega(Q)=1 : 485
+  T-prime2e    v2=9  omega(Q)=1 : 1097
+  T-prime2e    v2=11 omega(Q)=1 : 317
+  T-prime2e    v2=13 omega(Q)=1 : 82
+  core-B       v2=1  omega(Q)=1 : 165202
+  core-cert    v2=1  omega(Q)=1 : 8252
+  min H and min D used by Lemma T: {'T-composite': 254, 'T-composite-D': 23, 'T-prime2e': 32, 'T-prime2e-D': 37}
+  NONE examples: []

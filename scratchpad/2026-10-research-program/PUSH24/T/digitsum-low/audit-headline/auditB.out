@@ -1,0 +1,59 @@
+'DigitSum.dy_kbest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.digit_sum_local_limit_pow2_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.digit_sum_local_limit_gaussian_pow2_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+dy_kbest : ∀ (d b : ℕ),
+  d = 2 ∧ 2 ^ 28 ≤ b ∨ d = 3 ∧ 2 ^ 166 ≤ b ∨ d = 4 ∧ 2 ^ 848 ≤ b →
+    2 ≤ d ∧
+      (∃ k, 2 ≤ k ∧ (Real.log ↑b + 4) ^ (k * gD d) ≤ ↑b ^ (k - 1)) ∧
+        5 * 2 ^ (2 * WeylLow.lowA d + WeylLow.lowC d + 4) ≤ b
+digit_sum_local_limit_pow2_best : ∀ (d b : ℕ),
+  d = 2 ∧ 2 ^ 28 ≤ b ∨ d = 3 ∧ 2 ^ 166 ≤ b ∨ d = 4 ∧ 2 ^ 848 ≤ b →
+    ∀ (P : ℤ[X]),
+      P.natDegree = d →
+        0 < P.leadingCoeff →
+          (∀ (n : ℕ), 0 ≤ eval (↑n) P) →
+            ∀ (C : ℝ),
+              0 ≤ C →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ m₀,
+                      ∀ (m : ℕ),
+                        m₀ ≤ m →
+                          ∀ (w : ℕ),
+                            w = (b.digits (eval (↑m) P).toNat).length →
+                              ∀ (s : ℤ),
+                                |↑s - cen b w| ≤ C * ↑b * √↑w →
+                                  |↑{n ∈ Finset.range m | ↑(b.digits (eval (↑n) P).toNat).sum = s}.card -
+                                        ↑m * ↑(RP b P s) * U b w s| ≤
+                                    ε * (↑m * ↑(RP b P s) * U b w s)
+digit_sum_local_limit_gaussian_pow2_best : ∀ (d b : ℕ),
+  d = 2 ∧ 2 ^ 28 ≤ b ∨ d = 3 ∧ 2 ^ 166 ≤ b ∨ d = 4 ∧ 2 ^ 848 ≤ b →
+    ∀ (P : ℤ[X]),
+      P.natDegree = d →
+        0 < P.leadingCoeff →
+          (∀ (n : ℕ), 0 ≤ eval (↑n) P) →
+            ∀ (C : ℝ),
+              0 ≤ C →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ m₀,
+                      ∀ (m : ℕ),
+                        m₀ ≤ m →
+                          ∀ (w : ℕ),
+                            w = (b.digits (eval (↑m) P).toNat).length →
+                              ∀ (s : ℤ),
+                                |↑s - cen b w| ≤ C * ↑b * √↑w →
+                                  |↑{n ∈ Finset.range m | ↑(b.digits (eval (↑n) P).toNat).sum = s}.card -
+                                        ↑m * ↑(RP b P s) *
+                                          (Real.exp (-(↑s - cen b w) ^ 2 / (2 * sig2 b w)) /
+                                            √(2 * Real.pi * sig2 b w))| ≤
+                                    ε *
+                                      (↑m * ↑(RP b P s) *
+                                        (Real.exp (-(↑s - cen b w) ^ 2 / (2 * sig2 b w)) / √(2 * Real.pi * sig2 b w)))
+AuditB.lean:13:19: warning: Variable name `hdb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EXIT 0

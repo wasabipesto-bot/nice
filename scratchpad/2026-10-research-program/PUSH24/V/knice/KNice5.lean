@@ -1,0 +1,12 @@
+import KNice5.Classes
+import KNice5.Feasible
+import KNice5.CompareV
+import KNice5.LocF
+import KNice5.ParamsV
+import KNice5.Mult
+import KNice5.Word
+import KNice5.Kernel
+import KNice5.Jackson
+import KNice5.TheoremV
+import KNice5.Arcs
+import KNice5.TheoremR

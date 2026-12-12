@@ -1,0 +1,128 @@
+⚠ [18255/18353] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18353] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18353] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18353] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18353] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18353] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18271/18353] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18353] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18313/18353] Replayed KNice5.LocF
+warning: KNice5/LocF.lean:42:8: declaration uses `sorry`
+warning: KNice5/LocF.lean:47:8: declaration uses `sorry`
+warning: KNice5/LocF.lean:54:8: declaration uses `sorry`
+warning: KNice5/LocF.lean:60:8: declaration uses `sorry`
+warning: KNice5/LocF.lean:65:8: declaration uses `sorry`
+warning: KNice5/LocF.lean:69:8: declaration uses `sorry`
+warning: KNice5/LocF.lean:74:8: declaration uses `sorry`
+warning: KNice5/LocF.lean:79:8: declaration uses `sorry`
+⚠ [18329/18353] Replayed Ladder.ParamsJ
+warning: Ladder/ParamsJ.lean:83:4: exponent 400 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ladder/ParamsJ.lean:126:61: exponent 446 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ladder/ParamsJ.lean:156:38: exponent 446 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ladder/ParamsJ.lean:551:48: exponent 455 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18331/18353] Replayed KNice5.ParamsV
+warning: KNice5/ParamsV.lean:35:8: declaration uses `sorry`
+warning: KNice5/ParamsV.lean:40:8: declaration uses `sorry`
+warning: KNice5/ParamsV.lean:45:8: declaration uses `sorry`
+warning: KNice5/ParamsV.lean:50:8: declaration uses `sorry`
+warning: KNice5/ParamsV.lean:56:8: declaration uses `sorry`
+warning: KNice5/ParamsV.lean:64:8: declaration uses `sorry`
+warning: KNice5/ParamsV.lean:71:8: declaration uses `sorry`
+⚠ [18333/18353] Replayed KNice5.Mult
+warning: KNice5/Mult.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KNice5/Mult.lean:25:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:30:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:33:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:37:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:41:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:44:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:49:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:55:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:59:8: declaration uses `sorry`
+warning: KNice5/Mult.lean:64:8: declaration uses `sorry`
+⚠ [18334/18353] Ran KNice5.Mult:irArts
+warning: KNice5/Mult.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18335/18353] Replayed KNice5.Word
+warning: KNice5/Word.lean:41:8: declaration uses `sorry`
+warning: KNice5/Word.lean:46:8: declaration uses `sorry`
+warning: KNice5/Word.lean:51:8: declaration uses `sorry`
+warning: KNice5/Word.lean:58:8: declaration uses `sorry`
+warning: KNice5/Word.lean:63:8: declaration uses `sorry`
+warning: KNice5/Word.lean:68:8: declaration uses `sorry`
+⚠ [18337/18353] Built KNice5.Classes (15s)
+warning: KNice5/Classes.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KNice5/Classes.lean:29:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [18338/18353] Ran KNice5.Classes:irArts
+warning: KNice5/Classes.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18339/18353] Built KNice5.Kernel (6.6s)
+warning: KNice5/Kernel.lean:97:4: exponent 445 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: KNice5/Kernel.lean:122:73: exponent 5364 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: KNice5/Kernel.lean:137:8: declaration uses `sorry`
+warning: KNice5/Kernel.lean:143:8: declaration uses `sorry`
+warning: KNice5/Kernel.lean:153:8: declaration uses `sorry`
+⚠ [18341/18353] Built KNice5.Feasible (6.7s)
+warning: KNice5/Feasible.lean:29:10: This simp argument is unused:
+  Finset.sum_ite_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18343/18353] Built KNice5.Arcs (5.0s)
+warning: KNice5/Arcs.lean:54:8: declaration uses `sorry`
+warning: KNice5/Arcs.lean:60:8: declaration uses `sorry`
+warning: KNice5/Arcs.lean:64:8: declaration uses `sorry`
+warning: KNice5/Arcs.lean:68:8: declaration uses `sorry`
+warning: KNice5/Arcs.lean:73:8: declaration uses `sorry`
+warning: KNice5/Arcs.lean:78:8: declaration uses `sorry`
+warning: KNice5/Arcs.lean:84:8: declaration uses `sorry`
+warning: KNice5/Arcs.lean:91:8: declaration uses `sorry`
+warning: KNice5/Arcs.lean:97:8: declaration uses `sorry`
+⚠ [18345/18353] Built KNice5.Jackson (5.2s)
+warning: KNice5/Jackson.lean:70:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:73:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:80:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:85:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:89:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:95:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:98:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:101:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:105:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:110:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:114:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:119:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:130:8: declaration uses `sorry`
+warning: KNice5/Jackson.lean:138:8: declaration uses `sorry`
+⚠ [18347/18353] Built KNice5.TheoremV (5.3s)
+warning: KNice5/TheoremV.lean:34:8: declaration uses `sorry`
+warning: KNice5/TheoremV.lean:39:8: declaration uses `sorry`
+warning: KNice5/TheoremV.lean:46:8: declaration uses `sorry`
+warning: KNice5/TheoremV.lean:55:8: declaration uses `sorry`
+warning: KNice5/TheoremV.lean:67:8: declaration uses `sorry`
+warning: KNice5/TheoremV.lean:72:8: declaration uses `sorry`
+warning: KNice5/TheoremV.lean:83:8: declaration uses `sorry`
+warning: KNice5/TheoremV.lean:91:8: declaration uses `sorry`
+⚠ [18349/18353] Built KNice5.TheoremR (15s)
+warning: KNice5/TheoremR.lean:24:8: declaration uses `sorry`
+warning: KNice5/TheoremR.lean:34:73: exponent 5364 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: KNice5/TheoremR.lean:41:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: KNice5/TheoremR.lean:83:8: declaration uses `sorry`
+✔ [18351/18353] Built KNice5 (4.5s)
+Build completed successfully (18353 jobs).

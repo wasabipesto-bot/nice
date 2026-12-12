@@ -297,3 +297,95 @@ must say "at k = 4".
 - (R) for non-prime-power bases beyond the b = 2p worst case. (R) at a′ > 0.
 - Whether minimal bases between consecutive powers of two satisfy the conditions (the corollary is stated with
   powers of two; any b ≥ 2^n is covered).
+
+## HeadlineBest (gap H1)
+
+Follow-up audit by the same auditor, 2026-12-12 06:21–06:29 UTC (`date -u`). New working files in `audit-headline/`:
+`mirror2.sha`, `integration2.sha`, `build2.log`, `check2.out`, `AuditB.lean` + `auditB.out`, `numbers_h3.py` +
+`numbers_h3_out.txt`.
+
+**Verdict: GAP H1 is closed. No ERROR, no GAP, three REMARKs.** For every natural base
+b ≥ 2^28 (d = 2), 2^166 (d = 3), 2^848 (d = 4), the ε-form and the Gaussian form hold. The polynomials are the same
+class as before, the thresholds are discharged inside Lean, and the axioms are standard. My exact arithmetic
+confirms:
+- 2^28, 2^166 and 2^848 meet stage 3 at k = 40, 332 and 1272;
+- 2^27, 2^165 and 2^847 fail for **every** k ≥ 2;
+- D₁ = 13399, 488655 and 6339607.
+
+**What changed.**
+- `git diff 78ea8f6 2e09b73 --stat`: `Check.lean` (+4), `DigitSumLow.lean` (+1 import),
+  `DigitSumLow/HeadlineBest.lean` (new, 115 lines). The working tree is clean.
+- The sha256 of the ivory mirror's 20 source files equal `git ls-files` at `2e09b73`. Against `78ea8f6` only those
+  three files differ (`Headline.lean` and all other modules are unchanged).
+- The dependency packages on eventeo are still byte-identical to the `LEANC/*` mirrors.
+
+**Rebuild.**
+- rsync of the mirror into `~/research/leanc/audit-low2/`, then `nice -n 10 lake build`: **exit 0**,
+  `Build completed successfully (18350 jobs)`. Only `DigitSumLow.HeadlineBest` (7.5 s) and the root were rebuilt:
+  the other modules' sources are unchanged and were built in this root at 05:45. No Mathlib or dependency file was
+  compiled, and no `sorry` appears.
+- `Check.lean`: exit 0, every line is the standard triple.
+- `AuditB.lean` (exit 0), verbatim:
+
+```
+'DigitSum.dy_kbest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.digit_sum_local_limit_pow2_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.digit_sum_local_limit_gaussian_pow2_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Forbidden constructs.** None. The `set_option`s are `linter.unusedVariables false` and
+`exponentiation.threshold 4000 in` on `dy_kbest` (harmless, as in R3).
+
+How the large numerals are discharged, per d:
+- **Logarithm bound:** `linarith` from `Real.log_two_lt_d9`, giving n·ln 2 + 4 ≤ 23.41, 119.07, 592
+  (true values 23.408, 119.062, 591.789).
+- **Power regrouping:** the power is regrouped by `pow_mul`: 23.41^240 = (23.41^20)^12, 119.07^7968 = (119.07^48)^166,
+  592^117024 = (592^138)^848.
+- **Base comparisons, by `norm_num` on reals:** 23.41^20 ≤ 2^91, 119.07^48 ≤ 2^331 and 592^138 ≤ 2^1271. These are
+  real literals; the kernel checks the resulting rational arithmetic. Each holds exactly (my check). The exponents
+  agree: 91·12 = 28·39, 331·166 = 166·331, 1271·848 = 848·1271.
+- **The separate condition:** 5·2^23 ≤ 2^28 etc., by `norm_num`.
+- **Above the base points:** monotonicity is `hK_mono` (audited above). Its side condition kg ≤ (k−1)(ln b₀ + 4) is
+  discharged by `nlinarith` (240 ≤ 912.9, 7968 ≤ 39410, 117024 ≤ 752164).
+
+**The statements as I would sign them.**
+- `dy_kbest`: if (d = 2 ∧ b ≥ 2^28) ∨ (d = 3 ∧ b ≥ 2^166) ∨ (d = 4 ∧ b ≥ 2^848), then d ≥ 2, **there exists k ≥ 2**
+  with (ln b + 4)^(k·g″_d) ≤ b^(k−1), and 5·2^(2a′_d+c′_d+4) ≤ b.
+- `digit_sum_local_limit_pow2_best` (resp. `_gaussian_`): for every natural number b above the bound (not only
+  powers of two; no parity or primality condition), every P ∈ ℤ[X] of degree d with positive leading coefficient
+  and P ≥ 0 on ℕ, and every C ≥ 0: ∀ε > 0 ∃m₀ ∀m ≥ m₀ (w = #digits_b P(m)), for all s ∈ ℤ with |s − c_w| ≤ C·b·√w,
+  |count_m(s) − m·R_P(s)·U_w(s)| ≤ ε·m·R_P(s)·U_w(s) (resp. with the Gaussian main term).
+- The conclusion types are identical to those of `digit_sum_local_limit_pow2`/`_gaussian_pow2` (Lean accepts one for
+  the other, `AuditB.lean`); only the bounds on b are lower.
+- Non-vacuity instances checked in Lean: `dy_kbest` at b = 2^28 + 1, 3·2^166, 2^848 + 7; the full ε-form at
+  b = 2^28 + 1, P = 3X² + X + 5, C = 1/2, ε = 1/100.
+
+**Independent evaluation** (`numbers_h3.py`; exact integers, ln 2 bracketed by the series with tail bound, rounded
+outward to 10⁻¹²):
+
+| d | g″ | (K_k) at 2^n, runner's k | least k at 2^n | 2^(n−1), every k | limit (k → ∞) | D₁ at runner's k | D₁ at k = 4 (own threshold) |
+|---|---|---|---|---|---|---|---|
+| 2 | 6 | 2^28, k = 40: holds | 40 | fails | ln b > 18.7465 = 2^27.045 | 13399 | 1119 |
+| 3 | 24 | 2^166, k = 332: holds | 328 | fails | ln b > 114.6228 = 2^165.366 | 488655 | 4383 |
+| 4 | 92 | 2^848, k = 1272: holds | 1091 | fails | ln b > 587.1505 = 2^847.079 | 6339607 | 17055 |
+
+D₁ is taken at a′ = 0, A = 1, b = 2^n (λ_b = 1); these values agree with the runner's.
+
+**Why 2^(n−1) fails for every k.** (K_k) ⇔ k·g·ln(x+4) ≤ (k−1)·x, with x = ln b > 0. This implies
+g·ln(x+4) ≤ ((k−1)/k)·x < x. So if g·ln(x+4) ≥ x, (K_k) fails for every k ≥ 2. At x = (n−1)·ln 2 this is
+(x+4)^g ≥ 2^(n−1), which I checked exactly with the lower bound of ln 2 for n − 1 = 27, 165, 847. The function
+x − g·ln(x+4) is increasing for x > g − 4, so the infimum is its root: 2^27.045, 2^165.366, 2^847.079, never attained
+(the inequality there is strict for finite k). The separate condition holds already from 2^26, 2^96, 2^382. **So
+2^28, 2^166 and 2^848 are the least powers of two reachable by stage 3 at any k**, as the runner says. Every b with
+ln b above the limit is reachable for some k, but only the power-of-two bounds are discharged in Lean.
+
+**REMARKs.**
+- **B1:** `dy_kbest` states only ∃k; the values 40, 332, 1272 appear in its proof, not in its type. This is harmless,
+  since the corollaries use only existence.
+- **B2:** the minimality ("least powers of two at any k") is not a Lean statement; it is my exact argument above.
+- **B3:** D grows linearly in k, so m₀ in the ε-form comes much later (D₁ = 13399 against 1119 for squares). For
+  bases ≥ 2^40 the k = 4 corollary still gives the smaller D. The ε-form has no rate, so the statements do not show
+  this.
+
+**Not checked:** the proof scripts of the earlier modules beyond the kernel (as before); `nlinarith`'s side goals
+beyond the value check above.

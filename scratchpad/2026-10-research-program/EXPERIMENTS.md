@@ -5,6 +5,53 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LOW.3 The digit-sum local limit theorem in its ε-form for every base ≥ 2^28, 2^166, 2^848 (d = 2, 3, 4), thresholds discharged in Lean, audited; gap H1 of LOW.2 closed (2026-12-12 06:21–06:29 UTC; eventeo; `PUSH24/T/digitsum-low/DigitSumLow/HeadlineBest.lean`)
+
+- **What** (`PUSH24/T/digitsum-low/AUDIT-HEADLINE.md`, section "HeadlineBest (gap H1)"; design `PUSH24/TH/DESIGN.md`
+  §H1). Module `DigitSumLow/HeadlineBest` (115 lines; integration head `2e09b73`; nothing else changed).
+  `dy_kbest`: for (d = 2, b ≥ 2^28), (d = 3, b ≥ 2^166), (d = 4, b ≥ 2^848) there is k ≥ 2 with (K_k) at stage 3, and the
+  separate condition holds. `digit_sum_local_limit_pow2_best`, `digit_sum_local_limit_gaussian_pow2_best`: the ε-form
+  and the Gaussian form for every natural b above the bound, every P ∈ ℤ[X] of degree d with positive leading
+  coefficient and P ≥ 0 on ℕ, every C ≥ 0; conclusion types identical to LOW.2's corollaries.
+- **Audit** (the same auditor, 06:21–06:29 UTC): the diff against `78ea8f6` is three files; mirror = head by sha256;
+  build exit 0, 18,350 jobs; standard axioms; no forbidden construct; the numerals discharged by `norm_num` and
+  `linarith` from `Real.log_two_lt_d9`; non-vacuity in Lean at b = 2^28 + 1, 3·2^166, 2^848 + 7 and the full ε-form at
+  b = 2^28 + 1, P = 3X² + X + 5. Exact evaluation: 2^28, 2^166, 2^848 meet stage 3 at k = 40, 332, 1272; 2^27, 2^165,
+  2^847 fail for every k ≥ 2 (limits 2^27.045, 2^165.366, 2^847.079; the auditor's argument, not a Lean statement);
+  D₁ = 13399, 488655, 6339607 against 1119, 4383, 17055 at k = 4. **No ERROR, no GAP**; REMARKs: k is existential in
+  `dy_kbest`; the minimality is not a Lean statement; with larger D the ε-form takes hold much later (no rate shows it).
+- **Verdict.** In Lean the ε-form and the Gaussian form hold for every base ≥ 2^28, 2^166, 2^848 (degrees 2, 3, 4), the
+  least powers of two stage 3 can reach at any k.
+
+## C12.3 Conjecture 12: Theorem M2, the main slow family F(m) in every base, proved in writing and independently checked; conjecture 12 is not settled (2026-12-12 05:08–07:10 UTC; ivory; `PUSH24/XII2/PROOF2.md`, `ADVISOR/2026-12-12-c12-round2.md`)
+
+- **Second consultation** (the outside model, three turns, 05:08–05:50 UTC, $2.02; tests
+  `ADVISOR/2026-12-12-c12-round2-tests/`): a transverse wall sweep that leaves only M = 2P in 𝓔 (checked line by line;
+  T1: 348 bases, 2,072 digits, identity 0 failures); a square-plane method by Eisenstein lattices; the elimination of
+  the ω–ω pair and of the R1 pairs through a box bound and a finite certificate (T4: 8,252 primes, 0 failures). For
+  g = 9: Lemma 9A supported to b = 400,000; **"3 and m − 3 are dead" refuted** (J(m − 3) = M − 2, K(m − 3) = M + 3 at
+  b = 9·2^s + 1, s = 11 … 15, including 147,457 and 294,913); its replacement Lemma 9B **withdrawn by the model
+  itself**. The census of true long ends corrected round 1's count: g = 3 with τ = ±9 (up to 0.13m) and the g = 4
+  digits outside F(m) are the real remaining families.
+- **Theorem M2** (`PUSH24/XII2/PROOF2.md`, 06:14 UTC; `check2.py` exit 0): "In every base b, no nice two-run number
+  [a]^u [c]^v has both digits a ≠ c in F(m) (the g = 4, τ ∈ {±8, ±16}, 4 | P family of `PROOF.md` §0). There is no
+  residual range." Lemmas: T (transverse wall sweep) and Corollary T (𝓔 ⇒ M = 2P); Sq (square segments as lifted
+  progressions); Λ, Cov2, Cov3 (Eisenstein-lattice covering); Ω (the ω–ω pair); R0, R6, R7 (m − 2 with an ω-digit);
+  B (box bound, Fourier and Gauss sums, P ≥ 200,000); B′ (`cert.py`, the 8,252 primes P ≡ 1 mod 3 in [12,500, 200,000),
+  0 failures, 5.4 s); R (R1 impossible). Rests on the C12 reduction and computation to 100,000 and on Theorem M.
+- **Check** (`PUSH24/XII2/CHECK2.md`, an independent agent, 06:25–07:10 UTC, experiments `PUSH24/XII2/check2b/`):
+  **sound; no ERROR, no GAP; two harmless SLIPs** (a cell-coordinate margin, 0.003 rather than 0.005; a range [2, M − 3]
+  where [1, M − 2] suffices), corrected in the check. Classification of 𝓔 by killing lemma, M ∈ [25,000, 10⁷]: 297,712
+  elements, 0 uncovered (Lemma T 124,258; Ω + R with the certificate 8,252; Ω + R with Lemma B 165,202). An independent
+  certificate (8,252 primes, 0 failures, worst gap 0.2869M against ≈ 0.288M; full-set gaps 28× inside); Ω and R6/R7
+  arithmetic at every core prime in [12,500, 10⁷) (331,458, 0 failures); 362,400 covering tests; Lemma T on 40 (D, H)
+  cases; actual words at core bases (0 nice; every predicted collision present). Not checked: C12's computation
+  beyond the family words; its own code on all of [200,000, 10⁶) (Lemma B covers it); words above 23,677; Lemma T's
+  window statement for M > 30,000.
+- **Verdict.** No nice two-run root has both digits in F(m), in any base; 𝓔 of Theorem M is closed for this family.
+  Open: g = 3 with τ = ±9; the g = 4 digits outside F(m) (τ = ±24, ±32, 4 ∤ P); g = 9 and g = 8; and an effective form
+  of the lemma that every long end comes from a named family. Not in Lean.
+
 ## LOW.2 The digit-sum local limit theorem in its ε-form for every base ≥ 2^40, 2^237, 2^1190 (d = 2, 3, 4), threshold discharged in Lean, audited; gap G1 of LOW.1 closed (2026-12-12 05:15–05:58 UTC; eventeo; `PUSH24/T/digitsum-low/DigitSumLow/Headline.lean`, `PUSH24/TH/`)
 
 - **What** (in the audit's words, `PUSH24/T/digitsum-low/AUDIT-HEADLINE.md` §4). Module `DigitSumLow/Headline` (1,116

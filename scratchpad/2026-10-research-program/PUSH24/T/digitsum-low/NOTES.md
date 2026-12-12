@@ -6,6 +6,7 @@ Authority: `PUSH24/T/BLUEPRINT-T.md` (cited "§"). Designer's notes: `PUSH24/T/N
 
 ## Log (UTC, `date -u`)
 
+- 2026-12-12 06:15–06:21 **TH, second leg** (audit gap H1): new module `DigitSumLow/HeadlineBest` (`dy_kbest`, `digit_sum_local_limit_pow2_best`, `digit_sum_local_limit_gaussian_pow2_best`: stage 3 for every b ≥ 2^28, 2^166, 2^848, d = 2, 3, 4, at k = 40, 332, 1272); compiled first time; integration build exit 0 (18350 jobs); axioms clean; commit `2e09b73` (fast-forward).
 - 2026-12-12 05:15–05:43 **TH** (audit G1, headline forms): new module `DigitSumLow/Headline` (1116 lines,
   design `PUSH24/TH/DESIGN.md`), sorry-free; per stage the case "w ≥ b" under (R), the ε-form local limit
   theorem and its Gaussian form; stage 3 at k = 4 for b ≥ 2^40, 2^237, 2^1190; no existing statement or
@@ -64,6 +65,7 @@ DigitSumLow/Dyadic/Big      CoreHypD and the copied big half of Compare         
 DigitSumLow/Dyadic/Generic  shells_dy, compare_dy, core_*_dy                     (S3, D2)
 DigitSumLow/Dyadic/Main     lowParamsD, low_coreHypD, low_EaddD, gD, low_C_dy    (S3, D3)
 DigitSumLow/Headline        headline forms at the lower thresholds (all stages; TH, audit G1)
+DigitSumLow/HeadlineBest    stage 3 at the best k: b ≥ 2^28, 2^166, 2^848 (TH, audit H1)
 Check.lean           #print axioms of the final and main intermediate theorems (not in a library)
 ```
 
@@ -185,6 +187,7 @@ statement here is T0's and a leg may restate it (none is a final theorem). Stage
 | Headline | **`low_C_large`, `digit_sum_local_limit_low`, `digit_sum_local_limit_gaussian_low`** | TH | **proved** (axioms clean) | TH | S2 |
 | Headline | **`low_C_dy_large`, `digit_sum_local_limit_dy`, `digit_sum_local_limit_gaussian_dy`** | TH | **proved** (axioms clean) | TH | S3 |
 | Headline | `dy_k4`, **`digit_sum_local_limit_pow2`, `digit_sum_local_limit_gaussian_pow2`** (stage 3, k = 4, b ≥ 2^40, 2^237, 2^1190) | TH | **proved** (axioms clean) | TH | S3 |
+| HeadlineBest | `dy_kbest`, **`digit_sum_local_limit_pow2_best`, `digit_sum_local_limit_gaussian_pow2_best`** (stage 3, b ≥ 2^28, 2^166, 2^848 at k = 40, 332, 1272) | TH (H1) | **proved** (axioms clean) | TH | S3 |
 
 Counts (theorems; defs separately). S1: 3 defs, 14 theorems, 0 proved, 1 instance, 13 sorry.
 S2: 6 defs, 19 theorems, 1 proved, 1 instance, 17 sorry. S3: 6 defs + private `gJ`, 24 theorems, 4
@@ -426,3 +429,17 @@ For each stage s (S1 written exponents / S2 Theorem A′ / S3 dyadic), with the 
   `17 * (K₁ + 2)` first (use `calc`); `Nat.pow_pred_clog_lt_self` takes `b` explicitly and needs `1 < w`;
   `push_cast` evaluates `((2^40 : ℕ) : ℝ)` to a literal (use `Nat.cast_pow, Real.log_pow`).
 - Nothing false or inconsistent found in the existing package.
+
+## TH, second leg (2026-12-12, audit gap H1: the best k)
+
+- The least 2^n for which stage 3's hypotheses hold for every b ≥ 2^n (for some k) is **2^28, 2^166, 2^848**
+  (d = 2, 3, 4): the ceilings of the k → ∞ infima 2^27.05, 2^165.37, 2^847.08, so the infima are not attained,
+  but these integer exponents are reached at a finite k. The least k reaching them is 40, 328, 1091; Lean uses
+  **k = 40, 332, 1272**, because the reduced base-point inequalities are then small:
+  23.41²⁰ ≤ 2⁹¹, 119.07⁴⁸ ≤ 2³³¹, 592¹³⁸ ≤ 2¹²⁷¹ (raised to the powers 12, 166, 848), with ln 2^n + 4 ≤
+  23.41, 119.07, 592 from `Real.log_two_lt_d9`. Monotonicity in b by `hK_mono`. The separate condition
+  holds (5·2^23 ≤ 2^28, 5·2^93 ≤ 2^166, 5·2^379 ≤ 2^848). Script `PUSH24/TH/h1_best.py`, `h1_red.py`
+  (exact integer checks; outputs `*_out.txt`).
+- **D at the chosen k** (a′ = 0, A = 1, b = 2^n, λ = 1): **13399, 488655, 6339607** (against 1119, 4383,
+  17055 at k = 4; at the least k 40, 328, 1091 it would be 13399, 422423, 5437503). The ε-form does not show D,
+  but m₀ starts much later: the range needs roughly w ≳ 10⁶·D²·(C+1)².

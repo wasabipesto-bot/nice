@@ -81,8 +81,14 @@ theorem class_big {b w : ℕ} (hb : 4096 ≤ b) (h5 : w % 5 ≠ 1) (h15 : 15 ≤
   sorry
 
 /-- the class is unique: two `ClassData` for the same `w` have the same interval -/
-theorem classData_unique {b w N₁ M w₂ w₃ N₁' M' w₂' w₃' : ℕ}
+theorem classData_unique {b w N₁ M w₂ w₃ N₁' M' w₂' w₃' : ℕ} (hb : 1 ≤ b)
     (C : ClassData b w N₁ M w₂ w₃) (C' : ClassData b w N₁' M' w₂' w₃') : N₁ = N₁' ∧ M = M' := by
-  sorry
+  have hM := C.hbM
+  have hM' := C'.hbM
+  have a := (C'.mem N₁).1 ((C.mem N₁).2 ⟨le_rfl, by omega⟩)
+  have a' := (C.mem N₁').1 ((C'.mem N₁').2 ⟨le_rfl, by omega⟩)
+  have c := (C'.mem (N₁ + M - 1)).1 ((C.mem (N₁ + M - 1)).2 ⟨by omega, by omega⟩)
+  have c' := (C.mem (N₁' + M' - 1)).1 ((C'.mem (N₁' + M' - 1)).2 ⟨by omega, by omega⟩)
+  omega
 
 end KNice5

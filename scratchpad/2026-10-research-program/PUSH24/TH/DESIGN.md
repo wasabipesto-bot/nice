@@ -176,3 +176,22 @@ monotone beyond since k·g/(k−1) − 4 = 4, 28, 118.7 ≤ ln b₀. Separate co
 - "Every w ≥ b" **without a further hypothesis** is not a consequence of Theorem T at the lower thresholds:
   stage 3, d = 2, k = 4, b = 2^40: at w = b, D = 1119 and (C+1)D/√w ≥ 1119/2^20 > 10⁻³ for every C ≥ 0.
   The design states (i) under (R), which holds automatically except in the rows listed in §0.
+
+## H1 (second leg, 06:21 UTC): stage 3 at the best k
+
+Audit gap H1: `dy_k4` covers only k = 4. New module `DigitSumLow/HeadlineBest`, proved: `dy_kbest` and
+`digit_sum_local_limit_pow2_best`, `digit_sum_local_limit_gaussian_pow2_best`: (ii) and (iii) of stage 3
+for every natural b ≥ 2^28 (d = 2), 2^166 (d = 3), 2^848 (d = 4).
+
+- **Why these exponents:** (K_k) at x = ln b reads k·g·ln(x+4) ≤ (k−1)x. As k → ∞ the threshold decreases
+  to the root of x = g·ln(x+4): ln b = 18.75, 114.62, 587.15, i.e. 2^27.05, 2^165.37, 2^847.08. That infimum
+  is not attained, and 2^27, 2^165, 2^847 fail for every k. The next powers, 2^28, 2^166, 2^848, are reached
+  at a finite k (least k = 40, 328, 1091), so they are the least exponents achievable.
+- **Why k = 40, 332, 1272:** the chosen k are the least ones whose base-point inequality reduces (dividing
+  the exponents k·g and n(k−1) by their gcd) to numerals of a few hundred to 1300 bits:
+  23.41²⁰ ≤ 2⁹¹, 119.07⁴⁸ ≤ 2³³¹, 592¹³⁸ ≤ 2¹²⁷¹. At the least k (328, 1091) the reduced exponents run into
+  the tens of thousands. Monotonicity: `hK_mono` with k·g ≤ (k−1)(ln 2^n + 4). Verified in exact integer
+  arithmetic in `h1_best.py` and `h1_red.py`, and in Lean.
+- **Cost:** D grows linearly in k. D (a′ = 0, A = 1, b = 2^n) = 13399, 488655, 6339607, against 1119, 4383,
+  17055 at k = 4. The ε-form does not show D, but m₀ (through w ≳ 10⁶D²(C+1)²) is much later. `dy_k4` and
+  the k = 4 corollaries stay as they are.

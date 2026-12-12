@@ -92,7 +92,23 @@ theorem TrigRep.prod {b : ℕ} {ι : Type} [DecidableEq ι] (s : Finset ι) {P :
 /-- `G ≤ (3/70)√b` from `G ^ 447 ≤ b` -/
 theorem G_le_sqrt {b G : ℕ} (hG : G ^ 447 ≤ b) (hG1 : Nat.log 2 b + 5 ≤ G) :
     (G : ℝ) ≤ 3 / 70 * Real.sqrt b := by
-  sorry
+  have h5 : 5 ≤ G := by omega
+  have h4 : 5 ^ 4 ≤ G ^ 445 := (Nat.pow_le_pow_left h5 4).trans
+    (Nat.pow_le_pow_right (by omega) (by norm_num))
+  have hn : 4900 * G ^ 2 ≤ 9 * b := by
+    have e : G ^ 447 = G ^ 2 * G ^ 445 := by rw [← pow_add]
+    have : 4900 * G ^ 2 ≤ 9 * (G ^ 2 * G ^ 445) := by
+      have : 4900 ≤ 9 * G ^ 445 := by norm_num at h4; omega
+      nlinarith [Nat.zero_le (G ^ 2)]
+    rw [e] at hG; omega
+  have hr : (G : ℝ) ^ 2 ≤ (3 / 70) ^ 2 * b := by
+    have : ((4900 * G ^ 2 : ℕ) : ℝ) ≤ ((9 * b : ℕ) : ℝ) := by exact_mod_cast hn
+    push_cast at this
+    nlinarith
+  calc (G : ℝ) = Real.sqrt ((G : ℝ) ^ 2) := (Real.sqrt_sq (by positivity)).symm
+    _ ≤ Real.sqrt ((3 / 70) ^ 2 * b) := Real.sqrt_le_sqrt hr
+    _ = 3 / 70 * Real.sqrt b := by
+        rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by norm_num)]
 
 /-- the comparison in a fixed base (PROOF Prop. 4.3), any `f` with `|f| ≤ 1` and small `S(f)` -/
 theorem compare_fixed {b k G w₂ w₃ N₁ M r : ℕ} {f : ℕ → ℂ}

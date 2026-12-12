@@ -99,6 +99,12 @@ theorem: [P] no nice two-run root has both digits in the family of x = 2r with r
 Refuted on the way [M]: the consultation's prediction of where long runs end (331 of 3,168 runs miss it as
 specified) and its resonance scores with j ≤ 16 (they do not separate at m/g ≤ 750). Its three-intercept lemma (Lemma
 6) has an unproved step (an equidistribution claim on middle segments) and was not needed for the theorem.
+A second consultation (`ADVISOR/2026-12-12-c12-round2.md`) led to the closure of that family in every base
+(`PUSH24/XII2/PROOF2.md`). For the family g = 9 it claimed that the digits 3 and m − 3 are always short: [M] refuted,
+since J(m − 3) = M − 2 and K(m − 3) = M + 3 (M = (b − 1)/9) at b = 9·2^s + 1 for s = 11 … 15, among them 147,457 and
+294,913 (the error: the digits of (m − 3)²/m are 9z + 3, not 9z); the lemma it then proposed instead (its Lemma 9B)
+was withdrawn by the model itself, since as stated it would also make the low end of 2m/3 ± 3 short, which the data
+show is long.
 
 ## 3a. Conjecture 3: assessed, out of reach of these tools
 
