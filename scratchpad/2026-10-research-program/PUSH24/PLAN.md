@@ -40,5 +40,7 @@ the work is the director's orchestration, not agents.
 
 ## State (newest first)
 
+- 2026-12-12 02:30 UTC: the user answered the recommendations (verbatim in `DECIDED.md`): the program now runs as a weekly relay until an estimated 75 % of the allowance (`TOOLS/usage.py`: 42 % at 02:28 UTC); Fable is allowed for design and other insight tasks; formalise by default; no write-ups. So this push does not end at 02:10 UTC on Sunday by the clock: it is the first plan of the standing relay (`../2026-12-routine/ROUTINE.md` section B) and stops at the budget or at the end of its lines.
+
 - 2026-12-12 02:10 UTC: opened. Wave 1 started: E (prover), L (design), T (design), XII (explorer), III
   (explorer). eventeo woken, hold file `keep-up.push24`.

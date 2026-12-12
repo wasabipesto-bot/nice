@@ -1,0 +1,7 @@
+{
+  "as_of": "2026-12-12",
+  "budget_pct": 75,
+  "pct_per_Munit": {"fable": 0.33, "opus": 0.23, "sonnet": 0.05, "haiku": 0.02, "other": 0.23},
+  "basis": "Two statements of the user on 2026-12-12: the meter stood at about 40% at 02:00 UTC that day (142.3 M units since the reset: 76.9 M on Fable, 63.8 M on Opus, 1.6 M on Sonnet), and earlier weeks routinely ended at 70-80% (the four weeks from 2026-11-08: 305, 400, 200, 281 M units, on average 78 M on Fable and 218 M on Opus). Solving the two equations gives 0.33 % per million units on Fable and 0.23 on Opus. Sonnet and Haiku are guesses. The error is perhaps ten points; recalibrate whenever the user mentions a reading.",
+  "reset": "assumed Sunday 05:00 UTC (Sunday 00:00 in Indianapolis); not confirmed"
+}

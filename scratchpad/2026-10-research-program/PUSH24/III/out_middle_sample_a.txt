@@ -1,0 +1,18 @@
+b=32 L=7 T=[0,16) N=400000 seed=3
+  #in T =  0: observed     3146  binomial    3125.00
+  #in T =  1: observed    21931  binomial   21875.00
+  #in T =  2: observed    65636  binomial   65625.00
+  #in T =  3: observed   109143  binomial  109375.00
+  #in T =  4: observed   109400  binomial  109375.00
+  #in T =  5: observed    65818  binomial   65625.00
+  #in T =  6: observed    21830  binomial   21875.00
+  #in T =  7: observed     3096  binomial    3125.00
+b=32 L=7 T=[0,7) N=400000 seed=4
+  #in T =  0: observed    70628  binomial   71054.27
+  #in T =  1: observed   139345  binomial  139266.38
+  #in T =  2: observed   117118  binomial  116983.76
+  #in T =  3: observed    54614  binomial   54592.42
+  #in T =  4: observed    15479  binomial   15285.88
+  #in T =  5: observed     2558  binomial    2568.03
+  #in T =  6: observed      251  binomial     239.68
+  #in T =  7: observed        7  binomial       9.59

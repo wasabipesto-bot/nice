@@ -1,0 +1,19 @@
+b=512 L=103 N=10000 seed=1 |X|=409 (edge 204, mid-regime 205), w2+w3=512
+  pairs ee: mean 40.5056  model 40.4414  ratio 1.0016
+  pairs em: mean 81.8411  model 81.6797  ratio 1.0020
+  pairs mm: mean 40.9828  model 40.8398  ratio 1.0035
+  pairs all: mean 163.3295  model 162.9609  ratio 1.0023  (sd of ratio ~ 0.0008)
+  hits (middle letters in exterior set): mean 56.6843  model(given |set X|) 56.6682  ratio 1.0003;  mean |set X| 281.690  model 281.854
+b=32 L=7 N=40000 seed=2 |X|=25 (edge 12, mid-regime 13), w2+w3=32
+  pairs ee: mean 2.6787  model 2.0625  ratio 1.2988
+  pairs em: mean 4.9174  model 4.8750  ratio 1.0087
+  pairs mm: mean 2.4245  model 2.4375  ratio 0.9947
+  pairs all: mean 10.0206  model 9.3750  ratio 1.0689  (sd of ratio ~ 0.0016)
+  hits (middle letters in exterior set): mean 3.7897  model(given |set X|) 3.7937  ratio 0.9989;  mean |set X| 17.343  model 17.531
+  hits on samples with <=2 exterior pairs (28): mean 4.8571 model 5.0547 ratio 0.9609
+b=2048 L=410 N=1000 seed=1 |X|=1638 (edge 820, mid-regime 818), w2+w3=2048
+  pairs ee: mean 164.0900  model 163.9600  ratio 1.0008
+  pairs em: mean 327.8600  model 327.5195  ratio 1.0010
+  pairs mm: mean 163.3090  model 163.1606  ratio 1.0009
+  pairs all: mean 655.2590  model 654.6401  ratio 1.0009  (sd of ratio ~ 0.0012)
+  hits (middle letters in exterior set): mean 225.8910  model(given |set X|) 225.7116  ratio 1.0008;  mean |set X| 1127.457  model 1127.774

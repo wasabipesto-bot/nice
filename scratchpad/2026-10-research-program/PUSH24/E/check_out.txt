@@ -1,0 +1,63 @@
+§1 Lemma P: implication (a) tested on 14748 hits, (b) on 4176 hits
+§2 Lemma C: 3018 (b, lam, A, B, Q, G0) cases, worst count/bound in (ii) = 1.000
+§3 Lemma R: max log Pi_b / log b over 3002 bases = 1.7716 (bound 1.7716)
+§4 Lemma B: identity and truncation bound on 22764 (Y, y) pairs, K = 1..5
+§5 Lemma F: 164 exact cases
+  §6 p=7 g=6 k=4: per-y inequality on 30 (q, y, K) cases
+  §6 p=7 g=6 k=4 A=[0] q=1: |diff| = 0.0121, bound 39.04
+  §6 p=7 g=6 k=4 A=[0] q=2: |diff| = 0.1028, bound 2114.04
+  §6 p=7 g=6 k=4 A=[0] q=3: |diff| = 0.1392, bound 59777.50
+  §6 p=7 g=6 k=4 A=[1] q=1: |diff| = 0.0578, bound 39.04
+  §6 p=7 g=6 k=4 A=[1] q=2: |diff| = 0.0236, bound 2114.04
+  §6 p=7 g=6 k=4 A=[1] q=3: |diff| = 1.5336, bound 59777.50
+  §6 p=7 g=6 k=4 A=[2] q=1: |diff| = 0.1071, bound 39.04
+  §6 p=7 g=6 k=4 A=[2] q=2: |diff| = 0.1735, bound 2114.04
+  §6 p=7 g=6 k=4 A=[2] q=3: |diff| = 0.0557, bound 59777.50
+  §6 p=7 g=6 k=4 A=[0, 1] q=1: |diff| = 0.0457, bound 39.04
+  §6 p=7 g=6 k=4 A=[0, 1] q=2: |diff| = 0.3877, bound 2114.04
+  §6 p=7 g=6 k=4 A=[0, 1] q=3: |diff| = 1.7586, bound 59777.50
+  §6 p=5 g=5 k=4: per-y inequality on 30 (q, y, K) cases
+  §6 p=5 g=5 k=4 A=[0] q=1: |diff| = 0.0064, bound 27.89
+  §6 p=5 g=5 k=4 A=[0] q=2: |diff| = 0.1408, bound 1006.69
+  §6 p=5 g=5 k=4 A=[0] q=3: |diff| = 0.4224, bound 17079.28
+  §6 p=5 g=5 k=4 A=[1] q=1: |diff| = 0.0320, bound 27.89
+  §6 p=5 g=5 k=4 A=[1] q=2: |diff| = 1.0240, bound 1006.69
+  §6 p=5 g=5 k=4 A=[1] q=3: |diff| = 6.9120, bound 17079.28
+  §6 p=5 g=5 k=4 A=[2] q=1: |diff| = 0.0640, bound 27.89
+  §6 p=5 g=5 k=4 A=[2] q=2: |diff| = 0.3840, bound 1006.69
+  §6 p=5 g=5 k=4 A=[2] q=3: |diff| = 0.0000, bound 17079.28
+  §6 p=5 g=5 k=4 A=[0, 1] q=1: |diff| = 0.0256, bound 27.89
+  §6 p=5 g=5 k=4 A=[0, 1] q=2: |diff| = 0.4608, bound 1006.69
+  §6 p=5 g=5 k=4 A=[0, 1] q=3: |diff| = 3.2256, bound 17079.28
+  §6 p=7 g=7 k=5: per-y inequality on 50 (q, y, K) cases
+  §6 p=7 g=7 k=5 A=[0] q=1: |diff| = 0.0021, bound 13.01
+  §6 p=7 g=7 k=5 A=[0] q=2: |diff| = 0.0165, bound 1409.36
+  §6 p=7 g=7 k=5 A=[0] q=3: |diff| = 0.0704, bound 59777.50
+  §6 p=7 g=7 k=5 A=[1] q=1: |diff| = 0.0121, bound 13.01
+  §6 p=7 g=7 k=5 A=[1] q=2: |diff| = 0.0236, bound 1409.36
+  §6 p=7 g=7 k=5 A=[1] q=3: |diff| = 0.9853, bound 59777.50
+  §6 p=7 g=7 k=5 A=[2] q=1: |diff| = 0.0289, bound 13.01
+  §6 p=7 g=7 k=5 A=[2] q=2: |diff| = 0.1307, bound 1409.36
+  §6 p=7 g=7 k=5 A=[2] q=3: |diff| = 0.2228, bound 59777.50
+  §6 p=7 g=7 k=5 A=[0, 1] q=1: |diff| = 0.0100, bound 13.01
+  §6 p=7 g=7 k=5 A=[0, 1] q=2: |diff| = 0.0606, bound 1409.36
+  §6 p=7 g=7 k=5 A=[0, 1] q=3: |diff| = 0.0640, bound 59777.50
+  §6 p=11 g=4 k=3: per-y inequality on 16 (q, y, K) cases
+  §6 p=11 g=4 k=3 A=[0] q=1: |diff| = 0.0075, bound 61.35
+  §6 p=11 g=4 k=3 A=[0] q=2: |diff| = 0.2104, bound 5536.78
+  §6 p=11 g=4 k=3 A=[0] q=3: |diff| = 3.2006, bound 281808.20
+  §6 p=11 g=4 k=3 A=[1] q=1: |diff| = 0.0301, bound 61.35
+  §6 p=11 g=4 k=3 A=[1] q=2: |diff| = 0.3005, bound 5536.78
+  §6 p=11 g=4 k=3 A=[1] q=3: |diff| = 0.9016, bound 281808.20
+  §6 p=11 g=4 k=3 A=[2] q=1: |diff| = 0.0451, bound 61.35
+  §6 p=11 g=4 k=3 A=[2] q=2: |diff| = 0.1202, bound 5536.78
+  §6 p=11 g=4 k=3 A=[2] q=3: |diff| = 0.0000, bound 281808.20
+  §6 p=11 g=4 k=3 A=[0, 1] q=1: |diff| = 0.0225, bound 61.35
+  §6 p=11 g=4 k=3 A=[0, 1] q=2: |diff| = 0.3306, bound 5536.78
+  §6 p=11 g=4 k=3 A=[0, 1] q=3: |diff| = 2.8400, bound 281808.20
+§6 Proposition M (error-0 case) checked
+§7 N1: max log2(#E/b^lam) + sigma*log2 b = -100.42 (must be <= 0)
+§7 N2: size condition checked at 1296 (b, j, rho, sigma, h) at the threshold
+§7 N3-N8 checked
+§8 I_b = the interval of the case table (random n, b < 120)
+RESULT: all checks passed

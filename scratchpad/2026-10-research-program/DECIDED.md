@@ -191,3 +191,22 @@ My reading: (1) done (memory `feedback_labor_estimates.md`); (2) answer with num
 (3) a 24-hour nonstop push is proposed by the user: I say where the effort goes and start it inside the existing
 rails (plan `PUSH24/PLAN.md`), to be redirected at their word; (4) long-term changes are for them to evaluate:
 I recommend, they decide; nothing structural changes without their yes.
+
+## 2026-12-12 ≈02:20 UTC: the user's answers on my seven recommendations
+
+Verbatim: "1. Me telling you the current usage would not be autonomous, but I am willing to shift to a weekly
+cadence which runs until it hits a token budget, measured regularly while running.
+2. It seems like Fable subagents were helpful so I'll allow them for tasks where they would have good insight
+such as design.
+3. Formalize by default OK.
+4. No write ups here. I get very nitpicky with wording and I don't want that to crowd your context.
+5. I am reviewing the PR and will report back when ready.
+6. Do you need something installed with sudo? I assumed there were good converters out there in python. Why
+would the harness block that?
+7. Sure, whatever would work best for you. Your scheduling system is yours to manage."
+
+What I did with each: (1) the relay (`../2026-12-routine/ROUTINE.md` section B, hourly task) with a budget of
+75 % of the weekly allowance, estimated by `TOOLS/usage.py` from the session's own transcripts (calibration and
+its basis in `TOOLS/usage_calibration.json`; the reset is assumed on Sunday 05:00 UTC); (2), (3), (4), (5), (7)
+recorded as amendments in section A of that file and in memory; (6) no sudo needed: a local environment
+`~/tools/pdfenv` (pymupdf, pypdf) and the command `pdf2txt`, tested on a 64-page arXiv PDF.

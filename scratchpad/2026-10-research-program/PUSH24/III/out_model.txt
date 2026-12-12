@@ -1,0 +1,17 @@
+   b    L   ln|A_b|   |R|  lnP_model  lnP+0.8b  ln E[count]  ln(e^-0.85b|A|)  margin=ln(E[count]/bound)
+    8    2      0.69     2     -5.338    1.062      -4.645         -6.107      1.462
+   32    7     18.83     2    -24.249    1.351      -5.419         -8.369      2.951
+   64   13     49.92     8    -50.208    0.992      -0.286         -4.478      4.192
+  128   26    118.99     2   -101.206    1.194      17.781         10.186      7.594
+  512  103    633.40     4   -408.199    1.401     225.206        198.205     27.001
+ 1024  205   1413.41     8   -818.196    1.004     595.216        543.012     52.204
+ 2048  410   3115.71     4  -1637.196    1.204    1478.518       1374.914    103.604
+
+leading-order exponents (per b): integral_0^c ln(1-x) dx = -(1-c)ln(1-c) - c
+  E1 (4L = 0.8b exterior letters distinct):      -0.4781
+    letters the two trees can reach (2L = 0.4b): -0.0935
+    the other 2L exterior letters:              -0.3846
+  middle in leftover (L letters, density 1/5):  -0.3219
+  total:                                          -0.8000
+  low tree alone, s = L/2 (2s = 0.2b letters):   -0.0215   D4.10 floor at s = b/10: -0.1000
+  fixing the leftover set to one set (C(b,L)):   -0.5004
