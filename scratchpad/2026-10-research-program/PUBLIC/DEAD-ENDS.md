@@ -65,6 +65,19 @@ instance c = b − 3, J equals (b − 1)/8 − 2 or (b − 1)/8 − 2.5, which i
 the rest fall only to the full check. A proof has to go through the middle digits of these families or a
 collision between the two ends (C12.0, C12.1; `C12/NOTES.md`).
 
+A second attempt (2026-12-12; `PUSH24/XII/NOTES.md` with its scripts) went through explicit digit formulas and
+stopped at its kill criterion. What it left, tested exactly but not checked independently: closed forms for
+every low digit of n² and n³ and every leading digit of (a/m)² and (a/m)³ (m = b − 1), and for the digits of
+each power away from the junctions of the runs (the square's five segments are arithmetic progressions modulo
+m, the cube's are quadratic); for c = m − 2 with 4 | m, the low digits of the square are ≡ 0 (mod 4) after the
+first and those of the cube ≡ 2 or 3 (mod 4), so they never collide, and J(m − 2) is the first solution of
+(m/4) | (i − j)(i + j + 6), which is about 0.625·L when m/4 is prime. [M] Every slow digit found above base 10⁴
+satisfies q·x³ ≡ τ (mod m) with q ≤ 2 and small τ. **Why it stops:** candidate words die from collisions
+spread over every pair of segments (about a third of the digit values repeat), not from one forced collision;
+and bounding J for an ordinary digit needs two digit values within 1/m of each other, a pair correlation at
+scale 1/m that equidistribution arguments do not reach. An analytic bound of Kloosterman type looks feasible
+only above roughly 10⁸–10¹⁰ [J], far beyond the verified 10⁵.
+
 ## 4. Conjecture 10: routes left behind on the way to the proof
 
 - **Controlling every digit position by Weyl sums directly.** [J] It handles every position except a band of
