@@ -1,0 +1,80 @@
+Sat Dec 12 01:21:51 AM UTC 2026
+⚠ [18253/18305] Built NicenessConjectures.Machine (20s)
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18305] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18305] Built Conj6.LinCong (21s)
+warning: Conj6/LinCong.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18305] Ran Conj6.LinCong:irArts
+warning: Conj6/LinCong.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18305] Built WeylTop.Basic (23s)
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18305] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18305] Built WeylTop.Expo (24s)
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18305] Built Conj6.Params (26s)
+warning: Conj6/Params.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18305] Ran Conj6.Params:irArts
+warning: Conj6/Params.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18305] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18305] Built NicenessConjectures.Basic (8.7s)
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18305] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18305] Built Conj6.Bonferroni (31s)
+warning: Conj6/Bonferroni.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18305] Ran Conj6.Bonferroni:irArts
+warning: Conj6/Bonferroni.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18267/18305] Built WeylTop.VanDerCorput (9.3s)
+✔ [18269/18305] Built DigitSumCore.Basic (9.9s)
+✔ [18271/18305] Built NicenessConjectures.Statements (8.5s)
+✔ [18273/18305] Built Conj6.Digits (7.8s)
+✔ [18275/18305] Built DigitSumCore.Dist (8.4s)
+✔ [18277/18305] Built DigitSumCore.Fourier (8.7s)
+⚠ [18279/18305] Built Conj6.Bridge (7.0s)
+warning: Conj6/Bridge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18280/18305] Ran Conj6.Bridge:irArts
+warning: Conj6/Bridge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18281/18305] Built Conj6.Lead (19s)
+✔ [18283/18305] Built WeylTop.Vinogradov (28s)
+✔ [18285/18305] Built Conj6.Fourier (9.5s)
+✔ [18287/18305] Built Conj6.Greedy (11s)
+✔ [18289/18305] Built WeylTop.Main (23s)
+✔ [18291/18305] Built WeylTop (4.7s)
+✔ [18293/18305] Built Conj6.ExpSum (17s)
+⚠ [18295/18305] Built Conj6.Phase (27s)
+warning: Conj6/Phase.lean:44:0: automatically included section variable(s) unused in theorem `Conj6.phase_poly`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Conj6/Phase.lean:65:0: automatically included section variable(s) unused in theorem `Conj6.le_lvl`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Conj6/Phase.lean:97:0: automatically included section variable(s) unused in theorem `Conj6.EE_denom`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Conj6/Phase.lean:201:19: exponent 309 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18297/18305] Built Conj6.Resonance (6.2s)
+warning: Conj6/Resonance.lean:68:0: automatically included section variable(s) unused in theorem `Conj6.Res_congr`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Conj6/Resonance.lean:227:6: exponent 800 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+✔ [18299/18305] Built Conj6.Equi (8.5s)
+✔ [18301/18305] Built Conj6.Main (15s)
+✔ [18303/18305] Built Conj6 (4.7s)
+Build completed successfully (18305 jobs).
+EXIT=0
+Sat Dec 12 01:24:50 AM UTC 2026

@@ -5,6 +5,48 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## LEAN610.6 The conjectures repository's own `conj6` (existence form) proved in Lean 4 and audited, from the base 2^100 on (2026-12-11 22:46 – 2026-12-12 01:35 UTC; eventeo; `LEAN610/conj6/`)
+
+- **What.** `theorem Conj6.conj6_holds : Niceness.conj6`, his statement imported unchanged from
+  danstoyell/nice_numbers_research at `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`: ∃ θ > 1 − e⁻¹, ∃ B, ∀ b ≥ B
+  admissible, ∃ n ∈ I_b with θ·b ≤ distinctLetters b n. Proved through `T6`: **B = 2^100, θ = 633/1000, every b ≥ B
+  with b mod 5 ≠ 1** (b mod 4 ≠ 3 is not used). Package `conj6`: 2,756 lines, 13 modules (`Bridge`, `Params`, `Lead`,
+  `Digits`, `LinCong`, `Greedy`, `Fourier`, `ExpSum`, `Phase`, `Resonance`, `Equi`, `Bonferroni`, `Main`), on
+  `WeylTop` and a few lemmas of `DigitSumCore`.
+- **The mathematics is new in its second half.** The design (`LEAN610/BLUEPRINT-6.md`, 16,900 words, one Fable
+  designer continuing a first designer's drafts, 66 minutes) keeps the written proof's greedy low digits and
+  Bonferroni of order 4 and replaces the equidistribution (written: Weyl differencing, an explicit divisor
+  bound, Fejér smoothing, a window ladder, a finite list of resonances against a greedy tree) by: D1 roots with
+  one leading digit; D2 exponential sums of a cubic phase with rational coefficients through `WeylTop.invTop`
+  (a large sum forces 1 ≤ Q ≤ 2^68·δ^−22 clearing the denominators; no divisor bound, hence B = 2^100 against
+  about 2^16000); D3 the exact finite Fourier expansion of a digit event on ℤ/b^(t+1), weights of ℓ¹ norm ≤ b²
+  vanishing at non-zero frequencies divisible by b; D4 a free prefix of λ = 800(⌊log₂ b⌋ + 1) digits chosen by
+  averaging, resonances as congruences modulo b^λ. The method gives 0.6386·b − O(log b); `numerics` proves 0.637.
+- **Checked on paper before any proving** (an independent Opus reader, 10 minutes, no Lean;
+  `LEAN610/BLUEPRINT-6-CHECK.md`, experiments `LEAN610/check6/`): the four departures sound; four one-line
+  reasons supplied (J1–J4); exact experiments that could have failed: lengths for every b ≤ 6000; 776 greedy
+  completions (b divisible by 2, 3, 5, 6, 30 included); the Fourier facts for b ≤ 12; the resonance statements
+  on 548,010 frequency vectors; the final bound at 128 bases from 2^100 to 2^1000.
+- **How.** Skeleton S0 (11 minutes: 21 definitions, 66 statements, 43 open, the bridge `conj6_of_T6` already
+  proved); seven Opus legs, two at a time: S1 `ExpSum` (12 min), S2 `Fourier` (9), S4 `Digits`, `LinCong`,
+  `Greedy` (10), S3 `Phase` (12), S5 `Resonance`, `Equi` (14), S6 `Lead`, `Bonferroni`, `Params` (14), S7 `Main`
+  (15). About 2.4 million subagent tokens with the design and the paper check. **No statement of the skeleton
+  was changed by any runner**; the three internal statements of the final assembly that the skeleton's runner
+  had to write himself were proved as they stood; the assembly found no proved module too weak. My checks
+  after every hand-back and at the end: no `sorry` in code, no forbidden construct, nothing in his namespace,
+  his package at the pinned commit with a clean status, `#print axioms conj6_holds`: the three standard ones.
+- **Audit A6** (a fresh Opus agent, 19 minutes; `LEAN610/conj6/AUDIT.md`, evidence `LEAN610/conj6/audit/`): rebuild
+  with his repository fetched fresh; byte-for-byte identity with an independent clone; unchanged upstream; the
+  theorem's stored type is his constant; the proof term is `conj6_of_T6 T6_holds`; 191 `Niceness.*` constants
+  all from his modules; his statement agrees with his prose and is not trivially satisfiable; `theta_ok` from
+  Mathlib's `exp_one_lt_d9`; toy checks in Lean at base 10. Items 1–4 of the definition of done met.
+- **Verdict.** The existence form of conjecture 6 is closed in the sense of its author's repository, and the
+  theorem itself is stronger than the written one in its threshold (2^100 for about 2^16000) at θ = 0.633 for
+  0.635. **The new equidistribution argument has no human-readable write-up beyond the design document**; it
+  has been checked by one AI reader on paper and by Lean's kernel. With LEAN610.10 the user's order of
+  2026-12-11 ("Proceed with the lean proofs for 6 and 10") is complete, 4 h 25 min after it was given
+  (including an hour lost to a session authentication failure).
+
 ## LEAN610.10 The conjectures repository's own `conj10` proved in Lean 4 and audited (2026-12-11 22:46 – 2026-12-12 00:22 UTC; eventeo; `LEAN610/conj10/`)
 
 - **What.** `theorem Conj10.conj10_holds : Niceness.conj10`, his statement imported unchanged from

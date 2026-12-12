@@ -1,0 +1,192 @@
+Sat Dec 12 01:27:48 AM UTC 2026
+'Conj6.conj6_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6.T6_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6.conj6_of_T6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6.theta_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conj6.conj6_holds : Niceness.conj6
+Conj6.T6_holds : Conj6.T6
+Conj6.conj6_of_T6 : Conj6.T6 → Niceness.conj6
+theorem Conj6.conj6_holds : Niceness.conj6 :=
+Conj6.conj6_of_T6 Conj6.T6_holds
+def Conj6.T6 : Prop :=
+∃ B,
+  ∀ (b : ℕ),
+    B ≤ b →
+      b % 5 ≠ 1 →
+        ∃ n ℓ₂ ℓ₃,
+          ℓ₂ + ℓ₃ = b ∧
+            b ^ ℓ₂ ≤ b * n ^ 2 ∧
+              n ^ 2 < b ^ ℓ₂ ∧
+                b ^ ℓ₃ ≤ b * n ^ 3 ∧
+                  n ^ 3 < b ^ ℓ₃ ∧
+                    ∃ P₂ P₃,
+                      (∀ i ∈ P₂, i < ℓ₂) ∧
+                        (∀ i ∈ P₃, i < ℓ₃) ∧
+                          633 * b ≤
+                            1000 *
+                              (Finset.image (fun i => n ^ 2 / b ^ i % b) P₂ ∪
+                                  Finset.image (fun i => n ^ 3 / b ^ i % b) P₃).card
+Conj6.theta_ok : 1 - Real.exp (-1) < 633 / 1000
+type of conj6_holds is literally the constant Niceness.conj6 (no universe args): true
+type of T6_holds is literally Conj6.T6: true
+conj6_holds is a theorem whose proof term is literally `conj6_of_T6 T6_holds`: true
+T6_holds is a theorem with no hypotheses (type is the closed Prop Conj6.T6)
+def Niceness.conj6 : Prop :=
+∃ θ,
+  1 - Real.exp (-1) < θ ∧
+    ∃ B, ∀ (b : ℕ), B ≤ b → Niceness.Admissible b → ∃ n ∈ Niceness.I b, θ * ↑b ≤ ↑(Niceness.distinctLetters b n)
+def Niceness.Admissible : ℕ → Prop :=
+fun b => b % 5 ≠ 1 ∧ b % 4 ≠ 3
+@[reducible] def Niceness.I : ℕ → Finset ℕ :=
+fun b => Niceness.lengthRoots b 2 3
+def Niceness.lengthRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ =>
+  {n ∈ Finset.range (b ^ Niceness.rootBound b e₁ e₂) | Niceness.len b (n ^ e₁) + Niceness.len b (n ^ e₂) = b}
+def Niceness.rootBound : ℕ → ℕ → ℕ → ℕ :=
+fun b e₁ e₂ => (b - 2) / (e₁ + e₂) + 1
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+def Niceness.distinctLetters : ℕ → ℕ → ℕ :=
+fun b n => (Niceness.word b 2 3 n).toFinset.card
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+constants reached from Niceness.conj6 (unfolding only his own):
+And  <- Init.Prelude
+Eq  <- Init.Prelude
+Exists  <- Init.Core
+Finset  <- Mathlib.Data.Finset.Defs
+Finset.card  <- Mathlib.Data.Finset.Card
+Finset.filter  <- Mathlib.Data.Finset.Filter
+Finset.instSetLike  <- Mathlib.Data.Finset.Defs
+Finset.range  <- Mathlib.Data.Finset.Range
+HAdd.hAdd  <- Init.Prelude
+HAppend.hAppend  <- Init.Prelude
+HDiv.hDiv  <- Init.Prelude
+HMod.hMod  <- Init.Prelude
+HMul.hMul  <- Init.Prelude
+HPow.hPow  <- Init.Prelude
+HSub.hSub  <- Init.Prelude
+LE.le  <- Init.Prelude
+LT.lt  <- Init.Prelude
+List  <- Init.Prelude
+List.instAppend  <- Init.Data.List.Basic
+List.length  <- Init.Prelude
+List.toFinset  <- Mathlib.Data.Finset.Dedup
+Membership.mem  <- Init.Prelude
+Monoid.toNPow  <- Mathlib.Algebra.Group.Monoid
+NPow.toPow  <- Mathlib.Algebra.Group.Monoid
+Nat  <- Init.Prelude
+Nat.cast  <- Init.Data.Cast
+Nat.digits  <- Mathlib.Data.Nat.Digits.Defs
+Nat.instDiv  <- Init.Prelude
+Nat.instMod  <- Init.Prelude
+Nat.instMonoid  <- Mathlib.Algebra.Group.Nat.Defs
+Ne  <- Init.Core
+Neg.neg  <- Init.Prelude
+Niceness.Admissible  <- NicenessConjectures.Basic
+Niceness.I  <- NicenessConjectures.Basic
+Niceness.conj6  <- NicenessConjectures.Statements
+Niceness.distinctLetters  <- NicenessConjectures.Basic
+Niceness.len  <- NicenessConjectures.Basic
+Niceness.lengthRoots  <- NicenessConjectures.Basic
+Niceness.rootBound  <- NicenessConjectures.Basic
+Niceness.word  <- NicenessConjectures.Basic
+OfNat.ofNat  <- Init.Prelude
+One.toOfNat1  <- Init.Data.Zero
+Real  <- Mathlib.Basic.Real.Basic
+Real.exp  <- Mathlib.Analysis.Complex.Exponential
+Real.instLE  <- Mathlib.Basic.Real.Basic
+Real.instLT  <- Mathlib.Basic.Real.Basic
+Real.instMul  <- Mathlib.Basic.Real.Basic
+Real.instNatCast  <- Mathlib.Basic.Real.Basic
+Real.instNeg  <- Mathlib.Basic.Real.Basic
+Real.instOne  <- Mathlib.Basic.Real.Basic
+Real.instSub  <- Mathlib.Basic.Real.Basic
+SetLike.instMembership  <- Mathlib.Basic.SetLike.Basic
+instAddNat  <- Init.Prelude
+instDecidableEqNat  <- Init.Prelude
+instHAdd  <- Init.Prelude
+instHAppendOfAppend  <- Init.Prelude
+instHDiv  <- Init.Prelude
+instHMod  <- Init.Prelude
+instHMul  <- Init.Prelude
+instHPow  <- Init.Prelude
+instHSub  <- Init.Prelude
+instLENat  <- Init.Prelude
+instOfNatNat  <- Init.Prelude
+instSubNat  <- Init.Prelude
+Niceness.* constants: 191; declared outside his modules: 0 []
+constants declared in Conj6.* modules: 344; not in namespace Conj6: 0 []
+non-library modules imported: [NicenessConjectures.Basic,
+ NicenessConjectures.Machine,
+ NicenessConjectures.Statements,
+ Conj6.Bridge,
+ Conj6.Params,
+ Conj6.Lead,
+ WeylTop.Basic,
+ DigitSumCore.Basic,
+ Conj6.Digits,
+ Conj6.LinCong,
+ Conj6.Greedy,
+ DigitSumCore.Fourier,
+ DigitSumCore.Dist,
+ Conj6.Fourier,
+ WeylTop.Expo,
+ WeylTop.Vinogradov,
+ WeylTop.VanDerCorput,
+ WeylTop.Main,
+ WeylTop,
+ Conj6.ExpSum,
+ Conj6.Phase,
+ Conj6.Resonance,
+ Conj6.Equi,
+ Conj6.Bonferroni,
+ Conj6.Main,
+ Conj6]
+Audit.lean:112:81: warning: This simp argument is unused:
+  Finset.mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Niceness.I, Niceness.lengthRoots, Niceness.rootBound, Niceness.len, Finset.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:113:4: warning: This simp argument is unused:
+  Finset.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Niceness.I, Niceness.lengthRoots, Niceness.rootBound, Niceness.len, Finset.mem_filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:119:81: warning: This simp argument is unused:
+  Finset.mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Niceness.I, Niceness.lengthRoots, Niceness.rootBound, Niceness.len, Finset.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:120:4: warning: This simp argument is unused:
+  Finset.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Niceness.I, Niceness.lengthRoots, Niceness.rootBound, Niceness.len, Finset.mem_filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:127:81: warning: This simp argument is unused:
+  Finset.mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Niceness.I, Niceness.lengthRoots, Niceness.rootBound, Niceness.len, Finset.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:128:4: warning: This simp argument is unused:
+  Finset.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Niceness.I, Niceness.lengthRoots, Niceness.rootBound, Niceness.len, Finset.mem_filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+53
+{69}
+10
+EXIT=0
+Sat Dec 12 01:27:58 AM UTC 2026

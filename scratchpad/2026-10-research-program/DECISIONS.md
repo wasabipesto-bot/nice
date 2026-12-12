@@ -43,11 +43,11 @@ Number 5 (opening the middle-out pull requests) was answered on 2026-12-09: one 
 - **New 2026-12-08:** a local limit theorem for the digit sum of cubes alone, in bases as small as a power of log N
   (written proof, checked as the others; `DAN12/C10S3/PROOF.md`). Five written proofs now wait under item 8 (Lean:
   default no). The inverse theorem they share is a known result without explicit constants (Green–Tao 2012).
-- **New 2026-12-12 00:23 UTC: Dan's own `conj10` is proved in Lean and audited** (`LEAN610/conj10/`: his statement imported
-  unchanged, compared byte for byte with a fresh clone; c = 1/8, B = 2^80000; public). His `conj6` is under way
-  (`LEAN610/README.md`); you are told when it is proved and audited. For the item on telling Dan: his market's
-  rule calls a Lean proof sufficient, and one now exists in public for conjecture 10; nothing has been
-  submitted or said to anyone.
+- **New 2026-12-12 01:33 UTC: Dan's own `conj10` and `conj6` (existence form) are both proved in Lean and audited**
+  (`LEAN610/conj10/`, `LEAN610/conj6/`: his statements imported unchanged, compared byte for byte with a fresh clone;
+  public). Conjecture 6 holds from the base 2^100 on by a new argument. For the item on telling Dan: his
+  market's rule calls a Lean proof sufficient, and such proofs now exist in public for conjectures 6 and 10
+  (as for 7); nothing has been submitted or said to anyone, and the market closes on 2026-12-31.
 - **New 2026-12-11 17:07 UTC: the work on the conjectures is public**, by your order:
   https://github.com/wasabipesto-bot/niceness-conjectures (built from the working files by `PUBLIC/publish.py`;
   kept current with each result). Still yours: telling anyone about it (items 11 and 12).

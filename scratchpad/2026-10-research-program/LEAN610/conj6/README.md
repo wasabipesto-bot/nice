@@ -1,7 +1,7 @@
 # `conj6`: a Lean 4 proof of `Niceness.conj6`
 
 This package proves conjecture 6 of `danstoyell/nice_numbers_research` (its statement imported unchanged) in Lean 4
-with Mathlib. It formalises the written proof `DAN12/C6/PROOF.md`, following the design `LEAN610/BLUEPRINT-6.md`.
+with Mathlib. It follows the design `LEAN610/BLUEPRINT-6.md`: the first half (prescribing low digits, Bonferroni) is that of the written proof `DAN12/C6/PROOF.md`; the equidistribution half is a different argument, designed for this formalisation (see "Departures" below).
 There is no `sorry`, no `native_decide` and no added axiom. `#print axioms Conj6.conj6_holds` and
 `#print axioms Conj6.T6_holds` print `[propext, Classical.choice, Quot.sound]`.
 
@@ -12,7 +12,7 @@ There is no `sorry`, no `native_decide` and no added axiom. `#print axioms Conj6
   and `../digitsum-crude` (libraries `DigitSumCore`, `DigitSumCrude`; only `DigitSumCore` is imported).
 - His repository is a pinned git dependency: `niceness-conjectures` = `danstoyell/nice_numbers_research` at commit
   `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`, `subDir = "conjectures/lean"` (`lakefile.toml`, `lake-manifest.json`).
-- `lake build` builds the library `Conj6`. Then `lake env lean Check.lean` prints the axioms of `conj6_holds`, `T6_holds`
+- In a clean checkout run `lake exe cache get` first (it fetches Mathlib's prebuilt cache and his repository at the pinned commit). `lake build` builds the library `Conj6`. Then `lake env lean Check.lean` prints the axioms of `conj6_holds`, `T6_holds`
   and the main intermediate theorems. On the build machine `.lake/packages` links to `../digitsum-crude/.lake/packages`
   (the Mathlib cache is shared), so the Mathlib family is never fetched or rebuilt. Do not run `lake update`.
 - Expected warnings: Mathlib's notes about the module system, unused section variables (`[DecidableEq ι]`) in `Phase`

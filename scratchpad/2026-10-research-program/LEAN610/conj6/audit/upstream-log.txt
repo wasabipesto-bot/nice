@@ -1,0 +1,13 @@
+8849265 Conjecture 12: note Zelenskii's final-digit filters
+68f8d8c key-major-gpu client bench: time exactly nf fields
+7845817 Key-major GPU on an Apple M4: exact on Metal, 2.7x the client
+8c687dc Conjectures: 7 and 11 proved by zeolite, checked in Lean
+7c41e8f key-major-gpu handoff: state the Rust version it was built with
+7b0cb0e Key-major join on the GPU: CubeCL port, exact on a software driver
+8679c9d GPU ceiling: no 100x overlap-join speedup; correct the GPU port estimate
+4fe17fe Key-major join: add who runs the public search, and the GPU question
+8c09913 Key-major join: CPU search 15-24x faster than the client per thread
+b79d333 Merge remote-tracking branch 'origin/main' into claude/friendly-meitner-58s0id
+77ec4f8 Link the niceness conjectures site from the README
+ conjectures/lean/README.md | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)

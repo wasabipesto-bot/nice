@@ -14,25 +14,24 @@ not only prime powers; the whole proof is now one self-contained document, `DAN1
 2026-12-11) the inverse theorem it rests on, its Theorem A, is proved in Lean 4 (`LEANC/weyl-top/`), and so is a
 form of its final theorem with cruder constants and a narrower window (`LEANC/digitsum-crude/`), and (the same
 evening) so are Theorems B and C exactly as written (`LEANC/digitsum-exact/`): the whole digit-sum theorem is now
-checked by Lean; and (added 2026-12-12) conjecture 10 is proved in Lean against the repository's own statement
-(`LEAN610/conj10/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
+checked by Lean; and (added 2026-12-12) conjectures 10 and 6 (existence form) are proved in Lean against the repository's own
+statements (`LEAN610/conj10/`, `LEAN610/conj6/`), conjecture 6 from the base 2^100 on.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
 
 ## What is closed
 
-Four of the twelve are settled and none is disproved: conjectures 7 and 10 by proofs checked in Lean against the
-repository's own statements, conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7` is proved in Lean 4**
-(`LEAN7/pkg/`) **and so is `Niceness.conj10`** (`LEAN610/conj10/`, 2026-12-12); `conj8` and `conj9` are true as stated
-by the counts, which are not Lean proofs. **One more is proved in writing only: the existence statement of
-conjecture 6 (`conj6`)**, with θ = 0.635 (2026-12-02); its Lean proof is in progress. The constructive form of
-conjecture 6 is untouched.
+Five of the twelve are settled and none is disproved: conjectures 6 (existence form), 7 and 10 by proofs checked
+in Lean against the repository's own statements, conjectures 8 and 9 by exhaustive counts. **`Niceness.conj7`
+is proved in Lean 4** (`LEAN7/pkg/`), **and so are `Niceness.conj10`** (`LEAN610/conj10/`) **and `Niceness.conj6`**
+(`LEAN610/conj6/`; both 2026-12-12); `conj8` and `conj9` are true as stated by the counts, which are not Lean
+proofs. The constructive form of conjecture 6 (`conj6constructive`) is untouched.
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
-| 6 | atypically diverse roots, existence form | **proved in writing** (not in Lean): θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | not a Lean proof; B is about 2^16000; the constructive form (3b/4 for b = 2ᵏ) is open |
+| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is open |
 | 10 | exact balance between the alphabet halves | **closed: proved in Lean 4** as `Conj10.conj10_holds : Niceness.conj10` (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), no `sorry`, standard axioms only; and in writing with c = 0.79 for every k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | the Lean proof has the cruder constants; nothing below k = 36369; only powers of two |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
@@ -96,12 +95,35 @@ including 494 exact values of |F| at b ≤ 10 and base 4 exhaustively. One indep
 version and found no error in the lemmas. The directing agent read every lemma and recomputed the constants. No
 human has read it; the Lean proof does not depend on it.
 
-## Conjecture 6, existence form, is proved in writing (`DAN12/C6/PROOF.md`, `DAN12/C6/check.py`)
+## Conjecture 6, existence form, is proved, in writing and in Lean (`DAN12/C6/PROOF.md`, `DAN12/C6/check.py`, `LEAN610/conj6/`)
 
 **Theorem.** There is B such that for every base b ≥ B with b mod 5 ≠ 1 some n has ℓ_b(n²) + ℓ_b(n³) = b and at
 least 0.635·b distinct digit values among the digits of n² and n³. This gives `conj6` with θ = 0.635 > 1 − 1/e; the
 condition b mod 4 ≠ 3 of `Admissible` is not used. B is effective but about 2^16000 (a crude explicit divisor
 bound; nobody tried to make it small).
+
+**In Lean (`LEAN610/conj6/`, 2026-12-12), with a much smaller threshold.** `theorem Conj6.conj6_holds :
+Niceness.conj6` is proved against the statement imported unchanged from commit
+`7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (a pinned Lake dependency; Lean v4.36.0, Mathlib v4.36.0): 2,760 lines
+in 13 modules, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. Its main theorem: **for every
+b ≥ 2^100 with b mod 5 ≠ 1 some n has ℓ_b(n²) + ℓ_b(n³) = b and at least 0.633·b distinct digit values among the
+digits of n² and n³** (1 − 1/e < 633/1000 is proved inside the package from Mathlib's bounds on e). The first
+half is the written proof's (the low digits prescribed one at a time; Bonferroni of order 4 at the end). **The
+equidistribution half is a different argument**, designed for the formalisation (`LEAN610/BLUEPRINT-6.md` §4) and
+checked on paper by an independent reader with exact experiments before it was formalised
+(`LEAN610/BLUEPRINT-6-CHECK.md`): roots with one prescribed leading digit, n = c₀·b^(L−1) + x·b^s + a; exponential
+sums of a cubic phase with rational coefficients bounded through the inverse theorem for the top coefficient
+(`LEANC/weyl-top/`), with no divisor bound, which is what made the written threshold astronomical; the indicator
+of a digit event expanded exactly on ℤ/b^(t+1), with coefficients that vanish at every non-zero frequency
+divisible by b, in place of Fejér smoothing; and a free prefix of O(log b) low digits chosen by averaging, every
+resonance being a congruence on the prefix. An agent that did not write the package rebuilt it from the
+sources with the conjectures repository fetched fresh, compared that copy byte for byte with an independent
+clone at the pinned commit (identical; the statement and its definitions are unchanged upstream), confirmed that
+the theorem's type is literally `Niceness.conj6`, that nothing in the package is declared in the namespace
+`Niceness`, that the statement read literally agrees with the prose of the conjecture and cannot be satisfied
+trivially, and checked the definitions at base 10 inside Lean (69 ∈ I₁₀ with 10 distinct letters; 47 ∈ I₁₀ with
+6) (`LEAN610/conj6/AUDIT.md`). The main theorem is slightly stronger than the statement: it does not use
+b mod 4 ≠ 3.
 
 **Why standard exponential sums suffice.** The conjectures page's status note expects the proof to need equidistribution
 along orbits of b modulo q³. This route avoids rational roots altogether:
@@ -639,16 +661,15 @@ M^(2−δ) term.
 (`CUBE/conj4_accounting.py`). The reduction's identity was verified by hand and on 8,919 random instances with
 exact integers (`ADVISOR/check_hopcroft_reduction.py`); all 673 incidences passed.
 
-## The Lean statements: `conj7` and `conj10` are proved, `conj6` follows from a written proof, `conj8` and `conj9` are true, none was found mis-stated
+## The Lean statements: `conj6`, `conj7` and `conj10` are proved, `conj8` and `conj9` are true, none was found mis-stated
 
 The statements were read at commit `7eb2feab`, not built. The definitions behind `conj7`, `conj8` and `conj9` are
 the objects proved about or counted above.
 
 - **`conj7`** is proved in Lean (above) with c₀ = 100 and C = 1024; the written proof gives c₀ = 2 and C = 87. With
   c₀ = 1 it would fail at b = 3. At b = 2 `splits` is empty, `splitFourier` is 0 and the hypothesis never holds.
-- **`conj6`** follows from the written theorem above (θ = 0.635; `I b` is the cut range with `rootBound b 2 3` = L,
-  and every n with the right total length is below b^L; only digits below each length are counted). This was
-  checked by reading the definitions, not in Lean. `conj6constructive` is open.
+- **`conj6`** is proved in Lean since 2026-12-12 (`Conj6.conj6_holds`, θ = 633/1000, B = 2^100; section above); the
+  written theorem gives θ = 0.635 with a far larger B. `conj6constructive` is open.
 - **`conj10`** is the written theorem above verbatim (c = 0.79, B = 2^36369): `b * (b − 1) / 2` is divisible by b − 1
   for even b, so `A b` is the set of n in `I b` with (b − 1) | n² + n³, and `lowHalfCount` is the number of digits
   of both powers below `b / 2` = 2^(k−1). **Proved in Lean since 2026-12-12** (`Conj10.conj10_holds`, with c = 1/8 and
@@ -662,8 +683,8 @@ the objects proved about or counted above.
 - **Lean proofs of 8 and 9.** The counts behind them run over 3.3 × 10¹³ and 2.1 × 10¹³ candidates, far beyond
   `native_decide`; we see no route to a kernel-checked proof of them.
 
-The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). `LEAN610/conj10/` proves `Niceness.conj10`
-(it needs `LEANC/weyl-top/` and `LEANC/digitsum-crude/` beside it, as they are laid out here). Three more
+The Lean package is `LEAN7/pkg/` (`lake exe cache get && lake build` prints the statement and the axioms). `LEAN610/conj10/` proves `Niceness.conj10` and `LEAN610/conj6/` proves `Niceness.conj6`
+(each needs `LEANC/weyl-top/` and `LEANC/digitsum-crude/` beside it, as they are laid out here). Three more
 packages prove the digit-sum theorem: `LEANC/weyl-top/` (Theorem A), `LEANC/digitsum-crude/` (the generic core and
 the theorem with crude constants) and `LEANC/digitsum-exact/` (Theorems B and C as written); in each:
 `lake exe cache get && lake build`, then `lake env lean Check.lean` for the axioms (each needs the earlier ones

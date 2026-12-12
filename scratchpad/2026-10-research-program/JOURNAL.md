@@ -146,6 +146,22 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   design is a new proof in its equidistribution half (threshold 2^100 instead of about 2^16000), checked by an
   independent reader with exact experiments (sound); skeleton done; S1 and S2 running. If it completes, the
   written statement of conjecture 6 in `FOR-DAN.md` and the public README improves to b ≥ 2^100.
+- **2026-12-12 01:33 UTC: THE ORDER "Proceed with the lean proofs for 6 and 10" IS COMPLETE.** `Niceness.conj6` (existence
+  form) and `Niceness.conj10` are proved in Lean against his own statements and audited (EXPERIMENTS LEAN610.6,
+  LEAN610.10; `LEAN610/`). Conjecture 6 comes out stronger: every b ≥ 2^100 with b mod 5 ≠ 1, by a new
+  equidistribution argument (inverse theorem in place of a divisor bound). Five of the twelve are settled here.
+  eventeo is off, the two-hourly task disabled; `FOR-DAN.md`, `DAN12/README.md`, the Claude doc (rev 55),
+  `PUBLIC/README.md`, `DECISIONS.md` updated; published.
+  **FIRST THING AT THE NEXT DAILY CYCLE: rewrite the daily routine's prompt.** It still says (i) under the Lean
+  paragraph, item (c), that Lean proofs of `conj6` and `conj10` are "to re-raise with the user": they are
+  ordered, done and audited; (ii) under the standing subproblems that 6 and 10 are settled "by written proofs …
+  not in Lean" and lists "Lean for `conj10` and `conj6` if the user says yes" among the next candidates; (iii)
+  among the open choices "Lean for the written proofs of conjectures 6 and 10". Replace these by the state above
+  and by `LEAN610/README.md`, `LEAN610/BRIEF-T.md` as the method for proofs against his statements.
+  **Research leads now open** (none verified): C10T (a lower base threshold for the digit-sum theorem, from
+  `LEANC/IDEAS.md`); conjecture 10 for every even base with b mod 5 ≠ 1 (`LEAN610/IDEAS.md`: the Lean proof uses
+  b = 2ᵏ in three places only); a human-readable write-up of the new conjecture-6 argument (a write-up belongs
+  to other agents: note it to the user); what the new argument gives for raising θ or for other digit events.
 - Was planned as next, now done: **C10U**, one self-contained proof of the final statement with every lemma stated once with its final
   constants (a prover writes it from the seven files; two independent checkers read it cold): the document a
   human expert or a formaliser would be given, and a test of the layered audits. Then choose the next deep line

@@ -42,7 +42,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 | 3 | e^(−0.85b)·\|A_b\| roots have distinct exterior digits and a middle third drawn from the leftover labels | **open, not attempted** | open | |
 | 4 | the pairs passing both ends and s middle cube digits can be listed in M^(2−δ) + Z | **open; the payoff claimed for it does not follow** (its own output term Z is about 10³² pairs at base 100, more than the search's overlap join needs). For arbitrary lists the simplest relative of the problem is as hard as reporting point–line incidences, so δ > 2/3 needs the lists' structure | analysis | [`FINDINGS.md`](FINDINGS.md#conjecture-4-cannot-deliver-the-payoff-its-text-claims), [`CUBE/conj4_accounting.py`](CUBE/conj4_accounting.py), [`ADVISOR/`](ADVISOR/) |
 | 5 | k-nice numbers exist in a fixed base for all large admissible k | **open, out of reach here:** it needs a local limit theorem for the whole digit-count vector. Its one-dimensional analogue (the digit sum of a polynomial) is the side result below | open | [`C10U/`](C10U/) |
-| 6 | some root has more than (1 − 1/e)·b distinct digits among those of n² and n³; constructive form: 3b/4 in polynomial time for b = 2ᵏ | **existence form proved:** θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 (B effective, about 2^16000). **Constructive form open:** nine explicit families of roots stay below 0.70·b from k = 9 on and tend to 0.671·b, short of 0.75·b | written proof (existence); negative probe (constructive) | [`C6/PROOF.md`](C6/PROOF.md), [`C6C/`](C6C/) |
+| 6 | some root has more than (1 − 1/e)·b distinct digits among those of n² and n³; constructive form: 3b/4 in polynomial time for b = 2ᵏ | **existence form proved**, as the conjectures repository's own Lean statement `Niceness.conj6` imported unchanged: θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1 (the equidistribution half is a new argument, see `FINDINGS.md`); and in writing with θ = 0.635 for b ≥ B ≈ 2^16000. **Constructive form open:** nine explicit families of roots stay below 0.70·b from k = 9 on and tend to 0.671·b, short of 0.75·b | Lean (existence); written proof for θ = 0.635; negative probe (constructive) | [`LEAN610/conj6/`](LEAN610/conj6/), [`C6/PROOF.md`](C6/PROOF.md), [`C6C/`](C6C/) |
 | 7 | pandigital digit words have no Fourier bias beyond the digit sum | **proved**, as the conjectures repository's own Lean statement `Niceness.conj7` (constants (100, 1024)), and in writing with constants (2, 87) for every b ≥ 3. Also proved independently by another contributor (see the conjectures page). The stated corollary on residues is too strong as worded; what does follow is tabulated | Lean; written proof for the sharper constants | [`LEAN7/pkg/`](LEAN7/pkg/), [`C7/PROOF.md`](C7/PROOF.md) |
 | 8 | for (n, n²): ½ ≤ m(m−1)Q₀/(4Q₁) ≤ 2 at bases 24, 26, 30 | **true:** 0.971, 0.972, 0.895. An edge model frozen before the base-30 count predicted the total of five million pair-balanced roots to 0.2 % and each level to 0.6 % | count | [`C8/`](C8/) |
 | 9 | pandigital cubes at bases 27, 28, 30 number within 0.9–1.1 of 2,338.1 | **true:** 2,349 (ratio 1.005) | count | [`CUBE/`](CUBE/) |
@@ -85,7 +85,7 @@ Things not yet tried here that look worth trying, by conjecture:
 - **3.** A count at small bases as calibration.
 - **5.** The digit-count vector in place of the digit sum (the method of `C10U/` handles statistics that are
   products over digit positions of interval-type functions; the count of distinct digits is outside it).
-- **6.** Raising θ above 0.6386 needs the equidistribution argument when the prescribed part of the root is longer
+- **6.** A written, human-readable account of the new equidistribution argument (it exists as a design document and as Lean). Raising θ above 0.6386 needs the equidistribution argument when the prescribed part of the root is longer
   than the free part. The constructive form seems to need control of the cube's middle digits.
 - **10.** Bases that are not powers of two; intervals of digit values other than [0, b/2) (expected to work
   unchanged; not written out); anything below k = 36369.
@@ -113,7 +113,7 @@ Things not yet tried here that look worth trying, by conjecture:
 | `C12/` | conjecture 12: the reduction, the programs, the per-base output (`chunks.tar.xz`) |
 | `LEAN7/` | Lean 4 proof of `Niceness.conj7` (`pkg/`), with the notes of the formalisation and its independent check |
 | `LEANC/` | Lean 4 formalisation of the digit-sum theorem: `weyl-top/` (Theorem A, done and audited); `BLUEPRINT.md` (the design for Theorems B and C); `digitsum-crude/` (the generic core and Theorem C with crude constants: **done and audited**); `digitsum-exact/` (Theorems B and C exactly as written, Lemma 8.1, the numbers of §11, and two one-statement corollaries: **done and audited**; start with its `README.md`) |
-| `LEAN610/` | Lean 4 proofs of the conjectures repository's own statements: `conj10/` (**done and audited**: `conj10_holds : Niceness.conj10`); `conj6/` (**in progress**: the design is `BLUEPRINT-6.md`, checked independently in `BLUEPRINT-6-CHECK.md`; statements in place, most proofs still `sorry`) |
+| `LEAN610/` | Lean 4 proofs of the conjectures repository's own statements: `conj10/` (**done and audited**: `conj10_holds : Niceness.conj10`); `conj6/` (**done and audited**: `conj6_holds : Niceness.conj6`; its design `BLUEPRINT-6.md` and the independent paper check of the new arguments, `BLUEPRINT-6-CHECK.md`, are beside it) |
 | `BX/`, `CX/`, `N5/` | notes of the closed lines summarised in `DEAD-ENDS.md` |
 | `L7/` | literature notes behind the "is it new" statements |
 | `ADVISOR/` | the outside referee's reports on each written proof, with the directing agent's reading of them |
@@ -141,10 +141,10 @@ machines' accounts). Some vocabulary:
 
 ## Reproducing
 
-- **Lean:** in `LEAN7/pkg/`, `LEAN610/conj10/`, `LEANC/weyl-top/`, `LEANC/digitsum-crude/` or `LEANC/digitsum-exact/`
-  (the `LEANC` packages and `LEAN610/conj10/` need the earlier `LEANC` ones at their relative paths; in a copy of
-  this repository `LEAN610/conj10/lakefile.toml` must point at `../../LEANC/weyl-top` and
-  `../../LEANC/digitsum-crude`): `lake exe cache get && lake build` (Lean v4.36.0, Mathlib
+- **Lean:** in `LEAN7/pkg/`, `LEAN610/conj10/`, `LEAN610/conj6/`, `LEANC/weyl-top/`, `LEANC/digitsum-crude/` or `LEANC/digitsum-exact/`
+  (the `LEANC` packages and the two `LEAN610` packages need the earlier `LEANC` ones at their relative paths; in a
+  copy of this repository the `lakefile.toml` of `LEAN610/conj10/` and `LEAN610/conj6/` must point at
+  `../../LEANC/weyl-top` and `../../LEANC/digitsum-crude`): `lake exe cache get && lake build` (Lean v4.36.0, Mathlib
   v4.36.0; `LEAN7/pkg` pins the conjectures repository as a dependency and proves its statement unchanged);
   `lake env lean Check.lean` in each `LEANC` package prints the axioms.
 - **Proof checks:** `python3 check.py` in a proof directory (Python 3, standard library only).
