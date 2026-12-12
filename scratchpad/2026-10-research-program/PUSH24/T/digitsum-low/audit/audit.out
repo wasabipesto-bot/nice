@@ -1,0 +1,338 @@
+'DigitSum.low_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.low_C_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.low_C_written' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.low_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.low_C_dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.low_C_gen_dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylLow.invTopLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylLow.invTop_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylLow.vinogradov2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylLow.lowExpo_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.transfer_dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.level_mass_dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitSum.low_B_dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+low_C_written : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (k : ℕ),
+      ((2 ≤ k) →
+        (∀ (b : ℕ),
+          (((((Real.log ↑b) + 4) ^ (k * (gE d))) ≤ (↑b ^ (k - 1))) →
+            (((2 ^ (((2 * (WeylTop.expA d)) + (WeylTop.expC d)) + 4)) ≤ b) →
+              (∀ (P : (Polynomial ℤ)),
+                ((P.natDegree = d) →
+                  ((0 < P.leadingCoeff) →
+                    ((∀ (n : ℕ), (0 ≤ (Polynomial.eval (↑n) P))) →
+                      (∀ (a' : ℕ),
+                        ((P.leadingCoeff ≤ (↑b ^ a')) →
+                          (∀ (m : ℕ),
+                            ((((d * (height P)) ^ 2) ≤ m) →
+                              (∀ m₁ ≤ 1,
+                                (∀ (w : ℕ),
+                                  ((w = (b.digits (Polynomial.eval (↑m) P).toNat).length) →
+                                    (∀ (A : ℕ),
+                                      ((A = (max 1 (Nat.clog b w))) →
+                                        (∀ (D : ℕ),
+                                          ((D = (lowParams (WeylTop.expE d) (WeylTop.expF d) k b a' 1 A).D) →
+                                            (((lowParams (WeylTop.expE d) (WeylTop.expF d) k b a' 1 A).W ≤ w) →
+                                              (∀ (C : ℝ),
+                                                ((0 ≤ C) →
+                                                  ((C ≤ (0.33 * √(Real.log ↑w))) →
+                                                    (∀ (s : ℤ),
+                                                      ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                                                        (((((C + 1) * ↑D) / √↑w) ≤ (1 / 1000)) →
+                                                          (have count :=
+                                                            ({n ∈ (Finset.Ico m₁ (m₁ + m)) |
+                                                                (↑(b.digits (Polynomial.eval (↑n) P).toNat).sum =
+                                                                  s)}).card;
+                                                          ((∃ η,
+                                                              ((|η| ≤ ((↑b - 1) / ↑m)) ∧
+                                                                (((↑b - 1) * (nu b P (↑m₁) m s)) =
+                                                                  (↑(RP b P s) * (1 + η))))) ∧
+                                                            ((((RP b P s) = 0) → (count = 0)) ∧
+                                                              (((RP b P s) ≠ 0) →
+                                                                (∃ ϑ,
+                                                                  ((|ϑ| ≤
+                                                                      ((((25 * (C + 1)) * ↑D) / √↑w) +
+                                                                        (0.45 * (↑w ^ (-(1 / 3)))))) ∧
+                                                                    (↑count =
+                                                                      ((((↑m * (↑b - 1)) * (nu b P (↑m₁) m s)) *
+                                                                          (U b w s)) *
+                                                                        (1 + ϑ)))))))))))))))))))))))))))))))))))))
+low_C : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (k : ℕ),
+      ((2 ≤ k) →
+        (∀ (b : ℕ),
+          (((((Real.log ↑b) + 4) ^ (k * (gL d))) ≤ (↑b ^ (k - 1))) →
+            (((2 ^ (((2 * (lowA d)) + (lowC d)) + 4)) ≤ b) →
+              (∀ (P : (Polynomial ℤ)),
+                ((P.natDegree = d) →
+                  ((0 < P.leadingCoeff) →
+                    ((∀ (n : ℕ), (0 ≤ (Polynomial.eval (↑n) P))) →
+                      (∀ (a' : ℕ),
+                        ((P.leadingCoeff ≤ (↑b ^ a')) →
+                          (∀ (m : ℕ),
+                            ((((d * (height P)) ^ 2) ≤ m) →
+                              (∀ m₁ ≤ 1,
+                                (∀ (w : ℕ),
+                                  ((w = (b.digits (Polynomial.eval (↑m) P).toNat).length) →
+                                    (∀ (A : ℕ),
+                                      ((A = (max 1 (Nat.clog b w))) →
+                                        (∀ (D : ℕ),
+                                          ((D = (lowParams (lowE d) (lowF d) k b a' 1 A).D) →
+                                            (((lowParams (lowE d) (lowF d) k b a' 1 A).W ≤ w) →
+                                              (∀ (C : ℝ),
+                                                ((0 ≤ C) →
+                                                  ((C ≤ (0.33 * √(Real.log ↑w))) →
+                                                    (∀ (s : ℤ),
+                                                      ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                                                        (((((C + 1) * ↑D) / √↑w) ≤ (1 / 1000)) →
+                                                          (have count :=
+                                                            ({n ∈ (Finset.Ico m₁ (m₁ + m)) |
+                                                                (↑(b.digits (Polynomial.eval (↑n) P).toNat).sum =
+                                                                  s)}).card;
+                                                          ((∃ η,
+                                                              ((|η| ≤ ((↑b - 1) / ↑m)) ∧
+                                                                (((↑b - 1) * (nu b P (↑m₁) m s)) =
+                                                                  (↑(RP b P s) * (1 + η))))) ∧
+                                                            ((((RP b P s) = 0) → (count = 0)) ∧
+                                                              (((RP b P s) ≠ 0) →
+                                                                (∃ ϑ,
+                                                                  ((|ϑ| ≤
+                                                                      ((((25 * (C + 1)) * ↑D) / √↑w) +
+                                                                        (0.45 * (↑w ^ (-(1 / 3)))))) ∧
+                                                                    (↑count =
+                                                                      ((((↑m * (↑b - 1)) * (nu b P (↑m₁) m s)) *
+                                                                          (U b w s)) *
+                                                                        (1 + ϑ)))))))))))))))))))))))))))))))))))))
+low_C_dy : ∀ (d : ℕ),
+  ((2 ≤ d) →
+    (∀ (k : ℕ),
+      ((2 ≤ k) →
+        (∀ (b : ℕ),
+          (((((Real.log ↑b) + 4) ^ (k * (gD d))) ≤ (↑b ^ (k - 1))) →
+            (((5 * (2 ^ (((2 * (lowA d)) + (lowC d)) + 4))) ≤ b) →
+              (∀ (P : (Polynomial ℤ)),
+                ((P.natDegree = d) →
+                  ((0 < P.leadingCoeff) →
+                    ((∀ (n : ℕ), (0 ≤ (Polynomial.eval (↑n) P))) →
+                      (∀ (a' : ℕ),
+                        ((P.leadingCoeff ≤ (↑b ^ a')) →
+                          (∀ (m : ℕ),
+                            ((((d * (height P)) ^ 2) ≤ m) →
+                              (∀ m₁ ≤ 1,
+                                (∀ (w : ℕ),
+                                  ((w = (b.digits (Polynomial.eval (↑m) P).toNat).length) →
+                                    (∀ (A : ℕ),
+                                      ((A = (max 1 (Nat.clog b w))) →
+                                        (∀ (D : ℕ),
+                                          ((D = (lowParamsD (lowE d) (lowF d) k b a' 1 A).D) →
+                                            (((lowParamsD (lowE d) (lowF d) k b a' 1 A).W ≤ w) →
+                                              (∀ (C : ℝ),
+                                                ((0 ≤ C) →
+                                                  ((C ≤ (0.33 * √(Real.log ↑w))) →
+                                                    (∀ (s : ℤ),
+                                                      ((|(↑s - (cen b w))| ≤ ((C * ↑b) * √↑w)) →
+                                                        (((((C + 1) * ↑D) / √↑w) ≤ (1 / 1000)) →
+                                                          (have count :=
+                                                            ({n ∈ (Finset.Ico m₁ (m₁ + m)) |
+                                                                (↑(b.digits (Polynomial.eval (↑n) P).toNat).sum =
+                                                                  s)}).card;
+                                                          ((∃ η,
+                                                              ((|η| ≤ ((↑b - 1) / ↑m)) ∧
+                                                                (((↑b - 1) * (nu b P (↑m₁) m s)) =
+                                                                  (↑(RP b P s) * (1 + η))))) ∧
+                                                            ((((RP b P s) = 0) → (count = 0)) ∧
+                                                              (((RP b P s) ≠ 0) →
+                                                                (∃ ϑ,
+                                                                  ((|ϑ| ≤
+                                                                      ((((25 * (C + 1)) * ↑D) / √↑w) +
+                                                                        (0.45 * (↑w ^ (-(1 / 3)))))) ∧
+                                                                    (↑count =
+                                                                      ((((↑m * (↑b - 1)) * (nu b P (↑m₁) m s)) *
+                                                                          (U b w s)) *
+                                                                        (1 + ϑ)))))))))))))))))))))))))))))))))))))
+@low_B : ∀ {d a e c f k b a' κ₀ w M A : ℕ} {P : Polynomial ℤ} {m₁ : ℤ},
+  WeylTop.InvTop d a e c f →
+    1 ≤ d →
+      2 ≤ k →
+        5 ≤ 2 * e + f →
+          d ≤ f →
+            (Real.log ↑b + 4) ^ (k * (2 * e + f)) ≤ ↑b ^ (k - 1) →
+              2 ^ (2 * a + c + 4) ≤ b →
+                PolyData b w d a' κ₀ P m₁ M →
+                  1 ≤ A →
+                    w ≤ b ^ A →
+                      (lowParams e f k b a' κ₀ A).W ≤ w →
+                        ∀ (s : ℤ) (C : ℝ),
+                          0 ≤ C →
+                            C ≤ 0.33 * √(Real.log ↑w) →
+                              |↑s - cen b w| ≤ C * ↑b * √↑w →
+                                (C + 1) * ↑(lowParams e f k b a' κ₀ A).D / √↑w ≤ 1 / 1000 →
+                                  (RP b P s = 0 → (prob M fun t => ↑(sP b w P m₁ t) = s) = 0 ∧ nu b P m₁ M s = 0) ∧
+                                    (RP b P s ≠ 0 →
+                                      ∃ ϑ,
+                                        |ϑ| ≤
+                                            25 * ((C + 1) * ↑(lowParams e f k b a' κ₀ A).D / √↑w) +
+                                              0.45 * ↑w ^ (-(1 / 3)) ∧
+                                          (prob M fun t => ↑(sP b w P m₁ t) = s) =
+                                            (↑b - 1) * nu b P m₁ M s * U b w s * (1 + ϑ))
+low_C_gen : ∀ (d a e c f : ℕ),
+  WeylTop.InvTop d a e c f →
+    2 ≤ d →
+      5 ≤ 2 * e + f →
+        d ≤ f →
+          ∀ (k : ℕ),
+            2 ≤ k →
+              ∀ (b : ℕ),
+                (Real.log ↑b + 4) ^ (k * (2 * e + f)) ≤ ↑b ^ (k - 1) →
+                  2 ^ (2 * a + c + 4) ≤ b →
+                    ∀ (P : Polynomial ℤ),
+                      P.natDegree = d →
+                        0 < P.leadingCoeff →
+                          (∀ (n : ℕ), 0 ≤ Polynomial.eval (↑n) P) →
+                            ∀ (a' : ℕ),
+                              P.leadingCoeff ≤ ↑b ^ a' →
+                                ∀ (m : ℕ),
+                                  (d * height P) ^ 2 ≤ m →
+                                    ∀ m₁ ≤ 1,
+                                      ∀ (w : ℕ),
+                                        w = (b.digits (Polynomial.eval (↑m) P).toNat).length →
+                                          ∀ (A : ℕ),
+                                            A = max 1 (Nat.clog b w) →
+                                              ∀ (D : ℕ),
+                                                D = (lowParams e f k b a' 1 A).D →
+                                                  (lowParams e f k b a' 1 A).W ≤ w →
+                                                    ∀ (C : ℝ),
+                                                      0 ≤ C →
+                                                        C ≤ 0.33 * √(Real.log ↑w) →
+                                                          ∀ (s : ℤ),
+                                                            |↑s - cen b w| ≤ C * ↑b * √↑w →
+                                                              (C + 1) * ↑D / √↑w ≤ 1 / 1000 →
+                                                                have count :=
+                                                                  {n ∈ Finset.Ico m₁ (m₁ + m) |
+                                                                      ↑(b.digits (Polynomial.eval (↑n) P).toNat).sum =
+                                                                        s}.card;
+                                                                (∃ η,
+                                                                    |η| ≤ (↑b - 1) / ↑m ∧
+                                                                      (↑b - 1) * nu b P (↑m₁) m s =
+                                                                        ↑(RP b P s) * (1 + η)) ∧
+                                                                  (RP b P s = 0 → count = 0) ∧
+                                                                    (RP b P s ≠ 0 →
+                                                                      ∃ ϑ,
+                                                                        |ϑ| ≤
+                                                                            25 * (C + 1) * ↑D / √↑w +
+                                                                              0.45 * ↑w ^ (-(1 / 3)) ∧
+                                                                          ↑count =
+                                                                            ↑m * (↑b - 1) * nu b P (↑m₁) m s * U b w s *
+                                                                              (1 + ϑ))
+low_C_gen_dy : ∀ (d a e c f : ℕ),
+  WeylTop.InvTop d a e c f →
+    2 ≤ d →
+      ∀ (b : ℕ),
+        1000 ≤ b →
+          ∀ (P : Polynomial ℤ),
+            P.natDegree = d →
+              0 < P.leadingCoeff →
+                (∀ (n : ℕ), 0 ≤ Polynomial.eval (↑n) P) →
+                  ∀ (a' : ℕ),
+                    P.leadingCoeff ≤ ↑b ^ a' →
+                      ∀ (m : ℕ),
+                        (d * height P) ^ 2 ≤ m →
+                          ∀ m₁ ≤ 1,
+                            ∀ (w : ℕ),
+                              w = (b.digits (Polynomial.eval (↑m) P).toNat).length →
+                                ∀ (A : ℕ),
+                                  A = max 1 (Nat.clog b w) →
+                                    ∀ (D K₁ K₂ Lam T₀ : ℕ) (T : ℕ → ℕ) (Esmall : ℝ),
+                                      4 ≤ D →
+                                        64 ≤ w - 2 * D →
+                                          a' + 2 * d + 3 ≤ w →
+                                            CoreHypD b w D a e c f a' 1 K₁ K₂ Lam T₀ T Esmall →
+                                              Esmall + Ebig b w D a e c f a' 1 K₁ K₂ T₀ (Real.log ↑b + 4) ≤
+                                                  2 / ↑b ^ (2 * A + 1) →
+                                                ∀ (C : ℝ),
+                                                  0 ≤ C →
+                                                    C ≤ 0.33 * √(Real.log ↑w) →
+                                                      ∀ (s : ℤ),
+                                                        |↑s - cen b w| ≤ C * ↑b * √↑w →
+                                                          (C + 1) * ↑D / √↑w ≤ 1 / 1000 →
+                                                            have count :=
+                                                              {n ∈ Finset.Ico m₁ (m₁ + m) |
+                                                                  ↑(b.digits (Polynomial.eval (↑n) P).toNat).sum =
+                                                                    s}.card;
+                                                            (∃ η,
+                                                                |η| ≤ (↑b - 1) / ↑m ∧
+                                                                  (↑b - 1) * nu b P (↑m₁) m s = ↑(RP b P s) * (1 + η)) ∧
+                                                              (RP b P s = 0 → count = 0) ∧
+                                                                (RP b P s ≠ 0 →
+                                                                  ∃ ϑ,
+                                                                    |ϑ| ≤
+                                                                        25 * (C + 1) * ↑D / √↑w +
+                                                                          0.45 * ↑w ^ (-(1 / 3)) ∧
+                                                                      ↑count =
+                                                                        ↑m * (↑b - 1) * nu b P (↑m₁) m s * U b w s *
+                                                                          (1 + ϑ))
+invTopLow : ∀ (d : ℕ), 1 ≤ d → WeylTop.InvTop d (lowA d) (lowE d) (lowC d) (lowF d)
+invTop_two : WeylTop.InvTop 2 3 2 13 4
+vinogradov2 : ∀ (β : ℝ) (H : ℕ) (η ε : ℝ),
+  0 < η →
+    η ≤ 1 →
+      0 ≤ ε →
+        ε ≤ η / 16 →
+          2 ≤ η * ↑H →
+            η * ↑H ≤ ↑{h ∈ Finset.Icc 1 H | WeylTop.distInt (↑h * β) ≤ ε}.card →
+              ∃ q, 1 ≤ q ∧ ↑q ≤ 8 / η ∧ WeylTop.distInt (↑q * β) ≤ 4 * ε / (η * ↑H)
+lowExpo_props : ∀ (d : ℕ), 2 ≤ d → 5 ≤ 2 * lowE d + lowF d ∧ d ≤ lowF d ∧ lowE d ≤ lowF d ∧ lowA d ≤ lowC d + 1
+@transfer_dy : ∀ {b w d a e c f a' κ₀ M T h : ℕ} {P : Polynomial ℤ} {m₁ : ℤ},
+  WeylTop.InvTop d a e c f →
+    1 ≤ d →
+      2 ≤ b →
+        PolyData b w d a' κ₀ P m₁ M →
+          1 ≤ T →
+            h < b ^ w →
+              1 / ↑T ≤ ‖Zc b w P m₁ M h‖ → ∃ i ≤ Nat.log 2 (2 ^ a * T ^ e), InArc b w (QD b a' i) (VD b c f κ₀ T i) h
+@level_mass_dy : ∀ {b w D d a e c f a' κ₀ M : ℕ} {P : Polynomial ℤ} {m₁ : ℤ},
+  WeylTop.InvTop d a e c f →
+    1 ≤ d →
+      10 ≤ b →
+        2 * D ≤ w →
+          PolyData b w d a' κ₀ P m₁ M →
+            ∀ (θ : ℝ) (T' : ℕ),
+              1 ≤ T' →
+                ∑ h ∈ Finset.range (b ^ w) with 1 / ↑T' ≤ ‖Zc b w P m₁ M h‖, ‖Delta b w D θ h‖ ≤
+                  massD b a e c f a' κ₀ T'
+def DigitSum.lowParams : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → LowParams :=
+fun e f k b a' κ₀ A =>
+  have k₂ := (k + 1) / Nat.log 2 b + 1;
+  have m := a' + κ₀ + 2 * A + 3 + k₂;
+  have K₁ := e * k * m + a' + 1;
+  have K₂ := f * k * m + κ₀ + 1;
+  have Y := (k - 1) * m + a' + κ₀ + 2 * A + 4;
+  have D := ⌈lam b * ↑K₁⌉₊ + 2 * K₁ + K₂ + A + Y + 2;
+  { k₂ := k₂, m := m, K₁ := K₁, K₂ := K₂, Y := Y, D := D, W := 2 * D + 17 * (K₁ + 2) * Y * (Nat.log 2 b + 1) }
+def DigitSum.lowParamsD : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → LowParams :=
+fun e f k b a' κ₀ A =>
+  have k₂ := (k + 1) / Nat.log 2 b + 1;
+  have m := 2 * (a' + κ₀ + 2 * A + 2 * k₂ + 7);
+  have K₁ := e * k * m + a' + 1;
+  have K₂ := f * k * m + κ₀ + 1;
+  have Y := 2 * (k - 1) * m + a' + κ₀ + 2 * A + 4;
+  have D := ⌈lam b * ↑K₁⌉₊ + 2 * K₁ + K₂ + A + Y + 2;
+  { k₂ := k₂, m := m, K₁ := K₁, K₂ := K₂, Y := Y, D := D, W := 2 * D + 17 * (K₁ + 2) * Y * (Nat.log 2 b + 1) }
+def DigitSum.gL : ℕ → ℕ :=
+fun d => 2 * lowE d + lowF d
+def DigitSum.gD : ℕ → ℕ :=
+fun d => lowE d + lowF d
+def DigitSum.gE : ℕ → ℕ :=
+fun d => 2 * WeylTop.expE d + WeylTop.expF d
+def WeylTop.InvTop : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun d a e c f =>
+  ∀ (γ : ℕ → ℝ) (M : ℕ),
+    1 ≤ M →
+      ∀ (δ : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            δ * ↑M ≤ ‖WeylTop.weyl d γ M‖ →
+              ∃ Q, 1 ≤ Q ∧ ↑Q ≤ 2 ^ a * δ⁻¹ ^ e ∧ WeylTop.distInt (↑Q * γ d) ≤ 2 ^ c * δ⁻¹ ^ f * (↑M)⁻¹ ^ d
+EXIT 0
