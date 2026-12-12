@@ -82,7 +82,7 @@ submitted to the conjectures' site, posted or sent: that is the user's decision.
 | T6 (10) | `Params`, `Main`: `hyp10`, `eadd10`, `card_cong_lower`, `qmod_lower` | **done** 2026-12-12 00:11 UTC (runner T6; all 10 as stated, no deviation; package has no `sorry`; integration at `ce2c67e`, build exit 0; `#print axioms Conj10.conj10_holds`: `propext`, `Classical.choice`, `Quot.sound`; package `README.md` written) |
 | A (10) | audit of `conj10` (clean rebuild, axioms, his statement byte-identical, no shadowing, README) | |
 | S0-6 | skeleton of `conj6` from `scratch-6`: 13 modules + `Check.lean`, every statement of BLUEPRINT-6 §5, `conj6_holds` against his statement (BLUEPRINT-6 §6 row S0) | **done 2026-12-12 00:19 UTC** (runner S0-6, commit `15a25c3`; build green; 21 defs, 23 proved, 43 `sorry`; J2/J3/J4 of the check built in; `conj6/NOTES.md`) |
-| S1 (6) | `ExpSum` (D2; casts, `invTop` instantiation, class splitting) | |
+| S1 (6) | `ExpSum` (D2; casts, `invTop` instantiation, class splitting) | **done** 2026-12-12 00:32 UTC (runner S1; no `sorry` in `ExpSum`; all 5 open statements as stated, D2 as written with the stated constants; four internal helpers, no deviation; integration at `3bb191f`, build exit 0, 29 `sorry` left in other modules) |
 | S2 (6) | `Fourier` (D3) | **done** 2026-12-12 00:31 UTC (runner S2; no `sorry` in `Fourier`; all 9 open statements as stated, D3 as written; four internal helpers, no deviation in meaning; integration at `c6195be`, build exit 0, 34 `sorry` left in other modules) |
 | S3 (6) | `Phase` (D4.1–D4.4; `es_res`, the longest proof) | |
 | S4 (6) | `LinCong`, `Digits`, `Greedy` (D4.6, D4.10) | |
@@ -93,6 +93,8 @@ submitted to the conjectures' site, posted or sent: that is the user's decision.
 
 ## Log (newest first)
 
+- 2026-12-12 00:33 UTC: **S1 of `conj6` complete: `es_chain` is proved with the designed constants** (2^68·δ⁻¹^22 for Q, 2^80·δ⁻¹^26 for the size condition; checked in the integration repository at `3bb191f`: `ExpSum` and `Fourier` have no `sorry`; D2 as written, same stages and order of quantifiers). 29 statements open: `Bonferroni` 2, `Digits` 4, `Equi` 1, `Greedy` 2, `Lead` 1, `LinCong` 4, `Main` 3, `Params` 2, `Phase` 5, `Resonance` 5. Runner S3 (`Phase`: `es_res`) started beside S4.
+- 2026-12-12 00:32 UTC, runner S1: `conj6` `ExpSum` done (`sum_classes`, `exists_class`, `es_stage2`, `es_stage3`, `es_chain` proved as stated; helpers `mem_class`, `phase_quad`, `stage2_arith`, `phase_lin`); handed in at `3bb191f`, full build exit 0 (29 `sorry`, none in `ExpSum`); axioms of `es_chain`: `propext`, `Classical.choice`, `Quot.sound`; mirror synced.
 - 2026-12-12 00:32 UTC: **S2 of `conj6` complete** (checked in the integration repository at `c6195be`: `Fourier` has no `sorry`; all nine statements as stated; D3, the exact Fourier expansion of digit events, went through as written). 34 statements open. Runner S4 (`Digits`, `LinCong`, `Greedy`) started beside S1 (`ExpSum`); S3 (`Phase`) follows S1.
 - 2026-12-12 00:31 UTC, runner S2: `conj6` `Fourier` done (F1–F8 proved as stated; helpers `ee_fsum`, `digit_mod_pow`, `filter_digit_eq`, `dcoef_eq`); handed in at `c6195be`, full build exit 0 (34 `sorry`, none in `Fourier`); axioms of the nine: `propext`, `Classical.choice`, `Quot.sound`; mirror synced.
 

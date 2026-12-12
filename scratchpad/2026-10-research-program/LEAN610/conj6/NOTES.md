@@ -127,15 +127,16 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Fourier | `sum_wt_le` (F6) | thm | §5.5 | proved (S2) | S2 |
 | Fourier | `joint_expand` (F7) | thm | §5.5 | proved (S2) | S2 |
 | Fourier | `sum_Wt_le` (F8) | thm | §5.5 | proved (S2) | S2 |
-| ExpSum | `sum_classes` | thm | §5.6 | sorry | S1 |
-| ExpSum | `exists_class` | thm | §5.6 | sorry | S1 |
+| ExpSum | `sum_classes` | thm | §5.6 | proved (S1) | S1 |
+| ExpSum | `exists_class` | thm | §5.6 | proved (S1) | S1 |
 | ExpSum | `int_of_dist_lt` | thm | §5.6 | proved | S1 |
 | ExpSum | `weyl3_eq`, `weyl2_eq` | thm | §5.6 | proved | S1 |
 | ExpSum | `inv3`, `inv2` | thm | §5.6 | proved | S1 |
 | ExpSum | `es_stage1` | thm | §5.6 | proved | S1 |
-| ExpSum | `es_stage2` | thm | §5.6 | sorry | S1 |
-| ExpSum | `es_stage3` | thm | §5.6 | sorry | S1 |
-| ExpSum | `es_chain` | thm | §5.6 | sorry | S1 |
+| ExpSum | `es_stage2` | thm | §5.6 | proved (S1) | S1 |
+| ExpSum | `es_stage3` | thm | §5.6 | proved (S1) | S1 |
+| ExpSum | `es_chain` | thm | §5.6 | proved (S1) | S1 |
+| ExpSum | `mem_class`, `phase_quad`, `stage2_arith`, `phase_lin` | thm | helpers (S1) | proved | S1 |
 | Phase | `EE`, `lvl`, `numE`, `Res` | 4 defs | §5.7 | def | S3 |
 | Phase | `phase_poly` (D4.1) | thm | §5.7 | sorry | S3 |
 | Phase | `numE_spec` (D4.2) | thm | §5.7 | sorry | S3 |
@@ -160,7 +161,7 @@ proof uses the `sorry`'d statement X. Milestones from BLUEPRINT-6 §6.
 | Main | `conj6_holds` | thm | §1.2, §5.12 | proved (via `T6_holds`) | S7 |
 
 Per module (defs / proved / `sorry`): Bridge 1/6/0, Params 9/3/2, Lead 0/0/1, Digits 0/0/4, LinCong 0/0/4,
-Greedy 0/0/2, Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5, Phase 4/2/5, Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
+Greedy 0/0/2, Fourier 6/4/9 (after S2: 6/17/0, with 4 helpers), ExpSum 0/6/5 (after S1: 0/15/0, with 4 helpers), Phase 4/2/5, Resonance 1/0/5, Equi 0/0/1, Bonferroni 0/1/2,
 Main 0/1/3. Total 21 / 23 / 43.
 
 ## Deviations
@@ -225,6 +226,15 @@ Places where the compiled text differs in form from the design (none in meaning)
 
 ## S1 (`ExpSum`): proof plan (runner S1, clone `t6-s1`)
 
+**Done 2026-12-12 00:32 UTC** (commits `f9765d7`…`ae20a90` in `t6-s1`, integration at `3bb191f`): every statement
+as stated, no deviation; D2 went through exactly as written (constants 2^68, δ⁻¹^22, 2^80, δ⁻¹^26 suffice;
+the plan below is what was compiled). Axioms of `es_chain`, `exists_class`: `propext`, `Classical.choice`,
+`Quot.sound`. Pitfalls met: the big-constant arithmetic was done after `generalize (2:ℝ)^80 = A at *` (and
+the powers of δ⁻¹) or through `stage2_arith` with the constants as atoms — no recursion trouble with the
+`maxRecDepth 20000` option; `ring` proves `2^80·e^26 = 2^16·e^6·(4·(2^31·e^10)^2)` and
+`2^68·e^22 = 2^6·e^2·(2^31·e^10)^2` directly. In `exists_class`, Σ_r Y_r = X comes from `sum_classes` with
+F = 1 (cast back with `exact_mod_cast`; do not `rw` the equation `X = Σ …` since X occurs inside the sum).
+
 - `sum_classes`: `Finset.sum_fiberwise_of_maps_to` (g x = x % Q into `range Q`), then per r `Finset.sum_nbij'`
   y ↦ Q·y + r / x ↦ x / Q between `range ((X+Q-1-r)/Q)` and `{x < X | x % Q = r}`; `Nat.div_add_mod`, `omega`.
 - `exists_class`: Y_r := (X+Q-1-r)/Q ≥ X/Q ≥ 1 and X < Q·(X/Q+1) ≤ 2Q·(X/Q) ≤ 2Q·Y_r for every r < Q;
@@ -282,6 +292,32 @@ Pitfalls met: (1) under `open Finset`, `Set.InjOn f (range n)` elaborates `range
 `harmonic_le_one_add_log` + `simpa only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]`
 gives Σ_{j∈Icc 1 n} (j:ℝ)⁻¹ ≤ 1 + log n.
 
+## S4 (`Digits`, `LinCong`, `Greedy`): proof plan (runner S4, clone `t6-s4`, started 2026-12-12 00:32 UTC)
+
+- `digit_mod`: unfold `DigitSum.digit`; `pow_succ`, `Nat.mod_mul_right_div_self` (m % (b^i·b) / b^i = m / b^i % b).
+- `digit_pow_congr`: `digit_mod` on both sides; m^e % b^(i+1) = (m % b^k)^e % b^(i+1) (`Nat.pow_mod`,
+  `Nat.mod_mod_of_dvd` with b^(i+1) ∣ b^k, `pow_dvd_pow`); rewrite with `h`.
+- `digit_step`: (a + d b^k)² = a² + (2ad + d²b^k)·b^k (`ring`), `Nat.add_mul_div_right` (b^k > 0), then
+  mod b: d²b^k = (d²b^(k−1))·b vanishes (`Nat.add_mul_mod_self_right`). Cube likewise with
+  3a²d + 3ad²b^k + d³b^(2k). `ha` unused.
+- `root_mod`: b^s ∣ b^(L−1) (`pow_dvd_pow`), so c₀b^(L−1) + x b^s = b^s·q; `Nat.mul_add_mod`, `Nat.mod_eq_of_lt`.
+- `card_lin_cong_le` (D4.6 a): g = gcd(v, M) ≥ 1, M′ = M / g. Two solutions differ by a multiple of M′
+  ((M:ℤ) ∣ (a₁−a₂)v ⇒ M′ ∣ (a₁−a₂)(v/g) with gcd(M′, v/g) = 1, `Int.gcd_div_gcd_div_gcd`, `IsCoprime`). So
+  a ↦ a / M′ is injective on the solution set into `range g` (a₁ % M′ = a₂ % M′). Second bound: if empty trivial;
+  else g ∣ u, so g ∣ gcd(u, M), and the first bound.
+- `int_gcd_mul_le` (b): gcd(xy, m) ∣ gcd(xy, xm) = x·gcd(y, m) ⇒ ≤ (x·gcd(y,m) > 0 unless gcd(y,m)=0, then m = 0,
+  y = 0, both sides 0).
+- `gcd_pow_le_of_not_dvd` (c): induction, `Nat.gcd_mul_right_dvd_mul_gcd`, gcd(N, b^k) ∣ gcd(N, b)^k;
+  g = gcd(N,b) ∣ b, g ≠ b, so g ≤ b/2 (b = g·q with q ≥ 2); `Nat.pow_le_pow_left`.
+- `card_prefix`: image of `range (b^(lam−1))` under q ↦ b·q + (b−1), injective; filter ⊆ image and back.
+- `greedy_step`: the bad d's are in the union of U.biUnion (sol. of b ∣ (c₂−u) + d·2a), U.biUnion (b ∣ (c₃−u) + d·3a²),
+  and sol. of b ∣ (c₂−c₃) + d·(2a−3a²); counts ≤ gcd(2a,b) ≤ 2, gcd(3a²,b) ≤ 3, gcd(2a−3a², b) ≤ 5 (gcd(a,b)=1 from
+  a ≡ −1; gcd(2a − 3a², b) = gcd(3a − 2, b) ∣ 5 since 3a − 2 + 5 = 3(a+1)). 5#U + 5 < b = #range b, so some d
+  is outside: `Finset.exists_mem_notMem_of_card_lt_card`.
+- `exists_completion`: `Nat.le_induction` from lam to s with the invariant (a < b^k, a % b^lam = a', a % b = b−1,
+  the 2(k−lam) digits distinct); step `greedy_step` with U = the union, `digit_step`, `digit_pow_congr` for
+  positions < k; card of the new union = old + 2 (`card_insert_of_notMem`).
+
 ## What to do next
 
 Rounds of §6: S1 (`ExpSum`) ∥ S2 (`Fourier`); S3 (`Phase`) ∥ S4 (`LinCong`, `Digits`, `Greedy`); S5
@@ -294,3 +330,5 @@ Each module depends only on the statements of its imports, so S4 and S6 can run 
   (43 `sorry`), `Check.lean` run, test clone `t6-test` built `Conj6.Phase`, commit `15a25c3`, mirror synced.
 - 2026-12-12 00:31 UTC, runner S2: `Fourier` done (9 statements proved as stated, 4 helpers), clone `t6-s2`, handed in at
   `c6195be` (integration full build exit 0, 34 `sorry` left, none in `Fourier`; log `logs/s2-handin.log`), mirror synced.
+- 2026-12-12 00:32 UTC, runner S1: `ExpSum` done (5 statements proved as stated, 4 helpers), clone `t6-s1`, handed in at
+  `3bb191f` (integration full build exit 0, 29 `sorry` left, none in `ExpSum`; log `logs/s1-handin.log`), mirror synced.

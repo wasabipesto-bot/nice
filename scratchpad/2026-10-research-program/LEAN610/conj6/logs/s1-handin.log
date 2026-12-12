@@ -1,0 +1,71 @@
+⚠ [18253/18305] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18305] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18305] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18305] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18305] Replayed Conj6.Bridge
+warning: Conj6/Bridge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18305] Ran Conj6.Bridge:irArts
+warning: Conj6/Bridge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18305] Replayed Conj6.Params
+warning: Conj6/Params.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conj6/Params.lean:52:8: declaration uses `sorry`
+warning: Conj6/Params.lean:62:8: declaration uses `sorry`
+⚠ [18262/18305] Ran Conj6.Params:irArts
+warning: Conj6/Params.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18305] Replayed Conj6.Lead
+warning: Conj6/Lead.lean:14:8: declaration uses `sorry`
+⚠ [18265/18305] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18305] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18269/18305] Replayed Conj6.Digits
+warning: Conj6/Digits.lean:16:8: declaration uses `sorry`
+warning: Conj6/Digits.lean:19:8: declaration uses `sorry`
+warning: Conj6/Digits.lean:23:8: declaration uses `sorry`
+warning: Conj6/Digits.lean:28:8: declaration uses `sorry`
+⚠ [18271/18305] Replayed Conj6.LinCong
+warning: Conj6/LinCong.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conj6/LinCong.lean:16:8: declaration uses `sorry`
+warning: Conj6/LinCong.lean:20:8: declaration uses `sorry`
+warning: Conj6/LinCong.lean:23:8: declaration uses `sorry`
+warning: Conj6/LinCong.lean:27:8: declaration uses `sorry`
+⚠ [18272/18305] Ran Conj6.LinCong:irArts
+warning: Conj6/LinCong.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18305] Replayed Conj6.Greedy
+warning: Conj6/Greedy.lean:18:8: declaration uses `sorry`
+warning: Conj6/Greedy.lean:24:8: declaration uses `sorry`
+⚠ [18281/18305] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18282/18305] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18291/18305] Replayed Conj6.Bonferroni
+warning: Conj6/Bonferroni.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conj6/Bonferroni.lean:27:8: declaration uses `sorry`
+warning: Conj6/Bonferroni.lean:33:8: declaration uses `sorry`
+⚠ [18292/18305] Ran Conj6.Bonferroni:irArts
+warning: Conj6/Bonferroni.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18293/18305] Built Conj6.ExpSum (17s)
+⚠ [18295/18305] Built Conj6.Phase (4.0s)
+warning: Conj6/Phase.lean:43:8: declaration uses `sorry`
+warning: Conj6/Phase.lean:52:8: declaration uses `sorry`
+warning: Conj6/Phase.lean:56:8: declaration uses `sorry`
+warning: Conj6/Phase.lean:59:8: declaration uses `sorry`
+warning: Conj6/Phase.lean:74:8: declaration uses `sorry`
+⚠ [18297/18305] Built Conj6.Resonance (4.8s)
+warning: Conj6/Resonance.lean:22:8: declaration uses `sorry`
+warning: Conj6/Resonance.lean:27:8: declaration uses `sorry`
+warning: Conj6/Resonance.lean:32:8: declaration uses `sorry`
+warning: Conj6/Resonance.lean:44:8: declaration uses `sorry`
+warning: Conj6/Resonance.lean:52:8: declaration uses `sorry`
+⚠ [18299/18305] Built Conj6.Equi (4.8s)
+warning: Conj6/Equi.lean:17:8: declaration uses `sorry`
+⚠ [18301/18305] Built Conj6.Main (4.8s)
+warning: Conj6/Main.lean:27:8: declaration uses `sorry`
+warning: Conj6/Main.lean:37:8: declaration uses `sorry`
+warning: Conj6/Main.lean:49:8: declaration uses `sorry`
+✔ [18303/18305] Built Conj6 (4.6s)
+Build completed successfully (18305 jobs).
