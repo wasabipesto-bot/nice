@@ -93,6 +93,13 @@ and bounding J for an ordinary digit needs two digit values within 1/m of each o
 scale 1/m that equidistribution arguments do not reach. An analytic bound of Kloosterman type looks feasible
 only above roughly 10⁸–10¹⁰ [J], far beyond the verified 10⁵.
 
+A third route (2026-12-12; `PUSH24/XII2/`, from an outside consultation, `ADVISOR/2026-12-12-c12.md`) gave a partial
+theorem: [P] no nice two-run root has both digits in the family of x = 2r with r³ ≡ ±1, ±2 (mod (b − 1)/2) unless
+(b − 1)/4 lies in an explicit exceptional set, which is infinite and remains open, as do the other slow families.
+Refuted on the way [M]: the consultation's prediction of where long runs end (331 of 3,168 runs miss it as
+specified) and its resonance scores with j ≤ 16 (they do not separate at m/g ≤ 750). Its three-intercept lemma (Lemma
+6) has an unproved step (an equidistribution claim on middle segments) and was not needed for the theorem.
+
 ## 3a. Conjecture 3: assessed, out of reach of these tools
 
 The statement (from the Lean form, which agrees with the prose): for large b = 2ᵏ with 4 ∤ k, at least

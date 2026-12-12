@@ -54,6 +54,7 @@ COPY = [
     ("PUSH24/X/X4", "PUSH24/X/X4"), ("PUSH24/X/X5", "PUSH24/X/X5"), ("PUSH24/X/X6", "PUSH24/X/X6"),
     ("ADVISOR/2026-12-12-subexp-tests", "ADVISOR/2026-12-12-subexp-tests"),
     ("PUSH24/E/edge", "PUSH24/E/edge"), ("PUSH24/E/check2", "PUSH24/E/check2"),
+    ("PUSH24/XII2", "PUSH24/XII2"), ("ADVISOR/2026-12-12-c12-tests", "ADVISOR/2026-12-12-c12-tests"),
 ] + [(f"PUSH24/E/{n}", f"PUSH24/E/{n}") for n in [   # not scratch-e-snapshot/, not BRIEF-LEG.md
     "BLUEPRINT-E.md", "BLUEPRINT-E-NOTES.md", "blueprintE_check.py", "blueprintE_check_out.txt", "PROOF.md",
     "CHECK.md", "check.py", "check_out.txt", "SKETCH.md", "LOG.md", "probe.py", "probe_out.txt", "probe_occ.py",
@@ -68,6 +69,8 @@ COPY = [
     "2026-12-11-c10u-referee.md",
     "2026-12-12-subexp.md", "2026-12-12-subexp.prompt.txt", "2026-12-12-subexp.reply-2.txt",
     "2026-12-12-subexp.astra63-1.txt", "2026-12-12-subexp.astra63-2.txt",
+    "2026-12-12-c12.md", "2026-12-12-c12.prompt.txt", "2026-12-12-c12.reply2.txt", "2026-12-12-c12.reply3.txt",
+    "2026-12-12-c12.astra63-1.txt", "2026-12-12-c12.astra63-2.txt", "2026-12-12-c12.astra63-3.txt",
     ".reply-1201-1.txt", ".reply-1201-2.txt", ".reply-1201-c7.txt", ".reply-1202-c6.txt", ".reply-1203-c10.txt",
     ".reply-1203-c10ref-astra.txt", ".reply-1206-c10jref-astra.txt", ".reply-1207-c10sref-astra.txt",
     ".reply-1208-c10s3ref-astra.txt", ".reply-1209-c10fref-astra.txt", ".reply-1210-c10dref-astra.txt",
@@ -78,7 +81,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",

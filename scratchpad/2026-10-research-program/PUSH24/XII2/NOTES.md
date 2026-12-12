@@ -69,3 +69,19 @@ the liaison's carry-recurrence library, 0 mismatches), `kt*.py`, `r1_factor.py`,
   the wall (e₀ and E ≈ √M). It should port directly to g = 9 (τ = ±27) and g = 8 families.
 - The dialogue's parity rule (14) is a special case; with Lemma 5 the surviving 2-adic shape is v₂(M) = 1 (or 2^e ≍ √M).
 - b = 105: the kill-test segments are empty after trimming (L = 21); not a counterexample (and inside the C12 range).
+
+## After the check (2026-12-12 05:09 UTC)
+
+The independent check (`CHECK.md`) found Theorem M sound: no ERROR, no GAP it depends on, five SLIPs. The first
+version is kept as `PROOF-v1.md`. Repairs in `PROOF.md`, with no change to any statement:
+1. **Proof of Theorem M, first line.** [C12] covers b ≤ 100,000 (not 100,001). b = 100,001 ≡ 1 (mod 5) has no nice
+   number.
+2. **The inequalities.** Each case now states the inequality it needs. Case 3 needs 0.05M > 2√M + 25.8, which holds
+   for M ≥ 2,527 (my computation: √M > 50.27). The check report gave 1,800; that value is too small (at M = 1,800 the
+   left side is 90 and the right side 110.7). The other cases hold for M ≥ 400.
+3. **Lemma 8.** "All < b" is replaced by the tail bounds actually used: T₂ ≤ 0.242 and T₃ ≤ 0.490 for b > 50, both
+   proved (about 12/b and 24/b). There is no carry at the low end.
+4. **§5 prose.** "In practice Q prime" is removed. 44 % of 𝓔 in [25,000, 10⁶] has Q equal to a product of two
+   primes, and 18 elements have v₂(M) = 5 with composite Q.
+5. **check.py.** Part D is relabelled "Lemmas P, S, C, E". The exit-code line in `check.out` is now written by the
+   shell from `$?`. Rerun: ALL PASS, exit code 0.

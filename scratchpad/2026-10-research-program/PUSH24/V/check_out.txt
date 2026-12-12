@@ -9,30 +9,30 @@
 == L  Lemmas 3.1-3.4: local facts  (t = 2.4 s)
   largest (sum of cell suprema)/S found: 1.325  (Lemma 3.1 (b) allows 1 + 2 pi = 7.283)
 
-== P  Lemma 4.1, Lemma 4.2, Proposition 4.3, Step 5: the numbers (Decimal, 60 digits)  (t = 6.3 s)
+== P  Lemma 4.1, Lemma 4.2, Proposition 4.3, Step 5: the numbers (Decimal, 60 digits)  (t = 6.4 s)
   largest admissible R0 at b = 2^6000, j = 0: 4976   (Delta/(b-1) = 9.244e-03)
   largest admissible R0 at b = 2^10000, j = 0: 5415645   (Delta/(b-1) = 8.494e-06)
   parameter inequalities evaluated at b = 2^L*, 2^(L*+1), 2^6000, 2^20000 and k = b^4, b^5, b^17, b^1000
 
-== Q  the quoted (Q2), (Q3) with exact integers, b = 2^L*, X a power of two  (t = 28.8 s)
+== Q  the quoted (Q2), (Q3) with exact integers, b = 2^L*, X a power of two  (t = 6.8 s)
 
-== M  Lemma 5.1: the multinomial, exact rationals  (t = 28.8 s)
+== M  Lemma 5.1: the multinomial, exact rationals  (t = 6.8 s)
 
-== K  Lemmas 6.1, 6.2: the kernel  (t = 30.6 s)
+== K  Lemmas 6.1, 6.2: the kernel  (t = 8.5 s)
 
-== S  Theorem R: the symmetry, the disjointness, |mu|  (t = 33.0 s)
+== S  Theorem R: the symmetry, the disjointness, |mu|  (t = 10.9 s)
 
-== G  Proposition G  (t = 37.9 s)
+== G  Proposition G  (t = 15.5 s)
   Thue-Morse digit function: sum_a |phi_f(a/b)| = b^x with x = 0.323 0.363 0.377 0.380 (r = 4, 8, 12, 14)
   (c) measured: random phases, b=256: sum_a |phi_f(a/b)| / sqrt(b) = 0.886  (sqrt(pi)/2 = 0.886)
   (c) measured: random phases, b=1024: sum_a |phi_f(a/b)| / sqrt(b) = 0.887  (sqrt(pi)/2 = 0.886)
   (c) measured: random phases, b=4096: sum_a |phi_f(a/b)| / sqrt(b) = 0.888  (sqrt(pi)/2 = 0.886)
 
-== V  Theorem V at toy scale (measured illustration of (7.1)-(7.5), not the theorem)  (t = 51.4 s)
+== V  Theorem V at toy scale (measured illustration of (7.1)-(7.5), not the theorem)  (t = 28.6 s)
   rho0=0.25 J=(): sum_n Psi_J(N(n) - k) = 10.56, model 11.67, ratio 0.905; roots with N_c = k on J and |N - k|^2 < Delta_I^2 = 48.0: 72916
   rho0=0.4 J=(): sum_n Psi_J(N(n) - k) = 21.19, model 23.50, ratio 0.902; roots with N_c = k on J and |N - k|^2 < Delta_I^2 = 18.7: 34288
   rho0=0.25 J=(0,): sum_n Psi_J(N(n) - k) = 66.53, model 74.87, ratio 0.889; roots with N_c = k on J and |N - k|^2 < Delta_I^2 = 32.0: 9043
   rho0=0.3 J=(2,): sum_n Psi_J(N(n) - k) = 73.84, model 79.88, ratio 0.924; roots with N_c = k on J and |N - k|^2 < Delta_I^2 = 22.2: 7893
 
-1437 checks, 0 failed, 52.1 s
+1437 checks, 0 failed, 29.2 s
 ALL PASS

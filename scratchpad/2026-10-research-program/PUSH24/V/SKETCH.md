@@ -111,3 +111,20 @@ the rest).
 
 Probe (lattice, point probabilities, k-nice in small bases) → read `compareL`/`HypL`/`Setup` for the fixed-base
 re-reading → PROOF.md → check.py → NOTES.md → line in PLAN.md.
+
+## 7. Outcome (added 2026-12-12 05:09 UTC; the text above is the sketch as written at 04:34 and is unchanged)
+
+- **K1 met, as expected:** `conj5` is not reached. The gap is hypothesis (MIN) of `PROOF.md` §0.4 (the minor arcs
+  in θ); Proposition G proves that the L¹ method cannot give it (Thue–Morse digit function: Σ_a g(a) ≥ b^{0.188}
+  against the needed b^{1/447}).
+- **K2 not met:** `Ladder.compareL` has no `Setup` and is stated for all w₂, w₃; the arcs use `Setup` only through
+  `hM`, `hN`, `s2`, `s3` (source reading, not compiled: the first thing to check). The fixed-base parameters are
+  `PROOF.md` §4.
+- **K3 not met:** Lemma 3.1 (b) gives the envelope sum ≤ ln b + 4 + (1 + 2π)·S(f), S the ℓ² distance of f from 1.
+- **K4 not met:** the probe finds the predicted lattice (index b − 1) in every class of bases 3–8 with more than
+  74 roots, and k-nice numbers for every feasible k from a small k₀(b) on, as far as enumerated.
+- **Proved in writing (unread):** Theorem F (closed form of `KFeasible`), **Theorem V** (stronger than the target
+  of §3: j prescribed digits occur exactly k times and Σ_{c∉J}(N_c − k)² < (46(b − 1)/R₀)², for
+  (⌊log₂ b⌋ + 5 + R₀ + 15⌈√j⌉)^447 ≤ b and every feasible k ≥ b⁴), **Theorem R** (conj5 for a base ⟸ (MIN); the b − 1
+  major arcs are coherent exactly for the feasible residue). Strengthening (a) of §3 is included; (b) and (c)
+  were not written.

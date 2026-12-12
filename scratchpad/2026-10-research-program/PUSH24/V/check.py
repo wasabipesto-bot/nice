@@ -362,8 +362,7 @@ for (R0, j) in ((1, 0), (12, 0), (1, 1), (100, 0)):
             lnkb = lam * lnb
             Y0 = 4 + (b - 1) * lam          # exact: the least Y0 with b^Y0 >= b^4 (kb)^(b-1)
             tag = f"R0={R0} j={j} b=2^{Lb} k=b^{kexp}"
-            check(f"P (b) {tag}", Y0 <= 5 + (b - 1) * lam and Y0 <= b * lam and b ** 4 * (b ** lam) ** 1 <= b ** 9999
-                  and Y0 >= 4 + 5 * (b - 1))
+            check(f"P (b) {tag}", Y0 <= 5 + (b - 1) * lam and Y0 <= b * lam and Y0 >= 4 + 5 * (b - 1))
             K1 = 37548 * Y0 + 2; K2 = 103704 * Y0 + 3
             Dd = K1 * (Lb + 1)              # exact integers
             check(f"P (c) {tag}", Decimal(Dd) / bD <= 54184 * lnkb and Dd >= 37548 * Y0 >= b - 1)

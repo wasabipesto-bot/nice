@@ -1,20 +1,20 @@
 A (Lemma 5): exhaustive over even n mod m, 4 | m <= 4000, plus 29995 random words, 3899 satisfy the congruence; exact small words checked
-   part A: 0.3 s, failures so far 0
+   part A: 0.2 s, failures so far 0
 B (Cor. 1, Lemma 7, family): 1497 bases with 4 | m up to 6001
    part B: 0.7 s, failures so far 0
 C (Lemma N): 35700 positions (both ends) in 300 random bases 1601..60000
    part C: 0.5 s, failures so far 0
-D (Lemmas N3-N5): 752216 walls checked in 9601 bases 1601..40001
-   part D: 23.7 s, failures so far 0
+D (Lemmas P, S, C, E): 752216 walls checked in 9601 bases 1601..40001
+   part D: 23.4 s, failures so far 0
 E (Lemma W run bounds): 19700 digits, both ends, bases 1601..16001; max (run - sigma/2)/sqrt(M) = 0.17 (the lemma allows 1 + (4D+1)/sqrt(M))
-   part E: 77.2 s, failures so far 0
+   part E: 76.0 s, failures so far 0
 F (digit 2): 99952 bases
    part F: 0.8 s, failures so far 0
 G (Lemma Q): 222822 quadruples
-   part G: 1.1 s, failures so far 0
+   part G: 1.2 s, failures so far 0
 H (inequalities): 254207 (M, D, e0) cases
-   part H: 3.0 s, failures so far 0
+   part H: 2.8 s, failures so far 0
 I (Theorem M, measured on 1601..20001): 92 end-passing family pairs with v2(m) odd >= 3; outside script-E or wrong parity: 0 []
-   part I: 43.4 s, failures so far 0
+   part I: 43.9 s, failures so far 0
 ALL PASS
-exit 0
+[shell: exit code of check.py = 0]

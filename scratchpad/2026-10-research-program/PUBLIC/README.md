@@ -48,7 +48,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 | 9 | pandigital cubes at bases 27, 28, 30 number within 0.9–1.1 of 2,338.1 | **true:** 2,349 (ratio 1.005) | count | [`CUBE/`](CUBE/) |
 | 10 | for b = 2ᵏ, at least c·\|A_b\|/√b roots have exactly b/2 of their output digits below b/2 | **proved**, as the conjectures repository's own Lean statement `Niceness.conj10` imported unchanged (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), and in writing with c = 0.79 (any c < √(2/π)) for every k ≥ 36369 with 4 ∤ k; the probability is √(2/(πb))·(1 + o(1)). **The same statement for every even base b with b mod 5 ≠ 1** (some c > 0 and B; the proof's witnesses are c = 1/8, B = 2^80000) | Lean; written proof for the sharper constants | [`LEAN610/conj10/`](LEAN610/conj10/), [`PUSH24/L/ladder/`](PUSH24/L/ladder/), [`C10/PROOF.md`](C10/PROOF.md) |
 | 11 | collision-free endings for primes p ≡ 13 mod 20 | proved by another contributor in Lean (see the conjectures page); **nothing here** | | |
-| 12 | the only nice root made of two constant runs of digits is 69 | **verified in every base ≤ 100,000** (previously known to 256, and 512). A reduction makes it cheap; a proof for every base was not attempted, for a stated reason | verified to a bound | [`C12/`](C12/) |
+| 12 | the only nice root made of two constant runs of digits is 69 | **verified in every base ≤ 100,000** (previously known to 256, and 512). A reduction makes it cheap. Beyond it, **a partial theorem** for the main slow family: no nice two-run root with both digits in the family F(m) (digits x = 2r with r³ ≡ ±1, ±2 mod m/2, m = b − 1) unless m/4 lies in an explicit exceptional set 𝓔. **Not proved:** 𝓔 is infinite (3.8 % of the values of m/4 in [25,000, 10⁶]) and the other slow families are not covered | verified to a bound; written proof (independently checked, not in Lean) for the partial theorem | [`C12/`](C12/), [`PUSH24/XII2/PROOF.md`](PUSH24/XII2/PROOF.md), [`PUSH24/XII2/CHECK.md`](PUSH24/XII2/CHECK.md) |
 
 ## Side results
 
@@ -93,8 +93,10 @@ Things not yet tried here that look worth trying, by conjecture:
 - **Middle digits.** The central limit theorem for the number of distinct digits of a root (reduced on paper to the uniform model, not proved there either); the counts of digit values occurring exactly r ≥ 1 times; anything below b = 2^100.
 - **10.** Odd bases, and even bases with b ≡ 1 mod 5 (in Lean the statement now holds for the other even bases); the two-sided m-block estimate through A_b in Lean; intervals of digit values other than [0, b/2) (expected to work
   unchanged; not written out); anything below k = 36369.
-- **12.** The slow families (digits c with c³ ≡ −8, ±9 or 2c³ ≡ −27 modulo b − 1) through their middle digits or a
-  collision between the two ends; the computation to base 10⁶ (about 110 hours of one Apple M4).
+- **12.** The exceptional set 𝓔 of the partial theorem (its core m/4 = 2P leaves three digits and at most 12 words per
+  base; it needs a middle-segment or cross-end argument, which the consultation sketched but did not prove); the other
+  slow families (gcd(x², b − 1) = 9, 3 or 8; the wall argument of `PUSH24/XII2/PROOF.md` §3 should transfer to the
+  first); the computation to base 10⁶ (about 110 hours of one Apple M4).
 - **Digit-sum theorem.** A human reading of the Lean statements (the two corollaries in
   `LEANC/digitsum-exact/DigitSumExact/Headline.lean` and the definitions they use are the shortest path). Bases below the lowered thresholds (a heuristic floor of the method puts bases 2 and 10 out of its reach); a Lean statement of the asymptotic form at the lowered thresholds;
   tails outside the central window; integer-valued polynomials with rational coefficients; all coefficients in
@@ -121,9 +123,9 @@ Things not yet tried here that look worth trying, by conjecture:
 | `PUSH24/L/` | the ladder beyond conjecture 10: design `BLUEPRINT-L.md` and the Lean 4 package `ladder/` (`conj10_even`, `main10_even`, `mainJ_r`, `mainJ`, `mainJ_lower`, `theoremJ_A`: **done and audited**, `PUSH24/L/ladder/AUDIT.md`) |
 | `PUSH24/E/` | the uniform-digit model for the middle digits: the paper proof `PROOF.md` (with `check.py`, probes, `SKETCH.md`, `LOG.md`), its independent check `CHECK.md` with `check2/`, the design `BLUEPRINT-E.md` (with its notes and check script), and the Lean 4 package `edge/` (`E1`, `LLN`, `almost_all_lower`, `theta_I`, `conj6_theta`, `E3`: **done and audited**, `PUSH24/E/edge/AUDIT.md`) |
 | `PUSH24/T/` | lower thresholds for the digit-sum theorem: design `BLUEPRINT-T.md`, the independent paper check `CHECK.md` with `check2/`, and the Lean 4 package `digitsum-low/` (`low_C_written`, `low_C`, `low_C_dy`, `invTopLow`: **done and audited**, `PUSH24/T/digitsum-low/AUDIT.md`) |
-| `BX/`, `CX/`, `N5/`, `PUSH24/` | notes of the closed lines summarised in `DEAD-ENDS.md` (`PUSH24/XII`: conjecture 12 through explicit digit formulas; `PUSH24/III`: the assessment of conjecture 3; `PUSH24/X`: the fourth round below exhaustive search, brief and one directory per angle) |
+| `BX/`, `CX/`, `N5/`, `PUSH24/` | notes of the closed lines summarised in `DEAD-ENDS.md` (`PUSH24/XII`: conjecture 12 through explicit digit formulas; `PUSH24/III`: the assessment of conjecture 3; `PUSH24/XII2`: the partial theorem on conjecture 12 (`PROOF.md`, first version `PROOF-v1.md`, `CHECK.md` with `check2/`, `KILLTEST.md`, `NOTES.md`, scripts and outputs); `PUSH24/X`: the fourth round below exhaustive search, brief and one directory per angle) |
 | `L7/` | literature notes behind the "is it new" statements |
-| `ADVISOR/` | the outside referee's reports on each written proof, with the directing agent's reading of them; the consultation on search below exhaustive (`2026-12-12-subexp.md`, with the prompt, the replies and the exact tests in `2026-12-12-subexp-tests/`) |
+| `ADVISOR/` | the outside referee's reports on each written proof, with the directing agent's reading of them; the consultation on search below exhaustive (`2026-12-12-subexp.md`, with the prompt, the replies and the exact tests in `2026-12-12-subexp-tests/`); the consultation on conjecture 12 (`2026-12-12-c12.md`, with the prompt, the replies and the tests in `2026-12-12-c12-tests/`) |
 
 In each proof directory: `PROOF.md` is the current proof and `PROOF-v1.md` the version before the referees'
 repairs; `check.py` re-derives every numerical step (`check_out.txt` is its output); `SKETCH.md` is the plan and

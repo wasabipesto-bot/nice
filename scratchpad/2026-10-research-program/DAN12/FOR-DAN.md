@@ -20,7 +20,8 @@ in Lean and audited, conjecture 10's statement for every even base with b mod 5 
 m blocks with a wider range (`PUSH24/L/ladder/`), and lower base thresholds for the digit-sum theorem
 (`PUSH24/T/digitsum-low/`); with a model-based framing remark on conjecture 2; and (added later still) the
 uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 for conjecture 6
-(`PUSH24/E/edge/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
+(`PUSH24/E/edge/`); and a partial theorem on conjecture 12 beyond base 100,000 for its main slow family, outside an
+explicit exceptional set (written, independently checked; `PUSH24/XII2/`; conjecture 12 is not proved).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -42,7 +43,7 @@ proofs. The constructive form of conjecture 6 (`conj6constructive`) is untouched
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
-| 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs | not a proof for every base |
+| 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512); beyond it, a partial theorem (written, independently checked): no nice root with both digits in the main slow family F(m) unless m/4 lies in an explicit set 𝓔 | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorem, effective bounds on the run lengths | not a proof for every base: 𝓔 (about 3.8 % of the values of m/4 up to 10⁶, infinite) and the other slow families are open |
 
 The other four (2, 3, 5 and 11) are not settled here; 11 is proved on the conjectures page; conjecture 2 has a
 section below on what its statement can mean.
@@ -737,6 +738,34 @@ candidate list exactly at 27 bases between 454 and 99,532 (5 chosen, 22 random).
 niceness by two independent programs. Not verified: at the other bases above 400 the candidate enumeration has
 one implementation.
 
+**A partial theorem for the main slow family (proved in writing on 2026-12-12 and independently checked; not in
+Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
+`PUSH24/XII2/PROOF.md` §0 and §5, with m = b − 1 and [a]^u [c]^v the number of u digits a followed by v digits c:
+"Let 4 | m, M = m/4. F(m) is the set of x = 2r with 0 < r < 2M and r³ ≡ t (mod 2M) for some t ∈ {±1, ±2}; put
+p = (r³ − t)/(2M) ∈ ℤ." (Then x³ = P·m + τ with τ = 8t ∈ {±8, ±16} and 4 | P; t_x and p_x are the t and p of the
+digit x.) "Let 𝓔 be the set of M ≥ 25,000 such that, with e = v₂(M) and Q = M/2^e: (a) e is odd; (b) Q is
+squarefree and every prime factor of Q exceeds √M/8; (c) some prime factor of Q is ≡ 1 (mod 3); (d) if e ≥ 3 then
+2^e > √M/8."
+
+  **Theorem M.** "Let b be any base and suppose n = [a]^u [c]^v is nice with a ≠ c both in F(m) (the g = 4,
+  τ ∈ {±8, ±16}, 4 | P families). Then b > 100,001, M = m/4 ∈ 𝓔, t_a, t_c = ±1, and: if v₂(M) = 1, both p_a and p_c
+  are odd (so neither digit is 2, and a + c ≠ m); if v₂(M) ≥ 3, both are even and neither digit is 2 or m − 2."
+
+So outside 𝓔 no nice two-run root has both digits in F(m), in any base; for such pairs τ = ±16 is impossible in every base,
+and so is a + c = m. **What remains open:** 𝓔 itself, which is infinite (it contains M = 2P for every prime P ≡ 1 mod 3 above
+12,500) and holds 36,820 of the 975,001 values M in [25,000, 10⁶] (3.8 %); for M = 2P the theorem leaves exactly
+three admissible digits and at most 12 words per base, and nothing is proved about them. Pairs with a digit outside
+F(m) (the slow families with gcd(x², m) = 9, 3 or 8, and the rest) are not covered. The route comes from an outside
+consultation (`ADVISOR/2026-12-12-c12.md`): its 2-adic digit-sum lemma is proved here and its reflection walls in an
+effective form; its inverse theorem, phase strip, cross-end conic and three-intercept lemma are not used, and a step
+of the last is unproved. Before the proof, a kill test on the hole the consultation left (c = m − 2 at the low end,
+M = 2P) found no word escaping in 9,499 family words up to base 20,000 (`PUSH24/XII2/KILLTEST.md`). An independent
+checker found the theorem sound given the reduction and the computation above: no error, no gap the theorem depends
+on, five slips, since repaired (the first version is kept as `PUSH24/XII2/PROOF-v1.md`). It re-derived the
+reduction, re-checked the theorem directly in every relevant base up to 100,001 (19,998 bases, 3,394,989
+end-passing words, none nice) and the wall lemmas on 1.68 million walls (`PUSH24/XII2/CHECK.md`); it did not re-run
+the computation for words with a digit outside F(m). No human has read it.
+
 ## Conjecture 2: what the statement can mean
 
 *Not settled; nothing below exhaustive search was found.* A framing remark from an outside consultation
@@ -815,5 +844,5 @@ base, and m blocks; it needs `LEAN610/conj10/` and the first two `LEANC` package
 names), `PUSH24/T/digitsum-low/` (lower thresholds; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
 packages). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1).
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1, C12.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

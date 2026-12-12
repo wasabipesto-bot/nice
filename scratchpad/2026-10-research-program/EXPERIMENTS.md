@@ -5,6 +5,43 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.2 Conjecture 12: a partial theorem for the main slow family beyond base 100,000 (Theorem M), proved in writing and independently checked; the exceptional set 𝓔 and the other slow families stay open (2026-12-12 03:16–05:09 UTC; ivory; `PUSH24/XII2/`, `ADVISOR/2026-12-12-c12.md`)
+
+- **Consultation** (an outside model, three turns, 03:16–03:56 UTC, $2.39; `ADVISOR/2026-12-12-c12.md`, tests
+  `ADVISOR/2026-12-12-c12-tests/`). Lemma 1 (an inverse theorem: a long collision-free end forces q·x³ ≡ τ of bounded
+  height) read line by line, no error, not effective (m > 8.3·10⁸ at α = 0.1); Lemma 2 (phase strip, asymptotic):
+  empirically sharp to b = 10⁵; Lemma 3 (reflection walls): all 2,365 runs ≥ 0.075·m at bases 1,000–18,000 have
+  M = m/4 prime (1,667) or twice a prime (698); Lemma 4 (cross-end conic): explains the one exceptional base 693 among
+  190 triples; Lemma 5 (2-adic digit sum): proved, 0 violations in 1,681 candidates; Lemma 6 (three intercepts): all
+  31,475 words tested collide, but its Step 2 is an unproved equidistribution claim. **Refuted on the way:** the
+  run-end timing prediction (331 of 3,168 long runs miss it as specified) and the resonance scores with j ≤ 16 (they
+  do not separate at m/g ≤ 750).
+- **Kill test** (`PUSH24/XII2/KILLTEST.md`, 04:12 UTC) on the hole the consultation left, c = m − 2 at the low end with
+  M = 2P: 9,499 family words to base 20,000, each with at least 21 values shared between the mirrored middle square
+  segments and the forced low digits; 3,883 words with every high digit a to base 6,000, none without a shared value.
+  The factorisation rule and the b = 693 conic were reproduced with independent code. Passed.
+- **Theorem M** (`PUSH24/XII2/PROOF.md` §5, 04:21 UTC; repaired 05:09 UTC, first version `PROOF-v1.md`; `check.py`
+  exit 0). With m = b − 1, 4 | m, M = m/4: F(m) = {x = 2r : 0 < r < 2M, r³ ≡ t (mod 2M) for some t ∈ {±1, ±2}},
+  p = (r³ − t)/(2M); 𝓔 = the M ≥ 25,000 with e = v₂(M) odd, Q = M/2^e squarefree with every prime factor > √M/8, some
+  prime factor of Q ≡ 1 (mod 3), and 2^e > √M/8 if e ≥ 3. If n = [a]^u[c]^v is nice with a ≠ c both in F(m), then
+  b > 100,001, M ∈ 𝓔, t_a, t_c = ±1, and: if v₂(M) = 1, p_a and p_c are odd (neither digit is 2, a + c ≠ m); if
+  v₂(M) ≥ 3, both are even and neither digit is 2 or m − 2. Corollary: for M = 2P, exactly three admissible digits and
+  at most 12 words per base. Uses the C12 reduction and the C12 computation to base 100,000 (C12.0, C12.1).
+- **Check** (`PUSH24/XII2/CHECK.md`, an independent agent, 04:30–05:05 UTC, experiments `PUSH24/XII2/check2/`): sound
+  given the two C12 inputs; **no ERROR, no GAP the theorem depends on, five SLIPs** (C12's range is b ≤ 100,000, and
+  b = 100,001 ≡ 1 mod 5 has no nice number; the written reason for case 3's inequality, which holds for M ≥ 2,527;
+  Lemma 8's tail bounds; the prose on composite Q; labels in `check.py`), all repaired with no change of statement.
+  Theorem M does not use the consultation's Lemmas 1, 2, 4, 6. Experiments: the theorem directly in every base
+  b ≡ 1 mod 4, b mod 5 ≠ 1, 11 ≤ b ≤ 100,001 (19,998 bases: 170,164 family digits, 3,609 end-passing pairs,
+  3,394,989 words, 117 pass the digit sum, 0 nice); the wall lemmas on 1,682,042 walls (0 failures; with step D
+  instead of 2D, 308,116 of 617,874 fail); Lemma W on 93,503 window tests (0 failures); the density of 𝓔 by an
+  independent sieve: 36,820 of 975,001 values M in [25,000, 10⁶] (3.78 %), 19,997 of them M = 2P. Not checked: the
+  C12 computation for words with a digit outside F(m), the consultation's unused lemmas, the density-0 argument for
+  𝓔 (stated without proof).
+- **Verdict.** For pairs with both digits in F(m), conjecture 12 holds in every base outside 𝓔; it is not settled.
+  Open: 𝓔 (infinite; for M = 2P three digits and at most 12 words per base remain, needing a middle-segment or
+  cross-end argument), and the slow families with gcd(x², m) = 9, 3, 8 and the rest. Not in Lean; no human has read it.
+
 ## EDGE.1 The uniform-digit model for the middle digits as theorems: joint equidistribution (E1), the law of large numbers for the number of distinct digits over I_b, θ = 0.6405, conditional uniformity (E3), proved in Lean 4 and audited (2026-12-12 02:24–04:58 UTC; ivory, eventeo; `PUSH24/E/`)
 
 - **What** (in the audit's words, `PUSH24/E/edge/AUDIT.md` §4; b ≥ 2^100 throughout, ℓ = ⌊log₂ b⌋, "digit t of x"

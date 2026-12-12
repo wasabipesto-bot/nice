@@ -1,6 +1,8 @@
 # Conjecture 5 through the digit-count vector of (n², n³) in a fixed base: what is proved, and the exact gap
 
-Written 2026-12-12, 04:54–05:25 UTC, by one prover working alone. **Not read by anyone else.** Machine checks:
+Written 2026-12-12, 04:54–04:58 UTC, by one prover working alone; revised 05:00 UTC (Proposition G (b) holds
+for r ≥ 2, not r ≥ 1; the heuristic sentence of §0.3 marked as such) and re-read by its author 05:05–05:09 UTC
+against `check_out.txt` (no further change to the mathematics). **Not read by anyone else.** Machine checks:
 `check.py` (`nice -n 19 timeout 300 python3 -I check.py > check_out.txt`), cited as [§x]; they are numerical or
 exact tests at small parameters and are evidence only, never a premise. The probe (exact enumeration in bases
 3–12) is `probe.py`, `probe2.py`, `probe_out/`, summarised in `NOTES.md`.

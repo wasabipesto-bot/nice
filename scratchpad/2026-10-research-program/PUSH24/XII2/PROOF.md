@@ -142,10 +142,17 @@ positions, at most three values: a collision. ∎ [G: 222,822 quadruples, bases 
 Otherwise cubing is injective on units, r³ ≡ t forces r ≡ t (mod 2M), and 0 < r < 2M gives r = 1 or 2M − 1. ∎ [B]
 
 **Lemma 8.** For b > 50: J(2) ≤ 1 and K(2) = 7.
-*Proof.* 1/m = Σ_{n≥1} b^(−n), so (2/m)² = Σ 4(n−1) b^(−n) and (2/m)³ = Σ 8·C(n−1,2) b^(−n): digits 0, 4, 8, 12, … and
-0, 0, 8, 24, … (all < b here). The forced digits at u = 8 contain the square digit 8 (n = 3) and the cube digit 8
-(n = 3), so K(2) = 7. In ℤ_b, 4/m² = 4Σ(k+1)b^k and −8/m³ = 8Σ C(k+2,2) b^k: square digit 8 at position 1, cube digit 8
-at position 0, so v = 2 already repeats. ∎ [F: every base 50–100,001.]
+*Proof.* 1/m = Σ_{n≥1} b^(−n), so (2/m)² = Σ_{n≥2} 4(n−1) b^(−n) and (2/m)³ = Σ_{n≥3} 8·C(n−1,2) b^(−n). These
+coefficients are not all < b, so read off only the first three digits after the point, with the tail bounded
+(x = 1/b ≤ 1/51):
+b³·(2/m)² = 4b + 8 + T₂, with T₂ = 4Σ_{j≥1} (j + 2) x^j = 4[x/(1 − x)² + 2x/(1 − x)] ≤ 0.242 < 1;
+b³·(2/m)³ = 8 + T₃, with T₃ = 8Σ_{j≥1} C(j + 2, 2) x^j = 8[(1 − x)^(−3) − 1] ≤ 0.490 < 1.
+(Both tails are about 12/b and 24/b.) Since 4, 8 < b, the integer parts give the digits: (2/m)² starts 0, 4, 8 and
+(2/m)³ starts 0, 0, 8. So z₂ = 1, z₃ = 2, and the forced digits at u = 8 (square digit numbers 2–5, cube 3–4) contain
+the square digit 8 (n = 3) and the cube digit 8 (n = 3): K(2) = 7. Low end: in ℤ_b, 4/m² = 4Σ(k+1)b^k and
+−8/m³ = 8Σ C(k+2,2) b^k; a b-adic digit at position k is the coefficient there plus the carry from positions below, and
+the coefficients 4, 8 at positions 0, 1 (square) and 8 at position 0 (cube) are < b, so there is no carry: square digit
+8 at position 1, cube digit 8 at position 0, and v = 2 already repeats. ∎ [F: every base 50–100,001.]
 
 Also, for x = m − 2 (r = 2M − 1, t = −1): p = 4M² − 6M + 3 is odd; for x = 2: p = 0. More generally, for x and m − x
 (r and 2M − r) the quotients satisfy p + p′ = 4M² − 6Mr + 3r² ≡ 1 (mod 2): **exactly one digit of each complementary
@@ -161,17 +168,25 @@ Let 𝓔 be the set of M ≥ 25,000 such that, with e = v₂(M) and Q = M/2^e:
 4 | P families). Then b > 100,001, M = m/4 ∈ 𝓔, t_a, t_c = ±1, and: if v₂(M) = 1, both p_a and p_c are odd (so
 neither digit is 2, and a + c ≠ m); if v₂(M) ≥ 3, both are even and neither digit is 2 or m − 2.
 
-*Proof.* If b ≤ 100,001 then n = 69 in base 10 by [C12], and 4 ∤ 9; so M ≥ 25,000. Then √M/8 > 19.7 and
+*Proof.* If b ≤ 100,000 then n = 69 in base 10 by [C12], and 4 ∤ 9. The base b = 100,001 has no nice number of any
+kind: 100,001 ≡ 1 (mod 5), and no length L is possible (`DAN12/C12/SKETCH.md`). So b > 100,001 and M ≥ 25,000. Then √M/8 > 19.7 and
 L ≥ (4M + 1)/5 > 0.8M. By [C12], u ≤ K(a), v ≤ J(c), u + v = L, so K(a) + J(c) ≥ L > 0.8M. Lemma 5 / Corollary 1:
 v₂(M) odd, t = ±1. Lemma W with D = 1: every digit has J ≤ M/2 + √M + 5 and K ≤ M/2 + √M + 11. Each of the following
-makes one of K(a), J(c) small enough that K(a) + J(c) < L (the inequalities are checked in H for M ≥ 25,000 and
-follow from 0.8M − M/2 − √M − 11 > 0.25M for such M):
-1. an odd prime d ≤ √M/8 divides M: both ≤ M/(2d) + √M + 4d + 7 ≤ M/6 + 1.5√M + 7, sum < L;
-2. s² | M for a prime s > √M/8 (so s ≥ 23): one run < 4M/23 + 6 (Lemma Q);
+makes one of K(a), J(c) small enough that K(a) + J(c) < L. Each needed inequality is stated with its case. Each has
+the form cM > α√M + β with c > 0, so once it holds at some M ≥ 400 it holds for every larger M. All are also checked
+exactly in check.py part H for M ≥ 25,000:
+1. an odd prime d ≤ √M/8 divides M: both runs ≤ M/(2d) + √M + 4d + 7 ≤ M/6 + 1.5√M + 7. Need
+   M/3 + 3√M + 14 < (4M + 1)/5, i.e. 0.4667M > 3√M + 13.8, true for M ≥ 400;
+2. s² | M for a prime s > √M/8 (so s ≥ 23): one run < 4M/23 + 6 (Lemma Q). Need 4M/23 + 6 + M/2 + √M + 11 < (4M + 1)/5,
+   i.e. 0.126M > √M + 16.8, true for M ≥ 400;
 3. v₂(M) = 1 and p_x even for x ∈ {a, c}: that run ≤ M/4 + √M + 15 (union row); v₂(M) ≥ 3 and p_x odd: ≤ M/4 + √M + 15
    (row "M/D even" with D = 2); v₂(M) ≥ 3, p_x even and 2^e ≤ √M/8: ≤ M/8 + 1.5√M + 7 (row "M/D odd", D = 2^e);
-   the other run ≤ M/2 + √M + 11;
-4. no prime ≡ 1 (mod 3) divides Q (9 ∤ M by 1): Lemma 7 gives {a, c} = {2, m − 2}, and Lemma 8 gives a run ≤ 7.
+   the other run ≤ M/2 + √M + 11. Need (M/4 + √M + 15) + (M/2 + √M + 11) < (4M + 1)/5, i.e.
+   0.05M > 2√M + 25.8. This holds iff √M > 50.27, i.e. for M ≥ 2,527, so for M ≥ 25,000. (The M/8 sub-case needs
+   0.175M > 2.5√M + 17.8, true for M ≥ 400.) [In v1 I wrote that all cases follow from "0.8M − M/2 − √M − 11 > 0.25M";
+   that covers a bounded run below 0.25M, not case 3's M/4 + √M + 15.];
+4. no prime ≡ 1 (mod 3) divides Q (9 ∤ M by 1): Lemma 7 gives {a, c} = {2, m − 2}, and Lemma 8 gives a run ≤ 7. Need
+   7 + M/2 + √M + 11 < (4M + 1)/5, i.e. 0.3M > √M + 17.8, true for M ≥ 400.
 Excluding 1–4 leaves exactly (a)–(d) and the parity statement. The digit 2 has p = 0 (excluded if v₂(M) = 1; if
 v₂(M) ≥ 3 its run is ≤ 7, case 4's inequality); m − 2 has p odd (excluded if v₂(M) ≥ 3); a complementary pair has one
 even p. ∎ [I measures the conclusion on 1,601–20,001, below the proved range.]
@@ -185,9 +200,11 @@ words per base remain, and each has n ≡ 2 (mod 4) (Lemma 5).
 p-odd member of each [B checks "exactly three p-odd digits, m − 2 among them" for every M = 2P, P ≡ 1 mod 3, b ≤ 6,001]. a ≡ c (mod P) with t_a = t_c forces a = c; with t_a = −t_c it gives ω^i ≡ −ω^j, impossible. ∎
 
 **What the theorem says in words.** For these families everything is closed, effectively and with the computation
-bridging every base, except on the explicit set 𝓔: m = 8Q with Q squarefree, every prime factor > √m/16, one ≡ 1
-(mod 3) (in practice Q prime ≡ 1 mod 3, or a product of a few primes near √m); or m = 2^(e+2)·P with e ≥ 3 odd and both
-2^e and P of size ≍ √m. 𝓔 is infinite (it contains m = 8P for every prime P ≡ 1 mod 3 above 12,500). It is thin
+bridging every base, except on the explicit set 𝓔. Its shapes: m = 8Q with Q squarefree, every prime factor > √m/16,
+and one ≡ 1 (mod 3); or m = 2^(e+2)·Q with e ≥ 3 odd, 2^e > √M/8 and Q with the same conditions. Q need not be prime:
+in M ∈ [25,000, 10⁶], 16,074 of the 36,820 elements of 𝓔 (44 %) have v₂(M) = 1 and Q a product of two primes, and 18
+have v₂(M) = 5 and Q a product of two primes. (The checker's tally; e ≥ 3 with composite Q is possible only for
+M < 8⁶ = 262,144.) 𝓔 is infinite (it contains m = 8P for every prime P ≡ 1 mod 3 above 12,500). It is thin
 but not negligible at accessible sizes: 36,820 of the 975,001 values M ∈ [25,000, 10⁶] (3.8 %), 19,997 of them M = 2P
 (`count_E.out`); its density tends to 0 (it lies in the M whose odd part has at most log M/log(√M/8) prime factors, all
 > √M/8), which I state without a written proof.

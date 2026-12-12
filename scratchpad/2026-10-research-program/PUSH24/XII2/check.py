@@ -174,7 +174,7 @@ def part_C(nb=300):
     print("C (Lemma N): %d positions (both ends) in %d random bases 1601..60000" % (n, nb))
 
 def part_D(lo=1601, hi=40001):
-    """Lemmas N3-N5 (pair, sweep, wall collision): for every family digit (t = +-1) of every base with 4 | m, M >= 400,
+    """Lemmas P, S, C, E (pair, sweep, wall collision, explicit E): for every family digit (t = +-1) of every base with 4 | m, M >= 400,
     lo <= b <= hi, every admissible D (1, odd prime factors <= sqrt(M)/8, 2, 2^v2(M) <= sqrt(M)/8) and every wall S in
     [-M, M]: q(k1) = q(k2) mod M at e0 and E; (star) holds; the cube digits at k1, k2 are equal for e0 or for E."""
     nw = nb = 0
@@ -206,7 +206,7 @@ def part_D(lo=1601, hi=40001):
                     ok((d_psi - Th).denominator == 1, 'D', ("sweep identity", b, x, D, S))
                     ok(hit, 'D', ("no collision", b, x, D, S))
                     nw += 1; S += sig
-    print("D (Lemmas N3-N5): %d walls checked in %d bases %d..%d" % (nw, nb, lo, hi))
+    print("D (Lemmas P, S, C, E): %d walls checked in %d bases %d..%d" % (nw, nb, lo, hi))
 
 def bound(M, t, p, D):
     ws = wall_sets(M, t, p, D)
