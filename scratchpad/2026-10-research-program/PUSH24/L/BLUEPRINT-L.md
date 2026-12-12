@@ -5,9 +5,10 @@ Written 2026-12-12 from 02:19 UTC by the designer of line L of `PUSH24/PLAN.md`.
 basis is the finished package `conj10` (`LEAN610/conj10/`, design `LEAN610/BLUEPRINT-10.md`, cited as "B10 §x").
 Checks behind this file: `PUSH24/L/blueprintL_check.py` (output `blueprintL_check_out.txt`, 7 s, cited as
 [Lc §n]) and the scratch Lake package `eventeo:~/research/leanc/scratch-l/` (cited by file: `Defs`, `Defs2`,
-`Proofs`, `Extra`, `Names`). **Every Lean statement printed in a `lean` block below compiles there** (Lean 4
-v4.36.0, the Mathlib of `conj10`; last full build `logs/extra-01.log`, exit 0); what is *proved* there, not only
-stated, is marked "**compiled**". Every library name in `code font` was run through `#check` (`logs/names-01.log`).
+`Extra` for statements; `Proofs`, `Proofs2`, `Proofs3`, `Proofs4` for proofs; `Names`). **Every Lean statement
+printed in a `lean` block below compiles there** (Lean 4 v4.36.0, the Mathlib of `conj10`; full builds
+`logs/full-02.log`, `logs/proofs4-01.log`, exit 0); what is *proved* there, not only stated, is marked
+"**compiled**": the three main theorems from their lemmas, and 34 of the lemmas themselves (list in §7, S0). Every library name in `code font` was run through `#check` (`logs/names-01.log`).
 Difficulty marks: ★ routine, ★★ needs care, ★★★ long or risky. "Core" = `DigitSumCore`; `Conj10.x` = a lemma of
 the finished package, read in its source.
 
@@ -385,15 +386,16 @@ Let m ≥ 1, m | b, B := b/m ≥ 1, v : ℕ → ℂ with |v(c)| ≤ 1, f(a) := v
 **Identity.** φ_f(t) = φ^{(B)}(t)·ψ_v(t); φ^{(b)}(t) = φ^{(B)}(t)·ψ_1(t); μ = (1/m)Σ_{c<m} v(c).
 *Proof.* Every a < b = mB is cB + u with c < m, u < B, and ⌊a/B⌋ = c. So Σ_{a<b} f(a)e(−at) =
 Σ_{c<m} v(c)e(−cBt)·Σ_{u<B} e(−ut), and 1/b = (1/m)(1/B). The other two are v ≡ 1 and t = 0. ∎
-(In Lean: induction on m with `Finset.sum_range_add` on `range (m*B + B)`, or `Finset.sum_range_succ` over c and
-`Nat.add_mul_div_right`; `Conj10.philow_eq` is the case m = 2 and shows the pattern.)
+(**Compiled**, `lf_bfun_eq'` in `Proofs2`: induction on the number of blocks with `Finset.sum_range_add` and
+`Nat.add_mul_div_right`; `Conj10.philow_eq` is the case m = 2.)
 
 **Consequences.** (i) |φ_f(t)| ≤ |φ^{(B)}(t)| and |μφ^{(b)}(t)| ≤ |φ^{(B)}(t)| (|ψ_v| ≤ 1, |μ| ≤ 1, |ψ_1| ≤ 1).
 
 (ii) *Lipschitz, for every f with |f| ≤ 1 (block-constant or not).* |φ_f(t) − μφ^{(b)}(t)| ≤ 3πb|t|.
 *Proof.* φ_f(t) − μ = (1/b)Σ_{a<b} f(a)(e(−at) − 1) and |e(−at) − 1| ≤ 2πa|t| ≤ 2πb|t|
 (`Conj10.norm_ee_sub_le`), so |φ_f(t) − μ| ≤ 2πb|t|. And μφ^{(b)}(t) − μ = μ(φ^{(b)}(t) − φ^{(b)}(0)), of modulus
-≤ πb|t| (core `norm_phi_sub_le`, `phi_zero`). ∎ (C10J Lemma 3.3′ has 2π by using Σ_{a<b} a < b²/2; 3π costs nothing.)
+≤ πb|t| (core `norm_phi_sub_le`, `phi_zero`). ∎ (C10J Lemma 3.3′ has 2π by using Σ_{a<b} a < b²/2; 3π costs nothing.
+**Compiled**: the whole generic module `Loc`, `Proofs4`.)
 
 (iii) *Envelope.* Let B ≥ 2, a < b and t − z ∈ [a/b, (a+1)/b) for an integer z. With a′ := ⌊a/m⌋ < B:
 a′/B = ma′/b ≤ a/b and (a+1)/b ≤ (ma′ + m)/b = (a′ + 1)/B, so t − z lies in the base-B cell of a′, and the core's
@@ -406,10 +408,12 @@ by (i) |φ_f(t)| ≤ ρ_m and |μφ^{(b)}(t)| ≤ ρ_m. *Proof.* Put d := ‖t�
 = (b³ − 2b² − 3b − 3)/(3b³(b+1)) ≥ 0 for b ≥ 4. Case d ≥ 1/B: by `norm_phi_le_inv`, |φ^{(B)}(t)| ≤ 1/(2Bd) ≤ 1/2
 ≤ ρ_m. Case d ≤ 1/B: by `norm_phi_le_near`, |φ^{(B)}(t)| ≤ 1 − (B−1)³d²/(2B), and
 (B−1)³d²/(2B) ≥ (B−1)³·4/(9m²B²·2B) = (2/(9m²))·((B−1)/B)³ ≥ 1/(7m²), the last step being 14(B−1)³ ≥ 9B³, true
-for B ≥ 8 (at B = 8: 4802 ≥ 4608; the difference is increasing). ∎
+for B ≥ 8 (at B = 8: 4802 ≥ 4608; the difference is increasing). ∎ (**Compiled**: `tau_two_thirds'`, `rho_scalar`,
+`norm_phiB_le_rho'` in `Proofs2`.)
 
 (v) *Powers of ρ_m.* For 0 ≤ y ≤ 1 and n ∈ ℕ, (1 − y)ⁿ(1 + ny) ≤ 1 (induction: (1−y)(1 + (n+1)y) ≤ 1 + ny).
-With y = 1/(7m²), n = 7m²: ρ_m^{7m²} ≤ 1/2. Hence ρ_m^{nb} ≤ 2^{−Y(L+1)} ≤ b^{−Y} as soon as nb ≥ 7m²·Y·(L+1).
+With y = 1/(7m²), n = 7m²: ρ_m^{7m²} ≤ 1/2 (**compiled**: `one_sub_pow_le'`, `rhoJ_pow'`). Hence
+ρ_m^{nb} ≤ 2^{−Y(L+1)} ≤ b^{−Y} as soon as nb ≥ 7m²·Y·(L+1).
 
 [Lc §2] checks the identities, (i), (ii) (also for random f that are not block-constant; the worst ratio found
 is 0.45·πb|t|), (iii) with the sum; [Lc §3] the two scalar inequalities, the supremum of |φ^{(B)}| on
@@ -549,7 +553,7 @@ so 3·((K₁+2)(7m²Y(L+1) + 1) + 2D) ≤ 3·(2G²·8G³ + 2G³) ≤ 54G⁵ ≤ 
 6D ≤ G⁴ ≤ b, 8m ≤ G ≤ b, m² ≤ b, 2^{r+5} ≤ 2⁴⁵¹ ≤ b, 2¹²²⁷ ≤ b, G¹⁴ ≤ b.
 (d) D ≥ 5K₁ = 420τ + 10 ≥ K₂ + 2 + Y (Y ≤ τ + m + 5 ≤ 2τ), D ≥ 2K₁ + 1, D ≥ K₂ + 1.
 [Lc §8] evaluates every inequality of (b)–(d) for m from 2 to 10³⁰ at the least admissible L and at larger L, and the
-two-step bootstrap of (b).
+two-step bootstrap of (b). (a) and (b) are **compiled** (`GJ_facts'`, `Proofs3`).
 
 **J5.5 (`hypJ`).** With these parameters `HypL b w₂ w₃ D K₁ K₂ (b^τ) … G (TJ b m r) E_small` holds whenever
 b ≤ 3w₂, b ≤ 3w₃: Q₂(T₀) = 2²⁵⁷·b·b^{84τ} ≤ b^{K₁} and Q₃(T₀) = 2³¹·b·b^{10τ} ≤ b^{K₁}; V₂(T₀) = 2⁷¹⁰b²b^{232τ} ≤ b^{K₂} and
@@ -651,6 +655,8 @@ m^E∏_c B^{\underline{v_c}} ≥ m^E(B − E)^E = (b − mE)^E and b^{\underline
 P_y ≥ P·(1 − mE/b)^E ≥ **P·(1 − mE²/b)** (Bernoulli, `one_add_mul_le_pow` with a = −mE/b ≥ −2);
 m^E∏_c B^{\underline{v_c}} ≤ b^E and b^{\underline{E}} ≥ (b − E)^E, so P_y·(1 − E/b)^E ≤ P and
 **P_y·(1 − E²/b) ≤ P**. ∎ [Lc §5] checks the identity and both bounds in exact rationals (400 random cases).
+**Compiled**: `mult_ratio'`, `mult_shift'` (`Proofs3`; `mult_shift` takes `hb : 0 < b`), and (b): `Mcen_sq_lower'`,
+`Mcen_lower'`, `Mcen_ge_pow'` (`Proofs4`).
 
 Compared with C10J §8: no logarithm, no Robbins bound, no condition λ ≤ 1/2; the centre only.
 
@@ -670,7 +676,7 @@ Let A := |A| (as a real), C := #{t ∈ A : balanced}, P := `Mcen b m`, E := 4D, 
 6. (`mainJ_lower`) 2κ ≤ 1/2, so C ≥ AP/2 ≥ A·(m!/(2m^m))/√(b^{m−1}) (`Mcen_lower`).
 
 The composition of steps 1–6 is **compiled** (`Defs2.lean`: `mainJ_r`, `mainJ`, `mainJ_lower`, `lower_arith`,
-`side_aux`). [Lc §10] tests step 5 on random data.
+`side_aux`), and so is step 5 (`final_arithJ'`, `Proofs4`). [Lc §10] tests step 5 on random data.
 
 ## 5. The constants, and the structure of the two proofs
 
@@ -823,12 +829,7 @@ theorem norm_lf_sub_le {b : ℕ} (hb : 0 < b) {f : ℕ → ℂ} (hf : ∀ a, ‖
 
 | name | proof | needs | |
 |---|---|---|---|
-| `lf_zero` | `simp [lf, lmean]` with `ee 0 = 1` (`ee_intCast 0`) | | ★ |
-| `lf_add_int` | as `Conj10.philow_add_int` (termwise `ee_add`, `ee_intCast`) | | ★ |
-| `norm_lf_le_one`, `norm_lmean_le_one` | `norm_mul`, `norm_inv`, `norm_sum_le`, each term ≤ 1 (`norm_ee`); `inv_mul_le_iff₀` | | ★ |
-| `norm_lmean_phi_le_one` | previous and core `norm_phi_le_one` | | ★ |
-| `norm_lf_sub_lmean_le` | J1 (ii): `lf b f t - lmean b f = (b:ℂ)⁻¹ * ∑ a, f a * (ee (-(a:ℝ) * t) - 1)`; `Conj10.norm_ee_sub_le (-(a:ℝ)*t) 0` and `(a:ℝ) ≤ b` | `Conj10.norm_ee_sub_le` | ★★ |
-| `norm_lf_sub_le` | `lf − μ·phi = (lf − μ) − μ·(phi b t − phi b 0)`; core `norm_phi_sub_le b t 0`, `phi_zero hb` | | ★ |
+| all seven | **compiled with proofs** (`Proofs4`: `lf_zero'` … `norm_lf_sub_le'`; Appendix B.4) | `Conj10.norm_ee_sub_le`, core `norm_phi_sub_le`, `phi_zero` | done |
 
 ### 6.3 `ExpandL` (J2)
 
@@ -1023,14 +1024,12 @@ theorem loc_blk {b m : ℕ} (hm : 2 ≤ m) (hmb : m ∣ b) (hB : 8 * m ≤ b) (v
 | name | proof | needs | |
 |---|---|---|---|
 | `sum_range_mul_div` | induction on n: `range (m * (n + 1)) = range (m * n + m)`, `Finset.sum_range_add`, on the new block `(m * n + i) / m = n` for i < m (`Nat.add_div_of_dvd_right`/`Nat.mul_add_div`, `Nat.div_eq_of_lt`), `Finset.sum_const`, `Finset.card_range` (generalises `Conj10.sum_range_two_mul`) | | ★★ |
-| `lf_bfun_eq` | J1 identity. Write b = m * B (`obtain ⟨B, rfl⟩ := hmb`; `m * B / m = B`); induction on m′ ≤ m of `∑ a ∈ range (m' * B), v (a / B) * ee (-a t) = (∑ c ∈ range m', v c * ee (-(c*B) t)) * ∑ u ∈ range B, ee (-u t)` (`Finset.sum_range_add`; `(m' * B + u) / B = m'`; `ee_add`); then the constants (`mul_inv`, `Nat.cast_mul`) | pattern: `Conj10.philow_eq` | ★★★ |
+| `lf_bfun_eq` | **compiled with proof** (`Proofs2`, Appendix B.4) | | done |
 | `phi_eq_blk`, `lmean_bfun` | `lf_bfun_eq` with v ≡ 1 (`lf b (fun _ => 1) t = phi b t` by `simp [lf, phi]`), resp. at t = 0 with `lf_zero`, `phi_zero`, `ee 0 = 1` | | ★ |
 | `norm_lf_bfun_le`, `norm_lmean_phi_bfun_le` | J1 (i): `norm_mul`, the second factor ≤ 1 (`norm_inv`, `norm_sum_le`, `norm_ee`, `hv`); for the second, `phi_eq_blk`, `lmean_bfun` and two factors ≤ 1 | | ★ |
 | `norm_phiB_le_g` | J1 (iii), as `Conj10.norm_phihalf_le_g` with 2 ↦ m: `norm_phi_le_env (b := b / m) (a := a / m) (c := 0) (z := z)`; `((b / m : ℕ) : ℝ) = b / m` by `Nat.cast_div hmb`; `m * (a / m) ≤ a` (`Nat.mul_div_le`), `a + 1 ≤ m * (a / m) + m` (`Nat.lt_div_mul_add`, or `Nat.div_add_mod` and `Nat.mod_lt`); `a / m < b / m` by `Nat.div_lt_iff_lt_mul` | core `norm_phi_le_env` | ★★ |
 | `sum_gJ_le` | b = m * B, `sum_range_mul_div (env B 0) m B`, core `sum_env_le (b := B) (by omega) 0`, `Real.log_le_log`, crude `log_le_G`, `GJ` unfolded and `push_cast` | | ★ |
-| `tau_two_thirds` | J1 (iv), first line: b = 4 + x, `div_add_div`, `div_le_div_iff₀`, `nlinarith` (the pattern of `Conj10.norm_phihalf_le_rho`) | | ★ |
-| `norm_phiB_le_rho` | J1 (iv): `rcases le_or_gt (1 / ((b/m : ℕ) : ℝ)) (distInt t)`; first case as the first case of the core's `norm_phi_le_rho` (`norm_phi_le_inv`, then ≤ 1/2 ≤ `rhoJ m`); second case `norm_phi_le_near` and the scalar inequality with B = 8 + x, d ≥ 2/(3 m B) (`tau_two_thirds`), `nlinarith` | core `norm_phi_le_near`, `norm_phi_le_inv` | ★★★ |
-| `one_sub_pow_le`, `rhoJ_pow` | J1 (v): induction; then y = 1/(7m²), n = 7m², `1 + n * y = 2` | | ★ |
+| `tau_two_thirds`, `norm_phiB_le_rho` (with the helper `rho_scalar`), `one_sub_pow_le`, `rhoJ_pow` | **compiled with proofs** (`Proofs2`, Appendix B.4) | core `norm_phi_le_near`, `norm_phi_le_inv` | done |
 | `loc_blk` | the fields: `hf` from `hv`; `g0`, `g1` core `env_nonneg`, `env_le_one`; `gG := sum_gJ_le`; `G1`: 1 ≤ m(L+5); `env`: `norm_lf_bfun_le`/`norm_lmean_phi_bfun_le` then `norm_phiB_le_g`; `ρ0`: 1/(7m²) ≤ 1; `rho`: the same two then `norm_phiB_le_rho` | | ★ |
 
 ### 6.7 `CountJ` (J6)
@@ -1144,7 +1143,7 @@ theorem mult_ratio {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (v : ℕ → ℕ
     (Nat.multinomial (range m) (fun c => b / m - v c) : ℝ) / (m : ℝ) ^ (b - E)
         * (b.descFactorial E : ℝ)
       = Mcen b m * ((m : ℝ) ^ E * ∏ c ∈ range m, ((b / m).descFactorial (v c) : ℝ))
-theorem mult_shift {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (v : ℕ → ℕ)
+theorem mult_shift {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (hb : 0 < b) (v : ℕ → ℕ)
     (hv : ∑ c ∈ range m, v c = E) (hE : m * E ≤ b) :
     Mcen b m * (1 - ((m * E ^ 2 : ℕ) : ℝ) / b)
         ≤ (Nat.multinomial (range m) (fun c => b / m - v c) : ℝ) / (m : ℝ) ^ (b - E) ∧
@@ -1154,13 +1153,9 @@ theorem mult_shift {b m E : ℕ} (hm : 1 ≤ m) (hmb : m ∣ b) (v : ℕ → ℕ
 
 | name | proof | needs | |
 |---|---|---|---|
-| `pair_ge`, `prod_sq_ge`, `central_mult_sq` | **compiled with proofs** (Appendix B; J7 (a)) | | done |
-| `Mcen_pos` | `div_pos`, `Nat.cast_pos`, `Nat.factorial_pos`, `pow_pos` | | ★ |
-| `Mcen_sq_lower` | b = m * B, B ≥ 1; cast `central_mult_sq m B` to ℝ; `div_le_iff₀`, `div_pow`; `m ^ (2 * (m * B)) = (m ^ (m * B)) ^ 2` | | ★★ |
-| `Mcen_lower` | from `Mcen_sq_lower`: B ≤ b so `/ B^(m-1) ≥ / b^(m-1)`; x := `Mcen`, x ≥ 0, `(c / √s)^2 = c^2 / s ≤ x^2` (`Real.sq_sqrt`), `pow_le_pow_iff_left₀` or `abs_le_abs`/`Real.sqrt_le_sqrt` and `Real.sqrt_sq` | `Real.sq_sqrt` | ★★ |
-| `Mcen_ge_pow` | J7 (b): `(1 / b^m)^2 ≤ c^2 / B^(m-1) ≤ Mcen^2` with `m^(2m) ≤ b^m` (from `hb`), `1 ≤ m!` | | ★★ |
-| `mult_ratio` | J7 (c), the identity: `Nat.multinomial_spec (range m) y`, `Finset.prod_mul_distrib`, `Nat.factorial_mul_descFactorial` (v c ≤ B, E ≤ b), `Finset.prod_const`; `∑ c ∈ range m, (B - v c) = b - E`; `m ^ b = m ^ (b - E) * m ^ E`; `field_simp` | | ★★★ |
-| `mult_shift` | J7 (c), the bounds: `Nat.pow_sub_le_descFactorial`, `Nat.descFactorial_le_pow`, `Finset.prod_le_prod` (ordered-monoid form, ℕ) and `Finset.prod_pow_eq_pow_sum` for `∏ c, (B - E) ^ v c = (B - E) ^ E`; `one_add_mul_le_pow` twice | | ★★★ |
+| all ten | **compiled with proofs**: `pair_ge`, `prod_sq_ge`, `central_mult_sq'` (`Proofs`), `mult_ratio'`, `mult_shift'` (`Proofs3`), `Mcen_pos'`, `Mcen_sq_lower'`, `Mcen_lower'`, `Mcen_ge_pow'` (`Proofs4`); Appendix B.2, B.4 | `Nat.multinomial_spec`, `Nat.factorial_mul_descFactorial`, `Nat.pow_sub_le_descFactorial`, `Nat.descFactorial_le_pow`, `one_add_mul_le_pow` | done |
+
+The module `Multi` is finished in the scratch package.
 
 ### 6.9 `ParamsJ` (J5)
 
@@ -1219,7 +1214,7 @@ theorem eaddJ {b m r w₂ w₃ : ℕ} (hm : 2 ≤ m) (hr1 : 1 ≤ r) (hr : r ≤
 | name | proof | needs | |
 |---|---|---|---|
 | `bpow_ps_le`, `G_pow_arcs` | **compiled with proofs** (Appendix B; J5.1, J5.2) | | done |
-| `GJ_facts` | J5.4 (a), (b): `Nat.pow_le_pow_iff_left` for (a); two rounds of "2^x ≤ G, so 2^(446x) ≤ b < 2^(L+1), so 446x ≤ L" (`Nat.pow_le_pow_left`, `← pow_mul`, `Nat.pow_lt_pow_iff_right`, `Nat.lt_pow_succ_log_self`), each round ending with `omega`/`nlinarith` on `GJ b m = m * (L + 5)`, `hm`. **Never evaluate `2 ^ 1338`**: keep it as `2 ^ (446 * 3)` and use `pow_mul` | | ★★ |
+| `GJ_facts` | **compiled with proof** (`Proofs3`, Appendix B.4): a `step : ∀ x, 2 ^ x ≤ GJ b m → 446 * x ≤ Nat.log 2 b` used at x = 3 and x = 11 | | done |
 | `paramJ_le`, `sideJ` | J5.4 (c): work with `G := GJ b m`, `hG13 : 2^13 ≤ G`, `hL : 4900 ≤ L`, `hmG : m ≤ G`, `hLG : L + 5 ≤ G`, `hG2 : m * (L + 5) = G`; prove each bound in its own lemma with **only these facts in context** (Appendix A, 1); products of ≤ 3 factors by `Nat.mul_le_mul`, numerals by `norm_num` | | ★★★ |
 | `TJ_strictMono` | as `Conj10.T10_strictMono` (`strictMono_nat_of_lt_succ`, `Nat.pow_lt_pow_left`) | | ★ |
 | `hsmall_termJ` | J5.3: `psA` unfolds to `pT + sT` (`rfl`: `pT b a e a' T = Nat.clog b (2 * QT b a e a' T ^ 2)`); `G_pow_arcs` with `X := b ^ (m+4) * 2 ^ (j+1)` (`TJ b m r (j+1) = X ^ (r+1)` by `rfl`), cast to ℝ; `σ ≤ n₂ + n₃ + 14` by `omega` after `generalize`; `pow_le_pow_right₀` (G ≥ 1); the algebra `8 * G^14 * X^r / (X/2)^(r+1)` as in `Conj10.hsmall_term` (`field_simp`; write `X = 2 * X_j`) | | ★★★ |
@@ -1255,8 +1250,8 @@ theorem countP_digits_gen {b : ℕ} (hb : 2 ≤ b) (p : ℕ → Bool) (N : ℕ) 
 | name | proof | needs | |
 |---|---|---|---|
 | `side_aux`, `lower_arith`, `mainJ_r`, `mainJ`, `mainJ_lower` | **compiled with proofs** (Appendix B) | | done |
-| `final_arithJ` | J8 step 5: `hpow : M * (1 / b^(m+2)) ≤ κ * (A * P)` (from `hA`, `hκ`, `hP`: `M/b^(m+2) ≤ 2 b A / b^(m+2) = (2/b) * A * (1/b^m)`; `pow_succ`, `field_simp`); then `abs_le`, and `nlinarith` for q ≤ A P (1 + κ) from `hq2` (multiply out `(1 + κ) * (1 - κ/2) ≥ 1`) | | ★★ |
-| `qmodJ_bounds` | J8 step 3: for each t, `mult_shift hm' hmb (Nedge … t) (sum_Nedge …) (side_aux …).1`; `Finset.sum_le_sum`, `Finset.sum_const`, `nsmul_eq_mul`; for the second part `1 - κ/2 ≤ 1 - E²/b` and non-negativity of the summands | | ★★ |
+| `final_arithJ` | **compiled with proof** (`Proofs4`, Appendix B.4) | | done |
+| `qmodJ_bounds` | J8 step 3: for each t, `mult_shift hm' hmb hb (Nedge … t) (sum_Nedge …) (side_aux …).1`; `Finset.sum_le_sum`, `Finset.sum_const`, `nsmul_eq_mul`; for the second part `1 - κ/2 ≤ 1 - E²/b` and non-negativity of the summands | | ★★ |
 | `countP_digits_gen` | as `Conj10.countP_digits` (strong induction, `Nat.digits_def'`, `List.countP_cons`), with a helper `∑ i ∈ range (w+1), F (digit b i N) = F (N % b) + ∑ i ∈ range w, F (digit b i (N / b))` in place of `lowc_succ` | | ★★ |
 | `theoremJ_A` | as `conj10_even` (§1.1): `I_structure`, `digitSumOK_iff`, `card_filter_shift`; for n = N₁ + t: `word b 2 3 n = digits (n²) ++ digits (n³)` (`List.countP_append`), `countP_digits_gen` twice with the lengths w₂, w₃, which is `Ncnt … c` (unfold `blkc`, `blk`; `decide_eq_true_eq`); then `mainJ_lower` with `S` | | ★★ |
 

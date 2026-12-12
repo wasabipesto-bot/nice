@@ -10,7 +10,7 @@ this host.
 
 The maintainer of the program wrote on 2026-12-12: "A new frontier model Astra 6.3 is out, feel free to run
 questions or stubborn problems that way. It seems to be quite good at math." The model is `openai/gpt-6.3-astra`
-on OpenRouter (looked up 2026-12-12 03:10 UTC: listed since 2026-12-11; $8 per million input tokens, $40 per
+on OpenRouter (looked up 2026-12-12 03:06 UTC: listed since 2026-12-11; $8 per million input tokens, $40 per
 million output tokens, reasoning tokens billed as output; its launch page reports 67.3 % at maximum effort on a
 set of difficult open research problems in mathematics). Treat it as a strong outside research partner with
 fresh eyes: its answers are **leads, never results**.

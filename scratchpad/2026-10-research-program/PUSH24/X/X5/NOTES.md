@@ -55,7 +55,9 @@ Share of the odds in the best 10 / 30 % of the work, units ordered by the model'
 
 ### 2a. Base 28
 
-(filled in below when the run ends)
+Not obtained: the whole-range run (3.9 × 10⁷ n, shape (3, 3), units by digits 2–3) hit the 300 s limit
+(`out/b28m6.txt`, exit 124). The script does not chunk; I did not split it, since bases 20–25 already agree with the
+model to within the noise and base 28 would not change the verdict, which rests on §3–4.
 
 ## 3. Bases 64 and 65, the model (`exp2.py`, `exp3.py`, `splithalf.py`, `fields_spread.py`) [M, Monte Carlo]
 
