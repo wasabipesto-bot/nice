@@ -14,7 +14,7 @@ PASS b=5 g=5: Var N = b(b-1)(1-2/b)^g + b(1-1/b)^g - b^2(1-1/b)^(2g)
 PASS b=5 g=7: Var N = b(b-1)(1-2/b)^g + b(1-1/b)^g - b^2(1-1/b)^(2g)
 PASS stable variance formula agrees with exact rationals (max err 7.11e-14)
 PASS |sigma_b^2 - b e^-1(1-2e^-1)| <= 1 (max 0.0191; limit value of the difference -> 0.0191)
-PASS |d sigma_t^2/dt| <= 4.03 for t in [0.99b, b] (max 0.0399)
+PASS |d sigma_t^2/dt| <= 4.03 for t in [0, b] (max 0.1397)
 PASS e^-1(1-2e^-1) = 0.097209
 == §1 Lemma 4: E Z^(2k) <= e sqrt(2k) (2k)^k in the model (exact)
 PASS E Z^(2k) <= e sqrt(2k)(2k)^k, b in {30,60,100,200}, k <= 6
@@ -37,6 +37,7 @@ PASS central-moment chain bound (300 random cases)
 PASS Taylor remainder bound for e^{iy}
 PASS constants 2e/sqrt(2pi) <= 2.169, e^2/0.3 <= 24.64
 == §3 parameters: hypotheses of Theorem A and the bound of Corollary A (log space)
+   b=2^100+1: Theorem A bound 0.02890, Corollary A value 0.02920, centring term = 2^(-5.917e+07)
 PASS Theorem A hypotheses and Corollary A bound <= 180 (ln b)^(2/3) b^(-1/6) on the grid b in [2^100, 2^3000]
    b=2^100: Omega=157 q=7.31e+05 rho=5.92e+05 j=4.1e+07 lambda=6.7e+11 eta=4.03e+12 bound=0.0289 (= 178.2 (ln b)^(2/3) b^(-1/6))
    b=2^199: Omega=9.21e+06 q=2.51e+15 rho=2.03e+15 j=2.8e+17 lambda=9.04e+21 eta=5.43e+22 bound=4.92e-07 (= 177.7 (ln b)^(2/3) b^(-1/6))

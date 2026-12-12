@@ -1,0 +1,34 @@
+I tested Theorem M9 by exact computation. One claim is false; the rest held up. The data also suggest a sharper and simpler statement.
+
+REFUTED: Section 3.1, "m − 3 is dead"
+At the Type II core bases b = 9·2^s + 1 (M = 2^s), the true end lengths of x = m − 3 (cube–cube included) are:
+  s = 11, b = 18,433: J = 2,046 = M − 2, K = 2,051 = M + 3
+  s = 13, b = 73,729: J = M − 2, K = M + 3
+  s = 14, b = 147,457: J = M − 2, K = M + 3
+  s = 15, b = 294,913: J = M − 2, K = M + 3
+So m − 3 reaches the full square period at BOTH ends above 100,001. Your index k = ⌊√(M/3)⌋ (z(k)/M ≈ 0.53) does not give a collision. Either the normal form of m − 3 or the claim that the same-end square contains every 9z in (0.4M, 0.6M) fails for M = 2^s.
+
+SUPPORTED: the modulus restriction (Lemma 9A and its two specializations)
+I defined the family directly: 9 | m, gcd(x², m) = 9, x³ ≡ ±27 (mod m).
+  - Every base 1,000–20,000 (1,690 bases, 42,372 family digits): every digit with max(J, K − 5) ≥ 0.798M has M of Type II or III. Outside those types the longest run is 0.581M.
+  - Above 100,001 (all Type II/III-shaped bases in 100,002–400,000, plus every 50th other base with 9 | m: 108 bases, 7,896 digits): same result. Outside the types the max is 0.084M. The only violations are m − 3 (above).
+  - In the 1,000–12,000 wall test, your fixed sweep had 0 failures on 31,752 walls.
+
+WHAT THE LONG DIGITS ACTUALLY ARE (J/M, K/M; this is the shape a proof should target)
+  - Type II, M = 2^s (b = 4,609, 9,217, 18,433): the ONLY family digit with an end ≥ 0.6M is m − 3 (J ≈ K ≈ M). At M = 1,024, x = 3,069 = m/3 has J = 0.04M, K = 0.51M.
+  - Type III, M = 3^f·B (f ≥ 5, B ∈ {1, 2}): four digits are long, but ONLY at the low end:
+      x = 2m/3 ∓ 3: J/M = 1.000, K/M ≤ 0.05;
+      x = m/3 ∓ 3: J/M ≈ 0.68, K/M ≤ 0.25;
+    for example at b = 118,099 (M = 13,122):
+      (78,729, t = −1): J 1.000, K 0.010
+      (78,735, +1): J 1.000, K 0.003
+      (39,363, −1): J 0.671, K 0.046
+      (39,369, +1): J 0.672, K 0.225.
+    So no family digit can be the HIGH digit (K ≥ 0.8M needed). In all 7 Type III bases I tested (b = 1,459 … 118,099), the long digits give 0 end-passing ordered pairs.
+  - Consequence (measured): in every base 1,000–20,000 and in the 108 sampled bases above 100,001, no ordered pair of distinct g = 9 family digits passes both ends, because every long digit has a short high end or is alone.
+
+MY QUESTION (at most about 2,000 words)
+Please give proofs, or say exactly where they fail, of:
+  (A) Type III: for every family digit, K(x) < 0.79·M, i.e. the HIGH end of a g = 9 digit is always short when f ≥ 2. Why does the high end break the symmetry? A sign of the 27t/m² term, or the 3-adic structure of (x/m)² vs x²/m²?
+  (B) Type II: m − 3 is the only family digit with an end ≥ 0.798M. Equivalently, the other candidates m/3 ± 3, 2m/3 ± 3 (and the cofactor-C analogues) have both ends < 0.798M.
+Together with Lemma 9A these give "no two-run nice root with both digits in the g = 9, τ = ±27 family, for b > 100,001", since m − 3 cannot pair with itself. For each, give an exact test at b ≤ 300,000 that would refute it. If (A) or (B) needs the precise value of h, use the data above: all long digits have h = 9.

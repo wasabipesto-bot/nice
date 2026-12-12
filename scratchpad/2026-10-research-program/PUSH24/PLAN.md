@@ -40,6 +40,10 @@ the work is the director's orchestration, not agents.
 
 ## State (newest first)
 
+- 2026-12-12 05:49 UTC: **Recorder, fourth round: CLT and line V recorded** (EXPERIMENTS CLT.1, C5.1; `DAN12/FOR-DAN.md`: the CLT bullet in the uniform-digit section, the new section "Conjecture 5: what is proved and where it stops", head line, row 5, entry list; `PUBLIC/README.md` row 5, side result, leads, layout; `PUBLIC/DEAD-ENDS.md` §7; `DAN12/README.md` row 5 and log; `PUBLIC/publish.py` copies `PUSH24/CLT` and `PUSH24/V`). Nothing pushed.
+
+- 2026-12-12 05:46 UTC: **Line CLT repaired after its independent check** (`CLT/CHECK.md`: no ERROR). The Esseen mean-zero GAP is fixed by centring (Theorem A gains the term (2Ω/π + 0.4)·10e·b^(1−ρ)/σ_g, which is 2^(−5.9·10⁷) at 2^100 + 1). The four slips are fixed. **Corollary A stands: ≤ 180(ln b)^(2/3)b^(−1/6) for b ≥ 2^100, b mod 5 ≠ 1; 0.0292 at b = 2^100 + 1 (computed bound 0.0289).** `check.py` exit 0; v1 kept as `PROOF-v1.md`.
+
 - 2026-12-12 05:43 UTC: **Line T, runner TH: audit gap G1 closed — headline forms of Theorem T at the lower thresholds, all three stages, in Lean** (`DigitSumLow/Headline`, 1116 lines, commit `78ea8f6`, axioms clean): per stage the ε-form local limit theorem and its Gaussian form under the stage's own (K_k) + 2-power hypotheses; "every w ≥ b" under an explicit condition (R) (false without it at stage 3, squares, 2^40 ≤ b < 2^47); corollary stage 3, k = 4: b ≥ 2^40, 2^237, 2^1190 (d = 2, 3, 4). Design `PUSH24/TH/DESIGN.md`.
 - 2026-12-12 05:45 UTC: **Line CLT independent check 2 done: Theorems A, B and Corollaries A, A′ sound, no ERROR** (`PUSH24/CLT/CHECK.md`). One GAP: Esseen (Feller XVI.3 L2) needs F with mean 0, E_R Z ≠ 0; repaired by centring at cost < 2^(−10⁵). Slip: Cor. A's RHS at 2^100+1 is 0.0292 (not 0.0325); bound has content on all b ≥ 2^100. Lean use matches all nine statements.
 

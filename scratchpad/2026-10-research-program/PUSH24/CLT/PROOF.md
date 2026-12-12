@@ -29,14 +29,19 @@ Assume
  (A4) 3λ + κ + 2 ≤ L;  (A5) η ≤ 0.001·b;  (A6) Ω ≤ 0.15√b and q ≤ 0.24·b.
 Then there is an integer g with b − η ≤ g ≤ b and σ_g ≥ 0.3√b such that
 
-  sup_x |P_{I_b}(D(n) ≤ μ_b + xσ_b) − Φ(x)| ≤ 3/b + (6.34·2^−q + 0.66/σ_g)/π + 3.048/Ω + 2η/(σ_g√(2π)) + 2.42η/σ_g².
+  sup_x |P_{I_b}(D(n) ≤ μ_b + xσ_b) − Φ(x)| ≤ 3/b + (6.34·2^−q + 0.66/σ_g)/π + 3.048/Ω + 2η/(σ_g√(2π)) + 2.42η/σ_g²
+                                            + (2Ω/π + 0.4)·10e·b^(1−ρ)/σ_g.
+(The last term is the cost of centring Z at its mean on R before applying Esseen's lemma, Lemma 9; added after the
+check. The coefficient 2.42 is not sharp: 1.02 suffices, §3.)
 
-**Corollary A (the rate).** For every b ≥ 2^100 with b mod 5 ≠ 1,
+**Corollary A (the rate).** For every b ≥ 2^100 with b mod 5 ≠ 1 (2^100 ≡ 1 mod 5 itself is excluded; the least
+admissible base is 2^100 + 1),
 
   **sup_x |P_{n∈I_b}(D(n) ≤ μ_b + xσ_b) − Φ(x)| ≤ 180·(ln b)^(2/3)·b^(−1/6).**
 
-(Take Ω = 0.0255·b^(1/6)ℒ^(−2/3), q = 2⌈2e²Ω²⌉, ρ = ⌈0.81q⌉ + 2, j = ⌈ρℒ⌉; §4. At b = 2^100 the right side is
-0.0325; the computed left-hand bound of Theorem A is 0.0289, `check_out.txt` §3.)
+(Take Ω = 0.0255·b^(1/6)ℒ^(−2/3), q = 2⌈2e²Ω²⌉, ρ = ⌈0.81q⌉ + 2, j = ⌈ρℒ⌉; §4. At the least admissible base
+b = 2^100 + 1 the right side is 0.0292 and the computed bound of Theorem A (with the centring term) is 0.0289, a
+1 % margin; `check_out.txt` §3.)
 
 **Corollary A′ (the stated constants).** With μ̃_b = (1 − e⁻¹)b and σ̃_b² = c₀·b the same holds with 180(ln b)^(2/3)b^(−1/6)
 + 1.3/√b. Moreover |μ_b − μ̃_b| ≤ 1 and |σ_b² − c₀b| ≤ 0.7, so σ_b² ~ b·e⁻¹(1 − 2e⁻¹).
@@ -179,11 +184,16 @@ By Lemma 7, σ_g ≥ 0.3√b, B_{i+1} ≤ (i+1)^(i+1) and (i+1)^(i+1)/i! ≤ (i+
 2|u|^q E Z_mod^q/q! ≤ (|u|/Ω)·2Ω^q e√q q^(q/2)/q! ≤ (|u|/Ω)(2e/√(2π))(eΩ/√q)^q ≤ (|u|/Ω)·2.169·2^(−q) by (A1). ∎
 
 **Lemma 9 (Kolmogorov distance on R).** Under the hypotheses of Lemma 8 and Ω ≤ σ_g/2:
- Δ_R := sup_x |P_R(Z ≤ x) − Φ(x)| ≤ (6.34·2^(−q) + 0.66/σ_g)/π + 3.048/Ω, and the same bound holds for P_R(Z < x).
+ Δ_R := sup_x |P_R(Z ≤ x) − Φ(x)| ≤ (6.34·2^(−q) + 0.66/σ_g)/π + 3.048/Ω + (2Ω/π + 0.4)·10e·b^(1−ρ)/σ_g,
+and the same bound holds for P_R(Z < x).
 
-*Proof.* Esseen's inequality (§6, [E]) with F = P_R(Z ≤ ·), G = Φ (|G′| ≤ 1/√(2π)), cutoff Ω:
-sup|F − Φ| ≤ π⁻¹∫_{−Ω}^{Ω}|ψ_R(u) − e^(−u²/2)|/|u| du + 24/(π√(2π)Ω). Split ψ_R − e^(−u²/2) = (ψ_R − ψ) + (ψ − e^(−u²/2)),
-use Lemma 8 and Lemma 5 (|u| ≤ Ω ≤ σ_g/2); 24/(π√(2π)) = 3.0477. For "<" take left limits (Φ is continuous). ∎
+*Proof.* [E] needs a distribution with vanishing expectation, and E_R Z need not vanish. Put ε := E_R Z and
+Z′ := Z − ε. Since E Z_mod = 0, Lemma 7 with i = 1 gives |ε| ≤ 5e·B₂·b^(1−ρ)/σ_g = 10e·b^(1−ρ)/σ_g. Apply [E] to
+F = P_R(Z′ ≤ ·) (expectation 0) and G = Φ (|G′| ≤ 1/√(2π), γ(u) = e^(−u²/2), γ(0) = 1, γ′(0) = 0, F − G → 0 at ±∞),
+cutoff Ω: sup|F − Φ| ≤ π⁻¹∫_{−Ω}^{Ω}|ψ_{Z′}(u) − e^(−u²/2)|/|u| du + 24/(π√(2π)Ω). Now ψ_{Z′}(u) = e^(−iuε)ψ_R(u), so
+|ψ_{Z′} − e^(−u²/2)| ≤ |ψ_R − ψ| + |ψ − e^(−u²/2)| + |u||ε|; use Lemma 8, Lemma 5 (|u| ≤ Ω ≤ σ_g/2) and
+∫_{−Ω}^{Ω}|ε|du = 2Ω|ε|; 24/(π√(2π)) = 3.0477. Finally P_R(Z ≤ x) = F(x − ε) and |Φ(x − ε) − Φ(x)| ≤ |ε|/√(2π) ≤ 0.4|ε|.
+For "<" take left limits (Φ is continuous). ∎
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -215,7 +225,8 @@ Fix x, put y = μ_b + xσ_b. On R, by Lemma 11, {D_mid ≤ y − η} ⊂ {D ≤ 
 and the "<" form of Lemma 9). Hence |P_R(D ≤ y) − Φ((y − m(g))/σ_g)| ≤ Δ_R + η/(σ_g√(2π)). Now
 (y − m(g))/σ_g = rx + c with r = σ_b/σ_g, |c| = |μ_b − m(g)|/σ_g ≤ η/σ_g (Lemma 3(d)), and
 |r − 1| = |σ_b² − σ_g²|/(σ_g(σ_b + σ_g)) ≤ 4.03η/σ_g² ≤ 0.045, so by Lemma 12
-|P_R(D ≤ y) − Φ(x)| ≤ Δ_R + 2η/(σ_g√(2π)) + (4.03/0.955)η/(σ_g²√(2πe)) ≤ Δ_R + 2η/(σ_g√(2π)) + 2.42η/σ_g².
+|P_R(D ≤ y) − Φ(x)| ≤ Δ_R + 2η/(σ_g√(2π)) + (4.03/0.955)η/(σ_g²√(2πe)) ≤ Δ_R + 2η/(σ_g√(2π)) + 2.42η/σ_g²
+(1.02η/σ_g² would do; 2.42 is kept, not sharp).
 Finally |P_{I_b}(A) − P_R(A)| ≤ #(I_b ∖ R)/#I_b ≤ 2/b + 1/b (Lemma 10) for every event A. ∎
 
 ---------------------------------------------------------------------------------------------------------------
@@ -233,8 +244,9 @@ j ≤ ρℒ + 1 ≤ 24.01Ω²ℒ; ℓ + 1 ≤ ℒ/ln 2 + 1 ≤ 1.4572ℒ. Hypoth
 - (A5) η ≤ 0.001b ⟸ b^(2/3) ≥ 22,130ℒ^(2/3) ⟸ b ≥ 3.3·10⁶·ℒ: true. (A4) 3λ + κ + 2 ≤ η/2 ≤ 0.0005b ≤ (b − 1)/5 ≤ L.
 - (A6) Ω ≤ b^(1/6) ≤ 0.15√b; q ≤ 29.6b^(1/3) ≤ 0.24b.
 The bound of Theorem A, with σ_g ≥ 0.3√b: 3.048/Ω = 119.53ℒ^(2/3)b^(−1/6); 2η/(σ_g√(2π)) ≤ 2·22.13/(0.3·2.5066)·ℒ^(2/3)b^(−1/6)
-= 58.86ℒ^(2/3)b^(−1/6); 2.42η/σ_g² ≤ 595ℒ^(2/3)b^(−2/3); 0.66/(πσ_g) ≤ 0.71b^(−1/2); 6.34·2^(−q)/π ≤ 2^(−700000); 3/b.
-The last four are ≤ 0.01ℒ^(2/3)b^(−1/6) together for b ≥ 2^100. Total ≤ 178.4·ℒ^(2/3)b^(−1/6) ≤ 180ℒ^(2/3)b^(−1/6). ∎
+= 58.86ℒ^(2/3)b^(−1/6); 2.42η/σ_g² ≤ 595ℒ^(2/3)b^(−2/3); 0.66/(πσ_g) ≤ 0.71b^(−1/2); 6.34·2^(−q)/π ≤ 2^(−700000); 3/b;
+and the centring term (2Ω/π + 0.4)·10e·b^(1−ρ)/σ_g ≤ (b + 1)·28·b^(1−ρ) ≤ b^(3−ρ) ≤ b^(−5·10⁵) (Ω ≤ b^(1/6), σ_g ≥ 1,
+ρ ≥ 0.81q ≥ 0.81·4e²·157² ≥ 5.9·10⁵). The last five are ≤ 0.01ℒ^(2/3)b^(−1/6) together for b ≥ 2^100. Total ≤ 178.4·ℒ^(2/3)b^(−1/6) ≤ 180ℒ^(2/3)b^(−1/6). ∎
 (check §3 recomputes every hypothesis and the bound with the exact ceilings for b = 2^k·{1, 1.5, 1.999},
 100 ≤ k ≤ 3000: all hold, bound/(ℒ^(2/3)b^(−1/6)) = 178.2 at 2^100, decreasing to 177.3.)
 
@@ -262,11 +274,13 @@ Hence sup E_{I_b} W^(2k) < ∞, and E W^i → E G^i for every i (take 2k ≥ i +
 ## 6. Cited (exact statements)
 
 [E] **Esseen's smoothing inequality.** Feller, *An Introduction to Probability Theory and Its Applications*, Vol. II,
-2nd ed. (1971), §XVI.3, Lemma 2: if F is a probability distribution function, G a function with G(−∞) = 0,
-G(+∞) = 1, G′ existing with |G′| ≤ m, φ_F, φ_G their Fourier–Stieltjes transforms, and φ_G continuously differentiable
-with φ_G′(0) = 0 (true for G = Φ), then for every T > 0
- sup_x |F(x) − G(x)| ≤ (1/π)∫_{−T}^{T} |φ_F(t) − φ_G(t)|/|t| dt + 24m/(πT).
-(Used once, Lemma 9, with G = Φ, m = 1/√(2π).)
+2nd ed. (1971), §XVI.3, Lemma 2 (quoted from memory, no library offline): *Let F be a probability distribution with
+vanishing expectation and characteristic function φ. Suppose that F − G vanishes at ±∞ and that G has a derivative
+g such that |g| ≤ m. Finally, suppose that g has a continuously differentiable Fourier transform γ such that
+γ(0) = 1 and γ′(0) = 0. Then for all x and T > 0*
+ |F(x) − G(x)| ≤ (1/π)∫_{−T}^{T} |φ(t) − γ(t)|/|t| dt + 24m/(πT).
+(Used once, Lemma 9, with G = Φ, g = φ_G, m = 1/√(2π), γ(t) = e^(−t²/2), and F the law of Z − E_R Z under P_R; the
+first version applied it to Z itself, whose mean is not 0 — a GAP found by the check, repaired in Lemma 9.)
 
 [B] **Moments under uniform integrability.** Billingsley, *Probability and Measure*, 3rd ed. (1995), Theorem 25.12 and
 its Corollary: if X_n ⇒ X and sup_n E|X_n|^(r+ε) < ∞ for some ε > 0, then E|X|^r < ∞ and E X_n^r → E X^r.

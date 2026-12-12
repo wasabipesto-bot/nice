@@ -122,8 +122,8 @@ are irrelevant here since all positions of G are below the true lengths).
 1. **Real zeros / Bernoulli law (c2).** Sign changes of A_g(−y) (exact integer evaluation on a log grid) =
    deg − 1 for (b, g) ∈ {10,20,30,60} × {b/2, b−1, b, b+1, 2b} and (100,100), (100,60), (120,120): all zeros real,
    simple, ≤ 0, deg = min(g, b). For b ≤ 60 roots bisected, p_i = 1/(1 + r_i): the Bernoulli convolution 1 + Σξ_i
-   equals the exact law S(g,m)(b)_m/b^g to ≤ 1.4·10⁻¹⁶; Σp_i = E O − 1 to 6 decimals. (200,200): see
-   `check2/c2_big_out.txt` (run under the 300 s limit; may have timed out — not relied on.)
+   equals the exact law S(g,m)(b)_m/b^g to ≤ 1.4·10⁻¹⁶; Σp_i = E O − 1 to 6 decimals. (200,200) timed
+   out at the 300 s limit (`check2/c2_big_out.txt`, EXIT=124): not checked numerically beyond b = 120.
 2. **Model Kolmogorov distance (c3), (b, b) model, exact law:** b = 60, 120, 200, 500, 10³, 2·10³, 5·10³, 10⁴:
    0.0829, 0.0590, 0.0458, 0.0289, 0.0205, 0.0145, 0.0092, 0.0065 — i.e. **0.202/σ_b** throughout (half the largest
    atom, a lattice effect). The model bound the text's method gives (Lemma 5 + Esseen at Ω = σ/2) is ≈ 6.3/σ, 31×

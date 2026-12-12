@@ -170,6 +170,14 @@ its scripts).
   induction, which this argument does not supply (`LEANC/IDEAS.md`).
 - **Not covered:** integer-valued polynomials with rational coefficients (their residue law is different);
   values of k outside the central window.
+- **The digit-count vector (conjecture 5) by the envelope method.** [P] The comparison behind the digit-sum and
+  block theorems needs, for the digit function f, an envelope sum Σ_a g(a) ≤ G with G^447 ≤ b; by Parseval every
+  unimodular f has Σ_a g(a) ≥ 1/max_a |φ_f(a/b)|, and the Thue–Morse digit function in base 2^r has at least
+  b^0.188/1.3. [M] Random phases give 0.886·√b (b = 256–4096). Almost every point of the count vector's minor set is
+  of that kind, so the method reaches only a bounded-defect form and a reduction to one open estimate
+  (`PUSH24/V/PROOF.md` §0.5). [J] The second moment (Parseval over count vectors) gives about half the needed
+  exponent, and prescribing digits to repair a defect fails because any change of the root changes about L digits of
+  each power (`PUSH24/V/NOTES.md` §6).
 
 ## 8. Two lessons about the process
 

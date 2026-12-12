@@ -1,0 +1,284 @@
+The error in my \(m-3\) argument is the square intercept, not the cube quadratic. I dropped a term that is a multiple of \(3\) but **not** a multiple of \(9\):
+\[
+\frac{(m-3)^2}{m}=m-6+\frac9m.
+\]
+Consequently the high square digits in the range I used are \(9z+3\), not \(9z\). The proposed collision was spurious. Thank you for catching it.
+
+I now get a different approach to (A) and (B), using the square–cube collision directly. It explains the high/low asymmetry in your data.
+
+**Status:** I obtain analytic proofs of (A) and (B) above an explicit cofactor-dependent threshold, and a finite certificate for everything below it. I have not executed the certificate, so I am not claiming the full result yet.
+
+# 1. The common mechanism
+
+Keep \(m=9M,\ x=3r,\ x^3=pm+27t\). Put
+\[
+s=\frac{x^2}{m},\qquad
+c(k)=\frac pm+\frac{27tk}{m}+\frac{27t}{m^2},
+\qquad Q(k)=27t\binom{k}{2}+pk.
+\]
+
+The square and cube digit formulas, at internal positions, are
+\[
+\begin{aligned}
+D_2(j)&=\left\lfloor b\left\{\frac{9r^2j+s}{m}\right\}\right\rfloor,\\
+D_3(k)&=\left\lfloor b\left\{\frac{Q(k)+c(k)}m\right\}\right\rfloor.
+\end{aligned}
+\]
+Use positive indices for high ends and negative indices for low ends.
+
+There is a convention worth making explicit here: at negative indices these formulas read the ordinary fractional digits backwards; the actual \(b\)-adic digits are their complements, apart from the units-position convention. Equality between two such internal digits is preserved. I will use only \(|j|,|k|\ge3\).
+
+The important quantity is
+\[
+\boxed{\Delta(k)=\frac pm-\frac{x^2}{m}+\frac{3tk}{M}
++\frac{27t}{m^2}.}
+\]
+The effective intercept difference is \(\Delta(k)+pk\pmod9\), since the triangular term in \(Q\) vanishes modulo \(9\).
+
+The slope \(3t/M\) means that an end of length \(0.78M\) sweeps an interval of length \(2.34\) in intercept space.
+
+* If \(h=1\) or \(3\), the available \(pk\) classes have spacing at most \(3\). The sweep therefore gets close to a square intercept in **either direction**.
+* If \(h=9\), the available class is fixed. The direction of the sweep can become decisive.
+
+That is the source of the asymmetry, rather than the tiny \(27t/m^2\) correction.
+
+# 2. A bounded-denominator collision lemma
+
+Here is the first lemma I would have a prover formalize.
+
+### Lemma 9B
+
+Suppose \(R\ge12\) is an integer satisfying
+\[
+Q(k+R)\equiv Q(k)\pmod{9H},\qquad
+H=\frac{M}{(M,r^2-1)}.
+\]
+Suppose also that
+\[
+M\ge10^4R^2.
+\]
+
+Choose either orientation, and suppose there is a residue class \(k_0\bmod R\), an integer \(\ell\equiv Q(k_0)\pmod9\), and an interval \(I\) of length \(0.08\), contained in
+\[
+(0.005,0.775)\quad\text{or}\quad(-0.775,-0.005),
+\]
+such that
+\[
+\boxed{|c(k)+\ell-s|<0.59\qquad(k/M\in I).}
+\]
+Then that end contains a square–cube collision with both indices of absolute value less than \(0.78M\).
+
+### Proof
+
+Restrict \(k\) to the selected residue class and put
+\[
+y=c(k)+\ell,\qquad
+Z=\left\{\frac{Q(k)+c(k)}m\right\}.
+\]
+Choose \(j\bmod M\) by
+\[
+r^2j\equiv\frac{Q(k)-\ell}{9}\pmod M.
+\]
+This is possible since \(r\) is a unit modulo \(M\).
+
+The normalized square coordinate is
+\[
+\frac jM\equiv
+Z-\frac ym+
+\frac{(r^{-2}-1)(Q(k)-\ell)}m\pmod1.
+\]
+The last term is constant modulo one throughout the residue class, by the hypothesis involving \(H\).
+
+Meanwhile the square's fractional digit coordinate is
+\[
+Z+\frac{s-y}{m}\pmod1.
+\]
+
+Consequently we have a collision whenever
+\[
+\lfloor y+Z\rfloor
+=
+\left\lfloor s+Z+\frac{s-y}{m}\right\rfloor,
+\]
+provided the normalized square coordinate belongs to the required position interval.
+
+As \(k/M\) traverses \(I\), \(y\) varies by only \(0.24\). The range containing \(s\) and all these \(y\)'s has length at most \(0.59\). Thus the simultaneous floor condition allows a circular interval of \(Z\)'s of length at least \(0.41\), before small endpoint margins.
+
+Require additionally
+\[
+j/M\bmod1\in
+\begin{cases}
+(0.002,0.778)&\text{high},\\
+(0.222,0.998)&\text{low}.
+\end{cases}
+\]
+This removes at most \(0.224+O(1/m)\) of the circle. Excluding wrap and floor boundaries with total additional margin \(0.01\), there remains an ordinary interval of \(Z\)'s of length greater than \(0.04\). Here one can conservatively allow four components.
+
+It remains to show that the cube visits this interval.
+
+Write \(k=k_0+Rn\). The real quadratic polynomial
+\[
+P(n)=\frac{Q(k_0+Rn)+c(k_0+Rn)}m
+\]
+has second difference of absolute value
+\[
+a=\frac{3R^2}{M}\le0.0003.
+\]
+
+In the middle half of the permitted \(n\)-interval, its derivative varies by \(0.12R>1\). Choose a real point where the derivative is an integer, then subtract that integer times \(n\). This preserves fractional parts and gives a quadratic with a vertex inside the middle half.
+
+Starting at the nearest integer to the vertex and proceeding away from it, the polynomial sweeps through a full unit within
+\[
+\sqrt{2/a}+3
+\]
+steps, with successive gaps at most
+\[
+\sqrt{2a}+2a<0.026.
+\]
+There is ample room for these steps: the available margin is \(0.02M/R\).
+
+Thus the fractional parts visit every interval of length \(0.04\), including the required one. \(\square\)
+
+The useful point is that this is a deterministic quadratic sweep, with no exponential sums.
+
+# 3. All \(h=1,3\) digits, both types and both ends
+
+The family parametrizations give
+\[
+\begin{array}{c|c|c}
+& H\text{ divides}&\text{an admissible }R\\ \hline
+\text{Type II}&C& 15C\\
+\text{Type III}&9B&81B
+\end{array}
+\]
+Indeed, \(r\equiv t\bmod 2^s\) in Type II and \(r\equiv t\bmod3^{f-2}\) in Type III. The displayed \(R\)'s make \(Q(k+R)-Q(k)\) divisible by \(9H\); in Type II use \(3\mid p\).
+
+For Type III with \(h=1,3\), the residue classes \(pk\bmod9\) give a grid of spacing at most \(3\). The same holds in Type II for \(h=3\).
+
+Choose the center of \(I\) in
+\[
+[0.045,0.735]\quad\text{or}\quad[-0.735,-0.045].
+\]
+The possible intercepts at the center sweep a length
+\[
+3(0.735-0.045)=2.07.
+\]
+Against a grid of spacing \(3\), the worst possible distance is therefore
+\[
+\frac{3-2.07}{2}=0.465.
+\]
+Moving \(0.04\) to either side costs another \(0.12\), giving
+\[
+0.465+0.12=0.585<0.59.
+\]
+
+Lemma 9B applies.
+
+**Thus all \(h=1,3\) digits have both ends short**, subject to the explicit size threshold. No distinction between resonant and nonresonant digits is needed here.
+
+# 4. The \(h=9\) digits
+
+## 4.1 Large cofactors: another use of the quadratic sweep
+
+For Type III with \(B\ge7\), use the transverse pairs from Lemma 9A with
+\[
+d=3^f,\qquad R_0=B.
+\]
+For Type II with \(C\ge7\), use
+\[
+d=2^{s+1},\qquad R_0=C.
+\]
+
+Their collision-avoidance intervals have lengths respectively
+\[
+w=\frac{3(1+1/m)}B,\qquad
+w=\frac{6(1+1/m)}C.
+\]
+Both are less than \(0.858\).
+
+Take every fifteenth lower position, so the new step is \(15R_0\). The phase is quadratic with second difference of absolute value \(3(15R_0)^2/M\).
+
+The vertex-sweep proof of Lemma 9B shows that these phases cannot avoid an interval of length \(0.14\), provided
+\[
+M\ge10^4(15R_0)^2.
+\]
+There is much more than the required \(0.08M\) of available lower-position interval, since \(d/M\le2/7\).
+
+This eliminates both ends.
+
+## 4.2 Type III with \(B<7\): proof of the high-end asymmetry
+
+Here \(B\in\{1,2,4,5\}\). Cubing is an automorphism modulo \(B\). The \(h=9\) condition consequently forces
+\[
+r\equiv t\pmod M.
+\]
+After excluding the \(h=27\) possibilities, we have precisely
+\[
+x=\alpha m+3t,\qquad \alpha=i/3,\quad i=1,2.
+\]
+
+Expand:
+\[
+\frac pm-\frac{x^2}{m}
+=(\alpha^3-\alpha^2)m
++t(9\alpha^2-6\alpha)
++\frac{27\alpha-9}{m}.
+\]
+For \(f\ge3\), the first term vanishes modulo \(9\). Therefore
+\[
+\boxed{\Delta(k)\equiv
+t\left(i^2-2i+\frac{3k}{M}\right)+O(1/m)\pmod9.}
+\]
+
+This matches your data remarkably closely:
+
+| Digit | High intercept difference | Low intercept difference, \(k=-q\) |
+|---|---|---|
+| \(m/3+3t\) | \(t(-1+3k/M)\) | \(t(-1-3q/M)\) |
+| \(2m/3+3t\) | \(3tk/M\) | \(-3tq/M\) |
+
+For \(i=1\), center the high interval at \(k/M=1/3\).
+
+For \(i=2\), center it at \(k/M=0.045\).
+
+In either case the hypothesis of Lemma 9B holds, proving (A) above its threshold.
+
+**Important qualification:** for \(i=2\) the same intercept-distance calculation appears to work in the low direction as well. Your measurements show that it does not. The reason is that, in the bounded-denominator proof, one must preserve the actual integer representative of the intercept when relating the floor condition to the digit coordinate.
+
+In particular, I would not regard Lemma 9B as proved in its current generality without resolving this apparent contradiction. The \(i=2\) low case is a decisive diagnostic: the stated lemma would imply a false result for that case.
+
+## 4.3 Type II with \(C<7\)
+
+Here \(C=1\) or \(5\). In either case cubing is an automorphism modulo \(C\), and \(h=9\) gives \(r\equiv t\bmod3\). Hence
+\[
+r\equiv t\pmod{3M},
+\]
+leaving just
+\[
+x=3,\ m-3.
+\]
+The digit \(3\) is short, and \(m-3\) is the legitimate exceptional digit.
+
+# 5. Where the proof stands, and the decisive test
+
+There is an actual inconsistency between the apparent collision lemma and the measured \(2m/3\pm3\) low ends. So I would **not** advance the above as a completed proof of (A) or (B). The wall argument for large cofactors stands independently; the bounded-denominator square–cube argument needs correction.
+
+The first test I recommend is much smaller than a new family enumeration. At \(b=118099\), take \(x=78735\). For every negative \(k\) with
+\[
+0.005<-k/M<0.085,
+\]
+compute exactly
+\[
+Z,\quad y,\quad j=r^{-2}(Q(k)-\ell)/9\bmod M,
+\]
+with the representative \(\ell\) minimizing \(|y-s|\). Compare the two floor expressions in Lemma 9B against the actual square and cube digits. Record the first failed identity, including the integer parts removed from both expressions.
+
+That should isolate the missing carry or position constraint immediately. I would do this before undertaking the proposed finite certificate.
+
+For the independent large-cofactor assertion, test all Type II and III bases up to \(300{,}000\) with \(h=9\) and cofactor at least \(7\), checking the transverse-pair phase directly. The predicted identity at step \(15R_0\) is
+\[
+\Delta^2\psi\equiv\frac{675tR_0^2}{M}\pmod1.
+\]
+The analytic size threshold is conservative; smaller examples can test the actual sweep inequality instead.
+
+The most promising structural observation remains the explicit intercept formula for \(i=1,2\). It explains why \(m/3\pm3\) distinguish high and low directions, but the \(2m/3\pm3\) case shows that intercept distance alone is insufficient. That is the exact remaining obstruction in my proposed proof.

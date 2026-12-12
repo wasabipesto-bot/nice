@@ -1,0 +1,18 @@
+LONG 1153 M 128 x 1149 t -1 h 9 run/M 0.984 type II VIOLATION (b<=100001)
+LONG 1459 M 162 x 969 t -1 h 9 run/M 1.006 type III OK
+LONG 1459 M 162 x 975 t 1 h 9 run/M 1.006 type III OK
+LONG 2188 M 243 x 1455 t -1 h 9 run/M 1.004 type III OK
+LONG 2188 M 243 x 1461 t 1 h 9 run/M 1.004 type III OK
+LONG 2305 M 256 x 2301 t -1 h 9 run/M 0.992 type II VIOLATION (b<=100001)
+LONG 4375 M 486 x 2913 t -1 h 9 run/M 1.002 type III OK
+LONG 4375 M 486 x 2919 t 1 h 9 run/M 1.002 type III OK
+LONG 4609 M 512 x 4605 t -1 h 9 run/M 0.996 type II VIOLATION (b<=100001)
+LONG 6562 M 729 x 4371 t -1 h 9 run/M 1.001 type III OK
+LONG 6562 M 729 x 4377 t 1 h 9 run/M 1.001 type III OK
+LONG 9217 M 1024 x 9213 t -1 h 9 run/M 0.998 type II VIOLATION (b<=100001)
+LONG 13123 M 1458 x 8745 t -1 h 9 run/M 1.001 type III OK
+LONG 13123 M 1458 x 8751 t 1 h 9 run/M 1.001 type III OK
+LONG 18433 M 2048 x 18429 t -1 h 9 run/M 0.999 type II VIOLATION (b<=100001)
+LONG 19684 M 2187 x 13119 t -1 h 9 run/M 1.000 type III OK
+LONG 19684 M 2187 x 13125 t 1 h 9 run/M 1.000 type III OK
+mode range 1000-20000: bases 1690, family digits 42372, long (>= 0.798M) 17, violations above 100,001: 0; max run/M overall 1.006 at (1459, 969, 9); max run/M among digits outside Types II/III and not 3, m-3: 0.581 at (1333, 447, 3)

@@ -1,0 +1,9 @@
+LONG 118099 M 13122 x 78729 t -1 h 9 run/M 1.000 type III OK
+LONG 118099 M 13122 x 78735 t 1 h 9 run/M 1.000 type III OK
+LONG 147457 M 16384 x 147453 t -1 h 9 run/M 1.000 type II VIOLATION
+LONG 177148 M 19683 x 118095 t -1 h 9 run/M 1.000 type III OK
+LONG 177148 M 19683 x 118101 t 1 h 9 run/M 1.000 type III OK
+LONG 294913 M 32768 x 294909 t -1 h 9 run/M 1.000 type II VIOLATION
+LONG 354295 M 39366 x 236193 t -1 h 9 run/M 1.000 type III OK
+LONG 354295 M 39366 x 236199 t 1 h 9 run/M 1.000 type III OK
+mode special 100002-400000: bases 108, family digits 7896, long (>= 0.798M) 8, violations above 100,001: 2; max run/M overall 1.000 at (118099, 78729, 9); max run/M among digits outside Types II/III and not 3, m-3: 0.084 at (242758, 234735, 3)

@@ -145,7 +145,7 @@ c0 = math.exp(-1) * (1 - 2 * math.exp(-1))
 worst_dev = 0; worst_d = 0
 for b in [1000, 10**4, 10**5, 10**6, 10**9, 2**60, 2**100, 2**200, 2**300]:
     worst_dev = max(worst_dev, abs(var_occ(b, b) - b * c0) if b < 2**60 else 0)
-    for frac in [0.99, 0.995, 0.999, 1.0]:
+    for frac in [i / 200 for i in range(0, 201)]:   # the full range 0 <= t <= b of Lemma 3(b)
         t = b * frac
         worst_d = max(worst_d, abs(dvar(b, t)))
 # |sigma_b^2 - b c0| <= 1 checked exactly where floats can resolve it
@@ -154,7 +154,7 @@ for b in [1000, 10**4, 10**5, 10**6, 10**7]:
     if vf is not None:
         worst_dev = max(worst_dev, abs(float(vf) - b * c0))
 ok(worst_dev <= 1.0, f"|sigma_b^2 - b e^-1(1-2e^-1)| <= 1 (max {worst_dev:.4f}; limit value of the difference -> {var_occ(10**7,10**7)-10**7*c0:.4f})")
-ok(worst_d <= 4.03, f"|d sigma_t^2/dt| <= 4.03 for t in [0.99b, b] (max {worst_d:.4f})")
+ok(worst_d <= 4.03, f"|d sigma_t^2/dt| <= 4.03 for t in [0, b] (max {worst_d:.4f})")
 ok(abs(c0 - 0.09720) < 1e-4, f"e^-1(1-2e^-1) = {c0:.6f}")
 
 # ---------- §1 Lemma 4 (model moment bound) ----------
@@ -304,12 +304,23 @@ for k in list(range(100, 400, 3)) + list(range(400, 3001, 37)):
             if not c:
                 allp = False; print("   violated:", name, "at k=", k, "mult=", mult)
         bound = (3 * math.exp(-lnb) + (6.34 * 2.0 ** (-min(q, 1000)) + 0.66 * math.exp(-lsg)) / math.pi + 3.048 / Om
-                 + 2 * math.exp(math.log(eta) - lsg) / math.sqrt(2 * math.pi) + 2.42 * math.exp(math.log(eta) - 2 * lsg))
+                 + 2 * math.exp(math.log(eta) - lsg) / math.sqrt(2 * math.pi) + 2.42 * math.exp(math.log(eta) - 2 * lsg)
+                 + math.exp(math.log(2 * Om / math.pi + 0.4) + math.log(10 * E) + (1 - rho) * lnb - lsg))  # centring term (after the check)
         target = CA * Lc ** (2 / 3) * math.exp(-lnb / 6)
         if bound > target:
             allp = False; print("   bound exceeds target at k=", k, bound, target)
         if mult == 1.0 and k in (100, 199, 400, 992, 1992, 2992):
             table.append((k, Om, q, rho, j, lam, eta, bound, target, bound / (Lc ** (2 / 3) * math.exp(-lnb / 6))))
+# the least admissible base 2^100 + 1 (2^100 = 1 mod 5)
+b0 = 2**100 + 1; assert b0 % 5 != 1
+lnb = math.log(b0); ell = b0.bit_length() - 1; Om = 0.0255 * math.exp(lnb / 6) * lnb ** (-2 / 3)
+q, rho, j, lam, kap, eta = params(lnb, ell, Om); lsg = 0.5 * math.log(0.09) + lnb / 2
+cent_log2 = (math.log(2 * Om / math.pi + 0.4) + math.log(10 * E) + (1 - rho) * lnb - lsg) / math.log(2)
+bound0 = (3 / b0 + (6.34 * 2.0 ** (-min(q, 1000)) + 0.66 * math.exp(-lsg)) / math.pi + 3.048 / Om
+          + 2 * math.exp(math.log(eta) - lsg) / math.sqrt(2 * math.pi) + 2.42 * math.exp(math.log(eta) - 2 * lsg) + 2.0 ** max(cent_log2, -1000))
+target0 = CA * lnb ** (2 / 3) * math.exp(-lnb / 6)
+print(f"   b=2^100+1: Theorem A bound {bound0:.5f}, Corollary A value {target0:.5f}, centring term = 2^({cent_log2:.4g})")
+allp &= bound0 <= target0 and cent_log2 < -1e5
 ok(allp, f"Theorem A hypotheses and Corollary A bound <= {CA} (ln b)^(2/3) b^(-1/6) on the grid b in [2^100, 2^3000]")
 for t in table:
     print(f"   b=2^{t[0]}: Omega={t[1]:.3g} q={float(t[2]):.3g} rho={float(t[3]):.3g} j={float(t[4]):.3g} lambda={t[5]:.3g} eta={t[6]:.3g} bound={t[7]:.3g} (= {t[9]:.1f} (ln b)^(2/3) b^(-1/6))")

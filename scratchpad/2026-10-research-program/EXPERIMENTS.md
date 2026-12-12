@@ -5,6 +5,68 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## CLT.1 A central limit theorem for the number of distinct output digits of a root, with an explicit Kolmogorov rate, proved in writing and independently checked; not in Lean (2026-12-12 05:26–05:46 UTC; ivory; `PUSH24/CLT/`)
+
+- **What** (`PUSH24/CLT/PROOF.md`, repaired version; first version `PROOF-v1.md`). D(n) = `Niceness.distinctLetters b n`,
+  I_b = `Niceness.I b`, μ_b = b(1 − (1 − 1/b)^b), σ_b² the exact occupancy variance of b balls in b boxes.
+  **Corollary A:** for every b ≥ 2^100 with b mod 5 ≠ 1 (2^100 itself is excluded; the least admissible base is
+  2^100 + 1), sup_x |P_{n∈I_b}(D(n) ≤ μ_b + xσ_b) − Φ(x)| ≤ 180·(ln b)^(2/3)·b^(−1/6) (0.0292 at b = 2^100 + 1, where
+  the computed bound of Theorem A is 0.0289). Theorem A: the same with free parameters under six explicit
+  hypotheses. Corollary A′: with (1 − 1/e)b and c₀b, c₀ = e⁻¹(1 − 2e⁻¹), at an extra 1.3/√b; |σ_b² − c₀b| ≤ 0.7.
+  **Theorem B:** every fixed moment of (D − μ_b)/σ_b converges to the Gaussian one (no rate).
+- **Inputs.** Nine statements of the audited Lean package `edge` (`binom_moment`, `card_excE_le`, `card_I_ge`,
+  `card_partial_le`, `card_block_fibres`, `block_mod`, `card_midE`, `distinct_vs_missing`, `mu_near`) and its
+  definitions; Esseen's smoothing inequality (Feller II §XVI.3 Lemma 2); for Theorem B, convergence of moments under
+  uniform integrability (Billingsley). The occupancy central limit theorem is proved in the text (real zeros by a
+  Rolle induction, so the occupied count is a sum of independent Bernoullis). Nothing from the unformalised paper
+  proof of line E is used.
+- **Why b^(−1/6).** The edge digits: η = b − g ≈ 3.4·10⁴·Ω²(ln b)² positions, balanced against Esseen's 3/Ω. The model
+  alone has rate of order b^(−1/2) (measured 0.202/σ_b, a lattice effect).
+- **Check** (`PUSH24/CLT/CHECK.md`, an independent agent, 05:29–05:41 UTC, experiments `PUSH24/CLT/check2/`): **sound;
+  no ERROR; one GAP** (Esseen's lemma was cited without its mean-zero hypothesis; repaired by centring, an extra
+  term (2Ω/π + 0.4)·10e·b^(1−ρ)/σ_g below 2^(−10⁵), the constant 180 survives) **and four SLIPs** (0.0325 for 0.0292;
+  the coefficient 2.42 not sharp; "≈ 0.64/σ" for 0.202/σ in the notes; a derivative bound tested on part of its range),
+  all repaired 05:46 UTC. The nine Lean statements matched hypothesis by hypothesis; the six hypotheses of Theorem A
+  evaluated at b = 2^k + {0, 1, 2}, k from 100 to 3000 (ratio 178.18 to 177.26 against 180). Experiments: real zeros
+  and the Bernoulli law to b = 120; the model's Kolmogorov distance 0.0829 … 0.0065 at b = 60 … 10⁴ (0.202/σ_b); D on
+  10⁵ uniform roots at every admissible b = 20–80: the mean 0.02–0.26 below μ_b, variance ratio 1.11 → 1.00 (an O(1)
+  edge shift; the rate cannot be tested at such b). Not checked: Feller's and Billingsley's exact wording; the Lean
+  proofs themselves (taken from the audit); real zeros numerically beyond b = 120.
+- **Verdict.** The central limit theorem for D(n) over I_b holds from b = 2^100 with the rate (ln b)^(2/3)·b^(−1/6),
+  proved in writing and checked, not in Lean. Open: a better rate, a local limit theorem for D, the counts of values
+  occurring exactly r ≥ 1 times.
+
+## C5.1 Conjecture 5: three partial theorems and the exact gap; the conjecture is not proved (2026-12-12 04:20–05:38 UTC; ivory, eventeo; `PUSH24/V/`)
+
+- **What** (`PUSH24/V/PROOF.md` §0; N_c(n) the occurrences of the digit c in the digits of n² followed by n³;
+  ℒ = ⌊log₂ b⌋; t_k = k·b(b − 1)/2 mod (b − 1)):
+  - **Theorem F** (feasibility): for b ≥ 2, n ≥ 1, Σ_c N_c(n) = ℓ(n²) + ℓ(n³) and Σ_c c·N_c(n) ≡ n² + n³ (mod b − 1);
+    ℓ(n²) + ℓ(n³) ∈ {5L − 3, …, 5L}; for b ≥ 4096, `KFeasible b k` ⟺ kb ≢ 1 (mod 5) and not (b ≡ 3 (mod 4) and k odd).
+    The check: true for every b ≥ 6 and k ≥ 1; false at exactly (b, k) = (2, 2), (2, 4), (2, 5), (4, 2), (5, 1).
+  - **Theorem V** (unconditional): with G := ℒ + 5 + R₀ + 15⌈√j⌉ and G^447 ≤ b (every b ≥ 2^5562 for R₀ = 1, j = 0), for
+    every j-set J of digits and every feasible k ≥ b⁴ some root n satisfies both necessary conditions, N_c(n) = k for
+    c ∈ J, and Σ_{c∉J}(N_c(n) − k)² < (46(b − 1)/R₀)².
+  - **Theorem R** (conditional): for b ≥ 2^5564 and feasible k ≥ b⁴, #{n ∈ A : N(n) = k·1} ≥ (b − 1)|A|P₀/4 −
+    ∫_𝔪 |χ(θ)| dθ over the minor set 𝔪; so the minor-arc estimate (MIN), ∫_𝔪 |χ| < (b − 1)|A|P₀/4, implies a k-nice
+    number. **(MIN) is open; conjecture 5 is not proved.**
+  - **Proposition G** (why the L¹ method stops): the comparison needs an envelope sum Σ_a g(a) ≤ G with G^447 ≤ b;
+    Σ_a g(a) ≥ 1/max_a |φ_f(a/b)| for every unimodular f; for the Thue–Morse digit function in b = 2^r it is
+    ≥ b^0.188/1.3 [P]; for random phases it is 0.886·√b, b = 256–4096 [M].
+- **Probe** (exact enumeration, bases 3–12, `probe_out/`): the attained count vectors span a lattice of index exactly
+  b − 1 in every length class of bases 3–8 with more than 74 roots (187 classes; no extra obstruction); k-nice
+  numbers exist for every feasible k from a small k₀(b) on as far as enumerated in bases 3–10 (e.g. b = 3, k = 24:
+  41,347); at the centre the counts are 0.73–0.92 of the naive model.
+- **Check** (`PUSH24/V/CHECK.md`, an independent agent, 05:13–05:38 UTC, files `PUSH24/V/check2/`): all three theorems
+  **sound, no ERROR**; the two steps the proof had only read from the Lean sources (Lemma 2.3, and Lemma 2.2 with
+  Corollary 2.5 for a residue r and any lengths) were compiled by the checker in Lean on a clone of `ladder`
+  (`PUSH24/V/check2/VCheck.lean`, no `sorry`, standard axioms); no open GAP; three SLIPs, none affecting a theorem (b^0.188/1.3
+  where §9 proves /1.14; b ≥ 4096 weaker than needed; a remark on base 2 in the notes). Experiments: Theorem F against
+  the definition on 11,960 + 4,497 pairs; the lattice and k-nice data reproduced in bases 3–8; the envelope bound on
+  55 digit functions; constants L* = 5562 … 5582 reproduced. Not checked: the audited Lean packages' proofs; §§4–8
+  beyond paper (Theorem V cannot be tested at any computable base); whether (MIN) holds.
+- **Verdict.** Proved in writing and checked, not in Lean as a whole: the closed form of `KFeasible`, a bounded-defect
+  form of conjecture 5 for b ≥ 2^5562, and its reduction for b ≥ 2^5564 to one minor-arc estimate, which is open.
+
 ## C12.2 Conjecture 12: a partial theorem for the main slow family beyond base 100,000 (Theorem M), proved in writing and independently checked; the exceptional set 𝓔 and the other slow families stay open (2026-12-12 03:16–05:09 UTC; ivory; `PUSH24/XII2/`, `ADVISOR/2026-12-12-c12.md`)
 
 - **Consultation** (an outside model, three turns, 03:16–03:56 UTC, $2.39; `ADVISOR/2026-12-12-c12.md`, tests

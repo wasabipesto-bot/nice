@@ -21,7 +21,9 @@ m blocks with a wider range (`PUSH24/L/ladder/`), and lower base thresholds for 
 (`PUSH24/T/digitsum-low/`); with a model-based framing remark on conjecture 2; and (added later still) the
 uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 for conjecture 6
 (`PUSH24/E/edge/`); and a partial theorem on conjecture 12 beyond base 100,000 for its main slow family, outside an
-explicit exceptional set (written, independently checked; `PUSH24/XII2/`; conjecture 12 is not proved).** Conjecture 7 was also proved here, independently, on the same day; that section is
+explicit exceptional set (written, independently checked; `PUSH24/XII2/`; conjecture 12 is not proved); a central
+limit theorem for the number of distinct digits of a root (written, independently checked; `PUSH24/CLT/`); and three
+partial theorems on conjecture 5 (written, independently checked; `PUSH24/V/`; conjecture 5 is not proved).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -44,9 +46,10 @@ proofs. The constructive form of conjecture 6 (`conj6constructive`) is untouched
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points, both at the fair rate within 2σ | counts for cubes and for (n, n²) | no evidence at large b |
 | 12 | roots made of two constant runs | open; **verified in every base ≤ 100,000** (known before: ≤ 256, and 512); beyond it, a partial theorem (written, independently checked): no nice root with both digits in the main slow family F(m) unless m/4 lies in an explicit set 𝓔 | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorem, effective bounds on the run lengths | not a proof for every base: 𝓔 (about 3.8 % of the values of m/4 up to 10⁶, infinite) and the other slow families are open |
+| 5 | k-nice numbers in a fixed base for all large feasible k | open; **three partial theorems** (written, independently checked; not in Lean): the closed form of `KFeasible`; for b ≥ 2^5562 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to one minor-arc estimate | the comparison of the `ladder` package re-read in a fixed base, a test function on the count vector, the major arcs added coherently | not a proof: the minor-arc estimate is open, and the method used cannot give it |
 
 The other four (2, 3, 5 and 11) are not settled here; 11 is proved on the conjectures page; conjecture 2 has a
-section below on what its statement can mean.
+section below on what its statement can mean, and conjecture 5 one on what is proved and where it stops.
 
 ## Conjecture 7: a second, independent proof (`DAN12/C7/PROOF.md`, `DAN12/C7/check.py`)
 
@@ -231,10 +234,20 @@ independent uniform digits. Three statements of that model are now theorems.
   conditions, λ ≤ s and s + λ + κ ≤ T, for S any union of whole blocks [H·b^(s+T), (H + 1)·b^(s+T)) filtered by any
   event in the top block H and the low s digits: |#{n ∈ S : the pattern v on J} − #S/b^#J| ≤ 2#S/b^(#J+ρ) +
   #{n ∈ S : n mod b^λ ∈ E}. It has content against the main term only when σ > #J.
-- **Not proved:** the central limit theorem for D(n) (the paper proof reduces it to the uniform model, where it
-  is not proved either), and the counts of digit values occurring exactly r ≥ 1 times. Nothing is proved below
-  b = 2^100; the agreement measured at small bases (`EXPERIMENTS.md` C8.1, [`DEAD-ENDS.md`](DEAD-ENDS.md) §1) is a
-  separate, empirical matter.
+- **The central limit theorem (proved in writing on 2026-12-12 and independently checked; not in Lean;
+  `PUSH24/CLT/PROOF.md`).** With μ_b = b(1 − (1 − 1/b)^b) and σ_b² the exact occupancy variance of b balls in b
+  boxes, Corollary A: "For every b ≥ 2^100 with b mod 5 ≠ 1 (2^100 ≡ 1 mod 5 itself is excluded; the least
+  admissible base is 2^100 + 1), sup_x |P_{n∈I_b}(D(n) ≤ μ_b + xσ_b) − Φ(x)| ≤ 180·(ln b)^(2/3)·b^(−1/6)." The bound is
+  0.0292 at b = 2^100 + 1. Every fixed moment of (D(n) − μ_b)/σ_b converges to the Gaussian one (Theorem B, no rate).
+  The proof uses nine statements of the package `edge`, Esseen's smoothing inequality and, for Theorem B, Billingsley's
+  convergence of moments; the central limit theorem for the occupancy model is proved in the text. The rate b^(−1/6)
+  comes from the edge digits, whose number grows with the order of the moments used; the model alone has rate of
+  order b^(−1/2). An independent checker found it sound (no error; one gap, the mean-zero hypothesis of Esseen's lemma,
+  repaired by centring at negligible cost; four slips, repaired) and tested the model's law and D(n) on sampled roots
+  at bases 20–80 (`PUSH24/CLT/CHECK.md`).
+- **Not proved:** a better rate than (ln b)^(2/3)·b^(−1/6), a local limit theorem for D(n), and the counts of digit
+  values occurring exactly r ≥ 1 times. Nothing is proved below b = 2^100; the agreement measured at small bases
+  (`EXPERIMENTS.md` C8.1, [`DEAD-ENDS.md`](DEAD-ENDS.md) §1) is a separate, empirical matter.
 - **How it was checked.** The paper proof (`PUSH24/E/PROOF.md`, with `check.py` and probes) was read by an
   independent agent with its own exact experiments: sound, no error, two gaps repaired (`PUSH24/E/CHECK.md`). The
   Lean design departs from it in six places, each proved in the design (`PUSH24/E/BLUEPRINT-E.md` §0, §4): among
@@ -766,6 +779,46 @@ reduction, re-checked the theorem directly in every relevant base up to 100,001 
 end-passing words, none nice) and the wall lemmas on 1.68 million walls (`PUSH24/XII2/CHECK.md`); it did not re-run
 the computation for words with a digit outside F(m). No human has read it.
 
+## Conjecture 5: what is proved and where it stops (`PUSH24/V/PROOF.md`)
+
+*Not proved.* Three partial theorems were proved in writing on 2026-12-12 and independently checked; they are not
+in Lean. Notation: N_c(n) is the number of occurrences of the digit c among the digits of n² followed by those of
+n³, ℓ(N) the number of digits of N, ℒ = ⌊log₂ b⌋, t_k = k·b(b − 1)/2 mod (b − 1).
+
+- **Theorem F (feasibility).** "(a) For every b ≥ 2 and every n ≥ 1: Σ_c N_c(n) = ℓ(n²) + ℓ(n³) and
+  Σ_c c·N_c(n) ≡ n² + n³ (mod b − 1). Hence `KNice b k n` implies that n itself witnesses `KFeasible b k`. (b) For every
+  b ≥ 2 and n ≥ 1 with L := ℓ(n) digits, ℓ(n²) + ℓ(n³) ∈ {5L − 3, 5L − 2, 5L − 1, 5L}; so the total length is never
+  ≡ 1 (mod 5). (c) Let b ≥ 4096 and k ≥ 1 with kb ≥ 7. Then `KFeasible b k` ⟺ kb ≢ 1 (mod 5) and not (b ≡ 3 (mod 4) and
+  k odd)." The checker found (c) true for every b ≥ 6 and k ≥ 1, and false at exactly five pairs with b ≤ 5:
+  (b, k) = (2, 2), (2, 4), (2, 5), (4, 2), (5, 1).
+- **Theorem V (bounded defect, unconditional).** "Let b ≥ 2, R₀ ≥ 1, j ≥ 0 be integers with G^447 ≤ b,
+  G := ℒ + 5 + R₀ + 15⌈√j⌉ (L¹). Let J ⊂ {0, …, b − 1} be any set of j digits. Then for every integer k ≥ b⁴ with
+  `KFeasible b k` there is a root n with 1. ℓ(n²) + ℓ(n³) = kb and n² + n³ ≡ k·b(b − 1)/2 (mod b − 1); 2. N_c(n) = k for
+  every c ∈ J; 3. Σ_{c∉J} (N_c(n) − k)² < Δ², Δ := 46(b − 1)/R₀." The hypothesis holds for every b ≥ 2^5562 when
+  (R₀, j) = (1, 0).
+- **Theorem R (the reduction).** "Let b satisfy (L¹) with R₀ = 12, j = 0 (every b ≥ 2^5564), k ≥ b⁴ with
+  `KFeasible b k`, 𝒞 the class of Theorem F (c), A := {n ∈ 𝒞 : n² + n³ ≡ t_k (mod b − 1)}, and for θ ∈ ℝ^{b−1} let
+  θ̃ := (θ, 0) ∈ ℝ^b and χ(θ) := Σ_{n∈A} e(θ̃·N(n)). Let P_J := (J·c/(b − 1))_{c<b−1} ∈ ℝ^{b−1} (J = 0, …, b − 2), and the
+  minor set 𝔪 := {θ ∈ [−1/2, 1/2)^{b−1} : ‖θ − P_J − m‖₂ > 1/4 for all J and all m ∈ ℤ^{b−1}}. Then, with
+  P₀ := (kb − 4D)!·k^{4D}/((k!)^b·b^{kb−4D}) ≥ (kb)^{−(b−1)} (D as in §4), #{n ∈ A : N(n) = k·1} ≥ (b − 1)·|A|·P₀/4 − ∫_𝔪 |χ(θ)| dθ."
+  So the estimate (MIN), ∫_𝔪 |χ(θ)| dθ < (b − 1)·|A|·P₀/4, would give a k-nice number. **(MIN) is open, and
+  conjecture 5 is not proved.**
+- **Where the route stops.** The comparison of the `ladder` package needs, for the digit function f, an envelope
+  sum Σ_a g(a) ≤ G with G^447 ≤ b. For every unimodular f the sum is at least 1/max_a |φ_f(a/b)| (Parseval); for the
+  Thue–Morse digit function in base 2^r it is at least b^0.188/1.3 (proved); for random phases it measures
+  0.886·√b at b = 256–4096. Almost every point of the minor set is of the generic kind, so a different idea is
+  needed for (MIN).
+- **Probe** (exact enumeration, bases 3–12, `PUSH24/V/probe_out/`): in every length class of bases 3–8 with more
+  than 74 roots the attained count vectors span a lattice of index exactly b − 1, as Theorem F predicts (no further
+  obstruction); in bases 3–10 every feasible k from a small k₀(b) on has k-nice numbers as far as enumerated (for
+  example 41,347 in base 3 with k = 24).
+- **How it was checked.** An independent checker found all three theorems sound, with no error (`PUSH24/V/CHECK.md`).
+  The two steps the proof had only read from the Lean sources (the arc lemma and the comparison for any residue and
+  any digit lengths) were compiled by the checker in Lean on a copy of the `ladder` package, with no `sorry` and the
+  standard axioms (`PUSH24/V/check2/VCheck.lean`); three slips, none affecting a theorem. It reproduced the
+  feasibility form on 16,457 pairs, the lattice and the k-nice counts in bases 3–8, and the constants. Theorem V
+  cannot be tested at any computable base; whether (MIN) holds was not examined.
+
 ## Conjecture 2: what the statement can mean
 
 *Not settled; nothing below exhaustive search was found.* A framing remark from an outside consultation
@@ -844,5 +897,5 @@ base, and m blocks; it needs `LEAN610/conj10/` and the first two `LEANC` package
 names), `PUSH24/T/digitsum-low/` (lower thresholds; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
 packages). The
-full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1, C12.2).
+full record of each experiment is in `EXPERIMENTS.md` (entries CUBE.0, CUBE.1, C7.1, C8.0, C8.1, LEAN7.1, C6.1, C10.0, C10.1, C12.0, C12.1, LADDER.1, LOW.1, BX.4, EDGE.1, C12.2, CLT.1, C5.1).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

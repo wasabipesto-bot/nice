@@ -1,0 +1,61 @@
+square: 316 agree, 36 disagree; first disagreements (band,i,y,got,want): [(0, 1, 147, 1, 2), (0, 1, 184, 7, 2), (0, 1, 850, 0, 4), (0, 1, 1183, 3, 4), (0, 1, 1220, 1, 4), (0, 1, 1257, 7, 4)]
+cube: 315 agree, 126 disagree, 63 skipped (a = 0); first disagreements: [(0, 1, 147, [0, 3, 4, 6, 6, 6, 7], [0, 1, 2, 4, 5, 6, 7]), (0, 1, 184, [0, 1, 2, 4, 4, 5, 7], [0, 1, 2, 4, 5, 6, 7]), (0, 1, 517, [0, 1, 3, 5, 5, 7, 7], [0, 1, 2, 3, 4, 5, 7]), (0, 1, 850, [1, 2, 5, 5, 5, 5, 6], [0, 1, 2, 3, 4, 5, 7]), (0, 1, 1183, [0, 1, 2, 3, 4, 6, 7], [0, 1, 2, 3, 4, 5, 7]), (0, 1, 1220, [2, 3, 4, 6, 6, 6, 7], [0, 1, 2, 3, 4, 5, 7])]
+square (0, 1, False, False) 16
+square (0, 1, False, True) 4
+square (0, 1, True, False) 2
+square (0, 2, False, True) 20
+square (0, 2, True, True) 2
+square (0, 3, False, True) 20
+square (0, 3, True, True) 2
+square (0, 4, False, True) 20
+square (0, 4, True, True) 2
+square (0, 5, False, True) 20
+square (0, 5, True, True) 2
+square (0, 6, False, True) 20
+square (0, 6, True, True) 2
+square (0, 7, False, True) 20
+square (0, 7, True, True) 2
+square (0, 8, False, True) 20
+square (0, 8, True, True) 2
+square (10, 1, False, False) 17
+square (10, 1, False, True) 3
+square (10, 1, True, False) 1
+square (10, 1, True, True) 1
+square (10, 2, False, True) 20
+square (10, 2, True, True) 2
+square (10, 3, False, True) 20
+square (10, 3, True, True) 2
+square (10, 4, False, True) 20
+square (10, 4, True, True) 2
+square (10, 5, False, True) 20
+square (10, 5, True, True) 2
+square (10, 6, False, True) 20
+square (10, 6, True, True) 2
+square (10, 7, False, True) 20
+square (10, 7, True, True) 2
+square (10, 8, False, True) 20
+square (10, 8, True, True) 2
+cube (0, 1, False) 21
+cube (0, 2, False) 21
+cube (0, 3, True) 21
+cube (0, 4, True) 21
+cube (0, 5, True) 21
+cube (0, 6, True) 21
+cube (0, 7, True) 2
+cube (0, 8, True) 19
+cube (10, 1, False) 21
+cube (10, 2, False) 21
+cube (10, 3, True) 21
+cube (10, 4, True) 21
+cube (10, 5, True) 21
+cube (10, 6, True) 21
+cube (10, 7, True) 2
+cube (10, 8, True) 19
+cube (20, 1, False) 21
+cube (20, 2, False) 21
+cube (20, 3, True) 21
+cube (20, 4, True) 21
+cube (20, 5, True) 21
+cube (20, 6, True) 21
+cube (20, 7, True) 2
+cube (20, 8, True) 19

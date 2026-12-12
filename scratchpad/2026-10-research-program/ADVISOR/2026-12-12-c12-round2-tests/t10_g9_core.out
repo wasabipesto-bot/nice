@@ -1,0 +1,13 @@
+LONG 2188 M 243 x 1455 t -1 h 9 run/M 1.004 type III OK
+LONG 2188 M 243 x 1461 t 1 h 9 run/M 1.004 type III OK
+LONG 2305 M 256 x 2301 t -1 h 9 run/M 0.992 type II VIOLATION (b<=100001)
+LONG 4375 M 486 x 2913 t -1 h 9 run/M 1.002 type III OK
+LONG 4375 M 486 x 2919 t 1 h 9 run/M 1.002 type III OK
+mode 1459 2188-4375: bases 195, family digits 4440, long (>= 0.798M) 5, violations above 100,001: 0; max run/M overall 1.004 at (2188, 1455, 9); max run/M among digits outside Types II/III and not 3, m-3: 0.525 at (2503, 2373, 3)
+b=1459 M=162 long digits [969, 975] (t: [-1, 1]): end-passing words 0, pass digit sum 0, killed by a square repeat 0
+b=2188 M=243 long digits [1455, 1461] (t: [-1, 1]): end-passing words 0, pass digit sum 0, killed by a square repeat 0
+b=4375 M=486 long digits [2913, 2919] (t: [-1, 1]): end-passing words 0, pass digit sum 0, killed by a square repeat 0
+b=6562 M=729 long digits [4371, 4377] (t: [-1, 1]): end-passing words 0, pass digit sum 0, killed by a square repeat 0
+b=13123 M=1458 long digits [8745, 8751] (t: [-1, 1]): end-passing words 0, pass digit sum 0, killed by a square repeat 0
+b=19684 M=2187 long digits [13119, 13125] (t: [-1, 1]): end-passing words 0, pass digit sum 0, killed by a square repeat 0
+b=118099 M=13122 long digits [78729, 78735] (t: [-1, 1]): end-passing words 0, pass digit sum 0, killed by a square repeat 0

@@ -1,0 +1,27 @@
+⚠ [18253/18348] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18348] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18348] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18348] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18319/18348] Built WeylLow.Expo2 (12s)
+warning: WeylLow/Expo2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18320/18348] Ran WeylLow.Expo2:irArts
+warning: WeylLow/Expo2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18321/18348] Built DigitSumLow.Dyadic.Level (14s)
+✔ [18323/18348] Built WeylLow.Vinogradov2 (17s)
+✔ [18325/18348] Built DigitSumLow.Dyadic.Big (20s)
+✔ [18327/18348] Built DigitSumLow.Params (43s)
+✔ [18329/18348] Built DigitSumLow.Flat (44s)
+✔ [18331/18348] Built WeylLow.Quadratic (31s)
+✔ [18333/18348] Built WeylLow.Main (27s)
+✔ [18335/18348] Built WeylLow (4.7s)
+✔ [18338/18348] Built DigitSumLow.Main (11s)
+✔ [18340/18348] Built DigitSumLow.Dyadic.Generic (14s)
+✔ [18342/18348] Built DigitSumLow.Dyadic.Main (62s)
+✔ [18344/18348] Built DigitSumLow.Headline (45s)
+✔ [18346/18348] Built DigitSumLow (4.5s)
+Build completed successfully (18348 jobs).
+EXIT 0

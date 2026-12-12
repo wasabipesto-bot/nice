@@ -32,7 +32,7 @@ b = 40: 25.34 vs 25.47, 1.03, −0.015 vs −0.021, 2.97 vs 2.97;
 b = 60: 38.01 vs 38.11, 1.005, −0.022 vs −0.017, 3.006 vs 2.982.
 The mean sits 0.04–0.26 below the model (2.8–23 s.e.): the edge digits (leading digits, low digits of squares) take
 fewer values than uniform; variance excess shrinks from 11 % to 0.5 % with b. Consistent with an O(1) edge shift.
-Model alone: Kolmogorov distance to Φ is 0.083, 0.059, 0.046 at b = 60, 120, 200 (≈ 0.64/σ).
+Model alone: Kolmogorov distance to Φ is 0.083, 0.059, 0.046 at b = 60, 120, 200 (≈ 0.202/σ).
 
 ## Guessed, not proved
 
@@ -53,3 +53,19 @@ Mathlib has `exists_deriv_eq_zero` and `Polynomial` root counting; the Bernoulli
 Mathlib** (largest item: Fourier inversion with a smoothing kernel); Stirling-number moment conversion; §4 arithmetic.
 A cheaper Lean target: Theorem A's conclusion with the Esseen step taken as a hypothesis, or a moment-form CLT
 (Theorem B) where only [B] (uniform integrability) is missing.
+
+## After the check (2026-12-12 05:46 UTC; `CHECK.md`: no ERROR, one GAP, four slips)
+
+First version kept as `PROOF-v1.md`. Changes in `PROOF.md`, nothing else in the statements:
+- **GAP (Esseen's mean-zero hypothesis):** §6 [E] now quotes Feller II §XVI.3 Lemma 2 with all its hypotheses
+  (F with vanishing expectation; |g| ≤ m; γ(0) = 1, γ′(0) = 0). Lemma 9 applies it to Z − E_R Z, using the checker's
+  repair: |E_R Z| ≤ 10e·b^(1−ρ)/σ_g (Lemma 7, i = 1). Theorem A and Lemma 9 carry the extra term
+  (2Ω/π + 0.4)·10e·b^(1−ρ)/σ_g. §4 shows it is at most b^(3−ρ) ≤ b^(−5·10⁵) at the corollary's parameters.
+  `check.py` §3 includes it in the bound: it is 2^(−5.9·10⁷) at b = 2^100 + 1. **Corollary A's constant 180 survives**,
+  verified on the grid and at b = 2^100 + 1.
+- **Slip, line 38:** "0.0325 at b = 2^100" became "0.0292 at the least admissible base 2^100 + 1". The computed
+  bound there is 0.0289, a 1 % margin. Corollary A now says b ≥ 2^100, b mod 5 ≠ 1, and that 2^100 itself is excluded.
+- **Slip, coefficient 2.42:** kept, with a note that it is not sharp (1.02 suffices).
+- **Slip, NOTES:** "≈ 0.64/σ" became "≈ 0.202/σ".
+- **Slip, check.py:** |f′| is now tested on the full range 0 ≤ t ≤ b (max 0.140).
+`check.py` re-run: exit 0.
