@@ -1,0 +1,49 @@
+⚠ [18254/18333] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18333] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18333] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18333] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18333] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18333] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18270/18333] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18271/18333] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18308/18333] Replayed Conj10.Binom
+warning: Conj10/Binom.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18309/18333] Ran Conj10.Binom:irArts
+warning: Conj10/Binom.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18322/18333] Replayed Conj10.Params
+warning: Conj10/Params.lean:88:60: exponent 1227 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Conj10/Params.lean:142:20: exponent 1013 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Conj10/Params.lean:160:20: exponent 1396 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18324/18333] Replayed Conj10.Main
+warning: Conj10/Main.lean:159:53: exponent 80000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18328/18333] Built Ladder.Even (6.8s)
+warning: Ladder/Even.lean:19:48: exponent 80000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ladder/Even.lean:21:8: declaration uses `sorry`
+warning: Ladder/Even.lean:24:37: exponent 80000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ladder/Even.lean:29:8: declaration uses `sorry`
+warning: Ladder/Even.lean:31:8: declaration uses `sorry`
+warning: Ladder/Even.lean:36:8: declaration uses `sorry`
+warning: Ladder/Even.lean:38:8: declaration uses `sorry`
+warning: Ladder/Even.lean:40:8: declaration uses `sorry`
+warning: Ladder/Even.lean:42:8: declaration uses `sorry`
+warning: Ladder/Even.lean:45:8: declaration uses `sorry`
+warning: Ladder/Even.lean:50:8: declaration uses `sorry`
+warning: Ladder/Even.lean:55:8: declaration uses `sorry`
+warning: Ladder/Even.lean:58:8: declaration uses `sorry`
+warning: Ladder/Even.lean:61:8: declaration uses `sorry`
+warning: Ladder/Even.lean:67:8: declaration uses `sorry`
+✔ [18330/18333] Built Ladder.Loc (6.9s)
+⚠ [18332/18333] Built Ladder.Multi (8.9s)
+warning: Ladder/Multi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18333/18333] Ran Ladder.Multi:irArts
+warning: Ladder/Multi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18333 jobs).
+exit 0

@@ -1,0 +1,976 @@
+I think there is an inverse theorem behind your slow-digit observation. In particular, the condition that \(qx^3\bmod m\) be small is not just a plausible description of the exceptional examples: **one can prove that a run of any fixed positive relative length forces such a condition, with bounds independent of the base.**
+
+The constants I get in the first version of the theorem are much too large for (A). But there is a second step which greatly reduces the exceptional list, and which also gives a way of using cross-end collisions.
+
+So my answer is (B). The two ideas below are:
+
+1. Use the *absence* of square–cube collisions to obtain a large quadratic exponential sum, at a frequency chosen by the square digits. Invert that large sum, rather than trying to prove pair correlation directly.
+2. Once the resulting bounded-height congruence for \(x^3\) is known, use a limiting distribution in just two circle coordinates. This gives a fairly restrictive, explicit interval obstruction, involving the **phase** of the slow congruence as well as its size.
+
+I will distinguish the results with proofs from the finite-range predictions.
+
+---
+
+# 1. An inverse theorem for a long end
+
+Write
+\[
+ \|z\|_M=\min_{j\in\mathbb Z}|z-jM|,
+ \qquad e(z)=\exp(2\pi iz).
+\]
+
+The following formulation works for either end. It is convenient to allow the square and cube position intervals to be different.
+
+## Lemma 1 — bounded-height cubic congruence
+
+Let \(m\ge 10\), \(b=m+1\), \(A=x^2\), \(X=x^3\), with \(0<x<m\).
+
+Consider square and cube digits of the form
+\[
+ S_i=\left\lfloor b\left\{\frac{\sigma A i}{m}+\beta\right\}\right\rfloor,
+ \qquad
+ C_k=\left\lfloor b\left\{
+ \frac{X}{m}\binom{k}{2}+\frac{Xk}{m^2}+\gamma
+ \right\}\right\rfloor,
+ \tag{1}
+\]
+where \(\sigma=\pm1\), and \(\beta,\gamma\) are arbitrary real constants.
+
+Suppose that:
+
+* \(i\) ranges over \(N\) consecutive integers;
+* \(k\) ranges over \(N\) consecutive integers, not necessarily the same interval;
+* the \(S_i\) are distinct;
+* no \(S_i\) equals any \(C_k\).
+
+Put
+\[
+ \alpha=\frac Nm,\qquad
+ \delta=\frac{\alpha}{144},\qquad
+ T=\left\lfloor\frac{N+1}{2}\right\rfloor,\qquad
+ d=\gcd(X,m).
+\]
+
+If
+\[
+ \boxed{\sqrt m<\delta T,}
+ \tag{2}
+\]
+then there is a positive integer \(Q\) such that
+\[
+ \boxed{
+ Q\le \frac{32d}{\delta^2},
+ \qquad
+ \|QX\|_m\le \frac{4dm}{T\delta^3}.
+ }
+ \tag{3}
+\]
+
+Moreover,
+\[
+ \boxed{d\le \alpha^{-3/2}.}
+ \tag{4}
+\]
+
+In particular, for each fixed \(\alpha>0\) there are explicit constants \(B(\alpha)\), \(U(\alpha)\), \(V(\alpha)\) such that, for \(m>B(\alpha)\), an end of length at least \(\alpha m\) forces
+\[
+ qx^3\equiv\tau\pmod m,
+ \qquad 1\le q\le U(\alpha),\qquad
+ 0<|\tau|\le V(\alpha).
+ \tag{5}
+\]
+
+This is a one-digit theorem, but **not** the false one-digit bound of F1. It is an inverse theorem classifying the obstruction to a one-digit bound.
+
+The particular constants in (3) are deliberately conservative.
+
+### Applicability to your digits
+
+For the high end, take \(k=j-1\) and use
+\[
+ \frac{X}{m}\binom{k}{2}+\frac{Xk}{m^2}+\frac{X}{m^3}.
+\]
+For the low end, take \(k=-j-1\). The same polynomial then gives exactly your low cube phase.
+
+The square phases are of the required form as well. Discard the exceptional low square digit \(k=0\), and discard the bounded number of leading and boundary positions at the high end.
+
+Consequently, the lemma applies with \(N=v-O(1)\) or \(N=u-O(1)\).
+
+Notice that it doesn't even use cube–cube distinctness.
+
+## Proof of Lemma 1
+
+The important part is constructing a Fourier test for intersection with the square digits whose Fourier cost is bounded independently of \(m\).
+
+### Step 1. Extract a well-weighted piece of the square AP
+
+Write
+\[
+ y_i=\frac{\sigma A i}{m}+\beta,\qquad f_i=\{by_i\}.
+\]
+
+Take a central interval of square indices of diameter
+\[
+ D=\left\lfloor\frac{N-1}{3}\right\rfloor,
+\]
+so that if \(i_0,i,j\) belong to this central interval, then \(i_0+i-j\) belongs to the original interval.
+
+Partition its \(f_i\)'s into four quarters of the unit interval. One quarter contains a set \(E\) of at least \(N/12\) indices.
+
+We can choose \(i_0\in E\) such that the fractional parts
+\[
+ f_{i_0+i-j},\qquad i,j\in E,
+\]
+all belong to a single non-wrapping interval of length at most \(1/2\).
+
+Indeed,
+\[
+ f_{i_0+i-j}\equiv f_{i_0}+f_i-f_j\pmod1.
+\]
+In the first quarter choose \(i_0\) having maximum fractional part, in the last quarter choose the minimum, and in either middle quarter choose any element. These choices prevent wrapping across 0 or 1.
+
+Define weights on the original square indices by
+\[
+ w_\ell=\frac1{|E|}
+ \#\{(i,j)\in E^2:i_0+i-j=\ell\}.
+\]
+They have the properties
+\[
+ 0\le w_\ell\le1,\qquad
+ \sum_\ell w_\ell=|E|\ge N/12.
+ \tag{6}
+\]
+More importantly,
+\[
+ \left|\sum_\ell w_\ell e(hy_\ell)\right|
+ =
+ \frac1{|E|}
+ \left|\sum_{i\in E}e(h\sigma Ai/m)\right|^2.
+ \tag{7}
+\]
+
+Since the square digits are distinct, the \(Ai\bmod m\) on the original interval are distinct. Parseval therefore gives the particularly useful identity
+\[
+ \boxed{
+ \sum_{h=0}^{m-1}
+ \left|\sum_\ell w_\ell e(hy_\ell)\right|=m.
+ }
+ \tag{8}
+\]
+
+The summand in (8) is periodic in \(h\) with period \(m\).
+
+This is the first reason the method differs from a direct pair-correlation estimate. A straightforward Fourier expansion of an AP interval would normally cost a logarithm. The difference-set weighting removes it.
+
+### Step 2. A bounded-frequency test for equality of actual digits
+
+The selected fractional parts \(f_\ell\) lie in an interval of length at most \(1/2\). There is therefore a **single** real shift \(s\), independent of \(\ell\), such that the interval of radius \(1/(4b)\) about
+\[
+ y_\ell+s/b\pmod1
+\]
+is contained in the base-\(b\) digit cell belonging to \(S_\ell\).
+
+This takes care of the lift, exactly, rather than treating it as an error.
+
+Here is an explicit trigonometric minorant supported in sign on that interval. Set
+\[
+ H=4m,\qquad \theta=\frac{\pi}{H},
+\]
+and
+\[
+ V(z)=\sum_{j=1}^{H-1}\sin(j\theta)e(jz),
+\]
+\[
+ K(z)=
+ \left(\cos(2\pi z)-\cos\frac{\pi}{2b}\right)|V(z)|^2.
+\]
+
+It has the following properties:
+
+* \(K(z)\le0\) when \(\|z\|_1\ge1/(4b)\);
+* its degree is at most \(H-1\);
+* its constant coefficient \(K_0\) is positive;
+* every Fourier coefficient satisfies
+  \[
+  |\widehat K(h)|\le\frac32 K_0.
+  \tag{9}
+  \]
+
+For completeness, the coefficient calculation is simple. The sine vector is the first eigenvector of the path adjacency operator, giving
+\[
+ K_0=\left(\cos\theta-\cos\frac{\pi}{2b}\right)\frac H2.
+\]
+Writing \(C_h\) for the autocorrelations of the sine vector, one obtains, for \(1\le h<H\),
+\[
+ \widehat K(h)
+ =
+ \left(\cos\theta-\cos\frac{\pi}{2b}\right)C_h
+ +\frac{\sin\theta}{2}\sin(h\theta).
+\]
+Here \(0\le C_h\le H/2\). The bound (9) follows for \(m\ge10\), for example by using the product formula for the difference of cosines.
+
+Now form
+\[
+ P(z)=\sum_\ell w_\ell K(z-y_\ell-s/b).
+\]
+
+Because there is no square–cube collision, at every cube phase \(z_k\) in (1) we have
+\[
+ P(z_k)\le0.
+ \tag{10}
+\]
+On the other hand,
+\[
+ \widehat P(0)=K_0|E|\ge K_0N/12.
+ \tag{11}
+\]
+
+There are at most eight frequencies in the support of \(K\) in each residue class modulo \(m\). From (8) and (9),
+\[
+ \sum_h|\widehat P(h)|\le12mK_0.
+ \tag{12}
+\]
+
+Average (10) over any nonnegative probability weights on the cube positions. Equations (11)–(12) imply that some nonzero frequency \(h\), \(0<|h|\le4m\), satisfies
+\[
+ \boxed{
+ \left|\mathbb E_k e(hz_k)\right|
+ \ge \frac{N}{144m}=\delta.
+ }
+ \tag{13}
+\]
+
+This is the central inverse step: **if there is no digit collision, a genuinely large quadratic sum exists.** Its lower bound is a constant at fixed relative run length.
+
+We have not assumed that the cube behaves randomly at scale \(1/m\).
+
+### Step 3. Invert the large quadratic sum
+
+Use triangular probability weights on \(2T-1\) consecutive cube positions, i.e. the distribution of
+\[
+ k=k_0+i-j,\qquad 0\le i,j<T,
+\]
+with \(i,j\) independent and uniform.
+
+For the frequency in (13), put
+\[
+ q=\frac{m}{\gcd(hX,m)}.
+\]
+
+The quadratic coefficient modulo 1 has denominator \(q\). A standard completed quadratic-sum calculation gives
+\[
+ \left|\mathbb E_k e(hz_k)\right|
+ \le \frac{\lceil T/q\rceil\sqrt q}{T}.
+ \tag{14}
+\]
+
+Here is a way to obtain (14) which avoids any divisor-function losses. The quadratic chirp, after removal of an appropriate linear phase, is periodic modulo \(q\). Its normalized Fourier coefficients all have magnitude \(q^{-1/2}\): square their magnitudes and use that the derivative of the quadratic is a primitive linear character modulo \(q\). The remaining triangular average is a translated Fejér kernel. The sum of this kernel over a \(q\)-grid is at most \(\lceil T/q\rceil q/T\).
+
+The possible half-period twist for even \(q\) is absorbed in the removed linear phase.
+
+If \(q\ge T\), (14) is at most \(\sqrt m/T\), contrary to (2) and (13).
+
+Thus \(q<T\), and (14) gives
+\[
+ \boxed{q\le4/\delta^2.}
+ \tag{15}
+\]
+
+It remains to control the linear coefficient, not just the quadratic coefficient. This is important: controlling the quadratic denominator alone would not prove the desired slow congruence.
+
+Translation by \(2q\) leaves the quadratic part unchanged modulo 1 and multiplies the summand by
+\[
+ e(2qhX/m^2).
+\]
+The total variation distance in the unnormalized \(\ell^1\) convention between the two triangular weight sequences is at most \(4q/T\). Hence
+\[
+ \delta\,|1-e(2qhX/m^2)|\le4q/T.
+\]
+Using \(|1-e(z)|\ge4\|z\|_1\), we get
+\[
+ \left\|\frac{2qhX}{m^2}\right\|_1\le\frac{q}{T\delta}.
+ \tag{16}
+\]
+
+Now \(m\mid qhX\). Consequently, writing \(d=\gcd(X,m)\), the number
+\[
+ t=\frac{qhd}{m}
+\]
+is an integer, and \(0<|t|\le4qd\).
+
+Equation (16) says
+\[
+ \left\|\frac{2tX}{dm}\right\|_1\le\frac q{T\delta}.
+\]
+It follows that
+\[
+ \|2tX\|_m\le\frac{dmq}{T\delta}.
+\]
+
+Take \(Q=2|t|\), and use (15). This proves (3).
+
+Finally, if \(g=\gcd(A,m)\), distinctness of the square AP requires \(m/g\ge N\), so \(g\le1/\alpha\). Prime-adic valuations give
+\[
+ \gcd(x^3,m)\le\gcd(x^2,m)^{3/2}.
+\]
+This proves (4).
+
+For fixed \(\alpha\), the right sides of (3) are bounded independently of \(m\). A zero residue is impossible once \(m>Qd\), since \(m\mid QX\) would imply \(m/d\mid Q\). This proves (5). \(\square\)
+
+## What this does and does not accomplish
+
+It proves that your slow list is **finite at every fixed positive relative run length**, in the sense of bounded \(q,\tau\). This includes, for instance, the threshold \(0.25L\). The occurrence of 81 there does not prevent a finiteness theorem.
+
+It also proves that if there were counterexamples in arbitrarily large bases, the longer digit of those counterexamples would belong to a bounded-height cubic congruence family. If both run lengths are bounded below by a positive multiple of \(m\), both digits would.
+
+But the numerical constants are unsatisfactory. At \(\alpha=0.1\), already (2) asks for roughly
+\[
+ m>8.3\cdot10^8.
+\]
+The bounds on \(Q,\tau\) are much worse than that.
+
+I would not suggest trying to finish the problem by enumerating the constants in Lemma 1. Its value is that it permits the following second reduction, in which the constants become quite small.
+
+---
+
+# 2. The phase obstruction for a slow digit
+
+This is the part I would most like to see tested computationally.
+
+A slow digit is not described just by the least absolute residue of \(qx^3\). There is another coordinate which matters: the position of the cube's slowly drifting residue class relative to the square's lifted AP.
+
+The small lift by 1 in the square digit formula turns out to be useful. It makes the forbidden interval in this next result have width **2**, not 1.
+
+## 2.1 Notation
+
+Use the unified position variable \(k\) from Lemma 1, so that the cube phase, measured in units of \(1/m\), is
+\[
+ F(k)=X\binom{k}{2}+\frac Xm k+\frac X{m^2}.
+ \tag{17}
+\]
+
+The actual cube digit is
+\[
+ C_k=\left\lfloor b\{F(k)/m\}\right\rfloor.
+\]
+
+For the square let \(\sigma=+1\) at the high end and \(\sigma=-1\) at the low end. In the same units its phase is
+\[
+ \sigma Ak+\frac{\sigma A}{m}.
+ \tag{18}
+\]
+
+Write
+\[
+ g=\gcd(A,m),\qquad
+ \frac{\sigma A}{m}=B+\beta,\quad B\in\mathbb Z,\quad 0\le\beta<1.
+\]
+Let \(t\) be an inverse defined by
+\[
+ t\sigma A\equiv g\pmod m,
+ \qquad 0\le t<m/g.
+ \tag{19}
+\]
+
+Here is the sharp distinction I would make between generic and structured square steps.
+
+Call a sequence of such square steps **nonresonant** if, for every fixed positive integer \(j\),
+\[
+ \boxed{\|jt\|_{m/g}\longrightarrow\infty.}
+ \tag{20}
+\]
+
+If this fails, after taking a subsequence there are fixed integers \(j,r\), with \(j\ne0\), such that
+\[
+ jt\equiv r\pmod{m/g}.
+\]
+Multiplication by \(\sigma A\) yields
+\[
+ \boxed{r\sigma x^2\equiv jg\pmod m.}
+ \tag{21}
+\]
+
+Thus failure of (20) is precisely a bounded-height congruence for the **square** step as well. This is a useful, genuinely different exception, and it includes the \(m-2\) family.
+
+## Lemma 2 — the forbidden strip
+
+Suppose that \(m\to\infty\) along a sequence of collision-free ends of relative length tending to \(\alpha>0\).
+
+After passing to a subsequence, suppose that \(g\) is fixed and that
+\[
+ QX=Pm+\tau,
+ \tag{22}
+\]
+where \(Q,\tau\) are fixed, \(\tau\ne0\), and \(\gcd(P,Q)=1\).
+
+Such a subsequence is guaranteed by Lemma 1, after reducing the fraction if necessary.
+
+Suppose the square step is nonresonant in the sense of (20). Pass to a further subsequence on which
+\[
+ H=\gcd(P,g)
+\]
+is fixed.
+
+Let
+\[
+ I=
+ \begin{cases}
+ [0,\alpha],&\text{high end},\\
+ [-\alpha,0],&\text{low end}.
+ \end{cases}
+\]
+
+Then, uniformly over \(z\in I\), the following necessary condition holds:
+\[
+ \boxed{
+ \left\|
+ Q\left(\frac{X}{m^2}-\frac{\sigma A}{m}\right)+\tau z
+ \right\|_H
+ \ge Q-o(1).
+ }
+ \tag{23}
+\]
+
+In particular,
+\[
+ \boxed{2Q+\alpha|\tau|\le H,\quad
+ H\mid g,\quad H\mid\tau,\quad g\le1/\alpha.}
+ \tag{24}
+\]
+
+The \(o(1)\) in this lemma is asymptotic, not an explicit error bound. The constants in the limiting inequality (24) are exact.
+
+### Proof
+
+Write
+\[
+ Y_k=\{F(k)/m\}.
+\]
+The actual cube digit satisfies the exact congruence
+\[
+ C_k\equiv \lfloor F(k)+Y_k\rfloor\pmod m.
+ \tag{25}
+\]
+
+A square with underlying residue \(R\), \(0\le R<m\), has digit
+\[
+ R+[R+\beta\ge m].
+\]
+Consequently, to invert the square lift at the cube digit, away from its single cut point, one wants the residue
+\[
+ D_k\equiv C_k-[Y_k\ge1-\beta]\pmod m.
+ \tag{26}
+\]
+
+There is an \(O(1/m)\) ambiguity in replacing the exact cut point in digit coordinates by the cut point in \(Y_k\). This will not affect an argument using open intervals a fixed distance from the cuts.
+
+Combining (25) and (26),
+\[
+ D_k\equiv
+ \left\lfloor F(k)+\{Y_k+\beta\}-\beta\right\rfloor
+ \pmod m.
+ \tag{27}
+\]
+
+The condition that the cube digit be somewhere on the complete square AP is
+\[
+ D_k\equiv B\pmod g.
+ \tag{28}
+\]
+If (28) holds, the square position modulo \(m/g\) is
+\[
+ i\equiv t(D_k-B)/g\pmod{m/g}.
+ \tag{29}
+\]
+
+There are therefore two requirements:
+
+* the residue-class requirement (28);
+* the position requirement that the index in (29) lie in the actual square interval.
+
+We will show that, under nonresonance, the second cannot prevent a collision wherever the first holds on an open set.
+
+### The two-coordinate equidistribution assertion
+
+On any fixed residue class of \(k\) modulo \(2Qg\), and any subinterval of the run whose length is a positive multiple of \(m\), the pair
+\[
+ \left(\{F(k)/m\},\ \{tF(k)/m\}\right)
+ \tag{30}
+\]
+is asymptotically uniformly distributed on the two-dimensional torus.
+
+To see this, apply the Weyl criterion. For fixed integers \(h,j\), not both zero, the relevant quadratic phase is
+\[
+ (h+jt)F(k)/m.
+\]
+The denominator of its quadratic coefficient, up to a bounded factor from the progression restriction, is
+\[
+ \frac{m}{\gcd((h+jt)X,m)}.
+ \tag{31}
+\]
+
+This tends to infinity. Otherwise, after passing to a subsequence and clearing a bounded denominator, boundedness of \(\gcd(X,m)\) would give a nontrivial bounded linear congruence for \(t\), contrary to (20). If \(j=0\), the assertion follows directly from boundedness of \(\gcd(X,m)\).
+
+The standard quadratic Weyl estimate now suffices, because the interval length is of order \(m\), the denominator tends to infinity, and it is at most \(m\).
+
+This is **ordinary, fixed-scale equidistribution**, not the scale-\(1/m\) pair correlation of F2.
+
+In particular, whenever (28) holds with room to spare on an open interval of \(Y_k\), the other coordinate in (30), together with (27)–(29), supplies square positions in any desired open subinterval of the square run. The corrections in (27) are piecewise continuous functions of \(Y_k\) and of \(F(k)\bmod g\); restricting away from their boundaries makes this precise.
+
+### The residue-class requirement
+
+Because \(g\mid X\), equation (17) and the slow congruence (22) give
+\[
+ F(k)\equiv
+ \frac{Pk}{Q}+\frac{\tau k}{Qm}+\frac{X}{m^2}
+ \pmod g.
+ \tag{32}
+\]
+
+For \(k/m\) near \(z\), and for a fixed residue class of \(k\bmod 2Qg\), the right side therefore approaches a fixed point of the circle of circumference \(g\).
+
+As the residue class varies, the possible first terms \(Pk/Q\bmod g\) are exactly the lattice of spacing
+\[
+ H/Q,\qquad H=\gcd(P,g).
+\]
+
+Meanwhile, the first coordinate in (30) allows
+\[
+ U=\{Y_k+\beta\}
+\]
+to vary over the full unit interval.
+
+By (27), a residue match is possible on an open set if and only if, for one of those lattice points,
+\[
+ \left\lfloor
+ F(k)+U-\beta
+ \right\rfloor\equiv B\pmod g
+\]
+for an open interval of \(U\in(0,1)\).
+
+Equivalently,
+\[
+ \left\|
+ \frac{X}{m^2}+\frac{\tau z}{Q}-(B+\beta)
+ \right\|_{H/Q}<1
+\]
+with a strict margin.
+
+Such a match would give an actual collision by the equidistribution assertion. It must therefore be excluded in the limit.
+
+Since \(B+\beta=\sigma A/m\), multiplying by \(Q\) gives (23).
+
+Lastly, the path in (23) is a straight interval of length \(\alpha|\tau|\) on a circle of circumference \(H\). To remain outside the open radius-\(Q\) neighborhood of zero, that interval must fit in a closed arc of length \(H-2Q\). This proves
+\[
+ \alpha|\tau|\le H-2Q.
+\]
+Also \(H\mid P\), \(H\mid g\), and \(g\mid X,m\), so (22) implies \(H\mid\tau\). The square-period bound gives \(g\le1/\alpha\). \(\square\)
+
+---
+
+## 2.2 What the strip lemma predicts about your measured slow list
+
+This is where the constants suddenly become more interesting.
+
+Take a relative end length of at least \(0.075m\), approximately your threshold \(0.375L\).
+
+From (24), in the nonresonant branch we have
+\[
+ g\le13,\qquad 2Q+0.075|\tau|\le H\le g,\qquad H\mid\tau.
+ \tag{33}
+\]
+
+Consider specifically the two most prominent gcds.
+
+### Case \(g=3\)
+
+Necessarily
+\[
+ Q=1,\qquad H=3,\qquad 3\mid P.
+\]
+Moreover,
+\[
+ |\tau|\le\frac{3-2}{0.075}=13.\overline3.
+\]
+
+But \(g=3\) implies \(3\mid x\), so \(9\mid X\). Since \(3\mid P\) and \(3\mid m\), we also have \(9\mid Pm\). Therefore \(9\mid\tau\).
+
+It follows that
+\[
+ \boxed{g=3\quad\Longrightarrow\quad \tau=\pm9.}
+ \tag{34}
+\]
+
+The limiting relative length has the further bound
+\[
+ \boxed{\alpha\le1/9.}
+ \tag{35}
+\]
+
+### Case \(g=4\)
+
+Again,
+\[
+ Q=1,\qquad H=4,\qquad 4\mid P.
+\]
+In particular \(8\mid X\), and \(8\mid Pm\), so \(8\mid\tau\). Now
+\[
+ |\tau|\le\frac{4-2}{0.075}=26.\overline6,
+\]
+giving
+\[
+ \boxed{\tau\in\{\pm8,\pm16,\pm24\}.}
+ \tag{36}
+\]
+
+This is already rather close to your observed list, just from square–cube avoidance and no cube–cube argument.
+
+At relative length strictly greater than \(1/8\), only \(\pm8\) remain in (36).
+
+The point I find especially interesting is that the factor \(2Q\) in (24) comes from the actual digit lift. Treating the cube and square as perturbed residue sequences and discarding the lift would give a substantially weaker conclusion.
+
+### The phase information is stronger than the size bound
+
+For \(Q=1\) and \(H=g\), define
+\[
+ D_{\rm low}=\frac{x^3}{m^2}+\frac{x^2}{m},\qquad
+ D_{\rm high}=\frac{x^3}{m^2}-\frac{x^2}{m}.
+\]
+
+Then a nonresonant long end requires the appropriate entire interval
+\[
+ \boxed{
+ \begin{aligned}
+ &D_{\rm low}+\tau[-\alpha,0],\\
+ &D_{\rm high}+\tau[0,\alpha]
+ \end{aligned}
+ }
+ \tag{37}
+\]
+to avoid the open radius-1 neighborhoods of \(g\mathbb Z\), asymptotically.
+
+Thus two digits with identical \(x^3\bmod m\) can behave quite differently, as your examples suggest. The obstruction depends on their square steps and their intercepts.
+
+There is a nice consistency check in your extreme family. For \(x=m-2\),
+\[
+ D_{\rm high}=-2+\frac8m-\frac8{m^2},
+\]
+\[
+ D_{\rm low}=2m-10+\frac{16}{m}-\frac8{m^2}.
+\]
+Both approach \(2\bmod4\). With \(\tau=-8\), a displacement of \(1\) occurs at relative length \(1/8\).
+
+The \(m-2\) family is resonant, so this is **not an application of the proved lemma** to that family. But it explains why the phase obstruction has the right scale there too.
+
+---
+
+# 3. How the same argument uses the two ends jointly
+
+There is a particularly simple consequence for cross-end collisions which I think is worth pursuing.
+
+In what follows I keep the nonresonance hypothesis explicit. I do not know how to remove it in general.
+
+Suppose the two square gcds are equal:
+\[
+ g=\gcd(a^2,m)=\gcd(c^2,m).
+\]
+
+Define the two square intercepts, on the circle of circumference \(g\), by
+\[
+ d_1=-c^2/m\pmod g,\qquad d_2=a^2/m\pmod g.
+\]
+Define the two cube drift paths
+\[
+ W_1(z)=c^3/m^2+\tau_c z,\qquad -v/m\le z\le0,
+\]
+\[
+ W_2(z)=a^3/m^2+\tau_a z,\qquad 0\le z\le u/m.
+\]
+
+For simplicity assume both slow congruences have \(Q=1\) and their quotients \(P\) are divisible by \(g\). These conditions are automatic in the nonresonant \(g=3,4\) cases above.
+
+The proof of Lemma 2 works just as well with a cube from one end and a square from the other, provided the square inverse and the cube coefficient satisfy the corresponding nonresonance condition. Since both cube gcds are bounded, (20) for the square suffices.
+
+Consequently, avoiding all four square–cube kinds of collision forces
+\[
+ \boxed{\|W_i(z)-d_j\|_g\ge1-o(1)
+ \quad(i,j\in\{1,2\}).}
+ \tag{38}
+\]
+
+This leaves one more useful constraint, from avoiding a square–square collision.
+
+Let \(t_1,t_2\) be the two inverses as in (19). Say the square pair is jointly nonresonant when, for every fixed \((h,j)\ne(0,0)\),
+\[
+ \|ht_1+jt_2\|_{m/g}\longrightarrow\infty.
+ \tag{39}
+\]
+
+Under (39), I claim that
+\[
+ \boxed{\|d_1-d_2\|_g\ge1-o(1).}
+ \tag{40}
+\]
+
+Here the proof uses only linear equidistribution. At a macroscopic digit location \(Y\), the class modulo \(g\) taken by a lifted square AP is
+\[
+ B+[Y\ge1-\beta]\pmod g,
+ \qquad d=B+\beta.
+\]
+Two such class functions agree on an open interval of \(Y\) if the circular distance between their \(d\)'s is less than 1.
+
+On that interval, enumerate the available residues of the common class. Both inverse indices are linear functions of the enumerating variable, with frequencies \(t_1,t_2\). Condition (39) gives ordinary two-dimensional equidistribution of those indices. Some residue must therefore have both indices in their respective square runs.
+
+This proves (40).
+
+Now combine (38) and (40).
+
+On the circle of length \(g\), remove the open radius-1 neighborhoods of \(d_1,d_2\). If their centers are at distance at least 1, the longest remaining connected arc has length at most
+\[
+ g-3.
+\]
+Both cube drift paths must fit in such arcs. Therefore
+\[
+ \boxed{
+ |\tau_c|\frac vm\le g-3+o(1),\qquad
+ |\tau_a|\frac um\le g-3+o(1).
+ }
+ \tag{41}
+\]
+
+This uses the joint structure of the ends in a way that single-end bounds cannot.
+
+### Consequence for \(g=3\)
+
+Equation (41) is impossible if both runs have positive limiting relative length.
+
+Thus an infinite family of cross-end collision-free examples with both square gcds 3 must have a square resonance or a joint square resonance. It cannot be generic in the sense of (39).
+
+### Consequence for \(g=4\)
+
+Here (41) and the divisibility \(8\mid\tau_i\) give
+\[
+ \frac um,\frac vm\le\frac18+o(1).
+\]
+Since their sum tends to \(1/5\), each is at least \(0.075-o(1)\).
+
+But then \(|\tau_i|\ge16\) is impossible, since \(16(0.075)>1\).
+
+Hence, for jointly nonresonant pairs,
+\[
+ \boxed{
+ g=4,\quad
+ \tau_a,\tau_c\in\{-8,8\},\quad
+ 0.075-o(1)\le u/m,v/m\le0.125+o(1).
+ }
+ \tag{42}
+\]
+
+This recovers the most extreme part of your observation from a cross-end argument.
+
+It is not a contradiction yet. On a circle of length 4 there is just enough space for the two slow paths in some configurations. I do not see a justified way of excluding those configurations without using another constraint — perhaps a cube–cube crossing, or a middle square segment.
+
+But (38)–(42) give a precise description of the obstruction, and in particular explain why the \(g=3\) and \(g=4\) families should be qualitatively different.
+
+---
+
+# 4. What happens in the resonant branch?
+
+There is an additional benefit to having proved the bounded-height cubic congruence first.
+
+Suppose the square is resonant. We then have, after taking a subsequence, both
+\[
+ r\sigma x^2\equiv jg\pmod m
+ \tag{43}
+\]
+and
+\[
+ Qx^3\equiv\tau\pmod m
+ \tag{44}
+\]
+with all \(r,j,g,Q,\tau\) fixed.
+
+Multiplying (43) by \(Qx\) and using (44) gives
+\[
+ jgQx\equiv r\sigma\tau\pmod m.
+ \tag{45}
+\]
+
+Consequently the digit is in a rational affine family
+\[
+ \boxed{x=\frac{p m+C}{D}}
+ \tag{46}
+\]
+with fixed integers \(p,C,D\), after passing to a subsequence.
+
+There is an unexpectedly strong consistency condition on its offset. Combining (46) with (44) gives
+\[
+ m\mid QC^3-\tau D^3.
+\]
+The right side is fixed, while \(m\) tends to infinity, so
+\[
+ \boxed{\left(\frac CD\right)^3=\frac{\tau}{Q}.}
+ \tag{47}
+\]
+
+In particular:
+
+* a slow congruence whose rational residue \(\tau/Q\) is **not a rational cube** cannot belong to the square-resonant branch in an infinite family;
+* \(\tau=\pm9\), \(\pm16\), \(\pm24\), and \(2x^3\equiv\pm27\) all fall on the nonresonant side of this dichotomy;
+* \(\tau=\pm8\) allows precisely an offset of \(\pm2\).
+
+For the latter, the resonant roots necessarily have the form
+\[
+ \boxed{x=\lambda m\pm2,\qquad \lambda\in\mathbb Q\text{ fixed}.}
+ \tag{48}
+\]
+
+This does **not** bound the denominator of \(\lambda\) uniformly as stated. That is a remaining issue. Nonetheless it is a considerable restriction on what the resonant exceptions could look like.
+
+This is also where I would locate the usefulness of the exact \(m-2\) calculation in your question. It need not be a template for every slow digit. It is a template for the rational-offset branch, which is now distinguished algebraically from the other branch.
+
+---
+
+# 5. Exact computational predictions
+
+I would run the following tests before spending effort on improving the large constants of Lemma 1.
+
+The first two involve only your existing one-digit data. They do not require enumeration of candidate roots.
+
+## Test 1 — the phase strip, not just the small residue
+
+For \(2000\le b\le5000\), enumerate digits having a collision-free end of length at least \(0.085m\), with
+\[
+ g=\gcd(x^2,m)\in\{3,4\}.
+\]
+
+Use the actual collision-free length \(N\), discarding the bounded number of exceptional positions as appropriate.
+
+Compute
+\[
+ P=\operatorname{nint}(x^3/m),\qquad
+ \tau=x^3-Pm,
+\]
+where \(\operatorname{nint}\) means nearest integer.
+
+Also compute the square inverse \(t\) from (19), and record the small-relation score
+\[
+ R(x)=\min_{1\le j\le16}\|jt\|_{m/g}.
+\]
+
+Then calculate
+\[
+ E_{\rm phase}=
+ \begin{cases}
+ \displaystyle\min_{-N/m\le z\le0}
+ \left\|x^3/m^2+x^2/m+\tau z\right\|_g,
+ &\text{low},\\[2mm]
+ \displaystyle\min_{0\le z\le N/m}
+ \left\|x^3/m^2-x^2/m+\tau z\right\|_g,
+ &\text{high}.
+ \end{cases}
+ \tag{49}
+\]
+
+This is an exact rational computation: check whether the interval contains a multiple of \(g\), and if not take the lesser endpoint distance.
+
+**My finite-range prediction, not a theorem, is the following:**
+
+Among the examples with \(R(x)>16\),
+
+* for \(g=3\), almost all and quite possibly all have \(\tau=\pm9\) and \(3\mid P\);
+* for \(g=4\), almost all and quite possibly all have \(\tau\in\{\pm8,\pm16\}\) and \(4\mid P\);
+* the phase scores are concentrated near or above 1. My concrete prediction is that at least 95% of the examples satisfying those arithmetic conditions have
+  \[
+  E_{\rm phase}\ge0.75.
+  \]
+
+The last prediction is the more informative one. If large numbers of apparently nonresonant long digits have phase scores near zero, the proposed limiting obstruction, although asymptotically valid, has a poor effective range and is unlikely to be the right practical approach.
+
+I would also compare the phase score against \(R(x)\) in bins. I expect a visible deterioration near small \(R(x)\).
+
+## Test 2 — predict the end of an individual run
+
+For a digit satisfying \(Q=1\), \(g\mid P\), \(\tau\ne0\), use the phase path to define its predicted limiting collision time:
+\[
+ T_{\rm phase}
+ =
+ \inf\left\{s\ge0:
+ \left\|
+ \frac{x^3}{m^2}-\frac{\sigma x^2}{m}
+ +\sigma\tau s
+ \right\|_g<1
+ \right\}.
+ \tag{50}
+\]
+
+Here \(\sigma=+1\) for the high end and \(-1\) for the low end.
+
+If the path starts inside the forbidden interval, take \(T_{\rm phase}=0\).
+
+Unlike the crude bound \((g-2)/|\tau|\), this prediction distinguishes digits with the same \(\tau\) and the same gcd.
+
+**Prediction:** for the nonresonant-looking slow digits in Test 1, an actual run extending more than \(0.03m\) positions beyond \(mT_{\rm phase}\) should be rare.
+
+Record separately why the actual run ends: square–cube, square–square, or cube–cube. A run ending *earlier* than the phase time does not trouble the theory; a run ending substantially later does.
+
+This is the experiment I would most like to see, because it directly tests whether an effective version of Lemma 2 is worth developing.
+
+## Test 3 — use the cross-end survivors
+
+For each end-passing word with equal square gcd \(g=3\) or \(4\) and both slow quotients divisible by \(g\), compute
+\[
+ E_{\rm joint}=
+ \min\left(
+ \|d_1-d_2\|_g,\
+ \min_{i,j}\min_z\|W_i(z)-d_j\|_g
+ \right),
+ \tag{51}
+\]
+where the path intervals are as in Section 3.
+
+Also compute a joint resonance score
+\[
+ R_{\rm joint}=
+ \min_{\substack{|h|,|j|\le 8\\(h,j)\ne(0,0)}}
+ \|ht_1+jt_2\|_{m/g}.
+ \tag{52}
+\]
+
+Compare these against the number of measured cross-end repeats, preferably split into the square–square and square–cube kinds.
+
+My prediction is a strong interaction:
+
+* small \(E_{\rm joint}\), large \(R_{\rm joint}\): many cross-end repeats;
+* small \(E_{\rm joint}\), small \(R_{\rm joint}\): possible exceptions;
+* \(E_{\rm joint}\) near 1: the genuinely difficult cases for this method.
+
+In particular, I would inspect the exceptional word at \(b=693\) from this perspective. Its \(a=m-2\) is already in the rational-offset branch, so it is not evidence against a nonresonant crossing theorem.
+
+A counterexample with both \(E_{\rm joint}\) very small and \(R_{\rm joint}\) large, and no cross-end repeats, would be a particularly informative negative result for the proposed effective approach.
+
+---
+
+# 6. Where I think the remaining difficulty really is
+
+I would not currently describe the conjecture as requiring a solution to an open pair-correlation problem.
+
+The inverse argument in Lemma 1 indicates that the microscopic hitting problem can be converted to an ordinary large-quadratic-sum problem, because the target digits are not arbitrary: they come from a lifted AP with a small Fourier-cost minorant.
+
+The difficult remaining parts are more specific:
+
+1. **Effectivity.** The first inverse lemma loses too much in successive applications of absolute values. Its constants establish finiteness but are not close to computationally useful. Lemma 2, conversely, gives good limiting constants but currently uses qualitative equidistribution.
+2. **Joint resonances.** If (39) fails, there is a bounded-height relation between the two inverse square steps. This is more general than an individual square resonance and needs a separate analysis.
+3. **The surviving \(g=4,\tau=\pm8\) configurations.** Even after crossing the two ends, the interval geometry leaves genuine room for these. I have not proved that their cube paths collide with each other, or that a middle segment necessarily eliminates them.
+
+Of the two directions above, I would prioritize making **the phase-strip and joint-phase obstructions effective**, rather than optimizing the global pair-correlation estimate. They use the exact lifts, distinguish the rational-offset exceptions, and give a reason for the particular small residues you measured.
+
+The strongest unconditional new conclusions here are the bounded-height cubic congruence of Lemma 1, the nonresonant limiting inequality
+\[
+ \boxed{2Q+\alpha|\tau|\le\gcd(P,g),}
+\]
+and the rational-offset identity
+\[
+ \boxed{(C/D)^3=\tau/Q}
+\]
+in the resonant branch. Together they give a structural division of the slow digits which does not assume the observed slow list in advance.

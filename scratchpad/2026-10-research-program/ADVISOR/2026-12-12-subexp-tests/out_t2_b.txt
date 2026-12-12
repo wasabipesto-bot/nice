@@ -1,0 +1,21 @@
+b=24 L=5 s=2 w=1 DMAX=40 lowres=329 N_in_lowres=648361
+  segments: J(d=1)=644750 J*=544969  mean H/J* = 1.19
+  integers rejected by the blocks: 224073 (0.346)
+  two-end survivors at t=L-s: Z=189901, removed by blocks 65490 (0.345)
+  costs: visit=648361 join(pairs)=495145 seg=969257 seg_oracle=669380
+  ratios: seg/join=1.958 seg_oracle/join=1.352
+  share of integers by per-residue compression H/J* bucket (<1.5,<3,<6,<12,>=12): {1: 0.845, 2: 0.03, 4: 0.003, 16: 0.122}
+b=18 L=4 s=2 w=1 DMAX=40 lowres=125 N_in_lowres=3652
+  segments: J(d=1)=3617 J*=3571  mean H/J* = 1.02
+  integers rejected by the blocks: 1609 (0.441)
+  two-end survivors at t=L-s: Z=2347, removed by blocks 1047 (0.446)
+  costs: visit=3652 join(pairs)=3652 seg=5614 seg_oracle=4871
+  ratios: seg/join=1.537 seg_oracle/join=1.334
+  share of integers by per-residue compression H/J* bucket (<1.5,<3,<6,<12,>=12): {1: 0.992, 4: 0.008}
+b=17 L=4 s=2 w=1 DMAX=40 lowres=187 N_in_lowres=4994
+  segments: J(d=1)=4987 J*=4801  mean H/J* = 1.04
+  integers rejected by the blocks: 2271 (0.455)
+  two-end survivors at t=L-s: Z=3083, removed by blocks 1418 (0.460)
+  costs: visit=4994 join(pairs)=4246 seg=7524 seg_oracle=6466
+  ratios: seg/join=1.772 seg_oracle/join=1.523
+  share of integers by per-residue compression H/J* bucket (<1.5,<3,<6,<12,>=12): {1: 0.962, 2: 0.027, 4: 0.011}

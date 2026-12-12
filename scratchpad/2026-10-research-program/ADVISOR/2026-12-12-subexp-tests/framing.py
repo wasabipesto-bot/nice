@@ -17,7 +17,9 @@ def rng(b):
         if tot(m)>=b: h=m
         else: l=m+1
     if tot(l)!=b: return None
-    s=l; l,h=s,z*2
+    s=l; h=z*2
+    while tot(h)<=b: h*=2
+    l=s
     while l<h:
         m=(l+h+1)//2
         if tot(m)<=b: l=m

@@ -34,7 +34,10 @@ def rng(b):
     if tot(l) != b:
         return None
     s = l
-    l, h = s, 2 * z
+    h = 2 * z
+    while tot(h) <= b:
+        h *= 2
+    l = s
     while l < h:
         m = (l + h + 1) // 2
         if tot(m) <= b:

@@ -10,6 +10,13 @@ Authority: `PUSH24/T/BLUEPRINT-T.md` (cited "§"). Designer's notes: `PUSH24/T/N
   definition and statement of §3 in the modules of §3.1; full build exit 0 (50 `sorry` warnings, no
   error, no Mathlib file compiled); `Check.lean` runs; commits `3d916b3`, `2f5210a`; clone `tl-test`
   made and left (builds `WeylLow.Expo2` in 23 s).
+- 2026-12-12 03:17–03:24 **T23** (T2, T3): `epsB_le_gen`, `main_lower_gen`, `low_B`, `low_C_gen`
+  proved (+ aux. `eadd_low`); 285 lines; integration build exit 0, 46 `sorry` warnings (was 50), none
+  in `Flat`/`Main`; commits `c75e5c2`, `d1c5de5`.
+- 2026-12-12 03:16–03:26 **T1** (Params): all nine statements proved, no statement or definition
+  changed; +337 lines (418 in the file); integration build exit 0, 37 `sorry` warnings, none in
+  `Params`/`Flat`/`Main`; `low_C_written` prints only propext, Classical.choice, Quot.sound; commit
+  `f6f6b95` (merge `063cd66`).
 
 ## Layout
 
@@ -99,20 +106,22 @@ statement here is T0's and a leg may restate it (none is a final theorem). Stage
 | WeylLow/Main | `invTopLow_step` † | 3.1 | sorry | W3 | S2 |
 | WeylLow/Main | `invTopLow` | 1.5 | sorry | W3 | S2 |
 | DigitSumLow/Params | `LowParams`, `lowParams`, `lowT` (defs) | 2.1, App. A | def | — | S1 |
-| DigitSumLow/Params | `G_le` † | 2.2 | sorry | T1 | S1 |
-| DigitSumLow/Params | `b_ge` † | 2.2 | sorry | T1 | S1 |
-| DigitSumLow/Params | `G_c0_le` † | 2.2 | sorry | T1 | S1 |
-| DigitSumLow/Params | `two_pow_le` † | 2.2 | sorry | T1 | S1 |
-| DigitSumLow/Params | `bn_lt` † | 1.2, 3.2 | sorry | T1 | S1 |
-| DigitSumLow/Params | `G_pow_low` † | 1.2 | sorry | T1 | S1 |
-| DigitSumLow/Params | `geom` † | 3.3 | sorry | T1 | S1 |
-| DigitSumLow/Params | `low_coreHyp` | 2.2 | sorry | T1 | S1 |
-| DigitSumLow/Params | `low_Eadd` | 2.2 | sorry | T1 | S1 |
-| DigitSumLow/Flat | `epsB_le_gen` | 2.2, 3.2 | sorry | T2 | S1 |
-| DigitSumLow/Flat | `main_lower_gen` | 2.2, 3.2 | sorry | T2 | S1 |
-| DigitSumLow/Main | `low_B` | 2.1 | sorry | T3 | S1 |
-| DigitSumLow/Main | `low_C_gen` | 2.1 | sorry | T3 | S1 |
-| DigitSumLow/Main | `low_C_written` | 2.1, App. A | instance of `low_C_gen` (from scratch) | T3 | S1 |
+| DigitSumLow/Params | `G_le` † | 2.2 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | `b_ge` † | 2.2 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | `G_c0_le` † | 2.2 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | `two_pow_le` † | 2.2 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | `bn_lt` † | 1.2, 3.2 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | `G_pow_low` † | 1.2 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | `geom` † | 3.3 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | `low_coreHyp` | 2.2 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | `low_Eadd` | 2.2 | **proved** (T1; axioms clean) | T1 | S1 |
+| DigitSumLow/Params | aux. `G_one_le`, `G_four_le`, `low_term`, `low_hQ`, `low_hV4`, `low_hp`, `low_hs`, `lowT_mono`, `lowT_zero` (T1) | 1.2, 2.2 | **proved** (axioms clean) | T1 | S1 |
+| DigitSumLow/Flat | `epsB_le_gen` | 2.2, 3.2 | **proved** (T23; axioms clean) | T2 | S1 |
+| DigitSumLow/Flat | `main_lower_gen` | 2.2, 3.2 | **proved** (T23; axioms clean) | T2 | S1 |
+| DigitSumLow/Main | `eadd_low` (aux., T23) | 2.2 | **proved** (axioms clean) | T3 | S1 |
+| DigitSumLow/Main | `low_B` | 2.1 | **proved** (T23; `sorryAx` only via `b_ge`, `low_coreHyp`, `low_Eadd` of Params) | T3 | S1 |
+| DigitSumLow/Main | `low_C_gen` | 2.1 | **proved** (T23; `sorryAx` only through `low_B`'s Params uses) | T3 | S1 |
+| DigitSumLow/Main | `low_C_written` | 2.1, App. A | instance of `low_C_gen` (from scratch); **axioms clean since T1's hand-in (stage S1 done)** | T3 | S1 |
 | DigitSumLow/Main | `gL` (def) | App. A | def | — | S2 |
 | DigitSumLow/Main | `low_C` | 2.1, App. A | instance of `low_C_gen`, `invTopLow`, `lowExpo_props` (from scratch) | W3 | S2 |
 | Dyadic/Level | `QD`, `VD`, `massD` (defs) | 1.6 | def | — | S3 |
@@ -147,8 +156,8 @@ proved (verbatim private copies), 20 sorry. Total 57 theorems, 50 `sorry` (= the
 
 Not stated (informal in the blueprint, left to the leg): `good_class_card`, `good_card_le` (W1);
 `quad_vdc`, `off_class_le`, `on_class_le` (W2; note: `1/(2‖βh‖)` is `0` in Lean when `‖βh‖ = 0`, so
-`min M (1/(2‖βh‖))` needs a case or the form `2‖βh‖·w_h ≤ 1`); `low_term`, `low_br1`, `low_br2`,
-`low_br3` (T1).
+`min M (1/(2‖βh‖))` needs a case or the form `2‖βh‖·w_h ≤ 1`). (T1: `low_term` stated and proved; the
+three bracket bounds are the local `t1`, `t2`, `t3` inside `low_Eadd`, not separate lemmas.)
 
 ## Deviations of form from the blueprint (none in meaning of a blueprint statement)
 
@@ -187,3 +196,41 @@ Not stated (informal in the blueprint, left to the leg): `good_class_card`, `goo
    needed by `big_sum`, checked).
 4. Nothing inconsistent found between the blueprint's statements and the scratch file; all scratch
    statements are verbatim. Disk on eventeo: 31 GB free.
+
+## T23 (2026-12-12, milestones T2, T3)
+
+- `Flat`: both proofs are the bodies of `epsB_le` (`Exact/Edge`) and `main_lower` (`Exact/TheoremB`)
+  verbatim after their `HypB` preamble, with the preamble replaced by the hypotheses (`hb : 1000 ≤ b`
+  gives `64 ≤ b`; in `main_lower_gen`, `M_ge_sq hb2 PD hwd`). Compiled first time.
+- `Main`: `low_B` = `theoremB_iii`'s pattern: `b_ge` → b > 1024; from the definitions (`rfl` on the
+  fields of `lowParams`) D ≥ 6, 2D ≤ w, w − 2D ≥ 136 (`Nat.mul_le_mul` chain), a′ + 2d + κ₀ + 2 ≤ w
+  (d·2 ≤ f·k·m); then `epsB_le_gen`, `edge_pair`, `main_lower_gen`, `core_rel … (low_coreHyp …) …
+  (low_Eadd …)` with E_add = 2/b^(2A+1). The last term is the new lemma `eadd_low`:
+  E_add/m_low ≤ 0.02·w^(−1/3) (via b^(2A) ≥ w², w^(−2) ≤ w^(−1/3−1.1535)·w^(−1/2), √w ≥ 1000).
+  `low_C_gen` = `theoremC_core`'s reduction (`height_spec`, `polyData_C`, `count_eq`, `nu_bracket`,
+  `RP_zero`, `Nat.le_pow_clog`) then `low_B` at κ₀ = 1.
+- Uses from Params (T1): `b_ge`, `low_coreHyp`, `low_Eadd` only. `#print axioms`: `epsB_le_gen`,
+  `main_lower_gen`: propext, Classical.choice, Quot.sound; `low_B`, `low_C_gen`, `low_C_written`: the
+  same + `sorryAx` (from those three Params statements; disappears when T1 hands in).
+- Nothing false or inconsistent found; no statement or definition changed. Pitfall met: `rw [mul_inv]`
+  needs `div_eq_mul_inv` first.
+
+
+## T1 (2026-12-12, milestone T1)
+
+- `Params` is the pattern of `Crude/Params` (`crude_hQ`, `crude_hp`, `crude_hs`, `crude_term`,
+  `crude_coreHyp`, `crude_Eadd`) with G = ln b + 4. `bn_lt` is lines 729–760 of `Core/Compare`
+  (`G_pow_le`) verbatim in ℕ. `G_pow_low`: case n = 0, else ((G^n))^(kg) ≤ (b^n)^(k−1) <
+  ((X^k)^g)^(k−1) = (X^(k−1))^(kg) and `lt_of_pow_lt_pow_left₀`. `low_term` takes k = k′ + 1 and
+  closes the shell identity with `field_simp; ring`. `geom` = Mathlib's `sum_geometric_two_le`.
+- In `low_coreHyp`/`low_Eadd`: `set P := lowParams …` and `rfl` equations for its fields
+  (`P.K₁ = e*k*P.m + a' + 1`, …); omega then treats `e*k*P.m` as an atom. `low_hp` is stated as
+  `pT + 1 ≤ 2*(e*k*m + a' + 1)` so that it rewrites to `2*P.K₁` without natural subtraction.
+- E_big is bounded by 6/b^(2A+3) (each bracket term ≤ b^(−Y)) and then ≤ 1/b^(2A+1) (needs only b ≥ 3),
+  so the sum is ≤ 2/b^(2A+1) with room to spare (the blueprint's b^(−(2A+2)) is not needed).
+- Pitfalls: in a `b = 0` case `rw … at hK` leaves `Real.log ↑0` in one hypothesis and `Real.log 0` in
+  the other (linarith then fails; rewrite only the right-hand side into a separate equation); a
+  `nlinarith` on 6 ≤ B² inside the large context of `low_Eadd` timed out (replaced by
+  `mul_le_mul_of_nonneg_left`); `low_Eadd` carries `set_option maxHeartbeats 400000 in`
+  (build of the module ≈ 46 s).
+- Nothing false or inconsistent found.

@@ -1,0 +1,792 @@
+I think there is a useful exception to the obstruction in H. It is a **simultaneous rational resonance of the square and cube**, and it gives an arithmetic-family exclusion of type (b). There is also a genuinely quadratic version that reaches a different part of the cube.
+
+The good news is that one can prove fairly strong compression and exclusion bounds for these families, without making the random-digits assumption. The bad news is that I do not see how to make the families cover a sufficiently large fraction of \(I_b\) to obtain (a).
+
+I will give an explicit base-22 experiment with numerical predictions, including a prediction about the intersection with an ordinary two-end join.
+
+## 1. The idea: progressions that move exceptionally slowly in two middle blocks
+
+Write
+
+\[
+n=Mx+y,\qquad M=b^s,\qquad 0\le y<M.
+\]
+
+Suppose that the low residue \(y\) has a rational approximation of the following *integer* form:
+
+\[
+dy=aM+c,\qquad \delta=\frac cd.
+\]
+
+Equivalently,
+
+\[
+n=M\left(x+\frac ad\right)+\delta.
+\]
+
+Here \(d\) is relatively small, \(|c|\) is small enough, and importantly \(d\) need not have any factors in common with \(b\).
+
+Consider the two quantities
+
+\[
+\left\{\frac{n^2}{M^2}\right\},\qquad
+\left\{\frac{n^3}{M^2}\right\}.
+\]
+
+Their first \(w\) base-\(b\) fractional digits are exactly the blocks at positions
+
+\[
+2s-w,\ldots,2s-1
+\]
+
+of the square and cube, respectively. Positions are numbered from zero at the low end.
+
+The proposed certificate is to partition \(x\) into classes modulo something like \(d^2\). Within each class, **both fractional quantities move slowly, even though \(x\) can range over a very large interval**.
+
+This is not a generic property of \(y\). It is a consequence of the *same small numerator* controlling the rational approximations associated with \(y\) and \(y^2\).
+
+### First lemma: simultaneous slow progression
+
+**Lemma 1.** Let \(dy=aM+c\) as above, with \(a,c,d\) integers and \(d>0\). For integer \(x\),
+
+\[
+\begin{aligned}
+\frac{(Mx+y)^2}{M^2}
+&\equiv
+\frac{y^2}{M^2}+\frac{2ax}{d}
++\frac{2\delta x}{M}\pmod 1,\\[4pt]
+\frac{(Mx+y)^3}{M^2}
+&\equiv
+\frac{y^3}{M^2}
++\frac{3a(aM+2c)x}{d^2}
++\frac{3\delta^2 x}{M}\pmod 1.
+\end{aligned}
+\]
+
+In particular, on each progression \(x=r+d^2j\), the two quantities have affine lifts whose variations over \(U\le x<V\) are at most
+
+\[
+D_2=\frac{2|\delta|(V-U)}{M},\qquad
+D_3=\frac{3\delta^2(V-U)}{M}.
+\]
+
+**Proof.** The square identity follows by expanding and substituting \(y=(aM+c)/d\). For the cube, the terms \(Mx^3+3yx^2\) are integers, and
+
+\[
+\frac{3y^2}{M}
+=\frac{3a(aM+2c)}{d^2}+\frac{3c^2}{d^2M}.
+\]
+
+The rational parts are constant modulo one on a class modulo \(d^2\). \(\square\)
+
+There is a simple alternative way to see the mechanism. If \(x\) increases by \(d^2\), the square and cube residues modulo \(M^2\) increase, respectively, by
+
+\[
+2Mcd \pmod{M^2},
+\qquad
+3Mc^2 \pmod{M^2}.
+\]
+
+For a generic \(y\), both increments would look like numbers of order \(M^2\). Here they are only of order \(M\) times small factors.
+
+The reduction of the cube increment from a quantity involving \(y^2\) to one involving \(c^2\) is particularly useful.
+
+### How to use the lemma
+
+Put \(Q=b^w\), with \(w\le s\). For each phase \(r\bmod d^2\), compute the two affine lifts at the first and last permitted \(x\).
+
+If the two endpoint values of one lift, after multiplication by \(Q\), have the same floor, the entire progression has the same corresponding \(w\)-digit block. If they differ, split at the intervening integer crossings. This is exact; all the computations can use integer arithmetic.
+
+Now reject a whole progression segment if either block:
+
+* repeats a digit internally;
+* contains a digit of the already certified low mask;
+* intersects the other block.
+
+There is no need here to prescribe either block in advance or to enumerate the values of \(x\) attaining it.
+
+The cost, in big-integer arithmetic operations, is
+
+\[
+O\left(d^2\left(1+Q(D_2+D_3)\right)\right)
+\]
+
+to construct the segments, apart from mask extraction and bookkeeping. Indeed, an affine lift of variation \(D\) crosses at most \(QD+1\) relevant boundaries.
+
+The number of represented integers is approximately \(V-U\), not \(d^2\).
+
+If
+
+\[
+d^2\ll V-U,\qquad
+b^w \frac{(|\delta|+\delta^2)(V-U)}M\ll 1,
+\]
+
+these are long progressions with two certified middle blocks.
+
+---
+
+## 2. Why I think this is not just H again
+
+There is an important distinction between the algebraic identity and the algorithmic conclusion in H.
+
+The identity in H is correct and indeed contains the first two equations of Lemma 1. But I don't think the fact that unit multiplication permutes residue classes modulo every \(b^i\) implies that every useful batch operation is equivalent to reading the low tree further.
+
+A unit multiplication preserves the **low-digit filtration**. It does not preserve intervals of *most significant digits of a residue*.
+
+In particular, in the situation of Lemma 1, a set of the form
+
+\[
+\mathcal A=
+\left\{
+M(r+d^2j)+y:\ J_0\le j<J_1
+\right\}
+\]
+
+can have constant digits at positions \(2s-w,\ldots,2s-1\), with varying digits at positions \(s,\ldots,2s-w-1\).
+
+If \(\gcd(d,b)=1\), advancing \(j\) permutes the low base-\(b\) digits of \(x\), rather than freezing them. Thus the constant middle block is not a consequence of having fixed those intervening low digits.
+
+And if \(J_1-J_0\) is large, the progression is not contained in a correspondingly precise high prefix either.
+
+The other distinction from H is that no lattice enumeration of the individual \(x\)'s satisfying an interval condition is needed. The output of this operation is an entire **rejected progression**, represented by a constant number of integers.
+
+This attempts to step around obstruction **(1)** in your section 4, not to solve the general sparse bilinear join of obstruction (3).
+
+There is also a second identity, below, for which the affine part of H is not even the relevant algebra.
+
+---
+
+## 3. A theorem on the fraction of progressions that can be excluded
+
+There is a reason to think the simultaneous version is better than two unrelated rare single-digit coincidences. The rational phases form a two-dimensional grid.
+
+This gives a deterministic exclusion bound.
+
+### Second lemma: the rational phases are a grid
+
+Assume
+
+\[
+\gcd(d,6M)=1,\qquad \gcd(c,d)=1.
+\]
+
+Then \(\gcd(a,d)=1\) as well.
+
+Suppress the slowly varying terms in Lemma 1 and define
+
+\[
+\begin{aligned}
+A_r&=\frac{y^2}{M^2}+\frac{2ar}{d}\pmod 1,\\
+B_r&=\frac{y^3}{M^2}+
+ \frac{3a(aM+2c)r}{d^2}\pmod 1.
+\end{aligned}
+\]
+
+**Lemma 2.** As \(r\) runs modulo \(d^2\), the \(A_r\)'s consist of an equally spaced grid of \(d\) points, each occurring \(d\) times. Conditional on any one of those \(A_r\)'s, the corresponding \(B_r\)'s are an equally spaced grid of \(d\) points, with a translation that can depend on the first coordinate.
+
+**Proof.** The first assertion follows because \(2a\) is a unit modulo \(d\). Fixing the first coordinate fixes \(r\bmod d\). Write \(r=r_0+dj\). The increment in the second coordinate as \(j\) increases by one is
+
+\[
+\frac{3a(aM+2c)}{d}
+\equiv \frac{3ac}{d}\pmod 1,
+\]
+
+which is a generator of the grid, by the coprimality hypotheses. \(\square\)
+
+This is useful because it bounds the number of phases that can possibly attain a pair of allowed blocks, without asserting any randomness of digits.
+
+### Consequence for distinctness
+
+Suppose the \(2s\) low digits of the square and cube are distinct. Let
+
+\[
+m=2s,\qquad Q=b^w.
+\]
+
+The number of ordered pairs of \(w\)-digit blocks that can legally augment this mask is exactly
+
+\[
+A=\frac{(b-m)!}{(b-m-2w)!},
+\]
+
+when \(m+2w\le b\).
+
+A given \(w\)-digit block is an interval of length \(1/Q\) on the circle. For a phase to attain it anywhere along its progression, the rational component of its lift must belong to an enlarged interval of length at most
+
+\[
+\frac1Q+D_i.
+\]
+
+By Lemma 2, a given legal pair of blocks can therefore be attained by no more than
+
+\[
+\left(d\left(\frac1Q+D_2\right)+1\right)
+\left(d\left(\frac1Q+D_3\right)+1\right)
+\]
+
+phases.
+
+A union bound over the legal block pairs yields the following deterministic bound on the fraction of phases not excluded:
+
+\[
+\boxed{
+\frac{\#\text{potentially surviving phases}}{d^2}
+\le
+\frac{P(2s+2w)}{P(2s)}
+\left(1+QD_2+\frac Qd\right)
+\left(1+QD_3+\frac Qd\right).
+}
+\]
+
+Here one can translate the two rational grids by their respective starting lift values to obtain the stated \(D_i\)'s; only their variation matters.
+
+The main factor is exactly the conditional distinctness probability that one might otherwise have introduced as a heuristic. In this setting it is an upper bound, up to explicit grid and drift errors.
+
+For the fraction of integers rather than phases, multiply the bound by at most
+
+\[
+\frac{d^2\lceil (V-U)/d^2\rceil}{V-U}.
+\]
+
+That multiplier is negligible for long progressions.
+
+**This is the first result I would try to exploit:** there is an explicit family where a large set of genuinely internal digits can be tested in compressed form, and where the rejection rate of the compressed test admits a proof.
+
+### An asymptotic regime where both savings are large
+
+For concreteness, take
+
+\[
+b=15k+7,\qquad L=3k+2,
+\]
+
+and restrict to the interval
+
+\[
+b^{3k+1}\le n<2b^{3k+1}.
+\]
+
+For sufficiently large \(b\), it is contained in \(I_b\): the square has \(6k+3\) digits and the cube \(9k+4\).
+
+Set
+
+\[
+M=b^{2k+1},\qquad H=b^k,\qquad H\le x<2H.
+\]
+
+Choose \(d\) coprime to \(6b\), \(c=1\), and take \(y\) to be the inverse of \(d\) modulo \(M\). Then \(\delta=1/d\). More generally, the following bounds only need \(|\delta|\le1\).
+
+Take
+
+\[
+w=\lfloor k/4\rfloor,\qquad
+b^{w+1}\le d\le 2b^{w+1}.
+\]
+
+The two drift errors satisfy
+
+\[
+QD_i=O\left(b^w\frac HM\right)=o(1),
+\]
+
+and \(Q/d\le1/b\).
+
+Consequently:
+
+| Quantity | Bound |
+|---|---:|
+| Integers represented by this one \(y\) | \(H=b^k\) |
+| Arithmetic phases to examine | \(O(b^{2w+2})\) |
+| Compression factor | \(\Omega(b^{k-2w-2})\) |
+| Fraction of phases potentially surviving | \(\displaystyle \le (1+o(1))\frac{P(2s+2w)}{P(2s)}\) |
+
+Provided the low mask has passed, the last quantity is \(\exp(-\Omega(b))\).
+
+There is an actual power-of-\(b\) saving in the cost of the compressed exclusion, not just a constant-factor improvement in checking one integer.
+
+However, there are two qualifications, and they matter a great deal:
+
+1. This theorem is for an arithmetic family with a particular low residue, not for a typical low residue.
+2. The theorem compares the cost with visiting the family's **integers**. To establish a saving over visiting its **two-end survivors**, one needs to compare the phase count against the actual \(Z\)-count in this family.
+
+The latter comparison is not automatic. I discuss it in section 6 below.
+
+---
+
+## 4. A genuinely quadratic certificate one block farther into the cube
+
+The other promising identity comes from looking at position \(3s-1\) of the cube, rather than \(2s-1\).
+
+Put
+
+\[
+u=x+\frac ad.
+\]
+
+Then
+
+\[
+\frac{n^3}{M^3}
+=u^3+\frac{3\delta u^2}{M}
++\frac{3\delta^2u}{M^2}
++\frac{\delta^3}{M^3}.
+\]
+
+The rational cubic part is periodic modulo one in \(x\).
+
+### Third lemma: quadratic drift after rational aliasing
+
+**Lemma 3.** On each phase \(x=r+d^2j\), the fractional part of \(n^3/M^3\) is the fractional part of the quadratic lift
+
+\[
+F_r(x)=
+\left\{\left(r+\frac ad\right)^3\right\}
++\frac{3\delta}{M}\left(x+\frac ad\right)^2
++\frac{3\delta^2}{M^2}\left(x+\frac ad\right)
++\frac{\delta^3}{M^3}.
+\]
+
+Indeed,
+
+\[
+\left(u+d^2\right)^3-u^3
+=3d^2u^2+3d^4u+d^6
+\]
+
+is an integer for \(u=x+a/d\).
+
+For \(c>0\) and positive \(u\), \(F_r\) is strictly increasing.
+
+The key is that this is a **quadratic**, not affine, drift, and one does not have to enumerate the columns of a modular quadratic graph to use it. The large, rapidly oscillating part of the polynomial has been removed exactly on the arithmetic progression.
+
+For a block of \(w'\) digits at positions
+
+\[
+3s-w',\ldots,3s-1,
+\]
+
+the segmentation algorithm is again to cut the progression where
+
+\[
+b^{w'}F_r(x)
+\]
+
+crosses an integer. This takes one quadratic root calculation (or an exact monotone integer search) per boundary, not one per \(x\).
+
+Its total segment count is
+
+\[
+O\left(
+d^2\left[
+1+b^{w'}\left(
+\frac{|\delta|V(V-U)}{M}
++
+\frac{\delta^2(V-U)}{M^2}
+\right)
+\right]
+\right)
+\]
+
+for \(0\le U<V\), with harmless endpoint adjustments if \(a/d\) is not in \([0,1)\).
+
+For the particular family \(M=bH^2\), \(H\le x<2H\), the variation of \(F_r\) is only
+
+\[
+\frac{9|\delta|}{b}+o(1/b).
+\]
+
+Thus even for \(w'=1\), each phase has only a bounded number of different digits at position \(3s-1\). For small \(\delta\), many phases will have just one.
+
+### Why this matters relative to K
+
+The obstruction in K concerns a modular quadratic with a rapidly changing quadratic phase. Here the original polynomial has a rapidly changing quadratic phase, but its rational part has a common period that is known from the low residue.
+
+In effect the calculation replaces the original modular quadratic by an ordinary slowly moving quadratic on each of a small number of progressions.
+
+It does not solve the arbitrary quadratic counting problem. It gives an explicit structured subclass where the obstacle to hull stepping disappears for an algebraic reason.
+
+The digit at \(3s-1\) is particularly interesting because it can lie beyond the low end even when that end is read to full depth, and below what a high prefix readily sees.
+
+---
+
+## 5. A concrete base-22 experiment
+
+Here is a case small enough that the predictions can be checked by hand, although I would recommend checking against your independent implementation.
+
+Take
+
+\[
+b=22,\qquad L=5,\qquad s=3,\qquad
+M=22^3=10648.
+\]
+
+Choose
+
+\[
+d=3,\quad a=2,\quad c=1,\quad
+y=7099.
+\]
+
+Indeed,
+
+\[
+3\cdot7099=2\cdot10648+1.
+\]
+
+The candidates in this residue class are exactly
+
+\[
+n=10648x+7099,\qquad 22\le x\le60.
+\]
+
+There are 39 of them.
+
+Their low three digits of the square and cube, in most-significant-first order within the blocks, are
+
+\[
+n^2\bmod22^3=[19,12,5]_{22},
+\]
+
+\[
+n^3\bmod22^3=[6,11,9]_{22}.
+\]
+
+Thus the common low mask is
+
+\[
+C_0=\{5,6,9,11,12,19\},
+\]
+
+and all 39 candidates pass that low test.
+
+In this example one can use just three phases \(x\bmod3\), rather than the general upper bound of nine phases. The factors of \(3\) in the cubic expansion give the shorter period.
+
+### Prediction A: the square at position 5
+
+Let
+
+\[
+u=x+\frac23.
+\]
+
+Then
+
+\[
+\frac{n^2}{M^2}
+=u^2+\frac{2u}{3M}+\frac1{9M^2}.
+\]
+
+The digit at position 5 is the first fractional base-22 digit of this expression.
+
+The rational phase \(u^2\bmod1\) is
+
+\[
+\begin{cases}
+4/9 & x\equiv0\pmod3,\\
+7/9 & x\equiv1\pmod3,\\
+1/9 & x\equiv2\pmod3.
+\end{cases}
+\]
+
+The drift is too small to cross a digit boundary on any of these three phases.
+
+I predict the exact table:
+
+| \(x\bmod3\) | Digit 5 of \(n^2\) | Number of candidates |
+|---:|---:|---:|
+| 0 | 9 | 13 |
+| 1 | 17 | 13 |
+| 2 | 2 | 13 |
+
+So **one arithmetic phase certificate rejects 13 integers**, because digit 9 already occurs among their common low cube digits.
+
+Notice that no restriction on an additional base-22 digit of \(n\) was necessary to state this certificate.
+
+### Prediction B: the cube at position 8
+
+Now use the genuinely quadratic identity:
+
+\[
+\frac{n^3}{M^3}
+=u^3+\frac{u^2}{M}
++\frac{u}{3M^2}
++\frac1{27M^3}.
+\]
+
+The rational phases \(u^3\bmod1\) are \(8/27,17/27,26/27\), respectively.
+
+The digit at position 8 is therefore
+
+\[
+\left\lfloor
+22\left(\frac{8}{27}+\frac{x\bmod3}{3}\right)
++\frac{u^2}{484}
++\frac{u}{3\cdot22^5}
++\frac{1}{27\cdot22^8}
+\right\rfloor\bmod22.
+\]
+
+I predict that this digit belongs to the common low mask \(C_0\) for exactly these nine values:
+
+\[
+\boxed{
+36,\ 39,\ 48,\ 51,\ 52,\ 53,\ 54,\ 56,\ 59.
+}
+\]
+
+In particular the entire consecutive run \(51\le x\le54\) is excluded using this digit, even though it straddles all three rational phases.
+
+The three phase-specific rejection sets should be
+
+| Phase | Rejected \(x\)'s |
+|---|---|
+| \(0\bmod3\) | \(36,39,48,51,54\) |
+| \(1\bmod3\) | \(52\) |
+| \(2\bmod3\) | \(53,56,59\) |
+
+### Prediction C: comparing two internal digits with one another
+
+Use both digit 5 of \(n^2\) and digit 8 of \(n^3\), requiring the two digits to be distinct from each other as well as from \(C_0\).
+
+The inter-block comparison should additionally reject
+
+\[
+40,\ 43,\ 38,\ 41.
+\]
+
+For \(40,43\) the two digits should both be 17. For \(38,41\) they should both be 2.
+
+My prediction for the total number rejected by these two extra digit tests, counting their union, is
+
+\[
+\boxed{21\text{ out of }39.}
+\]
+
+This includes the 13 rejections of Prediction A.
+
+### Prediction D: a comparison with an ordinary join
+
+Now take the ordinary low depth \(s=3\), high depth \(t=2\), zero overlap. For this residue \(y\), the high prefix is \(x\).
+
+Define the high certificate conservatively by taking the common leading digits of the powers on
+
+\[
+[Mx,M(x+1)).
+\]
+
+Of the nine candidates in Prediction B, I predict that the following five pass the ordinary two-end disjointness test:
+
+\[
+\boxed{36,\ 39,\ 48,\ 53,\ 59.}
+\]
+
+That is, those five are examples where the quadratic certificate supplies information absent from that ordinary two-end certificate.
+
+This is a comparison at a particular shallow join, **not** a prediction about your optimized production \(Z\).
+
+### Minimal independent verification
+
+```python
+b = 22
+M = b**3
+y = 7099
+X = range(22, 61)
+
+def digit(z, j):
+    return (z // b**j) % b
+
+def digits(z):
+    out = []
+    while z:
+        out.append(z % b)
+        z //= b
+    return out[::-1]
+
+def common_prefix(a, c):
+    A, C = digits(a), digits(c)
+    if len(A) != len(C):
+        return []
+    out = []
+    for p, q in zip(A, C):
+        if p != q:
+            break
+        out.append(p)
+    return out
+
+def high_cert(x):
+    lo, hi = M*x, M*(x+1)-1
+    return (common_prefix(lo**2, hi**2) +
+            common_prefix(lo**3, hi**3))
+
+C0 = [digit(y**r, j)
+      for r in (2, 3) for j in range(3)]
+
+assert len(set(C0)) == 6
+
+A = []
+B = []
+C = []
+D = []
+table = {r: set() for r in range(3)}
+
+for x in X:
+    n = M*x + y
+    assert len(digits(n**2)) + len(digits(n**3)) == b
+
+    q = digit(n**2, 5)
+    z = digit(n**3, 8)
+
+    table[x % 3].add(q)
+
+    if q in C0:
+        A.append(x)
+
+    if z in C0:
+        B.append(x)
+
+    if len(set(C0 + [q, z])) < 8:
+        C.append(x)
+
+    h = high_cert(x)
+    if z in C0 and len(set(C0 + h)) == len(C0) + len(h):
+        D.append(x)
+
+print(table)
+print(A)
+print(B)
+print(C)
+print(D)
+```
+
+These are calculations from the identities, not results from a run of the code. A discrepancy in A–C would indicate an arithmetic or indexing error in my application of the lemmas. A discrepancy in D could additionally indicate a difference in high-certificate conventions.
+
+---
+
+## 6. The experiment that determines whether this is worth pursuing
+
+The example demonstrates a certificate, but not an algorithmic speedup at the bases of interest. I would next measure something rather specific, rather than immediately integrating this into the full search.
+
+### 6.1 Enumerate resonant low residues directly
+
+For a fixed \(s\), enumerate coprime \(d,c\) in chosen ranges with \(\gcd(d,b)=1\). Generate
+
+\[
+y=c\,d^{-1}\pmod {b^s},
+\qquad 0\le y<b^s.
+\]
+
+Keep only the \(y\)'s whose \(2s\)-digit low masks are distinct.
+
+This directly constructs the exceptional low residues. It does not require scanning all \(b^s\) residues for good rational approximants.
+
+For each surviving \(y\), find the valid range of \(x\) from \(I_b\). Compute, for several choices of \(w,w'\):
+
+* the number \(R_y\) of integers represented;
+* the number \(J_y\) of progression segments needed to certify the blocks in Lemmas 1 and 3;
+* the number \(E_y\) of integers rejected by these certificates;
+* the number \(Z_y\) of ordinary production-join survivors in the family;
+* the number \(F_y\) of those \(Z_y\) rejected by the new certificates.
+
+Importantly, count segments by exact integer crossings, not just by the coarse upper bound \(d^2\). There are often shorter phase periods, and phases with no relevant candidates should be omitted.
+
+For the cost of a possible prefilter, the interesting ratio is
+
+\[
+\boxed{\mathcal R_y=\frac{F_y}{J_y}.}
+\]
+
+If the denominator is larger than the numerator, the certificate is academically interesting but not a useful replacement for checking the join's survivors.
+
+There is also an implementation issue: to exploit the ratio, one needs to avoid generating the rejected join pairs in the first place. An arithmetic-progression exclusion applied after producing all the pairs does not save that generation cost.
+
+### 6.2 My quantitative prediction, and my main uncertainty
+
+The deterministic compression for the affine blocks is governed by
+
+\[
+\frac{R_y}{J_y}
+\asymp
+\frac{V-U}{
+d^2\left(
+1+b^w(|\delta|+\delta^2)(V-U)/M
+\right)
+}.
+\]
+
+For the quadratic block it is governed by approximately
+
+\[
+\frac{V-U}{
+d^2\left(
+1+b^{w'}|\delta|V(V-U)/M
+\right)
+}.
+\]
+
+Very small \(d\) gives excellent compression. But it also makes the low powers \(y^2,y^3\bmod M\) exhibit short rational digit patterns. Those patterns are quite capable of failing the low distinctness test before the resonance becomes useful.
+
+This is the most serious issue I see.
+
+There is an exact explanation for why the selection bias is potentially severe:
+
+\[
+y^2\equiv c^2d^{-2}\pmod M,\qquad
+y^3\equiv c^3d^{-3}\pmod M.
+\]
+
+The low digits are the base-\(b\), \(b\)-adic expansions of two small rationals. Their eventual periods are bounded in terms of the multiplicative orders of \(b\) modulo \(d^2\) and \(d^3\), respectively. If either period is too short, the corresponding resonant residue is useless.
+
+**My negative prediction is that this correlation, rather than failure of the middle-block certificate itself, will be the first practical wall.** I would test for a sharp lower cutoff in the denominators of low-surviving resonances.
+
+A particularly useful statistic is the following. For every distinct-low \(y\), define
+
+\[
+\lambda_s(y)=
+\min_{\substack{d\ge1\\(d,b)=1}}
+\left[
+d^2
+\left(
+1+
+b^w
+\left(
+\frac{|c_d|}{d}+\frac{c_d^2}{d^2}
+\right)
+\frac{V-U}{M}
+\right)
+\right],
+\]
+
+where \(c_d\) is the least absolute residue of \(dy\bmod M\).
+
+This is a cheap surrogate for the best phase-segmentation cost. Compare its lower tail on:
+
+1. all residues \(y\);
+2. residues passing the low tree;
+3. residues occurring in at least one production-join survivor.
+
+I would expect a substantial depletion between (1) and (2) for small denominators. Whether there is a further depletion between (2) and (3) is, to me, completely open.
+
+If the lower tail is absent in (3), or if \(F_y/J_y\) is uniformly small even on the best resonances, that would be a strong practical refutation of this route.
+
+---
+
+## 7. What this does and does not establish
+
+I would classify the result as follows.
+
+| Claim | Status |
+|---|---|
+| There exist non-end arithmetic progressions with certified interior blocks of both powers. | Proved by Lemma 1. |
+| The phases of the simultaneous certificate have a controlled two-dimensional distribution. | Proved by Lemma 2. |
+| One can deterministically exclude an exponentially large fraction of the phases in a suitable scaling regime. | Proved, conditional on a distinct low mask existing in that family. |
+| A genuinely quadratic interior cube block can be certified by a compressed progression decomposition. | Proved by Lemma 3. |
+| These certificates can reject candidates surviving an ordinary two-end join. | Concrete base-22 prediction above. |
+| They beat the optimized two-end survivor count on a substantial family at bases 60–200. | **Unknown.** |
+| They give a sub-\(Z\) algorithm for the whole problem. | **Not established.** |
+
+The key limitation is coverage. For example, with \(c=1\), at most \(D\) distinct low residues arise from denominators \(d\le D\). Even allowing \(|c|\le d\) gives only \(O(D^2)\) residues. In the regime where the arithmetic phases are very cheap, that is a sparse subset of the \(b^s\) possible residues.
+
+So I would not pursue this first as a global search algorithm. I would pursue it as a **counterexample to the stronger locality intuition that non-end certificates cannot simultaneously be long, exactly enumerable, and sensitive to internal digits of both powers**.
+
+The decisive next experiment is not whether these arithmetic progressions exist—they do—but whether the low-distinctness condition and the optimized join leave enough of the highly compressible ones alive to make their exclusion cheaper than visiting their two-end survivors.
