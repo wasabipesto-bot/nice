@@ -1,0 +1,49 @@
+[A] PASS  F(0)=1/2, 4F(1-1/b) <= 1+2/b (b = 3..399 and 10^3..10^8), F(2-a) <= pi^2 a^3/24 for a = 1/b, 2/b (b = 3..399, 1000)   (t=0.0s)
+[B] PASS  Poisson identity (2), 300 random (b, M, phi, y): max error 2.78e-10   (t=0.0s)
+    b=509 x=506 K E=70 T=32 G=4 M=127: full=-0.0059 res=-0.0052 rhs=11.027 max|U|nonres/rho=0.826 mass/(b/n2)=1.000
+    b=1102 x=72 J E=159 T=77 G=3 M=367: full=-0.0127 res=-0.0116 rhs=6.906 max|U|nonres/rho=0.838 mass/(b/n2)=0.987
+    b=532 x=42 K E=62 T=28 G=9 M=59: full=-0.0016 res=-0.0016 rhs=10.287 max|U|nonres/rho=0.943 mass/(b/n2)=0.979
+    b=696 x=380 K E=75 T=35 G=5 M=139: full=-0.0534 res=-0.0065 rhs=12.857 max|U|nonres/rho=0.873 mass/(b/n2)=0.982
+    b=555 x=164 J E=62 T=28 G=2 M=277: full=-0.0308 res=-0.0319 rhs=23.267 max|U|nonres/rho=0.475 mass/(b/n2)=0.960
+    b=510 x=267 K E=59 T=27 G=1 M=509: full=-0.0517 res=0.5004 rhs=30.022 max|U|nonres/rho=0.606 mass/(b/n2)=0.885
+    b=602 x=494 J E=65 T=30 G=1 M=601: full=-0.0147 res=0.5001 rhs=32.387 max|U|nonres/rho=0.702 mass/(b/n2)=0.898
+    b=542 x=211 K E=61 T=28 G=1 M=541: full=-0.0386 res=0.5753 rhs=31.744 max|U|nonres/rho=0.500 mass/(b/n2)=0.972
+    b=814 x=237 K E=108 T=51 G=3 M=271: full=-0.0083 res=-0.0084 rhs=9.944 max|U|nonres/rho=0.845 mass/(b/n2)=0.981
+    b=1144 x=609 K E=121 T=58 G=9 M=127: full=-0.0015 res=-0.0018 rhs=7.568 max|U|nonres/rho=0.954 mass/(b/n2)=0.989
+[C1] PASS  minorant average <= 0 on 10 real ends (digit forms [X5.1], windows, median split asserted)   (t=2.1s)
+[C2] PASS  |U(h)| <= sqrt(m/d)/T for every h not in MZ, 1 <= h <= 2m-1   (t=2.1s)
+[C3] PASS  mass  sum F|V| <= b/n2   (t=2.1s)
+[C4] PASS  Theorem 1 (i): resonant sum <= rho(b/n2 - 1/2) + pi^2/(12 b^3)   [= C6]   (t=2.1s)
+[C5] PASS  Theorem 1, physical form = (M/b) x Fourier form: max error 2.95e-08   (t=2.1s)
+[C7] PASS  section 5: inner sum = Phi_g(Omega_k + lambda_p - rho_0) up to 2.2/m (cases with G = g)   (t=2.1s)
+[D] PASS  prime m: resonant terms = 1/2 - 2F cos + 2F cos (max error 2.2e-16); |U(m)| = D_T(X/m); |V(m)| = |P1||Q1|; (P1) holds   (t=2.1s)
+    int_{-1/2}^{1/2} f = 0.53030
+    g=2: int_0^1 Phi = 0.52975, int_1^2 Phi = -0.02975, unit arc overlapping the bump by w has integral <= 0 for w <= 0.168
+    g=3: int_0^1 Phi = 0.53021, int_1^2 Phi = -0.01510, unit arc overlapping the bump by w has integral <= 0 for w <= 0.142
+    g=4: int_0^1 Phi = 0.53027, int_1^2 Phi = -0.01488, unit arc overlapping the bump by w has integral <= 0 for w <= 0.141
+    g=2: with a triangular drift of full width D the certificate value is <= 0 up to D0 = 0.810 (sharp law: 0)
+    g=3: with a triangular drift of full width D the certificate value is <= 0 up to D0 = 1.926 (sharp law: 1)
+    g=4: with a triangular drift of full width D the certificate value is <= 0 up to D0 = 2.944 (sharp law: 2)
+[C8] PASS  section 5 numbers: bump integral 0.5303, lobes, tolerated overlap 0.14-0.17 (as quoted)   (t=3.4s)
+[E] PASS  Lemma H: 853 samples x (32 directions x 3 sizes + random subsets); max ratio 1.000000000   (t=4.1s)
+[F] PASS  Lemma S: 3000 random (m, s, l, T, h): max ratio 0.9961   (t=4.3s)
+[G] PASS  Lemma D (a), (b), (c) on grids, T = 2..59, 100, 333, 1000, 34567   (t=4.3s)
+[H] PASS  Lemma Z: every prime m < 4000, every x, h in {1,2}: 4618 cases with |sigma|^3 + h^3 tau^2 < m, all x = t0 (t0 in [-3, -2, -1, 1, 2, 3])   (t=5.5s)
+[I] PASS  Lemma X: identities for b = 9..200000 and 2000 random b <= 10^12; exact J, K of x = 1, m-1 for 3960 bases in [41, 4000]   (t=7.2s)
+    B_P = 14287922: kappa = 0.582000, D_t(8/m) = 0.572790, Lambda* = 12.1326, nu = 0.582000
+[J1] PASS  kappa(m, T) increasing in T; kappa(m) increasing, D_t(8/m) and nu(Lambda*(m)) decreasing on the grid   (t=7.3s)
+[J2] PASS  B_P = 14,287,922: (C1)-(C3) hold at B_P, fail at B_P - 1, hold at 18999 grid points up to 2*10^10   (t=7.3s)
+    m = 6,880,923: kappa = 0.39766, D_t(11/m) = 0.32676, tau_max = 10
+[J3] PASS  Lemma G1: kappa > 1/4 and D_t(11/m) < kappa from 6,880,923 on (grid); tau_max <= 10 on [6,880,923, B_P]   (t=7.3s)
+    gap file: blocks contiguous to 14287921 (need 14287921); primes 458509 (independent sieve: 458509); digits 11917354; undecided 0; max cube positions examined 6762
+[K1] PASS  G2: every prime in [6,880,923, B_P) done, no digit undecided   (t=7.6s)
+[K2] PASS  G2 re-done with lib5.sieve_low / sieve_high on 1200 random primes of the range (30792 digits); root counts by Euler   (t=11.0s)
+[K3] PASS  cube roots of tau, 1 <= |tau| <= 12, for every prime of the range: all verified, counts = Euler; digits other than 1, m-1: 11917354 (gap file: 11917354)   (t=44.0s)
+[L1] PASS  enumeration (all digits): 2816 prime m with 3000 <= b <= 30001, digits with an end >= 3m/40: 0   (t=44.1s)
+[L2] PASS  random digits: 160000 digits of the primes [14287961, 14287963, 100000007, 9000011]: a collision inside both ends of length ceil(m/10) (max positions 10711)   (t=45.9s)
+[L3] PASS  Theorem P above B_P on the slow classes: 5840 digits with x^3 = tau, |tau| <= 12, of 230 primes in [B_P, 10^9]   (t=46.9s)
+    digits with an end >= 3m/40, b >= 3000: 4628; with g <= 2: 0; m/g prime, b >= 10000 and q >= g/2: 0
+    largest excess of end/m over min(1/g, (g-2q)/|tau|), m/g prime, b >= 10000: 0.0144 at (b, x, end, g, q, tau) = (12093, 4504, 930, 4, 1, -32)
+[M] PASS  SKETCH law (data): no g <= 2, no q >= g/2, excess <= 0.03 (kill criterion not met)   (t=46.9s)
+[R] PASS  Lemma R: 400 random (M, Q, s, c, T1, T2, T3): |N - main| <= sqrt(M) T1 T2 T3, max ratio 0.219; main > error in 9 cases   (t=46.9s)
+TOTAL PASS  (0 parts failed: [])  elapsed 46.9s

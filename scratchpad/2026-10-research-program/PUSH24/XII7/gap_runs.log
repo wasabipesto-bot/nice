@@ -1,0 +1,10 @@
+stopped before 9220923 elapsed 270.6
+Sun Dec 13 03:52:47 PM UTC 2026
+stopped before 11340923 elapsed 270.2
+Sun Dec 13 03:58:20 PM UTC 2026
+stopped before 13320923 elapsed 271.0
+Sun Dec 13 04:03:25 PM UTC 2026
+stopped before 14287922 elapsed 143.3
+Sun Dec 13 04:05:38 PM UTC 2026
+16:06 UTC: runs 3 and 4 overlapped for about 10 s (run 4 was started before run 3 had exited); blocks 13240923..13320922 were computed twice with identical lines. gap_raw_with_duplicates.out keeps the raw file; gap_6880923_14287922.out is the same with the 4 duplicate lines removed (awk '!seen[$0]++').
+16:12 UTC: gap.py and lib7.py now set sys.dont_write_bytecode and append (not insert) the XII5 path; the four runs above were made before that change (same code otherwise).
