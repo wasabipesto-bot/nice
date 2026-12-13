@@ -395,7 +395,7 @@ def main():
     if "niceness-conjectures" not in url:
         sys.exit(f"refusing to write into {OUT}: its origin is {url}")
     date = run(["date", "-u", "+%Y-%m-%d"]).strip()
-    with tempfile.TemporaryDirectory(prefix="nc-stage-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="nc-stage-", dir=os.path.expanduser("~/.cache/nc-stage")) as tmp:  # on disk: /tmp is RAM-backed and shared
         stage = Path(tmp)
         skipped = copy_tree(stage)
         chunks_archive(stage)
