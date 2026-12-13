@@ -104,3 +104,11 @@ measured certificate slack (max|U| ≥ 106·δ_T on real ends) says the truth is
    T, the arcsin step, B_T decreasing on [1, T)).
 3. **Lemma 2's window bookkeeping**: the forced-digit indices of K and the carry at low position 1 (Lemma 1(a)).
 4. Composite: Lemma 9's identity {h : r_h | D} = (m/(dD))ℤ and the residue count (c_g, N_k).
+
+## After the check (2026-12-13)
+
+`CHECK.md`: no ERROR, no GAP; two SLIPs at PROOF.md line 222, both relying on d ≤ 27 for general α. Repaired in
+`PROOF.md` (v1 kept as `PROOF-v1.md`): d ≤ D(α) = max_{g ≤ G(α)} g·Πp^⌊v_p(g)/2⌋ with G(α) = ⌊B₁/(αB₁ − 7)⌋ (D = 16, 27,
+27, 27, 64, 125 for the six tabled α); τ ≢ 0 (mod m) is now proved like τ′ ≠ 0 (from m > 8d², valid for every α), not
+from |τ| < m; Theorem C's range is stated as the six tabled α, with B₁ > 8D² and G² < B₁ checked (new test H4).
+`check.py` re-run, both parts exit 0.

@@ -397,6 +397,11 @@ if 'H' in PARTS:
             if P_ > g and all(P_ % q for q in range(2, isqrt(P_) + 1)) and P_ > 1:
                 ok = ok and gcd(x ** 3, m) == g
     check('H3 m/g prime > g  =>  d = g (every x, m < 3000)', ok)
+    ok = True; rows = []
+    for al in (1/8, 1/10, 3/40, 1/14, 1/20, 1/30):
+        B = B1(al); G = int(B / (al * B - 7)); D = max(dbound(gg) for gg in range(1, G + 1))
+        ok = ok and B > 8 * D * D and G * G < B and D <= G ** 1.5; rows.append((round(al, 4), G, D))
+    check('H4 G(alpha), D(alpha) = max d; B1 > 8 D^2 and G^2 < B1 for every tabled alpha', ok, str(rows))
 
 # ------------------------------------------------------------------------------------------------ I. prime m refinement
 if 'I' in PARTS:

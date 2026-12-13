@@ -105,6 +105,10 @@ since J(m − 3) = M − 2 and K(m − 3) = M + 3 (M = (b − 1)/9) at b = 9·2^
 was withdrawn by the model itself, since as stated it would also make the low end of 2m/3 ± 3 short, which the data
 show is long.
 
+[M] The roadmap's assumption that every end is at most m/8 (so that the partner of a long digit reaches 3m/40) is
+false at small m: ends reach 0.144·m at m = 1,101 (and K(m − 2) = m/8 + 6.5 at m = 1,016,284 and 7,940,204); the
+classification in `PUSH24/XII5/PROOF.md` (Corollary E) does without it (`PUSH24/XII5/NOTES.md`, `PUSH24/XII5/CHECK.md`).
+
 ## 3a. Conjecture 3: assessed, out of reach of these tools
 
 The statement (from the Lean form, which agrees with the prose): for large b = 2ᵏ with 4 ∤ k, at least

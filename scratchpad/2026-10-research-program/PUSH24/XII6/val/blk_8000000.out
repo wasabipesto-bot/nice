@@ -1,0 +1,31 @@
+S 8000000 L=1600000 C1=800000 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=90d846b4c75e5d81
+S 8000002 L=1600001 C1=800001 surv1=10,11 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=53a19d58a5dc01c3
+S 8000003 L=1600001 C1=800001 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=533729bf5e0b948e
+S 8000004 L=1600001 C1=800001 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=0d96978e57acd955
+S 8000005 L=1600001 C1=800001 surv1=3,7 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=13a1a3b6288d9088
+S 8000007 L=1600002 C1=800001 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=7e4e17e1950f6462
+S 8000008 L=1600002 C1=800001 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=ac855fe42dd33879
+S 8000009 L=1600002 C1=800001 surv1=4,4 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=92a6b296c7fb4fdc
+S 8000010 L=1600002 C1=800001 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=e04a439ac5dd245e
+S 8000012 L=1600003 C1=800002 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=7bebe173d3f352d4
+E 8000013 8000010 J 999999
+E 8000013 8000010 K 1000008
+S 8000013 L=1600003 C1=800002 surv1=2,2 cut2=599995,600004 surv2=2,3 maxJ=999999 maxK=1000008 pairs=0 words=0 cong=0 nice=0 bad=0 chk=6f833f75debf6959
+S 8000014 L=1600003 C1=800002 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=6beb96845a7b1eb2
+S 8000015 L=1600003 C1=800002 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=342c34e2240c22c7
+S 8000017 L=1600004 C1=800002 surv1=3,2 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=a047d5ecf5ca5fa5
+S 8000018 L=1600004 C1=800002 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=dd102fffa2c9ea76
+S 8000019 L=1600004 C1=800002 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=d31afd37fa3281eb
+S 8000020 L=1600004 C1=800002 surv1=10,13 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=5091e9f1f0a89a3b
+S 8000022 L=1600005 C1=800003 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=be0cf38de272e599
+S 8000023 L=1600005 C1=800003 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=04910e77021a6a7c
+S 8000024 L=1600005 C1=800003 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=82b346ca10add0cf
+E 8000025 1001002 J 921799
+E 8000025 8000022 J 1000001
+E 8000025 8000022 K 1000010
+P 8000025 8000022 1001002 1000010 921799
+S 8000025 L=1600005 C1=800003 surv1=3,4 cut2=599995,600004 surv2=5,7 maxJ=1000001 maxK=1000010 pairs=1 words=321805 cong=0 nice=0 bad=0 chk=6a417691266225f4
+S 8000027 L=1600006 C1=800003 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=dc8e2ebe229b7e40
+S 8000028 L=1600006 C1=800003 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=edaa6592524da0e3
+S 8000029 L=1600006 C1=800003 surv1=30,26 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=6a754463a520e6ae
+DONE 8000000 8000030

@@ -5,6 +5,65 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.7 Conjecture 12: a second, compiled program for the computation, validated, and the measured cost of the bridge (2026-12-13 14:07–14:45 UTC; ivory; `PUSH24/XII6/`)
+
+- **Program** (`bridge.c`, one file, `cc -O2`, libc only; `NOTES.md`, `SKETCH.md`): per base, pass 1 sieves every
+  digit at cut ⌈L/2⌉ on both ends, discarding a digit only on an exhibited collision (square–cube via the inverse of
+  the square progression, or square–square by its period); survivors get exact ends from the definitional
+  recurrences (`__int128`); pass 2 re-sieves the other side at L − (largest end) when needed (5–9 % of bases); every
+  end-passing pair, every word through the digit-sum congruence and an exact full-digit check of n², n³.
+  `merge_check.py` recomputes every checksum.
+- **Validation** (`val/`; every comparison byte for byte): closed-form digits vs definitional recurrences, 0
+  mismatches in 2.7·10⁷ values (bases to 2²⁵); sieve soundness, 0 false discards (every digit of every base 101–3,000
+  at four cuts, and sample bases to 199,999); `E` lines vs XII5's exhaustive enumeration, every base 101–30,001,
+  identical (34,811 lines); production run vs brute force (exact ends of every digit), every base 101–4,200 and 9
+  sample bases, identical; words vs C12's CAND lines: every base 101–100,000, **all 11,470 words identical, none
+  nice**; word check vs Python big integers, 298 random words, 0 mismatches. The two programs share only the
+  definitions of J, K and the congruence: **the range to 100,000 now rests on two independent implementations.**
+- **Timing** (development host, AMD EPYC-Rome 2.5 GHz, shared, one thread): per-base cost k·b with k = 2.82, 2.87,
+  3.03·10⁻⁷ s at 10⁵, 10⁶, 8·10⁶ (contiguous blocks): **exponent 1.017 per base**, constant work per digit (≈ 1/α
+  probes). **Estimate: about 31 core-hours for 10⁵…10⁶, about 2,100 for 10⁵…8·10⁶ (2,040 to B₁ = 7,940,196 from
+  10⁶), ±20 %, extrapolated from timed blocks**; an M4-class core is about 3× faster (earlier measurement, not
+  re-measured). Optimisations 2.1–2.6× over the first version (`bridge_v1.c`).
+- **Verdict.** A second, validated implementation of the C12 search; the bridge to 8·10⁶ is affordable. It proves
+  nothing above the bases it has run; for every base it is needed with C12.6 and the closing of every named class.
+
+## C12.6 Conjecture 12: Theorem C, an effective classification of long ends, written and checked once; conjecture 12 is not settled (2026-12-12 19:33 UTC – 2026-12-13 14:49 UTC; ivory; `PUSH24/XII5/`, `ADVISOR/2026-12-12-c12-round3.md`)
+
+- **Consultation** (`ADVISOR/2026-12-12-c12-round3.md`): an outside model, two turns, $1.55: an inverse lemma
+  (median split, minorant sinc²(2z)/(1 − 4z²), Gauss expansion) with threshold ≈ 7.95·10⁶ at α = 3/40; its parts
+  tested (`ADVISOR/2026-12-12-c12-round3-tests/`); its worked composite example wrong as stated (cutoff 225 fails,
+  500 holds). Its conclusion: no version of the method reaches 10⁶ without a saving against √m/T for prime m.
+- **Theorem C** (`PUSH24/XII5/PROOF.md`, written; `check.py` exit 0): for α ∈ {1/8, 1/10, 3/40, 1/14, 1/20, 1/30}
+  and m ≥ B₁(α) (1,016,260; 2,496,644; **7,940,196**; 9,660,004; 40,450,084; 205,636,324), a digit with J or K ≥ αm
+  satisfies q·x³ ≡ τ (mod m), with r | m/d, r < R(α), q < 2e₀r (or 4e₀r), 0 < |τ| ≤ H(α)·e₀·r^{3/4} (doubled for
+  even r), d | τ, τ ≢ 0 (mod m); at 3/40 R = 11,174, H = 87.32. **Corollary P** (m/g prime): r = 1, q < 2g,
+  |τ| ≤ H·g; prime m: x³ ≡ τ, 0 < |τ| ≤ 87. **Corollary P′**: prime m ≥ 22,026,351: |τ| ≤ 13 (α = 3/40); prime
+  m ≥ 6,880,923: |τ| ≤ 10 (α = 1/10). **Corollary E**: for m ≥ 7,940,196 an end-passing pair has both digits in
+  𝒞(3/40), or one digit with an end ≥ m/8 in 𝒞(1/8); the longer end's digit is in 𝒞(1/10). **Composite m:** no
+  small uniform list (q < 1,206,684, |τ| ≤ 5.13·10⁶ at 3/40); Proposition D is a per-m divisor-cover sieve.
+  Changes against the consultation: low position 1 excluded (a carry when b | x²); H by arcsin (87.3, not 138);
+  B₁ with a monotonicity proof (+324 at 3/40); composite example corrected.
+- **Enumeration** (`enum_101_30001.out`, every digit with an end ≥ ⌈3m/40⌉, every base 101–30,001): 34,811 digits;
+  the strict r = 1 form fails last at m = 1,685; no prime m with such an end from 3,000 to 30,000; **ends above m/8
+  occur** (0.144m at m = 1,101, 0.131m at 3,678, 0.1257m at 10,072 for x = m − 2), so the roadmap's "every end is at
+  most m/8" is false at these sizes.
+- **Check** (`PUSH24/XII5/CHECK.md`, an independent Opus agent, 2026-12-13 14:07–14:47 UTC, code `check2/`): **no
+  ERROR, no GAP**; Theorem C, Corollaries P, P′, E signed as written for α ∈ {1/8, 1/10, 3/40, 1/14}; **two SLIPs**,
+  both for α < 1/14 (d ≤ 27 cited for every α; at 1/20 and 1/30 "τ ≢ 0 (mod m)" was not proved in the even-r case).
+  Repaired after the check in `PROOF.md` (v1 kept as `PROOF-v1.md`): d ≤ D(α), τ ≢ 0 from m > 8d², range stated as
+  the six tabled α with B₁ > 8D² and G² < B₁ checked (author's test H4; the repair not re-read by the checker).
+  Experiments: every constant reproduced (B₁, R, H for all six α; P′ thresholds); 1,835,377 digits vs the digit
+  formulas, 0 mismatches; enumeration m = 100…6,000 identical to the author's (30,806 rows); prime m have no end ≥
+  3m/40 above m = 1,423 (≈ 5,600× below B₁(3/40)); full bases m = 100,003, 1,016,263, 1,016,284, 7,940,197,
+  7,940,204, 7,940,223 and others: no counterexample (x = m − 2 has K = m/8 + 6.5 at 1,016,284 and 7,940,204). Not
+  checked: §7's composite example and survey, Proposition D numerically, §8's closure table, Theorem C for composite
+  m with r > 1 at α = 1/10, 1/8 (vacuous in every tested base), no base between 10⁵ and 10⁶ except 100,003, none above
+  8·10⁶.
+- **Verdict.** Above 7,940,196 the long ends are classified; the list is short for m/g prime and not for composite m.
+  The classes are named, not closed (only F–F, G3–G3 outside its core and G3–F outside m = 3·2^f are). Conjecture 12
+  is not settled; a complete proof is not in sight with the present lemmas.
+
 ## C12.5 Conjecture 12, round four: Theorem MixGF (mixed pairs G3–F) checked once, and a roadmap; conjecture 12 is not settled (2026-12-12 19:04–19:25 UTC; ivory; `PUSH24/XII2/PROOF4.md`, `ROADMAP4.md`)
 
 - **Theorem MixGF** (`PUSH24/XII2/PROOF4.md`, `check4.py` exit 0): with 12 | m and 9 ∤ m, a nice two-run word with one

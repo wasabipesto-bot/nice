@@ -64,6 +64,9 @@ COPY = [
     ("F5/ERRATA.md", "F5/ERRATA.md"),   # __pycache__ and files over 5 MB are skipped by copy_tree
     ("ADVISOR/2026-12-12-conj5min-tests", "ADVISOR/2026-12-12-conj5min-tests"),   # hist_b7_L7.txt, hist_b8_L7.txt: over 5 MB, skipped
     ("PUSH24/V", "PUSH24/V"),   # without scratch-v-snapshot and BRIEF-LEG.md: EXCLUDE_PREFIXES
+    ("PUSH24/XII5", "PUSH24/XII5"),   # __pycache__ skipped
+    ("PUSH24/XII6", "PUSH24/XII6"),   # binaries and files over 5 MB skipped; the 10^6 run: EXCLUDE_PREFIXES
+    ("ADVISOR/2026-12-12-c12-round3-tests", "ADVISOR/2026-12-12-c12-round3-tests"),
 ] + [(f"PUSH24/E/{n}", f"PUSH24/E/{n}") for n in [   # not scratch-e-snapshot/, not BRIEF-LEG.md
     "BLUEPRINT-E.md", "BLUEPRINT-E-NOTES.md", "blueprintE_check.py", "blueprintE_check_out.txt", "PROOF.md",
     "CHECK.md", "check.py", "check_out.txt", "SKETCH.md", "LOG.md", "probe.py", "probe_out.txt", "probe_occ.py",
@@ -85,6 +88,8 @@ COPY = [
     "2026-12-12-c12-round2.astra63-2.txt", "2026-12-12-c12-round2.astra63-3.txt",
     "2026-12-12-conj5min.md", "2026-12-12-conj5min.prompt.txt", "2026-12-12-conj5min.reply-2.txt",
     "2026-12-12-conj5min.astra63-1.txt", "2026-12-12-conj5min.astra63-2.txt",
+    "2026-12-12-c12-round3.md", "2026-12-12-c12-round3.prompt.txt", "2026-12-12-c12-round3.reply2.txt",
+    "2026-12-12-c12-round3.astra63-1.txt", "2026-12-12-c12-round3.astra63-2.txt",
     ".reply-1201-1.txt", ".reply-1201-2.txt", ".reply-1201-c7.txt", ".reply-1202-c6.txt", ".reply-1203-c10.txt",
     ".reply-1203-c10ref-astra.txt", ".reply-1206-c10jref-astra.txt", ".reply-1207-c10sref-astra.txt",
     ".reply-1208-c10s3ref-astra.txt", ".reply-1209-c10fref-astra.txt", ".reply-1210-c10dref-astra.txt",
@@ -95,7 +100,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -105,7 +110,10 @@ SKIP_DIRS = {"__pycache__", "target", ".lake", ".git", "chunks", "audit-checkout
 SKIP_SUFFIX = (".pyc", ".so", ".pid", ".o")
 SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
 # Paths (published form) never copied: work in progress inside a copied directory.
-EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md")
+EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
+                    # the run 100,001-1,000,000 in progress: not published until it is recorded
+                    "PUSH24/XII6/run1e6", "PUSH24/XII6/RUN-1E6.md", "PUSH24/XII6/pieces.txt",
+                    "PUSH24/XII6/piece.sh", "PUSH24/XII6/driver.sh", "PUSH24/XII6/pairs_classes.py")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",

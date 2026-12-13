@@ -1,4 +1,4 @@
-Sat Dec 12 10:01:11 PM UTC 2026
+Sun Dec 13 02:47:59 PM UTC 2026
 == A. minorant f = sinc^2(2z)/(1-4z^2), F = f^
 PASS A1 F(t) = (2-|t|+sin(pi|t|)/pi)/4 vs numerical transform  max err 3.31e-11
 PASS A2 F = (1/2)1_[-1,1] * ((1+cos pi t)/2)1_[-1,1]  max err 1.88e-14
@@ -42,6 +42,7 @@ PASS G4 every h with |U(h)| >= delta_T: A_T(r_h) >= delta_T and |tau'| <= e0 r^(
 PASS H1 B1 is the threshold (holds at B1 and on a grid above, fails at B1-1); R, u; T >= t
 PASS H2 d | g * prod p^floor(v_p(g)/2), every x, m < 1500
 PASS H3 m/g prime > g  =>  d = g (every x, m < 3000)
+PASS H4 G(alpha), D(alpha) = max d; B1 > 8 D^2 and G^2 < B1 for every tabled alpha  [(0.125, 8, 16), (0.1, 10, 27), (0.075, 13, 27), (0.0714, 14, 27), (0.05, 20, 64), (0.0333, 30, 125)]
 == I. prime m: |U(m)| >= 2(1/2 - eps - rho M)/(1+2/b) + rho, rho = sqrt(m)/t, M = 2b/t - 1/2
    alpha = 0.0750: for prime m >= 22026351 (2.77 B1), |U(m)| > 1/(T^2 sin^2(pi/2T)), so ||X/m|| < 1/(2T), |tau| < 13.33
 PASS I1 alpha=0.0750 threshold monotone on grid
@@ -63,7 +64,7 @@ PASS J1 advisor example (g=d=2, gamma = 0.00376): cutoff 500 holds with the 5003
 PASS J2 survey ran
 FAILS: []
 exit A-J: 0
-Sat Dec 12 10:02:29 PM UTC 2026
+Sun Dec 13 02:49:21 PM UTC 2026
 == K. enumeration (enum.py output): every digit with an end >= alpha m, alpha = 3/40, 1/10; class membership
 PASS K1 enumeration covers every base 101..30001  34811 long ends (>= ceil(3m/40)), 165308 sieve survivors
 PASS K2 sieve + exact = exact on every digit of 14 sample bases
@@ -86,4 +87,3 @@ PASS K3 every digit with b | x^2 (356729 digits): exact J agrees with the enumer
    alpha = 1/10: last m with a long digit outside the r = 1 list (height > H = 56.7): 900; among digits with m/g prime: 631
 FAILS: []
 exit K: 0
-Sat Dec 12 10:02:58 PM UTC 2026

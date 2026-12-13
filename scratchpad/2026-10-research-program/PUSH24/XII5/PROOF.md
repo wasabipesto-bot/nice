@@ -42,7 +42,9 @@ such that, with τ′ the residue of absolute value ≤ e₀m/2:
 - (r even) p·X + e₀m/2 ≡ τ′ (mod e₀m),
 
 with 0 < |τ′| ≤ H(α)·e₀·r^{3/4} and e₀ | τ′. Reduced mod m: **q·x³ ≡ τ (mod m)** with q = p, τ = τ′ (r odd) or
-q = 2p, τ = 2τ′ (r even); d | τ, τ ≠ 0. Moreover g ≤ m/(αm − 7) (so g ≤ 13 at α = 3/40) and d ≤ 27 (α ≥ 1/14).
+q = 2p, τ = 2τ′ (r even); d | τ, τ ≢ 0 (mod m). Moreover g ≤ G(α) and d ≤ D(α) (§5; G = 13, D = 27 at α = 3/40).
+**Range:** α ∈ {1/8, 1/10, 3/40, 1/14, 1/20, 1/30}, the tabled values; for another α the proof applies verbatim once
+B₁(α) > 8D(α)² and G(α)² < B₁(α) are checked (true for all six).
 
 **Corollary P (m/g prime).** If moreover m/g is prime, then r = 1: there are e₀ | g and 1 ≤ q < 2e₀ with gcd(q, e₀) = 1
 and 0 < |τ″| ≤ H(α) such that **q·(x³/e₀) ≡ τ″ (mod m)** (so q·x³ ≡ e₀τ″, q < 2g, |e₀τ″| ≤ H(α)·g). For m prime:
@@ -219,15 +221,21 @@ Take h from Lemma 6: |U(h)| ≥ δ_T.
   d | m give d | τ.
 - *τ′ ≠ 0.* If τ′ = 0 then e₀m | pX + ηe₀m. For r odd: m | p·(X/e₀), and gcd(X/e₀, m) | d, so (m/d) | p; r | m/d and
   gcd(p, r) = 1 give r = 1, then p < 2e₀ ≤ 2d and m/d ≤ p give m < 2d². For r even: e₀m | 2pX, so (m/d) | 2p, r | 2,
-  r = 2, p < 4e₀ ≤ 4d and m < 8d². Both contradict m ≥ B₁ > 8·27² ≥ 8d² (d ≤ 27 below). Also |τ| ≤ 2|τ′| < m, so
-  τ ≢ 0 (mod m).
+  r = 2, p < 4e₀ ≤ 4d and m < 8d². Both contradict m ≥ B₁(α) > 8D(α)² ≥ 8d² (D(α) below; the middle inequality is
+  checked for every tabled α in [H4]).
+- *τ ≢ 0 (mod m).* (Repaired after the check; v1 used |τ| ≤ 2|τ′| < m, which needs d small.) The same argument applies
+  to the reduced congruence: if qX ≡ 0 (mod m) with q = p (r odd), then (m/d) | p, so r = 1 and m < 2d²; with q = 2p
+  (r even), (m/d) | 2p, so r = 2 and m < 8d². Both are excluded by m > 8d², for every α.
 - *g and d.* g ≤ m/(αm − 7) (Lemma 2). For each prime p: v_p(d) = min(3v_p(x), v_p(m)) ≤ v_p(g) + ⌊v_p(g)/2⌋ (if
   2v_p(x) < v_p(m), v_p(g) = 2v_p(x) is even and v_p(d) ≤ 3v_p(x); otherwise v_p(d) = v_p(g) = v_p(m)). So
-  d | g·Π p^⌊v_p(g)/2⌋ ≤ 27 for g ≤ 14 (worst g = 9). [H2: every x, m < 1,500.] ∎
+  d | g·Π p^⌊v_p(g)/2⌋. Since m/(αm − 7) decreases in m, g ≤ G(α) := ⌊B₁/(αB₁ − 7)⌋ and
+  **d ≤ D(α) := max_{g ≤ G(α)} g·Π p^⌊v_p(g)/2⌋ ≤ G(α)^{3/2}**: (G, D) = (8, 16), (10, 27), (13, 27), (14, 27),
+  (20, 64), (30, 125) for α = 1/8, 1/10, 3/40, 1/14, 1/20, 1/30, and B₁(α) > 8D(α)² in each case.
+  [H2: every x, m < 1,500; H4: G, D, B₁ > 8D², G² < B₁.] ∎
 
 ## 6. m/g prime; prime m
 
-*Proof of Corollary P.* g ≤ 13 < m/g, so P′ := m/g is a prime not dividing g; P′ ∤ x (else P′ | gcd(x², m) = g), so
+*Proof of Corollary P.* g ≤ G(α) < m/g (G(α)² < B₁ ≤ m), so P′ := m/g is a prime not dividing g; P′ ∤ x (else P′ | gcd(x², m) = g), so
 d = g (g | d | m and P′ ∤ d) [H3]. Hence m/d = P′ and r ∈ {1, P′}; P′ ≥ m/13 > T, so r = P′ is excluded in §5 and
 r = 1: ℓ = e₀ | g, q = p < 2e₀ with gcd(p, e₀) = 1, and τ′ = e₀τ″ with |τ″| ≤ H. For m prime, g = d = e₀ = 1. ∎
 
