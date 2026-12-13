@@ -4,6 +4,13 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-13, 05:43 UTC: cycle 34: conjecture 5 is in Lean and Dan's page says so; the week's budget is spent; the relay restarts at the reset
+
+- **Since the last report (2026-12-12 05:46 UTC):** conjecture 5 proved by a construction (written proof, three AI referee reports, C5.3) and then in Lean against his statement (`Conj5.conj5_holds : Niceness.conj5`, b₀ = 4096, audited: C5.4, `F5/conj5/`); the conjecture 5 analytic package `knice` (C5.2); a central limit theorem for distinct digits (CLT.1); the local limit theorem in Lean from bases 2^28 / 2^166 / 2^848 (LOW.2, LOW.3); conjecture 12: Theorems M2, M3, MixGF and a roadmap (C12.3–C12.5), and a classification lemma written but unchecked (`PUSH24/XII5/`); a consistency pass over the public record (35 corrections).
+- **Dan's repository moved to `78c7ee9`** (two commits of 2026-12-12 21:12 and 23:42 UTC): seven of twelve marked settled; conjecture 5 "proved", `Conj5.conj5_holds` rebuilt by him against his unmodified files; conjecture 6 now "checked in Lean". His Lean files changed in one docstring only (`Basic.lean`), so the pinned commit `7eb2feab` still carries the same statements. Nothing was sent to him.
+- **Budget:** the relay stopped twice at the all-models budget (the second time after the user's "keep going" at 67/89 and a third reading 73/90); the tool now weighs Fable and Opus units separately. This morning's cold start of this thread alone cost about 1.5 points of the Fable meter (the cache had expired): keep cold starts rare while Fable is the tight meter.
+- **Next:** the reset is today 14:00 UTC; a reminder restarts the relay with `PLAN-2026-12-13.md` (first: an independent check of `PUSH24/XII5/PROOF.md`). The M4 count for conjecture 1 was at piece 329 of 720 at 05:18 UTC.
+
 ## 2026-12-12, 05:43 UTC: cycle 33: the relay's first night: three Lean packages audited, a shortcut round closed, partial theorems on conjectures 12 and 5; Dan's repository now credits the results
 
 - **How the program runs now** (the user, 2026-12-12, verbatim in `DECIDED.md`): a weekly cadence that runs until a token budget; two meters (all models: budget 75 %; Fable: ceiling 95 % this week, 80 % from the reset on Sunday 09:00 New York time); Fable subagents for design; formalise by default; no write-ups; an outside model (`openai/gpt-6.3-astra`) for stubborn problems. Standing instructions: `../2026-12-routine/ROUTINE.md`; the plan and its hour-by-hour log: `PUSH24/PLAN.md`.
