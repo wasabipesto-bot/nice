@@ -11,7 +11,8 @@ lo, hi = root_interval(k)
 E = L - 1 - e
 Hlo, Hhi = -(-lo // b ** E), (hi - 1) // b ** E
 inv2 = pow(2, -1, p)
-rep = (b ** E - 1) // p
+BE = b ** E
+rep = (BE - 1) // p
 bE3 = pow(b, E, p3); b2E3 = pow(b, 2 * E, p3)
 g = E - 10
 rng = random.Random(seed)
@@ -51,7 +52,7 @@ for H in Hs:
         # no drift: xi1 + g <= p for xi0=1 strings
         if (xi0 // p) % p + g > p or (a3 // p) % p + g > p: continue
         stats['pre'] += 1
-        n = H * b ** E + rep + t
+        n = H * BE + rep + t
         if lo <= n < hi:
             res.append((D(n, k), H, t))
 res.sort(reverse=True)
@@ -60,5 +61,5 @@ for r in res[:5]: print(f"  D={r[0]} ({r[0]/b:.4f}) H={r[1]} t={r[2]}")
 if res:
     import statistics
     print(f"  mean over survivors {statistics.mean(r[0] for r in res)/b:.4f}")
-    v, H, t = res[0]; n = H * b ** E + rep + t
+    v, H, t = res[0]; n = H * BE + rep + t
     assert in_Ib(n, k) and D_checked(n, k) == v; print('  best verified')
