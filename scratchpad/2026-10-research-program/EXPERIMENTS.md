@@ -5,6 +5,36 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.8 Conjecture 12: Theorem P, no nice two-run root in any base with b − 1 a prime ≥ 6,880,923, written with an exact computation and checked once; the primes 100,001 < b − 1 < 6,880,923 are not covered (2026-12-13 14:47–16:41 UTC; ivory; `PUSH24/XII7/`)
+
+- **Theorem P** (`PROOF.md`; `check.py` exit 0, 46 s): for prime m ≥ 6,880,923 every digit 1 ≤ x ≤ m − 1 has
+  J(x), K(x) < m/10, so base m + 1 has no nice two-run number (§3.7 handles the digits 0 and m). Analytic for
+  m ≥ B_P = 14,287,922: Theorem 1 (the XII5 certificate with the frequencies in Mℤ summed exactly by Poisson
+  summation, m = G·M), Corollary P1 (prime m: D_T(X/m)·|P₁||Q₁| ≥ κ(m, T)), Lemma H (half-sample bound), Lemmas S,
+  D, Z (x ≡ ±1), X (digits 1, m − 1: J ≤ 1, K = 7).
+- **Computation G2** (`gap.py`, `lib7.probe_fast`; `gap_6880923_14287922.out`): every prime 6,880,923 ≤ m <
+  14,287,922 (458,509) and every digit with x³ ≡ τ, 1 ≤ |τ| ≤ 12, x ∉ {1, m − 1} (11,917,354): a square–cube collision
+  exhibited inside both windows of length ⌈m/10⌉; none undecided; at most 6,762 cube positions for one digit.
+  Lemma G1 (= XII5's Corollary P′ at α = 1/10) leaves |τ| ≤ 10.
+- **Measured, not proved** (`SKETCH.md`, `check.out` M; exhaustive to b = 30,001): for m/g prime, long ends occur by
+  coset separation modulo g, the end stays below min(1/g, (g − 2q)/|τ|)·m + 0.0144·m for b ≥ 10⁴, and the
+  end-passing pairs (b ≥ 3,000) are 1,301 with g = 4, τ ∈ {±8, ±16, ±24, ±32}, 14 with (g; q; τ) = (3; 1; ±9), 3 with
+  (9; 2; ±27). The middle of the word (`mid.py`, NOTES §4): a plan with data, not proved. Lemma R proved, not applied.
+- **Check** (`CHECK.md`, an independent Opus agent, 16:26–16:41 UTC, code `check2/`): **no ERROR, no substantive
+  GAP**; Theorem 1, P1, H, S, V, D, Z, X, Theorem P (analytic and computational part) and §3.7 hold; B_P recomputed at
+  50 digits (identical; (C3) binds with margin 1.5·10⁻⁸, fails at B_P − 1); monotonicity on 19,197 grid points, 0
+  violations. Computation: exact; complete (own sieve: 458,509 primes; 371 contiguous blocks; 11,917,354 digits
+  confirmed by Euler's criterion for every block); independent re-implementation (own digit forms, Cantor–Zassenhaus
+  roots) line by line on nine whole blocks and on 2 × (2,000 + 100) primes, 108,882 digits, 0 undecided; XII6's
+  `bridge.c` at ten primes in and just above the range: no digit with an end ≥ 3m/40. Slips and remarks, none
+  affecting the result: Lemma G1 already holds from 5,507,972; B_P's margin is tiny; the probe's K ≥ 7 convention;
+  an unreached fallback in `gap.py`. Not checked: the XII5 inputs and [C12] (checked before), §5 and the g ≥ 2 data,
+  Lemma R numerically, cube roots of every prime by its own code.
+- **Verdict.** For b − 1 prime: conjecture 12 holds for b − 1 ≥ 6,880,923 (written proof, checked once, with an
+  exact computation) and for b ≤ 100,000 (C12); the primes 100,001 < b − 1 < 6,880,923 are not covered, so it is
+  not established for every base with b − 1 prime. For b − 1 = g·M (g ≥ 2) the classes are named, the sharp end law
+  is measured only; composite b − 1 without a large prime factor: nothing. Conjecture 12 is not settled.
+
 ## C12.7 Conjecture 12: a second, compiled program for the computation, validated, and the measured cost of the bridge (2026-12-13 14:07–14:45 UTC; ivory; `PUSH24/XII6/`)
 
 - **Program** (`bridge.c`, one file, `cc -O2`, libc only; `NOTES.md`, `SKETCH.md`): per base, pass 1 sieves every

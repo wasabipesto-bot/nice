@@ -109,6 +109,16 @@ show is long.
 false at small m: ends reach 0.144·m at m = 1,101 (and K(m − 2) = m/8 + 6.5 at m = 1,016,284 and 7,940,204); the
 classification in `PUSH24/XII5/PROOF.md` (Corollary E) does without it (`PUSH24/XII5/NOTES.md`, `PUSH24/XII5/CHECK.md`).
 
+On the way to Theorem P (`PUSH24/XII7/NOTES.md` §6) these failed [J]: counting by residue classes ("2L/M is not an
+integer unless 5 | G"), because equidistribution modulo M makes arcs of the digit circle, not residue classes,
+all-square or all-cube, so no integrality contradiction arises; the sharp end law from the certificate for g ≥ 2,
+because a minorant with non-negative transform has integral at most ½ and so tolerates a coset overlap of 0.14–0.17
+and a drift of g − 2 + 0.9 (it cannot exclude g = 2 with |τ| ≤ 10, nor bring G3 below 0.21·m); and a bound from the
+distinctness of the digits alone, which gives only |P₁| ≤ sinc(n₂/b) ≈ 1 − 10⁻³ and a threshold near 10¹². Also
+dropped: an exact cell indicator in Fourier space (coefficients decay like 1/h; thresholds above 10⁸), splits other
+than the median (under 6 % change), and a degree-4 majorant in Lemma H (the next step then binds at 1.40·10⁷ unless
+the digit m − 2 is treated by hand; the finite computation was cheaper).
+
 ## 3a. Conjecture 3: assessed, out of reach of these tools
 
 The statement (from the Lean form, which agrees with the prose): for large b = 2ᵏ with 4 ∤ k, at least

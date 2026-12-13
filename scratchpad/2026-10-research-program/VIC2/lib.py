@@ -46,12 +46,48 @@ def D_checked(n, k):
     return len(seen)
 
 
+def iroot(x, r):
+    """floor(x ** (1/r)) for integer x >= 0."""
+    if x < 2:
+        return x
+    y = 1 << (-(-x.bit_length() // r))  # >= true root
+    while True:
+        z = ((r - 1) * y + x // y ** (r - 1)) // r
+        if z >= y:
+            break
+        y = z
+    while y ** r > x:
+        y -= 1
+    while (y + 1) ** r <= x:
+        y += 1
+    return y
+
+
+def ceil_root(x, r):
+    y = iroot(x, r)
+    return y if y ** r == x else y + 1
+
+
 def root_interval(k):
-    """[lo, hi) of n with len(n^2)+len(n^3) = b, by bisection on the integer conditions."""
+    """[lo, hi) of the n with len(n^2) + len(n^3) = b (closed form via integer roots)."""
+    b = 1 << k
+    L = L_of(b)
+    lo, hi = None, None
+    for l2 in (2 * L - 1, 2 * L):
+        l3 = b - l2
+        a = max(ceil_root(b ** (l2 - 1), 2), ceil_root(b ** (l3 - 1), 3))
+        c = min(ceil_root(b ** l2, 2), ceil_root(b ** l3, 3))
+        if a < c:
+            lo = a if lo is None else min(lo, a)
+            hi = c if hi is None else max(hi, c)
+    return lo, hi
+
+
+def root_interval_bisect(k):
+    """Old bisection version (for checking at small k)."""
     b = 1 << k
     L = L_of(b)
     lo0, hi0 = b ** (L - 1), b ** L
-    # total length is nondecreasing in n; find first n with total >= b and first with total > b
     def first(pred):
         lo, hi = lo0, hi0
         while lo < hi:
@@ -62,9 +98,7 @@ def root_interval(k):
                 lo = m + 1
         return lo
     tot = lambda n: nlen(n * n, k) + nlen(n * n * n, k)
-    a = first(lambda n: tot(n) >= b)
-    c = first(lambda n: tot(n) > b)
-    return a, c
+    return first(lambda n: tot(n) >= b), first(lambda n: tot(n) > b)
 
 
 def windows(n, k):
