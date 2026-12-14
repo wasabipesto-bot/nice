@@ -1,0 +1,9 @@
+== stage full 2026-12-14T22:44:04Z; nice  10
+blocks.txt OK (sha256 398cef3f00943e04): 20400 blocks, T1 = blocks 0..5039 (5600000 bases), T2 = all (12000000 bases); base lists match CHECKSUMS
+blocks.py make exit 0 (11 s)
+blocks.py sums == CHECKSUMS (byte-identical file)
+398cef3f00943e04e4b4e51a38b989d0b788e9e7ebf9dd6cc4f6b3f27618f429  runfull/blocks.txt
+20400 runfull/blocks.txt
+8000000
+16000000
+== end of stage full 2026-12-14T22:44:25Z

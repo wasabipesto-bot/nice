@@ -14,6 +14,7 @@
 # After a pass that took at least one block the worker makes another pass (to pick up stale claims); it stops after
 # a pass that took none. Log: logs/JOB/worker.W.log.
 RUN=$1; BR=$2; TIERHI=$3; JOB=$4; W=$5
+PKGVER=2
 STALE_MIN=${STALE_MIN:-10}
 cd "$RUN" || exit 1
 log=logs/$JOB/worker.$W.log
@@ -23,7 +24,7 @@ release() {   # drop our own claim on block $id
   if [ -n "$id" ] && [ "$(cut -d' ' -f1,2 "claims/$id/owner" 2>/dev/null)" = "$JOB $W" ]; then rm -rf "claims/$id"; fi
 }
 trap '[ -n "$child" ] && kill "$child" 2>/dev/null; rm -f "$tmp" "$tmp.err"; release; echo "$(now) worker $W stopped by signal (block $id released)" >> "$log"; exit 143' TERM INT HUP
-echo "$(now) worker $W pid=$$ host=$(hostname) start tier_hi=$TIERHI" >> "$log"
+echo "$(now) worker $W pid=$$ host=$(hostname) start tier_hi=$TIERHI package version $PKGVER" >> "$log"
 pass=0
 while :; do
   pass=$((pass + 1)); took=0

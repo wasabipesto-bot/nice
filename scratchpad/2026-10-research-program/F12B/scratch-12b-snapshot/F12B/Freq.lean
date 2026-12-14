@@ -52,6 +52,62 @@ theorem force_relation {m : ℕ} (hm : 2 ≤ m) (X U α β : ℤ) (k₁ N : ℕ)
     (hpos : 0 < NB * N)
     (hforce : 48 * (LL m : ℝ) * (m + 1) * W ≤ A * ((NB : ℝ) * N)) :
     ∃ q τ : ℤ, 1 ≤ q ∧ q ≤ 4 * G * A ^ 5 ∧ τ ≠ 0 ∧ |τ| ≤ G * A ^ 3 ∧ (m : ℤ) ∣ q * X - τ := by
-  sorry
+  have hq : ∀ i < N, qLab (m + 1) X U α β (k₁ + i) < m + 1 :=
+    fun i _ => bdig_lt (by omega) (by norm_num) _
+  have hf := forcing (Nat.succ_pos m) NB N labB (fun i => qLab (m + 1) X U α β (k₁ + i)) hB hq hdisj
+  have hne : ((sres (m + 1)).erase 0).Nonempty := by
+    refine ⟨1, Finset.mem_erase.mpr ⟨one_ne_zero, ?_⟩⟩
+    unfold sres
+    rw [Finset.mem_Ico]
+    constructor <;> omega
+  obtain ⟨h, hh, hmax⟩ :=
+    Finset.exists_max_image _ (fun h => ‖qsum (m + 1) X U α β k₁ N h‖) hne
+  have hh' := Finset.mem_erase.mp hh
+  have hposR : (0 : ℝ) < (NB : ℝ) * N := by exact_mod_cast hpos
+  have hsum : (NB : ℝ) * N ≤ ‖qsum (m + 1) X U α β k₁ N h‖ * W := by
+    calc (NB : ℝ) * N
+        ≤ ∑ h' ∈ (sres (m + 1)).erase 0, ‖esum (m + 1) NB labB h'‖
+            * ‖esum (m + 1) N (fun i => qLab (m + 1) X U α β (k₁ + i)) h'‖ := hf
+      _ ≤ ∑ h' ∈ (sres (m + 1)).erase 0, ‖esum (m + 1) NB labB h'‖
+            * ‖qsum (m + 1) X U α β k₁ N h‖ := by
+          apply Finset.sum_le_sum
+          intro h' hh''
+          exact mul_le_mul_of_nonneg_left (hmax h' hh'') (norm_nonneg _)
+      _ = (∑ h' ∈ (sres (m + 1)).erase 0, ‖esum (m + 1) NB labB h'‖)
+            * ‖qsum (m + 1) X U α β k₁ N h‖ := by
+          rw [Finset.sum_mul]
+      _ ≤ W * ‖qsum (m + 1) X U α β k₁ N h‖ := by
+          apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+          exact le_trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _)
+            (fun _ _ _ => norm_nonneg _)) hW
+      _ = ‖qsum (m + 1) X U α β k₁ N h‖ * W := mul_comm _ _
+  have hWpos : 0 < W := by
+    by_contra hW0
+    have hW0' : W ≤ 0 := not_lt.mp hW0
+    have : ‖qsum (m + 1) X U α β k₁ N h‖ * W ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (norm_nonneg _) hW0'
+    linarith
+  have hE : 48 * (LL m : ℝ) * (m + 1) ≤ A * ‖qsum (m + 1) X U α β k₁ N h‖ := by
+    have h1 : 48 * (LL m : ℝ) * (m + 1) * W ≤ A * ‖qsum (m + 1) X U α β k₁ N h‖ * W := by
+      calc 48 * (LL m : ℝ) * (m + 1) * W ≤ A * ((NB : ℝ) * N) := hforce
+        _ ≤ A * (‖qsum (m + 1) X U α β k₁ N h‖ * W) :=
+            mul_le_mul_of_nonneg_left hsum (Nat.cast_nonneg A)
+        _ = A * ‖qsum (m + 1) X U α β k₁ N h‖ * W := by ring
+    exact le_of_mul_le_mul_right h1 hWpos
+  have hh2 : 2 * |h| ≤ m + 1 := by
+    have := sres_abs hh'.2
+    exact_mod_cast this
+  obtain ⟨j, r, p, e₀, -, -, -, hp0, hp, -, he0, he, hdiv, -⟩ :=
+    freq_lemma hm X U α β k₁ N hN G A hG hA hbig h hh'.1 hh2 hE
+  rcases lt_or_gt_of_ne hp0 with hneg | hpos'
+  · refine ⟨-(2 * p), -e₀, by omega, ?_, neg_ne_zero.mpr he0, by rwa [abs_neg], ?_⟩
+    · rw [abs_of_neg hneg] at hp
+      linarith
+    · have h3 : -(2 * p) * X - -e₀ = -(2 * p * X - e₀) := by ring
+      rw [h3]
+      exact (dvd_neg).mpr hdiv
+  · refine ⟨2 * p, e₀, by omega, ?_, he0, he, hdiv⟩
+    rw [abs_of_pos hpos'] at hp
+    linarith
 
 end F12B

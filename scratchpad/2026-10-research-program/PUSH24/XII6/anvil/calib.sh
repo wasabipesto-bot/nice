@@ -19,7 +19,7 @@ C=calib/$JOB; mkdir -p "$C/val" "$C/s" "$C/t"
 REP=calib-$JOB.txt
 say() { echo "$*" | tee -a "$REP"; }
 : > "$REP"
-say "== C12 Anvil calibration, job $JOB, $(date -u +%FT%TZ)"
+say "== C12 Anvil calibration, package version 2, job $JOB, $(date -u +%FT%TZ)"
 say "host $(hostname); $(grep -m1 'model name' /proc/cpuinfo | sed 's/.*: //'); nproc $(nproc); $(free -g | awk '/^Mem/{print "mem " $2 " GB"}')"
 say "compiler: $CC: $("$CC" --version | head -n 1); $(python3 --version 2>&1); bash $BASH_VERSION"
 say "loaded modules: ${LOADEDMODULES:-none}"

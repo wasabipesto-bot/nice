@@ -4,6 +4,7 @@
     python3 -I blocks.py make RUNDIR      write RUNDIR/blocks.txt (atomic, idempotent) and check it against CHECKSUMS
     python3 -I blocks.py sums             print the checksums (blocks.txt and the base lists of T1 and T2)
     python3 -I blocks.py tier T1|T2       print the largest base of the tier
+    python3 -I blocks.py version          print the package version
 
 The bases are every b with 10^6 < b <= 16,000,000 and b % 5 != 1 (the program prints nothing for b = 1 mod 5:
 no nice number exists there).  No list is shipped: the blocks are given by a rule.  Two segments,
@@ -12,8 +13,9 @@ x_i = isqrt(lo^2 + i*(hi^2 - lo^2)//n), so every block has about the same sum of
 5.0e9 per block).  Block i covers the bases lo_i < b <= hi_i; blocks.txt lines are
     "idx lo hi nbases sumb"           (nbases, sumb: of the bases b in (lo, hi] with b % 5 != 1)
 Tier T1 = blocks with hi <= 8,000,000 (a prefix of the list), tier T2 = all blocks."""
-import sys, os, math, hashlib
+import sys, os, hashlib
 
+PKGVER = 2                                     # package version (runjob.sh, calib.sh, worker.sh carry the same)
 LO, T1, BMAX = 1_000_000, 8_000_000, 16_000_000
 N1, N2 = 5040, 15360
 CHK = 'CHECKSUMS'
@@ -40,10 +42,25 @@ def sb(lo, hi):                   # sum of those b
     return (hi * (hi + 1) // 2 - lo * (lo + 1) // 2) - (sum1(hi) - sum1(lo))
 
 
+def isqrt(n):                     # floor(sqrt(n)), exact, integers only (math.isqrt needs Python 3.8)
+    if n < 0:
+        raise ValueError('isqrt of a negative number')
+    if n == 0:
+        return 0
+    x = 1 << ((n.bit_length() + 1) // 2)       # x >= sqrt(n)
+    while True:                                 # Newton from above: decreases strictly to floor(sqrt(n))
+        y = (x + n // x) // 2
+        if y >= x:
+            break
+        x = y
+    assert x * x <= n < (x + 1) * (x + 1)
+    return x
+
+
 def boundaries():
     xs = []
     for lo, hi, n in ((LO, T1, N1), (T1, BMAX, N2)):
-        seg = [math.isqrt(lo * lo + i * (hi * hi - lo * lo) // n) for i in range(n + 1)]
+        seg = [isqrt(lo * lo + i * (hi * hi - lo * lo) // n) for i in range(n + 1)]
         assert seg[0] == lo and seg[-1] == hi and all(a < b for a, b in zip(seg, seg[1:]))
         xs += seg if not xs else seg[1:]
     return xs
@@ -73,6 +90,8 @@ def sums(text):
 
 def main():
     a = sys.argv[1:]
+    if a[:1] == ['version']:
+        print(PKGVER); return
     if a[:1] == ['tier']:
         print(TIERS[a[1]]); return
     text = blocks_text()

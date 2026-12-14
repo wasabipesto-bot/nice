@@ -23,6 +23,11 @@ def LL (m : ℕ) : ℕ := Nat.log 2 m + 1
 /-- the scale `T = Λ(m)^4` -/
 def Tsc (m : ℕ) : ℕ := LL m ^ 4
 
+/-- **the only form in which the size of the base enters the proof**: the logarithmic scale is at
+least `3·10^9` and `T^(2·10^6) ≤ m`.  The numeral `10^(10^9)` occurs in `F12B.Scale`
+(`big_of_numeral`) and in `F12B.Main` only; no other module may mention it (BLUEPRINT §3). -/
+def Big (b : ℕ) : Prop := 3 * 10 ^ 9 ≤ LL (b - 1) ∧ Tsc (b - 1) ^ 2000000 ≤ b - 1
+
 /-! ### Finite Fourier analysis on `ℤ/b`, by explicit sums -/
 
 /-- signed residues modulo `M`: the integers `-⌊M/2⌋ ≤ j < M - ⌊M/2⌋` -/

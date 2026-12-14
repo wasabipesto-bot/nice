@@ -12,8 +12,9 @@ open Finset
 /-- the lengths of `n²` and `n³` -/
 theorem tworun_len {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hT : TwoRun b n u v a c) :
     2 * (u + v) - 1 ≤ Niceness.len b (n ^ 2) ∧ Niceness.len b (n ^ 2) ≤ 2 * (u + v) ∧
-    3 * (u + v) - 2 ≤ Niceness.len b (n ^ 3) ∧ Niceness.len b (n ^ 3) ≤ 3 * (u + v) := by
-  sorry
+    3 * (u + v) - 2 ≤ Niceness.len b (n ^ 3) ∧ Niceness.len b (n ^ 3) ≤ 3 * (u + v) :=
+  ⟨F12.len_sq_ge hb (by omega) hT.2.1, F12.len_sq_le hb hT.2.2,
+    F12.len_cu_ge hb (by omega) hT.2.1, F12.len_cu_le hb hT.2.2⟩
 
 theorem tworun_exp2 {b n u v a c : ℕ} (hT : TwoRun b n u v a c) :
     ((b : ℤ) - 1) ^ 2 * ((n ^ 2 : ℕ) : ℤ) = ∑ t, jz2 a c t * (b : ℤ) ^ je2 u v t := by

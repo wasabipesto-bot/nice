@@ -13,9 +13,41 @@ if you go on to T2:
 16,000,000 is the largest base the program accepts. The calibration job replaces these estimates with measured
 figures (see "Cost" below).
 
-Requirements: a C compiler (`gcc` or `cc`), bash, coreutils, gzip and python3. No network, no extra modules. The
+Requirements: a C compiler (`gcc` or `cc`), bash (4.4 or later), coreutils, gzip and python3 (3.6 or later). No network, no extra modules. The
 earlier nice jobs loaded no modules either. If `gcc` is missing, run `module load gcc` first. Everything runs in the
 unpacked directory. Use scratch space: T2 writes about 2 GB.
+
+## Version 2 (after the first submission failed)
+
+**Cause.** The run job (22731271) stopped at once on every node: `blocks.py` called `math.isqrt`, which exists only
+from Python 3.8, and the cluster has Python 3.6.8. Version 1 had been tested only on Python 3.13; the calibration
+job does not call that code, so it passed. Nothing was computed.
+
+**Changed** (only these files; `bridge.c` and the cost model are the same):
+- `blocks.py`: its own exact integer square root (Newton's method on integers) instead of `math.isqrt`. The blocks
+  are bit-identical: the `CHECKSUMS` check, unchanged, passes. It also gains `blocks.py version`.
+- `runjob.sh`, `worker.sh`, `calib.sh`: print "package version 2" (and the Python and bash versions) at the start.
+  `runjob.sh` stops with `MIXED PACKAGE` if `blocks.py` or `worker.sh` comes from another version.
+- An audit of every script for anything newer than Python 3.6, bash 4.4 or the RHEL 8 tools found nothing else.
+
+**Tested** in a Rocky Linux 8.10 container (Python 3.6.8, bash 4.4.20, coreutils 8.30, gcc 11.2.1, C locale):
+- the calibration logic with 2 processes: `VALIDATION PASSED` and `LIMIT OK`;
+- the run path as `run.sbatch` calls it, on a 40-base miniature: two jobs sharing `run/`, a killed worker, a
+  time-limit SIGTERM and resubmission, `progress.py` and the merge;
+- `blocks.py` for the full T1 and T2;
+- bases 1,000,004 and 16,000,000 through the worker, identical to the reference outputs.
+
+**What to do now.**
+1. Unpack version 2 into a fresh directory (`tar xzf anvil-c12.tar.gz && cd anvil-c12`). Copy in the old
+   `calib-*.txt` so it goes back with the results. Alternatively, unpack over the old directory after deleting its
+   `run/`.
+2. Check the account line in both `.sbatch` files again; the new tarball carries the placeholder.
+3. **The calibration job does not need to be rerun.** The program and the cost model did not change. Submit the
+   run line it printed:
+
+       sbatch --array=1-7 --time=12:00:00 run.sbatch T2
+
+   Each job's output now starts with `package version 2`.
 
 ## Before submitting: account and partition
 

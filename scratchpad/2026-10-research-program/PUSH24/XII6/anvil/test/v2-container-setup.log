@@ -1,0 +1,32 @@
+== stage setup 2026-12-14T22:40:31Z; nice  10
+Rocky Linux release 8.10 (Green Obsidian)
+Python 3.6.8
+GNU bash, version 4.4.20(1)-release (x86_64-redhat-linux-gnu)
+gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+coreutils-single-8.30-15.el8.x86_64
+gzip-1.9-15.el8_10.x86_64
+gawk-4.2.1-5.el8_10.x86_64
+sed-4.5-5.el8_10.x86_64
+grep-3.1-6.el8.x86_64
+findutils-4.6.0-24.el8_10.x86_64
+util-linux-2.32.1-50.el8_10.x86_64
+procps-ng-3.3.15-14.el8.x86_64
+diffutils-3.6-6.el8.x86_64
+hostname-3.20-6.el8.x86_64
+python36-3.6.8-39.module+el8.10.0+1910+234ad790.x86_64
+bash-4.4.20-5.el8.x86_64
+bridge.c sha256 OK
+py_compile 3.6 OK blocks.py
+py_compile 3.6 OK merge.py
+py_compile 3.6 OK progress.py
+Python 3.6.8; findings:
+  none
+standard-library / builtin calls used (check each against 3.6):
+  L.append, body.append, builtin ValueError(), builtin all(), builtin any(), builtin baselist_sha(), builtin blocks_text(), builtin boundaries(), builtin cls(), builtin cnt1(), builtin dict(), builtin enumerate(), builtin finish(), builtin fmt(), builtin fnv(), builtin int(), builtin isqrt(), builtin len(), builtin ls(), builtin main(), builtin map(), builtin max(), builtin nb(), builtin next(), builtin open(), builtin pow(), builtin print(), builtin range(), builtin reversed(), builtin sb(), builtin set(), builtin sorted(), builtin sum(), builtin sum1(), builtin sums(), builtin tuple(), builtin zip(), collections.Counter, cur.append, datetime.datetime, datetime.timezone, f.write, glob.glob, gzip.compress, gzip.open, h.hexdigest, h.update, hashlib.sha256, l.split, l.startswith, l.strip, line.split, lines.pop, ln.split, math.ceil, math.gcd, math.sqrt, missing.append, n.bit_length, nice.append, o.count, o.endswith, o.split, os.environ, os.getpid, os.listdir, os.makedirs, os.path, os.popen, os.replace, os.uname, out.append, outs.append, pcls.most_common, pow(x, <Num(n=3)>, m) [check exponent >= 0], random.Random, rnd.randint, s.encode, sys.argv, sys.exit, text.encode, text.splitlines, time.time, want.get, wcls.most_common, x.endswith, x.split
+audit36 under 3.6: exit 0
+bash -n OK calib.sh
+bash -n OK runjob.sh
+bash -n OK worker.sh
+bash -n OK calib.sbatch
+bash -n OK run.sbatch
+== end of stage setup 2026-12-14T22:40:31Z

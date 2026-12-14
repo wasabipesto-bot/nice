@@ -31,7 +31,7 @@ theorem form_relation {m : ℕ} {u v a c : ℕ} {D r₀ r₁ r₂ r₃ : ℤ} {R
   sorry
 
 /-- both runs long: `gcd(a³, m), gcd(c³, m) ≤ 4 T^74` and neither `a²` nor `c²` vanishes mod `m` -/
-theorem long_gcd {b n u v a c : ℕ} (hb : 10 ^ (10 ^ 9) + 1 ≤ b) (hu : 1 ≤ u) (hv : 1 ≤ v)
+theorem long_gcd {b n u v a c : ℕ} (hB : Big b) (hu : 1 ≤ u) (hv : 1 ≤ v)
     (ha : a < b) (hc : c < b) (hT : TwoRun b n u v a c) (hN : NiceDig b n)
     (hw : b - 1 < min u v * Tsc (b - 1) ^ 37) :
     Int.gcd ((a : ℤ) ^ 3) ((b - 1 : ℕ) : ℤ) ≤ 4 * Tsc (b - 1) ^ 74 ∧
@@ -40,7 +40,7 @@ theorem long_gcd {b n u v a c : ℕ} (hb : 10 ^ (10 ^ 9) + 1 ≤ b) (hu : 1 ≤ 
   sorry
 
 /-- both runs long: the two end relations with a common multiplier (PROOF §5.2, first display) -/
-theorem long_ends {b n u v a c : ℕ} (hb : 10 ^ (10 ^ 9) + 1 ≤ b) (hu : 1 ≤ u) (hv : 1 ≤ v)
+theorem long_ends {b n u v a c : ℕ} (hB : Big b) (hu : 1 ≤ u) (hv : 1 ≤ v)
     (ha : a < b) (hc : c < b) (hT : TwoRun b n u v a c) (hN : NiceDig b n)
     (hw : b - 1 < min u v * Tsc (b - 1) ^ 37) :
     ∃ q U V : ℤ, 1 ≤ q ∧ q ≤ Tsc (b - 1) ^ 530 ∧ U ≠ 0 ∧ |U| ≤ Tsc (b - 1) ^ 454 ∧
@@ -50,19 +50,19 @@ theorem long_ends {b n u v a c : ℕ} (hb : 10 ^ (10 ^ 9) + 1 ≤ b) (hu : 1 ≤
 
 /-- both runs long: one multiplier for the four monomials (PROOF §5.2, `Lift.allFour` and the
 ledger) -/
-theorem long_common {b n u v a c : ℕ} (hb : 10 ^ (10 ^ 9) + 1 ≤ b) (hu : 1 ≤ u) (hv : 1 ≤ v)
+theorem long_common {b n u v a c : ℕ} (hB : Big b) (hu : 1 ≤ u) (hv : 1 ≤ v)
     (ha : a < b) (hc : c < b) (hT : TwoRun b n u v a c) (hN : NiceDig b n)
     (hw : b - 1 < min u v * Tsc (b - 1) ^ 37) :
     ∃ D r₀ r₁ r₂ r₃ : ℤ, 1 ≤ D ∧ D ≤ Tsc (b - 1) ^ 4624 ∧
-      |r₀| ≤ Tsc (b - 1) ^ 4548 ∧ |r₁| ≤ Tsc (b - 1) ^ 4548 ∧
-      |r₂| ≤ Tsc (b - 1) ^ 4548 ∧ |r₃| ≤ Tsc (b - 1) ^ 4548 ∧
+      |r₀| ≤ Tsc (b - 1) ^ 4550 ∧ |r₁| ≤ Tsc (b - 1) ^ 4550 ∧
+      |r₂| ≤ Tsc (b - 1) ^ 4550 ∧ |r₃| ≤ Tsc (b - 1) ^ 4550 ∧
       ((b - 1 : ℕ) : ℤ) ∣ D * (a : ℤ) ^ 3 - r₀ ∧ ((b - 1 : ℕ) : ℤ) ∣ D * ((a : ℤ) ^ 2 * c) - r₁ ∧
       ((b - 1 : ℕ) : ℤ) ∣ D * ((a : ℤ) * (c : ℤ) ^ 2) - r₂ ∧
       ((b - 1 : ℕ) : ℤ) ∣ D * (c : ℤ) ^ 3 - r₃ := by
   sorry
 
 /-- **the long case** -/
-theorem long_case {b n u v a c : ℕ} (hb : 10 ^ (10 ^ 9) + 1 ≤ b) (hu : 1 ≤ u) (hv : 1 ≤ v)
+theorem long_case {b n u v a c : ℕ} (hB : Big b) (hu : 1 ≤ u) (hv : 1 ≤ v)
     (ha : a < b) (hc : c < b) (hT : TwoRun b n u v a c) (hN : NiceDig b n)
     (hw : b - 1 < min u v * Tsc (b - 1) ^ 37) : False := by
   sorry

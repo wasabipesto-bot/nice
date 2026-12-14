@@ -1,0 +1,129 @@
+== stage mini 2026-12-14T22:43:00Z; nice  10
+2026-12-14T22:43:00Z start 7001_1 and 7001_2 (one worker each)
+2026-12-14T22:43:08Z killing 7001_1's worker pid 607 (from run/logs/7001_1/pids) while it holds block 00001
+2026-12-14T22:43:09Z 7001_1 ended (exit 0); claim of 00001 now: released
+2026-12-14T22:43:09Z restart as 7002_1
+2026-12-14T22:43:27Z all invocations ended
+--- j7001_1.log
+2026-12-14T22:43:00Z package version 2; job 7001_1 host 847e01b6219c tier T2 workers 1; Python 3.6.8; bash 4.4.20(1)-release
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T22:43:08Z self-test passed: 15 reference bases byte-identical (build: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9))
+2026-12-14T22:43:08Z started 1 workers
+2026-12-14T22:43:08Z job 7001_1: workers finished or stopped
+as of 2026-12-14 22:43 UTC, tier T2 (bases up to 1000050)
+blocks done 0 of 8; bases done 0 of 40; cost fraction done 0.0000
+blocks in progress 2; FAILED blocks 0; live jobs 1 (7001_2)
+--- 7001_1 worker log
+2026-12-14T22:43:08Z worker 0 pid=607 host=847e01b6219c start tier_hi=1000050 package version 2
+2026-12-14T22:43:08Z worker 0 stopped by signal (block 00001 released)
+--- j7001_2.log
+2026-12-14T22:43:00Z package version 2; job 7001_2 host 847e01b6219c tier T2 workers 1; Python 3.6.8; bash 4.4.20(1)-release
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T22:43:08Z self-test passed: 15 reference bases byte-identical (build: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9))
+2026-12-14T22:43:08Z started 1 workers
+2026-12-14T22:43:24Z job 7001_2: workers finished or stopped
+as of 2026-12-14 22:43 UTC, tier T2 (bases up to 1000050)
+blocks done 7 of 8; bases done 34 of 40; cost fraction done 0.8500
+blocks in progress 1; FAILED blocks 0; live jobs 1 (7002_1)
+rate over the last hour: 0.8500 of the tier per hour; at that rate 0.2 h left (completion 2026-12-14 22:53 UTC)
+--- 7001_2 worker log
+2026-12-14T22:43:08Z worker 0 pid=559 host=847e01b6219c start tier_hi=1000050 package version 2
+2026-12-14T22:43:11Z block 00000 done lo=1000000 hi=1000006 bases=4 secs=3
+2026-12-14T22:43:14Z block 00001 done lo=1000006 hi=1000012 bases=5 secs=3
+2026-12-14T22:43:17Z block 00002 done lo=1000012 hi=1000018 bases=5 secs=3
+2026-12-14T22:43:21Z block 00004 done lo=1000025 hi=1000031 bases=4 secs=3
+2026-12-14T22:43:21Z block 00006: reclaimed from stale claim of job deadjob
+2026-12-14T22:43:24Z block 00006 done lo=1000037 hi=1000043 bases=5 secs=3
+2026-12-14T22:43:24Z worker 0: no block left in the tier after 2 passes
+--- j7002_1.log
+2026-12-14T22:43:09Z package version 2; job 7002_1 host 847e01b6219c tier T2 workers 1; Python 3.6.8; bash 4.4.20(1)-release
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T22:43:16Z self-test passed: 15 reference bases byte-identical (build: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9))
+2026-12-14T22:43:16Z started 1 workers
+2026-12-14T22:43:26Z job 7002_1: workers finished or stopped
+as of 2026-12-14 22:43 UTC, tier T2 (bases up to 1000050)
+blocks done 8 of 8; bases done 40 of 40; cost fraction done 1.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+all done
+--- 7002_1 worker log
+2026-12-14T22:43:16Z worker 0 pid=844 host=847e01b6219c start tier_hi=1000050 package version 2
+2026-12-14T22:43:20Z block 00003 done lo=1000018 hi=1000025 bases=6 secs=4
+2026-12-14T22:43:23Z block 00005 done lo=1000031 hi=1000037 bases=5 secs=3
+2026-12-14T22:43:26Z block 00007 done lo=1000043 hi=1000050 bases=6 secs=3
+2026-12-14T22:43:26Z worker 0: no block left in the tier after 2 passes
+--- leftovers: claims [] out 0 failed 0 alive 0
+--- blocks done per job:
+8
+      1 block 00000 done
+      1 block 00001 done
+      1 block 00002 done
+      1 block 00003 done
+      1 block 00004 done
+      1 block 00005 done
+      1 block 00006 done
+      1 block 00007 done
+--- progress T1 / T2
+as of 2026-12-14 22:43 UTC, tier T1 (bases up to 1000025)
+blocks done 4 of 4; bases done 20 of 20; cost fraction done 1.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+all done
+as of 2026-12-14 22:43 UTC, tier T2 (bases up to 1000050)
+blocks done 8 of 8; bases done 40 of 40; cost fraction done 1.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+all done
+--- merge T1
+end-passing pairs by class (a: (g, tau), c: (g, tau)): none
+words through the congruence by class: none
+NICE two-run words found: 0
+VERIFIED
+exit 0
+--- merge T2
+end-passing pairs by class (a: (g, tau), c: (g, tau)): none
+words through the congruence by class: none
+NICE two-run words found: 0
+VERIFIED
+exit 0
+--- negative: checksum digit changed
+FAILED
+--- negative: block missing
+FAILED
+--- same, partial
+VERIFIED (partial: 1 blocks not present)
+--- negative: base duplicated
+FAILED
+2026-12-14T22:43:27Z time-limit test: job 7003_1 with 2 workers on a fresh run/
+2026-12-14T22:43:32Z running blocks: 00000 00001 ; SIGTERM to process group 1095 (leader pid 1095)
+2026-12-14T22:43:32Z 7003_1 exit 143
+--- processes left in group 1095: []
+--- after SIGTERM: claims [] out [] alive [] done 0
+2026-12-14T22:43:27Z package version 2; job 7003_1 host 847e01b6219c tier T2 workers 2; Python 3.6.8; bash 4.4.20(1)-release
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T22:43:32Z self-test passed: 15 reference bases byte-identical (build: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9))
+2026-12-14T22:43:32Z started 2 workers
+2026-12-14T22:43:32Z job 7003_1: workers finished or stopped
+as of 2026-12-14 22:43 UTC, tier T2 (bases up to 1000050)
+blocks done 0 of 8; bases done 0 of 40; cost fraction done 0.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+2026-12-14T22:43:32Z worker 0 pid=1408 host=847e01b6219c start tier_hi=1000050 package version 2
+2026-12-14T22:43:32Z worker 0 stopped by signal (block 00000 released)
+2026-12-14T22:43:32Z worker 1 pid=1414 host=847e01b6219c start tier_hi=1000050 package version 2
+2026-12-14T22:43:32Z worker 1 stopped by signal (block 00001 released)
+2026-12-14T22:43:33Z resume as 7004_1 (2 workers)
+7004_1 exit 0
+2026-12-14T22:43:33Z package version 2; job 7004_1 host 847e01b6219c tier T2 workers 2; Python 3.6.8; bash 4.4.20(1)-release
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T22:43:38Z self-test passed: 15 reference bases byte-identical (build: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9))
+2026-12-14T22:43:38Z started 2 workers
+2026-12-14T22:43:52Z job 7004_1: workers finished or stopped
+as of 2026-12-14 22:43 UTC, tier T2 (bases up to 1000050)
+blocks done 8 of 8; bases done 40 of 40; cost fraction done 1.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+all done
+--- leftovers: claims [] out 0 failed 0 alive 0
+--- merge T2 (time-limit run)
+NICE two-run words found: 0
+VERIFIED
+exit 0
+--- both v2 runs give identical block files:
+compared 8
+== end of stage mini 2026-12-14T22:43:53Z

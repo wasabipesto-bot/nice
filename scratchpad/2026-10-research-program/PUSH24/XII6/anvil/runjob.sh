@@ -15,7 +15,10 @@ JOB=${SLURM_JOB_ID:-local$$}
 [ -n "${SLURM_ARRAY_JOB_ID:-}" ] && JOB=${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}
 CC=${CC:-$(command -v gcc || command -v cc)}
 now() { date -u +%FT%TZ; }
-echo "$(now) job $JOB host $(hostname) tier $TIER workers $NW"
+PKGVER=2
+echo "$(now) package version $PKGVER; job $JOB host $(hostname) tier $TIER workers $NW; $(python3 --version 2>&1); bash $BASH_VERSION"
+v=$(python3 -I blocks.py version); w=$(sed -n 's/^PKGVER=//p' worker.sh)
+if [ "$v" != "$PKGVER" ] || [ "$w" != "$PKGVER" ]; then echo "MIXED PACKAGE: runjob.sh is version $PKGVER, blocks.py ${v:-?}, worker.sh ${w:-?}: unpack one version into a fresh directory; stop"; exit 1; fi
 TIERHI=$(python3 -I blocks.py tier "$TIER") || exit 1
 python3 -I blocks.py make "$RUN" || exit 1
 mkdir -p "$RUN"/{alive,claims,done,out,failed,logs/$JOB} bin

@@ -1,0 +1,29 @@
+== C12 Anvil calibration, package version 2, job c2proc, 2026-12-14T22:40:36Z
+host 417df7d44b93; AMD FX(tm)-6300 Six-Core Processor; nproc 6; mem 15 GB
+compiler: /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9); Python 3.6.8; bash 4.4.20(1)-release
+loaded modules: none
+bridge.c sha256 matches SHA256SUMS
+build: /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2 -Wall OK; binary sha256 484ee03751a1c023 (informational)
+VALIDATION PASSED: 21 reference bases, output byte-identical to ref/val_ref.txt
+LIMIT OK: b = 16,000,000 runs (bad=0); 16,000,001 refused (exit 2: range: 101 <= LO, HI <= 16000001)
+b = 8,000,000 alone: VmHWM: 79456 kB peak; cpu=4.6831 s CPU
+b = 16,000,000 alone: VmHWM: 157576 kB peak; cpu=9.7842 s CPU
+(validation and memory phase: 22 s)
+(full-node phase: 2 processes x 8 bases, 44 s wall)
+samples 16 (bad or failed: 0); pass-2 bases 0.0 %; E/P/W lines per base 0.000; NICE words 0
+wall seconds per unit of b per process, with 2 processes running (mean, s.e.), by stratum:
+  ( 1000000,  2750000]  n=   2  k=6.854e-07  s.e. 6.9 %
+  ( 2750000,  4500000]  n=   2  k=6.145e-07  s.e. 6.3 %
+  ( 4500000,  6250000]  n=   2  k=6.431e-07  s.e. 1.6 %
+  ( 6250000,  8000000]  n=   2  k=6.929e-07  s.e. 0.7 %
+  ( 8000000, 10000000]  n=   2  k=6.177e-07  s.e. 9.5 %
+  (10000000, 12000000]  n=   2  k=6.146e-07  s.e. 4.4 %
+  (12000000, 14000000]  n=   2  k=6.038e-07  s.e. 9.2 %
+  (14000000, 16000000]  n=   2  k=6.971e-07  s.e. 0.8 %
+ESTIMATE T1: 5600000 bases, 4630 units (core-hours) +- 1.5 % sampling error; 36.2 node-hours
+  recommended: 4 nodes, about 9.0 h each: sbatch --array=1-4 --time=12:00:00 run.sbatch T1
+  output: about 732 MB raw; gzipped at most 228 MB (131 / 41 bytes per base in the scattered samples; contiguous blocks compress about 2x better)
+ESTIMATE T2: 12000000 bases, 18241 units (core-hours) +- 2.3 % sampling error; 142.5 node-hours
+  recommended: 15 nodes, about 9.5 h each: sbatch --array=1-15 --time=12:00:00 run.sbatch T2
+  output: about 1569 MB raw; gzipped at most 488 MB (131 / 41 bytes per base in the scattered samples; contiguous blocks compress about 2x better)
+== end of calibration 2026-12-14T22:41:43Z; send this file (calib-c2proc.txt) back

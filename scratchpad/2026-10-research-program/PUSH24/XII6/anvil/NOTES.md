@@ -106,3 +106,63 @@ Not testable here: SLURM itself (`sbatch` headers, array tasks, `SLURM_SUBMIT_DI
 The claims use only `mkdir` and `rename`, which are atomic on GPFS/Lustre. A rare race on reclaiming a stale claim
 can at worst make two jobs compute the same block. The results are identical, temporary names are unique, and the
 final rename is atomic.
+
+## Version 2 (2026-12-14, 22:31–22:46 UTC): Python 3.6 repair after the first submission failed
+
+**Failure.** Run job 22731271 died at once on every node with `AttributeError: module 'math' has no attribute
+'isqrt'` (blocks.py:46). The cluster has Python 3.6.8, bash 4.4.20 and gcc 11.2. Version 1 was tested only with
+Python 3.13 and bash 5.2. The calibration does not call `blocks.py`, so it passed. Nothing was computed there.
+
+**Audit.** All cluster-side files plus `merge.py` were checked, including the Python heredocs in `calib.sh` and
+`runjob.sh`. The Python check was an AST walk for post-3.6 constructs and attributes (`test/audit36.py`, run under
+3.13 and 3.6.8), followed by a manual check that every standard-library call listed existed in 3.6. The shell check
+was a grep for bash 5 features and for tool options. **One incompatibility: blocks.py:46 `math.isqrt` (3.8).**
+Everything else was cleared:
+- Python: `math.gcd` (3.5), `os.replace` (3.3), `datetime.timezone` (3.2), `gzip.compress` (3.2),
+  `os.uname().nodename` (3.3), digit-group underscores (3.6), `-I` (3.4); no f-strings, walrus or annotations.
+- Text: all sources and references are ASCII, so Python 3.6's ASCII text I/O under a C locale is safe.
+- bash: `wait -n` (4.3), `mapfile` (4.0); the empty `"${PIDS[@]}"` under `set -u` is fine from 4.4.
+- Tools: `date +%s%N` / `+%FT%TZ`, `sha256sum -c --quiet`, `find -mmin`, `gzip -n`, `free -g`, `nproc`,
+  `lscpu` and `hostname` are all in RHEL 8 (coreutils 8.30, findutils 4.6, procps-ng 3.3.15, util-linux 2.32).
+  No `flock`, `mktemp` or `stat` is used.
+
+**Fix.**
+- `blocks.py` has its own `isqrt`: integer Newton's method started from 2^ceil(bits/2) ≥ √n, with the assert
+  x² ≤ n < (x+1)². It agrees with `math.isqrt` on 160,012 test values, including k²−1, k² and k²+1.
+- Version marker: `PKGVER=2` in `blocks.py` (`blocks.py version`), `runjob.sh` and `worker.sh`.
+  - `runjob.sh` prints "package version 2", Python and bash on its first line. It stops with `MIXED PACKAGE` when
+    the versions differ (a version-1 `blocks.py` has no `version` command, so it counts as a mismatch).
+  - `calib.sh` and each worker log also print the version.
+- Changed files: `blocks.py`, `runjob.sh`, `worker.sh`, `calib.sh` (header line only) and `README.md`
+  (a "Version 2" section and the version requirements). `bridge.c`, `CHECKSUMS` and the estimate code are unchanged,
+  so **the calibration does not need to be rerun**.
+- Version-1 copies are in `test/v1/`.
+
+**Test** (eventeo, rootless podman 5.4, `test/test_v2_container.sh`, logs in `test/v2-container-*.log`).
+- Image `localhost/anvil2-rhel8:test`: `rockylinux:8` (8.10) plus python36 3.6.8-39, bash 4.4.20-5,
+  coreutils-single 8.30-15, gzip 1.9, gawk 4.2.1, sed 4.5, findutils 4.6.0, util-linux 2.32.1, procps-ng 3.3.15
+  and diffutils 3.6. gcc-toolset-11 gcc 11.2.1 is first on PATH, as a module would put it. The locale is C.
+- The package is mounted read-only. The tarball is unpacked into a writable `/work` (`~/research/anvilpkg2/work`).
+  At most 2 bridge processes ran at a time, at nice 10.
+- **(a)** `calib.sh 2 1` gave `VALIDATION PASSED` (21 bases), `LIMIT OK` and the estimate printed
+  (`test/v2-calib-container-2proc.txt`).
+- **(b)** `runjob.sh` ran as `run.sbatch` calls it, with `SLURM_JOB_ID`, `SLURM_ARRAY_JOB_ID`, `SLURM_ARRAY_TASK_ID`
+  and `SLURM_SUBMIT_DIR` set by hand, on `C12_TEST=1` (40 bases, 8 blocks):
+  - Jobs 7001_1 and 7001_2 shared `run/`. A stale claim was reclaimed. 7001_1's worker was killed by its PID in
+    `logs/7001_1/pids`; the claim was released, and the job was restarted as 7002_1.
+  - Each block was done exactly once, with no leftovers. `progress.py` T1/T2 printed "all done", and `merge.py` T1
+    and T2 printed VERIFIED. The merge printed FAILED on a changed checksum, a missing block and a duplicated base,
+    and VERIFIED(partial) on the missing block with `partial`.
+  - Time limit: a 2-worker job 7003_1 got SIGTERM to its process group while 2 blocks ran. It exited 143 with both
+    claims released, no tmp, heartbeat or process left. The resubmission 7004_1 finished, merge VERIFIED, and its
+    blocks were identical to the first run's.
+  - All 8 block files are byte-identical to version 1's on the host (gcc 14.2, Python 3.13).
+- **(c)** `blocks.py make` for the full tiers under 3.6.8 took 11 s. The `CHECKSUMS` check passed. `blocks.py sums`
+  is byte-identical to `CHECKSUMS`, and blocks.txt has sha256 398cef3f…, 20,400 blocks.
+- **(d)** `worker.sh` ran on one-base blocks:
+  - 1,000,004 is byte-identical to `ref/val_ref.txt`.
+  - 16,000,000 is byte-identical to version 1's eventeo output (`test/ref16000000.out`).
+- The final tarball differs from the tested one only in `README.md` (checked file by file).
+
+**Not tested:** SLURM itself, a shared cluster filesystem, and the cluster's own gcc 11.2 module and Python build.
+The Rocky packages stand in for them.

@@ -1,0 +1,35 @@
+== stage worker 2026-12-14T22:44:30Z; nice  10
+bridge.c: In function 'sieve_high':
+bridge.c:307:19: warning: unused variable 'b' [-Wunused-variable]
+  307 |     u64 m = B->m, b = B->b;
+      |                   ^
+bridge.c: In function 'do_base':
+bridge.c:469:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  469 |     if (needK < 1) needK = 1; if (needJ < 1) needJ = 1;
+      |     ^~
+bridge.c:469:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  469 |     if (needK < 1) needK = 1; if (needJ < 1) needJ = 1;
+      |                               ^~
+bridge.c: In function 'main':
+bridge.c:614:13: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  614 |             for (u64 i = 0; i < 2 * L; i++) printf("%llu ", (unsigned long long)g_d2[i]); printf("\n");
+      |             ^~~
+bridge.c:614:91: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  614 |             for (u64 i = 0; i < 2 * L; i++) printf("%llu ", (unsigned long long)g_d2[i]); printf("\n");
+      |                                                                                           ^~~~~~
+bridge.c:615:13: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  615 |             for (u64 i = 0; i < 3 * L; i++) printf("%llu ", (unsigned long long)g_d3[i]); printf("\n");
+      |             ^~~
+bridge.c:615:91: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  615 |             for (u64 i = 0; i < 3 * L; i++) printf("%llu ", (unsigned long long)g_d3[i]); printf("\n");
+      |                                                                                           ^~~~~~
+worker exit 0
+2026-12-14T22:44:31Z worker 0 pid=14 host=6082bc40950b start tier_hi=16000000 package version 2
+2026-12-14T22:44:32Z block 00000 done lo=1000003 hi=1000004 bases=1 secs=1
+2026-12-14T22:44:42Z block 00001 done lo=15999999 hi=16000000 bases=1 secs=10
+2026-12-14T22:44:42Z worker 0: no block left in the tier after 2 passes
+base 1,000,004 via worker.sh: byte-identical to ref/val_ref.txt (2 lines)
+base 16,000,000 via worker.sh: byte-identical to the v1 eventeo calibration output (lim_ok.out)
+S 16000000 L=3200000 C1=1600000 surv1=1,1 cut2=0,0 surv2=0,0 maxJ=0 maxK=0 pairs=0 words=0 cong=0 nice=0 bad=0 chk=6d01f85b489cc6ee
+DONE 16000000 16000001
+== end of stage worker 2026-12-14T22:44:42Z
