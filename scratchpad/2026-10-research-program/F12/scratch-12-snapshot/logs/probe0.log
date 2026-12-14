@@ -1,0 +1,89 @@
+Nat.getD_digits : ∀ (n i : ℕ) {b : ℕ}, 2 ≤ b → (b.digits n).getD i 0 = n / b ^ i % b
+Nat.ofDigits_digits : ∀ (b n : ℕ), Nat.ofDigits b (b.digits n) = n
+Nat.digits_ofDigits : ∀ (b : ℕ),
+  1 < b → ∀ (L : List ℕ), (∀ l ∈ L, l < b) → (∀ (h : L ≠ []), L.getLast h ≠ 0) → b.digits (Nat.ofDigits b L) = L
+@List.Perm.nodup_iff : ∀ {α : Type u_1} {l₁ l₂ : List α}, l₁.Perm l₂ → (l₁.Nodup ↔ l₂.Nodup)
+@List.Perm.length_eq : ∀ {α : Type u_1} {l₁ l₂ : List α}, l₁.Perm l₂ → l₁.length = l₂.length
+@Real.cos_bound : ∀ {x : ℝ}, |x| ≤ 1 → |Real.cos x - (1 - x ^ 2 / 2)| ≤ |x| ^ 4 * (5 / 96)
+@Real.sin_bound : ∀ {x : ℝ}, |x| ≤ 1 → |Real.sin x - (x - x ^ 3 / 6)| ≤ |x| ^ 5 / 100
+Real.pi_gt_d4 : 3.1415 < Real.pi
+Real.pi_lt_d4 : Real.pi < 3.1416
+@Real.mul_le_sin : ∀ {x : ℝ}, 0 ≤ x → x ≤ Real.pi / 2 → 2 / Real.pi * x ≤ Real.sin x
+@Real.sin_gt_sub_cube : ∀ {x : ℝ}, 0 < x → x - x ^ 3 / 6 < Real.sin x
+@Int.fract_div_intCast_eq_div_intCast_mod : ∀ {k : Type u_1} [inst : Field k] [inst_1 : LinearOrder k] [IsOrderedRing k]
+  [inst_3 : FloorRing k] {m : ℤ} {n : ℕ}, Int.fract (↑m / ↑n) = ↑(m % ↑n) / ↑n
+@Nat.floor_div_eq_div : ∀ {K : Type u_1} [inst : Semifield K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K]
+  [inst_3 : FloorSemiring K] (m n : ℕ), ⌊↑m / ↑n⌋₊ = m / n
+@Real.norm_exp_I_mul_ofReal_sub_one_le : ∀ {x : ℝ}, ‖Complex.exp (Complex.I * ↑x) - 1‖ ≤ ‖x‖
+F12/Probe0.lean:21:8: error(lean.unknownIdentifier): Unknown constant `Nat.digits_len`
+@Nat.digits_lt_base : ∀ {b m d : ℕ}, 1 < b → d ∈ b.digits m → d < b
+@Nat.ofDigits_append : ∀ {b : ℕ} {l1 l2 : List ℕ},
+  Nat.ofDigits b (l1 ++ l2) = Nat.ofDigits b l1 + b ^ l1.length * Nat.ofDigits b l2
+@Nat.lt_base_pow_length_digits : ∀ {b m : ℕ}, 1 < b → m < b ^ (b.digits m).length
+Nat.base_pow_length_digits_le : ∀ (b m : ℕ), 1 < b → m ≠ 0 → b ^ (b.digits m).length ≤ b * m
+@List.nodup_append : ∀ {α : Type u_1} {l₁ l₂ : List α},
+  (l₁ ++ l₂).Nodup ↔ l₁.Nodup ∧ l₂.Nodup ∧ ∀ a ∈ l₁, ∀ b ∈ l₂, a ≠ b
+@List.Nodup.getElem_inj_iff : ∀ {α : Type u_1} {l : List α},
+  l.Nodup → ∀ {i : ℕ} {hi : i < l.length} {j : ℕ} {hj : j < l.length}, l[i] = l[j] ↔ i = j
+@Nat.digits_def' : ∀ {b : ℕ}, 1 < b → ∀ {n : ℕ}, 0 < n → b.digits n = n % b :: b.digits (n / b)
+WeylTop.linear_sum_bound : ∀ (γ₀ γ₁ : ℝ) (M : ℕ),
+  ‖∑ m ∈ range M, WeylTop.ee (γ₀ + γ₁ * ↑m)‖ * WeylTop.distInt γ₁ ≤ 1 / 2
+WeylTop.ee : ℝ → ℂ
+Niceness.Nice : ℕ → ℕ → Prop
+Niceness.conj12 : Prop
+@Real.cos_le_one_sub_mul_cos_sq : ∀ {x : ℝ}, |x| ≤ Real.pi → Real.cos x ≤ 1 - 2 / Real.pi ^ 2 * x ^ 2
+@Real.one_sub_sq_div_two_le_cos : ∀ {x : ℝ}, 1 - x ^ 2 / 2 ≤ Real.cos x
+F12/Probe0.lean:35:8: error(lean.unknownIdentifier): Unknown constant `Real.cos_lt_one_sub_sq_div`
+@Real.sin_le : ∀ {x : ℝ}, 0 ≤ x → Real.sin x ≤ x
+@Real.sin_lt : ∀ {x : ℝ}, 0 < x → Real.sin x < x
+Nat.digits_add_two_add_one : ∀ (b n : ℕ),
+  (b + 2).digits (n + 1) = (n + 1) % (b + 2) :: (b + 2).digits ((n + 1) / (b + 2))
+F12/Probe0.lean:39:8: error(lean.unknownIdentifier): Unknown constant `Nat.ofDigits_replicate`
+@Nat.digits_append_digits : ∀ {b m n : ℕ}, 0 < b → b.digits n ++ b.digits m = b.digits (n + b ^ (b.digits n).length * m)
+@Nat.digits_base_pow_mul : ∀ {b k m : ℕ}, 1 < b → 0 < m → b.digits (b ^ k * m) = List.replicate k 0 ++ b.digits m
+@sum_range_reflect : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),
+  ∑ j ∈ range n, f (n - 1 - j) = ∑ j ∈ range n, f j
+@geom_sum_eq : ∀ {K : Type u_1} [inst : DivisionRing K] {x : K},
+  x ≠ 1 → ∀ (n : ℕ), ∑ i ∈ range n, x ^ i = (x ^ n - 1) / (x - 1)
+@Nat.Prime.eq_one_or_self_of_dvd : ∀ {p : ℕ}, Nat.Prime p → ∀ (m : ℕ), m ∣ p → m = 1 ∨ m = p
+Int.emod_emod_of_dvd : ∀ (n : ℤ) {m k : ℤ}, m ∣ k → n % k % m = n % m
+@Nat.log_eq_iff : ∀ {b m n : ℕ}, m ≠ 0 ∨ 1 < b ∧ n ≠ 0 → (Nat.log b n = m ↔ b ^ m ≤ n ∧ n < b ^ (m + 1))
+@Nat.digits_eq_cons_digits_div : ∀ {b n : ℕ}, 1 < b → n ≠ 0 → b.digits n = n % b :: b.digits (n / b)
+@sum_mul_sq_le_sq_mul_sq : ∀ {ι : Type u_1} {R : Type u_2} [inst : CommSemiring R] [inst_1 : LinearOrder R]
+  [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) (f g : ι → R),
+  (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2
+Complex.norm_exp_ofReal_mul_I : ∀ (x : ℝ), ‖Complex.exp (↑x * Complex.I)‖ = 1
+F12/Probe0.lean:50:8: error(lean.unknownIdentifier): Unknown constant `Real.cos_sq_half`
+Real.cos_pi_div_five : Real.cos (Real.pi / 5) = (1 + √5) / 4
+F12/Probe0.lean:52:8: error(lean.unknownIdentifier): Unknown constant `Real.sin_pi_div_five`
+@Nat.Prime.dvd_mul : ∀ {p m n : ℕ}, Nat.Prime p → (p ∣ m * n ↔ p ∣ m ∨ p ∣ n)
+@Int.natAbs_dvd_natAbs : ∀ {a b : ℤ}, a.natAbs ∣ b.natAbs ↔ a ∣ b
+@Nat.digits_lt_base' : ∀ {b m d : ℕ}, d ∈ (b + 2).digits m → d < b + 2
+@List.getElem_append_left : ∀ {α : Type u_1} {i : ℕ} {as bs : List α} (h : i < as.length) {h' : i < (as ++ bs).length},
+  (as ++ bs)[i] = as[i]
+@List.getElem_replicate : ∀ {α : Type u_1} {a : α} {n i : ℕ} (h : i < (List.replicate n a).length),
+  (List.replicate n a)[i] = a
+@Nat.ofDigits_lt_base_pow_length : ∀ {b : ℕ} {l : List ℕ}, 1 < b → (∀ x ∈ l, x < b) → Nat.ofDigits b l < b ^ l.length
+@Nat.digits_inj_iff : ∀ {b n m : ℕ}, b.digits n = b.digits m ↔ n = m
+@Real.sqrt_le_sqrt : ∀ {x y : ℝ}, x ≤ y → √x ≤ √y
+@Real.le_sqrt : ∀ {x y : ℝ}, 0 ≤ x → 0 ≤ y → (x ≤ √y ↔ x ^ 2 ≤ y)
+@Real.sqrt_le_left : ∀ {x y : ℝ}, 0 ≤ y → (√x ≤ y ↔ x ≤ y ^ 2)
+Real.abs_sin_le_one : ∀ (x : ℝ), |Real.sin x| ≤ 1
+@Real.sin_le_sin_of_le_of_le_pi_div_two : ∀ {x y : ℝ},
+  -(Real.pi / 2) ≤ x → y ≤ Real.pi / 2 → x ≤ y → Real.sin x ≤ Real.sin y
+Real.cos_pi_div_two_sub : ∀ (x : ℝ), Real.cos (Real.pi / 2 - x) = Real.sin x
+Real.sin_pi_div_two_sub : ∀ (x : ℝ), Real.sin (Real.pi / 2 - x) = Real.cos x
+@abs_sub_round : ∀ {α : Type u_1} [inst : Field α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α]
+  [inst_3 : FloorRing α] (x : α), |x - ↑(round x)| ≤ 1 / 2
+Real.sin_sq_add_cos_sq : ∀ (x : ℝ), Real.sin x ^ 2 + Real.cos x ^ 2 = 1
+Real.cos_sq' : ∀ (x : ℝ), Real.cos x ^ 2 = 1 - Real.sin x ^ 2
+Real.cos_two_mul : ∀ (x : ℝ), Real.cos (2 * x) = 2 * Real.cos x ^ 2 - 1
+Complex.exp_mul_I : ∀ (x : ℂ), Complex.exp (x * Complex.I) = Complex.cos x + Complex.sin x * Complex.I
+@Nat.find_min : ∀ {p : ℕ → Prop} [inst : DecidablePred p] (H : ∃ n, p n) {m : ℕ}, m < Nat.find H → ¬p m
+F12/Probe0.lean:73:8: error(lean.unknownIdentifier): Unknown constant `Finset.filter_card_add_filter_neg_card_eq_card`
+@card_filter_add_card_filter_not : ∀ {α : Type u_1} {s : Finset α} (p : α → Prop) [inst : DecidablePred p]
+  [inst_1 : (x : α) → Decidable ¬p x], #(filter p s) + #({a ∈ s | ¬p a}) = #s
+
+real	0m40.414s
+user	0m6.105s
+sys	0m6.986s

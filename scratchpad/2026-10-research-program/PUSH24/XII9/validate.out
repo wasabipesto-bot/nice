@@ -1,0 +1,34 @@
+sievetest 10054..10055 cut 1/25: digits 10053, errors 0, kept low 5 (true 1), kept high 9 (true 5)
+b=10054 ends(3/40) == enum: identical, 0 E lines
+b=10054 ends(1/25) == brute list: identical, 6 E lines
+sievetest 18028..18029 cut 1/25: digits 18027, errors 0, kept low 7 (true 4), kept high 6 (true 1)
+b=18028 ends(3/40) == enum: identical, 1 E lines
+b=18028 ends(1/25) == brute list: identical, 5 E lines
+sievetest 27010..27011 cut 1/25: digits 27009, errors 0, kept low 11 (true 4), kept high 7 (true 3)
+b=27010 ends(3/40) == enum: identical, 0 E lines
+b=27010 ends(1/25) == brute list: identical, 7 E lines
+sievetest 44992..44993 cut 1/25: digits 44991, errors 0, kept low 8 (true 6), kept high 7 (true 2)
+b=44992 ends(3/40) == enum: identical, 0 E lines
+b=44992 ends(1/25) == brute list: identical, 8 E lines
+sievetest 63010..63011 cut 1/25: digits 63009, errors 0, kept low 9 (true 1), kept high 9 (true 2)
+b=63010 ends(3/40) == enum: identical, 0 E lines
+b=63010 ends(1/25) == brute list: identical, 3 E lines
+sievetest 89758..89759 cut 1/25: digits 89757, errors 0, kept low 21 (true 6), kept high 25 (true 8)
+b=89758 ends(3/40) == enum: identical, 1 E lines
+b=89758 ends(1/25) == brute list: identical, 14 E lines
+sievetest 108064..108065 cut 1/25: digits 108063, errors 0, kept low 20 (true 7), kept high 28 (true 12)
+b=108064 ends(3/40) == enum: identical, 2 E lines
+b=108064 ends(1/25) == brute list: identical, 19 E lines
+sievetest 135118..135119 cut 1/25: digits 135117, errors 0, kept low 6 (true 2), kept high 9 (true 3)
+b=135118 ends(3/40) == enum: identical, 0 E lines
+b=135118 ends(1/25) == brute list: identical, 5 E lines
+sievetest 162118..162119 cut 1/25: digits 162117, errors 0, kept low 9 (true 2), kept high 7 (true 3)
+b=162118 ends(3/40) == enum: identical, 0 E lines
+b=162118 ends(1/25) == brute list: identical, 5 E lines
+sievetest 198028..198029 cut 1/25: digits 198027, errors 0, kept low 7 (true 1), kept high 6 (true 2)
+b=198028 ends(3/40) == enum: identical, 0 E lines
+b=198028 ends(1/25) == brute list: identical, 3 E lines
+
+real	0m31.259s
+user	0m31.161s
+sys	0m0.185s

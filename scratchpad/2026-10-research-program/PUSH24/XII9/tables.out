@@ -1,0 +1,194 @@
+====================================================================================================
+M0 = 1000000   m0 = 9000000   B = 20
+Ebar_9(m0) = 0.112237   Ebar_1(m0) = 0.336711   (thresholds 1/2 - Ebar: 0.387763, 0.163289)
+no small frequency at all: S9_empty = 0.005313, S1_empty = 0.002284
+
+3 | x: classes q0 x'^3 = t (mod 3M) not excluded by the certificate: 17
+  q0 =  1: |t| in {1, 2, 3, 4}   walls: (q, tau) = (1,27), (1,54), (1,81), (1,108); 900 q|tau| <= 97200; run bound + 6 <= 500877.5 = 0.05565 m0 (E = 796500)
+           S9 = 2.8724, 1.2859, 0.7126, 0.4178
+  q0 =  2: |t| in {1, 3}   EVEN: residual (K9 is |t| = 1 of q0 = 2)
+           S9 = 2.4346, 0.6713
+  q0 =  3: |t| in {3}   walls: (q, tau) = (1,27); 900 q|tau| <= 24300; run bound + 6 <= 500877.5 = 0.05565 m0 (E = 796500)
+           S9 = 0.6276
+  q0 =  4: |t| in {1, 3}   EVEN: residual
+           S9 = 1.4825, 0.5819
+  q0 =  5: |t| in {1, 2, 3}   walls: (q, tau) = (5,27), (5,54), (5,81); 900 q|tau| <= 364500; run bound + 6 <= 502102.7 = 0.05579 m0 (E = 796500)
+           S9 = 1.1578, 0.8381, 0.5334
+  q0 =  6: |t| in {3}   EVEN: residual
+           S9 = 0.4790
+  q0 =  7: |t| in {1, 2, 3}   walls: (q, tau) = (7,27), (7,54), (7,81); 900 q|tau| <= 510300; run bound + 6 <= 502545.2 = 0.05584 m0 (E = 796500)
+           S9 = 0.7295, 0.5907, 0.4193
+  q0 =  8: |t| in {1}   EVEN: residual
+           S9 = 0.5873
+
+3 !| x: classes q0 x^3 = tau (mod m) not excluded by the certificate: 78
+  q0 =  1:  23 values of |tau|, from 1 to 100   walls: 900 q|tau| <= 90000; run bound + 6 <= 504303.6 = 0.05603 m0
+           |tau| in {1, 8, 10, 17, 19, 26, 28, 35, 37, 44, 46, 53, 55, 62, 64, 71, 73, 80, 82, 89, 91, 98, 100}
+           largest S1 = 3.6422 (|tau| = 1), smallest listed S1 = 0.1758
+  q0 =  2:  11 values of |tau|, from 7 to 97   EVEN: residual
+           |tau| in {7, 11, 25, 29, 43, 47, 61, 65, 79, 83, 97}
+           largest S1 = 1.5124 (|tau| = 7), smallest listed S1 = 0.1733
+  q0 =  4:  10 values of |tau|, from 5 to 85   EVEN: residual
+           |tau| in {5, 13, 23, 31, 41, 49, 59, 67, 77, 85}
+           largest S1 = 0.6282 (|tau| = 5), smallest listed S1 = 0.1818
+  q0 =  5:  15 values of |tau|, from 4 to 77   walls: 900 q|tau| <= 346500; run bound + 6 <= 505020.4 = 0.05611 m0
+           |tau| in {4, 13, 14, 22, 23, 31, 32, 41, 49, 58, 59, 67, 68, 76, 77}
+           largest S1 = 0.4404 (|tau| = 4), smallest listed S1 = 0.1916
+  q0 =  7:  13 values of |tau|, from 2 to 65   walls: 900 q|tau| <= 409500; run bound + 6 <= 508322.3 = 0.05648 m0
+           |tau| in {2, 11, 16, 20, 25, 29, 34, 38, 43, 47, 52, 61, 65}
+           largest S1 = 0.2617 (|tau| = 2), smallest listed S1 = 0.1745
+  q0 =  8:   6 values of |tau|, from 1 to 53   EVEN: residual
+           |tau| in {1, 17, 19, 35, 37, 53}
+           largest S1 = 0.2084 (|tau| = 1), smallest listed S1 = 0.1650
+
+wall hypothesis M0 >= 900 q |tau| for every odd class: needs M0 >= 510300 : OK
+====================================================================================================
+M0 = 1500000   m0 = 13500000   B = 20
+Ebar_9(m0) = 0.091641   Ebar_1(m0) = 0.274922   (thresholds 1/2 - Ebar: 0.408359, 0.225078)
+no small frequency at all: S9_empty = 0.005313, S1_empty = 0.002284
+
+3 | x: classes q0 x'^3 = t (mod 3M) not excluded by the certificate: 17
+  q0 =  1: |t| in {1, 2, 3, 4}   walls: (q, tau) = (1,27), (1,54), (1,81), (1,108); 900 q|tau| <= 97200; run bound + 6 <= 751061.0 = 0.05563 m0 (E = 1194750)
+           S9 = 2.8724, 1.2858, 0.7125, 0.4176
+  q0 =  2: |t| in {1, 3}   EVEN: residual (K9 is |t| = 1 of q0 = 2)
+           S9 = 2.4346, 0.6713
+  q0 =  3: |t| in {3}   walls: (q, tau) = (1,27); 900 q|tau| <= 24300; run bound + 6 <= 751061.0 = 0.05563 m0 (E = 1194750)
+           S9 = 0.6275
+  q0 =  4: |t| in {1, 3}   EVEN: residual
+           S9 = 1.4825, 0.5819
+  q0 =  5: |t| in {1, 2, 3}   walls: (q, tau) = (5,27), (5,54), (5,81); 900 q|tau| <= 364500; run bound + 6 <= 752513.1 = 0.05574 m0 (E = 1194750)
+           S9 = 1.1578, 0.8381, 0.5334
+  q0 =  6: |t| in {3}   EVEN: residual
+           S9 = 0.4790
+  q0 =  7: |t| in {1, 2, 3}   walls: (q, tau) = (7,27), (7,54), (7,81); 900 q|tau| <= 510300; run bound + 6 <= 753030.8 = 0.05578 m0 (E = 1194750)
+           S9 = 0.7295, 0.5907, 0.4193
+  q0 =  8: |t| in {1}   EVEN: residual
+           S9 = 0.5873
+
+3 !| x: classes q0 x^3 = tau (mod m) not excluded by the certificate: 56
+  q0 =  1:  19 values of |tau|, from 1 to 82   walls: 900 q|tau| <= 73800; run bound + 6 <= 755257.2 = 0.05594 m0
+           |tau| in {1, 8, 10, 17, 19, 26, 28, 35, 37, 44, 46, 53, 55, 62, 64, 71, 73, 80, 82}
+           largest S1 = 3.6422 (|tau| = 1), smallest listed S1 = 0.2443
+  q0 =  2:   9 values of |tau|, from 7 to 79   EVEN: residual
+           |tau| in {7, 11, 25, 29, 43, 47, 61, 65, 79}
+           largest S1 = 1.5124 (|tau| = 7), smallest listed S1 = 0.2375
+  q0 =  4:   8 values of |tau|, from 5 to 67   EVEN: residual
+           |tau| in {5, 13, 23, 31, 41, 49, 59, 67}
+           largest S1 = 0.6282 (|tau| = 5), smallest listed S1 = 0.2536
+  q0 =  5:  12 values of |tau|, from 4 to 67   walls: 900 q|tau| <= 301500; run bound + 6 <= 756086.5 = 0.05601 m0
+           |tau| in {4, 13, 14, 22, 23, 31, 32, 41, 49, 58, 59, 67}
+           largest S1 = 0.4404 (|tau| = 4), smallest listed S1 = 0.2276
+  q0 =  7:   8 values of |tau|, from 2 to 38   walls: 900 q|tau| <= 239400; run bound + 6 <= 760106.1 = 0.05630 m0
+           |tau| in {2, 11, 16, 20, 25, 29, 34, 38}
+           largest S1 = 0.2617 (|tau| = 2), smallest listed S1 = 0.2273
+
+wall hypothesis M0 >= 900 q |tau| for every odd class: needs M0 >= 510300 : OK
+====================================================================================================
+M0 = 4000000   m0 = 36000000   B = 20
+Ebar_9(m0) = 0.056118   Ebar_1(m0) = 0.168354   (thresholds 1/2 - Ebar: 0.443882, 0.331646)
+no small frequency at all: S9_empty = 0.005313, S1_empty = 0.002284
+
+3 | x: classes q0 x'^3 = t (mod 3M) not excluded by the certificate: 15
+  q0 =  1: |t| in {1, 2, 3}   walls: (q, tau) = (1,27), (1,54), (1,81); 900 q|tau| <= 72900; run bound + 6 <= 2001694.0 = 0.05560 m0 (E = 3186000)
+           S9 = 2.8723, 1.2857, 0.7123
+  q0 =  2: |t| in {1, 3}   EVEN: residual (K9 is |t| = 1 of q0 = 2)
+           S9 = 2.4346, 0.6713
+  q0 =  3: |t| in {3}   walls: (q, tau) = (1,27); 900 q|tau| <= 24300; run bound + 6 <= 2001694.0 = 0.05560 m0 (E = 3186000)
+           S9 = 0.6275
+  q0 =  4: |t| in {1, 3}   EVEN: residual
+           S9 = 1.4825, 0.5819
+  q0 =  5: |t| in {1, 2, 3}   walls: (q, tau) = (5,27), (5,54), (5,81); 900 q|tau| <= 364500; run bound + 6 <= 2003928.5 = 0.05566 m0 (E = 3186000)
+           S9 = 1.1578, 0.8381, 0.5334
+  q0 =  6: |t| in {3}   EVEN: residual
+           S9 = 0.4790
+  q0 =  7: |t| in {1, 2}   walls: (q, tau) = (7,27), (7,54); 900 q|tau| <= 340200; run bound + 6 <= 2004705.5 = 0.05569 m0 (E = 3186000)
+           S9 = 0.7295, 0.5907
+  q0 =  8: |t| in {1}   EVEN: residual
+           S9 = 0.5873
+
+3 !| x: classes q0 x^3 = tau (mod m) not excluded by the certificate: 36
+  q0 =  1:  15 values of |tau|, from 1 to 64   walls: 900 q|tau| <= 57600; run bound + 6 <= 2008546.3 = 0.05579 m0
+           |tau| in {1, 8, 10, 17, 19, 26, 28, 35, 37, 44, 46, 53, 55, 62, 64}
+           largest S1 = 3.6422 (|tau| = 1), smallest listed S1 = 0.3426
+  q0 =  2:   7 values of |tau|, from 7 to 61   EVEN: residual
+           |tau| in {7, 11, 25, 29, 43, 47, 61}
+           largest S1 = 1.5124 (|tau| = 7), smallest listed S1 = 0.3419
+  q0 =  4:   6 values of |tau|, from 5 to 49   EVEN: residual
+           |tau| in {5, 13, 23, 31, 41, 49}
+           largest S1 = 0.6282 (|tau| = 5), smallest listed S1 = 0.3595
+  q0 =  5:   8 values of |tau|, from 4 to 41   walls: 900 q|tau| <= 184500; run bound + 6 <= 2009763.8 = 0.05583 m0
+           |tau| in {4, 13, 14, 22, 23, 31, 32, 41}
+           largest S1 = 0.4404 (|tau| = 4), smallest listed S1 = 0.3358
+
+wall hypothesis M0 >= 900 q |tau| for every odd class: needs M0 >= 364500 : OK
+====================================================================================================
+M0 = 10000000   m0 = 90000000   B = 20
+Ebar_9(m0) = 0.035492   Ebar_1(m0) = 0.106476   (thresholds 1/2 - Ebar: 0.464508, 0.393524)
+no small frequency at all: S9_empty = 0.005313, S1_empty = 0.002284
+
+3 | x: classes q0 x'^3 = t (mod 3M) not excluded by the certificate: 15
+  q0 =  1: |t| in {1, 2, 3}   walls: (q, tau) = (1,27), (1,54), (1,81); 900 q|tau| <= 72900; run bound + 6 <= 5002643.0 = 0.05558 m0 (E = 7965000)
+           S9 = 2.8723, 1.2856, 0.7122
+  q0 =  2: |t| in {1, 3}   EVEN: residual (K9 is |t| = 1 of q0 = 2)
+           S9 = 2.4346, 0.6712
+  q0 =  3: |t| in {3}   walls: (q, tau) = (1,27); 900 q|tau| <= 24300; run bound + 6 <= 5002643.0 = 0.05558 m0 (E = 7965000)
+           S9 = 0.6275
+  q0 =  4: |t| in {1, 3}   EVEN: residual
+           S9 = 1.4825, 0.5819
+  q0 =  5: |t| in {1, 2, 3}   walls: (q, tau) = (5,27), (5,54), (5,81); 900 q|tau| <= 364500; run bound + 6 <= 5006050.5 = 0.05562 m0 (E = 7965000)
+           S9 = 1.1578, 0.8381, 0.5334
+  q0 =  6: |t| in {3}   EVEN: residual
+           S9 = 0.4790
+  q0 =  7: |t| in {1, 2}   walls: (q, tau) = (7,27), (7,54); 900 q|tau| <= 340200; run bound + 6 <= 5007216.3 = 0.05564 m0 (E = 7965000)
+           S9 = 0.7295, 0.5907
+  q0 =  8: |t| in {1}   EVEN: residual
+           S9 = 0.5873
+
+3 !| x: classes q0 x^3 = tau (mod m) not excluded by the certificate: 29
+  q0 =  1:  13 values of |tau|, from 1 to 55   walls: 900 q|tau| <= 49500; run bound + 6 <= 5013477.4 = 0.05571 m0
+           |tau| in {1, 8, 10, 17, 19, 26, 28, 35, 37, 44, 46, 53, 55}
+           largest S1 = 3.6422 (|tau| = 1), smallest listed S1 = 0.4419
+  q0 =  2:   6 values of |tau|, from 7 to 47   EVEN: residual
+           |tau| in {7, 11, 25, 29, 43, 47}
+           largest S1 = 1.5124 (|tau| = 7), smallest listed S1 = 0.4988
+  q0 =  4:   5 values of |tau|, from 5 to 41   EVEN: residual
+           |tau| in {5, 13, 23, 31, 41}
+           largest S1 = 0.6282 (|tau| = 5), smallest listed S1 = 0.4174
+  q0 =  5:   5 values of |tau|, from 4 to 23   walls: 900 q|tau| <= 103500; run bound + 6 <= 5015277.0 = 0.05573 m0
+           |tau| in {4, 13, 14, 22, 23}
+           largest S1 = 0.4404 (|tau| = 4), smallest listed S1 = 0.4036
+
+wall hypothesis M0 >= 900 q |tau| for every odd class: needs M0 >= 364500 : OK
+====================================================================================================
+M0 = 100000000   m0 = 900000000   B = 20
+Ebar_9(m0) = 0.011224   Ebar_1(m0) = 0.033671   (thresholds 1/2 - Ebar: 0.488776, 0.466329)
+no small frequency at all: S9_empty = 0.005313, S1_empty = 0.002284
+
+3 | x: classes q0 x'^3 = t (mod 3M) not excluded by the certificate: 14
+  q0 =  1: |t| in {1, 2, 3}   walls: (q, tau) = (1,27), (1,54), (1,81); 900 q|tau| <= 72900; run bound + 6 <= 50008226.0 = 0.05556 m0 (E = 79650000)
+           S9 = 2.8723, 1.2856, 0.7122
+  q0 =  2: |t| in {1, 3}   EVEN: residual (K9 is |t| = 1 of q0 = 2)
+           S9 = 2.4346, 0.6712
+  q0 =  3: |t| in {3}   walls: (q, tau) = (1,27); 900 q|tau| <= 24300; run bound + 6 <= 50008226.0 = 0.05556 m0 (E = 79650000)
+           S9 = 0.6275
+  q0 =  4: |t| in {1, 3}   EVEN: residual
+           S9 = 1.4825, 0.5818
+  q0 =  5: |t| in {1, 2, 3}   walls: (q, tau) = (5,27), (5,54), (5,81); 900 q|tau| <= 364500; run bound + 6 <= 50018534.4 = 0.05558 m0 (E = 79650000)
+           S9 = 1.1578, 0.8381, 0.5334
+  q0 =  7: |t| in {1, 2}   walls: (q, tau) = (7,27), (7,54); 900 q|tau| <= 340200; run bound + 6 <= 50021987.5 = 0.05558 m0 (E = 79650000)
+           S9 = 0.7295, 0.5907
+  q0 =  8: |t| in {1}   EVEN: residual
+           S9 = 0.5873
+
+3 !| x: classes q0 x^3 = tau (mod m) not excluded by the certificate: 22
+  q0 =  1:  12 values of |tau|, from 1 to 53   walls: 900 q|tau| <= 47700; run bound + 6 <= 50042487.4 = 0.05560 m0
+           |tau| in {1, 8, 10, 17, 19, 26, 28, 35, 37, 44, 46, 53}
+           largest S1 = 3.6422 (|tau| = 1), smallest listed S1 = 0.4676
+  q0 =  2:   6 values of |tau|, from 7 to 47   EVEN: residual
+           |tau| in {7, 11, 25, 29, 43, 47}
+           largest S1 = 1.5124 (|tau| = 7), smallest listed S1 = 0.4988
+  q0 =  4:   4 values of |tau|, from 5 to 31   EVEN: residual
+           |tau| in {5, 13, 23, 31}
+           largest S1 = 0.6282 (|tau| = 5), smallest listed S1 = 0.4930
+
+wall hypothesis M0 >= 900 q |tau| for every odd class: needs M0 >= 364500 : OK

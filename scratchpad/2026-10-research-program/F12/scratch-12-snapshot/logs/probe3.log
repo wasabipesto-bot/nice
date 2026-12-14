@@ -1,0 +1,65 @@
+Nat.length_digits : ∀ (b n : ℕ), 1 < b → n ≠ 0 → (b.digits n).length = Nat.log b n + 1
+@Nat.digits_length_le_iff : ∀ {b k : ℕ}, 1 < b → ∀ (n : ℕ), (b.digits n).length ≤ k ↔ n < b ^ k
+@Nat.lt_digits_length_iff : ∀ {b k : ℕ}, 1 < b → ∀ (n : ℕ), k < (b.digits n).length ↔ b ^ k ≤ n
+Nat.mod_mul_right_div_self : ∀ (m n k : ℕ), m % (n * k) / n = m / n % k
+@Real.tsum_eq_tsum_fourier_of_rpow_decay : ∀ {f : ℝ → ℂ},
+  Continuous f →
+    ∀ {b : ℝ},
+      1 < b →
+        (f =O[Filter.cocompact ℝ] fun x => |x| ^ (-b)) →
+          (FourierTransform.fourier f =O[Filter.cocompact ℝ] fun x => |x| ^ (-b)) →
+            ∀ (x : ℝ), ∑' (n : ℤ), f (x + ↑n) = ∑' (n : ℤ), FourierTransform.fourier f ↑n * (fourier n) ↑x
+SchwartzMap.tsum_eq_tsum_fourier : ∀ (f : SchwartzMap ℝ ℂ) (x : ℝ),
+  ∑' (n : ℤ), f (x + ↑n) = ∑' (n : ℤ), (FourierTransform.fourier f) ↑n * (fourier n) ↑x
+@gaussSum_sq : ∀ {R : Type u_1} [inst : Field R] [inst_1 : Fintype R] {R' : Type u_2} [inst_2 : CommRing R']
+  [IsDomain R'] {χ : MulChar R R'},
+  χ ≠ 1 → χ.IsQuadratic → ∀ {ψ : AddChar R R'}, ψ.IsPrimitive → gaussSum χ ψ ^ 2 = χ (-1) * ↑(Fintype.card R)
+@gaussSum_mul_gaussSum_eq_card : ∀ {R : Type u_1} [inst : Field R] [inst_1 : Fintype R] {R' : Type u_2}
+  [inst_2 : CommRing R'] [IsDomain R'] {χ : MulChar R R'},
+  χ ≠ 1 → ∀ {ψ : AddChar R R'}, ψ.IsPrimitive → gaussSum χ ψ * gaussSum χ⁻¹ ψ⁻¹ = ↑(Fintype.card R)
+Nat.add_mul_div_left : ∀ (x z : ℕ) {y : ℕ}, 0 < y → (x + y * z) / y = x / y + z
+@Nat.ModEq.add_right_cancel' : ∀ {n a b : ℕ} (c : ℕ), a + c ≡ b + c [MOD n] → a ≡ b [MOD n]
+@Nat.Coprime.dvd_of_dvd_mul_left : ∀ {k m n : ℕ}, k.Coprime m → k ∣ m * n → k ∣ n
+@norm_sum_le_of_le : ∀ {ι : Type u_1} {E : Type u_2} [inst : SeminormedAddCommGroup E] (s : Finset ι) {f : ι → E}
+  {n : ι → ℝ}, (∀ b ∈ s, ‖f b‖ ≤ n b) → ‖∑ b ∈ s, f b‖ ≤ ∑ b ∈ s, n b
+@add_sum_erase : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] [inst_1 : DecidableEq ι] (s : Finset ι)
+  (f : ι → M) {a : ι}, a ∈ s → f a + ∑ x ∈ s.erase a, f x = ∑ x ∈ s, f x
+@sum_eq_single : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι),
+  (∀ b ∈ s, b ≠ a → f b = 0) → (a ∉ s → f a = 0) → ∑ x ∈ s, f x = f a
+@mul_sum : ∀ {ι : Type u_1} {R : Type u_2} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R) (a : R),
+  a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+@Complex.re_sum : ∀ {α : Type u_1} (s : Finset α) (f : α → ℂ), (∑ i ∈ s, f i).re = ∑ i ∈ s, (f i).re
+Complex.conj_re : ∀ (z : ℂ), ((starRingEnd ℂ) z).re = z.re
+Complex.exp_conj : ∀ (x : ℂ), Complex.exp ((starRingEnd ℂ) x) = (starRingEnd ℂ) (Complex.exp x)
+@sum_product' : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : AddCommMonoid β] (s : Finset γ) (t : Finset α)
+  (f : γ → α → β), ∑ x ∈ s ×ˢ t, f x.1 x.2 = ∑ x ∈ s, ∑ y ∈ t, f x y
+@sum_sigma' : ∀ {α : Type u_1} {β : Type u_2} [inst : AddCommMonoid β] {σ : α → Type u_3} (s : Finset α)
+  (t : (a : α) → Finset (σ a)) (f : (a : α) → σ a → β), ∑ a ∈ s, ∑ s ∈ t a, f a s = ∑ x ∈ s.sigma t, f x.fst x.snd
+F12/Probe3.lean:25:8: error(lean.unknownIdentifier): Unknown constant `Finset.inner_mul_le_norm_mul_norm`
+F12/Probe3.lean:26:8: error(lean.unknownIdentifier): Unknown identifier `inner_mul_le_norm_mul_norm`
+@sum_mul_sq_le_sq_mul_sq : ∀ {ι : Type u_1} {R : Type u_2} [inst : CommSemiring R] [inst_1 : LinearOrder R]
+  [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) (f g : ι → R),
+  (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2
+@sq_sum_le_card_mul_sum_sq : ∀ {ι : Type u_1} {α : Type u_2} [inst : Semiring α] [inst_1 : LinearOrder α]
+  [IsStrictOrderedRing α] [ExistsAddOfLE α] {s : Finset ι} {f : ι → α}, (∑ i ∈ s, f i) ^ 2 ≤ ↑(#s) * ∑ i ∈ s, f i ^ 2
+Complex.sq_norm : ∀ (z : ℂ), ‖z‖ ^ 2 = Complex.normSq z
+@RCLike.mul_conj : ∀ {K : Type u_1} [inst : RCLike K] (z : K), z * (starRingEnd K) z = ↑‖z‖ ^ 2
+Complex.ofReal_cos : ∀ (x : ℝ), ↑(Real.cos x) = Complex.cos ↑x
+Complex.exp_ofReal_mul_I_re : ∀ (x : ℝ), (Complex.exp (↑x * Complex.I)).re = Real.cos x
+Complex.cos_ofReal_re : ∀ (x : ℝ), (Complex.cos ↑x).re = Real.cos x
+Real.cos_sq_le_one : ∀ (x : ℝ), Real.cos x ^ 2 ≤ 1
+@Real.one_sub_sq_div_two_le_cos : ∀ {x : ℝ}, 1 - x ^ 2 / 2 ≤ Real.cos x
+@Nat.cast_sub : ∀ {R : Type u_1} [inst : AddGroupWithOne R] {m n : ℕ}, m ≤ n → ↑(n - m) = ↑n - ↑m
+Int.natCast_emod : ∀ (m n : ℕ), ↑(m % n) = ↑m % ↑n
+Int.emod_emod_of_dvd : ∀ (n : ℤ) {m k : ℤ}, m ∣ k → n % k % m = n % m
+@Int.ModEq.cancel_right_div_gcd : ∀ {m a b c : ℤ}, 0 < m → a * c ≡ b * c [ZMOD m] → a ≡ b [ZMOD m / ↑(m.gcd c)]
+F12/Probe3.lean:40:8: error(lean.unknownIdentifier): Unknown constant `Int.gcd_eq_one_iff_coprime`
+@IsCoprime.dvd_of_dvd_mul_left : ∀ {R : Type u_1} [inst : CommSemiring R] {x y z : R}, IsCoprime x y → x ∣ y * z → x ∣ z
+Nat.sub_one_mul : ∀ (n m : ℕ), (n - 1) * m = n * m - m
+WeylTop.norm_ee : ∀ (x : ℝ), ‖WeylTop.ee x‖ = 1
+WeylTop.ee_add : ∀ (x y : ℝ), WeylTop.ee (x + y) = WeylTop.ee x * WeylTop.ee y
+WeylTop.ee_mul_conj : ∀ (x y : ℝ), WeylTop.ee x * (starRingEnd ℂ) (WeylTop.ee y) = WeylTop.ee (x - y)
+WeylTop.ee_intCast : ∀ (z : ℤ), WeylTop.ee ↑z = 1
+WeylTop.distInt_le : ∀ (x : ℝ) (z : ℤ), WeylTop.distInt x ≤ |x - ↑z|
+WeylTop.linear_sum_bound : ∀ (γ₀ γ₁ : ℝ) (M : ℕ),
+  ‖∑ m ∈ range M, WeylTop.ee (γ₀ + γ₁ * ↑m)‖ * WeylTop.distInt γ₁ ≤ 1 / 2

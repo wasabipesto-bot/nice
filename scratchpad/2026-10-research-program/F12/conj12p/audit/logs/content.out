@@ -1,0 +1,22 @@
+Nice 10 69: True digits: [9, 6] = [9]*1+[6]*1 (c=9,a=6)
+b=3 (m=2 prime): two-run nice = []
+b=4 (m=3 prime): two-run nice = []
+b=6 (m=5 prime): two-run nice = []
+b=8 (m=7 prime): two-run nice = []
+b=12 (m=11 prime): two-run nice = []
+b=14 (m=13 prime): two-run nice = []
+b=18 (m=17 prime): two-run nice = []
+b=20 (m=19 prime): two-run nice = []
+b=24 (m=23 prime): two-run nice = []
+b=30 (m=29 prime): two-run nice = []
+b=32 (m=31 prime): two-run nice = []
+b=38 (m=37 prime): two-run nice = []
+b=42 (m=41 prime): two-run nice = []
+b=44 (m=43 prime): two-run nice = []
+b=48 (m=47 prime): two-run nice = []
+b=54 (m=53 prime): two-run nice = []
+b=60 (m=59 prime): two-run nice = []
+b=62 (m=61 prime): two-run nice = []
+least b>=2^24 with b-1 prime: 16777260 b%5= 0 b%4= 0
+least such with b%5!=1: 16777260 b%5= 0 b%4= 0
+b=16777260: u=1677726 v=1677726 a=16777249 c=0 len(n^2),len(n^3)=(6710904, 10066356) sum=16777260=b; n = s = 16777258 mod m, digit-sum condition holds

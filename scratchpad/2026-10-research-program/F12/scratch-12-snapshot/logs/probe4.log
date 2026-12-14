@@ -1,0 +1,19 @@
+@Nat.div_mod_unique : ∀ {b a d c : ℕ}, 0 < b → (a / b = d ∧ a % b = c ↔ c + b * d = a ∧ c < b)
+Complex.norm_exp_I_mul_ofReal_sub_one : ∀ (x : ℝ), ‖Complex.exp (Complex.I * ↑x) - 1‖ = ‖2 * Real.sin (x / 2)‖
+Real.abs_cos_le_one : ∀ (x : ℝ), |Real.cos x| ≤ 1
+@Nat.sub_mod_eq_zero_of_mod_eq : ∀ {m k n : ℕ}, m % k = n % k → (m - n) % k = 0
+@Int.emod_eq_of_lt : ∀ {a b : ℤ}, 0 ≤ a → a < b → a % b = a
+@Nat.Prime.dvd_of_dvd_pow : ∀ {p m n : ℕ}, Nat.Prime p → p ∣ m ^ n → p ∣ m
+Nat.choose_two_right : ∀ (n : ℕ), n.choose 2 = n * (n - 1) / 2
+Nat.mod_add_div : ∀ (m k : ℕ), m % k + k * (m / k) = m
+@Finset.sum_add_distrib : ∀ {ι : Type u_1} {M : Type u_2} {s : Finset ι} [inst : AddCommMonoid M] {f g : ι → M},
+  ∑ x ∈ s, (f x + g x) = ∑ x ∈ s, f x + ∑ x ∈ s, g x
+@Nat.pow_le_pow_left : ∀ {n m : ℕ}, n ≤ m → ∀ (i : ℕ), n ^ i ≤ m ^ i
+Nat.pow_mod : ∀ (a b n : ℕ), a ^ b % n = (a % n) ^ b % n
+@Complex.exp_eq_one_iff : ∀ {x : ℂ}, Complex.exp x = 1 ↔ ∃ n, x = ↑n * (2 * ↑Real.pi * Complex.I)
+@mul_le_mul : ∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c d : α} [PosMulMono α]
+  [MulPosMono α], a ≤ b → c ≤ d → 0 ≤ c → 0 ≤ b → a * c ≤ b * d
+@Finset.sum_le_sum : ∀ {ι : Type u_1} {N : Type u_2} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N}
+  {s : Finset ι} [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+@List.Nodup.getElem_inj_iff : ∀ {α : Type u_1} {l : List α},
+  l.Nodup → ∀ {i : ℕ} {hi : i < l.length} {j : ℕ} {hj : j < l.length}, l[i] = l[j] ↔ i = j

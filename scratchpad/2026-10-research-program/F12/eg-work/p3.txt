@@ -1,0 +1,46 @@
+### rho_bound
+  have hb' : 16777216 ≤ b := hb
+  obtain ⟨hT1, hT2⟩ := TT_bounds hb
+  have hn2 : b - 1 ≤ 20 * TT b + 68 := by omega
+  have hn3 : 16777215 ≤ b - 1 := by omega
+  have hbm : (b : ℝ) = ((b - 1 : ℕ) : ℝ) + 1 := by
+    rw [Nat.cast_sub (by omega)]; push_cast; ring
+  rw [hbm]
+  generalize b - 1 = m at hn2 hn3 ⊢
+  generalize TT b = T at hn2 ⊢
+  have hmR : (16777215 : ℝ) ≤ m := by exact_mod_cast hn3
+  have hT : ((m : ℝ) - 68) / 20 ≤ T := by
+    have : (m : ℝ) ≤ 20 * T + 68 := by exact_mod_cast hn2
+    rw [div_le_iff₀ (by norm_num)]; linarith
+  have hr : (4095 : ℝ) ≤ Real.sqrt (m : ℝ) := by
+    rw [Real.le_sqrt (by norm_num) (by positivity)]
+    norm_num
+    linarith
+  have hr2 : Real.sqrt (m : ℝ) ^ 2 = m := Real.sq_sqrt (by positivity)
+  generalize Real.sqrt (m : ℝ) = r at hr hr2 ⊢
+  have hpoly : 1600 * (r ^ 2 + 1) * r ≤ 393 / 1000 * (r ^ 2 - 68) ^ 2 := by
+    have ht : 0 ≤ r - 4095 := by linarith
+    nlinarith [mul_nonneg ht ht, mul_nonneg (mul_nonneg ht ht) ht,
+      mul_nonneg (mul_nonneg ht ht) (mul_nonneg ht ht)]
+  rw [← hr2] at hT ⊢
+  have hT0 : (0 : ℝ) ≤ (r ^ 2 - 68) / 20 := by
+    apply div_nonneg _ (by norm_num); nlinarith
+  have hTT := pow_le_pow_left₀ hT0 hT 2
+  have e : ((r ^ 2 - 68) / 20) ^ 2 = (r ^ 2 - 68) ^ 2 / 400 := by ring
+  rw [e] at hTT
+  nlinarith
+### cert_kappa
+  have hb' : 16777216 ≤ b := hb
+  obtain ⟨hT1, hT2⟩ := TT_bounds hb
+  have hc := cert (by omega) hp hx (by omega) I J α β hα hα' hβ hβ' A Y hY k₀ hne
+  have hBR : (16777216 : ℝ) ≤ (b : ℝ) := by exact_mod_cast hb'
+  have hnI : (TT b : ℝ) ≤ 2 * (I.card : ℝ) := by exact_mod_cast hI
+  have hnJ : (TT b : ℝ) ≤ 2 * (J.card : ℝ) := by exact_mod_cast hJ
+  have hc' := le_of_le_of_eq hc (by ring : _ = (TT b : ℝ) * Real.sqrt ((b - 1 : ℕ) : ℝ)
+      * ((I.card : ℝ) + J.card) / 2
+      + 2 * (((b : ℝ) + 2) / (4 * (b : ℝ) ^ 2)) * (‖∑ i ∈ I, ee ((α i : ℝ) / b)‖
+        * ‖∑ j ∈ J, ee ((β j : ℝ) / b)‖
+        * ‖∑ k ∈ range (TT b), ee ((k : ℝ) * ((x : ℝ) ^ 3 / ((b - 1 : ℕ) : ℝ)))‖ ^ 2)
+      + 2 * ct b (2 * b - 2) * (I.card * J.card * (TT b : ℝ) ^ 2))
+  exact kappa_real hBR (by positivity) (by positivity) (by positivity) hnI hnJ
+    (Real.sqrt_nonneg _) (by positivity) (rho_bound hb) (ct_top (by omega)) hc'

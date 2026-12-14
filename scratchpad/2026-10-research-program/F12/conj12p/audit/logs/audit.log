@@ -1,0 +1,55 @@
+F12.conj12_prime : ∀ (b n u v a c : ℕ),
+  16777216 ≤ b →
+    Nat.Prime (b - 1) →
+      1 ≤ u →
+        1 ≤ v →
+          a ≠ c → a ≠ 0 → a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → ¬Niceness.Nice b n
+'F12.conj12_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.conj12 : Prop :=
+∀ (b n u v a c : ℕ),
+  2 ≤ b →
+    1 ≤ u →
+      1 ≤ v →
+        a ≠ c →
+          a ≠ 0 →
+            a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → Niceness.Nice b n → b = 10 ∧ n = 69
+def Niceness.Nice : ℕ → ℕ → Prop :=
+fun b n => Niceness.Pandigital b (Niceness.word b 2 3 n)
+def Niceness.Pandigital : ℕ → List ℕ → Prop :=
+fun b w => w.Perm (List.range b)
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+audit_conj12_large_prime : ∀ (b n u v a c : ℕ),
+  2 ≤ b →
+    16777216 ≤ b →
+      Nat.Prime (b - 1) →
+        1 ≤ u →
+          1 ≤ v →
+            a ≠ c →
+              a ≠ 0 →
+                a < b →
+                  c < b → b.digits n = List.replicate v c ++ List.replicate u a → Niceness.Nice b n → b = 10 ∧ n = 69
+'audit_conj12_large_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_conj12_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nat  <-  Init.Prelude
+LE.le  <-  Init.Prelude
+instLENat  <-  Init.Prelude
+OfNat.ofNat  <-  Init.Prelude
+instOfNatNat  <-  Init.Prelude
+Nat.Prime  <-  Mathlib.Data.Nat.Prime.Defs
+HSub.hSub  <-  Init.Prelude
+instHSub  <-  Init.Prelude
+instSubNat  <-  Init.Prelude
+Ne  <-  Init.Core
+LT.lt  <-  Init.Prelude
+instLTNat  <-  Init.Prelude
+Eq  <-  Init.Prelude
+List  <-  Init.Prelude
+Nat.digits  <-  Mathlib.Data.Nat.Digits.Defs
+HAppend.hAppend  <-  Init.Prelude
+instHAppendOfAppend  <-  Init.Prelude
+List.instAppend  <-  Init.Data.List.Basic
+List.replicate  <-  Init.Data.List.Basic
+Not  <-  Init.Prelude
+Niceness.Nice  <-  NicenessConjectures.Basic
+declarations from F12 modules: 835; not under F12.: 0

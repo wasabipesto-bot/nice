@@ -1,0 +1,120 @@
+@List.getD_eq_getElem : ∀ {α : Type u_1} (l : List α) (d : α) {n : ℕ} (hn : n < l.length), l.getD n d = l[n]
+@List.getElem_mem : ∀ {α : Type u_1} {l : List α} {n : ℕ} (h : n < l.length), l[n] ∈ l
+@List.Nodup.of_append_left : ∀ {α : Type u_1} {l₁ l₂ : List α}, (l₁ ++ l₂).Nodup → l₁.Nodup
+@List.Nodup.of_append_right : ∀ {α : Type u_1} {l₁ l₂ : List α}, (l₁ ++ l₂).Nodup → l₂.Nodup
+@List.disjoint_of_nodup_append : ∀ {α : Type u_1} {l₁ l₂ : List α}, (l₁ ++ l₂).Nodup → l₁.Disjoint l₂
+@List.nodup_range : ∀ {n : ℕ}, (List.range n).Nodup
+@List.length_range : ∀ {n : ℕ}, (List.range n).length = n
+@List.length_append : ∀ {α : Type u_1} {as bs : List α}, (as ++ bs).length = as.length + bs.length
+@List.length_replicate : ∀ {α : Type u_1} {n : ℕ} {a : α}, (List.replicate n a).length = n
+@Nat.ofDigits_cons : ∀ {b hd : ℕ} {tl : List ℕ}, Nat.ofDigits b (hd :: tl) = hd + b * Nat.ofDigits b tl
+@Nat.ModEq.cancel_right_of_coprime : ∀ {m a b c : ℕ}, m.gcd c = 1 → a * c ≡ b * c [MOD m] → a ≡ b [MOD m]
+@Nat.ModEq.pow : ∀ {n a b : ℕ} (m : ℕ), a ≡ b [MOD n] → a ^ m ≡ b ^ m [MOD n]
+@Nat.Coprime.pow : ∀ {k l : ℕ} (m n : ℕ), k.Coprime l → (k ^ m).Coprime (l ^ n)
+@Nat.coprime_self_add_right : ∀ {m n : ℕ}, m.Coprime (m + n) ↔ m.Coprime n
+Nat.div_div_eq_div_mul : ∀ (m n k : ℕ), m / n / k = m / (n * k)
+F12/Probe1.lean:23:8: error(lean.unknownIdentifier): Unknown constant `Nat.div_mod_eq_mod_mul_div`
+@Nat.div_lt_iff_lt_mul : ∀ {k x y : ℕ}, 0 < k → (x / k < y ↔ x < y * k)
+@Nat.le_div_iff_mul_le : ∀ {k x y : ℕ}, 0 < k → (x ≤ y / k ↔ x * k ≤ y)
+@Nat.div_eq_of_lt_le : ∀ {k n m : ℕ}, k * n ≤ m → m < (k + 1) * n → m / n = k
+F12/Probe1.lean:27:8: error(lean.unknownIdentifier): Unknown constant `Nat.digits_len`
+F12/Probe1.lean:28:8: error(lean.unknownIdentifier): Unknown constant `Nat.digits_length_le_iff_lt_base_pow`
+F12/Probe1.lean:29:8: error(lean.unknownIdentifier): Unknown constant `Nat.lt_digits_length_iff_base_pow_le`
+F12/Probe1.lean:30:8: error(lean.unknownIdentifier): Unknown constant `Nat.digits_lt_base_pow_iff`
+@Nat.pow_dvd_pow_iff : ∀ {a b n : ℕ}, n ≠ 0 → (a ^ n ∣ b ^ n ↔ a ∣ b)
+@Nat.Coprime.dvd_of_dvd_mul_left : ∀ {k m n : ℕ}, k.Coprime m → k ∣ m * n → k ∣ n
+Nat.choose_two_right : ∀ (n : ℕ), n.choose 2 = n * (n - 1) / 2
+Nat.even_mul_pred_self : ∀ (n : ℕ), Even (n * (n - 1))
+Int.even_mul_pred_self : ∀ (n : ℤ), Even (n * (n - 1))
+@Int.ediv_mul_cancel : ∀ {a b : ℤ}, b ∣ a → a / b * b = a
+@Int.toNat_of_nonneg : ∀ {a : ℤ}, 0 ≤ a → ↑a.toNat = a
+Int.emod_nonneg : ∀ (a : ℤ) {b : ℤ}, b ≠ 0 → 0 ≤ a % b
+Int.emod_lt_of_pos : ∀ (a : ℤ) {b : ℤ}, 0 < b → a % b < b
+Int.emod_emod_of_dvd : ∀ (n : ℤ) {m k : ℤ}, m ∣ k → n % k % m = n % m
+Int.ModEq : ℤ → ℤ → ℤ → Prop
+@Int.ModEq.mul : ∀ {n a b c d : ℤ}, a ≡ b [ZMOD n] → c ≡ d [ZMOD n] → a * c ≡ b * d [ZMOD n]
+@Int.ModEq.pow : ∀ {n a b : ℤ} (m : ℕ), a ≡ b [ZMOD n] → a ^ m ≡ b ^ m [ZMOD n]
+Real.cos_add : ∀ (x y : ℝ), Real.cos (x + y) = Real.cos x * Real.cos y - Real.sin x * Real.sin y
+Real.cos_sub : ∀ (x y : ℝ), Real.cos (x - y) = Real.cos x * Real.cos y + Real.sin x * Real.sin y
+Real.sin_add : ∀ (x y : ℝ), Real.sin (x + y) = Real.sin x * Real.cos y + Real.cos x * Real.sin y
+Real.sin_sub : ∀ (x y : ℝ), Real.sin (x - y) = Real.sin x * Real.cos y - Real.cos x * Real.sin y
+@Real.cos_lt_cos_of_nonneg_of_le_pi : ∀ {x y : ℝ}, 0 ≤ x → y ≤ Real.pi → x < y → Real.cos y < Real.cos x
+Real.cos_two_pi_sub : ∀ (x : ℝ), Real.cos (2 * Real.pi - x) = Real.cos x
+Real.sin_two_pi_sub : ∀ (x : ℝ), Real.sin (2 * Real.pi - x) = -Real.sin x
+Real.sin_pi_sub : ∀ (x : ℝ), Real.sin (Real.pi - x) = Real.sin x
+Real.cos_pi_sub : ∀ (x : ℝ), Real.cos (Real.pi - x) = -Real.cos x
+@Real.sin_pos_of_pos_of_lt_pi : ∀ {x : ℝ}, 0 < x → x < Real.pi → 0 < Real.sin x
+Real.cos_add_int_mul_two_pi : ∀ (x : ℝ) (n : ℤ), Real.cos (x + ↑n * (2 * Real.pi)) = Real.cos x
+Real.sin_nat_mul_pi : ∀ (n : ℕ), Real.sin (↑n * Real.pi) = 0
+Real.sin_two_mul : ∀ (x : ℝ), Real.sin (2 * x) = 2 * Real.sin x * Real.cos x
+@sum_Icc_succ_top : ∀ {M : Type u_1} [inst : AddCommMonoid M] {a b : ℕ},
+  a ≤ b + 1 → ∀ (f : ℕ → M), ∑ k ∈ Icc a (b + 1), f k = ∑ k ∈ Icc a b, f k + f (b + 1)
+@sum_range_succ : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),
+  ∑ x ∈ range (n + 1), f x = ∑ x ∈ range n, f x + f n
+@Nat.floor_eq_iff : ∀ {R : Type u_1} [inst : Semiring R] [inst_1 : LinearOrder R] [inst_2 : FloorSemiring R] {a : R}
+  {n : ℕ}, 0 ≤ a → (⌊a⌋₊ = n ↔ ↑n ≤ a ∧ a < ↑n + 1)
+@Nat.floor_lt : ∀ {R : Type u_1} [inst : Semiring R] [inst_1 : LinearOrder R] [inst_2 : FloorSemiring R] {a : R}
+  {n : ℕ}, 0 ≤ a → (⌊a⌋₊ < n ↔ a < ↑n)
+@Int.fract_nonneg : ∀ {R : Type u_1} [inst : Ring R] [inst_1 : LinearOrder R] [inst_2 : FloorRing R]
+  [IsOrderedAddMonoid R] (a : R), 0 ≤ Int.fract a
+@Int.fract_lt_one : ∀ {R : Type u_1} [inst : Ring R] [inst_1 : LinearOrder R] [inst_2 : FloorRing R]
+  [IsOrderedAddMonoid R] (a : R), Int.fract a < 1
+@Int.self_sub_floor : ∀ {R : Type u_1} [inst : Ring R] [inst_1 : LinearOrder R] [inst_2 : FloorRing R] (a : R),
+  a - ↑⌊a⌋ = Int.fract a
+@Int.fract_add_intCast : ∀ {R : Type u_1} [inst : Ring R] [inst_1 : LinearOrder R] [inst_2 : FloorRing R]
+  [IsOrderedAddMonoid R] (a : R) (m : ℤ), Int.fract (a + ↑m) = Int.fract a
+Complex.mul_conj : ∀ (z : ℂ), z * (starRingEnd ℂ) z = ↑(Complex.normSq z)
+Complex.normSq_eq_norm_sq : ∀ (z : ℂ), Complex.normSq z = ‖z‖ ^ 2
+Complex.exp_add : ∀ (x y : ℂ), Complex.exp (x + y) = Complex.exp x * Complex.exp y
+@sum_mul_sum : ∀ {ι : Type u_1} {κ : Type u_2} {R : Type u_3} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι)
+  (t : Finset κ) (f : ι → R) (g : κ → R), (∑ i ∈ s, f i) * ∑ j ∈ t, g j = ∑ i ∈ s, ∑ j ∈ t, f i * g j
+@sum_comm : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : AddCommMonoid β] {s : Finset γ} {t : Finset α}
+  {f : γ → α → β}, ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+@sum_le_sum_of_subset_of_nonneg : ∀ {ι : Type u_1} {N : Type u_2} [inst : AddCommMonoid N] [inst_1 : Preorder N]
+  {f : ι → N} {s t : Finset ι} [AddLeftMono N], s ⊆ t → (∀ i ∈ t, i ∉ s → 0 ≤ f i) → ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+@range_subset_range : ∀ {n m : ℕ}, range n ⊆ range m ↔ n ≤ m
+@sq_le_sq₀ : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : LinearOrder M₀] [PosMulStrictMono M₀] {a b : M₀}
+  [MulPosMono M₀], 0 ≤ a → 0 ≤ b → (a ^ 2 ≤ b ^ 2 ↔ a ≤ b)
+@Real.sqrt_mul_self : ∀ {x : ℝ}, 0 ≤ x → √(x * x) = x
+@Real.sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x
+@Real.sqrt_sq : ∀ {x : ℝ}, 0 ≤ x → √(x ^ 2) = x
+@norm_sum_le : ∀ {ι : Type u_1} {E : Type u_2} [inst : SeminormedAddCommGroup E] (s : Finset ι) (f : ι → E),
+  ‖∑ i ∈ s, f i‖ ≤ ∑ i ∈ s, ‖f i‖
+@map_sum : ∀ {ι : Type u_1} {M : Type u_2} {N : Type u_3} [inst : AddCommMonoid M] [inst_1 : AddCommMonoid N]
+  {G : Type u_4} [inst_2 : FunLike G M N] [AddMonoidHomClass G M N] (g : G) (f : ι → M) (s : Finset ι),
+  g (∑ x ∈ s, f x) = ∑ x ∈ s, g (f x)
+Complex.exists_norm_eq_mul_self : ∀ (z : ℂ), ∃ c, ‖c‖ = 1 ∧ ↑‖z‖ = c * z
+Complex.exists_norm_mul_eq_self : ∀ (z : ℂ), ∃ c, ‖c‖ = 1 ∧ c * ↑‖z‖ = z
+Complex.re_le_norm : ∀ (z : ℂ), z.re ≤ ‖z‖
+Complex.norm_exp : ∀ (z : ℂ), ‖Complex.exp z‖ = Real.exp z.re
+Complex.exp_int_mul_two_pi_mul_I : ∀ (n : ℤ), Complex.exp (↑n * (2 * ↑Real.pi * Complex.I)) = 1
+@Complex.exp_eq_one_iff : ∀ {x : ℂ}, Complex.exp x = 1 ↔ ∃ n, x = ↑n * (2 * ↑Real.pi * Complex.I)
+@Nat.find_spec : ∀ {p : ℕ → Prop} [inst : DecidablePred p] (H : ∃ n, p n), p (Nat.find H)
+@Nat.find_min' : ∀ {p : ℕ → Prop} [inst : DecidablePred p] (H : ∃ n, p n) {m : ℕ}, p m → Nat.find H ≤ m
+@card_filter_add_card_filter_not : ∀ {α : Type u_1} {s : Finset α} (p : α → Prop) [inst : DecidablePred p]
+  [inst_1 : (x : α) → Decidable ¬p x], #(filter p s) + #({a ∈ s | ¬p a}) = #s
+@card_le_card : ∀ {α : Type u_1} {s t : Finset α}, s ⊆ t → #s ≤ #t
+@filter_subset : ∀ {α : Type u_1} (p : α → Prop) [inst : DecidablePred p] (s : Finset α), filter p s ⊆ s
+@Int.eq_zero_of_abs_lt_dvd : ∀ {m x : ℤ}, m ∣ x → |x| < m → x = 0
+@Int.natCast_dvd_natCast : ∀ {m n : ℕ}, ↑m ∣ ↑n ↔ m ∣ n
+@Nat.prime_iff_prime_int : ∀ {p : ℕ}, Nat.Prime p ↔ Prime ↑p
+@Prime.dvd_mul : ∀ {M : Type u_1} [inst : CommMonoidWithZero M] {p : M},
+  Prime p → ∀ {a b : M}, p ∣ a * b ↔ p ∣ a ∨ p ∣ b
+@Prime.dvd_of_dvd_pow : ∀ {M : Type u_1} [inst : CommMonoidWithZero M] {p : M},
+  Prime p → ∀ {a : M} {n : ℕ}, p ∣ a ^ n → p ∣ a
+Int.emod_emod_of_dvd : ∀ (n : ℤ) {m k : ℤ}, m ∣ k → n % k % m = n % m
+@round_le : ∀ {α : Type u_1} [inst : Ring α] [inst_1 : LinearOrder α] [inst_2 : FloorRing α] [IsStrictOrderedRing α]
+  (x : α) (z : ℤ), |x - ↑(round x)| ≤ |x - ↑z|
+@Real.sin_lt_sin_of_lt_of_le_pi_div_two : ∀ {x y : ℝ},
+  -(Real.pi / 2) ≤ x → y ≤ Real.pi / 2 → x < y → Real.sin x < Real.sin y
+Real.sin_le_one : ∀ (x : ℝ), Real.sin x ≤ 1
+Real.cos_le_one : ∀ (x : ℝ), Real.cos x ≤ 1
+Real.pi_gt_three : 3 < Real.pi
+Real.pi_le_four : Real.pi ≤ 4
+Real.sin_sq_le_one : ∀ (x : ℝ), Real.sin x ^ 2 ≤ 1
+@abs_le_of_sq_le_sq' : ∀ {α : Type u_1} [inst : Ring α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α] {a b : α},
+  a ^ 2 ≤ b ^ 2 → 0 ≤ b → -b ≤ a ∧ a ≤ b
+@Int.natAbs_lt_natAbs_of_nonneg_of_lt : ∀ {a b : ℤ}, 0 ≤ a → a < b → a.natAbs < b.natAbs
+ZMod.intCast_zmod_eq_zero_iff_dvd : ∀ (a : ℤ) (b : ℕ), ↑a = 0 ↔ ↑b ∣ a
+@Nat.Prime.two_le : ∀ {p : ℕ}, Nat.Prime p → 2 ≤ p
+F12/Probe1.lean:109:8: error(lean.unknownIdentifier): Unknown constant `Nat.Prime.eq_one_of_self_dvd`

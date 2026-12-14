@@ -1,0 +1,33 @@
+### half_ap_bound
+  have hb' : 16777216 ≤ b := hb
+  obtain ⟨hT1, hT2⟩ := TT_bounds hb
+  have hm2 : 2 ≤ b - 1 := by omega
+  have hbR : (b : ℝ) = ((b - 1 : ℕ) : ℝ) + 1 := by
+    rw [Nat.cast_sub (by omega)]; push_cast; ring
+  have hHS := half_sample (TT b) (fun i => ee ((((l + i * s) % (b - 1) : ℕ) : ℝ) / b))
+    (fun i => norm_ee _) hI
+  beta_reduce at hHS
+  have hS1 : ∑ i ∈ range (TT b), ee ((((l + i * s) % (b - 1) : ℕ) : ℝ) / b)
+      = ∑ i ∈ range (TT b),
+          ee (((1 : ℕ) : ℝ) * (((l + i * s) % (b - 1) : ℕ) : ℝ) / (((b - 1 : ℕ) : ℝ) + 1)) := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Nat.cast_one, one_mul, ← hbR]
+  have hS2 : ∑ i ∈ range (TT b), ee ((((l + i * s) % (b - 1) : ℕ) : ℝ) / b) ^ 2
+      = ∑ i ∈ range (TT b),
+          ee (((2 : ℕ) : ℝ) * (((l + i * s) % (b - 1) : ℕ) : ℝ) / (((b - 1 : ℕ) : ℝ) + 1)) := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← hbR, pow_two, ← ee_add]
+    congr 1
+    push_cast
+    ring
+  have hA1 := ap_sum_small (T := TT b) hm2 l s 1 250 (fun r hr hd => h1 r hr (by simpa using hd))
+  have hA2 := ap_sum_small (T := TT b) hm2 l s 2 250 (fun r hr hd => h2 r hr (by simpa using hd))
+  rw [← hS1] at hA1
+  rw [← hS2] at hA2
+  have hmR : (16777215 : ℝ) ≤ ((b - 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 16777215 ≤ b - 1)
+  have hmT : ((b - 1 : ℕ) : ℝ) ≤ 20 * (TT b : ℝ) + 68 := by
+    exact_mod_cast (by omega : b - 1 ≤ 20 * TT b + 68)
+  have hTm : 20 * (TT b : ℝ) + 49 ≤ ((b - 1 : ℕ) : ℝ) := by
+    exact_mod_cast (by omega : 20 * TT b + 49 ≤ b - 1)
+  have hTI : (TT b : ℝ) ≤ 2 * (I.card : ℝ) := by exact_mod_cast hI2
+  exact half_real hmR hmT hTm hTI (norm_nonneg _) (norm_nonneg _) hHS hA1 hA2

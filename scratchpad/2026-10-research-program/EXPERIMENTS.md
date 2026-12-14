@@ -5,6 +5,57 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.11 Conjecture 12 for b − 1 prime and b ≥ 2²⁴ proved in Lean 4 and audited (`F12.conj12_prime`); Theorem P's exact computation extended to 2²⁴ − 2 (2026-12-14 06:56–09:40 UTC; ivory and eventeo; `F12/`, `PUSH24/XII7/`)
+
+**Part 1: Lean.**
+
+```lean
+theorem conj12_prime : ∀ b n u v a c : ℕ, 16777216 ≤ b → Nat.Prime (b - 1) → 1 ≤ u → 1 ≤ v →
+    a ≠ c → a ≠ 0 → a < b → c < b →
+    Nat.digits b n = List.replicate v c ++ List.replicate u a → ¬ Niceness.Nice b n
+```
+
+- **What it is** (`F12/conj12p/AUDIT.md`, comparison (i)): exactly `Niceness.conj12` restricted to bases b ≥ 2²⁴
+  with b − 1 prime; a corollary in the literal shape of `conj12` with the two extra hypotheses
+  (`audit_conj12_large_prime`) compiles. Axioms `propext`, `Classical.choice`, `Quot.sound`; the statement mentions
+  only Lean core, Mathlib (`Nat.Prime`, `Nat.digits`) and his `Niceness.Nice`. Package `conj12p`, library `F12`, ten
+  modules (Defs, Digits, Forms, Bridge, Trig, Split, Expsum, Cert, Endgame, Main), 3,147 lines (mirror), 89
+  statements.
+- **Method:** the two-run number is reduced to its two ends by digit formulas proved in Lean (no C12 input); the
+  certificate uses an explicit cosine polynomial (`Psi`, closed form by telescoping) as minorant instead of Poisson
+  summation; the Fejér-weighted incomplete quadratic sums are bounded by Cauchy–Schwarz and one orthogonality
+  relation, with no complete Gauss sum (`F12/BLUEPRINT-F12.md` §6, departures D-1 to D-10).
+- **How it was made** (PLAN State lines): line opened 06:56 UTC; design `BLUEPRINT-F12.md` done 08:28 (no kill
+  criterion met; `blueprint_check.py`: 29 groups, 0 failures), accepted 08:37; skeleton (89 statements, 82 with
+  `sorry`) 08:37; six legs (BRIDGE, CERT, EXPSUM, TRIG, DIGITS, ENDGAME) handed in 08:53–09:23, 14–30 minutes each;
+  all in 09:25 (integration `ab57825`); audit 09:24–09:40. No statement of the design changed, no hypothesis added.
+- **Audit** (an independent Opus agent; evidence `F12/conj12p/audit/`): **passes.** Mirror = `ab57825` byte for
+  byte (15 files, sha256 in `F12/conj12p/audit/mirror-sha256.txt`); rebuilt on a separate checkout, every module exit 0, no
+  `sorry`; pinned dependencies verified (conjectures repository at `7eb2feab…`, clean; `Basic.lean`,
+  `Statements.lean` byte-identical to the reference copies); forbidden-token hits all harmless (one `by decide` on
+  a closed fact, `autoImplicit = false`, three `noncomputable def`s); 835 constants, none outside `F12.`; no package
+  definition enters the statement. Nothing vacuous: hypotheses satisfiable at b = 16,777,260 by an n that passes
+  the length and digit-sum conditions. Comparisons: (i) conj12 restricted, as above; (ii) the literal reading;
+  (iii) against Theorem P **weaker** by design (threshold 2²⁴ against 14,287,922; the ends statement "J, K < m/10"
+  is not stated in Lean; the consequence is equivalent on the common range). Not checked: the written proofs, the
+  range 6,880,923 ≤ m < 2²⁴ − 1 outside Lean, the claim that a ≠ c is unused, whether nice numbers exist at all in
+  bases ≥ 2²⁴.
+- **Limits:** not his `conj12` (that is for every base); Lean threshold 2²⁴, above the written 14,287,922 by design;
+  "both ends shorter than m/10" is not a Lean statement; the written proofs' other parts are not in Lean.
+
+**Part 2: the exact computation of `PUSH24/XII7` §4 extended to 2²⁴ − 2** (`PUSH24/XII7/NOTES.md`, last section;
+08:39–08:48 UTC on eventeo): `gap.py` on the 150,299 primes 14,287,922 ≤ m ≤ 2²⁴ − 2 (two halves, 323 s and 337 s):
+3,909,158 digits (x³ ≡ τ, 1 ≤ |τ| ≤ 12, x ∉ {1, m − 1}), a collision in both ends for each, none undecided
+(`gap_14287922_16777214.out`). Verified by separate code (`ext24/`): own sieve (150,299 primes, first 14,287,961,
+last 16,777,213), per-block prime and digit counts exact; `ends.c` (direct division) agrees with the probe on all
+6,682 digits of the primes 1,000–3,000 and finds a collision in both ends for 200 random (m, x) of the new range,
+each re-checked by closed forms, 0 failures. So Theorem P's finite part covers every prime 6,880,923 ≤ m ≤
+16,777,214; the digits 1 and m − 1 there rest on the written Lemma X.
+
+**State for prime m = b − 1:** b ≥ 2²⁴: Lean, audited. 6,880,923 ≤ m ≤ 2²⁴ − 2: written proof checked once, with an
+exact computation. m ≤ 1,000,000: exact computation (every base). **Still not covered: the primes 1,000,000 < m <
+6,880,923** (a computation, planned). "Every base with b − 1 prime" is not yet claimed.
+
 ## C12.10 Conjecture 12: Theorem 3, the middle theorem for m = G·M (G ∈ {3, 8, 9}, M prime), written and checked once; it closes no base above 10⁶ (2026-12-14 05:44–07:20 UTC; ivory and eventeo; `PUSH24/XII8/`)
 
 - **Statement** (`PROOF.md`, wording of `CHECK.md`): m = b − 1 = G·M, M prime (M > 3), n = [a]^u [c]^v, u + v = L,

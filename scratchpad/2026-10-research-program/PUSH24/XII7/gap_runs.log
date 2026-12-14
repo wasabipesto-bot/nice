@@ -8,3 +8,7 @@ stopped before 14287922 elapsed 143.3
 Sun Dec 13 04:05:38 PM UTC 2026
 16:06 UTC: runs 3 and 4 overlapped for about 10 s (run 4 was started before run 3 had exited); blocks 13240923..13320922 were computed twice with identical lines. gap_raw_with_duplicates.out keeps the raw file; gap_6880923_14287922.out is the same with the 4 duplicate lines removed (awk '!seen[$0]++').
 16:12 UTC: gap.py and lib7.py now set sys.dont_write_bytecode and append (not insert) the XII5 path; the four runs above were made before that change (same code otherwise).
+2026-12-14 extension to 2^24 - 2, on eventeo (~/research/xii7gap; gap.py, lib7.py, ../XII5/lib5.py copied unchanged, sha256 identical), two processes in parallel, started 08:40:35 UTC:
+  nice -n 10 timeout 10800 python3 -I XII7/gap.py 14287922 15527922 half1.out 100000   -> stopped before 15527922 elapsed 323.0 (exit 0, end 08:45:58 UTC)
+  nice -n 10 timeout 10800 python3 -I XII7/gap.py 15527922 16777215 half2.out 100000   -> stopped before 16777215 elapsed 336.9 (exit 0, end 08:46:12 UTC)
+  cat half1.out half2.out > gap_14287922_16777214.out   (125 B lines, no other line; sha256 83595a11d8a3278acda6bf2010691a6bdc968f47d0dddfe3ac36046f645f6e20)

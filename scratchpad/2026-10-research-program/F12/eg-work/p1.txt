@@ -1,0 +1,151 @@
+### endgame_arith
+  have hpz : Prime (m : ℤ) := Nat.prime_iff_prime_int.mp hm
+  have hmZ : (16777215 : ℤ) ≤ m := by exact_mod_cast hm'
+  -- σ³ ≡ h³τ² (mod m)
+  have hdiv : (m : ℤ) ∣ σ ^ 3 - (h : ℤ) ^ 3 * τ ^ 2 := by
+    have e : σ ^ 3 - (h : ℤ) ^ 3 * τ ^ 2
+        = -(((h : ℤ) * s - σ) * (σ ^ 2 + σ * (h * s) + (h : ℤ) ^ 2 * (s : ℤ) ^ 2))
+          + (h : ℤ) ^ 3 * ((s : ℤ) ^ 3 - X ^ 2) + (h : ℤ) ^ 3 * (X + τ) * (X - τ) := by ring
+    rw [e]
+    exact dvd_add (dvd_add (dvd_neg.2 (dvd_mul_of_dvd_left hσ' _)) (dvd_mul_of_dvd_right hsX _))
+      (dvd_mul_of_dvd_right hτ' _)
+  obtain ⟨hσ1, hσ2⟩ := abs_le.1 hσ
+  obtain ⟨hτ1, hτ2⟩ := abs_le.1 hτ
+  have hτsq : τ ^ 2 ≤ 49 := by nlinarith
+  have hσ3 : |σ ^ 3| ≤ 250 ^ 3 := by
+    rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg σ) hσ 3
+  have hh8 : (h : ℤ) ^ 3 ≤ 8 := by rcases hh with rfl | rfl <;> norm_num
+  have hh0 : (0 : ℤ) ≤ (h : ℤ) ^ 3 := by positivity
+  have hτ0 : 0 ≤ τ ^ 2 := sq_nonneg τ
+  have hprod : (h : ℤ) ^ 3 * τ ^ 2 ≤ 392 := by nlinarith
+  have hprod0 : 0 ≤ (h : ℤ) ^ 3 * τ ^ 2 := mul_nonneg hh0 hτ0
+  have heq : σ ^ 3 = (h : ℤ) ^ 3 * τ ^ 2 := by
+    have habs : |σ ^ 3 - (h : ℤ) ^ 3 * τ ^ 2| < m := by
+      rw [abs_lt]; obtain ⟨a1, a2⟩ := abs_le.1 hσ3; constructor <;> linarith
+    have := Int.eq_zero_of_abs_lt_dvd hdiv habs
+    linarith
+  have hτne : τ ≠ 0 := by
+    rintro rfl
+    exact hX (by simpa using hτ')
+  have hτpos : 0 < τ ^ 2 := by positivity
+  have hσpos : 0 < σ := by
+    by_contra hc
+    have hc' : σ ≤ 0 := by omega
+    have : σ ^ 3 ≤ 0 := by nlinarith [sq_nonneg σ]
+    rcases hh with rfl | rfl <;> norm_num at heq <;> linarith
+  have hσ7 : σ ≤ 7 := by
+    by_contra hc
+    have hc' : 8 ≤ σ := by omega
+    have := pow_le_pow_left₀ (by norm_num) hc' 3
+    linarith
+  have hkey : σ = (h : ℤ) := by
+    rcases hh with rfl | rfl <;> push_cast at heq ⊢ <;>
+      interval_cases σ <;> interval_cases τ <;> first | omega | (norm_num at heq)
+  rw [hkey] at hσ'
+  have e2 : (h : ℤ) * s - h = h * ((s : ℤ) - 1) := by ring
+  rw [e2] at hσ'
+  rcases hpz.dvd_or_dvd hσ' with hd | hd
+  · exfalso
+    have hh2 : (h : ℤ) ≤ 2 := by rcases hh with rfl | rfl <;> norm_num
+    have hh1 : (0 : ℤ) < h := by rcases hh with rfl | rfl <;> norm_num
+    have := Int.le_of_dvd hh1 hd
+    omega
+  · exact hd
+### sq_ne_one
+  intro hd
+  have hpz : Prime (m : ℤ) := Nat.prime_iff_prime_int.mp hm
+  have e : ((x ^ 2 : ℕ) : ℤ) = ((x ^ 2 % m : ℕ) : ℤ) + (m : ℤ) * ((x ^ 2 / m : ℕ) : ℤ) := by
+    exact_mod_cast (Nat.mod_add_div _ _).symm
+  have h2 : (m : ℤ) ∣ ((x : ℤ) - 1) * ((x : ℤ) + 1) := by
+    have e2 : ((x : ℤ) - 1) * ((x : ℤ) + 1) = (((x ^ 2 % m : ℕ) : ℤ) - 1) + (m : ℤ) * ((x ^ 2 / m : ℕ) : ℤ) := by
+      push_cast at e ⊢; linear_combination e
+    rw [e2]; exact dvd_add hd (dvd_mul_right _ _)
+  rcases hpz.dvd_or_dvd h2 with hd' | hd'
+  · have := Int.le_of_dvd (by omega) hd'; omega
+  · have := Int.le_of_dvd (by omega) hd'; omega
+### sq_mod_pos
+  apply Nat.pos_of_ne_zero
+  intro h0
+  have hd : m ∣ x ^ 2 := Nat.dvd_of_mod_eq_zero h0
+  have := Nat.le_of_dvd (by omega) (hm.dvd_of_dvd_pow hd)
+  omega
+### res_facts
+  constructor
+  · have e : ((x ^ 2 : ℕ) : ℤ) = ((x ^ 2 % m : ℕ) : ℤ) + (m : ℤ) * ((x ^ 2 / m : ℕ) : ℤ) := by
+      exact_mod_cast (Nat.mod_add_div _ _).symm
+    push_cast at e
+    have e2 : ((x ^ 2 % m : ℕ) : ℤ) ^ 3 - ((x : ℤ) ^ 3) ^ 2
+        = (m : ℤ) * (-((x ^ 2 / m : ℕ) : ℤ) * (((x ^ 2 % m : ℕ) : ℤ) ^ 2
+          + ((x ^ 2 % m : ℕ) : ℤ) * (x : ℤ) ^ 2 + (x : ℤ) ^ 4)) := by
+      have e3 : ((x ^ 2 % m : ℕ) : ℤ) = (x : ℤ) ^ 2 - (m : ℤ) * ((x ^ 2 / m : ℕ) : ℤ) := by
+        linear_combination -e
+      rw [e3]; ring
+    rw [e2]; exact dvd_mul_right _ _
+  · intro hd
+    have hd' : m ∣ x ^ 3 := by exact_mod_cast hd
+    exact hx (hm.dvd_of_dvd_pow hd')
+### ap_inj
+  intro i hi i' hi' h
+  have h1 : i * s ≡ i' * s [MOD m] := Nat.ModEq.add_left_cancel' l h
+  have hc : Nat.gcd m s = 1 := (Nat.Prime.coprime_iff_not_dvd hm).2 hs
+  have h2 : i ≡ i' [MOD m] := Nat.ModEq.cancel_right_of_coprime hc h1
+  unfold Nat.ModEq at h2
+  rwa [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at h2
+### ap_rect_ge
+  have hN : ((l₀ + (T + i - j) * s : ℕ) : ℤ) = (l₀ : ℤ) + ((T : ℤ) + i - j) * s := by
+    push_cast [Nat.cast_sub (by omega : j ≤ T + i)]; ring
+  have hA : (((l₀ + T * s + i * s) % m : ℕ) : ℤ) + (m : ℤ) * (((l₀ + T * s + i * s) / m : ℕ) : ℤ)
+      = (l₀ : ℤ) + T * s + i * s := by
+    have := Nat.mod_add_div (l₀ + T * s + i * s) m
+    have h' : ((((l₀ + T * s + i * s) % m + m * ((l₀ + T * s + i * s) / m) : ℕ)) : ℤ)
+        = ((l₀ + T * s + i * s : ℕ) : ℤ) := by rw [this]
+    push_cast at h' ⊢; linarith
+  have hB : (((0 + j * s) % m : ℕ) : ℤ) + (m : ℤ) * (((0 + j * s) / m : ℕ) : ℤ) = (j : ℤ) * s := by
+    have := Nat.mod_add_div (0 + j * s) m
+    have h' : ((((0 + j * s) % m + m * ((0 + j * s) / m) : ℕ)) : ℤ) = ((0 + j * s : ℕ) : ℤ) := by
+      rw [this]
+    push_cast at h' ⊢; linarith
+  have hdiv : (m : ℤ) ∣ ((l₀ + (T + i - j) * s : ℕ) : ℤ)
+      - ((((l₀ + T * s + i * s) % m : ℕ) : ℤ) - (((0 + j * s) % m : ℕ) : ℤ)) :=
+    ⟨(((l₀ + T * s + i * s) / m : ℕ) : ℤ) - (((0 + j * s) / m : ℕ) : ℤ), by
+      linear_combination hN - hA + hB⟩
+  have hlt := Nat.mod_lt (l₀ + T * s + i * s) hm
+  have h0 : (0 : ℤ) ≤ (((l₀ + T * s + i * s) % m : ℕ) : ℤ) - (((0 + j * s) % m : ℕ) : ℤ) := by
+    have : ((((0 + j * s) % m : ℕ)) : ℤ) ≤ (((l₀ + T * s + i * s) % m : ℕ) : ℤ) := by exact_mod_cast h
+    linarith
+  have h1 : (((l₀ + T * s + i * s) % m : ℕ) : ℤ) - (((0 + j * s) % m : ℕ) : ℤ) < m := by
+    have : (((l₀ + T * s + i * s) % m : ℕ) : ℤ) < m := by exact_mod_cast hlt
+    have : (0 : ℤ) ≤ (((0 + j * s) % m : ℕ) : ℤ) := by positivity
+    linarith
+  rw [Int.natCast_mod, Int.emod_emod_of_dvd _ (dvd_refl _)]
+  rw [← Int.emod_eq_of_lt h0 h1]
+  exact Int.emod_eq_emod_iff_emod_sub_eq_zero.2 (Int.emod_eq_zero_of_dvd hdiv)
+### ap_rect_lt
+  have hN : ((l₀ + (T + i - j) * s : ℕ) : ℤ) = (l₀ : ℤ) + ((T : ℤ) + i - j) * s := by
+    push_cast [Nat.cast_sub (by omega : j ≤ T + i)]; ring
+  have hA : (((l₀ + T * s + i * s) % m : ℕ) : ℤ) + (m : ℤ) * (((l₀ + T * s + i * s) / m : ℕ) : ℤ)
+      = (l₀ : ℤ) + T * s + i * s := by
+    have := Nat.mod_add_div (l₀ + T * s + i * s) m
+    have h' : ((((l₀ + T * s + i * s) % m + m * ((l₀ + T * s + i * s) / m) : ℕ)) : ℤ)
+        = ((l₀ + T * s + i * s : ℕ) : ℤ) := by rw [this]
+    push_cast at h' ⊢; linarith
+  have hB : (((0 + j * s) % m : ℕ) : ℤ) + (m : ℤ) * (((0 + j * s) / m : ℕ) : ℤ) = (j : ℤ) * s := by
+    have := Nat.mod_add_div (0 + j * s) m
+    have h' : ((((0 + j * s) % m + m * ((0 + j * s) / m) : ℕ)) : ℤ) = ((0 + j * s : ℕ) : ℤ) := by
+      rw [this]
+    push_cast at h' ⊢; linarith
+  have hdiv : (m : ℤ) ∣ ((l₀ + (T + i - j) * s : ℕ) : ℤ)
+      - ((((l₀ + T * s + i * s) % m : ℕ) : ℤ) - (((0 + j * s) % m : ℕ) : ℤ) + (m : ℤ)) :=
+    ⟨(((l₀ + T * s + i * s) / m : ℕ) : ℤ) - (((0 + j * s) / m : ℕ) : ℤ) - 1, by
+      linear_combination hN - hA + hB⟩
+  have hlt := Nat.mod_lt (0 + j * s) hm
+  have h0 : (0 : ℤ) ≤ (((l₀ + T * s + i * s) % m : ℕ) : ℤ) - (((0 + j * s) % m : ℕ) : ℤ) + m := by
+    have : (((0 + j * s) % m : ℕ) : ℤ) < m := by exact_mod_cast hlt
+    have : (0 : ℤ) ≤ (((l₀ + T * s + i * s) % m : ℕ) : ℤ) := by positivity
+    linarith
+  have h1 : (((l₀ + T * s + i * s) % m : ℕ) : ℤ) - (((0 + j * s) % m : ℕ) : ℤ) + m < m := by
+    have : (((l₀ + T * s + i * s) % m : ℕ) : ℤ) < (((0 + j * s) % m : ℕ) : ℤ) := by exact_mod_cast h
+    linarith
+  rw [Int.natCast_mod, Int.emod_emod_of_dvd _ (dvd_refl _)]
+  rw [← Int.emod_eq_of_lt h0 h1]
+  exact Int.emod_eq_emod_iff_emod_sub_eq_zero.2 (Int.emod_eq_zero_of_dvd hdiv)

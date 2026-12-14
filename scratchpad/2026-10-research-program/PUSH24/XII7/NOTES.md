@@ -130,3 +130,53 @@ the arc's triangle at the square digits). I expect: g ≤ 2 ⇒ no end ≥ 3m/40
 5. **A split other than the median.** Splits at other quantiles change (1 − |P₁||Q₁|)·√(|I||J|) by under 6 %.
 6. **A degree-4 majorant in Lemma H (to bring B_P under 8·10⁶).** It lowers |P₁||Q₁| to about 0.46, but then step 1
    (|τ| ≤ 7) binds at 1.40·10⁷ unless the digit m − 2 is treated by hand; the finite part was cheaper (16 minutes).
+
+## Extension to 2²⁴ − 2 (2026-12-14, 08:39–08:48 UTC)
+
+Why: the Lean design `F12/BLUEPRINT-F12.md` starts the analytic part at b ≥ 2²⁴ (m ≥ 16,777,215) instead of m ≥ B_P,
+so PROOF §4's exact computation must also cover every prime 14,287,922 ≤ m ≤ 16,777,214.
+
+**What gap.py proves per digit (read against PROOF §4 and the [C12] definitions, `PUSH24/XII2/PROOF.md` §0).** For each
+prime m in the range, E₀ = ⌈m/10⌉, and every digit x ∉ {1, m − 1} with x³ ≡ τ (mod m), 1 ≤ |τ| ≤ 12 (roots by
+`lib7.CubeRoots`): `probe_fast` returns "decided" for an end only after exhibiting a cube digit equal to a square digit
+(i) in the low window: cube digits of the b-adic −x³/m³ at positions 0 … E₀ − 1 against square digits of the b-adic
+x²/m² at positions 0 and 2 … E₀ − 1; (ii) in the forced high window for u = E₀: digits z₃+1 … E₀ − 4 of (x/m)³ against
+z₂+1 … E₀ − 3 of (x/m)². A repeat inside the window of length E₀ gives J(x) ≤ E₀ − 1 and K(x) ≤ E₀ − 1 (the window for
+any u ≥ E₀ contains it), i.e. J, K < m/10 as integers vs ⌈m/10⌉. Undecided ends would be printed as `U` lines (none).
+This is what Theorem P needs for those digits; x = 1, m − 1 are Lemma X (b ≥ 9), not computed.
+
+**§3 and the digit set on the new range.** §3.6 is analytic for every prime m ≥ B_P = 14,287,922 (C1–C3 hold and
+persist; `lib7.P_ok` true at 14,287,922 and 16,777,214), so for the written proof nothing more is needed there; the
+computation is owed only to the Lean threshold. The set Corollary P1 leaves does depend on m: `lib7.tau_max` = 10 at
+m = 6,880,923 but **7 on the whole new range** (κ = 0.58200 at B_P, 0.61425 at 2²⁴ − 2; D_t(8/m) = 0.57279 < κ). So on
+the new range P1 leaves a subset of {0 < |τ| ≤ 10} (namely |τ| ≤ 7); Lemma G1's |τ| ≤ 10 remains valid as a superset,
+and the run covers |τ| ≤ 12 ⊇ both. Nothing changes direction; no gap.
+
+**Run** (eventeo, `~/research/xii7gap`, files copied unchanged, sha256 identical; `gap_runs.log`): two halves in
+parallel, `gap.py 14287922 15527922` (323 s) and `gap.py 15527922 16777215` (337 s), concatenated as
+`gap_14287922_16777214.out` (125 `B` lines, 4.7 kB): **150,299 primes, 3,909,158 digits, no `U` line (no digit
+undecided), largest number of cube positions examined for one digit 5,183.**
+
+**Independent verification** (`ext24/`, standard library and one C file, no code shared with gap.py/lib7/lib5):
+- `verify_ext.py prep`: own sieve of Eratosthenes: **150,299 primes in [14,287,922, 16,777,214], first 14,287,961, last
+  16,777,213** (matches the design's count). The `B` lines tile the range contiguously with no overlap and no other
+  line; per block, nprimes = own count and ndigits = Σ over the block's primes of (#roots of x³ ≡ τ, |τ| ≤ 12, by Euler's
+  criterion: 1 per τ if m ≡ 2 mod 3, 3 or 0 if m ≡ 1 mod 3) − 2: total 3,909,158; nundecided = 0 in every block;
+  0 problems. (The output has block lines only, so "each prime exactly once" is checked at block granularity:
+  contiguous disjoint blocks with exact per-block prime and digit counts.)
+- `ends.c`: for given (m, x) generates the four digit sequences of the windows directly by division (b-adic division for
+  the low end, long division for the high end, z₂, z₃ counted) and reports the first cube digit occurring among the
+  window's square digits, with a square position. Self-test (`selftest.py`): every prime 1,000 < m < 3,000, all 6,682
+  digits: ends.c finds a collision exactly where `probe_fast` does (0 mismatches), and every reported pair passes the
+  closed-form check below.
+- 200 random (m, x) of the new range (seed 20261214, 200 distinct primes 14,301,179 … 16,771,043, all 24 values of τ;
+  `ext24/samples.txt`, `ext24/ends.out`, ends.c 44 s): **every one has a collision in both ends**, and each reported
+  pair is re-checked by closed forms (high digit j of R/Q = ⌊b·(R b^{j−1} mod Q)/Q⌋; low digit j of −R/Q =
+  ⌊b·(R b^{−j−1} mod Q)/Q⌋, XII2 Lemma N(i), with x²/m² = 1 + (−(m² − x²)/m²) and its carry), positions inside the
+  windows, z₂, z₃ recomputed, x³ ≡ τ: **0 failures**. Largest first-collision cube position 2,522 (low), 2,520 (high).
+
+**Statement now covered:** Theorem P's finite part (PROOF §4, Computation G2) holds for **every prime
+6,880,923 ≤ m ≤ 16,777,214**: every digit x ∉ {1, m − 1} with x³ ≡ τ (mod m), 1 ≤ |τ| ≤ 12, has a square–cube collision
+inside both ends of length ⌈m/10⌉ (files `gap_6880923_14287922.out`, `gap_14287922_16777214.out`). With Lemma G1
+(|τ| ≤ 10 for m ≥ 6,880,923) and Lemma X this gives J, K < m/10 for every digit, i.e. exactly what F12 needs below
+b = 2²⁴. Nothing in Lean; Lemma X and Lemma G1 remain written-proof inputs for that range.

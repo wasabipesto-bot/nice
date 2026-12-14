@@ -1,0 +1,116 @@
+--- A. Digits
+[dig_of_approx] instances 332393, failures 0 (control: without 'not Q | bZ' it fails in 7171 of 15357)
+[pow_b_mod_sq, pow_b_mod_cube, inv_pow_sq, inv_pow_cube, two_mul_choose_int] instances 4720, failures 0 
+[tworun_val, tworun_bounds, tworun_mod, tworun_mod_sq] instances 34356, failures 0 
+[len_sq_le, len_cu_le, len_sq_ge, len_cu_ge, lt_len_of_dig_ne_zero] instances 40000, failures 0 
+[nice_len, nice_cross, nice_sq_inj, nice_cu_inj, nice_five (nice n < min(b^4, 40000), b < 45)] instances 1, failures 0 
+TOTAL FAILURES 0
+--- B. Forms
+[sqHi_lt, sqLo_lt, cubeDig_lt, sqHi_form, sqLo_form, sqHi_ap, sqLo_ap (b < 90, x < m, 0 < x^2 % m)] instances 457186, failures 0 (control: with x^2 % m = 0 they fail in 8091 of 16645)
+[sqHi_form, sqLo_form, sqHi_ap, sqLo_ap at b = 2^24, 2^24 + 44, 16777260 and random b up to 10^12] instances 60000, failures 0 
+[cubeDig_eq_floor, phase_eq (b < 34), phase_not_int (prime m, m does not divide x)] instances 30192, failures 0 
+TOTAL FAILURES 0
+--- C. Bridge
+[sq_hi (k+4<=u), cu_hi (k+5<=u), sq_lo (2<=i<v), cu_lo (3<=i<v)] instances 1359562, failures 0 (control, outside these ranges the formulas fail in: sq_hi 332170 of 741068, cu_hi 312315 of 842014, sq_lo 156623 of 279774, cu_lo 0 of 392180)
+[lo_unit, lo_top, lo_top1, hi_top, sqHi_one, cubeDig_one, sqHi_top1, cubeDig_top1] instances 137883, failures 0 
+   (two-run numbers of the possible lengths in bases b <= 40 with b-1 prime: 72835 tested, nice: [])
+TOTAL FAILURES 0
+--- D. Trig
+[ct_nonneg, ct_zero, ct_res, ct_top, Psi_zero, Psi_closed, Psi_nonpos] instances 4311, failures 0 (max identity error / b^2: 8.8e-14)
+[fejer_tel, conj_tel, abs_sin_nat_mul_le] instances 4000, failures 0 
+[cos_lt_of_mem, cos_lt_of_digit_ne, cos_lt_of_not_dvd] instances 401510, failures 0 
+   (control: with b*phi an integer the strict inequality fails (equality) in 434 of 8120)
+[(written minorant of XII5 Lemma 3, periodised: sign and the closed form of the remark in blueprint 5.1)] instances 1500, failures 0 
+TOTAL FAILURES 0
+--- E. Expsum
+[norm_ee_sub_one, norm_sum_ee_range, sum_ee_full_period] instances 6159, failures 0 
+[gauss_fejer (any m >= 1; T <= m; m does not divide c d for 0 < |d| < T)] instances 1000, failures 0 (max ratio 1.0000; control: without the hypothesis it fails in 42 of 260)
+[Us_gauss, Us_res, Us_le] instances 425, failures 0 (max Gauss ratio 1.0000)
+TOTAL FAILURES 0
+--- F. Split
+[median_split (construction of the blueprint; no distinctness)] instances 20000, failures 0 
+[majorant_unit, half_sample (beta = 7/10)] instances 24001, failures 0 (max ratio 1.0000)
+[distInt_ge, ap_sum, ap_sum_small] instances 9910, failures 0 
+TOTAL FAILURES 0
+--- G. Cert
+[mass, Vs_norm (random data)] instances 300, failures 0 (max mass ratio 0.9872)
+[psi_expand (random data, 2 <= b <= 9)] instances 150, failures 0 
+[cert and its steps on real collision-free windows (prime m < 1000, both ends)] instances 1242, failures 0 (138 windows; max Gauss ratio 0.8546; max mass ratio 0.9965; largest averaged minorant sum -3.426e-05; max (h = 0 term)/(sum of moduli of the other terms) 0.2434)
+   longest collision-free windows found (b, x, end, T): (68, 13, 'high', 10), (84, 31, 'high', 12), (74, 53, 'high', 10), (74, 45, 'high', 10), (62, 41, 'low', 8), (62, 28, 'low', 8), (102, 70, 'high', 13), (72, 29, 'low', 9)
+TOTAL FAILURES 0
+--- H. Endgame
+  b = 16777216: T = 838858
+   TT_bounds 20T+50 <= b <= 20T+69 (so 1 <= T <= m): ok (margin 1.000000)
+   rho_bound 4 b sqrt(m) <= 0.393 T^2: ok (margin 0.002372)
+   cert_kappa (1 - 0.393 - 12/b^3)/(1 + 2/b) >= 0.606: ok (margin 0.001000)
+   dirichlet_big (|tau| >= 9): T sin(9pi/m) >= 1.3, 1/1.3^2 <= 6/10: ok (margin 0.113670)
+   dirichlet_big (|tau| = 8): 8T/m <= 2/5, cos(pi/10) <= 0.96, T sin(8pi/m) >= 1.25, (0.96/1.25)^2 <= 6/10: ok (margin 0.006596)
+   half_ap_bound 99/140 + (19/14) m/(502 T) + (24/7) pi/b <= 0.77: ok (margin 0.008787)
+   core: 6/10 < 606/1000 and (77/100)^2 < 606/1000: ok (margin 0.013100)
+   endgame_arith 250^3 + 8*49 < m: ok (margin 1151823.000000)
+  b = 16777217: T = 838858
+   TT_bounds 20T+50 <= b <= 20T+69 (so 1 <= T <= m): ok (margin 1.000000)
+   rho_bound 4 b sqrt(m) <= 0.393 T^2: ok (margin 0.002277)
+   cert_kappa (1 - 0.393 - 12/b^3)/(1 + 2/b) >= 0.606: ok (margin 0.001000)
+   dirichlet_big (|tau| >= 9): T sin(9pi/m) >= 1.3, 1/1.3^2 <= 6/10: ok (margin 0.113670)
+   dirichlet_big (|tau| = 8): 8T/m <= 2/5, cos(pi/10) <= 0.96, T sin(8pi/m) >= 1.25, (0.96/1.25)^2 <= 6/10: ok (margin 0.006596)
+   half_ap_bound 99/140 + (19/14) m/(502 T) + (24/7) pi/b <= 0.77: ok (margin 0.008787)
+   core: 6/10 < 606/1000 and (77/100)^2 < 606/1000: ok (margin 0.013100)
+   endgame_arith 250^3 + 8*49 < m: ok (margin 1151824.000000)
+  b = 16777235: T = 838859
+   TT_bounds 20T+50 <= b <= 20T+69 (so 1 <= T <= m): ok (margin 1.000000)
+   rho_bound 4 b sqrt(m) <= 0.393 T^2: ok (margin 0.002278)
+   cert_kappa (1 - 0.393 - 12/b^3)/(1 + 2/b) >= 0.606: ok (margin 0.001000)
+   dirichlet_big (|tau| >= 9): T sin(9pi/m) >= 1.3, 1/1.3^2 <= 6/10: ok (margin 0.113670)
+   dirichlet_big (|tau| = 8): 8T/m <= 2/5, cos(pi/10) <= 0.96, T sin(8pi/m) >= 1.25, (0.96/1.25)^2 <= 6/10: ok (margin 0.006596)
+   half_ap_bound 99/140 + (19/14) m/(502 T) + (24/7) pi/b <= 0.77: ok (margin 0.008787)
+   core: 6/10 < 606/1000 and (77/100)^2 < 606/1000: ok (margin 0.013100)
+   endgame_arith 250^3 + 8*49 < m: ok (margin 1151842.000000)
+  b = 33554432: T = 1677719
+   TT_bounds 20T+50 <= b <= 20T+69 (so 1 <= T <= m): ok (margin 1.000000)
+   rho_bound 4 b sqrt(m) <= 0.393 T^2: ok (margin 0.116767)
+   cert_kappa (1 - 0.393 - 12/b^3)/(1 + 2/b) >= 0.606: ok (margin 0.001000)
+   dirichlet_big (|tau| >= 9): T sin(9pi/m) >= 1.3, 1/1.3^2 <= 6/10: ok (margin 0.113673)
+   dirichlet_big (|tau| = 8): 8T/m <= 2/5, cos(pi/10) <= 0.96, T sin(8pi/m) >= 1.25, (0.96/1.25)^2 <= 6/10: ok (margin 0.006598)
+   half_ap_bound 99/140 + (19/14) m/(502 T) + (24/7) pi/b <= 0.77: ok (margin 0.008787)
+   core: 6/10 < 606/1000 and (77/100)^2 < 606/1000: ok (margin 0.013100)
+   endgame_arith 250^3 + 8*49 < m: ok (margin 17929039.000000)
+  b = 100000000: T = 4999997
+   TT_bounds 20T+50 <= b <= 20T+69 (so 1 <= T <= m): ok (margin 1.000000)
+   rho_bound 4 b sqrt(m) <= 0.393 T^2: ok (margin 0.233000)
+   cert_kappa (1 - 0.393 - 12/b^3)/(1 + 2/b) >= 0.606: ok (margin 0.001000)
+   dirichlet_big (|tau| >= 9): T sin(9pi/m) >= 1.3, 1/1.3^2 <= 6/10: ok (margin 0.113674)
+   dirichlet_big (|tau| = 8): 8T/m <= 2/5, cos(pi/10) <= 0.96, T sin(8pi/m) >= 1.25, (0.96/1.25)^2 <= 6/10: ok (margin 0.006599)
+   half_ap_bound 99/140 + (19/14) m/(502 T) + (24/7) pi/b <= 0.77: ok (margin 0.008788)
+   core: 6/10 < 606/1000 and (77/100)^2 < 606/1000: ok (margin 0.013100)
+   endgame_arith 250^3 + 8*49 < m: ok (margin 84374607.000000)
+  b = 1000000000000: T = 49999999997
+   TT_bounds 20T+50 <= b <= 20T+69 (so 1 <= T <= m): ok (margin 1.000000)
+   rho_bound 4 b sqrt(m) <= 0.393 T^2: ok (margin 0.391400)
+   cert_kappa (1 - 0.393 - 12/b^3)/(1 + 2/b) >= 0.606: ok (margin 0.001000)
+   dirichlet_big (|tau| >= 9): T sin(9pi/m) >= 1.3, 1/1.3^2 <= 6/10: ok (margin 0.113675)
+   dirichlet_big (|tau| = 8): 8T/m <= 2/5, cos(pi/10) <= 0.96, T sin(8pi/m) >= 1.25, (0.96/1.25)^2 <= 6/10: ok (margin 0.006600)
+   half_ap_bound 99/140 + (19/14) m/(502 T) + (24/7) pi/b <= 0.77: ok (margin 0.008788)
+   core: 6/10 < 606/1000 and (77/100)^2 < 606/1000: ok (margin 0.013100)
+   endgame_arith 250^3 + 8*49 < m: ok (margin 999984374607.000000)
+  b = 1000000000000000000000000000000: T = 49999999999999999999999999997
+   TT_bounds 20T+50 <= b <= 20T+69 (so 1 <= T <= m): ok (margin 1.000000)
+   rho_bound 4 b sqrt(m) <= 0.393 T^2: ok (margin 0.393000)
+   cert_kappa (1 - 0.393 - 12/b^3)/(1 + 2/b) >= 0.606: ok (margin 0.001000)
+   dirichlet_big (|tau| >= 9): T sin(9pi/m) >= 1.3, 1/1.3^2 <= 6/10: ok (margin 0.113675)
+   dirichlet_big (|tau| = 8): 8T/m <= 2/5, cos(pi/10) <= 0.96, T sin(8pi/m) >= 1.25, (0.96/1.25)^2 <= 6/10: ok (margin 0.006600)
+   half_ap_bound 99/140 + (19/14) m/(502 T) + (24/7) pi/b <= 0.77: ok (margin 0.008788)
+   core: 6/10 < 606/1000 and (77/100)^2 < 606/1000: ok (margin 0.013100)
+   endgame_arith 250^3 + 8*49 < m: ok (margin 1000000000000000019884624838656.000000)
+   rho_bound chain for all b >= 2^24 (r >= 4095): ok (margin 0.002276)
+   true values at b = 2^24: 4b sqrt(m)/T^2 = 0.39063; certificate constant 0.60937 (0.606 used); kernel at tau = 8: 0.57279, bound for |tau| >= 9: 0.50035 (0.6 used); half-sample bound 0.76121 (0.77 used)
+[numerical lemmas at the extreme parameters (rational arithmetic, 3.1415 < pi < 3.1416)] instances 57, failures 0 
+[dirichlet_big at full scale (kernel/T^2 <= 0.6 for every residue 8 <= |tau| <= m/2 tested)] instances 17988, failures 0 (max 0.57279)
+[endgame_arith (every sigma, tau, h at two primes of the range)] instances 30060, failures 0 (8 satisfy the hypotheses)
+[sq_ne_one, sq_mod_pos, res_facts, ap_inj, ap_rect_ge, ap_rect_lt] instances 3088, failures 0 
+[half_ap_bound at full scale (first prime b - 1 >= 2^24 - 1; best half-samples in 8 directions)] instances 40, failures 0 (max ratio 0.6585)
+TOTAL FAILURES 0
+--- I. core_hi, core_lo at full scale
+  first b >= 2^24 with b - 1 prime: b = 16777260, T = 838860
+[core_hi, core_lo: a common digit in the two windows (selected digits x, both ends)] instances 50, failures 0 (largest index used 1677660)
+TOTAL FAILURES 0

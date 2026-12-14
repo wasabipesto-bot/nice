@@ -1,0 +1,21 @@
+TIME b=1000072 cpu=0.7313 s probes=24375632 (12.19 per digit-end) ns/digit-end=365.6 tables=0.0384 pass1=0.6922 pass2=0.0000 exact(in passes)=0.0091 words=0.0000
+TIME b=1378198 cpu=0.8543 s probes=35003628 (12.70 per digit-end) ns/digit-end=309.9 tables=0.0553 pass1=0.7982 pass2=0.0000 exact(in passes)=0.0177 words=0.0000
+TIME b=1768708 cpu=1.1037 s probes=43857506 (12.40 per digit-end) ns/digit-end=312.0 tables=0.0696 pass1=1.0334 pass2=0.0000 exact(in passes)=0.0132 words=0.0000
+TIME b=2165932 cpu=1.3595 s probes=54033951 (12.47 per digit-end) ns/digit-end=313.8 tables=0.0860 pass1=1.2727 pass2=0.0000 exact(in passes)=0.0360 words=0.0000
+TIME b=2565820 cpu=1.8192 s probes=66684050 (12.99 per digit-end) ns/digit-end=354.5 tables=0.0999 pass1=1.7185 pass2=0.0000 exact(in passes)=0.0582 words=0.0000
+TIME b=2972224 cpu=1.6682 s probes=74530333 (12.54 per digit-end) ns/digit-end=280.6 tables=0.1132 pass1=1.5542 pass2=0.0000 exact(in passes)=0.0327 words=0.0000
+TIME b=3385378 cpu=1.8929 s probes=84306610 (12.45 per digit-end) ns/digit-end=279.6 tables=0.1274 pass1=1.7646 pass2=0.0000 exact(in passes)=0.0517 words=0.0000
+TIME b=3802942 cpu=2.1236 s probes=95653701 (12.58 per digit-end) ns/digit-end=279.2 tables=0.1424 pass1=1.9804 pass2=0.0000 exact(in passes)=0.0440 words=0.0000
+TIME b=4221892 cpu=2.3723 s probes=107019068 (12.67 per digit-end) ns/digit-end=281.0 tables=0.1597 pass1=2.2116 pass2=0.0000 exact(in passes)=0.0675 words=0.0000
+TIME b=4643254 cpu=4.1476 s probes=197004795 (21.21 per digit-end) ns/digit-end=446.6 tables=0.1730 pass1=2.6081 pass2=1.3650 exact(in passes)=0.1885 words=0.0001
+TIME b=5067460 cpu=3.0520 s probes=127329239 (12.56 per digit-end) ns/digit-end=301.1 tables=0.2040 pass1=2.8468 pass2=0.0000 exact(in passes)=0.0983 words=0.0000
+TIME b=5493952 cpu=3.1039 s probes=139438946 (12.69 per digit-end) ns/digit-end=282.5 tables=0.2175 pass1=2.8852 pass2=0.0000 exact(in passes)=0.0480 words=0.0000
+TIME b=5927518 cpu=3.2522 s probes=150051608 (12.66 per digit-end) ns/digit-end=274.3 tables=0.2208 pass1=3.0303 pass2=0.0000 exact(in passes)=0.0538 words=0.0000
+TIME b=6358564 cpu=3.7906 s probes=170281939 (13.39 per digit-end) ns/digit-end=298.1 tables=0.2377 pass1=3.5516 pass2=0.0000 exact(in passes)=0.2614 words=0.0000
+TIME b=6794812 cpu=4.0310 s probes=172463101 (12.69 per digit-end) ns/digit-end=296.6 tables=0.2574 pass1=3.7719 pass2=0.0000 exact(in passes)=0.0895 words=0.0000
+TIME b=7229908 cpu=4.1686 s probes=186927742 (12.93 per digit-end) ns/digit-end=288.3 tables=0.2881 pass1=3.8787 pass2=0.0000 exact(in passes)=0.1179 words=0.0000
+TIME b=7668334 cpu=4.5180 s probes=202616217 (13.21 per digit-end) ns/digit-end=294.6 tables=0.2888 pass1=4.2274 pass2=0.0000 exact(in passes)=0.2815 words=0.0000
+TIME b=8108632 cpu=4.8454 s probes=206767146 (12.75 per digit-end) ns/digit-end=298.8 tables=0.3062 pass1=4.5374 pass2=0.0000 exact(in passes)=0.1305 words=0.0000
+TIME b=8551864 cpu=4.9603 s probes=216564693 (12.66 per digit-end) ns/digit-end=290.0 tables=0.3429 pass1=4.6157 pass2=0.0000 exact(in passes)=0.1497 words=0.0000
+TIME b=8999848 cpu=5.1519 s probes=232872951 (12.94 per digit-end) ns/digit-end=286.2 tables=0.3435 pass1=4.8068 pass2=0.0000 exact(in passes)=0.2250 words=0.0000
+SUM 20 bases: b total 98105312, cpu total 58.95 s, cpu per unit of b 6.008e-07 s

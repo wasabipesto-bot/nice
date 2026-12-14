@@ -1,0 +1,24 @@
+bases 9199, digit-ends listed (end >= m/25) 56196
+
+class (g; j or p, |t|)        in K9   digit-ends   largest end/m   at (b, x, side, end)
+  (9, 2, 1)                  yes      10285      0.11112      (512668, 238497, 'K', 56966)
+  (9, 2, 3)                  no        4801      0.06450      (291430, 137673, 'K', 18798)
+  (9, 1, 1)                  no       25383      0.05562      (100018, 100014, 'K', 5563)
+  (9, 1, 2)                  no        5556      0.05556      (207784, 98526, 'K', 11545)
+  (9, 1, 3)                  no        4284      0.05555      (645364, 551844, 'K', 35850)
+  (9, 1, 4)                  no        3139      0.05553      (916912, 454701, 'J', 50918)
+  (9, 1, 5)                  no        1850      0.05297      (105688, 79743, 'K', 5598)
+  (9, 4, 1)                  no         151      0.05174      (100342, 58749, 'J', 5192)
+  (9, 1, 6)                  no         722      0.04433      (111358, 14346, 'K', 4936)
+  (9, 3, 3)                  no          21      0.04259      (143758, 51024, 'J', 6123)
+  (9, 2, 5)                  no           4      0.04059      (105094, 17808, 'J', 4266)
+
+largest end/m of a digit outside K9, by range of m (bases with no listed non-class digit count as < 0.04):
+  m in [       0,   200000): bases  1144, with a non-class end >= m/25:  1144, largest non-class end/m 0.06444 (b = 173134)
+  m in [  200000,   500000): bases  3148, with a non-class end >= m/25:  3148, largest non-class end/m 0.06450 (b = 291430)
+  m in [  500000,  1000000): bases  4907, with a non-class end >= m/25:  4907, largest non-class end/m 0.06335 (b = 563878)
+
+non-class digit-ends >= 0.075 m: 0
+
+bases with a non-class end >= 0.0885 m: 0
+of these with m >= 500,000: 0   -> rule: (S) stands (for M >= M0 above the last such base)

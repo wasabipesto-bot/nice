@@ -1,0 +1,16 @@
+import Mathlib
+#check @Nat.div_mod_unique
+#check @Complex.norm_exp_I_mul_ofReal_sub_one
+#check @Real.abs_cos_le_one
+#check @Nat.sub_mod_eq_zero_of_mod_eq
+#check @Int.emod_eq_of_lt
+#check @Nat.Prime.dvd_of_dvd_pow
+#check @Nat.choose_two_right
+#check @Nat.mod_add_div
+#check @Finset.sum_add_distrib
+#check @Nat.pow_le_pow_left
+#check @Nat.pow_mod
+#check @Complex.exp_eq_one_iff
+#check @mul_le_mul
+#check @Finset.sum_le_sum
+#check @List.Nodup.getElem_inj_iff

@@ -1,0 +1,155 @@
+### rho_bound
+  have hb' : 16777216 ≤ b := hb
+  obtain ⟨hT1, hT2⟩ := TT_bounds hb
+  have hn2 : b - 1 ≤ 20 * TT b + 68 := by omega
+  have hn3 : 16777215 ≤ b - 1 := by omega
+  have hbm : (b : ℝ) = ((b - 1 : ℕ) : ℝ) + 1 := by
+    rw [Nat.cast_sub (by omega)]; push_cast; ring
+  rw [hbm]
+  generalize b - 1 = m at hn2 hn3 ⊢
+  generalize TT b = T at hn2 ⊢
+  have hmR : (16777215 : ℝ) ≤ m := by exact_mod_cast hn3
+  have hT : ((m : ℝ) - 68) / 20 ≤ T := by
+    have : (m : ℝ) ≤ 20 * T + 68 := by exact_mod_cast hn2
+    rw [div_le_iff₀ (by norm_num)]; linarith
+  have hr : (4095 : ℝ) ≤ Real.sqrt (m : ℝ) := by
+    rw [Real.le_sqrt (by norm_num) (by positivity)]
+    norm_num
+    linarith
+  have hr2 : Real.sqrt (m : ℝ) ^ 2 = m := Real.sq_sqrt (by positivity)
+  generalize Real.sqrt (m : ℝ) = r at hr hr2 ⊢
+  have hpoly : 1600 * (r ^ 2 + 1) * r ≤ 393 / 1000 * (r ^ 2 - 68) ^ 2 := by
+    have ht : 0 ≤ r - 4095 := by linarith
+    nlinarith [mul_nonneg ht ht, mul_nonneg (mul_nonneg ht ht) ht,
+      mul_nonneg (mul_nonneg ht ht) (mul_nonneg ht ht)]
+  rw [← hr2] at hT ⊢
+  have hT0 : (0 : ℝ) ≤ (r ^ 2 - 68) / 20 := by
+    apply div_nonneg _ (by norm_num); nlinarith
+  have hTT := pow_le_pow_left₀ hT0 hT 2
+  have e : ((r ^ 2 - 68) / 20) ^ 2 = (r ^ 2 - 68) ^ 2 / 400 := by ring
+  rw [e] at hTT
+  nlinarith
+### cert_kappa
+  have hb' : 16777216 ≤ b := hb
+  obtain ⟨hT1, hT2⟩ := TT_bounds hb
+  have hc := cert (by omega) hp hx (by omega) I J α β hα hα' hβ hβ' A Y hY k₀ hne
+  have hrho := rho_bound hb
+  have hct := ct_top (by omega : 2 ≤ b)
+  set SI := ‖∑ i ∈ I, ee ((α i : ℝ) / b)‖
+  set SJ := ‖∑ j ∈ J, ee ((β j : ℝ) / b)‖
+  set D := ‖∑ k ∈ range (TT b), ee ((k : ℝ) * ((x : ℝ) ^ 3 / ((b - 1 : ℕ) : ℝ)))‖
+  set s := Real.sqrt ((b - 1 : ℕ) : ℝ)
+  set c := ct b (2 * b - 2)
+  set nI : ℝ := (I.card : ℝ)
+  set nJ : ℝ := (J.card : ℝ)
+  set T : ℝ := (TT b : ℝ)
+  set B : ℝ := (b : ℝ)
+  have hB : (16777216 : ℝ) ≤ B := by exact_mod_cast hb'
+  have hB0 : (0 : ℝ) < B := by linarith
+  have hnI : T ≤ 2 * nI := by exact_mod_cast hI
+  have hnJ : T ≤ 2 * nJ := by exact_mod_cast hJ
+  have hT0 : (0 : ℝ) ≤ T := by positivity
+  have hnI0 : (0 : ℝ) ≤ nI := by positivity
+  have hnJ0 : (0 : ℝ) ≤ nJ := by positivity
+  have hs0 : (0 : ℝ) ≤ s := Real.sqrt_nonneg _
+  set R := SI * SJ * D ^ 2
+  have hR0 : 0 ≤ R := by positivity
+  set N := nI * nJ * T ^ 2
+  have hN0 : 0 ≤ N := by positivity
+  -- multiply the certificate by 2B
+  have h2 : N ≤ B * (T * s * (nI + nJ)) + (B + 2) / B * R + 4 * B * c * N := by
+    have h := mul_le_mul_of_nonneg_left hc (by positivity : (0 : ℝ) ≤ 2 * B)
+    have e1 : 2 * B * (N / (2 * B)) = N := by field_simp
+    have e2 : 2 * B * (T * s * (nI + nJ) / 2 + 2 * ((B + 2) / (4 * B ^ 2)) * SI * SJ * D ^ 2
+        + 2 * c * N) = B * (T * s * (nI + nJ)) + (B + 2) / B * R + 4 * B * c * N := by
+      field_simp; ring
+    rw [e1, e2] at h
+    exact h
+  -- the first term
+  have hA : B * (T * s * (nI + nJ)) ≤ 393 / 1000 * N := by
+    have h1 : T * (nI + nJ) ≤ 4 * (nI * nJ) := by nlinarith
+    calc B * (T * s * (nI + nJ)) = B * s * (T * (nI + nJ)) := by ring
+      _ ≤ B * s * (4 * (nI * nJ)) := by gcongr
+      _ = (4 * B * s) * (nI * nJ) := by ring
+      _ ≤ (393 / 1000 * T ^ 2) * (nI * nJ) := by gcongr
+      _ = 393 / 1000 * N := by ring
+  -- the top coefficient
+  set y : ℝ := 1 / B
+  have hyB : B * y = 1 := by field_simp
+  have hy0 : 0 < y := by positivity
+  have hy1 : y ≤ 1 / 16777216 := by
+    apply one_div_le_one_div_of_le (by norm_num) hB
+  have hC : 4 * B * c * N ≤ 12 * y ^ 3 * N := by
+    have hc4 : c ≤ 3 * y ^ 4 := by
+      have : 3 / B ^ 4 = 3 * y ^ 4 := by field_simp
+      linarith
+    calc 4 * B * c * N ≤ 4 * B * (3 * y ^ 4) * N := by gcongr
+      _ = 12 * (B * y) * y ^ 3 * N := by ring
+      _ = 12 * y ^ 3 * N := by rw [hyB]; ring
+  have hBR : (B + 2) / B * R = (1 + 2 * y) * R := by field_simp
+  rw [hBR] at h2
+  by_contra hcon
+  push_neg at hcon
+  have h3 : (1 + 2 * y) * R ≤ (1 + 2 * y) * (606 / 1000 * N) :=
+    mul_le_mul_of_nonneg_left hcon.le (by positivity)
+  have h4 : y * N ≤ 1 / 16777216 * N := mul_le_mul_of_nonneg_right hy1 hN0
+  have h5 : y ^ 3 * N ≤ y * N := by
+    have : y ^ 3 ≤ y := by
+      have : y ^ 2 ≤ 1 := by nlinarith
+      nlinarith
+    exact mul_le_mul_of_nonneg_right this hN0
+  have hNpos : 0 < N := by
+    have : (0 : ℝ) < T := by
+      have : (0 : ℝ) < (TT b : ℝ) := by exact_mod_cast (by omega : 0 < TT b)
+      exact this
+    have : (0 : ℝ) < nI := by linarith
+    have : (0 : ℝ) < nJ := by linarith
+    positivity
+  have h6 : 606 / 1000 * N < R := by
+    nlinarith
+  linarith
+### half_ap_bound
+  have hb' : 16777216 ≤ b := hb
+  obtain ⟨hT1, hT2⟩ := TT_bounds hb
+  set m := b - 1 with hm
+  have hm2 : 2 ≤ m := by omega
+  have hbR : (b : ℝ) = (m : ℝ) + 1 := by
+    rw [hm, Nat.cast_sub (by omega)]; push_cast; ring
+  set w : ℕ → ℂ := fun i => ee ((((l + i * s) % m : ℕ) : ℝ) / b) with hw
+  have hw1 : ∀ i, ‖w i‖ = 1 := fun i => norm_ee _
+  have hHS := half_sample (TT b) w hw1 hI
+  have hS1 : ∑ i ∈ range (TT b), w i
+      = ∑ i ∈ range (TT b), ee (((1 : ℕ) : ℝ) * (((l + i * s) % m : ℕ) : ℝ) / ((m : ℝ) + 1)) := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [hw, Nat.cast_one, one_mul, hbR]
+  have hS2 : ∑ i ∈ range (TT b), w i ^ 2
+      = ∑ i ∈ range (TT b), ee (((2 : ℕ) : ℝ) * (((l + i * s) % m : ℕ) : ℝ) / ((m : ℝ) + 1)) := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [hw, hbR, pow_two, ← ee_add]
+    congr 1; push_cast; ring
+  have hA1 := ap_sum_small (T := TT b) hm2 l s 1 250 (fun r hr hd => h1 r hr (by simpa using hd))
+  have hA2 := ap_sum_small (T := TT b) hm2 l s 2 250 (fun r hr hd => h2 r hr (by simpa using hd))
+  rw [← hS1] at hA1
+  rw [← hS2] at hA2
+  -- numerics
+  have hmR : (16777215 : ℝ) ≤ m := by exact_mod_cast (by omega : 16777215 ≤ m)
+  have hm0 : (0 : ℝ) < (m : ℝ) + 1 := by linarith
+  have hTm : 20 * (TT b : ℝ) + 49 ≤ m := by exact_mod_cast (by omega : 20 * TT b + 49 ≤ m)
+  have hmT : (m : ℝ) ≤ 20 * (TT b : ℝ) + 68 := by exact_mod_cast (by omega : m ≤ 20 * TT b + 68)
+  have hTI : (TT b : ℝ) ≤ 2 * (I.card : ℝ) := by exact_mod_cast hI2
+  have hpi := Real.pi_lt_d4
+  have hpi0 := Real.pi_pos
+  have hT0 : (0 : ℝ) ≤ (TT b : ℝ) := by positivity
+  have hp1 : 2 * Real.pi * ((1 : ℕ) : ℝ) * (TT b : ℝ) / ((m : ℝ) + 1) ≤ 1 := by
+    rw [div_le_one hm0]; push_cast; nlinarith
+  have hp2 : 2 * Real.pi * ((2 : ℕ) : ℝ) * (TT b : ℝ) / ((m : ℝ) + 1) ≤ 1 := by
+    rw [div_le_one hm0]; push_cast; nlinarith
+  have hd : (m : ℝ) / (2 * (((250 : ℕ) : ℝ) + 1)) = (m : ℝ) / 502 := by norm_num
+  rw [hd] at hA1 hA2
+  have hn0 : (0 : ℝ) ≤ ‖∑ i ∈ range (TT b), w i‖ := norm_nonneg _
+  have hT1R : (TT b : ℝ) ≥ 838858 := by
+    have : 838858 ≤ TT b := by omega
+    exact_mod_cast this
+  have hHS' : ‖∑ i ∈ I, w i‖ ≤ 77 / 100 * I.card := by
+    nlinarith
+  exact hHS'
