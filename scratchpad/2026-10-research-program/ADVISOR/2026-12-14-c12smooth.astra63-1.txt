@@ -1,0 +1,785 @@
+I get a partial result of type **(b)**. The main idea is to use a whole progression of reflection centers, rather than trying to obtain a collision from two pairs at a single reflection center.
+
+There is an extra obstruction to avoiding collisions at all those centers: a certain rational second difference must be an integer. This gives a divisibility condition which is particularly restrictive for composite moduli.
+
+Here is one consequence. The constants in this consequence are large; the underlying collision lemma has much better constants and is applicable in the range of your computations.
+
+## 1. A partial theorem
+
+For a positive integer \(m\), define
+\[
+ {\cal A}(m)=
+ \min_{1\le u\le337500}
+ \prod_{\substack{\ell\mid m,\ \ell\ {\rm prime}\\
+                   \ell\ge7,\ \ell\nmid u}}
+       \ell^{v_\ell(m)}.
+\]
+Thus we discard the \(2,3,5\)-parts of \(m\), and then allow ourselves to discard the full prime-power parts supported on the prime divisors of **one integer at most \(337500\)**. We retain the smallest possible product.
+
+**Partial theorem.** Assume the supplied results (P1)–(P3), including their stated constants. If
+\[
+ \boxed{
+ m\ge10^{18},\qquad
+ P(m)\le m^{1/3},\qquad
+ {\cal A}(m)\ge49\,000\,000,
+ }
+ \tag{1}
+\]
+then every digit has both ends shorter than \(m/10\). In particular there is no nice two-run root.
+
+In fact, the smoothness hypothesis can be removed from this statement if we allow the additional exceptional shapes
+\[
+ m=GP,\quad G\le10,\qquad\text{or}\qquad
+ m=GP^2,\quad G\le27,
+ \tag{2}
+\]
+where \(P\) is prime.
+
+The significance of the condition on \({\cal A}\) is that it is a **prime-support condition, not a large-prime condition**. For example, the theorem applies eventually to
+\[
+ m=11^a13^a17^a19^a23^a,
+\]
+despite the largest prime factor being permanently equal to \(23\).
+
+It also gives the following asymptotic statement:
+
+> Apart from (2), every remaining possible exceptional modulus has all its prime factors bounded by an absolute constant, and satisfies the much stronger support restriction \({\cal A}(m)<49\,000\,000\).
+
+Indeed, even one prime factor exceeding \(49\,000\,000\) suffices for the condition on \({\cal A}\). The number of integers up to \(Y\) supported on any fixed finite set of primes is polylogarithmic in \(Y\).
+
+This is not (S). In particular, it does not resolve the families \(2^i3^j\), nor all the other families with very small prime support. It also does not give a feasible all-base computational bridge to its asymptotic threshold. I will separate the effective, substantially more useful lemma from this coarse asymptotic consequence.
+
+All proofs below are derivations here, conditional on your supplied results where those results are invoked; I have not had an independent reader check them.
+
+---
+
+## 2. The key lemma: a progression of almost-reflections
+
+Write the real polynomial underlying your cube phase as
+\[
+ \Phi(k)=\frac Xm\binom{k}{2}+\frac{Xk}{m^2}+\frac X{m^3},
+ \qquad X=x^3,
+\]
+and write
+\[
+ C(k)=\lfloor b\{\Phi(k)\}\rfloor .
+\]
+
+The important point is that the following lemma works for **arbitrary \(X\)**. It does not assume a small cubic residue, does not invoke (P3), and does not require the modulus or any of its divisors to be prime.
+
+### Lemma 1 — reflection-progression criterion
+
+Factor \(m=DM\). Choose a positive integer \(j\) such that
+\[
+ \gcd(jX,M)=1,\qquad t=Dj,
+ \qquad jX(t-1)\equiv0\pmod2.
+ \tag{3}
+\]
+Let
+\[
+ A=\operatorname{nint}\left(\frac{jX}{m}\right),\qquad
+ \epsilon=\frac{jX}{m}-A,\qquad
+ \rho=\frac b m D|\epsilon|.
+ \tag{4}
+\]
+Here \(\operatorname{nint}\) denotes a nearest integer.
+
+There is a unique residue class \(k_0\bmod M\) specified by
+\[
+ jXk_0+\frac{jX(t-1)}2+A\equiv0\pmod M.
+ \tag{5}
+\]
+
+Suppose that
+\[
+ k_0,\ k_0+M,\ \ldots,\ k_0+2hM
+ \tag{6}
+\]
+are \(2h+1\) consecutive representatives of this class, for some integer \(h\ge1\), and that all these positions and their translates by \(t\) belong to a cube run.
+
+If
+\[
+ \boxed{
+ \rho<\frac14,\qquad
+ 2\rho<\frac{h^2}{D},\qquad
+ D\nmid XM,
+ }
+ \tag{7}
+\]
+then at least one of the \(2h+1\) pairs
+\[
+ \bigl(C(k_0+iM),C(k_0+iM+t)\bigr),
+ \qquad 0\le i\le2h,
+ \tag{8}
+\]
+is equal.
+
+In particular, any interval of consecutive positions of length
+\[
+ \boxed{t+(2h+1)M}
+ \tag{9}
+\]
+contains a cube–cube collision.
+
+The interval may be anywhere in \(\mathbb Z\), so this applies without change to the positive and negative cube positions of the two ends.
+
+### Proof
+
+The difference at displacement \(t=Dj\) is exactly
+\[
+\begin{aligned}
+ \Phi(k+t)-\Phi(k)
+ &=\frac{Xt}{m}\left(k+\frac{t-1}{2}\right)
+      +\frac{Xt}{m^2}\\
+ &=\frac1M\left(jXk+\frac{jX(t-1)}2+A+\epsilon\right).
+\end{aligned}
+\tag{10}
+\]
+Consequently, at every position in (5),
+\[
+ \Phi(k+t)-\Phi(k)\equiv\frac{\epsilon}{M}\pmod1.
+ \tag{11}
+\]
+In units of one digit bin the signed displacement is
+\[
+ \frac{b\epsilon}{M},
+\]
+of absolute value \(\rho\).
+
+If \(\epsilon=0\), every selected pair collides, so assume otherwise.
+
+Suppose for a contradiction that every selected pair consists of different digits.
+
+If \(\epsilon>0\), this implies
+\[
+ \{b\Phi(k)\}\in[1-\rho,1)
+ \tag{12}
+\]
+at every selected lower position \(k\): the displacement must cross a digit-bin boundary. If \(\epsilon<0\), the corresponding interval is \([0,\rho]\), with the harmless appropriate choice of endpoint convention.
+
+**The interval is the same for every selected position.** This is important. We have a one-sided boundary condition, not merely a bound on distance to the nearest integer.
+
+Choose representatives \(y_i\) of \(b\Phi(k_0+iM)\pmod1\), all in this single real interval of length \(\rho\).
+
+Since \(\Phi\) is quadratic, their second differences satisfy
+\[
+ y_{i+2}-2y_{i+1}+y_i
+ \equiv \frac{bXM^2}{m}
+ =\frac{bXM}{D}\pmod1.
+ \tag{13}
+\]
+The real second differences all lie in \([-2\rho,2\rho]\). Because \(4\rho<1\), this interval contains at most one representative of a given class modulo \(1\). Thus the second differences are all the **same real number**, say \(c\).
+
+Moreover,
+\[
+ c\in\frac1D\mathbb Z.
+ \tag{14}
+\]
+The assumption \(D\nmid XM\), together with \(\gcd(b,D)=1\), shows that this class is nonzero modulo \(1\). In particular
+\[
+ |c|\ge\frac1D.
+ \tag{15}
+\]
+
+A real sequence with constant second difference \(c\) satisfies the identity
+\[
+ y_{2h}-2y_h+y_0=h^2c.
+ \tag{16}
+\]
+But all three \(y\)'s are in an interval of length \(\rho\). Hence
+\[
+ \frac{h^2}{D}\le h^2|c|
+   =|y_{2h}-2y_h+y_0|
+   \le2\rho,
+\]
+contradicting (7).
+
+Finally, an interval of length \(t+(2h+1)M\) contains \(2h+1\) lower positions in the specified class whose translates by \(t\) still lie in the interval. This proves (9). \(\square\)
+
+---
+
+## 3. What changes relative to the existing reflection method
+
+The basic near-reflection congruence (10) is of the same nature as your walls. The new part is what is done with it.
+
+A single almost-reflection can always fail to give a collision because its endpoints straddle a digit boundary. Even several such failures are possible.
+
+But along the progression of lower positions in (5), failure of every pair forces an entire quadratic orbit into a real interval of length \(\rho\). The orbit has curvature with denominator dividing \(D\). Once that interval is short enough to unwrap second differences, there is no analytic estimate left to make: curvature is either zero modulo \(1\), or at least \(1/D\) in absolute value.
+
+The result is the divisibility obstruction
+\[
+ \boxed{D\mid XM.}
+ \tag{17}
+\]
+
+This is especially useful because the **large** divisor \(D\) can be much larger than \(\sqrt m\). In fact, that is often the favorable case.
+
+For example, if \(D\mid XM\), then
+\[
+ \frac{D}{\gcd(D,X)}\mid M,
+\]
+and therefore
+\[
+ D\le dM,\qquad d=\gcd(X,m).
+ \tag{18}
+\]
+Consequently, whenever
+\[
+ M<\sqrt{m/d},
+ \tag{19}
+\]
+the zero-curvature escape is impossible.
+
+This is the opposite of a requirement that the wall-producing divisor be small compared with \(\sqrt m\).
+
+There is another useful version: if a full prime-power factor of \(m\) has been placed in \(D\), is coprime to \(X\), and is absent from \(M\), then (17) is impossible regardless of the relative sizes of \(D\) and \(M\).
+
+These are the two ways I use the lemma below.
+
+---
+
+## 4. Applying it to the output of the certificate
+
+The following is a more useful intermediate result than the numerical theorem in §1. It can be applied separately to every witness produced by (P3).
+
+Suppose that
+\[
+ qX=Pm+\tau,\qquad q\ge1,
+ \tag{20}
+\]
+where for now \(q,P,\tau\) are arbitrary integers. We need not assume this is a reduced representation.
+
+Define
+\[
+ H(q,\tau)=\max(40q,9|\tau|).
+ \tag{21}
+\]
+
+### Lemma 2 — complementary-divisor test
+
+Suppose that a cube run has length at least \(m/10-6\). Assume \(m\ge 2\,496\,644\).
+
+For every divisor \(M\mid m\) such that
+\[
+ \boxed{
+ \begin{gathered}
+ \gcd(M,2qX)=1,\\
+ M\ge H(q,\tau),\\
+ D=m/M\ge1200,
+ \end{gathered}}
+ \tag{22}
+\]
+one necessarily has
+\[
+ \boxed{D\mid XM.}
+ \tag{23}
+\]
+
+In particular, the existence of even one \(M\) satisfying (22) with \(D\nmid XM\) rules out the run.
+
+### Proof
+
+Use Lemma 1 with
+\[
+ j=2q,\qquad t=2qD.
+\]
+Then the parity condition is automatic, and
+\[
+ \frac{jX}{m}=2P+\frac{2\tau}{m}.
+\]
+Thus we can take \(A=2P\) and obtain
+\[
+ \rho=\frac{2b|\tau|}{mM}
+ \le\frac{2b}{9m}<\frac14.
+ \tag{24}
+\]
+
+Also
+\[
+ t=2qD\le\frac m{20}.
+\]
+
+If the run length is \(N\ge m/10-6\), the number of available lower positions in the residue class (5) is at least
+\[
+ S=\left\lfloor\frac{N-t}{M}\right\rfloor
+ \ge \frac D{20}-1-\frac6M.
+ \tag{25}
+\]
+Since \(M\ge40\), choose
+\[
+ h=\left\lfloor\frac{S-1}{2}\right\rfloor,
+\]
+so that
+\[
+ h\ge\frac D{40}-1.575.
+\]
+For \(D\ge1200\) this implies
+\[
+ \frac{h^2}{D}>\frac12>2\rho.
+ \tag{26}
+\]
+
+All the hypotheses of Lemma 1 except possibly \(D\nmid XM\) are now satisfied. The absence of a collision forces (23). \(\square\)
+
+The loss of six positions accommodates your high-end forced-digit convention: at \(u\ge m/10\) the forced cube block has length at least \(u-6\). The low end has no such loss.
+
+### Why this helps with (P3)
+
+At the \(m/10\) cut, (P3) supplies
+\[
+ r<6250,\quad e_0\mid d,\quad
+ 1\le p<2e_0r,
+\]
+with the stated alternatives according to the parity of \(r\).
+
+Multiplying its congruence by \(2\) gives an ordinary integer relation of the form (20), with
+\[
+ q=2p,\qquad \tau=2\tau'.
+\]
+In particular
+\[
+ \begin{aligned}
+ q&<25000e_0,\\
+ |\tau|&\le113.4e_0r^{3/4},\\
+ H(q,\tau)&<10^6e_0\le27\,000\,000.
+ \end{aligned}
+ \tag{27}
+\]
+The last inequality is deliberately rounded upward.
+
+Let
+\[
+ N_*=\prod_{\substack{\ell\mid m\\\ell\nmid 2qX}}
+                 \ell^{v_\ell(m)},\qquad
+ W=\frac{m}{N_*}.
+ \tag{28}
+\]
+Thus \(N_*\) is the largest divisor supported away from \(2qX\), and \(\gcd(W,N_*)=1\). Notice that \(d\mid W\).
+
+If
+\[
+ N_*\ge H(q,\tau),\qquad W\ge1200,
+\]
+we can choose \(M=N_*\) in Lemma 2. That would imply
+\[
+ W\mid XN_*.
+\]
+Since \(\gcd(W,N_*)=1\), this gives \(W\mid X\), hence \(W\mid d\), which is impossible because \(d\le27\).
+
+We have proved the following necessary condition on **each** witness of a long-end digit:
+\[
+ \boxed{\quad
+ W<1200\quad\text{or}\quad N_*<H(q,\tau).
+ \quad}
+ \tag{29}
+\]
+
+This is already a new type of sieve for the lists in (P3). It does not bound their total number of congruences by counting divisors. Instead, it tests whether the prime support of the proposed denominator can account for nearly the whole modulus.
+
+For example, if \(m\) has a large \(2\)-part and a large product of prime powers coprime to \(2pX\), the proposed witness is impossible. The larger the \(2\)-part, the more centers are available for the curvature argument.
+
+---
+
+## 5. Proof of the partial theorem
+
+I give the details because there are some small-prime and prime-power issues in turning (29) into a statement about \(m\) alone.
+
+Assume an end of length at least \(m/10\). We can use \(g\le10\), \(d\le27\), and fix any witness from (P3).
+
+### Step 1: \({\cal A}(m)\) makes the good part large
+
+The integer \(p\) in (P3) satisfies
+\[
+ p<2e_0r<337500.
+\]
+The only primes at least \(7\) that can divide \(X\) and \(m\) are subject to a severe restriction: because
+\[
+ \gcd(x^2,m)\le10,
+\]
+there can be at most one of them, namely \(7\), and if present its exponent in \(m\) is exactly one. In that case \(g=d=7\).
+
+Consequently:
+
+* If \(7\nmid d\), then \(N_*\ge{\cal A}(m)\), and hence
+  \[
+   N_*\ge49\,000\,000>H(q,\tau).
+  \]
+* If \(7\mid d\), then
+  \[
+   N_*\ge{\cal A}(m)/7\ge7\,000\,000
+        >H(q,\tau),
+  \]
+  where we used \(e_0\le d=7\) and the strict inequality in (27).
+
+Here we simply used \(u=p\) as one of the admissible integers in the definition of \({\cal A}\).
+
+Thus (29) implies
+\[
+ W<1200.
+ \tag{30}
+\]
+
+### Step 2: first deal with a very large prime factor
+
+This step is for the stronger assertion allowing (2). It can also be used in the smooth case.
+
+Suppose \(m\) has a prime factor \(P>27\,000\,000\). This prime is coprime to \(2qX\), so take \(M=P\), \(D=m/P\).
+
+If \(D\ge1200\), Lemma 2 gives \(D\mid XP\). Therefore
+\[
+ \frac{D}{\gcd(D,X)}\mid P.
+\]
+Since \(P\) is prime, either \(D\mid X\), which is impossible for \(D\ge1200\), or
+\[
+ D=GP,\qquad G=\gcd(D,X)\le27.
+\]
+This gives the second exceptional shape in (2).
+
+If \(D\le10\), we have the first exceptional shape.
+
+There remains the case
+\[
+ 11\le D<1200,\qquad m=DP.
+\]
+Here there are not enough centers for the deliberately coarse constants of Lemma 2, but an elementary two-offset version of the reflection argument works.
+
+I record it explicitly.
+
+#### Small-complement reflection argument
+
+Put \(a=qD\). Choose a center \(z\) for which
+\[
+ \Phi(z+a)-\Phi(z-a)\equiv\frac{2\tau}{mP}\pmod1.
+ \tag{31}
+\]
+Such centers form one residue class modulo \(P\), by (5) with \(j=2q\) and \(k=z-a\).
+
+Since the difference of a quadratic at symmetric positions is linear in the offset,
+\[
+ \Phi(z+3a)-\Phi(z-3a)
+ \equiv\frac{6\tau}{mP}\pmod1.
+ \tag{32}
+\]
+The available cube run contains the four positions \(z\pm a,z\pm3a\): it suffices that its length be at least \(P+6a\).
+
+To check the numerical inequalities, note that \(e_0r\mid m\) and \(r<6250\), \(e_0\le27\), so \(e_0r\mid D\) in this case. Therefore
+\[
+ q<4D,\qquad |\tau|\le113.4D.
+ \tag{33}
+\]
+For \(m\ge10^{18}\) and \(11\le D<1200\),
+\[
+ m/10-6>P+6qD
+\]
+holds with ample room.
+
+Write \(\rho=2b|\tau|/(mP)\). If neither symmetric pair collides, then their positive endpoints satisfy
+\[
+ \|b\Phi(z+a)\|\le\rho,\qquad
+ \|b\Phi(z+3a)\|\le3\rho.
+ \tag{34}
+\]
+On the other hand, the exact quadratic identity is
+\[
+ \Phi(z+3a)-\Phi(z+a)
+ =\Phi(z+a)-\Phi(z-a)+\frac{4a^2X}{m}.
+\]
+It follows from (20) and (31) that
+\[
+ b\bigl(\Phi(z+3a)-\Phi(z+a)\bigr)
+ \equiv \frac{2b\tau}{mP}+\frac{4qD\tau}{P}\pmod1.
+ \tag{35}
+\]
+By (33),
+\[
+ \frac{4qD|\tau|}{P}+\rho<\frac12
+\]
+throughout this range. The two terms on the right of (35) have the same sign and, for \(\tau\ne0\), their total absolute value is greater than \(4\rho\).
+
+This contradicts (34). If \(\tau=0\), (31) itself gives a collision.
+
+This disposes of \(11\le D<1200\).
+
+We may henceforth assume
+\[
+ P(m)\le27\,000\,000.
+ \tag{36}
+\]
+
+### Step 3: complete a divisor when \(W>d\)
+
+Suppose \(W>d\).
+
+Starting with \(D=W\), multiply \(D\) by prime factors of \(N_*\), one at a time, stopping as soon as \(D\ge1200\). This is possible, and by (36) the resulting divisor satisfies
+\[
+ 1200\le D<1200\cdot27\,000\,000.
+\]
+Thus its complementary divisor \(M=m/D\) satisfies
+\[
+ M>\frac{10^{18}}{1200\cdot27\,000\,000}
+  >27\,000\,000\ge H(q,\tau).
+\]
+Since \(M\mid N_*\), it is coprime to \(2qX\).
+
+Lemma 2 now says \(D\mid XM\). But \(W\mid D\) and \(\gcd(W,M)=1\), so \(W\mid X\), contradicting \(W>d\).
+
+Therefore
+\[
+ W=d.
+ \tag{37}
+\]
+
+### Step 4: \(W=d\) and \(N_*\) has two distinct prime factors
+
+Suppose \(N_*\) has at least two distinct prime factors. Choose its smallest full prime-power component \(E\). Then
+\[
+ E\le\sqrt{N_*}.
+\]
+Place the whole of \(E\) into \(D\), initially taking
+\[
+ D=dE.
+\]
+
+If \(D\ge1200\), then the complementary divisor satisfies
+\[
+ M=N_*/E\ge\sqrt{N_*}
+   =\sqrt{m/d}>27\,000\,000.
+\]
+If \(D<1200\), enlarge \(D\) as in Step 3 until it reaches \(1200\); again \(M>27\,000\,000\).
+
+In both cases Lemma 2 applies, but \(D\mid XM\) is impossible: the full component \(E\) is coprime to both \(X\) and \(M\).
+
+### Step 5: \(W=d\) and \(N_*\) is a prime power
+
+The last possibility is
+\[
+ m=dP^a,\qquad d\le27,\qquad P\nmid d.
+\]
+If \(P\le337500\), choosing \(u=P\) in the definition of \({\cal A}\) gives \({\cal A}(m)\le d\), contrary to the hypothesis.
+
+Thus \(P>337500\). Since \(r\mid m/d=P^a\) and \(r<6250\), we have \(r=1\). Now the actual bounds from (P3), rather than (27), give
+\[
+ H(q,\tau)<14000.
+\]
+If \(a\ge3\), take \(M=P\), \(D=dP^{a-1}\). Lemma 2 applies, yet \(D\nmid XP\) because \(P\nmid X\) and \(a-1\ge2\).
+
+The remaining exponents give precisely the exceptional shapes (2).
+
+This proves the stronger partial theorem. Under \(P(m)\le m^{1/3}\) and \(m\ge10^{18}\), neither exceptional shape is possible, proving (1). \(\square\)
+
+The degenerate trailing digits \(0,m\) and leading digit \(m\), where the supplied phase descriptions need their usual endpoint qualifications, cause no problem: the first two give repeated low square digits for a run of length at least three, and a leading run of \(m\)'s of length at least three gives repeated leading square digits since \(n/b^L\ge1-b^{-u}\).
+
+---
+
+## 6. An effective version for computations below \(10^6\)
+
+For current computations, I would **not** primarily implement the \(1200\), \(40q\), \(9|\tau|\) version of the result. Those constants were selected to make the proof uniform.
+
+Instead use Lemma 1 directly. It is an exact-integer certificate, and it doesn't require generating the (P3) class list.
+
+For a target cube-run length \(N\), a divisor \(D\mid m\), \(M=m/D\), and \(j\) of admissible parity with \(\gcd(jX,M)=1\), compute
+\[
+ \begin{aligned}
+ t&=Dj,\\
+ R&=\min\bigl((jX\bmod m),\,m-(jX\bmod m)\bigr),\\
+ S&=\left\lfloor\frac{N-t}{M}\right\rfloor,\qquad
+ h=\left\lfloor\frac{S-1}{2}\right\rfloor .
+ \end{aligned}
+\]
+When \(S\ge3\), the following integer inequalities suffice:
+\[
+ \boxed{
+ \begin{aligned}
+ 4bDR&<m^2,\\
+ 2bD^2R&<h^2m^2,\\
+ D&\nmid XM.
+ \end{aligned}}
+ \tag{38}
+\]
+Indeed, \(\rho=bDR/m^2\), so these are exactly (7).
+
+A successful test gives an upper bound on the length of **every** collision-free cube interval, not just those starting at one of your two ends.
+
+There is a modest further improvement which costs nothing. In the proof of Lemma 1, the lower bound \(|c|\ge1/D\) can be replaced by the exact value
+\[
+ \gamma=\left\|\frac{XM}{D}\right\|.
+\]
+Thus replace the last two tests in (38) by
+\[
+ 2bD^2R<h^2m^2\min(XM\bmod D,\,D-(XM\bmod D)).
+ \tag{39}
+\]
+When the curvature is not especially close to zero modulo \(1\), this is a substantial improvement. In particular, just three consecutive reflection centers can suffice.
+
+Here is pseudocode for the direct test.
+
+```python
+from math import gcd
+
+def reflection_certificate(m, x, N, divisors):
+    b = m + 1
+    X = x**3
+
+    for D in divisors:
+        M = m // D
+        if gcd(X, M) != 1:
+            continue
+
+        z = (X * M) % D
+        curvature = min(z, D - z)
+        if curvature == 0:
+            continue
+
+        # Need t + 3*M <= N.
+        jmax = (N - 3*M) // D
+
+        for j in range(1, jmax + 1):
+            t = D*j
+            if (j*X*(t-1)) % 2:
+                continue
+            if gcd(j, M) != 1:
+                continue
+
+            residue = (j*X) % m
+            R = min(residue, m-residue)
+
+            if 4*b*D*R >= m*m:
+                continue
+
+            S = (N-t) // M
+            h = (S-1) // 2
+
+            if 2*b*D*D*R < h*h*m*m*curvature:
+                return D, M, j, h
+
+    return None
+```
+
+For the \(m/10\) end test, take \(N=\lceil m/10\rceil-6\).
+
+This is correctness pseudocode, not an optimized all-digit implementation. For a serious sieve I would search the small residues of \(jX\bmod m\) using the modular multiplication lattice rather than scan every \(j\). That is an algorithmic improvement, not an assertion needed for the proof.
+
+What I do **not** know is the practical coverage of (38)–(39) over your measured smooth moduli. That is an important experiment. It is entirely possible that, at \(10^6\), the direct test is much more effective than its asymptotic corollary suggests, but I would not claim that without measurement.
+
+---
+
+## 7. A concrete, falsifiable prediction
+
+Here is a test of the lemma itself, independent of (P3), at a base in your completed range. It uses a cube with a genuinely nontrivial rational denominator.
+
+Take
+\[
+ \begin{aligned}
+ m&=2^8\,7^4=614656,\qquad b=614657,\\
+ x&=\frac{2m+1}{3}=409771,\\
+ D&=256,\qquad M=2401,\qquad j=54.
+ \end{aligned}
+\]
+Then
+\[
+ t=Dj=13824,
+\]
+and, exactly,
+\[
+ 54X=2(2m+1)^3
+     =16m^3+24m^2+12m+2.
+\]
+Consequently
+\[
+ A=16m^2+24m+12,\qquad \epsilon=\frac2m,
+\]
+and
+\[
+ \rho=\frac{2b}{mM}<0.000834.
+\]
+Also \(X\) and \(M\) are odd, so \(D\nmid XM\). In particular
+\[
+ 2\rho<\frac1{256}.
+\]
+Lemma 1 applies already with \(h=1\).
+
+The residue class in (5) simplifies to
+\[
+ 2k+13835\equiv0\pmod{2401},
+\]
+or
+\[
+ k\equiv1486\pmod{2401}.
+\]
+
+**Prediction:** Among the following three specific pairs of cube phase positions, at least one pair has exactly equal base-\(b\) digits:
+\[
+ \boxed{
+ (1486,15310),\qquad
+ (3887,17711),\qquad
+ (6288,20112).
+ }
+\]
+More strongly, if you translate this list by any common multiple of \(2401\), at least one of the three translated pairs still collides.
+
+In particular every interval of
+\[
+ 13824+3\cdot2401=\boxed{21027}
+\]
+consecutive cube positions contains a collision.
+
+This implies, for this particular digit,
+\[
+ J(x)\le21026,\qquad K(x)\le21032.
+\]
+The latter includes the six-position forced-cube allowance.
+
+Here is a short exact test, including negative translates.
+
+```python
+m = 614656
+b = m + 1
+x = 409771
+X = x**3
+
+def cube_digit(k):
+    # Exact C(k) = floor(b * {Phi(k)}).
+    den = m**3
+    num = X * ((k*(k-1)//2)*m*m + k*m + 1)
+    return b * (num % den) // den
+
+def test_translate(a):
+    ks = [1486 + (a+i)*2401 for i in range(3)]
+    return [
+        (k, k+13824, cube_digit(k), cube_digit(k+13824))
+        for k in ks
+        if cube_digit(k) == cube_digit(k+13824)
+    ]
+
+for a in range(-1000, 1001):
+    assert test_translate(a), a
+```
+
+I have derived this prediction algebraically, not run the code. A single empty `test_translate(a)` would refute the reflection-progression lemma as used here. It would not be explainable as a square–cube issue, a leading-zero convention, or a failure of (P3).
+
+A second experiment, aimed at assessing usefulness rather than correctness, would be to take your 2,688 smooth bases in the \(100001\)–\(199999\) interval and count the digits surviving (39) at \(N=\lceil m/10\rceil-6\), grouped by the number of distinct prime-power components of \(m\). The theorem does not predict the numerical survival rate there. My heuristic prediction is that the survival rate will be highest when a small set of primes carries nearly all of \(m\), precisely because of the two coprimality requirements in (3).
+
+---
+
+## 8. The remaining obstruction
+
+I want to be precise about where this route still stops.
+
+For a slow witness \(qX=Pm+\tau\), it needs a sufficiently large divisor
+\[
+ M\mid m,\qquad \gcd(M,2qX)=1.
+\]
+The complementary divisor \(D=m/M\) then provides the number of reflection centers, as well as the denominator of their curvature.
+
+At a modulus such as \(2^i3^j\), it is possible that
+\[
+ \operatorname{rad}(m)\mid 2qX.
+\]
+In that event the largest admissible \(M\) is \(1\), and the argument cannot even start. This is a real limitation of the construction, not merely a loss of constants. It is also consistent with the exceptional digits you measured: for example, the \(g=9\) digits at \(9\cdot2^s\) have both primes in the forbidden support.
+
+So the method divides the problem in a different direction from the large-prime Gauss-sum method:
+
+* **Many independent prime-power components:** use them to arrange a nonzero, quantized curvature along a progression of almost-reflections. No large prime is required.
+* **Almost all prime-power mass supported on \(2qX\):** the construction of that progression degenerates. One needs a further argument, and I have not established the partner bound in those families.
+
+The principal advance here is therefore not an improved quadratic-sum constant. It is that, after the existing certificate has produced a rational approximation, the approximation need not be turned into a single extraordinarily accurate wall. A progression of moderately accurate walls, with a common signed drift, can be incompatible with collision avoidance for an exact arithmetic reason. That is what yields (23), and ultimately the support restriction (1).

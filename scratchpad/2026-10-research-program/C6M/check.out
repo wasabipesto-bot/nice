@@ -1,0 +1,81 @@
+A. range conditions of Lemmas 2.2, 3.1, 7.1 as linear functions of q, both cases, q >= 24
+  ok   case A: all 20 conditions are (slope >= 0, value at q = 24 >= 0)
+  ok   case A: window regimes (W1: string 1 all above, strings 2, 3 straddle; W2: strings 2, 3 all below, string 1 straddles) and window lengths <= p/10, q = 24..400, 10^6, 10^12
+  case A at q = 100: S* = [(1001, 1591), (1811, 2401)], W1 = [1592,1810], W2 = [2402,2701]
+  ok   case B: all 20 conditions are (slope >= 0, value at q = 24 >= 0)
+  ok   case B: window regimes (W1: string 1 all above, strings 2, 3 straddle; W2: strings 2, 3 all below, string 1 straddles) and window lengths <= p/10, q = 24..400, 10^6, 10^12
+  case B at q = 100: S* = [(1004, 1595), (1816, 2407)], W1 = [1596,1815], W2 = [2408,2705]
+B. main term (Lemma 8.1, 8.2)
+  case A: sum|Omega| = (5589)q^0 + (-5357)q^1 + (306)q^2 + (192)q^3
+  ok   case A: closed form = direct sum from the definitions at q = 24..69, 150, 273, 777
+  case A: 1125 p^3 (M(q) - 847p/1125 + 34) in x = q - 24: coefficients ['291298531868', '48189699960', '2489382450', '41134500', '0']
+  ok   case A: all coefficients >= 0, so M(q) >= 847p/1125 - 34 for every q >= 24
+  case B: sum|Omega| = (4649)q^0 + (-10273/2)q^1 + (657/2)q^2 + (192)q^3
+  ok   case B: closed form = direct sum from the definitions at q = 24..69, 150, 273, 777
+  case B: 1125 p^3 (M(q) - 847p/1125 + 34) in x = q - 24: coefficients ['103002684923', '25411445880', '1563084675', '28468125', '0']
+  ok   case B: all coefficients >= 0, so M(q) >= 847p/1125 - 34 for every q >= 24
+C. lambda_p (Lemma 5.1)
+  ok   csc x <= 1/x + x/(6 - pi^2/4) on a grid of 10^5 points of (0, pi/2]
+  ok   H_m <= ln m + 0.5773 + 1/(2m) for m = 1..2999, 10^5, 10^6
+  ok   p = 7: lambda exact 1.31701 <= bound 1.39535
+  ok   p = 31: lambda exact 2.26603 <= bound 2.33507
+  ok   p = 127: lambda exact 3.16388 <= bound 3.23250
+  ok   p = 8191: lambda exact 5.81643 <= bound 5.88503
+  ok   p = 131071: lambda exact 7.58159 <= bound 7.65018
+  ok   p = 524287: lambda exact 8.46413 <= bound 8.53273
+D. conic sums (Lemma 5.4) |sum e((alpha X + beta X' + gamma a X^2)/p)| <= 4 sqrt p over a_j X'^2 - a_i X^2 = 1
+  ok   p = 23 (all frequencies per pair type): max |S|/sqrt p = 3.512 <= 4; point counts p - (a_i a_j / p): True
+  ok   p = 31 (all frequencies per pair type): max |S|/sqrt p = 3.497 <= 4; point counts p - (a_i a_j / p): True
+  ok   p = 127 (3000 frequencies per pair type): max |S|/sqrt p = 2.973 <= 4; point counts p - (a_i a_j / p): True
+  ok   p = 8191 (60 frequencies per pair type): max |S|/sqrt p = 2.535 <= 4; point counts p - (a_i a_j / p): True
+E. Lemma 7.2: sum over xi != 0 of |F^(xi)| <= T(iota) for one piece (exact DFT, small p)
+  p = 43, kind 0, |I| = 6: sum |F^| = 6.290, T = 18.647
+  p = 41, kind 1, |I| = 4: sum |F^| = 5.070, T = 17.852
+  p = 41, kind 2, |I| = 6: sum |F^| = 5.557, T = 18.200
+  p = 41, kind 0, |I| = 7: sum |F^| = 6.461, T = 18.374
+  p = 41, kind 1, |I| = 4: sum |F^| = 4.817, T = 17.852
+  p = 43, kind 2, |I| = 4: sum |F^| = 5.088, T = 18.311
+  p = 41, kind 0, |I| = 6: sum |F^| = 6.271, T = 18.200
+  p = 47, kind 1, |I| = 4: sum |F^| = 4.738, T = 19.546
+  p = 47, kind 2, |I| = 7: sum |F^| = 6.550, T = 20.029
+  ok   Lemma 7.2 bound held in every trial (max ratio 0.352)
+F. final inequality (Theorem 9.1): (13/4500)p - 34.75 > 6 lam(lam+0.2) sqrt p + 52 sqrt p T(lam, 0.1)
+  k = 31: margin/error = 0.0009
+  k = 55: margin/error = 0.7052
+  k = 56: margin/error = 0.9456
+  k = 57: margin/error = 1.2692
+  k = 59: margin/error = 2.2922
+  k = 61: margin/error = 4.1537
+  k = 89: margin/error = 22190.9274
+  k = 107: margin/error = 6568845.0858
+  k = 127: margin/error = 4037465335.8328
+  ok   first k with margin > error: 57
+  ok   margin > error for every k = 57..1000 (float evaluation; the smallest ratio is at k = 57)
+  ok   tail k >= 1000: lam_bar <= 0.45k and 0.0028*2^{k/2} >= 64 (0.45k)^3 at k = 1000 (both sides monotone as stated in PROOF 9)
+G. exact computations (files written by killtests.py on 13/17/19 and bitmap31.c on 13/17/19/31)
+  === k = 13, p = 8191 (prime), E = 1636, h = 1916, d = 815, M = -1667
+  in I_b (len n^2 + len n^3 = b): True (3277, 4915)
+  D exact 6152 D/b 0.75098 4D >= 3b: True
+  K1 formula mismatches on clean ranges: 0 | first failing r per string (clean range ends at E-1-w): {'s1': 1631, 's2': 1632, 1: 1629, 2: 1629, 3: 1629} E-1 = 1635
+  K3 pre-carry repeats among 3 strings: 0 of 4875
+  === k = 17, p = 131071 (prime), E = 26212, h = 30588, d = 13103, M = -26243
+  in I_b (len n^2 + len n^3 = b): True (52429, 78643)
+  D exact 98670 D/b 0.75279 4D >= 3b: True
+  K1 formula mismatches on clean ranges: 0 | first failing r per string (clean range ends at E-1-w): {'s1': 26207, 's2': 26208, 1: 26205, 2: 26205, 3: 26206} E-1 = 26211
+  K3 pre-carry repeats among 3 strings: 0 of 78603
+  === k = 19, p = 524287 (prime), E = 104855, h = 122338, d = 52424, M = -104887
+  in I_b (len n^2 + len n^3 = b): True (209715, 314573)
+  D exact 394647 D/b 0.75273 4D >= 3b: True
+  K1 formula mismatches on clean ranges: 0 | first failing r per string (clean range ends at E-1-w): {'s1': 104850, 's2': 104851, 1: 104848, 2: 104848, 3: 104849} E-1 = 104854
+  K3 pre-carry repeats among 3 strings: 0 of 314532
+  k=13 p=8191 |S0|=3258 cube positions=4875 pre-carry repeats=0 audit mismatches=0
+  D_clean=6132  3b/4=6144  D_clean/b=0.748535  4*D_clean>=3b: NO
+  k=17 p=131071 |S0|=52410 cube positions=78603 pre-carry repeats=0 audit mismatches=0
+  D_clean=98653  3b/4=98304  D_clean/b=0.752663  4*D_clean>=3b: YES
+  k=19 p=524287 |S0|=209696 cube positions=314532 pre-carry repeats=0 audit mismatches=0
+  D_clean=394627  3b/4=393216  D_clean/b=0.752691  4*D_clean>=3b: YES
+  k=31 p=2147483647 |S0|=858993440 cube positions=1288490148 pre-carry repeats=0 audit mismatches=0
+  D_clean=1616808717  3b/4=1610612736  D_clean/b=0.752885  4*D_clean>=3b: YES
+H. Lucas-Lehmer: the k in [3, 56] with 2^k - 1 prime
+  ok   2^k - 1 prime for k in [3,56] exactly at [3, 5, 7, 13, 17, 19, 31] (k = 2 also; not in the theorem)
+FAILS: 0

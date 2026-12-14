@@ -1,0 +1,39 @@
+Your prediction holds, and the normalised test is much stronger than the first one. Results, then one last question.
+
+1. VERIFIED
+
+- Lemma 1A and Lemma 1B, line by line (including the even-S identity and the zero-curvature first-difference argument). Stress test, random m ≤ 6·10⁴, arbitrary X, arbitrary displacements t = D·j, S the least number of centres each lemma allows, 10 random translates each: Lemma 1A 12,000 progressions, 0 without a collision (control with S − 1 centres: 133 without); Lemma 1B 3,000 progressions, 0 without (control: 318 without).
+- m = 9,500,618: your verification code passes every assertion; on 400 random real digits the progression built from the Dirichlet j and your divisor rule always contains a colliding pair (1,200 translates), the curvature is never below your bound, and the smallest margin in (4) is 0.12. The full all-digit run (exact C code, all digits with g ≤ 9): **0 uncertified of 9,331,200. Prediction confirmed.**
+- Two independent implementations of the normalised test (C and Python) give identical survivor lists on two bases. The digits with genuinely long ends (m − 3 at 2¹⁴·3², 2m/3 ± 3 at 3¹² and 2·3¹⁰, the g = 3 digit at 2¹⁷·3) all remain uncertified, as they must; 312 digits certified only through Lemma 1B were checked directly (longest collision-free cube run over 10·N positions), none contradicts it.
+
+2. COVERAGE AT N = ⌈m/10⌉ − 6, digits with g ≤ 9 (first test → normalised Lemma 1A → plus Lemma 1B)
+
+| m | g ≤ 9 digits | first test | 1A normalised | + 1B |
+|---|---|---|---|---|
+| 2·151·163·193 | 9,331,200 | — | 0 | 0 |
+| 2⁶·37·41·103 | 7,050,240 | 2,376 | 0 | 0 |
+| 2³·3²·17·19·43 | 725,760 | 13,986 | 0 | 0 |
+| 11·23·59·67 | 842,160 | 8,820 | 6,132 | 6,132 |
+| 3⁷·31·59 | 3,382,560 | 846,054 | 20,424 | 18,918 |
+| 2²·53²·89 | 970,112 | 411,916 | 99,068 | 1,914 |
+| 3¹² | 472,392 | — | 470,586 | 26,920 |
+| 2·3¹¹ | 275,562 | — | 133,492 | 11,156 |
+| 2·3¹⁰ | 91,854 | — | — | 20,918 |
+| 2¹⁴·3² | 98,304 | — | 58,199 | 14,991 |
+| 2¹⁶·3 | 131,072 | — | 64,878 | 16,851 |
+| 2¹⁷·3 | 262,144 | — | — | 12,245 |
+| 2³·12503 (G·P, control) | 100,016 | — | 100,016 | — |
+
+(My implementation of 1B uses the same j range as 1A and requires gcd(j, M) = 1.)
+
+So two kinds of survivors remain:
+ (i) covering failures at m with few usable divisors: at 11·23·59·67 and 3⁷·31·59 the survivors are g = 1 digits with nothing special (e.g. x = 101, 235, 631 at 3⁷·31·59), presumably Dirichlet j divisible by a prime of every available M;
+ (ii) prime-power-heavy m (2^i·3^j and the like): 5–20 % of the digits survive. At 2¹⁴·3² the first survivors are x = 1, 3, 5, 7, 29, 41, 53, 59, 61, ... (many with x³ < m or x³ small mod m: slow digits); at 3¹² they are x = 37, 61, 85, 110, 115, ... Every survivor has a divisor with zero curvature, and your §10 example x = 1 + m/9 is of this kind. None of them has an end ≥ m/10 (the exact all-digit run to 10⁶) except the six named digits.
+
+3. ONE LAST QUESTION
+
+For case (ii) the cube side alone is exhausted (your §10 shows a genuine digit with no small-drift reflection progression). What remains unused is the square side, which is an EXACT arithmetic progression: square digit k is N_k + [N_k ≥ s] with N_k = ((k + 1)s − q₂ − 1) mod m at the low end (and N + [N + s ≥ m], N = (q₂ + (j − 1)s) mod m at the high end), s = x² mod m.
+
+Please give a square–cube counterpart of Lemma 1A/1B for this regime, with explicit conditions in exact integers that I can implement: for example, along a centre progression k₀ + iL where the cube phase is exactly linear or quadratic with known slope (as in 1A/1B), compare with the square AP (step s) restricted to a matching progression of positions, and show that a cube digit equals a square digit unless an explicit inequality fails. Say which survivors at 2¹⁴·3² and 3¹² it should certify (a prediction: the number of survivors left, which must include the six genuinely long digits and nothing that contradicts it), and what it would mean for a theorem covering every m = 2^i·3^j above some explicit bound (where the only long ends are the named digits and their partners must still be excluded). If you think no lemma of this shape can exist, say why, with a concrete digit.
+
+Please keep it to the one best idea, and say plainly where you are unsure.

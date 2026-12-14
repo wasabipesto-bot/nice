@@ -1,0 +1,23 @@
+=== k = 13: p = 8191, q = 273, L = 1639, E = 1636, h = 1916, d = 815, M = -1667, U = 6, J = 2800, T = 3027
+n < b^L: True; len(n^2), len(n^3) = 3277, 4915; sum = b: True; in I_b: True
+D exact = 6152; 3b/4 = 6144; 4D >= 3b: True; D/b = 0.750977
+formula mismatches on clean ranges (square r<=E-8, cube r<=E-12): {'sqtop': 0, 'sqbot': 0, 'c1': 0, 'c2': 0, 'c3': 0}
+first r beyond clean range where the square formula fails: {'sqtop': 1631, 'sqbot': 1632}
+|S0| (true digits, clean) = 3258 (2(E-7) = 3258); |S0 u C0| (true) = 6132; 4|S0uC0| >= 3b: False
+pre-carry repeats: 0 of 4875
+lambda_p = 5.81643; |S0'| = 3260
+  P-lemma 6.1 c1: #y in S0' = 647, main 646.75, dev +0.25, bound 6332.5, dev/bound 4.00e-05, dev/sqrt p +0.003
+  P-lemma 6.1 c2: #y in S0' = 633, main 646.75, dev -13.75, bound 6332.5, dev/bound 2.17e-03, dev/sqrt p -0.152
+  P-lemma 6.1 c3: #y in S0' = 668, main 646.75, dev +21.25, bound 6332.5, dev/bound 3.36e-03, dev/sqrt p +0.235
+  N(1,1) = 7, main |Omega|#Q/p^3 = 5.383, |Omega| = 361210395
+  N(1,2) = 17, main |Omega|#Q/p^3 = 17.465, |Omega| = 1171636375
+  N(1,3) = 18, main |Omega|#Q/p^3 = 15.391, |Omega| = 1032770375
+  N(2,1) = 0, main |Omega|#Q/p^3 = 0.000, |Omega| = 0
+  N(2,2) = 6, main |Omega|#Q/p^3 = 5.359, |Omega| = 359598717
+  N(2,3) = 1, main |Omega|#Q/p^3 = 4.105, |Omega| = 275405727
+  N(3,1) = 0, main |Omega|#Q/p^3 = 0.000, |Omega| = 0
+  N(3,2) = 4, main |Omega|#Q/p^3 = 6.172, |Omega| = 414036247
+  N(3,3) = 2, main |Omega|#Q/p^3 = 4.668, |Omega| = 313203230
+  sum N = 55; max |N - main| / sqrt p = 0.0343; (8/1125) p = 58.25
+  identity |C0 \ S0| = sum P - sum N: 2874 = 2929 - 55: True
+secs 0.0

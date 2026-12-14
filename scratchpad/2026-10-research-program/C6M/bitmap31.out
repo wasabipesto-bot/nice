@@ -1,0 +1,8 @@
+k=13 p=8191 |S0|=3258 cube positions=4875 pre-carry repeats=0 audit mismatches=0
+D_clean=6132  3b/4=6144  D_clean/b=0.748535  4*D_clean>=3b: NO
+k=17 p=131071 |S0|=52410 cube positions=78603 pre-carry repeats=0 audit mismatches=0
+D_clean=98653  3b/4=98304  D_clean/b=0.752663  4*D_clean>=3b: YES
+k=19 p=524287 |S0|=209696 cube positions=314532 pre-carry repeats=0 audit mismatches=0
+D_clean=394627  3b/4=393216  D_clean/b=0.752691  4*D_clean>=3b: YES
+k=31 p=2147483647 |S0|=858993440 cube positions=1288490148 pre-carry repeats=0 audit mismatches=0
+D_clean=1616808717  3b/4=1610612736  D_clean/b=0.752885  4*D_clean>=3b: YES

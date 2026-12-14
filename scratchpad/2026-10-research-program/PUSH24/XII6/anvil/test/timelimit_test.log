@@ -1,0 +1,15 @@
+2026-12-14T13:25:10Z worker 0 pid=329973 host=eventeo start tier_hi=1000050
+2026-12-14T13:25:10Z worker 0 stopped by signal (block 00000 released)
+2026-12-14T13:25:10Z worker 1 pid=329977 host=eventeo start tier_hi=1000050
+2026-12-14T13:25:10Z worker 1 stopped by signal (block 00001 released)
+2026-12-14T13:25:01Z job TL host eventeo tier T2 workers 2
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T13:25:10Z self-test passed: 15 reference bases byte-identical (build: gcc (Debian 14.2.0-19) 14.2.0)
+2026-12-14T13:25:10Z started 2 workers
+2026-12-14T13:25:10Z job TL: workers finished or stopped
+as of 2026-12-14 13:25 UTC, tier T2 (bases up to 1000050)
+blocks done 0 of 8; bases done 0 of 40; cost fraction done 0.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+blocks done 8 of 8; bases done 40 of 40; cost fraction done 1.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+all done

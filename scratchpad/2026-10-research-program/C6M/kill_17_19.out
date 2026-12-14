@@ -1,0 +1,52 @@
+=== k = 17, p = 131071 (prime), E = 26212, h = 30588, d = 13103, M = -26243
+in I_b (len n^2 + len n^3 = b): True (52429, 78643)
+D exact 98670 D/b 0.75279 4D >= 3b: True
+K1 formula mismatches on clean ranges: 0 | first failing r per string (clean range ends at E-1-w): {'s1': 26207, 's2': 26208, 1: 26205, 2: 26205, 3: 26206} E-1 = 26211
+vertex form y = K + a X^2 (sampled): True
+K2 |S0| = 52410 expected 2(E-7) = 52410 intervals [61176,87380] u [26214,52418]
+K3 pre-carry repeats among 3 strings: 0 of 78603
+K4 |C0\S0| = 46243 = sum P_i - sum N_ij ? True | D_clean = |S0|+|C0\S0| = 98653 (0.75266 b) 4 D_clean >= 3b: True
+lambda_p exact 7.5816, analytic bound 7.6502
+K5 string 1: #{y in S0'} = 10394, main 10477.1, dev -83.1, dev/sqrt p -0.230, proved bound 42718, within: True
+K5 string 2: #{y in S0'} = 10569, main 10477.1, dev 91.9, dev/sqrt p 0.254, proved bound 42718, within: True
+K5 string 3: #{y in S0'} = 10463, main 10477.1, dev -14.1, dev/sqrt p -0.039, proved bound 42718, within: True
+K6 N(1,1) = 97, main 87.3, dev 9.7 (dev/sqrt p 0.03), progressions 1, proved |dev| <= 6.77e+05: True
+K6 N(1,2) = 266, main 276.9, dev -10.9 (dev/sqrt p -0.03), progressions 3, proved |dev| <= 2.02e+06: True
+K6 N(1,3) = 260, main 247.5, dev 12.5 (dev/sqrt p 0.03), progressions 2, proved |dev| <= 1.35e+06: True
+K6 N(2,1) = 0, main 0.0, dev 0.0 (dev/sqrt p 0.00), progressions 0, proved |dev| <= 0: True
+K6 N(2,2) = 70, main 84.2, dev -14.2 (dev/sqrt p -0.04), progressions 2, proved |dev| <= 1.34e+06: True
+K6 N(2,3) = 78, main 66.3, dev 11.7 (dev/sqrt p 0.03), progressions 2, proved |dev| <= 1.34e+06: True
+K6 N(3,1) = 0, main 0.0, dev 0.0 (dev/sqrt p 0.00), progressions 0, proved |dev| <= 0: True
+K6 N(3,2) = 99, main 95.7, dev 3.3 (dev/sqrt p 0.01), progressions 2, proved |dev| <= 1.34e+06: True
+K6 N(3,3) = 66, main 74.5, dev -8.5 (dev/sqrt p -0.02), progressions 1, proved |dev| <= 6.74e+05: True
+K8 total progressions: 13
+K7 MainTotal = 98649.26 ; (847/1125) p = 98681.90 ; difference -32.64 ; MainTotal/b = 0.752634
+    sum N main 932.38 vs (8/1125)p = 932.06
+    actual sum N = 936, actual sum P = 47179
+secs 5.1
+=== k = 19, p = 524287 (prime), E = 104855, h = 122338, d = 52424, M = -104887
+in I_b (len n^2 + len n^3 = b): True (209715, 314573)
+D exact 394647 D/b 0.75273 4D >= 3b: True
+K1 formula mismatches on clean ranges: 0 | first failing r per string (clean range ends at E-1-w): {'s1': 104850, 's2': 104851, 1: 104848, 2: 104848, 3: 104849} E-1 = 104854
+vertex form y = K + a X^2 (sampled): True
+K2 |S0| = 209696 expected 2(E-7) = 209696 intervals [244676,349523] u [104856,209703]
+K3 pre-carry repeats among 3 strings: 0 of 314532
+K4 |C0\S0| = 184931 = sum P_i - sum N_ij ? True | D_clean = |S0|+|C0\S0| = 394627 (0.75269 b) 4 D_clean >= 3b: True
+lambda_p exact 8.4641, analytic bound 8.5327
+K5 string 1: #{y in S0'} = 41885, main 41934.2, dev -49.2, dev/sqrt p -0.068, proved bound 106199, within: True
+K5 string 2: #{y in S0'} = 42068, main 41934.2, dev 133.8, dev/sqrt p 0.185, proved bound 106199, within: True
+K5 string 3: #{y in S0'} = 41906, main 41934.2, dev -28.2, dev/sqrt p -0.039, proved bound 106199, within: True
+K6 N(1,1) = 372, main 349.4, dev 22.6 (dev/sqrt p 0.03), progressions 1, proved |dev| <= 1.87e+06: True
+K6 N(1,2) = 1142, main 1107.0, dev 35.0 (dev/sqrt p 0.05), progressions 3, proved |dev| <= 5.58e+06: True
+K6 N(1,3) = 959, main 990.2, dev -31.2 (dev/sqrt p -0.04), progressions 2, proved |dev| <= 3.73e+06: True
+K6 N(2,1) = 0, main 0.0, dev 0.0 (dev/sqrt p 0.00), progressions 0, proved |dev| <= 0: True
+K6 N(2,2) = 332, main 336.7, dev -4.7 (dev/sqrt p -0.01), progressions 2, proved |dev| <= 3.71e+06: True
+K6 N(2,3) = 260, main 265.3, dev -5.3 (dev/sqrt p -0.01), progressions 2, proved |dev| <= 3.71e+06: True
+K6 N(3,1) = 0, main 0.0, dev 0.0 (dev/sqrt p 0.00), progressions 0, proved |dev| <= 0: True
+K6 N(3,2) = 396, main 382.1, dev 13.9 (dev/sqrt p 0.02), progressions 2, proved |dev| <= 3.71e+06: True
+K6 N(3,3) = 283, main 297.8, dev -14.8 (dev/sqrt p -0.02), progressions 1, proved |dev| <= 1.86e+06: True
+K8 total progressions: 13
+K7 MainTotal = 394696.80 ; (847/1125) p = 394729.86 ; difference -33.06 ; MainTotal/b = 0.752824
+    sum N main 3728.48 vs (8/1125)p = 3728.26
+    actual sum N = 3744, actual sum P = 188675
+secs 24.5

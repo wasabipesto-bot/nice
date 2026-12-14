@@ -1,0 +1,20 @@
+=== k = 15, p = 32767 (composite), E = 6551, h = 7650, d = 3272, M = -6583
+in I_b (len n^2 + len n^3 = b): True (13107, 19661)
+D exact 18664 D/b 0.56958 4D >= 3b: False
+K1 formula mismatches on clean ranges: 0 | first failing r per string (clean range ends at E-1-w): {'s1': 6546, 's2': 6547, 1: 6543, 2: 6544, 3: 6545} E-1 = 6550
+vertex form y = K + a X^2 (sampled): True
+K2 |S0| = 13088 expected 2(E-7) = 13088 intervals [15300,21843] u [6552,13095]
+K3 pre-carry repeats among 3 strings: 10855 of 19620
+K4 |C0\S0| = 5552 = sum P_i - sum N_ij ? n/a (repeats) | D_clean = |S0|+|C0\S0| = 18640 (0.56885 b) 4 D_clean >= 3b: False
+(composite p: K5-K8 not applicable; contrast only)
+secs 0.5
+=== k = 21, p = 2097151 (composite), E = 419428, h = 489340, d = 209711, M = -419459
+in I_b (len n^2 + len n^3 = b): True (838861, 1258291)
+D exact 1119584 D/b 0.53386 4D >= 3b: False
+K1 formula mismatches on clean ranges: 0 | first failing r per string (clean range ends at E-1-w): {'s1': 419423, 's2': 419424, 1: 419421, 2: 419421, 3: 419422} E-1 = 419427
+vertex form y = K + a X^2 (sampled): True
+K2 |S0| = 838842 expected 2(E-7) = 838842 intervals [978680,1398100] u [419430,838850]
+K3 pre-carry repeats among 3 strings: 815481 of 1258251
+K4 |C0\S0| = 280722 = sum P_i - sum N_ij ? n/a (repeats) | D_clean = |S0|+|C0\S0| = 1119564 (0.53385 b) 4 D_clean >= 3b: False
+(composite p: K5-K8 not applicable; contrast only)
+secs 52.2

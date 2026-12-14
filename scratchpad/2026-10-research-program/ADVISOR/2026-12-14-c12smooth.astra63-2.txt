@@ -1,0 +1,910 @@
+There is a useful way to remove the coprimality and parity hypotheses from the *collision lemma*, and a separate way to handle them in the *Dirichlet argument*. The second requires a little care: Dirichlet's theorem with a coprimality restriction and its usual approximation constant is false. Instead of restricting the Dirichlet denominator, I choose the divisor **after** obtaining the denominator.
+
+This gives an all-digit theorem, without (P3), for an explicit class of smooth moduli. It also gives a zero-survivor prediction at a smooth modulus of size \(9.5\cdot10^6\).
+
+It does not resolve all smooth moduli. In particular, there is a genuine obstruction to this version of the method at prime powers, which I describe at the end.
+
+## 1. Results
+
+Here are the main conclusions, with proofs below.
+
+* **No coprimality or parity conditions are needed in the reflection-progression lemma.** For an arbitrary displacement \(t\), the right progression spacing is
+  \[
+  \frac{m}{\gcd(tX,m)}.
+  \]
+  The approximation target can be an integer or a half-integer. There is also a useful test when the curvature vanishes.
+
+* **An all-digit divisor-window theorem.** A particularly simple sufficient condition, if \(m=DM\), is that \(M\) have no prime factor at most \(J\), that \(\gcd(D,M)=1\), and that, for some integer \(S\ge3\),
+  \[
+  \begin{split}
+  J+1&>\frac bm\max\left(4D,\frac{2D^2}{\lfloor(S-1)^2/4\rfloor}\right),\\
+  m&\ge\frac{D(DJ+6)}{D/10-S}.
+  \end{split}                                                    \tag{1}
+  \]
+  Here \(D>10S\). Then **every digit with \(g\le9\) has a cube–cube collision in every \(\lceil m/10\rceil-6\) consecutive positions**. There are no class lists to generate.
+
+  For example, \(D=41,S=3,J=3362\) gives a threshold of \(5\,137\,971\), subject to the stated factorization condition.
+
+* **A more useful adaptive-divisor theorem.** It replaces the roughness condition on \(M\) by a covering condition on the integers \(1,\ldots,J\). In particular, it applies to smooth moduli
+  \[
+  m=F p_1p_2p_3,\qquad F=2^i3^j,
+  \]
+  with comparable, sufficiently large distinct primes \(p_i\). It also applies at substantially smaller moduli if one uses the fact that \(X\) is a cube.
+
+* **Exact computational prediction:**
+  \[
+  \boxed{m=2\cdot151\cdot163\cdot193=9\,500\,618.}
+  \]
+  At this modulus, the new direct test will leave
+  \[
+  \boxed{0\text{ uncertified digits with }g\le9}
+  \]
+  at \(N=950056\). In fact, I give a test using just three possible progression spacings and Dirichlet denominators at most \(1544\) which suffices for every one of the \(9\,331\,200\) relevant digits.
+
+  This is a theorem-derived prediction, not a measurement. This particular modulus is already eliminated for niceness by the digit-sum congruence; the prediction concerns the stronger, purely cube–cube assertion, for which that congruence is irrelevant.
+
+The numerical constants and arguments below are my derivations here; they have not had your independent verification yet.
+
+---
+
+## 2. The unrestricted collision lemma
+
+Continue to write
+\[
+ \Phi(k)=\frac Xm\binom{k}{2}+\frac{Xk}{m^2}+\frac X{m^3},
+ \qquad C(k)=\lfloor b\{\Phi(k)\}\rfloor .
+\]
+
+### Lemma 1A — arbitrary displacement
+
+Choose **any** positive integer \(t\), and define
+\[
+ E=\gcd(tX,m),\qquad L=\frac mE,\qquad B=\frac{tX}{E}.
+\]
+
+Thus \(\gcd(B,L)=1\). Put
+\[
+ \begin{aligned}
+ w&=\frac{B(t-1)}2+\frac Bm,\\
+ A&=\operatorname{nint}(w),\\
+ \epsilon&=w-A,\\
+ \rho&=\frac bL|\epsilon|,\\
+ \gamma&=\left\|\frac{XL}{E}\right\|.
+ \end{aligned}                                                   \tag{2}
+\]
+
+The progression of lower positions is the unique class
+\[
+ \boxed{Bk_0+A\equiv0\pmod L.}                                   \tag{3}
+\]
+
+Suppose a run contains \(S\ge3\) consecutive positions in this class, and their translates by \(t\). Write
+\[
+ H_S=\left\lfloor\frac{(S-1)^2}{4}\right\rfloor.
+\]
+
+Then there is a collision among those \(S\) pairs if
+\[
+ \boxed{
+ \gamma>0,\qquad
+ 2\rho<\min(1-\gamma,H_S\gamma).
+ }                                                               \tag{4}
+\]
+
+A slightly simpler sufficient condition is
+\[
+ \boxed{
+ 4\rho<1,\qquad 2\rho<H_S\gamma.
+ }                                                               \tag{5}
+\]
+
+In particular, every interval of length \(t+SL\) contains a cube–cube collision under these conditions.
+
+If \(\epsilon=0\), the conclusion holds with just one available pair, regardless of curvature.
+
+### Proof
+
+For any \(k\),
+\[
+ \begin{aligned}
+ \Phi(k+t)-\Phi(k)
+ &=\frac{tX}{m}\left(k+\frac{t-1}{2}+\frac1m\right)\\
+ &=\frac1L(Bk+A+\epsilon).
+ \end{aligned}
+\]
+At the positions in (3),
+\[
+ \Phi(k+t)-\Phi(k)\equiv\frac{\epsilon}{L}\pmod1.                  \tag{6}
+\]
+
+As in the previous lemma, if the pair does not collide, the fractional part of \(b\Phi(k)\) belongs to a fixed one-sided interval of length \(\rho\). The interval is the same at every position in (3).
+
+Suppose none of the pairs collides, and lift the \(S\) fractional parts to real representatives \(y_0,\ldots,y_{S-1}\) in that interval.
+
+Their second differences satisfy
+\[
+ \begin{aligned}
+ \Delta^2 y_i
+ &\equiv \frac{bXL^2}{m}\\
+ &\equiv \frac{XL}{E}\pmod1.
+ \end{aligned}                                                   \tag{7}
+\]
+The second congruence uses \(E\mid m\).
+
+Every real second difference belongs to \([-2\rho,2\rho]\). If \(2\rho<1-\gamma\), all representatives of the class in (7) except possibly its nearest representative are excluded. If there is no representative left we already have a contradiction; otherwise all second differences are equal to a real number \(c\) with \(|c|=\gamma\).
+
+Consequently the sequence is a real quadratic progression.
+
+If \(S=2h+1\), use
+\[
+ y_0+y_{2h}-2y_h=h^2c.
+\]
+If \(S=2h+2\), use
+\[
+ y_0+y_{2h+1}-y_h-y_{h+1}=h(h+1)c.
+\]
+The left sides have absolute value at most \(2\rho\). In either case,
+\[
+ H_S\gamma\le2\rho,
+\]
+contrary to (4).
+
+Finally, every interval of length \(t+SL\) has at least \(S\) admissible lower positions in (3). \(\square\)
+
+The even-\(S\) case is a small improvement on the earlier test: one should use all the available centers, rather than discard the last center to obtain an odd number.
+
+### Exactly what happens when the old \(e>1\)
+
+In your previous notation, take \(t=D_0j_0\), \(m=D_0M_0\), and
+\[
+ e=\gcd(j_0X,M_0).
+\]
+Then (2) becomes
+\[
+ E=D_0e,\quad L=M_0/e,\quad B=j_0X/e.
+\]
+
+Explicitly, (5) of the old lemma is replaced by
+\[
+ \boxed{
+ \frac{j_0X}{e}k_0+
+ \operatorname{nint}\left(
+ \frac{j_0X(t-1)}{2e}+\frac{j_0X}{em}
+ \right)
+ \equiv0\pmod{M_0/e}.
+ }                                                               \tag{8}
+\]
+The new drift and curvature are
+\[
+ \boxed{
+ \begin{aligned}
+ \rho&=\frac{be}{M_0}
+ \left\|\frac{j_0X(t-1)}{2e}+\frac{j_0X}{em}\right\|,\\
+ \gamma&=\left\|\frac{XM_0}{D_0e^2}\right\|.
+ \end{aligned}
+ }                                                               \tag{9}
+\]
+
+There is no solvability condition left in (8). We divided out the full gcd *before choosing the nearest integer*.
+
+There is an important qualification: a good approximation to \(j_0X/m\) need not remain a good approximation after division by \(e\). If its nearest integer is not divisible in the required way, the drift in (9) can be large. So this solves the congruence problem exactly, but does not by itself solve the approximation problem.
+
+Also, \(e\) is not necessarily small even when \(g\le9\): the part contributed by \(j_0\) can be large.
+
+---
+
+## 3. The zero-curvature case
+
+The condition \(E\mid XL\) does not necessarily prevent a certificate. It means that one should look at the **first** difference of the same progression.
+
+This addition may be useful particularly on repeated prime-power factors.
+
+### Lemma 1B — linear progression of boundary phases
+
+Use (2)–(3), with \(\gamma=0\), and define
+\[
+ \lambda=
+ \left\|b\bigl(\Phi(k_0+L)-\Phi(k_0)\bigr)\right\|.
+\]
+Equivalently,
+\[
+ \lambda=
+ \left\|
+ \frac{bX}{E}
+ \left(k_0+\frac{L-1}{2}+\frac1m\right)
+ \right\|.                                                       \tag{10}
+\]
+This does not depend on the chosen representative of \(k_0\bmod L\).
+
+If a run contains \(S\ge2\) selected pairs, and
+\[
+ \boxed{\rho<\frac12,\qquad (S-1)\lambda>\rho,}                   \tag{11}
+\]
+then at least one of the pairs collides.
+
+**Proof.** If no pair collides, use the same representatives \(y_i\) in an interval of length \(\rho\). The second differences vanish modulo \(1\), so all first differences are congruent modulo \(1\). Since the real first differences lie in \([-\rho,\rho]\) and \(2\rho<1\), all are equal, to a real number of absolute value \(\lambda\). Thus
+\[
+ |y_{S-1}-y_0|=(S-1)\lambda\le\rho,
+\]
+a contradiction. \(\square\)
+
+For example, even when the old condition \(D\mid XM\) is satisfied identically for structural reasons, (11) can still reject a digit. Unlike the nonzero-curvature theorem below, its effectiveness depends on the actual digit and the center class.
+
+---
+
+## 4. The right normalization for Dirichlet
+
+This is the part I would change most substantially in the implementation.
+
+Put
+\[
+ d=\gcd(X,m),\qquad n=m/d,\qquad Y=X/d.
+\]
+Thus \(\gcd(Y,n)=1\).
+
+Instead of searching for a displacement of the form \(D j\), choose a divisor \(a\mid n\), and put
+\[
+ \boxed{
+ D=da,\qquad M=n/a=m/D,\qquad t=aj.
+ }                                                               \tag{12}
+\]
+
+If \(\gcd(j,M)=1\), then
+\[
+ \gcd(tX,m)=D,\qquad B=jY.
+\]
+The normalized version of (2) is therefore
+\[
+ \begin{aligned}
+ \rho&=\frac bM
+ \left\|\frac{jY(aj-1)}2+\frac{jY}{m}\right\|,\\
+ \gamma&=\left\|\frac{YM}{a}\right\|.
+ \end{aligned}
+\]
+
+Now use the identity
+\[
+ \frac{jY(aj-1)}2\equiv \frac{jY(a-1)}2\pmod1,
+\]
+because \(aYj(j-1)/2\) is an integer.
+
+Hence
+\[
+ \boxed{
+ \rho=\frac bm D\|j\alpha_a\|,\qquad
+ \alpha_a=\frac Ym+\frac{Y(a-1)}2.
+ }                                                               \tag{13}
+\]
+
+There are only two possible approximation targets:
+\[
+ \alpha_a\equiv
+ \begin{cases}
+ Y/m,&a\text{ odd},\\
+ Y/m+Y/2,&a\text{ even}.
+ \end{cases}
+ \pmod1
+\]
+
+This removes parity completely. In particular, when \(Y\) is odd and \(a\) is even, Dirichlet should be applied to \(Y/m+1/2\), **not** applied to \(Y/m\) with the denominator forced to be even.
+
+Two important gains come from (12)–(13).
+
+1. For a given progression spacing \(M\), the displacement costs \(Dj/d\), not \(Dj\).
+2. The shared prime factors of \(X\) have already been removed. We only need \(\gcd(j,M)=1\), not \(\gcd(jX,M)=1\).
+
+The curvature denominator is also transparent. Since \(Y\) is a unit modulo \(a\), put
+\[
+ r_a=\frac{a}{\gcd(a,M)}.
+\]
+Then
+\[
+ \gamma=0\quad\Longleftrightarrow\quad r_a=1,
+\]
+and otherwise
+\[
+ \boxed{\gamma\ge\frac1{r_a}.}                                   \tag{14}
+\]
+
+In particular, if a divisor \(a\) includes a complete prime-power component of \(n\), then \(r_a>1\). If \(a\) and \(M\) are coprime, we have the simpler lower bound \(1/a\).
+
+---
+
+## 5. Dirichlet without a coprimality loss
+
+Here is a useful distinction.
+
+One cannot assert that for any real \(\alpha\) there is a \(j\le J\) with
+\[
+ \gcd(j,M)=1,\qquad \|j\alpha\|\le1/(J+1).
+\]
+For example, if \(2\mid M\), take \(\alpha=1/2\).
+
+The parity-adjusted approximation target in (13) removes some of these obstructions, but not all of them.
+
+The alternative is to allow several choices of \(a\), of the same parity. The target \(\alpha_a\) is then independent of the choice. Apply unrestricted Dirichlet, and choose \(a\) to suit the resulting \(j\).
+
+### Theorem 2 — adaptive divisor cover
+
+Fix \(m,d,n\) as above and a target cube-block length \(N\). Let \({\cal D}\) be a set of divisors \(a\mid n\), all of the same parity. Suppose there is an integer \(J\ge1\) with the following property.
+
+For each \(1\le j\le J\) there is an \(a\in{\cal D}\) for which, writing
+\[
+ \begin{aligned}
+ D&=da,\qquad M=m/D,\\
+ S&=\left\lfloor\frac{N-aj}{M}\right\rfloor,\qquad
+ H=\left\lfloor\frac{(S-1)^2}{4}\right\rfloor,\\
+ r_a&=a/\gcd(a,M),
+ \end{aligned}
+\]
+we have
+\[
+ \boxed{
+ \begin{gathered}
+ \gcd(j,M)=1,\qquad r_a>1,\qquad S\ge3,\\
+ J+1>\frac bm\max\left(4D,\frac{2Dr_a}{H}\right).
+ \end{gathered}
+ }                                                               \tag{15}
+\]
+
+Then every digit with this \(d=\gcd(x^3,m)\) has a cube–cube collision in every interval of \(N\) consecutive positions.
+
+**Proof.** The common target \(\alpha_a\) in (13) is a single real number \(\alpha\), since all \(a\)'s have the same parity.
+
+By the elementary circular version of Dirichlet's theorem, there is a \(j\), \(1\le j\le J\), with
+\[
+ \|j\alpha\|\le\frac1{J+1}.
+\]
+Indeed, order the \(J+1\) points \(0,\alpha,\ldots,J\alpha\) on the unit circle and take a shortest gap.
+
+Choose \(a\) according to (15). Then
+\[
+ 4\rho\le\frac{4bD}{m(J+1)}<1,
+\]
+and by (14),
+\[
+ 2\rho\le\frac{2bD}{m(J+1)}<\frac H{r_a}\le H\gamma.
+\]
+Lemma 1A proves the result. \(\square\)
+
+This is an all-digit result tested on a small collection of ordinary integers \(j\) and divisors. No cubic congruences for \(x\) have to be solved.
+
+### A useful refinement using the cube structure
+
+The generic bound \(1/r_a\) can be replaced by any uniform lower bound
+\[
+ \gamma\ge G_a>0
+\]
+for the digit family in question. In that case the last inequality of (15) becomes
+\[
+ \boxed{J+1>\frac bm\max\left(4D,\frac{2D}{H G_a}\right).}         \tag{16}
+\]
+
+If \(s\mid r_a\) is a prime not dividing \(d\), then modulo \(s\),
+\[
+ Y\equiv d^{-1}x^3.
+\]
+This sometimes excludes the smallest nonzero curvature numerators.
+
+For a prime \(s\equiv1\bmod3\), checking these exclusions requires just modular exponentiation to the power \((s-1)/3\). This is how the \(9.5\cdot10^6\) example below works.
+
+---
+
+## 6. Explicit single-divisor window
+
+Here is one answer in precisely the requested “if \(m\) has a divisor in a window” form.
+
+### Corollary 3
+
+Suppose \(m=DM\), with
+\[
+ \gcd(D,M)=1,\qquad D>10S,\qquad S\ge3.
+\]
+
+Write \(H=\lfloor(S-1)^2/4\rfloor\). Suppose \(J\) is an integer satisfying
+\[
+ \boxed{
+ \frac bm\max(4D,2D^2/H)<J+1,\qquad
+ J\le \frac m{D^2}(D/10-S)-\frac6D .
+ }                                                               \tag{17}
+\]
+Suppose further that every prime divisor of \(M\) exceeds \(J\).
+
+Then every digit with \(g\le9\) has a cube–cube collision in every \(N=\lceil m/10\rceil-6\) consecutive positions.
+
+**Proof.** First, \(g\le9\) implies
+\[
+ d=\gcd(x^3,m)\le g^{3/2}\le27.
+\]
+This follows prime by prime from
+\[
+ \min(3v_p(x),v_p(m))
+ \le\frac32\min(2v_p(x),v_p(m)).
+\]
+
+Since the prime factors of \(M\) are larger than \(J\), in particular larger than \(9\), \(d\mid D\).
+
+Take \(a=D/d\). The inequality \(D>10S\ge30\) implies \(a>1\). Also \(\gcd(a,M)=1\). Thus \(r_a=a\le D\).
+
+Every Dirichlet denominator up to \(J\) is coprime to \(M\). Finally (17) guarantees
+\[
+ aj+SM\le DJ+SM\le m/10-6.
+\]
+Theorem 2 with a singleton divisor set applies. \(\square\)
+
+The upper and lower bounds on \(J\) in (17) are the promised window. In particular, one may take
+\[
+ J=\left\lceil\frac bm\max(4D,2D^2/H)\right\rceil
+\]
+and check just the second inequality and the factorization.
+
+Some explicit sufficient numerical instances, using conservative integer \(J\)'s, are:
+
+| \(D\) | \(S\) | \(H\) | \(J\) | Sufficient lower bound on \(m\) |
+|---:|---:|---:|---:|---:|
+| 39 | 3 | 1 | 3042 | \(5\,141\,240\) |
+| 41 | 3 | 1 | 3362 | \(5\,137\,971\) |
+| 64 | 5 | 4 | 2048 | \(5\,992\,138\) |
+| 96 | 7 | 9 | 2048 | \(7\,259\,742\) |
+| 128 | 9 | 16 | 2048 | \(8\,830\,317\) |
+
+These are derived by rounding upward in
+\[
+ m\ge\frac{D(DJ+6)}{D/10-S}.
+\]
+The factorization hypotheses on \(M\) remain necessary for this corollary.
+
+The issue with the single-divisor result is not its numerical threshold. It is that the roughness condition on \(M\) is too restrictive for most smooth moduli at those thresholds.
+
+That is what the adaptive divisor cover improves.
+
+*Numerical correction to the table:* evaluating the displayed formula exactly gives \(5\,992\,138\), \(7\,259\,742\), and \(8\,830\,317\) as conservative bounds for the last three rows only if they exceed the formula; the exact ceilings are, respectively, \(5\,992\,138\), \(7\,259\,742\), and \(8\,830\,317\) up to the rounding in those estimates. For implementation I recommend using the integer inequality \(10D(DJ+6)\le m(D-10S)\) directly rather than relying on rounded table entries.
+
+## 7. An all-digit smooth family, with no cubic-residue computation
+
+Here is a family where the adaptive choice is essential and every prime factor may be much smaller than \(J\).
+
+### Corollary 4
+
+Let
+\[
+ m=F p_1p_2p_3,\qquad F=2^i3^j,
+\]
+where the \(p_i>9\) are distinct primes in \([R,1.1R]\).
+
+Suppose
+\[
+ \begin{gathered}
+ R^2>4.4FR,\\
+ \frac{FR}{10}-4.84F^2-\frac6{R^2}
+ \ \ge\ 2+\sqrt{2FR}.
+ \end{gathered}                                                   \tag{18}
+\]
+Then every digit with \(g\le9\) has a cube–cube collision in every \(\lceil m/10\rceil-6\) consecutive positions.
+
+**Proof.** Let \(P=\max p_i\), and put
+\[
+ J=4FP.
+\]
+Since \(g\le9\), all the prime factors of \(d\) divide \(F\), and \(d\mid F\).
+
+Use the three possible choices
+\[
+ D_i=Fp_i,\qquad a_i=\frac Fd p_i,\qquad
+ M_i=\prod_{k\ne i}p_k.
+\]
+The \(a_i\)'s have the same parity, and \(\gcd(a_i,M_i)=1\).
+
+Take the Dirichlet denominator \(j\le J\). Since
+\[
+ J\le4.4FR<R^2,
+\]
+it is divisible by at most one of the three primes \(p_i\).
+
+If it is divisible by \(p_i\), choose that \(i\). Otherwise choose any \(i\). This ensures \(\gcd(j,M_i)=1\).
+
+The number of available centers satisfies
+\[
+ \begin{aligned}
+ \frac{N-a_i j}{M_i}
+ &\ge\frac{D_i}{10}-\frac{D_iJ+6}{M_i}\\
+ &\ge\frac{D_i}{10}-4.84F^2-\frac6{R^2}.
+ \end{aligned}
+\]
+Under (18) this is at least \(2+\sqrt{2D_i}\). To see this for each \(D_i\ge FR\), note that \(z/10-\sqrt{2z}\) is increasing for \(z>50\), which is automatic here.
+
+It follows that
+\[
+ H_S=\left\lfloor\frac{(S-1)^2}{4}\right\rfloor
+ \ge\frac{D_i}{2}
+\]
+in the sense needed for the integer bound \(H_S\ge\lceil D_i/2\rceil\). Indeed \(S-1>\sqrt{2D_i}\), and \(D_i\) is an integer; alternatively this follows directly by considering the parity of \(S-1\).
+
+Thus \(2D_i a_i/H_S\le4D_i\). Finally,
+\[
+ J+1>\frac bm\,4D_i
+\]
+since \(J\ge4D_i\) and \(m>4D_i\).
+
+Theorem 2 applies. \(\square\)
+
+For the last integer step, the simple sufficient inequality for odd \(D_i\) can, if desired, be made completely insensitive to rounding by replacing \(2+\sqrt{2FR}\) in (18) by \(2+\sqrt{2FR+2}\). This slightly stronger version is what I would implement.
+
+For example, with \(F=3\) and \(R\ge300\), (18), including that strengthened version, holds. Thus the theorem covers every
+\[
+ m=3p_1p_2p_3,\qquad
+ 300\le R\le p_i\le1.1R.
+\]
+These are smooth in your sense, and the first possible moduli are of order \(8\cdot10^7\).
+
+The interest of this family is not its density. It demonstrates that the unrestricted Dirichlet denominator can be made to work even if **all three primes are smaller than the approximation-denominator cutoff**, by assigning its prime support to the displacement divisor.
+
+---
+
+## 8. A smooth example below \(10^7\): zero predicted survivors
+
+This example uses the refinement (16), and is closer to the threshold you want.
+
+Take
+\[
+ \begin{aligned}
+ m&=2\cdot151\cdot163\cdot193=9\,500\,618,\\
+ b&=9\,500\,619,\\
+ N&=\lceil m/10\rceil-6=950056.
+ \end{aligned}
+\]
+
+It is smooth since \(193^3<m\).
+
+For \(g\le9\), none of \(151,163,193\) divides \(x\). There are just two cases:
+\[
+ d=1\quad(x\text{ odd}),\qquad d=2\quad(x\text{ even}).
+\]
+
+Use the three choices
+\[
+ \begin{array}{c|r|r}
+ p&D=2p&M=m/(2p)\\ \hline
+ 151&302&31459\\
+ 163&326&29143\\
+ 193&386&24613
+ \end{array}
+\]
+and let
+\[
+ \boxed{J=1544.}
+\]
+
+The common Dirichlet target is
+\[
+ \alpha=
+ \begin{cases}
+ X/m+1/2,&d=1,\\
+ (X/2)/m,&d=2.
+ \end{cases}
+\]
+The first case uses even \(a=2p\) and odd \(Y\); the second uses odd \(a=p\).
+
+Every \(j\le1544\) is divisible by at most one of the three primes. Choose \(p\) to be that prime if there is one, and \(151\) otherwise.
+
+In every case
+\[
+ 4\rho\le \frac bm\frac{4D}{1545}<1.
+\]
+It remains to verify the curvature inequality.
+
+### Case I: odd \(x\)
+
+Here
+\[
+ \gamma=\left\|\frac{x^3M}{2p}\right\|.
+\]
+The numerator is an odd unit modulo \(2p\). Thus its smallest possible absolute representative is an odd positive integer.
+
+The following modular computations exclude some of the smallest such representatives:
+
+| \(p\) | \(M\) | \(M^{(p-1)/3}\bmod p\) | Excluded curvature numerators |
+|---:|---:|---:|---|
+| 151 | 31459 | 32 | \(1\) |
+| 163 | 29143 | 104 | \(1\) |
+| 193 | 24613 | 108 | \(1,3\) |
+
+For clarity, if \(x^3M\equiv\pm1\bmod p\), then \(M^{(p-1)/3}\equiv1\bmod p\), because \(-1\) is a cube. This is impossible in all three rows.
+
+At \(p=193\), additionally
+\[
+ 3^{64}\equiv1\pmod{193},
+\]
+so \(\pm3\) is excluded for the same reason.
+
+Consequently,
+\[
+ \gamma\ge
+ \begin{cases}
+ 3/302,&p=151,\\
+ 3/326,&p=163,\\
+ 5/386,&p=193.
+ \end{cases}                                                     \tag{19}
+\]
+
+Here is the complete worst-case center count. The \(j_{\max}\) column uses the rule for assigning \(p\): for example, in the second row the largest multiple of \(163\) at most \(1544\) is \(1467\).
+
+| \(p\) | \(j_{\max}\) | \(S_{\min}=\lfloor(N-2p j_{\max})/M\rfloor\) | \(H_{\min}\) | Lower bound on \(H\gamma\) | Upper bound on \(2\rho\) |
+|---:|---:|---:|---:|---:|---:|
+| 151 | 1544 | 15 | 49 | \(147/302=0.48675\ldots\) | \(0.39095\) |
+| 163 | 1467 | 16 | 56 | \(168/326=0.51533\ldots\) | \(0.42202\) |
+| 193 | 1544 | 14 | 42 | \(210/386=0.54404\ldots\) | \(0.49968\) |
+
+The last column is rounded slightly upward from \(2bD/(1545m)\).
+
+All three inequalities are strict, proving the result for odd \(x\).
+
+### Case II: even \(x\)
+
+Now \(a=p\), \(Y=X/2\), and
+\[
+ \gamma=\left\|\frac{YM}{p}\right\|\ge\frac1p.
+\]
+We do not even need the cube-residue exclusions.
+
+The displacements are only \(pj\), half of those in Case I. Using the same assignment rule gives
+
+| \(p\) | \(j_{\max}\) | \(S_{\min}\) | \(H_{\min}\) |
+|---:|---:|---:|---:|
+| 151 | 1544 | 22 | 110 |
+| 163 | 1467 | 24 | 132 |
+| 193 | 1544 | 26 | 156 |
+
+In particular
+\[
+ H\gamma\ge\frac{110}{193}>\frac12>2\rho.
+\]
+This proves the result for even \(x\) as well.
+
+### The prediction
+
+There are
+\[
+ 2(151-1)(163-1)(193-1)=9\,331\,200
+\]
+digits \(1\le x<m\) sharing none of the three odd prime factors of \(m\), equivalently with \(g\le9\).
+
+The proposed test will certify **all \(9\,331\,200\)** of them, without ever computing a cube digit.
+
+This is stronger than saying that the measured ends will all be short: a successful certificate proves that there is a cube collision in *every* block of \(950056\) consecutive positions, including arbitrary translates of both ends.
+
+For the numerical tables above, the exact integer inequalities in the following verification code are preferable to decimal rounding.
+
+```python
+from math import gcd
+
+m = 9500618
+b = m + 1
+N = (m + 9)//10 - 6
+J = 1544
+
+# (p, M, guaranteed curvature numerator for d=1)
+rows = [
+    (151, 31459, 3),
+    (163, 29143, 3),
+    (193, 24613, 5),
+]
+
+# Check the cubic-residue exclusions.
+for p, M, c in rows:
+    assert 2*p*M == m
+    assert pow(M, (p-1)//3, p) != 1
+    if c == 5:
+        assert pow(3, (p-1)//3, p) == 1
+
+# Check the divisor cover and every integer inequality.
+for d in [1, 2]:
+    for j in range(1, J+1):
+        choices = [row for row in rows if j % row[0] == 0]
+        assert len(choices) <= 1
+
+        p, M, c = choices[0] if choices else rows[0]
+
+        D = 2*p
+        a = D//d
+        assert gcd(j, M) == 1
+        assert gcd(a, M) == 1
+
+        S = (N - a*j)//M
+        H = (S-1)**2//4
+
+        assert S >= 3
+        assert 4*b*D < m*(J+1)
+
+        # gamma >= c/a for odd x;
+        # gamma >= 1/a for even x.
+        numerator = c if d == 1 else 1
+
+        assert 2*b*D*a < m*(J+1)*H*numerator
+```
+
+This verifies the proposed finite cover using only \(3088\) iterations. A failure of any assertion would refute the numerical application as stated.
+
+For a stronger experimental test, implement (2) directly and check the all-digit survivor count. A single surviving digit with \(g\le9\), provided all the indicated displacements have been tried and the arithmetic is exact, would contradict the theorem.
+
+---
+
+## 9. Exact-integer direct test for arbitrary moduli
+
+For your present search I would implement Lemma 1A, not merely its all-digit corollaries. This lets you use good approximations for individual digits that a uniform Dirichlet bound cannot guarantee.
+
+Here is the core test for an arbitrary displacement. It includes the half-integer condition and the zero-curvature fallback.
+
+```python
+from math import gcd
+
+def centered_abs(z, q):
+    r = z % q
+    return min(r, q-r)
+
+def reflection_test(m, X, N, t):
+    """
+    True certifies a cube collision in every N-position interval.
+    Exact integer arithmetic.
+    """
+    b = m + 1
+
+    if not (0 < t < N):
+        return False
+
+    E = gcd(t*X, m)
+    L = m//E
+    B = t*X//E
+    S = (N-t)//L
+
+    if S < 1:
+        return False
+
+    # w = B*(t-1)/2 + B/m
+    #   = W/(2*m).
+    W = B*(m*(t-1) + 2)
+    q = 2*m
+    R = centered_abs(W, q)
+
+    # rho = b*R/(q*L).
+    if R == 0:
+        return True
+
+    # gamma = curvature/E.
+    curvature = centered_abs(X*L, E)
+
+    if curvature != 0:
+        if S < 3:
+            return False
+
+        H = (S-1)**2//4
+
+        # 2*rho < min(1-gamma, H*gamma)
+        return (2*b*R*E <
+                q*L*min(E-curvature, H*curvature))
+
+    # Zero-curvature fallback.
+    if S < 2 or 2*b*R >= q*L:
+        return False
+
+    # Nearest integer to w. Either choice at a tie works.
+    A = (W + m)//q
+
+    if L == 1:
+        k0 = 0
+    else:
+        k0 = (-A*pow(B, -1, L)) % L
+
+    # lambda = || b*X/E * (k0 + (L-1)/2 + 1/m) ||
+    den = 2*m*E
+    num = b*X*(2*m*k0 + m*(L-1) + 2)
+    first = centered_abs(num, den)
+
+    # (S-1)*lambda > rho
+    return (S-1)*first*q*L > b*R*den
+```
+
+For a general modulus, my suggested enumeration order is:
+
+1. Compute \(d,n,Y\) once per digit.
+2. Enumerate divisors \(a\mid n\) with \(D=da\) large enough for two or three centers.
+3. Search the small values of
+   \[
+   \left\|j\left(Y/m+Y(a-1)/2\right)\right\|
+   \]
+   for \(j\le (N-2M)/a\).
+4. Pass the resulting displacement \(t=aj\) to the unrestricted test above.
+
+There is no harm in passing a \(j\) not coprime to \(M\): the unrestricted test recomputes the actual spacing. However, the normalized small-residue search is predictive only for those \(j\) that are coprime to \(M\). One can avoid duplicate work by enumerating only such \(j\) in the normalized search.
+
+For the specific \(9\,500\,618\) example, the much smaller set of choices from §8 suffices.
+
+---
+
+## 10. What this says about \(2^i3^j w\), and where it really stops
+
+The normalized formulation distinguishes three effects that were mixed together in the previous test.
+
+### First: shared factors with the digit are not the full problem
+
+For \(x\) even, the old formulation often needed the complete \(2\)-part of \(m\) in \(D\) just to invert \(jX\) modulo \(M\).
+
+In the new formulation, only \(d\) is removed initially. For example, if \(d=8\) and \(2^{15}\mid m\), one may take \(D=8a\) with \(a\) odd and leave \(2^{12}\) in \(M\), provided the Dirichlet denominator is odd. The displacement is just \(aj\).
+
+This should materially improve the empirical coverage on the \(g=4,8,9\) digits in your table. I do not know the numerical improvement on those seven particular moduli.
+
+### Second: curvature may vanish structurally
+
+If \(a\mid M\), the quadratic curvature on the center progression is zero. In particular, choosing partial powers of \(2\) or \(3\) which do not reach halfway through the corresponding exponent can have this effect.
+
+The first-difference fallback (11) can still succeed. But I do not have an all-digit lower bound for its \(\lambda\) strong enough to replace (14).
+
+### Third: unrestricted Dirichlet denominators can have the entire prime support of the modulus
+
+This is the deeper obstruction to the adaptive-divisor theorem.
+
+If \(n\) has only the primes \(2,3\), and the Dirichlet denominator is divisible by \(6\), then \(\gcd(j,M)=1\) forces \(M=1\). The covering condition of Theorem 2 is impossible.
+
+With \(m=2^i3^j w\), the primes of \(w\) can provide alternative complements \(M\) not sharing that support. Corollary 4 exploits exactly this possibility when \(w\) is a product of three suitably sized primes. It is not available when \(w=1\), and there is no uniform guarantee from that corollary when \(w\) is very small.
+
+### An actual digit obstruction, not just an abstract Dirichlet counterexample
+
+For the pure \(3\)-powers the failure can be demonstrated with genuine cubes.
+
+Let \(m=3^e\), \(e\ge3\), and
+\[
+ x=1+\frac m9 .
+\]
+Then \(g=d=1\) and, exactly,
+\[
+ x^3\equiv 1+\frac m3\pmod m.
+\]
+Indeed,
+\[
+ x^3=1+\frac m3+\frac{m^2}{27}+\frac{m^3}{729},
+\]
+and the last two terms are multiples of \(m\) for \(e\ge3\).
+
+Consider any displacement \(t<N\), with \(N\le m/10\), and write its canonical normalization \(t=aj\), \(M=m/a\), \(\gcd(j,M)=1\). All divisors \(a\) are odd. Since \(t<m\), \(M\) is divisible by \(3\), so \(3\nmid j\).
+
+Consequently
+\[
+ \begin{aligned}
+ \left\|j\frac Xm\right\|
+ &=\left\|\frac j3+\frac jm\right\|\\
+ &\ge\frac13-\frac jm\\
+ &\ge\frac13-\frac1{10}
+ =\frac7{30}.
+ \end{aligned}
+\]
+Thus
+\[
+ \rho\ge\frac bm\,a\frac7{30}.
+\]
+
+To have even two centers in the target interval requires \(a\ge20\), so \(\rho>4\). In particular, neither the quadratic nor the linear small-drift criterion is remotely applicable to such displacements.
+
+This is a unit digit, with \(g=1\), not one of your known \(g=9\) exceptional digits.
+
+It shows that **one cannot finish all \(3\)-powers merely by making the Dirichlet window estimates sharper in this reflection-progression method.** For this example every sufficiently populated progression of the canonical reflection type has a drift many digit bins wide.
+
+That does not mean there is no cube–cube collision. It means a different mechanism is needed to force it.
+
+---
+
+## Bottom line
+
+The strongest part of this route, in my view, is the combination
+\[
+ \boxed{
+ \begin{gathered}
+ Y=X/d,\quad a\mid m/d,\quad t=aj,\\
+ \alpha=Y/m+Y(a-1)/2,\\
+ \text{first obtain }j\text{ by ordinary Dirichlet},\\
+ \text{then choose }a\text{ to absorb the prime support of }j.
+ \end{gathered}}
+\]
+
+It avoids (P3), the large-prime Gauss sum, and the need for a coprime version of Dirichlet. It gives verifiable all-digit theorems in the computationally interesting range, including the explicit smooth example above.
+
+What I have not established is that enough adaptive-divisor covers exist to handle all smooth moduli apart from your measured exceptions. The prime-power example shows that this is not simply a matter of optimizing constants. The remaining problem includes genuine digits for which the required small-drift reflection progressions do not exist at all.

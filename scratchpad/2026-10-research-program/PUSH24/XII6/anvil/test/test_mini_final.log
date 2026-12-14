@@ -1,0 +1,110 @@
+2026-12-14T13:18:15Z start A and B
+2026-12-14T13:18:37Z killing A's worker pid 312055 (recorded in run/logs/A/pids) while it holds block 00001
+2026-12-14T13:18:37Z A ended (exit 0); claim of 00001 now: released
+--- A's worker log
+2026-12-14T13:18:36Z worker 0 pid=312055 host=eventeo start tier_hi=1000050
+2026-12-14T13:18:37Z worker 0 stopped by signal (block 00001 released)
+2026-12-14T13:18:37Z restart A as A2
+2026-12-14T13:19:00Z all invocations ended
+--- A.log
+2026-12-14T13:18:15Z job A host eventeo tier T2 workers 1
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T13:18:36Z self-test passed: 15 reference bases byte-identical (build: gcc (Debian 14.2.0-19) 14.2.0)
+2026-12-14T13:18:36Z started 1 workers
+2026-12-14T13:18:37Z job A: workers finished or stopped
+as of 2026-12-14 13:18 UTC, tier T2 (bases up to 1000050)
+blocks done 0 of 8; bases done 0 of 40; cost fraction done 0.0000
+blocks in progress 2; FAILED blocks 0; live jobs 1 (B)
+--- A worker log
+2026-12-14T13:18:36Z worker 0 pid=312055 host=eventeo start tier_hi=1000050
+2026-12-14T13:18:37Z worker 0 stopped by signal (block 00001 released)
+--- B.log
+2026-12-14T13:18:15Z job B host eventeo tier T2 workers 1
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T13:18:33Z self-test passed: 15 reference bases byte-identical (build: gcc (Debian 14.2.0-19) 14.2.0)
+2026-12-14T13:18:33Z started 1 workers
+2026-12-14T13:19:00Z job B: workers finished or stopped
+as of 2026-12-14 13:19 UTC, tier T2 (bases up to 1000050)
+blocks done 8 of 8; bases done 40 of 40; cost fraction done 1.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+all done
+--- B worker log
+2026-12-14T13:18:33Z worker 0 pid=311840 host=eventeo start tier_hi=1000050
+2026-12-14T13:18:39Z block 00000 done lo=1000000 hi=1000006 bases=4 secs=6
+2026-12-14T13:18:43Z block 00001 done lo=1000006 hi=1000012 bases=5 secs=4
+2026-12-14T13:18:47Z block 00002 done lo=1000012 hi=1000018 bases=5 secs=4
+2026-12-14T13:18:52Z block 00004 done lo=1000025 hi=1000031 bases=4 secs=5
+2026-12-14T13:18:55Z block 00005 done lo=1000031 hi=1000037 bases=5 secs=3
+2026-12-14T13:19:00Z block 00007 done lo=1000043 hi=1000050 bases=6 secs=5
+2026-12-14T13:19:00Z worker 0: no block left in the tier after 2 passes
+--- A2.log
+2026-12-14T13:18:37Z job A2 host eventeo tier T2 workers 1
+blocks.txt OK (sha256 98d77fc5825f3851): 8 blocks, T1 = blocks 0..3 (20 bases), T2 = all (40 bases); base lists match CHECKSUMS
+2026-12-14T13:18:47Z self-test passed: 15 reference bases byte-identical (build: gcc (Debian 14.2.0-19) 14.2.0)
+2026-12-14T13:18:47Z started 1 workers
+2026-12-14T13:18:58Z job A2: workers finished or stopped
+as of 2026-12-14 13:18 UTC, tier T2 (bases up to 1000050)
+blocks done 7 of 8; bases done 34 of 40; cost fraction done 0.8500
+blocks in progress 1; FAILED blocks 0; live jobs 1 (B)
+rate over the last hour: 0.8500 of the tier per hour; at that rate 0.2 h left (completion 2026-12-14 13:29 UTC)
+--- A2 worker log
+2026-12-14T13:18:47Z worker 0 pid=312345 host=eventeo start tier_hi=1000050
+2026-12-14T13:18:53Z block 00003 done lo=1000018 hi=1000025 bases=6 secs=6
+2026-12-14T13:18:53Z block 00006: reclaimed from stale claim of job deadjob
+2026-12-14T13:18:57Z block 00006 done lo=1000037 hi=1000043 bases=5 secs=4
+2026-12-14T13:18:58Z worker 0: no block left in the tier after 2 passes
+--- progress T1 / T2
+as of 2026-12-14 13:19 UTC, tier T1 (bases up to 1000025)
+blocks done 4 of 4; bases done 20 of 20; cost fraction done 1.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+all done
+as of 2026-12-14 13:19 UTC, tier T2 (bases up to 1000050)
+blocks done 8 of 8; bases done 40 of 40; cost fraction done 1.0000
+blocks in progress 0; FAILED blocks 0; live jobs 0 (-)
+all done
+--- leftovers: claims ; out 0; failed 0; alive 0
+--- merge T1
+tier T1: blocks complete 4 of 4; bases verified 20 of 20 (b in (10^6, 1000025], b % 5 != 1)
+bases 20, pass-2 bases 1, E lines (digits with an end >= L/2) 2, end-passing pairs 0, words with u+v = L enumerated 0, words through the congruence 0, error lines 0
+end-passing pairs by class (a: (g, tau), c: (g, tau)): none
+words through the congruence by class: none
+NICE two-run words found: 0
+VERIFIED
+exit 0
+--- merge T2
+tier T2: blocks complete 8 of 8; bases verified 40 of 40 (b in (10^6, 1000050], b % 5 != 1)
+bases 40, pass-2 bases 2, E lines (digits with an end >= L/2) 4, end-passing pairs 0, words with u+v = L enumerated 0, words through the congruence 0, error lines 0
+end-passing pairs by class (a: (g, tau), c: (g, tau)): none
+words through the congruence by class: none
+NICE two-run words found: 0
+VERIFIED
+exit 0
+--- block sizes
+188 blk_00000.out.gz
+212 blk_00001.out.gz
+218 blk_00002.out.gz
+269 blk_00003.out.gz
+239 blk_00004.out.gz
+217 blk_00005.out.gz
+206 blk_00006.out.gz
+233 blk_00007.out.gz
+5474
+--- negative: one checksum digit changed
+words through the congruence by class: none
+NICE two-run words found: 0
+FAILED
+exit 1
+--- negative: one block missing
+MISSING BLOCKS: 1 (first 00005)
+FAILED
+--- same, partial
+tier T2: blocks complete 7 of 8; bases verified 35 of 40 (b in (10^6, 1000050], b % 5 != 1)
+MISSING BLOCKS: 1 (first 00005)
+VERIFIED (partial: 1 blocks not present)
+--- negative: an error line inserted
+BLOCK 00003: ERROR/unexpected line 'leading zeros b=1000020 x=5'
+FAILED
+--- negative: a base duplicated
+BASE SEQUENCE: block 00004 has S for 1000027 where 1000028 was expected
+FAILED
+2026-12-14T13:19:00Z test done
