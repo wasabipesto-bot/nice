@@ -12,7 +12,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   ⌈0.0885·m⌉ lies in one of 17 classes (q⁰; ±t) (3 | x) or 78 classes (q⁰; ±τ) (3 ∤ x); the lists (`tables.py` →
   `tables.out`, Computation T) are part of the statement.
 - **Theorem W** (walls with step G·q, G ≥ 3 odd, q odd, M ≥ 100·G·q·|τ|): runs of pairwise distinct cube digits have
-  fewer than M/2 + 1 + G·q·(6 + √(2M/(G·q·|τ|))) elements, i.e. m/18 + O(√m) for G = 9; sharp: digit m − 3 at
+  at most M/2 + 1 + G·q·(6 + √(2M/(G·q·|τ|))) elements, i.e. m/18 + O(√m) for G = 9; sharp: digit m − 3 at
   b = 1,000,072 has J = 55,558.
 - **Theorem 4** (reduction): for M ≥ 10⁶ a nice two-run number in base 9M + 1 contains a digit of the residual set
   ℛ(m) — five classes with 3 | x, (2; ±3), (4; ±1), (4; ±3), (6; ±3), (8; ±1), and 27 with 3 ∤ x — whose own end
