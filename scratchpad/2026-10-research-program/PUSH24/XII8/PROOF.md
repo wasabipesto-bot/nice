@@ -2,6 +2,8 @@
 
 *Independently checked 2026-12-14 (`CHECK.md`: no error; both computations reproduced in full by separate code). This file differs from the checked version `PROOF-v1.md` only in Lemma 8, where an unproved and unused monotonicity claim was removed (2026-12-14 07:20 UTC).*
 
+*Second independent check 2026-12-14 (`CHECK-B.md`, by a referee who wrote its findings before reading the first report): no error; same theorem. To be read into the text below: (G1) the resonance table (`restab.c`) and the grid bound (`thresh.py`) are computed in double precision without certified error bounds; the smallest margins are about 10⁻⁶ (Φ = 0.499999 at M = 343,547) and 3·10⁻⁵ (Lemma 8), far above rounding error for sums of this length, but the text does not say so; (S1) Lemma 5 needs the hypothesis θm > 5; (S2) §6: the orientation is fixed by the split, not chosen; (S4) primes with no generic pair still count in "largest prime with Φ ≥ ½". Note added 2026-12-14 17:30 UTC.*
+
 Everything below is proved here line by line, except the inputs marked **[X5.n]** (Lemma n of
 `PUSH24/XII5/PROOF.md`; the exact statements and the hypotheses I checked are in §3) and **[M2]** (Theorem M2 of
 `PUSH24/XII2/PROOF2.md`, used only to name what is left out in Theorem 3(c)). Two finite computations are part of

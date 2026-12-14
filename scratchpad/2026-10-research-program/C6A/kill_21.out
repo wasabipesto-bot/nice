@@ -1,0 +1,10 @@
+k=21 j=7 m=640 s=609 E=389760 V=179 delta=1010 J=1 o=29668 rho=228
+K1: cube prefixes 0 mismatches / 1827, W_3s = 0; square prefixes 0 / 1218, W2_2s = 0  [0s]
+lengths: n^2 838861, n^3 1258291, sum 2097152 (b = 2097152): n in I_b: True  [7s]
+K2: cube 0 mismatches on 1136394 used positions; square 0 mismatches on 768557  [9s]
+K3: third 0: positions 373317, distinct Y 357414 (disjoint: False), distinct digits 357414 >= 373317 - 630: False
+K3: third 1: positions 378798, distinct Y 362783 (disjoint: False), distinct digits 362783 >= 378798 - 1260: False
+K3: third 2: positions 384279, distinct Y 370605 (disjoint: False), distinct digits 370605 >= 384279 - 630: False
+K3: square: positions 768557, distinct 768557 (injective: True)
+K4: G(columns) = 1365565, G(positions) = 1365565, gap union of real digits = 1365565, D = 1381441; all equal: True, G <= D: True
+    G/b = 0.65115, D/b = 0.65872, 3b/4 = 1572864  [9s]

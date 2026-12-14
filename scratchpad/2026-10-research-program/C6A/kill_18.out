@@ -1,0 +1,20 @@
+k=18 j=2 m=60 s=218 E=13080 V=27 delta=97 J=1 o=39346 rho=46
+K1: cube prefixes 0 mismatches / 654, W_3s = 0; square prefixes 0 / 436, W2_2s = 0  [0s]
+lengths: n^2 104858, n^3 157286, sum 262144 (b = 262144): n in I_b: True  [7s]
+K2: cube 0 mismatches on 27468 used positions; square 0 mismatches on 22236  [7s]
+K3: third 0: positions 7194, distinct Y 7194 (disjoint: True), distinct digits 7194 >= 7194 - 50: True
+K3: third 1: positions 9156, distinct Y 9156 (disjoint: True), distinct digits 9156 >= 9156 - 100: True
+K3: third 2: positions 11118, distinct Y 11118 (disjoint: True), distinct digits 11118 >= 11118 - 50: True
+K3: square: positions 22236, distinct 22236 (injective: True)
+K4: G(columns) = 49528, G(positions) = 49528, gap union of real digits = 49528, D = 67570; all equal: True, G <= D: True
+    G/b = 0.18893, D/b = 0.25776, 3b/4 = 196608  [7s]
+k=18 j=6 m=960 s=52 E=49920 V=51 delta=263 J=1 o=2506 rho=586
+K1: cube prefixes 0 mismatches / 156, W_3s = 0; square prefixes 0 / 104, W2_2s = 0  [0s]
+lengths: n^2 104858, n^3 157286, sum 262144 (b = 262144): n in I_b: True  [7s]
+K2: cube 0 mismatches on 146952 used positions; square 0 mismatches on 98903  [8s]
+K3: third 0: positions 48516, distinct Y 43999 (disjoint: False), distinct digits 43999 >= 48516 - 950: False
+K3: third 1: positions 48984, distinct Y 44895 (disjoint: False), distinct digits 44896 >= 48984 - 1900: False
+K3: third 2: positions 49452, distinct Y 44769 (disjoint: False), distinct digits 44769 >= 49452 - 950: False
+K3: square: positions 98903, distinct 98903 (injective: True)
+K4: G(columns) = 170179, G(positions) = 170179, gap union of real digits = 170179, D = 171641; all equal: True, G <= D: True
+    G/b = 0.64918, D/b = 0.65476, 3b/4 = 196608  [8s]

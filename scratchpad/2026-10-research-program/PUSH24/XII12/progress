@@ -1,0 +1,9 @@
+#!/bin/bash
+# progress -- state of the XII-12 witness run (run on eventeo in ~/research/xii12)
+cd ~/research/xii12 || exit 1
+echo "blocks verified OK: $(grep -l ' OK$' out/*.ver 2>/dev/null | wc -l) / 66"
+echo "blocks with a verifier line not OK: $(grep -L ' OK$' out/*.ver 2>/dev/null | wc -l)"
+echo "fail lines so far: $(cat out/*.ver 2>/dev/null | grep -c '^F ')"
+echo "running (recorded PIDs):"; for p in $(cat PIDS 2>/dev/null); do ps -o pid,ni,etimes,cmd -p $p --no-headers; done
+ps -o pid,ni,etimes,cmd -u $USER | grep -E '\./(wit|wver) ' | grep -v grep
+cat out/finished 2>/dev/null

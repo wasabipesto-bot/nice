@@ -1,0 +1,7 @@
+start classes (m >= 1e5): {'away': 344, 'toward': 435, 'free': 401}
+residual configuration (start compatible, 0.032 <= w1 <= 0.138): 45 digit-ends
+  largest end/m there: 0.0132 (w1 = 0.079; (1+w1)/9 = 0.1199)
+  ended by a cube digit lying in the initial compatible strip: 45 of 45
+  end/m: min 0.0000 median 0.0006 max 0.0132
+start in the free arc: 401; largest end/m 0.1101
+start compatible moving toward the free arc (any w1 <= 1.17): 435; largest end/m 0.0819; ends > m/9 - 0.005m: 0

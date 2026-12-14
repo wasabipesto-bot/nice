@@ -1,0 +1,5 @@
+W b=1000008 m=1000007 h=100001 unit digits 965496; mean J 756.9 mean K 760.7; sqrt(m ln m)=3717
+  max J = 3148 at x=61214 (0.847 sqrt(m ln m), 0.0031 m); max K = 3258 at x=205886 (0.877, 0.0033 m); longest cube-only low run 16022 at x=125888
+  histogram of max(J,K) by powers of 2: [4,8):10 [8,16):12 [16,32):25 [32,64):69 [64,128):461 [128,256):6441 [256,512):78870 [512,1024):472637 [1024,2048):400718 [2048,4096):6253
+  worst low digit x=61214: x^3 mod m = 831682; low: value 481939 = square digit 2770 and cube digit 3148 (run 3148)
+  worst high digit x=205886: x^3 mod m = 297667; high: value 722717 = square digit 2215 and cube digit 3255 (u 3259)

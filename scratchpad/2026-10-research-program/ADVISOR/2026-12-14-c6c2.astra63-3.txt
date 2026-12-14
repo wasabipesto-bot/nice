@@ -1,0 +1,264 @@
+The packing can be improved to **\(5/6\), and this is optimal for the fixed twelve/six-lane geometry**, even without imposing the phase constraint. The optimal packing is compatible with zero phase.
+
+I would use this improvement in the theorem. Below are conservative explicit constants; they are intended for proving a cutoff, not predicting finite-size performance.
+
+## Q1. Explicit theorem
+
+**Theorem.** For every admissible \(k\ge52\), the construction below produces \(n_k\in I_b\) satisfying
+\[
+ \boxed{D(n_k)\ge \frac56p-800s-160m^2-6G>\frac34b,}
+ \qquad G=p/5-E.
+ \tag{1}
+\]
+It requires no factorization and polynomially many bit operations in \(b\).
+
+A modified choice of \(j\), given below, improves the cutoff to \(k\ge42\).
+
+### Definition of \(n_k\)
+
+Put \(b=2^k,\ p=b-1,\ L=\lfloor(b+3)/5\rfloor\), and
+\[
+(\mu,\gamma)=
+\begin{cases}
+(5,9)&k\text{ odd},\\
+(15,3)&k\text{ even}.
+\end{cases}
+\]
+Choose the unique
+\[
+ j\in\{\lfloor k/4\rfloor,\ldots,\lfloor k/4\rfloor+3\}
+ \quad\text{with}\quad p\equiv\gamma2^{k-j}\pmod5.
+\]
+Set
+\[
+ m=\mu2^j,\quad F=(p-\gamma2^{k-j})/5,\quad
+ s=\lfloor F/m\rfloor,\quad E=sm,\quad V=F-E.
+\]
+Choose \(J=1\) for even \(k\); otherwise choose \(J\in\{1,2\}\) with \(Jp\equiv m\pmod3\). Put
+\[
+ D_*=(Jp-m)/3,\qquad g_3=\gcd(3,p),
+\]
+\[
+ v_0=g_3\operatorname{nint}\left(\frac{p+s+6V}{12g_3}\right),
+ \quad v_2=v_0-V,\quad v_1=-v_0-v_2.
+\]
+Break rounding ties downwards throughout.
+
+Solve
+\[
+ 3h\equiv v_0,\qquad 3z\equiv-v_2-m\pmod p
+\]
+using least residues modulo \(p/g_3\). Let
+\[
+ H=(h,D_*,\ldots,D_*,z),\quad
+ A(X)=1-X^s+pH(X)+p^2T(X).
+\]
+
+**Triangular solve.** For any provisional \(T\), define
+\[
+ W_{a,i}=\sum_{\nu=0}^{as+i}[X^\nu]A^3
+                  b^{m(as+i-\nu)}\pmod{p^3},
+\]
+and extract \(w_{a,i}\) by
+\[
+ W_{a,i}=u_a+pv_a+p^2w_{a,i},\qquad u=(1,-2,1).
+\]
+
+1. With \(T=0\), compute \(f_i=w_{0,i}\).
+2. Choose \(a\) nearest to **\(8p/180\)** subject to \(a\equiv f_0\pmod{g_3}\).
+3. Solve \(3Q_i\equiv a-2i-f_i\pmod p\), taking least residues modulo \(p/g_3\). Set \(T_0=Q_0,\ T_i=Q_i-Q_{i-1}\pmod p\) for \(1\le i<s\).
+4. With \(T_s=0\), compute \(c_0=w_{2,0}\). Choose \(c\) nearest to **\(14p/180\)** subject to \(c\equiv c_0\pmod{g_3}\).
+5. Solve \(3T_s\equiv c_0-c\pmod p\), using the least residue modulo \(p/g_3\).
+
+Finally, with \(t=1/5,3/5,2/5\) for \(k\equiv1,2,3\pmod4\), respectively,
+\[
+ \boxed{n_k=\lfloor b^t\rfloor p^2b^{L-3}
+       +R_E+\sum_{i=0}^s(H_i+pT_i)b^{E-im}.}
+ \tag{2}
+\]
+
+### Lemmas in proof order
+
+All the following bounds hold under \(m\ge2000,\ s\ge300m\), which both parameter prescriptions below satisfy at their stated cutoffs.
+
+**Lemma 1 (arithmetic).**
+\[
+\begin{gathered}
+0\le V<m,\qquad mF\equiv-9\pmod p,\\
+\boxed{G=9b/m-1/5+V},\qquad s\le b/(5m).
+\end{gathered}
+\]
+For even \(k\), additionally \(3\mid m,F,V\) and \(mF/3\equiv-3\pmod p\).
+
+These follow directly from \(\mu\gamma=45\).
+
+**Lemma 2 (reset).** With \(g=H(1)\) and \(S=E^2+3Eg+3g^2\pmod p\), the triangular solve exists and gives
+\[
+ \begin{aligned}
+ W_{0,i}&=1+pv_0+p^2(a-2i),\\
+ W_{1,i}&=-2+pv_1+p^2(S-a-c+i),\\
+ W_{2,i}&=1+pv_2+p^2(c+i)
+ \end{aligned}\pmod{p^3},
+\]
+with
+\[
+ \boxed{3S\equiv V^2-9s\pmod p.}
+\]
+
+Proof: the previously verified expansion of \(A^3\); the outer-increment difference is \(-3\), their three increments sum to zero, and \(f_{i+1}-f_i\equiv1\pmod3\) when \(3\mid p\). The last identity follows from \(3g\equiv V-E\) and \(EF\equiv-9s\).
+
+**Lemma 3 (length and windows).** Equation (2) gives \(n_k\in I_b\). Discarding \(w=16\) positions immediately above every site suffices for the orbit formula, and the total number discarded in the five principal regions is at most
+\[
+ \boxed{R\le16(9s+7).}
+\]
+
+Indeed, the numerator of (2) over denominator \(p\) has coefficient absolute sum at most \(3b^4\); its cube has coefficient absolute sum at most \(27b^{12}\). Beyond the window the lower-site contribution to the scaled numerator is less than one. The prefix residue is nonzero modulo \(p\). The site counts are at most \(3s+3\) and \(6s+4\).
+
+For length, \(\log_b n=L-1+t+o(1)\), with error less than \(1/100\) in the stated range. Hence the length sum is \(5L-3+\lfloor2t\rfloor+\lfloor3t\rfloor=b\).
+
+**Lemma 4 (explicit column tiling).** Define
+\[
+ \delta=12v_0-p-s-6V,\qquad |\delta|\le18.
+\]
+The column parameters are
+\[
+\begin{array}{c|rrrrr}
+ &q&\lambda&u&\sigma&\eta\\ \hline
+0&12&-2&1&1&6V+\delta\\
+1&6&1&-2&-1&-\delta\\
+2&12&1&1&1&-6V+\delta
+\end{array}
+\]
+where \(qv=jp+\sigma s+\eta\), with \(j=1,-1,1\) respectively (local winding numbers).
+
+For each third, let \(d=|\lambda|\). Its ideal bands start at its prescribed \(w\)-intercept, have spacing \(p/q\), length \(p/(5q)\), and direction \(\sigma\). The number of ideal integer values missing from its actual digit set is at most
+\[
+ \boxed{13qd\,s+38d\,m^2+dG+s+R_a.}
+ \tag{3}
+\]
+Here \(R_a\) is the actual number of deleted positions in that third.
+
+**Proof of constants.** In a lane the lifted displacement error is at most
+\[
+ \epsilon=|\eta|+|u|(qm+\tbinom q2)\le19m.
+\]
+For \(d=2\), the displacement \(12v_0-p+12r+66\) is odd. Split each lane into its two alternating parity chains.
+
+There are \(qd\) chains. Each chain consists of intervals on its appropriate lattice, of span \(ds\), advancing by \(\sigma ds\) with error at most \(d\epsilon\). Its initial endpoint error is at most \(5s\); its nominal length differs from the target by at most \(ds+G/q\).
+
+For a chain of \(N\) columns, comparison with the contiguous ideal chain costs at most
+\[
+ 10s+ds+G/q+2+2Nd\epsilon
+\]
+integer values: translate successive remaining tails to close the displacement errors. Summing, using \(\sum N=m\), gives the first three terms of (3).
+
+Finally the normalized \(z\)-field varies by at most \(2m\) throughout a third. Replacing its carry threshold by one common threshold affects at most \(2m+2\) possible input values. The common threshold map costs at most \(q+1\) additional band-endpoint values. These costs are less than \(s\).
+
+**This is the delicate lemma:** particularly the parity-chain comparison and the common-threshold argument. Carries cannot simply be charged as independent perturbations of individual positions.
+
+**Lemma 5 (square).** The two square halves together miss at most
+\[
+ \boxed{18s+2G+R_2}
+\]
+integer values of their ideal square bands.
+
+Indeed their fields are
+\[
+ 2h+(m+2D_*)i+r,\qquad
+ 2z+(m+2D_*)(s-1-i)+m-r.
+\]
+The three lanes in either half are contiguous because \(3(m+2D_*)=m+2Jp\). Each lane's endpoint displacement is at most \(s\), length error at most \(m+G/3\), and the square carry costs only bounded endpoint exceptions.
+
+**Lemma 6 (phase error).** Replacing the cube intercepts by the limiting phases in the table below loses at most
+\[
+ \boxed{40s+4m^2}
+\]
+additional values. The outer rounding errors are at most \(3/2\). The middle phase differs from its ideal phase, modulo \(p/6\), by at most
+\[
+ 3s+V^2/3+3,
+\]
+by Lemma 2. Charge twice the displacement per band.
+
+**Lemma 7 (packing).** The ideal union has measure \(5p/6\), and contains at least \(5p/6-36\) integer values. See Q2.
+
+Summing Lemmas 3–7, the cube tiling errors before windows and phase correction are at most
+\[
+ 549s+152m^2+4G.
+\]
+Including square, windows, phase and rounding gives (1).
+
+### Explicit cutoff and better choice of \(j\)
+
+From (1),
+\[
+ \frac{D(n_k)}b\ge
+ \frac56-\frac{214}{m}-166\frac{m^2}{b}-\frac1b.
+ \tag{4}
+\]
+For the original \(j\) choice,
+\[
+ 5\,2^{\lfloor k/4\rfloor}\le m\le120\,2^{k/4}.
+\]
+At \(k\ge52\) the error in (4) is below \(0.042\), sufficient.
+
+**Yes, a larger \(j\) is better.** The bound balances \(1/m\) against \(m^2/b\), so the natural block size is \(b^{1/3}\), not \(b^{1/4}\).
+
+Replace the original choice by the unique congruence-compatible \(j\) with
+\[
+ \boxed{b^{1/3}/6\le\mu2^j<8b^{1/3}/3.}
+\]
+The ratio of the endpoints is \(16\), exactly the spacing between successive compatible choices.
+
+Writing \(x=m/b^{1/3}\), convexity gives
+\[
+ 214/x+166x^2<1290
+ \qquad(1/6\le x\le8/3).
+\]
+Consequently
+\[
+ \frac{D(n_k)}b\ge\frac56-1290b^{-1/3}-b^{-1},
+\]
+which exceeds \(3/4\) for **every admissible \(k\ge42\)**.
+
+## Q2. Optimal zero-phase packing
+
+Use units of \(p/180\) and period \(60\). Choose
+\[
+ \boxed{a=8,\qquad c=14,\qquad S-a-c\equiv8\pmod{30}.}
+\]
+The exact rounding and compatibility adjustments are in (2)'s triangular solve.
+
+| Source | Bands modulo \(60\) |
+|---|---|
+| Square | \([10,22], [50,62]\) |
+| First outer | \([8,11]+15j,\quad j=0,1,2,3\) |
+| Last outer | \([14,17]+15j,\quad j=0,1,2,3\) |
+| Middle | \([2,8], [32,38]\) |
+
+The cube bands are disjoint apart from endpoints. Square–cube overlap has length
+\[
+ 1+3+3+3=10.
+\]
+Therefore the union is
+\[
+ \boxed{\frac{60-10}{60}=\frac56=0.833333\ldots}
+\]
+rather than \(49/60\).
+
+**Optimality proof.** The entire cube set is \(30\)-periodic. Project onto a period of length \(30\). Its projected measure is at most \(18\).
+
+For \(x\in[0,30)\), let \(w(x)\) count how many of \(x,x+30\) are outside the square. Directly from the square bands,
+\[
+ w(x)=1+\mathbf1_{[2,10]}(x)-\mathbf1_{[20,22]}(x).
+\]
+Thus any projected cube set \(C\) adds at most
+\[
+ \int_C w(x)\,dx\le18+8=26
+\]
+to the square's measure \(24\). Total coverage is at most \(50/60\), attained above.
+
+This optimality is for the specified lane geometry, not for every conceivable reset construction.
+
+---
+
+I am confident in the packing optimum and modular identities. The explicit constants are deliberately loose; the part I would independently audit before publication is Lemma 4's lifted parity-chain error accounting. The improved \(a,c\) prescription and \(b^{1/3}\) block choice are also new, untested finite-size predictions.

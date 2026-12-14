@@ -69,6 +69,10 @@ COPY = [
     ("ADVISOR/2026-12-12-conj5min-tests", "ADVISOR/2026-12-12-conj5min-tests"),   # hist_b7_L7.txt, hist_b8_L7.txt: over 5 MB, skipped
     ("PUSH24/V", "PUSH24/V"),   # without scratch-v-snapshot and BRIEF-LEG.md: EXCLUDE_PREFIXES
     ("PUSH24/XII5", "PUSH24/XII5"),   # __pycache__ skipped
+    ("PUSH24/XII11", "PUSH24/XII11"),   # binary cover skipped
+    ("ADVISOR/2026-12-14-c12smooth-tests", "ADVISOR/2026-12-14-c12smooth-tests"),   # ev/ raw outputs excluded
+    ("ADVISOR/2026-12-14-c12smooth2-tests", "ADVISOR/2026-12-14-c12smooth2-tests"),   # ev/ raw outputs excluded
+    ("L7/2026-12-14-arxiv-2601.11376.md", "L7/2026-12-14-arxiv-2601.11376.md"),
     ("C6M", "C6M"),   # __pycache__ and binaries skipped; every file under 0.1 MB
     ("ADVISOR/2026-12-14-conj2alias-tests", "ADVISOR/2026-12-14-conj2alias-tests"),
     ("VIC2", "VIC2"),   # __pycache__ skipped; every file under 0.2 MB
@@ -104,6 +108,12 @@ COPY = [
     "2026-12-14-c6c.astra63-1.txt", "2026-12-14-c6c.astra63-1.sent.txt", "2026-12-14-c6c.astra63-2.txt",
     "2026-12-14-c6c.astra63-3.txt",
     "2026-12-14-conj2alias.md", "2026-12-14-conj2alias.prompt.txt", "2026-12-14-conj2alias.astra63-1.txt",
+    "2026-12-14-c12smooth.md", "2026-12-14-c12smooth.prompt.txt", "2026-12-14-c12smooth.reply2.txt",
+    "2026-12-14-c12smooth.reply3.txt", "2026-12-14-c12smooth.astra63-1.txt", "2026-12-14-c12smooth.astra63-2.txt",
+    "2026-12-14-c12smooth.astra63-3.txt",
+    "2026-12-14-c12smooth2.md", "2026-12-14-c12smooth2.prompt.txt", "2026-12-14-c12smooth2.reply2.txt",
+    "2026-12-14-c12smooth2.reply3.txt", "2026-12-14-c12smooth2.astra63-1.txt", "2026-12-14-c12smooth2.astra63-2.txt",
+    "2026-12-14-c12smooth2.astra63-2.sent.txt", "2026-12-14-c12smooth2.astra63-3.txt",
     "2026-12-12-c12-round3.md", "2026-12-12-c12-round3.prompt.txt", "2026-12-12-c12-round3.reply2.txt",
     "2026-12-12-c12-round3.astra63-1.txt", "2026-12-12-c12-round3.astra63-2.txt",
     ".reply-1201-1.txt", ".reply-1201-2.txt", ".reply-1201-c7.txt", ".reply-1202-c6.txt", ".reply-1203-c10.txt",
@@ -116,7 +126,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -141,7 +151,8 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "PUSH24/XII10/exc_digits.in", "PUSH24/XII10/exc.out", "PUSH24/XII10/exc_probe.S.out",
                     "PUSH24/XII10/check2/out/br_c41", "PUSH24/XII10/check2/out/C1.out", "PUSH24/XII10/check2/out/C2.out",
                     "PUSH24/XII10/check2/out/ends.out", "PUSH24/XII10/check2/out/fac.out", "PUSH24/XII10/check2/out/myexc_digits",
-                    "PUSH24/XII10/check2/out/near.")
+                    "PUSH24/XII10/check2/out/near.",
+                    "ADVISOR/2026-12-14-c12smooth-tests/ev/", "ADVISOR/2026-12-14-c12smooth2-tests/ev/")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",

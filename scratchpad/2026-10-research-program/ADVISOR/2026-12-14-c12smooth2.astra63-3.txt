@@ -1,0 +1,281 @@
+## (a) General paired-curvature radius
+
+For each divisor \(a\), precompute
+
+\[
+ M_a=m/a,\qquad c_a=(a,M_a),\qquad
+ r_a=a/c_a,\qquad w_a=M_a/c_a.
+\]
+
+Then \((w_a,r_a)=1\), and the curvature numerator is
+
+\[
+ v_a=\operatorname{dist}_{r_a}(Xw_a),\qquad
+ \operatorname{dist}_r(z)=\min(z\bmod r,(-z)\bmod r).
+\]
+
+### Step 1. Construct the individual residue lists
+
+For each \(a\) with \(r_a>1\), construct
+
+\[
+ \mathcal V_a=
+ \left\{(v,z):
+ \begin{array}{l}
+ 1\le v\le\lfloor r_a/2\rfloor,\quad (v,r_a)=1,\\
+ z=vw_a^{-1}\bmod r_a,\\
+ z\text{ is a unit cube modulo }r_a
+ \end{array}\right\}.
+\]
+
+Only one sign is needed here, since the negative of a cube is a cube.
+
+The cube test can either use a precomputed Boolean table of unit cubes or prime-power tests. In particular, for odd prime powers \(p^e\), the test is
+
+\[
+ z^{\varphi(p^e)/\gcd(3,\varphi(p^e))}
+ \equiv1\pmod{p^e}.
+\]
+
+Every odd residue is a cube modulo a power of 2.
+
+### Step 2. Compute compatibility
+
+For two divisors \(a,a'\), put \(g_0=(r_a,r_{a'})\). The **exact** compatible set is
+
+\[
+ \boxed{
+ \mathcal P_{a,a'}=
+ \{(v,v'):(v,z)\in\mathcal V_a,\ (v',z')\in\mathcal V_{a'},
+ \quad z\equiv\pm z'\pmod{g_0}\}.
+ }\tag{36}
+\]
+
+Necessity is immediate. Sufficiency follows prime power by prime power: choose the compatible signed residues of \(X\), and at each prime take a cube root of the residue specified at the larger exponent. CRT combines these roots into a unit modulo \(m\).
+
+In particular, **if \(g_0=1\), there is no paired-curvature improvement**.
+
+### Step 3. Compress to the Pareto frontier
+
+Delete a pair \((v,v')\) whenever another compatible pair \((u,u')\) satisfies
+
+\[
+ u\le v,\qquad u'\le v',
+\]
+
+with at least one strict inequality.
+
+An efficient way to obtain the frontier without generating the Cartesian product is:
+
+* Bucket each individual list by \(\operatorname{dist}_{g_0}(z)\).
+* Retain only the smallest \(v\) in each bucket.
+* Join the two bucket tables on their common keys.
+* Pareto-prune the resulting pairs.
+
+This is exact because all reflection radii are nondecreasing in their curvature numerator.
+
+### Step 4. Fold into the existing table
+
+Define, with zero for inadmissibility,
+
+\[
+ F_{a,k}(v)=\frac mb
+ \min\left(\frac1{4a},\frac{H_{a,k}v}{2ar_a}\right).
+\]
+
+For every \(k\), compute
+
+\[
+ P_{a,a',k}
+ =\min_{(v,v')\in\mathcal P_{a,a'}}
+       \max(F_{a,k}(v),F_{a',k}(v')).
+\]
+
+Update
+
+\[
+ \boxed{R_k\gets\max(R_k,P_{a,a',k}).}\tag{37}
+\]
+
+Then run T4 **unchanged**.
+
+Pseudocode:
+
+```text
+for each unordered pair a,a' of the chosen parity:
+    if gcd(r[a],r[a']) == 1: continue
+    frontier = compatible_pareto_frontier(a,a')
+
+    for k = 1..K:
+        if either divisor inadmissible at k: continue
+        P = infinity
+        for (v,v') in frontier:
+            P = min(P, max(F(a,k,v), F(a',k,v')))
+        R[k] = max(R[k], P)
+```
+
+Use uncapped numerators when constructing compatibility; capping at 65 **before** compatibility testing is not valid. For a large frontier, its minimum of maxima can be found by binary search since the two radii move in opposite directions along the sorted frontier.
+
+**Regression test:** at \(m=9,000,024\), the pair \(66,132\) must give the frontier
+
+\[
+ \boxed{(1,17),\ (2,1).}
+\]
+
+This should reproduce the radius guarantee (34) in my previous answer.
+
+## (b) Curvature split + Farey residual test
+
+Here is the exact algorithm I would use. It works for a single window divisor, and also works with an entire radius table.
+
+### Step 1. Split the curvature
+
+For a chosen divisor \(a\), split into \(v_a\ge V\) and individual attainable \(v_a<V\).
+
+For the large-curvature subclass use \(F_{a,k}(V)\) in the ordinary rectangle or diamond.
+
+For an individual low-curvature subclass \(v\), use \(F_{a,k}(v)\) and retain the congruence
+
+\[
+ X\equiv\pm vw_a^{-1}\pmod{r_a}.
+\]
+
+Write \(\alpha=y/m\bmod1\). In odd parity \(y=X\bmod m\); in even parity multiply the above congruence by \(1+m/2\). Denote the resulting positive-sign residue by \(z\).
+
+### Step 2. Enumerate adjacent Farey fractions of order \(Q\)
+
+For each adjacent pair
+
+\[
+ \frac pq<\frac{p'}{q'},\qquad p'q-pq'=1,
+\]
+
+first check the inexpensive covering inequality
+
+\[
+ \boxed{q'R_q+qR_{q'}>1.}\tag{38}
+\]
+
+If it holds, discard this interval.
+
+Otherwise define integer residuals
+
+\[
+ l=qy-pm,\qquad t=p'm-q'y.
+\]
+
+A digit not covered by either endpoint must satisfy
+
+\[
+ \boxed{
+ q'l+qt=m,\qquad
+ l\ge\lceil mR_q\rceil,\quad
+ t\ge\lceil mR_{q'}\rceil.
+ }\tag{39}
+\]
+
+The ceilings are correct for the strict radius test.
+
+You need not actually enumerate the Farey fractions: enumerate their ordered denominator pairs
+
+\[
+ 1\le q,q'\le Q,\quad (q,q')=1,\quad q+q'>Q.
+\]
+
+Each such pair occurs exactly once.
+
+### Step 3. Enumerate only compatible residuals
+
+Set
+
+\[
+ L=\lceil mR_q\rceil,\quad
+ T=\lceil mR_{q'}\rceil,\quad
+ B=\left\lfloor\frac{m-qT}{q'}\right\rfloor.
+\]
+
+For each sign \(\sigma=\pm1\), enumerate the arithmetic progression in \([L,B]\) specified by
+
+\[
+ \boxed{
+ l\equiv \sigma qz\pmod{r_a},\qquad
+ l\equiv m(q')^{-1}\pmod q.
+ }\tag{40}
+\]
+
+Use generalized CRT; discard inconsistent systems.
+
+For each surviving \(l\), compute \(t=(m-q'l)/q\). Reject unless
+
+\[
+ t\equiv-\sigma q'z\pmod{r_a}.
+\]
+
+For exact reconstruction use
+
+\[
+ \boxed{y=p'l+pt.}\tag{41}
+\]
+
+Here the endpoint numerators can be recovered from the determinant equation, or simply maintained during Farey enumeration.
+
+Verify \(y\equiv\sigma z\pmod{r_a}\), \((y,m)=1\), and optionally the full unit-cube test after undoing the parity multiplier.
+
+### Step 4. Test the additional denominators
+
+For each surviving residual pair, try \(k=|uq+u'q'|\), using
+
+\[
+ \boxed{
+ \operatorname{dist}_m(ul-u't)<mR_k.
+ }\tag{42}
+\]
+
+Start with the particularly cheap tests
+
+\[
+ \begin{aligned}
+ |l-t|&<mR_{q+q'},\\
+ \operatorname{dist}_m(l+t)&<mR_{|q-q'|}.
+ \end{aligned}
+\]
+
+Then, if necessary, use the full table:
+
+```text
+covered = false
+for k = 1..K:
+    if dist_m(k*y) < m*R[k]:
+        covered = true
+        break
+if not covered:
+    return FAIL
+```
+
+If no residual survives, return PASS. This is a residual-lattice check, not a loop over the original digits. Its cost is data-dependent; I do not claim a worst-case \(O(\sqrt m)\) bound for this Farey version.
+
+### Prediction for \(b=9,000,008\)
+
+Use
+
+\[
+ m=9,000,007,\quad N=899995,\quad
+ a=r=277,\quad M=w=32491.
+\]
+
+* **\(v\ge2\):** rectangle \(J=1137\). At the last index \(S=18,\ H=72\), and
+  \[
+  1138\cdot144\,m>153458\,b.
+  \]
+  This branch definitely passes.
+
+* **\(v=1\):** odd parity, \(z=125\), since \(32491\equiv82\pmod{277}\) and \(82^{-1}\equiv125\pmod{277}\). Use the Farey test above with
+  \[
+  \boxed{Q=1900,\qquad K=2897,\qquad
+  R_k=\frac{mH_{277,k}}{153458b}.}
+  \]
+  The cap in the radius is nonbinding throughout this table.
+
+My prediction is **PASS**, including the \(v=1\) branch. I recommend \(Q=1900\) rather than the previously advertised 1137 to reduce the residual enumeration; the exhaustive final test (42) makes the decision independent of the Farey order.
+
+**Uncertainty:** the compatibility and Farey algorithms are mathematical sufficient tests. I have not executed the residual enumeration at \(277\cdot32491\), so the \(v=1\) PASS is a computational prediction, not a verified result. If it fails, the first surviving \((q,q',l,t,y)\) is an exact diagnostic: it identifies a curvature-one residue missed by every radius in the table.

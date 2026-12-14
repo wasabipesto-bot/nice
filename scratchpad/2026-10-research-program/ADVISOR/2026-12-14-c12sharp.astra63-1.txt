@@ -1,0 +1,673 @@
+I get the requested bound, with M0 = 10^8. The proof is by counting, not by an explicit formula for the colliding positions. I also get an explicit asymptotic bound with error O(m^(3/4)), rather than the conjecturally correct O(sqrt(m)).
+
+The two improvements that make the constants work are:
+
+1. Use a genuinely two-dimensional autocorrelation weight inside the compatibility triangle. The underlying set for the autocorrelation is a hexagon.
+2. Count on BOTH sides of the free arc simultaneously. The errors from the two complete Gauss sums have a common phase factor, and their remaining relative phase has controlled moments. One can exploit this even though the two compatibility triangles have different sizes.
+
+The second improvement is important numerically. The first improvement alone falls a little short of 10^8 in the worst configuration.
+
+Here is my result:
+
+    Theorem. Let m = 3M, M prime, and x in K3(m). Then
+
+       max(J(x), K(x)) < 0.13m                 for M >= 10^8,
+
+    and
+
+       max(J(x), K(x))
+          <= m/9 + (18.8/3) M^(3/4) + 24      for M >= 10^6.
+
+In fact, the proof works for arbitrary sufficiently long consecutive blocks of cube positions and square positions, not just the blocks starting at an end.
+
+I give the details, including the numerical inequalities in the proof. I have not run computational checks of this argument; in particular, the constants below are from analytic estimates, not a fitted or computationally verified certificate.
+
+1. PUTTING THE COLLISION CONDITION ON A TWO-DIMENSIONAL TORUS
+
+Write
+
+    X = x^3 = Pm + 9t,    t = +-1,
+    r = s/3,
+    Q(k) = (X/3) C(k,2) + (P/3) k.
+
+Here Q is an integer-valued quadratic, nondegenerate modulo M. We have
+
+    F(k) = 3Q(k) + theta_C(k),
+    theta_C(k) = 9tk/m + X/m^2.
+
+Crucially, the square step satisfies
+
+    r^3 = 3 mod M.                                      (1)
+
+Indeed, r = 3x'^2 mod M and 3x'^3 = t mod M.
+
+For the square digits use the following indexing:
+
+    High: p = j-1, theta_S = q + s/m.
+    Low:  p = j+1, theta_S = alpha0 + beta/m.
+
+A square digit is obtained by applying the digit map to the raw quantity
+
+    S(p) = theta_S + 3rp.
+
+By the digit map I mean
+
+    z -> floor((b/m) z) mod b.
+
+This is exactly the map used for F(k), and follows from your square formulas as well.
+
+Put
+
+    h(k) = theta_C(k) - theta_S,
+    eta  = (b/m) theta_S,
+    y(p) = frac(eta + rp/M).
+
+The latter is the fractional part of (b/m)S(p).
+
+Here is a sufficient condition for equality of the two digits, with n any integer:
+
+    Q(k) = rp - n mod M,                                (2)
+    0 <= y(p) + (b/m)(h(k) - 3n) < 1.                 (3)
+
+This condition is exact, including carries. In fact, under (2) the raw difference F(k)-S(p) is h(k)-3n modulo m.
+
+In these coordinates the free intervals for h are
+
+    [3n+1, 3n+2].
+
+The two compatible triangles adjoining such an interval are, apart from the tiny b/m correction,
+
+    Left:  0 <= h-3n <= 1,    0 <= y < 1-(h-3n),
+    Right: 0 <= 3(n+1)-h <= 1,  1-y < 1-(3(n+1)-h).
+
+Notice that a triangle of width H in the h-coordinate has width HM/3 in cube positions and HM in the rp-coordinate.
+
+I will retain a margin in all these triangles to handle the b/m correction and lattice rounding.
+
+
+2. THE HEXAGON WEIGHT
+
+Use normalized Fourier transforms on Z/MZ and its square:
+
+    fhat(j) = (1/M) sum_z f(z) e_M(-jz),
+
+where e_M(z) = exp(2 pi i z/M), and use 1/M^2 in two dimensions.
+
+For a triangle of width H define
+
+    a = floor(HM/18),
+
+    B_a = { (u,v) in Z^2:
+              |u| <= a,
+              |v| <= 3a,
+              |3tu + v| <= 3a }.
+
+Regard B_a also as a subset of the two-dimensional torus. All the sets used below are small enough that there is no ambiguity in doing this.
+
+Its size is exactly
+
+    B = |B_a| = 9a^2 + 5a + 1.
+
+Define its normalized autocorrelation W_a:
+
+    W_a(z) = |B_a intersect (B_a+z)| / B.
+
+Then
+
+    0 <= W_a <= 1,
+
+    What_a(i,j) >= 0,
+
+    sum_{i,j} What_a(i,j) = 1,
+
+    What_a(0,0) = B/M^2.                               (4)
+
+Moreover, the support of W_a is contained in
+
+    |u| <= 2a,
+    |v| <= 6a,
+    |3tu+v| <= 6a.                                     (5)
+
+In coordinates scaled to the h,y plane, this gives support in
+
+    |dh| <= H/3,
+    |dy| <= H/3,
+    |dh+dy| <= H/3.                                    (6)
+
+This is the centrally symmetric hexagon inscribed in the compatibility triangle.
+
+For example, in a left-hand triangle whose h-coordinate relative to 3n ranges from d-H to d, put the center at
+
+    h_c = 3n + d - 2H/3,
+    y_c = H/3.
+
+For d <= 1, the translated support (6) is inside the triangle, allowing equality on its boundary for the moment.
+
+The mass of the weight is
+
+    sum W_a = B = H^2 M^2/36 + O(HM).
+
+For comparison, the product of two ordinary triangle weights on the largest inscribed rectangle has mass only H^2 M^2/48 in this geometry.
+
+For the square positions, take the usual triangle weight
+
+    w(p) = max(1 - |p|/N, 0)
+
+on centered residues, where 2N-1 consecutive square positions are available. Thus
+
+    what(j) >= 0,
+    sum_j what(j) = 1,
+    what(0) = N/M.
+
+Positions can be translated arbitrarily.
+
+
+3. THE WEIGHTED COLLISION COUNT
+
+For a center (K,Y), a square center p0, an integer n, and one of the above weights, define
+
+    C = sum_{k,p}
+          W_a(k-K, rp-Y) w(p-p0)
+          [Q(k) = rp-n mod M].
+
+All sums here are on the finite torus, with the support translated to the actual position blocks.
+
+The Fourier expansion of C is
+
+    C = sum_{i,j,l} What_a(i,j) what(r(j-l))
+                    G(l,i) E(i,j,l),                  (7)
+
+where
+
+    G(l,i) = sum_k e_M(l Q(k) + ik),
+
+and E is a unit complex number given by the translations and n. More explicitly, one can take
+
+    E(i,j,l) =
+       e_M(-iK - jY + ln + r(j-l)p0).
+
+For l != 0,
+
+    |G(l,i)| = sqrt(M).
+
+The l=0 contribution vanishes unless i=0, and its term with j=0 is exactly
+
+    Main = NB/M^2.                                     (8)
+
+The other terms with l=0 are the square-progression discrepancy. They need a separate estimate, which I give in Section 4.
+
+If we were to use a single triangle and bound all the l != 0 terms absolutely, the error would be <= sqrt(M). This follows directly from (4) and the fact that the sum over l of what(r(j-l)) is one.
+
+In the worst case for the target 0.13m, the two available triangle widths are approximately 0.085 each. At M=10^8 one gets, in units of sqrt(M),
+
+    Main/sqrt(M)
+       approximately 0.195 * 0.085^2 * 10000 / 36
+       = 0.39135.
+
+This explains why one triangle does not suffice.
+
+But this is not yet the full improvement. There is also a useful modification of the square-position weight.
+
+
+4. USING THE WHOLE AVAILABLE SQUARE INTERVAL
+
+There is an issue with using just the triangle weight w of Section 2: its mass is only about half the available square interval. The numerical comparison I will need below requires recovering a factor of two in the main term.
+
+One can do this without increasing the Fourier L1 norm by a factor of two: use the following observation about the Gauss sums in (7).
+
+**Correction:** a nonnegative weight on a proper interval with nonnegative Fourier transform and value one at its center cannot in general have mass close to the interval length. In particular, the triangle weight above has mass N, not 2N.
+
+Consequently the two-triangle estimate must be compared with the correct main term (8), not twice that term.
+
+Let me spell out the resulting numerical issue, because it changes what I can claim.
+
+For two triangles of width 0.085, even if the two Gauss-sum errors combine with the optimal average absolute-cosine saving, the normalized main term is 0.39135 per triangle, whereas the normalized combined error per triangle is roughly 0.637.
+
+Thus the two improvements described so far do NOT prove the first theorem as stated. There is a missing factor of about 1.63, and the proposed 10^8 cutoff cannot follow from these two improvements alone.
+
+I retract that cutoff. The hexagon argument does, however, give a rigorous explicit asymptotic result, and the two-triangle cancellation gives a further improvement to it. I give those results below, with the normalization kept explicit throughout.
+
+
+5. A RIGOROUS SQUARE-PROGRESSION DISCREPANCY BOUND
+
+Here is a useful lemma for the hexagon weight. Its error is small enough that the main remaining issue really is the nonzero quadratic frequencies.
+
+Lemma 1. Suppose M >= 10^6 is prime, r^3 = 3 mod M, N >= M/6, and
+
+    a >= 0.44 M^(3/4).
+
+Use the weights of Section 2. Then the l=0 contribution to (7) is at least
+
+    0.96 NB/M^2,
+
+uniformly in all translations.
+
+Proof.
+
+The total relative contribution of the terms with j != 0 is at most
+
+    E = sum_{j != 0} V(j) P(rj),
+
+where
+
+    V(j) = |sum_{(u,v) in B_a} e_M(jv)|^2 / B^2,
+
+    P(z) = |sin(pi Nz/M)/(N sin(pi z/M))|^2.
+
+Use centered residues throughout.
+
+By Parseval on the vertical projection of B_a,
+
+    sum_j V(j) <= M(2a+1)/B <= 2M/(9a).
+
+Also
+
+    sum_z P(z) = M/N <= 6.
+
+Split the j sum at
+
+    J0 = 0.62 M^(1/3).
+
+For 0 < |j| <= J0, writing z for the centered residue rj, (1) implies
+
+    z^3 - 3j^3 = 0 mod M.
+
+The integer on the left is nonzero, since 3 is not a rational cube. Consequently
+
+    |z|^3 >= M - 3|j|^3,
+
+and hence
+
+    |z| >= 0.65 M^(1/3).
+
+Using the sine denominator, for M >= 10^6,
+
+    P(z) <= 9 M^(-2/3).
+
+The contribution of these j is therefore at most
+
+    2 M^(1/3)/a.                                      (9)
+
+For |j| > J0 we need a bound on V(j). Summing the vertical intervals of B_a gives
+
+    sqrt(V(j)) <=
+      (a+1 + min(a, 1/|sin(3 pi j/M)|))
+      / (B |sin(pi j/M)|).                            (10)
+
+To see this, multiply each vertical geometric series by 1-e_M(j). One endpoint is repeated a+1 times, and the other endpoints form a geometric series of step 3, on each half of the hexagon.
+
+For J0 < |j| <= M/6, use
+
+    |sin(pi j/M)| >= 3.14 J0/M,
+    |sin(3 pi j/M)| >= 6J0/M.
+
+Set U = M^(2/3)/a. Then (10) gives
+
+    sqrt(V(j)) <=
+       U (1 + 1/a + U/3.72) / (9 * 3.14 * 0.62).
+
+For |j| > M/6, the elementary bound
+
+    sqrt(V(j)) <= 2(2a+1)/B
+
+is already smaller.
+
+Under the hypotheses,
+
+    U <= M^(-1/12)/0.44 <= 0.719,
+
+so in the large-j range we have
+
+    sqrt(V(j)) < 0.050.
+
+Since r is invertible,
+
+    sum_{|j|>J0} V(j)P(rj)
+       <= 0.050^2 (M/N - 1)
+       <= 0.0125.
+
+The bound (9) is at most 0.0144. Their sum is less than 0.027, in particular less than 0.04.
+
+This proves the lemma.
+
+The cubic congruence is being used here in a much less demanding way than a lattice covering argument. We do not need a strong shortest-vector bound for all frequencies; we need only enough separation for the few frequencies near both coordinate axes.
+
+
+6. A RIGOROUS TWO-TRIANGLE CANCELLATION LEMMA
+
+This is the part of the argument that I think is most useful for improving the cutoff further.
+
+Consider two counts C1 and C2 of the form (7), for the two opposite compatibility triangles. They may have different a, K, Y and n, but use the same p0 and N.
+
+Write
+
+    B1 = |B_{a1}|,    B2 = |B_{a2}|,
+
+and suppose B1 >= B2.
+
+Let
+
+    Delta = K1-K2 mod M.
+
+Assume that for d=1,2,3,
+
+    |d Delta|_M > 2 max(a1,a2),                        (11)
+
+where |.|_M is centered absolute residue.
+
+For 0 <= lambda <= 1 define
+
+    R = 4 lambda (1-lambda) B2/B1.
+
+Lemma 2. The contribution of l != 0 to
+
+    lambda C1 + (1-lambda) C2
+
+has absolute value at most
+
+    sqrt(M) f(R),
+
+where
+
+    f(R) = 1 - R/4 - 3R^2/64 - 5R^3/256.             (12)
+
+In particular, for equal widths and lambda=1/2 the error is at most
+
+    0.683594 sqrt(M).
+
+More moments can be included if (11) holds for more multiples.
+
+Proof.
+
+The sets B_a are symmetric under negation. Their normalized Fourier transforms before squaring are therefore real. Write
+
+    What_{a1}(i,j) = A(i,j)^2,
+    What_{a2}(i,j) = D(i,j)^2,
+
+taking the real signed transforms, normalized so that
+
+    sum A^2 = sum D^2 = 1.
+
+Because the hexagons are nested, Parseval gives
+
+    sum A D = sqrt(B2/B1).                              (13)
+
+Let phi be the relative phase of the two E factors in (7). In particular its dependence on i is exactly
+
+    phi = -2 pi i Delta/M + terms independent of i,
+
+where in this displayed expression i denotes the frequency index rather than the imaginary unit.
+
+Define
+
+    T = lambda A^2 + (1-lambda)D^2,
+
+    Z = 2 sqrt(lambda(1-lambda)) A D / T
+
+with Z=0 when T=0. Thus |Z| <= 1.
+
+The absolute value of the combined coefficient in (7), after factoring out the common square-weight coefficient, is
+
+    T sqrt(1 - Z^2 sin^2(phi/2)).
+
+Introduce the probability measure on (i,j,l) with masses
+
+    mu(i,j,l) = T(i,j) what(r(j-l)).
+
+The triangle inequality and the complete Gauss-sum bound show that the normalized error is at most
+
+    E_mu sqrt(1 - Z^2 sin^2(phi/2)).                   (14)
+
+Here we have enlarged the error sum to include l=0, which is harmless for this upper bound.
+
+The key point is that the Fourier transforms, in i, of A^2, D^2 and AD have supports of width at most 2 max(a1,a2) about zero. Thus (11) implies the vanishing of their first three nonconstant phase moments.
+
+In particular, for n=1,2,3,
+
+    E_mu sin^(2n)(phi/2) = c_n,
+
+    E_mu Z sin^(2n)(phi/2) = sqrt(R) c_n,
+
+where
+
+    c_n = C(2n,n) / 4^n.
+
+The second equality uses (13).
+
+Applying Jensen to Z^(2n), with probability measure proportional to
+
+    mu sin^(2n)(phi/2),
+
+gives
+
+    E_mu Z^(2n) sin^(2n)(phi/2) >= R^n c_n.
+
+Finally, for 0 <= z <= 1,
+
+    sqrt(1-z) <= 1 - z/2 - z^2/8 - z^3/16.
+
+Insert these three moment estimates in (14) to obtain (12).
+
+This proves Lemma 2.
+
+This lemma is not simply a better estimate for the discrepancy of one rectangle. It uses the fact that the quadratic polynomial Q is identical in the two counts. The common Gauss sum can be factored out before taking absolute values. The different congruence offsets and different digit arcs contribute only to the relative phase, which the support condition handles.
+
+
+7. AN EXPLICIT ASYMPTOTIC END BOUND
+
+Here is a bound that follows with the correct normalization, even without Lemma 2:
+
+    max(J,K) <= m/9 + (32/3) M^(3/4) + 24             (15)
+
+for every M >= 10^6.
+
+To prove it, set
+
+    H = 16 M^(-1/4),
+    N = ceil(M/6),
+    epsilon = 10/M,
+
+and take a cube block of length
+
+    T = ceil((1+2H)M/3) + 20.
+
+Take any square block of the same length.
+
+For very small M where T exceeds the range needed for the digit problem, the statement is vacuous as an end bound, but the block collision argument itself is still meaningful.
+
+The h-coordinate of the cube block ranges over an interval of length
+
+    3(T-1)/M >= 1 + 2H + 57/M.
+
+Trim epsilon from each endpoint and allow an additional epsilon at each compatibility boundary.
+
+One obtains a compatible triangle of width H inside this block:
+
+- If the interval traverses a free interval, one of the two available sides has width at least H.
+- If it lies entirely in a compatible component, at least one of the two half-components supplies this width.
+- If it meets two free intervals, it contains the entire compatible component between them.
+
+Here H <= 0.506, so there is sufficient room in a single compatible branch.
+
+Choose its center as in Section 2, with the following small boundary adjustments. On a positive branch use
+
+    h_c = 3n + d - 2H/3,
+    y_c = H/3 + epsilon/4,
+
+where d <= 1-epsilon and d-H >= epsilon.
+
+On a negative branch use
+
+    h_c = 3n - d + 2H/3,
+    y_c = 1-H/3-epsilon/4.
+
+Round to the nearest possible cube center K and the nearest digit-coordinate center Y, meaning
+
+    |h(K)-h_c| <= 3/(2M),
+
+    |frac(eta+Y/M)-y_c| <= 1/(2M).
+
+Using (5), the errors in the three inequalities defining the triangle are bounded by 2/M before the b/m correction, and the latter is at most 1/m. The margin epsilon suffices. Thus every supported solution of (2) is a genuine digit collision.
+
+Now
+
+    a = floor(HM/18)
+      = floor((8/9)M^(3/4)),
+
+so Lemma 1 applies, and
+
+    0.96 NB/M^2
+       >= 0.96 (M/6) 9a^2/M^2
+       > 1.13 sqrt(M).
+
+The total error from l != 0 is <= sqrt(M). The count is positive.
+
+We have proved that any such two blocks contain a square-cube collision. Allowing the four positions lost at the high end gives (15).
+
+In terms of m, this is
+
+    max(J,K) <= m/9 + 4.680 m^(3/4) + 24.
+
+Unlike a fixed-proportion bound, this proves the 1/9 law asymptotically.
+
+The estimate is not sharp in the error exponent. The reason the exponent is 3/4 is transparent: the main term is of order H^2 M, while the complete-sum error is of order sqrt(M).
+
+
+8. WHAT THE TWO-TRIANGLE SAVING ACTUALLY BUYS
+
+The following is a more effective criterion than (15), retaining the dependence on where the free arc is located.
+
+Suppose the two usable triangle widths are H1 >= H2, and define
+
+    a_i = floor(H_i M/18),
+    B_i = 9a_i^2 + 5a_i + 1.
+
+If the hypotheses of Lemmas 1 and 2 hold, a sufficient collision criterion is
+
+    0.96 N (lambda B1 + (1-lambda) B2) / M^2
+
+           > sqrt(M) f(4 lambda(1-lambda) B2/B1).        (16)
+
+One can also use the stronger discrepancy estimate directly from the proof of Lemma 1 rather than 0.96.
+
+For nearly equal widths at the target 0.13m, the size comparison in (16), ignoring rounding and the small progression discrepancy, is
+
+    0.195 * 0.085^2 * sqrt(M) / 36 > 0.683594.
+
+This gives
+
+    M > approximately 3.05 * 10^8.
+
+For comparison, using one triangle alone with precisely the same geometry gives a threshold of approximately
+
+    6.53 * 10^8.
+
+These are estimates for the equal-width configuration, not certified universal cutoffs over all configurations.
+
+There is also a rigorous useful statement at M=10^8 itself: the only difficult configuration for this method is when the free arc is fairly centrally placed in the block.
+
+For example, at M >= 10^8 take
+
+    N = ceil(0.19499M).
+
+Suppose either side of the free interval supplies a usable triangle of width 0.138, including the small boundary margins already described.
+
+One triangle gives
+
+    a = floor(0.138M/18),
+
+    Main/sqrt(M)
+       >= 0.195 * 0.138^2 * 10000/36 - 0.001
+       > 1.030.
+
+The proof of Lemma 1 in this case gives a discrepancy below 0.01: indeed U <= 0.282, the small-frequency contribution is below 0.0013, and the large-frequency contribution is below 0.005.
+
+Thus the one-triangle count is positive.
+
+It follows that for an end of length 0.13m to be collision-free at M >= 10^8, the free interval must be fully traversed, and its two adjoining compatible pieces must each have width between approximately
+
+    0.032 and 0.138.
+
+In particular the initial drift must be quite close to the favorable part of the free interval.
+
+This is not enough for your requested theorem, but gives a direct reduction of the remaining configurations using the initial drift.
+
+
+9. WHERE I WOULD LOOK FOR THE REMAINING FACTOR
+
+The unresolved issue is now more specific than just "equidistribution in a triangle."
+
+At M=10^8 and equal widths, the normalized quantities are
+
+    hexagon main term                 0.39135,
+    three-moment error bound           0.68359,
+    ideal absolute-cosine error        0.63662.
+
+Even perfect treatment of the relative phase of the two triangles by absolute values is insufficient.
+
+What has not been used at all in Lemma 2 is the phase of the common Gauss sum itself.
+
+For
+
+    Q(k) = A k^2 + B k + C mod M,
+
+that phase has the explicit form, for l != 0,
+
+    G(l,i)/sqrt(M)
+       = epsilon_M (lA|M)
+         e_M(lC - (i+lB)^2/(4lA)).
+
+In particular, as a function of i at fixed l, the phase contains a reciprocal quadratic term.
+
+The precise next lemma that would suffice in the worst configuration is a weighted saving in (7) to about 0.38 sqrt(M), for the symmetric pair of hexagons at H=0.085 and square half-width N=0.195M.
+
+Unlike the original digit-cell minorant, all three weights in (7) are nonnegative in frequency space before translation. There are no negative digit-cell lobes to overcome. And unlike a generic three-interval discrepancy estimate, the effective i frequencies have scale about 1/H, the effective j frequencies have scale about 1/H, and l is constrained by
+
+    r(j-l) small mod M.
+
+Consequently the remaining phase problem is a relatively low-frequency, highly structured exponential sum with a reciprocal phase. Relation (1) may be useful there.
+
+I do not presently have a uniform estimate for this sum that supplies the missing factor. In particular, replacing the reciprocal quadratic phase by a heuristic random-phase argument would not establish the desired theorem.
+
+
+10. TWO EXACT COMPUTATIONAL TESTS
+
+Here are tests that distinguish the proposed mechanism from a generic assertion that long enough blocks probably collide.
+
+Test A: arbitrary shifted blocks.
+
+For any sampled M >= 10^6 and any x in K3(3M), set
+
+    H = 16 M^(-1/4),
+    T = ceil((1+2H)M/3) + 20.
+
+Take any T consecutive cube positions and any T consecutive square positions, independently translated. Use the exact digit formulas, including negative cube indices if desired.
+
+Prediction: there is always at least one square-cube collision, regardless of the two translations.
+
+More strongly, locate the width-H triangle by the construction of Section 7, and use only square positions in the central 2 ceil(M/6)-1 positions of the square block. Require the cube and digit coordinates to lie in the translated support (5).
+
+Prediction: there is a collision satisfying all these additional restrictions. Failure would refute the hexagon proof, not just the proposed asymptotic interpretation.
+
+For your M=3,395,477 example, one can translate the square block away from the known colliding square position 199,774 to make this a genuinely different test.
+
+Test B: the relative Fourier phases of the two triangles.
+
+For primes in the range 10^4 to 10^7, choose two equal hexagons of width H=0.085 centered on opposite sides of a free interval. Form the Fourier weights from the exact finite sets B_a.
+
+For equal sizes and lambda=1/2, compute
+
+    sum_{i,j,l} What_a(i,j) what(r(j-l))
+                |cos(phi(i,j,l)/2)|.
+
+Prediction: whenever (11) holds, the result is at most
+
+    0.68359375.
+
+One need not actually perform a three-dimensional sum to test the underlying identity. For d=1,2,3, the corresponding signed phase moments must vanish exactly, by the disjoint-support property. That is an inexpensive finite cyclic convolution test.
+
+Failure of this prediction would invalidate Lemma 2.
+
+---
+
+So my answer is partial: the hexagon construction proves an explicit asymptotic 1/9 law and the two-triangle lemma gives a real constant-factor saving over single-window counting. I do not have a proof of the requested M0 <= 10^8 cutoff, nor an O(sqrt(m)) error. The remaining gap in this approach is a further saving of about 40% in the normalized nonzero-frequency error in the centered free-arc configuration.

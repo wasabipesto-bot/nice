@@ -1,0 +1,39 @@
+file E8.out: 4392 digit-ends, 359 bases, m from 9992 to 15768728
+largest ends:
+  K m=9992 M=1249 x=9990 t=-1 E/m=0.12570 kind=CC new=-1253 old=-1251 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=10552 M=1319 x=10550 t=-1 E/m=0.12566 kind=CC new=-1323 old=-1321 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=10984 M=1373 x=10982 t=-1 E/m=0.12564 kind=CC new=-1377 old=-1375 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=11512 M=1439 x=11510 t=-1 E/m=0.12561 kind=CC new=-1443 old=-1441 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=12088 M=1511 x=12086 t=-1 E/m=0.12558 kind=CC new=-1515 old=-1513 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=12632 M=1579 x=12630 t=-1 E/m=0.12555 kind=CC new=-1583 old=-1581 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=13256 M=1657 x=13254 t=-1 E/m=0.12553 kind=CC new=-1661 old=-1659 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=13864 M=1733 x=13862 t=-1 E/m=0.12550 kind=CC new=-1737 old=-1735 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=14488 M=1811 x=14486 t=-1 E/m=0.12548 kind=CC new=-1815 old=-1813 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=15208 M=1901 x=15206 t=-1 E/m=0.12546 kind=CC new=-1905 old=-1903 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=15896 M=1987 x=15894 t=-1 E/m=0.12544 kind=CC new=-1991 old=-1989 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=16648 M=2081 x=16646 t=-1 E/m=0.12542 kind=CC new=-2085 old=-2083 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+max end/m by range of m (and share of bases whose max >= 0.09):
+  m in [1e+04,3e+04): 23 bases, max 0.12566, median-of-max 0.12540, share>=0.09 1.00
+  m in [3e+04,1e+05): 26 bases, max 0.12523, median-of-max 0.12513, share>=0.09 1.00
+  m in [1e+05,3e+05): 24 bases, max 0.12507, median-of-max 0.12504, share>=0.09 1.00
+  m in [3e+05,1e+06): 26 bases, max 0.12502, median-of-max 0.12501, share>=0.09 1.00
+  m in [1e+06,3e+06): 40 bases, max 0.12501, median-of-max 0.12500, share>=0.09 1.00
+  m in [3e+06,1e+07): 125 bases, max 0.12500, median-of-max 0.12500, share>=0.09 1.00
+  m in [1e+07,2e+07): 94 bases, max 0.12500, median-of-max 0.12500, share>=0.09 1.00
+ends >= 0.05m: 1055; kinds {'CS': 107, 'CC': 946, 'SC': 2}; sides {'K': 540, 'J': 515}
+ends >= 0.09m: 786; kinds {'CC': 779, 'CS': 6, 'SC': 1}; sides {'J': 392, 'K': 394}
+  all long: n=1055 (no compatible cube: 947); entQ/m in [0.0000,0.1218] median 0.0683; (E-entQ)/sqrt(m): min 0.00 median 0.28 max 176.74; nQ min 0 median 0 max 18
+  long, m>=1e6: n=771 (no compatible cube: 693); entQ/m in [0.0000,0.1218] median 0.0683; (E-entQ)/sqrt(m): min 0.00 median 0.31 max 176.74; nQ min 0 median 0 max 18
+  square-cube collisions: partner position / E: min 0.000 median 0.484 max 1.000
+  cube-cube collisions: |pos difference| min 1 median 2 max 2
+per-digit max(J,K)/m, by residue of M (mean of base maxima; share of bases with max >= 0.09):
+  M mod 3: 1: n=161 mean 0.1250 >=.09 161; 2: n=148 mean 0.1250 >=.09 148
+  M mod 4: 1: n=155 mean 0.1250 >=.09 155; 3: n=154 mean 0.1250 >=.09 154
+  M mod 8: 1: n=76 mean 0.1250 >=.09 76; 3: n=63 mean 0.1250 >=.09 63; 5: n=79 mean 0.1250 >=.09 79; 7: n=91 mean 0.1250 >=.09 91
+  M mod 9: 1: n=60 mean 0.1250 >=.09 60; 2: n=47 mean 0.1250 >=.09 47; 4: n=51 mean 0.1250 >=.09 51; 5: n=51 mean 0.1250 >=.09 51; 7: n=50 mean 0.1250 >=.09 50; 8: n=50 mean 0.1250 >=.09 50
+  M mod 12: 1: n=79 mean 0.1250 >=.09 79; 5: n=76 mean 0.1250 >=.09 76; 7: n=82 mean 0.1250 >=.09 82; 11: n=72 mean 0.1250 >=.09 72
+  M mod 5: 1: n=92 mean 0.1250 >=.09 92; 2: n=71 mean 0.1250 >=.09 71; 3: n=70 mean 0.1250 >=.09 70; 4: n=76 mean 0.1250 >=.09 76
+  M mod 7: 1: n=60 mean 0.1250 >=.09 60; 2: n=44 mean 0.1250 >=.09 44; 3: n=52 mean 0.1250 >=.09 52; 4: n=55 mean 0.1250 >=.09 55; 5: n=55 mean 0.1250 >=.09 55; 6: n=43 mean 0.1250 >=.09 43
+by side: J: n=1918 max 0.1250 share>=.09 0.176; K: n=1918 max 0.1251 share>=.09 0.178
+by t: -3: n=656 max 0.0846 share>=.09 0.000; -1: n=1262 max 0.1251 share>=.09 0.517; 1: n=1262 max 0.1230 share>=.09 0.021; 3: n=656 max 0.0821 share>=.09 0.000
+digits per base: {12: 67, 4: 180, 6: 112}

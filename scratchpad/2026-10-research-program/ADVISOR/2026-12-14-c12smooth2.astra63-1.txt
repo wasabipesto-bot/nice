@@ -1,0 +1,843 @@
+I get two improvements. The first is quite inexpensive and is the one I would implement first. The second gives an asymptotic theorem, including a mechanism for some of (A), but its explicit constants are much too large for your experimental range.
+
+The main ideas are:
+
+1. **Replace the Dirichlet rectangle by a variable-width approximation region, and allow a primitive approximant to be replaced by a determinant-one neighbor.** The first change helps (B); the second helps (C). Both use your existing Lemma 1A, unchanged.
+2. **Compare the cube sequence with a reference distribution of its phase, in three coordinates adapted to the square address.** There is a useful dichotomy: either there is a square–cube collision, or \(X/m\) has a very good approximation with an absolutely bounded denominator. The latter alternative is quite different from the ordinary Dirichlet approximation in Theorem 2: it allows the use of a divisor \(a\) of order \(m/P\), even when that divisor is enormously larger than \(\sqrt m\).
+
+Here are some specific predictions, derived below. These are mathematical predictions, **not results of running an implementation**.
+
+| \(m\) | Prediction |
+|---|---|
+| \(101\cdot65537=6,619,237\) | The existing unit-class cover fails. The variable-width check below passes with horizontal intercept \(3276\). |
+| \(1024\cdot40961=41,944,064\) | The existing unit-class cover fails by (C). The determinant-one neighbor check passes with \(J=4096\), and the other relevant class passes too. |
+| \((2^{127}-1)^2\) | No divisor in your reflection window. The square–cube theorem below certifies the entire base, without using Lemma 1A. |
+
+The second result also gives a density-one theorem with an explicit, albeit very large, threshold. I do **not** have a proof of the much sharper conjecture suggested by your data about the only possible exceptional shapes.
+
+## 1. A stronger approximation cover
+
+Fix a class and a parity as in Theorem 2. Write \(\alpha=\alpha_\pi\), and for each admissible pair \((a,j)\) define its safe radius
+
+\[
+ R_{a,j}=\frac{m}{b}
+ \min\left(\frac1{4D},\frac{H_Su_a}{2Dr}\right),
+ \qquad
+ S=\left\lfloor\frac{N-aj}{M}\right\rfloor.
+\]
+
+Here and below, admissibility includes \(S\ge3,\ r>1,\ (j,M)=1\). Where the cube refinement is unavailable, take \(u_a=1\).
+
+Put
+
+\[
+ R_j=\max_a R_{a,j},
+\]
+
+with an empty maximum equal to zero.
+
+The important interpretation is
+
+\[
+ \boxed{\quad \|j\alpha\|<R_j\quad\Longrightarrow\quad
+ \text{the required collision.}\quad} \tag{10}
+\]
+
+The strict inequality makes endpoint conventions particularly easy. All radii are rational, and all the tests below can be made by cross multiplication.
+
+Your current check asks for a rectangle lying under the graph of \(R_j\). There are two useful ways to relax that requirement.
+
+### 1.1 The diamond check
+
+**Proposition 3.** Suppose there are positive rationals \(A,B\) such that
+
+\[
+ AB>2
+\]
+
+and, for every positive integer \(j<A\),
+
+\[
+ \boxed{\qquad R_j\ge B(1-j/A).\qquad} \tag{11}
+\]
+
+Then the class is certified.
+
+**Proof.** Consider the determinant-one lattice
+
+\[
+ \mathcal L_\alpha=\{(j,j\alpha-p):j,p\in\mathbb Z\}.
+\]
+
+The diamond
+
+\[
+ \frac{|u|}{A}+\frac{|v|}{B}<1
+\]
+
+has area \(2AB>4\). Minkowski's convex body theorem gives a nonzero lattice point strictly inside it.
+
+Assume \(B\le1\), as we may in the application. This rules out \(j=0\). Changing signs if necessary, we obtain a positive \(j<A\) with
+
+\[
+ |j\alpha-p|<B(1-j/A)\le R_j.
+\]
+
+Apply (10). \(\square\)
+
+The motivation is the approximately quadratic dependence
+
+\[
+ R_j\asymp \left(1-\frac{aj}{N}\right)^2
+\]
+
+in the curvature-limited regime. The rectangle is a rather inefficient shape under this graph. A straight sloping side is already better, without changing anything about the curvature proof.
+
+There is no need to search a two-parameter space of diamonds. For a chosen integer \(A\) compute
+
+\[
+ B_{\max}(A)=\min_{1\le j<A}\frac{A R_j}{A-j}.
+\]
+
+The test is simply
+
+\[
+ \boxed{\quad A B_{\max}(A)>2.\quad} \tag{12}
+\]
+
+A small list of candidate \(A\)'s suffices for a first implementation. Evaluate the prefix radii only once.
+
+There is also a useful subclass version: if you partition the curvature numerators for one divisor \(a_0\) into \(v<V\) and \(v\ge V\), the latter subclass can use \(u_{a_0}=V\) in this same check. The former can use its exact numerator (or a lower bound for the remaining possible numerators). The diamond check is especially relevant to the former, because it attacks the loss in \(S\) rather than assuming a better curvature.
+
+I would not assume that the low-curvature congruence at \(a_0\) makes the curvature at a coprime divisor \(a_1\) better. In general CRT allows both curvatures to be simultaneously bad.
+
+#### Exact example: \(m=101\cdot65537\)
+
+Here
+
+\[
+ N=661918,\quad a=101,\quad M=65537,\quad r=101.
+\]
+
+Since cubing is bijective modulo 101, \(u_a=1\).
+
+Take
+
+\[
+ A=3276,\qquad
+ B=\frac{14m}{20402b}.
+\]
+
+Notice that \(20402=2\cdot101^2\), and
+
+\[
+ AB=\frac{45864m}{20402b}>2.
+\]
+
+All \(j<A\) are prime to \(M\). Throughout the relevant range the curvature term is binding. The following is the complete reduced-integer calculation for (11):
+
+| Range of \(j\) | \(S\) | \(H_S\) | Required inequality |
+|---:|---:|---:|---|
+| \(1\)–\(64\) | 10 | 20 | \(14(1-j/3276)\le20\) |
+| \(65\)–\(713\) | 9 | 16 | same, with 16 |
+| \(714\)–\(1362\) | 8 | 12 | same, with 12 |
+| \(1363\)–\(2011\) | 7 | 9 | same, with 9 |
+| \(2012\)–\(2660\) | 6 | 6 | same, with 6 |
+| \(2661\)–\(3275\) | 5 | 4 | same, with 4 |
+
+Each inequality holds already at the left endpoint of its range.
+
+For the old rectangular check, one needs \((J+1)H_S>20402b/m\), at \(j=J\). The largest possible left side over the admissible steps of \(S\) is less than \(20402\). The other nontrivial proper divisor, \(65537\), cannot provide a rectangular cover at this window length.
+
+Thus this is a genuine new certificate, including for the digits with worst curvature \(1/101\).
+
+This isn't yet a proof for your \(277\cdot32491\) example. I would not predict that the simple diamond alone passes that example.
+
+### 1.2 A determinant-one neighbor can serve a blocked denominator
+
+This is the more interesting relaxation concerning coprimality.
+
+The key observation is that we do not need the particular Dirichlet denominator to be usable. If its reduced numerator is known to exist, a neighboring fraction supplies another denominator with useful coprimality properties.
+
+**Lemma 4 (one-sided neighbor).** Suppose \(j\ge2\), \((p,j)=1\), and
+
+\[
+ |j\alpha-p|\le \frac1j.
+\]
+
+Then there is an integer \(1\le i<j\), with \((i,j)=1\), such that
+
+\[
+ \boxed{\qquad \|i\alpha\|\le\frac1j.\qquad} \tag{13}
+\]
+
+**Proof.** Write \(e=j\alpha-p\). Choose the sign \(\sigma\in\{-1,1\}\) opposite to the sign of \(e\), with either choice if \(e=0\). Solve
+
+\[
+ ip\equiv \sigma\pmod j,\qquad 1\le i<j.
+\]
+
+This is possible because \((p,j)=1\), and necessarily \((i,j)=1\). For some integer \(p'\),
+
+\[
+ i\alpha-p'=\frac{\sigma+ie}{j}.
+\]
+
+Since \(i|e|<1\) and the signs oppose, the absolute value of the numerator is at most 1. \(\square\)
+
+The significant point is the coprimality with **the blocked denominator**, not with \(m\).
+
+In particular, whenever \(j\) is even the replacement \(i\) is odd. Whenever \(p_0\mid j\) for a prime \(p_0\mid m\), the replacement is prime to \(p_0\).
+
+Here is a uniform criterion that uses this.
+
+**Proposition 5 (neighbor cover).** Fix \(J\ge1\). For every \(1\le j\le J\), require at least one of:
+
+* **Direct:**
+  \[
+  R_j>\frac1{J+1}.
+  \]
+* **Neighbor:** \(j\ge2\) and
+  \[
+  \boxed{\quad
+  R_i>\frac1j\quad
+  \text{for every }1\le i<j\text{ with }(i,j)=1.
+  \quad} \tag{14}
+  \]
+
+Then the class is certified.
+
+**Proof.** Take a Dirichlet approximant \((j,p)\) with \(j\le J\) and error at most \(1/(J+1)\). Reduce it to a primitive approximant if necessary. Reduction decreases the error and the denominator, so the stated Dirichlet bound is preserved.
+
+If the direct test passes at its reduced denominator, use (10). Otherwise apply Lemma 4 and (14). Again use (10). \(\square\)
+
+In implementing (14), I would use a slightly stronger condition, precisely to avoid a quadratic loop over \(i,j\). Put
+
+\[
+ c_i=\gcd(i,m).
+\]
+
+Maintain prefix minima
+
+\[
+ T_c(j)=
+ \min_{\substack{1\le i<j\\c_i=c}}R_i,
+ \qquad c\mid m,
+\]
+
+with an empty minimum \(+\infty\). For the neighbor test at \(j\), check
+
+\[
+ \boxed{\quad
+ \min_{\substack{c\mid m\\(c,j)=1}}T_c(j)>\frac1j.
+ \quad} \tag{15}
+\]
+
+Every \(i\) required in (14) is included in (15). The converse need not hold, because we have forgotten the primes of \(i\) outside \(m\); that only makes the test conservative.
+
+The cost after computing \(R_j\) is \(O(\tau(m)J)\) with a straightforward implementation. The radii themselves cost \(O(\tau(m)J)\) per fixed class and parity, apart from the existing cube-residue preprocessing.
+
+For an initial implementation one can even use only the parity version of (15): maintain the prefix minimum of the radii at odd indices and use it to rescue even \(j\).
+
+#### Exact example: \(m=1024\cdot40961\)
+
+Here
+
+\[
+ m=41,944,064,\quad
+ N=4,194,401.
+\]
+
+Use the even parity and \(J=4096\). Two divisors suffice.
+
+**Divisor \(a_1=1024\).** We have
+
+\[
+ D_1=1024,\quad M_1=40961,\quad r_1=1024.
+\]
+
+At \(j=2048\),
+
+\[
+ S=\left\lfloor
+ \frac{4194401-1024\cdot2048}{40961}
+ \right\rfloor=51,
+ \qquad H_S=625.
+\]
+
+Consequently, even with \(u=1\),
+
+\[
+ R_j\ge\frac{m}{4096b}>\frac1{4097}
+ \qquad(1\le j\le2048).
+\]
+
+**Divisor \(a_2=512\).** We have
+
+\[
+ D_2=512,\quad M_2=81922,\quad r_2=256.
+\]
+
+It is admissible for every odd \(j\le4096\). Even at \(j=4096\), evaluating the window bound gives \(S=25\), \(H_S=144\). Thus for all those odd \(j\),
+
+\[
+ R_j\ge\frac{m}{2048b}>\frac1{2049}.
+\]
+
+Now consider a Dirichlet denominator \(j\le4096\).
+
+* For \(j\le2048\), use \(a_1\).
+* For \(j>2048\) odd, use \(a_2\).
+* For \(j>2048\) even, use Lemma 4. It supplies an odd \(i<j\) with
+  \[
+  \|i\alpha\|\le1/j\le1/2049<R_i.
+  \]
+  Use \(a_2\) at \(i\).
+
+This proves the unit-class certificate.
+
+The old cover fails: at \(j=2\) an admissible divisor must absorb the full \(2^{10}\), so any viable rectangular \(J\) must be at least \(4096\). But at \(j=4096\) none of the divisors absorbing \(2^{10}\) can supply the required window.
+
+In addition, the only other relevant class is \(v_2(x)=1\), with \(g=4,d=8\). For it simply take \(a=128\), \(M=40961\), \(D=1024\), and \(J=4096\) in your original theorem. There is ample curvature margin.
+
+So I predict a **new entire-base closure** at this example, not just a new unit-class pass.
+
+### 1.3 Combining the two changes
+
+The diamond and the neighbor criterion are compatible.
+
+For a diamond with \(AB>2\), put
+
+\[
+ F_j=B(1-j/A).
+\]
+
+For every integer \(1\le j<A\), require either
+
+\[
+ R_j\ge F_j
+\]
+
+or
+
+\[
+ j\ge2,\qquad jF_j\le1,\qquad
+ \min_{\substack{c\mid m\\(c,j)=1}}T_c(j)>\frac1j.
+\]
+
+The proof is identical: reduce the Minkowski point to a primitive lattice point, then, if needed, use Lemma 4. Reduction stays inside the diamond.
+
+In fact, the condition \(jF_j\le1\) is automatic if \(AB\le4\), since
+
+\[
+ jB(1-j/A)\le AB/4.
+\]
+
+This gives one check incorporating both improvements.
+
+### 1.4 Why simply accepting a noncoprime \(j\) is difficult
+
+There is an exact identity worth recording here. It explains why I prefer changing the approximant rather than trying to rescue its original displacement.
+
+Start with \(t=aj\) and let \(e=(j,M)\). Write \(j=ej_1\). Then
+
+\[
+ E=De,\qquad \Lambda=M/e,\qquad B=j_1Y.
+\]
+
+In particular
+
+\[
+ \epsilon\equiv j_1\alpha_{ae}\pmod1,
+ \qquad
+ \rho=\frac{bDe}{m}\|j_1\alpha_{ae}\|,
+\]
+
+and
+
+\[
+ \gamma=\left\|\frac{YM}{ae^2}\right\|.
+\]
+
+For a more direct connection with the original approximation, put
+
+\[
+ j\alpha_a=p+\delta.
+\]
+
+Modulo 1, the exact relation is
+
+\[
+ \boxed{\quad
+ \epsilon\equiv
+ \frac{p+\delta}{e}+
+ \frac{j_1Ya(e-1)}2
+ \pmod1.
+ \quad} \tag{16}
+\]
+
+The last term is either an integer or a half-integer. Thus in the integer case a primitive approximant cannot usually be divided by \(e\): its nearest numerator is prime to \(e\). In the half-integer case there is an additional parity possibility, notably when \(e=2\).
+
+Equation (16) also gives an optional refinement to the implementation: keep track of the parity of the primitive numerator as well as the denominator. But the determinant-one neighbor construction already addresses a substantial part of the underlying obstruction without that bookkeeping.
+
+---
+
+## 2. A square–cube theorem with a bounded-denominator alternative
+
+This is a separate, more theoretical result. It is intended to address your question about the existence of a mechanism when there is no usable reflection divisor.
+
+I will use very loose constants in order to give a checkable proof. The crucial feature of the constants is that they are **absolute**. No factor such as \(m^{1/3}\) or \(\log m\) occurs in the denominator bound.
+
+### 2.1 Statement
+
+Write \(P=P(m)\) for the largest prime factor.
+
+I get the following sufficient conditions.
+
+**Theorem 6.** Assume the setting in the question.
+
+1. If the least prime factor of \(m\) exceeds \(2^{65}\), the unit class has a square–cube collision in any two square and cube blocks of length \(N=h-6\).
+2. Suppose
+   \[
+   P>2^{116},\qquad \frac mP\ge31.
+   \]
+   For any relevant class with
+   \[
+   m\ne dP^2,
+   \]
+   there is a collision in every such pair of blocks, either square–cube or cube–cube.
+
+In particular, allowing an unnecessarily generous list of exceptions, **every base with \(m\ge2^{116}\) is certified unless at least one of the following holds**:
+
+* every prime factor of \(m\) is at most \(2^{116}\);
+* \(m=GP\), \(1\le G\le30\);
+* \(m=cP^2\), \(1\le c\le27\).
+
+The last list can be shortened using the possible values of \(d\); also \(m=P^2\) itself is certified by part 1.
+
+This is a density-one theorem. The set of integers supported on a fixed finite set of primes has density zero, as do the other two lists. Of course, a density-one theorem with constants this large makes a very poor practical prediction at \(10^7\).
+
+What changes from a direct Fourier/Gauss-sum certificate is important: **I do not require the Gauss sums to be small at every nonzero frequency.** Instead, I extract a rational approximation to \(X/m\) from any large sum, and use a reflection displacement at a completely different scale to handle that alternative.
+
+### 2.2 The appropriate three torus coordinates
+
+I give the proof for a general relevant class, since the additional coordinate needed to accommodate nonunits is useful for seeing why this works.
+
+Write the square phase as
+
+\[
+ T(i)=\sigma\left(\frac{x^2i}{m}+\frac{x^2}{m^2}\right),
+ \qquad \sigma\in\{1,-1\}.
+\]
+
+Including \(\sigma=-1\) accommodates the complemented square-digit convention at the other end.
+
+Let
+
+\[
+ s=\sigma x^2,\qquad
+ c_0=\left\lfloor\frac{s}{m}\right\rfloor,\qquad
+ \beta=\left\{\frac{s}{m}\right\},\qquad n_0=m/g,
+\]
+
+and let \(u\) be the inverse of \(s/g\) modulo \(n_0\), chosen in \([1,n_0-1]\).
+
+For a cube position \(k\) put \(F=\Phi(k)\). The three coordinates to consider are
+
+\[
+ \boxed{
+ Z=\{uF\},\qquad y=\{F\},\qquad V=\{mF/g\}.
+ } \tag{17}
+\]
+
+Let \(C=\lfloor by\rfloor\). The integer
+
+\[
+ r_0=\lfloor gV+y\rfloor
+\]
+
+gives the identities
+
+\[
+ C\equiv r_0\pmod g,\qquad
+ \frac{uC}{m}\equiv Z+\frac um(r_0-gV)\pmod1.
+\]
+
+On the square side the digit \(S(i)\) satisfies
+
+\[
+ S(i)\equiv si+c_0+\lfloor\beta+\{T(i)\}\rfloor\pmod m.
+\]
+
+The fact that the carry is determined by a single threshold is what makes the following test possible.
+
+Fix any interval \(I\) of \(N\) consecutive square indices, and let \(\mathcal I\) be the circular arc of their normalized addresses \(i/n_0\), from the first to the last.
+
+Define
+
+\[
+ e_y=\lfloor\beta+y\rfloor .
+\]
+
+Away from the carry boundary, sufficient conditions for \(C\) to be a square digit in this block are
+
+\[
+\begin{split}
+ &2/m<y<1-2/m,\qquad \|\beta+y\|>2/m,\\
+ &r_0\equiv c_0+e_y\pmod g,\\
+ &U:=Z+\frac um(r_0-gV-c_0-e_y)\pmod1
+       \ \in\mathcal I .
+\end{split} \tag{18}
+\]
+
+Indeed, the last two conditions solve the square address congruence and give an \(i\in I\). Its square-phase fractional part is then
+
+\[
+ \{T(i)\}=\frac{C-e_y+\beta}{m},
+\]
+
+with no wrap, because of the endpoint margins. This differs from \(y\) by at most \(2/m\). Hence the carry is actually \(e_y\), and the square digit equals \(C\) as an ordinary digit, not just modulo \(m\).
+
+This is the point at which the square address is being used **as a region in a fixed-dimensional torus**, not evaluated digit by digit.
+
+### 2.3 A reference distribution with positive collision mass
+
+Here is a quantitative version of the geometric observation needed for the proof.
+
+First, the \(N\) square digits really are distinct for \(N\le n_0\). To see this, put \(l_i=(si+c_0)\bmod m\). Then
+
+\[
+ S(i)=l_i+\left\lfloor\frac{l_i+\beta}{m}+\beta\right\rfloor .
+\]
+
+The map from \(l_i=0,\ldots,m-1\) to this integer is strictly increasing. The \(l_i\)'s in the square block are distinct.
+
+Take the central part of the square block, deleting \(\lceil m/100\rceil\) positions at each end. For \(m\ge10^6\) this leaves more than \(0.079m\) distinct square digits.
+
+Consider the reference measure obtained by taking \(F\) uniformly on \(\mathbb R/\mathbb Z\) and mapping it by (17). Under this measure, \(C\) is uniform on the \(b\) digits.
+
+For this measure a positive fraction of points satisfy (18) with room to spare.
+
+More explicitly, impose the stronger conditions
+
+\[
+\begin{array}{ll}
+\text{endpoint and square-carry margins:}&
+ y\in[.003,.997],\quad \|\beta+y\|\ge.003,\\
+\text{cube-carry margin:}&
+ \|gV+y\|\ge.022,\\
+\text{address margin:}&
+ U\text{ is at least }.008\text{ inside }\mathcal I .
+\end{array}
+\]
+
+Keep the residue condition in (18).
+
+A central square digit already has the address margin. Discarding the endpoint and square-carry margins costs at most \(0.012\) of the total reference measure. The cube-carry margin removes \(0.044\) of each digit interval. Thus the remaining mass is at least
+
+\[
+ .079(1-.044)-.012>.06.
+\]
+
+We will only need the weaker lower bound \(0.022\).
+
+There is a second reference measure particularly helpful for **units**. Instead of a continuous uniform \(F\), start with any \(F_0\) and take the uniform distribution on
+
+\[
+ F_0+\frac{i}{m},\qquad 0\le i<m.
+\]
+
+The corresponding cube digits are distinct and omit just one of the \(m+1\) digits: this follows by writing \(my=j+Q\) with \(Q\) fixed.
+
+The discarded endpoint, square-carry and cube-carry margins cost at most \(0.056+O(1/m)\) of this distribution. Consequently the same lower bound \(0.022\) holds, uniformly in \(F_0\). The estimate uses the fact that \(b\equiv1\pmod m\), so that the cube-carry coordinate also runs over a translate of the uniform \(m\)-grid.
+
+### 2.4 A missing collision forces a large low-frequency sum
+
+For completeness, the smoothing details can be made explicit so that there is no qualitative equidistribution hypothesis hidden here.
+
+Use the positive probability kernel on the circle
+
+\[
+ K_R(t)=\frac{\mathcal F_R(t)^2}
+                   {\int_0^1\mathcal F_R(v)^2\,dv},
+ \qquad
+ \mathcal F_R(t)=\frac1R
+       \left(\frac{\sin\pi Rt}{\sin\pi t}\right)^2,
+ \qquad R=4096.
+\]
+
+It has degree \(2(R-1)\), and for \(0<\kappa<1/2\),
+
+\[
+ \int_{\|t\|>\kappa} K_R(t)\,dt
+ \le \frac{1}{16R^3\kappa^3}.
+\]
+
+This follows from \(\mathcal F_R(t)\le1/(4R\|t\|^2)\) and \(\int\mathcal F_R^2\ge2R/3\).
+
+Use the product kernel in the three coordinates with \(\kappa=.001\). Its mass outside the coordinatewise \(\kappa\)-neighborhood of zero is less than \(0.0028\).
+
+Convolve it with the indicator of the region defined by (18), but with margins
+
+\[
+ .002\ \text{for the endpoint and square carry},\qquad
+ .012\ \text{for the cube carry},\qquad
+ .005\ \text{for the address}.
+\]
+
+Call the resulting trigonometric polynomial \(f\).
+
+The reason for these particular nested margins is that a perturbation of each coordinate by at most \(.001\)
+
+* changes \(gV+y\) by at most \(.010\), since \(g\le9\);
+* changes \(U\) by at most \(.002\) when the carries are unchanged, since \(ug/m<1\).
+
+At a seam of \(V\), \(r_0\) changes by a multiple of \(g\), which leaves the residue condition and the expression \(r_0-gV\) consistent. Thus the same estimates apply there.
+
+It follows that:
+
+* the reference average of \(f\) is at least \(0.022(1-.0028)\);
+* at any actual noncollision point the value of \(f\) is at most \(0.0028\).
+
+In particular, if the two blocks have no collision, their average and the reference average differ by more than \(1/64\).
+
+Use a triangular average over the cube block: take \(W=\lfloor(N+1)/2\rfloor\) and average over \(k=k_*+i+j\), \(0\le i,j<W\), choosing \(k_*\) to fit inside the block. Write this normalized average as \(\mathbb E_w\). We have \(W\ge m/21\).
+
+The frequency support of \(f\) has cardinality less than \(2^{42}\). Since \(0\le f\le1\), Parseval and Cauchy–Schwarz give
+
+\[
+ \sum |\widehat f|\le2^{21}.
+\]
+
+Every Fourier monomial evaluated at the actual point (17) is
+
+\[
+ e(c\Phi(k)),\qquad
+ c=H u+L+T\,m/g,
+ \quad |H|,|L|,|T|<8192.
+\]
+
+Here \(e(t)=\exp(2\pi it)\). In particular, \(c\) is an integer and \(|c|<2^{15}m\).
+
+For the continuous reference distribution the monomials with \(c=0\) agree exactly between reference and sample; the others have reference mean zero.
+
+We conclude:
+
+\[
+ \boxed{
+ \text{No square–cube collision}
+ \Longrightarrow
+ \exists c\ne0,\quad |c|<2^{15}m,\quad
+ \left|\mathbb E_w e(c\Phi(k))\right|>2^{-27}.
+ } \tag{19}
+\]
+
+For the unit-class grid reference, average the grid reference over the actual \(F_0=\Phi(k)\) with the same triangular weights. This has an important additional consequence: monomials with \(m\mid c\) agree exactly between the sample and the reference. Therefore in the unit-class version of (19) we may require
+
+\[
+ \boxed{m\nmid c.} \tag{20}
+\]
+
+The grid comparison is useful because it removes the potentially troublesome Fourier modes whose quadratic coefficient vanishes identically.
+
+### 2.5 Extracting the rational approximation
+
+Let
+
+\[
+ \eta=2^{-27},\qquad
+ q_0=\frac{m}{\gcd(cX,m)}.
+\]
+
+The phase in the large sum is
+
+\[
+ c\Phi(k)=\frac{cX}{m}\binom{k}{2}
+           +\frac{cX}{m^2}k+\text{constant}.
+\]
+
+The quadratic factor is periodic modulo \(2q_0\). Every normalized Fourier coefficient of that periodic sequence has modulus at most \(1/\sqrt{q_0}\).
+
+For clarity, this bound follows immediately by squaring a complete sum and summing over the difference variable: the inner sum vanishes unless the difference is a multiple of \(q_0\), leaving at most two differences out of \(2q_0\).
+
+The triangular average of a linear exponential has modulus
+
+\[
+ \left|\frac1W\sum_{i=0}^{W-1}e(i\theta)\right|^2.
+\]
+
+For any translate of the \(2q_0\)-frequency grid, the sum of these quantities is at most \(1+2q_0/W\), by expanding the square and using orthogonality.
+
+It follows that
+
+\[
+ \left|\mathbb E_w e(c\Phi(k))\right|
+ \le\frac{1+2q_0/W}{\sqrt{q_0}}
+ \le\frac{43}{\sqrt{q_0}}.
+\]
+
+Thus (19) implies
+
+\[
+ \boxed{q_0<2^{65}.} \tag{21}
+\]
+
+This already proves part 1 of Theorem 6: for units, by (20), \(q_0\) is a nontrivial divisor of \(m\). If all such divisors exceed \(2^{65}\), there is a contradiction.
+
+For part 2 there is more information to extract. Set
+
+\[
+ q=\frac{m}{\gcd(c,m)},\qquad z=\frac{cq}{m}.
+\]
+
+Since \(q\le d q_0\), and \(d\le g^{3/2}\le27\) for the relevant classes,
+
+\[
+ q<2^{70},\qquad 0<|z|<2^{85}.
+\]
+
+Translation of the quadratic sequence by \(2q\) leaves its quadratic factor unchanged, and multiplies the linear factor by
+
+\[
+ e(2zX/m).
+\]
+
+The \(\ell^1\) distance between the original triangular weights and their translate by \(2q\) is at most \(4q/W\). Hence, using the lower bound \(\eta\) for the sum,
+
+\[
+ \eta\,|1-e(2zX/m)|\le4q/W.
+\]
+
+Since \(|1-e(t)|\ge4\|t\|\), this proves the promised bounded-denominator alternative:
+
+\[
+ \boxed{
+ \text{No square–cube collision}
+ \ \Longrightarrow\
+ \exists z,\quad
+ 0<|z|<2^{85},\quad
+ \left\|\frac{2zX}{m}\right\|
+       \le\frac{2^{102}}{m}.
+ } \tag{22}
+\]
+
+The approximation error here is \(O(1/m)\), not the usual \(O(1/J)\) with a freely chosen \(J\).
+
+That distinction is what allows the next step.
+
+### 2.6 Use a reflection divisor outside the original window
+
+Suppose now \(P>2^{116}\), \(D=m/P\ge31\), and \(m\ne dP^2\).
+
+Since \(d\le27\), it divides \(D\). Choose
+
+\[
+ a=D/d,\qquad M=P,\qquad
+ j=4|z|d,\qquad t=aj=4|z|D.
+\]
+
+These are not parameters to search over: their existence follows from (22).
+
+We have \(a\ge2\), \(j<P\), \((j,P)=1\), \(E=D\), and \(\Lambda=P\).
+
+The integer \(j\) is even, so the parity term in the reflection error disappears. Consequently
+
+\[
+ |\epsilon|=\left\|\frac{jY}{m}\right\|
+           =\left\|\frac{4|z|X}{m}\right\|
+           \le \frac{2^{103}}{m}.
+\]
+
+Thus
+
+\[
+ \rho\le\frac{2^{104}}P<2^{-12}.
+\]
+
+For the available length we have
+
+\[
+ S=\left\lfloor\frac{N-4|z|D}{P}\right\rfloor
+   \ge\lfloor .099D\rfloor\ge3.
+\]
+
+Finally,
+
+\[
+ r=\frac{a}{(a,P)}>1.
+\]
+
+Indeed, the only possibilities with \(r=1\) would be \(a=1\) or \(a=P\); the former was excluded by \(D\ge31>d\), the latter by \(m\ne dP^2\).
+
+So \(\gamma\ge1/r\ge1/D\). Also
+
+\[
+ H_S\ge D/1000\qquad(D\ge31).
+\]
+
+For \(31\le D\le1000\) this follows from \(H_S\ge1\); beyond that range it is immediate from the quadratic formula for \(H_S\).
+
+It follows that
+
+\[
+ 2\rho<2^{-11}<1/1000\le H_S\gamma,
+ \qquad 2\rho<1/2\le1-\gamma.
+\]
+
+Apply Lemma 1A.
+
+This proves that whenever the square–cube collision alternative fails, the cube–cube collision alternative succeeds, completing part 2 of the theorem.
+
+The striking feature of this argument is that \(a=m/(dP)\) is allowed to be much larger than the upper endpoint of your usable divisor window. The usual objection \(aJ>N\) no longer applies: the number multiplying \(a\) is supplied by a different argument, not by a Dirichlet approximation at the scale \(J\asymp a\).
+
+---
+
+## 3. What I would test first
+
+I would separate the computational and theoretical results rather sharply.
+
+### Practical check
+
+Implement the following three passes, reusing the same table of \(R_j\):
+
+1. Your current rectangle.
+2. The diamond test (12).
+3. The neighbor test (15), first on rectangles and then on diamonds.
+
+For the diamond search, I would initially use a small grid of horizontal intercepts and the breakpoints of the dominant \(S\)-steps, rather than trying to optimize the entire convex body. The two exact examples above give regression tests in which the improvement is not merely a rounding effect.
+
+For another diagnostic, record
+
+\[
+ \mathcal D=\max_A\frac{A B_{\max}(A)}2.
+\]
+
+The old rectangular score is essentially \(\max_J(J+1)\min_{j\le J}R_j\). Comparing these two scores on the old (B) failures will tell you how much of the apparent curvature loss is actually a loss from the shape of the approximation region.
+
+For (C), I would record the fraction of blocked denominators \(j\) for which the prefix-neighbor condition succeeds. It will be particularly informative to distinguish those failing at a prime \(p\) from those failing at a product of several small primes.
+
+I don't have a reliable numerical percentage prediction for your \(9\cdot10^6\) block. Giving one without running the checks would be speculation.
+
+### Theoretical check
+
+For the Fourier argument, the first thing I would independently check is the square-address region (18), including both signs of the square phase. It has a direct exact-integer formulation and is testable on small bases without any Fourier computation.
+
+The next thing I would check is the grid-reference comparison leading to (20). This is the part responsible for the large-rough-unit theorem, including prime squares where the reflection curvature degenerates.
+
+The constants \(2^{65}\) and \(2^{116}\) result from some very inefficient absolute-value estimates. I do not regard reducing them by a few orders of magnitude as the most promising next theoretical step. One would need a substantially more efficient treatment of the square-address test function to reach the experimental range.
+
+## 4. What remains open
+
+The results above do not settle the particularly interesting families
+
+\[
+ m=GP,\qquad 10\le G\le30,
+\]
+
+nor do they provide a useful numerical theorem for very smooth moduli.
+
+They also do not show that the low-curvature digits at \(277\cdot32491\) are all covered. In fact, I think this is a good example to keep as a challenge instance precisely because the diamond argument is close to, but not obviously past, the necessary threshold.
+
+My heuristic view is consistent with your measured ends: the set of actual exceptional moduli is probably far smaller than the set of exceptional moduli in Theorem 6. But the bounded-denominator alternative (22) leaves a genuine structured family of digits when the complementary factor \(G\) is small. It would be premature to infer the exact exceptional list merely from the observed birthday-scale behavior of the other digits.
+
+Of the two practical improvements, **the determinant-one neighbor is the one I would prioritize**. It attacks the most frequent measured obstruction, requires no new digit information, and changes a failed coprimality condition into a potentially useful coprimality guarantee for a different approximation.

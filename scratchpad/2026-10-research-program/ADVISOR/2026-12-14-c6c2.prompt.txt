@@ -1,0 +1,77 @@
+A digit problem for squares and cubes in base 2^k when 2^k - 1 is composite: an explicit root whose square and cube together use at least three quarters of all digit values
+
+I am asking for help on the composite case of a constructive digit problem whose prime case has just been proved. Below: the exact problem, the proved prime-case construction and precisely where it uses primality, everything that has failed for composite moduli (with numbers and the reason), barriers already established, my own reading of the obstruction, and what I ask for. I would rather have depth on your one or two best ideas than a list.
+
+=====================================================================
+(a) THE PROBLEM
+=====================================================================
+
+Base b = 2^k. For a positive integer x let l_b(x) be its number of base-b digits.
+- I_b = { n >= 1 : l_b(n^2) + l_b(n^3) = b }. Every n in I_b has L = floor((b+3)/5) digits.
+- D(n) = number of distinct values among the base-b digits of n^2 and n^3 together.
+- Admissible exponents: k >= 3 with 4 not dividing k (when 4 | k, b = 1 mod 5 and I_b is empty; so k = 12, 16 do not occur).
+
+The statement, in its mathematical content: "for b = 2^k admissible, a deterministic algorithm running in poly(b) bit operations outputs n in I_b with D(n) >= (3/4)*b." Read asymptotically: a fixed program, all sufficiently large admissible k. It may output the best member of an explicit family of poly(b) candidates, but one needs a proof that the best member reaches 3b/4. A uniformly random n gives about (1 - 1/e)b = 0.632b.
+
+Notation: p = b - 1 = 2^k - 1, R_E = (b^E - 1)/p (E ones in base b).
+
+=====================================================================
+(b) WHAT IS KNOWN
+=====================================================================
+
+B1. The prime case is proved. Let k >= 13 with p = 2^k - 1 prime (so p = 7 mod 8). Take E = L - 3, h = ceil(7p/30) + 4, d = floor(p/10) - 4, M = E - 3h + 3d, and in Z/p: A = -(3/2)h^2 + (3/2)h - 1/8, B = -(3/2)d^2 - (3/2)d - 1/8, C = 6hd + 3hE + E(E-1)/2 + (M+1)^2/4, J = (C + B - 2A - 2)/9, T = (B - A - 1)/3 - J (least residues), U = floor(b^(1/5)) if k = 1 mod 4 and floor(b^(2/5)) if k = 3 mod 4, H = h + pJ + p^2 U, tau = d + pT, and
+
+   n_k = H*b^E + R_E + tau.
+
+Then n_k is in I_b and 4*D(n_k) >= 3b, with D(n_k)/b -> 847/1125 = 0.75289. (Analytic for k >= 57, exact computation at k = 13, 17, 19, 31; measured 0.7510, 0.7528, 0.7527, 0.75289.) The structure:
+
+- Write n = (alpha*b^E + beta)/p with alpha = 1 + pH, beta = -1 + p*tau. Since b = 1 + p, the digits of n^2 and n^3 between the few "sites" (positions where head, repunit bottom and tail interact; a window of 7 (square) or 11 (cube) positions next to each site is discarded) are given exactly by orbits x -> x*b mod p^2 or p^3.
+- Exact gap lemma (holds for any odd p, prime or not): a cube gap with initial residue W = u + p*v + p^2*w mod p^3, positions r = 0, 1, ... from its high end, has z(r) = (v + u r) mod p, y(r) = (w + v r + u*binom(r,2) + floor((v + u r)/p)) mod p, and actual digit y(r) + floor((y + z)/p + (z + u)/p^2 + u/p^3), a carry of 0 or 1. For the square the analogous strings are linear.
+- Square: two gap strings with slopes +1 and -1 mod p: the intervals [2h, 2h + E - 8] and [2d + 8, 2d + E], 0.4b distinct values, exactly.
+- Cube: three gap strings with quadratic coefficients u = 1, -2, 1, in vertex form y_1 = K + X_1^2/2, y_2 = K - X_2^2, y_3 = K + X_3^2/2 (common vertex K, by the choice of J, T), with X_i running over intervals of length about E = p/5.
+- PRIMALITY IS USED THREE TIMES: (P1) X -> X^2 is injective on each X-interval (the intervals avoid X <-> -X); (P2) the middle string cannot meet the outer two because -2 is a non-residue mod p; (P3) the Weil bound on conics over F_p (with Fourier completion of the region) counts the carry collisions y_i + 1 = y_j with opposite carries, giving their density as a function of the value, and the square's two intervals are placed where that density is highest, so most collisions fall on values the square already covers. Net: square 0.4, cube 0.574, overlap 0.221, union 0.7529.
+
+B2. The same root at composite p. The gap formulas still hold exactly (0 mismatches against big integers at k = 15, 21), but injectivity (P1, P2) fails: at k = 15 (p = 7*31*151), 10,855 of 19,620 cube positions repeat before carries, D = 0.570b; at k = 21, 815,481 of 1,258,251 repeat, D = 0.534b. Reason: X^2 = X'^2 mod p whenever d | X - X' and m | X + X' for a coprime split p = dm; on intervals of length p/5 this happens at a constant rate per nontrivial square root of 1.
+
+B3. Failed at composite p (all exact big-integer counts, n in I_b checked):
+- Transplanted aligned parabolas (alignment needs 3 not dividing p): k = 9: 0.699, 10: 0.652, 11: 0.674, 14: 0.626.
+- Involution coefficient: n = H*b^E + a*R_E + t with a^2 = 1 mod p, a = -1 mod d, a = +1 mod p/d (all coprime splits at k = 9, 10, 11, 14, 15, both signs), square intervals kept. The cube strings become "quadratic staircases" (floor((v + u r)/p) has Theta(p) jumps), which are random-map-like: pre-carry injectivity 0.85-0.96 per string (a random map gives 0.906). Best D/b 0.695, 0.690, 0.690, 0.680, 0.677 at k = 9, 10, 11, 14, 15.
+- Families with no rational structure: greedy single-digit hill-climbing 0.703 (k = 9), 0.682 (k = 10); 2-5 constant runs with random cuts 0.713, 0.699, 0.688 (k = 9, 10, 11).
+- Single-block rationals n = floor(P*b^L/Q) for Q in {(b-1)^2, b+1, b^2+1, b^2+b+1, b^2-b+1, (b-1)(b+1)} and all P; repdigits with shifts: the square can be made perfect (0.4b) but the cube windows are random-like (0.90-0.91 distinct per window), giving 0.4 + 0.6(1 - 0.8187^3) = 0.671 in the limit; best 0.697-0.683 at k = 13, 14, falling.
+- Best known D/b at composite admissible k over everything: k = 9: 0.719, 10: 0.706, 11: 0.695, 14: 0.683, 15: 0.677. The trend is down.
+
+B4. Barriers already established (do not re-derive): write a sparse rational root as n = (sum_i c_i b^(e_i))/p, and its rational complexity H_p(c) = min over D >= 1 of max(D, ||D c_i||_p).
+- (Sieve) Along the explicit sequence k_r = product of the primes in (r, 2r], 2^(k_r) - 1 (and also 2^(k_r) + 1) has at least pi(2r) - pi(r) distinct prime factors > 2r. A quadratic (or quadratic-staircase) gap string whose coefficient has small rational complexity then has support o(b), by CRT on quadratic images. Hence with complexity <= 2^(t_r/4) and at most three active sites, D <= (0.6 + o(1))b on that sequence; same for denominator b + 1.
+- (Frobenius) With A(X) = sum a_i X^(e_i) the scaled integer coefficients, A^3 = A(X^3) mod 3 gives |supp(A^3/(1-X))| >= 3 * #{j : [X^j](A/(1-X)) != 0 mod 3}, hence D <= b - 3f_3 + o(b) in that class, and <= 0.7b for three separated constant runs.
+These cover bounded rational complexity only. High-complexity coefficients (B3, involutions) escape them but measure as random maps.
+
+=====================================================================
+(c) THE OBSTRUCTION AS I READ IT
+=====================================================================
+
+1. Every handle that has made the cube's middle third non-random is a rational root with denominator Q dividing b^j - 1 for a small j; its gap strings are polynomials in the position modulo Q (degree 1 for the square, 2 for the cube, plus 0/1 carries). If Q' | Q and b = 1 mod Q', the strings mod Q' are Q'-periodic, so only a modulus of size >= (string length) can give injective strings; with gaps of length b/5 this needs a divisor of size >= b/5.
+
+2. Over a composite modulus a degree-2 string is injective on an interval of length l only if l is small compared with the factor structure. Precisely, for r -> u*binom(r,2) + v r mod Q, r != r' collide iff Q | (r - r')(u(r + r' - 1)/2 + v). If u = 0 mod N for some N | Q with N > l and v is a unit, there are no collisions (but then the string is linear mod N). Otherwise a coprime split Q = dm with d | r - r' and m | (the linear factor) produces Theta(l^2/Q) collisions once l exceeds about max(d, m/2). For Q = 2^k - 1: 511 = 7*73, 1023 = 3*11*31, 2047 = 23*89, 16383 = 3*43*127, 32767 = 7*31*151, 2^18 - 1 = 3^3*7*19*73, 2^21 - 1 = 7^2*127*337, 2^22 - 1 = 3*23*89*683, 2^23 - 1 = 47*178481, 2^25 - 1 = 31*601*1801, 2^29 - 1 = 233*1103*2089. The largest prime factor of 2^k - 1 is below b/5 at every composite k listed (0.14b at k = 9, below 0.05b for k >= 10), and 2^k + 1 is no better (2^14 + 1 = 5*29*113, 2^15 + 1 = 3^2*11*331).
+
+3. Number theory cannot supply a large prime: the best known lower bounds for the largest prime factor of 2^n - 1 are n^(1 + o(1))-type, nowhere near b^c = 2^(ck). So an all-k construction (or one for a provably infinite explicit set of k) cannot rely on a prime factor of 2^(jk) - 1 of size b^c. It must get injectivity of the cube strings (or a substitute for it) over arbitrary, possibly very smooth, moduli, or leave rational roots altogether. Wagstaff-type primes (2^k + 1)/3 or a large prime factor at particular k (k = 23: 178481) give further sporadic k, not an infinite family.
+
+4. Shortening the strings (many sites so each cube gap has length l around sqrt(Q)) is limited by the discarded windows at every site and by the number of cube gaps (with s sites in arithmetic progression the cube has about 3s gaps; with general sites up to s^3 site sums).
+
+5. Accounting: with a perfect square (0.4b), reaching 3/4 needs the cube to add 0.35b new values from its 0.6b positions, i.e. cube-internal plus square-cube losses <= 0.25b; independence and a random-like cube give 0.671.
+
+=====================================================================
+(d) WHAT I ASK FOR, in order of preference
+=====================================================================
+
+1. A construction that reaches 3b/4 for every large admissible k with 2^k - 1 composite, or for an explicit, provably infinite set of such k (for instance every k = 2 mod 4, where b = c^2 with c = 2^(k/2) and p = (c - 1)(c + 1); or every k divisible by 3, where b = c^3), with its first lemma stated precisely, and a plain explanation of how it gets injectivity (or controlled collisions) for the cube's middle third without a large prime. Ideas I have NOT tested and that you may weigh or discard:
+   - a different denominator: a prime q dividing b^j - 1 for a small j, so that 1/q has period j in base b and j quadratic strings interleave; a modulus that is a product of the prime factors chosen so that the strings live mod a divisor large enough on each residue class of positions; a prime near b that does not divide b - 1 (non-constant fractional digits);
+   - a root with many runs whose cube strings are designed (for example linear modulo a large divisor N and quadratic only modulo the cofactor, as in (c)2), not random;
+   - using the base's own structure for even k or k divisible by 3 (digits of n in base c = b^(1/2) or b^(1/3));
+   - a correction term chosen by a polynomial-time search over a small parameter space, with a proof that some member works (for example a derandomised second-moment or conditional-expectation argument over a structured family whose mean already exceeds 3/4);
+   - mixing denominators b - 1 and b + 1, where the normalisation floors interact.
+
+2. Or a barrier: a precise statement that no root computable from a bounded number of rational parameters (any denominators dividing b^j - 1 with j bounded, any coefficient complexity) can exceed some theta* < 3/4 along an explicit infinite set of k where 2^(jk) - 1 is smooth enough, with the argument (or its key lemma). That would say the constructive form needs a different kind of construction, which would also be worth knowing.
+
+In every case give predictions that can be tested by exact big-integer counts at k = 9, 10, 11, 14, 15 (and 18, 21, 22 if you like) within minutes on one core. Concretely: the formula for n in terms of b with every parameter and its search range (at most about 10^4 candidates per k), the D/b you expect at each k, and the outcome that would refute the idea. If you propose a lemma about gap strings (injectivity, collision counts), say what to count so that it can be checked at k = 15 and 21.
+
+(e) Please say plainly what you are unsure of, and do not re-propose the dead ends above (the prime-case root unchanged, transplanted aligned parabolas, involution coefficients a^2 = 1 mod p, repdigits and shifts, constant runs, floor(P b^L/Q) for the listed Q, greedy digit search, random roots). If you believe 3/4 is out of reach for every polynomial-time construction one could analyse at composite k, say so and argue it.

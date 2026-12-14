@@ -1,0 +1,39 @@
+file K3.out: 1348 digit-ends, 235 bases, m from 10221 to 15833703
+largest ends:
+  J m=25539 M=8513 x=10896 t=1 E/m=0.11786 kind=CS new=3010 old=437 entQ/m=0.00074 (E-entQ)/sqrt(m)=18.72 nQ=3
+  K m=16917 M=5639 x=15129 t=1 E/m=0.11574 kind=CC new=-1955 old=-1954 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=18519 M=6173 x=3249 t=1 E/m=0.11102 kind=CC new=-2053 old=-2052 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=12849 M=4283 x=4575 t=1 E/m=0.11051 kind=CC new=-1417 old=-1416 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  J m=759687 M=253229 x=501432 t=1 E/m=0.11008 kind=CS new=83626 old=63314 entQ/m=0.10901 (E-entQ)/sqrt(m)=0.94 nQ=4
+  K m=16917 M=5639 x=1788 t=-1 E/m=0.10847 kind=CC new=-1832 old=-1831 entQ/m=-1.00000 (E-entQ)/sqrt(m)=nan nQ=0
+  K m=2487279 M=829093 x=2169831 t=-1 E/m=0.10843 kind=CS new=-269682 old=165955 entQ/m=0.10842 (E-entQ)/sqrt(m)=0.00 nQ=1
+  J m=10186431 M=3395477 x=6037740 t=1 E/m=0.10801 kind=CS new=1100278 old=199774 entQ/m=0.10801 (E-entQ)/sqrt(m)=0.00 nQ=1
+  J m=6971379 M=2323793 x=3677694 t=-1 E/m=0.10778 kind=CS new=751381 old=91825 entQ/m=0.10778 (E-entQ)/sqrt(m)=0.00 nQ=1
+  K m=30669 M=10223 x=22146 t=-1 E/m=0.10636 kind=CS new=-3259 old=1011 entQ/m=0.10199 (E-entQ)/sqrt(m)=0.77 nQ=8
+  K m=5528343 M=1842781 x=1341018 t=1 E/m=0.10484 kind=CS new=-579596 old=7424 entQ/m=0.10471 (E-entQ)/sqrt(m)=0.32 nQ=2
+  K m=458637 M=152879 x=364608 t=1 E/m=0.10441 kind=CS new=-47884 old=38650 entQ/m=0.10440 (E-entQ)/sqrt(m)=0.01 nQ=1
+max end/m by range of m (and share of bases whose max >= 0.09):
+  m in [1e+04,3e+04): 16 bases, max 0.11786, median-of-max 0.04703, share>=0.09 0.25
+  m in [3e+04,1e+05): 18 bases, max 0.10636, median-of-max 0.05538, share>=0.09 0.11
+  m in [1e+05,3e+05): 14 bases, max 0.10343, median-of-max 0.03565, share>=0.09 0.14
+  m in [3e+05,1e+06): 14 bases, max 0.11008, median-of-max 0.07903, share>=0.09 0.36
+  m in [1e+06,3e+06): 19 bases, max 0.10843, median-of-max 0.06792, share>=0.09 0.21
+  m in [3e+06,1e+07): 84 bases, max 0.10778, median-of-max 0.04981, share>=0.09 0.08
+  m in [1e+07,2e+07): 70 bases, max 0.10801, median-of-max 0.04662, share>=0.09 0.14
+ends >= 0.05m: 179; kinds {'CS': 128, 'CC': 49, 'SC': 2}; sides {'K': 99, 'J': 80}
+ends >= 0.09m: 39; kinds {'CC': 13, 'CS': 26}; sides {'K': 24, 'J': 15}
+  all long: n=179 (no compatible cube: 51); entQ/m in [0.0000,0.1090] median 0.0715; (E-entQ)/sqrt(m): min 0.00 median 0.48 max 44.07; nQ min 0 median 2 max 31
+  long, m>=1e6: n=131 (no compatible cube: 31); entQ/m in [0.0498,0.1084] median 0.0719; (E-entQ)/sqrt(m): min 0.00 median 0.49 max 2.62; nQ min 0 median 2 max 31
+  square-cube collisions: partner position / E: min 0.000 median 0.453 max 0.996
+  cube-cube collisions: |pos difference| min 1 median 2 max 2
+per-digit max(J,K)/m, by residue of M (mean of base maxima; share of bases with max >= 0.09):
+  M mod 3: 1: n=47 mean 0.0684 >=.09 13; 2: n=154 mean 0.0438 >=.09 15
+  M mod 4: 1: n=99 mean 0.0539 >=.09 15; 3: n=102 mean 0.0453 >=.09 13
+  M mod 8: 1: n=53 mean 0.0520 >=.09 3; 3: n=48 mean 0.0402 >=.09 7; 5: n=46 mean 0.0562 >=.09 12; 7: n=54 mean 0.0498 >=.09 6
+  M mod 9: 1: n=15 mean 0.0712 >=.09 5; 2: n=53 mean 0.0453 >=.09 4; 4: n=14 mean 0.0751 >=.09 5; 5: n=50 mean 0.0458 >=.09 8; 7: n=18 mean 0.0608 >=.09 3; 8: n=51 mean 0.0403 >=.09 3
+  M mod 12: 1: n=21 mean 0.0727 >=.09 7; 5: n=78 mean 0.0489 >=.09 8; 7: n=26 mean 0.0650 >=.09 6; 11: n=76 mean 0.0386 >=.09 7
+  M mod 5: 1: n=51 mean 0.0498 >=.09 8; 2: n=49 mean 0.0500 >=.09 4; 3: n=41 mean 0.0534 >=.09 8; 4: n=60 mean 0.0464 >=.09 8
+  M mod 7: 1: n=41 mean 0.0391 >=.09 5; 2: n=36 mean 0.0433 >=.09 6; 3: n=30 mean 0.0566 >=.09 4; 4: n=33 mean 0.0530 >=.09 3; 5: n=23 mean 0.0615 >=.09 6; 6: n=38 mean 0.0510 >=.09 4
+by side: J: n=590 max 0.1101 share>=.09 0.024; K: n=590 max 0.1084 share>=.09 0.029
+by t: -1: n=590 max 0.1084 share>=.09 0.025; 1: n=590 max 0.1101 share>=.09 0.027
+digits per base: {2: 184, 6: 51}

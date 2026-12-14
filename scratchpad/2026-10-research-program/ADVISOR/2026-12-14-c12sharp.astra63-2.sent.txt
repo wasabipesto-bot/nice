@@ -1,0 +1,983 @@
+I think there is a useful way to attack (i) that is quite different from estimating an incomplete Gauss sum by a standard Weyl bound. It uses the autocorrelation structure of the hexagon a second time, this time **before taking absolute values in the i-sum**.
+
+The result is a bound for each (j,z) frequency in terms of the first few multiples of a single modular inverse. In particular, one gets a saving even from quite modest separation of those multiples. The large majority of the frequencies should give a bound between 0.19 and 0.25, in units of their original absolute-value bound.
+
+I can prove the individual-frequency lemma, including its constants. I have not proved the required uniform average over (j,z). However, I can reduce that average to a fairly small, finite, translation-independent arithmetic certificate. It involves no Gauss sums, no digit computations, no P', and no optimizations over phases. I give the exact certificate below.
+
+For clarity about the status: **I do not yet claim the 10^8 theorem.** The finite arithmetic inequality in Section 6 is the unchecked part. If it passes, it proves the theorem, including the open configuration.
+
+There is also a much cheaper computational alternative specific to (ii), using the modular inverse of the square step to look up a square position from each cube position. It would be interesting to compare the costs of the two certificates.
+
+## 1. The individual-frequency problem
+
+Keep the hexagon from the previous answer, with
+
+    B_a = {(u,v): |u| <= a, |v| <= 3a, |3tu+v| <= 3a},
+    B = 9a^2 + 5a + 1.
+
+For the target application I would take
+
+    A0 = 0.00472,
+    a = floor(A0 M),
+    N = floor(0.19499 M).
+
+Thus the hexagon corresponds to a compatibility triangle of width
+
+    H = 18a/M <= 0.08496.
+
+The very small reduction from 0.085 is intentional, to allow for the rounding of all the windows and the exact carry boundaries.
+
+Write
+
+    W(i,j) = What_a(i,j),
+    P(z)   = what(z),
+
+where these are the normalized Fourier coefficients as in the preceding answer. In particular,
+
+    W(i,j) >= 0,   sum_{i,j} W(i,j) = 1,
+    P(z) >= 0,     sum_z P(z) = 1.
+
+Define the marginal
+
+    p_j = sum_i W(i,j).
+
+After the substitution
+
+    z = r(j-l),
+    l = j - z/r,
+
+the nonzero-Gauss-frequency error divided by sqrt(M) is bounded by
+
+    sum_{j,z: l != 0} p_j P(z) E(j,l),
+
+where E is the absolute value of the normalized i-sum, including the Gauss-sum phase and the translation phase.
+
+Explicitly, it has the form
+
+    E(j,l) =
+        |sum_i (W(i,j)/p_j)
+            e_M(-i^2/(6tl) + beta i)|,                (20)
+
+where beta can be any residue modulo M. This absorbs everything involving K and the linear coefficient of Q.
+
+Terms with p_j = 0 may simply be discarded.
+
+The important point is that we want a bound uniform in beta, not just an average over beta.
+
+Put
+
+    d = (3tl)^(-1) mod M.
+
+The phase in (20) is a quadratic chirp whose derivative step is -d.
+
+The following lemma is my proposed way to exploit that fact.
+
+## 2. A bandlimited chirp lemma
+
+Use |x|_M for the centered absolute residue of x modulo M.
+
+Lemma 3. Let M be an odd prime and let f be a complex sequence on Z/MZ satisfying
+
+    sum_i |f(i)|^2 = 1,
+
+whose Fourier transform is supported on the interval
+
+    [-a,a],     a/M <= 0.00472.
+
+Let d != 0 modulo M, and let beta be arbitrary. Define
+
+    E = |sum_i |f(i)|^2 e_M(-d i^2/2 + beta i)|.
+
+For any integer D with 1 <= D <= 51, form the D by D Hermitian matrix
+
+    G(s,s') = <T^s g, T^s' g>,     0 <= s,s' < D,
+
+where
+
+    g(i) = f(i) e_M(-d i^2/2 + beta i),
+    T^s g(i) = g(i+s).
+
+If Lambda is any upper bound for the largest eigenvalue of G, then
+
+    E <= c(D) sqrt(Lambda),                            (21)
+
+where
+
+    c(D) = (1 + 0.00857 D + 0.000029 D^2) / sqrt(D).
+
+Moreover, G has the exact zero pattern
+
+    G(s,s') = 0
+       whenever |(s-s')d|_M > 2a.                    (22)
+
+In particular, if
+
+    |h d|_M > 2a     for h = 1,...,D-1,
+
+then
+
+    E <= c(D).
+
+The useful numerical values are approximately
+
+    D       c(D)
+    ----------------
+     3      0.592
+     5      0.467
+    10      0.345
+    15      0.293
+    20      0.265
+    25      0.247
+    30      0.234
+    40      0.220
+    51      0.212
+
+One should of course take the minimum of these bounds and 1.
+
+The feature I like about this lemma is that the separation required for D = 10, for example, concerns only the first nine multiples of the inverse coefficient. It is not a Diophantine approximation condition all the way out to the effective length of the Fourier sum.
+
+### Proof of Lemma 3
+
+Write
+
+    f_s = T^s f,
+    g_s = T^s g.
+
+Then
+
+    <g_s,f_s> = <g,f>
+
+for every s.
+
+First, (22) follows directly from Fourier support. For h = s-s', the inner product between g_s and g_s' is, up to a constant phase, the Fourier coefficient at frequency hd of a product
+
+    f(i+s) conjugate(f(i+s')).
+
+The Fourier support of this product is contained in [-2a,2a]. This gives exact orthogonality outside that interval.
+
+Now center the D shifts around their midpoint
+
+    s0 = (D-1)/2.
+
+The Fourier transform of f_s is obtained from that of f by multiplication by
+
+    exp(2 pi i (s-s0) u/M)
+
+and a common phase, where |u| <= a.
+
+The common phase can be absorbed into f. This also works with half-integer s0: we only need a common unitary multiplier on the Fourier support, not a translation by a half-integer on the cyclic group.
+
+Suppose that we have a separated expansion
+
+    f_s = sum_q b_q(s) F_q,
+
+with
+
+    ||F_q||_2 <= 1.
+
+By the definition of Lambda,
+
+    ||sum_s b_q(s) g_s||_2
+         <= sqrt(Lambda) (sum_s |b_q(s)|^2)^(1/2).
+
+Consequently,
+
+    D E
+       = |sum_s <g_s,f_s>|
+       <= sqrt(Lambda)
+          sum_q (sum_s |b_q(s)|^2)^(1/2).
+
+We now use a Chebyshev expansion of the translation multiplier. For |x| <= 1,
+
+    exp(i v x)
+       = J_0(v) + 2 sum_{q>=1} i^q J_q(v) T_q(x),
+
+where J_q is the Bessel function and T_q the Chebyshev polynomial.
+
+Take
+
+    x = u/a,
+    v = 2 pi (s-s0) a/M.
+
+The multiplier T_q(u/a) has operator norm at most one on this Fourier support. Thus the corresponding F_q all have norm at most one.
+
+Using
+
+    |J_0(v)| <= 1,
+    |J_q(v)| <= (|v|/2)^q / q!,
+
+we get
+
+    E <= sqrt(Lambda/D) *
+         (1 + sum_{q>=1}
+            2 (pi a/M)^q / q!
+              * (average_s |s-s0|^(2q))^(1/2)).
+
+For q = 1, the contribution is at most
+
+    2 pi (a/M) sqrt((D^2-1)/12)
+        <= 0.00857 D.
+
+For q >= 2, use
+
+    average_s (s-s0)^4 <= D^4/80,
+
+and, for q >= 2,
+
+    |s-s0|^(2q)
+       <= ((D-1)/2)^(2q-4) |s-s0|^4.
+
+The ratio bound on the remaining factorial series gives a total at most
+
+    (pi a/M)^2 D^2 / sqrt(80)
+       / (1 - pi (a/M)(D-1)/6).
+
+For a/M <= 0.00472 and D <= 51 this is less than
+
+    0.000029 D^2.
+
+This proves (21).
+
+The proof is entirely uniform in beta. In particular, it does not require any cancellation from the linear coefficient P' of the cube quadratic, or any relation between the translations of the square and cube windows.
+
+## 3. Why this applies to the hexagon exactly
+
+For each fixed j, put
+
+    f_j(i) = (1/(M sqrt(B p_j)))
+               sum_{(u,v) in B_a} e_M(-iu-jv).
+
+Then
+
+    |f_j(i)|^2 = W(i,j)/p_j,
+
+and
+
+    sum_i |f_j(i)|^2 = 1.
+
+Its Fourier support in i is contained in [-a,a], exactly as required.
+
+So Lemma 3 applies to (20) without any loss from approximating W by a smooth function.
+
+This is the important difference from a conventional incomplete-Gauss-sum estimate. The quadratic phase does not merely oscillate across the frequency window. It converts a bandlimited vector into a vector whose first several translations are exactly orthogonal, except at explicitly identifiable resonances.
+
+The bound is a Bessel inequality for a family of translated chirps.
+
+The constants would be worse if one used a first-derivative bound on the translation of f instead of the separated Chebyshev expansion. Keeping the original autocorrelation square root is what makes the numerical saving plausible.
+
+## 4. The resonances: a computable bound for every coefficient
+
+We can improve on merely stopping at the first resonance.
+
+Define
+
+    R_a(d,h) =
+        0      if |hd|_M > 2a,
+        1/2    if a < |hd|_M <= 2a,
+        1      if |hd|_M <= a.
+
+The middle value 1/2 also gives a rigorous upper bound for the absolute value of the corresponding off-diagonal Gram entry.
+
+Indeed, in Fourier space that entry is an inner product between the vector supported in [-a,a] and a modulated shift of itself by hd. If the shift has magnitude strictly greater than a, the two portions of the original vector occurring in this inner product have disjoint supports. Cauchy-Schwarz and the arithmetic-geometric mean inequality give an upper bound of 1/2.
+
+Define
+
+    L_D(d) =
+        1 + sum_{h=1}^{D-1}
+                 (1 + [2h <= D-1]) R_a(d,h).
+
+This is an upper bound for the maximum absolute row sum of the Gram matrix. For each h, a row can contain at most two entries at distance h, and at most one if 2h > D-1.
+
+Define the following entirely arithmetic function:
+
+    U_M(d) =
+        min(1, min_{1 <= D <= 51} c(D) sqrt(L_D(d))).  (23)
+
+Then the rigorous conclusion for (20) is
+
+    E(j,l) <= U_M((3tl)^(-1)).                         (24)
+
+There is no remaining dependence on beta or on any digit-class parameter other than l and M.
+
+For actual computation one can use a slightly weaker, faster version. Let
+
+    h0 = min {h in [1,50]: |hd|_M <= 2a},
+
+with h0 = 51 if there is no such h. Then put
+
+    Ufast_M(d) =
+        min(1, c(h0), c(51) sqrt(L_51(d))).            (25)
+
+This is also a rigorous bound.
+
+Here are some examples of how it behaves.
+
+* No resonances among the first 50 multiples:
+
+      Ufast <= 0.212.
+
+* Exactly one resonant multiple h <= 25, with a < |hd| <= 2a, and no others:
+
+      Ufast <= 0.212 sqrt(2) < 0.300.
+
+* Exactly one resonant multiple h > 25:
+
+      Ufast <= c(h),
+
+  which is generally close to 0.22–0.24.
+
+* A very strong resonance, say d = 1:
+
+      Ufast may be 1.
+
+The last case is unavoidable for a translation-uniform lemma of this kind: when d is a very small integer, the quadratic phase can be nearly constant across the effective i-range.
+
+But there is a useful arithmetic observation about the distribution of these bad cases.
+
+If
+
+    |hd|_M <= 2a,
+
+then d/M is within 0.00944/h of a rational with denominator h.
+
+For two distinct reduced rationals p/q, p'/q', with q,q' <= 50, the corresponding intervals cannot overlap, since
+
+    0.00944 (q+q') <= 0.944 < 1.
+
+Thus the resonances up to h = 50 are organized by a single reduced rational approximation. There cannot be two unrelated clusters of short resonances for one d.
+
+This makes the calculation of Ufast especially simple. It is essentially a lookup in a small Farey-interval table.
+
+## 5. The z = 0 frequencies are not the obstacle
+
+This part can be dealt with particularly neatly.
+
+For z = 0,
+
+    l = j,
+    d = (3tj)^(-1).
+
+Suppose 1 <= |j| <= 35.
+
+If
+
+    |hd|_M <= 2a,
+
+let e be the centered residue of hd. Then
+
+    3tj e = h mod M.
+
+But
+
+    |3tj e| + h
+        <= 3*35*2a + 50
+        < M
+
+for M >= 10^6 and the chosen a.
+
+Consequently this congruence is an integer equality:
+
+    3tj e = h.
+
+In particular, 3|j| divides h.
+
+It follows that the first
+
+    min(3|j|,51)
+
+translations are orthogonal, giving the bound
+
+    E(j,j) <= c(min(3|j|,51)).                         (26)
+
+For example:
+
+    |j|       bound on E(j,j)
+    ---------------------------
+      1          0.592
+      2          0.421
+      3          0.350
+      5          0.293
+     10          0.234
+     17-35       0.212
+
+The term j = 0 is absent because that is l = 0, not part of the Gauss-sum error.
+
+For the remaining |j| > 35 one can simply use the bound 1.
+
+Thus an explicit upper bound for the entire z = 0 contribution, in units of sqrt(M), is
+
+    (N/M) *
+       (1 - p_0
+          - 2 sum_{j=1}^{35}
+                    p_j (1-c(min(3j,51)))) .           (27)
+
+Here p_j has an exact one-dimensional real formula. With
+
+    L_u = 6a+1-3|u|,
+
+it is
+
+    p_j = (1/(MB)) sum_{u=-a}^a
+                  (sin(pi j L_u/M)/sin(pi j/M))^2,
+
+with the natural limiting interpretation at j = 0.
+
+For orientation, using the limiting marginal distribution at a/M = 0.00472, (27) is around 0.07, rather than the original absolute-value allowance of 0.195. I have not numerically evaluated the exact finite-M version of (27).
+
+So roughly speaking, we need the z != 0 frequencies, whose total weight is approximately 0.805, to contribute at most 0.31. That asks for a weighted average bound of about 0.385.
+
+The typical individual-frequency bound from Lemma 3 is substantially below this.
+
+This is why I think the method has reasonable numerical room.
+
+## 6. The precise missing lemma, and a finite certificate for it
+
+Here is the arithmetic lemma I would now try to establish.
+
+**Lemma R3 (proposed; not yet verified).**
+
+For every prime M satisfying
+
+    10^8 <= M <= 7*10^8,
+
+and every r modulo M satisfying
+
+    r^3 = 3 mod M,
+
+put
+
+    a = floor(0.00472 M),
+    N = floor(0.19499 M).
+
+Use the exact hexagon marginal p_j and the square Fejer marginal
+
+    P(z) = (1/(MN))
+              (sin(pi N z/M)/sin(pi z/M))^2.
+
+Then
+
+    sum_{j,z: 3j-zr^2 != 0}
+          p_j P(z) Ufast_M((3j-zr^2)^(-1))
+
+        <= 0.38.                                      (28)
+
+All indices are modulo M; all inverses are modulo M.
+
+Notice that
+
+    3l = 3j - 3z/r = 3j - z r^2,
+
+using r^3 = 3. The t sign can be omitted since Ufast is even.
+
+If (28) holds, Lemma 3 proves exactly the translation-uniform error bound you asked for:
+
+    |nonzero-frequency error| <= 0.38 sqrt(M).
+
+The arithmetic content yet to be proved is entirely in (28). The chirp estimate, the weighting, and the reductions to (28) do not require any conjectural equidistribution.
+
+### A finite, truncated sufficient condition
+
+One need not sum over the whole torus to prove (28).
+
+Because all weights are nonnegative and sum to one, it suffices to exhibit a saving of 0.62 from the trivial bound of 1.
+
+Set
+
+    J0 = 160,
+    Z0 = 24.
+
+For each pair in this small box define
+
+    v = 3j - z r^2 mod M,
+
+    saving(j,z) =
+        1                     if v = 0,
+        1-Ufast_M(1/v)        otherwise.
+
+Then the following finite inequality suffices:
+
+    sum_{|j|<=160, |z|<=24}
+             p_j P(z) saving(j,z)
+
+        >= 0.62.                                      (29)
+
+There is no tail estimate in this assertion. We have assigned zero saving to every omitted frequency. The treatment of v = 0 is because those terms are absent from the nonzero-frequency error.
+
+The symmetry
+
+    (j,z) -> (-j,-z)
+
+halves the computational work.
+
+Here is pseudocode for the certificate using exact weights, to make the normalization unambiguous.
+
+    def bound_one_root(M, r):
+        a = floor(0.00472*M)
+        N = floor(0.19499*M)
+
+        # Exact hexagon and square Fourier marginals.
+        p = hexagon_marginal(M, a, range(161))
+        P = fejer_marginal(M, N, range(25))
+
+        R = r*r % M
+        saving = 0
+
+        for z in range(25):
+            mult = 1 if z == 0 else 2
+
+            for j in range(-160, 161):
+                v = (3*j - z*R) % M
+
+                if v == 0:
+                    gain = 1
+                else:
+                    d = inverse_mod(v, M)
+
+                    h0 = 51
+                    L = 1
+
+                    for h in range(1,51):
+                        e = centered_abs(h*d, M)
+
+                        if e <= 2*a:
+                            h0 = min(h0,h)
+                            rho = 1 if e <= a else 0.5
+                            L += (1 + (h <= 25))*rho
+
+                    U = min(1, c(h0), c(51)*sqrt(L))
+                    gain = 1-U
+
+                saving += mult*p[abs(j)]*P[z]*gain
+
+        return 1-saving
+
+A return value <= 0.38 certifies (28) for that root.
+
+There are some substantial optimizations available for turning this into an exhaustive certificate.
+
+### 6.1. Avoid real-space hexagon computation
+
+For fixed j != 0,
+
+    sum_u sin^2(pi j L_u/M)
+       = (2a+1)/2
+         - (1/2) sum_u cos(2 pi j L_u/M).
+
+The latter sum is a geometric progression on each half of the hexagon.
+
+Thus p_j takes O(1) trigonometric evaluations instead of O(a) operations. For j = 0 the sum of L_u^2 has a closed polynomial form.
+
+Alternatively, for an exhaustive certificate over M >= 10^8, one can use universal lower bounds for the weights that are independent of M.
+
+For example, put A = 0.00472. For j >= 1 let
+
+    I_j = 1/2 -
+          (sin(12 pi j A)-sin(6 pi j A))/(12 pi j A).
+
+This is the integral
+
+    integral_0^1 sin^2(3 pi j A (2-x)) dx.
+
+A conservative lower bound valid for M >= 10^8 is
+
+    p_j^- =
+       0.9999 * 2/(9A (pi j)^2)
+         * max(0, I_j - 8 pi j/10^8).                 (30)
+
+To see this, use the two halves u = 1,...,a, compare their normalized sine-squared arguments with the indicated integral, and use the Lipschitz bound for sin^2. The discrepancy from the floor in a, the extra 1 in L_u, and the endpoint Riemann-sum error together cost at most 8 pi j/M in this integral. Dropping u = 0 is harmless for a lower bound. Finally use sin(pi j/M) <= pi j/M.
+
+For j = 0 one can use
+
+    p_0^- = 0.9999 * 14A/3.
+
+Similarly, for z >= 1 and sigma = 0.19499 one can use
+
+    P_z^- =
+       max(0, |sin(pi sigma z)| - pi z/10^8)^2
+             / (sigma (pi z)^2),
+
+and
+
+    P_0^- = sigma - 10^(-8).
+
+These formulas allow the entire weight table in (29) to be precomputed once with directed rounding. There are only 161*25 distinct weight products.
+
+### 6.2. Avoid computing 50 multiples per inverse
+
+The function in (25) can be bounded above by a step function of the single real variable
+
+    x = d/M in [0,1).
+
+For example, partition [0,1) into 2^19 equal bins. For each bin I and h <= 50, check the minimum of
+
+    distance(hx, Z),    x in I.
+
+Use that minimum in defining the upper bounds R_a, replacing a/M by 0.00472.
+
+This gives an upper bound on L_51 for the whole bin and a lower bound on h0. Since c(D) is decreasing in this range, it gives a certified upper bound for Ufast.
+
+Thus a frequency calculation becomes a modular inverse followed by a fixed-table lookup.
+
+This is one place where the small numerical width 0.00944 is especially convenient.
+
+### 6.3. Batch inversion
+
+For fixed r, all the nonzero quantities
+
+    3j - z r^2
+
+in the test box can be inverted by prefix products and a single modular inverse, with a backward pass.
+
+Also, since every retained term is a nonnegative saving, one may process the frequencies in decreasing order of their precomputed weight, stopping as soon as the saving exceeds 0.62.
+
+I would expect that to matter a good deal more than optimizing the table lookup.
+
+I have not benchmarked this exhaustive calculation. Its advantage over computing ends is that its cost per root does not grow linearly with M.
+
+### 6.4. What I am unsure of
+
+The potential problem is not the occasional very small d. Any weight with a strong resonance can simply receive a poor bound.
+
+It is the possibility of an exceptional r for which an unusually large weighted fraction of the values
+
+    (3j-zr^2)^(-1) mod M
+
+have strong short resonances simultaneously.
+
+The condition r^3 = 3 gives the following exact arithmetic restriction on each such resonance:
+
+If
+
+    |h/(3j-zr^2)|_M <= 2a,
+
+then there is an integer e with |e| <= 2a satisfying
+
+    e(3j-zr^2) = h mod M.
+
+Cubing yields
+
+    (3je-h)^3 = 9 z^3 e^3 mod M.                    (31)
+
+This is a genuine restriction, but the allowed e at this scale is too large for a direct norm lower bound to eliminate the resonance.
+
+I do not have an analytic bound on the weighted number of simultaneous resonances that proves (28). My recommendation would be to test (29) first, before attempting a more elaborate argument with (31).
+
+If the truncated certificate already passes by a margin, it might be preferable simply to certify the finite range computationally. If it fails at some roots, the next step would be to use the full minimum (23), rather than Ufast, on exactly those roots.
+
+## 7. Why a successful certificate would prove the requested theorem
+
+Let me check the other constants independently, so that the target for the arithmetic lemma is clear.
+
+A block of approximately 0.13m consecutive cube positions has total drift
+
+    9*0.13 = 1.17.
+
+After accounting for the unit free interval, there is at least
+
+    0.17 - O(1/M)
+
+of compatible length. If that length is divided between the two ends, one of them supplies a triangle of width at least
+
+    0.085 - O(1/M).
+
+If the block does not contain a full free interval, the available compatible portion is no worse. A compatible component that straddles h = 3n can be divided at that point, again leaving a suitable single branch.
+
+Taking H = 0.08496 leaves much more than sufficient room for the O(1) positional exclusions and the exact factor b/m in the carry condition.
+
+In particular, discard the low square position 0, as your computation indicates. One can also discard several additional initial positions at both ends and still fit the square weight with N = floor(0.19499M).
+
+The normalized main term is
+
+    NB/(M^2 sqrt(M)).
+
+For our a and N, at M = 10^8 it is greater than 0.3908, and it increases essentially as sqrt(M).
+
+We need a slightly stronger square-progression discrepancy estimate than the 0.04 in my earlier Lemma 1. This follows quite easily in the present range.
+
+Use the earlier notation V(j) and P_rel(z), with P_rel(0) = 1, and split at
+
+    J = 0.62 M^(1/3).
+
+For the small frequencies use
+
+    |rj|_M >= 0.65 M^(1/3),
+
+and the elementary sine estimate to get
+
+    P_rel(rj)
+        <= (M/(2N*0.65 M^(1/3)))^2
+        <= 15.7 M^(-2/3).
+
+Also, by Parseval on the vertical profile,
+
+    sum_j V(j) <= M(2a+1)/B < 47.2.
+
+Thus their combined contribution is less than 0.00345 for M >= 10^8.
+
+For the large frequencies, the geometric-series bound on each vertical interval gives
+
+    sqrt(V(j)) <= (2a+1)/(B |sin(pi j/M)|).
+
+Since |j| > J,
+
+    sqrt(V(j)) < 0.0524
+
+throughout this range. Using
+
+    sum_z P_rel(z) = M/N
+
+shows that the remaining discrepancy is less than 0.0114.
+
+Hence the total relative discrepancy is less than 0.015.
+
+In particular the main term, after discrepancy, divided by sqrt(M), is at least
+
+    0.985 * 0.3908 > 0.3849.
+
+So the proposed error bound 0.38 would suffice even with these fairly crude estimates.
+
+For M >= 7*10^8 the same main-term lower bound is greater than 1:
+
+    0.3849 sqrt(7) > 1.018.
+
+Consequently the original absolute-value Gauss-sum error bound already works there.
+
+That is why (28) only needs to be established on the finite interval
+
+    10^8 <= M <= 7*10^8.
+
+And an important benefit of the lemma is that it no longer requires the two-triangle cancellation argument. The single hexagon suffices, if the arithmetic inequality holds.
+
+## 8. A cheaper approach to (ii): look up the square, do not enumerate it
+
+There is a separate observation about the open configuration that may make an exhaustive proof much cheaper than either of us has been assuming.
+
+The square position corresponding to a compatible cube is unique modulo M. In the notation of the torus criterion it is
+
+    p = r^(-1) (Q(k)+n) mod M,                        (32)
+
+where n is the relevant integer in the compatibility branch.
+
+Thus for each cube position one can compute the only possible colliding square position in constant time, without generating a square progression or storing a set of its values.
+
+In the open configuration, I would not restrict the square position to a short interval near zero. I think that would sacrifice precisely the density that makes the initial-strip collision cheap.
+
+Indeed, if both k and p are restricted to intervals of length about sqrt(M/3), the random-model expected number of matches in a compatible strip of width w is only about
+
+    w/3.
+
+For w in [0.032,0.138], this is much less than one. Your own measurement that p is spread across the end is consistent with this.
+
+Instead, use the entire square window, discard position 0 at the low end, and restrict only the cube position to the first few thousand positions of the initial strip.
+
+Here is an exact procedure.
+
+Choose any consecutive interval I of allowed square positions of length
+
+    |I| >= 0.3899M
+
+within the proposed end of length 0.13m, avoiding boundary exceptions.
+
+For each initial cube position k:
+
+1. Compute h(k) exactly.
+
+2. Find the integer n such that
+
+       -1 < h(k)-3n < 1,
+
+   if there is one. It is unique.
+
+3. Compute
+
+       p = r^(-1)(Q(k)+n) mod M,
+
+   and lift it to the square position interval I if possible.
+
+4. If such a lift exists, compute
+
+       y = frac((b/m)theta_S + rp/M).
+
+   Check the exact integer-rational condition
+
+       0 <= y + (b/m)(h(k)-3n) < 1.
+
+A success is a proof of a collision, with explicit square and cube positions.
+
+No digits need to be expanded and no array of size M is required.
+
+There is also a useful recurrence for this particular initial strip. As long as n remains constant,
+
+    p(k+1)-p(k)
+        = r^(-1)(P' + 3tk) mod M,
+
+and hence
+
+    p(k+2)-2p(k+1)+p(k)
+        = t r^2 mod M.                                (33)
+
+So after initialization the whole test can be done using modular additions, comparisons and the linear drift of h.
+
+Even the fractional carry coordinate can be maintained cheaply. Under (32),
+
+    rp = Q(k)+n mod M,
+
+and therefore
+
+    y = frac((b/m)theta_S + (Q(k)+n)/M).
+
+One need not multiply p by r at each step.
+
+The point is that the test checks the two parts of the collision condition against the two quadratic sequences
+
+    Q(k) mod M,
+    r^(-1)(Q(k)+n) mod M,
+
+each with a constant second difference, plus a linearly moving boundary.
+
+### How short a test might suffice?
+
+In the worst part of the open configuration, take
+
+    w1 = 0.032,
+    M = 10^8.
+
+Over the first 4096 positions the drift changes by less than
+
+    3*4096/M < 0.000123.
+
+Thus the compatible width stays above 0.03187.
+
+The random-model expectation for matches against the full allowed square interval is then at least approximately
+
+    4096 * 0.3899 * 0.03187 > 50.
+
+This is an expectation, not a rigorous lower bound.
+
+But it suggests a very inexpensive exhaustive computation:
+
+* Use the existing analytic single-triangle result to eliminate every end except the open configuration.
+* On each of the remaining ends, run the recurrence test for at most 4096 cube positions.
+* Record the exceptional survivors, if any.
+* Only those survivors require more expensive treatment.
+
+For generating the digits of K3 from a root r, the relation
+
+    r x' = t mod M
+
+gives simply
+
+    x' = t r^(-1) mod M,
+    x = 3x'.
+
+Thus the enumeration may be organized by roots of r^3 = 3, exactly as in the Fourier certificate.
+
+I regard this as a promising computational alternative to the uniform analytic lemma. It is special to the real end configurations, makes no assertion about arbitrary translations, and uses the fact that the square position can be anywhere in the long proposed end.
+
+I do not have a proof that 4096 always suffices. Establishing that computationally on the required finite range would, however, be a valid proof in conjunction with the unconditional large-M estimate. One could equally allow a longer fallback scan on exceptional digits.
+
+## 9. Specific tests that could falsify these ideas
+
+I would run the following three tests, in this order.
+
+### Test 1: the arithmetic certificate, without any digit computations
+
+For your primes
+
+    M = 1,000,003,
+        2,000,003,
+        5,000,081,
+        10,000,019,
+
+and for the roots r you already have, evaluate the truncated saving (29).
+
+For these smaller primes use the exact finite-M weights p_j and P(z), not the universal lower weights (30), which were derived for M >= 10^8.
+
+Record
+
+    C_cert = 1 - truncated saving,
+
+and separately the contributions from z = 0 and z != 0.
+
+My prediction is:
+
+    C_cert < 0.38
+
+for each of these roots, with room to spare for most of them.
+
+I would especially like to see the result for M = 1,000,003, r = -100. That root is particularly interesting because a very small integer representative of r might produce atypical correlated resonances.
+
+A value >= 0.38 would refute the proposed truncated certificate at that root. It would not refute Lemma 3, but it would indicate whether the full Gram bound (23), a larger truncation box, or more information about the resonances is necessary.
+
+### Test 2: the individual chirp bounds
+
+For the same primes, select the frequencies
+
+    |j| <= 30,    |z| <= 6,
+
+and compute, for each l != 0,
+
+    d = (3tl)^(-1),
+    h0,
+    L_51(d),
+    Ufast_M(d).
+
+Now compute the actual normalized quadratic i-sum (20), varying beta.
+
+The deterministic prediction is
+
+    max_beta E(j,l) <= Ufast_M(d).
+
+One need not search every beta to look for a counterexample. Random beta, the actual translation beta, and beta aligning the stationary phase with the center of the frequency weight are all useful.
+
+More specifically, for any coefficient with
+
+    |hd|_M > 2a    for all 1 <= h <= 50,
+
+my prediction is
+
+    E(j,l) < 0.212
+
+for every beta.
+
+Any violation would indicate an error in the chirp-orthogonality argument itself, rather than in the averaging conjecture.
+
+### Test 3: initial-strip lookup against the full square window
+
+For your 45 measured ends in the open configuration, ignore where their actual first collision occurred. Instead, give the square the entire allowed interval up to 0.13m, excluding the exceptional low position 0.
+
+Use (32) to find the first cube position colliding with a square anywhere in that longer interval.
+
+Record
+
+    k_lookup,
+    p_lookup,
+    w1,
+    0.39*w1*k_lookup.
+
+The heuristic predicts that the last quantity should be of order one, not of order sqrt(M) or a positive power of M. In particular, I would expect nearly all examples with M >= 10^6 to have k_lookup below 500, and all of them below 4096.
+
+An example with k_lookup > 4096 would refute that proposed short computational cutoff. A systematic increase of 0.39*w1*k_lookup with M would suggest that there is significant arithmetic structure in the initial strip that the simple density model misses.
+
+The distinction between k_lookup and the first collision in J or K is essential: the lookup is allowed to use a square position that the actual growing end has not reached yet.
+
+## 10. On your extremality remark
+
+I agree with the continuous version of your argument, with a qualification about passing to the finite cyclic problem.
+
+For a positive-definite weight centered at a chosen point and supported in a triangle T, its support must also lie in the reflection of T about that center. The maximal symmetric intersection has area 2/3 of the triangle, attained at the centroid. It is the familiar centrally symmetric hexagon.
+
+For this centrally symmetric hexagonal tile, the Turan extremal value is one quarter of its area in dimension two, attained by the normalized autocorrelation of its half-scale copy.
+
+Thus the hexagon construction is the natural extremizer in that continuous positive-definite class. An exact discrete extremality assertion needs some care about the ambient finite group, lattice rounding and tiling, but I would not expect a useful constant factor to be obtainable there.
+
+The new argument does not attempt to improve that extremizer. It uses the fact that the extremizer already comes with an unusually useful square root in frequency space.
+
+---
+
+My preferred next step is Test 1. The central question has now become rather concrete:
+
+    Is the weighted distribution of the first 50 multiples
+    of (3j-zr^2)^(-1) good enough to make (29) hold?
+
+That is a substantially smaller arithmetic problem than bounding the original translated quadratic counts. In particular, it separates the issue of individual Gauss-phase cancellation, for which Lemma 3 gives a uniform explicit saving, from the remaining issue of simultaneous exceptional inverse coefficients. The latter is the part I have not resolved.

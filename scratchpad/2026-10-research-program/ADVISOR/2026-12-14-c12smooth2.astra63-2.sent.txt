@@ -1,0 +1,581 @@
+I get a positive prediction for **all four unit classes**. The improvement for (C) is to use several points on the determinant-one line, on **both** sides of zero, and to use the arithmetic of the approximation error when only a few small blocked denominators remain. For (B), I get a different certificate using adjacent Farey fractions and the curvature congruence.
+
+Here are the parameters I would test.
+
+| \(b\) | \(m\) | New test | Parameters | Prediction |
+|---|---|---|---|---|
+| 9,000,005 | \(4\cdot13\cdot17\cdot10181\) | Extended neighbour | even parity, \(J=1542\) | PASS |
+| 9,000,022 | \(3\cdot17\cdot109\cdot1619\) | Extended neighbour | odd parity, \(J=2601\) | PASS |
+| 9,000,025 | \(8\cdot3\cdot11\cdot73\cdot467\) | Extended neighbour | even parity, \(J=1722\) | PASS |
+| 9,000,008 | \(277\cdot32491\) | Curvature split + Farey | \(v\ge2\): rectangle \(J=1137\); \(v=1\): Farey order 1137 | PASS |
+
+These are predictions from the calculations below, not measured results. I give the reductions for the first three explicitly, including which curvature information is needed. For the last one I give a short exact-integer falsification test; that is the prediction for which I would particularly like independent computational confirmation.
+
+## 1. Blocked denominators: use the whole determinant-one line
+
+Continue to use your \(R_j\) table, with the convention \(R_{-j}=R_j\). In particular, for a known lower bound \(v_0\) on the curvature numerator at \(a\), use
+
+\[
+ R_{a,k}(v_0)=\frac{m}{b}
+ \min\left(\frac1{4a},\frac{H_Sv_0}{2ar}\right),
+ \qquad S=\left\lfloor\frac{N-a|k|}{M}\right\rfloor.
+ \tag{23}
+\]
+
+Everything in this section is for units. An inadmissible divisor gives radius zero.
+
+Take the primitive Dirichlet approximant, and change the sign of \(\alpha\), if needed, so that
+
+\[
+ j\alpha=p+\delta,\qquad
+ 0<\delta\le U=\frac1{J+1},\qquad (p,j)=1.
+\]
+
+The sign change is harmless for all reflection radii and curvature numerators.
+
+For \(j>1\), define \(i\) by
+
+\[
+ 1\le i<j,\qquad ip\equiv-1\pmod j.
+\]
+
+### Lemma 7 — extended neighbour
+
+For every integer \(\ell\), put \(k=i+\ell j\). Then
+
+\[
+ \boxed{\qquad
+ \|k\alpha\|\le\frac{|1-k\delta|}{j}.
+ \qquad} \tag{24}
+\]
+
+In particular, the blocked denominator \(j\) is rescued whenever one of these \(k\) satisfies
+
+\[
+ \boxed{\qquad |1-k\delta|<jR_{|k|}.\qquad} \tag{25}
+\]
+
+**Proof.** We have \(kp\equiv-1\pmod j\), so
+
+\[
+ k\alpha=\frac{kp+k\delta}{j}
+         =\text{integer}+\frac{k\delta-1}{j}.
+\]
+
+That proves both assertions. \(\square\)
+
+The important changes from Lemma 4 are:
+
+* \(k\) need not be smaller than \(j\);
+* \(k\) may be negative;
+* one can exploit a lower bound on \(\delta\) from failure of the direct test;
+* different values of \(k\) can cover different parts of the allowed \(\delta\)-interval.
+
+The last point gives an immediate general-purpose implementation.
+
+### 1.1 Exact interval check
+
+For a blocked \(j\), initially the part left to certify is
+
+\[
+ \mathcal E_j=[R_j,U].
+\]
+
+One can discard the endpoint \(U\) when the stronger approximation theorem being used makes that endpoint impossible; I will not need that here.
+
+For each possible \(i\) prime to \(j\), the interval rescued by \(k=i+\ell j>0\) is
+
+\[
+ \mathcal B_{j,k}=
+ \left(\frac{1-jR_k}{k},\,\frac{1+jR_k}{k}\right).
+ \tag{26}
+\]
+
+For \(k<0\) it is
+
+\[
+ \mathcal B_{j,k}=
+ \left(-\infty,\frac{jR_{|k|}-1}{|k|}\right)
+\]
+
+intersected with the positive half-line.
+
+Thus the sufficient condition is
+
+\[
+ \boxed{
+ \forall i\in[1,j-1],\ (i,j)=1:
+ \quad
+ \mathcal E_j\subset
+ \bigcup_{\substack{k\equiv i\pmod j\\0<|k|\le K}}
+ \mathcal B_{j,k}.
+ }
+ \tag{27}
+\]
+
+All the intervals have rational endpoints. This is an ordinary interval-union check, with open endpoints.
+
+Unlike the previous all-\(i\) check, this does **not** ask every \(i\) to meet a particular radius requirement. It asks every determinant-one line to have a suitable point, possibly different points for different errors.
+
+There is an additional useful restriction on \(\delta\). Write
+
+\[
+ f=(j,m).
+\]
+
+For all three (C) examples in the question, \(\alpha\) is a unit residue divided by \(m\). For the even parity this uses \(4\mid m\), since
+
+\[
+ \alpha\equiv\frac{(1+m/2)X}{m}\pmod1,
+ \qquad (1+m/2,m)=1.
+\]
+
+Consequently
+
+\[
+ \boxed{
+ \delta=\frac{fs}{m},
+ \qquad s\ge1,\qquad
+ \left(s,\frac mf\right)=1.
+ }
+ \tag{28}
+\]
+
+This follows simply by writing \(j y-pm=fs\), where \(\alpha=y/m\), and dividing out \(f\).
+
+Moreover,
+
+\[
+ \boxed{\quad
+ is\equiv \frac mf\pmod{j/f}.
+ \quad} \tag{29}
+\]
+
+Indeed \(i(jy-pm)\equiv m\pmod j\).
+
+Equations (28)–(29) allow one to check only the surviving error lattice points of (27), not all real errors. They are particularly effective when \(j\) itself is a divisor of \(m\).
+
+Finally the curvature information supplied by (28) is
+
+\[
+ \frac jf\,y\equiv s\pmod{m/f}.
+ \tag{30}
+\]
+
+For odd parity \(y=X\). For even parity \(y=(1+m/2)X\bmod m\); in particular \(y\equiv X\) modulo every odd divisor of \(m\).
+
+One need only use (30) modulo the small curvature moduli of interest. There is no need to reconstruct a digit.
+
+### 1.2 A cheap way to avoid the all-\(i\) loop
+
+In the examples below, the following two observations usually suffice instead of (27).
+
+Suppose all the usable \(k\)'s in a progression have radius at least \(R\).
+
+* If \(0<k\le 2/U\), then
+  \[
+  |1-k\delta|\le1.
+  \]
+  Thus \(jR>1\) suffices.
+* If the usable positive \(k\)'s have gaps at most \(L\), and there is a usable \(k\) within \(L/2\) of \(1/\delta\), then
+  \[
+  |1-k\delta|\le L\delta/2.
+  \]
+  Thus \(L\delta/2<jR\) suffices.
+
+One can also use just the last usable \(k\le K\), with the two endpoint inequalities in (25).
+
+These are essentially progression-level versions of the interval-union test. They give quite short certificates for the three specified bases.
+
+## 2. Predictions for the three (C) examples
+
+In the calculations below write \(c=m/b\), so \(c\) is just below 1. I retain it in the radius formulas.
+
+### 2.1 \(m=4\cdot13\cdot17\cdot10181\): PASS at \(J=1542\)
+
+Here \(N=899995\). Use even parity.
+
+The principal auxiliary divisor is not a large one: it is \(a=34\). Its useful feature is the remarkably long *flat* part of its radius table.
+
+The following lower bounds hold.
+
+| \(a\) | \(M\) | \(r\) | Range of \(k\) | Guaranteed radius, if admissible |
+|---:|---:|---:|---:|---:|
+| 34 | 264706 | 17 | \(k\le3114\) | \(c/1156\) |
+| 68 | 132353 | 68 | \(k\le1542\) | \(6c/9248\) |
+| 52 | 173077 | 52 | \(k\le1542\) | \(2c/5408\) |
+| 442 | 20362 | 221 | \(k\le1105\) | \(90c/195364\) |
+
+For \(a=34\) the admissibility condition in this range is just that \(k\) be odd and not divisible by 13.
+
+Put
+
+\[
+ R=\frac{c}{1156},\qquad
+ L=\frac{2c}{5408},\qquad
+ U=\frac1{1543}.
+\]
+
+In particular \(U<R\).
+
+**Direct branch.** If \(13\nmid j\), use \(a=68\). Its guaranteed radius exceeds \(U\).
+
+We therefore only have to handle \(13\mid j\). Every point \(k=i+\ell j\) on the determinant-one line is prime to 13.
+
+**Branch \(13\mid j,\ 17\nmid j\).** The direct divisor \(a=52\) gives \(\delta\ge L\) in the remaining case.
+
+The odd positive points \(k=i+\ell j\) have spacing at most \(2j\). The target \(1/\delta\) satisfies
+
+\[
+ 1543\le\frac1\delta\le\frac1L<2705.
+\]
+
+If the nearest odd point lies in \([1,3114]\), its error in (24) is at most \(\delta<R\). Otherwise the last odd point below 3114 is greater than \(3114-2j\).
+
+For the latter case the sufficient inequality is
+
+\[
+ jR+(3114-2j)L>1.
+ \tag{31}
+\]
+
+It holds throughout \(1\le j\le1542\): its coefficient of \(j\) is positive and \(3114L>1\).
+
+**Branch \(221\mid j,\ j\) odd.** The possible denominators are \(221,663,1105\). The direct divisor \(442\) gives an even better lower bound on the remaining \(\delta\) than \(L\). The preceding argument applies unchanged.
+
+**Branch \(221\mid j,\ j\) even.** The possibilities are \(442,884,1326\). Now all points on the determinant-one line are odd, and their spacing is \(j\), not \(2j\).
+
+* At \(j=1326\), \(jR>1\), so use \(k=i\).
+* At \(j=442\) the direct divisor \(884\) gives radius at least \(c/3536\). Use the last-point inequality
+  \[
+  442R+(3114-442)c/3536>1.
+  \]
+* At \(j=884\), split by the curvature numerator \(v_{884}\).
+
+For this last case, if \(v_{884}\ge7\), the direct divisor 884 gives
+
+\[
+ R_{884,884}\ge\frac{175c}{1562912}.
+\]
+
+The required inequality is
+
+\[
+ 884R+(3114-884)\frac{175c}{1562912}>1.
+ \tag{32}
+\]
+
+It holds, with left side approximately \(1.014\).
+
+If \(v_{884}<7\), it is one of \(1,3,5\), since the numerator is a unit modulo 884. The curvature relation is
+
+\[
+ v_{34}\equiv\pm13v_{884}\pmod{17},
+\]
+
+up to taking distance to zero. Therefore \(v_{34}\ge2\). The radius at \(a=34\) is at least \(2R\), and \(884(2R)>1\). Take \(k=i\).
+
+This completes the certificate.
+
+**Prediction:** even parity, \(J=1542\), table through \(K=3114\), with just the two curvature groups \(v_{884}<7\) and \(v_{884}\ge7\), passes.
+
+The role of the curvature split here is quite specific. The failing direct divisor has small curvature only when the divisor used on the neighbour line has better curvature.
+
+---
+
+### 2.2 \(m=3\cdot17\cdot109\cdot1619\): PASS at \(J=2601\)
+
+Here \(N=899997\). Use odd parity, \(U=1/2602\).
+
+Only three divisors are needed:
+
+\[
+ \begin{array}{c|r|r}
+ a&M&r\\ \hline
+ 51&176471&51\\
+ 109&82569&109\\
+ 327&27523&327
+ \end{array}
+\]
+
+**Direct branch.** For \(j\le2601\) prime to \(109\cdot1619\), \(a=51\) has \(S\ge4\), and hence
+
+\[
+ R_{51,j}\ge\frac{2c}{5202}>\frac1{2602}.
+\]
+
+We are left with the multiples of 109 and the single denominator 1619.
+
+#### The denominator \(j=1619\)
+
+This is an especially neat application of the error grid.
+
+Equation (28) gives
+
+\[
+ \delta\in\left\{\frac{1619}{m},\frac{3238}{m}\right\}.
+\]
+
+Thus
+
+\[
+ X\equiv\pm1,\ \pm2\pmod{5559},
+ \qquad 5559=3\cdot17\cdot109.
+\]
+
+The curvature numerators at the three divisors satisfy
+
+\[
+ v_{51}\ge11,\qquad v_{109}\ge3,\qquad v_{327}\ge55.
+\]
+
+For example, the relevant multipliers \(M\bmod r\) are respectively \(11,56,55\), and the assertion follows by multiplying by 1 or 2 and taking distance to zero.
+
+Take \(k=i<1619\).
+
+* If \(109\nmid i\), use \(a=51\).
+* If \(109\mid i\), use \(a=327\).
+
+In both cases \(i\) is prime to 1619. In the second case \(i\) cannot be divisible by 17, since \(17\cdot109>1619\).
+
+The guaranteed radii exceed \(1/1619\). For the second case the limiting radius is at least \(c/1308\).
+
+So the formerly blocked denominator 1619 is completely rescued by its **two possible error numerators**.
+
+#### Multiples of 109 prime to \(3\cdot17\)
+
+For \(j\le2180\), \(a=109\) gives \(S\ge8\) and is direct.
+
+The only remaining denominators in this category are \(2398\) and \(2507\). They have \(S=7\), giving radius \(9c/23762\). This is slightly less than \(U\), but (28) gives
+
+\[
+ \delta\le\frac{31\cdot109}{m}
+             <\frac{9c}{23762}.
+\]
+
+Thus these two pass directly on the error grid.
+
+#### Multiples of 327
+
+The possible denominators are \(327,654,\ldots,2289\). The first three pass directly at \(a=327\).
+
+For the remaining four, failure at \(a=327\) forces the following curvature bounds:
+
+| \(j\) | \(S\) at 327 | \(H_S\) | Necessary \(v_{327}\) for direct failure |
+|---:|---:|---:|---:|
+| 1308 | 17 | 64 | \(\le1\) |
+| 1635 | 13 | 36 | \(\le2\) |
+| 1962 | 9 | 16 | \(\le5\) |
+| 2289 | 5 | 4 | \(\le20\) |
+
+But the curvatures obey
+
+\[
+ v_{109}\equiv\pm3v_{327}\pmod{109}.
+\]
+
+For these ranges this implies \(v_{109}\ge3\).
+
+Now \(i\) is prime to 3 and 109. Use \(k=i\) at divisor 109 unless \(17\mid i\) or \(1619\mid i\). In either exceptional case use \(k=i-j<0\).
+
+For the four listed \(j\)'s, the exceptional \(i\)'s have \((j-i,17\cdot1619)=1\), as is checked just by reducing \(j\), \(1619\), and their differences modulo 17.
+
+The negative-neighbour inequalities are
+\[
+ j\min_{1\le k<j}R_{109,k}(3)>1+jU.
+ \tag{33}
+\]
+
+Here the minimum is over admissible \(k\) only. The lower bounds on \(H\) are respectively \(16,12,12,9\), so (33) holds in all four cases.
+
+This is a useful place where allowing the **negative** neighbour saves work.
+
+#### The last denominator \(j=1853=17\cdot109\)
+
+By (28),
+
+\[
+ \delta=\frac{1853}{m}.
+\]
+
+Every \(i\) is prime to 17 and 109.
+
+If \(i\) is prime to \(3\cdot1619\), use \(k=i\) at \(a=109\). The radius bounds are \(16c/23762\) up to 1447 and \(12c/23762\) thereafter. Substitution in (25) suffices.
+
+Otherwise use \(k=i+j\). This is prime to \(3\cdot17\cdot1619\), by the exceptional conditions just stated and the fact that \(3238-j=1385\) is not one of the exceptional \(i\)'s.
+
+The following three lower bounds suffice for (25):
+
+\[
+\begin{array}{c|c}
+ k\text{ range}& R_{109,k}\text{ at least}\\ \hline
+ 1854\ldots2196&12c/23762\\
+ 2197\ldots2954&9c/23762\\
+ 2955\ldots3705&6c/23762 .
+\end{array}
+\]
+
+For instance, in the last range the smaller endpoint gives
+
+\[
+ \frac{1853\cdot6c}{23762}
+     +2955\frac{1853}{m}>1.
+\]
+
+The upper inequality of (25) is immediate, since \(k\delta<1\).
+
+**Prediction:** odd parity, \(J=2601\), \(K=3705\), using only \(51,109,327\), passes.
+
+---
+
+### 2.3 \(m=8\cdot3\cdot11\cdot73\cdot467\): PASS at \(J=1722\)
+
+This example admits a useful simplification: construct a particularly good uniform radius table restricted to **odd** indices, before doing any approximation.
+
+Here \(N=899997\), \(U=1/1723\). Use even parity.
+
+#### A paired-curvature radius
+
+Consider \(a=66,132\). Their data are
+
+\[
+ (M_{66},r_{66})=(136364,33),\qquad
+ (M_{132},r_{132})=(68182,66).
+\]
+
+Both divisors are admissible at every odd \(k\) prime to \(73\cdot467\).
+
+The curvature numerators satisfy
+
+\[
+ v_{66}\equiv\pm2v_{132}\pmod{33}.
+\]
+
+Consequently either \(v_{66}\ge2\), or \(v_{66}=1\) and \(v_{132}=17\). The second assertion uses that \(v_{132}\) is an odd unit modulo 66.
+
+For all such \(k\le3305\), the respective lower bounds on \(S\) are 5 and 6. Substituting the two alternatives gives the uniform guarantee
+
+\[
+ \boxed{
+ R_k^{\rm pair}\ge R:=\frac{8c}{4356}
+ \quad
+ (k\le3305,\ (k,2\cdot73\cdot467)=1).
+ }
+ \tag{34}
+\]
+
+For \(3305<k\le3444\) the same argument gives \(R_k^{\rm pair}\ge R/2\).
+
+Notice the meaning of this refinement. At a particular \(k\) we are entitled to use the better divisor **for that curvature class**. We do not need either divisor individually to have the displayed worst-case radius.
+
+More generally the paired-radius table for two divisors is
+
+\[
+ \underline R_{a,a',k}
+  =\min_{\text{compatible curvature residues}}
+       \max(R_{a,k},R_{a',k}).
+ \tag{35}
+\]
+
+For this pair the compatibility calculation reduces to the two alternatives above. No residue enumeration is necessary.
+
+#### Direct denominators not divisible by 73 or 467
+
+* For odd \(j\), use (34).
+* For even \(j\) not divisible by 3, use \(a=88\). It has \(S\ge7\) and
+  \[
+  R_{88,j}\ge9c/15488>U.
+  \]
+* For \(6\mid j\), use \(a=264\). If \(j\le955\) then \(S\ge19\), \(H\ge81\), enough for the direct test.
+
+For the remaining multiples of 6, \(j\ge956\), \(i\) is odd. The three points \(i,i-j,i+j\) are all odd. Each of the primes 73 and 467 divides at most one of these three points, since neither divides \(j\). Therefore at least one is usable at the paired divisor.
+
+For the negative point the sufficient inequality is \(jR>1+jU\), which holds from 956 onwards. For a positive point of length at most 3305 use \(jR>1\). If the positive point exceeds 3305, we have \(j\ge1653\), and \(jR/2>1\).
+
+This disposes of all denominators prime to \(73\cdot467\).
+
+#### Large blocked denominators
+
+Suppose now \(73\mid j\) or \(467\mid j\), with \(j\ge546\). In this range \(jR>1\).
+
+One blocking prime is automatically avoided by the entire determinant-one line. We only need an odd point avoiding the other prime.
+
+For even \(j\), use \(i\) or \(i+j\). Both are odd, and at most one is divisible by the remaining blocking prime. In the present list of denominators their lengths are at most 3305.
+
+For odd \(j\), let \(k_0\) be the odd one of \(i,i+j\). The odd points have spacing \(2j\).
+
+If \(k_0\le3305\) and is admissible, use it. If it is inadmissible, try \(k_0+2j\) if that is at most 3305, and otherwise use \(k_0-2j\). In the latter case,
+
+\[
+ |k_0-2j|<4j-3305.
+\]
+
+The sufficient negative-point inequality is
+
+\[
+ jR>1+(4j-3305)U,
+ \tag{36}
+\]
+
+which holds throughout \(546\le j\le1722\).
+
+The small possibility \(k_0>3305\) can be treated directly: the only odd blocked \(j\) large enough is \(1679=23\cdot73\), and \(0<2j-k_0<53\), so \(k_0-2j\) is admissible.
+
+#### The small blocked denominators
+
+We now have just eight denominators:
+
+\[
+ 73,\ 146,\ 219,\ 292,\ 365,\ 438,\ 467,\ 511.
+\]
+
+Here is the remainder of the check.
+
+| \(j\) | Direct divisor | Treatment |
+|---:|---:|---|
+| 73, 365, 511 | 146 | Direct; \(S\ge13\) |
+| 219 | 438 | Direct using (28) |
+| 146, 292 | 584 | Direct or target \(1/\delta\) on neighbour line |
+| 438 | 1752 optional | Error-grid branch below |
+| 467 | 934 | Direct or error-grid branch below |
+
+At \(219\), \(f=219\), \(s\le23\), and \(23\cdot219/m<c/1752\), the guaranteed radius.
+
+At \(146,292\), the direct divisor 584 has radius at least \(c/2336\). Thus after direct failure \(1/\delta\le2336/c\). The determinant-one line consists of odd points, none divisible by 73. Avoiding 467 leaves gaps at most \(2j\), so there is an admissible point within \(j\) of \(1/\delta\), of length less than 3305. Its error is at most \(\delta<R\).
+
+At \(438\), the error grid is especially short:
+
+\[
+ \delta=\frac{s}{20548},
+ \qquad s\in\{1,3,5,7,9\}.
+\]
+
+For \(s\ge3\), take the last admissible point \(k\le3305\) on the odd neighbour line. It exceeds \(3305-2\cdot438=2429\). Thus
+
+\[
+ \left|1-\frac{ks}{20548}\right|<438R
+\]
+
+throughout the stated range.
+
+For \(s=1\), equation (30) gives \(X\equiv\pm1\pmod{11}\). Since the multiplier of the curvature at 66 is \(68182\equiv4\pmod{11}\), we have \(v_{66}\ge4\). Use \(k=i<438\) at divisor 66; \(i\) is odd, prime to 73, and smaller than 467. Its guaranteed radius exceeds \(1/438\).
+
+Finally at \(467\),
+
+\[
+ \delta=\frac{s}{19272},
+ \qquad s\in\{1,5,7\}.
+\]
+
+The divisor 934 supplies \(c/3736\), covering \(s=1,5\). For \(s=7\) take the last admissible odd point not exceeding \(1/\delta=19272/7\). Gaps are at most \(4\cdot467\), since we have to avoid 73 on the odd line. Consequently
+
+\[
+ 0\le1-k\delta
+ \le4\cdot467\frac7{19272}<467R.
+\]
+
+This completes the reduction.
+
+**Prediction:** even parity, \(J=1722\), \(K=3444\), with the paired-curvature radius (34) and the indicated small error-grid branches, passes.
+
+This example is my strongest reason for recommending paired-curvature radii in the production implementation. The potential gain is not limited to the few small blocked \(j\)'s. A uniform lower bound almost

@@ -1,0 +1,74 @@
+Cube digits modulo b − 1: making an all-digit collision certificate cover (nearly) every base whose b − 1 is neither prime nor (small)·(prime). I would like depth on one or two ideas, not a survey. "Proved" below means a written proof checked line by line by an independent reader; "measured" means exact integer computation.
+
+=====================================================================================================
+1. SETTING (all proved)
+=====================================================================================================
+
+Base b ≥ 3 with 5 ∤ m, m = b − 1. L = ⌈b/5⌉, h = ⌈L/2⌉ (so h ≈ m/10). For a digit 1 ≤ x ≤ m − 1 put X = x³, g = gcd(x², m), d = gcd(X, m), n = m/d, Y = X/d (gcd(Y, n) = 1). For an integer k let
+
+    Φ(k) = (X/m)·k(k−1)/2 + X·k/m² + X/m³,    C(k) = ⌊b·{Φ(k)}⌋ ∈ {0, …, m}.
+
+C(k) for k ≥ 0 are the digits after the point of (x/m)³ (the "high end"); C(−1), C(−2), … are the b-adic digits of −x³/m³ (the "low end"). The square digits of (x/m)² and x²/m² are an arithmetic progression modulo m with step s = x² mod m, lifted by one on an arc; they have period m/g.
+
+The problem reduces (proved) to: if every digit x has two "ends" J(x) < h and K(x) < h, base b has no number of a certain two-run shape whose square and cube together use every digit exactly once. An end of length N is N consecutive square digits and N consecutive cube digits, all 2N pairwise distinct. Consequences used:
+
+- Lemma 0. If every N consecutive integers contain k ≠ k′ with C(k) = C(k′), then J(x) ≤ N − 1 and K(x) ≤ N + 5. So a cube–cube collision in every window of N = h − 6 positions is enough for digit x.
+- Square period: digits with g ≥ 11 have both ends < h; g = 10 is impossible. So only g ∈ {1, 2, 3, 4, 6, 7, 8, 9} matters: x is prime to every prime of m other than 2, 3, 7. The digits split into finitely many "classes" (by v₂(x), v₃(x), v₇(x)), each with fixed g and d. The largest class is the UNIT CLASS: gcd(x, m) = 1, g = d = 1, about φ(m) digits.
+
+The goal is a per-base CERTIFICATE: a finite computation per base, polynomial in the number of divisors of m and in √m at worst, NOT a loop over the digits, which proves J, K < h for every digit of a class at once. (A loop over all digits exists and is exact; it is what we want to avoid at large b.)
+
+=====================================================================================================
+2. WHAT IS PROVED: the reflection-progression cover
+=====================================================================================================
+
+LEMMA 1A (proved; tested on 34,618 exact instances, the bound attained in 14,235). Let t ≥ 1, E = gcd(tX, m), Λ = m/E, B = tX/E, w = B(t−1)/2 + B/m, A a nearest integer to w, ε = w − A, ρ = b|ε|/Λ, γ = ‖XΛ/E‖ (distance to the nearest integer). Let k₀ satisfy Bk₀ + A ≡ 0 (mod Λ) and k_i = k₀ + iΛ. If S ≥ 3, γ > 0, 2ρ < 1 − γ and 2ρ ≤ H_S·γ with H_S = ⌊(S−1)²/4⌋, then C(k_i) = C(k_i + t) for some 0 ≤ i ≤ S − 1. Hence every N ≥ SΛ + t consecutive positions contain a cube–cube collision.
+(Idea: Φ(k+t) − Φ(k) = (Bk + w)/Λ, so on the class k ≡ k₀ (mod Λ) each pair (k, k+t) differs in phase by exactly ε/Λ; no collision forces the fractional part ψ(k) = {bΦ(k)} into a fixed interval of length ρ; but the second differences of ψ along the progression are ≡ XΛ/E (mod 1), of size ≥ γ, which cannot stay in an interval of length ρ over S terms.)
+
+LEMMA 1B (proved). Same data with γ = 0, ρ < 1/2 and (S − 1)λ ≥ ρ, λ = ‖b(Φ(k₀+Λ) − Φ(k₀))‖: a collision. λ depends on the digit, so 1B gives no class-wide certificate.
+
+THEOREM 2 (adaptive divisor; proved). Fix a class d and a parity π. For a divisor a ≥ 2 of n = m/d with a ≡ π (mod 2) put D = da, M = m/D, r = a/gcd(a, M), M′ = M/gcd(a, M). Take t = aj with gcd(j, M) = 1. Then E = D, Λ = M, and ε ≡ ±‖jα_π‖ with α_π = Y/m + Y(a−1)/2, which depends on x only through Y (and on a only through its parity): so ρ = (bD/m)‖jα_π‖. The curvature is γ = ‖YM′/r‖ = v/r with v a unit mod r, and (refinement) when gcd(r, d) = 1 the numerator v must satisfy: d·v·M′⁻¹ is the cube of a unit mod r; u_a := the least such v (capped at 65) gives γ ≥ u_a/r for every digit of the class.
+Statement: let N, J ≥ 1. If for every j ≤ J there is such an a with gcd(j, M) = 1, r > 1, S = ⌊(N − aj)/M⌋ ≥ 3, H = ⌊(S−1)²/4⌋ and
+
+    (★)  J + 1 > (b/m)·max(4D, 2D·r/(H·u_a)),
+
+then every digit of the class has a cube–cube collision in every N consecutive positions.
+Proof: Dirichlet gives each digit some j ≤ J with ‖jα_π‖ ≤ 1/(J+1); take the a assigned to that j; then 2ρ < 1/2 ≤ 1 − γ and 2ρ < H·u_a/r ≤ Hγ; apply 1A.
+
+THE COVER CHECK (implemented, exact integers): for each class and parity, scan j = 1, 2, …; need(j) = min over admissible a of the least J satisfying (★) for (a, j); PASS at the first j with max(need(1..j)) ≤ j; FAIL when some j has no admissible a. A class passing at N = h − 6 is certified; a base all of whose classes pass is closed.
+
+Soundness (measured): every base 1,001 ≤ b ≤ 10⁶: 0 certified classes containing a digit with a measured end ≥ h (80,025 exact long-end records), 0 certified at the largest window each record contradicts; 20.7 million digits of certified classes, cube-only runs ≤ 0.40 of the certified window. An independent second implementation agrees on 2,280 decisions.
+
+=====================================================================================================
+3. WHAT IS MEASURED: coverage, and why the unit class fails (new)
+=====================================================================================================
+
+COVERAGE, every base 10⁶ < b ≤ 10⁷ with 5 ∤ m, excluding m prime, m = G·P (P prime, G ≤ 9) and m = 2^i·3^j (these have separate theorems or explicit long digits): 5,568,270 bases, 12.67 % closed (3 % near 10⁶, 22 % near 10⁷). By largest prime factor P(m): P > m^{2/3}: 33 %; m^{1/3} ≤ P ≤ m^{2/3}: 3.5 %; P < m^{1/3}: 0.02 %. Random samples, share closed: 27 % at 10⁷, 47 % at 10⁸, 59 % at 10⁹, 75 % at 10¹². In 4,856,093 of the 4,862,593 unclosed bases the failing class is the unit class (g = d = 1). Cost ≈ 0.25 ms per base at 10⁷, growing like √m.
+
+THE TRUTH IS FAR FROM THE CERTIFICATE. Exact ends of every unit digit at five failing bases near 10⁶ (h ≈ 100,000): mean J ≈ mean K ≈ 757 (the birthday size √(m/2)); the worst unit digit has max(J, K) = 3,250–3,530 = 0.87–0.95·√(m ln m) ≈ 0.0035·m; the first collision of the worst low and worst high digit is square–cube in 9 of these 10 ends (e.g. b = 1,000,008, x = 61,214: square digit 2,770 equals cube digit 3,148 at the low end). Even counting only cube–cube collisions, the longest run of distinct cube digits (low end) of any unit digit there is 5,716–16,022 ≤ 0.16·h. So a cube–cube certificate is not ruled out by the truth anywhere we looked.
+
+MECHANISM OF FAILURE. Full instrumented scans of the unit class at three blocks of 8,000 consecutive bases (near 10⁶, 4.5·10⁶, 9·10⁶; results identical to the production run on every base). At 9·10⁶ (N ≈ 900,000), 4,943 of 6,296 "rest" bases fail; the window of usable divisors is a ∈ [3m/N, √(N/4)] = [31, 474] (S ≥ 3 needs a ≥ 3m/N; J ≥ 4a·b/m and aJ ≤ N need a ≲ √(N/4)). Three mechanisms:
+
+(A) NO DIVISOR IN THE WINDOW (1,406 bases, 28 %): m = G·P with 10 ≤ G < 30 (670), or m = p·q·s with two primes p, q > 474 and s < 30 (725, e.g. 2999·3001, 3·853·3517). This is not a weakness of the uniform argument: Lemma 1A with ANY displacement t, applied digit by digit (search over all t < 8N, minimal window SΛ + t), certifies 0 of 2,000 sampled unit digits at m = 29·34483 (best window 1.06–1.49·N: here Λ = 34,483 and 3Λ > N), and 875 of 2,000 at m = 293·3413 (median best window 1.13·N, max 3.4·N). A reflection progression needs a divisor E of m with Λ = m/E ≤ N/3 and ρ = b|ε|/Λ < 1/4 with t ≤ N, which forces E into roughly [30, √m/6].
+
+(B) DIVISORS IN THE WINDOW, BUT THE WORST CURVATURE IS TOO SMALL (769 bases, 16 %; and it is the binding constraint in (C) too). Example m = 277·32491 (b = 9,000,008): the only window divisor is a = 277 (prime, ≡ 1 mod 3), r = 277, and M = 32,491, and the unit class contains digits with γ = ‖XM/277‖ = 1/277 (u_a = 1: v·M⁻¹ is a cube mod 277 for v = 1, 2, 4, 8, 13, …). With u = 1 the second term of (★) is about 2a²/H, while S = ⌊(N − aj)/M⌋ ≤ 27 and shrinks as j grows: need(j) climbs to 153,458 (at j = 2,780, where S = 3), beyond the last j with S ≥ 3 (j = 2,897). Minimal window that would pass: N* = 1.22·N. Diagnostic (not a certificate): if every digit had γ ≥ 8/r, 83 % of (B) and 100 % of (C) would pass, and 69 % of all failing bases at 9·10⁶ (closing 76 % of the rest instead of 21.5 %). Digit by digit, 1A with the best t certifies 1,962 of 2,000 sampled unit digits at m = 101·9901 (the 38 failures have best window 1.01–1.40·N).
+
+(C) COPRIMALITY OF THE DIRICHLET j (2,768 bases, 56 %): the class passes if the condition gcd(j, M) = 1 is dropped. The first j with no admissible a is (i) j = 2 for every odd a when m is even (then M = m/a is even), so for even m only even a ⊇ 2^{v₂(m)} work at even j; or (ii) a multiple of a prime p | m with p ≤ J ≈ 4a that no window divisor absorbs (m = 3·17·109·1619 fails at j = 1619; m = 2³·3·11·73·467 at j = 803 = 11·73). Digit by digit the loss disappears: 1A with the best t certifies 2,000 of 2,000 sampled unit digits at m = 2³·3²·17·19·43 (best window ≤ 0.78·N) and at m = 2·3·19·31·283 (≤ 0.83·N). So in (C), and mostly in (B), the per-digit lemma suffices and only the uniformity over the class is lost: one Dirichlet j per digit, coprime to M, and the worst γ over the class.
+
+Per digit at 9·10⁶ (200 sampled unit digits each, best t < 2N): (A) m = 13·692309: 0 certified; 2999·3001: 12; 3·853·3517: 80. (B) 277·32491: 200 of 200 (best window ≤ 0.79·N); 2·11·313·1307: 192. (C) 2²·13·17·10181, 3²·101·9901, 3·17·109·1619: 200 of 200 each (≤ 0.61·N). So outside (A) a per-digit reflection progression nearly always exists with room to spare; the certificate loses it by asking one argument to serve the whole class.
+
+How far the certificate misses: the minimal passing window N*/N over failing bases at 9·10⁶ has median 2.5 (A), 1.9 (B), 3.7 (C); 22 %, 2 %, 40 % do not pass even at 8N.
+
+Already tried or not applicable (do not re-propose without saying what changes): Fourier certificates through Gauss sums need a large prime factor of m; Weyl differencing at scale 1/m; positivity kernels on cube–cube collisions alone; an affine square–cube progression lemma needing m | X·L² (for a unit digit of squarefree m this forces L = m, so it is vacuous here); the square–cube "address" test digit by digit (exact but it is a loop over digits).
+
+=====================================================================================================
+4. WHAT I ASK FOR, in this order
+=====================================================================================================
+
+(1) A STRONGER UNIFORM CERTIFICATE FOR THE UNIT CLASS, as a finite inequality check per base that I can implement in exact integers, that passes where the present one fails. In particular:
+  (a) Uniformity in the curvature: the unit class splits by x³ mod r into the digits of small γ (v < some V) and the rest. Is there a class-wide certificate for the low-curvature digits, e.g. using a SECOND divisor a′ for them (their curvature at a′ is generic unless x³ satisfies two congruences), or a uniform lower bound for 1B's λ on that subclass, or a Lemma 1A variant whose cost in S grows more slowly as γ → 0? State the residue-class bookkeeping so that the check stays O(#divisors² · J).
+  (b) Uniformity in j: a Dirichlet-type statement restricted to j coprime to a given modulus (or to a union of residue classes), or Lemma 1A with gcd(j, M) = e > 1 worked out explicitly (what E, Λ, ε, γ become in terms of jα and j mod e), so that the j blocked by 2 or by a prime p ≤ J of m can be served.
+  (c) For (A), where no reflection progression can work even digit by digit: is there a class-wide square–cube or cube–cube mechanism that needs no divisor of m in [30, √m/6]? The square digits of a unit digit are an exact AP modulo m with step s = x² mod m and period m; the cube phase along k ≡ k₀ (mod Λ) for Λ = P (a large prime factor) has curvature X P²/m mod 1.
+(2) A THEOREM: for every m ≥ m₀ outside an explicit list of shapes the (improved) certificate passes, with m₀. Our data say the only bases with an end ≥ m/10 up to 10⁶ are m = G·P (G ∈ {3, 4, 6, 8, 9}) and 24 bases m = 2^i·3^j. Which m can have a digit with an end ≥ m/10 at all, in your view, and can the certificate be proved to pass for all others above m₀?
+(3) Failing both: a precise description of the bases for which no certificate of this kind (finite, class-wide, based on reflection progressions and Dirichlet) can pass, with a reason.
+
+In every case give PREDICTIONS testable by exact computation within minutes: e.g. "the new check passes the unit class at m = 277·32491 with J = …", "it closes ≥ x % of the failing bases among 9,000,000 ≤ b < 9,010,000", "the low-curvature subclass at m = 101·9901 is certified by a′ = …". I will implement exactly what you state and test it, including the soundness test against exact ends (any certified digit with a measured end ≥ the certified window refutes it). Say plainly what you are unsure of, mark heuristics as heuristics, and do not restate the failed attempts listed above. Depth on your best one or two ideas is worth more than a list.

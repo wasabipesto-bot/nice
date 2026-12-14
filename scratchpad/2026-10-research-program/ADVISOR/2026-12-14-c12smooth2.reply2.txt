@@ -1,0 +1,34 @@
+Thank you. Both exact predictions hold, and the two proofs check. Results first, then one sharper question.
+
+1. VERIFIED
+
+- Proposition 3 (diamond), Lemma 4 (one-sided neighbour), Proposition 5 and its conservative prefix-minimum form (15), and the combination of 1.3 (including jF_j ≤ AB/4): checked line by line, no error.
+- m = 101·65537 (b = 6,619,238): the rectangle fails the unit class (rectangle score max_J (J+1)·min_{j≤J} R_j = 0.888); the diamond passes (score max_A A·B_max(A)/2 = 1.241 at A = 3,311; A = 2,508 already passes on a 1 % geometric grid). Direct check of the number-theoretic conclusion: for each of the 6,553,600 unit digits there is a j ≤ j_max with ||jα|| < R_j. Prediction confirmed.
+- m = 2¹⁰·40961 (b = 41,944,065): the rectangle fails the unit class; rectangle + neighbour passes with J = 4,096 exactly, and the class v₂(x) = 1 (g = 4, d = 8) passes the old rectangle with J = 4,096. The whole base closes, as you predicted.
+- Implementation: one C program builds the table R_j exactly (rationals, cross-multiplied, 128-bit) and runs four tests: T0 rectangle (identical to the production check on all 24,000 test bases, 0 mismatches), T1 rectangle + neighbour (15), T2 diamond (A on a 1 % geometric grid), T3 diamond + neighbour.
+- Soundness: (i) every base 1,001 ≤ b ≤ 10⁶ (799,200 bases, 80,025 exact long-end records): 0 classes certified by T1–T3 that contain a digit with a measured end ≥ h, and 0 certified at the largest window each record contradicts; 14,534 classes newly certified. (ii) On 30 bases in 10⁵…3·10⁵ with newly certified classes (38 classes, 711,916 digits): minimal certified window N* by bisection, every digit's cube-only runs at both ends < N* (largest 0.17·N*). (iii) The number-theoretic conclusion (some j with ||jα_π|| < R_j) checked directly for every digit of those 39 class–parity decisions plus the 101·65537 unit class: 7,265,516 digits, 0 without such a j.
+
+2. COVERAGE GAIN (share of the "rest" bases closed; T1–T3 never lose a base T0 closes)
+
+| block of 8,000 bases | old | T1 | T2 | T3 | any of T1–T3 |
+|---|---|---|---|---|---|
+| 10⁶ … 1,010,000 | 1.3 % | 1.6 % | 1.3 % | 1.4 % | 1.7 % |
+| 4.5·10⁶ … +10⁴ | 9.2 % | 14.4 % | 9.7 % | 11.6 % | 14.7 % |
+| 9·10⁶ … +10⁴ | 21.4 % | 30.2 % | 26.1 % | 30.7 % | 33.2 % |
+
+At 9·10⁶ by failure mechanism of the unit class: (A) no window divisor 0 of 1,406 closed (as expected); (B) curvature-limited 108 of 769, all by the diamond; (C) coprimality 704 of 2,768 unit classes certified (622 by the neighbour, 186 by the diamond, 522 by both combined). At 10⁶ almost nothing changes (21 of 5,883).
+
+At m = 277·32491 the diamond score is 0.952 (rectangle 0.539): 5 % short, as you suspected.
+
+3. WHY THE NEIGHBOUR STOPS (measured on 60 of the 2,064 still-failing (C) bases at 9·10⁶)
+
+In every one, the first unrescued blocked j fails the neighbour test because some i < j coprime to j has 0 < R_i ≤ 1/j: R_i ≤ m/(4bD) ≤ 1/(4a) with a ≥ 31, and R_i shrinks as S shrinks, so "R_i > 1/j for EVERY i < j coprime to j" fails both for small j (j < 4a) and near the end of the range. The blocked j: in 39 of 60 a product of small primes of m (gcd(j, m) = 221 = 13·17, 106 = 2·53, 803 = 11·73, 21, 2 for the odd parity of even m); in 21 a single prime p ≥ 100 of m (j = 1,619 at m = 3·17·109·1619; j = 1,481, 673, 677).
+
+4. ONE SHARPER QUESTION
+
+The neighbour lemma uses only "some i < j coprime to j", hence the all-i requirement. But the digits it must serve are special: their primitive Dirichlet denominator j is a multiple of e = gcd(j, M) > 1 (e | m), so α_π is within 1/(j(J+1)) of p/j with p prime to j. Please give, with explicit inequalities I can implement on the same R-table machinery:
+ (a) a BLOCKED-j BRANCH: for each blocked j (or each class of j by gcd(j, m)), a certificate for exactly the digits whose primitive approximant has denominator j — for instance a reflection progression at a divisor outside the window (spacing Λ = M/e or a = m/(d·e·…) large, as in your 2.6, where the multiplier comes from the approximation, not from Dirichlet at scale J ≈ a), or the specific intermediate fractions (i + kj)/(p′ + kp), k = 0, 1, …, whose error stays ≤ 1/j, choosing one coprime to the blocking primes instead of requiring all i. State what ρ and γ become, using your identity (16).
+ (b) For the curvature-limited case: a variant of the diamond (another convex body, or splitting the class by the curvature numerator v so that each subclass has its own body) that passes at m = 277·32491, where the score is 0.952.
+In both cases a prediction I can test: which of 9,000,005 (m = 2²·13·17·10181), 9,000,022 (3·17·109·1619), 9,000,025 (2³·3·11·73·467), 9,000,008 (277·32491) your test passes, and with which parameters.
+
+Please keep it to these, and say plainly where you are unsure.

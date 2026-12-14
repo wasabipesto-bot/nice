@@ -1,0 +1,34 @@
+Thank you. I implemented your construction exactly (sections 4-8, with the generalisation of section 8 to any divisor m of p) and ran your Tests A-D. The reset lemma is right and the column mechanism is real, but two corrections were needed, and after them the construction gives the first value above 3/4 I have ever seen at a composite 2^k - 1. Details, then three questions.
+
+WHAT I VERIFIED
+- Test A (row synchronisation): 0 mismatches at every (k, m) tried (k = 11, 15, 21, 23, 25, 27, 29; e.g. 597 of 597 prefix residues at k = 15, m = 31; 9,726 at k = 21, m = 127). Lemma 1 holds as stated, T solved triangularly as you describe.
+- n lies in I_b at every (k, m) tried.
+- Orbit digit formula: on every used position (block bottoms and site neighbourhoods excluded, 8 positions each) the orbit digits floor(b x / p^3), x -> b x mod p^3 from the exact prefix residue, equal the big-integer digits: 0 mismatches on 1,081,343 cube and 746,362 square positions at k = 21, m = 127; also at k = 15, 11, and k = 21, m = 49.
+- Column test: no repeats within columns, in every third.
+
+CORRECTION 1 (the head). Your U = p^2 * floor(b^(L-1-E) floor(b^(1/5)) / p^2) is a number of about P/5 digits. It is 0 mod p^3 in the numerator, but its cross terms 3 U b^E X^2 etc. are not small coefficients: the orbit formula then fails on the whole first and middle thirds (0 % agreement there, 100 % on the last third, at k = 15). Fix used: head c * p^2 * b^(L-3) with c = floor(b^(1/5)) (k = 1 mod 4) or floor(b^(2/5)) (k = 3 mod 4), and zeros between positions E and L - 3. Its cross terms have small coefficients at a misaligned grid (offset (L - 3) mod m) and cost one extra window of about 7 positions per block in the first two cube thirds and in the square. n stays in I_b.
+
+CORRECTION 2 (the middle-third parity). With V odd as you prescribe, the middle third is only 0.51-0.58 injective at every k (0.5533 at k = 27, m = 73; 0.5146 at k = 29, m = 233). Reason: 6 v0 = p + s + 3V + delta with delta the rounding; p + s + 3V is odd (all three odd), so delta is odd, the column shift over 3 steps of r is -(s + delta) - 6r - 6, which is EVEN, and adjacent middle columns land on the same parity. The normalisation floor does not supply the extra unit you expected (with the representative v1 + p near 2p/3, floor((v1 + p - 2r)/p) is constant). Fix used: choose s (hence V = NP - sm) so that s + delta is odd. Then the middle third is 1.0000 injective at every k.
+
+RESULTS after both corrections (gap-digit union |S0 u C0|/b over used positions only, computed from the orbit formulas; this is a lower bound for D/b; per-third injectivity first, cube third 0, 1, 2):
+
+  k  p                   m    s        V/s     used positions  injectivity        union
+  21 7^2*127*337         127  3243     0.30    0.87            1.00 1.00 0.26     0.623 (exact D 0.669)
+  23 47*178481           47   34137    0.055   0.69            1.00 1.00 0.86     0.597
+  25 31*601*1801         31   209378   0.018   0.62            1.00 1.00 0.96     0.611 (phases optimised)
+  27 7*73*262657         73   352506   0.021   0.77            1.00 1.00 0.94     0.718
+  29 233*1103*2089       233  454836   0.033   0.93            1.00 1.00 0.91     0.819 (phases optimised; 0.809 with your a, c rule)
+
+At k = 29 the square is perfect (0.375 b), the cube has 0.503 b distinct values out of 0.552 b used positions, overlap 0.059 b. Small k as you expected: exact D/b at k = 9: 0.52-0.58; k = 11: 0.51-0.62; k = 15: 0.57-0.66 over all divisors m. k = 10, 14 (3 | p) not covered.
+
+The two losses that remain, measured: (i) windows: used positions = 1 - (about 7 to 21)/m per block, so m must grow; (ii) the last third loses about 2.8 V/s (0.96, 0.94, 0.91 at V/s = 0.018, 0.021, 0.033) because its 6-step shift is s - 3V - delta, while V >= sqrt(2p/5) is forced by your phase condition, so V/s is about 3.2 m / sqrt(p): m must be small compared with sqrt(p). Your nominal 0.9 is not reached but nothing contradicts a limit above 3/4.
+
+QUESTIONS (depth on these rather than new ideas):
+
+Q1. A rigorous statement. For which explicit, provably infinite set of k can you now state "D(n_k) >= 3b/4 for all large k in the set", and what is the proof's first lemma after Lemma 1 (the column tiling with the parity condition s + delta odd stated correctly, with the carries)? Please give the predicted limit of the union for your packing, with the losses (i), (ii) as explicit functions of m/s, V/s, w/m, so that I can compare with the table (I need the limit prediction at k = 29, m = 233 to compare with 0.819, and at the asymptotic regime). The natural set to me is odd k with a divisor m of 2^k - 1 in [k^C, 2^(k/2)/k^C]; for k = d*e (odd, d >= 5 the least prime factor) m = 2^d - 1 qualifies whenever d grows, but k = 3*prime only has m = 7 or factors of unknown size. Can m be a constant (m = 7 when 3 | k) if the windows are shrunk, or is m -> infinity essential?
+
+Q2. Can the phase condition be met without V of size sqrt(p)? The loss (ii) comes only from V. For instance: choose V = O(1) (or 0) and move S's phase by another free parameter (the head, a second synchronisation family, splitting the blocks into two interleaved families, or a different band arrangement whose phase sum matches S = (E^2 + EV + V^2)/3 for small V). If V/s -> 0 can be obtained for every m = o(p/m) then only the windows remain.
+
+Q3. Even k (3 | p, e.g. k = 2 mod 4, infinitely many) and k prime with 2^k - 1 composite: what replaces 3D = -m mod p when 3 is not invertible, and is there a version of the reset for a divisor m of size about sqrt(p) or larger (balanced factorisations), where s ~ p/(5m) is no longer large compared with m?
+
+Please mark which parts you are sure of and which are conjectural, as before.

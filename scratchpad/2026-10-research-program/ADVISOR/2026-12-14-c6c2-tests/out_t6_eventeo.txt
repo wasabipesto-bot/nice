@@ -1,0 +1,17 @@
+k=21 m=127 s=3243 E/L=0.9820 m/s=0.0392 V=964 | used positions: square 0.3559 cube 0.5156
+  per third distinct/positions: 1.0000 1.0000 0.2566 | cube distinct 0.3554 square distinct 0.3559 (/0.3559) overlap 0.0884
+  GAP UNION |S0 u C0|/b = 0.62292   (lower bound for D/b if the formulas are exact)  time 2.8s
+  check: formula mismatches cube 0/1081343 square 0/746362; exact D/b = 0.66931
+k=21 m=49 s=7841 E/L=0.9160 m/s=0.0062 V=982 | used positions: square 0.2794 cube 0.3784
+  per third distinct/positions: 1.0000 1.0000 0.6920 | cube distinct 0.3185 square distinct 0.2794 (/0.2794) overlap 0.0479
+  GAP UNION |S0 u C0|/b = 0.54993   (lower bound for D/b if the formulas are exact)  time 2.6s
+  check: formula mismatches cube 0/793499 square 0/585978; exact D/b = 0.65963
+k=29 m=233 s=454836 E/L=0.9870 m/s=0.0005 V/s=0.0327 | used: square 0.3746 cube 0.5518
+  per third distinct/positions: 1.0000 1.0000 0.9058 | cube distinct 0.5034 square distinct 0.3746 overlap 0.0586
+  GAP UNION |S0 u C0|/b = 0.81931  (lower bound for D/b)
+k=25 m=31 s=209378 E/L=0.9672 m/s=0.0001 V/s=0.0176 | used: square 0.2629 cube 0.3582
+  per third distinct/positions: 1.0000 1.0000 0.9612 | cube distinct 0.3514 square distinct 0.2629 overlap 0.0034
+  GAP UNION |S0 u C0|/b = 0.61095  (lower bound for D/b)
+k=23 m=47 s=34137 E/L=0.9563 m/s=0.0014 V/s=0.0554 | used: square 0.2902 cube 0.3946
+  per third distinct/positions: 1.0000 1.0000 0.8623 | cube distinct 0.3727 square distinct 0.2902 overlap 0.0660
+  GAP UNION |S0 u C0|/b = 0.59695  (lower bound for D/b)

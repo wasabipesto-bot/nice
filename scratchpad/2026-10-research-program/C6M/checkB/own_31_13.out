@@ -1,0 +1,27 @@
+=== k=31 p=2147483647 E=429496727 h=501079522 d=214748360 M=-429496759 J=302238447 T=723781516 K=899557040 U=5404
+N = 190887233 (args31-style line: 31 2147483647 501079522 214748360 429496727 302238447 723781516 190887233 -429496759 )
+=== k=13 p=8191 E=1636 h=1916 d=815 M=-1667 J=2800 T=3027 K=8018 U=6
+N = 2174 (args31-style line: 13 8191 1916 815 1636 2800 3027 2174 -1667 )
+closed forms of Lemma 2.3 vs own residue arithmetic (y and digit), mismatches: 0
+vertex form mismatches: 0
+pre-carry repeats: 0
+lengths 3277 4915 sum = b: True n < b^L: True
+D exact 6152 4D >= 3b: True D/b = 0.75098
+clean-range digit mismatches vs big integers: 0
+  cube string 1: formula first fails at r = 1629 (clean range ends at 1624, E-1 = 1635)
+  cube string 2: formula first fails at r = 1629 (clean range ends at 1624, E-1 = 1635)
+  cube string 3: formula first fails at r = 1629 (clean range ends at 1624, E-1 = 1635)
+D_clean = 6132  Lemma 4.1 lower bound = 6130  (<= D_clean: True )
+  N_11 =      7  |Omega| =      361210395  main |Omega|#Q/p^3 =      5.383  dev/sqrt p = +0.0179
+  N_12 =     17  |Omega| =     1171636375  main |Omega|#Q/p^3 =     17.465  dev/sqrt p = -0.0051
+  N_13 =     18  |Omega| =     1032770375  main |Omega|#Q/p^3 =     15.391  dev/sqrt p = +0.0288
+  N_21 =      0  |Omega| =              0  main |Omega|#Q/p^3 =      0.000  dev/sqrt p = +0.0000
+  N_22 =      6  |Omega| =      359598717  main |Omega|#Q/p^3 =      5.359  dev/sqrt p = +0.0071
+  N_23 =      1  |Omega| =      275405727  main |Omega|#Q/p^3 =      4.105  dev/sqrt p = -0.0343
+  N_31 =      0  |Omega| =              0  main |Omega|#Q/p^3 =      0.000  dev/sqrt p = +0.0000
+  N_32 =      4  |Omega| =      414036247  main |Omega|#Q/p^3 =      6.172  dev/sqrt p = -0.0240
+  N_33 =      2  |Omega| =      313203230  main |Omega|#Q/p^3 =      4.668  dev/sqrt p = -0.0295
+  sum |dev| = 13.28; proved error 52 sqrt p T(0.1) = 1.013e+06 (lambda_p = 5.8164)
+  P_1: #{y in S0prime} = 647, dev = +0.25, bound 2 lam (lam + 0.2) sqrt p = 6334
+  P_2: #{y in S0prime} = 633, dev = -13.75, bound 2 lam (lam + 0.2) sqrt p = 6334
+  P_3: #{y in S0prime} = 668, dev = +21.25, bound 2 lam (lam + 0.2) sqrt p = 6334

@@ -1,0 +1,21 @@
+Results of your answer, all implemented as written (head c*p^2*b^(L-3); used positions exclude 8 positions above every site; union |S0 u C0|/b is a lower bound for D/b computed from the orbit formulas):
+
+1. The -3 synchronisation (sections 5-8) is algebraically exact: Test A' gives 0 mismatches at every k tried, odd and even (k = 11, 14, 15, 18, 22, 23, 25, 26, 27, 29; e.g. 0/467,925 at k = 29, 0/39,975 at k = 26), f_(i+1) - f_i = 1 mod 3 holds at every even k, m*F = -9 mod p, 12 v0 - p odd. n is in I_b. The orbit digits equal the big-integer digits on every used position at k = 18 (even; 147,320 cube positions) and k = 21 (1,141,152), 0 mismatches. Per-third injectivity is 1.0000, 1.0000 and 0.98-0.997 once m/s is small.
+
+   k   j  m     s       m/s    E/L    used  union (your a, c)  union (phases optimised over a 120x120 grid)
+   25  7  640   9748    0.066  0.930  0.91  0.717              0.739
+   26  6  960   13325   0.072  0.953  0.94  0.725              0.750 (even k; 3 | p)
+   27  8  1280  20234   0.063  0.965  0.95  0.753              0.761
+   29  7  640   155975  0.004  0.930  0.91  0.748              0.768
+   (k <= 23: m/s >= 1, unions 0.55-0.65; k = 9, 10: no valid s.)
+   At k = 29 with optimised phases: square 0.365 b, cube 0.516 b distinct (of 0.544 b used), square-cube overlap 0.113 b. With your phases the overlap is 0.161 b.
+
+2. The zero-phase version of the divisor construction (your section 4): all three thirds 1.0000 injective; k = 29, m = 233: union 0.812 (overlap 0.114 b, used 0.93); k = 27, m = 73: 0.712 (used 0.77).
+
+So the -3 construction is the first rule I have that is above 3/4 at composite 2^k - 1 without any factorisation (k = 27, 29), and it is at 0.750 at an even k (26). The remaining gap to your 49/60 is: E/p = (1 - gamma/2^j)/5 (7 % short at j = 7), windows 9w/(5m), and the overlap (0.113-0.164 b measured against your 11/60 = 0.183 in the limit).
+
+Please answer briefly (I have a tight budget for this turn; formulas over prose):
+
+Q1. Write Theorem 3 as a prover would need it: the exact definition of n_k (every parameter, including which j and the a, c rule), the list of lemmas in order with each lemma's precise statement, and the explicit error terms with constants (window width w, the tiling error per third, the square, the E/p shortfall), so that one can find an explicit k0 with D(n_k) >= 3b/4 for all admissible k >= k0. Say which step is the delicate one. Is a choice of j outside [k/4, k/4 + 3] (larger j to shrink gamma/2^j, at the cost of m/s) better for the constants?
+
+Q2. Is 49/60 the best packing under the zero-phase constraint for slopes (-2, 1, 1)? Our phase optimisation on the same bands moved the union at k = 29 from 0.748 to 0.768. If a better arrangement exists, give its band table and the rule for a, c in units of p/180.

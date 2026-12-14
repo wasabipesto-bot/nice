@@ -1,0 +1,5 @@
+p=8191 a=1/2 a'=1/2 #Q=8190 (p-leg=8190) freqs=400 max|S|/sqrt p=3.055 at (6240, 5060, 7048); rho in F_p: True; degenerate one-pole sums |S| max=1.00000000000053
+p=8191 a=1/2 a'=-1 #Q=8192 (p-leg=8192) freqs=380 max|S|/sqrt p=3.107 at (0, 0, 4909); rho in F_p: False; degenerate one-pole sums |S| max=None
+p=8191 a=-1 a'=1/2 #Q=8192 (p-leg=8192) freqs=380 max|S|/sqrt p=2.672 at (0, 0, 6090); rho in F_p: False; degenerate one-pole sums |S| max=None
+p=8191 a=-1 a'=-1 #Q=8190 (p-leg=8190) freqs=400 max|S|/sqrt p=2.595 at (441, 336, 2529); rho in F_p: True; degenerate one-pole sums |S| max=1.000000000000547
+p=8191: overall max |S|/sqrt p = 3.107 (claimed bound 4)

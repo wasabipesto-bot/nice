@@ -1,0 +1,25 @@
+=== k=17 p=131071 E=26212 h=30588 d=13103 M=-26243 J=102924 T=77665 K=14709 U=10
+N = 81363 (args31-style line: 17 131071 30588 13103 26212 102924 77665 81363 -26243 )
+closed forms of Lemma 2.3 vs own residue arithmetic (y and digit), mismatches: 0
+vertex form mismatches: 0
+pre-carry repeats: 0
+lengths 52429 78643 sum = b: True n < b^L: True
+D exact 98670 4D >= 3b: True D/b = 0.75279
+clean-range digit mismatches vs big integers: 0
+  cube string 1: formula first fails at r = 26205 (clean range ends at 26200, E-1 = 26211)
+  cube string 2: formula first fails at r = 26205 (clean range ends at 26200, E-1 = 26211)
+  cube string 3: formula first fails at r = 26206 (clean range ends at 26200, E-1 = 26211)
+D_clean = 98653  Lemma 4.1 lower bound = 98651  (<= D_clean: True )
+  N_11 =     97  |Omega| =  1499842796059  main |Omega|#Q/p^3 =     87.303  dev/sqrt p = +0.0268
+  N_12 =    266  |Omega| =  4756662405271  main |Omega|#Q/p^3 =    276.881  dev/sqrt p = -0.0301
+  N_13 =    260  |Omega| =  4252061748039  main |Omega|#Q/p^3 =    247.504  dev/sqrt p = +0.0345
+  N_21 =      0  |Omega| =              0  main |Omega|#Q/p^3 =      0.000  dev/sqrt p = +0.0000
+  N_22 =     70  |Omega| =  1447353590397  main |Omega|#Q/p^3 =     84.248  dev/sqrt p = -0.0394
+  N_23 =     78  |Omega| =  1139141370783  main |Omega|#Q/p^3 =     66.308  dev/sqrt p = +0.0323
+  N_31 =      0  |Omega| =              0  main |Omega|#Q/p^3 =      0.000  dev/sqrt p = +0.0000
+  N_32 =     99  |Omega| =  1643684575511  main |Omega|#Q/p^3 =     95.677  dev/sqrt p = +0.0092
+  N_33 =     66  |Omega| =  1279136770590  main |Omega|#Q/p^3 =     74.456  dev/sqrt p = -0.0234
+  sum |dev| = 70.79; proved error 52 sqrt p T(0.1) = 8.795e+06 (lambda_p = 7.5816)
+  P_1: #{y in S0prime} = 10394, dev = -83.12, bound 2 lam (lam + 0.2) sqrt p = 42718
+  P_2: #{y in S0prime} = 10569, dev = +91.88, bound 2 lam (lam + 0.2) sqrt p = 42718
+  P_3: #{y in S0prime} = 10463, dev = -14.12, bound 2 lam (lam + 0.2) sqrt p = 42718

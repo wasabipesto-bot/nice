@@ -1,0 +1,8 @@
+k=27 j=8 (allowed [4, 8, 12, 16, 20, 24]) m=1280 s=20234 E/L=0.9648 V=307 J=2 TestA' mismatches 0/60702; f-steps mod 3 ok: None; 12v0-p parity 1; outer increment diff check (m*F) mod p = -9
+k=27 m=1280 s=20234 E/L=0.9648 m/s=0.0633 V/s=0.0152 | used: square 0.3788 cube 0.5647
+  per third distinct/positions: 1.0000 1.0000 0.9948 | cube distinct 0.5301 square distinct 0.3788 overlap 0.1513
+  GAP UNION |S0 u C0|/b = 0.75760  (lower bound for D/b)
+k=29 j=7 (allowed [7, 11, 15, 19, 23, 27]) m=640 s=155975 E/L=0.9297 V=435 J=1 TestA' mismatches 0/467925; f-steps mod 3 ok: None; 12v0-p parity 1; outer increment diff check (m*F) mod p = -9
+k=29 m=640 s=155975 E/L=0.9297 m/s=0.0041 V/s=0.0028 | used: square 0.3583 cube 0.5310
+  per third distinct/positions: 1.0000 1.0000 0.9972 | cube distinct 0.5305 square distinct 0.3583 overlap 0.1297
+  GAP UNION |S0 u C0|/b = 0.75907  (lower bound for D/b)

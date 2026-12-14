@@ -1,0 +1,1049 @@
+Your experiments, especially the parity correction, are very helpful. There is a further modification of the reset calculation that I think changes the scope of the result considerably.
+
+**The synchronization congruence need not be zero.** It can be chosen to give a difference of \(-3\) between the two outer column slopes, rather than a difference of zero. This allows column slopes \((-2,1,1)\) instead of \((1,-2,1)\). More importantly, the modified congruence has solutions with block lengths of our choosing, up to a factor of \(16\), without finding *any* divisor of \(2^k-1\).
+
+I get the following three results:
+
+| Construction | Asymptotic coverage of the retained positions | Scope |
+|---|---:|---|
+| Your corrected version of the original packing | \(9/10\) | Odd \(k\), suitable divisor \(m\) |
+| Zero-phase version, \(V=O(m)\) | \(13/15\) | Odd \(k\), suitable divisor \(m\) |
+| Modified synchronization, slopes \((-2,1,1)\) | \(49/60\) | **All admissible \(k\)** |
+
+Here “coverage of the retained positions” means the cardinality of their digit-value union divided by \(b\), not divided by the number of retained positions. In each of the asymptotic constructions the number of omitted positions is \(o(b)\), so these are also the predicted limits of \(D(n)/b\).
+
+I give the proofs below. The third construction is new relative to our previous exchange, so I particularly recommend checking its exact modular identities before doing large-integer experiments. I have not run it. I am much more confident in the algebraic and asymptotic arguments than in any finite-size numerical extrapolation.
+
+## 1. The column lemma, with the corrected parity condition
+
+I use your corrected sparse head throughout. Write
+\[
+ A(X)=1-X^s+pH(X)+p^2T(X),\qquad E=sm,
+\]
+and
+\[
+ n=c_*p^2b^{L-3}+\frac{b^E}{p}A(b^{-m}).
+ \tag{1}
+\]
+
+Here \(c_*\) is specified later. As before, let
+\[
+ H_0=h,\qquad H_1=\cdots=H_{s-1}=D_*,\qquad H_s=z,
+\]
+where I denote the correction coefficient by \(D_*\) to distinguish it from digit coverage.
+
+The following is a useful version of the tiling lemma that includes both your construction and the modification below.
+
+### Lemma 2 (column tiling)
+
+Suppose a cube third has prefix residues
+\[
+ W_i=u+pv+p^2(a+\lambda i)\pmod {p^3},
+ \qquad 0\le i<s,
+ \tag{2}
+\]
+where \(u\in\{1,-2\}\), \(\lambda\in\{1,-2\}\), and write \(d=|\lambda|\).
+
+Suppose that, for a fixed positive integer \(q\), a sign \(\sigma\), and an integer \(j\) coprime to \(q\),
+\[
+ qv=jp+\sigma s+\eta.
+ \tag{3}
+\]
+Assume
+\[
+ m\longrightarrow\infty,\qquad
+ m=o(s),\qquad |\eta|=o(s),\qquad E=sm\asymp p.
+\]
+
+Use a signed representative of \(v\) for which \(v+ur\), \(0\le r<m\), stays away from the endpoints of its normalization interval. Suppose also that, if \(d=2\),
+\[
+ qv-jp+u\left(qr+\binom q2\right)
+ \quad\text{is odd for all }r.
+ \tag{4}
+\]
+
+Then the actual cube digits in these blocks, excluding at most \(w\) positions per block (or any specified collection of holes of total size \(R\)), have a digit-value set differing from
+\[
+ \mathcal B=
+ \bigcup_{\nu=0}^{q-1}
+ \left[
+ a+\frac{\nu p}{q}+\min(0,\sigma E/q),
+ a+\frac{\nu p}{q}+\max(0,\sigma E/q)
+ \right]
+ \pmod p
+ \tag{5}
+\]
+by at most
+\[
+ O_q\left(s+m(|\eta|+m+1)+R\right)
+ \tag{6}
+\]
+values, in symmetric difference. Intervals here and below are interpreted on the circle, with integer endpoints rounded as necessary.
+
+In particular, provided \(R=o(p)\), the third has \(E-o(p)\) distinct actual digits.
+
+The important feature is that this is a statement about the **digit-value set**, not merely about the collision count inside each column. It therefore justifies taking unions of the limiting bands of different thirds.
+
+#### Proof
+
+The pre-carry digit of the column at \(r\) is
+\[
+ y_i(r)=a+\lambda i+vr+u\binom r2+
+              \left\lfloor\frac{v+ur}{p}\right\rfloor\pmod p.
+ \tag{7}
+\]
+In the applications the floor is constant throughout the third, and can be incorporated into \(a\) at a cost of \(O(1)\) in the band endpoints.
+
+Write the start of the column as \(f(r)\). On passing from \(r\) to \(r+q\), choose a lift subtracting the integral winding \(jp\). Then
+\[
+ f(r+q)-f(r)
+ =\sigma s+\eta+u\left(qr+\binom q2\right).
+ \tag{8}
+\]
+Consequently the displacement differs from \(\sigma s\) by at most
+\[
+ \epsilon=|\eta|+|u|\left(qm+\binom q2\right).
+ \tag{9}
+\]
+
+For \(d=1\), each column is an ordinary integer interval of length \(s\). In each residue class of \(r\bmod q\), neighboring intervals have gaps or overlaps of at most \(\epsilon+O(1)\). There are \(O(m/q)\) such intervals. The initial and terminal endpoint discrepancies are \(O_q(s+m\epsilon/q)\).
+
+For \(d=2\), the column is an interval of span \(2s+O(1)\) restricted to one parity. Condition (4) says that consecutive columns in a residue class of \(r\bmod q\) use opposite parities. Separate the sequence of columns into its even-index and odd-index subsequences. In each subsequence the displacement is \(2\sigma s+O(\epsilon)\); hence these columns tile their respective parity lattices with the same total error estimate. Together they fill an ordinary interval, up to that error.
+
+The sign of \(\lambda\) merely changes the starting endpoint by at most \(2s\), already accounted for in (6).
+
+There is one subtlety concerning the actual digit carry. In the notation of your gap lemma, the normalized \(z\)-field is
+\[
+ z(r)=(v+ur)\bmod p.
+\]
+It is independent of \(i\), and its total variation is \(O(m)\). The actual carry, as a function of \(y\), is a single threshold, whose location therefore varies by \(O(m+1)\) over **the entire third**.
+
+Replace all those thresholds by a common one. The set of digit values affected lies in an interval of \(O(m+1)\) values. Outside that interval, the common map is just
+\[
+ y\mapsto y+\mathbf 1_{\{y\ge t\}}.
+\]
+It takes a union of \(q\) intervals to the same union up to \(O(q)\) endpoint discrepancies. This proves the claim for actual digits, including the parity-two case.
+
+Finally, deleting \(R\) positions can remove at most \(R\) values from the union. \(\square\)
+
+This also explains why your observation about the normalization floor matters. One must calculate parity from (8), not by supposing that a winding of the high digit field produces an additional low-field normalization.
+
+---
+
+## 2. Q1: the corrected \(9/10\) construction
+
+For this section let \(k\) be odd, \(m\mid p\), and assume
+\[
+ m\to\infty,\qquad m=o(\sqrt p).
+ \tag{10}
+\]
+
+Set
+\[
+ P=p/m,\qquad N=\lfloor m/5\rfloor,\qquad F=NP.
+\]
+
+Choose the largest positive \(s\) such that
+\[
+ sm\le F-\sqrt{2p/5},\qquad F-sm\ \text{is even}.
+ \tag{11}
+\]
+Put
+\[
+ E=sm,\qquad V=F-E,
+\]
+and choose
+\[
+ v_0=\operatorname{nint}\left(\frac{p+s+3V}{6}\right),
+ \qquad v_2=v_0-V,\qquad v_1=-v_0-v_2.
+ \tag{12}
+\]
+Define
+\[
+ \delta=6v_0-p-s-3V.
+\]
+In particular \(|\delta|\le3\).
+
+The corrected parity prescription can be written especially simply:
+\[
+ \boxed{V\text{ even}\quad\Longleftrightarrow\quad s+\delta\text{ odd}.}
+ \tag{13}
+\]
+Indeed,
+\[
+ s+\delta=6v_0-p-3V.
+\]
+
+Take the same \(h,z,D_*\) and triangular \(T\)-construction as in Lemma 1. The two outer placements and middle placement are
+\[
+ w_{0,i}=a+i,\qquad w_{2,i}=c+i,\qquad
+ w_{1,i}=S-a-c-2i,
+\]
+where
+\[
+ S=(E^2+EV+V^2)/3\pmod p.
+ \tag{14}
+\]
+
+### Exact application of the column lemma
+
+The three displacement equations are
+\[
+\begin{array}{c|c|c|c}
+ &q& qv-jp & \lambda\\ \hline
+0&6&s+3V+\delta&1\\
+1&3&-s-\delta&-2\\
+2&6&s-3V+\delta&1.
+\end{array}
+\]
+
+The middle-third displacement in (8) is precisely
+\[
+ -(s+\delta)-6r-6,
+\]
+which is odd by (13).
+
+Consequently the total error in replacing the three cube digit sets by their ideal bands is
+\[
+ O\left(s+mV+m^2+R_3\right),
+ \tag{15}
+\]
+where \(R_3\) denotes the number of excluded cube positions.
+
+This is the rigorous version of the mechanism you measured.
+
+### The square
+
+For completeness, the two square fields, up to endpoint normalization, are
+\[
+\begin{split}
+ 2h+(m+2D_*)i+r,\\
+ 2z+(m+2D_*)(s-1-i)+m-r.
+\end{split}
+\tag{16}
+\]
+Since \(3D_*\equiv-m\pmod p\), advancing three rows advances the lane by \(m\) modulo \(p\).
+
+Moreover \(m\) is coprime to \(3\), so the three rows modulo \(3\) give three different lanes. Thus the square bands have a total symmetric-difference error of
+\[
+ O(s+V+m+R_2)
+ \tag{17}
+\]
+relative to the stated limiting bands, in addition to the change in their lengths when \(E\ne p/5\).
+
+### Packing and phase
+
+Use units of \(p/45\), with common period \(15\). The limiting bands are
+\[
+\begin{array}{c|l}
+\text{Square}&[5,8],\ [10,13]\\
+\text{Outer cube thirds together}&[7,10],\ [14.5,17.5]\\
+\text{Middle cube third}&[17.5,20.5].
+\end{array}
+\tag{18}
+\]
+
+As you checked computationally, the phase is not free. But
+\[
+ E(E+V)=smNP=sNp,
+\]
+so
+\[
+ S\equiv V^2/3\pmod p.
+\]
+Modulo \(p/3\) this means that the phase in units of \(p/45\) is
+\[
+ \frac{15V^2}{p}\pmod {15}.
+\]
+By (11),
+\[
+ V=\sqrt{2p/5}+O(m),
+\]
+so this phase tends to \(6\), as required.
+
+Take
+\[
+ a=\operatorname{nint}(7p/45),\qquad
+ c=\operatorname{nint}(17p/90).
+\]
+Allow the additional choice of adding \(\operatorname{nint}(p/6)\) to \(a\), selecting the lift for which \(S-a-c\) is closest modulo \(p/3\) to \(20.5p/45\).
+
+On one period the union of (18) is
+\[
+ [5,13]\cup[14.5,20].
+\]
+Its measure is \(13.5\), out of \(15\).
+
+There is no accounting contradiction: the total multiplicity measure is \(15\), and the loss to overlaps is \(1.5\). The \(9/10\) calculation is correct.
+
+### Theorem 1
+
+**For every sequence of odd \(k\) with divisors \(m\mid 2^k-1\) satisfying (10), the root above, with the sparse head (1), satisfies**
+\[
+ \boxed{\displaystyle
+ \frac{D(n)}b=\frac9{10}
+ +O\left(\frac{w+1}{m}+\frac{m}{s}+\frac{V}{s}\right).}
+ \tag{19}
+\]
+Here \(w\) may be taken to be an absolute constant, for example \(16\), for the purposes of the rigorous gap truncation. The implied constant is absolute.
+
+In particular, \(D(n)\ge3b/4\) eventually.
+
+The error also accounts for \(p/5-E\): indeed
+\[
+ \left|\frac Ep-\frac15\right|
+ \le\frac1m+\frac Vp,
+\]
+and the phase error is \(O(m/\sqrt p)\), which in this construction is \(O(V/s)\).
+
+A particularly uncomplicated explicit infinite sequence is
+\[
+ \boxed{k=5\ell,\quad \ell\text{ odd},\quad m=2^\ell-1.}
+\]
+There is no need for the earlier restriction \(\ell\equiv1\pmod4\) if the head is chosen according to \(k\bmod4\). Here \(m\asymp p^{1/5}\).
+
+Your suggested divisor interval also works, for any fixed positive \(C\).
+
+---
+
+## 3. Quantitative losses and the \(k=29\) experiment
+
+There are two different levels of finite-size prediction worth distinguishing.
+
+The rigorous estimate (19) is an asymptotic bound. Its constants are too conservative to predict the fourth decimal at \(k=29\). However, the proof gives a considerably more useful finite-size model than just the big-O estimate.
+
+### 3.1 The last-third loss
+
+For the last third the displacement of successive columns in a lane is exactly
+\[
+ s-3V+\delta+6r+15.
+ \tag{20}
+\]
+
+Ignoring the endpoints of lanes and the deleted positions, the loss fraction from overlaps, when this displacement lies between \(0\) and \(s\), is approximately
+\[
+ \boxed{\displaystyle
+ \mathcal L_2\simeq
+ \frac{(3V-\delta-3m)_+}{s}.}
+ \tag{21}
+\]
+The \(3m\) is the mean quadratic correction in (20). A more accurate version, which involves only \(m-6\) additions, is
+\[
+ \mathcal L_2^{\rm col}
+ =
+ \frac{1}{ms}
+ \sum_{r=0}^{m-7}
+     (3V-\delta-6r-15)_+.
+ \tag{22}
+\]
+
+This counts the overlap of successive full columns. If some columns or portions of columns are excluded, the corresponding intersections must be adjusted.
+
+Thus your measured coefficient \(2.8\) in front of \(V/s\) has a direct explanation. The leading asymptotic coefficient in the regime \(m=o(V)\), before deletions, is \(3\).
+
+For your \(k=29\) parameters,
+\[
+\begin{split}
+ p&=536870911,\\
+ m&=233,\quad s=454836,\\
+ E&=105976788,\quad F=105991682,\\
+ V&=14894,\quad \delta=-1.
+\end{split}
+\]
+Formula (21) gives about \(0.0967\) loss, or \(0.9033\) injectivity. Allowing for the shortened lanes in (22) gives about \(0.906\). Your reported \(0.91\) is very consistent with this.
+
+The same leading-order estimate gives:
+
+| \(m\) | Your \(V/s\) | \(1-3V/s\) | Measured last-third injectivity |
+|---:|---:|---:|---:|
+| 127 | 0.30 | 0.10 | 0.26 |
+| 47 | 0.055 | 0.835 | 0.86 |
+| 31 | 0.018 | 0.946 | 0.96 |
+| 73 | 0.021 | 0.937 | 0.94 |
+| 233 | 0.033 | 0.901 | 0.91 |
+
+The first entry is outside the small-displacement-error regime; there the quadratic correction and the individual-column endpoints matter substantially.
+
+### 3.2 Window losses
+
+With the sparse head, the nominal numbers of windows per block in the square and cube are respectively
+\[
+ (2,1),\qquad (3,2,1).
+\]
+Some can coincide or be partially outside the retained region. In the absence of coincidences, using width \(w\) gives the retained-position estimate
+\[
+ \boxed{\displaystyle
+ \frac{\#\text{retained positions}}p
+ \simeq \frac{5E}{p}-\frac{9ws}{p}.}
+ \tag{23}
+\]
+This is approximately \(1-9w/(5m)\) when \(E/p\) is close to \(1/5\).
+
+For \(k=29,\ w=8\), (23) gives approximately \(0.926\), agreeing with your reported \(0.93\).
+
+### 3.3 A finite-size union prediction
+
+For predicting the union, it is important **not** to subtract the window loss and the last-third collision loss directly from \(0.9\). Some lost positions had values that were already covered by another band.
+
+A useful first-order model is to retain the displaced band widths rather than the limiting widths. In units of \(p/45\), put
+\[
+ B=\frac{45E}{6p},\qquad
+ \rho=\frac{3V}{s}.
+\]
+The approximate outer widths are
+\[
+ B_0=B(1+\rho),\qquad B_2=B(1-\rho),
+ \tag{24}
+\]
+and the middle width is \(2B\). The first outer band is diluted by the expanded spacing; the last outer band loses internal distinctness but is nearly solid in its contracted support.
+
+At \(k=29\), these numbers are approximately
+\[
+ B=1.4805,\qquad B_0=1.626,\qquad B_2=1.335.
+\]
+The middle starting phase for the unoptimized rule is approximately \(20.698\), rather than \(20.5\).
+
+Using these intervals, the window fractions from your experiment, and uniform dilution within the expanded or deleted bands, I get a coverage estimate of **about \(0.81\) for the original phases**. I would expect phase optimization to put it in the \(0.81\)–\(0.83\) range. Thus your \(0.809\) and \(0.819\) are quite consistent with the band model. This is a finite-size approximation, not an independently executed numerical calculation.
+
+There is also a deterministic way to make this finite-size model accurate without constructing arrays of \(b\) digits:
+
+* Represent each column by an interval, or by its even and odd subintervals.
+* Split it at the carry threshold and at any deleted row ranges.
+* Split at a modulus winding if necessary.
+* Merge the intervals separately on the two parity lattices.
+
+This uses \(O(m)\) intervals for the cube thirds when the deletion masks depend only on the position within a block, as they do for the regular grid and shifted head grids away from the boundaries. The square can likewise be represented by its lanes. This would give a very cheap phase optimizer.
+
+---
+
+## 4. Q2: remove the \(\sqrt p\) condition entirely
+
+There is a simpler packing that takes \(S=0\) in limiting phase. It costs \(1/30\) of the alphabet compared with the \(9/10\) packing, but gets rid of the displacement loss caused by prescribing \(V\) near a square root.
+
+Keep \(m,P,N,F\) as above, but now choose
+\[
+ \boxed{s=\max\{j:\ jm\le F,\quad F-jm\text{ even}\}.}
+ \tag{25}
+\]
+Then
+\[
+ 0\le V=F-sm<2m,
+\]
+and \(s+\delta\) is odd, exactly as required.
+
+It follows that
+\[
+ \frac{V^2}{p}=O(m^2/p)=o(1).
+\]
+Consequently \(S\) has limiting phase zero modulo \(p/3\).
+
+In units of \(p/45\), choose the two outer starting phases to be
+\[
+ \boxed{a=7.5,\qquad c=9.}
+\]
+That is, take the corresponding nearest integers after multiplying by \(p/45\).
+
+The desired middle starting phase is \(21\), taken modulo \(15\). The phase sum is
+\[
+ 7.5+9+21=37.5=5(7.5).
+\]
+Thus, by the usual choice between the two lifts of \(a\) differing by \(p/6\), this is exactly compatible with the limiting zero phase.
+
+The bands become
+
+| Source | Bands in one period, periodically continued |
+|---|---|
+| Square | \([5,8]\), \([10,13]\) |
+| Outer thirds | \([7.5,10.5]\), \([15,18]\) |
+| Middle third | \([18,21]\) |
+
+Their union on \([5,20]\) is
+\[
+ [5,13]\cup[15,20].
+\]
+
+### Theorem 2
+
+Under the hypotheses of Theorem 1, the zero-phase construction satisfies
+\[
+ \boxed{\displaystyle
+ \frac{D(n)}b=\frac{13}{15}
+ +O\left(\frac{w+1}{m}+\frac ms\right).}
+ \tag{26}
+\]
+
+In particular, \(V\) need not be of size \(\sqrt p\) at all.
+
+For the \(k=29,m=233\) experiment this prescription gives
+\[
+ s=454898,\qquad V=448.
+\]
+The parity condition holds. The last-third contraction \(3V/s\) is only about \(0.00295\), before the favorable quadratic correction. Formula (22) predicts very nearly \(100\%\) last-third injectivity.
+
+This is a useful immediate experiment. I would expect the three individual injectivities to be very close to one, and the union to be around \(0.80\), with some sensitivity to the windows and phases. The benefit here is not necessarily a better \(k=29\) record: the benefit is the removal of the \(V/s\) loss in regimes where it is appreciable.
+
+There is a small numerical correction to the displayed \(s,V\) that is worth making explicit: the largest even \(s\) in (25) is obtained by dividing \(105991682\) by \(233\). This gives
+\[
+ \boxed{s=454898,\qquad V=448,}
+\]
+since \(454898\cdot233=105991234\).
+
+---
+
+## 5. Q3: a modified reset that does not require a divisor
+
+This is the part I find most promising.
+
+The synchronization lemma has a more general interpretation. The quantity
+\[
+ \Delta=\frac{m(V+E)}3\pmod p
+ \tag{27}
+\]
+is the **difference of the two outer column slopes**. We used \(\Delta=0\) because it gives equal outer slopes. But equal slopes are not necessary for a tiling.
+
+Instead, prescribe
+\[
+ \boxed{\Delta=-3.}
+ \tag{28}
+\]
+Choose the first outer slope to be \(-2\). Then the other outer slope is \(1\), and the middle slope, by the constant-sum identity, is \(1\).
+
+Thus we want the three prefix formulas
+\[
+ \boxed{
+ \begin{aligned}
+ W_{0,i}&=1+pv_0+p^2(a-2i),\\
+ W_{1,i}&=-2+pv_1+p^2(S-a-c+i),\\
+ W_{2,i}&=1+pv_2+p^2(c+i).
+ \end{aligned}}
+ \tag{29}
+\]
+
+The parity-two column is now in an outer cube third, where its quadratic coefficient is \(+1\), not \(-2\). This is advantageous if we select twelve lanes instead of six.
+
+### 5.1 The generalized algebraic lemma, including \(3\mid p\)
+
+Choose an integer \(J\) such that
+\[
+ D_*=\frac{Jp-m}{3}
+ \tag{30}
+\]
+is an integer, and require \(3\nmid J\).
+
+For odd \(k\) we will take \(3\nmid m\), and choose \(J=1\) or \(2\) as appropriate. For even \(k\) we will impose \(3\mid m\) and take \(J=1\).
+
+Choose representatives satisfying
+\[
+ 3h\equiv v_0,\qquad -3z-m\equiv v_2\pmod p,\qquad
+ v_1=-v_0-v_2,\qquad V=v_0-v_2.
+ \tag{31}
+\]
+
+When \(3\mid p\), these congruences require \(3\mid v_0,v_2\), which we shall arrange.
+
+The prefix expansion used in Lemma 1 works without division by \(3\) in the ring. In particular, the difference of the outer increments is
+\[
+ mV+3\left(2(h+z)D_*+(s-2)D_*^2\right)\pmod p.
+ \tag{32}
+\]
+
+If \(3\nmid p\), this reduces to (27), interpreted by modular division.
+
+If \(3\mid p\) and \(3\mid m,V\), it reduces to
+\[
+ \frac{m(V+E)}3\pmod p,
+ \tag{33}
+\]
+now interpreted by ordinary integer division. To see this, substitute \(3D_*=Jp-m\) into (32). All the terms containing \(p\) after division are multiples of \(p\) because \(3\mid m\). Likewise, \(3(h+z)\equiv V-m\pmod p\) may be used after multiplication by \(m/3\).
+
+The constant sum is still
+\[
+ S=E^2+3Eg+3g^2\pmod p,\qquad g=H(1).
+ \tag{34}
+\]
+Since \(3g\equiv V-E\pmod p\), under the same divisibility hypotheses it is again
+\[
+ S=(E^2+EV+V^2)/3\pmod p.
+ \tag{35}
+\]
+
+The remaining issue is triangular control by the \(T_j\)'s when \(3\) is not invertible.
+
+### 5.2 The triangular construction when \(3\mid p\)
+
+Let \(f_i\) denote the first outer \(w\)-field with \(T=0\), using fixed signed representatives. Its exact formula is
+\[
+\begin{split}
+ f_i={}&\frac{im+3(h+iD_*)-v_0}{p}
+       +\binom{im}{2}\\
+ &+3m\left(i(h+iD_*)-D_*i(i+1)/2\right)\\
+ &+3\left(h^2+2hiD_*+D_*^2i(i-1)/2\right)
+ \pmod p.
+\end{split}
+\tag{36}
+\]
+
+Because \(3\mid m\), reducing modulo \(3\) gives
+\[
+ f_{i+1}-f_i\equiv J\pmod3.
+ \tag{37}
+\]
+
+For \(J=1\), the desired slope \(-2\) is precisely \(1\bmod3\). Choose the starting phase \(a\) to be the nearest integer to its target satisfying
+\[
+ a\equiv f_0\pmod3.
+\]
+Then
+\[
+ a-2i-f_i\equiv0\pmod3
+\]
+for every \(i\).
+
+We can therefore solve
+\[
+ 3Q_i\equiv a-2i-f_i\pmod p
+\]
+by ordinary division, taking \(Q_i\) modulo \(p/3\). Put
+\[
+ T_0=Q_0,\qquad T_i=Q_i-Q_{i-1}\quad(1\le i<s).
+ \tag{38}
+\]
+
+As before, \(T_s\) changes the initial last-third placement by \(-3T_s\). Choose \(c\) within one integer of its target so that its residue class modulo \(3\) agrees with the provisional last-third placement. Then solve for \(T_s\).
+
+Thus the obstruction from \(3\mid p\) is not a rank catastrophe. It is a compatibility condition modulo \(3\) on the desired column slope. The slope \(-2\) was deliberately chosen to satisfy it.
+
+### 5.3 Solving the new synchronization congruence without factoring \(p\)
+
+Here is the key elementary trick.
+
+Define
+\[
+ (\mu,\gamma)=
+ \begin{cases}
+ (5,9),& k\text{ odd},\\
+ (15,3),& k\text{ even}.
+ \end{cases}
+ \tag{39}
+\]
+
+Choose \(j\) in the four consecutive integers
+\[
+ \lfloor k/4\rfloor,\ldots,\lfloor k/4\rfloor+3
+ \tag{40}
+\]
+so that
+\[
+ p-\gamma\,2^{k-j}\equiv0\pmod5.
+ \tag{41}
+\]
+There is exactly one such \(j\): \(p\not\equiv0\pmod5\) for admissible \(k\), and \(2\) has order \(4\) modulo \(5\).
+
+Set
+\[
+ \boxed{
+ m=\mu\,2^j,\qquad
+ F=\frac{p-\gamma\,2^{k-j}}5,\qquad
+ s=\lfloor F/m\rfloor,\quad E=sm,\quad V=F-E.
+ }
+ \tag{42}
+\]
+
+All of this is ordinary integer arithmetic, with no factorization and no search beyond four choices.
+
+We have \(0\le V<m\) and
+\[
+ m\asymp p^{1/4},\qquad
+ s\asymp p^{3/4},\qquad
+ E=p/5-O(p/m+m).
+ \tag{43}
+\]
+
+Most importantly, in the odd case,
+\[
+ mF=2^jp-9\,2^k
+    =(2^j-9)p-9.
+\]
+Thus
+\[
+ mF\equiv-9\pmod p,
+\]
+which is exactly (28).
+
+In the even case,
+\[
+ mF=3\cdot 2^jp-9\,2^k
+    =(3\cdot2^j-9)p-9.
+\]
+The coefficient \(3\cdot2^j-9\) is divisible by \(3\), so
+\[
+ \frac{mF}{3}=(2^j-3)p-3\equiv-3\pmod p.
+\]
+Also \(3\mid F\), and hence \(3\mid V\), as required for (31).
+
+This is why it is useful to move the synchronization target from zero to \(-3\). The factor \(2^j\) in the block size can now be canceled by the factor \(2^{k-j}\) in the correction to \(F\), using the exact identity \(2^k=p+1\).
+
+**The block size is no longer a divisor of \(p\).** Nothing in the prefix expansion required it to be one.
+
+---
+
+## 6. Packing the modified columns
+
+Set
+\[
+ v_0=\operatorname{nint}\left(\frac{p+s+6V}{12}\right),
+ \qquad v_2=v_0-V,\qquad v_1=-v_0-v_2.
+ \tag{44}
+\]
+For even \(k\), round \(v_0\) to the nearest multiple of \(3\) instead. This changes the rounding error by at most a constant.
+
+Write
+\[
+ \delta=12v_0-p-s-6V.
+\]
+Then
+\[
+ \begin{array}{c|c|c|c}
+ &q&qv-jp&\lambda\\ \hline
+ 0&12&s+6V+\delta&-2\\
+ 1&6&-s-\delta&1\\
+ 2&12&s-6V+\delta&1.
+ \end{array}
+ \tag{45}
+\]
+
+The first outer third now has parity-two columns. Its twelve-step displacement is
+\[
+ 12v_0-p+12r+66.
+ \tag{46}
+\]
+This is **always odd**, because \(p\) is odd. No further parity choice is necessary.
+
+Lemma 2 applies to all three thirds, with \(\eta=O(m)\). In particular,
+\[
+ \#\{\text{distinct digits in each third}\}
+ =E-O(s+m^2+R_3)
+\]
+with the deletion error allocated to the appropriate third.
+
+### 6.1 The new phase constraint
+
+Since \(E+V=F\), both cases of (42) give
+\[
+ S\equiv -3s+V^2/3\pmod p,
+ \tag{47}
+\]
+where the ordinary-division interpretation is used in the even case.
+
+In particular,
+\[
+ \frac Sp\longrightarrow0\pmod{1/3},
+ \tag{48}
+\]
+since \(s=o(p)\) and \(V^2=o(p)\).
+
+We therefore need a zero-phase packing, but with twelve outer lanes and six middle lanes.
+
+### 6.2 A packing of measure \(49/60\)
+
+It is convenient now to use units of \(p/180\), so the common period is \(60\).
+
+The square starting phases are asymptotic to
+\[
+ 2h\sim p/18,\qquad 2z\sim-p/18
+ \pmod{p/3}.
+\]
+Its lanes therefore occupy
+\[
+ [10,22],\qquad [50,62]
+\]
+in a period of length \(60\).
+
+Each outer cube third has twelve bands of length \(3\), with spacing \(15\). Choose
+\[
+ a=\operatorname{nint}(9p/180),\qquad
+ c=\operatorname{nint}(12p/180),
+ \tag{49}
+\]
+with the modulo-\(3\) adjustments just explained if \(k\) is even.
+
+The two outer thirds together occupy
+\[
+ [9,15],\ [24,30],\ [39,45],\ [54,60].
+\]
+
+The middle third has six decreasing bands of length \(6\), with spacing \(30\). Its starting phase is
+\[
+ -9-12=-21\equiv9\pmod{30}.
+\]
+Thus it occupies
+\[
+ [3,9],\qquad[33,39].
+\]
+
+The phase constraint is satisfied: the three starting phases sum to \(30\), a multiple of the middle spacing.
+
+Here is the complete limiting packing:
+
+| Source | Periodic bands, units \(p/180\) |
+|---|---|
+| Square | \([10,22]\), \([50,62]\) |
+| Outer cube thirds | \([9,15]\), \([24,30]\), \([39,45]\), \([54,60]\) |
+| Middle cube third | \([3,9]\), \([33,39]\) |
+
+The cube bands are disjoint except at endpoints. The square and cube overlap in
+\[
+ [10,15],\qquad[54,60],
+\]
+of lengths \(5\) and \(6\).
+
+Consequently,
+\[
+ \text{union measure}=60-5-6=49.
+\]
+
+This packing has a useful safety margin:
+\[
+ \frac{49}{60}-\frac34=\frac1{15}.
+\]
+
+### Theorem 3
+
+Subject to the gap truncation justified in the next section, the construction (29)–(49) satisfies, for every sufficiently large admissible \(k\),
+\[
+ \boxed{\displaystyle
+ \frac{D(n)}b=\frac{49}{60}
+       +O\left(\frac{w+1}{m}+\frac ms\right)
+       =\frac{49}{60}+O(b^{-1/4}).}
+ \tag{50}
+\]
+
+In particular, it gives a deterministic polynomial-bit-complexity construction exceeding \(3b/4\) for all sufficiently large admissible \(k\), regardless of the factorization of \(2^k-1\).
+
+The last equality uses (43) and a fixed absolute window width.
+
+The new idea here is not trying to solve the balanced-factorization case with block size \(\sqrt p\). It is avoiding that block size altogether by making the synchronization target nonzero.
+
+---
+
+## 7. The sparse head, gap truncation and length
+
+I want to address these explicitly because your head correction was essential to making the earlier argument rigorous.
+
+### 7.1 Length
+
+In (1) choose
+\[
+ c_*=
+ \begin{cases}
+ \lfloor b^{1/5}\rfloor,&k\equiv1\pmod4,\\
+ \lfloor b^{3/5}\rfloor,&k\equiv2\pmod4,\\
+ \lfloor b^{2/5}\rfloor,&k\equiv3\pmod4.
+ \end{cases}
+ \tag{51}
+\]
+
+In all three asymptotic constructions,
+\[
+ L-3-E\longrightarrow\infty.
+\]
+The remaining part of the root is \(O(b^{E+2})\), so
+\[
+ \log_b n=L-1+t+o(1),
+\]
+with \(t=1/5,3/5,2/5\) respectively.
+
+The square and cube lengths sum to
+\[
+ 5L-3+\lfloor2t\rfloor+\lfloor3t\rfloor.
+\]
+These equal \(b\) in each of the three residue classes:
+
+| \(k\bmod4\) | \(b\bmod5\) | \(5L-b\) | \(\lfloor2t\rfloor+\lfloor3t\rfloor\) |
+|---:|---:|---:|---:|
+| 1 | 2 | 3 | 0 |
+| 2 | 4 | 1 | 2 |
+| 3 | 3 | 2 | 1 |
+
+Thus \(n\in I_b\).
+
+### 7.2 Why a fixed window suffices
+
+Write the numerator of (1) as
+\[
+ \mathcal A=c_*p^3b^{L-3}
+          +\sum_{j=0}^s A_j b^{E-jm}.
+\]
+The coefficients \(A_j\) can be taken of magnitude \(O(b^3)\), and the head coefficient is \(O(b^4)\).
+
+There are \(O(b)\) sites. For \(t=2,3\), expanding \(\mathcal A^t\) as a signed sparse sum gives a sum of absolute coefficients at most \(O(b^{4t})\). This is intentionally a very coarse bound.
+
+At a digit position whose distance above the next lower site is at least \(w\), the contribution of all lower terms, in the scaled numerator used to determine the digit, is at most
+\[
+ O(b^{4t-w}).
+\]
+
+Choosing \(w=16\) makes this less than \(1\) for both powers, for sufficiently large \(b\). The prefix residue modulo \(p^t\) is nonzero, since its reduction modulo \(p\) is one of \(1,-1,-2\). Thus the lower terms cannot change the quotient determining the actual digit.
+
+The head-containing terms are all zero modulo \(p^t\) for \(t\le3\). However, as you observed, they are still sites in this tail estimate and must be excluded as such.
+
+The total number of square sites is at most \(3s+O(1)\), and of cube sites at most \(6s+O(1)\). Hence
+\[
+ R_2+R_3\le 9ws+O(w).
+ \tag{52}
+\]
+And the unexamined segments outside the main \(2E+3E\) positions have total length
+\[
+ O(p/m+m).
+\]
+All are \(o(p)\) in the stated constructions.
+
+This both establishes the lower bound and shows that passing from the retained union to the full \(D(n)\) changes the asymptotic ratio by \(o(1)\).
+
+The proof with \(w=16\) is deliberately conservative; your successful \(w=8\) computations show why a sharper site-by-site estimate is desirable for finite sizes.
+
+---
+
+## 8. A concrete implementation checklist for the new construction
+
+I suggest testing the generalized modular lemma first, without constructing \(n^2\) or \(n^3\).
+
+Here is compact pseudocode for all parameters up to the triangular solve.
+
+```python
+p = 2**k - 1
+b = p + 1
+L = (b + 3) // 5
+
+if k % 2:
+    mu, gamma = 5, 9
+else:
+    mu, gamma = 15, 3
+
+for j in range(k//4, k//4 + 4):
+    if (p - gamma * 2**(k-j)) % 5 == 0:
+        break
+
+m = mu * 2**j
+F = (p - gamma * 2**(k-j)) // 5
+s = F // m
+E = s*m
+V = F-E
+```
+
+For small exponents this particular range of \(j\) may give \(s\) too small, or even a nonpositive \(F\). For diagnostics, one can instead scan all \(1\le j<k\) satisfying the congruence, requiring \(F>0\), and choose a candidate with the best size balance. There are at most \(k\) candidates.
+
+Continue with:
+
+```python
+if k % 2:
+    J = next(x for x in (1, 2) if (x*p-m) % 3 == 0)
+else:
+    J = 1
+
+Dstar = (J*p-m) // 3
+
+v0 = nearest_integer_fraction(p+s+6*V, 12)
+if k % 2 == 0:
+    v0 = 3 * nearest_integer_fraction(p+s+6*V, 36)
+
+v2 = v0-V
+v1 = -v0-v2
+```
+
+For odd \(k\), solve for \(h,z\) modulo \(p\) by inversion of \(3\). For even \(k\), divide the compatible congruences in (31) by \(3\) and take least residues modulo \(p/3\).
+
+Compute \(f_i\) from (36), and use the triangular solve in Section 5.2 with desired first placement \(a-2i\).
+
+For the last placement, set \(T_s=0\) provisionally and compute \(c_0=w_{2,0}\). Choose \(c\) as in (49), with \(c\equiv c_0\pmod3\) if necessary, and solve
+\[
+ 3T_s\equiv c_0-c\pmod p.
+\]
+
+Use
+\[
+ H=(h,D_*,\ldots,D_*,z)
+\]
+and the sparse head (51).
+
+### Test A′: exact synchronization
+
+For every \(0\le i<s\), verify the three equalities in (29) modulo \(p^3\), with \(S\) computed independently by (34).
+
+**Prediction: zero mismatches**, including for even \(k\).
+
+For even \(k\), additionally verify before the triangular solve that
+\[
+ f_{i+1}-f_i\equiv1\pmod3
+\]
+and that the provisional outer-increment difference is \(-3\bmod p\).
+
+These checks isolate the genuinely new modular ingredients.
+
+### Test B′: parity transfer
+
+The first outer third should now have pre-carry columns of difference \(-2\), the other two thirds columns of difference \(1\).
+
+Check the twelve-step displacement in the first outer third:
+\[
+ 12v_0-p+12r+66.
+\]
+It must be odd for every \(r\), independently of the chosen rounding.
+
+**Prediction: no parity collapse of the kind you found with the original middle third.**
+
+### Test C′: finite-size contraction
+
+The last-third contraction is now approximately
+\[
+ \frac{(6V-6m)_+}{s}
+\]
+at the crude average-displacement level. Since \(V<m\), the leading contraction is usually very small or zero; the exact finite-size prediction comes from
+\[
+ \frac1{ms}
+ \sum_{r=0}^{m-13}
+ (6V-\delta-12r-66)_+.
+ \tag{53}
+\]
+
+For the first outer third, the parity-two columns have an expansion error instead. The middle third should be essentially fully injective when \(s\gg m\).
+
+### Test D′: the packing
+
+When \(m/s\), \(1/m\), and the window fractions are small, plot the occupied bands in the \(p/180\) units of Section 6. The square should appear at phases \(10\) and \(50\); the outer cube pairs at \(9\) modulo \(15\); the middle at \(9\) modulo \(30\), extending backwards.
+
+My asymptotic prediction is \(0.816666\ldots\), not \(0.9\), for this version.
+
+I would not expect it to outperform your \(k=29\) result at every moderate exponent. It deliberately sacrifices some limiting packing efficiency to eliminate the number-theoretic restriction, and the twelve-lane tiling requires more room than the six-lane tiling. The most informative early experiments are the exact identities and the individually normalized column injectivities.
+
+---
+
+## 9. Is \(m\to\infty\) essential? What about balanced divisors?
+
+For this particular method, there are three distinct issues.
+
+**Constant \(m\).** With a fixed positive window width, the proof by discarding site neighborhoods gives a positive limiting loss. The original \(m=7\) version has an additional problem: \(N=\lfloor7/5\rfloor=1\), so \(E/p\to1/7\), not \(1/5\). The five principal gap regions then contain only \(5p/7\) positions in total. No amount of improved tiling of just those regions can establish \(3p/4\).
+
+That is not an impossibility proof for all constant-block constructions. It says that one would have to include other regions or make substantial use of the site digits themselves. Shrinking the windows alone is not enough for that \(m=7\) prescription.
+
+**Balanced \(m\asymp\sqrt p\).** The error \(m/s\) in Lemma 2 is genuine for these parameters. The quadratic displacement within a lane becomes comparable with the column size, and the affine tiling proof no longer gives \(o(p)\) errors. I do not have a general balanced-block tiling lemma.
+
+**Prime \(k\) with composite \(p\), and even \(k\).** The modified synchronization avoids both issues. In particular, it doesn't ask whether a prime-exponent Mersenne composite has any suitably unbalanced factorization, and it doesn't require a growing proper factor of \(k\). Its blocks are multiples of powers of \(2\), intentionally coprime to \(p\) apart from possible small odd factors.
+
+---
+
+## 10. Confidence and what I would verify next
+
+I would separate the conclusions as follows.
+
+* **The corrected column lemma and \(9/10\) packing:** I am confident in these. Your observations settle the representative and parity issues that I left unresolved in the previous answer. The error terms explain both of your measured loss mechanisms.
+* **The \(V=O(m)\), \(13/15\) packing:** I am also confident in this. It uses the same tested synchronization as your implementation, with just a different placement and choice of \(s\).
+* **The \(-3\) synchronization construction:** I believe the algebra and the proof above give a genuine extension to all admissible exponents. Unlike the preceding two constructions, however, it currently has no experimental verification from either of us. I would first check (32), (37), and all three equalities of (29), especially at an even exponent. Those are exact falsifiable predictions, not limiting heuristics.
+* **Finite-size union estimates:** These remain approximations unless calculated by the interval-merging procedure or exact digit counts. I have not independently reproduced your \(0.819\).
+
+The central observation I would emphasize in writing this up is the following:
+\[
+ \boxed{\text{The reset requires prescribed relative column slopes,
+ not necessarily equal outer slopes.}}
+\]
+Once the difference may be \(-3\), the congruence \(m(E+V)\equiv-9\pmod p\) is compatible with block lengths built from powers of \(2\) by the identity \(2^k=p+1\). That is the route around the large-prime obstruction, including the cases in which the available divisors of \(p\) are badly balanced or simply unknown.

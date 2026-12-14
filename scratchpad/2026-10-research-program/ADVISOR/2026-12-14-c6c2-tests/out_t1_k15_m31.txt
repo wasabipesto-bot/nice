@@ -1,0 +1,22 @@
+head=asgiven disc=8 k=15 m=31 P=1057 N=6 s=199 E=6169 L=6554 V=173 m/s=0.156 m^2/p=0.0293 v=(5581, -10989, 5408) a=10558 c=6189 S=31821
+TestA mismatches 0 of 597
+len n 6554 L 6554 ls+lc 32768 b 32768 in I_b True
+D=21101 D/b=0.64395 square 0.3378 cube 0.4346 overlap 0.1284
+cube third 0: positions 4577 distinct 4379 ratio 0.9567 column repeats 5
+cube third 1: positions 4577 distinct 3675 ratio 0.8029 column repeats 6
+cube third 2: positions 4577 distinct 4577 ratio 1.0000 column repeats 0
+square half 0: positions 4577 distinct 4214 ratio 0.9207
+square half 1: positions 4577 distinct 4577 ratio 1.0000
+gap sets: square 0.2665 cube 0.3436 union 0.5329; gap positions/b 0.6984
+time 0.0s
+head=fixed disc=8 k=15 m=31 P=1057 N=6 s=199 E=6169 L=6554 V=173 m/s=0.156 m^2/p=0.0293 v=(5581, -10989, 5408) a=10558 c=6189 S=31821
+TestA mismatches 0 of 597
+len n 6554 L 6554 ls+lc 32768 b 32768 in I_b True
+D=21165 D/b=0.64590 square 0.3423 cube 0.4338 overlap 0.1302
+cube third 0: positions 4577 distinct 4347 ratio 0.9497 column repeats 9
+cube third 1: positions 4577 distinct 3564 ratio 0.7787 column repeats 1
+cube third 2: positions 4577 distinct 4577 ratio 1.0000 column repeats 0
+square half 0: positions 4577 distinct 4363 ratio 0.9532
+square half 1: positions 4577 distinct 4577 ratio 1.0000
+gap sets: square 0.2696 cube 0.3401 union 0.5384; gap positions/b 0.6984
+time 0.0s

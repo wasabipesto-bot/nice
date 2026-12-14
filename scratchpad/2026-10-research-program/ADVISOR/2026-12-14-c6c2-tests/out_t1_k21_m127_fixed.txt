@@ -1,0 +1,11 @@
+head=fixed disc=8 k=21 m=127 P=16513 N=25 s=3242 E=411734 L=419431 V=1091 m/s=0.039 m^2/p=0.0077 v=(350611, -700131, 349520) a=326223 c=396129 S=1794861
+TestA mismatches 0 of 9726
+len n 419431 L 419431 ls+lc 2097152 b 2097152 in I_b True
+D=1194718 D/b=0.56969 square 0.3817 cube 0.3097 overlap 0.1217
+cube third 0: positions 385798 distinct 377575 ratio 0.9787 column repeats 627
+cube third 1: positions 385798 distinct 229085 ratio 0.5938 column repeats 105
+cube third 2: positions 385798 distinct 55642 ratio 0.1442 column repeats 0
+square half 0: positions 385798 distinct 380754 ratio 0.9869
+square half 1: positions 385798 distinct 385798 ratio 1.0000
+gap sets: square 0.3644 cube 0.2836 union 0.5406; gap positions/b 0.9198
+time 25.1s

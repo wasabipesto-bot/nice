@@ -1,0 +1,1368 @@
+The tests are very encouraging. In particular, the margin between the largest observed C_cert = 0.3133 and the original target 0.38 makes a finite certificate look quite practical.
+
+I have rechecked the argument, including the normalization of the Fourier transforms, the geometry of the two types of compatibility triangle, and the chirp lemma. I also get a slightly sharper elementary bound on the square-progression discrepancy than in my preceding answer.
+
+With the constants below, my proposed cutoff is
+
+    M0 = 67,572,923.
+
+There is still one computational hypothesis: the exhaustive verification of (29), with bound 0.32, on the specified finite range. I have not performed that computation. Everything else below is intended as an unconditional argument, conditional only on the digit reductions in your question.
+
+I mark the particularly delicate steps with [D].
+
+# 1. The theorem and the digit windows
+
+**Statement 1 (the theorem, conditional on one finite certificate).**
+
+Let
+
+    A     = 0.00472,
+    sigma = 0.19499,
+    M0    = 67,572,923,
+    M1    = 700,000,000.
+
+All terminating decimals in this answer denote exact rationals.
+
+Suppose the finite computation in Statement 15 succeeds.
+
+Then, for every prime M >= M0, setting
+
+    m = 3M,
+    b = m+1,
+    U = ceil(0.13m) = ceil(0.39M),
+
+every x in K3(m) satisfies
+
+    J(x) < U,
+    K(x) < U.
+
+In fact, in either end, the specified subsets of the square and cube digit windows in Statement 3 contain a square-cube collision.
+
+Without the finite computation, the conclusion holds unconditionally for M >= M1.
+
+The distinction between `< U` and `<= U` matters here. We will contradict the assumption that the end has length at least U.
+
+---
+
+**Statement 2 (algebraic parameters).**
+
+Suppose M is prime, M >= 66,000,000, and x belongs to K3(3M).
+
+Use
+
+    X = x^3 = Pm + 9t,
+    t in {-1,1},
+    3 | P,
+
+    s = x^2 mod m,
+    r = s/3,
+    P' = P/3.
+
+Then
+
+    r != 0 mod M,
+    r^3 = 3 mod M.
+
+Indeed, writing x = 3x', we have
+
+    r = 3x'^2 mod M,
+
+so
+
+    r^3 = 27x'^6
+        = 3(3x'^3)^2
+        = 3 mod M.
+
+Define the integer-valued quadratic
+
+    Q(k) = (X/3) C(k,2) + P'k.
+
+Modulo M,
+
+    Q(k) = 3t C(k,2) + P'k.
+
+Its quadratic coefficient is 3t/2 modulo M and is nonzero.
+
+Also define
+
+    theta_C(k) = X/m^2 + 9tk/m.
+
+The identity
+
+    F(k) = 3Q(k) + theta_C(k)
+
+is exact over the rationals, not merely a congruence.
+
+In particular,
+
+    theta_C(k+1) - theta_C(k) = 3t/M.
+
+---
+
+**Statement 3 [D] (safe digit windows).**
+
+Use the zero-based index interval
+
+    I = {2,3,...,U-6}.
+
+It has
+
+    |I| = U-7,
+    span(I) = U-8.
+
+This is a slightly conservative subinterval of the requested window [0,U-1). The extra discarded positions cost essentially nothing numerically.
+
+Use the following indices:
+
+    End       Cube index k        Square index p
+    ------------------------------------------------
+    Low       -1-i                i+1
+    High       i                  i
+
+where the cube and square indices i range independently over I.
+
+For clarity:
+
+* At the low end the digit position counted from the bottom is i. Thus k = -1-i and p = i+1. In particular, the exceptional low square position 0 is excluded.
+* At the high end consider digit i+1 after the radix point, for both powers. Thus k = i and p = i.
+* The actual cube and square positions need not coincide. The two indices i are independent variables in the count.
+
+Under the assumption J(x) >= U, all the low digits so selected must be distinct.
+
+Under the assumption K(x) >= U, all the high digits so selected must be distinct.
+
+For the latter claim, let z_2 and z_3 be the numbers of leading zeros skipped in the square and cube expansions. By the given reduction,
+
+    0 <= z_2 <= 1,
+    0 <= z_3 <= 2.
+
+For a run of length U, the guaranteed high square indices p include
+
+    [z_2, z_2+U-4],
+
+and the guaranteed high cube indices k include
+
+    [z_3, z_3+U-5].
+
+Both contain I.
+
+This is why it is safe to use the common conservative interval I without first computing the leading-zero counts.
+
+The k-interval, in increasing order of k, is therefore
+
+    Low:  [-U+5,-3],
+    High: [2,U-6].
+
+Each spans U-8 unit steps. The low interval is traversed in the opposite direction in the original digit ordering, which is immaterial for counting a collision.
+
+---
+
+# 2. Exact collision coordinates and triangle placement
+
+**Statement 4 [D] (the exact collision criterion).**
+
+Write
+
+    rho = b/m = 1 + 1/m.
+
+For the square use
+
+    theta_S = q + s/m             at the high end,
+    theta_S = alpha0 + beta/m     at the low end,
+
+with q, alpha0, beta as in the question.
+
+Define
+
+    S(p) = theta_S + 3rp,
+    h(k) = theta_C(k) - theta_S,
+    eta  = rho theta_S,
+    y(p) = frac(eta + rp/M).
+
+For all the selected positions in Statement 3, the cube and square digits are respectively
+
+    floor(rho F(k)) mod b,
+    floor(rho S(p)) mod b.
+
+The square assertion follows directly from the given carried square formulas. Also,
+
+    frac(rho S(p)) = y(p),
+
+because
+
+    rho * 3rp = 3rp + rp/M.
+
+Let n be any integer. The following pair of conditions is sufficient for a digit collision:
+
+    Q(k) = rp-n mod M,                                 (2)
+
+    0 <= y(p) + rho(h(k)-3n) < 1.                     (3)
+
+Indeed, (2) implies
+
+    F(k) - S(p) = h(k)-3n mod m.
+
+Multiplication by rho takes integer multiples of m to integer multiples of b, giving (3) as the floor-equality condition.
+
+For the proof we only need sufficiency. All the triangles below will be strictly inside (3), so the distinction between open and closed digit-cell boundaries will not arise.
+
+---
+
+**Statement 5 (available compatibility branch).**
+
+Put
+
+    a = floor(AM),
+    N = floor(sigma M),
+    H = 18a/M,
+    epsilon = 10/M.
+
+In particular,
+
+    H <= 0.08496.
+
+Let B_k be either of the k-intervals in Statement 3. The continuous interval swept out by h between its first and last positions has length
+
+    3(U-8)/M
+       >= 1.17 - 24/M.
+
+Consider the following closed intervals on the real h-axis, for all integers n:
+
+    [3n+epsilon, 3n+1-epsilon],
+    [3n-1+epsilon, 3n-epsilon].
+
+Call these the safe branches.
+
+Each safe branch has length 1-2epsilon. The gaps between consecutive branches have lengths alternating between
+
+    2epsilon and 1+2epsilon.
+
+Consequently, any interval of length greater than
+
+    1 + 2epsilon + 2H
+
+contains an intersection of length H with at least one safe branch.
+
+To prove this, suppose no such intersection exists. The interval can then meet at most two safe branches in positive length, since meeting three would contain a full intervening branch, of length greater than H. If it meets two, its length is at most the largest gap plus the two intersections, which is less than or equal to the displayed bound. The cases of zero or one branch are easier.
+
+For the present parameters,
+
+    1.17 - 24/M
+       > 1 + 20/M + 0.16992
+
+whenever M >= 66,000,000.
+
+Thus there are an integer n and a real number d satisfying
+
+    epsilon <= d-H,
+    d <= 1-epsilon,
+
+such that the swept h-interval contains one of the following:
+
+    Positive branch: [3n+d-H, 3n+d],
+
+    Negative branch: [3n-d,   3n-d+H].
+
+Notice that this argument treats all drift configurations at once. It does not distinguish whether the end starts in the free arc, starts in a compatible strip, or crosses a compatibility center.
+
+---
+
+**Statement 6 [D] (the inscribed hexagon and the rounding margins).**
+
+Define the integer hexagon
+
+    B_a = {(u,v) in Z^2:
+                 |u| <= a,
+                 |v| <= 3a,
+                 |3tu+v| <= 3a}.
+
+Let
+
+    B = |B_a| = 9a^2 + 5a + 1.
+
+The cardinality follows by summing the vertical lengths
+
+    L_u = 6a+1-3|u|,     -a <= u <= a.
+
+Regard B_a as a subset of (Z/MZ)^2 and form the normalized autocorrelation
+
+    W(u,v) = |B_a intersect (B_a+(u,v))| / B.
+
+Every point in its support satisfies, in centered integer representatives,
+
+    |u| <= 2a,
+    |v| <= 6a,
+    |3tu+v| <= 6a.                                    (4)
+
+These are necessary support conditions; equality with the entire indicated hexagon is not needed.
+
+For the positive branch in Statement 5, choose the desired continuous center
+
+    h_c = 3n+d-2H/3,
+    y_c = H/3 + 2/M.
+
+For the negative branch, choose
+
+    h_c = 3n-d+2H/3,
+    y_c = 1-H/3-2/M.
+
+Choose an integer cube center K and a residue Y modulo M such that
+
+    |h(K)-h_c| <= 3/(2M),
+
+    |frac(eta+Y/M)-y_c| <= 1/(2M).
+
+Such choices exist by nearest-point rounding. For the second choice the displayed distance can be taken as an ordinary real distance, since y_c is well inside (0,1).
+
+Then every pair k,p with
+
+    W(k-K,rp-Y) > 0
+
+satisfies both:
+
+1. The lift of k in the translated support lies in the allowed k-interval of Statement 3.
+2. Condition (3) holds, for the n chosen in Statement 5.
+
+Here is the margin check explicitly.
+
+Use the sign-adjusted coordinates
+
+    Positive branch: D = h-3n,    Z = y,
+    Negative branch: D = 3n-h,    Z = 1-y.
+
+The desired strict inequalities in either case are
+
+    D > 0,
+    Z > 0,
+    Z + rho D < 1.
+
+At the ideal center these coordinates are
+
+    D_c = d-2H/3,
+    Z_c = H/3+2/M.
+
+By (4), the support deviations in D, Z, and D+Z, before center rounding, are all bounded by H/3. This uses the third support inequality in (4); the same sign reversal is applied to both coordinates on the negative branch.
+
+Including center rounding gives
+
+    d-H-3/(2M) <= D <= d-H/3+3/(2M),
+
+    Z >= 2/M-1/(2M) > 0,
+
+    D+Z <= d+2/M+2/M.
+
+In particular,
+
+    D >= 10/M-3/(2M) > 0,
+
+and
+
+    Z+rho D
+        <= d+4/M+1/(3M)
+        <= 1-10/M+4/M+1/(3M)
+        < 1.
+
+There is no wrap of the y-coordinate: one can check this directly from the center and |v| <= 6a before identifying the resulting real value with the fractional part.
+
+For the k-coordinate, the support in h is contained in the desired branch interval apart from the possible 3/(2M) rounding error at its nearer endpoint. To handle this endpoint exactly, there is a small placement detail:
+
+**Use an interval of width H+4/M rather than H in Statement 5, and take its central width-H subinterval for Statement 6.**
+
+Indeed, the inequality needed for this slightly stronger version of Statement 5 is just
+
+    1.17 - 24/M
+       > 1 + 20/M + 2H + 8/M,
+
+which still holds whenever M >= 66,000,000. The central width-H interval now has a 2/M margin to the ends of the available h-interval. This exceeds the rounding error 3/(2M).
+
+This last precaution is important: it prevents a translated hexagon from protruding by one cube position at the endpoint of the available k-window.
+
+---
+
+**Statement 7 (square weight and its placement).**
+
+On Z/MZ define
+
+    w(p) = max(1-|p|_M/N,0),
+
+where |p|_M is the absolute value of the centered residue.
+
+Its support has 2N-1 positions.
+
+Since
+
+    2N-1 <= 0.38998M-1,
+
+and the allowed square interval has U-7 positions, there is an integer p0 such that
+
+    w(p-p0) > 0
+
+only at allowed square positions.
+
+Indeed,
+
+    U-7 - (2N-1) >= 0.00002M-6 > 0.
+
+Both the allowed cube interval and the square interval are shorter than M, so their residues have unambiguous lifts within their respective windows.
+
+Define the weighted count
+
+    C = sum_{k,p mod M}
+             W(k-K,rp-Y) w(p-p0)
+             [Q(k) = rp-n mod M].                     (5)
+
+By Statements 4–7,
+
+    C > 0
+
+implies a genuine square-cube collision between allowed positions.
+
+All the remaining work is to prove positivity of (5).
+
+# 3. Fourier expansion and square-progression discrepancy
+
+**Statement 8 (Fourier normalization and expansion).**
+
+Use
+
+    e_M(z) = exp(2 pi i z/M),
+
+and the normalized transforms
+
+    fhat(j) = (1/M) sum_x f(x)e_M(-jx),
+
+and analogously with normalization 1/M^2 in two dimensions.
+
+The autocorrelation construction gives
+
+    What(i,j)
+        = |sum_{(u,v) in B_a} e_M(-iu-jv)|^2
+            / (M^2 B).
+
+Consequently,
+
+    What(i,j) >= 0,
+    sum_{i,j} What(i,j) = 1,
+    What(0,0) = B/M^2.
+
+For the square weight write P_w(z) = what(z). Then
+
+    P_w(z) = (1/(MN))
+                (sin(pi Nz/M)/sin(pi z/M))^2,
+
+with the limiting interpretation at zero, and
+
+    P_w(z) >= 0,
+    sum_z P_w(z) = 1,
+    P_w(0) = N/M.
+
+On expanding (5) by Fourier inversion and additive-character orthogonality, one obtains
+
+    C = sum_{i,j,l}
+          What(i,j) P_w(r(j-l))
+          G(l,i) E(i,j,l),                            (6)
+
+where
+
+    G(l,i) = sum_k e_M(lQ(k)+ik),
+
+    E(i,j,l) =
+       e_M(-iK-jY+ln+r(j-l)p0).
+
+There is no normalization factor missing in (6): the factor 1/M from the congruence indicator is canceled by the complete sum over p.
+
+Write
+
+    C = C_0 + C_*,
+
+where C_0 denotes l=0 and C_* denotes l != 0.
+
+For l=0,
+
+    G(0,i) = M [i=0].
+
+The term i=j=l=0 is exactly
+
+    Main = NB/M^2.                                    (7)
+
+For l != 0, the ordinary complete quadratic Gauss-sum evaluation gives
+
+    |G(l,i)| = sqrt(M).
+
+In particular the unconditional trivial estimate is
+
+    |C_*| <= sqrt(M).                                 (8)
+
+---
+
+**Statement 9 (square-progression discrepancy, improved constants).**
+
+Suppose M >= 66,000,000 is prime, r^3 = 3 mod M, and a,N are as specified above.
+
+Uniformly in all the translations and n,
+
+    C_0 >= 0.9957 Main.                               (9)
+
+Proof.
+
+Define
+
+    V(j) =
+       |sum_{(u,v) in B_a} e_M(jv)|^2 / B^2,
+
+    P_rel(z) =
+       (sin(pi Nz/M)/(N sin(pi z/M)))^2.
+
+Then the relative discrepancy of C_0 from Main is at most
+
+    E_sq = sum_{j != 0} V(j)P_rel(rj).
+
+We will use
+
+    0 <= V(j) <= 1,
+
+    sum_z P_rel(z) = M/N,
+
+    M/N < 5.13,
+
+    a/M >= 0.00471998,
+
+    N/M >= 0.19498998.
+
+Split the sum at the fixed integer 270.
+
+**Small frequencies: 1 <= |j| <= 270.**
+
+For any nonzero integer j in that range, writing z for the centered residue of rj, one has
+
+    z^3 - 3j^3 = 0 mod M.
+
+The integer on the left cannot be zero, since 3 is not a rational cube. Thus
+
+    |z|^3 >= M-3|j|^3
+           >= 66,000,000-3*270^3
+           > 190^3.
+
+In particular |z|_M >= 190.
+
+[D] The same estimate applies to differences of two distinct j in the interval [1,270], since the difference has absolute value at most 269.
+
+Therefore the points rj for j in [1,270] are separated from zero and from each other by circular distances at least 190. The identical conclusion holds separately for j in [-270,-1].
+
+For |z|_M <= M/100, use
+
+    |sin(pi z/M)| >= 3.14 |z|_M/M.
+
+For each of the two j-sign intervals, the positive z representatives are separated by at least 190, as are the negative representatives. Thus the contribution over all four sign choices is at most
+
+    4 (5.13/(3.14*190))^2 sum_{h>=1} 1/h^2.
+
+For the remaining representatives, |z|_M > M/100, use
+
+    |sin(pi z/M)| >= 3.14/100.
+
+Their contribution is bounded by
+
+    540 (513/(3.14 M))^2.
+
+Combining these bounds gives
+
+    E_small < 0.00049.                                (10)
+
+**Large frequencies: |j| >= 271.**
+
+The vertical intervals of the hexagon give the geometric-series bound
+
+    sqrt(V(j)) <=
+       (a+1 + min(a,1/|sin(3 pi j/M)|))
+          / (B |sin(pi j/M)|).                        (11)
+
+For completeness, for t=1 the vertical intervals are
+
+    -3a       <= v <= 3a-3u     for 0 <= u <= a,
+    -3a-3u    <= v <= 3a        for -a <= u < 0.
+
+Multiplying each interval sum by 1-e_M(j) leaves two endpoint sums. Their repeated endpoints contribute 2a+1 in absolute-value bound, and their moving endpoints form two geometric series with step 3. Dividing by 2|sin(pi j/M)| gives (11). The case t=-1 is a reflection.
+
+For
+
+    271 <= |j| <= M/6,
+
+monotonicity of sine up to pi/2 gives
+
+    |sin(pi j/M)| >= 3.14*271/M,
+
+    |sin(3 pi j/M)| >= 3*3.14*271/M.
+
+Use B >= 9a^2 and a/M >= 0.00471998 in (11) to obtain
+
+    sqrt(V(j))
+       <= (1 + 1/a + M/(3*3.14*271*a))
+              / (9(a/M)*3.14*271)
+
+       < 0.0301.
+
+For |j| > M/6, the simpler bound
+
+    sqrt(V(j)) <= 2(2a+1)/B
+
+is already smaller.
+
+Since multiplication by r permutes the nonzero residues,
+
+    E_large <= 0.0301^2 (M/N-1)
+            < 0.0301^2 * 4.13.
+
+Together with (10),
+
+    E_sq < 0.00049 + 0.0301^2 * 4.13
+         < 0.0043.
+
+This proves (9).
+
+The useful improvement here over my earlier discrepancy proof is the separation of the entire set of small frequencies, not just their individual separation from zero. This is why the small-frequency bound is below 0.0005 even at the lower cutoff.
+
+# 4. The chirp lemma
+
+**Statement 10 [D] (bandlimited chirp estimate).**
+
+Let M be an odd prime, let a be a positive integer satisfying
+
+    a/M <= 0.00472,
+
+and let f be a complex sequence on Z/MZ such that
+
+    sum_i |f(i)|^2 = 1
+
+and its discrete Fourier transform has support in [-a,a].
+
+Let d be nonzero modulo M and beta arbitrary modulo M. Define
+
+    E_f(d,beta) =
+       |sum_i |f(i)|^2 e_M(-d i^2/2 + beta i)|.
+
+Here and throughout a division in the argument of e_M denotes modular division.
+
+For 1 <= D <= 51 put
+
+    c(D) = (1 + 0.00857D + 0.000029D^2)/sqrt(D).
+
+Set
+
+    g(i) = f(i)e_M(-d i^2/2 + beta i),
+
+and let G_D be the Gram matrix of the D unit vectors
+
+    T^s g,     0 <= s < D,
+
+where T^s denotes cyclic translation by s.
+
+Then
+
+    E_f(d,beta) <= c(D) sqrt(lambda_max(G_D)).         (12)
+
+In particular,
+
+    G_D(s,s') = 0     if |(s-s')d|_M > 2a.            (13)
+
+Proof.
+
+Write f_s = T^s f and g_s = T^s g. Translation invariance of the inner product gives
+
+    D E_f = |sum_s <g_s,f_s>|.
+
+For (13), the inner product of the two chirps at shift difference s-s' is, up to a constant phase, a Fourier coefficient of the product of two translated copies of f, one conjugated. Its Fourier support is contained in [-2a,2a]. The frequency in question is (s-s')d, proving (13).
+
+Now use a unitary Fourier transform for the remaining norm calculation.
+
+Set
+
+    s0 = (D-1)/2.
+
+The translated Fourier multiplier for f_s, after removing a common unitary factor, is
+
+    exp(2 pi i (s-s0) u/M),     |u| <= a.
+
+It does not matter if s0 is a half-integer: the common removed multiplier is simply a well-defined unitary multiplier on the chosen Fourier support.
+
+Use the Fourier-Chebyshev identity
+
+    exp(ivx)
+       = J_0(v) + 2 sum_{q>=1} i^q J_q(v) T_q(x),
+
+where
+
+    x = u/a,
+    v = 2 pi (s-s0)a/M.
+
+Since |T_q(x)| <= 1 on [-1,1], this provides an expansion
+
+    f_s = sum_{q>=0} b_q(s) F_q
+
+with ||F_q||_2 <= 1.
+
+If Lambda = lambda_max(G_D), the Gram matrix bound gives
+
+    ||sum_s b_q(s) g_s||_2
+        <= sqrt(Lambda) (sum_s |b_q(s)|^2)^(1/2),
+
+with complex conjugates inserted in the coefficients if required by the inner-product convention.
+
+Therefore
+
+    E_f <= sqrt(Lambda/D) *
+      (1 + sum_{q>=1} 2(pi a/M)^q/q!
+           * (average_s |s-s0|^(2q))^(1/2)).
+
+Here we have used
+
+    |J_0(v)| <= 1,
+    |J_q(v)| <= (|v|/2)^q / q!.
+
+For q=1 the contribution is at most
+
+    2 pi (a/M) sqrt((D^2-1)/12)
+        <= 0.00857D.
+
+For q>=2 use
+
+    average_s (s-s0)^4 <= D^4/80,
+
+together with
+
+    |s-s0|^(2q)
+       <= ((D-1)/2)^(2q-4) |s-s0|^4.
+
+Summing the resulting factorial series by its consecutive-term ratio gives a bound
+
+    (pi a/M)^2 D^2
+       / (sqrt(80) (1-pi(a/M)(D-1)/6))
+
+       <= 0.000029D^2,
+
+for a/M <= 0.00472 and D <= 51.
+
+This proves (12).
+
+The estimates are uniform in beta. In particular there is no assumption that beta is typical or that the center of the original digit window is random.
+
+---
+
+**Statement 11 [D] (a completely arithmetic bound for the Gram matrix).**
+
+For a residue d != 0 define
+
+    R_a(d,h) =
+        0       if |hd|_M > 2a,
+        1/2     if a < |hd|_M <= 2a,
+        1       if |hd|_M <= a.
+
+Then
+
+    |G_D(s,s')| <= R_a(d,|s-s'|)
+
+for distinct s,s'.
+
+The zero case follows from (13). The bound 1 follows from unit norms.
+
+For the middle case, Fourier transformation writes the relevant inner product, up to unit-modulus entries, as an inner product between portions of the Fourier vector of f whose indices differ by hd.
+
+If
+
+    a < |hd|_M <= 2a,
+
+the two portions are disjoint subsets of the original Fourier support [-a,a]. Indeed, a chain of three indices spaced by such a shift cannot fit inside [-a,a].
+
+Let their squared norms be u and v. Then
+
+    u+v <= 1,
+
+so the absolute inner product is at most
+
+    sqrt(uv) <= 1/2.
+
+This proves the middle case.
+
+Consequently an upper bound for the maximum absolute row sum of G_D is
+
+    L_D(d) =
+       1 + sum_{h=1}^{D-1}
+              (1+[2h <= D-1]) R_a(d,h).
+
+This is because a given row has at most two off-diagonal entries at distance h, and at most one when 2h > D-1.
+
+Thus
+
+    lambda_max(G_D) <= L_D(d).
+
+Now define
+
+    h0(d) = min {h in [1,50]: |hd|_M <= 2a},
+
+with h0(d)=51 if this set is empty.
+
+The first h0(d) translated chirps are pairwise orthogonal.
+
+Define
+
+    Ufast_M(d) =
+       min(1,
+           c(h0(d)),
+           c(51) sqrt(L_51(d))).                      (14)
+
+Then Statement 10 implies
+
+    E_f(d,beta) <= Ufast_M(d)                         (15)
+
+for every beta.
+
+This is the exact function to use in the computation. In particular, the test is `<= a` and `<= 2a`, not the strict versions, when assigning a nonzero R_a.
+
+Numerically,
+
+    c(51) < 0.212.
+
+# 5. Applying the chirp estimate to the collision count
+
+**Statement 12 (the hexagon marginal).**
+
+Define
+
+    p_j = sum_i What(i,j).
+
+Then
+
+    p_j >= 0,
+    sum_j p_j = 1,
+    p_j = p_{-j}.
+
+The exact formula for this marginal is
+
+    p_j = (1/(MB)) sum_{u=-a}^a
+               (sin(pi j L_u/M)/sin(pi j/M))^2,       (16)
+
+where
+
+    L_u = 6a+1-3|u|.
+
+At j=0 this means
+
+    p_0 = (1/(MB)) sum_{u=-a}^a L_u^2.
+
+These assertions follow by Parseval in the variable i.
+
+For each j with p_j != 0 define
+
+    f_j(i) =
+       (sum_{(u,v) in B_a} e_M(-iu-jv))
+         / (M sqrt(Bp_j)).
+
+Then
+
+    |f_j(i)|^2 = What(i,j)/p_j,
+
+    sum_i |f_j(i)|^2 = 1,
+
+and the Fourier support of f_j in the variable i is contained in [-a,a].
+
+This last observation is the essential use of the autocorrelation square root.
+
+---
+
+**Statement 13 [D] (reduction of the nonzero-frequency error).**
+
+For the count C of Statement 7,
+
+    |C_*|/sqrt(M)
+       <= sum_{j,z: 3j-zr^2 != 0 mod M}
+                p_j P_w(z)
+                Ufast_M((3j-zr^2)^(-1)).             (17)
+
+Proof.
+
+Write the quadratic Q modulo M in the form
+
+    Q(k) = A_q k^2 + B_q k + C_q,
+
+where
+
+    A_q = 3t/2 mod M.
+
+For each nonzero l, completing the square in the complete Gauss sum gives
+
+    G(l,i)/sqrt(M)
+       = gamma_l
+         e_M(-i^2/(4lA_q) - B_q i/(2A_q)),
+
+with |gamma_l|=1 and gamma_l independent of i.
+
+Combining this with the translation phases in (6), the i-sum for fixed j,l is, apart from a unit factor,
+
+    p_j sum_i |f_j(i)|^2
+            e_M(-i^2/(6tl) + beta i)
+
+for some beta modulo M.
+
+Put
+
+    d = (3tl)^(-1) mod M.
+
+Statement 11 bounds the absolute value of the preceding sum by
+
+    p_j Ufast_M(d).
+
+Now substitute
+
+    z = r(j-l).
+
+Since r is invertible, this is a bijection in l for each fixed j, and
+
+    3l = 3j - 3z/r
+       = 3j - zr^2 mod M,
+
+using r^3 = 3.
+
+Also Ufast_M(d) is even in d, so the sign t may be removed.
+
+Taking absolute values only after performing the i-sum proves (17).
+
+This is precisely the translation-uniform cancellation estimate that the certificate is intended to exploit.
+
+# 6. The finite certificate
+
+**Statement 14 (truncation with a rigorous tail treatment).**
+
+For each M,r of interest put, for integer j,z,
+
+    v(j,z) = 3j-zr^2 mod M.
+
+Define the gain
+
+    gain(j,z) =
+        1                          if v(j,z) = 0,
+        1-Ufast_M(v(j,z)^(-1))     otherwise.
+
+Set
+
+    S_cert(M,r) =
+       sum_{|j|<=160, |z|<=24}
+             p_j P_w(z) gain(j,z),
+
+and
+
+    C_cert(M,r) = 1-S_cert(M,r).                      (18)
+
+Then
+
+    |C_*| <= C_cert(M,r) sqrt(M).                     (19)
+
+Indeed, the full product weight p_j P_w(z) has sum 1, and every gain is nonnegative.
+
+For v=0 the corresponding frequency l=0 is absent from (17), so its entire weight is a gain. For v != 0 the gain is exactly the improvement supplied by Statement 13.
+
+Ignoring gains outside the indicated box therefore gives (19).
+
+**No estimate of the Fourier tails is required.** Their entire weight has been assigned the trivial error bound.
+
+---
+
+**Statement 15 [D] (the finite computation required for the theorem).**
+
+The following is the computational proposition to verify:
+
+    For every prime M with
+
+        67,572,923 <= M < 700,000,000,
+
+    and every r in {1,...,M-1} satisfying
+
+        r^3 = 3 mod M,
+
+    the quantity S_cert(M,r) defined in Statement 14
+    satisfies
+
+        S_cert(M,r) >= 0.68.                         (20)
+
+Equivalently, C_cert <= 0.32.
+
+No other parameters have to be enumerated. In particular there is no loop over t, P', n, K, Y, p0, or digit positions.
+
+The test for an individual root can be written as follows.
+
+```
+a = floor(59*M/12500)
+N = floor(19499*M/100000)
+B = 9*a*a + 5*a + 1
+
+R = r*r mod M
+
+compute p[0..160] from (16)
+compute P[0..24] from the Fejer formula in Statement 8
+
+saving = 0
+
+for z = 0,...,24:
+    mult = 1 if z == 0 else 2
+
+    for j = -160,...,160:
+        v = (3*j - z*R) mod M
+
+        if v == 0:
+            gain = 1
+        else:
+            d = inverse_mod(v,M)
+            h0 = 51
+            L = 1
+
+            for h = 1,...,50:
+                e = centered_absolute_residue(h*d,M)
+
+                if e <= 2*a:
+                    h0 = min(h0,h)
+                    rho_h = 1 if e <= a else 1/2
+                    L += (1 + (h <= 25))*rho_h
+
+            Ufast = min(1, c(h0), c(51)*sqrt(L))
+            gain = 1-Ufast
+
+        saving += mult*p[abs(j)]*P[z]*gain
+
+assert saving >= 0.68
+```
+
+The symmetry reduction used here is
+
+    (j,z) -> (-j,-z).
+
+It is valid even though there need not be symmetry under j -> -j alone with z fixed.
+
+A rigorous implementation should address the following points.
+
+**15.1. Root completeness.**
+
+A segmented prime sieve followed by exact root enumeration is sufficient.
+
+For M = 2 mod 3 the unique root is
+
+    r = 3^((2M-1)/3) mod M.
+
+For M = 1 mod 3 first check the cubic-residuosity condition
+
+    3^((M-1)/3) = 1 mod M.
+
+If it fails there are no roots. If it succeeds, find the three distinct roots, for example by factoring X^3-3 over F_M. Verify their cubes and their distinctness. Since the polynomial is separable of degree three, this certifies completeness.
+
+**15.2. Weight evaluation.**
+
+For j != 0, (16) can be evaluated in constant time by using
+
+    sum_{u=-a}^a sin^2(pi j L_u/M)
+       = (2a+1)/2
+         - (1/2) sum_{u=-a}^a cos(2 pi j L_u/M).
+
+The cosine sum is a constant-length expression in sines and cosines, since L_u is an arithmetic progression on each half of the hexagon.
+
+More explicitly, setting
+
+    theta = 2 pi j/M,
+
+one may use
+
+    sum_u cos(theta L_u)
+       = cos(theta(6a+1))
+          + 2 sum_{u=1}^a cos(theta(6a+1-3u)),
+
+with the last sum evaluated by the ordinary finite cosine-progression formula.
+
+At j=0 use the exact integer expression
+
+    sum_u L_u^2 =
+         (2a+1)(6a+1)^2
+         - 6(6a+1)a(a+1)
+         + 3a(a+1)(2a+1).
+
+For the square use
+
+    P[0] = N/M,
+
+    P[z] = sin^2(pi Nz/M)/(MN sin^2(pi z/M))
+           for z != 0.
+
+**15.3. Numerical rigor.**
+
+For a proof computation, I would use certified lower bounds for p_j and P_w(z) and certified upper bounds for Ufast. The summands in the saving are nonnegative, so directed rounding works especially well.
+
+The c(D) and possible sqrt(L) factors belong to very small finite tables. They can be precomputed as rigorous rational upper bounds.
+
+The trigonometric weights may either be certified by interval arithmetic for each M, or replaced by universal lower-weight tables after proving suitable uniform estimates. The first is conceptually simpler. A fast implementation using less rigorous floating-point tests as a filter is fine provided the final accepted inequality has a certified lower bound.
+
+There is also no need to evaluate every summand for an individual root: once the certified accumulated saving reaches 0.68, the test has passed.
+
+**15.4. Integer arithmetic.**
+
+The products used for modular arithmetic must not overflow. Products of two reduced residues here fit in signed 64-bit integers, but products involving unreduced terms such as z*r*r should be reduced in stages. Weight evaluation and polynomial expressions such as the numerator of p_0 should use a sufficiently wide type, in particular 128-bit integer intermediates where appropriate.
+
+**15.5. What to record.**
+
+I would record at least:
+
+    Number of primes in the range.
+    Number of primes with 0, 1, 3 roots.
+    Total number of roots tested.
+    Smallest certified saving.
+    The M,r attaining that smallest saving.
+    Number of roots requiring a fallback test, if any.
+
+The sampled tests you report are excellent evidence for this computational proposition, but they do not yet establish (20).
+
+There is a useful fallback if, for example, a few exceptional roots have C_cert between 0.32 and 0.34. The root-specific sufficient inequality is actually
+
+    C_cert(M,r) < 0.9957 NB/(M^2 sqrt(M)).             (21)
+
+Thus one need not reject the theorem merely because the stronger uniform bound 0.32 fails for a few roots, especially well above M0.
+
+# 7. Numeric cutoff and conclusion of the proof
+
+**Statement 16 (uniform main-term bound).**
+
+For M >= 66,000,000,
+
+    a/M >= 0.00471998,
+    N/M >= 0.19498998.
+
+Using B >= 9a^2 gives
+
+    Main/sqrt(M)
+       = NB/(M^2 sqrt(M))
+
+       >= 9(0.00471998)^2(0.19498998) sqrt(M)
+
+       = 0.00003909625160761594... sqrt(M).
+
+By Statement 9,
+
+    C_0/sqrt(M) >= c_* sqrt(M),
+
+where the exact rational constant is
+
+    c_* = 0.9957 * 9 * (0.00471998)^2 * 0.19498998
+
+        = 0.0000389281377257031... .
+
+In particular, throughout the finite range, if the certificate succeeds,
+
+    C/sqrt(M) >= c_* sqrt(M) - 0.32.                  (22)
+
+The strict inequality required for positivity is therefore
+
+    M > (0.32/c_*)^2.
+
+The smallest integer cutoff supplied by these uniform constants is
+
+    floor((0.32/c_*)^2) + 1
+       = 67,572,923.
+
+For reproducibility, the arithmetic can be checked entirely with rational integers:
+
+```
+from fractions import Fraction as F
+
+c = (F(9957,10000) * 9
+     * F(471998,100000000)**2
+     * F(19498998,100000000))
+
+T = (F(32,100)/c)**2
+
+M0 = T.numerator // T.denominator + 1
+```
+
+At this cutoff the normalized main term before the discrepancy loss is just above
+
+    0.32/0.9957 = 0.3213819... .
+
+The proof uses a relative discrepancy bound of 0.0043, hence an absolute normalized loss of about 0.001382 at this lower endpoint.
+
+The margin at the very first allowed integer is deliberately tiny because we have taken the smallest integer implied by the stated rational inequalities. A practical round cutoff of 68,000,000 or 70,000,000 would be equally reasonable and would leave more room in a numerical implementation.
+
+---
+
+**Statement 17 (unconditional large-M range).**
+
+For M >= 700,000,000,
+
+    c_* sqrt(M)
+       >= c_* sqrt(700,000,000)
+       > 1.029.
+
+Consequently Statements 8 and 9 give
+
+    C >= Main(1-0.0043) - sqrt(M) > 0.
+
+No chirp estimate and no finite certificate are needed in this range.
+
+---
+
+**Statement 18 (conclusion).**
+
+For every prime M >= M0:
+
+* If M < M1, use Statements 14–16 and the successful finite certificate.
+* If M >= M1, use Statement 17.
+
+In both cases the count C in Statement 7 is positive.
+
+Every positively weighted solution gives a digit collision by Statements 4–7, and both digits are in the guaranteed end windows by Statement 3.
+
+Thus neither J(x) >= U nor K(x) >= U is possible.
+
+This proves
+
+    J(x), K(x) < ceil(0.13m).
+
+Since J and K are integers, this is also equivalent to the requested strict real bound
+
+    J(x), K(x) < 0.13m.
+
+This completes the argument, subject to the finite computation in Statement 15.
+
+# 8. Should H be re-optimized below 10^8?
+
+I would not re-optimize it for the first proof.
+
+The geometric maximum in the worst configuration is
+
+    H_max = 0.085 - O(1/M),
+
+whereas the present choice uses
+
+    H <= 0.08496.
+
+The maximum possible gain in the main term from increasing H is therefore approximately
+
+    (0.085/0.08496)^2 - 1 = 0.000942...,
+
+i.e. less than one tenth of one percent.
+
+If the chirp bound and certificate were unchanged, this would decrease the cutoff by approximately 0.188 percent, roughly 127,000 in M. But it would require rechecking the indicated numerical inequalities in the chirp lemma and the changed arithmetic certificate. The geometry itself is not the bottleneck.
+
+The more meaningful improvement would be to use the actual root-specific value in (21), rather than enforce a universal C_cert <= 0.32. For example, retaining the same conservative discrepancy and main-term constants, the sufficient approximate cutoffs are
+
+    Certified error       Sufficient M, approximately
+    -------------------------------------------------
+         0.32                   67.6 million
+         0.31                   63.4 million
+         0.30                   59.4 million
+         0.29                   55.5 million
+         0.28                   51.7 million
+
+But if a direct collision computation is going to cover the smaller range anyway, simplicity favors keeping the fixed parameters and the uniform cutoff.
+
+# 9. Direct verification below M0
+
+**Yes: a single verified hit is a complete proof for that digit and end**, provided both positions belong to the digit sets whose distinctness is required under the assumption that the end has length at least U.
+
+This is a particularly attractive feature of the smaller-range computation. It is a witness search, not an exhaustive computation of J or K.
+
+I would specify the verification as follows.
+
+For every prime
+
+    370,000 <= M < M0
+
+enumerate the roots r as in Statement 15. For each root r, form the two digits
+
+    x' = t r^(-1) mod M,
+    x = 3x',
+
+for t = +1,-1, taking the representative 1 <= x' < M.
+
+These are precisely the K3 digits associated with r, since
+
+    3x'^3 = 3t/r^3 = t mod M,
+
+and
+
+    3x'^2 = r mod M.
+
+For each digit, separately for each end, use the position sets in Statement 3. They are safe throughout this smaller range too.
+
+The following procedure is sufficient.
+
+1. Compute the exact rational h(k), or an equivalent integer numerator with a fixed denominator.
+2. For each allowed cube position, find the integer n, if any, such that
+
+       -1 < h(k)-3n < 1.
+
+   There is at most one.
+3. Compute
+
+       p_res = r^(-1)(Q(k)+n) mod M.                  (23)
+
+4. Check whether p_res has a lift in the allowed interval of square indices.
+5. If it does, evaluate both digits independently by their exact digit definitions and test equality.
+6. If they agree, declare that digit-end verified and stop scanning it.
+
+The recurrence from the preceding answer is available to accelerate step 3 within each fixed-n compatible piece:
+
+    p(k+1)-p(k) = r^(-1)(P'+3tk) mod M,
+
+    p(k+2)-2p(k+1)+p(k) = tr^2 mod M.
+
+In the direction of decreasing k, the analogous recurrence or reversed first-difference update applies.
+
+The following are the pitfalls I would explicitly guard against.
+
+**9.1. A square anywhere in the proposed end is allowed.**
+
+There is no requirement that the square position be at most the cube position. We are disproving the existence of an end of length U, not locating its earliest failure. This is why your median lookup time of 17 is relevant, even though the actual ends can be much longer.
+
+**9.2. Exclude the exceptional low position.**
+
+The selected interval I excludes low square position 0. If you use a larger interval in a search, explicitly exclude that position or evaluate it directly from its correct boundary formula.
+
+**9.3. High-end leading zeros and suffix losses are different issues.**
+
+Skipping leading zeros does not by itself justify taking all high positions up to U-1. One must also allow for the loss of the last three or four potentially forced positions. The common interval I in Statement 3 takes care of both issues.
+
+Alternatively, compute z_2,z_3 exactly and use the larger permitted intervals
+
+    Square: p in [z_2,z_2+U-4],
+    Cube:   k in [z_3,z_3+U-5].
+
+Either convention is valid.
+
+**9.4. Use exact integer arithmetic for the final witness.**
+
+There is no need to evaluate huge powers or expand the original word. For example, a cube digit can be checked by using the integer numerator of F(k) with denominator m^2 and then applying the digit map exactly. Negative representatives must use mathematical floor and nonnegative modular reduction, not C's truncating signed division without correction.
+
+Intermediate products in these unreduced formulas can be much larger than 64-bit integers. Modular reduction in stages or sufficiently wide exact arithmetic is necessary.
+
+**9.5. Completeness of the search is not needed for a successful witness.**
+
+Even if the implementation of the compatibility test accidentally misses some candidates, a verified successful hit is still sufficient. But if a digit-end produces no hit, do not declare the bound false without a fallback, such as a complete exact comparison of the two digit lists.
+
+**9.6. The witness interval is shorter than M.**
+
+Here
+
+    U = ceil(0.39M) < M,
+
+so every candidate square residue has at most one allowed lift. This also makes the verification particularly simple.
+
+I would retain, at least for debugging and independent cross-checking, witness records of the form
+
+    (M,r,t,x,end,k,p,equal_digit).
+
+An independent verifier needs only to check the class membership, the position ranges, and the two exact digits. It need not reproduce the Fourier analysis, the compatible-piece selection, or the lookup algorithm.
+
+Thus the direct computation and the analytic certificate are logically independent ways to establish the same end bound on their respective ranges.
+
+# 10. The m = 8M, t = +/-3 class
+
+The same chain works with one parity reduction, and the slack is large enough to dispense with the chirp lemma and the finite certificate. Write the sign as t = +/-1, so that x'^3 = 3t mod 4M. Then X = Pm+24t with 4 | P, and write F(k) = 4Q(k)+theta_C(k), where Q(k) = (X/4)C(k,2)+(P/4)k and theta_C(k) = X/m^2+24tk/m. Put r = (x^2 mod m)/4, so r is odd, r^3 = 9 mod M, and the raw square step is 4r. The congruence is now Q(k) = rp-n mod 2M. Restrict the cube positions to even k = 2u. Since Q(2u) is even, take square positions p = 2v+e with e = n mod 2. Dividing the congruence by two reduces it to a nondegenerate quadratic against the progression rv modulo M, with quadratic coefficient 6t modulo M. The fractional square coordinate is a constant plus rv/M modulo one. The drift is 6t/M per u, and the free intervals have length 2. With U = ceil(1.04M), the safe digit intervals of Statement 3 give a continuous drift span at least 3.12-30/M on the even cube subsequence. Consequently one can take H = 0.55, leaving ample endpoint and carry margins. The hexagon becomes |u| <= a, |v| <= 6a, |6tu+v| <= 6a, with a = floor(0.55M/36) and B = 18a^2+8a+1; take square half-width N = floor(0.249M) in the parity-reduced square coordinate. The rounding error in the h-coordinate is now at most 3/M rather than 3/(2M), so use a central subinterval with a 4/M margin at each end. The 10/M compatibility-boundary margin still suffices.
+
+For these parameters I get the unconditional cutoff M >= 10^6 for the bound ends < ceil(0.13m), assuming the analogous digit reduction and boundary conventions. Indeed, a/M >= 0.01527 and N/M >= 0.24899 there, giving Main/sqrt(M) >= 18(0.01527)^2(0.24899)sqrt(M) > 1.044. For the discrepancy use the proof of Statement 9 with the simpler vertical-interval estimate, splitting at |j| = 43. For 1 <= |j| <= 43 the congruence z^3 = 9j^3 mod M implies |z|_M >= 65, since M-9*43^3 > 65^3. Parseval gives sum_j V(j) <= M(2a+1)/B < 7.29. Thus the small-frequency relative discrepancy is at most 7.29(4.02/(3.14*65))^2 < 0.00284, using monotonicity of the sine denominator in the centered absolute residue. For |j| >= 44, sqrt(V(j)) <= (2a+1)/(B|sin(pi j/M)|) < 7.29/(3.14*44) < 0.053, so the other part is at most 0.053^2*3.02 < 0.00849. The total relative loss is below 0.012, and 0.988*1.044 > 1. Hence the trivial complete-Gauss-sum estimate alone proves positivity. The parity reduction is essential here; applying the prime-modulus Gauss-sum estimate directly modulo 2M would not have been justified.
+
+---
+
+The main conclusion for the original K3 problem is therefore quite concrete: the analytic part reduces the remaining proof to a finite, translation-independent certificate with the exact threshold (20). Your measurements already support that threshold, including at deliberately adverse small cube roots. The unperformed exhaustive verification is the remaining step before the 67,572,923 cutoff can be stated as an unconditional theorem.

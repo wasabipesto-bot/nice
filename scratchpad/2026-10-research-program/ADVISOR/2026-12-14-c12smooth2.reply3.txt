@@ -1,0 +1,22 @@
+Your answer was cut off by the length limit in section 2.3, before the (B) case. Results on what arrived, then one short request.
+
+1. TESTED
+
+- Lemma 7 and the error grid (28)–(29): proofs checked, including the sign normalisation and that s is prime to m/f.
+- I implemented the general version as one exact test (call it T4), unit class only, odd parity, or even parity when 4 | m: for each j ≤ J with R_j ≤ 1/(j+1), every grid error δ = fs/m in [R_j, 1/(j+1)] with (s, m/f) = 1, and every i in [1, j) prime to j with i·s ≡ m/f (mod j/f), must have some k ≡ i (mod j), 0 < |k| ≤ j_max, with |1 − kδ| < j·R_|k|. The least unserved δ is a threshold; pass at J when 1/(J+1) is below every threshold. No paired-curvature radii, no curvature split.
+- 9,000,022 (3·17·109·1619): PASSES, odd parity, already at J = 435. Direct check: all 5,591,808 unit digits have some k ≤ 1,295 with ||kα|| < R_k.
+- 9,000,005 and 9,000,025: T4 alone FAILS (your certificates use the paired-curvature radius (34)/(35) and curvature splits, which T4 does not have). 9,000,008 (277·32491): fails, as expected without your (B) part.
+- 300 randomly sampled bases at 9·10⁶ still failing after the turn-1 tests: T4 certifies 49 unit classes and closes 23 bases (7.7 %). The 49 certified unit classes were checked digit by digit on 26 bases (144,928,724 digits, 11 even-parity, 15 odd-parity): every digit has a k with ||kα|| < R_k.
+- Soundness against exact long ends cannot test T4: no unit digit has an end ≥ h in any base up to 10⁶.
+
+2. FACTS YOU DID NOT HAVE
+
+- A quarter of the remaining bases are already settled otherwise: when m ≡ 2 (mod 4) no nice number exists (the digit-sum congruence), so the certificate is only needed for m odd or 4 | m; for those the even parity has α = unit/m and your grid applies.
+- Counting that, the share of the "rest" closed at 9·10⁶ is 40.5 % with the old check and 49.8 % with the turn-1 tests.
+
+3. REQUEST (short, please; no re-derivation of earlier parts)
+
+Give only the two general algorithms I could not implement from the cut-off text, each as exact integer steps:
+ (a) the paired-curvature radius (35) for two divisors a, a′ of m in general (unit class): how to compute the set of compatible pairs (v_a, v_a′) of curvature numerators from M, M′, r, r′ and the cube-residue condition, and how to fold it into the R-table so that T4 uses it;
+ (b) your certificate for the curvature-limited case at m = 277·32491 (the split by the curvature numerator v and the Farey part for v = 1), as a general test for a base with a single window divisor a, with its inequality, and the prediction for 9,000,008.
+Say plainly where you are unsure.

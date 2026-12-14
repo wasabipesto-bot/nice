@@ -1,0 +1,22 @@
+k=11 m=23 P=89 N=4 s=13 E=299 L=410 V=57 m/s=1.769 m^2/p=0.2584 v=(372, -687, 315) a=318 c=387 S=1083
+TestA mismatches 0 of 39
+len n 410 L 410 ls+lc 2048 b 2048 in I_b True
+D=1114 D/b=0.54395 square 0.2461 cube 0.3970 overlap 0.0991
+cube third 0: positions 117 distinct 114 ratio 0.9744 column repeats 0
+cube third 1: positions 117 distinct 115 ratio 0.9829 column repeats 0
+cube third 2: positions 117 distinct 117 ratio 1.0000 column repeats 0
+square half 0: positions 117 distinct 99 ratio 0.8462
+square half 1: positions 117 distinct 117 ratio 1.0000
+gap sets: square 0.1050 cube 0.1606 union 0.2490; gap positions/b 0.2856
+time 0.0s
+k=15 m=31 P=1057 N=6 s=199 E=6169 L=6554 V=173 m/s=0.156 m^2/p=0.0293 v=(5581, -10989, 5408) a=10558 c=6189 S=31821
+TestA mismatches 0 of 597
+len n 6554 L 6554 ls+lc 32768 b 32768 in I_b True
+D=21101 D/b=0.64395 square 0.3378 cube 0.4346 overlap 0.1284
+cube third 0: positions 3383 distinct 3278 ratio 0.9690 column repeats 2
+cube third 1: positions 3383 distinct 2560 ratio 0.7567 column repeats 5
+cube third 2: positions 3383 distinct 3383 ratio 1.0000 column repeats 0
+square half 0: positions 3383 distinct 3131 ratio 0.9255
+square half 1: positions 3383 distinct 3383 ratio 1.0000
+gap sets: square 0.1988 cube 0.2609 union 0.4194; gap positions/b 0.5162
+time 0.0s

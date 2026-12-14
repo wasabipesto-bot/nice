@@ -1,0 +1,14 @@
+== ev/scan2_b1e6.out: rest 5962, pass 95 (1.6 %), d=1 fails 5867
+   variant drop gcd(j,M)=1   : 758 of 5867 failing pass (12.9 %); rest closed would be 14.3 %
+   variant curvature u>=8    : 3402 of 5867 failing pass (58.0 %); rest closed would be 58.7 %
+   variant both              : 3402 of 5867 failing pass (58.0 %); rest closed would be 58.7 %
+   mech A: 1840 bases; N*/N median 2.754, share N*<=1.5N 5 %, <=2N 29 %, never within 8N 22 %; pass with u>=8 (+nocop) 0 %
+   mech B: 3269 bases; N*/N median 2.378, share N*<=1.5N 10 %, <=2N 42 %, never within 8N 22 %; pass with u>=8 (+nocop) 81 %
+   mech C: 758 bases; N*/N median 99, share N*<=1.5N 7 %, <=2N 11 %, never within 8N 75 %; pass with u>=8 (+nocop) 100 %
+== ev/scan2_b9e6.out: rest 6296, pass 1353 (21.5 %), d=1 fails 4943
+   variant drop gcd(j,M)=1   : 2768 of 4943 failing pass (56.0 %); rest closed would be 65.5 %
+   variant curvature u>=8    : 3404 of 4943 failing pass (68.9 %); rest closed would be 75.6 %
+   variant both              : 3404 of 4943 failing pass (68.9 %); rest closed would be 75.6 %
+   mech A: 1406 bases; N*/N median 2.504, share N*<=1.5N 19 %, <=2N 35 %, never within 8N 22 %; pass with u>=8 (+nocop) 0 %
+   mech B: 769 bases; N*/N median 1.915, share N*<=1.5N 39 %, <=2N 51 %, never within 8N 2 %; pass with u>=8 (+nocop) 83 %
+   mech C: 2768 bases; N*/N median 3.747, share N*<=1.5N 26 %, <=2N 36 %, never within 8N 40 %; pass with u>=8 (+nocop) 100 %

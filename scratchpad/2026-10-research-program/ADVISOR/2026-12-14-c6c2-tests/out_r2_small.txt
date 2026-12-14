@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/ADVISOR/2026-12-14-c6c2-tests/reset2.py", line 106, in <module>
+    C = solve2(build2(k, j)); bad, S = testA(C)
+               ~~~~~~^^^^^^
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/ADVISOR/2026-12-14-c6c2-tests/reset2.py", line 17, in build2
+    j = next(x for x in range(k // 4, k // 4 + 4) if x in js)
+StopIteration
+Traceback (most recent call last):
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/ADVISOR/2026-12-14-c6c2-tests/reset2.py", line 106, in <module>
+    C = solve2(build2(k, j)); bad, S = testA(C)
+               ~~~~~~^^^^^^
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/ADVISOR/2026-12-14-c6c2-tests/reset2.py", line 21, in build2
+    assert s >= 2
+           ^^^^^^
+AssertionError
+k=11 j=4 (allowed [4, 8]) m=80 s=2 E/L=0.3902 V=19 J=2 TestA' mismatches 0/6; f-steps mod 3 ok: None; 12v0-p parity 1; outer increment diff check (m*F) mod p = -9
+   n in I_b: True; exact D/b = 0.3555
+k=14 j=6 (allowed [2, 6, 10]) m=960 s=3 E/L=0.8789 V=243 J=1 TestA' mismatches 0/9; f-steps mod 3 ok: True; 12v0-p parity 1; outer increment diff check (m*F) mod p = -9
+   n in I_b: True; exact D/b = 0.6105
+k=15 j=4 (allowed [4, 8, 12]) m=80 s=35 E/L=0.4272 V=67 J=2 TestA' mismatches 0/105; f-steps mod 3 ok: None; 12v0-p parity 1; outer increment diff check (m*F) mod p = -9
+   n in I_b: True; exact D/b = 0.3619
+k=18 j=6 (allowed [2, 6, 10, 14]) m=960 s=52 E/L=0.9521 V=51 J=1 TestA' mismatches 0/156; f-steps mod 3 ok: True; 12v0-p parity 1; outer increment diff check (m*F) mod p = -9
+   n in I_b: True; exact D/b = 0.6532

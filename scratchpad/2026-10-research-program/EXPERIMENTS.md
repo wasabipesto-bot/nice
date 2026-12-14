@@ -5,6 +5,30 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.14 Conjecture 12, bases without a large prime factor: the per-base cover check, measured; fails as a route, usable as a pre-filter (2026-12-14 13:36–14:50 UTC and two consultations; eventeo; `PUSH24/XII11/`, `ADVISOR/2026-12-14-c12smooth.md`, `ADVISOR/2026-12-14-c12smooth2.md`)
+
+- **Measured fact** (every base 1,001–10⁶, the all-digit runs; first consultation's log): 37,093 bases have a digit
+  with an end ≥ m/10, every one with m = G·P (P prime, G ∈ {3, 4, 6, 8, 9}) or m = 2^i·3^j (24 bases); every base
+  with an end-passing pair has G ∈ {3, 4, 6, 8, 9}; the 27,031 bases with P(m) < m^(1/3) have no end-passing pair.
+- **What the cover check certifies** (`PROOF-NOTES.md`, Lemma 0, 1A, 1B, Theorem 2; **not independently checked**):
+  per base, per class d = gcd(x³, m) of the digits with g ≤ 9, a pass at N = h − 6 proves that every digit of the
+  class has a cube–cube collision in every h − 6 consecutive positions, so J ≤ h − 7 and K ≤ h − 1; if every class
+  passes, the base has no nice two-run number (g ≥ 11 by the square period; g = 10 impossible).
+- **Soundness tests:** A1, every base 1,001–10⁶ (799,200 bases) against the 80,025 exact E lines: 0 violations;
+  B, 414 bases, 20,694,504 digits at their minimal windows: 0 violations (largest run/N* 0.40); Lemma 1A directly
+  on 54 bases, 34,618 instances: 0 failures (the bound attained); `val_cover.py` against the C code: 0 mismatches.
+- **Coverage 10⁶ < b ≤ 10⁷** (7,200,000 bases): prime and G·P (G ≤ 9) 0 %; 2^i·3^j 0 %; the rest (5,568,270 bases)
+  **12.67 %** closed (P(m) > m^(2/3) 33.3 %, between 3.5 %, P(m) < m^(1/3) 0.02 %), rising from 3.0 % near 10⁶ to
+  21.8 % near 10⁷; samples of 3,000 random bases per decade: 47 % (10⁸), 59 % (10⁹), 75 % (10¹²). No treated digit
+  had an end ≥ h.
+- **Mechanism of failure** (second consultation, exact): of the rest bases failing the unit class at 9·10⁶, 28 % have
+  no divisor of m in about [30, √m/6] (A), 16 % have a usable divisor but the worst curvature too small (B), 56 % a
+  Dirichlet j sharing a prime with m (C). Two added certificates (diamond, determinant-one neighbour) raise the
+  closed share near 9·10⁶ from 21.4 % to 33.2 %.
+- **Verdict** (rule fixed in `SKETCH.md` before any run): **fails** as a route (below half of the bases closed);
+  usable as a pre-filter before the all-digit program. Reflection-progression certificates cannot reach m with no
+  divisor in about [30, √m/6].
+
 ## C12.13 Conjecture 12 for b = 9M + 1, M prime ≥ 10⁶: Theorems A, B, D and C, written and checked once, with computations; the bases 111,119 ≤ M ≤ 999,983 not run (2026-12-14 10:36–14:07 UTC; ivory and eventeo; `PUSH24/XII10/`)
 
 Builds on C12.10 (XII-8 Theorem 3) and C12.12 (XII-9: Proposition A, Theorem W, Theorem 4, Corollary 5). Setting
@@ -41,6 +65,14 @@ b = 9M + 1, m = 9M, M prime, E = ⌈177m/2000⌉; wording from `CHECK.md`.
 - **Exact state:** conjecture 12 holds for every base b = 9M + 1 with M prime and M ≥ 1,000,000 (M ≥ 4,775,437 by Theorem C; 1,777,778 ≤ M < 4,775,437 by Theorems A, B and the bridge; 10⁶ ≤ M ≤ 1,777,777 by Corollary 5 of `PUSH24/XII9`), and for M ≤ 111,111 by the run to 10⁶; not covered: the 67,954 bases with 111,119 ≤ M ≤ 999,983 (they need the all-digit program; a computation, not yet run), so "every base with b − 1 = 9·prime" is not yet claimed. This is the first infinite family of composite b − 1 for which the conjecture is proved from a threshold on; nothing is proved for b − 1 = 3·prime or 8·prime (the author's estimates in `PROOF.md` §10: exact counting would close the 3M class digits only from M ≈ 1.2·10⁹, the 8M class τ = ±24 from M ≈ 10⁵ once the lemmas are rewritten for g = 4; estimates, not proofs), for other cofactors, or for b − 1 without a large prime factor.
 - **Trust:** written proofs, each checked once; the computations are part of the result. Not in Lean. No human has
   read it.
+- **Second independent check (2026-12-14, `PUSH24/XII10/CHECK-B.md`, 16:57–17:30 UTC; written before the first report
+  was read):** no error, no gap; Theorems A, B, D and C as stated; its own assembly of Theorem C agrees case by
+  case; three wording slips. Its own code (`checkB/`): exact ends of every residual digit at nine primes from
+  4,775,437 to 23,456,789, none ≥ E; Lemmas 2–4 and Lemma R against true collisions (58,215 congruence solutions,
+  each an equality of real digits); Lemma 9 with the exact c on 12,784 comparisons (largest ratio 0.482, an
+  exceptional digit); exact ends of 180 exceptional digits at 30 primes, largest 0.00053·m. Not checked: Computation
+  X in full, the rerun of Computation T at 1,777,778, Lemma 8(b)–(d) numerically, the cited inputs. Against the
+  first check: no disagreement of substance.
 
 ## C6M.1 Conjecture 6, constructive form, proved when 2ᵏ − 1 is prime (k ≥ 13): one explicit root with 4·D ≥ 3b; written proof citing the Weil bound, checked once; four exponents by exact computation (2026-12-14 12:51–13:36 UTC; ivory and eventeo; `C6M/`)
 
@@ -67,6 +99,13 @@ b = 9M + 1, m = 9M, M prime, E = ⌈177m/2000⌉; wording from `CHECK.md`.
   re-derived by hand; Lemma 8.1's cubic interpolated, re-derived) and three cosmetic SLIPs. Not checked: the Weil
   bound itself, Lucas–Lehmer for k ≤ 56 (known list used), the other 63 members, composite k.
 - **What it is not:** It is not the constructive form of conjecture 6, which asks for every b = 2ᵏ: it covers only the k with 2ᵏ − 1 prime (whether there are infinitely many is unknown), and the root fails for composite 2ᵏ − 1 (0.570·b at k = 15, 0.534·b at k = 21); so the constructive form stays open. Not in Lean. No human has read it.
+- **Second independent check (2026-12-14, `C6M/CHECK-B.md`, 16:57–17:10 UTC; written before the first report was
+  read):** no error; the theorem as stated. Two minor gaps: the 11 window inequalities of Lemma 7.2 (per case), which the report closes by writing them out by hand with their slopes, valid for every q ≥ 24 (the script had tested them only up to q = 10¹², while every Mersenne k ≥ 61 has q > 7·10¹⁶); and the Weil citation, whose bibliography it could not check offline; four
+  cosmetic slips. Its own code (`checkB/`): D = 6,152 and 98,670 at k = 13, 17, closed forms and clean-range digits
+  against residue arithmetic and big integers 0 mismatches, conic sums at p = 8,191 and 131,071 below 3.11√p, Lemma
+  7.2 set descriptions 0 discrepancies at q = 24…60, 97, 160, error budget 1.26915 at k = 57 (minimum over 57…1000).
+  Not checked: the Weil bound and its bibliography, k = 19 and 31 (not rerun), Lemma 7.3 on exact 3-D transforms,
+  the other 63 members. Against the first check: no disagreement.
 
 ## BX.5 Conjecture 2: the method of the worst-case Subset Sum algorithm in O(2^0.49n) does not transfer to the search's join (2026-12-14 12:30–12:54 UTC; ivory and eventeo; `ADVISOR/2026-12-14-conj2alias.md`)
 
@@ -149,6 +188,14 @@ b = 9M + 1, m = 9M, M prime, E = ⌈177m/2000⌉; wording from `CHECK.md`.
   certificate for M ≳ 10⁸; between, the probe sieve (a 128-bit version would reach M ≤ 4.7·10⁸). For 3M, 8M and
   smooth m (§9): a judgement, not a proof, that nothing closes without a sharp end law.
 - **Verdict.** Written proof, checked once; Corollary 5 computed. Conjecture 12 is not settled.
+- **Second independent check (2026-12-14, `PUSH24/XII9/CHECK-B.md`, 16:57–17:20 UTC; written before the first report
+  was read):** no error, no gap; Proposition A, Theorem W, Theorem 4 and Corollary 5 as stated; three slips (the
+  parenthetical after Theorem W; the integer P of the wall representation is 9(a + q⁰c)/3^i; the class gloss). Its
+  own code (`checkB/`): Computation T re-implemented, same 17 + 78 classes; an exact scan of every residue of the
+  certificate at three bases, 0 unlisted residues reaching ½ (nearest excluded pair (5; 86), 2.2·10⁻⁴ below the
+  threshold); Theorem W at the edge of its hypothesis on 175 digits (largest run/bound 0.9855); exact ends on six
+  bases, no digit outside 𝒦₉ with an end ≥ E. Not checked: the cited inputs, the probe sieve and Computation R
+  beyond five bases, the kill test, §§8–10. Against the first check: no disagreement.
 
 ## C12.11 Conjecture 12 for b − 1 prime and b ≥ 2²⁴ proved in Lean 4 and audited (`F12.conj12_prime`); Theorem P's exact computation extended to 2²⁴ − 2 (2026-12-14 06:56–09:40 UTC; ivory and eventeo; `F12/`, `PUSH24/XII7/`)
 
@@ -201,7 +248,7 @@ each re-checked by closed forms, 0 failures. So Theorem P's finite part covers e
 exact computation. m ≤ 1,000,000: exact computation (every base). **Still not covered: the primes 1,000,000 < m <
 6,880,923** (a computation, planned). "Every base with b − 1 prime" is not yet claimed.
 
-## C12.10 Conjecture 12: Theorem 3, the middle theorem for m = G·M (G ∈ {3, 8, 9}, M prime), written and checked once; it closes no base above 10⁶ (2026-12-14 05:44–07:20 UTC; ivory and eventeo; `PUSH24/XII8/`)
+## C12.10 Conjecture 12: Theorem 3, the middle theorem for m = G·M (G ∈ {3, 8, 9}, M prime), written and checked once (twice since 2026-12-14 17:29 UTC); it closes no base above 10⁶ (2026-12-14 05:44–07:20 UTC; ivory and eventeo; `PUSH24/XII8/`)
 
 - **Statement** (`PROOF.md`, wording of `CHECK.md`): m = b − 1 = G·M, M prime (M > 3), n = [a]^u [c]^v, u + v = L,
   w = min(u, v), a ≠ c in 𝒦_G(m): G = 3: gcd(x², m) = 3, x³ ≡ ±9 (mod 3m); G = 8: gcd(x², m) = 4, x³ ≡ ±8 or ±24
@@ -229,6 +276,16 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   affecting the statement. Not re-proved: XII5 Lemmas 3–5 and 7, the run to 10⁶, Theorem M2.
 - **Verdict.** Written proof, checked once. It closes the balanced class pairs (all class pairs for G = 9) and no
   base above 10⁶. Conjecture 12 is not settled.
+- **Second independent check (2026-12-14, `PUSH24/XII8/CHECK-B.md`, 16:57–17:29 UTC; written before the first report
+  was read):** no error; the same theorem as the first check. One harmless gap: the resonance table and the grid
+  bound are computed in double precision without certified error bounds (smallest margins about 10⁻⁶ and 3·10⁻⁵,
+  against rounding of about 10⁻¹⁵); slips S1–S5 (wording and hypotheses left implicit). Its own tests (`checkB/`):
+  exact digit routines against big integers (18,425 digits, 0 mismatches), the resonance table recomputed on 52
+  primes (largest deviation 4.8·10⁻¹⁴), the grid bound re-implemented (0.49957, 0.49562, 0.49970 < ½), and the
+  conclusion on fresh bases: about 175,700 (word, split) instances, including every admissible split at three edge
+  primes, each with a witness confirmed by an exact digit routine and Φ < ½. Not checked: Theorem M2, the exact
+  runs, three bases cut by a time limit, the table over its full range. Against the first check: no disagreement of
+  substance.
 
 ## C6C.1 Conjecture 6, constructive form at b = 2ᵏ: aligned parabolas reach 3/4 only for Mersenne-prime 2ᵏ − 1, and only as fluctuations; fails by the fixed rule (2026-12-13 16:15–17:19 and 2026-12-14 05:47–06:45 UTC; ivory and eventeo; `VIC2/`)
 

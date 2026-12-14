@@ -1,0 +1,19 @@
+case A: Lemma 7.2 interval descriptions vs zeta lists, q = 24..60, 97, 160: discrepancies 0
+case A: own quartic-degree fit through q=24..28: ['5589', '-5357', '306', '192', '0']  (claimed ['5589', '-5357', '306', '192'])
+case A: claimed cubic = own direct sum at q = 31, 44, 77, 120: True
+case A: 1125 p^3 (M - 847p/1125 + 34) in x = q - 24: ['291298531868', '48189699960', '2489382450', '41134500', '0', '0']
+case A: check at q = 999: True; limit M - 847p/1125 = -32.6458
+case B: Lemma 7.2 interval descriptions vs zeta lists, q = 24..60, 97, 160: discrepancies 0
+case B: own quartic-degree fit through q=24..28: ['4649', '-10273/2', '657/2', '192', '0']  (claimed ['4649', '-10273/2', '657/2', '192'])
+case B: claimed cubic = own direct sum at q = 31, 44, 77, 120: True
+case B: 1125 p^3 (M - 847p/1125 + 34) in x = q - 24: ['103002684923', '25411445880', '1563084675', '28468125', '0', '0']
+case B: check at q = 999: True; limit M - 847p/1125 = -33.0628
+Theorem 9.1 (60-digit decimal): margin = 13p/4500 - 34.75, Err = 6 lb(lb+0.2) sqrt p + 52 sqrt p T(0.1)
+  k=55: lam_bar=24.4185 T=1.48830e+4 ErrP=6.846e+11 ErrN=1.469e+14 margin=1.041e+14 ratio=0.70525
+  k=56: lam_bar=24.8598 T=1.56985e+4 ErrP=1.003e+12 ErrN=2.191e+14 margin=2.082e+14 ratio=0.94564
+  k=57: lam_bar=25.3010 T=1.65432e+4 ErrP=1.470e+12 ErrN=3.266e+14 margin=4.163e+14 ratio=1.26915
+  k=61: lam_bar=27.0661 T=2.02249e+4 ErrP=6.724e+12 ErrN=1.597e+15 margin=6.661e+15 ratio=4.15367
+  k=89: lam_bar=39.4217 T=6.21053e+4 ErrP=2.332e+17 ErrN=8.035e+19 margin=1.788e+24 ratio=22190.92737
+  k=107: lam_bar=47.3646 T=1.07472e+5 ErrP=1.722e+20 ErrN=7.119e+22 margin=4.687e+29 ratio=6568845.08583
+  k=127: lam_bar=56.1900 T=1.79117e+5 ErrP=2.480e+23 ErrN=1.215e+26 margin=4.915e+35 ratio=4037465335.83280
+  min ratio over 57..1000: 1.26915 at k = 57

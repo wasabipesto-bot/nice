@@ -1,0 +1,9 @@
+  FAIL x=1422437 x3modm=4524051 window=1.105N (t=937122 E=626 Lambda=14377 S=4) cube-only low run=5640
+  FAIL x=8331181 x3modm=5440909 window=1.369N (t=4840 E=22 Lambda=409091 S=3) cube-only low run=2053
+  FAIL x=5724523 x3modm=5615695 window=1.295N (t=1021319 E=313 Lambda=28754 S=5) cube-only low run=4366
+  FAIL x=1840247 x3modm=1264447 window=1.370N (t=5324 E=22 Lambda=409091 S=3) cube-only low run=3749
+  FAIL x=6143851 x3modm=1041303 window=1.283N (t=1068582 E=626 Lambda=14377 S=6) cube-only low run=3594
+  FAIL x=2463741 x3modm=5462571 window=1.364N (t=616 E=22 Lambda=409091 S=3) cube-only low run=1704
+  FAIL x=1167123 x3modm=3667709 window=1.244N (t=1098317 E=3443 Lambda=2614 S=8) cube-only low run=3102
+  FAIL x=234785 x3modm=6623387 window=1.266N (t=995653 E=313 Lambda=28754 S=5) cube-only low run=3290
+P b=9000003 m=9000002 N=899995 sampled unit digits 200: Lemma 1A per digit (best t < 8N) certifies 192, fails 8; best window / N: median 0.287, p90 0.528, p99 1.369, max(finite) 1.370

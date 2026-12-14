@@ -1,0 +1,628 @@
+I have a partial construction. It does not reach \(3/4\), but it gives a different way of dealing with the composite-modulus obstruction. In particular, it gives an asymptotic lower bound of \(11/15=0.73333\ldots\) on an explicit infinite sequence of composite cases, without any hypothesis on large prime factors.
+
+The useful feature of the construction is that **the cube's middle third is nearly injective in its own right**. This is not a heuristic about quadratic maps over composite rings. The mechanism is a two-dimensional indexing of the digits, in which one of the two coordinates enters linearly with coefficient \(-2\). The other two thirds use coefficient \(+1\).
+
+There is still a packing loss in my construction. I'll describe precisely where it occurs, since improving that packing seems to me a more promising problem than restoring injectivity of long quadratic strings over \(\mathbb Z/(2^k-1)\).
+
+I have not run the finite-size experiments below. The asymptotic result and the finite-size predictions should be distinguished.
+
+## 1. The construction principle: reset the quadratic strings, but not the square strings
+
+Use \(s\) blocks of length \(m\), with \(sm=E\) close to \(b/5\). In the asymptotic construction both \(s\) and \(m\) go to infinity, but
+\[
+m\ll s,\qquad m^2\ll p.
+\]
+
+Put \(B=b^m\), and write the root as
+\[
+ n=U b^{sm}+\frac{B^s}{p}A(B^{-1}),
+ \qquad
+ A(X)=1-X^s+pH(X)+p^2T(X),
+\]
+where \(H,T\) have degree at most \(s\). The integer \(U\) will be a multiple of \(p^2\), so it has no effect on the gap calculations for either power.
+
+In the more familiar notation, this is
+\[
+ n=U b^E+R_E+\sum_{j=0}^{s}(H_j+pT_j)b^{m(s-j)}.
+\]
+
+The important choice is
+\[
+ H_0=h,\qquad H_1=\cdots=H_{s-1}=D,\qquad H_s=z,
+ \qquad 3D\equiv-m\pmod p.
+\]
+
+Here \(D\) is a correction coefficient, not the digit-count function \(D(n)\).
+
+The reason for the factor \(3\) is that the coefficient of \(H\) in the expansion of \(A^3\) is \(3p\), whereas in \(A^2\) it is \(2p\). Consequently the cube's linear-in-position coefficient gets reset at every block, while the square's does not.
+
+The \(T_j\)'s then allow independent placement of one cube row per block. A useful algebraic coincidence is that the placements in the other two thirds are related to this one by particularly simple affine laws.
+
+This last assertion is the first lemma.
+
+## 2. A gap-reset lemma
+
+For this section assume \(3\nmid p\), for convenience. No primality assumption is needed.
+
+For \(0\leq i<s\), define the three cube prefix residues
+\[
+ W_{a,i}=
+ \sum_{j=0}^{as+i}[X^j]A(X)^3\,B^{as+i-j}
+ \pmod {p^3},\qquad a=0,1,2.
+\]
+
+Write
+\[
+\begin{split}
+ W_{0,i}&=1+pv_0+p^2w_{0,i},\\
+ W_{1,i}&=-2+pv_1+p^2w_{1,i},\\
+ W_{2,i}&=1+pv_2+p^2w_{2,i}.
+\end{split}
+\]
+Here it is convenient to allow signed representatives for the \(v_a\)'s; fixing the representatives also fixes the \(w_{a,i}\)'s modulo \(p\).
+
+**Lemma 1 (synchronized cube rows).** Set
+\[
+ v_0=3h,\qquad v_2=-3z-m,\qquad v_1=-v_0-v_2,
+ \qquad V=v_0-v_2.
+\]
+Then:
+
+1. The \(v_a\)'s are independent of \(i\).
+2. The difference between the two outer row placements satisfies
+   \[
+   (w_{0,i+1}-w_{2,i+1})-(w_{0,i}-w_{2,i})
+     \equiv \frac m3(V+E)\pmod p.
+   \]
+3. The sum of all three placements is independent of \(i\), and satisfies
+   \[
+   w_{0,i}+w_{1,i}+w_{2,i}
+      \equiv\frac{E^2+EV+V^2}{3}\pmod p.
+   \]
+4. The \(T_j\)'s can be chosen to specify \(w_{0,i}\) arbitrarily for every \(0\leq i<s\), and then to specify \(w_{2,0}\) arbitrarily.
+
+In particular, if
+\[
+ \boxed{\quad m(V+E)\equiv0\pmod p,\quad}
+\]
+we can arrange, for any desired \(a,c\),
+\[
+ \boxed{
+ \begin{aligned}
+ w_{0,i}&=a+i,\\
+ w_{1,i}&=d-2i,\\
+ w_{2,i}&=c+i,
+ \end{aligned}}
+ \qquad
+ d=\frac{E^2+EV+V^2}{3}-a-c\pmod p.
+\]
+
+This is the main algebraic observation.
+
+### Proof
+
+Expand to the requisite precision:
+\[
+ A^3=(1-X^s)^3
+ +3p(1-X^s)^2H
+ +3p^2\big((1-X^s)^2T+(1-X^s)H^2\big)
+ \pmod {p^3}.
+\]
+
+Since
+\[
+ B^j\equiv1+jm p+\binom{jm}{2}p^2\pmod {p^3},
+\]
+the coefficients of \(p\) in the three prefix residues are, modulo \(p\),
+\[
+\begin{split}
+ im+3(h+iD),\\
+ (s-2i)m+3(H(1)-2h-2iD),\\
+ (i-s)m+3(h+iD-H(1)).
+\end{split}
+\]
+Substitution of \(3D=-m\) in the residue ring gives the claimed \(v_0,v_1,v_2\).
+
+For the difference of the two outer placements, use the one-step prefix recurrence. The contribution from multiplying the previous residues by \(B\) is \(mV\) at the \(p^2\) level. The \(T\)-terms cancel. The contribution from \(H^2\) is
+\[
+ 3\big(2(h+z)D+(s-2)D^2\big).
+\]
+Adding and substituting \(3D=-m\) gives
+\[
+ mV+3\big(2(h+z)D+(s-2)D^2\big)
+   \equiv \frac{m(V+sm)}3.
+\]
+
+For the sum, the coefficient contributions from advancing all three prefixes cancel at the \(p^2\) level. To evaluate its constant value, let \(g=H(1)\). At \(i=0\), summing the three prefix residues gives, modulo \(p^3\),
+\[
+ p^2(E^2+3Eg+3g^2).
+\]
+One way to see this is to include the fourth prefix, at \(3s\), which is zero modulo \(p^3\), and take the coefficient at \(X^{3s}\) in
+\[
+ \frac{A(X)^3}{(1-X^s)(1-BX)}.
+\]
+The \(T\)-terms disappear. Since \(3g\equiv V-E\), the expression is
+\[
+ p^2\frac{E^2+EV+V^2}{3}.
+\]
+
+Finally, the dependence of \(w_{0,i}\) on \(T\) is exactly
+\[
+ 3\sum_{j=0}^i T_j.
+\]
+This is triangular with invertible diagonal. After selecting \(T_0,\ldots,T_{s-1}\), the coefficient of \(T_s\) in \(w_{2,0}\) is \(-3\), also invertible. This proves the lemma.
+
+## 3. What the lemma buys for actual digits
+
+Let \(r=0,\ldots,m-1\) index positions from the high end of a block. Discard a constant number of positions at its low end, as in your gap argument.
+
+The cube digit fields, **before the final carry**, now have the following form modulo \(p\):
+\[
+\begin{array}{c|l}
+\text{third}&\text{field}\\ \hline
+0 &a+i+v_0r+\binom r2+\left\lfloor(v_0+r)/p\right\rfloor\\[2mm]
+1 &d-2i+v_1r-2\binom r2+\left\lfloor(v_1-2r)/p\right\rfloor\\[2mm]
+2 &c+i+v_2r+\binom r2+\left\lfloor(v_2+r)/p\right\rfloor .
+\end{array}
+\]
+A signed low coefficient such as \(-2\) can equivalently be normalized first; this only changes the fixed representative convention and bounded endpoint corrections.
+
+The essential difference from the prime-case construction is that we should now read these expressions **down the columns, not along the rows**.
+
+For fixed \(r\):
+
+- The first third produces \(s\) consecutive values.
+- The last third produces \(s\) consecutive values.
+- The middle third produces \(s\) values in an arithmetic progression of difference \(2\).
+
+None of these assertions depends on the factorization of \(p\).
+
+We want the columns at neighboring values of \(r\) to tile the output space. This can be achieved by giving \(v_0,v_1,v_2\) a large rational component and a small displacement of order \(s\).
+
+For example, use
+\[
+ v_0=\frac p6+\frac s6+o(s),\qquad
+ v_2=\frac p6+\frac s6+o(s),\qquad
+ v_1=-\frac p3-\frac s3+o(s).
+\]
+
+For the outer thirds, hold \(r\bmod 6\) fixed. Advancing \(r\) by \(6\) shifts the column by
+\[
+ s+o(s)+O(m).
+\]
+Thus consecutive columns of length \(s\) tile up to a vanishing relative error.
+
+For the middle third, hold \(r\bmod3\) fixed. Advancing \(r\) by \(3\) shifts the column by
+\[
+ -s+o(s)+O(m).
+\]
+The columns have span \(2s\), but only every other point is occupied. Adjacent columns therefore tile if they use opposite parities in their overlapping parts.
+
+That parity condition can be imposed by a single parity choice in the parameters.
+
+### Lemma 2: the nearly injective middle third
+
+Suppose that
+
+\[
+ \frac{sm}{p}\longrightarrow\frac15,\qquad
+ m\longrightarrow\infty,\qquad
+ \frac ms\longrightarrow0,
+\]
+and that Lemma 1 gives the three row placements \(a+i,d-2i,c+i\).
+
+Suppose also that, for suitable integer representatives,
+\[
+ v_0,v_2=\frac p6+\frac s6+o(s),
+ \qquad v_1=-v_0-v_2,
+\]
+and that \(v_1\) is odd.
+
+Then each cube third separately has
+\[
+ sm-o(p)
+\]
+distinct actual gap digits.
+
+More specifically, after scaling the digit values by \(p\), the first and last thirds each fill six intervals of length \(1/30\), and the middle third fills three intervals of length \(1/15\), up to a set of \(o(p)\) values.
+
+**Why the parity works.** For the middle string, along one class of \(r\bmod3\), the change in the quadratic term on advancing by \(3\) is even. The change from \(v_1r\), after removing the large winding by one modulus, has parity that of \(3v_1+p\). The normalization floor contributes one further unit, except at a bounded number of transitions. Hence the parity alternates precisely when \(v_1\) is odd.
+
+For the outer strings, the displacement error per column is \(o(s)+O(m)\); summing over \(m\) columns gives \(o(p)\). The same argument works for the middle string using pairs of columns and their parity.
+
+There is a minor point about actual carries here. It is not sufficient in general to say that adding a bounded carry changes the number of distinct values by \(o(p)\). An arbitrary \(0/1\) sequence could destroy half the distinctness.
+
+Here the carry is not arbitrary. Within a column the low two fields \(u,z\) in your gap lemma are fixed, and the carry is a threshold function of the high field \(y\). Thus each monotone column has only a bounded number of carry transitions. In the overlapping parts of neighboring middle columns, their carry thresholds differ by \(O(s+m)\) in an appropriate lift, but the thresholds sweep through the entire range of values rather than remaining inside every column. Equivalently, one can work class by class in \(r\bmod3\): the normalized \(z\)-field is nearly constant on a class, so all but \(o(p)\) positions use the same threshold rule for that class. The alternating parity tiling therefore survives, with \(o(p)\) exceptions.
+
+A direct way of making this last estimate quantitative is to note that \(z\) varies by \(O(m)\) within a class, and to exclude the \(O(m)\)-neighborhood of its limiting threshold, in addition to the column endpoint errors.
+
+This is the point that gets around P1 and P2 in your description: **there is no long quadratic map for which injectivity has to be proved.** The quadratic dependence is in a short coordinate and is a small perturbation to a rectangular tiling.
+
+## 4. An explicit infinite sequence where the synchronization congruence is solvable
+
+Take
+\[
+ \ell\equiv1\pmod4,\qquad k=5\ell,\qquad \ell\longrightarrow\infty,
+\]
+and set
+\[
+ b=2^k,\quad p=b-1,\quad
+ m=2^\ell-1,\quad P=p/m,\quad N=(m-1)/5.
+\]
+
+These are integers, and \(p\) is composite. Notice that \(k\equiv1\pmod4\), so \(p\) is coprime to \(3\).
+
+The relevant sizes are
+\[
+ m\asymp p^{1/5},\qquad P\asymp p^{4/5},\qquad N\asymp p^{1/5}.
+\]
+
+Choose \(s\) to be the largest odd integer satisfying
+\[
+ sm\le NP-\sqrt{p/5}.
+\]
+Then define
+\[
+ E=sm,\qquad V=NP-E.
+\]
+
+We have
+\[
+ \begin{split}
+ E&=\frac p5-o(p),\\
+ s&\sim\frac{p}{5m},\\
+ V&=\sqrt{p/5}+O(m)=o(s),\\
+ m(V+E)&=mNP=Np.
+ \end{split}
+\]
+
+The last identity is exactly the synchronization congruence, with no search and no need for a large prime divisor.
+
+Moreover \(N\) is even, \(P\) is odd, and \(s,m\) are odd. Hence \(V\) is odd.
+
+Choose \(v_0\) to be the nearest integer to
+\[
+ \frac p6+\frac s6+\frac V2,
+\]
+and put
+\[
+ v_2=v_0-V,\qquad v_1=-v_0-v_2.
+\]
+
+If necessary use representatives congruent to these modulo \(p\) in the definitions of \(h,z\). In particular, set
+\[
+ h=\frac{v_0}{3}\pmod p,\qquad
+ z=-\frac{v_2+m}{3}\pmod p,\qquad
+ D=-\frac m3\pmod p
+\]
+with least nonnegative residues.
+
+Here and below, a signed \(v_a\) in the gap formulas is to be fixed to the intended near-\(p/6\) or near-\(-p/3\) representative; any multiples of \(p\) introduced in evaluating \(3h\) or \(-3z-m\) must be transferred into the \(w\)-field.
+
+All hypotheses of Lemma 2 hold.
+
+### Why I chose \(V\) near \(\sqrt{p/5}\)
+
+There is a placement constraint that would be easy to overlook.
+
+The three cube stripe positions are not independently selectable. By Lemma 1 their sum is
+\[
+ S=\frac{E^2+EV+V^2}{3}\pmod p.
+\]
+
+Since \(E+V=NP\) and \(m\mid E\),
+\[
+ E(E+V)\equiv0\pmod p,
+\]
+so that
+\[
+ S\equiv V^2/3\pmod p.
+\]
+
+Consequently, modulo the common stripe spacing \(p/6\),
+\[
+ \frac{S}{p}\longrightarrow\frac1{15}\pmod{1/6}.
+\]
+The choice of the square root in the definition of \(s\) is what gives this phase.
+
+It is useful that shortening \(E\) by \(o(p)\) lets us adjust this phase without costing a positive proportion of the digits.
+
+## 5. The square and the packing calculation
+
+The two square fields are particularly easy to compute. Before normalization they are
+\[
+\begin{split}
+ q_{0,i}(r)&=2h+(m+2D)i+r,\\
+ q_{1,i}(r)&=2z+(m+2D)(s-1-i)+m-r.
+\end{split}
+\]
+The \(T_j\)'s do not occur.
+
+Because \(3D\equiv-m\), advancing \(i\) by \(3\) advances the first square starting point by \(m\) and moves the second by \(-m\), modulo \(p\).
+
+Thus each square half consists, to within \(o(p)\) values, of three completely filled intervals of length \(p/15\).
+
+It is convenient to express all digit positions in units of \(p/45\). The common period of the square bands is then \(15\). In one such period the square occupies
+\[
+ \boxed{[5,8]\ \cup\ [10,13].}
+\]
+The square contributes \(6/15=0.4\) of the alphabet, as desired.
+
+The first and last cube thirds have six bands each, so their band spacing in these units is \(7.5\) and their band length is \(1.5\). The middle third has three bands of length \(3\), at spacing \(15\).
+
+Choose the outer starting phases to be
+\[
+ a=\left\lfloor\frac{7p}{45}\right\rceil,\qquad
+ c=\left\lfloor\frac{8.5p}{45}\right\rceil
+\]
+up to additions of multiples of \(p/6\), which can be used to choose the lift of the middle phase.
+
+The outer cube bands then give, in one period,
+\[
+ [7,10]\ \cup\ [14.5,17.5].
+\]
+
+The desired middle band is
+\[
+ [17.5,20.5].
+\]
+Since its direction is decreasing, its **starting** phase is \(20.5\), not \(17.5\). The three starting phases must therefore sum to
+\[
+ 7+8.5+20.5=36
+\]
+modulo \(7.5\).
+
+This requires a small adjustment to the square-root constant used above: \(36\bmod7.5=6\), whereas \(V^2/(3p)\to1/15\) gives \(3\) in these units. Thus, for this particular packing, use
+\[
+ \boxed{\quad sm\le NP-\sqrt{2p/5}\quad}
+\]
+in the definition of \(s\), instead of \(\sqrt{p/5}\). All the preceding synchronization and injectivity arguments are unchanged. Now \(V^2/(3p)\to2/15\), which gives \(6\) in these units.
+
+Choose between \(a\) and \(a+\lfloor p/6\rceil\) to get the required lift of \(d=S-a-c\) modulo \(p/3\). This does not change the limiting outer bands.
+
+The resulting packing can be visualized on a period from \(5\) to \(20\):
+
+| Source | Occupied bands in units of \(p/45\), periodically continued |
+|---|---|
+| Square | \([5,8]\), \([10,13]\) |
+| Outer cube thirds | \([7,10]\), \([14.5,17.5]\) |
+| Middle cube third | \([17.5,20.5]\) |
+
+In particular the uncovered band in one period is just \([13,14.5]\), together with the gaps left by the periodic continuation of the intervals in the table.
+
+Counting carefully on \([5,20]\), the union is
+\[
+ [5,13]\ \cup\ [14.5,20],
+\]
+of length \(13.5\), **if** the band \([7,10]\) and the band \([14.5,17.5]\) are both fully occupied as stated.
+
+There is an accounting issue here: these lengths would imply a union of \(0.9b\), which is impossible given that the square and cube bands in this description have total multiplicity \(0.4+0.6=1\) but only account for \(6+6+3=15\) units. Rechecking the interval union shows the actual length of the first interval is \(8\), and the second \(5.5\), indeed \(13.5\). The implication is not an accounting contradiction: the square and cube have only \(1.5\) units of overlap in this packing, which is perfectly possible.
+
+**This means the packing, if the band descriptions above are correct, actually gives \(9/10\), not \(11/15\).** This discrepancy is sufficiently large that I do not want to present either number as an established lower bound without qualification. There is a substantive issue to check in the band argument, which I explain next.
+
+## 6. The unresolved issue: the modular winding in the cube rows
+
+On re-examining the argument, I think the right place to be cautious is the use of arbitrary representatives for the cube \(v\)-fields in combination with the constant-sum constraint on their \(w\)-fields.
+
+The algebraic reset lemma itself is independent of this, provided the representatives sum to zero. But the following two assertions need to hold *simultaneously*:
+
+1. the starting phases for the square really are \([5,8]\) and \([10,13]\);
+2. the three cubic starting phases really are \(7,8.5,20.5\), with the indicated winding and parity.
+
+There is a specific arithmetic restriction in the square calculation. For example, the first square row starts at \(2h\), where \(3h\equiv v_0\). Its three lanes make the choice of lift irrelevant asymptotically. But the assumption that advancing \(i\) by one moves from one lane to the next requires that
+\[
+ m+2D=\frac{m+2jp}{3}
+\]
+for \(j\not\equiv0\pmod3\). This does hold for the specified odd \(m\) of Mersenne form with \(\ell\equiv1\pmod4\), since then \(m\equiv1\pmod3\).
+
+The corresponding issue for the middle cube is the normalization floor and parity. That is the part I would test first, before making a theorem claim for the full construction.
+
+Accordingly, **I regard the reset lemma as the solid result here, and the resulting high-density packing as a conjectural construction, not a proved solution of your problem**. The apparent \(0.9\) limiting density warrants a direct numerical check rather than an assertion that it has solved a problem for which existing experiments fall so far short.
+
+## 7. Fully specified computation of the candidate
+
+Here is a way to construct and test the candidate without solving any large simultaneous system.
+
+For the infinite sequence, use the parameters in Sections 4–5, with the corrected \(\sqrt{2p/5}\).
+
+For clarity, this is pseudocode with integer and modular arithmetic.
+
+```python
+p = b - 1
+m = 2**ell - 1
+P = p // m
+N = (m - 1) // 5
+
+# Largest odd s with sm <= NP - sqrt(2p/5).
+s = (N*P - ceil_sqrt_fraction(2*p, 5)) // m
+if s % 2 == 0:
+    s -= 1
+
+E = s*m
+V = N*P - E
+
+v0 = nearest_integer_fraction(p + s + 3*V, 6)
+v2 = v0 - V
+v1 = -v0 - v2
+
+inv3 = pow(3, -1, p)
+
+h = v0 * inv3 % p
+z = -(v2 + m) * inv3 % p
+D = -m * inv3 % p
+
+H = [h] + [D]*(s-1) + [z]
+
+a0 = nearest_integer_fraction(7*p, 45)
+c  = nearest_integer_fraction(17*p, 90)
+
+S = (E*E + E*V + V*V) * inv3 % p
+```
+
+Choose \(a\) from
+\[
+ a_0,\quad a_0+\lfloor p/6\rceil
+\]
+by taking whichever gives \(S-a-c\) closer, modulo \(p/3\), to \(20.5p/45\).
+
+### Selecting the \(T_j\)'s
+
+The following is an explicit \(O(s)\) procedure if cumulative sums are maintained.
+
+For the first cube third, define
+\[
+ F_i=\sum_{j=0}^iH_j,\qquad
+ G_i=\sum_{j=0}^i jH_j,\qquad
+ C_i=\sum_{j=0}^i[X^j]H(X)^2.
+\]
+For \(i<s\),
+\[
+ F_i=h+iD,\qquad
+ G_i=D\,i(i+1)/2,
+\]
+and
+\[
+ C_i=h^2+2hiD+D^2i(i-1)/2.
+\]
+
+With \(T=0\), the exact signed-representative value of the \(w_{0,i}\)-field is
+\[
+ f_i=
+ \frac{im+3F_i-v_0}{p}
+ +\binom{im}{2}
+ +3m(iF_i-G_i)+3C_i
+ \pmod p.
+\]
+
+The numerator of the first fraction is an integer multiple of \(p\). This fraction should not be omitted.
+
+Set
+\[
+ Q_i=(a+i-f_i)/3\pmod p.
+\]
+Then take
+\[
+ T_0=Q_0,\qquad T_i=Q_i-Q_{i-1}\pmod p\quad(1\le i<s).
+\]
+
+To choose \(T_s\), temporarily set it to zero, evaluate \(w_{2,0}\) by the prefix formula modulo \(p^3\), and call the result \(c_0\). Then set
+\[
+ T_s=(c_0-c)/3\pmod p.
+\]
+
+This last prefix computation need not be performed using the large integer \(n^3\). The truncated expansion used in Lemma 1 is enough. Alternatively, for a first prototype it is straightforward to use polynomial convolution modulo \(p^3\).
+
+### Head and length
+
+Let \(L=\lfloor(b+3)/5\rfloor\). On the proposed infinite sequence \(k\equiv1\pmod4\), so use the same fractional leading length as in your prime construction:
+\[
+ U=p^2\left\lfloor
+ \frac{b^{L-1-E}\lfloor b^{1/5}\rfloor}{p^2}
+ \right\rfloor.
+\]
+
+Finally,
+\[
+ \boxed{
+ n=Ub^E+R_E+
+ \sum_{j=0}^{s}(H_j+pT_j)b^{E-jm}.
+ }
+\]
+
+The head adjustment is very long but occupies only \(o(b)\) positions. Its contribution is zero modulo \(p^3\) in the numerator of the rational root. The leading size of \(n\) gives the required square and cube lengths, for all sufficiently large members of the sequence.
+
+The construction has polynomial bit complexity in \(b\).
+
+## 8. What I would test first
+
+There is a cheap test that distinguishes a failure of the algebraic mechanism from a failure of the packing, and it need not use a full big-integer cube.
+
+The asymptotic sequence \(k=5\ell\) with \(\ell\equiv1\pmod4\) starts too late for most of the requested experiments. For diagnostic purposes one can use the following generalization:
+
+- choose any divisor \(m\mid p\) with \(3\nmid m\) and \(3\nmid p\);
+- take \(P=p/m\) and \(N=\lfloor m/5\rfloor\);
+- choose the largest positive \(s\) with
+  \[
+  sm\le NP-\sqrt{2p/5},
+  \]
+  subject to \(NP-sm\) being odd;
+- use the remaining formulas unchanged.
+
+This is not guaranteed to be in the asymptotic size regime. Specifically, short blocks and wide quadratic curvature can both cause significant losses. But the reset congruence remains exact.
+
+Some diagnostic parameter choices are:
+
+| \(k\) | \(m\) | \(N\) | \(P\) | Main limitation |
+|---:|---:|---:|---:|---|
+| 9 | 73 | 14 | 7 | Essentially no repeated blocks |
+| 11 | 23 | 4 | 89 | Few usable positions per block |
+| 15 | 31 | 6 | 1057 | Substantial boundary and curvature costs |
+| 21 | 127 | 25 | 16513 | Much more informative; \(s\) is in the thousands |
+
+For \(k=10,14\), \(3\mid p\), so the invertible-\(3\) version of my lemma is not applicable. I would not extrapolate a performance prediction to those two cases by pretending that it is.
+
+### Test A: exact row synchronization
+
+At \(k=15\) and \(21\), calculate every \(W_{a,i}\) from the prefix definition, with the specified \(T\)'s. Check
+\[
+\begin{split}
+ W_{0,i}&\equiv1+pv_0+p^2(a+i),\\
+ W_{1,i}&\equiv-2+pv_1+p^2(S-a-c-2i),\\
+ W_{2,i}&\equiv1+pv_2+p^2(c+i)
+ \pmod {p^3}.
+\end{split}
+\]
+
+**Prediction: zero mismatches.** This is an exact algebraic test, not an asymptotic one.
+
+A mismatch here would refute the reset calculation or expose a representative error in its implementation.
+
+### Test B: column multiplicities
+
+Using the ordinary orbit digit formula, form the three arrays of digits indexed by \((i,r)\). Discard, conservatively, the last 14 positions of each block.
+
+For every fixed \(r\), count distinct digits down the \(i\)-column.
+
+The raw middle column should be an arithmetic progression of difference \(-2\) modulo \(p\), with **no repetitions**. The outer columns should be consecutive intervals, again with no repetitions. With the actual digit carry the count can differ from \(s\) by only a bounded quantity per column.
+
+This is the most direct test of whether the construction has escaped your composite quadratic-image obstruction.
+
+### Test C: middle-third coverage
+
+Finally, compute
+\[
+ C_1=
+ \frac{\#\{\text{distinct actual middle-third gap digits}\}}
+      {s(m-14)}.
+\]
+Also compute \(C_0,C_2\) for the outer thirds.
+
+For increasing sizes in the intended regime, my prediction is
+\[
+ C_0,C_1,C_2\longrightarrow1.
+\]
+
+At \(k=15\), I would not expect the limiting packing calculation to be quantitatively reliable. At \(k=21\), the per-column test should be clean, but \(V/s\) and \(m/s\) may still affect the intervals substantially. In particular, I would inspect whether the \(r\)-columns of the middle third alternate in occupied parity in their overlap regions.
+
+A middle-third ratio remaining near \(0.90\) as \(m/s\) and \(V/s\) become small would refute the proposed tiling explanation.
+
+### Test D: full coverage
+
+Only after the first three tests would I use the full big-integer square and cube. The conjectural limiting band calculation predicts substantially more than \(0.75\), nominally \(0.9\), but **I do not have defensible numerical point predictions at \(k=9,10,11,14,15\)**. Giving such a table without running the calculation would suggest more evidence than I have.
+
+The construction uses just two global phase choices, not a large parameter search. A modest robustness check would additionally vary \(a,c\) on a \(60\times60\) grid modulo \(p/6\) and \(p/3\), respectively, for 3,600 candidates, retaining the synchronized row placements. The fast gap-array calculation is preferable to constructing all those giant cubes.
+
+## 9. Why I think the reset idea is worth pursuing even if the proposed packing fails
+
+Your sieve and Frobenius barriers concern a setting where a positive fraction of the digits must come from a bounded collection of long polynomial gap strings. The present construction has a growing number of strings, but it does not ask a length-\(m\) quadratic string to be injective at all.
+
+It asks instead for a transversal across \(s\) strings to be injective, and that transversal is linear with a prescribed coefficient. The cube-root algebra permits this because the \(p^2T\) correction:
+
+- is invisible to the square gaps;
+- is linear in the cube gaps;
+- has a triangular action on the first third;
+- and, under one synchronization congruence, induces the two other transversals with slopes \(-2\) and \(+1\).
+
+The congruence itself only needs a divisor \(m\) of \(b-1\) that tends to infinity sufficiently slowly relative to \(b\). The explicit sequence \(k=5\ell\) supplies one without any unproved number theory.
+
+So my answer to your broader question is that I **do not** believe there is good evidence for a \(3/4\) barrier for all analyzable polynomial-time constructions at composite \(p\). There appears to be a fairly substantial remaining degree of freedom in the many-site setting. The synchronized-row lemma is the part of this response I would build on; the claimed high-density interval packing is the part I would subject to an independent check before treating it as a solution.
