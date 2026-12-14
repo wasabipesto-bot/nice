@@ -476,7 +476,7 @@ if 'C' in secs:
           f"Side, Big and the final inequality at k = {smallFin}")
     # the proved count per k (table)
     row = []
-    for k in list(range(36, 49)) + [61, 62, 63, 100]:
+    for k in list(range(33, 49)) + [61, 62, 63, 100]:
         if k % 4 == 0: continue
         P = K(k)
         row.append(f"{k}:{(4 * P.s * P.m - 141 * P.s - 3 * P.Lam()) / 2 ** k:.5f}")
@@ -589,7 +589,7 @@ if 'E' in secs:
         okroot = (p * n == P.cstar * p ** 3 * 2 ** (k * nsub(P.L, 3)) + GG)
         okGG = True
         for e in (2, 3):
-            ce = kronpow(AN, e, 1 << 4000) if s < 400 else None
+            ce = kronpow(AN, e, 1 << 4000) if s < 4000 else None
             if ce is not None:
                 okGG &= (GG ** e == sum(ce[nu] << (k * m * (e * s - nu)) for nu in range(e * s + 1)))
                 okGG &= all(x >= 0 for x in ce) and sum(ce) <= ((s + 1) * p ** 3) ** e

@@ -37,7 +37,9 @@ computations; `PUSH24/XII12/`, `PUSH24/XII13/`), the bases with 333,334 ≤ M < 
 2026-12-14) the constructive form of conjecture 6 for every base
 2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; `C6A/`, `C6M/`), with witnesses at
 k = 3, 5, 6, 7 and (contributed) 18, 21, 22, 23, 25, 26, not settled at k = 9, 10, 11, 14, 15; and (added 2026-12-14) contributed by Lumen and checked twice here: no nice two-run root in any base with
-b − 1 ≥ 10^(10⁹) (`contrib/lumen/c12-effective/`), so conjecture 12 is reduced to finitely many bases and stays open.** Conjecture 7 was also proved here, independently, on the same day; that section is
+b − 1 ≥ 10^(10⁹) (`contrib/lumen/c12-effective/`), so conjecture 12 is reduced to finitely many bases and stays open;
+and, also contributed by Lumen and checked twice here, a positive deficit in every sufficiently large base, without
+explicit constants (`contrib/lumen/c12-continuity/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -928,9 +930,34 @@ with the conjectures repository's Lean statement. Conjecture 12 is thereby reduc
 − 1 ≥ 10^(10⁹) (contributed, checked twice); every base ≤ 1,000,000 by exact computation; in between, only the
 families already recorded (prime b − 1 from 6,880,923, and in Lean from 2²⁴; 9·prime from 10⁶; 3·prime from
 10,819,336). Conjecture 12 itself stays open: the range between the computations and 10^(10⁹) is far beyond any
-enumeration, and a bound small enough for a computation to meet is open (`OPEN.md`). A separate contributed proof of a
-positive deficit in every sufficiently large base, without an explicit bound (pull request 2), is still under check.
+enumeration, and a bound small enough for a computation to meet is open (`OPEN.md`). A separate contributed proof of a positive deficit in every sufficiently large base, without an explicit bound (pull request 2), is recorded in the next paragraph.
 No human has read it.
+
+**A positive deficit in every large base: contributed by Lumen (written proof, checked twice here, non-effective,
+2026-12-14; `contrib/lumen/c12-continuity/`, pull request 2; reports `contrib-checks/pr2/`; not in Lean as a whole).**
+In the wording of the two referee reports: there are δ > 0 and B (neither computed) such that for every b ≥ B every
+two-run word n = [a]^u[c]^v of length u + v = ⌈b/5⌉ (1 ≤ a ≤ b − 1, 0 ≤ c ≤ b − 1, u, v ≥ 1; equal digits and a run of
+length one included) has at most (1 − δ)·b distinct digit values among the digits of n² and n³; in the form proved: no
+sequence of bases b → ∞ with two-run words, L/(b − 1) → 1/5 and D/b → 1. Hence at most finitely many bases have a nice
+two-run number; this was already known with an explicit bound from the previous paragraph, and this proof is
+independent of it and gives a deficit, not only non-niceness. The method: segment formulas for the digits; linear and
+quadratic digit progressions; joint limiting laws in residue and normalised digit by a torus (Weyl-type) criterion;
+continuity of the total quadratic density across arcs and neighbouring classes; and a contradiction with a
+near-permutation, the last step proved in Lean conditionally on the limiting laws. Four Lean files verify components;
+the limiting argument is on paper. Referee A checked that every subsequence extraction and case split is exhaustive
+and in a non-circular order, the exact formulas on 1,434 words in 35 bases (no failure), compiled the Lean files and
+compared them with their use, and matched the limiting laws against empirical laws at b ≈ 10⁴ and 10⁵ (the seam to b ≈
+10⁷); referee B traced the argument on the slow classes (it predicts no hit inside the collision-free ends, and none
+is observed) and reproduced laws (7) and (9) on nine real words. Their gaps (all expository: independence by
+subdivision, finite-m constants against limits, the scope of the linear blocks, the count of negligible positions, the
+Lean modelling of one extraction) are closed in the reports and have been sent to the contributor; their slips change
+nothing. Not checked: any value of δ or B (none is claimed; an explicit B would be astronomically large), the
+contribution's own programs, the match with the conjectures repository's Lean statement. Measured by referee A (exact
+counts): the largest D/b over two-run words is 0.941 at b = 17, 0.812 near b = 100, 0.789 exhaustively for 150 ≤ b ≤
+200, 0.714 on 34 bases between 10³ and 3·10⁴ (slow-class search), 0.6975 on the 578 words through the congruence and
+0.7015 on the 72,702 words of the end-passing pairs of the exact run between 10⁵ and 10⁶; by referee B: exhaustive
+minimum deficit 0.245·b at b = 200, and class-word deficits at least 0.30·b up to m ≈ 3·10⁵. Conjecture 12 stays open
+(finitely many bases, far beyond enumeration). No human has read it.
 
 **A partial theorem for the main slow family (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
 `PUSH24/XII2/PROOF.md` §0 and §5, with m = b − 1 and [a]^u [c]^v the number of u digits a followed by v digits c:
@@ -1571,5 +1598,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.17, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6W.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6W.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.
