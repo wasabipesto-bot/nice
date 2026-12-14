@@ -1,0 +1,611 @@
+The square progression gives a useful additional coordinate that is completely absent from the cube–cube argument. In fact, it gives two: an **address** in the square progression, obtained by modular inversion, and a **signed error** that determines whether the carry in the cube digit is the right one.
+
+There is a particularly nice feature of this formulation for the prime-power-heavy case: the signed error is a rotation, even though the cube phase is quadratic.
+
+I get three results from this idea:
+
+1. An exact square–cube progression lemma, including a floor-sum version that tests a whole progression of matched positions. It requires none of the small-drift or coprimality conditions of Lemma 1A.
+2. A prediction of **one surviving digit at \(2^{14}3^2\) and two at \(3^{12}\)** after adding the square–cube test to your existing tests. This is a prediction, not a computation I have performed. I give the exact test and prove that the three predicted survivors cannot be removed on their genuinely long sides.
+3. An asymptotic reduction for \(2^i3^j\), conditional on (P3): apart from a small, explicitly classifiable set of cubic congruences, a long end forces **\(x\) itself**, not merely \(x^3\), to be a bounded rational displacement from a rational multiple of \(m\). The constants in this last result are very large. It is a structural reduction, not a computationally usable bridge.
+
+I have not completed the classification of the rational-displacement case or the partner argument.
+
+## 1. The square address and signed error
+
+Put
+\[
+ g=\gcd(x^2,m),\qquad M=m/g,\qquad u=x^2/g,
+ \qquad a=u^{-1}\pmod M,
+\]
+where \(0\le a<M\). Write \(x^2=q m+s\), as in your question.
+
+I will use \(\sigma=+1\) for the high end and \(\sigma=-1\) for the low end. The following notation handles both with the same equations:
+
+| | High end | Low end |
+|---|---:|---:|
+| \(\sigma\) | \(+1\) | \(-1\) |
+| \(Q\) | \(q\) | \(-q-1\) |
+| \(s'\) | \(s\) | \(m-s\) |
+| Square position parameter \(t\) | Original \(j-1\) | Original \(k+1\) |
+| Cube position \(k\) | Positive phase positions | Negative phase positions |
+
+In both cases the square digit is
+\[
+ S(t)=N(t)+[N(t)+s'\ge m],
+ \qquad N(t)=(Q+st)\bmod m.
+\]
+The identity that makes the unification work is
+\[
+ Q+\frac{s'}m=\sigma\frac{x^2}{m}.
+ \tag{1}
+\]
+
+Define
+\[
+ W_\sigma(k)=m\Phi(k)-\sigma\frac{x^2}{m},
+ \tag{2}
+\]
+where \(\Phi\) is your real, unreduced polynomial.
+
+For any integer \(n\), define
+\[
+ \begin{aligned}
+ e&=W_\sigma(k)-gn,\\
+ t_*&=an\bmod M,\\
+ F&=(Q+s'+gn)\bmod m.
+ \end{aligned}
+ \tag{3}
+\]
+
+Here \(e\) is measured in digit-bin units up to the factor \(b/m\), \(t_*\) is the square address, and \(F\) is an integer between \(0\) and \(m-1\).
+
+### Lemma 2A — exact square–cube address criterion
+
+Let \(I\) be an interval of permissible square position parameters. There is a square–cube coincidence between cube position \(k\) and a position in \(I\) **if and only if** there is an integer \(n\) satisfying
+\[
+ \boxed{
+ \begin{aligned}
+ &|e|<m/b,\\
+ &I\cap(t_*+M\mathbb Z)\ne\varnothing,\\
+ &0\le F+be<m.
+ \end{aligned}}
+ \tag{4}
+\]
+
+In particular:
+
+* For \(g\ge2\), there is at most one candidate \(n\) at any cube position.
+* For \(g=1\), there are at most two.
+* Finding the candidate or candidates requires only the two adjacent integers to \(W_\sigma(k)/g\).
+* The signed error candidates are entirely independent of the quadratic term modulo \(g\).
+
+#### Proof
+
+For an address \(t\equiv t_*\pmod M\),
+\[
+ st\equiv x^2t\equiv gn\pmod m.
+\]
+Thus \(N(t)\equiv Q+gn\pmod m\). From (1)–(3),
+\[
+ m\Phi(k)\equiv N(t)+\frac{s'}m+e\pmod m.
+\]
+Multiplying by \(b/m\), and using \(b=m+1\), gives
+\[
+ b\Phi(k)\equiv
+ N(t)+\frac{N(t)+s'}m+\frac{s'}{m^2}
+       +\frac bm e\pmod b.
+\]
+
+There is a small correction here that matters for an exact test: the term \(s'/m^2\) must not be dropped.
+
+Consequently the exact last inequality of (4) is
+\[
+ \boxed{0\le F+\frac{s'}m+be<m.}
+ \tag{5}
+\]
+The first inequality of (4) must correspondingly be replaced by
+\[
+ \boxed{-1<e<1.}
+ \tag{6}
+\]
+I will use **(5) and (6)** below.
+
+Indeed, subtracting the square digit \(N(t)+[N(t)+s'\ge m]\) from the preceding expression proves (5). It also proves (6) since
+\[
+ 0\le F\le m-1,\qquad 0\le s'/m\le1.
+\]
+
+Conversely, if a cube digit equals that square digit, the same calculation in reverse provides an integer \(n\equiv ut\pmod M\) satisfying (5). The freedom to add multiples of \(M\) to \(n\) accounts for the reduction of the phase modulo one.
+
+The candidate-count statements follow from the spacing \(g\) of the possible errors. \(\square\)
+
+For clarity, the final exact criterion is therefore
+\[
+ \boxed{
+ \begin{gathered}
+ e=W_\sigma(k)-gn,\qquad -1<e<1,\\
+ t_*=an\bmod M,\qquad I\cap(t_*+M\mathbb Z)\ne\varnothing,\\
+ F=(Q+s'+gn)\bmod m,\qquad
+ 0\le F+s'/m+be<m.
+ \end{gathered}}
+ \tag{7}
+\]
+
+The reason I want to retain the signed error, rather than simply invert the two possible square digits adjacent to a cube digit, is the following particularly simple formula:
+\[
+ \boxed{
+ W_\sigma(k)\equiv
+ \frac Xm k+\frac X{m^2}-\sigma\frac{x^2}m\pmod g.
+ }
+ \tag{8}
+\]
+The quadratic term \(X\binom{k}{2}\) has disappeared because \(g\mid X\).
+
+This is the rotation mentioned at the start.
+
+A digit can evade the square–cube argument in just three ways:
+
+* the rotation misses the signed-error interval \((-1,1)\bmod g\);
+* the square address misses the position window;
+* the signed error and the lifted square carry are incompatible.
+
+The three conditions are now separate arithmetic objects.
+
+---
+
+## 2. The progression counterpart of Lemmas 1A and 1B
+
+The preceding test is exact at one cube position. Here is the progression version.
+
+Choose any nonzero integer \(L\) such that
+\[
+ \boxed{m\mid XL^2.}
+ \tag{9}
+\]
+The smallest positive such \(L\) is
+\[
+ L_0=\prod_{p\mid m}p^{\left\lceil
+             \max(0,v_p(m)-v_p(X))/2\right\rceil}.
+\]
+For instance, at \(m=3^{12}\), a unit digit allows \(L=729\), while a digit with \(v_3(x)=1\) allows \(L=243\).
+
+Take cube positions
+\[
+ k_i=k_0+iL.
+\]
+Put
+\[
+ W_0=W_\sigma(k_0),\qquad
+ W_1=W_\sigma(k_0+L)-W_\sigma(k_0).
+\]
+
+Choose any two integers \(n_0,n_1\), and define
+\[
+ \begin{aligned}
+ e_0&=W_0-gn_0,&
+ \epsilon&=W_1-gn_1,\\
+ t_0&=an_0\bmod M,&
+ c&=an_1\bmod M,\\
+ f_0&=Q+s'+gn_0,&
+ f_1&=gn_1.
+ \end{aligned}
+ \tag{10}
+\]
+
+### Lemma 2B — matched affine progressions
+
+At every \(i\), a candidate square address and signed error for the cube position \(k_i\) are
+\[
+ \boxed{
+ \begin{aligned}
+ t_i&\equiv t_0+ic\pmod M,\\
+ e_i&=e_0+i\epsilon,\\
+ F_i&=(f_0+if_1)\bmod m.
+ \end{aligned}}
+ \tag{11}
+\]
+
+If \(k_i\) is a permissible cube position and \(t_i\) is a permissible square address, then
+\[
+ \boxed{
+ 0\le F_i+\frac{s'}m+b(e_0+i\epsilon)<m
+ }
+ \tag{12}
+\]
+certifies equality of the two digits.
+
+More importantly, the three quantities in (11) are **simultaneously affine**, the first and third modulo their respective moduli. In particular we no longer have to evaluate any quadratic polynomial on the progression.
+
+#### Proof
+
+The exact second difference is
+\[
+ \Delta_L^2 W_\sigma(k)=XL^2.
+\]
+Consequently
+\[
+ W_\sigma(k_i)=W_0+iW_1+XL^2\binom i2.
+\]
+
+Use
+\[
+ n_i=n_0+in_1+\frac{XL^2}{g}\binom i2.
+\]
+The final coefficient is an integer divisible by \(M\), by (9).
+
+It follows that
+\[
+ W_\sigma(k_i)-gn_i=e_0+i\epsilon,
+\]
+that \(an_i\equiv t_0+ic\pmod M\), and that
+\[
+ Q+s'+gn_i\equiv f_0+if_1\pmod m.
+\]
+Apply Lemma 2A. \(\square\)
+
+### A whole-progression collision inequality
+
+There is a practical way to use Lemma 2B without testing every carry separately.
+
+Suppose \(i=A,\ldots,B\) is a nonempty interval of indices on which:
+
+1. all cube positions are permissible;
+2. all square addresses are permissible;
+3. the affine function
+   \[
+   d_i=\frac{s'}m+b(e_0+i\epsilon)
+   \]
+   has a fixed sign and satisfies \(|d_i|<m\).
+
+Define the two floor sums
+\[
+ \begin{aligned}
+ U&=\sum_{i=A}^B\left\lfloor\frac{f_0+if_1}{m}\right\rfloor,\\
+ V&=\sum_{i=A}^B\left\lfloor
+       \frac{f_0+if_1+d_i}{m}\right\rfloor.
+ \end{aligned}
+ \tag{13}
+\]
+
+Then the **exact number of square–cube coincidences in those matched pairs** is
+\[
+ \boxed{\mathcal C=B-A+1-|V-U|.}
+ \tag{14}
+\]
+
+In particular,
+\[
+ \boxed{|V-U|<B-A+1}
+ \tag{15}
+\]
+is a collision certificate.
+
+To prove this, if \(d_i\ge0\), the difference of the two floors is either zero or one, and it is zero exactly when (12) holds. For \(d_i\le0\) it is zero or minus one instead. Summing proves the claim.
+
+These are ordinary linear floor sums. After clearing denominators, each can be evaluated by the Euclidean floor-sum algorithm in logarithmic time.
+
+This is the square–cube counterpart I would use for a proof-oriented search:
+
+* choose \(L\) satisfying (9);
+* choose \(n_1\) so that the signed error changes slowly;
+* use the address progression \(t_0+ic\) to find intervals of admissible matched positions;
+* apply (15) on those intervals.
+
+The choice \(n_1=\operatorname{nint}(W_1/g)\) minimizes the absolute drift of this particular matched progression, but the lemma allows any \(n_1\). Different choices give different square progressions.
+
+Unlike Lemma 1A, there is **no requirement that the curvature be nonzero**. In fact, (9) deliberately makes the relevant curvature vanish.
+
+There is also no requirement that \(L\) or a displacement multiplier be a unit modulo any divisor of \(m\).
+
+### What this does not guarantee
+
+It does not guarantee that the admissible address intervals in the second condition above are long. The modular square step \(c\) might break them up badly.
+
+So (15) is an actual arithmetic certificate, not yet a uniform bound on how many matched progressions suffice. That distinction is important in assessing its potential for the theorem.
+
+---
+
+## 3. Exact-integer implementation
+
+For assessing coverage, I would first implement the complete version of the address test. It is simpler and tells us the **maximum possible coverage of this square–cube idea** on a given digit list.
+
+There is no need to construct a square-digit bitset, and no search over pairs of positions. Each cube position gives at most two square addresses.
+
+For a candidate \(n\), put
+\[
+ E=m^2e
+   =X\left(m^2\binom{k}{2}+mk+1\right)
+       -\sigma x^2m-gm^2n.
+\]
+The final carry test is exactly
+\[
+ \boxed{
+ 0\le m^2F+ms'+bE<m^3.
+ }
+ \tag{16}
+\]
+
+Here is reference Python using exact integers. It uses a common conservative block of positions for both ends, so there is no dependence on the actual number of leading zeros.
+
+```python
+from math import gcd
+
+def square_cube_witness(m, x, high):
+    """
+    Returns (cube phase position, square parameter,
+             signed error numerator)
+    or None.
+
+    A returned witness disproves an end >= ceil(m/10).
+    The signed error is numerator / m**2.
+    """
+
+    b = m + 1
+    x2 = x*x
+    X = x2*x
+    q, s = divmod(x2, m)
+
+    g = gcd(x2, m)
+    M = m//g
+    u = x2//g
+    a = pow(u, -1, M)
+
+    m2 = m*m
+    m3 = m2*m
+    gm2 = g*m2
+
+    N = (m + 9)//10 - 6
+
+    if high:
+        sigma = 1
+        Q = q
+        sp = s
+
+        # k = j-1 in the high cube phase
+        k0, dk = 2, 1
+
+        # t = j-1 for the high square
+        lo, hi = 1, N
+    else:
+        sigma = -1
+        Q = -q-1
+        sp = m-s
+
+        # k = -j-1 in the low cube phase
+        k0, dk = -1, -1
+
+        # t = original low square index + 1
+        lo, hi = 3, N+2
+
+    # We only need W*m^2 modulo m^3.
+    def Wnum(k):
+        return (X*(m2*(k*(k-1)//2) + m*k + 1)
+                - sigma*x2*m) % m3
+
+    k = k0
+    W = Wnum(k)
+    dW = (Wnum(k+dk) - W) % m3
+    ddW = (X*m2) % m3   # dk^2 = 1
+
+    for _ in range(N):
+        n, r = divmod(W, gm2)
+
+        # The only possible two addresses.
+        for nn, E in ((n, r), (n+1, r-gm2)):
+            if not (-m2 < E < m2):
+                continue
+
+            t = (a*nn) % M
+
+            # First representative >= lo.
+            t = lo + (t-lo) % M
+            if t > hi:
+                continue
+
+            F = (Q + sp + g*nn) % m
+
+            if 0 <= m2*F + m*sp + b*E < m3:
+                return k, t, E
+
+        W = (W + dW) % m3
+        dW = (dW + ddW) % m3
+        k += dk
+
+    return None
+```
+
+The reduction of `W` modulo \(m^3\) is legitimate because it changes \(n\) by a multiple of \(M\), leaving both the square address and \(F\) unchanged.
+
+For this experiment I would run just:
+
+```python
+for x in previous_1A_1B_survivors:
+    low = square_cube_witness(m, x, high=False)
+    high = square_cube_witness(m, x, high=True)
+
+    if low is None or high is None:
+        print(x, "low survives:", low is None,
+                 "high survives:", high is None)
+```
+
+A return of `None` is not a statement that the end exists. It says precisely that the selected square and cube blocks are disjoint.
+
+This reference test is linear in the cube-block length in the worst case. I do not want to disguise that as an asymptotic improvement over generating an end. Its advantages are that it is a complete inverse-address test, usually stops at the first successful position, and gives us the exact benchmark against which the progression certificate (15) should be assessed.
+
+### Integer-size caution
+
+At \(m\approx10^6\), \(m^3\) still fits in an unsigned 64-bit integer. Several intermediate products do not. Use 128-bit intermediates and reduce terms before multiplying by large position indices. The initial expression for `Wnum(k)` can exceed 128 bits if used unreduced at a very large \(k\); the recurrence above initializes only at \(k=-1\) or \(2\).
+
+---
+
+## 4. A concrete test on the digit that defeated small-drift reflection
+
+Consider your \(m=3^{12}=531441\) and my earlier obstruction
+\[
+ x=1+\frac m9=59050.
+\]
+
+This digit has \(g=1\) and
+\[
+ x^3\equiv1+\frac m3\pmod m.
+\]
+As discussed previously, it has no usable small-drift populated reflection progression at the \(m/10\) cut.
+
+The square address behaves very differently.
+
+We have
+\[
+ q=6561,\qquad s=118099,\qquad
+ a\equiv1-\frac{2m}{9}\pmod m.
+\]
+Direct substitution into (2)–(7) gives the following two witnesses:
+
+| End | Cube phase position \(k\) | Square parameter \(t\) | Common digit |
+|---|---:|---:|---:|
+| High | \(28\) | \(14238\) | \(20899\) |
+| Low | \(-27\) | \(7659\) | \(1097\) |
+
+For instance, on the high side,
+\[
+ \begin{aligned}
+ W_+(28)
+ &\equiv
+ 19683\cdot28+\binom{28}{2}-5832
+ +\frac{28}{3}-\frac5{27}
+ +\frac{28}{m}-\frac{2}{3m}+\frac1{m^2}
+ \pmod m.
+ \end{aligned}
+\]
+The adjacent integer giving the small error is obtained by rounding the fractional contribution \(28/3-5/27\) down to \(9\). Its address is \(14238\), and
+\[
+ e=\frac4{27}+\frac{28-2/3}{m}+\frac1{m^2}.
+\]
+At that address the square has \(N=20899\) and no lift, and the inequality (5) holds.
+
+Similarly the low-side error at \(k=-27\) is
+\[
+ e=\frac7{27}+\frac{-27+4/3}{m}+\frac1{m^2}.
+\]
+
+These are convenient small tests of the signs, the inverse, and the carry correction. In particular, **this genuine obstruction to the reflection argument is not an obstruction to the square–cube argument**.
+
+---
+
+## 5. My prediction at the two requested moduli
+
+My prediction for the exact test above, applied after your existing normalized 1A and 1B tests, is:
+
+| \(m\) | Existing survivors | Predicted survivors after (7), either end | Predicted surviving digits |
+|---:|---:|---:|---|
+| \(147456=2^{14}3^2\) | 14,991 | **1** | \(147453\) |
+| \(531441=3^{12}\) | 26,920 | **2** | \(354291,\ 354297\) |
+
+More specifically I predict:
+
+* \(147453\) survives on both sides.
+* \(354291\) and \(354297\) survive on the low side only.
+
+**The upper bounds in this prediction are heuristic.** I have not run the computation. I do not know, for example, whether there is an additional 1A/1B survivor with no square–cube intersection but a very early cube–cube repetition.
+
+The lower bounds, on the other hand, can be seen directly from the new rotation formula, without appealing to the measurements of the ends.
+
+### Why \(147453\) must survive
+
+Set \(m=147456\), \(x=m-3\). Then \(g=9\), and
+\[
+ \frac Xm\equiv-\frac{27}{m}\pmod9.
+\]
+Moreover
+\[
+ \begin{aligned}
+ \frac X{m^2}-\frac{x^2}{m}
+ &\equiv-3+\frac{18}{m}-\frac{27}{m^2}\pmod9,\\
+ \frac X{m^2}+\frac{x^2}{m}
+ &\equiv 3+\frac{36}{m}-\frac{27}{m^2}\pmod9.
+ \end{aligned}
+\]
+
+Thus on the high block the error rotation (8) lies approximately in
+\[
+ [-5.7,-3]\pmod9,
+\]
+and on the low block approximately in
+\[
+ [3,5.7]\pmod9.
+\]
+The displayed exact formulas put both blocks strictly outside \((-1,1)\pmod9\).
+
+There is not even a candidate square address on either side.
+
+This explains the square–cube avoidance of this digit much more directly than coverage estimates based on the square period.
+
+### Why \(354291\) and \(354297\) must survive on the low side
+
+Write
+\[
+ m=3^{12},\qquad x=\frac{2m}{3}+w,\qquad w=\pm3.
+\]
+Again \(g=9\). One has
+\[
+ \frac Xm\equiv\frac{w^3}{m}\pmod9
+\]
+and
+\[
+ \frac X{m^2}+\frac{x^2}{m}
+ \equiv\frac83w+\frac{27}{m}+\frac{w^3}{m^2}\pmod9.
+\]
+Consequently on the low block, for \(w=3\) the rotation traverses approximately
+\[
+ [5.3,8]\pmod9,
+\]
+and for \(w=-3\) the negative of that arc, up to the indicated corrections.
+
+At the endpoint nearest the forbidden interval, the strict inequality needs a little care. For \(w=3\) and \(k=-1\) the error is
+\[
+ 8+\frac{27}{m^2}\pmod9,
+\]
+which **does** give a candidate \(e=-1+27/m^2\). This is why retaining the carry in (5) matters. The candidate cannot pass the carry condition: the required \(F\) is at the very top of its range. Alternatively, one can omit the first low cube position for the rotation exclusion and check it separately against the square progression.
+
+Indeed, for this \(x\), at \(k=-1\),
+\[
+ e=-1+\frac{27}{m^2},
+\]
+so
+\[
+ F+\frac{s'}m+be
+ \le m-1+1-b+\frac{27b}{m^2}<0
+\]
+at the modulus in question.
+
+For \(k\le-2\) the rotation is strictly in the gap, and for \(w=-3\) the rotation is already strictly outside the candidate interval at the first position.
+
+These are structural reasons why the named long low ends evade this method.
+
+### What would refute the prediction
+
+An additional surviving digit would refute my numerical prediction, but **not** either lemma.
+
+For such a digit, the most informative diagnostic would be the three counts
+\[
+ \begin{aligned}
+ A&=\#\{(k,n):|W_\sigma(k)-gn|<1\},\\
+ B&=\#\{\text{those candidates with address in }I\},\\
+ C&=\#\{\text{those candidates passing the carry test}\}.
+ \end{aligned}
+\]
+They distinguish \(A=0\), \(A>0=B\), and \(B>0=C\), three rather different reasons for failure.
+
+A returned witness whose two directly evaluated digits are unequal would, of course, refute the address lemma or its implementation.
+
+---
+
+## 6. What the rotation says about an asymptotic proof
+
+There is a fairly strong structural consequence of this formulation. I will give it because it identifies the remaining difficulty more sharply than saying that the square and cube ought to be independent.
+
+Suppose there is a rational approximation written in the normalization
+\[
+ \boxed{qX=Pgm+\tau,\qquad (P,q)=1.}
+ \tag{17}
+\]
+Here \(q\) denotes the reduced denominator relative to \(gm\), not

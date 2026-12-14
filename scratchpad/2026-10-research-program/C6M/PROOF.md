@@ -1,5 +1,7 @@
 # Conjecture 6, constructive form, at the Mersenne-prime bases: a proof
 
+*Independently checked 2026-12-14 (`CHECK.md`: no error and no gap that touches the theorem; the counts at k = 13, 17, 19, 31 reproduced by separate code, the error budget recomputed: ratio 1.2692 at k = 57, 4.154 at k = 61). The checked text is kept unchanged as `PROOF-v1.md`; this file differs from it only by this note. The check's three slips are listed in `CHECK.md` (the wording of the constant in §8; X_o = 0 left implicit in Lemma 3.2; the Weil hypothesis is best stated as "each pole order prime to p"). Note added 2026-12-14 13:35 UTC.*
+
 Written 2026-12-14 (13:12–13:22 UTC). Lemma order from the outside answer `ADVISOR/2026-12-14-c6c.astra63-3.txt`;
 every formula re-derived here. Machine checks: `check.py` → `check.out`; kill tests `killtests.py` →
 `kill_13.out`, `kill_17_19.out`, `kill_contrast.out`; main terms `main_terms.py` → `main_terms.out`; the k = 31

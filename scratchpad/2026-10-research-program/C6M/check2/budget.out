@@ -1,0 +1,27 @@
+q-parametrisation = definitions for odd k in 13..199: True
+case A: Sigma|Omega| cubic from direct sums at q = 30..33: ['5589', '-5357', '306', '192']; equals direct sum at q = 24..89 and 151, 200: True
+  Lemma 7.2 windows/interval formulas/no clamping, q = 24..32, 60: failures 0; number of (window, i, j, parity) pieces: [13]
+  1125 p^3 (M(q) - 847p/1125 + 34) in x = q - 24: ['291298531868', '48189699960', '2489382450', '41134500', '0', '0']; all >= 0: True
+    q = 24: M(q) - 847p/1125 = -33.3092
+    q = 273: M(q) - 847p/1125 = -32.7033
+    q = 4369: M(q) - 847p/1125 = -32.6494
+    q = 17476: M(q) - 847p/1125 = -32.6467
+    q = 71582788: M(q) - 847p/1125 = -32.6458
+case B: Sigma|Omega| cubic from direct sums at q = 30..33: ['4649', '-10273/2', '657/2', '192']; equals direct sum at q = 24..89 and 151, 200: True
+  Lemma 7.2 windows/interval formulas/no clamping, q = 24..32, 60: failures 0; number of (window, i, j, parity) pieces: [13]
+  1125 p^3 (M(q) - 847p/1125 + 34) in x = q - 24: ['103002684923', '25411445880', '1563084675', '28468125', '0', '0']; all >= 0: True
+    q = 24: M(q) - 847p/1125 = -33.7617
+    q = 273: M(q) - 847p/1125 = -33.1239
+    q = 4369: M(q) - 847p/1125 = -33.0666
+    q = 17476: M(q) - 847p/1125 = -33.0637
+    q = 71582788: M(q) - 847p/1125 = -33.0628
+budget (lambda_bar, T(0.1), Err_P, Err_N, margin, margin/Err):
+  k = 55: 24.4185, 14883, 6.84631e+11, 1.46899e+14, 1.04083e+14, 0.705249
+  k = 56: 24.8598, 15698.5, 1.00338e+12, 2.19129e+14, 2.08166e+14, 0.945642
+  k = 57: 25.301, 16543.2, 1.46961e+12, 3.2657e+14, 4.16333e+14, 1.26915
+  k = 59: 26.1836, 18322.4, 3.14702e+12, 7.23387e+14, 1.66533e+15, 2.29216
+  k = 61: 27.0661, 20224.9, 6.72381e+12, 1.597e+15, 6.66132e+15, 4.15367
+  k = 89: 39.4217, 62105.3, 2.3316e+17, 8.03464e+19, 1.78814e+24, 22190.9
+  k = 107: 47.3646, 107472, 1.72184e+20, 7.11872e+22, 4.68749e+29, 6.56885e+06
+  k = 127: 56.19, 179117, 2.4798e+23, 1.21492e+26, 4.91519e+35, 4.03747e+09
+  margin > Err for all k = 57..1000: True; ratio strictly increasing: True; min ratio 1.269153

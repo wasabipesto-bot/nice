@@ -5,6 +5,53 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6M.1 Conjecture 6, constructive form, proved when 2ᵏ − 1 is prime (k ≥ 13): one explicit root with 4·D ≥ 3b; written proof citing the Weil bound, checked once; four exponents by exact computation (2026-12-14 12:51–13:36 UTC; ivory and eventeo; `C6M/`)
+
+- **Theorem** (wording of `C6M/CHECK.md`): let k ≥ 13 with p = 2ᵏ − 1 prime, b = 2ᵏ, L = ⌊(b + 3)/5⌋, E = L − 3, h = ⌈7p/30⌉ + 4, d = ⌊p/10⌋ − 4, M = E − 3h + 3d, and in 𝔽_p A = −(3/2)h² + (3/2)h − 1/8, B = −(3/2)d² − (3/2)d − 1/8, C = 6hd + 3hE + E(E − 1)/2 + (M + 1)²/4, J = (C + B − 2A − 2)/9, T = (B − A − 1)/3 − J, with J, T ∈ [0, p) their least residues; U = ⌊b^{1/5}⌋ if k ≡ 1 (mod 4), U = ⌊b^{2/5}⌋ if k ≡ 3 (mod 4); H = h + pJ + p²U, τ = d + pT, and n_k = H·b^E + (b^E − 1)/p + τ. Then
+  n_k < b^L and ℓ_b(n_k²) + ℓ_b(n_k³) = b (n_k ∈ I_b), n_k is computable from k in poly(b) bit operations, and
+  4·D(n_k) ≥ 3b, D = `distinctLetters b n` of the conjectures repository. (The root is the member dh = dd = 4 of the
+  64 of C6C.2.)
+- **Proof:** analytic for k ≥ 57 (the first exponent it must cover is 61); exact computation at k = 13, 17, 19 (big
+  integers: D = 6,152 / 98,670 / 394,647 against 3b/4 = 6,144 / 98,304 / 393,216) and k = 31 (proved digit formulas
+  and a 2³¹-bit bitmap, `bitmap31.c`: |S₀ ∪ C₀| = 1,616,808,717 against 1,610,612,736, 0.752885·b); these four are
+  all the k with 2ᵏ − 1 prime between 13 and 56 (known list). Cited, not proved: the Weil bound for additive characters of rational functions, in the form: for a smooth projective geometrically irreducible curve of genus g over 𝔽_p and a rational function f whose poles lie at m geometric points with orders d₁, …, d_m prime to p, |Σ e(f(P)/p)| ≤ (2g − 2 + m + Σdᵢ)·√p over the 𝔽_p-points that are not poles; used on a conic (g = 0, two poles of order ≤ 2), giving 4√p.
+- **Error budget:** margin (13/4500)p − 34.75 against 6λ(λ + 0.2)√p + 52√p·T(0.1): ratio 0.9456 at k = 56, 1.2692
+  at k = 57, 4.154 at k = 61.
+- **Origin and corrections:** the construction of the 2026-12-14 consultation (C6C.2), lemma order from its third
+  answer; the prover's corrections (`C6M/NOTES.md` item 1): square bottom digit 2d + E − r (not E + 2d − r − 1);
+  middle cube string u = p − 2, carry rule y + z ≥ p − 1; top and bottom strings u = 1, rule y + z ≥ p; with these the
+  formulas are exact inside clean windows w = 7 (square), 11 (cube), with no O(1) exceptions. Kill rules fixed
+  before the first run (`killtests.py`), all passed.
+- **Check** (`CHECK.md`, an independent agent, 13:20–13:36 UTC, code `check2/`): **no ERROR, no GAP that affects the
+  theorem.** Own counts at all four exponents (6,152; 98,670; 394,647; at k = 31 1,616,808,717 from a program using
+  only Lemma 2.1, no carry rules); digit formulas against true digits at k = 31 on both windows and on 140,000
+  positions, 0 mismatches; error budget recomputed (60-digit Decimal), identical; Weil form, hypotheses and pole count
+  checked (exhaustive at p = 23, 31, 47: max |S|/√p 3.70 ≤ 4). Two minor GAPs (range conditions verified by script,
+  re-derived by hand; Lemma 8.1's cubic interpolated, re-derived) and three cosmetic SLIPs. Not checked: the Weil
+  bound itself, Lucas–Lehmer for k ≤ 56 (known list used), the other 63 members, composite k.
+- **What it is not:** It is not the constructive form of conjecture 6, which asks for every b = 2ᵏ: it covers only the k with 2ᵏ − 1 prime (whether there are infinitely many is unknown), and the root fails for composite 2ᵏ − 1 (0.570·b at k = 15, 0.534·b at k = 21); so the constructive form stays open. Not in Lean. No human has read it.
+
+## BX.5 Conjecture 2: the method of the worst-case Subset Sum algorithm in O(2^0.49n) does not transfer to the search's join (2026-12-14 12:30–12:54 UTC; ivory and eventeo; `ADVISOR/2026-12-14-conj2alias.md`)
+
+- **What the method needs** (read from the 2026 preprint): the solutions are the fibre over a known target of a
+  homomorphism from a product domain, so each frequency of the modular checksum is a product over input coordinates
+  (computable without lists), large frequencies are a near-neighbour relation between two lists, aliases are
+  failures of an integer equation (R1–R5 in the log).
+- **Our join:** the only exact known-target identity is over the output (digit counts all odd ⇔ nice; 2^b
+  frequencies, no aliases); its per-frequency object has no product form over the digits of n (carries).
+- **Kill test** (exact ranks mod 2³¹ − 1, `k1_gen.py`, `k1_rank.c`): the per-frequency parity character is **full rank
+  across the split in 13 of 13 (base, split) pairs, bases 12–25** (b = 25, s = 3: 411 of 411, 90 % of the energy in
+  357), as flat as an i.i.d. matrix; one-digit tests have rank exactly b^(p+1−s)/gcd(e, b) until full; the Subset Sum
+  shape on the same index sets has rank P′ as it must.
+- **The outside answer's two statements as tested here** (one turn, $0.581): (1) a planted-cube-collision lemma
+  giving that every histogram checksum into an abelian group factors through the digit sum mod b − 1 or has separation
+  rank b^Ω(L): the identity verified on 200 of 200 cases and the Hankel rank formula on 14 of 14; asymptotic only,
+  vacuous at bases 60–200; (2) the rectangle-defect lattice has full rank b − 1 and index 1 (even b) or 2 (odd b):
+  verified at 6 bases, 12 graphs. Its loophole (a full-rank kernel can still be cheap per frequency) is correct.
+- **The loophole, priced:** even a free per-frequency oracle needs min(2^b, 16·N) evaluations: no gain at b = 64,
+  at most ×160 at b = 100; a gain would need an exact near-polylog evaluation of digital functions along cubes (open).
+- **Verdict:** dead for conjecture 2; no surviving lead.
+
 ## C6C.2 Conjecture 6, constructive form: an explicit root measured above 3/4 when 2ᵏ − 1 is prime (k = 13, 17, 19); no proof; composite 2ᵏ − 1 unchanged (2026-12-14 12:30–12:48 UTC; ivory and eventeo; `ADVISOR/2026-12-14-c6c.md`)
 
 - **Consultation:** an outside model, three turns, $1.998 (`ADVISOR/2026-12-14-c6c.md`, prompt, answers
@@ -20,7 +67,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   mismatches, and the three cube strings had 0 repeats before carries (4,818 / 78,546 / 314,475 values). The same
   formula at other k: 0.620 (k = 5), 0.671 (7), 0.655 (9), 0.649 (11), 0.568 (15).
 - **No proof:** "for every large k with 2ᵏ − 1 prime" is a lead (the conic equidistribution step is the delicate
-  one; the advisor's k₀ about 80 with loose constants), being written up for an independent check. Even proved, it
+  one; the advisor's k₀ about 80 with loose constants), being written up for an independent check (since proved for one member, the default root, every k ≥ 13: C6M.1). Even proved, it
   would not settle the conjecture (every k is required; whether infinitely many such k exist is not known).
 - **Composite 2ᵏ − 1:** the outside model's involution-staircase family (n = H·b^E + a·R_E + t, a² ≡ 1 mod 2ᵏ − 1,
   its code; `t5_involution.py`, 22 (k, d, a) × 64) fails: pre-carry injectivity 0.85–0.96 (random-map value 0.906),

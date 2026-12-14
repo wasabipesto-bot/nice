@@ -1,0 +1,11 @@
+k = 17: oracle vs full big-integer digits at every position of n^2, n^3: 131072 positions, 0 mismatches (2.1 s)
+(a) low window W = 4000: positions 0..3999 of n^2, n^3 exact; formula checks (clean positions only): {'sqbot': (3993, 0), 'c3': (3989, 0)}; oracle vs low window (every 7th position): 0 mismatches
+(b) top window G = 4000: certified top positions of n^2 from 858989457, of n^3 from 1288486186; lengths ell(n^2) = 858993459, ell(n^3) = 1288490189 (2L-1 = 858993459, 3L-1 = 1288490189); formula checks: {'sqtop': (3997, 0), 'c1': (3995, 0)}
+    oracle vs top window (every 5th certified position): 0 mismatches
+(c) oracle at both ends (4000 each) and 20000 random clean positions per string: 
+    sqtop: (28000, 0, 'first failure beyond clean range at r = 429496722 (E-1 = 429496726)')
+    sqbot: (28000, 0, 'first failure beyond clean range at r = 429496723 (E-1 = 429496726)')
+    c1: (28000, 0, 'first failure beyond clean range at r = 429496720 (E-1 = 429496726)')
+    c2: (28000, 0, 'first failure beyond clean range at r = 429496720 (E-1 = 429496726)')
+    c3: (28000, 0, 'first failure beyond clean range at r = 429496721 (E-1 = 429496726)')
+secs 4.9

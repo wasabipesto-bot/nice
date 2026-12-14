@@ -69,6 +69,8 @@ COPY = [
     ("ADVISOR/2026-12-12-conj5min-tests", "ADVISOR/2026-12-12-conj5min-tests"),   # hist_b7_L7.txt, hist_b8_L7.txt: over 5 MB, skipped
     ("PUSH24/V", "PUSH24/V"),   # without scratch-v-snapshot and BRIEF-LEG.md: EXCLUDE_PREFIXES
     ("PUSH24/XII5", "PUSH24/XII5"),   # __pycache__ skipped
+    ("C6M", "C6M"),   # __pycache__ and binaries skipped; every file under 0.1 MB
+    ("ADVISOR/2026-12-14-conj2alias-tests", "ADVISOR/2026-12-14-conj2alias-tests"),
     ("VIC2", "VIC2"),   # __pycache__ skipped; every file under 0.2 MB
     ("PUSH24/XII9", "PUSH24/XII9"),   # raw dumps excluded: EXCLUDE_PREFIXES
     ("PUSH24/XII8", "PUSH24/XII8"),   # raw per-base and per-pair outputs excluded: EXCLUDE_PREFIXES
@@ -100,6 +102,7 @@ COPY = [
     "2026-12-14-c6c.md", "2026-12-14-c6c.prompt.txt", "2026-12-14-c6c.reply-2.txt", "2026-12-14-c6c.reply-3.txt",
     "2026-12-14-c6c.astra63-1.txt", "2026-12-14-c6c.astra63-1.sent.txt", "2026-12-14-c6c.astra63-2.txt",
     "2026-12-14-c6c.astra63-3.txt",
+    "2026-12-14-conj2alias.md", "2026-12-14-conj2alias.prompt.txt", "2026-12-14-conj2alias.astra63-1.txt",
     "2026-12-12-c12-round3.md", "2026-12-12-c12-round3.prompt.txt", "2026-12-12-c12-round3.reply2.txt",
     "2026-12-12-c12-round3.astra63-1.txt", "2026-12-12-c12-round3.astra63-2.txt",
     ".reply-1201-1.txt", ".reply-1201-2.txt", ".reply-1201-c7.txt", ".reply-1202-c6.txt", ".reply-1203-c10.txt",
@@ -112,7 +115,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",

@@ -1,0 +1,46 @@
+=== k = 17: p = 131071, q = 4369, L = 26215, E = 26212, h = 30588, d = 13103, M = -26243, U = 10, J = 102924, T = 77665
+n < b^L: True; len(n^2), len(n^3) = 52429, 78643; sum = b: True; in I_b: True
+D exact = 98670; 3b/4 = 98304; 4D >= 3b: True; D/b = 0.752792
+formula mismatches on clean ranges (square r<=E-8, cube r<=E-12): {'sqtop': 0, 'sqbot': 0, 'c1': 0, 'c2': 0, 'c3': 0}
+first r beyond clean range where the square formula fails: {'sqtop': 26207, 'sqbot': 26208}
+|S0| (true digits, clean) = 52410 (2(E-7) = 52410); |S0 u C0| (true) = 98653; 4|S0uC0| >= 3b: True
+pre-carry repeats: 0 of 78603
+lambda_p = 7.58159; |S0'| = 52412
+  P-lemma 6.1 c1: #y in S0' = 10394, main 10477.12, dev -83.12, bound 42717.5, dev/bound 1.95e-03, dev/sqrt p -0.230
+  P-lemma 6.1 c2: #y in S0' = 10569, main 10477.12, dev +91.88, bound 42717.5, dev/bound 2.15e-03, dev/sqrt p +0.254
+  P-lemma 6.1 c3: #y in S0' = 10463, main 10477.12, dev -14.12, bound 42717.5, dev/bound 3.31e-04, dev/sqrt p -0.039
+  N(1,1) = 97, main |Omega|#Q/p^3 = 87.303, |Omega| = 1499842796059
+  N(1,2) = 266, main |Omega|#Q/p^3 = 276.881, |Omega| = 4756662405271
+  N(1,3) = 260, main |Omega|#Q/p^3 = 247.504, |Omega| = 4252061748039
+  N(2,1) = 0, main |Omega|#Q/p^3 = 0.000, |Omega| = 0
+  N(2,2) = 70, main |Omega|#Q/p^3 = 84.248, |Omega| = 1447353590397
+  N(2,3) = 78, main |Omega|#Q/p^3 = 66.308, |Omega| = 1139141370783
+  N(3,1) = 0, main |Omega|#Q/p^3 = 0.000, |Omega| = 0
+  N(3,2) = 99, main |Omega|#Q/p^3 = 95.677, |Omega| = 1643684575511
+  N(3,3) = 66, main |Omega|#Q/p^3 = 74.456, |Omega| = 1279136770590
+  sum N = 936; max |N - main| / sqrt p = 0.0394; (8/1125) p = 932.06
+  identity |C0 \ S0| = sum P - sum N: 46243 = 47179 - 936: True
+secs 1.4
+=== k = 19: p = 524287, q = 17476, L = 104858, E = 104855, h = 122338, d = 52424, M = -104887, U = 194, J = 423321, T = 351457
+n < b^L: True; len(n^2), len(n^3) = 209715, 314573; sum = b: True; in I_b: True
+D exact = 394647; 3b/4 = 393216; 4D >= 3b: True; D/b = 0.752729
+formula mismatches on clean ranges (square r<=E-8, cube r<=E-12): {'sqtop': 0, 'sqbot': 0, 'c1': 0, 'c2': 0, 'c3': 0}
+first r beyond clean range where the square formula fails: {'sqtop': 104850, 'sqbot': 104851}
+|S0| (true digits, clean) = 209696 (2(E-7) = 209696); |S0 u C0| (true) = 394627; 4|S0uC0| >= 3b: True
+pre-carry repeats: 0 of 314532
+lambda_p = 8.46413; |S0'| = 209698
+  P-lemma 6.1 c1: #y in S0' = 41885, main 41934.24, dev -49.24, bound 106199.1, dev/bound 4.64e-04, dev/sqrt p -0.068
+  P-lemma 6.1 c2: #y in S0' = 42068, main 41934.24, dev +133.76, bound 106199.1, dev/bound 1.26e-03, dev/sqrt p +0.185
+  P-lemma 6.1 c3: #y in S0' = 41906, main 41934.24, dev -28.24, bound 106199.1, dev/bound 2.66e-04, dev/sqrt p -0.039
+  N(1,1) = 372, main |Omega|#Q/p^3 = 349.420, |Omega| = 96047657509650
+  N(1,2) = 1142, main |Omega|#Q/p^3 = 1106.969, |Omega| = 304279635393756
+  N(1,3) = 959, main |Omega|#Q/p^3 = 990.188, |Omega| = 272180347454100
+  N(2,1) = 0, main |Omega|#Q/p^3 = 0.000, |Omega| = 0
+  N(2,2) = 332, main |Omega|#Q/p^3 = 336.689, |Omega| = 92548198424241
+  N(2,3) = 260, main |Omega|#Q/p^3 = 265.337, |Omega| = 72934822882285
+  N(3,1) = 0, main |Omega|#Q/p^3 = 0.000, |Omega| = 0
+  N(3,2) = 396, main |Omega|#Q/p^3 = 382.111, |Omega| = 105033193733699
+  N(3,3) = 283, main |Omega|#Q/p^3 = 297.764, |Omega| = 81848585641452
+  sum N = 3744; max |N - main| / sqrt p = 0.0484; (8/1125) p = 3728.26
+  identity |C0 \ S0| = sum P - sum N: 184931 = 188675 - 3744: True
+secs 6.8

@@ -1,0 +1,16 @@
+k=17 p=131071 E=26212 |S0|=52410 |S0'|=52412 cube positions=78603 pre-carry repeats=0
+carries per string: 20962 15718 15722
+P_i = #{y_i in S0'}: 10394 10569 10463
+N(1,j) = 97 266 260
+N(2,j) = 0 70 78
+N(3,j) = 0 99 66
+identity |C0\S0| = sum #{delta notin S0} - sum N: 46243 = 47179 - 936 : yes
+|S0 u C0| = 98653  3b/4 = 98304  ratio 0.752663  4|S0uC0| >= 3b: YES
+k=19 p=524287 E=104855 |S0|=209696 |S0'|=209698 cube positions=314532 pre-carry repeats=0
+carries per string: 83876 62903 62909
+P_i = #{y_i in S0'}: 41885 42068 41906
+N(1,j) = 372 1142 959
+N(2,j) = 0 332 260
+N(3,j) = 0 396 283
+identity |C0\S0| = sum #{delta notin S0} - sum N: 184931 = 188675 - 3744 : yes
+|S0 u C0| = 394627  3b/4 = 393216  ratio 0.752691  4|S0uC0| >= 3b: YES

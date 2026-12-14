@@ -1,0 +1,20 @@
+p = 31 (p mod 8 = 7): max |sum|/sqrt p over all (alpha,beta,gamma) != 0, (all, gamma=0) per (a, a'): {('1/2', '1/2'): (3.3002, 1.9158), ('1/2', '-1'): (3.1331, 1.9158), ('-1', '1/2'): (3.4973, 1.9158), ('-1', '-1'): (3.3002, 1.9158)}
+p = 47 (p mod 8 = 7): max |sum|/sqrt p over all (alpha,beta,gamma) != 0, (all, gamma=0) per (a, a'): {('1/2', '1/2'): (3.3433, 1.9322), ('1/2', '-1'): (3.7025, 1.9322), ('-1', '1/2'): (3.3275, 1.9322), ('-1', '-1'): (3.3433, 1.9322)}
+p = 61, |R| = 12, lambda_p = 2.6970: 25 random pieces, max (sum_xi!=0 |G^|) / T(iota) = 0.3364
+    ('full', '1', 'full', '-1', False) 0.336
+    ('full', '-1', 'full', '-1', False) 0.33
+    ('full', '-1', 'full', '1', False) 0.33
+    ('lo', '1', 'full', '1', False) 0.317
+    ('full', '-h', 'full', '1', True) 0.297
+    ('full', '-h', 'full', 'h', True) 0.277
+    ('full', '1', 'lo', '1', False) 0.263
+    ('full', '1', 'hi', '-1', False) 0.259
+p = 41, |R| = 8, lambda_p = 2.4441: 40 random pieces, max (sum_xi!=0 |G^|) / T(iota) = 0.3482
+    ('full', '-1', 'full', '-1', False) 0.348
+    ('full', '1', 'full', '1', False) 0.339
+    ('full', '1', 'full', '-1', False) 0.339
+    ('full', '-h', 'hi', '-h', True) 0.331
+    ('full', 'h', 'full', '1', True) 0.323
+    ('full', '-1', 'full', '1', True) 0.323
+    ('full', '-1', 'full', '-1', True) 0.315
+    ('full', 'h', 'full', 'h', True) 0.315
