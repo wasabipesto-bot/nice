@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 19:38 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 20:21 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -8,8 +8,8 @@ Updated 2026-12-14 19:38 UTC. To work on an item of section 2 or 3, first open a
 
 - **(a) Conjecture 6, constructive form.** A Lean formalisation of the theorem for large k (`C6A/`) is being
   designed.
-- **(b) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 10,819,336 (`PUSH24/XII12/`, `PUSH24/XII13/`); the
-  finite range below is being computed here.
+- **(b) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`); the bases
+  below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000 in progress.
 - **(c) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.

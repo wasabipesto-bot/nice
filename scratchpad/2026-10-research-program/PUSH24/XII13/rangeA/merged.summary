@@ -1,0 +1,24 @@
+# rangeA merged summary (bridgeB_agg.py over the concatenated S lines of all slices), 2026-12-14T20:14:52Z
+## t1all: the 158 classes of 3 !| x listed at M0 = 3,700,000 (both signs), cut 7/100
+M in [3700000, 10819336): primes 451955, S lines 451955 (order/cut errors 0), digits 146408090, primes with no digit 0, digit-ends undecided 0 (U lines 0), cube digits computed 12627912469, FNV-1a of the S lines c2fb71e537c91445, PROBE-END seen
+aggregator exit 0
+sha256 merged.t1all.out c1c261745aa8162d53ca064ab0264f84b5645a9ed2d07fd3875c87b2390c1422
+## t3s2: the six classes (2;+-1),(2;+-3),(2;+-5),(3;+-1),(3;+-2),(3;+-4) of 3 | x, M < 7,875,024, cut 7/100
+M in [3700000, 7875024): primes 268525, S lines 268525 (order/cut errors 0), digits 3221664, primes with no digit 0, digit-ends undecided 0 (U lines 0), cube digits computed 47330194, FNV-1a of the S lines 5e95bcfd29e1f5e0, PROBE-END seen
+aggregator exit 0
+sha256 merged.t3s2.out 67f5b6128f53c425b004e5fff106dbc7985e2db4d6558e3914e0c9e082163a38
+## own sieve (ver.c)
+SIEVE [3700000, 10819336): primes 451955, first 3700001, last 10819331
+SIEVE [3700000, 7875024): primes 268525, first 3700001, last 7875017
+## own digit lists and exact ends (ver.c), chunks of ver.in
+VER primes 520, t1 digits 169662, t3 digits 6246, list mismatches 0, digit-ends computed exactly 176056, ends >= E 0, largest end/m 0.00097 (b=13521154 x=10641973 end L)
+VER primes 520, t1 digits 168468, t3 digits 6276, list mismatches 0, digit-ends computed exactly 173396, ends >= E 0, largest end/m 0.00081 (b=14958754 x=9744427 end L)
+VER primes 520, t1 digits 168872, t3 digits 6264, list mismatches 0, digit-ends computed exactly 175148, ends >= E 0, largest end/m 0.00078 (b=20278030 x=7295012 end L)
+VER primes 520, t1 digits 168438, t3 digits 2820, list mismatches 0, digit-ends computed exactly 171492, ends >= E 0, largest end/m 0.00068 (b=24466864 x=1866388 end H)
+VER primes 520, t1 digits 168712, t3 digits 0, list mismatches 0, digit-ends computed exactly 168056, ends >= E 0, largest end/m 0.00066 (b=28525450 x=952889 end L)
+VER primes 420, t1 digits 136482, t3 digits 0, list mismatches 0, digit-ends computed exactly 137860, ends >= E 0, largest end/m 0.00060 (b=31240624 x=13016119 end L)
+## witness samples (probe3 w | probe_check3.py wit; t1all: 100 values of M at 15 points; t3s2: 100 values at 5 points)
+cut 7/100: bases (S lines) 112, digits 36958, digit-ends undecided 0 (U lines 0), cube digits computed 3118344, FNV-1a of the S lines 8d5fce4a3b3a2938, PROBE-END seen
+witnesses 73916, wrong 0, also checked by the recurrences of [C12]: 1207, largest position/C of a witness 1.0000
+cut 7/100: bases (S lines) 44, digits 498, digit-ends undecided 0 (U lines 0), cube digits computed 7392, FNV-1a of the S lines 8ed2fbd1e80677fa, PROBE-END seen
+witnesses 996, wrong 0, also checked by the recurrences of [C12]: 2, largest position/C of a witness 1.0000

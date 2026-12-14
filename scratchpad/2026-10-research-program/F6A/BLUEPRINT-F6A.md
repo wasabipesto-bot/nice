@@ -5,8 +5,8 @@ the note at the top of `C6A/PROOF.md` and the two referee reports `C6A/CHECK.md`
 formula used here was re-derived and several are replaced (§9). Checks behind this file: `F6A/blueprint_check.py`
 (outputs `F6A/blueprint_check.out`; cited as [c X name], X the section letter) and the scratch Lake package
 `eventeo:~/research/leanc/scratch-6a/` (library `F6A`; sources and logs copied to `F6A/scratch-6a-snapshot/`).
-**Every Lean statement of this file compiles there** (Lean 4 v4.36.0, Mathlib v4.36.0; full build `logs/b07.log`,
-exit 0; 101 statements, 79 with `sorry`, 22 proved) **and every one was tested on exact integers before it went in**
+**Every Lean statement of this file compiles there** (Lean 4 v4.36.0, Mathlib v4.36.0; full build `logs/b13.log`,
+exit 0; 104 statements, 75 with `sorry`, 29 proved) **and every one was tested on exact integers before it went in**
 (0 failures; the digit statements on every used position of the real n², n³ at k = 14, 15, 18, 19, 22, 23; the count
 statements by brute force at k = 18, 19, 22, 23, 25; the abstract lemmas on random instances with controls; the
 parameter facts for every k ≤ 420 resp. 36 ≤ k ≤ 620). Difficulty marks: ★ routine, ★★ needs care, ★★★ long or risky.
@@ -46,20 +46,24 @@ the same lemmas give 0.75062·b there once four closed arithmetic facts (`Side 3
 inequality) are evaluated on 35- to 70-bit integers (§13.2, choice 1). k = 27 is out of reach (as the brief says).
 
 **No kill criterion is met.** Nothing in the written proof was found false when stated formally (observations in
-§0.2, none a defect). The estimate is **seven proving legs** (§12), under the limit of twelve.
+§0.2, none a defect). The estimate is **six proving legs and a short seventh** (§12), under the limit of twelve.
 
-**Size:** about 5,000 lines in nine modules when finished (now 1,385, of which about 520 are proofs of
-compositions); 79 statements to prove in seven legs of 450–670 lines, two at a time, then the audit.
+**Size:** about 5,000 lines in nine modules when finished (now 1,615, of which about 760 are proofs of
+compositions); 75 statements to prove in six legs of 520–670 lines and one short one, two at a time, then the audit.
 
 ### 0.1 What is already proved in Lean (compositions; interfaces checked by the kernel)
 
 `conj6_constructive`, `conj6_family`, `theoremT`, `Gset_sub` (the digit values are letters of his word) from the five
 digit theorems and `pos_lt`; `count_main` from `Gset_card`, `card_IT1`, `card_rows`, `final_ineq`; `Gset_card` (the
-five families are injective and pairwise disjoint) from `injOn_*`, `ph_*`, `band_order`, `phase_sep`; `cube_raw`
-(the digit is the floor of the orbit value) from `cube_split`, `pre_unit`, `dig_of_approx`; `dig_T0`, `dig_T1`,
-`dig_S1` (three of the five digit formulas) from `cube_raw`/`sq_raw`, `cube_prefix0/1`, `sq_prefix`, `rel_of_side`,
-`dd_facts`, `pow_b_mod_cube/sq`, `cube_floor`/`sq_floor`. All compiled at the first or second attempt, which is the
-evidence that the interfaces fit. `dig_of_approx`, `pow_b_mod_sq`, `pow_b_mod_cube` are copied with proofs from F12.
+five families are injective and pairwise disjoint) from `injOn_*`, `ph_*`, `band_order`, `phase_sep`; `cube_raw`,
+`sq_raw` (the digit is the floor of the orbit value) from `cube_split`/`sq_split`, `pre_unit`, `dig_of_approx`;
+`pre_unit` (the prefixes are prime to p) from the prefix lemmas;
+**all five digit formulas** `dig_T0`, `dig_T1`, `dig_T2`, `dig_S0`, `dig_S1` from `cube_raw`/`sq_raw`,
+`cube_prefix0/1/2`, `sq_prefix`, `rel_of_side`, `dd_facts`, `pow_b_mod_cube/sq`, `cube_floor`/`sq_floor`. All compiled
+at the first or second attempt, which is the evidence that the interfaces fit. `dig_of_approx`, `pow_b_mod_sq`,
+`pow_b_mod_cube` are copied with proofs from F12. So the proof is reduced, in Lean, to: the prefix residues
+(`Prefix`), the parameter facts (`Params`), the two splits and `p_root` (`Expand`), the lengths (`Length`), the
+generic lemmas (`Arith`, `Inj`) and their instantiations in `Count`.
 
 ### 0.2 Observations on the written proof (beyond the referees' lists; no defect)
 
@@ -252,7 +256,7 @@ those with ν ≤ t, b^{(3s−ν)m − Y} = b^r B^{t−ν}; every other term abo
 Squares: the same with [A²], 2K·ΣA_ι b^{P₀+(s−ι)m}, K²b^{2P₀}, w = 8, coefficient sum ≤ p⁶b² < b⁸.
 [c E cube_split, sq_split: sampled positions at k = 14 … 23; c A split_sum, window.]
 
-### 4.3 The digit (`dig_of_approx`, `pre_unit`, `cube_raw`, `cube_floor`; `cube_raw` is proved)
+### 4.3 The digit (`dig_of_approx`, `pre_unit`, `cube_raw`, `sq_raw`, `cube_floor`; `pre_unit`, `cube_raw`, `sq_raw` are proved)
 
 `dig_of_approx` (F12): Q·N = Z·b^{y+1} + R with 0 ≤ R < b^y and Q ∤ bZ give dig(N, y) = ⌊b(Z mod Q)/Q⌋. Here
 Q = p^e, N = n^e; Q ∤ bZ because Z ≡ W_t ≡ 1 or −2 (mod p) and p is odd (`pre_unit`). So
@@ -261,7 +265,7 @@ Q = p^e, N = n^e; Q ∤ bZ because Z ≡ W_t ≡ 1 or −2 (mod p) and p is odd 
 ⌊bx/p³⌋ = Y + [p³ ≤ p²Y + (p + 1)l] = `cdig p y l`. Same for squares (`sq_floor`, `sdig`).
 [c A cube_floor, sq_floor: exhaustive for small p; without l < p² it fails.]
 
-### 4.4 The five formulas (`dig_T0` … `dig_S1`; `dig_T0`, `dig_T1`, `dig_S1` are proved)
+### 4.4 The five formulas (`dig_T0` … `dig_S1`; all five are proved from `cube_raw`/`sq_raw` and the prefixes)
 
 b^r ≡ 1 + rp + C(r, 2)p² (mod p³) (`pow_b_mod_cube`). With the prefixes of §5 (w := v₀ + v₂, st := m + 2D):
 
@@ -274,7 +278,7 @@ b^r ≡ 1 + rp + C(r, 2)p² (mod p³) (`pow_b_mod_cube`). With the prefixes of �
 | S1 | (s − i)m − 1 − r | −1 + p(y₁₀ + 1 − i·st) | p − 1 | y₁₀ − i·st − r, y₁₀ = 2z + (s − 1)st + m − 1 |
 
 Each line is one multiplication modulo p³ (the product minus l + p²y is p³ times an explicit integer; in the
-proved `dig_T0`, `dig_T1` the witness is written out) and the range of l: v₀ + m ≤ p, v₂ + m ≤ p, w + 2m ≤ p
+proved theorems the witness is written out) and the range of l: v₀ + m ≤ p, v₂ + m ≤ p, w + 2m ≤ p
 (`Side.vm`). [c E: every used position of the real n², n³: k = 14, 15, 18, 19 (ivory), 22 (810,840 raw + 810,840
 formula digits), 23 (2,660,750): 0 mismatches. Control: on the rows excluded by the window rule the formula
 fails in 58 % of the positions.]
@@ -324,9 +328,9 @@ at s: (1 + mp)(1 + p(2h + (s − 1)st)) − 2 + 2p(z − h) = −1 + p(2z + (s �
 + (V − m)² + (s − 1)m² = −3a − 3c + 6 − 9s + V² + m(V + sm), and 3·(Gm) with D3 gives m(V + sm) ≡ −9.
 
 In Lean each step is `Int.ModEq` unfolded to divisibility and closed by `linear_combination` with the witnesses of
-the relations (the pattern compiles in `dig_T0`, `dig_T1`). [c B: 600 random abstract instances of `Rel` (p ∈ [4, 60],
-some with 3 | p, s ≤ 6, coefficients of either sign): 0 failures in 8,937 coefficients (each table) and 7,137 cube
-prefixes; control: with Gm violated the prefixes of thirds 1, 2 fail in 197 of 197 instances. Real members k = 14, 15, 18, 19, 22: 0
+the relations (the pattern compiles in `dig_T0`, `dig_T1`). [c B: 600 random abstract instances of `Rel` (p ∈ [4, 60], 291 of them with 3 | p,
+s ≤ 6, coefficients of either sign): 0 failures in 8,934 coefficients (each table) and 7,134 cube
+prefixes; control: with Gm violated the prefixes of thirds 1, 2 fail in 109 of 109 instances. Real members k = 14, 15, 18, 19, 22: 0
 failures in 13,017 coefficients and 21,670 prefixes.]
 
 ## 6. The count (`Inj`, `Count`; replaces PROOF §5 and Theorem 7.1)
@@ -359,7 +363,7 @@ becomes "(small integer) = (integer)·p" with |small| < p, so both sides vanish.
   (`sdig_inj`).
 
 `injOn_S0 … injOn_T2` (k-level, under `Side k`, `Big k`) instantiate these with `e_facts`, `J_st`, `Big`.
-[c D: 700 random instances each, brute force over all pairs, 0 failures; controls: e₀ even 148/247 fail; p < sm
+[c D: 700 random instances each, brute force over all pairs, 0 failures; controls: e₀ even 148/245 fail; p < sm
 94/141 fail. c G: brute force on the real members k = 18, 19, 22, 23, 25 (up to 6,082,752 positions per family).]
 
 ### 6.3 Phases and bands (`ph_S0` … `ph_T1`, `phT1_pre`, `band_order`, `disj_of_ph`, `Gset_card`)
@@ -470,11 +474,11 @@ package; `.lake/packages` linked to `conj5f`'s; no `WeylTop`, nothing analytic. 
 | `Prefix` | `Rel`, `polyOf`, `pre`; coefficient tables; prefixes; `three_d` | 13 (13) | 129 | 800 |
 | `Params` | `HeadOK`, `Big`; structure facts; `rel_of_side`; size facts; `Lam_le`; `final_ineq` | 19 (17) | 140 | 1,150 |
 | `Inj` | six abstract injectivity lemmas | 6 (6) | 57 | 380 |
-| `Expand` | `AN`, `GG`, `Apoly`; `p_root`; splits; `cube_raw` (proved); five digit theorems (three proved) | 13 (9) | 322 | 900 |
+| `Expand` | `AN`, `GG`, `Apoly`; `p_root`; splits; `pre_unit`, `cube_raw`, `sq_raw`, five digit theorems (proved) | 16 (5) | 552 | 1,000 |
 | `Length` | `len_eq`, `mem_I` (copies); `root_bounds`, `root_lens`, `root_len`, `pos_lt` | 6 (6) | 44 | 300 |
 | `Count` | `injOn_*`, `ph_*`, `band_order`, `Gset_card` (proved), `card_IT1`, `card_rows`, `count_main` (proved) | 17 (14) | 205 | 750 |
 | `Main` | `Gset_sub`, `theoremT`, `conj6_constructive`, `conj6_family` (all proved) | 10 (0) | 129 | 129 |
-| | | 101 (79) | 1,385 | ≈ 5,050 |
+| | | 104 (75) | 1,615 | ≈ 5,150 |
 
 ### 8.2 Dependency graph and reuse
 
@@ -530,12 +534,12 @@ fields; the even case of the T-congruences and Gm: §3.2); `dd_facts` ★ (from 
 §6.3), `head_of_ge` ★★ (§1.2; `Nat.findGreatest_spec`, `Nat.findGreatest_is_greatest`), `Lam_le` ★★, `final_ineq` ★★
 (§6.5).
 
-**`Expand`** (legs X and D). Leg X: `AN_cast` ★, `p_root` ★★ (p | bᴱ − 1 by `Nat.geomSum_eq` or `pow_b_mod_sq`-style; split the sum of `AN` into the
+**`Expand`** (leg X). Leg X: `AN_cast` ★, `p_root` ★★ (p | bᴱ − 1 by `Nat.geomSum_eq` or `pow_b_mod_sq`-style; split the sum of `AN` into the
 three parts; the ±1 are the ends ι = 0, s), `GG_pow` ★★, `cube_split` ★★★ (§4.2: four applications
-of `split_sum`, the positions by `window`), `sq_split` ★★ (a copy). Leg D: `pre_unit` ★★ (from the prefixes modulo
-p), `sq_raw` ★ (copy of the proved `cube_raw`), `dig_T2`, `dig_S0` ★ (copies of the proved `dig_T0`, `dig_S1`).
+of `split_sum`, the positions by `window`), `sq_split` ★★ (a copy). `pre_unit`, `cube_raw`, `sq_raw` and the five digit
+theorems are proved.
 
-**`Length`** (leg D). `len_eq`, `mem_I` ★ (copy). `root_bounds` ★★, `root_lens` ★★ (three residues), `root_len` ★,
+**`Length`** (leg L, short). `len_eq`, `mem_I` ★ (copy). `root_bounds` ★★, `root_lens` ★★ (three residues), `root_len` ★,
 `pos_lt` ★ (§1.2).
 
 **`Count`** (leg C). `injOn_S0 … injOn_T2` ★★ (from `Inj`; `injOn_T0` uses `ph_T0`.1), `ph_S0 … ph_T1`, `phT1_pre` ★★
@@ -548,13 +552,13 @@ filtered rows), `card_rows` ★★ (complement of at most three intervals modulo
   statement; the compositions of §0.1 are proved.
 - **M1 (riskiest first):** leg P (`Prefix`) and leg S (`Params`, structure). First stand-alone deliverable: the
   reset in Lean (`cube_prefix0/1/2` for abstract integers).
-- **M2:** leg X (`Expand`, splits) and leg A (`Arith` + `Inj`). After M1 + M2 the five digit theorems are proved up
-  to copies: second deliverable, "the digits of n_k² and n_k³ on the used positions".
-- **M3:** leg Z (`Params`, size) and leg D (`pre_unit`, copies, `Length`).
+- **M2:** leg X (`Expand`, splits) and leg A (`Arith` + `Inj`). After M1 + M2 the five digit theorems are complete
+  (their proofs exist): second deliverable, "the digits of n_k² and n_k³ on the used positions".
+- **M3:** leg Z (`Params`, size) and leg L (`Length`).
 - **M4:** leg C (`Count`), then the audit (`#print axioms conj6_constructive` = `[propext, Classical.choice,
   Quot.sound]`; no `native_decide`; statement against his definitions).
 
-All seven legs work on the skeleton independently (each proves its own `sorry`s; no statement changes); two at a
+All legs work on the skeleton independently (each proves its own `sorry`s; no statement changes); two at a
 time gives four rounds.
 
 ## 12. Estimate in relay legs
@@ -566,10 +570,11 @@ time gives four rounds.
 | X | `Expand` splits | 5 | ≈ 600 | ★★★ |
 | A | `Arith` + `Inj` | 20 | ≈ 600 | ★★ |
 | Z | `Params` size | 6 | ≈ 520 | ★★ |
-| D | `Expand` rest + `Length` | 10 | ≈ 480 | ★★ |
+| L | `Length` | 6 | ≈ 260 | ★★ |
 | C | `Count` | 14 | ≈ 550 | ★★ |
 
-**Seven legs** of 480–670 lines (measured legs of this kind: 14–30 minutes; allow 45 for P, S, X), plus the audit.
+**Six legs** of 520–670 lines **and the short leg L** (measured legs of this kind: 14–30 minutes; allow 45 for P, S,
+X), plus the audit. L can be given to the agent of leg A or Z after its own work.
 
 ## 13. Risks and open choices
 
@@ -590,7 +595,7 @@ time gives four rounds.
    (§3.3, §6.3, §6.5) with margins ≥ p/60 against O(m²); the two size classes make m² ≤ 16b/m a linear fact after
    multiplying by m. `final_ineq` has the smallest relative margin (0.0207·b at k = 38; the class bound uses
    m³ ≤ 16b where the truth is 13.2b: margin of the chain 0.2 − 0.1766).
-5. **A statement false as restated** (the F5 kind). Mitigation as far as tests go: 101 statements, 0 failures, the
+5. **A statement false as restated** (the F5 kind). Mitigation as far as tests go: 104 statements, 0 failures, the
    compositions compile; abstract lemmas tested with hypotheses dropped (controls fail, so the tests see the
    hypotheses). Residual: statements that could only be tested through samples for k ≥ 36 (`ph_*` on 816,255
    sampled (i, r); the size facts on 36 ≤ k ≤ 620 only; nothing beyond 620 is tested, the proofs of §3.3 cover it).
@@ -629,11 +634,11 @@ its cost: a different project); a change of his definitions (only `Main` and `Le
   `Finset.card_le_mul_card_image`, `Nat.findGreatest_spec`, `Nat.findGreatest_is_greatest`, `Nat.getD_digits`,
   `Int.natCast_modEq_iff`, `Int.toNat_of_nonneg`, `Int.emod_lt_of_pos` (`F6A/Probe.lean`, `logs/probe.log`).
 
-## Appendix B. What compiles with proofs (build `logs/b07.log`; `Check.lean`)
+## Appendix B. What compiles with proofs (build `logs/b13.log`; `Check.lean`)
 
-`dig_of_approx`, `pow_b_mod_sq`, `pow_b_mod_cube` (F12); `two_le_pow`, `mem_rowsC_lt`; `cube_raw`, `dig_T0`,
-`dig_T1`, `dig_S1`; `disj_of_ph`, `Gset_card`, `count_main`; `digit_mem`, `mem_IS`, `mem_IT02`, `mem_IT1`,
-`Gset_sub`, `theoremT`, `conj6_constructive`, `family_root`, `theta_ok`, `conj6_family`. 22 of 101.
+`dig_of_approx`, `pow_b_mod_sq`, `pow_b_mod_cube` (F12); `two_le_pow`, `mem_rowsC_lt`; `nd3`, `nd3'`, `nd2`, `pre_unit`, `cube_raw`, `sq_raw`, `dig_T0`,
+`dig_T1`, `dig_T2`, `dig_S0`, `dig_S1`; `disj_of_ph`, `Gset_card`, `count_main`; `digit_mem`, `mem_IS`, `mem_IT02`, `mem_IT1`,
+`Gset_sub`, `theoremT`, `conj6_constructive`, `family_root`, `theta_ok`, `conj6_family`. 29 of 104.
 
 ## Appendix C. Every definition and statement (extracted from `F6A/scratch-6a-snapshot/F6A/*.lean` by `F6A/extract_statements.py`; proofs omitted)
 
@@ -1010,7 +1015,7 @@ theorem inj_S1 {p m s st J : ℕ} {y0 : ℤ} (hp : 1 ≤ p) (h3 : 3 * st = m + 2
     (h : y0 - i * st - r ≡ y0 - i' * st - r' [ZMOD p]) : i = i' ∧ r = r'   -- sorry
 ```
 
-### C.6 `F6A.Expand` (13 statements, 9 with `sorry`)
+### C.6 `F6A.Expand` (16 statements, 5 with `sorry`)
 
 ```lean
 def AN (k ι : ℕ) : ℕ :=
@@ -1036,9 +1041,12 @@ theorem sq_split {k : ℕ} (h : Side k) {t r : ℕ} (ht : t < 2 * ss k) (hr : r 
     ∃ Z R : ℕ, (pp k * root k) ^ 2 = Z * 2 ^ (k * ((2 * ss k - t) * mm k - r)) + R
       ∧ R * 2 ^ k < 2 ^ (k * ((2 * ss k - t) * mm k - r))
       ∧ (Z : ℤ) ≡ 2 ^ (k * r) * pre (Apoly k ^ 2) (2 ^ (k * mm k)) t [ZMOD (pp k : ℤ) ^ 2]   -- sorry
+theorem nd3 {p W u A B : ℤ} (hW : W ≡ u + p * A + p ^ 2 * B [ZMOD p ^ 3]) (hu : ¬ p ∣ u) : ¬ p ∣ W   -- PROVED
+theorem nd3' {p W u A B : ℤ} (hW : W ≡ u - p * A + p ^ 2 * B [ZMOD p ^ 3]) (hu : ¬ p ∣ u) : ¬ p ∣ W   -- PROVED
+theorem nd2 {p W u A : ℤ} (hW : W ≡ u + p * A [ZMOD p ^ 2]) (hu : ¬ p ∣ u) : ¬ p ∣ W   -- PROVED
 theorem pre_unit {k : ℕ} (h : Side k) {t : ℕ} :
     (t < 3 * ss k → ¬ (pp k : ℤ) ∣ pre (Apoly k ^ 3) (2 ^ (k * mm k)) t)
-      ∧ (t < 2 * ss k → ¬ (pp k : ℤ) ∣ pre (Apoly k ^ 2) (2 ^ (k * mm k)) t)   -- sorry
+      ∧ (t < 2 * ss k → ¬ (pp k : ℤ) ∣ pre (Apoly k ^ 2) (2 ^ (k * mm k)) t)   -- PROVED
 theorem cube_raw {k : ℕ} (h : Side k) {t r : ℕ} (ht : t < 3 * ss k) (hr : r ∈ rowsC k) :
     Niceness.dig (2 ^ k) (root k ^ 3) ((3 * ss k - t) * mm k - 1 - r)
       = 2 ^ k * ((2 ^ (k * r) * pre (Apoly k ^ 3) (2 ^ (k * mm k)) t) % (pp k : ℤ) ^ 3).toNat
@@ -1046,15 +1054,15 @@ theorem cube_raw {k : ℕ} (h : Side k) {t r : ℕ} (ht : t < 3 * ss k) (hr : r 
 theorem sq_raw {k : ℕ} (h : Side k) {t r : ℕ} (ht : t < 2 * ss k) (hr : r ∈ rowsS k) :
     Niceness.dig (2 ^ k) (root k ^ 2) ((2 * ss k - t) * mm k - 1 - r)
       = 2 ^ k * ((2 ^ (k * r) * pre (Apoly k ^ 2) (2 ^ (k * mm k)) t) % (pp k : ℤ) ^ 2).toNat
-          / pp k ^ 2   -- sorry
+          / pp k ^ 2   -- PROVED
 theorem dig_T0 {k : ℕ} (h : Side k) {i r : ℕ} (hi : i < ss k) (hr : r ∈ rowsC k) :
     Niceness.dig (2 ^ k) (root k ^ 3) (posC k 0 i r) = fT0 k (i, r)   -- PROVED
 theorem dig_T1 {k : ℕ} (h : Side k) {i r : ℕ} (hi : i < ss k) (hr : r ∈ rowsC k) :
     Niceness.dig (2 ^ k) (root k ^ 3) (posC k 1 i r) = fT1 k (i, r)   -- PROVED
 theorem dig_T2 {k : ℕ} (h : Side k) {i r : ℕ} (hi : i < ss k) (hr : r ∈ rowsC k) :
-    Niceness.dig (2 ^ k) (root k ^ 3) (posC k 2 i r) = fT2 k (i, r)   -- sorry
+    Niceness.dig (2 ^ k) (root k ^ 3) (posC k 2 i r) = fT2 k (i, r)   -- PROVED
 theorem dig_S0 {k : ℕ} (h : Side k) {i r : ℕ} (hi : i < ss k) (hr : r ∈ rowsS k) :
-    Niceness.dig (2 ^ k) (root k ^ 2) (posS k 0 i r) = fS0 k (i, r)   -- sorry
+    Niceness.dig (2 ^ k) (root k ^ 2) (posS k 0 i r) = fS0 k (i, r)   -- PROVED
 theorem dig_S1 {k : ℕ} (h : Side k) {i r : ℕ} (hi : i < ss k) (hr : r ∈ rowsS k) :
     Niceness.dig (2 ^ k) (root k ^ 2) (posS k 1 i r) = fS1 k (i, r)   -- PROVED
 ```
@@ -1148,7 +1156,7 @@ theorem conj6_family : ∃ θ : ℝ, 1 - Real.exp (-1) < θ ∧ ∃ B : ℕ, ∀
     b ∈ Niceness.powTwoFamily → ∃ n ∈ Niceness.I b, θ * b ≤ Niceness.distinctLetters b n   -- PROVED
 ```
 
-Total: 101 statements, 79 with `sorry`, 22 proved.
+Total: 104 statements, 75 with `sorry`, 29 proved.
 
 ## Appendix D. Mathlib names used above (each checked with `#check` in `F6A/Probe.lean`, `F6A/Probe2.lean`, or used in a compiled proof)
 

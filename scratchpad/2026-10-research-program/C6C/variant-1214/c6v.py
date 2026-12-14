@@ -176,22 +176,36 @@ class Family:
         self.B = b ** self.m
         self.M = b - 1
         self.S = sieve_residues(b) if sieve else None
+        self._c = {}
         self.rows = []      # (d, amin, amax, R)
         for d in dlist:
             amin = max(1, self.lo * d // self.B)
             amax = self.hi * d // self.B + 1
             self.rows.append((d, amin, amax, 30 * d * d))
 
+    def _cache(self, d, R):
+        c = self._c.get(d)
+        if c is None:
+            B = self.B
+            a1 = -((-(self.lo * d + R)) // B)       # a >= a1: lo*d - aB <= -R
+            a2 = (self.hi * d - R) // B             # a <= a2: hi*d - aB >= R
+            c = self._c[d] = (a1, a2, B % d, B % (d * self.M))
+        return c
+
     def rbounds(self, d, a, R):
+        a1, a2 = self._cache(d, R)[:2]
+        if a1 <= a <= a2:
+            return -R, R
         aB = a * self.B
         return max(-R, self.lo * d - aB), min(R, self.hi * d - aB)
 
     def progs(self, d, a):
         """(residue, modulus) classes of r that give members (and sieve members)."""
+        Bd, Bq = self._cache(d, 30 * d * d)[2:]
         if self.S is None:
-            return [((-a * self.B) % d, d)]
+            return [((-a * Bd) % d, d)]
         q = d * self.M
-        aB = a * self.B
+        aB = a * Bq % q
         return [((d * x - aB) % q, q) for x in self.S]
 
     def count(self):
@@ -333,6 +347,7 @@ def run(k, variant, limit, seed):
         for i, t in enumerate(fam.stream()):
             if i in pick:
                 take(*t)
+        assert i + 1 == C
     else:
         res["mode"] = "sampled (uniform draws with replacement)"
         for _ in range(limit):

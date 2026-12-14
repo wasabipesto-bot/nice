@@ -293,17 +293,26 @@ def abstract_rel_instance():
     from math import gcd
     while True:
         p = rng.randint(4, 60); s = rng.randint(2, 6); J = rng.choice([1, 2])
+        three = rng.random() < 0.4
+        if three: p = 3 * rng.randint(2, 20)
         D = rng.randint(-p, p); m = J * p - 3 * D
         if m < 1 or m > 200: continue
         h = rng.randint(-p, p); kap0 = rng.randint(-1, 2); v0 = 3 * h - kap0 * p
         Vs = [V for V in range(p) if (m * V + D * (2 * V - s * m) + 3) % p == 0]
         if not Vs: continue
+        if three:
+            Vs = [V for V in Vs if V % 3 == 0]
+            if not Vs: continue
         V = rng.choice(Vs) + p * rng.randint(-1, 1)
         v2 = v0 - V
         ks = [q for q in range(-4, 8) if (q * p - v2 - m) % 3 == 0]
         if not ks: continue
         kap2 = rng.choice(ks); z = (kap2 * p - v2 - m) // 3
         a = rng.randint(-p, 2 * p); c = rng.randint(-p, 2 * p); beta = rng.randint(-p, 2 * p)
+        if three:        # make the three numerators divisible by 3, as for even k
+            a += (kap0 - a) % 3
+            beta += (-2 - m * v0 - J - beta) % 3
+            c += (1 - s - kap2 - m * v2 - beta - c) % 3
         rhs0 = a - kap0 - 3 * h * h
         rhss = 1 - s - kap2 - m * v2 - beta - c + 3 * z * z
         rhsi = lambda i: -2 - m * v0 - beta - J - 6 * h * D - 3 * (i - 1) * D * D
