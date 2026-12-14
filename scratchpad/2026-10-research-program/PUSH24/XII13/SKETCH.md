@@ -78,3 +78,31 @@ definitional recurrences). Validation before use: `ends sievetest b b+1 1 25` an
   few words the two windows share a digit value (exact digits). Kill: Φ ≥ ½ at a prime above the stated threshold.
 - **KT-P (prober).** Every witness re-checked from the definitions with big integers; the exact ends (bridge.c) of
   every probed digit on ≥ 20 bases agree with the decision. Kill: one wrong witness.
+
+## 4. Results of the kill tests (added 2026-12-14 17:35–18:05 UTC, after the runs; nothing above was changed)
+
+**KT-0.** Validation passed (`validate.out`: ten bases b = 3M + 1 from 10,042 to 199,804, `sievetest` at cut m/25:
+0 errors in 771,030 digits; `ends` identical to the brute-force list). Run: 199 bases, m from 100,029 to
+15,900,009 (160 above 10⁶), two processes on eventeo, 17:12–17:33 UTC (`kt.0.out`, `kt.1.out`, `kt.summary`).
+
+- **No digit outside 𝒦₃ has an end ≥ ⌈0.07·m⌉ in any of the 199 bases.** By the rule, (G) stands; no redirection.
+- 182 digit-ends reach m/25, in two classes only: 𝒦₃ = (1; ±1) (127 digit-ends, largest 0.11116·m at b = 2,686,840)
+  and (1; ±2) (55 digit-ends, largest 0.05651·m at b = 953,872; 0.05581·m for m ≥ 10⁶). The law m/18 + O(√m).
+- **No digit with 3 ∤ x reaches m/25 in any base**, so (G′) is not contradicted either.
+- The largest non-class end is below 0.06·m, so by the fourth rule nothing had to be moved for the data's sake.
+  (1; ±2) is nevertheless treated through (S1) + (S3) and not through (S2): not because the data ask for it but
+  because exact counting reaches the bar 0.07 for it only from M ≈ 3.2·10⁹ (`thresholds.out` §2, line [alt]).
+
+**KT-A** (`check.out` F, G2, H2, H3). 3 | x: 20 primes from 20,011 to 1,747,001, 682 digit-ends of the eleven classes:
+the rectangle of the proof exists with its sizes every time, and all 943,601 solutions of the congruence are real
+collisions. 3 ∤ x, (1; ±τ): 12 primes from 20,011 to 1,750,009, 540 digit-ends: the same, 91,594 solutions, none
+false. No kill.
+**KT-B** (`check.out` I3, K1, K2). Lemma V's bounds hold on 602 measured sums (largest ratio 0.43 for 3 ∤ j, 0.996 for
+j = 3); the right side of (W₃) with measured values is at most 0.4460 at the first primes above the thresholds
+(16 digit-ends). No kill. (At j = 3 the measured |P||Q| is 0.7205: the bound is not lossy there, and this is what
+forces the separate treatment of |τ| ≤ 22.)
+**KT-D** (`check.out` M1, M2). 2,784 generic pairs of 𝒮 at 14 primes above 2·10⁶: least d_j(X₇) = 65,223 (the proof
+needs 360); exact Φ at most 0.79 (generic) and 0.92 (a + c = m) of the bounds; eight words at M = 2,000,003 share at
+least 46,054 digit values between the two windows. No kill.
+**KT-P** (`check.out` P; `exc_probe.summary`). 24 bases against `bridge.c`; 199,268 + 3,772 witnesses re-checked with
+big integers, none wrong. No kill.

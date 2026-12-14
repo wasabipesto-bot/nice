@@ -53,6 +53,7 @@ def main():
     print('2. Theorem A3 (3 | x).  (*): (ell/(6|t|) - 1/M)(1.5 a - 2/M)(ell/2 - 4/M)(1 - epsS) > (1 + 8/sqrt(M))/sqrt(M), a = the bar;')
     print('   M_I = q0^2 (N-1)^3 + 3 R^3 t^2 + 1 (Lemma 7); M_A = least M0 >= M_I with (*).')
     MA = {}
+    EXC = []          # relative excess of each inequality at its threshold (double precision evaluation)
     for (q0, t, a_, lab) in [(2, 1, al, 'S2'), (2, 3, al, 'S2'), (2, 5, al, 'S2'), (3, 1, al, 'S2'), (3, 2, al, 'S2'), (3, 4, al, 'S2'),
                              (1, 2, be, 'S1'), (1, 3, be, 'S1'), (1, 4, be, 'S1'), (1, 5, be, 'S1'), (1, 6, be, 'S1'),
                              (1, 3, al, 'alt'), (1, 4, al, 'alt'), (1, 5, al, 'alt'), (1, 6, al, 'alt'), (1, 2, al, 'alt'), (1, 1, be, 'alt')]:
@@ -65,6 +66,7 @@ def main():
         for Mz in (Mx, Mx + 1, 2 * Mx, 10 * Mx, 10 ** 9, 10 ** 12):
             if Mz >= Mx: assert L.thrA3_holds(q0, t, Mz, R, N, a_)[0]
         MA[(q0, t, lab)] = Mx
+        if lab != 'alt': EXC.append((ratio - 1, 'A3 (%d;%d) at %.2f' % (q0, t, a_)))
     MT3 = max(v for (q, t, lab), v in MA.items() if lab == 'S2')
     MS1 = max(v for (q, t, lab), v in MA.items() if lab == 'S1')
     print('   M_T3 := max over the classes [S2] = %d;  max over the classes [S1] = %d' % (MT3, MS1))
@@ -85,6 +87,10 @@ def main():
         print('   (1; +-%d): certificate from M = %d; exact counting from M = %d (lam = %.5f, lam3 = %.5f, epsS <= %.5f, ratio %.6f) -> M_th = %d by %s' % (
             tau, Mc, Me, h[3], h[4], h[2], h[1], min(Mc, Me), 'the certificate' if Mc <= Me else 'exact counting'))
         assert not L.thrA1_holds(tau, Me - 1, al, pA)[0]
+        if Me <= Mc: EXC.append((h[1] - 1, 'A1 tau = %d' % tau))
+        else:
+            r_ = L.certU3(Mc, al, L.R0_V, prof)
+            EXC.append((2 * (0.5 - (r_[0] + r_[1] * L.DbarU(tau, Mc, al) + r_[2])), 'B tau = %d' % tau))
         for Mz in (Me, 2 * Me, 10 ** 9, 10 ** 12): assert L.thrA1_holds(tau, Mz, al, pA)[0]
     Mth = max(min(Mc, Me) for tau, Mc, Me, h in rows)
     # |tau| >= 23: the certificate
@@ -96,6 +102,8 @@ def main():
     r = L.certU3(MB, al, L.R0_V, prof)
     assert r[0] + r[1] * v400 + r[2] < 0.5 and v400 < L.DbarU(worst, MB, al)
     print('   |tau| >= 23: largest certificate threshold over 23 <= |tau| <= 400: M_B = %d (at |tau| = %d); for |tau| > 400: D_T <= 1/((alpha - 6/m)|tau|)^2 <= %.6f, and the bound is < 1/2 at M_B as well' % (MB, worst, v400))
+    r_ = L.certU3(MB, al, L.R0_V, prof)
+    EXC.append((2 * (0.5 - (r_[0] + r_[1] * L.DbarU(worst, MB, al) + r_[2])), 'B at M_B'))
     M3T1 = max(Mth, MB)
     print('   M3(3 !| x) := max(max_{|tau| <= 22} M_th, M_B) = %d' % M3T1)
     print()
@@ -120,6 +128,10 @@ def main():
     print()
     M3 = max(MT3, MS1, MD, M3T1)
     print('5. M3 := max(M_T3, M_S1, M_D, M3(3 !| x)) = %d   (m >= %d, base >= %d)' % (M3, 3 * M3, 3 * M3 + 1))
+    EXC.sort()
+    print('   double precision: relative excess of each inequality at its threshold (the least integer at which the computed')
+    print('   inequality holds); smallest: %s' % '; '.join('%.2e [%s]' % e for e in EXC[:4]))
+    print('   each inequality gains about 1/(2M) = 1e-8 to 1e-7 per unit of M, so at threshold + 1000 every excess is above 1e-5')
     print()
     print('1. Class lists (Proposition A) at alpha = 7/100.')
     t3a, t1a = show_lists(3700000, al)

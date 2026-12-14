@@ -299,7 +299,7 @@ def part_E():
                     if (3 * Q + c0 + en) % (3 * M) != 3 * z + cb: bad += 1
                     zz = Q % M
                     if 2 <= zz <= M - 3 and -6 <= c0 + en <= 8 and 3 * zz + c0 + en != 3 * z + cb: bad += 1
-    report('E', bad == 0, 'Lemmas 1, 1\', 2 (3 | x) at M = 20,011, 100,003, 1,000,003, 7,875,031: cube and square digit forms against the recurrences of [C12] (first 40 positions) and [N], [X5.1] (random positions): %d comparisons; the carry rule (c) at %d positions; the identities of Lemma 2 at %d (digit, base point, n); failures %d' % (n1, nrule, n2, bad))
+    report('E', bad == 0, 'Lemmas 7, 7\', 8 (3 | x) at M = 20,011, 100,003, 1,000,003, 7,875,031: cube and square digit forms against the recurrences of [C12] (first 40 positions) and [N], [X5.1] (random positions): %d comparisons; the carry rule (c) at %d positions; the identities of Lemma 8 at %d (digit, base point, n); failures %d' % (n1, nrule, n2, bad))
 
 # ---------------------------------------------------------------------------------------------------- F, G
 def S2_fast(R):
@@ -368,7 +368,7 @@ def part_F():
             maxR = max(maxR, st['maxR']); max6 = max(max6, st['max6'])
         nb += 1
     ok = tot['norect'] == 0 and tot['unmatched'] == 0 and tot['false'] == 0 and tot['badR'] == 0 and tot['bad6'] == 0 and tot['ends'] > 400
-    report('F', ok, 'Lemmas 3, 4, Proposition 5, Lemma 6 (3 | x; KT-A): %d primes M from %d to %d, classes of S2 at the bar 7/100 and of S at 13/100: %d digit-ends; the rectangle of the proof exists with the sizes T1, T2, T3 and W <= 1 - ell in all but %d (cases 1/2/3: %d/%d/%d); Lemma 3 fails at %d sampled points; %d solutions of the congruence, %d not real collisions; |count - main| <= sqrt(M) T1 T2 T3 violated %d times (largest ratio %.4f); Lemma 6 violated %d times (largest ratio %.4f)' % (
+    report('F', ok, 'Lemmas 9, 10, Proposition 11, Lemma 12 (3 | x; KT-A): %d primes M from %d to %d, classes of S2 at the bar 7/100 and of S at 13/100: %d digit-ends; the rectangle of the proof exists with the sizes T1, T2, T3 and W <= 1 - ell in all but %d (cases 1/2/3: %d/%d/%d); Lemma 9 fails at %d sampled points; %d solutions of the congruence, %d not real collisions; |count - main| <= sqrt(M) T1 T2 T3 violated %d times (largest ratio %.4f); Lemma 12 violated %d times (largest ratio %.4f)' % (
         nb, Ms[0], Ms[-1], tot['ends'], tot['norect'], cases[0], cases[1], cases[2], tot['unmatched'], tot['sols'], tot['false'], tot['badR'], maxR, tot['bad6'], max6))
 
 def part_G():
@@ -395,7 +395,7 @@ def part_G():
                     for r in (1, 2, 7):
                         nu = L.cres(r * dg.sp, M)
                         if (q0 * q0 * nu ** 3 - 3 * r ** 3 * tt * tt) % M: bad += 1
-    report('G1', bad == 0, 'Lemma 7 (3 | x): q0^2 nu^3 = 3 r^3 t^2 (mod M), and at 12 primes >= M_I per class every digit has |nu_M(r)| >= N for r <= R, except x = 3, m - 3 in (1; +-3) (met %d times, nu_M(1) = 3): %d digits, failures %d' % (nexc, n, bad))
+    report('G1', bad == 0, 'Lemma 13 (3 | x): q0^2 nu^3 = 3 r^3 t^2 (mod M), and at 12 primes >= M_I per class every digit has |nu_M(r)| >= N for r <= R, except x = 3, m - 3 in (1; +-3) (met %d times, nu_M(1) = 3): %d digits, failures %d' % (nexc, n, bad))
     # Theorem A3 at primes >= M_A
     tot = dict(ends=0, norect=0, false=0, noineq=0, badR=0, bad6=0); minr = 9e9
     for cl, MA, PR, num, den in ((S2CL, MA_S2, PROF_S2, NUM, DEN), (S1CL, MA_S1, PROF_S1, L.BETA_NUM, L.BETA_DEN)):
@@ -408,7 +408,7 @@ def part_G():
                 for k in tot: tot[k] += st[k]
                 minr = min(minr, st['minratio']); got += 1
     ok = all(tot[k] == 0 for k in ('norect', 'false', 'noineq', 'badR', 'bad6')) and tot['ends'] >= 30
-    report('G2', ok, 'Theorem A3 on real digits: the first prime above M_A with digits (at most two digits) for each of the 11 classes (bars 7/100 and 13/100), %d digit-ends: (T1^2/M) S2 > (sqrt(M) + 8) T1 T2 T3 and a real collision in every one (smallest ratio %.4f); no rectangle %d, false solutions %d, Lemma R violated %d, Lemma 6 (profile of the theorem) violated %d' % (
+    report('G2', ok, 'Theorem A3 on real digits: the first prime above M_A with digits (at most two digits) for each of the 11 classes (bars 7/100 and 13/100), %d digit-ends: (T1^2/M) S2 > (sqrt(M) + 8) T1 T2 T3 and a real collision in every one (smallest ratio %.4f); no rectangle %d, false solutions %d, Lemma R violated %d, Lemma 12 (profile of the theorem) violated %d' % (
         tot['ends'], minr, tot['norect'], tot['false'], tot['badR'], tot['bad6']))
     # (*) at M_A and M_A - 1
     bad = 0
@@ -450,7 +450,7 @@ def part_H():
                 if iota <= lam - 2 and gam != 0: bad += 1
                 p = rng.randrange(2, E)
                 if dg.sq_form('low', p)[1] != L.sq_low(b, x, p) or dg.sq_form('high', p)[1] != L.sq_high(b, x, p): bad += 1
-    report('H1', bad == 0, 'Lemma 1_1 (3 !| x): X = P m + tau, the cube digit iota + gamma with the carry rule (gamma = 1 if iota >= Lambda + 1, 0 if iota <= Lambda - 2) and the square digit N + [N >= sigma*], against [N], [X5.1]: %d positions (positions with omega < 0: %d); failures %d' % (n, nneg, bad))
+    report('H1', bad == 0, 'Lemma 14 (3 !| x): X = P m + tau, the cube digit iota + gamma with the carry rule (gamma = 1 if iota >= Lambda + 1, 0 if iota <= Lambda - 2) and the square digit N + [N >= sigma*], against [N], [X5.1]: %d positions (positions with omega < 0: %d); failures %d' % (n, nneg, bad))
     # rectangles
     tot = dict(ends=0, norect=0, sols=0, false=0, coll=0, badR=0, bad6=0); maxR = 0.0; max6 = 0.0; cases = [0, 0, 0]
     Ms = [nextp(v) for v in (20000, 30000, 45000, 68000, 100000, 150000, 230000, 340000, 520000, 780000, 1170000, 1750000)]
@@ -480,7 +480,7 @@ def part_H():
                         max6 = max(max6, abs(S2 - ideal) / ideal / eps)
                         if abs(S2 - ideal) > eps * ideal: tot['bad6'] += 1
     ok = tot['norect'] == 0 and tot['false'] == 0 and tot['badR'] == 0 and tot['bad6'] == 0 and tot['ends'] > 300
-    report('H2', ok, 'Lemmas 3_1, 4_1, Proposition 5, Lemma 6 (3 !| x, classes (1; +-tau), |tau| <= 22; KT-A): %d primes M from %d to %d, %d digit-ends: the rectangle of the proof exists with its sizes in all but %d (cases %d/%d/%d); %d solutions of the congruence on the sublattices, %d not real collisions; Lemma R violated %d times (largest ratio %.4f); Lemma 6 violated %d times (largest ratio %.4f)' % (
+    report('H2', ok, 'Lemmas 15, 16, Lemma R, Lemma 12 (3 !| x, classes (1; +-tau), |tau| <= 22; KT-A): %d primes M from %d to %d, %d digit-ends: the rectangle of the proof exists with its sizes in all but %d (cases %d/%d/%d); %d solutions of the congruence on the sublattices, %d not real collisions; Lemma R violated %d times (largest ratio %.4f); Lemma 12 violated %d times (largest ratio %.4f)' % (
         len(Ms), Ms[0], Ms[-1], tot['ends'], tot['norect'], cases[0], cases[1], cases[2], tot['sols'], tot['false'], tot['badR'], maxR, tot['bad6'], max6))
     # Theorem A1 at primes >= the thresholds
     pA = L.profile_A1(); n = 0; bad = 0; minr = 9e9; nprofbad = 0
@@ -524,7 +524,7 @@ def part_I():
                 n += 2
                 if abs(abs(S) / (ell / 2) - L.c_hann(zeta, m, ell)) > 1e-6: bad += 1
                 if abs(abs(S2) / (3 * ell / 8) - L.c_hann2(zeta, m, ell)) > 1e-6: bad += 1
-    report('I1', bad == 0, 'Lemma 8(a): the closed forms of the Hann transforms against direct summation, %d cases; failures %d' % (n, bad))
+    report('I1', bad == 0, '[X10.8](a): the closed forms of the Hann transforms against direct summation, %d cases; failures %d' % (n, bad))
     # (b'), (c'), (d) at several m >= 1.6e7
     bad = 0; wc = 0.0; wc2 = 0.0; wt = 0.0; wt2 = 0.0
     for M in (5333347, 44184961, 400000009, 12000000097):
@@ -548,7 +548,7 @@ def part_I():
             ex = sum(2 * L.c_hann2(r, m, ell) for r in range(25, 3000))
             wt2 = max(wt2, ex / L.hann2_env_tail(24))
             if ex > L.hann2_env_tail(24): bad += 1
-    report('I2', bad == 0, 'Lemma 8(b\'), (c\'), (d) at M = 5,333,347 ... 1.2e10: c(r - j\') - h((r - j/3)/2) <= %.1e <= 3e-5 for |r| <= 28, c2(r) - h2(r/2) <= %.1e; exact tails (to 4000) at most %.3f of the envelope (c) and %.3f of (d); failures %d' % (wc, wc2, wt, wt2, bad))
+    report('I2', bad == 0, 'Lemma 17 (b\'), (c\'), (d) at M = 5,333,347 ... 1.2e10: c(r - j\') - h((r - j/3)/2) <= %.1e <= 3e-5 for |r| <= 28, c2(r) - h2(r/2) <= %.1e; exact tails (to 4000) at most %.3f of the envelope (c) and %.3f of (d); failures %d' % (wc, wc2, wt, wt2, bad))
     # Lemma 9 / 9' on real progressions
     R0 = L.R0_V; n = 0; bad = 0; worst = 0.0; worst3 = 0.0; nsmall = 0
     for M in (20011, 50021, 100003):
@@ -588,7 +588,7 @@ def part_I():
                     if j == 3: worst3 = max(worst3, abs(S) / bd)
                     else: worst = max(worst, abs(S) / bd)
                     if abs(S) > bd + 1e-6: bad += 1
-    report('I3', bad == 0, 'Lemma 9 and 9\' at M = 20,011, 50,021, 100,003 (m = 3M): 14 digits each (class digits, x = 1/2, 1/3, 2 mod M, random; %d with a relation |nu_M(r)| < 20), both windows: sum phi, sum phi^2 and the sums at jM, j = 1..5, against the bounds (%d comparisons); violations %d; largest |sum|/bound %.4f (3 !| j), %.4f (j = 3)' % (nsmall, n, bad, worst, worst3))
+    report('I3', bad == 0, '[X10.9] and Lemma 18 at M = 20,011, 50,021, 100,003 (m = 3M): 14 digits each (class digits, x = 1/2, 1/3, 2 mod M, random; %d with a relation |nu_M(r)| < 20), both windows: sum phi, sum phi^2 and the sums at jM, j = 1..5, against the bounds (%d comparisons); violations %d; largest |sum|/bound %.4f (3 !| j), %.4f (j = 3)' % (nsmall, n, bad, worst, worst3))
 
 # ---------------------------------------------------------------------------------------------------- J
 def part_J():
@@ -659,7 +659,7 @@ def part_J():
                     n += 1
                     worst_full = max(worst_full, full); worst_i = max(worst_i, res - rhs)
                     if full > 1e-9 or res > rhs + 1e-9 or abs(mass - b * na * na) > 1e-6 * b: bad += 1
-    report('J', bad == 0 and n > 100, 'Theorem 1w on real ends (m = 3M <= 303; ends >= 13; Hann weights and random weights with a random threshold): %d cases; the sum (1) <= 0 (largest %.2e), form (i) (largest left - right %.3f), mass identity, split identity; failures %d' % (n, worst_full, worst_i, bad))
+    report('J', bad == 0 and n > 100, '[X10.1w] (Theorem 1w, hence (W3)) on real ends (m = 3M <= 303; ends >= 13; Hann weights and random weights with a random threshold): %d cases; the sum (1) <= 0 (largest %.2e), form (i) (largest left - right %.3f), mass identity, split identity; failures %d' % (n, worst_full, worst_i, bad))
 
 # ---------------------------------------------------------------------------------------------------- K
 def measured_W(M, x, end, R0=None):
@@ -719,7 +719,7 @@ def part_K():
             if max(p[3], p[4]) > u[3] + 1e-12: bad += 1
             for tau in (1, 5, 10, 23, 44, 77, 401):
                 if L.DT(Bd.T, tau / Bd.m) > L.DbarU(tau, M0, AL) + 1e-12: bad += 1
-    report('K1', bad == 0, 'Theorem B: the bounds of Lemmas 8, 9 with exact transforms and exact T at 12 primes (5,333,347 ... 1.8e10) are below the uniform ones (largest ratio %.4f), and D_T(tau/m) <= Dbar(tau); failures %d' % (worst, bad))
+    report('K1', bad == 0, 'Theorem B: the bounds of [X10.9], Lemmas 17, 18 with exact transforms and exact T at 12 primes (5,333,347 ... 1.8e10) are below the uniform ones (largest ratio %.4f), and D_T(tau/m) <= Dbar(tau); failures %d' % (worst, bad))
     # measured right side of (W) at primes above M_B: digits without a relation, |tau| >= 23
     rng = random.Random(11); n = 0; bad = 0; wtot = 0.0; wpq = 0.0; wpq3 = 0.0; nrel = 0
     for M in (nextp(10819336), nextp(L.M3)):
@@ -749,9 +749,11 @@ def part_K():
 def part_L():
     """Lemma E: the digits 3, m - 3, m - 2 (and 1, 2, m - 1 from the cited lemmas)."""
     bad = 0; n = 0; nex = 0; worst = [0.0] * 4
-    M = 331
+    M = 997
     rng = random.Random(12)
     Ms = []
+    while M < 2500:
+        M = nextp(M); Ms.append(M)
     while M < 4 * 10 ** 6:
         M = nextp(M + M // 9); Ms.append(M)
     Ms += [nextp(rng.randrange(10 ** 7, 10 ** 11)) for _ in range(40)]
@@ -783,7 +785,7 @@ def part_L():
         m = b - 1
         if 9 * b ** 5 != m * m * (9 * b ** 3 + 18 * b ** 2 + 27 * b + 36) + (45 * b - 36) or not (0 <= 45 * b - 36 < m * m): bad += 1
         if 27 * b ** 4 != m ** 3 * (27 * b + 81) + (162 * b * b - 216 * b + 81) or not (0 <= 162 * b * b - 216 * b + 81 < m ** 3): bad += 1
-    report('L', bad == 0, 'Lemma E: at %d primes M (331 ... 4e6, and 40 random up to 1e11) the four exhibited collisions for x = m - 2 and x = m - 3 are equalities of exact digits inside the stated windows (largest end bound/stated bound: %.4f, %.4f, %.4f, %.4f); for M < 60,000 (%d primes) the exact ends of m - 2, m - 3, 3, 2, 1, m - 1 obey the lemma; the two identities for x = 3; failures %d' % (n, worst[0], worst[1], worst[2], worst[3], nex, bad))
+    report('L', bad == 0, 'Lemma E: at %d primes M (every prime in [1000, 2500], then 2500 ... 4e6, and 40 random up to 1e11) the four exhibited collisions for x = m - 2 and x = m - 3 are equalities of exact digits inside the stated windows (largest end bound/stated bound: %.4f, %.4f, %.4f, %.4f); for M < 60,000 (%d primes) the exact ends of m - 2, m - 3, 3, 2, 1, m - 1 obey the lemma; the two identities for x = 3; failures %d' % (n, worst[0], worst[1], worst[2], worst[3], nex, bad))
 
 # ---------------------------------------------------------------------------------------------------- M
 def word_window_digits(b, a, c, u, v, p, lo, hi):

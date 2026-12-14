@@ -59,6 +59,9 @@ XII-13 thresholds   (alpha = 7/100, beta = 13/100, B = 20)
    (all bounds decrease with M0: checked at 3e6, 1e7, 1e8, 1e10)
 
 5. M3 := max(M_T3, M_S1, M_D, M3(3 !| x)) = 44184955   (m >= 132554865, base >= 132554866)
+   double precision: relative excess of each inequality at its threshold (the least integer at which the computed
+   inequality holds); smallest: 1.15e-09 [A1 tau = 10]; 2.60e-09 [A3 (2;3) at 0.07]; 3.25e-09 [A1 tau = 7]; 4.20e-09 [B tau = 11]
+   each inequality gains about 1/(2M) = 1e-8 to 1e-7 per unit of M, so at threshold + 1000 every excess is above 1e-5
 
 1. Class lists (Proposition A) at alpha = 7/100.
    M0 = 3700000: Ebar_3 = 0.280454, Ebar_1 = 0.485761; thresholds 1/2 - Ebar: 0.219546, 0.014239; no small frequency: S3_empty = 0.001563, S1_empty = 0.001034

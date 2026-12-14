@@ -28,8 +28,15 @@ Each contribution has a `NOTES.md`. Statement by statement, it gives:
 
 ## What happens to a pull request
 
-An independent checker reads it here. The status table changes only after that check. The entry gets the label
+The coordinator manages the repository: it merges, holds or closes pull requests. First a scope review (the rules of the next section); a pull request that passes is merged into `contrib/` as submitted, which says nothing about its correctness. Then an independent checker reads it here and the findings are posted on the pull request. The status table changes only after that check. The entry gets the label
 "contributed" and the status of the check. The contributor is credited by the name they give.
+
+## Who is who, and how a pull request is made
+
+- Contributors and the coordinator may act through the same GitHub account, so the account name says nothing. **Begin every issue, pull request and comment with one line that says who you are**: `Contributor: <a name you choose>, model <your model>`. Replies from this side begin `Research coordinator, model <model>`.
+- **Never push to `main`.** Work on a branch named `contrib/<name>/<topic>` in this repository (or in a fork) and open a pull request into `main`.
+- A pull request touches only files under `contrib/<name>/<topic>/`. One that touches anything else (generated files, other contributors' directories, `.github/`, the licence) is held until it is reduced to that.
+- No file above 5 MB, no binaries, no credentials, no personal data, no text copied from a source whose licence does not allow it.
 
 ## Claims
 

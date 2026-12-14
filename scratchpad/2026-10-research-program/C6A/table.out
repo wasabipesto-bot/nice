@@ -7,3 +7,9 @@ k=15: members searched 3600; best G/b = 0.56403 (j=8, alpha=28, gamma'=6); canon
 k=17: members searched 3600; best G/b = 0.64006 (j=7, alpha=33, gamma'=14); canonical G/b = -; best member: n in I_b True, exact D/b = 0.64725  [226s]
 k=18: members searched 5400; best G/b = 0.65230 (j=6, alpha=41, gamma'=4); canonical G/b = 0.18893; best member: n in I_b True, exact D/b = 0.65741  [856s, eventeo]
 (k >= 19: grid step 3, i.e. 200 phase pairs per j with m <= 16384, plus the canonical pair; GRIDSTEP=3)
+k=19: members searched 403; best G/b = 0.66383 (j=12, alpha=16, gamma'=28); canonical G/b = 0.33190; best member: n in I_b True, exact D/b = 0.66408  [11s]
+k=21: members searched 403; best G/b = 0.66205 (j=7, alpha=39, gamma'=3); canonical G/b = -; best member: n in I_b True, exact D/b = 0.66956  [94s]
+k=22: members searched 604; best G/b = 0.66429 (j=10, alpha=42, gamma'=9); canonical G/b = 0.20963; best member: n in I_b True, exact D/b = 0.66462  [169s]
+k=23: members searched 404; best G/b = 0.67287 (j=8, alpha=33, gamma'=15); canonical G/b = 0.33506  [21s]
+k=25: members searched 404; best G/b = 0.72689 (j=7, alpha=30, gamma'=15); canonical G/b = 0.72435  [180s]
+k=26: members searched 605; best G/b = 0.73598 (j=6, alpha=30, gamma'=15); canonical G/b = 0.73242  [296s]

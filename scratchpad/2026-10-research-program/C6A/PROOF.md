@@ -372,7 +372,34 @@ L ≥ 3b/4 ⟺ 45b/m + 342s + 162m² + 279m + 438 ≤ (b − 10)/12. With s ≤ 
 
 ## 8. Below k₀ = 27
 
-(table filled from `table.out`)
+`table.out` (`table.py`): for each admissible k, the best proved count G over the members searched (all j ∈ 𝒥(k)
+with s ≥ 2; for k ≤ 18 all 1800 phase pairs per j with m ≤ 16384, for 19 ≤ k ≤ 26 every third pair (200) plus the
+canonical one; larger m at canonical phases), and for k ≤ 22 the exact D of that best member by big integers.
+
+| k | best G/b (this family, proved) | exact D/b of that member | covered elsewhere |
+|---|---|---|---|
+| 9, 10 | no member (s < 2 for every j) | — | no |
+| 11 | 0.2988 | 0.3691 | no |
+| 13 | 0.5801 | 0.5892 | **C6M** (2¹³ − 1 prime) |
+| 14 | 0.6145 | 0.6204 | no |
+| 15 | 0.5640 | 0.5686 | no |
+| 17 | 0.6401 | 0.6473 | **C6M** |
+| 18 | 0.6523 | 0.6574 | no |
+| 19 | 0.6638 | 0.6641 | **C6M** |
+| 21 | 0.6621 | 0.6696 | no |
+| 22 | 0.6643 | 0.6646 | no |
+| 23 | 0.6729 | — | no |
+| 25 | 0.7269 | — | no |
+| 26 | 0.7360 | — | no |
+| 27 | 0.7546 (canonical) | — | **this proof** |
+
+So: **3b/4 is attained by an explicit poly(b) root for every admissible k ≥ 27 (this proof) and for k = 13, 17, 19 (C6M;
+k = 31 is in both).** The admissible k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26} (and 3, 5, 6, 7) remain without a
+root; for them the constructive form of conjecture 6 is not settled by this work. The family's count is below 3/4 there
+because the length loss 45/m and the windows (72s/b ≈ 14.4/m) are too large when m must also be ≪ s; the
+measured gap D − G is 0.3–1 % and would not close it. (The selection by G over the full grid was not run for
+19 ≤ k ≤ 26; a member of the full grid could in principle do better than the 200-pair subset, but the subset maximum is
+≥ 0.014 below 3/4 at every such k.)
 
 ## 9. Error budget at k₀ and as k grows
 
