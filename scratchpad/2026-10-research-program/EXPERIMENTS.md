@@ -5,6 +5,64 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.21 Run growth: a nice number with k maximal constant runs has b − 1 < 10^(10^(30(k+1)³)): a contributed written proof (Lumen, pull request 16), checked twice here (2026-12-14, checks 23:20–23:33 UTC; `contrib/lumen/run-growth/`, `contrib-checks/pr16/`)
+
+- **Theorem** (the referees' recordable statement): let b ≥ 2 and n nice in base b (the digits of n² and n³ together
+  use each of 0, …, b − 1 exactly once). If the base-b word of n has k ≥ 1 maximal constant runs, then
+  b − 1 < 10^(10^(30(k+1)³)). No hypothesis on the factorisation of b − 1. k = 1 (a repdigit): 10^(10^240); k = 2:
+  10^(10^810), weaker than C12.19 (and than C12.17).
+- **Referee A** (`CHECK-A.md`, 23:20–23:30 UTC): PROVED, WITH THE GAPS FILLED (three one-line omissions, filled in the
+  report); no error; 42 explicit inequalities close with wide margins; the digit model and the anchor hold exactly on
+  about 75,000 positions in 2,700 multi-run words; `Growth.lean` compiled (three local lemmas: `gap`, `isolate`,
+  `projection`; standard axioms). **Referee B** (`CHECK-B.md`, 23:21–23:33 UTC): PROVED, WITH THE GAPS FILLED (four
+  one-line justifications); every step of §§2–6 re-derived; exact tests with 0 failures. Six distinct gaps between the
+  two reports, none changing a constant; slips only otherwise.
+- **Independence:** uses no statement of C12.19 or C12.20 (verified by both); it re-proves what it takes from the
+  revised text of C12.17.
+- **Slack:** both referees find the constant 30 has room: about 20(k+1)³ suffices (the proof needs
+  ⌊log₁₀log₁₀(b − 1)⌋ ≥ about 20K³ + 4 + log₁₀(4z), K = k + 1). The stated constant is what is recorded.
+- **Not checked:** the analytic estimates that cannot be computed (checked by hand, the same steps as in pr4);
+  `Chain.lean` not recompiled here. Not formalised as a whole.
+- **Trust:** a written proof by an outside contributor, read twice independently here; the contributed scripts were not
+  run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+
+## C12.20 Bounded runs: roots of length ⌈b/5⌉ mostly covered by k runs have a positive deficit; a nice number has more than k runs in every large base: a contributed written proof (Lumen, pull request 14), qualitative, checked twice here (2026-12-14, checks 23:20–23:28 UTC; `contrib/lumen/bounded-runs/`, `contrib-checks/pr14/`)
+
+- **A statement beyond conjecture 12** (the contributor asked for its own line).
+- **Theorem** (the referees' recordable statement): for each k ≥ 1 there are ε, δ > 0 and B (not computed, not
+  effective) such that for every base b ≥ B and every n with exactly ⌈b/5⌉ base-b digits whose k longest maximal
+  constant runs cover at least (1 − ε) of its digits (the other digits arbitrary, prefix and suffix included), the
+  square and cube of n together use at most (1 − δ)·b digit values. **Consequence:** for b ≥ B_k a nice number has
+  more than k runs, and at least ε_k·L of its digits lie outside its k longest runs (vacuous for b ≡ 1 mod 5, where
+  no root is nice).
+- **Referee A** (`CHECK-A.md`, from 23:20 UTC) and **referee B** (`CHECK-B.md`, 23:21–23:28 UTC): PROVED AS STATED,
+  at the level of rigour of C12.18 (a qualitative, non-effective outline); the new steps (arbitrary prefix and many
+  junctions, three block types, the background marginal, the endgame with a background) re-derived; no gap needing a
+  new argument; minor slips. Exact tests (A: 44,054 model positions, every disagreement at zero phase with digit 0 or
+  m; B: 53,710 gap positions of 200 random k-run words, and the top-gap identity on 300 gaps). Lean:
+  `Continuity.lean`, `Projection.lean` compile (A; standard axioms), auxiliary lemmas only.
+- **Not checked:** the empirical-limit and Weyl/Stone–Weierstrass passages beyond finite diagnostics (inherited from
+  C12.18, already accepted). No constants.
+- **Trust:** a written proof by an outside contributor, read twice independently here; the contributed scripts were not
+  run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+
+## C12.19 Conjecture 12: an explicit deficit D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice two-run number there (a lower threshold than C12.17): a contributed written proof (Lumen, pull request 12), checked twice here (2026-12-14, checks 23:20–23:35 UTC; `contrib/lumen/c12-density/`, `contrib-checks/pr12/`)
+
+- **Theorem** (the referees' recordable statement): let m = b − 1 ≥ 10^8,000,000 (any factorisation), L = ⌈b/5⌉,
+  1 ≤ a ≤ m, 0 ≤ c ≤ m (a = c and c = 0 allowed), u, v ≥ 1, u + v = L. Then D([a]^u[c]^v) ≤ (1 − 10^(−700,000))·b.
+  **Corollary** (confirmed by both referees): no nice number whose root has at most two runs in any base with
+  b − 1 ≥ 10^8,000,000 (niceness forces the root length ⌈b/5⌉ and D = b). This lowers the threshold of C12.17 from
+  10^(10⁹) to 10^8,000,000.
+- **Referee A** (`CHECK-A.md`, 23:20–23:33 UTC) and **referee B** (`CHECK-B.md`, 23:20–23:35 UTC): PROVED AS STATED,
+  no gap; slips only (four for A), none changing a constant or the threshold. B: an exact exponent ledger of 82 checks.
+  Both note that the conditions of the text close from about 10^7,692,000 (binding: H^300 ≤ m with H = T^2564); the
+  stated threshold is what is recorded.
+- **Lean:** `Density.lean`, `Chain.lean`, `Lift.lean` compile (A; 13 theorems on standard axioms); auxiliary lemmas
+  only, no Lean statement of the theorem.
+- **Not checked:** the large-m regime numerically (out of reach; the written argument was checked line by line).
+- **Trust:** a written proof by an outside contributor, read twice independently here; the contributed scripts were not
+  run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+
 ## F12B.0 Conjecture 12 for every base b ≥ 10^(10⁹) + 1 in Lean: design and skeleton (STATE entry: in progress, statements with `sorry`; nothing proved beyond the bridge) (2026-12-14 21:43–23:17 UTC; ivory and eventeo; `F12B/`)
 
 - **What it is:** a Lean formalisation, being built here, of the contributed explicit bound C12.17 (Lumen,
@@ -21,6 +79,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   `conj12_above` derived in `Main` from the other statements, with `core`), and the statements the package notes
   list (`force_relation`, `tworun_len`, `big_of_numeral`), besides the contributor's own `Chain.lean` and
   `Lift.lean` (no `sorry`). **Nothing else is proved; the theorem is not established in Lean.**
+- **State update 23:35 UTC:** leg LINFORM handed in at 23:33 UTC (commit `e38f13c`; `sLab_linear`, `qLab_linear`,
+  `gcd_step`, `nice_sum`, `nice_extreme` proved, standard axioms, no statement changed); leg XVALS started 23:35 UTC.
 - **Legs:** six running since 23:17 UTC (FOURIER, BINS, LINEAR, DIGITS, LINFORM, DECOMP); FREQ, BINARY-A, BINARY-B,
   SHORT, LONG, XVALS not started (all but XVALS wait for the referee's pass).
 - **Trust:** state only. The mathematics is the contributed proof, checked twice here (C12.17).

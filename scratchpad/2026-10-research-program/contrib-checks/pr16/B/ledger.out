@@ -1,0 +1,57 @@
+bin big-order a=4                             H>=1e10: ok   H>=1e964: ok
+bin tail a=4                                  H>=1e10: ok   H>=1e964: ok
+isolation a=4                                 H>=1e10: ok   H>=1e964: ok
+V^11 < q/2 a=4                                H>=1e10: ok   H>=1e964: ok
+e0 nonzero g<=H a=4                           H>=1e10: ok   H>=1e964: ok
+(9) exactness a=4                             H>=1e10: ok   H>=1e964: ok
+bin big-order a=5                             H>=1e10: ok   H>=1e964: ok
+bin tail a=5                                  H>=1e10: ok   H>=1e964: ok
+isolation a=5                                 H>=1e10: ok   H>=1e964: ok
+V^11 < q/2 a=5                                H>=1e10: ok   H>=1e964: ok
+e0 nonzero g<=H a=5                           H>=1e10: ok   H>=1e964: ok
+(9) exactness a=5                             H>=1e10: ok   H>=1e964: ok
+bin big-order a=142                           H>=1e10: ok   H>=1e964: ok
+bin tail a=142                                H>=1e10: ok   H>=1e964: ok
+isolation a=142                               H>=1e10: ok   H>=1e964: ok
+V^11 < q/2 a=142                              H>=1e10: ok   H>=1e964: ok
+e0 nonzero g<=H a=142                         H>=1e10: ok   H>=1e964: ok
+(9) exactness a=142                           H>=1e10: ok   H>=1e964: ok
+A: 2|p| <= H^22                               H>=1e10: ok   H>=1e964: ok
+A: e0 <= H^22                                 H>=1e10: ok   H>=1e964: ok
+(6) 1/(4H^3) >= H^-4                          H>=1e10: ok   H>=1e964: ok
+(10) forcing size                             H>=1e10: ok   H>=1e964: ok
+(10) 4H^2000 V^15 < q                         H>=1e10: ok   H>=1e964: ok
+(10) q > 2|p|                                 H>=1e10: ok   H>=1e964: ok
+(10) 2H^2000/g < H^-142                       H>=1e10: ok   H>=1e964: ok
+(11) 8 H^142 <= H^143                         H>=1e10: ok   H>=1e964: ok
+triple relation < b                           H>=1e10: ok   H>=1e964: ok
+uniqueness h0                                 H>=1e10: ok   H>=1e964: ok
+3S numerator                                  H>=1e10: ok   H>=1e964: ok
+(13) S error                                  H>=1e10: ok   H>=1e964: ok
+(13) 3S error                                 H>=1e10: ok   H>=1e964: ok
+E mass                                        H>=1e10: ok   H>=1e964: ok
+W(C)                                          H>=1e10: ok   H>=1e964: ok
+W(P)                                          H>=1e10: ok   H>=1e964: ok
+Q sup                                         H>=1e10: ok   H>=1e964: ok
+W(Q)                                          H>=1e10: ok   H>=1e964: ok
+c >= H^-2                                     H>=1e10: ok   H>=1e964: ok
+U-U^2                                         H>=1e10: ok   H>=1e964: ok
+D                                             H>=1e10: ok   H>=1e964: ok
+L(U-G(U))                                     H>=1e10: ok   H>=1e964: ok
+L(G(U)) >= H^-4/2                             H>=1e10: ok   H>=1e964: ok
+final                                         H>=1e10: ok   H>=1e964: ok
+Chain: 1 <= H^21 |z| (|z| >= H^-21)           H>=1e10: ok   H>=1e964: ok
+Chain: H^9 |p-g| <= 1 with |p-g| <= H^-49     H>=1e10: ok   H>=1e964: ok
+Chain: H^30 |e| <= 1 with |e| <= 6H^-40       H>=1e10: ok   H>=1e964: ok
+Chain: 1 <= H^6 |p| with |p| >= H^-4          H>=1e10: ok   H>=1e964: ok
+100 L0^2 <= H  (restated via L0 bound)        H>=1e10: ok   H>=1e964: ok
+checks: 47 failures at Hmin=10^964: 0
+
+# scale ledger
+k=1 K=2: entries=37 <= 5K^3=40; z_min=30K^3=240; log10 H_(5K^3+1) = 4(z+1)*10^164 <= 10^240: slack 10^74
+k=2 K=3: entries=100 <= 5K^3=135; z_min=30K^3=810; log10 H_(5K^3+1) = 4(z+1)*10^544 <= 10^810: slack 10^263
+k=3 K=4: entries=219 <= 5K^3=320; z_min=30K^3=1920; log10 H_(5K^3+1) = 4(z+1)*10^1284 <= 10^1920: slack 10^633
+K=2: smallest z with H_(5K^3+1) <= 10^(10^z): 167  (proof uses 240)
+K=3: smallest z with H_(5K^3+1) <= 10^(10^z): 548  (proof uses 810)
+K=4: smallest z with H_(5K^3+1) <= 10^(10^z): 1288  (proof uses 1920)
+scale ledger: all asserts passed for K = 2..40

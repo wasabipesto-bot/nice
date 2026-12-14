@@ -28,7 +28,7 @@ def holds(terms, d, beta, logHmin, strict=False):
             return False
         e = logHmin * (a - Fr(beta))
         assert e.denominator == 1, e
-        tot += Fr(c) * Fr(10) ** int(e)
+        tot += Fr(c) * Fr(10) ** max(int(e), -400)  # 10^e <= 10^max(e,-400): an upper bound
     return tot < d if strict else tot <= d
 
 R = []
@@ -116,17 +116,20 @@ print("checks:", len(R), "failures at Hmin=10^964:", bad)
 
 # ---------------------------------------------------------------- scale ledger in K
 print("\n# scale ledger")
+def le_pow(c, E, z):  # c * 10^E <= 10^z, c small positive int
+    return E <= z and c <= 10 ** (z - E) if z - E < 50 else E <= z
+
 for K in range(2, 41):
     k = K - 1
     entries = k + (K * K + 2) + 3 * (K ** 3 + 2)
     assert entries <= 5 * K ** 3, K
     z = 30 * K ** 3
     # log10 H_{5K^3+1} = 4(z+1) 10^{4(5K^3+1)} <= 10^z  (exact integers)
-    assert 4 * (z + 1) * 10 ** (4 * (5 * K ** 3 + 1)) <= 10 ** z, K
+    assert le_pow(4 * (z + 1), 4 * (5 * K ** 3 + 1), z) and 4 * (z + 1) < 10 ** 50, K
     # monotone in z: f(z) = z - log10(4(z+1)) increasing, so z >= 30K^3 suffices.
     assert 20 * K ** 3 + 4 <= Fr(3 * z, 4)
     # H >= H_0 = 10^{4(z+1)} >= 20 K^3 and >= K^3 + K^2 + 4 (block counts)
-    assert 20 * K ** 3 <= 10 ** (4 * (z + 1))
+    assert len(str(20 * K ** 3)) <= 4 * (z + 1)
     if K <= 4:
         print(f"k={k} K={K}: entries={entries} <= 5K^3={5*K**3}; z_min=30K^3={z}; "
               f"log10 H_(5K^3+1) = 4(z+1)*10^{4*(5*K**3+1)} <= 10^{z}: slack 10^"
@@ -136,7 +139,7 @@ assert all((4 * (z + 1)) ** 4 <= 10 ** z for z in range(240, 3000))
 # smallest z for which the proof's H-sequence fits, per K (to see how tight 30 is)
 for K in (2, 3, 4):
     z = 1
-    while not (4 * (z + 1) * 10 ** (4 * (5 * K ** 3 + 1)) <= 10 ** z):
+    while not le_pow(4 * (z + 1), 4 * (5 * K ** 3 + 1), z):
         z += 1
     print(f"K={K}: smallest z with H_(5K^3+1) <= 10^(10^z): {z}  (proof uses {30*K**3})")
 # L0 <= 5*10^{z+1} when log10 m < 10^{z+1}: log2 b <= 1 + log2(10) log10 m < 1 + 3.33 * 10^{z+1}

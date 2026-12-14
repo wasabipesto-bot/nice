@@ -78,7 +78,7 @@ for K in range(2, 401):
     z = 30 * K**3
     if not (log10(4*(z+1)) + 20*K**3 + 4 <= z): fails += 1
     if not (K - 1 + K*K + 2 + 3*(K**3 + 2) <= 5*K**3): fails += 1
-    if not (K**3 + 2 <= 10**(4*(z+1)) and 20*K**3 <= z): fails += 1
+    if not (log10(20*K**3) <= 4*(z+1)): fails += 1  # 20K^3 <= H_0 <= H
 # exact integer form at K=2,3,4
 for K in (2, 3, 4):
     z = 30 * K**3

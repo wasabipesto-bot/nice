@@ -1,0 +1,49 @@
+OK   bin big d_j a=4 margin(log10)=3372.6
+OK   bin tail a=4 margin(log10)=7710.7
+OK   bin uniq a=4 margin(log10)=9566735.7
+OK   e0 nonzero a=4 margin(log10)=9618790.8
+OK   (9) size a=4 margin(log10)=9598546.7
+OK   bin big d_j a=5 margin(log10)=4336.6
+OK   bin tail a=5 margin(log10)=9638.7
+OK   bin uniq a=5 margin(log10)=9548419.7
+OK   e0 nonzero a=5 margin(log10)=9613970.8
+OK   (9) size a=5 margin(log10)=9593726.7
+OK   bin big d_j a=142 margin(log10)=136404.6
+OK   bin tail a=142 margin(log10)=273774.7
+OK   bin uniq a=142 margin(log10)=7039127.7
+OK   e0 nonzero a=142 margin(log10)=8953630.8
+OK   (9) size a=142 margin(log10)=8933386.7
+OK   t <= H^22 margin(log10)=962.8
+OK   |tau| = e0 <= 2Vr <= 2H^21 <= H^22 margin(log10)=963.7
+OK   (10) isolate size margin(log10)=5658679.4
+OK   (10) 2H^2000/g < H^-142 margin(log10)=7575111.7
+OK   (10) |l| <= 2H^2000 (H^2000 b/2 + H^2000)/b margin(log10)=0.1
+OK   r_h <= g V^4 <= H^569 margin(log10)=0.0
+OK   |z| <= 8V <= H^143 margin(log10)=963.1
+OK   |z|^2|A^| <= H*4H^22 margin(log10)=0.0
+OK   triple relation 4H^(4*569+143) < b margin(log10)=7308083.4
+OK   h0 lift denominator gV^4 <= H^21 (a=5) margin(log10)=0.0
+OK   3S numerator 3H^1850 <= H^2000 margin(log10)=144599.5
+OK   H^-141 + H^-9998 < eta/2 margin(log10)=963.4
+OK   W(C) <= 1 + (H+H^2)H <= H^4 margin(log10)=963.5
+OK   W(P) <= 2 W(C) <= H^5 margin(log10)=963.7
+OK   (6) 1/(4H^3) >= H^-4 margin(log10)=963.4
+OK   Q^ <= 2 eta W(P) + eta W(C) + eta margin(log10)=963.4
+OK   W(Q) <= H^10 + H^5 <= H^11 margin(log10)=963.7
+OK   ||U||inf <= W(P)/c <= H^5 H^2 margin(log10)=0.0
+OK   ||U-U^2|| <= H^-61.5 H^4 <= H^-57 margin(log10)=482.0
+OK   ||D||^2 <= 4H^23 H^5 H^4 <= H^34 margin(log10)=1927.4
+OK   CS: 6 H^17 H^-57 = 6H^-40 (RHS) margin(log10)=0.0
+OK   |L(U-G(U))| <= (1+2H^7)H^-57 <= H^-49 margin(log10)=963.5
+OK   H^-4 - H^-49 >= H^-4/2 : H^-49 <= H^-4/2 margin(log10)=43379.7
+OK   final: 6H^-40 < (1/2)H^-25 margin(log10)=14458.9
+OK   E mass margin(log10)=963.7
+OK   anchor piece: 2H^(1-10000) + 10 H^-10000 <= 1/(4H)  (divided by m) margin(log10)=9638070.3
+OK   some run long: k m/H^10000 < b/5 margin(log10)=9639035.3
+comparisons 42 failures 0
+K=2 (k=1): z=30K^3=240; list size bound 5K^3=40; minimal z closing the budget = 167
+K=3 (k=2): z=30K^3=810; list size bound 5K^3=135; minimal z closing the budget = 548
+K=4 (k=3): z=30K^3=1920; list size bound 5K^3=320; minimal z closing the budget = 1288
+scale-budget failures K=2..400: 0
+L0 bound: 10 + 3.3220*10^(z+1) + 1 <= 5*10^(z+1): True
+lift/d_j identities tested 14999 failures 0

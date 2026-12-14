@@ -240,3 +240,7 @@
   smaller ν). The proof only needs "every site between k and its lower copy is in k's group" (`SwAux.between_lower`).
   Also: `coeff_add_pow_grade` (binomial theorem restricted to one grade of an additive weight) is a small general
   `MvPolynomial` lemma absent from Mathlib.
+- (LF, 2026-12-14, F12B) `qLab_linear` does not need `1 ≤ q` (q = 0 is the constant block), and `nice_extreme` does
+  not need `2 ≤ b`. The square and cube digit computations of blueprint §4.4 are one lemma (`lf_lab_div`:
+  (m+1)(r+MN)/(mM) = N + [mM ≤ (m+1)r + MN], r < M, N < m, with M = m or m²); the cube progression is the exact
+  identity qY(k₀+qi) = qY(k₀) + m²·i·D + m³·w·q·C(i,2) when q·X = m·w, so no summation over the class is needed.

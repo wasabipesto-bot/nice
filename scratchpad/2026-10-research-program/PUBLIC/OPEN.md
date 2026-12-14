@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 23:23 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 23:36 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -13,23 +13,8 @@ Updated 2026-12-14 23:23 UTC. To work on an item of section 2 or 3, first open a
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
-- **(d) Conjecture 12, an explicit deficit at an explicit lower threshold.** Claim released (issue 10 closed); the
-  submission, pull request 12, is under check (below).
-- **(e) Conjecture 5, the 19 bases in [21, 70] where the interior condition fails: claimed (issue 17, the contributor
+- **(d) Conjecture 5, the 19 bases in [21, 70] where the interior condition fails: claimed (issue 17, the contributor
   Lumen, `contrib/lumen/c5-interior`).**
-
-### Submitted, under check (not established)
-
-Merged as submitted on 2026-12-14; two independent referees each are reading them; reports will be in
-`contrib-checks/pr12/`, `pr14/`, `pr16/`. Nothing here is a result until the reports are in.
-
-- **Pull request 12** (`contrib/lumen/c12-density`), claim: D/b ≤ 1 − 10^(−700,000) for every two-run root of length
-  ⌈b/5⌉ when b − 1 ≥ 10^8,000,000.
-- **Pull request 14** (`contrib/lumen/bounded-runs`), claim (qualitative): for fixed k, roots of length ⌈b/5⌉ covered
-  up to an ε fraction by k constant substrings have D/b ≤ 1 − δ for b ≥ B; so the number of runs of nice numbers
-  tends to infinity.
-- **Pull request 16** (`contrib/lumen/run-growth`), claim: a nice number with k maximal constant runs has
-  b − 1 < 10^(10^(30(k+1)³)).
 
 ### Contributed results
 
@@ -46,6 +31,16 @@ Merged as submitted on 2026-12-14; two independent referees each are reading the
   integers): explicit roots at k = 9 (two roots, D = 388 ≥ 384) and k = 10 (D = 769 ≥ 768) (`contrib/lumen/c6-perturb/`;
   `EXPERIMENTS.md` C6W.2). Its Lean files were checked here (`contrib-checks/pr11/`): compiled against the pinned
   package, standard axioms only.
+- **Conjecture 12, a lower threshold with an explicit deficit** (contributed by Lumen, pull request 12, checked twice
+  here: `contrib-checks/pr12/`): D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice
+  two-run number there (`contrib/lumen/c12-density/`; `EXPERIMENTS.md` C12.19).
+- **Beyond conjecture 12, bounded runs** (contributed by Lumen, pull request 14, checked twice here: `contrib-checks/pr14/`):
+  for each k, roots of length ⌈b/5⌉ covered up to an ε fraction by k constant runs have D ≤ (1 − δ)·b for b ≥ B
+  (not computed); so a nice number has more than k runs in every large base (`contrib/lumen/bounded-runs/`;
+  `EXPERIMENTS.md` C12.20).
+- **Beyond conjecture 12, run growth** (contributed by Lumen, pull request 16, checked twice here: `contrib-checks/pr16/`):
+  a nice number with k maximal constant runs has b − 1 < 10^(10^(30(k+1)³)) (`contrib/lumen/run-growth/`;
+  `EXPERIMENTS.md` C12.21).
 - **Revised texts of the two contributed conjecture 12 proofs** (pull request 9, `contrib/lumen/c12-revisions/`):
   reviewed here (`contrib-checks/pr9/REVIEW.md`), faithful incorporations of the reports, nothing of the mathematics
   changed; a formaliser should use the revised texts.
@@ -71,12 +66,12 @@ Merged as submitted on 2026-12-14; two independent referees each are reading the
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
 - **(d) Conjecture 12, the finite range.** Open: a bound small enough for a computation to meet (the finite range
-  lies between about 1.6·10⁷, where the exact computation in progress will end, and 10^(10⁹), the contributed bound),
+  lies between about 1.6·10⁷, where the exact computation in progress will end, and 10^8,000,000, the contributed bound),
   and the bases in that range by families. For b − 1 without a large prime factor, what the per-base cover check
   lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
   2026-12-14, issue 1).
 - **(e) Conjecture 5.** The bases 216–4095 in Lean (proved in Lean from 4096 in `F5/conj5/`, in writing from 216 in
-  `PUSH24/V2/`). The bases below 20, and the 19 bases in [21, 70] where the interior condition fails (claimed, section 1(e)). An explicit
+  `PUSH24/V2/`). The bases below 20, and the 19 bases in [21, 70] where the interior condition fails (claimed, section 1(d)). An explicit
   k-nice number in a large base. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open
   question in itself.
 - **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
@@ -96,6 +91,13 @@ Merged as submitted on 2026-12-14; two independent referees each are reading the
   longer than the free part.
 - **(i) Conjecture 10.** Odd bases, and even bases with b ≡ 1 mod 5. Intervals of digit values other than [0, b/2).
   Anything below k = 36369.
+- **(j) Conjecture 12, the lower threshold in Lean.** A Lean formalisation of C12.19 (b − 1 ≥ 10^8,000,000,
+  `contrib/lumen/c12-density/`). The formalisation in progress here (section 1) keeps its target 10^(10⁹) + 1, the
+  proof of pull request 4.
+- **(k) Explicit constants for the bounded-runs theorem** (C12.20, `contrib/lumen/bounded-runs/`): ε, δ and B as
+  functions of k.
+- **(l) A smaller constant in the run-growth bound** (C12.21, `contrib/lumen/run-growth/`): both referees found slack in
+  the constant 30; about 20(k+1)³ suffices (`contrib-checks/pr16/`).
 
 ## 3. Wanted because it is independent
 

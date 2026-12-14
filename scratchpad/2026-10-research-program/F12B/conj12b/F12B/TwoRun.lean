@@ -18,19 +18,44 @@ theorem tworun_len {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hT : TwoRu
 
 theorem tworun_exp2 {b n u v a c : ℕ} (hT : TwoRun b n u v a c) :
     ((b : ℤ) - 1) ^ 2 * ((n ^ 2 : ℕ) : ℤ) = ∑ t, jz2 a c t * (b : ℤ) ^ je2 u v t := by
-  sorry
+  have h := hT.1
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, je2, jz2, Matrix.cons_val_zero,
+    Matrix.cons_val_succ]
+  push_cast
+  linear_combination (((b : ℤ) - 1) * n + ((a : ℤ) * (b : ℤ) ^ (u + v)
+    - ((a : ℤ) - c) * (b : ℤ) ^ v - c)) * h
 
 theorem tworun_exp3 {b n u v a c : ℕ} (hT : TwoRun b n u v a c) :
     ((b : ℤ) - 1) ^ 3 * ((n ^ 3 : ℕ) : ℤ) = ∑ t, jz3 a c t * (b : ℤ) ^ je3 u v t := by
-  sorry
+  have h := hT.1
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, je3, jz3, Matrix.cons_val_zero,
+    Matrix.cons_val_succ]
+  push_cast
+  linear_combination ((((b : ℤ) - 1) * n) ^ 2 + ((b : ℤ) - 1) * n * ((a : ℤ) * (b : ℤ) ^ (u + v)
+    - ((a : ℤ) - c) * (b : ℤ) ^ v - c) + ((a : ℤ) * (b : ℤ) ^ (u + v)
+    - ((a : ℤ) - c) * (b : ℤ) ^ v - c) ^ 2) * h
 
 theorem jz2_abs {b a c : ℕ} (ha : a < b) (hc : c < b) :
     ∑ t, |jz2 (a : ℤ) (c : ℤ) t| ≤ (2 * ((b : ℤ) - 1)) ^ 2 := by
-  sorry
+  have hd : (a : ℤ) + c + |(c : ℤ) - a| ≤ 2 * ((b : ℤ) - 1) := by
+    rcases abs_cases ((c : ℤ) - a) with ⟨h1, _⟩ | ⟨h1, _⟩ <;> omega
+  have h0 : (0 : ℤ) ≤ (a : ℤ) + c + |(c : ℤ) - a| := by positivity
+  have hsq := pow_le_pow_left₀ h0 hd 2
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, jz2, Matrix.cons_val_zero,
+    Matrix.cons_val_succ, abs_mul, abs_pow, abs_neg, Nat.abs_cast, abs_two]
+  nlinarith [hsq]
 
 theorem jz3_abs {b a c : ℕ} (ha : a < b) (hc : c < b) :
     ∑ t, |jz3 (a : ℤ) (c : ℤ) t| ≤ (2 * ((b : ℤ) - 1)) ^ 3 := by
-  sorry
+  have hd : (a : ℤ) + c + |(c : ℤ) - a| ≤ 2 * ((b : ℤ) - 1) := by
+    rcases abs_cases ((c : ℤ) - a) with ⟨h1, _⟩ | ⟨h1, _⟩ <;> omega
+  have h0 : (0 : ℤ) ≤ (a : ℤ) + c + |(c : ℤ) - a| := by positivity
+  have hcu := pow_le_pow_left₀ h0 hd 3
+  have h3 : |(3 : ℤ)| = 3 := abs_of_pos (by norm_num)
+  have h6 : |(6 : ℤ)| = 6 := abs_of_pos (by norm_num)
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, jz3, Matrix.cons_val_zero,
+    Matrix.cons_val_succ, abs_mul, abs_pow, abs_neg, Nat.abs_cast, h3, h6]
+  nlinarith [hcu]
 
 /-- **the square digit at a position 3 above the last junction** is the label `sLab`, or the
 phase vanishes (then `m ∣ X`, the label is `0` and the digit is `0` or `b - 1`) -/
@@ -39,7 +64,36 @@ theorem sq_dig {b n u v a c k : ℕ} (hb : 3 ≤ b) (ha : a < b) (hc : c < b)
     Niceness.dig b (n ^ 2) k = sLab b (X2 u v a c k) (U2 u v a c k) k ∨
       (Niceness.dig b (n ^ 2) k = b - 1 ∧ sLab b (X2 u v a c k) (U2 u v a c k) k = 0 ∧
         ((b - 1 : ℕ) : ℤ) ∣ X2 u v a c k) := by
-  sorry
+  have hcast : ((b - 1 : ℕ) : ℤ) = (b : ℤ) - 1 := by omega
+  obtain ⟨h1, h2⟩ := dig_of_junctions (N := n ^ 2) (p := 2) hb (Or.inl rfl) (je2 u v)
+    (jz2 a c) (tworun_exp2 hT) (jz2_abs ha hc) (fun t ht => by have := hfree t ht; omega)
+  have hmod := Zhi_mod_sq (b - 1) (je2 u v) (jz2 a c) k
+  rw [show b - 1 + 1 = b by omega] at hmod
+  by_cases hd : ((b : ℤ) - 1) ^ 2 ∣ Zhi b (je2 u v) (jz2 a c) k
+  · have hs : (((b - 1 : ℕ) : ℤ)) ^ 2 ∣ sY (b - 1) (X2 u v a c k) (U2 u v a c k) k := by
+      have e : sY (b - 1) (X2 u v a c k) (U2 u v a c k) k
+          = Zhi b (je2 u v) (jz2 a c) k
+            - (Zhi b (je2 u v) (jz2 a c) k
+              - sY (b - 1) (JX (je2 u v) (jz2 a c) k) (JU (je2 u v) (jz2 a c) k) k) := by
+        unfold X2 U2; ring
+      rw [e]
+      exact dvd_sub (hcast ▸ hd) hmod
+    have hl : sLab b (X2 u v a c k) (U2 u v a c k) k = 0 := bdig_zero hs
+    rcases h2 hd with h | h
+    · left; rw [h, hl]
+    · right
+      refine ⟨h, hl, ?_⟩
+      -- the zero phase forces `m ∣ X` (as in `sLab_zero_phase`)
+      have hs1 : ((b - 1 : ℕ) : ℤ) ∣ sY (b - 1) (X2 u v a c k) (U2 u v a c k) k :=
+        dvd_trans (dvd_pow_self _ two_ne_zero) hs
+      have e : X2 u v a c k = sY (b - 1) (X2 u v a c k) (U2 u v a c k) k
+          - ((b - 1 : ℕ) : ℤ) * (U2 u v a c k - ((k : ℤ) + 1) * X2 u v a c k) := by
+        unfold sY; ring
+      rw [e]
+      exact dvd_sub hs1 (dvd_mul_right _ _)
+  · left
+    rw [h1 hd]
+    exact bdig_congr hmod
 
 /-- **the cube digit at a position 4 above the last junction** is the label `qLab`, or the phase
 vanishes -/
@@ -50,16 +104,65 @@ theorem cube_dig {b n u v a c k : ℕ} (hb : 3 ≤ b) (ha : a < b) (hc : c < b)
       (Niceness.dig b (n ^ 3) k = b - 1 ∧
         qLab b (X3 u v a c k) (U3 u v a c k) (A3 u v a c k) (B3 u v a c k) k = 0 ∧
         ((b - 1 : ℕ) : ℤ) ∣ X3 u v a c k) := by
-  sorry
+  have hcast : ((b - 1 : ℕ) : ℤ) = (b : ℤ) - 1 := by omega
+  obtain ⟨h1, h2⟩ := dig_of_junctions (N := n ^ 3) (p := 3) hb (Or.inr rfl) (je3 u v)
+    (jz3 a c) (tworun_exp3 hT) (jz3_abs ha hc) (fun t ht => by have := hfree t ht; omega)
+  have hmod := Zhi_mod_cube (b - 1) (je3 u v) (jz3 a c) k
+  rw [show b - 1 + 1 = b by omega] at hmod
+  by_cases hd : ((b : ℤ) - 1) ^ 3 ∣ Zhi b (je3 u v) (jz3 a c) k
+  · have hs : (((b - 1 : ℕ) : ℤ)) ^ 3
+        ∣ qY (b - 1) (X3 u v a c k) (U3 u v a c k) (A3 u v a c k) (B3 u v a c k) k := by
+      have e : qY (b - 1) (X3 u v a c k) (U3 u v a c k) (A3 u v a c k) (B3 u v a c k) k
+          = Zhi b (je3 u v) (jz3 a c) k
+            - (Zhi b (je3 u v) (jz3 a c) k
+              - qY (b - 1) (JX (je3 u v) (jz3 a c) k) (JU (je3 u v) (jz3 a c) k)
+                (JA (je3 u v) (jz3 a c) k)
+                (-(JU (je3 u v) (jz3 a c) k - 2 * JX (je3 u v) (jz3 a c) k)) k) := by
+        unfold B3 X3 U3 A3; ring
+      rw [e]
+      exact dvd_sub (hcast ▸ hd) hmod
+    have hl : qLab b (X3 u v a c k) (U3 u v a c k) (A3 u v a c k) (B3 u v a c k) k = 0 :=
+      bdig_zero hs
+    rcases h2 hd with h | h
+    · left; rw [h, hl]
+    · right
+      refine ⟨h, hl, ?_⟩
+      -- the zero phase forces `m ∣ X` (as in `qLab_zero_phase`)
+      have hs1 : ((b - 1 : ℕ) : ℤ)
+          ∣ qY (b - 1) (X3 u v a c k) (U3 u v a c k) (A3 u v a c k) (B3 u v a c k) k :=
+        dvd_trans (dvd_pow_self _ (by norm_num)) hs
+      have e : X3 u v a c k
+          = qY (b - 1) (X3 u v a c k) (U3 u v a c k) (A3 u v a c k) (B3 u v a c k) k
+            - ((b - 1 : ℕ) : ℤ) * (U3 u v a c k - ((k : ℤ) + 1) * X3 u v a c k)
+            - ((b - 1 : ℕ) : ℤ) ^ 2 * (A3 u v a c k + B3 u v a c k * k
+              + X3 u v a c k * ((k.choose 2 : ℕ) : ℤ)) := by
+        unfold qY; ring
+      rw [e]
+      exact dvd_sub (dvd_sub hs1 (dvd_mul_right _ _))
+        (Dvd.dvd.mul_right (dvd_pow_self _ two_ne_zero) _)
+  · left
+    rw [h1 hd]
+    exact bdig_congr hmod
 
 /-- a vanishing phase forces `m ∣ X` (so blocks with `m ∤ X` have no zero phase) -/
 theorem sLab_zero_phase {b : ℕ} (X U : ℤ) (k : ℕ)
     (h : (((b - 1 : ℕ) : ℤ)) ^ 2 ∣ sY (b - 1) X U k) : ((b - 1 : ℕ) : ℤ) ∣ X := by
-  sorry
+  have h1 : ((b - 1 : ℕ) : ℤ) ∣ sY (b - 1) X U k := dvd_trans (dvd_pow_self _ two_ne_zero) h
+  have e : X = sY (b - 1) X U k - ((b - 1 : ℕ) : ℤ) * (U - ((k : ℤ) + 1) * X) := by
+    unfold sY; ring
+  rw [e]
+  exact dvd_sub h1 (dvd_mul_right _ _)
 
 theorem qLab_zero_phase {b : ℕ} (X U α β : ℤ) (k : ℕ)
     (h : (((b - 1 : ℕ) : ℤ)) ^ 3 ∣ qY (b - 1) X U α β k) : ((b - 1 : ℕ) : ℤ) ∣ X := by
-  sorry
+  have h1 : ((b - 1 : ℕ) : ℤ) ∣ qY (b - 1) X U α β k :=
+    dvd_trans (dvd_pow_self _ (by norm_num)) h
+  have e : X = qY (b - 1) X U α β k - ((b - 1 : ℕ) : ℤ) * (U - ((k : ℤ) + 1) * X)
+      - ((b - 1 : ℕ) : ℤ) ^ 2 * (α + β * k + X * ((k.choose 2 : ℕ) : ℤ)) := by
+    unfold qY; ring
+  rw [e]
+  exact dvd_sub (dvd_sub h1 (dvd_mul_right _ _))
+    (Dvd.dvd.mul_right (dvd_pow_self _ two_ne_zero) _)
 
 /-! ### The coefficient `X` on the intervals that the proof names (PROOF §5) -/
 

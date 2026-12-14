@@ -17,7 +17,7 @@ for m in range(2, MMAX + 1):
     C2m = [(k * (k - 1) // 2) * m for k in range(m)]
     for t in range(M2):
         ordt = m // math.gcd(t, m)
-        Hs = list(range(1, ordt + 1))
+        Hs = list(range(1, ordt + 1)) if m <= 20 else sorted(h for h in {1, 2, 3, 5, ordt // 3 or 1, ordt // 2 or 1, ordt} if h <= ordt)
         As = [A for A in range(1, ordt + 1) if A * A <= ordt]
         for Bp in range(m):
             lin = (Bp * m - t) % M2

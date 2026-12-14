@@ -1,0 +1,49 @@
+== Scale (§3) ==
+ok   T >= 1e36
+ok   400000 L^3 <= T
+ok   H^401 = T^(4630*401) <= T^(2e6)
+ok   dyadic: 32K <= 3e9 - 1 and 33K <= 2^32 - 1
+== Freq (§5.5): polynomial inequalities, exact, at boundary and random points ==
+ok   freq inequalities at 225 boundary points
+ok   step7 KGA^3 + 2*(2GA^5)*K <= 5KGA^5 (K=1,G=1,A=49)
+== Binary (§5.6-5.7), H >= 1536 Lam, Lam >= 1, H^401 <= m ==
+ok   binary inequalities at H = 1536 Lam (worst case, all monotone in H)
+== Short case (§6.3), H = T, G = 121, A = T ==
+ok   forcing: 48*64*Lam^3*121 <= T  [N2 N3 >= (b/10-6)^2 >= b^2/121 for b >= 660]
+ok   (b/10-6) >= b/11 iff b >= 660
+ok   hbig 4*121^2*T^7 <= T^8 <= m
+ok   q <= 4*121*T^5 <= T^6
+ok   2|tau| <= 2*121*T^3 <= T^6
+ok   gcd(-2a^3,m) <= 242 <= T
+ok   W: 3 + 64 Lam^2 (6 + 10*1) <= T
+ok   hH: 1536 Lam <= T
+ok   hRc: 12/T^2 + 148 T^35/m <= 1
+ok   hmean: 20(b/10 - 6) >= b for b >= 120; 18b+120 <= 19b for b >= 120
+ok   2v < u: 2m/T^37 < b/10
+== Long case (§6.4) ledger, exponents of T ==
+ok   long_gcd: (2T^37)^2 = 4T^74
+ok   long_gcd: g <= 2T^37 needs m >= 12 T^37
+ok   long_ends forcing: 2*11*48*64*Lam^3 * (b/m <= 2) <= T  [T^38 * (m/T^37) = T m]
+ok   long_ends hbig: 4 G2^2 A2^7 = 64 T^414 <= m
+ok   q_i <= 4*G2*A2^5 = 16 T^264 <= T^265
+ok   tau_i <= G2*A2^3 = 4 T^188 <= T^189
+ok   q = q1 q2 <= T^530
+ok   U = q2 tau1, V = q1 tau2 <= T^454
+ok   G3: 35 T^1362 <= T^1363
+ok   mixed_ne: 27U=8V, 27V=8U => (729-64)U = 0 (665)
+ok   forcing on blk3 v: 4 G3^2 A2^7 = 4 T^(2726+266) <= T^2993
+ok   r3 <= 4 T^1553 <= T^1554
+ok   K3 <= T^1477 = T^1477
+ok   B = 3 q r3 <= 3 T^2084 <= T^2085
+ok   C = qK3 + 2 r3 V <= T^2007 + 2T^2008 <= T^2010
+ok   D = B^2 V <= T^4624 = T^4624
+ok   Z = 3 r3 B V <= 3 T^4093 <= T^4094
+ok   entries {'Z U': 4548, 'q C^2': 4550, 'B V C': 4549, 'Z V': 4548} <= T^4550
+ok   form_relation: 64 T^4550 <= T^4551
+ok   long_case: QS end in QS: 121 T^4624 < m
+ok   W: 3 + 64 Lam^2 (6 + 10 T^4624) <= T^4630
+ok   relations: D <= T^4624 <= H^7, |E| <= T^4551 <= H^7; gcd <= T^4551 <= H
+ok   hRc: 2*60*H^35 = 120 T^162050 <= m
+ok   hHm: H^401 = T^1856630 <= T^2e6
+ok   hH: 1536 Lam <= T^4630
+TOTAL FAILURES: 0
