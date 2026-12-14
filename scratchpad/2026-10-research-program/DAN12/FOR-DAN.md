@@ -1177,14 +1177,38 @@ of 180 exceptional digits at 30 primes, largest 0.00053·m. Not checked: Computa
 Computation T at 1,777,778, Lemma 8(b)–(d) numerically, the cited inputs. Against the first check: no disagreement of
 substance.
 
-**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII10/`): (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked once, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
+**The end bound for the slow class of b − 1 = 3·prime (written proof with a computation that is part of it, checked
+once, 2026-12-14; `PUSH24/XII12/`; not in Lean; it closes no base).** In the wording of the check
+(`PUSH24/XII12/CHECK.md`): **Theorem E.** For every prime M ≥ 631, m = 3M, and every x ∈ 𝒦₃(m) = {3x′ : 0 < x′ < M,
+3x′³ ≡ ±1 (mod M)} (equivalently gcd(x², m) = 3 and x³ ≡ ±9 (mod 9M)), the ends satisfy J(x), K(x) ≤ ⌈13m/100⌉ − 1; it
+is false at M = 619 (x′ = 477: K = 244 against the bound 242). It is assembled from an analytic part for M ≥
+654,387,561 (digit lemma, windows, an exact torus criterion for a square–cube collision, a placement lemma, a hexagon
+count, a discrepancy bound using only the trivial bound for a Gauss sum; nothing cited), a collision witness for both
+ends of every class digit of every prime 101 ≤ M < 654,400,000 (34,010,340 primes, 68,017,748 digits, 136,035,453
+witnesses; used for 5,077 ≤ M < 654,387,561), and exact ends for 631 ≤ M < 5,077. **Corollary.** With Theorem 3 above
+and the reduction of `C12`, for every prime M ≥ 367,001 no nice two-run number in base 3M + 1 has both digits in
+𝒦₃(3M). An independent checker found no error and no gap: it re-derived every lemma, recomputed the threshold (the
+same 654,387,561), re-verified all 136,035,453 witnesses with its own code and its own sieve (prime counts matched
+block by block), enumerated the class digits independently on 25,879 primes, accounted for the 43 digit-ends without a
+witness (10 genuine violations at M ≤ 619, 33 window artefacts, all at M ≤ 5,059 and covered by exact ends) and
+computed exact ends from the definitions on 520 digits in [10⁷, 10⁸) and 26 above 5.1·10⁸ (largest 0.1109·m); its
+slips (stale sections, a docstring, a harmless +1) are noted at the top of `PROOF.md` (checked text `PROOF-v1.md`).
+Not checked by it: the C12 reduction, Theorem 3 itself (its tables are in double precision), the consultation's
+certificate route (not used), the judgement in §10. The route started from an outside consultation
+(`ADVISOR/2026-12-14-c12sharp.md`; measured there: 1,348 class digit-ends on 359 primes, longest 0.1084·m for m ≥ 10⁶,
+never above m/9 for m ≥ 10⁵; ends are ended by a square–cube coincidence at the exit from a free arc or earlier at a
+wall); two of its statements were found false by the prover and replaced (the high-end windows, and the low cube
+position 2), and its certificate step is not used. It closes no base 3M + 1: digits outside 𝒦₃, mixed pairs included,
+are untouched (in progress here); for b − 1 = 8·prime nothing is proved. No human has read it.
+
+**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII12/`): (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked once, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
 most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for m/g prime, exhaustively to b = 30,001,
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
 so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
 both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; still open there:
-words with a digit outside the classes (including mixed pairs), unbalanced splits for 3M and 8M, and every other
-cofactor; for 9M the conjecture is proved for every prime M ≥ 10⁶ (Theorems A–D and computations, checked twice) and holds for
+words with a digit outside the classes (including mixed pairs), unbalanced splits for 8M (for 3M the class end bound, Theorem E, leaves no class pair from M ≥ 367,001 on, checked
+once), and every other cofactor; for 9M the conjecture is proved for every prime M ≥ 10⁶ (Theorems A–D and computations, checked twice) and holds for
 M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 are not run; (3) composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
 complete proof for every base is not in sight with the present lemmas; for the bases with b − 1 prime it is within
 reach, by the computation in (1).
@@ -1429,5 +1453,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.14, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.15, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

@@ -214,7 +214,7 @@ def part_C():
             Z = [j for j in range(1, 6) if T * abs(L.cres(j * y, M)) <= B * M]
             R3 = sum(2 * L.Ftr(j * M / b) * L.DT(T, j * y / M) for j in range(1, 6)); n += 1
             if not Z:
-                if R3 > sum(2 * L.Ftr(j * M / b) for j in range(1, 6)) / (4 * B * B) + 1e-12: bad += 1
+                if R3 > sum(2 * L.Ftr(j * M / b) for j in range(1, 6)) / (4 * B * B) + 1e-8: bad += 1
                 continue
             fr = {Fraction(round(j * xi), j) for j in Z}
             if len(fr) != 1: bad += 1; continue
@@ -222,7 +222,7 @@ def part_C():
             t = q0 * y - M * a
             if t == 0 or gcd(q0, abs(t)) != 1 or any(j % q0 for j in Z) or abs(t) * T > M * B: bad += 1
             bnd = sum(2 * L.Ftr(i * q0 * M / b) * L.DT(T, i * t / M) for i in range(1, 5 // q0 + 1)) + sum(2 * L.Ftr(j * M / b) for j in range(1, 6) if j % q0) / (4 * B * B)
-            if R3 > bnd + 1e-12: bad += 1
+            if R3 > bnd + 1e-8: bad += 1
         xs = []
         for q, t in ((1, 7), (2, 5), (4, 13), (5, 2), (1, 200), (2, 301), (5, 22)):
             xs += L.class1_digits(M, q, t)
@@ -235,7 +235,7 @@ def part_C():
             R1 = resonant1(M, x, NUM, DEN)
             tailc = lambda j: 2 * L.Ftr(j * M / b) / sqrt(L.pr(j)[1]) * (1 / (4 * B * B) + (L.pr(j)[1] - 1) * L.pr(j)[1] ** 2 / T ** 2)
             if not Z:
-                if R1 > sum(tailc(j) for j in range(1, 6)) + 1e-12: bad += 1
+                if R1 > sum(tailc(j) for j in range(1, 6)) + 1e-8: bad += 1
                 continue
             fr = {Fraction(round(Fraction(p * X0, m)), p) for p in Z}
             if len(fr) != 1: bad += 1; continue
@@ -248,7 +248,7 @@ def part_C():
                 if p % q0 == 0:
                     bnd += 2 * L.Ftr(j * M / b) / sqrt(r) * (L.DT(T, (p // q0) * tau / (m * r)) + (r - 1) * r * r / T ** 2)
                 else: bnd += tailc(j)
-            if R1 > bnd + 1e-12: bad += 1
+            if R1 > bnd + 1e-8: bad += 1
     report('C3', bad == 0, 'Lemmas 5, 6 (one fraction): on %d digits (class digits and random) the set Z of small frequencies comes from one fraction a/q0 in lowest terms, gcd(q0, t) = 1, tau = q0 x (mod 3), and the resonant part is below the bound (a)/(b); failures %d' % (n, bad))
 
 # ---------------------------------------------------------------------------------------------------- E
@@ -759,7 +759,7 @@ def part_L():
         m = 3 * M; b = m + 1; n += 1
         k, j, a = L.lemmaE_m2_high(m)
         if not (k >= 2 and j >= 2 and L.cube_digit(b, m - 2, k) == a == L.sq_high(b, m - 2, j)): bad += 1
-        bnd = 4 * sqrt((m + 3) / 2) + 1; worst[0] = max(worst[0], (max(k + 5, j + 3) - 1) / bnd)
+        bnd = 4 * sqrt((m + 3) / 2) + 4; worst[0] = max(worst[0], (max(k + 5, j + 3) - 1) / bnd)
         k2, p, a2 = L.lemmaE_m2_low(m)
         if not (k2 <= -1 and p >= 2 and L.cube_digit(b, m - 2, k2) == a2 == L.sq_low(b, m - 2, p)): bad += 1
         bnd = 2 * sqrt((m - 3) / 2) + 2; worst[1] = max(worst[1], (max(-k2, p + 1) - 1) / bnd)

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 17:47 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 17:52 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -9,7 +9,7 @@ Updated 2026-12-14 17:47 UTC. To work on an item of section 2 or 3, first open a
 - **(a) Conjecture 6, constructive form, every large k with 4 ∤ k.** A construction for every admissible k is being
   written up; an independent check follows, then possibly Lean. Proved so far: only the k with 2ᵏ − 1 prime, k ≥ 13
   (`C6M/`).
-- **(b) Conjecture 12, b − 1 = 3·prime.** The end bound for the slow class is written and under independent check;
+- **(b) Conjecture 12, b − 1 = 3·prime.** The end bound for the slow class is proved and checked (`PUSH24/XII12/`);
   the digits outside the class are in progress. Records: [`FINDINGS.md`](FINDINGS.md), conjecture 12 section.
 - **(c) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
@@ -19,8 +19,8 @@ Updated 2026-12-14 17:47 UTC. To work on an item of section 2 or 3, first open a
 ## 2. Open and unclaimed, nearest first (a judgement)
 
 - **(a) Conjecture 12, b − 1 = 8·prime.** First the end bound for the slow class with τ = ±24 (longest end measured at
-  m/12). An end-bound method for 3·prime is under check and will appear as `PUSH24/XII12`; it should carry over with
-  a parity reduction. Estimates and pointers: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9. Then the digits
+  m/12). The end-bound method for 3·prime (`PUSH24/XII12/`; its §10 has the author's judgement on 8·prime) should
+  carry over with a parity reduction. Estimates and pointers: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9. Then the digits
   outside the classes, as in `PUSH24/XII9/` and `PUSH24/XII10/`.
 - **(b) Conjecture 6, constructive form, small admissible k.** A table of witnesses (a root with at least 3b/4
   distinct digit values) found by search settles each such k. Measured with no root reaching 3/4: k = 9, 10, 11, 14,
