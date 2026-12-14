@@ -101,7 +101,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -112,9 +112,9 @@ SKIP_SUFFIX = (".pyc", ".so", ".pid", ".o")
 SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
 # Paths (published form) never copied: work in progress inside a copied directory.
 EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
-                    # the run 100,001-1,000,000 in progress: not published until it is recorded
-                    "PUSH24/XII6/run1e6", "PUSH24/XII6/RUN-1E6.md", "PUSH24/XII6/pieces.txt",
-                    "PUSH24/XII6/piece.sh", "PUSH24/XII6/driver.sh", "PUSH24/XII6/pairs_classes.py")
+                    # the run 100,001-1,000,000 (C12.9): only its summary files are published, not the
+                    # 360 raw per-base outputs (91 MB; RUN-1E6.md regenerates them) nor the progress log
+                    "PUSH24/XII6/run1e6/b_", "PUSH24/XII6/run1e6/progress.txt")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",

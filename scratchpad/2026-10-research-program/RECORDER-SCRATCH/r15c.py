@@ -1,0 +1,45 @@
+import os, re, textwrap
+os.chdir('/home/claude/projects/nice/scratchpad/2026-10-research-program')
+T=os.environ['T']
+def edit(p, pairs, flex=False):
+    s=open(p,encoding='utf-8').read()
+    for old,new in pairs:
+        pat=re.sub(r'(\\ )+', r'\\s+', re.escape(old)) if flex else re.escape(old)
+        m=list(re.finditer(pat,s)); assert len(m)==1,(p,old[:70],len(m))
+        s=s[:m[0].start()]+new+s[m[0].end():]
+    open(p,'w',encoding='utf-8').write(s)
+RUN=('**The computation to base 1,000,000 (measured: exact computation, 2026-12-13 14:45 – 2026-12-14 05:07 UTC).** '
+ 'The second program (`PUSH24/XII6/bridge.c`) was run once, on a second machine (six processes, 360 pieces, about 14 hours), '
+ 'over every base from 100,001 to 1,000,000 with b mod 5 ≠ 1 (720,000 bases; the bases with b ≡ 1 mod 5 have no nice '
+ 'number at all). `merge_check.py` found every piece complete and every per-base checksum recomputing: 32,380 bases '
+ 'needed the second pass, 24,235 pairs of digits pass both ends, 578 words pass the digit-sum congruence, and none is '
+ 'nice (`PUSH24/XII6/run1e6/MERGE.txt`, `RUN-1E6.md`). The end-passing pairs fall into three kinds of class '
+ '(`run1e6/pairs_classes.txt`): 23,979 with both digits g = 4 and x³ ≡ τ, τ ∈ {±8, ±16, ±24} (no τ = ±32), 148 with '
+ 'both digits g = 3 and τ = ±9, and 108 with both digits g = 9 and 2x³ ≡ ±27 (the table prints these with large τ, '
+ 'since q = 2). So conjecture 12 is verified in every base ≤ 1,000,000: to 100,000 by two independent programs, from '
+ '100,001 to 1,000,000 by the second program only. The raw per-base outputs (91 MB) are not published; '
+ '`RUN-1E6.md` gives the commands that regenerate them.')
+def wrap(p): return textwrap.fill(p, 118, break_long_words=False, break_on_hyphens=False)
+R='PUBLIC/README.md'
+edit(R,[
+("**open; verified in every base ≤ 100,000** by two independent programs (previously known to 256, and 512).",
+ "**open; verified in every base ≤ 1,000,000** (to 100,000 by two independent programs, beyond that by the second; previously known to 256, and 512)."),
+("the prime m between 100,001 and 6,880,923 are not yet covered","the prime m between 1,000,000 and 6,880,923 are not yet covered"),
+("(1) Prime m: only the finite range 100,001 < m < 6,880,923 remains, by","(1) Prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by"),
+])
+edit('DAN12/README.md',[
+("for b − 1 = g·M the sharp end law is measured only.",
+ "for b − 1 = g·M the sharp end law is measured only. C12.9 (measured: exact computation): **verified in every base ≤ 1,000,000** (100,001–1,000,000 by the second program only: 720,000 bases, 24,235 end-passing pairs in the classes g = 4 τ ∈ {±8, ±16, ±24}, g = 3 τ = ±9, g = 9 2x³ ≡ ±27; 578 words through the congruence, none nice); prime b − 1 uncovered only in (10⁶, 6,880,923)."),
+("the primes 100,001 < b − 1 < 6,880,923 not yet covered;","the primes 100,001 < b − 1 < 6,880,923 not yet covered (since C12.9: 10⁶ < b − 1 < 6,880,923);"),
+("Log (newest first):\n","Log (newest first):\n- 2026-12-14 "+T+" UTC: **C12.9 recorded**: #12 verified in every base ≤ 1,000,000 (second program, 720,000 bases, 578 words, none nice); prime b − 1 open only in (10⁶, 6,880,923).\n"),
+])
+edit('PLAN-2026-12-13.md',[("## State (newest first)\n\n","## State (newest first)\n\n- 2026-12-14 "+T+" UTC: **Recorder: C12.9 recorded** (verified bound 1,000,000 in EXPERIMENTS, `DAN12/FOR-DAN.md`, `PUBLIC/README.md`, `DAN12/README.md`; `publish.py` publishes the run's summary files, not the raw `b_*.out`). Nothing pushed.\n\n")])
+edit('PUBLIC/publish.py',[
+('"C12.6", "C12.7", "C12.8",','"C12.6", "C12.7", "C12.8", "C12.9",'),
+("""                    # the run 100,001-1,000,000 in progress: not published until it is recorded
+                    "PUSH24/XII6/run1e6", "PUSH24/XII6/RUN-1E6.md", "PUSH24/XII6/pieces.txt",
+                    "PUSH24/XII6/piece.sh", "PUSH24/XII6/driver.sh", "PUSH24/XII6/pairs_classes.py")""",
+"""                    # the run 100,001-1,000,000 (C12.9): only its summary files are published, not the
+                    # 360 raw per-base outputs (91 MB; RUN-1E6.md regenerates them) nor the progress log
+                    "PUSH24/XII6/run1e6/b_", "PUSH24/XII6/run1e6/progress.txt")"""),
+])

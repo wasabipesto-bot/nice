@@ -5,6 +5,24 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.9 Conjecture 12 verified in every base ≤ 1,000,000: the second program run over 100,001–1,000,000 (2026-12-13 14:45 – 2026-12-14 05:07 UTC; a second machine; `PUSH24/XII6/run1e6/`, `PUSH24/XII6/RUN-1E6.md`)
+
+- **Run** (measured: exact computation): `bridge.c` (XII6, validated in C12.7), every base b ∈ [100,001, 1,000,001)
+  with b mod 5 ≠ 1 (720,000 bases; b ≡ 1 mod 5 has no nice number at all), 360 cost-balanced pieces on six processes,
+  about 14 hours (`pieces.txt`, `piece.sh`, `driver.sh`); all 360 pieces rc = 0.
+- **Verification** (`merge_check.py 100001 1000001`, `PUSH24/XII6/run1e6/MERGE.txt`, exit 0): every piece ends with its `DONE`
+  line, one `S` line per base, every FNV-1a checksum recomputes. **Bases 720,000; pass-2 bases 32,380; end-passing
+  pairs 24,235; words through the congruence 578 (`words.txt`, all "not"); NICE words: 0; VERIFIED.**
+- **Classes of the end-passing pairs** (`PUSH24/XII6/run1e6/pairs_classes.txt`, CLS4 convention; q = 2 classes printed with large τ):
+  23,979 pairs with both digits g = 4, τ ∈ {±8, ±16, ±24} (largest cells (−8, −8) 6,900, (8, −8) 3,778, (−8, 8)
+  3,629; no τ = ±32); 148 with both digits g = 3, τ = ±9; 108 with both digits g = 9, 2x³ ≡ ±27 (q = 2, singletons and
+  pairs in the table). Nothing else.
+- **Not published:** the 360 raw per-base files `b_*.out` (91 MB) and `progress.txt`; `RUN-1E6.md` has the commands
+  that regenerate them. `pairs.txt` (0.8 MB) is published.
+- **Verdict.** Conjecture 12 holds in every base ≤ 1,000,000: to 100,000 by two independent programs (C12.1, C12.7),
+  from 100,001 to 1,000,000 by the second program only, run once. For prime b − 1 the uncovered range is now
+  1,000,000 < b − 1 < 6,880,923 (Theorem P above it).
+
 ## C12.8 Conjecture 12: Theorem P, no nice two-run root in any base with b − 1 a prime ≥ 6,880,923, written with an exact computation and checked once; the primes 100,001 < b − 1 < 6,880,923 are not covered (2026-12-13 14:47–16:41 UTC; ivory; `PUSH24/XII7/`)
 
 - **Theorem P** (`PROOF.md`; `check.py` exit 0, 46 s): for prime m ≥ 6,880,923 every digit 1 ≤ x ≤ m − 1 has
