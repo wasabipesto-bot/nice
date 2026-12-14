@@ -210,10 +210,25 @@ P(bᴸ − 1)/m with small shifts, two-run numbers, and n = ⌊P·bᴸ/Q⌋ for 
 denominator, chosen by a fixed polynomial rule (square digits in two disjoint intervals, cube digits on three
 parabolas aligned to one vertex value), reaches 0.7542·b at k = 13 and 0.7517·b at k = 17 (0.7439·b at k = 19 from 245
 candidates). Its expected value is about 0.742–0.746·b, because 3–5 % of the cube digits collide through base-(b − 1)
-carries, so the values above 3/4 are finite-size fluctuations within the O(√p·log p) equidistribution error. For
+carries, so for this family the values above 3/4 are finite-size fluctuations within the O(√p·log p) equidistribution error (a re-placed variant, next paragraph, is measured above 3/4). For
 composite 2ᵏ − 1 (k = 9, 10, 11, 14) nothing exceeds 0.72·b and the best values fall (0.719, 0.706, 0.694, 0.680); by
 the rule fixed in advance the probe fails (read strictly by its letter the rule gives "open", because of the single
 value 0.706 at k = 10), and the constructive form stays open, with nothing proved.
+
+**A third probe: an explicit root above 3/4 when 2ᵏ − 1 is prime (2026-12-14, `ADVISOR/2026-12-14-c6c.md`; measured,
+exact counts here; no proof).** From a consultation with an outside model: a variant of the aligned-parabola family in
+which the square's two intervals are placed where the cube's carry collisions are densest, so that those collisions
+fall on values the square already covers (an explicit rule, no search). Its 64 members (two small parameters) were
+counted exactly in big integers: mean D/b 0.7512 at k = 13 (49 of 64 at least 0.75), 0.7528 at k = 17 (minimum 0.7517,
+all 64 at least 0.75), 0.7529 at k = 19 (minimum 0.7525, all 64); the predicted limit is 847/1125 = 0.75289. The
+gap-digit formula and the absence of collisions inside the cube strings before carries held with no exception at k =
+13, 17, 19. "For every large k with 2ᵏ − 1 prime" is a lead, being written up for an independent check, not a proof;
+and even proved it would not settle the conjecture, which asks for every k (and it is not known whether infinitely
+many such k exist). For composite 2ᵏ − 1 the outside model's own family (an involution coefficient a² ≡ 1 on the
+repunit root) fails here (best 0.695, 0.690, 0.690, 0.680, 0.677 at k = 9, 10, 11, 14, 15); its barrier statements
+(roots of simple coefficient structure capped at 0.6·b, three separated runs at 0.7·b, on an explicit infinite
+sequence of k) are leads whose key lemmas were tested numerically here, not proofs checked here. The constructive form
+remains open for every k.
 
 **How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
 bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
@@ -1301,5 +1316,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.12, C5.3, C5.4, C6.1, C6C.0, C6C.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.12, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

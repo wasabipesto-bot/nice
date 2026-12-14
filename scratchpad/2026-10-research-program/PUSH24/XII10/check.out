@@ -1,0 +1,40 @@
+[A] ok    Lemma 1 on 12 bases (M from 20,011 to 3,000,017): 31200 digit values against the definitions (first 40 positions by the recurrences of [C12], the others by [N], [X5.1]), carry rule at 18720 positions; failures 0
+      (part A: 0.3 s)
+[B] ok    Lemma 2: 8100 (digit, base point, n): iota_k = (9Q(n) + c0 + e_n) mod 9M, eta_k = eta_0 + 9an + e_n, omega_k exact; failures 0
+      (part B: 0.1 s)
+[C] ok    Lemmas 3, 4 on 21 bases, 588 digit-ends: rectangle of the proof missing 0, not matched 0 (every n at five arc points for M <= 200,003, 400 samples otherwise), sizes T1, T3 and W <= 1 - ell as stated: True; cases 1/2/3: [311, 135, 142]; 5373168 solutions of the congruence, not real collisions: 0
+[D1] ok    Lemma R on the 588 rectangles: largest |C - main|/(sqrt(M) T1 T2 T3) = 0.0855
+[E1] ok    Lemma 6 on the same rectangles (profile of the digit, R of Theorem A): |1 - S2 M/(T2^2 T3^2)| <= epsS in every case; largest ratio 0.4338
+[G1] ok    Theorem A on real digits with M >= M_A (classes (2;3), (4;3), (6;3), (8;1)): 228 digit-ends, main > (sqrt(M) + 8) T1 T2 T3 in each (smallest ratio 1.0268), a real collision exhibited in each: True
+      (part C: 127.1 s)
+[D2] ok    Lemma R: 150 random (M, Q, s, c, T1, T2, T3) by brute force; largest |count - main|/(sqrt(M) T1 T2 T3) = 0.4299
+      (part D: 0.1 s)
+[E2] ok    Lemma 6: 400 synthetic (M, s', T2, T3, centre, R) by brute force: |1 - S2 M/(T2^2 T3^2)| <= epsS; violations 0, largest ratio 0.9061
+      (part E: 0.5 s)
+[F] ok    profiles of Theorem A: 988 class digits at 80 primes above the integrality bound of each class: min_{r<=R} |nu_M(r)| >= N fails 0 times; the digits (m +- 3)/2 of (8; +-1) (160 found, all with x' = +-1/2 mod M): profile nu(4k) = k, >= M/5 otherwise, failures 0; integer solutions of q0^2 nu^3 = r^3 t^2 (r <= 300, |nu| <= 100): only 64 nu^3 = r^3: True
+      (part F: 0.2 s)
+[G2] ok    Theorem A: the inequality (*) holds at M_A, fails at M_A - 1, holds on a grid of 199 larger M up to 5,500 M_A, and M_A >= integrality bound: (2;3): 1552263, (4;1): 16161395, (4;3): 388061, (6;3): 271314, (8;1): 136820; at 1500 random M >= M_A the exact epsS of Lemma 6 is <= the uniform one (largest difference -2.4e-06), the sizes T1, T2, T3 obey their lower bounds and T1 T2 T3 (1 - epsS) > M^2 (sqrt(M) + 8)
+[G3] ok    Theorem A for (4; +-1) at three primes M >= 16,161,395 (up to 4*10^7), rectangle with the constant ell of the theorem: 16 digit-ends, main > bound (smallest ratio 1.1720), real collisions
+      (part G: 47.9 s)
+[H] ok    Theorem 1w on real ends (m = 9M, 3M, 8M <= 632; ends >= 13; Hann weights and random weights with a random threshold): 591 cases; the sum (1) <= 0 (largest -9.38e-08), form (i) (largest left - right -9.000), mass identity, split identity; failures 0
+      (part H: 12.0 s)
+[I1] ok    Lemma 8(a): |transform| of the discrete Hann window and of its square = the closed forms, 72 (m, window, frequency) by direct summation; sum phi = l/2, sum phi^2 = 3l/8; failures 0
+[I2] ok    Lemma 8(b)-(d) at 7 primes M from 1,777,781 to 18,049,792,417: c(r - j') - h((r - j/9)/2) <= 1.00e-06 <= ETA_C = 2e-05 for |r| <= 12, 0 <= j <= 17 (6300 values); squared window: 4.92e-08; exact tails (to |r| = 4000)/envelope tails: at most 0.7092 and 0.1367; failures 0
+[I3] ok    h(w) = |sinc(w)/(1 - w^2)|, h2(w) = |sinc(w)/((1 - w^2)(1 - w^2/4))| and their envelopes on a grid of 1,999 points; failures 0
+      (part I: 19.1 s)
+[J] ok    Lemma 9 at M = 20,011, 50,021, 100,003: 9 digits each (class digits, x = 1/2, 1/3, 2 mod M, random; 9 with a relation |nu_M(r)| < 20), both windows: sum phi, sum phi^2 and the 16 sums at jM against the bounds (1116 comparisons); violations 0, largest |sum|/bound 0.9220
+      (part J: 9.8 s)
+[K] ok    Theorem B: largest uniform total 0.46518 < 1/2 over the 16 classes; at 11 primes M >= 1,777,778 (to 1.8*10^10) the per-base bounds of Lemma 9 (exact transforms, exact T) are <= the uniform ones (largest total difference -9.02e-03); the 29 classes of XII-9's list not listed at M0 have S1 <= 0.2462 < 0.2475
+      (part K: 4.0 s)
+[L] ok    Computation X: 129152 numbers q0^2 nu^3 - r^3 tau^2, 30213 with a prime factor >= 1,777,778 (25037 primes); 300 random numbers refactored: 0 mismatches; completeness on 220 primes (21798 class digits, 630 violate the profile): mismatches with the list 0; probe of the exceptional digits: 25037 bases, 150870 digits, undecided 0; witness check: [exc_probe.w.out: witnesses 301740, wrong 0, also checked by the recurrences of [C12]: 123, undecided lines 0]
+      (part L: 1.0 s)
+[M] ok    class lists at M0 = 1,777,778 on real digits of 6 primes (1,777,781 to 100,000,007): 228 + 588 digits of listed classes with resonant part <= S9, S1; 216 + 636 digits of unlisted classes (q0 <= 8) with resonant + non-resonant < 1/2 (largest 0.4359, 0.4967); failures 0
+      (part M: 0.6 s)
+[Q] ok    Theorem D at 26 primes from 4775447 to 1000000123: 1088 ordered pairs of digits of K9 and C4 (not both in K9), 88 with a + c = m; generic pairs: least d_j(X7) = 255393 (>= 486), largest exact Phi 0.0406 (bound 0.4101); family: X5 = 10a^3, X3 = -10a^3 (mod 9m), phases exact (1496), largest exact Phi 0.2595 (bound 0.2740); 9408 values of Phi at 8 splits each; the integer equation has only the solutions eta = j(3t_c - 2t_a)/4 for (4, 4) (14 found), heights 4775436; failures 0
+      (part Q: 0.6 s)
+[R] ok    Theorem D on words: XII-8 Lemma 1 digit forms against big integers on small words (5129 digits, 0 wrong); at the primes [4775447], 6 words (family a + c = m, mixed with K9, both orders, generic; two splits each, min(u, v) from 4m/45 - 3.8): Phi <= 0.2595, and the square window of the longer run and the cube window of the designated segment share at least 320907 digit values (words with none: 0)
+      (part R: 98.9 s)
+[N] ok    kill tests (ktA.summary, ktB.summary): K1 [rule K1 (an exact end >= E at M >= 500000): 0   (below 500000: 0)]; K2 [rule K2 (a digit form fails, or a solution in a matched rectangle is not a real collision, or the matched condition fails at a sampled point): 0]; K3 [rule K3 (|C - main| > (sqrt(M) + 4) T1 T2 T3): 0;  largest |C - main|/bound: 0.1290]; K5 [rule K5 (an end >= E at M >= 500000): 0]; K6 [rule K6 (a measured quantity above its bound): 0 violations; largest measured/bound over all |P(jM)|: 0.9198]
+[P] ok    prober validation (ktC.summary): part 1: 200 primes below 1,777,778, 35916 digits of R(m): undecided digit-ends 0; S lines differing from XII-9's run (cut, count, checksum, decisions) 0; wrong witnesses 0; cube digits computed 2678867 (37.3 per digit-end): ok | part 2: 20 primes with m > 1.6*10^7 (M from 1777781 to 5000011), 2364 digits of the even classes: undecided 0; wrong witnesses 0; exact big-integer ends: 0 digits with an end >= E, largest end 0.06059 m, ends inconsistent with the witnesses 0: ok | KTC-OK | (91 s)
+      (part N: 0.0 s)
+ALL PARTS PASS  (322 s)

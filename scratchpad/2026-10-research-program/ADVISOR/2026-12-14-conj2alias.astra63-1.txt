@@ -1,0 +1,543 @@
+**My judgement is that the checksum method does not transfer in its present form, but that the obstruction can be made considerably more rigorous than your rank experiments suggest.** There is a way to embed a large, explicitly diagonalizable matrix into the middle-character problem. It uses deliberately arranged collisions of monomials in the cube.
+
+This gives a no-go theorem for an important class of variants of the method, including arbitrary abelian-group recodings of the digit histogram whose characters admit low-separation-rank evaluation. It does not give the unrestricted no-go theorem in your question. I think that distinction is important, and I will explain precisely where the proof stops.
+
+I am taking the Subset Sum result in section 3 as given; I have not independently verified the October 2026 preprint. There is one distinction in your reading that matters here: R1 for the parity formulation holds on the **output** product space, not on the input product space. More importantly, R2 as stated is weaker than the particular mechanism by which the Subset Sum algorithm achieves R2. A cheap scalar transform need not have low separation rank. This is the loophole in any argument based exclusively on your spectral measurements.
+
+## 1. The proposed obstruction: manufacture a single collision in the cube
+
+Let \(h:\{0,\ldots,b-1\}\to\mathbb C\) have unit-modulus values, and normalize \(h(0)=1\). Define its strongly digit-multiplicative extension by
+
+\[
+H(z)=\prod_{j\geq 0}h(d_j(z)),
+\]
+
+where \(d_j(z)\) denotes digit \(j\) of \(z\).
+
+The per-frequency function of interest is
+
+\[
+F_h(n)=H(n^2)H(n^3).
+\]
+
+Your parity characters are the special case \(h(d)\in\{-1,1\}\). But allowing arbitrary unit complex numbers is useful: it covers the characters of **every finite abelian-group homomorphic encoding of the digit histogram**, not just parity.
+
+Here is the result I would try to build on.
+
+### First lemma — a separation-rank obstruction
+
+Let \(L\) be the length of \(n\), and take a balanced split \(s=\lfloor (L-1)/2\rfloor\). There is an absolute constant \(\delta>0\) such that, for all sufficiently large admissible bases, the matrix
+
+\[
+M_h(x,y)=F_h(xb^s+y)
+\]
+
+on the candidate interval has complex rank at least
+
+\[
+\boxed{\displaystyle
+\operatorname{rank} M_h
+\ \geq\
+\sqrt{\frac{(b-1)b^{k-2}}{3}},
+\qquad k=\lfloor\delta L\rfloor,
+}
+\]
+
+unless
+
+\[
+\boxed{\displaystyle h(d)=\zeta^d,\qquad \zeta^{b-1}=1.}
+\]
+
+In particular, outside the exception, the rank is \(b^{\Omega(L)}\), not merely exponential in \(L\).
+
+The exceptional characters are exactly the familiar digit-sum characters:
+
+\[
+F_h(n)=\zeta^{n^2+n^3}.
+\]
+
+This is a statement about the full input domain, before pruning on distinctness. Removing factors depending exclusively on the row or exclusively on the column does not affect it.
+
+The mechanism of the proof is the interesting part.
+
+### Step 1: plant two variable blocks and two marker digits
+
+Write \(m=L-1\). Consider integers of the form
+
+\[
+n=a b^m+Yb^j+Xb^i+b^p+1,
+\]
+
+where \(a\) is a fixed leading digit chosen inside the admissible length interval, \(X,Y\) are variable blocks, and
+
+\[
+i<s<j.
+\]
+
+Arrange the exponents so that
+
+\[
+\boxed{j=i+2p.}
+\]
+
+In the expansion of \(n^3\), this creates a collision between precisely the following two monomials:
+
+\[
+3(Xb^i)(b^p)^2
+\quad\text{and}\quad
+3(Yb^j)1^2.
+\]
+
+Their combined contribution is
+
+\[
+3(X+Y)b^j.
+\]
+
+Now make a second family by moving the marker \(b^p\) to \(b^{p'}\), leaving everything else unchanged. Choose the exponents so that:
+
+* In the first family, the displayed collision is the only collision of distinct degree-three monomials.
+* In the second family, there are no degree-three collisions.
+* Neither family has degree-two collisions.
+* All distinct monomial positions are separated by enough digits to accommodate their coefficients without interference.
+
+These conditions are simultaneously achievable with blocks of length \(k=\Omega(L)\).
+
+The clean existence argument is to choose normalized exponents in \((0,1)\), subject to \(j=i+2p\), and avoid the finite collection of other hyperplanes expressing equality of two monomial exponents. The imposed relation forces no other equality of distinct monomials of degree at most three. There is then a positive minimum spacing, which survives scaling and rounding, taking care to preserve \(j=i+2p\) exactly.
+
+Choosing \(k\) to be a sufficiently small constant times that spacing accommodates coefficients of size up to \(O(b^{3k+O(1)})\).
+
+This is an asymptotic construction; I would not claim that its spacing constants are suitable for \(L=12\).
+
+### Step 2: divide the two character matrices
+
+Let \(M\) and \(M'\) be the \(X,Y\) submatrices of \(F_h\) obtained from the two families.
+
+Because digit multiplicativity is insensitive to shifting an isolated block, every monomial contribution cancels in their entrywise quotient except the deliberately manufactured collision:
+
+\[
+\frac{M(X,Y)}{M'(X,Y)}
+=
+\frac{H(3X+3Y)}{H(3X)H(3Y)}.
+\]
+
+This is exact, including all carries *within* the individual coefficient blocks.
+
+The denominator is a product of a row factor and a column factor. Also, since the entries have modulus one, the entrywise reciprocal of \(M'\) is its complex conjugate.
+
+Consequently, if the original pair matrix has rank \(r\), then
+
+\[
+\operatorname{rank}[H(3X+3Y)]
+\leq
+\operatorname{rank}(M\odot\overline{M'})
+\leq r^2.
+\]
+
+Here \(\odot\) denotes the Hadamard product.
+
+**The important point is that we have extracted an ordinary digit-addition matrix from the square-cube character matrix without approximating either polynomial.**
+
+### Step 3: eliminate the multiplier 3
+
+Take \(B=b^k\), and for \(0\leq u<B\) put
+
+\[
+X_u=\left\lceil\frac{bu}{3}\right\rceil,
+\qquad
+3X_u=bu+r_u,\quad r_u\in\{0,1,2\}.
+\]
+
+Use the same construction for \(Y_v\).
+
+Since \(r_u+r_v\leq4<b\),
+
+\[
+H(3X_u+3Y_v)
+=
+H(u+v)h(r_u+r_v).
+\]
+
+The matrix with entries \(1/h(r_u+r_v)\) has rank at most three, because it has at most three distinct rows.
+
+Thus the ordinary Hankel matrix
+
+\[
+K_{uv}=H(u+v),\qquad 0\leq u,v<B,
+\]
+
+satisfies
+
+\[
+\operatorname{rank} K\leq 3r^2.
+\]
+
+We have reduced the problem to a matrix whose spectrum can be analyzed exactly.
+
+## 2. The extracted matrix has exponentially large rank
+
+This part does not require a randomness hypothesis.
+
+Put
+
+\[
+P(z)=\sum_{d=0}^{b-1}h(d)z^d,
+\qquad
+\lambda=h(1).
+\]
+
+Because \(u+v<2B\),
+
+\[
+H(u+v)=
+\begin{cases}
+H((u+v)\bmod B),&u+v<B,\\
+\lambda H((u+v)\bmod B),&u+v\geq B.
+\end{cases}
+\]
+
+So \(K\) is a twisted cyclic Hankel matrix.
+
+Its rank is exactly the number of nonzero values of
+
+\[
+\sum_{w=0}^{B-1}H(w)z^w
+=
+\prod_{\ell=0}^{k-1}P(z^{b^\ell})
+\]
+
+among the \(B\) roots of
+
+\[
+z^B=\lambda^{-1}.
+\]
+
+One can see this directly by applying \(K\) to the vectors \((1,z,\ldots,z^{B-1})\); the twist cancels the wraparound, and the output is proportional to \((1,z^{-1},\ldots,z^{-(B-1)})\).
+
+Now consider the rooted tree obtained by taking successive \(b\)-th roots, starting at \(\lambda^{-1}\). A leaf contributes to the rank exactly when its path avoids every zero of \(P\).
+
+The polynomial \(P\) has degree \(b-1\). Thus at each level at most \(b-1\) nodes can be killed.
+
+There are two cases.
+
+**Case 1: at least two children survive the first level.**
+
+Even if every subsequent level kills the maximum possible number of nodes, the number of surviving leaves is at least
+
+\[
+2b^{k-1}-(b-1)\sum_{\ell=2}^{k}b^{k-\ell}
+=b^{k-1}+1.
+\]
+
+**Case 2: only one child survives the first level.**
+
+Then \(P\) vanishes at all but one member of a complete set of \(b\)-th roots of a common number. Inverting that length-\(b\) Fourier transform forces
+
+\[
+h(d)=w^d
+\]
+
+for some unit complex number \(w\).
+
+For such a geometric \(h\), all zeros of \(P\) have the same \(b\)-th power. Unless \(w^{b-1}=1\), the surviving node on the first level therefore has all \(b\) children surviving on the second level. Applying the same counting bound thereafter gives at least
+
+\[
+(b-1)b^{k-2}+1
+\]
+
+surviving leaves.
+
+This proves the lemma.
+
+It also explains why a purely linear digit-sum congruence is exceptional: in that case the sole surviving branch can repeat indefinitely, and the Hankel matrix itself has rank one.
+
+### Why I find this more informative than a random-matrix explanation
+
+The proof applies even to maliciously chosen characters with highly structured digit weights. It does not assume the middle digits are pseudorandom.
+
+The complexity comes from a specific feature of the arithmetic: **the same multiset of monomial coefficients can be placed either separately or on top of one another by moving a marker digit**. A proposed factorization of the original character must be able to accommodate both placements.
+
+That forces it to accommodate the digit character of ordinary addition, whose Fourier support is necessarily large except in the digit-sum case.
+
+## 3. What this rules out about arbitrary-group checksum variants
+
+Suppose one tries an arbitrary finite abelian group \(G\), assigns elements \(g_d\in G\) to digits, and forms the checksum
+
+\[
+\Phi(n)=\sum_{\text{output positions }q}g_{d_q(n)}.
+\]
+
+The known target is \(\sum_d g_d\). This includes arbitrary homomorphic compressions of the histogram, not merely reductions modulo a single integer.
+
+For every character \(\chi\in\widehat G\), its integrand is, up to a constant,
+
+\[
+\chi(\Phi(n))=F_{h_\chi}(n),
+\qquad
+h_\chi(d)=\chi(g_d-g_0).
+\]
+
+The lemma gives the following corollary.
+
+**Corollary.** If every frequency of such a checksum admits a decomposition
+
+\[
+\chi(\Phi(xb^s+y))
+=
+\sum_{\nu=1}^{R}
+A_{\chi,\nu}(x)B_{\chi,\nu}(y),
+\qquad
+R=e^{o(L)},
+\]
+
+then the checksum factors, on the fixed-length output space, through the ordinary digit sum modulo \(b-1\).
+
+Indeed, for every character we must have
+
+\[
+\chi(g_d-g_0)=\chi(g_1-g_0)^d,
+\]
+
+and
+
+\[
+\chi((b-1)(g_1-g_0))=1.
+\]
+
+Characters separate elements of finite abelian groups, so
+
+\[
+g_d-g_0=d(g_1-g_0),
+\qquad
+(b-1)(g_1-g_0)=0.
+\]
+
+Hence
+
+\[
+\Phi(n)=bg_0+(n^2+n^3)(g_1-g_0).
+\]
+
+There is no histogram information left beyond that congruence.
+
+Moreover, the exceptional frequencies form a subgroup of \(\widehat G\). Consequently, if the checksum contains any additional information, **at least half its frequencies have the large-rank obstruction**. It is not possible to hide all the difficulty in a single exceptional frequency by selecting a sufficiently elaborate group.
+
+For your parity formulation, the conclusion is particularly clean:
+
+- If \(b\) is even, the only exceptional normalized parity character is the constant one.
+- If \(b\) is odd, there is also the alternating digit-parity character \(h(d)=(-1)^d\), which is constant on the square-cube pairs because \(n^2+n^3\) is even.
+
+Thus essentially every nontrivial parity frequency is obstructed.
+
+This is the negative result I would be most comfortable pursuing as a theorem. It addresses the algebraic mechanism of R2 without tying the argument to a particular modulus or choice of character basis for the histogram.
+
+## 4. Does the obstruction survive approximation?
+
+To a significant extent, yes. There is a useful quantitative refinement of the same construction.
+
+Define
+
+\[
+\rho(h)=\max_{|z|=1}\left|\sum_{d=0}^{b-1}h(d)z^d\right|.
+\]
+
+The exact twisted diagonalization above gives
+
+\[
+\|K\|_{\mathrm{op}}\leq \rho(h)^k.
+\]
+
+Since \(\|K\|_F^2=B^2\), its stable rank satisfies
+
+\[
+\operatorname{srank}(K)
+\geq
+\left(\frac{b}{\rho(h)}\right)^{2k}.
+\]
+
+For random parity weights, the usual random trigonometric polynomial estimate gives
+
+\[
+\rho(h)=O(\sqrt{b\log b})
+\]
+
+with high probability.
+
+There is a slight technical issue: one cannot simply take the entrywise quotient of two low-rank approximations and assume their relative Frobenius errors remain small. But the collision construction permits a correlation argument instead.
+
+Let \(M,M'\) denote the two \(B\times B\) planted matrices, and let \(A,A'\) be their best rank-\(r\) approximations. Suppose each has relative Frobenius error at most \(\epsilon<1/2\).
+
+Writing \(M=D\odot M'\), the collision calculation gives
+
+\[
+\|D\|_{\mathrm{op}}\leq \sqrt{3}\,\rho(h)^k.
+\]
+
+On the other hand,
+
+\[
+\operatorname{Re}\langle A,D\odot A'\rangle
+\geq (1-2\epsilon)B^2.
+\]
+
+Expanding the two truncated SVDs and using Cauchy–Schwarz, together with the fact that their row and column norms are at most \(\sqrt B\), gives
+
+\[
+|\langle A,D\odot A'\rangle|
+\leq rB\|D\|_{\mathrm{op}}.
+\]
+
+Combining these,
+
+\[
+\boxed{\displaystyle
+r\geq
+\frac{1-2\epsilon}{\sqrt3}
+\left(\frac b{\rho(h)}\right)^k.
+}
+\]
+
+In particular, for a typical parity character, even capturing 90% of the energy of both planted matrices requires rank
+
+\[
+\left(\frac{b}{O(\log b)}\right)^{k/2}.
+\]
+
+This is still \(b^{\Omega(L)}\) asymptotically.
+
+The qualification is important: this is an approximation lower bound on the *planted submatrices*. It does not establish a relative Frobenius lower bound on the full candidate matrix, because a global approximation could neglect these sparse, specially constructed subfamilies.
+
+It does, however, obstruct a uniformly accurate low-rank representation on arbitrary subtrees or restricted product domains.
+
+## 5. Where the unrestricted negative answer fails
+
+I would not claim that the preceding argument rules out a per-frequency algorithm taking \(e^{o(L)}\) time.
+
+Here is a concrete counterexample to that inference.
+
+On two \(m\)-digit inputs define
+
+\[
+Q(x,y)=\prod_{i=1}^{m}e_b(x_i y_i).
+\]
+
+As a matrix across the \(x,y\) split, \(Q\) has rank \(b^m\), with perfectly flat singular values. Nevertheless, even with arbitrary independent input-coordinate phase weights,
+
+\[
+\sum_{x,y}Q(x,y)
+\prod_i u_i(x_i)v_i(y_i)
+=
+\prod_{i=1}^{m}
+\left(
+\sum_{a,c=0}^{b-1}
+u_i(a)v_i(c)e_b(ac)
+\right),
+\]
+
+which takes only \(O(mb^2)\) arithmetic operations.
+
+So even the strongest possible rank and singular-value lower bounds across one split are compatible with a cheap per-frequency scalar evaluation, including one with randomized isolation phases.
+
+This example identifies the real remaining loophole: **a change of contraction order, rather than a change of checksum group**. The Subset Sum formula contracts independent single coordinates. A different problem could conceivably contract pairs or other small clusters of coordinates, or use an algebraic circuit not corresponding to a bounded-rank factorization across the original split.
+
+My lemma cannot exclude that.
+
+Nor can it exclude a nonlinear encoding of the entire histogram whose group characters are not digit-multiplicative, or a reparameterization of \(n\) that destroys the planted rectangular domains.
+
+This determines my judgement of your three proposed shapes:
+
+- **(i)** Changing the abelian group while retaining a homomorphic digit-histogram checksum cannot rescue the original product-transform mechanism. The corollary rules that out asymptotically. Changing the underlying input parameterization is genuinely outside the theorem.
+- **(ii)** Isolation does not remove the obstruction to a low-rank transform: input-coordinate phases multiply rows and columns by unit scalars. But it does not exclude a different scalar contraction algorithm either.
+- **(iii)** A representation valid only on a large fraction of the list is not excluded. The deliberately sparse inputs in the proof make this a substantive limitation, not a technicality.
+
+I do not currently see a credible way to turn the remaining loophole into a cost below \(Z\) at bases 60–200. Neither would I assert that closing it is a straightforward extension of the rank argument.
+
+## 6. A finite experiment I would do next
+
+There is a much stronger small-scale diagnostic than testing many randomly chosen \(S\). It tests **all abelian groups simultaneously**, for exact rank-one separability, and can be run on the actual pruned join.
+
+### The rectangle-defect lattice
+
+For each candidate pair write
+
+\[
+C(x,y)\in\mathbb Z^b
+\]
+
+for its full digit histogram.
+
+For a rectangle define the integer vector
+
+\[
+\Delta_{x,x';y,y'}=
+C(x,y)+C(x',y')
+-C(x,y')-C(x',y).
+\]
+
+Let \(\Lambda\) be the integer lattice generated by these vectors.
+
+The universal group in which the histogram becomes additively separable across this split is
+
+\[
+\mathbb Z^b/\Lambda.
+\]
+
+This is exact: a homomorphism \(\psi:\mathbb Z^b\to G\) admits
+
+\[
+\psi(C(x,y))=\alpha(x)+\beta(y)
+\]
+
+if and only if it annihilates \(\Lambda\).
+
+On a complete rectangle there is no need to enumerate all quadruples. Fix a row \(x_0\) and column \(y_0\), and generate the lattice from
+
+\[
+C(x,y)-C(x,y_0)-C(x_0,y)+C(x_0,y_0).
+\]
+
+On a pruned join, use the bipartite survivor graph instead. Assign histogram vectors to its edges, select a spanning forest, and take alternating histogram sums around the fundamental cycles. These generate exactly the obstruction lattice on the graph. This allows the test even when most rectangles are missing.
+
+Every generator has coordinate sum zero, so delete the digit-zero coordinate and compute the Smith normal form in dimension \(b-1\).
+
+### My prediction
+
+For the full graph and, more interestingly, for the two-end survivor graph with \(s=2\), I predict:
+
+| Base | Predicted rank of defect lattice | Predicted nonzero Smith invariants after deleting coordinate 0 |
+|---|---:|---|
+| 20 | 19 | \(1^{19}\) |
+| 22 | 21 | \(1^{21}\) |
+| 25 | 24 | \(1^{23},2\) |
+
+The factor 2 at odd bases is forced by
+
+\[
+\sum_d d\,C_d(x,y)
+\equiv n^2+n^3
+\equiv0\pmod2.
+\]
+
+The prediction is that there is **nothing else**, even after restricting to the end survivors.
+
+This experiment is stronger than a rank test modulo a large prime. A full-rank lattice of index, say, 3 or 8 would be invisible to such a rank test but would give a genuine nontrivial additive quotient.
+
+It is also stronger than examining parity characters alone, since it simultaneously characterizes every possible homomorphic histogram checksum into every finite abelian group.
+
+**What would refute my prediction?** Any rank deficiency, any invariant factor greater than one at either even base, or any additional factor beyond the forced 2 at base 25. I would be particularly interested if such an invariant appeared only after restricting to the survivor graph. That would demonstrate an additive quotient created by the pruning itself, exactly where the asymptotic planted-collision proof has no purchase.
+
+The Smith computation also supplies the offending digit weights, so a refutation would give a constructive object to investigate rather than just an anomalous statistic.
+
+I have not run this experiment; these are predictions, not reported measurements.
+
+## Bottom line
+
+I think there is a publishable distinction here between two claims:
+
+1. **No change of abelian histogram checksum restores the Subset Sum product-transform mechanism on the original input coordinates.** The planted-cube-collision argument gives a route to proving this, uniformly over all characters, with a precise classification of the exceptions.
+2. **No cheaply evaluable per-frequency transform of any kind exists.** The argument does not establish this, and full, flat separation spectra alone cannot establish it.
+
+I would put my confidence quite high in the first claim, subject to checking the construction and its asymptotic spacing constants carefully. I have substantially less confidence in any proposed resolution of the second.
+
+The most valuable next measurement, in my judgement, is the Smith normal form on the actual survivor graph. It addresses the largest practical weakness of the proof—the possibility that pruning creates an additive structure absent from the ambient arithmetic—and it does so without committing in advance to a group, modulus, character, or random model.

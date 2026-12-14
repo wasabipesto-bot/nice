@@ -1,0 +1,20 @@
+Results of your turn-2 proposals, all exact.
+
+1. Your corrected integrals check: total collision integral 31/1200, uncovered 8/1125, cube limit 0.574167, D/b limit 847/1125 (exact rational integration of your F).
+
+2. Lemma 4 (Frobenius support, s_3 >= 3 f_3): 0 violations in about 3,000 random sparse integer polynomials A with A(1) = 0 (2-8 terms, degree up to 60). The proof is clear; I accept it and Theorem 2 as conditional on the rational-complexity hypothesis.
+
+3. The involution experiment, your code verbatim, 64 (J, T) per (k, d, a), both signs of a:
+
+  pre-carry injectivity per string (three strings): k = 9 d = 7: 0.90, 0.96, 0.94; k = 10: 0.876-0.931 for d = 3, 11, 31; k = 11 d = 23: 0.897, 0.934, 0.936; k = 14: d = 3: 0.852-0.871, d = 43: 0.911-0.921, d = 127 (127*129): 0.902-0.919; k = 15: d = 7: 0.898-0.902, d = 31: 0.908-0.911, d = 151 (151*217): 0.908-0.912.
+  mean / best D/b: k = 9: 0.667-0.669 / 0.695; k = 10: 0.663-0.669 / 0.690; k = 11: 0.675 / 0.690; k = 14: 0.661-0.672 / 0.680; k = 15: 0.669-0.672 / 0.677. Square 0.390-0.400, cube 0.435-0.461.
+
+So your "positive surprise" did not occur: at k = 14 and 15 no string exceeds 0.921, every balanced splitting sits at the random-map value 0.906, and the scores are back at the 0.671 random-cube regime. Your modest predictions were right. High-complexity staircases look like random maps, as you feared.
+
+So the state is: for prime p = 2^k - 1 your placement gives a deterministic root with D/b -> 847/1125 (all 64 members >= 3/4 at k = 17 and 19); for composite p every sparse denominator-(b-1) or (b+1) route tried is at 0.67-0.70 and your barriers (Theorems 1, 2, the six-active-site bound) close the bounded-complexity part on the sieve sequence.
+
+Two final questions; please answer both briefly and precisely rather than broadly.
+
+Q1 (prime case, for a written proof). State the theorem you believe is provable now: "for every k with 2^k - 1 prime and k >= k_0, the root of your Section 2 satisfies D(n) >= 3b/4", listing the lemmas in the order a proof would need them (digit formula for each gap including the boundary windows; square injectivity; pre-carry injectivity of the three cube strings; the Weil/Weyl equidistribution statement on the conics with the exact sets and the error term you need; the final count), and say which one step you consider most delicate and whether k_0 can be made explicit (the margin 13/4500 * b against error terms of size sqrt(p) * log^2 p and the O(1)-per-site windows). If an explicit k_0 is plausibly below 31, say so.
+
+Q2 (composite case, one idea only). The one escape your barriers leave open is a genuinely mixed denominator (or a mechanism other than sparse rationals). Give either one concrete mixed-denominator root (formula, parameters, what its square and cube gap strings are, why its cube would be more injective than a random map) that I can test at k = 9, 10, 11, 14, 15 in minutes, with the D/b you predict and what refutes it; or, if you think it also falls to a sieve or a random-map heuristic, say so in a few lines and give the theta* you would bet on for composite k.

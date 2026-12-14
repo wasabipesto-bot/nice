@@ -1,16 +1,19 @@
-# XII-10 notes (2026-12-14, 10:36–@@END@@ UTC)
+# XII-10 notes (2026-12-14, 10:36–12:47 UTC)
 
 Files (this directory): `SKETCH.md` (kill tests and rules, written before any run; results added in its §3),
 `PROOF.md`, `lib10.py` (digit forms, rectangles, Lemma R count, Hann transforms, the bounds of Lemmas 6, 9, the
 uniform thresholds), `lib9.py` (unchanged copy of `PUSH24/XII9/lib9.py`, sha256 604ce7bf…), `thresholds.py` →
-`thresholds.out` (part of Theorems A, B, C), `exc.c`, `exc.in`, `exc.out`, `exc_digits.py`, `exc_digits.in`,
+`thresholds.out` (part of Theorems A, B, C, D), `compX.sh`, `exc.c`, `exc.in`, `exc.out`, `exc_digits.py`, `exc_digits.in`,
 `exc_probe.S.out`, `exc_probe.verify` (Computation X), `probe.c`, `probe_check.py`, `mkdig.py`, `bridge_run.sh`,
 `bridge_merge.py`, `bridge_cost.sh` → `bridge_cost.out` (the bridge), `check.py` → `check.out`; kill tests:
 `ktA.py`, `ktA_sum.py` → `ktA.summary`; `ktB.c`, `ktB_gen.py`, `ktB_run.sh`, `ktB_sum.py` → `ktB.summary`; `ktC.py` →
-`ktC.summary`; the raw outputs of the kill tests (60 MB) stayed on eventeo under `~/research/xii10/` and are
-reproducible by one command each. All runs longer than a few seconds were made on eventeo (at most two processes,
-`nice -n 10`, under `timeout`); on ivory only runs of a few seconds (`thresholds.py`, `exc`, the probe of the
-exceptional digits, small tests), one at a time under `nice -n 19`.
+`ktC.summary`; the raw outputs of the kill tests (33 MB: `ktA.out`, `ktB_nomed.out`, `ktB_med.out`, `ktA_big.out`,
+`ktB_big.out`, `ktC1.out`, `ktC2.out`) stayed on eventeo under `~/research/xii10/` and are reproducible by one command each
+(`ktA.py 0 1 std`, `ktB_run.sh`, `ktBig.sh A`, `ktBig.sh B`, `ktC.py run`; then the `*_sum.py`). All runs longer than a few seconds were made on eventeo (at most two processes,
+`nice -n 10`, under `timeout`; the kill tests and the checks were chained in two queues, one process each); on ivory
+only runs of a few seconds (`thresholds.py`, `compX.sh`, small tests), one at a time under `nice -n 19`. Nothing is left
+running on either machine; the run under `~/research/xii6prime/` was not touched (another job, `~/research/adv-c12smooth`,
+started there at 12:32 UTC by someone else, is not mine).
 
 ## 1. Status, exactly
 
@@ -77,7 +80,10 @@ triggered; nothing was redirected; no threshold was raised.
 | median split, for comparison | 7,236 digits | \|V(jM)\| ≤ 0.007 on (2; ·), (4; ·) |
 | KT-C (prober) | 200 primes below 1,777,778 against XII-9's run; 20 primes with m > 1.6·10⁷ against big-integer ends | identical decisions and checksums; 0 wrong witnesses; ends consistent |
 
-The six large primes for the five classes with 3 | x (`ktA_big.summary`): @@BIGA@@
+The six large primes for the five classes with 3 | x (`ktA_big.summary`): no rule triggered;
+98,478,167 more solutions, all real collisions; main > bound on every digit-end with M ≥ M_A, for (4; ±1) at the three primes
+≥ 16,161,395 with ratio ≥ 1.51, and not at 10,000,019 (0.997), 5,000,011, 2,000,003; every digit decided by the prober in
+43–68 cube digits per base.
 
 ## 3. Numbers of the computations
 
@@ -86,10 +92,15 @@ The six large primes for the five classes with 3 | x (`ktA_big.summary`): @@BIGA
   With the ideal profile (no small relation at all) the total at 1,777,778 would be 0.388; the profile
   N = (1043, …, 46) costs 0.077 and buys an exceptional list of 25,037 primes. A lighter profile (constant 300 for
   r ≤ 12) closes only from M ≈ 3·10⁶; constant 150 from ≈ 1.5·10⁷.
-- Computation X: `exc` 0.14 s; `exc_digits.py` 1 s; `probe` on the 150,870 digits 0.27 s; witness check
-  (`probe_check.py wit`, big integers) 6 s on eventeo together with the probe. The witness file (15.7 MB) is not kept: `./probe run w < exc_digits.in`
-  recreates it; `exc_probe.S.out` has the per-base lines with the FNV-1a of the witnesses.
-- `check.py`: @@CHECK@@
+- Computation X (`./compX.sh`, 5 s): `exc` 0.14 s; `exc_digits.py` 1 s; `probe` on the 150,870 digits 0.27 s; the check of the
+  301,740 witnesses with big integers 3 s. Run on ivory and on eventeo: identical `exc.out`, `exc_digits.in`, `exc_probe.S.out`
+  (sha256 778d8ba7…, ccc0c838…, 6778603a…). The witness file (15.7 MB) is not kept; the script recreates and removes it;
+  `exc_probe.S.out` has the per-base lines with the FNV-1a of the witnesses.
+- `check.py`: exit 0, `ALL PARTS PASS`, 322 s on eventeo (one process): parts A, B (digit forms, polynomial), C, D1, E1, G1
+  (rectangles of the proof on 21 bases, Lemma R, Lemma 6, Theorem A on real digits), D2, E2 (brute force), F (profiles), G2, G3
+  (thresholds; (4; ±1) above 16,161,395), H (Theorem 1w on real ends), I1–I3 (Hann window), J (Lemma 9 on real progressions),
+  K (Theorem B's uniform bounds), L (Computation X), M (class lists at 1,777,778 on real digits), Q, R (Theorem D), N, P (the
+  summaries of the kill tests and of the prober validation).
 
 ## 4. The bridge
 

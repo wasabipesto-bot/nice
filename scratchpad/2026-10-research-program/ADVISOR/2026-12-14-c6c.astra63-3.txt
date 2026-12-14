@@ -1,0 +1,232 @@
+## Q1. The prime-modulus theorem
+
+I believe the following is now provable, without any further computational hypothesis.
+
+**Theorem.** Let \(b=2^k\), where \(p=b-1\) is prime. Use the construction of Section 2 of my first answer, with the corrected head choice (18) and any fixed \(\mathrm{dh},\mathrm{dd}\in\{2,\ldots,9\}\). Then
+\[
+\boxed{
+D(n)=\frac{847}{1125}b+
+O\!\left(\sqrt b\,\log^3 b\right).
+}
+\]
+The implied constant is absolute and effective, uniformly over the 64 parameter choices. In particular, for every sufficiently large Mersenne prime exponent \(k\), **each** of these 64 deterministic roots belongs to \(I_b\) and satisfies \(4D(n)\ge3b\).
+
+This is a universal statement over sufficiently large Mersenne primes, not a claim about their infinitude.
+
+I would write the proof in the following order.
+
+### Lemma 1. Root size and exact gap representation
+
+Use the notation
+\[
+\begin{gathered}
+E=L-3,\quad h=\lceil7p/30\rceil+\mathrm{dh},
+\quad d=\lfloor p/10\rfloor-\mathrm{dd},\\
+H=h+pJ+p^2U,\qquad t=d+pT,\\
+n=Hb^E+R_E+t,\qquad
+\alpha=1+pH,\quad\beta=-1+pt,
+\end{gathered}
+\]
+with \(J,T\) given by (12)–(14) of the original construction, and
+\[
+U=\begin{cases}
+\lfloor b^{1/5}\rfloor&k\equiv1\pmod4,\\
+\lfloor b^{2/5}\rfloor&k\equiv3\pmod4.
+\end{cases}
+\]
+
+The root has size \(b^{L-4/5+o(1)}\) or \(b^{L-3/5+o(1)}\), respectively. The square/cube length pairs are consequently \((2L-1,3L-2)\) and \((2L-1,3L-1)\), as required.
+
+For the gaps, let \(r=0,\ldots,E-1\) increase from the high end toward the low end. The residues determining their digits are:
+
+| Power and gap | Residue \(W(r)\) |
+|---|---|
+| Square top | \(\alpha^2b^r\bmod p^2\) |
+| Square bottom | \(-\beta^2b^{r-E}\bmod p^2\) |
+| Cube top | \(\alpha^3b^r\bmod p^3\) |
+| Cube middle | \((\alpha^3b^E+3\alpha^2\beta)b^r\bmod p^3\) |
+| Cube bottom | \(-\beta^3b^{r-E}\bmod p^3\) |
+
+For power \(m\), the digit is \(\lfloor bW(r)/p^m\rfloor\), except within bounded boundary windows.
+
+**Boundary justification:** expand \((\alpha b^E+\beta)^m/p^m\) into its sparse terms. At distance \(C\) above the next lower site, the omitted terms, after scaling to the digit position, are \(O(b^{3m-C})\). Take a fixed sufficiently large \(C\), say 20. The retained rational has fractional part separated from the integers by at least \(p^{-m}\), because its numerator is nonzero modulo \(p\). Thus the omitted terms cannot change the digit. The windows and extra head digits together cost only \(O(1)\) positions.
+
+For the cube, write \(W=u+pz+p^2y\) in normalized digits. The exact digit is
+\[
+y+\left\lfloor
+\frac{y+z}{p}+\frac{z+u}{p^2}+\frac{u}{p^3}
+\right\rfloor.
+\]
+Replacing the last floor by \(\mathbf1_{y+z\ge p}\) costs only \(O(1)\) exceptions: disagreement requires \(y+z=p-1\), a nondegenerate quadratic congruence on each string.
+
+### Lemma 2. Square injectivity
+
+The two square strings have digits
+\[
+2h+r,\qquad E+2d-r-1
+\]
+away from the boundary windows. They occupy disjoint intervals, giving
+\[
+|S|=2E+O(1)=0.4p+O(1).
+\]
+
+Their normalized limiting set is
+\[
+S_0=[7/15,2/3]\cup[1/5,2/5].
+\]
+
+The symmetric difference between the actual set and its discretized limiting intervals has cardinality \(O(1)\).
+
+### Lemma 3. Normalized parabolas and pre-carry injectivity
+
+Expand the three cube residues modulo \(p^3\), **including the borrows in normalizing their lower two base-\(p\) digits**.
+
+With \(M=E-3h+3d\), the resulting normalized pre-carry values are
+
+\[
+\begin{aligned}
+y_1(r)&=K+\tfrac12(3h+r-\tfrac12)^2,\\
+y_2(r)&=K-(r-(M+1)/2)^2,\\
+y_3(r)&=K+\tfrac12(r-E-3d-\tfrac12)^2
+\end{aligned}
+\pmod p,
+\]
+where the equations for \(J,T\) ensure the common vertex \(K\).
+
+The normalized carry coordinates are
+\[
+z_1=3h+r,\qquad
+z_2=p+M-2r-1,\qquad
+z_3=p+r-E-3d.
+\]
+
+The two outer completed-square coordinates occupy adjacent intervals on the same side of the reflection point, with at most \(O(1)\) endpoint overlap. The middle coordinate occupies an interval asymptotic to \([0.1p,0.3p]\) in the ordinary half-integer representation, and cannot meet its negative modulo \(p\).
+
+Finally,
+\[
+\left(\frac{2}{p}\right)=1,\qquad
+\left(\frac{-1}{p}\right)=-1.
+\]
+
+Thus the three strings together are pre-carry injective after deleting \(O(1)\) positions.
+
+Their aggregate normalized carry-coordinate density is
+\[
+f(z)=
+\begin{cases}
+1/2&.4<z<.5,\\
+3/2&.5<z<.8,\\
+1&.8<z<.9,\\
+0&\text{otherwise}.
+\end{cases}
+\]
+
+### Lemma 4. The required conic equidistribution estimate
+
+This is the step I would state explicitly as a separate analytic lemma.
+
+For each ordered pair \(i,j\in\{1,2,3\}\), consider the affine conic
+\[
+\mathcal C_{ij}:\quad y_j(s)-y_i(r)=1
+\]
+over \(\mathbb F_p\), with third coordinate \(x=y_i(r)\).
+
+Count its points satisfying the following integer-representative restrictions:
+\[
+\begin{gathered}
+0\le r,s<E,\qquad x/p\notin S_0,\\
+x+z_i(r)\ge p,\qquad
+x+1+z_j(s)<p.
+\end{gathered}
+\tag{*}
+\]
+
+If \(\Omega_{ij}\subset[0,1)^3\) is the normalized limiting region given by these inequalities, then the estimate needed is
+\[
+\boxed{
+N_{ij}=p\,\operatorname{vol}(\Omega_{ij})
++O(\sqrt p\,\log^3p).
+}
+\]
+
+The proof has two parts:
+
+* **Weil bound.** For every nonzero frequency \((a,c,d)\in\mathbb F_p^3\),
+  \[
+  \left|
+  \sum_{\mathcal C_{ij}(\mathbb F_p)}
+  e_p(ar+cs+d\,y_i(r))
+  \right|\le C\sqrt p.
+  \]
+  The conic is nonsingular, and the phase is nonconstant on it. Its pole divisor has bounded degree on the genus-zero projective completion. This is a standard additive-character Weil estimate, uniformly including \(i=j\).
+
+* **Fourier completion.** The region (*) has normalized Fourier \(\ell^1\)-norm \(O(\log^3p)\). To see this, split \(x\) into its two parity classes and into the bounded number of intervals where the bounds on \(r,s\) are fixed or affine functions of \(x\). Sum the \(r,s\) geometric series first, then the remaining \(x\)-series. Zero-frequency cases are handled by partial summation.
+
+Ordinary one-variable quadratic completion gives the simpler \(O(\sqrt p\log p)\) error for counting pre-carry values outside \(S_0\).
+
+**This Fourier-completion step is the most delicate part of the written proof.** In particular, I would claim \(\log^3 p\), not \(\log^2 p\), unless a sharper completion argument is supplied. The weaker estimate is entirely sufficient.
+
+### Lemma 5. Final count
+
+Because the pre-carry values are injective, every repeated actual cube digit arises from a unique adjacent pair \(x,x+1\) with opposite carries. There is no higher-multiplicity correction, apart from the bounded exceptional positions.
+
+Putting \(F(z)=\int_0^z f(t)\,dt\), Lemma 4 gives
+\[
+\sum_{i,j}N_{ij}
+=p\int_{1-z\notin S_0}
+F(z)(0.6-F(z))\,dz
++O(\sqrt p\log^3p).
+\]
+
+The integral equals
+\[
+\int_{8/15}^{3/5}F(0.6-F)\,dz+
+\int_{4/5}^{9/10}F(0.6-F)\,dz
+=\frac8{1125}.
+\]
+
+Therefore
+\[
+D(n)=0.4p+0.36p-\frac8{1125}p
++O(\sqrt p\log^3p),
+\]
+which proves the theorem.
+
+### How explicit can \(k_0\) be?
+
+The margin is
+\[
+\frac{847}{1125}-\frac34=\frac{13}{4500}.
+\]
+
+All constants in the argument are effective. For illustration, even an error bound as loose as
+\[
+1000\sqrt p(2+\log p)^3+10^5
+\]
+would suffice from \(k=80\) onward. A careful accounting of the Fourier completion should make a threshold of this general size quite feasible.
+
+I have **not** certified those particular constants. I would not expect a worst-case Weil-plus-completion argument to provide \(k_0<31\). Your numerical results suggest the actual threshold is much smaller than the analytic one, but the distinction matters in a written theorem.
+
+---
+
+## Q2. Composite moduli
+
+I would **not** recommend another mixed-denominator experiment at present.
+
+For the natural mixed construction
+\[
+n=\frac{\sum c_i b^{e_i}}{b-1}
++\frac{\sum d_i b^{e_i}}{b+1},
+\]
+partial fractions and parity splitting give cube gaps that combine two normalized quadratic strings, one modulo \(b-1\) and one modulo \(b+1\), with additional normalization carries. The individual-support sieve does not control their sum. But neither is there a common quadratic character to separate the resulting strings, or a common vertex that would enforce pre-carry injectivity.
+
+My expectation is that the addition destroys the CRT degeneracies **and** the useful quadratic structure, much as the high-complexity staircases did.
+
+My quantitative bet, for fixed-complexity mixed sparse rational families with a perfect square and genuinely mixed cube gaps, is
+\[
+\boxed{\theta_{\mathrm{typical}}\simeq1-0.6e^{-0.6}
+=0.670713\ldots,}
+\]
+with an asymptotic best-member coverage below \(0.70\) on sufficiently unfavorable composite subsequences. This is a heuristic, not a theorem or a bound on arbitrary polynomial-time constructions.
+
+I would now prioritize writing up the prime-modulus result. It is substantially stronger than an experimental construction: the negative covariance has an explicit arithmetic origin, and the resulting \(847/1125\) constant has a proof route using standard exponential-sum machinery. The composite case, in my judgment, needs a genuinely new injectivity mechanism, not another adjustment of the denominator.

@@ -1,0 +1,83 @@
+A problem on the digits of squares and cubes in base 2^k: an explicit root whose square and cube use at least three quarters of all digit values
+
+I am asking for your help on a constructive digit problem. Below are the exact definitions, what is proved, what has been measured, the explicit constructions that were tried with the precise reason each one stops, and what I am asking for. Please read the whole statement of what failed before proposing: I would rather have depth on your one or two best ideas than a list.
+
+=====================================================================
+(a) THE PROBLEM
+=====================================================================
+
+Fix a base b >= 2. For a positive integer x let l_b(x) be its number of base-b digits.
+
+- I_b is the set of positive integers n with l_b(n^2) + l_b(n^3) = b. So the digits of n^2 and n^3 together form a word of exactly b letters over the alphabet {0, 1, ..., b-1}.
+- L = floor((b+3)/5) is the number of digits of every n in I_b (n^2 has about 2L digits, n^3 about 3L).
+- D(n) is the number of distinct values among the base-b digits of n^2 and of n^3 together (leading zeros are not digits).
+- The bases in question are B = { b = 2^k : k >= 3, 4 does not divide k } (for k divisible by 4, b = 1 mod 5 and I_b is empty).
+
+The conjecture (quoted in its mathematical content): "There is a fixed theta > 1 - 1/e such that, for every sufficiently large admissible b, some n in I_b uses at least theta*b distinct labels across n^2 and n^3. In a stronger, constructive form: for b in B a deterministic algorithm running in poly(b) bit operations outputs such an n with theta = 3/4."
+
+Precise reading used here: a fixed program that, on input b in B, halts within C*b^c bit operations (fixed C, c) and outputs n in I_b with 4*D(n) >= 3b. Finitely many small bases may be hard-coded, so this is an asymptotic statement over k (all large k with 4 not dividing k). A program may take the best member of an explicit family of poly(b) candidates, so the target is equivalently: an explicit polynomial-size family whose best member reaches 3b/4, with a proof of a lower bound on that best member. Note that n has about b/5 digits of k bits each, so n itself has about k*b/5 bits; poly(b) is the natural time scale.
+
+The quantity to beat. A uniformly random word of b letters has about (1 - 1/e)*b = 0.632*b distinct letters. Typical n in I_b behave like this. So 3/4 is an exponentially rare event, and the constructive form asks to produce it explicitly.
+
+=====================================================================
+(b) WHAT IS KNOWN
+=====================================================================
+
+B1 (proved, non-constructive). The existence form holds with theta = 0.6405: for all large b with b != 1 mod 5 there is n in I_b with D(n) >= 0.6405*b. Method: fix a low part a of about 0.1*b digits chosen greedily so that the lowest s digits of n^2 and n^3 (s ~ 0.0995*b) are 2s distinct values, then let the high part x vary over its admissible range; the digits of n^2, n^3 at all but o(b) "good" positions are shown jointly equidistributed in every set of at most 4 positions (Weyl-sum / exponential-sum bounds on the high part), and an order-4 Bonferroni inequality gives the expected count. This method has a hard ceiling of about 0.6405 and says nothing about the cube's middle digits beyond equidistribution. It does not construct anything.
+
+B2 (accounting, proved). If a method makes a fraction x of the b output positions carry pairwise distinct values by design and the remaining positions behave like independent uniform digits, the expected coverage is 1 - (1 - x)*e^(-(1 - x)) (times b). Reaching 3/4 needs x >= 0.643. The digits of n at the two ends control at most 2 output digits per digit of n (the lowest digits of n fix the lowest digits of n^2 and n^3; the highest digits of n fix the highest digits of n^2 and n^3), so "end control" gives at most 0.4*b of the output; the middle third of the cube (positions L..2L-1 from the units digit) is a function of all of n and is the part every method leaves random.
+
+B3 (measured, families with no rational structure). Greedy hill-climbing over the digits of n (random start in I_b, accept non-worsening single-digit changes): 0.703*b at k = 9, 0.682*b at k = 10. Two to five constant runs of digits with random cuts: 0.713, 0.699, 0.688 at k = 9, 10, 11. Best of 20,000 random n: 0.643 at k = 14.
+
+B4 (measured, rational families, all exact big-integer counts). Write p = b - 1 and R_E = (b^E - 1)/(b - 1) = 11...1 (E ones in base b). Families: repdigits d*R_L with |shift| <= 2; repdigits plus a shift t with |t| <= b; numbers with two constant runs; n = floor(P*b^L/Q) for Q = (b-1)^2, b+1, b^2+1, b^2+b+1, b^2-b+1, (b-1)(b+1) and every P giving n in I_b. Best D/b: k = 13: 0.697, k = 14: 0.683; repdigits fall to 0.673 at k = 17, 18. Explanation (fits all data): their squares can be made perfect (no repeated digit, 0.4*b distinct values) but their cubes behave like random digits (distinct/length 0.90-0.91 per cube window, random-like overlaps across windows), giving 0.4 + 0.6*(1 - 0.8187^3) = 0.671. A fitted model for the repdigit family: coverage = b*(1 - (1 - |S|/b)*prod_i(1 - |C_i|/b)) + O(sqrt(b)) with |C_i| ~ 0.906*L for the three cube windows; the maximum over the family is at most 0.693 and falls toward 0.671.
+
+B5 (measured, the best family: "aligned parabolas"). This is the only family that has ever exceeded 3/4 at k >= 9. Take e in {0, 1}, E = L - 1 - e, and
+
+  n = H*b^E + R_E + t,   H a head of e+1 digits, t a small integer (|t| up to about b^2 to b^3),
+
+i.e. n = (alpha*b^E + beta)/p with alpha = H*p + 1 = 1 (mod p) and beta = p*t - 1 = -1 (mod p). Because b = 1 (mod p), the digit strings of n^2 and n^3 between the few "sites" (positions where the head, the shift t, and the bottom of the repunit interact) are base-p progressions:
+
+- In R_E^2 the coefficient of b^m is min(m+1, 2E-1-m) < b (E is about b/5), so there are no carries: the square digits in its two long gaps are two runs of consecutive values (one rising, one falling), each of length about E ~ b/5. With the shift and head, the square's two gap strings are arithmetic progressions with differences +1 and -1 mod p: two intervals of values. A condition on (H, t) makes the two intervals disjoint. So the square contributes 0.4*b distinct values, exactly.
+- The cube's three gap strings (top, middle, bottom) have quadratic coefficient (mod p) equal to 1, -2, 1 (partial sums of the coefficients of the cube's sparse expansion, reduced mod p). So the digit at relative position rho in a cube gap is, up to a carry of 0 or 1, the top base-p digit y of xi*b^rho mod p^3, which equals kappa + X^2/2 (top and bottom strings) or kappa' - Y^2 (middle string) mod p, where X, Y run over intervals of length about E ~ p/5 determined by (H, t).
+- t (mod p^2) is solved so that the middle and top strings share their vertex value (kappa' = kappa), and heads H are kept for which the bottom string has the same vertex too. When p is prime and p = 7 (mod 8) (true for every prime p = 2^k - 1, k >= 3), 2 is a quadratic residue and -1 is not, so kappa + X^2/2 lies in kappa + (residues) and kappa - Y^2 lies in kappa + (non-residues): the three cube strings cannot collide with each other at the level of y (given that the X-intervals avoid X <-> -X and are mutually disjoint, which a prefilter enforces). Each string is injective, so the cube would contribute 0.6*b distinct values.
+- The construction is polynomial: enumerate the at most b^2 heads, solve for t, score each candidate exactly (by orbits x -> x*b mod p^2, p^3; no big integers), output the best.
+
+Measured, exact big-integer counts, n in I_b checked:
+
+  k = 13 (p = 8191 prime): best 0.7542*b (12,002 candidates; five members >= 0.75; one example H = 124230, t = 5545483, e = 1, D = 6178 of 8192, re-verified).
+  k = 17 (p = 131071 prime): best 0.7517*b (D = 98,529 >= 98,304; H = 1532487, t = 4263062540).
+  k = 19 (p prime, only 245 candidates screened): best 0.7439*b.
+  Unfiltered screen: mean 0.650-0.655*b, sd 0.06. Members satisfying the square-disjointness condition: mean 0.734-0.737*b.
+
+Why its expected value is below 3/4 (measured diagnosis). The model is D/b ~ s + c - s*c with s = 0.4 (square), c = 0.6*(1 - lambda) (cube), assuming the square set S and the cube set C are independent (quadratic values equidistribute in intervals up to O(sqrt(p)*log p) by Weil/Weyl). With lambda = 0 this gives 0.76; measured lambda = 0.039-0.060 (typical 0.048) gives 0.742-0.746. Cause of lambda: the actual digit is y + [carry], with carry ~ [y + z >= p] where z is the next base-p digit (z is essentially the parabola coordinate, so it runs over an interval too); the carry is 1 at about 60% of positions. The residue/non-residue separation forbids y_A = y_B between strings but not y_A = y_B +- 1 with opposite carries, i.e. integer points of the conics X^2/2 + Y^2 = +-1 and X^2 - X'^2 = +-2 (mod p) inside the boxes I x J of the parameter intervals; by Weil there are about |I||J|/p such points in every box, so lambda is a positive constant, not a finite-size effect. Almost all loss is cross-string (at k = 13: 89, 63, 49 cross collisions per pair, 34 internal). Reaching 3/4 in expectation needs lambda <= 0.028. Every member at or above 3/4 is "typical lambda ~ 0.048 plus a deficit of |S intersect C| below its independent value of about 0.009*b": an equidistribution fluctuation of size O(sqrt(p) log p), which should vanish relative to b as k grows.
+
+Attempted fix that failed: carry-aware placement. Choosing (H, t) so that all three strings sit where the carry rate is near 1 (or near 0) would reduce opposite-carry collisions. Over 4,000 candidates at k = 13, lambda does rise with the predicted mismatch, but the interval geometry (the three X-intervals must be disjoint and avoid X <-> -X; the middle string's z spans 0.4p; the alignment fixes the bottom string's position) forces the mismatch to stay near its typical value: targeting high carry rate gave lambda mean 0.054 (best D 0.7482), targeting a higher rate gave lambda 0.078 (best 0.7438). The lever does not push lambda below about 0.04.
+
+Composite p = 2^k - 1 (k = 9, 10, 11, 14; e.g. 511 = 7*73, 1023 = 3*11*31, 2047 = 23*89, 16383 = 3*43*127). The same root shape still gives two square intervals for every odd p, but (i) X -> X^2 is 2^omega(p)-to-one, and for each nontrivial square root sigma of 1 mod p the set sigma*I meets an X-interval I of length p/5 in about |I|/5 points, so each cube string loses about (2^omega - 2)*10% of its positions; (ii) the residue/non-residue separation is gone; (iii) when 3 | p (k even) the alignment equation has no solution. Measured best: k = 9: 0.699, k = 10: 0.652, k = 11: 0.674, k = 14: 0.626 (worse than plain constant-run searches). No prime factor of 2^k - 1 is >= b/5 at k = 9, 10, 11, 14, so working modulo a smaller prime factor (period shorter than the gap) does not help directly.
+
+Best D/b per k over everything tried: k = 5: 0.750, 7: 0.734, 9: 0.719, 10: 0.706, 11: 0.694, 13: 0.754, 14: 0.680, 17: 0.752, 19: 0.744.
+
+B6 (multi-block rational roots, considered). With n = (sum_i c_i b^(e_i))/p and several sites, the square has 4 or more gaps, the cube 6-9 or more gaps of shorter length, and the quadratic coefficient of each cube gap is a partial sum of the cube's sparse coefficients mod p. One can make some cube gaps linear (coefficient 0 mod p), and linear gaps with difference +-1 are placeable intervals; but making all cube gaps linear forces every c_i = 0 mod p, and with s sites one gets O(s) free conditions for O(s^3) strings. A separate survey estimated that any constructive method must control roughly 90% of the output digits before it gambles, that every local change of n scrambles about 60% of the output, and that the best sparse family found there controls about 53% of the output and only exists above base ~1,800. This is the context in which aligned parabolas (which control essentially 100% of the positions up to the carry loss) are the best handle known.
+
+B7 (a carry-free cube is impossible). If n^3's coefficient sequence (as a polynomial in b with the digits of n as coefficients) stayed below b, its digits would equal the coefficients; to have ~0.6*b distinct coefficients of size up to b in the cube, n needs about b^(2/3) nonzero digits of bounded size, and then n^2's coefficients are of size ~b^(1/3), contributing only ~b^(1/3) distinct values; the cube alone has only ~0.6*b positions. So carries in the cube are unavoidable and the cube digits are always "a polynomial-like sequence reduced mod b plus a carry".
+
+=====================================================================
+(c) THE OBSTRUCTION AS I UNDERSTAND IT
+=====================================================================
+
+1. 3/4 needs the union of the square's 0.4*b and the cube's 0.6*b positions to have at most b/4 repeats in total. With a perfect square (0.4*b distinct) and a cube whose values are a fraction c of b distinct, independence gives 0.4 + 0.6c; 3/4 needs c >= 0.583, i.e. the cube must itself be at least 97% injective AND independent of the square, or the cube's values must be negatively correlated with the square's two intervals.
+2. Rational structure with denominator p = b - 1 is the only handle that has made the cube's middle digits non-random; it makes them quadratic progressions mod p. Quadratic images of intervals of length p/5 are equidistributed in any interval (Weil), so they cannot be steered away from the square's intervals by more than O(sqrt(p) log p), and their carries (which depend on the next base-p digit, itself running over an interval) create constant-rate +-1 collisions between strings.
+3. For composite 2^k - 1 the quadratic map is many-to-one on the intervals and the residue separation disappears. Whether infinitely many 2^k - 1 are prime is open, so even a perfect prime-p construction would not settle the statement; the statement needs every large k with 4 not dividing k.
+4. Other denominators tried (b+1, b^2+1, b^2 +- b + 1, (b-1)(b+1), (b-1)^2, generic Q with large order of b mod Q^3) gave random-like cubes, no better than 0.69.
+
+=====================================================================
+(d) WHAT I ASK FOR, in order of preference
+=====================================================================
+
+1. A construction (an explicit polynomial-size family plus the rule to pick its member) that reaches 3b/4 for every large k with 4 not dividing k, or at least for every k in an explicit infinite set that is provably infinite (so "k with 2^k - 1 prime" is not acceptable as the final answer, though a route that works for prime p and then transfers is welcome). State its first lemma precisely, and say specifically how it controls the cube's middle third, which every method above either leaves random or turns into parabolas.
+2. Failing that: a way to remove the 3-5% carry collisions of the aligned-parabola family (lambda <= 0.028 would put its mean above 3/4), and a way to make the family work when 2^k - 1 is composite (for example by a different modulus, a different root shape, or a different way to separate the three cube strings that is robust to +-1 carries).
+3. Failing that: a barrier. A precise sense in which constructions from the available handles (rational roots with small denominators, repunit-type digit polynomials, end control) cannot exceed some theta* < 3/4, with the argument.
+
+In every case, please give a prediction that can be tested by exact computation at k <= 17 within minutes on one core (Python big integers or a small C program): say which family to compute, what D/b you expect at which k, and what outcome would refute your idea. Concretely: if you propose a root shape, give the formula for n in terms of b (and any parameters with their search ranges), so that I can compute n, check n in I_b, and count D(n) exactly.
+
+(e) Please say plainly what you are unsure of, and do not re-propose the dead ends above (plain repdigits and shifts, two-run numbers, floor(P*b^L/Q) for the listed Q, greedy digit search, random roots, carry-aware placement within the aligned-parabola family, transplanting the aligned parabolas to composite p unchanged). If you think 3/4 is the wrong target (for example, that it is false for constructive methods in some precise sense), say so and argue it.

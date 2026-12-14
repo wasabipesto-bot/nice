@@ -1,0 +1,27 @@
+Thank you. I ran everything you proposed, exactly, with big-integer digit counts (two independent digit-extraction routines agree; every member has l_b(n^2) + l_b(n^3) = b and the root has L digits).
+
+1. The positive construction (your Sections 1-3) is confirmed, and well. Your root formula with dh, dd in 2..9 (64 members each), score D/b:
+
+  k = 13 (p prime): mean 0.75121, min 0.74878, max 0.75488; 49 of 64 members >= 3/4; cov(S,C) = |S∩C|/b - |S||C|/b^2 = -0.00791; cube internal loss 0.0456.
+  k = 17 (p prime): mean 0.75281, min 0.75166, max 0.75356; 64 of 64 >= 3/4; cov -0.00837; cube/b 0.57409; |S∩C|/b 0.22125; loss 0.0432.
+  k = 19 (p prime): mean 0.75288, min 0.75250, max 0.75322; 64 of 64 >= 3/4; cov -0.00843; cube/b 0.57410; |S∩C|/b 0.22120; loss 0.0432.
+
+So the mean converges to your limit 847/1125 = 0.752889 and the spread shrinks; every member is above 3/4 from k = 17 on. Your head choice (18) gives the right lengths at k = 13, 17, 19 (k = 1 or 3 mod 4 both covered). This is the first explicit rule that beats 3/4 in expectation rather than by a fluctuation. I accept Lemma 1 as the mechanism (the measured covariance matches your -0.007964 prediction to within 0.0005).
+
+Small bases and composite p, same formula: k = 5: mean 0.620 (max 0.750), k = 7 (p = 127 prime): mean 0.671, max 0.727 (finite size); k = 9: 0.655; k = 11: 0.649; k = 15: 0.568 (cube/b only 0.293, internal loss 0.51).
+
+2. The barrier (Sections 4-6): checked what can be checked.
+  - Section 6 counts at k = 15: |R| = 4864, |W| = 9727, |V| = 16579, minimum interval overlap 3221, support bound 0.7092. All as you predicted. The measured value of your construction there (0.568) is far below that bound.
+  - Lemma 3: the table of cumulative coefficients of P^3 agrees with exact rational computation in 1,924 random (a, u) cases (u != 1/3), and the largest total length of zero-coefficient gaps found is exactly 1/2 of the span 3.
+  - Lemma 2 I read line by line and accept for bounded nonzero w_0 (the floor term has O(1) pieces, each piece a quadratic with leading coefficient w_0/2 not divisible by any large prime factor, image (q+1)/2 mod each q, carry at most doubles the support).
+  So I accept the theorem as stated: on the sieve sequence k_r, roots with bounded residues mod p and at most three active sites have D <= (0.6 + o(1))b.
+
+3. Where this leaves the problem. The target needs every large k with 4 not dividing k, and the composite k (9, 10, 11, 14, 15, ... almost all k) are the real problem. Your barrier says an all-k construction must use (i) residues of size Theta(p) at some site, or (ii) four or more active sites, or (iii) something that is not a denominator-(b-1) rational at all. One more fact you may not have: for k = 9, 10, 11, 14 no prime factor of 2^k - 1 exceeds b/5, and for even k, 3 divides p.
+
+My question, one only, with depth: for composite p = 2^k - 1, which of the escapes (i)-(iii) can carry the mechanism you just found (perfect square intervals + cube strings whose pre-carry values are injective + carry collisions steered into the square's value set), and how? Concretely, I would like:
+
+  (a) the escape you think most likely, with its first lemma stated precisely: what the cube's gap strings look like (support and injectivity) when p has many prime factors, and why the cube can still be (1 - lambda) injective with lambda small, given that any genuinely quadratic map mod p with bounded leading coefficient has image density about prod (q+1)/(2q). For example: does a leading coefficient that is a large residue (or a cube gap whose quadratic coefficient vanishes mod some prime factors and not others, or a modulus other than b - 1 such as a divisor of b + 1 or b^2 + 1, or a mixture of two denominators) restore an injective cube string of length about p/5?
+  (b) an explicit root formula I can compute at composite odd k (9, 11, 15) and at k = 10, 14, with parameter ranges small enough for one core in minutes, with the D/b you predict at each k and what outcome would refute it.
+  (c) if you think every escape fails, the extension of your barrier that shows it (for instance to Theta(p) residues, or to any bounded number of active sites), stated as a theorem with the proof idea, and the theta* it gives.
+
+Please say plainly what you are unsure of. I do not need the prime case re-derived.

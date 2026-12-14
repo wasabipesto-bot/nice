@@ -1,0 +1,140 @@
+# file r4.out, cut m/40; bases 135
+# max end/m: max 0.0698 median 0.0417; bases with no end >= cut: 9
+# max end/sqrt(m ln m) (bases with an end >= cut): n 126 median 6.97 max 10.95
+# bases with a digit end >= m/20: 56; >= m/10: 0
+# classes (g, q, q*x^3 mod m) of digits with an end >= m/20: [((4, 1, -8), 20), ((18, 2, 54), 17), ((18, 2, -54), 15), ((7, 1, 49), 8), ((4, 1, 8), 8), ((7, 1, -49), 4), ((7, 2, -49), 4), ((7, 2, 49), 3), ((9, 1, -27), 2), ((11, 2, 121), 2), ((16, 1, 64), 2), ((11, 2, -121), 2), ((12, 1, 72), 2), ((4, 1, 24), 2), ((9, 1, -81), 1), ((16, 1, -64), 1), ((3, 1, 9), 1), ((18, 1, 54), 1), ((18, 1, -54), 1), ((9, 1, 27), 1)]
+b=200012 m=7*28573 P(m)=28573 logP/logm=0.841 maxend/m=0.0583 maxend/sqrt(mlnm)=7.46 longest x=182490 (J) g=7 (q,qx^3)=(2, 49) n20=1 n10=0
+b=200035 m=2*3^2*11113 P(m)=11113 logP/logm=0.763 maxend/m=0.0556 maxend/sqrt(mlnm)=7.11 longest x=100014 (K) g=18 (q,qx^3)=(2, -54) n20=5 n10=0
+b=200049 m=2^4*12503 P(m)=12503 logP/logm=0.773 maxend/m=0.0625 maxend/sqrt(mlnm)=8.01 longest x=200046 (K) g=4 (q,qx^3)=(1, -8) n20=1 n10=0
+b=200077 m=2^2*3*16673 P(m)=16673 logP/logm=0.796 maxend/m=0.0417 maxend/sqrt(mlnm)=5.34 longest x=200074 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=200098 m=3^3*7411 P(m)=7411 logP/logm=0.730 maxend/m=0.0267 maxend/sqrt(mlnm)=3.42 longest x=116562 (K) g=9 (q,qx^3)=(2, -189) n20=0 n10=0
+b=200102 m=11*18191 P(m)=18191 logP/logm=0.804 maxend/m=0.0521 maxend/sqrt(mlnm)=6.67 longest x=170368 (K) g=11 (q,qx^3)=(2, 121) n20=1 n10=0
+b=200103 m=2*7*14293 P(m)=14293 logP/logm=0.784 maxend/m=0.0604 maxend/sqrt(mlnm)=7.73 longest x=11193 (K) g=7 (q,qx^3)=(1, -49) n20=2 n10=0
+b=200225 m=2^5*6257 P(m)=6257 logP/logm=0.716 maxend/m=0.0313 maxend/sqrt(mlnm)=4.01 longest x=200222 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=200473 m=2^3*3*8353 P(m)=8353 logP/logm=0.740 maxend/m=0.0417 maxend/sqrt(mlnm)=5.35 longest x=200470 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=212273 m=2^4*13267 P(m)=13267 logP/logm=0.774 maxend/m=0.0625 maxend/sqrt(mlnm)=8.23 longest x=212270 (K) g=4 (q,qx^3)=(1, -8) n20=2 n10=0
+b=212410 m=3^3*7867 P(m)=7867 logP/logm=0.731 maxend/m=0.0313 maxend/sqrt(mlnm)=4.12 longest x=172908 (K) g=27 (q,qx^3)=(2, 729) n20=0 n10=0
+b=212423 m=2*7*15173 P(m)=15173 logP/logm=0.785 maxend/m=0.0494 maxend/sqrt(mlnm)=6.50 longest x=60214 (K) g=14 (q,qx^3)=(1, -98) n20=0 n10=0
+b=212665 m=2^3*3*8861 P(m)=8861 logP/logm=0.741 maxend/m=0.0417 maxend/sqrt(mlnm)=5.49 longest x=212662 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=212989 m=2^2*3*17749 P(m)=17749 logP/logm=0.797 maxend/m=0.0417 maxend/sqrt(mlnm)=5.49 longest x=212986 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=213089 m=2^5*6659 P(m)=6659 logP/logm=0.718 maxend/m=0.0313 maxend/sqrt(mlnm)=4.12 longest x=213086 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=213144 m=7*30449 P(m)=30449 logP/logm=0.841 maxend/m=0.0591 maxend/sqrt(mlnm)=7.79 longest x=66941 (J) g=7 (q,qx^3)=(1, 49) n20=1 n10=0
+b=213535 m=2*3^2*11863 P(m)=11863 logP/logm=0.764 maxend/m=0.0556 maxend/sqrt(mlnm)=7.33 longest x=106764 (K) g=18 (q,qx^3)=(2, -54) n20=3 n10=0
+b=213720 m=11*19429 P(m)=19429 logP/logm=0.805 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0
+b=224609 m=2^5*7019 P(m)=7019 logP/logm=0.719 maxend/m=0.0313 maxend/sqrt(mlnm)=4.22 longest x=224606 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=224855 m=2*7*16061 P(m)=16061 logP/logm=0.786 maxend/m=0.0634 maxend/sqrt(mlnm)=8.57 longest x=156947 (J) g=7 (q,qx^3)=(1, -49) n20=1 n10=0
+b=225329 m=2^4*14083 P(m)=14083 logP/logm=0.775 maxend/m=0.0625 maxend/sqrt(mlnm)=8.45 longest x=225326 (K) g=4 (q,qx^3)=(1, -8) n20=4 n10=0
+b=225529 m=2^3*3*9397 P(m)=9397 logP/logm=0.742 maxend/m=0.0417 maxend/sqrt(mlnm)=5.64 longest x=225526 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=225532 m=3^3*8353 P(m)=8353 logP/logm=0.733 maxend/m=0.0279 maxend/sqrt(mlnm)=3.78 longest x=40869 (K) g=27 (q,qx^3)=(2, -729) n20=0 n10=0
+b=225739 m=2*3^2*12541 P(m)=12541 logP/logm=0.766 maxend/m=0.0556 maxend/sqrt(mlnm)=7.52 longest x=112866 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=226062 m=11*20551 P(m)=20551 logP/logm=0.806 maxend/m=0.0445 maxend/sqrt(mlnm)=6.02 longest x=19624 (K) g=11 (q,qx^3)=(1, -121) n20=0 n10=0
+b=226069 m=2^2*3*18839 P(m)=18839 logP/logm=0.798 maxend/m=0.0625 maxend/sqrt(mlnm)=8.47 longest x=113036 (K) g=4 (q,qx^3)=(1, 8) n20=1 n10=0
+b=226262 m=7*32323 P(m)=32323 logP/logm=0.842 maxend/m=0.0513 maxend/sqrt(mlnm)=6.94 longest x=186137 (J) g=7 (q,qx^3)=(2, -49) n20=1 n10=0
+b=237289 m=2^3*3*9887 P(m)=9887 logP/logm=0.743 maxend/m=0.0417 maxend/sqrt(mlnm)=5.77 longest x=237286 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=238168 m=3^3*8821 P(m)=8821 logP/logm=0.734 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0
+b=238257 m=2^4*14891 P(m)=14891 logP/logm=0.776 maxend/m=0.0625 maxend/sqrt(mlnm)=8.67 longest x=238254 (K) g=4 (q,qx^3)=(1, -8) n20=1 n10=0
+b=238295 m=2*7*17021 P(m)=17021 logP/logm=0.787 maxend/m=0.0470 maxend/sqrt(mlnm)=6.52 longest x=219240 (J) g=14 (q,qx^3)=(1, -98) n20=0 n10=0
+b=238339 m=2*3^2*13241 P(m)=13241 logP/logm=0.767 maxend/m=0.0556 maxend/sqrt(mlnm)=7.71 longest x=119166 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=238890 m=7*34127 P(m)=34127 logP/logm=0.843 maxend/m=0.0537 maxend/sqrt(mlnm)=7.45 longest x=164367 (J) g=7 (q,qx^3)=(2, -49) n20=1 n10=0
+b=239108 m=11*21737 P(m)=21737 logP/logm=0.806 maxend/m=0.0350 maxend/sqrt(mlnm)=4.87 longest x=113256 (K) g=11 (q,qx^3)=(1, 242) n20=0 n10=0
+b=239533 m=2^2*3*19961 P(m)=19961 logP/logm=0.799 maxend/m=0.0698 maxend/sqrt(mlnm)=9.70 longest x=182361 (K) g=3 (q,qx^3)=(1, 9) n20=1 n10=0
+b=239585 m=2^5*7487 P(m)=7487 logP/logm=0.720 maxend/m=0.0313 maxend/sqrt(mlnm)=4.35 longest x=239582 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=250737 m=2^4*15671 P(m)=15671 logP/logm=0.777 maxend/m=0.0625 maxend/sqrt(mlnm)=8.88 longest x=250734 (K) g=4 (q,qx^3)=(1, -8) n20=1 n10=0
+b=250873 m=2^3*3*10453 P(m)=10453 logP/logm=0.744 maxend/m=0.0417 maxend/sqrt(mlnm)=5.92 longest x=250870 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=251147 m=2*7*17939 P(m)=17939 logP/logm=0.788 maxend/m=0.0433 maxend/sqrt(mlnm)=6.15 longest x=116172 (K) g=14 (q,qx^3)=(1, 98) n20=0 n10=0
+b=251398 m=3^3*9311 P(m)=9311 logP/logm=0.735 maxend/m=0.0259 maxend/sqrt(mlnm)=3.68 longest x=240435 (J) g=27 (q,qx^3)=(4, -729) n20=0 n10=0
+b=251407 m=2*3^2*13967 P(m)=13967 logP/logm=0.768 maxend/m=0.0556 maxend/sqrt(mlnm)=7.90 longest x=125700 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=251745 m=2^5*7867 P(m)=7867 logP/logm=0.721 maxend/m=0.0313 maxend/sqrt(mlnm)=4.45 longest x=251742 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=251912 m=11*22901 P(m)=22901 logP/logm=0.807 maxend/m=0.0559 maxend/sqrt(mlnm)=7.96 longest x=13145 (K) g=11 (q,qx^3)=(2, -121) n20=1 n10=0
+b=252050 m=7*36007 P(m)=36007 logP/logm=0.844 maxend/m=0.0411 maxend/sqrt(mlnm)=5.86 longest x=67795 (J) g=7 (q,qx^3)=(1, 98) n20=0 n10=0
+b=252229 m=2^2*3*21019 P(m)=21019 logP/logm=0.800 maxend/m=0.0625 maxend/sqrt(mlnm)=8.90 longest x=126116 (K) g=4 (q,qx^3)=(1, 8) n20=1 n10=0
+b=263764 m=3^3*9769 P(m)=9769 logP/logm=0.736 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0
+b=264073 m=2^3*3*11003 P(m)=11003 logP/logm=0.745 maxend/m=0.0417 maxend/sqrt(mlnm)=6.06 longest x=264070 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=264305 m=2^4*16519 P(m)=16519 logP/logm=0.778 maxend/m=0.0625 maxend/sqrt(mlnm)=9.10 longest x=264302 (K) g=4 (q,qx^3)=(1, -8) n20=1 n10=0
+b=264474 m=11*24043 P(m)=24043 logP/logm=0.808 maxend/m=0.0492 maxend/sqrt(mlnm)=7.16 longest x=114950 (K) g=11 (q,qx^3)=(2, 121) n20=0 n10=0
+b=264737 m=2^5*8273 P(m)=8273 logP/logm=0.722 maxend/m=0.0313 maxend/sqrt(mlnm)=4.55 longest x=264734 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=264783 m=2*7*18913 P(m)=18913 logP/logm=0.789 maxend/m=0.0345 maxend/sqrt(mlnm)=5.03 longest x=73227 (J) g=7 (q,qx^3)=(1, -147) n20=0 n10=0
+b=264877 m=2^2*3*22073 P(m)=22073 logP/logm=0.801 maxend/m=0.0484 maxend/sqrt(mlnm)=7.05 longest x=50136 (K) g=12 (q,qx^3)=(1, -72) n20=0 n10=0
+b=265028 m=7*37861 P(m)=37861 logP/logm=0.844 maxend/m=0.0374 maxend/sqrt(mlnm)=5.44 longest x=168777 (K) g=7 (q,qx^3)=(1, -98) n20=0 n10=0
+b=265339 m=2*3^2*14741 P(m)=14741 logP/logm=0.769 maxend/m=0.0556 maxend/sqrt(mlnm)=8.10 longest x=132666 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=276994 m=3^3*10259 P(m)=10259 logP/logm=0.737 maxend/m=0.0304 maxend/sqrt(mlnm)=4.51 longest x=217944 (K) g=27 (q,qx^3)=(2, 729) n20=0 n10=0
+b=277687 m=2*3^2*15427 P(m)=15427 logP/logm=0.769 maxend/m=0.0556 maxend/sqrt(mlnm)=8.27 longest x=138840 (K) g=18 (q,qx^3)=(2, -54) n20=3 n10=0
+b=277717 m=2^2*3*23143 P(m)=23143 logP/logm=0.802 maxend/m=0.0625 maxend/sqrt(mlnm)=9.31 longest x=138860 (K) g=4 (q,qx^3)=(1, 8) n20=1 n10=0
+b=278033 m=2^4*17377 P(m)=17377 logP/logm=0.779 maxend/m=0.0625 maxend/sqrt(mlnm)=9.31 longest x=278030 (K) g=4 (q,qx^3)=(1, -8) n20=1 n10=0
+b=278055 m=2*7*19861 P(m)=19861 logP/logm=0.789 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0
+b=278089 m=2^3*3*11587 P(m)=11587 logP/logm=0.746 maxend/m=0.0417 maxend/sqrt(mlnm)=6.21 longest x=278086 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=278177 m=2^5*8693 P(m)=8693 logP/logm=0.724 maxend/m=0.0313 maxend/sqrt(mlnm)=4.66 longest x=278174 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=278400 m=11*25309 P(m)=25309 logP/logm=0.809 maxend/m=0.0396 maxend/sqrt(mlnm)=5.90 longest x=222926 (J) g=11 (q,qx^3)=(1, -121) n20=0 n10=0
+b=278594 m=7*39799 P(m)=39799 logP/logm=0.845 maxend/m=0.0595 maxend/sqrt(mlnm)=8.87 longest x=30324 (J) g=7 (q,qx^3)=(2, 49) n20=2 n10=0
+b=290173 m=2^2*3*24181 P(m)=24181 logP/logm=0.802 maxend/m=0.0417 maxend/sqrt(mlnm)=6.33 longest x=290170 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=290332 m=3^3*10753 P(m)=10753 logP/logm=0.738 maxend/m=0.0287 maxend/sqrt(mlnm)=4.36 longest x=46026 (J) g=27 (q,qx^3)=(2, -729) n20=0 n10=0
+b=290385 m=2^4*18149 P(m)=18149 logP/logm=0.780 maxend/m=0.0625 maxend/sqrt(mlnm)=9.50 longest x=290382 (K) g=4 (q,qx^3)=(1, -8) n20=1 n10=0
+b=290503 m=2*3^2*16139 P(m)=16139 logP/logm=0.770 maxend/m=0.0556 maxend/sqrt(mlnm)=8.44 longest x=145248 (K) g=18 (q,qx^3)=(2, -54) n20=4 n10=0
+b=290857 m=2^3*3*12119 P(m)=12119 logP/logm=0.747 maxend/m=0.0417 maxend/sqrt(mlnm)=6.34 longest x=290854 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=290913 m=2^5*9091 P(m)=9091 logP/logm=0.725 maxend/m=0.0313 maxend/sqrt(mlnm)=4.76 longest x=290910 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=291047 m=2*7*20789 P(m)=20789 logP/logm=0.790 maxend/m=0.0351 maxend/sqrt(mlnm)=5.34 longest x=85470 (J) g=14 (q,qx^3)=(1, 98) n20=0 n10=0
+b=291468 m=11*26497 P(m)=26497 logP/logm=0.809 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0
+b=291810 m=7*41687 P(m)=41687 logP/logm=0.845 maxend/m=0.0517 maxend/sqrt(mlnm)=7.87 longest x=153692 (J) g=7 (q,qx^3)=(1, 49) n20=1 n10=0
+b=302945 m=2^5*9467 P(m)=9467 logP/logm=0.725 maxend/m=0.0313 maxend/sqrt(mlnm)=4.85 longest x=302942 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=303385 m=2^3*3*12641 P(m)=12641 logP/logm=0.748 maxend/m=0.0417 maxend/sqrt(mlnm)=6.46 longest x=303382 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=304179 m=2*7*21727 P(m)=21727 logP/logm=0.791 maxend/m=0.0311 maxend/sqrt(mlnm)=4.82 longest x=169295 (J) g=7 (q,qx^3)=(1, -147) n20=0 n10=0
+b=304534 m=3^3*11279 P(m)=11279 logP/logm=0.739 maxend/m=0.0291 maxend/sqrt(mlnm)=4.52 longest x=83133 (K) g=27 (q,qx^3)=(2, -729) n20=0 n10=0
+b=304867 m=2*3^2*16937 P(m)=16937 logP/logm=0.771 maxend/m=0.0556 maxend/sqrt(mlnm)=8.63 longest x=152430 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=304909 m=2^2*3*25409 P(m)=25409 logP/logm=0.803 maxend/m=0.0500 maxend/sqrt(mlnm)=7.77 longest x=230304 (K) g=12 (q,qx^3)=(1, 72) n20=1 n10=0
+b=305105 m=2^4*19069 P(m)=19069 logP/logm=0.780 maxend/m=0.0625 maxend/sqrt(mlnm)=9.72 longest x=305102 (K) g=4 (q,qx^3)=(1, -8) n20=2 n10=0
+b=305138 m=7*43591 P(m)=43591 logP/logm=0.846 maxend/m=0.0588 maxend/sqrt(mlnm)=9.14 longest x=282135 (J) g=7 (q,qx^3)=(2, -49) n20=5 n10=0
+b=305262 m=11*27751 P(m)=27751 logP/logm=0.810 maxend/m=0.0528 maxend/sqrt(mlnm)=8.21 longest x=63085 (J) g=11 (q,qx^3)=(2, -121) n20=1 n10=0
+b=315873 m=2^5*9871 P(m)=9871 logP/logm=0.726 maxend/m=0.0313 maxend/sqrt(mlnm)=4.94 longest x=315870 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=316249 m=2^3*3*13177 P(m)=13177 logP/logm=0.749 maxend/m=0.0417 maxend/sqrt(mlnm)=6.59 longest x=316246 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=317367 m=2*7*22669 P(m)=22669 logP/logm=0.792 maxend/m=0.0346 maxend/sqrt(mlnm)=5.48 longest x=191492 (J) g=14 (q,qx^3)=(1, 196) n20=0 n10=0
+b=317912 m=11*28901 P(m)=28901 logP/logm=0.811 maxend/m=0.0579 maxend/sqrt(mlnm)=9.17 longest x=157828 (J) g=11 (q,qx^3)=(2, 121) n20=1 n10=0
+b=317965 m=2^2*3*26497 P(m)=26497 logP/logm=0.804 maxend/m=0.0417 maxend/sqrt(mlnm)=6.60 longest x=317962 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=318043 m=2*3^2*17669 P(m)=17669 logP/logm=0.772 maxend/m=0.0556 maxend/sqrt(mlnm)=8.80 longest x=159018 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=318225 m=2^4*19889 P(m)=19889 logP/logm=0.781 maxend/m=0.0625 maxend/sqrt(mlnm)=9.91 longest x=318222 (K) g=4 (q,qx^3)=(1, -8) n20=2 n10=0
+b=318732 m=7*45533 P(m)=45533 logP/logm=0.846 maxend/m=0.0559 maxend/sqrt(mlnm)=8.86 longest x=172277 (J) g=7 (q,qx^3)=(1, 49) n20=1 n10=0
+b=319168 m=3^3*11821 P(m)=11821 logP/logm=0.740 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0
+b=329633 m=2^5*10301 P(m)=10301 logP/logm=0.727 maxend/m=0.0313 maxend/sqrt(mlnm)=5.04 longest x=329630 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=330025 m=2^3*3*13751 P(m)=13751 logP/logm=0.750 maxend/m=0.0417 maxend/sqrt(mlnm)=6.72 longest x=330022 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=330527 m=2*7*23609 P(m)=23609 logP/logm=0.792 maxend/m=0.0394 maxend/sqrt(mlnm)=6.35 longest x=82684 (K) g=14 (q,qx^3)=(1, 98) n20=0 n10=0
+b=330823 m=2*3^2*18379 P(m)=18379 logP/logm=0.773 maxend/m=0.0556 maxend/sqrt(mlnm)=8.96 longest x=165408 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=331505 m=2^4*20719 P(m)=20719 logP/logm=0.782 maxend/m=0.0625 maxend/sqrt(mlnm)=10.10 longest x=331502 (K) g=4 (q,qx^3)=(1, -8) n20=2 n10=0
+b=331804 m=3^3*12289 P(m)=12289 logP/logm=0.741 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0
+b=331992 m=11*30181 P(m)=30181 logP/logm=0.811 maxend/m=0.0345 maxend/sqrt(mlnm)=5.58 longest x=40997 (K) g=11 (q,qx^3)=(1, -121) n20=0 n10=0
+b=332269 m=2^2*3*27689 P(m)=27689 logP/logm=0.805 maxend/m=0.0427 maxend/sqrt(mlnm)=6.90 longest x=20073 (J) g=3 (q,qx^3)=(1, 9) n20=0 n10=0
+b=332648 m=7*47521 P(m)=47521 logP/logm=0.847 maxend/m=0.0677 maxend/sqrt(mlnm)=10.95 longest x=327152 (J) g=7 (q,qx^3)=(1, 49) n20=1 n10=0
+b=343329 m=2^5*10729 P(m)=10729 logP/logm=0.728 maxend/m=0.0313 maxend/sqrt(mlnm)=5.13 longest x=343326 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=343463 m=2*7*24533 P(m)=24533 logP/logm=0.793 maxend/m=0.0448 maxend/sqrt(mlnm)=7.36 longest x=194467 (J) g=7 (q,qx^3)=(1, 49) n20=0 n10=0
+b=344465 m=2^4*21529 P(m)=21529 logP/logm=0.783 maxend/m=0.0625 maxend/sqrt(mlnm)=10.28 longest x=344462 (K) g=4 (q,qx^3)=(1, -8) n20=2 n10=0
+b=344533 m=2^2*3*28711 P(m)=28711 logP/logm=0.805 maxend/m=0.0625 maxend/sqrt(mlnm)=10.28 longest x=172268 (K) g=4 (q,qx^3)=(1, 8) n20=1 n10=0
+b=344602 m=3^3*12763 P(m)=12763 logP/logm=0.742 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0
+b=344857 m=2^3*3*14369 P(m)=14369 logP/logm=0.751 maxend/m=0.0417 maxend/sqrt(mlnm)=6.86 longest x=344854 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=345258 m=11*31387 P(m)=31387 logP/logm=0.812 maxend/m=0.0385 maxend/sqrt(mlnm)=6.33 longest x=198858 (K) g=11 (q,qx^3)=(1, -121) n20=0 n10=0
+b=345920 m=7*49417 P(m)=49417 logP/logm=0.847 maxend/m=0.0448 maxend/sqrt(mlnm)=7.38 longest x=311465 (K) g=7 (q,qx^3)=(1, -49) n20=0 n10=0
+b=346267 m=2*3^2*19237 P(m)=19237 logP/logm=0.773 maxend/m=0.0556 maxend/sqrt(mlnm)=9.16 longest x=173130 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=356857 m=2^3*3*14869 P(m)=14869 logP/logm=0.751 maxend/m=0.0417 maxend/sqrt(mlnm)=6.97 longest x=356854 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=357473 m=2^5*11171 P(m)=11171 logP/logm=0.729 maxend/m=0.0313 maxend/sqrt(mlnm)=5.23 longest x=357470 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=357489 m=2^4*22343 P(m)=22343 logP/logm=0.783 maxend/m=0.0625 maxend/sqrt(mlnm)=10.45 longest x=357486 (K) g=4 (q,qx^3)=(1, -8) n20=2 n10=0
+b=357994 m=3^3*13259 P(m)=13259 logP/logm=0.742 maxend/m=0.0273 maxend/sqrt(mlnm)=4.57 longest x=336516 (J) g=9 (q,qx^3)=(2, 189) n20=0 n10=0
+b=358163 m=2*7*25583 P(m)=25583 logP/logm=0.794 maxend/m=0.0292 maxend/sqrt(mlnm)=4.89 longest x=60242 (J) g=14 (q,qx^3)=(1, -196) n20=0 n10=0
+b=358549 m=2^2*3*29879 P(m)=29879 logP/logm=0.806 maxend/m=0.0625 maxend/sqrt(mlnm)=10.47 longest x=179276 (K) g=4 (q,qx^3)=(1, 8) n20=2 n10=0
+b=358700 m=11*32609 P(m)=32609 logP/logm=0.813 maxend/m=0.0410 maxend/sqrt(mlnm)=6.87 longest x=296340 (J) g=11 (q,qx^3)=(2, 121) n20=0 n10=0
+b=359515 m=2*3^2*19973 P(m)=19973 logP/logm=0.774 maxend/m=0.0556 maxend/sqrt(mlnm)=9.31 longest x=179754 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=359850 m=7*51407 P(m)=51407 logP/logm=0.848 maxend/m=0.0465 maxend/sqrt(mlnm)=7.80 longest x=142205 (K) g=7 (q,qx^3)=(1, 49) n20=0 n10=0
+b=369625 m=2^3*3*15401 P(m)=15401 logP/logm=0.752 maxend/m=0.0417 maxend/sqrt(mlnm)=7.08 longest x=369622 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=370673 m=2^4*23167 P(m)=23167 logP/logm=0.784 maxend/m=0.0625 maxend/sqrt(mlnm)=10.63 longest x=370670 (K) g=4 (q,qx^3)=(1, -8) n20=1 n10=0
+b=371183 m=2*7*26513 P(m)=26513 logP/logm=0.794 maxend/m=0.0571 maxend/sqrt(mlnm)=9.71 longest x=5271 (K) g=7 (q,qx^3)=(1, 49) n20=1 n10=0
+b=371504 m=11*33773 P(m)=33773 logP/logm=0.813 maxend/m=0.0352 maxend/sqrt(mlnm)=5.98 longest x=63426 (J) g=11 (q,qx^3)=(1, -121) n20=0 n10=0
+b=371602 m=3^3*13763 P(m)=13763 logP/logm=0.743 maxend/m=0.0293 maxend/sqrt(mlnm)=4.99 longest x=197748 (K) g=27 (q,qx^3)=(2, 729) n20=0 n10=0
+b=371873 m=2^5*11621 P(m)=11621 logP/logm=0.730 maxend/m=0.0313 maxend/sqrt(mlnm)=5.32 longest x=371870 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=372757 m=2^2*3*31063 P(m)=31063 logP/logm=0.806 maxend/m=0.0625 maxend/sqrt(mlnm)=10.66 longest x=186380 (K) g=4 (q,qx^3)=(1, 8) n20=1 n10=0
+b=372968 m=7*53281 P(m)=53281 logP/logm=0.848 maxend/m=0.0328 maxend/sqrt(mlnm)=5.59 longest x=7966 (J) g=7 (q,qx^3)=(1, 147) n20=0 n10=0
+b=373159 m=2*3^2*20731 P(m)=20731 logP/logm=0.775 maxend/m=0.0556 maxend/sqrt(mlnm)=9.48 longest x=186576 (K) g=18 (q,qx^3)=(2, -54) n20=3 n10=0
+b=382489 m=2^3*3*15937 P(m)=15937 logP/logm=0.753 maxend/m=0.0417 maxend/sqrt(mlnm)=7.19 longest x=382486 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=384017 m=2^4*24001 P(m)=24001 logP/logm=0.784 maxend/m=0.0625 maxend/sqrt(mlnm)=10.80 longest x=384014 (K) g=4 (q,qx^3)=(1, -8) n20=3 n10=0
+b=385377 m=2^5*12043 P(m)=12043 logP/logm=0.731 maxend/m=0.0313 maxend/sqrt(mlnm)=5.41 longest x=385374 (K) g=4 (q,qx^3)=(1, -8) n20=0 n10=0
+b=385407 m=2*7*27529 P(m)=27529 logP/logm=0.795 maxend/m=0.0340 maxend/sqrt(mlnm)=5.89 longest x=48944 (K) g=14 (q,qx^3)=(1, 196) n20=0 n10=0
+b=385584 m=11*35053 P(m)=35053 logP/logm=0.814 maxend/m=0.0425 maxend/sqrt(mlnm)=7.37 longest x=234949 (J) g=11 (q,qx^3)=(1, -121) n20=0 n10=0
+b=386437 m=2^2*3*32203 P(m)=32203 logP/logm=0.807 maxend/m=0.0625 maxend/sqrt(mlnm)=10.83 longest x=193220 (K) g=4 (q,qx^3)=(1, 8) n20=1 n10=0
+b=386814 m=7*55259 P(m)=55259 logP/logm=0.849 maxend/m=0.0584 maxend/sqrt(mlnm)=10.12 longest x=135030 (K) g=7 (q,qx^3)=(2, -49) n20=1 n10=0
+b=386839 m=2*3^2*21491 P(m)=21491 logP/logm=0.775 maxend/m=0.0556 maxend/sqrt(mlnm)=9.63 longest x=193416 (K) g=18 (q,qx^3)=(2, -54) n20=2 n10=0
+b=387208 m=3^3*14341 P(m)=14341 logP/logm=0.744 maxend/m=0.0000 maxend/sqrt(mlnm)=0.00 longest x=0 (-) g=0 (q,qx^3)=None n20=0 n10=0

@@ -26,6 +26,8 @@ def main():
     mode, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     sample = int(sys.argv[4]) if len(sys.argv) > 4 else 50
     d = os.path.join(HERE, 'br_' + mode)
+    if not os.path.exists(os.path.join(HERE, 'probe')):
+        subprocess.run(['cc', '-O2', '-o', 'probe', 'probe.c'], cwd=HERE, check=True)
     primes = mkdig.primes_in(lo, hi)
     want = {9 * M + 1: M for M in primes}
     seen = {}; problems = []; nund = 0; ndig = 0; nprobes = 0

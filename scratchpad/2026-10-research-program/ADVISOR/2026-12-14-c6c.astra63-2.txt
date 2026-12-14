@@ -1,0 +1,1051 @@
+Your measurements are very encouraging. They also reveal a small arithmetic error in my previous answer that is worth correcting before turning to the composite case.
+
+The full collision integral in Section 1.2 of my previous answer is actually \(31/1200\), not \(201/8000\). The *uncovered* collision integral \(8/1125\) was correct, so the prediction for the union is unchanged. The corrected predictions are:
+
+| Quantity | Corrected limit | Your measurement at \(k=19\) |
+|---|---:|---:|
+| \(D/b\) | 0.752889 | 0.75288 |
+| Cube coverage | 0.574167 | 0.57410 |
+| Cube internal loss | 0.043056 | 0.0432 |
+| Square/cube intersection | 0.221278 | 0.22120 |
+| Covariance | −0.008389 | −0.00843 |
+
+That is remarkably good agreement. In particular, the covariance seems to be a real asymptotic phenomenon, just as the collision-density calculation predicts.
+
+On to the composite case.
+
+**My conclusion is that escape (i) is the most promising of the three, but that “large residue” is not the right mathematical distinction.** There is a substantial class of genuinely \(\Theta(p)\)-sized residues for which the CRT obstruction survives. The important distinction is between residues of small and large *rational complexity*, defined below.
+
+I have three results to offer:
+
+1. A precise description of the cube strings for a large-residue construction that retains the square intervals exactly. This gives a concrete experimental family at all five of your requested composite exponents.
+2. An extension of the CRT barrier to large residues of small rational complexity, including certain residues with irrational limiting normalized values. It also applies to the analogous denominator-\((b+1)\) construction.
+3. A further barrier for arbitrarily many active sites, expressed in terms of the nonzero runs of a certain step function. In particular, it rules out a natural class of constructions with **six** active sites, not just three.
+
+I do not have a positive \(3/4\) theorem for composite \(p\). The experimental family below is intended to determine whether the remaining part of escape (i) has the necessary injectivity, not as a claim that it already does.
+
+# 1. Large residues while keeping the square perfect
+
+The first thing I would preserve from the successful construction is not the particular repunit coefficient \(1\), but its square.
+
+Consider
+
+\[
+\boxed{
+n=H b^E+aR_E+t,\qquad a^2\equiv1\pmod p,
+}
+\tag{1}
+\]
+
+where \(0<a<p\).
+
+For composite \(p\), there are nontrivial choices of \(a\). Write
+
+\[
+p=dm,\qquad (d,m)=1,
+\]
+and choose the CRT involution
+\[
+\boxed{
+a\equiv-1\pmod d,\qquad a\equiv1\pmod m.
+}
+\tag{2}
+\]
+
+This is not the transplantation of the aligned parabolas with coefficient \(1\). The square geometry is preserved, but the cube's normalized strings are different objects.
+
+Indeed, the formal leading coefficients of the cube gaps are now
+\[
+a,\quad -2a,\quad a\pmod p,
+\]
+because \(a^3\equiv a\pmod p\).
+
+The distinction between a formal leading coefficient and a normalized base-\(p\) digit becomes decisive here.
+
+## 1.1. First lemma: the cube becomes a quadratic staircase
+
+Here is the exact gap lemma I would use.
+
+**Lemma 1 (quadratic staircase).** Let \(p=b-1\), and let a cube gap have initial residue
+\[
+W=u+pv+p^2w\pmod{p^3},
+\qquad 0\le u,v,w<p.
+\]
+Number the positions in the gap from its high end by \(r=0,1,\ldots\). Define
+\[
+\begin{aligned}
+z(r)&=(v+ur)\bmod p,\\
+y(r)&=\left(
+w+vr+u\binom r2+
+\left\lfloor\frac{v+ur}{p}\right\rfloor
+\right)\bmod p.
+\end{aligned}
+\tag{3}
+\]
+
+Then the actual base-\(b\) digit is
+\[
+\boxed{
+y(r)+
+\left\lfloor
+\frac{y(r)+z(r)}p+
+\frac{z(r)+u}{p^2}+
+\frac{u}{p^3}
+\right\rfloor .
+}
+\tag{4}
+\]
+
+The last floor is either zero or one.
+
+In particular, for (1), the three values of \(u\) are the representatives of \(a,-2a,a\) modulo \(p\).
+
+**Proof.** Expand
+\[
+W(1+p)^r\pmod{p^3}.
+\]
+The coefficients of \(1,p,p^2\), before normalization, are
+\[
+u,\qquad v+ur,\qquad w+vr+u\binom r2.
+\]
+Normalizing the middle coefficient introduces precisely the floor in (3).
+
+For the normalized residue \(U=u+pz+p^2y\), the next base-\(b\) digit of the rational expansion is
+\[
+\left\lfloor \frac{bU}{p^3}\right\rfloor.
+\]
+Substituting \(b=p+1\) gives (4). \(\square\)
+
+As usual, the gap description of a sparse rational root discards a bounded number of digits at each site. The residue-zero case can produce a propagated borrow; this introduces at most an additional exceptional label.
+
+The new object, compared with the prime construction, is the floor **inside** (3), not the final carry in (4).
+
+For \(u=1\), that floor is essentially constant on a gap. For \(u=\Theta(p)\), it has \(\Theta(p)\) jumps.
+
+Thus the relevant map is
+
+\[
+r\longmapsto
+\left[
+u\binom r2+vr+
+\left\lfloor\frac{ur+v}{p}\right\rfloor
+\right]_p.
+\tag{5}
+\]
+
+The previous CRT proof cannot simply be applied to (5). Reducing the quadratic part modulo a prime factor of \(p\) does not control the floor part.
+
+This is the precise opening offered by large residues.
+
+## 1.2. An exact injectivity criterion
+
+There is also a useful way to count the self-collisions without enumerating pairs of positions.
+
+Let \(Y(r)\) denote (5), and fix a positive displacement \(h\). Put
+\[
+uh=pq_h+s_h,\qquad 0\le s_h<p.
+\]
+
+Then
+
+\[
+\boxed{
+Y(r+h)-Y(r)
+\equiv
+uh\,r+vh+u\binom h2+q_h+
+\mathbf 1_{\{z(r)\ge p-s_h\}}
+\pmod p.
+}
+\tag{6}
+\]
+
+Consequently, writing \(g=(uh,p)\), a collision at displacement \(h\) can occur only if one of
+
+\[
+vh+u\binom h2+q_h,\qquad
+vh+u\binom h2+q_h+1
+\tag{7}
+\]
+is divisible by \(g\).
+
+When \(u\) is a unit, as it is for all three strings in (1), \(g=(h,p)\).
+
+This is a genuinely different collision mechanism from that of an ordinary quadratic modulo \(p\). For an ordinary quadratic, the divisibility condition generating CRT collisions is automatic for many displacements. Here the quantity \(q_h\) can destroy it.
+
+For each \(h\), the test consists of solving at most two linear congruences and checking the interval and threshold restrictions. This gives an efficient diagnostic of exactly which CRT divisors are still responsible for self-collisions.
+
+**What I do not know is whether the staircase can destroy enough of these collisions to reach near-injectivity.** Removing the old CRT obstruction is not sufficient: a random-looking staircase would just return us to approximately \(90.6\%\) injectivity in each window.
+
+That is why I would test the pre-carry multiplicities before attempting any optimization of the final carries.
+
+# 2. An explicit family for the five composite exponents
+
+The following construction isolates the effect of the staircase while keeping the square's two intervals essentially perfect.
+
+## 2.1. Setting the square intervals independently
+
+Write
+
+\[
+q=\frac{a^2-1}{p}.
+\]
+
+Use
+\[
+\begin{aligned}
+E&=L-3,\\
+H&=h+pJ+p^2U,\\
+t&=d_0+pT.
+\end{aligned}
+\tag{8}
+\]
+
+The two square gaps, apart from bounded endpoint corrections, have digit values
+
+\[
+q+2ah+r,\qquad
+E-q+2ad_0-r
+\pmod p.
+\tag{9}
+\]
+
+The slopes are exactly \(+1\) and \(-1\), regardless of which CRT involution is used.
+
+For a particularly simple experiment, set
+\[
+A=\lfloor 0.1p\rfloor,\qquad
+B=\lfloor 0.6p\rfloor,
+\]
+and solve
+\[
+\boxed{
+h=(A-q)(2a)^{-1}\pmod p,\qquad
+d_0=(B+q)(2a)^{-1}\pmod p.
+}
+\tag{10}
+\]
+
+The two square intervals will be approximately
+\[
+[0.1,0.3]p,\qquad [0.6,0.8]p.
+\]
+
+These are well separated, and neither wraps around the alphabet boundary.
+
+Choose
+\[
+U=
+\begin{cases}
+\lfloor b^{1/5}\rfloor,&k\equiv1\pmod4,\\
+\lfloor b^{3/5}\rfloor,&k\equiv2\pmod4,\\
+\lfloor b^{2/5}\rfloor,&k\equiv3\pmod4.
+\end{cases}
+\tag{11}
+\]
+
+These head sizes put the root in the correct length interval asymptotically, including the even exponents \(k\equiv2\pmod4\). The code below checks membership exactly.
+
+## 2.2. What the two remaining parameters do
+
+Put
+\[
+\alpha=a+pH,\qquad \beta=-a+pt.
+\]
+
+The initial cube residues are
+\[
+\begin{aligned}
+W_1&=\alpha^3,\\
+W_2&=\alpha^3 b^E+3\alpha^2\beta,\\
+W_3&=-\beta^3 b^{-E}
+\end{aligned}
+\pmod{p^3}.
+\tag{12}
+\]
+
+Here there is an especially useful simplification.
+
+**Lemma 2 (translation freedom).** With \(a,h,d_0\) fixed, varying \(J,T\) leaves the three carry-coordinate strings \(z_i(r)\) unchanged. The three normalized pre-carry strings \(y_i(r)\) undergo the translations
+
+\[
+\boxed{
+3J,\qquad -3J+3T,\qquad -3T
+\pmod p,
+}
+\tag{13}
+\]
+
+respectively.
+
+**Proof.** The variations in \(\alpha,\beta\) modulo \(p^3\) are \(p^2J,p^2T\). In (12), their contributions are obtained from the first derivatives of the cubic expressions modulo \(p\). Using \(a^2\equiv1\pmod p\) and \(b^E\equiv1\pmod p\) gives (13). \(\square\)
+
+This means that **the internal pre-carry injectivity of each individual cube string can be measured once**, before searching over \(J,T\).
+
+The parameters \(J,T\) cannot repair it. They can only improve the interaction among the strings and with the square intervals.
+
+For even \(k\), the translations are restricted to multiples of three because \(3\mid p\). Unlike vertex alignment, however, the construction itself remains well-defined.
+
+## 2.3. Which involutions to try
+
+I would start with these factorizations, and include both \(a\) and \(-a\bmod p\).
+
+| \(k\) | \(p\) | \(d\) to test | \(m=p/d\) |
+|---:|---:|---:|---:|
+| 9 | 511 | 7 | 73 |
+| 10 | 1023 | 3, 11, 31 | 341, 93, 33 |
+| 11 | 2047 | 23 | 89 |
+| 14 | 16383 | 3, 43, 127 | 5461, 381, 129 |
+| 15 | 32767 | 7, 31, 151 | 4681, 1057, 217 |
+
+I am particularly interested in the near-balanced splittings \(31\cdot33\), \(127\cdot129\), and \(151\cdot217\).
+
+The reason for favoring these over the apparently simpler small-factor splittings is the barrier in Section 3 below.
+
+## 2.4. Code for the experiment
+
+This code computes both exact digit coverage and the pre-carry multiplicities from Lemma 1.
+
+The search is deterministic. The seeded generator is only being used to specify a small reproducible set of parameter pairs.
+
+```python
+from random import Random
+from math import gcd
+
+FACTORS = {
+    9:  [7],
+    10: [3, 11, 31],
+    11: [23],
+    14: [3, 43, 127],
+    15: [7, 31, 151],
+}
+
+
+def fifth_root_floor(x):
+    lo, hi = 0, 1
+    while hi**5 <= x:
+        hi *= 2
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if mid**5 <= x:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def involution(p, d):
+    # a = -1 mod d, +1 mod m
+    m = p // d
+    assert gcd(d, m) == 1
+    a = 1 + m * ((-2 * pow(m, -1, d)) % d)
+    a %= p
+    assert a*a % p == 1
+    return a
+
+
+def digit_set(x, k):
+    length = (x.bit_length() + k - 1) // k
+    mask = (1 << k) - 1
+    data = x.to_bytes((x.bit_length() + 7) // 8, 'little')
+
+    s = set()
+    acc = bits = count = 0
+
+    for byte in data:
+        acc |= byte << bits
+        bits += 8
+        while bits >= k and count < length:
+            s.add(acc & mask)
+            acc >>= k
+            bits -= k
+            count += 1
+
+    if count < length:
+        s.add(acc)
+
+    return s, length
+
+
+def parameters(k, a, A, B):
+    b = 1 << k
+    p = b - 1
+    L = (b + 3) // 5
+    E = L - 3
+
+    q = (a*a - 1) // p
+    inv = pow(2*a, -1, p)
+
+    h = ((A-q)*inv) % p
+    d0 = ((B+q)*inv) % p
+
+    exponent = {1: 1, 2: 3, 3: 2}[k % 4]
+    U = fifth_root_floor(b**exponent)
+
+    return E, h, d0, U
+
+
+def make_root(k, a, A, B, J, T):
+    b = 1 << k
+    p = b - 1
+    E, h, d0, U = parameters(k, a, A, B)
+
+    H = h + p*J + p*p*U
+    t = d0 + p*T
+    bE = 1 << (k*E)
+
+    n = H*bE + a*((bE-1)//p) + t
+    return n
+
+
+def precarry(k, a, A, B):
+    # J=T=0 suffices for individual string multiplicities.
+    b = 1 << k
+    p = b - 1
+    M = p**3
+    E, h, d0, U = parameters(k, a, A, B)
+
+    alpha = a + p*h
+    beta = -a + p*d0
+
+    W = [
+        pow(alpha, 3, M),
+        (pow(alpha, 3, M)*pow(b, E, M)
+         + 3*alpha*alpha*beta) % M,
+        (-beta**3 * pow(b, -E, M)) % M,
+    ]
+
+    ratios = []
+
+    for w in W:
+        S = set()
+        for r in range(E):
+            S.add(w // (p*p))
+            w = (w*b) % M
+        ratios.append(len(S)/E)
+
+    return ratios
+
+
+def experiment(k, trials=64):
+    b = 1 << k
+    p = b - 1
+    L = (b + 3) // 5
+
+    A = p // 10
+    B = 3*p // 5
+
+    for d in FACTORS[k]:
+        a0 = involution(p, d)
+
+        for a in (a0, p-a0):
+            rng = Random(100000*k + a)
+
+            ratios = precarry(k, a, A, B)
+            scores = []
+            cube_scores = []
+            square_scores = []
+            best = None
+
+            for _ in range(trials):
+                J = rng.randrange(p)
+                T = rng.randrange(p)
+                n = make_root(k, a, A, B, J, T)
+
+                x = n*n
+                S, ls = digit_set(x, k)
+                C, lc = digit_set(x*n, k)
+
+                assert (n.bit_length()+k-1)//k == L
+                assert ls + lc == b
+
+                D = len(S | C)
+                scores.append(D/b)
+                cube_scores.append(len(C)/b)
+                square_scores.append(len(S)/b)
+
+                if best is None or D > best[0]:
+                    best = (D, J, T)
+
+            print(
+                "k", k, "d", d, "a", a,
+                "precarry", [round(x, 5) for x in ratios],
+                "square", round(sum(square_scores)/trials, 5),
+                "cube", round(sum(cube_scores)/trials, 5),
+                "mean", round(sum(scores)/trials, 5),
+                "best", round(best[0]/b, 5),
+                "J,T", best[1:],
+            )
+
+
+for k in (9, 10, 11, 14, 15):
+    experiment(k)
+```
+
+### My numerical prediction
+
+I have not run the code. These are deliberately modest predictions, based on the hypothesis that the staircase destroys the worst CRT degeneracies without producing a permutation-like sequence.
+
+| \(k\) | Predicted typical \(D/b\), better splittings | Predicted best over this small search |
+|---:|---:|---:|
+| 9 | 0.65–0.68 | 0.69–0.73 |
+| 10 | 0.65–0.68 | 0.68–0.72 |
+| 11 | 0.65–0.68 | 0.68–0.71 |
+| 14 | 0.65–0.68 | 0.67–0.70 |
+| 15 | 0.65–0.68 | 0.67–0.70 |
+
+I would expect the more balanced splittings to have individual pre-carry injectivity closer to \(0.90\)–\(0.93\) than to \(0.98\).
+
+There are two particularly informative outcomes:
+
+* **Positive surprise:** at \(k=14\) or \(15\), all three pre-carry ratios exceed \(0.97\) for some \(a\). That would refute my random-staircase expectation and make this family a serious candidate for extending the prime mechanism. I would immediately investigate the displacement congruences (6) for that \(a\), before optimizing \(J,T\).
+* **Negative surprise:** even the balanced splittings have an individual pre-carry ratio below \(0.80\), or their cube coverage remains near the \(0.293\) you measured at \(k=15\). That would indicate that the staircase is retaining substantially more CRT structure than my heuristic anticipates.
+
+One should distinguish these outcomes from the final score. A good score obtained despite poor internal pre-carry injectivity would point to a different mechanism from the one we are trying to transfer.
+
+# 3. Why some genuinely large residues still cannot work
+
+There is a substantial extension of the previous barrier that applies directly to this experiment.
+
+## 3.1. The right notion of a small residue
+
+For an integer \(a\) modulo \(p\), let
+\[
+\|a\|_p=\min_{j\in\mathbb Z}|a-jp|.
+\]
+
+For a vector of sparse coefficients \(c_1,\ldots,c_s\), define its simultaneous rational complexity by
+
+\[
+\boxed{
+\mathcal H_p(c_1,\ldots,c_s)=
+\min_{D\ge1}
+\max\bigl(D,\|Dc_1\|_p,\ldots,\|Dc_s\|_p\bigr).
+}
+\tag{14}
+\]
+
+This is the quantity relevant to the CRT obstruction.
+
+For example, a residue of the form
+\[
+a=\frac{2p+1}{3}
+\]
+when integral is of size \(\Theta(p)\), but has rational complexity at most three.
+
+More generally, for the CRT involution (2),
+\[
+da\equiv d\pmod p,\qquad
+ma\equiv-m\pmod p.
+\]
+Therefore
+\[
+\boxed{\mathcal H_p(a)\le\min(d,m).}
+\tag{15}
+\]
+
+A residue can be very large as an integer and still be a low-complexity staircase.
+
+## 3.2. The support theorem
+
+Let \(P\) denote either \(b-1\) or \(b+1\).
+
+Consider a normalized quadratic staircase of length \(O(P)\),
+\[
+y(r)=
+\left[
+w+vr+u\binom r2+
+\left\lfloor\frac{v+ur}{P}\right\rfloor
+\right]_P.
+\tag{16}
+\]
+
+For \(b+1\), one uses the analogous signed expansion, or splits into even and odd positions; the same support argument applies.
+
+**Lemma 3 (rational-complexity sieve).** Suppose there are integers \(D\ge1\), \(F\ne0\) such that
+\[
+Du\equiv F\pmod P.
+\tag{17}
+\]
+
+Let \(q_1,\ldots,q_t\) be distinct odd prime divisors of \(P\) not dividing \(DF\).
+
+Then the number of distinct actual digits in the string is at most
+
+\[
+\boxed{
+O\left(
+(D+|F|)P
+\prod_{j=1}^t\frac{q_j+1}{2q_j}
+\right).
+}
+\tag{18}
+\]
+
+The implicit constant depends only on the length bound for the string.
+
+The linear and constant coefficients \(v,w\) may be completely arbitrary.
+
+### Proof
+
+Write
+\[
+Du=hP+F.
+\]
+
+Partition the positions according to their residue modulo \(D\):
+\[
+r=Dm+s,\qquad 0\le s<D.
+\]
+
+Then the floor in (16) becomes
+\[
+\begin{aligned}
+\left\lfloor\frac{v+u(Dm+s)}P\right\rfloor
+&=
+hm+
+\left\lfloor
+\frac{v+us+Fm}{P}
+\right\rfloor.
+\end{aligned}
+\tag{19}
+\]
+
+For fixed \(s\), the remaining floor takes at most
+\[
+O\left(1+\frac{|F|}{D}\right)
+\]
+different values because \(m=O(P/D)\).
+
+Over all \(s\), (16) consequently decomposes into
+\[
+O(D+|F|)
+\]
+ordinary quadratic images modulo \(P\).
+
+The quadratic coefficient of each image, doubled, is
+\[
+D^2u\equiv DF\pmod P.
+\]
+
+It is nonzero modulo every selected \(q_j\). Each quadratic image therefore occupies at most
+\[
+\frac{q_j+1}{2}
+\]
+residue classes modulo \(q_j\).
+
+CRT gives the product in (18). The final carry at most doubles the support, proving the result. \(\square\)
+
+This lemma answers one of your questions directly: **a large leading coefficient does not by itself restore an injective string.** A leading coefficient lying close to a rational fraction of \(P\) with small denominator is still subject to essentially the same sieve.
+
+The new argument does not require that the staircase have a bounded number of jumps. It can have \(\Theta(P)\) jumps. It requires only that those jumps become simple after passing to a small number of arithmetic subsequences.
+
+## 3.3. Applying this to sparse rational roots
+
+Consider once more
+\[
+n=\frac{\sum_i c_i b^{e_i}}{p}.
+\]
+
+Suppose that for some common \(D\),
+\[
+Dc_i\equiv a_i\pmod p,\qquad
+|a_i|\le H,\qquad D\le H.
+\tag{20}
+\]
+
+For a cube gap, let \(u\) be its formal quadratic coefficient.
+
+Then
+\[
+D^3u\equiv F\pmod p,
+\tag{21}
+\]
+where \(F\) is the corresponding cumulative cubic coefficient formed from the ordinary integers \(a_i\).
+
+For a bounded number of sites,
+\[
+|F|=O(H^3).
+\]
+
+If \(F\ne0\), Lemma 3 gives the support estimate
+\[
+O\left(
+H^3p
+\prod_j\frac{q_j+1}{2q_j}
+\right),
+\tag{22}
+\]
+where factors dividing \(D F\) have been omitted.
+
+This also gives an analogue for the square: whenever the corresponding cumulative square coefficient formed from the \(a_i\) is zero, the formal square slope has additive order at most \(D^2\) modulo \(p\). Such a square gap contributes only \(O(D^2)\) labels, even after normalization and carrying.
+
+Thus the geometry of the previous three-site barrier survives simultaneous rational scaling.
+
+## 3.4. The extended three-site barrier
+
+Let
+\[
+k_r=\prod_{\substack{q\ \mathrm{prime}\\r<q\le2r}} q,
+\qquad
+t_r=\pi(2r)-\pi(r).
+\]
+
+Exactly as before, \(2^{k_r}-1\) has at least \(t_r\) distinct prime divisors exceeding \(2r\).
+
+Here is a quantitative extension of the previous theorem.
+
+**Theorem 1.** Fix the number of sites and a polynomial bound on the sizes of the sparse coefficients. Along the sequence \(k_r\), suppose there is a simultaneous representation (20) with
+\[
+\boxed{H\le 2^{t_r/4}}
+\tag{23}
+\]
+and at most three nonzero \(a_i\).
+
+Then
+\[
+\boxed{D(n)\le(0.6+o(1))b.}
+\tag{24}
+\]
+
+If there are two nonzero \(a_i\) whose separation is \(L-o(b)\), then
+\[
+\boxed{D(n)\le(0.4+o(1))b.}
+\tag{25}
+\]
+
+### Proof
+
+For every genuinely quadratic gap, the nonzero integer \(D^3F\) has logarithmic size \(O(t_r)\).
+
+Since the selected prime divisors of \(p\) all exceed \(2r\), at most
+\[
+O(t_r/\log r)=o(t_r)
+\]
+of them can divide \(D^3F\).
+
+The product in (22) is therefore at most
+\[
+2^{-t_r+o(t_r)}.
+\]
+
+The factor \(H^3\) is at most \(2^{3t_r/4}\). Thus every genuinely quadratic gap contributes \(o(b)\) labels, uniformly over the coefficient choices.
+
+The number of labels from a zero-slope square gap is also \(o(b)\).
+
+Finally, integrality of the root gives
+\[
+\sum_i a_i\equiv0\pmod p.
+\]
+Since the ordinary sum is \(o(p)\), it is zero as an integer.
+
+The cumulative-coefficient geometry in the previously proved three-site lemma applies to these ordinary integer coefficients without change. If their extreme sites are separated by \(m\), the same calculation gives
+\[
+D(n)\le 2m+3L-\frac52m+o(b)
+\le0.6b+o(b).
+\]
+
+For two active sites, all of the interior cube span is genuinely quadratic, giving the stronger conclusion when the span is \(L-o(b)\). \(\square\)
+
+The growing bound (23) is not intrinsic. I chose it because it makes the proof transparent.
+
+### A consequence for the proposed involution experiment
+
+Suppose an involution is obtained by reversing the sign modulo a fixed small factor, however large the representative \(a\) happens to be.
+
+For example, take \(a\equiv-1\pmod7\) and \(a\equiv1\pmod{p/7}\) whenever that CRT decomposition is available.
+
+Then \(7a\equiv7\pmod p\).
+
+Such a construction is still a bounded-rational-complexity construction. One can choose a sieve sequence of exponents that are multiples of \(3\), with the remaining factors as above, to which (25) applies.
+
+In particular, a fixed small-factor sign reversal is **not** an all-exponents solution, even if it produces impressive results at moderate bases.
+
+This is the mathematical reason I prefer the balanced CRT splittings for the experiment. They are not automatically in the low-complexity class.
+
+---
+
+# 4. What happens with four or more active sites?
+
+The previous barrier used a somewhat laborious classification of the cumulative coefficients of a three-term cube. There is another argument, using reduction modulo three, that works for arbitrarily many sites and gives a useful general criterion.
+
+It does not cover every possible coefficient pattern, but it rules out a number of natural multi-block strategies without having to enumerate their cube gaps.
+
+## 4.1. A Frobenius support lemma
+
+Let
+\[
+A(X)=\sum_i a_iX^{e_i}
+\]
+be the sparse polynomial of ordinary integer representatives after the rational scaling above. We have \(A(1)=0\).
+
+Define
+\[
+G(X)=\frac{A(X)}{1-X},
+\quad
+B(X)=\frac{A(X)^2}{1-X},
+\quad
+C(X)=\frac{A(X)^3}{1-X}.
+\tag{26}
+\]
+
+All three are ordinary polynomials.
+
+Their coefficients have direct interpretations:
+
+* \(G\) is the step function of cumulative active-site coefficients.
+* \(B\) is the sequence of formal square gap slopes.
+* \(C\) is the sequence of formal cube gap quadratic coefficients.
+
+Write \(\operatorname{supp}\) for the set of nonzero coefficients, and let
+\[
+\begin{aligned}
+s_2&=|\operatorname{supp}B|,\\
+s_3&=|\operatorname{supp}C|,\\
+f_3&=|\{j:[X^j]G\not\equiv0\pmod3\}|.
+\end{aligned}
+\]
+
+**Lemma 4 (Frobenius support).**
+\[
+\boxed{s_3\ge3f_3.}
+\tag{27}
+\]
+
+**Proof.** In \(\mathbb F_3[X]\),
+\[
+A(X)^3=A(X^3).
+\]
+
+Consequently
+\[
+\begin{aligned}
+C(X)
+&\equiv \frac{A(X^3)}{1-X}\\
+&=(1+X+X^2)\frac{A(X^3)}{1-X^3}\\
+&=(1+X+X^2)G(X^3)\pmod3.
+\end{aligned}
+\]
+
+Every nonzero coefficient of \(G\) modulo three therefore produces three nonzero coefficients of \(C\) modulo three. These triples are disjoint. \(\square\)
+
+Notice that this argument uses reduction of the **ordinary integer coefficients modulo three**, not the condition \(3\mid p\). It works equally well when \(p\) is odd and coprime to three.
+
+## 4.2. A general barrier criterion
+
+Combining the support lemma with the CRT sieve gives the following.
+
+**Theorem 2.** Under the rational-complexity hypotheses of Theorem 1, but with any fixed number of active sites, one has along the sieve sequence
+
+\[
+\boxed{
+D(n)\le 3L+s_2-s_3+o(b)
+\le 3L+s_2-3f_3+o(b).
+}
+\tag{28}
+\]
+
+In particular, since \(s_2\le2L+O(1)\),
+\[
+\boxed{
+D(n)\le b-3f_3+o(b).
+}
+\tag{29}
+\]
+
+The proof is simply that the square can contribute substantially only on its nonzero-slope support, and the cube can contribute substantially only on the complement of its nonzero-quadratic support.
+
+The consequence is that if
+\[
+f_3\ge\left(\frac5{12}+\epsilon\right)L,
+\]
+then
+\[
+\frac{D(n)}b
+\le\frac34-\frac{3\epsilon}{5}+o(1).
+\tag{30}
+\]
+
+This is a necessary structural condition on an attempted multi-block escape:
+
+> Along the bad composite sequence, the cumulative active-site coefficient must vanish modulo three on at least about \(58.33\%\) of the root's length, unless one escapes the rational-complexity sieve.
+
+For example, suppose there are ten active sites, but the cumulative coefficients modulo three are nonzero on two thirds of the root. Then the bound is
+\[
+\frac{D(n)}b\le0.6+o(1).
+\]
+
+The number of sites by itself is not the decisive consideration.
+
+## 4.3. A six-active-site barrier
+
+There is a further consequence for roots made from separated runs, even when most of the root is inactive.
+
+Suppose the step function \(G\) consists of \(r\) disjoint nonzero constant runs of lengths
+\[
+\ell_1,\ldots,\ell_r,
+\]
+and every run value is a unit modulo three, after dividing the integer coefficients by their common gcd if needed.
+
+Let
+\[
+f=\sum_i\ell_i.
+\]
+
+Then \(f_3=f\), and Lemma 4 gives
+\[
+s_3\ge3f.
+\]
+
+On the other hand,
+\[
+B=(1-X)G^2.
+\]
+
+Every unordered pair of runs of \(G\) contributes an interval to the possible support of \(B\), of length at most \(\ell_i+\ell_j\). Thus
+
+\[
+s_2\le
+\sum_{1\le i\le j\le r}(\ell_i+\ell_j)
+=(r+1)f.
+\tag{31}
+\]
+
+We also have \(s_2\le2L+O(1)\).
+
+It follows that
+
+\[
+D(n)\le3L+\min\{(r+1)f,2L\}-3f+o(b).
+\tag{32}
+\]
+
+Maximizing the right side over \(f\) gives:
+
+| Number of nonzero runs \(r\) | Maximum number of active sites for separated runs | Asymptotic upper bound for \(D/b\) |
+|---:|---:|---:|
+| 1 | 2 | \(0.600\) |
+| 2 | 4 | \(0.600\) |
+| 3 | 6 | \(0.700\) |
+| 4 | 8 | \(0.760\) |
+| 5 | 10 | \(0.800\) |
+
+In particular:
+
+**Corollary.** A sparse construction consisting of at most three separated nonzero constant runs, with run values nonzero modulo three in the scaled ordinary coefficient representation, cannot reach \(3/4\) on all admissible exponents. Its coverage is bounded by
+\[
+\boxed{D(n)\le(0.7+o(1))b}
+\]
+on the sieve sequence.
+
+This includes three separated runs of arbitrary signs and bounded rational-complexity amplitudes satisfying the stated modulo-three condition. Their locations and lengths can be arbitrary.
+
+The argument has an interesting implication for the next case: even four separated runs have only a \(0.76\) ceiling in this relaxation, and attaining that ceiling requires both
+
+\[
+f\sim\frac25L
+\]
+and almost maximal efficiency in the sumset support of the square.
+
+So merely adding enough runs to generate many linear cube gaps is considerably more constrained than the parameter count alone suggests.
+
+### What this does not prove
+
+It does not settle all four-active-site polynomials. For example, a four-site polynomial with three nonzero cumulative levels, some of which are divisible by three, might evade the Frobenius bound while having sufficiently large square support.
+
+Nor does (32) prove that eight active sites can succeed. The \(0.76\) in the table is an upper bound from a relaxation, not an achievable value.
+
+I would regard the exact remaining support problem as
+
+\[
+\boxed{
+\sup_{A(1)=0}
+\left(
+|\operatorname{supp}(A^2/(1-X))|
+-
+|\operatorname{supp}(A^3/(1-X))|
+\right)
+}
+\tag{33}
+\]
+
+for a given bound on the degree and number of terms of \(A\).
+
+For the sparse bounded-complexity approach to survive at all, this difference must be at least approximately \(3L/4\). Even satisfying that support condition would not yet address injectivity of the surviving linear cube strings.
+
+# 5. Does replacing \(b-1\) by \(b+1\) avoid the sieve?
+
+Not for bounded-rational-complexity coefficients.
+
+There is a simultaneous bad sequence for both denominators.
+
+Use the same odd exponents
+\[
+k_r=\prod_{r<q\le2r,\ q\text{ prime}}q.
+\]
+
+For each such prime \(q\), since \(k_r/q\) is odd,
+\[
+2^q+1\mid2^{k_r}+1.
+\]
+
+For distinct \(q,q'\),
+\[
+\gcd(2^q+1,2^{q'}+1)=3.
+\]
+
+Moreover, for primes \(q>3\), the factor \(3\) occurs to exactly the first power in \(2^q+1\). The remaining factors of these numbers are pairwise coprime, and each has prime divisors of order \(2q\) for the element \(2\).
+
+Thus \(b+1\), just like \(b-1\), has at least \(t_r\) distinct prime factors tending to infinity on this sequence.
+
+For a denominator \(P=b+1\), write
+\[
+b=-1+P=-(1-P).
+\]
+
+After splitting an orbit into even and odd positions, the same binomial expansion produces quadratic staircases with signed coefficients. The normalization floor can again be partitioned as in (19).
+
+The final base conversion now introduces a carry of zero or minus one rather than zero or plus one, which is immaterial to a support bound.
+
+The sparse coefficients that enter the ordinary polynomial are the signed representatives
+\[
+a_i\equiv D(-1)^{e_i}c_i\pmod{b+1}.
+\]
+
+Their sum is zero for the same integrality reason as before.
+
+Consequently the preceding support barriers have denominator-\((b+1)\) analogues, on the **same** infinite sequence.
+
+This rules out a strategy that simply chooses whichever of \(b-1\) and \(b+1\) has the more favorable factorization, while retaining a fixed bounded-complexity sparse construction for each.
+
+It does **not** rule out a genuinely mixed-denominator construction. In that case the two normalization floors interact, and the support of their sum need not be controlled by the individual supports.
+
+# 6. Which direction I would pursue
+
+I would prioritize the large-residue experiment, with one qualification: the objective should initially be to find *injective quadratic staircases*, not to maximize \(D\).
+
+There are now three mathematically distinct regimes:
+
+| Regime | Cube-gap object | Status |
+|---|---|---|
+| Bounded coefficient | Ordinary quadratic plus bounded corrections | CRT obstruction |
+| Large coefficient, low rational complexity | Bounded or slowly growing union of quadratic images | Extended CRT obstruction |
+| Large coefficient, high rational complexity | Genuine quadratic staircase | Injectivity unresolved |
+
+The third regime is where I think the prime mechanism has the best chance of surviving on composite moduli. It keeps the perfect square intervals and the two-parameter translation freedom, yet the normalization floor in the cube is no longer a small perturbation of a CRT quadratic.
+
+There is, however, one additional obstacle even if the pre-carry injectivity experiment succeeds. In the prime construction the carry coordinates traverse a few simple intervals, which produces a localized collision-density function. For a high-complexity staircase, the carry coordinates
+\[
+z(r)=(v+ur)\bmod p
+\]
+may become nearly uniformly distributed around the circle. If that happens, the carry-density function approaches the one obtained from \(F(z)=0.6z\). The collisions still have a nonconstant density in the output label, but it is much less localized. We would then have to establish whether the permitted square placements can hide enough of that density.
+
+So there are two separate tests:
+
+1. **Does the internal normalization floor break the CRT multiplicities without generating random-map multiplicities?**
+2. **If so, does the resulting carry-coordinate geometry retain sufficient localization to hide the remaining collisions?**
+
+The code in Section 2 separates the first question from the second.
+
+My strongest unconditional conclusion is the extended barrier: small rational complexity, rather than small integer coefficients, is the actual restriction behind the CRT argument. And adding active sites does not automatically solve that problem, as witnessed by the six-site \(0.7\) bound.
+
+I would not yet conclude that \(3/4\) is the wrong target for composite bases. But after these extensions, I would be quite skeptical of any proposed all-exponents construction that does not explain explicitly why its normalized cube gaps escape both the rational-complexity sieve and the Frobenius support bound.

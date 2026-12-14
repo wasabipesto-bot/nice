@@ -45,7 +45,7 @@ def main():
     for (q0, t) in sorted(MA):
         rs = [r for r in rows if r[1] == q0 and abs(r[2]) == t]
         if not rs: print('  (%d; +-%d): no digit' % (q0, t)); continue
-        ends = [(float(r[5][1]), r[0], r[3], r[4]) for r in rs]
+        ends = [(float(r[5][1]) if r[5][1] != 'na' else -1.0, r[0], r[3], r[4]) for r in rs]      # 'na': ends not computed (large M)
         eb = max(e for e in ends if e[1] >= 500000) if any(e[1] >= 500000 for e in ends) else (0, 0, 0, '')
         ea = max(ends)
         vmin = min(r[7]['max']['val'] for r in rs if r[7].get('max'))

@@ -1,0 +1,75 @@
+# group, bases, bases with an end >= m/10 (E line with end >= ceil(m/10)), fraction; pairs; words
+all          bases  720000  long>=m/10 in  32380 (0.0450)  pairs  24235 in 13802 bases  words 578
+nonsmooth13  bases  548697  long>=m/10 in  32372 (0.0590)  pairs  24235 in 13802 bases  words 578
+smooth12     bases  170645  long>=m/10 in      8 (0.0000)  pairs      0 in 0 bases  words 0
+smooth13     bases   24272  long>=m/10 in      8 (0.0003)  pairs      0 in 0 bases  words 0
+2a3b         bases      41  long>=m/10 in      8 (0.1951)  pairs      0 in 0 bases  words 0
+2a           bases       3  long>=m/10 in      0 (0.0000)  pairs      0 in 0 bases  words 0
+omega5       bases   18071  long>=m/10 in      0 (0.0000)  pairs      0 in 0 bases  words 0
+
+# smooth13 bases: every E line (end >= h or pass-2 cut), with class (g, tau = x^3 mod m centred), end/m
+E b=118099 m=2*3^10 x=78729 J=13123 end/m=0.1111 g=9 tau=-27 x/m=0.66664
+E b=118099 m=2*3^10 x=78735 J=13123 end/m=0.1111 g=9 tau=27 x/m=0.66669
+E b=147457 m=2^14*3^2 x=147453 J=16382 end/m=0.1111 g=9 tau=-27 x/m=0.99998
+E b=147457 m=2^14*3^2 x=147453 K=16387 end/m=0.1111 g=9 tau=-27 x/m=0.99998
+E b=177148 m=3^11 x=118095 J=19684 end/m=0.1111 g=9 tau=-27 x/m=0.66665
+E b=177148 m=3^11 x=118101 J=19684 end/m=0.1111 g=9 tau=27 x/m=0.66668
+E b=294913 m=2^15*3^2 x=294909 J=32766 end/m=0.1111 g=9 tau=-27 x/m=0.99999
+E b=294913 m=2^15*3^2 x=294909 K=32771 end/m=0.1111 g=9 tau=-27 x/m=0.99999
+E b=354295 m=2*3^11 x=236193 J=39367 end/m=0.1111 g=9 tau=-27 x/m=0.66666
+E b=354295 m=2*3^11 x=236199 J=39367 end/m=0.1111 g=9 tau=27 x/m=0.66668
+E b=393217 m=2^17*3 x=53529 J=42147 end/m=0.1072 g=3 tau=9 x/m=0.13613
+E b=531442 m=3^12 x=354291 J=59050 end/m=0.1111 g=9 tau=-27 x/m=0.66666
+E b=531442 m=3^12 x=354297 J=59050 end/m=0.1111 g=9 tau=27 x/m=0.66667
+E b=589825 m=2^16*3^2 x=589821 J=65534 end/m=0.1111 g=9 tau=-27 x/m=0.99999
+E b=589825 m=2^16*3^2 x=589821 K=65539 end/m=0.1111 g=9 tau=-27 x/m=0.99999
+
+# smooth13 class counts of long digits: [((9, -27), 10), ((9, 27), 4), ((3, 9), 1)]
+
+# 2a3b and 2a bases in range: m, number of E lines, max end/m
+b=104977 m={2: 4, 3: 8} E=0 maxend/m=0.0000 pairs=0
+b=110593 m={2: 12, 3: 3} E=0 maxend/m=0.0000 pairs=0
+b=118099 m={2: 1, 3: 10} E=2 maxend/m=0.1111 pairs=0
+b=124417 m={2: 9, 3: 5} E=0 maxend/m=0.0000 pairs=0
+b=131073 m={2: 17} E=0 maxend/m=0.0000 pairs=0
+b=139969 m={2: 6, 3: 7} E=0 maxend/m=0.0000 pairs=0
+b=147457 m={2: 14, 3: 2} E=2 maxend/m=0.1111 pairs=0
+b=157465 m={2: 3, 3: 9} E=0 maxend/m=0.0000 pairs=0
+b=165889 m={2: 11, 3: 4} E=0 maxend/m=0.0000 pairs=0
+b=177148 m={3: 11} E=2 maxend/m=0.1111 pairs=0
+b=186625 m={2: 8, 3: 6} E=0 maxend/m=0.0000 pairs=0
+b=196609 m={2: 16, 3: 1} E=0 maxend/m=0.0000 pairs=0
+b=209953 m={2: 5, 3: 8} E=0 maxend/m=0.0000 pairs=0
+b=221185 m={2: 13, 3: 3} E=0 maxend/m=0.0000 pairs=0
+b=236197 m={2: 2, 3: 10} E=0 maxend/m=0.0000 pairs=0
+b=248833 m={2: 10, 3: 5} E=0 maxend/m=0.0000 pairs=0
+b=262145 m={2: 18} E=0 maxend/m=0.0000 pairs=0
+b=279937 m={2: 7, 3: 7} E=0 maxend/m=0.0000 pairs=0
+b=294913 m={2: 15, 3: 2} E=2 maxend/m=0.1111 pairs=0
+b=314929 m={2: 4, 3: 9} E=0 maxend/m=0.0000 pairs=0
+b=331777 m={2: 12, 3: 4} E=0 maxend/m=0.0000 pairs=0
+b=354295 m={2: 1, 3: 11} E=2 maxend/m=0.1111 pairs=0
+b=373249 m={2: 9, 3: 6} E=0 maxend/m=0.0000 pairs=0
+b=393217 m={2: 17, 3: 1} E=1 maxend/m=0.1072 pairs=0
+b=419905 m={2: 6, 3: 8} E=0 maxend/m=0.0000 pairs=0
+b=442369 m={2: 14, 3: 3} E=0 maxend/m=0.0000 pairs=0
+b=472393 m={2: 3, 3: 10} E=0 maxend/m=0.0000 pairs=0
+b=497665 m={2: 11, 3: 5} E=0 maxend/m=0.0000 pairs=0
+b=524289 m={2: 19} E=0 maxend/m=0.0000 pairs=0
+b=531442 m={3: 12} E=2 maxend/m=0.1111 pairs=0
+b=559873 m={2: 8, 3: 7} E=0 maxend/m=0.0000 pairs=0
+b=589825 m={2: 16, 3: 2} E=2 maxend/m=0.1111 pairs=0
+b=629857 m={2: 5, 3: 9} E=0 maxend/m=0.0000 pairs=0
+b=663553 m={2: 13, 3: 4} E=0 maxend/m=0.0000 pairs=0
+b=708589 m={2: 2, 3: 11} E=0 maxend/m=0.0000 pairs=0
+b=746497 m={2: 10, 3: 6} E=0 maxend/m=0.0000 pairs=0
+b=786433 m={2: 18, 3: 1} E=0 maxend/m=0.0000 pairs=0
+b=839809 m={2: 7, 3: 8} E=0 maxend/m=0.0000 pairs=0
+b=884737 m={2: 15, 3: 3} E=0 maxend/m=0.0000 pairs=0
+b=944785 m={2: 4, 3: 10} E=0 maxend/m=0.0000 pairs=0
+b=995329 m={2: 12, 3: 5} E=0 maxend/m=0.0000 pairs=0
+
+# max end/m among E lines by group (only bases with an E line)
+nonsmooth13 n 32372 max 0.1251 at 100025 median 0.1250
+smooth12 n 8 max 0.1111 at 147457 median 0.1111
+smooth13 n 8 max 0.1111 at 147457 median 0.1111

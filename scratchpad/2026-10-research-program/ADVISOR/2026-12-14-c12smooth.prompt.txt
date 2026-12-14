@@ -1,0 +1,102 @@
+Digits of squares and cubes in base b when b − 1 has no large prime factor. Every tool we have needs a large prime factor of b − 1; the data say that the smooth case is the easy one in truth and the hard one for proofs. I would like one route worked out in depth, not a survey. "Proved" below means a written proof that an independent reader checked; "measured" means exact integer computation over every digit.
+
+=====================================================================================================
+1. SETTING
+=====================================================================================================
+
+Base b ≥ 3, m = b − 1. n is NICE in base b if the base-b digits of n² and n³ together are 0, 1, ..., m, each exactly once. This forces n to have L = ⌈b/5⌉ digits, and no nice number exists when 5 | m. Since b ≡ 1 (mod m), n² + n³ ≡ m(m+1)/2 (mod m); this "digit-sum congruence" kills every base with m ≡ 2 (mod 4) outright, and when 4 | m and n is even it forces v₂(m) odd ≥ 3.
+
+A two-run root is n = [a]^u [c]^v: u copies of the digit a, then v copies of c, with a ≠ c, a ≠ 0, u + v = L. Conjecture: the only nice two-run root in any base is 69 in base 10. It is verified for every b ≤ 10⁶ (two independent programs to 10⁵, one to 10⁶; all digits, exact).
+
+THE TWO ENDS (proved). For a digit 1 ≤ x < m write x² = q₂m + s (0 ≤ s < m), X = x³, g = gcd(x², m), d = gcd(X, m), and for an integer k
+
+    φ(k) = X·C(k,2)/m + X·k/m² + X/m³   (mod 1).
+
+- LOW END. The low v digits of n² and n³ depend only on (c, v): they are the first v b-adic digits of c²/m² and of −c³/m³. Square digit k ≥ 2 is N_k + [N_k ≥ s] with N_k = ((k+1)s − q₂ − 1) mod m: an arithmetic progression mod m with step s, lifted by one on an arc. Cube digit j ≥ 0 is ⌊b·φ(−j−1)⌋. J(x) = the largest v ≤ L − 1 such that these 2v digits are pairwise distinct.
+- HIGH END. For a < m, the digits z₂+1, ..., u−3 after the point of (a/m)², and z₃+1, ..., u−4 of (a/m)³ (z₂ ≤ 1, z₃ ≤ 2 leading zeros), are digits of n² and n³ ("forced digits"). Square digit j of (a/m)² is N + [N + s ≥ m], N = (q₂ + (j−1)s) mod m; cube digit j is ⌊b·φ(j−1)⌋. K(a) = the largest u for which the forced digits are pairwise distinct.
+- REDUCTION: a nice two-run root needs u ≤ K(a), v ≤ J(c), u + v = L. An "end-passing pair" is a ≠ c with K(a) + J(c) ≥ L. Since L ≥ (m+1)/5, one of the two ends must be ≥ m/10. So:
+
+    (★) If every digit x of base b has J(x) < m/10 and K(x) < m/10, then base b has no nice two-run root.
+
+An end of length N is therefore: N consecutive terms of a lifted AP mod m (step s), and N consecutive values ⌊b·φ(k)⌋ of a quadratic phase whose coefficients have denominators dividing m³, all 2N values distinct. Square–square, square–cube and cube–cube coincidences all end the run.
+
+FREE BOUND (square period). The AP has period m/g, so J(x), K(x) ≤ m/g + 5. Hence (★) only concerns digits with g = gcd(x², m) ≤ 9.
+
+=====================================================================================================
+2. WHAT IS PROVED, AND WHAT EACH PROOF NEEDS
+=====================================================================================================
+
+(P1) The certificate (proved, every m). If an end has length ≥ E, put T = ⌊(E−5)/2⌋, n₂ = ⌈T/2⌉. Take the minorant f(z) = sinc²(2z)/(1 − 4z²): f ≤ 0 off (−1/2, 1/2), f(0) = 1, and F = f̂ ≥ 0 is supported in [−2, 2] with F(t) = (2 − |t| + sin(π|t|)/π)/4, F(0) = 1/2. Split the T square values by a median split into two halves of size n₂ with a fixed sign of the differences, so that the law of the square digits has transform V(h) = P(h)·Q(h) (two normalised exponential sums of distinct residues). Put U(h) = Σ_κ w_T(κ)·e(h·φ(k₀+κ)), Fejér weights w_T(κ) = (T − |κ|)₊/T² on the cube positions. Distinctness of every (square, cube) pair of digits gives
+
+    1/2 − 8/b³ ≤ Σ_{0<|h|<2m} F(h/b)·|V(h)|·|U(h)|,  and  Σ_{h≠0} F(h/b)|V(h)| ≤ b/n₂ − 1/2 ≈ 2b/T
+
+(Poisson plus Cauchy–Schwarz; the second bound is attained). Only square–square and square–cube distinctness are used, not cube–cube. Hence some 1 ≤ h < 2m has |U(h)| ≥ δ_T ≈ T/(4m).
+
+(P2) The quadratic sums (proved). Write h/m = p/ℓ in lowest terms, e₀ = gcd(ℓ, X), r = ℓ/e₀ (so r | m/d). Then h·φ(k) = (a/r)·C(k,2) + βk + const with gcd(a, r) = 1, and the complete-Gauss-sum expansion gives |U(h)| ≤ B_T(r) = (1 + r²/(4T²))/√r, and |U(h)| ≤ √r/T for r ≥ T; also |U(h)| ≤ r^{3/2}/(T² sin²(π‖pX/(e₀m) + η‖)) (η = 1/2 for even r).
+
+(P3) Classification (proved, every m ≥ 2,496,644 at ends ≥ m/10; every m ≥ 7,940,196 at ends ≥ 3m/40). A digit with an end ≥ αm satisfies: there are r | m/d with r < R, e₀ | d, 1 ≤ p < 2e₀r, gcd(p, e₀r) = 1, with p·x³ (+ e₀m/2 if r is even) ≡ τ′ (mod e₀m), 0 < |τ′| ≤ H·e₀·r^{3/4}. At α = 1/10: R = 6,250, H = 56.7; also g ≤ 10 and d ≤ 27. In words: x³/m is within about H·r^{3/4}/(p·m)·e₀ of a fraction with denominator dividing p·e₀.
+
+- PRIME m (and m/g prime). Only r = 1 survives, the list is x³ ≡ τ (mod m), |τ| ≤ 10 for m ≥ 6.9·10⁶, and these few digits are shown short by a second use of the certificate at the frequency h = m (exactly evaluated) plus exact computation. Result: NO nice two-run root for every prime m (proved analytically from 1.43·10⁷, computed below).
+- m = G·M, M prime, G ∈ {3, 8, 9}. The resonant frequencies are the multiples of M (2G − 1 of them), evaluated exactly; every other frequency has denominator divisible by M and is bounded by a Gauss sum modulo M, of size √(m/d)/T. This gives finite class lists depending on G, closes the "balanced" class pairs, and for m = 9M reduces each base to about 182 residual digits in 32 classes. Not complete.
+- COMPOSITE m IN GENERAL. The statement holds but the list is per m: every divisor r < 6,250 of m/d contributes up to 2e₀r values of p and 2·56.7·e₀·r^{3/4} values of τ′. A per-m "divisor cover" sieve (the subgroup of frequencies h with r_h | D carries square mass at most about c_g·N_k·b·k/(m·n₂), k = dD, N_k = 1 + ⌊(T−1)g/k⌋) shrinks it for some m, but at m ≈ 8·10⁶ about half of all bases still get a list at least as long as m. So for composite m the classification says nothing usable.
+
+(P4) Reflection walls (proved, for slow digits only). If q·x³ = P·m + τ with q, |τ| small, the cube phase has exact symmetries: there are "walls" S (an arithmetic progression of positions, one class mod σ) such that positions symmetric about S have phases differing only by a tiny drift, and one of two symmetric pairs collides. For g = 4, x³ = Pm + 8t (t = ±1), M = m/4, and any divisor D of M with D ≤ √M/8, the walls have spacing σ = M/D (or 2M/D, by parity cases), giving every run ≤ σ/2 + √M + 4D + 1. For odd q and m = G·M (M prime) the same with step Gq gives runs ≤ M/2 + O(√M). If s² | M with s ≥ 13 prime, runs < 4M/s. So walls bound slow digits by about m/(2gD): small exactly when m/g has a medium divisor. Walls say nothing for digits that are not slow (|τ| ≳ m/768), which is most digits.
+
+(P5) Effectivity (measured cost). An exact all-digit program costs about 3·10⁻⁷·b seconds per base (all digits, both ends). All bases to 10⁶ are done; to 8·10⁶ would cost about 2,000 core-hours. Restricted to smooth m (about 3 % of bases) the all-digit bridge to 10⁷ costs about 100 core-hours, so a theorem for smooth m with a threshold up to about 10⁷ would be usable.
+
+=====================================================================================================
+3. MEASURED: WHAT HAPPENS AT SMOOTH m (new, exact, all digits)
+=====================================================================================================
+
+A. EVERY BASE 1,001 ≤ b ≤ 10⁶ (799,200 bases with 5 ∤ m). 37,093 bases have a digit with an end ≥ m/10. In every one of them, m = G·P with P prime and G ∈ {3, 4, 6, 8, 9}, except 24 bases where m = 2^i·3^j. No base with m prime, 2P, 7P, or G·P with G ≥ 10 (P the largest prime factor) has an end ≥ m/10. All 16,053 bases with an end-passing pair have G ∈ {3, 4, 6, 8, 9}.
+
+B. The 24 exceptional bases m = 2^i·3^j (all such m in range with an end ≥ m/10; the other 2^i·3^j have none):
+   - m = 9·2^s (s = 7 … 16): the digit x = m − 3 (g = 9, x³ ≡ −27) has J = m/9 − 2 and K = m/9 + 3 (both ends long; a pair needs a ≠ c).
+   - m = 3^e or 2·3^e (e = 6 … 12): the digits 2m/3 ± 3 (g = 9, x³ ≡ ±27) have J = m/9 + 1 (exactly the square period), K short.
+   - m = 3·2^f: one digit with g = 3, x³ ≡ 9 has an end 0.10–0.107·m (b = 1,537 and b = 393,217; 0.0998·m at b = 196,609, 0.084–0.088·m at b = 12,289, 24,577).
+   No end-passing pair occurs in any of them: no partner reaches L − m/9 − 5 ≈ 0.089·m.
+
+C. SMOOTH m. Let P(m) be the largest prime factor.
+   - P(m) < m^{1/3}: 27,031 bases in 1,001 … 10⁶. Only the 24 bases of B have an end ≥ m/10; no end-passing pair, no word.
+   - P(m) < m^{1/2}: 188,616 bases; the same 24, nothing else.
+   - Every smooth base (P(m) < m^{1/3}) in 100,001 ≤ b < 200,000 at the cut m/40 (2,688 bases): 2,625 have NO digit with an end ≥ m/40. The other 63 all have m = 2^i·3^j·w with w ∈ {1, 7, 11, 13, 17, 19, 23, 29, 31, 77, 133, 161}; ends ≥ m/20 only for w ∈ {1, 7, 11}.
+   - Control, same range, 600 bases with P(m) ≥ m^{1/3}: 146 have an end ≥ m/40, 80 ≥ m/20, 32 ≥ m/10.
+   - m = G·P with P prime and G ∈ {7, 11, 12, 14, 16, 18, 24, 27, 32} (15 bases each, b ∈ [2·10⁵, 4·10⁵)): the longest end is ≤ 0.070·m, typically m/16, m/18, m/24, m/32 (a square period m/g, or a wall bound).
+
+D. WHICH DIGITS ARE LONG AT SMOOTH m. Every digit with an end ≥ m/20 at a smooth m (147 sampled bases 10⁴ … 10⁶ plus the 2,688 above) is "slow" with large g: (g; q·x³ mod m) ∈ (16; 3x³ ≡ ±192 or x³ ≡ ±64), (9; ±27, ±81), (4; −8), (3; 9), (18; ±216, 2x³ ≡ ±54, 5x³ ≡ ±108), (11; −121), (7; −49), (36; ±216). Their ends are the square period m/g (m/9, m/18, m/36) or about m/19 (g = 16, 3x³ ≡ ±192), m/16 (2^f-type). In other words: x = λm ± w with λ a fraction of small denominator and w ∈ {2, 3, 4, 6, 11, ...}, so that g = gcd(w², m) is large and the cube is small mod m.
+
+E. SCALING. In 36 randomly chosen smooth bases (P(m) < m^{1/3}) with 10⁴ ≤ b ≤ 10⁵, the longest end of ANY digit is 0.83–1.10·√(m ln m), except where m = 2^i·3^j·w with w small (up to 2.3·√(m ln m)); in 36 random smooth bases between 10⁵ and 10⁶, only one (m = 2¹⁰·3·41) has any digit reaching m/100 (0.016·m). That is the size of the first collision among random digits. For 2^i·3^j the longest end is a fixed fraction of m (m/9, m/16, m/19, 0.084·m) and in units of √(m ln m) grows from 2 to 23 over 10⁴ … 10⁶.
+
+So: in truth smooth m are the EASY case. Long ends come from digits whose cube is small modulo m, and those are bounded by the square period (g large) or by walls (m/g has medium divisors), except for g ≤ 9 slow digits at 2^i·3^j. The difficulty is only in the proof.
+
+=====================================================================================================
+4. THE OBSTRUCTION, AS I UNDERSTAND IT
+=====================================================================================================
+
+Every argument above has one shape: the certificate (P1) forces a frequency h with |U(h)| ≥ δ_T ≈ T/(4m) ≈ α/8; frequencies whose quadratic coefficient has a denominator r ≥ T are bounded by complete Gauss sums, √r/T ≤ √(m/d)/T < δ_T once m is large; the RESONANT frequencies (r < T) must be evaluated exactly, and they are where the near-rational condition comes from. For prime m, or m = G·(large prime), the resonant set has ≤ 2G − 1 elements and everything works. For smooth m every divisor r of m/d below R ≈ 6,000 is resonant: the conclusion of (P3) is a near-rational condition on x³/m with denominator up to ~10⁵, and offset |τ′| up to ~10⁶. Walls (P4) need |τ| ≲ m/768 and a fixed q, so they cannot absorb that list at m ≤ 10⁷, and the per-m sieve leaves lists of size ≥ m in half the bases.
+
+Earlier attempts and why they stopped (do not re-propose them without saying what changes):
+- Bounding ends by equidistribution / Weyl differencing at scale 1/m: a collision needs two values within 1/b, a pair correlation at the scale of the grid; Weyl only works at scales ≫ 1/m.
+- Bounding by cube–cube collisions alone through a positive kernel: positivity gives nothing below N ≈ b (N distinct well-spaced points exist).
+- A sharper effective inverse theorem for prime m: its decisive missing input is a constant-factor saving on weighted complete Gauss sums; declared open.
+- Counting by residue classes (coset arguments) instead of arcs: equidistribution modulo a prime makes arcs, not residue classes, all-square or all-cube; no integrality contradiction.
+- The certificate's minorant has integral ≤ 1/2 and negative lobes, so it tolerates coset overlaps of 0.14–0.17; it cannot give the sharp law for g ≥ 2.
+- An exact counting lemma on rectangles (window of cube positions × window of square positions × arc of digit values, Gauss sum modulo a PRIME M) gives a collision once T₁T₂·μ > M^{3/2}; it too needs a large prime modulus.
+
+=====================================================================================================
+5. WHAT I ASK FOR, in this order
+=====================================================================================================
+
+(a) A proof, or a complete route with its first lemma stated precisely and proved, of a statement of this kind:
+
+    (S) There are an explicit B and θ ∈ (0, 1) such that for every m ≥ B with P(m) ≤ m^θ, every digit x has J(x) < m/10 and K(x) < m/10, except the explicit digits of B above at m = 2^i·3^j (where the partner bound must then be shown separately).
+
+  Stronger and better: the same for every m ≥ B that is not G·P with P prime and G ≤ 9 (a set of density 1). Any route must say why it avoids the obstruction of §4, that is, what replaces "a Gauss sum modulo a large prime". Ideas we have NOT tried, offered only as pointers (use them or not):
+  - CRT: for m = m₁m₂ with gcd(m₁, m₂) = 1 and both near √m, the phase φ(k) mod 1 is a sum of a part periodic mod (about) m₁ and a part periodic mod m₂, and the square AP splits the same way; a run of length m/10 covers a large piece of the grid (k mod m₁, k mod m₂). Is there a combinatorial (pigeonhole / additive) collision argument on that grid, with no Fourier analysis?
+  - Restrict to positions in one class k ≡ k₀ (mod D) for a divisor D of m: the quadratic coefficient's denominator drops from m to m/D, the square step becomes Ds. Does choosing D adaptively (smooth m have divisors in every interval [y, y·P(m)]) turn every digit into a "slow" one at scale D, so that a wall or a square-period argument applies on that sub-progression?
+  - The square period m/g and the cube's 2-adic / 3-adic structure: data D say the only survivors are x = λm ± w with g = gcd(w², m) large. Is there a direct reason that, for smooth m, a long end forces x³ to be small mod a large divisor of m?
+(b) If (S) is out of reach, the strongest partial statement you can prove with explicit constants: for example (S) for m whose 6-free part is ≥ m^θ'; or for m with two coprime divisors in [m^{0.4}, m^{0.6}]; or an end bound ≤ m/10 for all digits that are not near-rational at the scale of some divisor, with the near-rational ones listed explicitly.
+(c) Or a reduction showing the smooth case is as hard as a named open problem (state the problem and the reduction).
+(d) In every case: a prediction testable by exact computation at b ≤ 10⁶ within minutes (which digits have ends above c·m at which m, the size of the first collision of a given type, a count of solutions of a congruence on a sub-progression), and what outcome would refute your lemma.
+
+Please give depth on your one or two best ideas rather than a list of ten. Say plainly what you are unsure of, mark heuristics as heuristics, and do not restate the failed attempts of §4.

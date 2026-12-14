@@ -5,6 +5,33 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6C.2 Conjecture 6, constructive form: an explicit root measured above 3/4 when 2ᵏ − 1 is prime (k = 13, 17, 19); no proof; composite 2ᵏ − 1 unchanged (2026-12-14 12:30–12:48 UTC; ivory and eventeo; `ADVISOR/2026-12-14-c6c.md`)
+
+- **Consultation:** an outside model, three turns, $1.998 (`ADVISOR/2026-12-14-c6c.md`, prompt, answers
+  `.astra63-{1,2,3}.txt`; tests `ADVISOR/2026-12-14-c6c-tests/` t0–t7). Every number below is an exact big-integer
+  count from the log's test tables, not from the answers.
+- **Measured (prime 2ᵏ − 1):** a variant of the aligned-parabola family of C6C.1 that places the square's two
+  intervals where the cube's carry collisions are densest, so that those collisions fall on values the square
+  already covers (explicit rule, no search; 64 members, parameters dh, dd ∈ 2…9; `t1_positive.py`): mean D/b
+  0.75121 at k = 13 (49/64 ≥ 0.75, min 0.74878, max 0.75488), 0.75281 at k = 17 (min 0.75166, 64/64), 0.75288 at
+  k = 19 (min 0.75250, 64/64); predicted limit 847/1125 = 0.75289; covariance of square and cube sets −0.00791,
+  −0.00837, −0.00843 as predicted (−0.00796). Every member's root lies in I_b; two digit routines agree (k = 13, 17).
+  `t7_lemmas.py`: the gap-digit formula held on 1,606 / 26,182 / 104,825 positions per gap at k = 13 / 17 / 19 with 0
+  mismatches, and the three cube strings had 0 repeats before carries (4,818 / 78,546 / 314,475 values). The same
+  formula at other k: 0.620 (k = 5), 0.671 (7), 0.655 (9), 0.649 (11), 0.568 (15).
+- **No proof:** "for every large k with 2ᵏ − 1 prime" is a lead (the conic equidistribution step is the delicate
+  one; the advisor's k₀ about 80 with loose constants), being written up for an independent check. Even proved, it
+  would not settle the conjecture (every k is required; whether infinitely many such k exist is not known).
+- **Composite 2ᵏ − 1:** the outside model's involution-staircase family (n = H·b^E + a·R_E + t, a² ≡ 1 mod 2ᵏ − 1,
+  its code; `t5_involution.py`, 22 (k, d, a) × 64) fails: pre-carry injectivity 0.85–0.96 (random-map value 0.906),
+  best D/b 0.695, 0.690, 0.690, 0.680, 0.677 at k = 9, 10, 11, 14, 15. Its barrier statements (roots of simple
+  coefficient structure capped at 0.6·b; three separated runs at 0.7·b; along an explicit infinite sequence of k)
+  are leads whose key lemmas were tested numerically here (Lemma 3: 1,924 exact cases; Frobenius lemma: about 3,000
+  random cases, 0 violations), not proofs checked here.
+- **Correction to C6C.1:** the aligned-parabola family's expected value stays below 3/4 (its hits above are
+  fluctuations), but the re-placed variant is measured above 3/4 at every prime case tested. The constructive form
+  remains open for every k.
+
 ## C12.12 Conjecture 12, bases b = 9M + 1 (M prime): a reduction (Proposition A, Theorem W, Theorem 4), written and checked once, and Corollary 5 computed for 10⁶ ≤ M ≤ 1,777,777; the goal (every prime M ≥ M₀) was not reached (2026-12-14 07:23–10:08 UTC; ivory and eventeo; `PUSH24/XII9/`)
 
 - **Goal set:** a complete theorem for every base 9M + 1 with M prime ≥ M₀. **Not reached.**

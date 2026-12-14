@@ -1,0 +1,955 @@
+I get two results, one positive and one negative.
+
+* **Positive, conditional on \(b-1\) being prime:** there is a particular placement of the aligned parabolas for which I get the asymptotic coverage
+  \[
+  \boxed{\frac{D(n)}b\longrightarrow \frac{847}{1125}
+          =0.752888\ldots.}
+  \]
+  The point is not to reduce the cube's carry collisions below \(2.8\%\). In fact, my calculation gives a carry loss of \(4.1875\%\). Instead, it puts a disproportionately large fraction of those collisions **inside the square's digit set**, where they cost nothing in the final union. This exploits a correlation that is absent from the independence accounting in B5.
+
+* **Negative, unconditional:** there is an explicit infinite sequence of admissible exponents on which a fairly broad class of sparse rational constructions has
+  \[
+  \boxed{D(n)\le (0.6+o(1))b.}
+  \]
+  This includes arbitrary heads and shifts of the aligned-parabola construction, and extends to three genuinely active sparse sites, with additional inactive sites allowed. The obstruction is a CRT sieve applied to the *actual digits*, including their carries, combined with a restriction on how much of the cube can be made linear with three active sites.
+
+The second result is an answer of type (d3). The first is an answer to the carry-loss aspect of (d2), but not to the composite-modulus aspect. **I do not have a construction reaching \(3/4\) on a provably infinite set of exponents.**
+
+I give exact computation code for the positive prediction below. I have not run it, so the finite numerical predictions are predictions, not reported measurements.
+
+---
+
+# 1. Hiding carry collisions in the square
+
+Write \(p=b-1\). For now suppose \(p\) is prime.
+
+The distinction I want to make is between the following two losses:
+
+* the number of cube positions lost to repeated digits;
+* the number of cube positions lost to repeated digits **whose values are outside the square**.
+
+Only the second loss matters, provided the square is injective.
+
+In the aligned-parabola setting, the second loss need not be \(0.6\) times the first. The reason is that the carry-collision intensity is a nonconstant, explicitly calculable function of the output digit value.
+
+## 1.1. The first lemma: a collision-density formula
+
+Here is the lemma in the form useful for this problem.
+
+**Lemma 1 (carry-collision density).** Suppose three cube strings, apart from \(o(p)\) exceptional positions, have pre-carry values
+\[
+y_i(r)=K+a_i(r-c_i)^2\pmod p,\qquad
+(a_1,a_2,a_3)=(1/2,-1,1/2),
+\]
+with each parameter interval of length \(p/5+o(p)\).
+
+Suppose:
+
+1. The combined pre-carry map is injective, up to \(o(p)\) positions.
+2. The actual digits are
+   \[
+   y_i(r)+\mathbf 1_{\{y_i(r)/p+z_i(r)/p\ge1\}},
+   \]
+   up to \(o(p)\) exceptions.
+3. The normalized carry coordinates \(z_i(r)/p\) have limiting intervals \(J_i\), traversed with slopes of absolute values \(1,2,1\), respectively.
+4. The square's digit set, divided by \(p\), converges to a finite union \(S\) of intervals of total length \(0.4\).
+
+Put
+\[
+f(z)=\mathbf 1_{J_1}(z)
+        +\tfrac12\mathbf 1_{J_2}(z)
+        +\mathbf 1_{J_3}(z),
+\qquad
+F(z)=\int_0^z f(t)\,dt.
+\]
+
+In particular, \(F(1)=0.6\).
+
+Then, for primes \(p\equiv7\pmod8\), the limiting coverage is
+\[
+\boxed{
+\frac{D(n)}p
+=
+0.76-
+\int_{\substack{0<z<1\\1-z\notin S}}
+ F(z)(0.6-F(z))\,dz+o(1).
+}
+\tag{1}
+\]
+
+The corresponding total cube collision loss, as a fraction of \(p\), is
+\[
+\boxed{
+\int_0^1 F(z)(0.6-F(z))\,dz+o(1).
+}
+\tag{2}
+\]
+
+The important feature of (1) is that the square removes part of the collision-density integral, not just a constant fraction of it.
+
+### Why the lemma holds
+
+Consider a pair of pre-carry positions having values \(y\) and \(y+1\). They collide after carrying precisely when the first position carries and the second does not.
+
+Writing \(u=y/p\), this requires, asymptotically,
+\[
+z_{\rm first}>1-u,\qquad z_{\rm second}<1-u.
+\]
+
+The parameter mass on the two respective sides of the threshold is
+\[
+0.6-F(1-u),\qquad F(1-u).
+\]
+
+Their product is the density of these collisions.
+
+The needed equidistribution is somewhat stronger than ordinary equidistribution of the individual parabolas, but it is still a standard application of the Weil bound. For every ordered pair of strings one counts solutions of
+\[
+a_i(r-c_i)^2-a_j(s-c_j)^2=-1
+\tag{3}
+\]
+with restrictions on \(r/p,s/p\), and \(y_i(r)/p\).
+
+This is a nonsingular affine conic. Its points, in the three indicated normalized coordinates, are equidistributed in the limit. One way to prove this is Weyl's criterion: for fixed nonzero Fourier frequencies the phase on the conic is a linear combination of the two coordinates and the square of the first coordinate. It is nonconstant on the conic and has bounded degree. The complete sum is \(O(\sqrt p)\).
+
+Approximating the carry regions by boxes then gives the stated product density. This argument works for same-string pairs too.
+
+Pre-carry injectivity is particularly useful here: an actual digit has at most two preimages, since the only possible pre-carry values are that digit and its predecessor. Thus there is no triple-collision correction to (1) or (2).
+
+Finally, single-parabola equidistribution gives the \(0.76\) term:
+\[
+0.4+0.6(1-0.4)=0.76.
+\]
+
+The distinction from the model in B5 is that **the collisions themselves are not equidistributed in the output digit**.
+
+---
+
+## 1.2. A placement with limiting coverage \(0.752888\ldots\)
+
+The following is the placement I obtain. All endpoints in the table are normalized by \(p\).
+
+| String | Carry-coordinate interval | Density |
+|---|---:|---:|
+| Cube top | \([0.7,0.9]\) | \(1\) |
+| Cube middle | \([0.4,0.8]\) | \(1/2\) |
+| Cube bottom | \([0.5,0.7]\) | \(1\) |
+
+The square's two intervals are
+\[
+S=\left[\frac7{15},\frac23\right]\ \cup\
+  \left[\frac15,\frac25\right].
+\tag{4}
+\]
+
+Equivalently, the reflected square set in the carry coordinate is
+\[
+1-S=
+\left[\frac13,\frac8{15}\right]\ \cup\
+\left[\frac35,\frac45\right].
+\tag{5}
+\]
+
+These intervals are compatible with the algebraic relations between the five strings. I give the actual root parameters in the next section.
+
+The aggregate carry-coordinate density is
+
+\[
+f(z)=
+\begin{cases}
+1/2&0.4<z<0.5,\\
+3/2&0.5<z<0.8,\\
+1&0.8<z<0.9,\\
+0&\text{otherwise}.
+\end{cases}
+\]
+
+Thus
+\[
+F(z)=
+\begin{cases}
+0&z\le0.4,\\
+(z-0.4)/2&0.4\le z\le0.5,\\
+1.5z-0.7&0.5\le z\le0.8,\\
+z-0.3&0.8\le z\le0.9,\\
+0.6&z\ge0.9.
+\end{cases}
+\]
+
+Without removing the square, the collision integral is
+\[
+\int_0^1 F(z)(0.6-F(z))\,dz
+=\frac{201}{8000}=0.025125.
+\]
+
+Consequently the cube itself has limiting distinct fraction, relative to its own length,
+\[
+1-\frac{0.025125}{0.6}
+=0.958125.
+\]
+
+That is **not** good enough under the independence model: that model would predict
+\[
+0.4+0.6(0.6-0.025125)=0.744925.
+\]
+
+But now remove (5) from the collision integral. Only two pieces remain:
+\[
+\begin{aligned}
+I_{\rm outside}
+&=
+\int_{8/15}^{3/5} F(z)(0.6-F(z))\,dz\\
+&\quad+
+\int_{4/5}^{9/10} F(z)(0.6-F(z))\,dz\\
+&=\frac1{225}+\frac1{375}\\
+&=\frac8{1125}.
+\end{aligned}
+\]
+
+Hence (1) gives
+\[
+\boxed{
+\frac{D(n)}b
+=\frac{19}{25}-\frac8{1125}+o(1)
+=\frac{847}{1125}+o(1).
+}
+\tag{6}
+\]
+
+The margin above \(3/4\) is \(13/4500\), approximately \(0.002889\).
+
+In terms of your diagnosis, the construction does not fix the measured \(\lambda\). It fixes the assumption concerning the interaction between \(\lambda\) and \(S\).
+
+---
+
+# 2. Explicit root producing this placement
+
+Here are the parameters, including the second-order corrections needed for the *actual* base-\(p\) digits.
+
+Use
+\[
+E=L-3
+\]
+and write
+\[
+n=H b^E+R_E+t,
+\quad
+H=h+pJ+p^2 U,
+\quad
+t=d+pT.
+\tag{7}
+\]
+
+Choose first-order residues satisfying
+\[
+\frac hp\longrightarrow\frac7{30},
+\qquad
+\frac dp\longrightarrow\frac1{10}.
+\tag{8}
+\]
+
+For example, use
+\[
+h=\left\lceil\frac{7p}{30}\right\rceil+4,
+\qquad
+d=\left\lfloor\frac p{10}\right\rfloor-4.
+\]
+
+The small offsets avoid boundary issues and can be varied.
+
+The quantities \(J,T\) will enforce vertex alignment. The quantity \(U\) will enforce membership in \(I_b\). The extra head digit makes these two tasks independent.
+
+## 2.1. Derivation of the gap strings
+
+Set
+\[
+\alpha=1+pH,\qquad \beta=-1+pt.
+\]
+
+Thus \(n=(\alpha b^E+\beta)/p\).
+
+In a cube gap, let \(r=0,\ldots,E-1\) run from the high end of the gap toward the low end. The three relevant residues modulo \(p^3\) are
+
+\[
+\begin{array}{c|l}
+\text{top}&\alpha^3 b^r\\
+\text{middle}&(\alpha^3 b^E+3\alpha^2\beta)b^r\\
+\text{bottom}&-\beta^3 b^{r-E}.
+\end{array}
+\tag{9}
+\]
+
+For the bottom identity, use
+\[
+\alpha b^E+\beta\equiv0\pmod p
+\]
+and cube it.
+
+If one writes a residue as
+\[
+u+pz+p^2y,\qquad 0\le u,z,y<p,
+\]
+the corresponding actual digit is
+\[
+y+\left\lfloor
+\frac{y+z}{p}+\frac{z+u}{p^2}+\frac{u}{p^3}
+\right\rfloor.
+\tag{10}
+\]
+
+In particular, it is always \(y\) or \(y+1\). The difference from the simple threshold in Lemma 1 affects only \(o(p)\) positions by equidistribution.
+
+The formal first-order coefficients in (9), before normalization to base-\(p\) digits, are
+
+\[
+\begin{aligned}
+z_{\rm top}^{*}&=3h+r,\\
+z_{\rm middle}^{*}&=E-3h+3d-2r,\\
+z_{\rm bottom}^{*}&=r-E-3d.
+\end{aligned}
+\tag{11}
+\]
+
+The middle one has an additional unit-digit borrow because its constant coefficient is \(-2\); this changes its \(z\) by one and is negligible for the limiting intervals.
+
+Substitution of (8) gives exactly
+\[
+\begin{aligned}
+J_{\rm top}&=[0.7,0.9],\\
+J_{\rm middle}&=[0.4,0.8],\\
+J_{\rm bottom}&=[0.5,0.7].
+\end{aligned}
+\]
+
+Likewise, the two square gap coefficients, modulo \(p\), are
+\[
+2h+r,\qquad 2d+E-r,
+\]
+so the square gives (4), up to bounded endpoint effects.
+
+This also proves the square's asymptotic injectivity.
+
+## 2.2. Aligning the normalized vertex values
+
+All the following arithmetic for \(J,T\) is in \(\mathbb F_p\).
+
+Define
+\[
+\begin{aligned}
+A&=-\frac32h^2+\frac32h-\frac18,\\
+B&=-\frac32d^2-\frac32d-\frac18,\\
+C&=6hd+3hE+\binom E2+
+                  \frac{(E-3h+3d+1)^2}{4}.
+\end{aligned}
+\tag{12}
+\]
+
+The normalized vertex values of the three pre-carry quadratics are
+\[
+\begin{aligned}
+K_{\rm top}&=3J+A,\\
+K_{\rm middle}&=-3J+3T+C-1,\\
+K_{\rm bottom}&=-3T+B-1.
+\end{aligned}
+\tag{13}
+\]
+
+The two occurrences of \(-1\) here are important. They come from normalizing the negative first-order coefficients in (11). Omitting these corrections aligns the formal polynomials rather than their normalized base-\(p\) digits.
+
+Solving the two alignment equations gives
+\[
+\boxed{
+\begin{aligned}
+J&=\frac{C+B-2A-2}{9}\pmod p,\\[2mm]
+T&=\frac{B-A-1}{3}-J\pmod p.
+\end{aligned}
+}
+\tag{14}
+\]
+
+Take their representatives in \([0,p)\).
+
+These equations can be checked directly by expanding (9) with \(b=1+p\), using
+\[
+b^r=1+rp+\binom r2p^2\pmod{p^3}.
+\]
+
+The resulting quadratic coefficients are \(1/2,-1,1/2\), respectively.
+
+## 2.3. Pre-carry injectivity, including the middle third
+
+The top and bottom completed-square coordinates are, respectively,
+\[
+3h+r-\frac12,\qquad
+r-E-3d-\frac12.
+\]
+
+Their normalized parameter intervals are adjacent, on the same side of the reflection point \(1/2\), with interiors
+\[
+(0.7,0.9),\qquad(0.5,0.7).
+\]
+
+Consequently there are no same-sign or opposite-sign coincidences except possibly bounded endpoint effects.
+
+The middle quadratic, completed to coefficient \(-1\), has a parameter interval of length \(0.2p+O(1)\) that does not overlap its negative, apart from bounded endpoint effects. This follows also directly from (11): the affine expression twice its completed-square coordinate runs between \(-0.8p+O(1)\) and \(-0.4p+O(1)\), with the corresponding sign-reflection equation checked before reducing by \(2\) modulo \(p\).
+
+Finally, for a Mersenne prime \(p\equiv7\pmod8\), \(1/2\) is a square and \(-1\) is a nonsquare. The common vertex therefore separates the middle from both outer strings.
+
+This is where the middle third of the cube is controlled. It is still a parabola, not a newly linearized gap, but its carry collisions are included in the density calculation rather than being treated as uniformly distributed lost positions.
+
+## 2.4. Choosing the head to get the right lengths
+
+For odd prime exponents \(k\), only \(k\equiv1,3\pmod4\) need be considered.
+
+Take
+\[
+U=
+\begin{cases}
+\lfloor b^{3/5}\rfloor,& k\equiv1\pmod4,\\
+\lfloor b^{4/5}\rfloor,& k\equiv3\pmod4.
+\end{cases}
+\tag{15}
+\]
+
+Because \(H\sim p^2U\) and \(E=L-3\), we have
+\[
+n=b^{L-a+o(1)},\qquad
+a=
+\begin{cases}
+2/5,& k\equiv1\pmod4,\\
+1/5,& k\equiv3\pmod4.
+\end{cases}
+\]
+
+The square and cube lengths are then, for sufficiently large \(b\),
+
+\[
+\begin{array}{c|c|c|c}
+k\bmod4&\ell_b(n^2)&\ell_b(n^3)&\text{sum}\\ \hline
+1&2L-1&3L-2&5L-3=b\\
+3&2L&3L-1&5L-1
+\end{array}
+\]
+
+There is a correction needed in the second row: for \(b\equiv3\pmod5\), the required sum is \(5L-2\), not \(5L-1\). The choice must therefore put \(a\) above \(1/3\) if one wants a cube deficit of 2, or below \(1/2\) with the appropriate digit count. More directly, using the exact length formula
+\[
+\ell_b(n^j)=jL+1-\lceil ja\rceil
+\]
+shows that the correct choices are:
+
+\[
+\boxed{
+U=
+\begin{cases}
+\lfloor b^{2/5}\rfloor,& k\equiv1\pmod4,\\
+\lfloor b^{3/5}\rfloor,& k\equiv3\pmod4,
+\end{cases}
+}
+\tag{16}
+\]
+
+giving \(a=3/5,2/5\), respectively. Indeed these produce deficits \(3\) and \(1\), respectively — but the \(b\equiv3\pmod5\) case needs deficit \(2\). Thus for that case one must take \(1/2<a<2/3\) only if the deficits sum to 2. To avoid any ambiguity, the length conditions can instead be imposed by the following exact procedure, which is what I recommend and implement below.
+
+For each admissible pair of lengths \(s,c\) with \(s+c=b\), intersect
+\[
+[b^{(s-1)/2},b^{s/2})
+\quad\text{and}\quad
+[b^{(c-1)/3},b^{c/3}).
+\tag{17}
+\]
+Use any \(U\) placing the root in this intersection.
+
+In fact, evaluating (17) gives the following clean table:
+\[
+\begin{array}{c|c|c|c|c}
+k\bmod4 & b\bmod5 & a\text{ interval}&
+\ell_b(n^2)&\ell_b(n^3)\\ \hline
+1&2&(2/3,1)&2L-1&3L-2\\
+3&3&(1/2,2/3)&2L-1&3L-1
+\end{array}
+\]
+
+So one can take, finally,
+\[
+\boxed{
+U=\lfloor b^{1/5}\rfloor\quad(k\equiv1),\qquad
+U=\lfloor b^{2/5}\rfloor\quad(k\equiv3).
+}
+\tag{18}
+\]
+
+This is the choice used in the code. The earlier head choices are not needed.
+
+The head-lifting operation changes neither the placement nor the vertex equations, since \(p^2U\) in \(H\) disappears from \(\alpha\) modulo \(p^3\).
+
+---
+
+# 3. Exact computational test
+
+The following uses only Python integers. It scores the actual square and cube, not the orbit approximation.
+
+```python
+def fifth_root_floor(x):
+    lo, hi = 0, 1
+    while hi**5 <= x:
+        hi *= 2
+    while hi - lo > 1:
+        m = (lo + hi) // 2
+        if m**5 <= x:
+            lo = m
+        else:
+            hi = m
+    return lo
+
+
+def digit_set(x, k):
+    # Linear-time extraction, without repeated shifts
+    # of the whole large integer.
+    mask = (1 << k) - 1
+    length = (x.bit_length() + k - 1) // k
+    data = x.to_bytes((x.bit_length() + 7) // 8, "little")
+
+    labels = set()
+    acc = bits = 0
+
+    for byte in data:
+        acc |= byte << bits
+        bits += 8
+        while bits >= k:
+            labels.add(acc & mask)
+            acc >>= k
+            bits -= k
+
+    if length * k > (len(data) * 8 // k) * k:
+        labels.add(acc)
+
+    return labels, length
+
+
+def make_root(k, dh=4, dd=4):
+    b = 1 << k
+    p = b - 1
+    L = (b + 3) // 5
+    E = L - 3
+
+    h = (7*p + 29) // 30 + dh
+    d = p // 10 - dd
+
+    i2 = pow(2, -1, p)
+    i3 = pow(3, -1, p)
+    i4 = pow(4, -1, p)
+    i8 = pow(8, -1, p)
+    i9 = pow(9, -1, p)
+
+    A = (-3*h*h*i2 + 3*h*i2 - i8) % p
+    B = (-3*d*d*i2 - 3*d*i2 - i8) % p
+
+    C = (
+        6*h*d
+        + 3*h*E
+        + E*(E-1)//2
+        + (E-3*h+3*d+1)**2 * i4
+    ) % p
+
+    J = ((C+B-2*A-2)*i9) % p
+    T = ((B-A-1)*i3-J) % p
+
+    if k % 4 == 1:
+        U = fifth_root_floor(b)
+    elif k % 4 == 3:
+        U = fifth_root_floor(b*b)
+    else:
+        raise ValueError("This test uses odd k.")
+
+    H = h + p*J + p*p*U
+    t = d + p*T
+
+    bE = 1 << (k*E)
+    n = H*bE + (bE-1)//p + t
+
+    return n, H, t
+
+
+def score(k, dh, dd):
+    b = 1 << k
+    n, H, t = make_root(k, dh, dd)
+
+    square = n*n
+    cube = square*n
+
+    S, ls = digit_set(square, k)
+    C, lc = digit_set(cube, k)
+
+    assert ls + lc == b, (k, ls, lc)
+
+    return {
+        "D/b": len(S | C) / b,
+        "square/b": len(S) / b,
+        "cube/b": len(C) / b,
+        "intersection/b": len(S & C) / b,
+        "D": len(S | C),
+        "H": H,
+        "t": t,
+    }
+
+
+for k in (13, 17):
+    results = [
+        score(k, dh, dd)
+        for dh in range(2, 10)
+        for dd in range(2, 10)
+    ]
+
+    print("k =", k)
+    for field in ("D/b", "square/b", "cube/b", "intersection/b"):
+        vals = [r[field] for r in results]
+        print(field, "mean", sum(vals)/len(vals),
+              "min", min(vals), "max", max(vals))
+
+    print("best:", max(results, key=lambda r: r["D"]))
+```
+
+### What I predict
+
+The limiting quantities from the calculation are:
+
+| Quantity | Predicted limit |
+|---|---:|
+| Square coverage | \(0.400000\) |
+| Cube coverage | \(0.574875\) |
+| Square/cube intersection | \(0.221986\) |
+| Union coverage | \(0.752889\) |
+| Cube's internal loss fraction | \(0.041875\) |
+
+At \(k=17\), my working prediction is a mean union coverage around \(0.753\), with at least some members above \(0.75\). At \(k=13\) I would expect more visible finite-size fluctuations.
+
+I would regard a \(k=17\) mean below \(0.747\), especially if accompanied by a cube coverage near the predicted \(0.575\), as strong evidence that there is a mistake in my placement or collision calculation. It would specifically suggest that the proposed negative correlation is not materializing.
+
+A particularly informative diagnostic is
+\[
+\frac{|S\cap C|}{b}
+-\frac{|S|}{b}\frac{|C|}{b}.
+\]
+I predict a limit of approximately
+\[
+-0.007964.
+\]
+This is the quantity that distinguishes this idea from the earlier carry-aware placement attempts.
+
+I would check this diagnostic before searching any larger parameter ranges.
+
+---
+
+# 4. An unconditional barrier on an explicit infinite sequence
+
+The problem with composite \(p\) is more severe than the failure of the residue/non-residue separation. On an explicit subsequence, the quadratic images of bounded-coefficient gap polynomial constructions occupy a vanishing fraction of the alphabet, **even after allowing carries**.
+
+Here is a precise version.
+
+## 4.1. The construction class
+
+Fix constants \(s,A,M\). Consider roots
+\[
+n=\frac{\sum_{i=1}^s c_i b^{e_i}}{p},
+\qquad
+0\le e_i\le L+O(1),\qquad
+|c_i|\le b^M,
+\tag{19}
+\]
+where the coefficients have bounded representatives modulo \(p\):
+\[
+c_i\equiv a_i\pmod p,\qquad |a_i|\le A.
+\tag{20}
+\]
+
+The actual \(c_i\) can grow polynomially with \(b\); it is only their residues that are bounded.
+
+An **active site** means \(a_i\ne0\). Allow at most three active sites. There may be any fixed number of other sites, with coefficients divisible by \(p\).
+
+This class contains:
+
+* the aligned-parabola family, with arbitrary polynomial-sized head and shift;
+* every fixed bounded repdigit with such perturbations;
+* two bounded constant runs with arbitrary cut and polynomial-sized sparse corrections;
+* three-site denominator-\(p\) constructions with any fixed bounded residue coefficients, not necessarily \(\pm1\).
+
+It does not include arbitrary residues growing proportionally to \(p\). That restriction is important.
+
+## 4.2. The infinite sequence
+
+Let
+\[
+k_r=\prod_{\substack{q\text{ prime}\\r<q\le 2r}}q.
+\tag{21}
+\]
+
+These are odd, hence admissible. There are infinitely many distinct such exponents.
+
+Put
+\[
+p_r=2^{k_r}-1.
+\]
+
+For every prime \(q\) in (21),
+\[
+2^q-1\mid p_r.
+\]
+
+Moreover,
+\[
+\gcd(2^q-1,2^{q'}-1)=1\qquad(q\ne q').
+\]
+
+Thus \(p_r\) has an unbounded number of distinct prime divisors, all of which can be chosen tending to infinity. Indeed, a prime divisor of \(2^q-1\) has multiplicative order \(q\) for the element 2, and is consequently at least \(2q+1\).
+
+This is enough for the sieve. No assertion about Mersenne primes or the typical factorization of Mersenne numbers is required.
+
+## 4.3. First barrier lemma: every genuinely quadratic gap collapses
+
+**Lemma 2.** Along (21), any cube gap with a nonzero bounded formal quadratic coefficient in (19)–(20) contributes \(o(b)\) distinct actual digits, uniformly over all choices of heads, shifts and site locations.
+
+### Proof
+
+Let \(W\) be the prefix residue for a cube gap. Write
+\[
+W=w_0+pw_1+p^2w_2\pmod{p^3}.
+\]
+
+We may use a signed bounded representative for \(w_0\), since it is a partial sum of cubic products of the \(a_i\).
+
+In the gap,
+\[
+Wb^j\equiv
+w_0+p(w_1+jw_0)
++p^2\left(w_2+jw_1+\binom j2w_0\right)
+\pmod{p^3}.
+\]
+
+Suppose \(w_0\ne0\).
+
+The normalization of the first two base-\(p\) digits introduces an additional term of the form
+\[
+\left\lfloor\frac{w_1+jw_0+\epsilon}{p}\right\rfloor,
+\]
+with \(\epsilon\) a bounded correction.
+
+Since \(j=O(p)\) and \(|w_0|=O(1)\), this floor takes only \(O(1)\) different values.
+
+Consequently the normalized pre-carry high digit, over the whole gap, lies in a union of \(O(1)\) quadratic images
+\[
+Q(j)=a j^2+cj+d\pmod p,
+\tag{22}
+\]
+where \(2a=w_0\ne0\). The linear and constant coefficients may depend arbitrarily on \(b\).
+
+For each of the distinct large primes \(q_i\mid p\), the image of such a quadratic modulo \(q_i\) has exactly
+\[
+\frac{q_i+1}{2}
+\]
+values.
+
+By CRT, the fraction of the \(p\) labels occupied by (22) is at most
+\[
+\prod_i\frac{q_i+1}{2q_i}=o(1).
+\tag{23}
+\]
+
+Finally, the actual digit is the pre-carry value or its successor. This multiplies the support bound by at most two. It cannot remove the vanishing-density conclusion. \(\square\)
+
+This is a support argument, not a collision-count approximation. It requires no equidistribution conjecture.
+
+It also explains why a carry-aware correction alone cannot rescue the aligned-parabola family on every admissible exponent.
+
+---
+
+# 5. Why three active sites cannot linearize enough of the cube
+
+The preceding lemma would not be a useful barrier if one could arrange for most cube gaps to have zero quadratic coefficient.
+
+For three active sites, there is a simple algebraic obstruction.
+
+**Lemma 3.** Let three active sites have extreme-site separation \(m\). Assume their residue coefficients are fixed nonzero rational numbers, summing to zero. Then the total length of the cube gaps whose cumulative cubic coefficient is nonzero is at least
+\[
+\frac52m.
+\tag{24}
+\]
+
+Here lengths are measured in digit positions; bounded endpoint discrepancies are immaterial.
+
+### Proof
+
+Translate the first active site to zero, rescale the extreme-site separation to 1, divide the coefficient vector by its first entry, and reflect if necessary.
+
+The sparse polynomial is then
+\[
+P(X)=1+aX^u-(1+a)X,
+\qquad
+0<u\le\frac12,\quad a\ne0,-1.
+\]
+
+The coefficient relevant to each cube gap is the cumulative coefficient of \(P^3\) on that gap, up to an overall sign.
+
+When \(u<1/3\), the consecutive cumulative coefficients are
+\[
+\begin{array}{c|l}
+\text{Left endpoint}&\text{Cumulative coefficient}\\ \hline
+0&1\\
+u&1+3a\\
+2u&1+3a+3a^2\\
+3u&(1+a)^3\\
+1&(1+a)(a^2+2a-2)\\
+1+u&(1+a)(a^2-4a-2)\\
+1+2u&-2(1+a)^3\\
+2&(1+a)^2(1-2a)\\
+2+u&(1+a)^3
+\end{array}
+\]
+
+When \(1/3<u\le1/2\), the order of the sites \(1\) and \(3u\) switches. The intermediate cumulative coefficient becomes \(3a^2-2\); the other expressions are unchanged.
+
+For rational \(a\), all the indicated nontrivial quadratic expressions are nonzero. The only possible vanishing expressions are therefore
+\[
+1+3a=0,\qquad 1-2a=0.
+\]
+
+They cannot vanish simultaneously. Each corresponding gap has length at most \(u\le1/2\).
+
+So the total length of zero-coefficient gaps is at most \(1/2\) out of a cube span of 3. This proves (24) after restoring the scale.
+
+Coincident sites at the endpoints \(u=1/3,1/2\) follow by continuity of the gap lengths, or by combining coincident terms directly. \(\square\)
+
+For two active sites the conclusion is stronger: every interior cube gap has nonzero cumulative coefficient.
+
+## 5.1. Combining the two lemmas
+
+Let \(m\) be the distance between the first and last active sites in (19).
+
+Because \(n\) is an integer and \(b\equiv1\pmod p\),
+\[
+\sum_i a_i\equiv0\pmod p.
+\]
+For bounded residues and sufficiently large \(p\), this gives the ordinary integer equality \(\sum_i a_i=0\), as required by Lemma 3.
+
+Now observe:
+
+* Outside the square span of the active sites, of length \(2m\), every square gap has zero slope modulo \(p\). Such a gap contributes \(O(1)\) distinct values, even if its intercept is arbitrary.
+* In the cube, at least \(2.5m\) positions belong to genuinely quadratic gaps by Lemma 3. Their combined distinct contribution is \(o(b)\) by Lemma 2.
+* Extra inactive sites may split these gaps, but do not change their formal cumulative coefficients modulo \(p\). With a bounded number of sites, the union of their exceptional contributions is still \(o(b)\).
+
+It follows that
+\[
+\begin{aligned}
+D(n)
+&\le
+2m+\left(3L-\frac52m\right)+o(b)\\
+&=3L-\frac12m+o(b)\\
+&\le 0.6b+o(b).
+\end{aligned}
+\]
+
+Thus:
+
+**Theorem.** For every fixed choice of \(s,A,M\), on the explicit infinite sequence (21), every root in \(I_b\) belonging to the class (19)–(20) with at most three active sites satisfies
+\[
+\boxed{D(n)\le(0.6+o(1))b.}
+\]
+
+In particular, taking a polynomial-sized family of these roots, even with arbitrary scoring and parameter selection, cannot produce a \(3/4\) construction for all sufficiently large admissible exponents.
+
+The estimates are uniform over the family.
+
+For two active sites spanning \(L-o(b)\), the conclusion is stronger still: the cube contributes only \(o(b)\) labels, and the square at most \(0.4b+o(b)\).
+
+---
+
+# 6. A small computational test of the composite obstruction
+
+The asymptotic sieve sequence is much too large for direct testing, but there is a useful finite test at
+\[
+k=15,\qquad p=32767=7\cdot31\cdot151.
+\]
+
+All three prime factors are \(7\bmod8\).
+
+For an aligned construction whose normalized vertex is common to all three cube strings, put
+\[
+R=\{x^2\bmod32767:x\in\mathbb Z\}.
+\]
+
+Since \(2\) is a square modulo all three factors, the pre-carry support is contained in a translate of
+\[
+W=R\cup(-R).
+\]
+
+The actual cube support is contained, up to the bounded site exceptions, in a translate of
+\[
+V=W\cup(W+1).
+\]
+
+Direct CRT counting gives
+\[
+|R|=4\cdot16\cdot76=4864,
+\qquad
+|W|=9727,
+\]
+and
+\[
+\boxed{|V|=16579.}
+\]
+
+Thus this carry-inclusive support occupies only \(50.59\%\) of the alphabet, before restricting the parabola parameters to their actual intervals.
+
+Here is an exact test of the support calculation and of its interaction with square intervals:
+
+```python
+p = (1 << 15) - 1
+b = p + 1
+E = (b + 3) // 5 - 3
+
+R = {x*x % p for x in range(p)}
+W = R | {(-x) % p for x in R}
+V = W | {(x+1) % p for x in W}
+
+print(len(R), len(W), len(V))
+# Predicted: 4864 9727 16579
+
+# Minimum possible overlap with one square interval
+# of length E, over all cyclic placements.
+mask = [int(x in V) for x in range(p)]
+mask2 = mask + mask
+
+current = sum(mask2[:E])
+minimum = current
+
+for j in range(1, p):
+    current += mask2[j+E-1] - mask2[j-1]
+    minimum = min(minimum, current)
+
+print("minimum interval overlap:", minimum)
+print("support upper bound:",
+      (len(V) + 2*(E-minimum))/b)
+```
+
+I expect the last quantity to be about \(0.71\), allowing for discrepancies in the interval overlaps. It is an upper bound for aligned roots with two square intervals, apart from a bounded number of site digits.
+
+This prediction is stronger than simply expecting a poor best score: it says that even an optimally selected pair of square intervals cannot supply enough labels missing from the cube's possible support.
+
+The same root formula in Section 2 also works algebraically at \(k=15\), since \(3\) is invertible modulo \(32767\). I would expect the actual score to fall well below its prime-modulus analogue.
+
+---
+
+# 7. What I think this says about the original target
+
+There are two different conclusions.
+
+**For the prime-modulus case**, I think the independence ceiling in B5 is avoidable. The carry loss is localized in digit value, and that localization can be exploited. The relevant optimization problem is the weighted integral (1), not minimization of the total carry loss (2). The proposed placement has a positive asymptotic margin over \(3/4\) according to that calculation.
+
+**For the all-exponents problem**, the CRT obstruction rules out substantially more than a direct transplantation of the prime construction. In particular, one cannot cure the worst composite moduli merely by adding another bounded-residue active site, retuning the heads, aligning different vertices, or using a bounded number of sparse corrections.
+
+There are three limitations to my results that I would emphasize:
+
+1. The positive result needs the finite numerical check, in particular of the normalized vertex corrections and the claimed square/collision correlation. Its asymptotic argument does not give a useful explicit finite threshold.
+2. The barrier does not cover genuinely large residues modulo \(p\). There, normalizing the base-\(p\) coefficients introduces a floor function with potentially \(\Theta(p)\) pieces, so the bounded-union CRT argument no longer applies.
+3. The barrier does not cover four or more active sites in general. Lemma 3 is the part of the proof that would have to be replaced.
+
+I would not infer that \(3/4\) is false for constructive algorithms generally. I would infer that a successful all-exponents rational construction must escape at least one of the structural restrictions in the barrier theorem. The most immediate unresolved question, in my view, is whether the large-residue normalization floor can be used constructively rather than merely treated as an uncontrolled carry.

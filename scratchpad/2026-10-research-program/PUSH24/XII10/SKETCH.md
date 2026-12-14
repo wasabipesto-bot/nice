@@ -132,7 +132,25 @@ position outside the window) and the prober is not used.
   So the truth does not need the Hann weights; the proof does.
 - **K7:** no prime of the list is ≥ 1,777,778; see the six large primes below.
 
-**The six large primes** (M = 2,000,003; 5,000,011; 10,000,019; 20,000,003; 50,000,017; 100,000,007): @@BIG@@
+**The six large primes** (M = 2,000,003; 5,000,011; 10,000,019; 20,000,003; 50,000,017; 100,000,007): 
+KT-A (`ktA_big.summary`; 12:15–12:45 UTC; 144 digit-ends of the five classes; rule "largest product" and the uniform
+rule up to M = 20,000,003, the rectangle of the proof of Lemma 4 with its exact sizes at 50,000,017 and 100,000,007 —
+a deviation from "the same" made for the running time, 11 minutes at 10⁸ as it is):
+- K2, K3: no kill. 98,478,167 solutions of the congruence, each an equality of two real digits; largest
+  |C − main|/bound 0.086.
+- K4: main > bound on every digit-end with M ≥ M_A: (2; ±3) 28 digit-ends, smallest ratio 2.07; (4; ±3) 28, 2.86;
+  (6; ±3) 32, 2.83; (8; ±1) 40, 6.69; **(4; ±1): 8 digit-ends at M = 20,000,003, 50,000,017, 100,000,007 (≥ 16,161,395),
+  smallest ratio 1.51**; at M = 10,000,019 < M_A(4, 1) the ratio is 0.997 (uniform rule) and 1.01 (largest product), at
+  2,000,003 and 5,000,011 below 1: the threshold of (4; ±1) is where the theory puts it.
+- Ends: every one of the 72 digits has an exhibited collision in both ends (`probe`: 43 to 68 cube digits per base for
+  all 12 digits and both ends).
+KT-B (`ktB_big.summary`; 12:01–12:17 UTC; 582 digits of the 16 classes of Theorem B):
+- K6: no measured value above its bound (largest measured/bound 0.22).
+- **K7: no kill.** For the 1,152 digit-ends without a small ν_M(r) the right side of (W) with the measured |P|, |Q| and norms
+  is at most 0.3585 (at M = 2,000,003; the resonant part is below 10⁻⁶). Six digits have a small ν_M(r): the class (2; ±29) at
+  M = 20,000,003, where x² ≡ 171 (mod M); that prime and those six digits are in the list of Computation X (`exc.out`:
+  `X 2 29 1 171 20000003`; `exc_probe.S.out`: n = 6, und = 0), as they must be.
+- Ends: every digit has an exhibited collision in both ends (about 2,000 cube digits per base for 90–108 digits).
 
 **KT-C** (`ktC.py` → `ktC.summary`; 91 s): the prober is used. 200 primes below 1,777,778 (35,916 digits of XII-9's ℛ(m)):
 every digit-end decided, the `S` lines identical to XII-9's class-restricted run in cut, count and checksum, 71,832
@@ -147,7 +165,8 @@ this sketch. **No kill test was fixed for it in advance**; what was done, after 
 - `check.py` Q: at 26 primes from 4,775,447 to 10⁹ every ordered pair of digits of (4; ±1) ∪ 𝒦₉ (1,088 pairs): the
   least distance d_j(X₇) of a generic pair is 255,393 (the proof needs 486), the exact Φ is ≤ 0.041 (generic) and
   ≤ 0.260 (a + c = m);
-- `check.py` R: on words at the first suitable prime ≥ 4,775,437, with the exact digits of n², n³ in the two windows
-  (XII-8's digit forms, re-tested against big integers on small words): the windows share digit values in every word
-  tested (numbers in `check.out`).
+- `check.py` R: on six words at M = 4,775,447 (the family a + c = m, a digit of 𝒦₉ with one of (4; ±1) in both orders; two
+  splits each, with min(u, v) at and near 4m/45 − 3.8), with the exact digits of n², n³ in the two windows (XII-8's digit
+  forms, re-tested against big integers on 5,129 digits of small words): the square window of the longer run and the cube
+  window of the designated segment share at least 320,907 digit values in every word.
 A reader should treat Theorem D as less tested than Theorems A and B: its premise was not put at risk before the proof.

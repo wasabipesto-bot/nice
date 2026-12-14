@@ -1,4 +1,4 @@
-# XII-10: the residual classes of m = 9M. Conjecture 12 for b = 9M + 1, M prime ≥ 4,775,437 (2026-12-14, 10:36–@@END@@ UTC)
+# XII-10: the residual classes of m = 9M. Conjecture 12 for b = 9M + 1, M prime ≥ 4,775,437 (2026-12-14, 10:36–12:47 UTC)
 
 **What is reached.** For every prime **M ≥ M₁ = 4,775,437** the base b = 9M + 1 has no nice two-run number
 (Theorem C). The analytic part is complete for every residual class of XII-9: each class has an explicit
@@ -39,10 +39,10 @@ has been made of this file.
 is where it would break. If it did, M₁ would be 16,161,395, from Theorem A alone.)
 
 Everything below is proved here line by line, except the inputs marked **[C12]**, **[N]**, **[X5.n]**,
-**[X7.1]**, **[X7.R]**, **[X8.n]**, **[X9.n]** (§1: exact statements and the hypotheses I checked). Three finite
+**[X7.1]**, **[X7.R]**, **[X8.n]**, **[X9.n]** (§1: exact statements and the hypotheses I checked). Two finite
 computations are part of the results: the thresholds and lists (`thresholds.py` → `thresholds.out`, 5 s), which are
-part of Theorems A, B, C, D; the exceptional primes and the probe of their digits (`exc.c`, `exc_digits.py`,
-`probe.c` → `exc.out`, `exc_digits.in`, `exc_probe.S.out`; 2 s), which are part of Theorem B. Every lemma has a
+part of Theorems A, B, C, D; the exceptional primes and the probe of their digits (`compX.sh`: `exc.c`, `exc_digits.py`,
+`probe.c`, `probe_check.py` → `exc.out`, `exc_digits.in`, `exc_probe.S.out`, `exc_probe.verify`; 5 s), which are part of Theorem B. Every lemma has a
 test in `check.py` (part letters in brackets; output `check.out`).
 
 ## 0. Setting and results
@@ -605,7 +605,10 @@ step 10⁻⁵ with the Lipschitz term). [X8.2] gives the conclusion. ∎
 [Q: 26 primes from 4,775,447 to 10⁹ + 123, 1,088 ordered pairs, 88 with a + c = m: least d_j(X₇) of a generic pair 255,393;
 exact Φ at 8 splits per pair at most 0.0406 (generic) and 0.2595 (family); the congruences and phases of the family
 exactly; the integer equation 27j³q_at_c = q_c(q_aη + 2jt_a)³ has, for 1 ≤ j ≤ 17, |η| ≤ 17, only the 14 solutions
-η = j(3t_c − 2t_a)/4 of (4, 4).]
+η = j(3t_c − 2t_a)/4 of (4, 4). R: on six words at M = 4,775,447 (family, mixed with 𝒦₉ in both orders; two splits each) the
+exact digits of the square window of the longer run and of the cube window of the designated segment (XII-8's Lemma 1,
+re-tested against big integers on small words) have at least 320,907 values in common: the conclusion on real digits.
+Theorem D had no kill test fixed in advance (`SKETCH.md` §4).]
 
 **Proof of Theorem C.** Let M ≥ 1,777,778 be prime and n = [a]^u [c]^v nice in base 9M + 1. By [X9.A]–[X9.4] at M₀ = 1,777,778
 (§1) there is a digit x ∈ ℛ′(m), x = a with K(a) ≥ E or x = c with J(c) ≥ E. By Theorem B, x is not in a class with 3 ∤ x. By
@@ -638,7 +641,8 @@ ever concluded, so the only thing that could make a decision wrong is a wrong di
 - order of the probes: for x = 3x′ in a class q⁰ ≤ 8, |t| ≤ 4, the prober computes G(k) mod 9M (§3) for the q⁰ residue classes and
   starts in each at the n where |𝔡_n| is least, going outwards while |𝔡_n| < M — the positions where the cube and the square
   digits can share a residue modulo 9. Then, and for all other digits, the window is scanned from its beginning. So a digit of
-  (2; ±3) costs a few hundred probes instead of 0.06·m (XII-9's sieve spent 86 % of its time there).
+  (2; ±3) no longer costs 0.06·m probes (XII-9's sieve spent 86 % of its time there): over all digits of ℛ(m) the prober
+  computes 37 cube digits per digit-end, and 2.9 for the digits of (4; ±1).
 Output per base: `S b C=<E> n=<digits> und=<undecided> probes=… chk=<FNV-1a of the digit list> wchk=<FNV-1a of the witnesses>`;
 with the option `w` also the witnesses. Digit lists: `mkdig.py` (modes `c41` = the class (4; ±1), `res` = all 21 even classes,
 `r9old` = XII-9's ℛ(m)).
@@ -657,7 +661,8 @@ n and chk equal to an independent recomputation of the digit list (for (4; ±1):
 re-checked against 4x′³ ≡ ±1 (mod 3M)); und = 0 and no `U` line; the last line `PROBE-END`. On a sample of bases the run is repeated
 with `w` and the witnesses are re-checked from the definitions (`probe_check.py wit`), and wchk must agree.
 
-**Cost** (measured on eventeo, one process, `nice -n 10`, the five workers of another run active; `bridge_cost.out`): 
+**Cost** (measured on eventeo, one process, `nice -n 10`, the five workers of another run active; `bridge_cost.out`):
+
 | mode | sample | primes | digits | cube digits computed | lists (Python) | probe (C) |
 |---|---|---|---|---|---|---|
 | `c41` | 12 chunks of 2,000 values of M from 1,777,778 to 16,161,395 | 1,507 | 2,974 | 17,162 (2.9 per digit-end) | 0.42–0.57 s per chunk | 3 ms per chunk |
@@ -671,7 +676,8 @@ The list generation is almost all fixed cost per chunk (start of Python, XII-9's
 `./bridge_run.sh 1777778 4775437 100000` is 30 chunks, **about 20–30 seconds of one core (below 0.01 core-hour)**; the merge
 with its recomputations about as much. In mode `res` (all 21 even classes, 115 digits per prime; a check that does not rest on
 Theorems A, B): at most 8 minutes (0.13 core-hour). For the longer range up to 16,161,395 (907,297 primes): about 2 minutes
-(`c41`), at most 40 minutes (`res`). No digit of the sample was undecided.
+(`c41`), at most 40 minutes (`res`). No digit of the sample was undecided. (The cost sample and a trial of the two scripts
+touched about 3,000 of the 200,353 primes, 1.5 %; their outputs were not kept. The range itself was not run.)
 
 Script: `bridge_run.sh MLO MHI STEP [MODE]` (chunks of STEP values of M, resumable, one output per chunk, complete iff its last
 line is `PROBE-END`). **Not run.**
@@ -725,14 +731,15 @@ What does not transfer without new work: the class lists (XII-9's Computation T 
 | Theorem 1w, Corollary (W) | **proved** (from XII-5/XII-7's lemmas as cited) |
 | Lemma 8 (Hann window), Lemma 9 (Lemma V) | **proved** |
 | Theorem B(a) | **proved**, given the computed bound 0.46518 < ½ (`thresholds.out` §3: **computed, part of the proof**) |
-| Theorem B(b): 25,037 primes, 150,870 digits, each with an exhibited collision in both ends | **computed (finite, part of the proof)**: `exc.c`, `exc_digits.py`, `probe.c`; witnesses re-checked |
+| Theorem B(b): 25,037 primes, 150,870 digits, each with an exhibited collision in both ends | **computed (finite, part of the proof)**: `compX.sh` (5 s; identical outputs on ivory and eventeo); witnesses re-checked |
 | the class lists at M₀ = 1,777,778 | **computed (part of the proof)**, by XII-9's Computation T rerun |
 | Theorem D (pairs with a digit of (4; ±1), M ≥ 4,775,437) | **proved**, given XII-8's Theorem 2 and Lemma 5 and the computed bounds 0.41011, 0.27403 (`thresholds.out` §4: **computed, part of the proof**) |
 | Theorem C (M ≥ 4,775,437; from the ends alone for M ≥ 16,161,395) | **proved**, given all of the above and XII-9's Proposition A, Theorem W, Theorem 4, XII-8's Theorems 2, 3 |
 | the class (4; ±1) for 1,777,778 ≤ M < 4,775,437 | **open**; prober validated and costed, not run |
 | the true ends of the residual digits (≤ 0.0621·m for (2; ±3), ≤ 0.039·m for (4; ±1), ≤ 0.015·m for the others; ≤ 0.0048·m for 3 ∤ x) | **measured only** (KT-A, KT-B: 220 bases) |
 | the worst phase of Lemma 4 is attained (products within 4 % of ℓ²) | **measured only** |
-| the measured |P(jM)|, |Q(jM)| (9 ∤ j) are at most 0.92 of the bound of Lemma 9 (36,738 digits; up to 0.72 in absolute value for digits with a small ν_M(r)); with the median split |V(jM)| ≤ 0.007 on the 16 classes | **measured only** (KT-B) |
+| the measured moduli of P(jM), Q(jM) (9 ∤ j) are at most 0.92 of the bound of Lemma 9 (36,738 digits; up to 0.72 for digits with a small ν_M(r)); with the median split the modulus of V(jM) is ≤ 0.007 on the classes (2; ·), (4; ·) | **measured only** (KT-B) |
+| at six primes from 2,000,003 to 100,000,007: the right side of (W) with measured values ≤ 0.3585; every digit of the 21 even classes has an exhibited collision in both ends | **measured only** (KT-B, K7; `ktA_big.probe`, `ktB_big.probe` on eventeo) |
 | the statements of §10 for 3M and 8M | **estimates, not proved** |
 
 No statement of Theorems A, B, C, D rests on a measurement.
