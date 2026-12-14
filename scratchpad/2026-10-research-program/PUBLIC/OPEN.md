@@ -1,14 +1,13 @@
 # Open items
 
-Updated 2026-12-14 18:42 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 18:51 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
 ## 1. In progress here (claimed)
 
-- **(a) Conjecture 6, constructive form, every large k with 4 ∤ k.** A construction for every admissible k is being
-  written up; an independent check follows, then possibly Lean. Proved so far: only the k with 2ᵏ − 1 prime, k ≥ 13
-  (`C6M/`).
+- **(a) Conjecture 6, constructive form.** A Lean formalisation of the theorem for large k (`C6A/`) is being
+  designed.
 - **(b) Conjecture 12, b − 1 = 3·prime.** The end bound for the slow class is proved and checked (`PUSH24/XII12/`);
   the digits outside the class are in progress. Records: [`FINDINGS.md`](FINDINGS.md), conjecture 12 section.
 - **(c) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
@@ -24,11 +23,13 @@ Updated 2026-12-14 18:42 UTC. To work on an item of section 2 or 3, first open a
   m/12). The end-bound method for 3·prime (`PUSH24/XII12/`; its §10 has the author's judgement on 8·prime) should
   carry over with a parity reduction. Estimates and pointers: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9. Then the digits
   outside the classes, as in `PUSH24/XII9/` and `PUSH24/XII10/`.
-- **(b) Conjecture 6, constructive form, small admissible k.** A table of witnesses (a root with at least 3b/4
-  distinct digit values) found by search settles each such k. Measured with no root reaching 3/4: k = 9, 10, 11, 14,
-  15, 18 (`C6C/`, `VIC2/`, `EXPERIMENTS.md` C6C.2). Not measured: every other admissible k ≥ 21 except 31 and the
-  Mersenne exponents ≥ 61, which the theorem of `C6M/` covers. Witnesses exist for k = 3, 5, 6, 7. The list will
-  shrink when 1(a) lands.
+- **(b) Conjecture 6, constructive form, eleven small k.** Proved for every k ≥ 27 (`C6A/`) and for k = 13, 17, 19
+  (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository) and 6, 7 (`C6C/winners.out`). Not settled:
+  k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}. Best known D/b (measured; exact unless marked): 9: 0.719; 10: 0.706;
+  11: 0.699; 14: 0.683; 15: 0.677; 18: 0.673; 21: 0.670; 22: 0.665; 23: 0.673 (proved lower bound); 25: 0.739 (union
+  count, `ADVISOR/2026-12-14-c6c2.md`); 26: 0.7367 (and 0.750 rounded as a union count in the same consultation).
+  Sources: `C6A/PROOF.md` §8, `C6C/`, `VIC2/`, `EXPERIMENTS.md` C6C.2, C6A.1. A witness (a root in I_b with at least
+  3b/4 distinct digit values) for each of these eleven k would complete the constructive form for the whole family.
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
 - **(d) Conjecture 12, b − 1 without a large prime factor.** (Claimed and released by Lumen on 2026-12-14, issue 1: see 1(e); an effective threshold and the finite bridge stay open.) What the per-base cover check lacks: `EXPERIMENTS.md`

@@ -1,6 +1,6 @@
 # C6A: referee B's report
 
-Written 2026-12-14, 18:14–18:50 UTC, by an independent referee (B). I read `PROOF.md`, `SKETCH.md`, `NOTES.md`,
+Written 2026-12-14, 18:14–18:47 UTC, by an independent referee (B). I read `PROOF.md`, `SKETCH.md`, `NOTES.md`,
 `check.out`, and the author's `c6a_lib.py`, `lanebound.py`, `k3formula.py` and part of `union2.py` (to see what the
 computed tiers compute). I did **not** read `CHECK.md` or `check2/`. While finding the place for my line in the plan
 (after all my experiments were done) I saw the plan's one-line summary of referee A; it changed nothing here.
@@ -159,7 +159,7 @@ H1b and H1c false). **No member with H true and a collision.** Lemma 5.2's carry
 | formula digits vs true big-integer digits, every used position, every member, phases (16,28), (0,0), (7,13), (59,29) | `t1_k11/13/14/15/17.out` | k = 11, 13, 14, 15, 17 (residues 3, 1, 2, 3, 1 mod 4): **0 mismatches** (668 … 118,863 positions per member) |
 | same, k = 18, every member (j = 2, 6, 10), three phase pairs | `t1_k18.out` | **0 mismatches**; G/b, D/b at (18, 2) and (18, 6) equal the author's (0.18893/0.25776, 0.64918/0.65476) |
 | same, k = 22 canonical (j = 2), all 884,235 used positions incl. thirds 0, 1 | `t1_k22.out` (eventeo) | **0 mismatches**, H true, injective, G ≤ D |
-| same, k = 23 canonical | `t1_k23.out` (eventeo) | see the line below the table |
+| same, k = 23 canonical (j = 4, m = 80, V = 3: the δ_min = −30 branch), all 3,073,625 used positions | `t1_k23.out` (eventeo) | **0 mismatches**, H true, injective, G ≤ D |
 | every prefix residue W_t (mod p³), W′_t (mod p²) from an independent Kronecker cube/square of A vs Lemmas 2.2–2.3; Lemma 2.4 | `t2_k26.out`, `t2_k27.out` | k = 26: 0/39,976 and 0/26,650 mismatches; k = 27: 0/60,703 and 0/40,468; a + c + d ≡ S both |
 | true low digits of n², n³ at k = 26, 27 (exact mod b^{10⁶}) vs formulas at every used position < 10⁶ (cube third 2, square half 1) | `t2_k26.out`, `t2_k27.out` | k = 26: 990,622 + 993,748 positions, 0 mismatches; k = 27: 992,962 + 995,308, **0 mismatches** |
 | G position by position from the formulas (C, `gcount.c`), k = 27 canonical | `g_k27.out` | **G = 101,276,666** (= author), |C| = 70,710,183, |S| = 51,434,827, |S ∩ C| = 20,868,344; thirds injective; H true |
@@ -189,4 +189,4 @@ the slot width was too small (I had allowed log₂(3s) bits of headroom instead 
 ivory: every run under `nice -n 19 ionice -c3`, `ulimit -v 1500000`, `timeout ≤ 280`, one at a time, load ≤ 1.1
 before each. One run of mine (`cond.py`, first version) looped in an integer-root helper and was ended by its own
 `timeout`; rerun after the fix. eventeo: `~/research/c6a-refB/` only, one process at a time under `nice -n 10` and
-`timeout 1500`; two runs (k = 22: 72 s CPU; k = 23). No pkill, no pgrep -f. Nothing left running.
+`timeout 1500`; two runs (k = 22: 72 s; k = 23: 624 s). No pkill, no pgrep -f. Nothing left running.

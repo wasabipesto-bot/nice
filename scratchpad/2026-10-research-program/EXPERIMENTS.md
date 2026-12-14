@@ -5,6 +5,39 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6A.1 Conjecture 6, constructive form, proved for every b = 2ᵏ of the family with k ≥ 27: the block-reset root; written proof, checked twice (2026-12-14 15:40–18:47 UTC; ivory and eventeo; `C6A/`, `ADVISOR/2026-12-14-c6c2.md`)
+
+- **Theorem** (wording of `CHECK.md` and `CHECK-B.md`): for every k ≥ 27 with 4 ∤ k, b = 2ᵏ (either parity of k, any
+  factorisation of 2ᵏ − 1), n_k = c\*·p²·b^{L−3} + (b^E − 1)/p + Σ_{ι=0}^{s} (H_ι + pT_ι)·b^{E−ιm}, with b = 2ᵏ, p = b − 1, L = ⌊(b + 3)/5⌋, (μ, γ) = (5, 9) for odd k and (15, 3) for even k, j the unique j with 5 | p − γ2^{k−j} and b/216 ≤ (μ2ʲ)³ < 512b/27 (the canonical choice), m = μ2ʲ, F = (p − γ2^{k−j})/5, s = ⌊F/m⌋, E = sm, V = F − E, and the remaining parameters (J, D\*, v₀, v₂, h, z, κ₀, κ₂, β, a, c, T₀, T_ι, T_s, H = (h, D\*, …, D\*, z), c\* = ⌊b^t⌋ with t = 1/5, 3/5, 2/5 for k ≡ 1, 2, 3 mod 4) as defined in `C6A/PROOF.md` §1 (restated in full in both checks), lies in I_b (n_k < b^L, ℓ(n_k²) + ℓ(n_k³) = b), is computed from k in
+  poly(b) bit operations, and the base-b digits of n_k² and n_k³ take at least 3b/4 distinct values. Nothing cited.
+- **Covered:** k ≥ 42 by hand (Theorem 7.1: L ≥ 5p/6 − 45b/m − 342s − 162m² − 279m − 438; 0.81727·b at k = 42; the ideal
+  5/6; the final inequality proved for every k ≥ 42); 29 ≤ k ≤ 41 by a proved lower bound L(k) computed exactly with
+  its hypotheses verified at each k (minimum 0.76285·b at k = 29; `lanebound.py`); k = 27 by the exact size of the
+  proved digit set, G = 101,276,666 against 3b/4 = 100,663,296 (`union2.py`).
+- **Referee A** (`CHECK.md`, 18:14–18:30 UTC, code `check2/`): no error. n² and n³ computed exactly at k = 26, 27, 29
+  (GMP): formulas equal to the true digits at every position used (128,040,751 at k = 27, 487,889,799 at k = 29);
+  exact D = 101,716,160 = 0.757844·b at k = 27, 0.736739·b at k = 26, 0.779941·b at k = 29; L(k) for 29–41 and G at
+  27 recomputed from its own derivation; k = 18, 21 members reproduced. Four GAPs, all closed (existence of the
+  canonical j beyond k = 2000; Ext′ must be enlarged by one per reduced piece because the digit value p exists;
+  hypothesis H1b of Lemma 5.1 is redundant, H1c is the operative one; the true-digit check at k = 26, 27 done) and
+  five SLIPs. Not checked: §8, the selection branch, C6M, Lemma 1.2/3.2 by a sweep beyond the k run.
+- **Referee B** (`CHECK-B.md`, 18:14–18:47 UTC, code `checkB/`): no error. Theorem 7.1 re-derived by hand; G(27) =
+  101,276,666 recomputed; L(k) for 25–47 equal to six digits; exact G at k = 29, 30 (0.773507, 0.793241, each ≥ 3/4 by
+  itself); formulas against true digits on every member at k ≤ 18 and at k = 22, 23 (all used positions), prefix
+  residues at k = 26, 27; side conditions for every canonical member 22 ≤ k ≤ 400. Three minor GAPs, closed (side
+  conditions beyond k = 2000; the first-third margin needs s ≥ 18; existence of the canonical j) and six SLIPs (among
+  them: k = 3, 5 are settled by Lean witnesses). Not checked: C6M, §8 beyond k ≤ 18, true digits of thirds 0 and 1 at
+  k ≥ 26, the exact D at 27.
+- **Injectivity flag:** at (k, j) = (18, 6) and (21, 7) a cube third is not injective; there the hypothesis of
+  Lemma 5.1 (H1c) is false, so the lemma does not apply; neither member is used, and for every member the theorem uses
+  the hypothesis is proved (k ≥ 42) or verified (29 ≤ k ≤ 41); k = 27 does not use the lemma.
+- **Origin:** the 2026-12-14 consultation `c6c2` (block-reset root, synchronisation target −3, packing 5/6); the
+  prover found several of its formulas false or unproved and replaced them (`NOTES.md`, "What in the outside answers
+  was false or unproved").
+- **What it settles:** with C6M.1, the constructive form holds for every base 2ᵏ of the family with k ≥ 27 and for
+  k = 13, 17, 19; k = 3 and 5: Lean witnesses `diverse_8` and `diverse_32` in the conjectures repository (`conjectures/lean/NicenessConjectures/Checks.lean`, proved by `native_decide`); k = 6 and 7: witnesses by computation recorded in `C6C/winners.out` (family E): n = 13·(64¹³ − 1)/63 + 19 with D = 49 ≥ 48 and n = 7·(128²⁶ − 1)/127 − 100 with D = 97 ≥ 96, both in I_b (re-counted exactly here). **Not settled: k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}**; best known values (measured; D/b exact unless marked): k = 9: 0.719 (`VIC2`); 10: 0.706 (`C6C`, `VIC2`); 11: 0.699 (`C6C`); 14: 0.683 (`C6C`); 15: 0.677 (C6C.2); 18: 0.673 (`C6C`); 21: 0.670 (`C6A` §8); 22: 0.665 (`C6A` §8); 23: 0.673 (`C6A` §8, a proved lower bound, D not computed); 25: 0.739 (consultation `c6c2`, a union count with optimised phases, not an exact D); 26: 0.7367 (canonical member, exact D), and 0.750 rounded in the consultation `c6c2` (a union count with optimised phases, not an exact D). The conjecture's page states the parent form "for every sufficiently large admissible b"; in that reading the constructive form is established; in the literal reading "for every b ∈ ℬ" it is incomplete at the eleven exponents k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}.
+- **Trust:** written proof, checked twice. Not in Lean. No human has read it.
+
 ## C12.15 Conjecture 12, b − 1 = 3·prime: Theorem E, the end bound for the slow class 𝒦₃, written with a computation and checked once; it closes no base (2026-12-14 16:10–18:00 UTC; ivory and eventeo; `PUSH24/XII12/`, `ADVISOR/2026-12-14-c12sharp.md`)
 
 - **Theorem E** (wording of `CHECK.md`): for every prime M ≥ 631, m = 3M, and every x ∈ 𝒦₃(m) = {3x′ : 0 < x′ < M,
