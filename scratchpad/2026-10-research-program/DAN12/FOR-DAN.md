@@ -987,12 +987,39 @@ digits g = 3 and τ = ±9, and 108 with both digits g = 9 and 2x³ ≡ ±27 (the
 1,000,000 by the second program only. The raw per-base outputs (91 MB) are not published; `RUN-1E6.md` gives the
 commands that regenerate them.
 
-**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII7/`): (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
+**Theorem 3, the middle theorem (written proof, checked once, 2026-12-14; not in Lean; it closes no base above 10⁶).**
+From `PUSH24/XII8/PROOF.md` in the wording of its check (`PUSH24/XII8/CHECK.md`): let G ∈ {3, 8, 9}, m = b − 1 = G·M
+with M a prime (M > 3), L = ⌈b/5⌉, n = [a]^u [c]^v with u + v = L and w = min(u, v), and a ≠ c both in the class
+𝒦_G(m): for G = 3, gcd(x², m) = 3 and x³ ≡ ±9 (mod 3m); for G = 8, gcd(x², m) = 4 and x³ ≡ ±8 or ±24 (mod 4m); for G =
+9, gcd(x², m) = 9 and 2x³ ≡ ±27 (mod 9m) (a and c may come from different τ). Then two digits of n² in the window of
+the longer end are equal, or one of them equals a digit of n³ in a designated middle cube segment, so n is not nice,
+(a) when a + c ≠ m, w ≥ 7m/100 and M > 343,543 (G = 3), 48,313 (G = 8), 38,183 (G = 9); (b) when a + c = m and G = 3,
+w ≥ 7m/100, m ≥ 1,101,000, or G = 8, τ(a) = ±24, w ≥ 7m/100, m ≥ 447,000, or G = 9, w ≥ 0.0885·m, m ≥ 949,000. The
+method is the certificate of Theorem P moved to the middle of the word: the digits of a middle cube segment are an
+explicit quadratic progression whose resonant frequencies (the multiples of M) give Fejér kernels evaluated exactly,
+the others are bounded by Gauss sums modulo M; generic pairs are cleared by a resonance table over every prime below
+the analytic range, the pairs a + c = m by a rigorous grid bound. The g = 4 pairs with m/4 prime (20,686 of the 24,235
+end-passing pairs of the run to 10⁶) are already excluded by the 2-adic lemma of `PUSH24/XII2` (Lemma 5). With the
+computation to 10⁶ and a run of the second program on the 2,638 bases b = 3M + 1 with 10⁶ ≤ 3M < 1,101,000 (no nice
+word), the exact consequence is: for every prime M > 3, no nice two-run word has both digits in the class when m = 9M
+(any split); for m = 3M and m = 8M a nice word with both digits in the class needs one run longer than L − 7m/100
+(about 0.13·m), or, for 8M, is a pair a + c = m with τ = ±8, which Theorem M2 closes. It closes no base above 10⁶:
+words with a digit outside the classes (including mixed pairs), unbalanced splits for G = 3 and 8, and every other
+cofactor remain. An independent checker found no error: it recomputed the resonance table in full (659,884 primes,
+24,061,808 pairs, identical), bounded the grid supremum by a sharper method (0.4994, 0.4932, 0.4995 for G = 3, 8, 9,
+all below ½), re-ran 337 of the 2,638 gap bases (byte-identical), and tested 7,980 words on 1,300 fresh bases (a
+collision in each). Of its two gaps, an unproved and unused monotonicity claim in Lemma 8 was removed from the text
+(the checked version is kept as `PROOF-v1.md`), and the external inputs are marked as such; not re-proved: Lemmas 3–5
+and 7 of `PUSH24/XII5`, the run to 10⁶ and Theorem M2. No human has read it.
+
+**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII8/`): (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
 most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for m/g prime, exhaustively to b = 30,001,
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
-so the middle of the word is needed there (a plan with data, not a proof: `PUSH24/XII7/NOTES.md` §4); this includes
-the G3 core, the rest of G4′, g = 9 and the mixed pairs; (3) composite m without a large prime factor: nothing. A
+so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
+both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; still open there:
+words with a digit outside the classes (including mixed pairs), unbalanced splits for 3M and 8M, and every other
+cofactor; (3) composite m without a large prime factor: nothing. A
 complete proof for every base is not in sight with the present lemmas; for the bases with b − 1 prime it is within
 reach, by the computation in (1).
 
@@ -1219,5 +1246,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.9, C5.3, C5.4, C6.1, C6C.0, C6C.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.10, C5.3, C5.4, C6.1, C6C.0, C6C.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

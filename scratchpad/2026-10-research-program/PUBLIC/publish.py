@@ -66,6 +66,7 @@ COPY = [
     ("PUSH24/V", "PUSH24/V"),   # without scratch-v-snapshot and BRIEF-LEG.md: EXCLUDE_PREFIXES
     ("PUSH24/XII5", "PUSH24/XII5"),   # __pycache__ skipped
     ("VIC2", "VIC2"),   # __pycache__ skipped; every file under 0.2 MB
+    ("PUSH24/XII8", "PUSH24/XII8"),   # raw per-base and per-pair outputs excluded: EXCLUDE_PREFIXES
     ("PUSH24/XII7", "PUSH24/XII7"),   # __pycache__ and the binary check2/bridge skipped
     ("PUSH24/XII6", "PUSH24/XII6"),   # binaries and files over 5 MB skipped; the 10^6 run: EXCLUDE_PREFIXES
     ("ADVISOR/2026-12-12-c12-round3-tests", "ADVISOR/2026-12-12-c12-round3-tests"),
@@ -102,7 +103,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -115,7 +116,12 @@ SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
 EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     # the run 100,001-1,000,000 (C12.9): only its summary files are published, not the
                     # 360 raw per-base outputs (91 MB; RUN-1E6.md regenerates them) nor the progress log
-                    "PUSH24/XII6/run1e6/b_", "PUSH24/XII6/run1e6/progress.txt")
+                    "PUSH24/XII6/run1e6/b_", "PUSH24/XII6/run1e6/progress.txt",
+                    # XII8: raw outputs (mid.*.out.gz, per-base bridge outputs, the checker's per-prime tables) are not published
+                    "PUSH24/XII8/mid.", "PUSH24/XII8/check2/ck_3", "PUSH24/XII8/check2/ck_4", "PUSH24/XII8/check2/ck_8",
+                    "PUSH24/XII8/check2/ck_9", "PUSH24/XII8/check2/rt_",
+                    "PUSH24/XII8/gapG3.0.out", "PUSH24/XII8/gapG3.1.out", "PUSH24/XII8/fresh89.out",
+                    "PUSH24/XII8/check2/bridge_ck.out")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",
@@ -173,6 +179,7 @@ RULES = [
     (re.compile(r", the Claude doc(?: \(rev \d+\))?"), ""),
     (re.compile(r"`FINDINGS\.md` and a Claude doc of the same content"), "`FINDINGS.md`"),
     # which model ran which agent is not recorded here
+    (re.compile(r"\bChecker: " + MODEL + r", "), "Checker: an agent, "),
     (re.compile(r"\b(a|an|A|An) " + MODEL + r" (\w+)"), _article),
     (re.compile(r" ?\(" + MODEL + r"\)"), ""),
     (re.compile(r"\(" + MODEL + r", "), "("),

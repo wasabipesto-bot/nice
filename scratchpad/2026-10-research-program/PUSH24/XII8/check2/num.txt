@@ -1,0 +1,28 @@
+LemmaA G=3: |eta|<=39 (stated 39), bounds 117649 + 3375 = 121024; cube table ok: True
+LemmaA G=8: |eta|<=61 (stated 61), bounds 3442951 + 2460375 = 5903326; cube table ok: True
+LemmaA G=9: |eta|<=25 (stated 25), bounds 592704 + 132651 = 725355; cube table ok: True
+LemmaA G=4: |eta|<=29 (stated 29), bounds 614125 + 592704 = 1206829; cube table ok: True
+LemmaA: exact equalities not of the claimed form: 0
+CorA G=3 M=400000: R_A=0.0354 E=0.4634 sum=0.4988
+CorA G=8 M=5903327: R_A=0.3982 E=0.0452 sum=0.4434
+CorA G=9 M=725356: R_A=0.2851 E=0.1147 sum=0.3998
+CorA G=4 M=1206830: R_A=0.1984 E=0.2001 sum=0.3985
+E decreasing G=3 theta=0.0700 on [1e4,1e10): True
+E decreasing G=3 theta=0.0885 on [1e4,1e10): True
+E decreasing G=4 theta=0.0700 on [1e4,1e10): True
+E decreasing G=4 theta=0.0885 on [1e4,1e10): True
+E decreasing G=8 theta=0.0700 on [1e4,1e10): True
+E decreasing G=8 theta=0.0885 on [1e4,1e10): True
+E decreasing G=9 theta=0.0700 on [1e4,1e10): True
+E decreasing G=9 theta=0.0885 on [1e4,1e10): True
+Lemma5c G=3: sum_{j>=1} 2F(j/G) = 2.500000000000 (G - 1/2 = 2.5)
+Lemma5c G=4: sum_{j>=1} 2F(j/G) = 3.500000000000 (G - 1/2 = 3.5)
+Lemma5c G=8: sum_{j>=1} 2F(j/G) = 7.500000000000 (G - 1/2 = 7.5)
+Lemma5c G=9: sum_{j>=1} 2F(j/G) = 8.500000000000 (G - 1/2 = 8.5)
+Lemma8 G=3 C=30 theta=0.0700 m0=1101000 cells=20000: bound 0.49943 at y=0.0822;  at m0-1000: 0.49964
+Lemma8 G=8 C=30 theta=0.0700 m0=447000 cells=20000: bound 0.49317 at y=0.0803;  at m0-1000: 0.49366
+Lemma8 G=9 C=15 theta=0.0885 m0=949000 cells=20000: bound 0.49951 at y=0.0885;  at m0-1000: 0.49966
+Lemma8 G=4 C=20 theta=0.0700 m0=1922000 cells=20000: bound 0.49959 at y=0.0700;  at m0-1000: 0.49968
+Lemma8 G=4 C=40 theta=0.0700 m0=976000 cells=20000: bound 0.49866 at y=0.0700;  at m0-1000: 0.49889
+Lemma8 G=4 C=60 theta=0.0700 m0=802000 cells=20000: bound 0.49772 at y=0.0700;  at m0-1000: 0.49803
+Lemma8 G=4 C=80 theta=0.0700 m0=811000 cells=20000: bound 0.49725 at y=0.0700;  at m0-1000: 0.49755

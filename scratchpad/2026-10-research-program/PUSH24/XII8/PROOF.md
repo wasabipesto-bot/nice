@@ -1,11 +1,13 @@
 # XII-8: the middle theorem for m = G·M, M prime (2026-12-14, 05:44–06:55 UTC)
 
+*Independently checked 2026-12-14 (`CHECK.md`: no error; both computations reproduced in full by separate code). This file differs from the checked version `PROOF-v1.md` only in Lemma 8, where an unproved and unused monotonicity claim was removed (2026-12-14 07:20 UTC).*
+
 Everything below is proved here line by line, except the inputs marked **[X5.n]** (Lemma n of
 `PUSH24/XII5/PROOF.md`; the exact statements and the hypotheses I checked are in §3) and **[M2]** (Theorem M2 of
 `PUSH24/XII2/PROOF2.md`, used only to name what is left out in Theorem 3(c)). Two finite computations are part of
 Theorem 3: the resonance table (`restab.c`, §6) and the supremum for the family a + c = m (`thresh.py`, §7).
-Every lemma has a test in `check.py` (part letters in brackets; output `check.out`). Nothing is in Lean and
-nothing here has had an independent check.
+Every lemma has a test in `check.py` (part letters in brackets; output `check.out`). Nothing is in Lean. (When
+this was written nothing here had had an independent check; one followed, see the note at the top.)
 
 ## 0. Setting and results
 
@@ -372,7 +374,10 @@ z = jC/m₀, and the non-resonant part is at most Ē(y, m₀) := 8√(m₀/G)(m�
 denominator is concave in y). The function S(x) = Σ 2F̃_jκ_j·sinc²(jx) has Lipschitz constant ≤ Σ 2F̃_jκ_j·πj
 (|sinc′| ≤ π/2). Cutting [θ, 0.1 + 0.5/m₀] into 20,000 cells and bounding S on each cell by its value at the middle
 of the x-interval plus the Lipschitz term gives an upper bound Φ̄(G, τ, θ, m₀) of Φ valid **for every m ≥ m₀ and
-every admissible w at once**, nonincreasing in m₀. Computed values:
+every admissible w at once**. (Revision of 2026-12-14 07:20 UTC: the first version added "nonincreasing in m₀" here; that was
+asserted without proof and is not used: only the bound computed at the stated m₀ is used, and it holds for every
+m ≥ m₀ by the ingredients just listed. So the thresholds below are valid, but are not claimed to be the least grid
+points. `CHECK.md`, GAP 1.) Computed values:
 
 | G | τ | θ | m₀ | Φ̄ | worst y |
 |---|---|---|---|---|---|
