@@ -1,5 +1,7 @@
 # XII-10: the residual classes of m = 9M. Conjecture 12 for b = 9M + 1, M prime ≥ 4,775,437 (2026-12-14, 10:36–12:47 UTC)
 
+*Independently checked 2026-12-14 (`CHECK.md`: no error; every constant, the class lists, the exceptional digits of Theorem B(b) and all their witnesses reproduced by separate code; the bridge over the 200,353 primes 1,777,778 ≤ M < 4,775,437 run and verified; a counterexample search on 304 primes up to 2.4·10⁸ found none). The checked text is kept unchanged as `PROOF-v1.md`; this file differs from it only by this note. Corrections from the check, to be read into the text below: (1) Theorem A, step 2: for the two digits (m ± 3)/2 the stated bound should read (M − 3)/4 − 9, not (M − 3)/4 (the profile M/5 that is used remains valid); (2) Theorem B(b): "exactly 25,037 primes" is a computed fact (reproduced in both directions by the check), not proved in the text; (3) Lemma 8(c): the factor is 1.00061, not 1.0007 (1.0007·8 exceeds 8.005; with 1.00061 the bound holds); (4) `compX.sh` deletes the witness file after use: the witnesses are regenerated identically by the prober and a copy is kept by the check under `check2/`. Note added 2026-12-14 14:07 UTC.*
+
 **What is reached.** For every prime **M ≥ M₁ = 4,775,437** the base b = 9M + 1 has no nice two-run number
 (Theorem C). The analytic part is complete for every residual class of XII-9: each class has an explicit
 threshold above which none of its digits has an end ≥ ⌈0.0885·m⌉; for the one class whose threshold is high, a

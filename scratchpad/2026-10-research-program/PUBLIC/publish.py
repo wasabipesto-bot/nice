@@ -72,6 +72,7 @@ COPY = [
     ("C6M", "C6M"),   # __pycache__ and binaries skipped; every file under 0.1 MB
     ("ADVISOR/2026-12-14-conj2alias-tests", "ADVISOR/2026-12-14-conj2alias-tests"),
     ("VIC2", "VIC2"),   # __pycache__ skipped; every file under 0.2 MB
+    ("PUSH24/XII10", "PUSH24/XII10"),   # raw outputs excluded: EXCLUDE_PREFIXES; binaries skipped
     ("PUSH24/XII9", "PUSH24/XII9"),   # raw dumps excluded: EXCLUDE_PREFIXES
     ("PUSH24/XII8", "PUSH24/XII8"),   # raw per-base and per-pair outputs excluded: EXCLUDE_PREFIXES
     ("PUSH24/XII7", "PUSH24/XII7"),   # __pycache__ and the binary check2/bridge skipped
@@ -115,7 +116,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -135,7 +136,12 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "PUSH24/XII8/gapG3.0.out", "PUSH24/XII8/gapG3.1.out", "PUSH24/XII8/fresh89.out",
                     "PUSH24/XII8/check2/bridge_ck.out",
                     # XII9: per-digit kill-test dumps, the variant-cut run rd65/, the checker's JSON copies of the author's run
-                    "PUSH24/XII9/kt_low.", "PUSH24/XII9/rd65/", "PUSH24/XII9/check2/author_rd")
+                    "PUSH24/XII9/kt_low.", "PUSH24/XII9/rd65/", "PUSH24/XII9/check2/author_rd",
+                    # XII10: raw per-prime and per-digit outputs (the inputs/outputs of Computation X and the bridge, the checker's raw dumps)
+                    "PUSH24/XII10/exc_digits.in", "PUSH24/XII10/exc.out", "PUSH24/XII10/exc_probe.S.out",
+                    "PUSH24/XII10/check2/out/br_c41", "PUSH24/XII10/check2/out/C1.out", "PUSH24/XII10/check2/out/C2.out",
+                    "PUSH24/XII10/check2/out/ends.out", "PUSH24/XII10/check2/out/fac.out", "PUSH24/XII10/check2/out/myexc_digits",
+                    "PUSH24/XII10/check2/out/near.")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",

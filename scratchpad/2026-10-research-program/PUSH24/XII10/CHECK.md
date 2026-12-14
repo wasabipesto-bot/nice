@@ -1,4 +1,4 @@
-# XII-10 independent check (check2), 2026-12-14 12:49–UTC_END UTC
+# XII-10 independent check (check2), 2026-12-14 12:49–14:07 UTC
 
 Checker: Opus, working alone (no subagents, no Lean, no network). Read: `PROOF.md` (all), `SKETCH.md` §4, `thresholds.out`,
 `probe.c`, `exc.c`, `compX.sh`, `bridge_run.sh`, `bridge_merge.py`, `mkdig.py`; the cited inputs `XII9/PROOF.md` §0–3, §4
@@ -150,7 +150,9 @@ Not closed: **the primes 111,119 ≤ M ≤ 999,983 (67,954 bases, XII-9 §10): n
 - **Counterexample search above M₁** (`myends.c`, every digit of XII-9's ℛ(m) found by a full scan of [1, m) and classified
   from the definitions; the class lists agree with the author's `mkdig r9old` at three bases): 270 primes in
   [4,775,437, 15,961,201] (the first 170 primes ≥ M₁ and 100 random up to 1.6·10⁷), 49,278 digits: **no end ≥ E**; largest
-  end/m by class: (2; ±3) 0.06175, (4; ±1) 0.03685, (4; ±3) 0.01265, every other class ≤ 0.00044. C2_RESULT
+  end/m by class: (2; ±3) 0.06175, (4; ±1) 0.03685, (4; ±3) 0.01265, every other class ≤ 0.00044.
+  Further 34 primes from 16,725,539 to 240,209,369 (four in each of seven bands up to 9.1·10⁷, six from 1.0·10⁸ to 2.4·10⁸),
+  6,000 digits: no end ≥ E; largest (2; ±3) 0.05798, (4; ±1) 0.0368, (4; ±3) 0.01228. In all: **304 primes, 55,278 digits.**
   So no (4; ±1) digit with a long end exists in the tested range, and Theorem D's word construction was never triggered.
 
 ## What I did not check

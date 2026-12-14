@@ -5,6 +5,43 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.13 Conjecture 12 for b = 9M + 1, M prime ≥ 10⁶: Theorems A, B, D and C, written and checked once, with computations; the bases 111,119 ≤ M ≤ 999,983 not run (2026-12-14 10:36–14:07 UTC; ivory and eventeo; `PUSH24/XII10/`)
+
+Builds on C12.10 (XII-8 Theorem 3) and C12.12 (XII-9: Proposition A, Theorem W, Theorem 4, Corollary 5). Setting
+b = 9M + 1, m = 9M, M prime, E = ⌈177m/2000⌉; wording from `CHECK.md`.
+
+- **Theorem A** (exact counting, XII-7 Lemma R, on the five residual classes with 3 | x): for prime M ≥ M_A every digit
+  of the class has J, K ≤ E − 1: M_A = 1,552,263 (2; ±3), **16,161,395 (4; ±1)**, 388,061 (4; ±3), 271,314 (6; ±3),
+  136,820 (8; ±1) except the two digits (m ± 3)/2, which need 311,261.
+- **Theorem B** (the 16 classes with 3 ∤ x still listed at M₀ = 1,777,778: (2; ±τ), τ ∈ {7, 11, 25, 29, 43, 47, 61, 65};
+  (4; ±τ), τ ∈ {5, 13, 23, 31, 41, 49, 59, 67}): for every prime M ≥ 1,777,778 every digit has J, K ≤ E − 1, (a) by a
+  certificate with Hann weights and a discrepancy lemma (Theorem 1w, Lemmas 8, 9; bound 0.46518 < ½ at M₀,
+  non-increasing), or (b) the digit is one of the **150,870 exceptional digits at 25,037 primes** (all ≤ 18,049,792,417;
+  found as prime divisors of 129,152 integers below 1.9·10¹⁰), each with an exhibited collision in both windows
+  (Computation X, part of the theorem).
+- **Theorem D:** M ≥ 4,775,437 prime, a ≠ c in 𝒞₄ ∪ 𝒦₉ (𝒞₄ = (4; ±1)), not both in 𝒦₉, both runs ≥ 4m/45 − 3.8: not
+  nice (XII-8 Theorem 2 in the middle of the word, and an integrality step: the congruence becomes an integer equation
+  below M; (4, 2), (2, 4) impossible by 2-adic valuation; (4, 4) gives c = a or a + c = m).
+- **Theorem C:** for every prime **M ≥ 4,775,437** the base 9M + 1 has no nice two-run number; for 1,777,778 ≤ M <
+  4,775,437 a nice word must contain a (4; ±1) digit with an end ≥ E on its side.
+- **Bridge** (`probe.c`, `bridge_run.sh`; run and verified by the checker, 12:56 UTC): the 200,353 primes 1,777,778 ≤
+  M < 4,775,437: all 400,526 digits of class (4; ±1) (at 133,555 of the bases) have a collision in both windows; 0
+  undecided; `bridge_merge.py` VERIFIED.
+- **Check** (`CHECK.md`, an independent Opus agent, 12:49–14:07 UTC, code `check2/`): **no ERROR.** Every constant
+  reproduced by own code (lists at M₀: 17 + 49 classes, the 16; thresholds M_A and 311,261; totals of Theorem B, largest
+  0.46518; Theorem D bounds 0.41011 and 0.27397). Computation X re-done independently (same 30,213 triples, 25,037 primes,
+  150,870 digits; **301,740 witnesses** correct by own digit formulas). Bridge: own lists byte-identical for all 200,353
+  primes; **801,052 witnesses** correct; exact ends on **5,000 primes** (9,928 digits), none ≥ E (largest 0.0382·m).
+  Counterexample search: **304 primes up to 240,209,369, 55,278 residual digits**, no end ≥ E. Lemma 9 at exact values on
+  **110,592 comparisons** (108,000 + 2,592), largest ratio 0.4286. Two GAPs (the bound for (m ± 3)/2 is (M − 3)/4 − 9, the
+  profile still valid; "exactly 25,037 primes" is a computed fact, reproduced both ways) and two SLIPs (Lemma 8(c)
+  factor 1.00061, not 1.0007; `compX.sh` deletes the witness file, regenerated identically): recorded as a note at the
+  top of `PROOF.md` (checked text `PROOF-v1.md`). Not checked: the cited inputs beyond their hypotheses (XII-7 Lemma R
+  re-proved); Lemma 8(d)'s Taylor constants only roughly; nothing below 10⁶.
+- **Exact state:** conjecture 12 holds for every base b = 9M + 1 with M prime and M ≥ 1,000,000 (M ≥ 4,775,437 by Theorem C; 1,777,778 ≤ M < 4,775,437 by Theorems A, B and the bridge; 10⁶ ≤ M ≤ 1,777,777 by Corollary 5 of `PUSH24/XII9`), and for M ≤ 111,111 by the run to 10⁶; not covered: the 67,954 bases with 111,119 ≤ M ≤ 999,983 (they need the all-digit program; a computation, not yet run), so "every base with b − 1 = 9·prime" is not yet claimed. This is the first infinite family of composite b − 1 for which the conjecture is proved from a threshold on; nothing is proved for b − 1 = 3·prime or 8·prime (the author's estimates in `PROOF.md` §10: exact counting would close the 3M class digits only from M ≈ 1.2·10⁹, the 8M class τ = ±24 from M ≈ 10⁵ once the lemmas are rewritten for g = 4; estimates, not proofs), for other cofactors, or for b − 1 without a large prime factor.
+- **Trust:** written proofs, each checked once; the computations are part of the result. Not in Lean. No human has
+  read it.
+
 ## C6M.1 Conjecture 6, constructive form, proved when 2ᵏ − 1 is prime (k ≥ 13): one explicit root with 4·D ≥ 3b; written proof citing the Weil bound, checked once; four exponents by exact computation (2026-12-14 12:51–13:36 UTC; ivory and eventeo; `C6M/`)
 
 - **Theorem** (wording of `C6M/CHECK.md`): let k ≥ 13 with p = 2ᵏ − 1 prime, b = 2ᵏ, L = ⌊(b + 3)/5⌋, E = L − 3, h = ⌈7p/30⌉ + 4, d = ⌊p/10⌋ − 4, M = E − 3h + 3d, and in 𝔽_p A = −(3/2)h² + (3/2)h − 1/8, B = −(3/2)d² − (3/2)d − 1/8, C = 6hd + 3hE + E(E − 1)/2 + (M + 1)²/4, J = (C + B − 2A − 2)/9, T = (B − A − 1)/3 − J, with J, T ∈ [0, p) their least residues; U = ⌊b^{1/5}⌋ if k ≡ 1 (mod 4), U = ⌊b^{2/5}⌋ if k ≡ 3 (mod 4); H = h + pJ + p²U, τ = d + pT, and n_k = H·b^E + (b^E − 1)/p + τ. Then
