@@ -37,7 +37,7 @@ computations; `PUSH24/XII12/`, `PUSH24/XII13/`), the bases with 333,334 ≤ M < 
 2026-12-14) the constructive form of conjecture 6 for every base
 2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; `C6A/`, `C6M/`; for k ≥ 36 also in
 Lean, audited, `F6A/`), with witnesses at
-k = 3, 5, 6, 7 and (contributed) 18, 21, 22, 23, 25, 26, not settled at k = 9, 10, 11, 14, 15; and (added 2026-12-14) contributed by Lumen and checked twice here: no nice two-run root in any base with
+k = 3, 5, 6, 7 and (contributed) 9, 10, 18, 21, 22, 23, 25, 26, not settled at k = 11, 14, 15; and (added 2026-12-14) contributed by Lumen and checked twice here: no nice two-run root in any base with
 b − 1 ≥ 10^(10⁹) (`contrib/lumen/c12-effective/`), so conjecture 12 is reduced to finitely many bases and stays open;
 and, also contributed by Lumen and checked twice here, a positive deficit in every sufficiently large base, without
 explicit constants (`contrib/lumen/c12-continuity/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
@@ -53,12 +53,12 @@ with three independent AI referee reports and no error, gives 216); conjectures 
 is proved in Lean 4** (`LEAN7/pkg/`), **and so are `Niceness.conj10`** (`LEAN610/conj10/`) **and `Niceness.conj6`**
 (`LEAN610/conj6/`; its body with θ = 0.6405 is `Edge.conj6_theta`, `PUSH24/E/edge/`) **and `Niceness.conj5`** (`F5/conj5/`;
 all three 2026-12-12); `conj8` and `conj9` are true as stated by the counts, which are not Lean
-proofs. The constructive form of conjecture 6 (`conj6constructive`) is proved for every base 2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; below; its correctness condition for the explicit root is in Lean, audited, for every k ≥ 36), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) k = 18, 21, 22, 23, 25, 26; it is not settled at k = 9, 10, 11, 14, 15.
+proofs. The constructive form of conjecture 6 (`conj6constructive`) is proved for every base 2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; below; its correctness condition for the explicit root is in Lean, audited, for every k ≥ 36), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) k = 9, 10, 18, 21, 22, 23, 25, 26; it is not settled at k = 11, 14, 15.
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
-| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; θ = 0.6405 for the same bases by `Edge.theta_I`; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; for k ≥ 36 in Lean, audited, without the running time), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) 18, 21, 22, 23, 25, 26, and not settled at k ∈ {9, 10, 11, 14, 15} |
+| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; θ = 0.6405 for the same bases by `Edge.theta_I`; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; for k ≥ 36 in Lean, audited, without the running time), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) 9, 10, 18, 21, 22, 23, 25, 26, and not settled at k ∈ {11, 14, 15} |
 | 10 | exact balance between the alphabet halves | **closed: proved in Lean 4** as `Conj10.conj10_holds : Niceness.conj10` (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), no `sorry`, standard axioms only; and in writing with c = 0.79 for every k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | the Lean proofs have the cruder constants; the written proof covers only powers of two and nothing below k = 36369; in Lean the statement also holds for every even b with b mod 5 ≠ 1 (`Ladder.conj10_even`) |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
@@ -328,8 +328,8 @@ two separate GMP programs on all six (one checking the products by its own resid
 multiplication) and by Python integers for k ≤ 23 (k = 25, 26 rest on the two GMP programs, which share the library).
 Not checked: how they were found; nothing about a uniform algorithm or running time. With them, the constructive form
 holds for every k ≥ 27 with 4 ∤ k (C6A.1), for k = 13, 17, 19 (C6M.1), and by explicit witnesses for k = 3, 5, 6, 7
-and (contributed by Lumen) k = 18, 21, 22, 23, 25, 26; not settled: k ∈ {9, 10, 11, 14, 15} (claimed by the
-contributor, issue 7).
+and (contributed by Lumen) k = 18, 21, 22, 23, 25, 26; not settled then: k ∈ {9, 10, 11, 14, 15} (claimed by the
+contributor, issue 7; k = 9 and 10 are now settled, next paragraph but one).
 
 **The constructive form for k ≥ 36 in Lean (proved and audited, 2026-12-14; `F6A/`).** Two theorems, verbatim from
 `F6A/conj6a/F6A/Main.lean`: `conj6_constructive : ∀ k : ℕ, 36 ≤ k → ¬ 4 ∣ k → root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k
@@ -349,6 +349,19 @@ pinned statement files, found every grep hit harmless and nothing vacuous; it di
 evidence). **Limits:** weaker in range than the written theorem: the admissible k = 27, 29, 30, 31, 33, 34, 35 are covered
 only by the written proof and its computations (k = 31 also by the Mersenne-prime theorem); polynomial running time is
 not formalised. No human has read it.
+
+**Two more contributed witnesses, verified here (contributed by Lumen, pull request 11, issue 7;
+`contrib/lumen/c6-perturb/`; 2026-12-14).** For k = 9 (b = 512): n = 6·(b^103 − 1)/511 − 182 + 511²·(4b^59 − b^57 − 468),
+and a second root with the correction 10b^58 + 2b² − 468; for k = 10 (b = 1024): n = (1236·b^204 − 13378)/23 +
+23²·(973b^120 + 9b^175 − 5b^110 − 6b^119 − b^121 − 5b^108 − 5b^176), which starts from a row of our stand-in run
+(`C6C/variant-1214/`) with a sparse correction (the contributor says so). Verified here from the formulas by separate
+exact integer code: both k = 9 roots have 0 < n < b^103, lengths 205 + 307 = 512 and D = 388 ≥ 384; the k = 10 root
+has 0 < n < b^205, lengths 410 + 614 = 1024 and D = 769 ≥ 768. The contribution also has Lean files said to prove
+these by kernel reduction against the pinned definitions; they are being compiled here and are not yet confirmed. The
+same contribution reports lower bounds below the target (a recomputation here is in progress): k = 11: D = 1,500 of
+1,536; k = 14: 11,260 of 12,288; k = 15: 22,208 of 24,576. **The state:** the constructive form is proved for every
+k ≥ 27 with 4 ∤ k (in Lean for k ≥ 36) and for k = 13, 17, 19; witnesses at k = 3, 5, 6, 7 and (contributed) 9, 10,
+18, 21, 22, 23, 25, 26; not settled: k = 11, 14, 15.
 
 **How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
 bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
@@ -1599,8 +1612,8 @@ the objects proved about or counted above.
   its body with θ = 6405/10000 is `Edge.conj6_theta` (explicitly from 2^100: `Edge.theta_I`); the written theorem
   gives θ = 0.635 with a far larger B. `conj6constructive` is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs,
   checked twice; `C6A/`, `C6M/`; in Lean, audited, only its correctness condition for the explicit root and k ≥ 36,
-  `F6A.conj6_constructive`, which does not imply `conj6constructive`) with witnesses at k = 3, 5, 6, 7, 18, 21, 22, 23, 25, 26, and not settled at
-  k = 9, 10, 11, 14, 15.
+  `F6A.conj6_constructive`, which does not imply `conj6constructive`) with witnesses at k = 3, 5, 6, 7, 9, 10, 18, 21, 22, 23, 25, 26, and not settled at
+  k = 11, 14, 15.
 - **`conj5`** is proved in Lean since 2026-12-12 (`Conj5.conj5_holds`, b₀ = 4096; section above); the written proof
   gives b₀ = 216 (proved in writing; three independent AI referee reports, no error; not read by a human). The
   analytic route's package adds: `KNice5.feasible_iff_six` (the closed form of `KFeasible` for b ≥ 6);
@@ -1632,5 +1645,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6C.3, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

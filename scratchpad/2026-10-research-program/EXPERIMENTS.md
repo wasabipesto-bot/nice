@@ -5,6 +5,27 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6W.2 Conjecture 6, constructive form: two more contributed witnesses (k = 9, 10), verified here; best known lower bounds at k = 11, 14, 15 (2026-12-14, verified 22:55 UTC; `contrib/lumen/c6-perturb/`)
+
+- **The witnesses** (contributed by Lumen, pull request 11, issue 7; the notes in `contrib/lumen/c6-perturb/`), b = 2ᵏ:
+  - k = 9, b = 512: n = 6·(b^103 − 1)/511 − 182 + 511²·(4b^59 − b^57 − 468), and a second root with the correction
+    10b^58 + 2b² − 468 in place of 4b^59 − b^57 − 468;
+  - k = 10, b = 1024: n = (1236·b^204 − 13378)/23 + 23²·(973b^120 + 9b^175 − 5b^110 − 6b^119 − b^121 − 5b^108 − 5b^176).
+    It starts from the row `C6C/variant-1214/out/k10_F.json` of the stand-in run C6C.3, with a sparse correction (the
+    contributor says so).
+- **Verified here** by the director directly from the formulas with separate exact integer code (22:55 UTC): both
+  k = 9 roots have 0 < n < b^103, lengths 205 + 307 = 512 and D = 388 ≥ 384; the k = 10 root has 0 < n < b^205,
+  lengths 410 + 614 = 1024 and D = 769 ≥ 768. No contributed code was run for this.
+- **Lean:** the contribution has Lean files said to prove these by kernel reduction against the pinned definitions;
+  they are being compiled here and are **not yet confirmed**.
+- **Lower bounds, below target** (reported by the contribution; a recomputation here is in progress): k = 11: D = 1,500
+  of 1,536 (0.7324·b); k = 14: 11,260 of 12,288 (0.6873·b); k = 15: 22,208 of 24,576 (0.6777·b). They are lower bounds
+  on the best D, not evidence that 3b/4 is out of reach.
+- **State:** the constructive form is proved for every k ≥ 27 with 4 ∤ k (in Lean for k ≥ 36) and for k = 13, 17, 19;
+  witnesses at k = 3, 5, 6, 7 and (contributed) 9, 10, 18, 21, 22, 23, 25, 26; **not settled: k = 11, 14, 15.**
+- **Trust:** contributed witnesses, verified here by exact computation. Nothing about a uniform algorithm or running
+  time. Contributed by Lumen.
+
 ## C6A.2 Conjecture 6, constructive form, for every k ≥ 36 with 4 ∤ k: proved in Lean and audited (`conj6_constructive`, `conj6_family`); weaker in range than C6A.1, no running-time statement, does not imply `conj6constructive` (2026-12-14 18:47–21:35 UTC; ivory and eventeo; `F6A/`)
 
 The two theorems, verbatim from `F6A/conj6a/F6A/Main.lean`:

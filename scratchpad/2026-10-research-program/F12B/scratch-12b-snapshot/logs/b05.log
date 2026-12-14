@@ -1,0 +1,1295 @@
+=== F12B.Junctions 22:33:28
+⚠ [18253/18296] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18296] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18296] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18296] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18296] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18296] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18296] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18296] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18271/18296] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18296] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18296] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18293/18296] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18294/18296] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18295/18296] Built F12B.Junctions (5.9s)
+warning: F12B/Junctions.lean:14:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:19:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:25:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:30:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:36:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:43:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:53:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:58:8: declaration uses `sorry`
+Build completed successfully (18296 jobs).
+=== exit 0 22:33:53
+=== F12B.TwoRun 22:33:53
+⚠ [18253/18298] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18298] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18298] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18298] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18298] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18298] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18298] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18298] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18271/18298] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18298] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18298] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18293/18298] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18294/18298] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18295/18298] Replayed F12B.Junctions
+warning: F12B/Junctions.lean:14:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:19:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:25:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:30:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:36:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:43:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:53:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:58:8: declaration uses `sorry`
+⚠ [18297/18298] Built F12B.TwoRun (6.3s)
+warning: F12B/TwoRun.lean:13:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:18:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:22:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:26:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:30:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:36:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:45:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:55:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:59:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:65:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:69:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:72:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:76:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:80:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:85:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:90:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:95:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:100:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:105:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:110:8: declaration uses `sorry`
+Build completed successfully (18298 jobs).
+=== exit 0 22:34:20
+=== F12B.Blocks 22:34:20
+⚠ [18253/18308] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18308] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18308] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18308] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18308] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18308] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18308] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18308] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18271/18308] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18308] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18308] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18293/18308] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18294/18308] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18295/18308] Replayed F12B.Junctions
+warning: F12B/Junctions.lean:14:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:19:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:25:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:30:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:36:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:43:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:53:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:58:8: declaration uses `sorry`
+⚠ [18297/18308] Replayed F12B.TwoRun
+warning: F12B/TwoRun.lean:13:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:18:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:22:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:26:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:30:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:36:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:45:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:55:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:59:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:65:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:69:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:72:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:76:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:80:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:85:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:90:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:95:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:100:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:105:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:110:8: declaration uses `sorry`
+⚠ [18299/18308] Replayed F12B.Scale
+warning: F12B/Scale.lean:15:8: declaration uses `sorry`
+warning: F12B/Scale.lean:18:8: declaration uses `sorry`
+warning: F12B/Scale.lean:21:8: declaration uses `sorry`
+warning: F12B/Scale.lean:25:8: declaration uses `sorry`
+warning: F12B/Scale.lean:29:8: declaration uses `sorry`
+warning: F12B/Scale.lean:33:8: declaration uses `sorry`
+warning: F12B/Scale.lean:37:8: declaration uses `sorry`
+warning: F12B/Scale.lean:41:8: declaration uses `sorry`
+warning: F12B/Scale.lean:45:8: declaration uses `sorry`
+warning: F12B/Scale.lean:49:8: declaration uses `sorry`
+warning: F12B/Scale.lean:53:8: declaration uses `sorry`
+⚠ [18301/18308] Replayed F12B.Fourier
+warning: F12B/Fourier.lean:11:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:14:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:17:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:21:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:26:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:31:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:35:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:39:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:42:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:46:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:53:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:60:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:65:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:70:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:73:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:77:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:82:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:87:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:93:8: declaration uses `sorry`
+⚠ [18303/18308] Replayed F12B.Bins
+warning: F12B/Bins.lean:12:8: declaration uses `sorry`
+warning: F12B/Bins.lean:16:8: declaration uses `sorry`
+warning: F12B/Bins.lean:20:8: declaration uses `sorry`
+warning: F12B/Bins.lean:25:8: declaration uses `sorry`
+warning: F12B/Bins.lean:30:8: declaration uses `sorry`
+warning: F12B/Bins.lean:35:8: declaration uses `sorry`
+warning: F12B/Bins.lean:40:8: declaration uses `sorry`
+warning: F12B/Bins.lean:47:8: declaration uses `sorry`
+warning: F12B/Bins.lean:55:8: declaration uses `sorry`
+⚠ [18305/18308] Replayed F12B.Linear
+warning: F12B/Linear.lean:11:8: declaration uses `sorry`
+warning: F12B/Linear.lean:15:8: declaration uses `sorry`
+warning: F12B/Linear.lean:20:8: declaration uses `sorry`
+warning: F12B/Linear.lean:27:8: declaration uses `sorry`
+warning: F12B/Linear.lean:32:8: declaration uses `sorry`
+warning: F12B/Linear.lean:39:8: declaration uses `sorry`
+⚠ [18307/18308] Built F12B.Blocks (6.2s)
+warning: F12B/Blocks.lean:14:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:19:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:25:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:33:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:38:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:43:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:48:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:53:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:60:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:67:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:75:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:81:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:87:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:94:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:102:8: declaration uses `sorry`
+Build completed successfully (18308 jobs).
+=== exit 0 22:34:47
+=== F12B.Decomp 22:34:47
+⚠ [18253/18318] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18318] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18318] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18318] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18318] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18318] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18318] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18318] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18271/18318] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18318] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18318] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18293/18318] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18294/18318] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18295/18318] Replayed F12B.Junctions
+warning: F12B/Junctions.lean:14:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:19:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:25:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:30:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:36:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:43:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:53:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:58:8: declaration uses `sorry`
+⚠ [18297/18318] Replayed F12B.TwoRun
+warning: F12B/TwoRun.lean:13:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:18:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:22:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:26:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:30:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:36:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:45:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:55:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:59:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:65:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:69:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:72:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:76:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:80:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:85:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:90:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:95:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:100:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:105:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:110:8: declaration uses `sorry`
+⚠ [18299/18318] Replayed F12B.Scale
+warning: F12B/Scale.lean:15:8: declaration uses `sorry`
+warning: F12B/Scale.lean:18:8: declaration uses `sorry`
+warning: F12B/Scale.lean:21:8: declaration uses `sorry`
+warning: F12B/Scale.lean:25:8: declaration uses `sorry`
+warning: F12B/Scale.lean:29:8: declaration uses `sorry`
+warning: F12B/Scale.lean:33:8: declaration uses `sorry`
+warning: F12B/Scale.lean:37:8: declaration uses `sorry`
+warning: F12B/Scale.lean:41:8: declaration uses `sorry`
+warning: F12B/Scale.lean:45:8: declaration uses `sorry`
+warning: F12B/Scale.lean:49:8: declaration uses `sorry`
+warning: F12B/Scale.lean:53:8: declaration uses `sorry`
+⚠ [18301/18318] Replayed F12B.Fourier
+warning: F12B/Fourier.lean:11:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:14:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:17:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:21:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:26:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:31:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:35:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:39:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:42:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:46:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:53:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:60:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:65:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:70:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:73:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:77:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:82:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:87:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:93:8: declaration uses `sorry`
+⚠ [18303/18318] Replayed F12B.Bins
+warning: F12B/Bins.lean:12:8: declaration uses `sorry`
+warning: F12B/Bins.lean:16:8: declaration uses `sorry`
+warning: F12B/Bins.lean:20:8: declaration uses `sorry`
+warning: F12B/Bins.lean:25:8: declaration uses `sorry`
+warning: F12B/Bins.lean:30:8: declaration uses `sorry`
+warning: F12B/Bins.lean:35:8: declaration uses `sorry`
+warning: F12B/Bins.lean:40:8: declaration uses `sorry`
+warning: F12B/Bins.lean:47:8: declaration uses `sorry`
+warning: F12B/Bins.lean:55:8: declaration uses `sorry`
+⚠ [18305/18318] Replayed F12B.Linear
+warning: F12B/Linear.lean:11:8: declaration uses `sorry`
+warning: F12B/Linear.lean:15:8: declaration uses `sorry`
+warning: F12B/Linear.lean:20:8: declaration uses `sorry`
+warning: F12B/Linear.lean:27:8: declaration uses `sorry`
+warning: F12B/Linear.lean:32:8: declaration uses `sorry`
+warning: F12B/Linear.lean:39:8: declaration uses `sorry`
+⚠ [18307/18318] Replayed F12B.Blocks
+warning: F12B/Blocks.lean:14:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:19:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:25:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:33:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:38:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:43:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:48:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:53:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:60:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:67:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:75:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:81:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:87:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:94:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:102:8: declaration uses `sorry`
+⚠ [18309/18318] Replayed F12B.Shift
+warning: F12B/Shift.lean:13:8: declaration uses `sorry`
+warning: F12B/Shift.lean:24:8: declaration uses `sorry`
+⚠ [18311/18318] Replayed F12B.Tail
+warning: F12B/Tail.lean:14:8: declaration uses `sorry`
+warning: F12B/Tail.lean:20:8: declaration uses `sorry`
+warning: F12B/Tail.lean:26:8: declaration uses `sorry`
+warning: F12B/Tail.lean:32:8: declaration uses `sorry`
+warning: F12B/Tail.lean:37:8: declaration uses `sorry`
+⚠ [18313/18318] Replayed F12B.Drift
+warning: F12B/Drift.lean:12:8: declaration uses `sorry`
+warning: F12B/Drift.lean:17:8: declaration uses `sorry`
+warning: F12B/Drift.lean:24:8: declaration uses `sorry`
+⚠ [18315/18318] Replayed F12B.Freq
+warning: F12B/Freq.lean:15:8: declaration uses `sorry`
+warning: F12B/Freq.lean:19:8: declaration uses `sorry`
+warning: F12B/Freq.lean:27:8: declaration uses `sorry`
+warning: F12B/Freq.lean:34:8: declaration uses `sorry`
+warning: F12B/Freq.lean:47:8: declaration uses `sorry`
+⚠ [18317/18318] Built F12B.Decomp (6.2s)
+warning: F12B/Decomp.lean:17:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:24:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:43:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:63:8: declaration uses `sorry`
+Build completed successfully (18318 jobs).
+=== exit 0 22:35:13
+=== F12B.Short 22:35:13
+⚠ [18251/18326] Replayed F12B.LumenChain
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenChain.lean:101:0: 'Lumen.Chain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenChain.lean:102:0: 'Lumen.Chain.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18252/18326] Ran F12B.LumenChain:irArts
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18326] Replayed F12B.LumenLift
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenLift.lean:80:0: 'Lumen.Lift.binFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:81:0: 'Lumen.Lift.Rep.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:82:0: 'Lumen.Lift.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:83:0: 'Lumen.Lift.allFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18254/18326] Ran F12B.LumenLift:irArts
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18326] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18326] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18326] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18326] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18326] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18326] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18326] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18326] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18275/18326] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18276/18326] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18277/18326] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18297/18326] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18298/18326] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18299/18326] Replayed F12B.Junctions
+warning: F12B/Junctions.lean:14:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:19:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:25:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:30:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:36:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:43:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:53:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:58:8: declaration uses `sorry`
+⚠ [18301/18326] Replayed F12B.TwoRun
+warning: F12B/TwoRun.lean:13:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:18:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:22:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:26:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:30:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:36:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:45:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:55:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:59:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:65:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:69:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:72:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:76:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:80:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:85:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:90:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:95:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:100:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:105:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:110:8: declaration uses `sorry`
+⚠ [18303/18326] Replayed F12B.Scale
+warning: F12B/Scale.lean:15:8: declaration uses `sorry`
+warning: F12B/Scale.lean:18:8: declaration uses `sorry`
+warning: F12B/Scale.lean:21:8: declaration uses `sorry`
+warning: F12B/Scale.lean:25:8: declaration uses `sorry`
+warning: F12B/Scale.lean:29:8: declaration uses `sorry`
+warning: F12B/Scale.lean:33:8: declaration uses `sorry`
+warning: F12B/Scale.lean:37:8: declaration uses `sorry`
+warning: F12B/Scale.lean:41:8: declaration uses `sorry`
+warning: F12B/Scale.lean:45:8: declaration uses `sorry`
+warning: F12B/Scale.lean:49:8: declaration uses `sorry`
+warning: F12B/Scale.lean:53:8: declaration uses `sorry`
+⚠ [18305/18326] Replayed F12B.Fourier
+warning: F12B/Fourier.lean:11:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:14:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:17:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:21:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:26:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:31:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:35:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:39:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:42:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:46:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:53:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:60:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:65:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:70:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:73:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:77:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:82:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:87:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:93:8: declaration uses `sorry`
+⚠ [18307/18326] Replayed F12B.Bins
+warning: F12B/Bins.lean:12:8: declaration uses `sorry`
+warning: F12B/Bins.lean:16:8: declaration uses `sorry`
+warning: F12B/Bins.lean:20:8: declaration uses `sorry`
+warning: F12B/Bins.lean:25:8: declaration uses `sorry`
+warning: F12B/Bins.lean:30:8: declaration uses `sorry`
+warning: F12B/Bins.lean:35:8: declaration uses `sorry`
+warning: F12B/Bins.lean:40:8: declaration uses `sorry`
+warning: F12B/Bins.lean:47:8: declaration uses `sorry`
+warning: F12B/Bins.lean:55:8: declaration uses `sorry`
+⚠ [18309/18326] Replayed F12B.Linear
+warning: F12B/Linear.lean:11:8: declaration uses `sorry`
+warning: F12B/Linear.lean:15:8: declaration uses `sorry`
+warning: F12B/Linear.lean:20:8: declaration uses `sorry`
+warning: F12B/Linear.lean:27:8: declaration uses `sorry`
+warning: F12B/Linear.lean:32:8: declaration uses `sorry`
+warning: F12B/Linear.lean:39:8: declaration uses `sorry`
+⚠ [18311/18326] Replayed F12B.Blocks
+warning: F12B/Blocks.lean:14:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:19:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:25:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:33:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:38:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:43:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:48:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:53:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:60:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:67:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:75:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:81:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:87:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:94:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:102:8: declaration uses `sorry`
+⚠ [18313/18326] Replayed F12B.Shift
+warning: F12B/Shift.lean:13:8: declaration uses `sorry`
+warning: F12B/Shift.lean:24:8: declaration uses `sorry`
+⚠ [18315/18326] Replayed F12B.Tail
+warning: F12B/Tail.lean:14:8: declaration uses `sorry`
+warning: F12B/Tail.lean:20:8: declaration uses `sorry`
+warning: F12B/Tail.lean:26:8: declaration uses `sorry`
+warning: F12B/Tail.lean:32:8: declaration uses `sorry`
+warning: F12B/Tail.lean:37:8: declaration uses `sorry`
+⚠ [18317/18326] Replayed F12B.Drift
+warning: F12B/Drift.lean:12:8: declaration uses `sorry`
+warning: F12B/Drift.lean:17:8: declaration uses `sorry`
+warning: F12B/Drift.lean:24:8: declaration uses `sorry`
+⚠ [18319/18326] Replayed F12B.Freq
+warning: F12B/Freq.lean:15:8: declaration uses `sorry`
+warning: F12B/Freq.lean:19:8: declaration uses `sorry`
+warning: F12B/Freq.lean:27:8: declaration uses `sorry`
+warning: F12B/Freq.lean:34:8: declaration uses `sorry`
+warning: F12B/Freq.lean:47:8: declaration uses `sorry`
+⚠ [18321/18326] Replayed F12B.Decomp
+warning: F12B/Decomp.lean:17:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:24:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:43:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:63:8: declaration uses `sorry`
+⚠ [18323/18326] Replayed F12B.Binary
+warning: F12B/Binary.lean:36:8: declaration uses `sorry`
+warning: F12B/Binary.lean:43:8: declaration uses `sorry`
+warning: F12B/Binary.lean:50:8: declaration uses `sorry`
+warning: F12B/Binary.lean:59:8: declaration uses `sorry`
+warning: F12B/Binary.lean:69:8: declaration uses `sorry`
+warning: F12B/Binary.lean:84:8: declaration uses `sorry`
+warning: F12B/Binary.lean:94:8: declaration uses `sorry`
+warning: F12B/Binary.lean:104:8: declaration uses `sorry`
+⚠ [18325/18326] Built F12B.Short (6.0s)
+warning: F12B/Short.lean:13:8: declaration uses `sorry`
+warning: F12B/Short.lean:22:8: declaration uses `sorry`
+warning: F12B/Short.lean:26:8: declaration uses `sorry`
+warning: F12B/Short.lean:35:8: declaration uses `sorry`
+Build completed successfully (18326 jobs).
+=== exit 0 22:35:40
+=== F12B.Long 22:35:40
+⚠ [18251/18326] Replayed F12B.LumenChain
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenChain.lean:101:0: 'Lumen.Chain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenChain.lean:102:0: 'Lumen.Chain.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18252/18326] Ran F12B.LumenChain:irArts
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18326] Replayed F12B.LumenLift
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenLift.lean:80:0: 'Lumen.Lift.binFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:81:0: 'Lumen.Lift.Rep.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:82:0: 'Lumen.Lift.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:83:0: 'Lumen.Lift.allFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18254/18326] Ran F12B.LumenLift:irArts
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18326] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18326] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18326] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18326] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18326] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18326] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18326] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18326] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18275/18326] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18276/18326] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18277/18326] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18297/18326] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18298/18326] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18299/18326] Replayed F12B.Junctions
+warning: F12B/Junctions.lean:14:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:19:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:25:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:30:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:36:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:43:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:53:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:58:8: declaration uses `sorry`
+⚠ [18301/18326] Replayed F12B.TwoRun
+warning: F12B/TwoRun.lean:13:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:18:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:22:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:26:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:30:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:36:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:45:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:55:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:59:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:65:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:69:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:72:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:76:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:80:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:85:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:90:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:95:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:100:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:105:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:110:8: declaration uses `sorry`
+⚠ [18303/18326] Replayed F12B.Scale
+warning: F12B/Scale.lean:15:8: declaration uses `sorry`
+warning: F12B/Scale.lean:18:8: declaration uses `sorry`
+warning: F12B/Scale.lean:21:8: declaration uses `sorry`
+warning: F12B/Scale.lean:25:8: declaration uses `sorry`
+warning: F12B/Scale.lean:29:8: declaration uses `sorry`
+warning: F12B/Scale.lean:33:8: declaration uses `sorry`
+warning: F12B/Scale.lean:37:8: declaration uses `sorry`
+warning: F12B/Scale.lean:41:8: declaration uses `sorry`
+warning: F12B/Scale.lean:45:8: declaration uses `sorry`
+warning: F12B/Scale.lean:49:8: declaration uses `sorry`
+warning: F12B/Scale.lean:53:8: declaration uses `sorry`
+⚠ [18305/18326] Replayed F12B.Fourier
+warning: F12B/Fourier.lean:11:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:14:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:17:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:21:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:26:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:31:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:35:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:39:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:42:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:46:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:53:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:60:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:65:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:70:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:73:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:77:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:82:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:87:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:93:8: declaration uses `sorry`
+⚠ [18307/18326] Replayed F12B.Bins
+warning: F12B/Bins.lean:12:8: declaration uses `sorry`
+warning: F12B/Bins.lean:16:8: declaration uses `sorry`
+warning: F12B/Bins.lean:20:8: declaration uses `sorry`
+warning: F12B/Bins.lean:25:8: declaration uses `sorry`
+warning: F12B/Bins.lean:30:8: declaration uses `sorry`
+warning: F12B/Bins.lean:35:8: declaration uses `sorry`
+warning: F12B/Bins.lean:40:8: declaration uses `sorry`
+warning: F12B/Bins.lean:47:8: declaration uses `sorry`
+warning: F12B/Bins.lean:55:8: declaration uses `sorry`
+⚠ [18309/18326] Replayed F12B.Linear
+warning: F12B/Linear.lean:11:8: declaration uses `sorry`
+warning: F12B/Linear.lean:15:8: declaration uses `sorry`
+warning: F12B/Linear.lean:20:8: declaration uses `sorry`
+warning: F12B/Linear.lean:27:8: declaration uses `sorry`
+warning: F12B/Linear.lean:32:8: declaration uses `sorry`
+warning: F12B/Linear.lean:39:8: declaration uses `sorry`
+⚠ [18311/18326] Replayed F12B.Blocks
+warning: F12B/Blocks.lean:14:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:19:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:25:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:33:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:38:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:43:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:48:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:53:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:60:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:67:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:75:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:81:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:87:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:94:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:102:8: declaration uses `sorry`
+⚠ [18313/18326] Replayed F12B.Shift
+warning: F12B/Shift.lean:13:8: declaration uses `sorry`
+warning: F12B/Shift.lean:24:8: declaration uses `sorry`
+⚠ [18315/18326] Replayed F12B.Tail
+warning: F12B/Tail.lean:14:8: declaration uses `sorry`
+warning: F12B/Tail.lean:20:8: declaration uses `sorry`
+warning: F12B/Tail.lean:26:8: declaration uses `sorry`
+warning: F12B/Tail.lean:32:8: declaration uses `sorry`
+warning: F12B/Tail.lean:37:8: declaration uses `sorry`
+⚠ [18317/18326] Replayed F12B.Drift
+warning: F12B/Drift.lean:12:8: declaration uses `sorry`
+warning: F12B/Drift.lean:17:8: declaration uses `sorry`
+warning: F12B/Drift.lean:24:8: declaration uses `sorry`
+⚠ [18319/18326] Replayed F12B.Freq
+warning: F12B/Freq.lean:15:8: declaration uses `sorry`
+warning: F12B/Freq.lean:19:8: declaration uses `sorry`
+warning: F12B/Freq.lean:27:8: declaration uses `sorry`
+warning: F12B/Freq.lean:34:8: declaration uses `sorry`
+warning: F12B/Freq.lean:47:8: declaration uses `sorry`
+⚠ [18321/18326] Replayed F12B.Decomp
+warning: F12B/Decomp.lean:17:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:24:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:43:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:63:8: declaration uses `sorry`
+⚠ [18323/18326] Replayed F12B.Binary
+warning: F12B/Binary.lean:36:8: declaration uses `sorry`
+warning: F12B/Binary.lean:43:8: declaration uses `sorry`
+warning: F12B/Binary.lean:50:8: declaration uses `sorry`
+warning: F12B/Binary.lean:59:8: declaration uses `sorry`
+warning: F12B/Binary.lean:69:8: declaration uses `sorry`
+warning: F12B/Binary.lean:84:8: declaration uses `sorry`
+warning: F12B/Binary.lean:94:8: declaration uses `sorry`
+warning: F12B/Binary.lean:104:8: declaration uses `sorry`
+⚠ [18325/18326] Built F12B.Long (6.5s)
+warning: F12B/Long.lean:14:8: declaration uses `sorry`
+warning: F12B/Long.lean:20:8: declaration uses `sorry`
+warning: F12B/Long.lean:26:8: declaration uses `sorry`
+warning: F12B/Long.lean:34:8: declaration uses `sorry`
+warning: F12B/Long.lean:43:8: declaration uses `sorry`
+warning: F12B/Long.lean:53:8: declaration uses `sorry`
+warning: F12B/Long.lean:65:8: declaration uses `sorry`
+Build completed successfully (18326 jobs).
+=== exit 0 22:36:08
+=== F12B.Main 22:36:08
+⚠ [18251/18330] Replayed F12B.LumenChain
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenChain.lean:101:0: 'Lumen.Chain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenChain.lean:102:0: 'Lumen.Chain.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18252/18330] Ran F12B.LumenChain:irArts
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18330] Replayed F12B.LumenLift
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenLift.lean:80:0: 'Lumen.Lift.binFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:81:0: 'Lumen.Lift.Rep.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:82:0: 'Lumen.Lift.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:83:0: 'Lumen.Lift.allFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18254/18330] Ran F12B.LumenLift:irArts
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18330] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18330] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18330] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18330] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18330] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18330] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18330] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18330] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18275/18330] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18276/18330] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18277/18330] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18297/18330] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18298/18330] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18299/18330] Replayed F12B.Junctions
+warning: F12B/Junctions.lean:14:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:19:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:25:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:30:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:36:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:43:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:53:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:58:8: declaration uses `sorry`
+⚠ [18301/18330] Replayed F12B.TwoRun
+warning: F12B/TwoRun.lean:13:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:18:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:22:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:26:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:30:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:36:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:45:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:55:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:59:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:65:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:69:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:72:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:76:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:80:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:85:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:90:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:95:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:100:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:105:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:110:8: declaration uses `sorry`
+⚠ [18303/18330] Replayed F12B.Scale
+warning: F12B/Scale.lean:15:8: declaration uses `sorry`
+warning: F12B/Scale.lean:18:8: declaration uses `sorry`
+warning: F12B/Scale.lean:21:8: declaration uses `sorry`
+warning: F12B/Scale.lean:25:8: declaration uses `sorry`
+warning: F12B/Scale.lean:29:8: declaration uses `sorry`
+warning: F12B/Scale.lean:33:8: declaration uses `sorry`
+warning: F12B/Scale.lean:37:8: declaration uses `sorry`
+warning: F12B/Scale.lean:41:8: declaration uses `sorry`
+warning: F12B/Scale.lean:45:8: declaration uses `sorry`
+warning: F12B/Scale.lean:49:8: declaration uses `sorry`
+warning: F12B/Scale.lean:53:8: declaration uses `sorry`
+⚠ [18305/18330] Replayed F12B.Fourier
+warning: F12B/Fourier.lean:11:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:14:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:17:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:21:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:26:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:31:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:35:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:39:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:42:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:46:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:53:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:60:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:65:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:70:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:73:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:77:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:82:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:87:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:93:8: declaration uses `sorry`
+⚠ [18307/18330] Replayed F12B.Bins
+warning: F12B/Bins.lean:12:8: declaration uses `sorry`
+warning: F12B/Bins.lean:16:8: declaration uses `sorry`
+warning: F12B/Bins.lean:20:8: declaration uses `sorry`
+warning: F12B/Bins.lean:25:8: declaration uses `sorry`
+warning: F12B/Bins.lean:30:8: declaration uses `sorry`
+warning: F12B/Bins.lean:35:8: declaration uses `sorry`
+warning: F12B/Bins.lean:40:8: declaration uses `sorry`
+warning: F12B/Bins.lean:47:8: declaration uses `sorry`
+warning: F12B/Bins.lean:55:8: declaration uses `sorry`
+⚠ [18309/18330] Replayed F12B.Linear
+warning: F12B/Linear.lean:11:8: declaration uses `sorry`
+warning: F12B/Linear.lean:15:8: declaration uses `sorry`
+warning: F12B/Linear.lean:20:8: declaration uses `sorry`
+warning: F12B/Linear.lean:27:8: declaration uses `sorry`
+warning: F12B/Linear.lean:32:8: declaration uses `sorry`
+warning: F12B/Linear.lean:39:8: declaration uses `sorry`
+⚠ [18311/18330] Replayed F12B.Blocks
+warning: F12B/Blocks.lean:14:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:19:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:25:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:33:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:38:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:43:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:48:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:53:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:60:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:67:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:75:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:81:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:87:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:94:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:102:8: declaration uses `sorry`
+⚠ [18313/18330] Replayed F12B.Shift
+warning: F12B/Shift.lean:13:8: declaration uses `sorry`
+warning: F12B/Shift.lean:24:8: declaration uses `sorry`
+⚠ [18315/18330] Replayed F12B.Tail
+warning: F12B/Tail.lean:14:8: declaration uses `sorry`
+warning: F12B/Tail.lean:20:8: declaration uses `sorry`
+warning: F12B/Tail.lean:26:8: declaration uses `sorry`
+warning: F12B/Tail.lean:32:8: declaration uses `sorry`
+warning: F12B/Tail.lean:37:8: declaration uses `sorry`
+⚠ [18317/18330] Replayed F12B.Drift
+warning: F12B/Drift.lean:12:8: declaration uses `sorry`
+warning: F12B/Drift.lean:17:8: declaration uses `sorry`
+warning: F12B/Drift.lean:24:8: declaration uses `sorry`
+⚠ [18319/18330] Replayed F12B.Freq
+warning: F12B/Freq.lean:15:8: declaration uses `sorry`
+warning: F12B/Freq.lean:19:8: declaration uses `sorry`
+warning: F12B/Freq.lean:27:8: declaration uses `sorry`
+warning: F12B/Freq.lean:34:8: declaration uses `sorry`
+warning: F12B/Freq.lean:47:8: declaration uses `sorry`
+⚠ [18321/18330] Replayed F12B.Decomp
+warning: F12B/Decomp.lean:17:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:24:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:43:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:63:8: declaration uses `sorry`
+⚠ [18323/18330] Replayed F12B.Binary
+warning: F12B/Binary.lean:36:8: declaration uses `sorry`
+warning: F12B/Binary.lean:43:8: declaration uses `sorry`
+warning: F12B/Binary.lean:50:8: declaration uses `sorry`
+warning: F12B/Binary.lean:59:8: declaration uses `sorry`
+warning: F12B/Binary.lean:69:8: declaration uses `sorry`
+warning: F12B/Binary.lean:84:8: declaration uses `sorry`
+warning: F12B/Binary.lean:94:8: declaration uses `sorry`
+warning: F12B/Binary.lean:104:8: declaration uses `sorry`
+⚠ [18325/18330] Replayed F12B.Short
+warning: F12B/Short.lean:13:8: declaration uses `sorry`
+warning: F12B/Short.lean:22:8: declaration uses `sorry`
+warning: F12B/Short.lean:26:8: declaration uses `sorry`
+warning: F12B/Short.lean:35:8: declaration uses `sorry`
+⚠ [18327/18330] Replayed F12B.Long
+warning: F12B/Long.lean:14:8: declaration uses `sorry`
+warning: F12B/Long.lean:20:8: declaration uses `sorry`
+warning: F12B/Long.lean:26:8: declaration uses `sorry`
+warning: F12B/Long.lean:34:8: declaration uses `sorry`
+warning: F12B/Long.lean:43:8: declaration uses `sorry`
+warning: F12B/Long.lean:53:8: declaration uses `sorry`
+warning: F12B/Long.lean:65:8: declaration uses `sorry`
+✖ [18329/18330] Building F12B.Main (5.9s)
+trace: .> LEAN_PATH=/home/claude/research/leanc/digitsum-crude/.lake/packages/Cli/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/batteries/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/Qq/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/aesop/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/importGraph/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/plausible/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean:/home/claude/research/leanc/conj10/.lake/packages/niceness-conjectures/conjectures/lean/.lake/build/lib/lean:/home/claude/research/leanc/weyl-top/.lake/build/lib/lean:/home/claude/research/leanc/conj12p/.lake/build/lib/lean:/home/claude/research/leanc/scratch-12b/.lake/build/lib/lean /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/claude/research/leanc/scratch-12b/F12B/Main.lean -o /home/claude/research/leanc/scratch-12b/.lake/build/lib/lean/F12B/Main.olean -i /home/claude/research/leanc/scratch-12b/.lake/build/lib/lean/F12B/Main.ilean -c /home/claude/research/leanc/scratch-12b/.lake/build/ir/F12B/Main.c --setup /home/claude/research/leanc/scratch-12b/.lake/build/ir/F12B/Main.setup.json --json
+error: F12B/Main.lean:34:8: (kernel) the kernel refused to evaluate `Nat.pow` because the result would exceed the maximum numeral size; increase the LEAN_NAT_MAX_SIZE environment variable to allow it
+Some required targets logged failures:
+- F12B.Main
+error: build failed
+=== exit 1 22:36:35
+=== F12B 22:36:35
+⚠ [18251/18333] Replayed F12B.LumenChain
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenChain.lean:101:0: 'Lumen.Chain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenChain.lean:102:0: 'Lumen.Chain.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18252/18333] Ran F12B.LumenChain:irArts
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18333] Replayed F12B.LumenLift
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenLift.lean:80:0: 'Lumen.Lift.binFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:81:0: 'Lumen.Lift.Rep.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:82:0: 'Lumen.Lift.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:83:0: 'Lumen.Lift.allFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18254/18333] Ran F12B.LumenLift:irArts
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18333] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18333] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18333] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18333] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18333] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18333] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18333] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18333] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18275/18333] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18276/18333] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18277/18333] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18297/18333] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18298/18333] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18299/18333] Replayed F12B.Scale
+warning: F12B/Scale.lean:15:8: declaration uses `sorry`
+warning: F12B/Scale.lean:18:8: declaration uses `sorry`
+warning: F12B/Scale.lean:21:8: declaration uses `sorry`
+warning: F12B/Scale.lean:25:8: declaration uses `sorry`
+warning: F12B/Scale.lean:29:8: declaration uses `sorry`
+warning: F12B/Scale.lean:33:8: declaration uses `sorry`
+warning: F12B/Scale.lean:37:8: declaration uses `sorry`
+warning: F12B/Scale.lean:41:8: declaration uses `sorry`
+warning: F12B/Scale.lean:45:8: declaration uses `sorry`
+warning: F12B/Scale.lean:49:8: declaration uses `sorry`
+warning: F12B/Scale.lean:53:8: declaration uses `sorry`
+⚠ [18301/18333] Replayed F12B.Fourier
+warning: F12B/Fourier.lean:11:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:14:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:17:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:21:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:26:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:31:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:35:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:39:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:42:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:46:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:53:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:60:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:65:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:70:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:73:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:77:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:82:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:87:8: declaration uses `sorry`
+warning: F12B/Fourier.lean:93:8: declaration uses `sorry`
+⚠ [18303/18333] Replayed F12B.Bins
+warning: F12B/Bins.lean:12:8: declaration uses `sorry`
+warning: F12B/Bins.lean:16:8: declaration uses `sorry`
+warning: F12B/Bins.lean:20:8: declaration uses `sorry`
+warning: F12B/Bins.lean:25:8: declaration uses `sorry`
+warning: F12B/Bins.lean:30:8: declaration uses `sorry`
+warning: F12B/Bins.lean:35:8: declaration uses `sorry`
+warning: F12B/Bins.lean:40:8: declaration uses `sorry`
+warning: F12B/Bins.lean:47:8: declaration uses `sorry`
+warning: F12B/Bins.lean:55:8: declaration uses `sorry`
+⚠ [18305/18333] Replayed F12B.Linear
+warning: F12B/Linear.lean:11:8: declaration uses `sorry`
+warning: F12B/Linear.lean:15:8: declaration uses `sorry`
+warning: F12B/Linear.lean:20:8: declaration uses `sorry`
+warning: F12B/Linear.lean:27:8: declaration uses `sorry`
+warning: F12B/Linear.lean:32:8: declaration uses `sorry`
+warning: F12B/Linear.lean:39:8: declaration uses `sorry`
+⚠ [18307/18333] Replayed F12B.Shift
+warning: F12B/Shift.lean:13:8: declaration uses `sorry`
+warning: F12B/Shift.lean:24:8: declaration uses `sorry`
+⚠ [18309/18333] Replayed F12B.Tail
+warning: F12B/Tail.lean:14:8: declaration uses `sorry`
+warning: F12B/Tail.lean:20:8: declaration uses `sorry`
+warning: F12B/Tail.lean:26:8: declaration uses `sorry`
+warning: F12B/Tail.lean:32:8: declaration uses `sorry`
+warning: F12B/Tail.lean:37:8: declaration uses `sorry`
+⚠ [18311/18333] Replayed F12B.Drift
+warning: F12B/Drift.lean:12:8: declaration uses `sorry`
+warning: F12B/Drift.lean:17:8: declaration uses `sorry`
+warning: F12B/Drift.lean:24:8: declaration uses `sorry`
+⚠ [18313/18333] Replayed F12B.Freq
+warning: F12B/Freq.lean:15:8: declaration uses `sorry`
+warning: F12B/Freq.lean:19:8: declaration uses `sorry`
+warning: F12B/Freq.lean:27:8: declaration uses `sorry`
+warning: F12B/Freq.lean:34:8: declaration uses `sorry`
+warning: F12B/Freq.lean:47:8: declaration uses `sorry`
+⚠ [18315/18333] Replayed F12B.Binary
+warning: F12B/Binary.lean:36:8: declaration uses `sorry`
+warning: F12B/Binary.lean:43:8: declaration uses `sorry`
+warning: F12B/Binary.lean:50:8: declaration uses `sorry`
+warning: F12B/Binary.lean:59:8: declaration uses `sorry`
+warning: F12B/Binary.lean:69:8: declaration uses `sorry`
+warning: F12B/Binary.lean:84:8: declaration uses `sorry`
+warning: F12B/Binary.lean:94:8: declaration uses `sorry`
+warning: F12B/Binary.lean:104:8: declaration uses `sorry`
+⚠ [18317/18333] Replayed F12B.Junctions
+warning: F12B/Junctions.lean:14:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:19:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:25:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:30:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:36:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:43:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:53:8: declaration uses `sorry`
+warning: F12B/Junctions.lean:58:8: declaration uses `sorry`
+⚠ [18319/18333] Replayed F12B.TwoRun
+warning: F12B/TwoRun.lean:13:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:18:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:22:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:26:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:30:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:36:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:45:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:55:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:59:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:65:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:69:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:72:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:76:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:80:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:85:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:90:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:95:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:100:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:105:8: declaration uses `sorry`
+warning: F12B/TwoRun.lean:110:8: declaration uses `sorry`
+⚠ [18321/18333] Replayed F12B.Blocks
+warning: F12B/Blocks.lean:14:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:19:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:25:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:33:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:38:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:43:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:48:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:53:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:60:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:67:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:75:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:81:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:87:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:94:8: declaration uses `sorry`
+warning: F12B/Blocks.lean:102:8: declaration uses `sorry`
+⚠ [18323/18333] Replayed F12B.Decomp
+warning: F12B/Decomp.lean:17:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:24:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:43:8: declaration uses `sorry`
+warning: F12B/Decomp.lean:63:8: declaration uses `sorry`
+⚠ [18325/18333] Replayed F12B.Short
+warning: F12B/Short.lean:13:8: declaration uses `sorry`
+warning: F12B/Short.lean:22:8: declaration uses `sorry`
+warning: F12B/Short.lean:26:8: declaration uses `sorry`
+warning: F12B/Short.lean:35:8: declaration uses `sorry`
+⚠ [18327/18333] Replayed F12B.Long
+warning: F12B/Long.lean:14:8: declaration uses `sorry`
+warning: F12B/Long.lean:20:8: declaration uses `sorry`
+warning: F12B/Long.lean:26:8: declaration uses `sorry`
+warning: F12B/Long.lean:34:8: declaration uses `sorry`
+warning: F12B/Long.lean:43:8: declaration uses `sorry`
+warning: F12B/Long.lean:53:8: declaration uses `sorry`
+warning: F12B/Long.lean:65:8: declaration uses `sorry`
+✖ [18329/18333] Building F12B.Main (5.8s)
+trace: .> LEAN_PATH=/home/claude/research/leanc/digitsum-crude/.lake/packages/Cli/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/batteries/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/Qq/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/aesop/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/importGraph/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/plausible/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean:/home/claude/research/leanc/conj10/.lake/packages/niceness-conjectures/conjectures/lean/.lake/build/lib/lean:/home/claude/research/leanc/weyl-top/.lake/build/lib/lean:/home/claude/research/leanc/conj12p/.lake/build/lib/lean:/home/claude/research/leanc/scratch-12b/.lake/build/lib/lean /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/claude/research/leanc/scratch-12b/F12B/Main.lean -o /home/claude/research/leanc/scratch-12b/.lake/build/lib/lean/F12B/Main.olean -i /home/claude/research/leanc/scratch-12b/.lake/build/lib/lean/F12B/Main.ilean -c /home/claude/research/leanc/scratch-12b/.lake/build/ir/F12B/Main.c --setup /home/claude/research/leanc/scratch-12b/.lake/build/ir/F12B/Main.setup.json --json
+error: F12B/Main.lean:34:8: (kernel) the kernel refused to evaluate `Nat.pow` because the result would exceed the maximum numeral size; increase the LEAN_NAT_MAX_SIZE environment variable to allow it
+Some required targets logged failures:
+- F12B.Main
+error: build failed
+=== exit 1 22:37:00
+ALL DONE

@@ -1,0 +1,50 @@
+'F12B.force_relation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'F12B.tworun_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.big_of_numeral' depends on axioms: [propext, sorryAx]
+'F12B.core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+@Finset.sum_range_add : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n m : ℕ),
+  ∑ x ∈ Finset.range (n + m), f x = ∑ x ∈ Finset.range n, f x + ∑ x ∈ Finset.range m, f (n + x)
+@Finset.exists_max_image : ∀ {α : Type u_1} {β : Type u_2} [inst : LinearOrder α] (s : Finset β) (f : β → α),
+  s.Nonempty → ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x
+@Nat.le_log_of_pow_le : ∀ {b x y : ℕ}, 1 < b → b ^ x ≤ y → x ≤ Nat.log b y
+@Nat.lt_pow_succ_log_self : ∀ {b : ℕ}, 1 < b → ∀ (x : ℕ), x < b ^ (Nat.log b x).succ
+Nat.pow_log_le_self : ∀ (b : ℕ) {x : ℕ}, x ≠ 0 → b ^ Nat.log b x ≤ x
+harmonic_le_one_add_log : ∀ (n : ℕ), ↑(harmonic n) ≤ 1 + Real.log ↑n
+@Finset.sum_fiberwise_of_maps_to : ∀ {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [inst : AddCommMonoid M]
+  {s : Finset ι} {t : Finset κ} [inst_1 : DecidableEq κ] {g : ι → κ},
+  (∀ i ∈ s, g i ∈ t) → ∀ (f : ι → M), ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+@List.Perm.sum_eq : ∀ {M : Type u_1} [inst : AddCommMonoid M] {l₁ l₂ : List M}, l₁.Perm l₂ → l₁.sum = l₂.sum
+Nat.getD_digits : ∀ (n i : ℕ) {b : ℕ}, 2 ≤ b → (b.digits n).getD i 0 = n / b ^ i % b
+Int.emod_emod_of_dvd : ∀ (n : ℤ) {m k : ℤ}, m ∣ k → n % k % m = n % m
+Int.gcd_dvd_left : ∀ (a b : ℤ), ↑(a.gcd b) ∣ a
+@IsCoprime.dvd_of_dvd_mul_left : ∀ {R : Type u_1} [inst : CommSemiring R] {x y z : R}, IsCoprime x y → x ∣ y * z → x ∣ z
+Probe.lean:19:8: error(lean.unknownIdentifier): Unknown constant `Complex.abs_apply`
+Probe.lean:20:8: error(lean.unknownIdentifier): Unknown identifier `inner_mul_le_norm_mul_norm`
+@Finset.sum_mul_sq_le_sq_mul_sq : ∀ {ι : Type u_1} {R : Type u_2} [inst : CommSemiring R] [inst_1 : LinearOrder R]
+  [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) (f g : ι → R),
+  (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2
+@sq_sum_le_card_mul_sum_sq : ∀ {ι : Type u_1} {α : Type u_2} [inst : Semiring α] [inst_1 : LinearOrder α]
+  [IsStrictOrderedRing α] [ExistsAddOfLE α] {s : Finset ι} {f : ι → α}, (∑ i ∈ s, f i) ^ 2 ≤ ↑s.card * ∑ i ∈ s, f i ^ 2
+@Finset.sum_image : ∀ {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [inst : AddCommMonoid M] {f : ι → M}
+  [inst_1 : DecidableEq ι] {s : Finset κ} {g : κ → ι}, Set.InjOn g ↑s → ∑ x ∈ Finset.image g s, f x = ∑ x ∈ s, f (g x)
+@Finset.card_image_of_injOn : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [inst : DecidableEq β],
+  Set.InjOn f ↑s → (Finset.image f s).card = s.card
+@Finset.sum_Ico_eq_sum_range : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (m n : ℕ),
+  ∑ k ∈ Finset.Ico m n, f k = ∑ k ∈ Finset.range (n - m), f (m + k)
+@ZMod.unitOfCoprime : {n : ℕ} → (x : ℕ) → x.Coprime n → (ZMod n)ˣ
+@Nat.Coprime.mul_dvd_of_dvd_of_dvd : ∀ {m n a : ℕ}, m.Coprime n → m ∣ a → n ∣ a → m * n ∣ a
+@Real.sqrt_le_sqrt : ∀ {x y : ℝ}, x ≤ y → √x ≤ √y
+@Real.sqrt_le_left : ∀ {x y : ℝ}, 0 ≤ y → (√x ≤ y ↔ x ≤ y ^ 2)
+@abs_le_of_sq_le_sq : ∀ {α : Type u_1} [inst : Ring α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α] {a b : α},
+  a ^ 2 ≤ b ^ 2 → 0 ≤ b → |a| ≤ b
+@Fin.sum_univ_eq_sum_range : ∀ {α : Type u_1} [inst : AddCommMonoid α] (f : ℕ → α) (n : ℕ),
+  ∑ i, f ↑i = ∑ i ∈ Finset.range n, f i
+@LinearMap.proj : {R : Type u_1} →
+  {ι : Type u_2} →
+    [inst : Semiring R] →
+      {φ : ι → Type u_3} →
+        [inst_1 : (i : ι) → AddCommMonoid (φ i)] →
+          [inst_2 : (i : ι) → Module R (φ i)] → (i : ι) → ((i : ι) → φ i) →ₗ[R] φ i
+@Nat.log_mono_right : ∀ {b n m : ℕ}, n ≤ m → Nat.log b n ≤ Nat.log b m
+@Nat.pow_le_pow_left : ∀ {n m : ℕ}, n ≤ m → ∀ (i : ℕ), n ^ i ≤ m ^ i
+@Nat.one_le_two_pow : ∀ {n : ℕ}, 1 ≤ 2 ^ n

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 22:21 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 22:58 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -13,6 +13,9 @@ Updated 2026-12-14 22:21 UTC. To work on an item of section 2 or 3, first open a
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
+- **(d) Conjecture 12, an explicit deficit at an explicit lower threshold: claimed (issue 10, the contributor Lumen,
+  `contrib/lumen/c12-density`).** A quantitative strengthening of the two contributed theorems (`EXPERIMENTS.md` C12.17,
+  C12.18).
 
 ### Contributed results
 
@@ -25,6 +28,11 @@ Updated 2026-12-14 22:21 UTC. To work on an item of section 2 or 3, first open a
 - **Conjecture 6, constructive form, six witnesses** (contributed by Lumen, pull request 6, verified here:
   `contrib-checks/pr6/`): explicit roots at k = 18, 21, 22, 23, 25, 26 (`contrib/lumen/c6-witnesses/`; `EXPERIMENTS.md`
   C6W.1).
+- **Conjecture 6, constructive form, two more witnesses** (contributed by Lumen, pull request 11, verified here by exact
+  integers): explicit roots at k = 9 (two roots, D = 388 ≥ 384) and k = 10 (D = 769 ≥ 768) (`contrib/lumen/c6-perturb/`;
+  `EXPERIMENTS.md` C6W.2). Its Lean files are being compiled here, not yet confirmed.
+- **Revised texts of the two contributed conjecture 12 proofs** (pull request 9) are in `contrib/lumen/c12-revisions/`,
+  under review here.
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -33,11 +41,12 @@ Updated 2026-12-14 22:21 UTC. To work on an item of section 2 or 3, first open a
   carry over with a parity reduction. Estimates and pointers: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9. Then the digits
   outside the classes, as in `PUSH24/XII9/`, `PUSH24/XII10/` and, for an odd cofactor, `PUSH24/XII13/` (the model
   for 3·prime); an even cofactor makes every listed class residual (`PUSH24/XII9/PROOF.md` §9).
-- **(b) Conjecture 6, constructive form, five small k: claimed (issue 7, `contrib/lumen/c6-perturb`).** Proved for
+- **(b) Conjecture 6, constructive form, three small k (unclaimed).** Proved for
   every k ≥ 27 (`C6A/`; in Lean for k ≥ 36, `F6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository),
-  6, 7 (`C6C/winners.out`) and 18, 21, 22, 23, 25, 26 (contributed, verified). Not settled: k ∈ {9, 10, 11, 14, 15}.
-  Best known D/b (measured): 9: 0.719; 10: 0.714 (`C6C/variant-1214/`); 11: 0.699; 14: 0.683; 15: 0.677 (sources: `C6C/`, `VIC2/`,
-  `EXPERIMENTS.md` C6C.2). A witness for each of these five k would complete the constructive form for the whole family.
+  6, 7 (`C6C/winners.out`), 9, 10 (contributed, `contrib/lumen/c6-perturb/`) and 18, 21, 22, 23, 25, 26 (contributed,
+  verified). Not settled: k ∈ {11, 14, 15}. Best known D/b (contributed lower bounds, `contrib/lumen/c6-perturb/`; a
+  recomputation here is in progress): 11: 0.7324 (1,500 of 1,536); 14: 0.6873; 15: 0.6777. A witness for each of these
+  three k would complete the constructive form for the whole family.
   Separately, not claimed: Lean for the admissible k = 27, 29–35 of the written theorem (they need the full 5/6 lane
   bound: the design estimates about five more legs; `F6A/BLUEPRINT-F6A.md`).
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;

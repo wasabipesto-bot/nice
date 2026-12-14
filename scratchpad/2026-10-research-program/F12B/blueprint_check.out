@@ -1,0 +1,50 @@
+[c A LL_spec, LL_cube] 3203 instances, 0 failures
+[c A harm_le] 6001 instances, 0 failures
+[c A LL_large, dyadic_pow, scale_pow, Tsc_large (logic)] 1576 instances, 0 failures
+[c B sres_card, sres_abs, zero_mem_sres, sres_inj, sum_sres_eq_range, orth_sres] 59 instances, 0 failures
+[c B esum_add_period, norm_esum_le, cross_count, forcing, parseval_fsum, inversion_fsum, coef_chi, coef_norm_sq_le, coef_mul_norm_sq_le, l2_of_coeffs] 300 instances, 0 failures
+[c C binc_norm_le_one, binc_norm_le, distInt_small] 400 instances, 0 failures
+[c C distInt_bin, binc_env, sum_binc_le] 1296 instances, 0 failures (max sum/(2 LL M) = 0.4167)
+[c C bin_expand] 2954 instances, 0 failures
+[c C bdig_expand (every bin, m = 2..7, p = 1, 2, 3)] 216 instances, 0 failures
+[c C linLab_expand] 300 instances, 0 failures
+[c D linLab_lt, linLab_period, linLab_card (+ distinct within a period)] 3000 instances, 0 failures
+[c D sum_inv_distInt] 399 instances, 0 failures (max ratio 0.6782)
+[c D sum_geom_full] 500 instances, 0 failures (max ratio 0.9559)
+[c D linear_estimate (N gcd(s,m) <= 3m, including N = 3 periods and s = 0)] 174 instances, 0 failures (max ratio 0.0176)
+[c E shift_orth, shift_bound] 2733 instances, 0 failures (max lhs/rhs 0.6943)
+[c E control] without the order hypothesis the bound fails in 2 of 3 samples
+[c F spaced_sum] 4000 instances, 0 failures (max ratio 0.5394)
+[c F bad_spacing_same, bad_spacing, bad_den, dvd_mul_gcd] 563630 instances, 0 failures
+[c G sum_range_classes] 400 instances, 0 failures
+[c G qY_class] 20000 instances, 0 failures
+[c G drift_bound] 2500 instances, 0 failures (max ratio 0.7071)
+[c H bdig_lt] 20000 instances, 0 failures
+[c H qsum_expand (every bin, m = 2..6)] 30 instances, 0 failures
+[c H bin_weyl] 1500 instances, 0 failures (max ratio 0.5050)
+[c H freq_lemma (the inequalities of its proof, exact, random sizes)] 20000 instances, 0 failures
+[c I big_mode] 400 instances, 0 failures
+[c I chain_fourier (additive lifts)] 120 instances, 0 failures
+[c I control] wrapped example b = 5: hypotheses of chain_fourier hold = False (must be False)
+[c I smooth_idem] 200 instances, 0 failures
+[c I binary ledger (exponents and the scalar step)] 28 instances, 0 failures
+[c J split_hi_lo, Zlo_bound, Zhi_mod_sq, Zhi_mod_cube, J_const] 3000 instances, 0 failures
+[c J bdig_congr, bdig_zero, sLab_zero_phase, qLab_zero_phase] 20000 instances, 0 failures
+[c J TwoRun, tworun_len, tworun_exp2, tworun_exp3, jz2_abs, jz3_abs] 3268 instances, 0 failures
+[c J sq_dig] 48716 instances, 0 failures (5506 zero phases)
+[c J cube_dig] 67762 instances, 0 failures (6608 zero phases)
+[c J dig_of_junctions (with Zhi)] 91778 instances, 0 failures
+[c J control] positions within p + 1 of a junction: the label differs from the digit in 20055 of 80830 (the trimming is needed)
+[c J X2_top, X2_bot, X3_top, X3_bot, X3_mid_lo, X3_mid_hi, X3_gap_hi1, X3_gap_hi2, X3_gap_lo1, X3_gap_lo2] 401997 instances, 0 failures
+[c J X3_form] 6000 instances, 0 failures
+[c K sLab_linear (explicit B, s, y0), gcd_step] 4000 instances, 0 failures
+[c K qLab_linear (explicit B, s, y0)] 6000 instances, 0 failures
+[c K blk_const, blk_free, blk_interval, blk_disjoint, blk_cover] 2500 instances, 0 failures
+[c K end_hi, end_lo, mid_blocks, short_blocks_hi, short_blocks_lo] 540 instances, 0 failures
+[c K nice_sum, nice_extreme] b = 10, n = 69: word is a permutation and has at most two extreme digits: True
+[c L mixed_gcd (and its mirror), mixed_ne] 40000 instances, 0 failures
+[c L form_relation] 6000 instances, 0 failures
+[c L Lumen.Lift.allFour (as used)] 20000 instances, 0 failures
+[c L gcd_cube_le] 40000 instances, 0 failures
+[c L ledger (BLUEPRINT §6)] 40 instances, 0 failures (H = T^4630, H^401 = T^1856630)
+FAILED GROUPS: none

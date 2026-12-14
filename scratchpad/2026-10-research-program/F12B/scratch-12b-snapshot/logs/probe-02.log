@@ -1,0 +1,39 @@
+@pow_le_pow_right₀ : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] [inst_1 : Preorder M₀] {a : M₀} {m n : ℕ}
+  [ZeroLEOneClass M₀] [PosMulMono M₀], 1 ≤ a → m ≤ n → a ^ m ≤ a ^ n
+@Nat.pow_le_pow_right : ∀ {n : ℕ}, n > 0 → ∀ {i j : ℕ}, i ≤ j → n ^ i ≤ n ^ j
+Int.card_Ico : ∀ (a b : ℤ), (Finset.Ico a b).card = (b - a).toNat
+@LinearMap.sum_apply : ∀ {R : Type u_1} {R₂ : Type u_2} {M : Type u_3} {M₂ : Type u_4} {ι : Type u_5}
+  [inst : Semiring R] [inst_1 : Semiring R₂] [inst_2 : AddCommMonoid M] [inst_3 : AddCommMonoid M₂]
+  [inst_4 : Module R M] [inst_5 : Module R₂ M₂] {σ₁₂ : R →+* R₂} (t : Finset ι) (f : ι → M →ₛₗ[σ₁₂] M₂) (b : M),
+  (∑ d ∈ t, f d) b = ∑ d ∈ t, (f d) b
+@LinearMap.proj_apply : ∀ {R : Type u_1} {ι : Type u_2} [inst : Semiring R] {φ : ι → Type u_3}
+  [inst_1 : (i : ι) → AddCommMonoid (φ i)] [inst_2 : (i : ι) → Module R (φ i)] (i : ι) (b : (i : ι) → φ i),
+  (LinearMap.proj i) b = b i
+Nat.choose_two_right : ∀ (n : ℕ), n.choose 2 = n * (n - 1) / 2
+@Finset.dvd_sum : ∀ {ι : Type u_1} {R : Type u_2} {s : Finset ι} [inst : NonUnitalSemiring R] {f : ι → R} {a : R},
+  (∀ i ∈ s, a ∣ f i) → a ∣ ∑ i ∈ s, f i
+Int.gcd_eq_gcd_ab : ∀ (x y : ℤ), ↑(x.gcd y) = x * x.gcdA y + y * x.gcdB y
+Nat.one_le_pow : ∀ (n m : ℕ), 0 < m → 1 ≤ m ^ n
+@F12.sum_ee_full_period : ∀ {m : ℕ},
+  0 < m → ∀ (n : ℤ), ∑ k ∈ Finset.range m, WeylTop.ee (↑n * ↑k / ↑m) = if ↑m ∣ n then ↑m else 0
+F12.ee_eq_one_iff : ∀ (t : ℝ), WeylTop.ee t = 1 ↔ ∃ n, t = ↑n
+@F12.dig_of_approx : ∀ {b Q N i Z : ℕ},
+  2 ≤ b →
+    0 < Q →
+      ¬Q ∣ b * Z →
+        Q * N < Z * b ^ (i + 1) + b ^ i → Z * b ^ (i + 1) < Q * N + b ^ i → Niceness.dig b N i = b * (Z % Q) / Q
+F12.choose_two_mul_two : ∀ (k : ℕ), 2 * ↑(k.choose 2) = ↑k * (↑k - 1)
+@Lumen.Chain.chain : ∀ {Ω I : Type} (S : Finset I) (u : I → Ω → ℂ) (z : I → ℂ) (L : (Ω → ℂ) →ₗ[ℂ] ℂ) (a : ℂ),
+  (∀ i ∈ S, ∀ j ∈ S, a = z i + z j ∨ L (u i * u j) = 0) →
+    (∀ i ∈ S, ∀ j ∈ S, ∀ k ∈ S, a = z i + z j + z k ∨ L (u i * u j * u k) = 0) →
+      have P := Lumen.Chain.value S u;
+      have D := Lumen.Chain.deriv S u z;
+      a * (3 * L (P ^ 2) - 2 * L (P ^ 3)) = 6 * L (D * (P - P ^ 2))
+@Lumen.Lift.Rep.triple : ∀ {m h i j k p r a u b v c w : ℤ},
+  Lumen.Lift.Rep m i a u →
+    Lumen.Lift.Rep m j b v →
+      Lumen.Lift.Rep m k c w →
+        Lumen.Lift.Rep m h p r →
+          i + j + k ≡ h [ZMOD m + 1] →
+            (((a * v + b * u) * w + c * (u * v)) * r - p * (u * v * w)).natAbs < (m + 1).natAbs →
+              ((a * v + b * u) * w + c * (u * v)) * r = p * (u * v * w)
