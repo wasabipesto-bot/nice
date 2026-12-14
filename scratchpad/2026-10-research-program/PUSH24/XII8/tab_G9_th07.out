@@ -1,0 +1,6 @@
+# restab G=9 theta=0.070000 M in [20000, 800000)
+S primes 20011..252767 (20000): max B 0.000168 max Phi 0.690851
+S primes 252779..509647 (20000): max B 0.000012 max Phi 0.194290
+S primes 509653..777241 (20000): max B 0.000007 max Phi 0.136829
+S primes from 777247 (1689): max B 0.000001 max Phi 0.110798
+T G=9 theta=0.070000 range [20000, 800000): primes 61689, pairs 245304, largest prime with Phi >= 1/2: 38183, largest max B: 0.000168, least best-segment distance: 11637

@@ -180,7 +180,7 @@ the equidistribution argument needs the free part to be longer than the prescrib
 The conjectures page calls such a root an exponentially rare digit event; we did not prove the rarity, only the existence.
 It is an existence proof: finding x is a search, and nothing here bears on the constructive form.
 
-**The constructive form (3b/4 for b = 2ᵏ): explicit rational families do not reach it** (probe of 2026-12-05,
+**The constructive form (3b/4 for b = 2ᵏ): explicit rational families do not reach it at every k** (probe of 2026-12-05,
 `DAN12/C6C/NOTES.md`). Best fraction of distinct digits in explicit polynomial-size families of roots: repdigits
 P(bᴸ − 1)/m with small shifts, two-run numbers, and n = ⌊P·bᴸ/Q⌋ for Q = m², b + 1, b² + 1, b² ± b + 1, m(b + 1).
 
@@ -195,7 +195,7 @@ P(bᴸ − 1)/m with small shifts, two-run numbers, and n = ⌊P·bᴸ/Q⌋ for 
 
 - At k ≤ 7 some family reaches 3/4, but so does the best of 20,000 random roots at k = 5 and 6 (0.84, 0.78), so
   the witnesses at b = 8 and 32 say little about large k.
-- From k = 9 on no family reaches 3/4, and the best falls with k (repdigits at k = 15, 17, 18: 0.675, 0.673,
+- From k = 9 on no family of this table reaches 3/4, and the best falls with k (repdigits at k = 15, 17, 18: 0.675, 0.673,
   0.673). The limit is 1 − 0.6·e^(−0.6) = 0.671, the "about 0.67b" of the conjectures page: the winners have a square with
   no repeated digit (0.4b), and a cube whose three windows behave like random sets, inside (0.906·L distinct each)
   and against each other and the square.
@@ -204,6 +204,15 @@ P(bᴸ − 1)/m with small shifts, two-run numbers, and n = ⌊P·bᴸ/Q⌋ for 
   output digits per digit of n, from either end). So θ = 3/4 seems to need the control of the cube's middle that
   every search method lacks, and 0.671 is the natural threshold for a construction from the known handles.
 - This is a computation on these families only, not a proof that no polynomial-time construction exists.
+
+**A second probe (2026-12-13/14, `VIC2/NOTES.md`; measured).** When 2ᵏ − 1 is prime, a sparse rational root with that
+denominator, chosen by a fixed polynomial rule (square digits in two disjoint intervals, cube digits on three
+parabolas aligned to one vertex value), reaches 0.7542·b at k = 13 and 0.7517·b at k = 17 (0.7439·b at k = 19 from 245
+candidates). Its expected value is about 0.742–0.746·b, because 3–5 % of the cube digits collide through base-(b − 1)
+carries, so the values above 3/4 are finite-size fluctuations within the O(√p·log p) equidistribution error. For
+composite 2ᵏ − 1 (k = 9, 10, 11, 14) nothing exceeds 0.72·b and the best values fall (0.719, 0.706, 0.694, 0.680); by
+the rule fixed in advance the probe fails (read strictly by its letter the rule gives "open", because of the single
+value 0.706 at k = 10), and the constructive form stays open, with nothing proved.
 
 **How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
 bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
@@ -1210,5 +1219,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.9, C5.3, C5.4, C6.1, C6C.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.9, C5.3, C5.4, C6.1, C6C.0, C6C.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

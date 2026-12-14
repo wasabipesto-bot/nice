@@ -1,0 +1,19 @@
+pairs 24235  with gcd(a^2,m) = gcd(c^2,m) = g and m/g prime: 20925
+ 11740  a:(g,q,|tau mod gm|)=(4,1,8)  c:(4,1,8)  Mprime
+  3630  a:(g,q,|tau mod gm|)=(4,1,16)  c:(4,1,8)  Mprime
+  3283  a:(g,q,|tau mod gm|)=(4,1,8)  c:(4,1,16)  Mprime
+  2847  a:(g,q,|tau mod gm|)=(4,1,8)  c:(4,1,8)  Mcomp
+   896  a:(g,q,|tau mod gm|)=(4,1,8)  c:(4,1,24)  Mprime
+   890  a:(g,q,|tau mod gm|)=(4,1,24)  c:(4,1,8)  Mprime
+   249  a:(g,q,|tau mod gm|)=(4,1,8)  c:(4,1,24)  Mcomp
+   236  a:(g,q,|tau mod gm|)=(4,1,16)  c:(4,1,16)  Mprime
+   197  a:(g,q,|tau mod gm|)=(4,1,24)  c:(4,1,8)  Mcomp
+   131  a:(g,q,|tau mod gm|)=(3,1,9)  c:(3,1,9)  Mprime
+   108  a:(g,q,|tau mod gm|)=(9,2,27)  c:(9,2,27)  Mprime
+    17  a:(g,q,|tau mod gm|)=(3,1,9)  c:(3,1,9)  Mcomp
+     9  a:(g,q,|tau mod gm|)=(4,1,16)  c:(4,1,24)  Mprime
+     2  a:(g,q,|tau mod gm|)=(4,1,24)  c:(4,1,16)  Mprime
+classes listed 14
+g=3  M prime: min (L-max(K,J))/m = 0.08340  max end/m = 0.11660  pairs with a+c=m: 56  with c = a mod M: 0
+g=4  M prime: min (L-max(K,J))/m = 0.07494  max end/m = 0.12506  pairs with a+c=m: 425  with c = a mod M: 0
+g=9  M prime: min (L-max(K,J))/m = 0.08897  max end/m = 0.11103  pairs with a+c=m: 54  with c = a mod M: 0

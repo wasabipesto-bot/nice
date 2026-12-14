@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/claude/research/vic2/g6_any.py", line 16, in <module>
+    Hlo, Hhi = -(-lo // b ** E), (hi - 1) // b ** E
+                 ^^^
+TypeError: bad operand type for unary -: 'NoneType'
+k=14 p=16383 mode=rand e=1 E=3275 H sampled=600 {'sol': 0, 'pre': 0} square-ok evaluated=1078 mean 0.6028 max 0.6259
+  D=10254 (0.6259) H=6747507 t=15150169: |S|=6530/6530 |C|=6050/9795 (per string [2161, 2204, 2163] of 3265) |S&C|=2344 (indep 2411)
+  D=10231 (0.6245) H=3283752 t=145162499: |S|=6530/6530 |C|=5970/9795 (per string [2246, 2225, 2187] of 3265) |S&C|=2288 (indep 2379)
+  D=10189 (0.6219) H=6862677 t=124407150: |S|=6530/6530 |C|=5892/9795 (per string [2229, 2214, 2239] of 3265) |S&C|=2257 (indep 2348)
+  best verified
+Traceback (most recent call last):
+  File "/home/claude/research/vic2/g2_runs.py", line 10, in <module>
+    Hlo, Hhi = lo // b ** (L - 1), hi // b ** (L - 1)
+               ~~~^^~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for //: 'NoneType' and 'int'
+k=13 r=1 N=1447 mean=0.6480 sd=0.0283 best=5616 (0.6855) par=(9, [0, 1638], [617])
+k=14 r=1 N=599 mean=0.6398 sd=0.0484 best=11134 (0.6796) par=(384, [0, 3276], [10663])

@@ -1,0 +1,50 @@
+words read: 73279
+middle cube segments with Rres < 0.25: 316607; shared values / random rate against every long square segment: min 0.497 max 1.486; with no shared value against some long square segment: 0 []
+words whose best designated cube segment shares no value with the designated square end: 0
+
+per class: words | best designated segment per word: Rres quantiles (50, 90, 99, max) | words with Rres >= 0.5 | mneed quantiles (50, 90, 99, max finite) | shared/random with the designated square end: min, median
+('G=3', 'a+c=m')                181 | 0.0497 0.0509 0.0510 0.0510 |     0 | 1.03e+06 1.06e+06 1.07e+06 1.07e+06 | 0.780 0.975
+      worst: word (124648, 33750, 90897, 14534, 10396) seg X5 Rres 0.0463 err 1.3281 mneed 1.07e+06 slow 90 shared/random 0.917 (count 1112)
+      worst: word (132880, 91113, 41766, 11290, 15286) seg X3 Rres 0.0482 err 1.2799 mneed 1.07e+06 slow 90 shared/random 0.946 (count 1229)
+      worst: word (216142, 35814, 180327, 24903, 18326) seg X5 Rres 0.0480 err 1.0035 mneed 1.07e+06 slow 90 shared/random 1.011 (count 2134)
+      best segment used: {'X5': 90, 'X3': 91}
+('G=3', 'generic')              230 | 0.0000 0.0000 0.0000 0.0000 |     0 | 8.37e+05 8.52e+05 8.6e+05 8.66e+05 | 0.892 0.954
+      worst: word (438898, 218985, 10479, 50235, 37545) seg X1 Rres 0.0000 err 0.7023 mneed 8.66e+05 slow 88245 shared/random 0.969 (count 4163)
+      worst: word (299884, 262623, 142245, 25821, 34156) seg X7 Rres 0.0000 err 0.8485 mneed 8.64e+05 slow 71469 shared/random 0.960 (count 2824)
+      worst: word (209488, 105069, 49107, 23648, 18250) seg X5 Rres 0.0000 err 1.0129 mneed 8.6e+05 slow 22797 shared/random 0.956 (count 1969)
+      best segment used: {'X5': 56, 'X1': 73, 'X7': 65, 'X3': 36}
+('G=4', 'a+c=m')               1275 | 0.0256 0.1003 0.1330 0.1391 |     0 | 7.05e+05 1.06e+06 1.3e+06 1.36e+06 | 0.509 0.935
+      worst: word (258989, 71290, 187698, 19424, 32374) seg X3 Rres 0.1391 err 0.8261 mneed 1.36e+06 slow 80 shared/random 0.731 (count 1776)
+      worst: word (571085, 372534, 198550, 71374, 42843) seg X5 Rres 0.1387 err 0.5560 mneed 1.35e+06 slow 80 shared/random 1.270 (count 6802)
+      worst: word (227429, 222830, 4598, 28412, 17074) seg X5 Rres 0.1385 err 0.8813 mneed 1.35e+06 slow 80 shared/random 0.815 (count 1739)
+      best segment used: {'X5': 636, 'X3': 639}
+('G=4', 'generic')            60780 | 0.0000 0.0000 0.0000 0.0002 |     0 | 6.75e+05 7.07e+05 7.09e+05 7.1e+05 | 0.872 0.960
+      worst: word (100469, 100466, 50782, 12565, 7529) seg X7 Rres 0.0000 err 1.3291 mneed 7.1e+05 slow 13184 shared/random 0.961 (count 905)
+      worst: word (100949, 100946, 16234, 12625, 7565) seg X7 Rres 0.0000 err 1.3260 mneed 7.1e+05 slow 14144 shared/random 0.983 (count 930)
+      worst: word (102869, 102866, 82914, 12865, 7709) seg X7 Rres 0.0000 err 1.3134 mneed 7.1e+05 slow 30136 shared/random 0.970 (count 935)
+      best segment used: {'X3': 10332, 'X7': 19968, 'X1': 20439, 'X5': 10041}
+('G=6', 'a+c=m')                 36 | 0.1695 0.1997 0.2223 0.2223 |     0 | 9.55e+05 1.17e+06 1.38e+06 1.38e+06 | 0.833 0.955
+      worst: word (222703, 68793, 153909, 24606, 19935) seg X5 Rres 0.2223 err 0.6908 mneed 1.38e+06 slow 90 shared/random 0.973 (count 2144)
+      worst: word (222703, 68793, 153909, 24569, 19972) seg X5 Rres 0.2209 err 0.6906 mneed 1.36e+06 slow 90 shared/random 0.989 (count 2179)
+      worst: word (222703, 68793, 153909, 24533, 20008) seg X5 Rres 0.2197 err 0.6904 mneed 1.35e+06 slow 90 shared/random 0.969 (count 2135)
+      best segment used: {'X5': 20, 'X3': 16}
+('G=6', 'generic')               15 | 0.0000 0.0000 0.0000 0.0000 |     0 | 4.19e+05 4.28e+05 4.29e+05 4.29e+05 | 0.918 0.954
+      worst: word (321667, 290877, 59139, 36280, 28054) seg X5 Rres 0.0000 err 0.5776 mneed 4.29e+05 slow 105030 shared/random 0.957 (count 3027)
+      worst: word (796903, 694833, 206703, 89385, 69996) seg X5 Rres 0.0000 err 0.3663 mneed 4.28e+05 slow 163926 shared/random 0.954 (count 7489)
+      worst: word (255859, 66627, 219099, 28283, 22889) seg X5 Rres 0.0000 err 0.6445 mneed 4.25e+05 slow 11088 shared/random 0.973 (count 2461)
+      best segment used: {'X5': 14, 'X3': 1}
+('G=8', 'generic')            10412 | 0.0000 0.0000 0.0000 0.0000 |     0 | 3.38e+05 3.53e+05 3.54e+05 3.55e+05 | 0.885 0.960
+      worst: word (100905, 100902, 86630, 12620, 7561) seg X1 Rres 0.0000 err 0.9378 mneed 3.55e+05 slow 32568 shared/random 0.987 (count 933)
+      worst: word (102825, 102822, 61970, 12860, 7705) seg X7 Rres 0.0000 err 0.9289 mneed 3.55e+05 slow 33232 shared/random 0.973 (count 938)
+      worst: word (103113, 103110, 8518, 12896, 7727) seg X7 Rres 0.0000 err 0.9276 mneed 3.55e+05 slow 7040 shared/random 0.970 (count 937)
+      best segment used: {'X7': 3587, 'X5': 1766, 'X1': 3357, 'X3': 1702}
+('G=9', 'a+c=m')                180 | 0.1673 0.2081 0.2172 0.2188 |     0 | 6.28e+05 8.29e+05 8.86e+05 8.98e+05 | 0.595 0.966
+      worst: word (164008, 4197, 159810, 18210, 14592) seg X1 Rres 0.2188 err 0.6582 mneed 8.98e+05 slow 135 shared/random 0.783 (count 1269)
+      worst: word (843148, 204279, 638868, 93492, 75138) seg X7 Rres 0.2172 err 0.2899 mneed 8.86e+05 slow 135 shared/random 0.597 (count 4972)
+      worst: word (637804, 583323, 54480, 70698, 56863) seg X7 Rres 0.2170 err 0.3333 mneed 8.85e+05 slow 135 shared/random 0.742 (count 4675)
+      best segment used: {'X1': 86, 'X7': 94}
+('G=9', 'generic')              170 | 0.0000 0.0000 0.0000 0.0000 |     0 | 2.79e+05 2.82e+05 2.84e+05 2.84e+05 | 0.909 0.952
+      worst: word (162442, 52062, 137019, 18034, 14455) seg X5 Rres 0.0000 err 0.6614 mneed 2.84e+05 slow 9936 shared/random 0.971 (count 1558)
+      worst: word (213958, 169071, 115485, 19048, 23744) seg X1 Rres 0.0000 err 0.5761 mneed 2.84e+05 slow 29133 shared/random 0.940 (count 1988)
+      worst: word (371368, 326118, 78762, 41161, 33113) seg X1 Rres 0.0000 err 0.4370 mneed 2.84e+05 slow 178497 shared/random 0.957 (count 3511)
+      best segment used: {'X3': 31, 'X1': 60, 'X7': 54, 'X5': 25}

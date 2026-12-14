@@ -5,6 +5,29 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6C.1 Conjecture 6, constructive form at b = 2ᵏ: aligned parabolas reach 3/4 only for Mersenne-prime 2ᵏ − 1, and only as fluctuations; fails by the fixed rule (2026-12-13 16:15–17:19 and 2026-12-14 05:47–06:45 UTC; ivory and eventeo; `VIC2/`)
+
+- **Question and rule** (`SKETCH.md`, fixed in advance): a family with a stated polynomial rule giving ≥ 0.75·b
+  distinct digit values of n², n³ (n ∈ I_b) at every k in 9…14 with 4 ∤ k "works"; no family above 0.70·b at
+  k = 10–12 with a flat or falling trend "fails"; anything else "open". All counts exact (big integers).
+- **Families** (`NOTES.md` §1–6): G0 hill-climb, G2 constant runs, G3 small cube coefficient, and the "parab"
+  family (G4–G9): for prime p = 2ᵏ − 1, n = H·b^E + (b^E − 1)/p + t, E = L − 2, t (mod p²) solved so the three cube
+  gap strings (parabolas) share one vertex value; square digits form two intervals, cube strings separated by
+  residues against non-residues (p ≡ 7 mod 8).
+- **Best D/b per k** (§7): k = 5 0.7500, 7 0.7344, 9 0.7188, 10 0.7061, 11 0.6943, 12 none (I_b empty), **13
+  0.7542**, 14 0.6796, **17 0.7517**, 19 0.7439 (245 candidates). Parab screen means 0.650–0.655 (sd 0.06); square-ok
+  means 0.734–0.737.
+- **Why it does not extend** (measured, with a heuristic): cube digits lose λ ≈ 0.039–0.06 (typical 0.048) to
+  carry collisions (conic points X²/2 + Y² = ±1, X² − X′² = ±2), so D/b ≈ 0.742–0.746 in mean; 3/4 in mean needs
+  λ ≤ 0.028, and carry-aware placement (round 4) does not lower λ below ≈ 0.04. Winners sit 0.008–0.012·b below the
+  independent S∩C count, inside the O(√p·log p) Weil/Weyl error. Composite p (k = 9, 10, 11, 14): squaring is
+  2^ω-to-one and the residue separation is lost; cube strings lose 10–33 %; transplant 0.626–0.699, below the
+  one-run baseline.
+- **Verdict** (§8): **fails** (composite k: 0.719, 0.706, 0.694, 0.680, falling; read strictly by its letter the
+  rule gives "open" because of one value 0.706 at k = 10, from the December repdigit-type family). Nothing proved;
+  `conj6constructive` stays open. A proof for Mersenne k would need a count of the cube carry collisions with
+  λ ≤ 0.028, or an S∩C deficit ≈ 0.01·b that the Weil bound excludes asymptotically.
+
 ## C12.9 Conjecture 12 verified in every base ≤ 1,000,000: the second program run over 100,001–1,000,000 (2026-12-13 14:45 – 2026-12-14 05:07 UTC; a second machine; `PUSH24/XII6/run1e6/`, `PUSH24/XII6/RUN-1E6.md`)
 
 - **Run** (measured: exact computation): `bridge.c` (XII6, validated in C12.7), every base b ∈ [100,001, 1,000,001)

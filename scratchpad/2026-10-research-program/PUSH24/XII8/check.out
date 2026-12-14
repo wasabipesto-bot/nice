@@ -1,0 +1,51 @@
+[A] ok  : Lemma 1: 18350 digits (margin >= p+1, rho != 0) of 300 random words equal the closed form; 0 mismatches; 522 positions with rho = 0 skipped; below the margin the form fails 647 (squares) and 648 (cubes) times
+[B1] ok  : Lemma 2(a),(b): y = N + [N + B >= m] = -B + l (mod b), l an AP with step -B: 8156 positions, 0 failures
+[B2] ok  : Lemma 2(c): digits of the end runs have period m/g: 1132 comparisons on class words, 0 failures
+    (part AB: 0.3 s)
+[C1] ok  : Lemma 3(d): X = sum of Y_f above the segment, the segment has length w and no exponent inside, 5991 segments of 2,000 random (a, c, u, v), 0 failures
+[C2] ok  : Lemma 3(c): M*phi(k) = X/(G m^2) + (W1 - (k+1)X)/(G m) mod 1, exactly, 297 positions of class words, 0 failures
+[C3] ok  : Lemma 3(c): | |U(jM)| - D_T(jX/(Gm)) | <= 1.55e-15 over all 1 <= j < 2G on class words (M = 1009, 2003, 4001)
+    (part C: 23.3 s)
+[D1] ok  : Lemma 4: |sum| <= sqrt(r)/T for 400 random (a, r, beta, T <= r, k0); largest ratio 0.995971
+[D2] ok  : Corollary 4': |U(h)| <= sqrt(m/d)/T1 for 3960 (window, h) with M not dividing h; largest ratio 0.9541
+    (part D: 4.3 s)
+[E1] ok  : Theorem 2, inequality (1): the sum over |h| < 2b is <= 0 on 60 collision-free window pairs of real words, m = G*M up to 549 (largest value -9.883e-08)
+[E2] ok  : Theorem 2: Phi >= 1/2 on every collision-free window pair (smallest Phi 39.744: at these sizes the non-resonant part alone exceeds 1/2, so this line is implied; the chain is tested by E1, E3, E4)
+[E3] ok  : [X5.4], [X5.5] for the middle windows: the split is verified on every I x J; sum_h F|V| <= b/n2 (largest ratio 1.0000000000)
+[E4] ok  : every non-resonant |U(h)| <= rho (largest ratio 0.8649); resonant |U(jM)| = D_T (largest error 6.7e-16)
+[E5] ok  : not vacuous: among 26 window pairs with a collision the sum (1) is positive 15 times
+    (part E: 1.5 s)
+[F1] ok  : Lemma 5(a): E(theta, G, m) is decreasing on a grid of 140 values of m in [1e5, 1.3e9] (G = 3, 4, 8, 9; theta = 0.07, 0.0885)
+[F2] ok  : Lemma 5(a): err <= E(7/100, G, m) for 2648 (m, w), w in [7m/100, L/2]; largest ratio 0.98375
+[F3] ok  : Lemma 5(b): resonant part <= B(X) for 20000 random (G, m, w, X), half of them near resonance; largest excess 0.00e+00
+[F4] ok  : Lemma 5(c): sum_{j>=1} 2F(j/G) = G - 1/2 and the bound G - 1/2 + 4G/b
+    (part F: 0.8 s)
+[G1] ok  : Lemma 6: the classes by brute force over every x < m equal the construction from cube roots for 114 primes M per G (11 <= M < 6000); normal forms and G | xyz hold (2174 class digits)
+[G2] ok  : cube roots modulo a prime: 4866 (p, r) incl. primes with 3^k | p - 1: every root cubes to r, their number is Euler's
+    (part G: 1.6 s)
+[H] ok  : Lemma 7: the congruences mod G m, tau(c) = -tau(a), M not dividing X and the reduced phases, exactly, on the 535 pairs a + c = m of the data set {4: 425, 3: 56, 9: 54} and 526 fresh class digits (G = 3, 4, 8, 9); 0 failures
+    (part H: 0.5 s)
+[I1] ok  : Lemma A: the congruence for (eta + 2 j t_a)^3 (resp. 8(eta + j t_a)^3) modulo M and d_j = 8, 9, 27 |eta|: 30586 (pair, j) of 15 primes per G; 0 failures
+[I2] ok  : Lemma A: t_a^2 t_c is a cube exactly when |t_a| = |t_c| (both tables); the four bounds 121,024; 5,903,326; 725,355; 1,206,829 and the ranges of eta
+[I3] ok  : Lemma A, conclusion: d_j(X1), d_j(X7) >= h_G for all j on at least 14 primes above the bound per G, at least 4 of them with generic pairs (2304 cubes); least distances {3: 12636, 4: 17584, 8: 22072, 9: 1824093}
+    (part I: 0.6 s)
+[J] ok  : Corollary A: R_A + E + eps < 1/2 at the bounds: G=3: M >= 400000: R_A = 0.0354, E = 0.4634, sum = 0.4988; G=8: M >= 5903327: R_A = 0.3982, E = 0.0452, sum = 0.4434; G=9: M >= 725356: R_A = 0.2851, E = 0.1147, sum = 0.3998; G=4: M >= 1206830: R_A = 0.1984, E = 0.2001, sum = 0.3985
+    (part J: 0.0 s)
+[K1] ok  : Computation T: the summary lines of restab are those quoted in PROOF.md, the ranges reach beyond the bounds of Lemma A, no pair has B > 0.05: G=3 [20000, 1100000): 83452 primes, 333192 pairs, max B 0.000520, last prime with Phi >= 1/2: 343543; G=8 [20000, 6100000): 416984 primes, 13339520 pairs, max B 0.000140, last prime with Phi >= 1/2: 48313; G=9 [20000, 800000): 61689 primes, 245304 pairs, max B 0.000168, last prime with Phi >= 1/2: 38183; G=4 [20000, 1300000): 97759 primes, 10143792 pairs, max B 0.000732, last prime with Phi >= 1/2: 193247
+[K2] ok  : Computation T: an independent Python implementation reproduces digits, pairs, max B and Phi of restab for 1850 primes (largest deviation 4.9e-13)
+[K3] ok  : Theorem 3(a) at the thresholds: Phi >= 1/2 at M = 343,543; 48,313; 38,183; 193,247 and < 1/2 at the next 5 primes of each G (Python)
+    (part K: 1.7 s)
+[L1] ok  : Lemma 8: the bound of sup Phi over all m >= m0 and all splits, 60,000 cells: (G=3, |tau|=9, theta=0.0700, m0=1101000): 0.49976; (G=8, |tau|=24, theta=0.0700, m0=447000): 0.49895; (G=9, |tau|=27, theta=0.0885, m0=949000): 0.49992; (G=4, |tau|=8, theta=0.0700, m0=1922000): 0.49981; (G=4, |tau|=16, theta=0.0700, m0=976000): 0.49955; (G=4, |tau|=24, theta=0.0700, m0=802000): 0.49935; (G=4, |tau|=32, theta=0.0700, m0=811000): 0.49939
+[L2] ok  : Lemma 8 against the exact Phi of Theorem 2: 1604816 (m, w, orientation) at 84 values of m >= m0 with real class digits a, c = m - a; Phi <= bound < 1/2 every time (largest Phi - bound = -0.00452)
+[L3] ok  : Remark (c): for G = 8, tau = +-8, a + c = m the j = 1 term is >= 2F(1/8) sinc^2(1/2) = 0.4046
+    (part L: 34.4 s)
+[M1] ok  : every end-passing pair of the data set (24235 pairs, 1e5 < b <= 1e6) has m = G*M, M the largest prime factor, G in {3, 4, 6, 8, 9}, and for G != 6 both digits in the class of G: G=3 a+c=m below the threshold: 56; G=3 generic below the threshold: 75; G=4 a+c=m below the threshold: 423; G=4 a+c=m in scope: 2; G=4 generic below the threshold: 15492; G=4 generic in scope: 4769; G=6 no class (m = 2 mod 4: no nice number at all): 17; G=8 generic below the threshold: 1076; G=8 generic in scope: 2217; G=9 a+c=m below the threshold: 50; G=9 a+c=m in scope: 4; G=9 generic below the threshold: 16; G=9 generic in scope: 38
+[M2] ok  : Theorem 3 on the data set: every pair in scope has Phi < 1/2 at the extreme splits, the midpoint and (G != 4) every 197th admissible split (176904 evaluations, largest Phi 0.4777); no pair above its threshold has an admissible split outside the hypothesis on w; least w/m over the admissible splits by G: {3: 0.0834, 4: 0.0749, 8: 0.0749, 9: 0.089}
+    (part M: 16.7 s)
+[N1] ok  : wincol output: 7420 words, each in the scope of Theorem 3 with the designated segment of least Phi (< 1/2, largest 0.4777); by source: {('data', 'exc', 'G=9'): 12, ('data', 'gen', 'G=8'): 6651, ('data', 'gen', 'G=9'): 114, ('fresh', 'exc', 'G=9'): 3, ('fresh', 'gen', 'G=8'): 495, ('fresh', 'gen', 'G=9'): 3, ('random', 'exc', 'G=3'): 16, ('random', 'exc', 'G=8'): 14, ('random', 'exc', 'G=9'): 16, ('random', 'gen', 'G=3'): 32, ('random', 'gen', 'G=8'): 32, ('random', 'gen', 'G=9'): 32}
+[N2] ok  : conclusion of Theorem 3 on exact digits: every word has a cube digit of the window Q equal to a square digit of the window P (least number of shared values 3285; 20 words also have a repeated square digit); every witness (position in n^3, position in n^2, value) is reproduced by the closed forms of Lemma 1 (0 failures)
+[N3] ok  : bridge (XII6 binary) on 2638 bases b = 3M + 1, M prime, 1e6 <= 3M < 1,101,000: complete, 12 end-passing pairs (12 of them pairs of class digits, 4 with a + c = m), 3 words through the congruence, NICE 0, self-check failures 0
+[N4] ok  : bridge (XII6 binary) on 1000 bases b = 8M + 1 and 9M + 1, 1e6 <= m < 1.05e6: complete, 167 end-passing pairs (167 of them pairs of class digits, 1 with a + c = m), 28 words through the congruence, NICE 0, self-check failures 0
+    (part N: 1.3 s)
+total 87.0 s
+ALL PASSED
