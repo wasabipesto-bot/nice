@@ -5,6 +5,41 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.17 Conjecture 12: no nice two-run number in any base with b − 1 ≥ 10^(10⁹): a contributed written proof (Lumen, pull request 4), checked twice here; conjecture 12 is reduced to finitely many bases and stays open (2026-12-14, checks 19:01–19:30 UTC; `contrib/lumen/c12-effective/`, `contrib-checks/pr4/`)
+
+- **Theorem (contributed by Lumen; wording of the referees' "would sign" statements):** there is no nice two-run
+  number [a]^u[c]^v in any base with m = b − 1 ≥ 10^(1,000,000,000), for every 1 ≤ a ≤ m, 0 ≤ c ≤ m, u, v ≥ 1
+  (a = c and c = 0 included) and every factorisation of b − 1.
+- **Method** (from the reports): the digits of n² and n³ split into linear parts (squares; cubes whose quadratic term
+  vanishes modulo m, split into at most q progressions) and quadratic parts; the complement f of the linear parts in
+  the alphabet is 0/1-valued for a nice word; the linear parts have a small ℓ¹ bound for their Fourier coefficients
+  (W ≤ 100L₀²); each significant mode of the quadratic part carries a rational frequency of small height
+  (van der Corput, binning, a drift bound); exact relations of length at most four give a chain rule at a single
+  coefficient; the polynomial 3x² − 2x³ applied to the large modes of the 0/1-valued f gives the contradiction.
+  Nothing cited; no computation is part of it. `Chain.lean` and `Lift.lean` verify components (the chain rule, the
+  lifting steps); the whole argument is on paper.
+- **Referee A** (`CHECK-A.md`, 19:01–19:28 UTC, code `A/`): no ERROR. Every constant recomputed exactly (35
+  comparisons, for all T ≥ 10⁷²); the exponent ledger reproduced; binding inequality m ≥ H⁸⁵⁰ at H = T¹⁰⁰⁰⁰ (what is
+  used is 8H⁸²⁴ < b); the argument as written works from about log₁₀ m ≥ 6.28·10⁸. Lean: both files compiled
+  (Lean 4.36.0, Mathlib v4.36.0, warnings as errors), axioms propext, Classical.choice, Quot.sound only; each
+  statement compared with the step that uses it. Identities on real words: about 1.15·10⁶ digit positions (formula
+  (1): 1,147,590) in 1,750 words, 0 failures; the niceness-free bounds of §§2–3 on 24 words at b = 994, 1001, 9994,
+  99,994: 0 violations (drift bound 0/9,933, shift bound 0/9,929). Four GAPs (the linear ℓ¹ estimate only sketched;
+  the polynomial extension in the shift bound; the zero-phase case and the sign of the tail; a cross-reference in
+  §5.1), each closed in the report; five SLIPs.
+- **Referee B** (`CHECK-B.md`, 19:01–19:30 UTC, code `B/`): no ERROR in the assembly; every joining step re-derived;
+  signs the theorem conditional on A's constants, the Lean files and the re-proved shift bound. Test on slow-class
+  words (G = 3, x³ ≡ ±9 mod 3m) at b = 9,958 and 999,058: every niceness-free step holds; the cube block's modes decay
+  like 1/δ², the anchor's like 1/δ. Five GAPs (r invertible mod b; the polynomial extension in the shift bound;
+  disjointness of junction groups in §5.1; c = 0 and degenerate digits; the error term in §4), each closed; three
+  SLIPs.
+- The gaps have been sent to the contributor to write into the text. Not checked by either: anything at sizes where
+  the thresholds bite (impossible), a certified-precision Fourier computation, the match with the conjectures
+  repository's `Niceness.conj12`; B did not check the Lean files or run the scripts; neither needed pull request 2.
+- **What it changes:** Conjecture 12 is thereby reduced to finitely many bases: none with b − 1 ≥ 10^(10⁹) (contributed, checked twice); every base ≤ 1,000,000 by exact computation; in between, only the families already recorded (prime b − 1 from 6,880,923, and in Lean from 2²⁴; 9·prime from 10⁶; 3·prime from 10,819,336). Conjecture 12 itself stays open: the range between the computations and 10^(10⁹) is far beyond any enumeration, and a bound small enough for a computation to meet is open (`OPEN.md`). A separate contributed proof of a positive deficit in every sufficiently large base, without an explicit bound (pull request 2), is still under check.
+- **Trust:** contributed written proof, checked twice here; not in Lean as a whole; no human has read it.
+  Contributed by Lumen.
+
 ## C12.16 Conjecture 12 for b = 3M + 1, M prime ≥ 10,819,336: Theorems R, D and C, written and checked once, with computations; 333,334 ≤ M < 10,819,336 not yet computed (2026-12-14 17:05–19:05 UTC; ivory and eventeo; `PUSH24/XII13/`)
 
 Hypothesis (H): every x ∈ 𝒦₃(3M) = (1; ±1) has J(x), K(x) ≤ L − ⌈7m/100⌉; Theorem E of C12.15 gives it for every

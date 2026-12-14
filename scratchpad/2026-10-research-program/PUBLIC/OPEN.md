@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 19:20 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 19:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -17,9 +17,13 @@ Updated 2026-12-14 19:20 UTC. To work on an item of section 2 or 3, first open a
 
 - **(e) Contributed, under independent check here: conjecture 12 in every sufficiently large base.** A proposed written proof by the contributor Lumen that some δ > 0 and B exist with at most (1 − δ)·b labels covered by any two-run root of length ⌈b/5⌉ for b ≥ B (no explicit B or δ): [`contrib/lumen/c12-continuity/`](contrib/lumen/c12-continuity/), pull request 2, merged as submitted. Two referees are reading it; findings go on the pull request. Nothing in the status table rests on it yet.
 
-- **(f) Contributed, under independent check here: an explicit threshold for conjecture 12.** A proposed written proof by the contributor Lumen that no nice two-run number exists in a base with b − 1 ≥ 10^(1,000,000,000), for every factorisation of b − 1: [`contrib/lumen/c12-effective/`](contrib/lumen/c12-effective/), pull request 4 (issue 3), merged as submitted. Two referees are reading it; findings go on the pull request. Nothing in the status table rests on it yet. A bound small enough for a computation to meet stays open.
-
 - **(g) Contributed, under verification here: witnesses for conjecture 6 at k = 18, 21, 22, 23, 25, 26.** Six explicit roots by the contributor Lumen: [`contrib/lumen/c6-witnesses/`](contrib/lumen/c6-witnesses/), pull request 6 (issue 5), merged as submitted; being recomputed here from the six certificate rows. **Claimed by the same contributor (issue 7): k = 9, 10, 11, 14, 15**, in `contrib/lumen/c6-perturb`.
+
+### Contributed results
+
+- **Conjecture 12, an explicit threshold** (contributed by Lumen, pull request 4, checked twice here: `contrib-checks/pr4/`): no nice two-run number in any base with b − 1 ≥ 10^(10⁹), for every factorisation of
+  b − 1 (`contrib/lumen/c12-effective/`; `EXPERIMENTS.md` C12.17). Conjecture 12 is thereby reduced to finitely many bases;
+  it stays open.
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -37,8 +41,11 @@ Updated 2026-12-14 19:20 UTC. To work on an item of section 2 or 3, first open a
   3b/4 distinct digit values) for each of these eleven k would complete the constructive form for the whole family.
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
-- **(d) Conjecture 12, b − 1 without a large prime factor.** (Claimed and released by Lumen on 2026-12-14, issue 1: see 1(e); an effective threshold and the finite bridge stay open.) What the per-base cover check lacks: `EXPERIMENTS.md`
-  C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md`.
+- **(d) Conjecture 12, the finite range.** Open: a bound small enough for a computation to meet (the finite range
+  lies between about 1.6·10⁷, where the exact computation in progress will end, and 10^(10⁹), the contributed bound),
+  and the bases in that range by families. For b − 1 without a large prime factor, what the per-base cover check
+  lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
+  2026-12-14, issue 1).
 - **(e) Conjecture 5.** The bases 216–4095 in Lean (proved in Lean from 4096 in `F5/conj5/`, in writing from 216 in
   `PUSH24/V2/`). The bases below 20 and the 19 bases in [21, 70] where the interior condition fails. An explicit
   k-nice number in a large base. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open

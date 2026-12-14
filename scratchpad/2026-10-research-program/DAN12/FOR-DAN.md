@@ -36,7 +36,8 @@ with 111,119 ≤ M ≤ 999,983 not yet run; and (added 2026-12-14) for every bas
 computations; `PUSH24/XII12/`, `PUSH24/XII13/`), the bases with 333,334 ≤ M < 10,819,336 not yet computed; and (added
 2026-12-14) the constructive form of conjecture 6 for every base
 2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; `C6A/`, `C6M/`), eleven smaller k not
-settled.** Conjecture 7 was also proved here, independently, on the same day; that section is
+settled; and (added 2026-12-14) contributed by Lumen and checked twice here: no nice two-run root in any base with
+b − 1 ≥ 10^(10⁹) (`contrib/lumen/c12-effective/`), so conjecture 12 is reduced to finitely many bases and stays open.** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
 (`scratchpad/2026-10-research-program/` on the branch `research-program` of the fork `wasabipesto-bot/nice`).
 All of this was produced by AI agents; each section says how it was checked.
@@ -889,6 +890,33 @@ niceness by two independent programs. At the time, at the other bases above 400 
 one implementation; since 2026-12-13 a second, independently written program reproduces every candidate word at
 every base 101–100,000 (below, "A second program for the computation").
 
+**An explicit bound for every base: contributed by Lumen (written proof, checked twice here, 2026-12-14;
+`contrib/lumen/c12-effective/`, pull request 4; reports `contrib-checks/pr4/`; not in Lean as a whole).** In the
+wording of the two referee reports: there is no nice two-run number [a]^u[c]^v in any base with m = b − 1 ≥ 10^(10⁹),
+for every 1 ≤ a ≤ m, 0 ≤ c ≤ m and u, v ≥ 1 (a = c and c = 0 included) and every factorisation of b − 1. The method:
+the digits of n² and n³ split into linear parts (squares, and cubes whose quadratic term vanishes modulo m), whose
+complement in the alphabet is a 0/1-valued function f; the linear parts have a small ℓ¹ bound for their Fourier
+coefficients; each significant mode of the quadratic part carries a rational frequency of small height; exact
+relations of length at most four between these frequencies give a chain rule at a single coefficient; and the
+polynomial 3x² − 2x³ applied to the large modes of the 0/1-valued f gives the contradiction. Nothing is cited and no
+computation is part of the proof. Two Lean files verify components (the chain rule and the lifting steps); the whole
+argument is on paper. Referee A recomputed every explicit constant exactly (35 comparisons; the binding inequality is
+m ≥ H⁸⁵⁰ at H = T¹⁰⁰⁰⁰, and the argument as written works from about 10^(6.28·10⁸)), compiled the Lean files (standard
+axioms only) and compared each statement with its use, checked the exact identities on about 1.15 million digit
+positions of real words with no failure, and the niceness-free bounds on 24 words up to b = 99,994; referee B
+re-derived the assembly and tested the mechanism on words with b − 1 = 3·prime at b ≈ 10⁴ and 10⁶. Their gaps (the
+linear ℓ¹ estimate written only as a sketch; the polynomial extension in the shift bound; the zero-phase case;
+disjointness of junction groups in one case; c = 0 and other degenerate digits; an error term in §4), each closed in
+the reports, have been sent to the contributor to write into the text; their slips change no constant. Not checked:
+anything at sizes where the thresholds bite (impossible), a certified-precision Fourier computation, and the match
+with the conjectures repository's Lean statement. Conjecture 12 is thereby reduced to finitely many bases: none with b
+− 1 ≥ 10^(10⁹) (contributed, checked twice); every base ≤ 1,000,000 by exact computation; in between, only the
+families already recorded (prime b − 1 from 6,880,923, and in Lean from 2²⁴; 9·prime from 10⁶; 3·prime from
+10,819,336). Conjecture 12 itself stays open: the range between the computations and 10^(10⁹) is far beyond any
+enumeration, and a bound small enough for a computation to meet is open (`OPEN.md`). A separate contributed proof of a
+positive deficit in every sufficiently large base, without an explicit bound (pull request 2), is still under check.
+No human has read it.
+
 **A partial theorem for the main slow family (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
 `PUSH24/XII2/PROOF.md` §0 and §5, with m = b − 1 and [a]^u [c]^v the number of u digits a followed by v digits c:
 "Let 4 | m, M = m/4. F(m) is the set of x = 2r with 0 < r < 2M and r³ ≡ t (mod 2M) for some t ∈ {±1, ±2}; put
@@ -1274,14 +1302,17 @@ sample, the ranges below 10,819,336. The state: for b − 1 = 3·prime the conje
 will cover up to M = 5,333,333), so "every base with b − 1 = 3·prime" is not yet claimed; nothing here for 8·prime,
 other cofactors, or b − 1 without a large prime factor. No human has read it.
 
-**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII13/`): (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked once, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
+**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII13/` and the contributed bound): only finitely many
+bases: none with b − 1 ≥ 10^(10⁹) (contributed proof, checked twice), every base ≤ 1,000,000 by exact computation; in the
+finite range between, only the following families are settled from a threshold, and a bound small enough for a
+computation to meet is open. Within that range: (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked once, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
 most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for m/g prime, exhaustively to b = 30,001,
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
 so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
 both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked twice; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 10,819,336 (Theorems E, R, D, C and computations, checked once; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 10,819,336 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
-complete proof for every base is not in sight with the present lemmas; for the bases with b − 1 prime it is within
-reach, by the computation in (1).
+complete proof needs the whole finite range below 10^(10⁹): by a smaller bound, by families, or both; for the bases
+with b − 1 prime it is within reach, by the computation in (1).
 
 **The per-base cover check for bases without a large prime factor (2026-12-14; measured; fails as a route, usable as a
 pre-filter; `PUSH24/XII11/`, `ADVISOR/2026-12-14-c12smooth.md`, `ADVISOR/2026-12-14-c12smooth2.md`).** Measured over
@@ -1524,5 +1555,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.16, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.17, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

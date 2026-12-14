@@ -1,0 +1,2 @@
+b=1000000 m%R=0 R=9 tau=1 c=100 X%m=1 N=95000 K=128 top=[157, 202, 0, 152, 0, 0, 160, 0, 0] bot=[335, 0, 171, 2, 0, 148, 1, 0, 162] maxdiff(r,r-1)=1.613 ctrl(r,r)=2.450 ctrl(r,r+1)=4.062 (densities; expected count/cell ~ 82.5)
+b=1000000 m%R=3 R=12 tau=1 c=100 X%m=1 N=95000 K=128 top=[110, 37, 0, 125, 79, 0, 124, 40, 0, 110, 46, 0] bot=[98, 0, 140, 58, 0, 112, 74, 0, 112, 108, 0, 117] maxdiff(r,r-1)=1.002 ctrl(r,r)=2.264 ctrl(r,r+1)=2.021 (densities; expected count/cell ~ 61.8)

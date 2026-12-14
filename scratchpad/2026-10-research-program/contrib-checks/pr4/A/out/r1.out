@@ -1,0 +1,61 @@
+=== generic-half
+{'b': 99994, 'a': 30941, 'c': 39754, 'u': 9999, 'v': 10000, 'removed': 40, 'distinct': 64300, 'total': 99955} blocks 10 quadratic 6
+word {'b': 99994, 'a': 30941, 'c': 39754, 'u': 9999, 'v': 10000, 'removed': 40, 'distinct': 64300, 'total': 99955} L0 26.61 100 L0^2 70807
+linear blocks 4 max W 10.011 max W/(ln b)^2 0.076
+W(f) 27.511
+Q block p3 lo=0 N=9996 X%m=92221 gcd=1 rel q=193 tau=-101 K=193 W=89.591 max|C|=0.0039
+   h=  43537 |C|=0.00389 trunc_resid=6.96e-05 dom j=0 |cS|=0.00286 second=0.00100 z=-43537/99993 r=99993 d_j=99993 e0=-13496 r/|e0|=7.409084173088322 align=False |z|^2|C|/(4K)=0.0000
+   h=  56457 |C|=0.00389 trunc_resid=6.96e-05 dom j=0 |cS|=0.00286 second=0.00100 z=43537/99993 r=99993 d_j=99993 e0=13496 r/|e0|=7.409084173088322 align=False |z|^2|C|/(4K)=0.0000
+   h=  25064 |C|=0.00376 trunc_resid=7.02e-05 dom j=0 |cS|=0.00370 second=0.00019 z=-25064/99993 r=99993 d_j=99993 e0=22088 r/|e0|=4.527028250633828 align=False |z|^2|C|/(4K)=0.0000
+Q block p3 lo=10000 N=9995 X%m=67312 gcd=1 rel q=205 tau=-74 K=205 W=89.095 max|C|=0.0045
+   h=  23111 |C|=0.00448 trunc_resid=9.11e-05 dom j=0 |cS|=0.00390 second=0.00041 z=-23111/99993 r=99993 d_j=99993 e0=-13069 r/|e0|=7.651159231769837 align=False |z|^2|C|/(4K)=0.0000
+   h=  76883 |C|=0.00448 trunc_resid=9.11e-05 dom j=0 |cS|=0.00390 second=0.00041 z=23111/99993 r=99993 d_j=99993 e0=13069 r/|e0|=7.651159231769837 align=False |z|^2|C|/(4K)=0.0000
+   h=  14707 |C|=0.00407 trunc_resid=8.06e-05 dom j=0 |cS|=0.00393 second=0.00018 z=-14707/99993 r=99993 d_j=99993 e0=46225 r/|e0|=2.163180097349919 align=False |z|^2|C|/(4K)=0.0000
+Q block p3 lo=20000 N=9995 X%m=48772 gcd=1 rel q=41 tau=-208 K=208 W=89.348 max|C|=0.0041
+   h=   6041 |C|=0.00410 trunc_resid=4.96e-05 dom j=0 |cS|=0.00411 second=0.00006 z=-6041/99993 r=99993 d_j=99993 e0=-4555 r/|e0|=21.952360043907795 align=False |z|^2|C|/(4K)=0.0000
+   h=  93953 |C|=0.00410 trunc_resid=4.96e-05 dom j=0 |cS|=0.00411 second=0.00006 z=6041/99993 r=99993 d_j=99993 e0=4555 r/|e0|=21.952360043907795 align=False |z|^2|C|/(4K)=0.0000
+   h=  11399 |C|=0.00399 trunc_resid=2.96e-05 dom j=0 |cS|=0.00387 second=0.00012 z=-11399/99993 r=99993 d_j=99993 e0=18104 r/|e0|=5.523254529385771 align=False |z|^2|C|/(4K)=0.0000
+Q block p3 lo=30000 N=9994 X%m=90215 gcd=1 rel q=225 tau=-204 K=225 W=88.639 max|C|=0.0041
+   h=   6080 |C|=0.00409 trunc_resid=2.54e-05 dom j=0 |cS|=0.00401 second=0.00011 z=-6080/99993 r=99993 d_j=99993 e0=8803 r/|e0|=11.358968533454505 align=False |z|^2|C|/(4K)=0.0000
+   h=  93914 |C|=0.00409 trunc_resid=2.54e-05 dom j=0 |cS|=0.00401 second=0.00011 z=6080/99993 r=99993 d_j=99993 e0=-8803 r/|e0|=11.358968533454505 align=False |z|^2|C|/(4K)=0.0000
+   h=   7813 |C|=0.00358 trunc_resid=3.09e-05 dom j=0 |cS|=0.00369 second=0.00009 z=-7813/99993 r=99993 d_j=99993 e0=1724 r/|e0|=58.00058004640371 align=False |z|^2|C|/(4K)=0.0000
+Q block p3 lo=39999 N=9995 X%m=42824 gcd=1 rel q=7 tau=-211 K=211 W=89.328 max|C|=0.0041
+   h=   5251 |C|=0.00410 trunc_resid=4.02e-05 dom j=0 |cS|=0.00401 second=0.00004 z=-5251/99993 r=99993 d_j=99993 e0=30866 r/|e0|=3.2395840082939156 align=False |z|^2|C|/(4K)=0.0000
+   h=  94743 |C|=0.00410 trunc_resid=4.02e-05 dom j=0 |cS|=0.00401 second=0.00004 z=5251/99993 r=99993 d_j=99993 e0=-30866 r/|e0|=3.2395840082939156 align=False |z|^2|C|/(4K)=0.0000
+   h=  16559 |C|=0.00410 trunc_resid=1.09e-04 dom j=0 |cS|=0.00376 second=0.00016 z=-16559/99993 r=99993 d_j=99993 e0=-44513 r/|e0|=2.246377462763687 align=False |z|^2|C|/(4K)=0.0000
+Q block p3 lo=49998 N=9995 X%m=58628 gcd=1 rel q=278 tau=-275 K=278 W=89.358 max|C|=0.0037
+   h=  26615 |C|=0.00372 trunc_resid=7.12e-05 dom j=0 |cS|=0.00323 second=0.00029 z=-26615/99993 r=99993 d_j=99993 e0=13090 r/|e0|=7.638884644766998 align=False |z|^2|C|/(4K)=0.0000
+   h=  73379 |C|=0.00372 trunc_resid=7.12e-05 dom j=0 |cS|=0.00323 second=0.00029 z=26615/99993 r=99993 d_j=99993 e0=-13090 r/|e0|=7.638884644766998 align=False |z|^2|C|/(4K)=0.0000
+   h=   7214 |C|=0.00367 trunc_resid=4.35e-05 dom j=0 |cS|=0.00364 second=0.00006 z=-7214/99993 r=99993 d_j=99993 e0=-43997 r/|e0|=2.2727231402141057 align=False |z|^2|C|/(4K)=0.0000
+stats {'modes': 18, 'dom_ok': 18, 'drift_viol': 0, 'drift_tests': 306, 'vdc_viol': 0, 'vdc_tests': 306, 'align': 18, 'align_fail': 18}
+largest |z|^2|C|/(4K): [(9.553436408508284e-07, 56457, '43537/99993', 193), (9.553436408508284e-07, 43537, '-43537/99993', 193), (3.0632854860290714e-07, 25064, '-25064/99993', 193), (2.918406768058166e-07, 76883, '23111/99993', 205), (2.918406768058166e-07, 23111, '-23111/99993', 205)]
+f W 27.511
+f: modes >= 0.002: 1584 with z from a dominant block term: 0
+   f h=8 |f^|=0.09829 z=None |z|^2|f^|=None
+   f h=99986 |f^|=0.09829 z=None |z|^2|f^|=None
+   f h=16 |f^|=0.09350 z=None |z|^2|f^|=None
+   f h=99978 |f^|=0.09350 z=None |z|^2|f^|=None
+   f h=14317 |f^|=0.09040 z=None |z|^2|f^|=None
+   f h=85677 |f^|=0.09040 z=None |z|^2|f^|=None
+   f h=215 |f^|=0.08594 z=None |z|^2|f^|=None
+   f h=99779 |f^|=0.08594 z=None |z|^2|f^|=None
+   f h=24 |f^|=0.08579 z=None |z|^2|f^|=None
+   f h=99970 |f^|=0.08579 z=None |z|^2|f^|=None
+   f h=3032 |f^|=0.08548 z=None |z|^2|f^|=None
+   f h=96962 |f^|=0.08548 z=None |z|^2|f^|=None
+pair relations among f-modes with z: 1 non-additive: 0
+Q=sum of quadratic blocks W 217.897
+f: modes >= 0.002: 51450 with z from a dominant block term: 18
+   f h=31181 |f^|=0.00788 z=None |z|^2|f^|=None
+   f h=68813 |f^|=0.00788 z=None |z|^2|f^|=None
+   f h=30600 |f^|=0.00759 z=None |z|^2|f^|=None
+   f h=69394 |f^|=0.00759 z=None |z|^2|f^|=None
+   f h=35287 |f^|=0.00757 z=None |z|^2|f^|=None
+   f h=64707 |f^|=0.00757 z=None |z|^2|f^|=None
+   f h=6041 |f^|=0.00756 z=-6041/99993 |z|^2|f^|=2.7609643490073018e-05
+   f h=93953 |f^|=0.00756 z=6041/99993 |z|^2|f^|=2.7609643490073018e-05
+   f h=1369 |f^|=0.00735 z=None |z|^2|f^|=None
+   f h=98625 |f^|=0.00735 z=None |z|^2|f^|=None
+   f h=41439 |f^|=0.00733 z=None |z|^2|f^|=None
+   f h=58555 |f^|=0.00733 z=None |z|^2|f^|=None
+pair relations among f-modes with z: 49 non-additive: 0

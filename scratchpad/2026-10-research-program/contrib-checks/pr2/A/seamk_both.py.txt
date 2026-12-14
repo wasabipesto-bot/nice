@@ -1,0 +1,48 @@
+import sys
+sys.path.insert(0, "/home/claude/research/pr2-refA")
+sys.argv=["x"]
+import seam
+from math import comb
+b=1000000; m=b-1; L=-(-b//5); c=100; a=(7*c+3)%m; v=L//2; u=L-v
+Z=seam.Zc(a,c,u,v,3); above=[(e,t) for e,t in Z.items() if e>0]
+X=sum(t for _,t in above); W=sum(e*t for e,t in above)
+ks=[]
+for k in range(5000,v):
+    P=sum(t*comb(e-k-1,2) for e,t in above)
+    G=m*m*P+m*(W-(k+1)*X)+X; rem=G%m**3
+    d=((m+1)*rem)//m**3
+    if 128*d<(m+1) and d%9==0: ks.append(k)
+print(len(ks)); import collections
+h=collections.Counter(k//2000 for k in ks); print(sorted(h.items(), key=lambda x:-x[1])[:8])
+import sys
+sys.path.insert(0, "/home/claude/research/pr2-refA")
+import seam
+from math import comb, floor
+from fractions import Fraction as Fr
+b=int(sys.argv[1]); tau=int(sys.argv[2]); R=int(sys.argv[3]); K=128
+m=b-1; L=-(-b//5)
+c=int(sys.argv[4][2:]) if sys.argv[4].startswith("c=") else seam.cube_roots(m,tau)[int(sys.argv[4])]; a=(7*c+3)%m or 5; v=L//2; u=L-v
+Z=seam.Zc(a,c,u,v,3); above=[(e,t) for e,t in Z.items() if e>0]
+X=sum(t for _,t in above); W=sum(e*t for e,t in above)
+ot=[0]*R; ob=[0]*R; pt=[0.0]*R; pb=[0.0]*R; N=0
+wf=[0]*R
+for k in range(5000,v):
+    P=sum(t*comb(e-k-1,2) for e,t in above)
+    G=m*m*P+m*(W-(k+1)*X)+X; rem=G%m**3
+    if rem==0: continue
+    N+=1
+    d=((m+1)*rem)//m**3
+    if K*d>=(K-1)*(m+1): ot[d%R]+=1
+    elif K*d<(m+1): ob[d%R]+=1
+    w=(G%(R*m*m))/(m*m)
+    wf[int(w)]+=1
+    for (y0,arr) in ((0.0,pb),((K-1)/K,pt)):
+        for j in range(8):
+            y=y0+(j+0.5)/(8*K)
+            for ell in range(R):
+                arr[(floor(w+y)-m*ell)%R]+=1/(8*K*R)
+print("c",c,"N",N,"floor(w) hist",wf)
+print("obs top",ot); print("pred top",[round(x) for x in pt])
+print("obs bot",ob); print("pred bot",[round(x) for x in pb])
+dev=sum(abs(o-p) for o,p in zip(ot+ob,pt+pb)); mass=sum(pt+pb)
+print("SUMMARY b",b,"c",c,"sum|obs-pred| / predicted bin mass = %.3f ; expected noise ~ %.3f"%(dev/mass, (2*R/3.14159/mass)**0.5*R**0 ))

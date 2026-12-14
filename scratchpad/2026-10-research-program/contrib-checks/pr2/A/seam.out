@@ -1,0 +1,5 @@
+b=1000009 m%R=0 R=8 tau=1 c=31009 X%m=1 N=99997 K=128 top=[86, 102, 108, 94, 81, 120, 85, 107] bot=[102, 88, 88, 79, 114, 107, 104, 104] maxdiff(r,r-1)=0.225 ctrl(r,r)=0.338 ctrl(r,r+1)=0.297 (densities; expected count/cell ~ 97.7)
+b=1000009 m%R=0 R=8 tau=-1 c=39167 X%m=1000007 N=99997 K=128 top=[92, 101, 107, 107, 107, 99, 94, 90] bot=[103, 93, 105, 100, 99, 108, 106, 68] maxdiff(r,r-1)=0.246 ctrl(r,r)=0.225 ctrl(r,r+1)=0.266 (densities; expected count/cell ~ 97.7)
+no root 1000009 2
+no root 1000001 1
+no root 1000001 -1

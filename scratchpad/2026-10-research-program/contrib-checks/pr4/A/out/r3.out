@@ -1,0 +1,49 @@
+=== short-v1
+{'b': 99994, 'a': 13524, 'c': 94532, 'u': 19998, 'v': 1, 'removed': 27, 'distinct': 67035, 'total': 99968} blocks 5 quadratic 3
+word {'b': 99994, 'a': 13524, 'c': 94532, 'u': 19998, 'v': 1, 'removed': 27, 'distinct': 67035, 'total': 99968} L0 26.61 100 L0^2 70807
+linear blocks 2 max W 11.326 max W/(ln b)^2 0.085
+W(f) 14.887
+Q block p3 lo=3 N=19992 X%m=369 gcd=3 rel q=271 tau=6 K=271 W=128.309 max|C|=0.0039
+   h=  46123 |C|=0.00391 trunc_resid=9.75e-05 dom j=0 |cS|=0.00169 second=0.00101 z=-46123/99993 r=99993 d_j=33331 e0=-41154 r/|e0|=2.4297273655051757 align=False |z|^2|C|/(4K)=0.0000
+   h=  53871 |C|=0.00391 trunc_resid=9.75e-05 dom j=0 |cS|=0.00169 second=0.00101 z=46123/99993 r=99993 d_j=33331 e0=41154 r/|e0|=2.4297273655051757 align=False |z|^2|C|/(4K)=0.0000
+   h=  42285 |C|=0.00382 trunc_resid=1.46e-04 dom j=0 |cS|=0.00167 second=0.00118 z=-14095/33331 r=33331 d_j=33331 e0=-2838 r/|e0|=11.744538407329104 align=False |z|^2|C|/(4K)=0.0000
+Q block p3 lo=20001 N=19993 X%m=99255 gcd=3 rel q=271 tau=-12 K=271 W=128.161 max|C|=0.0037
+   h=  29519 |C|=0.00371 trunc_resid=1.24e-04 dom j=0 |cS|=0.00251 second=0.00055 z=-29519/99993 r=99993 d_j=33331 e0=-26904 r/|e0|=3.7166592328278325 align=False |z|^2|C|/(4K)=0.0000
+   h=  70475 |C|=0.00371 trunc_resid=1.24e-04 dom j=0 |cS|=0.00251 second=0.00055 z=29519/99993 r=99993 d_j=33331 e0=26904 r/|e0|=3.7166592328278325 align=False |z|^2|C|/(4K)=0.0000
+   h=  38695 |C|=0.00366 trunc_resid=6.74e-05 dom j=0 |cS|=0.00158 second=0.00106 z=-38695/99993 r=99993 d_j=33331 e0=17817 r/|e0|=5.612224280181849 align=False |z|^2|C|/(4K)=0.0000
+Q block p3 lo=39999 N=19994 X%m=369 gcd=3 rel q=271 tau=6 K=271 W=128.077 max|C|=0.0041
+   h=  27436 |C|=0.00407 trunc_resid=2.28e-04 dom j=0 |cS|=0.00244 second=0.00074 z=-27436/99993 r=99993 d_j=33331 e0=-49182 r/|e0|=2.033121873856289 align=False |z|^2|C|/(4K)=0.0000
+   h=  72558 |C|=0.00407 trunc_resid=2.28e-04 dom j=0 |cS|=0.00244 second=0.00074 z=27436/99993 r=99993 d_j=33331 e0=49182 r/|e0|=2.033121873856289 align=False |z|^2|C|/(4K)=0.0000
+   h=  35594 |C|=0.00384 trunc_resid=2.00e-04 dom j=0 |cS|=0.00193 second=0.00099 z=-35594/99993 r=99993 d_j=33331 e0=29787 r/|e0|=3.3569342330546883 align=False |z|^2|C|/(4K)=0.0000
+stats {'modes': 9, 'dom_ok': 5, 'drift_viol': 0, 'drift_tests': 153, 'vdc_viol': 0, 'vdc_tests': 153, 'align': 9, 'align_fail': 9}
+largest |z|^2|C|/(4K): [(7.669368601354577e-07, 53871, '46123/99993', 271), (7.669368601354577e-07, 46123, '-46123/99993', 271), (6.303885816710398e-07, 42285, '-14095/33331', 271), (5.058337996030484e-07, 38695, '-38695/99993', 271), (4.4866086467224575e-07, 35594, '-35594/99993', 271)]
+f W 14.887
+f: modes >= 0.002: 680 with z from a dominant block term: 0
+   f h=34034 |f^|=0.16541 z=None |z|^2|f^|=None
+   f h=65960 |f^|=0.16541 z=None |z|^2|f^|=None
+   f h=32628 |f^|=0.14418 z=None |z|^2|f^|=None
+   f h=67366 |f^|=0.14418 z=None |z|^2|f^|=None
+   f h=33332 |f^|=0.13917 z=None |z|^2|f^|=None
+   f h=66662 |f^|=0.13917 z=None |z|^2|f^|=None
+   f h=33331 |f^|=0.09309 z=None |z|^2|f^|=None
+   f h=66663 |f^|=0.09309 z=None |z|^2|f^|=None
+   f h=33333 |f^|=0.06549 z=None |z|^2|f^|=None
+   f h=66661 |f^|=0.06549 z=None |z|^2|f^|=None
+   f h=34035 |f^|=0.06292 z=None |z|^2|f^|=None
+   f h=65959 |f^|=0.06292 z=None |z|^2|f^|=None
+pair relations among f-modes with z: 1 non-additive: 0
+Q=sum of quadratic blocks W 220.949
+f: modes >= 0.002: 54120 with z from a dominant block term: 5
+   f h=31458 |f^|=0.00729 z=None |z|^2|f^|=None
+   f h=68536 |f^|=0.00729 z=None |z|^2|f^|=None
+   f h=46509 |f^|=0.00680 z=None |z|^2|f^|=None
+   f h=53485 |f^|=0.00680 z=None |z|^2|f^|=None
+   f h=31494 |f^|=0.00674 z=None |z|^2|f^|=None
+   f h=68500 |f^|=0.00674 z=None |z|^2|f^|=None
+   f h=42121 |f^|=0.00672 z=None |z|^2|f^|=None
+   f h=57873 |f^|=0.00672 z=None |z|^2|f^|=None
+   f h=34780 |f^|=0.00670 z=None |z|^2|f^|=None
+   f h=65214 |f^|=0.00670 z=None |z|^2|f^|=None
+   f h=22862 |f^|=0.00661 z=None |z|^2|f^|=None
+   f h=77132 |f^|=0.00661 z=None |z|^2|f^|=None
+pair relations among f-modes with z: 15 non-additive: 0

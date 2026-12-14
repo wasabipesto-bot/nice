@@ -24,16 +24,20 @@ import time
 
 
 def floor_root(n, e):
+    """Exact floor of the e-th root (Newton from above; result checked)."""
     if n < 2:
         return n
-    lo, hi = 0, 1 << ((n.bit_length() + e - 1) // e)
-    while lo + 1 < hi:
-        mid = (lo + hi) // 2
-        if mid ** e <= n:
-            lo = mid
-        else:
-            hi = mid
-    return lo
+    x = 1 << ((n.bit_length() + e - 1) // e)   # x^e >= n
+    while True:
+        y = ((e - 1) * x + n // x ** (e - 1)) // e
+        if y >= x:
+            break
+        x = y
+    while x ** e > n:
+        x -= 1
+    while (x + 1) ** e <= n:
+        x += 1
+    return x
 
 
 def ceil_root(n, e):
@@ -75,7 +79,15 @@ def sweet(b):
     return out
 
 
+def interval_d(b):
+    return [d for d in range(2, math.isqrt(b) + 1)
+            if 5 * d * d >= 2 * b and math.gcd(d, b) == 1]
+
+
 def ndigits(x, b):
+    if b & (b - 1) == 0:
+        k = b.bit_length() - 1
+        return (x.bit_length() + k - 1) // k
     k = 0
     while x:
         x //= b
@@ -216,9 +228,12 @@ def run(k, variant, limit, seed):
             d0 = None
         dl = [d0] if d0 else []
         res["fixed_d"] = d0
-    else:
+    elif variant in "CD":
         dl = sw
-    sieve = variant in "AC"
+    else:   # E, F: every d with d^2 in [0.4b, b] and gcd(d, b) = 1, no order condition
+        dl = interval_d(b)
+        res["interval_d"] = [dl[0], dl[-1], len(dl)] if dl else []
+    sieve = variant in "ACE"
     if not dl:
         res["note"] = "no sweet d at this base"
         print(json.dumps(res))
@@ -283,14 +298,20 @@ def run(k, variant, limit, seed):
     print(json.dumps(res))
 
 
-def validate(b):
-    """Report-style numbers at b (sweet_spot.py measure, but over the full family per d)."""
+def validate(b, nsample=0):
+    """Report-style numbers at b (sweet_spot.py measure): the full family, or nsample
+    uniform draws from it (seed b) when nsample > 0."""
     ivs = intervals(b)
     lo, hi = ivs[0]
     sw = sweet(b)
     fam = Family(b, sw, [ivs[0]])
     rows = []
-    for d, a, r, n in fam.enumerate():
+    if nsample:
+        rng = random.Random(b)
+        src = (fam.sample(rng) for _ in range(nsample))
+    else:
+        src = fam.enumerate()
+    for d, a, r, n in src:
         sq, cu = digits_generic(n * n, b), digits_generic(n ** 3, b)
         assert len(sq) + len(cu) == b
         S, C = set(sq), set(cu)
@@ -310,4 +331,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "run":
         run(int(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
     else:
-        validate(int(sys.argv[2]))
+        validate(int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 0)
