@@ -1,11 +1,12 @@
 # Open items
 
-Updated 2026-12-14 21:40 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 21:43 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
 ## 1. In progress here (claimed)
 
+- **Conjecture 12, the explicit bound in Lean.** A Lean formalisation of the contributed theorem (no nice two-run root for b − 1 ≥ 10^(10⁹)) against the pinned statement of conjecture 12 is being designed (a blueprint first, to appear as `F12B/`); it reuses the contributor's `Chain.lean` and `Lift.lean` and the digit bridge of `F12/conj12p/`.
 - **(a) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`); the bases
   below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000 in progress.
 - **(b) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
