@@ -1,0 +1,11 @@
+text=True: smallest M0 = 654387561; g(1-E) = 1.0000111 (g 1.001122, E 0.001110: small 1.0239e-04 large 1.0072e-03); at M0-1: 0.9999720
+text=False: smallest M0 = 654387561; g(1-E) = 1.0000111 (g 1.001122, E 0.001110: small 1.0239e-04 large 1.0072e-03); at M0-1: 0.9999720
+uniform at 654,387,561 (text): 1.0000110714372017  at 654,387,560: 0.9999719794911681
+exact-parameter value at M=649625000: Main(1-E)/sqrt M = 0.996366 a=3067672 N=126676873 E=0.001110
+exact-parameter value at M=654387561: Main(1-E)/sqrt M = 1.000011 a=3090162 N=127605573 E=0.001110
+exact-parameter value at M=654400031: Main(1-E)/sqrt M = 1.000021 a=3090221 N=127608005 E=0.001110
+exact-parameter value at M=700000000: Main(1-E)/sqrt M = 1.034276 a=3305554 N=136499998 E=0.001110
+exact-parameter value at M=1000000000: Main(1-E)/sqrt M = 1.236197 a=4722221 N=194999998 E=0.001110
+exact-parameter value at M=100000000000: Main(1-E)/sqrt M = 12.361973 a=472222221 N=19499999998 E=0.001110
+uniform bound nondecreasing on sampled M0 up to 1e10: True
+U-1 <= L - ceil(0.07 m) fails for M in [23, 2e6): [] 0

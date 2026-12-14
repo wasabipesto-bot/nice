@@ -172,7 +172,7 @@ theorem conj6_family : ∃ θ : ℝ, 1 - Real.exp (-1) < θ ∧ ∃ B : ℕ, ∀
 - **Trust:** contributed written proof, checked twice here; not in Lean as a whole; no human has read it.
   Contributed by Lumen.
 
-## C12.16 Conjecture 12 for b = 3M + 1, M prime ≥ 3,700,000: Theorems R, D and C, written and checked once, with computations (range A to 10,819,336 added 20:17 UTC); 333,334 ≤ M < 3,700,000 not yet computed (2026-12-14 17:05–20:17 UTC; ivory and eventeo; `PUSH24/XII13/`)
+## C12.16 Conjecture 12 for b = 3M + 1, M prime ≥ 3,700,000: Theorems R, D and C, written and checked twice (second check 22:19 UTC), with computations (range A to 10,819,336 added 20:17 UTC); 333,334 ≤ M < 3,700,000 not yet computed (2026-12-14 17:05–20:17 UTC; ivory and eventeo; `PUSH24/XII13/`)
 
 Hypothesis (H): every x ∈ 𝒦₃(3M) = (1; ±1) has J(x), K(x) ≤ L − ⌈7m/100⌉; Theorem E of C12.15 gives it for every
 prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHECK.md`.
@@ -206,7 +206,20 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
   line by line, Theorem D on a real word, the bridge internals beyond the sample, the ranges below 10,819,336.
 - **Addendum 2026-12-14 (range A, run 19:04–20:17 UTC; `PUSH24/XII13/rangeA/`): 3,700,000 ≤ M < 10,819,336 computed and verified.** The class-restricted prober of Theorem R(a) (the author's programs unmodified, parameters only; sha256 in `sha256.programs`) covered every prime 3,700,000 ≤ M < 10,819,336 (451,955 primes): 146,408,090 digits of the 158 classes with 3 ∤ x listed by Proposition A at 3,700,000, and 3,221,664 digits of the six classes with 3 | x on the 268,525 primes M < 7,875,024; every digit-end decided by an exhibited collision inside E = ⌈7m/100⌉, none undecided (`merged.summary`). Verification by separate code (`ver.c`, sharing no code with the prober): the same prime counts by its own sieve; its own digit lists on 3,020 primes, no mismatch; exact ends on 1,513 primes including both ends of the range, none reaching ⌈7m/100⌉ (largest 0.00097·m); 74,912 sampled witnesses re-checked, none wrong. Per the run's README, the proof of Theorem R in this range uses (H), Proposition A at 3,700,000, Theorem A3 at 7/100 only above 7,875,024, (S1) and Theorem D, and nothing else. **So under (H), and with Theorem E of C12.15 giving (H), the family b − 1 = 3·prime is closed for every prime M ≥ 3,700,000.** Not covered: 333,334 ≤ M < 3,700,000 (234,732 primes, all digits), inside the exact run to 16,000,000 in progress, which reaches M = 5,333,333. Not checked by a second reader: the run README's §1 reasoning (it restates Theorem R as checked in `CHECK.md`).
 - **State** (updated 20:17 UTC): for b − 1 = 3·prime the conjecture is closed for M ≥ 3,700,000 (Theorem C with the bridge from 10,819,336, range A below it; resting on Theorem E of `PUSH24/XII12` and Theorem 3 of `PUSH24/XII8`) and for M ≤ 333,333 (the exact run to 10⁶); not covered: 333,334 ≤ M < 3,700,000 (all digits; the exact run to 16,000,000 in progress will cover up to M = 5,333,333), so "every base with b − 1 = 3·prime" is not yet claimed; nothing here for 8·prime, other cofactors, or b − 1 without a large prime factor.
-- **Trust:** written proofs, each checked once; the computations are part of the result. Not in Lean. No human has
+- **Second independent check, 2026-12-14** (`CHECK-B.md`, referee B, 21:43–22:19 UTC; code and outputs `checkB/`):
+  no ERROR, no GAP that affects a statement; four cosmetic SLIPs. §6 (the sublattice lemmas) re-derived line by line;
+  the main term at h = m in Theorem B confirmed; its own implementations reproduce the class lists at 3,700,000,
+  7,875,024 and 44,184,955 and every threshold to the integer, including the Hann constants of Theorem B that the
+  first check had left open (its GAP 2, now closed); the sublattice count against exact digits on 196 digit-ends
+  (0 violations, counts equal in 196/196); exact ends of every listed digit on 10 primes (6,490 digits: no digit
+  outside 𝒮 with an end ≥ E, every 𝒦₃ end ≤ L − E) and of every digit on three primes (M = 500,009, 1,000,003,
+  1,100,009; nothing outside the lists reaches m/25). It says plainly that §10 of the proof was in its context before
+  it wrote its own assembly of Theorem C (which matches §10 with no missing case). Not checked by it: (H) / Theorem E
+  (checked twice in C12.15), the cited inputs beyond their statements, Computation X and X₂, the bridge run and the
+  prober, the recomputation of the A3 thresholds M_A, Lemma E for c = 3 by hand. Range A is not covered by either check
+  (it was verified by separate code; addendum above). **Label: written proofs, checked twice; the computations are
+  part of the result.**
+- **Trust:** written proofs, each checked twice (the second check added 22:19 UTC); the computations are part of the result. Not in Lean. No human has
   read it. Not published: nothing excluded except `__pycache__` and binaries.
 
 ## C6A.1 Conjecture 6, constructive form, proved for every b = 2ᵏ of the family with k ≥ 27: the block-reset root; written proof, checked twice (2026-12-14 15:40–18:47 UTC; ivory and eventeo; `C6A/`, `ADVISOR/2026-12-14-c6c2.md`)
@@ -242,7 +255,7 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
   k = 13, 17, 19; k = 3 and 5: Lean witnesses `diverse_8` and `diverse_32` in the conjectures repository (`conjectures/lean/NicenessConjectures/Checks.lean`, proved by `native_decide`); k = 6 and 7: witnesses by computation recorded in `C6C/winners.out` (family E): n = 13·(64¹³ − 1)/63 + 19 with D = 49 ≥ 48 and n = 7·(128²⁶ − 1)/127 − 100 with D = 97 ≥ 96, both in I_b (re-counted exactly here). **Not settled: k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}**; best known values (measured; D/b exact unless marked): k = 9: 0.719 (`VIC2`); 10: 0.706 (`C6C`, `VIC2`); 11: 0.699 (`C6C`); 14: 0.683 (`C6C`); 15: 0.677 (C6C.2); 18: 0.673 (`C6C`); 21: 0.670 (`C6A` §8); 22: 0.665 (`C6A` §8); 23: 0.673 (`C6A` §8, a proved lower bound, D not computed); 25: 0.739 (consultation `c6c2`, a union count with optimised phases, not an exact D); 26: 0.7367 (canonical member, exact D), and 0.750 rounded in the consultation `c6c2` (a union count with optimised phases, not an exact D). The conjecture's page states the parent form "for every sufficiently large admissible b"; in that reading the constructive form is established; in the literal reading "for every b ∈ ℬ" it is incomplete at the eleven exponents k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}.
 - **Trust:** written proof, checked twice. Not in Lean. No human has read it.
 
-## C12.15 Conjecture 12, b − 1 = 3·prime: Theorem E, the end bound for the slow class 𝒦₃, written with a computation and checked once; it closes no base (2026-12-14 16:10–18:00 UTC; ivory and eventeo; `PUSH24/XII12/`, `ADVISOR/2026-12-14-c12sharp.md`)
+## C12.15 Conjecture 12, b − 1 = 3·prime: Theorem E, the end bound for the slow class 𝒦₃, written with a computation and checked twice (second check 22:13 UTC); it closes no base (2026-12-14 16:10–18:00 UTC; ivory and eventeo; `PUSH24/XII12/`, `ADVISOR/2026-12-14-c12sharp.md`)
 
 - **Theorem E** (wording of `CHECK.md`): for every prime M ≥ 631, m = 3M, and every x ∈ 𝒦₃(m) = {3x′ : 0 < x′ < M,
   3x′³ ≡ ±1 (mod M)} (gcd(x², m) = 3, x³ ≡ ±9 (mod 9M)), J(x), K(x) ≤ ⌈13m/100⌉ − 1. False at M = 619 (x′ = 477:
@@ -271,7 +284,18 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
   §7/§9, a docstring, a harmless +1 in Lemma 6, the wording on the 43 (noted at the top of `PROOF.md`; checked text
   `PROOF-v1.md`). Not checked: the C12 reduction, XII-8 Theorem 3 (its tables in double precision), the consultation's
   certificate route, §10.
-- **What it is not:** It closes no base 3M + 1: digits outside 𝒦₃, mixed pairs included, are untouched (in progress here); for b − 1 = 8·prime nothing is proved. Trust: written proof, checked once; the computation is part of the result. Not in
+- **Second independent check, 2026-12-14** (`CHECK-B.md`, referee B, 21:43–22:13 UTC, written before opening `CHECK.md`; code
+  and outputs `checkB/`): no ERROR, no GAP. The whole analytic part re-derived by hand (digits, windows, criterion,
+  placement, hexagon, Fourier count, discrepancy, threshold); the threshold 654,387,561 recomputed exactly by its own
+  code (margin ratio g(1 − E₀) = 1.0000111 at the threshold: thin, but rigorous and uniform for every larger M). Its own
+  tests: 79,900 comparisons of the closed forms with literal digits, 0 failures; the torus criterion in both directions
+  on 14,631 pairs, 0 disagreements; the placement lemma on 38,592 points, 0 failures; exact ends from the definitions
+  for 30 class digits above the threshold, all 60 below U (largest 0.1094·m); its own exact ends on every class digit
+  with M < 5,077, identical to the author's for M ≥ 23; 2,000 sampled witnesses, all verified. Four SLIPs (an
+  incomplete kill-test record in §7, a safe-side "+1" in Lemma 6, two wordings). Not checked by it: XII-8 Theorem 3,
+  the C12 reduction, the witness generator (`wit.c`, `ends.c`, `validate.c`); the full witness set only sampled (the
+  first check re-verified every witness). **Label: written proof with a computation, checked twice.**
+- **What it is not:** It closes no base 3M + 1 by itself: digits outside 𝒦₃ are treated in C12.16; for b − 1 = 8·prime nothing is proved. Trust: written proof, checked twice; the computation is part of the result. Not in
   Lean. No human has read it.
 
 ## C12.14 Conjecture 12, bases without a large prime factor: the per-base cover check, measured; fails as a route, usable as a pre-filter (2026-12-14 13:36–14:50 UTC and two consultations; eventeo; `PUSH24/XII11/`, `ADVISOR/2026-12-14-c12smooth.md`, `ADVISOR/2026-12-14-c12smooth2.md`)

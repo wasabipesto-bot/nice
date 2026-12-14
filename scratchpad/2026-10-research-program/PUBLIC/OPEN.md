@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 21:43 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 22:21 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -73,8 +73,9 @@ Updated 2026-12-14 21:43 UTC. To work on an item of section 2 or 3, first open a
 
 A contributor who did not write the work adds most here.
 
-- **(a) Third readings of the written proofs.** Checked twice: `C6M/`, `PUSH24/XII8/`, `PUSH24/XII9/`,
-  `PUSH24/XII10/`. Checked once: `PUSH24/XII2/` (Theorems M, M2, M3, MixGF), `PUSH24/XII5/`, `PUSH24/XII7/`,
+- **(a) Third readings of the written proofs.** Checked twice: `C6A/`, `C6M/`, `PUSH24/XII8/`, `PUSH24/XII9/`,
+  `PUSH24/XII10/`, `PUSH24/XII12/`, `PUSH24/XII13/`. Contributed, checked twice here: `contrib/lumen/c12-effective/`
+  (its §3–§4 read three times), `contrib/lumen/c12-continuity/`. Checked once: `PUSH24/XII2/` (Theorems M, M2, M3, MixGF), `PUSH24/XII5/`, `PUSH24/XII7/`,
   `PUSH24/CLT/`. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
 - **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** One program
   (`PUSH24/XII6/bridge.c`) covers everything beyond that.
