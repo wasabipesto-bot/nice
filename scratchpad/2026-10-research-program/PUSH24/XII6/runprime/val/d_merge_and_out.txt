@@ -1,0 +1,38 @@
+bases 3 (first 100665, last 998637), sum of b 1427487, blocks 1 (bases per block 3 .. 3)
+as of 2026-12-14 09:48 UTC
+blocks done 1 of 1; bases done 3 of 3; claimed (incl. done and failed) 1; failed blocks 0
+bases finished inside running blocks 0; cost fraction done 1.0000 (sum of b)
+all done
+LIST ERROR: a base with m not prime
+list run: 3 bases, every m = b - 1 prime (trial division)
+blocks complete 1 of 1; bases verified 3 of 3
+pass-2 bases 3; E lines (digits with an end >= L/2) 8; end-passing pairs 3; words with u+v = L enumerated 18983; words through the congruence 3; error lines 0
+end-passing pairs by class (a: (g, tau), c: (g, tau)): 
+         1  a (4, 8)  c (4, -8)
+         1  a (4, -8)  c (4, -8)
+         1  a (4, -8)  c (4, -16)
+words through the congruence by class: 
+         2  a (4, -8)  c (4, -8)
+         1  a (4, 8)  c (4, -8)
+NICE two-run words found: 0
+FAILED
+E 100665 21770 K 10254
+E 100665 100662 J 12581
+E 100665 100662 K 12590
+P 100665 21770 100662 10254 12581
+W 100665 21770 100662 9557 10576 not
+S 100665 L=20133 C1=10067 surv1=4,5 cut2=7543,7552 surv2=5,6 maxJ=12581 maxK=12590 pairs=1 words=2703 cong=1 nice=0 bad=0 chk=65c4413c59bb0285
+DONE 100665 100666
+E 328185 232054 K 35632
+E 328185 328182 J 41021
+E 328185 328182 K 41030
+P 328185 232054 328182 35632 41021
+W 328185 232054 328182 32114 33523 not
+W 328185 232054 328182 33288 32349 not
+S 328185 L=65637 C1=32819 surv1=4,5 cut2=24607,24616 surv2=8,7 maxJ=41021 maxK=41030 pairs=1 words=11017 cong=2 nice=0 bad=0 chk=e310a3e116698c62
+DONE 328185 328186
+E 998637 998634 J 124827
+E 998637 998634 K 124836
+P 998637 998634 469896 124836 80154
+S 998637 L=199728 C1=99864 surv1=2,2 cut2=74892,74901 surv2=3,2 maxJ=124827 maxK=124836 pairs=1 words=5263 cong=0 nice=0 bad=0 chk=d25d705605b656e0
+DONE 998637 998638

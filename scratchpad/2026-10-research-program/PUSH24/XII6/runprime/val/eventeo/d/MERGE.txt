@@ -1,0 +1,13 @@
+LIST ERROR: a base with m not prime
+list run: 3 bases, every m = b - 1 prime (trial division)
+blocks complete 1 of 1; bases verified 3 of 3
+pass-2 bases 3; E lines (digits with an end >= L/2) 8; end-passing pairs 3; words with u+v = L enumerated 18983; words through the congruence 3; error lines 0
+end-passing pairs by class (a: (g, tau), c: (g, tau)): 
+         1  a (4, 8)  c (4, -8)
+         1  a (4, -8)  c (4, -8)
+         1  a (4, -8)  c (4, -16)
+words through the congruence by class: 
+         2  a (4, -8)  c (4, -8)
+         1  a (4, 8)  c (4, -8)
+NICE two-run words found: 0
+FAILED

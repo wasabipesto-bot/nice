@@ -5,6 +5,40 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.12 Conjecture 12, bases b = 9M + 1 (M prime): a reduction (Proposition A, Theorem W, Theorem 4), written and checked once, and Corollary 5 computed for 10⁶ ≤ M ≤ 1,777,777; the goal (every prime M ≥ M₀) was not reached (2026-12-14 07:23–10:08 UTC; ivory and eventeo; `PUSH24/XII9/`)
+
+- **Goal set:** a complete theorem for every base 9M + 1 with M prime ≥ M₀. **Not reached.**
+- **Proposition A** (classification at α = 0.0885 for m = 9M, M ≥ 10⁶): a digit x with M ∤ x and an end ≥ E =
+  ⌈0.0885·m⌉ lies in one of 17 classes (q⁰; ±t) (3 | x) or 78 classes (q⁰; ±τ) (3 ∤ x); the lists (`tables.py` →
+  `tables.out`, Computation T) are part of the statement.
+- **Theorem W** (walls with step G·q, G ≥ 3 odd, q odd, M ≥ 100·G·q·|τ|): runs of pairwise distinct cube digits have
+  fewer than M/2 + 1 + G·q·(6 + √(2M/(G·q·|τ|))) elements, i.e. m/18 + O(√m) for G = 9; sharp: digit m − 3 at
+  b = 1,000,072 has J = 55,558.
+- **Theorem 4** (reduction): for M ≥ 10⁶ a nice two-run number in base 9M + 1 contains a digit of the residual set
+  ℛ(m) — five classes with 3 | x, (2; ±3), (4; ±1), (4; ±3), (6; ±3), (8; ±1), and 27 with 3 ∤ x — whose own end
+  (on its side) is ≥ ⌈0.0885·m⌉. Rests on Proposition A, XII8 Theorem 3 for class pairs, XII5/XII7 lemmas.
+- **Corollary 5** (computed: Computation R, probe sieve of XII6 `bridge.c`, `rd/`): the 55,010 bases with
+  10⁶ ≤ M ≤ 1,777,777 (9,000,028 ≤ b ≤ 15,999,940): 10,007,724 residual digits, every end below ⌈0.0885·m⌉, so no
+  nice two-run number there (given the cited inputs).
+- **Kill test** (measured; rule fixed in `SKETCH.md`): 9,357 bases 9M + 1 with all digits (every base with
+  10⁵ < b ≤ 10⁶ and 158 bases up to 1.58·10⁷): largest end of a digit outside 𝒦₉ 0.0645·m (class (2; ±3)).
+- **Check** (`CHECK.md`, an independent Opus agent, 08:39–10:08 UTC, code `check2/`): **no ERROR**, no GAP that
+  affects a statement. Computation T reproduced by independent code (17 + 78 classes at 10⁶; 14 + 22 at 10⁸).
+  Computation R: author's run complete (55,010 S lines = exactly the primes 1,000,003…1,777,771; cut, und = 0,
+  long = 0 in each); 500 bases re-done by own code: residual sets equal (count and checksum, 500/500, 91,554 digits),
+  exact ends all below E (largest 0.06196·m). Lemmas 2–6 stress-tested (629, 1,411, 199,955 cases, 0 violations).
+  Counterexample search: 300 bases, 1,826,094 near-class and 6,000,000 random digits, none outside the lists with an
+  end ≥ E; Theorem W on 16 configurations (7,772 digits), largest ratio to the bound 0.99783, no violation. **Two
+  SLIPs**, both corrected in `PROOF.md` (checked version `PROOF-v1.md`): the remark after Theorem W read literally
+  includes (5; ±1), (7; ±1) (which cannot occur for m = 9M); "nearest fraction" in the words for a class. Not
+  checked: the cited inputs; the probe sieve beyond the 500 bases; Proposition A on all digits of any base; §§8–10.
+- **Exact consequence:** conjecture 12 holds, given the cited inputs, for the 55,010 bases b = 9M + 1 with M prime and 10⁶ ≤ M ≤ 1,777,777 (9,000,028 ≤ b ≤ 15,999,940), and, by the computation to 10⁶, for the bases 9M + 1 ≤ 10⁶ (M ≤ 111,111); the 67,954 bases with 111,119 ≤ M ≤ 999,983 are not run. Theorem 4 alone closes no base, nothing is closed for M > 1,777,777, and the residual classes are open.
+- **What the residual classes need** (author's estimates, `PROOF.md` §8, not proofs): 3 | x: exact counting
+  (XII7 Lemma R), thresholds M ≳ 10⁵–4·10⁵; 3 ∤ x: |V(jM)| ≤ 0.3 for 9 ∤ j ("Lemma V", not written), closable by the
+  certificate for M ≳ 10⁸; between, the probe sieve (a 128-bit version would reach M ≤ 4.7·10⁸). For 3M, 8M and
+  smooth m (§9): a judgement, not a proof, that nothing closes without a sharp end law.
+- **Verdict.** Written proof, checked once; Corollary 5 computed. Conjecture 12 is not settled.
+
 ## C12.11 Conjecture 12 for b − 1 prime and b ≥ 2²⁴ proved in Lean 4 and audited (`F12.conj12_prime`); Theorem P's exact computation extended to 2²⁴ − 2 (2026-12-14 06:56–09:40 UTC; ivory and eventeo; `F12/`, `PUSH24/XII7/`)
 
 **Part 1: Lean.**

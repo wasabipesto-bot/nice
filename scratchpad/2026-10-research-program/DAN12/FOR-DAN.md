@@ -1039,14 +1039,42 @@ collision in each). Of its two gaps, an unproved and unused monotonicity claim i
 (the checked version is kept as `PROOF-v1.md`), and the external inputs are marked as such; not re-proved: Lemmas 3–5
 and 7 of `PUSH24/XII5`, the run to 10⁶ and Theorem M2. No human has read it.
 
-**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII8/`): (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked once, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
+**The bases b = 9M + 1, M prime: a reduction (written proof, checked once, 2026-12-14; Corollary 5 computed; not in
+Lean).** The goal set for this line, a complete theorem for every prime M ≥ M₀, was not reached. From
+`PUSH24/XII9/PROOF.md`, in the wording of its check (`PUSH24/XII9/CHECK.md`), with m = 9M and E = ⌈0.0885·m⌉:
+**Proposition A**: for M ≥ 10⁶ prime, a digit x with M ∤ x and J(x) ≥ E or K(x) ≥ E lies in one of 17 classes (q⁰; ±t)
+(3 | x: q⁰·x′³ ≡ t mod 3M, x = 3x′) or 78 classes (q⁰; ±τ) (3 ∤ x: q⁰·x³ ≡ τ mod m), the lists being the output of a
+computation that is part of the statement; **Theorem W** (walls with step G·q, m = G·M, G ≥ 3 odd, q odd, M ≥
+100·G·q·|τ|): every run of pairwise distinct cube digits has at most M/2 + 1 + G·q·(6 + √(2M/(G·q·|τ|))) elements,
+which is m/18 + O(√m) for G = 9 and sharp (the digit m − 3 at b = 1,000,072 has J = 55,558); **Theorem 4**: for M ≥
+10⁶ a nice two-run number in base 9M + 1 must use a digit of the residual set ℛ(m) (five classes with 3 | x, 27 with 3
+∤ x, about 182 digits per base) whose own end is at least E; **Corollary 5**: for every prime 1,000,000 ≤ M ≤
+1,777,777 (55,010 bases; 10,007,724 residual digits, each shown by an exhibited collision to have both ends below E)
+base 9M + 1 has no nice two-run number. Measured only: in a kill test over 9,357 bases with all digits, no digit
+outside the class 𝒦₉ had an end above 0.0645·m. An independent checker found no error and no gap that affects a
+statement: it reproduced the class lists by independent code (17 + 78 at 10⁶), matched the residual digit sets in 500
+of the 55,010 bases (count and checksum) and found every one of their 91,554 digits to have both ends below E by exact
+definitional ends (largest 0.06196·m), confirmed the author's run complete, and found no counterexample to Proposition
+A or Theorem W in its samples; its two slips (a remark after Theorem W read too broadly, and the words "nearest
+fraction") were corrected in the text (checked version `PROOF-v1.md`). The exact consequence: conjecture 12 holds,
+given the cited inputs, for the 55,010 bases b = 9M + 1 with M prime and 10⁶ ≤ M ≤ 1,777,777 (9,000,028 ≤ b ≤
+15,999,940), and, by the computation to 10⁶, for the bases 9M + 1 ≤ 10⁶ (M ≤ 111,111); the 67,954 bases with 111,119 ≤
+M ≤ 999,983 are not run. Theorem 4 alone closes no base, nothing is closed for M > 1,777,777, and the
+residual classes are open. What each residual class needs (the author's estimates, `PROOF.md` §8, not proofs): exact
+counting (Lemma R of `PUSH24/XII7`) for the five classes with 3 | x, from about M ≳ 10⁵–4·10⁵; for the 27 with 3 ∤ x a
+bound |V(jM)| ≤ 0.3 on the square sub-progressions, which would make them closable by the certificate for about M ≳
+10⁸; and a computation in between. For m = 3M, m = 8M and smooth m the author judges (§9, a judgement, not a proof)
+that nothing closes without a sharp end law. No human has read it.
+
+**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII9/`): (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked once, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
 most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for m/g prime, exhaustively to b = 30,001,
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
 so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
 both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; still open there:
 words with a digit outside the classes (including mixed pairs), unbalanced splits for 3M and 8M, and every other
-cofactor; (3) composite m without a large prime factor: nothing. A
+cofactor; for 9M a reduction leaves 32 residual classes (Theorem 4), settled by computation only for
+prime 10⁶ ≤ M ≤ 1,777,777 (with M ≤ 111,111 from the run to 10⁶; 111,119 ≤ M ≤ 999,983 not run); (3) composite m without a large prime factor: nothing. A
 complete proof for every base is not in sight with the present lemmas; for the bases with b − 1 prime it is within
 reach, by the computation in (1).
 
@@ -1273,5 +1301,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.11, C5.3, C5.4, C6.1, C6C.0, C6C.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.12, C5.3, C5.4, C6.1, C6C.0, C6C.1, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

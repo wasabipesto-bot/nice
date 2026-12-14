@@ -6,7 +6,10 @@ What is proved is a reduction to an explicit, short list of residual digit class
 10⁶ ≤ M ≤ 1,777,777 (Corollary 5). The statement (S) of the brief ("every digit outside 𝒦₉ has both ends below
 0.0885·m") is supported by every measurement (largest non-class end 0.0645·m), and is proved here, for M ≥ 10⁶, for
 every digit x with M ∤ x outside the residual classes (the eight digits jM enter only through their runs, §5).
-Nothing is in Lean. No independent check yet.
+Nothing is in Lean. Independently checked 2026-12-14 (`CHECK.md`: no error; the class tables recomputed by separate
+code, exact ends on 500 bases of Corollary 5, a counterexample search on 300 further bases). This file differs from the
+checked version `PROOF-v1.md` in this sentence and in two wordings the check marked as slips (§0, the class definition
+and the remark after Theorem W; revision of 2026-12-14 10:09 UTC).
 
 **The two places I would attack first.**
 1. **§3, the two class tables** (Lemmas 5, 6 and Computation T): that the resonant part of the certificate is
@@ -36,7 +39,8 @@ f(z) = sinc²(2z)/(1 − 4z²), F = f̂ (F(t) = (2 − |t| + sin(π|t|)/π)/4 on
 
 **Classes.** (Lemmas 5, 6.)
 - For 3 | x: the class (q⁰; t), 1 ≤ q⁰ ≤ 17, t ≠ 0, is the set of x = 3x′ with q⁰·y = 3M·a + t, y = x′³ mod 3M,
-  gcd(a, q⁰) = 1. In words: q⁰·x′³ ≡ t (mod 3M), and the fraction a/q⁰ nearest to x′³/(3M) is in lowest terms.
+  gcd(a, q⁰) = 1. In words: q⁰·x′³ ≡ t (mod 3M), and the fraction a/q⁰ so defined is in lowest terms (the
+  formal definition is the equation q⁰·y = 3M·a + t with gcd(a, q⁰) = 1; "nearest fraction" in the first version was loose).
   **𝒦₉(m) = (2; ±1)** (the class of XII-8: gcd(x², m) = 9, 2x³ ≡ ±27 mod 9m).
 - For 3 ∤ x: the class (q⁰; τ), q⁰ ∈ {1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17}, τ ≠ 0, is the set of x with
   q⁰·(x³ mod m) = a·m + τ, gcd(a, q⁰) = 1. In words: q⁰·x³ ≡ τ (mod m) in lowest terms.
@@ -64,8 +68,10 @@ on which the cube digits D(k) are pairwise distinct has at most M/2 + 1 + G·q·
 
   J(x) ≤ M/2 + 1 + 6Gq + √(2GqM/|τ|),  K(x) ≤ M/2 + 7 + 6Gq + √(2GqM/|τ|).
 
-For G = 9 this is m/18 + O(√m): every digit with an odd-denominator slow cube has both ends below 0.0565·m (M ≥ 10⁶,
-q ≤ 7, |τ| ≥ 1, M ≥ 900·q·|τ|). The constant M/2 is sharp: the digit m − 3 (q = 1, τ = −27) has J = m/18 − 1.5 at
+For G = 9 this is m/18 + O(√m): every digit in an odd-denominator class of the lists has both ends below 0.0565·m (M ≥ 10⁶,
+M ≥ 900·q·|τ|; the largest value over the pairs (q, τ) that occur is 0.05648·m. The first version said "q ≤ 7, |τ| ≥ 1",
+which is false for the pairs (5; ±1) and (7; ±1) (0.05664·m and 0.05685·m); these cannot occur modulo 9 and are in no
+list: `CHECK.md`, slip 1). The constant M/2 is sharp: the digit m − 3 (q = 1, τ = −27) has J = m/18 − 1.5 at
 b = 1,000,072 (measured: J = 55,558).
 
 **Theorem 4 (reduction).** Let M ≥ 10⁶ be prime, b = 9M + 1, m = 9M, and let n = [a]^u [c]^v be a nice two-run
