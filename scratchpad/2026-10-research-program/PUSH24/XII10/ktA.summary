@@ -1,0 +1,20 @@
+KT-A summary: bases 220, digit-ends 6288
+rule K1 (an exact end >= E at M >= 500000): 0   (below 500000: 0)
+rule K2 (a digit form fails, or a solution in a matched rectangle is not a real collision, or the matched condition fails at a sampled point): 0
+rule K3 (|C - main| > (sqrt(M) + 4) T1 T2 T3): 0;  largest |C - main|/bound: 0.1290
+rectangles not found: 0
+solutions examined (each compared with the two real digits): 307748311, of which with z in {0, M-1} (exempt): 600
+
+per class: digit-ends; largest exact end/m (M >= 500000; all M); smallest val (rule max); smallest S2/(T2^2 T3^2/M);
+  rule K4: smallest main/bound of the proof-type rectangle (rule unif) among M >= M_A, and among all M with the M where it first stays > 1
+  (2; +-3): n 948 | end/m: 0.06105 (M=1709593, x=1309293, high) for M >= 5e5; 0.06212 (M=100003) all | min val 0.0763 | S2 ratio in [1.0000, 1.0000] |
+       K4: M_A = 1552263; digit-ends at M >= M_A: 96, smallest main/bound there: 1.2713; largest M with main/bound <= 1: 1085989; smallest ratio overall 0.2109 (M=44017); rule max: 0.2138 (M=44017)
+  (4; +-1): n 912 | end/m: 0.03785 (M=1751719, x=11276574, low) for M >= 5e5; 0.03897 (M=52009) all | min val 0.0076 | S2 ratio in [0.9999, 1.0000] |
+       K4: M_A = 16161395; digit-ends at M >= M_A: 0, smallest main/bound there: none in the list; largest M with main/bound <= 1: 1768583; smallest ratio overall 0.0509 (M=32003); rule max: 0.0511 (M=32003)
+  (4; +-3): n 828 | end/m: 0.01299 (M=1431491, x=7735851, low) for M >= 5e5; 0.01494 (M=344417) all | min val 0.1489 | S2 ratio in [1.0000, 1.0000] |
+       K4: M_A = 388061; digit-ends at M >= M_A: 644, smallest main/bound there: 1.1459; largest M with main/bound <= 1: 276977; smallest ratio overall 0.2949 (M=28001); rule max: 0.2955 (M=28001)
+  (6; +-3): n 1824 | end/m: 0.00112 (M=529807, x=1588803, low) for M >= 5e5; 0.00578 (M=20011) all | min val 0.1796 | S2 ratio in [1.0000, 1.0000] |
+       K4: M_A = 271314; digit-ends at M >= M_A: 1472, smallest main/bound there: 1.0541; largest M with main/bound <= 1: 243263; smallest ratio overall 0.2957 (M=20011); rule max: 0.2961 (M=20011)
+  (8; +-1): n 1776 | end/m: 0.00094 (M=546643, x=2459895, high) for M >= 5e5; 0.00357 (M=44017) all | min val 0.0863 | S2 ratio in [0.9774, 1.0250] |
+       K4: M_A = 311261; digit-ends at M >= M_A: 1400, smallest main/bound there: 1.6440; largest M with main/bound <= 1: 100003; smallest ratio overall 0.5084 (M=24001); rule max: 0.5097 (M=24001)
+KTA-SUMMARY-END

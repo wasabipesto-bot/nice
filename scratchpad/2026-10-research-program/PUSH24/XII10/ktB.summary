@@ -1,0 +1,76 @@
+KT-B summary: digits 36738 (with all three H lines), digits with a small nu_M(r) relative to the profile of Theorem B: 2070
+profile of Theorem B (r = 1..12): [1043, 810, 735, 544, 311, 147, 129, 88, 79, 61, 55, 46]
+rule K5 (an end >= E at M >= 500000): 0
+rule K6 (a measured quantity above its bound): 0 violations; largest measured/bound over all |P(jM)|: 0.9198
+rule K7 (digits of the 16 classes of Theorem B without a small nu_M(r), at M >= 1,777,778: right side of (W) with the measured |P|, |Q|, norms >= 1/2): 0 of 0 digit-ends; largest value 0.0000 (largest resonant part 0.000000)
+per class (q0; |tau|): digits, exceptional, largest |P(jM)| or |Q(jM)| (9 !| j), largest measured/bound, largest end/m (at M, x),
+   largest certificate value res+nonres with measured |P||Q| and measured norms for M < 5e5, 5e5 <= M < 1e6, M >= 1e6; largest median-split |V(jM)|
+  (2; 7): n 1296 exc 30 maxP 0.04615 ratio 0.3090 end/m 0.003698 (M=20011 x=74408) | 3.5869 (res 0.0000, M=20011) | 0.7138 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00011
+  (2; 11): n 1224 exc 30 maxP 0.02054 ratio 0.3191 end/m 0.003481 (M=20011 x=90904) | 3.5995 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00002
+  (2; 25): n 1458 exc 36 maxP 0.01906 ratio 0.3327 end/m 0.004717 (M=24001 x=107803) | 3.5881 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00031
+  (2; 29): n 1440 exc 36 maxP 0.21301 ratio 0.3830 end/m 0.004454 (M=24001 x=165286) | 3.2865 (res 0.0123, M=24001) | 0.7137 (res 0.0000, M=504521) | 0.5065 (res 0.0000, M=1001713) | med 0.00001
+  (2; 43): n 1242 exc 30 maxP 0.08830 ratio 0.3142 end/m 0.004398 (M=20011 x=62372) | 3.5867 (res 0.0000, M=20011) | 0.7143 (res 0.0000, M=504521) | 0.5044 (res 0.0000, M=1010131) | med 0.00704
+  (2; 47): n 1404 exc 30 maxP 0.01803 ratio 0.1950 end/m 0.003909 (M=20011 x=116591) | 3.5948 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5065 (res 0.0000, M=1001713) | med 0.00008
+  (2; 61): n 1170 exc 0 maxP 0.00468 ratio 0.1924 end/m 0.004421 (M=24001 x=184825) | 3.2755 (res 0.0000, M=24001) | 0.7137 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00000
+  (2; 65): n 1170 exc 18 maxP 0.01430 ratio 0.3160 end/m 0.003757 (M=40009 x=72214) | 3.0312 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5065 (res 0.0000, M=1001713) | med 0.00020
+  (2; 79): n 1296 exc 48 maxP 0.71989 ratio 0.5452 end/m 0.004333 (M=24001 x=184489) | 3.5885 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5044 (res 0.0000, M=1010131) | med 0.00066
+  (2; 83): n 1296 exc 24 maxP 0.01004 ratio 0.3499 end/m 0.003631 (M=28001 x=89281) | 3.0310 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00002
+  (2; 97): n 1386 exc 36 maxP 0.40578 ratio 0.9101 end/m 0.003759 (M=24001 x=11653) | 3.2793 (res 0.0000, M=24001) | 0.7137 (res 0.0000, M=504521) | 0.5044 (res 0.0000, M=1010131) | med 0.00080
+  (4; 5): n 1458 exc 36 maxP 0.01816 ratio 0.2083 end/m 0.004103 (M=20011 x=99512) | 3.5884 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00032
+  (4; 13): n 1332 exc 18 maxP 0.01165 ratio 0.2249 end/m 0.003452 (M=28001 x=91387) | 3.0320 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5024 (res 0.0000, M=1018559) | med 0.00002
+  (4; 23): n 1368 exc 48 maxP 0.17423 ratio 0.4704 end/m 0.003823 (M=32003 x=60761) | 3.0378 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5025 (res 0.0000, M=1018559) | med 0.00003
+  (4; 31): n 1242 exc 42 maxP 0.01449 ratio 0.3200 end/m 0.004614 (M=32003 x=72137) | 3.0346 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00010
+  (4; 41): n 1224 exc 18 maxP 0.01798 ratio 0.2913 end/m 0.003704 (M=24001 x=85582) | 3.6969 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5044 (res 0.0000, M=1010131) | med 0.00106
+  (4; 49): n 1296 exc 36 maxP 0.08845 ratio 0.2488 end/m 0.003648 (M=20011 x=176855) | 3.5866 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00176
+  (4; 59): n 1314 exc 6 maxP 0.00671 ratio 0.1870 end/m 0.003063 (M=28001 x=173273) | 3.0319 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5044 (res 0.0000, M=1010131) | med 0.00001
+  (4; 67): n 1206 exc 6 maxP 0.00449 ratio 0.1307 end/m 0.004768 (M=24001 x=174622) | 3.5951 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5023 (res 0.0000, M=1018559) | med 0.00001
+  (4; 77): n 1296 exc 48 maxP 0.22121 ratio 0.3127 end/m 0.003359 (M=56003 x=206066) | 3.5869 (res 0.0000, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5065 (res 0.0000, M=1001713) | med 0.00015
+  (4; 85): n 1404 exc 18 maxP 0.19234 ratio 0.2882 end/m 0.003097 (M=32003 x=234902) | 3.0318 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5044 (res 0.0000, M=1010131) | med 0.00001
+  (8; 1): n 2664 exc 1320 maxP 0.37772 ratio 0.9198 end/m 0.003631 (M=20011 x=14741) | 4.7293 (res 0.0001, M=20011) | 0.9412 (res 0.0000, M=504521) | 0.6679 (res 0.0000, M=1001713) | med 0.05040
+  (8; 17): n 1260 exc 36 maxP 0.03097 ratio 0.4008 end/m 0.003156 (M=48017 x=1499) | 3.0311 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5065 (res 0.0000, M=1001713) | med 0.00004
+  (8; 19): n 1458 exc 48 maxP 0.03928 ratio 0.4891 end/m 0.004166 (M=24001 x=152410) | 3.5887 (res 0.0001, M=20011) | 0.7137 (res 0.0000, M=504521) | 0.5066 (res 0.0000, M=1001713) | med 0.00074
+  (8; 35): n 1350 exc 24 maxP 0.01658 ratio 0.2430 end/m 0.004636 (M=20011 x=121898) | 3.5904 (res 0.0001, M=20011) | 0.7138 (res 0.0000, M=504521) | 0.5065 (res 0.0000, M=1001713) | med 0.00012
+  (8; 37): n 1260 exc 24 maxP 0.02729 ratio 0.1890 end/m 0.003126 (M=52009 x=310286) | 3.0313 (res 0.0002, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5065 (res 0.0000, M=1001713) | med 0.00001
+  (8; 53): n 1224 exc 24 maxP 0.02225 ratio 0.1479 end/m 0.003095 (M=28001 x=33074) | 3.0331 (res 0.0000, M=28001) | 0.7137 (res 0.0000, M=504521) | 0.5044 (res 0.0000, M=1010131) | med 0.00024
+exceptional digits (a small nu_M(r)): certificate with measured values (first 40):
+   X M=20011 x=317 (8;19) low res 0.0001 nonres 3.5860 total 3.5861
+   X M=20011 x=317 (8;19) high res 0.0001 nonres 3.5860 total 3.5861
+   X M=20011 x=3307 (4;-77) low res 0.0000 nonres 3.5862 total 3.5862
+   X M=20011 x=3307 (4;-77) high res 0.0000 nonres 3.5867 total 3.5867
+   X M=20011 x=3349 (2;-79) low res 0.0000 nonres 3.5856 total 3.5856
+   X M=20011 x=3349 (2;-79) high res 0.0000 nonres 3.5860 total 3.5860
+   X M=20011 x=7039 (4;49) low res 0.0000 nonres 3.5863 total 3.5863
+   X M=20011 x=7039 (4;49) high res 0.0000 nonres 3.5863 total 3.5863
+   X M=20011 x=9380 (2;-11) low res 0.0000 nonres 3.5862 total 3.5862
+   X M=20011 x=9380 (2;-11) high res 0.0000 nonres 3.5856 total 3.5857
+   X M=20011 x=10952 (2;25) low res 0.0000 nonres 3.5262 total 3.5262
+   X M=20011 x=10952 (2;25) high res 0.0000 nonres 3.5247 total 3.5247
+   X M=20011 x=14855 (2;7) low res 0.0000 nonres 3.5862 total 3.5862
+   X M=20011 x=14855 (2;7) high res 0.0000 nonres 3.5857 total 3.5858
+   X M=20011 x=15718 (2;-79) low res 0.0000 nonres 3.5857 total 3.5857
+   X M=20011 x=15718 (2;-79) high res 0.0000 nonres 3.5857 total 3.5857
+   X M=20011 x=17180 (2;43) low res 0.0000 nonres 3.5858 total 3.5858
+   X M=20011 x=17180 (2;43) high res 0.0000 nonres 3.5858 total 3.5858
+   X M=20011 x=19354 (8;-19) low res 0.0001 nonres 3.5868 total 3.5868
+   X M=20011 x=19354 (8;-19) high res 0.0001 nonres 3.5860 total 3.5861
+   X M=20011 x=20480 (4;5) low res 0.0000 nonres 3.5867 total 3.5868
+   X M=20011 x=20480 (4;5) high res 0.0000 nonres 3.5858 total 3.5858
+   X M=20011 x=25357 (4;-41) low res 0.0000 nonres 3.5843 total 3.5843
+   X M=20011 x=25357 (4;-41) high res 0.0000 nonres 3.5844 total 3.5844
+   X M=20011 x=30016 (8;-1) low res 0.0001 nonres 3.5857 total 3.5858
+   X M=20011 x=30016 (8;-1) high res 0.0001 nonres 3.5863 total 3.5863
+   X M=20011 x=30017 (8;1) low res 0.0001 nonres 3.5858 total 3.5858
+   X M=20011 x=30017 (8;1) high res 0.0001 nonres 3.5858 total 3.5858
+   X M=20011 x=34676 (4;41) low res 0.0000 nonres 3.5868 total 3.5869
+   X M=20011 x=34676 (4;41) high res 0.0000 nonres 3.5867 total 3.5868
+   X M=20011 x=39553 (4;-5) low res 0.0000 nonres 3.5860 total 3.5860
+   X M=20011 x=39553 (4;-5) high res 0.0000 nonres 3.5857 total 3.5858
+   X M=20011 x=40679 (8;19) low res 0.0001 nonres 3.5856 total 3.5856
+   X M=20011 x=40679 (8;19) high res 0.0001 nonres 3.5860 total 3.5861
+   X M=20011 x=42853 (2;-43) low res 0.0000 nonres 3.5838 total 3.5838
+   X M=20011 x=42853 (2;-43) high res 0.0000 nonres 3.5792 total 3.5792
+   X M=20011 x=44315 (2;79) low res 0.0000 nonres 3.5857 total 3.5857
+   X M=20011 x=44315 (2;79) high res 0.0000 nonres 3.5857 total 3.5857
+   X M=20011 x=45178 (2;-7) low res 0.0000 nonres 3.5857 total 3.5857
+   X M=20011 x=45178 (2;-7) high res 0.0000 nonres 3.5857 total 3.5857
+KTB-SUMMARY-END

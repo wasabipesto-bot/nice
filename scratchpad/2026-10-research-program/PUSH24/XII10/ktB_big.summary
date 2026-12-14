@@ -1,0 +1,37 @@
+KT-B summary: digits 582 (with all three H lines), digits with a small nu_M(r) relative to the profile of Theorem B: 6
+profile of Theorem B (r = 1..12): [1043, 810, 735, 544, 311, 147, 129, 88, 79, 61, 55, 46]
+rule K5 (an end >= E at M >= 500000): 0
+rule K6 (a measured quantity above its bound): 0 violations; largest measured/bound over all |P(jM)|: 0.2196
+rule K7 (digits of the 16 classes of Theorem B without a small nu_M(r), at M >= 1,777,778: right side of (W) with the measured |P|, |Q|, norms >= 1/2): 0 of 1152 digit-ends; largest value 0.3585 (largest resonant part 0.000000)
+per class (q0; |tau|): digits, exceptional, largest |P(jM)| or |Q(jM)| (9 !| j), largest measured/bound, largest end/m (at M, x),
+   largest certificate value res+nonres with measured |P||Q| and measured norms for M < 5e5, 5e5 <= M < 1e6, M >= 1e6; largest median-split |V(jM)|
+  (2; 7): n 24 exc 0 maxP 0.00012 ratio 0.0100 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (2; 11): n 24 exc 0 maxP 0.00006 ratio 0.0056 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (2; 25): n 24 exc 0 maxP 0.00002 ratio 0.0017 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (2; 29): n 24 exc 6 maxP 0.04082 ratio 0.2196 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (2; 43): n 42 exc 0 maxP 0.00005 ratio 0.0052 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (2; 47): n 42 exc 0 maxP 0.00004 ratio 0.0035 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (2; 61): n 60 exc 0 maxP 0.00005 ratio 0.0040 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (2; 65): n 24 exc 0 maxP 0.00001 ratio 0.0011 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (4; 5): n 24 exc 0 maxP 0.00017 ratio 0.0142 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (4; 13): n 42 exc 0 maxP 0.00002 ratio 0.0017 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (4; 23): n 42 exc 0 maxP 0.00029 ratio 0.0202 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (4; 31): n 60 exc 0 maxP 0.00015 ratio 0.0151 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (4; 41): n 42 exc 0 maxP 0.00002 ratio 0.0021 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (4; 49): n 24 exc 0 maxP 0.00002 ratio 0.0021 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (4; 59): n 42 exc 0 maxP 0.00002 ratio 0.0022 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+  (4; 67): n 42 exc 0 maxP 0.00004 ratio 0.0042 end/m 0.000000 (M=0 x=0) | - | - | 0.3585 (res 0.0000, M=2000003) | med -1.00000
+exceptional digits (a small nu_M(r)): certificate with measured values (first 40):
+   X M=20000003 x=23450296 (2;29) low res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=23450296 (2;29) high res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=36549713 (2;-29) low res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=36549713 (2;-29) high res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=83450305 (2;29) low res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=83450305 (2;29) high res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=96549722 (2;-29) low res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=96549722 (2;-29) high res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=143450314 (2;29) low res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=143450314 (2;29) high res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=156549731 (2;-29) low res 0.0004 nonres 0.1134 total 0.1138
+   X M=20000003 x=156549731 (2;-29) high res 0.0004 nonres 0.1134 total 0.1138
+KTB-SUMMARY-END
