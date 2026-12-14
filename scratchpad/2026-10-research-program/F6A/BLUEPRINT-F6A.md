@@ -1,6 +1,6 @@
 # BLUEPRINT-F6A: conjecture 6, constructive form, for every b = 2ᵏ with 4 ∤ k, k ≥ 36, in Lean (library `F6A`)
 
-Written 2026-12-14 18:47–20:25 UTC by one designer, alone. The mathematics is `C6A/PROOF-v1.md` ("PROOF") read with
+Written 2026-12-14 18:47–20:28 UTC by one designer, alone. The mathematics is `C6A/PROOF-v1.md` ("PROOF") read with
 the note at the top of `C6A/PROOF.md` and the two referee reports `C6A/CHECK.md` ("A"), `C6A/CHECK-B.md` ("B"); every
 formula used here was re-derived and several are replaced (§9). Checks behind this file: `F6A/blueprint_check.py`
 (outputs `F6A/blueprint_check.out`; cited as [c X name], X the section letter) and the scratch Lake package

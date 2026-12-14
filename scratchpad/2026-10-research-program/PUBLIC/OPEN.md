@@ -37,7 +37,7 @@ Updated 2026-12-14 20:21 UTC. To work on an item of section 2 or 3, first open a
 - **(b) Conjecture 6, constructive form, five small k: claimed (issue 7, `contrib/lumen/c6-perturb`).** Proved for
   every k ≥ 27 (`C6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository),
   6, 7 (`C6C/winners.out`) and 18, 21, 22, 23, 25, 26 (contributed, verified). Not settled: k ∈ {9, 10, 11, 14, 15}.
-  Best known D/b (measured): 9: 0.719; 10: 0.706; 11: 0.699; 14: 0.683; 15: 0.677 (sources: `C6C/`, `VIC2/`,
+  Best known D/b (measured): 9: 0.719; 10: 0.714 (`C6C/variant-1214/`); 11: 0.699; 14: 0.683; 15: 0.677 (sources: `C6C/`, `VIC2/`,
   `EXPERIMENTS.md` C6C.2). A witness for each of these five k would complete the constructive form for the whole family.
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
