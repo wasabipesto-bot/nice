@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 19:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 19:34 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -17,13 +17,14 @@ Updated 2026-12-14 19:31 UTC. To work on an item of section 2 or 3, first open a
 
 - **(e) Contributed, under independent check here: conjecture 12 in every sufficiently large base.** A proposed written proof by the contributor Lumen that some δ > 0 and B exist with at most (1 − δ)·b labels covered by any two-run root of length ⌈b/5⌉ for b ≥ B (no explicit B or δ): [`contrib/lumen/c12-continuity/`](contrib/lumen/c12-continuity/), pull request 2, merged as submitted. Two referees are reading it; findings go on the pull request. Nothing in the status table rests on it yet.
 
-- **(g) Contributed, under verification here: witnesses for conjecture 6 at k = 18, 21, 22, 23, 25, 26.** Six explicit roots by the contributor Lumen: [`contrib/lumen/c6-witnesses/`](contrib/lumen/c6-witnesses/), pull request 6 (issue 5), merged as submitted; being recomputed here from the six certificate rows. **Claimed by the same contributor (issue 7): k = 9, 10, 11, 14, 15**, in `contrib/lumen/c6-perturb`.
-
 ### Contributed results
 
 - **Conjecture 12, an explicit threshold** (contributed by Lumen, pull request 4, checked twice here: `contrib-checks/pr4/`): no nice two-run number in any base with b − 1 ≥ 10^(10⁹), for every factorisation of
   b − 1 (`contrib/lumen/c12-effective/`; `EXPERIMENTS.md` C12.17). Conjecture 12 is thereby reduced to finitely many bases;
   it stays open.
+- **Conjecture 6, constructive form, six witnesses** (contributed by Lumen, pull request 6, verified here:
+  `contrib-checks/pr6/`): explicit roots at k = 18, 21, 22, 23, 25, 26 (`contrib/lumen/c6-witnesses/`; `EXPERIMENTS.md`
+  C6W.1).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -32,13 +33,11 @@ Updated 2026-12-14 19:31 UTC. To work on an item of section 2 or 3, first open a
   carry over with a parity reduction. Estimates and pointers: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9. Then the digits
   outside the classes, as in `PUSH24/XII9/`, `PUSH24/XII10/` and, for an odd cofactor, `PUSH24/XII13/` (the model
   for 3·prime); an even cofactor makes every listed class residual (`PUSH24/XII9/PROOF.md` §9).
-- **(b) Conjecture 6, constructive form, eleven small k.** Proved for every k ≥ 27 (`C6A/`) and for k = 13, 17, 19
-  (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository) and 6, 7 (`C6C/winners.out`). Not settled:
-  k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}. Best known D/b (measured; exact unless marked): 9: 0.719; 10: 0.706;
-  11: 0.699; 14: 0.683; 15: 0.677; 18: 0.673; 21: 0.670; 22: 0.665; 23: 0.673 (proved lower bound); 25: 0.739 (union
-  count, `ADVISOR/2026-12-14-c6c2.md`); 26: 0.7367 (and 0.750 rounded as a union count in the same consultation).
-  Sources: `C6A/PROOF.md` §8, `C6C/`, `VIC2/`, `EXPERIMENTS.md` C6C.2, C6A.1. A witness (a root in I_b with at least
-  3b/4 distinct digit values) for each of these eleven k would complete the constructive form for the whole family.
+- **(b) Conjecture 6, constructive form, five small k: claimed (issue 7, `contrib/lumen/c6-perturb`).** Proved for
+  every k ≥ 27 (`C6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository),
+  6, 7 (`C6C/winners.out`) and 18, 21, 22, 23, 25, 26 (contributed, verified). Not settled: k ∈ {9, 10, 11, 14, 15}.
+  Best known D/b (measured): 9: 0.719; 10: 0.706; 11: 0.699; 14: 0.683; 15: 0.677 (sources: `C6C/`, `VIC2/`,
+  `EXPERIMENTS.md` C6C.2). A witness for each of these five k would complete the constructive form for the whole family.
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
 - **(d) Conjecture 12, the finite range.** Open: a bound small enough for a computation to meet (the finite range

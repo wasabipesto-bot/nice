@@ -120,82 +120,137 @@ def digits_generic(x, b):
     return out
 
 
+_SL = {}
+
+
 def digit_set_pow2(x, k):
     """(set of digit strings, number of digits) of x in base 2^k."""
     s = format(x, 'b')
     pad = (-len(s)) % k
-    s = '0' * pad + s
-    return {s[i:i + k] for i in range(0, len(s), k)}, len(s) // k
+    if pad:
+        s = '0' * pad + s
+    nd = len(s) // k
+    sl = _SL.get((nd, k))
+    if sl is None:
+        sl = _SL[(nd, k)] = [slice(i, i + k) for i in range(0, len(s), k)]
+    return set(map(s.__getitem__, sl)), nd
 
 
 def stats_pow2(n, k, b):
-    S, ls = digit_set_pow2(n * n, k)
-    C, lc = digit_set_pow2(n * n * n, k)
+    sq = n * n
+    S, ls = digit_set_pow2(sq, k)
+    C, lc = digit_set_pow2(sq * n, k)
     assert ls + lc == b, "length"
     return len(S | C), ls - len(S)
 
 
+def sieve_residues(b):
+    """S = {x mod b-1 : x^2 + x^3 = b(b-1)/2 mod b-1}, i.e. n in A_b iff n mod (b-1) in S."""
+    M = b - 1
+    t = b * (b - 1) // 2
+    return [x for x in range(M) if (x * x + x * x * x - t) % M == 0]
+
+
 def sieve_ok(n, b):
-    return (n * n + n * n * n - b * (b - 1) // 2) % (b - 1) == 0
+    M = b - 1
+    x = n % M
+    return (x * x + x * x * x - b * (b - 1) // 2) % M == 0
+
+
+def count_prog(c, q, L, U):
+    """#{r in [L, U] : r = c mod q}."""
+    if U < L:
+        return 0
+    return (U - c) // q - (L - 1 - c) // q
 
 
 class Family:
-    """Members (d, a, r) per d, listed by a-range; r progression of step d."""
+    """p1 family A members (d, a, r): n = (a*B + r)/d, B = b^m, gcd(a, d) = 1,
+    |r| <= R = 30 d^2, d | aB + r, n in I_b (one interval for b = 2^k)."""
 
-    def __init__(self, b, dlist, ivs):
+    def __init__(self, b, dlist, ivs, sieve):
+        assert len(ivs) == 1
         self.b = b
-        self.ivs = ivs
-        lo, hi = ivs[0][0], ivs[-1][1]
-        self.lo, self.hi = lo, hi
-        self.m = ndigits(max(h for _, h in ivs), b) - 1
+        self.lo, self.hi = ivs[0]
+        self.m = ndigits(self.hi, b) - 1
         self.B = b ** self.m
+        self.M = b - 1
+        self.S = sieve_residues(b) if sieve else None
         self.rows = []      # (d, amin, amax, R)
         for d in dlist:
-            amin = max(1, lo * d // self.B)
-            amax = hi * d // self.B + 1
+            amin = max(1, self.lo * d // self.B)
+            amax = self.hi * d // self.B + 1
             self.rows.append((d, amin, amax, 30 * d * d))
 
-    def in_I(self, n):
-        return any(l <= n <= h for l, h in self.ivs)
+    def rbounds(self, d, a, R):
+        aB = a * self.B
+        return max(-R, self.lo * d - aB), min(R, self.hi * d - aB)
 
-    def r_list(self, d, a, R):
-        r0 = (-a * self.B) % d
-        start = r0 - ((R + r0) // d) * d
-        return range(start, R + 1, d)
+    def progs(self, d, a):
+        """(residue, modulus) classes of r that give members (and sieve members)."""
+        if self.S is None:
+            return [((-a * self.B) % d, d)]
+        q = d * self.M
+        aB = a * self.B
+        return [((d * x - aB) % q, q) for x in self.S]
 
-    def grid_size(self):
-        """Upper bound on members: sum over d of (#a with gcd) * #r."""
+    def count(self):
         tot = 0
+        per_d = {}
         for d, amin, amax, R in self.rows:
-            na = sum(1 for a in range(amin, amax + 1) if math.gcd(a, d) == 1) \
-                if amax - amin < 10 ** 6 else (amax - amin + 1) * phi(d) // d
-            tot += na * (2 * R // d + 1)
-        return tot
+            c = 0
+            for a in range(amin, amax + 1):
+                if math.gcd(a, d) != 1:
+                    continue
+                L, U = self.rbounds(d, a, R)
+                if U < L:
+                    continue
+                for c0, q in self.progs(d, a):
+                    c += count_prog(c0, q, L, U)
+            per_d[d] = c
+            tot += c
+        return tot, per_d
 
-    def enumerate(self):
+    def stream(self):
+        """Every member (d, a, r) in a fixed order (n not computed)."""
         for d, amin, amax, R in self.rows:
             for a in range(amin, amax + 1):
                 if math.gcd(a, d) != 1:
                     continue
-                aB = a * self.B
-                for r in self.r_list(d, a, R):
-                    n = (aB + r) // d
-                    if self.in_I(n):
-                        yield d, a, r, n
+                L, U = self.rbounds(d, a, R)
+                if U < L:
+                    continue
+                rs = []
+                for c0, q in self.progs(d, a):
+                    first = L + ((c0 - L) % q)
+                    rs.extend(range(first, U + 1, q))
+                for r in sorted(rs):
+                    yield d, a, r
 
-    def sample(self, rng):
-        """One uniform draw from the (d, a, r) grid (None if n not in I_b)."""
+    def grid_sample(self, rng):
+        """Uniform member by rejection from the (d, a, r) grid (non-sieve families)."""
         w = [(amax - amin + 1) * (2 * R // d + 1) for d, amin, amax, R in self.rows]
         while True:
             d, amin, amax, R = rng.choices(self.rows, weights=w)[0]
             a = rng.randint(amin, amax)
             if math.gcd(a, d) != 1:
                 continue
-            rl = self.r_list(d, a, R)
-            r = rl[rng.randrange(len(rl))]
-            n = (a * self.B + r) // d
-            if self.in_I(n):
-                return d, a, r, n
+            r0 = (-a * self.B) % d
+            start = r0 - ((R + r0) // d) * d
+            nr = (R - start) // d + 1
+            if rng.random() * (2 * R // d + 1) >= nr:
+                continue        # keep the grid rectangular, so draws are uniform
+            r = start + d * rng.randrange(nr)
+            L, U = self.rbounds(d, a, R)
+            if L <= r <= U:
+                return d, a, r
+
+    def n_of(self, d, a, r):
+        N = a * self.B + r
+        assert N % d == 0
+        n = N // d
+        assert self.lo <= n <= self.hi
+        return n
 
 
 def phi(d):
@@ -203,34 +258,32 @@ def phi(d):
 
 
 def fixed_d(k, b, sw):
+    """Assumption: the request's fixed values at k = 14, 15; elsewhere the sweet d nearest 0.98*sqrt(b)."""
     if k == 14:
         return 125
     if k == 15:
         return 163
+    if not sw:
+        return None
     t = 0.98 * math.sqrt(b)
     return min(sw, key=lambda d: (abs(d - t), d))
 
 
 def run(k, variant, limit, seed):
+    """A: fixed d + sieve; B: fixed d; C: every sweet d + sieve; D: every sweet d;
+    E: every d of the interval (no order condition) + sieve; F: same, no sieve."""
     b = 2 ** k
     ivs = intervals(b)
     sw = sweet(b)
     res = {"k": k, "b": b, "variant": variant, "sweet_d": sw, "limit": limit, "seed": seed}
-    if not sw and variant in "AB":
-        pass
     if variant in "AB":
-        if k in (14, 15):
-            d0 = fixed_d(k, b, sw)
-            res["fixed_d_is_sweet"] = d0 in sw
-        elif sw:
-            d0 = fixed_d(k, b, sw)
-        else:
-            d0 = None
-        dl = [d0] if d0 else []
+        d0 = fixed_d(k, b, sw)
         res["fixed_d"] = d0
+        res["fixed_d_is_sweet"] = d0 in sw
+        dl = [d0] if d0 else []
     elif variant in "CD":
         dl = sw
-    else:   # E, F: every d with d^2 in [0.4b, b] and gcd(d, b) = 1, no order condition
+    else:
         dl = interval_d(b)
         res["interval_d"] = [dl[0], dl[-1], len(dl)] if dl else []
     sieve = variant in "ACE"
@@ -238,21 +291,23 @@ def run(k, variant, limit, seed):
         res["note"] = "no sweet d at this base"
         print(json.dumps(res))
         return
-    fam = Family(b, dl, ivs)
+    fam = Family(b, dl, ivs, sieve)
     res["m"] = fam.m
-    G = fam.grid_size()
-    res["grid_size"] = G
     t0 = time.process_time()
-    cnt = 0
-    tot = 0
+    C, per_d = fam.count()
+    res["candidates"] = C
+    res["per_d"] = per_d
+    res["count_cpu_s"] = round(time.process_time() - t0, 1)
+    cnt = tot = hit = sqfree = 0
     best = (-1, None)
-    hit = 0
-    sqfree = 0
     hist = {}
     hits = []
 
-    def take(d, a, r, n):
+    def take(d, a, r):
         nonlocal cnt, tot, best, hit, sqfree
+        n = fam.n_of(d, a, r)
+        if sieve:
+            assert sieve_ok(n, b)
         D, rsq = stats_pow2(n, k, b)
         cnt += 1
         tot += D
@@ -266,36 +321,30 @@ def run(k, variant, limit, seed):
             if len(hits) < 20:
                 hits.append((D, d, a, r))
 
-    if G <= limit:
+    rng = random.Random(seed)
+    if C <= limit:
         res["mode"] = "exhaustive"
-        seen = 0
-        for d, a, r, n in fam.enumerate():
-            seen += 1
-            if sieve and not sieve_ok(n, b):
-                continue
-            take(d, a, r, n)
-        res["members_in_I"] = seen
+        for t in fam.stream():
+            take(*t)
+        assert cnt == C
+    elif sieve:
+        res["mode"] = "sampled (uniform subset of the enumerated members)"
+        pick = set(rng.sample(range(C), limit))
+        for i, t in enumerate(fam.stream()):
+            if i in pick:
+                take(*t)
     else:
-        res["mode"] = "sampled"
-        rng = random.Random(seed)
-        draws = 0
-        tries = 0
-        # sieve variants: draw until `limit` sieve-passing members (or a try cap)
-        while cnt < limit and tries < 200 * limit:
-            d, a, r, n = fam.sample(rng)
-            tries += 1
-            if sieve and not sieve_ok(n, b):
-                continue
-            take(d, a, r, n)
-        res["draws_in_I"] = tries
+        res["mode"] = "sampled (uniform draws with replacement)"
+        for _ in range(limit):
+            take(*fam.grid_sample(rng))
     res.update({
-        "candidates": cnt, "mean_D_over_b": tot / cnt / b if cnt else None,
-        "max_D": best[0], "max_D_over_b": best[0] / b if cnt else None,
+        "evaluated": cnt, "mean_D_over_b": tot / cnt / b,
+        "max_D": best[0], "max_D_over_b": best[0] / b,
         "witness_d_a_r": best[1], "count_D_ge_3b4": hit, "hits": hits,
         "square_repeat_free": sqfree, "cpu_s": round(time.process_time() - t0, 1),
         "hist": sorted(hist.items()),
     })
-    print(json.dumps(res))
+    print(json.dumps(res), flush=True)
 
 
 def validate(b, nsample=0):
@@ -304,14 +353,15 @@ def validate(b, nsample=0):
     ivs = intervals(b)
     lo, hi = ivs[0]
     sw = sweet(b)
-    fam = Family(b, sw, [ivs[0]])
+    fam = Family(b, sw, [ivs[0]], False)
     rows = []
     if nsample:
         rng = random.Random(b)
-        src = (fam.sample(rng) for _ in range(nsample))
+        src = (fam.grid_sample(rng) for _ in range(nsample))
     else:
-        src = fam.enumerate()
-    for d, a, r, n in src:
+        src = fam.stream()
+    for d, a, r in src:
+        n = fam.n_of(d, a, r)
         sq, cu = digits_generic(n * n, b), digits_generic(n ** 3, b)
         assert len(sq) + len(cu) == b
         S, C = set(sq), set(cu)

@@ -5,6 +5,33 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6W.1 Conjecture 6, constructive form: six contributed witnesses (k = 18, 21, 22, 23, 25, 26), verified here (2026-12-14 19:20–19:29 UTC; eventeo; `contrib/lumen/c6-witnesses/`, `contrib-checks/pr6/`)
+
+- **The witnesses** (contributed by Lumen, pull request 6, issue 5): six certificate rows (k, m, s, f, A, B, Δ, M, C)
+  and n = f·p²·b^(L−3) + (b^E − 1)/p + A·b^E + Σ_{i=1}^{s−1} ((B + (i−1)Δ) mod M)·b^(E−i·m) + C, with p = b − 1,
+  L = ⌊(b+3)/5⌋, E = s·m (`contrib-checks/pr6/rows.txt`; the last column is the claimed D):
+
+| k | m | s | f | A | B | Δ | M | C | D |
+|---|---|---|---|---|---|---|---|---|---|
+| 18 | 126 | 396 | 1782 | 20878918117 | 21860454252 | 22443897231 | 22906317483 | 1589445764 | 197699 |
+| 21 | 86 | 4820 | 18 | 3467995752563 | 884997022921 | 486947976445 | 4398042316801 | 50955817537 | 1622548 |
+| 22 | 168 | 4904 | 9410 | 591019352364 | 1905578108520 | 5850905884395 | 5864059218603 | 4444741919241 | 3285910 |
+| 23 | 235 | 6835 | 588 | 62659206565529 | 37468663874215 | 54679758997952 | 70368727400449 | 39067297021047 | 6656976 |
+| 25 | 310 | 20950 | 32 | 395437125706551 | 1038077503117858 | 875341588590803 | 1125899839733761 | 300155747196908 | 27131324 |
+| 26 | 138 | 95145 | 49667 | 35860159681736 | 241817504427739 | 1501057828696815 | 1501199831050923 | 11784940825355 | 52777706 |
+
+- **Result:** for each row n ∈ I_b (n < b^(⌊(b−2)/5⌋+1), len(n²) + len(n³) = b) and D = 197,699; 1,622,548;
+  3,285,910; 6,656,976; 27,131,324; 52,777,706 distinct digit values (surplus over 3b/4: 1,091; 49,684; 140,182;
+  365,520; 1,965,500; 2,446,058).
+- **Verification** (`CHECK.md`; no contributed code run, compiled or imported; definitions read from the pinned
+  conjectures repository): n rebuilt from the rows; n² and n³ exact by two separate GMP programs on all six (`chkA.c`;
+  `chkB.c`, which checks both products by its own residues mod 2⁶¹ − 1 and 10⁹ + 7 outside GMP's multiplication) and
+  by Python big integers for k ≤ 23 (`chkpy.py`); k = 25, 26 rest on the two GMP programs, which share the library.
+  All lengths, D and the n residues agree across programs (`outA.txt`, `outB.txt`, `outP.txt`).
+- **Not checked:** how the witnesses were found; nothing about a uniform algorithm or running time.
+- **State:** the constructive form holds for every k ≥ 27 with 4 ∤ k (C6A.1), for k = 13, 17, 19 (C6M.1), and by explicit witnesses for k = 3, 5, 6, 7 and (contributed by Lumen) k = 18, 21, 22, 23, 25, 26; not settled: k ∈ {9, 10, 11, 14, 15} (claimed by the contributor, issue 7).
+- **Trust:** contributed witnesses, computed; verified here. Contributed by Lumen.
+
 ## C12.17 Conjecture 12: no nice two-run number in any base with b − 1 ≥ 10^(10⁹): a contributed written proof (Lumen, pull request 4), checked twice here; conjecture 12 is reduced to finitely many bases and stays open (2026-12-14, checks 19:01–19:30 UTC; `contrib/lumen/c12-effective/`, `contrib-checks/pr4/`)
 
 - **Theorem (contributed by Lumen; wording of the referees' "would sign" statements):** there is no nice two-run
