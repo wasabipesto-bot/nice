@@ -114,6 +114,7 @@ class K(Par):
         return (m % 4 == 0 and 0 <= self.e2 and s <= self.e0 + 30 and s <= self.e1 + 30 and s <= self.e2 + 66
                 and m * (self.e0 + 12 * m) + 24 * s < p and self.E + 3 * m < p
                 and self.bT1hi() < self.bS0lo() and self.bS0hi() < self.bT0lo(1) and self.bT0hi(1) < self.bT2lo(1)
+                and self.cutA() <= self.bT1hi() and self.cutBlo() <= self.cutBhi() + 3
                 and self.bT0hi(2) < self.bT2lo(2) and self.bT2hi(2) < self.bS1lo() + p
                 and self.bT0hi(2) + 3 * self.v0 + 3 * m + 3 <= p)
     def HeadOK(self):
@@ -121,6 +122,11 @@ class K(Par):
         if k % 4 == 1: return 2 <= c and (c + 2) ** 3 <= 2 ** k
         if k % 4 == 3: return (c + 2) ** 2 <= 2 ** k and 2 ** (7 * k) <= c ** 3 * p ** 6 and (c + 2) ** 3 <= 2 ** (2 * k)
         return 2 ** (5 * k) <= c ** 2 * p ** 4 and c + 2 <= 2 ** k and 2 ** (7 * k) <= c ** 3 * p ** 6 and (c + 2) ** 3 <= 2 ** (2 * k)
+    def band_order(self):
+        seq = [self.bS1lo(), self.bS1hi(), self.cutA(), self.bT1hi(), self.bS0lo(), self.bS0hi(), self.bT0lo(1),
+               self.bT0hi(1), self.bT2lo(1), self.bT2hi(1), self.cutBlo(), self.cutBhi() + 3, self.bT0lo(2),
+               self.bT0hi(2), self.bT2lo(2), self.bT2hi(2), self.bS1lo() + self.p]
+        return all((seq[i] <= seq[i + 1]) if i % 2 == 0 else (seq[i] < seq[i + 1]) for i in range(16))
     def IS(self): return [(i, r) for i in range(self.s) for r in self.rowsS]
     def IT02(self): return [(i, r) for i in range(self.s) for r in self.rowsC if r % 4 in (1, 2)]
     def IT1all(self): return [(i, r) for i in range(self.s) for r in self.rowsC if r >= 1]
@@ -438,6 +444,21 @@ if 'C' in secs:
     print(f"   Side k holds for {len(sideks)} values of k in [1, 420]: {sideks[:14]} ... ; "
           f"admissible k >= 12 without Side: {[k for k in range(12, 421) if k % 4 and k not in sideks]}")
     for nm, a_, b_ in zip(names, n, bad): report(nm + " (every k <= 420 with Side)", a_, b_)
+    # pp_mod, third_spec
+    n_ = bad_ = 0
+    for k in range(1, 300):
+        p = pp(k)
+        n_ += 1; bad_ += not (p % 3 == (0 if k % 2 == 0 else 1) and p % 2 == 1 and (k % 4 == 0 or p % 5 != 0))
+    report("pp_mod", n_, bad_)
+    n_ = bad_ = ctl = 0
+    for p in range(1, 80):
+        if p % 3 == 2: continue
+        for y in range(-2 * p, 2 * p + 1):
+            if p % 3 == 0 and (y % p) % 3 != 0:
+                ctl += ((3 * third(p, y) - y) % p == 0)
+                continue
+            n_ += 1; bad_ += not ((3 * third(p, y) - y) % p == 0 and third(p, y) < p)
+    report("third_spec", n_, bad_, f"control (3 | p, residue not divisible by 3): the congruence holds in {ctl} cases (it cannot)")
     # mirror test: TT (Lean def) = Par.T
     n_ = bad_ = 0
     for k in (14, 15, 18, 19, 22, 23, 26, 27):
@@ -461,15 +482,22 @@ if 'C' in secs:
         n[1] += 1; bad[1] += not ((m ** 3 <= 16 * 2 ** k and 15360 <= m) or (m ** 3 <= 8 * 2 ** k and 10240 <= m))
         n[2] += 1; bad[2] += (not P.Big())
         n[3] += 1; bad[3] += (not P.HeadOK())
-        n[4] += 1; bad[4] += not (2 * P.Lam() <= 25 * m * m + 43 * s + 16 * m + 140)
+        n[4] += 1; bad[4] += not (2 * P.Lam() <= 25 * m * m + 44 * s + 16 * m + 140)
         n[5] += 1; bad[5] += (not fin)
         marg = (16 * s * m - 564 * s - 12 * P.Lam() - 3 * 2 ** k) / 2 ** k / 4
         if minfin is None or marg < minfin[0]: minfin = (marg, k)
         gaps = [P.bS0lo() - P.bT1hi(), P.bT0lo(1) - P.bS0hi(), P.bT2lo(1) - P.bT0hi(1), P.bT2lo(2) - P.bT0hi(2),
+                P.bT1hi() - P.cutA(), P.cutBhi() + 3 - P.cutBlo(),
                 P.bS1lo() + p - P.bT2hi(2), p - (P.bT0hi(2) + 3 * P.v0 + 3 * m + 3)]
         g = min(gaps) / p
         if minmargin is None or g < minmargin[0]: minmargin = (g, k)
     for nm, a_, b_ in zip(names, n, bad): report(nm + f" (admissible 36 <= k <= {KMAX})", a_, b_)
+    n_ = bad_ = 0
+    for k in range(12, KMAX + 1):
+        P = K(k)
+        if P.Side() and P.Big():
+            n_ += 1; bad_ += (not P.band_order())
+    report(f"band_order (every k <= {KMAX} with Side and Big)", n_, bad_)
     print(f"   smallest margin of final_ineq: (proved count - 3b/4)/b = {minfin[0]:.5f} at k = {minfin[1]}; "
           f"smallest band gap / p = {minmargin[0]:.5f} at k = {minmargin[1]}")
     print(f"   below 36: Side and Big hold at k = {smallBig}; Side and HeadOK at k = {smallHead}; "
@@ -603,6 +631,7 @@ if 'E' in secs:
         W2 = []; w = 0
         for t in range(2 * s):
             w = (w * P.B + c2[t]) % M2; W2.append(w)
+        report(f"pre_unit (k = {k})", 5 * s, sum(1 for w_ in W3 if w_ % p == 0) + sum(1 for w_ in W2 if w_ % p == 0))
         pn = p * n; pn3 = pn ** 3; pn2 = pn * pn
         # cube_split / cube_raw / dig_T*: sample of (t, r) for the split (expensive), all used positions for the digits
         nb = bad_split = 0

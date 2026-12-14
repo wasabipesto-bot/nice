@@ -1,0 +1,14 @@
+T1 expansion: 15316 grid points, m=3..9, all nonzero h; max |lhs-rhs| = 2.96e-14; envelope and 20*L0 ok
+T9 m=999 J=5 R=9 size condition 2JR^2<m: True;  h with a lift: 49;  h with two or more lifts: 0
+T9 m=1008 J=5 R=9 size condition 2JR^2<m: True;  h with a lift: 132;  h with two or more lifts: 0
+T9 m=1011 J=5 R=9 size condition 2JR^2<m: True;  h with a lift: 16;  h with two or more lifts: 0
+T9 m=10080 J=8 R=24 size condition 2JR^2<m: True;  h with a lift: 782;  h with two or more lifts: 0
+T9 m=10007 J=8 R=24 size condition 2JR^2<m: True;  h with a lift: 8;  h with two or more lifts: 0
+T9 m=100800 J=12 R=60 size condition 2JR^2<m: True;  h with a lift: 3900;  h with two or more lifts: 0
+T9 m=1008 J=5 R=12 size condition 2JR^2<m: False;  h with a lift: 154;  h with two or more lifts: 0
+T9 m=1008 J=20 R=9 size condition 2JR^2<m: False;  h with a lift: 382;  h with two or more lifts: 101
+T9 m=10080 J=8 R=40 size condition 2JR^2<m: False;  h with a lift: 1500;  h with two or more lifts: 30
+T9 m=10080 J=60 R=24 size condition 2JR^2<m: False;  h with a lift: 4134;  h with two or more lifts: 1314
+T10 shift bound: 3979 random quadratic phases (m<3000, N<=m, H<=d): max lhs/rhs = 0.6542
+T11 drift identities: 19999 random cases ok (2r-periodicity of (p/r)P, step -2pX/m, second difference nu X/m, m^2 F3 integral)
+T12 alignment q e0 = 2 p tau under the size bound: 9714 cases ok

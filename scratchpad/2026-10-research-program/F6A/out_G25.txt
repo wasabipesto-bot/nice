@@ -1,0 +1,18 @@
+[injOn_S0 (k = 25)] instances 6082752, failures 0
+[injOn_S1 (k = 25)] instances 6082752, failures 0
+[injOn_T0 (k = 25)] instances 2943896, failures 0
+[injOn_T1 (k = 25)] instances 5878044, failures 0
+[injOn_T2 (k = 25)] instances 2943896, failures 0
+[ph_S0 (k = 25)] instances 6082752, failures 0
+[ph_S1 (k = 25)] instances 6082752, failures 0
+[ph_T0 (k = 25)] instances 2943896, failures 0
+[ph_T2 (k = 25)] instances 2943896, failures 0
+[ph_T1 (k = 25)] instances 4255570, failures 0
+[phT1_pre (k = 25)] instances 5878044, failures 0
+[Gset_card (k = 25)] instances 1, failures 0 ; |Gset| = 22308866 = 0.66486 b; |IS| 6082752, |IT02| 2943896, |IT1all| 5878044, |IT1| 4255570, Lam 3251657
+[card_IT1 (k = 25)] instances 1, failures 0
+[card_rows (k = 25)] instances 1, failures 0
+   time 262 s
+[card_rows (every k <= 47 with Side)] instances 24, failures 0
+[ph_S0, ph_S1, ph_T0, ph_T2, ph_T1, phT1_pre (36 <= k <= 120, extreme and random (i, r))] instances 816255, failures 0
+sections G done in 283 s; total failures 0

@@ -1,0 +1,12 @@
+WORD b=28 m=27 a=3 c=9 u=13 v=13 L0=14.807
+LIN p=2 lo=0 hi=13 X=-81 N=10 g=27 nsub=1 distinct=0 W=10.0000 W/L0^2=0.04561 maxnz=0.35714
+LIN p=2 lo=13 hi=26 X=27 N=10 g=27 nsub=1 distinct=0 W=10.0000 W/L0^2=0.04561 maxnz=0.35714
+LIN p=2 lo=26 hi=39 X=45 N=10 g=9 nsub=1 distinct=0 W=4.9931 W/L0^2=0.02277 maxnz=0.35096
+LIN p=2 lo=39 hi=52 X=9 N=9 g=9 nsub=1 distinct=0 W=4.3125 W/L0^2=0.01967 maxnz=0.31606
+LIN p=3 lo=0 hi=13 X=729 N=9 g=27 nsub=1 distinct=0 W=9.0000 W/L0^2=0.04105 maxnz=0.32143
+LIN p=3 lo=13 hi=26 X=-729 N=9 g=27 nsub=1 distinct=0 W=9.0000 W/L0^2=0.04105 maxnz=0.32143
+LIN p=3 lo=26 hi=39 X=-486 N=9 g=27 nsub=1 distinct=0 W=4.3125 W/L0^2=0.01967 maxnz=0.31606
+LIN p=3 lo=39 hi=52 X=270 N=9 g=27 nsub=1 distinct=1 W=2.2532 W/L0^2=0.01028 maxnz=0.24163
+LIN p=3 lo=52 hi=65 X=189 N=9 g=27 nsub=1 distinct=1 W=2.0000 W/L0^2=0.00912 maxnz=0.26764
+LIN p=3 lo=65 hi=78 X=27 N=8 g=27 nsub=1 distinct=1 W=1.8317 W/L0^2=0.00835 maxnz=0.24939
+END

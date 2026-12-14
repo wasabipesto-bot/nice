@@ -20,11 +20,6 @@ theorem digit_mem {b x i : ℕ} (hb : 2 ≤ b) (hi : i < Niceness.len b x) :
   rw [← h]
   exact List.getElem_mem hi
 
-theorem two_le_pow {k : ℕ} (h : Side k) : 2 ≤ 2 ^ k := by
-  have := h.k12
-  calc 2 = 2 ^ 1 := by norm_num
-    _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) (by omega)
-
 theorem mem_IS {k : ℕ} {x : ℕ × ℕ} (hx : x ∈ IS k) : x.1 < ss k ∧ x.2 ∈ rowsS k ∧ x.2 < mm k := by
   unfold IS at hx
   rw [Finset.mem_product, Finset.mem_range] at hx
@@ -33,11 +28,6 @@ theorem mem_IS {k : ℕ} {x : ℕ × ℕ} (hx : x ∈ IS k) : x.1 < ss k ∧ x.2
   unfold rowsS at this
   rw [Finset.mem_filter, Finset.mem_range] at this
   exact this.1
-
-theorem mem_rowsC_lt {k r : ℕ} (hr : r ∈ rowsC k) : r < mm k := by
-  unfold rowsC at hr
-  rw [Finset.mem_filter, Finset.mem_range] at hr
-  exact hr.1
 
 theorem mem_IT02 {k : ℕ} {x : ℕ × ℕ} (hx : x ∈ IT02 k) : x.1 < ss k ∧ x.2 ∈ rowsC k ∧ x.2 < mm k := by
   unfold IT02 at hx

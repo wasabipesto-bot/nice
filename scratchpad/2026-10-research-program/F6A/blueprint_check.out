@@ -1,0 +1,153 @@
+# blueprint_check.py, final run. ivory part: Mon Dec 14 08:09:44 PM UTC 2026
+## sections A B C D
+[dig_of_approx] instances 21913, failures 0
+[pow_b_mod_sq, pow_b_mod_cube] instances 3200, failures 0
+[cube_floor] instances 3885, failures 0
+[sq_floor] instances 61617, failures 0
+   control cube_floor with p^2 <= l < 2p^2 (hypothesis hl dropped): 285 of 440 fail
+[cdig_inj] instances 686, failures 0
+[sdig_inj] instances 114, failures 0
+[cdig_near] instances 27776, failures 0
+[cdig_nocarry] instances 18954, failures 0
+[cdig_lt] instances 18954, failures 0
+[cdig_phase] instances 18954, failures 0
+[sdig_phase] instances 2652, failures 0
+[sdig_top] instances 231, failures 0
+[phase_sep] instances 6270, failures 0
+[card_phase_le] instances 3005, failures 0 ; largest count/L met 3.00 (bound 3, attained when 3 | p)
+[split_sum] instances 4000, failures 0
+[window] instances 327600, failures 0
+   abstract instances of Rel: 600 random (p in [4, 60], 10 with 3 | p, s in [2, 6]; T, h, z, D of either sign)
+[coeff_H2 (abstract)] instances 8937, failures 0
+[coeff_A3 (abstract)] instances 8937, failures 0
+[coeff_A2 (abstract)] instances 8937, failures 0
+[cube_prefix0 (abstract)] instances 2379, failures 0
+[cube_prefix1 (abstract)] instances 2379, failures 0
+[cube_prefix2 (abstract)] instances 2379, failures 0
+[sq_prefix (abstract)] instances 4758, failures 0
+[three_d (abstract)] instances 600, failures 0
+   control: relation Gm violated (V shifted by 1, the rest of Rel kept): cube_prefix1/2 fail in 197 of 197 instances
+[rev_mul, pre_zero, pre_succ] instances 4000, failures 0
+[coeff_H2 (members k = [14, 15, 18, 19, 22])] instances 13017, failures 0
+[coeff_A3 (members k = [14, 15, 18, 19, 22])] instances 13017, failures 0
+[coeff_A2 (members k = [14, 15, 18, 19, 22])] instances 13017, failures 0
+[cube_prefix0 (members k = [14, 15, 18, 19, 22])] instances 4334, failures 0
+[cube_prefix1 (members k = [14, 15, 18, 19, 22])] instances 4334, failures 0
+[cube_prefix2 (members k = [14, 15, 18, 19, 22])] instances 4334, failures 0
+[sq_prefix (members k = [14, 15, 18, 19, 22])] instances 8668, failures 0
+[three_d (members k = [14, 15, 18, 19, 22])] instances 5, failures 0
+   Side k holds for 303 values of k in [1, 420]: [14, 15, 18, 19, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34] ... ; admissible k >= 12 without Side: [13, 17, 21]
+[pp_succ (every k <= 420 with Side)] instances 303, failures 0
+[F_eq (every k <= 420 with Side)] instances 303, failures 0
+[m_dvd (every k <= 420 with Side)] instances 303, failures 0
+[J_st (every k <= 420 with Side)] instances 303, failures 0
+[e_facts (every k <= 420 with Side)] instances 303, failures 0
+[a_bounds (every k <= 420 with Side)] instances 303, failures 0
+[coef_range (every k <= 420 with Side)] instances 303, failures 0
+[rel_of_side (every k <= 420 with Side)] instances 303, failures 0
+[dd_facts (every k <= 420 with Side)] instances 303, failures 0
+[pp_mod] instances 299, failures 0
+[third_spec] instances 5777, failures 0 ; control (3 | p, residue not divisible by 3): the congruence holds in 0 cases (it cannot)
+[mirror TT, HH] instances 306, failures 0
+[side_of_ge (admissible 36 <= k <= 620)] instances 438, failures 0
+[m_class (admissible 36 <= k <= 620)] instances 438, failures 0
+[big_of_ge (admissible 36 <= k <= 620)] instances 438, failures 0
+[head_of_ge (admissible 36 <= k <= 620)] instances 438, failures 0
+[Lam_le (admissible 36 <= k <= 620)] instances 438, failures 0
+[final_ineq (admissible 36 <= k <= 620)] instances 438, failures 0
+[band_order (every k <= 620 with Side and Big)] instances 451, failures 0
+   smallest margin of final_ineq: (proved count - 3b/4)/b = 0.02066 at k = 38; smallest band gap / p = 0.01667 at k = 183
+   below 36: Side and Big hold at k = [18, 19, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35]; Side and HeadOK at k = [14, 15, 18, 19, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35]; Side, Big and the final inequality at k = [35]
+   proved count / b (s(4m - 141) - 3 Lam): 33:0.70279 34:0.73450 35:0.75062 37:0.78020 38:0.77066 39:0.77421 41:0.79374 42:0.79574 43:0.79676 45:0.79374 46:0.79583 47:0.79687 61:0.79991 62:0.79989 63:0.79991
+[inj_T0] instances 700, failures 0 ; control with e0 even: 148 of 247 instances not injective
+[inj_T2] instances 700, failures 0 ; control with row 0 allowed and e2 = s - 66: 9 of 77 instances not injective
+[inj_T1] instances 700, failures 0
+[inj_T1y] instances 700, failures 0 ; control with e1 = s - 31: 0 of 444 instances not injective (the bound is not sharp on rows >= 1)
+[inj_S0, inj_S1] instances 998, failures 0 ; control with p < s m: 94 of 141 instances not injective
+sections ABCD done in 4 s; total failures 0
+
+## sections E F G H at k = 14, 15, 18, 19 (ivory) Mon Dec 14 08:09:57 PM UTC 2026
+[AN_cast, p_root, GG_pow (k = 14)] instances 3, failures 0
+[pre_unit (k = 14)] instances 65, failures 0
+[cube_split, sq_split (k = 14, sampled positions)] instances 155, failures 0
+[cube_raw, sq_raw (k = 14, every used position)] instances 2236, failures 0
+[dig_T0 (k = 14, every used position)] instances 364, failures 0
+[dig_T1 (k = 14, every used position)] instances 364, failures 0
+[dig_T2 (k = 14, every used position)] instances 364, failures 0
+[dig_S0 (k = 14, every used position)] instances 572, failures 0
+[dig_S1 (k = 14, every used position)] instances 572, failures 0
+   control (k = 14): rows m - 12 <= r < m of third 0 (excluded by rowsC): formula fails at 79 of 156; time 0 s
+[AN_cast, p_root, GG_pow (k = 15)] instances 3, failures 0
+[pre_unit (k = 15)] instances 175, failures 0
+[cube_split, sq_split (k = 15, sampled positions)] instances 170, failures 0
+[cube_raw, sq_raw (k = 15, every used position)] instances 9730, failures 0
+[dig_T0 (k = 15, every used position)] instances 1750, failures 0
+[dig_T1 (k = 15, every used position)] instances 1750, failures 0
+[dig_T2 (k = 15, every used position)] instances 1750, failures 0
+[dig_S0 (k = 15, every used position)] instances 2240, failures 0
+[dig_S1 (k = 15, every used position)] instances 2240, failures 0
+   control (k = 15): rows m - 12 <= r < m of third 0 (excluded by rowsC): formula fails at 245 of 420; time 0 s
+[AN_cast, p_root, GG_pow (k = 18)] instances 3, failures 0
+[pre_unit (k = 18)] instances 1090, failures 0
+[cube_split, sq_split (k = 18, sampled positions)] instances 175, failures 0
+[cube_raw, sq_raw (k = 18, every used position)] instances 34880, failures 0
+[dig_T0 (k = 18, every used position)] instances 5232, failures 0
+[dig_T1 (k = 18, every used position)] instances 5232, failures 0
+[dig_T2 (k = 18, every used position)] instances 5232, failures 0
+[dig_S0 (k = 18, every used position)] instances 9592, failures 0
+[dig_S1 (k = 18, every used position)] instances 9592, failures 0
+   control (k = 18): rows m - 12 <= r < m of third 0 (excluded by rowsC): formula fails at 1490 of 2616; time 2 s
+[AN_cast, p_root, GG_pow (k = 19)] instances 3, failures 0
+[pre_unit (k = 19)] instances 2865, failures 0
+[cube_split, sq_split (k = 19, sampled positions)] instances 190, failures 0
+[cube_raw, sq_raw (k = 19, every used position)] instances 148980, failures 0
+[dig_T0 (k = 19, every used position)] instances 25212, failures 0
+[dig_T1 (k = 19, every used position)] instances 25212, failures 0
+[dig_T2 (k = 19, every used position)] instances 25212, failures 0
+[dig_S0 (k = 19, every used position)] instances 36672, failures 0
+[dig_S1 (k = 19, every used position)] instances 36672, failures 0
+   control (k = 19): rows m - 12 <= r < m of third 0 (excluded by rowsC): formula fails at 4010 of 6876; time 7 s
+[root_bounds, root_lens, root_len, mem_I, pos_lt (k = 14; HeadOK True)] instances 5, failures 0
+[root_bounds, root_lens, root_len, mem_I, pos_lt (k = 15; HeadOK True)] instances 5, failures 0
+[root_bounds, root_lens, root_len, mem_I, pos_lt (k = 18; HeadOK True)] instances 5, failures 0
+[root_bounds, root_lens, root_len, mem_I, pos_lt (k = 19; HeadOK True)] instances 5, failures 0
+   len_eq, mem_I: proved in LEAN610/conj6 (copied statements), not re-tested
+   k = 14: Big false, skipped
+   k = 15: Big false, skipped
+[injOn_S0 (k = 18)] instances 9592, failures 0
+[injOn_S1 (k = 18)] instances 9592, failures 0
+[injOn_T0 (k = 18)] instances 2616, failures 0
+[injOn_T1 (k = 18)] instances 5014, failures 0
+[injOn_T2 (k = 18)] instances 2616, failures 0
+[ph_S0 (k = 18)] instances 9592, failures 0
+[ph_S1 (k = 18)] instances 9592, failures 0
+[ph_T0 (k = 18)] instances 2616, failures 0
+[ph_T2 (k = 18)] instances 2616, failures 0
+[ph_T1 (k = 18)] instances 5014, failures 0
+[phT1_pre (k = 18)] instances 5014, failures 0
+[Gset_card (k = 18)] instances 1, failures 0 ; |Gset| = 29430 = 0.11227 b; |IS| 9592, |IT02| 2616, |IT1all| 5014, |IT1| 5014, Lam 481
+[card_IT1 (k = 18)] instances 1, failures 0
+[card_rows (k = 18)] instances 1, failures 0
+   time 0 s
+[injOn_S0 (k = 19)] instances 36672, failures 0
+[injOn_S1 (k = 19)] instances 36672, failures 0
+[injOn_T0 (k = 19)] instances 12606, failures 0
+[injOn_T1 (k = 19)] instances 24639, failures 0
+[injOn_T2 (k = 19)] instances 12606, failures 0
+[ph_S0 (k = 19)] instances 36672, failures 0
+[ph_S1 (k = 19)] instances 36672, failures 0
+[ph_T0 (k = 19)] instances 12606, failures 0
+[ph_T2 (k = 19)] instances 12606, failures 0
+[ph_T1 (k = 19)] instances 24628, failures 0
+[phT1_pre (k = 19)] instances 24639, failures 0
+[Gset_card (k = 19)] instances 1, failures 0 ; |Gset| = 123184 = 0.23495 b; |IS| 36672, |IT02| 12606, |IT1all| 24639, |IT1| 24628, Lam 756
+[card_IT1 (k = 19)] instances 1, failures 0
+[card_rows (k = 19)] instances 1, failures 0
+   time 0 s
+[card_rows (every k <= 47 with Side)] instances 24, failures 0
+[ph_S0, ph_S1, ph_T0, ph_T2, ph_T1, phT1_pre (36 <= k <= 120, extreme and random (i, r))] instances 816255, failures 0
+[Gset_sub (k = 14)] instances 1, failures 0 ; |Gset| = 1576, distinctLetters = 3871 = 0.23627 b, HeadOK True, Big False
+[Gset_sub (k = 15)] instances 1, failures 0 ; |Gset| = 6239, distinctLetters = 12256 = 0.37402 b, HeadOK True, Big False
+[Gset_sub (k = 18)] instances 1, failures 0 ; |Gset| = 29430, distinctLetters = 67570 = 0.25776 b, HeadOK True, Big True
+[Gset_sub (k = 19)] instances 1, failures 0 ; |Gset| = 123184, distinctLetters = 210831 = 0.40213 b, HeadOK True, Big True
+sections EFGH done in 19 s; total failures 0

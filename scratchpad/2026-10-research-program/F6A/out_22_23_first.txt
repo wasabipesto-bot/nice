@@ -1,0 +1,56 @@
+[AN_cast, p_root, GG_pow (k = 22)] instances 3, failures 0
+[cube_split, sq_split (k = 22, sampled positions)] instances 190, failures 0
+[cube_raw, sq_raw (k = 22, every used position)] instances 810840, failures 0
+[dig_T0 (k = 22, every used position)] instances 153780, failures 0
+[dig_T1 (k = 22, every used position)] instances 153780, failures 0
+[dig_T2 (k = 22, every used position)] instances 153780, failures 0
+[dig_S0 (k = 22, every used position)] instances 174750, failures 0
+[dig_S1 (k = 22, every used position)] instances 174750, failures 0
+   control (k = 22): rows m - 12 <= r < m of third 0 (excluded by rowsC): formula fails at 24440 of 41940; time 150 s
+[AN_cast, p_root, GG_pow (k = 23)] instances 3, failures 0
+[cube_split, sq_split (k = 23, sampled positions)] instances 190, failures 0
+[cube_raw, sq_raw (k = 23, every used position)] instances 2660750, failures 0
+[dig_T0 (k = 23, every used position)] instances 495450, failures 0
+[dig_T1 (k = 23, every used position)] instances 495450, failures 0
+[dig_T2 (k = 23, every used position)] instances 495450, failures 0
+[dig_S0 (k = 23, every used position)] instances 587200, failures 0
+[dig_S1 (k = 23, every used position)] instances 587200, failures 0
+   control (k = 23): rows m - 12 <= r < m of third 0 (excluded by rowsC): formula fails at 64224 of 110100; time 512 s
+[root_bounds, root_lens, root_len, mem_I, pos_lt (k = 22; HeadOK True)] instances 5, failures 0
+[root_bounds, root_lens, root_len, mem_I, pos_lt (k = 23; HeadOK True)] instances 5, failures 0
+   len_eq, mem_I: proved in LEAN610/conj6 (copied statements), not re-tested
+[injOn_S0 (k = 22)] instances 174750, failures 0
+[injOn_S1 (k = 22)] instances 174750, failures 0
+[injOn_T0 (k = 22)] instances 76890, failures 0
+[injOn_T1 (k = 22)] instances 153780, failures 0
+[injOn_T2 (k = 22)] instances 76890, failures 0
+[ph_S0 (k = 22)] instances 174750, failures 0
+[ph_S1 (k = 22)] instances 174750, failures 0
+[ph_T0 (k = 22)] instances 76890, failures 0
+[ph_T2 (k = 22)] instances 76890, failures 0
+[ph_T1 (k = 22)] instances 153780, failures 0
+[phT1_pre (k = 22)] instances 153780, failures 0
+[Gset_card (k = 22)] instances 1, failures 0 ; |Gset| = 657060 = 0.15666 b; |IS| 174750, |IT02| 76890, |IT1all| 153780, |IT1| 153780, Lam 0
+[card_IT1 (k = 22)] instances 1, failures 0
+[card_rows (k = 22)] instances 1, failures 0
+   time 7 s
+[injOn_S0 (k = 23)] instances 587200, failures 0
+[injOn_S1 (k = 23)] instances 587200, failures 0
+[injOn_T0 (k = 23)] instances 247725, failures 0
+[injOn_T1 (k = 23)] instances 495450, failures 0
+[injOn_T2 (k = 23)] instances 247725, failures 0
+[ph_S0 (k = 23)] instances 587200, failures 0
+[ph_S1 (k = 23)] instances 587200, failures 0
+[ph_T0 (k = 23)] instances 247725, failures 0
+[ph_T2 (k = 23)] instances 247725, failures 0
+[ph_T1 (k = 23)] instances 495450, failures 0
+[phT1_pre (k = 23)] instances 495450, failures 0
+[Gset_card (k = 23)] instances 1, failures 0 ; |Gset| = 2165300 = 0.25812 b; |IS| 587200, |IT02| 247725, |IT1all| 495450, |IT1| 495450, Lam 0
+[card_IT1 (k = 23)] instances 1, failures 0
+[card_rows (k = 23)] instances 1, failures 0
+   time 25 s
+[card_rows (every k <= 47 with Side)] instances 24, failures 0
+[ph_S0, ph_S1, ph_T0, ph_T2, ph_T1, phT1_pre (36 <= k <= 120, extreme and random (i, r))] instances 816435, failures 0
+[Gset_sub (k = 22)] instances 1, failures 0 ; |Gset| = 657060, distinctLetters = 1078193 = 0.25706 b, HeadOK True, Big True
+[Gset_sub (k = 23)] instances 1, failures 0 ; |Gset| = 2165300, distinctLetters = 3350610 = 0.39942 b, HeadOK True, Big True
+sections EFGH done in 1109 s; total failures 0

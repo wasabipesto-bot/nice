@@ -1,0 +1,147 @@
+WORD b=1009 m=1008 a=2 c=3 u=101 v=101 L0=19.979
+LIN p=2 lo=0 hi=101 X=-9 N=98 g=9 nsub=1 distinct=1 W=2.8488 W/L0^2=0.00714 maxnz=0.09563
+LIN p=2 lo=101 hi=202 X=-3 N=98 g=3 nsub=1 distinct=1 W=3.5621 W/L0^2=0.00892 maxnz=0.08401
+LIN p=2 lo=202 hi=303 X=8 N=98 g=8 nsub=1 distinct=1 W=3.6026 W/L0^2=0.00903 maxnz=0.09445
+LIN p=2 lo=303 hi=404 X=4 N=97 g=4 nsub=1 distinct=1 W=2.8447 W/L0^2=0.00713 maxnz=0.09468
+LIN p=3 lo=101 hi=202 X=0 N=97 g=1008 nsub=1 distinct=1 W=4.2114 W/L0^2=0.01055 maxnz=0.09422
+QUAD lo=0 hi=101 X=27 Xmodm=27 N=97 g=9 q=1 tau=27 K=27 distinct=0 W=8.1382 maxnz=0.081782 gamma=0.09613
+  ALL3 J0=5 R0=9 lifted=132 multi=0 max_z2C/4K=0.00346 (h=443 |C|=0.012595) max|C>=.02=0.00101 max|C>=.005=0.00346
+  MODE h=112 |C|=0.081782 resid=2.41e-05 j*=0 share=1.0003 second=0.0049 rest/|C|=0.0043 r=9 p=1 d=1 e0=54 |c|=0.9799 2|c|r/|e0|=0.32662 prem=1 nowrap=1 z=0.1111 z2C/4K=0.00001
+  MODE h=224 |C|=0.047204 resid=4.63e-05 j*=0 share=1.0036 second=0.0402 rest/|C|=0.0382 r=9 p=2 d=1 e0=108 |c|=0.9209 2|c|r/|e0|=0.15348 prem=1 nowrap=1 z=0.2222 z2C/4K=0.00002
+  MODE h=32 |C|=0.036146 resid=5.63e-06 j*=0 share=1.0151 second=0.0141 rest/|C|=0.0152 r=63 p=2 d=7 e0=108 |c|=0.9983 2|c|r/|e0|=1.16474 prem=1 nowrap=1 z=0.0317 z2C/4K=0.00000
+  MODE h=16 |C|=0.035939 resid=1.66e-06 j*=0 share=0.9943 second=0.0040 rest/|C|=0.0096 r=63 p=1 d=7 e0=54 |c|=0.9996 2|c|r/|e0|=2.33237 prem=1 nowrap=1 z=0.0159 z2C/4K=0.00000
+  MODE h=80 |C|=0.035294 resid=1.48e-05 j*=0 share=0.9656 second=0.0245 rest/|C|=0.0353 r=63 p=5 d=7 e0=270 |c|=0.9897 2|c|r/|e0|=0.46186 prem=1 nowrap=1 z=0.0794 z2C/4K=0.00000
+  MODE h=48 |C|=0.034613 resid=8.02e-06 j*=0 share=0.9915 second=0.0266 rest/|C|=0.0173 r=21 p=1 d=7 e0=54 |c|=0.9963 2|c|r/|e0|=0.77489 prem=1 nowrap=1 z=0.0476 z2C/4K=0.00000
+  MODE h=64 |C|=0.034267 resid=7.25e-06 j*=0 share=1.0203 second=0.0265 rest/|C|=0.0314 r=63 p=4 d=7 e0=216 |c|=0.9934 2|c|r/|e0|=0.57948 prem=1 nowrap=1 z=0.0635 z2C/4K=0.00000
+  MODE h=128 |C|=0.031060 resid=1.78e-05 j*=0 share=0.9570 second=0.0419 rest/|C|=0.0486 r=63 p=8 d=7 e0=432 |c|=0.9737 2|c|r/|e0|=0.28401 prem=1 nowrap=1 z=0.1270 z2C/4K=0.00000
+  MODE h=96 |C|=0.030313 resid=8.46e-06 j*=0 share=1.0339 second=0.0341 rest/|C|=0.0820 r=21 p=2 d=7 e0=108 |c|=0.9852 2|c|r/|e0|=0.38312 prem=1 nowrap=1 z=0.0952 z2C/4K=0.00000
+  MODE h=144 |C|=0.026626 resid=2.44e-05 j*=0 share=1.0570 second=0.0881 rest/|C|=0.0629 r=7 p=1 d=7 e0=54 |c|=0.9668 2|c|r/|e0|=0.25066 prem=1 nowrap=1 z=0.1429 z2C/4K=0.00001
+  MODE h=176 |C|=0.023760 resid=1.64e-05 j*=0 share=1.0712 second=0.0628 rest/|C|=0.0920 r=63 p=11 d=7 e0=-414 |c|=0.9507 2|c|r/|e0|=0.28934 prem=1 nowrap=0 z=0.1746 z2C/4K=0.00001
+  MODE h=160 |C|=0.023642 resid=3.45e-05 j*=0 share=1.0277 second=0.1268 rest/|C|=0.0381 r=63 p=10 d=7 e0=-468 |c|=0.9591 2|c|r/|e0|=0.25823 prem=1 nowrap=0 z=0.1587 z2C/4K=0.00001
+  MODE h=192 |C|=0.023117 resid=3.53e-05 j*=0 share=0.9506 second=0.0603 rest/|C|=0.0731 r=21 p=4 d=7 e0=216 |c|=0.9415 2|c|r/|e0|=0.18307 prem=1 nowrap=1 z=0.1905 z2C/4K=0.00001
+  MODE h=317 |C|=0.018719 resid=1.74e-05 j*=0 share=0.6884 second=0.3389 rest/|C|=0.3789 r=1008 p=317 d=112 e0=-18 |c|=0.8454 2|c|r/|e0|=94.68092 prem=1 nowrap=0 z=0.3145 z2C/4K=0.00002
+  MODE h=375 |C|=0.018445 resid=7.79e-05 j*=0 share=0.5757 second=0.3080 rest/|C|=0.4277 r=336 p=125 d=112 e0=-306 |c|=0.7878 2|c|r/|e0|=1.73003 prem=1 nowrap=0 z=0.3720 z2C/4K=0.00002
+  MODE h=208 |C|=0.018444 resid=1.94e-05 j*=0 share=1.0462 second=0.1628 rest/|C|=0.2528 r=63 p=13 d=7 e0=-306 |c|=0.9315 2|c|r/|e0|=0.38358 prem=1 nowrap=0 z=0.2063 z2C/4K=0.00001
+  MODE h=450 |C|=0.018364 resid=6.11e-05 j*=0 share=0.4607 second=0.4147 rest/|C|=0.5423 r=56 p=25 d=56 e0=342 |c|=0.7035 2|c|r/|e0|=0.23038 prem=0 nowrap=0 z=0.4464 z2C/4K=0.00003
+  MODE h=381 |C|=0.018314 resid=3.22e-05 j*=0 share=0.5423 second=0.4583 rest/|C|=0.5269 r=336 p=127 d=112 e0=-198 |c|=0.7814 2|c|r/|e0|=2.65209 prem=0 nowrap=0 z=0.3780 z2C/4K=0.00002
+  MODE h=454 |C|=0.018168 resid=1.64e-05 j*=0 share=0.6262 second=0.2887 rest/|C|=0.4987 r=504 p=227 d=56 e0=162 |c|=0.6987 2|c|r/|e0|=4.34751 prem=1 nowrap=0 z=0.4504 z2C/4K=0.00003
+  MODE h=240 |C|=0.018149 resid=4.45e-05 j*=0 share=0.9181 second=0.1322 rest/|C|=0.1215 r=21 p=5 d=7 e0=270 |c|=0.9095 2|c|r/|e0|=0.14148 prem=1 nowrap=1 z=0.2381 z2C/4K=0.00001
+  MODE h=390 |C|=0.017961 resid=2.99e-05 j*=0 share=0.5307 second=0.4066 rest/|C|=0.5837 r=168 p=65 d=56 e0=486 |c|=0.7717 2|c|r/|e0|=0.53355 prem=0 nowrap=0 z=0.3869 z2C/4K=0.00002
+  MODE h=263 |C|=0.017953 resid=5.85e-05 j*=0 share=0.6419 second=0.2560 rest/|C|=0.3629 r=1008 p=263 d=112 e0=90 |c|=0.8919 2|c|r/|e0|=19.97923 prem=1 nowrap=0 z=0.2609 z2C/4K=0.00001
+  MODE h=493 |C|=0.017897 resid=2.77e-05 j*=-1 share=0.4788 second=0.4089 rest/|C|=0.9214 r=84 p=-43 d=28 e0=-306 |c|=0.6220 2|c|r/|e0|=0.34151 prem=0 nowrap=0 z=-0.5119 z2C/4K=0.00004
+  MODE h=461 |C|=0.017894 resid=9.38e-06 j*=-1 share=0.5215 second=0.2769 rest/|C|=0.6201 r=252 p=-137 d=28 e0=-342 |c|=0.5807 2|c|r/|e0|=0.85579 prem=0 nowrap=0 z=-0.5437 z2C/4K=0.00005
+  SUM dftmaxerr=3.90e-17 shift: checked=9624 viol=0 maxratio=0.3082 | drift: checked=9622 viol=0 maxratio=0.6333 | single-bin premise holds for 19 modes, viol=0 maxratio=0.3076 | (3) with premises: 12 modes, viol=0 max=0.00002
+  FORCE anchor(lo=0 N=98 beta=0.09713 W=2.849 distinct=1) inner=0.012884 beta*gamma=0.009337 parseval_err=8.20e-18  maxnz*(W-beta)=0.225039 >= |inner-bg|=0.003547 : ok ; bg/W=0.003278
+QUAD lo=202 hi=303 X=-45 Xmodm=963 N=97 g=9 q=22 tau=18 K=22 distinct=0 W=8.5168 maxnz=0.060532 gamma=0.09613
+  ALL3 J0=5 R0=9 lifted=132 multi=0 max_z2C/4K=0.00584 (h=499 |C|=0.016998) max|C>=.02=0.00307 max|C>=.005=0.00584
+  MODE h=112 |C|=0.060532 resid=1.80e-04 j*=0 share=1.0277 second=0.0231 rest/|C|=0.0287 r=9 p=1 d=1 e0=-90 |c|=0.9799 2|c|r/|e0|=0.19597 prem=1 nowrap=0 z=0.1111 z2C/4K=0.00001
+  MODE h=16 |C|=0.037162 resid=1.04e-05 j*=0 share=0.9990 second=0.0042 rest/|C|=0.0013 r=63 p=1 d=7 e0=-90 |c|=0.9996 2|c|r/|e0|=1.39942 prem=1 nowrap=0 z=0.0159 z2C/4K=0.00000
+  MODE h=32 |C|=0.035195 resid=5.21e-05 j*=0 share=1.0031 second=0.0109 rest/|C|=0.0105 r=63 p=2 d=7 e0=-180 |c|=0.9983 2|c|r/|e0|=0.69884 prem=1 nowrap=0 z=0.0317 z2C/4K=0.00000
+  MODE h=48 |C|=0.032374 resid=5.01e-05 j*=0 share=1.0462 second=0.0228 rest/|C|=0.0496 r=21 p=1 d=7 e0=-90 |c|=0.9963 2|c|r/|e0|=0.46493 prem=1 nowrap=0 z=0.0476 z2C/4K=0.00000
+  MODE h=64 |C|=0.031637 resid=6.82e-05 j*=0 share=0.9684 second=0.0282 rest/|C|=0.0386 r=63 p=4 d=7 e0=-360 |c|=0.9934 2|c|r/|e0|=0.34769 prem=1 nowrap=0 z=0.0635 z2C/4K=0.00000
+  MODE h=80 |C|=0.027331 resid=1.36e-04 j*=0 share=1.0307 second=0.0383 rest/|C|=0.0865 r=63 p=5 d=7 e0=-450 |c|=0.9897 2|c|r/|e0|=0.27711 prem=1 nowrap=0 z=0.0794 z2C/4K=0.00000
+  MODE h=96 |C|=0.026555 resid=7.15e-05 j*=0 share=0.9617 second=0.0335 rest/|C|=0.0436 r=21 p=2 d=7 e0=-180 |c|=0.9852 2|c|r/|e0|=0.22987 prem=1 nowrap=0 z=0.0952 z2C/4K=0.00000
+  MODE h=128 |C|=0.022747 resid=8.10e-05 j*=0 share=0.9405 second=0.0652 rest/|C|=0.0918 r=63 p=8 d=7 e0=288 |c|=0.9737 2|c|r/|e0|=0.42601 prem=1 nowrap=0 z=0.1270 z2C/4K=0.00000
+  MODE h=336 |C|=0.021988 resid=5.75e-04 j*=0 share=0.7854 second=0.1273 rest/|C|=0.3254 r=3 p=1 d=1 e0=-90 |c|=0.8273 2|c|r/|e0|=0.05515 prem=1 nowrap=0 z=0.3333 z2C/4K=0.00003
+  MODE h=316 |C|=0.021954 resid=1.02e-04 j*=0 share=0.5171 second=0.4228 rest/|C|=0.5765 r=252 p=79 d=28 e0=-54 |c|=0.8463 2|c|r/|e0|=7.89873 prem=0 nowrap=0 z=0.3135 z2C/4K=0.00002
+  MODE h=340 |C|=0.020091 resid=4.69e-04 j*=0 share=0.6029 second=0.2186 rest/|C|=0.4023 r=252 p=85 d=28 e0=414 |c|=0.8234 2|c|r/|e0|=1.00242 prem=1 nowrap=0 z=0.3373 z2C/4K=0.00003
+  MODE h=428 |C|=0.019918 resid=1.63e-04 j*=0 share=0.6517 second=0.3666 rest/|C|=0.5783 r=252 p=107 d=28 e0=450 |c|=0.7292 2|c|r/|e0|=0.81673 prem=0 nowrap=0 z=0.4246 z2C/4K=0.00004
+  MODE h=226 |C|=0.019725 resid=1.50e-04 j*=0 share=0.7694 second=0.0938 rest/|C|=0.2344 r=504 p=113 d=56 e0=-90 |c|=0.9195 2|c|r/|e0|=10.29834 prem=1 nowrap=0 z=0.2242 z2C/4K=0.00001
+  MODE h=452 |C|=0.019532 resid=4.75e-04 j*=0 share=0.6317 second=0.3197 rest/|C|=0.3685 r=252 p=113 d=28 e0=-90 |c|=0.7011 2|c|r/|e0|=3.92611 prem=1 nowrap=0 z=0.4484 z2C/4K=0.00004
+  MODE h=194 |C|=0.018918 resid=2.40e-04 j*=0 share=0.8494 second=0.1364 rest/|C|=0.1587 r=504 p=97 d=56 e0=342 |c|=0.9403 2|c|r/|e0|=2.77138 prem=1 nowrap=0 z=0.1925 z2C/4K=0.00001
+  MODE h=380 |C|=0.018874 resid=3.77e-04 j*=0 share=0.6557 second=0.3266 rest/|C|=0.4716 r=252 p=95 d=28 e0=-486 |c|=0.7825 2|c|r/|e0|=0.81147 prem=1 nowrap=0 z=0.3770 z2C/4K=0.00003
+  MODE h=214 |C|=0.018662 resid=2.29e-04 j*=0 share=0.8502 second=0.1381 rest/|C|=0.3000 r=504 p=107 d=56 e0=450 |c|=0.9276 2|c|r/|e0|=2.07790 prem=1 nowrap=0 z=0.2123 z2C/4K=0.00001
+  MODE h=377 |C|=0.018625 resid=5.33e-04 j*=0 share=0.4374 second=0.3701 rest/|C|=0.7221 r=1008 p=377 d=112 e0=342 |c|=0.7857 2|c|r/|e0|=4.63132 prem=0 nowrap=0 z=0.3740 z2C/4K=0.00003
+  MODE h=206 |C|=0.018006 resid=3.33e-04 j*=0 share=0.6541 second=0.2019 rest/|C|=0.3503 r=504 p=103 d=56 e0=-198 |c|=0.9328 2|c|r/|e0|=4.74896 prem=1 nowrap=0 z=0.2044 z2C/4K=0.00001
+  MODE h=313 |C|=0.017938 resid=3.78e-04 j*=0 share=0.5260 second=0.3684 rest/|C|=0.4742 r=1008 p=313 d=112 e0=54 |c|=0.8491 2|c|r/|e0|=31.69818 prem=1 nowrap=0 z=0.3105 z2C/4K=0.00002
+  MODE h=146 |C|=0.017932 resid=8.30e-05 j*=0 share=0.8581 second=0.1233 rest/|C|=0.1663 r=504 p=73 d=56 e0=486 |c|=0.9659 2|c|r/|e0|=2.00338 prem=1 nowrap=0 z=0.1448 z2C/4K=0.00000
+  MODE h=460 |C|=0.017827 resid=1.75e-04 j*=0 share=0.6280 second=0.2994 rest/|C|=0.3744 r=252 p=115 d=28 e0=-270 |c|=0.6915 2|c|r/|e0|=1.29083 prem=1 nowrap=0 z=0.4563 z2C/4K=0.00004
+  MODE h=387 |C|=0.017530 resid=2.79e-04 j*=0 share=0.6045 second=0.3227 rest/|C|=0.3955 r=112 p=43 d=112 e0=162 |c|=0.7750 2|c|r/|e0|=1.07159 prem=1 nowrap=0 z=0.3839 z2C/4K=0.00003
+  MODE h=166 |C|=0.017160 resid=2.57e-04 j*=0 share=0.8416 second=0.0826 rest/|C|=0.1740 r=504 p=83 d=56 e0=-414 |c|=0.9561 2|c|r/|e0|=2.32782 prem=1 nowrap=0 z=0.1647 z2C/4K=0.00001
+  SUM dftmaxerr=3.07e-17 shift: checked=9624 viol=0 maxratio=0.3082 | drift: checked=9622 viol=0 maxratio=0.6349 | single-bin premise holds for 21 modes, viol=0 maxratio=0.3987 | (3) with premises: 0 modes, viol=0 max=0.00000
+  FORCE anchor(lo=0 N=98 beta=0.09713 W=2.849 distinct=1) inner=0.020813 beta*gamma=0.009337 parseval_err=4.07e-20  maxnz*(W-beta)=0.166565 >= |inner-bg|=0.011476 : ok ; bg/W=0.003278
+QUAD lo=303 hi=404 X=-10 Xmodm=998 N=97 g=2 q=1 tau=-10 K=10 distinct=0 W=9.0667 maxnz=0.050479 gamma=0.09613
+  ALL3 J0=5 R0=9 lifted=132 multi=0 max_z2C/4K=0.01064 (h=131 |C|=0.017900) max|C>=.02=0.00030 max|C>=.005=0.01064
+  MODE h=168 |C|=0.050479 resid=7.37e-05 j*=0 share=1.0065 second=0.0374 rest/|C|=0.0321 r=6 p=1 d=3 e0=-20 |c|=0.9550 2|c|r/|e0|=0.57301 prem=1 nowrap=1 z=0.1667 z2C/4K=0.00004
+  MODE h=504 |C|=0.047697 resid=8.03e-05 j*=0 share=0.8482 second=0.1358 rest/|C|=0.1721 r=2 p=1 d=1 e0=-20 |c|=0.6373 2|c|r/|e0|=0.12745 prem=1 nowrap=1 z=0.5000 z2C/4K=0.00030
+  MODE h=336 |C|=0.042989 resid=1.20e-04 j*=0 share=0.9073 second=0.0926 rest/|C|=0.0939 r=3 p=1 d=3 e0=-20 |c|=0.8273 2|c|r/|e0|=0.24820 prem=1 nowrap=1 z=0.3333 z2C/4K=0.00012
+  MODE h=72 |C|=0.038294 resid=1.68e-05 j*=0 share=0.9467 second=0.0338 rest/|C|=0.0595 r=14 p=1 d=7 e0=-20 |c|=0.9916 2|c|r/|e0|=1.38830 prem=1 nowrap=1 z=0.0714 z2C/4K=0.00000
+  MODE h=144 |C|=0.034457 resid=2.70e-05 j*=0 share=0.9641 second=0.0290 rest/|C|=0.0822 r=7 p=1 d=7 e0=-20 |c|=0.9668 2|c|r/|e0|=0.67678 prem=1 nowrap=1 z=0.1429 z2C/4K=0.00002
+  MODE h=216 |C|=0.033875 resid=7.10e-06 j*=0 share=0.8961 second=0.0594 rest/|C|=0.1755 r=14 p=3 d=7 e0=-60 |c|=0.9263 2|c|r/|e0|=0.43227 prem=1 nowrap=1 z=0.2143 z2C/4K=0.00004
+  MODE h=56 |C|=0.031586 resid=1.61e-05 j*=0 share=0.9947 second=0.0162 rest/|C|=0.0076 r=18 p=1 d=9 e0=-20 |c|=0.9949 2|c|r/|e0|=1.79089 prem=1 nowrap=1 z=0.0556 z2C/4K=0.00000
+  MODE h=112 |C|=0.030698 resid=3.32e-05 j*=0 share=1.0256 second=0.0415 rest/|C|=0.0787 r=9 p=1 d=9 e0=-20 |c|=0.9799 2|c|r/|e0|=0.88187 prem=1 nowrap=1 z=0.1111 z2C/4K=0.00001
+  MODE h=280 |C|=0.030465 resid=5.22e-05 j*=0 share=0.8118 second=0.1353 rest/|C|=0.2111 r=18 p=5 d=9 e0=-100 |c|=0.8781 2|c|r/|e0|=0.31610 prem=1 nowrap=1 z=0.2778 z2C/4K=0.00006
+  MODE h=360 |C|=0.029396 resid=7.55e-05 j*=0 share=0.8351 second=0.2096 rest/|C|=0.3704 r=14 p=5 d=7 e0=-100 |c|=0.8034 2|c|r/|e0|=0.22494 prem=1 nowrap=1 z=0.3571 z2C/4K=0.00009
+  MODE h=392 |C|=0.025643 resid=1.01e-04 j*=0 share=0.7547 second=0.2731 rest/|C|=0.3012 r=18 p=7 d=9 e0=-140 |c|=0.7696 2|c|r/|e0|=0.19789 prem=1 nowrap=1 z=0.3889 z2C/4K=0.00010
+  MODE h=224 |C|=0.025213 resid=5.67e-05 j*=0 share=1.0385 second=0.1589 rest/|C|=0.1388 r=9 p=2 d=9 e0=-40 |c|=0.9209 2|c|r/|e0|=0.41440 prem=1 nowrap=1 z=0.2222 z2C/4K=0.00003
+  MODE h=24 |C|=0.023179 resid=5.40e-06 j*=0 share=1.0045 second=0.0071 rest/|C|=0.0074 r=42 p=1 d=21 e0=-20 |c|=0.9991 2|c|r/|e0|=4.19609 prem=1 nowrap=1 z=0.0238 z2C/4K=0.00000
+  MODE h=48 |C|=0.023078 resid=5.99e-06 j*=0 share=0.9838 second=0.0177 rest/|C|=0.0370 r=21 p=1 d=21 e0=-20 |c|=0.9963 2|c|r/|e0|=2.09219 prem=1 nowrap=1 z=0.0476 z2C/4K=0.00000
+  MODE h=288 |C|=0.021840 resid=7.26e-05 j*=0 share=1.2919 second=0.1187 rest/|C|=0.3541 r=7 p=2 d=7 e0=-40 |c|=0.8713 2|c|r/|e0|=0.30495 prem=1 nowrap=1 z=0.2857 z2C/4K=0.00004
+  MODE h=192 |C|=0.021349 resid=5.51e-05 j*=0 share=0.8955 second=0.0949 rest/|C|=0.1566 r=21 p=4 d=21 e0=-80 |c|=0.9415 2|c|r/|e0|=0.49428 prem=1 nowrap=1 z=0.1905 z2C/4K=0.00002
+  MODE h=240 |C|=0.020364 resid=4.44e-05 j*=0 share=0.8926 second=0.0902 rest/|C|=0.1076 r=21 p=5 d=21 e0=-100 |c|=0.9095 2|c|r/|e0|=0.38199 prem=1 nowrap=1 z=0.2381 z2C/4K=0.00003
+  MODE h=408 |C|=0.020023 resid=3.16e-05 j*=0 share=0.5403 second=0.2721 rest/|C|=0.4657 r=42 p=17 d=21 e0=-340 |c|=0.7519 2|c|r/|e0|=0.18577 prem=1 nowrap=1 z=0.4048 z2C/4K=0.00008
+  MODE h=221 |C|=0.019831 resid=5.31e-05 j*=0 share=0.8819 second=0.1829 rest/|C|=0.1585 r=1008 p=221 d=504 e0=-388 |c|=0.9229 2|c|r/|e0|=4.79545 prem=1 nowrap=0 z=0.2192 z2C/4K=0.00002
+  MODE h=307 |C|=0.019533 resid=9.44e-05 j*=0 share=0.8926 second=0.0711 rest/|C|=0.2252 r=1008 p=307 d=504 e0=-92 |c|=0.8545 2|c|r/|e0|=18.72529 prem=1 nowrap=0 z=0.3046 z2C/4K=0.00005
+  MODE h=179 |C|=0.018955 resid=4.63e-05 j*=0 share=0.8288 second=0.1251 rest/|C|=0.1746 r=1008 p=179 d=504 e0=452 |c|=0.9490 2|c|r/|e0|=4.23284 prem=1 nowrap=0 z=0.1776 z2C/4K=0.00001
+  MODE h=335 |C|=0.018315 resid=5.21e-05 j*=0 share=0.5762 second=0.2738 rest/|C|=0.4442 r=1008 p=335 d=504 e0=356 |c|=0.8283 2|c|r/|e0|=4.69053 prem=1 nowrap=0 z=0.3323 z2C/4K=0.00005
+  MODE h=96 |C|=0.018253 resid=2.60e-05 j*=0 share=1.0566 second=0.0769 rest/|C|=0.0844 r=21 p=2 d=21 e0=-40 |c|=0.9852 2|c|r/|e0|=1.03443 prem=1 nowrap=1 z=0.0952 z2C/4K=0.00000
+  MODE h=103 |C|=0.018183 resid=3.79e-05 j*=0 share=0.9225 second=0.0721 rest/|C|=0.0821 r=1008 p=103 d=504 e0=-44 |c|=0.9829 2|c|r/|e0|=45.03683 prem=1 nowrap=0 z=0.1022 z2C/4K=0.00000
+  SUM dftmaxerr=2.80e-17 shift: checked=9624 viol=0 maxratio=0.2903 | drift: checked=9624 viol=0 maxratio=0.6349 | single-bin premise holds for 24 modes, viol=0 maxratio=0.3742 | (3) with premises: 19 modes, viol=0 max=0.00030
+  FORCE anchor(lo=0 N=98 beta=0.09713 W=2.849 distinct=1) inner=0.004955 beta*gamma=0.009337 parseval_err=5.23e-18  maxnz*(W-beta)=0.138902 >= |inner-bg|=0.004382 : ok ; bg/W=0.003278
+QUAD lo=404 hi=505 X=20 Xmodm=20 N=97 g=4 q=1 tau=20 K=20 distinct=0 W=8.9606 maxnz=0.060094 gamma=0.09613
+  ALL3 J0=5 R0=9 lifted=132 multi=0 max_z2C/4K=0.00720 (h=108 |C|=0.034089) max|C>=.02=0.00720 max|C>=.005=0.00720
+  MODE h=252 |C|=0.060094 resid=2.80e-05 j*=0 share=0.9514 second=0.0669 rest/|C|=0.0818 r=4 p=1 d=1 e0=40 |c|=0.9005 2|c|r/|e0|=0.18010 prem=1 nowrap=1 z=0.2500 z2C/4K=0.00005
+  MODE h=84 |C|=0.053361 resid=8.12e-06 j*=0 share=0.9762 second=0.0097 rest/|C|=0.0293 r=12 p=1 d=3 e0=40 |c|=0.9886 2|c|r/|e0|=0.59318 prem=1 nowrap=1 z=0.0833 z2C/4K=0.00000
+  MODE h=168 |C|=0.043892 resid=2.14e-05 j*=0 share=1.0069 second=0.0346 rest/|C|=0.0069 r=6 p=1 d=3 e0=40 |c|=0.9550 2|c|r/|e0|=0.28651 prem=1 nowrap=1 z=0.1667 z2C/4K=0.00002
+  MODE h=36 |C|=0.035535 resid=5.25e-06 j*=0 share=1.0114 second=0.0083 rest/|C|=0.0170 r=28 p=1 d=7 e0=40 |c|=0.9979 2|c|r/|e0|=1.39707 prem=1 nowrap=1 z=0.0357 z2C/4K=0.00000
+  MODE h=72 |C|=0.034410 resid=2.73e-06 j*=0 share=1.0087 second=0.0137 rest/|C|=0.0119 r=14 p=1 d=7 e0=40 |c|=0.9916 2|c|r/|e0|=0.69415 prem=1 nowrap=1 z=0.0714 z2C/4K=0.00000
+  MODE h=108 |C|=0.034089 resid=1.29e-05 j*=0 share=0.9913 second=0.0290 rest/|C|=0.0089 r=28 p=3 d=7 e0=120 |c|=0.9813 2|c|r/|e0|=0.45792 prem=1 nowrap=1 z=0.1071 z2C/4K=0.00000
+  MODE h=56 |C|=0.032573 resid=1.24e-05 j*=0 share=0.9955 second=0.0259 rest/|C|=0.0128 r=18 p=1 d=9 e0=40 |c|=0.9949 2|c|r/|e0|=0.89545 prem=1 nowrap=1 z=0.0556 z2C/4K=0.00000
+  MODE h=28 |C|=0.032028 resid=4.27e-06 j*=0 share=0.9882 second=0.0160 rest/|C|=0.0209 r=36 p=1 d=9 e0=40 |c|=0.9987 2|c|r/|e0|=1.79772 prem=1 nowrap=1 z=0.0278 z2C/4K=0.00000
+  MODE h=144 |C|=0.030696 resid=1.77e-05 j*=0 share=1.0277 second=0.0245 rest/|C|=0.0277 r=7 p=1 d=7 e0=40 |c|=0.9668 2|c|r/|e0|=0.33839 prem=1 nowrap=1 z=0.1429 z2C/4K=0.00001
+  MODE h=216 |C|=0.028890 resid=5.44e-05 j*=0 share=0.8122 second=0.1177 rest/|C|=0.1889 r=14 p=3 d=7 e0=120 |c|=0.9263 2|c|r/|e0|=0.21614 prem=1 nowrap=1 z=0.2143 z2C/4K=0.00002
+  MODE h=140 |C|=0.028526 resid=2.32e-05 j*=0 share=1.0088 second=0.0762 rest/|C|=0.0912 r=36 p=5 d=9 e0=200 |c|=0.9686 2|c|r/|e0|=0.34871 prem=1 nowrap=1 z=0.1389 z2C/4K=0.00001
+  MODE h=180 |C|=0.027643 resid=3.80e-05 j*=0 share=0.9848 second=0.0421 rest/|C|=0.0785 r=28 p=5 d=7 e0=200 |c|=0.9485 2|c|r/|e0|=0.26557 prem=1 nowrap=1 z=0.1786 z2C/4K=0.00001
+  MODE h=112 |C|=0.027538 resid=1.94e-05 j*=0 share=1.0579 second=0.0642 rest/|C|=0.1157 r=9 p=1 d=9 e0=40 |c|=0.9799 2|c|r/|e0|=0.44093 prem=1 nowrap=1 z=0.1111 z2C/4K=0.00000
+  MODE h=336 |C|=0.026502 resid=7.44e-05 j*=0 share=0.7841 second=0.0767 rest/|C|=0.2307 r=3 p=1 d=3 e0=40 |c|=0.8273 2|c|r/|e0|=0.12410 prem=1 nowrap=1 z=0.3333 z2C/4K=0.00004
+  MODE h=196 |C|=0.024202 resid=2.24e-05 j*=0 share=1.0211 second=0.0757 rest/|C|=0.0334 r=36 p=7 d=9 e0=280 |c|=0.9391 2|c|r/|e0|=0.24148 prem=1 nowrap=1 z=0.1944 z2C/4K=0.00001
+  MODE h=48 |C|=0.021544 resid=8.59e-06 j*=0 share=0.9707 second=0.0154 rest/|C|=0.0340 r=21 p=1 d=21 e0=40 |c|=0.9963 2|c|r/|e0|=1.04610 prem=1 nowrap=1 z=0.0476 z2C/4K=0.00000
+  MODE h=224 |C|=0.021511 resid=5.64e-05 j*=0 share=0.9772 second=0.1017 rest/|C|=0.0422 r=9 p=2 d=9 e0=80 |c|=0.9209 2|c|r/|e0|=0.20720 prem=1 nowrap=1 z=0.2222 z2C/4K=0.00001
+  MODE h=24 |C|=0.021067 resid=2.02e-06 j*=0 share=0.9960 second=0.0137 rest/|C|=0.0142 r=42 p=1 d=21 e0=40 |c|=0.9991 2|c|r/|e0|=2.09805 prem=1 nowrap=1 z=0.0238 z2C/4K=0.00000
+  MODE h=132 |C|=0.020567 resid=1.47e-05 j*=0 share=0.9210 second=0.0412 rest/|C|=0.0793 r=84 p=11 d=21 e0=440 |c|=0.9721 2|c|r/|e0|=0.37116 prem=1 nowrap=1 z=0.1310 z2C/4K=0.00000
+  MODE h=288 |C|=0.020510 resid=5.12e-05 j*=0 share=0.9530 second=0.2827 rest/|C|=0.2604 r=7 p=2 d=7 e0=80 |c|=0.8713 2|c|r/|e0|=0.15247 prem=1 nowrap=1 z=0.2857 z2C/4K=0.00002
+  MODE h=280 |C|=0.020491 resid=1.90e-05 j*=0 share=0.8279 second=0.2507 rest/|C|=0.2464 r=18 p=5 d=9 e0=200 |c|=0.8781 2|c|r/|e0|=0.15805 prem=1 nowrap=1 z=0.2778 z2C/4K=0.00002
+  MODE h=498 |C|=0.020403 resid=6.43e-05 j*=-1 share=0.4573 second=0.4464 rest/|C|=0.5496 r=144 p=-73 d=36 e0=104 |c|=0.6284 2|c|r/|e0|=1.74017 prem=0 nowrap=0 z=-0.5069 z2C/4K=0.00007
+  MODE h=156 |C|=0.020303 resid=1.22e-05 j*=0 share=0.9445 second=0.0976 rest/|C|=0.0719 r=84 p=13 d=21 e0=-488 |c|=0.9611 2|c|r/|e0|=0.33088 prem=1 nowrap=0 z=0.1548 z2C/4K=0.00001
+  MODE h=390 |C|=0.020071 resid=6.66e-05 j*=-1 share=0.4047 second=0.3994 rest/|C|=0.6688 r=1008 p=-619 d=252 e0=440 |c|=0.4862 2|c|r/|e0|=2.22784 prem=0 nowrap=0 z=-0.6141 z2C/4K=0.00009
+  SUM dftmaxerr=3.20e-17 shift: checked=9624 viol=0 maxratio=0.2975 | drift: checked=9624 viol=0 maxratio=0.6803 | single-bin premise holds for 22 modes, viol=0 maxratio=0.3337 | (3) with premises: 21 modes, viol=0 max=0.00005
+  FORCE anchor(lo=0 N=98 beta=0.09713 W=2.849 distinct=1) inner=0.008920 beta*gamma=0.009337 parseval_err=1.78e-17  maxnz*(W-beta)=0.165360 >= |inner-bg|=0.000417 : ok ; bg/W=0.003278
+QUAD lo=505 hi=606 X=8 Xmodm=8 N=95 g=8 q=1 tau=8 K=8 distinct=0 W=11.9682 maxnz=0.090656 gamma=0.09415
+  ALL3 J0=5 R0=9 lifted=132 multi=0 max_z2C/4K=0.01607 (h=108 |C|=0.030422) max|C>=.02=0.01607 max|C>=.005=0.01607
+  MODE h=126 |C|=0.090656 resid=8.31e-04 j*=0 share=0.9974 second=0.0073 rest/|C|=0.0524 r=8 p=1 d=1 e0=16 |c|=0.9745 2|c|r/|e0|=0.97455 prem=1 nowrap=1 z=0.1250 z2C/4K=0.00004
+  MODE h=252 |C|=0.080777 resid=1.52e-03 j*=0 share=0.9893 second=0.0164 rest/|C|=0.1041 r=4 p=1 d=1 e0=16 |c|=0.9005 2|c|r/|e0|=0.45025 prem=1 nowrap=1 z=0.2500 z2C/4K=0.00016
+  MODE h=378 |C|=0.066214 resid=1.94e-03 j*=0 share=0.9747 second=0.0289 rest/|C|=0.1538 r=8 p=3 d=1 e0=48 |c|=0.7846 2|c|r/|e0|=0.26154 prem=1 nowrap=1 z=0.3750 z2C/4K=0.00029
+  MODE h=42 |C|=0.054460 resid=1.56e-04 j*=0 share=0.9894 second=0.0108 rest/|C|=0.0256 r=24 p=1 d=3 e0=16 |c|=0.9972 2|c|r/|e0|=2.99146 prem=1 nowrap=1 z=0.0417 z2C/4K=0.00000
+  MODE h=168 |C|=0.052882 resid=6.08e-04 j*=0 share=0.9552 second=0.0386 rest/|C|=0.1021 r=6 p=1 d=3 e0=16 |c|=0.9550 2|c|r/|e0|=0.71626 prem=1 nowrap=1 z=0.1667 z2C/4K=0.00005
+  MODE h=84 |C|=0.051963 resid=3.01e-04 j*=0 share=1.0204 second=0.0240 rest/|C|=0.0515 r=12 p=1 d=3 e0=16 |c|=0.9886 2|c|r/|e0|=1.48296 prem=1 nowrap=1 z=0.0833 z2C/4K=0.00001
+  MODE h=504 |C|=0.049376 resid=2.03e-03 j*=0 share=0.9504 second=0.0502 rest/|C|=0.1992 r=2 p=1 d=1 e0=16 |c|=0.6373 2|c|r/|e0|=0.15931 prem=1 nowrap=1 z=0.5000 z2C/4K=0.00039
+  MODE h=294 |C|=0.047552 resid=9.71e-04 j*=0 share=0.9150 second=0.0682 rest/|C|=0.1790 r=24 p=7 d=3 e0=112 |c|=0.8661 2|c|r/|e0|=0.37118 prem=1 nowrap=1 z=0.2917 z2C/4K=0.00013
+  MODE h=210 |C|=0.045791 resid=6.79e-04 j*=0 share=1.0501 second=0.0672 rest/|C|=0.1305 r=24 p=5 d=3 e0=80 |c|=0.9303 2|c|r/|e0|=0.55815 prem=1 nowrap=1 z=0.2083 z2C/4K=0.00006
+  MODE h=420 |C|=0.039418 resid=1.18e-03 j*=0 share=0.8657 second=0.1149 rest/|C|=0.2563 r=12 p=5 d=3 e0=80 |c|=0.7384 2|c|r/|e0|=0.22152 prem=1 nowrap=1 z=0.4167 z2C/4K=0.00021
+  MODE h=72 |C|=0.037168 resid=1.31e-04 j*=0 share=0.9746 second=0.0210 rest/|C|=0.0255 r=14 p=1 d=7 e0=16 |c|=0.9916 2|c|r/|e0|=1.73538 prem=1 nowrap=1 z=0.0714 z2C/4K=0.00001
+  MODE h=336 |C|=0.036996 resid=9.15e-04 j*=0 share=1.0808 second=0.1205 rest/|C|=0.2138 r=3 p=1 d=3 e0=16 |c|=0.8273 2|c|r/|e0|=0.31024 prem=1 nowrap=1 z=0.3333 z2C/4K=0.00013
+  MODE h=144 |C|=0.036490 resid=8.98e-04 j*=0 share=0.8923 second=0.0459 rest/|C|=0.1386 r=7 p=1 d=7 e0=16 |c|=0.9668 2|c|r/|e0|=0.84598 prem=1 nowrap=1 z=0.1429 z2C/4K=0.00002
+  MODE h=54 |C|=0.036063 resid=1.14e-04 j*=0 share=1.0152 second=0.0152 rest/|C|=0.0152 r=56 p=3 d=7 e0=48 |c|=0.9953 2|c|r/|e0|=2.32236 prem=1 nowrap=1 z=0.0536 z2C/4K=0.00000
+  MODE h=198 |C|=0.035858 resid=2.95e-04 j*=0 share=0.9192 second=0.0609 rest/|C|=0.0817 r=56 p=11 d=7 e0=176 |c|=0.9379 2|c|r/|e0|=0.59681 prem=1 nowrap=1 z=0.1964 z2C/4K=0.00004
+  MODE h=270 |C|=0.035666 resid=1.57e-03 j*=0 share=0.8014 second=0.0770 rest/|C|=0.2584 r=56 p=15 d=7 e0=240 |c|=0.8863 2|c|r/|e0|=0.41361 prem=1 nowrap=1 z=0.2679 z2C/4K=0.00008
+  MODE h=36 |C|=0.035342 resid=1.58e-04 j*=0 share=0.9958 second=0.0104 rest/|C|=0.0096 r=28 p=1 d=7 e0=16 |c|=0.9979 2|c|r/|e0|=3.49268 prem=1 nowrap=1 z=0.0357 z2C/4K=0.00000
+  MODE h=18 |C|=0.034678 resid=1.13e-04 j*=0 share=0.9859 second=0.0068 rest/|C|=0.0177 r=56 p=1 d=7 e0=16 |c|=0.9995 2|c|r/|e0|=6.99634 prem=1 nowrap=1 z=0.0179 z2C/4K=0.00000
+  MODE h=90 |C|=0.033900 resid=3.64e-04 j*=0 share=1.0130 second=0.0257 rest/|C|=0.0226 r=56 p=5 d=7 e0=80 |c|=0.9870 2|c|r/|e0|=1.38175 prem=1 nowrap=1 z=0.0893 z2C/4K=0.00001
+  MODE h=162 |C|=0.033724 resid=7.26e-04 j*=0 share=0.9867 second=0.0467 rest/|C|=0.0464 r=56 p=9 d=7 e0=144 |c|=0.9581 2|c|r/|e0|=0.74521 prem=1 nowrap=1 z=0.1607 z2C/4K=0.00003
+  MODE h=180 |C|=0.032945 resid=4.11e-04 j*=0 share=1.0335 second=0.0491 rest/|C|=0.0335 r=28 p=5 d=7 e0=80 |c|=0.9485 2|c|r/|e0|=0.66393 prem=1 nowrap=1 z=0.1786 z2C/4K=0.00003
+  MODE h=379 |C|=0.032877 resid=1.80e-03 j*=-1 share=0.9082 second=0.0952 rest/|C|=0.2357 r=8 p=-5 d=1 e0=-80 |c|=0.4714 2|c|r/|e0|=0.09427 prem=1 nowrap=1 z=-0.6250 z2C/4K=0.00040
+  MODE h=56 |C|=0.032589 resid=1.25e-04 j*=0 share=0.9968 second=0.0272 rest/|C|=0.0046 r=18 p=1 d=9 e0=16 |c|=0.9949 2|c|r/|e0|=2.23862 prem=1 nowrap=1 z=0.0556 z2C/4K=0.00000
+  MODE h=28 |C|=0.032481 resid=1.52e-04 j*=0 share=0.9944 second=0.0081 rest/|C|=0.0071 r=36 p=1 d=9 e0=16 |c|=0.9987 2|c|r/|e0|=4.49430 prem=1 nowrap=1 z=0.0278 z2C/4K=0.00000
+  SUM dftmaxerr=5.68e-17 shift: checked=9624 viol=0 maxratio=0.3050 | drift: checked=9623 viol=0 maxratio=0.6414 | single-bin premise holds for 24 modes, viol=0 maxratio=0.3487 | (3) with premises: 24 modes, viol=0 max=0.00040
+  FORCE anchor(lo=0 N=98 beta=0.09713 W=2.849 distinct=1) inner=0.014866 beta*gamma=0.009145 parseval_err=2.28e-17  maxnz*(W-beta)=0.249457 >= |inner-bg|=0.005722 : ok ; bg/W=0.003210
+END

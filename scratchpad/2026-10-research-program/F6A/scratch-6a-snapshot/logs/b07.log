@@ -1,0 +1,122 @@
+=== F6A 20:01:29
+⚠ [18251/18277] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18277] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18277] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18277] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18277] Replayed F6A.Defs
+warning: F6A/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18277] Ran F6A.Defs:irArts
+warning: F6A/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18277] Replayed F6A.Arith
+warning: F6A/Arith.lean:87:8: declaration uses `sorry`
+warning: F6A/Arith.lean:93:8: declaration uses `sorry`
+warning: F6A/Arith.lean:99:8: declaration uses `sorry`
+warning: F6A/Arith.lean:103:8: declaration uses `sorry`
+warning: F6A/Arith.lean:109:8: declaration uses `sorry`
+warning: F6A/Arith.lean:114:8: declaration uses `sorry`
+warning: F6A/Arith.lean:118:8: declaration uses `sorry`
+warning: F6A/Arith.lean:121:8: declaration uses `sorry`
+warning: F6A/Arith.lean:125:8: declaration uses `sorry`
+warning: F6A/Arith.lean:130:8: declaration uses `sorry`
+warning: F6A/Arith.lean:137:8: declaration uses `sorry`
+warning: F6A/Arith.lean:143:8: declaration uses `sorry`
+warning: F6A/Arith.lean:153:8: declaration uses `sorry`
+warning: F6A/Arith.lean:161:8: declaration uses `sorry`
+⚠ [18261/18277] Replayed F6A.Prefix
+warning: F6A/Prefix.lean:40:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:43:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:46:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:50:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:54:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:60:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:70:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:83:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:92:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:99:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:108:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:115:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:123:8: declaration uses `sorry`
+⚠ [18263/18277] Replayed F6A.Params
+warning: F6A/Params.lean:53:8: declaration uses `sorry`
+warning: F6A/Params.lean:57:8: declaration uses `sorry`
+warning: F6A/Params.lean:63:8: declaration uses `sorry`
+warning: F6A/Params.lean:69:8: declaration uses `sorry`
+warning: F6A/Params.lean:73:8: declaration uses `sorry`
+warning: F6A/Params.lean:77:8: declaration uses `sorry`
+warning: F6A/Params.lean:82:8: declaration uses `sorry`
+warning: F6A/Params.lean:88:8: declaration uses `sorry`
+warning: F6A/Params.lean:94:8: declaration uses `sorry`
+warning: F6A/Params.lean:100:8: declaration uses `sorry`
+warning: F6A/Params.lean:106:8: declaration uses `sorry`
+warning: F6A/Params.lean:116:8: declaration uses `sorry`
+warning: F6A/Params.lean:120:8: declaration uses `sorry`
+warning: F6A/Params.lean:124:8: declaration uses `sorry`
+warning: F6A/Params.lean:127:8: declaration uses `sorry`
+warning: F6A/Params.lean:131:8: declaration uses `sorry`
+warning: F6A/Params.lean:136:8: declaration uses `sorry`
+⚠ [18265/18277] Replayed F6A.Inj
+warning: F6A/Inj.lean:14:8: declaration uses `sorry`
+warning: F6A/Inj.lean:22:8: declaration uses `sorry`
+warning: F6A/Inj.lean:30:8: declaration uses `sorry`
+warning: F6A/Inj.lean:38:8: declaration uses `sorry`
+warning: F6A/Inj.lean:46:8: declaration uses `sorry`
+warning: F6A/Inj.lean:52:8: declaration uses `sorry`
+⚠ [18267/18277] Replayed F6A.Expand
+warning: F6A/Expand.lean:24:8: declaration uses `sorry`
+warning: F6A/Expand.lean:30:8: declaration uses `sorry`
+warning: F6A/Expand.lean:35:8: declaration uses `sorry`
+warning: F6A/Expand.lean:44:8: declaration uses `sorry`
+warning: F6A/Expand.lean:50:8: declaration uses `sorry`
+warning: F6A/Expand.lean:57:8: declaration uses `sorry`
+warning: F6A/Expand.lean:125:8: declaration uses `sorry`
+warning: F6A/Expand.lean:243:10: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: F6A/Expand.lean:249:8: declaration uses `sorry`
+warning: F6A/Expand.lean:253:8: declaration uses `sorry`
+⚠ [18269/18277] Replayed F6A.Count
+warning: F6A/Count.lean:16:8: declaration uses `sorry`
+warning: F6A/Count.lean:19:8: declaration uses `sorry`
+warning: F6A/Count.lean:22:8: declaration uses `sorry`
+warning: F6A/Count.lean:25:8: declaration uses `sorry`
+warning: F6A/Count.lean:28:8: declaration uses `sorry`
+warning: F6A/Count.lean:33:8: declaration uses `sorry`
+warning: F6A/Count.lean:37:8: declaration uses `sorry`
+warning: F6A/Count.lean:42:8: declaration uses `sorry`
+warning: F6A/Count.lean:48:8: declaration uses `sorry`
+warning: F6A/Count.lean:53:8: declaration uses `sorry`
+warning: F6A/Count.lean:59:8: declaration uses `sorry`
+warning: F6A/Count.lean:68:8: declaration uses `sorry`
+warning: F6A/Count.lean:173:8: declaration uses `sorry`
+warning: F6A/Count.lean:176:8: declaration uses `sorry`
+⚠ [18271/18277] Built F6A.Length (6.0s)
+warning: F6A/Length.lean:13:8: declaration uses `sorry`
+warning: F6A/Length.lean:18:8: declaration uses `sorry`
+warning: F6A/Length.lean:23:8: declaration uses `sorry`
+warning: F6A/Length.lean:29:8: declaration uses `sorry`
+warning: F6A/Length.lean:34:8: declaration uses `sorry`
+warning: F6A/Length.lean:39:8: declaration uses `sorry`
+✔ [18273/18277] Built F6A.Main (8.0s)
+✔ [18275/18277] Built F6A (7.3s)
+Build completed successfully (18277 jobs).
+=== exit 0 20:02:16
+=== Check.lean 20:02:16
+conj6_constructive : ∀ (k : ℕ),
+  36 ≤ k → ¬4 ∣ k → root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (root k)
+conj6_family : ∃ θ,
+  1 - Real.exp (-1) < θ ∧
+    ∃ B, ∀ (b : ℕ), B ≤ b → b ∈ Niceness.powTwoFamily → ∃ n ∈ Niceness.I b, θ * ↑b ≤ ↑(Niceness.distinctLetters b n)
+@theoremT : ∀ {k : ℕ},
+  36 ≤ k →
+    ¬4 ∣ k →
+      Niceness.len (2 ^ k) (root k ^ 2) + Niceness.len (2 ^ k) (root k ^ 3) = 2 ^ k ∧
+        Gset k ⊆ (Niceness.word (2 ^ k) 2 3 (root k)).toFinset ∧ 3 * 2 ^ k ≤ 4 * (Gset k).card
+'F6A.conj6_constructive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'F6A.dig_of_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.pow_b_mod_cube' depends on axioms: [propext, Quot.sound]
+=== exit 0 20:02:25
+ALL DONE

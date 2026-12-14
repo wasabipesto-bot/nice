@@ -1,0 +1,24 @@
+=== F6A/Probe.lean 19:18:45
+Niceness.I : ℕ → Finset ℕ
+@Nat.findGreatest_spec : ∀ {m : ℕ} {P : ℕ → Prop} [inst : DecidablePred P] {n : ℕ},
+  m ≤ n → P m → P (Nat.findGreatest P n)
+@Nat.findGreatest_is_greatest : ∀ {k : ℕ} {P : ℕ → Prop} [inst : DecidablePred P] {n : ℕ},
+  Nat.findGreatest P n < k → k ≤ n → ¬P k
+@Polynomial.reflect_mul : ∀ {R : Type u_1} [inst : Semiring R] (f g : Polynomial R) {F G : ℕ},
+  f.natDegree ≤ F →
+    g.natDegree ≤ G → Polynomial.reflect (F + G) (f * g) = Polynomial.reflect F f * Polynomial.reflect G g
+@Polynomial.coeff_X_pow_mul' : ∀ {R : Type u_1} [inst : Semiring R] (p : Polynomial R) (n d : ℕ),
+  (Polynomial.X ^ n * p).coeff d = if n ≤ d then p.coeff (d - n) else 0
+@Finset.card_le_mul_card_image : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] {f : α → β} (s : Finset α)
+  (n : ℕ), (∀ b ∈ Finset.image f s, {a ∈ s | f a = b}.card ≤ n) → s.card ≤ n * (Finset.image f s).card
+@Finset.card_image_of_injOn : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [inst : DecidableEq β],
+  Set.InjOn f ↑s → (Finset.image f s).card = s.card
+@Polynomial.eval_eq_sum_range' : ∀ {R : Type u_1} [inst : Semiring R] {p : Polynomial R} {n : ℕ},
+  p.natDegree < n → ∀ (x : R), Polynomial.eval x p = ∑ i ∈ Finset.range n, p.coeff i * x ^ i
+@Finset.card_union_of_disjoint : ∀ {α : Type u_1} {s t : Finset α} [inst : DecidableEq α],
+  Disjoint s t → (s ∪ t).card = s.card + t.card
+@Finset.card_le_card_of_injOn : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β),
+  Set.MapsTo f ↑s ↑t → Set.InjOn f ↑s → s.card ≤ t.card
+Nat.getD_digits : ∀ (n i : ℕ) {b : ℕ}, 2 ≤ b → (b.digits n).getD i 0 = n / b ^ i % b
+=== exit 0 19:19:17
+ALL DONE

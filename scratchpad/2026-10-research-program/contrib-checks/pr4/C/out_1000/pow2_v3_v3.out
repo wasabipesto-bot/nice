@@ -1,0 +1,16 @@
+WORD b=1025 m=1024 a=872 c=680 u=102 v=103 L0=20.001
+LIN p=2 lo=0 hi=103 X=-462400 N=100 g=64 nsub=1 distinct=0 W=13.2965 W/L0^2=0.03324 maxnz=0.09752
+LIN p=2 lo=103 hi=205 X=-723520 N=99 g=64 nsub=1 distinct=0 W=13.5436 W/L0^2=0.03385 maxnz=0.09655
+LIN p=2 lo=206 hi=308 X=425536 N=99 g=64 nsub=1 distinct=0 W=13.1980 W/L0^2=0.03299 maxnz=0.09655
+LIN p=2 lo=308 hi=410 X=760384 N=99 g=64 nsub=1 distinct=0 W=13.1491 W/L0^2=0.03287 maxnz=0.09655
+LIN p=3 lo=0 hi=103 X=314432000 N=50 g=512 nsub=2 distinct=1 W=3.5694 W/L0^2=0.00892 maxnz=0.04489
+LIN p=3 lo=0 hi=103 X=314432000 N=49 g=512 nsub=2 distinct=1 W=3.6510 W/L0^2=0.00913 maxnz=0.04439
+LIN p=3 lo=103 hi=205 X=580774400 N=49 g=512 nsub=2 distinct=1 W=3.6650 W/L0^2=0.00916 maxnz=0.04571
+LIN p=3 lo=103 hi=205 X=580774400 N=49 g=512 nsub=2 distinct=1 W=3.5629 W/L0^2=0.00891 maxnz=0.04564
+LIN p=3 lo=206 hi=308 X=-553661440 N=98 g=1024 nsub=1 distinct=1 W=4.1556 W/L0^2=0.01039 maxnz=0.08833
+LIN p=3 lo=309 hi=410 X=-1229673472 N=97 g=1024 nsub=1 distinct=1 W=4.2599 W/L0^2=0.01065 maxnz=0.09108
+LIN p=3 lo=411 hi=513 X=225073664 N=49 g=512 nsub=2 distinct=1 W=3.7084 W/L0^2=0.00927 maxnz=0.04552
+LIN p=3 lo=411 hi=513 X=225073664 N=49 g=512 nsub=2 distinct=1 W=3.7084 W/L0^2=0.00927 maxnz=0.04552
+LIN p=3 lo=513 hi=615 X=663054848 N=49 g=512 nsub=2 distinct=1 W=3.6386 W/L0^2=0.00910 maxnz=0.04429
+LIN p=3 lo=513 hi=615 X=663054848 N=49 g=512 nsub=2 distinct=1 W=3.6141 W/L0^2=0.00903 maxnz=0.04431
+END

@@ -31,13 +31,38 @@ structure Big (k : ℕ) : Prop where
   c2 : bT1hi k < bS0lo k
   c3 : bS0hi k < bT0lo k 1
   c4 : bT0hi k 1 < bT2lo k 1
+  c5 : cutA k ≤ bT1hi k
+  c6 : cutBlo k ≤ cutBhi k + 3
   c7 : bT0hi k 2 < bT2lo k 2
   c8 : bT2hi k 2 < bS1lo k + pp k
   car : bT0hi k 2 + 3 * v0 k + 3 * mm k + 3 ≤ pp k
 
 /-! ## Structure (every `k` with `Side k`) -/
 
+theorem two_le_pow {k : ℕ} (h : Side k) : 2 ≤ 2 ^ k := by
+  have := h.k12
+  calc 2 = 2 ^ 1 := by norm_num
+    _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) (by omega)
+
+theorem mem_rowsC_lt {k r : ℕ} (hr : r ∈ rowsC k) : r < mm k := by
+  unfold rowsC at hr
+  rw [Finset.mem_filter, Finset.mem_range] at hr
+  exact hr.1
+
+
 theorem pp_succ (k : ℕ) : pp k + 1 = 2 ^ k := by
+  sorry
+
+/-- `p ≡ 0 (mod 3)` for even `k`, `p ≡ 1 (mod 3)` for odd `k`; `p` is odd and prime to 5 when `4 ∤ k` -/
+theorem pp_mod {k : ℕ} (hk : 1 ≤ k) :
+    pp k % 3 = (if k % 2 = 0 then 0 else 1) ∧ pp k % 2 = 1 ∧ (¬ 4 ∣ k → pp k % 5 ≠ 0) := by
+  sorry
+
+/-- the specification of `third`: `3 · third p y ≡ y (mod p)` and `third p y < p`; for `3 ∣ p` the residue of
+`y` must be divisible by 3 -/
+theorem third_spec {p : ℕ} (hp : 1 ≤ p) (hp3 : p % 3 = 0 ∨ p % 3 = 1) (y : ℤ)
+    (hy : p % 3 = 0 → (3 : ℤ) ∣ y % p) :
+    3 * (third p y : ℤ) ≡ y [ZMOD p] ∧ third p y < p := by
   sorry
 
 /-- `5 F = p - γ 2^(k-j)` exactly, `F = E + V`, `V < m`, and `γ 2^(k-j) m = 45 b` -/
@@ -104,7 +129,7 @@ theorem head_of_ge {k : ℕ} (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : HeadOK k := by
 
 /-- the loss at the three cuts -/
 theorem Lam_le {k : ℕ} (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
-    2 * Lam k ≤ 25 * mm k ^ 2 + 43 * ss k + 16 * mm k + 140 := by
+    2 * Lam k ≤ 25 * mm k ^ 2 + 44 * ss k + 16 * mm k + 140 := by
   sorry
 
 /-- **the final inequality** -/

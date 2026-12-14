@@ -1,0 +1,133 @@
+=== F6A.Expand 19:58:59
+⚠ [18251/18266] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18266] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18266] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18266] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18266] Replayed F6A.Defs
+warning: F6A/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18266] Ran F6A.Defs:irArts
+warning: F6A/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18266] Replayed F6A.Arith
+warning: F6A/Arith.lean:87:8: declaration uses `sorry`
+warning: F6A/Arith.lean:93:8: declaration uses `sorry`
+warning: F6A/Arith.lean:99:8: declaration uses `sorry`
+warning: F6A/Arith.lean:103:8: declaration uses `sorry`
+warning: F6A/Arith.lean:109:8: declaration uses `sorry`
+warning: F6A/Arith.lean:114:8: declaration uses `sorry`
+warning: F6A/Arith.lean:118:8: declaration uses `sorry`
+warning: F6A/Arith.lean:121:8: declaration uses `sorry`
+warning: F6A/Arith.lean:125:8: declaration uses `sorry`
+warning: F6A/Arith.lean:130:8: declaration uses `sorry`
+warning: F6A/Arith.lean:137:8: declaration uses `sorry`
+warning: F6A/Arith.lean:143:8: declaration uses `sorry`
+warning: F6A/Arith.lean:153:8: declaration uses `sorry`
+warning: F6A/Arith.lean:161:8: declaration uses `sorry`
+⚠ [18261/18266] Replayed F6A.Prefix
+warning: F6A/Prefix.lean:40:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:43:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:46:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:50:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:54:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:60:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:70:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:83:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:92:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:99:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:108:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:115:8: declaration uses `sorry`
+warning: F6A/Prefix.lean:123:8: declaration uses `sorry`
+⚠ [18263/18266] Replayed F6A.Params
+warning: F6A/Params.lean:53:8: declaration uses `sorry`
+warning: F6A/Params.lean:57:8: declaration uses `sorry`
+warning: F6A/Params.lean:63:8: declaration uses `sorry`
+warning: F6A/Params.lean:69:8: declaration uses `sorry`
+warning: F6A/Params.lean:73:8: declaration uses `sorry`
+warning: F6A/Params.lean:77:8: declaration uses `sorry`
+warning: F6A/Params.lean:82:8: declaration uses `sorry`
+warning: F6A/Params.lean:88:8: declaration uses `sorry`
+warning: F6A/Params.lean:94:8: declaration uses `sorry`
+warning: F6A/Params.lean:100:8: declaration uses `sorry`
+warning: F6A/Params.lean:106:8: declaration uses `sorry`
+warning: F6A/Params.lean:116:8: declaration uses `sorry`
+warning: F6A/Params.lean:120:8: declaration uses `sorry`
+warning: F6A/Params.lean:124:8: declaration uses `sorry`
+warning: F6A/Params.lean:127:8: declaration uses `sorry`
+warning: F6A/Params.lean:131:8: declaration uses `sorry`
+warning: F6A/Params.lean:136:8: declaration uses `sorry`
+✖ [18265/18266] Building F6A.Expand (19s)
+trace: .> LEAN_PATH=/home/claude/research/leanc/digitsum-crude/.lake/packages/Cli/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/batteries/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/Qq/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/aesop/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/importGraph/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/plausible/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean:/home/claude/research/leanc/conj10/.lake/packages/niceness-conjectures/conjectures/lean/.lake/build/lib/lean:/home/claude/research/leanc/scratch-6a/.lake/build/lib/lean /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/claude/research/leanc/scratch-6a/F6A/Expand.lean -o /home/claude/research/leanc/scratch-6a/.lake/build/lib/lean/F6A/Expand.olean -i /home/claude/research/leanc/scratch-6a/.lake/build/lib/lean/F6A/Expand.ilean -c /home/claude/research/leanc/scratch-6a/.lake/build/ir/F6A/Expand.c --setup /home/claude/research/leanc/scratch-6a/.lake/build/ir/F6A/Expand.setup.json --json
+warning: F6A/Expand.lean:24:8: declaration uses `sorry`
+warning: F6A/Expand.lean:30:8: declaration uses `sorry`
+warning: F6A/Expand.lean:35:8: declaration uses `sorry`
+warning: F6A/Expand.lean:44:8: declaration uses `sorry`
+warning: F6A/Expand.lean:50:8: declaration uses `sorry`
+warning: F6A/Expand.lean:57:8: declaration uses `sorry`
+error: F6A/Expand.lean:108:48: mod_cast has type
+  pp k ^ 3 ∣ 2 ^ k * Z
+but is expected to have type
+  ?m.939 ∣ ↑(2 ^ k * Z)
+error: F6A/Expand.lean:114:30: Function expected at
+  Int.ModEq.dvd_iff h3
+but this term has type
+  ↑(pp k) ∣ 2 ^ k * ↑Z ↔ ↑(pp k) ∣ pre (Apoly k ^ 3) (2 ^ (k * mm k)) t
+
+Note: Expected a function because this term is being applied to the argument
+  (dvd_refl _)
+error: F6A/Expand.lean:115:52: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  s ≥ 0
+  q ≥ 0
+  p ≥ 0
+  o ≥ 1
+  n ≥ 4096
+  m ≥ 1
+  l ≥ 0
+  j ≥ 0
+  j - l ≥ 0
+  j - l - m ≤ -1
+  j - p - q ≥ 0
+  i ≥ 1
+  g ≥ 0
+  g - s ≤ -1
+  g ≥ 0
+  f ≥ 0
+  f + j - l ≥ 0
+  e ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  c + g - s ≥ 12
+  b ≥ 0
+  a ≥ 0
+  3*a - b ≥ 1
+where
+ a := ↑(ss k)
+ b := ↑t
+ c := ↑(mm k)
+ d := ↑2 ^ (k * (y + 1))
+ e := ↑R * ↑(2 ^ k)
+ f := ↑Z * ↑(2 ^ (k * (y + 1)))
+ g := ↑((3 * ss k - t) * mm k - (1 + r))
+ i := ↑(pp k ^ 3)
+ j := ↑(pp k ^ 3) * ↑(root k ^ 3)
+ l := ↑Z * ↑((2 ^ k) ^ (y + 1))
+ m := ↑((2 ^ k) ^ y)
+ n := 2 ^ k
+ o := ↑(2 ^ k * Z) % ↑(pp k ^ 3)
+ p := ↑Z * ↑((2 ^ k) ^ (?m.1023 + 1))
+ q := ↑((2 ^ k) ^ ?m.1023)
+ s := ↑(3 * ss k - t) * ↑(mm k)
+warning: F6A/Expand.lean:126:8: declaration uses `sorry`
+warning: F6A/Expand.lean:244:10: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: F6A/Expand.lean:250:8: declaration uses `sorry`
+warning: F6A/Expand.lean:254:8: declaration uses `sorry`
+Some required targets logged failures:
+- F6A.Expand
+error: build failed
+=== exit 1 19:59:46
+ALL DONE

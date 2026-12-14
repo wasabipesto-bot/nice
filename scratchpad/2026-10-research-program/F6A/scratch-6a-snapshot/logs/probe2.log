@@ -1,0 +1,45 @@
+=== F6A/Probe2.lean 20:08:36
+F6A/Probe2.lean:3:8: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+@Polynomial.coeff_C_mul_X_pow : ∀ {R : Type u_1} [inst : Semiring R] (x : R) (k n : ℕ),
+  (Polynomial.C x * Polynomial.X ^ k).coeff n = if n = k then x else 0
+@Polynomial.coeff_mul : ∀ {R : Type u_1} [inst : Semiring R] (p q : Polynomial R) (n : ℕ),
+  (p * q).coeff n = ∑ x ∈ HasAntidiagonal.antidiagonal n, p.coeff x.1 * q.coeff x.2
+@Nat.sum_antidiagonal_eq_sum_range_succ_mk : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ × ℕ → M) (n : ℕ),
+  ∑ ij ∈ HasAntidiagonal.antidiagonal n, f ij = ∑ k ∈ range n.succ, f (k, n - k)
+@sum_filter_add_sum_filter_not : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] (s : Finset ι) (p : ι → Prop)
+  [inst_1 : DecidablePred p] [inst_2 : (x : ι) → Decidable ¬p x] (f : ι → M),
+  ∑ x ∈ s with p x, f x + ∑ x ∈ s with ¬p x, f x = ∑ x ∈ s, f x
+@mul_sum : ∀ {ι : Type u_1} {R : Type u_2} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R) (a : R),
+  a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+Nat.div_add_mod : ∀ (m n : ℕ), n * (m / n) + m % n = m
+@Int.eq_zero_of_abs_lt_dvd : ∀ {m x : ℤ}, m ∣ x → |x| < m → x = 0
+@Int.eq_zero_of_dvd_of_natAbs_lt_natAbs : ∀ {d n : ℤ}, d ∣ n → n.natAbs < d.natAbs → n = 0
+@Int.le_of_dvd : ∀ {a b : ℤ}, 0 < b → a ∣ b → a ≤ b
+@Nat.div_eq_of_lt_le : ∀ {k n m : ℕ}, k * n ≤ m → m < (k + 1) * n → m / n = k
+@sum_range_succ : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),
+  ∑ x ∈ range (n + 1), f x = ∑ x ∈ range n, f x + f n
+@sum_range_succ' : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),
+  ∑ k ∈ range (n + 1), f k = ∑ k ∈ range n, f (k + 1) + f 0
+@Nat.findGreatest_eq_iff : ∀ {m k : ℕ} {P : ℕ → Prop} [inst : DecidablePred P],
+  Nat.findGreatest P k = m ↔ m ≤ k ∧ (m ≠ 0 → P m) ∧ ∀ ⦃n : ℕ⦄, m < n → n ≤ k → ¬P n
+Nat.pow_mod : ∀ (a b n : ℕ), a ^ b % n = (a % n) ^ b % n
+@Nat.geomSum_eq : ∀ {m : ℕ}, 2 ≤ m → ∀ (n : ℕ), ∑ k ∈ range n, m ^ k = (m ^ n - 1) / (m - 1)
+@Nat.geomSum_lt : ∀ {m n : ℕ} {s : Finset ℕ}, 2 ≤ m → (∀ k ∈ s, k < n) → ∑ k ∈ s, m ^ k < m ^ n
+F6A/Probe2.lean:20:8: warning: `Polynomial.ext` has been deprecated: Use `AddMonoidAlgebra.ext` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x.coeff = y.coeff → x = y
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : Polynomial R}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `AddMonoidAlgebra.ext x`).
+@Polynomial.ext : ∀ {R : Type u_1} [inst : Semiring R] {p q : Polynomial R}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+@Int.ModEq.of_dvd : ∀ {m n a b : ℤ}, m ∣ n → a ≡ b [ZMOD n] → a ≡ b [ZMOD m]
+@Int.ModEq.dvd_iff : ∀ {n a b : ℤ}, a ≡ b [ZMOD n] → (n ∣ a ↔ n ∣ b)
+@Int.natCast_modEq_iff : ∀ {a b n : ℕ}, ↑a ≡ ↑b [ZMOD ↑n] ↔ a ≡ b [MOD n]
+@card_product : ∀ {α : Type u_1} {β : Type u_2} (s : Finset α) (t : Finset β), #(s ×ˢ t) = #s * #t
+@Nat.pow_le_pow_right : ∀ {n : ℕ}, n > 0 → ∀ {i j : ℕ}, i ≤ j → n ^ i ≤ n ^ j
+@mul_geom_sum : ∀ {R : Type u_1} [inst : Ring R] (x : R) (n : ℕ), (x - 1) * ∑ i ∈ range n, x ^ i = x ^ n - 1
+Nat.nthRoot : ℕ → ℕ → ℕ
+=== exit 1 20:08:43
+ALL DONE
