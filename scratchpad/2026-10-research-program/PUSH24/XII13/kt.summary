@@ -1,0 +1,19 @@
+bases 199 (m from 100029 to 15900009), digit-ends listed (end >= m/25) 182
+
+class (g; q, |t|)       in K3  digit-ends  largest end/m  at (b, x, side, end)        | m >= 10^6: digit-ends, largest end/m, at
+  (3, 1, 1)            yes        127    0.11116      (2686840, 660969, 'K', 298676)     |     93  0.11116  (2686840, 660969, 'K', 298676)
+  (3, 1, 2)            no          55    0.05651      (953872, 277362, 'J', 53902)       |     42  0.05581  (3342784, 2903904, 'K', 186575)
+
+largest end/m of a digit outside K3, by range of m (bases with no listed non-class digit count as < 0.04):
+  m in [       0,   300000): bases    9, with a non-class end >= m/25:    3, largest non-class end/m 0.05550 (b = 238480); largest with 3 !| x: 0.00000
+  m in [  300000,  1000000): bases   30, with a non-class end >= m/25:    8, largest non-class end/m 0.05651 (b = 953872); largest with 3 !| x: 0.00000
+  m in [ 1000000,  2000000): bases   11, with a non-class end >= m/25:    0, largest non-class end/m 0.00000 (b = 1937110); largest with 3 !| x: 0.00000
+  m in [ 2000000,  4000000): bases   22, with a non-class end >= m/25:   10, largest non-class end/m 0.05581 (b = 3342784); largest with 3 !| x: 0.00000
+  m in [ 4000000,  8000000): bases   42, with a non-class end >= m/25:    7, largest non-class end/m 0.05249 (b = 5591824); largest with 3 !| x: 0.00000
+  m in [ 8000000, 16000000): bases   85, with a non-class end >= m/25:   18, largest non-class end/m 0.05580 (b = 8403262); largest with 3 !| x: 0.00000
+
+non-class digit-ends >= 0.06 m: 0
+
+non-class digit-ends >= ceil(0.07 m): 0
+of these with m >= 10^6: 0   -> rule: (G) stands (for M >= M0 above the last such base)
+of these with 3 !| x: 0   -> rule: (G') not contradicted

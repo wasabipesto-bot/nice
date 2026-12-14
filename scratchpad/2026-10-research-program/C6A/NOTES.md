@@ -31,9 +31,15 @@
 | 18 (2, canonical) | 0 / 1090 | 0 / 49704 | disjoint, injective | yes | 0.18893 | 0.25776 |
 | 18 (6) | 0 / 260 | 0 / 245855 | **not disjoint** (hypothesis H1b false) | yes | 0.64918 | 0.65476 |
 | 21 (7) | 0 / 3045 | 0 / 1904951 | **not disjoint** (H1b false) | yes | 0.65115 | 0.65872 |
-| 26 (6, canonical) | 0 / 66625 | see `kill_26.out` | | | 0.73242 | |
-| 27 (8, canonical) | 0 / 101170 | see `kill_27.out` | | | 0.75457 | |
+| 26 (6, canonical) | 0 / 66625 | **not completed** (see below) | disjoint, digits ≥ N_a − Θ_a, square injective (`k3f_26.out`) | G(positions) = G(lanes) = 49,151,682 | 0.73242 | — |
+| 27 (8, canonical) | 0 / 101170 | **not completed** | disjoint, digits ≥ N_a − Θ_a, square injective (`k3f_27.out`) | G(positions) = G(lanes) = 101,276,666 | 0.75457 | — |
 | 31, 33 | — | — | — | proved L/b = 0.7933, 0.7686; G/b = 0.8024, 0.7744 | | |
+
+On K2 at 26, 27: the independent big-integer digits (libmpdec multiplication, then a divide-and-conquer base-2ᵏ
+conversion in decimal) did not finish in 80–90 min on the loaded eventeo; both runs were stopped by PID at 17:34 UTC.
+The real-digit comparison therefore stands at k = 18, 21 (0 mismatches on 49,704 / 245,855 / 1,904,951 used positions)
+and at every member with k ≤ 19 (`check.out` C); at 26, 27 the counts K3/K4 were taken from the proved formulas
+position by position (`k3formula.py`). This is a gap in the kill protocol as fixed in SKETCH.md, stated plainly.
 
 On K3: `SKETCH.md` listed "Y-columns pairwise disjoint" without its hypothesis. At (18, 6) and (21, 7) the lanes are
 longer than p/12 (m/s = 18 and 1.05), a third-0 lane crosses a multiple of p, `lanebound.py` reports H1b false, and

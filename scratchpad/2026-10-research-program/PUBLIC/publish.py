@@ -3,12 +3,18 @@
 
     python3 PUBLIC/publish.py            # build into the working copy, lint, show what changed; no commit
     python3 PUBLIC/publish.py --push "message"   # the same, then commit and push
+    python3 PUBLIC/publish.py --no-fetch # build without contacting the remote (testing only; never with --push)
 
 The working copy is ~/projects/niceness-conjectures (override with NC_OUT). The tree there is generated: every
 run rebuilds it from the sources named in COPY, the hand-written files in PUBLIC/, the findings document
 (DAN12/FOR-DAN.md) and selected entries of EXPERIMENTS.md. Edit the sources, never the working copy.
 
 A build fails (nothing is committed) if a forbidden pattern survives in any published text file.
+
+Contributions: before generating, the working copy is fast-forwarded to origin/main (the run stops, changing
+nothing, if that is impossible). The directory contrib/ of the working copy belongs to contributors: it is never
+deleted, overwritten, linted or transformed here (excluded from the rsync); it is created with a short README if
+missing. CONTRIBUTING.md and OPEN.md are published at the root from PUBLIC/.
 """
 import hashlib
 import io
@@ -377,6 +383,8 @@ def handwritten(stage: Path, date: str):
     readme = (SRC / "PUBLIC/README.md").read_text(encoding="utf-8").replace("@DATE@", date)
     (stage / "README.md").write_text(readme, encoding="utf-8")
     shutil.copy2(SRC / "PUBLIC/DEAD-ENDS.md", stage / "DEAD-ENDS.md")
+    shutil.copy2(SRC / "PUBLIC/CONTRIBUTING.md", stage / "CONTRIBUTING.md")
+    shutil.copy2(SRC / "PUBLIC/OPEN.md", stage / "OPEN.md")
     shutil.copy2(SRC / "PUBLIC/LICENSE", stage / "LICENSE")
     (stage / ".gitignore").write_text(".lake/\n__pycache__/\ntarget/\n*.pyc\n", encoding="utf-8")
 
@@ -411,7 +419,7 @@ PATH_RE = re.compile(r"`((?:\.\./)?[A-Za-z0-9_.\-]+(?:/[A-Za-z0-9_.\-*<>]+)*\.(?
 def dangling(stage: Path):
     """Backticked file paths in the top-level documents that do not exist in the published tree."""
     miss = {}
-    for name in ("README.md", "FINDINGS.md", "DEAD-ENDS.md", "EXPERIMENTS.md"):
+    for name in ("README.md", "FINDINGS.md", "DEAD-ENDS.md", "EXPERIMENTS.md", "OPEN.md", "CONTRIBUTING.md"):
         text = (stage / name).read_text(encoding="utf-8")
         for m in PATH_RE.finditer(text):
             ref = m.group(1)
@@ -426,15 +434,63 @@ def run(cmd, **kw):
     return subprocess.run(cmd, check=True, text=True, capture_output=True, **kw).stdout
 
 
+CONTRIB_README = """# Contributions
+
+Pull requests add files only under `contrib/<name>/<topic>/`; this directory is never overwritten by the generator.
+Rules, standards and what happens to a contribution: see `CONTRIBUTING.md`; open items: `OPEN.md`.
+"""
+
+
+def sync_remote():
+    """Fast-forward the working copy to origin/main; stop (changing nothing) when that is impossible."""
+    r = subprocess.run(["git", "-C", str(OUT), "fetch", "-q", "origin", "main"], text=True, capture_output=True)
+    if r.returncode != 0:
+        sys.exit(f"publish: git fetch origin main failed; nothing changed\n{r.stderr.strip()}")
+    remote = run(["git", "-C", str(OUT), "rev-parse", "FETCH_HEAD"]).strip()
+    r = subprocess.run(["git", "-C", str(OUT), "rev-parse", "--verify", "-q", "HEAD"], text=True, capture_output=True)
+    head = r.stdout.strip()
+    if not head or head == remote:
+        return
+    def ancestor(a, b):
+        return subprocess.run(["git", "-C", str(OUT), "merge-base", "--is-ancestor", a, b]).returncode == 0
+    if ancestor(remote, head):
+        return                                   # local commits not yet pushed: nothing to bring in
+    if not ancestor(head, remote):
+        sys.exit("publish: the working copy and origin/main have diverged; a fast-forward is impossible; nothing "
+                 "changed. Resolve by hand (the remote holds merged contributions: do not force-push).")
+    if run(["git", "-C", str(OUT), "status", "--porcelain"]).strip():
+        sys.exit(f"publish: origin/main is ahead and {OUT} has uncommitted changes (from an earlier dry run?); "
+                 f"nothing changed. Discard them with `git -C {OUT} checkout -- . && git -C {OUT} clean -fd -e contrib/` "
+                 "(the generator rebuilds them) and rerun.")
+    run(["git", "-C", str(OUT), "merge", "-q", "--ff-only", remote])
+    print("publish: fast-forwarded the working copy to origin/main", remote[:7])
+
+
+def ensure_contrib():
+    readme = OUT / "contrib" / "README.md"
+    if not readme.exists():
+        readme.parent.mkdir(parents=True, exist_ok=True)
+        readme.write_text(CONTRIB_README, encoding="utf-8")
+
+
 def main():
+    args = sys.argv[1:]
+    fetch = "--no-fetch" not in args
+    args = [a for a in args if a != "--no-fetch"]
     push_msg = None
-    if len(sys.argv) >= 2 and sys.argv[1] == "--push":
-        push_msg = sys.argv[2] if len(sys.argv) > 2 else "update"
+    if args and args[0] == "--push":
+        push_msg = args[1] if len(args) > 1 else "update"
+        if not fetch:
+            sys.exit("publish: --push needs the fetch; do not combine it with --no-fetch")
     if not (OUT / ".git").is_dir():
         sys.exit(f"{OUT} is not a git working copy; create it first (git init, remote origin {REMOTE})")
     url = run(["git", "-C", str(OUT), "remote", "get-url", "origin"]).strip()
     if "niceness-conjectures" not in url:
         sys.exit(f"refusing to write into {OUT}: its origin is {url}")
+    if fetch:
+        sync_remote()
+    else:
+        print("publish: --no-fetch: the working copy was not compared with origin/main")
     date = run(["date", "-u", "+%Y-%m-%d"]).strip()
     with tempfile.TemporaryDirectory(prefix="nc-stage-", dir=os.path.expanduser("~/.cache/nc-stage")) as tmp:  # on disk: /tmp is RAM-backed and shared
         stage = Path(tmp)
@@ -464,7 +520,9 @@ def main():
             for b in bad[:200]:
                 print("  ", b)
             sys.exit(1)
-        subprocess.run(["rsync", "-a", "--delete", "--exclude", ".git", f"{stage}/", f"{OUT}/"], check=True)
+        subprocess.run(["rsync", "-a", "--delete", "--exclude", ".git", "--exclude", "/contrib/", f"{stage}/", f"{OUT}/"],
+                       check=True)  # contrib/ is excluded: rsync neither deletes nor overwrites it
+    ensure_contrib()
     status = run(["git", "-C", str(OUT), "status", "--short"])
     print(f"working copy: {len(status.splitlines())} paths changed")
     if push_msg is None:

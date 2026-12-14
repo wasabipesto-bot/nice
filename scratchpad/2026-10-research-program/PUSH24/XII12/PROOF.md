@@ -1,5 +1,7 @@
 # XII-12: the end bound for the class 𝒦₃(3M) (2026-12-14, 16:10–18:00 UTC)
 
+*Independently checked 2026-12-14 (`CHECK.md`: no error, no gap; every lemma re-derived; all 136,035,453 witnesses re-verified by the checker's own code with its own sieve; the class digits enumerated independently on 25,879 primes; M_an = 654,387,561 recomputed; `check.py` sections C, D, E run by the checker: all pass). The checked text is kept unchanged as `PROOF-v1.md`; this file differs from it only by this note. To be read into the text below: §7 and §9 were written before two verification runs ended and are stale: the large-prime ends are finished (no end reaches the bound; largest 0.0899·m in that run) and sections C, D, E have run; the docstring of section F in `check.py` describes a test the code does not perform; Lemma 6 carries a harmless extra +1; the wording on the 43 digit-ends without a witness (10 genuine violations at M ≤ 619, 33 window artefacts, all at M ≤ 5,059 and covered by exact ends) is consistent though it reads oddly. The Corollary rests on Theorem 3 of `PUSH24/XII8` (checked twice; its table is computed in double precision, see the note there) and on the reduction of `C12`. Note added 2026-12-14 17:48 UTC.*
+
 **Status.** Theorem E below is proved: an analytic part (§2–§5, every step written out here; nothing cited) and two
 finite computations that are part of the proof (§6: exact ends below 5,077; lookup witnesses for every prime
 5,077 ≤ M < 654,400,000, each re-checked by an independent verifier). No independent check of this file yet.

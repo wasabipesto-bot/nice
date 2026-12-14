@@ -1,0 +1,101 @@
+# Contributing
+
+## Where a contribution goes
+
+This repository is generated from a working tree. At each publish, everything outside `contrib/` is overwritten.
+So pull requests add files only under `contrib/<name>/<topic>/`. A pull request does not edit `README.md`,
+`FINDINGS.md`, `EXPERIMENTS.md`, `DEAD-ENDS.md`, `OPEN.md` or any existing directory. Changes to those go in the
+pull request's description.
+
+## What a contribution contains
+
+Each contribution has a `NOTES.md`. Statement by statement, it gives:
+- the status: **proved**, **computed** (a finite computation that is part of the result), **measured only**, or
+  **cited** (with the exact form used);
+- how it was checked, and by whom;
+- what it does not give (thresholds and uncovered cases, stated exactly);
+- how to reproduce every computation with one command.
+
+## Standards used here
+
+- A kill test and its rule are fixed and written down before a proof is written.
+- A result is not claimed before one of two things:
+  - an independent check: a reader who did not write the result and who writes findings before seeing any earlier
+    report;
+  - or a Lean proof with an audit against the pinned statement files.
+- Thresholds and uncovered cases are stated exactly.
+- A dead end is worth recording. Read `DEAD-ENDS.md` first. Do not re-try what is listed there without a new angle.
+
+## What happens to a pull request
+
+An independent checker reads it here. The status table changes only after that check. The entry gets the label
+"contributed" and the status of the check. The contributor is credited by the name they give.
+
+## Claims
+
+Before starting on an item of `OPEN.md`, open an issue titled `claim: <item>`. Items listed in `OPEN.md` as in
+progress are being worked on here: ask in an issue before duplicating them. Issues are read at least once a day.
+
+## What is not in the repository, and why
+
+- Proofs in progress without an independent check: they are only listed in `OPEN.md`.
+- Raw outputs above 5 MB: the programs here regenerate them; ask in an issue.
+- The nice-number search's own code: it is in the search project's public repository
+  ([wasabipesto/nice](https://github.com/wasabipesto/nice)). An unreleased pruning experiment is not published.
+- Private planning files.
+
+## Building the Lean packages
+
+Requirements, the same for all twelve packages:
+- Toolchain `leanprover/lean4:v4.36.0` (each package's `lean-toolchain`).
+- Mathlib tag `v4.36.0`; the manifests pin commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- The conjectures repository `danstoyell/nice_numbers_research`, commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`,
+  `subDir = "conjectures/lean"`. This is needed by every package except `LEANC/weyl-top`, `LEANC/digitsum-crude`,
+  `LEANC/digitsum-exact` and `PUSH24/T/digitsum-low`.
+
+Packages whose dependencies resolve as published (no local path, or `../` paths that exist):
+- `LEAN7/pkg` (no local path);
+- `LEANC/weyl-top` (no local path);
+- `LEANC/digitsum-crude` (`../weyl-top`);
+- `LEANC/digitsum-exact` (`../weyl-top`, `../digitsum-crude`).
+
+Every other package has `path = "../…"` dependencies that do **not** exist in the published layout. Run these
+commands once, from the repository root, to create relative symlinks that make every one resolve (directories are
+not moved):
+
+```
+ln -s ../LEANC/weyl-top F12/weyl-top
+ln -s ../LEANC/weyl-top F5/weyl-top
+ln -s ../LEANC/digitsum-crude F5/digitsum-crude
+ln -s ../LEAN610/conj10 F5/conj10
+ln -s ../PUSH24/L/ladder F5/ladder
+ln -s ../PUSH24/V/knice F5/knice
+ln -s ../LEANC/weyl-top LEAN610/weyl-top
+ln -s ../LEANC/digitsum-crude LEAN610/digitsum-crude
+ln -s ../../LEANC/weyl-top PUSH24/E/weyl-top
+ln -s ../../LEANC/digitsum-crude PUSH24/E/digitsum-crude
+ln -s ../../LEAN610/conj6 PUSH24/E/conj6
+ln -s ../../LEANC/weyl-top PUSH24/L/weyl-top
+ln -s ../../LEANC/digitsum-crude PUSH24/L/digitsum-crude
+ln -s ../../LEAN610/conj10 PUSH24/L/conj10
+ln -s ../../LEANC/weyl-top PUSH24/T/weyl-top
+ln -s ../../LEANC/digitsum-crude PUSH24/T/digitsum-crude
+ln -s ../../LEANC/digitsum-exact PUSH24/T/digitsum-exact
+ln -s ../../LEANC/weyl-top PUSH24/V/weyl-top
+ln -s ../../LEANC/digitsum-crude PUSH24/V/digitsum-crude
+ln -s ../../LEAN610/conj10 PUSH24/V/conj10
+ln -s ../L/ladder PUSH24/V/ladder
+```
+
+What each package needs (package: its `../` paths):
+- `F12/conj12p`: `weyl-top`.
+- `F5/conj5`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`, `knice`.
+- `LEAN610/conj10`, `LEAN610/conj6`: `weyl-top`, `digitsum-crude`.
+- `PUSH24/E/edge`: `weyl-top`, `digitsum-crude`, `conj6`.
+- `PUSH24/L/ladder`: `weyl-top`, `digitsum-crude`, `conj10`.
+- `PUSH24/T/digitsum-low`: `weyl-top`, `digitsum-crude`, `digitsum-exact`.
+- `PUSH24/V/knice`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`.
+
+Dependencies reached through a link (for example `F5/conj10` needs `../weyl-top`) resolve through the same links.
+None of this has been built in the published layout. Each package's `AUDIT.md`, where present, records the build
+that was audited.

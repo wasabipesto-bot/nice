@@ -24,7 +24,8 @@ for k in range(k0, k1 + 1):
             P0 = setup(k, j, a_num=16, c_num=28, den=360)
         except AssertionError:
             continue
-        grid = [(al, ga) for al in range(60) for ga in range(30)] if P0['m'] <= 16384 else [(16, 28)]
+        step = int(os.environ.get('GRIDSTEP', '1'))
+        grid = [(al, ga) for al in range(0, 60, step) for ga in range(0, 30, step)] + [(16, 28)] if P0['m'] <= 16384 else [(16, 28)]
         for al, ga in grid:
             P = setup(k, j, a_num=al, c_num=ga, den=360)
             try:

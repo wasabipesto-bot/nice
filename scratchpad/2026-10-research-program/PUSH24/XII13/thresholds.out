@@ -1,0 +1,97 @@
+XII-13 thresholds   (alpha = 7/100, beta = 13/100, B = 20)
+==============================================================================================================
+2. Theorem A3 (3 | x).  (*): (ell/(6|t|) - 1/M)(1.5 a - 2/M)(ell/2 - 4/M)(1 - epsS) > (1 + 8/sqrt(M))/sqrt(M), a = the bar;
+   M_I = q0^2 (N-1)^3 + 3 R^3 t^2 + 1 (Lemma 7); M_A = least M0 >= M_I with (*).
+   [S2] (2; +-1) at the bar 0.07: g_inf = 1.185000, D_inf = 0.315000, ell(M_A) = 0.2037495, (R, N) = (100, 100), epsS <= 0.01618, M_I = 6881197, M_A = 7875024 (ratio 1.0000000; at M_A - 1: fails)
+   [S2] (2; +-3) at the bar 0.07: g_inf = 0.555000, D_inf = 0.945000, ell(M_A) = 0.3612484, (R, N) = (60, 60), epsS <= 0.01858, M_I = 6653517, M_A = 7209225 (ratio 1.0000000; at M_A - 1: fails)
+   [S2] (2; +-5) at the bar 0.07: g_inf = -0.075000, D_inf = 1.575000, ell(M_A) = 0.5000000, (R, N) = (30, 80), epsS <= 0.01862, M_I = 3997157, M_A = 5461959 (ratio 1.0000000; at M_A - 1: fails)
+   [S2] (3; +-1) at the bar 0.07: g_inf = 0.790000, D_inf = 0.210000, ell(M_A) = 0.2099983, (R, N) = (80, 80), epsS <= 0.02403, M_I = 5973352, M_A = 7093566 (ratio 1.0000001; at M_A - 1: fails)
+   [S2] (3; +-2) at the bar 0.07: g_inf = 0.580000, D_inf = 0.420000, ell(M_A) = 0.3549983, (R, N) = (40, 60), epsS <= 0.02794, M_I = 2616412, M_A = 3511365 (ratio 1.0000001; at M_A - 1: fails)
+   [S2] (3; +-4) at the bar 0.07: g_inf = 0.160000, D_inf = 0.840000, ell(M_A) = 0.4599976, (R, N) = (40, 60), epsS <= 0.01815, M_I = 4920412, M_A = 4920412 (ratio 1.0044659; at M_A - 1: = M_I)
+   [S1] (1; +-2) at the bar 0.13: g_inf = 0.660000, D_inf = 2.340000, ell(M_A) = 0.3349904, (R, N) = (40, 60), epsS <= 0.01250, M_I = 973380, M_A = 1251367 (ratio 1.0000001; at M_A - 1: fails)
+   [S1] (1; +-3) at the bar 0.13: g_inf = -0.510000, D_inf = 3.510000, ell(M_A) = 0.5000000, (R, N) = (20, 60), epsS <= 0.01734, M_I = 421380, M_A = 576831 (ratio 1.0000008; at M_A - 1: fails)
+   [S1] (1; +-4) at the bar 0.13: g_inf = -1.680000, D_inf = 4.680000, ell(M_A) = 0.5000000, (R, N) = (20, 80), epsS <= 0.01639, M_I = 877040, M_A = 1018154 (ratio 1.0000002; at M_A - 1: fails)
+   [S1] (1; +-5) at the bar 0.13: g_inf = -2.850000, D_inf = 5.850000, ell(M_A) = 0.5000000, (R, N) = (20, 100), epsS <= 0.01595, M_I = 1570300, M_A = 1584431 (ratio 1.0000001; at M_A - 1: fails)
+   [S1] (1; +-6) at the bar 0.13: g_inf = -4.020000, D_inf = 7.020000, ell(M_A) = 0.5000000, (R, N) = (20, 100), epsS <= 0.01595, M_I = 1834300, M_A = 2276752 (ratio 1.0000001; at M_A - 1: fails)
+   [alt] (1; +-3) at the bar 0.07: g_inf = 1.110000, D_inf = 1.890000, ell(M_A) = 0.2224996, (R, N) = (100, 120), epsS <= 0.01189, M_I = 28685160, M_A = 49236708 (ratio 1.0000000; at M_A - 1: fails)
+   [alt] (1; +-4) at the bar 0.07: g_inf = 0.480000, D_inf = 2.520000, ell(M_A) = 0.3799977, (R, N) = (40, 120), epsS <= 0.01691, M_I = 4757160, M_A = 10422035 (ratio 1.0000000; at M_A - 1: fails)
+   [alt] (1; +-5) at the bar 0.07: g_inf = -0.150000, D_inf = 3.150000, ell(M_A) = 0.5000000, (R, N) = (40, 80), epsS <= 0.01248, M_I = 5293040, M_A = 5394487 (ratio 1.0000000; at M_A - 1: fails)
+   [alt] (1; +-6) at the bar 0.07: g_inf = -0.780000, D_inf = 3.780000, ell(M_A) = 0.5000000, (R, N) = (40, 80), epsS <= 0.01247, M_I = 7405040, M_A = 7759115 (ratio 1.0000000; at M_A - 1: fails)
+   [alt] (1; +-2) at the bar 0.07: g_inf = 1.740000, D_inf = 1.260000, ell(M_A) = 0.0650000, (R, N) = (200, 120), epsS <= 0.03893, M_I = 97685160, M_A = 3169612328 (ratio 1.0000000; at M_A - 1: fails)
+   [alt] (1; +-1) at the bar 0.13: g_inf = 1.830000, D_inf = 1.170000, ell(M_A) = 0.0425000, (R, N) = (200, 120), epsS <= 0.03124, M_I = 25685160, M_A = 1237368087 (ratio 1.0000000; at M_A - 1: fails)
+   M_T3 := max over the classes [S2] = 7875024;  max over the classes [S1] = 2276752
+
+4. Theorem B and Theorem A1 (3 !| x).
+   Lemma V profile (R0 = 24): N_r = [2085, 1619, 1405, 994, 510, 290, 230, 174, 143, 121, 102, 91, 79, 72, 64, 59, 54, 50, 46, 43, 40, 38, 36, 34]
+   Theorem A1 profile: |nu_M(r)| >= 100 for r <= 60.  P* = max of the two: sum_r (P*_r - 1) = 12513 pairs (r, |nu|)
+   uniform pieces at M0 = 5333334: err_0 <= 0.03373, err^(2) <= 0.04051, Xi <= 1.11442, resonant part of j = 1,2,4,5 <= 0.00174, c3 = wbar_3 (|P||Q|)(m) <= 0.42016, non-resonant <= 0.67873
+   uniform pieces at M0 = 10000000: err_0 <= 0.03373, err^(2) <= 0.04051, Xi <= 1.11441, resonant part of j = 1,2,4,5 <= 0.00174, c3 = wbar_3 (|P||Q|)(m) <= 0.42016, non-resonant <= 0.49567
+   uniform pieces at M0 = 20000000: err_0 <= 0.03373, err^(2) <= 0.04051, Xi <= 1.11441, resonant part of j = 1,2,4,5 <= 0.00174, c3 = wbar_3 (|P||Q|)(m) <= 0.42016, non-resonant <= 0.35049
+   uniform pieces at M0 = 40000000: err_0 <= 0.03373, err^(2) <= 0.04051, Xi <= 1.11441, resonant part of j = 1,2,4,5 <= 0.00174, c3 = wbar_3 (|P||Q|)(m) <= 0.42016, non-resonant <= 0.24784
+   (1; +-1): certificate from M = 385948806; exact counting from M = 13462067 (lam = 0.07000, lam3 = 0.46500, epsS <= 0.04096, ratio 1.000000) -> M_th = 13462067 by exact counting
+   (1; +-2): certificate from M = 341455978; exact counting from M = 15909335 (lam = 0.14000, lam3 = 0.43000, epsS <= 0.04617, ratio 1.000000) -> M_th = 15909335 by exact counting
+   (1; +-4): certificate from M = 224988583; exact counting from M = 23376453 (lam = 0.28000, lam3 = 0.36000, epsS <= 0.06044, ratio 1.000000) -> M_th = 23376453 by exact counting
+   (1; +-5): certificate from M = 174203984; exact counting from M = 28974204 (lam = 0.33750, lam3 = 0.33750, epsS <= 0.06663, ratio 1.000000) -> M_th = 28974204 by exact counting
+   (1; +-7): certificate from M = 102550628; exact counting from M = 37509678 (lam = 0.37250, lam3 = 0.37250, epsS <= 0.05739, ratio 1.000000) -> M_th = 37509678 by exact counting
+   (1; +-8): certificate from M = 79421715; exact counting from M = 40438505 (lam = 0.39000, lam3 = 0.39000, epsS <= 0.05354, ratio 1.000000) -> M_th = 40438505 by exact counting
+   (1; +-10): certificate from M = 49688984; exact counting from M = 44184955 (lam = 0.42500, lam3 = 0.42500, epsS <= 0.04698, ratio 1.000000) -> M_th = 44184955 by exact counting
+   (1; +-11): certificate from M = 40292185; exact counting from M = 45226457 (lam = 0.44250, lam3 = 0.44250, epsS <= 0.04417, ratio 1.000000) -> M_th = 40292185 by the certificate
+   (1; +-13): certificate from M = 27908346; exact counting from M = 46114119 (lam = 0.47750, lam3 = 0.47750, epsS <= 0.03931, ratio 1.000000) -> M_th = 27908346 by the certificate
+   (1; +-14): certificate from M = 23825265; exact counting from M = 46106318 (lam = 0.49500, lam3 = 0.49500, epsS <= 0.03719, ratio 1.000000) -> M_th = 23825265 by the certificate
+   (1; +-16): certificate from M = 18214206; exact counting from M = 57763602 (lam = 0.50000, lam3 = 0.50000, epsS <= 0.03661, ratio 1.000000) -> M_th = 18214206 by the certificate
+   (1; +-17): certificate from M = 16286252; exact counting from M = 65201503 (lam = 0.50000, lam3 = 0.50000, epsS <= 0.03661, ratio 1.000000) -> M_th = 16286252 by the certificate
+   (1; +-19): certificate from M = 13562574; exact counting from M = 81428268 (lam = 0.50000, lam3 = 0.50000, epsS <= 0.03661, ratio 1.000000) -> M_th = 13562574 by the certificate
+   (1; +-20): certificate from M = 12610727; exact counting from M = 90217132 (lam = 0.50000, lam3 = 0.50000, epsS <= 0.03661, ratio 1.000000) -> M_th = 12610727 by the certificate
+   (1; +-22): certificate from M = 11272682; exact counting from M = 109145825 (lam = 0.50000, lam3 = 0.50000, epsS <= 0.03661, ratio 1.000000) -> M_th = 11272682 by the certificate
+   |tau| >= 23: largest certificate threshold over 23 <= |tau| <= 400: M_B = 10819336 (at |tau| = 23); for |tau| > 400: D_T <= 1/((alpha - 6/m)|tau|)^2 <= 0.001276, and the bound is < 1/2 at M_B as well
+   M3(3 !| x) := max(max_{|tau| <= 22} M_th, M_B) = 44184955
+
+3. Theorem D (the middle for pairs of S = classes (1; +-t), 1 <= t <= 6).
+   t_a^2 t_c is a cube only for |t_c| = |t_a| (checked for 1 <= |t| <= 6: 24 pairs).  Integrality: the two sides of
+   27 j^3 t_a^2 t_c = (eta + 2 j t_a)^3 (mod M), j <= 5, |eta| <= 39, are at most 1699299 in sum: M_int = 1699300
+   M_D := 2000000.  generic pairs (d_j(X7) >= 360): c_G <= 42.85765, Phi <= (2.5 + 12/b)(c_G/360)^2 + E + eps <= 0.24265 < 1/2 (E <= 0.20721)
+   family a + c = m in (1; +-1): resonant part <= 0.06442, Phi <= 0.27163 < 1/2
+   family a + c = m in (1; +-2): resonant part <= 0.02163, Phi <= 0.22885 < 1/2
+   family a + c = m in (1; +-3): resonant part <= 0.01080, Phi <= 0.21801 < 1/2
+   family a + c = m in (1; +-4): resonant part <= 0.00645, Phi <= 0.21367 < 1/2
+   family a + c = m in (1; +-5): resonant part <= 0.00431, Phi <= 0.21153 < 1/2
+   family a + c = m in (1; +-6): resonant part <= 0.00304, Phi <= 0.21026 < 1/2
+   (all bounds decrease with M0: checked at 3e6, 1e7, 1e8, 1e10)
+
+5. M3 := max(M_T3, M_S1, M_D, M3(3 !| x)) = 44184955   (m >= 132554865, base >= 132554866)
+
+1. Class lists (Proposition A) at alpha = 7/100.
+   M0 = 3700000: Ebar_3 = 0.280454, Ebar_1 = 0.485761; thresholds 1/2 - Ebar: 0.219546, 0.014239; no small frequency: S3_empty = 0.001563, S1_empty = 0.001034
+      3 | x : (1;1) 2.1034, (1;2) 1.3858, (1;3) 0.8752, (1;4) 0.5722, (1;5) 0.3768, (1;6) 0.2410, (2;1) 0.9454, (2;3) 0.6169, (2;5) 0.2953, (3;1) 0.4834, (3;2) 0.4328, (3;4) 0.2707
+      3 !| x, q0 = 1: 88 values of |tau| (largest 149): 1, 2, 4, 5, 7, 8, 10, 11, 13, 14, ..., 145, 146, 148, 149; largest S1 1.6506
+      3 !| x, q0 = 2: 37 values of |tau| (largest 139): 1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59, 61, 65, 67, 71, 73, 107, 109, 113, 115, 119, 121, 125, 127, 131, 133, 137, 139; largest S1 0.5776
+      3 !| x, q0 = 4: 21 values of |tau| (largest 61): 1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59, 61; largest S1 0.1138
+      3 !| x, q0 = 5: 12 values of |tau| (largest 22): 1, 2, 4, 7, 8, 11, 13, 14, 16, 17, 19, 22; largest S1 0.0177
+   M0 = 7875024: Ebar_3 = 0.192235, Ebar_1 = 0.332961; thresholds 1/2 - Ebar: 0.307765, 0.167039; no small frequency: S3_empty = 0.001563, S1_empty = 0.001034
+      3 | x : (1;1) 2.1033, (1;2) 1.3858, (1;3) 0.8752, (1;4) 0.5722, (1;5) 0.3767, (2;1) 0.9454, (2;3) 0.6169, (3;1) 0.4834, (3;2) 0.4328
+      3 !| x, q0 = 1: 34 values of |tau| (largest 50): 1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 40, 41, 43, 44, 46, 47, 49, 50; largest S1 1.6506
+      3 !| x, q0 = 2: 15 values of |tau| (largest 43): 1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35, 37, 41, 43; largest S1 0.5776
+   M0 = 44184955: Ebar_3 = 0.081156, Ebar_1 = 0.140566; thresholds 1/2 - Ebar: 0.418844, 0.359434; no small frequency: S3_empty = 0.001563, S1_empty = 0.001034
+      3 | x : (1;1) 2.1033, (1;2) 1.3858, (1;3) 0.8752, (1;4) 0.5722, (2;1) 0.9454, (2;3) 0.6168, (3;1) 0.4834, (3;2) 0.4328
+      3 !| x, q0 = 1: 23 values of |tau| (largest 34): 1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34; largest S1 1.6506
+      3 !| x, q0 = 2: 9 values of |tau| (largest 25): 1, 5, 7, 11, 13, 17, 19, 23, 25; largest S1 0.5776
+   3 | x classes listed at M_T3 that are neither in S nor closed by Theorem A3 at M_T3: []
+   3 | x classes listed at M3   that are neither in S nor closed by Theorem A3 at M3  : []
+   3 | x classes listed at 3,700,000 not in S: [(2, 1), (2, 3), (2, 5), (3, 1), (3, 2), (3, 4)] with thresholds [7875024, 7209225, 5461959, 7093566, 3511365, 4920412]
+   3 !| x classes listed at M3: 32; cubes among the |tau| of q0 = 1: [1, 8] (the digits c, m - c)
+   number of pairs (class, r, nu) of Computation X: 32 classes x 2 x 12513 = 800832 integers q0^2 nu^3 - r^3 tau^2
+   largest |integer| <= 36338714816
+
+6. For comparison only (not part of any theorem): the same thresholds at the bar 17/200 = 0.085
+   (2; +-1): M_A = 3896526
+   (2; +-3): M_A = 2890178
+   (3; +-1): M_A = 2264597
+   (3; +-2): M_A = 1868967
+   3 !| x: max over |tau| <= 22 of min(certificate, exact counting) = 19628065
+   classification of 3 !| x at M0 = 1500000: Ebar_1 = 0.5164 (vacuous)
+   classification of 3 !| x at M0 = 1700000: Ebar_1 = 0.4851 (usable)
+   classification of 3 !| x at M0 = 2000000: Ebar_1 = 0.4472 (usable)
+   at the bar 7/100: classification of 3 !| x at M0 = 3500000: Ebar_1 = 0.4994 (vacuous)
+   at the bar 7/100: classification of 3 !| x at M0 = 3600000: Ebar_1 = 0.4925 (usable)
+   at the bar 7/100: classification of 3 !| x at M0 = 3700000: Ebar_1 = 0.4858 (usable)
+THRESHOLDS-END

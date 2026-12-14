@@ -968,3 +968,215 @@ def lemmaR_count1(R, verify=True):
             if dcube != dsq or dcube != predicted_digit1(R, z): bad += 1
             elif first is None: first = (R.kpos(n), R.ppos(pp))
     return total, nsol, bad, nexc, first
+
+# ------------------------------------------------------------------------------------------------ part D: the middle
+TS = 6                    # S(m) = digits x = 3x' with 3x'^3 = t (mod M), 1 <= |t| <= TS
+H_D = 360                 # d_j(X7) >= 360 = 9 * 40 for generic pairs of S
+
+def heights_D(tS=TS, H=H_D):
+    """27 j^3 t_a^2 t_c = (eta + 2 j t_a)^3 (mod M), 1 <= j <= 5, |eta| <= H/9 - 1, |t| <= tS: the two sides are at
+    most 27*125*tS^3 and (H/9 - 1 + 10 tS)^3 in absolute value; returns their sum."""
+    return 27 * 125 * tS ** 3 + (H // 9 - 1 + 10 * tS) ** 3
+
+def cube_pairs(tS=TS):
+    """the pairs (t_a, t_c), 1 <= |t| <= tS, for which t_a^2 t_c is the cube of an integer."""
+    out = []
+    for ta in range(-tS, tS + 1):
+        for tc in range(-tS, tS + 1):
+            if ta == 0 or tc == 0: continue
+            v = ta * ta * tc
+            e = round(abs(v) ** (1.0 / 3))
+            if any((e + d) ** 3 == abs(v) for d in (-1, 0, 1)): out.append((ta, tc))
+    return out
+
+def E_mid(m, th=0.07):
+    """E(theta, 3, m) of XII-8 Lemma 5(a): 8 sqrt(m/3)(m+1)/((theta m - 4)((m+1)/5 - theta m - 4)); decreasing in m."""
+    return 8 * sqrt(m / 3.0) * (m + 1) / ((th * m - 4) * ((m + 1) / 5.0 - th * m - 4))
+
+def boundD_generic(M0, H=H_D, th=0.07):
+    """uniform bound (M >= M0) of Phi of XII-8 Theorem 2 for a pair with d_j(X) >= H (1 <= j <= 5), w >= th m."""
+    m0 = 3 * M0; b0 = m0 + 1
+    cG = 3.0 / (th - 5.0 / m0)
+    return (2.5 + 12.0 / b0) * (cG / H) ** 2 + E_mid(m0, th) + 3 * pi * pi / (4 * b0 ** 3), cG
+
+def sup_sinc2(lo, hi, step=1e-5):
+    """upper bound of sinc^2 on [lo, hi]: grid plus the Lipschitz term (|d sinc^2/du| <= pi)."""
+    n = int((hi - lo) / step) + 1
+    mx = 0.0
+    for i in range(n + 1):
+        u = lo + (hi - lo) * i / n
+        mx = max(mx, sinc(u) ** 2)
+    return mx + pi * (hi - lo) / n
+
+def boundD_family(M0, t, th=0.07):
+    """uniform bound (M >= M0, every split with th m <= w <= L/2) of Phi for the family a + c = m in the class
+    (1; +-t), segment X5 (u >= v) or X3 (u < v): the phase is 10 j |t|/M, T1 in [(th m - 4)/2, (m + 5)/20]."""
+    m0 = 3 * M0; b0 = m0 + 1; at = abs(t)
+    res = 0.0
+    for j in range(1, 6):
+        lo = 30.0 * j * at * (th / 2 - 2.0 / m0)
+        hi = 30.0 * j * at * (0.05 + 0.25 / m0)
+        res += wbar(j, b0) * sup_sinc2(lo, hi) * kappa(10.0 * j * at / M0)
+    return res + E_mid(m0, th) + 3 * pi * pi / (4 * b0 ** 3), res
+
+def d_j(X, j, m, Gc=3):
+    """distance from j X to the nearest multiple of G m."""
+    r = (j * X) % (Gc * m)
+    return min(r, Gc * m - r)
+
+def Phi_exact(b, a, c, u, v, seg):
+    """Phi of XII-8 Theorem 2 for the word [a]^u [c]^v (G = 3), designated segment seg in ('X1','X3','X5','X7')."""
+    m = b - 1; M = m // 3
+    w = min(u, v); W = u + v - w
+    T1 = (w - 3) // 2; T2 = (W - 3) // 2; n2 = (T2 + 1) // 2
+    X = {'X1': 3 * a * c * c - 2 * c ** 3, 'X7': 3 * a * a * c - 2 * a ** 3,
+         'X5': a ** 3 + 3 * a * c * c - 6 * a * a * c, 'X3': c ** 3 - 6 * a * c * c + 3 * a * a * c}[seg]
+    if X % M == 0: return 9.9
+    d = gcd(X, m)
+    res = 0.0
+    for j in range(1, 6):
+        num = (j * X) % (3 * m)
+        res += 2 * Ftr(j * M / b) * DT(T1, num / (3.0 * m))
+    return res + sqrt(m / d) / T1 * (b / n2 - 0.5) + 3 * pi * pi / (4 * b ** 3)
+
+# ------------------------------------------------------------------------------------------------ Lemma E (special digits)
+def isqrt(n):
+    return math.isqrt(n)
+
+def lemmaE_m2_high(m):
+    """x = m - 2, m odd: (k, j, digit): cube position k (digit k+1 of (x/m)^3) and square digit j with the same value."""
+    R = isqrt((m + 3) // 2)
+    while 2 * R * R > m + 3: R -= 1
+    r = R - 1
+    a = 2 * m + 10 - 4 * r * r
+    return r + 2, a // 4 + 2, a
+
+def lemmaE_m2_low(m):
+    """x = m - 2: (k, p, digit): cube position k <= -1 (digit -k-1 of the b-adic -x^3/m^3) and square position p."""
+    r = isqrt((m - 3) // 2)
+    while 2 * r * r > m - 3: r -= 1
+    a = 2 * m + 10 - 4 * r * r
+    return -(r - 2), a // 4 - 2, a
+
+def lemmaE_m3_high(m):
+    """x = m - 3, m = 3M, M = +-1 mod 3."""
+    M = m // 3
+    n = 1 if M % 3 == 1 else 2
+    k = isqrt(2 * (n * m + 17) // 27) + 2
+    while 27 * (k * (k - 1) // 2) > n * m + 17: k -= 1
+    a = n * m - 27 * (k * (k - 1) // 2) + 27 * k - 9
+    return k, (a + 15) // 9, a
+
+def lemmaE_m3_low(m):
+    M = m // 3
+    n = 2 if M % 3 == 1 else 1
+    # Psi(kap) = 27 kap (kap + 3)/2 + 9 <= n m - 33
+    kap = isqrt(2 * n * m // 27) + 2
+    while 27 * kap * (kap + 3) // 2 + 9 > n * m - 33: kap -= 1
+    a = n * m - (27 * kap * (kap + 3) // 2 + 9)
+    return -kap, (a - 15) // 9, a
+
+# ------------------------------------------------------------------------------------------------ fixed parameters
+ALPHA_NUM, ALPHA_DEN = 7, 100          # the bar: ends < ceil(7m/100)
+ALPHA = ALPHA_NUM / ALPHA_DEN
+BETA_NUM, BETA_DEN = 13, 100           # (S1) for the digits of S: ends < ceil(13m/100)
+BETA = BETA_NUM / BETA_DEN
+R0_V = 24
+C_V = 1600
+# profile of Theorem B (Lemma V): N_r = max(3, ceil(1600 sqrt(w_r))), w_r = max_j (cbar_j(r) + cbar_j(-r)); fixed integers
+PROFILE_V = (2085, 1619, 1405, 994, 510, 290, 230, 174, 143, 121, 102, 91, 79, 72, 64, 59, 54, 50, 46, 43, 40, 38, 36, 34)
+N_A1, R_A1 = 100, 60
+def profile_V():
+    return list(PROFILE_V)
+def profile_A1():
+    """profile of Theorem A1 (Lemma 6 on the sublattices): |nu_M(r)| >= 100 for r <= 60"""
+    return [N_A1] * R_A1
+def profile_all():
+    """the profile P* = max of the two: every digit with |nu_M(r)| >= P*_r (r <= 60) satisfies both."""
+    pv = profile_V()
+    return [max(pv[r - 1] if r <= R0_V else 0, N_A1) for r in range(1, R_A1 + 1)]
+TAU_SMALL = 22        # the classes (1; tau), |tau| <= 22, are treated one by one
+
+def Mcert(tau, lo=5333334):
+    """least M0 >= lo at which the uniform bound of (W) for a digit with centred cube residue tau is < 1/2."""
+    prof = profile_V()
+    def ok(M):
+        r = certU3(M, ALPHA, R0_V, prof)
+        return r is not None and r[0] + r[1] * DbarU(tau, M, ALPHA) + r[2] < 0.5
+    return least(ok, lo)
+
+def Mexact1(tau, lo=1000000):
+    pA = profile_A1()
+    return least(lambda M: thrA1_holds(tau, M, ALPHA, pA)[0], lo)
+
+M3 = 44184955         # thresholds.out section 5 (asserted there by thresholds.py and in check.py)
+M_T3 = 7875024
+M_D = 2000000
+M0_LIST = 3700000
+
+# ------------------------------------------------------------------------------------------------ per-base Lemma V
+class VBound3:
+    """Lemma V for one base m = 3M and one end bound E: the exact discrete transforms c(r - j') for |r| <= R0, the
+    tails beyond R0 summed to Rsum and bounded by 10/(Rsum-2)^2 beyond (c <= env, Lemma 8(c)), for the two Hann
+    windows (a: on [theta, m), b: on [0, theta)), theta = (m+1)/2."""
+    def __init__(self, M, E, R0, Rsum=1500):
+        self.M = M; self.m = m = 3 * M; self.b = m + 1; self.R0 = R0
+        self.E = E; self.T = (E - 5) // 2
+        theta = (m + 1) // 2
+        self.theta = theta
+        self.ell = {'a': m - theta, 'b': theta}
+        self.jp = [j * M / (m + 1) for j in range(6)]
+        self.c = {}; self.tail = {}; self.c2 = {}; self.tail2 = {}
+        for seq in ('a', 'b'):
+            ell = self.ell[seq]
+            for j in range(6):
+                jp = self.jp[j]
+                self.c[seq, j] = [(c_hann(r - jp, m, ell), c_hann(-r - jp, m, ell)) for r in range(0, R0 + 1)]
+                t = 0.0
+                for r in range(R0 + 1, Rsum + 1):
+                    t += c_hann(r - jp, m, ell) + c_hann(-r - jp, m, ell)
+                self.tail[seq, j] = t + 10.0 / (Rsum - 2.0) ** 2
+            self.c2[seq] = [c_hann2(r, m, ell) for r in range(0, R0 + 1)]
+            t = 0.0
+            for r in range(R0 + 1, Rsum + 1): t += 2 * c_hann2(r, m, ell)
+            self.tail2[seq] = t + 40.0 / (Rsum - 2.0) ** 2
+
+    def err(self, seq, j, prof):
+        """Lemma 9 / 9': j = 0 the mass; 3 !| j the whole sum; j = 3 the part beyond the main term c(-j')
+        (all relative to T ell/(2m))."""
+        m = self.m; T = self.T
+        tot = self.tail[seq, j]
+        cs = self.c[seq, j]
+        if j % 3: tot += K0 * cs[0][0] / T
+        for r in range(1, self.R0 + 1):
+            nu = prof[r - 1]
+            f = min(1.0, m / (2.0 * T * nu)) if nu > 0 else 1.0
+            tot += (cs[r][0] + cs[r][1]) * f
+        return tot
+
+    def err2(self, seq, prof):
+        m = self.m; T = self.T
+        tot = self.tail2[seq]
+        for r in range(1, self.R0 + 1):
+            nu = prof[r - 1]
+            f = min(1.0, m / (2.0 * T * nu)) if nu > 0 else 1.0
+            tot += 2 * self.c2[seq][r] * f
+        return tot
+
+    def pieces(self, prof):
+        """(res124, c3, nonres, e0a, e0b) of (W) for this base: as certU3, with the exact T and transforms."""
+        m = self.m; b = self.b; T = self.T; M = self.M
+        e0a = self.err('a', 0, prof); e0b = self.err('b', 0, prof)
+        if e0a >= 1 or e0b >= 1: return None
+        e2a = self.err2('a', prof); e2b = self.err2('b', prof)
+        res = 0.0
+        for j in (1, 2, 4, 5):
+            Pj = min(1.0, self.err('a', j, prof) / (1 - e0a))
+            Qj = min(1.0, self.err('b', j, prof) / (1 - e0b))
+            res += 2 * Ftr(j * M / b) / sqrt(3) * (1 + 18.0 / T ** 2) * Pj * Qj
+        P3 = min(1.0, (self.c['a', 3][0][0] + self.err('a', 3, prof)) / (1 - e0a))
+        Q3 = min(1.0, (self.c['b', 3][0][0] + self.err('b', 3, prof)) / (1 - e0b))
+        c3 = 2 * Ftr(3 * M / b) * P3 * Q3
+        norm = b * (m / T) * 1.5 / sqrt(self.ell['a'] * self.ell['b']) * sqrt((1 + e2a) * (1 + e2b)) / ((1 - e0a) * (1 - e0b))
+        nonres = sqrt(m) / T * (norm - 0.5) + 3 * pi * pi / (4 * b ** 3)
+        return (res, c3, nonres, e0a, e0b)

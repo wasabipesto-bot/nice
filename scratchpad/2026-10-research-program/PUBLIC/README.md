@@ -81,36 +81,9 @@ nice roots (conjecture 6, constructive form), a two-lemma proof of conjecture 12
 
 ## Open leads
 
-Things not yet tried here that look worth trying, by conjecture:
-
-- **1.** An arithmetic identity tying the two missing labels to n (statistics alone found nothing; see the held-out
-  test above).
-- **2, 4.** For 2, a target that can hold: a larger c in N_b·e^(−cb), or a cost far below the pair count at bases 60–200 (see the framing remark above). A join that uses what the lists are (prefix-closed digit trees with certificates) rather than treating
-  them as arbitrary; a p-adic or mixed bound on an interior block over a subtree. A decision or counting method that
-  never lists pairs.
-- **3.** The interval-like variant (every middle cube digit in a fixed interval of L labels) looks provable by the
-  method of conjecture 10; the statement itself needs joint control of a number of digits proportional to b.
-- **5.** The bases 216–4095 in Lean (the interior condition is proved in Lean only from 4096); the bases below 216
-  (in writing every b ≥ 20 with the interior condition is covered, the Lean package does not reach them); an explicit k-nice number in a large base (the construction's threshold K(b) is
-  far beyond computation; a version that handles changes of chamber could bring it down); the bases below 20 and the
-  19 bases in [21, 70] where the interior condition fails; and, as an open estimate in itself, `MinorArcBound`
-  (`PUSH24/V/knice/KNice5/TheoremR.lean`), which the envelope (L¹) method cannot give.
-- **6.** A written, human-readable account of the new equidistribution argument (it exists as a design document and as Lean). The constructive form is unchanged by the θ = 0.6405 result. Raising θ above 0.64053 (the limit of the route that proves 0.6405) needs the equidistribution argument when the prescribed part of the root is longer than the free part. The constructive form seems to need control of the cube's middle digits; for Mersenne-prime 2ᵏ − 1, a count of the carry collisions among the cube digits of the aligned-parabola family (a loss λ ≤ 0.028 would give 3/4 in mean; about 0.048 is measured) (`VIC2/NOTES.md` §8).
-- **Middle digits.** A better rate in the central limit theorem for the number of distinct digits of a root (b^(−1/6) is the method's, from the edge digits; the model alone has b^(−1/2)), a local limit theorem for it, and a Lean proof of it; the counts of digit values occurring exactly r ≥ 1 times; anything below b = 2^100.
-- **10.** Odd bases, and even bases with b ≡ 1 mod 5 (in Lean the statement now holds for the other even bases); the two-sided m-block estimate through A_b in Lean; intervals of digit values other than [0, b/2) (expected to work
-  unchanged; not written out); anything below k = 36369.
-- **12.** (m = b − 1, g = gcd(x², m).) (1) Prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by
-  computation (the validated program of `PUSH24/XII6/` reaches it; about 2,100 core-hours to 8·10⁶ measured);
-  (2) m = g·M with M prime and g ≥ 2: the classes are named (`PUSH24/XII5/PROOF.md`) and the sharp law for their ends,
-  min(1/g, (g − 2q)/|τ|)·m, is measured, not proved; by that law the two ends cannot exclude the end-passing pairs
-  (measured to b = 30,001: g = 4 with τ ∈ {±8, ±16, ±24, ±32}, g = 3 with τ = ±9, g = 9 with q = 2 and τ = ±27), so the
-  middle of the word is needed (a plan with data in `PUSH24/XII7/NOTES.md` §4); (3) composite m without a large prime
-  factor: nothing. A complete proof for every base is not in sight with the present lemmas; for the bases with b − 1
-  prime it is within reach, by the computation in (1).
-- **Digit-sum theorem.** A human reading of the Lean statements (the two corollaries in
-  `LEANC/digitsum-exact/DigitSumExact/Headline.lean` and the definitions they use are the shortest path). Bases below 2^28 (degree 2), 2^166 (degree 3), 2^848 (degree 4): no power of two below these is reached by stage 3 at any k; the stage's limits as k → ∞ are 2^27.045, 2^165.366, 2^847.079 (not attained), bases between a limit and the next power of two are covered by the per-stage theorems with a suitable k but no threshold there is discharged in Lean, and bases below the limits need a different argument (a heuristic floor of the method puts bases 2 and 10 out of its reach); a rate in m for the ε-form at the lowest thresholds;
-  tails outside the central window; integer-valued polynomials with rational coefficients; all coefficients in
-  Theorem A.
+What is open, what is being worked on here and what is wanted from an outside contributor is listed in
+[`OPEN.md`](OPEN.md), with a pointer per item. How to contribute (pull requests go under `contrib/` only), the
+standards used here and how to build the Lean packages: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Layout
 
@@ -119,6 +92,9 @@ Things not yet tried here that look worth trying, by conjecture:
 | [`FINDINGS.md`](FINDINGS.md) | every result in full: statement, idea of the proof, what it does and does not give, how it was checked |
 | [`DEAD-ENDS.md`](DEAD-ENDS.md) | what was tried and did not work |
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | the laboratory record of each experiment (commands, numbers, verdicts), newest first |
+| [`OPEN.md`](OPEN.md) | open items: in progress here, open and unclaimed, wanted because independent; how to claim |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | where contributions go, what they contain, the standards used here, building the Lean packages |
+| `contrib/` | contributions by others, added by pull request; never overwritten by the generator |
 | `C1/` | conjecture 1: the base-32 count (counter, frozen prediction, rules) |
 | `C6/`, `C6C/` | conjecture 6: the existence proof with its checks; the probe of explicit families for the constructive form |
 | `VIC2/` | conjecture 6, constructive form: the second probe (aligned parabolas at Mersenne-prime 2ᵏ − 1; transplants to composite 2ᵏ − 1), `SKETCH.md` with the rule fixed in advance, `NOTES.md`, scripts and outputs (`eventeo/`: runs made on a second machine) |

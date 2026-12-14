@@ -47,7 +47,7 @@ X₁ of the orbit value to stay in the stated ranges in each third; these are wh
 |---|---|
 | Lemmas 1.1–1.2 (parameters, n_k ∈ I_b), 2.1–2.4 (prefix residues, reset, the anchor identity), 3.1–3.3 (digits on used positions, windows 9/6), 4.1–4.3 (columns, lanes, square lanes), 5.1–5.4 (counting, G ≥ L), Theorem 7.1 (k ≥ 42) | **proved** here |
 | the inequalities of Lemma 1.2 and the window conditions of Lemma 3.2 for every admissible k ≥ 9 | **proved** (each is an inequality between powers of b that holds from k = 9 on; checked for 9 ≤ k ≤ 2000, `check.out` A1, D) |
-| k = 27: G = 101,276,666 (G/b = 0.754570) ≥ 3b/4 = 100,663,296 | **computed, part of the result** (`union2.py` = `union.py` (row by row); = real digits on the used positions: `kill_27.out` K4) |
+| k = 27: G = 101,276,666 (G/b = 0.754570) ≥ 3b/4 = 100,663,296 | **computed, part of the result** (`union2.py` = `union.py` (row by row) = position by position from the formulas, `k3f_27.out`); the comparison with independent big-integer digits at k = 27 was **not completed** (too slow), it was done at k ≤ 21 |
 | 29 ≤ k ≤ 41: L(k) ≥ 3b/4 (hypotheses H checked at each k) | **computed, part of the result** (`lanebound_29_420.out`; min L/b = 0.7628 at k = 29) |
 | 42 ≤ k ≤ 2000: also L(k) ≥ 3b/4 by computation | computed, redundant with Theorem 7.1 (cross-check) |
 | k ≤ 26: best proved count of this family, exact D of the selected root where computable | **computed** (table §8), all below 3/4 |
@@ -317,7 +317,7 @@ disjoint digit sets, and within a half the map is injective. ∎
 
 **k = 27** (canonical: j = 8, m = 1280, s = 20234, V = 307, δ = 1785, J = 2, ρ = 663): G is computed exactly from
 Lemmas 4.1 and 4.3 (`union2.py`; the same number by `union.py`, row by row, and by the real digits on the used
-positions, `kill_27.out` K4): **G = 101,276,666 ≥ 3b/4 = 100,663,296** (margin 613,370 = 0.0046b). Decomposition:
+positions from the formulas, `k3f_27.out`): **G = 101,276,666 ≥ 3b/4 = 100,663,296** (margin 613,370 = 0.0046b). Decomposition:
 N_S = 51,434,827, |𝐂| = 70,710,183 (of N_C = 76,605,924 used cube positions), |𝐒 ∩ 𝐂| = 20,868,344. Here H holds but
 L(27) = 0.584b is far too weak (the quadratic term C(r, 2) makes lane extents 37 % longer than the bands at
 m/s = 0.063), so the exact union is needed. G is the size of an explicit finite set of integers (Lemma 3.3); computing

@@ -1,0 +1,7 @@
+coverage [101, 654400000), blocks 66
+blocks differing from blocks.ver: []
+primes 34010340 digits 68017748 ends_ok 136035453 fails 43 2*digits 136035496 ends_ok+fails 136035496
+primes < 1e8 (blocks 101..1e8): 5761430 (pi(1e8) - 25 = 5761430)
+fail lines identical to the author's: True 43 max M 5059
+sumM total mod 2^64 10821697118132878
+primes 25879 (M = 1 mod 3: 12905) in [5077, 654399983], class digits 52132, disagreements 0
