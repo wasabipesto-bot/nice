@@ -1,0 +1,121 @@
+== own ledger (exact, evaluated at 10^96 <= 10^100) ==
+PASS s1 10^22*100^2 <= 10^(100/3)
+PASS s1 ratio (101/100)^2 <= 10^(1/3)
+PASS s1 log2(10) < 3.3220
+PASS s1 L0 <= 1e8 t
+PASS s2 3+ln m <= 2 L0
+PASS s2 1+12(1+ln m) <= 50 L0
+PASS s2 (pi+4)/(4|j|) <= 6/(1+|j|)
+PASS s2 53 removed = 5*3+9*4+2
+PASS s3 sum|c_j| <= 20 L0
+PASS s3 tail spacing <= 12 L0
+PASS s3 tail(i) 20L0(A^-3/2+2A^3/m) < 1/(4A)
+PASS s3 tail(ii) A^6(4/A^8+12L0G/m) < 1/(4A)
+PASS s3 uniqueness 2A^8/m < (GA^3)^-2
+PASS s3 e0 != 0: 4G^2A^11 < m
+PASS s3 2GA^4 <= GA^5
+PASS s3 4GA^11 <= GA^12
+PASS s3 |q e0|+|2p tau| <= 4KGA^12
+PASS s3 (1+1e-100)(A^8+1/2) <= 2A^8
+PASS s4 G^2A^16 <= m
+PASS s4 4KGA^12 < m
+PASS s4 relation 8H^824 < b
+PASS s4 (1-H^-2)/16 >= 1/20  <=>  H^-2 <= 1/5
+PASS s4 H^-41 <= H^-40/20
+PASS s4 19/400 >= 1/100
+PASS s4 1/(2000H) >= H^-2
+PASS s4 second cutoff G^2A'^16 <= m
+PASS s4 two cutoffs (2H^328+2H^16)H^131 < b
+PASS s4 two cutoffs <= 4H^459 as written
+PASS s4 ||P-f||^2 <= H^-40 W <= H^-39
+PASS s4 ||D||^2 <= 80 H^14 <= H^16
+PASS s4 (H+2) H^-19.5 <= H^-18
+PASS s4 (1+2H)H^-18 <= H^-3
+PASS s4 |L(P)| >= 1/(100H) >= H^-2
+PASS s4 H^-7(H^-2-H^-3) >= H^-9/2
+PASS s4 6H^-10 < H^-9/2
+PASS s5.1 forcing 2500*100L0^2 <= T
+PASS s5.1 m >= G^2A^16 (G=A=T)
+PASS s5.1 q <= GA^12 = T^13, |tau| <= GA^5 = T^6
+PASS s5.1 gcd 2*40^2 <= H
+PASS s5.1 |2 tau| <= 2T^6 <= H^13
+PASS s5.1 (12w+53)/b <= H^-42
+PASS s5.1 W(f) <= 1 + 700 L0^2 <= T
+PASS s5.1 m >= H^850
+PASS s5.1 3 m/T^43 < m/5
+PASS s5.1 2 m/T^43 + m/T^43 < m/5
+PASS s5.2 forcing 50*5*T^43*100L0^2 <= T^44
+PASS s5.2 (4T^43)^2 = 16T^86 <= T^87
+PASS s5.2 m >= G^2A^16, G=T^87, A=T^44
+PASS s5.2 35 T^2766 <= T^2767
+PASS s5.2 m >= G^2A^16, G=T^2767, A=T^44
+PASS s5.2 3 T^(q+r) <= T^4526
+PASS s5.2 T^(q+K) + 2T^(r+V) <= T^4218
+PASS s5.2 B^2 V <= T^9974
+PASS s5.2 Z = 3rBV <= T^8744
+PASS s5.2 64 * T^9666 <= T^9667
+PASS s5.2 |D| T^87 < m
+PASS s5.2 |E| <= T^9667 <= H = T^10000
+PASS s5.2 |D| <= H^13
+PASS s5.2 m >= H^850, H = T^10000
+PASS s5.2 53/b <= H^-42
+PASS s5.2 W(f) <= H
+61 checks, 0 failures
+== exponent ledger: own vs referee A table ==
+q0    own    615  refA    615  same
+v0    own    307  refA    307  same
+q     own   1230  refA   1230  same
+v     own    922  refA    922  same
+gcd   own   2767  refA   2767  same
+r     own   3295  refA   3295  same
+K     own   2987  refA   2987  same
+B     own   4526  refA   4526  same
+C     own   4218  refA   4218  same
+D     own   9974  refA   9974  same
+Z     own   8744  refA   8744  same
+rhs   own   9666  refA   9666  same
+E     own   9667  refA   9667  same
+== comparison routines on test cases (truth = exact) ==
+desc | truth | own | repaired(transcribed) | original(transcribed)
+regression 10^25 at quarter power | True | True | True | True | 
+regression 10^25+1 at quarter power | False | False | False | True | ORIGINAL-UNSOUND
+10^50 at half power | True | True | True | True | 
+10^50+1 at half power | False | False | False | True | ORIGINAL-UNSOUND
+10^51 against half power (audit's own) | False | False | False | True | ORIGINAL-UNSOUND
+strict excess at zero gap 2 vs 1 | False | False | False | False | 
+equality at zero gap | True | True | True | True | 
+10^(100/3) floor at third power | True | True | True | True | 
+10^(100/3) ceil at third power | False | False | False | True | ORIGINAL-UNSOUND
+fraction c/d = 3/(1/8) at quarter power | True | True | True | True | 
+10^75 at 3/4 power | True | True | True | True | 
+10^75+1 at 3/4 power | False | False | False | True | ORIGINAL-UNSOUND
+10^150 at gap 2 (true; capped routine rejects, conservative) | True | True | False | False | repaired conservative
+10^100 at gap 1 | True | True | True | True | 
+10^100+1 at gap 1 | False | False | False | False | 
+== repaired audit.py's le() calls re-evaluated with own comparator ==
+(Fraction(1, 5), -5, Fraction(1, 5), -4, Fraction(1, 4)): own True, repaired True
+(Fraction(2, 5), -51, Fraction(1, 20), -4, Fraction(1, 4)): own True, repaired True
+(4, -8, Fraction(1, 8), -4, Fraction(1, 4)): own True, repaired True
+(Fraction(3, 25), -39, Fraction(1, 8), -4, Fraction(1, 4)): own True, repaired True
+(2, 14, 1, 16, 1): own True, repaired True
+(4, 11, 1, 12, 1): own True, repaired True
+(2, 4, 1, 5, 1): own True, repaired True
+(1, 18, 1, 10000000, 1): own True, repaired True
+(1, 878, 1, 10000000, 1): own True, repaired True
+(1, 6238, 1, 10000000, 1): own True, repaired True
+(1, 0, Fraction(1, 3), 10000, 1): own True, repaired True
+(18, 9975, Fraction(2, 3), 10000, 1): own True, repaired True
+(53, -10000000, 1, -420000, 1): own True, repaired True
+(65, -43, 1, -42, 1): own True, repaired True
+(1, 658, 1, 850, 1): own True, repaired True
+(4, 506, 1, 850, 1): own True, repaired True
+(8, 824, 1, 850, 1): own True, repaired True
+(4, 459, 1, 850, 1): own True, repaired True
+(16, -41, Fraction(9, 10), -40, 1): own True, repaired True
+(1, -42, Fraction(1, 10), -40, 1): own True, repaired True
+(2000, 1, 1, 2, 1): own True, repaired True
+(80, 14, 1, 16, 1): own True, repaired True
+(9, -37, 1, -36, 1): own True, repaired True
+(3, -17, 1, -3, 1): own True, repaired True
+(6, -10, Fraction(1, 2), -9, 1): own True, repaired True
+25 of 25 le() calls hold

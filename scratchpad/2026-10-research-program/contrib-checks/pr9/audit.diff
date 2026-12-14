@@ -1,0 +1,36 @@
+13c13,21
+< def le(c, e, d, f):
+---
+> def sufficient(c, e, d, f, unit=1):
+>     # The base is at least T0. For gap a/b <= 1 compare (c/d)^b
+>     # with T0^a exactly. At larger gaps it suffices to check gap 1.
+>     assert c >= 0 and d > 0 and e <= f and unit > 0
+>     gap = min((F(f) - F(e)) * F(unit), F(1))
+>     return (F(c) / F(d)) ** gap.denominator <= T0 ** gap.numerator
+> 
+> 
+> def le(c, e, d, f, unit=1):
+15,17c23
+<     assert c >= 0 and d > 0 and e <= f
+<     # If the exponent gap is positive it suffices to use one T.
+<     assert c <= d * (T0 if e < f else 1), (c, e, d, f)
+---
+>     assert sufficient(c, e, d, f, unit), (c, e, d, f, unit)
+21a28,32
+>     # One quarter power pays for 10^25 and no more at T0.
+>     assert sufficient(10**25, 0, 1, 1, unit=F(1, 4))
+>     assert not sufficient(10**25 + 1, 0, 1, 1, unit=F(1, 4))
+>     assert not sufficient(10**51, -1, 1, F(-1, 2))
+>     assert not sufficient(2, 0, 1, 0)
+27,30c38,41
+<     le(F(20, 100), 1-6, F(1, 5), -4)
+<     le(F(40, 100), 1+12-64, F(1, 20), -4)
+<     le(4, 24-32, F(1, 8), -4)
+<     le(F(12, 100), 24+1-64, F(1, 8), -4)
+---
+>     le(F(20, 100), 1-6, F(1, 5), -4, unit=F(1, 4))
+>     le(F(40, 100), 1+12-64, F(1, 20), -4, unit=F(1, 4))
+>     le(4, 24-32, F(1, 8), -4, unit=F(1, 4))
+>     le(F(12, 100), 24+1-64, F(1, 8), -4, unit=F(1, 4))
+62a74
+>     le(4, rmax+7+zmax, 1, 850)  # the two cutoffs at h0

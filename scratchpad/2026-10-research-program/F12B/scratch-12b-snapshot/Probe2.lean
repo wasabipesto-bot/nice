@@ -1,0 +1,16 @@
+import F12B
+#check @pow_le_pow_right₀
+#check @Nat.pow_le_pow_right
+#check @Int.card_Ico
+#check @LinearMap.sum_apply
+#check @LinearMap.proj_apply
+#check @Nat.choose_two_right
+#check @Finset.dvd_sum
+#check @Int.gcd_eq_gcd_ab
+#check @Nat.one_le_pow
+#check @F12.sum_ee_full_period
+#check @F12.ee_eq_one_iff
+#check @F12.dig_of_approx
+#check @F12.choose_two_mul_two
+#check @Lumen.Chain.chain
+#check @Lumen.Lift.Rep.triple

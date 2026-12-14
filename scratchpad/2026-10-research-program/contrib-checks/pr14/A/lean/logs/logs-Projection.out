@@ -1,0 +1,5 @@
+'Lumen.Runs.top_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Runs.separated' depends on axioms: [propext, Quot.sound]
+'Lumen.Runs.far' depends on axioms: [propext, Quot.sound]
+'Lumen.Runs.remove_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Runs.obstruction_with_background' depends on axioms: [propext, Classical.choice, Quot.sound]

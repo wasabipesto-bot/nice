@@ -1,6 +1,6 @@
 # BLUEPRINT-F12B: conjecture 12 for every base b ≥ 10^(10⁹) + 1, in Lean (package `conj12b`, library `F12B`)
 
-Written 2026-12-14 21:43–23:10 UTC by one designer, alone. The mathematics is the contribution `c12-effective` of
+Written 2026-12-14 21:43–23:03 UTC by one designer, alone. The mathematics is the contribution `c12-effective` of
 the contributor **Lumen** (`PROOF.md`, `NOTES.md`, `Chain.lean`, `Lift.lean`; "PROOF" below), together with the
 three referee reports `contrib-checks/pr4/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md` ("A", "B", "C"), which are treated
 as part of the proof. Checks behind this file: `F12B/blueprint_check.py` (output `F12B/blueprint_check.out`, cited
@@ -653,7 +653,9 @@ files); `Junctions` → `TwoRun` → `Blocks` (+ `Linear`) → `Decomp` (+ `Freq
 `sq_sum_le_card_mul_sum_sq`, `Finset.sum_mul_sq_le_sq_mul_sq`, `Nat.le_log_of_pow_le`, `Nat.lt_pow_succ_log_self`,
 `Nat.pow_log_le_self`, `Nat.log_mono_right`, `Nat.pow_le_pow_left`, `Nat.getD_digits`, `Int.emod_emod_of_dvd`,
 `Int.gcd_dvd_left`, `IsCoprime.dvd_of_dvd_mul_left`, `ZMod.unitOfCoprime`, `Real.sqrt_le_left`,
-`abs_le_of_sq_le_sq`, `LinearMap.proj`. Not in this Mathlib: `Complex.abs_apply`, `inner_mul_le_norm_mul_norm`
+`abs_le_of_sq_le_sq`, `LinearMap.proj`, `LinearMap.sum_apply`, `LinearMap.proj_apply`, `pow_le_pow_right₀`,
+`Nat.pow_le_pow_right`, `Int.card_Ico`, `Nat.choose_two_right`, `Finset.dvd_sum`, `Int.gcd_eq_gcd_ab` (`Probe2.lean`).
+Not in this Mathlib: `Complex.abs_apply`, `inner_mul_le_norm_mul_norm`
 (use the `Finset` Cauchy–Schwarz above).
 
 ## 9. Every lemma, by module, with marks and routes (statements: Appendix C), and the legs

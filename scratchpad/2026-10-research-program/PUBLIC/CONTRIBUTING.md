@@ -106,5 +106,9 @@ What each package needs (package: its `../` paths):
 - `PUSH24/V/knice`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`.
 
 Dependencies reached through a link (for example `F5/conj10` needs `../weyl-top`) resolve through the same links.
+
+**Unfinished (statements with `sorry`; not among the thirteen above):** `F12B/conj12b` (in progress; needs
+`../weyl-top` and `../conj12p`: `ln -s ../LEANC/weyl-top F12B/weyl-top` and `ln -s ../F12/conj12p F12B/conj12p`) and
+`F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
 None of this has been built in the published layout. Each package's `AUDIT.md`, where present, records the build
 that was audited.

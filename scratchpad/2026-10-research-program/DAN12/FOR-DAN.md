@@ -357,11 +357,21 @@ and a second root with the correction 10b^58 + 2b² − 468; for k = 10 (b = 102
 (`C6C/variant-1214/`) with a sparse correction (the contributor says so). Verified here from the formulas by separate
 exact integer code: both k = 9 roots have 0 < n < b^103, lengths 205 + 307 = 512 and D = 388 ≥ 384; the k = 10 root
 has 0 < n < b^205, lengths 410 + 614 = 1024 and D = 769 ≥ 768. The contribution also has Lean files said to prove
-these by kernel reduction against the pinned definitions; they are being compiled here and are not yet confirmed. The
-same contribution reports lower bounds below the target (a recomputation here is in progress): k = 11: D = 1,500 of
+these by kernel reduction against the pinned definitions; checked here (`contrib-checks/pr11/CHECK.md`): read in full,
+compiled against the full pinned package, exit 0, standard axioms only, with two corollaries added here,
+`∃ n ∈ Niceness.I (2^k), 3 * 2^k ≤ 4 * Niceness.distinctLetters (2^k) n` for k = 9 and 10. The
+same contribution reports lower bounds below the target (recomputed here, same values): k = 11: D = 1,500 of
 1,536; k = 14: 11,260 of 12,288; k = 15: 22,208 of 24,576. **The state:** the constructive form is proved for every
 k ≥ 27 with 4 ∤ k (in Lean for k ≥ 36) and for k = 13, 17, 19; witnesses at k = 3, 5, 6, 7 and (contributed) 9, 10,
 18, 21, 22, 23, 25, 26; not settled: k = 11, 14, 15.
+
+**How far from the pinned statement (an assessment, 2026-12-14; `F6R/ASSESSMENT.md`).** The pinned
+`conj6constructive` asks for one program in the repository's RAM model that, for every 2ᵏ with k ≥ 3 and 4 ∤ k,
+outputs a root with 4·D ≥ 3b within a polynomial cost. It is not provable in Lean at present: k = 11, 14, 15 have
+no known root (if one of them has none, the statement is false), and for k = 17–27 the only evidence is exact
+computation on 10⁵–10⁸ digits, beyond the measured kernel limit (k = 15 checks in 16 s; k = 17 runs out of 12 GB),
+with no structural proof. The statement restricted to k ≥ 36 (`F6R.conj6constructive_from36`, verbatim otherwise)
+compiles with `sorry`, and a proved bridge lemma reduces it to one program fact; estimate about 6 legs, not started.
 
 **How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
 bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
@@ -966,7 +976,9 @@ stays "checked twice". Conjecture 12 is thereby reduced to finitely many bases: 
 − 1 ≥ 10^(10⁹) (contributed, checked twice); every base ≤ 1,000,000 by exact computation; in between, only the
 families already recorded (prime b − 1 from 6,880,923, and in Lean from 2²⁴; 9·prime from 10⁶; 3·prime from
 3,700,000). Conjecture 12 itself stays open: the range between the computations and 10^(10⁹) is far beyond any
-enumeration, and a bound small enough for a computation to meet is open (`OPEN.md`). A separate contributed proof of a positive deficit in every sufficiently large base, without an explicit bound (pull request 2), is recorded in the next paragraph.
+enumeration, and a bound small enough for a computation to meet is open (`OPEN.md`). A separate contributed proof of a positive deficit in every sufficiently large base, without an explicit bound (pull request 2), is recorded in the next paragraph. The contributor's revised text (`contrib/lumen/c12-revisions/effective/`, pull request 9) was
+reviewed here (`contrib-checks/pr9/REVIEW.md`): a faithful incorporation of the three reports, no statement, threshold,
+exponent or constant changed, the repaired `audit.py` sound; a formaliser should use the revised text.
 No human has read it.
 
 **A positive deficit in every large base: contributed by Lumen (written proof, checked twice here, non-effective,
@@ -993,7 +1005,10 @@ counts): the largest D/b over two-run words is 0.941 at b = 17, 0.812 near b = 1
 200, 0.714 on 34 bases between 10³ and 3·10⁴ (slow-class search), 0.6975 on the 578 words through the congruence and
 0.7015 on the 72,702 words of the end-passing pairs of the exact run between 10⁵ and 10⁶; by referee B: exhaustive
 minimum deficit 0.245·b at b = 200, and class-word deficits at least 0.30·b up to m ≈ 3·10⁵. Conjecture 12 stays open
-(finitely many bases, far beyond enumeration). No human has read it.
+(finitely many bases, far beyond enumeration). The contributor's revised text
+(`contrib/lumen/c12-revisions/continuity/`, pull request 9) was reviewed here (`contrib-checks/pr9/REVIEW.md`): a
+faithful incorporation of the reports, no statement, hypothesis or constant changed; a formaliser should use the
+revised text. No human has read it.
 
 **A partial theorem for the main slow family (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
 `PUSH24/XII2/PROOF.md` §0 and §5, with m = b − 1 and [a]^u [c]^v the number of u digits a followed by v digits c:
@@ -1645,5 +1660,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

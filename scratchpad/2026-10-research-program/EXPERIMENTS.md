@@ -5,6 +5,51 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## F12B.0 Conjecture 12 for every base b ≥ 10^(10⁹) + 1 in Lean: design and skeleton (STATE entry: in progress, statements with `sorry`; nothing proved beyond the bridge) (2026-12-14 21:43–23:17 UTC; ivory and eventeo; `F12B/`)
+
+- **What it is:** a Lean formalisation, being built here, of the contributed explicit bound C12.17 (Lumen,
+  `contrib/lumen/c12-effective/`, read with the three reports of `contrib-checks/pr4/`). Target, ascribed verbatim in
+  `F12B/conj12b/Check.lean`:
+  `conj12_large : ∀ b n u v a c : ℕ, 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v → a ≠ c → a ≠ 0 → a < b → c < b →
+  Nat.digits b n = List.replicate v c ++ List.replicate u a → ¬ Niceness.Nice b n`.
+- **Design** (`F12B/BLUEPRINT-F12B.md`, its notes `BLUEPRINT-F12B-NOTES.md`, 21:43–23:03 UTC): every statement compiled
+  in a scratch package and every statement with a small case tested on exact data (`blueprint_check.py`, 45 groups,
+  0 failures, output `blueprint_check.out`). The constants were re-derived by the designer alone; a referee is reading
+  §3 and §5.5–§6 of the design.
+- **Skeleton** (`F12B/conj12b/`, package `conj12b`, library `F12B`, nineteen modules; commit `0a3173c`, every module
+  exit 0 at 23:11 UTC): 132 statements, 123 with `sorry`. Proved so far: the bridge (`conj12_large` and
+  `conj12_above` derived in `Main` from the other statements, with `core`), and the statements the package notes
+  list (`force_relation`, `tworun_len`, `big_of_numeral`), besides the contributor's own `Chain.lean` and
+  `Lift.lean` (no `sorry`). **Nothing else is proved; the theorem is not established in Lean.**
+- **Legs:** six running since 23:17 UTC (FOURIER, BINS, LINEAR, DIGITS, LINFORM, DECOMP); FREQ, BINARY-A, BINARY-B,
+  SHORT, LONG, XVALS not started (all but XVALS wait for the referee's pass).
+- **Trust:** state only. The mathematics is the contributed proof, checked twice here (C12.17).
+
+## C6R.1 Conjecture 6, constructive form as pinned (`conj6constructive`): an assessment of how far a Lean proof is (an assessment, not a result) (2026-12-14 22:57–23:20 UTC; ivory and eventeo; `F6R/`)
+
+- **The pinned statement** (`Machine.lean`, `Statements.lean` at `7eb2feab`): one fixed program in the repository's
+  logarithmic-cost RAM model and naturals C, k such that for **every** b = 2ᵏ', k' ≥ 3, 4 ∤ k', the program halts on
+  [b] within cost C·b^k with cell 0 in I_b and 4·distinctLetters ≥ 3b.
+- **Verdict** (`F6R/ASSESSMENT.md`): not provable in Lean at present. Mathematically, k = 11, 14, 15 have no known
+  root; if one of them has none, the pinned statement is **false**. Even with the three roots, the band k = 17–27
+  has only computed evidence (10⁵–10⁸ digits), which the kernel cannot check, and no structural proof (C6A starts at
+  k = 27, where the proof is an exact union of about 10⁸ values; C6M is analytic only from k = 57).
+- **By exponent** (the assessment's table, condensed): k = 3, 5: witnesses in the conjectures repository by
+  `native_decide`; a kernel proof is trivial. 6, 7, 13: computed roots; kernel feasible (13 in about 5 s at the
+  measured size). 9, 10: kernel proofs contributed (PR 11; confirmed here, C6W.2). 11, 14, 15: no root; kernel
+  feasible once one exists. 17, 18, 19, 21, 22, 23, 25, 26, 27: computed roots, no feasible Lean route. 29–34:
+  structural, the full 5/6 packing, about 5 legs. 35: one closed evaluation with the F6A lemmas. ≥ 36: proved in Lean
+  for the explicit root (C6A.2), without a program.
+- **Measured kernel limit** (eventeo, one process, 12 GB): a digit count of the required size checks in 2, 5, 8, 16 s
+  at k = 11, 13, 14, 15; at k = 17 it runs out of memory (12 GB) after 17 s.
+- **The restricted statement** `F6R.conj6constructive_from36` (the pinned statement verbatim over {2ᵏ : k ≥ 36, 4 ∤ k},
+  `F6R/lean/Restricted.lean`) compiles with `sorry` against the pinned definitions; a proved bridge lemma
+  (`runsWithin_of_spec`) reduces it to one program fact (a run of a fixed program on [2ᵏ] that outputs `F6A.root k`
+  within a polynomial cost) plus a real inequality. Estimate: about 6 legs (5–9) for the program and its proof
+  (framework, routines, parameters, Horner loop, assembly). **Not started.**
+- **Trust:** an assessment with measured kernel limits; nothing proved beyond the two small lemmas in
+  `Restricted.lean`.
+
 ## C6W.2 Conjecture 6, constructive form: two more contributed witnesses (k = 9, 10), verified here; best known lower bounds at k = 11, 14, 15 (2026-12-14, verified 22:55 UTC; `contrib/lumen/c6-perturb/`)
 
 - **The witnesses** (contributed by Lumen, pull request 11, issue 7; the notes in `contrib/lumen/c6-perturb/`), b = 2ᵏ:
@@ -16,15 +61,18 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Verified here** by the director directly from the formulas with separate exact integer code (22:55 UTC): both
   k = 9 roots have 0 < n < b^103, lengths 205 + 307 = 512 and D = 388 ≥ 384; the k = 10 root has 0 < n < b^205,
   lengths 410 + 614 = 1024 and D = 769 ≥ 768. No contributed code was run for this.
-- **Lean:** the contribution has Lean files said to prove these by kernel reduction against the pinned definitions;
-  they are being compiled here and are **not yet confirmed**.
-- **Lower bounds, below target** (reported by the contribution; a recomputation here is in progress): k = 11: D = 1,500
+- **Lean** (checked here 23:03–23:08 UTC, `contrib-checks/pr11/CHECK.md`): `Witness.lean` and `AtPin.lean` read in
+  full and compiled on eventeo against the full pinned package `7eb2feab…`, exit 0, axioms `propext`,
+  `Classical.choice`, `Quot.sound` only (no `native_decide`; `decide +kernel`); two corollaries added here compile:
+  `∃ n ∈ Niceness.I (2^k), 3 * 2^k ≤ 4 * Niceness.distinctLetters (2^k) n` for k = 9 and k = 10. The reviewer's own
+  counts: k = 11: 1,500 of 1,536; k = 14: 11,260 of 12,288; k = 15: 22,208 of 24,576 (all three below 3b/4).
+- **Lower bounds, below target** (reported by the contribution; recomputed here, same values): k = 11: D = 1,500
   of 1,536 (0.7324·b); k = 14: 11,260 of 12,288 (0.6873·b); k = 15: 22,208 of 24,576 (0.6777·b). They are lower bounds
   on the best D, not evidence that 3b/4 is out of reach.
 - **State:** the constructive form is proved for every k ≥ 27 with 4 ∤ k (in Lean for k ≥ 36) and for k = 13, 17, 19;
   witnesses at k = 3, 5, 6, 7 and (contributed) 9, 10, 18, 21, 22, 23, 25, 26; **not settled: k = 11, 14, 15.**
-- **Trust:** contributed witnesses, verified here by exact computation. Nothing about a uniform algorithm or running
-  time. Contributed by Lumen.
+- **Trust:** contributed witnesses, verified here by exact computation and, for k = 9, 10, proved in Lean against the
+  pinned definitions (checked here). Nothing about a uniform algorithm or running time. Contributed by Lumen.
 
 ## C6A.2 Conjecture 6, constructive form, for every k ≥ 36 with 4 ∤ k: proved in Lean and audited (`conj6_constructive`, `conj6_family`); weaker in range than C6A.1, no running-time statement, does not imply `conj6constructive` (2026-12-14 18:47–21:35 UTC; ivory and eventeo; `F6A/`)
 
@@ -123,6 +171,10 @@ theorem conj6_family : ∃ θ : ℝ, 1 - Real.exp (-1) < θ ∧ ∃ B : ℕ, ∀
   statement; B did not compile the Lean files.
 - **Measured (worth recording as data):** Measured by referee A (exact counts): the largest D/b over two-run words is 0.941 at b = 17, 0.812 near b = 100, 0.789 exhaustively for 150 ≤ b ≤ 200, 0.714 on 34 bases between 10³ and 3·10⁴ (slow-class search), 0.6975 on the 578 words through the congruence and 0.7015 on the 72,702 words of the end-passing pairs of the exact run between 10⁵ and 10⁶; by referee B: exhaustive minimum deficit 0.245·b at b = 200, and class-word deficits at least 0.30·b up to m ≈ 3·10⁵.
 - **State:** conjecture 12 stays open (finitely many bases, far beyond enumeration).
+- **Revised text (2026-12-14):** the contributor's revised text (`PROOF.md` in `contrib/lumen/c12-revisions/continuity/`)
+  (pull request 9) was reviewed here (`contrib-checks/pr9/REVIEW.md`): a faithful incorporation of the reports; no
+  statement, hypothesis or constant changed; residual cosmetic points listed there. A formaliser should use the
+  revised text.
 - **Trust:** contributed written proof, checked twice here; non-effective; not in Lean as a whole; no human has read
   it. Contributed by Lumen.
 
@@ -190,6 +242,10 @@ theorem conj6_family : ∃ θ : ℝ, 1 - Real.exp (-1) < θ ∧ ∃ B : ℕ, ∀
   2·10⁸ found no violation. It does not cover §5, the label count of §2, the mean of f, or the Lean files as compiled
   objects, so the label stays "checked twice".
 - **What it changes:** Conjecture 12 is thereby reduced to finitely many bases: none with b − 1 ≥ 10^(10⁹) (contributed, checked twice); every base ≤ 1,000,000 by exact computation; in between, only the families already recorded (prime b − 1 from 6,880,923, and in Lean from 2²⁴; 9·prime from 10⁶; 3·prime from 3,700,000). Conjecture 12 itself stays open: the range between the computations and 10^(10⁹) is far beyond any enumeration, and a bound small enough for a computation to meet is open (`OPEN.md`). A separate contributed proof of a positive deficit in every sufficiently large base, without an explicit bound (pull request 2), is still under check.
+- **Revised text (2026-12-14):** the contributor's revised text (`PROOF.md` in `contrib/lumen/c12-revisions/effective/`)
+  (pull request 9) was reviewed here (`contrib-checks/pr9/REVIEW.md`): a faithful incorporation of the three reports;
+  no statement, threshold, exponent or constant changed; the repaired `audit.py` is sound; residual cosmetic points
+  listed there. A formaliser should use the revised text.
 - **Trust:** contributed written proof, checked twice here; not in Lean as a whole; no human has read it.
   Contributed by Lumen.
 

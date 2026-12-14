@@ -1,0 +1,84 @@
+PASS s1 delta*b >= 61
+PASS s1 3delta <= 1/40
+PASS s2 Young 2/r = 1+1/p
+PASS s2 Holder conj of p* is 101
+PASS s2 sum (1+|j|)^-r <= 1+2/(r-1) = 403
+PASS s2 envelope (pi+4)/2 <= 6 with pi<=22/7
+PASS s2 2*6*403^2 < C*
+PASS s2 forcing 1/50,A=1e13
+PASS s2 3delta<=1/A 1/50,A=1e13
+PASS s2 forcing 1/(5T^25),A=T^27
+PASS s2 3delta<=1/A 1/(5T^25),A=T^27
+PASS s3 200 L0 < m^(1/60) at threshold
+PASS s3 2 < m^(1/60)
+PASS s3 8 m^(1/12) <= m^(4/5)
+PASS s3 256 m^(5/12) < m
+PASS s3 1+4(1+3*0.7*x) <= 20(10+x) all x>=0
+PASS s3 4(1+3*0.7*x) <= 12(10+x)
+PASS s3 2m^-4/5 <= 0.585 m^-1/10
+PASS s4[H=T] H>=T
+PASS s4[H=T] m>=H^300
+PASS s4[H=T] H^0.2>=16
+PASS s4[H=T] A^12=H^290.4<=m
+PASS s4[H=T] 300 H^78.6 < m
+PASS s4[H=T] 16H^49.4<=H^50
+PASS s4[H=T] 8H^24.2<=H^25
+PASS s4[H=T] 4H^225 < b
+PASS s4[H=T] 19/400 >= H^-0.178
+PASS s4[H=T] 1.01-1.2*.99 == -0.178
+PASS s4[H=T] 1.01+24*.01 == 1.25 ; 1.01-24*.99 == -22.75
+PASS s4[H=T] 40H^6.25<=H^8
+PASS s4[H=T] 3H^-10.125 + H^-11 <= H^-10
+PASS s4[H=T] (1+2H^1.25)H^-10 <= H^-8
+PASS s4[H=T] H^-8 <= H^-1.2/2
+PASS s4[H=T] H^-5.2/2 > 6H^-6
+PASS s4[H=T] ||D||_2 <= H^4 then 6 H^4 H^-10 = 6H^-6 (identity)
+PASS s4[H=T^2564] H>=T
+PASS s4[H=T^2564] m>=H^300
+PASS s4[H=T^2564] H^0.2>=16
+PASS s4[H=T^2564] A^12=H^290.4<=m
+PASS s4[H=T^2564] 300 H^78.6 < m
+PASS s4[H=T^2564] 16H^49.4<=H^50
+PASS s4[H=T^2564] 8H^24.2<=H^25
+PASS s4[H=T^2564] 4H^225 < b
+PASS s4[H=T^2564] 19/400 >= H^-0.178
+PASS s4[H=T^2564] 1.01-1.2*.99 == -0.178
+PASS s4[H=T^2564] 1.01+24*.01 == 1.25 ; 1.01-24*.99 == -22.75
+PASS s4[H=T^2564] 40H^6.25<=H^8
+PASS s4[H=T^2564] 3H^-10.125 + H^-11 <= H^-10
+PASS s4[H=T^2564] (1+2H^1.25)H^-10 <= H^-8
+PASS s4[H=T^2564] H^-8 <= H^-1.2/2
+PASS s4[H=T^2564] H^-5.2/2 > 6H^-6
+PASS s4[H=T^2564] ||D||_2 <= H^4 then 6 H^4 H^-10 = 6H^-6 (identity)
+PASS 5.1 gcd(x^3,m) <= 20^2 <= 10^3
+PASS 5.1 q=2|p| <= 256*1e3*1e39 <= H^5
+PASS 5.1 2|tau| <= 64*1e42 <= H^5
+PASS 5.1 800 <= H
+PASS 5.1 1+5C* <= H
+PASS 5.1 9delta + 12/T^25 <= T^-24/10
+PASS 5.1 3H^3 delta <= H^-22 (H=T)
+PASS 5.1 forcing A=1e13 <= m^(1/12), G=1e3
+PASS 5.1 gamma: (m/10-4-3delta b)/b >= 1/50 (m/b>=1-1e-6)
+PASS 5.2 anchor: m/T^25 - 3 - 3delta b >= m/(2T^25)
+PASS 5.2 (2T^25)^2=4T^50 <= T^51
+PASS 5.2 256 T^132 <= T^133
+PASS 5.2 35 T^798 <= T^799 (V^2 (27U-8V): T^532 * 35 T^266)
+PASS 5.2 27^2 != 8^2 (both gcd bounds cannot vanish)
+PASS 5.2 256 T^880 <= T^881
+PASS 5.2 G=T^799: G^12 <= m
+PASS 5.2 B'=3qr<=3T^1147<=T^1148
+PASS 5.2 C=qK+2rV<=3T^1147<=T^1148
+PASS 5.2 D=B'^2 V<=9T^2294*T^266=9T^2560<=T^2562
+PASS 5.2 Z=3rB'V<=9T^(881+1147+266)=9T^2294<=T^2296
+PASS 5.2 entries ZU,qC^2,B'VC,ZV <= 9T^2560 <= T^2562
+PASS 5.2 E_X <= 64 T^2562 <= T^2563
+PASS 5.2 |D| T^51 < m
+PASS 5.2 H=T^2564: H^300 = 10^7,692,000 <= m
+PASS 5.2 #lin blocks 5+9T^2562 <= H
+PASS 5.2 1+(5+9T^2562)C* <= H
+PASS 5.2 9delta <= H^-24/10
+PASS 5.2 3H^3 delta <= H^-22
+PASS 5.2 q=|D|<=T^2562<=H^5, |tau|=|E|<=T^2563<=H^5, gcd<=|E|<=H
+PASS 5.2 forcing gamma: m/T^25 positions -> 1/(5T^25)
+smallest threshold exponent implied by the ledger: 7692000
+ALL PASS 82

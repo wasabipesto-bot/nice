@@ -1,0 +1,14 @@
+digit routine self-test ok
+lean n9 == NOTES n9: True
+lean n10 == NOTES n10: True
+lean n9 == check.py row 7: True
+lean second9 == check.py row 0: True
+lean n10 == check.py row 1: True
+lean n11 == check.py row 2: True
+k d exact-seed len(n^2) len(n^3) inI D claimed 3b/4 D-3b/4
+9 511 True 205 307 True 388 388 384 4
+10 23 True 410 614 True 769 769 768 1
+11 37 True 819 1229 True 1500 1500 1536 -36
+14 16383 True 6554 9830 True 11260 11260 12288 -1028
+15 167 True 13107 19661 True 22208 22208 24576 -2368
+9 511 True 205 307 True 388 388 384 4

@@ -1,0 +1,17 @@
+@obstruction_with_background : ∀ {ι : Type} (S : Finset ι) (s : ι → Strip) {R c : ℝ},
+  0 < R →
+    0 < c →
+      ∀ (Q : ℝ → ℝ → ℝ),
+        Bounds R (profile S s) Q →
+          0 < Q 0 R →
+            Q 0 R < R →
+              (∀ (a b : ℝ), 0 ≤ a → a < b → b ≤ R → ∃ u v, a ≤ u ∧ u < v ∧ v ≤ b ∧ WithBackground c (v - u) (Q u v)) →
+                False
+@remove_background : ∀ {c w m : ℝ}, 0 < c → WithBackground c w m → LocalLaw w m
+WithBackground : ℝ → ℝ → ℝ → Prop
+'Lumen.Runs.top_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Runs.separated' depends on axioms: [propext, Quot.sound]
+'Lumen.Runs.far' depends on axioms: [propext, Quot.sound]
+'Lumen.Runs.remove_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Runs.obstruction_with_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Density.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
