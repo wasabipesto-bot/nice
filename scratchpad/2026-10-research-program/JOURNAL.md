@@ -4,6 +4,14 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-14, 05:45 UTC: cycle 35: conjecture 12 verified to base 10⁶ and closed for large prime b − 1; rules for load on ivory
+
+- **Conjecture 12 since the last report:** the classification lemma checked (C12.6); a second, independent program and the measured cost of going further (C12.7); **Theorem P: no nice two-run number in any base with b − 1 a prime ≥ 6,880,923** (written proof with an exact computation, checked once; C12.8); **the computation now reaches every base ≤ 1,000,000** (run on eventeo, 14 hours, collected and verified this morning: 720,000 bases, 24,235 end-passing pairs, 578 words through the congruence, none nice; C12.9, being recorded). Still missing for "every base with b − 1 prime": the primes between 10⁶ and 6,880,923 (a run for the M4, about four hours there, when its count ends about 12-16).
+- **The user's two notes of 2026-12-13:** the front page's row 12 was broken by unescaped bars (fixed, rows 5 and 12 shortened, published `03debad`); "this session's subagent is causing high load on ivory … keep an eye on this now and in the future": rules written (`TOOLS/IVORY-RULES.md`: compute off ivory; one capped process per agent; nothing in `/tmp`; at most two computing agents; load checked at every step), in memory, in the standing instructions; `publish.py` stages on disk. The session's container restarted at about 19:12 UTC that day and stopped the one agent running.
+- **Running now, all computation on eventeo:** VIC2b (conjecture 6, constructive half: family search), XII-8 (Fable: the middle of the word for m = g·M), the recorder (C12.9). The hourly task is on again.
+- **Dan's repository at `2c578d2`** (one commit of 2026-12-13 23:23 UTC, prose only: a bound on the descent levels in conjecture 1, credits). No Lean file changed.
+- **M4:** piece 437 of 720 at 04:39 UTC; due about 2026-12-16 18:00 UTC.
+
 ## 2026-12-13, 05:43 UTC: cycle 34: conjecture 5 is in Lean and Dan's page says so; the week's budget is spent; the relay restarts at the reset
 
 - **Since the last report (2026-12-12 05:46 UTC):** conjecture 5 proved by a construction (written proof, three AI referee reports, C5.3) and then in Lean against his statement (`Conj5.conj5_holds : Niceness.conj5`, b₀ = 4096, audited: C5.4, `F5/conj5/`); the conjecture 5 analytic package `knice` (C5.2); a central limit theorem for distinct digits (CLT.1); the local limit theorem in Lean from bases 2^28 / 2^166 / 2^848 (LOW.2, LOW.3); conjecture 12: Theorems M2, M3, MixGF and a roadmap (C12.3–C12.5), and a classification lemma written but unchecked (`PUSH24/XII5/`); a consistency pass over the public record (35 corrections).
