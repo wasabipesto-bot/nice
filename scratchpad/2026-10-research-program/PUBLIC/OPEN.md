@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 19:01 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 19:04 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -8,8 +8,8 @@ Updated 2026-12-14 19:01 UTC. To work on an item of section 2 or 3, first open a
 
 - **(a) Conjecture 6, constructive form.** A Lean formalisation of the theorem for large k (`C6A/`) is being
   designed.
-- **(b) Conjecture 12, b − 1 = 3·prime.** The end bound for the slow class is proved and checked (`PUSH24/XII12/`);
-  the digits outside the class are in progress. Records: [`FINDINGS.md`](FINDINGS.md), conjecture 12 section.
+- **(b) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 10,819,336 (`PUSH24/XII12/`, `PUSH24/XII13/`); the
+  finite range below is being computed here.
 - **(c) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
@@ -24,7 +24,8 @@ Updated 2026-12-14 19:01 UTC. To work on an item of section 2 or 3, first open a
 - **(a) Conjecture 12, b − 1 = 8·prime.** First the end bound for the slow class with τ = ±24 (longest end measured at
   m/12). The end-bound method for 3·prime (`PUSH24/XII12/`; its §10 has the author's judgement on 8·prime) should
   carry over with a parity reduction. Estimates and pointers: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9. Then the digits
-  outside the classes, as in `PUSH24/XII9/` and `PUSH24/XII10/`.
+  outside the classes, as in `PUSH24/XII9/`, `PUSH24/XII10/` and, for an odd cofactor, `PUSH24/XII13/` (the model
+  for 3·prime); an even cofactor makes every listed class residual (`PUSH24/XII9/PROOF.md` §9).
 - **(b) Conjecture 6, constructive form, eleven small k.** Proved for every k ≥ 27 (`C6A/`) and for k = 13, 17, 19
   (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository) and 6, 7 (`C6C/winners.out`). Not settled:
   k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}. Best known D/b (measured; exact unless marked): 9: 0.719; 10: 0.706;

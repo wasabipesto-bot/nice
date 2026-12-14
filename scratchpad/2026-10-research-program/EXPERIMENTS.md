@@ -5,6 +5,42 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.16 Conjecture 12 for b = 3M + 1, M prime ≥ 10,819,336: Theorems R, D and C, written and checked once, with computations; 333,334 ≤ M < 10,819,336 not yet computed (2026-12-14 17:05–19:05 UTC; ivory and eventeo; `PUSH24/XII13/`)
+
+Hypothesis (H): every x ∈ 𝒦₃(3M) = (1; ±1) has J(x), K(x) ≤ L − ⌈7m/100⌉; Theorem E of C12.15 gives it for every
+prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHECK.md`.
+
+- **Theorem R:** M ≥ 3,700,000 prime, (H): a nice two-run number in base 3M + 1 has a digit with a long end
+  (≥ E = ⌈7m/100⌉ on its own side) in the classes (a); for M ≥ 10,819,336 that digit has 3 ∤ x, τ(x) = ±τ, τ ≤ 22
+  and M below the threshold of τ (part (c) needs Computation X₂).
+- **Theorem D:** M ≥ 2,000,000 prime, a ≠ c ∈ 𝒮(3M) = ∪_{1≤t≤6}(1; ±t), u + v = L, min(u, v) ≥ ⌈7m/100⌉: not nice
+  (XII-8 Theorem 2 and Lemma 5 with G = 3, θ = 7/100; through the middle of the word).
+- **Theorem C:** M ≥ 44,184,955 prime, (H): base 3M + 1 has no nice two-run number. **With the bridge run and X₂, the
+  same for every prime M ≥ 10,819,336.** Bridge (`bridgeB.sh`, run 18:23–18:27 UTC after the maintainer allowed it):
+  every prime 10,819,336 ≤ M < 44,184,955, 1,956,491 primes, 24,414,730 digits, 0 digit-ends undecided
+  (`bridgeB.out`; validation sample `bridgeB.sample`: 50,248 witnesses, 0 wrong).
+- **Method:** classification for cofactor 3 at 7/100 (Proposition A); exact counting for the classes with 3 | x
+  (Theorem A3); a weighted certificate with a discrepancy lemma for 3 ∤ x, |τ| ≥ 11 (Theorem B); exact counting on
+  sublattices modulo 3 for |τ| ≤ 10 (Theorem A1, new); exceptional digits by computation (X: 48,030 primes, 99,634
+  digits, 199,268 witnesses; X₂: 126,026 primes, 262,254 digits, 524,508 witnesses); the six digits 1, 2, 3, m − 1,
+  m − 2, m − 3 by Lemma E.
+- **Measured only:** KT-0, 199 bases with all digits: largest end outside 𝒦₃ 0.0565·m (class (1; ±2)); no digit with
+  3 ∤ x has an end ≥ m/25.
+- **Check** (`CHECK.md`, an independent Opus agent, 18:15–19:05 UTC, code `check2/`): **no ERROR.** Own assembly of
+  Theorem C matches §10; class lists, the thresholds of A1, A3 and D recomputed (identical); all 199,268 + 524,508
+  witnesses verified by own code (0 wrong), 2,200 primes each enumerated independently; the bridge audited: own prime
+  count (1,956,491), own digit lists on 6,000 primes (82,790 digits, 0 mismatches) and exact ends (largest 0.00058·m);
+  counterexample search on 300 primes from 4.42·10⁷ to 9.9·10⁸, 49,448 exact digit-ends: none; largest
+  (K(a) + J(c))/L over 58,696 ordered pairs of 𝒮: 0.921 (no candidate word). GAP 1: thresholds in double precision
+  (margins down to 1.15·10⁻⁹, each reproduced to the integer); GAP 2: Theorem B's Hann constants not recomputed from
+  the transforms (the assembly and measured values checked). SLIPs: stale "not run" and "no check" sentences; |D|
+  bounds stated differently in §9 and `thresholds.out`; a step behind "λ₃M − 3" not written (noted at the top of
+  `PROOF.md`, checked text `PROOF-v1.md`). Not checked: (H), the cited inputs, Hann constants, Lemma E for m − 2, m − 3
+  line by line, Theorem D on a real word, the bridge internals beyond the sample, the ranges below 10,819,336.
+- **State:** for b − 1 = 3·prime the conjecture is closed for M ≥ 10,819,336 (Theorem C with the bridge, resting on Theorem E of `PUSH24/XII12` and Theorem 3 of `PUSH24/XII8`) and for M ≤ 333,333 (the exact run to 10⁶); not covered: 333,334 ≤ M < 10,819,336 (two computations: a class-restricted prober for 3,700,000 ≤ M < 10,819,336, being run now; all digits below 3,700,000, which the exact run to 16,000,000 in progress will cover up to M = 5,333,333), so "every base with b − 1 = 3·prime" is not yet claimed; nothing here for 8·prime, other cofactors, or b − 1 without a large prime factor.
+- **Trust:** written proofs, each checked once; the computations are part of the result. Not in Lean. No human has
+  read it. Not published: nothing excluded except `__pycache__` and binaries.
+
 ## C6A.1 Conjecture 6, constructive form, proved for every b = 2ᵏ of the family with k ≥ 27: the block-reset root; written proof, checked twice (2026-12-14 15:40–18:47 UTC; ivory and eventeo; `C6A/`, `ADVISOR/2026-12-14-c6c2.md`)
 
 - **Theorem** (wording of `CHECK.md` and `CHECK-B.md`): for every k ≥ 27 with 4 ∤ k, b = 2ᵏ (either parity of k, any
