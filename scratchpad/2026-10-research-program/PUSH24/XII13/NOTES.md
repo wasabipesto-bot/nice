@@ -1,15 +1,17 @@
-# XII-13 notes (2026-12-14, 17:05–18:10 UTC)
+# XII-13 notes (2026-12-14, 17:05–18:13 UTC)
 
 Files (this directory): `SKETCH.md` (kill tests and their rules, written before any run; results in §4),
 `PROOF.md`, `lib13.py`, `thresholds.py` → `thresholds.out`, `check.py` → `check.out`, `compX.sh` (`exc3.c`,
 `exc_digits3.py`, `probe3.c`, `probe_check3.py`) → `exc.in`, `exc.summary`, `exc_probe.summary`; kill test KT-0:
 `mkbases3.py`, `kt_run.sh`, `ends.c` (XII-9's driver, sha256 ffec99b3…, compiling the unmodified `bridge.c` of XII-6,
 sha256 20209ec8…), `validate.sh` → `validate.out`, `kt_bases.*.txt`, `kt.0.out`, `kt.1.out`, `kt_classify3.py` →
-`kt.summary`; finite range: `mkdig3.py`, `bridge_cost.sh` → `bridge_cost.out`.
+`kt.summary`; finite range: `mkdig3.py`, `bridge_cost.sh` → `bridge_cost.out`; `compX2.sh` → `exc2.summary`,
+`exc2_probe.summary` (run); `mkdig3b.py`, `bridgeB_agg.py`, `bridgeB.sh` (the bridge of Theorem R(c): not run).
 All runs longer than a few seconds were made on eventeo under `~/research/xii13/` (at most two processes,
 `nice -n 10`, under `timeout`); on ivory only `thresholds.py` (40 s, `nice -n 19`), part L of the checker and
 tests of a second or less. Nothing is left running on either machine; other agents' directories and processes on
-eventeo were not touched.
+eventeo were not touched. Two tool calls were declined by the harness: a foreground wait before a status poll
+(I went on with other work and polled later), and the launch of the bridge of Theorem R(c) (§4: not run).
 
 ## 1. Status, exactly
 
@@ -27,7 +29,9 @@ eventeo were not touched.
    for M ≥ 3,700,000 a nice word has a digit of the listed classes with a long end.
 
 **Computed (finite, part of a stated result):** the lists and thresholds (`thresholds.out`); Computation X (800,832
-integers, 48,030 exceptional primes ≥ M₃, 99,634 digits, 199,268 exhibited collisions, all re-checked).
+integers, 48,030 exceptional primes ≥ M₃, 99,634 digits, 199,268 exhibited collisions, all re-checked); Computation X₂
+for Theorem R(c) (the 49 classes listed at 7,875,024, threshold 10,819,336: 1,226,274 integers, 126,026 primes,
+262,254 digits, 524,508 exhibited collisions, all re-checked; 18:09–18:10 UTC).
 
 **Measured only:** KT-0 (199 bases, all digits): largest non-class end 0.0565·m, class (1; ±2); no digit with 3 ∤ x
 reaches m/25.
@@ -88,7 +92,8 @@ integers, 84 zeros (the digits 1, 2, m − 1, m − 2), 55,417 triples, 48,030 p
 110,834 digit incidences (69,544 with q⁰ = 1, 41,290 with q⁰ = 2), 99,634 distinct digits, 2,978,379 cube digits
 computed (15 per digit-end), 199,268 witnesses, 0 wrong, 0 undecided.
 
-**Checker** (`check.out`): all parts pass; 5.5 minutes on eventeo.
+**Checker** (`check.out`): 30 lines ok, CHECK PASSED; 323 s on eventeo (three full runs: the first failed part C3
+by a float tolerance, see §2 item 9; the second and third passed; the third differs by lemma names only).
 
 ## 4. The finite range (what exists, what it costs; nothing of it was run)
 
@@ -96,19 +101,26 @@ computed (15 per digit-end), 199,268 witnesses, 0 wrong, 0 undecided.
   at XII-9's measured 6.0·10⁻⁷ s per unit of b (about 39 hours on eventeo's six cores, alone). No analytic tool at
   the bar 7/100 reaches below 3.6·10⁶ for 3 ∤ x. For 3 | x the classification exists from 1.2·10⁶, which would save
   a third of the digits above that; not designed.
-- 3,700,000 ≤ M < 44,184,955 (2,408,446 primes): the prober `probe3.c` on the classes of Theorem R; measured on
-  ten chunks of 2,000 values of M (`bridge_cost.out`, eventeo, one process, load 10): 331 digits and 3.0 ms of probe
-  per prime for the 158 classes (34–51 cube digits per digit-end), 5.7 ms per prime for the lists in Python; for
-  (1; ±τ), τ ≤ 22: 34 digits per prime, 1.7–2.8 ms of probe (the digits m − 1, m − 2 cost ≈ √m probes each in a plain
-  scan: Lemma E covers them and they could be skipped), lists ≈ 1.5 ms. **Total about 3.3 core-hours**; a list
-  generator in C would bring it under one. Not run (over ten minutes).
+- 3,700,000 ≤ M < 10,819,336 (451,955 primes): the prober `probe3.c` on the 158 + 6 classes of Theorem R(a);
+  measured on chunks of 2,000 values of M (`bridge_cost.out`, eventeo, one process, load 10): 331 digits and 3.0 ms
+  of probe per prime (34–51 cube digits per digit-end), 5.7 ms per prime for the lists in Python: **about 1.1
+  core-hours**; a list generator in C would bring it to a quarter of an hour. Not run (over ten minutes).
+- 10,819,336 ≤ M < 44,184,955 (1,956,491 primes): after Computation X₂ only the digits with x³ ≡ ±τ, τ ≤ 22, M below
+  the threshold of τ, are left (Theorem R(c)), about 12 per prime once 1, 2, m − 1, m − 2 are left to Lemma E (in a
+  plain scan m − 1 and m − 2 cost ≈ √m probes each: that was the 1.7–2.8 ms per prime of `bridge_cost.out`).
+  `bridgeB.sh` measured on three slices of 20,000 values of M at 12, 20, 30 million: 3,623 primes, 62,746 digits,
+  1,816,519 cube digits computed (14.5 per digit-end), **no undecided digit-end**; 0.15 ms of lists and 0.08 ms of
+  probe per prime: about 7 minutes of CPU for the range. **I prepared the run and the harness declined the tool
+  call that launched it (18:12 UTC); I stopped there and did not start it by another route.** If it is run and
+  reports no undecided digit-end, Theorem R(c) lowers the theorem's threshold from 44,184,955 to 10,819,336.
 - Every witness format, checksum and merge check is as in XII-10 §9 (`probe_check3.py wit` re-derives each witness
   from the definitions).
 
 ## 5. What remains, and what each item needs
 
 1. **(H)**: XII-12's Theorem E. Nothing from me.
-2. **The finite range**, as above. The 232 core-hours are the real cost; they fall to 50 if the other prover's
+2. **The finite range**, as above: first `bridgeB.sh` (7 minutes; closes M ≥ 10,819,336 under (H)), then the prober
+   on 3,700,000 ≤ M < 10,819,336 (1.1 core-hours), then the all-digit range. The 232 core-hours are the real cost; they fall to 50 if the other prover's
    witnesses are re-run at the cut ⌈23m/200⌉ on M < 6.5·10⁸ (then the bar is 17/200 and the classification of 3 ∤ x
    starts at 1.7·10⁶).
 3. **An independent check**, first of `PROOF.md` §6 and §7 (the two places named at its top).

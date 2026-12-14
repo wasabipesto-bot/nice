@@ -1,6 +1,6 @@
 # Conjecture 6, constructive form, for every admissible k ≥ 27: a proof (no primality, no factorisation)
 
-Written 2026-12-14 (15:40–17:xx UTC) from the outside lead `ADVISOR/2026-12-14-c6c2.md` (block-reset root,
+Written 2026-12-14 (15:40–18:15 UTC) from the outside lead `ADVISOR/2026-12-14-c6c2.md` (block-reset root,
 synchronisation target −3, block length m = μ·2ʲ, packing 5/6); every formula re-derived here, several changed
 (NOTES.md lists what in the outside answers was false or unproved). Machine checks: `check.py` → `check.out`;
 kill tests `killtests.py` → `kill_18.out`, `kill_21.out`, `kill_26.out`, `kill_27.out`; the k = 27 count
@@ -237,8 +237,8 @@ member with k ≤ 26 and every canonical member up to k = 2000 (`check.out` D) a
 G ≤ D(n), and G is the size of a set given by explicit formulas (Lemma 4.1), computable in poly(b) operations.
 
 `check.out` C: the formula of Lemma 3.2 (with Lemma 4.1) equals the big-integer digit at every used position of every
-member with k ≤ 19 (… positions, 0 mismatches); off the used positions it fails at most 6 (cube) and 4 (square)
-positions above a term; the smallest margin met is ≥ 1/(6p). Kill tests K2 (k = 18, 21, 26, 27): 0 mismatches.
+member with k ≤ 19 (2,007,232 positions, 0 mismatches); off the used positions it fails at most 7 (cube) and 4 (square)
+positions above a term; the smallest margin met is ≥ 1/(6p). Kill tests K2 (k = 18, 21): 0 mismatches; at 26, 27 not completed (NOTES).
 
 ## 4. Columns and lanes
 

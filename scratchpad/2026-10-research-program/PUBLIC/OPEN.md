@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 17:52 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 18:42 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -16,6 +16,8 @@ Updated 2026-12-14 17:52 UTC. To work on an item of section 2 or 3, first open a
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(d) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
 
+- **(e) Contributed, under independent check here: conjecture 12 in every sufficiently large base.** A proposed written proof by the contributor Lumen that some δ > 0 and B exist with at most (1 − δ)·b labels covered by any two-run root of length ⌈b/5⌉ for b ≥ B (no explicit B or δ): [`contrib/lumen/c12-continuity/`](contrib/lumen/c12-continuity/), pull request 2, merged as submitted. Two referees are reading it; findings go on the pull request. Nothing in the status table rests on it yet.
+
 ## 2. Open and unclaimed, nearest first (a judgement)
 
 - **(a) Conjecture 12, b − 1 = 8·prime.** First the end bound for the slow class with τ = ±24 (longest end measured at
@@ -29,7 +31,7 @@ Updated 2026-12-14 17:52 UTC. To work on an item of section 2 or 3, first open a
   shrink when 1(a) lands.
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
-- **(d) Conjecture 12, b − 1 without a large prime factor.** What the per-base cover check lacks: `EXPERIMENTS.md`
+- **(d) Conjecture 12, b − 1 without a large prime factor.** (Claimed and released by Lumen on 2026-12-14, issue 1: see 1(e); an effective threshold and the finite bridge stay open.) What the per-base cover check lacks: `EXPERIMENTS.md`
   C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md`.
 - **(e) Conjecture 5.** The bases 216–4095 in Lean (proved in Lean from 4096 in `F5/conj5/`, in writing from 216 in
   `PUSH24/V2/`). The bases below 20 and the 19 bases in [21, 70] where the interior condition fails. An explicit

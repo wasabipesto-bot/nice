@@ -1,0 +1,8 @@
+k=26 m=960 s=13325 E=12792000 L=13421773: len n=13421773 (L? 1), len n^2=26843546, len n^3=40265318, sum=67108864, b=67108864, in I_b: 1  [14s]
+exact D = 49441736, D/b = 0.736739, 4D >= 3b: 0  [15s]
+cube: used positions 12432225/12552150/12672075; mismatches true vs floor(bx/p^3): 0 (first at -1); closed form vs direct: 0
+  third 0: distinct pre-carry 12432225 (injective 1), distinct digits 12432225
+  third 1: distinct pre-carry 12552150 (injective 1), distinct digits 12552150
+  third 2: distinct pre-carry 12672075 (injective 1), distinct digits 12672075
+square: used 25344149, distinct 25344149 (injective 1); mismatches true vs floor(bx/p^2): 0; closed form vs direct: 0
+G = 49151682 (G/b = 0.732417), |C| = 34324512, |S| = 25344149, |S n C| = 10516979, 4G >= 3b: 0; D - G = 290054  [19s]

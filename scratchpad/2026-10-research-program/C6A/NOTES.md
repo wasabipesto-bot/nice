@@ -16,7 +16,7 @@
    under a checkable hypothesis H, and containment of each lane in an explicit interval.
 3. Windows 9 (cube) and 6 (square) instead of the answer's 16: all term coefficients are positive, so only the
    upper margin 1 − frac(bx/p^e) matters, and it is ≥ 1/(6p) (cube) because the base-p digit X₁ of the orbit value
-   stays in [v, v + m) (thirds 0, 2) or [v₁ᶜ − 2m, v₁ᶜ] (third 1). Measured: the formulas fail at most 6 (cube) and
+   stays in [v, v + m) (thirds 0, 2) or [v₁ᶜ − 2m, v₁ᶜ] (third 1). Measured: the formulas fail at most 7 (cube) and
    4 (square) positions above a term.
 4. Three tiers for the count: G (exact size of the proved digit set; O(m log m + s) by `union2.py`, cross-checked
    by `union.py` row by row and position by position), L (lane bound, O(1) per k), and the analytic Theorem 7.1.

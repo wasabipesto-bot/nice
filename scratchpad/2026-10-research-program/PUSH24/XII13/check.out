@@ -1,0 +1,46 @@
+[A1] ok    F >= 0 and nonincreasing on a grid; sum_{j=1..5} 2F(j/3) = 2.500000000000; 2F(jM/b) <= wbar_j in 60 cases
+[A2] ok    Lemma 4: (alpha m - 6)/2 <= T <= (alpha m - 4)/2, exact non-resonant term <= Ebar_d (largest ratio 1.000000), Ebar_d decreasing; 36 cases at the bars 7/100 and 13/100
+[A3] ok    D_T(z) = sinc^2(Tz) kappa(z) and D_T <= min(1, 1/(2T||z||)^2): 3000 random (T, z)
+    (part A: 0 s)
+[B1] ok    Lemma 2 (3 | x): |U(jM)| = D_T(j y/M), 315 (digit, window, j) from the definition; largest error 9.5e-14
+[B2] ok    Lemma 3 (3 !| x): |U(jM)| <= 3^(-1/2) sum_t D_T(t/3 + jX/(3m)) <= 3^(-1/2)[D_T(rho_j/3) + 18/T^2] for j = 1,2,4,5 (largest |U|/first bound 0.999999) and |U(3M)| = D_T(X0/m) (largest error 7.1e-16); 300 cases
+    (part B: 1 s)
+[C1] ok    Computation T at M0 = 3,700,000 and M3, four primes each (up to 10 M0): every digit of a listed class has resonant part <= S3 / S1 (886 digits, largest ratio 1.000000); digits of unlisted classes (q <= 5, small t, tau): resonant + exact non-resonant part < 1/2 (2705 digits; largest 0.4690 for 3 | x, 0.4991 for 3 !| x)
+[C2] ok    Proposition A on 12000 random digits at these primes: outside the listed classes resonant + non-resonant < 1/2 (digits met inside a listed class: 0); failures 0
+[C3] ok    Lemmas 5, 6 (one fraction): on 1272 digits (class digits and random) the set Z of small frequencies comes from one fraction a/q0 in lowest terms, gcd(q0, t) = 1, tau = q0 x (mod 3), and the resonant part is below the bound (a)/(b); failures 0
+    (part C: 1 s)
+[E] ok    Lemmas 7, 7', 8 (3 | x) at M = 20,011, 100,003, 1,000,003, 7,875,031: cube and square digit forms against the recurrences of [C12] (first 40 positions) and [N], [X5.1] (random positions): 11200 comparisons; the carry rule (c) at 4800 positions; the identities of Lemma 8 at 2250 (digit, base point, n); failures 0
+    (part E: 0 s)
+[F] ok    Lemmas 9, 10, Proposition 11, Lemma 12 (3 | x; KT-A): 20 primes M from 20011 to 1747001, classes of S2 at the bar 7/100 and of S at 13/100: 682 digit-ends; the rectangle of the proof exists with the sizes T1, T2, T3 and W <= 1 - ell in all but 0 (cases 1/2/3: 526/73/83); Lemma 9 fails at 0 sampled points; 943601 solutions of the congruence, 0 not real collisions; |count - main| <= sqrt(M) T1 T2 T3 violated 0 times (largest ratio 0.0531); Lemma 12 violated 0 times (largest ratio 0.0662)
+    (part F: 52 s)
+[G1] ok    Lemma 13 (3 | x): q0^2 nu^3 = 3 r^3 t^2 (mod M), and at 12 primes >= M_I per class every digit has |nu_M(r)| >= N for r <= R, except x = 3, m - 3 in (1; +-3) (met 24 times, nu_M(1) = 3): 262 digits, failures 0
+[G2] ok    Theorem A3 on real digits: the first prime above M_A with digits (at most two digits) for each of the 11 classes (bars 7/100 and 13/100), 40 digit-ends: (T1^2/M) S2 > (sqrt(M) + 8) T1 T2 T3 and a real collision in every one (smallest ratio 1.0127); no rectangle 0, false solutions 0, Lemma R violated 0, Lemma 12 (profile of the theorem) violated 0
+[G3] ok    (*) holds at M_A (the least such M >= M_I) and on a grid above, for the 11 classes; failures 0
+    (part G: 40 s)
+[H1] ok    Lemma 14 (3 !| x): X = P m + tau, the cube digit iota + gamma with the carry rule (gamma = 1 if iota >= Lambda + 1, 0 if iota <= Lambda - 2) and the square digit N + [N >= sigma*], against [N], [X5.1]: 7200 positions (positions with omega < 0: 0); failures 0
+[H2] ok    Lemmas 15, 16, Lemma R, Lemma 12 (3 !| x, classes (1; +-tau), |tau| <= 22; KT-A): 12 primes M from 20011 to 1750009, 540 digit-ends: the rectangle of the proof exists with its sizes in all but 0 (cases 382/71/87); 91594 solutions of the congruence on the sublattices, 0 not real collisions; Lemma R violated 0 times (largest ratio 0.0204); Lemma 12 violated 0 times (largest ratio 0.1882)
+[H3] ok    Theorem A1 on real digits: one digit at the first prime above the threshold for tau = 1, 4, 10 (rectangle with the uniform lam, lam3 of the threshold): 6 digit-ends, (T1^2/M) S2 > (sqrt(M) + 8) T1 T2 T3 and a real collision in every one (smallest ratio 1.0427); digits skipped for their profile: 0; failures 0
+    (part H: 30 s)
+[I1] ok    [X10.8](a): the closed forms of the Hann transforms against direct summation, 96 cases; failures 0
+[I2] ok    Lemma 17 (b'), (c'), (d) at M = 5,333,347 ... 1.2e10: c(r - j') - h((r - j/3)/2) <= 1.0e-06 <= 3e-5 for |r| <= 28, c2(r) - h2(r/2) <= 4.9e-08; exact tails (to 4000) at most 0.698 of the envelope (c) and 0.271 of (d); failures 0
+[I3] ok    [X10.9] and Lemma 18 at M = 20,011, 50,021, 100,003 (m = 3M): 14 digits each (class digits, x = 1/2, 1/3, 2 mod M, random; 14 with a relation |nu_M(r)| < 20), both windows: sum phi, sum phi^2 and the sums at jM, j = 1..5, against the bounds (602 comparisons); violations 0; largest |sum|/bound 0.4338 (3 !| j), 0.9959 (j = 3)
+    (part I: 8 s)
+[J] ok    [X10.1w] (Theorem 1w, hence (W3)) on real ends (m = 3M <= 303; ends >= 13; Hann weights and random weights with a random threshold): 292 cases; the sum (1) <= 0 (largest -1.21e-07), form (i) (largest left - right -9.000), mass identity, split identity; failures 0
+    (part J: 6 s)
+[K1] ok    Theorem B: the bounds of [X10.9], Lemmas 17, 18 with exact transforms and exact T at 12 primes (5,333,347 ... 1.8e10) are below the uniform ones (largest ratio 0.9949), and D_T(tau/m) <= Dbar(tau); failures 0
+[K2] ok    Theorem B (KT-B): at the primes just above M_B = 10,819,336 and above M3, 16 digit-ends (class digits (1; +-23), (1; +-25), (2; +-5), (2; +-1) and random digits with the profile, |tau| >= 23): the right side of (W) with the measured |P|, |Q| and norms is at most 0.4460 < 1/2 and below the uniform bound; largest measured |P||Q| at jM, 3 !| j: 0.00000; at j = 3: 0.7205; digits skipped for a relation: 0; failures 0
+    (part K: 154 s)
+[L] ok    Lemma E: at 310 primes M (every prime in [1000, 2500], then 2500 ... 4e6, and 40 random up to 1e11) the four exhibited collisions for x = m - 2 and x = m - 3 are equalities of exact digits inside the stated windows (largest end bound/stated bound: 0.9968, 0.9936, 0.9973, 0.9427); for M < 60,000 (229 primes) the exact ends of m - 2, m - 3, 3, 2, 1, m - 1 obey the lemma; the two identities for x = 3; failures 0
+    (part L: 0 s)
+[M1] ok    Theorem D: t_a^2 t_c is a cube only for |t_c| = |t_a| (|t| <= 6); the integer equation 27 j^3 t_a^2 t_c = (eta + 2 j t_a)^3 (j <= 5, |eta| <= 39) has only the 86 solutions eta + 2 j t_a = 3 j t_c; at 14 primes from 2271593 to 46979329: 2784 generic ordered pairs of S, least d_j(X7) = 65223 >= 360, the congruence of the proof and d_j = 9|eta| in 8352 cases, exact Phi at 8 splits x 2 orientations (every 7th pair) at most 0.7883 of the bound; 192 pairs a + c = m: X5 = 10a^3, X3 = -10a^3 (mod 3m), d_j = 90 j |t|, exact Phi at most 0.9198 of the bound; failures 0
+[M2] ok    Theorem D on words (KT-D): XII-8 Lemma 1 digit forms against big integers on small words (5501 digits, 0 wrong); at M = 2000003, 8 words (family a + c = m in (1; +-2) and in K3, (1; +-2) with K3 in both orders; two splits each, min(u, v) from ceil(7m/100)): Phi <= 0.2094, and the square window of the longer run and the cube window of the designated segment share at least 46054 digit values (words with none: 0)
+    (part M: 27 s)
+[N1] ok    Computation X summaries: threshold 44184955; 800832 integers, 84 zeros, 55417 exceptional triples; X lines 55417, Z lines 84, primes 48030, digits 99634 (per q0: [(1, 69544), (2, 41290)]), smallest M 44186147, largest M 36203714791; every digit-end decided, 0 wrong witnesses
+[N2] ok    Computation X: exc.in is the list (class listed at M3) x (r <= 60) x P*_r; on 24 random lines (15606 integers) the prime factors >= M3 found by exc3 (1373) equal those found by an independent search over the cofactors; failures 0
+[N3] ok    Computation X, completeness: exc3 on the whole of exc.in gives 48030 primes; at 60 of them and at 40 random primes in [M3, 3 M3] the digits of the 32 listed classes (6682 digits, by cube roots) were enumerated and their violations of P* computed directly: 77 violations, the same set as the X lines at each prime (primes with a difference: 0)
+    (part N: 1 s)
+[P] ok    the prober against bridge.c (`ends rdig`: sieve + definitional recurrences) on 24 bases b = 3M + 1 from 120028 to 15960082: same cuts, digit counts and checksums; t1small at 7/100: digits 816, prober undecided 0, exact long ends 0; t3s2 at 7/100: digits 312, prober undecided 0, exact long ends 0; t3s1 at 13/100: digits 296, prober undecided 0, exact long ends 0; k3 at 7/100: digits 40, prober undecided 10, exact long ends 4; every exact long end is undecided for the prober and, outside K3, there is none; failures 0
+    (part P: 1 s)
+[Q] ok    thresholds.out carries the numbers used (M3 = 44184955, M_T3 = 7875024, M_D = 2000000, coverage of the lists); M3 recomputed from the per-tau thresholds; L - ceil(7m/100) >= ceil(13m/100) - 1 and 2(ceil(7m/100) - 1) < L on 20000 random m = 3M; nu^3 = r^3 tau^2 forces tau a cube, 4 nu^3 = r^3 tau^2 has no solution with tau odd (ranges); failures 0
+    (part Q: 1 s)
+CHECK PASSED   (0 failures: ; 323 s)

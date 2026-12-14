@@ -1,0 +1,12 @@
+# check.py output, Mon Dec 14 06:12:45 PM UTC 2026. Sections A, D, F, G run on ivory; B, C, E on eventeo (check_BCE.out).
+A1 arithmetic (mF = -9 / mF/3 = -3, 3 | F, J-classes) and head inequalities of Lemma 1.2: 1494 admissible k in [9, 2000], 0 failures
+A2 n in I_b (big integers), all members (every j with s >= 2), 9 <= k <= 19: 14/14
+D  window/margin/range conditions of Lemmas 1.1, 3.2, 4.1: 1514 members, 0 failures
+F1 k=25: L/b=0.53932 <= G/b=0.72435: True; k=26: L/b=0.49375 <= G/b=0.73242: True; k=27: L/b=0.58387 <= G/b=0.75457: True; k=29: L/b=0.76285 <= G/b=0.77351: True; k=30: L/b=0.78419 <= G/b=0.79324: True; k=31: L/b=0.79331 <= G/b=0.80244: True; k=33: L/b=0.76862 <= G/b=0.77441: True; k=34: L/b=0.78986 <= G/b=0.79334: True; k=35: L/b=0.80051 <= G/b=0.80385: True
+F2 lane bound L(k) >= 3b/4 with hypotheses H1, H2 checked, every admissible 29 <= k <= 2000: failures []; min L/b = 0.76285
+G1 ideal configuration: square-cube overlap 30 U = p/6, contact pairs 27, other gaps >= 1 U, gaps within a third / between square lanes >= 8 U
+G2 inequalities of Theorem 7.1 at every admissible 42 <= k <= 2000: failures []
+B  prefix residues (Lemmas 2.2, 2.3, incl. d = S - a - c with S = V^2/3 - 3s - 1): 37 members, 314555 residues, 0 mismatches
+C  digit formulas vs real digits, all members 9 <= k <= 19 (14): 0 mismatches on 2007232 used positions; largest failing distance above a site: cube 7 (< w3 = 9), square 4 (< w2 = 6); smallest margin: cube 0.2074/p (claim >= 1/6), square 1.0000*(p-1)/p^2 (claim >= 1)
+E  G by columns = by lanes = by positions: 25 members (9 <= k <= 23), 0 disagreements; G <= D: 0 failures
+[total 2013s]

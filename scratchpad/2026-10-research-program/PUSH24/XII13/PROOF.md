@@ -1,4 +1,4 @@
-# XII-13: the bases b = 3M + 1, M prime: everything except the class pairs (2026-12-14, 17:05–18:25 UTC)
+# XII-13: the bases b = 3M + 1, M prime: everything except the class pairs (2026-12-14, 17:05–18:13 UTC)
 
 **What is reached.** Under the hypothesis **(H)** on the class 𝒦₃ (the other prover's statement, §0), for every prime
 **M ≥ M₃ = 44,184,955** the base b = 3M + 1 has no nice two-run number (Theorem C). For the primes
@@ -10,8 +10,10 @@ being written: `PUSH24/XII12/CHECK.md`, 17:55 UTC; I have read its statement, no
 **for every prime M ≥ 44,184,955 the base 3M + 1 has no nice two-run number** (Corollary C′, §10).
 
 **What is not reached.** (i) (H) itself is assumed, not proved here. (ii) The finite range below M₃ is designed and
-costed but **not run**: 2,408,446 primes 3,700,000 ≤ M < M₃ for the class-restricted prober (about 3.3 core-hours
-with the present Python list generator), and 234,732 primes 333,334 ≤ M < 3,700,000 where no classification is
+costed but **not run**: 1,956,491 primes 10,819,336 ≤ M < M₃ where, after Computation X₂ (run), only the digits with
+x³ ≡ ±τ, τ ≤ 22, are left (Theorem R(c); about 7 minutes of CPU, measured on three slices; its launch was declined
+by the harness, so it stayed a design); 451,955 primes 3,700,000 ≤ M < 10,819,336 for the prober on the 158 + 6
+listed classes (about 1.1 core-hours); and 234,732 primes 333,334 ≤ M < 3,700,000 where no classification is
 available at the bar 7/100 and every digit has to be examined (about 232 core-hours of the exact program of XII-6).
 (iii) Nothing is in Lean. No independent check of this file has been made.
 
@@ -39,7 +41,7 @@ M ≈ 3.2·10⁹. What is proved instead is the weaker form (G′) of `SKETCH.md
 
 Everything below is proved here line by line, except the inputs marked **[C12]**, **[N]**, **[X2.8]**, **[X5.n]**,
 **[X7.1]**, **[X7.R]**, **[X7.X]**, **[X8.n]**, **[X10.n]** (§1: exact statements and the hypotheses I checked) and the
-hypothesis **(H)**. Three finite computations are part of the results: the class lists and thresholds
+hypothesis **(H)**. Two finite computations are part of the results: the class lists and thresholds
 (`thresholds.py` → `thresholds.out`, 40 s), part of Proposition A and Theorems A3, A1, B, D, C; the exceptional
 primes and the probe of their digits (`compX.sh` → `exc.summary`, `exc_probe.summary`, 1 minute), part of Theorem C.
 Every lemma has a test in `check.py` (part letters in brackets; output `check.out`).
@@ -140,7 +142,12 @@ nice in base 3M + 1. Then n has a digit x (x = a with K(a) ≥ E, or x = c with 
 (2; ±1), (2; ±3), (2; ±5), (3; ±1), (3; ±2), (3; ±4) with M < M_A of that class;
 (b) if moreover M ≥ 10,819,336: 3 ∤ x, x is in one of the 49 classes listed at 7,875,024 (q⁰ = 1: 34 values
 |τ| ≤ 50; q⁰ = 2: 15 values ≤ 43), and either x violates P* or τ(x) = ±τ with τ ≤ 22 and M below the threshold of τ
-in Theorems A1, B.
+in Theorems A1, B;
+(c) (with Computation X₂, §11: a finite computation that is part of this statement) if M ≥ 10,819,336: 3 ∤ x,
+x satisfies P*, τ(x) = ±τ with τ ∈ {1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22}, and M is below the threshold
+of τ (13,462,067; 15,909,335; 23,376,453; 28,974,204; 37,509,678; 40,438,505; 44,184,955; 40,292,185; 27,908,346;
+23,825,265; 18,214,206; 16,286,252; 13,562,574; 12,610,727; 11,272,682). So for 40,438,505 ≤ M < 44,184,955 only the
+digits with x³ ≡ ±10 (mod m) are left.
 
 **Measured only (not part of any proof):** the kill test KT-0 (§12).
 
@@ -741,7 +748,10 @@ for 3 ∤ x that is (a); for 3 | x the listed classes outside 𝒮 are the six o
 excluded by Theorem A3. The argument "the words" above then applies verbatim (it uses (S2) only for the two digits
 of n and on their own side) and n is not nice. (b): for M ≥ 10,819,336 use Proposition A at 7,875,024 and
 Theorems B, A1 as in (S2)(i): a digit with 3 ∤ x, the profile P* and an end ≥ E has |τ(x)| ≤ 22 and M below the
-threshold of |τ(x)|; and 3 | x is impossible because M ≥ M_T3. ∎
+threshold of |τ(x)|; and 3 | x is impossible because M ≥ M_T3. (c): a digit of a class listed at 7,875,024 that
+violates P* at a prime M ≥ 10,819,336 is one of 1, 2, m − 1, m − 2 (Lemma E) or one of the digits of Computation X₂
+(the argument of §9 with the 49 classes and the threshold 10,819,336; the cubes among the listed |τ| are again 1
+and 8), all of which have both ends ≤ E − 1. ∎
 
 ## 11. The finite range (designed, implemented, validated, costed; not run)
 
@@ -750,7 +760,20 @@ threshold of |τ(x)|; and 3 | x is impossible because M ≥ M_T3. ∎
 | M ≤ 333,333 (b ≤ 10⁶) | — | done: `PUSH24/XII6/run1e6` (every base, exact) | — |
 | 333,334 ≤ M < 3,700,000 | 234,732 | every digit: the unmodified `bridge.c` of XII-6 (b ≤ 1.6·10⁷ covers M ≤ 5.3·10⁶); no hypothesis needed | Σ b = 1.39·10¹²; at 6.0·10⁻⁷ s per unit of b (XII-9's measurement on eventeo): **232 core-hours** |
 | 3,700,000 ≤ M < 10,819,336 | 451,955 | Theorem R(a): the digits of the 158 classes of 3 ∤ x (331 per prime) and, below 7,875,024, of the six classes of 3 \| x (12 per prime), cut 7/100 | lists 5.7 ms + probe 3.0 ms per prime: **about 1.1 core-hours** |
-| 10,819,336 ≤ M < 44,184,955 | 1,956,491 | Theorem R(b): the digits of (1; ±τ), τ ≤ 22 (34 per prime), cut 7/100; and Computation X rerun for the 49 classes listed at 7,875,024 with the threshold 10,819,336 (1.2·10⁶ integers, about a minute) | probe 1.7–2.8 ms, lists 1.5 ms per prime: **about 2.2 core-hours** |
+| 10,819,336 ≤ M < 44,184,955 | 1,956,491 | Theorem R(c): the digits with x³ ≡ ±τ (mod m), τ ≤ 22, M below the threshold of τ, without 1, 2, m − 1, m − 2 (about 12 per prime), cut 7/100; the exceptional digits are done (Computation X₂) | `bridgeB.sh`: lists 0.15 ms, probe 0.08 ms per prime: **about 7 minutes of CPU**; designed and measured on slices, **not run** |
+
+**Computation X₂ (`compX2.sh`; run, 18:09–18:10 UTC; part of Theorem R(c), not of Theorem C).** The pipeline of
+Computation X with the 49 classes listed at 7,875,024 and the threshold 10,819,336: 1,226,274 integers
+q⁰²ν³ − r³τ² (84 of them zero: the digits 1, 2, m − 1, m − 2), 150,224 triples, **126,026 primes
+(10,819,643 ≤ M ≤ 36,203,714,791), 262,254 digits, 524,508 digit-ends, each decided by an exhibited collision inside
+the window of length E; every witness re-checked, 0 wrong** (`exc2.summary`, `exc2_probe.summary`).
+
+**The bridge of Theorem R(c)** (`bridgeB.sh`: `mkdig3b.py` | `probe3 run 7 100` | `bridgeB_agg.py`). Measured on three
+slices of 20,000 values of M (at 12, 20 and 30 million; 3,623 primes, 62,746 digits, 1,816,519 cube digits computed,
+14.5 per digit-end): every digit-end decided; at 20 million: 481 ms of lists (0.3 s of it the sieve), 101 ms of
+probe for 1,198 primes. The run over the whole range was prepared and its launch was declined by the harness
+(18:12 UTC); it was not started by any other route. If it is run and reports no undecided digit-end, Theorem R(c)
+gives: *under (H), no nice two-run number in base 3M + 1 for every prime M ≥ 10,819,336.*
 
 **The prober** `probe3.c` (= `PUSH24/XII10/probe.c` with the cut as a parameter and the predicted intervals of §5
 for the cosets of 3ℤ): for each listed digit and each end it looks for a cube position and a square position
@@ -778,6 +801,7 @@ on 32 bases (3,772).
 | Lemma E | **proved** (explicit collisions); the cases x = 1, 2, m − 1 cited |
 | Computation X: 48,030 primes, 99,634 digits, a collision in both ends of each | **computed (finite, part of the proof)**: `compX.sh`, witnesses re-checked |
 | Theorem C (M ≥ 44,184,955, under (H)); Theorem R (M ≥ 3,700,000, under (H)) | **proved**, given all of the above |
+| Computation X₂ (126,026 primes ≥ 10,819,336, 262,254 digits), for Theorem R(c) | **computed (finite, part of R(c))**: `compX2.sh`, witnesses re-checked |
 | the finite range M < 44,184,955 | **open**: designed and costed, not run |
 | every digit outside 𝒦₃ has both ends < 0.07·m (the goal (G) as posed) | **measured only** (KT-0); proved here for every digit outside 𝒮 (M ≥ M₃), not for (1; ±t), 2 ≤ t ≤ 6 |
 | the largest ends: 𝒦₃ 0.1112·m; (1; ±2) 0.0565·m; nothing else reaches m/25 | **measured only** (KT-0) |
