@@ -53,7 +53,7 @@ progress are being worked on here: ask in an issue before duplicating them. Issu
 
 ## Building the Lean packages
 
-Requirements, the same for all twelve packages:
+Requirements, the same for all thirteen packages:
 - Toolchain `leanprover/lean4:v4.36.0` (each package's `lean-toolchain`).
 - Mathlib tag `v4.36.0`; the manifests pin commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 - The conjectures repository `danstoyell/nice_numbers_research`, commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`,
@@ -62,6 +62,8 @@ Requirements, the same for all twelve packages:
 
 Packages whose dependencies resolve as published (no local path, or `../` paths that exist):
 - `LEAN7/pkg` (no local path);
+- `F6A/conj6a` (no local path: its `lakefile.toml` requires only Mathlib `v4.36.0` and the conjectures repository at
+  `7eb2feab…`; `autoImplicit = false`; default target `F6A`);
 - `LEANC/weyl-top` (no local path);
 - `LEANC/digitsum-crude` (`../weyl-top`);
 - `LEANC/digitsum-exact` (`../weyl-top`, `../digitsum-crude`).

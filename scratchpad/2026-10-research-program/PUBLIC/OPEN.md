@@ -1,19 +1,17 @@
 # Open items
 
-Updated 2026-12-14 20:21 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 21:40 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
 ## 1. In progress here (claimed)
 
-- **(a) Conjecture 6, constructive form.** A Lean formalisation of the theorem for large k (`C6A/`) is being
-  designed.
-- **(b) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`); the bases
+- **(a) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`); the bases
   below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000 in progress.
-- **(c) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
+- **(b) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
-- **(d) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
+- **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
 
 ### Contributed results
 
@@ -35,10 +33,12 @@ Updated 2026-12-14 20:21 UTC. To work on an item of section 2 or 3, first open a
   outside the classes, as in `PUSH24/XII9/`, `PUSH24/XII10/` and, for an odd cofactor, `PUSH24/XII13/` (the model
   for 3·prime); an even cofactor makes every listed class residual (`PUSH24/XII9/PROOF.md` §9).
 - **(b) Conjecture 6, constructive form, five small k: claimed (issue 7, `contrib/lumen/c6-perturb`).** Proved for
-  every k ≥ 27 (`C6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository),
+  every k ≥ 27 (`C6A/`; in Lean for k ≥ 36, `F6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository),
   6, 7 (`C6C/winners.out`) and 18, 21, 22, 23, 25, 26 (contributed, verified). Not settled: k ∈ {9, 10, 11, 14, 15}.
   Best known D/b (measured): 9: 0.719; 10: 0.714 (`C6C/variant-1214/`); 11: 0.699; 14: 0.683; 15: 0.677 (sources: `C6C/`, `VIC2/`,
   `EXPERIMENTS.md` C6C.2). A witness for each of these five k would complete the constructive form for the whole family.
+  Separately, not claimed: Lean for the admissible k = 27, 29–35 of the written theorem (they need the full 5/6 lane
+  bound: the design estimates about five more legs; `F6A/BLUEPRINT-F6A.md`).
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
 - **(d) Conjecture 12, the finite range.** Open: a bound small enough for a computation to meet (the finite range

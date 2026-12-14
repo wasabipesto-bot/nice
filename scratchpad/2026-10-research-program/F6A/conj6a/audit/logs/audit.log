@@ -1,0 +1,65 @@
+F6A.conj6_constructive : ∀ (k : ℕ),
+  36 ≤ k → ¬4 ∣ k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+F6A.conj6_family : ∃ θ,
+  1 - Real.exp (-1) < θ ∧
+    ∃ B, ∀ (b : ℕ), B ≤ b → b ∈ Niceness.powTwoFamily → ∃ n ∈ Niceness.I b, θ * ↑b ≤ ↑(Niceness.distinctLetters b n)
+@F6A.theoremT : ∀ {k : ℕ},
+  36 ≤ k →
+    ¬4 ∣ k →
+      Niceness.len (2 ^ k) (F6A.root k ^ 2) + Niceness.len (2 ^ k) (F6A.root k ^ 3) = 2 ^ k ∧
+        F6A.Gset k ⊆ (Niceness.word (2 ^ k) 2 3 (F6A.root k)).toFinset ∧ 3 * 2 ^ k ≤ 4 * (F6A.Gset k).card
+@F6A.family_root : ∀ {b : ℕ},
+  b ∈ Niceness.powTwoFamily → 2 ^ 36 ≤ b → ∃ n ∈ Niceness.I b, 3 * b ≤ 4 * Niceness.distinctLetters b n
+def Niceness.conj6 : Prop :=
+∃ θ,
+  1 - Real.exp (-1) < θ ∧
+    ∃ B, ∀ (b : ℕ), B ≤ b → Niceness.Admissible b → ∃ n ∈ Niceness.I b, θ * ↑b ≤ ↑(Niceness.distinctLetters b n)
+def Niceness.conj6constructive : Prop :=
+∃ p C k,
+  ∀ b ∈ Niceness.powTwoFamily,
+    Niceness.RAM.RunsWithin p [b] (↑C * ↑b ^ k) fun t =>
+      t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)
+@[reducible] def Niceness.I : ℕ → Finset ℕ :=
+fun b => Niceness.lengthRoots b 2 3
+def Niceness.lengthRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ =>
+  {n ∈ Finset.range (b ^ Niceness.rootBound b e₁ e₂) | Niceness.len b (n ^ e₁) + Niceness.len b (n ^ e₂) = b}
+def Niceness.rootBound : ℕ → ℕ → ℕ → ℕ :=
+fun b e₁ e₂ => (b - 2) / (e₁ + e₂) + 1
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+def Niceness.distinctLetters : ℕ → ℕ → ℕ :=
+fun b n => (Niceness.word b 2 3 n).toFinset.card
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+def Niceness.Admissible : ℕ → Prop :=
+fun b => b % 5 ≠ 1 ∧ b % 4 ≠ 3
+def F6A.root : ℕ → ℕ :=
+fun k =>
+  F6A.cstar k * F6A.pp k ^ 2 * 2 ^ (k * (F6A.LL k - 3)) + (2 ^ (k * F6A.EE k) - 1) / F6A.pp k +
+    ∑ ι ∈ Finset.range (F6A.ss k + 1), (F6A.HH k ι + F6A.pp k * F6A.TT k ι) * 2 ^ (k * (F6A.EE k - ι * F6A.mm k))
+def F6A.cstar : ℕ → ℕ :=
+fun k => Nat.findGreatest (fun c => c ^ 5 ≤ 2 ^ (k * F6A.tnum k)) (2 ^ k)
+def F6A.jj : ℕ → ℕ :=
+fun k => 4 * (k / 12) - if k % 4 = 3 then 0 else if k % 4 = 1 then 1 else 2
+'F6A.conj6_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.conj6_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.theoremT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.family_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_cor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_family_restatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2015363186
+54911345421414907772929
+282870718902121598012486792002571145888366431827934091
+956918827
+808459940
+704632316
+666547007
+[(11, 10240, 2672558, 819, 11453469650, 6108397932, 10689696381),
+  (10, 15360, 3568653, 10035, 22906799664, 12216795864, 21379392762),
+  (12, 20480, 5356912, 13107, 45813444002, 24433591728, 42758785525),
+  (11, 10240, 42760929, 2867, 183255504235, 97734366913, 171035142098),
+  (10, 15360, 57098458, 6963, 366508641090, 195468733827, 342070284197)]
+constants declared in F6A modules: 1102; outside namespace F6A: #[]

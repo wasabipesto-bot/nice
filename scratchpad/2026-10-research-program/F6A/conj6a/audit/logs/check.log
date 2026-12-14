@@ -1,0 +1,13 @@
+conj6_constructive : ∀ (k : ℕ),
+  36 ≤ k → ¬4 ∣ k → root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (root k)
+conj6_family : ∃ θ,
+  1 - Real.exp (-1) < θ ∧
+    ∃ B, ∀ (b : ℕ), B ≤ b → b ∈ Niceness.powTwoFamily → ∃ n ∈ Niceness.I b, θ * ↑b ≤ ↑(Niceness.distinctLetters b n)
+@theoremT : ∀ {k : ℕ},
+  36 ≤ k →
+    ¬4 ∣ k →
+      Niceness.len (2 ^ k) (root k ^ 2) + Niceness.len (2 ^ k) (root k ^ 3) = 2 ^ k ∧
+        Gset k ⊆ (Niceness.word (2 ^ k) 2 3 (root k)).toFinset ∧ 3 * 2 ^ k ≤ 4 * (Gset k).card
+'F6A.conj6_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.dig_of_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.pow_b_mod_cube' depends on axioms: [propext, Quot.sound]
