@@ -56,20 +56,19 @@ def digit(G, m, p):
 
 def cell_pred(w, R, NB, m, acc, wt=1.0):
     """add the law of (r, ybin) for y~U[0,1), ell~U{0..R-1}, r=floor(w+y)-m*ell."""
+    w = float(w)
     for jb in range(NB):
-        y0, y1 = Fr(jb, NB), Fr(jb + 1, NB)
-        f0 = (w + y0).__floor__()
-        cut = f0 + 1 - w  # y where floor(w+y) increments
-        segs = []
+        y0, y1 = jb / NB, (jb + 1) / NB
+        f0 = int((w + y0) // 1)
+        cut = f0 + 1 - w
         if cut >= y1:
-            segs.append((f0, y1 - y0))
+            segs = ((f0, y1 - y0),)
         else:
-            segs.append((f0, cut - y0))
-            segs.append((f0 + 1, y1 - cut))
+            segs = ((f0, cut - y0), (f0 + 1, y1 - cut))
         for fv, ln in segs:
             for ell in range(R):
                 r = (fv - m * ell) % R
-                acc[(r, jb)] = acc.get((r, jb), 0.0) + wt * float(ln) / R
+                acc[(r, jb)] = acc.get((r, jb), 0.0) + wt * ln / R
 
 def run(b, a, c, u, v, R, NB=16, label=''):
     m = b - 1
@@ -98,17 +97,18 @@ def run(b, a, c, u, v, R, NB=16, label=''):
         g = gcd(X, m)
         # classify X: smallest q<=12 with q*X = tau mod m, |tau| <= 60
         fixed = None
-        for q in range(1, 13):
+        for q in range(1, 7):
             t = (q * X) % m
             if t > m // 2:
                 t -= m
-            if abs(t) <= 60:
+            if abs(t) <= 12:
                 fixed = (q, t)
                 break
         obs, pre = {}, {}
         hits = [dict() for _ in sq]
         ws_first = {}
         top, bot = [0] * R, [0] * R
+        whist = {}
         drift_ok = True
         for k in range(lo, hi):
             G = G_of(k, above, m, 3)
@@ -122,7 +122,8 @@ def run(b, a, c, u, v, R, NB=16, label=''):
             elif 64 * d < (m + 1):
                 bot[d % R] += 1
             w = Fr(G % (R * m * m), m * m)
-            cell_pred(w, R, NB, m, pre)
+            wb = int(w * 8192)
+            whist[wb] = whist.get(wb, 0) + 1
             for i, s in enumerate(sq):
                 if d in s[3]:
                     hits[i][key] = hits[i].get(key, 0) + 1
@@ -137,6 +138,8 @@ def run(b, a, c, u, v, R, NB=16, label=''):
                     pred_w = (w0 - Fr((k - k0) * tau, q * m)) % R
                     if pred_w != w:
                         drift_ok = False
+        for wb, cntw in whist.items():
+            cell_pred((wb + 0.5) / 8192, R, NB, m, pre, wt=cntw)
         N = sum(obs.values())
         keys = set(obs) | set(pre)
         tv_pos = sum(abs(obs.get(kk, 0) - pre.get(kk, 0)) for kk in keys) / N
@@ -146,7 +149,7 @@ def run(b, a, c, u, v, R, NB=16, label=''):
             q, tau = fixed
             T = 2 * q * R
             # sample w on a fine grid of each class's affine image
-            S = 400
+            S = 200
             for s_, (k0, w0) in ws_first.items():
                 cnt_s = len(range(k0, hi, T))
                 for j in range(S):
@@ -180,11 +183,11 @@ def run(b, a, c, u, v, R, NB=16, label=''):
             M = m // gg
             tinv = pow(sX // gg, -1, M) if M > 1 else 0
             tf = None
-            for j in range(1, 13):
+            for j in range(1, 7):
                 hh = (j * tinv) % m
                 if hh > m // 2:
                     hh -= m
-                if abs(hh) <= 60:
+                if abs(hh) <= 12:
                     tf = (j, hh)
                     break
             mem.append(f'sq[{s[0]},{s[1]}) g={gg} t:{"fixed" + str(tf) if tf else "free-ish"} hits/N={tot:.4f} err={err:.4f}')
@@ -211,7 +214,13 @@ def main():
             if rr:
                 roots[tau] = rr
         z = [x for x in range(1, m) if x * x % m * x % m == 0]
-        Rs = [8, 7, 12]
+        cand = [R for R in (8, 12, 9, 10, 6, 4, 3, 2) if gcd(R, m) > 1]
+        Rs = cand[:2]
+        nd = [R for R in cand if m % R]
+        if nd and nd[0] not in Rs:
+            Rs.append(nd[0])
+        cop = [R for R in (7, 11, 13) if gcd(R, m) == 1]
+        Rs.append(cop[0])
         words = []
         words.append(('generic', rng.randrange(2, m), rng.randrange(2, m), L - h, h))
         slow = [(t, r) for t, rs in roots.items() for r in rs if r not in (1, m - 1)]

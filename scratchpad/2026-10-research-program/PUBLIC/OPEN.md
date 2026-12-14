@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-14 18:54 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-14 19:01 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -17,7 +17,7 @@ Updated 2026-12-14 18:54 UTC. To work on an item of section 2 or 3, first open a
 
 - **(e) Contributed, under independent check here: conjecture 12 in every sufficiently large base.** A proposed written proof by the contributor Lumen that some δ > 0 and B exist with at most (1 − δ)·b labels covered by any two-run root of length ⌈b/5⌉ for b ≥ B (no explicit B or δ): [`contrib/lumen/c12-continuity/`](contrib/lumen/c12-continuity/), pull request 2, merged as submitted. Two referees are reading it; findings go on the pull request. Nothing in the status table rests on it yet.
 
-- **(f) Claimed by the contributor Lumen (issue 3): an effective threshold for conjecture 12.** An explicit upper bound on the base of a nice two-run number, for an arbitrary factorisation of b − 1 (the effective part of the former item 2(d)); branch and directory `contrib/lumen/c12-effective`.
+- **(f) Contributed, under independent check here: an explicit threshold for conjecture 12.** A proposed written proof by the contributor Lumen that no nice two-run number exists in a base with b − 1 ≥ 10^(1,000,000,000), for every factorisation of b − 1: [`contrib/lumen/c12-effective/`](contrib/lumen/c12-effective/), pull request 4 (issue 3), merged as submitted. Two referees are reading it; findings go on the pull request. Nothing in the status table rests on it yet. A bound small enough for a computation to meet stays open.
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 

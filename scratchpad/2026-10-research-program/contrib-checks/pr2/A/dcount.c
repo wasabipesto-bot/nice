@@ -35,15 +35,30 @@ static ll power_digits(ll b, ll a, ll c, ll u, ll v, int p, ll *out) {
         if (f < 0) { ex[nt] = e; co[nt] = val; nt++; } else co[f] += val;
     }
     ll top = p * L + 2;
+    /* sort terms by exponent (descending) and walk them with a pointer */
+    for (int x = 0; x < nt; x++) for (int y = x + 1; y < nt; y++) if (ex[y] > ex[x]) { ll te = ex[x]; ex[x] = ex[y]; ex[y] = te; i128 tc = co[x]; co[x] = co[y]; co[y] = tc; }
     i128 mp = 1; for (int t = 0; t < p; t++) mp *= m;
-    i128 r = 0;
-    for (ll k = top; k >= 0; k--) {
-        i128 z = 0;
-        for (int s = 0; s < nt; s++) if (ex[s] == k) z += co[s];
-        r = r * b + z;
-        i128 q = r / mp; if (r % mp < 0) q -= 1;
-        r -= q * mp;
-        out[k] = (ll)q;
+    i128 r = 0; int ptr = 0;
+    if (b <= 50000) {
+        ll r6 = 0, mp6 = (ll)mp;
+        for (ll k = top; k >= 0; k--) {
+            ll z = 0;
+            while (ptr < nt && ex[ptr] == k) { z += (ll)co[ptr]; ptr++; }
+            r6 = r6 * b + z;
+            ll q = r6 / mp6; if (r6 % mp6 < 0) q -= 1;
+            r6 -= q * mp6;
+            out[k] = q;
+        }
+        r = r6;
+    } else {
+        for (ll k = top; k >= 0; k--) {
+            i128 z = 0;
+            while (ptr < nt && ex[ptr] == k) { z += co[ptr]; ptr++; }
+            r = r * b + z;
+            i128 q = r / mp; if (r % mp < 0) q -= 1;
+            r -= q * mp;
+            out[k] = (ll)q;
+        }
     }
     if (r != 0) { fprintf(stderr, "nonzero remainder b=%lld a=%lld c=%lld u=%lld v=%lld p=%d\n", b, a, c, u, v, p); exit(2); }
     ll carry = 0;
