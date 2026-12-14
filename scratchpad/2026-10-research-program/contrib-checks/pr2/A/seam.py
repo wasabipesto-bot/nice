@@ -29,6 +29,7 @@ def cube_roots(m, tau, lim=4):
                 break
     return out
 
+START = 4
 def main(b, tau, R, K=128):
     m = b - 1
     L = -(-b // 5)
@@ -44,7 +45,7 @@ def main(b, tau, R, K=128):
     above = [(e, t) for e, t in Z.items() if e > 0]
     X = sum(t for _, t in above); W = sum(e * t for e, t in above)
     top = [0] * R; bot = [0] * R; N = 0
-    for k in range(4, v):
+    for k in range(START, v):
         P = sum(t * comb(e - k - 1, 2) for e, t in above)
         G = m * m * P + m * (W - (k + 1) * X) + X
         rem = G % m**3
@@ -65,6 +66,8 @@ def main(b, tau, R, K=128):
           f'(densities; expected count/cell ~ {N / (R * K):.1f})')
 
 if __name__ == '__main__':
+    import os
+    START = int(os.environ.get('SEAM_START', '4'))
     for spec in sys.argv[1:]:
         b, tau, R = map(int, spec.split(':'))
         main(b, tau, R)

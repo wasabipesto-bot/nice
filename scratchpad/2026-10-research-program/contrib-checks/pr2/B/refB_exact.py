@@ -183,12 +183,17 @@ def phase_num(k, above, m, p):
     Pk = sum(z * ((e - k - 1) * (e - k - 2) // 2) for e, z in above)
     return X + W1 * m + Pk * m * m, X                     # F m^2
 
-def part_B(G, target, kind, frac, R, nb):
-    m, digs = class_digits(G, target)
-    b = m + 1
-    L = -(-b // 5)
-    a = digs[0]
-    c = (m - a) if kind == "a+c=m" else digs[1]
+def part_B(G, target, kind, frac, R, nb, explicit=None, do7=True):
+    if explicit is None:
+        m, digs = class_digits(G, target)
+        b = m + 1
+        L = -(-b // 5)
+        a = digs[0]
+        c = (m - a) if kind == "a+c=m" else digs[1]
+    else:
+        m, a, c = explicit
+        b = m + 1
+        L = -(-b // 5)
     u = round(frac * L)
     v = L - u
     pw = {}
@@ -244,7 +249,7 @@ def part_B(G, target, kind, frac, R, nb):
     tot_act = dict.fromkeys(cells, 0)
     mR = m % R
     print("cube segments: [lo,hi) len  X mod m (centred)  L1 error of (7)  [noise scale sqrt(cells/len)]")
-    for (lo, hi, X, labels, wvals) in blocks[3]:
+    for (lo, hi, X, labels, wvals) in (blocks[3] if do7 else []):
         act = dict.fromkeys(cells, 0)
         for d in labels:
             act[cell(d)] += 1
@@ -275,9 +280,10 @@ def part_B(G, target, kind, frac, R, nb):
     fp = [tot_pred[k] / cell_size[k] for k in cells]
     fa = [tot_act[k] / cell_size[k] for k in cells]
     mid = sum(1 for x in fp if 0.1 < x < 0.9)
-    print("total cube density per label in a cell: predicted min %.3f max %.3f; actual min %.3f max %.3f; "
+    if do7:
+      print("total cube density per label in a cell: predicted min %.3f max %.3f; actual min %.3f max %.3f; "
           "cells with 0.1<f<0.9 (predicted): %d of %d" % (min(fp), max(fp), min(fa), max(fa), mid, len(cells)))
-    if R <= 9:
+    if R <= 9 and do7:
         for r in range(R):
             print("  r=%d  f by y-bin (actual):   " % r + " ".join("%.2f" % (tot_act[(r, j)] / cell_size[(r, j)]) for j in range(nb)))
             print("       f by y-bin (law (7)):  " + " ".join("%.2f" % (tot_pred[(r, j)] / cell_size[(r, j)]) for j in range(nb)))
@@ -286,14 +292,18 @@ def part_B(G, target, kind, frac, R, nb):
     print("product law (9): cube segment x square block: hits/len, predicted sum(rho*Q)/len, L1 gap sum|hits-rho*Q|/len")
     tot_h = tot_p = 0.0
     ncube = 0
-    for ci, (lo, hi, X, labels, wvals) in enumerate(blocks[3]):
+    lin = list(blocks[2]) + [blk for blk in blocks[3] if blk[2] % m == 0]
+    quad = [blk for blk in blocks[3] if blk[2] % m != 0]
+    print("  linear blocks: %d square blocks + %d cube segments with m | X; quadratic cube segments: %d" %
+          (len(blocks[2]), len(lin) - len(blocks[2]), len(quad)))
+    for ci, (lo, hi, X, labels, wvals) in enumerate(quad):
         n_c = len(labels)
         ncube += n_c
         Q = dict.fromkeys(cells, 0)
         for d in labels:
             Q[cell(d)] += 1
         line = []
-        for (slo, shi, sX, slabels, _) in blocks[2]:
+        for (slo, shi, sX, slabels, _) in lin:
             S = set(slabels)
             rho = dict.fromkeys(cells, 0)
             for d in S:
@@ -309,7 +319,7 @@ def part_B(G, target, kind, frac, R, nb):
             tot_p += pr * n_c
             line.append("%.3f/%.3f/%.3f" % (h, pr, gap))
         print("  cube [%d,%d): " % (lo, hi) + "  ".join(line))
-    print("all cube-vs-square collisions: actual %.4f m, product law %.4f m" % (tot_h / m, tot_p / m))
+    print("all quadratic-vs-linear collisions: actual %.4f m, product law %.4f m" % (tot_h / m, tot_p / m))
 
 # ---------------------------------------------------------------- part C
 def part_C(bases):
@@ -359,5 +369,20 @@ if __name__ == "__main__":
         part_B(8, 30000, "a+c=m", 0.6, 8, 10)
         part_B(9, 30000, "a+c=m", 0.5, 9, 10)
         part_B(3, 300000, "a+c=m", 0.6, 3, 10)
+    elif which == "B2":
+        m23 = 2 ** 12 * 3 ** 4            # 331776
+        mp = 331777
+        while not is_prime(mp):
+            mp += 1
+        part_B(0, 0, "a=5,c=7, m=2^12*3^4", 0.6, 12, 10, explicit=(m23, 5, 7))
+        part_B(0, 0, "a=2,c=3, m=2^12*3^4", 0.6, 12, 10, explicit=(m23, 2, 3))
+        part_B(0, 0, "a=2,c=3, m=2^12*3^4", 0.6, 72, 5, explicit=(m23, 2, 3), do7=False)
+        part_B(0, 0, "a=2,c=3, m prime", 0.6, 12, 10, explicit=(mp, 2, 3))
+        part_B(0, 0, "a=c=5 (repdigit), m=2^12*3^4", 0.6, 12, 10, explicit=(m23, 5, 5))
+    elif which == "B3":
+        # the two places where B2 showed a gap: cells too coarse for the block's g (9 and 54)
+        m23 = 2 ** 12 * 3 ** 4
+        part_B(0, 0, "a=5,c=7, m=2^12*3^4", 0.6, 36, 10, explicit=(m23, 5, 7), do7=False)
+        part_B(0, 0, "a=2,c=3, m=2^12*3^4", 0.6, 216, 5, explicit=(m23, 2, 3), do7=False)
     elif which == "C":
         part_C([int(x) for x in sys.argv[2:]])

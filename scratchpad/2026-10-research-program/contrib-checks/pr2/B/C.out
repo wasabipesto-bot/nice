@@ -1,0 +1,4 @@
+# part C: exhaustive minimum of b - D over all two-run words [a]^u[c]^v, L = ceil(b/5), 1<=a<b, 0<=c<b, u,v>=1
+b=120 L=24 words=328440 min deficit=28 (0.2333 b) at a=60 c=100 u=23 v=1; words with deficit<=12: [] | 13s
+b=160 L=32 words=788640 min deficit=39 (0.2437 b) at a=105 c=152 u=28 v=4; words with deficit<=12: [] | 44s
+b=200 L=40 words=1552200 min deficit=49 (0.2450 b) at a=176 c=137 u=37 v=3; words with deficit<=12: [] | 117s
