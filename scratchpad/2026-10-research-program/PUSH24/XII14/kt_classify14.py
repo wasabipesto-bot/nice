@@ -44,6 +44,7 @@ def main():
             if not w: continue
             if w[0] == 'E': ends.append((int(w[1]), int(w[2]), w[3], int(w[4])))
             elif w[0] == 'B': bases[int(w[1])] = ln.strip()
+    ends = sorted(set(ends))      # 7 bases occur in two lists (A and C): count each digit-end once
     byd = defaultdict(list)
     for (b, x, side, e) in ends: byd[meta[b][0]].append((b, x, side, e))
     nb = defaultdict(int)

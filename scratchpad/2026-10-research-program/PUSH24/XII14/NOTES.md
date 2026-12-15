@@ -2,15 +2,11 @@
 
 ## Where I am (update at every step)
 
-- 2026-12-15 03:31 UTC: **the theorem is found; proof being written.** Mechanism (from `wallprobe.py`: the
-  digit m − 2 at d = 16 dies at cube positions P + 2, P + 4): a *reflection wall* with period P. Statement to prove
-  (`PROOF.md`): Lemma W: if q·x³ ≡ τ (mod m), τ ≠ 0, m = dP, qd ≥ 4, 6|τ|qd² ≤ m, then any P + 4qd consecutive cube
-  positions contain two equal cube digits (pairs (k₁, k₁ + 2qd), (k₁ − qd, k₁ + 3qd) with P | τ(2k₁ + 2qd − 1) + 2ζ,
-  ζ = (qx³ − τ)/m). With Theorem C of XII-5 at α = 1/10 (q < 108d, |τ| < 3060·d^{3/4} when P > 6250): **Theorem U:
-  for every d ≥ 11 and prime P ≥ 2·10⁶·d^{11/4}, every digit of base dP + 1 has both ends < m/10; no nice two-run
-  number.** Open after it: d = 4, 7, 8 (P = m/d ≥ m/10: the wall is above the bar). Kill tests fixed below
-  (log 03:31) BEFORE the proof text. Next: `check.py` (Lemma W on exact digits), then `PROOF.md` section by section.
-  eventeo core-hours used: 0.40.
+- 2026-12-15 03:34 UTC: Lemma W and Theorem U are stated (log 03:31) and **tested: `check.out`, `checkD.out`, 0
+  failures** (Lemma W on 40,946 wall points with exact digits, incl. 210 constructed digits inside the range of
+  Theorem U; the 809 digit-ends of the KT-0 data: none above its wall bound, none above P + 9). `PROOF.md` is being
+  written now (if this note is the last one, the proof text is the missing piece: the complete derivation is in the
+  log entry 03:31–03:34 below and in the docstring-level comments of `check.py`). eventeo core-hours used: 0.40.
 
 ## Compute tally (eventeo, `~/research/xii14/`, limit 6 core-hours)
 
@@ -83,3 +79,23 @@
   in the KT-0 data no base with d ≥ 11 has a digit with an end ≥ m/10 (largest 0.0793·m, d = 12). **Kill:** such a
   digit at any size would not refute Theorem U below P₀ but would say the threshold is real; a digit with an end
   > P + 4qd + 5 in its class would refute Lemma W.
+
+### 03:31–03:34 UTC. Checker; derivation of Lemma W (so that the proof can be rewritten from this note alone)
+
+- D(k) := ⌊b{F(k)/m}⌋, F(k) = X·C(k,2) + Xk/m + X/m² (XII-5 Lemma 1(c): high cube digit j is D(j − 1), low cube
+  digit j is D(−j − 1)). Class: qX = mζ + τ, τ ≠ 0.
+- F(k + 2qdi) − F(k) ≡ d·i·E_i(k) + 2diτ/m (mod m), E_i(k) = τ(2k + 2qdi − 1) + 2ζ; E_i(k) = E_1(k + qd(i − 1)).
+  If P | E_1(k₁): F(k₁ + 2qd)/m ≡ F(k₁)/m + 2dτ/m², F(k₁ + 3qd)/m ≡ F(k₁ − qd)/m + 4dτ/m² (mod 1).
+- A pair fails to be a collision only if {bφ(left)} is within ε (resp. 2ε) of 1 (τ > 0) or of 0 (τ < 0),
+  ε = 2d|τ|b/m². If both fail, ‖b(φ(k₁) − φ(k₁ − qd))‖ < 2ε. But (b/m)(F(k₁) − F(k₁ − qd)) = half-integer + ρ,
+  ρ = −(dτ/m)(3qd/2 − b/m) (closed form of G: m(ζdw + t)/2 − 3τqd²/2 + dτ/m, w = 2k₁ − qd − 1, Pt = E_1(k₁)), so its
+  distance to ℤ is ≥ |ρ| when |ρ| ≤ ¼ (⟸ 6|τ|qd² ≤ m), and |ρ| ≥ 2ε ⟺ 3qd/2 ≥ 5b/m ⟸ qd ≥ 4, m ≥ 5.
+- Wall points k₁ form one residue class mod P, so P + 4qd consecutive positions contain {k₁ − qd, …, k₁ + 3qd}.
+- `check.py` (ivory, 12 s, niced): A identities (4,000 random cases, exact rationals); B digit function vs long
+  division (4,800 digits); C Lemma W: (i) every digit and q ≤ 12 of 18 small bases, 7,752 class cases, 31,010 wall
+  points, pair 1 equal 30,524, only pair 2 equal 486, neither 0; (ii) 210 constructed class digits with d ∈ [11, 7000]
+  and P ∈ [P₀(d), 2P₀(d)], 840 wall points, neither 0; (iii) 1,516 digits at the edge 6|τ|qd² ≈ m, 9,096 wall
+  points, neither 0; (iv) negative control with the hypothesis violated: neither 371 of 9,196 (the test has teeth);
+  E constants (H(1/10) = 56.6571 < 56.66; inequalities for d = 11 … 2·10⁶); F Proposition V on bases ≤ 21.
+  `check.py data …` → `checkD.out`: 809 digit-ends, 798 with a class satisfying the hypotheses, 0 violations,
+  largest end/bound 0.9999 (x = m − 2, d = 8, end P + 7, bound P + 37); no listed digit-end exceeds P + 9.

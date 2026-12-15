@@ -2,6 +2,10 @@
 
 ## WHERE I AM (update at every step; newest line first)
 
+- 2026-12-15 03:40 UTC: **FINISHED.** Blueprint `BLUEPRINT-F12C.md` complete (§0–§10, Appendices A–C); skeleton
+  compiles in full (logs b01–b03; `Check` exit 0); interface probes `Probe3` compile; script rerun with the
+  sensitivity group (15 groups, 244,353 checks, 0 failures); snapshot synced; PLAN line written. Nothing of mine
+  is running on eventeo or ivory. If this session is resumed: nothing is pending.
 - 2026-12-15 03:21 UTC: **kill test 2 PASSED**: `ledger_check.py` (run on eventeo, 12 s; output `ledger_check.out`):
   14 groups, 244,352 checks, 0 failures. Route A closes with Λ^440,287 ≤ m against a capacity Λ^670,000 ≤ m that
   holds from b ≥ 10^5,592,406 + 1 (Λ ≥ 2²⁴). Design fixed: `Large b := 2^24 ≤ LL (b-1) ∧ LL (b-1)^670000 ≤ b-1`;
@@ -55,3 +59,44 @@ Why the assessment's model said 10⁷ without the uniform norm: it kept one H fo
 relation height (K = H⁷ or H⁵) and the cut-off exponent 24. With separate parameters the cut-off is
 Θ ≈ c·K·G²·W¹⁰ (short case: K ≈ 10⁶⁰, G = 242, W ≈ 10^17.4; long case K = G ≈ W/39000), and the size condition
 is G⁴·(2·n_Q·Θ)⁹ ≲ m.
+
+### Kill test 2: the ledger (`ledger_check.py`, eventeo, 12 s per run; three runs)
+
+- Run 1 crashed in the optional group Y (underflow of x^202 for small random x; my test, not the mathematics);
+  fixed by drawing from [0.8, 1]. Run 2: 14 groups, 0 failures. Run 3 (sensitivity group added): 15 groups,
+  244,353 checks, 0 failures.
+- Route A as designed: largest exponent of Λ = 440,287 (`hadd` of the long case); capacity 670,000 from Λ ≥ 2²⁴.
+  Tightest row: the short-case cut-off Θ_s = Λ³⁶ (lhs/rhs 0.714 at Λ = 2²⁴). Each unit of that exponent costs
+  11,616 in `hadd` (Λ³⁷ → 451,903).
+- The director's message (03:14 UTC) about referee C's finding on the contributed ledger: verified in group R
+  (declared 7,692,000; used A¹² = H^290.4 = 7,445,856; additivity 5,769,000.6; direct discards 6,204,880). It does
+  not bear on route A, which has neither H nor the inequality A ≤ m^(1/12).
+
+### Kill test 3: the uniform linear lemma
+
+Not used by the design. Tested anyway (group Y) and Mathlib searched (blueprint Appendix B.3): Hölder/Minkowski
+with real exponents exist, discrete Young does not.
+
+### The skeleton (eventeo `scratch-12c`, one build at a time, foreground, each call under ten minutes)
+
+- b01: `Defs`, `Scale` exit 0 (Scale fully proved at the first attempt). b02: `Freq` (force_lf proved), `Binary`
+  (scalar_obstruction proved), `Decomp` exit 0. b03: `Short`, `Long`, `Main`, `F12C`, `Check` exit 0; axioms:
+  `large_of_pow`, `large_of_numeral`, `scalar_obstruction` on the three standard axioms; `conj12_large'`,
+  `conj12_ge`, `core_c`, `force_lf` with `sorryAx` (through `freq_lf` and the case theorems).
+- p04: `Probe3` (fq_align at (32GA³, 1); bin_weyl at 4A from minimality) exit 0, first attempt.
+- No build failed except the two probe experiments recorded above (p01: recursion depth on the literal; p03 first
+  try: `ulimit -v` aborts lake; and "unknown target" before the lakefile entry was added).
+- Each module took 50–75 s (eventeo load ≈ 6 from the long runs of others; not touched).
+
+### What I did not do
+
+- No Lean proof of `lift_fine_p`/`lift_coarse_p` from `freq_lf`, and no `BinP` record: their arithmetic is checked
+  by the script only.
+- I did not read the proofs inside `F12B/Binary.lean`, `Decomp.lean`, `Short.lean`, `Long.lean` (statements only),
+  nor `F12B/REFEREE.md`, `conj12b/NOTES.md`, `AUDIT.md`, `CHECK-A.md`, `CHECK-B.md` of pr12 (only the director's
+  summary and the first 60 lines of `CHECK-C.md`). The line ranges given to the legs in §9 are from the statement
+  positions.
+- `LEAN610/IDEAS.md` was not touched (not among the outputs of this brief); the by-products are in blueprint §0.3.
+
+Harness note: no tool call was declined; no build was moved to the background; nothing was written under `/tmp`
+or `/dev/shm` by any command of mine.

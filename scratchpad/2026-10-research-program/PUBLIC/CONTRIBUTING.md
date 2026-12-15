@@ -53,7 +53,7 @@ progress are being worked on here: ask in an issue before duplicating them. Issu
 
 ## Building the Lean packages
 
-Requirements, the same for all fifteen packages:
+Requirements, the same for all sixteen packages:
 - Toolchain `leanprover/lean4:v4.36.0` (each package's `lean-toolchain`).
 - Mathlib tag `v4.36.0`; the manifests pin commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 - The conjectures repository `danstoyell/nice_numbers_research`, commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`,
@@ -99,12 +99,19 @@ ln -s ../../LEAN610/conj10 PUSH24/V/conj10
 ln -s ../L/ladder PUSH24/V/ladder
 ln -s ../LEANC/weyl-top F12B/weyl-top
 ln -s ../F12/conj12p F12B/conj12p
+ln -s ../LEANC/weyl-top F5B/weyl-top
+ln -s ../LEANC/digitsum-crude F5B/digitsum-crude
+ln -s ../LEAN610/conj10 F5B/conj10
+ln -s ../PUSH24/L/ladder F5B/ladder
+ln -s ../PUSH24/V/knice F5B/knice
+ln -s ../F5/conj5 F5B/conj5f
 ```
 
 What each package needs (package: its `../` paths):
 - `F12/conj12p`: `weyl-top`.
 - `F12B/conj12b`: `weyl-top`, `conj12p` (the latter's own `../weyl-top` resolves through `F12/weyl-top`).
 - `F5/conj5`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`, `knice`.
+- `F5B/conj5b`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`, `knice` and `conj5f` (the package `F5/conj5`).
 - `LEAN610/conj10`, `LEAN610/conj6`: `weyl-top`, `digitsum-crude`.
 - `PUSH24/E/edge`: `weyl-top`, `digitsum-crude`, `conj6`.
 - `PUSH24/L/ladder`: `weyl-top`, `digitsum-crude`, `conj10`.
@@ -113,6 +120,6 @@ What each package needs (package: its `../` paths):
 
 Dependencies reached through a link (for example `F5/conj10` needs `../weyl-top`) resolve through the same links.
 
-**Unfinished (statements with `sorry`; not among the fifteen above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
+**Unfinished (statements with `sorry`; not among the sixteen above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
 None of this has been built in the published layout. Each package's `AUDIT.md`, where present, records the build
 that was audited.

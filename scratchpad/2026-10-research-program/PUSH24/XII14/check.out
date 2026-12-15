@@ -4,21 +4,33 @@ B. the digit function D(k) against long division (KT-W3)
    4800 digits compared (60 random bases and digits, 40 positions at each end); failures so far 0
 C. Lemma W on exact digits (KT-W1)
    (i) 18 bases, every digit, q <= 12: 7752 (x, q, tau) with the hypotheses; 31010 wall points: pair 1 equal 30524, only pair 2 equal 486, NEITHER 0
-   (ii) constructed digits, d in 11..7000, P in [P0(d), 2 P0(d)], q < 108 min(d, 6249), |tau| < 3060 min(d, 6249)^(3/4): 210 digits; 840 wall points: pair 1 equal 840, only pair 2 equal 0, NEITHER 0
-   (iii) edge of the hypothesis (P the first prime = 2 mod 3 above 6|tau|qd): 1516 digits; 9096 wall points: pair 1 equal 9060, only pair 2 equal 36, NEITHER 0
-   (iv) negative control (hypothesis violated): 1532 digits; 9196 wall points: pair 1 equal 8402, only pair 2 equal 423, NEITHER 371 (not failures: this shows the test can fail)
+   (ii) constructed digits, d in 11..200000, P in [P0(d), 1.25 P0(d)] (+ rounding), q <= 4r - 2, |tau| < 259 r^(3/4), r = min(d, 168723): 349 digits; 1396 wall points: pair 1 equal 1396, only pair 2 equal 0, NEITHER 0
+   (iii) edge of the hypothesis (P the first prime = 2 mod 3 above 6|tau|qd): 1500 digits; 9000 wall points: pair 1 equal 8965, only pair 2 equal 35, NEITHER 0
+   (iv) negative control (hypothesis violated): 1548 digits; 9292 wall points: pair 1 equal 8508, only pair 2 equal 414, NEITHER 370 (not failures: this shows the test can fail)
 E. constants and inequalities of Theorem U
    H(1/10) recomputed from the definition of XII-5 (at m = B1 = 2,496,644, R = 6250): 56.65707335948
-   (b) P(d - 10) > 10(432 r d + 5), (c) dP >= 2,496,644, P >= 6250 at P = 1,982,880 d r <= P0(d): d = 11 .. 2,000,000 checked, 0 failures
-   P0(11) = 1,982,880 * d * r^(7/4) = 1.449e+09   (m0 = d P0 = 1.594e+10, log(P0)/log(m0) = 0.8979)
-   P0(12) = 1,982,880 * d * r^(7/4) = 1.841e+09   (m0 = d P0 = 2.209e+10, log(P0)/log(m0) = 0.8957)
-   P0(13) = 1,982,880 * d * r^(7/4) = 2.294e+09   (m0 = d P0 = 2.983e+10, log(P0)/log(m0) = 0.8937)
-   P0(16) = 1,982,880 * d * r^(7/4) = 4.061e+09   (m0 = d P0 = 6.498e+10, log(P0)/log(m0) = 0.8886)
-   P0(24) = 1,982,880 * d * r^(7/4) = 1.238e+10   (m0 = d P0 = 2.972e+11, log(P0)/log(m0) = 0.8797)
-   P0(100) = 1,982,880 * d * r^(7/4) = 6.27e+11   (m0 = d P0 = 6.27e+13, log(P0)/log(m0) = 0.8550)
-   P0(1000) = 1,982,880 * d * r^(7/4) = 3.526e+14   (m0 = d P0 = 3.526e+17, log(P0)/log(m0) = 0.8290)
-   P0(6249) = 1,982,880 * d * r^(7/4) = 5.442e+16   (m0 = d P0 = 3.401e+20, log(P0)/log(m0) = 0.8151)
-   P0(100000) = 1,982,880 * d * r^(7/4) = 8.709e+17   (m0 = d P0 = 8.709e+22, log(P0)/log(m0) = 0.7820)
+   d = 11 .. 2,000,000, at P = 6216 d r <= P0(d), r = min(d, 168723): P >= 6250, dP >= 2,496,644, P(d - 10) > 10(16 r d + 5): 0 failures
+   d = 4: P0(d) >= 281286 >= 6250; d*P0(d) >= 1125145, which is BELOW B1(1/10) = 2,496,644
+   d = 5: P0(d) >= 519595 >= 6250; d*P0(d) >= 2597977, which is >= B1(1/10) = 2,496,644
+   d = 6: P0(d) >= 857845 >= 6250; d*P0(d) >= 5147071, which is >= B1(1/10) = 2,496,644
+   d = 7: P0(d) >= 1310755 >= 6250; d*P0(d) >= 9175288, which is >= B1(1/10) = 2,496,644
+   d = 8: P0(d) >= 1892349 >= 6250; d*P0(d) >= 15138794, which is >= B1(1/10) = 2,496,644
+   d = 9: P0(d) >= 2616221 >= 6250; d*P0(d) >= 23545990, which is >= B1(1/10) = 2,496,644
+   d = 10: P0(d) >= 3495505 >= 6250; d*P0(d) >= 34955054, which is >= B1(1/10) = 2,496,644
+   P0(4) = 6216 * d * r^(7/4) = 2.813e+05   (m0 = d P0 = 1.125e+06, log(P0)/log(m0) = 0.9005)
+   P0(7) = 6216 * d * r^(7/4) = 1.311e+06   (m0 = d P0 = 9.175e+06, log(P0)/log(m0) = 0.8786)
+   P0(8) = 6216 * d * r^(7/4) = 1.892e+06   (m0 = d P0 = 1.514e+07, log(P0)/log(m0) = 0.8742)
+   P0(11) = 6216 * d * r^(7/4) = 4.543e+06   (m0 = d P0 = 4.997e+07, log(P0)/log(m0) = 0.8647)
+   P0(12) = 6216 * d * r^(7/4) = 5.771e+06   (m0 = d P0 = 6.925e+07, log(P0)/log(m0) = 0.8624)
+   P0(13) = 6216 * d * r^(7/4) = 7.192e+06   (m0 = d P0 = 9.35e+07, log(P0)/log(m0) = 0.8602)
+   P0(16) = 6216 * d * r^(7/4) = 1.273e+07   (m0 = d P0 = 2.037e+08, log(P0)/log(m0) = 0.8551)
+   P0(24) = 6216 * d * r^(7/4) = 3.882e+07   (m0 = d P0 = 9.318e+08, log(P0)/log(m0) = 0.8461)
+   P0(100) = 6216 * d * r^(7/4) = 1.966e+09   (m0 = d P0 = 1.966e+11, log(P0)/log(m0) = 0.8229)
+   P0(1000) = 6216 * d * r^(7/4) = 1.105e+12   (m0 = d P0 = 1.105e+15, log(P0)/log(m0) = 0.8006)
+   P0(168723) = 6216 * d * r^(7/4) = 1.473e+18   (m0 = d P0 = 2.486e+23, log(P0)/log(m0) = 0.7766)
+   P0(1000000) = 6216 * d * r^(7/4) = 8.731e+18   (m0 = d P0 = 8.731e+24, log(P0)/log(m0) = 0.7594)
+   E6: 10.3^(15/4) >= 6216; 6216 * 168723^(7/4) < 8.74e12; (2.96e6)^2 >= 8.74e12; 27*6249 = 168,723: exact integer comparisons
+   E7: constants of Corollaries 4, 7, 8 (261; 789, 341, 396, 3,603,600; 1,029); P/5 - 553 > sqrt(182 P) at P >= 3,603,600
    5b/m <= 3qd/2 for qd >= 4 and m >= 5: checked m = 5 .. 1999 (and 5(1 + 1/m) decreases)
 F. Proposition V: no nice number at all when 5 | m or m = 2 (mod 4) (brute force over all n)
    bases 4..40 searched completely: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]

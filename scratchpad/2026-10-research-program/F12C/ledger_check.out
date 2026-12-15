@@ -11,7 +11,15 @@
       heights: Q2 = L^189, q,U,V <= L^378, G3 <= 35 L^1134, Q3 = L^1251, B,C <= 3 L^1629, D <= 9 L^3636
       W <= L^3639, G = K = L^3637, Theta = L^47304
       exponents: ends size 425, middle size 2548, hfine 338413, **hadd 440287**
-      largest exponent of L used anywhere: 440287  (capacity 670000; ratio 1.522)
+      other sizes: end blocks in QS 3709, hRc 47305, b >= 192 L^36: 37
+      largest exponent of L used anywhere: 440287  (capacity 670000; ratio 1.522; at e = 8000000 capacity 950000, ratio 2.158)
+[L sensitivity: the short-case cut-off exponent] 1 checks, 0 failures
+      Theta_s = L^34: D <= 9 L^3444, Theta = L^44808, hadd L^417055  (within capacity 670000)
+      Theta_s = L^35: D <= 9 L^3540, Theta = L^46056, hadd L^428671  (within capacity 670000)
+      Theta_s = L^36: D <= 9 L^3636, Theta = L^47304, hadd L^440287  (within capacity 670000)
+      Theta_s = L^37: D <= 9 L^3732, Theta = L^48552, hadd L^451903  (within capacity 670000)
+      Theta_s = L^38: D <= 9 L^3828, Theta = L^49800, hadd L^463519  (within capacity 670000)
+      Theta_s = L^40: D <= 9 L^4020, Theta = L^52296, hadd L^486751  (within capacity 670000)
 [L cubic algebra of the long case (exact integers)] 4000 checks, 0 failures
 [B size identities and the two final inequalities] 28000 checks, 0 failures
 [B scalar_obstruction] 20000 checks, 0 failures
@@ -35,4 +43,4 @@
       domination |E(h)| <= sum_j env(j)|G_(h+j)|: largest difference -2.103; sum env^r* <= 20.7 (bound 1222); sum (|G_l|/m)^r* <= 4.06 (bound 205)
       sum_{j<200000} j^(-202/201) = 12.420 <= 202
 
-TOTAL: 14 groups, 244352 checks, 0 failures
+TOTAL: 15 groups, 244353 checks, 0 failures

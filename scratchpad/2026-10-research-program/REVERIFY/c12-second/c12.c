@@ -58,6 +58,15 @@ static int *Z2, *Z3;
 
 static int cpu_cap;             /* pigeonhole cap on expansion depth */
 
+/* (x*y) / d and (x*y) % d for x < d, y <= 2^32: quotient < y fits 64 bits,
+ * so the hardware 128/64 divide applies. */
+static inline void divstep(u64 x, u64 y, u64 d, u64 *q, u64 *r) {
+    u128 t = (u128)x * y;
+    u64 hi = (u64)(t >> 64), lo = (u64)t, qq, rr;
+    __asm__("divq %4" : "=a"(qq), "=d"(rr) : "a"(lo), "d"(hi), "r"(d));
+    *q = qq; *r = rr;
+}
+
 static void newgen(void) {
     if (++gen == 0x7fffffff) { memset(seen, 0, sizeof(int) * B); gen = 1; }
 }
@@ -66,15 +75,28 @@ static void newgen(void) {
  * If dd2/dd3 are NULL nothing stored. */
 static int lowK(i64 c, int *dd2, int *dd3) {
     i64 m2 = M * M;                     /* <= 1e12 for b <= 1e6 */
-    i128 m3 = (i128)m2 * M;
+    i64 m3 = m2 * M;                    /* < 2^63 for b <= 2e6 (checked in main) */
+    i64 Q3 = m3 / B, R3 = m3 % B;       /* m3 = Q3 B + R3, R3 = b - 1 */
     i64 p2 = c * c;                     /* |p2| <= m2 always */
-    i128 p3 = -((i128)c * c * c);       /* |p3| <= m3 always */
+    i64 p3 = -(c * c * c);              /* |p3| <= m3 always */
+    i64 Q2 = m2 / B;                    /* m2 = Q2 B + 1 */
+    (void)R3;
+    double invB = 1.0 / (double)B;
     newgen();
     for (int k = 0; k < cpu_cap; k++) {
-        i64 d = p2 % B; if (d < 0) d += B;         /* m^2 = 1 mod b */
-        p2 = (p2 - d * m2) / B;
-        i64 e = (i64)((-p3) % B); if (e < 0) e += B; /* m^3 = -1 mod b */
-        p3 = (p3 - (i128)e * m3) / B;
+        /* floor division x = q B + r, 0 <= r < B: double estimate, then an
+         * exact integer correction (|x| < 2^63, estimate off by <= 1). */
+        i64 q = (i64)((double)p2 * invB), d = p2 - q * B;
+        while (d < 0) { d += B; q--; }
+        while (d >= B) { d -= B; q++; }
+        p2 = q - d * Q2;                /* = (p2 - d m2)/B since m2 = Q2 B + 1 */
+        i64 x = -p3;
+        i64 q3 = (i64)((double)x * invB), e = x - q3 * B;
+        while (e < 0) { e += B; q3--; }
+        while (e >= B) { e -= B; q3++; }
+        /* (p3 - e m3)/B with m3 = Q3 B + (B - 1):
+         * p3 - e m3 = -(q3 B + e) - e Q3 B - e B + e = B(-q3 - e Q3 - e) */
+        p3 = -q3 - e * Q3 - e;
         if (dd2) { dd2[k] = (int)d; dd3[k] = (int)e; }
         int hit = 0;
         if (seen[d] == gen) hit = 1;
@@ -92,15 +114,16 @@ static int lowK(i64 c, int *dd2, int *dd3) {
  * f2[f-1], f3[f-1] for f = 1..P. */
 static int highP(i64 a, char *reason, int *z2o, int *z3o, int *f2, int *f3) {
     u64 M2 = (u64)M * M;
-    u128 M3 = (u128)M2 * M;
+    u64 M3 = M2 * (u64)M;               /* < 2^63 */
     u64 r2 = (u64)a * a;                /* < M2 */
-    u128 r3 = (u128)r2 * a;             /* < M3 */
+    u64 r3 = r2 * (u64)a;               /* < M3 */
     int z2 = -1, z3 = -1;
     int need = (int)(5 * Lr - B);       /* required z2 + z3 */
     newgen();
     for (int f = 1; f <= cpu_cap + 3; f++) {
-        u128 t2 = (u128)r2 * B; u64 d2 = (u64)(t2 / M2); r2 = (u64)(t2 % M2);
-        u128 t3 = r3 * B;      u64 d3 = (u64)(t3 / M3); r3 = t3 % M3;
+        u64 d2, d3;
+        divstep(r2, (u64)B, M2, &d2, &r2);
+        divstep(r3, (u64)B, M3, &d3, &r3);
         if (f2) { f2[f - 1] = (int)d2; f3[f - 1] = (int)d3; }
         int hit = 0;
         if (z2 < 0 && d2) z2 = f - 1;
@@ -192,6 +215,7 @@ static int compute_tables(Res *r) {
 }
 
 static void search_base(i64 b) {
+    if (b > 2000000) { fprintf(stderr, "b > 2e6 unsupported\n"); exit(1); }
     Res r; memset(&r, 0, sizeof r);
     clock_t t0 = clock();
     if (b < 3 || b % 5 == 1) {
@@ -316,6 +340,7 @@ static void verify_base(i64 b, long S, long X) {
 
 int main(int argc, char **argv) {
     if (argc < 2) { fprintf(stderr, "see header\n"); return 1; }
+    if (argc >= 4 && atol(argv[3]) > 2000000) { fprintf(stderr, "b > 2e6 unsupported (64-bit bounds)\n"); return 1; }
     if (!strcmp(argv[1], "search") && argc >= 4) {
         long lo = atol(argv[2]), hi = atol(argv[3]);
         for (long b = lo; b <= hi; b++) search_base(b);

@@ -6,14 +6,14 @@
    class (3, 1, 9)              digit-ends    2 in   1 bases  largest end/m 0.05972 (m>=1e6: 0.00000) at (600010, 1647, 'J', 35834)
    class (3, 1, 18)             digit-ends    2 in   2 bases  largest end/m 0.05782 (m>=1e6: 0.05236) at (300010, 41076, 'J', 17347)
    end-passing pairs (both ends >= m/25): 0
-== d = 4: 29 bases, 183 digit-ends >= m/25
-   class (4, 1, 8)              digit-ends   83 in  29 bases  largest end/m 0.12505 (m>=1e6: 0.12501) at (120045, 120042, 'K', 15012)
+== d = 4: 29 bases, 178 digit-ends >= m/25
+   class (4, 1, 8)              digit-ends   81 in  29 bases  largest end/m 0.12505 (m>=1e6: 0.12501) at (120045, 120042, 'K', 15012)
    class (4, 1, 16)             digit-ends   22 in  14 bases  largest end/m 0.09711 (m>=1e6: 0.05514) at (480045, 145172, 'K', 46619)
-   class (4, 1, 24)             digit-ends   24 in  17 bases  largest end/m 0.08151 (m>=1e6: 0.08151) at (2400045, 1120422, 'K', 195634)
+   class (4, 1, 24)             digit-ends   23 in  17 bases  largest end/m 0.08151 (m>=1e6: 0.08151) at (2400045, 1120422, 'K', 195634)
    class (4, 2, 16)             digit-ends   29 in  16 bases  largest end/m 0.06276 (m>=1e6: 0.06250) at (170037, 85020, 'J', 10671)
-   class (4, 1, 32)             digit-ends   18 in  14 bases  largest end/m 0.06250 (m>=1e6: 0.00000) at (590013, 514184, 'J', 36876)
+   class (4, 1, 32)             digit-ends   17 in  14 bases  largest end/m 0.06250 (m>=1e6: 0.00000) at (590013, 514184, 'J', 36876)
    class (4, 1, 40)             digit-ends    3 in   3 bases  largest end/m 0.04925 (m>=1e6: 0.00000) at (200085, 128490, 'K', 9855)
-   class (4, 1, 48)             digit-ends    4 in   3 bases  largest end/m 0.04302 (m>=1e6: 0.00000) at (900093, 506868, 'K', 38724)
+   class (4, 1, 48)             digit-ends    3 in   3 bases  largest end/m 0.04302 (m>=1e6: 0.00000) at (900093, 506868, 'K', 38724)
    end-passing pairs (both ends >= m/25): 20
       (4, 1, 8) x (4, 1, 8) : 10
       (4, 1, 16) x (4, 1, 8) : 5
@@ -29,21 +29,21 @@
    class (6, 2, 36)             digit-ends    3 in   3 bases  largest end/m 0.05261 (m>=1e6: 0.05261) at (1249999, 600480, 'J', 65763)
    class (6, 1, 72)             digit-ends    7 in   3 bases  largest end/m 0.05046 (m>=1e6: 0.00000) at (640015, 14184, 'K', 32296)
    end-passing pairs (both ends >= m/25): 0
-== d = 7: 29 bases, 38 digit-ends >= m/25
-   class (7, 1, 49)             digit-ends   18 in  10 bases  largest end/m 0.06246 (m>=1e6: 0.04423) at (330002, 181391, 'K', 20612)
-   class (7, 2, 49)             digit-ends   15 in  12 bases  largest end/m 0.05849 (m>=1e6: 0.04879) at (150032, 74571, 'K', 8775)
+== d = 7: 29 bases, 35 digit-ends >= m/25
+   class (7, 1, 49)             digit-ends   16 in  10 bases  largest end/m 0.06246 (m>=1e6: 0.04423) at (330002, 181391, 'K', 20612)
+   class (7, 2, 49)             digit-ends   14 in  12 bases  largest end/m 0.05849 (m>=1e6: 0.04879) at (150032, 74571, 'K', 8775)
    class (7, 1, 98)             digit-ends    5 in   4 bases  largest end/m 0.04918 (m>=1e6: 0.04918) at (1000070, 900746, 'J', 49183)
    end-passing pairs (both ends >= m/25): 0
-== d = 8: 29 bases, 230 digit-ends >= m/25
-   class (4, 1, 8)              digit-ends   91 in  29 bases  largest end/m 0.12506 (m>=1e6: 0.12501) at (120105, 120102, 'K', 15020)
+== d = 8: 29 bases, 221 digit-ends >= m/25
+   class (4, 1, 8)              digit-ends   87 in  29 bases  largest end/m 0.12506 (m>=1e6: 0.12501) at (120105, 120102, 'K', 15020)
    class (4, 1, 24)             digit-ends   16 in   8 bases  largest end/m 0.08095 (m>=1e6: 0.05628) at (310137, 84478, 'J', 25106)
-   class (4, 2, 16)             digit-ends   16 in  15 bases  largest end/m 0.06761 (m>=1e6: 0.06380) at (120105, 60050, 'K', 8120)
-   class (8, 2, 64)             digit-ends   33 in  18 bases  largest end/m 0.06247 (m>=1e6: 0.06247) at (1750089, 1643032, 'K', 109335)
-   class (8, 1, 64)             digit-ends   64 in  29 bases  largest end/m 0.06156 (m>=1e6: 0.05748) at (900009, 314420, 'J', 55406)
+   class (4, 2, 16)             digit-ends   15 in  15 bases  largest end/m 0.06761 (m>=1e6: 0.06380) at (120105, 60050, 'K', 8120)
+   class (8, 2, 64)             digit-ends   31 in  18 bases  largest end/m 0.06247 (m>=1e6: 0.06247) at (1750089, 1643032, 'K', 109335)
+   class (8, 1, 64)             digit-ends   62 in  29 bases  largest end/m 0.06156 (m>=1e6: 0.05748) at (900009, 314420, 'J', 55406)
    class (4, 1, 40)             digit-ends    3 in   3 bases  largest end/m 0.04872 (m>=1e6: 0.00000) at (250025, 154846, 'J', 12182)
    class (8, 1, 128)            digit-ends    7 in   7 bases  largest end/m 0.04693 (m>=1e6: 0.00000) at (730025, 273804, 'K', 34262)
-   end-passing pairs (both ends >= m/25): 13
-      (4, 1, 8) x (4, 1, 8) : 12
+   end-passing pairs (both ends >= m/25): 10
+      (4, 1, 8) x (4, 1, 8) : 9
       (4, 1, 8) x (4, 1, 24) : 1
 == d = 9: 4 bases, 25 digit-ends >= m/25
    class (9, 2, 27)             digit-ends   10 in   3 bases  largest end/m 0.10025 (m>=1e6: 0.07045) at (300088, 184746, 'J', 30084)
@@ -62,11 +62,11 @@
    class (11, 2, 121)           digit-ends   10 in   7 bases  largest end/m 0.05623 (m>=1e6: 0.05623) at (1100034, 429649, 'J', 61850)
    class (11, 1, 121)           digit-ends    7 in   6 bases  largest end/m 0.04429 (m>=1e6: 0.04429) at (1250118, 83732, 'K', 55371)
    end-passing pairs (both ends >= m/25): 0
-== d = 12: 29 bases, 107 digit-ends >= m/25
-   class (3, 1, 9)              digit-ends   15 in  11 bases  largest end/m 0.07926 (m>=1e6: 0.07543) at (900133, 315945, 'K', 71345)
-   class (4, 2, 16)             digit-ends   12 in  11 bases  largest end/m 0.06254 (m>=1e6: 0.06250) at (120085, 60044, 'K', 7510)
-   class (12, 2, 144)           digit-ends   11 in   8 bases  largest end/m 0.05552 (m>=1e6: 0.04551) at (900133, 181824, 'K', 49978)
-   class (4, 1, 8)              digit-ends   62 in  29 bases  largest end/m 0.04173 (m>=1e6: 0.04167) at (120085, 120082, 'K', 5011)
+== d = 12: 29 bases, 102 digit-ends >= m/25
+   class (3, 1, 9)              digit-ends   14 in  11 bases  largest end/m 0.07926 (m>=1e6: 0.07543) at (900133, 315945, 'K', 71345)
+   class (4, 2, 16)             digit-ends   11 in  11 bases  largest end/m 0.06254 (m>=1e6: 0.06250) at (120085, 60044, 'K', 7510)
+   class (12, 2, 144)           digit-ends   10 in   8 bases  largest end/m 0.05552 (m>=1e6: 0.04551) at (900133, 181824, 'K', 49978)
+   class (4, 1, 8)              digit-ends   60 in  29 bases  largest end/m 0.04173 (m>=1e6: 0.04167) at (120085, 120082, 'K', 5011)
    class (12, 3, 72)            digit-ends    2 in   2 bases  largest end/m 0.04167 (m>=1e6: 0.04053) at (220093, 32982, 'K', 9171)
    class (4, 1, 32)             digit-ends    1 in   1 bases  largest end/m 0.04143 (m>=1e6: 0.00000) at (459997, 380644, 'J', 19059)
    class (12, 1, 72)            digit-ends    3 in   3 bases  largest end/m 0.04086 (m>=1e6: 0.04034) at (330109, 238134, 'J', 13487)
@@ -77,13 +77,13 @@
    end-passing pairs (both ends >= m/25): 0
 == d = 15: 4 bases, 0 digit-ends >= m/25
    end-passing pairs (both ends >= m/25): 0
-== d = 16: 29 bases, 123 digit-ends >= m/25
-   class (4, 1, 8)              digit-ends   73 in  29 bases  largest end/m 0.06256 (m>=1e6: 0.06251) at (120113, 120110, 'K', 7514)
-   class (16, 2, 128)           digit-ends   20 in  10 bases  largest end/m 0.06119 (m>=1e6: 0.00000) at (240209, 220356, 'K', 14699)
+== d = 16: 29 bases, 117 digit-ends >= m/25
+   class (4, 1, 8)              digit-ends   70 in  29 bases  largest end/m 0.06256 (m>=1e6: 0.06251) at (120113, 120110, 'K', 7514)
+   class (16, 2, 128)           digit-ends   18 in  10 bases  largest end/m 0.06119 (m>=1e6: 0.00000) at (240209, 220356, 'K', 14699)
    class (4, 1, 24)             digit-ends    4 in   4 bases  largest end/m 0.05620 (m>=1e6: 0.00000) at (350097, 234150, 'J', 19676)
    class (4, 1, 40)             digit-ends    2 in   2 bases  largest end/m 0.04919 (m>=1e6: 0.00000) at (150033, 84950, 'K', 7380)
    class (16, 2, 256)           digit-ends    6 in   6 bases  largest end/m 0.04705 (m>=1e6: 0.04580) at (350097, 140824, 'J', 16471)
-   class (4, 2, 16)             digit-ends   18 in  17 bases  largest end/m 0.04689 (m>=1e6: 0.04688) at (120113, 60054, 'J', 5632)
+   class (4, 2, 16)             digit-ends   17 in  17 bases  largest end/m 0.04689 (m>=1e6: 0.04688) at (120113, 60054, 'J', 5632)
    end-passing pairs (both ends >= m/25): 0
 == d = 17: 10 bases, 1 digit-ends >= m/25
    class (17, 2, 289)           digit-ends    1 in   1 bases  largest end/m 0.04057 (m>=1e6: 0.00000) at (120174, 2193, 'J', 4875)

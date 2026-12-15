@@ -5,6 +5,25 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C5.6 Conjecture 5 in Lean with the explicit threshold 216 (was 4096): `F5B.conj5_holds : Niceness.conj5`, audited (2026-12-15, audit passed 03:37 UTC; ivory and eventeo; `F5B/conj5b/`)
+
+- **Statements** (`F5B/conj5b/NOTES.md`): `F5B.theoremA : ∀ b, 216 ≤ b → ∃ K, ∀ k, K ≤ k → KFeasible b k → ∃ n, KNice b k n`;
+  `F5B.theoremC` (the explicit K: `216 ≤ b → Conj5.KK b ≤ k → KFeasible b k → ∃ n, KNice b k n`);
+  `F5B.conj5_holds : Niceness.conj5` (with b₀ = 216). Axioms `propext`, `Classical.choice`, `Quot.sound` only.
+- **The package:** `F5B/conj5b/`, about 590 lines, beside the audited `F5/conj5/`, which is untouched (a path
+  dependency, byte-identical to the audited mirror). Two lemmas sharpened (`ic_of_216`, `class_big216`); helper
+  lemmas restated with ratio 2 instead of 3; `theoremC` is the audited proof with three tokens changed.
+- **Audit** (`F5B/conj5b/AUDIT.md`, passed): rebuilt on a separate checkout; the pinned statement files and the path
+  dependencies hash-identical to the references and the audited mirrors; the statements token-identical to the
+  audited ones except the constant (and the new statement implies the old, compiled); not vacuous (`KFeasible 216 k`
+  for every k ≢ 1 mod 5); the margins recomputed exactly (tightest 0.50266 ≥ 0.5). 216 is the limit of this proof as
+  written (two steps are equalities at 216). **Observation only, not claimed:** the auditor notes that the chain would
+  close from about 206 with constants chosen per base. **Not checked by the auditor:** `KK 216` not computed; `conj5f`
+  and `knice` not re-audited (their sources are byte-identical to the audited mirrors).
+- **State of conjecture 5:** Lean, audited, for every b ≥ 216 (C5.6; C5.4 had 4096); in writing for every b ≥ 20 (C5.5,
+  contributed, checked twice); open below 20 (claimed, issue 19). No explicit k-nice number.
+- **Trust:** Lean, audited once.
+
 ## C5.5 Conjecture 5 for every base b ≥ 20 in writing: a contributed change of the target state marginals of `PUSH24/V2` removes the interior condition; checked twice here (2026-12-15, checks 03:10–03:29 UTC; `contrib/lumen/c5-interior/`, `contrib-checks/pr18/`)
 
 - **Theorem** (the referees' recordable statement): for every integer b ≥ 20 there is K(b) such that every k ≥ K(b)
@@ -108,6 +127,10 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
   `Chain.lean` not recompiled here. Not formalised as a whole.
 - **Trust:** a written proof by an outside contributor, read twice independently here; the contributed scripts were not
   run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+- **Third reading** (2026-12-15, `contrib-checks/pr16/CHECK-C.md`): proved, with the gaps filled (one new one-line gap:
+  c ≥ Â(0) needs A and B disjoint); its own count of entries is about K³/2 against 5K³ + 1 scale intervals; the constant
+  could fall to about 11K³ at k = 1 (K = k + 1) and tends to 2K³. Label: checked three times.
+
 
 ## C12.20 Bounded runs: roots of length ⌈b/5⌉ mostly covered by k runs have a positive deficit; a nice number has more than k runs in every large base: a contributed written proof (Lumen, pull request 14), qualitative, checked twice here (2026-12-14, checks 23:20–23:28 UTC; `contrib/lumen/bounded-runs/`, `contrib-checks/pr14/`)
 
@@ -128,6 +151,9 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
   C12.18, already accepted). No constants.
 - **Trust:** a written proof by an outside contributor, read twice independently here; the contributed scripts were not
   run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+- **Third reading** (2026-12-15, `contrib-checks/pr14/CHECK-C.md`): proved as stated; the quantifier order sound; every
+  convergence mode justified; three presentational slips. Label: checked three times.
+
 
 ## C12.19 Conjecture 12: an explicit deficit D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice two-run number there (a lower threshold than C12.17): a contributed written proof (Lumen, pull request 12), checked three times here (2026-12-14, checks 23:20–23:35 UTC; `contrib/lumen/c12-density/`, `contrib-checks/pr12/`)
 
@@ -203,6 +229,9 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
   witnesses at k = 3, 5, 6, 7 and (contributed) 9, 10, 18, 21, 22, 23, 25, 26; **not settled: k = 11, 14, 15.**
 - **Trust:** contributed witnesses, verified here by exact computation and, for k = 9, 10, proved in Lean against the
   pinned definitions (checked here). Nothing about a uniform algorithm or running time. Contributed by Lumen.
+- **Re-verification** (2026-12-15, `REVERIFY/2026-12-15-conj6-witnesses.md`): both k = 9 roots, the k = 10 root and the three lower-bound roots (k = 11,
+  14, 15) rebuilt from the published formulas by separate code; every D and length reproduced, by two code paths.
+
 
 ## C6A.2 Conjecture 6, constructive form, for every k ≥ 36 with 4 ∤ k: proved in Lean and audited (`conj6_constructive`, `conj6_family`); weaker in range than C6A.1, no running-time statement, does not imply `conj6constructive` (2026-12-14 18:47–21:35 UTC; ivory and eventeo; `F6A/`)
 
@@ -334,6 +363,10 @@ theorem conj6_family : ∃ θ : ℝ, 1 - Real.exp (-1) < θ ∧ ∃ B : ℕ, ∀
 - **Not checked:** how the witnesses were found; nothing about a uniform algorithm or running time.
 - **State:** the constructive form holds for every k ≥ 27 with 4 ∤ k (C6A.1), for k = 13, 17, 19 (C6M.1), and by explicit witnesses for k = 3, 5, 6, 7 and (contributed by Lumen) k = 18, 21, 22, 23, 25, 26; not settled: k ∈ {9, 10, 11, 14, 15} (claimed by the contributor, issue 7).
 - **Trust:** contributed witnesses, computed; verified here. Contributed by Lumen.
+- **Re-verification** (2026-12-15, `REVERIFY/2026-12-15-conj6-witnesses.md`): all six roots rebuilt from the certificate display by separate code; D,
+  lengths and both residues of n reproduced; k = 18–23 by two code paths, k = 25, 26 by one (a self-written transform
+  with residue checks, independent of GMP).
+
 
 ## C12.17 Conjecture 12: no nice two-run number in any base with b − 1 ≥ 10^(10⁹): a contributed written proof (Lumen, pull request 4), checked twice here; conjecture 12 is reduced to finitely many bases and stays open (2026-12-14, checks 19:01–19:30 UTC; `contrib/lumen/c12-effective/`, `contrib-checks/pr4/`)
 
@@ -461,6 +494,14 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
 - **What it settles:** with C6M.1, the constructive form holds for every base 2ᵏ of the family with k ≥ 27 and for
   k = 13, 17, 19; k = 3 and 5: Lean witnesses `diverse_8` and `diverse_32` in the conjectures repository (`conjectures/lean/NicenessConjectures/Checks.lean`, proved by `native_decide`); k = 6 and 7: witnesses by computation recorded in `C6C/winners.out` (family E): n = 13·(64¹³ − 1)/63 + 19 with D = 49 ≥ 48 and n = 7·(128²⁶ − 1)/127 − 100 with D = 97 ≥ 96, both in I_b (re-counted exactly here). **Not settled: k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}**; best known values (measured; D/b exact unless marked): k = 9: 0.719 (`VIC2`); 10: 0.706 (`C6C`, `VIC2`); 11: 0.699 (`C6C`); 14: 0.683 (`C6C`); 15: 0.677 (C6C.2); 18: 0.673 (`C6C`); 21: 0.670 (`C6A` §8); 22: 0.665 (`C6A` §8); 23: 0.673 (`C6A` §8, a proved lower bound, D not computed); 25: 0.739 (consultation `c6c2`, a union count with optimised phases, not an exact D); 26: 0.7367 (canonical member, exact D), and 0.750 rounded in the consultation `c6c2` (a union count with optimised phases, not an exact D). The conjecture's page states the parent form "for every sufficiently large admissible b"; in that reading the constructive form is established; in the literal reading "for every b ∈ ℬ" it is incomplete at the eleven exponents k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}.
 - **Trust:** written proof, checked twice. Not in Lean. No human has read it.
+- **Third reading** (2026-12-15, `C6A/CHECK-C.md`): proved as stated, no new gap; exact G reproduced at k = 27 by an
+  independent route (101,276,666), and exact G ≥ 3b/4 at k = 29, 30, 31, 33 (0.7735, 0.7932, 0.8024, 0.7744 of b; 31 and
+  33 new). Its assessment: k = 27 very solid; 29–33 solid; **k = 34 and 35 the weakest: they rest only on the
+  hand-proved Lemmas 4.2–5.4 plus the lane bound, computed three times independently (margins 0.040b, 0.050b); the
+  Lean package covers none of k = 27–35.** Label: checked three times.
+- **Re-verification** (2026-12-15, `REVERIFY/2026-12-15-conj6-witnesses.md`): the k = 27 root rebuilt from the text by separate code, D = 101,716,160
+  and the lengths reproduced (one code path at k = 27); k = 29, 30 not reached.
+
 
 ## C12.15 Conjecture 12, b − 1 = 3·prime: Theorem E, the end bound for the slow class 𝒦₃, written with a computation and checked twice (second check 22:13 UTC; third reading 2026-12-15); it closes no base (2026-12-14 16:10–18:00 UTC; ivory and eventeo; `PUSH24/XII12/`, `ADVISOR/2026-12-14-c12sharp.md`)
 
@@ -615,6 +656,9 @@ b = 9M + 1, m = 9M, M prime, E = ⌈177m/2000⌉; wording from `CHECK.md`.
 - **Third reading** (2026-12-15, `C6M/CHECK-C.md`; the referee's returned text, recorded by the director; no comparison with
   the earlier reports): proved as stated; one slip (the decimal 0.22233 of π/(4(6 − π²/4)), corrected in `PROOF.md`).
   Label: checked three times.
+
+- **Re-verification** (2026-12-15, `REVERIFY/2026-12-15-conj6-witnesses.md`): the roots at k = 13, 17, 19 rebuilt from the formula by separate code; D =
+  6,152, 98,670, 394,647 reproduced exactly, by two code paths.
 
 
 ## BX.5 Conjecture 2: the method of the worst-case Subset Sum algorithm in O(2^0.49n) does not transfer to the search's join (2026-12-14 12:30–12:54 UTC; ivory and eventeo; `ADVISOR/2026-12-14-conj2alias.md`)

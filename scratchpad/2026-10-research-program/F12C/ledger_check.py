@@ -249,7 +249,44 @@ for _ in range(3000):
     g.ok(gg <= 2 * P, "lg_gcd_num")
 for s in rows:
     g.note(s)
-g.note("largest exponent of L used anywhere: %d  (capacity %d; ratio %.3f)" % (MAXEXP[0], KCAP, KCAP / MAXEXP[0]))
+g.note("other sizes: end blocks in QS %d, hRc %d, b >= 192 L^36: %d" % (kq, kr, kb))
+g.note("largest exponent of L used anywhere: %d  (capacity %d; ratio %.3f; at e = 8000000 capacity 950000, ratio %.3f)"
+       % (MAXEXP[0], KCAP, KCAP / MAXEXP[0], 950000 / MAXEXP[0]))
+g.done()
+
+
+def absorb(q):
+    t = 0
+    while LMIN ** t < q.c:
+        t += 1
+    return Lp(q.e + t)
+
+
+def long_chain(ks):
+    """the hadd exponent of the long case when the short-case cut-off is L^ks (rows rounded as in the design)"""
+    S = Mon(16, ks)
+    G2 = (2 * S) ** 2
+    A2 = 64 * Lp(2) * 40 * S
+    Q2 = absorb(32 * G2 * A2 ** 3)
+    q = Q2 ** 2
+    UV = Q2 ** 2
+    G3 = 35 * UV ** 3
+    Q3 = absorb(32 * G3 * A2 ** 3)
+    D = (3 * q * Q3) ** 2 * UV
+    GK = absorb(64 * D)
+    Wm = absorb(Mon(5761, 2) * Mon(D.c, D.e))      # 3 + 64 L^2 (6 + 10 D) <= 5761 L^2 * D / 9 ... crude: one more power
+    Wm = Lp(D.e + 3)
+    Th = absorb(Mon(2 ** 72, 0) * GK ** 2 * GK * Wm ** 10)
+    return absorb(Mon(2 ** 63, 0) * GK ** 4 * Th ** 9).e, Th.e, D.e
+
+
+g = G("L sensitivity: the short-case cut-off exponent")
+h36 = long_chain(36)
+g.ok(h36[0] == 440287 and h36[1] == 47304 and h36[2] == 3636, "reproduces the design: %s" % (h36,))
+for ks in [34, 35, 36, 37, 38, 40]:
+    hh = long_chain(ks)
+    g.note("Theta_s = L^%d: D <= 9 L^%d, Theta = L^%d, hadd L^%d  (%s capacity 670000)"
+           % (ks, hh[2], hh[1], hh[0], "within" if hh[0] <= KCAP else "ABOVE"))
 g.done()
 
 g = G("L cubic algebra of the long case (exact integers)")
