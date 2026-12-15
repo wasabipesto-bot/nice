@@ -1,0 +1,18 @@
+conj6constructive_from36 : ∃ p C k,
+  ∀ b ∈ powTwoFamilyFrom 36,
+    Niceness.RAM.RunsWithin p [b] (↑C * ↑b ^ k) fun t =>
+      t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)
+prog_runs : ∀ (k : ℕ),
+  36 ≤ k →
+    ¬4 ∣ k →
+      ∃ t c, Niceness.RAM.RunsTo prog (Niceness.RAM.initState [2 ^ k]) t c ∧ t.mem 0 = F6A.root k ∧ c ≤ K0 * (2 ^ k) ^ 3
+main_run : ∀ (k : ℕ),
+  36 ≤ k →
+    ¬4 ∣ k → ∃ m' c, ProgRuns segs (Niceness.RAM.initState [2 ^ k]).mem m' c ∧ m' 0 = F6A.root k ∧ c ≤ K0 * (2 ^ k) ^ 3
+@compile_sound : ∀ {P : List Seg} {m m' : Mem} {c : ℕ},
+  ProgRuns P m m' c → Niceness.RAM.RunsTo (compile P) { pc := 0, mem := m } { pc := progLen P, mem := m' } c
+'F6R.conj6constructive_from36' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'F6R.compile_sound' depends on axioms: [propext, sorryAx, Quot.sound]
+'F6A.conj6_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+273
+exit 0

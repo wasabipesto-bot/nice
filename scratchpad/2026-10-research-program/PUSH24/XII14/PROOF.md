@@ -1,13 +1,18 @@
-# XII-14: conjecture 12 for b − 1 = d·P, every cofactor d ≥ 11 (2026-12-15, written from 03:35 UTC)
+# XII-14: conjecture 12 for b − 1 = d·P, every cofactor d ≥ 11 (2026-12-15, written 03:35–03:47 UTC)
+
+*Correction 2026-12-15 04:23 UTC, from the second reading `CHECK-B.md`: §0's summary said the only cofactors d ≤ 10 not
+proved are 4, 7, 8; it now says, as §6 does, that d = 1 and d = 3 are proved from their own thresholds and still have
+open finite ranges (d = 1: 10⁶ < P < 6,880,923; d = 3: 333,334 ≤ P < 3,700,000) pending the exact runs. Two independent
+readings (`CHECK-A.md`, `CHECK-B.md`) found the theorems proved as stated; the line "No independent check yet" below is
+superseded.*
 
 *No independent check yet. Nothing is in Lean.*
 
 Everything below is proved here line by line, except the inputs marked **[C12]**, **[X5.1]**, **[X5.2]**,
 **[X5.C]** (used in Theorem U and Proposition E), and **[X8.4]**, **[X2.5]**, **[X9.W]** (used only in §6, for
-d = 8, d = 4 and d = 7).
-Their exact statements, and the hypotheses I checked, are in §1. Every step has a test in `check.py` (part letters
-in brackets; outputs `check.out`, `checkD.out`). No computation is part of a proof here: the computations are tests
-(§7) and the data of §6.
+d = 8, d = 4 and d = 7). Their exact statements, and the hypotheses I checked, are in §1. Every step has a test in
+`check.py` (part letters in brackets; outputs `check.out`, `checkD.out`). No computation is part of a proof here:
+the computations are tests (§7) and the data of §6.
 
 ## 0. Setting and results
 
@@ -21,7 +26,9 @@ By [X5.1] the cube digits of both ends are values of D on consecutive integers.
 
 Throughout **m = d·P with P an odd prime**; d ≥ 1 is the cofactor. Put
 
-  **P₀(d) := 1,982,880 · d · min(d, 6249)^{7/4}**  (≤ 1,982,880·d^{11/4}; P₀(11) ≈ 1.449·10⁹).
+  **ϱ(d) := min(d, 168,723)**,  **P₀(d) := 6216 · d · ϱ(d)^{7/4}**
+
+(so P₀(d) = 6216·d^{11/4} for d ≤ 168,723; P₀(11) ≈ 4.543·10⁶, P₀(8) ≈ 1.892·10⁶, P₀(7) ≈ 1.311·10⁶).
 
 **Lemma W (reflection wall).** Let m = d·P, P an odd prime, 1 ≤ x ≤ m − 1, X = x³, and let q ≥ 1 and τ ≠ 0 be
 integers with q·X ≡ τ (mod m). Suppose q·d ≥ 4 and 6·|τ|·q·d² ≤ m. Then among any P + 4qd consecutive integers
@@ -32,16 +39,17 @@ P | τ·(2k₁ + 2qd − 1) + 2ζ (these k₁ form exactly one residue class mod
 
 **Corollary W.** Under the hypotheses of Lemma W, J(x) ≤ P + 4qd − 1 and K(x) ≤ P + 4qd + 5.
 
-**Proposition E (end bound, every cofactor d ≥ 4).** Let d ≥ 4, P a prime with P ≥ P₀(d), m = dP. Then every digit
-1 ≤ x ≤ m − 1 of the base b = m + 1 has
+**Proposition E (end bound, every cofactor d ≥ 4).** Let d ≥ 4, P a prime with P ≥ P₀(d), m = dP ≥ 2,496,644 (this
+last condition holds by itself when d ≥ 5). Then every digit 1 ≤ x ≤ m − 1 of the base b = m + 1 has
 
-  J(x), K(x) ≤ max(⌈m/10⌉ − 1, P + 432·min(d, 6249)·d + 5).
+  J(x), K(x) ≤ max(⌈m/10⌉ − 1, P + 16·ϱ(d)·d + 5).
 
 **Theorem U (every cofactor d ≥ 11).** Let d ≥ 11 be an integer, P a prime with P ≥ P₀(d), and b = d·P + 1. Then
 every digit 1 ≤ x ≤ m − 1 has J(x) < m/10 and K(x) < m/10. Consequently **base b has no nice two-run number.**
 
 **Corollary U′.** Conjecture 12 holds in every base b such that b − 1 has a prime factor P with (b − 1)/P ≥ 11 and
-P ≥ 48·(b − 1)^{11/15}. (For cofactors d ≥ 6249 the condition P ≥ 8.71·10¹²·d, i.e. P ≥ 2.96·10⁶·√(b − 1), suffices.)
+P ≥ 10.3·(b − 1)^{11/15}. (For cofactors d ≥ 168,723 the condition P ≥ 8.74·10¹²·d, i.e. P ≥ 2.96·10⁶·√(b − 1),
+suffices.)
 
 **Proposition V (cofactors with nothing to prove).** If 5 | m, or m ≡ 2 (mod 4), base b = m + 1 has no nice number
 at all. So for d ≡ 0 (mod 5) and for d ≡ 2 (mod 4) every base dP + 1 (P an odd prime) is settled; among d ≤ 10
@@ -49,9 +57,10 @@ these are d = 2, 5, 6, 10.
 
 **What is proved for the cofactors d ≤ 10, and what is not (§6).** With the earlier lines (d = 1: XII-7; d = 3:
 XII-12/13; d = 9: XII-9/10) and Proposition V, the cofactors for which "conjecture 12 for b = dP + 1, P ≥ P₀(d)" is
-**not** proved are exactly **d = 4, 7, 8**. For these Proposition E gives ends ≤ m/d + O(d²), which is above the
+**not** proved are exactly **d = 4, 7, 8**; d = 1 and d = 3 are proved from their own thresholds (§6), and their finite
+ranges (d = 1: 10⁶ < P < 6,880,923; d = 3: 333,334 ≤ P < 3,700,000) still wait on the exact runs in progress. For these Proposition E gives ends ≤ m/d + O(d²), which is above the
 bar m/10. Proved here for them: Corollary 8 (d = 8: a nice word must contain a digit outside the class 𝒦₈ with an end
-≥ L − m/8 − 27,653), Corollary 4 (d = 4: a nice word must contain an odd digit) and Corollary 7 (d = 7: a digit with
+≥ L − m/8 − 1,029), Corollary 4 (d = 4: a nice word must contain an odd digit) and Corollary 7 (d = 7: a digit with
 an end ≥ m/10 lies in a class q·x³ ≡ τ with q even and τ odd). The exact open statements (O4), (O7), (O8) and the
 data on them are in §6.
 
@@ -82,7 +91,7 @@ may be shorter than the wall and still longer than m/10; then the true bound is 
   τ = 2τ′ (r even); d | τ, τ ≢ 0 (mod m). Moreover g ≤ G(α) and d ≤ D(α)." **There "d" is gcd(X, m) and
   g = gcd(x², m); I write d_X for that gcd, to keep d for the cofactor.** The digit range there is 1 ≤ x < m.
   I re-read its proof (XII-5 §§3–5) for composite m: nothing in it uses the factorisation of m. The value H(1/10) is
-  recomputed from its definition in [E]: 56.6571 < 56.66.
+  recomputed from its definition in [E1]: 56.6571 < 56.66.
 - **[X8.4]** (`PUSH24/XII8/PROOF.md`, Corollary 4, case G = 8; it rests on its Theorem 3 and on Theorem M2 of
   `PUSH24/XII2/PROOF2.md`). "Let m = G·M, M prime, and n = [a]^u [c]^v nice with a, c ∈ 𝒦_G(m). … G = 8: m < 447,000,
   or W > L − 7m/100, or the pair is the one of (c) (impossible by [M2])." Here W = max(u, v) and
@@ -172,28 +181,27 @@ lie in the given set. ∎
 
 [C: exact digits, big integers. (i) every digit x and every q ≤ 12 of 18 bases dP + 1 (d from 2 to 36, P from 809
 to 10,007): 7,752 triples (x, q, τ) satisfy the hypotheses; at their 31,010 wall points in [−2P, 2P] the first
-pair is a collision 30,524 times, only the second 486 times, neither **0** times. (ii) 210 digits constructed in
-classes q·x³ ≡ τ with d from 11 to 7,000, P₀(d) ≤ P ≤ 2P₀(d), q < 108·min(d, 6249), |τ| < 3060·min(d, 6249)^{3/4}
-(the range of Theorem U): 840 wall points, neither pair 0 times. (iii) 1,516 digits at the edge of the hypothesis
-(P the first prime ≡ 2 mod 3 above 6|τ|qd): 9,096 wall points, neither pair 0 times (only the second pair 36 times,
-so the second pair is needed). (iv) control with the hypothesis violated: neither pair at 371 of 9,196 wall points,
-so the test can fail.]
+pair is a collision 30,524 times, only the second 486 times, neither **0** times. (ii) 349 digits constructed in
+classes q·x³ ≡ τ with d from 11 to 200,000, P₀(d) ≤ P ≤ 1.25·P₀(d), q ≤ 4ϱ − 2, |τ| < 259·ϱ^{3/4} (the range of
+Theorem U): 1,396 wall points, neither pair 0 times. (iii) 1,500 digits at the edge of the hypothesis (P the first
+prime ≡ 2 mod 3 above 6|τ|qd): 9,000 wall points, neither pair 0 times (only the second pair 35 times, so the
+second pair is needed). (iv) control with the hypothesis violated: neither pair at 370 of 9,292 wall points, so the
+test can fail.]
 
 **Remarks.** (a) Nothing is assumed about gcd(x, m), gcd(q, m) or gcd(τ, d): the lemma holds for coset classes
 (gcd(x², m) > 1) and for digits prime to m alike. (b) For odd cofactor and odd q an earlier line has a sharper wall,
 M/2 + O(√M) ([X9.W]; I have not re-derived it: it is used only in Corollary 7). Lemma W is the version without
 parity conditions, with period P instead of P/2 and an error term 4qd without a square root. The period P cannot be
 lowered in general: the digit m − 2 (q = 1, τ = −8) has K = P + 7 in every base tested with d = 8 or 16 and K = P + 9
-with d = 24 (§6). (c) Tried
-first and dropped: translations k ↦ k + jP. They give a collision only if j·X ≡ ρ (mod m) with |ρ| < d/2 and
-gcd(ρ, d) | (jX − ρ)/m, which fails for most classes (`NOTES.md`).
+with d = 24 (§6). (c) Tried first and dropped: translations k ↦ k + jP. They give a collision only if
+j·X ≡ ρ (mod m) with |ρ| < d/2 and gcd(ρ, d) | (jX − ρ)/m, which fails for most classes (`NOTES.md`).
 
 ## 3. Corollary W
 
 Let v = J(x). By [X5.2] and [X5.1] the values D(−j − 1), j = 0, …, v − 1, are pairwise distinct: v consecutive
 integers −v, …, −1. Lemma W gives v ≤ P + 4qd − 1. Let u = K(x). The values D(j − 1), j = z₃ + 1, …, u − 4, are
 pairwise distinct: u − 4 − z₃ ≥ u − 6 consecutive integers (if this number is ≤ 0 there is nothing to prove). So
-u − 6 ≤ P + 4qd − 1. ∎
+u − 6 ≤ P + 4qd − 1. (If K(x) = 7 by the convention of [C12], the bound is trivial: P + 4qd + 5 ≥ 3 + 16 + 5.) ∎
 
 [D: the 781 digit-ends ≥ m/25 of the 505 bases of §6. For 770 of them some q ≤ 200 with the centred residue τ of
 q·x³ satisfies the hypotheses of Lemma W; none exceeds its bound; the largest ratio end/bound is 0.9999 (x = m − 2 at
@@ -201,25 +209,27 @@ b = 2,400,057 = 8·300,007 + 1: K = P + 7, bound P + 37). No listed digit-end at
 
 ## 4. Proposition E and Theorem U
 
-*Proof of Proposition E.* Let d ≥ 4, P ≥ P₀(d) prime, m = dP, ϱ := min(d, 6249). Then P ≥ P₀(d) ≥ 1,982,880·d·ϱ,
-so P ≥ 6,250, P is odd, and m ≥ 2,496,644 = B₁(1/10) [E4]. Let 1 ≤ x ≤ m − 1 and suppose J(x) ≥ m/10 or K(x) ≥ m/10
-(otherwise both ends are ≤ ⌈m/10⌉ − 1 and there is nothing to prove). Apply [X5.C] with α = 1/10:
+*Proof of Proposition E.* Let d ≥ 4, P ≥ P₀(d) prime, m = dP ≥ 2,496,644 = B₁(1/10), ϱ = ϱ(d). Then P ≥ 6,250 and P
+is odd [E4: P₀(d) ≥ 6216·d·ϱ ≥ 6216·16]; for d ≥ 5 the condition on m follows from P ≥ P₀(d) [E4]. Let
+1 ≤ x ≤ m − 1 and suppose J(x) ≥ m/10 or K(x) ≥ m/10 (otherwise both ends are ≤ ⌈m/10⌉ − 1 and there is nothing to
+prove). Apply [X5.C] with α = 1/10:
 
 1. g = gcd(x², m) ≤ 10. As P is a prime > 10, P ∤ x, so P ∤ X and d_X = gcd(X, m) divides d.
-2. r | m/d_X = (d/d_X)·P and r < 6,250 ≤ P, so P ∤ r and r | d/d_X. Hence r ≤ d and r ≤ 6,249: **r ≤ ϱ**.
-3. e₀ | d_X and d_X ≤ D(1/10) = 27, so e₀ ≤ 27.
-4. There are q ≥ 1 and τ with q·X ≡ τ (mod m), where q ∈ {p, 2p}, p < 2e₀r, so **q ≤ 4e₀r − 1 ≤ 108ϱ − 1**; and
-   τ ∈ {τ′, 2τ′} with 0 < |τ′| ≤ H·e₀·r^{3/4}, so τ ≠ 0 and **|τ| ≤ 2·56.66·27·ϱ^{3/4} < 3060·ϱ^{3/4}** [E1, E2].
+2. r | m/d_X = (d/d_X)·P and r < 6,250 ≤ P, so P ∤ r and r | d/d_X; in particular r ≤ 6,249.
+3. e₀ | d_X, and d_X ≤ D(1/10) = 27, so e₀ ≤ 27. With 2: **e₀·r divides d_X·(d/d_X) = d**, and e₀·r ≤ 27·6,249 =
+   168,723. Hence e₀·r ≤ ϱ.
+4. There are q ≥ 1 and τ with q·X ≡ τ (mod m), where q ∈ {p, 2p} and p ≤ 2e₀r − 1, so **q ≤ 4e₀r − 2 ≤ 4ϱ − 2**; and
+   τ ∈ {τ′, 2τ′} with 0 < |τ′| ≤ H·e₀·r^{3/4}, so τ ≠ 0 and
+   |τ| ≤ 2H·e₀·r^{3/4} = 2H·e₀^{1/4}·(e₀r)^{3/4} ≤ 2·56.66·27^{1/4}·ϱ^{3/4}, i.e. **|τ| < 259·ϱ^{3/4}** [E1, E2].
 
 The hypotheses of Lemma W hold: P is an odd prime; qd ≥ 4; and
-6|τ|qd² < 6·3060·ϱ^{3/4}·108·ϱ·d² = 1,982,880·ϱ^{7/4}·d² = d·P₀(d) ≤ m [E3]. By Corollary W,
-J(x), K(x) ≤ P + 4qd + 5 ≤ P + 4(108ϱ − 1)d + 5 < P + 432ϱd + 5. ∎
+6|τ|qd² < 6·259·ϱ^{3/4}·4ϱ·d² = 6216·ϱ^{7/4}·d² = d·P₀(d) ≤ m [E3]. By Corollary W,
+J(x), K(x) ≤ P + 4qd + 5 ≤ P + 4(4ϱ − 2)d + 5 < P + 16ϱd + 5. ∎
 
-*Proof of Theorem U.* Let d ≥ 11 and P ≥ P₀(d). Then P·(d − 10) > 10·(432ϱd + 5) [E4: checked with the integer
-lower bound 1,982,880·d·ϱ ≤ P₀(d) for every d from 11 to 2·10⁶; for d > 6249, ϱ = 6249 is constant and the
-inequality P(d − 10) ≥ 1,982,880·6249·d·(d − 10) > 10·(432·6249·d + 5) holds for every d ≥ 11 because
-1,982,880·6249·(d − 10) ≥ 1,982,880·6249 > 10·432·6249 + 50/d]. That is, P + 432ϱd + 5 < dP/10 = m/10. With
-Proposition E: every digit 1 ≤ x ≤ m − 1 has J(x), K(x) < m/10 (the first term of the maximum is ⌈m/10⌉ − 1 < m/10).
+*Proof of Theorem U.* Let d ≥ 11 and P ≥ P₀(d). Then m ≥ 2,496,644 and P·(d − 10) > 10·(16ϱd + 5): indeed
+P ≥ 6216·d·ϱ, so P(d − 10) ≥ 6216·d·ϱ > 160·ϱ·d + 50 [E4: also checked for every d from 11 to 2·10⁶]. That is,
+P + 16ϱd + 5 < dP/10 = m/10. With Proposition E: every digit 1 ≤ x ≤ m − 1 has J(x), K(x) < m/10 (the first term
+of the maximum is ⌈m/10⌉ − 1 < m/10).
 
 Now let n = [a]^u [c]^v be nice in base b. By [C12], u ≤ K(a), v ≤ J(c), u + v = L ≥ (m + 1)/5 > m/5, and J(0) = 0,
 J(m) ≤ 1, K(m) = 2. If c = 0 then v ≤ 0, impossible. If a = m then u ≤ 2 and v ≥ L − 2 > m/10 (m > 20), so
@@ -227,19 +237,20 @@ c ∉ {0, m} and J(c) > m/10 with 1 ≤ c ≤ m − 1: impossible. If c = m then
 1 ≤ a ≤ m − 1 (a ≠ c): impossible. Otherwise 1 ≤ a, c ≤ m − 1 and K(a) + J(c) < m/5 < L: impossible. ∎
 (This is the argument of `PUSH24/XII7/PROOF.md` §3.7.)
 
-*Proof of Corollary U′.* Let m = b − 1 = dP with P prime, d ≥ 11. If P ≥ 48·m^{11/15} then P^{15} ≥ 48^{15}·m^{11}
-= 48^{15}·d^{11}·P^{11}, so P⁴ ≥ 48^{15}·d^{11} ≥ (1,982,880·d^{11/4})⁴ (48^{15} ≥ 1,982,880⁴ [E6]), i.e.
-P ≥ 1,982,880·d^{11/4} ≥ P₀(d). For d ≥ 6249, P₀(d) = 1,982,880·6249^{7/4}·d < 8.71·10¹²·d [E6], and
-P ≥ 8.71·10¹²·d ⟸ P² ≥ 8.71·10¹²·m ⟸ P ≥ 2.96·10⁶·√m. Theorem U. ∎
+*Proof of Corollary U′.* Let m = b − 1 = dP with P prime, d ≥ 11. If P ≥ 10.3·m^{11/15} then
+P^{15/4} ≥ 10.3^{15/4}·m^{11/4} = 10.3^{15/4}·d^{11/4}·P^{11/4}, so P ≥ 10.3^{15/4}·d^{11/4} ≥ 6216·d^{11/4} ≥ P₀(d)
+(10.3^{15} ≥ 6216⁴ [E6]). For d ≥ 168,723, P₀(d) = 6216·168,723^{7/4}·d < 8.74·10¹²·d [E6], and
+P ≥ 8.74·10¹²·d ⟸ P² ≥ 8.74·10¹²·m ⟸ P ≥ 2.96·10⁶·√m. Theorem U. ∎
 
-**The range of Theorem U against the range that can be computed.** P₀(11) = 1.449·10⁹, so the smallest base
-covered for d = 11 is near 1.6·10¹⁰; the all-digit program (`PUSH24/XII6/bridge.c`) stops at 1.6·10⁷. Nothing here
-bridges that gap, and nothing here is claimed for d ≥ 11, P < P₀(d). The constants 108 and 3060 come from [X5.C]
-(q < 4e₀r, |τ| ≤ 2He₀r^{3/4} with e₀ ≤ 27, r ≤ d), which is far from the data: in the 505 bases of §6 every digit
-with an end ≥ m/25 satisfies q·x³ ≡ τ (mod m) with q ≤ 2 and |τ| ≤ 361, and for d ≥ 25 no digit has an end ≥ m/25 at
-all (P between 2·10³ and 10⁵ there). The proof of Theorem U uses the bounds on q and τ only through
-6|τ|qd² ≤ dP and P + 4qd + 5 < dP/10; a classification with smaller q and |τ| would lower P₀(d) accordingly (it
-would also have to hold below B₁(1/10) = 2,496,644). None is proved here.
+**The range of Theorem U against the range that can be computed.** P₀(11) = 4.543·10⁶, so the smallest base
+covered for d = 11 is near 5.0·10⁷; the all-digit program (`PUSH24/XII6/bridge.c`) stops at 1.6·10⁷. Nothing here
+bridges that gap, and nothing here is claimed for d ≥ 11, P < P₀(d). Proposition E, on the other hand, is within
+reach of the program for d = 5, 6, 7, 8 (d·P₀(d) = 2.6·10⁶, 5.1·10⁶, 9.2·10⁶, 1.51·10⁷), and was tested there on all
+digits of eight bases [G, §7]. The constants 4 and 259 come from [X5.C], which is far from the data: in the 505
+bases of §6 every digit with an end ≥ m/25 satisfies q·x³ ≡ τ (mod m) with q ≤ 2 and |τ| ≤ 361, and for d ≥ 25 no
+digit has an end ≥ m/25 at all (P between 2·10³ and 10⁵ there). The proof of Theorem U uses the bounds on q and τ
+only through 6|τ|qd² ≤ dP and P + 4qd + 5 < dP/10; a classification with smaller q and |τ| would lower P₀(d)
+accordingly (it would also have to hold below B₁(1/10) = 2,496,644). None is proved here.
 
 ## 5. Proposition V
 
@@ -274,30 +285,32 @@ bases before use). Measured, not proved:
   gcd(x², m) = 4, x³ ≡ ±8, ±16, ±24 (mod 4m); none at any other cofactor tested (d = 3, 9: 4 bases each, too few
   to see their known pairs).
 
-So the data agree with Theorem U far below its threshold (for d ≥ 11 no end reaches m/10 anywhere), and they show
-that for d = 4 and d = 8 end-passing pairs are real: no theorem of the form "every end < m/10" can hold there.
+So the data agree with Theorem U far below its threshold (for d ≥ 11 no end reaches m/10 anywhere; the largest is
+0.0793·m at d = 12), and they show that for d = 4 and d = 8 end-passing pairs are real: no theorem of the form
+"every end < m/10" can hold there.
 
 **d = 2, 5, 6, 10:** Proposition V. **d = 1, 3, 9:** earlier lines, each with its own threshold (XII-7; XII-12 and
 XII-13; XII-9 and XII-10). Not re-proved here.
 
 **d = 8.**
-**Corollary 8.** Let P ≥ P₀(8) (≈ 6.04·10⁸) be prime, m = 8P. Then (a) every digit 1 ≤ x ≤ m − 1 has
-J(x), K(x) ≤ m/8 + 27,653; (b) no nice two-run number of base 8P + 1 has both digits in 𝒦₈(m); (c) a nice two-run
-number [a]^u [c]^v of base 8P + 1 has a ∉ 𝒦₈(m) with K(a) ≥ L − m/8 − 27,653, or c ∉ 𝒦₈(m) with
-J(c) ≥ L − m/8 − 27,653 (and L − m/8 − 27,653 > 0.0749·m).
+**Corollary 8.** Let P ≥ P₀(8) (≈ 1.892·10⁶) be prime, m = 8P. Then (a) every digit 1 ≤ x ≤ m − 1 has
+J(x), K(x) ≤ m/8 + 1,029; (b) no nice two-run number of base 8P + 1 has both digits in 𝒦₈(m); (c) a nice two-run
+number [a]^u [c]^v of base 8P + 1 has a ∉ 𝒦₈(m) with K(a) ≥ L − m/8 − 1,029, or c ∉ 𝒦₈(m) with
+J(c) ≥ L − m/8 − 1,029 (and L − m/8 − 1,029 > 0.0749·m).
 
-*Proof.* (a) Proposition E with d = 8: P + 432·8·8 + 5 = m/8 + 27,653, and m/10 < m/8. (b) Let n = [a]^u [c]^v be
+*Proof.* (a) Proposition E with d = 8: P + 16·8·8 + 5 = m/8 + 1,029, and m/10 < m/8. (b) Let n = [a]^u [c]^v be
 nice with a, c ∈ 𝒦₈(m). Class digits satisfy 1 ≤ x ≤ m − 1 (gcd(x², m) = 4), so by [C12] and (a),
-W = max(u, v) ≤ m/8 + 27,653 ≤ 13m/100 < L − 7m/100 (the middle inequality is m/200 ≥ 27,653, true for
-m ≥ 5,530,600; and L > m/5). Also m ≥ 447,000. This contradicts [X8.4]. (c) By (b) one digit is outside 𝒦₈(m). If
-it is a, then v ≤ J(c) ≤ m/8 + 27,653 when 1 ≤ c ≤ m − 1 (and v ≤ 1 if c ∈ {0, m}), so
-K(a) ≥ u = L − v ≥ L − m/8 − 27,653. If it is c, symmetrically with u ≤ K(a) (u ≤ 2 if a = m). Finally
-L − m/8 − 27,653 > 3m/40 − 27,653 > 0.0749·m for m ≥ 2.8·10⁸. ∎
+W = max(u, v) ≤ m/8 + 1,029 ≤ 13m/100 < L − 7m/100 (the middle inequality is m/200 ≥ 1,029, true for m ≥ 205,800;
+and L > m/5). Also m ≥ 447,000. This contradicts [X8.4]. (c) By (b) one digit is outside 𝒦₈(m). If it is a, then
+v ≤ J(c) ≤ m/8 + 1,029 when 1 ≤ c ≤ m − 1 (and v ≤ 1 if c ∈ {0, m}), so K(a) ≥ u = L − v ≥ L − m/8 − 1,029. If it is
+c, symmetrically with u ≤ K(a) (u ≤ 2 if a = m). Finally L − m/8 − 1,029 > 3m/40 − 1,029 > 0.0749·m for
+m ≥ 1.03·10⁷, and m = 8P ≥ 1.51·10⁷ [E7]. ∎
 
-**(O8), open:** for P ≥ P₀: every digit x ∉ 𝒦₈(8P) has J(x), K(x) < L − m/8 − 27,653. With Corollary 8 this is
-conjecture 12 for b = 8P + 1. Data (29 bases, m ≤ 2.4·10⁶): the largest end outside 𝒦₈ is 0.0676·m (class
-gcd(x², m) = 4, 2x³ ≡ ±16 mod 4m; 0.0638·m for m ≥ 10⁶), then 0.0625·m (gcd = 8, 2x³ ≡ ±64 mod 8m) and 0.0616·m
-(gcd = 8, x³ ≡ ±64); the bar is 0.075·m. Each of these classes needs its coset law (as XII-13 did for d = 3).
+**(O8), open:** for P ≥ P₀(8): every digit x ∉ 𝒦₈(8P) has J(x), K(x) < L − m/8 − 1,029. With Corollary 8 this is
+conjecture 12 for b = 8P + 1. Data (29 bases with m ≤ 2.4·10⁶, and 2 bases with m ≈ 1.5·10⁷): the largest end
+outside 𝒦₈ is 0.0676·m (class gcd(x², m) = 4, 2x³ ≡ ±16 mod 4m; 0.0638·m for 10⁶ ≤ m ≤ 2.4·10⁶, 0.0628·m at
+m = 15,139,304), then 0.0625·m (gcd = 8, 2x³ ≡ ±64 mod 8m) and 0.0616·m (gcd = 8, x³ ≡ ±64); the bar is 0.075·m.
+Each of these classes needs its coset law (as XII-13 did for d = 3).
 
 **d = 4.**
 **Corollary 4.** Let P be an odd prime. A nice two-run number of base 4P + 1 has an odd digit.
@@ -305,31 +318,32 @@ gcd(x², m) = 4, 2x³ ≡ ±16 mod 4m; 0.0638·m for m ≥ 10⁶), then 0.0625·
 
 All 20 end-passing pairs of the data at d = 4 are pairs of even digits, so they are excluded by Corollary 4.
 **(O4), open:** for P ≥ P₀: (a) every even digit of base 4P + 1 has ends ≤ m/8 + O(1) (observed: 0.12505·m, the digit
-m − 2 with K = P/2 + O(1)); (b) every odd digit has ends < 3m/40 − O(1) (observed: no odd digit reaches m/25 in 29
-bases). (a) and (b) with Corollary 4 give conjecture 12 for b = 4P + 1. Proposition E gives only m/4 + 6,917 here,
+m − 2 with K = (P + 13)/2); (b) every odd digit has ends < 3m/40 − O(1) (observed: no odd digit reaches m/25 in 29
+bases). (a) and (b) with Corollary 4 give conjecture 12 for b = 4P + 1. Proposition E gives only m/4 + 261 here,
 which is above L: the wall is useless for d = 4.
 
 **d = 7.**
-**Corollary 7.** Let P ≥ P₀(7) (≈ 4.18·10⁸) be prime, m = 7P, and let 1 ≤ x ≤ m − 1 have J(x) ≥ m/10 or
-K(x) ≥ m/10. Then there are integers q, τ with **q·x³ ≡ τ (mod m), q even, τ odd**, 2 ≤ q ≤ 96, |τ| ≤ 1706; and
-J(x), K(x) ≤ m/7 + 2,693.
+**Corollary 7.** Let P ≥ 3,603,600 be prime, m = 7P, and let 1 ≤ x ≤ m − 1 have J(x) ≥ m/10 or K(x) ≥ m/10. Then
+there are integers q, τ with **q·x³ ≡ τ (mod m), q even, τ odd**, 2 ≤ q ≤ 12, |τ| ≤ 396; and J(x), K(x) ≤ m/7 + 341.
 
-*Proof.* As in the proof of Proposition E (steps 1–4, α = 1/10, d = 7): P ∤ x, d_X | 7, so e₀ ∈ {1, 7} and r | 7;
-m is odd, so r is odd, q = p < 2e₀r ≤ 98 and τ = τ′ with 0 < |τ| ≤ 56.66·7·7^{3/4} < 1707 [E7]. If q and τ are both
+*Proof.* P ≥ P₀(7) and m ≥ 2,496,644. As in the proof of Proposition E (steps 1–4, α = 1/10, d = 7): P ∤ x and
+e₀·r | 7. m is odd and r | m, so r is odd, q = p ≤ 2e₀r − 1 ≤ 13 and τ = τ′ with
+0 < |τ| ≤ H·e₀·r^{3/4} ≤ 56.66·7 < 397 (the pairs (e₀, r) are (1, 1), (7, 1), (1, 7)) [E7]. If q and τ are both
 even, then q·X − τ = m·ζ with m odd forces ζ even, so (q/2)·X ≡ τ/2 (mod m); repeat. This gives q*, τ* with
-q*·X ≡ τ* (mod m), 1 ≤ q* ≤ 97, 0 < |τ*| ≤ 1706, and either q* odd, or q* even and τ* odd. Suppose q* is odd. Then
-[X9.W] applies with G = 7, M = P: P ∤ τ* (0 < |τ*| < P) and P ≥ P₀(7) ≥ 700·97·1707 ≥ 100·G·q*·|τ*| [E7]. So
-J(x), K(x) ≤ P/2 + 7 + 42·q* + √(14·q*·P/|τ*|) ≤ P/2 + 7 + 42·97 + √(14·97·P) < 7P/10 = m/10: the last inequality is
-P/5 − 4081 > √(1358·P), true at P = 1,982,880·7·30 ≤ P₀(7) [E7] and from there on (the left side minus the right
-side has derivative 1/5 − √1358/(2√P) > 0 for P > 8,488). This contradicts the hypothesis on x. So q* is even
-(q* ≤ 96) and τ* is odd. The bound on the ends is Corollary W with (q*, τ*): P + 4·96·7 + 5 (its hypotheses hold as
-in Proposition E, since q* ≤ q and |τ*| ≤ |τ|). ∎
+q*·X ≡ τ* (mod m), 1 ≤ q* ≤ 13, 0 < |τ*| ≤ 396, and either q* odd, or q* even and τ* odd. Suppose q* is odd. Then
+[X9.W] applies with G = 7, M = P: P ∤ τ* (0 < |τ*| < P) and P ≥ 3,603,600 = 100·7·13·396 ≥ 100·G·q*·|τ*|. So
+J(x), K(x) ≤ P/2 + 7 + 42·q* + √(14·q*·P/|τ*|) ≤ P/2 + 7 + 42·13 + √(14·13·P) < 7P/10 = m/10: the last inequality is
+P/5 − 553 > √(182·P), true at P = 3,603,600 and from there on (the left side minus the right side has derivative
+1/5 − √182/(2√P) > 0 for P > 1,138) [E7]. This contradicts the hypothesis on x. So q* is even (q* ≤ 12) and τ* is
+odd. The bound on the ends is Corollary W with (q*, τ*): P + 4·12·7 + 5 = P + 341; its hypotheses hold:
+q*·7 ≥ 4 and 6·396·13·49 = 1,513,512 ≤ 7P. ∎
 
-**(O7), open:** for P ≥ P₀: every digit of base 7P + 1 in a class q·x³ ≡ τ (mod m) with q even, τ odd, q ≤ 96,
-|τ| ≤ 1706 has both ends < m/10. With Corollary 7 this is conjecture 12 for b = 7P + 1 (as in the proof of
-Theorem U). Data (29 bases): the largest end in such a class is 0.0585·m (gcd(x², m) = 7, 2x³ ≡ ±49 mod 7m); the
-largest end at d = 7 overall is 0.0625·m (x³ ≡ ±49 mod 7m, an odd class: below its wall m/14); no end-passing pair.
-These classes keep the period P = m/7 > m/10 and need their coset law.
+**(O7), open:** for P ≥ 3,603,600: every digit of base 7P + 1 in a class q·x³ ≡ τ (mod m) with q even, τ odd,
+q ≤ 12, |τ| ≤ 396 has both ends < m/10. With Corollary 7 this is conjecture 12 for b = 7P + 1 (as in the proof of
+Theorem U). Data (29 bases with m ≤ 2.4·10⁶, and 2 bases with m ≈ 10⁷): the largest end in such a class is 0.0611·m
+at m = 9,175,607 and 0.0585·m below (gcd(x², m) = 7, 2x³ ≡ ±49 mod 7m); the largest end at d = 7 overall is 0.0625·m
+(x³ ≡ ±49 mod 7m, an odd class: below its wall m/14); no end-passing pair. The even classes keep the period
+P = m/7 > m/10 and need their coset law.
 
 **The obstruction, in one sentence.** For m = d·P the uniform mechanism that ends a slow digit is the reflection
 wall, which acts at distance P = m/d (P/2 for odd d and odd q); it is below the bar m/10 for every class if and only
@@ -337,33 +351,35 @@ if d ≥ 11. For d ≤ 10 a class can end between m/10 and its wall, and then (d
 or (d = 7, even q) they do not appear in the data but are not excluded by any proof; closing these needs the coset
 law of each class (exact counting, as in XII-10, XII-12, XII-13) and, for d = 8, the middle theorem.
 
-## 7. Checks (`check.py`; `check.out`, `checkD.out`)
+## 7. Checks (`check.py`; `check.out`, `checkD.out`; data `kt_*.out`)
 
 | part | what | result |
 |---|---|---|
 | A | (2), (4), (6), (7) in exact rational arithmetic, 4,000 random cases, 3,993 wall points | 0 failures |
 | B | D(k) against long division of (x/m)³ and the b-adic digits of −x³/m³, 4,800 digits | 0 failures |
 | C(i) | Lemma W, every digit and q ≤ 12 of 18 bases: 7,752 classes, 31,010 wall points | neither pair: 0 |
-| C(ii) | Lemma W, 210 constructed digits in the range of Theorem U (d ≤ 7,000), 840 wall points | neither pair: 0 |
-| C(iii) | Lemma W at the edge of the hypothesis, 1,516 digits, 9,096 wall points | neither pair: 0 |
-| C(iv) | control, hypothesis violated, 9,196 wall points | neither pair: 371 |
+| C(ii) | Lemma W, 349 constructed digits in the range of Theorem U (d ≤ 200,000), 1,396 wall points | neither pair: 0 |
+| C(iii) | Lemma W at the edge of the hypothesis, 1,500 digits, 9,000 wall points | neither pair: 0 |
+| C(iv) | control, hypothesis violated, 9,292 wall points | neither pair: 370 |
 | D | Corollary W on the 781 digit-ends of the KT-0 data (770 with an admissible class) | 0 above the bound |
-| E | H(1/10) < 56.66 (60-digit decimals); 2·56.66·27 < 3060; 6·3060·108 = 1,982,880; the inequalities of §4 for d = 11 … 2·10⁶; E6: 48^{15} ≥ 1,982,880⁴, 1,982,880·6249^{7/4} < 8.71·10¹²; E7: the constants of Corollaries 7 and 8 | hold |
+| E | E1: H(1/10) < 56.66 (60-digit decimals); E2: 2·56.66·27^{1/4} < 259; E3: 6·259·4 = 6216; E4: P₀(d) ≥ 6250 (d ≥ 4), d·P₀(d) ≥ 2,496,644 (d ≥ 5), P(d − 10) > 10(16ϱd + 5) (d = 11 … 2·10⁶); E5: 5b/m ≤ 6; E6: 10.3^{15} ≥ 6216⁴, 6216·168,723^{7/4} < 8.74·10¹²; E7: the constants of Corollaries 4, 7, 8 | hold |
 | F | Proposition V: exhaustive search, bases 4 … 21 | no nice number in the excluded bases |
+| G | **Proposition E inside its range, all digits** (`kt_E.*`): two bases each for d = 5, 6, 7, 8 with P ≥ P₀(d) (b from 2,598,056 to 15,920,057), every digit with an end ≥ m/25 by the exact program | no end above max(⌈m/10⌉ − 1, P + 16d² + 5); d = 8: largest end P + 7 at both bases (bound P + 1,029); d = 5, 6, 7: largest 0.058·m, 0.077·m, 0.061·m |
 
-Not tested, because out of reach: the conclusion of Theorem U on every digit of a base in its range (m ≥ 1.6·10¹⁰).
-What is tested in that range is Lemma W on constructed class digits (C(ii)).
+Not tested, because out of reach: the conclusion of Theorem U on every digit of a base in its range (m ≥ 5.0·10⁷;
+the program stops at 1.6·10⁷). What is tested in that range is Lemma W on constructed class digits (C(ii)); what is
+tested on all digits is Proposition E for d = 5, …, 8 (G), which uses [X5.C] and Lemma W in exactly the same way.
 
 ## 8. The weakest steps, for the referees
 
 1. **[X5.C] for composite m with r > 1.** Theorem U rests on Theorem C of XII-5 at α = 1/10 exactly as stated. Its
    check (`PUSH24/XII5/CHECK.md`) signed it but tested it numerically only where r = 1. I re-read §§3–5 of its
-   proof for composite m and found nothing that uses the factorisation; I did not re-test it numerically for r > 1
-   (in the range m ≥ 2.5·10⁶ no digit with a long end and r > 1 is at hand). The use made of it here is only: a
-   digit with an end ≥ m/10 satisfies q·x³ ≡ τ (mod m) with 1 ≤ q ≤ 108·min(d, 6249) − 1 and
-   0 < |τ| < 3060·min(d, 6249)^{3/4}.
+   proof for composite m and found nothing that uses the factorisation. The use made of it here is only: a digit
+   with an end ≥ m/10 (P ∤ x) satisfies q·x³ ≡ τ (mod m) with 1 ≤ q ≤ 4ϱ − 2 and 0 < |τ| < 259·ϱ^{3/4}, through
+   e₀ ≤ 27, r ≤ 6,249 and e₀·r | d (step 3 of the proof of Proposition E: this divisibility is mine, not XII-5's).
+   Test G is the only test of this chain on all digits (eight bases, d ≤ 8).
 2. **Step 3 of Lemma W** (the wrap cases of (5)) and **Step 4** (the half-integer in (7)): short, but every case
-   matters; C(iii) exercises them (36 wall points where only the second pair collides).
+   matters; C(iii) exercises them (35 wall points where only the second pair collides).
 3. The K end: Corollary W uses z₃ ≤ 2 from [C12]/[X5.2], hence the constant + 5.
 4. §6 is conditional on its citations: Corollary 8 on [X8.4] (Theorem 3 of XII-8 and Theorem M2 of XII-2),
    Corollary 7 on [X9.W], Corollary 4 on [X2.5]. Theorem U uses none of them.

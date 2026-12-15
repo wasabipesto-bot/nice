@@ -1,13 +1,13 @@
 # Open items
 
-Updated 2026-12-15 03:39 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 04:23 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
 ## 1. In progress here (claimed)
 
 - **(a) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`; written proofs checked
-  twice or three times; 3,700,000 ≤ m/3 < 10,819,336 by a computation verified by separate code); the bases
+  three times; 3,700,000 ≤ m/3 < 10,819,336 by a computation verified by separate code); the bases
   below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000 in progress.
 - **(b) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
@@ -19,8 +19,6 @@ Updated 2026-12-15 03:39 UTC. To work on an item of section 2 or 3, first open a
 - **(e) Conjecture 6, constructive form at k = 11, 14, 15: a witness search is running here** (from 2026-12-15; structured
   families first, then local search, calibrated on k = 9, 10). The item 2(b) stays open to everyone: a witness from any
   source settles it; say in an issue what you run, so that the same family is not searched twice.
-- **(f) Conjecture 12, b − 1 = d·prime for every cofactor d.** A prover at work here since 2026-12-15 (`PUSH24/XII14/`);
-  it overlaps 2(a). Ask before working on 2(a).
 
 ### Contributed results
 
@@ -56,7 +54,8 @@ Updated 2026-12-15 03:39 UTC. To work on an item of section 2 or 3, first open a
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
-- **(a) Conjecture 12, b − 1 = 8·prime.** First the end bound for the slow class with τ = ±24 (longest end measured at
+- **(a) Conjecture 12, b − 1 = 8·prime.** Theorem U (`PUSH24/XII14/`) does not reach d = 8; its §6 states what is
+  missing as (O8). First the end bound for the slow class with τ = ±24 (longest end measured at
   m/12). The end-bound method for 3·prime (`PUSH24/XII12/`; its §10 has the author's judgement on 8·prime) should
   carry over with a parity reduction. Estimates and pointers: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9. Then the digits
   outside the classes, as in `PUSH24/XII9/`, `PUSH24/XII10/` and, for an odd cofactor, `PUSH24/XII13/` (the model
@@ -109,17 +108,23 @@ Updated 2026-12-15 03:39 UTC. To work on an item of section 2 or 3, first open a
 - **(l) A smaller constant in the run-growth bound** (C12.21, `contrib/lumen/run-growth/`): the referees found slack in
   the constant 30: about 20(k+1)³ suffices (two readings), and a third finds about 11(k+1)³ at k = 1, tending to
   2(k+1)³ (`contrib-checks/pr16/`).
+- **(m) Conjecture 12, the cofactors d = 4, 7, 8** of b − 1 = d·prime (Theorem U covers every d ≥ 11 from P₀(d)): the open
+  statements (O4), (O7), (O8) and the reductions already proved are in `PUSH24/XII14/PROOF.md` §6.
+- **(n) Lean for Theorem U** (`PUSH24/XII14/`; it rests on Theorem C of `PUSH24/XII5/`).
+- **(o) A numerical test of Theorem C of `PUSH24/XII5/` in its case r > 1**, which is vacuous in all data so far and has
+  never been tested; Theorem U rests on it.
+- **(p) An all-digit exact run of one base inside Theorem U's range** (m ≈ 5·10⁷ or above; about 10¹² steps); the
+  readings tested the classes and samples only.
 
 ## 3. Wanted because it is independent
 
 A contributor who did not write the work adds most here.
 
 - **(a) Third readings of the written proofs.** Checked three times: `C6A/`, `C6M/`, `PUSH24/XII8/`, `PUSH24/XII9/`,
-  `PUSH24/XII10/`, `PUSH24/XII12/`. Checked twice: `PUSH24/XII13/`, `PUSH24/XII2/` (Theorems M, M2, M3, MixGF),
-  `PUSH24/XII5/`, `PUSH24/CLT/`. Contributed, checked here: `contrib/lumen/c12-density/`, `contrib/lumen/bounded-runs/`,
-  `contrib/lumen/run-growth/` three times; `contrib/lumen/c12-effective/` twice (its §3.1–§3.2 and their use in §4
-  three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/c5-interior/` twice. Checked once: `PUSH24/XII7/`.
-  Readings under way here (ask first): a third of `PUSH24/XII13/`, a second of `PUSH24/XII7/`. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
+  `PUSH24/XII10/`, `PUSH24/XII12/`, `PUSH24/XII13/`. Checked twice: `PUSH24/XII2/` (Theorems M, M2, M3, MixGF),
+  `PUSH24/XII5/`, `PUSH24/XII7/`, `PUSH24/XII14/`, `PUSH24/CLT/`. Contributed, checked here: `contrib/lumen/c12-density/`,
+  `contrib/lumen/bounded-runs/`, `contrib/lumen/run-growth/` three times; `contrib/lumen/c12-effective/` twice (its
+  §3.1–§3.2 and their use in §4 three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/c5-interior/` twice. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
 - **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** One program
   (`PUSH24/XII6/bridge.c`) covers everything beyond that.
 - **(c) Lean formalisations of written theorems that cite nothing.** First Theorem M2 (conjecture 12, the main slow

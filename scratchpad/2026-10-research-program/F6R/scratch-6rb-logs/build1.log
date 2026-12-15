@@ -1,0 +1,22 @@
+⚠ [18251/18260] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18260] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18260] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18260] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18260] Built F6R.Machine (16s)
+warning: F6R/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F6R/Machine.lean:201:8: declaration uses `sorry`
+warning: F6R/Machine.lean:206:8: declaration uses `sorry`
+warning: F6R/Machine.lean:222:8: declaration uses `sorry`
+⚠ [18258/18260] Ran F6R.Machine:irArts
+warning: F6R/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [18259/18260] Building F6R.Prog (15s)
+trace: .> LEAN_PATH=/home/claude/research/leanc/digitsum-crude/.lake/packages/Cli/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/batteries/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/Qq/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/aesop/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/importGraph/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/plausible/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean:/home/claude/research/leanc/conj10/.lake/packages/niceness-conjectures/conjectures/lean/.lake/build/lib/lean:/home/claude/research/leanc/conj6a/.lake/build/lib/lean:/home/claude/research/leanc/scratch-6rb/.lake/build/lib/lean /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/claude/research/leanc/scratch-6rb/F6R/Prog.lean -o /home/claude/research/leanc/scratch-6rb/.lake/build/lib/lean/F6R/Prog.olean -i /home/claude/research/leanc/scratch-6rb/.lake/build/lib/lean/F6R/Prog.ilean -c /home/claude/research/leanc/scratch-6rb/.lake/build/ir/F6R/Prog.c --setup /home/claude/research/leanc/scratch-6rb/.lake/build/ir/F6R/Prog.setup.json --json
+error: F6R/Prog.lean:235:11: Unknown identifier `RAM.Program`
+Some required targets logged failures:
+- F6R.Prog
+error: build failed
+exit 1

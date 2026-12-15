@@ -1,0 +1,46 @@
+[A dyadic_aux] 353 checks, 0 failures
+      (j+1)*670000 < 2^j from j = 24: 25*670000 = 16750000 < 2^24 = 16777216 (largest K for this base: 671088)
+[A dyadic_pow twin (K = 3, exact)] 3020 checks, 0 failures
+[A numeral] 5 checks, 0 failures
+      Large b := 2^24 <= LL(b-1) and LL(b-1)^670000 <= b-1 holds from e >= 5592406 (3e >= 2^24 = 16777216)
+      fall-back at e = 8000000: LL >= 24000000 gives capacity 950000 (25*950000 = 23750000 <= 23999999)
+[L short case (w * 16 * L^36 <= m)] 2058 checks, 0 failures
+      Theta_s row at L = 2^24: lhs/rhs = 0.7136
+      exponents: forcing size 28, hadd 328, hfine 263, hRc 37
+[L long case (m < w * 16 * L^36)] 6114 checks, 0 failures
+      heights: Q2 = L^189, q,U,V <= L^378, G3 <= 35 L^1134, Q3 = L^1251, B,C <= 3 L^1629, D <= 9 L^3636
+      W <= L^3639, G = K = L^3637, Theta = L^47304
+      exponents: ends size 425, middle size 2548, hfine 338413, **hadd 440287**
+      other sizes: end blocks in QS 3709, hRc 47305, b >= 192 L^36: 37
+      largest exponent of L used anywhere: 440287  (capacity 670000; ratio 1.522; at e = 8000000 capacity 950000, ratio 2.158)
+[L sensitivity: the short-case cut-off exponent] 1 checks, 0 failures
+      Theta_s = L^34: D <= 9 L^3444, Theta = L^44808, hadd L^417055  (within capacity 670000)
+      Theta_s = L^35: D <= 9 L^3540, Theta = L^46056, hadd L^428671  (within capacity 670000)
+      Theta_s = L^36: D <= 9 L^3636, Theta = L^47304, hadd L^440287  (within capacity 670000)
+      Theta_s = L^37: D <= 9 L^3732, Theta = L^48552, hadd L^451903  (within capacity 670000)
+      Theta_s = L^38: D <= 9 L^3828, Theta = L^49800, hadd L^463519  (within capacity 670000)
+      Theta_s = L^40: D <= 9 L^4020, Theta = L^52296, hadd L^486751  (within capacity 670000)
+[L cubic algebra of the long case (exact integers)] 4000 checks, 0 failures
+[B size identities and the two final inequalities] 28000 checks, 0 failures
+[B scalar_obstruction] 20000 checks, 0 failures
+[B smoothing and big_mode on small alphabets (floating point)] 4011 checks, 0 failures
+      largest ratios: ||P-f||^2 0.523, ||P-P^2||^2 0.0107, big_mode 0.312
+[F per-bin inequalities and the tightening step (exact residues, floating sums)] 56615 checks, 0 failures
+      315 blocks; the largest bin carries at least half of |E| in 289 of them (e0 = 0 in 81 of these)
+      largest ratios: (a) coefficient 1.0000, (b) drift 0.7071, (c) Weyl 0.9231, |p|/(A r) 0.5299, |e0|/(2 A r) 0.2295; expansion error 9.9e-13
+[F algebra of the tightening (exact rationals)] 109468 checks, 0 failures
+[R the contributor's own ledger (referee C's numbers)] 4 checks, 0 failures
+      declared H^300 = 10^7692000; used A^12 = H^290.4 = 10^7445856; additivity 4H^225 = 10^5769000.6; direct discards H^242 = 10^6204880
+      route A has no inequality A <= m^(1/12): its Frequency lemma has the size condition 4 G^2 (48 LL A)^7 <= m, binding is 2^63 G^4 Theta^9 <= m
+[R routes (floating point model with the exact constants; indicative)] 3 checks, 0 failures
+      A0  l1 linear, F12B frequency lemma                  needs 10^7201130 at Lambda(10^8000000); self-consistent threshold 10^7165856
+      A   l1 linear, log-free frequency lemma              needs 10^3230785 at Lambda(10^8000000); self-consistent threshold 10^3100402
+      B   uniform l^1.01 linear, log-free frequency lemma  needs 10^1601719 at Lambda(10^8000000); self-consistent threshold 10^1601719
+      route A, exact constants, at 10^8000000: log10 S = 266.1, D = 26685, W = 26703, Theta = 347113, need = 3230785
+      route A as designed (rows rounded to powers of L): L^440287 <= m; at L = 2^24 this is 10^3180950, at 10^8000000 (L = 26575425) it is 10^3268902
+[Y uniform linear lemma on small data (floating point; route B only)] 10701 checks, 0 failures
+      largest l^1.01 norm of a block's normalised transform: 6.085  (constant of the design for route B: (1222*209)^(201/202) = 240131)
+      domination |E(h)| <= sum_j env(j)|G_(h+j)|: largest difference -2.103; sum env^r* <= 20.7 (bound 1222); sum (|G_l|/m)^r* <= 4.06 (bound 205)
+      sum_{j<200000} j^(-202/201) = 12.420 <= 202
+
+TOTAL: 15 groups, 244353 checks, 0 failures

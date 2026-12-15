@@ -5,6 +5,32 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.23 Conjecture 12 for b − 1 = d·P with every cofactor d ≥ 11 and P a prime ≥ P₀(d): Theorem U, written and checked twice; d = 2, 5, 6, 10 settled outright (Proposition V); d = 4, 7, 8 open (2026-12-15 02:50–04:20 UTC; ivory and eventeo; `PUSH24/XII14/`)
+
+- **Theorem U** (the referees' recordable statement): let d ≥ 11 be an integer and P a prime with
+  P ≥ P₀(d) = 6216·d·min(d, 168,723)^(7/4), m = dP, b = m + 1. Then every digit 1 ≤ x ≤ m − 1 has J(x), K(x) < m/10,
+  so base b has no nice two-run number. **Corollary U′:** conjecture 12 holds in every base whose b − 1 has a prime factor
+  P ≥ 10.3·(b − 1)^(11/15) with cofactor (b − 1)/P ≥ 11. The smallest base in range is m = 11·P with P the first prime
+  ≥ P₀(11) ≈ 4.543·10⁶, m ≈ 4.9973·10⁷.
+- **Proposition V:** if 5 | m or m ≡ 2 (mod 4), base m + 1 has no nice number at all (digit count modulo 5; parity); so
+  the cofactors d = 2, 5, 6, 10 are settled for every odd prime P.
+- **Open:** d = 4, 7, 8 (the wall sits at m/d > m/10); the reductions proved for them (Corollaries 4, 7, 8) and the open
+  statements (O4), (O7), (O8) are in `PROOF.md` §6. For d = 1 and d = 3 the earlier lines hold from their own thresholds
+  and their finite ranges wait on the exact runs in progress. Small P below P₀(d) is open for every d.
+- **New ingredients:** Lemma W (a reflection wall: the vertices of a slow digit's parabola recur with period P, so every
+  end is ≤ P + O(qd)) and Proposition E (end bound for every cofactor d ≥ 4). Cited: [C12], and Theorem C of
+  `PUSH24/XII5` at α = 1/10 (checked twice), with the new step e₀·r | d.
+- **Referee A** (`CHECK-A.md`, reading from the proof; the referee's returned text, recorded by the director) and
+  **referee B** (`CHECK-B.md`, reading from the foundations; the same): PROVED AS STATED, no gap; neither saw the other's
+  work. Both re-derived Lemma W and the constant chase to P₀; both tested exact ends on real bases inside the range
+  (the classes of Theorem C, the multiples of P and samples, not all digits; B: m = 49,972,901, 69,253,572, 203,686,064,
+  largest ends 0.0495m, 0.0625m, 0.0625m); B tested Lemma W on 21 bases and 144 constructed wall points with 0 failures
+  (control runs with the hypothesis broken do fail). One slip (B): §0's summary omitted the open finite ranges of d = 1,
+  3; corrected in `PROOF.md` with a dated note. Scripts in `checkA/`, `checkB/`.
+- **Trust:** a written proof made here, read twice independently (two referees, one from the proof, one from the
+  foundations, neither saw the other's work), no error; not formalised; no human has read it; conditional on [C12] and
+  on Theorem C of XII-5, **whose case r > 1 has never been tested numerically by anyone** (it is vacuous in all data).
+
 ## C5.6 Conjecture 5 in Lean with the explicit threshold 216 (was 4096): `F5B.conj5_holds : Niceness.conj5`, audited (2026-12-15, audit passed 03:37 UTC; ivory and eventeo; `F5B/conj5b/`)
 
 - **Statements** (`F5B/conj5b/NOTES.md`): `F5B.theoremA : ∀ b, 216 ≤ b → ∃ K, ∀ k, K ≤ k → KFeasible b k → ∃ n, KNice b k n`;
@@ -461,6 +487,12 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
   part of the result.**
 - **Trust:** written proofs, each checked twice (the second check added 22:19 UTC); the computations are part of the result. Not in Lean. No human has
   read it. Not published: nothing excluded except `__pycache__` and binaries.
+- **Third reading** (2026-12-15, `PUSH24/XII13/CHECK-C.md`): proved as stated; one trivial gap (§10 did not state a ≠ 0,
+  which the setting of [C12] gives) and stale sentences on the finite range, both fixed in `PROOF.md` with a dated note.
+  The Hann constants behind Theorem B's thresholds (margin about 3·10⁻⁷ at M_B) were recomputed only by the second
+  referee (`CHECK-B.md`, from the definitions of h, h₂; every threshold reproduced to the integer); the first and third
+  did not. Label: checked three times.
+
 
 ## C6A.1 Conjecture 6, constructive form, proved for every b = 2ᵏ of the family with k ≥ 27: the block-reset root; written proof, checked twice (2026-12-14 15:40–18:47 UTC; ivory and eventeo; `C6A/`, `ADVISOR/2026-12-14-c6c2.md`)
 
@@ -919,6 +951,9 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   exact computation) and for b ≤ 100,000 (C12); the primes 100,001 < b − 1 < 6,880,923 are not covered, so it is
   not established for every base with b − 1 prime. For b − 1 = g·M (g ≥ 2) the classes are named, the sharp end law
   is measured only; composite b − 1 without a large prime factor: nothing. Conjecture 12 is not settled.
+- **Second reading** (2026-12-15, `PUSH24/XII7/CHECK-B.md`; the referee's returned text, recorded by the director):
+  Theorem 1, Corollary P1 and Theorem P proved as stated; no gap, no slip. Label: checked twice.
+
 
 ## C12.7 Conjecture 12: a second, compiled program for the computation, validated, and the measured cost of the bridge (2026-12-13 14:07–14:45 UTC; ivory; `PUSH24/XII6/`)
 

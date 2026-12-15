@@ -30,7 +30,7 @@ b₀ = 4096, audited (`F5/conj5/`; since 2026-12-15 with b₀ = 216, audited, `F
 threshold lowered to 20 (`contrib/lumen/c5-interior/`); and
 (later still) the digit-sum local limit theorem in its ε-form, proved in Lean and audited, for every base ≥ 2^28
 (degree 2), 2^166 (degree 3), 2^848 (degree 4) (`PUSH24/T/digitsum-low/`); and (added 2026-12-13) for conjecture 12, no nice two-run root in any base b with b − 1 a prime ≥ 6,880,923
-(written proof, checked once, with an exact computation; `PUSH24/XII7/`; and, added 2026-12-14, for b ≥ 2²⁴ in Lean and
+(written proof, checked twice, with an exact computation; `PUSH24/XII7/`; and, added 2026-12-14, for b ≥ 2²⁴ in Lean and
 audited, `F12/conj12p/`); with the computation to 1,000,000 this leaves the bases with b − 1 prime between 1,000,000 and 6,880,923 uncovered, so the conjecture is not yet established even for every base with b − 1 prime; and (added 2026-12-14) for every base
 b = 9M + 1 with M prime ≥ 10⁶ (written proofs checked three times, with computations; `PUSH24/XII9/`, `PUSH24/XII10/`), the bases
 with 111,119 ≤ M ≤ 999,983 not yet run; and (added 2026-12-14) for every base b = 3M + 1 with M prime ≥ 3,700,000 (written proofs checked twice, with
@@ -68,7 +68,7 @@ proofs. The constructive form of conjecture 6 (`conj6constructive`) is proved fo
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points: for cubes (bases 27–30) exact hits per one-repeat near miss are 0.975 against the model's 0.995; for (n, n²) at base 30 the last step is at 0.895 ± 0.031 of the fair-label rate, 2.1σ below the edge model's 0.960; the base-32 count is running | counts for cubes and for (n, n²) | no evidence at large b; a penalty of a few percent is not excluded |
-| 12 | roots made of two constant runs | open; **reduced to finitely many bases**: none with b − 1 ≥ 10^8,000,000 (contributed written proof, checked three times; for every b ≥ 10^(10⁹) + 1 also in Lean, audited, `F12B/`); **verified in every base ≤ 1,000,000** (to 100,000 by two independent programs; from 100,001 to 1,000,000 by the second program) (known before: ≤ 256, and 512); in between, partial theorems (written proofs, checked twice or three times): in every base, no nice root has both digits in the main slow family F(m) (Theorem M2, which closes the exceptional set 𝓔 of Theorem M for this family) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorems, effective bounds on the run lengths, an Eisenstein-lattice covering and a finite certificate | in Lean (audited) for b − 1 prime and b ≥ 2²⁴, and for every b ≥ 10^(10⁹) + 1 (`F12B/`); the rest not in Lean; Theorem M2 rests on the computation to base 100,000 and a finite certificate; not a proof for every base: the other slow families (g = 3 with τ = ±9, the g = 4 digits outside F(m), g = 9, g = 8) are open; an effective classification of long ends (Theorem C, written proof, checked twice) gives a short list only for m/g prime and m ≥ 7,940,196, and none for composite m; for b − 1 prime it holds from b − 1 ≥ 6,880,923 (Theorem P, written proof, checked once, with an exact computation), the range 1,000,000–6,880,923 not yet covered; for b − 1 = 9·prime proved (written, checked three times) when (b − 1)/9 ≥ 10⁶, with 111,119 ≤ (b − 1)/9 ≤ 999,983 not run; for b − 1 = 3·prime proved (written, checked twice; 3,700,000 ≤ (b − 1)/3 < 10,819,336 by a computation verified by separate code) when (b − 1)/3 ≥ 3,700,000, with 333,334 ≤ (b − 1)/3 < 3,700,000 not run |
+| 12 | roots made of two constant runs | open; **reduced to finitely many bases**: none with b − 1 ≥ 10^8,000,000 (contributed written proof, checked three times; for every b ≥ 10^(10⁹) + 1 also in Lean, audited, `F12B/`); **verified in every base ≤ 1,000,000** (to 100,000 by two independent programs; from 100,001 to 1,000,000 by the second program) (known before: ≤ 256, and 512); in between, partial theorems (written proofs, checked twice or three times): in every base, no nice root has both digits in the main slow family F(m) (Theorem M2, which closes the exceptional set 𝓔 of Theorem M for this family) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorems, effective bounds on the run lengths, an Eisenstein-lattice covering and a finite certificate | in Lean (audited) for b − 1 prime and b ≥ 2²⁴, and for every b ≥ 10^(10⁹) + 1 (`F12B/`); the rest not in Lean; Theorem M2 rests on the computation to base 100,000 and a finite certificate; not a proof for every base: the other slow families (g = 3 with τ = ±9, the g = 4 digits outside F(m), g = 9, g = 8) are open; an effective classification of long ends (Theorem C, written proof, checked twice) gives a short list only for m/g prime and m ≥ 7,940,196, and none for composite m; for b − 1 prime it holds from b − 1 ≥ 6,880,923 (Theorem P, written proof, checked twice, with an exact computation), the range 1,000,000–6,880,923 not yet covered; for b − 1 = 9·prime proved (written, checked three times) when (b − 1)/9 ≥ 10⁶, with 111,119 ≤ (b − 1)/9 ≤ 999,983 not run; for b − 1 = 3·prime proved (written, checked three times; 3,700,000 ≤ (b − 1)/3 < 10,819,336 by a computation verified by separate code) when (b − 1)/3 ≥ 3,700,000, with 333,334 ≤ (b − 1)/3 < 3,700,000 not run; for b − 1 = d·P with d ≥ 11 and P ≥ 6216·d·min(d, 168,723)^(7/4) proved (Theorem U, written, checked twice); d = 4, 7, 8 open |
 | 5 | k-nice numbers in a fixed base for all large feasible k | **closed: proved in Lean 4** as `Conj5.conj5_holds : Niceness.conj5` (every b ≥ 4096; K(b) explicit but not computable), no `sorry`, standard axioms only, and since 2026-12-15 `F5B.conj5_holds` for every b ≥ 216 (audited); and in writing with b₀ = 216 (proved in writing; three independent AI referee reports, no error; not read by a human), also every b ≥ 20 that satisfies the interior condition IC(b); and, contributed (checked twice here, 2026-12-15), every b ≥ 20 by a change of the target state marginals. Earlier, by the analytic route, three partial theorems (written proofs, checked once; proved in Lean and audited, `PUSH24/V/knice/`): the closed form of `KFeasible` (b ≥ 6); for b ≥ 5567^447 ≈ 2^5561.88 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to the minor-arc estimate `MinorArcBound`, which is open | an explicit sparse rational root whose digit counts are an exactly affine function of its offsets, solved inside the valid region and corrected by switches (the idea from an outside model); the analytic route: the comparison of the `ladder` package re-read in a fixed base | no explicit k-nice number; the bases 20–215 are in writing only; the bases below 20 are open (claimed, issue 19); the 19 bases in [21, 70] where IC fails are covered only by the contributed proof; `MinorArcBound` remains open in itself |
 
 Conjectures 2, 3 and 11 are not in the table: 2 and 3 are open here (3 is assessed in [`DEAD-ENDS.md`](DEAD-ENDS.md) §3a), and 11 is proved on the conjectures page; conjecture 2 has a
@@ -1194,7 +1194,7 @@ constants (B₁ is +324 above its rounding at α = 3/40, and H is 87.32 instead 
 because a carry breaks the digit formula when b | x², and its worked composite example (cutoff 225 fails, 500 holds).
 No human has read it.
 
-**Theorem P: conjecture 12 when b − 1 is a prime ≥ 6,880,923 (written proof, checked once, with an exact computation
+**Theorem P: conjecture 12 when b − 1 is a prime ≥ 6,880,923 (written proof, checked twice (second reading 2026-12-15), with an exact computation
 as part of the proof, 2026-12-13; not in Lean; the bases with b − 1 prime between 1,000,000 and 6,880,923 are not yet covered).** From `PUSH24/XII7/PROOF.md`: "**Theorem P.** Let m be prime, m ≥ 6,880,923. Then every digit 1 ≤ x ≤ m − 1
 has J(x) < m/10 and K(x) < m/10. Consequently **base b = m + 1 has no nice two-run number.**" (Analytic for m ≥ B_P =
 14,287,922; for the 458,509 primes 6,880,923 ≤ m < B_P by an exact computation.) It rests on "**Theorem 1 (resonant
@@ -1226,7 +1226,7 @@ at B_P has a margin of only 1.5·10⁻⁸, and the probe's K ≥ 7 convention an
 irrelevant at these sizes. Not checked by it: the inputs from `PUSH24/XII5` and the reduction (checked before), the
 data for g ≥ 2 (§5), Lemma R numerically, and the cube roots of every prime with its own code (its own root finder
 covered the sample and the nine blocks; the per-block counts agree for every prime). For bases with b − 1 prime the
-conjecture therefore holds for every b − 1 ≥ 6,880,923 (written proof, checked once, with a computation) and for b ≤ 1,000,000 (computation), but the bases with b − 1 prime between 1,000,000 and 6,880,923 are not yet covered, so it is not
+conjecture therefore holds for every b − 1 ≥ 6,880,923 (written proof, checked twice, with a computation) and for b ≤ 1,000,000 (computation), but the bases with b − 1 prime between 1,000,000 and 6,880,923 are not yet covered, so it is not
 yet established for every base with b − 1 prime. For b − 1 = g·M with g ≥ 2 Theorem 1 does not close the classes
 (`PUSH24/XII7/PROOF.md` §5). No human has read it.
 
@@ -1252,7 +1252,7 @@ statement of the design was changed and no hypothesis added. Below 2²⁴ the ex
 to the 150,299 primes 14,287,922 ≤ m ≤ 2²⁴ − 2 (3,909,158 digits, a collision in both ends for each; verified by
 separate code; `PUSH24/XII7/NOTES.md`), so Theorem P's finite part now covers every prime 6,880,923 ≤ m ≤ 16,777,214
 (the digits 1 and m − 1 by the written Lemma X). The state for prime m = b − 1: b ≥ 2²⁴, Lean (audited);
-6,880,923 ≤ m ≤ 2²⁴ − 2, written proof checked once, with an exact computation; m ≤ 1,000,000, exact computation
+6,880,923 ≤ m ≤ 2²⁴ − 2, written proof checked twice, with an exact computation; m ≤ 1,000,000, exact computation
 (every base); **still not covered: the primes 1,000,000 < m < 6,880,923** (a computation, planned), so "every base
 with b − 1 prime" is not yet claimed. No human has read the Lean statements.
 
@@ -1418,7 +1418,8 @@ larger M), and tested the closed forms (79,900 comparisons), the criterion (14,6
 points), exact ends of 30 digits above the threshold (largest 0.1094·m) and 2,000 witnesses, with no failure; slips
 only; not checked by it: Theorem 3, the C12 reduction, the witness generator. No human has read it.
 
-**The bases b = 3M + 1, M prime ≥ 3,700,000: conjecture 12 holds (written proofs, each checked twice, with
+**The bases b = 3M + 1, M prime ≥ 3,700,000: conjecture 12 holds (written proofs, each checked three times (Theorems R, D,
+C; Theorem E three times as well), with
 computations that are part of the result; 2026-12-14; `PUSH24/XII13/`; not in Lean).** In the wording of the check
 (`PUSH24/XII13/CHECK.md`), with (H) the class end bound for 𝒦₃(3M) (every class digit has J, K ≤ L − ⌈7m/100⌉; Theorem
 E above gives it for every prime M ≥ 631): **Theorem R.** Let M ≥ 3,700,000 be prime and assume (H); a nice two-run
@@ -1453,16 +1454,31 @@ primes for every digit; four cosmetic slips. It says that it saw the author's as
 Not checked by it: (H), the cited inputs, the exceptional computations and the bridge run, the recomputation of the
 A3 thresholds. Range A is checked by neither (verified by separate code). No human has read it.
 
+**Every cofactor d ≥ 11 when b − 1 = d·P with a large prime P: Theorem U (written proof, checked twice, 2026-12-15;
+`PUSH24/XII14/`; not in Lean).** In the wording of the two readings: let d ≥ 11 and P a prime with
+P ≥ P₀(d) = 6216·d·min(d, 168,723)^(7/4), m = dP; then every digit has J, K < m/10, so base dP + 1 has no nice two-run
+number. Corollary U′: this covers every base whose b − 1 has a prime factor P ≥ 10.3·(b − 1)^(11/15) with cofactor at
+least 11. Proposition V: d = 2, 5, 6, 10 have no nice number at all (parity; the digit count modulo 5). The new
+ingredient is a reflection wall (Lemma W): a slow digit repeats a cube digit by reflection about a vertex of its
+parabola, and the vertices recur with period P, so no end is longer than P + O(qd) = m/d + O(d²); this beats m/10
+exactly when d ≥ 11. It rests on [C12] and on Theorem C of `PUSH24/XII5` at α = 1/10 (checked twice), whose case r > 1
+has never been tested numerically by anyone. Open: d = 4, 7, 8 (reductions and the open statements (O4), (O7), (O8) in
+the proof's §6), and small P below P₀(d) for every d. The smallest base in range is about 5.0·10⁷; the finite range
+below the analytic threshold is still open in general, and this theorem covers within it exactly the bases its
+statement names. Two referees (one from the proof, one from the foundations, neither seeing the other's work) found
+it proved as stated, with exact ends tested on real bases inside the range (classes and samples, not all digits).
+No human has read it.
+
 **What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII13/` and the contributed bound): only finitely many
 bases: none with b − 1 ≥ 10^8,000,000 (contributed proofs: 10^(10⁹), checked twice, then 10^8,000,000 with an explicit
 deficit, checked three times), every base ≤ 1,000,000 by exact computation; in the
 finite range between, only the following families are settled from a threshold, and a bound small enough for a
-computation to meet is open. Within that range: (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked once, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
+computation to meet is open. Within that range: (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked twice, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
 most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for m/g prime, exhaustively to b = 30,001,
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
 so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
-both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
+both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) m = d·P with d ≥ 11 and P ≥ P₀(d) is closed by Theorem U above (d = 4, 7, 8 and small P open); composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
 complete proof needs the whole finite range below 10^8,000,000: by a smaller bound, by families, or both; for the bases
 with b − 1 prime it is within reach, by the computation in (1).
 
@@ -1739,5 +1755,5 @@ fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reductio
 `F12/conj12p/` and `F12B/conj12b/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root, without the running
 time), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1;
 build notes for all fifteen packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

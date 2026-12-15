@@ -325,7 +325,8 @@ static void verify_base(i64 b, long S, long X) {
             do c = (i64)(rnd() % (u64)b); while (c == a);
             int v;
             if (s % 3 == 0) v = 1 + (int)(rnd() % (u64)(L - 1));                 /* uniform */
-            else if (s % 3 == 1) { int t = r.maxK + 2; if (t > L - 1) t = L - 1; v = 1 + (int)(rnd() % (u64)t); } /* low v */
+            else if (s % 3 == 1) { int t = K[c] - 1; if (t > L - 1) t = L - 1; if (t < 1) t = 1;
+                v = 1 + (int)(rnd() % (u64)t); }   /* v < K_c where possible: exercises HIGH/AM/survivors */
             else { int t = r.maxP + 8; if (t > L - 1) t = L - 1; v = L - (int)(rnd() % (u64)t) - 1; if (v < 1) v = 1; } /* high v */
             check_cand(a, c, v, d2, d3, f2, f3); done++;
         }

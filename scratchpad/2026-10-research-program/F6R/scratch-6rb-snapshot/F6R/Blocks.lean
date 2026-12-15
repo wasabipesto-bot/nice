@@ -2,42 +2,55 @@ import F6R.Arith
 
 /-!
 # F6R.Blocks: the reusable pieces of symbolic execution (BLUEPRINT-F6R §8): the `third` block, the generic
-power loop, the LOG, CSTAR and Horner loops as closed forms of `iter`, and the frame lemma for fact lists.
+power loop (both proved), the LOG, CSTAR and Horner loops as closed forms of `iter`.
 -/
 
 namespace F6R
 
 open Niceness
 
-/-- facts about cells that a block does not write survive it -/
-theorem holds_frame {L : List (ℕ × ℕ)} {m : Mem} (l : List Op) (h : Holds L m)
-    (hd : ∀ rv ∈ L, rv.1 ∉ l.map Op.dest) : Holds L (execOps l m) := by
-  intro rv hrv
-  rw [execOps_frame l m rv.1 (hd rv hrv)]
-  exact h rv hrv
-
-theorem holds_append {L L' : List (ℕ × ℕ)} {m : Mem} : Holds (L ++ L') m ↔ Holds L m ∧ Holds L' m := by
-  unfold Holds
-  constructor
-  · intro h
-    exact ⟨fun rv hrv => h rv (List.mem_append_left _ hrv), fun rv hrv => h rv (List.mem_append_right _ hrv)⟩
-  · rintro ⟨h1, h2⟩ rv hrv
-    rcases List.mem_append.1 hrv with h | h
-    · exact h1 rv h
-    · exact h2 rv h
-
-/-- **the `third` block** -/
+/-- **the `third` block** (proved: twelve operations by one `simp`) -/
 theorem third_block (m : Mem) (hc3 : m R.c3 = 3) :
     execOps bThird m R.aR = thirdN (m R.pp) (m R.aP) (m R.aN)
       ∧ ∀ r, r ∉ [R.t, R.u, R.v, R.aR] → execOps bThird m r = m r := by
-  sorry
+  constructor
+  · simp [bThird, execOps, Op.exec, Op.val, Op.dest, thirdN, emodN, hc3,
+      R.t, R.u, R.v, R.aR, R.aP, R.aN, R.pp, R.c3]
+  · intro r hr
+    apply execOps_frame
+    simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hr
+    simp [bThird, Op.dest]
+    tauto
 
-/-- **the power loop**: `j` passes multiply `y` by `B ^ j` and lower the counter by `j` -/
+/-- **the power loop**: `j` passes multiply `y` by `B ^ j` and lower the counter by `j` (proved) -/
 theorem pow_iter (y B : ℕ) (hyB : y ≠ B) (hyi : y ≠ R.i) (hBi : B ≠ R.i) (hy1 : y ≠ R.c1)
     (m : Mem) (hc1 : m R.c1 = 1) (j : ℕ) :
     iter (bPowBody y B) j m y = m y * m B ^ j ∧ iter (bPowBody y B) j m R.i = m R.i - j
       ∧ ∀ r, r ≠ y → r ≠ R.i → iter (bPowBody y B) j m r = m r := by
-  sorry
+  induction j generalizing m with
+  | zero => simp [iter]
+  | succ j ih =>
+    have hi1 : R.i ≠ R.c1 := by decide
+    have e1 : execOps (bPowBody y B) m y = m y * m B := by
+      simp [bPowBody, execOps, Op.exec, Op.val, Op.dest, Function.update_apply, hyi]
+    have e2 : execOps (bPowBody y B) m B = m B := by
+      simp [bPowBody, execOps, Op.exec, Op.val, Op.dest, Function.update_apply, hyB.symm, hBi]
+    have e3 : execOps (bPowBody y B) m R.i = m R.i - 1 := by
+      simp [bPowBody, execOps, Op.exec, Op.val, Op.dest, Function.update_apply, hyi.symm, hc1, hy1.symm]
+    have e4 : execOps (bPowBody y B) m R.c1 = 1 := by
+      simp [bPowBody, execOps, Op.exec, Op.val, Op.dest, Function.update_apply, hy1.symm, hc1, hi1.symm]
+    have e5 : ∀ r, r ≠ y → r ≠ R.i → execOps (bPowBody y B) m r = m r := by
+      intro r h1 h2
+      simp [bPowBody, execOps, Op.exec, Op.val, Op.dest, Function.update_apply, h1, h2]
+    obtain ⟨i1, i2, i3⟩ := ih (execOps (bPowBody y B) m) e4
+    refine ⟨?_, ?_, ?_⟩
+    · show iter (bPowBody y B) j (execOps (bPowBody y B) m) y = _
+      rw [i1, e1, e2]; ring
+    · show iter (bPowBody y B) j (execOps (bPowBody y B) m) R.i = _
+      rw [i2, e3]; omega
+    · intro r h1 h2
+      show iter (bPowBody y B) j (execOps (bPowBody y B) m) r = _
+      rw [i3 r h1 h2, e5 r h1 h2]
 
 /-- **LOG** -/
 theorem log_iter (k : ℕ) (m : Mem) (hc1 : m R.c1 = 1) (hc2 : m R.c2 = 2) (hx : m R.x = 2 ^ k)

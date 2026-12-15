@@ -1,0 +1,101 @@
+Probe.lean:20:4: error: Type mismatch: After simplification, term
+  hr
+ has type
+  ¬r = R.t ∧ ¬r = R.u ∧ ¬r = R.v ∧ ¬r = R.aR
+but is expected to have type
+  ¬r = R.t ∧ ¬r = R.u ∧ ¬r = R.t ∧ ¬r = R.u ∧ ¬r = R.v ∧ ¬r = R.u ∧ ¬r = R.aR
+simp took 1.51s
+Probe.lean:16:53: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bThird, execOps, Op.exec, Op.val, Op.dest, thirdN, emodN, hc3, R.t, R.u, R.v, R.aR, R.aP, R.aN, R.pp,
+    R.c3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Probe.lean:25:71: error: Expected type must not contain free variables
+  ∀ rv ∈ fC k, rv.1 ∉ List.map Op.dest bPow1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+simp took 2.55s
+simp took 806ms
+simp took 801ms
+Probe.lean:34:52: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bPow1, execOps, Op.exec, Op.val, Op.dest, hc1, hz, R.Bm, R.i, R.c1, R.zero, R.mm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Probe.lean:35:52: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bPow1, execOps, Op.exec, Op.val, Op.dest, hmm, hz, R.Bm, R.i, R.c1, R.zero, R.mm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+type checking took 4.95s
+simp took 1.1s
+simp took 1.06s
+simp took 540ms
+simp took 560ms
+Probe.lean:52:50: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bP1, execOps, Op.exec, Op.val, Op.dest, hmu, hp2, hb, hg, hpp, h5, R.mm, R.mu, R.p2, R.t, R.b, R.gam,
+    R.pp, R.FF, R.c5, R.ss, R.EE, R.VV, F6A.mm, F6A.ss, F6A.EE, F6A.VV, FF_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Probe.lean:58:28: error: Expected type must not contain free variables
+  ∀ rv ∈ fBasic k, rv.1 ∉ List.map Op.dest bParams
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+type checking took 4.99s
+Probe.lean:64:48: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bP1, execOps, Op.exec, Op.val, Op.dest, hmu, hp2, R.mm, R.mu, R.p2, R.t, R.b, R.gam, R.pp, R.FF, R.c5,
+    R.ss, R.EE, R.VV, F6A.mm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Probe.lean:81:57: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bPowBody, execOps, Op.exec, Op.val, Op.dest, hyi.symm, hc1, hy1.symm, hi1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Probe.lean:81:105: warning: This simp argument is unused:
+  hi1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bPowBody, execOps, Op.exec, Op.val, Op.dest, Function.update_apply, hyi.symm, hc1, hy1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+cumulative profiling times:
+	attribute application 0.168ms
+	compilation (IR) 0.126ms
+	compilation (LCNF base) 17.7ms
+	compilation (LCNF impure) 0.745ms
+	compilation (LCNF mono) 1.51ms
+	congr simp thm 135ms
+	declTypeLinter 16.8ms
+	elaboration 254ms
+	fix level params 7.32ms
+	instantiate metavars 15.7ms
+	interpretation 0.301ms
+	let-to-have transformation 0.127ms
+	linting 327ms
+	norm_num 21ms
+	parsing 51.8ms
+	process pre-definitions 93.7ms
+	ring 53.8ms
+	share common exprs 58.7ms
+	simp 11.2s
+	tactic execution 922ms
+	tacticAnalysis 11.4ms
+	type checking 10.6s
+	typeclass inference 1.16s
+exit 1

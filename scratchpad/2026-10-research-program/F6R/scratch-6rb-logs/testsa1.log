@@ -1,0 +1,42 @@
+INTERNAL PANIC: Nat.pow exponent is too big
+("emodN_eq", true, 48000)
+("thirdN_eq", true, 100000)
+("thirdN_eq control (p % 3 = 2 fails somewhere)", false, 50000)
+TestsA.lean:25:56: error: Type mismatch
+  (P - N) / p
+has type
+  ℤ
+but is expected to have type
+  ℕ
+TestsA.lean:25:82: error: Type mismatch
+  (N - P + p - 1) / p
+has type
+  ℤ
+but is expected to have type
+  ℕ
+TestsA.lean:24:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℕ ℕ ℤ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+("pp_mod3_le", true, 150)
+("mu_eq", true, 150)
+("gam_eq", true, 150)
+("jj_eq", true, 151)
+("tnum_eq", true, 151)
+("FF_eq", true, 151)
+("JJ_eq", true, 151)
+("v0_eq", true, 151)
+("hh_eq", true, 150)
+("zz_eq", true, 150)
+("kap0_pair", true, 150)
+("kap0 pair, which signs occur (P>0, N>0)", true, 150)
+("kap2_nat", true, 151)
+("bet_eq", true, 151)
+("aa_eq", true, 150)
+("cc_eq", true, 150)
+("TT0_eq", true, 150)
+("TTmid_eq", true, 679)
+("TTlast_eq", true, 136)
+("TTlast_eq control (ss = 0 fails somewhere)", false, 14)
+("cstar_scan", true, 18)
+exit 1

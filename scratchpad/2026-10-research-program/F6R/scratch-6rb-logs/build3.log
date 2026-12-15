@@ -1,0 +1,24 @@
+⚠ [18251/18262] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18262] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18262] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18262] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18262] Replayed F6R.Machine
+warning: F6R/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F6R/Machine.lean:201:8: declaration uses `sorry`
+warning: F6R/Machine.lean:206:8: declaration uses `sorry`
+warning: F6R/Machine.lean:222:8: declaration uses `sorry`
+⚠ [18258/18262] Ran F6R.Machine:irArts
+warning: F6R/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18262] Built F6R.Width (14s)
+warning: F6R/Width.lean:62:8: declaration uses `sorry`
+warning: F6R/Width.lean:65:8: declaration uses `sorry`
+warning: F6R/Width.lean:68:8: declaration uses `sorry`
+warning: F6R/Width.lean:76:8: declaration uses `sorry`
+warning: F6R/Width.lean:81:8: declaration uses `sorry`
+warning: F6R/Width.lean:99:8: declaration uses `sorry`
+Build completed successfully (18262 jobs).
+exit 0

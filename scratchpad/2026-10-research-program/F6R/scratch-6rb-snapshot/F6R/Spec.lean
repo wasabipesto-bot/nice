@@ -124,6 +124,45 @@ theorem segOK_loop {k i x n : ℕ} {body : List Op} {acc : List ℕ} (hk : 1 ≤
     (hn : n ≤ 2 ^ k) (h : LoopOK k i x body acc n) : SegOK k i := by
   sorry
 
+/-! ## Frame lemmas for fact lists -/
+
+/-- facts about cells that a block does not write survive it -/
+theorem holds_frame {L : List (ℕ × ℕ)} {m : Mem} (l : List Op) (h : Holds L m)
+    (hd : ∀ rv ∈ L, rv.1 ∉ l.map Op.dest) : Holds L (execOps l m) := by
+  intro rv hrv
+  rw [execOps_frame l m rv.1 (hd rv hrv)]
+  exact h rv hrv
+
+/-- the same with the side condition as a closed Boolean (`hL` by `rfl`, `hd` by `decide +kernel`): the
+cells of a fact list do not depend on `k`, its values do, and `decide` refuses free variables -/
+theorem holds_frame' {L : List (ℕ × ℕ)} {m : Mem} (l : List Op) (h : Holds L m) {regs : List ℕ}
+    (hL : L.map Prod.fst = regs)
+    (hd : (regs.all fun r => !(l.map Op.dest).contains r) = true) : Holds L (execOps l m) := by
+  refine holds_frame l h ?_
+  intro rv hrv hmem
+  have h1 : rv.1 ∈ regs := hL ▸ List.mem_map.2 ⟨rv, hrv, rfl⟩
+  have h2 := List.all_eq_true.1 hd rv.1 h1
+  simp at h2
+  obtain ⟨o, ho, hod⟩ := List.mem_map.1 hmem
+  exact h2 o ho hod
+
+theorem holds_append {L L' : List (ℕ × ℕ)} {m : Mem} : Holds (L ++ L') m ↔ Holds L m ∧ Holds L' m := by
+  unfold Holds
+  constructor
+  · intro h
+    exact ⟨fun rv hrv => h rv (List.mem_append_left _ hrv), fun rv hrv => h rv (List.mem_append_right _ hrv)⟩
+  · rintro ⟨h1, h2⟩ rv hrv
+    rcases List.mem_append.1 hrv with h | h
+    · exact h1 rv h
+    · exact h2 rv h
+
+/-- the cells of the cumulative fact lists (they do not depend on `k`) -/
+theorem fst_fConsts : fConsts.map Prod.fst = fConsts.map Prod.fst := rfl
+theorem fst_fBasic (k : ℕ) : (fBasic k).map Prod.fst = (fBasic 0).map Prod.fst := rfl
+theorem fst_fParams (k : ℕ) : (fParams k).map Prod.fst = (fParams 0).map Prod.fst := rfl
+theorem fst_fC (k : ℕ) : (fC k).map Prod.fst = (fC 0).map Prod.fst := rfl
+theorem fst_fPow (k : ℕ) : (fPow k).map Prod.fst = (fPow 0).map Prod.fst := rfl
+
 /-! ## The seventeen value statements (legs B, C, D) -/
 
 /-- the pass counts are at most `2 ^ k` -/
@@ -151,7 +190,21 @@ theorem ops6 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 6 bFlag := by
 /-- CSTAR: `cstar k` passes -/
 theorem loop7 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
     LoopOK k 7 R.flag bCstarBody [R.cst] (F6A.cstar k) := by sorry
-theorem ops8 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 8 bPow1 := by sorry
+/-- entry of the loop for `Bm` (**proved: the model for the straight blocks**: frame the old facts by
+`holds_frame'`, read each new cell by `simp`) -/
+theorem ops8 (k : ℕ) (_hk : 36 ≤ k) (_h4 : ¬ 4 ∣ k) : OpsOK k 8 bPow1 := by
+  intro m h
+  have hfr : Holds (fC k) (execOps bPow1 m) := holds_frame' bPow1 h (fst_fC k) (by decide +kernel)
+  have hc1 : m R.c1 = 1 := h (R.c1, 1) (by simp [facts, fC, fParams, fBasic, fConsts])
+  have hz : m R.zero = 0 := h (R.zero, 0) (by simp [facts, fC, fParams, fBasic, fConsts])
+  have hmm : m R.mm = F6A.mm k := h (R.mm, F6A.mm k) (by simp [facts, fC, fParams, fBasic, fConsts])
+  show Holds (fC k ++ [(R.Bm, 1), (R.i, F6A.mm k)]) (execOps bPow1 m)
+  refine holds_append.2 ⟨hfr, ?_⟩
+  intro rv hrv
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hrv
+  rcases hrv with rfl | rfl
+  · simp [bPow1, execOps, Op.exec, Op.val, Op.dest, hc1, hz, R.Bm, R.i, R.c1, R.zero, R.mm]
+  · simp [bPow1, execOps, Op.exec, Op.val, Op.dest, hmm, hz, R.Bm, R.i, R.c1, R.zero, R.mm]
 /-- `Bm = b ^ m`: `m` passes -/
 theorem loop9 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
     LoopOK k 9 R.i (bPowBody R.Bm R.b) [R.Bm] (F6A.mm k) := by sorry

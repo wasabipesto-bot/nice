@@ -21,8 +21,9 @@ def kadm : List ℕ := ((List.range 100).map (· + 36)).filter (fun k => k % 4 �
   (List.range 50).flatMap fun P => (List.range 50).map fun N => thirdN p P N == F6A.third p ((P : ℤ) - N))
 #eval rep "thirdN_eq control (p % 3 = 2 fails somewhere)" ((((List.range 60).map (· + 1)).filter (fun p => p % 3 = 2)).flatMap fun p =>
   (List.range 50).flatMap fun P => (List.range 50).map fun N => thirdN p P N == F6A.third p ((P : ℤ) - N))
-#eval rep "ediv_pair" (((List.range 30).map (· + 1)).flatMap fun p => (List.range 70).flatMap fun P =>
-  (List.range 70).map fun N => (((P : ℤ) - N) / p) == Int.ofNat ((P - N) / p) - Int.ofNat ((N - P + p - 1) / p))
+#eval rep "ediv_pair" (((List.range 30).map (· + 1)).flatMap fun (p : ℕ) => (List.range 70).flatMap fun (P : ℕ) =>
+  (List.range 70).map fun (N : ℕ) =>
+    (((P : ℤ) - (N : ℤ)) / (p : ℤ)) == Int.ofNat ((P - N) / p) - Int.ofNat ((N - P + p - 1) / p))
 -- parameters, every k = 1..150
 #eval rep "pp_mod3_le" (ks.map fun k => decide (pp k % 3 ≤ 1))
 #eval rep "mu_eq" (ks.map fun k => mu k == 15 - k % 2 * 10)
@@ -70,24 +71,58 @@ def kadm : List ℕ := ((List.range 100).map (· + 36)).filter (fun k => k % 4 �
 #eval rep "unit: m (s-1) + 2 < 2^k, 4k ≤ U k, 3k < U k" (kadm.map fun k =>
   decide (mm k * (ss k - 1) + 2 < 2 ^ k ∧ 4 * k ≤ U k ∧ k * mm k * ss k < U k ∧ k * (LL k - 3) < U k))
 
--- blocks, on function memories
+-- blocks. `execOps` on function memories re-evaluates shared values when it is interpreted (exponential in
+-- the block length: a test artifact), so the function-memory tests are small; the same statements are
+-- tested for many passes on arrays (`opsA`, which agrees with `RAM.step`: `Tests.lean`).
 def mem (l : List (ℕ × ℕ)) : Mem := fun r => ((l.find? (fun rv => rv.1 == r)).map Prod.snd).getD 0
 
-#eval rep "third_block" ([7, 15, 31, 63, 127, 255].flatMap fun p => (List.range 25).flatMap fun P =>
-  (List.range 25).map fun N =>
+def opA (m : Array ℕ) : Op → Array ℕ
+  | .const d v => m.set! d v
+  | .add d x y => m.set! d (m[x]! + m[y]!)
+  | .sub d x y => m.set! d (m[x]! - m[y]!)
+  | .mul d x y => m.set! d (m[x]! * m[y]!)
+  | .div d x y => m.set! d (m[x]! / m[y]!)
+  | .mod d x y => m.set! d (m[x]! % m[y]!)
+def opsA (l : List Op) (m : Array ℕ) : Array ℕ := l.foldl opA m
+def iterA (body : List Op) : ℕ → Array ℕ → Array ℕ
+  | 0, m => m
+  | n + 1, m => iterA body n (opsA body m)
+def arr (l : List (ℕ × ℕ)) : Array ℕ := l.foldl (fun a rv => a.set! rv.1 rv.2) (Array.replicate R.top 0)
+
+#eval rep "third_block (function memory)" ([7, 15, 31, 63].flatMap fun p => (List.range 5).flatMap fun P =>
+  (List.range 5).map fun N =>
     let m := mem [(R.c3, 3), (R.pp, p), (R.aP, 7 * P), (R.aN, 5 * N), (R.t, 99), (R.u, 98), (R.v, 97)]
-    execOps bThird m R.aR == thirdN p (7 * P) (5 * N) && execOps bThird m R.aP == 7 * P
-      && execOps bThird m R.pp == p)
-#eval rep "pow_iter" ((List.range 12).flatMap fun j => [(R.p2, R.c2), (R.X, R.b), (R.Rr, R.Bm)].map fun yB =>
+    execOps bThird m R.aR == thirdN p (7 * P) (5 * N))
+#eval rep "third_block (array)" ([7, 15, 31, 63, 127, 255, 2 ^ 37 - 1, 2 ^ 38 - 1].flatMap fun p =>
+  (List.range 40).flatMap fun P => (List.range 40).map fun N =>
+    let m := arr [(R.c3, 3), (R.pp, p), (R.aP, 7 * P * p / 11), (R.aN, 5 * N * p / 13), (R.t, 99)]
+    let m' := opsA bThird m
+    m'[R.aR]! == thirdN p (7 * P * p / 11) (5 * N * p / 13) && m'[R.aP]! == m[R.aP]! && m'[R.pp]! == p)
+#eval rep "pow_iter (function memory)" ((List.range 4).flatMap fun j => [(R.p2, R.c2), (R.X, R.b), (R.Rr, R.Bm)].map fun yB =>
     let m := mem [(R.c1, 1), (yB.1, 3), (yB.2, 5), (R.i, 7)]
     iter (bPowBody yB.1 yB.2) j m yB.1 == 3 * 5 ^ j && iter (bPowBody yB.1 yB.2) j m R.i == 7 - j)
-#eval rep "log_iter" ((List.range 20).flatMap fun k => (List.range (k + 1)).map fun j =>
+#eval rep "pow_iter (array)" ((List.range 40).flatMap fun j => [(R.p2, R.c2), (R.X, R.b), (R.Rr, R.Bm)].map fun yB =>
+    let m := arr [(R.c1, 1), (yB.1, 3), (yB.2, 5), (R.i, 17)]
+    (iterA (bPowBody yB.1 yB.2) j m)[yB.1]! == 3 * 5 ^ j && (iterA (bPowBody yB.1 yB.2) j m)[R.i]! == 17 - j)
+#eval rep "log_iter (function memory)" ((List.range 6).flatMap fun k => (List.range (min k 3 + 1)).map fun j =>
     let m := mem [(R.c1, 1), (R.c2, 2), (R.x, 2 ^ k), (R.flag, 2 ^ k - 1), (R.k, 4)]
     iter bLogBody j m R.x == 2 ^ (k - j) && iter bLogBody j m R.k == 4 + j
       && iter bLogBody j m R.flag == 2 ^ (k - j) - 1)
-#eval rep "cstar_iter" ((List.range 30).flatMap fun j => [(1000, 16), (40000, 5), (7, 100)].map fun Xb =>
+#eval rep "log_iter (array)" ((List.range 60).flatMap fun k => (List.range (k + 1)).map fun j =>
+    let m := iterA bLogBody j (arr [(R.c1, 1), (R.c2, 2), (R.x, 2 ^ k), (R.flag, 2 ^ k - 1), (R.k, 4)])
+    m[R.x]! == 2 ^ (k - j) && m[R.k]! == 4 + j && m[R.flag]! == 2 ^ (k - j) - 1)
+#eval rep "cstar_iter (function memory)" ((List.range 2).flatMap fun j => [(1000, 16), (40000, 5), (7, 100)].map fun Xb =>
     let m := mem [(R.c1, 1), (R.X, Xb.1), (R.b, Xb.2), (R.flag, (Xb.1 + 1 - 1 ^ 5) * (Xb.2 + 1 - 1))]
     iter bCstarBody j m R.cst == j
       && iter bCstarBody j m R.flag == (Xb.1 + 1 - (j + 1) ^ 5) * (Xb.2 + 1 - (j + 1)))
+#eval rep "cstar_iter (array)" ((List.range 60).flatMap fun j => [(1000, 16), (40000, 5), (7, 100), (2 ^ 40, 2 ^ 20)].map fun Xb =>
+    let m := iterA bCstarBody j (arr [(R.c1, 1), (R.X, Xb.1), (R.b, Xb.2), (R.flag, (Xb.1 + 1 - 1 ^ 5) * (Xb.2 + 1 - 1))])
+    m[R.cst]! == j && m[R.flag]! == (Xb.1 + 1 - (j + 1) ^ 5) * (Xb.2 + 1 - (j + 1)))
+-- horner_iter on the real stage-15 memory is covered by `TestsS.lean` (stage 16 = hsum k (ss k - 1)); here
+-- the closed form of every pass at k = 14, 15, 18
+def stage15 (k : ℕ) : Array ℕ := arr (facts k 15)
+#eval rep "horner_iter (array, every pass)" ([14, 15, 18].flatMap fun k => (List.range (ss k)).map fun j =>
+    let m := iterA bHornerBody j (stage15 k)
+    m[R.S]! == hsum k j && m[R.n1]! == N1 k + j * (3 * DD k ^ 2) && m[R.i]! == ss k - 1 - j)
 
 end F6R.Test

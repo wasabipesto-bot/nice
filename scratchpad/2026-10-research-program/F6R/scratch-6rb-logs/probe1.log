@@ -1,0 +1,17 @@
+Probe.lean:9:8: warning: declaration uses `sorry`
+Probe.lean:23:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b + c - 5181*d ≥ 1
+  a ≥ 0
+  a - d ≤ 0
+  22*a - c ≥ -1
+  82*a - b ≥ 0
+where
+ a := ↑X
+ b := ↑c1
+ c := ↑c2
+ d := ↑Y
+exit 1

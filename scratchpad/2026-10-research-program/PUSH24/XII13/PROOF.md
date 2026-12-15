@@ -2,6 +2,13 @@
 
 *Independently checked 2026-12-14 (`CHECK.md`: no error; the checker's own case-by-case assembly of Theorem C matches §10; class lists, thresholds and the bounds of Theorem D recomputed; all 199,268 and 524,508 witnesses of the exceptional digits verified by its own code; a counterexample search on 300 primes from 4.42·10⁷ to 9.9·10⁸ with exact ends: none). **The bridge run that this text calls "not run" was run on 2026-12-14 after the maintainer allowed it** (`bridgeB.out`, `bridgeB.sample`: every prime 10,819,336 ≤ M < 44,184,955, 1,956,491 primes, 24,414,730 digits, no digit-end undecided) and audited by the checker (its own prime count; its own digit lists and exact ends on 6,000 primes of the range). **So the threshold of Theorem C is M ≥ 10,819,336.** The checked text is kept unchanged as `PROOF-v1.md`; this file differs from it only by this note. To be read into the text below: every sentence saying "not run" for that bridge or "no independent check" is superseded; the thresholds are evaluated in floating point with margins down to 1.15·10⁻⁹ (the checker reproduced each to the integer); §9 and `thresholds.out` state different bounds for |D| (harmless); the step behind "λ₃M − 3" is not written out. The hypothesis (H) is Theorem E of `PUSH24/XII12` (checked once). Still to compute for the family: the class-restricted prober on 3,700,000 ≤ M < 10,819,336 and all digits below. Note added 2026-12-14 19:03 UTC.*
 
+*Third reading 2026-12-15 (`CHECK-C.md`; note added 04:23 UTC): proved as stated. Filled here: §10 now says a ≠ 0 (the
+setting of [C12]). The sentences of §0, §11 and §12 that say the finite range was not run, or that no independent check
+exists, are marked as superseded by the notes above. The Hann constants behind Theorem B's thresholds (margin about
+3·10⁻⁷ at M_B, so M_B depends on their sixth digit) were recomputed only by the second referee (`CHECK-B.md`, experiment 2,
+`checkB/mycert.py`, from the definitions of h, h₂), who reproduced every Theorem B threshold to the integer; the first and
+third readings did not recompute them.*
+
 **What is reached.** Under the hypothesis **(H)** on the class 𝒦₃ (the other prover's statement, §0), for every prime
 **M ≥ M₃ = 44,184,955** the base b = 3M + 1 has no nice two-run number (Theorem C). For the primes
 3,700,000 ≤ M < M₃ a reduction is proved (Theorem R): a nice two-run number must contain a digit of an explicit
@@ -12,12 +19,12 @@ being written: `PUSH24/XII12/CHECK.md`, 17:55 UTC; I have read its statement, no
 **for every prime M ≥ 44,184,955 the base 3M + 1 has no nice two-run number** (Corollary C′, §10).
 
 **What is not reached.** (i) (H) itself is assumed, not proved here. (ii) The finite range below M₃ is designed and
-costed but **not run**: 1,956,491 primes 10,819,336 ≤ M < M₃ where, after Computation X₂ (run), only the digits with
+costed but **not run** when this was written (run since: the notes at the top): 1,956,491 primes 10,819,336 ≤ M < M₃ where, after Computation X₂ (run), only the digits with
 x³ ≡ ±τ, τ ≤ 22, are left (Theorem R(c); about 7 minutes of CPU, measured on three slices; its launch was declined
 by the harness, so it stayed a design); 451,955 primes 3,700,000 ≤ M < 10,819,336 for the prober on the 158 + 6
 listed classes (about 1.1 core-hours); and 234,732 primes 333,334 ≤ M < 3,700,000 where no classification is
 available at the bar 7/100 and every digit has to be examined (about 232 core-hours of the exact program of XII-6).
-(iii) Nothing is in Lean. No independent check of this file has been made.
+(iii) Nothing is in Lean. No independent check of this file had been made when it was written (three since: the notes at the top).
 
 **The goal as posed is true on all the data** (kill test KT-0, §12: 199 bases, m from 10⁵ to 1.59·10⁷, every digit): the
 largest end of a digit outside 𝒦₃ is 0.0565·m (class (1; ±2), law m/18), below the bar 0.07·m; no digit with 3 ∤ x
@@ -733,7 +740,8 @@ if |τ(x)| ≤ 10, Theorem A1 (M₃ = M_{A1}(10) ≥ M_{A1}(|τ|)). Contradictio
 *(S1).* x ∈ 𝒦₃: (H). x ∈ 𝒮 ∖ 𝒦₃: Theorem A3 at the bar 13/100 (M ≥ M_S1), or Lemma E for x ∈ {3, m − 3}: both ends
 ≤ U − 1 ≤ L − E. x ∉ 𝒮: (S2) and E − 1 ≤ L − E.
 *(S3).* Theorem D (M ≥ M_D).
-*The words.* Let n = [a]^u [c]^v be nice: u + v = L, u ≤ K(a), v ≤ J(c) ([C12]). c ≠ 0 (J(0) = 0 < v). A digit of
+*The words.* Let n = [a]^u [c]^v be nice: u + v = L, u ≤ K(a), v ≤ J(c) ([C12]). a ≠ 0 (n has exactly L digits in the
+setting of [C12]). c ≠ 0 (J(0) = 0 < v). A digit of
 {m, M, 2M} has run ≤ 7: K(m) = 2, J(m) ≤ 1, and for x ∈ {M, 2M}, m ∤ x² and gcd(x², m) = M, so its run is ≤ m/M + 4 = 7
 ([X8.2c]). If a digit is in {m, M, 2M} or outside 𝒮, its run is ≤ E − 1 (by (S2); 7 ≤ E − 1), so the other run is
 ≥ L − E + 1 > 7, the other digit is a digit x with 1 ≤ x ≤ m − 1, M ∤ x, and (S1) bounds its run by L − E:
@@ -755,7 +763,7 @@ violates P* at a prime M ≥ 10,819,336 is one of 1, 2, m − 1, m − 2 (Lemma 
 (the argument of §9 with the 49 classes and the threshold 10,819,336; the cubes among the listed |τ| are again 1
 and 8), all of which have both ends ≤ E − 1. ∎
 
-## 11. The finite range (designed, implemented, validated, costed; not run)
+## 11. The finite range (designed, implemented, validated, costed; not run when written: see the notes at the top)
 
 | range of M (prime) | primes | what has to be done | cost |
 |---|---|---|---|
@@ -804,7 +812,7 @@ on 32 bases (3,772).
 | Computation X: 48,030 primes, 99,634 digits, a collision in both ends of each | **computed (finite, part of the proof)**: `compX.sh`, witnesses re-checked |
 | Theorem C (M ≥ 44,184,955, under (H)); Theorem R (M ≥ 3,700,000, under (H)) | **proved**, given all of the above |
 | Computation X₂ (126,026 primes ≥ 10,819,336, 262,254 digits), for Theorem R(c) | **computed (finite, part of R(c))**: `compX2.sh`, witnesses re-checked |
-| the finite range M < 44,184,955 | **open**: designed and costed, not run |
+| the finite range M < 44,184,955 | **open** when written; since run for 3,700,000 ≤ M < 44,184,955 (bridge run and range A: the notes at the top); 333,334 ≤ M < 3,700,000 still open |
 | every digit outside 𝒦₃ has both ends < 0.07·m (the goal (G) as posed) | **measured only** (KT-0); proved here for every digit outside 𝒮 (M ≥ M₃), not for (1; ±t), 2 ≤ t ≤ 6 |
 | the largest ends: 𝒦₃ 0.1112·m; (1; ±2) 0.0565·m; nothing else reaches m/25 | **measured only** (KT-0) |
 

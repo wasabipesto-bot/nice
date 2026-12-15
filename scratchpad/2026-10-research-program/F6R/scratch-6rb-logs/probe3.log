@@ -1,0 +1,63 @@
+[17, 3, 24, 2, 99, 2, 9, 10, 2, 2, 2, 2, 2, 2, 28, 20, 31]
+257
+273
+15
+8
+8
+99
+12
+[4, 21, 19, 30, 29, 48, 47, 48, 47, 49, 48, 50, 49, 51, 50, 54, 51, 1]
+true
+@Nat.size_le : ∀ {m n : ℕ}, m.size ≤ n ↔ m < 2 ^ n
+Nat.lt_size_self : ∀ (n : ℕ), n < 2 ^ n.size
+@Nat.size_le_size : ∀ {m n : ℕ}, m ≤ n → m.size ≤ n.size
+@Nat.lt_log2_self : ∀ {n : ℕ}, n < 2 ^ (n.log2 + 1)
+@Nat.size_pow : ∀ {n : ℕ}, (2 ^ n).size = n + 1
+Nat.size_zero : Nat.size 0 = 0
+@List.getElem?_set_self : ∀ {α : Type u_1} {l : List α} {i : ℕ} {a : α}, i < l.length → (l.set i a)[i]? = some a
+@List.getElem?_set_ne : ∀ {α : Type u_1} {l : List α} {i j : ℕ}, i ≠ j → ∀ {a : α}, (l.set i a)[j]? = l[j]?
+@List.getElem?_append_left : ∀ {α : Type u_1} {l₁ l₂ : List α} {i : ℕ}, i < l₁.length → (l₁ ++ l₂)[i]? = l₁[i]?
+@List.getElem?_append_right : ∀ {α : Type u_1} {l₁ l₂ : List α} {i : ℕ},
+  l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?
+@List.getElem?_cons_succ : ∀ {α : Type u_1} {a : α} {i : ℕ} {l : List α}, (a :: l)[i + 1]? = l[i]?
+@List.getElem?_eq_none : ∀ {α : Type u_1} {l : List α} {i : ℕ}, l.length ≤ i → l[i]? = none
+@Nat.findGreatest_eq_iff : ∀ {m k : ℕ} {P : ℕ → Prop} [inst : DecidablePred P],
+  Nat.findGreatest P k = m ↔ m ≤ k ∧ (m ≠ 0 → P m) ∧ ∀ ⦃n : ℕ⦄, m < n → n ≤ k → ¬P n
+@Nat.findGreatest_spec : ∀ {m : ℕ} {P : ℕ → Prop} [inst : DecidablePred P] {n : ℕ},
+  m ≤ n → P m → P (Nat.findGreatest P n)
+@Nat.findGreatest_is_greatest : ∀ {k : ℕ} {P : ℕ → Prop} [inst : DecidablePred P] {n : ℕ},
+  Nat.findGreatest P n < k → k ≤ n → ¬P k
+@Nat.findGreatest_le : ∀ {P : ℕ → Prop} [inst : DecidablePred P] (n : ℕ), Nat.findGreatest P n ≤ n
+@Nat.lt_two_pow_self : ∀ {n : ℕ}, n < 2 ^ n
+@Nat.pow_div : ∀ {x m n : ℕ}, n ≤ m → 0 < x → x ^ m / x ^ n = x ^ (m - n)
+Nat.choose_two_right : ∀ (n : ℕ), n.choose 2 = n * (n - 1) / 2
+Int.emod_emod_of_dvd : ∀ (n : ℤ) {m k : ℤ}, m ∣ k → n % k % m = n % m
+@Int.toNat_of_nonneg : ∀ {a : ℤ}, 0 ≤ a → ↑a.toNat = a
+Int.emod_nonneg : ∀ (a : ℤ) {b : ℤ}, b ≠ 0 → 0 ≤ a % b
+Int.emod_lt_of_pos : ∀ (a : ℤ) {b : ℤ}, 0 < b → a % b < b
+Int.natCast_div : ∀ (m n : ℕ), ↑(m / n) = ↑m / ↑n
+Int.natCast_mod : ∀ (m n : ℕ), ↑(m % n) = ↑m % ↑n
+Int.sub_emod : ∀ (a b n : ℤ), (a - b) % n = (a % n - b % n) % n
+@Int.ediv_emod_unique : ∀ {a b r q : ℤ}, 0 < b → (a / b = q ∧ a % b = r ↔ r + b * q = a ∧ 0 ≤ r ∧ r < b)
+@Function.update_of_ne : ∀ {α : Sort u_1} {β : α → Sort u_2} [inst : DecidableEq α] {a a' : α},
+  a ≠ a' → ∀ (v : β a') (f : (a : α) → β a), Function.update f a' v a = f a
+@Function.update_self : ∀ {α : Sort u_1} {β : α → Sort u_2} [inst : DecidableEq α] (a : α) (v : β a)
+  (f : (a : α) → β a), Function.update f a v a = v
+@Finset.sum_range_succ : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),
+  ∑ x ∈ Finset.range (n + 1), f x = ∑ x ∈ Finset.range n, f x + f n
+@Finset.sum_range_succ' : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),
+  ∑ k ∈ Finset.range (n + 1), f k = ∑ k ∈ Finset.range n, f (k + 1) + f 0
+@F6A.toNat_emod : ∀ {p : ℕ}, 1 ≤ p → ∀ (y : ℤ), ↑(y % ↑p).toNat = y % ↑p ∧ (y % ↑p).toNat < p
+@F6A.third_lt : ∀ {p : ℕ}, 1 ≤ p → ∀ (y : ℤ), F6A.third p y < p
+@F6A.pp_mod : ∀ {k : ℕ},
+  1 ≤ k → (F6A.pp k % 3 = if k % 2 = 0 then 0 else 1) ∧ F6A.pp k % 2 = 1 ∧ (¬4 ∣ k → F6A.pp k % 5 ≠ 0)
+F6A.pp_succ : ∀ (k : ℕ), F6A.pp k + 1 = 2 ^ k
+@F6A.par_even : ∀ {k : ℕ}, 1 ≤ k → k % 2 = 0 → F6A.mu k = 15 ∧ F6A.gam k = 3 ∧ F6A.pp k % 3 = 0
+@F6A.side_of_ge : ∀ {k : ℕ}, 36 ≤ k → ¬4 ∣ k → F6A.Side k
+@F6A.coef_range : ∀ {k : ℕ},
+  F6A.Side k →
+    F6A.hh k < F6A.pp k ∧ 1 ≤ F6A.zz k ∧ F6A.zz k < F6A.pp k ∧ F6A.DD k < F6A.pp k ∧ ∀ (ι : ℕ), F6A.TT k ι < F6A.pp k
+F6A.mm_pos : ∀ (k : ℕ), 0 < F6A.mm k
+F6A.z_cstar_pow : ∀ (k : ℕ), F6A.cstar k ^ 5 ≤ 2 ^ (k * F6A.tnum k)
+@F6A.m_dvd : ∀ {k : ℕ}, F6A.Side k → 4 ∣ F6A.mm k ∧ 40 ≤ F6A.mm k
+exit 0
