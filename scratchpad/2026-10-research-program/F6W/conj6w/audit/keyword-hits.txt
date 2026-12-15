@@ -1,0 +1,34 @@
+src/F6W13.lean:11:set_option maxRecDepth 20000
+src/F6W13.lean:12:set_option maxHeartbeats 0
+src/F6W13.lean:13:set_option exponentiation.threshold 10000
+src/F6W13.lean:19:  apply certify (j := 3277) (k := 4915) <;> decide +kernel
+src/F6W7.lean:11:set_option maxRecDepth 20000
+src/F6W7.lean:12:set_option maxHeartbeats 0
+src/F6W7.lean:13:set_option exponentiation.threshold 10000
+src/F6W7.lean:19:  apply certify (j := 51) (k := 77) <;> decide +kernel
+src/AtPin.lean:8:set_option maxRecDepth 5000
+src/AtPin.lean:9:set_option exponentiation.threshold 2048
+src/F6W3.lean:11:set_option maxRecDepth 20000
+src/F6W3.lean:12:set_option maxHeartbeats 0
+src/F6W3.lean:13:set_option exponentiation.threshold 10000
+src/F6W3.lean:19:  apply certify (j := 3) (k := 5) <;> decide +kernel
+src/F6W5.lean:11:set_option maxRecDepth 20000
+src/F6W5.lean:12:set_option maxHeartbeats 0
+src/F6W5.lean:13:set_option exponentiation.threshold 10000
+src/F6W5.lean:19:  apply certify (j := 13) (k := 19) <;> decide +kernel
+src/Witness.lean:69:set_option maxRecDepth 5000
+src/Witness.lean:70:set_option maxHeartbeats 3000000
+src/Witness.lean:71:set_option exponentiation.threshold 2048
+src/Witness.lean:74:  apply certify (j := 205) (k := 307) <;> decide +kernel
+src/Witness.lean:83:  apply certify (j := 410) (k := 614) <;> decide +kernel
+src/Witness.lean:92:  apply certify (j := 205) (k := 307) <;> decide +kernel
+src/Witness.lean:109:  have hs : n11^2 < 2048^819 := by decide +kernel
+src/Witness.lean:110:  have hc : n11^3 < 2048^1229 := by decide +kernel
+src/Witness.lean:111:  have e₁ := expand_eq (by decide : 2 ≤ 2048) 819 _ hs
+src/Witness.lean:112:  have e₂ := expand_eq (by decide : 2 ≤ 2048) 1229 _ hc
+src/Witness.lean:114:  refine ⟨?_, by decide +kernel, by decide +kernel⟩
+src/Witness.lean:118:  decide +kernel
+src/F6W6.lean:11:set_option maxRecDepth 20000
+src/F6W6.lean:12:set_option maxHeartbeats 0
+src/F6W6.lean:13:set_option exponentiation.threshold 10000
+src/F6W6.lean:19:  apply certify (j := 26) (k := 38) <;> decide +kernel

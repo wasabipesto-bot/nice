@@ -1,5 +1,12 @@
 # XII-2, round 3: g = 3 (τ = ±9) and the g = 4 digits outside F(m)
 
+*Corrections 2026-12-15 03:05 UTC, from the second reading `READING-B-M3.md` (proved as stated, no gap; three slips).
+Nothing used elsewhere changes. (1) Lemma E′_τ step 3: the line that makes the last term small is added. (2) The proof
+of Theorem M3 no longer cites "b = 100,001 ≡ 1 (mod 5)": that base has 3 ∤ m, so G3 is empty there. (3) The measured
+count of 66 end-passing G3–G3 pairs (§2) is right: `check3.out` part M reports 68 because it counts the `PAIR` lines
+of every `kt3*.out` file, and the pairs at b = 14,164 and b = 14,980 appear in both `kt3_12001_20000.out` and
+`kt3_g3_12001_20000.out` (overlapping chunks); 66 are distinct.*
+
 The proof builds on `PROOF.md` (Lemmas 5, N, P, Sq′ = Lemma Sq of `PROOF2.md`; Theorem M) and on [C12] (the reduction
 and the computation to b = 100,000). Checks are in `check3.py`, with part letters in brackets and output in
 `check3.out`; the enumeration is in `KILLTEST3.md`.
@@ -35,7 +42,8 @@ at (S ± e)/2 coincide for e = e₀ or for e = E.
    ψ(k₂(E)) − ψ(k₂(e₀)) ≡ Θ := τG/(8m) − τs′/(2m²), with G = s′(2e₀ + s′ − 4).
 2. **No wrap.** G ≤ s′(3s′ − 4) < 3s′² ≤ 4m/|τ|, so |τ|G/(8m) < 1/2 and ‖Θ‖ = |Θ|.
 3. **Large enough.** |Θ| ≥ λ(E) ⇔ G/8 − s′/(2m) ≥ E(1 + 1/m). Since s′ ≥ 16 and e₀ ≥ 1,
-   G/8 − (e₀ + s′)(1 + 1/m) − s′/(2m) ≥ s′(s′ − 12)/8 + e₀(s′/4 − 1) − (e₀ + 2s′)/m > 0.
+   G/8 − (e₀ + s′)(1 + 1/m) − s′/(2m) ≥ s′(s′ − 12)/8 + e₀(s′/4 − 1) − (e₀ + 2s′)/m > 0
+   (the last term is small: e₀ ≤ s′ and 3s′² ≤ 4m/|τ| ≤ 4m give 3s′/m ≤ 3√(4/(3m)) < 0.5 for m ≥ 50).
 4. If neither pair collided, Lemma P_τ would put both ψ values in the same window of length λ(E) (windows are
    nested), so ‖Θ‖ < λ(E). This contradicts step 3. ∎
 
@@ -99,7 +107,8 @@ explicit set 𝓔₃ of M ≥ 33,334 (3 ∤ M) for which none of the following h
 2. **Transverse.** Some prime D ∥ M′ satisfies T3(D, M); then 0.58M + 6 < (3M + 1)/5.
 3. **Square factors.** Some prime D ≥ 37 has D² | M and 2(8M/D + 1) + 6 < (3M + 1)/5.
 
-*Proof.* [C12] covers b ≤ 100,000, and b = 100,001 ≡ 1 (mod 5). Both digits have the same M, and each item bounds
+*Proof.* [C12] covers b ≤ 100,000; for b = 100,001, m = 100,000 has 3 ∤ m, so G3(m) is empty (the first base above
+100,000 with 3 ∥ m is 100,003, M = 33,334). Both digits have the same M, and each item bounds
 both runs (in item 3 the bound applies to each digit). ∎
 
 **Shape of 𝓔₃ (computed exactly, `check3.py` M).** For 33,334 ≤ M < 400,000 with 3 ∤ M:

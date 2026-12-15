@@ -2,6 +2,10 @@
 
 *Independently checked 2026-12-14 (`CHECK.md`: no error and no gap that touches the theorem; the counts at k = 13, 17, 19, 31 reproduced by separate code, the error budget recomputed: ratio 1.2692 at k = 57, 4.154 at k = 61). The checked text is kept unchanged as `PROOF-v1.md`; this file differs from it only by this note. The check's three slips are listed in `CHECK.md` (the wording of the constant in §8; X_o = 0 left implicit in Lemma 3.2; the Weil hypothesis is best stated as "each pole order prime to p"). Note added 2026-12-14 13:35 UTC.*
 
+*Correction 2026-12-15 03:05 UTC, from the third reading `CHECK-C.md` (proved as stated; one slip, also noted in
+`CHECK-B.md`): the decimal value of π/(4(6 − π²/4)) in Lemma 5.1 is 0.22233…, not 0.22231…. The computations use the
+exact expression; nothing else changes.*
+
 Written 2026-12-14 (13:12–13:22 UTC). Lemma order from the outside answer `ADVISOR/2026-12-14-c6c.astra63-3.txt`;
 every formula re-derived here. Machine checks: `check.py` → `check.out`; kill tests `killtests.py` →
 `kill_13.out`, `kill_17_19.out`, `kill_contrast.out`; main terms `main_terms.py` → `main_terms.out`; the k = 31
@@ -213,7 +217,7 @@ Throughout p is prime, e(t) = e^{2πit}, and for f : ℤ/p → ℂ, f̂(ξ) = p�
 identified with residues. λ_p := p⁻¹ Σ_{a=1}^{p−1} 1/sin(πa/p).
 
 **Lemma 5.1.** λ_p ≤ λ̄_p := (2/π)(ln m + 0.5773 + 1/(2m)) + π/(4(6 − π²/4)), m = (p − 1)/2;
-π/(4(6 − π²/4)) = 0.22231… *Proof.* By symmetry λ_p = (2/p)Σ_{a=1}^{m} csc(πa/p). For 0 < x ≤ π/2,
+π/(4(6 − π²/4)) = 0.22233… *Proof.* By symmetry λ_p = (2/p)Σ_{a=1}^{m} csc(πa/p). For 0 < x ≤ π/2,
 sin x ≥ x − x³/6 gives csc x ≤ 1/x + x/(6 − x²) ≤ 1/x + x/(6 − π²/4). So
 λ_p ≤ (2/π)H_m + (2/p)(π/(p(6 − π²/4)))·m(m+1)/2, and m(m+1)/2 = (p² − 1)/8 < p²/8. Finally
 H_m ≤ ln m + γ + 1/(2m), γ = 0.57721… ∎ (`check.py` §C: λ_p ≤ λ̄_p at p = 7 … 524287; λ̄ − λ ≈ 0.07.)

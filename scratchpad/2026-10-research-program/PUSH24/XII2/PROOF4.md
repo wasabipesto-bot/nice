@@ -1,5 +1,10 @@
 # XII-2, round 4: mixed pairs G3–F (2026-12-12 19:11 UTC)
 
+*Correction 2026-12-15 03:05 UTC, from the second reading `READING-B-M4.md` (proved as stated, no gap; one slip): in
+"T3 holds for D ≥ 71, H ≥ 25", the step "w ≤ 6.001/H" needed M₃ ≥ 2,000 while the lemma's hypotheses allow
+M₃ ≥ 1,775; the bound w < 0.2401 is now derived directly for M₃ ≥ 1,775. The bound and everything after it are
+unchanged.*
+
 **Theorem MixGF.** Let b be a base with 12 | m and 9 ∤ m. The bases where both G3(m) and F(m) can be nonempty are
 exactly these. Suppose n = [a]^u [c]^v is nice, with one digit in G3(m) and the other in F(m), in either order. Then
 **m = 3·2^f for some f** (b = 3·2^f + 1; above 100,001 these are b = 196,609, 393,217, 786,433, …).
@@ -38,7 +43,7 @@ Run bound: if 9s′² ≤ 4M₃ (for d ≥ 5 this means s′ = 4d and d ≤ √M
 ## T3 holds for D ≥ 71, H ≥ 25
 
 Lemma T3's condition holds whenever D ≥ 71 is a prime, D ∥ M₃, and H = M₃/D ≥ 25.
-- w = λ(2D) = (6M₃ + 2)/(HM₃) ≤ 6.001/H ≤ 0.2401.
+- w = λ(2D) = (6M₃ + 2)/(HM₃) = (6 + 2/M₃)/H ≤ (6 + 2/1,775)/25 < 0.2401 (M₃ = DH ≥ 71·25 = 1,775).
 - N ≥ 0.29D − (2D + 1)/H − 1 ≥ 0.21D − 1.04, so n ≥ 0.105D − 1.52.
 - Then n²/D ≥ (0.105·71 − 1.52)²/71 = 0.496 > 0.4802 ≥ 2w. The left side increases with D for D > 15, and 2w
   decreases with H.

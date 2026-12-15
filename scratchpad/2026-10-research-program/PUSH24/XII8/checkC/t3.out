@@ -1,0 +1,17 @@
+Lemma 6: 212 (G,M) classes, 0 mismatches vs brute force; M|x, gcd or G∤xyz failures 0
+Lemma 7: 982 pairs a+c=m, failures 64
+G=8: d_j<h_G <=> |eta| <= 61 (claimed 61)
+G=4: d_j<h_G <=> |eta| <= 29 (claimed 29)
+G=3: d_j<h_G <=> |eta| <= 39 (claimed 39)
+G=9: d_j<h_G <=> |eta| <= 25 (claimed 25)
+G8 bound 5903326 G4 1206829 G3 121024 G9 725355
+cube iff |t_c|=|t_a| over (1, -1, 3, -3) True
+cube iff |t_c|=|t_a| over (1, -1, 2, -2, 3, -3, 4, -4) True
+Lemma A G=3: 6 primes above bound, 0 generic pairs, least d_j(X1,X7) = 1000000000000000000 (h_G=360)
+Lemma A G=8: 6 primes above bound, 416 generic pairs, least d_j(X1,X7) = 988312 (h_G=496)
+Lemma A G=9: 6 primes above bound, 24 generic pairs, least d_j(X1,X7) = 645921 (h_G=702)
+Lemma A G=4: 6 primes above bound, 768 generic pairs, least d_j(X1,X7) = 79672 (h_G=240)
+CorA G=3 M=400000: R_A=0.0354 E=0.4634 sum=0.4988 ; 5(c): 2.500002 <= 2.500010
+CorA G=8 M=5903327: R_A=0.3982 E=0.0452 sum=0.4434 ; 5(c): 7.500000 <= 7.500001
+CorA G=9 M=725357: R_A=0.2851 E=0.1147 sum=0.3998 ; 5(c): 8.500001 <= 8.500006
+CorA G=4 M=1206833: R_A=0.1984 E=0.2001 sum=0.3985 ; 5(c): 3.500001 <= 3.500003

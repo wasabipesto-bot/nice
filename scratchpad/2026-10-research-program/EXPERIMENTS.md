@@ -5,6 +5,20 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6W.3 Conjecture 6, constructive form: kernel-checked witnesses at k = 3, 5, 6, 7, 13 against the pinned definitions, in Lean and audited (2026-12-15, audit passed 03:02 UTC; ivory and eventeo; `F6W/`)
+
+- **Statements** (`F6W/conj6w/`, one per base): `F6W.witness_k : ∃ n ∈ Niceness.I (2^k), 3 * 2^k ≤ 4 *
+  Niceness.distinctLetters (2^k) n` for k = 3, 5, 6, 7, 13; D = 6, 26, 49, 97, 6,152. Concrete checks by
+  `decide +kernel`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound` only. The contributor
+  Lumen's `Witness.lean` and `AtPin.lean` (C6W.2) are imported verbatim, with credit.
+- **Audit** (`F6W/conj6w/AUDIT.md`, passed 03:02 UTC): rebuilt on a separate checkout, every exit 0, no `sorry`; the
+  pinned statement files and the contributed files hash-identical to the references; each root, its membership in I_b
+  and its D reproduced by the auditor's own exact code.
+- **What it is not:** five existence statements at five bases; not `conj6constructive` (no program, no cost bound).
+- **State:** with C6W.2 (k = 9, 10) and C6A.2 (every k ≥ 36 with 4 ∤ k), the witness statement is in Lean for
+  k ∈ {3, 5, 6, 7, 9, 10, 13} and every k ≥ 36 with 4 ∤ k.
+- **Trust:** Lean, audited once.
+
 ## C12.22 Conjecture 12 for every base b ≥ 10^(10⁹) + 1, in Lean and audited: `F12B.conj12_large` (formalises the contributed explicit bound C12.17); `Niceness.conj12` itself is not proved (2026-12-14 21:43 – 2026-12-15 01:26 UTC; ivory and eventeo; `F12B/`)
 
 ```lean
@@ -552,6 +566,10 @@ b = 9M + 1, m = 9M, M prime, E = ⌈177m/2000⌉; wording from `CHECK.md`.
   7.2 set descriptions 0 discrepancies at q = 24…60, 97, 160, error budget 1.26915 at k = 57 (minimum over 57…1000).
   Not checked: the Weil bound and its bibliography, k = 19 and 31 (not rerun), Lemma 7.3 on exact 3-D transforms,
   the other 63 members. Against the first check: no disagreement.
+- **Third reading** (2026-12-15, `C6M/CHECK-C.md`; the referee's returned text, recorded by the director; no comparison with
+  the earlier reports): proved as stated; one slip (the decimal 0.22233 of π/(4(6 − π²/4)), corrected in `PROOF.md`).
+  Label: checked three times.
+
 
 ## BX.5 Conjecture 2: the method of the worst-case Subset Sum algorithm in O(2^0.49n) does not transfer to the search's join (2026-12-14 12:30–12:54 UTC; ivory and eventeo; `ADVISOR/2026-12-14-conj2alias.md`)
 
@@ -885,6 +903,10 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   actual words except at the three open bases; pairs outside the 300 largest-J digits.
 - **Verdict.** One mixed pair closed outside m = 3·2^f. Not in Lean. Conjecture 12 is not settled; a complete proof is
   not in sight with the present lemmas.
+- **Second reading** (2026-12-15, `PUSH24/XII2/READING-B-M4.md`; the referee's returned text, recorded by the director;
+  no comparison with `CHECK4.md`): MixGF proved as stated, no gap; one slip (the step w ≤ 6.001/H needs M₃ ≥ 2,000;
+  corrected in `PROOF4.md`, nothing downstream changes). Label: checked twice.
+
 
 ## C5.4 Conjecture 5 proved in Lean 4 against the conjectures' own statement and audited: `Conj5.conj5_holds : Niceness.conj5`, b₀ = 4096 (2026-12-12 12:47–17:45 UTC; eventeo; `F5/`)
 
@@ -996,6 +1018,10 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   ℤ[ω, ∛3], with only a P^(−1/3) covering); for G4′ a general wall table, the partners of m − 2 with τ = ±24, the other
   orientation, G4′-H with v₂(m) ≥ 5 and 3s′² > 2M; the mixed pairs G3–F, G3–G4′; g = 9 and g = 8; the effective
   long-end lemma. Not in Lean.
+- **Second reading of Theorem M3** (2026-12-15, `PUSH24/XII2/READING-B-M3.md`): proved as stated, no gap; three slips,
+  corrected in `PROOF3.md` with a dated note (the measured count 66 is right; `check3.out` double-counts two pairs from
+  overlapping output files). Label for M3: checked twice; the G4′ part of this entry stays checked once.
+
 
 ## C5.2 Conjecture 5: Theorems F, V and the reduction R proved in Lean 4 and audited; conjecture 5 is not proved (2026-12-12 05:40–08:02 UTC; eventeo; `PUSH24/V/knice/`)
 
@@ -1141,6 +1167,9 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
 - **Verdict.** The central limit theorem for D(n) over I_b holds from b = 2^100 with the rate (ln b)^(2/3)·b^(−1/6),
   proved in writing and checked, not in Lean. Open: a better rate, a local limit theorem for D, the counts of values
   occurring exactly r ≥ 1 times.
+- **Second reading** (2026-12-15, `PUSH24/CLT/CHECK-B.md`): proved as stated, no gap; one harmless slip (Lemma 12's
+  coefficient 2.42 could be 1.02; already said in the text, kept). Label: checked twice.
+
 
 ## C5.1 Conjecture 5: three partial theorems and the exact gap; the conjecture is not proved (2026-12-12 04:20–05:38 UTC; ivory, eventeo; `PUSH24/V/`)
 

@@ -1,0 +1,12 @@
+name = "conj6w"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "niceness-conjectures"
+git = "https://github.com/danstoyell/nice_numbers_research"
+rev = "7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c"
+subDir = "conjectures/lean"

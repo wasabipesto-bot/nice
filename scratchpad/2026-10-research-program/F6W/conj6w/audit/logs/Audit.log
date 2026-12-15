@@ -1,0 +1,38 @@
+=== Audit start 03:01:37
+F6W.witness_3 : ∃ n ∈ Niceness.I (2 ^ 3), 3 * 2 ^ 3 ≤ 4 * Niceness.distinctLetters (2 ^ 3) n
+F6W.witness_5 : ∃ n ∈ Niceness.I (2 ^ 5), 3 * 2 ^ 5 ≤ 4 * Niceness.distinctLetters (2 ^ 5) n
+F6W.witness_6 : ∃ n ∈ Niceness.I (2 ^ 6), 3 * 2 ^ 6 ≤ 4 * Niceness.distinctLetters (2 ^ 6) n
+F6W.witness_7 : ∃ n ∈ Niceness.I (2 ^ 7), 3 * 2 ^ 7 ≤ 4 * Niceness.distinctLetters (2 ^ 7) n
+F6W.witness_13 : ∃ n ∈ Niceness.I (2 ^ 13), 3 * 2 ^ 13 ≤ 4 * Niceness.distinctLetters (2 ^ 13) n
+'F6W.witness_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Niceness.I : ℕ → Finset ℕ :=
+fun b => Niceness.lengthRoots b 2 3
+def Niceness.lengthRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ =>
+  {n ∈ Finset.range (b ^ Niceness.rootBound b e₁ e₂) | Niceness.len b (n ^ e₁) + Niceness.len b (n ^ e₂) = b}
+def Niceness.rootBound : ℕ → ℕ → ℕ → ℕ :=
+fun b e₁ e₂ => (b - 2) / (e₁ + e₂) + 1
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+def Niceness.distinctLetters : ℕ → ℕ → ℕ :=
+fun b n => (Niceness.word b 2 3 n).toFinset.card
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.conj6constructive : Prop :=
+∃ p C k,
+  ∀ b ∈ Niceness.powTwoFamily,
+    Niceness.RAM.RunsWithin p [b] (↑C * ↑b ^ k) fun t =>
+      t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+@Lumen.Small.atPin : ∀ {b n d : ℕ},
+  Lumen.Small.diverse b n d → n ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b n
+def Lumen.Small.diverse : ℕ → ℕ → ℕ → Prop :=
+fun b n D =>
+  n ∈ {x ∈ Finset.range (b ^ ((b - 2) / 5 + 1)) | (b.digits (x ^ 2)).length + (b.digits (x ^ 3)).length = b} ∧
+    (b.digits (n ^ 2) ++ b.digits (n ^ 3)).toFinset.card = D ∧ 3 * b ≤ 4 * D
+=== Audit exit 0 wall 17 s end 03:01:54

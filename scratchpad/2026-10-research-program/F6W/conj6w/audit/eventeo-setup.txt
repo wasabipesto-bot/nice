@@ -1,0 +1,56 @@
+total 48
+drwxr-xr-x 2 claude claude 4096 Dec 14 21:56 .
+drwxr-xr-x 3 claude claude 4096 Dec 14 21:56 ..
+lrwxrwxrwx 1 claude claude   63 Dec 14 21:56 aesop -> /home/claude/research/leanc/digitsum-crude/.lake/packages/aesop
+lrwxrwxrwx 1 claude claude   67 Dec 14 21:56 batteries -> /home/claude/research/leanc/digitsum-crude/.lake/packages/batteries
+lrwxrwxrwx 1 claude claude   61 Dec 14 21:56 Cli -> /home/claude/research/leanc/digitsum-crude/.lake/packages/Cli
+lrwxrwxrwx 1 claude claude   69 Dec 14 21:56 importGraph -> /home/claude/research/leanc/digitsum-crude/.lake/packages/importGraph
+lrwxrwxrwx 1 claude claude   74 Dec 14 21:56 LeanSearchClient -> /home/claude/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient
+lrwxrwxrwx 1 claude claude   65 Dec 14 21:56 mathlib -> /home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib
+lrwxrwxrwx 1 claude claude   70 Dec 14 21:56 niceness-conjectures -> /home/claude/research/leanc/conj10/.lake/packages/niceness-conjectures
+lrwxrwxrwx 1 claude claude   67 Dec 14 21:56 plausible -> /home/claude/research/leanc/digitsum-crude/.lake/packages/plausible
+lrwxrwxrwx 1 claude claude   70 Dec 14 21:56 proofwidgets -> /home/claude/research/leanc/digitsum-crude/.lake/packages/proofwidgets
+lrwxrwxrwx 1 claude claude   60 Dec 14 21:56 Qq -> /home/claude/research/leanc/digitsum-crude/.lake/packages/Qq
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a dirty=0
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458 dirty=0
+Cli 50810f72af7618bee62fe9800dc26e806c188703 dirty=0
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 dirty=0
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 dirty=0
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 dirty=0
+niceness-conjectures 7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c dirty=0
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72 dirty=0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 dirty=0
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b dirty=0
+   "rev": "7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c",
+   "name": "\u00abniceness-conjectures\u00bb",
+   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "name": "mathlib",
+   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+   "name": "plausible",
+   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+   "name": "LeanSearchClient",
+   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+   "name": "importGraph",
+   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+   "name": "proofwidgets",
+   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+   "name": "aesop",
+   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+   "name": "Qq",
+   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+   "name": "batteries",
+   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+   "name": "Cli",
+ "name": "conj6w",
+2cb3a1c1c198264ed9058f3eb36889c5012f193f0bc0aef6d3499ba44e00de29  src/AtPin.lean
+3f2f0fc3d814b2687a41d00b319a55c14b6ac1b53af13ed8d6f86b12ad6bc4b9  src/F6W13.lean
+c97e652356b3757eea322df52c9d8324fa09d7e06cc0f1db33cffa717205c243  src/F6W3.lean
+7f096bc64b2a6667ae0f6cd5a870f11e97512b1a0d55cfb9e8ef76ac34c9224e  src/F6W5.lean
+24b6805afcf38b835b738b087d9a49cc8e0edcd52ed22a386d40d28fd6977835  src/F6W6.lean
+37b5893782a6415b62e19fc6c4850e45e5bd11ec2a1ee00ed3e2c892f6228734  src/F6W7.lean
+e43e17e36a983aeb6f453d14f3b322c07402a08c041577e8a4296d460ecdc28d  src/Witness.lean
+fe8ebf63fdc786df0ea45e98a54da3af3160975268a24b0e20fa508812dbdc86  Check.lean
+4c7c8bdc3c1521a0b1d54ec70c0388821b48ff873120085a3475330dd163bd84  lakefile.toml
+89f4332a79acdd0d44621a0e55c392ca799da936e4cfb454eff61b83ffb1a9ba  lake-manifest.json
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+9f0d9d3d16ff3f53e9b3a8721181b6385917e0694af7f0aed83c03ee0c92f4ab  build.sh

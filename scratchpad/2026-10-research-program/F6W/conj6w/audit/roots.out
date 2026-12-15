@@ -1,0 +1,6 @@
+division remainders (0 = exact): 0 0 0
+k=3 b=8 digits(n)=2 rootBound=2 n<b^rb=True len2=3 len3=5 sum=8 inI=True D=6 expected=6 4D=24 3b=24 ok=True n2<b^j=True n3<b^k=True
+k=5 b=32 digits(n)=7 rootBound=7 n<b^rb=True len2=13 len3=19 sum=32 inI=True D=26 expected=26 4D=104 3b=96 ok=True n2<b^j=True n3<b^k=True
+k=6 b=64 digits(n)=13 rootBound=13 n<b^rb=True len2=26 len3=38 sum=64 inI=True D=49 expected=49 4D=196 3b=192 ok=True n2<b^j=True n3<b^k=True
+k=7 b=128 digits(n)=26 rootBound=26 n<b^rb=True len2=51 len3=77 sum=128 inI=True D=97 expected=97 4D=388 3b=384 ok=True n2<b^j=True n3<b^k=True
+k=13 b=8192 digits(n)=1639 rootBound=1639 n<b^rb=True len2=3277 len3=4915 sum=8192 inI=True D=6152 expected=6152 4D=24608 3b=24576 ok=True n2<b^j=True n3<b^k=True

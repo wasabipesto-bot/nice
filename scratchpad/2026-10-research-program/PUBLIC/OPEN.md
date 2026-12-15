@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 01:28 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 03:05 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -64,8 +64,8 @@ Updated 2026-12-15 01:28 UTC. To work on an item of section 2 or 3, first open a
   Separately, open and unclaimed, in Lean (`F6R/ASSESSMENT.md`): the admissible k = 29–35 of the written theorem
   (they need the full 5/6 lane bound: the design estimates about five more legs; `F6A/BLUEPRINT-F6A.md`; k = 27 is out
   of reach); the pinned RAM statement restricted to k ≥ 36 (`F6R/lean/Restricted.lean`, `conj6constructive_from36`:
-  compiles with `sorry`, reduced to one program fact, about 6 legs); kernel-checked witnesses for the small exponents
-  k = 3, 5, 6, 7, 13 against the pinned definitions (k = 9, 10 done, `contrib-checks/pr11/`).
+  compiles with `sorry`, reduced to one program fact, about 6 legs). (Kernel-checked witnesses at k = 3, 5, 6, 7, 9, 10,
+  13 are done: `F6W/`, `contrib-checks/pr11/`.)
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
 - **(d) Conjecture 12, the finite range.** Open: a bound small enough for a computation to meet (the finite range
@@ -106,10 +106,9 @@ Updated 2026-12-15 01:28 UTC. To work on an item of section 2 or 3, first open a
 
 A contributor who did not write the work adds most here.
 
-- **(a) Third readings of the written proofs.** Checked twice: `C6A/`, `C6M/`, `PUSH24/XII8/`, `PUSH24/XII9/`,
-  `PUSH24/XII10/`, `PUSH24/XII12/`, `PUSH24/XII13/`. Contributed, checked twice here: `contrib/lumen/c12-effective/`
-  (its §3–§4 read three times), `contrib/lumen/c12-continuity/`. Checked once: `PUSH24/XII2/` (Theorems M, M2, M3, MixGF), `PUSH24/XII5/`, `PUSH24/XII7/`,
-  `PUSH24/CLT/`. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
+- **(a) Third readings of the written proofs.** Checked three times: `C6M/`. Checked twice: `C6A/`, `PUSH24/XII8/`,
+  `PUSH24/XII9/`, `PUSH24/XII10/`, `PUSH24/XII12/`, `PUSH24/XII13/`, `PUSH24/XII2/` (Theorems M3, MixGF), `PUSH24/CLT/`. Contributed, checked twice here: `contrib/lumen/c12-effective/`
+  (its §3–§4 read three times), `contrib/lumen/c12-continuity/`. Checked once: `PUSH24/XII2/` (Theorems M, M2), `PUSH24/XII5/`, `PUSH24/XII7/`. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
 - **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** One program
   (`PUSH24/XII6/bridge.c`) covers everything beyond that.
 - **(c) Lean formalisations of written theorems that cite nothing.** First Theorem M2 (conjecture 12, the main slow

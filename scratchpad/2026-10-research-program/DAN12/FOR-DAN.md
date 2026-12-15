@@ -243,7 +243,7 @@ repunit root) fails here (best 0.695, 0.690, 0.690, 0.680, 0.677 at k = 9, 10, 1
 sequence of k) are leads whose key lemmas were tested numerically here, not proofs checked here. The constructive form
 was then still open in general (it is now proved for every k ≥ 27; below).
 
-**The constructive form when 2ᵏ − 1 is prime: a theorem (written proof citing the Weil bound, checked twice; four
+**The constructive form when 2ᵏ − 1 is prime: a theorem (written proof citing the Weil bound, checked three times; four
 exponents by exact computation; 2026-12-14; `C6M/`; not in Lean).** In the wording of the check (`C6M/CHECK.md`): let
 k ≥ 13 with p = 2ᵏ − 1 prime, b = 2ᵏ, L = ⌊(b + 3)/5⌋, E = L − 3, h = ⌈7p/30⌉ + 4, d = ⌊p/10⌋ − 4, M = E − 3h + 3d,
 and in 𝔽_p A = −(3/2)h² + (3/2)h − 1/8, B = −(3/2)d² − (3/2)d − 1/8, C = 6hd + 3hE + E(E − 1)/2 + (M + 1)²/4, J = (C +
@@ -376,6 +376,12 @@ computation on 10⁵–10⁸ digits, beyond the measured kernel limit (k = 15 ch
 with no structural proof. The statement restricted to k ≥ 36 (`F6R.conj6constructive_from36`, verbatim otherwise)
 compiles with `sorry`, and a proved bridge lemma reduces it to one program fact; estimate about 6 legs, not started.
 
+**Kernel-checked witnesses at k = 3, 5, 6, 7, 13 (in Lean, audited, 2026-12-15; `F6W/`).** For each of these k,
+`∃ n ∈ Niceness.I (2^k), 3 * 2^k ≤ 4 * Niceness.distinctLetters (2^k) n`, proved by `decide +kernel` (no
+`native_decide`) against the pinned definitions, standard axioms only (D = 6, 26, 49, 97, 6,152); the contributor's
+`Witness.lean` and `AtPin.lean` are imported verbatim. An independent audit rebuilt it and reproduced every root and
+count. These are existence statements at five bases, not `conj6constructive`.
+
 **How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
 bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
 ingredients by machine (the greedy count is attained with slack 0 for every b in 7…130). Three independent
@@ -411,7 +417,7 @@ independent uniform digits. Three statements of that model are now theorems.
   conditions, λ ≤ s and s + λ + κ ≤ T, for S any union of whole blocks [H·b^(s+T), (H + 1)·b^(s+T)) filtered by any
   event in the top block H and the low s digits: |#{n ∈ S : the pattern v on J} − #S/b^#J| ≤ 2#S/b^(#J+ρ) +
   #{n ∈ S : n mod b^λ ∈ E}. It has content against the main term only when σ > #J.
-- **The central limit theorem (written proof, checked once, 2026-12-12; not in Lean;
+- **The central limit theorem (written proof, checked twice (second reading 2026-12-15), 2026-12-12; not in Lean;
   `PUSH24/CLT/PROOF.md`).** With μ_b = b(1 − (1 − 1/b)^b) and σ_b² the exact occupancy variance of b balls in b
   boxes, Corollary A: "For every b ≥ 2^100 with b mod 5 ≠ 1 (2^100 ≡ 1 mod 5 itself is excluded; the least
   admissible base is 2^100 + 1), sup_x |P_{n∈I_b}(D(n) ≤ μ_b + xσ_b) − Φ(x)| ≤ 180·(ln b)^(2/3)·b^(−1/6)." The bound is
@@ -1090,7 +1096,8 @@ g = 4 digits outside F(m) (τ = ±24, ±32, and 4 ∤ P); then g = 9 (τ = ±27)
 an effective form of the lemma that every long end comes from a named family (the one available is qualitative,
 with a threshold near m > 8.3·10⁸ at α = 0.1); the next paragraph narrows the first two. No human has read it.
 
-**Theorem M3 and the g = 4 digits outside F(m) (written proofs, checked once, 2026-12-12; not in Lean; they rely on
+**Theorem M3 and the g = 4 digits outside F(m) (written proofs, checked once; M3 checked twice since 2026-12-15, slips
+corrected in `PROOF3.md`; 2026-12-12; not in Lean; they rely on
 the computation above for bases up to 100,000; they do not settle the conjecture).** From `PUSH24/XII2/PROOF3.md`
 §2–§3. "Let 3 ∥ m and M = m/3 (so 3 ∤ M). Then G3(m) = {x = 3r : 0 < r < M, 3r³ ≡ t (mod M), t = ±1}" (the slow
 digits with gcd(x², m) = 3 and x³ ≡ ±9 mod m). "**Theorem M3.** Let n = [a]^u [c]^v be nice with a ≠ c ∈ G3(m). Then
@@ -1119,7 +1126,7 @@ cases of G4′-H with v₂(m) ≥ 5 and 3s′² > 2M; the mixed pairs G3–F and
 (τ = ±64); and the effective form of the lemma that every long end comes from a named family; the next paragraph
 closes one mixed pair and lists what remains. No human has read it.
 
-**Theorem MixGF (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases
+**Theorem MixGF (written proof, checked twice (second reading 2026-12-15), 2026-12-12; not in Lean; it relies on the computation above for bases
 up to 100,000; it does not settle the conjecture).** From `PUSH24/XII2/PROOF4.md`: "**Theorem MixGF.** Let b be a
 base with 12 | m and 9 ∤ m. The bases where both G3(m) and F(m) can be nonempty are exactly these. Suppose
 n = [a]^u [c]^v is nice, with one digit in G3(m) and the other in F(m), in either order. Then **m = 3·2^f for some f**
@@ -1661,7 +1668,8 @@ the objects proved about or counted above.
   gives θ = 0.635 with a far larger B. `conj6constructive` is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs,
   checked twice; `C6A/`, `C6M/`; in Lean, audited, only its correctness condition for the explicit root and k ≥ 36,
   `F6A.conj6_constructive`, which does not imply `conj6constructive`) with witnesses at k = 3, 5, 6, 7, 9, 10, 18, 21, 22, 23, 25, 26, and not settled at
-  k = 11, 14, 15.
+  k = 11, 14, 15. The witness statement `∃ n ∈ I (2^k), 3·2^k ≤ 4·distinctLetters (2^k) n` is in Lean (kernel-checked,
+  audited) for k = 3, 5, 6, 7, 13 (`F6W/`, 2026-12-15) and 9, 10 (contributed), and for every k ≥ 36 with 4 ∤ k (`F6A/`).
 - **`conj12`** is not proved. In Lean, audited: `F12.conj12_prime` (b ≥ 2²⁴ with b − 1 prime) and `F12B.conj12_above`
   (every b ≥ 10^(10⁹) + 1; 2026-12-15); with the latter, `conj12` reduces in Lean to the bases 2 ≤ b ≤ 10^(10⁹)
   (`audit_conj12_reduction`, `F12B/conj12b/audit/Audit.lean`).
@@ -1696,5 +1704,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

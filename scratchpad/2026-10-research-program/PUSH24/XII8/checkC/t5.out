@@ -1,0 +1,11 @@
+G=3: least 1/2-(E+eps) over M in (343543,1100000) = -0.0000019 at M=343544; claimed max B 0.000520 -> CHECK PRIMES
+G=8: least 1/2-(E+eps) over M in (48313,6100000) = -0.0000539 at M=48314; claimed max B 0.000140 -> CHECK PRIMES
+G=9: least 1/2-(E+eps) over M in (38183,800000) = 0.0000000 at M=38184; claimed max B 0.000168 -> CHECK PRIMES
+G=4: least 1/2-(E+eps) over M in (193247,1300000) = -0.0000097 at M=193248; claimed max B 0.000732 -> CHECK PRIMES
+L8 G=3 C=30 theta=0.0700 m0=1101000: sup bound 0.499282 at y=0.0822 (20000 cells)
+L8 G=8 C=30 theta=0.0700 m0=447000: sup bound 0.490944 at y=0.0803 (20000 cells)
+L8 G=9 C=15 theta=0.0885 m0=949000: sup bound 0.499354 at y=0.0885 (20000 cells)
+L8 G=4 C=20 theta=0.0700 m0=1922000: sup bound 0.499468 at y=0.0700 (20000 cells)
+L8 G=4 C=40 theta=0.0700 m0=976000: sup bound 0.498264 at y=0.0700 (20000 cells)
+L8 G=4 C=60 theta=0.0700 m0=802000: sup bound 0.497038 at y=0.0700 (20000 cells)
+L8 G=4 C=80 theta=0.0700 m0=811000: sup bound 0.496341 at y=0.0700 (20000 cells)

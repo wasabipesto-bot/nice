@@ -1,5 +1,9 @@
 # The central limit theorem for D(n) (PROOF)
 
+*Note 2026-12-15 03:05 UTC: a second reading (`CHECK-B.md`) found the proof as stated, with no gap; its one slip, that
+Lemma 12's coefficient 2.42 could be 1.02, is already stated in the text. The coefficient 2.42 is kept, because the
+error budget of §4 is computed with it; nothing changes.*
+
 Written 2026-12-12 05:26–05:50 UTC. Checks: `check.py`, output `check_out.txt` (exit 0). Sketch: `SKETCH.md`.
 
 Notation. b ≥ 2^100 with b mod 5 ≠ 1; L = ⌊(b + 3)/5⌋ (`Conj6.LL`); ℓ = ⌊log₂ b⌋; ℒ = ln b. I_b = `Niceness.I b`;
