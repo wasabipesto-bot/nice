@@ -1,0 +1,104 @@
+=== start 2026-12-15T13:58:46Z load 6.93 avail_kB 14842596 cap_kB 11696868 mode lean probe/Names.lean
+@card_filter : ∀ {ι : Type u_1} (p : ι → Prop) [inst : DecidablePred p] (s : Finset ι),
+  #({i ∈ s | p i}) = ∑ i ∈ s, if p i then 1 else 0
+@sum_product : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : AddCommMonoid β] (s : Finset γ) (t : Finset α)
+  (f : γ × α → β), ∑ x ∈ s ×ˢ t, f x = ∑ x ∈ s, ∑ y ∈ t, f (x, y)
+@sum_product_right : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : AddCommMonoid β] (s : Finset γ)
+  (t : Finset α) (f : γ × α → β), ∑ x ∈ s ×ˢ t, f x = ∑ y ∈ t, ∑ x ∈ s, f (x, y)
+@sum_boole : ∀ {ι : Type u_1} {R : Type u_2} [inst : AddCommMonoidWithOne R] (p : ι → Prop) [inst_1 : DecidablePred p]
+  (s : Finset ι), (∑ x ∈ s, if p x then 1 else 0) = ↑(#({x ∈ s | p x}))
+Nat.card_Ico : ∀ (a b : ℕ), #(Ico a b) = b - a
+@card_eq_sum_ones : ∀ {ι : Type u_1} (s : Finset ι), #s = ∑ x ∈ s, 1
+@card_sigma : ∀ {α : Type u_1} {σ : α → Type u_2} (s : Finset α) (t : (a : α) → Finset (σ a)),
+  #(s.sigma t) = ∑ a ∈ s, #(t a)
+@card_biUnion : ∀ {ι : Type u_1} {M : Type u_2} {s : Finset ι} [inst : DecidableEq M] {t : ι → Finset M},
+  (↑s).PairwiseDisjoint t → #(s.biUnion t) = ∑ u ∈ s, #(t u)
+@filter_filter : ∀ {α : Type u_1} (p q : α → Prop) [inst : DecidablePred p] [inst_1 : DecidablePred q] (s : Finset α),
+  filter q (filter p s) = {a ∈ s | p a ∧ q a}
+@filter_product : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (p : α → Prop) (q : β → Prop)
+  [inst : DecidablePred p] [inst_1 : DecidablePred q], {x ∈ s ×ˢ t | p x.1 ∧ q x.2} = filter p s ×ˢ filter q t
+Nat.choose_two_right : ∀ (n : ℕ), n.choose 2 = n * (n - 1) / 2
+@Int.toNat_of_nonneg : ∀ {a : ℤ}, 0 ≤ a → ↑a.toNat = a
+Int.self_le_toNat : ∀ (a : ℤ), a ≤ ↑a.toNat
+@Int.toNat_lt : ∀ {n : ℕ} {z : ℤ}, 0 ≤ z → (z.toNat < n ↔ z < ↑n)
+@Int.lt_toNat : ∀ {m : ℕ} {n : ℤ}, m < n.toNat ↔ ↑m < n
+@Int.le_toNat : ∀ {n : ℕ} {z : ℤ}, 0 ≤ z → (n ≤ z.toNat ↔ ↑n ≤ z)
+Int.ediv_mul_le : ∀ (a : ℤ) {b : ℤ}, b ≠ 0 → a / b * b ≤ a
+Int.lt_ediv_add_one_mul_self : ∀ (a : ℤ) {b : ℤ}, 0 < b → a < (a / b + 1) * b
+@Int.ModEq.add_right : ∀ {n a b : ℤ} (c : ℤ), a ≡ b [ZMOD n] → a + c ≡ b + c [ZMOD n]
+@Int.modEq_iff_dvd : ∀ {n a b : ℤ}, a ≡ b [ZMOD n] ↔ n ∣ b - a
+Int.emod_emod_of_dvd : ∀ (n : ℤ) {m k : ℤ}, m ∣ k → n % k % m = n % m
+@Int.ModEq.sub_right : ∀ {n a b : ℤ} (c : ℤ), a ≡ b [ZMOD n] → a - c ≡ b - c [ZMOD n]
+Int.modEq_sub : ∀ (a b : ℤ), a ≡ b [ZMOD a - b]
+@Nat.findGreatest_eq_iff : ∀ {m k : ℕ} {P : ℕ → Prop} [inst : DecidablePred P],
+  Nat.findGreatest P k = m ↔ m ≤ k ∧ (m ≠ 0 → P m) ∧ ∀ ⦃n : ℕ⦄, m < n → n ≤ k → ¬P n
+@ct_basic : ∀ {k : ℕ},
+  Side k → Big k → 1 ≤ pp k ∧ 0 ≤ e2 k ∧ e2 k ≤ e1 k ∧ e1 k ≤ e0 k ∧ 40 ≤ mm k ∧ 2 ≤ ss k ∧ 4 ∣ mm k
+@toNat_emod : ∀ {p : ℕ}, 1 ≤ p → ∀ (y : ℤ), ↑(y % ↑p).toNat = y % ↑p ∧ (y % ↑p).toNat < p
+@cdig_nocarry : ∀ {p : ℕ} {y : ℤ} {l : ℕ}, p ^ 2 * (y % ↑p).toNat + (p + 1) * l < p ^ 3 → cdig p y l = (y % ↑p).toNat
+@cdig_phase : ∀ {p : ℕ}, 1 ≤ p → ∀ (y : ℤ) (l : ℕ), ∃ c, 0 ≤ c ∧ c ≤ 1 ∧ 3 * ↑(cdig p y l) ≡ 3 * y + 3 * c [ZMOD ↑p]
+@inj_T0 : ∀ {p m s v0 : ℕ} {e0 a : ℤ},
+  12 * ↑v0 = ↑p + e0 →
+    e0 % 2 = 1 →
+      ↑s ≤ e0 + 30 →
+        0 ≤ e0 →
+          ↑m * (e0 + 12 * ↑m) + 24 * ↑s < ↑p →
+            ∀ {i i' r r' : ℕ},
+              i < s →
+                i' < s →
+                  r < m →
+                    r' < m →
+                      a - 2 * ↑i + ↑r * ↑v0 + ↑(r.choose 2) ≡ a - 2 * ↑i' + ↑r' * ↑v0 + ↑(r'.choose 2) [ZMOD ↑p] →
+                        i = i' ∧ r = r'
+@inj_T2 : ∀ {p m s v2 : ℕ} {e2 c : ℤ} (l : ℕ → ℕ),
+  1 ≤ p →
+    12 * ↑v2 = ↑p + e2 →
+      ↑s ≤ e2 + 66 →
+        0 ≤ e2 →
+          ↑m * (e2 + 12 * ↑m) + 12 * ↑s + 12 < ↑p →
+            ∀ {i i' r r' : ℕ},
+              i < s →
+                i' < s →
+                  r < m →
+                    r' < m →
+                      1 ≤ r →
+                        1 ≤ r' →
+                          cdig p (c + ↑i + ↑r * ↑v2 + ↑(r.choose 2)) (l r) =
+                              cdig p (c + ↑i' + ↑r' * ↑v2 + ↑(r'.choose 2)) (l r') →
+                            i = i' ∧ r = r'
+@phT1_pre : ∀ {k : ℕ},
+  Side k →
+    Big k →
+      ∀ {x : ℕ × ℕ},
+        x ∈ IT1all k →
+          3 * yT1 k x.1 x.2 ≡ PhiT1 k x.1 x.2 [ZMOD ↑(pp k)] ∧
+            lowT1 k (x.2 % 2) ≤ PhiT1 k x.1 x.2 ∧
+              (x.2 % 2 = 0 → PhiT1 k x.1 x.2 ≤ ↑(pp k) - 3 * ↑(aa k) - 3 * ↑(cc k) + ↑(VV k) ^ 2 - 6 * ↑(ss k) - 6)
+@band_order : ∀ {k : ℕ},
+  Side k →
+    Big k →
+      bS1lo k ≤ bS1hi k ∧
+        bS1hi k < cutA k ∧
+          cutA k ≤ bT1hi k ∧
+            bT1hi k < bS0lo k ∧
+              bS0lo k ≤ bS0hi k ∧
+                bS0hi k < bT0lo k 1 ∧
+                  bT0lo k 1 ≤ bT0hi k 1 ∧
+                    bT0hi k 1 < bT2lo k 1 ∧
+                      bT2lo k 1 ≤ bT2hi k 1 ∧
+                        bT2hi k 1 < cutBlo k ∧
+                          cutBlo k ≤ cutBhi k + 3 ∧
+                            cutBhi k + 3 < bT0lo k 2 ∧
+                              bT0lo k 2 ≤ bT0hi k 2 ∧
+                                bT0hi k 2 < bT2lo k 2 ∧ bT2lo k 2 ≤ bT2hi k 2 ∧ bT2hi k 2 < bS1lo k + ↑(pp k)
+@ph_S0 : ∀ {k : ℕ},
+  Side k → Big k → ∀ {x : ℕ × ℕ}, x ∈ IS k → ∃ Φ, 3 * ↑(fS0 k x) ≡ Φ [ZMOD ↑(pp k)] ∧ bS0lo k ≤ Φ ∧ Φ ≤ bS0hi k
+@ct_quarter : ∀ {r m : ℕ}, r < m → 4 ∣ m → ↑(r / 4) ≤ ↑(m / 4) ∧ 3 * ↑(r.choose 2) ≤ ↑(m / 4) * (6 * ↑m)
+probe/Names.lean:40:19: warning: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== probe/Names.lean exit 0 wall 8.4 s
+ALL DONE

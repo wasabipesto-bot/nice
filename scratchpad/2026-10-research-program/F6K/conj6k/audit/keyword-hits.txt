@@ -1,0 +1,52 @@
+== sorry
+== admit
+== axiom
+== native_decide
+== unsafe
+== implemented_by
+== extern
+== opaque
+== partial
+== instance
+== notation
+== macro
+== syntax
+== elab
+== set_option
+C6K/D19.lean:9:set_option maxRecDepth 100000 in
+C6K/D18.lean:16:set_option maxRecDepth 100000 in
+C6K/D17.lean:9:set_option maxRecDepth 100000 in
+C6K/R15.lean:9:set_option maxRecDepth 100000 in
+C6K/R13.lean:9:set_option maxRecDepth 100000 in
+C6K/R14.lean:9:set_option maxRecDepth 100000 in
+== local
+== scoped
+== attribute
+== @\[
+== #eval
+== run_cmd
+== initialize
+== IO
+== ofReduceBool
+== Classical
+== _root_
+== export
+== decide
+C6K/D19.lean:3:`ok2 19 209715 314573 n19 = true` (design 2 of the C6-KERNEL spike, `decide +kernel`; core Lean only).
+C6K/D19.lean:10:theorem ok19 : ok2 19 209715 314573 n19 = true := by decide +kernel
+C6K/D17.lean:3:`ok2 17 52429 78643 n17 = true` (design 2 of the C6-KERNEL spike, `decide +kernel`; core Lean only).
+C6K/D17.lean:10:theorem ok17 : ok2 17 52429 78643 n17 = true := by decide +kernel
+C6K/Fields.lean:23:    (fld w x i).testBit q = (decide (q < w) && x.testBit (q + w * i)) := by
+C6K/Fields.lean:28:  simp only [testBit_fld, Nat.testBit_and]; cases decide (q < w) <;> simp
+C6K/Fields.lean:32:  simp only [testBit_fld, Nat.testBit_or]; cases decide (q < w) <;> simp
+C6K/Fields.lean:36:  simp only [testBit_fld, Nat.testBit_xor]; cases decide (q < w) <;> simp
+C6K/R15.lean:10:theorem ok15 : ok2 15 13107 19661 n15 = true := by decide +kernel
+C6K/D18.lean:3:`ok2 18 104858 157286 n18 = true` (design 2 of the C6-KERNEL spike, `decide +kernel`; core Lean only).
+C6K/D18.lean:17:theorem ok18 : ok2 18 104858 157286 n18 = true := by decide +kernel
+C6K/R13.lean:10:theorem ok13 : ok2 13 3277 4915 n13 = true := by decide +kernel
+C6K/Witness.lean:9:(`decide +kernel`, in the core-only module `C6K.D<k>`). -/
+C6K/R14.lean:10:theorem ok14 : ok2 14 6554 9830 n14 = true := by decide +kernel
+== noncomputable
+== private
+== sorryAx
+== Lean\.

@@ -1,0 +1,5 @@
+# leanchecker bisection by the auditor, eventeo, 13:12 UTC 2026-12-15; same command form as build.sh (systemd scope MemoryMax=cap, nice 19), cap_kB 11615172, ulimit -s 8192
+=== [C6K.Core C6K.R13 C6K.R14 C6K.R15] 13:12:17
+=== wall 32.3 s, peak RSS 1472 MiB, exit 0
+=== [C6K.Witness Check] 13:12:50
+=== wall 20.9 s, peak RSS 7447 MiB, exit 139

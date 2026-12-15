@@ -5,6 +5,64 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6A.3 Conjecture 6, constructive form: the root property for every admissible k ≥ 29 (was 36), in Lean and audited: `F6X.conj6_constructive_29`; new exponents exactly 29, 30, 31, 33, 34, 35 (2026-12-15 13:38–15:05 UTC; ivory and eventeo; `F6X/`)
+
+- **Statement** (`F6X/conj6x/F6X/Main.lean`): `F6X.conj6_constructive_29 : ∀ k : ℕ, 29 ≤ k → ¬ 4 ∣ k → F6A.root k ∈
+  Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)`: the audited `F6A.conj6_constructive`
+  (C6A.2) with the literal 36 replaced by 29 and nothing else (kernel `Expr` equality), about the same `F6A.root`.
+- **How:** two more digit families on the rows of the block-reset root, and one certificate per exponent whose 29 closed
+  facts the kernel evaluates (`decide +kernel`). Proved counts 0.75447, 0.78051, 0.78735, 0.75604, 0.78132, 0.79501 of b
+  at k = 29, 30, 31, 33, 34, 35; the smallest margin is at k = 29: 2,399,975 digit values.
+- **Package** `F6X/conj6x` (library `F6X`, six modules, 784 lines, on top of `F6A/conj6a` as a path dependency); axioms
+  `propext`, `Classical.choice`, `Quot.sound` only; no `sorry`. Design 13:38–14:26 UTC (`F6X/BLUEPRINT-F6X.md`, with its
+  notes), one proving leg to 14:40 (eleven statements, none changed), audit to 15:05.
+- **Audit** (`F6X/conj6x/AUDIT.md`, evidence `F6X/conj6x-audit/`; PASSED): rebuilt from an empty build directory on a
+  separate checkout, every exit 0, no `sorry`; `leanchecker` replays each of the six modules; `F6A/conj6a` unchanged
+  and not rebuilt. Strictly stronger than `F6A.conj6_constructive`, weaker than the written theorem (k = 27 not
+  covered). The auditor's own exact computation reproduces every certified count; at k = 18, 19, 22, 23 the two new
+  families give true digits of the cube; the count fails at k = 25, 26, 27, so the range is honest. **Not checked:** the
+  proofs line by line (kernel, `leanchecker` and the axiom lists are the evidence); no true-digit comparison at
+  k = 29–35.
+- **What it is not:** k = 27 is not covered; it says nothing about the program below 36 (C6R.2 is unchanged: the
+  pinned program statement is proved only for k ≥ 36); it does not prove `conj6constructive`.
+- **Trust:** Lean, audited once; no human has read it.
+
+## C12.34 Conjecture 12, b − 1 = 8·P: no nice two-run number for every prime P ≥ 2,000,000; lowers C12.30's 200,000,000 to the boundary of the exact run: a contributed written proof (Lumen, pull request 44), checked twice here (2026-12-15; `contrib/lumen/eight-bridge/`, `contrib-checks/pr44/`)
+
+- **Theorem** (the referees' statement): for every prime P ≥ 2,000,000 (so P ≥ 2,000,003) and b = 8P + 1 there is no
+  nice two-run number. Pairs only: the individual-digit bound (O8) is not claimed for 2·10⁶ ≤ P < 2·10⁸. It does not use
+  the exact run.
+- **What follows (a conditional):** the exact run to 16,000,000 covers exactly P ≤ 1,999,999 for d = 8; once it is
+  complete and merged, cofactor eight is closed for every prime. Until then 125,000 ≤ P < 2,000,000 is open.
+- **Binding inequality** (referee A): 99³ + 6³·69² = 1,998,675 < P (closes from P = 1,998,676; margin 1,328 at
+  2,000,003). Referee B names the end error of §2 as the first of its checked items to fail (about P = 1,969,554).
+- **Referee A** (`CHECK-A.md`; the contributed `Pair.lean` compiled) and **referee B** (`CHECK-B.md`): PROVED AS STATED,
+  no gap; expository or cosmetic slips only.
+- **Trust:** a written proof by an outside contributor, read twice independently here, no gap; the contributed scripts
+  were not run; not formalised (the contributed Lean file proves auxiliary lemmas only); no human has read it. It rests
+  on the checked contributions and our earlier written results it cites (the text of pull request 36 (C12.30), the
+  ±24 class bound of pull request 38 (C12.31), Lemmas 7–8 of `PUSH24/XII5/`, Corollary 8 of `PUSH24/XII14/`, §0 and
+  Lemma 5 of `PUSH24/XII2/`, Theorem 2 of `PUSH24/XII8/`). Contributed by Lumen.
+
+## C6W.6 Conjecture 6, constructive form: kernel-checked roots at k = 17, 18, 19 against the pinned definitions, in Lean and audited (2026-12-15, audit passed 13:15 UTC; ivory and eventeo; `F6K/`)
+
+- **Statements** (`F6K/conj6k/`, library `C6K`): `C6K.witness_17`, `C6K.witness_18`, `C6K.witness_19 : ∃ n ∈ Niceness.I
+  (2^k), 3 * 2^k ≤ 4 * Niceness.distinctLetters (2^k) n`; the soundness lemma `C6K.ok2_sound` is proved for all
+  inputs. Axioms `propext`, `Classical.choice`, `Quot.sound` only; no `sorry`, no `native_decide`.
+- **Roots:** the C6M roots n_17 and n_19 (C6M.1) and the contributed row of C6W.1 for k = 18; margins D − 3b/4 = +366,
+  +1,091, +1,431.
+- **Method:** all digits as fields of one natural number, a sorting network of word-parallel conditional swaps, an
+  order check and a count, evaluated by the kernel; at most 12 s and 4.5 GB per exponent.
+- **Audit** (`F6K/conj6k/AUDIT.md`, evidence `F6K/conj6k/audit/`; PASSED): rebuilt from an empty build directory on a
+  separate checkout with the package's own `build.sh`, every step exit 0; `leanchecker` passes on each of the 12 modules,
+  one module per process; the auditor's own exact computation, building each root from its source definition, gives
+  membership in I_b and the three margins, and the Lean roots equal those integers. **Limits as the audit states them:**
+  three existence statements, not `conj6constructive`; `leanchecker` crashes when given several Mathlib-importing
+  modules in one process (each module passes alone); the field calculus is trusted to the kernel, not re-proved by hand.
+- **State:** until today these three exponents had roots by exact computation only. With C6W.3, C6W.5 and the
+  contributed k = 9, 10, the witness statement is now in Lean for every admissible k ≤ 19.
+- **Trust:** Lean, audited once.
+
 ## C5.8 Conjecture 5 in Lean for every base b ≥ 20, audited: `F5C.conj5_holds : Niceness.conj5` with b₀ = 20 and `F5C.theoremA_20`; it formalises the contributed C5.5 (2026-12-15 12:01–12:40 UTC; eventeo and ivory; `F5C/conj5c/`)
 
 - **Statements** (`F5C/conj5c/F5C/Final.lean`): `F5C.theoremA_20 : ∀ b : ℕ, 20 ≤ b → ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
@@ -97,6 +155,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   with the contributed Lean file compiled; one from `PUSH24/XII14/PROOF.md` §6), no gap; the contributed scripts were
   not run; not formalised (the contributed Lean file proves auxiliary lemmas only); no human has read it. It rests
   on our earlier written results: Lemmas 1–8 of `PUSH24/XII5/` (not Theorem C), Lemma R of `PUSH24/XII7/` §6, and Corollary 8 of `PUSH24/XII14/` (with Proposition E, Theorem 3 of `PUSH24/XII8/`, M2 of `PUSH24/XII2/` and [C12]). Contributed by Lumen.
+- **Threshold lowered** (2026-12-15): to P ≥ 2,000,000 by C12.34 (pairs; (O8) itself not claimed below 2·10⁸).
 
 ## C12.29 Conjecture 12, b − 1 = 4·P: no nice two-run number for every prime P ≥ 36,000,000 ((O4)): a contributed written proof (Lumen, pull request 34), checked twice here (2026-12-15, checks to 10:07 UTC; `contrib/lumen/cofactor-four/`, `contrib-checks/pr34/`)
 
@@ -487,11 +546,8 @@ hypothesis 10^8,000,000 + 1 ≤ b).
 - **Addendum** (2026-12-15, C12.28–C12.30 and, updated 10:31 UTC, C12.32, C12.33; contributed by Lumen, each checked twice): d = 4, 7, 8 are no longer open
   above explicit thresholds. With them, for b − 1 = d·P with P prime, conjecture 12 now holds for every cofactor d ≥ 1 once P is at least an explicit
   threshold: d = 1: P ≥ 6,880,923 (Theorem P; in Lean from b ≥ 2²⁴); d = 2, 5, 6, 10: no nice number at all;
-  d = 3: P ≥ 3,700,000; d = 4: P ≥ 4,000,000 (contributed); d = 7: 7P ≥ 16,000,000, i.e. P ≥ 2,285,741 (contributed); d = 8:
-  P ≥ 200,000,000 (contributed); d = 9: P ≥ 10⁶; d ≥ 11: P ≥ 6216·d·min(d, 168,723)^(7/4) (Theorem U). All in
-  writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach. Once the exact run to 16,000,000 is complete and merged, it covers the primes below these two
-  thresholds (P ≤ 3,999,999 for d = 4, P ≤ 2,285,714 for d = 7), so d = 4 and d = 7 would then be closed for every
-  prime; until then 250,000 ≤ P < 4,000,000 (d = 4) and 142,857 < P < 2,285,715 (d = 7) are open.
+  d = 3: P ≥ 3,700,000; d = 4: P ≥ 4,000,000 (contributed); d = 7: 7P ≥ 16,000,000, i.e. P ≥ 2,285,741 (contributed); d = 8: P ≥ 2,000,000 (contributed); d = 9: P ≥ 10⁶; d ≥ 11: P ≥ 6216·d·min(d, 168,723)^(7/4) (Theorem U). All in
+  writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach. Once the exact run to 16,000,000 is complete and merged, it covers the primes below these three thresholds (P ≤ 3,999,999 for d = 4, P ≤ 2,285,714 for d = 7, P ≤ 1,999,999 for d = 8), so d = 4, 7 and 8 would then be closed for every prime; until then 250,000 ≤ P < 4,000,000 (d = 4), 142,857 < P < 2,285,715 (d = 7) and 125,000 ≤ P < 2,000,000 (d = 8) are open.
 
 ## C5.6 Conjecture 5 in Lean with the explicit threshold 216 (was 4096): `F5B.conj5_holds : Niceness.conj5`, audited (2026-12-15, audit passed 03:37 UTC; ivory and eventeo; `F5B/conj5b/`)
 

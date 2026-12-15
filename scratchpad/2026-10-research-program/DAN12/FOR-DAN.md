@@ -428,6 +428,25 @@ a polynomial cost bound, a proof) is still not met for the whole family; since 2
 `Witness.lean` and `AtPin.lean` are imported verbatim. An independent audit rebuilt it and reproduced every root and
 count. These are existence statements at five bases, not `conj6constructive`.
 
+**Kernel-checked roots at k = 17, 18, 19 (in Lean, audited, 2026-12-15; `F6K/conj6k/`).** `C6K.witness_17`,
+`witness_18`, `witness_19`, the same statement for these k, with a soundness lemma `C6K.ok2_sound` proved for all inputs.
+The roots are n_17 and n_19 of the Mersenne-prime theorem and the contributed root at k = 18; margins D − 3b/4 = +366,
++1,091, +1,431. The method puts all digits as fields of one natural number and lets the kernel run a sorting network of
+word-parallel conditional swaps, an order check and a count (at most 12 s and 4.5 GB). An independent audit
+(`F6K/conj6k/AUDIT.md`) rebuilt it, replayed every module with `leanchecker` (one module per process: the tool crashes
+when given several Mathlib-importing modules at once) and rebuilt the three roots from their sources. Until then these
+exponents had roots by exact computation only; with them the witness statement is in Lean for every admissible k ≤ 19.
+
+**The root property for every admissible k ≥ 29 (in Lean, audited, 2026-12-15; `F6X/conj6x/`).**
+`F6X.conj6_constructive_29` is `F6A.conj6_constructive` with 36 replaced by 29, about the same root: the new exponents
+are exactly 29, 30, 31, 33, 34, 35. Two more digit families on the rows of the block-reset root and one certificate per
+exponent (29 closed facts evaluated by the kernel) give the counts 0.75447, 0.78051, 0.78735, 0.75604, 0.78132, 0.79501
+of b (smallest margin 2,399,975 digit values, at k = 29). Design `F6X/BLUEPRINT-F6X.md`; one proving leg; an
+independent audit (`F6X/conj6x/AUDIT.md`) rebuilt it, replayed it with `leanchecker`, reproduced every count by its own
+exact code and found that the count fails at k = 25, 26, 27, so the range is honest. k = 27 is not covered, and nothing
+here concerns the program below 36: the pinned program statement is still proved only for k ≥ 36. No human has read
+either package.
+
 **How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
 bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
 ingredients by machine (the greedy count is attained with slack 0 for every b in 7…130). Three independent
@@ -1565,16 +1584,13 @@ J, K < 0.5999·P, which is (O8) in that range; with Corollary 8, no nice two-run
 (`contrib/lumen/eight-24/`) bounds the ends of the class x³ ≡ ±24 inside 𝒦₈ by min(13m/100, m/12 + 12·P^(3/4)) for
 P ≥ 400,000; it settles nothing of (O8) by itself. **What this adds up to:** for b − 1 = d·P with P prime, conjecture 12 now holds for every cofactor d ≥ 1 once P is at least an explicit
 threshold: d = 1: P ≥ 6,880,923 (Theorem P; in Lean from b ≥ 2²⁴); d = 2, 5, 6, 10: no nice number at all;
-d = 3: P ≥ 3,700,000; d = 4: P ≥ 4,000,000 (contributed); d = 7: 7P ≥ 16,000,000, i.e. P ≥ 2,285,741 (contributed); d = 8:
-P ≥ 200,000,000 (contributed); d = 9: P ≥ 10⁶; d ≥ 11: P ≥ 6216·d·min(d, 168,723)^(7/4) (Theorem U). All in
+d = 3: P ≥ 3,700,000; d = 4: P ≥ 4,000,000 (contributed); d = 7: 7P ≥ 16,000,000, i.e. P ≥ 2,285,741 (contributed); d = 8: P ≥ 2,000,000 (contributed); d = 9: P ≥ 10⁶; d ≥ 11: P ≥ 6216·d·min(d, 168,723)^(7/4) (Theorem U). All in
 writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach.
 The contributed proofs rest on our earlier written results (`PUSH24/XII5/` Lemmas 1–8, `PUSH24/XII7/` Lemma R,
 `PUSH24/XII9/` Theorem W for d = 7, Corollaries 4 and 8 of `PUSH24/XII14/`, [C12]); the contributed scripts were not
 run; not formalised; no human has read them. **Lowered the same day (pull requests 40 and 42, each read twice, no gap):**
 d = 4 from P ≥ 4,000,000 (`contrib/lumen/four-bridge/`; the argument closes from 3,931,001) and d = 7 for every prime
-with 7P ≥ 16,000,000 (`contrib/lumen/seven-bridge/`), as stated in the summary above. Once the exact run to 16,000,000 is complete and merged, it covers the primes below these two
-thresholds (P ≤ 3,999,999 for d = 4, P ≤ 2,285,714 for d = 7), so d = 4 and d = 7 would then be closed for every
-prime; until then 250,000 ≤ P < 4,000,000 (d = 4) and 142,857 < P < 2,285,715 (d = 7) are open.
+with 7P ≥ 16,000,000 (`contrib/lumen/seven-bridge/`), and later d = 8 for every prime P ≥ 2,000,000 (`contrib/lumen/eight-bridge/`, pull request 44, read twice, no gap; pairs only, not the individual-digit bound (O8)), as stated in the summary above. Once the exact run to 16,000,000 is complete and merged, it covers the primes below these three thresholds (P ≤ 3,999,999 for d = 4, P ≤ 2,285,714 for d = 7, P ≤ 1,999,999 for d = 8), so d = 4, 7 and 8 would then be closed for every prime; until then 250,000 ≤ P < 4,000,000 (d = 4), 142,857 < P < 2,285,715 (d = 7) and 125,000 ≤ P < 2,000,000 (d = 8) are open.
 
 **What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII13/` and the contributed bound): only finitely many
 bases: none with b − 1 ≥ 10^72,000 (in writing: contributed, checked three times; earlier 10^(10⁹), then
@@ -1859,9 +1875,10 @@ the objects proved about or counted above.
   `F6A.conj6_constructive`, and since 2026-12-15 the statement itself restricted to k ≥ 36,
   `F6R.conj6constructive_from36`, with an explicit program; neither implies `conj6constructive`) with witnesses at k = 3, 5, 6, 7, 9, 10, 18, 21, 22, 23, 25, 26, and at k = 11, 14, 15
   (C6W.4), so a root exists at every k of the family; no verified program covers k < 36, so `conj6constructive` itself is open. The witness statement `∃ n ∈ I (2^k), 3·2^k ≤ 4·distinctLetters (2^k) n` is in Lean (kernel-checked,
-  audited) for k = 3, 5, 6, 7, 13 (`F6W/`) and 11, 14, 15 (`F6W2/`, 2026-12-15), 9, 10 (contributed, checked here), and for
-  every k ≥ 36 with 4 ∤ k (`F6A/`); not in Lean: k = 17–26 of the family (exact computation only; beyond the kernel's
-  memory) and k = 27, 29–35 (the written theorem only).
+  audited) for k = 3, 5, 6, 7, 13 (`F6W/`), 11, 14, 15 (`F6W2/`), 17, 18, 19 (`F6K/`, 2026-12-15), 9, 10 (contributed,
+  checked here), so for every admissible k ≤ 19, and for every k ≥ 29 with 4 ∤ k (`F6A/` from 36, `F6X/` from 29,
+  2026-12-15); not in Lean: k = 21, 22, 23, 25, 26 (exact computation only) and k = 27 (the written theorem only), and
+  the program for k < 36.
 - **`conj12`** is not proved. In Lean, audited: `F12.conj12_prime` (b ≥ 2²⁴ with b − 1 prime), `F12B.conj12_above`
   (every b ≥ 10^(10⁹) + 1) and `F12C.conj12_ge` (every b ≥ 10^5,592,406 + 1; 2026-12-15); with the last, `conj12` reduces in
   Lean to the bases 2 ≤ b ≤ 10^5,592,406 (`audit_conj12_reduction`, `F12C/conj12c/audit/Audit.lean`).
@@ -1896,9 +1913,9 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
 packages); `F5/conj5/` proves `Niceness.conj5` (`F5B/conj5b/` from 216 and `F5C/conj5c/` from 20 beside it; it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
-`PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). `F6A/conj6a/`, `F6R/conj6r/`, `F6W/conj6w/`,
+`PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). `F6A/conj6a/`, `F6X/conj6x/`, `F6R/conj6r/`, `F6W/conj6w/`, `F6K/conj6k/`,
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root; the
 pinned statement restricted to k ≥ 36, with a program), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
-build notes for all twenty packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C5.8, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+build notes for all twenty-two packages are in `CONTRIBUTING.md`. The
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C5.8, C6W.6, C6A.3, C12.34, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

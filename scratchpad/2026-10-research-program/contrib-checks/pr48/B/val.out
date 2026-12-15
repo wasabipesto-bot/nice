@@ -1,0 +1,16 @@
+forms e=4: digits compared 6080, mismatches 0
+forms e=5: digits compared 18392, mismatches 0
+forms e=6: digits compared 55328, mismatches 0
+forms e=7: digits compared 166136, mismatches 0
+control e=7 x=2m/3+3=1461 J=244 m/9+1=244 equal=True E=195 J>=E:True
+control e=7 x=2m/3-3=1455 J=244 m/9+1=244 equal=True E=195 J>=E:True
+control e=8 x=2m/3+3=4377 J=730 m/9+1=730 equal=True E=583 J>=E:True
+control e=8 x=2m/3-3=4371 J=730 m/9+1=730 equal=True E=583 J>=E:True
+control e=9 x=2m/3+3=13125 J=2188 m/9+1=2188 equal=True E=1748 J>=E:True
+control e=9 x=2m/3-3=13119 J=2188 m/9+1=2188 equal=True E=1748 J>=E:True
+control e=10 x=2m/3+3=39369 J=6562 m/9+1=6562 equal=True E=5244 J>=E:True
+control e=10 x=2m/3-3=39363 J=6562 m/9+1=6562 equal=True E=5244 J>=E:True
+control e=11 x=2m/3+3=118101 J=19684 m/9+1=19684 equal=True E=15731 J>=E:True
+control e=11 x=2m/3-3=118095 J=19684 m/9+1=19684 equal=True E=15731 J>=E:True
+control e=12 x=2m/3+3=354297 J=59050 m/9+1=59050 equal=True E=47192 J>=E:True
+control e=12 x=2m/3-3=354291 J=59050 m/9+1=59050 equal=True E=47192 J>=E:True

@@ -1,0 +1,22 @@
+LONG K e=4 x=1 x%4=1
+LONG K e=4 x=2 x%4=2
+LONG J e=4 x=3 x%4=3
+LONG K e=4 x=3 x%4=3
+LONG J e=4 x=4 x%4=0
+LONG K e=4 x=4 x%4=0
+LONG K e=4 x=5 x%4=1
+LONG J e=4 x=6 x%4=2
+LONG K e=4 x=6 x%4=2
+LONG K e=4 x=7 x%4=3
+LONG K e=4 x=8 x%4=0
+LONG K e=4 x=9 x%4=1
+LONG K e=4 x=10 x%4=2
+LONG J e=4 x=11 x%4=3
+LONG K e=4 x=11 x%4=3
+LONG J e=4 x=12 x%4=0
+LONG K e=4 x=12 x%4=0
+LONG J e=4 x=13 x%4=1
+LONG K e=4 x=13 x%4=1
+LONG K e=4 x=14 x%4=2
+LONG K e=4 x=15 x%4=3
+SUMMARY e=4 m=16 E=2 x in [1,16) skip4=0 digits=15 longJ=6 longK=15 maxJ<E=1 (x=2, 0.06250 m) maxK<E=0 (x=0, 0.00000 m) z2:12/3 z3:9/4/2

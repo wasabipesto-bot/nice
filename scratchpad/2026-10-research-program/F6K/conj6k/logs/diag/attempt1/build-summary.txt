@@ -1,0 +1,17 @@
+=== conj6k build start 2026-12-15T12:44:54Z host eventeo git 901e185d9fe7ac1eb9cf5ca2ff3580430dc3b266 dirty=1
+gen-check exit 0 wall 5.6 s, peak RSS 78 MiB, exit 0 cap_kB 12056856 sorry/error-lines 0
+Core exit 0 wall 0.9 s, peak RSS 479 MiB, exit 0 cap_kB 12026192 sorry/error-lines 0
+D17 exit 0 wall 2.1 s, peak RSS 1208 MiB, exit 0 cap_kB 12027980 sorry/error-lines 0
+D18 exit 0 wall 4.7 s, peak RSS 2280 MiB, exit 0 cap_kB 12014372 sorry/error-lines 0
+D19 exit 0 wall 11.2 s, peak RSS 4486 MiB, exit 0 cap_kB 11908760 sorry/error-lines 0
+R13 exit 0 wall 0.5 s, peak RSS 500 MiB, exit 0 cap_kB 11707232 sorry/error-lines 0
+R14 exit 0 wall 0.7 s, peak RSS 535 MiB, exit 0 cap_kB 11737760 sorry/error-lines 0
+R15 exit 0 wall 1.3 s, peak RSS 601 MiB, exit 0 cap_kB 11771692 sorry/error-lines 0
+Fields exit 0 wall 17.2 s, peak RSS 6659 MiB, exit 0 cap_kB 11770640 sorry/error-lines 0
+Bridge exit 0 wall 10.7 s, peak RSS 6548 MiB, exit 0 cap_kB 11968504 sorry/error-lines 0
+Witness exit 0 wall 6.4 s, peak RSS 6518 MiB, exit 0 cap_kB 12044212 sorry/error-lines 0
+Regression exit 0 wall 6.4 s, peak RSS 6517 MiB, exit 0 cap_kB 11917752 sorry/error-lines 0
+Check exit 0 wall 6.4 s, peak RSS 6512 MiB, exit 0 cap_kB 12042828 sorry/error-lines 0
+replay-kernel exit 0 wall 34.3 s, peak RSS 7222 MiB, exit 0 cap_kB 12033676 sorry/error-lines 0
+replay-rest exit 139 wall 73.5 s, peak RSS 10134 MiB, exit 139 cap_kB 11534656 sorry/error-lines 0
+=== build FAILED at replay-rest 12:47:57

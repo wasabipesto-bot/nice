@@ -1,0 +1,28 @@
+== §4 table: retain (G,q,|t|) iff sum_{1<=i<2G/q} min(1,(7.18G/(27 i t))^2)*(2f(iq/G)+2/m) >= .3
+  near miss (excluded) 9 4 5 0.25416
+  near miss (excluded) 9 7 4 0.26127
+  near miss (excluded) 9 11 1 0.28659
+  near miss (excluded) 9 11 2 0.28659
+  retained (3, 1, 1) sum=0.78997
+  retained (3, 2, 1) sum=0.54313
+  retained (9, 1, 1) sum=3.49612
+  retained (9, 1, 2) sum=1.73024
+  retained (9, 1, 4) sum=0.54044
+  retained (9, 1, 5) sum=0.34588
+  retained (9, 2, 1) sum=2.78502
+  retained (9, 2, 5) sum=0.31501
+  retained (9, 4, 1) sum=1.67208
+  retained (9, 5, 1) sum=1.28732
+  retained (9, 5, 2) sum=1.02317
+  retained (9, 5, 4) sum=0.35072
+  retained (9, 7, 1) sum=0.77890
+  retained (9, 7, 2) sum=0.73686
+  retained (9, 8, 1) sum=0.61880
+  retained (9, 10, 1) sum=0.39001
+  |t|<=14 step: 0.49200665925925924  sum i^-2 to 53: 1.6262430221952373
+== S = ± [1, 2, 4, 5, 35, 49, 61, 73, 91, 97, 98, 104, 119, 121]  size 28
+   equals contribution's S: True
+== local test [my S]: roots mod 81 [1, 16, 25, 31, 40, 41, 50, 56, 65, 80]; ordered pairs 32; after Z7: 10 [(1, 25), (1, 31), (25, 31), (40, 1), (40, 16), (41, 65), (41, 80), (56, 50), (80, 50), (80, 56)]; after Z1 too: 0; Z1 alone: 10
+   direct over A,C mod 243 (no reduction): []
+== residues whose addition (±) to S would break the local test: [10, 26, 28, 62, 71, 80, 82, 100, 118]
+   pairs with A≡C mod 9 passing both (shows the mod-9 input is needed): 132

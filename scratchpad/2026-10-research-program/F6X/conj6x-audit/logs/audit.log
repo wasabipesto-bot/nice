@@ -1,0 +1,237 @@
+=== start 2026-12-15T15:02:46Z load 8.55 avail_kB 14002768 cap_kB 10857040 mode lean Audit.lean
+Audit.lean:46:38: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Audit.lean:46:34: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Audit.lean:46:38: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+(1a) my transcription, bound 29, structurally == type of F6X.conj6_constructive_29: true
+(1b) my transcription, bound 36, structurally == type of F6A.conj6_constructive:    true
+(1c) F6A's type with every literal 36 replaced by 29 == F6X's type (structural): true
+(1d) literal 36 occurs in F6A's type: true; literal 29 occurs in F6A's type: false; literal 36 in F6X's type: false
+(1e) F6X type: ∀ (k : ℕ),
+  29 ≤ k → ¬4 ∣ k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+(1f) F6A type: ∀ (k : ℕ),
+  36 ≤ k → ¬4 ∣ k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+F6X.injOn_T00 F6X.side_29 F6X.big_29 F6X.t1_29 : Set.InjOn (F6A.fT0 29) ↑(F6X.IT00 29)
+F6X.injOn_T23 F6X.side_29 F6X.big_29 : Set.InjOn (F6A.fT2 29) ↑(F6X.IT23 29)
+F6X.lowT1_le F6X.side_29 F6X.big_29 : F6A.lowT1 29 1 ≤ F6A.bT1hi 29
+@F6X.ph_T00 29 F6X.side_29 F6X.big_29
+  F6X.t1_29 : ∀ {x : ℕ × ℕ},
+  x ∈ F6X.IT00 29 →
+    F6A.fT0 29 x = (F6A.yT0 29 x.1 x.2 % ↑(F6A.pp 29)).toNat ∧
+      ∃ Φ, 3 * ↑(F6A.fT0 29 x) ≡ Φ [ZMOD ↑(F6A.pp 29)] ∧ F6A.bT1hi 29 < Φ ∧ Φ < F6A.bS0lo 29
+@F6X.ph_T23 29 F6X.side_29
+  F6X.big_29 : ∀ {x : ℕ × ℕ},
+  x ∈ F6X.IT23 29 → ∃ Φ, 3 * ↑(F6A.fT2 29 x) ≡ Φ [ZMOD ↑(F6A.pp 29)] ∧ F6A.bS1hi 29 < Φ ∧ Φ < F6A.lowT1 29 1
+@F6X.ph_Gset 29 F6X.side_29
+  F6X.big_29 : ∀ {v : ℕ},
+  v ∈ F6A.Gset 29 →
+    ∃ Φ,
+      3 * ↑v ≡ Φ [ZMOD ↑(F6A.pp 29)] ∧
+        (F6A.bS1lo 29 ≤ Φ ∧ Φ ≤ F6A.bS1hi 29 ∨
+          F6A.cutA 29 ≤ Φ ∧ F6A.lowT1 29 1 ≤ Φ ∧ Φ ≤ F6A.bT1hi 29 ∨ F6A.bS0lo 29 ≤ Φ ∧ Φ < F6A.bS1lo 29 + ↑(F6A.pp 29))
+(2) cert_29: 60 decide occurrences, 30 distinct closed facts evaluated; constants reachable by unfolding: 429; facts mentioning or unfolding to cstar/root/choose/findGreatest/bet/TT: 0
+     fact: 3 * 2 ^ 29 ≤ 4 * F6X.boundX 29
+     fact: 0 ≤ F6A.bT1hi 29
+     fact: if 29 % 4 = 1 then 2 ≤ 55 ∧ (55 + 2) ^ 3 ≤ 2 ^ 29
+else
+  if 29 % 4 = 3 then (55 + 2) ^ 2 ≤ 2 ^ 29 ∧ 2 ^ (7 * 29) ≤ 55 ^ 3 * F6A.pp 29 ^ 6 ∧ (55 + 2) ^ 3 ≤ 2 ^ (2 * 29)
+  else
+    2 ^ (5 * 29) ≤ 55 ^ 2 * F6A.pp 29 ^ 4 ∧
+      55 + 2 ≤ 2 ^ 29 ∧ 2 ^ (7 * 29) ≤ 55 ^ 3 * F6A.pp 29 ^ 6 ∧ (55 + 2) ^ 3 ≤ 2 ^ (2 * 29)
+     fact: 2 ^ (29 * F6A.tnum 29) < (55 + 1) ^ 5
+     fact: 55 ^ 5 ≤ 2 ^ (29 * F6A.tnum 29)
+     fact: 55 ≤ 2 ^ 29
+     fact: { lowerBound := some 1, upperBound := some 0 }.isImpossible = true
+     fact: F6A.bT0hi 29 2 + 3 * ↑(F6A.v0 29) + 3 * ↑(F6A.mm 29) + 3 ≤ ↑(F6A.pp 29)
+     fact: F6A.bT2hi 29 2 < F6A.bS1lo 29 + ↑(F6A.pp 29)
+     fact: F6A.bT0hi 29 2 < F6A.bT2lo 29 2
+     fact: F6A.cutBlo 29 ≤ F6A.cutBhi 29 + 3
+     fact: F6A.cutA 29 ≤ F6A.bT1hi 29
+     fact: F6A.bT0hi 29 1 < F6A.bT2lo 29 1
+     fact: F6A.bS0hi 29 < F6A.bT0lo 29 1
+     fact: F6A.bT1hi 29 < F6A.bS0lo 29
+     fact: F6A.EE 29 + 3 * F6A.mm 29 < F6A.pp 29
+     fact: ↑(F6A.mm 29) * (F6A.e0 29 + 12 * ↑(F6A.mm 29)) + 24 * ↑(F6A.ss 29) < ↑(F6A.pp 29)
+     fact: ↑(F6A.ss 29) ≤ F6A.e2 29 + 66
+     fact: ↑(F6A.ss 29) ≤ F6A.e1 29 + 30
+     fact: ↑(F6A.ss 29) ≤ F6A.e0 29 + 30
+     fact: 0 ≤ F6A.e2 29
+     fact: 4 ∣ F6A.mm 29
+     fact: 12 ≤ 29
+     fact: ¬4 ∣ 29
+     fact: 55 + F6A.ss 29 + 1 ≤ 2 ^ 29
+     fact: F6A.EE 29 + 3 ≤ F6A.LL 29
+     fact: F6A.v0 29 + F6A.v2 29 + 2 * F6A.mm 29 ≤ F6A.pp 29
+     fact: F6A.VV 29 ≤ F6A.v0 29
+     fact: 2 ≤ F6A.ss 29
+     fact: F6A.gam 29 * 2 ^ (29 - F6A.jj 29) < F6A.pp 29
+(2) cert_30: 60 decide occurrences, 30 distinct closed facts evaluated; constants reachable by unfolding: 429; facts mentioning or unfolding to cstar/root/choose/findGreatest/bet/TT: 0
+(2) cert_31: 60 decide occurrences, 30 distinct closed facts evaluated; constants reachable by unfolding: 429; facts mentioning or unfolding to cstar/root/choose/findGreatest/bet/TT: 0
+(2) cert_33: 60 decide occurrences, 30 distinct closed facts evaluated; constants reachable by unfolding: 429; facts mentioning or unfolding to cstar/root/choose/findGreatest/bet/TT: 0
+(2) cert_34: 60 decide occurrences, 30 distinct closed facts evaluated; constants reachable by unfolding: 429; facts mentioning or unfolding to cstar/root/choose/findGreatest/bet/TT: 0
+(2) cert_35: 60 decide occurrences, 30 distinct closed facts evaluated; constants reachable by unfolding: 429; facts mentioning or unfolding to cstar/root/choose/findGreatest/bet/TT: 0
+constants declared by F6X.* modules: 284; outside namespace F6X: 0 []
+F6X.conj6_constructive_29 : ∀ (k : ℕ),
+  29 ≤ k → ¬4 ∣ k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+@F6X.family_root_29 : ∀ {b : ℕ},
+  b ∈ Niceness.powTwoFamily → 2 ^ 29 ≤ b → ∃ n ∈ Niceness.I b, 3 * b ≤ 4 * Niceness.distinctLetters b n
+@F6X.of_cert : ∀ {k : ℕ},
+  F6X.Cert k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+@F6X.theoremX : ∀ {k : ℕ},
+  F6X.Cert k →
+    Niceness.len (2 ^ k) (F6A.root k ^ 2) + Niceness.len (2 ^ k) (F6A.root k ^ 3) = 2 ^ k ∧
+      F6X.GsetX k ⊆ (Niceness.word (2 ^ k) 2 3 (F6A.root k)).toFinset ∧ 3 * 2 ^ k ≤ 4 * (F6X.GsetX k).card
+@F6X.count_X : ∀ {k : ℕ}, F6X.Cert k → 3 * 2 ^ k ≤ 4 * (F6X.GsetX k).card
+@F6X.GsetX_sub : ∀ {k : ℕ}, F6A.Side k → F6A.HeadOK k → F6X.GsetX k ⊆ (Niceness.word (2 ^ k) 2 3 (F6A.root k)).toFinset
+@F6X.GsetX_card : ∀ {k : ℕ},
+  F6A.Side k →
+    F6A.Big k → 0 ≤ F6A.bT1hi k → (F6X.GsetX k).card = (F6A.Gset k).card + (F6X.IT00 k).card + (F6X.IT23 k).card
+@F6X.ph_T00 : ∀ {k : ℕ},
+  F6A.Side k →
+    F6A.Big k →
+      0 ≤ F6A.bT1hi k →
+        ∀ {x : ℕ × ℕ},
+          x ∈ F6X.IT00 k →
+            F6A.fT0 k x = (F6A.yT0 k x.1 x.2 % ↑(F6A.pp k)).toNat ∧
+              ∃ Φ, 3 * ↑(F6A.fT0 k x) ≡ Φ [ZMOD ↑(F6A.pp k)] ∧ F6A.bT1hi k < Φ ∧ Φ < F6A.bS0lo k
+@F6X.ph_T23 : ∀ {k : ℕ},
+  F6A.Side k →
+    F6A.Big k →
+      ∀ {x : ℕ × ℕ},
+        x ∈ F6X.IT23 k → ∃ Φ, 3 * ↑(F6A.fT2 k x) ≡ Φ [ZMOD ↑(F6A.pp k)] ∧ F6A.bS1hi k < Φ ∧ Φ < F6A.lowT1 k 1
+@F6X.ph_Gset : ∀ {k : ℕ},
+  F6A.Side k →
+    F6A.Big k →
+      ∀ {v : ℕ},
+        v ∈ F6A.Gset k →
+          ∃ Φ,
+            3 * ↑v ≡ Φ [ZMOD ↑(F6A.pp k)] ∧
+              (F6A.bS1lo k ≤ Φ ∧ Φ ≤ F6A.bS1hi k ∨
+                F6A.cutA k ≤ Φ ∧ F6A.lowT1 k 1 ≤ Φ ∧ Φ ≤ F6A.bT1hi k ∨ F6A.bS0lo k ≤ Φ ∧ Φ < F6A.bS1lo k + ↑(F6A.pp k))
+@F6X.injOn_T00 : ∀ {k : ℕ}, F6A.Side k → F6A.Big k → 0 ≤ F6A.bT1hi k → Set.InjOn (F6A.fT0 k) ↑(F6X.IT00 k)
+@F6X.injOn_T23 : ∀ {k : ℕ}, F6A.Side k → F6A.Big k → Set.InjOn (F6A.fT2 k) ↑(F6X.IT23 k)
+@F6X.lowT1_le : ∀ {k : ℕ}, F6A.Side k → F6A.Big k → F6A.lowT1 k 1 ≤ F6A.bT1hi k
+@F6X.disj_vals : ∀ {k : ℕ} {A B : Finset ℕ} (PA PB : ℤ → Prop),
+  (∀ v ∈ A, ∃ Φ, 3 * ↑v ≡ Φ [ZMOD ↑(F6A.pp k)] ∧ PA Φ) →
+    (∀ v ∈ B, ∃ Φ, 3 * ↑v ≡ Φ [ZMOD ↑(F6A.pp k)] ∧ PB Φ) →
+      (∀ (Φ Φ' : ℤ), PA Φ → PB Φ' → Φ < Φ' ∧ Φ' < Φ + ↑(F6A.pp k) ∨ Φ' < Φ ∧ Φ < Φ' + ↑(F6A.pp k)) → Disjoint A B
+F6X.card_rowwise : ∀ (s : ℕ) (R : Finset ℕ) (lo hi : ℕ → ℕ),
+  (∀ r ∈ R, hi r ≤ s) → {x ∈ Finset.range s ×ˢ R | lo x.2 ≤ x.1 ∧ x.1 < hi x.2}.card = ∑ r ∈ R, (hi r - lo r)
+@F6X.base00_eq : ∀ {k r : ℕ} (i : ℕ), r % 4 = 0 → F6A.PhiT0 k i r = F6X.base00 k r - 6 * ↑i
+@F6X.base23_eq : ∀ {k r : ℕ} (i : ℕ), r % 4 = 3 → F6A.PhiT2 k i r = F6X.base23 k r + 3 * ↑i
+@F6X.mem_IT00 : ∀ {k : ℕ} {x : ℕ × ℕ},
+  x ∈ F6X.IT00 k →
+    x.1 < F6A.ss k ∧
+      x.2 ∈ F6A.rowsC k ∧ x.2 % 4 = 0 ∧ F6A.bT1hi k < F6A.PhiT0 k x.1 x.2 ∧ F6A.PhiT0 k x.1 x.2 < F6A.bS0lo k
+@F6X.mem_IT23 : ∀ {k : ℕ} {x : ℕ × ℕ},
+  x ∈ F6X.IT23 k →
+    x.1 < F6A.ss k ∧
+      x.2 ∈ F6A.rowsC k ∧
+        x.2 % 4 = 3 ∧
+          F6A.bS1hi k + ↑(F6A.pp k) < F6A.PhiT2 k x.1 x.2 ∧ F6A.PhiT2 k x.1 x.2 + 3 < F6A.lowT1 k 1 + ↑(F6A.pp k)
+F6X.card_IT00 : ∀ (k : ℕ), (F6X.IT00 k).card = ∑ r ∈ F6X.rows00 k, (F6X.hi00 k r - F6X.lo00 k r)
+F6X.card_IT23 : ∀ (k : ℕ), (F6X.IT23 k).card = ∑ r ∈ F6X.rows23 k, (F6X.hi23 k r - F6X.lo23 k r)
+@F6X.Gset_lower : ∀ {k : ℕ},
+  F6A.Side k →
+    F6A.Big k →
+      F6A.ss k *
+          (2 * (F6A.rowsS k).card + 2 * {r ∈ F6A.rowsC k | r % 4 = 1 ∨ r % 4 = 2}.card +
+            {r ∈ F6A.rowsC k | 1 ≤ r}.card) ≤
+        (F6A.Gset k).card + 3 * F6A.Lam k
+structure F6X.Cert (k : ℕ) : Prop
+number of parameters: 1
+fields:
+  F6X.Cert.side : F6A.Side k
+  F6X.Cert.big : F6A.Big k
+  F6X.Cert.head : F6A.HeadOK k
+  F6X.Cert.t1 : 0 ≤ F6A.bT1hi k
+  F6X.Cert.cnt : 3 * 2 ^ k ≤ 4 * F6X.boundX k
+constructor:
+  F6X.Cert.mk {k : ℕ} (side : F6A.Side k) (big : F6A.Big k) (head : F6A.HeadOK k) (t1 : 0 ≤ F6A.bT1hi k)
+    (cnt : 3 * 2 ^ k ≤ 4 * F6X.boundX k) : F6X.Cert k
+structure F6A.Side (k : ℕ) : Prop
+number of parameters: 1
+fields:
+  F6A.Side.k12 : 12 ≤ k
+  F6A.Side.h4 : ¬4 ∣ k
+  F6A.Side.Fpos : F6A.gam k * 2 ^ (k - F6A.jj k) < F6A.pp k
+  F6A.Side.s2 : 2 ≤ F6A.ss k
+  F6A.Side.Vv : F6A.VV k ≤ F6A.v0 k
+  F6A.Side.vm : F6A.v0 k + F6A.v2 k + 2 * F6A.mm k ≤ F6A.pp k
+  F6A.Side.oE : F6A.EE k + 3 ≤ F6A.LL k
+  F6A.Side.cs : F6A.cstar k + F6A.ss k + 1 ≤ 2 ^ k
+constructor:
+  F6A.Side.mk {k : ℕ} (k12 : 12 ≤ k) (h4 : ¬4 ∣ k) (Fpos : F6A.gam k * 2 ^ (k - F6A.jj k) < F6A.pp k)
+    (s2 : 2 ≤ F6A.ss k) (Vv : F6A.VV k ≤ F6A.v0 k) (vm : F6A.v0 k + F6A.v2 k + 2 * F6A.mm k ≤ F6A.pp k)
+    (oE : F6A.EE k + 3 ≤ F6A.LL k) (cs : F6A.cstar k + F6A.ss k + 1 ≤ 2 ^ k) : F6A.Side k
+structure F6A.Big (k : ℕ) : Prop
+number of parameters: 1
+fields:
+  F6A.Big.m4 : 4 ∣ F6A.mm k
+  F6A.Big.e2nn : 0 ≤ F6A.e2 k
+  F6A.Big.e0lb : ↑(F6A.ss k) ≤ F6A.e0 k + 30
+  F6A.Big.e1lb : ↑(F6A.ss k) ≤ F6A.e1 k + 30
+  F6A.Big.e2lb : ↑(F6A.ss k) ≤ F6A.e2 k + 66
+  F6A.Big.sz : ↑(F6A.mm k) * (F6A.e0 k + 12 * ↑(F6A.mm k)) + 24 * ↑(F6A.ss k) < ↑(F6A.pp k)
+  F6A.Big.szS : F6A.EE k + 3 * F6A.mm k < F6A.pp k
+  F6A.Big.c2 : F6A.bT1hi k < F6A.bS0lo k
+  F6A.Big.c3 : F6A.bS0hi k < F6A.bT0lo k 1
+  F6A.Big.c4 : F6A.bT0hi k 1 < F6A.bT2lo k 1
+  F6A.Big.c5 : F6A.cutA k ≤ F6A.bT1hi k
+  F6A.Big.c6 : F6A.cutBlo k ≤ F6A.cutBhi k + 3
+  F6A.Big.c7 : F6A.bT0hi k 2 < F6A.bT2lo k 2
+  F6A.Big.c8 : F6A.bT2hi k 2 < F6A.bS1lo k + ↑(F6A.pp k)
+  F6A.Big.car : F6A.bT0hi k 2 + 3 * ↑(F6A.v0 k) + 3 * ↑(F6A.mm k) + 3 ≤ ↑(F6A.pp k)
+constructor:
+  F6A.Big.mk {k : ℕ} (m4 : 4 ∣ F6A.mm k) (e2nn : 0 ≤ F6A.e2 k) (e0lb : ↑(F6A.ss k) ≤ F6A.e0 k + 30)
+    (e1lb : ↑(F6A.ss k) ≤ F6A.e1 k + 30) (e2lb : ↑(F6A.ss k) ≤ F6A.e2 k + 66)
+    (sz : ↑(F6A.mm k) * (F6A.e0 k + 12 * ↑(F6A.mm k)) + 24 * ↑(F6A.ss k) < ↑(F6A.pp k))
+    (szS : F6A.EE k + 3 * F6A.mm k < F6A.pp k) (c2 : F6A.bT1hi k < F6A.bS0lo k) (c3 : F6A.bS0hi k < F6A.bT0lo k 1)
+    (c4 : F6A.bT0hi k 1 < F6A.bT2lo k 1) (c5 : F6A.cutA k ≤ F6A.bT1hi k) (c6 : F6A.cutBlo k ≤ F6A.cutBhi k + 3)
+    (c7 : F6A.bT0hi k 2 < F6A.bT2lo k 2) (c8 : F6A.bT2hi k 2 < F6A.bS1lo k + ↑(F6A.pp k))
+    (car : F6A.bT0hi k 2 + 3 * ↑(F6A.v0 k) + 3 * ↑(F6A.mm k) + 3 ≤ ↑(F6A.pp k)) : F6A.Big k
+def F6A.HeadOK : ℕ → Prop :=
+fun k =>
+  if k % 4 = 1 then 2 ≤ F6A.cstar k ∧ (F6A.cstar k + 2) ^ 3 ≤ 2 ^ k
+  else
+    if k % 4 = 3 then
+      (F6A.cstar k + 2) ^ 2 ≤ 2 ^ k ∧ 2 ^ (7 * k) ≤ F6A.cstar k ^ 3 * F6A.pp k ^ 6 ∧ (F6A.cstar k + 2) ^ 3 ≤ 2 ^ (2 * k)
+    else
+      2 ^ (5 * k) ≤ F6A.cstar k ^ 2 * F6A.pp k ^ 4 ∧
+        F6A.cstar k + 2 ≤ 2 ^ k ∧ 2 ^ (7 * k) ≤ F6A.cstar k ^ 3 * F6A.pp k ^ 6 ∧ (F6A.cstar k + 2) ^ 3 ≤ 2 ^ (2 * k)
+'F6X.conj6_constructive_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.family_root_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.side_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.side_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.side_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.side_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.side_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.side_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.count_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.GsetX_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.GsetX_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.ph_Gset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.conj6_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_t29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_w00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_w23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_wT1' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Audit.lean exit 0 wall 17.3 s
+ALL DONE

@@ -3,21 +3,19 @@ import F6A.Main
 /-!
 # F6X.Defs: two more digit families on the rows of `F6A`, and the count that the kernel evaluates
 (BLUEPRINT-F6X §2). Nothing is defined in namespace `Niceness` or `F6A`. Every definition here is
-mirrored by `F6X/f6x_check.py`. No `Nat.choose` occurs in a definition that the kernel evaluates.
+mirrored by `F6X/f6x_check.py`. No `Nat.choose` and no `cstar` occurs in a definition that the kernel
+evaluates.
 -/
 
 namespace F6X
 
 open F6A Finset
 
-/-- the rows of F6A's thirds 0 and 2 (`r ≡ 1, 2 mod 4`) and of its middle third (`r ≥ 1`) -/
-def rows12 (k : ℕ) : Finset ℕ := (rowsC k).filter (fun r => r % 4 = 1 ∨ r % 4 = 2)
-def rows1 (k : ℕ) : Finset ℕ := (rowsC k).filter (fun r => 1 ≤ r)
-/-- the rows of the two new families -/
+/-- the rows of the two new families: the rows of `rowsC` that `F6A` leaves unused in thirds 0 and 2 -/
 def rows00 (k : ℕ) : Finset ℕ := (rowsC k).filter (fun r => r % 4 = 0)
 def rows23 (k : ℕ) : Finset ℕ := (rowsC k).filter (fun r => r % 4 = 3)
 
-/-- `PhiT0 k 0 r` for `r ≡ 0 (mod 4)` -/
+/-- `PhiT0 k 0 r` for `r ≡ 0 (mod 4)` (with `r (r - 1) / 2` for `C(r, 2)`) -/
 def base00 (k r : ℕ) : ℤ :=
   3 * (aa k : ℤ) + (r / 4 : ℕ) * e0 k + 3 * ((r * (r - 1) / 2 : ℕ) : ℤ)
 /-- `PhiT2 k 0 r` for `r ≡ 3 (mod 4)` -/
@@ -42,7 +40,8 @@ def GsetX (k : ℕ) : Finset ℕ := Gset k ∪ (IT00 k).image (fT0 k) ∪ (IT23 
 
 /-- the number of digit values that the proof delivers; a closed expression in `k` -/
 def boundX (k : ℕ) : ℕ :=
-  ss k * (2 * (rowsS k).card + 2 * (rows12 k).card + (rows1 k).card) - 3 * Lam k
+  ss k * (2 * (rowsS k).card + 2 * ((rowsC k).filter (fun r => r % 4 = 1 ∨ r % 4 = 2)).card
+      + ((rowsC k).filter (fun r => 1 ≤ r)).card) - 3 * Lam k
     + ∑ r ∈ rows00 k, (hi00 k r - lo00 k r) + ∑ r ∈ rows23 k, (hi23 k r - lo23 k r)
 
 /-- everything that is evaluated at one exponent -/

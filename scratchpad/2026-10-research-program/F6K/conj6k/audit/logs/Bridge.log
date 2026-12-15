@@ -1,0 +1,10 @@
+=== Bridge start 13:00:39 load 6.97 avail_kB 14720888 cap_kB 11575160 kind mathlib
+C6K/Bridge.lean:64:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+C6K/Bridge.lean:67:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+=== wall 12.1 s, peak RSS 6564 MiB, exit 0

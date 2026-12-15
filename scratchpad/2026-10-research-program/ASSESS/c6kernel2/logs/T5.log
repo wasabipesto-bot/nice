@@ -1,0 +1,8 @@
+=== C6K2/T5 start 13:30:33 avail_kB 15077812 cap_kB 11932084 kind core opts -j1 -s 65536
+C6K2/T5.lean:6:60: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) the kernel refused a `Nat` numeral because its size exceeds the maximum; increase the LEAN_NAT_MAX_SIZE environment variable to allow it
+C6K2/T5.lean:7:60: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) the kernel refused a `Nat` numeral because its size exceeds the maximum; increase the LEAN_NAT_MAX_SIZE environment variable to allow it
+=== wall 1.0 s, peak RSS 992 MiB, exit 1

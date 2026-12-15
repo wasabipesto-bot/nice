@@ -1,0 +1,3 @@
+=== C6K/T2 start 12:47:06 avail_kB 15012808 cap_kB 11867080 kind core opts -j1 -s 65536
+C6K/T2.lean:1:42: error: (kernel) the kernel refused to evaluate `Nat.pow` because the result would exceed the maximum numeral size; increase the LEAN_NAT_MAX_SIZE environment variable to allow it
+=== wall 0.5 s, peak RSS 457 MiB, exit 1

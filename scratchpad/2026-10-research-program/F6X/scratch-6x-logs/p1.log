@@ -1,0 +1,26 @@
+=== start 2026-12-15T13:44:54Z load 6.72 avail_kB 14939968 cap_kB 11794240 mode lean F6X/Probe.lean
+type checking took 142ms
+type checking took 155ms
+type checking took 153ms
+type checking took 393ms
+type checking took 388ms
+type checking took 878ms
+type checking took 2.12s
+cumulative profiling times:
+	attribute application 0.194ms
+	declTypeLinter 5.68ms
+	elaboration 112ms
+	fix level params 0.131ms
+	instantiate metavars 0.273ms
+	let-to-have transformation 0.157ms
+	linting 179ms
+	module linting 0.432ms
+	parsing 5.08ms
+	process pre-definitions 2.87ms
+	share common exprs 0.71ms
+	tactic execution 77.8ms
+	tacticAnalysis 12.5ms
+	type checking 4.27s
+	typeclass inference 125ms
+=== F6X/Probe.lean exit 0 wall 11.4 s
+ALL DONE

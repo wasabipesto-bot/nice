@@ -1,0 +1,22 @@
+k=22 b=4194304 nseg=1 S0:n=174750,coll=0 S1:n=174750,coll=0 T0:n=76890,coll=0 T1:n=153780,coll=0 T2:n=76890,coll=0 T00:n=38445,coll=0 T23:n=38445,coll=0 |Gset|=657060 (expected 657060) |GsetX|=733950 (expected 733950) boundX=733950 4|GsetX|-3b=-9647112 maxdigit<=p:1 FAIL
+   exit 1 wall 0 s
+k=23 b=8388608 nseg=1 S0:n=587200,coll=0 S1:n=587200,coll=0 T0:n=247725,coll=0 T1:n=495450,coll=0 T2:n=247725,coll=0 T00:n=119275,coll=0 T23:n=128450,coll=0 |Gset|=2165300 (expected 2165300) |GsetX|=2413025 (expected 2413025) boundX=2413025 4|GsetX|-3b=-15513724 maxdigit<=p:1 FAIL
+   exit 1 wall 1 s
+k=25 b=33554432 nseg=1 S0:n=6082752,coll=0 S1:n=6082752,coll=0 T0:n=2943896,coll=0 T1:n=4255570,coll=0 T2:n=2943896,coll=0 T00:n=654072,coll=0 T23:n=0,coll=0 |Gset|=22308866 (expected 22308866) |GsetX|=22962938 (expected 22962938) boundX=14830441 4|GsetX|-3b=-8811544 maxdigit<=p:1 FAIL
+   exit 1 wall 0 s
+k=26 b=67108864 nseg=1 S0:n=12578800,coll=0 S1:n=12578800,coll=0 T0:n=6182800,coll=0 T1:n=8240785,coll=0 T2:n=6182800,coll=0 T00:n=1095276,coll=0 T23:n=0,coll=0 |Gset|=45763985 (expected 45763985) |GsetX|=46859261 (expected 46859261) boundX=24151777 4|GsetX|-3b=-13889548 maxdigit<=p:1 FAIL
+   exit 1 wall 0 s
+k=27 b=134217728 nseg=1 S0:n=25575776,coll=0 S1:n=25575776,coll=0 T0:n=12585548,coll=0 T1:n=18336155,coll=0 T2:n=12585548,coll=0 T00:n=3223898,coll=0 T23:n=0,coll=0 |Gset|=94658803 (expected 94658803) |GsetX|=97882701 (expected 97882701) boundX=66411597 4|GsetX|-3b=-11122380 maxdigit<=p:1 FAIL
+   exit 1 wall 1 s
+k=29 b=536870912 nseg=1 S0:n=97328400,coll=0 S1:n=97328400,coll=0 T0:n=47104450,coll=0 T1:n=94052925,coll=0 T2:n=47104450,coll=0 T00:n=17099240,coll=0 T23:n=5361280,coll=0 |Gset|=382918625 (expected 382918625) |GsetX|=405379145 (expected 405379145) boundX=405053159 4|GsetX|-3b=10903844 maxdigit<=p:1 OK
+   exit 0 wall 2 s
+k=30 b=1073741824 nseg=1 S0:n=201270240,coll=0 S1:n=201270240,coll=0 T0:n=98503020,coll=0 T1:n=196792830,coll=0 T2:n=98503020,coll=0 T00:n=34426281,coll=0 T23:n=8257003,coll=0 |Gset|=796339350 (expected 796339350) |GsetX|=839022634 (expected 839022634) boundX=838062211 4|GsetX|-3b=134865064 maxdigit<=p:1 OK
+   exit 0 wall 4 s
+k=31 b=2147483648 nseg=1 S0:n=409216208,coll=0 S1:n=409216208,coll=0 T0:n=201370634,coll=0 T1:n=401870792,coll=0 T2:n=201370634,coll=0 T00:n=67664016,coll=0 T23:n=11287169,coll=0 |Gset|=1623044476 (expected 1623044476) |GsetX|=1701995661 (expected 1701995661) boundX=1690813566 4|GsetX|-3b=365531700 maxdigit<=p:1 OK
+   exit 0 wall 9 s
+k=33 b=8589934592 nseg=1 S0:n=1557260640,coll=0 S1:n=1557260640,coll=0 T0:n=753674220,coll=0 T1:n=1504852830,coll=0 T2:n=753674220,coll=0 T00:n=286878627,coll=0 T23:n=80754582,coll=0 |Gset|=6126722550 (expected 6126722550) |GsetX|=6494355759 (expected 6494355759) boundX=6494355759 4|GsetX|-3b=207619260 maxdigit<=p:1 OK
+   exit 0 wall 32 s
+k=34 b=17179869184 nseg=2 S0:n=3220330448,coll=0 S1:n=3220330448,coll=0 T0:n=1576051554,coll=0 T1:n=3148691741,coll=0 T2:n=1576051554,coll=0 T00:n=563518895,coll=0 T23:n=118074106,coll=0 |Gset|=12741455745 (expected 12741455745) |GsetX|=13423048746 (expected 13423048746) boundX=13423048746 4|GsetX|-3b=2152587432 maxdigit<=p:1 OK
+   exit 0 wall 101 s
+k=35 b=34359738368 nseg=4 S0:n=6547475760,coll=0 S1:n=6547475760,coll=0 T0:n=3221938230,coll=0 T1:n=6438696495,coll=0 T2:n=3221938230,coll=0 T00:n=1161625684,coll=0 T23:n=177031887,coll=0 |Gset|=25977524475 (expected 25977524475) |GsetX|=27316182046 (expected 27316182046) boundX=27316182046 4|GsetX|-3b=6185513080 maxdigit<=p:1 OK
+   exit 0 wall 346 s

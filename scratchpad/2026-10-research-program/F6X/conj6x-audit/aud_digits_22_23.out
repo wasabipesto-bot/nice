@@ -1,0 +1,53 @@
+k=22: root has 838861 digits (LL=838861); len n^2 + len n^3 = 1677722+2516582 = 4194304 (b=4194304); n < b^((b-2)/5+1): True  [30 s]
+   Side={'k12': True, 'h4': True, 'Fpos': True, 's2': True, 'Vv': True, 'vm': True, 'oE': True, 'cs': True}
+   Big fails=[]  Head={'h1': True, 'h2': True, 'h3': True, 'h4': True}  t1=True
+   family S0: 174750 positions, predicted = true digit at all: True (mismatches 0); distinct values 174750
+   family S1: 174750 positions, predicted = true digit at all: True (mismatches 0); distinct values 174750
+   family T0: 76890 positions, predicted = true digit at all: True (mismatches 0); distinct values 76890
+   family T2: 76890 positions, predicted = true digit at all: True (mismatches 0); distinct values 76890
+   family T1: 153780 positions, predicted = true digit at all: True (mismatches 0); distinct values 153780
+   family T00: 38445 positions, predicted = true digit at all: True (mismatches 0); distinct values 38445
+   family T23: 38445 positions, predicted = true digit at all: True (mismatches 0); distinct values 38445
+   |Gset| = 657060  (2|IS|+2|IT02|+|IT1| = 657060)
+   T00 injective: True; T23 injective: True; T00∩Gset=0, T23∩Gset=0, T00∩T23=0
+   |GsetX| = 733950 = 0.17499 b; GsetX ⊆ digits of n^2,n^3: True; true distinctLetters = 1078193 = 0.25706 b  [42 s]
+   boundX = 733950 (T00 38445 = |IT00| 38445, T23 38445 = |IT23| 38445)
+k=23: root has 1677722 digits (LL=1677722); len n^2 + len n^3 = 3355443+5033165 = 8388608 (b=8388608); n < b^((b-2)/5+1): True  [176 s]
+   Side={'k12': True, 'h4': True, 'Fpos': True, 's2': True, 'Vv': True, 'vm': True, 'oE': True, 'cs': True}
+   Big fails=[]  Head={'h1': True, 'h2': True, 'h3': True}  t1=True
+   family S0: 587200 positions, predicted = true digit at all: True (mismatches 0); distinct values 587200
+   family S1: 587200 positions, predicted = true digit at all: True (mismatches 0); distinct values 587200
+   family T0: 247725 positions, predicted = true digit at all: True (mismatches 0); distinct values 247725
+   family T2: 247725 positions, predicted = true digit at all: True (mismatches 0); distinct values 247725
+   family T1: 495450 positions, predicted = true digit at all: True (mismatches 0); distinct values 495450
+   family T00: 119275 positions, predicted = true digit at all: True (mismatches 0); distinct values 119275
+   family T23: 128450 positions, predicted = true digit at all: True (mismatches 0); distinct values 128450
+   |Gset| = 2165300  (2|IS|+2|IT02|+|IT1| = 2165300)
+   T00 injective: True; T23 injective: True; T00∩Gset=0, T23∩Gset=0, T00∩T23=0
+   |GsetX| = 2413025 = 0.28765 b; GsetX ⊆ digits of n^2,n^3: True; true distinctLetters = 3350610 = 0.39942 b  [211 s]
+   boundX = 2413025 (T00 119275 = |IT00| 119275, T23 128450 = |IT23| 128450)
+    PID CMD
+gone
+Tue Dec 15 02:56:24 PM UTC 2026
+=== wall 12.4 s, peak RSS 6540 MiB, exit 0
+=== check Check.lean exit 0
+=== leanchecker F6X.Defs start 14:54:07 load 13.24 cap_kB 10071244
+=== wall 16.7 s, peak RSS 6105 MiB, exit 0
+=== leanchecker F6X.Defs exit 0
+=== leanchecker F6X.Rows start 14:54:23 load 12.75 cap_kB 10326752
+=== wall 15.9 s, peak RSS 6109 MiB, exit 0
+=== leanchecker F6X.Rows exit 0
+=== leanchecker F6X.Phase start 14:54:40 load 12.18 cap_kB 10633392
+=== wall 20.6 s, peak RSS 6117 MiB, exit 0
+=== leanchecker F6X.Phase exit 0
+=== leanchecker F6X.Count start 14:55:00 load 11.84 cap_kB 10643660
+=== wall 21.8 s, peak RSS 6107 MiB, exit 0
+=== leanchecker F6X.Count exit 0
+=== leanchecker F6X.Cert start 14:55:22 load 11.60 cap_kB 10442388
+=== wall 35.5 s, peak RSS 6297 MiB, exit 0
+=== leanchecker F6X.Cert exit 0
+=== leanchecker F6X.Main start 14:55:58 load 11.47 cap_kB 10413088
+=== wall 16.4 s, peak RSS 6108 MiB, exit 0
+=== leanchecker F6X.Main exit 0
+=== forbidden exit 0
+=== end 2026-12-15T14:56:15Z overall OK

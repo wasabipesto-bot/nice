@@ -1,0 +1,56 @@
+Mem:              15           2           2           0          10          12
+k=25 b=33554432 jj=7 mm=640 ss=9748 VV=307 v0=2797317 v2=2797010 aa=1491308 cc=2609789 cstar=32
+   |rowsS|=624 |rowsC,r%4 in 1,2|=302 |rowsC,r>=1|=603 Lam=3251657 old=ss*(...)-3Lam=14176369 T00=654072 T23=0 boundX=14830441
+   boundX/b=0.44198 old/b=0.42249  cnt 3b<=4boundX: False  t1 0<=bT1hi: True (bT1hi=4503917)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: False
+k=26 b=67108864 jj=6 mm=960 ss=13325 VV=627 v0=5594139 v2=5593512 aa=2982618 cc=5219578 cstar=49667
+   |rowsS|=944 |rowsC,r%4 in 1,2|=464 |rowsC,r>=1|=927 Lam=8939658 old=ss*(...)-3Lam=23056501 T00=1095276 T23=0 boundX=24151777
+   boundX/b=0.35989 old/b=0.34357  cnt 3b<=4boundX: False  t1 0<=bT1hi: True (bT1hi=9252498)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: False
+k=27 b=134217728 jj=8 mm=1280 ss=20234 VV=307 v0=11186799 v2=11186492 aa=5965232 cc=10439157 cstar=1782
+   |rowsS|=1264 |rowsC,r%4 in 1,2|=622 |rowsC,r>=1|=1243 Lam=12761937 old=ss*(...)-3Lam=63187699 T00=3223898 T23=0 boundX=66411597
+   boundX/b=0.49480 old/b=0.47079  cnt 3b<=4boundX: False  t1 0<=bT1hi: True (bT1hi=17857529)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: False
+k=29 b=536870912 jj=7 mm=640 ss=155975 VV=435 v0=44752670 v2=44752235 aa=23860929 cc=41756626 cstar=55
+   |rowsS|=624 |rowsC,r%4 in 1,2|=302 |rowsC,r>=1|=603 Lam=108662 old=ss*(...)-3Lam=382592639 T00=17099240 T23=5361280 boundX=405053159
+   boundX/b=0.75447 old/b=0.71263  cnt 3b<=4boundX: True  t1 0<=bT1hi: True (bT1hi=70756903)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: True
+k=30 b=1073741824 jj=6 mm=960 ss=213210 VV=435 v0=89496684 v2=89496249 aa=47721861 cc=83513253 cstar=262144
+   |rowsS|=944 |rowsC,r%4 in 1,2|=462 |rowsC,r>=1|=923 Lam=320141 old=ss*(...)-3Lam=795378927 T00=34426281 T23=8257003 boundX=838062211
+   boundX/b=0.78051 old/b=0.74075  cnt 3b<=4boundX: True  t1 0<=bT1hi: True (bT1hi=141967644)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: True
+k=31 b=2147483648 jj=8 mm=1280 ss=323747 VV=1075 v0=178985019 v2=178983944 aa=95443718 cc=167026506 cstar=5404
+   |rowsS|=1264 |rowsC,r%4 in 1,2|=622 |rowsC,r>=1|=1243 Lam=3909608 old=ss*(...)-3Lam=1611862381 T00=67664016 T23=11287169 boundX=1690813566
+   boundX/b=0.78735 old/b=0.75058  cnt 3b<=4boundX: True  t1 0<=bT1hi: True (bT1hi=285379226)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: True
+k=33 b=8589934592 jj=7 mm=640 ss=2495610 VV=563 v0=716036408 v2=716035845 aa=381774871 cc=668106024 cstar=97
+   |rowsS|=624 |rowsC,r%4 in 1,2|=302 |rowsC,r>=1|=603 Lam=0 old=ss*(...)-3Lam=6126722550 T00=286878627 T23=80754582 boundX=6494355759
+   boundX/b=0.75604 old/b=0.71324  cnt 3b<=4boundX: True  t1 0<=bT1hi: True (bT1hi=1129418453)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: True
+k=34 b=17179869184 jj=6 mm=960 ss=3411367 VV=243 v0=1431940284 v2=1431940041 aa=763549743 cc=1336212050 cstar=1383604
+   |rowsS|=944 |rowsC,r%4 in 1,2|=462 |rowsC,r>=1|=923 Lam=0 old=ss*(...)-3Lam=12741455745 T00=563518895 T23=118074106 boundX=13423048746
+   boundX/b=0.78132 old/b=0.74165  cnt 3b<=4boundX: True  t1 0<=bT1hi: True (bT1hi=2268533673)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: True
+k=35 b=34359738368 jj=8 mm=1280 ss=5179965 VV=563 v0=2863743752 v2=2863743189 aa=1527099483 cc=2672424095 cstar=16384
+   |rowsS|=1264 |rowsC,r%4 in 1,2|=622 |rowsC,r>=1|=1243 Lam=0 old=ss*(...)-3Lam=25977524475 T00=1161625684 T23=177031887 boundX=27316182046
+   boundX/b=0.79501 old/b=0.75605  cnt 3b<=4boundX: True  t1 0<=bT1hi: True (bT1hi=4547943986)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: True
+k=37 b=137438953472 jj=11 mm=10240 ss=2672558 VV=819 v0=11453469650 v2=11453468831 aa=6108397932 cc=10689696381 cstar=168
+   |rowsS|=10224 |rowsC,r%4 in 1,2|=5102 |rowsC,r>=1|=10203 Lam=620572637 old=ss*(...)-3Lam=107325639179 T00=4498440956 T23=0 boundX=111824080135
+   boundX/b=0.81363 old/b=0.78090  cnt 3b<=4boundX: True  t1 0<=bT1hi: True (bT1hi=18308490499)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: True
+k=38 b=274877906944 jj=10 mm=15360 ss=3568653 VV=10035 v0=22906799664 v2=22906789629 aa=12216795864 cc=21379392762 cstar=7302707
+   |rowsS|=15344 |rowsC,r%4 in 1,2|=7662 |rowsC,r>=1|=15323 Lam=2305473327 old=ss*(...)-3Lam=211966911774 T00=8628790224 T23=0 boundX=220595701998
+   boundX/b=0.80252 old/b=0.77113  cnt 3b<=4boundX: True  t1 0<=bT1hi: True (bT1hi=36727862490)
+   Side all=True fails=[]  Big all=True fails=[]  HeadOK all=True fails=[]
+   Cert(k) all fields true: True

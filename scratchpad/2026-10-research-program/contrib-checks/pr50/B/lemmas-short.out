@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/contrib-checks/pr50/B/lemmas.py", line 131, in <module>
+    print(f"j={j} condition x{cf}: centres tested, i=1 pair distinct, no collision at all =", run(j, cf, tr))
+                                                                                              ~~~^^^^^^^^^^^
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/contrib-checks/pr50/B/lemmas.py", line 122, in run
+    assert h % M == 0
+           ^^^^^^^^^^
+AssertionError
+U checks 860: max |U|/bound 0.999699; shifted-test mismatches 0; indices with |U|>.05 that the unshifted test calls inactive 112
+j=9 condition x1: centres tested, i=1 pair distinct, no collision at all = (3726, 18, 0)
+j=11 condition x1: centres tested, i=1 pair distinct, no collision at all = (3390, 1, 0)
+j=13 condition x1: centres tested, i=1 pair distinct, no collision at all = (2274, 0, 0)
+j=9 condition x40: centres tested, i=1 pair distinct, no collision at all = (2289, 16, 7)
+j=11 condition x40: centres tested, i=1 pair distinct, no collision at all = (2223, 0, 0)

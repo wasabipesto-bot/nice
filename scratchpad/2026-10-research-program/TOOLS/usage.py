@@ -25,13 +25,14 @@ def week_start(t):
         d -= dt.timedelta(days=1)
     ws = d.astimezone(dt.timezone.utc)
     # a manual reset recorded in the calibration file (the user's reset token, 2026-12-15) starts a new window
-    # that is counted for seven days: the conservative reading until the user says which reset applies next
+    # that lasts until the next regular Sunday reset (the user, 2026-12-15: "The weekly reset still happens on
+    # Sunday at the same time as before")
     try:
         import json as _json
         mr = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "usage_calibration.json"))).get("manual_reset")
         if mr:
             m = dt.datetime.fromisoformat(mr["at"])
-            if m <= t < m + dt.timedelta(days=7):
+            if ws < m <= t:
                 return m
     except Exception:
         pass

@@ -1,0 +1,15 @@
+LONG J e=8 x=15 x%4=3
+LONG K e=8 x=17 x%4=1
+LONG K e=8 x=22 x%4=2
+LONG K e=8 x=45 x%4=1
+LONG K e=8 x=58 x%4=2
+LONG J e=8 x=115 x%4=3
+LONG K e=8 x=133 x%4=1
+LONG K e=8 x=161 x%4=1
+LONG K e=8 x=197 x%4=1
+LONG K e=8 x=222 x%4=2
+LONG J e=8 x=226 x%4=2
+LONG K e=8 x=227 x%4=3
+LONG K e=8 x=231 x%4=3
+LONG K e=8 x=241 x%4=1
+SUMMARY e=8 m=256 E=26 x in [1,256) skip4=0 digits=255 longJ=3 longK=11 maxJ<E=25 (x=62, 0.09766 m) maxK<E=25 (x=94, 0.09766 m) z2:240/15 z3:215/34/6

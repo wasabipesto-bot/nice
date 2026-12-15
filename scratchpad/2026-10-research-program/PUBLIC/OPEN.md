@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 12:43 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 15:10 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -13,9 +13,11 @@ Updated 2026-12-15 12:43 UTC. To work on an item of section 2 or 3, first open a
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
-- **(d) Conjecture 12, cofactor 8 down to P ≥ 2,000,000 (8P ≥ 16,000,000): claimed (issue 43, the contributor Lumen,
-  branch `contrib/lumen/eight-bridge`).** Item 2(m). (Issues 39 and 41, cofactors 4 and 7, were delivered as pull
-  requests 40 and 42, checked, and closed.)
+- **(d) Conjecture 6, constructive form in Lean: k = 21 to 27 and the program for k < 36: in progress here.** Ask
+  before working on it.
+- **(e) Conjecture 12, the row b − 1 = 4·3^j below j = 29: claimed (issue 51, the contributor Lumen).**
+- **(f) Conjecture 12, the rows b − 1 = 2^e, 3^e and 4·3^j: pull requests 46, 48 and 50 (the contributor Lumen) are
+  merged and under check here.** (Issues 39, 41, 43, 45, 47 and 49 were delivered and are closed.)
 
 ### Contributed results
 
@@ -80,27 +82,28 @@ Updated 2026-12-15 12:43 UTC. To work on an item of section 2 or 3, first open a
   C12.32).
 - **Conjecture 12, b − 1 = 7·prime down to 7P ≥ 16,000,000** (contributed by Lumen, pull request 42, checked twice here:
   `contrib-checks/pr42/`): no nice two-run number for every prime P ≥ 2,285,741 (`contrib/lumen/seven-bridge/`; C12.33).
+- **Conjecture 12, b − 1 = 8·prime down to 2,000,000** (contributed by Lumen, pull request 44, checked twice here:
+  `contrib-checks/pr44/`): no nice two-run number for every prime P ≥ 2,000,000, pairs only (`contrib/lumen/eight-bridge/`;
+  C12.34).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
-- **(a) Conjecture 12, b − 1 = 8·prime below 200,000,000.** Settled for every prime P ≥ 200,000,000 (contributed,
-  C12.30). Open: 125,000 ≤ P < 2·10⁸ ((O8) of `PUSH24/XII14/PROOF.md` §6 for P ≥ P₀(8) ≈ 1.89·10⁶; P < 2,000,000 inside
-  the exact run to 16,000,000; 2,000,000 ≤ P < 2·10⁸ claimed, section 1(d)). The end bound for the class τ = ±24 is done (contributed, C12.31); pointers for the
+- **(a) Conjecture 12, b − 1 = 8·prime: (O8) below 200,000,000.** No nice two-run number for every prime P ≥ 2,000,000
+  (contributed: C12.30 from 2·10⁸ with (O8), C12.34 from 2·10⁶, pairs only); the primes P < 2,000,000 are inside the
+  exact run to 16,000,000 (section 1(b)). Open: the individual-digit bound (O8) of `PUSH24/XII14/PROOF.md` §6 for
+  P₀(8) ≈ 1.89·10⁶ ≤ P < 2·10⁸ (no longer needed for conjecture 12 once that run is merged). The end bound for the class τ = ±24 is done (contributed, C12.31); pointers for the
   method: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9, `contrib/lumen/cofactor-eight/`.
 - **(b) Conjecture 6, constructive form.** A root with at least 3b/4 distinct digits is now known at every b = 2ᵏ of the
-  family: proved for every k ≥ 27 (`C6A/`; in Lean for k ≥ 36, `F6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at
+  family: proved for every k ≥ 27 (`C6A/`; in Lean for k ≥ 29, `F6X/`) and for k = 13, 17, 19 (`C6M/`); witnesses at
   k = 3, 5 (Lean, in the conjectures repository), 6, 7 (`C6C/winners.out`), 9, 10 (contributed, `contrib/lumen/c6-perturb/`),
   11, 14, 15 (`C6T/`, 2026-12-15) and 18, 21, 22, 23, 25, 26 (contributed, verified). What `conj6constructive` asks
   for, one program with a polynomial cost bound and a proof, is not written for the whole family. Open and unclaimed:
   a proof that the greedy step of the `C6T/` design succeeds for every k (a second constructive theorem with a simple
   polynomial-time procedure; `C6T/NOTES.md` §4–§5).
-  Separately, in Lean: the pinned RAM statement restricted to k ≥ 36 is done (`F6R/conj6r/`,
-  `conj6constructive_from36`, audited). Open: a verified program for k < 36 (the Lean extension of `F6A/` to the
-  admissible k = 29–35 of the written theorem is not started; it needs the full 5/6 lane bound, about five more legs by
-  `F6A/BLUEPRINT-F6A.md`; k = 27 is out of reach; by the design `F6R/BLUEPRINT-F6R.md`, lowering the threshold K of the
-  restricted statement needs only facts on the `F6A` side), and the pinned statement itself (one program for every
-  k ≥ 3 with 4 ∤ k). (Kernel-checked witnesses at k = 3, 5, 6, 7, 9, 10, 11, 13, 14, 15 are done: `F6W/`, `F6W2/`,
-  `contrib-checks/pr11/`.)
+  Separately, in Lean (audited): the pinned RAM statement restricted to k ≥ 36 (`F6R/conj6r/`), the root property
+  for every admissible k ≥ 29 (`F6X/conj6x/`) and kernel-checked roots at every admissible k ≤ 19 (`F6W/`, `F6W2/`,
+  `F6K/`, `contrib-checks/pr11/`) are done. Open in Lean: k = 21, 22, 23, 25, 26, 27 and the program for k < 36 (in
+  progress here, section 1(d)), and the pinned statement itself (one program for every k ≥ 3 with 4 ∤ k).
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
@@ -151,9 +154,10 @@ Updated 2026-12-15 12:43 UTC. To work on an item of section 2 or 3, first open a
   2(k+1)³ (`contrib-checks/pr16/`).
 - **(m) Conjecture 12, the cofactors d = 4, 7, 8 below their thresholds.** (O4), (O7), (O8) of `PUSH24/XII14/PROOF.md` §6
   are done for P ≥ 4,000,000 (d = 4), 7P ≥ 16,000,000 (d = 7) and P ≥ 200,000,000 (d = 8) (contributed, checked twice:
-  C12.32, C12.33, C12.30). Open: d = 4: 250,000 ≤ P < 4,000,000 and d = 7: 142,857 < P < 2,285,715, both inside the
+  C12.32, C12.33, C12.30); for d = 8 the pairs are settled from P ≥ 2,000,000 (C12.34). Open: d = 4: 250,000 ≤ P < 4,000,000 and d = 7: 142,857 < P < 2,285,715, both inside the
   exact run to 16,000,000 (section 1(b)), so closed for every prime once that run is complete and merged; d = 8:
-  125,000 ≤ P < 200,000,000 (P < 2,000,000 inside that run; 2,000,000 ≤ P < 2·10⁸ claimed, section 1(d); item (a));
+  125,000 ≤ P < 2,000,000, likewise inside that run (pairs settled from 2,000,000 by C12.34; (O8) itself open below
+  2·10⁸, item (a));
   and Lean for any of them. The other cofactors' open ranges: d = 1, 3, 9 in sections 1(a), 1(b); d ≥ 11 below P₀(d).
 - **(n) Lean for Theorem U** (`PUSH24/XII14/`; it rests on Theorem C of `PUSH24/XII5/`).
 - **(o) A numerical test of Theorem C of `PUSH24/XII5/` in its case r > 1**, which is vacuous in all data so far and has

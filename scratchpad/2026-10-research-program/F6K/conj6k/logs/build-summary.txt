@@ -1,0 +1,38 @@
+=== conj6k build start 2026-12-15T12:50:10Z host eventeo git 459b87f4e2e047a16c9e68fd257cd537238ec53b dirty=0
+gen-check exit 0 wall 5.6 s, peak RSS 78 MiB, exit 0 cap_kB 12042532 sorry/error-lines 0
+Core exit 0 wall 0.9 s, peak RSS 479 MiB, exit 0 cap_kB 12023856 sorry/error-lines 0
+D17 exit 0 wall 2.1 s, peak RSS 1208 MiB, exit 0 cap_kB 12047032 sorry/error-lines 0
+D18 exit 0 wall 4.8 s, peak RSS 2280 MiB, exit 0 cap_kB 11990388 sorry/error-lines 0
+D19 exit 0 wall 11.2 s, peak RSS 4486 MiB, exit 0 cap_kB 11870672 sorry/error-lines 0
+R13 exit 0 wall 0.5 s, peak RSS 499 MiB, exit 0 cap_kB 11865800 sorry/error-lines 0
+R14 exit 0 wall 0.7 s, peak RSS 535 MiB, exit 0 cap_kB 11884080 sorry/error-lines 0
+R15 exit 0 wall 1.3 s, peak RSS 601 MiB, exit 0 cap_kB 11879964 sorry/error-lines 0
+Fields exit 0 wall 14.6 s, peak RSS 6666 MiB, exit 0 cap_kB 11755844 sorry/error-lines 0
+Bridge exit 0 wall 10.8 s, peak RSS 6566 MiB, exit 0 cap_kB 11951716 sorry/error-lines 0
+Witness exit 0 wall 6.5 s, peak RSS 6533 MiB, exit 0 cap_kB 11952536 sorry/error-lines 0
+Regression exit 0 wall 6.5 s, peak RSS 6533 MiB, exit 0 cap_kB 11910160 sorry/error-lines 0
+Check exit 0 wall 7.0 s, peak RSS 6525 MiB, exit 0 cap_kB 11743336 sorry/error-lines 0
+replay-C6K.Core exit 0 wall 8.3 s, peak RSS 828 MiB, exit 0 cap_kB 11666956 sorry/error-lines 0
+replay-C6K.D17 exit 0 wall 9.9 s, peak RSS 1186 MiB, exit 0 cap_kB 11974640 sorry/error-lines 0
+replay-C6K.D18 exit 0 wall 12.6 s, peak RSS 2260 MiB, exit 0 cap_kB 11769156 sorry/error-lines 0
+replay-C6K.D19 exit 0 wall 19.2 s, peak RSS 4467 MiB, exit 0 cap_kB 11669892 sorry/error-lines 0
+replay-C6K.R13 exit 0 wall 8.6 s, peak RSS 827 MiB, exit 0 cap_kB 11730324 sorry/error-lines 0
+replay-C6K.R14 exit 0 wall 8.5 s, peak RSS 827 MiB, exit 0 cap_kB 11841660 sorry/error-lines 0
+replay-C6K.R15 exit 0 wall 8.6 s, peak RSS 829 MiB, exit 0 cap_kB 11889520 sorry/error-lines 0
+replay-C6K.Fields exit 0 wall 14.6 s, peak RSS 6086 MiB, exit 0 cap_kB 11851056 sorry/error-lines 0
+replay-C6K.Bridge exit 0 wall 11.9 s, peak RSS 6088 MiB, exit 0 cap_kB 11939512 sorry/error-lines 0
+replay-C6K.Witness exit 0 wall 11.5 s, peak RSS 6082 MiB, exit 0 cap_kB 11879728 sorry/error-lines 0
+replay-C6K.Regression exit 0 wall 11.8 s, peak RSS 6082 MiB, exit 0 cap_kB 11872432 sorry/error-lines 0
+replay-Check exit 0 wall 11.7 s, peak RSS 6082 MiB, exit 0 cap_kB 11627344 sorry/error-lines 0
+=== axioms (Check.lean):
+'witness_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K.witness_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K.witness_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K.witness_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K.ok2_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K.ok17' depends on axioms: [propext]
+'C6K.ok18' depends on axioms: [propext]
+'C6K.ok19' depends on axioms: [propext]
+=== conj6k build OK end 2026-12-15T12:53:42Z

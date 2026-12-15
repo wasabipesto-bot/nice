@@ -1,0 +1,8 @@
+== G. Phase: ph_T00 (no carry, congruence, window), ph_T23 (congruence with carry, window),
+      ph_Gset on the middle third (odd rows: lowT1 1 <= Phi; all selected: the two bands), lowT1_le ==
+k=29 checks=6748 failures=0 (T23 samples with carry: 0; gap23 = lowT1(1) - bS1hi - 1 = 8014567, gap00 = bS0lo - bT1hi - 1 = 18748436)
+k=30 checks=10126 failures=0 (T23 samples with carry: 0; gap23 = lowT1(1) - bS1hi - 1 = 9302111, gap00 = bS0lo - bT1hi - 1 = 37025723)
+k=31 checks=13426 failures=0 (T23 samples with carry: 0; gap23 = lowT1(1) - bS1hi - 1 = 11780672, gap00 = bS0lo - bT1hi - 1 = 72590811)
+k=33 checks=6773 failures=0 (T23 samples with carry: 0; gap23 = lowT1(1) - bS1hi - 1 = 155927472, gap00 = bS0lo - bT1hi - 1 = 302654362)
+k=34 checks=10125 failures=0 (T23 samples with carry: 0; gap23 = lowT1(1) - bS1hi - 1 = 206374373, gap00 = bS0lo - bT1hi - 1 = 595346894)
+k=35 checks=13532 failures=0 (T23 samples with carry: 0; gap23 = lowT1(1) - bS1hi - 1 = 307321508, gap00 = bS0lo - bT1hi - 1 = 1179543517)

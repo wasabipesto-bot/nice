@@ -1,0 +1,18 @@
+=== start 2026-12-15T13:52:48Z load 7.20 avail_kB 14818936 cap_kB 11673208 mode lean probe/T0.lean probe/T29.lean probe/T31.lean probe/T35.lean Check.lean
+=== probe/T0.lean exit 0 wall 8.4 s
+=== probe/T29.lean exit 0 wall 9.1 s
+=== probe/T31.lean exit 0 wall 11.5 s
+=== probe/T35.lean exit 0 wall 9.6 s
+'F6X.conj6_constructive_29' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'F6X.cert_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.cert_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.count_X' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'F6X.GsetX_sub' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+F6X.conj6_constructive_29 : ∀ (k : ℕ),
+  29 ≤ k → ¬4 ∣ k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+=== Check.lean exit 0 wall 6.9 s
+ALL DONE

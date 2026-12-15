@@ -16,7 +16,8 @@
 # Expected (spike, eventeo, quiet machine): step / wall / peak RSS
 #   gen-check 30 s / 0.2 GB;  Core 1 s / 0.5 GB;  D17 2.3 s / 1.2 GB;  D18 4.9 s / 2.3 GB;  D19 11.3 s / 4.5 GB;
 #   R13 0.6 s / 0.5 GB;  R14 0.8 s / 0.5 GB;  R15 1.4 s / 0.6 GB;  Fields 16 s / 6.6 GB;  Bridge 10 s / 6.5 GB;
-#   Witness, Regression, Check ~6 s / 6.5 GB each;  leanchecker replays 15 s / 7.1 GB (kernel), ~20 s (proofs).
+#   Witness, Regression, Check ~6 s / 6.5 GB each;  leanchecker, one module per process: ~9 s / 0.8 GB (core
+#   modules), ~12 s / 6.1 GB (Mathlib modules), D17-19 longer (they re-run the kernel evaluation).
 set -u
 cd "$(dirname "$0")"
 TC=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0
@@ -26,7 +27,7 @@ mkdir -p logs
 S=logs/build-summary.txt
 rm -rf build
 mkdir -p build/C6K
-echo "=== conj6k build start $(date -u +%FT%TZ) host $(hostname) git $(git rev-parse HEAD 2>/dev/null) dirty=$(git status --porcelain -- . ':!logs' 2>/dev/null | wc -l)" > $S
+echo "=== conj6k build start $(date -u +%FT%TZ) host $(hostname) git $(git rev-parse HEAD 2>/dev/null) dirty=$(git status --porcelain --untracked-files=no 2>/dev/null | wc -l)" > $S
 
 MINCAP=$((8*1024*1024))   # kB
 getcap() {
@@ -82,8 +83,11 @@ mathlib Witness
 mathlib Regression
 run Check mathlib "$LEAN -o build/Check.olean Check.lean"
 # 3. kernel replay of every module of the package with leanchecker (Lean's own checker, v4.36.0)
-run replay-kernel mathlib "leanchecker C6K.D17 C6K.D18 C6K.D19"
-run replay-rest   mathlib "leanchecker C6K.Core C6K.R13 C6K.R14 C6K.R15 C6K.Fields C6K.Bridge C6K.Witness C6K.Regression Check"
+#    One module per leanchecker process: a single run over the nine non-kernel modules together died with
+#    SIGSEGV (exit 139) after 73 s on 2026-12-15 (logs/diag/), while each module alone passes.
+for m in C6K.Core C6K.D17 C6K.D18 C6K.D19 C6K.R13 C6K.R14 C6K.R15 C6K.Fields C6K.Bridge C6K.Witness C6K.Regression Check; do
+  run replay-$m mathlib "leanchecker $m"
+done
 
 echo "=== axioms (Check.lean):" >> $S
 grep "depends on axioms" logs/Check.log >> $S

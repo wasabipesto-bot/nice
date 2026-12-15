@@ -1,0 +1,32 @@
+Z=2y^3 mod 9 for 3∤y: [2, 7]
+y^2(3z-4y) mod 9, 3|z, 3∤y: [4, 5]
+3Z mod 27 for Z=+-2 mod 9: [6, 21]
+3Z mod 27 for Z=+-4 mod 9: [12, 15]
+A≢C mod 3: min v3 of the two square sums != 3 in 0 cases (A,C<243)
+5L-m values [1, 2, 3, 4] 9|L ever: False
+m(m+1)/2 mod 4: {2}
+j=28: 7.1*36^2*2592*B*1.1e7 = 2.623560e+14  m = 9.150717e+13  ok=False  m/lhs=0.34879
+j=29: 7.1*36^2*2592*B*1.1e7 = 2.623560e+14  m = 2.745215e+14  ok=True  m/lhs=1.04637
+j=30: 7.1*36^2*2592*B*1.1e7 = 2.623560e+14  m = 8.235645e+14  ok=True  m/lhs=3.13911
+|t| bound I/II (r<520000, T/m .03499, gamma .0014): 9420954.254657347
+|t| bound III (r<700000, T/m .04439, gamma .0012): 10024162.75931712
+1/gamma^2: 510204.0816326531 694444.4444444446
+grid |t| r<=4: I 740.8576782694196 II 1376.0600317442006 III 1171.5735898050805
+alpha 0.13: 2b/S = 30.76923, gamma*2b/S = 0.043077
+alpha 0.1: 2b/S = 40.00000, gamma*2b/S = 0.056000
+alpha 0.0888: 2b/S = 45.04505, gamma*2b/S = 0.054054
+cube alpha 0.13: T/m = 0.06500000
+cube alpha 0.07: T/m = 0.03500000
+cube alpha 0.0888: T/m = 0.04440000
+2f(3/4), 2f(3/2): 0.7375395395196382 0.09084505690810465
+sec4 |t|>=12 : 0.25806696761122394
+sin numerators 0.9408807689542256 0.6377144210948866 sec4 |t|=6: 0.49001892047455775
+sec4 r=4,2: 0.490428
+sec4 mixed: 0.4946553964273109
+1/(3.14*.04439) 7.174393727858027  215*1200*4*430 = 443760000
+large-displacement identities: 2700 bad 0
+Traceback (most recent call last):
+  File "/home/claude/projects/nice/scratchpad/2026-10-research-program/contrib-checks/pr50/B/lemmas.py", line 88, in <module>
+    Nn = X*comb(kk, 2)*m*m + X*kk*m + X
+           ~~~~^^^^^^^
+ValueError: n must be a non-negative integer
