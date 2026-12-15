@@ -1,0 +1,8 @@
+'Lumen.FourBridge.aliases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.FourBridge.split_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.FourBridge.parity_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.FourBridge.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.FourBridge.split_mass : ∀ (x s a b : ℝ),
+  a * ((2 - x + s) / 4) + b * ((2 - (x + 1) - s) / 4) + a * ((2 - (2 - x) - s) / 4) + b * ((2 - (1 - x) + s) / 4) =
+    (a + b) / 2
+Lumen.FourBridge.majorant : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → 2 * (1 - 1.43 * t ^ 2) ≤ 1.16 * (1 - t ^ 2) * (2 - t)

@@ -1565,12 +1565,16 @@ J, K < 0.5999·P, which is (O8) in that range; with Corollary 8, no nice two-run
 (`contrib/lumen/eight-24/`) bounds the ends of the class x³ ≡ ±24 inside 𝒦₈ by min(13m/100, m/12 + 12·P^(3/4)) for
 P ≥ 400,000; it settles nothing of (O8) by itself. **What this adds up to:** for b − 1 = d·P with P prime, conjecture 12 now holds for every cofactor d ≥ 1 once P is at least an explicit
 threshold: d = 1: P ≥ 6,880,923 (Theorem P; in Lean from b ≥ 2²⁴); d = 2, 5, 6, 10: no nice number at all;
-d = 3: P ≥ 3,700,000; d = 4: P ≥ 36,000,000 (contributed); d = 7: P ≥ 3,603,600 (contributed); d = 8:
+d = 3: P ≥ 3,700,000; d = 4: P ≥ 4,000,000 (contributed); d = 7: 7P ≥ 16,000,000, i.e. P ≥ 2,285,741 (contributed); d = 8:
 P ≥ 200,000,000 (contributed); d = 9: P ≥ 10⁶; d ≥ 11: P ≥ 6216·d·min(d, 168,723)^(7/4) (Theorem U). All in
 writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach.
 The contributed proofs rest on our earlier written results (`PUSH24/XII5/` Lemmas 1–8, `PUSH24/XII7/` Lemma R,
 `PUSH24/XII9/` Theorem W for d = 7, Corollaries 4 and 8 of `PUSH24/XII14/`, [C12]); the contributed scripts were not
-run; not formalised; no human has read them.
+run; not formalised; no human has read them. **Lowered the same day (pull requests 40 and 42, each read twice, no gap):**
+d = 4 from P ≥ 4,000,000 (`contrib/lumen/four-bridge/`; the argument closes from 3,931,001) and d = 7 for every prime
+with 7P ≥ 16,000,000 (`contrib/lumen/seven-bridge/`), as stated in the summary above. Once the exact run to 16,000,000 is complete and merged, it covers the primes below these two
+thresholds (P ≤ 3,999,999 for d = 4, P ≤ 2,285,714 for d = 7), so d = 4 and d = 7 would then be closed for every
+prime; until then 250,000 ≤ P < 4,000,000 (d = 4) and 142,857 < P < 2,285,715 (d = 7) are open.
 
 **What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII13/` and the contributed bound): only finitely many
 bases: none with b − 1 ≥ 10^72,000 (in writing: contributed, checked three times; earlier 10^(10⁹), then
@@ -1884,5 +1888,5 @@ fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reductio
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root; the
 pinned statement restricted to k ≥ 36, with a program), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
 build notes for all nineteen packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

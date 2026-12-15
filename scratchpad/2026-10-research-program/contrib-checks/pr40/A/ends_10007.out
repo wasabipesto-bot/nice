@@ -1,0 +1,56 @@
+P=10007 m=40028 b=40029 L=8006; bars: even P/2+140=5143.5, odd 3P/10-150=2852.1
+even m-2                     x=    40026 J=    5001 K=    5010 (z2=0,z3=0) max/P=0.50065 below_bar=True |s|_m=4 sepI=0 sepII=4
+even 2P-2 (special s'=1)     x=    20012 J=     927 K=    1358 (z2=0,z3=0) max/P=0.13571 below_bar=True |s|_m=4 sepI=0 sepII=4
+even 2P+2 (special)          x=    20016 J=     190 K=      66 (z2=0,z3=0) max/P=0.01899 below_bar=True |s|_m=4 sepI=0 sepII=4
+even 2                       x=        2 J=       1 K=       7 (z2=1,z3=2) max/P=0.00070 below_bar=True |s|_m=4 sepI=0 sepII=4
+even 4                       x=        4 J=       3 K=       7 (z2=1,z3=2) max/P=0.00070 below_bar=True |s|_m=16 sepI=0 sepII=16
+even m-4                     x=    40024 J=      59 K=     371 (z2=0,z3=0) max/P=0.03707 below_bar=True |s|_m=16 sepI=0 sepII=16
+even 2P (P|x)                x=    20014 J=       2 K=       7 (z2=0,z3=0) max/P=0.00070 below_bar=True |s|_m=0 sepI=0 sepII=0
+even 6                       x=        6 J=       5 K=       9 (z2=1,z3=2) max/P=0.00090 below_bar=True |s|_m=36 sepI=0 sepII=36
+odd 1                        x=        1 J=       0 K=       7 (z2=1,z3=2) max/P=0.00070 below_bar=True |s|_m=1 sepI=10002 sepII=1
+odd m-1                      x=    40027 J=       1 K=       7 (z2=0,z3=0) max/P=0.00070 below_bar=True |s|_m=1 sepI=10002 sepII=1
+odd 3                        x=        3 J=       2 K=       7 (z2=1,z3=2) max/P=0.00070 below_bar=True |s|_m=9 sepI=9962 sepII=9
+odd m-3                      x=    40025 J=     186 K=     230 (z2=0,z3=0) max/P=0.02298 below_bar=True |s|_m=9 sepI=9962 sepII=9
+odd 2P-1                     x=    20013 J=       1 K=       7 (z2=0,z3=0) max/P=0.00070 below_bar=True |s|_m=1 sepI=10002 sepII=1
+odd 2P+1                     x=    20015 J=       1 K=     104 (z2=0,z3=0) max/P=0.01039 below_bar=True |s|_m=1 sepI=10002 sepII=1
+odd P (P|x)                  x=    10007 J=       5 K=       7 (z2=0,z3=0) max/P=0.00070 below_bar=True |s|_m=10007 sepI=0 sepII=0
+odd II tau=3                 x=    30115 J=     262 K=     125 (z2=0,z3=0) max/P=0.02618 below_bar=True |s|_m=1171 sepI=4152 sepII=214
+odd II tau=-3                x=     9913 J=     268 K=     164 (z2=0,z3=0) max/P=0.02678 below_bar=True |s|_m=1171 sepI=4152 sepII=214
+odd II tau=5                 x=    23773 J=     264 K=     356 (z2=0,z3=0) max/P=0.03558 below_bar=True |s|_m=197 sepI=9022 sepII=197
+odd II tau=-5                x=    16255 J=     147 K=     133 (z2=0,z3=0) max/P=0.01469 below_bar=True |s|_m=197 sepI=9022 sepII=197
+odd II tau=7                 x=    26647 J=     285 K=      83 (z2=0,z3=0) max/P=0.02848 below_bar=True |s|_m=5917 sepI=436 sepII=353
+odd II tau=-7                x=    13381 J=     207 K=     155 (z2=0,z3=0) max/P=0.02069 below_bar=True |s|_m=5917 sepI=436 sepII=353
+odd II tau=9                 x=    38857 J=      79 K=     122 (z2=0,z3=0) max/P=0.01219 below_bar=True |s|_m=10289 sepI=282 sepII=137
+odd II tau=-9                x=     1171 J=     294 K=      88 (z2=0,z3=0) max/P=0.02938 below_bar=True |s|_m=10289 sepI=282 sepII=137
+odd II tau=11                x=    23763 J=      91 K=     226 (z2=0,z3=0) max/P=0.02258 below_bar=True |s|_m=5173 sepI=339 sepII=251
+odd II tau=-11               x=    16265 J=     243 K=     142 (z2=0,z3=0) max/P=0.02428 below_bar=True |s|_m=5173 sepI=339 sepII=251
+odd II tau=13                x=     3033 J=     182 K=     434 (z2=0,z3=0) max/P=0.04337 below_bar=True |s|_m=7351 sepI=617 sepII=805
+odd II tau=-13               x=    36995 J=     167 K=     140 (z2=0,z3=0) max/P=0.01669 below_bar=True |s|_m=7351 sepI=617 sepII=805
+odd II tau=15                x=    23115 J=     166 K=     191 (z2=0,z3=0) max/P=0.01909 below_bar=True |s|_m=9481 sepI=526 sepII=1039
+odd II tau=-15               x=    16913 J=     153 K=     124 (z2=0,z3=0) max/P=0.01529 below_bar=True |s|_m=9481 sepI=526 sepII=1039
+odd II tau=17                x=    19505 J=     280 K=     167 (z2=0,z3=0) max/P=0.02798 below_bar=True |s|_m=18913 sepI=1101 sepII=905
+odd II tau=-17               x=    20523 J=     254 K=     193 (z2=0,z3=0) max/P=0.02538 below_bar=True |s|_m=18913 sepI=1101 sepII=905
+odd I q=1 tau=1              x=    20015 J=       1 K=     104 (z2=0,z3=0) max/P=0.01039 below_bar=True |s|_m=1 sepI=10002 sepII=1
+odd I q=1 tau=-1             x=    20013 J=       1 K=       7 (z2=0,z3=0) max/P=0.00070 below_bar=True |s|_m=1 sepI=10002 sepII=1
+odd I q=1 tau=3              x=    10101 J=      64 K=     162 (z2=0,z3=0) max/P=0.01619 below_bar=True |s|_m=1171 sepI=4152 sepII=214
+odd I q=1 tau=-3             x=    29927 J=     208 K=     107 (z2=0,z3=0) max/P=0.02079 below_bar=True |s|_m=1171 sepI=4152 sepII=214
+odd I q=1 tau=5              x=     3759 J=      34 K=     256 (z2=0,z3=0) max/P=0.02558 below_bar=True |s|_m=197 sepI=9022 sepII=197
+odd I q=1 tau=-5             x=    36269 J=     139 K=     280 (z2=0,z3=0) max/P=0.02798 below_bar=True |s|_m=197 sepI=9022 sepII=197
+odd I q=1 tau=7              x=     6633 J=     160 K=      57 (z2=0,z3=0) max/P=0.01599 below_bar=True |s|_m=5917 sepI=436 sepII=353
+odd I q=1 tau=-7             x=    33395 J=      72 K=     172 (z2=0,z3=0) max/P=0.01719 below_bar=True |s|_m=5917 sepI=436 sepII=353
+odd I q=1 tau=15             x=     3101 J=      45 K=     248 (z2=0,z3=0) max/P=0.02478 below_bar=True |s|_m=9481 sepI=526 sepII=1039
+odd I q=1 tau=-15            x=    36927 J=     177 K=      39 (z2=0,z3=0) max/P=0.01769 below_bar=True |s|_m=9481 sepI=526 sepII=1039
+odd I q=3 tau=1              x=     6281 J=     136 K=      75 (z2=0,z3=0) max/P=0.01359 below_bar=True |s|_m=16647 sepI=94 sepII=376
+odd I q=3 tau=-1             x=    33747 J=      95 K=     143 (z2=0,z3=0) max/P=0.01429 below_bar=True |s|_m=16647 sepI=94 sepII=376
+odd I q=3 tau=5              x=    13773 J=     207 K=     110 (z2=0,z3=0) max/P=0.02069 below_bar=True |s|_m=2837 sepI=1341 sepII=310
+odd I q=3 tau=-5             x=    26255 J=     134 K=     241 (z2=0,z3=0) max/P=0.02408 below_bar=True |s|_m=2837 sepI=1341 sepII=310
+odd I q=5 tau=1              x=    28059 J=     131 K=     174 (z2=0,z3=0) max/P=0.01739 below_bar=True |s|_m=3251 sepI=254 sepII=1016
+odd I q=5 tau=-1             x=    11969 J=     171 K=     201 (z2=0,z3=0) max/P=0.02009 below_bar=True |s|_m=3251 sepI=254 sepII=1016
+odd I q=5 tau=3              x=     5705 J=     345 K=     167 (z2=0,z3=0) max/P=0.03448 below_bar=True |s|_m=4261 sepI=1291 sepII=776
+odd I q=5 tau=-3             x=    34323 J=     254 K=      59 (z2=0,z3=0) max/P=0.02538 below_bar=True |s|_m=4261 sepI=1291 sepII=776
+odd I q=7 tau=1              x=    15141 J=     294 K=     223 (z2=0,z3=0) max/P=0.02938 below_bar=True |s|_m=9525 sepI=482 sepII=115
+odd I q=7 tau=-1             x=    24887 J=      60 K=      45 (z2=0,z3=0) max/P=0.00600 below_bar=True |s|_m=9525 sepI=482 sepII=115
+odd I q=7 tau=3              x=    12267 J=      22 K=     176 (z2=0,z3=0) max/P=0.01759 below_bar=True |s|_m=14037 sepI=136 sepII=544
+odd I q=7 tau=-3             x=    27761 J=     172 K=      71 (z2=0,z3=0) max/P=0.01719 below_bar=True |s|_m=14037 sepI=136 sepII=544
+odd I q=7 tau=5              x=    15217 J=     115 K=     116 (z2=0,z3=0) max/P=0.01159 below_bar=True |s|_m=4891 sepI=225 sepII=900
+odd I q=7 tau=-5             x=    24811 J=      38 K=     103 (z2=0,z3=0) max/P=0.01029 below_bar=True |s|_m=4891 sepI=225 sepII=900

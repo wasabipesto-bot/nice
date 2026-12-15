@@ -5,6 +5,42 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.33 Conjecture 12, b − 1 = 7·P: no nice two-run number for every prime P with 7P ≥ 16,000,000 (P ≥ 2,285,741); lowers C12.28's threshold to the boundary of the exact run: a contributed written proof (Lumen, pull request 42), checked twice here (2026-12-15, checks to 10:24 UTC; `contrib/lumen/seven-bridge/`, `contrib-checks/pr42/`)
+
+- **Theorem** (the referees' statement): for every prime P with 7P ≥ 16,000,000 (P ≥ 2,285,715; the smallest is
+  2,285,741), m = 7P, b = 7P + 1: every digit 1 ≤ x ≤ m − 1 has J(x), K(x) < m/10; hence no nice two-run number in base
+  7P + 1, by the closing argument of Theorem U (S7 §5; Corollary 7 not needed). It settles (O7) for these P; no class is
+  left out.
+- **What follows (a conditional):** the exact run to 16,000,000 covers exactly P ≤ 2,285,714 for d = 7; once it is
+  complete and merged, cofactor seven is closed for every prime. Until then 142,857 < P < 2,285,715 is open.
+- **Binding inequalities:** √m/T < .005001 (.0049999855 at the smallest prime, relative margin 2·10⁻⁴); next the
+  Lemma R count, 1.0130 against 1 + 8/√P = 1.0053.
+- **Referee A** (`CHECK-A.md`; `Margin.lean` compiled) and **referee B** (`CHECK-B.md`, from S7 at the new size):
+  PROVED AS STATED, no gap; two cosmetic slips each.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text,
+  with the contributed Lean file (floor facts and the count inequality) compiled; one from the earlier text and its foundations), no gap; the contributed scripts were not run; not
+  formalised (the contributed Lean file proves auxiliary facts only); no human has read it. It rests on our earlier
+  written results: the inputs of pull request 32 (C12.28): [C12], Lemmas 1–8 of `PUSH24/XII5/`, Theorem W of `PUSH24/XII9/`, Lemma R of `PUSH24/XII7/`; and its text S7 as checked there. Contributed by Lumen.
+
+## C12.32 Conjecture 12, b − 1 = 4·P: no nice two-run number for every prime P ≥ 4,000,000; lowers C12.29's threshold from 36,000,000: a contributed written proof (Lumen, pull request 40), checked twice here (2026-12-15, checks to 10:25 UTC; `contrib/lumen/four-bridge/`, `contrib-checks/pr40/`)
+
+- **Theorem** (the referees' statement): for every prime P ≥ 4,000,000, m = 4P, b = 4P + 1: every digit 1 ≤ x ≤ m − 1 has
+  J(x), K(x) < P/2 + 140 if x is even and J(x), K(x) < 3P/10 − 150 if x is odd. With Corollary 4 of `PUSH24/XII14/` and
+  [C12], no nice two-run number in base 4P + 1 for every prime P ≥ 4,000,000; this settles (O4) there. The exact run is
+  not a premise.
+- **Binding inequality:** 49·35³ + 5³·121² = 3,931,000 < P (the argument closes from 3,931,001; the claim recorded is
+  4,000,000). New: a parity saving in the Fourier mass for odd digits, the median step with the W weights kept, and
+  sharper Fourier masses.
+- **Open for d = 4:** primes 250,000 ≤ P < 4,000,000, until the exact run to 1.6·10⁷ is complete (it covers exactly
+  P ≤ 3,999,999).
+- **Referee A** (`CHECK-A.md`; `Bridge.lean` compiled) and **referee B** (`CHECK-B.md`, from the text of pull request 34
+  and its foundations; Lean not compiled, by assignment): PROVED AS STATED, no gap; expository slips. They count the
+  "six intervals" slip differently (A: up to 10 pieces; B: at most 5 runs); harmless either way.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text,
+  with the contributed Lean file (auxiliary identities) compiled; one from the earlier text and its foundations), no gap; the contributed scripts were not run; not
+  formalised (the contributed Lean file proves auxiliary facts only); no human has read it. It rests on our earlier
+  written results: pull request 34's text (C12.29) as checked there, Lemmas 3–8 of `PUSH24/XII5/` and Lemma R of `PUSH24/XII7/` (cited, not re-proved), Corollary 4 of `PUSH24/XII14/` and [C12]. Contributed by Lumen.
+
 ## C12.31 Conjecture 12, b − 1 = 8·P: an end bound for the class τ = ±24 inside 𝒦₈ (P ≥ 400,000): a contributed written proof (Lumen, pull request 38), checked twice here; settles nothing of (O8) by itself (2026-12-15, checks to 10:07 UTC; `contrib/lumen/eight-24/`, `contrib-checks/pr38/`)
 
 - **Theorem** (the referees' statement): for every prime P ≥ 400,000, m = 8P, b = m + 1, every digit 1 ≤ x ≤ m − 1 with
@@ -44,6 +80,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Referee A** (`CHECK-A.md`; `Four.lean` compiled) and **referee B** (`CHECK-B.md`): PROVED AS STATED, no gap. Slips: two
   inequalities written the wrong way round (§3.2, §3.3); the weighted form of inequality (1) of XII-5 (weights with
   V(0) ≤ 1) is used but not stated there, an immediate extension to be written out; others harmless.
+- **Threshold lowered** (2026-12-15): to P ≥ 4,000,000 by C12.32.
 - **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text,
   with the contributed Lean file compiled; one from `PUSH24/XII14/PROOF.md` §6), no gap; the contributed scripts were
   not run; not formalised (the contributed Lean file proves auxiliary lemmas only); no human has read it. It rests
@@ -57,6 +94,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   and more (every digit, not only the classes).
 - **Referee A** (`CHECK-A.md`; `Seven.lean` compiled) and **referee B** (`CHECK-B.md`): PROVED AS STATED, no gap; wording
   slips only. Thin margins noted: 0.004 at the threshold; |d₀| ≤ 0.639 holds by 2.5·10⁻⁴.
+- **Threshold lowered** (2026-12-15): to 7P ≥ 16,000,000 by C12.33.
 - **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text,
   with the contributed Lean file compiled; one from `PUSH24/XII14/PROOF.md` §6), no gap; the contributed scripts were
   not run; not formalised (the contributed Lean file proves auxiliary lemmas only); no human has read it. It rests
@@ -418,12 +456,14 @@ hypothesis 10^8,000,000 + 1 ≤ b).
 - **Trust:** a written proof made here, read twice independently (two referees, one from the proof, one from the
   foundations, neither saw the other's work), no error; not formalised; no human has read it; conditional on [C12] and
   on Theorem C of XII-5, **whose case r > 1 has never been tested numerically by anyone** (it is vacuous in all data).
-- **Addendum** (2026-12-15, C12.28–C12.30, contributed by Lumen, each checked twice): d = 4, 7, 8 are no longer open
+- **Addendum** (2026-12-15, C12.28–C12.30 and, updated 10:31 UTC, C12.32, C12.33; contributed by Lumen, each checked twice): d = 4, 7, 8 are no longer open
   above explicit thresholds. With them, for b − 1 = d·P with P prime, conjecture 12 now holds for every cofactor d ≥ 1 once P is at least an explicit
   threshold: d = 1: P ≥ 6,880,923 (Theorem P; in Lean from b ≥ 2²⁴); d = 2, 5, 6, 10: no nice number at all;
-  d = 3: P ≥ 3,700,000; d = 4: P ≥ 36,000,000 (contributed); d = 7: P ≥ 3,603,600 (contributed); d = 8:
+  d = 3: P ≥ 3,700,000; d = 4: P ≥ 4,000,000 (contributed); d = 7: 7P ≥ 16,000,000, i.e. P ≥ 2,285,741 (contributed); d = 8:
   P ≥ 200,000,000 (contributed); d = 9: P ≥ 10⁶; d ≥ 11: P ≥ 6216·d·min(d, 168,723)^(7/4) (Theorem U). All in
-  writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach.
+  writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach. Once the exact run to 16,000,000 is complete and merged, it covers the primes below these two
+  thresholds (P ≤ 3,999,999 for d = 4, P ≤ 2,285,714 for d = 7), so d = 4 and d = 7 would then be closed for every
+  prime; until then 250,000 ≤ P < 4,000,000 (d = 4) and 142,857 < P < 2,285,715 (d = 7) are open.
 
 ## C5.6 Conjecture 5 in Lean with the explicit threshold 216 (was 4096): `F5B.conj5_holds : Niceness.conj5`, audited (2026-12-15, audit passed 03:37 UTC; ivory and eventeo; `F5B/conj5b/`)
 

@@ -1,0 +1,42 @@
+P = 4000037 prime: True P mod 3 = 2 bars: even 2000158.5 odd 1199861.1
+candidates: 4544 found in 1.5s
+even digits, top 15 by max end:
+   x=16000146 J=2000016 K=2000025  end/P=0.50000  margin to bar=133.5  q=1,[qx3]_2P=-8,[qx3]_4P=-8
+   x=4379008 J=1057512 K=942511  end/P=0.26438  margin to bar=942646.5  q=1,[qx3]_2P=16,[qx3]_4P=16
+   x=8000076 J=1000011 K=1000014  end/P=0.25000  margin to bar=1000144.5  q=1,[qx3]_2P=8,[qx3]_4P=8
+   x=9154896 J=955849 K=953487  end/P=0.23896  margin to bar=1044309.5  q=1,[qx3]_2P=-32,[qx3]_4P=-32
+   x=11621140 J=1272 K=658895  end/P=0.16472  margin to bar=1341263.5  q=1,[qx3]_2P=-16,[qx3]_4P=-16
+   x=12538490 J=426926 K=3916  end/P=0.10673  margin to bar=1573232.5  q=1,[qx3]_2P=-40,[qx3]_4P=-40
+   x=6845252 J=1643 K=408783  end/P=0.10219  margin to bar=1591375.5  q=1,[qx3]_2P=32,[qx3]_4P=32
+   x=3461658 J=2899 K=382342  end/P=0.09558  margin to bar=1617816.5  q=1,[qx3]_2P=40,[qx3]_4P=40
+   x=11029922 J=168323 K=360182  end/P=0.09004  margin to bar=1639976.5  q=1,[qx3]_2P=72,[qx3]_4P=72
+   x=15001958 J=335367 K=1482  end/P=0.08384  margin to bar=1664791.5  q=1,[qx3]_2P=-24,[qx3]_4P=-24
+   x=4070412 J=315889 K=2154  end/P=0.07897  margin to bar=1684269.5  q=1,[qx3]_2P=-80,[qx3]_4P=-80
+   x=11929736 J=144436 K=315529  end/P=0.07888  margin to bar=1684629.5  q=1,[qx3]_2P=80,[qx3]_4P=80
+   x=4970226 J=283785 K=8922  end/P=0.07095  margin to bar=1716373.5  q=1,[qx3]_2P=-72,[qx3]_4P=-72
+   x=8758016 J=724 K=246708  end/P=0.06168  margin to bar=1753450.5  q=1,[qx3]_2P=128,[qx3]_4P=128
+   x=554760 J=226734 K=2116  end/P=0.05668  margin to bar=1773424.5  q=1,[qx3]_2P=-96,[qx3]_4P=-96
+odd digits, top 15 by max end:
+   x=800421 J=5115 K=10854  end/P=0.00271  margin to bar=1189007.1  q=1,[qx3]_2P=-187,[qx3]_4P=-187
+   x=13181025 J=9747 K=2557  end/P=0.00244  margin to bar=1190114.1  q=5,[qx3]_2P=-57,[qx3]_4P=8000017
+   x=15433403 J=3343 K=9248  end/P=0.00231  margin to bar=1190613.1  q=4,[qx3]_2P=142,[qx3]_4P=-7999932
+   x=6708813 J=9152 K=1926  end/P=0.00229  margin to bar=1190709.1  q=1,[qx3]_2P=57,[qx3]_4P=57
+   x=10778687 J=3620 K=9120  end/P=0.00228  margin to bar=1190741.1  q=3,[qx3]_2P=131,[qx3]_4P=-7999943
+   x=9794791 J=9091 K=3511  end/P=0.00227  margin to bar=1190770.1  q=1,[qx3]_2P=-121,[qx3]_4P=-121
+   x=14290373 J=8955 K=4435  end/P=0.00224  margin to bar=1190906.1  q=7,[qx3]_2P=-185,[qx3]_4P=-185
+   x=12588877 J=8879 K=3789  end/P=0.00222  margin to bar=1190982.1  q=1,[qx3]_2P=53,[qx3]_4P=53
+   x=3780681 J=1986 K=8867  end/P=0.00222  margin to bar=1190994.1  q=1,[qx3]_2P=-7,[qx3]_4P=-7
+   x=4125785 J=2626 K=8729  end/P=0.00218  margin to bar=1191132.1  q=1,[qx3]_2P=97,[qx3]_4P=97
+   x=469801 J=8715 K=1893  end/P=0.00218  margin to bar=1191146.1  q=8,[qx3]_2P=-22,[qx3]_4P=8000052
+   x=5473797 J=8715 K=4181  end/P=0.00218  margin to bar=1191146.1  q=1,[qx3]_2P=-117,[qx3]_4P=7999957
+   x=5026133 J=8690 K=6087  end/P=0.00217  margin to bar=1191171.1  q=4,[qx3]_2P=-170,[qx3]_4P=7999904
+   x=14454429 J=1943 K=8586  end/P=0.00215  margin to bar=1191275.1  q=5,[qx3]_2P=-87,[qx3]_4P=-87
+   x=9935817 J=1132 K=8566  end/P=0.00214  margin to bar=1191295.1  q=1,[qx3]_2P=185,[qx3]_4P=185
+fixed x=1: J=0 K=7
+fixed x=3: J=2 K=7
+fixed x=16000145: J=1883 K=1545
+fixed x=16000147: J=1 K=7
+fixed x=16000146: J=2000016 K=2000025
+fixed x=8000072: J=3673 K=4072
+fixed x=8000076: J=1000011 K=1000014
+time 97.4s

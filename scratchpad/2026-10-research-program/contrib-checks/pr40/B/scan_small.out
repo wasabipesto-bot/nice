@@ -1,0 +1,30 @@
+P=30011 K(m-2) = 15012 expect 15012
+P=42509 J(85020) = 10671 expect 10671
+P=10007 even digits: top ends (J, K, x, class):
+   J=5001 K=5010 x=40026 end/P=0.5006 q=1,[qx3]_2P=-8,[qx3]_4P=-8
+   J=3316 K=219 x=4972 end/P=0.3314 q=1,[qx3]_2P=16,[qx3]_4P=16
+   J=2377 K=2631 x=35056 end/P=0.2629 q=1,[qx3]_2P=-16,[qx3]_4P=-16
+   J=379 K=1862 x=7518 end/P=0.1861 q=1,[qx3]_2P=40,[qx3]_4P=40
+   J=1208 K=1819 x=20202 end/P=0.1818 q=1,[qx3]_2P=24,[qx3]_4P=24
+   J=119 K=1398 x=27060 end/P=0.1397 q=1,[qx3]_2P=48,[qx3]_4P=48
+   J=927 K=1358 x=20012 end/P=0.1357 q=1,[qx3]_2P=-8,[qx3]_4P=-8
+   J=1128 K=1202 x=2342 end/P=0.1201 q=1,[qx3]_2P=-72,[qx3]_4P=-72
+   J=1049 K=71 x=32530 end/P=0.1048 q=1,[qx3]_2P=-88,[qx3]_4P=-88
+   J=1026 K=308 x=31768 end/P=0.1025 q=1,[qx3]_2P=32,[qx3]_4P=32
+   J=891 K=656 x=33826 end/P=0.0890 q=1,[qx3]_2P=-120,[qx3]_4P=-120
+   J=124 K=811 x=26762 end/P=0.0810 q=1,[qx3]_2P=-56,[qx3]_4P=-56
+   largest end among digits outside the candidate classes (q<=8,|.|<=220): 587  /P = 0.0587
+P=10007 odd digits: top ends (J, K, x, class):
+   J=59 K=584 x=31577 end/P=0.0584 -
+   J=161 K=581 x=8753 end/P=0.0581 -
+   J=578 K=188 x=14069 end/P=0.0578 -
+   J=544 K=130 x=25271 end/P=0.0544 q=7,[qx3]_2P=-155,[qx3]_4P=-155
+   J=168 K=540 x=37101 end/P=0.0540 -
+   J=44 K=531 x=9527 end/P=0.0531 -
+   J=129 K=526 x=36533 end/P=0.0526 -
+   J=86 K=518 x=23185 end/P=0.0518 -
+   J=150 K=501 x=13363 end/P=0.0501 -
+   J=67 K=500 x=1335 end/P=0.0500 -
+   J=498 K=125 x=3263 end/P=0.0498 -
+   J=498 K=306 x=11999 end/P=0.0498 -
+   largest end among digits outside the candidate classes (q<=8,|.|<=220): 584  /P = 0.0584

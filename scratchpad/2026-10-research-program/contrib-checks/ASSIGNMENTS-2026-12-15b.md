@@ -82,3 +82,34 @@ main term at frequency P and the counterexample (reproduce it exactly); both sig
 that matters; exact tests on real bases 8P + 1 with P near 400,000 (every digit of the class: there are few).
 Together with pull request 36: does (36) + (38) settle cofactor eight for P ≥ 200,000,000, and what is still open
 (say so even though each is refereed separately; do not read the other pull request's referee files).
+
+## PR 40: `four-bridge` (issue 39; strengthens pull request 34)
+
+Claim: the two end bounds of pull request 34 (even digits: J, K < P/2 + 140; odd digits: J, K < 3P/10 − 150; base
+4P + 1) hold for every prime P ≥ 4,000,000 (was 36,000,000), "with a parity saving in the Fourier mass and a sine
+weight for the near-integer case"; so no nice two-run number in base 4P + 1 from P ≥ 4,000,000, which meets the exact
+run to 16,000,000 (the run is not used as a premise). **It depends on pull request 34** (`contrib/lumen/cofactor-four/`
+in the same clone; checked twice here: `contrib-checks/pr34/CHECK-A.md`, `CHECK-B.md`, which you may read; they list
+slips of that text, among them two inequalities written the wrong way round and an unstated weight extension of
+XII-5's inequality (1): check whether the new text inherits or repairs them). Attack first: where 36,000,000 came
+from in pull request 34 (which margins bound it: the two reports name them) and exactly which estimate the new text
+improves and by how much; the parity saving (prove it yourself; is it valid for both parities of the digit and of
+the multiplier, at both ends); the sine weight in the near-integer case; every margin recomputed exactly at
+P = 4,000,037 and at the smallest prime above 4,000,000, and the least P at which each closes (a factor 9 in the
+threshold is a large gain: find the binding inequality and its true margin); exact tests on real bases 4P + 1 with P
+just above 4,000,000 (the digits the proof singles out, both parities, both ends; x = m − 2 in particular).
+
+## PR 42: `seven-bridge` (issue 41; strengthens pull request 32)
+
+Claim: both end bounds of pull request 32 (J, K < 7P/10 = m/10 for every digit, base 7P + 1) hold whenever
+7P ≥ 16,000,000 (P ≥ 2,285,715; was P ≥ 3,603,600), by "keeping the W mass in the odd-wall reduction and improving
+the two overlap estimates"; so no nice two-run number in base 7P + 1 from there, meeting the exact run to 16,000,000
+without using it. **It depends on pull request 32** (`contrib/lumen/cofactor-seven/`; checked twice here:
+`contrib-checks/pr32/CHECK-A.md`, `CHECK-B.md`, which you may read; they found two binding margins at the old
+threshold, √(7P)/T < 0.004 from P ≈ 3.57·10⁶ and the §3 separation from P > 3,555,152, and a margin |d₀| ≤ 0.639 of
+only 2.5·10⁻⁴). Attack first: how each of those three is relaxed or replaced (the old proof could not go below about
+3.57·10⁶ on two independent counts: both must be lifted); the odd wall of `PUSH24/XII9` with the W mass kept: its
+hypotheses at the new, smaller P (the earlier reports checked 100·7·13·245 ≤ P: what replaces it); the two improved
+overlap estimates, proved by you first; every margin recomputed exactly at P = 2,285,741 and at the smallest prime
+with 7P ≥ 16,000,000, and the least P at which each closes; exact tests on real bases 7P + 1 at that size (the
+classes the proof singles out plus random digits; an all-digit run of one base if it fits in the compute limit).

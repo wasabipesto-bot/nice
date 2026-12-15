@@ -1,0 +1,123 @@
+== P=2285741 prime=True 7P=16000187 floors(m,b,E,T,H,S,R)=(16000187, 16000188, 1600019, 800007, 36571, 797723, 283431)
+  OK  T > .3499P: lhs=799780.776 rhs=800007 rel.margin=2.828e-04
+  OK  T < .35P: lhs=800007 rhs=800009.35 rel.margin=2.937e-06
+  OK  b/T < 20.01: lhs=20.00006 rhs=20.01 rel.margin=4.968e-04
+  OK  sqrt(m)/T < .005001: lhs=0.00499998547 rhs=0.005001 rel.margin=2.029e-04
+  OK  P-not-dividing cost (median) < .201: lhs=0.200000019 rhs=0.201 rel.margin=4.975e-03
+  OK  .201 + 6.51*.045 < .5: lhs=0.49395 rhs=0.5 rel.margin=1.210e-02
+  OK  sqrt(.045) > .21: lhs=0.0441 rhs=0.045 rel.margin=2.000e-02
+  OK  theta first: 4.31/(2T*.21) < .001: lhs=1.28272687e-05 rhs=0.001 rel.margin=9.872e-01
+  OK  7^(3/4) < 4.31: lhs=343 rhs=345.071491 rel.margin=6.003e-03
+  OK  |tau| bound 4.31m/(3.14T.21) < 132: lhs=130.725285 rhs=132 rel.margin=9.657e-03
+  OK  |t| bound P/(3.14T.21) < 5: lhs=4.3329561 rhs=5 rel.margin=1.334e-01
+  OK  odd wall 100*7*13*196 <= P: lhs=1783600 rhs=2285741 rel.margin=2.197e-01
+  OK  odd wall P/2+553+sqrt(182P) < .7P: lhs=1163819.7 rhs=1600018.7 rel.margin=2.726e-01
+  OK  7m/(3.14T) < 45: lhs=44.5861182 rhs=45 rel.margin=9.197e-03
+  OK  (1-13*180/m)/12 > .08: lhs=0.08 rhs=0.083321146 rel.margin=3.986e-02
+  OK  q>=6: .201+.68*.379+1e-6 < .5: lhs=0.458721 rhs=0.5 rel.margin=8.256e-02
+  OK  tau>=64: .201+.379(45/64)^2*1.5+1e-6 < .5: lhs=0.482058739 rhs=0.5 rel.margin=3.588e-02
+  OK  sep unit: 16*45^3+5^3*64^2 < P: lhs=1970000 rhs=2285741 rel.margin=1.381e-01
+  OK  D_T at 46/m: (m/(3.14*46T))^2 < .020: lhs=0.0191728901 rhs=0.02 rel.margin=4.136e-02
+  OK  V(0) > .49: lhs=0.49 rhs=0.490413555 rel.margin=8.433e-04
+  OK  sine-weight cost 1.5(m/T)sqrt(m)/T + 8/b^3 < .151: lhs=0.150000005 rhs=0.151 rel.margin=6.622e-03
+  OK  tail .4(4^-3+1/32) < .019: lhs=0.01875 rhs=0.019 rel.margin=1.316e-02
+  OK  |V(jP)| < .050: lhs=0.049 rhs=0.05 rel.margin=2.000e-02
+  OK  .151+3.01*.379*.050+1e-6 < .245: lhs=0.2080405 rhs=0.245 rel.margin=1.509e-01
+  OK  P/(3.14T) < .911: lhs=0.90992078 rhs=0.911 rel.margin=1.185e-03
+  OK  7|x, |t|>=3: .201+1.5(.911/3)^2+1e-6 < .5: lhs=0.339321167 rhs=0.5 rel.margin=3.214e-01
+  OK  2(T-1) >= .699P: lhs=1597732.96 rhs=1600012 rel.margin=1.424e-03
+  OK  (.699-24*.016)P > 12 [interval length > q]: lhs=12 rhs=722308 rel.margin=1.000e+00
+  OK  7*.301/4+.112+7/P < .639: lhs=0.638753062 rhs=0.639 rel.margin=3.864e-04
+  OK  exact |d0| bound (max over even q) <= .639: lhs=0.637005571 rhs=0.639 rel.margin=3.121e-03
+  OK  7H/P <= .112: lhs=0.111997379 rhs=0.112 rel.margin=2.341e-05
+  OK  arc: .249P-8 > 2R: lhs=566862 rhs=569141.509 rel.margin=4.005e-03
+  OK  S <= T: lhs=797723 rhs=800007 rel.margin=2.855e-03
+  OK  sep M: 144*22^3+7*45^3 < P: lhs=2171187 rhs=2285741 rel.margin=5.012e-02
+  OK  M lower bound > .120: lhs=0.12 rhs=0.121268139 rel.margin=1.046e-02
+  OK  R/P > .123999: lhs=0.123999 rhs=0.123999613 rel.margin=4.946e-06
+  OK  S/P > .348999: lhs=0.348999 rhs=0.348999734 rel.margin=2.102e-06
+  OK  H/P > .015999: lhs=0.015999 rhs=0.0159996255 rel.margin=3.909e-05
+  OK  count, stated: .015999*.348999*.120*sqrtP > 1+8/sqrtP: lhs=1.00529147 rhs=1.01300544 rel.margin=7.615e-03
+  OK  count, true floors and true M bound: lhs=1.00529147 rhs=1.02375288 rel.margin=1.803e-02
+== P=2285715 prime=False 7P=16000005 floors(m,b,E,T,H,S,R)=(16000005, 16000006, 1600001, 799998, 36571, 797714, 283428)
+  OK  T > .3499P: lhs=799771.679 rhs=799998 rel.margin=2.829e-04
+  OK  T < .35P: lhs=799998 rhs=800000.25 rel.margin=2.812e-06
+  OK  b/T < 20.01: lhs=20.0000575 rhs=20.01 rel.margin=4.969e-04
+  OK  sqrt(m)/T < .005001: lhs=0.00500001328 rhs=0.005001 rel.margin=1.973e-04
+  OK  P-not-dividing cost (median) < .201: lhs=0.200001106 rhs=0.201 rel.margin=4.970e-03
+  OK  .201 + 6.51*.045 < .5: lhs=0.49395 rhs=0.5 rel.margin=1.210e-02
+  OK  sqrt(.045) > .21: lhs=0.0441 rhs=0.045 rel.margin=2.000e-02
+  OK  theta first: 4.31/(2T*.21) < .001: lhs=1.2827413e-05 rhs=0.001 rel.margin=9.872e-01
+  OK  7^(3/4) < 4.31: lhs=343 rhs=345.071491 rel.margin=6.003e-03
+  OK  |tau| bound 4.31m/(3.14T.21) < 132: lhs=130.725269 rhs=132 rel.margin=9.657e-03
+  OK  |t| bound P/(3.14T.21) < 5: lhs=4.33295555 rhs=5 rel.margin=1.334e-01
+  OK  odd wall 100*7*13*196 <= P: lhs=1783600 rhs=2285715 rel.margin=2.197e-01
+  OK  odd wall P/2+553+sqrt(182P) < .7P: lhs=1163806.58 rhs=1600000.5 rel.margin=2.726e-01
+  OK  7m/(3.14T) < 45: lhs=44.5861127 rhs=45 rel.margin=9.197e-03
+  OK  (1-13*180/m)/12 > .08: lhs=0.08 rhs=0.0833211458 rel.margin=3.986e-02
+  OK  q>=6: .201+.68*.379+1e-6 < .5: lhs=0.458721 rhs=0.5 rel.margin=8.256e-02
+  OK  tau>=64: .201+.379(45/64)^2*1.5+1e-6 < .5: lhs=0.482058739 rhs=0.5 rel.margin=3.588e-02
+  OK  sep unit: 16*45^3+5^3*64^2 < P: lhs=1970000 rhs=2285715 rel.margin=1.381e-01
+  OK  D_T at 46/m: (m/(3.14*46T))^2 < .020: lhs=0.0191728853 rhs=0.02 rel.margin=4.136e-02
+  OK  V(0) > .49: lhs=0.49 rhs=0.490413557 rel.margin=8.433e-04
+  OK  sine-weight cost 1.5(m/T)sqrt(m)/T + 8/b^3 < .151: lhs=0.15000082 rhs=0.151 rel.margin=6.617e-03
+  OK  tail .4(4^-3+1/32) < .019: lhs=0.01875 rhs=0.019 rel.margin=1.316e-02
+  OK  |V(jP)| < .050: lhs=0.049 rhs=0.05 rel.margin=2.000e-02
+  OK  .151+3.01*.379*.050+1e-6 < .245: lhs=0.2080405 rhs=0.245 rel.margin=1.509e-01
+  OK  P/(3.14T) < .911: lhs=0.909920667 rhs=0.911 rel.margin=1.185e-03
+  OK  7|x, |t|>=3: .201+1.5(.911/3)^2+1e-6 < .5: lhs=0.339321167 rhs=0.5 rel.margin=3.214e-01
+  OK  2(T-1) >= .699P: lhs=1597714.78 rhs=1599994 rel.margin=1.425e-03
+  OK  (.699-24*.016)P > 12 [interval length > q]: lhs=12 rhs=722290 rel.margin=1.000e+00
+  OK  7*.301/4+.112+7/P < .639: lhs=0.638753062 rhs=0.639 rel.margin=3.864e-04
+  OK  exact |d0| bound (max over even q) <= .639: lhs=0.637006692 rhs=0.639 rel.margin=3.119e-03
+  OK  7H/P <= .112: lhs=0.111998653 rhs=0.112 rel.margin=1.203e-05
+  OK  arc: .249P-8 > 2R: lhs=566856 rhs=569135.035 rel.margin=4.004e-03
+  OK  S <= T: lhs=797714 rhs=799998 rel.margin=2.855e-03
+  OK  sep M: 144*22^3+7*45^3 < P: lhs=2171187 rhs=2285715 rel.margin=5.011e-02
+  OK  M lower bound > .120: lhs=0.12 rhs=0.121268239 rel.margin=1.046e-02
+  OK  R/P > .123999: lhs=0.123999 rhs=0.123999711 rel.margin=5.736e-06
+  OK  S/P > .348999: lhs=0.348999 rhs=0.348999766 rel.margin=2.195e-06
+  OK  H/P > .015999: lhs=0.015999 rhs=0.0159998075 rel.margin=5.047e-05
+  OK  count, stated: .015999*.348999*.120*sqrtP > 1+8/sqrtP: lhs=1.0052915 rhs=1.01299968 rel.margin=7.609e-03
+  OK  count, true floors and true M bound: lhs=1.0052915 rhs=1.02375964 rel.margin=1.804e-02
+== P=100000007 prime=True 7P=700000049 floors(m,b,E,T,H,S,R)=(700000049, 700000050, 70000005, 35000000, 1600000, 34900002, 12400000)
+  OK  T > .3499P: lhs=34990002.4 rhs=35000000 rel.margin=2.856e-04
+  OK  T < .35P: lhs=35000000 rhs=35000002.5 rel.margin=7.000e-08
+  OK  b/T < 20.01: lhs=20.0000014 rhs=20.01 rel.margin=4.997e-04
+  OK  sqrt(m)/T < .005001: lhs=0.000755928972 rhs=0.005001 rel.margin=8.488e-01
+  OK  P-not-dividing cost (median) < .201: lhs=0.0302371611 rhs=0.201 rel.margin=8.496e-01
+  OK  .201 + 6.51*.045 < .5: lhs=0.49395 rhs=0.5 rel.margin=1.210e-02
+  OK  sqrt(.045) > .21: lhs=0.0441 rhs=0.045 rel.margin=2.000e-02
+  OK  theta first: 4.31/(2T*.21) < .001: lhs=2.93197279e-07 rhs=0.001 rel.margin=9.997e-01
+  OK  7^(3/4) < 4.31: lhs=343 rhs=345.071491 rel.margin=6.003e-03
+  OK  |tau| bound 4.31m/(3.14T.21) < 132: lhs=130.724911 rhs=132 rel.margin=9.660e-03
+  OK  |t| bound P/(3.14T.21) < 5: lhs=4.33294367 rhs=5 rel.margin=1.334e-01
+  OK  odd wall 100*7*13*196 <= P: lhs=1783600 rhs=100000007 rel.margin=9.822e-01
+  OK  odd wall P/2+553+sqrt(182P) < .7P: lhs=50135463.9 rhs=70000004.9 rel.margin=2.838e-01
+  OK  7m/(3.14T) < 45: lhs=44.5859904 rhs=45 rel.margin=9.200e-03
+  OK  (1-13*180/m)/12 > .08: lhs=0.08 rhs=0.0833330548 rel.margin=4.000e-02
+  OK  q>=6: .201+.68*.379+1e-6 < .5: lhs=0.458721 rhs=0.5 rel.margin=8.256e-02
+  OK  tau>=64: .201+.379(45/64)^2*1.5+1e-6 < .5: lhs=0.482058739 rhs=0.5 rel.margin=3.588e-02
+  OK  sep unit: 16*45^3+5^3*64^2 < P: lhs=1970000 rhs=100000007 rel.margin=9.803e-01
+  OK  D_T at 46/m: (m/(3.14*46T))^2 < .020: lhs=0.0191727802 rhs=0.02 rel.margin=4.136e-02
+  OK  V(0) > .49: lhs=0.49 rhs=0.49041361 rel.margin=8.434e-04
+  OK  sine-weight cost 1.5(m/T)sqrt(m)/T + 8/b^3 < .151: lhs=0.0226778708 rhs=0.151 rel.margin=8.498e-01
+  OK  tail .4(4^-3+1/32) < .019: lhs=0.01875 rhs=0.019 rel.margin=1.316e-02
+  OK  |V(jP)| < .050: lhs=0.049 rhs=0.05 rel.margin=2.000e-02
+  OK  .151+3.01*.379*.050+1e-6 < .245: lhs=0.2080405 rhs=0.245 rel.margin=1.509e-01
+  OK  P/(3.14T) < .911: lhs=0.909918171 rhs=0.911 rel.margin=1.188e-03
+  OK  7|x, |t|>=3: .201+1.5(.911/3)^2+1e-6 < .5: lhs=0.339321167 rhs=0.5 rel.margin=3.214e-01
+  OK  2(T-1) >= .699P: lhs=69900004.9 rhs=69999998 rel.margin=1.428e-03
+  OK  (.699-24*.016)P > 12 [interval length > q]: lhs=12 rhs=31599998 rel.margin=1.000e+00
+  OK  7*.301/4+.112+7/P < .639: lhs=0.63875007 rhs=0.639 rel.margin=3.911e-04
+  OK  exact |d0| bound (max over even q) <= .639: lhs=0.637000183 rhs=0.639 rel.margin=3.130e-03
+  OK  7H/P <= .112: lhs=0.111999992 rhs=0.112 rel.margin=7.000e-08
+  OK  arc: .249P-8 > 2R: lhs=24800000 rhs=24899993.7 rel.margin=4.016e-03
+  OK  S <= T: lhs=34900002 rhs=35000000 rel.margin=2.857e-03
+  OK  sep M: 144*22^3+7*45^3 < P: lhs=2171187 rhs=100000007 rel.margin=9.783e-01
+  OK  M lower bound > .120: lhs=0.12 rhs=0.121268524 rel.margin=1.046e-02
+  OK  R/P > .123999: lhs=0.123999 rhs=0.123999991 rel.margin=7.995e-06
+  OK  S/P > .348999: lhs=0.348999 rhs=0.348999996 rel.margin=2.853e-06
+  OK  H/P > .015999: lhs=0.015999 rhs=0.0159999989 rel.margin=6.243e-05
+  OK  count, stated: .015999*.348999*.120*sqrtP > 1+8/sqrtP: lhs=1.0008 rhs=6.70036224 rel.margin=8.506e-01
+  OK  count, true floors and true M bound: lhs=1.0008 rhs=6.77163407 rel.margin=8.522e-01

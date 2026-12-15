@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 10:10 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 10:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -13,9 +13,9 @@ Updated 2026-12-15 10:10 UTC. To work on an item of section 2 or 3, first open a
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
-- **(d) Conjecture 12, cofactor 4 below the contributed threshold: claimed (issue 39, the contributor Lumen,
-  `contrib/lumen/four-bridge`).** 4,000,000 ≤ P < 36,000,000 for b − 1 = 4P, once the exact run to 16,000,000 returns
-  (item 2(m)).
+- **(d) Conjecture 12, cofactor 8 down to P ≥ 2,000,000 (8P ≥ 16,000,000): claimed (issue 43, the contributor Lumen,
+  branch `contrib/lumen/eight-bridge`).** Item 2(m). (Issues 39 and 41, cofactors 4 and 7, were delivered as pull
+  requests 40 and 42, checked, and closed.)
 
 ### Contributed results
 
@@ -75,12 +75,17 @@ Updated 2026-12-15 10:10 UTC. To work on an item of section 2 or 3, first open a
 - **Conjecture 12, the class τ = ±24 of b − 1 = 8·prime** (contributed by Lumen, pull request 38, checked twice here:
   `contrib-checks/pr38/`): ends below min(13m/100, m/12 + 12·P^(3/4)) for P ≥ 400,000; an end bound for one class,
   not part of (O8) (`contrib/lumen/eight-24/`; C12.31).
+- **Conjecture 12, b − 1 = 4·prime down to 4,000,000** (contributed by Lumen, pull request 40, checked twice here:
+  `contrib-checks/pr40/`): (O4), and no nice two-run number, for every prime P ≥ 4,000,000 (`contrib/lumen/four-bridge/`;
+  C12.32).
+- **Conjecture 12, b − 1 = 7·prime down to 7P ≥ 16,000,000** (contributed by Lumen, pull request 42, checked twice here:
+  `contrib-checks/pr42/`): no nice two-run number for every prime P ≥ 2,285,741 (`contrib/lumen/seven-bridge/`; C12.33).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
 - **(a) Conjecture 12, b − 1 = 8·prime below 200,000,000.** Settled for every prime P ≥ 200,000,000 (contributed,
-  C12.30). Open: (O8) of `PUSH24/XII14/PROOF.md` §6 for P₀(8) ≈ 1.89·10⁶ ≤ P < 2·10⁸, and the primes below P₀(8) that
-  the exact runs do not reach. The end bound for the class τ = ±24 is done (contributed, C12.31); pointers for the
+  C12.30). Open: 125,000 ≤ P < 2·10⁸ ((O8) of `PUSH24/XII14/PROOF.md` §6 for P ≥ P₀(8) ≈ 1.89·10⁶; P < 2,000,000 inside
+  the exact run to 16,000,000; 2,000,000 ≤ P < 2·10⁸ claimed, section 1(d)). The end bound for the class τ = ±24 is done (contributed, C12.31); pointers for the
   method: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9, `contrib/lumen/cofactor-eight/`.
 - **(b) Conjecture 6, constructive form.** A root with at least 3b/4 distinct digits is now known at every b = 2ᵏ of the
   family: proved for every k ≥ 27 (`C6A/`; in Lean for k ≥ 36, `F6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at
@@ -143,10 +148,11 @@ Updated 2026-12-15 10:10 UTC. To work on an item of section 2 or 3, first open a
   the constant 30: about 20(k+1)³ suffices (two readings), and a third finds about 11(k+1)³ at k = 1, tending to
   2(k+1)³ (`contrib-checks/pr16/`).
 - **(m) Conjecture 12, the cofactors d = 4, 7, 8 below their thresholds.** (O4), (O7), (O8) of `PUSH24/XII14/PROOF.md` §6
-  are done above P ≥ 36,000,000, 3,603,600 and 200,000,000 (contributed, checked twice: C12.29, C12.28, C12.30). Open:
-  the gaps below them: d = 4: 4,000,000 ≤ P < 36,000,000 once the run to 16,000,000 returns (claimed, issue 39,
-  section 1(d)); d = 7: below 3,603,600 outside the exact runs; d = 8: P₀(8) ≈ 1.89·10⁶ ≤ P < 2·10⁸ (item (a)); and
-  Lean for any of them.
+  are done for P ≥ 4,000,000 (d = 4), 7P ≥ 16,000,000 (d = 7) and P ≥ 200,000,000 (d = 8) (contributed, checked twice:
+  C12.32, C12.33, C12.30). Open: d = 4: 250,000 ≤ P < 4,000,000 and d = 7: 142,857 < P < 2,285,715, both inside the
+  exact run to 16,000,000 (section 1(b)), so closed for every prime once that run is complete and merged; d = 8:
+  125,000 ≤ P < 200,000,000 (P < 2,000,000 inside that run; 2,000,000 ≤ P < 2·10⁸ claimed, section 1(d); item (a));
+  and Lean for any of them. The other cofactors' open ranges: d = 1, 3, 9 in sections 1(a), 1(b); d ≥ 11 below P₀(d).
 - **(n) Lean for Theorem U** (`PUSH24/XII14/`; it rests on Theorem C of `PUSH24/XII5/`).
 - **(o) A numerical test of Theorem C of `PUSH24/XII5/` in its case r > 1**, which is vacuous in all data so far and has
   never been tested; Theorem U rests on it.

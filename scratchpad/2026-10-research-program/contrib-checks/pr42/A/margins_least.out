@@ -1,0 +1,40 @@
+  T > .3499P: holds already at 1000000
+  T < .35P: holds already at 1000000
+  b/T < 20.01: holds already at 1000000
+  sqrt(m)/T < .005001: first holds at P=2284815 (fails at 2284814); failures in next 200: 1
+  P-not-dividing cost (median) < .201: first holds at P=2263061 (fails at 2263060); failures in next 200: 0
+  .201 + 6.51*.045 < .5: holds already at 1000000
+  sqrt(.045) > .21: holds already at 1000000
+  theta first: 4.31/(2T*.21) < .001: holds already at 1000000
+  7^(3/4) < 4.31: holds already at 1000000
+  |tau| bound 4.31m/(3.14T.21) < 132: holds already at 1000000
+  |t| bound P/(3.14T.21) < 5: holds already at 1000000
+  odd wall 100*7*13*196 <= P: first holds at P=1783600 (fails at 1783599); failures in next 200: 0
+  odd wall P/2+553+sqrt(182P) < .7P: holds already at 1000000
+  7m/(3.14T) < 45: holds already at 1000000
+  (1-13*180/m)/12 > .08: holds already at 1000000
+  q>=6: .201+.68*.379+1e-6 < .5: holds already at 1000000
+  tau>=64: .201+.379(45/64)^2*1.5+1e-6 < .5: holds already at 1000000
+  sep unit: 16*45^3+5^3*64^2 < P: first holds at P=1970001 (fails at 1970000); failures in next 200: 0
+  D_T at 46/m: (m/(3.14*46T))^2 < .020: holds already at 1000000
+  V(0) > .49: holds already at 1000000
+  sine-weight cost 1.5(m/T)sqrt(m)/T + 8/b^3 < .151: first holds at P=2255566 (fails at 2255565); failures in next 200: 3
+  tail .4(4^-3+1/32) < .019: holds already at 1000000
+  |V(jP)| < .050: holds already at 1000000
+  .151+3.01*.379*.050+1e-6 < .245: holds already at 1000000
+  P/(3.14T) < .911: holds already at 1000000
+  7|x, |t|>=3: .201+1.5(.911/3)^2+1e-6 < .5: holds already at 1000000
+  2(T-1) >= .699P: holds already at 1000000
+  (.699-24*.016)P > 12 [interval length > q]: holds already at 1000000
+  7*.301/4+.112+7/P < .639: holds already at 1000000
+  exact |d0| bound (max over even q) <= .639: holds already at 1000000
+  7H/P <= .112: holds already at 1000000
+  arc: .249P-8 > 2R: holds already at 1000000
+  S <= T: holds already at 1000000
+  sep M: 144*22^3+7*45^3 < P: first holds at P=2171188 (fails at 2171187); failures in next 200: 0
+  M lower bound > .120: holds already at 1000000
+  R/P > .123999: holds already at 1000000
+  S/P > .348999: holds already at 1000000
+  H/P > .015999: holds already at 1000000
+  count, stated: .015999*.348999*.120*sqrtP > 1+8/sqrtP: first holds at P=2251243 (fails at 2251242); failures in next 200: 0
+  count, true floors and true M bound: first holds at P=2204438 (fails at 2204437); failures in next 200: 0

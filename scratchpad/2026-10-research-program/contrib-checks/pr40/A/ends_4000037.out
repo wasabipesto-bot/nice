@@ -1,0 +1,56 @@
+P=4000037 m=16000148 b=16000149 L=3200030; bars: even P/2+140=2000158.5, odd 3P/10-150=1199861.1
+even m-2                     x= 16000146 J= 2000016 K= 2000025 (z2=0,z3=0) max/P=0.50000 below_bar=True |s|_m=4 sepI=0 sepII=4
+even 2P-2 (special s'=1)     x=  8000072 J=    3673 K=    4072 (z2=0,z3=0) max/P=0.00102 below_bar=True |s|_m=4 sepI=0 sepII=4
+even 2P+2 (special)          x=  8000076 J= 1000011 K= 1000014 (z2=0,z3=0) max/P=0.25000 below_bar=True |s|_m=4 sepI=0 sepII=4
+even 2                       x=        2 J=       1 K=       7 (z2=1,z3=2) max/P=0.00000 below_bar=True |s|_m=4 sepI=0 sepII=4
+even 4                       x=        4 J=       3 K=       7 (z2=1,z3=2) max/P=0.00000 below_bar=True |s|_m=16 sepI=0 sepII=16
+even m-4                     x= 16000144 J=    2119 K=    3849 (z2=0,z3=0) max/P=0.00096 below_bar=True |s|_m=16 sepI=0 sepII=16
+even 2P (P|x)                x=  8000074 J=       2 K=       7 (z2=0,z3=0) max/P=0.00000 below_bar=True |s|_m=0 sepI=0 sepII=0
+even 6                       x=        6 J=       5 K=       9 (z2=1,z3=2) max/P=0.00000 below_bar=True |s|_m=36 sepI=0 sepII=36
+odd 1                        x=        1 J=       0 K=       7 (z2=1,z3=2) max/P=0.00000 below_bar=True |s|_m=1 sepI=4000032 sepII=1
+odd m-1                      x= 16000147 J=       1 K=       7 (z2=0,z3=0) max/P=0.00000 below_bar=True |s|_m=1 sepI=4000032 sepII=1
+odd 3                        x=        3 J=       2 K=       7 (z2=1,z3=2) max/P=0.00000 below_bar=True |s|_m=9 sepI=3999992 sepII=9
+odd m-3                      x= 16000145 J=    1883 K=    1545 (z2=0,z3=0) max/P=0.00047 below_bar=True |s|_m=9 sepI=3999992 sepII=9
+odd 2P-1                     x=  8000073 J=       1 K=       7 (z2=0,z3=0) max/P=0.00000 below_bar=True |s|_m=1 sepI=4000032 sepII=1
+odd 2P+1                     x=  8000075 J=       1 K=    2004 (z2=0,z3=0) max/P=0.00050 below_bar=True |s|_m=1 sepI=4000032 sepII=1
+odd P (P|x)                  x=  4000037 J=       5 K=       7 (z2=0,z3=0) max/P=0.00000 below_bar=True |s|_m=4000037 sepI=0 sepII=0
+odd II tau=3                 x=   499095 J=    2088 K=    7153 (z2=0,z3=0) max/P=0.00179 below_bar=True |s|_m=5514961 sepI=425454 sepII=67611
+odd II tau=-3                x= 15501053 J=    5503 K=    4678 (z2=0,z3=0) max/P=0.00138 below_bar=True |s|_m=5514961 sepI=425454 sepII=67611
+odd II tau=5                 x=  1730829 J=    3405 K=    1583 (z2=0,z3=0) max/P=0.00085 below_bar=True |s|_m=2683391 sepI=50099 sepII=100198
+odd II tau=-5                x= 14269319 J=    5864 K=    4668 (z2=0,z3=0) max/P=0.00147 below_bar=True |s|_m=2683391 sepI=50099 sepII=100198
+odd II tau=7                 x= 12219467 J=    5774 K=    4608 (z2=0,z3=0) max/P=0.00144 below_bar=True |s|_m=7390411 sepI=609663 sepII=74455
+odd II tau=-7                x=  3780681 J=    1986 K=    8867 (z2=0,z3=0) max/P=0.00222 below_bar=True |s|_m=7390411 sepI=609663 sepII=74455
+odd II tau=9                 x=  5514961 J=     558 K=    3004 (z2=0,z3=0) max/P=0.00075 below_bar=True |s|_m=1497285 sepI=491818 sepII=87324
+odd II tau=-9                x= 10485187 J=    1363 K=    1034 (z2=0,z3=0) max/P=0.00034 below_bar=True |s|_m=1497285 sepI=491818 sepII=87324
+odd II tau=11                x=  1756019 J=    4101 K=    2569 (z2=0,z3=0) max/P=0.00103 below_bar=True |s|_m=6205357 sepI=410603 sepII=304610
+odd II tau=-11               x= 14244129 J=    2337 K=     198 (z2=0,z3=0) max/P=0.00058 below_bar=True |s|_m=6205357 sepI=410603 sepII=304610
+odd II tau=13                x=  8185589 J=    2942 K=    3700 (z2=0,z3=0) max/P=0.00092 below_bar=True |s|_m=503123 sepI=1484422 sepII=99788
+odd II tau=-13               x=  7814559 J=    2879 K=    4966 (z2=0,z3=0) max/P=0.00124 below_bar=True |s|_m=503123 sepI=1484422 sepII=99788
+odd II tau=15                x=   109235 J=    3959 K=    2607 (z2=0,z3=0) max/P=0.00099 below_bar=True |s|_m=3825183 sepI=174854 sepII=328103
+odd II tau=-15               x= 15890913 J=    2282 K=    6032 (z2=0,z3=0) max/P=0.00151 below_bar=True |s|_m=3825183 sepI=174854 sepII=328103
+odd II tau=17                x=  1080745 J=    3570 K=    1574 (z2=0,z3=0) max/P=0.00089 below_bar=True |s|_m=1048975 sepI=195863 sepII=265523
+odd II tau=-17               x= 14919403 J=    3778 K=    2656 (z2=0,z3=0) max/P=0.00094 below_bar=True |s|_m=1048975 sepI=195863 sepII=265523
+odd I q=1 tau=1              x=  8000075 J=       1 K=    2004 (z2=0,z3=0) max/P=0.00050 below_bar=True |s|_m=1 sepI=4000032 sepII=1
+odd I q=1 tau=-1             x=  8000073 J=       1 K=       7 (z2=0,z3=0) max/P=0.00000 below_bar=True |s|_m=1 sepI=4000032 sepII=1
+odd I q=1 tau=3              x=  8499169 J=    2053 K=    4761 (z2=0,z3=0) max/P=0.00119 below_bar=True |s|_m=5514961 sepI=425454 sepII=67611
+odd I q=1 tau=-3             x=  7500979 J=    2201 K=    1746 (z2=0,z3=0) max/P=0.00055 below_bar=True |s|_m=5514961 sepI=425454 sepII=67611
+odd I q=1 tau=5              x=  9730903 J=    2762 K=    2737 (z2=0,z3=0) max/P=0.00069 below_bar=True |s|_m=2683391 sepI=50099 sepII=100198
+odd I q=1 tau=-5             x=  6269245 J=    2583 K=    3751 (z2=0,z3=0) max/P=0.00094 below_bar=True |s|_m=2683391 sepI=50099 sepII=100198
+odd I q=1 tau=7              x=  4219393 J=    1985 K=    4158 (z2=0,z3=0) max/P=0.00104 below_bar=True |s|_m=7390411 sepI=609663 sepII=74455
+odd I q=1 tau=-7             x= 11780755 J=    5197 K=    2335 (z2=0,z3=0) max/P=0.00130 below_bar=True |s|_m=7390411 sepI=609663 sepII=74455
+odd I q=1 tau=15             x=  8109309 J=    1285 K=    3215 (z2=0,z3=0) max/P=0.00080 below_bar=True |s|_m=3825183 sepI=174854 sepII=328103
+odd I q=1 tau=-15            x=  7890839 J=    1964 K=    5405 (z2=0,z3=0) max/P=0.00135 below_bar=True |s|_m=3825183 sepI=174854 sepII=328103
+odd I q=3 tau=1              x= 15171777 J=    4834 K=    4727 (z2=0,z3=0) max/P=0.00121 below_bar=True |s|_m=166365 sepI=3168212 sepII=166365
+odd I q=3 tau=-1             x=   828371 J=    1799 K=    5959 (z2=0,z3=0) max/P=0.00149 below_bar=True |s|_m=166365 sepI=3168212 sepII=166365
+odd I q=3 tau=5              x=  4712721 J=    1083 K=     524 (z2=0,z3=0) max/P=0.00027 below_bar=True |s|_m=2214367 sepI=428697 sepII=216051
+odd I q=3 tau=-5             x= 11287427 J=    2164 K=    2434 (z2=0,z3=0) max/P=0.00061 below_bar=True |s|_m=2214367 sepI=428697 sepII=216051
+odd I q=5 tau=1              x= 13863455 J=    3743 K=    3751 (z2=0,z3=0) max/P=0.00094 below_bar=True |s|_m=6746225 sepI=238490 sepII=177091
+odd I q=5 tau=-1             x=  2136693 J=    1050 K=    3939 (z2=0,z3=0) max/P=0.00098 below_bar=True |s|_m=6746225 sepI=238490 sepII=177091
+odd I q=5 tau=3              x= 13071513 J=    4139 K=    2744 (z2=0,z3=0) max/P=0.00103 below_bar=True |s|_m=7627677 sepI=372397 sepII=179737
+odd I q=5 tau=-3             x=  2928635 J=    3879 K=    2618 (z2=0,z3=0) max/P=0.00097 below_bar=True |s|_m=7627677 sepI=372397 sepII=179737
+odd I q=7 tau=1              x=  6944301 J=     944 K=    2884 (z2=0,z3=0) max/P=0.00072 below_bar=True |s|_m=6317109 sepI=634107 sepII=414751
+odd I q=7 tau=-1             x=  9055847 J=    1084 K=    2056 (z2=0,z3=0) max/P=0.00051 below_bar=True |s|_m=6317109 sepI=634107 sepII=414751
+odd I q=7 tau=3              x=  9848723 J=    2257 K=    2018 (z2=0,z3=0) max/P=0.00056 below_bar=True |s|_m=486415 sepI=1567962 sepII=51547
+odd I q=7 tau=-3             x=  6151425 J=    3981 K=    1438 (z2=0,z3=0) max/P=0.00100 below_bar=True |s|_m=486415 sepI=1567962 sepII=51547
+odd I q=7 tau=5              x=  6377189 J=    2377 K=    2950 (z2=0,z3=0) max/P=0.00074 below_bar=True |s|_m=3361241 sepI=638796 sepII=137013
+odd I q=7 tau=-5             x=  9622959 J=    3732 K=    1392 (z2=0,z3=0) max/P=0.00093 below_bar=True |s|_m=3361241 sepI=638796 sepII=137013

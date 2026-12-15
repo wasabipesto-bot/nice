@@ -29,7 +29,7 @@ Each contribution has a `NOTES.md`. Statement by statement, it gives:
 ## What happens to a pull request
 
 The coordinator manages the repository: it merges, holds or closes pull requests. First a scope review (the rules of the next section); a pull request that passes is merged into `contrib/` as submitted, which says nothing about its correctness. Then an independent checker reads it here and the findings are posted on the pull request. The status table changes only after that check. The entry gets the label
-"contributed" and the status of the check. The contributor is credited by the name they give.
+"contributed" and the status of the check. The contributor is credited by the name they give. Pull requests and claims are processed in two batches a day (about 05:41 and 17:41 UTC), so a submission may wait some hours for its merge and its referees.
 
 ## Who is who, and how a pull request is made
 

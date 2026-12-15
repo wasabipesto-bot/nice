@@ -1,0 +1,33 @@
+P = 4000037 costs (even median, odd median, odd smooth, b/T_odd) = ['0.06399', '0.35565', '0.26673', '26.67012']
+   even: median + 7*.05 < .5                        margin +0.086009
+   even 2.2 |t|>=4                                  margin +0.00533023
+   even 2.2 |t|=2,q>=4                              margin +0.00760796
+   even 2.4 (H/P)(S/P)(.13)sqrtP > 1+8/sqrtP        margin +0.614492
+   odd: median + 7*.05 < .5                         margin -0.205646
+   odd I separation 49*70^3+8^3*110^2 < P           margin -1.90022e+07
+   odd I |s|>=70: smooth+6*.708*.029 < .245         margin -0.144927
+   odd I |s|<70: median + 6*.708*.001 < .5          margin +0.140106
+   odd II |tau|>=11                                 margin -0.1604
+   odd II |tau|<11: smooth + .51*.280 < .245        margin -0.164535
+P = 36000007 costs (even median, odd median, odd smooth, b/T_odd) = ['0.02133', '0.11852', '0.08889', '26.66705']
+   even: median + 7*.05 < .5                        margin +0.128667
+   even 2.2 |t|>=4                                  margin +0.0479883
+   even 2.2 |t|=2,q>=4                              margin +0.050266
+   even 2.4 (H/P)(S/P)(.13)sqrtP > 1+8/sqrtP        margin +3.85417
+   odd: median + 7*.05 < .5                         margin +0.0314781
+   odd I separation 49*70^3+8^3*110^2 < P           margin +1.29978e+07
+   odd I |s|>=70: smooth+6*.708*.029 < .245         margin +0.0329156
+   odd I |s|<70: median + 6*.708*.001 < .5          margin +0.37723
+   odd II |tau|>=11                                 margin +0.0767241
+   odd II |tau|<11: smooth + .51*.280 < .245        margin +0.0133076
+least P at which each PR 34 inequality holds (as written, with PR 34 constants):
+   even: median + 7*.05 < .5                        727101
+   even 2.2 |t|>=4                                  3408397
+   even 2.2 |t|=2,q>=4                              3194917
+   even 2.4 (H/P)(S/P)(.13)sqrtP > 1+8/sqrtP        1546760
+   odd: median + 7*.05 < .5                         22476681
+   odd I separation 49*70^3+8^3*110^2 < P           23002201
+   odd I |s|>=70: smooth+6*.708*.029 < .245         19173434
+   odd I |s|<70: median + 6*.708*.001 < .5          2059587
+   odd II |tau|>=11                                 13267181
+   odd II |tau|<11: smooth + .51*.280 < .245        27235621
