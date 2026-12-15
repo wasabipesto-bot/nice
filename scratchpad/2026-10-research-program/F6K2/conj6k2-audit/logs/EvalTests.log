@@ -1,0 +1,19 @@
+[(21, 8808035, 49615689, 899198866, 64822668, 2107916885277560703, 579388580798628353345528675,
+    28164137968535131665529521373256799506),
+  (22, 18454934, 361960617, 497496679, 80893025, 2229074539778921179, 35751540069701776705885117,
+    76168986197382177692330376251456871982),
+  (23, 38587593, 184991809, 754834578, 788523705, 1657360924303176410, 409463086851356698452103677,
+    131366115755109564515250404275512045124),
+  (25, 167772155, 650172254, 748666059, 477501831, 1004389745159426752, 333544105297761546037938190,
+    113311396635257591587850258669119185829)]
+[("A1 fin root21 c1 (expect true)", "true"), ("A1 changes2 c1 (expect 1622547)", "1622547"),
+  ("A1 runL c1_L d1 == c1 (expect true)", "true"), ("A2 sorted2 d1 (expect false)", "false"),
+  ("A2 fin root21 d1 (expect false)", "false"), ("A4 fin l2+1,l3-1 (expect false)", "false"),
+  ("A4 fin l2-1,l3+1 (expect false)", "false"), ("A5 runL c1_L d1 == c1 xor 1 (expect false)", "false"),
+  ("A5 runL c1_L (d1 xor 1) == c1 (expect false)", "false"), ("A5 pre (root21+1) == d0 (expect false)", "false"),
+  ("A5 spreadD (d0 xor 1) == d1 (expect false)", "false"),
+  ("A6' n=b^(L-1) through root21's stages (expect false)", "false")]
+false
+(false, 1, true)
+(false, false, false)
+=== wall 80.2 s, peak RSS 4485 MiB, exit 0

@@ -1,0 +1,18 @@
+# k = 21: regenerated data (untrusted; see NOTES.md). size bytes, sha256
+cert/m21.bin 10747904 e2c4f6725c6d18c4450baee9957e33cc32acdc7959b73153a294a529e773ab33
+k=21 l2=838861 l3=1258291 D=1622548 changes=1622547 sorted=1 4*changes>=3b=1 margin=49683 n%1e9+7=49615689 stages=41 bytes=10747904 time=2s
+cert/p21_0.bin 5767168 13ddd039d8d8ce892bdce81736a1550b9c69860b47ab3bf3a1980d65283dc5da
+cert/p21_1.bin 5767168 f696b69f5efcc122c3cf1545c56b23b18e33a153ac2f49f337302382184ba75b
+# literal oleans (module, size bytes, sha256; olean bytes are not guaranteed identical across rebuilds,
+# the [lit] lines below are the values themselves: bit length and residue mod 2^61-1)
+build/C6K2/G21_n1.olean 5778816 b4b92b6815f6c16b575839ea6f45b732fa3791dc899046046fae97013f76808e
+build/C6K2/G21_pk.olean 11538056 627357fcc349d577afd5691725be19d849bfe20b9e3b4a05d1e65120f4811d08
+build/C6K2/G21_p.olean 5508384 6c6367e8567f78483ccf550681f6b0a63c5d958ada8708d926b0d8b0d32f471f
+build/C6K2/G21_w1.olean 5770600 b4adbe9fb432416ffc0d6b6bc5f83953731dce7913afcc6c451eb881d3f9b247
+[lit] C6K2.L21.c1 bits 46137343 mod_2^61-1 525602173480261216
+[lit] C6K2.L21.p_P0 bits 46137278 mod_2^61-1 189214770945337525
+[lit] C6K2.L21.p_P1 bits 46137235 mod_2^61-1 2201811647690390244
+[root] C6K2.root21 bits 8808035 mod_2^61-1 2107916885277560703
+[lit] C6K2.L21.d0 bits 44040184 mod_2^61-1 376808073835190512
+[lit] C6K2.L21.d1 bits 46137335 mod_2^61-1 1999179815072066074
+build/C6K2 total for k=21: 28666064 bytes

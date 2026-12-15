@@ -19,7 +19,15 @@
 #  - Mathlib steps and leanchecker: systemd user scope, MemoryMax = available - 3 GB, MemorySwapMax=0 (ulimit -v cannot
 #    hold the mmapped Mathlib oleans; leanchecker under ulimit -v died with a GMP allocation failure in the leg).
 #  A step waits (up to 10 min) until its cap is at least MINCAP_GB (default 8) and stops the build otherwise.
-# LEAN_NAT_MAX_SIZE is passed through if set (not needed for k <= 25; see NOTES.md).
+#  CORE_SCOPE=1 (needed for k = 26): core steps also run in a systemd scope with MemoryMax instead of ulimit -v,
+#  because the address space of a k = 26 module includes its mmapped literal oleans (the first k = 26 attempt died
+#  at K26_w7 with a GMP allocation failure under ulimit -v at 6.6 GiB RSS; logs/trial/26-attempt1).
+# LEAN_NAT_MAX_SIZE is passed through if set (not needed for k <= 25; needed for k = 26: run
+#   LEAN_NAT_MAX_SIZE=8589934592 CORE_SCOPE=1 MINCAP_GB=9 KEEP=1 ./build.sh 26; it is then set for EVERY step of the run, the lean
+#   processes of the G26_*, K26_*, Final26 and Check modules and every leanchecker replay; each step's log header
+#   records it; see NOTES.md). It is a resource limit on the size of GMP numbers, not a logical setting.
+# k = 26 leg (style 2, gen/mkk.py STYLE2 = {21, 26}): masks packed by gen/pack.c (step 1), fin checked in three
+#   declarations K<k>_fa, K<k>_fs, K<k>_fc glued by C6K2.fin_of_parts (FinSplit.lean, built in step 2).
 #
 # Expected (eventeo, k = 23, from the leg; see NOTES.md for the measured table): literal modules G* 10-120 s each,
 # 1.6-3 GB; kernel modules K* 2-20 s, up to ~5.3 GB; Final 6 s / 6.8 GB (Mathlib mapping); leanchecker ~10-20 s each.
@@ -39,7 +47,7 @@ MINCAP=$((${MINCAP_GB:-8}*1024*1024))   # kB
 STO=${STEP_TIMEOUT:-3000}
 if [ "${KEEP:-0}" != 1 ]; then rm -rf build cert; fi
 mkdir -p build/C6K2 cert
-echo "=== conj6k2 build [$KS] keep=${KEEP:-0} start $(date -u +%FT%TZ) host $(hostname) git $(git rev-parse HEAD 2>/dev/null) dirty=$(git status --porcelain --untracked-files=no 2>/dev/null | wc -l) LEAN_NAT_MAX_SIZE=${LEAN_NAT_MAX_SIZE:-unset}" > $S
+echo "=== conj6k2 build [$KS] keep=${KEEP:-0} core_scope=${CORE_SCOPE:-0} mincap_gb=${MINCAP_GB:-8} start $(date -u +%FT%TZ) host $(hostname) git $(git rev-parse HEAD 2>/dev/null) dirty=$(git status --porcelain --untracked-files=no 2>/dev/null | wc -l) LEAN_NAT_MAX_SIZE=${LEAN_NAT_MAX_SIZE:-unset}" > $S
 echo "pid $$" >> $S
 
 getcap() {
@@ -60,10 +68,17 @@ run() {
   if ! getcap; then
     echo "$name SKIPPED: cap $cap kB below $MINCAP kB for 10 min" | tee -a $S; exit 3
   fi
-  echo "=== $name start $(date -u +%T) load $(cut -d' ' -f1 /proc/loadavg) avail_kB $avail cap_kB $cap kind $kind disk_free $(df -k --output=avail /home | tail -1)kB" > $log
+  echo "=== $name start $(date -u +%T) load $(cut -d' ' -f1 /proc/loadavg) avail_kB $avail cap_kB $cap kind $kind disk_free $(df -k --output=avail /home | tail -1)kB LEAN_NAT_MAX_SIZE=${LEAN_NAT_MAX_SIZE:-unset}" > $log
   case $kind in
     core)
-      nice -n 19 bash -c "ulimit -v $cap; LEAN_PATH=build exec timeout $STO python3 -I tools/wrap.py $*" >> $log 2>&1 ;;
+      if [ "${CORE_SCOPE:-0}" = 1 ]; then
+        # k = 26: ulimit -v counts the mmapped literal oleans of the import chain (~226 MB each), so the cap is a
+        # cgroup memory limit instead (as for the Mathlib steps)
+        systemd-run --user --scope --quiet -p MemoryMax=${cap}K -p MemorySwapMax=0 \
+          nice -n 19 env LEAN_PATH=build timeout $STO python3 -I tools/wrap.py $* >> $log 2>&1
+      else
+        nice -n 19 bash -c "ulimit -v $cap; LEAN_PATH=build exec timeout $STO python3 -I tools/wrap.py $*" >> $log 2>&1
+      fi ;;
     mathlib)
       systemd-run --user --scope --quiet -p MemoryMax=${cap}K -p MemorySwapMax=0 \
         nice -n 19 timeout $STO python3 -I tools/wrap.py lake env bash -c "LEAN_PATH=\$LEAN_PATH:build exec $*" >> $log 2>&1 ;;
@@ -90,9 +105,16 @@ for k in $KS; do
   { echo "# k = $k: regenerated data (untrusted; see NOTES.md). size bytes, sha256"
     echo "cert/m$k.bin $(stat -c %s cert/m$k.bin) $(sha256sum cert/m$k.bin | cut -d' ' -f1)"
     grep '^k=' $LD/benes-$k.log; } > $LD/data-$k.txt
+  # style 2 (k = 26 leg): the pack literals are written by gen/pack.c (untrusted) and read by #c6packf
+  if grep -q '^#c6packf' C6K2/G${k}_pk.lean; then
+    [ -f build/pack ] || run pack-cc py "cc -O2 -o build/pack gen/pack.c"
+    rm -f cert/p${k}_*.bin
+    run pack-$k py "build/pack cert/m$k.bin $k cert/p$k"
+    for f in cert/p${k}_*.bin; do echo "$f $(stat -c %s $f) $(sha256sum $f | cut -d' ' -f1)"; done >> $LD/data-$k.txt
+  fi
 done
 # 2-3. shared modules (skipped when KEEP=1 and already built)
-for m in Core2 Split Roots Gen; do
+for m in Core2 Split Roots FinSplit Gen; do
   [ "${KEEP:-0}" = 1 ] && [ -f build/C6K2/$m.olean ] || core $m
 done
 for m in Fields2 Bridge2; do
@@ -109,17 +131,21 @@ for k in $KS; do
     cat $LD/G${k}_*.log | grep '^\[lit\]\|^\[root\]'
     echo "build/C6K2 total for k=$k: $(du -cb build/C6K2/[GK]${k}_*.olean build/C6K2/Final$k.olean | tail -1 | cut -f1) bytes"; } >> $LD/data-$k.txt
 done
-# 5. Check.lean when every exponent it imports is built
-if ! grep '^import C6K2.Final' Check.lean | sed 's/import //; s/\./\//; s/$/.olean/' | sed 's|^|build/|' | xargs ls > /dev/null 2>&1; then
-  echo "Check SKIPPED: not every Final module imported by Check.lean is built" | tee -a $S
-else
-  run Check mathlib "$LEAN -o build/Check.olean Check.lean"; BUILT="$BUILT Check"
-fi
+# 5. Check*.lean (Check.lean: all exponents; Check26.lean: the k = 26 leg's 21 and 26) when every Final it imports
+#    is built
+for c in Check*.lean; do
+  c=${c%.lean}
+  if ! grep '^import C6K2.Final' $c.lean | sed 's/import //; s/\./\//; s/$/.olean/' | sed 's|^|build/|' | xargs ls > /dev/null 2>&1; then
+    echo "$c SKIPPED: not every Final module imported by $c.lean is built" | tee -a $S
+  else
+    run $c mathlib "$LEAN -o build/$c.olean $c.lean"; BUILT="$BUILT $c"
+  fi
+done
 # 6. leanchecker (Lean v4.36.0's kernel replay checker), one module per process
 for m in $BUILT; do
   run replay-$m mathlib "leanchecker $m"
 done
 echo "=== axioms:" >> $S
-grep -h "depends on axioms" $LD/Final*.log $LD/Check.log 2>/dev/null >> $S
+grep -h "depends on axioms" $LD/Final*.log $LD/Check*.log 2>/dev/null >> $S
 echo "=== disk: build/ $(du -sb build | cut -f1) bytes, cert/ $(du -sb cert | cut -f1) bytes, free $(df -k --output=avail /home | tail -1) kB" >> $S
 echo "=== conj6k2 build OK end $(date -u +%FT%TZ)" | tee -a $S

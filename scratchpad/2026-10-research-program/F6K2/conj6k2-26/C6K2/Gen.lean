@@ -60,6 +60,22 @@ def natOfBytes (b : ByteArray) : Nat → Nat → Nat → Nat
       let mid := lo + (hi - lo) / 2
       natOfBytes b fuel lo mid ||| (natOfBytes b fuel mid hi <<< (8 * (mid - lo)))
 
+/-- The same value as `natOfBytes`, faster in the interpreter (used by `#c6packf`): blocks of 8 bytes are read by
+the compiled `ByteArray.toUInt64LE!`; the split point keeps the left part a nonempty multiple of 8 bytes. Measured
+on `cert/p21_0.bin` (5.8 MB): equal values, 3.3 s against 11.6 s. -/
+def natOfBytes8 (b : ByteArray) : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | fuel+1, lo, hi =>
+    if hi - lo = 8 then (b.extract lo hi).toUInt64LE!.toNat
+    else if hi - lo < 8 then Id.run do
+      let mut acc := 0
+      for i in [0:hi-lo] do
+        acc := acc ||| ((b.get! (lo + i)).toNat <<< (8 * i))
+      return acc
+    else
+      let mid := lo + 8 * max 1 ((hi - lo) / 16)
+      natOfBytes8 b fuel lo mid ||| (natOfBytes8 b fuel mid hi <<< (8 * (mid - lo)))
+
 /-- 2^k bits (bit i = entry i) to fields of width w (entry i at bit w*i). -/
 def spreadW (k w x : Nat) : Nat := Id.run do
   let mut y := x
@@ -147,7 +163,7 @@ elab "#c6packf " pre:ident k:num f:str q:num : command => liftCoreM do
   let bytes ← IO.FS.readBinFile f.getString
   unless bytes.size = (k + 1) * (2 ^ k / 8) do
     throwError "pack file {f.getString}: {bytes.size} bytes, expected {(k + 1) * (2 ^ k / 8)}"
-  addLit (pre.getId.appendAfter s!"_P{q}") (natOfBytes bytes 64 0 bytes.size)
+  addLit (pre.getId.appendAfter s!"_P{q}") (natOfBytes8 bytes 64 0 bytes.size)
   tstamp "packf added"
 
 elab "#c6pchunk " out:ident prev:ident k:num s0:num s1:num pre:ident : command => liftCoreM do

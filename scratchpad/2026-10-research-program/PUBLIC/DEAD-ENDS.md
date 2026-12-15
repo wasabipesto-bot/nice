@@ -130,8 +130,8 @@ outside {prime, G·P, 2^i·3^j} (47–75 % in samples at 10⁸–10¹²) and nev
 needs a divisor of m in about [30, √m/6], a large enough curvature and a Dirichlet j coprime to m; two added
 certificates raise the share near 9·10⁶ only from 21.4 % to 33.2 %. Fails as a route by the rule fixed in advance;
 usable as a pre-filter (C12.14; its lemmas are not independently checked). This concerns the per-base cover check only:
-since 2026-12-15 two rows of such bases (b − 1 = 3^e, e ≥ 16; 4·3^j, j ≥ 29) are settled by other, contributed
-arguments (C12.35, C12.36).
+since 2026-12-15 three rows of such bases (b − 1 = 2^e, e ≥ 24; 3^e, e ≥ 16; 4·3^j, j ≥ 29) are settled by other,
+contributed arguments (C12.37, C12.35, C12.36).
 
 ## 3a. Conjecture 3: assessed, out of reach of these tools
 

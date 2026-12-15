@@ -1,0 +1,181 @@
+C6K2.witness_21 : ∃ n ∈ Niceness.I (2 ^ 21), 3 * 2 ^ 21 ≤ 4 * Niceness.distinctLetters (2 ^ 21) n
+C6K2.witness_22 : ∃ n ∈ Niceness.I (2 ^ 22), 3 * 2 ^ 22 ≤ 4 * Niceness.distinctLetters (2 ^ 22) n
+C6K2.witness_23 : ∃ n ∈ Niceness.I (2 ^ 23), 3 * 2 ^ 23 ≤ 4 * Niceness.distinctLetters (2 ^ 23) n
+C6K2.witness_25 : ∃ n ∈ Niceness.I (2 ^ 25), 3 * 2 ^ 25 ≤ 4 * Niceness.distinctLetters (2 ^ 25) n
+C6K2.root_spec_21 : C6K2.root21 ∈ Niceness.I (2 ^ 21) ∧ 3 * 2 ^ 21 ≤ 4 * Niceness.distinctLetters (2 ^ 21) C6K2.root21
+C6K2.root_spec_22 : C6K2.root22 ∈ Niceness.I (2 ^ 22) ∧ 3 * 2 ^ 22 ≤ 4 * Niceness.distinctLetters (2 ^ 22) C6K2.root22
+C6K2.root_spec_23 : C6K2.root23 ∈ Niceness.I (2 ^ 23) ∧ 3 * 2 ^ 23 ≤ 4 * Niceness.distinctLetters (2 ^ 23) C6K2.root23
+C6K2.root_spec_25 : C6K2.root25 ∈ Niceness.I (2 ^ 25) ∧ 3 * 2 ^ 25 ≤ 4 * Niceness.distinctLetters (2 ^ 25) C6K2.root25
+C6K2.chain_sound : ∀ (k l2 l3 n : ℕ) (L : List (ℕ × ℕ)) (y : ℕ),
+  1 ≤ k →
+    C6K2.runL k L (C6K2.word2 k l2 n) = y →
+      C6K2.fin k l2 l3 n y = Bool.true → n ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n
+C6K2.chain_sound' : ∀ (k l2 l3 n : ℕ) (L : List (ℕ × ℕ)) (x0 y : ℕ),
+  1 ≤ k →
+    C6K2.word2 k l2 n = x0 →
+      C6K2.runL k L x0 = y →
+        C6K2.fin k l2 l3 n y = Bool.true → n ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n
+witness_21 : ∃ n ∈ Niceness.I (2 ^ 21), 3 * 2 ^ 21 ≤ 4 * Niceness.distinctLetters (2 ^ 21) n
+witness_25 : ∃ n ∈ Niceness.I (2 ^ 25), 3 * 2 ^ 25 ≤ 4 * Niceness.distinctLetters (2 ^ 25) n
+'C6K2.witness_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.chain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.chain_sound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.L21.hp' does not depend on any axioms
+'C6K2.L21.hw1' depends on axioms: [propext]
+'C6K2.L21.hs1' depends on axioms: [propext]
+'C6K2.L21.hf' depends on axioms: [propext]
+'C6K2.L22.hp' does not depend on any axioms
+'C6K2.L22.hw1' depends on axioms: [propext]
+'C6K2.L22.hs1' depends on axioms: [propext]
+'C6K2.L22.hs2' depends on axioms: [propext]
+'C6K2.L22.hf' depends on axioms: [propext]
+'C6K2.L23.hp' does not depend on any axioms
+'C6K2.L23.hw1' depends on axioms: [propext]
+'C6K2.L23.hw2' depends on axioms: [propext]
+'C6K2.L23.hw3' depends on axioms: [propext]
+'C6K2.L23.hs1' depends on axioms: [propext]
+'C6K2.L23.hs2' depends on axioms: [propext]
+'C6K2.L23.hs3' depends on axioms: [propext]
+'C6K2.L23.hs4' depends on axioms: [propext]
+'C6K2.L23.hf' depends on axioms: [propext]
+'C6K2.L25.hp' does not depend on any axioms
+'C6K2.L25.hw1' depends on axioms: [propext]
+'C6K2.L25.hw2' depends on axioms: [propext]
+'C6K2.L25.hw3' depends on axioms: [propext]
+'C6K2.L25.hw4' depends on axioms: [propext]
+'C6K2.L25.hw5' depends on axioms: [propext]
+'C6K2.L25.hs1' depends on axioms: [propext]
+'C6K2.L25.hs2' depends on axioms: [propext]
+'C6K2.L25.hs3' depends on axioms: [propext]
+'C6K2.L25.hs4' depends on axioms: [propext]
+'C6K2.L25.hs5' depends on axioms: [propext]
+'C6K2.L25.hs6' depends on axioms: [propext]
+'C6K2.L25.hs7' depends on axioms: [propext]
+'C6K2.L25.hs8' depends on axioms: [propext]
+'C6K2.L25.hs9' depends on axioms: [propext]
+'C6K2.L25.hs10' depends on axioms: [propext]
+'C6K2.L25.hs11' depends on axioms: [propext]
+'C6K2.L25.hs12' depends on axioms: [propext]
+'C6K2.L25.hs13' depends on axioms: [propext]
+'C6K2.L25.hs14' depends on axioms: [propext]
+'C6K2.L25.hs15' depends on axioms: [propext]
+'C6K2.L25.hs16' depends on axioms: [propext]
+'C6K2.L25.hs17' depends on axioms: [propext]
+'C6K2.L25.hf' depends on axioms: [propext]
+C6K2.witness_21: 7717 constants reachable; C6K2.*: 212; root26 reachable: false; C6K2.Gen.* reachable: false; Niceness.*: [Niceness.I,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.word.eq_1]
+C6K2.witness_22: 7726 constants reachable; C6K2.*: 221; root26 reachable: false; C6K2.Gen.* reachable: false; Niceness.*: [Niceness.I,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.word.eq_1]
+C6K2.witness_23: 7740 constants reachable; C6K2.*: 235; root26 reachable: false; C6K2.Gen.* reachable: false; Niceness.*: [Niceness.I,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.word.eq_1]
+C6K2.witness_25: 7798 constants reachable; C6K2.*: 293; root26 reachable: false; C6K2.Gen.* reachable: false; Niceness.*: [Niceness.I,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.word.eq_1]
+witness_25: 7799 constants reachable; C6K2.*: 293; root26 reachable: false; C6K2.Gen.* reachable: false; Niceness.*: [Niceness.I,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.word.eq_1]
+C6K2.witness_25 type mentions: [Exists,
+ Nat,
+ And,
+ Membership.mem,
+ Finset,
+ SetLike.instMembership,
+ Finset.instSetLike,
+ Niceness.I,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ OfNat.ofNat,
+ instOfNatNat,
+ LE.le,
+ instLENat,
+ HMul.hMul,
+ instHMul,
+ instMulNat,
+ Niceness.distinctLetters]
+C6K2.root_spec_25 type mentions: [And,
+ Membership.mem,
+ Nat,
+ Finset,
+ SetLike.instMembership,
+ Finset.instSetLike,
+ Niceness.I,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ OfNat.ofNat,
+ instOfNatNat,
+ C6K2.root25,
+ LE.le,
+ instLENat,
+ HMul.hMul,
+ instHMul,
+ instMulNat,
+ Niceness.distinctLetters]
+C6K2.chain_sound type mentions: [Nat,
+ List,
+ Prod,
+ LE.le,
+ instLENat,
+ OfNat.ofNat,
+ instOfNatNat,
+ Eq,
+ C6K2.runL,
+ C6K2.word2,
+ Bool,
+ C6K2.fin,
+ Bool.true,
+ And,
+ Membership.mem,
+ Finset,
+ SetLike.instMembership,
+ Finset.instSetLike,
+ Niceness.I,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ HMul.hMul,
+ instHMul,
+ instMulNat,
+ Niceness.distinctLetters]
+=== wall 11.1 s, peak RSS 6832 MiB, exit 0

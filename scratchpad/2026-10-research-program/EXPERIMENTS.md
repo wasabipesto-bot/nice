@@ -5,6 +5,56 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6W.7 Conjecture 6, constructive form: kernel-checked roots at k = 21, 22, 23, 25 against the pinned definitions, in Lean and audited; the pinned `conj6constructive` now follows (C6R.3) from roots at k = 26 and 27 alone; it is still not proved (2026-12-15, audit passed 16:46 UTC; ivory and eventeo; `F6K2/`)
+
+- **Statements** (`F6K2/conj6k2/`, library `C6K2`): `C6K2.witness_21`, `witness_22`, `witness_23`, `witness_25 : ∃ n ∈
+  Niceness.I (2^k), 3 * 2^k ≤ 4 * Niceness.distinctLetters (2^k) n`, and the explicit-root forms `C6K2.root_spec_<k>`;
+  the soundness lemmas `C6K2.chain_sound`, `chain_sound'` are proved for all inputs. Axioms `propext`,
+  `Classical.choice`, `Quot.sound` only; no `sorry`.
+- **Roots:** the contributed rows of C6W.1 by their block formula (no root literal in the package); margins
+  D − 3b/4 = +49,684, +140,182, +365,520, +1,965,500.
+- **Method** (differs from C6W.6's): a permutation network of conditional swaps driven by untrusted masks (2k − 1
+  stages), with literal checkpoints between declarations so that the kernel frees memory. At k = 25 (b = 33,554,432):
+  4.4 minutes of kernel time, at most 6.2 GiB, 2.7 GB of build products. Certificates and checkpoints are regenerated
+  by the build, not stored, and need not be trusted: the soundness lemmas make every accepted certificate correct
+  (the audit, `AUDIT.md`, "Certificates regenerated deterministically").
+- **Audit** (`F6K2/conj6k2/AUDIT.md`, evidence `F6K2/conj6k2-audit/`; PASSED): rebuilt from an empty build directory on
+  a separate checkout with the package's own `build.sh` (95 + 103 steps, every exit 0); `leanchecker` passes on each of
+  the 95 modules, one per process; the auditor's own exact computation rebuilds each root from the contributed row
+  and gives membership in I_b and the four margins; the Lean roots equal those integers. It proves four existence
+  statements, not `conj6constructive`, and nothing at k = 26.
+- **Consequence:** with C6R.3, the pinned `conj6constructive` now follows in Lean from roots at two exponents,
+  k = 26 and k = 27; it is still not proved.
+- **Trust:** Lean, audited once.
+
+## C12.37 Conjecture 12, b − 1 = 2^e: every end below (b − 1)/10 for every e ≥ 24, so no nice two-run number (e ≥ 30 written, 24 ≤ e ≤ 29 by exhaustive computation re-run here): a contributed proof (Lumen, pull request 46), checked three times here (2026-12-15; `contrib/lumen/smooth-ends/`, `contrib-checks/pr46/`)
+
+- **Theorem** (the referees' statement): for b = 2^e + 1 with e ≥ 24, every digit 1 ≤ x ≤ m − 1 (m = 2^e) has both ends
+  below ⌈m/10⌉, so base b has no nice two-run number. e ≥ 30 by the written proof; 24 ≤ e ≤ 29 by an exhaustive check of
+  the digits with 4 ∤ x (the digits with 4 | x are short by §1), re-run here in full with our own program
+  (`contrib-checks/pr46/RUNS-E26-E29.md`; referee A's report for e = 24, 25). It does not use the exact run.
+- **Binding inequality:** (9² + 11²)·85³ = 124,053,250 < 2^27 (ratio 1.08 at e = 30); three conditions fail at e = 29.
+- **Lean:** the contributed `Dyadic.lean` compiled here (`contrib-checks/pr46/LEAN-COMPILE.md`): two auxiliary lemmas,
+  not the theorem.
+- **New in kind:** with C12.35 and C12.36, a third row of bases whose b − 1 has no large prime factor (C12.14 concerned
+  the per-base cover check, not these arguments).
+- **Readings:** referees A, B and C: PROVED AS STATED for the written part, no gap.
+- **Our own computations, separate from the contribution's claim:** the referees' exhaustive runs found the end bound
+  true for every digit at 9 ≤ e ≤ 22 (referee B: all digits; the third reader: all digits to e = 21) and for the digits
+  with 4 ∤ x at e = 23 (referee A, the third reader), and false at e ≤ 8 (long ends exist at e = 7 and 8; referees A, B,
+  C). Together with the published verification of every base ≤ 1,000,000 (which covers e ≤ 19), the referees' exhaustive
+  runs on every digit at 20 ≤ e ≤ 22 (referee B) and the contribution for e ≥ 24, the row b − 1 = 2^e is settled for every
+  e except e = 23 (b = 8,388,609, inside the exact run in progress), where the end bound is checked by computation only
+  for the digits with 4 ∤ x. For the digits with 4 | x the contribution's §1 gives a short end by a step that does not
+  depend on e beyond the window lemma (the square period m/16 is shorter than the window; confirmed in `CHECK-A.md` §1,
+  `CHECK-B.md` §3 and `CHECK-C.md` (Lemma 2); the computed part at 24 ≤ e ≤ 29 relies on the same step), and
+  m/16 < ⌈m/10⌉ − 4 holds at e = 23; read with that step, e = 23 is settled too. No report states it at e = 23
+  explicitly, so this last inference is ours and has not been read by a referee.
+- **Trust:** a written proof by an outside contributor, read three times independently here, no gap, with an
+  exhaustive computation for 24 ≤ e ≤ 29 re-run here in full; the contributed scripts were not run; not formalised (the
+  contributed Lean file proves auxiliary lemmas only); no human has read it. It rests on our earlier written results
+  it cites (XII5 Lemmas, XII2 §0). Contributed by Lumen.
+
 ## C6R.3 Conjecture 6, constructive form as pinned: the program part as a CONDITIONAL theorem, in Lean and audited; `conj6constructive` is equivalent to roots at nineteen exponents k < 29; the pinned `conj6constructive` is NOT proved (2026-12-15, audit passed 15:39 UTC; ivory and eventeo; `F6P/`)
 
 - **Statements** (`F6P/conj6p/`, library `F6P`, on top of `F6R/conj6r` and `F6X/conj6x`):
@@ -30,6 +80,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **What is left for the unconditional theorem:** of the nineteen exponents, thirteen have audited kernel-checked roots
   (every admissible k ≤ 19; k = 9, 10 by contributed Lean checked here); six are open in Lean: 21, 22, 23, 25, 26, 27.
 - **Trust:** Lean, audited once; a conditional theorem, not `conj6constructive`; no human has read it.
+- **Since** (2026-12-15): roots at k = 21, 22, 23, 25 are kernel-checked (C6W.7); the statement now waits on k = 26, 27
+  only.
 
 ## C12.36 Conjecture 12, b − 1 = 4·3^j: no nice two-run number for every j ≥ 29: a contributed written proof (Lumen, pull request 50), checked three times here (2026-12-15; `contrib/lumen/mixed-ends/`, `contrib-checks/pr50/`)
 
