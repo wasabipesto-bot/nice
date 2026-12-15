@@ -1,0 +1,10 @@
+@Lumen.Transfer.newLabels : ∀ {W : Type u_1} [inst : Fintype W] {b : ℕ} (Δ : ((W → Fin b) → ℝ) →ₗ[ℝ] ℝ) (C : Set W)
+  (p : ℕ) (ε d : ℝ),
+  0 ≤ d →
+    (∀ (A : W → Finset (Fin b)), (∀ (w : W), (A w).card ≤ p) → |Δ (Lumen.Transfer.avoid A)| ≤ ε) →
+      |Δ fun x => (Lumen.Transfer.missing C x - Lumen.Transfer.missing Set.univ x - d) ^ p| ≤ (d + ↑b + ↑b) ^ p * ε
+@Lumen.Transfer.moment : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : Fintype ι] (Δ : (Ω → ℝ) →ₗ[ℝ] ℝ) (F : ι → Ω → ℝ)
+  (c : ι → ℝ) (p : ℕ) (ε : ℝ),
+  (∀ (a : Fin p → ι), |Δ fun x => ∏ j, F (a j) x| ≤ ε) → |Δ fun x => (∑ i, c i * F i x) ^ p| ≤ (∑ i, |c i|) ^ p * ε
+'Lumen.Transfer.newLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Transfer.moment' depends on axioms: [propext, Classical.choice, Quot.sound]

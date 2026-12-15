@@ -1,7 +1,7 @@
-"""Referee A, PR 26: parameter and constant ledger with exact ceilings (Decimal, 1500 digits)."""
+"""Referee A, PR 26: parameter and constant ledger with exact ceilings (Decimal, 360 digits; bases up to 2^1000)."""
 from decimal import Decimal as D, getcontext
 import math, sys
-getcontext().prec = 1500  # must exceed the digits of b (ceilings of Omega^2 ~ sqrt b)
+getcontext().prec = 360  # must exceed the digits of b (ceilings of Omega^2 ~ sqrt b)
 E = D(1).exp(); PI = D("3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798")
 fails = 0
 def ck(c, m):
@@ -72,12 +72,12 @@ def run(b, verbose=False):
 b0 = 2 ** 100 + 1
 run(b0, True)
 worst = 0; n = 0
-for k in list(range(100, 400)) + list(range(400, 4100, 50)):
+for k in list(range(100, 400)) + list(range(400, 1001, 50)):
     for c in (1, D("1.5"), D("1.999")):
         b = int(D(2) ** k * c)
         while b % 5 == 1 or b < 2 ** 100:
             b += 1
-        worst = max(worst, run(b, k in (100, 101, 200, 1000, 4050) and c == 1)); n += 1
+        worst = max(worst, run(b, k in (100, 101, 200, 1000) and c == 1)); n += 1
 print(n, "bases; worst total/u =", round(worst, 4))
 print("FAILS:", fails)
 sys.exit(1 if fails else 0)

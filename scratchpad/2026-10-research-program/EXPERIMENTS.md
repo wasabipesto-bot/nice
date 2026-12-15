@@ -5,6 +5,45 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.26 Conjecture 12: D ≤ (1 − 10^(−12,000))·b for every two-run root when b − 1 ≥ 10^72,000; so no nice two-run number there, the lowest threshold so far (in writing): a contributed written proof (Lumen, pull request 24), checked twice here, a third reading in progress (2026-12-15, checks to 05:11 UTC; `contrib/lumen/c12-bridge/`, `contrib-checks/pr24/`)
+
+- **Theorem** (the referees' recordable statement): let m = b − 1 ≥ 10^72,000 (any factorisation), L = ⌈b/5⌉, and
+  n = [a]^u[c]^v with u, v ≥ 1, u + v = L, 1 ≤ a ≤ m, 0 ≤ c ≤ m (a = c, c = 0, c = m, a = m and a run of length one all
+  allowed). Then the digits of n² and n³ together take at most (1 − 10^(−12,000))·b distinct values; hence no nice number
+  in these bases has a root with at most two runs.
+- **Referee A** (`CHECK-A.md`, from the text) and **referee B** (`CHECK-B.md`, from the foundations): PROVED AS STATED, no
+  gap; slips only. Both found the same binding inequality with their own exact ledgers: the additivity of lifts in §4,
+  log₁₀ m > 70,844.6 (a margin of about 1,155 decades at the threshold); the stated threshold 10^72,000 is what is recorded.
+- **Not checked:** the linear lemma imported from C12.19 was not re-derived by these two referees (it was checked three
+  times there); the third reading in progress is aimed at the imports.
+- **Order of the thresholds for "no nice two-run number":** 10^72,000 (C12.26, written, checked twice, third reading in
+  progress) < 10^5,592,406 + 1 (C12.24, Lean, audited) < 10^8,000,000 (C12.19, written, checked three times; superseded in
+  range by both). Conjecture 12's finite range is therefore the bases up to 10^72,000 in writing and up to 10^5,592,406 in
+  Lean.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text, one
+  from the foundations), a third reading in progress; the contributed scripts were not run; not formalised; no human has
+  read it. Contributed by Lumen.
+
+## C5.7 Conjecture 5 in every base b ≥ 2, in writing: a contributed written proof (Lumen, pull request 20), checked twice here, relative to the cited statements of `PUSH24/V2`, a third reading in progress (2026-12-15, checks to 05:12 UTC; `contrib/lumen/c5-small/`, `contrib-checks/pr20/`)
+
+- **Theorem** (the referees' recordable statement): for every integer b ≥ 2 there is K_b (not evaluated) such that every
+  k ≥ K_b with the pinned `KFeasible b k` has an n ≥ 1 with `KNice b k n`: the pinned `conj5` with b₀ = 2. For k ≥ K_b this
+  is: kb ≢ 1 (mod 5), and k even if b ≡ 3 (mod 4). Both referees computed that this criterion and `KFeasible` coincide for
+  b = 2…30, k ≤ 300, except at the five small pairs (b, k) = (2, 2), (2, 4), (2, 5), (4, 2), (5, 1) (criterion true, not
+  feasible), all below K_b. What is new: the bases 2 to 19 (b ≥ 20: C5.5; Lean: b ≥ 216, C5.6).
+- **The method** (from the reports): V2's denominator d ∈ {p, 2p} replaced by a long repunit d = (b^L − 1)/p, which removes
+  every use of "b large" in V2; the rest of V2's construction is re-used.
+- **Referee A** (`CHECK-A.md`, from the text) and **referee B** (`CHECK-B.md`, from the foundations): PROVED AS STATED,
+  **relative to the statements of `PUSH24/V2/PROOF.md` it cites** (§1, Lemmas 3.1–3.5, Definition 6.1, Lemmas 6.2–6.6, 7.2),
+  which both re-read with the new parameters, including at b = 2 and 3, and which rest on that text's three referee reports.
+  The §6 table recomputed exactly for all 18 bases by both. No k-nice number can be computed, so nothing is testable end
+  to end; the third reading in progress goes through each cited lemma's proof at b = 2 and 3.
+- **State of conjecture 5:** Lean, audited, for b ≥ 216 (C5.6); in writing for every b ≥ 2 (contributed: b ≥ 20 by C5.5,
+  2 ≤ b ≤ 19 by C5.7, each checked twice). Open: an explicit k-nice number, any bound on K_b, Lean below 216.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text, one
+  from the foundations), a third reading in progress; the contributed scripts were not run; not formalised; no human has
+  read it. Contributed by Lumen.
+
 ## C6E.2 Conjecture 6, existence form, for every θ < 1 − 3/(5e) = 0.779272… in all sufficiently large bases (threshold not evaluated), and a partial result towards conjecture 3: a contributed written proof (Lumen, pull request 30), checked twice here (2026-12-15, checks 04:59–05:10 UTC; `contrib/lumen/middle-alphabet/`, `contrib-checks/pr30/`)
 
 - **(ii) Conjecture 6, existence form** (the referees' recordable statement): for every θ < 1 − 3/(5e) = 0.7792723…, for all
@@ -236,6 +275,8 @@ hypothesis 10^8,000,000 + 1 ≤ b).
   was the interior condition); exact rationals at every base 20–215; `Interior.lean` compiles and proves the interior
   inequalities only; the contributed scripts were not run; not formalised (Lean: b ≥ 4096, audited, C5.4; a Lean
   package from 216, `F5B/`, compiles, audit in progress); no human has read it. Contributed by Lumen.
+- **Extended** (2026-12-15): C5.7 (contributed, checked twice) covers the bases 2 to 19 in writing.
+
 
 ## C6W.3 Conjecture 6, constructive form: kernel-checked witnesses at k = 3, 5, 6, 7, 13 against the pinned definitions, in Lean and audited (2026-12-15, audit passed 03:02 UTC; ivory and eventeo; `F6W/`)
 
@@ -358,6 +399,9 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
   constant. Ledger finding: the binding inequality actually used is A^12 ≤ m with A = H^24.2, so the proof needs
   m ≥ 10^7,445,856 (not the declared H^300 = 10^7,692,000), and a direct bound on the §3 discards would give about
   10^6,205,000. The stated threshold 10^8,000,000 is what is recorded. Label: checked three times.
+
+- **Superseded in range** (2026-12-15): by C12.24 (Lean, from 10^5,592,406 + 1) and C12.26 (written, from 10^72,000, with the
+  larger deficit 10^(−12,000)·b).
 
 
 ## F12B.0 Conjecture 12 for every base b ≥ 10^(10⁹) + 1 in Lean: design and skeleton (state entry of 2026-12-14 23:17 UTC; superseded)

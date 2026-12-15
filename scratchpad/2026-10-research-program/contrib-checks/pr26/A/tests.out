@@ -1,0 +1,28 @@
+== 1. transfer inequality (exact, all A with |A_w|<=p) ==
+192 cases; worst ratio diff/bound: 0.42857142857142855
+  b=3 n=3 |C|=1 p=1 sum%b=0   eps=0.07407 diff=0.2222 bound=0.5926
+  b=3 n=3 |C|=2 p=1 sum%b=0   eps=0.07407 diff=0.2222 bound=0.5185
+  b=3 n=3 |C|=2 p=1 sum%b=0   eps=0.07407 diff=0.2222 bound=0.5185
+  b=3 n=3 |C|=0 p=1 sum%b=0   eps=0.07407 diff=0.2222 bound=0.6667
+  b=3 n=4 |C|=1 p=1 sum%b=0   eps=0.02469 diff=0 bound=0.2222
+  b=3 n=4 |C|=2 p=1 sum%b=0   eps=0.02469 diff=0 bound=0.1975
+  b=3 n=4 |C|=3 p=1 sum%b=0   eps=0.02469 diff=0 bound=0.1728
+  b=3 n=4 |C|=0 p=1 sum%b=0   eps=0.02469 diff=0 bound=0.2469
+  b=4 n=3 |C|=1 p=1 sum%b=0   eps=0.04688 diff=0 bound=0.4688
+  b=4 n=3 |C|=2 p=1 sum%b=0   eps=0.04688 diff=0 bound=0.4219
+  b=4 n=3 |C|=2 p=1 sum%b=0   eps=0.04688 diff=0 bound=0.4219
+  b=4 n=3 |C|=0 p=1 sum%b=0   eps=0.04688 diff=0 bound=0.5156
+== 2. model law of X: mean, conditional mean, tail, even moments ==
+80 laws; worst tail/bound 0.4105 worst moment/bound 0.1209
+== 3. mixed avoidance from per-pattern relative error (toy laws) ==
+  b=3 n=4 j=2 p=1 sum%b=0: delta=0 worst err/bound=0.01852
+  b=3 n=4 j=2 p=1 random: delta=0.3347 worst err/bound=0.02413
+  b=3 n=4 j=3 p=1 sum%b=0: delta=0 worst err/bound=0.08333
+  b=3 n=4 j=3 p=1 random: delta=0.6568 worst err/bound=0.03241
+  b=4 n=3 j=2 p=1 sum%b=0: delta=0 worst err/bound=0.125
+  b=4 n=3 j=2 p=1 random: delta=0.5722 worst err/bound=0.03045
+  b=4 n=3 j=2 p=2 sum%b=0: delta=0 worst err/bound=0.08333
+  b=4 n=3 j=2 p=2 random: delta=0.5102 worst err/bound=0.02105
+  b=3 n=3 j=2 p=2 sum%b=0: delta=0 worst err/bound=0.02778
+  b=3 n=3 j=2 p=2 random: delta=0.5395 worst err/bound=0.0159
+FAILS: 0

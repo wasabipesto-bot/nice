@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 05:12 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 05:16 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -25,10 +25,6 @@ Updated 2026-12-15 05:12 UTC. To work on an item of section 2 or 3, first open a
 Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each started 04:58 UTC; reports will be in
 `contrib-checks/pr20/` … `pr30/`. Nothing here is a result until the reports are in.
 
-- **Pull request 20** (`contrib/lumen/c5-small`, item 2(e)): conjecture 5 in every base b ≥ 2: for all sufficiently large
-  k, a k-nice number exists exactly when kb ≢ 1 (mod 5) and k is even if b ≡ 3 (mod 4).
-- **Pull request 24** (`contrib/lumen/c12-bridge`, item 2(d)): every two-run root of length ⌈b/5⌉ has D ≤ (1 − 10^(−12,000))·b
-  when b − 1 ≥ 10^72,000, every factorisation; hence no nice two-run number there.
 - **Pull request 26** (`contrib/lumen/clt-rate`, item 2(f)): the central limit theorem for the number of distinct digits
   with Kolmogorov distance at most 100·(ln b)^(3/4)·b^(−1/4), for every b ≥ 2^100 with b mod 5 ≠ 1.
 
@@ -68,6 +64,12 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
   then every θ < 1 − 3/(5e) = 0.7793, for all sufficiently large b (thresholds not evaluated, very large); pull request 30
   also gives a partial result towards conjecture 3 (neither clause in full) (`contrib/lumen/long-prefix/`,
   `contrib/lumen/middle-alphabet/`; `EXPERIMENTS.md` C6E.1, C6E.2).
+- **Conjecture 12, the lowest threshold** (contributed by Lumen, pull request 24, checked twice here, a third reading in
+  progress: `contrib-checks/pr24/`): D ≤ (1 − 10^(−12,000))·b for every two-run root when b − 1 ≥ 10^72,000; so no nice
+  two-run number there (`contrib/lumen/c12-bridge/`; `EXPERIMENTS.md` C12.26).
+- **Conjecture 5, every base b ≥ 2** (contributed by Lumen, pull request 20, checked twice here relative to the cited
+  statements of `PUSH24/V2/`, a third reading in progress: `contrib-checks/pr20/`): for every b ≥ 2 and every large feasible
+  k a k-nice number exists (`contrib/lumen/c5-small/`; `EXPERIMENTS.md` C5.7).
 - **Revised texts of the two contributed conjecture 12 proofs** (pull request 9, `contrib/lumen/c12-revisions/`):
   reviewed here (`contrib-checks/pr9/REVIEW.md`), faithful incorporations of the reports, nothing of the mathematics
   changed; a formaliser should use the revised texts.
@@ -94,15 +96,16 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
   11, 13, 14, 15 are done: `F6W/`, `F6W2/`, `contrib-checks/pr11/`.)
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
-- **(d) Conjecture 12, the finite range.** A lower threshold: claimed; submission under check (pull request 24). Open: a bound small enough for a computation to meet (the finite range
-  lies between about 1.6·10⁷, where the exact computation in progress will end, and 10^5,592,406, the Lean bound),
+- **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
+  writing). Open: the gap between about 1.6·10⁷, where the exact computation in progress will end, and 10^72,000 (in
+  writing; 10^5,592,406 in Lean), by a smaller bound or by families; Lean at the 10^72,000 threshold; a Lean statement of
+  the deficit;
   and the bases in that range by families. For b − 1 without a large prime factor, what the per-base cover check
   lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
   2026-12-14, issues 1, 3, 10).
-- **(e) Conjecture 5.** Lean for 20 ≤ b < 216 following the contributed marginals (open, unclaimed; Lean has every
-  b ≥ 216, `F5B/conj5b/`; writing has every b ≥ 20: `PUSH24/V2/` from 216 and the contributed `contrib/lumen/c5-interior/`
-  from 20). The bases below 20: claimed; submission under check (pull request 20, `contrib/lumen/c5-small`). An explicit
-  k-nice number in a large base. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open
+- **(e) Conjecture 5.** The bases below 20: done in writing (contributed, C5.7, `contrib/lumen/c5-small/`). Open: Lean for
+  2 ≤ b < 216 (Lean has every b ≥ 216, `F5B/conj5b/`; writing has every b ≥ 2: `PUSH24/V2/` from 216, the contributed
+  `contrib/lumen/c5-interior/` from 20 and `contrib/lumen/c5-small/` from 2); an explicit k-nice number; any bound on K_b. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open
   question in itself.
 - **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
