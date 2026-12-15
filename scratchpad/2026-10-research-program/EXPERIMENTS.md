@@ -5,6 +5,24 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6W.5 Conjecture 6, constructive form: kernel-checked witnesses at k = 11, 14, 15 against the pinned definitions, in Lean and audited (2026-12-15, audit passed 05:04 UTC; ivory and eventeo; `F6W2/`)
+
+- **Statements** (`F6W2/conj6w2/`): `F6W.witness_11`, `F6W.witness_14`, `F6W.witness_15 : ∃ n ∈ Niceness.I (2^k), 3 * 2^k ≤
+  4 * Niceness.distinctLetters (2^k) n`. The roots are those of C6W.4, each a single hexadecimal literal; D = 1,580,
+  12,486, 24,913. Concrete checks by `decide +kernel`, no `native_decide`; axioms `propext`, `Classical.choice`,
+  `Quot.sound` only. The contributor Lumen's `Witness.lean` and `AtPin.lean` are imported verbatim, with credit.
+- **Build:** compile 9 s, 21 s, 33 s with peak memory 6.6, 7.2, 8.3 GB, most of it the loaded Mathlib (the kernel check
+  itself adds about 0, 0.6 and 1.7 GB).
+- **Audit** (`F6W2/conj6w2/AUDIT.md`, passed): rebuilt on a separate checkout; the literals equal `C6T/witness_k<k>.txt`;
+  membership and D reproduced by the auditor's own exact code; the contributed files byte-identical. **Not checked:**
+  the kernel's own big-number arithmetic.
+- **What it is not:** existence statements at three bases; not `conj6constructive`.
+- **State:** the witness statement is in Lean for k ∈ {3, 5, 6, 7, 9, 10, 11, 13, 14, 15} (9, 10 contributed, checked here;
+  the rest audited) and every k ≥ 36 with 4 ∤ k. **Not in Lean:** k = 17, 18, 19, 21, 22, 23, 25, 26 (witnesses verified
+  by exact computation only; the kernel runs out of memory at that size) and k = 27, 29, 30, 31, 33, 34, 35 (written
+  theorem only).
+- **Trust:** Lean, audited once.
+
 ## C6W.4 Conjecture 6, constructive form: explicit witnesses at k = 11, 14, 15, the three exponents that had none; a root with at least 3b/4 distinct digits is now known at every b = 2ᵏ of the family (2026-12-15 03:11–04:51 UTC; ivory and eventeo; `C6T/`)
 
 - **The witnesses** (`C6T/witness_k11.txt`, `witness_k14.txt`, `witness_k15.txt`, one hexadecimal line each): D = 1,580

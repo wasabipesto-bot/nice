@@ -1,0 +1,66 @@
+OK   forcing rho=1e-146: (rho/(40C*))^101 >= (2rho/1e13)^99
+     log10 LHS -157.012  RHS -158.699
+     forcing holds for rho >= 10^-229.49
+OK   forcing long end gamma>=1/20: (1/(400C*))^101 >= (2/1e11)^99
+OK   C*^1.01 <= 1e7: C*^101 <= 10^700
+     (10): 2.3770e-04 + 1.4125e-03 = 1.6502e-03 vs 2.5000e-03
+OK   (10) budget < 1/400
+OK   r <= 1e22906
+OK   |p| <= 1e22906
+     exact r_max = 1.6e22905, p_max = 6.4e22905
+OK   r_h0,|p_h0| <= 1e2126
+OK   (7) t <= 1e28
+OK   (7) |tau| <= 1e38
+OK   gcd(x^3,m)^2 <= 20^3 -> <= 89 <= 400
+OK   (2e145)^3 <= (1e218)^2
+OK   short-end multiplier 128 g (A rho)^2 <= 1e247
+OK   short-end remainder 32 g A (A rho)^2 <= 1e405
+OK   (8) q <= 1e275
+OK   (8) |U|,|V| <= 1e433
+OK   gcd(X1,m) <= 2e145*35e433 <= 1e581
+OK   X1 multiplier 128*1e581*1e26 <= 1e610
+OK   X1 remainder 32*1e581*1e159*1e26 <= 1e768
+OK   |C| <= 1e1044
+OK   |D| <= 1e1929
+OK   entries <= 1e2088
+OK   |E_X| <= 64*1e2088 <= 1e2100
+OK   block count 5+9e1929 <= 1e1931
+OK   ||f^||_alpha <= 1+1e1931*C* <= 1e1938
+OK   short ||f^|| <= 1+5C* <= 1e8
+OK   3e-12000*1e5793 <= 1e-6000
+OK   short: error 12e-145 + 9e-12000 <= eta/10 = 1e-141
+OK   long: 9e-12000 <= 1e-10401
+     short: W 9.480 (decl 10), ||P-f|| -65.260 (-65), ||D|| 19.541 (20), ||P-P^2|| -55.780 (-54), ||P-G(P)|| -45.999 (<= -43)
+OK   table short
+     final: LHS >= 10^-26.00, RHS <= 10^-33.22
+OK   final contradiction short
+     long: W 2061.380 (decl 2062), ||P-f|| -4169.310 (-4169), ||D|| 1995.991 (1997), ||P-P^2|| -2107.930 (-2106), ||P-G(P)|| -46.249 (<= -43)
+OK   table long
+     final: LHS >= 10^-26.00, RHS <= 10^-108.22
+OK   final contradiction long
+     needs log10 m >=    70844.602 : additivity 4*10^(3*22906+2126) < b
+OK   holds at 72000: additivity 4*10^(3*22906+2126) < b
+     needs log10 m >=    70842.021 : additivity with exact heights (6.4e22905,1.6e22905,1.6e2125 / 6.4e2125)
+OK   holds at 72000: additivity with exact heights (6.4e22905,1.6e22905,1.6e2125 / 6.4e2125)
+     needs log10 m >=    70000.000 : g <= m^(3/100), g = 1e2100 (spacing, as written)
+OK   holds at 72000: g <= m^(3/100), g = 1e2100 (spacing, as written)
+     needs log10 m >=    55786.098 : text route: 64 m^(1/1000-3/16) < 1/(2A)
+OK   holds at 72000: text route: 64 m^(1/1000-3/16) < 1/(2A)
+     needs log10 m >=    55515.568 : discards 40L0 m^-3/16 + 24L0 m^-21/100 < 1/(2A) (true L0)
+OK   holds at 72000: discards 40L0 m^-3/16 + 24L0 m^-21/100 < 1/(2A) (true L0)
+     needs log10 m >=    35237.301 : (4) t|E|+2|p tau| < m
+OK   holds at 72000: (4) t|E|+2|p tau| < m
+     needs log10 m >=    25006.301 : 2|p|g < m
+OK   holds at 72000: 2|p|g < m
+     needs log10 m >=    20810.442 : 5L0/m <= 1/(8A^2)
+OK   holds at 72000: 5L0/m <= 1/(8A^2)
+     needs log10 m >=     4138.555 : L0 <= m^(1/1000)
+OK   holds at 72000: L0 <= m^(1/1000)
+     needs log10 m >=     2147.000 : |D| 1e218 < m
+OK   holds at 72000: |D| 1e218 < m
+     needs log10 m >=     2143.000 : r_h0/b < 1e-17
+OK   holds at 72000: r_h0/b < 1e-17
+OK   exact: 4*10^70844 < b
+OK   exact: (10^2100)^100 <= m^3
+OK   exact: (64*L0*2A)^16 < m^3
+ALL OK

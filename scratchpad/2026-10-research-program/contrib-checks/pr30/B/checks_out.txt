@@ -1,0 +1,41 @@
+== constants (40-digit Decimal) ==
+(i) exponent 0.6231435513142097557662950903098345033747 < 0.624: True
+D_ext 0.5573877361149466305584801860035278186232 > 0.5573: True  D 0.6838118478806581662393754319712356451340 > 0.6838: True
+(ii) M,V limit 1.454920167986144127066973636059646385065 <1.455: True  common 1.073011667009256435996719342489401589507 <1.074: True
+1-3/(5e) 0.7792723352971346070426857379031234795324
+  -J(2/5)-.. 1.454920167986144127066973636059646385065
+  delta 0.01 cost 1.418034525476668398784072139799745425052 coverage 0.7765831606301672401699723817472426724423
+  delta 0.001 cost 1.448928706566650090433358878959198795456 coverage 0.7790076335625613223392109716505134478458
+  delta 0.000001 cost 1.454907268766318040072937315814562351578 coverage 0.7792720710555570998594479260822654620375
+== G line transition, exact, a = b-1 mod b^2 ==
+transition mismatches 0 of 6300 ; max multiplicity of I+ 3 (claim <= 72)
+start digits [(1, 3, 4, 2), (1, 5, 6, 2), (1, 8, 9, 2)]
+== (9) line-transform bound, exact over random sets ==
+max (1/b)sum_I|R|^2 / eps^2 = 2.375 (claim <= 5)
+== full leading block [HP,(H+1)P) inside I_b ==
+22 t= 0 full blocks H: (1, 1, 1)
+23 t= 1 full blocks H: (3, 3, 1)
+24 t= 2 full blocks H: (5, 7, 3)
+27 t= 0 full blocks H: (1, 2, 2)
+28 t= 1 full blocks H: (4, 4, 1)
+30 t= 3 full blocks H: (10, 29, 20)
+32 t= 0 full blocks H: (1, 2, 2)
+33 t= 1 full blocks H: (4, 4, 1)
+37 t= 0 full blocks H: (1, 2, 2)
+40 t= 3 full blocks H: (12, 39, 28)
+42 t= 0 full blocks H: (1, 2, 2)
+43 t= 1 full blocks H: (4, 5, 2)
+45 t= 3 full blocks H: (13, 44, 32)
+47 t= 0 full blocks H: (1, 2, 2)
+48 t= 1 full blocks H: (4, 5, 2)
+50 t= 3 full blocks H: (14, 49, 36)
+52 t= 0 full blocks H: (1, 2, 2)
+53 t= 1 full blocks H: (4, 6, 3)
+57 t= 0 full blocks H: (1, 2, 2)
+62 t= 0 full blocks H: (1, 2, 2)
+64 t= 2 full blocks H: (8, 15, 8)
+67 t= 0 full blocks H: (1, 3, 3)
+72 t= 0 full blocks H: (1, 3, 3)
+128 t= 1 full blocks H: (6, 10, 5)
+512 t= 0 full blocks H: (1, 7, 7)
+2048 t= 1 full blocks H: (13, 44, 32)

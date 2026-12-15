@@ -383,13 +383,14 @@ k ≥ 27 with 4 ∤ k (in Lean for k ≥ 36) and for k = 13, 17, 19; witnesses a
 `conj6constructive` asks for one program in the repository's RAM model that, for every 2ᵏ with k ≥ 3 and 4 ∤ k,
 outputs a root with 4·D ≥ 3b within a polynomial cost. It is not provable in Lean at present. When this assessment was made, k = 11, 14, 15 had no known root (so the
 statement could have been false); since 2026-12-15 they have explicit witnesses (C6W.4, next paragraph), so it is no
-longer at risk of being false through them. The Lean obstacles are unchanged: for k = 17–27 the only evidence is exact
+longer at risk of being false through them. The Lean obstacles are unchanged. A kernel-checked witness now exists at k = 3, 5, 6, 7, 9, 10, 11, 13, 14, 15
+(`F6W/`, `F6W2/`, the contributed k = 9, 10) and for k ≥ 36 the explicit root is in Lean; for k = 17–27 the only evidence is exact
 computation on 10⁵–10⁸ digits, beyond the measured kernel limit (k = 15 checks in 16 s; k = 17 runs out of 12 GB),
 with no structural proof. The statement restricted to k ≥ 36 (`F6R.conj6constructive_from36`, verbatim otherwise)
 compiles with `sorry`, and a proved bridge lemma reduces it to one program fact; estimate about 6 legs; a Lean design started 2026-12-15 (`OPEN.md` 1(e)).
 
 **The last three exponents, k = 11, 14, 15 (computed witnesses, each checked twice by separate exact code, 2026-12-15;
-`C6T/`).** D = 1,580, 12,486, 24,913 against 1,536, 12,288, 24,576, each root in I_b by the pinned test. The design: a
+`C6T/`; kernel-checked in Lean and audited since, `F6W2/`).** D = 1,580, 12,486, 24,913 against 1,536, 12,288, 24,576, each root in I_b by the pinned test. The design: a
 rational frame n₀ = (a·bᵐ + r)/d with d² ≈ b, perturbed by d²·H with the digits of H chosen from the bottom so that each
 fixes five digits of n² and n³ exactly; about a third of the positions are made distinct, the frame digits stay, and
 the rest are re-drawn; every completion drawn was a witness. That the greedy step always succeeds is not proved: a
@@ -1743,7 +1744,9 @@ the objects proved about or counted above.
   checked three times; `C6A/`, `C6M/`; in Lean, audited, only its correctness condition for the explicit root and k ≥ 36,
   `F6A.conj6_constructive`, which does not imply `conj6constructive`) with witnesses at k = 3, 5, 6, 7, 9, 10, 18, 21, 22, 23, 25, 26, and at k = 11, 14, 15
   (C6W.4), so a root exists at every k of the family; the program statement is not written. The witness statement `∃ n ∈ I (2^k), 3·2^k ≤ 4·distinctLetters (2^k) n` is in Lean (kernel-checked,
-  audited) for k = 3, 5, 6, 7, 13 (`F6W/`, 2026-12-15) and 9, 10 (contributed), and for every k ≥ 36 with 4 ∤ k (`F6A/`).
+  audited) for k = 3, 5, 6, 7, 13 (`F6W/`) and 11, 14, 15 (`F6W2/`, 2026-12-15), 9, 10 (contributed, checked here), and for
+  every k ≥ 36 with 4 ∤ k (`F6A/`); not in Lean: k = 17–26 of the family (exact computation only; beyond the kernel's
+  memory) and k = 27, 29–35 (the written theorem only).
 - **`conj12`** is not proved. In Lean, audited: `F12.conj12_prime` (b ≥ 2²⁴ with b − 1 prime), `F12B.conj12_above`
   (every b ≥ 10^(10⁹) + 1) and `F12C.conj12_ge` (every b ≥ 10^5,592,406 + 1; 2026-12-15); with the last, `conj12` reduces in
   Lean to the bases 2 ≤ b ≤ 10^5,592,406 (`audit_conj12_reduction`, `F12C/conj12c/audit/Audit.lean`).
@@ -1782,5 +1785,5 @@ fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reductio
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root, without the running
 time), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
 build notes for all seventeen packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

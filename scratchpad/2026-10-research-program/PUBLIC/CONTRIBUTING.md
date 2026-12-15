@@ -53,7 +53,7 @@ progress are being worked on here: ask in an issue before duplicating them. Issu
 
 ## Building the Lean packages
 
-Requirements, the same for all seventeen packages:
+Requirements, the same for all eighteen packages:
 - Toolchain `leanprover/lean4:v4.36.0` (each package's `lean-toolchain`).
 - Mathlib tag `v4.36.0`; the manifests pin commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 - The conjectures repository `danstoyell/nice_numbers_research`, commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`,
@@ -62,6 +62,8 @@ Requirements, the same for all seventeen packages:
 
 Packages whose dependencies resolve as published (no local path, or `../` paths that exist):
 - `LEAN7/pkg` (no local path);
+- `F6W2/conj6w2` (no local path; built like `F6W/conj6w`, file by file with its `build.sh`; the k = 15 file needs
+  about 8.3 GB of memory, most of it the loaded Mathlib);
 - `F6W/conj6w` (no local path: its `lakefile.toml` requires only Mathlib `v4.36.0` and the conjectures repository at
   `7eb2feab…`, as in `contrib-checks/pr11/`; it has no `lean_lib`: compile the files of `src/` one at a time in the
   order of its `NOTES.md` with `lake env lean -o build/<m>.olean`, `build/` on `LEAN_PATH`, as its `build.sh` does);
@@ -124,6 +126,6 @@ What each package needs (package: its `../` paths):
 
 Dependencies reached through a link (for example `F5/conj10` needs `../weyl-top`) resolve through the same links.
 
-**Unfinished (statements with `sorry`; not among the seventeen above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
+**Unfinished (statements with `sorry`; not among the eighteen above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
 None of this has been built in the published layout. Each package's `AUDIT.md`, where present, records the build
 that was audited.

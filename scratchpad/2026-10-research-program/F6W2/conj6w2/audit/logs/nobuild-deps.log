@@ -1,0 +1,7 @@
+Tue Dec 15 05:00:15 AM UTC 2026
+⚠ [18250/18251] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18251] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+All targets up-to-date (18251 jobs).
+exit 0

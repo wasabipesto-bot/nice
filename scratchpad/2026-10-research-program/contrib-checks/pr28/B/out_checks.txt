@@ -1,0 +1,17 @@
+1. transitions: 756 (b,k,a) cases, formula mismatches=0, max multiplicity of I+ = 3 (claim <= 72), nonzero means of next order-2/3 character = 0
+2. block [HP,(H+1)P) in I_b (endpoints, I_b is an interval): failures among b=7..399, b%5!=1: [8, 13]
+3. denominator observation: 13281 random frequency vectors, violations of den(S alpha)*j*R >= b^maxgap: 0
+4. c* = -0.0935046257... sign: int_0^0.4 log(1-x)dx = 0.0935046257;  theta* = 0.6707130183
+   j=2: 1-(3/5)*p_j = 0.65200000
+   j=4: 1-(3/5)*p_j = 0.67036000
+   j=6: 1-(3/5)*p_j = 0.67070992
+   j=8: 1-(3/5)*p_j = 0.67071300
+   j=10: 1-(3/5)*p_j = 0.67071302
+5. ln b = 25: leading-order D/b bound = 0.18126924692201807
+5. ln b = 69.3: leading-order D/b bound = 0.41363090583981776
+5. ln b = 100: leading-order D/b bound = 0.4637439631714886
+5. ln b = 1000: leading-order D/b bound = 0.6122383519754638
+5. ln b = 10000: leading-order D/b bound = 0.6528630127294508
+5. ln b = 100000: leading-order D/b bound = 0.6651308133815224
+5. ln b = 1e+06: leading-order D/b bound = 0.6689539646515958
+   leading-order bound exceeds 0.6405 only for ln b >= 3568 (b >= e^3568)

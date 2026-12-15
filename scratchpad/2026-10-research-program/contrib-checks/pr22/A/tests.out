@@ -1,0 +1,9 @@
+T1 digit model: words 320 nonzero-phase digits matched 104 zero-phase digits in {0,m} 362
+T2 gcd(x^3,m)<=gcd(x^2,m)^2 for m<1500, 0<=x<=m: violations 0
+T3 m/gcd(nu X,m)=q/gcd(nu,q): 3608631 cases, violations 0
+T4 |2pX|_m>=g iff q!|2p: violations 0
+T5 linear-block lift strictly increasing in [0,m]: violations 0
+T6 C(x-2r,2)-C(x,2)=r(2r+1-2x): violations 0
+T7 small-multiple => aligned R nu = P m: 230328 cases, 10116 aligned, violations 0
+T8 Fejer lower bound on ||t||<=1/(2n) and tail<=R0/J0: violations 0
+T9 prefix recurrence: violations 0

@@ -1,0 +1,54 @@
+b=60 b%6=0 restrict=True paths=60 died=47
+   k/b=0.10(k=6): n=60 (mean-model)=+0.09 (min-model)=-0.28 per b: +0.0015
+   k/b=0.20(k=12): n=60 (mean-model)=+0.06 (min-model)=-1.07 per b: +0.0010
+   k/b=0.30(k=18): n=60 (mean-model)=-0.12 (min-model)=-2.19 per b: -0.0020
+   k/b=0.40(k=24): n=51 (mean-model)=-0.09 (min-model)=-3.63 per b: -0.0015
+   k/b=0.45(k=27): n=13 (mean-model)=+1.35 (min-model)=-0.87 per b: +0.0225
+b=64 b%6=4 restrict=True paths=60 died=17
+   k/b=0.09(k=6): n=60 (mean-model)=-0.00 (min-model)=-0.24 per b: -0.0001
+   k/b=0.19(k=12): n=60 (mean-model)=-0.03 (min-model)=-0.76 per b: -0.0004
+   k/b=0.30(k=19): n=60 (mean-model)=-0.14 (min-model)=-2.72 per b: -0.0021
+   k/b=0.39(k=25): n=58 (mean-model)=-0.48 (min-model)=-3.33 per b: -0.0075
+   k/b=0.44(k=28): n=43 (mean-model)=-0.15 (min-model)=-3.03 per b: -0.0023
+b=96 b%6=0 restrict=True paths=60 died=34
+   k/b=0.09(k=9): n=60 (mean-model)=+0.04 (min-model)=-0.41 per b: +0.0004
+   k/b=0.20(k=19): n=60 (mean-model)=+0.04 (min-model)=-1.22 per b: +0.0005
+   k/b=0.29(k=28): n=60 (mean-model)=-0.12 (min-model)=-2.15 per b: -0.0012
+   k/b=0.40(k=38): n=57 (mean-model)=-0.98 (min-model)=-6.37 per b: -0.0102
+   k/b=0.45(k=43): n=26 (mean-model)=-0.69 (min-model)=-5.33 per b: -0.0072
+b=97 b%6=1 restrict=True paths=60 died=19
+   k/b=0.09(k=9): n=60 (mean-model)=-0.01 (min-model)=-0.10 per b: -0.0001
+   k/b=0.20(k=19): n=60 (mean-model)=-0.04 (min-model)=-0.37 per b: -0.0004
+   k/b=0.30(k=29): n=60 (mean-model)=-0.03 (min-model)=-0.91 per b: -0.0003
+   k/b=0.39(k=38): n=60 (mean-model)=-0.21 (min-model)=-2.31 per b: -0.0022
+   k/b=0.44(k=43): n=41 (mean-model)=-0.28 (min-model)=-3.42 per b: -0.0029
+b=120 b%6=0 restrict=True paths=60 died=36
+   k/b=0.10(k=12): n=60 (mean-model)=+0.02 (min-model)=-0.60 per b: +0.0002
+   k/b=0.20(k=24): n=60 (mean-model)=-0.01 (min-model)=-1.34 per b: -0.0001
+   k/b=0.30(k=36): n=60 (mean-model)=-0.40 (min-model)=-2.45 per b: -0.0033
+   k/b=0.40(k=48): n=57 (mean-model)=-1.38 (min-model)=-7.16 per b: -0.0115
+   k/b=0.45(k=54): n=24 (mean-model)=-0.65 (min-model)=-3.38 per b: -0.0055
+b=210 b%6=0 restrict=True paths=60 died=19
+   k/b=0.10(k=21): n=60 (mean-model)=-0.01 (min-model)=-0.67 per b: -0.0000
+   k/b=0.20(k=42): n=60 (mean-model)=-0.08 (min-model)=-2.08 per b: -0.0004
+   k/b=0.30(k=63): n=60 (mean-model)=-0.25 (min-model)=-2.06 per b: -0.0012
+   k/b=0.40(k=84): n=60 (mean-model)=-1.27 (min-model)=-7.53 per b: -0.0060
+   k/b=0.45(k=94): n=41 (mean-model)=-1.76 (min-model)=-6.67 per b: -0.0084
+b=211 b%6=1 restrict=True paths=60 died=4
+   k/b=0.10(k=21): n=60 (mean-model)=+0.00 (min-model)=-0.08 per b: +0.0000
+   k/b=0.20(k=42): n=60 (mean-model)=+0.02 (min-model)=-0.38 per b: +0.0001
+   k/b=0.30(k=63): n=60 (mean-model)=-0.03 (min-model)=-0.87 per b: -0.0001
+   k/b=0.40(k=84): n=60 (mean-model)=-0.39 (min-model)=-2.06 per b: -0.0019
+   k/b=0.45(k=94): n=56 (mean-model)=-1.07 (min-model)=-6.85 per b: -0.0051
+b=256 b%6=4 restrict=True paths=60 died=7
+   k/b=0.10(k=25): n=60 (mean-model)=-0.02 (min-model)=-0.30 per b: -0.0001
+   k/b=0.20(k=51): n=60 (mean-model)=-0.04 (min-model)=-0.93 per b: -0.0002
+   k/b=0.30(k=76): n=60 (mean-model)=-0.16 (min-model)=-2.11 per b: -0.0006
+   k/b=0.40(k=102): n=60 (mean-model)=-0.74 (min-model)=-7.90 per b: -0.0029
+   k/b=0.45(k=115): n=53 (mean-model)=-1.83 (min-model)=-7.34 per b: -0.0071
+b=300 b%6=0 restrict=True paths=60 died=13
+   k/b=0.10(k=30): n=60 (mean-model)=-0.00 (min-model)=-0.78 per b: -0.0000
+   k/b=0.20(k=60): n=60 (mean-model)=-0.06 (min-model)=-1.81 per b: -0.0002
+   k/b=0.30(k=90): n=60 (mean-model)=-0.34 (min-model)=-3.07 per b: -0.0011
+   k/b=0.40(k=120): n=60 (mean-model)=-1.38 (min-model)=-7.00 per b: -0.0046
+   k/b=0.45(k=135): n=47 (mean-model)=-2.24 (min-model)=-11.01 per b: -0.0075

@@ -1,0 +1,53 @@
+== 1. exponent ledger (log10 H >= 20)
+  V^12 <= m (G,A<=m^1/12), H^{142*12}<H^10000: 34080.000 < 200000.000 ok
+  300 H^23 V^3 < m: 8982.477 < 200000.000 ok
+  lift uniqueness 4H^{4*569+143} < b: 48380.602 < 200000.000 ok
+  3S lifts 3H^{3*569+143} <= H^2000: 37000.477 < 40000.000 ok
+  a=142: r<=16H V^2 <= H^569: 5701.204 < 11380.000 ok
+  a=5:  r<=16H^11 <= H^21: 221.204 < 420.000 ok
+  a=4: t=2|p|<=256 H^13 <= H^22: 262.408 < 440.000 ok
+  a=4: |tau|<=32 H^13 <= H^22: 261.505 < 440.000 ok
+  Hoelder: 2H^-4 <= (6H^3)^(-101/99): -79.699 < -62.006 ok
+  (8): 2D/m <= V^-8 i.e. 2V^24 <= m: 68160.301 < 200000.000 ok
+  R0*D <= q (exceptional count): V^18 < H^10000: 51120.000 < 200000.000 ok
+  short lift: 4H^2000 V^22 < H^10000: 102480.602 < 200000.000 ok
+  H^2000/g <= 2V^-8: H^2000 H^-10000 <= V^-8: -160000.000 < -22719.699 ok
+  rounding const 8+pi/2+2/V^2 = 9.570796326794897 <= 12 ok
+  16/V^2 <= 1/(2V): 32 <= V: 1.505 < 2840.000 ok
+  W(P) <= eta^(1-a)(2H^4)^a <= H^6: 109.104 < 120.000 ok
+  ||Q^||_inf <= 3*max(...) <= H^-132: -2664.077 < -2640.000 ok
+  W(Q) <= H^12+H^6 <= H^13: 240.301 < 260.000 ok
+  ||Q||_2^2 <= H^-132 * H^13 = H^-119: -2380.000 < -2380.000 ok
+  ||U||_inf <= H^6/c, c>=H^-2 -> H^8: 160.000 < 160.000 ok
+  ||U-U^2||_2 <= H^-59.5 H^4 <= H^-55: -1110.000 < -1100.000 ok
+  ||D||_2^2 <= 8H^23 H^6 H^4 <= H^34: 660.903 < 680.000 ok
+  RHS 6||D||_2||U-U^2||_2 <= 6H^-38: -760.000 < -760.000 ok
+  |L(U-G(U))| <= (1+2H^8)H^-55 <= H^-46: -939.523 < -920.000 ok
+  LHS >= H^-21 (2H^-4 - H^-46) > 6H^-38: -759.222 < -500.000 ok
+  A-block count: |A^|/R - H^-9990 >= |A^|/(2H) at |A^|>=H^-140: -199800.000 < -2820.000 ok
+  ledger fails: 0
+== 2. statement constants
+  k=1 K=2 R=4 loglogZ=17.3010 (9/4)K^3=18.0 ok94=True 30K^3=240 (2/3)K^3=5.33
+  k=2 K=3 R=10 loglogZ=41.4771 (9/4)K^3=60.75 ok94=True 30K^3=810 (2/3)K^3=18.00
+  k=3 K=4 R=20 loglogZ=81.6021 (9/4)K^3=144.0 ok94=True 30K^3=1920 (2/3)K^3=42.67
+  k=4 K=5 R=35 loglogZ=141.6990 (9/4)K^3=281.25 ok94=True 30K^3=3750 (2/3)K^3=83.33
+  k=5 K=6 R=56 loglogZ=225.7782 (9/4)K^3=486.0 ok94=True 30K^3=6480 (2/3)K^3=144.00
+  k=6 K=7 R=84 loglogZ=337.8451 (9/4)K^3=771.75 ok94=True 30K^3=10290 (2/3)K^3=228.67
+  k=7 K=8 R=120 loglogZ=481.9031 (9/4)K^3=1152.0 ok94=True 30K^3=15360 (2/3)K^3=341.33
+  k=8 K=9 R=165 loglogZ=661.9542 (9/4)K^3=1640.25 ok94=True 30K^3=21870 (2/3)K^3=486.00
+  19K^2-24K-28>=0 <=> 4R+K<=9K^3/4 for K=2..199; value at K=2: 0
+  k=2 vs Lean 10^5592406+1: loglog(Lean)= 6.74759869298782 < 41.47712125471966
+  pigeonhole: entries <= R-1 (cube gaps), intervals R (j=0..R-1), top H^10000 = T^(10000^R) = Z
+== 3. anchor: if every l_i <= 4 t_i + a then total <= 5^k (u + a/4) - a/4
+  violations: 0
+== 4. cluster model, merged cluster counts, anchor X = x^p, zero phase
+  words 120 gap positions 2326 zero-phase 851 mismatches 0 cluster-count violations 0 anchor positions 1714 anchor failures 0
+== 5. section 4: rounding identity, Fejer bounds, d_nu, short-lift forcing
+  e(hd/b)=e(h phi) f(b phi) exact mismatches: 0
+  tail K_64 beyond 1/(2*4) = 1.200e-02 <= R0/J0 = 6.250e-02
+  tail K_512 beyond 1/(2*8) = 3.125e-03 <= R0/J0 = 1.562e-02
+  tail K_4096 beyond 1/(2*16) = 7.890e-04 <= R0/J0 = 3.906e-03
+  Fejer bound failures: 0
+  d_nu identity / divisibility / forcing failures: 0 forced cases: 2
+== 6. cleaning: AC=A, AB=0, |E|_1 <= missing+deleted-only + excess
+  cleaning failures: 0

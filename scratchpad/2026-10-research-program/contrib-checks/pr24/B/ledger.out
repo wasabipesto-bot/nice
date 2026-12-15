@@ -1,0 +1,40 @@
+OK   C*^alpha<=1e7 
+OK   forcing rho=10^-146.0 
+OK   forcing rho=10^-0.7 
+OK   forcing rho=10^0.0 
+OK   forcing long end A=1e11 
+OK   (7) t=2|p|<=1e28 2|p|=10^26.71
+OK   (7) |tau|<=1e38 |E|=10^37.11
+OK   (2e145)^3 <= (1e218)^2 
+OK   short end mult 2|p|<=1e247 10^246.11
+OK   short end rem <=1e405 10^404.51
+OK   (8) q<=1e275, U,V<=1e433 
+OK   gcd(X1,m)<=1e581 
+OK   X1 mult<=1e610 10^609.11
+OK   X1 rem<=1e768 10^767.51
+OK   |C|<=1e1044 10^1043.48
+OK   |D|<=1e1929 10^1928.95
+OK   entries<=1e2088 10^2086.95
+OK   |E_X|<=1e2100 10^2088.76
+OK   #blocks<=1e1931 
+OK   norm<=1e1938 
+OK   S heights r,|p|<=1e22906 r=10^22905.20 |p|=10^22905.81
+OK   h0 heights<=1e2126 10^2125.81
+OK   10^-3.925<=1.19e-4 
+OK   10^-2.85<=1.42e-3 
+OK   (10) budget 1.658e-03 < 2.5e-3
+short: W<=10^9.48 |P-f|<=10^-65.26 |D|<=10^19.54 |f-f^2|<=10^-5998.3 |P-P^2|<=10^-55.00 |P-G(P)|<=10^-45.04 RHS<=10^-34.68 LHS>=10^-26.00 slack 8.7 decades
+long: W<=10^2061.38 |P-f|<=10^-4169.31 |D|<=10^1995.99 |f-f^2|<=10^-3103.3 |P-P^2|<=10^-2107.15 |P-G(P)|<=10^-45.29 RHS<=10^-110.38 LHS>=10^-26.00 slack 84.4 decades
+
+m-conditions (minimal log10 m):
+     70844.602  additivity 4*10^(3*22906+2126) < b
+     70000.000  g<=m^(3/100), g=1e2100
+     55517.175  isolation discards < 1/(2A), A=1e10402
+     35236.515  t|E|+2|p tau| < m
+     25006.107  2|p|g < m
+     20810.981  5L0/m <= 1/(8A^2)
+      2147.000  |D|*1e218 < m
+OK   additivity at m=1e72000 
+OK   g<=m^(3/100) at m=1e72000 (1e2100^100 <= m^3) 
+margin at threshold: 1155.3979400086682 decades
+ALL OK

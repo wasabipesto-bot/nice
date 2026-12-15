@@ -1,0 +1,13 @@
+(1) square words: tested 756 failures 0
+skip large P 2 13 872202253
+skip large P 3 13 8261053578973
+skip large P 5 5 3049805
+skip large P 6 6 522405366
+skip large P 7 7 131876388343
+(2) cube grid: tested 18 failures 0 worst l1/(2b/d): {(2, 7): 0.1786, (3, 5): 0.1556, (4, 4): 0.125}
+(2') orbit grid identity failures: 0
+(§2) offsets/laws/derivative b=2..40 failures: 0
+(9) collision tested 513 failures 0
+lattice tested 5400 failures 0
+§6 table and residue failures: 0
+(11/10)^6 = 1.771561 < 2: True

@@ -1,0 +1,4 @@
+k=11 b=2048 hexdigits=1126 hexliterals_in_file=1 equals_C6T=True digits(n)=410 rootBound=410 n<b^rb=True len2=819 len3=1229 sum=2048 inI=True D=1580 expected=1580 4D=6320 3b=6144 ok=True j=819:True k=1229:True
+k=14 b=16384 hexdigits=11469 hexliterals_in_file=1 equals_C6T=True digits(n)=3277 rootBound=3277 n<b^rb=True len2=6554 len3=9830 sum=16384 inI=True D=12486 expected=12486 4D=49944 3b=49152 ok=True j=6554:True k=9830:True
+k=15 b=32768 hexdigits=24576 hexliterals_in_file=1 equals_C6T=True digits(n)=6554 rootBound=6554 n<b^rb=True len2=13107 len3=19661 sum=32768 inI=True D=24913 expected=24913 4D=99652 3b=98304 ok=True j=13107:True k=19661:True
+exit 0 wall 945 ms (second, timed run; output identical)
