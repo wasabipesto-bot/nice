@@ -1,0 +1,77 @@
+F12B/Linear.lean:329:set_option maxHeartbeats 1000000 in
+F12B/Defs.lean:37:noncomputable def esum (b N : ℕ) (lab : ℕ → ℕ) (h : ℤ) : ℂ :=
+F12B/Defs.lean:41:noncomputable def fsum (b : ℕ) (S : Finset ℕ) (h : ℤ) : ℂ :=
+F12B/Defs.lean:44:/-- partial bin coefficient: the mean over `y < M` of `e(-θ y / M)` restricted to `y₀ ≤ y` -/
+F12B/Defs.lean:45:noncomputable def binc (M y₀ : ℕ) (θ : ℝ) : ℂ :=
+F12B/Defs.lean:49:noncomputable def chi (b : ℕ) (h : ℤ) : Fin b → ℂ := fun d => ee ((h : ℝ) * ((d : ℕ) : ℝ) / b)
+F12B/Defs.lean:52:noncomputable def coef (b : ℕ) (h : ℤ) : (Fin b → ℂ) →ₗ[ℂ] ℂ :=
+F12B/Defs.lean:77:noncomputable def qsum (b : ℕ) (X U α β : ℤ) (k₁ N : ℕ) (h : ℤ) : ℂ :=
+F12B/LumenChain.lean:20:noncomputable def value (S : Finset I) (u : I → Ω → ℂ) : Ω → ℂ :=
+F12B/LumenChain.lean:23:noncomputable def deriv (S : Finset I) (u : I → Ω → ℂ) (z : I → ℂ) : Ω → ℂ :=
+F12B/Scale.lean:117:`10 ^ (10 ^ 9)`, so no tactic may rewrite, simplify or decide a goal that contains it -/
+F12B/Freq.lean:404:set_option maxHeartbeats 1600000 in
+
+F12B/LumenLift.lean:80:#print axioms binFrequency
+F12B/LumenLift.lean:81:#print axioms Rep.triple
+F12B/LumenLift.lean:82:#print axioms align
+F12B/LumenLift.lean:83:#print axioms allFour
+Check.lean:9:#print axioms F12B.conj12_large
+Check.lean:10:#print axioms F12B.conj12_above
+Check.lean:11:#print axioms F12B.twoRun_of_digits
+Check.lean:12:#print axioms F12B.niceDig_of_nice
+F12B/LumenChain.lean:101:#print axioms chain
+F12B/LumenChain.lean:102:#print axioms obstruction
+F12B/Scale.lean:117:`10 ^ (10 ^ 9)`, so no tactic may rewrite, simplify or decide a goal that contains it -/
+--- 10^(10^9) occurrences:
+F12B/Defs.lean:7:# F12B: conjecture 12 for every base `b ≥ 10^(10^9) + 1`.  Definitions (BLUEPRINT-F12B §2)
+F12B/Defs.lean:27:least `3·10^9` and `T^(2·10^6) ≤ m`.  The numeral `10^(10^9)` occurs in `F12B.Scale`
+F12B/Scale.lean:4:# F12B.Scale: the numeral `10^(10^9)` and the logarithmic scale (BLUEPRINT-F12B §3)
+F12B/Main.lean:5:# F12B.Main: conjecture 12 for `b ≥ 10^(10^9) + 1` (BLUEPRINT-F12B §1, §4)
+F12B/Main.lean:26:`b ≥ 10^(10^9) + 1`). -/
+F12B/Main.lean:38:/-- **Conjecture 12 for every base `b ≥ 10^(10^9) + 1`.** -/
+--- 10 ^ 9 occurrences (code lines):
+--- big numerals (>=7 digits)
+      2 F12B/Scale.lean:98:8000000
+      1 F12B/Scale.lean:99:8000000
+      1 F12B/Scale.lean:96:8000000
+      1 F12B/Scale.lean:90:8000000
+      1 F12B/Scale.lean:81:8000000
+      1 F12B/Scale.lean:142:2000000
+      1 F12B/Scale.lean:137:2000000
+      1 F12B/Scale.lean:136:2000000
+      1 F12B/Scale.lean:112:8000000
+      1 F12B/Scale.lean:112:2000000
+      1 F12B/Long.lean:537:2000000
+      1 F12B/Linear.lean:329:1000000
+      1 F12B/Freq.lean:404:1600000
+      1 F12B/Defs.lean:29:2000000
+--- grep -F '10 ^ (10 ^ 9)':
+F12B/Main.lean:39:theorem conj12_large : ∀ b n u v a c : ℕ, 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+F12B/Main.lean:47:theorem conj12_above : ∀ b n u v a c : ℕ, 2 ≤ b → 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+Check.lean:4:example : ∀ b n u v a c : ℕ, 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+F12B/Scale.lean:117:`10 ^ (10 ^ 9)`, so no tactic may rewrite, simplify or decide a goal that contains it -/
+F12B/Scale.lean:118:theorem big_of_numeral {b : ℕ} (hb : 10 ^ (10 ^ 9) + 1 ≤ b) : Big b :=
+--- grep -F '10 ^ 9' (all):
+F12B/Defs.lean:29:def Big (b : ℕ) : Prop := 3 * 10 ^ 9 ≤ LL (b - 1) ∧ Tsc (b - 1) ^ 2000000 ≤ b - 1
+F12B/Main.lean:39:theorem conj12_large : ∀ b n u v a c : ℕ, 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+F12B/Main.lean:43:  have h2 : 2 ≤ b := two_le_of_pow (10 ^ 9) hb
+F12B/Main.lean:47:theorem conj12_above : ∀ b n u v a c : ℕ, 2 ≤ b → 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+F12B/Scale.lean:90:theorem dyadic_pow {x : ℕ} (hx : 3 * 10 ^ 9 ≤ x) : x ^ 8000000 ≤ 2 ^ (x - 1) := by
+F12B/Scale.lean:103:theorem big_of_pow (e : ℕ) (he : 10 ^ 9 ≤ e) {b : ℕ} (hb : 10 ^ e + 1 ≤ b) : Big b := by
+F12B/Scale.lean:108:  have hL : 3 * 10 ^ 9 ≤ LL (b - 1) := le_trans (by omega) (LL_large_gen e hm)
+F12B/Scale.lean:117:`10 ^ (10 ^ 9)`, so no tactic may rewrite, simplify or decide a goal that contains it -/
+F12B/Scale.lean:118:theorem big_of_numeral {b : ℕ} (hb : 10 ^ (10 ^ 9) + 1 ≤ b) : Big b :=
+F12B/Scale.lean:119:  big_of_pow (10 ^ 9) le_rfl hb
+F12B/Scale.lean:127:  · calc 10 ^ 36 ≤ (3 * 10 ^ 9) ^ 4 := by norm_num
+Check.lean:4:example : ∀ b n u v a c : ℕ, 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+--- grep -F 'ofNat' / 'Nat.pow' / 'reduce':
+F12B/Binary.lean:129:    _ ≤ H ^ n := Nat.pow_le_pow_right hH hk
+F12B/Binary.lean:386:          have : H ^ 89 ≤ H ^ 188 := Nat.pow_le_pow_right (by omega) (by norm_num)
+F12B/Binary.lean:433:      beta_reduce
+F12B/Binary.lean:443:      beta_reduce
+F12B/Binary.lean:507:    rw [ha]; beta_reduce
+F12B/Binary.lean:611:      beta_reduce
+F12B/Binary.lean:615:      beta_reduce
+F12B/Binary.lean:617:  beta_reduce at hid
+F12B/Binary.lean:621:    intro h; rw [ha]; beta_reduce; rw [bb_norm_acoef, Nat.cast_add, Nat.cast_one]
+F12B/Junctions.lean:21:    simp only [h, h', ↓reduceIte, add_zero]

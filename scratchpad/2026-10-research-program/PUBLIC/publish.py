@@ -86,7 +86,7 @@ COPY = [
     ("C6A", "C6A"),   # __pycache__ and binaries skipped
     ("F6A", "F6A"),   # without scratch-6a-snapshot, BRIEF-LEG.md, ar-work, ct-work: EXCLUDE_PREFIXES
     ("F6R", "F6R"),   # the assessment and its scratch Lean package (Restricted.lean with sorry, probes)
-    ("F12B", "F12B"),   # IN PROGRESS (statements with sorry); without scratch-12b-snapshot, BRIEF-LEG.md, referee: EXCLUDE_PREFIXES
+    ("F12B", "F12B"),   # finished and audited (C12.22); incl. REFEREE.md, referee/, conj12b/AUDIT.md and audit/; without scratch-12b-snapshot, BRIEF-LEG.md: EXCLUDE_PREFIXES
     ("ADVISOR/2026-12-14-c6c2-tests", "ADVISOR/2026-12-14-c6c2-tests"),
     ("C6M", "C6M"),   # __pycache__ and binaries skipped; every file under 0.1 MB
     ("ADVISOR/2026-12-14-conj2alias-tests", "ADVISOR/2026-12-14-conj2alias-tests"),
@@ -147,7 +147,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "F12B.0", "C12.19", "C12.20", "C12.21",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -176,7 +176,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "ADVISOR/2026-12-14-c12smooth-tests/ev/", "ADVISOR/2026-12-14-c12smooth2-tests/ev/",
                     "PUSH24/XII13/rangeA/merged.t",
                     "F6A/scratch-6a-snapshot/", "F6A/BRIEF-LEG.md", "F6A/ar-work/", "F6A/ct-work/",
-                    "F12B/scratch-12b-snapshot/", "F12B/BRIEF-LEG.md", "F12B/referee/",
+                    "F12B/scratch-12b-snapshot/", "F12B/BRIEF-LEG.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
                                         "contrib-checks/BRIEF-CHECK.md")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
@@ -193,7 +193,8 @@ NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum"
                          "F6A/conj6a/audit/Audit2.lean",
                          "F6R/lean/",
                          "F12B/conj12b/F12B/", "F12B/conj12b/F12B.lean", "F12B/conj12b/Check.lean", "F12B/conj12b/lakefile.toml",
-                         "F12B/conj12b/lake-manifest.json", "F12B/conj12b/lean-toolchain")   # Lean sources stay byte-identical
+                         "F12B/conj12b/lake-manifest.json", "F12B/conj12b/lean-toolchain",
+                         "F12B/conj12b/audit/Audit.lean")   # Lean sources stay byte-identical
 
 
 def is_binary(path: Path) -> bool:

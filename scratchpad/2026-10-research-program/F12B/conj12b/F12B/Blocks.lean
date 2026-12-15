@@ -181,27 +181,92 @@ variable {n : ℕ}
 /-- on the block of `ε` the sums over the junctions are those at `ε` -/
 theorem blk_const (e : Fin n → ℕ) (z : Fin n → ℤ) (q len ε : ℕ) {k : ℕ} (hk : k ∈ blk e q len ε) :
     JX e z k = JX e z ε ∧ JU e z k = JU e z ε ∧ JA e z k = JA e z ε := by
-  sorry
+  simp only [blk, mem_filter, mem_range] at hk
+  obtain ⟨_, hq, hf⟩ := hk
+  have key : ∀ t, (k < e t ↔ ε < e t) := by
+    intro t
+    constructor
+    · intro h
+      omega
+    · intro h
+      by_contra h'
+      have := hf t (by omega)
+      omega
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [JX, JU, JA, key]
 
 /-- every position of a block is `q` above the last junction -/
 theorem blk_free (e : Fin n → ℕ) (q len ε : ℕ) {k : ℕ} (hk : k ∈ blk e q len ε) :
     ∀ t, e t ≤ k → e t + q ≤ k := by
-  sorry
+  intro t ht
+  simp only [blk, mem_filter, mem_range] at hk
+  have := hk.2.2 t ht
+  omega
+
+/-- a block is convex -/
+theorem xv_blk_convex (e : Fin n → ℕ) (q len ε : ℕ) {k₁ k k₃ : ℕ} (h₁ : k₁ ∈ blk e q len ε)
+    (h₃ : k₃ ∈ blk e q len ε) (hk₁ : k₁ ≤ k) (hk₃ : k ≤ k₃) : k ∈ blk e q len ε := by
+  simp only [blk, mem_filter, mem_range] at h₁ h₃ ⊢
+  exact ⟨by omega, by omega, fun t ht => h₃.2.2 t (by omega)⟩
 
 /-- a block is an interval of positions -/
 theorem blk_interval (e : Fin n → ℕ) (q len ε : ℕ) :
     ∃ k₁ N : ℕ, blk e q len ε = Finset.Ico k₁ (k₁ + N) := by
-  sorry
+  by_cases hne : (blk e q len ε).Nonempty
+  · refine ⟨(blk e q len ε).min' hne,
+      (blk e q len ε).max' hne + 1 - (blk e q len ε).min' hne, ?_⟩
+    have hmin := Finset.min'_mem _ hne
+    have hmax := Finset.max'_mem _ hne
+    have hle := Finset.min'_le _ _ hmax
+    ext k
+    rw [mem_Ico]
+    constructor
+    · intro hk
+      have h1 := Finset.min'_le _ _ hk
+      have h2 := Finset.le_max' _ _ hk
+      omega
+    · intro hk
+      exact xv_blk_convex e q len ε hmin hmax hk.1 (by omega)
+  · rw [Finset.not_nonempty_iff_eq_empty] at hne
+    exact ⟨0, 0, by simp [hne]⟩
 
 /-- blocks of different junction values are disjoint -/
 theorem blk_disjoint (e : Fin n → ℕ) (q len : ℕ) {ε ε' : ℕ} (hε : ε ∈ jvals e)
     (hε' : ε' ∈ jvals e) (hne : ε ≠ ε') : Disjoint (blk e q len ε) (blk e q len ε') := by
-  sorry
+  rw [Finset.disjoint_left]
+  intro k hk hk'
+  simp only [jvals, mem_image, mem_univ, true_and] at hε hε'
+  obtain ⟨t, rfl⟩ := hε
+  obtain ⟨t', rfl⟩ := hε'
+  simp only [blk, mem_filter, mem_range] at hk hk'
+  have h1 := hk'.2.2 t (by omega)
+  have h2 := hk.2.2 t' (by omega)
+  exact hne (le_antisymm h1 h2)
 
 /-- at most `q` positions per junction are in no block -/
 theorem blk_cover (e : Fin n → ℕ) (q len : ℕ) (h0 : ∃ t, e t = 0) :
     ((range len).filter (fun k => ∀ ε ∈ jvals e, k ∉ blk e q len ε)).card ≤ q * n := by
-  sorry
+  classical
+  calc _ ≤ (univ.biUnion (fun t : Fin n => Ico (e t) (e t + q))).card := by
+        apply card_le_card
+        intro k hk
+        simp only [mem_filter, mem_range] at hk
+        obtain ⟨hk1, hk2⟩ := hk
+        obtain ⟨t0, ht0⟩ := h0
+        have hne : (univ.filter (fun t => e t ≤ k)).Nonempty :=
+          ⟨t0, by simp [ht0]⟩
+        obtain ⟨t1, ht1, hmax⟩ := Finset.exists_max_image _ e hne
+        simp only [mem_filter, mem_univ, true_and] at ht1 hmax
+        simp only [mem_biUnion, mem_univ, true_and, mem_Ico]
+        refine ⟨t1, ht1, ?_⟩
+        by_contra hlt
+        apply hk2 (e t1) (by simp [jvals])
+        simp only [blk, mem_filter, mem_range]
+        exact ⟨hk1, by omega, fun t ht => hmax t ht⟩
+    _ ≤ ∑ t : Fin n, (Ico (e t) (e t + q)).card := card_biUnion_le
+    _ = q * n := by
+        simp only [Nat.card_Ico, Nat.add_sub_cancel_left, sum_const, card_univ, Fintype.card_fin,
+          smul_eq_mul]
+        ring
 
 end
 
@@ -272,24 +337,62 @@ theorem nice_extreme {b n : ℕ} (hb : 2 ≤ b) (h : NiceDig b n) :
     _ ≤ ({0, b - 1} : Finset ℕ).card := Finset.card_le_card hsub
     _ ≤ 2 := (Finset.card_insert_le _ _).trans (by simp)
 
+/-- an interval of positions inside a block: no junction strictly between `ε` and the interval's
+end, and the interval inside `[ε + q, len)` -/
+theorem xv_Ico_le_card {n : ℕ} (e : Fin n → ℕ) (q len ε s t : ℕ) (hs : ε + q ≤ s) (ht : t ≤ len)
+    (he : ∀ j, e j ≤ ε ∨ t ≤ e j) : t - s ≤ (blk e q len ε).card := by
+  rw [← Nat.card_Ico s t]
+  apply card_le_card
+  intro k hk
+  rw [mem_Ico] at hk
+  simp only [blk, mem_filter, mem_range]
+  refine ⟨by omega, by omega, fun j hj => ?_⟩
+  rcases he j with h | h
+  · exact h
+  · omega
+
 /-- the end blocks of the high run -/
 theorem end_hi {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hT : TwoRun b n u v a c) :
     u ≤ (blk (je2 u v) 3 (Niceness.len b (n ^ 2)) ((u + v) + v)).card + 4 ∧
     u ≤ (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) (2 * (u + v) + v)).card + 6 := by
-  sorry
+  obtain ⟨h2l, h2u, h3l, h3u⟩ := tworun_len hb hu hT
+  constructor
+  · have := xv_Ico_le_card (je2 u v) 3 (Niceness.len b (n ^ 2)) ((u + v) + v)
+      ((u + v) + v + 3) (2 * (u + v) - 1) le_rfl (by omega)
+      (by intro j; fin_cases j <;> simp [je2] <;> omega)
+    omega
+  · have := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) (2 * (u + v) + v)
+      (2 * (u + v) + v + 4) (3 * (u + v) - 2) le_rfl (by omega)
+      (by intro j; fin_cases j <;> simp [je3] <;> omega)
+    omega
 
 /-- the end blocks of the low run -/
 theorem end_lo {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hT : TwoRun b n u v a c) :
     v ≤ (blk (je2 u v) 3 (Niceness.len b (n ^ 2)) 0).card + 3 ∧
     v ≤ (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) 0).card + 4 := by
-  sorry
+  obtain ⟨h2l, h2u, h3l, h3u⟩ := tworun_len hb hu hT
+  constructor
+  · have := xv_Ico_le_card (je2 u v) 3 (Niceness.len b (n ^ 2)) 0 3 v le_rfl (by omega)
+      (by intro j; fin_cases j <;> simp [je2] <;> omega)
+    omega
+  · have := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) 0 4 v le_rfl (by omega)
+      (by intro j; fin_cases j <;> simp [je3] <;> omega)
+    omega
 
 /-- the middle blocks `[v, v + w)` and `[2L + v - w, 2L + v)`, `w = min u v` -/
 theorem mid_blocks {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hv : 1 ≤ v)
     (hT : TwoRun b n u v a c) :
     min u v ≤ (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) v).card + 4 ∧
     min u v ≤ (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) (2 * (u + v) + v - min u v)).card + 4 := by
-  sorry
+  obtain ⟨h2l, h2u, h3l, h3u⟩ := tworun_len hb hu hT
+  constructor
+  · have := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) v (v + 4) (v + min u v) le_rfl
+      (by omega) (by intro j; fin_cases j <;> simp [je3] <;> omega)
+    omega
+  · have := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) (2 * (u + v) + v - min u v)
+      (2 * (u + v) + v - min u v + 4) (min (2 * (u + v) + v) (3 * (u + v) - 2)) le_rfl
+      (by omega) (by intro j; fin_cases j <;> simp [je3] <;> omega)
+    omega
 
 /-- short low run: the three gaps cover all but `6v + 14` positions of the cube -/
 theorem short_blocks_hi {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hT : TwoRun b n u v a c)
@@ -297,7 +400,16 @@ theorem short_blocks_hi {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hT : 
     3 * (u + v) ≤ (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) (3 * v)).card
       + (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) ((u + v) + 2 * v)).card
       + (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) (2 * (u + v) + v)).card + 6 * v + 14 := by
-  sorry
+  obtain ⟨h2l, h2u, h3l, h3u⟩ := tworun_len hb hu hT
+  have hA := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) (3 * v) (3 * v + 4) (u + v)
+    le_rfl (by omega) (by intro j; fin_cases j <;> simp [je3] <;> omega)
+  have hB := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) ((u + v) + 2 * v)
+    ((u + v) + 2 * v + 4) (min (2 * (u + v)) (3 * (u + v) - 2)) le_rfl (by omega)
+    (by intro j; fin_cases j <;> simp [je3] <;> omega)
+  have hC := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) (2 * (u + v) + v)
+    (2 * (u + v) + v + 4) (3 * (u + v) - 2) le_rfl (by omega)
+    (by intro j; fin_cases j <;> simp [je3] <;> omega)
+  omega
 
 /-- short high run: the three gaps cover all but `6u + 14` positions of the cube -/
 theorem short_blocks_lo {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hT : TwoRun b n u v a c)
@@ -305,6 +417,13 @@ theorem short_blocks_lo {b n u v a c : ℕ} (hb : 2 ≤ b) (hu : 1 ≤ u) (hT : 
     3 * (u + v) ≤ (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) 0).card
       + (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) (v + u)).card
       + (blk (je3 u v) 4 (Niceness.len b (n ^ 3)) (2 * (u + v))).card + 6 * u + 14 := by
-  sorry
+  obtain ⟨h2l, h2u, h3l, h3u⟩ := tworun_len hb hu hT
+  have hA := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) 0 4 v le_rfl (by omega)
+    (by intro j; fin_cases j <;> simp [je3] <;> omega)
+  have hB := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) (v + u) (v + u + 4) (2 * v)
+    le_rfl (by omega) (by intro j; fin_cases j <;> simp [je3] <;> omega)
+  have hC := xv_Ico_le_card (je3 u v) 4 (Niceness.len b (n ^ 3)) (2 * (u + v)) (2 * (u + v) + 4)
+    (3 * v) le_rfl (by omega) (by intro j; fin_cases j <;> simp [je3] <;> omega)
+  omega
 
 end F12B

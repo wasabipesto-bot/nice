@@ -168,53 +168,169 @@ theorem qLab_zero_phase {b : ℕ} (X U α β : ℤ) (k : ℕ)
 
 theorem X2_top {u v a c k : ℕ} (h1 : (u + v) + v ≤ k) (h2 : k < 2 * (u + v)) :
     X2 u v a c k = (a : ℤ) ^ 2 := by
-  sorry
+  have e0 : k < 2 * (u + v) := by omega
+  have e1 : ¬ k < (u + v) + v := by omega
+  have e2 : ¬ k < 2 * v := by omega
+  have e3 : ¬ k < u + v := by omega
+  have e4 : ¬ k < v := by omega
+  simp [X2, JX, Fin.sum_univ_succ, je2, jz2, e0, e1, e2, e3, e4]
 
 theorem X2_bot {u v a c k : ℕ} (h : k < v) : X2 u v a c k = -(c : ℤ) ^ 2 := by
-  sorry
+  have e0 : k < 2 * (u + v) := by omega
+  have e1 : k < (u + v) + v := by omega
+  have e2 : k < 2 * v := by omega
+  have e3 : k < u + v := by omega
+  have e4 : k < v := by omega
+  simp [X2, JX, Fin.sum_univ_succ, je2, jz2, e0, e1, e2, e3, e4]
+  ring
 
 theorem X3_top {u v a c k : ℕ} (h1 : 2 * (u + v) + v ≤ k) (h2 : k < 3 * (u + v)) :
     X3 u v a c k = (a : ℤ) ^ 3 := by
-  sorry
+  have e0 : k < 3 * (u + v) := by omega
+  have e1 : ¬ k < 2 * (u + v) + v := by omega
+  have e2 : ¬ k < (u + v) + 2 * v := by omega
+  have e3 : ¬ k < 3 * v := by omega
+  have e4 : ¬ k < 2 * (u + v) := by omega
+  have e5 : ¬ k < (u + v) + v := by omega
+  have e6 : ¬ k < 2 * v := by omega
+  have e7 : ¬ k < u + v := by omega
+  have e8 : ¬ k < v := by omega
+  simp [X3, JX, Fin.sum_univ_succ, je3, jz3, e0, e1, e2, e3, e4, e5, e6, e7, e8]
 
 theorem X3_bot {u v a c k : ℕ} (h : k < v) : X3 u v a c k = (c : ℤ) ^ 3 := by
-  sorry
+  have e0 : k < 3 * (u + v) := by omega
+  have e1 : k < 2 * (u + v) + v := by omega
+  have e2 : k < (u + v) + 2 * v := by omega
+  have e3 : k < 3 * v := by omega
+  have e4 : k < 2 * (u + v) := by omega
+  have e5 : k < (u + v) + v := by omega
+  have e6 : k < 2 * v := by omega
+  have e7 : k < u + v := by omega
+  have e8 : k < v := by omega
+  simp [X3, JX, Fin.sum_univ_succ, je3, jz3, e0, e1, e2, e3, e4, e5, e6, e7, e8]
+  ring
 
 /-- `X₁ = c²(3a - 2c)` on `[v, v + min u v)` -/
 theorem X3_mid_lo {u v a c k : ℕ} (h1 : v ≤ k) (h2 : k < v + min u v) :
     X3 u v a c k = (c : ℤ) ^ 2 * (3 * a - 2 * c) := by
-  sorry
+  have e0 : k < 3 * (u + v) := by omega
+  have e1 : k < 2 * (u + v) + v := by omega
+  have e2 : k < (u + v) + 2 * v := by omega
+  have e3 : k < 3 * v := by omega
+  have e4 : k < 2 * (u + v) := by omega
+  have e5 : k < (u + v) + v := by omega
+  have e6 : k < 2 * v := by omega
+  have e7 : k < u + v := by omega
+  have e8 : ¬ k < v := by omega
+  simp [X3, JX, Fin.sum_univ_succ, je3, jz3, e0, e1, e2, e3, e4, e5, e6, e7, e8]
+  ring
 
 /-- `X₇ = a²(3c - 2a)` on `[2L + v - min u v, 2L + v)` -/
 theorem X3_mid_hi {u v a c k : ℕ} (h1 : 2 * (u + v) + v ≤ k + min u v)
     (h2 : k < 2 * (u + v) + v) : X3 u v a c k = (a : ℤ) ^ 2 * (3 * c - 2 * a) := by
-  sorry
+  have e0 : k < 3 * (u + v) := by omega
+  have e1 : k < 2 * (u + v) + v := by omega
+  have e2 : ¬ k < (u + v) + 2 * v := by omega
+  have e3 : ¬ k < 3 * v := by omega
+  have e4 : ¬ k < 2 * (u + v) := by omega
+  have e5 : ¬ k < (u + v) + v := by omega
+  have e6 : ¬ k < 2 * v := by omega
+  have e7 : ¬ k < u + v := by omega
+  have e8 : ¬ k < v := by omega
+  simp [X3, JX, Fin.sum_univ_succ, je3, jz3, e0, e1, e2, e3, e4, e5, e6, e7, e8]
+  ring
 
 /-- short low run (`3v < L`): the gap `[3v, L)` -/
 theorem X3_gap_hi1 {u v a c k : ℕ} (h1 : 3 * v ≤ k) (h2 : k < u + v) :
     X3 u v a c k = (a : ℤ) ^ 3 := by
-  sorry
+  have e0 : k < 3 * (u + v) := by omega
+  have e1 : k < 2 * (u + v) + v := by omega
+  have e2 : k < (u + v) + 2 * v := by omega
+  have e3 : ¬ k < 3 * v := by omega
+  have e4 : k < 2 * (u + v) := by omega
+  have e5 : k < (u + v) + v := by omega
+  have e6 : ¬ k < 2 * v := by omega
+  have e7 : k < u + v := by omega
+  have e8 : ¬ k < v := by omega
+  simp [X3, JX, Fin.sum_univ_succ, je3, jz3, e0, e1, e2, e3, e4, e5, e6, e7, e8]
+  ring
 
 /-- short low run: the gap `[L + 2v, 2L)` -/
 theorem X3_gap_hi2 {u v a c k : ℕ} (h1 : (u + v) + 2 * v ≤ k) (h2 : k < 2 * (u + v)) :
     X3 u v a c k = -(2 * (a : ℤ) ^ 3) := by
-  sorry
+  have e0 : k < 3 * (u + v) := by omega
+  have e1 : k < 2 * (u + v) + v := by omega
+  have e2 : ¬ k < (u + v) + 2 * v := by omega
+  have e3 : ¬ k < 3 * v := by omega
+  have e4 : k < 2 * (u + v) := by omega
+  have e5 : ¬ k < (u + v) + v := by omega
+  have e6 : ¬ k < 2 * v := by omega
+  have e7 : ¬ k < u + v := by omega
+  have e8 : ¬ k < v := by omega
+  simp [X3, JX, Fin.sum_univ_succ, je3, jz3, e0, e1, e2, e3, e4, e5, e6, e7, e8]
+  ring
 
 /-- short high run (`2u < v`): the gap `[v + u, 2v)` -/
 theorem X3_gap_lo1 {u v a c k : ℕ} (h1 : v + u ≤ k) (h2 : k < 2 * v) :
     X3 u v a c k = -(2 * (c : ℤ) ^ 3) := by
-  sorry
+  have e0 : k < 3 * (u + v) := by omega
+  have e1 : k < 2 * (u + v) + v := by omega
+  have e2 : k < (u + v) + 2 * v := by omega
+  have e3 : k < 3 * v := by omega
+  have e4 : k < 2 * (u + v) := by omega
+  have e5 : k < (u + v) + v := by omega
+  have e6 : k < 2 * v := by omega
+  have e7 : ¬ k < u + v := by omega
+  have e8 : ¬ k < v := by omega
+  simp [X3, JX, Fin.sum_univ_succ, je3, jz3, e0, e1, e2, e3, e4, e5, e6, e7, e8]
+  ring
 
 /-- short high run: the gap `[2L, 3v)` -/
 theorem X3_gap_lo2 {u v a c k : ℕ} (h1 : 2 * (u + v) ≤ k) (h2 : k < 3 * v) :
     X3 u v a c k = (c : ℤ) ^ 3 := by
-  sorry
+  have e0 : k < 3 * (u + v) := by omega
+  have e1 : k < 2 * (u + v) + v := by omega
+  have e2 : k < (u + v) + 2 * v := by omega
+  have e3 : k < 3 * v := by omega
+  have e4 : ¬ k < 2 * (u + v) := by omega
+  have e5 : ¬ k < (u + v) + v := by omega
+  have e6 : ¬ k < 2 * v := by omega
+  have e7 : ¬ k < u + v := by omega
+  have e8 : ¬ k < v := by omega
+  simp [X3, JX, Fin.sum_univ_succ, je3, jz3, e0, e1, e2, e3, e4, e5, e6, e7, e8]
+  ring
+
+/-- the ten cube coefficients `jz3 t` as cubic forms in the monomials `a³, a²c, ac², c³` -/
+theorem xv_jz3_split (a c : ℤ) (t : Fin 10) :
+    jz3 a c t = (![1, -3, 3, -1, 0, 0, 0, 0, 0, 0] : Fin 10 → ℤ) t * a ^ 3
+      + (![0, 3, -6, 3, -3, 6, -3, 0, 0, 0] : Fin 10 → ℤ) t * (a ^ 2 * c)
+      + (![0, 0, 3, -3, 0, -6, 6, 3, -3, 0] : Fin 10 → ℤ) t * (a * c ^ 2)
+      + (![0, 0, 0, 1, 0, 0, -3, 0, 3, -1] : Fin 10 → ℤ) t * c ^ 3 := by
+  fin_cases t <;> simp [jz3] <;> ring
+
+/-- `|[P] x| ≤ |x|` -/
+theorem xv_abs_ite_le (P : Prop) [Decidable P] (x : ℤ) : |(if P then x else 0)| ≤ |x| := by
+  split_ifs <;> simp
 
 /-- every cube coefficient is a cubic form in `a`, `c` with absolute coefficient sum at most 64 -/
 theorem X3_form (u v a c k : ℕ) :
     ∃ x₀ x₁ x₂ x₃ : ℤ, X3 u v a c k
         = x₀ * (a : ℤ) ^ 3 + x₁ * ((a : ℤ) ^ 2 * c) + x₂ * ((a : ℤ) * (c : ℤ) ^ 2) + x₃ * (c : ℤ) ^ 3 ∧
       |x₀| + |x₁| + |x₂| + |x₃| ≤ 64 := by
-  sorry
+  refine ⟨∑ t, if k < je3 u v t then (![1, -3, 3, -1, 0, 0, 0, 0, 0, 0] : Fin 10 → ℤ) t else 0,
+    ∑ t, if k < je3 u v t then (![0, 3, -6, 3, -3, 6, -3, 0, 0, 0] : Fin 10 → ℤ) t else 0,
+    ∑ t, if k < je3 u v t then (![0, 0, 3, -3, 0, -6, 6, 3, -3, 0] : Fin 10 → ℤ) t else 0,
+    ∑ t, if k < je3 u v t then (![0, 0, 0, 1, 0, 0, -3, 0, 3, -1] : Fin 10 → ℤ) t else 0, ?_, ?_⟩
+  · simp only [X3, JX, Finset.sum_mul, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun t _ => ?_)
+    split_ifs
+    · exact xv_jz3_split _ _ t
+    · ring
+  · have hb : ∀ w : Fin 10 → ℤ,
+        |∑ t, if k < je3 u v t then w t else 0| ≤ ∑ t, |w t| := fun w =>
+      (Finset.abs_sum_le_sum_abs _ _).trans
+        (Finset.sum_le_sum fun t _ => xv_abs_ite_le _ _)
+    refine (add_le_add (add_le_add (add_le_add (hb _) (hb _)) (hb _)) (hb _)).trans ?_
+    simp [Fin.sum_univ_succ]
 
 end F12B

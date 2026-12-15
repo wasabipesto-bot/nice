@@ -1,0 +1,187 @@
+F12B.conj12_large : ∀ (b n u v a c : ℕ),
+  10 ^ 10 ^ 9 + 1 ≤ b →
+    1 ≤ u →
+      1 ≤ v → a ≠ c → a ≠ 0 → a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → ¬Niceness.Nice b n
+F12B.conj12_above : ∀ (b n u v a c : ℕ),
+  2 ≤ b →
+    10 ^ 10 ^ 9 + 1 ≤ b →
+      1 ≤ u →
+        1 ≤ v →
+          a ≠ c →
+            a ≠ 0 →
+              a < b →
+                c < b → b.digits n = List.replicate v c ++ List.replicate u a → Niceness.Nice b n → b = 10 ∧ n = 69
+@F12B.core : ∀ {b n u v a c : ℕ},
+  F12B.Big b → 1 ≤ u → 1 ≤ v → a < b → c < b → F12B.TwoRun b n u v a c → F12B.NiceDig b n → False
+@F12B.twoRun_of_digits : ∀ {b n u v a c : ℕ},
+  2 ≤ b → 1 ≤ u → b.digits n = List.replicate v c ++ List.replicate u a → F12B.TwoRun b n u v a c
+@F12B.niceDig_of_nice : ∀ {b n : ℕ}, 2 ≤ b → Niceness.Nice b n → F12B.NiceDig b n
+@F12B.short_case : ∀ {b n u v a c : ℕ},
+  F12B.Big b →
+    1 ≤ u →
+      1 ≤ v →
+        a < b → c < b → F12B.TwoRun b n u v a c → F12B.NiceDig b n → min u v * F12B.Tsc (b - 1) ^ 37 ≤ b - 1 → False
+@F12B.long_case : ∀ {b n u v a c : ℕ},
+  F12B.Big b →
+    1 ≤ u →
+      1 ≤ v →
+        a < b → c < b → F12B.TwoRun b n u v a c → F12B.NiceDig b n → b - 1 < min u v * F12B.Tsc (b - 1) ^ 37 → False
+@F12B.freq_lemma : ∀ {m : ℕ},
+  2 ≤ m →
+    ∀ (X U α β : ℤ) (k₁ N : ℕ),
+      N ≤ m →
+        ∀ (G A : ℕ),
+          X.gcd ↑m ≤ G →
+            1 ≤ A →
+              4 * G ^ 2 * A ^ 7 ≤ m →
+                ∀ (h : ℤ),
+                  h ≠ 0 →
+                    2 * |h| ≤ ↑m + 1 →
+                      48 * ↑(F12B.LL m) * (↑m + 1) ≤ ↑A * ‖F12B.qsum (m + 1) X U α β k₁ N h‖ →
+                        ∃ j r p e₀,
+                          |j| ≤ ↑A ^ 3 ∧
+                            1 ≤ r ∧
+                              r ≤ ↑G * ↑A ^ 2 ∧
+                                p ≠ 0 ∧
+                                  |p| ≤ 2 * ↑G * ↑A ^ 5 ∧
+                                    r * (h + j * (↑m + 1)) = p * ↑m ∧
+                                      e₀ ≠ 0 ∧
+                                        |e₀| ≤ ↑G * ↑A ^ 3 ∧
+                                          ↑m ∣ 2 * p * X - e₀ ∧
+                                            ∀ (q τ : ℤ) (K : ℕ),
+                                              1 ≤ q →
+                                                q ≤ ↑K →
+                                                  τ ≠ 0 →
+                                                    |τ| ≤ ↑K →
+                                                      ↑m ∣ q * X - τ →
+                                                        5 * K * G * A ^ 5 < m →
+                                                          2 * ↑p ^ 2 * ‖F12B.qsum (m + 1) X U α β k₁ N h‖ ≤
+                                                            ↑r ^ 2 * ↑K * (↑m + 1)
+@F12B.binary_obstruction : ∀ {m H : ℕ} {Sf R : Finset ℕ} {ι : Type} {Q : Finset ι} {X U α β : ι → ℤ} {k₁ N : ι → ℕ},
+  F12B.BinData m H Sf R Q X U α β k₁ N → False
+@F12B.nice_decomp : ∀ {b n u v a c : ℕ},
+  8 ≤ b →
+    1 ≤ u →
+      a < b →
+        c < b →
+          F12B.TwoRun b n u v a c →
+            F12B.NiceDig b n →
+              ∀ (QS LS : Finset ℕ),
+                QS ⊆ F12B.jvals (F12B.je3 u v) →
+                  LS ⊆ F12B.jvals (F12B.je3 u v) →
+                    Disjoint QS LS →
+                      (∀ ε ∈ QS, ¬↑(b - 1) ∣ F12B.X3 u v a c ε) →
+                        ∀ (q : ℕ),
+                          1 ≤ q →
+                            (∀ ε ∈ LS, ↑(b - 1) ∣ ↑q * F12B.X3 u v a c ε) →
+                              ∃ Sf R,
+                                Sf ⊆ Finset.range b ∧
+                                  R ⊆ Finset.range b ∧
+                                    (∀ (h : ℤ),
+                                        F12B.fsum b Sf h =
+                                          ∑ ε ∈ QS,
+                                              ∑ k ∈ F12B.blk (F12B.je3 u v) 4 (Niceness.len b (n ^ 3)) ε,
+                                                WeylTop.ee
+                                                  (↑h *
+                                                      ↑(F12B.qLab b (F12B.X3 u v a c ε) (F12B.U3 u v a c ε)
+                                                          (F12B.A3 u v a c ε) (F12B.B3 u v a c ε) k) /
+                                                    ↑b) +
+                                            F12B.fsum b R h) ∧
+                                      R.card ≤
+                                          ∑ ε ∈ F12B.jvals (F12B.je3 u v) \ (QS ∪ LS),
+                                              (F12B.blk (F12B.je3 u v) 4 (Niceness.len b (n ^ 3)) ε).card +
+                                            60 ∧
+                                        ∑ h ∈ F12B.sres b, ‖F12B.fsum b Sf h‖ ≤
+                                            (3 + 64 * ↑(F12B.LL (b - 1)) ^ 2 * (6 + 10 * ↑q)) * ↑b ∧
+                                          ∑ ε ∈ QS, (F12B.blk (F12B.je3 u v) 4 (Niceness.len b (n ^ 3)) ε).card ≤
+                                              Sf.card ∧
+                                            ∀ ε₂ ∈ F12B.jvals (F12B.je2 u v),
+                                              Sf.card + (F12B.blk (F12B.je2 u v) 3 (Niceness.len b (n ^ 2)) ε₂).card ≤
+                                                b + 2
+@F12B.big_of_numeral : ∀ {b : ℕ}, 10 ^ 10 ^ 9 + 1 ≤ b → F12B.Big b
+@F12B.Big.T_large : ∀ {b : ℕ}, F12B.Big b → 10 ^ 36 ≤ F12B.Tsc (b - 1) ∧ 400000 * F12B.LL (b - 1) ^ 3 ≤ F12B.Tsc (b - 1)
+@F12B.Big.large : ∀ {b : ℕ}, F12B.Big b → 10 ^ 36 ≤ b
+@F12B.Big.pow_le : ∀ {b : ℕ}, F12B.Big b → ∀ {k : ℕ}, k ≤ 2000000 → F12B.Tsc (b - 1) ^ k ≤ b - 1
+def F12B.Big : ℕ → Prop :=
+fun b => 3 * 10 ^ 9 ≤ F12B.LL (b - 1) ∧ F12B.Tsc (b - 1) ^ 2000000 ≤ b - 1
+def F12B.LL : ℕ → ℕ :=
+fun m => Nat.log 2 m + 1
+def F12B.Tsc : ℕ → ℕ :=
+fun m => F12B.LL m ^ 4
+def F12B.TwoRun : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b n u v a c => (↑b - 1) * ↑n = ↑a * ↑b ^ (u + v) - (↑a - ↑c) * ↑b ^ v - ↑c ∧ b ^ (u + v - 1) ≤ n ∧ n < b ^ (u + v)
+def F12B.NiceDig : ℕ → ℕ → Prop :=
+fun b n =>
+  Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = b ∧
+    (∀ i < Niceness.len b (n ^ 2), ∀ j < Niceness.len b (n ^ 3), Niceness.dig b (n ^ 2) i ≠ Niceness.dig b (n ^ 3) j) ∧
+      (∀ i < Niceness.len b (n ^ 2),
+          ∀ j < Niceness.len b (n ^ 2), i ≠ j → Niceness.dig b (n ^ 2) i ≠ Niceness.dig b (n ^ 2) j) ∧
+        ∀ i < Niceness.len b (n ^ 3),
+          ∀ j < Niceness.len b (n ^ 3), i ≠ j → Niceness.dig b (n ^ 3) i ≠ Niceness.dig b (n ^ 3) j
+structure F12B.BinData (m H : ℕ) (Sf R : Finset ℕ) {ι : Type} (Q : Finset ι) (X U α β : ι → ℤ) (k₁ N : ι → ℕ) : Prop
+number of parameters: 12
+fields:
+  F12B.BinData.hm : 2 ≤ m
+  F12B.BinData.hH : 1536 * F12B.LL m ≤ H
+  F12B.BinData.hHm : H ^ 401 ≤ m
+  F12B.BinData.hSf : Sf ⊆ Finset.range (m + 1)
+  F12B.BinData.hR : R ⊆ Finset.range (m + 1)
+  F12B.BinData.hmean : m + 1 ≤ 20 * Sf.card ∧ 20 * Sf.card ≤ 19 * (m + 1)
+  F12B.BinData.hW : ∑ h ∈ F12B.sres (m + 1), ‖F12B.fsum (m + 1) Sf h‖ ≤ ↑H * (↑m + 1)
+  F12B.BinData.hRc : 2 * R.card * H ^ 35 ≤ m + 1
+  F12B.BinData.hQ : Q.card ≤ 16
+  F12B.BinData.hN : ∀ i ∈ Q, N i ≤ m
+  F12B.BinData.hG : ∀ i ∈ Q, (X i).gcd ↑m ≤ H
+  F12B.BinData.hrel : ∀ i ∈ Q, ∃ q τ, 1 ≤ q ∧ q ≤ ↑H ^ 7 ∧ τ ≠ 0 ∧ |τ| ≤ ↑H ^ 7 ∧ ↑m ∣ q * X i - τ
+  F12B.BinData.hdec : ∀ (h : ℤ),
+      F12B.fsum (m + 1) Sf h = ∑ i ∈ Q, F12B.qsum (m + 1) (X i) (U i) (α i) (β i) (k₁ i) (N i) h + F12B.fsum (m + 1) R h
+constructor:
+  F12B.BinData.mk {m H : ℕ} {Sf R : Finset ℕ} {ι : Type} {Q : Finset ι} {X U α β : ι → ℤ} {k₁ N : ι → ℕ} (hm : 2 ≤ m)
+    (hH : 1536 * F12B.LL m ≤ H) (hHm : H ^ 401 ≤ m) (hSf : Sf ⊆ Finset.range (m + 1)) (hR : R ⊆ Finset.range (m + 1))
+    (hmean : m + 1 ≤ 20 * Sf.card ∧ 20 * Sf.card ≤ 19 * (m + 1))
+    (hW : ∑ h ∈ F12B.sres (m + 1), ‖F12B.fsum (m + 1) Sf h‖ ≤ ↑H * (↑m + 1)) (hRc : 2 * R.card * H ^ 35 ≤ m + 1)
+    (hQ : Q.card ≤ 16) (hN : ∀ i ∈ Q, N i ≤ m) (hG : ∀ i ∈ Q, (X i).gcd ↑m ≤ H)
+    (hrel : ∀ i ∈ Q, ∃ q τ, 1 ≤ q ∧ q ≤ ↑H ^ 7 ∧ τ ≠ 0 ∧ |τ| ≤ ↑H ^ 7 ∧ ↑m ∣ q * X i - τ)
+    (hdec :
+      ∀ (h : ℤ),
+        F12B.fsum (m + 1) Sf h =
+          ∑ i ∈ Q, F12B.qsum (m + 1) (X i) (U i) (α i) (β i) (k₁ i) (N i) h + F12B.fsum (m + 1) R h) :
+    F12B.BinData m H Sf R Q X U α β k₁ N
+def Niceness.conj12 : Prop :=
+∀ (b n u v a c : ℕ),
+  2 ≤ b →
+    1 ≤ u →
+      1 ≤ v →
+        a ≠ c →
+          a ≠ 0 →
+            a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → Niceness.Nice b n → b = 10 ∧ n = 69
+def Niceness.Nice : ℕ → ℕ → Prop :=
+fun b n => Niceness.Pandigital b (Niceness.word b 2 3 n)
+def Niceness.Pandigital : ℕ → List ℕ → Prop :=
+fun b w => w.Perm (List.range b)
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+def Niceness.dig : ℕ → ℕ → ℕ → ℕ :=
+fun b x i => x / b ^ i % b
+'F12B.conj12_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.conj12_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.twoRun_of_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.niceDig_of_nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.short_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.long_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.freq_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.binary_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.nice_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12B.big_of_numeral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_conj12_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_conj12_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_ten_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_tworun_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_nicedig_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_written_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_big_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+constants declared in F12B modules: 1030; in Lumen.*: 16 #[Lumen.Chain.chain, Lumen.Chain.deriv, Lumen.Chain.deriv.eq_1, Lumen.Chain.obstruction, Lumen.Chain.product, Lumen.Chain.product._simp_1_1, Lumen.Chain.value, Lumen.Chain.value.eq_1, Lumen.Lift.Rep, Lumen.Lift.Rep.eq_1, Lumen.Lift.Rep.plus, Lumen.Lift.Rep.triple, Lumen.Lift.Rep.unique, Lumen.Lift.align, Lumen.Lift.allFour, Lumen.Lift.binFrequency]; outside F12B and Lumen: #[]

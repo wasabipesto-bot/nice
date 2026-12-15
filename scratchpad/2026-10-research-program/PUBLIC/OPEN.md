@@ -1,12 +1,11 @@
 # Open items
 
-Updated 2026-12-14 23:36 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 01:28 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
 ## 1. In progress here (claimed)
 
-- **Conjecture 12, the explicit bound in Lean.** A Lean formalisation of the contributed theorem (no nice two-run root for b − 1 ≥ 10^(10⁹)) against the pinned statement of conjecture 12: the design is published as `F12B/` (blueprint, notes, check script) with the skeleton `F12B/conj12b/` (in progress: statements with `sorry`); proving is under way here. Ask in an issue before working on it.
 - **(a) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`); the bases
   below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000 in progress.
 - **(b) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
@@ -92,8 +91,8 @@ Updated 2026-12-14 23:36 UTC. To work on an item of section 2 or 3, first open a
 - **(i) Conjecture 10.** Odd bases, and even bases with b ≡ 1 mod 5. Intervals of digit values other than [0, b/2).
   Anything below k = 36369.
 - **(j) Conjecture 12, the lower threshold in Lean.** A Lean formalisation of C12.19 (b − 1 ≥ 10^8,000,000,
-  `contrib/lumen/c12-density/`). The formalisation in progress here (section 1) keeps its target 10^(10⁹) + 1, the
-  proof of pull request 4.
+  `contrib/lumen/c12-density/`). The Lean proof done here (`F12B/`, `EXPERIMENTS.md` C12.22) has the threshold 10^(10⁹) + 1,
+  the proof of pull request 4.
 - **(k) Explicit constants for the bounded-runs theorem** (C12.20, `contrib/lumen/bounded-runs/`): ε, δ and B as
   functions of k.
 - **(l) A smaller constant in the run-growth bound** (C12.21, `contrib/lumen/run-growth/`): both referees found slack in

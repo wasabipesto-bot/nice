@@ -38,7 +38,7 @@ computations; `PUSH24/XII12/`, `PUSH24/XII13/`), the bases with 333,334 ≤ M < 
 2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; `C6A/`, `C6M/`; for k ≥ 36 also in
 Lean, audited, `F6A/`), with witnesses at
 k = 3, 5, 6, 7 and (contributed) 9, 10, 18, 21, 22, 23, 25, 26, not settled at k = 11, 14, 15; and (added 2026-12-14) contributed by Lumen and checked twice here: no nice two-run root in any base with
-b − 1 ≥ 10^(10⁹) (`contrib/lumen/c12-effective/`), so conjecture 12 is reduced to finitely many bases and stays open;
+b − 1 ≥ 10^(10⁹) (`contrib/lumen/c12-effective/`; in Lean and audited since 2026-12-15, `F12B/`), so conjecture 12 is reduced to finitely many bases and stays open;
 and, also contributed by Lumen and checked twice here, a positive deficit in every sufficiently large base, without
 explicit constants (`contrib/lumen/c12-continuity/`); and (added 2026-12-14) contributed by Lumen and checked twice
 here: an explicit deficit for every two-run root when b − 1 ≥ 10^8,000,000, which lowers that threshold
@@ -982,6 +982,16 @@ families already recorded (prime b − 1 from 6,880,923, and in Lean from 2²⁴
 enumeration, and a bound small enough for a computation to meet is open (`OPEN.md`). A separate contributed proof of a positive deficit in every sufficiently large base, without an explicit bound (pull request 2), is recorded in the next paragraph. The contributor's revised text (`contrib/lumen/c12-revisions/effective/`, pull request 9) was
 reviewed here (`contrib-checks/pr9/REVIEW.md`): a faithful incorporation of the three reports, no statement, threshold,
 exponent or constant changed, the repaired `audit.py` sound; a formaliser should use the revised text.
+**In Lean, audited (2026-12-15; package `F12B/conj12b/`).** `F12B.conj12_large`: for every b ≥ 10^(10⁹) + 1, u, v ≥ 1,
+a ≠ c, a ≠ 0, a, c < b, if `Nat.digits b n = List.replicate v c ++ List.replicate u a` then n is not nice; and
+`conj12_above`, the repository's `Niceness.conj12` verbatim plus the hypothesis `10 ^ (10 ^ 9) + 1 ≤ b`. Nineteen
+modules, 6,630 lines, no `sorry`, standard axioms only; the contributor's `Chain.lean` and `Lift.lean` are in it
+verbatim; the design was refereed (no statement wrong) and the proofs were made here in twelve legs, with no
+statement changed and no hypothesis added. An independent audit (`F12B/conj12b/AUDIT.md`) rebuilt it on a separate
+checkout and compared the statements with `Niceness.conj12` clause by clause: **`conj12` itself is not proved**; the
+auditor proved in Lean that it reduces to the bases 2 ≤ b ≤ 10^(10⁹), and that the package also gives the written
+theorem with a = c allowed. The proof bodies were not read by the auditor (the kernel checks them). It does not cover
+the lower threshold 10^8,000,000 below, which is a written proof.
 No human has read it.
 
 **A positive deficit in every large base: contributed by Lumen (written proof, checked twice here, non-effective,
@@ -1652,6 +1662,9 @@ the objects proved about or counted above.
   checked twice; `C6A/`, `C6M/`; in Lean, audited, only its correctness condition for the explicit root and k ≥ 36,
   `F6A.conj6_constructive`, which does not imply `conj6constructive`) with witnesses at k = 3, 5, 6, 7, 9, 10, 18, 21, 22, 23, 25, 26, and not settled at
   k = 11, 14, 15.
+- **`conj12`** is not proved. In Lean, audited: `F12.conj12_prime` (b ≥ 2²⁴ with b − 1 prime) and `F12B.conj12_above`
+  (every b ≥ 10^(10⁹) + 1; 2026-12-15); with the latter, `conj12` reduces in Lean to the bases 2 ≤ b ≤ 10^(10⁹)
+  (`audit_conj12_reduction`, `F12B/conj12b/audit/Audit.lean`).
 - **`conj5`** is proved in Lean since 2026-12-12 (`Conj5.conj5_holds`, b₀ = 4096; section above); the written proof
   gives b₀ = 216 (proved in writing; three independent AI referee reports, no error; not read by a human). The
   analytic route's package adds: `KNice5.feasible_iff_six` (the closed form of `KFeasible` for b ≥ 6);
@@ -1683,5 +1696,5 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
 `PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

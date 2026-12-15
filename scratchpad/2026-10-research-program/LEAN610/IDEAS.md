@@ -244,3 +244,10 @@
   not need `2 ≤ b`. The square and cube digit computations of blueprint §4.4 are one lemma (`lf_lab_div`:
   (m+1)(r+MN)/(mM) = N + [mM ≤ (m+1)r + MN], r < M, N < m, with M = m or m²); the cube progression is the exact
   identity qY(k₀+qi) = qY(k₀) + m²·i·D + m³·w·q·C(i,2) when q·X = m·w, so no summation over the class is needed.
+- (LG, 2026-12-15, F12B) In the long case the cube end of the longer run lies in QS by `long_gcd` alone
+  (gcd(x³, m)·D ≤ 4T⁷⁴·T⁴⁶²⁴ < T⁴⁶⁹⁹ ≤ m, the blueprint's "T⁴⁶⁹⁹"), so `long_end_gcd` (≤ 121) is not needed there;
+  and both cube ends lie in QS, which gives the mean bound 20|Sf| ≥ b without a case split on u against v. The
+  ledger is slightly tighter than §6.5 (r₃ ≤ 4T¹⁵⁵³, B ≤ 12T²⁰⁸³, |D| ≤ 144T⁴⁶²⁰, entries ≤ 144T⁴⁵⁴⁴).
+  `gcd(x³, m) ≤ gcd(x², m)²` is stated in `Short` (`gcd_cube_le`) but needed in `Long`, which does not import
+  `Short`: `Long` proves a private copy `lg_gcd_cube` (from `Nat.gcd_mul_right_dvd_mul_gcd`); moving it to `Decomp`
+  would remove the duplicate.

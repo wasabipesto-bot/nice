@@ -1,0 +1,13 @@
+⚠ [1616/1617] Built F12B.LumenLift (2.4s)
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenLift.lean:80:0: 'Lumen.Lift.binFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:81:0: 'Lumen.Lift.Rep.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:82:0: 'Lumen.Lift.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenLift.lean:83:0: 'Lumen.Lift.allFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1617/1617] Ran F12B.LumenLift:irArts
+warning: F12B/LumenLift.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenLift.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (1617 jobs).

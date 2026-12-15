@@ -1,0 +1,17 @@
+⚠ [3852/3853] Built F12B.LumenChain (3.7s)
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: F12B/LumenChain.lean:101:0: 'Lumen.Chain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: F12B/LumenChain.lean:102:0: 'Lumen.Chain.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3853/3853] Ran F12B.LumenChain:irArts
+warning: F12B/LumenChain.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: F12B/LumenChain.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3853 jobs).

@@ -5,6 +5,40 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.22 Conjecture 12 for every base b ≥ 10^(10⁹) + 1, in Lean and audited: `F12B.conj12_large` (formalises the contributed explicit bound C12.17); `Niceness.conj12` itself is not proved (2026-12-14 21:43 – 2026-12-15 01:26 UTC; ivory and eventeo; `F12B/`)
+
+```lean
+theorem conj12_large : ∀ b n u v a c : ℕ, 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+    a ≠ c → a ≠ 0 → a < b → c < b →
+    Nat.digits b n = List.replicate v c ++ List.replicate u a → ¬ Niceness.Nice b n
+```
+
+and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesis `10 ^ (10 ^ 9) + 1 ≤ b`.
+
+- **The package:** `F12B/conj12b/` (library `F12B`), 19 modules, 6,630 lines, integration head `83a5840`; every module
+  exit 0, no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. Lean v4.36.0, Mathlib v4.36.0, the
+  conjectures repository pinned at `7eb2feab`, and the finished packages `LEANC/weyl-top` and `F12/conj12p` by path.
+- **What it is:** a Lean proof of the contributed explicit bound C12.17. The mathematics is the contributor Lumen's
+  (pull request 4, revised in pull request 9, read with the three referee reports of `contrib-checks/pr4/`); the
+  contributor's `Chain.lean` and `Lift.lean` are in the package verbatim (one added credit line each). The Lean design
+  (`F12B/BLUEPRINT-F12B.md`, constants re-derived, every statement compiled and tested on exact data first) was
+  refereed (`F12B/REFEREE.md`, 23:39 UTC: all 47 statements in scope sound as stated, no statement wrong; two proof-route
+  corrections). Proofs made here in twelve legs, 2026-12-14 23:17 to 2026-12-15 01:00 UTC; no statement of the design
+  changed, no hypothesis added. Only `set_option maxHeartbeats` in two places (an elaboration limit).
+- **The audit** (`F12B/conj12b/AUDIT.md`, 2026-12-15 01:03–01:26 UTC, evidence `audit/`): passed. Rebuilt on a separate
+  checkout from the mirror (= integration head byte for byte), every exit 0; pinned statement files hash-identical
+  to the reference copies; path dependencies byte-identical to the audited `LEANC/weyl-top/` and `F12/conj12p/`;
+  keyword scan with only harmless hits; 1,030 constants, none outside `F12B` and `Lumen`. Statement audit against
+  `Niceness.conj12` clause by clause: **`Niceness.conj12` is NOT proved**; the package proves it for b ≥ 10^(10⁹) + 1,
+  and the auditor's `audit_conj12_reduction` (in `F12B/conj12b/audit/Audit.lean`, compiled, standard axioms) reduces conjecture 12
+  to the bases 2 ≤ b ≤ 10^(10⁹). `core` also covers a = c, so the full written theorem holds in Lean
+  (`audit_written_theorem`). Not vacuous: an instance of the hypotheses at b = 10^(10⁹) + 1 (`audit_instance`); 69 in
+  base 10 is consistent (below the threshold). The numeral `10 ^ (10 ^ 9)` is never evaluated. **Not checked:** the
+  proof bodies were not read by the auditor (the kernel checks them); `BinData`'s fields compatible on paper only.
+- **What it is not:** it does not cover the lower threshold of C12.19 (b − 1 ≥ 10^8,000,000), which stays a written
+  proof checked twice (open item `OPEN.md` 2(j)).
+- **Trust:** Lean, audited once. No human has read it.
+
 ## C12.21 Run growth: a nice number with k maximal constant runs has b − 1 < 10^(10^(30(k+1)³)): a contributed written proof (Lumen, pull request 16), checked twice here (2026-12-14, checks 23:20–23:33 UTC; `contrib/lumen/run-growth/`, `contrib-checks/pr16/`)
 
 - **Theorem** (the referees' recordable statement): let b ≥ 2 and n nice in base b (the digits of n² and n³ together
@@ -63,27 +97,9 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** a written proof by an outside contributor, read twice independently here; the contributed scripts were not
   run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
 
-## F12B.0 Conjecture 12 for every base b ≥ 10^(10⁹) + 1 in Lean: design and skeleton (STATE entry: in progress, statements with `sorry`; nothing proved beyond the bridge) (2026-12-14 21:43–23:17 UTC; ivory and eventeo; `F12B/`)
+## F12B.0 Conjecture 12 for every base b ≥ 10^(10⁹) + 1 in Lean: design and skeleton (state entry of 2026-12-14 23:17 UTC; superseded)
 
-- **What it is:** a Lean formalisation, being built here, of the contributed explicit bound C12.17 (Lumen,
-  `contrib/lumen/c12-effective/`, read with the three reports of `contrib-checks/pr4/`). Target, ascribed verbatim in
-  `F12B/conj12b/Check.lean`:
-  `conj12_large : ∀ b n u v a c : ℕ, 10 ^ (10 ^ 9) + 1 ≤ b → 1 ≤ u → 1 ≤ v → a ≠ c → a ≠ 0 → a < b → c < b →
-  Nat.digits b n = List.replicate v c ++ List.replicate u a → ¬ Niceness.Nice b n`.
-- **Design** (`F12B/BLUEPRINT-F12B.md`, its notes `BLUEPRINT-F12B-NOTES.md`, 21:43–23:03 UTC): every statement compiled
-  in a scratch package and every statement with a small case tested on exact data (`blueprint_check.py`, 45 groups,
-  0 failures, output `blueprint_check.out`). The constants were re-derived by the designer alone; a referee is reading
-  §3 and §5.5–§6 of the design.
-- **Skeleton** (`F12B/conj12b/`, package `conj12b`, library `F12B`, nineteen modules; commit `0a3173c`, every module
-  exit 0 at 23:11 UTC): 132 statements, 123 with `sorry`. Proved so far: the bridge (`conj12_large` and
-  `conj12_above` derived in `Main` from the other statements, with `core`), and the statements the package notes
-  list (`force_relation`, `tworun_len`, `big_of_numeral`), besides the contributor's own `Chain.lean` and
-  `Lift.lean` (no `sorry`). **Nothing else is proved; the theorem is not established in Lean.**
-- **State update 23:35 UTC:** leg LINFORM handed in at 23:33 UTC (commit `e38f13c`; `sLab_linear`, `qLab_linear`,
-  `gcd_step`, `nice_sum`, `nice_extreme` proved, standard axioms, no statement changed); leg XVALS started 23:35 UTC.
-- **Legs:** six running since 23:17 UTC (FOURIER, BINS, LINEAR, DIGITS, LINFORM, DECOMP); FREQ, BINARY-A, BINARY-B,
-  SHORT, LONG, XVALS not started (all but XVALS wait for the referee's pass).
-- **Trust:** state only. The mathematics is the contributed proof, checked twice here (C12.17).
+- The design, skeleton and legs recorded here as work in progress were finished and audited: see **C12.22**.
 
 ## C6R.1 Conjecture 6, constructive form as pinned (`conj6constructive`): an assessment of how far a Lean proof is (an assessment, not a result) (2026-12-14 22:57–23:20 UTC; ivory and eventeo; `F6R/`)
 
