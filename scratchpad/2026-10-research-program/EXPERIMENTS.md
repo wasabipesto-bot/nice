@@ -94,7 +94,7 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
 - **Trust:** a written proof by an outside contributor, read twice independently here; the contributed scripts were not
   run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
 
-## C12.19 Conjecture 12: an explicit deficit D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice two-run number there (a lower threshold than C12.17): a contributed written proof (Lumen, pull request 12), checked twice here (2026-12-14, checks 23:20–23:35 UTC; `contrib/lumen/c12-density/`, `contrib-checks/pr12/`)
+## C12.19 Conjecture 12: an explicit deficit D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice two-run number there (a lower threshold than C12.17): a contributed written proof (Lumen, pull request 12), checked three times here (2026-12-14, checks 23:20–23:35 UTC; `contrib/lumen/c12-density/`, `contrib-checks/pr12/`)
 
 - **Theorem** (the referees' recordable statement): let m = b − 1 ≥ 10^8,000,000 (any factorisation), L = ⌈b/5⌉,
   1 ≤ a ≤ m, 0 ≤ c ≤ m (a = c and c = 0 allowed), u, v ≥ 1, u + v = L. Then D([a]^u[c]^v) ≤ (1 − 10^(−700,000))·b.
@@ -108,8 +108,13 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
 - **Lean:** `Density.lean`, `Chain.lean`, `Lift.lean` compile (A; 13 theorems on standard axioms); auxiliary lemmas
   only, no Lean statement of the theorem.
 - **Not checked:** the large-m regime numerically (out of reach; the written argument was checked line by line).
-- **Trust:** a written proof by an outside contributor, read twice independently here; the contributed scripts were not
+- **Trust:** a written proof by an outside contributor, read three times independently here; the contributed scripts were not
   run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+- **Third reading** (2026-12-15, `contrib-checks/pr12/CHECK-C.md`): proved as stated, no gap; two slips that touch no
+  constant. Ledger finding: the binding inequality actually used is A^12 ≤ m with A = H^24.2, so the proof needs
+  m ≥ 10^7,445,856 (not the declared H^300 = 10^7,692,000), and a direct bound on the §3 discards would give about
+  10^6,205,000. The stated threshold 10^8,000,000 is what is recorded. Label: checked three times.
+
 
 ## F12B.0 Conjecture 12 for every base b ≥ 10^(10⁹) + 1 in Lean: design and skeleton (state entry of 2026-12-14 23:17 UTC; superseded)
 
@@ -533,6 +538,9 @@ b = 9M + 1, m = 9M, M prime, E = ⌈177m/2000⌉; wording from `CHECK.md`.
   exceptional digit); exact ends of 180 exceptional digits at 30 primes, largest 0.00053·m. Not checked: Computation
   X in full, the rerun of Computation T at 1,777,778, Lemma 8(b)–(d) numerically, the cited inputs. Against the
   first check: no disagreement of substance.
+- **Third reading** (2026-12-15, `PUSH24/XII10/CHECK-C.md`; recorded by the director): no gap, no new slip; the whole
+  bridge re-run (200,353 primes, 0 undecided). Label: checked three times.
+
 
 ## C6M.1 Conjecture 6, constructive form, proved when 2ᵏ − 1 is prime (k ≥ 13): one explicit root with 4·D ≥ 3b; written proof citing the Weil bound, checked once; four exponents by exact computation (2026-12-14 12:51–13:36 UTC; ivory and eventeo; `C6M/`)
 
@@ -660,6 +668,9 @@ b = 9M + 1, m = 9M, M prime, E = ⌈177m/2000⌉; wording from `CHECK.md`.
   threshold); Theorem W at the edge of its hypothesis on 175 digits (largest run/bound 0.9855); exact ends on six
   bases, no digit outside 𝒦₉ with an end ≥ E. Not checked: the cited inputs, the probe sieve and Computation R
   beyond five bases, the kill test, §§8–10. Against the first check: no disagreement.
+- **Third reading** (2026-12-15, `PUSH24/XII9/CHECK-C.md`; recorded by the director): Theorem W, Proposition A,
+  Theorem 4 and Corollary 5 hold as stated; no gap, no slip; Computation T recomputed. Label: checked three times.
+
 
 ## C12.11 Conjecture 12 for b − 1 prime and b ≥ 2²⁴ proved in Lean 4 and audited (`F12.conj12_prime`); Theorem P's exact computation extended to 2²⁴ − 2 (2026-12-14 06:56–09:40 UTC; ivory and eventeo; `F12/`, `PUSH24/XII7/`)
 
@@ -750,6 +761,11 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   primes, each with a witness confirmed by an exact digit routine and Φ < ½. Not checked: Theorem M2, the exact
   runs, three bases cut by a time limit, the table over its full range. Against the first check: no disagreement of
   substance.
+- **Third reading** (2026-12-15, `PUSH24/XII8/CHECK-C.md`): proved as stated, no new gap; one new slip (Lemma 7 needs
+  M > 5; harmless, noted at the top of `PROOF.md`). It also finds that **Theorem 2 holds for any cofactor G ≥ 1 and
+  does not need M ∤ G**, correcting both earlier reports (ℓ = m/gcd(h, m) has M | ℓ for any v_M(m) ≥ 1; d = G whenever
+  G | X and M ∤ X). Label: checked three times.
+
 
 ## C6C.1 Conjecture 6, constructive form at b = 2ᵏ: aligned parabolas reach 3/4 only for Mersenne-prime 2ᵏ − 1, and only as fluctuations; fails by the fixed rule (2026-12-13 16:15–17:19 and 2026-12-14 05:47–06:45 UTC; ivory and eventeo; `VIC2/`)
 
@@ -1104,6 +1120,10 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
 - **Verdict.** No nice two-run root has both digits in F(m), in any base; 𝓔 of Theorem M is closed for this family.
   Open: g = 3 with τ = ±9; the g = 4 digits outside F(m) (τ = ±24, ±32, 4 ∤ P); g = 9 and g = 8; and an effective form
   of the lemma that every long end comes from a named family. Not in Lean.
+- **Second reading** (2026-12-15, `PUSH24/XII2/READING-B-M2.md`; recorded by the director): Theorem M2 proved as stated,
+  no gap; five numeric slips, each checked against its inequality (margins far larger) and corrected in `PROOF2.md`
+  with a dated note. Label: checked twice.
+
 
 ## LOW.2 The digit-sum local limit theorem in its ε-form for every base ≥ 2^40, 2^237, 2^1190 (d = 2, 3, 4), threshold discharged in Lean, audited; gap G1 of LOW.1 closed (2026-12-12 05:15–05:58 UTC; eventeo; `PUSH24/T/digitsum-low/DigitSumLow/Headline.lean`, `PUSH24/TH/`)
 
@@ -1238,6 +1258,9 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
 - **Verdict.** For pairs with both digits in F(m), conjecture 12 holds in every base outside 𝓔; it is not settled.
   Open: 𝓔 (infinite; for M = 2P three digits and at most 12 words per base remain, needing a middle-segment or
   cross-end argument), and the slow families with gcd(x², m) = 9, 3, 8 and the rest. Not in Lean; no human has read it. (Superseded by C12.3: 𝓔 is closed for this family by Theorem M2.)
+- **Second reading** (2026-12-15, `PUSH24/XII2/READING-B-M.md`; the referee's returned text, recorded by the director):
+  Theorem M proved as stated, no gap; four minor slips, corrected in `PROOF.md` with a dated note. Label: checked twice.
+
 
 ## EDGE.1 The uniform-digit model for the middle digits as theorems: joint equidistribution (E1), the law of large numbers for the number of distinct digits over I_b, θ = 0.6405, conditional uniformity (E3), proved in Lean 4 and audited (2026-12-12 02:24–04:58 UTC; ivory, eventeo; `PUSH24/E/`)
 

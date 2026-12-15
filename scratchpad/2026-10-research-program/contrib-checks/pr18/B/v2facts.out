@@ -1,0 +1,47 @@
+== L2: Lemma 2.5 / Def 2.6 (u) ==
+coset definition vs law of floor(bR'/U): mismatches for b in [3,256]: []
+|u^{(k')}_c - 1/b| <= 6/(p(p-1)) fails at b in [3,400]: []
+symmetry u_c = u_{p-c} fails at: []
+prime p>=5 closed form fails at: []
+max over b in [20,215] of max_c|u_c-1/b| / (6/(p(p-1))) = 0.6818181818181818 at b = 22
+
+== L8/L9: Lemma 5.1 (offsets) ==
+  sig_lo           fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  sig_hi           fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  z_lo             fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  z_hi             fails at p in [1,399]: [3, 7] -> holds for all p >= 8 (checked to 399)
+  z_odd            fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  w                fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  1-3z>=eps0       fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  z<0.3            fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  3z<=0.82         fails at p in [1,399]: [2, 3, 6, 7, 11, 15] -> holds for all p >= 16 (checked to 399)
+  eps0tail         fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  z-t1>=p*sigma    fails at p in [1,399]: [] -> holds for all p >= 1 (checked to 399)
+  separation (sums of <=3 offsets pairwise >= eps0 apart; t_q<2t_1) fails at p in [1,70]: []
+
+== L1: V2's own interior condition IC(b), Definition 5.2 ==
+IC(b) of V2 fails for b in [20,400] exactly at: [21, 22, 23, 25, 27, 28, 29, 31, 33, 34, 35, 37, 40, 43, 46, 52, 58, 64, 70]  (count 19)
+=> smallest base from which V2's IC holds through 400: 71
+equals V2's stated list of 19: True
+
+== L4/L5: Lemma 2.7 (lattice) and Lemma 2.9 (collision digits) ==
+lattice lemma (d_c in Lambda, explicit decomposition reproduces a basis of Lambda) fails at b in [3,400]: [3, 4, 5]
+coefficient bound |a_c| <= (p+1)(p+2)max|v| on the basis fails at: []
+collision digits (count(X+c) - count(X) - e_c + e_0 = d_c for all c; same length) fail at: [3, 4, 5]
+
+== L6, L10, L11: polynomial inequalities ==
+  3.6 band0 offset0        fails at p in [2,399]: [] -> holds for p >= 2
+  3.6 band0 offset x_j     fails at p in [2,399]: [] -> holds for p >= 2
+  3.6 band1 offset0        fails at p in [2,399]: [] -> holds for p >= 2
+  7.3 2p^2+5p+25<=3p^2     fails at p in [2,399]: [2, 3, 4, 5, 6, 7, 8] -> holds for p >= 9
+  7.5 5+3p^2<=4p^2         fails at p in [2,399]: [2] -> holds for p >= 3
+
+== L12: Lemma 8.1 (leading coefficients) ==
+statement (a multiple of d^2 in each I_lambda, j=3..6) fails at b in [2,400]: [3] -> holds for b >= 4
+sufficient length test at j=3 (integer length of I_lambda >= d^2+1, hence real length >= d^2 for all j>=3) fails at: [2, 3] -> holds for b >= 4
+the written proof's inequalities (b^(1/6)-1 >= 0.64, 0.64b > 4, 4b^2 > d^2) fail at: [2, 3, 4] ... [17, 18, 19] -> hold for b >= 20
+
+== L1': the by-hand proof of Proposition IC (p >= 215), its numeric claims on exact data, p in [215,399] ==
+fails at: []
+
+elapsed 7.9 s

@@ -1,0 +1,7 @@
+roots b=24 file=roots_b24.txt rows=2100 distinct=2100 dups=0 tally=[(0, 60), (1, 2040)] failures=0
+roots b=26 file=roots_b26.txt rows=3742 distinct=3742 dups=0 tally=[(0, 91), (1, 3651)] failures=0
+roots b=30 file=roots_b30.txt rows=51686 distinct=51686 dups=0 tally=[(0, 866), (1, 50820)] failures=0
+hits b=26 file=hits_b26.txt rows=751 distinct=751 dups=0 tally=[(0, 369), (1, 161), (2, 221)] failures=0
+hits b=27 file=hits_b27.txt rows=222 distinct=222 dups=0 tally=[(0, 97), (1, 69), (2, 56)] failures=0
+hits b=28 file=hits_b28.txt rows=3535 distinct=3535 dups=0 tally=[(0, 1743), (1, 816), (2, 976)] failures=0
+hits b=30 file=hits_b30.txt rows=1000 distinct=1000 dups=0 tally=[(0, 509), (1, 220), (2, 271)] failures=0

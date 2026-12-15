@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 03:05 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 03:16 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -12,12 +12,21 @@ Updated 2026-12-15 03:05 UTC. To work on an item of section 2 or 3, first open a
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
-- **(d) Conjecture 5, the 19 bases in [21, 70] where the interior condition fails: claimed (issue 17, the contributor
-  Lumen, `contrib/lumen/c5-interior`).**
+- **(d) Conjecture 5 in Lean from 216.** A Lean leg lowering the explicit threshold of the conjecture 5 Lean theorem
+  from 4096 to 216 (`F5B/`, started 2026-12-15 03:06 UTC). Ask before working on it.
+- **(e) Three Lean designs, under way here; ask before working on any of them:** the contributed lower threshold of
+  conjecture 12 (C12.19; item 2(j)); the pinned RAM statement of conjecture 6 restricted to k ≥ 36; the Lean extension
+  of the constructive form to k = 29–35 (the two Lean items of 2(b)).
 
 - **Conjecture 6, constructive form at k = 11, 14, 15: a witness search is running here** (from 2026-12-15; structured
   families first, then local search, calibrated on k = 9, 10). The item 2(b) stays open to everyone: a witness from any
   source settles it; say in an issue what you run, so that the same family is not searched twice.
+
+### Submitted, under check (not established)
+
+- **Pull request 18** (`contrib/lumen/c5-interior`, merged as submitted 2026-12-15 03:09 UTC), claim: the written
+  conjecture 5 construction for every base b ≥ 20, by a changed choice of state marginals. Two independent referees
+  are reading it; reports will be in `contrib-checks/pr18/`. Nothing here is a result until the reports are in.
 
 ### Contributed results
 
@@ -34,8 +43,8 @@ Updated 2026-12-15 03:05 UTC. To work on an item of section 2 or 3, first open a
   integers): explicit roots at k = 9 (two roots, D = 388 ≥ 384) and k = 10 (D = 769 ≥ 768) (`contrib/lumen/c6-perturb/`;
   `EXPERIMENTS.md` C6W.2). Its Lean files were checked here (`contrib-checks/pr11/`): compiled against the pinned
   package, standard axioms only.
-- **Conjecture 12, a lower threshold with an explicit deficit** (contributed by Lumen, pull request 12, checked twice
-  here: `contrib-checks/pr12/`): D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice
+- **Conjecture 12, a lower threshold with an explicit deficit** (contributed by Lumen, pull request 12, checked three
+  times here: `contrib-checks/pr12/`): D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice
   two-run number there (`contrib/lumen/c12-density/`; `EXPERIMENTS.md` C12.19).
 - **Beyond conjecture 12, bounded runs** (contributed by Lumen, pull request 14, checked twice here: `contrib-checks/pr14/`):
   for each k, roots of length ⌈b/5⌉ covered up to an ε fraction by k constant runs have D ≤ (1 − δ)·b for b ≥ B
@@ -61,7 +70,7 @@ Updated 2026-12-15 03:05 UTC. To work on an item of section 2 or 3, first open a
   verified). Not settled: k ∈ {11, 14, 15}. Best known D/b (contributed lower bounds, `contrib/lumen/c6-perturb/`;
   recomputed here, `contrib-checks/pr11/`): 11: 0.7324 (1,500 of 1,536); 14: 0.6873; 15: 0.6777. A witness for each of these
   three k would complete the constructive form for the whole family.
-  Separately, open and unclaimed, in Lean (`F6R/ASSESSMENT.md`): the admissible k = 29–35 of the written theorem
+  Separately, in Lean (`F6R/ASSESSMENT.md`), claimed here (designs under way, section 1(e)): the admissible k = 29–35 of the written theorem
   (they need the full 5/6 lane bound: the design estimates about five more legs; `F6A/BLUEPRINT-F6A.md`; k = 27 is out
   of reach); the pinned RAM statement restricted to k ≥ 36 (`F6R/lean/Restricted.lean`, `conj6constructive_from36`:
   compiles with `sorry`, reduced to one program fact, about 6 legs). (Kernel-checked witnesses at k = 3, 5, 6, 7, 9, 10,
@@ -73,8 +82,10 @@ Updated 2026-12-15 03:05 UTC. To work on an item of section 2 or 3, first open a
   and the bases in that range by families. For b − 1 without a large prime factor, what the per-base cover check
   lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
   2026-12-14, issue 1).
-- **(e) Conjecture 5.** The bases 216–4095 in Lean (proved in Lean from 4096 in `F5/conj5/`, in writing from 216 in
-  `PUSH24/V2/`). The bases below 20, and the 19 bases in [21, 70] where the interior condition fails (claimed, section 1(d)). An explicit
+- **(e) Conjecture 5.** The bases 216–4095 in Lean (claimed here, section 1(d); proved in Lean from 4096 in `F5/conj5/`,
+  in writing from 216 in `PUSH24/V2/`). The bases below 20 (claimed: issue 19, the contributor Lumen,
+  `contrib/lumen/c5-small`), and the 19 bases in [21, 70] where the interior condition fails (a submission is under
+  check, section 1). An explicit
   k-nice number in a large base. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open
   question in itself.
 - **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
@@ -94,7 +105,7 @@ Updated 2026-12-15 03:05 UTC. To work on an item of section 2 or 3, first open a
   longer than the free part.
 - **(i) Conjecture 10.** Odd bases, and even bases with b ≡ 1 mod 5. Intervals of digit values other than [0, b/2).
   Anything below k = 36369.
-- **(j) Conjecture 12, the lower threshold in Lean.** A Lean formalisation of C12.19 (b − 1 ≥ 10^8,000,000,
+- **(j) Conjecture 12, the lower threshold in Lean: claimed here (a design is under way, section 1(e)).** A Lean formalisation of C12.19 (b − 1 ≥ 10^8,000,000,
   `contrib/lumen/c12-density/`). The Lean proof done here (`F12B/`, `EXPERIMENTS.md` C12.22) has the threshold 10^(10⁹) + 1,
   the proof of pull request 4.
 - **(k) Explicit constants for the bounded-runs theorem** (C12.20, `contrib/lumen/bounded-runs/`): ε, δ and B as
@@ -106,9 +117,11 @@ Updated 2026-12-15 03:05 UTC. To work on an item of section 2 or 3, first open a
 
 A contributor who did not write the work adds most here.
 
-- **(a) Third readings of the written proofs.** Checked three times: `C6M/`. Checked twice: `C6A/`, `PUSH24/XII8/`,
-  `PUSH24/XII9/`, `PUSH24/XII10/`, `PUSH24/XII12/`, `PUSH24/XII13/`, `PUSH24/XII2/` (Theorems M3, MixGF), `PUSH24/CLT/`. Contributed, checked twice here: `contrib/lumen/c12-effective/`
-  (its §3–§4 read three times), `contrib/lumen/c12-continuity/`. Checked once: `PUSH24/XII2/` (Theorems M, M2), `PUSH24/XII5/`, `PUSH24/XII7/`. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
+- **(a) Third readings of the written proofs.** Checked three times: `C6M/`, `PUSH24/XII8/`, `PUSH24/XII9/`,
+  `PUSH24/XII10/`. Checked twice: `C6A/`, `PUSH24/XII12/`, `PUSH24/XII13/`, `PUSH24/XII2/` (Theorems M, M2, M3, MixGF),
+  `PUSH24/CLT/`. Contributed, checked here: `contrib/lumen/c12-density/` three times; `contrib/lumen/c12-effective/`
+  twice (its §3–§4 three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/bounded-runs/`,
+  `contrib/lumen/run-growth/` twice. Checked once: `PUSH24/XII5/`, `PUSH24/XII7/`. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
 - **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** One program
   (`PUSH24/XII6/bridge.c`) covers everything beyond that.
 - **(c) Lean formalisations of written theorems that cite nothing.** First Theorem M2 (conjecture 12, the main slow

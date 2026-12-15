@@ -4,6 +4,12 @@
 
 *Second independent check 2026-12-14 (`CHECK-B.md`, by a referee who wrote its findings before reading the first report): no error; same theorem. To be read into the text below: (G1) the resonance table (`restab.c`) and the grid bound (`thresh.py`) are computed in double precision without certified error bounds; the smallest margins are about 10⁻⁶ (Φ = 0.499999 at M = 343,547) and 3·10⁻⁵ (Lemma 8), far above rounding error for sums of this length, but the text does not say so; (S1) Lemma 5 needs the hypothesis θm > 5; (S2) §6: the orientation is fixed by the split, not chosen; (S4) primes with no generic pair still count in "largest prime with Φ ≥ ½". Note added 2026-12-14 17:30 UTC.*
 
+*Third reading 2026-12-15 (`CHECK-C.md`, 03:16 UTC note): proved as stated, no new gap. One new slip: in Lemma 7's last
+line, "M ∤ X because … M ∤ 10a" needs M > 5 (Lemma 6 assumes only M > 3; at M = 5, M | X for every pair a + c = m).
+Read M > 5 into Lemma 7; harmless, since every threshold used is far above 5. The third reading also finds that
+Theorem 2 holds for any cofactor G ≥ 1 and does not need M ∤ G (a correction to the two earlier reports, not to
+this text).*
+
 Everything below is proved here line by line, except the inputs marked **[X5.n]** (Lemma n of
 `PUSH24/XII5/PROOF.md`; the exact statements and the hypotheses I checked are in §3) and **[M2]** (Theorem M2 of
 `PUSH24/XII2/PROOF2.md`, used only to name what is left out in Theorem 3(c)). Two finite computations are part of

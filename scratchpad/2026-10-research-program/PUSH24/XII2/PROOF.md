@@ -1,5 +1,11 @@
 # XII-2: the g = 4 slow families, an effective theorem with an explicit exceptional set (2026-12-12 04:21 UTC)
 
+*Corrections 2026-12-15 03:16 UTC, from the second reading `READING-B-M.md` (proved as stated, no gap; four minor slips;
+nothing used elsewhere changes). (1) Lemma N, low end: the omitted line is R/(Q·b^(j+1)) < b^−(j+1), so the remainder does
+not change the digit. (2) Lemma Q, wrap case: at most 2 values, not 3 (corrected below; the bound is unchanged). (3) The
+Corollary's u-range holds up to 0.2M + 2√M + 16.8 integers (corrected below), still < P. (4) "Any base" in Theorem M
+tacitly assumes 4 | m, where F(m) is defined.*
+
 Everything below is proved here line by line, except the two cited inputs marked **[C12]** (the reduction to the two
 ends, and the computation through base 100,000, both from `DAN12/C12`). Every lemma has an exact check in `check.py`
 (part letters in brackets); results in `check.out`.
@@ -132,8 +138,8 @@ distinct cube digits has |I| < 4M/s; so J(x) < 4M/s and K(x) < 4M/s + 6.
 + t j² M²/s² ≡ 0 (mod M) (s | 2ti₀ + p − t and s² | M). An I with |I| ≥ 4M/s contains four consecutive such k. By
 N(ii) their F(k) mod m are 4q(i₀) + W(k) mod m, and W moves by 2/s per step, so the four values lie on an arc of length
 6/s < 1/2 of ℝ/mℤ. Then the digits ⌊f + f/m⌋ (f = F mod m ∈ [0, m)) take at most 2 values if the arc does not cross 0
-(an interval of length < 1 after scaling by b/m), and at most 3 if it does ({m − 1, m} below m, {0} above 0). Four
-positions, at most three values: a collision. ∎ [G: 222,822 quadruples, bases 1,601–200,001.]
+(an interval of length < 1 after scaling by b/m), and at most 2 if it does (the value m just below m, and 0 above 0). Four
+positions, at most two values: a collision. ∎ [G: 222,822 quadruples, bases 1,601–200,001.]
 
 ## 4. The trivial digits
 
@@ -194,7 +200,7 @@ even p. ∎ [I measures the conclusion on 1,601–20,001, below the proved range
 **Corollary (the core case).** If M = 2P with P prime (necessarily P ≡ 1 mod 3), the admissible digits are exactly
 three: m − 2 and one digit from each of the two other complementary pairs {x, m − x} of cube roots; and for each of the
 6 ordered pairs at most 2 values of u survive the digit-sum congruence (n ≡ au + cv mod m; m/2 = 4P ≡ 0 mod P forces
-n ≡ 0 or −1 mod P, a ≢ c mod P, and the u-range [L − J(c), K(a)] has length ≤ 0.2M + 2√M + 16 < P). So at most 12
+n ≡ 0 or −1 mod P, a ≢ c mod P, and the u-range [L − J(c), K(a)] holds at most 0.2M + 2√M + 16.8 integers < P). So at most 12
 words per base remain, and each has n ≡ 2 (mod 4) (Lemma 5).
 *Proof.* Cube roots of ±1 mod 4P: r ≡ ±ω^i mod P, r ≡ t mod 4: six, in three complementary pairs; Theorem M keeps the
 p-odd member of each [B checks "exactly three p-odd digits, m − 2 among them" for every M = 2P, P ≡ 1 mod 3, b ≤ 6,001]. a ≡ c (mod P) with t_a = t_c forces a = c; with t_a = −t_c it gives ω^i ≡ −ω^j, impossible. ∎

@@ -1,0 +1,57 @@
+'Lumen.Interior.binBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.zeroBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.interiorBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.bandBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.cubeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.modified' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Interior.upper : ∀ {p r : ℕ}, 0 < p → 0 < r → ∀ (c : ℕ), (Lumen.Interior.bin p r c).card ≤ r
+@Lumen.Interior.lower : ∀ {p r : ℕ}, 0 < p → r ≤ (Lumen.Interior.bin p r 0).card + 2 * (r / (p + 1)) + 1
+@Lumen.Interior.bandBounds : ∀ {p r : ℕ},
+  19 ≤ p →
+    p ≤ 3 * r →
+      ∀ (c : ℕ), (↑p - 1) * Lumen.Interior.band p r c ≤ 1 ∧ ↑p - 3 ≤ ↑p * ((↑p - 1) * Lumen.Interior.band p r 0)
+@Lumen.Interior.cubeBounds : ∀ {p r t : ℕ},
+  19 ≤ p →
+    p ≤ 3 * r →
+      p ≤ 3 * t →
+        ∀ (c : ℕ), (↑p - 1) * Lumen.Interior.cube p r t c ≤ 1 ∧ ↑p - 3 ≤ ↑p * ((↑p - 1) * Lumen.Interior.cube p r t 0)
+@Lumen.Interior.modified : ∀ {p r t : ℕ},
+  19 ≤ p →
+    p ≤ 3 * r →
+      p ≤ 3 * t →
+        ∀ {s w i : ℚ},
+          237 / 2000 ≤ s →
+            s ≤ 1 / 8 →
+              (↑p - 1) * w ≤ 67 / 64 →
+                0 ≤ i →
+                  ∀ (c : ℕ),
+                    1 / (2 * (↑p - 1)) ≤ Lumen.Interior.outer p r t s c ∧
+                      1 / (2 * (↑p - 1)) ≤ Lumen.Interior.central p r t s c + 1 / 20 * (i - w) ∧
+                        (1 - s) * Lumen.Interior.outer p r t s c + s * Lumen.Interior.central p r t s c =
+                          if c = 0 then Lumen.Interior.target p r t
+                          else (5 / (↑p + 1) - 3 * Lumen.Interior.cube p r t c) / 2
+def Lumen.Interior.bin : ℕ → ℕ → ℕ → Finset ℕ :=
+fun p r c => {i ∈ Finset.range (p * r) | ¬p ∣ i ∧ (p + 1) * i / (p * r) = c}
+def Lumen.Interior.band : ℕ → ℕ → ℕ → ℚ :=
+fun p r c => ↑(Lumen.Interior.bin p r c).card / ((↑p - 1) * ↑r)
+def Lumen.Interior.cube : ℕ → ℕ → ℕ → ℕ → ℚ :=
+fun p r t c => (2 * Lumen.Interior.band p r c + Lumen.Interior.band p t c) / 3
+def Lumen.Interior.target : ℕ → ℕ → ℕ → ℚ :=
+fun p r t => 5 / (↑p + 1) - 3 * Lumen.Interior.cube p r t 0
+def Lumen.Interior.X : ℕ → ℕ → ℕ → ℚ :=
+fun p r t => 10 * Lumen.Interior.target p r t / 17
+def Lumen.Interior.Y : ℕ → ℕ → ℕ → ℚ → ℚ :=
+fun p r t s => (Lumen.Interior.target p r t - (1 - s) * Lumen.Interior.X p r t) / s
+def Lumen.Interior.central : ℕ → ℕ → ℕ → ℚ → ℕ → ℚ :=
+fun p r t s c => if c = 0 then Lumen.Interior.Y p r t s else (1 - Lumen.Interior.Y p r t s) / (↑p - 1)
+def Lumen.Interior.outer : ℕ → ℕ → ℕ → ℚ → ℕ → ℚ :=
+fun p r t s c =>
+  if c = 0 then Lumen.Interior.X p r t
+  else ((5 / (↑p + 1) - 3 * Lumen.Interior.cube p r t c) / 2 - s * Lumen.Interior.central p r t s c) / (1 - s)
+'RefereeA.instance_b20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeA.outer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

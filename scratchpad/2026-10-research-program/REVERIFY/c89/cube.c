@@ -24,6 +24,11 @@
 #error B
 #endif
 #define HD (B - 24)
+#ifdef HITONLY
+#define MAXREP 0 /* stop at the first repeat: hits only, near misses not listed */
+#else
+#define MAXREP 1
+#endif
 typedef unsigned __int128 u128;
 typedef uint64_t u64;
 
@@ -136,13 +141,13 @@ int main(int argc, char **argv) {
                 u64 em = e & 0xffffffffull;
                 reps += (e >> 32) + __builtin_popcountll(mask & em);
                 mask |= em;
-                if (reps > 1) { alive = 0; break; }
+                if (reps > MAXREP) { alive = 0; break; }
             }
             if (alive) while (D > 0) {
                 u64 em = T1[x % B]; x /= B; D--;
                 reps += __builtin_popcountll(mask & em);
                 mask |= em;
-                if (reps > 1) { alive = 0; break; }
+                if (reps > MAXREP) { alive = 0; break; }
             }
         }
 #ifdef DIAG
@@ -151,14 +156,14 @@ int main(int argc, char **argv) {
             if (memcmp(&e, &c, sizeof e)) { fprintf(stderr, "MISMATCH limbs n=%llu\n", (unsigned long long)nn); return 4; }
             chk = chk * 1000003ull + c.l[0] + 7 * c.l[1] + 13 * c.l[2];
             int cl = classify(&e);
-            if ((cl >= 0) != alive) { fprintf(stderr, "MISMATCH verdict n=%llu\n", (unsigned long long)nn); return 4; }
+            if ((cl >= 0 && cl <= MAXREP * 3) != alive) { fprintf(stderr, "MISMATCH verdict n=%llu\n", (unsigned long long)nn); return 4; }
         }
 #endif
         if (alive) {
             N3 e = cube_exact(nn);
             if (memcmp(&e, &c, sizeof e)) { fprintf(stderr, "MISMATCH limbs n=%llu\n", (unsigned long long)nn); return 4; }
             int cl = classify(&e);
-            if (cl < 0) { fprintf(stderr, "MISMATCH class n=%llu\n", (unsigned long long)nn); return 4; }
+            if (cl < 0 || cl > MAXREP * 3) { fprintf(stderr, "MISMATCH class n=%llu\n", (unsigned long long)nn); return 4; }
             if (cl == 0) hits++; else if (cl == 1) r0++; else if (cl == 2) rmax++; else roth++;
             printf("X %llu %d\n", (unsigned long long)nn, cl);
         }

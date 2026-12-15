@@ -181,11 +181,11 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
                                         "contrib-checks/BRIEF-CHECK.md",
                     # readings and designs in progress since 2026-12-15 02:50 (remove each when its report is in and read):
-                    "PUSH24/XII2/readB-M/", "PUSH24/XII2/readB-M2/", "PUSH24/XII5/checkB", "PUSH24/XII5/CHECK-B",
+                    
                     "PUSH24/XII7/checkB", "PUSH24/XII7/CHECK-B", "C6A/checkC", "C6A/CHECK-C",
-                    "PUSH24/XII8/checkC", "PUSH24/XII8/CHECK-C", "PUSH24/XII9/checkC", "PUSH24/XII9/CHECK-C",
-                    "PUSH24/XII10/checkC", "PUSH24/XII10/CHECK-C", "PUSH24/XII12/checkC", "PUSH24/XII12/CHECK-C",
-                    "PUSH24/XII13/checkC", "PUSH24/XII13/CHECK-C", "contrib-checks/pr12/C/", "contrib-checks/pr12/CHECK-C",
+                    
+                    
+                    "PUSH24/XII13/checkC", "PUSH24/XII13/CHECK-C", 
                     "PUSH24/BRIEF-READING.md", "F6R/BLUEPRINT-F6R", "F6R/scratch-6rb-snapshot/")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",

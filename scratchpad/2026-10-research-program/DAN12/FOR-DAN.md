@@ -21,7 +21,7 @@ m blocks with a wider range (`PUSH24/L/ladder/`), and lower base thresholds for 
 (`PUSH24/T/digitsum-low/`); with a model-based framing remark on conjecture 2; and (added later still) the
 uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 for conjecture 6
 (`PUSH24/E/edge/`); and a partial theorem on conjecture 12 for its main slow family, first outside an explicit exceptional set and then
-(Theorem M2) in every base (written proofs, checked once; `PUSH24/XII2/`; conjecture 12 is not proved); a central
+(Theorem M2) in every base (written proofs, checked twice; `PUSH24/XII2/`; conjecture 12 is not proved); a central
 limit theorem for the number of distinct digits of a root (written proof, checked once; `PUSH24/CLT/`); and three
 partial theorems on conjecture 5 (written proofs, checked once, and since then proved in Lean and audited;
 `PUSH24/V/`, `PUSH24/V/knice/`), and then conjecture 5 itself, `conj5` as stated with b₀ = 216, by a construction
@@ -31,7 +31,7 @@ b₀ = 4096, audited (`F5/conj5/`); and
 (degree 2), 2^166 (degree 3), 2^848 (degree 4) (`PUSH24/T/digitsum-low/`); and (added 2026-12-13) for conjecture 12, no nice two-run root in any base b with b − 1 a prime ≥ 6,880,923
 (written proof, checked once, with an exact computation; `PUSH24/XII7/`; and, added 2026-12-14, for b ≥ 2²⁴ in Lean and
 audited, `F12/conj12p/`); with the computation to 1,000,000 this leaves the bases with b − 1 prime between 1,000,000 and 6,880,923 uncovered, so the conjecture is not yet established even for every base with b − 1 prime; and (added 2026-12-14) for every base
-b = 9M + 1 with M prime ≥ 10⁶ (written proofs checked twice, with computations; `PUSH24/XII9/`, `PUSH24/XII10/`), the bases
+b = 9M + 1 with M prime ≥ 10⁶ (written proofs checked three times, with computations; `PUSH24/XII9/`, `PUSH24/XII10/`), the bases
 with 111,119 ≤ M ≤ 999,983 not yet run; and (added 2026-12-14) for every base b = 3M + 1 with M prime ≥ 3,700,000 (written proofs checked twice, with
 computations; `PUSH24/XII12/`, `PUSH24/XII13/`), the bases with 333,334 ≤ M < 3,700,000 not yet computed; and (added
 2026-12-14) the constructive form of conjecture 6 for every base
@@ -1029,12 +1029,13 @@ minimum deficit 0.245·b at b = 200, and class-word deficits at least 0.30·b up
 faithful incorporation of the reports, no statement, hypothesis or constant changed; a formaliser should use the
 revised text. No human has read it.
 
-**A lower threshold with an explicit deficit: contributed by Lumen (written proof, checked twice here, 2026-12-14;
+**A lower threshold with an explicit deficit: contributed by Lumen (written proof, checked three times here, 2026-12-14;
 `contrib/lumen/c12-density/`, pull request 12; reports `contrib-checks/pr12/`; not formalised).** In the wording of the
 two reports: for m = b − 1 ≥ 10^8,000,000 (any factorisation), L = ⌈b/5⌉, 1 ≤ a ≤ m, 0 ≤ c ≤ m, u, v ≥ 1, u + v = L,
 the root [a]^u[c]^v has D ≤ (1 − 10^(−700,000))·b; hence no nice number whose root has at most two runs in any base
 with b − 1 ≥ 10^8,000,000. Both referees: proved as stated, no gap, slips only; both note that the conditions close
-from about 10^7,692,000, and the stated threshold is what is recorded. The Lean files prove auxiliary lemmas only. No
+from about 10^7,692,000, and the stated threshold is what is recorded. A third reading (`contrib-checks/pr12/CHECK-C.md`)
+found no gap and that the inequality actually binding needs only m ≥ 10^7,445,856. The Lean files prove auxiliary lemmas only. No
 human has read it.
 
 **Beyond conjecture 12: the number of runs of a nice number (two contributed theorems by Lumen, each checked twice
@@ -1048,7 +1049,7 @@ b − 1 < 10^(10^(30(k+1)³)) (k = 1: 10^(10^240); k = 2: 10^(10^810), weaker th
 proved, with six one-line gaps filled between the two reports, no constant changed; both find that about 20(k+1)³
 would do in place of 30(k+1)³. It uses neither (1) nor the lower threshold above. No human has read them.
 
-**A partial theorem for the main slow family (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
+**A partial theorem for the main slow family (written proof, checked twice (second reading 2026-12-15), 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
 `PUSH24/XII2/PROOF.md` §0 and §5, with m = b − 1 and [a]^u [c]^v the number of u digits a followed by v digits c:
 "Let 4 | m, M = m/4. F(m) is the set of x = 2r with 0 < r < 2M and r³ ≡ t (mod 2M) for some t ∈ {±1, ±2}; put
 p = (r³ − t)/(2M) ∈ ℤ." (Then x³ = P·m + τ with τ = 8t ∈ {±8, ±16} and 4 | P; t_x and p_x are the t and p of the
@@ -1075,7 +1076,7 @@ reduction, re-checked the theorem directly in every relevant base up to 100,001 
 end-passing words, none nice) and the wall lemmas on 1.68 million walls (`PUSH24/XII2/CHECK.md`); it did not re-run
 the computation for words with a digit outside F(m). No human has read it.
 
-**Theorem M2: the main slow family in every base (written proof, checked once, 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000, on Theorem M and on a finite certificate; it
+**Theorem M2: the main slow family in every base (written proof, checked twice (second reading 2026-12-15), 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000, on Theorem M and on a finite certificate; it
 does not settle the conjecture).** From `PUSH24/XII2/PROOF2.md`: "**Theorem M2.** In every base b, no nice two-run
 number [a]^u [c]^v has both digits a ≠ c in F(m) (the g = 4, τ ∈ {±8, ±16}, 4 | P family of `PROOF.md` §0). There is no
 residual range." This closes the exceptional set 𝓔 of Theorem M for this family. The proof: Lemma T (a transverse
@@ -1271,7 +1272,7 @@ digits g = 3 and τ = ±9, and 108 with both digits g = 9 and 2x³ ≡ ±27 (the
 1,000,000 by the second program only. The raw per-base outputs (91 MB) are not published; `RUN-1E6.md` gives the
 commands that regenerate them.
 
-**Theorem 3, the middle theorem (written proof, checked twice, 2026-12-14; not in Lean; it closes no base above 10⁶).**
+**Theorem 3, the middle theorem (written proof, checked three times, 2026-12-14; not in Lean; it closes no base above 10⁶).**
 From `PUSH24/XII8/PROOF.md` in the wording of its check (`PUSH24/XII8/CHECK.md`): let G ∈ {3, 8, 9}, m = b − 1 = G·M
 with M a prime (M > 3), L = ⌈b/5⌉, n = [a]^u [c]^v with u + v = L and w = min(u, v), and a ≠ c both in the class
 𝒦_G(m): for G = 3, gcd(x², m) = 3 and x³ ≡ ±9 (mod 3m); for G = 8, gcd(x², m) = 4 and x³ ≡ ±8 or ±24 (mod 4m); for G =
@@ -1306,7 +1307,7 @@ bases: about 175,700 (word, split) instances, including every admissible split a
 witness confirmed by an exact digit routine and Φ < ½. Not checked: Theorem M2, the exact runs, three bases cut by a
 time limit, the table over its full range. Against the first check: no disagreement of substance.
 
-**The bases b = 9M + 1, M prime: a reduction (written proof, checked twice, 2026-12-14; Corollary 5 computed; not in
+**The bases b = 9M + 1, M prime: a reduction (written proof, checked three times, 2026-12-14; Corollary 5 computed; not in
 Lean).** The goal set for this line, a complete theorem for every prime M ≥ M₀, was not reached. From
 `PUSH24/XII9/PROOF.md`, in the wording of its check (`PUSH24/XII9/CHECK.md`), with m = 9M and E = ⌈0.0885·m⌉:
 **Proposition A**: for M ≥ 10⁶ prime, a digit x with M ∤ x and J(x) ≥ E or K(x) ≥ E lies in one of 17 classes (q⁰; ±t)
@@ -1342,7 +1343,7 @@ threshold); Theorem W at the edge of its hypothesis on 175 digits (largest run/b
 no digit outside 𝒦₉ with an end ≥ E. Not checked: the cited inputs, the probe sieve and Computation R beyond five
 bases, the kill test, §§8–10. Against the first check: no disagreement.
 
-**The bases b = 9M + 1, M prime ≥ 10⁶: conjecture 12 holds (written proofs, each checked twice, with exact computations
+**The bases b = 9M + 1, M prime ≥ 10⁶: conjecture 12 holds (written proofs, each checked three times, with exact computations
 that are part of the result; 2026-12-14; `PUSH24/XII10/`; not in Lean).** In the wording of the check
 (`PUSH24/XII10/CHECK.md`), with E = ⌈177m/2000⌉: **Theorem A** (exact counting, the five residual classes with 3 | x):
 for a prime M ≥ M_A every digit of the class has both ends ≤ E − 1, with M_A = 1,552,263 for (2; ±3), 16,161,395 for
@@ -1445,15 +1446,15 @@ Not checked by it: (H), the cited inputs, the exceptional computations and the b
 A3 thresholds. Range A is checked by neither (verified by separate code). No human has read it.
 
 **What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII13/` and the contributed bound): only finitely many
-bases: none with b − 1 ≥ 10^8,000,000 (contributed proofs, checked twice: 10^(10⁹), then 10^8,000,000 with an explicit
-deficit), every base ≤ 1,000,000 by exact computation; in the
+bases: none with b − 1 ≥ 10^8,000,000 (contributed proofs: 10^(10⁹), checked twice, then 10^8,000,000 with an explicit
+deficit, checked three times), every base ≤ 1,000,000 by exact computation; in the
 finite range between, only the following families are settled from a threshold, and a bound small enough for a
 computation to meet is open. Within that range: (1) prime m: only the finite range 1,000,000 < m < 6,880,923 remains, by computation (the validated program above reaches it; about 2,100 core-hours to 8·10⁶ measured); above it, b ≥ 2²⁴ is in Lean (audited) and 6,880,923 ≤ m ≤ 2²⁴ − 2 is a written proof checked once, with an exact computation; (2) m = g·M with M prime and g ≥ 2: the classes are named (Theorem C), and the sharp law for their ends, at
 most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for m/g prime, exhaustively to b = 30,001,
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
 so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
-both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked twice; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
+both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
 complete proof needs the whole finite range below 10^8,000,000: by a smaller bound, by families, or both; for the bases
 with b − 1 prime it is within reach, by the computation in (1).
 

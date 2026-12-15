@@ -1,0 +1,40 @@
+Constraints on log10 m (largest first):
+     7,692,000.000  §4 H=T^2564: stated m>=H^300
+     7,445,856.000  §4 H=T^2564 S-modes: A<=m^(1/12) [stated hypothesis; used as (1/2)m^(-1/12) <= 1/(2A)]
+     5,769,000.602  §4 H=T^2564: 4H^225<b
+     2,015,306.477  §4 H=T^2564 S-modes: 300KGA^3<m
+     1,912,746.408  §4 H=T^2564 S-modes: 256G^2A^3<m
+       775,611.129  §4 H=T^2564 S-modes: 2m^(-4/5)<=1/(4A)
+       430,752.000  §4 H=T^2564 h0: A<=m^(1/12) [stated hypothesis; used as (1/2)m^(-1/12) <= 1/(2A)]
+       307,680.000  §4 H=T^2564 S-modes: G<=m^(1/12)
+       307,680.000  §4 H=T^2564 h0: G<=m^(1/12)
+       158,970.408  §4 H=T^2564 h0: 256G^2A^3<m
+        95,880.000  5.2 X_1: G<=m^(1/12)
+        95,880.000  5.2: G^12 (G=T^799)
+
+binding (text as written): §4 H=T^2564: stated m>=H^300 -> 7692000
+margin at 10^8,000,000: log10(m / bound) = 308000
+binding among inequalities actually used: §4 H=T^2564: 4H^225<b -> 5769000602201/1000000
+margin at threshold for that one: 2230999397799/1000000
+sharp (bypass m^(-1/12)): log10 m >~ 6,204,976.7
+
+delta constraints (log10 of lhs, must be <= 0):
+  3 H^3 delta <= H^-22 : -58999.5227
+  9 delta <= H^-24/10  : -84638.0456
+  3 delta <= 1/A (A=T^27): -699729.5227
+  largest admissible log10 delta from first: -641000.4773
+  H^-0.178 < 19/400 at H=T: True
+
+2*6*403^2 = 1948908 < C_*: True
+1+2/(r*-1) with r*=202/201: 403
+2/r* == 1+1/p*: True
+forcing: -9.895347474747474 >= -12.6988 True
+forcing: -263.9256505050505 >= -269.6988 True
+5.1: q<= 256000000000000000000000000000000000000000000  2*tau bound 64000000000000000000000000000000000000000000 <= H^5=1e50: True
+5.2 ends: 256*T^(51+81) <= T^133: True
+gcd(X1) bound 35*T^(2*266+266)=35T^798 <= T^799
+r,K <= 256 T^880 <= T^881; B'=3qr <= 3T^(266+881)=3T^1147<=T^1148
+D exp 2562 (text 2562)  Z exp 2295 +log 3 -> 2296 (text 2296)
+entries: ZU 2562 qC^2 2562 B'VC 2562 ZV 2562
+E_X <= 64 T^2562 <= T^2563; H=T^2564; blocks 5+9T^2562; (5+9T^2562)C_* +1 <= T^2564: True
+q,|tau| <= H^5 in 5.2: 2563 <= 5*2564

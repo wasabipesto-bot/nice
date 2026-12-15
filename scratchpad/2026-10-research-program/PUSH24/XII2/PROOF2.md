@@ -1,5 +1,12 @@
 # XII-2, round 2: the g = 4 family is dead in every base (2026-12-12 06:14 UTC)
 
+*Corrections 2026-12-15 03:16 UTC, from the second reading `READING-B-M2.md` (proved as stated, no gap; five numeric
+slips). Each was checked against the inequality that uses it; every margin is far larger than the correction, so
+nothing downstream changes: (1) R0(a): the tail is 4(j − 1)/m + 4/m², not < 4(j − 1)/m; still < 1 for j ≤ 0.6M.
+(2) H1 box floor: upper end 1.98514 (< 2, so D = 4z̄ + 1 still). (3) Lemma Ω step 4: ρ ≤ 0.71012 (≤ 0.72 and ≤ 0.8 as
+used). (4) R6, (C, D) with t = −1: erosion 2·0.04186; 0.1398 − 0.08372 = 0.0561 > 0.05. (5) Circular case: hole
+0.03594; 0.80203 + 0.2439 − 0.03594 = 1.00999 > 1.*
+
 **Theorem M2.** In every base b, no nice two-run number [a]^u [c]^v has both digits a ≠ c in F(m) (the g = 4,
 τ ∈ {±8, ±16}, 4 | P family of `PROOF.md` §0). There is no residual range.
 
@@ -206,7 +213,7 @@ ends leaves width 0.25644.
      - If ‖δ‖₄ ≤ 0.79, the pair (bot, ntop) has ρ ≤ 0.79 + 1/P.
      - Otherwise {2A*, 2C*} = {s + δ, s − δ} (mod 4), and one of them is within 0.71 + 1/(2P) of 4ℤ:
        ‖1.5 − ‖δ‖₄‖₄ ≤ 0.71 for ‖δ‖₄ ∈ (0.79, 2]. That gives the pair (top, ntop) (2A* − ε/P) or (bot, nbot)
-       (2C* − ε/P) with ρ ≤ 0.7101.
+       (2C* − ε/P) with ρ ≤ 0.71012.
 
    So some listed pair has ρ ≤ 0.8. [W: on all 4,048 primes P ≡ 1 (mod 3) in [12,500, 100,000), both orders,
    (4), (5) and ρ ≤ 0.748.]
@@ -237,7 +244,7 @@ intersect.]
 
 *Proof.*
 (a) We have (x/m)² = 1 − 4/b + Σ_{n≥2} 4(n − 2) b^{−n}. The tail after digit j is 4Σ_{i≥1}(j − 2 + i)b^{−i}
-    = 4(j − 2)/m + 4b/m² < 4(j − 1)/m < 1 for j ≤ 0.6M, and 4(j − 2) < b. The low end is XII Theorem A (`PUSH24/XII/NOTES.md` §3):
+    = 4(j − 2)/m + 4b/m² = 4(j − 1)/m + 4/m² < 1 for j ≤ 0.6M, and 4(j − 2) < b. The low end is XII Theorem A (`PUSH24/XII/NOTES.md` §3):
     4/m² − 4/m + 1 = 9 + Σ_{k≥1}(4k + 8)b^k, with coefficients < b for k ≤ (m − 8)/4.
 (b) Lemma N(ii) gives q(k) = −k² + (p + 1)k ≡ −k² + 4k (mod M) and W(k) = 4M − 8 + W′ with
     W′ = 2 + (3 − 2k)/M − 1/(2M²). So F ≡ 4z̄ + W′ (mod m), with 0 ≤ 4z̄ + W′ < m, and
@@ -246,7 +253,7 @@ intersect.]
 k, every 60th core prime.]
 
 **Box floors (from R0(b)).**
-- H1: k/M ∈ (0.15, 0.29) and z̄/M ∈ (0.005, 0.285): the floor argument lies in (1.425, 1.9851), so D = 4z̄ + 1.
+- H1: k/M ∈ (0.15, 0.29) and z̄/M ∈ (0.005, 0.285): the floor argument lies in (1.425, 1.98514), so D = 4z̄ + 1.
 - H2: z̄/M ∈ (0.61, 0.90): (2.03, 2.601), so D = 4z̄ + 2.
 - L (low): s/M ∈ (0.15, 0.29) and z̄₋/M ∈ (0.715, 0.96): (3.015, 3.541), so D = 4z̄₋ + 3.
 
@@ -271,17 +278,17 @@ of the three segments not carried by m − 2's square (the resonant one is top i
 3. **Pairs.** If ρ ≤ 0.72, the good arc has length ≥ 0.28 − 8/M.
    - (ω, C) and (ω, D): use the longer piece, as in Lemma Ω. ℓ/M ranges over ≥ (|1 − 2t| + N′)·0.25644 ≥ 1.0258,
      respectively (2 + N′)·0.25644.
-   - (C, D), t = −1: the z-error is 0.041741. The piece of length ≥ 0.1398 eroded by 2·0.04182 is still > 0.05, and
+   - (C, D), t = −1: the z-error is 0.041741. The piece of length ≥ 0.1398 eroded by 2·0.04186 is still > 0.05, and
      ℓ/M ranges over ≥ 35·0.25644.
    - (C, D), t = 1, **the circular case**: the relation is (2, −1, 1), so γ = 1 and g | M. Both ℓ/M (mod 1) and the
      solution set are invariant under Z ↦ Z + M, since (0, 0, M) ∈ 𝓛. So work on the circle.
      - Positions eroded by 0.010328 give an interval X of length 2·0.26734 + 0.26734 = 0.80203.
      - The good arc eroded by 0.017889 at each end has length ≥ 0.2439. Remove from it the hole
        (−0.017889 − 2/M, 0.017889 + 2/M) around Z₂ = 0, so that the solution's reduced Z₂ ∈ [2, M − 2] ⊂ [1, M − 2], the range the criterion needs. The hole
-       has width ≤ 0.0359 < |X|.
+       has width ≤ 0.03594 < |X|.
      - The two pieces A₁, A₂ satisfy X + A₁ ∪ X + A₂ = X + (arc), because the hole is shorter than X. That is an
        arc of length ≥ 0.80203 + 0.2439 > 1, i.e. all of ℝ/ℤ (if the hole meets only one end, the length is
-       ≥ 0.80203 + 0.2439 − 0.0359 > 1).
+       ≥ 0.80203 + 0.2439 − 0.03594 > 1).
      - So some plane value is attained in the eroded set, and Cov3 gives a collision. ∎
 
 **Lemma R7 (configuration (7)).** Under R6, sort the intercepts x < y < z. Then x + y + z = 8 ± 1/M,
