@@ -68,7 +68,7 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
 | **A second nice number by design** (the heuristic expects nice numbers in plenty only from about base 130) | [P/M] Generic n has no locality; carry-free forms run into a digit-sum identity on an elliptic curve; rational-type n gives designed digits for n² but the digits of n³ are quadratic expressions that cannot be the complement. Measured at bases 17–329: periodic n make squares with no repeated digit, and the windows of the cube are independent of them; the best structured n at bases 100–160 miss 22 % of the digits; the Q = b + 1 family has odds e^(−0.2b) per member and only 2b members | CX.0, CX.2; `CX/NOTES.md` |
 | **How much must be controlled** | [M/J] Any constructive method must control about 90 % of the output digits before it gambles; the two ends give 40 %; every local move on n scrambles 60 % of the outputs; the best sparse family found controls 53 % and exists only above base 1,808. Sampling at bases 62–200 shows a small excess of repeated digits (+0.16 to +0.38 pairs), no bias in favour | BX.2 (2026-11-21); `BX/ROUND2.md` |
 
-For the **existence form** of conjecture 6: the written proof's method stops at θ < 0.6386; the Lean route of `PUSH24/E/edge/` reaches 0.6405 (its limit is 0.64053). Prescribing all but two of
+For the **existence form** of conjecture 6: the written proof's method stops at θ < 0.6386; the Lean route of `PUSH24/E/edge/` reaches 0.6405 (its limit is 0.64053). Contributed written proofs (C6E.1, C6E.2) reach every θ < 0.7793 by other routes, for all sufficiently large b (threshold not evaluated). Prescribing all but two of
 the root's digits measures 0.659·b–0.663·b at bases 49–85, but the equidistribution argument needs the free part
 of the root to be longer than the prescribed part, so that is not proved (`C6/NOTES.md`, `FINDINGS.md`).
 
@@ -132,6 +132,9 @@ certificates raise the share near 9·10⁶ only from 21.4 % to 33.2 %. Fails as 
 usable as a pre-filter (C12.14; its lemmas are not independently checked).
 
 ## 3a. Conjecture 3: assessed, out of reach of these tools
+
+A contributed partial result exists since 2026-12-15 (C6E.2, `contrib/lumen/middle-alphabet/`, checked twice): a
+reserved-alphabet construction for all sufficiently large b; it gives neither clause of the conjecture in full.
 
 The statement (from the Lean form, which agrees with the prose): for large b = 2ᵏ with 4 ∤ k, at least
 e^(−0.85b)·|A_b| roots have their b − L exterior letters distinct (all of n², and the cube outside positions

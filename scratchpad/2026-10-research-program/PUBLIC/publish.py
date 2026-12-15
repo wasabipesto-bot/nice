@@ -154,7 +154,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C12.25", "C6E.1", "C6E.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -196,8 +196,8 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "PUSH24/BRIEF-READING.md", "F6R/BLUEPRINT-F6R", "F6R/scratch-6rb-snapshot/", "F6R/scratch-6rb-logs/",
                     "F6R/conj6r/", "F6R/referee/", "F6R/REFEREE.md", "F6R/extract_statements.py",
                     # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):
-                    "contrib-checks/pr20/", "contrib-checks/pr22/", "contrib-checks/pr24/", "contrib-checks/pr26/",
-                    "contrib-checks/pr28/", "contrib-checks/pr30/", "contrib-checks/ASSIGNMENTS-2026-12-15.md")
+                    "contrib-checks/pr20/C/", "contrib-checks/pr20/CHECK-C", "contrib-checks/pr24/C/", "contrib-checks/pr24/CHECK-C", "contrib-checks/pr26/",
+                    "contrib-checks/ASSIGNMENTS-2026-12-15.md")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",
@@ -275,6 +275,7 @@ RULES = [
     (re.compile(r"\bChecker: " + MODEL + r", "), "Checker: an agent, "),
     (re.compile(r"\b(a|an|A|An) " + MODEL + r" (\w+)"), _article),
     (re.compile(r" ?\(" + MODEL + r"\)"), ""),
+    (re.compile(r" ?\(Claude " + MODEL + r"(?: \d+(?:\.\d+)?)?\)"), ""),
     (re.compile(r"\(" + MODEL + r" \d+(?:\.\d+)?, "), "("),
     (re.compile(r"\(" + MODEL + r", "), "("),
     (re.compile(r"\(" + MODEL + r"; "), "("),

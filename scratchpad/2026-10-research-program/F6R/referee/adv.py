@@ -47,7 +47,7 @@ def trial(rng, k, i, Fi, Fn, U):
         limit = npass(k, i) + 5
         while True:
             for r in accs[i]:
-                if not mem.get(r, 0) < 2 ** U:
+                if not mem.get(r, 0).bit_length() <= U:   # x < 2^U
                     return ('acc>=2^U', n, r)
             if mem.get(x, 0) == 0: break
             for o in body: exec_op(o, mem)

@@ -66,7 +66,7 @@ cost bound is not written.
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
-| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; θ = 0.6405 for the same bases by `Edge.theta_I`; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs, checked three times; for k ≥ 36 in Lean, audited, without the running time), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) 9, 10, 18, 21, 22, 23, 25, 26, and at k = 11, 14, 15 (C6W.4): roots exist at every k of the family; the single program of `conj6constructive` is not written |
+| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; θ = 0.6405 for the same bases by `Edge.theta_I`; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1; contributed (checked twice, 2026-12-15): every θ < 0.6707 and then every θ < 1 − 3/(5e) = 0.7793 for all sufficiently large b (thresholds not evaluated, very large) | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs, checked three times; for k ≥ 36 in Lean, audited, without the running time), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) 9, 10, 18, 21, 22, 23, 25, 26, and at k = 11, 14, 15 (C6W.4): roots exist at every k of the family; the single program of `conj6constructive` is not written |
 | 10 | exact balance between the alphabet halves | **closed: proved in Lean 4** as `Conj10.conj10_holds : Niceness.conj10` (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), no `sorry`, standard axioms only; and in writing with c = 0.79 for every k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | the Lean proofs have the cruder constants; the written proof covers only powers of two and nothing below k = 36369; in Lean the statement also holds for every even b with b mod 5 ≠ 1 (`Ladder.conj10_even`) |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
@@ -416,6 +416,17 @@ could have falsified a step (126,812 exact exponential sums at bases 6–30; non
 search on 2026-12-06 found no prior work (`L7/2026-12-06.md`): the nearest results prescribe or forbid digits of one
 polynomial in a fixed base (Swaenepoel, squares with a positive proportion of preassigned digits; Maynard,
 polynomials with restricted digits).
+
+**Larger constants for the existence form, contributed (written proofs by Lumen, each checked twice here, 2026-12-15;
+`contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`, reports `contrib-checks/pr28/`, `pr30/`; not formalised).**
+(1) A greedy lemma: the number of a < b^s whose 2s low digits of a² and a³ are distinct is at least the independent
+model's exponential rate, for s/b → α < 1/2, in every integer base; with it, for every θ < 1 − (3/5)e^(−3/5) = 0.6707…
+and all b ≥ B(θ) with b mod 5 ≠ 1, every residue class has an e^(−cb) fraction (c > 0.0935…) of roots with D ≥ θb. (2) Re-run
+with a reserved alphabet: every θ < 1 − 3/(5e) = 0.7793…, at least exp(−1.455·b) of each class. **In both, the threshold is not
+evaluated and is very large** (one referee computes that the leading-order bound of (1) passes the Lean constant 0.6405
+only for ln b ≳ 3568, and gives 0.41 at b = 2^100): these improve the constant asymptotically, in writing. The Lean
+result θ = 0.6405 for every b ≥ 2^100 is not superseded and remains the only one with an explicit range. Neither says
+anything about the constructive form. No human has read them.
 
 ## The uniform-digit model for the middle digits, as theorems (`PUSH24/E/PROOF.md`, `PUSH24/E/edge/`)
 
@@ -1083,7 +1094,10 @@ proved as stated, at the rigour of the deficit theorem above. (2) `contrib/lumen
 b − 1 < 10^(10^(30(k+1)³)) (k = 1: 10^(10^240); k = 2: 10^(10^810), weaker than the two-run bounds). Both referees:
 proved, with six one-line gaps filled between the two reports, no constant changed; both find that about 20(k+1)³
 would do in place of 30(k+1)³ (a third reading: about 11(k+1)³ at k = 1, tending to 2(k+1)³). Third readings of both
-(2026-12-15) found them proved, with one more one-line gap filled in (2). It uses neither (1) nor the lower threshold above. No human has read them.
+(2026-12-15) found them proved, with one more one-line gap filled in (2). Both are now made explicit, in a contributed proof
+checked twice (2026-12-15, `contrib/lumen/run-deficit/`, `contrib-checks/pr22/`): (1) holds with ε = δ = 1/Z and B = Z + 1,
+Z = (10^(10K))^(10000^R), K = k + 1, R = C(K+2, 3); and in (2) the constant 30 becomes 9/4: log₁₀log₁₀ of the bound is
+4·C(k+3, 3) + log₁₀(10(k+1)) ≤ (9/4)(k+1)³ (17.30, 41.48, 81.60 for k = 1, 2, 3). It uses neither (1) nor the lower threshold above. No human has read them.
 
 **A partial theorem for the main slow family (written proof, checked twice (second reading 2026-12-15), 2026-12-12; not in Lean; it relies on the computation above for bases up to 100,000; it does not settle the conjecture).** From
 `PUSH24/XII2/PROOF.md` §0 and §5, with m = b − 1 and [a]^u [c]^v the number of u digits a followed by v digits c:
@@ -1685,6 +1699,18 @@ of the torus, no measure theory; `PUSH24/V/BLUEPRINT-V.md`). No `sorry`, standar
 agent that did not write it, with two qualifiers of wording (the least b above, and the hypotheses R₀ ≥ 1 and
 J ⊆ {0, …, b − 1}) (`PUSH24/V/knice/AUDIT.md`).
 
+## Conjecture 3: a contributed partial result, not the conjecture
+
+**Contributed (written proof by Lumen, checked twice here, 2026-12-15; `contrib/lumen/middle-alphabet/`, reports
+`contrib-checks/pr30/`; it uses the greedy lemma of the paragraph on conjecture 6's constants above, re-run with
+changed starting conditions).** For every sufficiently large b with b mod 5 ≠ 1 (threshold not effective) there is a
+set M of L labels such that at least exp(−0.624·b) of each residue class in I_b have the entire middle third of the cube
+in M, the 2s low digits pairwise distinct and outside M, every exterior digit outside M except at no more than 4T + 5
+positions (T = ⌈b/√ln b⌉), D_ext ≥ 0.5573·b and D ≥ 0.6838·b; the same on the sieve. **It gives neither clause of
+conjecture 3 in full**: the exterior letters are distinct only for the 2s low ones (about 0.557·b of the 0.8·b exterior
+letters are distinct values), and the middle avoids the exterior except at o(b) positions. Conjecture 3 stays open. No
+human has read it.
+
 ## Conjecture 2: what the statement can mean
 
 *Not settled; nothing below exhaustive search was found.* A framing remark from an outside consultation
@@ -1785,5 +1811,5 @@ fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reductio
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root, without the running
 time), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
 build notes for all seventeen packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

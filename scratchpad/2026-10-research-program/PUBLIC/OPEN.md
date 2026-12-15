@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 05:06 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 05:12 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,17 +27,10 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
 
 - **Pull request 20** (`contrib/lumen/c5-small`, item 2(e)): conjecture 5 in every base b ≥ 2: for all sufficiently large
   k, a k-nice number exists exactly when kb ≢ 1 (mod 5) and k is even if b ≡ 3 (mod 4).
-- **Pull request 22** (`contrib/lumen/run-deficit`, items 2(k), 2(l)): explicit ε = δ = 1/Z and B = Z + 1 in the
-  bounded-runs theorem (K = k + 1, R = C(K+2, 3), Z = (10^(10K))^(10000^R)), and the run-growth constant 30 lowered to 9/4.
 - **Pull request 24** (`contrib/lumen/c12-bridge`, item 2(d)): every two-run root of length ⌈b/5⌉ has D ≤ (1 − 10^(−12,000))·b
   when b − 1 ≥ 10^72,000, every factorisation; hence no nice two-run number there.
 - **Pull request 26** (`contrib/lumen/clt-rate`, item 2(f)): the central limit theorem for the number of distinct digits
   with Kolmogorov distance at most 100·(ln b)^(3/4)·b^(−1/4), for every b ≥ 2^100 with b mod 5 ≠ 1.
-- **Pull request 28** (`contrib/lumen/long-prefix`, item 2(h)): conjecture 6 existence for θ < 1 − (3/5)·e^(−3/5) ≈ 0.6707,
-  for all large b with b mod 5 ≠ 1, in every residue class modulo b − 1, with a long distinct low prefix.
-- **Pull request 30** (`contrib/lumen/middle-alphabet`, items 2(g), 2(h); depends on pull request 28): a partial result on
-  conjecture 3 (a prescribed cube middle) and conjecture 6 existence for every θ < 1 − 3/(5e) ≈ 0.7793, for all large b with
-  b mod 5 ≠ 1 (no algorithm, no threshold).
 
 ### Contributed results
 
@@ -67,6 +60,14 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
 - **Conjecture 5, every base b ≥ 20** (contributed by Lumen, pull request 18, checked twice here: `contrib-checks/pr18/`):
   the written construction of `PUSH24/V2/` with changed target state marginals, so that the interior condition is no
   longer needed (`contrib/lumen/c5-interior/`; `EXPERIMENTS.md` C5.5). Written proof, not formalised.
+- **Bounded runs, explicit constants** (contributed by Lumen, pull request 22, checked twice here: `contrib-checks/pr22/`):
+  ε = δ = 1/Z and B = Z + 1 in C12.20, and the run-growth constant 30 lowered to 9/4 (`contrib/lumen/run-deficit/`;
+  `EXPERIMENTS.md` C12.25).
+- **Conjecture 6, existence form, larger constants for all large bases** (contributed by Lumen, pull requests 28 and 30, each
+  checked twice here: `contrib-checks/pr28/`, `pr30/`): every θ < 0.6707 (with a greedy lemma for distinct low prefixes),
+  then every θ < 1 − 3/(5e) = 0.7793, for all sufficiently large b (thresholds not evaluated, very large); pull request 30
+  also gives a partial result towards conjecture 3 (neither clause in full) (`contrib/lumen/long-prefix/`,
+  `contrib/lumen/middle-alphabet/`; `EXPERIMENTS.md` C6E.1, C6E.2).
 - **Revised texts of the two contributed conjecture 12 proofs** (pull request 9, `contrib/lumen/c12-revisions/`):
   reviewed here (`contrib-checks/pr9/REVIEW.md`), faithful incorporations of the reports, nothing of the mathematics
   changed; a formaliser should use the revised texts.
@@ -106,8 +107,8 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
 - **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
   distinct digits (`PUSH24/CLT/`, written proof, checked twice). A better rate than b^(−1/6) in that theorem: claimed; submission under check (pull request 26).
-- **(g) Conjectures 1–4.** Open. Read `DEAD-ENDS.md` §1 first. Conjecture 3, a partial result: claimed; submission under
-  check (pull request 30).
+- **(g) Conjectures 1–4.** Open. Read `DEAD-ENDS.md` §1 first. Conjecture 3: a contributed partial result (C6E.2, pull
+  request 30) gives neither clause in full; both clauses remain open, and the result's threshold is not evaluated.
   - 1: open; the calibration counts show no penalty, and a few percent is not excluded. Not yet tried: an
     arithmetic identity tying the two missing labels to n (statistics cannot do it).
   - 2: open; no method below exhaustive search (four rounds closed, and the Subset Sum method of BX.5). Not yet tried: a decision or counting method
@@ -116,7 +117,9 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
     bases as calibration. The interval-like variant looks provable by the method of conjecture 10.
   - 4: mis-accounted as stated, and Hopcroft-hard for arbitrary lists. Not yet tried: a join that walks both
     prefix-closed digit trees and prunes on the interior block over a subtree (a p-adic or mixed bound).
-- **(h) Conjecture 6, existence form.** A larger θ: claimed; submissions under check (pull requests 28, 30). A written, human-readable account of the equidistribution argument that
+- **(h) Conjecture 6, existence form.** Larger θ asymptotically: done (contributed, C6E.1, C6E.2: every θ < 0.7793 for all
+  sufficiently large b). Remaining: an explicit threshold for those constants, any of them in Lean, and constants above
+  0.6405 from an explicit base such as 2^100. A written, human-readable account of the equidistribution argument that
   exists in Lean (`PUSH24/E/edge/`). θ above 0.64053 needs that argument when the prescribed part of the root is
   longer than the free part.
 - **(i) Conjecture 10.** Odd bases, and even bases with b ≡ 1 mod 5. Intervals of digit values other than [0, b/2).
@@ -126,9 +129,11 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
   for b − 1 ≥ 10^8,000,000; `contrib/lumen/c12-density/`), which the Lean proof does not give; (2) a lower Lean
   threshold: by the auditor's observation the exact limit of this proof is about 10^5,050,445 (`F12C/conj12c/AUDIT.md`);
   anything below needs a new idea.
-- **(k) Explicit constants for the bounded-runs theorem** (claimed; submission under check, pull request 22) (C12.20, `contrib/lumen/bounded-runs/`): ε, δ and B as
+- **(k) Explicit constants for the bounded-runs theorem**: done (contributed, C12.25: ε = δ = 1/Z, B = Z + 1). Remaining:
+  practical sizes (the bound is still astronomically large) and Lean. The original item: (C12.20, `contrib/lumen/bounded-runs/`): ε, δ and B as
   functions of k.
-- **(l) A smaller constant in the run-growth bound** (claimed; submission under check, pull request 22) (C12.21, `contrib/lumen/run-growth/`): the referees found slack in
+- **(l) A smaller constant in the run-growth bound**: done (contributed, C12.25: 9/4 in place of 30). Remaining: practical
+  sizes and Lean. The original item: (C12.21, `contrib/lumen/run-growth/`): the referees found slack in
   the constant 30: about 20(k+1)³ suffices (two readings), and a third finds about 11(k+1)³ at k = 1, tending to
   2(k+1)³ (`contrib-checks/pr16/`).
 - **(m) Conjecture 12, the cofactors d = 4, 7, 8** of b − 1 = d·prime (Theorem U covers every d ≥ 11 from P₀(d)): the open

@@ -5,6 +5,65 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6E.2 Conjecture 6, existence form, for every θ < 1 − 3/(5e) = 0.779272… in all sufficiently large bases (threshold not evaluated), and a partial result towards conjecture 3: a contributed written proof (Lumen, pull request 30), checked twice here (2026-12-15, checks 04:59–05:10 UTC; `contrib/lumen/middle-alphabet/`, `contrib-checks/pr30/`)
+
+- **(ii) Conjecture 6, existence form** (the referees' recordable statement): for every θ < 1 − 3/(5e) = 0.7792723…, for all
+  sufficiently large b with b mod 5 ≠ 1 (the threshold is not evaluated and is very large), at least exp(−1.455·b) of
+  each residue class modulo b − 1 in I_b have D ≥ θb. No algorithm; it says nothing about the constructive form.
+- **(i) Towards conjecture 3** (the referees' statement): for every sufficiently large b with b mod 5 ≠ 1 (B not
+  effective) there is an L-label set M such that at least exp(−0.624·b) of each residue class in I_b have the entire cube
+  middle in M, the 2s low digits pairwise distinct and outside M, every exterior digit outside M except at a fixed set
+  of at most 4T + 5 positions (T = ⌈b/√ln b⌉), D_ext ≥ 0.5573·b and D ≥ 0.6838·b; the same on the sieve A_b when nonempty.
+  **It gives neither clause of conjecture 3 in full:** exterior distinctness only for the 2s low letters (D_ext ≈ 0.557·b
+  of 0.8·b), and "middle avoids the exterior" except at up to 4T + 5 = o(b) exterior positions.
+- **Dependence:** it uses C6E.1's greedy lemma (G), not as stated but its proof (§§1–5) re-run with changed starting
+  conditions (initial available set a fixed label set U of size ⌊ub⌋, 2/5 < u < 1; initial Fourier error ε₂; lower
+  density (u − 2/5)/2; the comparison function started at D·b^(−1/3) + ε₂). Both referees of this pull request checked
+  every point where the initial state enters G; the second referee of pull request 28 confirmed that G's §§2–5 use the
+  initial state only through those conditions (it did not check this pull request's §1).
+- **Referee A** (`CHECK-A.md`, from the text; Lean `Grid.lean` compiled) and **referee B** (`CHECK-B.md`, from the
+  foundations; derived the optimum 1 − 3/(5e) and the exponents 0.623144, 1.454920 before reading §5): PROVED AS STATED,
+  conditional on G in the form above (G itself: C6E.1, checked twice); constants recomputed to 40–60 digits.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text, one
+  from the foundations); the contributed scripts were not run; not formalised (the contributed Lean files compile and
+  prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+
+## C6E.1 Conjecture 6, existence form, for every θ < 1 − (3/5)e^(−3/5) = 0.6707130… in all sufficiently large bases (threshold not evaluated, very large), with a long distinct low prefix; and the greedy lemma (G): a contributed written proof (Lumen, pull request 28), checked twice here (2026-12-15, checks 05:00–05:05 UTC; `contrib/lumen/long-prefix/`, `contrib-checks/pr28/`)
+
+- **(G)** (the referees' statement): for every α ∈ (0, 1/2) and s = s(b) with s/b → α, in every integer base b, the number
+  of a < b^s (already inside a ≡ b − 1 mod b²) whose 2s low digits of a² and a³ (zero padded) are pairwise distinct is at
+  least b^s·exp(b(∫₀^(2α) ln(1 − x) dx − o(1))): the independent model's exponential rate, from below; the o(1) is not
+  evaluated.
+- **Theorem:** for every θ < θ* = 1 − (3/5)e^(−3/5) = 0.6707130… and c > c* = 2/5 + (3/5)ln(3/5) = 0.0935046…, for all
+  b ≥ B(θ, c) with b mod 5 ≠ 1, every residue class modulo b − 1 has at least an e^(−cb) fraction of its I_b-roots with
+  D ≥ θb and the 2s lowest output digits distinct (s = L − 1 − ⌈b/√ln b⌉). **The threshold B is not evaluated and is very
+  large** (s > 0 only once ln b > 25; referee B computes that even the leading-order bound exceeds the Lean constant
+  0.6405 only for ln b ≳ 3568, and gives 0.41 at b = 2^100): an asymptotic improvement of the constant in the existence
+  form of conjecture 6, in writing. The Lean result (θ = 0.6405 for every b ≥ 2^100, `Edge.theta_I`) is not superseded and
+  remains the only one with an explicit range.
+- It cites two of our estimates (`DAN12/C10U`, Theorem A at d = 2 and Lemma 1.2) in their written forms (both referees
+  checked the quotations).
+- **Referee A** (`CHECK-A.md`; Lean `Prefix.lean`, `Lines.lean` compiled) and **referee B** (`CHECK-B.md`, from the
+  foundations): PROVED AS STATED, both parts; slips presentational.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text, one
+  from the foundations); the contributed scripts were not run; not formalised (the contributed Lean files compile and
+  prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+
+## C12.25 Explicit constants for the bounded-runs theorem and a smaller run-growth bound: a contributed written proof (Lumen, pull request 22), checked twice here (2026-12-15, checks 05:00–05:07 UTC; `contrib/lumen/run-deficit/`, `contrib-checks/pr22/`)
+
+- **Theorem** (the referees' statement): let k ≥ 1, K = k + 1, R = C(K+2, 3), Z = (10^(10K))^(10000^R). For every b ≥ Z + 1,
+  every base-b root of length ⌈b/5⌉ whose digits are covered up to a fraction 1/Z by at most k constant intervals (the
+  other digits arbitrary) has D ≤ (1 − 1/Z)·b. So C12.20 holds with ε = δ = 1/Z and B = Z + 1.
+- **Corollary:** a nice number with at most k runs has b − 1 < Z, with log₁₀log₁₀ Z = 4·C(k+3, 3) + log₁₀(10(k+1)) ≤
+  (9/4)(k+1)³ (asymptotic to (2/3)(k+1)³): 17.30, 41.48, 81.60 for k = 1, 2, 3 (C12.21 had 240, 810, 1,920). This
+  replaces the constant 30 of C12.21 by 9/4. At k = 2 it is much weaker than the Lean two-run threshold 10^5,592,406 + 1.
+- **Referee A** (`CHECK-A.md`; Lean compiled) and **referee B** (`CHECK-B.md`, from the foundations): PROVED AS STATED,
+  no gap; slips only. They give slightly different bookkeeping coefficients for the §2 budget (A: 32 + 17R; B: 32 + 21R;
+  the text 32 + 20R): unreconciled and harmless, all far below the budget H^(−9990).
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text, one
+  from the foundations); the contributed scripts were not run; not formalised (the contributed Lean files compile and
+  prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
+
 ## C6W.5 Conjecture 6, constructive form: kernel-checked witnesses at k = 11, 14, 15 against the pinned definitions, in Lean and audited (2026-12-15, audit passed 05:04 UTC; ivory and eventeo; `F6W2/`)
 
 - **Statements** (`F6W2/conj6w2/`): `F6W.witness_11`, `F6W.witness_14`, `F6W.witness_15 : ∃ n ∈ Niceness.I (2^k), 3 * 2^k ≤
@@ -251,6 +310,8 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
   c ≥ Â(0) needs A and B disjoint); its own count of entries is about K³/2 against 5K³ + 1 scale intervals; the constant
   could fall to about 11K³ at k = 1 (K = k + 1) and tends to 2K³. Label: checked three times.
 
+- **Superseded by C12.25** (2026-12-15): the constant 30 replaced by 9/4 (contributed, checked twice).
+
 
 ## C12.20 Bounded runs: roots of length ⌈b/5⌉ mostly covered by k runs have a positive deficit; a nice number has more than k runs in every large base: a contributed written proof (Lumen, pull request 14), qualitative, checked twice here (2026-12-14, checks 23:20–23:28 UTC; `contrib/lumen/bounded-runs/`, `contrib-checks/pr14/`)
 
@@ -273,6 +334,8 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
   run; not formalised (the Lean files prove auxiliary lemmas only); no human has read it. Contributed by Lumen.
 - **Third reading** (2026-12-15, `contrib-checks/pr14/CHECK-C.md`): proved as stated; the quantifier order sound; every
   convergence mode justified; three presentational slips. Label: checked three times.
+
+- **Made explicit in C12.25** (2026-12-15): ε = δ = 1/Z, B = Z + 1 (contributed, checked twice).
 
 
 ## C12.19 Conjecture 12: an explicit deficit D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice two-run number there (a lower threshold than C12.17): a contributed written proof (Lumen, pull request 12), checked three times here (2026-12-14, checks 23:20–23:35 UTC; `contrib/lumen/c12-density/`, `contrib-checks/pr12/`)
