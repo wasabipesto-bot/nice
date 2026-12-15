@@ -5,6 +5,46 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.24 Conjecture 12 for every base b ≥ 10^5,592,406 + 1, in Lean and audited (`F12C.conj12_ge`); supersedes C12.22's 10^(10⁹) + 1; `Niceness.conj12` itself is not proved (2026-12-15 02:50–04:38 UTC; ivory and eventeo; `F12C/`)
+
+```lean
+theorem conj12_ge (e : ℕ) (he : 5592406 ≤ e) : ∀ b n u v a c : ℕ, 10 ^ e + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+    a ≠ c → a ≠ 0 → a < b → c < b →
+    Nat.digits b n = List.replicate v c ++ List.replicate u a → ¬ Niceness.Nice b n
+```
+
+and `conj12_large'` (its instance at 10^8,000,000 + 1) and `conj12_above'` (the pinned `Niceness.conj12` with the added
+hypothesis 10^8,000,000 + 1 ≤ b).
+
+- **The package:** `F12C/conj12c/` (library `F12C`), eight modules, 2,431 lines, integration head `58e83dc`; path
+  dependencies `conj12b` (C12.22), `conj12p`, `weyl-top`; every module exit 0, no `sorry`; axioms `propext`,
+  `Classical.choice`, `Quot.sound` only.
+- **What it is, exactly:** NOT a formalisation of the contributed lower-threshold proof C12.19 (which uses a uniform
+  ℓ^(101/100) estimate, stays a written proof checked three times, and remains the only source of the explicit deficit
+  D ≤ (1 − 10^(−700,000))·b). It is the Lean proof of the contributed explicit bound (C12.22; mathematics by the
+  contributor Lumen, pull requests 4 and 9) re-run with two changes designed here: a Frequency lemma `freq_lf` (run at
+  A₁ = 48ΛA with a tightening step) and a binary obstruction with separate parameters (`BinP`,
+  `binary_obstruction_p`); one scale Λ, with `Large b` meaning Λ(b − 1) ≥ 2²⁴; the ledger's largest requirement is
+  Λ^440,287 ≤ m. **There is no written proof at this threshold: the Lean theorem is the statement.**
+- **How it was made:** design 02:50–03:41 UTC (`F12C/BLUEPRINT-F12C.md`, with notes and `ledger_check.py`); a referee on
+  paper 03:50–04:01 (`F12C/REFEREE.md`: all 39 statements sound, the threshold confirmed, 2.39 million exact ledger
+  checks); four proving legs 03:50–04:06 (no statement or constant changed); merge and full build 04:07–04:20; audit
+  04:21–04:38.
+- **The audit** (`F12C/conj12c/AUDIT.md`, passed; evidence `audit/`): rebuilt on a separate checkout (mirror = integration
+  head byte for byte); `conj12_ge` is `F12B.conj12_large` token for token with `∀ e, 5592406 ≤ e` and `10 ^ e` in place of
+  `10 ^ 10 ^ 9`; it implies `F12B.conj12_large` (compiled); it is `Niceness.conj12` with one added hypothesis, so
+  **`Niceness.conj12` is NOT proved**; compiled reduction: conjecture 12 for 2 ≤ b ≤ 10^5,592,406 implies it
+  (`audit_conj12_reduction`); hypotheses satisfiable (an instance in Lean), the case split exhaustive, `BinP` not
+  contradictory apart from the conclusion; the big numeral is never evaluated. **Not checked:** the proof bodies were not
+  read line by line (the kernel checks them).
+- **The auditor's observation (not a claim of the package):** `Large b` is exactly b − 1 ≥ 2^(2²⁴ − 1), about
+  10^5,050,445; the stated bound 5,592,406 comes from the crude estimate Λ ≥ 3e in `large_of_pow`. The auditor compiled
+  its own lemma `audit_core_exact` (no nice two-run root for b ≥ 2^(2²⁴ − 1) + 1) in `F12C/conj12c/audit/Audit.lean`; that
+  file is its only support. The public claim stays 10^5,592,406 + 1.
+- **State of conjecture 12:** in Lean, audited, for every b ≥ 10^5,592,406 + 1 (C12.24); in writing, with an explicit
+  deficit, for b − 1 ≥ 10^8,000,000 (C12.19); the families and computations below as before; open in between.
+- **Trust:** Lean, audited once. No human has read it.
+
 ## C12.23 Conjecture 12 for b − 1 = d·P with every cofactor d ≥ 11 and P a prime ≥ P₀(d): Theorem U, written and checked twice; d = 2, 5, 6, 10 settled outright (Proposition V); d = 4, 7, 8 open (2026-12-15 02:50–04:20 UTC; ivory and eventeo; `PUSH24/XII14/`)
 
 - **Theorem U** (the referees' recordable statement): let d ≥ 11 be an integer and P a prime with
@@ -132,6 +172,7 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
 - **What it is not:** it does not cover the lower threshold of C12.19 (b − 1 ≥ 10^8,000,000), which stays a written
   proof checked three times (open item `OPEN.md` 2(j)).
 - **Trust:** Lean, audited once. No human has read it.
+- **Superseded in range** (2026-12-15): C12.24 proves the same statement in Lean from 10^5,592,406 + 1.
 
 ## C12.21 Run growth: a nice number with k maximal constant runs has b − 1 < 10^(10^(30(k+1)³)): a contributed written proof (Lumen, pull request 16), checked twice here (2026-12-14, checks 23:20–23:33 UTC; `contrib/lumen/run-growth/`, `contrib-checks/pr16/`)
 

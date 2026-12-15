@@ -1,0 +1,19 @@
+2^24 = 16777216
+dyadic_aux24 base: 25*670000 = 16750000 < 2^24: True  margin 27216
+(j+1)*670000 < 2^j checked for 24 <= j < 400 (induction step: 2*(j+1) >= j+2)
+at j = 2^24-1: log2((j+1)^670000) = 16080000.0 <= j = 16777215 : True
+least e with 3e >= 2^24: 5592406 (3*(e-1) = 16777215 , 3e = 16777218 )
+(2^24-1)*log10(2) = 5050444.958703680268  fractional part 0.958703680268
+least e for which Large(10^e + 1) holds (definition, exact): 5050445
+e =    5050444: Lambda(10^e) =     16777212  >= 2^24: False   3e = 15151332
+e =    5050445: Lambda(10^e) =     16777216  >= 2^24: True   3e = 15151335
+e =    5592406: Lambda(10^e) =     18577571  >= 2^24: True   3e = 16777218
+e =    8000000: Lambda(10^e) =     26575425  >= 2^24: True   3e = 24000000
+e = 1000000000: Lambda(10^e) =   3321928095  >= 2^24: True   3e = 3000000000
+referee's tight row Lambda >= 16220534 corresponds to e >= 4882867 (informational; not the package's scale)
+(2^24)^6 = 2^144 >= 10^36: True
+69^2 = 4761  69^3 = 328509  digits a permutation of 0-9: True
+
+real	0m0.048s
+user	0m0.041s
+sys	0m0.007s

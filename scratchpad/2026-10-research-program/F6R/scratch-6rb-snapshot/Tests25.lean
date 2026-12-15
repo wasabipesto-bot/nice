@@ -54,15 +54,6 @@ def part1 (k : ℕ) : ℕ × Bool × List Bool × Bool × List ℕ :=
   let ok := decide (c ^ 5 ≤ X ∧ X < (c + 1) ^ 5 ∧ c ≤ 2 ^ k) && holdsA (fParams k ++ [(R.X, X)]) r.1
   (k, r.2.1.all id && ok, r.2.1, ok, r.2.2)
 
-/-- segments 14–16 from the stage-14 memory with junk elsewhere: (all ok, stages 14..17, passes, s) -/
-def part2 (k : ℕ) : ℕ × Bool × List Bool × List ℕ × ℕ :=
-  let m14 := arr (facts k 14) 7777
-  let r := runSegs k 14 17 m14
-  let out := r.2.1 ++ [holdsA (facts k 17) r.1]
-  (k, out.all id, out, r.2.2, F6A.ss k)
-
 #eval [25, 29, 33, 37, 39, 41, 43, 45].map part1
-#eval part2 14
-#eval part2 25
 
 end F6R.Test

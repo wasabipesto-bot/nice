@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 04:23 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 04:40 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -13,9 +13,9 @@ Updated 2026-12-15 04:23 UTC. To work on an item of section 2 or 3, first open a
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
-- **(d) Three Lean designs, under way here; ask before working on any of them:** the contributed lower threshold of
-  conjecture 12 (C12.19; item 2(j)); the pinned RAM statement of conjecture 6 restricted to k ≥ 36; the Lean extension
-  of the constructive form to k = 29–35 (the two Lean items of 2(b)).
+- **(d) A Lean design under way here; ask before working on it:** the pinned RAM statement of conjecture 6 restricted
+  to k ≥ 36 (an item of 2(b)). The Lean extension of the constructive form to k = 29–35 (the other Lean item of 2(b)) is
+  not started.
 - **(e) Conjecture 6, constructive form at k = 11, 14, 15: a witness search is running here** (from 2026-12-15; structured
   families first, then local search, calibrated on k = 9, 10). The item 2(b) stays open to everyone: a witness from any
   source settles it; say in an issue what you run, so that the same family is not searched twice.
@@ -66,7 +66,7 @@ Updated 2026-12-15 04:23 UTC. To work on an item of section 2 or 3, first open a
   verified). Not settled: k ∈ {11, 14, 15}. Best known D/b (contributed lower bounds, `contrib/lumen/c6-perturb/`;
   recomputed here, `contrib-checks/pr11/`): 11: 0.7324 (1,500 of 1,536); 14: 0.6873; 15: 0.6777. A witness for each of these
   three k would complete the constructive form for the whole family.
-  Separately, in Lean (`F6R/ASSESSMENT.md`), claimed here (designs under way, section 1(d)): the admissible k = 29–35 of the written theorem
+  Separately, in Lean (`F6R/ASSESSMENT.md`), claimed here in part (section 1(d): the RAM statement; the k = 29–35 extension not started): the admissible k = 29–35 of the written theorem
   (they need the full 5/6 lane bound: the design estimates about five more legs; `F6A/BLUEPRINT-F6A.md`; k = 27 is out
   of reach); the pinned RAM statement restricted to k ≥ 36 (`F6R/lean/Restricted.lean`, `conj6constructive_from36`:
   compiles with `sorry`, reduced to one program fact, about 6 legs). (Kernel-checked witnesses at k = 3, 5, 6, 7, 9, 10,
@@ -74,7 +74,7 @@ Updated 2026-12-15 04:23 UTC. To work on an item of section 2 or 3, first open a
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
 - **(d) Conjecture 12, the finite range.** Open: a bound small enough for a computation to meet (the finite range
-  lies between about 1.6·10⁷, where the exact computation in progress will end, and 10^8,000,000, the contributed bound),
+  lies between about 1.6·10⁷, where the exact computation in progress will end, and 10^5,592,406, the Lean bound),
   and the bases in that range by families. For b − 1 without a large prime factor, what the per-base cover check
   lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
   2026-12-14, issues 1, 3, 10).
@@ -100,9 +100,11 @@ Updated 2026-12-15 04:23 UTC. To work on an item of section 2 or 3, first open a
   longer than the free part.
 - **(i) Conjecture 10.** Odd bases, and even bases with b ≡ 1 mod 5. Intervals of digit values other than [0, b/2).
   Anything below k = 36369.
-- **(j) Conjecture 12, the lower threshold in Lean: claimed here (a design is under way, section 1(d)).** A Lean formalisation of C12.19 (b − 1 ≥ 10^8,000,000,
-  `contrib/lumen/c12-density/`). The Lean proof done here (`F12B/`, `EXPERIMENTS.md` C12.22) has the threshold 10^(10⁹) + 1,
-  the proof of pull request 4.
+- **(j) Conjecture 12 in Lean, beyond C12.24.** Done here: every b ≥ 10^5,592,406 + 1 (`F12C/`, `EXPERIMENTS.md` C12.24).
+  Open and unclaimed: (1) a Lean statement and proof of the contributed deficit theorem C12.19 (D ≤ (1 − 10^(−700,000))·b
+  for b − 1 ≥ 10^8,000,000; `contrib/lumen/c12-density/`), which the Lean proof does not give; (2) a lower Lean
+  threshold: by the auditor's observation the exact limit of this proof is about 10^5,050,445 (`F12C/conj12c/AUDIT.md`);
+  anything below needs a new idea.
 - **(k) Explicit constants for the bounded-runs theorem** (C12.20, `contrib/lumen/bounded-runs/`): ε, δ and B as
   functions of k.
 - **(l) A smaller constant in the run-growth bound** (C12.21, `contrib/lumen/run-growth/`): the referees found slack in

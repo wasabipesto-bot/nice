@@ -1,0 +1,306 @@
+F12C.conj12_ge : ∀ (e : ℕ),
+  5592406 ≤ e →
+    ∀ (b n u v a c : ℕ),
+      10 ^ e + 1 ≤ b →
+        1 ≤ u →
+          1 ≤ v →
+            a ≠ c → a ≠ 0 → a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → ¬Niceness.Nice b n
+F12C.conj12_large' : ∀ (b n u v a c : ℕ),
+  10 ^ 8000000 + 1 ≤ b →
+    1 ≤ u →
+      1 ≤ v → a ≠ c → a ≠ 0 → a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → ¬Niceness.Nice b n
+F12C.conj12_above' : ∀ (b n u v a c : ℕ),
+  2 ≤ b →
+    10 ^ 8000000 + 1 ≤ b →
+      1 ≤ u →
+        1 ≤ v →
+          a ≠ c →
+            a ≠ 0 →
+              a < b →
+                c < b → b.digits n = List.replicate v c ++ List.replicate u a → Niceness.Nice b n → b = 10 ∧ n = 69
+@F12C.core_c : ∀ {b n u v a c : ℕ},
+  F12C.Large b → 1 ≤ u → 1 ≤ v → a < b → c < b → F12B.TwoRun b n u v a c → F12B.NiceDig b n → False
+@F12C.short_case_c : ∀ {b n u v a c : ℕ},
+  F12C.Large b →
+    1 ≤ u →
+      1 ≤ v →
+        a < b →
+          c < b → F12B.TwoRun b n u v a c → F12B.NiceDig b n → min u v * (16 * F12B.LL (b - 1) ^ 36) ≤ b - 1 → False
+@F12C.long_case_c : ∀ {b n u v a c : ℕ},
+  F12C.Large b →
+    1 ≤ u →
+      1 ≤ v →
+        a < b →
+          c < b → F12B.TwoRun b n u v a c → F12B.NiceDig b n → b - 1 < min u v * (16 * F12B.LL (b - 1) ^ 36) → False
+@F12C.freq_lf : ∀ {m : ℕ},
+  2 ≤ m →
+    ∀ (X U α β : ℤ) (k₁ N : ℕ),
+      N ≤ m →
+        ∀ (G A A₁ : ℕ),
+          X.gcd ↑m ≤ G →
+            1 ≤ A →
+              48 * F12B.LL m * A ≤ A₁ →
+                4 * G ^ 2 * A₁ ^ 7 ≤ m →
+                  ∀ (h : ℤ),
+                    h ≠ 0 →
+                      2 * |h| ≤ ↑m + 1 →
+                        ↑m + 1 ≤ ↑A * ‖F12B.qsum (m + 1) X U α β k₁ N h‖ →
+                          ∃ j r p e₀,
+                            1 ≤ r ∧
+                              r ≤ 16 * ↑G * ↑A ^ 2 ∧
+                                p ≠ 0 ∧
+                                  |p| ≤ 16 * ↑G * ↑A ^ 3 ∧
+                                    r * (h + j * (↑m + 1)) = p * ↑m ∧
+                                      e₀ ≠ 0 ∧
+                                        |e₀| ≤ 32 * ↑G * ↑A ^ 3 ∧
+                                          ↑m ∣ 2 * p * X - e₀ ∧
+                                            ∀ (q τ : ℤ) (K : ℕ),
+                                              1 ≤ q →
+                                                q ≤ ↑K →
+                                                  τ ≠ 0 →
+                                                    |τ| ≤ ↑K →
+                                                      ↑m ∣ q * X - τ →
+                                                        160 * K * G * A ^ 3 < m →
+                                                          2 * ↑p ^ 2 * ‖F12B.qsum (m + 1) X U α β k₁ N h‖ ≤
+                                                            ↑r ^ 2 * ↑K * (↑m + 1)
+@F12C.force_lf : ∀ {m : ℕ},
+  2 ≤ m →
+    ∀ (X U α β : ℤ) (k₁ N : ℕ),
+      N ≤ m →
+        ∀ (NB : ℕ) (labB : ℕ → ℕ),
+          (∀ i < NB, labB i < m + 1) →
+            (∀ i < NB, ∀ i' < N, labB i ≠ F12B.qLab (m + 1) X U α β (k₁ + i')) →
+              ∀ (W : ℝ),
+                ∑ h ∈ F12B.sres (m + 1), ‖F12B.esum (m + 1) NB labB h‖ ≤ W →
+                  ∀ (G A A₁ : ℕ),
+                    X.gcd ↑m ≤ G →
+                      1 ≤ A →
+                        48 * F12B.LL m * A ≤ A₁ →
+                          4 * G ^ 2 * A₁ ^ 7 ≤ m →
+                            0 < NB * N →
+                              (↑m + 1) * W ≤ ↑A * (↑NB * ↑N) →
+                                ∃ q τ, 1 ≤ q ∧ q ≤ 32 * ↑G * ↑A ^ 3 ∧ τ ≠ 0 ∧ |τ| ≤ 32 * ↑G * ↑A ^ 3 ∧ ↑m ∣ q * X - τ
+@F12C.binary_obstruction_p : ∀ {m W G K Θ : ℕ} {Sf R : Finset ℕ} {ι : Type} {Q : Finset ι} {X U α β : ι → ℤ}
+  {k₁ N : ι → ℕ}, F12C.BinP m W G K Θ Sf R Q X U α β k₁ N → False
+@F12C.scalar_obstruction : ∀ {a g p e : ℂ} {Rc Bm : ℝ},
+  0 < Rc → 0 < Bm → a * g = 6 * e → 1 ≤ Rc * ‖a‖ → 1 ≤ Bm * ‖p‖ → 2 * Bm * ‖p - g‖ ≤ 1 → 12 * Rc * Bm * ‖e‖ < 1 → False
+F12C.large_of_pow : ∀ (e : ℕ), 5592406 ≤ e → ∀ {b : ℕ}, 10 ^ e + 1 ≤ b → F12C.Large b
+@F12C.large_of_numeral : ∀ {b : ℕ}, 10 ^ 8000000 + 1 ≤ b → F12C.Large b
+@F12C.Large.pow_le : ∀ {b : ℕ}, F12C.Large b → ∀ {k : ℕ}, k ≤ 670000 → F12B.LL (b - 1) ^ k ≤ b - 1
+@F12C.Large.absorb : ∀ {b : ℕ},
+  F12C.Large b → ∀ {c t : ℕ}, c ≤ (2 ^ 24) ^ t → ∀ (k : ℕ), c * F12B.LL (b - 1) ^ k ≤ F12B.LL (b - 1) ^ (k + t)
+@F12C.dyadic_pow24 : ∀ {x : ℕ}, 2 ^ 24 ≤ x → x ^ 670000 ≤ 2 ^ (x - 1)
+F12B.conj12_large : ∀ (b n u v a c : ℕ),
+  10 ^ 10 ^ 9 + 1 ≤ b →
+    1 ≤ u →
+      1 ≤ v → a ≠ c → a ≠ 0 → a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → ¬Niceness.Nice b n
+@F12B.twoRun_of_digits : ∀ {b n u v a c : ℕ},
+  2 ≤ b → 1 ≤ u → b.digits n = List.replicate v c ++ List.replicate u a → F12B.TwoRun b n u v a c
+@F12B.niceDig_of_nice : ∀ {b n : ℕ}, 2 ≤ b → Niceness.Nice b n → F12B.NiceDig b n
+F12B.two_le_of_pow : ∀ (e : ℕ) {b : ℕ}, 10 ^ e + 1 ≤ b → 2 ≤ b
+F12B.LL_large_gen : ∀ (e : ℕ) {m : ℕ}, 10 ^ e ≤ m → 3 * e ≤ F12B.LL m
+@F12B.LL_spec : ∀ {m : ℕ}, 1 ≤ m → 2 ^ (F12B.LL m - 1) ≤ m ∧ m < 2 ^ F12B.LL m
+def F12C.Large : ℕ → Prop :=
+fun b => 2 ^ 24 ≤ F12B.LL (b - 1) ∧ F12B.LL (b - 1) ^ 670000 ≤ b - 1
+structure F12C.BinP (m W G K Θ : ℕ) (Sf R : Finset ℕ) {ι : Type} (Q : Finset ι) (X U α β : ι → ℤ) (k₁ N : ι → ℕ) : Prop
+number of parameters: 15
+fields:
+  F12C.BinP.hm : 2 ≤ m
+  F12C.BinP.hW2 : 2 ≤ W
+  F12C.BinP.hG1 : 1 ≤ G
+  F12C.BinP.hK1 : 1 ≤ K
+  F12C.BinP.hΘ : 2 ^ 72 * G ^ 2 * K * W ^ 10 ≤ Θ
+  F12C.BinP.hfine : 4 * G ^ 2 * (48 * F12B.LL m * (32 * Θ)) ^ 7 ≤ m
+  F12C.BinP.hadd : 2 ^ 63 * G ^ 4 * Θ ^ 9 ≤ m
+  F12C.BinP.hSf : Sf ⊆ Finset.range (m + 1)
+  F12C.BinP.hR : R ⊆ Finset.range (m + 1)
+  F12C.BinP.hmean : m + 1 ≤ 20 * Sf.card ∧ 20 * Sf.card ≤ 19 * (m + 1)
+  F12C.BinP.hW : ∑ h ∈ F12B.sres (m + 1), ‖F12B.fsum (m + 1) Sf h‖ ≤ ↑W * (↑m + 1)
+  F12C.BinP.hRc : 2 * R.card * Θ ≤ m + 1
+  F12C.BinP.hQ : Q.card ≤ 16
+  F12C.BinP.hN : ∀ i ∈ Q, N i ≤ m
+  F12C.BinP.hG : ∀ i ∈ Q, (X i).gcd ↑m ≤ G
+  F12C.BinP.hrel : ∀ i ∈ Q, ∃ q τ, 1 ≤ q ∧ q ≤ ↑K ∧ τ ≠ 0 ∧ |τ| ≤ ↑K ∧ ↑m ∣ q * X i - τ
+  F12C.BinP.hdec : ∀ (h : ℤ),
+      F12B.fsum (m + 1) Sf h = ∑ i ∈ Q, F12B.qsum (m + 1) (X i) (U i) (α i) (β i) (k₁ i) (N i) h + F12B.fsum (m + 1) R h
+constructor:
+  F12C.BinP.mk {m W G K Θ : ℕ} {Sf R : Finset ℕ} {ι : Type} {Q : Finset ι} {X U α β : ι → ℤ} {k₁ N : ι → ℕ} (hm : 2 ≤ m)
+    (hW2 : 2 ≤ W) (hG1 : 1 ≤ G) (hK1 : 1 ≤ K) (hΘ : 2 ^ 72 * G ^ 2 * K * W ^ 10 ≤ Θ)
+    (hfine : 4 * G ^ 2 * (48 * F12B.LL m * (32 * Θ)) ^ 7 ≤ m) (hadd : 2 ^ 63 * G ^ 4 * Θ ^ 9 ≤ m)
+    (hSf : Sf ⊆ Finset.range (m + 1)) (hR : R ⊆ Finset.range (m + 1))
+    (hmean : m + 1 ≤ 20 * Sf.card ∧ 20 * Sf.card ≤ 19 * (m + 1))
+    (hW : ∑ h ∈ F12B.sres (m + 1), ‖F12B.fsum (m + 1) Sf h‖ ≤ ↑W * (↑m + 1)) (hRc : 2 * R.card * Θ ≤ m + 1)
+    (hQ : Q.card ≤ 16) (hN : ∀ i ∈ Q, N i ≤ m) (hG : ∀ i ∈ Q, (X i).gcd ↑m ≤ G)
+    (hrel : ∀ i ∈ Q, ∃ q τ, 1 ≤ q ∧ q ≤ ↑K ∧ τ ≠ 0 ∧ |τ| ≤ ↑K ∧ ↑m ∣ q * X i - τ)
+    (hdec :
+      ∀ (h : ℤ),
+        F12B.fsum (m + 1) Sf h =
+          ∑ i ∈ Q, F12B.qsum (m + 1) (X i) (U i) (α i) (β i) (k₁ i) (N i) h + F12B.fsum (m + 1) R h) :
+    F12C.BinP m W G K Θ Sf R Q X U α β k₁ N
+def F12B.LL : ℕ → ℕ :=
+fun m => Nat.log 2 m + 1
+def F12B.TwoRun : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b n u v a c => (↑b - 1) * ↑n = ↑a * ↑b ^ (u + v) - (↑a - ↑c) * ↑b ^ v - ↑c ∧ b ^ (u + v - 1) ≤ n ∧ n < b ^ (u + v)
+def F12B.NiceDig : ℕ → ℕ → Prop :=
+fun b n =>
+  Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = b ∧
+    (∀ i < Niceness.len b (n ^ 2), ∀ j < Niceness.len b (n ^ 3), Niceness.dig b (n ^ 2) i ≠ Niceness.dig b (n ^ 3) j) ∧
+      (∀ i < Niceness.len b (n ^ 2),
+          ∀ j < Niceness.len b (n ^ 2), i ≠ j → Niceness.dig b (n ^ 2) i ≠ Niceness.dig b (n ^ 2) j) ∧
+        ∀ i < Niceness.len b (n ^ 3),
+          ∀ j < Niceness.len b (n ^ 3), i ≠ j → Niceness.dig b (n ^ 3) i ≠ Niceness.dig b (n ^ 3) j
+def F12B.fsum : ℕ → Finset ℕ → ℤ → ℂ :=
+fun b S h => ∑ d ∈ S, WeylTop.ee (↑h * ↑d / ↑b)
+def F12B.sres : ℕ → Finset ℤ :=
+fun M => Finset.Ico (-↑(M / 2)) (↑M - ↑(M / 2))
+def Niceness.conj12 : Prop :=
+∀ (b n u v a c : ℕ),
+  2 ≤ b →
+    1 ≤ u →
+      1 ≤ v →
+        a ≠ c →
+          a ≠ 0 →
+            a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → Niceness.Nice b n → b = 10 ∧ n = 69
+def Niceness.Nice : ℕ → ℕ → Prop :=
+fun b n => Niceness.Pandigital b (Niceness.word b 2 3 n)
+def Niceness.Pandigital : ℕ → List ℕ → Prop :=
+fun b w => w.Perm (List.range b)
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+'F12C.conj12_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.conj12_large'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.conj12_above'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.core_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.short_case_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.long_case_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.freq_lf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.force_lf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.binary_obstruction_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.scalar_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.large_of_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12C.large_of_numeral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_ge_implies_F12B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_conj12_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_conj12_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_large_tworun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_tworun_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_nicedig_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_LL_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+constants declared in F12C modules: 303; outside namespace F12C: #[]
+imported constants used directly by F12C: 113
+  F12B.A3  <-  [F12C.block_relation_lf, F12C.long_case_c, F12C.sh_bin_c]
+  F12B.B3  <-  [F12C.block_relation_lf, F12C.long_case_c, F12C.sh_bin_c]
+  F12B.LL  <-  [F12C.BinP.casesOn, F12C.BinP.hfine, F12C.BinP.mk, F12C.BinP.rec, F12C.BinP.recOn, F12C.Large, F12C.Large.absorb, F12C.Large.base_large, F12C.Large.pow_le, F12C.block_relation_lf, F12C.core_c, F12C.force_lf, F12C.freq_bin, F12C.freq_lf, F12C.large_of_pow, F12C.lg_anchor_c, F12C.lg_force_c, F12C.lg_inQS_c, F12C.lg_w_large_c, F12C.lgc_nabsorb, F12C.lgc_nsize, F12C.lift_coarse_p, F12C.lift_fine_p, F12C.long_case_c, F12C.long_common_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.sh_bin_c, F12C.sh_rel_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.LL_cube  <-  [F12C.freq_bin]
+  F12B.LL_large_gen  <-  [F12C.large_of_pow]
+  F12B.LL_spec  <-  [F12C.large_of_pow]
+  F12B.NiceDig  <-  [F12C.block_relation_lf, F12C.core_c, F12C.lg_anchor_c, F12C.lg_force_c, F12C.long_case_c, F12C.long_common_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.sh_bin_c, F12C.sh_rel_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.TwoRun  <-  [F12C.block_relation_lf, F12C.core_c, F12C.lg_anchor_c, F12C.lg_force_c, F12C.long_case_c, F12C.long_common_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.sh_bin_c, F12C.sh_rel_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.U2  <-  [F12C.block_relation_lf]
+  F12B.U3  <-  [F12C.block_relation_lf, F12C.long_case_c, F12C.sh_bin_c]
+  F12B.X2  <-  [F12C.block_relation_lf, F12C.lg_anchor_c, F12C.lg_force_c, F12C.long_common_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.sh_rel_c, F12C.short_relation_c]
+  F12B.X2_bot  <-  [F12C.lg_anchor_c, F12C.long_gcd_c, F12C.short_relation_c]
+  F12B.X2_top  <-  [F12C.lg_anchor_c, F12C.long_gcd_c, F12C.short_relation_c]
+  F12B.X3  <-  [F12C.block_relation_lf, F12C.lg_force_c, F12C.long_case_c, F12C.long_common_c, F12C.long_ends_c, F12C.sh_bin_c, F12C.sh_rel_c]
+  F12B.X3_bot  <-  [F12C.long_case_c, F12C.long_ends_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.X3_gap_hi1  <-  [F12C.short_case_c]
+  F12B.X3_gap_hi2  <-  [F12C.short_case_c]
+  F12B.X3_gap_lo1  <-  [F12C.short_case_c]
+  F12B.X3_gap_lo2  <-  [F12C.short_case_c]
+  F12B.X3_mid_hi  <-  [F12C.long_common_c]
+  F12B.X3_mid_lo  <-  [F12C.long_common_c]
+  F12B.X3_top  <-  [F12C.long_case_c, F12C.long_ends_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.anchor_gcd  <-  [F12C.long_gcd_c]
+  F12B.ba_natAbs_lt  <-  [F12C.lifts_exist_p]
+  F12B.ba_triple_bound  <-  [F12C.lifts_exist_p]
+  F12B.bad_den  <-  [F12C.fq_lift_exact]
+  F12B.bb_norm_acoef  <-  [F12C.binary_obstruction_p, F12C.smooth_idem_p]
+  F12B.bb_norm_trig_le  <-  [F12C.smooth_idem_p]
+  F12B.bb_sum_acoef_le  <-  [F12C.binary_obstruction_p, F12C.smooth_idem_p]
+  F12B.bdig_lt  <-  [F12C.force_lf]
+  F12B.big_mode  <-  [F12C.binary_obstruction_p]
+  F12B.bin_weyl  <-  [F12C.freq_bin, F12C.freq_lf]
+  F12B.binc  <-  [F12C.freq_bin, F12C.freq_lf]
+  F12B.binc_norm_le  <-  [F12C.freq_lf]
+  F12B.binc_norm_le_one  <-  [F12C.freq_bin, F12C.freq_lf]
+  F12B.blk  <-  [F12C.block_relation_lf, F12C.lg_anchor_c, F12C.lg_force_c, F12C.long_case_c, F12C.long_common_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.sh_bin_c, F12C.sh_rel_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.blk_disjoint  <-  [F12C.sh_bin_c]
+  F12B.blk_interval  <-  [F12C.block_relation_lf]
+  F12B.blk_sum_eq_qsum  <-  [F12C.long_case_c, F12C.sh_bin_c]
+  F12B.chain_fourier  <-  [F12C.binary_obstruction_p]
+  F12B.chi  <-  [F12C.binary_obstruction_p, F12C.smooth_idem_p]
+  F12B.coef  <-  [F12C.binary_obstruction_p]
+  F12B.coef_chi  <-  [F12C.binary_obstruction_p]
+  F12B.coef_mul_norm_sq_le  <-  [F12C.binary_obstruction_p]
+  F12B.dc_blk_lt  <-  [F12C.block_relation_lf]
+  F12B.dc_cu_blk  <-  [F12C.block_relation_lf]
+  F12B.dc_dig_lt  <-  [F12C.block_relation_lf]
+  F12B.dc_family_bound  <-  [F12C.block_relation_lf]
+  F12B.dc_sq_blk  <-  [F12C.block_relation_lf]
+  F12B.distInt_small  <-  [F12C.freq_lf]
+  F12B.drift_bound  <-  [F12C.freq_lf]
+  F12B.dvd_mul_gcd  <-  [F12C.fq_residue, F12C.lg_inQS_c]
+  F12B.end_hi  <-  [F12C.lg_anchor_c, F12C.long_case_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.end_lo  <-  [F12C.lg_anchor_c, F12C.long_case_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.esum  <-  [F12C.block_relation_lf, F12C.force_lf, F12C.freq_bin]
+  F12B.forcing  <-  [F12C.force_lf]
+  F12B.form_relation  <-  [F12C.long_case_c]
+  F12B.fq_align  <-  [F12C.freq_lf]
+  F12B.fq_coef_inv  <-  [F12C.freq_bin]
+  F12B.fq_gap  <-  [F12C.freq_bin]
+  F12B.fq_near  <-  [F12C.freq_bin]
+  F12B.fq_norm_S  <-  [F12C.freq_bin, F12C.freq_lf]
+  F12B.fq_nu_ne  <-  [F12C.fq_lift_exact]
+  F12B.fq_spaced_int  <-  [F12C.freq_bin]
+  F12B.fsum  <-  [F12C.BinP.casesOn, F12C.BinP.hW, F12C.BinP.hdec, F12C.BinP.mk, F12C.BinP.rec, F12C.BinP.recOn, F12C.binary_obstruction_p, F12C.block_of_mode_p, F12C.lift_coarse_p, F12C.lift_fine_p, F12C.lifts_exist_p, F12C.long_case_c, F12C.sh_bin_c, F12C.smooth_idem_p]
+  F12B.inversion_fsum  <-  [F12C.smooth_idem_p]
+  F12B.je2  <-  [F12C.block_relation_lf, F12C.lg_anchor_c, F12C.lg_force_c, F12C.long_case_c, F12C.long_common_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.sh_bin_c, F12C.sh_rel_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.je3  <-  [F12C.block_relation_lf, F12C.lg_anchor_c, F12C.lg_force_c, F12C.long_case_c, F12C.long_common_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.sh_bin_c, F12C.sh_rel_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.jvals  <-  [F12C.block_relation_lf, F12C.lg_anchor_c, F12C.lg_force_c, F12C.long_case_c, F12C.long_common_c, F12C.long_ends_c, F12C.long_gcd_c, F12C.sh_bin_c, F12C.sh_rel_c]
+  F12B.l2_of_coeffs  <-  [F12C.binary_obstruction_p, F12C.smooth_idem_p]
+  F12B.lg_abs_mul  <-  [F12C.lg_ledger_c, F12C.lg_mix_c]
+  F12B.lg_gcd_cube  <-  [F12C.long_gcd_c]
+  F12B.lg_gcd_le  <-  [F12C.long_common_c]
+  F12B.lg_gcd_num  <-  [F12C.long_gcd_c]
+  F12B.lg_not_dvd  <-  [F12C.long_gcd_c]
+  F12B.lg_sign  <-  [F12C.long_common_c]
+  F12B.linLab  <-  [F12C.block_relation_lf]
+  F12B.linear_estimate  <-  [F12C.block_relation_lf]
+  F12B.long_end_gcd  <-  [F12C.short_case_c, F12C.short_relation_c]
+  F12B.mid_blocks  <-  [F12C.long_common_c]
+  F12B.mixed_gcd  <-  [F12C.long_common_c]
+  F12B.mixed_ne  <-  [F12C.long_common_c]
+  F12B.niceDig_of_nice  <-  [F12C.conj12_ge]
+  F12B.nice_decomp  <-  [F12C.long_case_c, F12C.sh_bin_c]
+  F12B.norm_esum_le  <-  [F12C.freq_bin]
+  F12B.norm_fsum_le  <-  [F12C.block_of_mode_p]
+  F12B.qLab  <-  [F12C.block_relation_lf, F12C.force_lf, F12C.freq_bin, F12C.long_case_c, F12C.sh_bin_c]
+  F12B.qY  <-  [F12C.force_lf, F12C.freq_bin, F12C.freq_lf]
+  F12B.qsum  <-  [F12C.BinP.casesOn, F12C.BinP.hdec, F12C.BinP.mk, F12C.BinP.rec, F12C.BinP.recOn, F12C.block_of_mode_p, F12C.force_lf, F12C.freq_bin, F12C.freq_lf, F12C.lift_coarse_p, F12C.lift_fine_p, F12C.long_case_c, F12C.sh_bin_c]
+  F12B.qsum_expand  <-  [F12C.freq_bin]
+  F12B.sLab  <-  [F12C.block_relation_lf]
+  F12B.sLab_linear  <-  [F12C.block_relation_lf]
+  F12B.sh_gcd_neg  <-  [F12C.short_relation_c]
+  F12B.sh_gcd_two  <-  [F12C.sh_bin_c]
+  F12B.sh_len  <-  [F12C.sh_bin_c, F12C.short_case_c, F12C.short_relation_c]
+  F12B.sh_mem  <-  [F12C.short_case_c, F12C.short_relation_c]
+  F12B.sh_not_dvd  <-  [F12C.sh_bin_c, F12C.sh_rel_c]
+  F12B.short_blocks_hi  <-  [F12C.short_case_c]
+  F12B.short_blocks_lo  <-  [F12C.short_case_c]
+  F12B.sres  <-  [F12C.BinP.casesOn, F12C.BinP.hW, F12C.BinP.mk, F12C.BinP.rec, F12C.BinP.recOn, F12C.binary_obstruction_p, F12C.block_relation_lf, F12C.force_lf, F12C.freq_bin, F12C.freq_lf, F12C.lift_coarse_p, F12C.lift_fine_p, F12C.lifts_exist_p, F12C.long_case_c, F12C.sh_bin_c, F12C.smooth_idem_p]
+  F12B.sres_abs  <-  [F12C.force_lf, F12C.freq_bin, F12C.lift_coarse_p, F12C.lift_fine_p]
+  F12B.sres_inj  <-  [F12C.binary_obstruction_p]
+  F12B.sum_binc_le  <-  [F12C.freq_bin]
+  F12B.twoRun_of_digits  <-  [F12C.conj12_ge]
+  F12B.two_le_of_pow  <-  [F12C.conj12_ge]
+  F12B.tworun_len  <-  [F12C.block_relation_lf, F12C.lg_anchor_c, F12C.long_case_c]
+  Lumen.Lift.Rep  <-  [F12C.lift_coarse_p, F12C.lift_fine_p, F12C.lifts_exist_p, F12C.lifts_exist_p.match_1_3]
+  Lumen.Lift.Rep.triple  <-  [F12C.lifts_exist_p]
+  Lumen.Lift.Rep.unique  <-  [F12C.lifts_exist_p]
+  Lumen.Lift.allFour  <-  [F12C.long_common_c]
+  Lumen.Lift.binFrequency  <-  [F12C.lift_coarse_p, F12C.lift_fine_p]
+  WeylTop.distInt  <-  [F12C.freq_lf]
+  WeylTop.ee  <-  [F12C.freq_bin, F12C.freq_lf, F12C.long_case_c, F12C.sh_bin_c]
+'audit_core_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

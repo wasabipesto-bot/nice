@@ -1,0 +1,42 @@
+== axiom
+Check.lean:9:#print axioms F12C.conj12_large'
+Check.lean:10:#print axioms F12C.conj12_ge
+Check.lean:11:#print axioms F12C.conj12_above'
+Check.lean:12:#print axioms F12C.large_of_numeral
+Check.lean:13:#print axioms F12C.large_of_pow
+Check.lean:14:#print axioms F12C.force_lf
+Check.lean:15:#print axioms F12C.scalar_obstruction
+Check.lean:16:#print axioms F12C.core_c
+== set_option
+F12C/Freq.lean:15:set_option maxHeartbeats 1600000 in
+F12C/Freq.lean:327:set_option maxHeartbeats 1600000 in
+== 8000000
+F12C/Defs.lean:4:# F12C: conjecture 12 for every base `b ≥ 10^8000000 + 1` (indeed from `10^5592406 + 1`).
+F12C/Defs.lean:16:The numeral `10^8000000` occurs in `F12C.Scale` (`large_of_numeral`) and in `F12C.Main` only. -/
+F12C/Scale.lean:7:variable exponent `e` and used at `e = 8000000` by application.  Everything here is proved.
+F12C/Scale.lean:51:theorem large_of_numeral {b : ℕ} (hb : 10 ^ 8000000 + 1 ≤ b) : Large b :=
+F12C/Scale.lean:52:  large_of_pow 8000000 (by norm_num) hb
+F12C/Main.lean:5:# F12C.Main: conjecture 12 for `b ≥ 10^8000000 + 1` (BLUEPRINT-F12C §1)
+F12C/Main.lean:32:/-- **Conjecture 12 for every base `b ≥ 10^8000000 + 1`** (the target T1). -/
+F12C/Main.lean:33:theorem conj12_large' : ∀ b n u v a c : ℕ, 10 ^ 8000000 + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+F12C/Main.lean:36:  conj12_ge 8000000 (by norm_num)
+F12C/Main.lean:39:theorem conj12_above' : ∀ b n u v a c : ℕ, 2 ≤ b → 10 ^ 8000000 + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+Check.lean:4:example : ∀ b n u v a c : ℕ, 10 ^ 8000000 + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+== 5592406
+F12C/Main.lean:23:/-- conjecture 12 for every base `b ≥ 10^e + 1`, for **every exponent `e ≥ 5592406`** -/
+F12C/Main.lean:24:theorem conj12_ge (e : ℕ) (he : 5592406 ≤ e) : ∀ b n u v a c : ℕ, 10 ^ e + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+F12C/Defs.lean:4:# F12C: conjecture 12 for every base `b ≥ 10^8000000 + 1` (indeed from `10^5592406 + 1`).
+F12C/Scale.lean:40:/-- **the scale**, for a variable exponent `e ≥ 5592406` (`3e ≥ 2^24`) -/
+F12C/Scale.lean:41:theorem large_of_pow (e : ℕ) (he : 5592406 ≤ e) {b : ℕ} (hb : 10 ^ e + 1 ≤ b) : Large b := by
+== '10 ^ e'
+F12C/Scale.lean:15:theorem pow_pred (e : ℕ) {b : ℕ} (hb : 10 ^ e + 1 ≤ b) : 10 ^ e ≤ b - 1 := by
+F12C/Scale.lean:16:  generalize 10 ^ e = P at hb ⊢
+F12C/Scale.lean:41:theorem large_of_pow (e : ℕ) (he : 5592406 ≤ e) {b : ℕ} (hb : 10 ^ e + 1 ≤ b) : Large b := by
+F12C/Scale.lean:42:  have hm : 10 ^ e ≤ b - 1 := pow_pred e hb
+F12C/Main.lean:24:theorem conj12_ge (e : ℕ) (he : 5592406 ≤ e) : ∀ b n u v a c : ℕ, 10 ^ e + 1 ≤ b → 1 ≤ u → 1 ≤ v →
+== norm_num lines with big numerals (>=6 digits)
+F12C/Main.lean:36:  conj12_ge 8000000 (by norm_num)
+F12C/Scale.lean:52:  large_of_pow 8000000 (by norm_num) hb
+F12C/Long.lean:407:    exact_mod_cast hB.pow_le (by norm_num : 3709 ≤ 670000)
+F12C/Long.lean:508:    exact lgc_nsize hB 4 (by norm_num) 338409 338413 le_rfl (by norm_num)
+F12C/Long.lean:513:    exact lgc_nsize hB 3 (by norm_num) 440284 440287 le_rfl (by norm_num)
