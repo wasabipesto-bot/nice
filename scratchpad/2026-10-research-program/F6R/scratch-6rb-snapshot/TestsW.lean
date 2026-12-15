@@ -47,7 +47,7 @@ def chain (k : ℕ) : List (ℕ × Bool × Bool × Bool × ℕ × ℕ) × ℕ ×
       match segs.getD i (.ops []) with
       | .ops l =>
         let (m', c) := opsA l m
-        (m', out ++ [(i, wb i m, decide (c ≤ kap i * u), true, 0, c)], tot + c)
+        (m', out ++ [(i, wb i m, decide (c ≤ kap i * u + 1), true, 0, c)], tot + c)
       | .loop x body =>
         let (m', c, n, mx) := loopA x body (accs.getD i []) m 0 0 0
         (m', out ++ [(i, wb i m, decide (c ≤ n * (kap i * u) + 1), decide (mx ≤ u), n, c)], tot + c))

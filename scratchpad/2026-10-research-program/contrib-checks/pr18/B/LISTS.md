@@ -1,8 +1,9 @@
 # PR 18, referee B — the two lists, extracted from V2 alone (before opening the contribution)
 
 List 1 (properties of the marginals that V2 uses) is in `FIRST.md` (P1–P9). This file gives List 2 with the
-smallest base at which each item holds, computed by `v2facts.py` (output `v2facts.out`, 7.9 s on ivory,
-2026-12-15 03:3x UTC; exact integers and fractions; my code, written from V2's text).
+smallest base at which each item holds, computed by `v2facts.py` (output `v2facts.out`, 7.9 s on ivory, run
+before the `date -u` reading 2026-12-15 03:18:41 UTC and before I opened any file of the contribution; exact
+integers and fractions; my code, written from V2's text).
 
 | # | place in V2 | V2's hypothesis | smallest base at which it holds (mine, exact) |
 |---|---|---|---|

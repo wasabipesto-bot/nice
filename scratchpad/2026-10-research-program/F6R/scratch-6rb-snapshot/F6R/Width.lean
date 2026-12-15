@@ -131,8 +131,8 @@ def wAt : ℕ → List ℕ
 /-- the cost coefficient of segment `i` -/
 def kap (i : ℕ) : ℕ := (segs.getD i (.ops [])).kappa (accs.getD i []) (wAt i)
 
-/-- **the constant of the cost bound**: every coefficient, plus one per loop for the last test -/
-def K0 : ℕ := ((List.range 17).map kap).sum + 8
+/-- **the constant of the cost bound**: every coefficient, plus one step per segment (the last test of a loop) -/
+def K0 : ℕ := ((List.range 17).map kap).sum + 17
 
 /-- the unit: every cell holds at most `k 2^k` bits at every loop head (values below `b ^ b`) -/
 def U (k : ℕ) : ℕ := k * 2 ^ k

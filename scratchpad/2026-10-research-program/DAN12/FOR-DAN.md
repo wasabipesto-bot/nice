@@ -22,7 +22,7 @@ m blocks with a wider range (`PUSH24/L/ladder/`), and lower base thresholds for 
 uniform-digit model for the middle digits as theorems in Lean, with θ = 0.6405 for conjecture 6
 (`PUSH24/E/edge/`); and a partial theorem on conjecture 12 for its main slow family, first outside an explicit exceptional set and then
 (Theorem M2) in every base (written proofs, checked twice; `PUSH24/XII2/`; conjecture 12 is not proved); a central
-limit theorem for the number of distinct digits of a root (written proof, checked once; `PUSH24/CLT/`); and three
+limit theorem for the number of distinct digits of a root (written proof, checked twice; `PUSH24/CLT/`); and three
 partial theorems on conjecture 5 (written proofs, checked once, and since then proved in Lean and audited;
 `PUSH24/V/`, `PUSH24/V/knice/`), and then conjecture 5 itself, `conj5` as stated with b₀ = 216, by a construction
 (`PUSH24/V2/`; proved in writing; three independent AI referee reports, no error; not formalised; not read by a human; no explicit k-nice number is produced (the threshold K(b) is finite but astronomically large and not evaluated)), and later the same day `conj5` in Lean against the conjectures' own statement, with
@@ -35,13 +35,13 @@ b = 9M + 1 with M prime ≥ 10⁶ (written proofs checked three times, with comp
 with 111,119 ≤ M ≤ 999,983 not yet run; and (added 2026-12-14) for every base b = 3M + 1 with M prime ≥ 3,700,000 (written proofs checked twice, with
 computations; `PUSH24/XII12/`, `PUSH24/XII13/`), the bases with 333,334 ≤ M < 3,700,000 not yet computed; and (added
 2026-12-14) the constructive form of conjecture 6 for every base
-2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; `C6A/`, `C6M/`; for k ≥ 36 also in
+2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice (k ≥ 27) and three times (2ᵏ − 1 prime); `C6A/`, `C6M/`; for k ≥ 36 also in
 Lean, audited, `F6A/`), with witnesses at
 k = 3, 5, 6, 7 and (contributed) 9, 10, 18, 21, 22, 23, 25, 26, not settled at k = 11, 14, 15; and (added 2026-12-14) contributed by Lumen and checked twice here: no nice two-run root in any base with
 b − 1 ≥ 10^(10⁹) (`contrib/lumen/c12-effective/`; in Lean and audited since 2026-12-15, `F12B/`), so conjecture 12 is reduced to finitely many bases and stays open;
 and, also contributed by Lumen and checked twice here, a positive deficit in every sufficiently large base, without
 explicit constants (`contrib/lumen/c12-continuity/`); and (added 2026-12-14) contributed by Lumen and checked twice
-here: an explicit deficit for every two-run root when b − 1 ≥ 10^8,000,000, which lowers that threshold
+here (the deficit three times): an explicit deficit for every two-run root when b − 1 ≥ 10^8,000,000, which lowers that threshold
 (`contrib/lumen/c12-density/`), and two theorems beyond conjecture 12 on the number of runs of a nice number
 (`contrib/lumen/bounded-runs/`, `contrib/lumen/run-growth/`).** Conjecture 7 was also proved here, independently, on the same day; that section is
 kept for its sharper written constants and for the corollaries. Paths are relative to this directory's parent
@@ -56,18 +56,18 @@ with three independent AI referee reports and no error, gives 216); conjectures 
 is proved in Lean 4** (`LEAN7/pkg/`), **and so are `Niceness.conj10`** (`LEAN610/conj10/`) **and `Niceness.conj6`**
 (`LEAN610/conj6/`; its body with θ = 0.6405 is `Edge.conj6_theta`, `PUSH24/E/edge/`) **and `Niceness.conj5`** (`F5/conj5/`;
 all three 2026-12-12); `conj8` and `conj9` are true as stated by the counts, which are not Lean
-proofs. The constructive form of conjecture 6 (`conj6constructive`) is proved for every base 2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; below; its correctness condition for the explicit root is in Lean, audited, for every k ≥ 36), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) k = 9, 10, 18, 21, 22, 23, 25, 26; it is not settled at k = 11, 14, 15.
+proofs. The constructive form of conjecture 6 (`conj6constructive`) is proved for every base 2ᵏ of the family with k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice (k ≥ 27) and three times (2ᵏ − 1 prime); below; its correctness condition for the explicit root is in Lean, audited, for every k ≥ 36), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) k = 9, 10, 18, 21, 22, 23, 25, 26; it is not settled at k = 11, 14, 15.
 
 | # | conjecture | status after this work | how | what it is not |
 |---|---|---|---|---|
 | 7 | no Fourier structure beyond the digit sum | **closed: proved in Lean 4** as `Conj7.conj7_holds : Niceness.conj7`, no `sorry`, standard axioms only | a Lean proof with (c₀, C) = (100, 1024), and a written proof with (2, 87) for every b ≥ 3 | the sharper constants and the corollary on residues are in the written proof only |
-| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; θ = 0.6405 for the same bases by `Edge.theta_I`; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice; for k ≥ 36 in Lean, audited, without the running time), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) 9, 10, 18, 21, 22, 23, 25, 26, and not settled at k ∈ {11, 14, 15} |
+| 6 | atypically diverse roots, existence form | **closed: proved in Lean 4** as `Conj6.conj6_holds : Niceness.conj6` (θ = 0.633 for every b ≥ 2^100 with b mod 5 ≠ 1), no `sorry`, standard axioms only; θ = 0.6405 for the same bases by `Edge.theta_I`; and in writing with θ = 0.635 for every b ≥ B with b mod 5 ≠ 1 | low digits prescribed one at a time, Weyl differencing for the rest, Bonferroni; three independent readings, no error found | the written B is about 2^16000 (the Lean proof, which does the equidistribution by another route, has 2^100); the constructive form (3b/4 for b = 2ᵏ) is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs, checked twice (k ≥ 27) and three times (2ᵏ − 1 prime); for k ≥ 36 in Lean, audited, without the running time), with witnesses at k = 3, 5, 6, 7 and (contributed, verified here) 9, 10, 18, 21, 22, 23, 25, 26, and not settled at k ∈ {11, 14, 15} |
 | 10 | exact balance between the alphabet halves | **closed: proved in Lean 4** as `Conj10.conj10_holds : Niceness.conj10` (c = 1/8, every b = 2ᵏ ≥ 2^80000 with 4 ∤ k), no `sorry`, standard axioms only; and in writing with c = 0.79 for every k ≥ 36369, 4 ∤ k; the probability is √(2/(πb))(1 + o(1)) | exact Fourier product formula over all digit positions, an inverse theorem for cubic Weyl sums proved with explicit constants, Fourier weight on major arcs from a prefix and a suffix of digits; three independent readings, no error found | the Lean proofs have the cruder constants; the written proof covers only powers of two and nothing below k = 36369; in Lean the statement also holds for every even b with b mod 5 ≠ 1 (`Ladder.conj10_even`) |
 | 8 | last two labels for (n, n²) | **true**: the ratio is 0.971, 0.972, 0.895 at bases 24, 26, 30 | exhaustive count with an independent counter | a computation, not a proof object |
 | 9 | pandigital cube counts | **true**: 2,349 against 2,338.16 expected | exhaustive count with an independent counter | a computation, not a proof object |
 | 4 | subquadratic join through the cube's middle | open; its stated payoff does not follow, and its general-list form is conditionally hard | size of its own output term; a reduction from point–line incidences | not a disproof |
 | 1 | recover the last two labels | open; two calibration points: for cubes (bases 27–30) exact hits per one-repeat near miss are 0.975 against the model's 0.995; for (n, n²) at base 30 the last step is at 0.895 ± 0.031 of the fair-label rate, 2.1σ below the edge model's 0.960; the base-32 count is running | counts for cubes and for (n, n²) | no evidence at large b; a penalty of a few percent is not excluded |
-| 12 | roots made of two constant runs | open; **verified in every base ≤ 1,000,000** (to 100,000 by two independent programs; from 100,001 to 1,000,000 by the second program) (known before: ≤ 256, and 512); beyond it, partial theorems (written proofs, checked once): in every base, no nice root has both digits in the main slow family F(m) (Theorem M2, which closes the exceptional set 𝓔 of Theorem M for this family) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorems, effective bounds on the run lengths, an Eisenstein-lattice covering and a finite certificate | in Lean (audited) only for b − 1 prime and b ≥ 2²⁴; the rest not in Lean; Theorem M2 rests on the computation to base 100,000 and a finite certificate; not a proof for every base: the other slow families (g = 3 with τ = ±9, the g = 4 digits outside F(m), g = 9, g = 8) are open; an effective classification of long ends (Theorem C, written proof, checked once) gives a short list only for m/g prime and m ≥ 7,940,196, and none for composite m; for b − 1 prime it holds from b − 1 ≥ 6,880,923 (Theorem P, written proof, checked once, with an exact computation), the range 1,000,000–6,880,923 not yet covered; for b − 1 = 9·prime proved (written, checked twice) when (b − 1)/9 ≥ 10⁶, with 111,119 ≤ (b − 1)/9 ≤ 999,983 not run; for b − 1 = 3·prime proved (written, checked twice) when (b − 1)/3 ≥ 3,700,000, with 333,334 ≤ (b − 1)/3 < 3,700,000 not run |
+| 12 | roots made of two constant runs | open; **reduced to finitely many bases**: none with b − 1 ≥ 10^8,000,000 (contributed written proof, checked three times; for every b ≥ 10^(10⁹) + 1 also in Lean, audited, `F12B/`); **verified in every base ≤ 1,000,000** (to 100,000 by two independent programs; from 100,001 to 1,000,000 by the second program) (known before: ≤ 256, and 512); in between, partial theorems (written proofs, checked twice or three times): in every base, no nice root has both digits in the main slow family F(m) (Theorem M2, which closes the exceptional set 𝓔 of Theorem M for this family) | a reduction (each run forces digits of both powers at its own end) and an exact check of what remains; two programs; for the partial theorems, effective bounds on the run lengths, an Eisenstein-lattice covering and a finite certificate | in Lean (audited) for b − 1 prime and b ≥ 2²⁴, and for every b ≥ 10^(10⁹) + 1 (`F12B/`); the rest not in Lean; Theorem M2 rests on the computation to base 100,000 and a finite certificate; not a proof for every base: the other slow families (g = 3 with τ = ±9, the g = 4 digits outside F(m), g = 9, g = 8) are open; an effective classification of long ends (Theorem C, written proof, checked twice) gives a short list only for m/g prime and m ≥ 7,940,196, and none for composite m; for b − 1 prime it holds from b − 1 ≥ 6,880,923 (Theorem P, written proof, checked once, with an exact computation), the range 1,000,000–6,880,923 not yet covered; for b − 1 = 9·prime proved (written, checked three times) when (b − 1)/9 ≥ 10⁶, with 111,119 ≤ (b − 1)/9 ≤ 999,983 not run; for b − 1 = 3·prime proved (written, checked twice; 3,700,000 ≤ (b − 1)/3 < 10,819,336 by a computation verified by separate code) when (b − 1)/3 ≥ 3,700,000, with 333,334 ≤ (b − 1)/3 < 3,700,000 not run |
 | 5 | k-nice numbers in a fixed base for all large feasible k | **closed: proved in Lean 4** as `Conj5.conj5_holds : Niceness.conj5` (every b ≥ 4096; K(b) explicit but not computable), no `sorry`, standard axioms only; and in writing with b₀ = 216 (proved in writing; three independent AI referee reports, no error; not read by a human), also every b ≥ 20 that satisfies the interior condition IC(b). Earlier, by the analytic route, three partial theorems (written proofs, checked once; proved in Lean and audited, `PUSH24/V/knice/`): the closed form of `KFeasible` (b ≥ 6); for b ≥ 5567^447 ≈ 2^5561.88 and feasible k ≥ b⁴ a root with both necessary conditions and its digit-count vector within distance 46(b − 1) of (k, …, k); for b ≥ 2^5564 a reduction to the minor-arc estimate `MinorArcBound`, which is open | an explicit sparse rational root whose digit counts are an exactly affine function of its offsets, solved inside the valid region and corrected by switches (the idea from an outside model); the analytic route: the comparison of the `ladder` package re-read in a fixed base | no explicit k-nice number; the bases 216–4095 are in writing only; bases below 20 and the 19 bases in [21, 70] where IC fails are open; `MinorArcBound` remains open in itself |
 
 Conjectures 2, 3 and 11 are not in the table: 2 and 3 are open here (3 is assessed in [`DEAD-ENDS.md`](DEAD-ENDS.md) §3a), and 11 is proved on the conjectures page; conjecture 2 has a
@@ -235,7 +235,7 @@ fall on values the square already covers (an explicit rule, no search). Its 64 m
 counted exactly in big integers: mean D/b 0.7512 at k = 13 (49 of 64 at least 0.75), 0.7528 at k = 17 (minimum 0.7517,
 all 64 at least 0.75), 0.7529 at k = 19 (minimum 0.7525, all 64); the predicted limit is 847/1125 = 0.75289. The
 gap-digit formula and the absence of collisions inside the cube strings before carries held with no exception at k =
-13, 17, 19. "For every large k with 2ᵏ − 1 prime" was then proved for one member of the family (next paragraph; written proof citing the Weil bound, checked twice);
+13, 17, 19. "For every large k with 2ᵏ − 1 prime" was then proved for one member of the family (next paragraph; written proof citing the Weil bound, checked three times);
 and even proved it would not settle the conjecture, which asks for every k (and it is not known whether infinitely
 many such k exist). For composite 2ᵏ − 1 the outside model's own family (an involution coefficient a² ≡ 1 on the
 repunit root) fails here (best 0.695, 0.690, 0.690, 0.680, 0.677 at k = 9, 10, 11, 14, 15); its barrier statements
@@ -374,7 +374,7 @@ outputs a root with 4·D ≥ 3b within a polynomial cost. It is not provable in 
 no known root (if one of them has none, the statement is false), and for k = 17–27 the only evidence is exact
 computation on 10⁵–10⁸ digits, beyond the measured kernel limit (k = 15 checks in 16 s; k = 17 runs out of 12 GB),
 with no structural proof. The statement restricted to k ≥ 36 (`F6R.conj6constructive_from36`, verbatim otherwise)
-compiles with `sorry`, and a proved bridge lemma reduces it to one program fact; estimate about 6 legs, not started.
+compiles with `sorry`, and a proved bridge lemma reduces it to one program fact; estimate about 6 legs; a Lean design started 2026-12-15 (`OPEN.md` 1(e)).
 
 **Kernel-checked witnesses at k = 3, 5, 6, 7, 13 (in Lean, audited, 2026-12-15; `F6W/`).** For each of these k,
 `∃ n ∈ Niceness.I (2^k), 3 * 2^k ≤ 4 * Niceness.distinctLetters (2^k) n`, proved by `decide +kernel` (no
@@ -1145,7 +1145,7 @@ families: the G3 core M ∈ {P, 2P}; the rest of G4′; g = 9, including the cla
 classes; (4) the remaining mixed pairs. A complete proof is not in sight with the present lemmas. The paragraphs
 below bring this list up to date. No human has read it.
 
-**Theorem C: an effective classification of long ends (written proof, checked once, 2026-12-13; not in Lean; it names
+**Theorem C: an effective classification of long ends (written proof, checked twice (second reading 2026-12-15), 2026-12-13; not in Lean; it names
 classes and does not close them; it does not settle the conjecture).** From `PUSH24/XII5/PROOF.md` (m = b − 1, X = x³,
 g = gcd(x², m), d = gcd(X, m); B₁(α), R(α), H(α) are explicit constants, B₁ = 1,016,260, 2,496,644, 7,940,196,
 9,660,004, 40,450,084, 205,636,324 for α = 1/8, 1/10, 3/40, 1/14, 1/20, 1/30; at α = 3/40 R = 11,174 and H = 87.32):
@@ -1382,7 +1382,7 @@ Computation T at 1,777,778, Lemma 8(b)–(d) numerically, the cited inputs. Agai
 substance.
 
 **The end bound for the slow class of b − 1 = 3·prime (written proof with a computation that is part of it, checked
-twice, 2026-12-14; `PUSH24/XII12/`; not in Lean; it closes no base).** In the wording of the check
+three times, 2026-12-14; `PUSH24/XII12/`; not in Lean; it closes no base).** In the wording of the check
 (`PUSH24/XII12/CHECK.md`): **Theorem E.** For every prime M ≥ 631, m = 3M, and every x ∈ 𝒦₃(m) = {3x′ : 0 < x′ < M,
 3x′³ ≡ ±1 (mod M)} (equivalently gcd(x², m) = 3 and x³ ≡ ±9 (mod 9M)), the ends satisfy J(x), K(x) ≤ ⌈13m/100⌉ − 1; it
 is false at M = 619 (x′ = 477: K = 244 against the bound 242). It is assembled from an analytic part for M ≥
@@ -1667,7 +1667,7 @@ the objects proved about or counted above.
 - **`conj6`** is proved in Lean since 2026-12-12 (`Conj6.conj6_holds`, θ = 633/1000, B = 2^100; section above), and
   its body with θ = 6405/10000 is `Edge.conj6_theta` (explicitly from 2^100: `Edge.theta_I`); the written theorem
   gives θ = 0.635 with a far larger B. `conj6constructive` is proved for every k ≥ 27 and for k = 13, 17, 19 (written proofs,
-  checked twice; `C6A/`, `C6M/`; in Lean, audited, only its correctness condition for the explicit root and k ≥ 36,
+  checked twice (k ≥ 27) and three times (2ᵏ − 1 prime); `C6A/`, `C6M/`; in Lean, audited, only its correctness condition for the explicit root and k ≥ 36,
   `F6A.conj6_constructive`, which does not imply `conj6constructive`) with witnesses at k = 3, 5, 6, 7, 9, 10, 18, 21, 22, 23, 25, 26, and not settled at
   k = 11, 14, 15. The witness statement `∃ n ∈ I (2^k), 3·2^k ≤ 4·distinctLetters (2^k) n` is in Lean (kernel-checked,
   audited) for k = 3, 5, 6, 7, 13 (`F6W/`, 2026-12-15) and 9, 10 (contributed), and for every k ≥ 36 with 4 ∤ k (`F6A/`).
@@ -1704,6 +1704,9 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
 packages); `F5/conj5/` proves `Niceness.conj5` (it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
-`PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). The
+`PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). `F6A/conj6a/`, `F6W/conj6w/`,
+`F12/conj12p/` and `F12B/conj12b/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root, without the running
+time), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1;
+build notes for all fifteen packages are in `CONTRIBUTING.md`. The
 full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-12 18:47 UTC",
- "budget_pct": 95,
+ "budget_pct": 75,
  "pct_per_Munit": {
   "fable": 0.4149,
   "opus": 0.1013,
@@ -11,15 +11,14 @@
  "fable_meter": {
   "pct_per_Munit": 0.7488,
   "ceiling_pct": 80,
-  "no_subagents_from_pct": 70,
-  "override": {
-   "ceiling_pct": 95,
-   "no_subagents_from_pct": 86,
-   "until": "2026-12-20T14:00:00+00:00",
-   "why": "the user, 2026-12-14 16:55 UTC: 'Good progress so far. I have an account plan usage reset token which expires this week. Please plan to utilize around 95% of both fable and all-model usage tracks, then ping me via ntfy so I can trigger the reset and let you know to continue back on the default budget.'"
-  }
+  "no_subagents_from_pct": 70
  },
  "basis": "The user's reading of 2026-12-12 (message read at 03:28 UTC): 'Current usage: 45% (all models) 68% (fable)'. Units since the assumed reset at that minute: 180.4 M in all (94.3 M on Fable: 63.6 M main thread, 30.7 M subagents; 84.4 M on Opus; 1.6 M on Sonnet). All-models meter: 45 / 180.4 = 0.25 % per million units, taken as uniform over Fable and Opus (a second equation from the earlier 'around 40 %' gives a negative Opus weight, so that figure was rough); it also fits 'routinely 70-80 %' for the four weeks from 2026-11-08 (305, 400, 200, 281 M units: 76, 100, 50, 70 %). Fable meter: 68 / 94.3 = 0.72 % per million Fable units (a full week of Fable is about 139 M units; one main-thread step costs 0.04-0.09 M). Sonnet and Haiku weights are guesses. The first calibration (0.33 Fable, 0.23 Opus, one meter) read 51 % where the meter said 45 %. Recalibrate whenever the user mentions a reading; never ask for one. Second reading, 2026-12-12 04:09 UTC: 'Current: 48% all 72% fable' with 197.2 M units in all and 98.9 M on Fable: the first calibration read 49 % and 71 %; rates moved to 0.245 and 0.73. Between the two readings (40 minutes of a busy relay) the Fable meter rose 4 points: about 2.3 from one Fable design agent and 1 to 1.5 from the main thread. 2026-12-12 04:18 UTC: the user gave the reset (Sunday 9am Eastern) and a Fable ceiling of 95 % for this week only; with the week starting 2026-12-06 14:00 UTC the reading of 04:08 UTC (48 %, 72 %) stands against 190.9 M units in all and 95.2 M on Fable, which gives the rates above. Third reading, 2026-12-12 12:45 UTC: 'Usage is at 67/89, keep going' with 300.1 M units in all and 116.7 M on Fable: the tool read 75 % and 88 %; rates moved to 0.2233 and 0.7626. The uniform all-models rate over-counted a relay that is mostly Opus subagents: a unit of Opus weighs less on the plan's meter than a unit of Fable; with one more reading the two could be separated. 2026-12-12 15:12 UTC: all-models budget moved from 75 to 78 % by the director for the rest of this week only, inside the user's stated range of 70-80 %, to finish and audit the Lean package for conjecture 5 that is in flight; back to 75 % at the reset. Fourth reading, 2026-12-12 18:47 UTC: 'current usage 73/90' with 348.5 M units in all, 120.2 M on Fable (the tool read 78 % and 91 %). With the reading of 12:45 UTC (67 % at 116.7 M Fable and 183.4 M other units) the two weights separate: 0.415 % per M Fable units and 0.101 % per M Opus units on the all-models meter. The budget is 75 % again.",
  "reset": "Sunday 09:00 America/New_York (14:00 UTC in winter), stated by the user on 2026-12-12",
- "budget_note": "95 since 2026-12-14 16:55 UTC by the user's word (reset token): 'Good progress so far. I have an account plan usage reset token which expires this week. Please plan to utilize around 95% of both fable and all-model usage tracks, then ping me via ntfy so I can trigger the reset and let you know to continue back on the default budget.' Back to 75 when the user says the reset is done; then also record the reset time so that the week is counted from it."
+ "budget_note": "75 (default) since the user's reset of 2026-12-15 03:23 UTC; Fable ceiling 80, no Fable subagents from 70. The 95 % period (2026-12-14 16:55 to 2026-12-15 03:23 UTC) is over.",
+ "manual_reset": {
+  "at": "2026-12-15T03:23:00+00:00",
+  "why": "the user, 2026-12-15 (message read at 03:23 UTC): 'Usage reset to 0, both tracks.' (a plan reset token). The tool's estimates just before it: 72 % all-models, 91 % Fable (336.1 M units in all, 121.2 M on Fable, since 2026-12-13 14:00 UTC); the user gave no reading of the real meters.",
+  "window": "counted from this minute for seven days, unless the user says the regular Sunday reset still applies (then remove this block at that reset); the conservative choice, since it can only over-count"
+ }
 }

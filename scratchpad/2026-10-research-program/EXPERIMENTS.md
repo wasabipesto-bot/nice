@@ -50,7 +50,7 @@ and `conj12_above`, the pinned `Niceness.conj12` verbatim plus the one hypothesi
   base 10 is consistent (below the threshold). The numeral `10 ^ (10 ^ 9)` is never evaluated. **Not checked:** the
   proof bodies were not read by the auditor (the kernel checks them); `BinData`'s fields compatible on paper only.
 - **What it is not:** it does not cover the lower threshold of C12.19 (b − 1 ≥ 10^8,000,000), which stays a written
-  proof checked twice (open item `OPEN.md` 2(j)).
+  proof checked three times (open item `OPEN.md` 2(j)).
 - **Trust:** Lean, audited once. No human has read it.
 
 ## C12.21 Run growth: a nice number with k maximal constant runs has b − 1 < 10^(10^(30(k+1)³)): a contributed written proof (Lumen, pull request 16), checked twice here (2026-12-14, checks 23:20–23:33 UTC; `contrib/lumen/run-growth/`, `contrib-checks/pr16/`)
@@ -427,7 +427,7 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
   k = 13, 17, 19; k = 3 and 5: Lean witnesses `diverse_8` and `diverse_32` in the conjectures repository (`conjectures/lean/NicenessConjectures/Checks.lean`, proved by `native_decide`); k = 6 and 7: witnesses by computation recorded in `C6C/winners.out` (family E): n = 13·(64¹³ − 1)/63 + 19 with D = 49 ≥ 48 and n = 7·(128²⁶ − 1)/127 − 100 with D = 97 ≥ 96, both in I_b (re-counted exactly here). **Not settled: k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}**; best known values (measured; D/b exact unless marked): k = 9: 0.719 (`VIC2`); 10: 0.706 (`C6C`, `VIC2`); 11: 0.699 (`C6C`); 14: 0.683 (`C6C`); 15: 0.677 (C6C.2); 18: 0.673 (`C6C`); 21: 0.670 (`C6A` §8); 22: 0.665 (`C6A` §8); 23: 0.673 (`C6A` §8, a proved lower bound, D not computed); 25: 0.739 (consultation `c6c2`, a union count with optimised phases, not an exact D); 26: 0.7367 (canonical member, exact D), and 0.750 rounded in the consultation `c6c2` (a union count with optimised phases, not an exact D). The conjecture's page states the parent form "for every sufficiently large admissible b"; in that reading the constructive form is established; in the literal reading "for every b ∈ ℬ" it is incomplete at the eleven exponents k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}.
 - **Trust:** written proof, checked twice. Not in Lean. No human has read it.
 
-## C12.15 Conjecture 12, b − 1 = 3·prime: Theorem E, the end bound for the slow class 𝒦₃, written with a computation and checked twice (second check 22:13 UTC); it closes no base (2026-12-14 16:10–18:00 UTC; ivory and eventeo; `PUSH24/XII12/`, `ADVISOR/2026-12-14-c12sharp.md`)
+## C12.15 Conjecture 12, b − 1 = 3·prime: Theorem E, the end bound for the slow class 𝒦₃, written with a computation and checked twice (second check 22:13 UTC; third reading 2026-12-15); it closes no base (2026-12-14 16:10–18:00 UTC; ivory and eventeo; `PUSH24/XII12/`, `ADVISOR/2026-12-14-c12sharp.md`)
 
 - **Theorem E** (wording of `CHECK.md`): for every prime M ≥ 631, m = 3M, and every x ∈ 𝒦₃(m) = {3x′ : 0 < x′ < M,
   3x′³ ≡ ±1 (mod M)} (gcd(x², m) = 3, x³ ≡ ±9 (mod 9M)), J(x), K(x) ≤ ⌈13m/100⌉ − 1. False at M = 619 (x′ = 477:
@@ -469,6 +469,9 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
   first check re-verified every witness). **Label: written proof with a computation, checked twice.**
 - **What it is not:** It closes no base 3M + 1 by itself: digits outside 𝒦₃ are treated in C12.16; for b − 1 = 8·prime nothing is proved. Trust: written proof, checked twice; the computation is part of the result. Not in
   Lean. No human has read it.
+- **Third reading** (2026-12-15, `PUSH24/XII12/CHECK-C.md`): proved as stated, no gap; slips only those already in the
+  proof's note; its own witnesses for 124,733 primes, 0 failures. Label: checked three times.
+
 
 ## C12.14 Conjecture 12, bases without a large prime factor: the per-base cover check, measured; fails as a route, usable as a pre-filter (2026-12-14 13:36–14:50 UTC and two consultations; eventeo; `PUSH24/XII11/`, `ADVISOR/2026-12-14-c12smooth.md`, `ADVISOR/2026-12-14-c12smooth2.md`)
 
@@ -896,6 +899,11 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
 - **Verdict.** Above 7,940,196 the long ends are classified; the list is short for m/g prime and not for composite m.
   The classes are named, not closed (only F–F, G3–G3 outside its core and G3–F outside m = 3·2^f are). Conjecture 12
   is not settled; a complete proof is not in sight with the present lemmas.
+- **Second reading** (2026-12-15, `PUSH24/XII5/CHECK-B.md`; the referee's returned text, recorded by the director):
+  Theorem C and Corollaries P, P′, E proved, with the gaps filled (the P′ monotonicity step needs 2M̄ > 1 + 2/b);
+  slips: H(1/14), H(1/20) tabled rounded down (now 93.97, 160.61; no corollary uses them), Lemma 2 cosmetic at
+  E = 7, 8. Corrected in `PROOF.md` with a dated note. Label: checked twice.
+
 
 ## C12.5 Conjecture 12, round four: Theorem MixGF (mixed pairs G3–F) checked once, and a roadmap; conjecture 12 is not settled (2026-12-12 19:04–19:25 UTC; ivory; `PUSH24/XII2/PROOF4.md`, `ROADMAP4.md`)
 

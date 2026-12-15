@@ -1,12 +1,13 @@
 # Open items
 
-Updated 2026-12-15 03:16 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 03:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
 ## 1. In progress here (claimed)
 
-- **(a) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`); the bases
+- **(a) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`; written proofs checked
+  twice or three times; 3,700,000 ≤ m/3 < 10,819,336 by a computation verified by separate code); the bases
   below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000 in progress.
 - **(b) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
@@ -17,10 +18,11 @@ Updated 2026-12-15 03:16 UTC. To work on an item of section 2 or 3, first open a
 - **(e) Three Lean designs, under way here; ask before working on any of them:** the contributed lower threshold of
   conjecture 12 (C12.19; item 2(j)); the pinned RAM statement of conjecture 6 restricted to k ≥ 36; the Lean extension
   of the constructive form to k = 29–35 (the two Lean items of 2(b)).
-
-- **Conjecture 6, constructive form at k = 11, 14, 15: a witness search is running here** (from 2026-12-15; structured
+- **(f) Conjecture 6, constructive form at k = 11, 14, 15: a witness search is running here** (from 2026-12-15; structured
   families first, then local search, calibrated on k = 9, 10). The item 2(b) stays open to everyone: a witness from any
   source settles it; say in an issue what you run, so that the same family is not searched twice.
+- **(g) Conjecture 12, b − 1 = d·prime for every cofactor d.** A prover at work here since 2026-12-15 (`PUSH24/XII14/`);
+  it overlaps 2(a). Ask before working on 2(a).
 
 ### Submitted, under check (not established)
 
@@ -81,7 +83,7 @@ Updated 2026-12-15 03:16 UTC. To work on an item of section 2 or 3, first open a
   lies between about 1.6·10⁷, where the exact computation in progress will end, and 10^8,000,000, the contributed bound),
   and the bases in that range by families. For b − 1 without a large prime factor, what the per-base cover check
   lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
-  2026-12-14, issue 1).
+  2026-12-14, issues 1, 3, 10).
 - **(e) Conjecture 5.** The bases 216–4095 in Lean (claimed here, section 1(d); proved in Lean from 4096 in `F5/conj5/`,
   in writing from 216 in `PUSH24/V2/`). The bases below 20 (claimed: issue 19, the contributor Lumen,
   `contrib/lumen/c5-small`), and the 19 bases in [21, 70] where the interior condition fails (a submission is under
@@ -90,7 +92,7 @@ Updated 2026-12-15 03:16 UTC. To work on an item of section 2 or 3, first open a
   question in itself.
 - **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
-  distinct digits (`PUSH24/CLT/`, written proof, checked once). A better rate than b^(−1/6) in that theorem.
+  distinct digits (`PUSH24/CLT/`, written proof, checked twice). A better rate than b^(−1/6) in that theorem.
 - **(g) Conjectures 1–4.** Open. Read `DEAD-ENDS.md` §1 first.
   - 1: open; the calibration counts show no penalty, and a few percent is not excluded. Not yet tried: an
     arithmetic identity tying the two missing labels to n (statistics cannot do it).
@@ -118,10 +120,11 @@ Updated 2026-12-15 03:16 UTC. To work on an item of section 2 or 3, first open a
 A contributor who did not write the work adds most here.
 
 - **(a) Third readings of the written proofs.** Checked three times: `C6M/`, `PUSH24/XII8/`, `PUSH24/XII9/`,
-  `PUSH24/XII10/`. Checked twice: `C6A/`, `PUSH24/XII12/`, `PUSH24/XII13/`, `PUSH24/XII2/` (Theorems M, M2, M3, MixGF),
-  `PUSH24/CLT/`. Contributed, checked here: `contrib/lumen/c12-density/` three times; `contrib/lumen/c12-effective/`
-  twice (its §3–§4 three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/bounded-runs/`,
-  `contrib/lumen/run-growth/` twice. Checked once: `PUSH24/XII5/`, `PUSH24/XII7/`. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
+  `PUSH24/XII10/`, `PUSH24/XII12/`. Checked twice: `C6A/`, `PUSH24/XII13/`, `PUSH24/XII2/` (Theorems M, M2, M3, MixGF),
+  `PUSH24/XII5/`, `PUSH24/CLT/`. Contributed, checked here: `contrib/lumen/c12-density/` three times; `contrib/lumen/c12-effective/`
+  twice (its §3.1–§3.2 and their use in §4 three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/bounded-runs/`,
+  `contrib/lumen/run-growth/` twice. Checked once: `PUSH24/XII7/`. Readings under way here (ask first): third readings of `C6A/` and
+  `PUSH24/XII13/`, a second of `PUSH24/XII7/`, third readings of the contributed `bounded-runs/` and `run-growth/`. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
 - **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** One program
   (`PUSH24/XII6/bridge.c`) covers everything beyond that.
 - **(c) Lean formalisations of written theorems that cite nothing.** First Theorem M2 (conjecture 12, the main slow
@@ -133,4 +136,4 @@ A contributor who did not write the work adds most here.
 ## How to claim
 
 Open an issue titled `claim: <item>`. Issues are read at least once a day. This file is updated here; propose
-changes to it in an issue or in a pull request's description. Last update: 2026-12-14.
+changes to it in an issue or in a pull request's description. Last update: 2026-12-15.

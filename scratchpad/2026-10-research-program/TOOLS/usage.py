@@ -23,7 +23,19 @@ def week_start(t):
     d = ny.replace(hour=9, minute=0, second=0, microsecond=0)
     while d.weekday() != 6 or d > ny:
         d -= dt.timedelta(days=1)
-    return d.astimezone(dt.timezone.utc)
+    ws = d.astimezone(dt.timezone.utc)
+    # a manual reset recorded in the calibration file (the user's reset token, 2026-12-15) starts a new window
+    # that is counted for seven days: the conservative reading until the user says which reset applies next
+    try:
+        import json as _json
+        mr = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "usage_calibration.json"))).get("manual_reset")
+        if mr:
+            m = dt.datetime.fromisoformat(mr["at"])
+            if m <= t < m + dt.timedelta(days=7):
+                return m
+    except Exception:
+        pass
+    return ws
 
 
 def family(model):

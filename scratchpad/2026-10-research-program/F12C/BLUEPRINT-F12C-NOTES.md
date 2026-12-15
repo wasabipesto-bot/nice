@@ -2,6 +2,14 @@
 
 ## WHERE I AM (update at every step; newest line first)
 
+- 2026-12-15 03:21 UTC: **kill test 2 PASSED**: `ledger_check.py` (run on eventeo, 12 s; output `ledger_check.out`):
+  14 groups, 244,352 checks, 0 failures. Route A closes with Λ^440,287 ≤ m against a capacity Λ^670,000 ≤ m that
+  holds from b ≥ 10^5,592,406 + 1 (Λ ≥ 2²⁴). Design fixed: `Large b := 2^24 ≤ LL (b-1) ∧ LL (b-1)^670000 ≤ b-1`;
+  new modules `Defs, Scale, Freq, Binary, Decomp, Short, Long, Main` in library `F12C`; statements being written
+  in `scratch-12c-snapshot/F12C/` (Defs, Scale, Freq written; NEXT: Binary, Decomp, Short, Long, Main, then build
+  module by module on eventeo, then the blueprint text). Director's note on referee C's ledger finding: verified
+  in group R of the script (7,692,000 / 7,445,856 / 5,769,000.6 / 6,204,880); route A does not contain the
+  inequality A ≤ m^(1/12) at all.
 - 2026-12-15 03:09 UTC: kill test 1 PASSED (log below). Route found on paper (see "Route" below): **the target
   closes WITHOUT the uniform ℓ^(101/100) linear lemma**, by (i) a Frequency lemma with log-free outputs (F12B's
   proof with an auxiliary A₁ = 48ΛA and a tightening step) and (ii) a binary obstruction with separate parameters

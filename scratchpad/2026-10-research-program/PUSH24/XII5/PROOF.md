@@ -1,5 +1,11 @@
 # XII-5: an effective classification lemma for long ends (2026-12-12, started 19:33 UTC)
 
+*Corrections 2026-12-15 03:26 UTC, from the second reading `CHECK-B.md` (proved, with the gaps filled). Nothing used
+elsewhere changes: (1) H(1/14) and H(1/20) were tabled rounded down although H is an upper bound; they now read 93.97
+and 160.61 (no corollary uses these two values, and the integer bound ⌊H⌋ is unchanged). (2) Corollary P′: the
+monotonicity step now says why the +ρ term does not spoil it (2M̄ > 1 + 2/b). (3) Lemma 2 is cosmetic at E = 7, 8
+(the K ≥ 7 convention); irrelevant at m ≥ 10⁶.*
+
 Everything below is proved here line by line, except the inputs marked **[C12]** (the reduction to the two ends,
 `DAN12/C12/SKETCH.md`) and **[N]** (Lemma N(i) of `PUSH24/XII2/PROOF.md`: the cube digits as ⌊b{F(k)/m}⌋). The method
 is the one proposed by the outside model in `ADVISOR/2026-12-12-c12-round3.astra63-2.txt` (median split, minorant
@@ -25,8 +31,8 @@ For 0 < α < 1/5 and m ≥ 1 put t = t(α, m) = (αm − 6)/2 and
 | 1/8 | 1,016,260 | 3,978 | 40.51 | 0.015872 | 1,016,064 |
 | 1/10 | 2,496,644 | 6,250 | 56.66 | 0.012658 | 2,496,400 |
 | **3/40** | **7,940,196** | **11,174** | **87.32** | 0.009464 | 7,939,872 |
-| 1/14 | 9,660,004 | 12,330 | 93.96 | 0.009009 | 9,659,664 |
-| 1/20 | 40,450,084 | 25,290 | 160.60 | 0.006289 | 40,449,600 |
+| 1/14 | 9,660,004 | 12,330 | 93.97 | 0.009009 | 9,659,664 |
+| 1/20 | 40,450,084 | 25,290 | 160.61 | 0.006289 | 40,449,600 |
 | 1/30 | 205,636,324 | 57,130 | 295.30 | 0.004184 | 205,635,600 |
 
 [H: computed by bisection; the condition holds at B₁, fails at B₁ − 1, holds on a grid above; B_t(R) < δ ≤ B_t(R − 1).]
@@ -244,7 +250,8 @@ U(m) = Σ w_T(κ)e(F(k₀ + κ)) has |U(m)| = D_T(X/m) (X·C(k, 2) ∈ ℤ). Let
 v = 2F(m/b)|V(m)| ≤ 2F(1 − 1/b) ≤ (1 + 2/b)/2. Lemma 6's inequality gives 1/2 − ε_b ≤ v|U(m)| + ρ(M − v), so when
 1/2 − ε_b − ρM > 0, |U(m)| ≥ 2(1/2 − ε_b − ρM)/(1 + 2/b) + ρ. If ‖z‖ ≥ 1/(2T) then D_T(z) ≤ 1/(T² sin²(π/(2T))).
 The lower bound is decreasing in ρ and in M, so replacing T by t (ρ ≤ √m/t, M ≤ 2b/t − 1/2) only weakens it; with t
-it is increasing in m (√m/t, 2b/t, ε_b and 1 + 2/b decrease), while 1/(t² sin²(π/(2t))) decreases. At the stated
+it is increasing in m (√m/t, 2b/t, ε_b and 1 + 2/b decrease; the term +ρ does not spoil this, because 2M̄ > 1 + 2/b
+for M̄ = 2b/t − 1/2), while 1/(t² sin²(π/(2t))) decreases. At the stated
 thresholds it exceeds 1/(t² sin²(π/(2t))) ≥ 1/(T² sin²(π/(2T))), so ‖X/m‖ < 1/(2T) and
 |τ| < m/(2T) ≤ m/(αm − 6) < 13.34 (resp. 10.01). ∎ [I1, I2]
 

@@ -72,9 +72,9 @@ def facts (k : ℕ) : ℕ → List (ℕ × ℕ)
   | 16 => fPow k ++ [(R.S, hsum k (F6A.ss k - 1))]
   | _ => [(R.b, F6A.root k)]
 
-/-- the cost allowed to segment `i`: `kap i` units per pass, at most `2 ^ k` passes, one more step for the
-last test of a loop (the loops are the odd segments) -/
-def segBound (k i : ℕ) : ℕ := kap i * (2 ^ k * U k) + i % 2
+/-- the cost allowed to segment `i`: `kap i` units per pass, at most `2 ^ k` passes, one more step (the last
+test of a loop; not needed by the straight blocks) -/
+def segBound (k i : ℕ) : ℕ := kap i * (2 ^ k * U k) + 1
 
 /-- **segment `i` is correct and within its cost** -/
 def SegOK (k i : ℕ) : Prop :=
@@ -128,10 +128,29 @@ theorem init_facts (k : ℕ) : Holds (facts k 0) (RAM.initState [2 ^ k]).mem := 
 theorem init_wb (k : ℕ) (hk : 1 ≤ k) : WB (wAt 0) (U k) (RAM.initState [2 ^ k]).mem := by
   sorry
 
-theorem K0_eq : K0 = 5181 := by decide +kernel
+theorem K0_eq : K0 = 5190 := by decide +kernel
 
-/-- the costs of the seventeen segments add up to at most `K0 (2^k)^3`: the coefficients sum to 5173, the
-eight loops add one step each, and `2^k · U k = k (2^k)^2 ≤ (2^k)^3` -/
+/-! the coefficients, evaluated by the kernel -/
+theorem kap_0 : kap 0 = 82 := by decide +kernel
+theorem kap_1 : kap 1 = 22 := by decide +kernel
+theorem kap_2 : kap 2 = 174 := by decide +kernel
+theorem kap_3 : kap 3 = 26 := by decide +kernel
+theorem kap_4 : kap 4 = 1841 := by decide +kernel
+theorem kap_5 : kap 5 = 21 := by decide +kernel
+theorem kap_6 : kap 6 = 92 := by decide +kernel
+theorem kap_7 : kap 7 = 134 := by decide +kernel
+theorem kap_8 : kap 8 = 16 := by decide +kernel
+theorem kap_9 : kap 9 = 27 := by decide +kernel
+theorem kap_10 : kap 10 = 13 := by decide +kernel
+theorem kap_11 : kap 11 = 18 := by decide +kernel
+theorem kap_12 : kap 12 = 8 := by decide +kernel
+theorem kap_13 : kap 13 = 15 := by decide +kernel
+theorem kap_14 : kap 14 = 1427 := by decide +kernel
+theorem kap_15 : kap 15 = 242 := by decide +kernel
+theorem kap_16 : kap 16 = 1015 := by decide +kernel
+
+/-- the costs of the seventeen segments add up to at most `K0 (2^k)^3`: the coefficients sum to 5173, each
+segment is allowed one more step, and `2^k · U k = k (2^k)^2 ≤ (2^k)^3` -/
 theorem cost_sum (k : ℕ) (hk : 1 ≤ k) {c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 : ℕ}
     (b1 : c1 ≤ segBound k 0) (b2 : c2 ≤ segBound k 1) (b3 : c3 ≤ segBound k 2) (b4 : c4 ≤ segBound k 3)
     (b5 : c5 ≤ segBound k 4) (b6 : c6 ≤ segBound k 5) (b7 : c7 ≤ segBound k 6) (b8 : c8 ≤ segBound k 7)
@@ -151,30 +170,32 @@ theorem cost_sum (k : ℕ) (hk : 1 ≤ k) {c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c1
     unfold U
     calc 2 ^ k * (k * 2 ^ k) ≤ 2 ^ k * (2 ^ k * 2 ^ k) := by gcongr
       _ = (2 ^ k) ^ 3 := by ring
-  have e0 : kap 0 = 82 := by decide +kernel
-  have e1 : kap 1 = 22 := by decide +kernel
-  have e2 : kap 2 = 174 := by decide +kernel
-  have e3 : kap 3 = 26 := by decide +kernel
-  have e4 : kap 4 = 1841 := by decide +kernel
-  have e5 : kap 5 = 21 := by decide +kernel
-  have e6 : kap 6 = 92 := by decide +kernel
-  have e7 : kap 7 = 134 := by decide +kernel
-  have e8 : kap 8 = 16 := by decide +kernel
-  have e9 : kap 9 = 27 := by decide +kernel
-  have e10 : kap 10 = 13 := by decide +kernel
-  have e11 : kap 11 = 18 := by decide +kernel
-  have e12 : kap 12 = 8 := by decide +kernel
-  have e13 : kap 13 = 15 := by decide +kernel
-  have e14 : kap 14 = 1427 := by decide +kernel
-  have e15 : kap 15 = 242 := by decide +kernel
-  have e16 : kap 16 = 1015 := by decide +kernel
-  simp only [segBound, e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16]
-    at b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  rw [segBound, kap_0] at b1
+  rw [segBound, kap_1] at b2
+  rw [segBound, kap_2] at b3
+  rw [segBound, kap_3] at b4
+  rw [segBound, kap_4] at b5
+  rw [segBound, kap_5] at b6
+  rw [segBound, kap_6] at b7
+  rw [segBound, kap_7] at b8
+  rw [segBound, kap_8] at b9
+  rw [segBound, kap_9] at b10
+  rw [segBound, kap_10] at b11
+  rw [segBound, kap_11] at b12
+  rw [segBound, kap_12] at b13
+  rw [segBound, kap_13] at b14
+  rw [segBound, kap_14] at b15
+  rw [segBound, kap_15] at b16
+  rw [segBound, kap_16] at b17
   rw [K0_eq]
-  clear e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15 e16
   generalize 2 ^ k * U k = X at *
   generalize (2 ^ k) ^ 3 = Y at *
-  omega
+  have h := Nat.add_le_add b1 (Nat.add_le_add b2 (Nat.add_le_add b3 (Nat.add_le_add b4 (Nat.add_le_add b5 (Nat.add_le_add b6 (Nat.add_le_add b7 (Nat.add_le_add b8 (Nat.add_le_add b9 (Nat.add_le_add b10 (Nat.add_le_add b11 (Nat.add_le_add b12 (Nat.add_le_add b13 (Nat.add_le_add b14 (Nat.add_le_add b15 (Nat.add_le_add b16 (Nat.add_le_add b17 (le_refl 0)))))))))))))))))
+  refine le_trans h ?_
+  have e : 82 * X + 1 + (22 * X + 1 + (174 * X + 1 + (26 * X + 1 + (1841 * X + 1 + (21 * X + 1 + (92 * X + 1 + (134 * X + 1 + (16 * X + 1 + (27 * X + 1 + (13 * X + 1 + (18 * X + 1 + (8 * X + 1 + (15 * X + 1 + (1427 * X + 1 + (242 * X + 1 + (1015 * X + 1 + (0))))))))))))))))) = 5173 * X + 17 := by ring
+  rw [e]
+  have h2 : 5190 * X ≤ 5190 * Y := Nat.mul_le_mul_left _ hX3
+  linarith
 
 /-- **the run of the program on `[2 ^ k]`**: it ends with `root k` in cell 0, at cost at most `K0 (2^k)^3` -/
 theorem main_run (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :

@@ -25,7 +25,7 @@ theorem prog_runs (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
   exact ⟨⟨progLen segs, m'⟩, c, compile_sound hr, hroot, hc⟩
 
 /-- **Conjecture 6, constructive form, exactly as pinned, for the members of ℬ with k ≥ 36**: the program
-`F6R.prog` (273 instructions), cost at most `5181 · b³`. -/
+`F6R.prog` (273 instructions), cost at most `5190 · b³`. -/
 theorem conj6constructive_from36 :
     ∃ p : RAM.Program, ∃ C k : ℕ, ∀ b ∈ powTwoFamilyFrom 36,
       RAM.RunsWithin p [b] (C * (b : ℝ) ^ k)
