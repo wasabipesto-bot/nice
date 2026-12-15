@@ -1,0 +1,19 @@
+# keyword scan of every .lean file of the clone, 2026-12-15T20:58:24Z, git e8f9675
+## forbidden words (expect nothing):
+## evalConst (expect one comment in Gen.lean):
+C6K2/Gen.lean:98:/-- The roots, by name (calls the compiled definitions of Roots.lean; no `evalConst`). -/
+## elab (expect only Gen.lean):
+C6K2/Gen.lean:11
+## set_option (expect only maxRecDepth in K modules):
+    186 set_option maxRecDepth 100000
+## top-level names outside namespace C6K2 (theorem/def at column 0 not prefixed C6K2.):
+Check26.lean:9:theorem witness_21 : ∃ n ∈ Niceness.I (2^21), 3 * 2^21 ≤ 4 * Niceness.distinctLetters (2^21) n :=
+Check26.lean:11:theorem witness_26 : ∃ n ∈ Niceness.I (2^26), 3 * 2^26 ≤ 4 * Niceness.distinctLetters (2^26) n :=
+Check27.lean:10:theorem witness_21 : ∃ n ∈ Niceness.I (2^21), 3 * 2^21 ≤ 4 * Niceness.distinctLetters (2^21) n :=
+Check27.lean:12:theorem witness_27 : ∃ n ∈ Niceness.I (2^27), 3 * 2^27 ≤ 4 * Niceness.distinctLetters (2^27) n :=
+Check.lean:15:theorem witness_21 : ∃ n ∈ Niceness.I (2^21), 3 * 2^21 ≤ 4 * Niceness.distinctLetters (2^21) n :=
+Check.lean:17:theorem witness_22 : ∃ n ∈ Niceness.I (2^22), 3 * 2^22 ≤ 4 * Niceness.distinctLetters (2^22) n :=
+Check.lean:19:theorem witness_23 : ∃ n ∈ Niceness.I (2^23), 3 * 2^23 ≤ 4 * Niceness.distinctLetters (2^23) n :=
+Check.lean:21:theorem witness_25 : ∃ n ∈ Niceness.I (2^25), 3 * 2^25 ≤ 4 * Niceness.distinctLetters (2^25) n :=
+Check.lean:23:theorem witness_26 : ∃ n ∈ Niceness.I (2^26), 3 * 2^26 ≤ 4 * Niceness.distinctLetters (2^26) n :=
+Check.lean:25:theorem witness_27 : ∃ n ∈ Niceness.I (2^27), 3 * 2^27 ≤ 4 * Niceness.distinctLetters (2^27) n :=

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 18:51 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 23:22 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -16,9 +16,9 @@ Updated 2026-12-15 18:51 UTC. To work on an item of section 2 or 3, first open a
 - **(d) Conjecture 6, constructive form in Lean: k = 27: in progress here.** The program part is done conditionally
   (`F6P/conj6p/`, audited) and roots at every other admissible k ≤ 26 are kernel-checked (`F6K2/` for 21, 22, 23, 25
   and 26), so the pinned statement follows from a root at k = 27. Ask before working on it.
-- **(e) Conjecture 12, the row b − 1 = 4·3^j below j = 29: claimed (issue 51, the contributor Lumen).**
-- **(f) Nothing is under check here now.** Pull requests 46, 48 and 50 (the rows 2^e, 3^e and 4·3^j) are checked and
-  recorded: C12.37, C12.35, C12.36. Issues 39, 41, 43, 45, 47 and 49 were delivered and are closed.
+- **(e) Conjecture 12, the row b − 1 = 3·2^i: claimed (issue 57, the contributor Lumen).**
+- **(f) Nothing is under check here now.** Pull requests 46 to 56 are checked and recorded (C12.35 to C12.40). Issues
+  39, 41, 43, 45, 47, 49, 51, 53 and 55 were delivered and are closed.
 
 ### Contributed results
 
@@ -94,6 +94,13 @@ Updated 2026-12-15 18:51 UTC. To work on an item of section 2 or 3, first open a
 - **Conjecture 12, b − 1 = 2^e** (contributed by Lumen, pull request 46, checked three times here: `contrib-checks/pr46/`,
   with the computation for 24 ≤ e ≤ 29 re-run here): every end below (b − 1)/10, so no nice two-run number, for every
   e ≥ 24 (`contrib/lumen/smooth-ends/`; C12.37).
+- **Conjecture 12, b − 1 = 4·3^j from j = 14** (contributed by Lumen, pull request 52, checked twice here:
+  `contrib-checks/pr52/`, with j = 14 … 18 re-run here): no nice two-run number for every j ≥ 14
+  (`contrib/lumen/mixed-bridge/`; C12.38).
+- **Conjecture 12, b − 1 = 9·2^i** (contributed by Lumen, pull requests 54 and 56, checked here: `contrib-checks/pr54/`
+  twice plus a third check of its §5, `contrib-checks/pr56/` twice with the computation re-run at all 37 exponents): no
+  nice two-run number for every i ≥ 21 (`contrib/lumen/nine-dyadic/` for i ≥ 58, C12.39; `contrib/lumen/nine-bridge/` for
+  21 ≤ i ≤ 57, C12.40).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -115,18 +122,18 @@ Updated 2026-12-15 18:51 UTC. To work on an item of section 2 or 3, first open a
   section 1(d)); with it the pinned statement follows from the conditional theorem `F6P.conj6constructive_of_small29`
   (`F6P/conj6p/`, audited), whose program for k < 36 is a table of stored roots (existence only, no algorithm).
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
-  `EXPERIMENTS.md` C12.14). Settled for three rows (contributed, checked three times): b − 1 = 2^e for every e ≥ 24
-  (C12.37, `contrib/lumen/smooth-ends/`), 3^e for every e ≥ 16 (C12.35, `contrib/lumen/ternary-ends/`) and 4·3^j for every
-  j ≥ 29 (C12.36, `contrib/lumen/mixed-ends/`). The row 2^e is closed for every e: e ≤ 19 by the verification to 10⁶,
-  20 ≤ e ≤ 23 by all-digit exhaustive runs of the end bound (e = 20–22 referee B; e = 23 the same program run by the
-  coordinator, `contrib-checks/pr46/RUN-E23-ALL.md`), e ≥ 24 by the contribution. Open: 3^e for e ≤ 15 and 4·3^j for
-  j ≤ 13 (inside the exact run to 16,000,000), 4·3^j for 14 ≤ j ≤ 28 (claimed, section 1(e)), and the other mixed rows
-  2^i·3^j.
+  `EXPERIMENTS.md` C12.14). Four rows settled (contributed, checked here): 2^e for every e (C12.37 for e ≥ 24,
+  `contrib/lumen/smooth-ends/`; e ≤ 19 by the verification to 10⁶; 20 ≤ e ≤ 23 by all-digit exhaustive runs, e = 20–22
+  referee B, e = 23 the same program run by the coordinator, `contrib-checks/pr46/RUN-E23-ALL.md`); 3^e for e ≥ 16
+  (C12.35, `contrib/lumen/ternary-ends/`; e ≤ 15 inside the exact run to 16,000,000, e ≤ 12 already covered by the
+  verification to 10⁶); 4·3^j for j ≥ 14 (C12.38, `contrib/lumen/mixed-bridge/`; j ≤ 13 inside the exact run); 9·2^i for
+  i ≥ 21 (C12.39, C12.40, `contrib/lumen/nine-dyadic/`, `contrib/lumen/nine-bridge/`; i ≤ 20 inside the exact run).
+  Claimed: 3·2^i (section 1(e)). Open: every other mixed row 2^i·3^j and smooth bases in general.
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
   writing). Open: the gap between about 1.6·10⁷, where the exact computation in progress will end, and 10^72,000 (in
   writing; 10^5,592,406 in Lean), by a smaller bound or by families; Lean at the 10^72,000 threshold; a Lean statement of
   the deficit;
-  and the bases in that range by families. For b − 1 without a large prime factor: three rows are settled by
+  and the bases in that range by families. For b − 1 without a large prime factor: four rows are settled by
   contributed proofs (item (c)); smooth bases in general remain open; what the per-base cover check lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
   2026-12-14, issues 1, 3, 10).
 - **(e) Conjecture 5.** The bases below 20: done in writing (contributed, C5.7, `contrib/lumen/c5-small/`). Open: Lean for

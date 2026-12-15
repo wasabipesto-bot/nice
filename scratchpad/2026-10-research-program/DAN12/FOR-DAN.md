@@ -1629,7 +1629,7 @@ most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
 so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
-both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) m = d·P with d ≥ 11 and P ≥ P₀(d) is closed by Theorem U above (d = 4, 7, 8 settled above explicit thresholds by contributed proofs; small P open); composite m without a large prime factor: nothing proved here except the rows b − 1 = 2^e (e ≥ 24), 3^e (e ≥ 16) and 4·3^j (j ≥ 29), contributed (below); a per-base cover check is measured (next paragraph). A
+both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) m = d·P with d ≥ 11 and P ≥ P₀(d) is closed by Theorem U above (d = 4, 7, 8 settled above explicit thresholds by contributed proofs; small P open); composite m without a large prime factor: nothing proved here except the rows b − 1 = 2^e (every e), 3^e (e ≥ 16), 4·3^j (j ≥ 14) and 9·2^i (i ≥ 21), contributed (below); a per-base cover check is measured (next paragraph). A
 complete proof needs the whole finite range below 10^72,000 (in writing; below 10^5,592,406 in Lean): by a smaller bound, by families, or both; for the bases
 with b − 1 prime it is within reach, by the computation in (1).
 
@@ -1668,6 +1668,19 @@ every digit (one program, one run; `contrib-checks/pr46/RUN-E23-ALL.md`: all 8,3
 no long low or high end, the longest about m/16); 24 ≤ e ≤ 29 by the contribution's computation re-run here; e ≥ 30 by
 the contributed written proof. (An earlier version of this paragraph covered the digits with 4 | x at
 e = 23 by an inference from the contribution's §1; the run replaced it.)
+
+**Two more rows: b − 1 = 4·3^j from j = 14 and b − 1 = 9·2^i from i = 21 (contributed by Lumen, pull requests 52, 54,
+56; 2026-12-15).** 4·3^j (`contrib/lumen/mixed-bridge/`, read twice, no gap): no nice two-run number for every j ≥ 14;
+j ≥ 19 by the written proof with a finite local table, j = 14 … 18 by end enumeration re-run here in full (and at j = 14
+by a second, independent all-digit computation); it supersedes the earlier j ≥ 29 and is independent of it.
+9·2^i (`contrib/lumen/nine-dyadic/`, read twice, its finite §5 table recomputed by a third check): none for every
+i ≥ 58 (the threshold is a margin: nothing fails at i = 57); and (`contrib/lumen/nine-bridge/`, read twice) none for
+21 ≤ i ≤ 57, where every digit except m − 3 has both ends below ⌈.0888m⌉ and m − 3 has ends at most m/9 + 4, by a
+necessary list and a finite computation re-run here at all 37 exponents. **The rows without a large prime factor now
+stand as follows:** 2^e: every e. 3^e: e ≥ 16 (e ≤ 15 inside the exact run to 16,000,000; e ≤ 12 already covered by the
+verification to 10⁶). 4·3^j: j ≥ 14 (j ≤ 13 inside the exact run). 9·2^i: i ≥ 21 (i ≤ 20 inside the exact run).
+Claimed by the contributor: 3·2^i (issue 57). Open: every other mixed row 2^i·3^j and smooth bases in general. Once the exact run to 16,000,000 is complete and merged,
+3^e, 4·3^j and 9·2^i would be closed for every exponent (a conditional). Not formalised; no human has read them.
 
 ## Conjecture 5 is proved in Lean (b₀ = 216; first 4096) and in writing (b₀ = 216; contributed, 20) by a construction; the analytic route stops at an open estimate (`F5/conj5/`, `PUSH24/V2/PROOF.md`, `PUSH24/V/PROOF.md`)
 
@@ -1967,5 +1980,5 @@ fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reductio
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root; the
 pinned statement restricted to k ≥ 36, with a program), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
 build notes for all twenty-five packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C5.8, C6W.6, C6A.3, C12.34, C6R.3, C12.35, C12.36, C6W.7, C12.37, C6W.8, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C5.8, C6W.6, C6A.3, C12.34, C6R.3, C12.35, C12.36, C6W.7, C12.37, C6W.8, C12.38, C12.39, C12.40, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

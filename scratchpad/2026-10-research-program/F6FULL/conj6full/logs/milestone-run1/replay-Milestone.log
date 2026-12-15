@@ -1,0 +1,7 @@
+=== replay-Milestone start 21:07:01 load 6.98 avail_kB 15127000 cap_kB 11981272 disk_free 73036692kB LEAN_NAT_MAX_SIZE=8589934592
+=== command: /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker Conj6Full.Milestone
+uncaught exception: process 'lean' exited with code 255
+stderr:
+could not execute external process 'lean'
+
+=== wall 0.2 s, peak RSS 99 MiB, exit 1

@@ -1,0 +1,24 @@
+i 1 m 18 b 19 L 4 E 2 m/9+4 6
+LONG x 1 row 1 J 0 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+LONG x 2 row 8 J 1 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+LONG x 3 row 9 J 2 K 7 min|cZ| 0 c 18 in3 1 t6 6 in6 1
+LONG x 4 row 0 J 3 K 7 min|cZ| -1 c 0 in3 0 t6 -1 in6 0
+LONG x 5 row 1 J 2 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+LONG x 6 row 0 J 2 K 7 min|cZ| -1 c 0 in3 0 t6 -1 in6 0
+LONG x 7 row 1 J 3 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+LONG x 8 row 0 J 3 K 7 min|cZ| -1 c 0 in3 0 t6 -1 in6 0
+LONG x 9 row 9 J 2 K 7 min|cZ| 0 c 6 in3 1 t6 0 in6 0
+LONG x 10 row 8 J 1 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+LONG x 11 row 1 J 1 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+LONG x 12 row 0 J 1 K 7 min|cZ| -1 c 0 in3 0 t6 -1 in6 0
+LONG x 13 row 1 J 2 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+LONG x 14 row 8 J 3 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+m-3 J 3 K 7
+LONG x 15 row 9 J 3 K 7 min|cZ| 0 c 18 in3 1 t6 -6 in6 1 (m-3)
+LONG x 16 row 0 J 3 K 7 min|cZ| -1 c 0 in3 0 t6 -1 in6 0
+LONG x 17 row 1 J 1 K 7 min|cZ| 1 c 1 in3 1 t6 -1 in6 0
+row 0 maxJ 3 at 4 (0.16667 m)  maxK 7 at 4 (0.38889 m)
+row 1 maxJ 3 at 7 (0.16667 m)  maxK 7 at 1 (0.38889 m)
+row 8 maxJ 3 at 14 (0.16667 m)  maxK 7 at 2 (0.38889 m)
+row 9 maxJ 2 at 3 (0.11111 m)  maxK 7 at 3 (0.38889 m)
+SUMMARY i 1 digits 17 long 17 long_not_in_list(excl m-3) 5

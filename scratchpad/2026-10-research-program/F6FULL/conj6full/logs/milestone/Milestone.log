@@ -1,0 +1,4 @@
+=== Milestone start 21:12:37 load 5.40 avail_kB 15175092 cap_kB 12029364 disk_free 73036652kB LEAN_NAT_MAX_SIZE=8589934592
+=== command: /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o build/Conj6Full/Milestone.olean Conj6Full/Milestone.lean
+'Conj6Full.Milestone.conj6constructive_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 10.3 s, peak RSS 9829 MiB, exit 0

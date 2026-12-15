@@ -1,0 +1,31 @@
+=== conj6full final start 2026-12-15T22:31:12Z host eventeo git a960a15af62ef1a3374d5cbb98bc7451e59c1d31 dirty=0 mincap_gb=10 LEAN_NAT_MAX_SIZE=8589934592
+pid 1393778
+LEAN_PATH=/home/claude/research/leanc/digitsum-crude/.lake/packages/Cli/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/batteries/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/Qq/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/aesop/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/importGraph/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/plausible/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean:/home/claude/research/leanc/conj10/.lake/packages/niceness-conjectures/conjectures/lean/.lake/build/lib/lean:/home/claude/research/leanc/conj6a/.lake/build/lib/lean:/home/claude/research/leanc/conj6r/.lake/build/lib/lean:/home/claude/research/leanc/conj6x/.lake/build/lib/lean:/home/claude/research/leanc/conj6p/.lake/build/lib/lean:/home/claude/research/leanc/conj6full/lib:/home/claude/research/leanc/conj6full/build:/home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean
+clash check Witness.olean: conj6w = conj6w2 = 6c8c6f9dd5961b6f132e75569ad67f0f1fcd0d1c5dca3bfd7b465ef4b25894a6
+clash check AtPin.olean: conj6w = conj6w2 = 1bc80b2aee05915b2fc3d94f00f8d4d8d5a5b04bbd663bc24748f52c25665ab4
+lib: total 0
+lib: lrwxrwxrwx 1 claude claude 52 Dec 15 17:31 AtPin.olean -> /home/claude/research/leanc/conj6w/build/AtPin.olean
+lib: lrwxrwxrwx 1 claude claude 44 Dec 15 17:31 C6K -> /home/claude/research/leanc/conj6k/build/C6K
+lib: lrwxrwxrwx 1 claude claude 49 Dec 15 17:31 C6K2 -> /home/claude/research/leanc/conj6k2-27/build/C6K2
+lib: lrwxrwxrwx 1 claude claude 53 Dec 15 17:31 F6W11.olean -> /home/claude/research/leanc/conj6w2/build/F6W11.olean
+lib: lrwxrwxrwx 1 claude claude 52 Dec 15 17:31 F6W13.olean -> /home/claude/research/leanc/conj6w/build/F6W13.olean
+lib: lrwxrwxrwx 1 claude claude 53 Dec 15 17:31 F6W14.olean -> /home/claude/research/leanc/conj6w2/build/F6W14.olean
+lib: lrwxrwxrwx 1 claude claude 53 Dec 15 17:31 F6W15.olean -> /home/claude/research/leanc/conj6w2/build/F6W15.olean
+lib: lrwxrwxrwx 1 claude claude 51 Dec 15 17:31 F6W3.olean -> /home/claude/research/leanc/conj6w/build/F6W3.olean
+lib: lrwxrwxrwx 1 claude claude 51 Dec 15 17:31 F6W5.olean -> /home/claude/research/leanc/conj6w/build/F6W5.olean
+lib: lrwxrwxrwx 1 claude claude 51 Dec 15 17:31 F6W6.olean -> /home/claude/research/leanc/conj6w/build/F6W6.olean
+lib: lrwxrwxrwx 1 claude claude 51 Dec 15 17:31 F6W7.olean -> /home/claude/research/leanc/conj6w/build/F6W7.olean
+lib: lrwxrwxrwx 1 claude claude 54 Dec 15 17:31 Witness.olean -> /home/claude/research/leanc/conj6w/build/Witness.olean
+Main exit 0 wall 12.7 s, peak RSS 10132 MiB, exit 0 cap_kB 12037340 sorry/error-lines 0 22:31:25
+Check exit 0 wall 10.2 s, peak RSS 10145 MiB, exit 0 cap_kB 12032228 sorry/error-lines 0 22:31:35
+replay-Main exit 0 wall 16.0 s, peak RSS 9667 MiB, exit 0 cap_kB 12031016 sorry/error-lines 0 22:31:51
+forbidden constructs outside comments: 0
+forbidden exit 0
+=== axioms:
+'Conj6Full.conj6constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6Full.small29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6Full.small29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6Full.conj6constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== disk free 61711304 kB
+=== conj6full final OK end 2026-12-15T22:31:51Z
+ALL DONE

@@ -1,0 +1,99 @@
+=== j = 18, m = 1549681956
+  ok  short off d=1 odd  D=36                          lhs=1.43701e+09 rhs=1.54968e+09 lhs/rhs=0.9273
+  ok  short off d=1 even D=9                           lhs=1.21413e+09 rhs=1.54968e+09 lhs/rhs=0.7835
+  ok  short off d=4 odd  D=9                           lhs=1.44371e+09 rhs=1.54968e+09 lhs/rhs=0.9316
+  ok  short grid d=1 D=36                              lhs=2.09852e+08 rhs=1.54968e+09 lhs/rhs=0.1354
+  ok  short grid d=4 D=9                               lhs=4.68591e+06 rhs=1.54968e+09 lhs/rhs=0.0030
+  FAIL short grid d=27 D=4 (3∤q)                        lhs=3.5597e+09 rhs=1.54968e+09 lhs/rhs=2.2971
+  FAIL translation+short odd r, D=4                     lhs=2.28535e+09 rhs=1.54968e+09 lhs/rhs=1.4747
+  ok    eps<1 for translation odd r, D=4               lhs=0.000961606 rhs=1 lhs/rhs=0.0010
+  FAIL translation+short even r, D=1                    lhs=1.92121e+09 rhs=1.54968e+09 lhs/rhs=1.2397
+  ok    eps<1 for translation even r, D=1              lhs=0.000808389 rhs=1 lhs/rhs=0.0008
+  ok  room off d=1 odd (P+4qD)                         lhs=4.30699e+07 rhs=1.08478e+08 lhs/rhs=0.3970
+  ok  room off d=1 even                                lhs=4.307e+07 rhs=1.08478e+08 lhs/rhs=0.3970
+  ok  room off d=4                                     lhs=4.307e+07 rhs=1.08478e+08 lhs/rhs=0.3970
+  ok  room grid d=27 (P=m/108 + 4qD)                   lhs=1.43558e+07 rhs=1.37612e+08 lhs/rhs=0.1043
+  ok  room translation d=27 odd (P+J+2qD)              lhs=1.29455e+08 rhs=1.37612e+08 lhs/rhs=0.9407
+  ok  room translation d=27 even (P+J+2qD)             lhs=1.29455e+08 rhs=1.37612e+08 lhs/rhs=0.9407
+  ok  room 2nd short d=27 (m/108 + 4*2*2)              lhs=1.43489e+07 rhs=1.37612e+08 lhs/rhs=0.1043
+  FAIL §4 d=1: 2*354294*1630/m < .3                     lhs=0.745313 rhs=0.3 lhs/rhs=2.4844
+  FAIL §4 d=4: 8*520000*292/m < .3                      lhs=0.783851 rhs=0.3 lhs/rhs=2.6128
+  ok  §4 III inactive: 215*2700/m <= 1/(4*430)         lhs=0.000374593 rhs=0.000581395 lhs/rhs=0.6443
+  FAIL §4 III off-grid r<3^10: 54*39366*340/m < .25     lhs=0.466392 rhs=0.25 lhs/rhs=1.8656
+  ok  T/m >= 0.06499 (alpha=0.13)                      lhs=0.06499 rhs=0.065 lhs/rhs=0.9998
+  ok  T/m >= 0.03499 (alpha=0.07)                      lhs=0.03499 rhs=0.035 lhs/rhs=0.9997
+  ok  T/m >= 0.04439 (alpha=0.0888)                    lhs=0.04439 rhs=0.0444 lhs/rhs=0.9998
+  ok  T/m >= 0.04999 (alpha=0.1)                       lhs=0.04999 rhs=0.05 lhs/rhs=0.9998
+  ok  4*3^15 | m (needs j>=15)                         lhs=15 rhs=18 lhs/rhs=0.8333
+  ok  108*3^10 | m                                     lhs=13 rhs=18 lhs/rhs=0.7222
+  ok  §6 .0888m+m/9+4 < L                              lhs=3.09799e+08 rhs=3.09936e+08 lhs/rhs=0.9996
+=== j = 19, m = 4649045868
+  ok  short off d=1 odd  D=36                          lhs=1.43701e+09 rhs=4.64905e+09 lhs/rhs=0.3091
+  ok  short off d=1 even D=9                           lhs=1.21413e+09 rhs=4.64905e+09 lhs/rhs=0.2612
+  ok  short off d=4 odd  D=9                           lhs=1.44371e+09 rhs=4.64905e+09 lhs/rhs=0.3105
+  ok  short grid d=1 D=36                              lhs=2.09852e+08 rhs=4.64905e+09 lhs/rhs=0.0451
+  ok  short grid d=4 D=9                               lhs=4.68591e+06 rhs=4.64905e+09 lhs/rhs=0.0010
+  ok  short grid d=27 D=4 (3∤q)                        lhs=3.5597e+09 rhs=4.64905e+09 lhs/rhs=0.7657
+  ok  translation+short odd r, D=4                     lhs=2.28535e+09 rhs=4.64905e+09 lhs/rhs=0.4916
+  ok    eps<1 for translation odd r, D=4               lhs=0.000320535 rhs=1 lhs/rhs=0.0003
+  ok  translation+short even r, D=1                    lhs=1.92121e+09 rhs=4.64905e+09 lhs/rhs=0.4132
+  ok    eps<1 for translation even r, D=1              lhs=0.000269463 rhs=1 lhs/rhs=0.0003
+  ok  room off d=1 odd (P+4qD)                         lhs=1.29163e+08 rhs=3.25433e+08 lhs/rhs=0.3969
+  ok  room off d=1 even                                lhs=1.29163e+08 rhs=3.25433e+08 lhs/rhs=0.3969
+  ok  room off d=4                                     lhs=1.29163e+08 rhs=3.25433e+08 lhs/rhs=0.3969
+  ok  room grid d=27 (P=m/108 + 4qD)                   lhs=4.30536e+07 rhs=4.12835e+08 lhs/rhs=0.1043
+  ok  room translation d=27 odd (P+J+2qD)              lhs=3.87735e+08 rhs=4.12835e+08 lhs/rhs=0.9392
+  ok  room translation d=27 even (P+J+2qD)             lhs=3.87735e+08 rhs=4.12835e+08 lhs/rhs=0.9392
+  ok  room 2nd short d=27 (m/108 + 4*2*2)              lhs=4.30467e+07 rhs=4.12835e+08 lhs/rhs=0.1043
+  ok  §4 d=1: 2*354294*1630/m < .3                     lhs=0.248438 rhs=0.3 lhs/rhs=0.8281
+  ok  §4 d=4: 8*520000*292/m < .3                      lhs=0.261284 rhs=0.3 lhs/rhs=0.8709
+  ok  §4 III inactive: 215*2700/m <= 1/(4*430)         lhs=0.000124864 rhs=0.000581395 lhs/rhs=0.2148
+  ok  §4 III off-grid r<3^10: 54*39366*340/m < .25     lhs=0.155464 rhs=0.25 lhs/rhs=0.6219
+  ok  T/m >= 0.06499 (alpha=0.13)                      lhs=0.06499 rhs=0.065 lhs/rhs=0.9998
+  ok  T/m >= 0.03499 (alpha=0.07)                      lhs=0.03499 rhs=0.035 lhs/rhs=0.9997
+  ok  T/m >= 0.04439 (alpha=0.0888)                    lhs=0.04439 rhs=0.0444 lhs/rhs=0.9998
+  ok  T/m >= 0.04999 (alpha=0.1)                       lhs=0.04999 rhs=0.05 lhs/rhs=0.9998
+  ok  4*3^15 | m (needs j>=15)                         lhs=15 rhs=19 lhs/rhs=0.7895
+  ok  108*3^10 | m                                     lhs=13 rhs=19 lhs/rhs=0.6842
+  ok  §6 .0888m+m/9+4 < L                              lhs=9.29396e+08 rhs=9.29809e+08 lhs/rhs=0.9996
+  mass d=1 k=11: Lemma9 exact 5.5095 stated-form 5.5261  outside bound 0.001372
+  mass d=4 k=9: Lemma9 exact 7.5001 stated-form 7.5010  outside bound 0.004115
+  mass d=4 k=12: Lemma9 exact 7.5214 stated-form 7.5261  outside bound 0.000792
+  mass d=4 k=15: Lemma9 exact 7.9656 stated-form 8.2055  outside bound 0.000210
+  mass d=27 k=10: Lemma9 exact 17.5427 stated-form 17.5618  outside bound 0.002376
+  2b/S: 57.143 (II) 45.045 (III); off-grid costs d=1 0.42565 (<.427) d=4 0.49249 (<.493) d=27 0.44124 (<.45)
+=== j = 20, m = 13947137604
+  ok  short off d=1 odd  D=36                          lhs=1.43701e+09 rhs=1.39471e+10 lhs/rhs=0.1030
+  ok  short off d=1 even D=9                           lhs=1.21413e+09 rhs=1.39471e+10 lhs/rhs=0.0871
+  ok  short off d=4 odd  D=9                           lhs=1.44371e+09 rhs=1.39471e+10 lhs/rhs=0.1035
+  ok  short grid d=1 D=36                              lhs=2.09852e+08 rhs=1.39471e+10 lhs/rhs=0.0150
+  ok  short grid d=4 D=9                               lhs=4.68591e+06 rhs=1.39471e+10 lhs/rhs=0.0003
+  ok  short grid d=27 D=4 (3∤q)                        lhs=3.5597e+09 rhs=1.39471e+10 lhs/rhs=0.2552
+  ok  translation+short odd r, D=4                     lhs=2.28535e+09 rhs=1.39471e+10 lhs/rhs=0.1639
+  ok    eps<1 for translation odd r, D=4               lhs=0.000106845 rhs=1 lhs/rhs=0.0001
+  ok  translation+short even r, D=1                    lhs=1.92121e+09 rhs=1.39471e+10 lhs/rhs=0.1377
+  ok    eps<1 for translation even r, D=1              lhs=8.9821e-05 rhs=1 lhs/rhs=0.0001
+  ok  room off d=1 odd (P+4qD)                         lhs=3.87444e+08 rhs=9.763e+08 lhs/rhs=0.3968
+  ok  room off d=1 even                                lhs=3.87444e+08 rhs=9.763e+08 lhs/rhs=0.3968
+  ok  room off d=4                                     lhs=3.87444e+08 rhs=9.763e+08 lhs/rhs=0.3968
+  ok  room grid d=27 (P=m/108 + 4qD)                   lhs=1.29147e+08 rhs=1.23851e+09 lhs/rhs=0.1043
+  ok  room translation d=27 odd (P+J+2qD)              lhs=1.16258e+09 rhs=1.23851e+09 lhs/rhs=0.9387
+  ok  room translation d=27 even (P+J+2qD)             lhs=1.16258e+09 rhs=1.23851e+09 lhs/rhs=0.9387
+  ok  room 2nd short d=27 (m/108 + 4*2*2)              lhs=1.2914e+08 rhs=1.23851e+09 lhs/rhs=0.1043
+  ok  §4 d=1: 2*354294*1630/m < .3                     lhs=0.0828126 rhs=0.3 lhs/rhs=0.2760
+  ok  §4 d=4: 8*520000*292/m < .3                      lhs=0.0870946 rhs=0.3 lhs/rhs=0.2903
+  ok  §4 III inactive: 215*2700/m <= 1/(4*430)         lhs=4.16214e-05 rhs=0.000581395 lhs/rhs=0.0716
+  ok  §4 III off-grid r<3^10: 54*39366*340/m < .25     lhs=0.0518214 rhs=0.25 lhs/rhs=0.2073
+  ok  T/m >= 0.06499 (alpha=0.13)                      lhs=0.06499 rhs=0.065 lhs/rhs=0.9998
+  ok  T/m >= 0.03499 (alpha=0.07)                      lhs=0.03499 rhs=0.035 lhs/rhs=0.9997
+  ok  T/m >= 0.04439 (alpha=0.0888)                    lhs=0.04439 rhs=0.0444 lhs/rhs=0.9998
+  ok  T/m >= 0.04999 (alpha=0.1)                       lhs=0.04999 rhs=0.05 lhs/rhs=0.9998
+  ok  4*3^15 | m (needs j>=15)                         lhs=15 rhs=20 lhs/rhs=0.7500
+  ok  108*3^10 | m                                     lhs=13 rhs=20 lhs/rhs=0.6500
+  ok  §6 .0888m+m/9+4 < L                              lhs=2.78819e+09 rhs=2.78943e+09 lhs/rhs=0.9996
+  mass d=1 k=11: Lemma9 exact 5.5008 stated-form 5.5087  outside bound 0.001372
+  mass d=4 k=9: Lemma9 exact 7.5001 stated-form 7.5003  outside bound 0.004115
+  mass d=4 k=12: Lemma9 exact 7.5040 stated-form 7.5087  outside bound 0.000792
+  mass d=4 k=15: Lemma9 exact 7.7305 stated-form 7.7352  outside bound 0.000153
+  mass d=27 k=10: Lemma9 exact 17.5015 stated-form 17.5206  outside bound 0.002376
+  2b/S: 57.143 (II) 45.045 (III); off-grid costs d=1 0.42565 (<.427) d=4 0.49249 (<.493) d=27 0.44124 (<.45)

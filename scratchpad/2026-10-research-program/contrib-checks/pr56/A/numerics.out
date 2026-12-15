@@ -1,0 +1,156 @@
+OK  i=21: T >= .04439 m   [0.04439984427558051]
+OK  i=21: largest g with m/g+4 >= E is 11   [11]
+OK  i=21: (E-1)+(m/9+4) < ceil(b/5)   [-1674.8]
+OK  i=21: b/n2 - 1/2 < 44.6   [44.545151667024655]
+OK  i=21 d=1: telescoped cost (proof's M_k, 44.6) < 0.467 and < .5 - 8/b^3   [0.4664213141553147]
+OK  i=21 d=1: telescoped cost with exact Lemma-9 masses   [0.46162967821000317]
+OK  i=21 d=1: Rmax=384, Rodd=9; theta < .001
+OK  i=21 d=1: (3) odd: 1*m*theta-bound < 178   [177.27996300684083]
+OK  i=21 d=1: (4) |t| even: 2*m*theta-bound < 6000   [5919.106911103348]
+OK  i=21 d=1: 3P+2qD <= E-6   [(1600494, 1676038)]
+OK  i=21 d=1: 2 eps < 1/9   [0.011442185054470934]
+OK  i=21 d=1: m/(16dD^2) = 131072/9 has denominator 9
+OK  i=21 d=8: telescoped cost (proof's M_k, 44.6) < 0.465 and < .5 - 8/b^3   [0.4643707549891547]
+OK  i=21 d=8: telescoped cost with exact Lemma-9 masses   [0.43195116975707526]
+OK  i=21 d=8: Rmax=384, Rodd=9; theta < .001
+OK  i=21 d=8: (3) odd: 1*m*theta-bound < 178   [177.27996300684083]
+OK  i=21 d=8: (4) |t| even: 2*m*theta-bound < 6000   [5919.106911103348]
+OK  i=21 d=8: 3P+2qD <= E-6   [(417774, 1676038)]
+OK  i=21 d=8: 2 eps < 1/9   [0.09153748043576747]
+OK  i=21 d=8: m/(16dD^2) = 16384/9 has denominator 9
+OK  i=21 d=9: telescoped cost (proof's M_k, 44.6) < 0.448 and < .5 - 8/b^3   [0.44796264516451384]
+OK  i=21 d=9: telescoped cost with exact Lemma-9 masses   [0.44449944892287496]
+OK  i=21 d=9: Rmax=1024, Rodd=1; theta < .001
+OK  i=21 d=9: (3) odd: 1*m*theta-bound < 49   [48.249494554026434]
+OK  i=21 d=9: (4) |t| even: 2*m*theta-bound < 17500   [17468.182931443447]
+OK  i=21 d=9: 3P+2qD <= E-6   [(1646590, 1676038)]
+OK  i=21 d=9: 2 eps < 1/9   [0.033376695493946805]
+OK  i=21: |t'| < 72*beta*17499 = 1259928.0667533875 < 1261000
+FAIL i=21: short reflection 4 D|tau|(6-beta) <= m (holds iff i>=27 expected)   [24.051646931418873]
+FAIL i=21: 7.1*9*1261000*2*4 <= m
+FAIL i=21: m/72 + 16 <= E - 6 and 8 beta |tau|/m < 1/4
+OK  i=22: T >= .04439 m   [0.04439992374844021]
+OK  i=22: largest g with m/g+4 >= E is 11   [11]
+OK  i=22: (E-1)+(m/9+4) < ceil(b/5)   [-3352.4]
+OK  i=22: b/n2 - 1/2 < 44.6   [44.545096721919855]
+OK  i=22 d=1: telescoped cost (proof's M_k, 44.6) < 0.467 and < .5 - 8/b^3   [0.4628135005243638]
+OK  i=22 d=1: telescoped cost with exact Lemma-9 masses   [0.4603480742395894]
+OK  i=22 d=1: Rmax=384, Rodd=9; theta < .001
+OK  i=22 d=1: (3) odd: 1*m*theta-bound < 178   [177.27964568770065]
+OK  i=22 d=1: (4) |t| even: 2*m*theta-bound < 6000   [5919.096316302424]
+OK  i=22 d=1: 3P+2qD <= E-6   [(3173358, 3352082)]
+OK  i=22 d=1: 2 eps < 1/9   [0.005721092375678281]
+OK  i=22 d=1: m/(16dD^2) = 262144/9 has denominator 9
+OK  i=22 d=8: telescoped cost (proof's M_k, 44.6) < 0.465 and < .5 - 8/b^3   [0.4350538742428265]
+OK  i=22 d=8: telescoped cost with exact Lemma-9 masses   [0.416218351949004]
+OK  i=22 d=8: Rmax=384, Rodd=9; theta < .001
+OK  i=22 d=8: (3) odd: 1*m*theta-bound < 178   [177.27964568770065]
+OK  i=22 d=8: (4) |t| even: 2*m*theta-bound < 6000   [5919.096316302424]
+OK  i=22 d=8: 3P+2qD <= E-6   [(614382, 3352082)]
+OK  i=22 d=8: 2 eps < 1/9   [0.045768739005426246]
+OK  i=22 d=8: m/(16dD^2) = 32768/9 has denominator 9
+OK  i=22 d=9: telescoped cost (proof's M_k, 44.6) < 0.448 and < .5 - 8/b^3   [0.444469866237921]
+OK  i=22 d=9: telescoped cost with exact Lemma-9 masses   [0.4425729074431512]
+OK  i=22 d=9: Rmax=1024, Rodd=1; theta < .001
+OK  i=22 d=9: (3) odd: 1*m*theta-bound < 49   [48.249408190695426]
+OK  i=22 d=9: (4) |t| even: 2*m*theta-bound < 17500   [17468.151664577785]
+OK  i=22 d=9: 3P+2qD <= E-6   [(3219454, 3352082)]
+OK  i=22 d=9: 2 eps < 1/9   [0.016688347304883184]
+OK  i=22: |t'| < 72*beta*17499 = 1259928.0333766937 < 1261000
+FAIL i=22: short reflection 4 D|tau|(6-beta) <= m (holds iff i>=27 expected)   [12.025823529424542]
+FAIL i=22: 7.1*9*1261000*2*4 <= m
+FAIL i=22: m/72 + 16 <= E - 6 and 8 beta |tau|/m < 1/4
+OK  i=26: T >= .04439 m   [0.04439999659856161]
+OK  i=26: largest g with m/g+4 >= E is 11   [11]
+OK  i=26: (E-1)+(m/9+4) < ceil(b/5)   [-53683.4]
+OK  i=26: b/n2 - 1/2 < 44.6   [44.54504857048033]
+OK  i=26 d=1: telescoped cost (proof's M_k, 44.6) < 0.467 and < .5 - 8/b^3   [0.4594311871572005]
+OK  i=26 d=1: telescoped cost with exact Lemma-9 masses   [0.4589597261837232]
+OK  i=26 d=1: Rmax=384, Rodd=9; theta < .001
+OK  i=26 d=1: (3) odd: 1*m*theta-bound < 178   [177.27935481282006]
+OK  i=26 d=1: (4) |t| even: 2*m*theta-bound < 6000   [5919.086604434897]
+OK  i=26 d=1: 3P+2qD <= E-6   [(50359278, 53633399)]
+OK  i=26 d=1: 2 eps < 1/9   [0.0003575682645995886]
+OK  i=26 d=1: m/(16dD^2) = 4194304/9 has denominator 9
+OK  i=26 d=8: telescoped cost (proof's M_k, 44.6) < 0.465 and < .5 - 8/b^3   [0.40756939533829434]
+OK  i=26 d=8: telescoped cost with exact Lemma-9 masses   [0.40634542961180814]
+OK  i=26 d=8: Rmax=384, Rodd=9; theta < .001
+OK  i=26 d=8: (3) odd: 1*m*theta-bound < 178   [177.27935481282006]
+OK  i=26 d=8: (4) |t| even: 2*m*theta-bound < 6000   [5919.086604434897]
+OK  i=26 d=8: 3P+2qD <= E-6   [(6512622, 53633399)]
+OK  i=26 d=8: 2 eps < 1/9   [0.002860546116796709]
+OK  i=26 d=8: m/(16dD^2) = 524288/9 has denominator 9
+OK  i=26 d=9: telescoped cost (proof's M_k, 44.6) < 0.448 and < .5 - 8/b^3   [0.44119539752627324]
+OK  i=26 d=9: telescoped cost with exact Lemma-9 masses   [0.4409917960726955]
+OK  i=26 d=9: Rmax=1024, Rodd=1; theta < .001
+OK  i=26 d=9: (3) odd: 1*m*theta-bound < 49   [48.24932902458027]
+OK  i=26 d=9: (4) |t| even: 2*m*theta-bound < 17500   [17468.12300338259]
+OK  i=26 d=9: 3P+2qD <= E-6   [(50405374, 53633399)]
+OK  i=26 d=9: 2 eps < 1/9   [0.0010430216806514754]
+OK  i=26: |t'| < 72*beta*17499 = 1259928.0020860434 < 1261000
+OK  i=26: short reflection 4 D|tau|(6-beta) <= m (holds iff i>=27 expected)   [0.7516139743223409]
+FAIL i=26: 7.1*9*1261000*2*4 <= m
+OK  i=26: m/72 + 16 <= E - 6 and 8 beta |tau|/m < 1/4
+OK  i=27: T >= .04439 m   [0.04439999825424618]
+OK  i=27: largest g with m/g+4 >= E is 11   [11]
+OK  i=27: (E-1)+(m/9+4) < ceil(b/5)   [-107370.6]
+OK  i=27: b/n2 - 1/2 < 44.6   [44.54504685345151]
+OK  i=27 d=1: telescoped cost (proof's M_k, 44.6) < 0.467 and < .5 - 8/b^3   [0.4593184435743027]
+OK  i=27 d=1: telescoped cost with exact Lemma-9 masses   [0.458940832311443]
+OK  i=27 d=1: Rmax=384, Rodd=9; theta < .001
+OK  i=27 d=1: (3) odd: 1*m*theta-bound < 178   [177.27934820203842]
+OK  i=27 d=1: (4) |t| even: 2*m*theta-bound < 6000   [5919.0863837110055]
+OK  i=27 d=1: 3P+2qD <= E-6   [(100690926, 107266803)]
+OK  i=27 d=1: 2 eps < 1/9   [0.00017878413215178924]
+OK  i=27 d=1: m/(16dD^2) = 8388608/9 has denominator 9
+OK  i=27 d=8: telescoped cost (proof's M_k, 44.6) < 0.465 and < .5 - 8/b^3   [0.40665324763422545]
+OK  i=27 d=8: telescoped cost with exact Lemma-9 masses   [0.40589367612464555]
+OK  i=27 d=8: Rmax=384, Rodd=9; theta < .001
+OK  i=27 d=8: (3) odd: 1*m*theta-bound < 178   [177.27934820203842]
+OK  i=27 d=8: (4) |t| even: 2*m*theta-bound < 6000   [5919.0863837110055]
+OK  i=27 d=8: 3P+2qD <= E-6   [(12804078, 107266803)]
+OK  i=27 d=8: 2 eps < 1/9   [0.001430273057214314]
+OK  i=27 d=8: m/(16dD^2) = 1048576/9 has denominator 9
+OK  i=27 d=9: telescoped cost (proof's M_k, 44.6) < 0.448 and < .5 - 8/b^3   [0.4410862487589761]
+OK  i=27 d=9: telescoped cost with exact Lemma-9 masses   [0.4409383675792239]
+OK  i=27 d=9: Rmax=1024, Rodd=1; theta < .001
+OK  i=27 d=9: (3) odd: 1*m*theta-bound < 49   [48.2493272253534]
+OK  i=27 d=9: (4) |t| even: 2*m*theta-bound < 17500   [17468.12235199288]
+OK  i=27 d=9: 3P+2qD <= E-6   [(100737022, 107266803)]
+OK  i=27 d=9: 2 eps < 1/9   [0.000521510839894009]
+OK  i=27: |t'| < 72*beta*17499 = 1259928.0010430217 < 1261000
+OK  i=27: short reflection 4 D|tau|(6-beta) <= m (holds iff i>=27 expected)   [0.37580698722339223]
+OK  i=27: 7.1*9*1261000*2*4 <= m
+OK  i=27: m/72 + 16 <= E - 6 and 8 beta |tau|/m < 1/4
+OK  i=57: T >= .04439 m   [0.044399999999999995]
+OK  i=57: largest g with m/g+4 >= E is 11   [11]
+OK  i=57: (E-1)+(m/9+4) < ceil(b/5)   [-115292150460681.8]
+OK  i=57: b/n2 - 1/2 < 44.6   [44.54504504504505]
+OK  i=57 d=1: telescoped cost (proof's M_k, 44.6) < 0.467 and < .5 - 8/b^3   [0.459205700000105]
+OK  i=57 d=1: telescoped cost with exact Lemma-9 masses   [0.4589019639640543]
+OK  i=57 d=1: Rmax=384, Rodd=9; theta < .001
+OK  i=57 d=1: (3) odd: 1*m*theta-bound < 178   [177.27934123163078]
+OK  i=57 d=1: (4) |t| even: 2*m*theta-bound < 6000   [5919.086150979752]
+OK  i=57 d=1: 3P+2qD <= E-6   [(108086391056919534, 115176858310224007)]
+OK  i=57 d=1: 2 eps < 1/9   [1.6650569811815785e-13]
+OK  i=57 d=1: m/(16dD^2) = 9007199254740992/9 has denominator 9
+OK  i=57 d=8: telescoped cost (proof's M_k, 44.6) < 0.465 and < .5 - 8/b^3   [0.4057371000008532]
+OK  i=57 d=8: telescoped cost with exact Lemma-9 masses   [0.4056271351356858]
+OK  i=57 d=8: Rmax=384, Rodd=9; theta < .001
+OK  i=57 d=8: (3) odd: 1*m*theta-bound < 178   [177.27934123163078]
+OK  i=57 d=8: (4) |t| even: 2*m*theta-bound < 6000   [5919.086150979752]
+OK  i=57 d=8: 3P+2qD <= E-6   [(13510798882332654, 115176858310224007)]
+OK  i=57 d=8: 2 eps < 1/9   [1.3320455849452628e-12]
+OK  i=57 d=8: m/(16dD^2) = 1125899906842624/9 has denominator 9
+OK  i=57 d=9: telescoped cost (proof's M_k, 44.6) < 0.448 and < .5 - 8/b^3   [0.44097710000010165]
+OK  i=57 d=9: telescoped cost with exact Lemma-9 masses   [0.44086713513519876]
+OK  i=57 d=9: Rmax=1024, Rodd=1; theta < .001
+OK  i=57 d=9: (3) odd: 1*m*theta-bound < 49   [48.24932532824873]
+OK  i=57 d=9: (4) |t| even: 2*m*theta-bound < 17500   [17468.121665167626]
+OK  i=57 d=9: 3P+2qD <= E-6   [(108086391056965630, 115176858310224007)]
+OK  i=57 d=9: 2 eps < 1/9   [4.856948176978904e-13]
+OK  i=57: |t'| < 72*beta*17499 = 1259928.0 < 1261000
+OK  i=57: short reflection 4 D|tau|(6-beta) <= m (holds iff i>=27 expected)   [3.4999753095732444e-10]
+OK  i=57: 7.1*9*1261000*2*4 <= m
+OK  i=57: m/72 + 16 <= E - 6 and 8 beta |tau|/m < 1/4
+FAILS: 7

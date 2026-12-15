@@ -1,4 +1,17 @@
-# conj6k2: kernel-checked witnesses for conjecture 6 (constructive form) at k = 21, 22, 23, 25 and 26
+# conj6k2: kernel-checked witnesses for conjecture 6 (constructive form) at k = 21, 22, 23, 25, 26 and 27
+
+**k = 27 leg (2026-12-15, 17:45–21:10 UTC; k = 27 PASSED, `C6K2.witness_27`, `C6K2.root_spec_27`): this copy is
+the clone `~/research/leanc/conj6k2-27/` on eventeo (cloned from `conj6k2-26` at `8bd5e3d`), mirrored to
+`F6K2/conj6k2-27/`. It adds k = 27 (root a LITERAL, `C6K2.root27`; finer splits with new glue lemmas in
+`C6K2/Split3.lean`) and moves k = 21 to the new code paths as the regression; k = 22, 23, 25, 26 are unchanged and
+were not rebuilt. Read the section "k = 27 leg" first; `DIFF-FROM-26.md` lists every file that differs from
+`F6K2/conj6k2-26/`. Statements and axioms for k = 27 (`logs/27/Check27.log`):**
+
+```
+'witness_27' / 'C6K2.witness_27' / 'C6K2.root_spec_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.pre_of_parts' does not depend on any axioms
+'C6K2.finA_of_parts' / 'C6K2.sorted2_of_parts' / 'C6K2.changes2_of_parts' / 'C6K2.fin_of_parts' depends on axioms: [propext]
+```
 
 **k = 26 leg (2026-12-15, 15:41–17:50 UTC; k = 26 PASSED, `C6K2.witness_26`, `C6K2.root_spec_26`): this copy is the clone `~/research/leanc/conj6k2-26/` on eventeo,
 mirrored to `F6K2/conj6k2-26/`. It adds k = 26 and the three code changes that k = 26 needs; everything about
@@ -306,7 +319,103 @@ proved for ALL inputs; none evaluates a number (they unfold a definition and sub
    4 GB of address space). `LEAN_NAT_MAX_SIZE=8589934592` and `CORE_SCOPE=1` as for k = 26, set for every process
    of the k = 27 run (the largest k = 27 number is 3.76·10⁹ bits, below the setting).
 
-K27_RESULTS_PLACEHOLDER
+### The root n_27 and its cross-checks (outside the kernel; not needed by the proof)
+
+| check | result |
+|---|---|
+| `gen/rootgen.c` from `gen/root27.spec` (20,236 terms, E = 25,899,520, m = 1,280) | `cert/root27.bin` 90,596,966 bytes, sha256 `059f6f0c10f6b9d5866c1cb395c541820aa6fce0d372761c73e2d52f9952af11`; 724,775,726 bits; n mod 2^61−1 = 2238697619046053000; n mod 10⁹+7 = 146634533 |
+| root bound of I_b | 724,775,726 ≤ 27·((b−2)/5+1) = 724,775,742 bits, i.e. n < b^((b−2)/5+1) (also kernel-checked: `K27_fa1`) |
+| second, independent construction: `gen/rootcheck.py` = `F6A.root 27` evaluated from its Lean definition (the F6A audit's transcription of F6A/Defs.lean, m = 1280, s = 20234, c* = 1782) | **equal to the file as integers**; same bit length; residues mod 2^61−1, 10⁹+7, 998244353 (689073428), 2^31−1 (1067226247) printed and equal |
+| exact distinct-digit count (benes: all 2^27 digits of n² and n³, counting sort) | l₂ = 53,687,091, l₃ = 80,530,637 (sum b), **D = 101,716,160** (= `ASSESS/c6mid/out2_c6a27.txt`, an independent count), 3b/4 = 100,663,296, margin D − 1 − 3b/4 = 1,052,863 (the kernel counts value changes, 0 being the first value) |
+| the kernel | `K27_fa1–fa3` check the length bounds and root bound, `K27_fs`, `K27_fc` the sorting and 3b ≤ 4·changes on the network output |
+
+Certificate `cert/m27.bin` 889,192,448 bytes (sha256 `381c13ca…`), pack files `cert/p27_0.bin`, `p27_1.bin`
+469,762,048 bytes each (sha256 `3115ee07…`, `22af2014…`); full hashes and every literal's bit length and residue in
+`logs/27/data-27.txt`.
+
+### Runs (eventeo)
+
+- Regression `./build.sh 21` (clean), commit `4149d93`, 17:59:25–18:10:58 UTC, while the auditor's k = 26 run was
+  going (core k = 21 steps ≤ 4.1 GiB): **every step exit 0**, no `sorry`/`error` line; shared modules (Core2, Split,
+  Roots, FinSplit, Split3, Gen, Fields2, Bridge2) and every k = 21 module rebuilt and replayed with `leanchecker`,
+  one module per process; `logs/21/summary.txt`. Every k = 21 literal it shares with the earlier layout (root,
+  d0 = pre, the packs, the final word d3 = old d1, the network output c3 = old c1) has the same bit length and
+  residue mod 2^61−1 as in `F6K2/conj6k2-26/logs/21/data-21.txt` (root 8,808,035 bits, 2107916885277560703). The summary header says `dirty=44`: the 44 tracked files of the old `logs/21/` that I
+  deleted before the run (no source file was modified).
+- k = 27, run 1: `LEAN_NAT_MAX_SIZE=8589934592 CORE_SCOPE=1 MINCAP_GB=10 MAXWAIT=1800 PY_VMEM_KB=9000000 KEEP=1
+  ./build.sh 27`, commit `e8f9675`, started 18:42:21 UTC (after the auditor's run ended, 18:42:14; 111 GB free).
+  Every build step exit 0 up to and including Final27 and Check27 (19:43:27); the replays then ran until 19:59:25,
+  when another job on eventeo (1.5 GB) kept the available memory at 13.1 GB, i.e. the cap just below the 10 GiB
+  minimum, and the run waited. I stopped it at 20:12 (kill of its recorded `build.sh` PID while it was sleeping in
+  the wait; no Lean process was running) and resumed (run 2). `logs/27/summary-run1-stopped.txt`.
+- k = 27, run 2: the same with `MINCAP_GB=9 RESUME=1`, started 20:12:59: every step that passed in run 1 is listed
+  as RESUMED (olean newer than source, nothing rebuilt), Check27 rebuilt (exit 0), the remaining replays run.
+  Ended 20:57:35 UTC: **`=== conj6k2 build OK`; every step exit 0, no `sorry`/`error` line in any log**;
+  `logs/27/summary.txt` (run 2), `logs/27/<step>.log`, `logs/27/data-27.txt`. Across both runs every module of
+  k = 27 was built once (run 1) and replayed once with `leanchecker`, one module per process, with
+  `LEAN_NAT_MAX_SIZE=8589934592` in every log header: 181 replays (88 G27, 91 K27, Final27, Check27), all exit 0
+  (run 1: replays up to K27_w18; run 2: the rest, and Check27 rebuilt and replayed). Wall of the whole leg's k = 27
+  build: 18:42:21–20:57:35 including 13.5 min of waiting for memory.
+
+| step (k = 27) | measured (run 1; wall / peak RSS) |
+|---|---|
+| rootgen / rootcheck (untrusted) | 1.4 s / 258 MiB; 4.0 s / 405 MiB |
+| benes (certificate, untrusted) | 223.2 s / 3,844 MiB |
+| pack (untrusted) | 27.9 s / 1,297 MiB |
+| literal modules G* (untrusted builder), 88 | sum 1,701 s (28.4 min): root 49.5 s, pre 40.7 s, word 513 s, packs 480 s, network 604 s, o/g/pv 14.3 s; max 5,187 MiB |
+| K27_q2, q3, p (pre in three) | 14.0 s / 2,346; 21.6 s / 3,035; 2.7 s / 3,700 MiB |
+| K27_w1–w27 (one spread step each) | 6.3–45.1 s, sum 538.9 s; ≤ 6,133 MiB |
+| K27_n1–n53 (one network stage each) | 8.0–16.8 s, sum 700.2 s; 5,076–**9,271 MiB** (plateau 9.05 GiB from n23 on; caps 11.3–11.4 GiB) |
+| K27_o, g, pv | 3.8 s / 4,345; 2.2 s / 3,338; 4.0 s / 4,682 MiB |
+| K27_fa1, fa2, fa3 | 3.5 s / 1,892; 14.6 s / 2,526; 34.9 s / 3,318 MiB |
+| K27_fs, fc | 3.8 s / 5,130; 5.9 s / 6,922 MiB |
+| kernel wall, sum of K* (91 modules, incl. ~1.3 s start-up each) | 1,350 s (22.5 min) |
+| Final27 (Mathlib glue) | 44.7 s / 9,825 MiB |
+| Check27 | 25.9 s / 9,855 MiB |
+| leanchecker replays (one module per process) | 181, all exit 0, sum 3,315 s (55 min): G27_* 8.8–17.8 s, ≤ 1,336 MiB; K27_w* 18.8–55.5 s, ≤ 5,924 MiB; K27_n* 20.6–29.6 s, ≤ 9,064 MiB; other K27_* 10.3–44.1 s; Final27 49.2 s / 9,267 MiB; Check27 33.3 s / 9,190 MiB |
+| oleans of k = 27 (G*, K*, Final27) | 40,910,807,512 bytes (38.1 GiB) |
+| disk | `build/` 40,990,802,240 bytes, `cert/` 1,942,696,755 bytes (all of `cert/`, incl. k = 21's) |
+
+### k = 27 against the extrapolation (ASSESS/C6-KERNEL2.md)
+
+| quantity | extrapolated | measured |
+|---|---|---|
+| layout | 53 one-stage declarations; word in 27 one-step parts; `pre` and `fin` split | the same; `pre` in 3, `finA` in 3, `sorted2`/`changes2` on 3 checkpoints (o, g, pv) |
+| peak RSS per declaration | about 8.5 GiB (one stage: 1.5 + 16 S) | 9.05 GiB (one stage; 1.35 + 17.6 S); word ≤ 5.99 GiB; everything else ≤ 6.8 GiB |
+| kernel time | about 20 min (network 400 s, word 430 s, rest about 6 min) | 22.5 min (network 700 s, word 539 s, rest 111 s) |
+| literal building | about 1.5–2 h | 28.4 min (packing outside the interpreter, root a literal) |
+| disk (oleans) | about 38 GiB | 38.1 GiB + 1.8 GiB certificate, packs and root |
+| numeral limit | must raise `LEAN_NAT_MAX_SIZE` | 8589934592 for every process (not tried without) |
+| memory to run | fits only on an otherwise idle 15 GiB machine | caps 11.3–11.4 GiB at the network steps (one other light job running); a cap of ~9.5 GiB is needed |
+| unforeseen | — | the Mathlib glue modules (Final27, Check27) need 9.8 GiB (k = 26: 6.9): importing 179 literal oleans of 38 GiB; the full `Check.lean` (all exponents) will need at least this |
+
+### Why each glue lemma is sound (summary for an auditor)
+
+`pre_of_parts`, `finA_of_parts`, `sorted2_of_parts`, `changes2_of_parts` (Split3.lean) and `fin_of_parts`
+(FinSplit.lean) are ordinary theorems over arbitrary natural numbers (no hypotheses about sizes, no evaluation):
+each says "if these equations hold, the defined function has this value", and is proved by substituting the
+equations into the definition (`subst`/`rw`) and closing by the definition itself (`exact`/`rfl`). `#print axioms`:
+`pre_of_parts` none; the others propext (from `Bool.and_eq_true` and `decide_eq_true`). The only trusted
+statements are the K-module equations, each checked by the kernel's evaluation (`decide +kernel`), and
+`chain_sound'` (unchanged).
+
+### Build products kept (eventeo, `~/research/leanc/conj6k2-27/`)
+
+Everything, for the final assembly: `build/` (40,990,802,240 bytes: shared modules, k = 21, k = 27 oleans,
+Check27, `benes`, `pack`, `rootgen`) and `cert/` (1,942,696,755 bytes: m21, p21_*, root21, m27, p27_*, root27).
+eventeo had 74,214,628 kB (71 GiB) free after the run. `cert/` is reproducible by rootgen, benes, pack (sha256 in
+`logs/27/data-27.txt`).
+
+### For an auditor of the k = 27 leg: where to look first
+
+(a) `C6K2/Split3.lean` (59 lines): that `finA1/2/3` are the conjuncts of `FinSplit.finA` verbatim and that the four
+lemmas are proved; (b) `C6K2/Final27.lean`: the statement, that it imports all 91 `K27_*` modules, and the glue
+term; (c) the `K27_*` statements, especially `K27_p`, `K27_fs`, `K27_fc` against the definitions of `pre`,
+`sorted2`, `changes2` in Core2.lean; (d) `logs/27/Check27.log` and the replays in `logs/27/summary.txt`;
+(e) the `[root]` line of `logs/27/data-27.txt` (or `G27_r.log`) against an independent computation of n_27
+(e.g. `gen/rootcheck.py`, or `F6A.root 27`); (f) the k = 21 regression (`Final21`: `rw` by `L21.hr`).
+Replays of `K27_*` need `LEAN_NAT_MAX_SIZE=8589934592` and a cgroup cap of about 9.5 GiB; Final27/Check27 about
+10 GiB.
 
 ## k = 26 leg
 
@@ -455,6 +564,14 @@ of k = 26 built this commit**); `ed69df2` `CORE_SCOPE` in build.sh, attempt 1 lo
 NOTES.md and DIFF-FROM-25.md (check with `git diff --stat ed69df2 HEAD`). The final head is in
 `../conj6k2-26.MIRROR.sha256`'s header.
 
+**k = 27 leg** (clone `~/research/leanc/conj6k2-27/.git`, cloned from `conj6k2-26` at `8bd5e3d`; local only,
+nothing pushed; `conj6k2`, `conj6k2-26` and their mirrors not touched): `4149d93` the style-3 code paths (Split3,
+Gen commands, rootgen, rootcheck, benes `@file`, mkk style 3, generated k = 21 and 27 modules, Check27, Check.lean,
+build.sh) (**the k = 21 regression built this commit**); `e8f9675` its logs and `logs/dev/` (**both k = 27 runs
+built this commit**; it changes only logs); after it only logs, `logs/keyword-scan-27.txt`, NOTES.md and
+DIFF-FROM-26.md (check with `git diff --stat e8f9675 HEAD`). The final head is in `../conj6k2-27.MIRROR.sha256`'s
+header.
+
 ## Build products kept
 
 Disk was not short (12 GB free on eventeo after run 2), so nothing was deleted: `build/` (3.08 GB: the oleans of
@@ -495,7 +612,13 @@ line of `logs/26/data-26.txt` against an independent computation of the k = 26 r
 
 ## Limits
 
-- Nothing is claimed for k = 24 (no row), for k = 27, or above (k = 26: proved in the k = 26 leg). The certificate
+- Nothing is claimed for k = 24 (no row) or above 27 (k = 26: proved in the k = 26 leg; k = 27: proved in the
+  k = 27 leg, about the literal `C6K2.root27`). k = 28 would need about 18 GiB per one-stage declaration (or a
+  split of each network stage) and about 80 GB of disk; not attempted.
+- k = 27 leg: the full `Check.lean` (all six exponents) has not been built (this clone lacks the k = 22, 23, 25, 26
+  oleans) and will need about 10 GiB for its Mathlib glue; `Check26.lean` likewise (needs Final26). The k = 21
+  statement is unchanged, but its proof now goes through the style-3 checks (so `Check26.lean` was edited by one
+  `#print axioms` line). The certificate
   design grows as k·2^k; k = 27 needs about 38 GB of disk (leg extrapolation) and is not attempted.
 - The proof does not show the network sorts, only that a passing check is sound.
 - The build needs about 11 GB of available memory (caps of 8 GB minimum); k = 26 about 12 GB (caps of 9 GB; peak

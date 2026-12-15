@@ -1,0 +1,51 @@
+== pair exclusion with m-3: (E-1) + (m/9+4) < L = ceil((m+1)/5), every i = 21..57
+ i 8 E 205 L 461 slack -3 False
+ i 9 E 410 L 922 slack -3 False
+ i 10 E 819 L 1844 slack -2 False
+ i 11 E 1637 L 3687 slack -1 False
+ i 12 E 3274 L 7373 slack 0 False
+ i 15 E 26189 L 58983 slack 23 True
+ i 20 E 838022 L 1887437 slack 836 True
+ i 21 E 1676044 L 3774874 slack 1675 True
+ i 57 E 115176858310224013 L 259407338536540570 slack 115292150460682 True
+ minimum slack over 21..57: 1675
+== T = floor((E-5)/2) >= .04439 m for i = 21..57
+  True
+ i 21 d 1 caps ok True cost 0.46642291434394284
+ i 21 d 8 caps ok True cost 0.46438375804574245
+ i 21 d 9 caps ok True cost 0.44796419432970835
+  2b/T - .5 = 44.55519499805841
+ i 22 d 1 caps ok True cost 0.46281430707637616
+ i 22 d 8 caps ok True cost 0.43506042824606855
+ i 22 d 9 caps ok True cost 0.44447064707230705
+  2b/T - .5 = 44.55519380450341
+ i 30 d 1 caps ok True cost 0.45921979612102015
+ i 30 d 8 caps ok True cost 0.4058516442479387
+ i 30 d 9 caps ok True cost 0.4409907466678911
+  2b/T - .5 = 44.555192615610736
+ i 57 d 1 caps ok True cost 0.459205700000105
+ i 57 d 8 caps ok True cost 0.40573710000085345
+ i 57 d 9 caps ok True cost 0.44097710000010165
+  2b/T - .5 = 44.55519261094841
+== inversion: m*theta bounds (r^(3/4)/(3.14*.04439*sqrt(gamma))), using r^3 < (bound*3.14*s)^4 * gamma^2
+  (3) d=1,8 bound 177.319 <= 178 True
+  (3) d=9 bound 48.26 <= 49 True
+  (4) d=1,8 |t|/2 bound 2960.21 <= 3000 True
+  (4) d=9 |t|/2 bound 8736.028 <= 8750 True
+== §3 window fits: 3P + 2qD <= E - 6 at i = 21
+  d 1 3P+2qD 1600494 E-6 1676038 True
+  d 8 3P+2qD 417774 E-6 1676038 True
+  d 9 3P+2qD 1646590 E-6 1676038 True
+  second reflection (i>=27): m/72 + 16 <= E-6 at 27: True
+== 2 eps < 1/9: eps = 2 beta d D |t|/m
+  d 1 2eps 0.011442185054470934 True
+  d 8 2eps 0.09153748043576747 True
+  d 9 2eps 0.033376695493946805 True
+  |t'| < 4 m eps <= 8 beta 9 17500 = 1260000.0667572021 < 1261000
+  7.1*9*1261000*2*4 = 644623200.0 <= m = 603979776 False
+  7.1*9*1261000*2*4 = 644623200.0 <= m = 1207959552 True
+== exact denominator of X P^2 / m (second difference) = Z * 2^(i-4)/9 (d=1), Z*2^(i-7)/9 (d=8):
+  i 21 d 1 X P^2/m mod 1 = 5/9  X P^2 integer? True
+  i 21 d 8 X P^2/m mod 1 = 5/9  X P^2 integer? True
+  i 40 d 1 X P^2/m mod 1 = 1/9  X P^2 integer? True
+  i 40 d 8 X P^2/m mod 1 = 1/9  X P^2 integer? True

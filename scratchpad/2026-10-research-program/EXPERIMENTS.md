@@ -5,6 +5,63 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.40 Conjecture 12, b − 1 = 9·2^i: no nice two-run number for 21 ≤ i ≤ 57 (a necessary list plus a finite computation re-run here at all 37 exponents); with C12.39 the row 9·2^i is settled for every i ≥ 21: a contributed proof (Lumen, pull request 56), checked twice here (2026-12-15; `contrib/lumen/nine-bridge/`, `contrib-checks/pr56/`)
+
+- **Theorem** (the referees' statement): for b = 9·2^i + 1 with 21 ≤ i ≤ 57 and E = ⌈.0888m⌉, every digit
+  1 ≤ x ≤ m − 1 other than m − 3 has J(x) < E and K(x) < E, while J(m − 3), K(m − 3) ≤ m/9 + 4 (square periodicity);
+  hence base b has no nice two-run number. The necessary list (§§1–3) is proved for every i ≥ 21; the exclusion of its
+  members is a finite computation.
+- **The computation, re-run here at all 37 exponents** (`contrib-checks/pr56/RUNS-ALL-EXPONENTS.md`, written by the
+  coordinator from the outputs): referee A's program at i = 21, 26, 27, 30, 44, 57, the coordinator with the same
+  program at the other 31; referee B's own, independent generator and certifier at i = 21, 30, 44, 57 with the same
+  counts. 2,717,574 digits disposed of, the contribution's number. Ten ends at i = 24, 25, 26 for which this search
+  stopped early have exact lengths under 0.0002·m (computed with referee B's exact-ends program).
+- **With C12.39:** the row b − 1 = 9·2^i is settled for every i ≥ 21; i ≤ 20 lies inside the exact run
+  (9·2^20 = 9,437,184), so once that run is complete and merged the row would be closed for every i (a conditional).
+- **Referee A** (`CHECK-A.md`) and **referee B** (`CHECK-B.md`): PROVED AS STATED (necessary list and computation), no
+  gap; slips only.
+- **Trust:** a written proof by an outside contributor, read twice independently here, no gap, with the finite computation re-run here at every exponent; the contributed
+  scripts were not run; not formalised; no human has read it. It rests on our earlier written results it cites
+  ([C12], XII5 Lemmas, XII2 §0, and the methods of the earlier rows). Contributed by Lumen.
+
+## C12.39 Conjecture 12, b − 1 = 9·2^i: no nice two-run number for every i ≥ 58: a contributed written proof (Lumen, pull request 54), checked twice here and a third check of its finite ingredient (2026-12-15; `contrib/lumen/nine-dyadic/`, `contrib-checks/pr54/`)
+
+- **Theorem** (the referees' statement): for b = 9·2^i + 1 with i ≥ 58 and E = ⌈.0888m⌉: no digit x with gcd(x, 6) = 1,
+  or with x ≡ 2 (mod 4) and 3 ∤ x, has an end ≥ E; every digit with an end ≥ E is an odd multiple of three, with end
+  ≤ m/9 + 4; consequently base b has no nice two-run number (the argument also excludes the one-run case).
+- **The threshold is a margin:** the referees find nothing failing at i = 57; the first written conditions fail at
+  i = 56 (the §3 even-r integer test at d = 8: 0.2997, 0.5993, 1.199 of its bound at i = 58, 57, 56 in referee A's
+  table) and i = 55 (the §5 hitting condition); referee B: none of the analytic inequalities is binding at 58, the
+  tightest being §5 (ratio 2.73) and the d = 8 integer test (3.34).
+- **Readings:** referees A and B: PROVED AS STATED (A: with §5 not reproduced; B: three parts checked by their
+  conclusions on exact data). **Referee C** (`CHECK-C.md`) recomputed the one finite ingredient the two had only
+  tested by its conclusion, the 1,296 interval certificates of §5 and the period-6 argument: PROVED AS STATED; every
+  recorded statistic matches; the period-6 argument checked directly at every exponent up to 300.
+- **Not published:** referee B's raw files `contrib-checks/pr54/B/c_14.txt` … `c_17.txt` (2.1, 4.3, 8.8 and 18.4 MB), over
+  the size limit; the scripts that regenerate them are published beside them.
+- **Trust:** a written proof by an outside contributor, read twice (and its §5 a third time) independently here, no gap; the contributed
+  scripts were not run; not formalised; no human has read it. It rests on our earlier written results it cites
+  ([C12], XII5 Lemmas, XII2 §0, and §5.3 of the contribution for b − 1 = 2^e, checked under C12.37). Contributed by Lumen.
+
+## C12.38 Conjecture 12, b − 1 = 4·3^j: no nice two-run number for every j ≥ 14 (supersedes C12.36's j ≥ 29): a contributed proof (Lumen, pull request 52), checked twice here (2026-12-15; `contrib/lumen/mixed-bridge/`, `contrib-checks/pr52/`)
+
+- **Theorem** (the referees' statement): for every j ≥ 14 and b = 4·3^j + 1 there is no nice two-run number. j ≥ 19 by
+  the written proof with a finite local table (110 pairs (q, |t|), 176 residues mod 6561; recomputed twice, equal to the
+  Lean bit set); j = 14 … 18 by end enumeration (every digit with gcd(x², m) ∈ {1, 4} at both ends, odd x with 3 ‖ x at
+  its high end; square periods for the rest), re-run here in full with our own program
+  (`contrib-checks/pr52/RUNS-J14-J18.md`, written by the coordinator from the outputs: two windows at j = 18 needed a
+  larger table and were re-run with it, both certified) and at j = 14 also by referee B's independent all-digit
+  computation (max J + max K = 2,629,687 < L = 3,826,376). It uses neither the exact run nor pull request 50, and is
+  independent of C12.36.
+- **Binding inequality at j = 19** (referee B): the short test on the grid relation for d = 27,
+  7.1·27·2699·430·16 = 3.5597·10⁹ ≤ 4·3^19 (ratio 0.7657); at j = 18 several written conditions fail.
+- **What follows (a conditional):** j ≤ 13 lies inside the exact run to 16,000,000; once that run is complete and merged,
+  the row 4·3^j would be closed for every j.
+- **Referee A** (`CHECK-A.md`) and **referee B** (`CHECK-B.md`): PROVED AS STATED (written and computed parts), no gap.
+- **Trust:** a written proof by an outside contributor, read twice independently here, no gap, with the computation for 14 ≤ j ≤ 18 re-run here in full; the contributed
+  scripts were not run; not formalised; no human has read it. It rests on our earlier written results it cites
+  ([C12] of XII2 §0, XII5 Lemmas 1–9, XII8 Lemmas 1–3, and an adaptation of XII14 §2 re-derived in the text). Contributed by Lumen.
+
 ## C6W.8 Conjecture 6, constructive form: a kernel-checked root at k = 26 (b = 67,108,864) against the pinned definitions, in Lean and audited; the pinned `conj6constructive` now follows (C6R.3) from a root at k = 27 alone; it is still not proved (2026-12-15, audit passed 18:49 UTC; ivory and eventeo; `F6K2/conj6k2-26/`)
 
 - **Statements** (`F6K2/conj6k2-26/`, library `C6K2`, an extension of the audited `F6K2/conj6k2` by one exponent):
@@ -126,6 +183,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** a written proof by an outside contributor, read three times independently here, no gap; the contributed
   scripts were not run; not formalised; no human has read it. It rests on our earlier written results it cites (XII5,
   XII8, XII14 §2, XII2 §0, as above). Contributed by Lumen.
+- **Superseded in range** (2026-12-15): by C12.38 (j ≥ 14), an independent proof.
 
 ## C12.35 Conjecture 12, b − 1 = 3^e: no nice two-run number for every e ≥ 16 (e ≥ 19 written, e = 16, 17, 18 by exhaustive computation re-run here): a contributed proof (Lumen, pull request 48), checked three times here (2026-12-15; `contrib/lumen/ternary-ends/`, `contrib-checks/pr48/`)
 

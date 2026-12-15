@@ -1,0 +1,91 @@
+theorem C6K2.L27.hfa1 : C6K2.finA1 27 53687091 80530637 C6K2.root27 = true := by decide +kernel
+theorem C6K2.L27.hfa2 : C6K2.finA2 27 53687091 C6K2.root27 = true := by decide +kernel
+theorem C6K2.L27.hfa3 : C6K2.finA3 27 80530637 C6K2.root27 = true := by decide +kernel
+theorem C6K2.L27.hfc : 3 * 2^27 ≤ 4 * (((((((C6K2.L27.c53 ^^^ C6K2.L27.pv) ||| C6K2.L27.g) - C6K2.L27.o) &&& C6K2.L27.g) >>> 27) % ((1 <<< (27+1)) - 1))) := by decide +kernel
+theorem C6K2.L27.hfs : ((((C6K2.L27.c53 ||| C6K2.L27.g) - C6K2.L27.pv) &&& C6K2.L27.g) == C6K2.L27.g) = true := by decide +kernel
+theorem C6K2.L27.hg : (C6K2.L27.o <<< 27 == C6K2.L27.g) = true := by decide +kernel
+theorem C6K2.L27.ho : (C6K2.ones 27 (27+1) == C6K2.L27.o) = true := by decide +kernel
+theorem C6K2.L27.hp : (C6K2.L27.q2 + (C6K2.L27.q3 <<< (27 * 53687091)) == C6K2.L27.d0) = true := by decide +kernel
+theorem C6K2.L27.hpv : (C6K2.prev2 27 (27+1) C6K2.L27.c53 == C6K2.L27.pv) = true := by decide +kernel
+theorem C6K2.L27.hq2 : (C6K2.root27 * C6K2.root27 == C6K2.L27.q2) = true := by decide +kernel
+theorem C6K2.L27.hq3 : (C6K2.L27.q2 * C6K2.root27 == C6K2.L27.q3) = true := by decide +kernel
+theorem C6K2.L27.hs10 : (C6K2.runL 27 C6K2.L27.c10_L C6K2.L27.c9 == C6K2.L27.c10) = true := by decide +kernel
+theorem C6K2.L27.hs11 : (C6K2.runL 27 C6K2.L27.c11_L C6K2.L27.c10 == C6K2.L27.c11) = true := by decide +kernel
+theorem C6K2.L27.hs12 : (C6K2.runL 27 C6K2.L27.c12_L C6K2.L27.c11 == C6K2.L27.c12) = true := by decide +kernel
+theorem C6K2.L27.hs13 : (C6K2.runL 27 C6K2.L27.c13_L C6K2.L27.c12 == C6K2.L27.c13) = true := by decide +kernel
+theorem C6K2.L27.hs14 : (C6K2.runL 27 C6K2.L27.c14_L C6K2.L27.c13 == C6K2.L27.c14) = true := by decide +kernel
+theorem C6K2.L27.hs15 : (C6K2.runL 27 C6K2.L27.c15_L C6K2.L27.c14 == C6K2.L27.c15) = true := by decide +kernel
+theorem C6K2.L27.hs16 : (C6K2.runL 27 C6K2.L27.c16_L C6K2.L27.c15 == C6K2.L27.c16) = true := by decide +kernel
+theorem C6K2.L27.hs17 : (C6K2.runL 27 C6K2.L27.c17_L C6K2.L27.c16 == C6K2.L27.c17) = true := by decide +kernel
+theorem C6K2.L27.hs18 : (C6K2.runL 27 C6K2.L27.c18_L C6K2.L27.c17 == C6K2.L27.c18) = true := by decide +kernel
+theorem C6K2.L27.hs19 : (C6K2.runL 27 C6K2.L27.c19_L C6K2.L27.c18 == C6K2.L27.c19) = true := by decide +kernel
+theorem C6K2.L27.hs1 : (C6K2.runL 27 C6K2.L27.c1_L C6K2.L27.d27 == C6K2.L27.c1) = true := by decide +kernel
+theorem C6K2.L27.hs20 : (C6K2.runL 27 C6K2.L27.c20_L C6K2.L27.c19 == C6K2.L27.c20) = true := by decide +kernel
+theorem C6K2.L27.hs21 : (C6K2.runL 27 C6K2.L27.c21_L C6K2.L27.c20 == C6K2.L27.c21) = true := by decide +kernel
+theorem C6K2.L27.hs22 : (C6K2.runL 27 C6K2.L27.c22_L C6K2.L27.c21 == C6K2.L27.c22) = true := by decide +kernel
+theorem C6K2.L27.hs23 : (C6K2.runL 27 C6K2.L27.c23_L C6K2.L27.c22 == C6K2.L27.c23) = true := by decide +kernel
+theorem C6K2.L27.hs24 : (C6K2.runL 27 C6K2.L27.c24_L C6K2.L27.c23 == C6K2.L27.c24) = true := by decide +kernel
+theorem C6K2.L27.hs25 : (C6K2.runL 27 C6K2.L27.c25_L C6K2.L27.c24 == C6K2.L27.c25) = true := by decide +kernel
+theorem C6K2.L27.hs26 : (C6K2.runL 27 C6K2.L27.c26_L C6K2.L27.c25 == C6K2.L27.c26) = true := by decide +kernel
+theorem C6K2.L27.hs27 : (C6K2.runL 27 C6K2.L27.c27_L C6K2.L27.c26 == C6K2.L27.c27) = true := by decide +kernel
+theorem C6K2.L27.hs28 : (C6K2.runL 27 C6K2.L27.c28_L C6K2.L27.c27 == C6K2.L27.c28) = true := by decide +kernel
+theorem C6K2.L27.hs29 : (C6K2.runL 27 C6K2.L27.c29_L C6K2.L27.c28 == C6K2.L27.c29) = true := by decide +kernel
+theorem C6K2.L27.hs2 : (C6K2.runL 27 C6K2.L27.c2_L C6K2.L27.c1 == C6K2.L27.c2) = true := by decide +kernel
+theorem C6K2.L27.hs30 : (C6K2.runL 27 C6K2.L27.c30_L C6K2.L27.c29 == C6K2.L27.c30) = true := by decide +kernel
+theorem C6K2.L27.hs31 : (C6K2.runL 27 C6K2.L27.c31_L C6K2.L27.c30 == C6K2.L27.c31) = true := by decide +kernel
+theorem C6K2.L27.hs32 : (C6K2.runL 27 C6K2.L27.c32_L C6K2.L27.c31 == C6K2.L27.c32) = true := by decide +kernel
+theorem C6K2.L27.hs33 : (C6K2.runL 27 C6K2.L27.c33_L C6K2.L27.c32 == C6K2.L27.c33) = true := by decide +kernel
+theorem C6K2.L27.hs34 : (C6K2.runL 27 C6K2.L27.c34_L C6K2.L27.c33 == C6K2.L27.c34) = true := by decide +kernel
+theorem C6K2.L27.hs35 : (C6K2.runL 27 C6K2.L27.c35_L C6K2.L27.c34 == C6K2.L27.c35) = true := by decide +kernel
+theorem C6K2.L27.hs36 : (C6K2.runL 27 C6K2.L27.c36_L C6K2.L27.c35 == C6K2.L27.c36) = true := by decide +kernel
+theorem C6K2.L27.hs37 : (C6K2.runL 27 C6K2.L27.c37_L C6K2.L27.c36 == C6K2.L27.c37) = true := by decide +kernel
+theorem C6K2.L27.hs38 : (C6K2.runL 27 C6K2.L27.c38_L C6K2.L27.c37 == C6K2.L27.c38) = true := by decide +kernel
+theorem C6K2.L27.hs39 : (C6K2.runL 27 C6K2.L27.c39_L C6K2.L27.c38 == C6K2.L27.c39) = true := by decide +kernel
+theorem C6K2.L27.hs3 : (C6K2.runL 27 C6K2.L27.c3_L C6K2.L27.c2 == C6K2.L27.c3) = true := by decide +kernel
+theorem C6K2.L27.hs40 : (C6K2.runL 27 C6K2.L27.c40_L C6K2.L27.c39 == C6K2.L27.c40) = true := by decide +kernel
+theorem C6K2.L27.hs41 : (C6K2.runL 27 C6K2.L27.c41_L C6K2.L27.c40 == C6K2.L27.c41) = true := by decide +kernel
+theorem C6K2.L27.hs42 : (C6K2.runL 27 C6K2.L27.c42_L C6K2.L27.c41 == C6K2.L27.c42) = true := by decide +kernel
+theorem C6K2.L27.hs43 : (C6K2.runL 27 C6K2.L27.c43_L C6K2.L27.c42 == C6K2.L27.c43) = true := by decide +kernel
+theorem C6K2.L27.hs44 : (C6K2.runL 27 C6K2.L27.c44_L C6K2.L27.c43 == C6K2.L27.c44) = true := by decide +kernel
+theorem C6K2.L27.hs45 : (C6K2.runL 27 C6K2.L27.c45_L C6K2.L27.c44 == C6K2.L27.c45) = true := by decide +kernel
+theorem C6K2.L27.hs46 : (C6K2.runL 27 C6K2.L27.c46_L C6K2.L27.c45 == C6K2.L27.c46) = true := by decide +kernel
+theorem C6K2.L27.hs47 : (C6K2.runL 27 C6K2.L27.c47_L C6K2.L27.c46 == C6K2.L27.c47) = true := by decide +kernel
+theorem C6K2.L27.hs48 : (C6K2.runL 27 C6K2.L27.c48_L C6K2.L27.c47 == C6K2.L27.c48) = true := by decide +kernel
+theorem C6K2.L27.hs49 : (C6K2.runL 27 C6K2.L27.c49_L C6K2.L27.c48 == C6K2.L27.c49) = true := by decide +kernel
+theorem C6K2.L27.hs4 : (C6K2.runL 27 C6K2.L27.c4_L C6K2.L27.c3 == C6K2.L27.c4) = true := by decide +kernel
+theorem C6K2.L27.hs50 : (C6K2.runL 27 C6K2.L27.c50_L C6K2.L27.c49 == C6K2.L27.c50) = true := by decide +kernel
+theorem C6K2.L27.hs51 : (C6K2.runL 27 C6K2.L27.c51_L C6K2.L27.c50 == C6K2.L27.c51) = true := by decide +kernel
+theorem C6K2.L27.hs52 : (C6K2.runL 27 C6K2.L27.c52_L C6K2.L27.c51 == C6K2.L27.c52) = true := by decide +kernel
+theorem C6K2.L27.hs53 : (C6K2.runL 27 C6K2.L27.c53_L C6K2.L27.c52 == C6K2.L27.c53) = true := by decide +kernel
+theorem C6K2.L27.hs5 : (C6K2.runL 27 C6K2.L27.c5_L C6K2.L27.c4 == C6K2.L27.c5) = true := by decide +kernel
+theorem C6K2.L27.hs6 : (C6K2.runL 27 C6K2.L27.c6_L C6K2.L27.c5 == C6K2.L27.c6) = true := by decide +kernel
+theorem C6K2.L27.hs7 : (C6K2.runL 27 C6K2.L27.c7_L C6K2.L27.c6 == C6K2.L27.c7) = true := by decide +kernel
+theorem C6K2.L27.hs8 : (C6K2.runL 27 C6K2.L27.c8_L C6K2.L27.c7 == C6K2.L27.c8) = true := by decide +kernel
+theorem C6K2.L27.hs9 : (C6K2.runL 27 C6K2.L27.c9_L C6K2.L27.c8 == C6K2.L27.c9) = true := by decide +kernel
+theorem C6K2.L27.hw10 : (C6K2.spreadD 27 17 1 C6K2.L27.d9 == C6K2.L27.d10) = true := by decide +kernel
+theorem C6K2.L27.hw11 : (C6K2.spreadD 27 16 1 C6K2.L27.d10 == C6K2.L27.d11) = true := by decide +kernel
+theorem C6K2.L27.hw12 : (C6K2.spreadD 27 15 1 C6K2.L27.d11 == C6K2.L27.d12) = true := by decide +kernel
+theorem C6K2.L27.hw13 : (C6K2.spreadD 27 14 1 C6K2.L27.d12 == C6K2.L27.d13) = true := by decide +kernel
+theorem C6K2.L27.hw14 : (C6K2.spreadD 27 13 1 C6K2.L27.d13 == C6K2.L27.d14) = true := by decide +kernel
+theorem C6K2.L27.hw15 : (C6K2.spreadD 27 12 1 C6K2.L27.d14 == C6K2.L27.d15) = true := by decide +kernel
+theorem C6K2.L27.hw16 : (C6K2.spreadD 27 11 1 C6K2.L27.d15 == C6K2.L27.d16) = true := by decide +kernel
+theorem C6K2.L27.hw17 : (C6K2.spreadD 27 10 1 C6K2.L27.d16 == C6K2.L27.d17) = true := by decide +kernel
+theorem C6K2.L27.hw18 : (C6K2.spreadD 27 9 1 C6K2.L27.d17 == C6K2.L27.d18) = true := by decide +kernel
+theorem C6K2.L27.hw19 : (C6K2.spreadD 27 8 1 C6K2.L27.d18 == C6K2.L27.d19) = true := by decide +kernel
+theorem C6K2.L27.hw1 : (C6K2.spreadD 27 26 1 C6K2.L27.d0 == C6K2.L27.d1) = true := by decide +kernel
+theorem C6K2.L27.hw20 : (C6K2.spreadD 27 7 1 C6K2.L27.d19 == C6K2.L27.d20) = true := by decide +kernel
+theorem C6K2.L27.hw21 : (C6K2.spreadD 27 6 1 C6K2.L27.d20 == C6K2.L27.d21) = true := by decide +kernel
+theorem C6K2.L27.hw22 : (C6K2.spreadD 27 5 1 C6K2.L27.d21 == C6K2.L27.d22) = true := by decide +kernel
+theorem C6K2.L27.hw23 : (C6K2.spreadD 27 4 1 C6K2.L27.d22 == C6K2.L27.d23) = true := by decide +kernel
+theorem C6K2.L27.hw24 : (C6K2.spreadD 27 3 1 C6K2.L27.d23 == C6K2.L27.d24) = true := by decide +kernel
+theorem C6K2.L27.hw25 : (C6K2.spreadD 27 2 1 C6K2.L27.d24 == C6K2.L27.d25) = true := by decide +kernel
+theorem C6K2.L27.hw26 : (C6K2.spreadD 27 1 1 C6K2.L27.d25 == C6K2.L27.d26) = true := by decide +kernel
+theorem C6K2.L27.hw27 : (C6K2.spreadD 27 0 1 C6K2.L27.d26 == C6K2.L27.d27) = true := by decide +kernel
+theorem C6K2.L27.hw2 : (C6K2.spreadD 27 25 1 C6K2.L27.d1 == C6K2.L27.d2) = true := by decide +kernel
+theorem C6K2.L27.hw3 : (C6K2.spreadD 27 24 1 C6K2.L27.d2 == C6K2.L27.d3) = true := by decide +kernel
+theorem C6K2.L27.hw4 : (C6K2.spreadD 27 23 1 C6K2.L27.d3 == C6K2.L27.d4) = true := by decide +kernel
+theorem C6K2.L27.hw5 : (C6K2.spreadD 27 22 1 C6K2.L27.d4 == C6K2.L27.d5) = true := by decide +kernel
+theorem C6K2.L27.hw6 : (C6K2.spreadD 27 21 1 C6K2.L27.d5 == C6K2.L27.d6) = true := by decide +kernel
+theorem C6K2.L27.hw7 : (C6K2.spreadD 27 20 1 C6K2.L27.d6 == C6K2.L27.d7) = true := by decide +kernel
+theorem C6K2.L27.hw8 : (C6K2.spreadD 27 19 1 C6K2.L27.d7 == C6K2.L27.d8) = true := by decide +kernel
+theorem C6K2.L27.hw9 : (C6K2.spreadD 27 18 1 C6K2.L27.d8 == C6K2.L27.d9) = true := by decide +kernel
