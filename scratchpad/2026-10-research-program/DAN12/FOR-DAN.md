@@ -404,8 +404,9 @@ implies this one, so **the pinned `conj6constructive` is NOT proved**; and found
 extracted program on its own interpreter: at k = 14, 15, 18, 19 the output is `F6A.root k`; at k ≤ 13 and at k = 17, 21
 the root has no middle terms (s = 0) and the program outputs a two-term sum instead, which the theorem does not need
 (s ≥ 2 at every admissible k ≥ 36); 4·D ≥ 3b fails at every k it could run (D/b ≤ 0.40; the theorem claims it only
-from k = 36); the cost is at most 3.81·b³ against 5190·b³. No run exists at any k ≥ 36, nor at any k ≡ 1 (mod 4) with
-s ≥ 1: there the evidence is the kernel-checked proof alone. **What follows:** the program statement is proved in Lean
+from k = 36); the cost is at most 3.81·b³ against 5190·b³. A design referee (`F6R/REFEREE.md`) found no wrong
+statement; its runs, with the power loops in exact closed form, give the root also at k = 22, 23, 25, 26, 27 (k = 25
+the first k ≡ 1 (mod 4) with s ≥ 1). No run exists at any k ≥ 36: there the evidence is the kernel-checked proof alone. **What follows:** the program statement is proved in Lean
 for k ≥ 36. For k = 27–35 a root is proved in writing (C6A.1) and for k ≤ 26 by witnesses (C6W.1–C6W.5), but no
 verified program covers k < 36. The pinned statement (one program for all k ≥ 3, 4 ∤ k) is open. No human has read
 the proof.

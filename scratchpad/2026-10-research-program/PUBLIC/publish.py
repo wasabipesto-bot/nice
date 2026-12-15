@@ -196,7 +196,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     
                     
                     "PUSH24/BRIEF-READING.md", "F6R/scratch-6rb-snapshot/", "F6R/scratch-6rb-logs/",
-                    "F6R/referee/", "F6R/REFEREE.md", "F6R/BRIEF-LEG.md",
+                    "F6R/BRIEF-LEG.md",
                     # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):
                     
                     "contrib-checks/ASSIGNMENTS-2026-12-15.md")

@@ -1,5 +1,10 @@
 # BLUEPRINT-F6R: his `conj6constructive`, verbatim, over {2ᵏ : k ≥ 36, 4 ∤ k}, in Lean (library `F6R`)
 
+**Note (2026-12-15 06:13 UTC, recorder, from `F6R/REFEREE.md` §(b)):** two slips in this text, neither changing a
+statement. (1) §0 lists too few k with s = 0: `ss k = 0` for every k ≤ 11 and for k = 13, 17, 21 (the first
+k ≡ 1 mod 4 with s ≥ 1 is 25). (2) A test that runs loop 7 at k ≥ 38 with k ≡ 2 (mod 4) will not finish (up to
+2^(0.6k) passes); test it at k ≡ 1, 3 (mod 4) only. The text below is unchanged.
+
 Written 2026-12-15 02:54–04:47 UTC by one designer, alone (working notes: `F6R/BLUEPRINT-F6R-NOTES.md`). It builds on
 `F6R/ASSESSMENT.md` (what is and is not within reach), on the finished package `F6A/conj6a/` (`F6A.root`,
 `F6A.conj6_constructive` for k ≥ 36, audited) and on his `Machine.lean` at `7eb2feab`. Checks behind this file: the
