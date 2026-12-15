@@ -1,0 +1,44 @@
+gen-check exit 0 wall 0.1 s, peak RSS 10 MiB, exit 0 cap_kB 11273720 sorry/error-lines 0 16:05:15
+benes-cc exit 0 wall 0.3 s, peak RSS 32 MiB, exit 0 cap_kB 11275756 sorry/error-lines 0 16:05:16
+benes-21 exit 0 wall 1.6 s, peak RSS 60 MiB, exit 0 cap_kB 11271656 sorry/error-lines 0 16:05:17
+pack-cc exit 0 wall 0.1 s, peak RSS 27 MiB, exit 0 cap_kB 11252328 sorry/error-lines 0 16:05:18
+pack-21 exit 0 wall 0.3 s, peak RSS 17 MiB, exit 0 cap_kB 11252328 sorry/error-lines 0 16:05:18
+Core2 exit 0 wall 0.7 s, peak RSS 475 MiB, exit 0 cap_kB 11238996 sorry/error-lines 0 16:05:19
+Split exit 0 wall 0.4 s, peak RSS 473 MiB, exit 0 cap_kB 11232380 sorry/error-lines 0 16:05:19
+Roots exit 0 wall 0.5 s, peak RSS 468 MiB, exit 0 cap_kB 11263884 sorry/error-lines 0 16:05:20
+FinSplit exit 0 wall 0.5 s, peak RSS 472 MiB, exit 0 cap_kB 11288716 sorry/error-lines 0 16:05:21
+Gen exit 0 wall 2.6 s, peak RSS 1579 MiB, exit 0 cap_kB 11166416 sorry/error-lines 0 16:05:23
+Fields2 exit 0 wall 21.2 s, peak RSS 6668 MiB, exit 0 cap_kB 10907940 sorry/error-lines 0 16:05:45
+Bridge2 exit 0 wall 12.8 s, peak RSS 6562 MiB, exit 0 cap_kB 10900636 sorry/error-lines 0 16:05:58
+G21_p exit 0 wall 1.9 s, peak RSS 1587 MiB, exit 0 cap_kB 10920156 sorry/error-lines 0 16:06:00
+K21_p exit 0 wall 5.1 s, peak RSS 1742 MiB, exit 0 cap_kB 10780528 sorry/error-lines 0 16:06:05
+G21_w1 exit 0 wall 5.8 s, peak RSS 1597 MiB, exit 0 cap_kB 10879204 sorry/error-lines 0 16:06:11
+K21_w1 exit 0 wall 4.3 s, peak RSS 2373 MiB, exit 0 cap_kB 10906968 sorry/error-lines 0 16:06:15
+G21_pk exit 0 wall 9.5 s, peak RSS 1604 MiB, exit 0 cap_kB 10753020 sorry/error-lines 0 16:06:25
+G21_n1 exit 0 wall 4.4 s, peak RSS 1854 MiB, exit 0 cap_kB 11107776 sorry/error-lines 0 16:06:29
+K21_n1 exit 0 wall 7.9 s, peak RSS 4407 MiB, exit 0 cap_kB 11261884 sorry/error-lines 0 16:06:37
+K21_fa exit 0 wall 5.2 s, peak RSS 1731 MiB, exit 0 cap_kB 11233680 sorry/error-lines 0 16:06:43
+K21_fs exit 0 wall 1.7 s, peak RSS 1634 MiB, exit 0 cap_kB 10870404 sorry/error-lines 0 16:06:45
+K21_fc exit 0 wall 2.4 s, peak RSS 1659 MiB, exit 0 cap_kB 10848164 sorry/error-lines 0 16:06:47
+Final21 exit 0 wall 11.0 s, peak RSS 6779 MiB, exit 0 cap_kB 10846544 sorry/error-lines 0 16:06:58
+Check26 SKIPPED: not every Final module imported by Check26.lean is built
+Check SKIPPED: not every Final module imported by Check.lean is built
+replay-C6K2.Core2 exit 0 wall 8.7 s, peak RSS 830 MiB, exit 0 cap_kB 10987260 sorry/error-lines 0 16:07:07
+replay-C6K2.Split exit 0 wall 8.8 s, peak RSS 829 MiB, exit 0 cap_kB 11316676 sorry/error-lines 0 16:07:16
+replay-C6K2.Roots exit 0 wall 8.7 s, peak RSS 829 MiB, exit 0 cap_kB 11093472 sorry/error-lines 0 16:07:25
+replay-C6K2.FinSplit exit 0 wall 8.8 s, peak RSS 830 MiB, exit 0 cap_kB 11064616 sorry/error-lines 0 16:07:34
+replay-C6K2.Gen exit 0 wall 9.3 s, peak RSS 1345 MiB, exit 0 cap_kB 11103788 sorry/error-lines 0 16:07:43
+replay-C6K2.Fields2 exit 0 wall 15.5 s, peak RSS 6090 MiB, exit 0 cap_kB 10990052 sorry/error-lines 0 16:07:59
+replay-C6K2.Bridge2 exit 0 wall 12.5 s, peak RSS 6089 MiB, exit 0 cap_kB 10874760 sorry/error-lines 0 16:08:12
+replay-C6K2.G21_p exit 0 wall 9.3 s, peak RSS 1345 MiB, exit 0 cap_kB 11150232 sorry/error-lines 0 16:08:21
+replay-C6K2.K21_p exit 0 wall 11.3 s, peak RSS 1542 MiB, exit 0 cap_kB 10913048 sorry/error-lines 0 16:08:33
+replay-C6K2.G21_w1 exit 0 wall 9.3 s, peak RSS 1345 MiB, exit 0 cap_kB 10878440 sorry/error-lines 0 16:08:42
+replay-C6K2.K21_w1 exit 0 wall 12.0 s, peak RSS 2178 MiB, exit 0 cap_kB 11037688 sorry/error-lines 0 16:08:54
+replay-C6K2.G21_pk exit 0 wall 9.5 s, peak RSS 1345 MiB, exit 0 cap_kB 10816300 sorry/error-lines 0 16:09:04
+replay-C6K2.G21_n1 exit 0 wall 9.7 s, peak RSS 1345 MiB, exit 0 cap_kB 10862060 sorry/error-lines 0 16:09:14
+replay-C6K2.K21_n1 exit 0 wall 13.8 s, peak RSS 4215 MiB, exit 0 cap_kB 11051016 sorry/error-lines 0 16:09:28
+replay-C6K2.K21_fa exit 0 wall 11.7 s, peak RSS 1539 MiB, exit 0 cap_kB 10958144 sorry/error-lines 0 16:09:40
+replay-C6K2.K21_fs exit 0 wall 10.7 s, peak RSS 1431 MiB, exit 0 cap_kB 10923872 sorry/error-lines 0 16:09:50
+replay-C6K2.K21_fc exit 0 wall 9.3 s, peak RSS 1458 MiB, exit 0 cap_kB 10845180 sorry/error-lines 0 16:10:00
+replay-C6K2.Final21 exit 0 wall 12.8 s, peak RSS 6277 MiB, exit 0 cap_kB 11134744 sorry/error-lines 0 16:10:13
+=== conj6k2 build OK end 2026-12-15T16:10:13Z

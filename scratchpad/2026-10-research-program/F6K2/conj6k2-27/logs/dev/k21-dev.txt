@@ -1,0 +1,60 @@
+G21_r: [root] C6K2.L21.rootL k 21 file_bytes 1101005 bits 8808035 mod_2^61-1 2107916885277560703 [lit] C6K2.L21.rootL bits 8808035 mod_2^61-1 2107916885277560703 === wall 2.0 s, peak RSS 1557 MiB, exit 0 
+K21_r: === wall 3.1 s, peak RSS 1706 MiB, exit 0 
+G21_q2: [lit] C6K2.L21.q2 bits 17616069 mod_2^61-1 185124216632942219 === wall 1.7 s, peak RSS 1561 MiB, exit 0 
+K21_q2: === wall 1.6 s, peak RSS 1565 MiB, exit 0 
+G21_q3: [lit] C6K2.L21.q3 bits 26424103 mod_2^61-1 1901949816542252475 === wall 1.5 s, peak RSS 1573 MiB, exit 0 
+K21_q3: === wall 1.6 s, peak RSS 1576 MiB, exit 0 
+G21_p: [lit] C6K2.L21.d0 bits 44040184 mod_2^61-1 376808073835190512 === wall 1.6 s, peak RSS 1584 MiB, exit 0 
+K21_p: === wall 1.5 s, peak RSS 1587 MiB, exit 0 
+G21_w1: [lit] C6K2.L21.d1 bits 45088760 mod_2^61-1 1149333385844921227 === wall 1.7 s, peak RSS 1592 MiB, exit 0 
+K21_w1: === wall 1.9 s, peak RSS 1608 MiB, exit 0 
+G21_w2: [lit] C6K2.L21.d2 bits 45613048 mod_2^61-1 1910893780980096456 === wall 1.8 s, peak RSS 1590 MiB, exit 0 
+K21_w2: === wall 1.9 s, peak RSS 1614 MiB, exit 0 
+G21_w3: [lit] C6K2.L21.d3 bits 46137335 mod_2^61-1 1999179815072066074 === wall 3.3 s, peak RSS 1601 MiB, exit 0 
+K21_w3: === wall 3.4 s, peak RSS 2315 MiB, exit 0 
+G21_pk: [lit] C6K2.L21.p_P0 bits 46137278 mod_2^61-1 189214770945337525 [lit] C6K2.L21.p_P1 bits 46137235 mod_2^61-1 2201811647690390244 === wall 7.2 s, peak RSS 1606 MiB, exit 0 
+G21_n1: [lit] C6K2.L21.c1 bits 46137342 mod_2^61-1 1813047231087525794 === wall 1.6 s, peak RSS 1607 MiB, exit 0 
+K21_n1: === wall 1.6 s, peak RSS 1632 MiB, exit 0 
+G21_n2: [lit] C6K2.L21.c2 bits 46137342 mod_2^61-1 1862554571788746158 === wall 1.6 s, peak RSS 1605 MiB, exit 0 
+K21_n2: === wall 1.7 s, peak RSS 1643 MiB, exit 0 
+G21_n3: [lit] C6K2.L21.c3 bits 46137343 mod_2^61-1 525602173480261216 === wall 4.5 s, peak RSS 1822 MiB, exit 0 
+G21_o: [lit] C6K2.L21.o bits 46137323 mod_2^61-1 744981986188504427 === wall 1.4 s, peak RSS 1583 MiB, exit 0 
+K21_o: === wall 1.5 s, peak RSS 1594 MiB, exit 0 
+G21_g: [lit] C6K2.L21.g bits 46137344 mod_2^61-1 390505391603734197 === wall 1.6 s, peak RSS 1588 MiB, exit 0 
+K21_g: === wall 1.4 s, peak RSS 1580 MiB, exit 0 
+G21_pv: [lit] C6K2.L21.pv bits 46137343 mod_2^61-1 1843904869464676000 === wall 1.5 s, peak RSS 1596 MiB, exit 0 
+K21_pv: === wall 1.5 s, peak RSS 1594 MiB, exit 0 
+K21_fa1: === wall 1.4 s, peak RSS 1558 MiB, exit 0 
+K21_fa2: === wall 1.5 s, peak RSS 1567 MiB, exit 0 
+K21_fa3: === wall 1.8 s, peak RSS 1582 MiB, exit 0 
+K21_fs: === wall 1.6 s, peak RSS 1594 MiB, exit 0 
+K21_fc: === wall 1.7 s, peak RSS 1614 MiB, exit 0 
+avail MiB 12347
+Fields2: Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C6K2/Fields2.lean:517:60: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C6K2/Fields2.lean:605:46: warning: This simp argument is unused:
+  ge_iff_le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, decide_true, Bool.true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+=== wall 29.1 s, peak RSS 6641 MiB, exit 0
+avail MiB 13956
+Bridge2: C6K2/Bridge2.lean:70:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+C6K2/Bridge2.lean:40:22: warning: This simp argument is unused:
+  sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word2, pow_succ, pow_zero, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+=== wall 12.0 s, peak RSS 6560 MiB, exit 0
+avail MiB 13901
+Final21: C6K2/Final21.lean:1:0: error: object file 'build/C6K2/K21_n3.olean' of module C6K2.K21_n3 does not exist
+=== wall 4.7 s, peak RSS 2237 MiB, exit 1

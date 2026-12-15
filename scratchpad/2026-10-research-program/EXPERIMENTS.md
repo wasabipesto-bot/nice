@@ -5,6 +5,26 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6W.8 Conjecture 6, constructive form: a kernel-checked root at k = 26 (b = 67,108,864) against the pinned definitions, in Lean and audited; the pinned `conj6constructive` now follows (C6R.3) from a root at k = 27 alone; it is still not proved (2026-12-15, audit passed 18:49 UTC; ivory and eventeo; `F6K2/conj6k2-26/`)
+
+- **Statements** (`F6K2/conj6k2-26/`, library `C6K2`, an extension of the audited `F6K2/conj6k2` by one exponent):
+  `C6K2.witness_26 : ∃ n ∈ Niceness.I (2^26), 3 * 2^26 ≤ 4 * Niceness.distinctLetters (2^26) n` and `C6K2.root_spec_26`; a
+  new glue lemma `C6K2.fin_of_parts` (the final check is done in three kernel declarations), proved for all inputs.
+  Axioms `propext`, `Classical.choice`, `Quot.sound` only; no `sorry`.
+- **Root:** the contributed row of C6W.1 by its block formula; margin D − 3b/4 = +2,446,058 (the auditor's own exact
+  count: D = 52,777,706).
+- **Measured:** 10.8 minutes of kernel time, at most 8.6 GiB per step, 8.6 GB of build products. A resource setting of
+  the kernel (`LEAN_NAT_MAX_SIZE`) must be raised for numbers of this size; the audit shows that without it the kernel
+  refuses with an error; it never changes a truth value.
+- **Audit** (`F6K2/conj6k2-26/AUDIT.md`, evidence `F6K2/conj6k2-26-audit/`; PASSED): an audit of the difference from
+  `F6K2/conj6k2` (`DIFF-FROM-25.md`, verified file by file) plus a full rebuild of k = 21 and 26 from an empty build
+  directory on a separate checkout (41 + 160 steps, 78 of them `leanchecker` replays, one module per process; every
+  exit 0); the auditor's own exact computation of the root (bit length 348,966,088) and the kernel's bit length and
+  residues agree. It proves one more existence statement, not `conj6constructive`.
+- **Consequence:** with C6R.3 and C6W.7, the pinned `conj6constructive` now follows in Lean from a root at one
+  exponent, k = 27; it is still not proved.
+- **Trust:** Lean, audited once.
+
 ## C6W.7 Conjecture 6, constructive form: kernel-checked roots at k = 21, 22, 23, 25 against the pinned definitions, in Lean and audited; the pinned `conj6constructive` now follows (C6R.3) from roots at k = 26 and 27 alone; it is still not proved (2026-12-15, audit passed 16:46 UTC; ivory and eventeo; `F6K2/`)
 
 - **Statements** (`F6K2/conj6k2/`, library `C6K2`): `C6K2.witness_21`, `witness_22`, `witness_23`, `witness_25 : ∃ n ∈
@@ -26,6 +46,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Consequence:** with C6R.3, the pinned `conj6constructive` now follows in Lean from roots at two exponents,
   k = 26 and k = 27; it is still not proved.
 - **Trust:** Lean, audited once.
+- **Since** (2026-12-15): the root at k = 26 is kernel-checked (C6W.8); the statement now waits on k = 27 only.
 
 ## C12.37 Conjecture 12, b − 1 = 2^e: every end below (b − 1)/10 for every e ≥ 24, so no nice two-run number (e ≥ 30 written, 24 ≤ e ≤ 29 by exhaustive computation re-run here): a contributed proof (Lumen, pull request 46), checked three times here (2026-12-15; `contrib/lumen/smooth-ends/`, `contrib-checks/pr46/`)
 
@@ -54,6 +75,14 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   exhaustive computation for 24 ≤ e ≤ 29 re-run here in full; the contributed scripts were not run; not formalised (the
   contributed Lean file proves auxiliary lemmas only); no human has read it. It rests on our earlier written results
   it cites (XII5 Lemmas, XII2 §0). Contributed by Lumen.
+- **Addendum** (18:51 UTC, 2026-12-15): the inference above about e = 23 (the digits with 4 | x by the contribution's §1) is
+  replaced by a computation. The coordinator ran referee B's program (`contrib-checks/pr46/B/ends3.c`, unchanged) on every
+  digit at e = 23 (`contrib-checks/pr46/RUN-E23-ALL.md`: all 8,388,607 digits, every residue modulo 4, no long low or high
+  end, the longest about m/16; one program, one run). So the row b − 1 = 2^e is settled for every e: e ≤ 19 by the verification of every base ≤ 1,000,000; e = 20, 21, 22 by
+  referee B's all-digit exhaustive computation of the end bound; e = 23 by the same program run by the coordinator on
+  every digit (one program, one run; `contrib-checks/pr46/RUN-E23-ALL.md`: all 8,388,607 digits, every residue modulo 4,
+  no long low or high end, the longest about m/16); 24 ≤ e ≤ 29 by the contribution's computation re-run here; e ≥ 30 by
+  the contributed written proof.
 
 ## C6R.3 Conjecture 6, constructive form as pinned: the program part as a CONDITIONAL theorem, in Lean and audited; `conj6constructive` is equivalent to roots at nineteen exponents k < 29; the pinned `conj6constructive` is NOT proved (2026-12-15, audit passed 15:39 UTC; ivory and eventeo; `F6P/`)
 

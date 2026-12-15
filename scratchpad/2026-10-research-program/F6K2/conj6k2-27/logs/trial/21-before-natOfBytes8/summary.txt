@@ -1,0 +1,51 @@
+=== conj6k2 build [21] keep=0 start 2026-12-15T15:48:35Z host eventeo git 3de1ca554df0bd33b391d12eaa80157723a52c19 dirty=0 LEAN_NAT_MAX_SIZE=unset
+pid 1184880
+gen-check exit 0 wall 0.1 s, peak RSS 10 MiB, exit 0 cap_kB 11714508 sorry/error-lines 0 15:48:36
+benes-cc exit 0 wall 0.3 s, peak RSS 32 MiB, exit 0 cap_kB 11706248 sorry/error-lines 0 15:48:36
+benes-21 exit 0 wall 1.8 s, peak RSS 60 MiB, exit 0 cap_kB 11711324 sorry/error-lines 0 15:48:38
+pack-cc exit 0 wall 0.1 s, peak RSS 27 MiB, exit 0 cap_kB 11689208 sorry/error-lines 0 15:48:38
+pack-21 exit 0 wall 0.4 s, peak RSS 17 MiB, exit 0 cap_kB 11694896 sorry/error-lines 0 15:48:39
+Core2 exit 0 wall 0.7 s, peak RSS 475 MiB, exit 0 cap_kB 11711644 sorry/error-lines 0 15:48:40
+Split exit 0 wall 0.5 s, peak RSS 473 MiB, exit 0 cap_kB 11685664 sorry/error-lines 0 15:48:40
+Roots exit 0 wall 0.5 s, peak RSS 468 MiB, exit 0 cap_kB 11683496 sorry/error-lines 0 15:48:41
+FinSplit exit 0 wall 0.5 s, peak RSS 472 MiB, exit 0 cap_kB 11703716 sorry/error-lines 0 15:48:42
+Gen exit 0 wall 2.9 s, peak RSS 1579 MiB, exit 0 cap_kB 11648772 sorry/error-lines 0 15:48:45
+Fields2 exit 0 wall 22.1 s, peak RSS 6668 MiB, exit 0 cap_kB 9581868 sorry/error-lines 0 15:49:07
+Bridge2 exit 0 wall 11.8 s, peak RSS 6570 MiB, exit 0 cap_kB 11249808 sorry/error-lines 0 15:49:19
+G21_p exit 0 wall 1.7 s, peak RSS 1587 MiB, exit 0 cap_kB 11796928 sorry/error-lines 0 15:49:21
+K21_p exit 0 wall 3.3 s, peak RSS 1742 MiB, exit 0 cap_kB 11683048 sorry/error-lines 0 15:49:24
+G21_w1 exit 0 wall 3.7 s, peak RSS 1597 MiB, exit 0 cap_kB 11735780 sorry/error-lines 0 15:49:28
+K21_w1 exit 0 wall 4.2 s, peak RSS 2373 MiB, exit 0 cap_kB 11773888 sorry/error-lines 0 15:49:32
+G21_pk exit 0 wall 23.0 s, peak RSS 1605 MiB, exit 0 cap_kB 10333336 sorry/error-lines 0 15:49:55
+G21_n1 exit 0 wall 4.9 s, peak RSS 1855 MiB, exit 0 cap_kB 10516040 sorry/error-lines 0 15:50:01
+K21_n1 exit 0 wall 5.2 s, peak RSS 4407 MiB, exit 0 cap_kB 11861324 sorry/error-lines 0 15:50:06
+K21_fa exit 0 wall 3.3 s, peak RSS 1734 MiB, exit 0 cap_kB 11582604 sorry/error-lines 0 15:50:09
+K21_fs exit 0 wall 1.5 s, peak RSS 1634 MiB, exit 0 cap_kB 11470032 sorry/error-lines 0 15:50:11
+K21_fc exit 0 wall 1.5 s, peak RSS 1659 MiB, exit 0 cap_kB 11171460 sorry/error-lines 0 15:50:13
+Final21 exit 0 wall 7.5 s, peak RSS 6779 MiB, exit 0 cap_kB 10575620 sorry/error-lines 0 15:50:20
+Check26 SKIPPED: not every Final module imported by Check26.lean is built
+Check SKIPPED: not every Final module imported by Check.lean is built
+replay-C6K2.Core2 exit 0 wall 8.9 s, peak RSS 830 MiB, exit 0 cap_kB 11715028 sorry/error-lines 0 15:50:30
+replay-C6K2.Split exit 0 wall 8.3 s, peak RSS 829 MiB, exit 0 cap_kB 11872668 sorry/error-lines 0 15:50:38
+replay-C6K2.Roots exit 0 wall 8.3 s, peak RSS 830 MiB, exit 0 cap_kB 11966364 sorry/error-lines 0 15:50:46
+replay-C6K2.FinSplit exit 0 wall 8.3 s, peak RSS 829 MiB, exit 0 cap_kB 11992712 sorry/error-lines 0 15:50:55
+replay-C6K2.Gen exit 0 wall 8.9 s, peak RSS 1345 MiB, exit 0 cap_kB 12008308 sorry/error-lines 0 15:51:04
+replay-C6K2.Fields2 exit 0 wall 14.9 s, peak RSS 6089 MiB, exit 0 cap_kB 11695856 sorry/error-lines 0 15:51:19
+replay-C6K2.Bridge2 exit 0 wall 12.1 s, peak RSS 6089 MiB, exit 0 cap_kB 11586236 sorry/error-lines 0 15:51:31
+replay-C6K2.G21_p exit 0 wall 9.0 s, peak RSS 1345 MiB, exit 0 cap_kB 11355608 sorry/error-lines 0 15:51:40
+replay-C6K2.K21_p exit 0 wall 11.1 s, peak RSS 1542 MiB, exit 0 cap_kB 10926256 sorry/error-lines 0 15:51:51
+replay-C6K2.G21_w1 exit 0 wall 9.1 s, peak RSS 1345 MiB, exit 0 cap_kB 10240936 sorry/error-lines 0 15:52:01
+replay-C6K2.K21_w1 exit 0 wall 11.8 s, peak RSS 2178 MiB, exit 0 cap_kB 10395600 sorry/error-lines 0 15:52:13
+replay-C6K2.G21_pk exit 0 wall 9.1 s, peak RSS 1345 MiB, exit 0 cap_kB 10867612 sorry/error-lines 0 15:52:22
+replay-C6K2.G21_n1 exit 0 wall 8.9 s, peak RSS 1345 MiB, exit 0 cap_kB 11884664 sorry/error-lines 0 15:52:31
+replay-C6K2.K21_n1 exit 0 wall 12.7 s, peak RSS 4215 MiB, exit 0 cap_kB 11962812 sorry/error-lines 0 15:52:44
+replay-C6K2.K21_fa exit 0 wall 13.1 s, peak RSS 1539 MiB, exit 0 cap_kB 12029540 sorry/error-lines 0 15:52:57
+replay-C6K2.K21_fs exit 0 wall 9.8 s, peak RSS 1431 MiB, exit 0 cap_kB 11458776 sorry/error-lines 0 15:53:07
+replay-C6K2.K21_fc exit 0 wall 9.2 s, peak RSS 1458 MiB, exit 0 cap_kB 11665972 sorry/error-lines 0 15:53:16
+replay-C6K2.Final21 exit 0 wall 11.9 s, peak RSS 6277 MiB, exit 0 cap_kB 11569600 sorry/error-lines 0 15:53:28
+=== axioms:
+'C6K2.root_spec_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.fin_of_parts' depends on axioms: [propext]
+=== disk: build/ 32765768 bytes, cert/ 22282240 bytes, free 14763744 kB
+=== conj6k2 build OK end 2026-12-15T15:53:28Z

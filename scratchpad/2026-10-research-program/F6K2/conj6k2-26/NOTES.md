@@ -1,4 +1,9 @@
-# conj6k2: kernel-checked witnesses for conjecture 6 (constructive form) at k = 21, 22, 23 and 25
+# conj6k2: kernel-checked witnesses for conjecture 6 (constructive form) at k = 21, 22, 23, 25 and 26
+
+**k = 26 leg (2026-12-15, 15:41–17:50 UTC; k = 26 PASSED, `C6K2.witness_26`, `C6K2.root_spec_26`): this copy is the clone `~/research/leanc/conj6k2-26/` on eventeo,
+mirrored to `F6K2/conj6k2-26/`. It adds k = 26 and the three code changes that k = 26 needs; everything about
+k = 22, 23, 25 below is unchanged from `F6K2/conj6k2/` (their files are byte for byte the same and were not rebuilt
+here). Read the section "k = 26 leg" first; `DIFF-FROM-25.md` lists every file that differs from `F6K2/conj6k2/`.**
 
 Line F6K2, 2026-12-15. Package on eventeo: `~/research/leanc/conj6k2/` (library `C6K2`, its own git repository,
 local commits only, nothing pushed). Mirror on ivory: `F6K2/conj6k2/` (sources and logs; no `.lake`, no `build/`,
@@ -9,7 +14,8 @@ no `cert/`). It turns the C6-KERNEL2 leg (`ASSESS/C6-KERNEL2.md`, `ASSESS/c6kern
 
 ## What is proved
 
-For each k in {21, 22, 23, 25} (`C6K2/Final<k>.lean`):
+For each k in {21, 22, 23, 25, 26} (`C6K2/Final<k>.lean`; k = 26 built in this clone, k = 22, 23, 25 in
+`F6K2/conj6k2/`, k = 21 in both):
 
 ```lean
 def C6K2.root<k> : Nat := C6K2.rowRoot k m s f A B Δ M C          -- C6K2/Roots.lean, the PR 6 row
@@ -36,6 +42,23 @@ top of the k = 21–23 build; the k = 21–23 lines alone also in `logs/21-22-23
 Check.lean without k = 25.)
 
 (`C6K2.L<k>.hf` is the kernel check of `fin`; the other kernel checks `hp`, `hw*`, `hs*` print the same.)
+
+k = 26 leg, `logs/26/Check26.log` (Check26.lean: k = 21 and 26, built in this clone) and `logs/26/Final26.log`:
+
+```
+'witness_21' / 'witness_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_21' / 'C6K2.witness_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_21' / 'C6K2.root_spec_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.chain_sound' / 'C6K2.chain_sound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.fin_of_parts' depends on axioms: [propext]
+'C6K2.finA' does not depend on any axioms
+'C6K2.L21.hfa' / 'C6K2.L26.hfa' does not depend on any axioms
+'C6K2.L21.hfs' / 'C6K2.L21.hfc' / 'C6K2.L26.hfs' / 'C6K2.L26.hfc' depends on axioms: [propext]
+```
+
+`Check.lean` (all five exponents; for k = 21 it now prints `hfa`, `hfs`, `hfc` instead of `hf`) needs the Finals
+of 22, 23, 25, which this clone does not build: `build.sh` skipped it ("Check SKIPPED" in `logs/26/summary.txt`).
+It builds only where all five Finals exist (the later assembly).
 Pinned definitions: `niceness-conjectures` at `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c` (the same clone as
 conj6k: `.lake/packages` are the ten links of `scratch-6k2`, → `leanc/conj5f/.lake/packages/*`). Mathlib v4.36.0,
 Lean v4.36.0. Like conj6k this proves existence statements at single bases; it does **not** prove
@@ -54,6 +77,7 @@ shifts; the interior sum by a balanced tree). The rows are lines 2–5 of `contr
 | 22 | 4,194,304 | (168, 4904, 9410, 591019352364, 1905578108520, 5850905884395, 5864059218603, 4444741919241) | 1,677,722, 2,516,582 | 3,285,910 | 3,285,909 | 3,145,728 | 18,454,934; 2229074539778921179 |
 | 23 | 8,388,608 | (235, 6835, 588, 62659206565529, 37468663874215, 54679758997952, 70368727400449, 39067297021047) | 3,355,443, 5,033,165 | 6,656,976 | 6,656,975 | 6,291,456 | 38,587,593; 1657360924303176410 |
 | 25 | 33,554,432 | (310, 20950, 32, 395437125706551, 1038077503117858, 875341588590803, 1125899839733761, 300155747196908) | 13,421,773, 20,132,659 | 27,131,324 | 27,131,323 | 25,165,824 | 167,772,155; 1004389745159426752 |
+| 26 | 67,108,864 | (138, 95145, 49667, 35860159681736, 241817504427739, 1501057828696815, 1501199831050923, 11784940825355) | 26,843,546, 40,265,318 | 52,777,706 | 52,777,705 | 50,331,648 | 348,966,088; 545502469861943457 |
 
 The count and l₂, l₃ come from `benes` (logs/<run>/data-<k>.txt) and the kernel check `fin` re-derives them.
 
@@ -101,7 +125,7 @@ the checked equations; the glue in `Final<k>.lean` never evaluates the numbers.
 |---|---|---|---|
 | `C6K2/G<k>_*.lean`, `K<k>_*.lean`, `Final<k>.lean` (text) | `gen/mkk.py write` | yes (small); `build.sh` step 0 runs `mkk.py check` (byte-for-byte reproduction) | they are ordinary Lean sources; everything in them is elaborated and kernel-checked; the theorem statements are in `Final<k>`/`Check.lean` for the reader to read |
 | certificate `cert/m<k>.bin` (masks, (2k−1)·2^k/8 bytes) | `gen/benes.c` from the PR 6 row | no (`.gitignore`); sizes and sha256 in `logs/<run>/data-<k>.txt` | the masks only enter `runL`, and `chain_sound` holds for every list of masks |
-| pack literals `C6K2.L<k>.p_P<q>` | `#c6pack` (`C6K2/Gen.lean`) from the certificate | no (only inside `build/C6K2/G<k>_pk.olean`) | the same: they are masks |
+| pack literals `C6K2.L<k>.p_P<q>` | `#c6pack` (`C6K2/Gen.lean`) from the certificate (k = 22, 23, 25); for k = 21, 26: `gen/pack.c` writes `cert/p<k>_<q>.bin`, `#c6packf` reads it | no (only inside `build/C6K2/G<k>_pk.olean`; pack files' size and sha256 in `data-<k>.txt`) | the same: they are masks |
 | checkpoint literals `d0`, `d<i>`, `c<i>` | `#c6pre`, `#c6spread`, `#c6pchunk` (interpreter, GMP) | no (only inside `build/C6K2/G<k>_*.olean`); bit length and residue mod 2^61−1 of every literal in `data-<k>.txt` | each literal appears only in equations that the kernel checks by evaluation (`decide +kernel`); a wrong literal makes a `K*` module fail |
 | stage lists `c<i>_L` | `#c6pchunk` | no | any list is allowed by `chain_sound` |
 
@@ -117,15 +141,18 @@ for comparing independent regenerations; olean bytes are not guaranteed identica
 | `C6K2/Core2.lean` | 91 | no | `rep`, `bot`, `ones`, `cstage`, `runL`, `prev2`, `sorted2`, `changes2`, `sprMask`, `spread`, `word2`, `fin`, `itree`, `rowRoot`, `c6mRoot` (leg, verbatim) |
 | `C6K2/Split.lean` | 30 | no | `pre`, `spreadD`, `spread_split`, `spread_chunk`, `spread_zero`, `word2_chain` (leg, verbatim) |
 | `C6K2/Roots.lean` | 16 | no | `root21`, `root22`, `root23`, `root25`, `root26` (formulas) |
-| `C6K2/Gen.lean` | 162 | no (`import Lean`) | UNTRUSTED literal builder: `#c6pre`, `#c6spread`, `#c6pack`, `#c6pchunk` |
+| `C6K2/FinSplit.lean` | 26 | no | k = 26 leg: `finA`, `fin_of_parts` (the split of `fin` and its glue lemma) |
+| `C6K2/Gen.lean` | 191 | no (`import Lean`) | UNTRUSTED literal builder: `#c6pre`, `#c6spread`, `#c6pack`, `#c6packf` (k = 26 leg, with `natOfBytes8`), `#c6pchunk` |
 | `C6K2/Fields2.lean` | 719 | yes | field calculus, `cstage_fld`, `runL_fld`, `runL_append`, `runL_chunk`, `changes2_le`, `spread_fld` (leg, verbatim) |
 | `C6K2/Bridge2.lean` | 142 | yes | `word2_fields`, `runL_fields`, `chain_sound`, `chain_sound'` (leg, verbatim) |
-| `C6K2/G<k>_*.lean`, `K<k>_*.lean` | 3–5 each | no | generated; literal modules and one kernel equation each (84: 8 for k = 21, 10 for 22, 18 for 23, 48 for 25) |
-| `C6K2/Final<k>.lean` | 25, 26, 30, 45 | yes | generated glue: `root_spec_<k>`, `witness_<k>` |
-| `Check.lean` | 44 | yes | verbatim statements, `#print axioms` |
-| `gen/mkk.py` | 148 | — | module generator and layout table (standard library only) |
+| `C6K2/G<k>_*.lean`, `K<k>_*.lean` | 3–6 each | no | generated; literal modules and one kernel equation each (162: 10 for k = 21 (split fin), 10 for 22, 18 for 23, 48 for 25, 76 for 26) |
+| `C6K2/Final<k>.lean` | 29, 26, 30, 45, 62 | yes | generated glue: `root_spec_<k>`, `witness_<k>` (k = 21, 26 also import FinSplit and use `fin_of_parts`) |
+| `Check.lean` | 60 | yes | verbatim statements, `#print axioms` (all five exponents; builds only where all Finals exist) |
+| `Check26.lean` | 34 | yes | k = 26 leg: the k = 21 and 26 part of Check.lean, plus `fin_of_parts`, `finA`, `hfa`/`hfs`/`hfc` axioms |
+| `gen/mkk.py` | 177 | — | module generator and layout table (standard library only); `STYLE2 = {21, 26}` |
 | `gen/benes.c` | 140 | — | certificate generator (leg, verbatim; links the system libgmp) |
-| `build.sh` | 125 | — | the build; `tools/wrap.py` (5) measures wall and peak RSS |
+| `gen/pack.c` | 52 | — | k = 26 leg: UNTRUSTED mask packer (certificate → pack literals in field layout) |
+| `build.sh` | 151 | — | the build; `tools/wrap.py` (5) measures wall and peak RSS |
 
 Keyword scan of all `.lean` files (`logs/keyword-scan.txt`): no `sorry`, `admit`, `axiom` (except `#print axioms`),
 `native_decide`, `implemented_by`, `extern`, `opaque`, `unsafe`, `partial`, `noncomputable`, `instance`,
@@ -133,6 +160,9 @@ Keyword scan of all `.lean` files (`logs/keyword-scan.txt`): no `sorry`, `admit`
 commands); no pinned
 name is redefined (everything is in namespace `C6K2`, top-level names only in `Check.lean`: `witness_<k>`).
 `set_option` only `maxRecDepth 100000` in the `K*` modules (an elaborator limit).
+k = 26 leg: the same scan of the clone, `logs/keyword-scan-26.txt` (commit `ed69df2`): the same result (`evalConst`
+only in the comment of Gen.lean; `elab` only in Gen.lean, now five commands; 83 `K*` modules with the one
+`set_option`; top-level names only `witness_<k>` in `Check.lean`/`Check26.lean`, which are never imported together).
 
 ## Building (eventeo)
 
@@ -140,7 +170,16 @@ name is redefined (everything is in namespace `C6K2`, top-level names only in `C
 cd ~/research/leanc/conj6k2
 nohup ./build.sh 21 22 23 > logs/nohup-21-22-23.out 2>&1 &     # clean: deletes build/ and cert/
 KEEP=1 nohup ./build.sh 25 > logs/nohup-25.out 2>&1 &           # on top of it (keeps build/)
+# k = 26 leg (clone ~/research/leanc/conj6k2-26):
+setsid nohup ./build.sh 21 > logs/nohup-21.out 2>&1 < /dev/null &                # clean
+LEAN_NAT_MAX_SIZE=8589934592 CORE_SCOPE=1 MINCAP_GB=9 KEEP=1 \
+  setsid nohup ./build.sh 26 > logs/nohup-26.out 2>&1 < /dev/null &              # on top of it
 ```
+
+k = 26 leg changes to `build.sh`: step 1 also compiles and runs `gen/pack.c` for every k whose `G<k>_pk` uses
+`#c6packf`, recording the pack files' size and sha256; step 2 also builds `FinSplit`; step 5 builds every
+`Check*.lean` whose Finals are built; each step's log header records `LEAN_NAT_MAX_SIZE`, the summary's first line
+`CORE_SCOPE` and `MINCAP_GB`; `CORE_SCOPE=1` caps core steps by systemd scope instead of `ulimit -v`.
 
 `build.sh` runs, one process at a time, nice 19, per-step timeout 3000 s: (0) `mkk.py check`; (1) compile and run
 `benes` for each k (its summary line must show the PR 6 row's l₂, l₃, D and `sorted=1`), record size and sha256;
@@ -153,7 +192,7 @@ in this run, **one module per process** (conj6k's audit finding). Core steps: `u
 log line with `sorry`/`error`.
 
 Layouts (`gen/mkk.py`): k = 21 word [21], chunks [41]; 22 word [22], chunks [22, 21]; 23 word [8, 8, 7], chunks
-[12, 11, 11, 11]; 25 word [5, 5, 5, 5, 5], chunks [3 × 16, 1].
+[12, 11, 11, 11]; 25 word [5, 5, 5, 5, 5], chunks [3 × 16, 1]; 26 word [3 × 8, 2], chunks [2 × 25, 1], fin in three.
 
 ### Build table
 
@@ -216,8 +255,108 @@ shifts everywhere) and shifts/products above a general numeral limit that lies b
 **No setting was used for k ≤ 25**: the k = 25 word has (k+1)·2^k = 872,415,232 bits, and the k = 25 run passed
 with `LEAN_NAT_MAX_SIZE` unset (measured, not derived: the exact default limit is not known, only the bracket
 above). The only Lean option is `maxRecDepth 100000` (an elaborator recursion limit).
+**k = 26 used `LEAN_NAT_MAX_SIZE=8589934592`** for every process of its run (where it is needed and why it is a
+resource limit only: "k = 26 leg", item 3); k = 21 in this clone was built without it.
 
-## k = 26: not attempted
+## k = 26 leg
+
+### What changed and why it is sound
+
+The k = 26 numbers are twice the k = 25 ones (word (k+1)·2^k = 1,811,939,328 bits, S = 216 MiB), and three things
+of the k = 25 package do not scale (the measured reasons are in the old section, kept below as "What k = 26 needed").
+The changes, all confined to new code paths that k = 21 and k = 26 use (`STYLE2 = {21, 26}` in `gen/mkk.py`); the
+k = 22, 23, 25 modules are generated exactly as before (`mkk.py check` reproduces them byte for byte):
+
+1. **`fin` split in three (`C6K2/FinSplit.lean`, new, core Lean).** `finA k l2 l3 n` is the first six conjuncts of
+   `fin` copied verbatim (l₂ + l₃ = b, the root bound, the four length bounds of n² and n³; it does not involve the
+   network output). The final check is now three kernel equations instead of one: `K<k>_fa` proves
+   `finA k l2 l3 root<k> = true`, `K<k>_fs` proves `sorted2 k (k+1) c_last = true`, `K<k>_fc` proves
+   `3 * 2^k ≤ 4 * changes2 k (k+1) c_last`, each by `decide +kernel` in its own declaration (so the kernel frees its
+   cache between them). The glue lemma `C6K2.fin_of_parts` (proved for all k, l₂, l₃, n, y; axioms: propext only)
+   says: if the three hold then `fin k l2 l3 n y = true`. In plain words: `fin` is by definition the Boolean "and"
+   of these three pieces in this order (`&&` associates to the left, so the first six conjuncts of `fin` are exactly
+   `finA`), the proof rewrites each piece to `true` and `true && true && true` is `true`; nothing is evaluated.
+   `Final<k>` passes `fin_of_parts L<k>.hfa L<k>.hfs L<k>.hfc` where it used to pass `L<k>.hf`; `chain_sound'`
+   and everything it rests on are unchanged.
+2. **Mask packing outside the interpreter (`gen/pack.c`, new; `#c6packf` and `natOfBytes8` in `C6K2/Gen.lean`).**
+   `pack` reads the certificate written by `benes` and writes the pack literals in field layout
+   (`cert/p<k>_<q>.bin`: bit (k+1)·i + r of pack q = bit i of the mask of stage q(k+1)+r), the same value the old
+   `#c6pack` computes in the interpreter; `#c6packf` reads such a file as a number (little-endian bytes; size must
+   be (k+1)·2^k/8). Soundness is untouched: the masks are untrusted data and `chain_sound` holds for every list of
+   stages, whoever packs them. Checked equal to the old path: at k = 21 `p_P0`, `p_P1` have the same bit length and
+   residue mod 2^61−1 as in `F6K2/conj6k2/logs/21-22-23/data-21.txt` (and every other k = 21 literal too).
+   `natOfBytes8` is `natOfBytes` with 8-byte blocks read by the compiled `ByteArray.toUInt64LE!` (equal values on
+   the k = 21 pack files and on all sizes 0–199, 3.5× faster; probe in `~/research/leanc/c6k2-26-probe/`, deleted
+   at the end). G26_pk: 229 s for two packs of 226 MB (the k = 25 `#c6pack` took 1,796 s).
+3. **`LEAN_NAT_MAX_SIZE=8589934592` for the k = 26 run.** It is a **resource limit** (the largest GMP number, in
+   bits, that Lean's `Nat` operations will build), not a logical setting: it changes which computations are
+   attempted, never what a computation returns or what the kernel accepts as a proof. The k = 26 run sets it in the
+   environment of `build.sh`, which passes it unchanged to **every** process of the run (each step's log header
+   records it): the `lean` processes of `G26_*` (interpreter), `K26_*` (kernel evaluation), `Final26`, `Check26`,
+   and every `leanchecker` replay of them. Where it is **needed**: wherever a k = 26 number above the default limit
+   (~0.87–1.07·10⁹ bits) is evaluated, i.e. the `lean` process of every `K26_*` module and of every `G26_*` module
+   (the interpreter computes the same numbers), and the `leanchecker` replay of every `K26_*` module (the replay
+   re-evaluates). `Final26`, `Check26` and the replays of `G26_*`, `Final26`, `Check26` evaluate nothing large;
+   they got it anyway. Not measured: whether any single k = 26 step fails without it (not tried). An auditor must
+   set it in the same places: `LEAN_NAT_MAX_SIZE=8589934592` for the `lean` and `leanchecker` processes of
+   k = 26.
+4. **`CORE_SCOPE=1` (build.sh, found by the first attempt).** Core steps were capped by `ulimit -v`, which counts
+   address space, and a k = 26 module maps every literal olean of its import chain (~226 MB each): attempt 1 died
+   at `K26_w7` with `GNU MP: Cannot allocate memory (size=226492416)` at 6.6 GiB RSS under a 11.0 GiB `ulimit -v`
+   (`logs/trial/26-attempt1/`). With `CORE_SCOPE=1` the core steps run under the same systemd-scope `MemoryMax`
+   (available − 3 GB, no swap) as the Mathlib steps. A resource cap only; not used for k = 21 (the regression ran
+   with `ulimit -v` as before).
+
+Unchanged: `Core2.lean`, `Split.lean`, `Roots.lean` (root26 was already there), `Fields2.lean`, `Bridge2.lean`,
+`gen/benes.c`, `tools/wrap.py`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`.
+
+### Runs (eventeo)
+
+- Regression `./build.sh 21` (clean: deletes `build/`, `cert/`), commit `704aa8d`, 16:05:15–16:10:13 UTC: every
+  step exit 0, no `sorry`/`error` line; shared modules rebuilt (Core2, Split, Roots, FinSplit, Gen, Fields2,
+  Bridge2) and replayed with `leanchecker` one module per process together with every k = 21 module (18 replays);
+  `logs/21/` (41 steps). Every k = 21 literal identical (bit length and residue) to `F6K2/conj6k2`'s. An earlier identical
+  regression with `natOfBytes` instead of `natOfBytes8` (commit `3de1ca5`, passed) is in
+  `logs/trial/21-before-natOfBytes8/`.
+- Attempt 1 `LEAN_NAT_MAX_SIZE=8589934592 MINCAP_GB=9 KEEP=1 ./build.sh 26`, commit `7673b3c`, 16:41:43–16:51:10:
+  died at `K26_w7` (the `ulimit -v` cap, item 4); every step before passed. `logs/trial/26-attempt1/`.
+- Attempt 2 `LEAN_NAT_MAX_SIZE=8589934592 CORE_SCOPE=1 MINCAP_GB=9 KEEP=1 ./build.sh 26` (on top of the k = 21
+  build; all k = 26 steps redone), commit `ed69df2`, 16:52:00–17:41:22 UTC (49 min 22 s), 160 steps (78 of them replays): **every step exit 0, no
+  `sorry`/`error` line**; `logs/26/summary.txt` (per-step exit, wall, peak RSS, cap), `logs/26/<step>.log`,
+  `logs/26/data-26.txt` (certificate and pack files: size and sha256; literal oleans: size and sha256; every
+  literal's bit length and residue mod 2^61−1).
+
+| step (k = 26) | measured |
+|---|---|
+| benes (certificate, untrusted) | 95.4 s / 1,998 MiB; `cert/m26.bin` 427,819,008 bytes, sha256 `f8bbffda…`; margin 2,446,057 (= D − 1 − 3b/4) |
+| pack (untrusted) | 13.5 s / 625 MiB; `cert/p26_0.bin`, `p26_1.bin` 226,492,416 bytes each, sha256 `4cb0b9ec…`, `96f3521a…` |
+| literal modules G* (untrusted builder), sum of wall | 741.5 s (pack 229.3 s, word 218.3 s, network 272 s, pre 21.6 s); max 4,131 MiB |
+| K26_p (pre) | 54.1 s / 6,765 MiB |
+| K26_w1–w9 (word, 3,3,3,3,3,3,3,3,2 steps) | 55.6, 43.2, 35.4, 26.4, 16.5, 11.6, 10.3, 9.8, 6.0 s; sum 214.8 s; ≤ 6,875 MiB |
+| K26_n1–n26 (network, 25 chunks of 2 stages + 1) | 4.9–14.7 s, sum 311.6 s; ≤ 8,564 MiB (K26_n14) |
+| K26_fa / fs / fc (split fin) | 55.0 s / 7,074 MiB; 5.3 s / 5,109 MiB; 6.3 s / 5,757 MiB |
+| kernel wall, sum of K* (39 modules, incl. ~1.3 s start-up each) | 647.1 s (10.8 min) |
+| Final26 (Mathlib glue) | 36.3 s / 6,910 MiB |
+| Check26 | 15.4 s / 6,976 MiB |
+| leanchecker replay, K26_* (one module per process, `LEAN_NAT_MAX_SIZE` in every log header) | 39 modules, all exit 0; 12.8–69.4 s, sum 953.0 s; ≤ 8,372 MiB |
+| leanchecker replay, G26_*, Final26, Check26 | G26_*: 37 modules, 8.9–9.9 s, ≤ 1,562 MiB; Final26 36.0 s / 6,355 MiB; Check26 11.9 s / 6,461 MiB |
+| oleans of k = 26 (G*, K*, Final26) | 8,597,659,960 bytes (8.0 GiB) |
+| whole run | 49 min 22 s (replays 22.3 min of it); disk at the end: `build/` 8,630,458,360 bytes, `cert/` 903,086,080 bytes, 5,929,708 kB free |
+
+### k = 26 against the extrapolations (ASSESS/C6-KERNEL2.md, and this file's k = 26 section before the leg)
+
+| quantity | extrapolated | measured |
+|---|---|---|
+| layout | 26 chunks of 2 stages; word in ~9 parts; `fin` in 2–3 | 25 × 2 + 1; word 8 × 3 + 2; `fin` in 3; `pre` whole |
+| peak RSS per declaration | 7.5–9 GiB | 8.36 GiB max (K26_n14, 8,564 MiB); word ≤ 6.71 GiB; pre 6.61 GiB; fin parts ≤ 6.91 GiB |
+| kernel time | about 9 min | 10.8 min (network 5.2, word 3.6, fin 1.1, pre 0.9) |
+| literal building | about 50 min (70 min with the k = 25 packing) | 12.4 min (packing moved out: 3.8 min) |
+| disk (oleans) | about 9 GiB | 8.0 GiB + 0.42 GB certificate + 0.45 GB pack files |
+| numeral limit | must raise `LEAN_NAT_MAX_SIZE` | raised to 8589934592 for every step (not tried without) |
+| memory to run | caps ≥ 8–9 GiB | `MINCAP_GB=9`; caps (available − 3 GB) between 11,419,796 and 12,041,524 kB at the K/G/Final/Check step starts |
+| unforeseen | — | `ulimit -v` counts mapped literal oleans (item 4) |
+
+### What k = 26 needed (written before the leg, kept for reference)
 
 Not run, for lack of time in this leg (the k = 25 run alone took 55 min, ~30 of them in mask packing), so no
 measurement exists against the leg's extrapolation (k = 26: 26 chunks of 2 stages, word in ~9 parts, `fin` split in
@@ -256,6 +395,16 @@ moved to `logs/trial/` (**run 1 built this commit**); `359300e` run 1 logs; `762
 with the leg's builder (passed); `25-aborted/` a k = 25 run stopped by me (kill of its recorded `build.sh` PID)
 after K25_p, to replace the builder; its last child (G25_w1) finished on its own before run 1 started.
 
+**k = 26 leg** (clone `~/research/leanc/conj6k2-26/.git`, cloned from `conj6k2` at `8661582`; local only, nothing
+pushed; the original repository and its mirror were not touched): `3de1ca5` the code paths (pack.c, `#c6packf`,
+FinSplit, STYLE2, generated k = 26 modules, Check26, Check.lean with 26, build.sh); `f3dbd85` first k = 21
+regression logs; `704aa8d` `natOfBytes8` (only Gen.lean; first regression moved to
+`logs/trial/21-before-natOfBytes8/`) (**the k = 21 regression built this commit**); `7673b3c` its logs (**attempt 1
+of k = 26 built this commit**); `ed69df2` `CORE_SCOPE` in build.sh, attempt 1 logs to `logs/trial/26-attempt1/`
+(**attempt 2, the passing k = 26 run, built this commit**); after it only logs, `logs/keyword-scan-26.txt`,
+NOTES.md and DIFF-FROM-25.md (check with `git diff --stat ed69df2 HEAD`). The final head is in
+`../conj6k2-26.MIRROR.sha256`'s header.
+
 ## Build products kept
 
 Disk was not short (12 GB free on eventeo after run 2), so nothing was deleted: `build/` (3.08 GB: the oleans of
@@ -264,7 +413,25 @@ all four exponents, `benes`) and `cert/` (286 MB) are in `~/research/leanc/conj6
 `~/research/leanc/conj6k2/build/` and `cert/` first if needed (nothing else depends on them). `scratch-6k2/build/`
 (3.4 GB, the leg's) was not touched.
 
+k = 26 leg: everything kept in `~/research/leanc/conj6k2-26/` for the later assembly: `build/` (the oleans of the
+shared modules, k = 21 and k = 26 (8.60 GB), Check26, `benes`, `pack`) and `cert/` (m21, p21_*, m26 (428 MB),
+p26_* (2 × 226 MB)); sizes in `logs/26/summary.txt`'s disk line. Disk on eventeo after the run: 5.9 GB free
+(df 5,929,708 kB); disk was not short, nothing was deleted. Free space at the start of the passing run was
+12,567,040 kB (gen-check log header; the first attempt started at 11,902,776 kB = 12.19·10⁹ bytes = 11.35 GiB,
+right after the auditor's build, which I read as meeting the brief's "12 GB" in decimal units; the auditor's
+directory later shrank and the second attempt started with more). If space is needed later, `cert/` (0.9 GB) is reproducible by `benes` and `pack` (sha256 in
+`logs/26/data-26.txt`).
+
 ## For an auditor: where to look first
+
+**k = 26 leg, first:** (a) `C6K2/FinSplit.lean` — that `finA` is the first six conjuncts of `Core2.fin` verbatim
+and that `fin_of_parts` is proved (26 lines); (b) `C6K2/Final26.lean` (and `Final21.lean`) — that it passes
+`fin_of_parts L26.hfa L26.hfs L26.hfc` and imports `K26_fa`, `K26_fs`, `K26_fc`; (c) `C6K2/K26_fa/fs/fc.lean` —
+the three statements (`finA` with l₂ = 26843546, l₃ = 40265318; `sorted2 26 (26+1) c26`; `3 * 2^26 ≤ 4 *
+changes2 26 (26+1) c26`); (d) `logs/26/Check26.log` and the replays in `logs/26/summary.txt`; (e) the `[root]`
+line of `logs/26/data-26.txt` against an independent computation of the k = 26 row. `gen/pack.c` and the new
+`#c6packf`/`natOfBytes8` in Gen.lean need not be trusted (masks). Replays of `K26_*` must set
+`LEAN_NAT_MAX_SIZE=8589934592`; core steps at k = 26 need a cgroup cap, not `ulimit -v` (item 4).
 
 1. `C6K2/Bridge2.lean` `chain_sound` and `C6K2/Fields2.lean` `cstage_fld` (the claim that any mask gives a
    conditional swap of whole fields) and `changes2_le`; these carry the soundness. They are the leg's files byte
@@ -278,7 +445,10 @@ all four exponents, `benes`) and `cert/` (286 MB) are in `~/research/leanc/conj6
 
 ## Limits
 
-- Nothing is claimed for k = 24 (no row), for k = 26 or 27, or above. The certificate design grows as k·2^k; k = 27
-  needs about 38 GB of disk (leg extrapolation) and is not attempted.
+- Nothing is claimed for k = 24 (no row), for k = 27, or above (k = 26: proved in the k = 26 leg). The certificate
+  design grows as k·2^k; k = 27 needs about 38 GB of disk (leg extrapolation) and is not attempted.
 - The proof does not show the network sorts, only that a passing check is sound.
-- The build needs about 11 GB of available memory (caps of 8 GB minimum).
+- The build needs about 11 GB of available memory (caps of 8 GB minimum); k = 26 about 12 GB (caps of 9 GB; peak
+  8.4 GiB) and about 9.5 GB of disk.
+- `Check.lean` with all five exponents has not been built (this clone lacks the k = 22, 23, 25 oleans); the k = 26
+  statements are checked by `Check26.lean` and `Final26.lean`.

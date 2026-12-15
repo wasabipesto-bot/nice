@@ -1,0 +1,27 @@
+## set_option distinct
+     83 set_option maxRecDepth 100000
+## decide lines not 'by decide +kernel' at end of theorem
+C6K2/FinSplit.lean:6:`fin k l2 l3 n y` is by definition `(finA k l2 l3 n && sorted2 k (k+1) y) && decide (3 * 2^k ≤ 4 * changes2 …)`;
+C6K2/FinSplit.lean:21:  have hc' : decide (3 * 2^k ≤ 4 * changes2 k (k+1) y) = true := decide_eq_true hc
+C6K2/FinSplit.lean:22:  show ((finA k l2 l3 n && sorted2 k (k+1) y) && decide (3 * 2^k ≤ 4 * changes2 k (k+1) y)) = true
+C6K2/Fields2.lean:23:    (fld w x i).testBit q = (decide (q < w) && x.testBit (q + w * i)) := by
+C6K2/Fields2.lean:28:  simp only [testBit_fld, Nat.testBit_and]; cases decide (q < w) <;> simp
+C6K2/Fields2.lean:32:  simp only [testBit_fld, Nat.testBit_or]; cases decide (q < w) <;> simp
+C6K2/Fields2.lean:36:  simp only [testBit_fld, Nat.testBit_xor]; cases decide (q < w) <;> simp
+C6K2/Gen.lean:8:only in an equation that the kernel checks by `decide +kernel` in a `K*` module, and the masks may be anything
+## elab IO evalConst addDecl
+C6K2/Gen.lean:97:/-- The roots, by name (calls the compiled definitions of Roots.lean; no `evalConst`). -/
+C6K2/Gen.lean:119:  addDecl (Declaration.defnDecl dv)
+C6K2/Gen.lean:122:  let t ← IO.monoMsNow
+C6K2/Gen.lean:123:  IO.println s!"[c6] {t} ms {msg}"
+C6K2/Gen.lean:129:  IO.println s!"[lit] {n} bits {v.log2 + 1} mod_2^61-1 {v % m61}"
+C6K2/Gen.lean:131:elab "#c6pre " out:ident k:num l2:num nn:ident : command => liftCoreM do
+C6K2/Gen.lean:136:  IO.println s!"[root] {nn.getId} bits {n.log2 + 1} mod_2^61-1 {n % m61}"
+C6K2/Gen.lean:141:elab "#c6spread " out:ident prev:ident k:num t:num u:num : command => liftCoreM do
+C6K2/Gen.lean:147:elab "#c6pack " pre:ident k:num f:str q:num : command => liftCoreM do
+C6K2/Gen.lean:150:  let bytes ← IO.FS.readBinFile f.getString
+C6K2/Gen.lean:160:elab "#c6packf " pre:ident k:num f:str q:num : command => liftCoreM do
+C6K2/Gen.lean:163:  let bytes ← IO.FS.readBinFile f.getString
+C6K2/Gen.lean:169:elab "#c6pchunk " out:ident prev:ident k:num s0:num s1:num pre:ident : command => liftCoreM do
+## by decide +kernel count
+83

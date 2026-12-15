@@ -1,0 +1,21 @@
+gen-check exit 0 wall 0.0 s, peak RSS 10 MiB, exit 0 cap_kB 11983892 sorry/error-lines 0 16:41:43
+benes-cc exit 0 wall 0.4 s, peak RSS 32 MiB, exit 0 cap_kB 11981300 sorry/error-lines 0 16:41:44
+benes-26 exit 0 wall 93.2 s, peak RSS 1980 MiB, exit 0 cap_kB 11986236 sorry/error-lines 0 16:43:17
+pack-26 exit 0 wall 13.5 s, peak RSS 625 MiB, exit 0 cap_kB 11801968 sorry/error-lines 0 16:43:33
+G26_p exit 0 wall 20.4 s, peak RSS 2546 MiB, exit 0 cap_kB 11833316 sorry/error-lines 0 16:43:55
+K26_p exit 0 wall 56.3 s, peak RSS 6764 MiB, exit 0 cap_kB 11804352 sorry/error-lines 0 16:44:52
+G26_w1 exit 0 wall 55.3 s, peak RSS 3031 MiB, exit 0 cap_kB 12025508 sorry/error-lines 0 16:45:47
+K26_w1 exit 0 wall 55.2 s, peak RSS 5946 MiB, exit 0 cap_kB 11778936 sorry/error-lines 0 16:46:42
+G26_w2 exit 0 wall 42.5 s, peak RSS 2993 MiB, exit 0 cap_kB 12016288 sorry/error-lines 0 16:47:25
+K26_w2 exit 0 wall 42.7 s, peak RSS 6724 MiB, exit 0 cap_kB 11800648 sorry/error-lines 0 16:48:08
+G26_w3 exit 0 wall 33.2 s, peak RSS 3004 MiB, exit 0 cap_kB 11987024 sorry/error-lines 0 16:48:41
+K26_w3 exit 0 wall 33.2 s, peak RSS 6844 MiB, exit 0 cap_kB 11688024 sorry/error-lines 0 16:49:14
+G26_w4 exit 0 wall 23.9 s, peak RSS 2970 MiB, exit 0 cap_kB 12007584 sorry/error-lines 0 16:49:38
+K26_w4 exit 0 wall 24.0 s, peak RSS 6860 MiB, exit 0 cap_kB 11806744 sorry/error-lines 0 16:50:02
+G26_w5 exit 0 wall 14.6 s, peak RSS 3042 MiB, exit 0 cap_kB 12016360 sorry/error-lines 0 16:50:17
+K26_w5 exit 0 wall 14.5 s, peak RSS 6875 MiB, exit 0 cap_kB 11559532 sorry/error-lines 0 16:50:31
+G26_w6 exit 0 wall 10.4 s, peak RSS 3061 MiB, exit 0 cap_kB 12041524 sorry/error-lines 0 16:50:42
+K26_w6 exit 0 wall 10.3 s, peak RSS 6875 MiB, exit 0 cap_kB 11547204 sorry/error-lines 0 16:50:52
+G26_w7 exit 0 wall 8.6 s, peak RSS 3000 MiB, exit 0 cap_kB 11996028 sorry/error-lines 0 16:51:01
+K26_w7 exit 250 wall 8.5 s, peak RSS 6646 MiB, exit -6 cap_kB 11540576 sorry/error-lines 0 16:51:10
+=== build FAILED at K26_w7 16:51:10

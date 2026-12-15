@@ -1,0 +1,31 @@
+# keyword scan of all .lean files (k = 26 leg), 2026-12-15T17:20:52Z, git ed69df2
+sorry: none
+admit: none
+axiom: none
+native_decide: none
+implemented_by: none
+extern: none
+opaque: none
+unsafe: none
+partial: none
+noncomputable: none
+instance: none
+ofReduceBool: none
+evalConst: C6K2/Gen.lean 
+#eval: none
+run_cmd: none
+macro: none
+syntax: none
+notation: none
+set_option files: 83
+axiom lines:
+set_option lines (distinct):
+     83 set_option maxRecDepth 100000
+elab lines:
+C6K2/Gen.lean:131:elab "#c6pre " out:ident k:num l2:num nn:ident : command => liftCoreM do
+C6K2/Gen.lean:141:elab "#c6spread " out:ident prev:ident k:num t:num u:num : command => liftCoreM do
+C6K2/Gen.lean:147:elab "#c6pack " pre:ident k:num f:str q:num : command => liftCoreM do
+C6K2/Gen.lean:160:elab "#c6packf " pre:ident k:num f:str q:num : command => liftCoreM do
+C6K2/Gen.lean:169:elab "#c6pchunk " out:ident prev:ident k:num s0:num s1:num pre:ident : command => liftCoreM do
+top-level theorem names outside namespace C6K2 (Check*.lean):
+witness_21 witness_22 witness_23 witness_25 witness_26 

@@ -1,0 +1,9 @@
+["q=0: lit==natOfBytes8 true, natOfBytes8==natOfBytes true, lit==old #c6pack value true, bytes 5767168",
+  "q=1: lit==natOfBytes8 true, natOfBytes8==natOfBytes true, lit==old #c6pack value true, bytes 5767168"]
+[("finA root21 (expect true)", "true"), ("sorted2 c1 (expect true)", "true"),
+  ("changes2 c1 (expect 1622547)", "1622547"), ("fin root21 c1 (expect true)", "true"),
+  ("finA l2+1,l3-1 (expect false)", "false"), ("finA l2-1,l3+1 (expect false)", "false"),
+  ("finA n = root21 * b (expect false)", "false"), ("sorted2 d1 (unsorted input word, expect false)", "false"),
+  ("last stage mask zeroed: sorted2 (expect false)", "false"), ("last stage mask zeroed: changes2 (any)", "1860089"),
+  ("count on y = 0 (expect false)", "false"), ("count on c1 >>> 22*2^20 (top half removed, expect false)", "false")]
+=== wall 93.7 s, peak RSS 4462 MiB, exit 0

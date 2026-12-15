@@ -1,0 +1,6 @@
+k=26 b=67108864 m=138 s=95145 L=13421773 E=13130010
+n: bits 348966088 mod_2^61-1 545502469861943457 mod_1e9+7 249190355 mod_1e9+9 422786128 (built in 0.2 s)
+rootBound 13421773: n < b^rootBound: yes
+n^2 bits 697932176 len_b 26843546; n^3 bits 1046898263 len_b 40265318; sum 67108864 (= b: yes) (products 13.7 s)
+D 52777706; 3b/4 50331648; D - 3b/4 +2446058; 4D >= 3b: yes; 0 is a digit: yes; top digits nonzero: 36 1825676
+total 14.7 s

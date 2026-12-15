@@ -1,0 +1,238 @@
+C6K2.witness_26 : ∃ n ∈ Niceness.I (2 ^ 26), 3 * 2 ^ 26 ≤ 4 * Niceness.distinctLetters (2 ^ 26) n
+C6K2.root_spec_26 : C6K2.root26 ∈ Niceness.I (2 ^ 26) ∧ 3 * 2 ^ 26 ≤ 4 * Niceness.distinctLetters (2 ^ 26) C6K2.root26
+C6K2.witness_21 : ∃ n ∈ Niceness.I (2 ^ 21), 3 * 2 ^ 21 ≤ 4 * Niceness.distinctLetters (2 ^ 21) n
+C6K2.root_spec_21 : C6K2.root21 ∈ Niceness.I (2 ^ 21) ∧ 3 * 2 ^ 21 ≤ 4 * Niceness.distinctLetters (2 ^ 21) C6K2.root21
+@C6K2.fin_of_parts : ∀ {k l2 l3 n y : ℕ},
+  C6K2.finA k l2 l3 n = Bool.true →
+    C6K2.sorted2 k (k + 1) y = Bool.true → 3 * 2 ^ k ≤ 4 * C6K2.changes2 k (k + 1) y → C6K2.fin k l2 l3 n y = Bool.true
+C6K2.finA : ℕ → ℕ → ℕ → ℕ → Bool
+C6K2.chain_sound : ∀ (k l2 l3 n : ℕ) (L : List (ℕ × ℕ)) (y : ℕ),
+  1 ≤ k →
+    C6K2.runL k L (C6K2.word2 k l2 n) = y →
+      C6K2.fin k l2 l3 n y = Bool.true → n ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n
+C6K2.chain_sound' : ∀ (k l2 l3 n : ℕ) (L : List (ℕ × ℕ)) (x0 y : ℕ),
+  1 ≤ k →
+    C6K2.word2 k l2 n = x0 →
+      C6K2.runL k L x0 = y →
+        C6K2.fin k l2 l3 n y = Bool.true → n ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n
+witness_21 : ∃ n ∈ Niceness.I (2 ^ 21), 3 * 2 ^ 21 ≤ 4 * Niceness.distinctLetters (2 ^ 21) n
+witness_26 : ∃ n ∈ Niceness.I (2 ^ 26), 3 * 2 ^ 26 ≤ 4 * Niceness.distinctLetters (2 ^ 26) n
+C6K2.L26.hfa : C6K2.finA 26 26843546 40265318 C6K2.root26 = Bool.true
+C6K2.L26.hfs : C6K2.sorted2 26 (26 + 1) C6K2.L26.c26 = Bool.true
+C6K2.L26.hfc : 3 * 2 ^ 26 ≤ 4 * C6K2.changes2 26 (26 + 1) C6K2.L26.c26
+C6K2.L21.hfa : C6K2.finA 21 838861 1258291 C6K2.root21 = Bool.true
+C6K2.L21.hfs : C6K2.sorted2 21 (21 + 1) C6K2.L21.c1 = Bool.true
+C6K2.L21.hfc : 3 * 2 ^ 21 ≤ 4 * C6K2.changes2 21 (21 + 1) C6K2.L21.c1
+def C6K2.finA : ℕ → ℕ → ℕ → ℕ → Bool :=
+fun k l2 l3 n =>
+  l2 + l3 == 2 ^ k && Decidable.decide (n < 1 <<< (k * ((2 ^ k - 2) / 5 + 1))) &&
+          Decidable.decide (1 <<< (k * (l2 - 1)) ≤ n * n) &&
+        Decidable.decide (n * n < 1 <<< (k * l2)) &&
+      Decidable.decide (1 <<< (k * (l3 - 1)) ≤ n * n * n) &&
+    Decidable.decide (n * n * n < 1 <<< (k * l3))
+def C6K2.fin : ℕ → ℕ → ℕ → ℕ → ℕ → Bool :=
+fun k l2 l3 n y =>
+  l2 + l3 == 2 ^ k && Decidable.decide (n < 1 <<< (k * ((2 ^ k - 2) / 5 + 1))) &&
+              Decidable.decide (1 <<< (k * (l2 - 1)) ≤ n * n) &&
+            Decidable.decide (n * n < 1 <<< (k * l2)) &&
+          Decidable.decide (1 <<< (k * (l3 - 1)) ≤ n * n * n) &&
+        Decidable.decide (n * n * n < 1 <<< (k * l3)) &&
+      C6K2.sorted2 k (k + 1) y &&
+    Decidable.decide (3 * 2 ^ k ≤ 4 * C6K2.changes2 k (k + 1) y)
+'C6K2.witness_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.fin_of_parts' depends on axioms: [propext]
+'C6K2.finA' does not depend on any axioms
+'C6K2.chain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.chain_sound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.L21.hp' does not depend on any axioms
+'C6K2.L21.hw1' depends on axioms: [propext]
+'C6K2.L21.hs1' depends on axioms: [propext]
+'C6K2.L21.hfa' does not depend on any axioms
+'C6K2.L21.hfs' depends on axioms: [propext]
+'C6K2.L21.hfc' depends on axioms: [propext]
+'C6K2.L26.hp' does not depend on any axioms
+'C6K2.L26.hw1' depends on axioms: [propext]
+'C6K2.L26.hw2' depends on axioms: [propext]
+'C6K2.L26.hw3' depends on axioms: [propext]
+'C6K2.L26.hw4' depends on axioms: [propext]
+'C6K2.L26.hw5' depends on axioms: [propext]
+'C6K2.L26.hw6' depends on axioms: [propext]
+'C6K2.L26.hw7' depends on axioms: [propext]
+'C6K2.L26.hw8' depends on axioms: [propext]
+'C6K2.L26.hw9' depends on axioms: [propext]
+'C6K2.L26.hs1' depends on axioms: [propext]
+'C6K2.L26.hs2' depends on axioms: [propext]
+'C6K2.L26.hs3' depends on axioms: [propext]
+'C6K2.L26.hs4' depends on axioms: [propext]
+'C6K2.L26.hs5' depends on axioms: [propext]
+'C6K2.L26.hs6' depends on axioms: [propext]
+'C6K2.L26.hs7' depends on axioms: [propext]
+'C6K2.L26.hs8' depends on axioms: [propext]
+'C6K2.L26.hs9' depends on axioms: [propext]
+'C6K2.L26.hs10' depends on axioms: [propext]
+'C6K2.L26.hs11' depends on axioms: [propext]
+'C6K2.L26.hs12' depends on axioms: [propext]
+'C6K2.L26.hs13' depends on axioms: [propext]
+'C6K2.L26.hs14' depends on axioms: [propext]
+'C6K2.L26.hs15' depends on axioms: [propext]
+'C6K2.L26.hs16' depends on axioms: [propext]
+'C6K2.L26.hs17' depends on axioms: [propext]
+'C6K2.L26.hs18' depends on axioms: [propext]
+'C6K2.L26.hs19' depends on axioms: [propext]
+'C6K2.L26.hs20' depends on axioms: [propext]
+'C6K2.L26.hs21' depends on axioms: [propext]
+'C6K2.L26.hs22' depends on axioms: [propext]
+'C6K2.L26.hs23' depends on axioms: [propext]
+'C6K2.L26.hs24' depends on axioms: [propext]
+'C6K2.L26.hs25' depends on axioms: [propext]
+'C6K2.L26.hs26' depends on axioms: [propext]
+'C6K2.L26.hfa' does not depend on any axioms
+'C6K2.L26.hfs' depends on axioms: [propext]
+'C6K2.L26.hfc' depends on axioms: [propext]
+C6K2.witness_26: 7852 constants reachable; C6K2.*: 347; C6K2.L26.*: 142; C6K2.Gen.* reachable: false; fin_of_parts reachable: true; Niceness.*: [Niceness.I,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.word.eq_1]
+C6K2.witness_21: 7723 constants reachable; C6K2.*: 218; C6K2.L26.*: 0; C6K2.Gen.* reachable: false; fin_of_parts reachable: true; Niceness.*: [Niceness.I,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.word.eq_1]
+witness_26: 7853 constants reachable; C6K2.*: 347; C6K2.L26.*: 142; C6K2.Gen.* reachable: false; fin_of_parts reachable: true; Niceness.*: [Niceness.I,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.word.eq_1]
+C6K2.witness_26 type mentions: [Exists,
+ Nat,
+ And,
+ Membership.mem,
+ Finset,
+ SetLike.instMembership,
+ Finset.instSetLike,
+ Niceness.I,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ OfNat.ofNat,
+ instOfNatNat,
+ LE.le,
+ instLENat,
+ HMul.hMul,
+ instHMul,
+ instMulNat,
+ Niceness.distinctLetters]
+C6K2.root_spec_26 type mentions: [And,
+ Membership.mem,
+ Nat,
+ Finset,
+ SetLike.instMembership,
+ Finset.instSetLike,
+ Niceness.I,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ OfNat.ofNat,
+ instOfNatNat,
+ C6K2.root26,
+ LE.le,
+ instLENat,
+ HMul.hMul,
+ instHMul,
+ instMulNat,
+ Niceness.distinctLetters]
+C6K2.fin_of_parts type mentions: [Nat,
+ Eq,
+ Bool,
+ C6K2.finA,
+ Bool.true,
+ C6K2.sorted2,
+ HAdd.hAdd,
+ instHAdd,
+ instAddNat,
+ OfNat.ofNat,
+ instOfNatNat,
+ LE.le,
+ instLENat,
+ HMul.hMul,
+ instHMul,
+ instMulNat,
+ HPow.hPow,
+ instHPow,
+ instPowNat,
+ instNatPowNat,
+ C6K2.changes2,
+ C6K2.fin]
+C6K2.L26.hfa type mentions: [Eq, Bool, C6K2.finA, OfNat.ofNat, Nat, instOfNatNat, C6K2.root26, Bool.true]
+C6K2.L26.hfs type mentions: [Eq,
+ Bool,
+ C6K2.sorted2,
+ OfNat.ofNat,
+ Nat,
+ instOfNatNat,
+ HAdd.hAdd,
+ instHAdd,
+ instAddNat,
+ C6K2.L26.c26,
+ Bool.true]
+C6K2.L26.hfc type mentions: [LE.le,
+ Nat,
+ instLENat,
+ HMul.hMul,
+ instHMul,
+ instMulNat,
+ OfNat.ofNat,
+ instOfNatNat,
+ HPow.hPow,
+ instHPow,
+ instPowNat,
+ instNatPowNat,
+ C6K2.changes2,
+ HAdd.hAdd,
+ instHAdd,
+ instAddNat,
+ C6K2.L26.c26]
+constants mentioning a pack literal (C6K2.L21.p_P*, C6K2.L26.p_P*): [C6K2.L21.c1_L (type: false, value: true),
+ C6K2.L26.c10_L (type: false, value: true),
+ C6K2.L26.c11_L (type: false, value: true),
+ C6K2.L26.c12_L (type: false, value: true),
+ C6K2.L26.c13_L (type: false, value: true),
+ C6K2.L26.c14_L (type: false, value: true),
+ C6K2.L26.c15_L (type: false, value: true),
+ C6K2.L26.c16_L (type: false, value: true),
+ C6K2.L26.c17_L (type: false, value: true),
+ C6K2.L26.c18_L (type: false, value: true),
+ C6K2.L26.c19_L (type: false, value: true),
+ C6K2.L26.c1_L (type: false, value: true),
+ C6K2.L26.c20_L (type: false, value: true),
+ C6K2.L26.c21_L (type: false, value: true),
+ C6K2.L26.c22_L (type: false, value: true),
+ C6K2.L26.c23_L (type: false, value: true),
+ C6K2.L26.c24_L (type: false, value: true),
+ C6K2.L26.c25_L (type: false, value: true),
+ C6K2.L26.c26_L (type: false, value: true),
+ C6K2.L26.c2_L (type: false, value: true),
+ C6K2.L26.c3_L (type: false, value: true),
+ C6K2.L26.c4_L (type: false, value: true),
+ C6K2.L26.c5_L (type: false, value: true),
+ C6K2.L26.c6_L (type: false, value: true),
+ C6K2.L26.c7_L (type: false, value: true),
+ C6K2.L26.c8_L (type: false, value: true),
+ C6K2.L26.c9_L (type: false, value: true)]
+=== wall 24.9 s, peak RSS 6982 MiB, exit 0
