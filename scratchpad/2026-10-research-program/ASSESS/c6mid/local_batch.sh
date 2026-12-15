@@ -1,0 +1,9 @@
+#!/bin/bash
+ulimit -v 8000000
+run() { timeout 900 python3 -I search.py "$@"; }
+run 18 local 126 6 0 -1 36 396 43776 108804 46213 24
+run 18 local 189 9 0 -1 36 264 43752 99843 221317 24
+run 18 local 159 9 3 2 12 311 43749 260097 67584 24
+run 19 local 248 3 3 1 -75 418 87351 356352 305149 24
+run 19 local 248 3 3 1 -75 418 87413 90111 386045 24
+echo ALLDONE

@@ -1,0 +1,5 @@
+import resource, subprocess, sys, time
+t = time.time(); r = subprocess.run(sys.argv[1:])
+print("=== wall %.1f s, peak RSS %d MiB, exit %d" % (time.time() - t,
+      resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024, r.returncode), flush=True)
+sys.exit(r.returncode)

@@ -1,0 +1,4 @@
+=== C6K/K17 start 12:18:00 avail_kB 14906176 cap_kB 11760448 kind core opts -j1 -s 65536
+C6K/K17.lean:6:50: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+'C6K.ok17' depends on axioms: [propext, sorryAx]
+=== wall 25.2 s, peak RSS 7761 MiB, exit 1

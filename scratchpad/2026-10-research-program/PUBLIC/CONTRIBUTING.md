@@ -53,7 +53,7 @@ progress are being worked on here: ask in an issue before duplicating them. Issu
 
 ## Building the Lean packages
 
-Requirements, the same for all nineteen packages:
+Requirements, the same for all twenty packages:
 - Toolchain `leanprover/lean4:v4.36.0` (each package's `lean-toolchain`).
 - Mathlib tag `v4.36.0`; the manifests pin commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 - The conjectures repository `danstoyell/nice_numbers_research`, commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`,
@@ -110,6 +110,12 @@ ln -s ../LEAN610/conj10 F5B/conj10
 ln -s ../PUSH24/L/ladder F5B/ladder
 ln -s ../PUSH24/V/knice F5B/knice
 ln -s ../F5/conj5 F5B/conj5f
+ln -s ../LEANC/weyl-top F5C/weyl-top
+ln -s ../LEANC/digitsum-crude F5C/digitsum-crude
+ln -s ../LEAN610/conj10 F5C/conj10
+ln -s ../PUSH24/L/ladder F5C/ladder
+ln -s ../PUSH24/V/knice F5C/knice
+ln -s ../F5/conj5 F5C/conj5f
 ln -s ../F6A/conj6a F6R/conj6a
 ```
 
@@ -120,6 +126,7 @@ What each package needs (package: its `../` paths):
 - `F5/conj5`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`, `knice`.
 - `F6R/conj6r`: `conj6a` (the package `F6A/conj6a`); default target `F6R`, or module by module with its `build.sh`.
 - `F5B/conj5b`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`, `knice` and `conj5f` (the package `F5/conj5`).
+- `F5C/conj5c`: the same six as `F5B/conj5b`.
 - `LEAN610/conj10`, `LEAN610/conj6`: `weyl-top`, `digitsum-crude`.
 - `PUSH24/E/edge`: `weyl-top`, `digitsum-crude`, `conj6`.
 - `PUSH24/L/ladder`: `weyl-top`, `digitsum-crude`, `conj10`.
@@ -128,6 +135,6 @@ What each package needs (package: its `../` paths):
 
 Dependencies reached through a link (for example `F5/conj10` needs `../weyl-top`) resolve through the same links.
 
-**Unfinished (statements with `sorry`; not among the nineteen above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
+**Unfinished (statements with `sorry`; not among the twenty above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
 None of this has been built in the published layout. Each package's `AUDIT.md`, where present, records the build
 that was audited.

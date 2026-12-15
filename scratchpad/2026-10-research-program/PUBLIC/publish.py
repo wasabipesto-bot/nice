@@ -88,6 +88,7 @@ COPY = [
     ("F6A", "F6A"),   # without scratch-6a-snapshot, BRIEF-LEG.md, ar-work, ct-work: EXCLUDE_PREFIXES
     ("C6T", "C6T"), ("C6S", "C6S"),   # conjecture 6 witnesses at k = 11, 14, 15 (C6W.4) and the earlier search; all small
     ("F5B", "F5B"),   # conj5b with AUDIT.md and audit/
+    ("F5C", "F5C"),   # conj5c (b ≥ 20, C5.8) with NOTES.md, AUDIT.md and audit/
     ("REVERIFY/2026-12-15-conj6-witnesses.md", "REVERIFY/2026-12-15-conj6-witnesses.md"), ("REVERIFY/c6w", "REVERIFY/c6w"),
     ("REVERIFY/2026-12-15-c12-second-implementation.md", "REVERIFY/2026-12-15-c12-second-implementation.md"),
     ("REVERIFY/c12-second", "REVERIFY/c12-second"),
@@ -223,6 +224,8 @@ NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum"
                          "F6W/conj6w/lean-toolchain", "F6W/conj6w/audit/Audit.lean",
                          "F6W2/conj6w2/src/", "F6W2/conj6w2/Check.lean", "F6W2/conj6w2/lakefile.toml", "F6W2/conj6w2/lake-manifest.json",
                          "F6W2/conj6w2/lean-toolchain", "F6W2/conj6w2/audit/Audit.lean",
+                         "F5C/conj5c/F5C/", "F5C/conj5c/F5C.lean", "F5C/conj5c/Check.lean", "F5C/conj5c/lakefile.toml",
+                         "F5C/conj5c/lake-manifest.json", "F5C/conj5c/lean-toolchain", "F5C/conj5c/audit/Audit.lean",
                          "F5B/conj5b/F5B/", "F5B/conj5b/F5B.lean", "F5B/conj5b/Check.lean", "F5B/conj5b/lakefile.toml",
                          "F5B/conj5b/lake-manifest.json", "F5B/conj5b/lean-toolchain", "F5B/conj5b/audit/Audit.lean",
                          "F12C/conj12c/F12C/", "F12C/conj12c/F12C.lean", "F12C/conj12c/Check.lean", "F12C/conj12c/lakefile.toml",
@@ -284,6 +287,8 @@ RULES = [
     (re.compile(r"\(" + MODEL + r" \d+(?:\.\d+)?, "), "("),
     (re.compile(r"\(" + MODEL + r", "), "("),
     (re.compile(r"\(" + MODEL + r"; "), "("),
+    (re.compile(r"`ASSESS/conj5all/Conj5All\.lean`"), "a target statement file (not published)"),
+    (re.compile(r"`ASSESS/CONJ5-ALL\.md`"), "an internal assessment (not published)"),
     (re.compile(r"\b" + MODEL + r" (agent|agents|engineer|formaliser|formalisers|auditor|checker|reviewer|prover|runner|runners)\b"), r"\1"),
     (re.compile(r"(?<=\w) " + MODEL + r"\b(?! \d)"), ""),
 ]

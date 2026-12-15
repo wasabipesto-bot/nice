@@ -1,0 +1,40 @@
+== Macro: 1717 vs 1717 lines; diff lines: 2
+1c1
+< import Conj5.Design
+---
+> import F5C.Design
+== HighPart: 763 vs 763 lines; diff lines: 2
+1c1
+< import Conj5.Strings
+---
+> import F5C.Strings
+== Expansion: 4370 vs 4370 lines; diff lines: 2
+1c1
+< import Conj5.HighPart
+---
+> import F5C.HighPart
+== SwitchAux: 10 vs 10 lines; diff lines: 2
+1c1
+< import Conj5.Expansion
+---
+> import F5C.Expansion
+== Switch: 120 vs 120 lines; diff lines: 2
+1c1
+< import Conj5.SwitchAux
+---
+> import F5C.SwitchAux
+== Compare: 1577 vs 1577 lines; diff lines: 2
+1c1
+< import Conj5.Expansion
+---
+> import F5C.Expansion
+== Lifts: 489 vs 489 lines; diff lines: 2
+1c1
+< import Conj5.Compare
+---
+> import F5C.Compare
+== Solve: 521 vs 521 lines; diff lines: 2
+1c1
+< import Conj5.Design
+---
+> import F5C.Design

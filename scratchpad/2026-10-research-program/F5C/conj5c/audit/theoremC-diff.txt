@@ -1,0 +1,26 @@
+1c1
+< theorem theoremC {b : ℕ} (hb : 216 ≤ b) (k : ℕ) (hk : KK b ≤ k) (hfeas : Niceness.KFeasible b k) :
+---
+> theorem theoremC_20 {b : ℕ} (hb : 20 ≤ b) (k : ℕ) (hk : KK b ≤ k) (hfeas : Niceness.KFeasible b k) :
+3,4c3,4
+<   have hb20 : 20 ≤ b := by omega
+<   have hic := ic_of_216 hb
+---
+>   have hb20 : 20 ≤ b := hb
+>   have hic := ic_of_20 hb
+60,70c60
+<   obtain ⟨N₁, Mc, w₂, w₃, hcl⟩ := class_big216 hb hw5 (by omega)
+<   have hw₂ : 10 ≤ w₂ := by have := hcl.hw2; omega
+<   have hMc : b ^ 4 ≤ Mc := by
+<     by_contra h
+<     push_neg at h
+<     have h1 : Mc ^ 2 < (b ^ 4) ^ 2 := Nat.pow_lt_pow_left h (by norm_num)
+<     have h2 : b ^ 10 ≤ b ^ w₂ := Nat.pow_le_pow_right (by omega) hw₂
+<     have h3 := hcl.s2
+<     have h4 : b ^ 2 * Mc ^ 2 < b ^ 2 * (b ^ 4) ^ 2 := Nat.mul_lt_mul_of_pos_left h1 (by positivity)
+<     have h5 : b ^ 2 * (b ^ 4) ^ 2 = b ^ 10 := by ring
+<     omega
+---
+>   obtain ⟨N₁, Mc, w₂, w₃, hcl, hw₂, hMc⟩ := class20 hb hw5 (by omega)
+255d244
+< /-- **Theorem A** with `b₀ = 216` -/

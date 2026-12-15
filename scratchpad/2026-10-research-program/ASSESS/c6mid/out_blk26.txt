@@ -1,0 +1,25 @@
+[ 14s] k=26 b=67108864 L=13421773 E=13130010 m=138: len n=13421773 (<= rootBound 13421773: 1), len n^2=26843546, len n^3=40265318, sum=67108864 (= b: 1)
+[ 14s] exact D = 52777706 = 0.786449 b, 3b/4 = 50331648, D - 3b/4 = 2446058, 4D >= 3b: 1
+[ 14s] n^2 stride 1: positions 26843546, all runs 1997661 (mean length 14.437); runs of length >= 3: 285438 covering 25416760 elements (0.9468 of positions), max length 291755; elements in runs with step +-1,+-2: 24843819 (0.9255)
+      step histogram (elements, runs >= 3): [-1]12189422 [0]572941 [1]12654397 [other]0
+[ 15s] n^3 stride 1: positions 40265318, all runs 37719926 (mean length 2.067); runs of length >= 3: 1737501 covering 6020393 elements (0.1495 of positions), max length 291753; elements in runs with step +-1,+-2: 0 (0.0000)
+      step histogram (elements, runs >= 3): [0]826925 [other]5193468
+[ 15s] n^2 stride 138: positions 26843546, all runs 17697952 (mean length 2.517); runs of length >= 3: 8409179 covering 25963814 elements (0.9672 of positions), max length 4229; elements in runs with step +-1,+-2: 0 (0.0000)
+      step histogram (elements, runs >= 3): [0]572941 [3]2110 [other]25388763
+[ 15s] n^3 stride 138: positions 40265318, all runs 3304926 (mean length 13.183); runs of length >= 3: 123488 covering 37207230 elements (0.9241 of positions), max length 95145; elements in runs with step +-1,+-2: 35442792 (0.8802)
+      step histogram (elements, runs >= 3): [-8]284 [-7]256 [-6]244 [-5]240 [-4]239 [-3]1658 [-2]11163584 [-1]133 [0]831032 [1]24278090 [2]985 [3]667 [4]548 [5]456 [6]437 [7]373 [8]359 [other]927645
+[ 16s] n^2 stride 1, constant SECOND difference: runs 2283098, runs of length >= 4: 285438 covering 25416760 elements (0.9468), max 291755
+[ 16s] n^3 stride 1, constant SECOND difference: runs 16830933, runs of length >= 4: 4006706 covering 35454501 elements (0.8805), max 291753
+[ 16s] CERT Lmin=3: runs used 284677, parity intervals 284276+284267, merged 386418; union 51640611 = 0.769505 b (bitmap 51640611, agree; not true digits: 0); union - 3b/4 = 1308963 (+0.01951 b); covers 0.9785 of D
+[ 17s] CERT Lmin=8: runs used 284206, parity intervals 283929+283927, merged 386406; union 51640462 = 0.769503 b (bitmap 51640462, agree; not true digits: 0); union - 3b/4 = 1308814 (+0.01950 b); covers 0.9785 of D
+[ 17s] CERT Lmin=32: runs used 191069, parity intervals 190824+190828, merged 253939; union 50117381 = 0.746807 b (bitmap 50117381, agree; not true digits: 0); union - 3b/4 = -214267 (-0.00319 b); covers 0.9496 of D
+[ 18s] CERT Lmin=128: runs used 98019, parity intervals 97781+97786, merged 121515; union 43163116 = 0.643181 b (bitmap 43163116, agree; not true digits: 0); union - 3b/4 = -7168532 (-0.10682 b); covers 0.8178 of D
+[ 18s] CERT Lmin=512: runs used 439, parity intervals 365+363, merged 676; union 35085332 = 0.522812 b (bitmap 35085332, agree; not true digits: 0); union - 3b/4 = -15246316 (-0.22719 b); covers 0.6648 of D
+[ 18s] CERT Lmin=2048: runs used 419, parity intervals 351+348, merged 672; union 35066419 = 0.522530 b (bitmap 35066419, agree; not true digits: 0); union - 3b/4 = -15265229 (-0.22747 b); covers 0.6644 of D
+[ 19s] ALL-STEP runs >= 3 (any constant step, either stride): 10555606 runs, union 51916690 = 0.773619 b, union - 3b/4 = 1585042, covers 0.9837 of D
+[ 20s] CERT Lmin=3: runs used 284677, parity intervals 284276+284267, merged 386418; union 51640611 = 0.769505 b (bitmap 51640611, agree; not true digits: 0); union - 3b/4 = 1308963 (+0.01951 b); covers 0.9785 of D
+      n^2: positions whose digit is outside the certified union: 274851; by region [0,E) 90113, [E,2E) 182818, [2E,3E) 1920, >=3E 0
+      by row r = (2E-1-pos) mod m, rows holding >= 1% of them: r105:4816 r106:21427 r107:21446 r108:21388 r109:21357 r133:7349 r134:43871 r135:43823 r136:43918 r137:43536
+      n^3: positions whose digit is outside the certified union: 906025; by region [0,E) 146676, [E,2E) 301273, [2E,3E) 448353, >=3E 9723
+      by row r = (3E-1-pos) mod m, rows holding >= 1% of them: r75:20901 r76:20946 r77:20975 r78:20930 r79:21045 r80:20941 r81:20983 r103:43735 r104:43324 r105:43470 r106:43343 r107:43437 r108:43833 r109:43472 r131:50856 r132:65683 r133:65744 r134:66021 r135:65571 r136:65575 r137:65517
+[ 20s] done

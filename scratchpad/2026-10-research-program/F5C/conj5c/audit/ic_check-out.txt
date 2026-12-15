@@ -1,0 +1,3 @@
+bases 20..300: new-design check failures: none
+min over bases of (min state probability)/(1/(2(p-1))): 1.110740 at b = 22
+old (conj5f uniform-tail) IC fails at 19 bases: [21, 22, 23, 25, 27, 28, 29, 31, 33, 34, 35, 37, 40, 43, 46, 52, 58, 64, 70]

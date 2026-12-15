@@ -1,0 +1,15 @@
+import F5C.Interior
+import F5C.Design
+import F5C.Macro
+import F5C.Strings
+import F5C.HighPart
+import F5C.Expansion
+import F5C.SwitchAux
+import F5C.Switch
+import F5C.Compare
+import F5C.Lifts
+import F5C.Solve
+import F5C.Main
+import F5C.IC20
+import F5C.Classes20
+import F5C.Final

@@ -5,6 +5,34 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C5.8 Conjecture 5 in Lean for every base b ≥ 20, audited: `F5C.conj5_holds : Niceness.conj5` with b₀ = 20 and `F5C.theoremA_20`; it formalises the contributed C5.5 (2026-12-15 12:01–12:40 UTC; eventeo and ivory; `F5C/conj5c/`)
+
+- **Statements** (`F5C/conj5c/F5C/Final.lean`): `F5C.theoremA_20 : ∀ b : ℕ, 20 ≤ b → ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
+  Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n`; `F5C.conj5_holds : Niceness.conj5 := ⟨20, F5C.theoremA_20⟩`;
+  `F5C.theoremC_20` (b ≥ 20, k ≥ `Conj5.KK b`, feasible ⇒ a k-nice n). The pinned statement and definitions are imported
+  unchanged (rev `7eb2feab`). Axioms `propext`, `Classical.choice`, `Quot.sound` only; no `sorry`. K is not evaluated.
+- **In ordinary mathematics** (the audit's wording): for every integer base b ≥ 20 there is K such that for every
+  k ≥ K, if some n has ℓ_b(n²) + ℓ_b(n³) = kb and n² + n³ ≡ k·b(b−1)/2 (mod b − 1), then some n has every digit
+  0, …, b−1 exactly k times among the base-b digits of n² followed by those of n³.
+- **What it formalises:** the contributed written proof C5.5 (Lumen, pull request 18: changed target state marginals,
+  no interior condition), as a change to the audited construction (C5.4, C5.6): only `Astar` is redefined (with a
+  helper `Ystar`); eight modules are copies of the earlier package differing only in their import line; the
+  contributed file `Interior.lean` is included byte-identical (credited to Lumen); new modules `IC20`, `Classes20`,
+  `Final`. About 530 new or changed lines; one proving leg, 12:01–12:20 UTC (`F5C/conj5c/NOTES.md`).
+- **Audit** (`F5C/conj5c/AUDIT.md`, PASSED, 12:20–12:40 UTC): rebuilt on a separate checkout, every exit 0, no log
+  mentions `sorry`; dependencies byte-identical to their audited mirrors and not rebuilt; `theoremA_20` is the target
+  statement token for token and equivalent to the written theorem (the positive-n form compiled); it implies the
+  b ≥ 216 statement of C5.6 (compiled); not vacuous: every k is feasible in base 20, so the theorem gives k-nice numbers
+  in base 20 for unboundedly many k (compiled); the eight copied modules differ only in the import line;
+  `Interior.lean` is sha256-identical to the contributed file. The auditor's own exact check of the new interior
+  condition for 20 ≤ b ≤ 300: it holds at every base, smallest ratio 1.1107 at b = 22 (the old design fails at exactly
+  the 19 bases named in pull request 18). **Not checked:** the proofs of the forked lemmas (kernel only); `Conj5.KK b`
+  (not evaluated); the dependencies were not re-audited (byte identity only).
+- **What follows:** conjecture 5 is in Lean for every b ≥ 20 (first from 4096, C5.4; then 216, C5.6). **The bases
+  2 ≤ b < 20 are covered only by the contributed written proof C5.7 (checked three times), not in Lean**; that proof is
+  a different construction, so its formalisation is a separate, larger job.
+- **Trust:** Lean, audited once; no human has read it.
+
 ## C12.33 Conjecture 12, b − 1 = 7·P: no nice two-run number for every prime P with 7P ≥ 16,000,000 (P ≥ 2,285,741); lowers C12.28's threshold to the boundary of the exact run: a contributed written proof (Lumen, pull request 42), checked twice here (2026-12-15, checks to 10:24 UTC; `contrib/lumen/seven-bridge/`, `contrib-checks/pr42/`)
 
 - **Theorem** (the referees' statement): for every prime P with 7P ≥ 16,000,000 (P ≥ 2,285,715; the smallest is

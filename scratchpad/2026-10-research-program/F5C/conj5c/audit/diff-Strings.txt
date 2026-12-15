@@ -1,0 +1,20 @@
+1c1
+< import Conj5.Macro
+---
+> import F5C.Macro
+359,369c359,361
+< theorem sum_Astar {b : ℕ} (hb : 20 ≤ b) : ∑ r ∈ range (b - 1), Astar b r = 1 := by
+<   have hb2 : (b : ℚ) - 2 ≠ 0 := by
+<     have : (20 : ℚ) ≤ b := by exact_mod_cast hb
+<     linarith
+<   have h0 : Astar b 0 = QQ b / (2 * (1 - 3 / 20)) := by simp [Astar]
+<   have h1 : ∀ i, Astar b (i + 1) = (1 - QQ b / (2 * (1 - 3 / 20))) / ((b : ℚ) - 2) := by
+<     intro i; simp [Astar]
+<   rw [sum_range_pred_succ (by omega), h0, Finset.sum_congr rfl (fun i _ => h1 i), Finset.sum_const, card_range,
+<     nsmul_eq_mul, cast_b2 (by omega)]
+<   field_simp
+<   ring
+---
+> theorem sum_Astar {b : ℕ} (hb : 20 ≤ b) : ∑ r ∈ range (b - 1), Astar b r = 1 :=
+>   -- F5C: `Astar` is the marginal of pull request 18; the sum is `Design.des_sum_Astar`
+>   des_sum_Astar (by omega)

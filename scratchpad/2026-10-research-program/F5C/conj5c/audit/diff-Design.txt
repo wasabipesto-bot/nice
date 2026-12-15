@@ -1,0 +1,195 @@
+8c8,15
+< (Lemma 5.4), and Proposition IC for `b ≥ 4096` (F5-D4).  Everything is in `ℚ`.
+---
+> (Lemma 5.4).  Everything is in `ℚ`.
+> 
+> **F5C fork.**  Copied from `conj5f`'s `Conj5/Design.lean` with the endpoint marginal `A_*` of pull request 18
+> (contributor Lumen, `contrib/lumen/c5-interior/PROOF.md` §2): `(A_*)_0 = X = 10Q/17` as before, `A′_0 = Y`,
+> `A′_c = (1 − Y)/(p − 1)` uniform on the nonzero residues, `A_* = (Ā − sA′)/(1 − s)` with `s = z − t₁`.  `Aprime` keeps
+> its old defining formula (`(Ā − (1 − s)A_*)/s`), which now evaluates to that `A′`.  Changed: `Astar` (new helper
+> `Ystar`), `des_sum_Astar_tail`, `des_sum_Astar` and `des_Astar0_le_half` (hypothesis `7 ≤ b`), new `des_D_le_half`;
+> removed: `des_Astar_pos_idx`, `des_ic_D`, `ic_of_large` (IC for `b ≥ 20` is `F5C.ic_of_20`, module `F5C.IC20`).
+600c607,611
+< /-- `A_*` -/
+---
+> /-- `Y = A′_0 = (Q − (1 − s)X)/s`, `X = Q/(2 · 17/20) = 10Q/17`, `s = z − t₁` (pull request 18, §2) -/
+> noncomputable def Ystar (b : ℕ) : ℚ :=
+>   (QQ b - (1 + 3 / 20 - zz b) * (QQ b / (2 * (1 - 3 / 20)))) / (zz b - 3 / 20)
+> 
+> /-- `A_*` (pull request 18): `(A_*)_0 = X`, `(A_*)_c = (Ā_c − s(1 − Y)/(p − 1))/(1 − s)` for `c ≠ 0` -/
+602c613,614
+<   if c = 0 then QQ b / (2 * (1 - 3 / 20)) else (1 - QQ b / (2 * (1 - 3 / 20))) / ((b : ℚ) - 2)
+---
+>   if c = 0 then QQ b / (2 * (1 - 3 / 20))
+>   else (Abar b c - (zz b - 3 / 20) * ((1 - Ystar b) / ((b : ℚ) - 2))) / (1 + 3 / 20 - zz b)
+667,681d678
+< lemma des_Astar_pos_idx {b c : ℕ} (hc : c ≠ 0) : Astar b c = (1 - Astar b 0) / ((b : ℚ) - 2) := by
+<   unfold Astar; rw [if_neg hc, if_pos rfl]
+< 
+< lemma des_sum_Astar_tail {b : ℕ} (hb : 3 ≤ b) :
+<     ∑ c ∈ range (b - 2), Astar b (c + 1) = 1 - Astar b 0 := by
+<   rw [sum_congr rfl (fun c _ => des_Astar_pos_idx (b := b) (c := c + 1) (by omega)), sum_const,
+<     card_range, nsmul_eq_mul, des_cast_sub2 (by omega)]
+<   have : (b : ℚ) - 2 ≠ 0 := by
+<     have : (3 : ℚ) ≤ b := by exact_mod_cast hb
+<     linarith
+<   field_simp
+< 
+< lemma des_sum_Astar {b : ℕ} (hb : 3 ≤ b) : ∑ c ∈ range (b - 1), Astar b c = 1 := by
+<   rw [des_range_split' _ (by omega), show b - 1 - 1 = b - 2 by omega, des_sum_Astar_tail hb]; ring
+< 
+697a695,733
+> /-- `D = z − t₁ ≤ 1/2` (so `1 − s > 0`) -/
+> lemma des_D_le_half {b : ℕ} (hb : 2 ≤ b) : zz b - 3 / 20 ≤ 1 / 2 := by
+>   have hx : (2 : ℚ) ≤ b := by exact_mod_cast hb
+>   obtain ⟨hs1, -⟩ := des_sig_bounds (b := b) (by omega)
+>   obtain ⟨-, hD⟩ := des_D_bounds (b := b) (by omega)
+>   have hσ := des_sig_pos b
+>   have h := mul_le_mul_of_nonneg_right
+>     (show 2 * ((b : ℚ) - 1) + 1 / 32 ≤ 5 / 3 * (5 * (b : ℚ) - 7) by linarith) hσ.le
+>   nlinarith
+> 
+> lemma des_sum_Astar_tail {b : ℕ} (hb : 7 ≤ b) :
+>     ∑ c ∈ range (b - 2), Astar b (c + 1) = 1 - Astar b 0 := by
+>   have hD := des_D_pos (b := b) (by omega)
+>   have hD1 := des_D_le_half (b := b) (by omega)
+>   have hb2 : (0 : ℚ) < (b : ℚ) - 2 := by
+>     have : (7 : ℚ) ≤ b := by exact_mod_cast hb
+>     linarith
+>   have hAbar : ∑ c ∈ range (b - 2), Abar b (c + 1) = 1 - QQ b := by
+>     have := des_sum_Abar hb
+>     rw [des_range_split' _ (by omega), show b - 1 - 1 = b - 2 by omega] at this
+>     have h0 : Abar b 0 = QQ b := by simp [Abar]
+>     linarith
+>   have hterm : ∀ c ∈ range (b - 2), Astar b (c + 1) =
+>       (Abar b (c + 1) - (zz b - 3 / 20) * ((1 - Ystar b) / ((b : ℚ) - 2))) / (1 + 3 / 20 - zz b) := by
+>     intro c _; unfold Astar; rw [if_neg (by omega)]
+>   rw [sum_congr rfl hterm, ← sum_div, sum_sub_distrib, hAbar, sum_const, card_range, nsmul_eq_mul,
+>     des_cast_sub2 (by omega)]
+>   have hA0 : Astar b 0 = QQ b / (2 * (1 - 3 / 20)) := by unfold Astar; simp
+>   have hY : (zz b - 3 / 20) * Ystar b = QQ b - (1 + 3 / 20 - zz b) * (QQ b / (2 * (1 - 3 / 20))) := by
+>     unfold Ystar; rw [mul_div_cancel₀ _ hD.ne']
+>   have e : ((b : ℚ) - 2) * ((zz b - 3 / 20) * ((1 - Ystar b) / ((b : ℚ) - 2))) =
+>       (zz b - 3 / 20) * (1 - Ystar b) := by
+>     rw [mul_comm, mul_assoc, div_mul_cancel₀ _ hb2.ne']
+>   rw [hA0, div_eq_iff (by linarith), e]
+>   linear_combination hY
+> 
+> lemma des_sum_Astar {b : ℕ} (hb : 7 ≤ b) : ∑ c ∈ range (b - 1), Astar b c = 1 := by
+>   rw [des_range_split' _ (by omega), show b - 1 - 1 = b - 2 by omega, des_sum_Astar_tail hb]; ring
+> 
+816,820c852,854
+< lemma des_Astar0_le_half {b : ℕ} (hb : 3 ≤ b) (hic : IC b) : Astar b 0 ≤ 1 / 2 := by
+<   have h := (hic 1 (by omega)).1
+<   rw [des_Astar_pos_idx (by omega)] at h
+<   have hx : (0 : ℚ) < (b : ℚ) - 2 := by
+<     have : (3 : ℚ) ≤ b := by exact_mod_cast hb
+---
+> lemma des_Astar0_le_half {b : ℕ} (hb : 7 ≤ b) (hic : IC b) : Astar b 0 ≤ 1 / 2 := by
+>   have hb2 : (0 : ℚ) < (b : ℚ) - 2 := by
+>     have : (7 : ℚ) ≤ b := by exact_mod_cast hb
+822,823c856,862
+<   rw [div_le_div_iff₀ (by positivity) hx] at h
+<   nlinarith
+---
+>   have h := des_sum_Astar_tail (b := b) hb
+>   have hlow : ∑ _c ∈ range (b - 2), (1 / (2 * ((b : ℚ) - 2))) ≤ ∑ c ∈ range (b - 2), Astar b (c + 1) :=
+>     sum_le_sum fun c hc => (hic (c + 1) (by rw [mem_range] at hc; omega)).1
+>   rw [sum_const, card_range, nsmul_eq_mul, des_cast_sub2 (by omega)] at hlow
+>   have e : ((b : ℚ) - 2) * (1 / (2 * ((b : ℚ) - 2))) = 1 / 2 := by
+>     rw [mul_one_div, div_eq_iff (by linarith)]; ring
+>   linarith
+1008,1100d1046
+< 
+< /-! ### Proposition IC for `b ≥ 4096` (F5-D4 (a)) -/
+< 
+< lemma des_ic_D {b : ℕ} (hb : 4096 ≤ b) :
+<     (1199 / 10000 : ℚ) ≤ zz b - 3 / 20 ∧ zz b - 3 / 20 ≤ 1201 / 10000 := by
+<   have hx : (4096 : ℚ) ≤ b := by exact_mod_cast hb
+<   obtain ⟨hs1, hs2⟩ := des_sig_bounds (b := b) (by omega)
+<   obtain ⟨hD1, hD2⟩ := des_D_bounds (b := b) (by omega)
+<   have hσ := des_sig_pos b
+<   have hsmall : sig b ≤ 1 / 30000 := by
+<     have := mul_le_mul_of_nonneg_right (show (20473 : ℚ) ≤ 5 * b - 7 by linarith) hσ.le
+<     linarith
+<   constructor <;> nlinarith
+< 
+< /-- **Proposition IC** for `b ≥ 4096` (F5-D4) -/
+< theorem ic_of_large {b : ℕ} (hb : 4096 ≤ b) : IC b := by
+<   have hb20 : 20 ≤ b := by omega
+<   have hx : (4096 : ℚ) ≤ b := by exact_mod_cast hb
+<   have hx2 : (0 : ℚ) < (b : ℚ) - 2 := by linarith
+<   have hx1 : (0 : ℚ) < (b : ℚ) - 1 := by linarith
+<   set y : ℚ := 1 / ((b : ℚ) - 2) with hy
+<   have hy0 : 0 < y := by positivity
+<   have hthr : 1 / (2 * ((b : ℚ) - 2)) = y / 2 := by rw [hy]; field_simp
+<   have hinv1 : 999 / 1000 * y ≤ 1 / (b : ℚ) := by
+<     rw [hy, mul_one_div, div_le_div_iff₀ hx2 (by positivity)]; linarith
+<   have hinv3 : 1 / ((b : ℚ) - 1) ≤ y := by rw [hy]; exact one_div_le_one_div_of_le hx2 (by linarith)
+<   have hη : 6 / (((b : ℚ) - 1) * ((b : ℚ) - 2)) ≤ y / 500 := by
+<     have e : 6 / (((b : ℚ) - 1) * ((b : ℚ) - 2)) = 6 / ((b : ℚ) - 1) * y := by rw [hy]; field_simp
+<     have h6 : 6 / ((b : ℚ) - 1) ≤ 1 / 500 := by rw [div_le_iff₀ hx1]; linarith
+<     rw [e]
+<     have := mul_le_mul_of_nonneg_right h6 hy0.le
+<     linarith
+<   have hu : ∀ c < b, |uu b c - 1 / (b : ℚ)| ≤ y / 500 := fun c hc => (uu_close (by omega) hc).trans hη
+<   obtain ⟨hD1, hD2⟩ := des_ic_D hb
+<   have hDpos : 0 < zz b - 3 / 20 := by linarith
+<   have h5 : (5 : ℚ) / b = 5 * (1 / b) := by ring
+<   have hQ : 199 / 100 * y ≤ QQ b ∧ QQ b ≤ 201 / 100 * y := by
+<     have := hu 0 (by omega)
+<     rw [abs_le] at this
+<     have hinv2 : 1 / (b : ℚ) ≤ y := by rw [hy]; exact one_div_le_one_div_of_le hx2 (by linarith)
+<     unfold QQ; rw [h5]; constructor <;> linarith
+<   have hA0 : Astar b 0 = QQ b * (10 / 17) := by unfold Astar; norm_num; ring
+<   have hA0nn : 0 ≤ Astar b 0 := by rw [hA0]; nlinarith
+<   have hA0le : Astar b 0 ≤ 1 / 2 := by
+<     have : y ≤ 1 / 4094 := by rw [hy, div_le_div_iff₀ hx2 (by norm_num)]; linarith
+<     rw [hA0]; nlinarith
+<   have hAc : ∀ c, c ≠ 0 → Astar b c = (1 - Astar b 0) * y := by
+<     intro c hc; rw [des_Astar_pos_idx hc, hy]; ring
+<   have hAp : ∀ c, Aprime b c = (Abar b c - (1 - (zz b - 3 / 20)) * Astar b c) / (zz b - 3 / 20) := by
+<     intro c; unfold Aprime; ring
+<   intro c hc
+<   rw [hthr]
+<   have hw : wt b (c + 1) ≤ 67 / 64 * y := by
+<     have := (t0_shape hb20).2.2.2.2 (c + 1) (by rw [mem_Icc]; omega)
+<     have e : 67 / (64 * ((b : ℚ) - 1)) = 67 / 64 * (1 / ((b : ℚ) - 1)) := by field_simp
+<     rw [e] at this
+<     have := mul_le_mul_of_nonneg_left hinv3 (show (0 : ℚ) ≤ 67 / 64 by norm_num)
+<     linarith
+<   have hAl_lb : ∀ l ∈ Icc 1 (b - 1), Aprime b c - 1 / 20 * (67 / 64 * y) ≤ Al b l c := by
+<     intro l _
+<     unfold Al epsD
+<     have : (0 : ℚ) ≤ if c = l - 1 then 1 else 0 := by split_ifs <;> norm_num
+<     linarith
+<   rcases eq_or_ne c 0 with rfl | hc0
+<   · constructor
+<     · rw [hA0]; nlinarith
+<     · intro l hl
+<       have hA' : y ≤ Aprime b 0 := by
+<         rw [hAp, le_div_iff₀ hDpos]
+<         have hAb : Abar b 0 = QQ b := by simp [Abar]
+<         rw [hAb]
+<         have h1 := mul_nonneg hDpos.le hA0nn
+<         have h2 := mul_le_mul_of_nonneg_left hD2 hy0.le
+<         rw [hA0] at h1 ⊢
+<         nlinarith
+<       have := hAl_lb l hl
+<       linarith
+<   · constructor
+<     · rw [hAc c hc0]; nlinarith [mul_le_mul_of_nonneg_right hA0le hy0.le]
+<     · intro l hl
+<       have hAs : Astar b c ≤ y := by rw [hAc c hc0]; nlinarith
+<       have hAb : 1 / (b : ℚ) - 3 / 2 * (y / 500) ≤ Abar b c := by
+<         have := hu c (by omega)
+<         rw [abs_le] at this
+<         unfold Abar; rw [if_neg hc0, h5]; linarith
+<       have hA' : 96 / 100 * y ≤ Aprime b c := by
+<         rw [hAp, le_div_iff₀ hDpos]
+<         have h1 := mul_le_mul_of_nonneg_left hAs (show 0 ≤ 1 - (zz b - 3 / 20) by linarith)
+<         have h2 := mul_le_mul_of_nonneg_left hD1 hy0.le
+<         nlinarith
+<       have := hAl_lb l hl
+<       linarith
+< 

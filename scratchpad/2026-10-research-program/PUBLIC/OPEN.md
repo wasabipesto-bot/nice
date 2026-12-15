@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 10:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 12:43 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -44,7 +44,7 @@ Updated 2026-12-15 10:31 UTC. To work on an item of section 2 or 3, first open a
   `EXPERIMENTS.md` C12.21).
 - **Conjecture 5, every base b ≥ 20** (contributed by Lumen, pull request 18, checked twice here: `contrib-checks/pr18/`):
   the written construction of `PUSH24/V2/` with changed target state marginals, so that the interior condition is no
-  longer needed (`contrib/lumen/c5-interior/`; `EXPERIMENTS.md` C5.5). Written proof, not formalised.
+  longer needed (`contrib/lumen/c5-interior/`; `EXPERIMENTS.md` C5.5). Formalised here since 2026-12-15 (`F5C/conj5c/`, audited; C5.8).
 - **Bounded runs, explicit constants** (contributed by Lumen, pull request 22, checked twice here: `contrib-checks/pr22/`):
   ε = δ = 1/Z and B = Z + 1 in C12.20, and the run-growth constant 30 lowered to 9/4 (`contrib/lumen/run-deficit/`;
   `EXPERIMENTS.md` C12.25).
@@ -111,8 +111,10 @@ Updated 2026-12-15 10:31 UTC. To work on an item of section 2 or 3, first open a
   lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
   2026-12-14, issues 1, 3, 10).
 - **(e) Conjecture 5.** The bases below 20: done in writing (contributed, C5.7, `contrib/lumen/c5-small/`). Open: Lean for
-  2 ≤ b < 216 (Lean has every b ≥ 216, `F5B/conj5b/`; writing has every b ≥ 2: `PUSH24/V2/` from 216, the contributed
-  `contrib/lumen/c5-interior/` from 20 and `contrib/lumen/c5-small/` from 2); an explicit k-nice number; any bound on K_b. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open
+  2 ≤ b < 20 (Lean has every b ≥ 20 since 2026-12-15, `F5C/conj5c/`; writing has every b ≥ 2: `PUSH24/V2/` from 216, the
+  contributed `contrib/lumen/c5-interior/` from 20 and `contrib/lumen/c5-small/` from 2). The proof for b ≥ 2 is a
+  different construction (a long repunit denominator), so its formalisation is a separate, larger job, not a change
+  of `F5C/conj5c/`. Also open: an explicit k-nice number; any bound on K_b. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open
   question in itself.
 - **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of

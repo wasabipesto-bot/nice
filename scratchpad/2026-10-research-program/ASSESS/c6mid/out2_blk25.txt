@@ -1,0 +1,33 @@
+[  6s] k=25 b=33554432 L=6710887 E=6494500 m=310: len n=6710887 (<= rootBound 6710887: 1), len n^2=13421773, len n^3=20132659, sum=33554432 (= b: 1)
+[  6s] exact D = 27131324 = 0.808576 b, 3b/4 = 25165824, D - 3b/4 = 1965500, 4D >= 3b: 1
+[  6s] n^2 stride 1: positions 13421773, all runs 379028 (mean length 36.411); runs of length >= 3: 42599 covering 13127942 elements (0.9781 of positions), max length 216379; elements in runs with step +-1,+-2: 12698662 (0.9461)
+      step histogram (elements, runs >= 3): [-1]6308908 [0]429280 [1]6389754 [other]0
+[  7s] n^3 stride 1: positions 20132659, all runs 17424131 (mean length 2.155); runs of length >= 3: 2076145 covering 6860817 elements (0.3408 of positions), max length 216377; elements in runs with step +-1,+-2: 0 (0.0000)
+      step histogram (elements, runs >= 3): [0]636573 [other]6224244
+[  7s] n^2 stride 310: positions 13421773, all runs 8735865 (mean length 2.536); runs of length >= 3: 4246432 covering 13178462 elements (0.9819 of positions), max length 1396; elements in runs with step +-1,+-2: 0 (0.0000)
+      step histogram (elements, runs >= 3): [0]429269 [other]12749193
+[  7s] n^3 stride 310: positions 20132659, all runs 685237 (mean length 30.380); runs of length >= 3: 11948 covering 19471008 elements (0.9671 of positions), max length 20950; elements in runs with step +-1,+-2: 18800131 (0.9338)
+      step histogram (elements, runs >= 3): [-2]6266842 [0]636573 [1]12533278 [2]11 [3]3 [other]34301
+[  7s] n^2 stride 3m: elements in runs >= 3: 13174323 (0.9816 of positions), of which step +-m: 12698498 (0.9461 of positions)
+[  7s] n^2 stride 1, constant SECOND difference: runs 421626, runs of length >= 4: 42599 covering 13127942 elements (0.9781), max 216379
+[  7s] n^3 stride 1, constant SECOND difference: runs 13300352, runs of length >= 4: 2092324 covering 13109277 elements (0.6511), max 216377
+[  7s] CERT Lmin=3: runs used 42971, parity intervals 42819+42820, merged 55365; union 26939983 = 0.802874 b (bitmap 26939983, agree; not true digits: 0); union - 3b/4 = 1774159 (+0.05287 b); covers 0.9929 of D
+      runs used by source: n^2 stride 1: 41900, n^3 stride 1: 0, n^2 stride m: 0, n^3 stride m: 1071
+[  8s] CERT Lmin=8: runs used 42816, parity intervals 42665+42666, merged 55140; union 26939485 = 0.802859 b (bitmap 26939485, agree; not true digits: 0); union - 3b/4 = 1773661 (+0.05286 b); covers 0.9929 of D
+      runs used by source: n^2 stride 1: 41900, n^3 stride 1: 0, n^2 stride m: 0, n^3 stride m: 916
+[  8s] CERT Lmin=32: runs used 42807, parity intervals 42656+42657, merged 55131; union 26939413 = 0.802857 b (bitmap 26939413, agree; not true digits: 0); union - 3b/4 = 1773589 (+0.05286 b); covers 0.9929 of D
+      runs used by source: n^2 stride 1: 41900, n^3 stride 1: 0, n^2 stride m: 0, n^3 stride m: 907
+[  8s] CERT Lmin=128: runs used 42807, parity intervals 42656+42657, merged 55131; union 26939413 = 0.802857 b (bitmap 26939413, agree; not true digits: 0); union - 3b/4 = 1773589 (+0.05286 b); covers 0.9929 of D
+      runs used by source: n^2 stride 1: 41900, n^3 stride 1: 0, n^2 stride m: 0, n^3 stride m: 907
+[  8s] CERT Lmin=512: runs used 907, parity intervals 756+757, merged 1107; union 18727014 = 0.558109 b (bitmap 18727014, agree; not true digits: 0); union - 3b/4 = -6438810 (-0.19189 b); covers 0.6902 of D
+      runs used by source: n^2 stride 1: 0, n^3 stride 1: 0, n^2 stride m: 0, n^3 stride m: 907
+[  8s] CERT Lmin=2048: runs used 899, parity intervals 751+750, merged 1095; union 18718638 = 0.557859 b (bitmap 18718638, agree; not true digits: 0); union - 3b/4 = -6447186 (-0.19214 b); covers 0.6899 of D
+      runs used by source: n^2 stride 1: 0, n^3 stride 1: 0, n^2 stride m: 0, n^3 stride m: 899
+[  9s] ALL-STEP runs >= 3 (any constant step, either stride): 6377124 runs, union 26961934 = 0.803528 b, union - 3b/4 = 1796110, covers 0.9938 of D
+[  9s] CERT Lmin=3: runs used 42971, parity intervals 42819+42820, merged 55365; union 26939983 = 0.802874 b (bitmap 26939983, agree; not true digits: 0); union - 3b/4 = 1774159 (+0.05287 b); covers 0.9929 of D
+      runs used by source: n^2 stride 1: 41900, n^3 stride 1: 0, n^2 stride m: 0, n^3 stride m: 1071
+      n^2: positions whose digit is outside the certified union: 51507; by region [0,E) 16718, [E,2E) 34245, [2E,3E) 544, >=3E 0
+      by row r = (2E-1-pos) mod m, rows holding >= 1% of them: r301:1843 r302:4001 r303:3982 r304:3979 r305:4178 r306:8281 r307:8303 r308:8110 r309:8286
+      n^3: positions whose digit is outside the certified union: 144985; by region [0,E) 28780, [E,2E) 41102, [2E,3E) 72860, >=3E 2243
+      by row r = (3E-1-pos) mod m, rows holding >= 1% of them: r295:16430 r296:3835 r297:3864 r298:3858 r299:3913 r300:8110 r301:8005 r302:8347 r303:12214 r304:12360 r305:12421 r306:12355 r307:12301 r308:12441 r309:12288
+[  9s] done

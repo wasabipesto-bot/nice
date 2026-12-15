@@ -1,0 +1,41 @@
+F5C/Classes20.lean:13:set_option linter.unusedVariables false
+F5C/Macro.lean:4:# The macro root: coefficients, states, bulk fractions, signs, lifts, slopes
+F5C/Macro.lean:177:noncomputable instance {b ns : ℕ} (s s' : Var b ns →₀ ℕ) : Decidable (flt s s') := Classical.dec _
+F5C/Macro.lean:196:  decide (∃ μ' ∈ macroSet b ns m j, ∃ s ≤ j, ¬ flt μ μ' ∧ kappa b m M j s μ' < 0 ∧
+F5C/Macro.lean:241:With `φ` the indicator of the macro monomials above `μ` it is the upper mass of `f` above `μ`. -/
+F5C/Macro.lean:385:noncomputable abbrev eY (k : ℕ) : Var b ns →₀ ℕ := Finsupp.single .Y k
+F5C/Macro.lean:388:noncomputable abbrev eZ (j : Fin b) : Var b ns →₀ ℕ := Finsupp.single (.Z j) 1
+F5C/Macro.lean:579:theorem ind_step2 (a k i : ℕ) (T : Prop) [Decidable T] :
+F5C/Macro.lean:602:  have e2 : ∀ i (T : Prop) [Decidable T], (if k + i = a ∧ T then (1 : ℚ) else 0) = 0 :=
+F5C/Macro.lean:604:  have e3 : ∀ i (T : Prop) [Decidable T], (if k + i + 1 = a ∧ T then (1 : ℚ) else 0) = 0 :=
+F5C/Macro.lean:615:    have e2 : ∀ (T : Prop) [Decidable T], (if k + i = a ∧ T then (1 : ℚ) else 0) = 0 :=
+F5C/Macro.lean:617:    have e3 : ∀ (T : Prop) [Decidable T], (if k + i + 1 = a ∧ T then (1 : ℚ) else 0) = 0 :=
+F5C/Macro.lean:1258:  have hI : ∀ (p : Prop) [Decidable p], (0 : ℚ) ≤ if p then 1 else 0 := fun p _ => by split_ifs <;> norm_num
+F5C/Macro.lean:1289:  have hI : ∀ (p : Prop) [Decidable p], (0 : ℚ) ≤ if p then 1 else 0 := fun p _ => by split_ifs <;> norm_num
+F5C/Macro.lean:1588:    sgnTop b m M 2 μ = decide (zdeg μ = 1) := by
+F5C/Macro.lean:1645:(`L_{i} ≤ L_{i−1} + 4p`, e.g. every `L i < 4p`), without the macro-set hypothesis; `upF_lift` is this
+F5C/Main.lean:10:The order of the choices of PROOF §9, as definitions of `b` alone.  Every size is behind an `irreducible_def`
+F5C/Main.lean:23:noncomputable irreducible_def M0 (b : ℕ) : ℕ :=
+F5C/Main.lean:91:noncomputable irreducible_def V0 (b : ℕ) : ℕ :=
+F5C/Main.lean:95:noncomputable irreducible_def KK (b : ℕ) : ℕ :=
+F5C/Main.lean:192:  decide ((max (a ((ν : ℕ) / (2 * JJ b) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * JJ b) ∧
+F5C/Main.lean:232:  have h1 := hconv (fun n => decide (n % (2 * J) < J) = true ∧
+F5C/Main.lean:233:      decide ((max (a (n / (2 * J) + 1)) 0).toNat ≤ n % (2 * J) ∧
+F5C/Main.lean:235:  have h2 := hconv (fun n => decide (n % (2 * J) < J) = false ∧
+F5C/Main.lean:236:      decide ((max (a (n / (2 * J) + 1)) 0).toNat ≤ n % (2 * J) ∧
+F5C/Main.lean:239:      = ∑ ν ∈ univ.filter (fun ν : Fin (nsw b) => decide ((ν : ℕ) % (2 * J) < J) = true ∧
+F5C/Main.lean:240:        decide ((max (a ((ν : ℕ) / (2 * J) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * J) ∧
+F5C/Main.lean:243:      = ∑ ν ∈ univ.filter (fun ν : Fin (nsw b) => decide ((ν : ℕ) % (2 * J) < J) = false ∧
+F5C/Main.lean:244:        decide ((max (a ((ν : ℕ) / (2 * J) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * J) ∧
+F5C/Main.lean:258:  have s1 : ∑ q ∈ range (2 * J), (if decide ((c * (2 * J) + q) % (2 * J) < J) = true ∧
+F5C/Main.lean:259:      decide ((max (a ((c * (2 * J) + q) / (2 * J) + 1)) 0).toNat ≤ (c * (2 * J) + q) % (2 * J) ∧
+F5C/Main.lean:271:  have s2 : ∑ q ∈ range (2 * J), (if decide ((c * (2 * J) + q) % (2 * J) < J) = false ∧
+F5C/Main.lean:272:      decide ((max (a ((c * (2 * J) + q) / (2 * J) + 1)) 0).toNat ≤ (c * (2 * J) + q) % (2 * J) ∧
+F5C/Expansion.lean:8:The sites of `n^j` are the monomials of `npoly ^ j` together with all macro monomials of `n^j` (zero
+F5C/Expansion.lean:1608:Plus the position bookkeeping the switch lemma needs (macro parts of sites, the sites between two members of
+F5C/Expansion.lean:1616:set_option linter.unusedSectionVars false
+F5C/Expansion.lean:2106:    S.negLe b k = decide (S.num k < 0) := by
+F5C/Expansion.lean:2133:theorem negLt_of_block (h : S.Ok b D P w) {k k₁ : ι} (h1 : S.pos k₁ < S.pos k) (neg : Prop) [Decidable neg]
+F5C/Expansion.lean:2135:    S.negLt b k = decide neg := by
+F5C/Expansion.lean:3943:  · -- the upper fraction: label sites are `≡ 0 (mod d^j)`, the label-free sites above `k` are the macro
+F5C/Expansion.lean:4317:depending on the macro data, the high part and the setting, not on `(V, x)` -/

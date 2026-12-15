@@ -1,0 +1,9 @@
+F6A params at 27: m=1280 s=20234 E=25899520 V=307 a=5965232 c=10439157 v0=11186799
+Side: {}  Big fails: []  HeadOK: True
+  route Gset     94658803 = 0.70526 b  4*size-3b = -24017972
+  route A0       97882701 = 0.72928 b  4*size-3b = -11122380
+  route A        97882701 = 0.72928 b  4*size-3b = -11122380
+  route B        98287381 = 0.73230 b  4*size-3b = -9503660
+C6A params: m=1280 s=20234 E=25899520 V=307 a=5965232 c=10439157 v0=11186799
+windows sq/cube 6/9: G=101276666 = 0.754570 b, margin 4G-3b=2453480 (G-3b/4=613370 = 0.00457 b); |S|=51434827 |C|=70710183 |S^C|=20868344; cube pieces 3788 (merged parity intervals 2548 + 2546); square: 6 lanes, 60702 hole-runs (as plain intervals ~60708); 0.0s
+windows sq/cube 8/12: G=101012978 = 0.752605 b, margin 4G-3b=1398728 (G-3b/4=349682 = 0.00261 b); |S|=51313423 |C|=70417351 |S^C|=20717796; cube pieces 3770 (merged parity intervals 2540 + 2541); square: 6 lanes, 60702 hole-runs (as plain intervals ~60708); 0.0s

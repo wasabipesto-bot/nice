@@ -1,0 +1,37 @@
+F5C.lean:12:import F5C.Main
+F5C/Classes20.lean:13:set_option linter.unusedVariables false
+F5C/Final.lean:1:import F5C.Main
+F5C/Final.lean:234:    rw [Nat.modEq_iff_dvd] at hchain
+F5C/Final.lean:238:    rw [hcast] at hchain
+F5C/Final.lean:245:    exact hchain
+F5C/Final.lean:262:  exact_mod_cast hfin
+F5C/Main.lean:10:The order of the choices of PROOF §9, as definitions of `b` alone.  Every size is behind an `irreducible_def`
+F5C/Main.lean:23:noncomputable irreducible_def M0 (b : ℕ) : ℕ :=
+F5C/Main.lean:91:noncomputable irreducible_def V0 (b : ℕ) : ℕ :=
+F5C/Main.lean:95:noncomputable irreducible_def KK (b : ℕ) : ℕ :=
+F5C/Macro.lean:193:/-- the formal sign at the top of the cluster of `μ` (F5-D1): the sign of the last non-zero `κ^{(s)}_{μ'}` in
+F5C/Macro.lean:485:@[simp] theorem eY_apply_Y (k : ℕ) : (eY (b := b) (ns := ns) k) .Y = k := by simp [eY]
+F5C/Macro.lean:486:@[simp] theorem eY_apply_Z (k : ℕ) (j : Fin b) : (eY (b := b) (ns := ns) k) (.Z j) = 0 := by simp [eY]
+F5C/Macro.lean:487:@[simp] theorem eZ_apply_Y (j : Fin b) : (eZ (ns := ns) j) .Y = 0 := by simp [eZ]
+F5C/Macro.lean:494:@[simp] theorem tsum_eY (k : ℕ) : tsum b (eY (b := b) (ns := ns) k) = 0 := by simp [tsum]
+F5C/Macro.lean:496:@[simp] theorem tsum_eZ (j : Fin b) : tsum b (eZ (ns := ns) j) = t0 b j := by
+F5C/Macro.lean:1106:@[simp] theorem zdeg_eY (k : ℕ) : zdeg (eY (b := b) (ns := ns) k) = 0 := by simp [zdeg]
+F5C/Macro.lean:1108:@[simp] theorem zdeg_eZ (j : Fin b) : zdeg (eZ (ns := ns) j) = 1 := by
+F5C/Expansion.lean:197:/-- erratum E2 (b): the hypothesis `1 ≤ A_top` is needed (for `A_top = 0` the coefficient of `Y^{j(m+1)} T^j` in
+F5C/Expansion.lean:514:@[simp] theorem macroPart_Y (s : Var q ns →₀ ℕ) : macroPart s .Y = s .Y := by
+F5C/Expansion.lean:516:@[simp] theorem macroPart_Z (s : Var q ns →₀ ℕ) (j : Fin q) : macroPart s (.Z j) = s (.Z j) := by
+F5C/Expansion.lean:533:@[simp] theorem zdeg_macroPart (s : Var q ns →₀ ℕ) : zdeg (macroPart s) = zdeg s := by simp [zdeg]
+F5C/Expansion.lean:534:@[simp] theorem ldeg_macroPart (s : Var q ns →₀ ℕ) : ldeg (macroPart s) = 0 := by
+F5C/Expansion.lean:538:@[simp] theorem ldeg_labelPart (s : Var q ns →₀ ℕ) : ldeg (labelPart s) = ldeg s := by
+F5C/Expansion.lean:540:@[simp] theorem zdeg_labelPart (s : Var q ns →₀ ℕ) : zdeg (labelPart s) = 0 := by
+F5C/Expansion.lean:542:@[simp] theorem labelPart_Y (s : Var q ns →₀ ℕ) : labelPart s .Y = 0 := by simp [labelPart_apply]
+F5C/Expansion.lean:558:@[simp] theorem mpos_zero (V : ℕ) (x : ℕ → ℕ) (E : HighExp ns) : mpos V x E (0 : Var q ns →₀ ℕ) = 0 := by
+F5C/Expansion.lean:561:@[simp] theorem mpos_single (V : ℕ) (x : ℕ → ℕ) (E : HighExp ns) (v : Var q ns) (k : ℕ) :
+F5C/Expansion.lean:1616:set_option linter.unusedSectionVars false
+F5C/Expansion.lean:1813:@[simp] theorem ldegHom_apply (s : Var q ns →₀ ℕ) : ldegHom s = ldeg s := rfl
+F5C/Expansion.lean:1823:@[simp] theorem macHom_apply (s : Var q ns →₀ ℕ) : macHom s = macDeg s := rfl
+F5C/Expansion.lean:2015:/-- **Fact 2, positivity of the label part**: every label-only monomial `L` has a positive coefficient in
+F5C/Expansion.lean:3380:@[simp] theorem Rn_Y (s : Var b 0 →₀ ℕ) : Rn b ns s .Y = s .Y := by rw [Rn_apply]
+F5C/Expansion.lean:3381:@[simp] theorem Rn_Z (s : Var b 0 →₀ ℕ) (l : Fin b) : Rn b ns s (.Z l) = s (.Z l) := by rw [Rn_apply]
+F5C/Expansion.lean:3543:omit [DecidableEq α] in
+F5C/Expansion.lean:4034:omit [DecidableEq ι] in

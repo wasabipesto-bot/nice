@@ -1,0 +1,54 @@
+'F5C.theoremA_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5C.conj5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5C.theoremC_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5C.ic_of_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5C.class20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5C.uk_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5C.WW_eq_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5C.Astar_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5C.Aprime_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Interior.modified' depends on axioms: [propext, Classical.choice, Quot.sound]
+F5C.theoremA_20 : ∀ (b : ℕ), 20 ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+F5C.conj5_holds : Niceness.conj5
+@F5C.theoremC_20 : ∀ {b : ℕ}, 20 ≤ b → ∀ (k : ℕ), Conj5.KK b ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+@F5C.ic_of_20 : ∀ {b : ℕ}, 20 ≤ b → Conj5.IC b
+@F5C.class20 : ∀ {b w : ℕ},
+  20 ≤ b → w % 5 ≠ 1 → 30 ≤ w → ∃ N₁ M w₂ w₃, KNice5.ClassData b w N₁ M w₂ w₃ ∧ 10 ≤ w₂ ∧ b ^ 4 ≤ M
+@F5C.uk_band : ∀ {b k' c : ℕ},
+  7 ≤ b → k' = 1 ∨ k' = 2 → Conj5.uk b k' c = Lumen.Interior.band (b - 1) (Conj5.csz b k') c
+@F5C.WW_eq_image : ∀ {b k' c : ℕ},
+  7 ≤ b →
+    k' = 1 ∨ k' = 2 →
+      Conj5.WW b k' c = Finset.image (fun i => Conj5.gg b k' * i) (Lumen.Interior.bin (b - 1) (Conj5.csz b k') c)
+@F5C.Astar_outer : ∀ {b : ℕ},
+  7 ≤ b →
+    ∀ (c : ℕ), Conj5.Astar b c = Lumen.Interior.outer (b - 1) (Conj5.csz b 1) (Conj5.csz b 2) (Conj5.zz b - 3 / 20) c
+@F5C.Aprime_central : ∀ {b : ℕ},
+  20 ≤ b →
+    ∀ (c : ℕ), Conj5.Aprime b c = Lumen.Interior.central (b - 1) (Conj5.csz b 1) (Conj5.csz b 2) (Conj5.zz b - 3 / 20) c
+@Lumen.Interior.modified : ∀ {p r t : ℕ},
+  19 ≤ p →
+    p ≤ 3 * r →
+      p ≤ 3 * t →
+        ∀ {s w i : ℚ},
+          237 / 2000 ≤ s →
+            s ≤ 1 / 8 →
+              (↑p - 1) * w ≤ 67 / 64 →
+                0 ≤ i →
+                  ∀ (c : ℕ),
+                    1 / (2 * (↑p - 1)) ≤ Lumen.Interior.outer p r t s c ∧
+                      1 / (2 * (↑p - 1)) ≤ Lumen.Interior.central p r t s c + 1 / 20 * (i - w) ∧
+                        (1 - s) * Lumen.Interior.outer p r t s c + s * Lumen.Interior.central p r t s c =
+                          if c = 0 then Lumen.Interior.target p r t
+                          else (5 / (↑p + 1) - 3 * Lumen.Interior.cube p r t c) / 2
+def Niceness.conj5 : Prop :=
+∃ b₀, ∀ (b : ℕ), b₀ ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+def Niceness.KFeasible : ℕ → ℕ → Prop :=
+fun b k =>
+  ∃ n, Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = k * b ∧ n ^ 2 + n ^ 3 ≡ k * (b * (b - 1) / 2) [MOD b - 1]
+def Niceness.KNice : ℕ → ℕ → ℕ → Prop :=
+fun b k n => ∀ d < b, List.count d (Niceness.word b 2 3 n) = k
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length

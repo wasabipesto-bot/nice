@@ -1,0 +1,27 @@
+[ 31s] k=27 b=134217728 L=26843546 E=25899520 m=1280: len n=26843546 (<= rootBound 26843546: 1), len n^2=53687091, len n^3=80530637, sum=134217728 (= b: 1)
+[ 31s] exact D = 101716160 = 0.757844 b, 3b/4 = 100663296, D - 3b/4 = 1052864, 4D >= 3b: 1
+[ 31s] n^2 stride 1: positions 53687091, all runs 424930 (mean length 127.343); runs of length >= 3: 60705 covering 53383570 elements (0.9943 of positions), max length 944018; elements in runs with step +-1,+-2: 51499218 (0.9592)
+      step histogram (elements, runs >= 3): [-1]25700871 [0]1884352 [1]25798347 [other]0
+[ 32s] n^3 stride 1: positions 80530637, all runs 73449127 (mean length 2.096); runs of length >= 3: 4271589 covering 15624687 elements (0.1940 of positions), max length 944016; elements in runs with step +-1,+-2: 0 (0.0000)
+      step histogram (elements, runs >= 3): [0]2816565 [other]12808122
+[ 34s] n^2 stride 1280: positions 53687091, all runs 34614439 (mean length 2.551); runs of length >= 3: 17180751 covering 53432874 elements (0.9953 of positions), max length 1476; elements in runs with step +-1,+-2: 0 (0.0000)
+      step histogram (elements, runs >= 3): [0]1884352 [other]51548522
+[ 35s] n^3 stride 1280: positions 80530637, all runs 805849 (mean length 100.931); runs of length >= 3: 37086 covering 79797680 elements (0.9909 of positions), max length 20234; elements in runs with step +-1,+-2: 76860243 (0.9544)
+      step histogram (elements, runs >= 3): [-1]51377098 [0]2816574 [1]6 [2]25483139 [3]3 [other]120860
+[ 35s] n^2 stride 1, constant SECOND difference: runs 485634, runs of length >= 4: 60705 covering 53383570 elements (0.9943), max 944018
+[ 35s] n^3 stride 1, constant SECOND difference: runs 26740265, runs of length >= 4: 8561935 covering 79476175 elements (0.9869), max 944016
+[ 36s] CERT Lmin=3: runs used 65935, parity intervals 65119+64509, merged 78250; union 101442893 = 0.755808 b (bitmap 101442893, agree; not true digits: 0); union - 3b/4 = 779597 (+0.00581 b); covers 0.9973 of D
+[ 37s] CERT Lmin=8: runs used 64227, parity intervals 63588+63377, merged 76235; union 101437423 = 0.755768 b (bitmap 101437423, agree; not true digits: 0); union - 3b/4 = 774127 (+0.00577 b); covers 0.9973 of D
+[ 38s] CERT Lmin=32: runs used 63799, parity intervals 63170+63147, merged 75785; union 101433736 = 0.755740 b (bitmap 101433736, agree; not true digits: 0); union - 3b/4 = 770440 (+0.00574 b); covers 0.9972 of D
+[ 39s] CERT Lmin=128: runs used 63780, parity intervals 63151+63145, merged 75769; union 101432993 = 0.755735 b (bitmap 101432993, agree; not true digits: 0); union - 3b/4 = 769697 (+0.00573 b); covers 0.9972 of D
+[ 39s] CERT Lmin=512: runs used 63779, parity intervals 63150+63144, merged 75769; union 101432993 = 0.755735 b (bitmap 101432993, agree; not true digits: 0); union - 3b/4 = 769697 (+0.00573 b); covers 0.9972 of D
+[ 40s] CERT Lmin=2048: runs used 3800, parity intervals 3173+3169, merged 5104; union 70879305 = 0.528092 b (bitmap 70879305, agree; not true digits: 0); union - 3b/4 = -29783991 (-0.22191 b); covers 0.6968 of D
+[ 42s] ALL-STEP runs >= 3 (any constant step, either stride): 21550131 runs, union 101485217 = 0.756124 b, union - 3b/4 = 821921, covers 0.9977 of D
+[ 43s] CERT Lmin=3: runs used 65935, parity intervals 65119+64509, merged 78250; union 101442893 = 0.755808 b (bitmap 101442893, agree; not true digits: 0); union - 3b/4 = 779597 (+0.00581 b); covers 0.9973 of D
+      n^2: positions whose digit is outside the certified union: 59488; by region [0,E) 19732, [E,2E) 39015, [2E,3E) 741, >=3E 0
+      by row r = (2E-1-pos) mod m, rows holding >= 1% of them: r613:4805 r614:4846 r615:4726 r616:4759 r1276:9752 r1277:9822 r1278:9928 r1279:9839
+      n^3: positions whose digit is outside the certified union: 215152; by region [0,E) 35659, [E,2E) 71958, [2E,3E) 104123, >=3E 3412
+      by row r = (3E-1-pos) mod m, rows holding >= 1% of them: r609:2814 r610:8850 r611:9621 r612:9914 r613:9622 r614:9790 r615:9703 r616:9717 r1227:2966 r1228:4539 r1229:4572 r1230:4552 r1231:4643 r1232:4618 r1233:4581 r1273:21943 r1274:14795 r1275:14912 r1276:14928 r1277:14869 r1278:14928 r1279:14863
+[ 46s] FORMULA specs/c6a27_w96.formula: cube used 76605924 mismatches 0; square used 51434827 mismatches 0; |C| = 70710183, |S| = 51434827, G = 101276666 = 0.754570 b, G - 3b/4 = 613370; D - G = 439494
+[ 48s] FORMULA specs/c6a27_w128.formula: cube used 75513288 mismatches 0; square used 51151551 mismatches 0; |C| = 70058980, |S| = 51151551, G = 100716046 = 0.750393 b, G - 3b/4 = 52750; D - G = 1000114
+[ 49s] done

@@ -1,0 +1,615 @@
+Check.lean:19:#print axioms F5C.theoremA_20
+Check.lean:20:#print axioms F5C.conj5_holds
+Check.lean:21:#print axioms F5C.theoremC_20
+Check.lean:22:#print axioms F5C.ic_of_20
+Check.lean:23:#print axioms F5C.class20
+Check.lean:24:#print axioms F5C.uk_band
+Check.lean:25:#print axioms Lumen.Interior.modified
+F5C/Classes20.lean:13:set_option linter.unusedVariables false
+F5C/Final.lean:35:  have hMB : MacroBounds b (mm b) (Mr b r) := macroOf_bounds hb20 (strs b) (liftsOf b r) hL (HcOf b r) hHc
+F5C/Final.lean:206:    set M₀' := macroOf b (strs b) (fun _ => 0) 0 with hM₀'
+F5C/Final.lean:212:      simp only [hM₀', Mr, macroOf]; push_cast; ring
+F5C/Lifts.lean:129:theorem cst_macroOf_L {b : ℕ} (a : Strs) (L : ℕ → ℕ) (Hc i l : ℕ) :
+F5C/Lifts.lean:130:    cst (macroOf b a L Hc) i l = cst (macroOf b a 0 Hc) i l + ((b : ℤ) - 1) * L i := by
+F5C/Lifts.lean:131:  simp only [cst, macroOf, Pi.zero_apply, Nat.cast_zero, mul_zero, add_zero]
+F5C/Lifts.lean:135:theorem delta_macroOf_L {b : ℕ} (a : Strs) (L : ℕ → ℕ) (Hc i l : ℕ) :
+F5C/Lifts.lean:136:    delta (macroOf b a L Hc) i l = delta (macroOf b a 0 Hc) i l := by
+F5C/Lifts.lean:138:  rw [cst_macroOf_L, cst_macroOf_L (L := L)]
+F5C/Lifts.lean:140:  rw [show cst (macroOf b a 0 Hc) (i - 1) l + ((b : ℤ) - 1) * (L (i - 1) : ℤ)
+F5C/Lifts.lean:141:      - (cst (macroOf b a 0 Hc) i l + ((b : ℤ) - 1) * (L i : ℤ))
+F5C/Lifts.lean:142:      = cst (macroOf b a 0 Hc) (i - 1) l - cst (macroOf b a 0 Hc) i l
+F5C/Lifts.lean:161:  have h1 := Int.emod_lt_of_pos (∑ μ' ∈ (macroSet b ns m j).filter (fun μ' => flt μ μ'),
+F5C/Lifts.lean:163:  have h2 := Int.emod_nonneg (∑ μ' ∈ (macroSet b ns m j).filter (fun μ' => flt μ μ'),
+F5C/Lifts.lean:178:theorem macroMono_Y {q ns j : ℕ} (a : ℕ) (f : Fin j → Option (Fin q)) :
+F5C/Lifts.lean:179:    (macroMono (ns := ns) a f) .Y = a := by
+F5C/Lifts.lean:180:  unfold macroMono
+F5C/Lifts.lean:196:/-- a column-`0` macro monomial moved to a bulk cube column stays a macro monomial -/
+F5C/Lifts.lean:197:theorem mem_macroSet_shift {b ns m : ℕ} {μ₀ : Var b ns →₀ ℕ} (hμ₀ : μ₀ ∈ macroSet b ns m 3)
+F5C/Lifts.lean:199:    μ₀ + Finsupp.single .Y n ∈ macroSet b ns m 3 := by
+F5C/Lifts.lean:200:  unfold macroSet at hμ₀ ⊢
+F5C/Lifts.lean:203:  · rw [macroMono_Y] at hY
+F5C/Lifts.lean:208:    simp only [macroMono, Finsupp.single_zero, zero_add]
+F5C/Lifts.lean:227:    {β : ℕ} (hβ : β ≤ 2) {μ₀ : Var b ns →₀ ℕ} (hμ₀ : μ₀ ∈ macroSet b ns m 3) (hY : μ₀ .Y = 0)
+F5C/Lifts.lean:232:  have hμ := mem_macroSet_shift hμ₀ hY h4
+F5C/Lifts.lean:242:    {β : ℕ} (hβ : β ≤ 2) {μ₀ : Var b ns →₀ ℕ} (hμ₀ : μ₀ ∈ macroSet b ns m 3) (hY : μ₀ .Y = 0)
+F5C/Lifts.lean:243:    {i : ℕ} (hi : i ∈ Icc 3 (m - 1)) (hδ : ¬ (b - 1) ∣ delta (macroOf b a 0 Hc) i (stateOf μ₀))
+F5C/Lifts.lean:246:    piSl b m (macroOf b a L Hc) 3 (μ₀ + Finsupp.single .Y (β * m + i)) c
+F5C/Lifts.lean:248:          ((upF b m (macroOf b a 0 Hc) 3 (μ₀ + Finsupp.single .Y (β * m + i)) / dd b
+F5C/Lifts.lean:251:  have hμ := mem_macroSet_shift hμ₀ hY h4
+F5C/Lifts.lean:254:  obtain ⟨hdvd, hK⟩ := xi0_mem hb hm hβ hμ₀ hY hi (macroOf b a L Hc)
+F5C/Lifts.lean:255:  rw [delta_macroOf_L] at hK
+F5C/Lifts.lean:257:  have hlt : upF b m (macroOf b a L Hc) 3 (μ₀ + Finsupp.single .Y (β * m + i)) / dd b < dd b ^ 2 := by
+F5C/Lifts.lean:258:    have := upF_lt (ns := ns) b m (by omega) (macroOf b a L Hc) 3 (μ₀ + Finsupp.single .Y (β * m + i))
+F5C/Lifts.lean:270:  if i ∈ (Icc 3 (m - 1)).filter (fun i => ¬ (b - 1) ∣ delta (macroOf b a 0 Hc) i (stateOf τ.2.1)) then
+F5C/Lifts.lean:271:    (perVec b (dd b ^ 2) (PP b) ((upF b m (macroOf b a 0 Hc) 3 (τ.2.1 + Finsupp.single .Y (τ.1 * m + i)) / dd b
+F5C/Lifts.lean:273:      - omg b (kpr τ.1) (delta (macroOf b a 0 Hc) i (stateOf τ.2.1)) τ.2.2
+F5C/Lifts.lean:282:    {τ : ℕ × (Var b ns →₀ ℕ) × ℕ} (hβ : τ.1 ≤ 2) (hμ₀ : τ.2.1 ∈ macroSet b ns m 3) (hY : τ.2.1 .Y = 0) (i : ℕ) :
+F5C/Lifts.lean:288:    have hK := (xi0_mem hb hm hβ hμ₀ hY hi.1 (macroOf b a 0 Hc)).2
+F5C/Lifts.lean:290:    set ξ := upF b m (macroOf b a 0 Hc) 3 (τ.2.1 + Finsupp.single .Y (τ.1 * m + i)) / dd b
+F5C/Lifts.lean:291:    set μ := omg b (kpr τ.1) (delta (macroOf b a 0 Hc) i (stateOf τ.2.1)) τ.2.2
+F5C/Lifts.lean:338:/-- the macro monomials of column `0` of `n³` number at most `C(b+3, 3)` (multisets of three offsets or none) -/
+F5C/Lifts.lean:339:theorem card_macroSet_Y0 {b ns m : ℕ} :
+F5C/Lifts.lean:340:    ((macroSet b ns m 3).filter (fun μ : Var b ns →₀ ℕ => μ .Y = 0)).card ≤ (b + 3).choose 3 := by
+F5C/Lifts.lean:347:  have hsub : (macroSet b ns m 3).filter (fun μ : Var b ns →₀ ℕ => μ .Y = 0) ⊆ (univ : Finset (Sym (Option (Fin b)) 3)).image g := by
+F5C/Lifts.lean:351:    unfold macroSet at hμ
+F5C/Lifts.lean:354:    · rw [macroMono_Y] at hY
+F5C/Lifts.lean:359:      simp only [macroMono, Finsupp.single_zero, zero_add]
+F5C/Lifts.lean:372:    ∃ L : ℕ → ℕ, (∀ i, L i < 4 * (b - 1)) ∧ LiftOk ns b m (macroOf b (designStrs b M₀) L Hc) η := by
+F5C/Lifts.lean:382:    range 3 ×ˢ (((macroSet b ns m 3).filter (fun μ : Var b ns →₀ ℕ => μ .Y = 0)) ×ˢ range b)
+F5C/Lifts.lean:419:    have h1 := Lifts.card_macroSet_Y0 (b := b) (ns := ns) (m := m)
+F5C/Lifts.lean:456:  simp only [Lifts.delta_macroOf_L (L := liftOf b Δ')]
+F5C/Lifts.lean:471:    (Hc : ℕ) : LiftOk ns b m (macroOf b (designStrs b M₀) (fun _ => 0) Hc) 0 := by
+F5C/Lifts.lean:476:      (fun i => ¬ (b - 1) ∣ delta (macroOf b (designStrs b M₀) (fun _ => 0) Hc) i (stateOf μ₀)),
+F5C/Lifts.lean:477:      ((piSl b m (macroOf b (designStrs b M₀) (fun _ => 0) Hc) 3 (μ₀ + Finsupp.single .Y (β * m + i)) c : ℚ)
+F5C/Lifts.lean:479:        - omg b (kpr β) (delta (macroOf b (designStrs b M₀) (fun _ => 0) Hc) i (stateOf μ₀)) c) = 0 := by
+F5C/Lifts.lean:482:    obtain ⟨hdvd, hK⟩ := Lifts.xi0_mem hb hm8 hβ hμ₀ hY hi.1 (macroOf b (designStrs b M₀) (fun _ => 0) Hc)
+F5C/Design.lean:43:/-- the formal key of a macro monomial: column, then the nominal offset sum -/
+F5C/Design.lean:512:lemma des_mpos_macro {b ns V : ℕ} {x : ℕ → ℕ} (E : HighExp ns) (s : Var b ns →₀ ℕ)
+F5C/Design.lean:513:    (hm : macroPart s = s) : mpos V x E s = s .Y * V + ∑ j : Fin b, s (.Z j) * x j := by
+F5C/Design.lean:516:    rw [← hm]; unfold macroPart; rw [Finsupp.filter_apply]; simp [hv]
+F5C/Design.lean:566:/-- in the chamber the order of the positions of macro monomials is the formal order
+F5C/Design.lean:570:    (hm : macroPart s = s) (hm' : macroPart s' = s') :
+F5C/Design.lean:572:  rw [des_mpos_macro E s hm, des_mpos_macro E s' hm']
+F5C/Interior.lean:233:#print axioms bandBounds
+F5C/Interior.lean:234:#print axioms modified
+F5C/Main.lean:10:The order of the choices of PROOF §9, as definitions of `b` alone.  Every size is behind an `irreducible_def`
+F5C/Main.lean:11:(F5-D10) so that no elaboration ever unfolds `4^b`-sized numerals.  F5-D8: the length class of the leading
+F5C/Main.lean:23:noncomputable irreducible_def M0 (b : ℕ) : ℕ :=
+F5C/Main.lean:34:  (((r : ℤ) - ∑ i ∈ range (mm b), ((macroOf b (strs b) (fun _ => 0) 0).C i
+F5C/Main.lean:35:      + ∑ j : Fin b, (macroOf b (strs b) (fun _ => 0) 0).Dm i j)) % ((b : ℤ) - 1)).toNat
+F5C/Main.lean:40:    LiftOk 0 b (mm b) (macroOf b (strs b) L (HcOf b r)) (etaQ b))
+F5C/Main.lean:47:      LiftOk 0 b (mm b) (macroOf b (strs b) (liftsOf b r) (HcOf b r)) (etaQ b) :=
+F5C/Main.lean:50:/-- the macro data `𝔪_r` -/
+F5C/Main.lean:51:noncomputable def Mr (b r : ℕ) : Macro b := macroOf b (strs b) (liftsOf b r) (HcOf b r)
+F5C/Main.lean:66:noncomputable def etaRef (b : ℕ) (ν : Fin (nsw b)) : Bool := decide ((ν : ℕ) % (2 * JJ b) < JJ b)
+F5C/Main.lean:91:noncomputable irreducible_def V0 (b : ℕ) : ℕ :=
+F5C/Main.lean:95:noncomputable irreducible_def KK (b : ℕ) : ℕ :=
+F5C/Main.lean:192:  decide ((max (a ((ν : ℕ) / (2 * JJ b) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * JJ b) ∧
+F5C/Main.lean:232:  have h1 := hconv (fun n => decide (n % (2 * J) < J) = true ∧
+F5C/Main.lean:233:      decide ((max (a (n / (2 * J) + 1)) 0).toNat ≤ n % (2 * J) ∧
+F5C/Main.lean:235:  have h2 := hconv (fun n => decide (n % (2 * J) < J) = false ∧
+F5C/Main.lean:236:      decide ((max (a (n / (2 * J) + 1)) 0).toNat ≤ n % (2 * J) ∧
+F5C/Main.lean:239:      = ∑ ν ∈ univ.filter (fun ν : Fin (nsw b) => decide ((ν : ℕ) % (2 * J) < J) = true ∧
+F5C/Main.lean:240:        decide ((max (a ((ν : ℕ) / (2 * J) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * J) ∧
+F5C/Main.lean:243:      = ∑ ν ∈ univ.filter (fun ν : Fin (nsw b) => decide ((ν : ℕ) % (2 * J) < J) = false ∧
+F5C/Main.lean:244:        decide ((max (a ((ν : ℕ) / (2 * J) + 1)) 0).toNat ≤ (ν : ℕ) % (2 * J) ∧
+F5C/Main.lean:258:  have s1 : ∑ q ∈ range (2 * J), (if decide ((c * (2 * J) + q) % (2 * J) < J) = true ∧
+F5C/Main.lean:259:      decide ((max (a ((c * (2 * J) + q) / (2 * J) + 1)) 0).toNat ≤ (c * (2 * J) + q) % (2 * J) ∧
+F5C/Main.lean:269:    · rw [if_pos hq1, if_pos (by simp only [decide_eq_true_eq, decide_eq_false_iff_not]; omega)]
+F5C/Main.lean:270:    · rw [if_neg hq1, if_neg (by simp only [decide_eq_true_eq, decide_eq_false_iff_not]; omega)]
+F5C/Main.lean:271:  have s2 : ∑ q ∈ range (2 * J), (if decide ((c * (2 * J) + q) % (2 * J) < J) = false ∧
+F5C/Main.lean:272:      decide ((max (a ((c * (2 * J) + q) / (2 * J) + 1)) 0).toNat ≤ (c * (2 * J) + q) % (2 * J) ∧
+F5C/Main.lean:283:    · rw [if_pos hq1, if_pos (by simp only [decide_eq_true_eq, decide_eq_false_iff_not]; omega)]
+F5C/Main.lean:284:    · rw [if_neg hq1, if_neg (by simp only [decide_eq_true_eq, decide_eq_false_iff_not]; omega)]
+F5C/Compare.lean:19:  ∑ μ ∈ ((macroSet b ns m j).erase (topM b m j)).filter (fun μ => μ .Y = a),
+F5C/Compare.lean:30:    macroMono (ns := ns) a f .Y = a := by
+F5C/Compare.lean:31:  unfold macroMono
+F5C/Compare.lean:37:    macroMono (ns := ns) a f (.Z l) = (univ.filter (fun i => f i = some l)).card := by
+F5C/Compare.lean:38:  unfold macroMono
+F5C/Compare.lean:47:    (hv : isMacroVar v = false) : macroMono (ns := ns) a f v = 0 := by
+F5C/Compare.lean:48:  unfold macroMono
+F5C/Compare.lean:59:    macroMono (ns := ns) a f + Finsupp.single .Y c = macroMono (a + c) f := by
+F5C/Compare.lean:60:  unfold macroMono
+F5C/Compare.lean:64:    macroMono (ns := ns) (q := q) (j := j) a (fun _ => none) = Finsupp.single .Y a := by
+F5C/Compare.lean:65:  unfold macroMono; simp
+F5C/Compare.lean:68:    μ ∈ macroSet q ns m j ↔ (∃ a < j * (m + 1), ∃ f : Fin j → Option (Fin q), macroMono a f = μ) ∨
+F5C/Compare.lean:70:  unfold macroSet
+F5C/Compare.lean:81:    macroMono (ns := ns) a f ∈ macroSet q ns m j := cmp_mem.2 (Or.inl ⟨a, ha, f, rfl⟩)
+F5C/Compare.lean:84:    Finsupp.single (Var.Y : Var q ns) a ∈ macroSet q ns m j := by
+F5C/Compare.lean:89:lemma cmp_label {q m j : ℕ} {μ : Var q ns →₀ ℕ} (h : μ ∈ macroSet q ns m j) {v : Var q ns}
+F5C/Compare.lean:95:lemma cmp_Y_le {q m j : ℕ} {μ : Var q ns →₀ ℕ} (h : μ ∈ macroSet q ns m j) : μ .Y ≤ j * (m + 1) := by
+F5C/Compare.lean:100:lemma cmp_top_iff {q m j : ℕ} {μ : Var q ns →₀ ℕ} (h : μ ∈ macroSet q ns m j) :
+F5C/Compare.lean:110:lemma cmp_col_form {q m j : ℕ} {μ : Var q ns →₀ ℕ} (h : μ ∈ macroSet q ns m j) (hY : μ .Y < j * (m + 1)) :
+F5C/Compare.lean:111:    ∃ f : Fin j → Option (Fin q), μ = macroMono 0 f + Finsupp.single .Y (μ .Y) := by
+F5C/Compare.lean:116:lemma cmp_zdeg {q m j : ℕ} {μ : Var q ns →₀ ℕ} (h : μ ∈ macroSet q ns m j) : zdeg μ ≤ j := by
+F5C/Compare.lean:167:    (hs : s ∈ macroSet b ns m j) : tsum b s ≤ 1 - eps0 b := by
+F5C/Compare.lean:174:/-- the formal key of a macro monomial -/
+F5C/Compare.lean:185:    (h : μ ∈ macroSet b ns m j) (h' : μ' ∈ macroSet b ns m j) (ht : tsum b μ = tsum b μ') :
+F5C/Compare.lean:197:    (h : μ ∈ macroSet b ns m j) (h' : μ' ∈ macroSet b ns m j) (hY : μ .Y = μ' .Y)
+F5C/Compare.lean:207:    (h : μ ∈ macroSet b ns m j) (h' : μ' ∈ macroSet b ns m j) (hk : cmpKey μ = cmpKey μ') : μ = μ' := by
+F5C/Compare.lean:214:    ((macroSet b ns m j).filter (fun μ' => flt μ μ')).Nonempty :=
+F5C/Compare.lean:218:    succM b m j μ ∈ macroSet b ns m j ∧ flt μ (succM b m j μ) ∧
+F5C/Compare.lean:219:      ∀ μ' ∈ macroSet b ns m j, flt μ μ' → cmpKey (succM b m j μ) ≤ cmpKey μ' := by
+F5C/Compare.lean:222:  obtain ⟨h1, h2⟩ := Classical.choose_spec (((macroSet b ns m j).filter (fun μ' => flt μ μ')).exists_min_image
+F5C/Compare.lean:228:    (hν : ν ∈ macroSet b ns m j) (hf : flt μ ν)
+F5C/Compare.lean:229:    (hmin : ∀ μ' ∈ macroSet b ns m j, flt μ μ' → cmpKey ν ≤ cmpKey μ') : succM b m j μ = ν := by
+F5C/Compare.lean:248:    (ht : InBox b (rho b) (fun j => t j)) {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m j)
+F5C/Compare.lean:282:/-- the column `a` of the macro monomials of `n^j` (top removed) -/
+F5C/Compare.lean:284:  ((macroSet b ns m j).erase (topM b m j)).filter (fun μ => μ .Y = a)
+F5C/Compare.lean:287:    μ ∈ cmpCol (ns := ns) b m j a ↔ μ ∈ macroSet b ns m j ∧ μ .Y = a := by
+F5C/Compare.lean:299:    {ν : Var b ns →₀ ℕ} (hν : ν ∈ macroSet b ns m j) (hν1 : toLex (a, θ) ≤ cmpKey ν)
+F5C/Compare.lean:300:    (hν2 : ∀ μ' ∈ macroSet b ns m j, toLex (a, θ) ≤ cmpKey μ' → cmpKey ν ≤ cmpKey μ') (t : ℕ → ℚ) :
+F5C/Compare.lean:304:  have memD : ∀ μ, μ ∈ D ↔ μ ∈ macroSet b ns m j ∧ μ .Y = a ∧ tsum b μ < θ := by
+F5C/Compare.lean:368:    (hθ : 0 < θ) {ν : Var b ns →₀ ℕ} (hν : ν ∈ macroSet b ns m j) (hνY : ν .Y = a) (hνt : tsum b ν = θ)
+F5C/Compare.lean:381:  have hν : Finsupp.single (Var.Y : Var b ns) (a + 1) ∈ macroSet b ns m j := cmp_single_mem (by omega)
+F5C/Compare.lean:396:    (h0 : μ₀ ∈ macroSet b ns m j) (hY0 : μ₀ .Y = 0) {a : ℕ} (ha : a < j * (m + 1)) (t : ℕ → ℚ) :
+F5C/Compare.lean:402:  have hY1 : Finsupp.single (Var.Y : Var b ns) 1 ∈ macroSet b ns m j := cmp_single_mem (by omega)
+F5C/Compare.lean:408:  have hback : ∀ μ' ∈ macroSet b ns m j, μ' .Y = a →
+F5C/Compare.lean:409:      ∃ μ'' ∈ macroSet b ns m j, μ'' .Y = 0 ∧ tsum b μ'' = tsum b μ' := by
+F5C/Compare.lean:412:    refine ⟨macroMono 0 f, cmp_mono_mem hpos f, cmp_mono_Y 0 f, ?_⟩
+F5C/Compare.lean:419:    have hν' : ν + Finsupp.single Var.Y a ∈ macroSet b ns m j := by
+F5C/Compare.lean:476:  have h1 := Int.emod_nonneg (∑ μ' ∈ (macroSet b ns m j).filter (fun μ' => flt μ μ'),
+F5C/Compare.lean:478:  have h2 := Int.emod_lt_of_pos (∑ μ' ∈ (macroSet b ns m j).filter (fun μ' => flt μ μ'),
+F5C/Compare.lean:506:  have hcol : ((macroSet b ns m j).erase (topM b m j)).filter (fun μ => μ .Y = a) = cmpCol (ns := ns) b m j a :=
+F5C/Compare.lean:536:    tsumAt b t (macroMono (ns := ns) a f) = ∑ i, (f i).elim 0 (fun k => t k) := by
+F5C/Compare.lean:635:  macroMono (j := 2) a ![some ⟨k, hk⟩, none]
+F5C/Compare.lean:639:  macroMono (j := 2) a ![some ⟨0, hb⟩, some ⟨0, hb⟩]
+F5C/Compare.lean:647:/-- the partial sums `S(θ)` of a bulk square column at the thresholds -/
+F5C/Compare.lean:692:  have hCm : ∀ μ ∈ C, μ ∈ macroSet b ns m 2 ∧ μ .Y = col := fun μ hμ => (cmp_mem_col hcol).1 hμ
+F5C/Compare.lean:713:      · simp only [hz, decide_true, ne_eq, not_true_eq_false, if_false, if_true]
+F5C/Compare.lean:716:      · simp only [hz, decide_false, ne_eq, not_true_eq_false, if_false, Bool.false_eq_true]
+F5C/Compare.lean:723:  -- partial sums at the thresholds
+F5C/Compare.lean:869:      = ∑ μ ∈ ((macroSet b ns m 3).erase (topM b m 3)).filter (fun μ => μ .Y = col),
+F5C/Compare.lean:884:/-- the lift condition `(Lift_η)` of Lemma 7.3: for every band `β`, formal gap (macro monomial `μ₀` of column
+F5C/Compare.lean:887:  ∀ β ≤ 2, ∀ μ₀ ∈ macroSet b ns m 3, μ₀ .Y = 0 → ∀ c < b,
+F5C/Compare.lean:1129:    refine ⟨macroMono 0 f, (cmp_mem_col hpos).2 ⟨cmp_mono_mem hpos f, cmp_mono_Y 0 f⟩, ?_⟩
+F5C/Compare.lean:1329:    delta (macroOf b a L Hc) i l = ups b * ((a l (i - 1) + (b - 1) - a l i) % (b - 1)) % (b - 1) := by
+F5C/Compare.lean:1330:  have h := (cst_macroOf hb a ha L Hc i l hl).2 hi
+F5C/Compare.lean:1351:    ∑ δ ∈ Icc 1 (b - 2), |(((Ico 1 m).filter (fun i => delta (macroOf b a L Hc) i l = δ)).card : ℚ) - 2 * M₀|
+F5C/Compare.lean:1352:      + ((Ico 1 m).filter (fun i => delta (macroOf b a L Hc) i l = 0)).card ≤ 2 * ((b : ℚ) - 1) - 1 := by
+F5C/Compare.lean:1359:  have hcnt : ∀ e < p, ((Ico 1 m).filter (fun i => delta (macroOf b a L Hc) i l = e)).card
+F5C/Compare.lean:1372:  have hsum : ∑ δ ∈ Icc 1 (b - 2), |(((Ico 1 m).filter (fun i => delta (macroOf b a L Hc) i l = δ)).card : ℚ)
+F5C/Compare.lean:1390:  have h0 : ((Ico 1 m).filter (fun i => delta (macroOf b a L Hc) i l = 0)).card = diffCount p (a l) m 0 := by
+F5C/Compare.lean:1453:    (hlift : LiftOk ns b m (macroOf b (designStrs b M₀) L Hc) η)
+F5C/Compare.lean:1455:    ∑ c ∈ range b, |Fcnt ns b m (macroOf b (designStrs b M₀) L Hc) t c - Fid b m t c|
+F5C/Compare.lean:1464:  set M := macroOf b (designStrs b M₀) L Hc with hMdef
+F5C/Compare.lean:1471:    · exact (cst_macroOf hb _ ha L Hc i l hl).1
+F5C/Compare.lean:1472:    · rw [hcstb i l (by omega), (cst_macroOf hb _ ha L Hc i b le_rfl).1]
+F5C/Compare.lean:1474:  have hMB : MacroBounds b m M := macroOf_bounds hb _ L hL Hc hHc
+F5C/Switch.lean:17:/-- the local criterion of F5-D2 for the sites moved by switch `ν₀` -/
+F5C/Macro.lean:4:# The macro root: coefficients, states, bulk fractions, signs, lifts, slopes
+F5C/Macro.lean:28:def macroOf (b : ℕ) (a : Strs) (L : ℕ → ℕ) (Hc : ℕ) : Macro b where
+F5C/Macro.lean:35:/-- the bounds of Lemma 3.6's hypotheses (they hold for `macroOf`, `L i < 4p`) -/
+F5C/Macro.lean:40:theorem macroOf_bounds {b m : ℕ} (hb : 20 ≤ b) (a : Strs) (L : ℕ → ℕ) (hL : ∀ i, L i < 4 * (b - 1))
+F5C/Macro.lean:41:    (Hc : ℕ) (hHc : Hc < b - 1) : MacroBounds b m (macroOf b a L Hc) := by
+F5C/Macro.lean:45:  · simp only [macroOf]
+F5C/Macro.lean:54:  · simp only [macroOf, dres]
+F5C/Macro.lean:64:/-- `(2p/d)·υ ≡ 1 (mod p)` (own proof, so that `cst_macroOf` does not depend on `twoP_mul_ups`) -/
+F5C/Macro.lean:75:/-- the state of `macroOf` modulo `p` (Lemma 4.3, first congruence): `c_i ≡ υ a^{(l)}_i` -/
+F5C/Macro.lean:76:theorem cst_macroOf_zmod {b : ℕ} (hb : 20 ≤ b) (a : Strs) (L : ℕ → ℕ) (Hc i l : ℕ) (hl : l ≤ b) :
+F5C/Macro.lean:77:    ((cst (macroOf b a L Hc) i l : ℤ) : ZMod (b - 1)) = ((ups b * a l i : ℕ) : ZMod (b - 1)) := by
+F5C/Macro.lean:110:  have hC : (((macroOf b a L Hc).C i : ℤ) : ZMod (b - 1))
+F5C/Macro.lean:112:    simp only [macroOf]
+F5C/Macro.lean:116:  have hD : ∀ i' (j : Fin b), (((macroOf b a L Hc).Dm i' j : ℤ) : ZMod (b - 1)) = Δ i' j := by
+F5C/Macro.lean:118:    simp only [macroOf]
+F5C/Macro.lean:124:  have hsum : ∑ x : Fin b, ((if (x : ℕ) < l then (((macroOf b a L Hc).Dm i x : ℤ) : ZMod (b - 1))
+F5C/Macro.lean:125:        else if i = 0 then 0 else (((macroOf b a L Hc).Dm (i - 1) x : ℤ) : ZMod (b - 1))))
+F5C/Macro.lean:128:    have e1 : ∀ x : Fin b, ((if (x : ℕ) < l then (((macroOf b a L Hc).Dm i x : ℤ) : ZMod (b - 1))
+F5C/Macro.lean:129:        else if i = 0 then 0 else (((macroOf b a L Hc).Dm (i - 1) x : ℤ) : ZMod (b - 1))))
+F5C/Macro.lean:147:theorem cst_macroOf {b : ℕ} (hb : 20 ≤ b) (a : Strs) (ha : ∀ l i, a l i < b - 1) (L : ℕ → ℕ) (Hc i l : ℕ)
+F5C/Macro.lean:149:    ((twoP b : ℤ) * cst (macroOf b a L Hc) i l) % ((b : ℤ) - 1) = a l i ∧
+F5C/Macro.lean:150:      (1 ≤ i → ((cst (macroOf b a L Hc) (i - 1) l - cst (macroOf b a L Hc) i l) % ((b : ℤ) - 1))
+F5C/Macro.lean:155:  · have hz : (((twoP b : ℤ) * cst (macroOf b a L Hc) i l : ℤ) : ZMod (b - 1)) = ((a l i : ℤ) : ZMod (b - 1)) := by
+F5C/Macro.lean:157:      rw [cst_macroOf_zmod hb a L Hc i l hl]
+F5C/Macro.lean:169:    rw [cst_macroOf_zmod hb a L Hc (i - 1) l hl, cst_macroOf_zmod hb a L Hc i l hl]
+F5C/Macro.lean:174:/-- formal order on macro monomials: column, then nominal offset sum -/
+F5C/Macro.lean:177:noncomputable instance {b ns : ℕ} (s s' : Var b ns →₀ ℕ) : Decidable (flt s s') := Classical.dec _
+F5C/Macro.lean:179:/-- the state interval of the gap above a macro monomial: the number of offsets at or below it -/
+F5C/Macro.lean:183:/-- the upper fraction (numerator mod `d^j`) of `n₀^j` above the macro monomial `μ` -/
+F5C/Macro.lean:185:  ((∑ μ' ∈ (macroSet b ns m j).filter (fun μ' => flt μ μ'),
+F5C/Macro.lean:196:  decide (∃ μ' ∈ macroSet b ns m j, ∃ s ≤ j, ¬ flt μ μ' ∧ kappa b m M j s μ' < 0 ∧
+F5C/Macro.lean:197:    ∀ μ'' ∈ macroSet b ns m j, ∀ s'' ≤ j, ¬ flt μ μ'' →
+F5C/Macro.lean:204:/-- the formal successor of `μ` among the macro monomials of `n^j` -/
+F5C/Macro.lean:206:  if h : ((macroSet b ns m j).filter (fun μ' => flt μ μ')).Nonempty then
+F5C/Macro.lean:207:    Classical.choose (((macroSet b ns m j).filter (fun μ' => flt μ μ')).exists_min_image
+F5C/Macro.lean:211:/-- the top macro monomial `Y^{j(m+1)}` -/
+F5C/Macro.lean:222:/-- **the limiting count map** `F(t)` of formula (7.1): both powers, all gaps between macro sites -/
+F5C/Macro.lean:224:  ∑ j ∈ ({2, 3} : Finset ℕ), ∑ μ ∈ (macroSet b ns m j).erase (topM b m j),
+F5C/Macro.lean:241:With `φ` the indicator of the macro monomials above `μ` it is the upper mass of `f` above `μ`. -/
+F5C/Macro.lean:378:/-! ### The macro root as `R + P₀ + P₁` -/
+F5C/Macro.lean:455:/-! ### The upper-mass weight of a macro monomial and the column states -/
+F5C/Macro.lean:485:@[simp] theorem eY_apply_Y (k : ℕ) : (eY (b := b) (ns := ns) k) .Y = k := by simp [eY]
+F5C/Macro.lean:486:@[simp] theorem eY_apply_Z (k : ℕ) (j : Fin b) : (eY (b := b) (ns := ns) k) (.Z j) = 0 := by simp [eY]
+F5C/Macro.lean:487:@[simp] theorem eZ_apply_Y (j : Fin b) : (eZ (ns := ns) j) .Y = 0 := by simp [eZ]
+F5C/Macro.lean:494:@[simp] theorem tsum_eY (k : ℕ) : tsum b (eY (b := b) (ns := ns) k) = 0 := by simp [tsum]
+F5C/Macro.lean:496:@[simp] theorem tsum_eZ (j : Fin b) : tsum b (eZ (ns := ns) j) = t0 b j := by
+F5C/Macro.lean:503:theorem eY_mem_macroSet {m j k : ℕ} (hk : k ≤ j * (m + 1)) : eY (b := b) (ns := ns) k ∈ macroSet b ns m j := by
+F5C/Macro.lean:504:  unfold macroSet
+F5C/Macro.lean:508:    · simp [macroMono, eY]
+F5C/Macro.lean:513:theorem eYZ_mem_macroSet {m j k : ℕ} (hj : 1 ≤ j) (hk : k < j * (m + 1)) (l : Fin b) :
+F5C/Macro.lean:514:    eY (b := b) (ns := ns) k + eZ l ∈ macroSet b ns m j := by
+F5C/Macro.lean:515:  unfold macroSet
+F5C/Macro.lean:518:  simp only [macroMono, eY, eZ]
+F5C/Macro.lean:527:/-- the indicator of the macro monomials of `n^j` above `μ` -/
+F5C/Macro.lean:529:  if s ∈ macroSet b ns m j ∧ flt μ s then 1 else 0
+F5C/Macro.lean:540:  simp only [eY_mem_macroSet hk, true_and, eY_apply_Y, tsum_eY]
+F5C/Macro.lean:549:  simp only [eYZ_mem_macroSet hj hk l, true_and, Finsupp.add_apply, eY_apply_Y, eZ_apply_Y, add_zero,
+F5C/Macro.lean:712:    ((∑ μ' ∈ (macroSet b ns m j).filter (fun μ' => flt μ μ'),
+F5C/Macro.lean:716:  set F := (macroSet b ns m j).filter (fun μ' => flt μ μ')
+F5C/Macro.lean:889:    (hμ : μ ∈ macroSet b ns m 2) (hbulk : BulkSq m (μ .Y)) :
+F5C/Macro.lean:898:  set N := ∑ μ' ∈ (macroSet b ns m 2).filter (fun μ' => flt μ μ'),
+F5C/Macro.lean:951:  set N := ∑ μ' ∈ (macroSet b ns m 3).filter (fun μ' => flt μ μ'),
+F5C/Macro.lean:972:    (hμ : μ ∈ macroSet b ns m 3) (hbulk : BulkCu m (μ .Y)) :
+F5C/Macro.lean:1019:theorem cst_macroOf_lift (a : Strs) (L : ℕ → ℕ) (Hc i l : ℕ) :
+F5C/Macro.lean:1020:    cst (macroOf b a L Hc) i l = cst (macroOf b a 0 Hc) i l + ((b : ℤ) - 1) * L i := by
+F5C/Macro.lean:1021:  unfold cst macroOf; simp; ring
+F5C/Macro.lean:1027:    S0 (ns := ns) b m (macroOf b a L Hc) = S0 b m (macroOf b a 0 Hc) + C ((b : ℚ) - 1) * Tlift b m L := by
+F5C/Macro.lean:1029:  rw [Finset.mul_sum, add_right_comm _ (C ((macroOf b a 0 Hc).Hc : ℚ) * _), ← Finset.sum_add_distrib]
+F5C/Macro.lean:1032:  simp only [macroOf]
+F5C/Macro.lean:1061:      S0 (ns := ns) b m (macroOf b a L Hc) ^ 2 - S0 b m (macroOf b a 0 Hc) ^ 2 = C (dd b : ℚ) * Q := by
+F5C/Macro.lean:1062:  set S := S0 (ns := ns) b m (macroOf b a 0 Hc)
+F5C/Macro.lean:1106:@[simp] theorem zdeg_eY (k : ℕ) : zdeg (eY (b := b) (ns := ns) k) = 0 := by simp [zdeg]
+F5C/Macro.lean:1108:@[simp] theorem zdeg_eZ (j : Fin b) : zdeg (eZ (ns := ns) j) = 1 := by
+F5C/Macro.lean:1339:theorem macroSet2_shape {m : ℕ} {μ : Var b ns →₀ ℕ} (h : μ ∈ macroSet b ns m 2) :
+F5C/Macro.lean:1342:  unfold macroSet at h
+F5C/Macro.lean:1347:    simp only [macroMono, Fin.sum_univ_two]
+F5C/Macro.lean:1355:/-- the sign data of the macro coefficients, in `ℚ` -/
+F5C/Macro.lean:1356:theorem macroBounds_q {b m : ℕ} {M : Macro b} (hM : MacroBounds b m M) :
+F5C/Macro.lean:1396:/-- among the macro monomials of `n²`, the single offsets are exactly those with `τ ∈ [t⁰_0, t⁰_q]` -/
+F5C/Macro.lean:1397:theorem zdeg_one_iff {b m : ℕ} (hb : 20 ≤ b) {ν : Var b ns →₀ ℕ} (hν : ν ∈ macroSet b ns m 2) :
+F5C/Macro.lean:1401:  rcases macroSet2_shape hν with rfl | ⟨a, _, rfl | ⟨j, rfl⟩ | ⟨j, l, rfl⟩⟩
+F5C/Macro.lean:1456:    {ν : Var b ns →₀ ℕ} (hν : ν ∈ macroSet b ns m 2) (hbulk : BulkSq m (ν .Y)) (hz : zdeg ν ≠ 1) :
+F5C/Macro.lean:1458:  obtain ⟨hCq, _⟩ := macroBounds_q hM
+F5C/Macro.lean:1468:  rcases macroSet2_shape hν with rfl | ⟨a, _, rfl | ⟨j, rfl⟩ | ⟨j, l, rfl⟩⟩
+F5C/Macro.lean:1496:  obtain ⟨_, hDq⟩ := macroBounds_q hM
+F5C/Macro.lean:1519:    {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m 2) (hbulk : BulkSq m (μ .Y)) :
+F5C/Macro.lean:1523:  obtain ⟨hCq, hDq⟩ := macroBounds_q hM
+F5C/Macro.lean:1538:  rcases macroSet2_shape hμ with htop | ⟨a, ha, h0 | ⟨j0, h1⟩ | ⟨j0, l0, h2⟩⟩
+F5C/Macro.lean:1587:    {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m 2) (hbulk : BulkSq m (μ .Y)) :
+F5C/Macro.lean:1588:    sgnTop b m M 2 μ = decide (zdeg μ = 1) := by
+F5C/Macro.lean:1596:  rw [decide_eq_decide]
+F5C/Macro.lean:1615:    rcases macroSet2_shape hμ with rfl | ⟨a, _, rfl | ⟨j0, rfl⟩ | ⟨j0, l0, rfl⟩⟩
+F5C/Macro.lean:1639:    {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m 2) (hbulk : BulkSq m (μ .Y)) :
+F5C/Macro.lean:1645:(`L_{i} ≤ L_{i−1} + 4p`, e.g. every `L i < 4p`), without the macro-set hypothesis; `upF_lift` is this
+F5C/Macro.lean:1650:    (upF b m (macroOf b a L Hc) 3 μ / dd b) % dd b ^ 2
+F5C/Macro.lean:1651:      = (upF b m (macroOf b a 0 Hc) 3 μ / dd b
+F5C/Macro.lean:1657:  obtain ⟨zL, wL, hzL, -, hupL⟩ := upF_cu_core hb hm (macroOf b a L Hc) hbulk
+F5C/Macro.lean:1658:  obtain ⟨z0, w0, hz0, -, hup0⟩ := upF_cu_core hb hm (macroOf b a 0 Hc) hbulk
+F5C/Macro.lean:1660:  have hWt : ∀ ψ : (Var b ns →₀ ℕ) → ℚ, Wt ψ (S0 b m (macroOf b a L Hc) ^ 2)
+F5C/Macro.lean:1661:      = Wt ψ (S0 b m (macroOf b a 0 Hc) ^ 2) + (dd b : ℚ) * Wt ψ Q := by
+F5C/Macro.lean:1670:      have hW : W1c m (macroOf b a L Hc) μ = W1c m (macroOf b a 0 Hc) μ + (dd b : ℚ) * (y1 + y2 - y3 - y4) := by
+F5C/Macro.lean:1675:    cst_macroOf_lift a L Hc (μ .Y % m - 1) (stateOf μ), cst_macroOf_lift a L Hc (μ .Y % m) (stateOf μ), hz]
+F5C/Macro.lean:1678:  set X0 : ℤ := 3 * (kpr (μ .Y / m) : ℤ) * (cst (macroOf b a 0 Hc) (μ .Y % m - 1) (stateOf μ)
+F5C/Macro.lean:1679:      - cst (macroOf b a 0 Hc) (μ .Y % m) (stateOf μ)) + 3 * (dd b : ℤ) * z0 + (dd b : ℤ) ^ 2 * w0
+F5C/Macro.lean:1681:  have h1 : 0 ≤ (3 * (kpr (μ .Y / m) : ℤ) * (cst (macroOf b a 0 Hc) (μ .Y % m - 1) (stateOf μ)
+F5C/Macro.lean:1682:      + ((b : ℤ) - 1) * L (μ .Y % m - 1) - (cst (macroOf b a 0 Hc) (μ .Y % m) (stateOf μ)
+F5C/Macro.lean:1693:      - (3 * (kpr (μ .Y / m) : ℤ) * (cst (macroOf b a 0 Hc) (μ .Y % m - 1) (stateOf μ)
+F5C/Macro.lean:1694:      + ((b : ℤ) - 1) * L (μ .Y % m - 1) - (cst (macroOf b a 0 Hc) (μ .Y % m) (stateOf μ)
+F5C/Macro.lean:1709:    {μ : Var b ns →₀ ℕ} (_hμ : μ ∈ macroSet b ns m 3) (hbulk : BulkCu m (μ .Y))
+F5C/Macro.lean:1711:    (upF b m (macroOf b a L Hc) 3 μ / dd b) % dd b ^ 2
+F5C/Macro.lean:1712:      = (upF b m (macroOf b a 0 Hc) 3 μ / dd b
+F5C/Expansion.lean:8:The sites of `n^j` are the monomials of `npoly ^ j` together with all macro monomials of `n^j` (zero
+F5C/Expansion.lean:25:  ((npoly b m M H ^ j).support ∪ macroSet b ns m j) \ dropSet b m ns j
+F5C/Expansion.lean:511:theorem macroPart_apply (s : Var q ns →₀ ℕ) (v : Var q ns) :
+F5C/Expansion.lean:512:    macroPart s v = if isMacroVar v = true then s v else 0 := rfl
+F5C/Expansion.lean:514:@[simp] theorem macroPart_Y (s : Var q ns →₀ ℕ) : macroPart s .Y = s .Y := by
+F5C/Expansion.lean:515:  simp [macroPart_apply, isMacroVar]
+F5C/Expansion.lean:516:@[simp] theorem macroPart_Z (s : Var q ns →₀ ℕ) (j : Fin q) : macroPart s (.Z j) = s (.Z j) := by
+F5C/Expansion.lean:517:  simp [macroPart_apply, isMacroVar]
+F5C/Expansion.lean:518:theorem macroPart_lab (s : Var q ns →₀ ℕ) {v : Var q ns} (hv : IsLab v) : macroPart s v = 0 := by
+F5C/Expansion.lean:519:  cases v <;> simp_all [IsLab, macroPart_apply, isMacroVar]
+F5C/Expansion.lean:521:theorem labelPart_apply (s : Var q ns →₀ ℕ) (v : Var q ns) : labelPart s v = s v - macroPart s v := by
+F5C/Expansion.lean:524:theorem macroPart_le (s : Var q ns →₀ ℕ) (v : Var q ns) : macroPart s v ≤ s v := by
+F5C/Expansion.lean:525:  cases v <;> simp [macroPart_apply, isMacroVar]
+F5C/Expansion.lean:527:theorem mono_split (s : Var q ns →₀ ℕ) : macroPart s + labelPart s = s := by
+F5C/Expansion.lean:528:  ext v; rw [Finsupp.add_apply, labelPart_apply]; have := macroPart_le s v; omega
+F5C/Expansion.lean:530:theorem macroPart_idem (s : Var q ns →₀ ℕ) : macroPart (macroPart s) = macroPart s := by
+F5C/Expansion.lean:531:  ext v; cases v <;> simp [macroPart_apply, isMacroVar]
+F5C/Expansion.lean:533:@[simp] theorem zdeg_macroPart (s : Var q ns →₀ ℕ) : zdeg (macroPart s) = zdeg s := by simp [zdeg]
+F5C/Expansion.lean:534:@[simp] theorem ldeg_macroPart (s : Var q ns →₀ ℕ) : ldeg (macroPart s) = 0 := by
+F5C/Expansion.lean:535:  simp [ldeg, macroPart_lab _ (v := .T) trivial, fun ν => macroPart_lab s (v := .lo ν) trivial,
+F5C/Expansion.lean:536:    fun ν => macroPart_lab s (v := .hi ν) trivial, fun ν => macroPart_lab s (v := .U ν) trivial,
+F5C/Expansion.lean:537:    fun ν => macroPart_lab s (v := .Vv ν) trivial, fun ν => macroPart_lab s (v := .Ww ν) trivial]
+F5C/Expansion.lean:538:@[simp] theorem ldeg_labelPart (s : Var q ns →₀ ℕ) : ldeg (labelPart s) = ldeg s := by
+F5C/Expansion.lean:539:  have := ldeg_add (macroPart s) (labelPart s); rw [mono_split, ldeg_macroPart] at this; omega
+F5C/Expansion.lean:540:@[simp] theorem zdeg_labelPart (s : Var q ns →₀ ℕ) : zdeg (labelPart s) = 0 := by
+F5C/Expansion.lean:541:  have := zdeg_add (macroPart s) (labelPart s); rw [mono_split, zdeg_macroPart] at this; omega
+F5C/Expansion.lean:542:@[simp] theorem labelPart_Y (s : Var q ns →₀ ℕ) : labelPart s .Y = 0 := by simp [labelPart_apply]
+F5C/Expansion.lean:549:/-- a macro monomial is determined by its `Y`- and `Z`-entries -/
+F5C/Expansion.lean:550:theorem macro_ext {μ μ' : Var q ns →₀ ℕ} (hμ : macroPart μ = μ) (hμ' : macroPart μ' = μ')
+F5C/Expansion.lean:556:  | _ => rw [← hμ, ← hμ', macroPart_lab μ (by trivial), macroPart_lab μ' (by trivial)]
+F5C/Expansion.lean:558:@[simp] theorem mpos_zero (V : ℕ) (x : ℕ → ℕ) (E : HighExp ns) : mpos V x E (0 : Var q ns →₀ ℕ) = 0 := by
+F5C/Expansion.lean:561:@[simp] theorem mpos_single (V : ℕ) (x : ℕ → ℕ) (E : HighExp ns) (v : Var q ns) (k : ℕ) :
+F5C/Expansion.lean:586:/-- the macro form of a macro monomial -/
+F5C/Expansion.lean:587:theorem macro_form {μ : Var q ns →₀ ℕ} (hμ : macroPart μ = μ) :
+F5C/Expansion.lean:594:  | _ => rw [← hμ, macroPart_lab μ (by trivial)]; simp [Finsupp.single_apply]
+F5C/Expansion.lean:596:theorem mpos_macro (V : ℕ) (x : ℕ → ℕ) (E : HighExp ns) {μ : Var q ns →₀ ℕ} (hμ : macroPart μ = μ) :
+F5C/Expansion.lean:598:  conv_lhs => rw [macro_form hμ]
+F5C/Expansion.lean:603:    mpos V x E s = mpos V x E (macroPart s) + mpos V x E (labelPart s) := by
+F5C/Expansion.lean:607:/-- the summand of `macroMono` -/
+F5C/Expansion.lean:610:theorem macroMono_eq {j a : ℕ} (f : Fin j → Option (Fin q)) :
+F5C/Expansion.lean:611:    macroMono (ns := ns) a f = Finsupp.single .Y a + ∑ i, gO (f i) := by
+F5C/Expansion.lean:612:  unfold macroMono; congr 1; refine Finset.sum_congr rfl fun i _ => ?_; cases f i <;> rfl
+F5C/Expansion.lean:620:/-- the macro monomials of `macroSet` -/
+F5C/Expansion.lean:621:theorem macroMono_props {j a : ℕ} (f : Fin j → Option (Fin q)) :
+F5C/Expansion.lean:622:    macroPart (macroMono (ns := ns) a f) = macroMono a f ∧ (macroMono (ns := ns) a f) .Y = a ∧
+F5C/Expansion.lean:623:      zdeg (macroMono (ns := ns) a f) ≤ j ∧ ldeg (macroMono (ns := ns) a f) = 0 := by
+F5C/Expansion.lean:624:  rw [macroMono_eq]
+F5C/Expansion.lean:631:      rw [macroPart_lab _ (by trivial), Finsupp.add_apply, Finsupp.finsetSum_apply]
+F5C/Expansion.lean:649:/-! #### Sites: their shape, macro separation from the chamber, (S1) -/
+F5C/Expansion.lean:660:  · unfold macroSet at hs
+F5C/Expansion.lean:663:      have := macroMono_props (ns := ns) (a := a) f; dsimp only at this ⊢; omega
+F5C/Expansion.lean:667:  · unfold macroSet at hs
+F5C/Expansion.lean:670:      have := macroMono_props (ns := ns) (a := a) f
+F5C/Expansion.lean:675:  · unfold macroSet at hs
+F5C/Expansion.lean:678:      have := macroMono_props (ns := ns) (a := a) f
+F5C/Expansion.lean:683:  · unfold macroSet at hs
+F5C/Expansion.lean:686:      have := macroMono_props (ns := ns) (a := a) f; dsimp only at this ⊢; rw [this.2.2.2]; simp
+F5C/Expansion.lean:695:/-- distinct macro monomials (at most three offsets) are `Θ` apart in the chamber (PROOF Definition 6.4,
+F5C/Expansion.lean:697:theorem macro_sep {P Θ V : ℕ} {x : ℕ → ℕ} (hch : Chamber b P Θ V x) (hV : 3 * x (b - 1) + Θ ≤ V)
+F5C/Expansion.lean:698:    (hxm : ∀ j < b, x j ≤ x (b - 1)) (E : HighExp ns) {μ μ' : Var b ns →₀ ℕ} (hμ : macroPart μ = μ)
+F5C/Expansion.lean:699:    (hμ' : macroPart μ' = μ') (hz : zdeg μ ≤ 3) (hz' : zdeg μ' ≤ 3) (hne : μ ≠ μ') :
+F5C/Expansion.lean:701:  rw [mpos_macro V x E hμ, mpos_macro V x E hμ']
+F5C/Expansion.lean:708:      intro h; exact hne (macro_ext hμ hμ' hY fun j => congrFun h j)
+F5C/Expansion.lean:799:  have hμ : macroPart s = topM b m 3 := by
+F5C/Expansion.lean:800:    refine macro_ext (macroPart_idem s) ?_ ?_ fun l => ?_
+F5C/Expansion.lean:801:    · ext v; cases v <;> simp [topM, macroPart_apply, isMacroVar, Finsupp.single_apply]
+F5C/Expansion.lean:826:  by_cases hμ : macroPart s = macroPart s'
+F5C/Expansion.lean:836:  · have hsep := macro_sep hch h.hsep.2.2.2.2.2.1 (hxm_of_sep h.hsep) (hexp m M jmax ns η) (macroPart_idem s) (macroPart_idem s')
+F5C/Expansion.lean:837:      (by rw [zdeg_macroPart]; omega) (by rw [zdeg_macroPart]; omega) hμ
+F5C/Expansion.lean:853:  rw [mpos_topSite, mpos_split V x (hexp m M jmax ns η) s, mpos_macro V x (hexp m M jmax ns η) (macroPart_idem s)]
+F5C/Expansion.lean:854:  simp only [macroPart_Y, macroPart_Z]
+F5C/Expansion.lean:1267:      dropSet b m ns j ⊆ (npoly b m M H ^ j).support ∪ macroSet b ns m j)
+F5C/Expansion.lean:1268:    have h2 : ∑ s ∈ (npoly b m M H ^ j).support ∪ macroSet b ns m j, f s = ∑ s ∈ (npoly b m M H ^ j).support, f s :=
+F5C/Expansion.lean:1462:    · unfold macroSet
+F5C/Expansion.lean:1465:      · rw [Ex.macroMono_eq]; simp [Ex.gO]
+F5C/Expansion.lean:1499:    rw [decide_eq_false_iff_not, not_lt]
+F5C/Expansion.lean:1602:   with `ldeg s = l ≤ j` in `npoly ^ j` is `C(j, l) · coeff_{macroPart s}(n₀^{j−l} Y^{l(m+1)}) ·
+F5C/Expansion.lean:1608:Plus the position bookkeeping the switch lemma needs (macro parts of sites, the sites between two members of
+F5C/Expansion.lean:1616:set_option linter.unusedSectionVars false
+F5C/Expansion.lean:1813:@[simp] theorem ldegHom_apply (s : Var q ns →₀ ℕ) : ldegHom s = ldeg s := rfl
+F5C/Expansion.lean:1815:/-- the macro degree `Y`-degree + `Z`-degree -/
+F5C/Expansion.lean:1823:@[simp] theorem macHom_apply (s : Var q ns →₀ ℕ) : macHom s = macDeg s := rfl
+F5C/Expansion.lean:1861:theorem macroPart_apply (s : Var q ns →₀ ℕ) (v : Var q ns) :
+F5C/Expansion.lean:1862:    macroPart s v = if isLabel v = true then 0 else s v := by
+F5C/Expansion.lean:1863:  unfold macroPart; rw [Finsupp.filter_apply, isMacroVar_eq]; cases isLabel v <;> simp
+F5C/Expansion.lean:1867:  unfold labelPart; rw [Finsupp.tsub_apply, macroPart_apply]; split_ifs <;> simp
+F5C/Expansion.lean:1869:theorem macro_add_label (s : Var q ns →₀ ℕ) : macroPart s + labelPart s = s := by
+F5C/Expansion.lean:1870:  ext v; rw [Finsupp.add_apply, macroPart_apply, labelPart_apply]; split_ifs <;> simp
+F5C/Expansion.lean:1873:    a = macroPart s ∧ c = labelPart s := by
+F5C/Expansion.lean:1875:  · rw [macroPart_apply]
+F5C/Expansion.lean:1884:/-- **the product of a macro-only and a label-only polynomial** -/
+F5C/Expansion.lean:1886:    (s : Var q ns →₀ ℕ) : (A * B).coeff s = A.coeff (macroPart s) * B.coeff (labelPart s) := by
+F5C/Expansion.lean:1887:  rw [coeff_mul, Finset.sum_eq_single (macroPart s, labelPart s)]
+F5C/Expansion.lean:1896:    rw [Finset.HasAntidiagonal.mem_antidiagonal]; exact macro_add_label s
+F5C/Expansion.lean:1998:`C(j, l) · coeff_{macroPart s}(n₀^{j−l} Y^{l(m+1)}) · coeff_{labelPart s}((H⁺)^l)` in `npoly ^ j` -/
+F5C/Expansion.lean:2003:          (macroPart s)
+F5C/Expansion.lean:2058:/-- the merged site `Y^{3(m+1)} U_ν V_ν W_ν`: label degree, macro part, label part -/
+F5C/Expansion.lean:2062:theorem macroPart_topM_triU {b m ns : ℕ} (ν : Fin ns) :
+F5C/Expansion.lean:2063:    macroPart (topM b m 3 + triU (q := b) ν) = topM b m 3 := by
+F5C/Expansion.lean:2064:  ext v; rw [macroPart_apply]; cases v <;> simp [topM, triU, isLabel, Finsupp.single_apply]
+F5C/Expansion.lean:2073:  rw [coeff_npoly_pow_split M H 3 _ (by rw [ldeg_topM_triU]), ldeg_topM_triU, macroPart_topM_triU,
+F5C/Expansion.lean:2106:    S.negLe b k = decide (S.num k < 0) := by
+F5C/Expansion.lean:2108:  rw [negLe_iff h, decide_eq_true_iff]
+F5C/Expansion.lean:2135:    S.negLt b k = decide neg := by
+F5C/Expansion.lean:2141:  rw [negLt_iff h, decide_eq_true_iff]
+F5C/Expansion.lean:2177:theorem macroMono_eq {j : ℕ} (a : ℕ) (f : Fin j → Option (Fin q)) :
+F5C/Expansion.lean:2178:    macroMono (ns := ns) a f = Finsupp.single .Y a + optMono f := rfl
+F5C/Expansion.lean:2246:theorem mem_macroSet_iff {m j : ℕ} {μ : Var q ns →₀ ℕ} (hμ : μ ∈ macroSet q ns m j) :
+F5C/Expansion.lean:2249:  unfold macroSet at hμ
+F5C/Expansion.lean:2257:theorem ldeg_of_macroSet {m j : ℕ} {μ : Var q ns →₀ ℕ} (hμ : μ ∈ macroSet q ns m j) :
+F5C/Expansion.lean:2259:  obtain ⟨a, f, ha, rfl, -⟩ := mem_macroSet_iff hμ
+F5C/Expansion.lean:2265:theorem macroPart_of_ldeg_zero {s : Var q ns →₀ ℕ} (h : ldeg s = 0) : macroPart s = s := by
+F5C/Expansion.lean:2266:  ext v; rw [macroPart_apply]; split_ifs with hv
+F5C/Expansion.lean:2270:theorem macroPart_eq (s : Var q ns →₀ ℕ) :
+F5C/Expansion.lean:2271:    macroPart s = Finsupp.single .Y (s .Y) + zsum (fun l => s (.Z l)) := by
+F5C/Expansion.lean:2272:  ext v; rw [macroPart_apply, Finsupp.add_apply, zsum_apply]
+F5C/Expansion.lean:2278:theorem zdeg_macroPart (s : Var q ns →₀ ℕ) : zdeg (macroPart s) = zdeg s := by
+F5C/Expansion.lean:2279:  unfold zdeg; simp only [macroPart_apply, isLabel]; rfl
+F5C/Expansion.lean:2284:theorem ldeg_macroPart (s : Var q ns →₀ ℕ) : ldeg (macroPart s) = 0 := by
+F5C/Expansion.lean:2285:  unfold ldeg; simp [macroPart_apply, isLabel]
+F5C/Expansion.lean:2377:    (s ∈ (npoly b m M H ^ j).support ∨ s ∈ macroSet b ns m j) ∧ s ∉ dropSet b m ns j := by
+F5C/Expansion.lean:2387:  · obtain ⟨h1, h2, h3⟩ := ldeg_of_macroSet h
+F5C/Expansion.lean:2390:theorem macroSet_mem_siteSet {m j : ℕ} {M : Macro b} {H : High ns} {μ : Var b ns →₀ ℕ}
+F5C/Expansion.lean:2391:    (hμ : μ ∈ macroSet b ns m j) : μ ∈ siteSet b m M H j := by
+F5C/Expansion.lean:2396:  rw [(ldeg_of_macroSet hμ).1] at this
+F5C/Expansion.lean:2399:/-- the macro part of a site is a macro site -/
+F5C/Expansion.lean:2400:theorem macroPart_mem {m j : ℕ} {M : Macro b} {H : High ns} {s : Var b ns →₀ ℕ}
+F5C/Expansion.lean:2401:    (hs : s ∈ siteSet b m M H j) : macroPart s ∈ macroSet b ns m j := by
+F5C/Expansion.lean:2404:    rw [macroPart_eq]
+F5C/Expansion.lean:2410:      unfold macroSet
+F5C/Expansion.lean:2423:      unfold macroSet
+F5C/Expansion.lean:2425:  · rw [macroPart_of_ldeg_zero (ldeg_of_macroSet h).1]; exact h
+F5C/Expansion.lean:2429:/-! ### Positions of macro monomials -/
+F5C/Expansion.lean:2456:theorem mpos_macroPart (V : ℕ) (x : ℕ → ℕ) (E : HighExp ns) (s : Var b ns →₀ ℕ) :
+F5C/Expansion.lean:2457:    mpos V x E (macroPart s) = s .Y * V + ∑ l, s (.Z l) * x l := by
+F5C/Expansion.lean:2458:  rw [macroPart_eq, mpos_add, mpos_single, mpos_zsum]; rfl
+F5C/Expansion.lean:2461:    mpos V x E s = mpos V x E (macroPart s) + mpos V x E (labelPart s) := by
+F5C/Expansion.lean:2462:  rw [← mpos_add, macro_add_label]
+F5C/Expansion.lean:2492:/-- macro monomials with at most three offsets at distinct positions are `Θ` apart -/
+F5C/Expansion.lean:2493:theorem macro_sep {P Θ V : ℕ} {x : ℕ → ℕ} (hsep : Sep b P Θ V x) (E : HighExp ns) {μ μ' : Var b ns →₀ ℕ}
+F5C/Expansion.lean:2494:    (hz : zdeg μ ≤ 3) (hz' : zdeg μ' ≤ 3) (hne : mpos V x E (macroPart μ) ≠ mpos V x E (macroPart μ')) :
+F5C/Expansion.lean:2495:    mpos V x E (macroPart μ) + Θ ≤ mpos V x E (macroPart μ') ∨
+F5C/Expansion.lean:2496:      mpos V x E (macroPart μ') + Θ ≤ mpos V x E (macroPart μ) := by
+F5C/Expansion.lean:2497:  rw [mpos_macroPart, mpos_macroPart] at hne ⊢
+F5C/Expansion.lean:2693:    macroPart (μ + L) = μ ∧ labelPart (μ + L) = L := by
+F5C/Expansion.lean:2695:  · rw [macroPart_apply, Finsupp.add_apply]
+F5C/Expansion.lean:2721:/-- a site strictly between two sites with one macro part has that macro part -/
+F5C/Expansion.lean:2722:theorem same_macro_between (h : RootOk m M jmax H V x) (η : Fin ns → Bool) {j : ℕ} (hj : j = 2 ∨ j = 3)
+F5C/Expansion.lean:2724:    (hl : l ∈ siteSet b m M H j) (hμ : macroPart k2 = macroPart k1)
+F5C/Expansion.lean:2727:    macroPart l = macroPart k1 := by
+F5C/Expansion.lean:2733:  by_cases heq : mpos V x (hexp m M jmax ns η) (macroPart l) = mpos V x (hexp m M jmax ns η) (macroPart k1)
+F5C/Expansion.lean:2734:  · have hm1 : macroPart k1 ∈ siteSet b m M H j := macroSet_mem_siteSet (macroPart_mem hk1)
+F5C/Expansion.lean:2735:    have hml : macroPart l ∈ siteSet b m M H j := macroSet_mem_siteSet (macroPart_mem hl)
+F5C/Expansion.lean:2737:    have := @hinj ⟨macroPart l, hml⟩ ⟨macroPart k1, hm1⟩ heq
+F5C/Expansion.lean:2742:    rcases macro_sep h.hsep (hexp m M jmax ns η) hzl hz1 heq with hh | hh <;> omega
+F5C/Expansion.lean:2758:/-- the macro factor of a coefficient -/
+F5C/Expansion.lean:2763:    ∃ a : ℚ, 0 < a ∧ (npoly b m M H ^ j).coeff s = a * gc m M j (ldeg s) (macroPart s) := by
+F5C/Expansion.lean:2774:    ((siteList m M jmax H η V x j).num ⟨s, hs⟩ < 0 ↔ gc m M j (ldeg s) (macroPart s) < 0) ∧
+F5C/Expansion.lean:2775:      ((siteList m M jmax H η V x j).num ⟨s, hs⟩ = 0 ↔ gc m M j (ldeg s) (macroPart s) = 0) := by
+F5C/Expansion.lean:2806:  · have := (ldeg_of_macroSet h).1; omega
+F5C/Expansion.lean:2828:/-- **the local criterion of F5-D2** (`moved_site_ok` of `Switch`) -/
+F5C/Expansion.lean:2844:  by_cases hg : gc m M j (ldeg s) (macroPart s) = 0
+F5C/Expansion.lean:2862:    rw [← macro_add_label s, e, macroPart_eq, hYe]
+F5C/Expansion.lean:2871:  have hμ0 : ldeg (macroPart s) = 0 := ldeg_macroPart s
+F5C/Expansion.lean:2874:  set s' := (macroPart s) + lowerOf ν₀ (labelPart s) with hs'def
+F5C/Expansion.lean:2891:  have hgrp : macroPart l = (macroPart s) ∧ collapse (labelPart l) = collapse (labelPart s) := by
+F5C/Expansion.lean:2896:    · have hm := same_macro_between h η hj hs' hs hl' (by rw [hpm]) hlt' hlt
+F5C/Expansion.lean:2961:theorem mpos_macroSet_le (h : RootOk m M jmax H V x) (E : HighExp ns) {j : ℕ} (hj : j ≤ 3)
+F5C/Expansion.lean:2962:    {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m j) : mpos V x E μ ≤ j * (m + 1) * V := by
+F5C/Expansion.lean:2963:  obtain ⟨a, f, ha, rfl, htop⟩ := mem_macroSet_iff hμ
+F5C/Expansion.lean:3136:    have hmem := macroPart_mem hl
+F5C/Expansion.lean:3137:    rw [macroPart_of_ldeg_zero h0] at hmem
+F5C/Expansion.lean:3138:    have := mpos_macroSet_le h (hexp m M jmax ns η') le_rfl hmem
+F5C/Expansion.lean:3186:    have hm := same_macro_between h η' (Or.inr rfl) hs1 (k0_mem h ν₀) hl (hpm0.trans hpm1.symm) hlt' hlt
+F5C/Expansion.lean:3380:@[simp] theorem Rn_Y (s : Var b 0 →₀ ℕ) : Rn b ns s .Y = s .Y := by rw [Rn_apply]
+F5C/Expansion.lean:3381:@[simp] theorem Rn_Z (s : Var b 0 →₀ ℕ) (l : Fin b) : Rn b ns s (.Z l) = s (.Z l) := by rw [Rn_apply]
+F5C/Expansion.lean:3388:theorem Rn_macroMono {j a : ℕ} (f : Fin j → Option (Fin b)) :
+F5C/Expansion.lean:3389:    Rn b ns (macroMono (ns := 0) a f) = macroMono (ns := ns) a f := by
+F5C/Expansion.lean:3390:  rw [macroMono_eq, macroMono_eq, Rn_add, Rn_single]
+F5C/Expansion.lean:3402:theorem macroSet_map (j : ℕ) :
+F5C/Expansion.lean:3403:    macroSet b ns m j = (macroSet b 0 m j).map ⟨Rn b ns, Rn_inj b ns⟩ := by
+F5C/Expansion.lean:3405:  unfold macroSet
+F5C/Expansion.lean:3409:    exact (Rn_macroMono af.2).symm
+F5C/Expansion.lean:3433:  rw [macroSet_map, Finset.filter_map, Finset.sum_map]
+F5C/Expansion.lean:3454:  simp only [macroSet_map (ns := ns), Finset.mem_map, Function.Embedding.coeFn_mk, forall_exists_index, and_imp,
+F5C/Expansion.lean:3461:theorem mem_macroSet_props {q j : ℕ} {μ : Var q ns →₀ ℕ} (hμ : μ ∈ macroSet q ns m j) :
+F5C/Expansion.lean:3462:    macroPart μ = μ ∧ zdeg μ ≤ j := by
+F5C/Expansion.lean:3463:  unfold macroSet at hμ
+F5C/Expansion.lean:3466:    have := macroMono_props (ns := ns) (a := a) f
+F5C/Expansion.lean:3469:    have e : macroMono (ns := ns) (j := 0) (j * (m + 1)) (Fin.elim0 : Fin 0 → Option (Fin q))
+F5C/Expansion.lean:3470:        = Finsupp.single .Y (j * (m + 1)) := by rw [macroMono_eq]; simp
+F5C/Expansion.lean:3471:    have := macroMono_props (ns := ns) (a := j * (m + 1)) (Fin.elim0 : Fin 0 → Option (Fin q))
+F5C/Expansion.lean:3475:/-- the formal key is injective on the macro monomials of `n^j`, `j ≤ 3` (every `b`) -/
+F5C/Expansion.lean:3476:theorem macro_key_inj {j : ℕ} (hj : j ≤ 3) {μ μ' : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m j)
+F5C/Expansion.lean:3477:    (hμ' : μ' ∈ macroSet b ns m j) (hY : μ .Y = μ' .Y) (ht : tsum b μ = tsum b μ') : μ = μ' := by
+F5C/Expansion.lean:3478:  obtain ⟨h1, h2⟩ := mem_macroSet_props hμ
+F5C/Expansion.lean:3479:  obtain ⟨h1', h2'⟩ := mem_macroSet_props hμ'
+F5C/Expansion.lean:3480:  refine macro_ext h1 h1' hY fun l => ?_
+F5C/Expansion.lean:3499:  have hS : (macroSet b ns m j).filter (fun μ' => flt (Rn b ns μ) μ')
+F5C/Expansion.lean:3500:      = ((macroSet b 0 m j).filter (fun μ' => flt μ μ')).map ⟨Rn b ns, Rn_inj b ns⟩ := by
+F5C/Expansion.lean:3501:    rw [macroSet_map, Finset.filter_map]; congr 1; ext μ'; simp [Function.comp, flt_Rn]
+F5C/Expansion.lean:3503:  by_cases h0 : ((macroSet b 0 m j).filter (fun μ' => flt μ μ')).Nonempty
+F5C/Expansion.lean:3504:  · have hn : ((macroSet b ns m j).filter (fun μ' => flt (Rn b ns μ) μ')).Nonempty := by
+F5C/Expansion.lean:3508:      (((macroSet b 0 m j).filter (fun μ' => flt μ μ')).exists_min_image (fun μ' => toLex (μ' .Y, tsum b μ')) h0)
+F5C/Expansion.lean:3512:      exact macro_key_inj hj (Finset.mem_filter.1 hx).1 (Finset.mem_filter.1 hy).1 hxy.1 hxy.2
+F5C/Expansion.lean:3519:  · have hn : ¬ ((macroSet b ns m j).filter (fun μ' => flt (Rn b ns μ) μ')).Nonempty := by
+F5C/Expansion.lean:3601:    succM b m j μ = scc (macroSet b ns m j) (keyM b) (fun s s' => flt s s') μ := rfl
+F5C/Expansion.lean:3615:theorem mem_macroSet_top {j : ℕ} {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m j) :
+F5C/Expansion.lean:3617:  unfold macroSet at hμ
+F5C/Expansion.lean:3620:    right; rw [(macroMono_props (ns := ns) (a := a) f).2.1]
+F5C/Expansion.lean:3624:theorem topM_mem (j : ℕ) : topM b m j ∈ macroSet b ns m j := by
+F5C/Expansion.lean:3625:  unfold macroSet topM; exact Finset.mem_union_right _ (Finset.mem_singleton_self _)
+F5C/Expansion.lean:3627:theorem zero_mem_macroSet {j : ℕ} (hj : 1 ≤ j) : (0 : Var b ns →₀ ℕ) ∈ macroSet b ns m j := by
+F5C/Expansion.lean:3628:  unfold macroSet
+F5C/Expansion.lean:3631:  · rw [macroMono_eq]; simp [gO]
+F5C/Expansion.lean:3634:    ∑ μ ∈ (macroSet b ns m j).erase (topM b m j), gapQ b m j t μ = j * (m + 1) := by
+F5C/Expansion.lean:3635:  have hr : ∀ x ∈ macroSet b ns m j, ∀ y ∈ macroSet b ns m j, flt x y ↔ keyM b x < keyM b y :=
+F5C/Expansion.lean:3637:  have hinj : ∀ x ∈ macroSet b ns m j, ∀ y ∈ macroSet b ns m j, keyM b x = keyM b y → x = y := by
+F5C/Expansion.lean:3640:    exact macro_key_inj hj hx hy hxy.1 hxy.2
+F5C/Expansion.lean:3641:  have hT : ∀ y ∈ macroSet b ns m j, keyM b y ≤ keyM b (topM (ns := ns) b m j) := by
+F5C/Expansion.lean:3643:    rcases mem_macroSet_top hy with h | h
+F5C/Expansion.lean:3647:  have hB : ∀ y ∈ macroSet b ns m j, keyM b (0 : Var b ns →₀ ℕ) ≤ keyM b y := by
+F5C/Expansion.lean:3654:  have := sum_scc hr hinj (topM_mem j) (zero_mem_macroSet hj1) hT hB
+F5C/Expansion.lean:3666:  ∑ j ∈ ({2, 3} : Finset ℕ), ∑ μ ∈ (macroSet b ns m j).erase (topM b m j),
+F5C/Expansion.lean:3715:theorem macro_lt (h : RootOk m M jmax H V x) (E : HighExp ns) {j : ℕ} (hj : j ≤ 3) {μ1 μ2 : Var b ns →₀ ℕ}
+F5C/Expansion.lean:3716:    (h1 : μ1 ∈ macroSet b ns m j) (h2 : μ2 ∈ macroSet b ns m j) (hf : flt μ1 μ2) :
+F5C/Expansion.lean:3718:  obtain ⟨m1, z1⟩ := mem_macroSet_props h1
+F5C/Expansion.lean:3719:  obtain ⟨m2, z2⟩ := mem_macroSet_props h2
+F5C/Expansion.lean:3723:  rcases Ex.macro_sep h.hch h.hsep.2.2.2.2.2.1 (hxm_of_sep h.hsep) E m1 m2 (by omega) (by omega) hne with h' | h'
+F5C/Expansion.lean:3730:        = mpos V x (hexp m M jmax ns η) (macroPart s) + mpos V x (hexp m M jmax ns η) (labelPart s) ∧
+F5C/Expansion.lean:3739:    mpos V x (hexp m M jmax ns η) (macroPart s) ≤ mpos V x (hexp m M jmax ns η) s ∧
+F5C/Expansion.lean:3740:    mpos V x (hexp m M jmax ns η) s ≤ mpos V x (hexp m M jmax ns η) (macroPart s) + 3 * TT m M jmax ns := by
+F5C/Expansion.lean:3748:    (hf : flt (macroPart s1) (macroPart s2)) :
+F5C/Expansion.lean:3752:  have d := macro_lt h (hexp m M jmax ns η) (by omega) (SwAux.macroPart_mem hs1) (SwAux.macroPart_mem hs2) hf
+F5C/Expansion.lean:3756:theorem flt_trich {j : ℕ} (hj : j ≤ 3) {μ1 μ2 : Var b ns →₀ ℕ} (h1 : μ1 ∈ macroSet b ns m j)
+F5C/Expansion.lean:3757:    (h2 : μ2 ∈ macroSet b ns m j) : flt μ1 μ2 ∨ μ1 = μ2 ∨ flt μ2 μ1 := by
+F5C/Expansion.lean:3763:    exact macro_key_inj hj h1 h2 h.1 h.2
+F5C/Expansion.lean:3778:/-- the sign of a numerator is the sign of `κ^{(ldeg)}` of its macro part (PROOF Lemma 6.5 (c)) -/
+F5C/Expansion.lean:3781:    ((siteList m M jmax H η V x j).num ⟨s, hs⟩ < 0 ↔ kappa b m M j (ldeg s) (macroPart s) < 0) ∧
+F5C/Expansion.lean:3782:    ((siteList m M jmax H η V x j).num ⟨s, hs⟩ = 0 ↔ kappa b m M j (ldeg s) (macroPart s) = 0) := by
+F5C/Expansion.lean:3789:  · have hm := SwAux.macroPart_of_ldeg_zero h0
+F5C/Expansion.lean:3795:    have hg : SwAux.gc m M j (ldeg s) (macroPart s) = (npoly b m M H ^ j).coeff s := by
+F5C/Expansion.lean:3796:      rw [hm, h0, coeff_npoly_pow_macro M H h0]; unfold SwAux.gc; simp
+F5C/Expansion.lean:3806:      rw [macroPart_topM_triU, ldeg_topM_triU]
+F5C/Expansion.lean:3834:    {μ' : Var b ns →₀ ℕ} (hμ' : μ' ∈ macroSet b ns m j) {s : ℕ} (hs : s ≤ j) (hk : kappa b m M j s μ' ≠ 0) :
+F5C/Expansion.lean:3835:    μ' + Finsupp.single .T s ∈ siteSet b m M H j ∧ macroPart (μ' + Finsupp.single .T s) = μ' ∧
+F5C/Expansion.lean:3839:  have hm := (mem_macroSet_props hμ').1
+F5C/Expansion.lean:3840:  have hl0 := (SwAux.ldeg_of_macroSet hμ').1
+F5C/Expansion.lean:3841:  have hmp : macroPart (μ' + Finsupp.single .T s) = μ' := by
+F5C/Expansion.lean:3842:    ext v; rw [Ex.macroPart_apply]; conv_rhs => rw [← hm]
+F5C/Expansion.lean:3843:    rw [Ex.macroPart_apply]
+F5C/Expansion.lean:3849:    · subst h0; simpa using SwAux.macroSet_mem_siteSet (M := M) (H := H) hμ'
+F5C/Expansion.lean:3858:          rw [← hm, Ex.macroPart_apply]; simp [isMacroVar]
+F5C/Expansion.lean:3869:    (h : RootOk m M jmax H V x) {j : ℕ} (hj : j = 2 ∨ j = 3) {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m j)
+F5C/Expansion.lean:3870:    (k : {s // s ∈ siteSet b m M H j}) (hk : macroPart k.1 = μ)
+F5C/Expansion.lean:3871:    (htop : ∀ k' : {s // s ∈ siteSet b m M H j}, macroPart k'.1 = μ →
+F5C/Expansion.lean:3882:      (siteList m M jmax H η V x j).pos l ≤ (siteList m M jmax H η V x j).pos k ↔ ¬ flt μ (macroPart l.1) := by
+F5C/Expansion.lean:3888:      rcases Ex.flt_trich hj3 (SwAux.macroPart_mem l.2) hμ with h1 | h1 | h1
+F5C/Expansion.lean:3895:        ≤ mpos V x (hexp m M jmax ns η) (macroPart l.1) + ldeg l.1 * TT m M jmax ns ∧
+F5C/Expansion.lean:3897:        < mpos V x (hexp m M jmax ns η) (macroPart l.1) + s' * TT m M jmax ns) := by
+F5C/Expansion.lean:3906:    rw [negLe_iff hok, sgnTop, decide_eq_true_eq]
+F5C/Expansion.lean:3909:      refine ⟨macroPart l.1, SwAux.macroPart_mem l.2, ldeg l.1, hldeg l, (hle l).1 hl1,
+F5C/Expansion.lean:3929:        have hκ : kappa b m M j (ldeg l'.1) (macroPart l'.1) ≠ 0 :=
+F5C/Expansion.lean:3931:        refine hκ (hmax _ (SwAux.macroPart_mem l'.2) _ (hldeg l') ((hle l').1 h2) ?_)
+F5C/Expansion.lean:3933:        rcases Ex.flt_trich hj3 hμ' (SwAux.macroPart_mem l'.2) with h3 | h3 | h3
+F5C/Expansion.lean:3943:  · -- the upper fraction: label sites are `≡ 0 (mod d^j)`, the label-free sites above `k` are the macro
+F5C/Expansion.lean:3959:      (fun μ' hμ' => ⟨μ', SwAux.macroSet_mem_siteSet (Finset.mem_filter.1 hμ').1⟩) ?_ ?_ ?_ ?_ ?_
+F5C/Expansion.lean:3964:      have hm := SwAux.macroPart_of_ldeg_zero h0
+F5C/Expansion.lean:3965:      refine Finset.mem_filter.2 ⟨hm ▸ SwAux.macroPart_mem l.2, ?_⟩
+F5C/Expansion.lean:3970:      refine Finset.mem_filter.2 ⟨?_, (SwAux.ldeg_of_macroSet hμ'm).1⟩
+F5C/Expansion.lean:3973:      have := (hle ⟨μ', SwAux.macroSet_mem_siteSet hμ'm⟩).1 (not_lt.1 hn)
+F5C/Expansion.lean:3974:      rw [SwAux.macroPart_of_ldeg_zero (SwAux.ldeg_of_macroSet hμ'm).1] at this
+F5C/Expansion.lean:3981:      rw [coeff_npoly_pow_macro M H h0, SwAux.mergeNum_zero (hmerge _ h0), add_zero]
+F5C/Expansion.lean:3988:  rw [Ex.macroSet_map (ns := ns), ← Ex.Rn_topM (ns := ns) (m := m) j]
+F5C/Expansion.lean:4006:      have h1 := Int.emod_nonneg (∑ μ' ∈ (macroSet b ns m j).filter (fun μ' => flt μ μ'),
+F5C/Expansion.lean:4008:      have h2 := Int.emod_lt_of_pos (∑ μ' ∈ (macroSet b ns m j).filter (fun μ' => flt μ μ'),
+F5C/Expansion.lean:4015:  have e : ∀ j ∈ ({2, 3} : Finset ℕ), ∑ c ∈ range b, ∑ μ ∈ (macroSet b ns m j).erase (topM b m j),
+F5C/Expansion.lean:4028:/-! #### Two chamber points: same order, the count moves by the macro gaps (Lemma 7.2) -/
+F5C/Expansion.lean:4060:theorem macroPart_add_T {μ' : Var b ns →₀ ℕ} (hm : macroPart μ' = μ') (s : ℕ) :
+F5C/Expansion.lean:4061:    macroPart (μ' + Finsupp.single .T s) = μ' := by
+F5C/Expansion.lean:4062:  ext v; rw [Ex.macroPart_apply]; conv_rhs => rw [← hm]
+F5C/Expansion.lean:4063:  rw [Ex.macroPart_apply]
+F5C/Expansion.lean:4066:theorem macroPart_topSite (j : ℕ) : macroPart (topSite b m ns j) = topM b m j := by
+F5C/Expansion.lean:4068:  exact macroPart_add_T (mem_macroSet_props (topM_mem (b := b) (ns := ns) (m := m) j)).1 j
+F5C/Expansion.lean:4070:theorem succM_mem {j : ℕ} {μ : Var b ns →₀ ℕ} (hμ : μ ∈ macroSet b ns m j) : succM b m j μ ∈ macroSet b ns m j := by
+F5C/Expansion.lean:4073:  · exact (Finset.mem_filter.1 (Classical.choose_spec (((macroSet b ns m j).filter
+F5C/Expansion.lean:4077:/-- `V · gap(x/V)` is the distance of the two macro positions -/
+F5C/Expansion.lean:4079:    (hμ : μ ∈ macroSet b ns m j) :
+F5C/Expansion.lean:4083:  rw [Ex.mpos_macro V x E (mem_macroSet_props (succM_mem hμ)).1, Ex.mpos_macro V x E (mem_macroSet_props hμ).1]
+F5C/Expansion.lean:4098:  rw [Finsupp.mem_support_iff, Ex.labelPart_apply, Ex.macroPart_apply] at hv
+F5C/Expansion.lean:4106:  rcases flt_trich (by omega) (SwAux.macroPart_mem k.2) (SwAux.macroPart_mem l.2) with h1 | h1 | h1
+F5C/Expansion.lean:4117:    (hct : ∀ l : {s // s ∈ siteSet b m M H j}, macroPart l.1 = macroPart k.1 →
+F5C/Expansion.lean:4122:    macroPart nk.1 = succM b m j (macroPart k.1) := by
+F5C/Expansion.lean:4124:  have hk := SwAux.macroPart_mem k.2
+F5C/Expansion.lean:4125:  have hn := SwAux.macroPart_mem nk.2
+F5C/Expansion.lean:4126:  have hf : flt (macroPart k.1) (macroPart nk.1) := by
+F5C/Expansion.lean:4131:  have hmin : ∀ y ∈ macroSet b ns m j, keyM b (macroPart k.1) < keyM b y →
+F5C/Expansion.lean:4132:      keyM b (macroPart nk.1) ≤ keyM b y := by
+F5C/Expansion.lean:4136:    have hy' := SwAux.macroSet_mem_siteSet (M := M) (H := H) hy
+F5C/Expansion.lean:4137:    have hmy := (mem_macroSet_props hy).1
+F5C/Expansion.lean:4142:  have hr : ∀ a ∈ macroSet b ns m j, ∀ c ∈ macroSet b ns m j, flt a c ↔ keyM b a < keyM b c :=
+F5C/Expansion.lean:4150:  exact macro_key_inj hj3 hn s1 e3.1 e3.2
+F5C/Expansion.lean:4160:      = (mpos V' x' (hexp m M jmax ns η) (macroPart s) : ℚ) - mpos V x (hexp m M jmax ns η) (macroPart s) := by
+F5C/Expansion.lean:4164:/-- the macro sum `Σ_{μ ≠ top} (pos(succ μ) − pos μ) · π_μ / P` of one power at one point -/
+F5C/Expansion.lean:4166:  ∑ μ ∈ (macroSet b ns m j).erase (topM b m j),
+F5C/Expansion.lean:4170:/-- **the count of one power moves by the macro gaps** (Lemma 7.2, by `count_formula` at both points) -/
+F5C/Expansion.lean:4214:      = if (∀ l : {s // s ∈ siteSet b m M H j}, macroPart l.1 = macroPart k.1 → S.pos l ≤ S.pos k)
+F5C/Expansion.lean:4215:        then F (macroPart k.1) else 0 := by
+F5C/Expansion.lean:4232:        = (((mpos V' x' (hexp m M jmax ns η) (macroPart nk.1) : ℚ) - mpos V x (hexp m M jmax ns η) (macroPart nk.1))
+F5C/Expansion.lean:4233:          - ((mpos V' x' (hexp m M jmax ns η) (macroPart k.1) : ℚ) - mpos V x (hexp m M jmax ns η) (macroPart k.1)))
+F5C/Expansion.lean:4243:      obtain ⟨hneg, hupF⟩ := negLe_clusterTop h hj (SwAux.macroPart_mem k.2) k rfl hct
+F5C/Expansion.lean:4249:      have hmn : macroPart nk.1 = macroPart k.1 := by
+F5C/Expansion.lean:4252:        · exact SwAux.same_macro_between h η hj k.2 l.2 nk.2 hl h1 e
+F5C/Expansion.lean:4257:      = ∑ μ ∈ (macroSet b ns m j).erase (topM b m j), F μ := by
+F5C/Expansion.lean:4259:    have hmt : macroPart t.1 = topM b m j := macroPart_topSite j
+F5C/Expansion.lean:4260:    refine Finset.sum_bij (fun k _ => macroPart k.1) ?_ ?_ ?_ (fun _ _ => rfl)
+F5C/Expansion.lean:4263:      refine Finset.mem_erase.2 ⟨fun e => ?_, SwAux.macroPart_mem k.2⟩
+F5C/Expansion.lean:4273:      have hmμ := (mem_macroSet_props hμm).1
+F5C/Expansion.lean:4274:      have hne : (univ.filter fun l : {s // s ∈ siteSet b m M H j} => macroPart l.1 = μ).Nonempty :=
+F5C/Expansion.lean:4275:        ⟨⟨μ, SwAux.macroSet_mem_siteSet hμm⟩, by simp [hmμ]⟩
+F5C/Expansion.lean:4276:      obtain ⟨k, hk, hkmax⟩ := (univ.filter fun l : {s // s ∈ siteSet b m M H j} => macroPart l.1 = μ).exists_max_image
+F5C/Expansion.lean:4278:      have hkμ : macroPart k.1 = μ := by simpa using hk
+F5C/Expansion.lean:4283:      = ∑ μ ∈ (macroSet b ns m j).erase (topM b m j), F μ := by
+F5C/Expansion.lean:4317:depending on the macro data, the high part and the setting, not on `(V, x)` -/
+lakefile.toml:41:leanOptions = {autoImplicit = false}
