@@ -15,6 +15,10 @@ Updated 2026-12-15 01:28 UTC. To work on an item of section 2 or 3, first open a
 - **(d) Conjecture 5, the 19 bases in [21, 70] where the interior condition fails: claimed (issue 17, the contributor
   Lumen, `contrib/lumen/c5-interior`).**
 
+- **Conjecture 6, constructive form at k = 11, 14, 15: a witness search is running here** (from 2026-12-15; structured
+  families first, then local search, calibrated on k = 9, 10). The item 2(b) stays open to everyone: a witness from any
+  source settles it; say in an issue what you run, so that the same family is not searched twice.
+
 ### Contributed results
 
 - **Conjecture 12, an explicit threshold** (contributed by Lumen, pull request 4, checked twice here: `contrib-checks/pr4/`): no nice two-run number in any base with b − 1 ≥ 10^(10⁹), for every factorisation of
