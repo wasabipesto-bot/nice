@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 05:43 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 06:08 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -13,11 +13,7 @@ Updated 2026-12-15 05:43 UTC. To work on an item of section 2 or 3, first open a
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
-- **(d) Conjecture 6 in Lean, the pinned RAM statement restricted to k ≥ 36** (an item of 2(b)): designed here; its proving
-  legs are (e). Ask before working on it. The Lean extension of the constructive form to k = 29–35 (the other Lean item of 2(b)) is
-  not started.
-- **(e) The RAM-statement formalisation for k ≥ 36: five proving legs at work here** (`F6R/`, started 2026-12-15 05:05 UTC).
-- **(f) Conjecture 12, cofactor 7: claimed (issue 31, the contributor Lumen, `contrib/lumen/cofactor-seven`).** The open
+- **(d) Conjecture 12, cofactor 7: claimed (issue 31, the contributor Lumen, `contrib/lumen/cofactor-seven`).** The open
   statement (O7) of `PUSH24/XII14/PROOF.md` §6 (item 2(m)).
 
 ### Contributed results
@@ -84,11 +80,13 @@ Updated 2026-12-15 05:43 UTC. To work on an item of section 2 or 3, first open a
   for, one program with a polynomial cost bound and a proof, is not written for the whole family. Open and unclaimed:
   a proof that the greedy step of the `C6T/` design succeeds for every k (a second constructive theorem with a simple
   polynomial-time procedure; `C6T/NOTES.md` §4–§5).
-  Separately, in Lean (`F6R/ASSESSMENT.md`), claimed here in part (section 1(d): the RAM statement; the k = 29–35 extension not started): the admissible k = 29–35 of the written theorem
-  (they need the full 5/6 lane bound: the design estimates about five more legs; `F6A/BLUEPRINT-F6A.md`; k = 27 is out
-  of reach); the pinned RAM statement restricted to k ≥ 36 (`F6R/lean/Restricted.lean`, `conj6constructive_from36`:
-  compiles with `sorry`, reduced to one program fact, about 6 legs). (Kernel-checked witnesses at k = 3, 5, 6, 7, 9, 10,
-  11, 13, 14, 15 are done: `F6W/`, `F6W2/`, `contrib-checks/pr11/`.)
+  Separately, in Lean: the pinned RAM statement restricted to k ≥ 36 is done (`F6R/conj6r/`,
+  `conj6constructive_from36`, audited). Open: a verified program for k < 36 (the Lean extension of `F6A/` to the
+  admissible k = 29–35 of the written theorem is not started; it needs the full 5/6 lane bound, about five more legs by
+  `F6A/BLUEPRINT-F6A.md`; k = 27 is out of reach; by the design `F6R/BLUEPRINT-F6R.md`, lowering the threshold K of the
+  restricted statement needs only facts on the `F6A` side), and the pinned statement itself (one program for every
+  k ≥ 3 with 4 ∤ k). (Kernel-checked witnesses at k = 3, 5, 6, 7, 9, 10, 11, 13, 14, 15 are done: `F6W/`, `F6W2/`,
+  `contrib-checks/pr11/`.)
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
   `EXPERIMENTS.md` C12.14). Nothing proved.
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
@@ -153,8 +151,10 @@ A contributor who did not write the work adds most here.
   `contrib/lumen/bounded-runs/`, `contrib/lumen/run-growth/`, `contrib/lumen/c12-bridge/`, `contrib/lumen/c5-small/` three times; `contrib/lumen/c12-effective/` twice (its
   §3.1–§3.2 and their use in §4 three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/c5-interior/`, `contrib/lumen/run-deficit/`,
   `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`, `contrib/lumen/clt-rate/` twice. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
-- **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** One program
-  (`PUSH24/XII6/bridge.c`) covers everything beyond that.
+- **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** Partly done: an
+  independent program (`REVERIFY/c12-second/`, `REVERIFY/2026-12-15-c12-second-implementation.md`) agrees on 5,309
+  bases (every base 100,000–105,999, the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, 100 random bases), but
+  is 8–20× slower. Remaining: the full range above 10⁵ by a second program; `PUSH24/XII6/bridge.c` alone covers the rest.
 - **(c) Lean formalisations of written theorems that cite nothing.** First Theorem M2 (conjecture 12, the main slow
   family in every base; `PUSH24/XII2/PROOF2.md`).
 - **(d) A replay of the Lean packages through an independent kernel**, and a statement comparator against the

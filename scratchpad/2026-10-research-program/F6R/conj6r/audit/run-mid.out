@@ -1,0 +1,17 @@
+program: 273 instructions; kinds: {'add': 83, 'const': 15, 'div': 22, 'jmp': 8, 'jz': 8, 'mod': 37, 'mul': 59, 'sub': 41}
+max cell named by an arithmetic instruction: 65
+k=17 b=2^17 admissible=True j=3 m=40 s=0 cstar=10
+  halted at pc=273 (len 273), steps=105451, cost=11684625259, 5190*b^3=11686841033026437120, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: False; output bits=445642; output mod 1e9+7=340842710; root mod 1e9+7=58625278
+  in I_b: True (len n^2=52429, len n^3=78643, sum=131072, b=131072); D=91; 4D>=3b: False; D/b=0.0007
+  time: root 0.0s, run 0.6s, check 0.1s
+k=18 b=2^18 admissible=True j=2 m=60 s=218 cstar=1782
+  halted at pc=273 (len 273), steps=237306, cost=49639952596, 5190*b^3=93494728264211496960, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: True; output bits=943715; output mod 1e9+7=704632316; root mod 1e9+7=704632316
+  in I_b: True (len n^2=104858, len n^3=157286, sum=262144, b=262144); D=67570; 4D>=3b: False; D/b=0.2578
+  time: root 0.1s, run 2.0s, check 0.4s
+k=19 b=2^19 admissible=True j=4 m=80 s=573 cstar=194
+  halted at pc=273 (len 273), steps=437285, cost=210422512246, 5190*b^3=747957826113691975680, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: True; output bits=1992291; output mod 1e9+7=666547007; root mod 1e9+7=666547007
+  in I_b: True (len n^2=209715, len n^3=314573, sum=524288, b=524288); D=210831; 4D>=3b: False; D/b=0.4021
+  time: root 0.8s, run 9.2s, check 1.6s

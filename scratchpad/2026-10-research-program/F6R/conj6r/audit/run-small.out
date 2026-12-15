@@ -1,0 +1,52 @@
+program: 273 instructions; kinds: {'add': 83, 'const': 15, 'div': 22, 'jmp': 8, 'jz': 8, 'mod': 37, 'mul': 59, 'sub': 41}
+max cell named by an arithmetic instruction: 65
+k=3 b=2^3 admissible=True j=0 m=5 s=0 cstar=2
+  halted at pc=273 (len 273), steps=289, cost=1952, 5190*b^3=2657280, cost/b^3=3.812, cost<=bound: True
+  output == my F6A.root: False; output bits=8; output mod 1e9+7=136; root mod 1e9+7=98
+  in I_b: False (len n^2=5, len n^3=8, sum=13, b=8); D=4; 4D>=3b: False; D/b=0.5000
+  time: root 0.0s, run 0.0s, check 0.0s
+k=5 b=2^5 admissible=True j=0 m=5 s=0 cstar=2
+  halted at pc=273 (len 273), steps=311, cost=3251, 5190*b^3=170065920, cost/b^3=0.099, cost<=bound: True
+  output == my F6A.root: False; output bits=33; output mod 1e9+7=840568562; root mod 1e9+7=15363172
+  in I_b: False (len n^2=13, len n^3=20, sum=33, b=32); D=22; 4D>=3b: False; D/b=0.6875
+  time: root 0.0s, run 0.0s, check 0.0s
+k=6 b=2^6 admissible=True j=0 m=15 s=0 cstar=12
+  halted at pc=273 (len 273), steps=508, cost=9216, 5190*b^3=1360527360, cost/b^3=0.035, cost<=bound: True
+  output == my F6A.root: False; output bits=91; output mod 1e9+7=53037810; root mod 1e9+7=492513684
+  in I_b: False (len n^2=31, len n^3=46, sum=77, b=64); D=36; 4D>=3b: False; D/b=0.5625
+  time: root 0.0s, run 0.0s, check 0.0s
+k=7 b=2^7 admissible=True j=0 m=5 s=0 cstar=6
+  halted at pc=273 (len 273), steps=449, cost=10233, 5190*b^3=10884218880, cost/b^3=0.005, cost<=bound: True
+  output == my F6A.root: False; output bits=178; output mod 1e9+7=726468683; root mod 1e9+7=238203081
+  in I_b: True (len n^2=51, len n^3=77, sum=128, b=128); D=61; 4D>=3b: False; D/b=0.4766
+  time: root 0.0s, run 0.0s, check 0.0s
+k=9 b=2^9 admissible=True j=0 m=5 s=0 cstar=3
+  halted at pc=273 (len 273), steps=727, cost=103887, 5190*b^3=696590008320, cost/b^3=0.001, cost<=bound: True
+  output == my F6A.root: False; output bits=920; output mod 1e9+7=224388120; root mod 1e9+7=289823602
+  in I_b: True (len n^2=205, len n^3=307, sum=512, b=512); D=79; 4D>=3b: False; D/b=0.1543
+  time: root 0.0s, run 0.0s, check 0.0s
+k=10 b=2^10 admissible=True j=0 m=15 s=0 cstar=64
+  halted at pc=273 (len 273), steps=1920, cost=464859, 5190*b^3=5572720066560, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: False; output bits=2046; output mod 1e9+7=542640683; root mod 1e9+7=165010971
+  in I_b: True (len n^2=410, len n^3=614, sum=1024, b=1024); D=81; 4D>=3b: False; D/b=0.0791
+  time: root 0.0s, run 0.0s, check 0.0s
+k=11 b=2^11 admissible=True j=0 m=5 s=0 cstar=21
+  halted at pc=273 (len 273), steps=2185, cost=1879439, 5190*b^3=44581760532480, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: False; output bits=4504; output mod 1e9+7=45605482; root mod 1e9+7=18106718
+  in I_b: True (len n^2=819, len n^3=1229, sum=2048, b=2048); D=83; 4D>=3b: False; D/b=0.0405
+  time: root 0.0s, run 0.0s, check 0.0s
+k=13 b=2^13 admissible=True j=3 m=40 s=0 cstar=6
+  halted at pc=273 (len 273), steps=7079, cost=35036091, 5190*b^3=2853232674078720, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: False; output bits=21297; output mod 1e9+7=899356437; root mod 1e9+7=590353091
+  in I_b: True (len n^2=3277, len n^3=4915, sum=8192, b=8192); D=88; 4D>=3b: False; D/b=0.0107
+  time: root 0.0s, run 0.0s, check 0.0s
+k=14 b=2^14 admissible=True j=2 m=60 s=13 cstar=337
+  halted at pc=273 (len 273), steps=18008, cost=151328880, 5190*b^3=22825861392629760, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: True; output bits=45873; output mod 1e9+7=956918827; root mod 1e9+7=956918827
+  in I_b: True (len n^2=6554, len n^3=9830, sum=16384, b=16384); D=3871; 4D>=3b: False; D/b=0.2363
+  time: root 0.0s, run 0.1s, check 0.0s
+k=15 b=2^15 admissible=True j=4 m=80 s=35 cstar=64
+  halted at pc=273 (len 273), steps=28501, cost=649660981, 5190*b^3=182606891141038080, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: True; output bits=98301; output mod 1e9+7=808459940; root mod 1e9+7=808459940
+  in I_b: True (len n^2=13107, len n^3=19661, sum=32768, b=32768); D=12256; 4D>=3b: False; D/b=0.3740
+  time: root 0.0s, run 0.1s, check 0.0s

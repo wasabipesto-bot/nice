@@ -1,0 +1,147 @@
+F6R.conj6constructive_from36 : ∃ p C k,
+  ∀ b ∈ F6R.powTwoFamilyFrom 36,
+    Niceness.RAM.RunsWithin p [b] (↑C * ↑b ^ k) fun t =>
+      t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)
+F6R.main_run : ∀ (k : ℕ),
+  36 ≤ k →
+    ¬4 ∣ k →
+      ∃ m' c,
+        F6R.ProgRuns F6R.segs (Niceness.RAM.initState [2 ^ k]).mem m' c ∧ m' 0 = F6A.root k ∧ c ≤ F6R.K0 * (2 ^ k) ^ 3
+@F6R.compile_sound : ∀ {P : List F6R.Seg} {m m' : F6R.Mem} {c : ℕ},
+  F6R.ProgRuns P m m' c → Niceness.RAM.RunsTo (F6R.compile P) { pc := 0, mem := m } { pc := F6R.progLen P, mem := m' } c
+F6R.prog_runs : ∀ (k : ℕ),
+  36 ≤ k →
+    ¬4 ∣ k →
+      ∃ t c,
+        Niceness.RAM.RunsTo F6R.prog (Niceness.RAM.initState [2 ^ k]) t c ∧
+          t.mem 0 = F6A.root k ∧ c ≤ F6R.K0 * (2 ^ k) ^ 3
+F6R.cost_sum : ∀ (k : ℕ),
+  1 ≤ k →
+    ∀ {c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 : ℕ},
+      c1 ≤ F6R.segBound k 0 →
+        c2 ≤ F6R.segBound k 1 →
+          c3 ≤ F6R.segBound k 2 →
+            c4 ≤ F6R.segBound k 3 →
+              c5 ≤ F6R.segBound k 4 →
+                c6 ≤ F6R.segBound k 5 →
+                  c7 ≤ F6R.segBound k 6 →
+                    c8 ≤ F6R.segBound k 7 →
+                      c9 ≤ F6R.segBound k 8 →
+                        c10 ≤ F6R.segBound k 9 →
+                          c11 ≤ F6R.segBound k 10 →
+                            c12 ≤ F6R.segBound k 11 →
+                              c13 ≤ F6R.segBound k 12 →
+                                c14 ≤ F6R.segBound k 13 →
+                                  c15 ≤ F6R.segBound k 14 →
+                                    c16 ≤ F6R.segBound k 15 →
+                                      c17 ≤ F6R.segBound k 16 →
+                                        c1 +
+                                            (c2 +
+                                              (c3 +
+                                                (c4 +
+                                                  (c5 +
+                                                    (c6 +
+                                                      (c7 +
+                                                        (c8 +
+                                                          (c9 +
+                                                            (c10 +
+                                                              (c11 +
+                                                                (c12 +
+                                                                  (c13 + (c14 + (c15 + (c16 + (c17 + 0)))))))))))))))) ≤
+                                          F6R.K0 * (2 ^ k) ^ 3
+F6R.prog_checks : F6R.progChecks = true
+F6R.loop_cost : ∀ (x : ℕ) (body : List F6R.Op) (acc w : List ℕ) (u n : ℕ) (m : F6R.Mem),
+  1 ≤ u →
+    F6R.destsBelow body w.length = true →
+      F6R.wStable body acc w = true →
+        (∀ r ∉ acc, Niceness.RAM.bits (m r) ≤ w.getD r 0 * u) →
+          (∀ i ≤ n, ∀ r ∈ acc, Niceness.RAM.bits (F6R.iter body i m r) ≤ w.getD r 0 * u) →
+            F6R.WB w u (F6R.iter body n m) ∧ F6R.loopCost x body n m ≤ n * ((2 + w.getD x 0 + F6R.wcostOps body w) * u)
+@F6R.segOK_loop : ∀ {k i x n : ℕ} {body : List F6R.Op} {acc : List ℕ},
+  1 ≤ k →
+    i < 17 →
+      F6R.segs.getD i (F6R.Seg.ops []) = F6R.Seg.loop x body →
+        F6R.accs.getD i [] = acc → n ≤ 2 ^ k → F6R.LoopOK k i x body acc n → F6R.SegOK k i
+F6R.ops4 : ∀ (k : ℕ), 36 ≤ k → ¬4 ∣ k → F6R.OpsOK k 4 F6R.bParams
+F6R.horner_iter : ∀ (k : ℕ),
+  36 ≤ k →
+    ¬4 ∣ k →
+      ∀ (m : F6R.Mem),
+        F6R.Holds (F6R.facts k 15) m →
+          ∀ j ≤ F6A.ss k - 1,
+            F6R.iter F6R.bHornerBody j m F6R.R.S = F6R.hsum k j ∧
+              F6R.iter F6R.bHornerBody j m F6R.R.n1 = F6R.N1 k + j * (3 * F6A.DD k ^ 2) ∧
+                F6R.iter F6R.bHornerBody j m F6R.R.i = F6A.ss k - 1 - j ∧
+                  ∀ r ∉ [F6R.R.S, F6R.R.n1, F6R.R.i, F6R.R.aP, F6R.R.aN, F6R.R.aR, F6R.R.t, F6R.R.u, F6R.R.v],
+                    F6R.iter F6R.bHornerBody j m r = m r
+F6A.conj6_constructive : ∀ (k : ℕ),
+  36 ≤ k → ¬4 ∣ k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+@F6R.powTwoFamilyFrom_sub : ∀ {K : ℕ}, 3 ≤ K → F6R.powTwoFamilyFrom K ⊆ Niceness.powTwoFamily
+F6R.conj6constructive_from36 : ∃ (p : Niceness.RAM.Program) (C : ℕ) (k : ℕ),
+  ∀ b ∈ F6R.powTwoFamilyFrom 36,
+    Niceness.RAM.RunsWithin p [b] (↑C * ↑b ^ k) fun (t : Niceness.RAM.State) =>
+      t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)
+Niceness.conj6constructive : Prop
+def Niceness.conj6constructive : Prop :=
+∃ p C k,
+  ∀ b ∈ Niceness.powTwoFamily,
+    Niceness.RAM.RunsWithin p [b] (↑C * ↑b ^ k) fun t =>
+      t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)
+def Niceness.RAM.RunsWithin : Niceness.RAM.Program → List ℕ → ℝ → (Niceness.RAM.State → Prop) → Prop :=
+fun p input T post => ∃ t c, Niceness.RAM.RunsTo p (Niceness.RAM.initState input) t c ∧ post t ∧ ↑c ≤ T
+inductive Niceness.RAM.RunsTo : Niceness.RAM.Program → Niceness.RAM.State → Niceness.RAM.State → ℕ → Prop
+number of parameters: 1
+constructors:
+Niceness.RAM.RunsTo.done : ∀ {p : Niceness.RAM.Program} (s : Niceness.RAM.State),
+  Niceness.RAM.step p s = none → Niceness.RAM.RunsTo p s s 0
+Niceness.RAM.RunsTo.next : ∀ {p : Niceness.RAM.Program} (s s' t : Niceness.RAM.State) (c c' : ℕ),
+  Niceness.RAM.step p s = some (s', c) → Niceness.RAM.RunsTo p s' t c' → Niceness.RAM.RunsTo p s t (c + c')
+def Niceness.RAM.initState : List ℕ → Niceness.RAM.State :=
+fun input => { pc := 0, mem := fun i => input.getD i 0 }
+@[reducible] def Niceness.I : ℕ → Finset ℕ :=
+fun b => Niceness.lengthRoots b 2 3
+def Niceness.distinctLetters : ℕ → ℕ → ℕ :=
+fun b n => (Niceness.word b 2 3 n).toFinset.card
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+def F6R.powTwoFamilyFrom : ℕ → Set ℕ :=
+fun K => {b | ∃ k, K ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+def F6R.prog : Niceness.RAM.Program :=
+F6R.compile F6R.segs
+def F6R.K0 : ℕ :=
+(List.map F6R.kap (List.range 17)).sum + 17
+Niceness.conj6constructive : NicenessConjectures.Statements
+Niceness.RAM.Program : NicenessConjectures.Machine
+Niceness.RAM.RunsWithin : NicenessConjectures.Machine
+Niceness.RAM.RunsTo : NicenessConjectures.Machine
+Niceness.RAM.step : NicenessConjectures.Machine
+Niceness.RAM.initState : NicenessConjectures.Machine
+Niceness.RAM.State : NicenessConjectures.Machine
+Niceness.I : NicenessConjectures.Basic
+Niceness.lengthRoots : NicenessConjectures.Basic
+Niceness.distinctLetters : NicenessConjectures.Basic
+Niceness.word : NicenessConjectures.Basic
+Niceness.powTwoFamily : NicenessConjectures.Basic
+F6R.powTwoFamilyFrom : F6R.Main
+F6R.prog : F6R.Prog
+F6R.K0 : F6R.Width
+F6A.root : F6A.Defs
+constants declared in F6R modules: 986; outside namespace F6R: #[F6A.ss.eq_1, Niceness.RAM.arith.eq_1, F6A.VV.eq_1, Niceness.RAM.step.eq_1, Niceness.RAM.bits.eq_1, F6A.mm.eq_1, F6A.v2.eq_1, F6A.LL.eq_1, F6A.hh.eq_1, Niceness.RAM.initState.eq_1, F6A.DD.eq_1, F6A.HH.eq_1, F6A.pp.eq_1]
+273
+'F6R.conj6constructive_from36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.main_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.compile_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.prog_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.cost_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.prog_checks' depends on axioms: [propext]
+'F6R.loop_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.segOK_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.ops4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.horner_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.conj6_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.powTwoFamilyFrom_sub' depends on axioms: [propext]
+'F6R.prog' does not depend on any axioms
+'audit_restatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_pinned_implies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]

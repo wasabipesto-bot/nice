@@ -63,11 +63,13 @@ def HH(k, i):
 def tnum(k): return 1 if k % 4 == 1 else (3 if k % 4 == 2 else 2)
 
 def iroot5(x):
-    # largest c with c^5 <= x
-    c = int(round(x ** 0.2)) if x < 2 ** 1000 else 1 << (x.bit_length() // 5)
-    while c ** 5 > x: c -= 1
-    while (c + 1) ** 5 <= x: c += 1
-    return c
+    # largest c with c^5 <= x (binary search on integers)
+    lo, hi = 0, 1 << (x.bit_length() // 5 + 1)
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if mid ** 5 <= x: lo = mid
+        else: hi = mid
+    return lo
 def cstar(k):  # Nat.findGreatest (c^5 <= 2^(k tnum)) (2^k)
     return min(iroot5(2 ** (k * tnum(k))), 2 ** k)
 

@@ -1,0 +1,6 @@
+search_2_2000_v3.out: every base 2-2,000: 1999 bases, 1596 with a two-run length class, survivors 428231, through digit sum 13012, nice 1, cpu 1 s
+block.out: contiguous block 100,000-105,999: 6000 bases, 4800 with a two-run length class, survivors 98538, through digit sum 3, nice 0, cpu 2559 s
+smooth7.out: every b in (10^5,10^6] with b-1 7-smooth and 5 not dividing b-1 (164): 164 bases, 164 with a two-run length class, survivors 0, through digit sum 0, nice 0, cpu 958 s
+smooth11.out: every b in (10^5,10^6] with largest prime of b-1 equal to 11, 5 not dividing b-1 (255): 255 bases, 255 with a two-run length class, survivors 0, through digit sum 0, nice 0, cpu 1404 s
+random100.out: 100 random b in (10^5,10^6], b != 1 mod 5, seed 20261215: 100 bases, 100 with a two-run length class, survivors 0, through digit sum 0, nice 0, cpu 943 s
+(nice 1 in search_2_2000_v3.out is n = 69, base 10: a=6 u=1 c=9 v=1)

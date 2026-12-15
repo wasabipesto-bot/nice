@@ -1,0 +1,7 @@
+program: 273 instructions; kinds: {'add': 83, 'const': 15, 'div': 22, 'jmp': 8, 'jz': 8, 'mod': 37, 'mul': 59, 'sub': 41}
+max cell named by an arithmetic instruction: 65
+k=21 b=2^21 admissible=True j=3 m=40 s=0 cstar=18
+  halted at pc=273 (len 273), steps=1678431, cost=3694404193092, 5190*b^3=47869300871276286443520, cost/b^3=0.000, cost<=bound: True
+  output == my F6A.root: False; output bits=8808035; output mod 1e9+7=623515047; root mod 1e9+7=105035035
+  in I_b: True (len n^2=838861, len n^3=1258291, sum=2097152, b=2097152); D=92; 4D>=3b: False; D/b=0.0000
+  time: root 0.1s, run 134.4s, check 1.4s

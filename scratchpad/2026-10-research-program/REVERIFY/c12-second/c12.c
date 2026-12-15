@@ -241,6 +241,7 @@ static void search_base(i64 b) {
                 r.surv++;
                 if (!digsum_ok(a, c, L - v, v)) continue;
                 r.dsok++;
+                if (getenv("C12_WORDS")) printf("W %ld %ld %ld %d %d\n", (long)B, (long)a, (long)c, L - v, v);
                 if (exact(a, c, v)) {
                     r.nice++;
                     char t[96]; snprintf(t, sizeof t, " [a=%ld u=%d c=%ld v=%d]", (long)a, L - v, (long)c, v);
