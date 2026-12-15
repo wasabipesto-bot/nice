@@ -45,7 +45,9 @@ def full_pb(b, logfn, expect_cand):
     mine = set(R); theirs = set((n, l) for n, l in pub)
     print(f"pb b={b}: segments={len(S)} candidates={cand:,} (exact {expect_cand:,}, "
           f"{'complete' if cand == expect_cand else 'PARTIAL'}) cpu={cpu:.0f}s")
-    print("   Q_j mine:", ",".join(str(x) for x in lev if True).rstrip(",0"))
+    while lev and lev[-1] == 0:
+        lev = lev[:-1]
+    print("   Q_j mine (j = 0, 1, ...):", ", ".join(f"{x:,}" for x in lev))
     print(f"   level-0/1 roots: mine {len(mine)}, published {len(theirs)}, only mine {len(mine - theirs)}, "
           f"only published {len(theirs - mine)}")
     return lev, mine, theirs

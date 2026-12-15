@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 04:40 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 04:53 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -16,9 +16,6 @@ Updated 2026-12-15 04:40 UTC. To work on an item of section 2 or 3, first open a
 - **(d) A Lean design under way here; ask before working on it:** the pinned RAM statement of conjecture 6 restricted
   to k ≥ 36 (an item of 2(b)). The Lean extension of the constructive form to k = 29–35 (the other Lean item of 2(b)) is
   not started.
-- **(e) Conjecture 6, constructive form at k = 11, 14, 15: a witness search is running here** (from 2026-12-15; structured
-  families first, then local search, calibrated on k = 9, 10). The item 2(b) stays open to everyone: a witness from any
-  source settles it; say in an issue what you run, so that the same family is not searched twice.
 
 ### Contributed results
 
@@ -60,12 +57,14 @@ Updated 2026-12-15 04:40 UTC. To work on an item of section 2 or 3, first open a
   carry over with a parity reduction. Estimates and pointers: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9. Then the digits
   outside the classes, as in `PUSH24/XII9/`, `PUSH24/XII10/` and, for an odd cofactor, `PUSH24/XII13/` (the model
   for 3·prime); an even cofactor makes every listed class residual (`PUSH24/XII9/PROOF.md` §9).
-- **(b) Conjecture 6, constructive form, three small k (unclaimed).** Proved for
-  every k ≥ 27 (`C6A/`; in Lean for k ≥ 36, `F6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at k = 3, 5 (Lean, in the conjectures repository),
-  6, 7 (`C6C/winners.out`), 9, 10 (contributed, `contrib/lumen/c6-perturb/`) and 18, 21, 22, 23, 25, 26 (contributed,
-  verified). Not settled: k ∈ {11, 14, 15}. Best known D/b (contributed lower bounds, `contrib/lumen/c6-perturb/`;
-  recomputed here, `contrib-checks/pr11/`): 11: 0.7324 (1,500 of 1,536); 14: 0.6873; 15: 0.6777. A witness for each of these
-  three k would complete the constructive form for the whole family.
+- **(b) Conjecture 6, constructive form.** A root with at least 3b/4 distinct digits is now known at every b = 2ᵏ of the
+  family: proved for every k ≥ 27 (`C6A/`; in Lean for k ≥ 36, `F6A/`) and for k = 13, 17, 19 (`C6M/`); witnesses at
+  k = 3, 5 (Lean, in the conjectures repository), 6, 7 (`C6C/winners.out`), 9, 10 (contributed, `contrib/lumen/c6-perturb/`),
+  11, 14, 15 (`C6T/`, 2026-12-15) and 18, 21, 22, 23, 25, 26 (contributed, verified). What `conj6constructive` asks
+  for, one program with a polynomial cost bound and a proof, is not written for the whole family. Open and unclaimed:
+  a proof that the greedy step of the `C6T/` design succeeds for every k (a second constructive theorem with a simple
+  polynomial-time procedure; `C6T/NOTES.md` §4–§5). In progress here: Lean kernel witnesses at k = 11, 14, 15 (a leg
+  started 2026-12-15 04:52 UTC).
   Separately, in Lean (`F6R/ASSESSMENT.md`), claimed here in part (section 1(d): the RAM statement; the k = 29–35 extension not started): the admissible k = 29–35 of the written theorem
   (they need the full 5/6 lane bound: the design estimates about five more legs; `F6A/BLUEPRINT-F6A.md`; k = 27 is out
   of reach); the pinned RAM statement restricted to k ≥ 36 (`F6R/lean/Restricted.lean`, `conj6constructive_from36`:

@@ -1,6 +1,16 @@
 # BLUEPRINT-F6R-NOTES (designer's working notes; newest "where I am" first)
 
 ## Where I am
+- 2026-12-15 04:47 UTC: **FINISHED.** `BLUEPRINT-F6R.md` complete (sections 0-13, appendices A-C, 1,014 lines). Scratch package
+  `eventeo:~/research/leanc/scratch-6rb/` = `F6R/scratch-6rb-snapshot/` byte for byte (`scratch-6rb-snapshot.sha256`
+  = `scratch-6rb-eventeo.sha256`, 21 files); logs in `F6R/scratch-6rb-logs/`. Final build `build10.log` exit 0:
+  133 statements, 72 proved, 61 `sorry`. Final test logs: `tests1.log` (program = root at 14, 15, 18, 19),
+  `testsw2.log`, `testss1.log`, `testsa4.log`, `tests25.log` (segments 0-7 on real inputs k = 25..45),
+  `tests25b.log` (Horner blocks at k = 25..45 with stand-ins), `tests21.log` (ss 21 = 0), `check3.log`.
+  Nothing of mine is running on eventeo or ivory; `conj6a` untouched (Main.olean same date and hash).
+  Timed-out test runs (output lost, no result): `testsa2.log` (exponential re-evaluation of function memories in
+  `#eval`: a test artifact, fixed), `probe3.log` first run (`facts 36 i` evaluates `cstar 36`), `tests21.log` first
+  run and `tests25.log`/`tests25b.log` first runs (full Horner at k = 25 is about an hour: replaced by split runs).
 - 2026-12-15 04:04 UTC: build `logs/build10.log` exit 0, 61 `sorry` (ops8, third_block, pow_iter are now proved
   as models: symbolic execution of an 8-12 operation block by one `simp` takes about 1 s per cell read; the frame
   over a 99-operation block is one `decide +kernel` through `holds_frame'`). Blueprint sections 0-6 on disk; now

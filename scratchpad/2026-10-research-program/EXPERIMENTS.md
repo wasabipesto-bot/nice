@@ -5,6 +5,41 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6W.4 Conjecture 6, constructive form: explicit witnesses at k = 11, 14, 15, the three exponents that had none; a root with at least 3b/4 distinct digits is now known at every b = 2ᵏ of the family (2026-12-15 03:11–04:51 UTC; ivory and eventeo; `C6T/`)
+
+- **The witnesses** (`C6T/witness_k11.txt`, `witness_k14.txt`, `witness_k15.txt`, one hexadecimal line each): D = 1,580
+  (need 1,536), 12,486 (need 12,288), 24,913 (need 24,576); D/b = 0.7715, 0.7621, 0.7603. Each root is in I_b by the
+  literal pinned test (n < b^((b−2)/5+1); lengths 410, 3,277, 6,554 digits; len(n²) + len(n³) = b: 819 + 1,229,
+  6,554 + 9,830, 13,107 + 19,661).
+- **Verified twice by separate exact code:** the finder's own separate script `C6T/verify.py` (shares no code with the
+  generator; `witness_k<k>.verify.txt`: WITNESS=YES), and the director's independent script (2026-12-15 04:51 UTC,
+  Python integers): the same D and the same membership.
+- **The design** (`C6T/NOTES.md` §2, "D1"): a rational frame n₀ = (a·bᵐ + r)/d with d² ≈ b, then n = n₀ + d²·H with
+  H = Σ_(t<h) x_t·bᵗ chosen digit by digit from the bottom: by two exact identities, each digit x_t fixes exactly five
+  digits (positions t and m + t of n², and t, m + t, 2m + t of n³) as affine functions of x_t mod b, as long as
+  3h + 7 < m (h ≈ m/3). About b/3 positions are thus made pairwise distinct; the 0.4·b frame digits stay untouched;
+  0.27·b volatile digits are re-drawn over completions of the last two digits of H. Every completion drawn at k = 11,
+  14, 15 was a witness. The same code gives D = 396, 781, 6,252 at k = 9, 10, 13 (calibration). Frames:
+  (447·b^409 + 1159)/35, (54493·b^3276 + 10768)/107, (5383·b^6553 − 17730)/137.
+- **Not proved:** that the bottom-up step always finds five new digits (a union bound covers a used fraction below 1/5;
+  the runs need up to 0.68, and it held at every step at k = 11, 13, 14, 15). D1 is a checked procedure with explicit,
+  verified outputs, not a theorem for all k; its model limit is about 0.7537·b, a thin margin over 3/4.
+- **Why these exponents resisted** (the notes' exact computation, `C6T/collide.py` → `collide.out`): for roots
+  (αb^E + β)/p the cube strings are K + aX² mod p, and with 2ᵏ − 1 = 23·89, 3·43·127, 7·31·151 one string keeps at most
+  0.830, 0.673, 0.611 of its length in distinct values (squaring is 2^ω-to-one mod p). Ceilings of the earlier families
+  (notes §5): aligned parabolas (C6M type) 0.706·b at k = 14 and 0.671·b at k = 15, provably; at k = 11 best measured
+  0.694·b; block reset (C6A) 0.37·b, 0.62·b, 0.57·b measured at k = 11, 14, 15; a rational frame alone about 0.70·b; frame
+  plus single-monomial moves scored by D (the contribution's method and C6S) stalled at 1,521 of 1,536 at k = 11.
+- **What follows, exactly:** with C6W.1–C6W.3, C6M.1 and C6A.1, a root with at least 3b/4 distinct digits is now known
+  at every b = 2ᵏ with k ≥ 3 and 4 ∤ k: by explicit witnesses for every admissible k ≤ 26 (k = 3, 5 (`Checks.lean` of the conjectures repository; kernel-checked here, F6W), 6, 7 (`C6C/winners.out`; kernel-checked, F6W), 9, 10 (contributed, C6W.2), 11, 14, 15 (C6W.4), 13, 17, 19 (C6M.1; 13 kernel-checked, F6W), 18, 21, 22, 23, 25, 26 (contributed, C6W.1)), and by the written
+  theorem C6A.1 for every k ≥ 27 (in Lean for k ≥ 36). The existence of the roots is complete.
+- **What is still not done:** the pinned `conj6constructive` asks for ONE program with a polynomial cost bound, and a
+  proof; no such program is written for the whole family (a Lean design for the family cut at k ≥ 36 is in progress,
+  `F6R/`; the assessment C6R.1 finds no Lean route for the full statement at k = 17–27). The program statement stays
+  open in that sense.
+- **Trust:** computed witnesses, each checked twice by separate exact code; the design's identities proved in the notes,
+  its greedy step not proved; not in Lean (kernel witnesses at k = 11, 14, 15 are in progress here).
+
 ## C12.24 Conjecture 12 for every base b ≥ 10^5,592,406 + 1, in Lean and audited (`F12C.conj12_ge`); supersedes C12.22's 10^(10⁹) + 1; `Niceness.conj12` itself is not proved (2026-12-15 02:50–04:38 UTC; ivory and eventeo; `F12C/`)
 
 ```lean
