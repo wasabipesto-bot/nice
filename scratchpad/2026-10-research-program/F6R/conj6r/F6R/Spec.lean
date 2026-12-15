@@ -112,17 +112,99 @@ theorem prog_checks : progChecks = true := by decide +kernel
 
 theorem wAt_length : ∀ i, i ≤ 17 → (wAt i).length = R.top := by decide +kernel
 
+/-- the unit is at least one -/
+private theorem ra_U_pos {k : ℕ} (hk : 1 ≤ k) : 1 ≤ U k :=
+  Nat.mul_le_mul hk (Nat.one_le_two_pow)
+
+/-- the conjunct of `progChecks` for segment `i` -/
+private theorem ra_check_i {i : ℕ} (hi : i < 17) :
+    (match segs.getD i (.ops []) with
+    | .ops l => destsBelow l R.top
+    | .loop _ body =>
+      destsBelow body R.top && wStable body (accs.getD i []) (wAt (i + 1))
+        && (accs.getD i []).all (fun r => (wAt (i + 1)).getD r 0 == 1)
+        && (List.range R.top).all (fun r =>
+            (accs.getD i []).contains r || decide ((wAt i).getD r 0 ≤ (wAt (i + 1)).getD r 0))) = true := by
+  have h := prog_checks
+  unfold progChecks at h
+  exact List.all_eq_true.1 h i (List.mem_range.2 hi)
+
 /-- **a straight segment**: values only; the map and the cost come from `wOps_sound` -/
 theorem segOK_ops {k i : ℕ} {l : List Op} (hk : 1 ≤ k) (hi : i < 17)
     (hseg : segs.getD i (.ops []) = .ops l) (h : OpsOK k i l) : SegOK k i := by
-  sorry
+  intro m hf hw
+  have hc := ra_check_i hi
+  rw [hseg] at hc
+  have hdb : destsBelow l R.top = true := hc
+  have hlen : (wAt i).length = R.top := wAt_length i (by omega)
+  have hW : wAt (i + 1) = wOps l (wAt i) := by
+    show (segs.getD i (.ops [])).wNext (accs.getD i []) (wAt i) = _
+    rw [hseg]; rfl
+  have hK : kap i = wcostOps l (wAt i) := by
+    show (segs.getD i (.ops [])).kappa (accs.getD i []) (wAt i) = _
+    rw [hseg]; rfl
+  obtain ⟨hw', hc'⟩ := wOps_sound l (wAt i) (U k) m (ra_U_pos hk) (by rw [hlen]; exact hdb) hw
+  refine ⟨execOps l m, costOps l m, ?_, h m hf, ?_, ?_⟩
+  · rw [hseg]; exact SegRuns.ops l m
+  · rw [hW]; exact hw'
+  · unfold segBound
+    rw [hK]
+    have h1 : U k ≤ 2 ^ k * U k := Nat.le_mul_of_pos_left _ (Nat.two_pow_pos k)
+    have h2 := Nat.mul_le_mul_left (wcostOps l (wAt i)) h1
+    omega
 
 /-- **a loop segment**: values, the number of passes and the size of the accumulators only; the map and the
 cost come from `loop_cost` and `prog_checks` -/
 theorem segOK_loop {k i x n : ℕ} {body : List Op} {acc : List ℕ} (hk : 1 ≤ k) (hi : i < 17)
     (hseg : segs.getD i (.ops []) = .loop x body) (hacc : accs.getD i [] = acc)
     (hn : n ≤ 2 ^ k) (h : LoopOK k i x body acc n) : SegOK k i := by
-  sorry
+  intro m hf hw
+  obtain ⟨hne, hz, hf', hlt⟩ := h m hf
+  have hc := ra_check_i hi
+  rw [hseg] at hc
+  simp only [Bool.and_eq_true] at hc
+  rw [hacc] at hc
+  obtain ⟨⟨⟨hdb, hstab⟩, hone⟩, hmono⟩ := hc
+  have hlen : (wAt (i + 1)).length = R.top := wAt_length (i + 1) (by omega)
+  have hleni : (wAt i).length = R.top := wAt_length i (by omega)
+  have hK : kap i = 2 + (wAt (i + 1)).getD x 0 + wcostOps body (wAt (i + 1)) := by
+    have hW : wAt (i + 1) = wLoop body acc (wAt i) := by
+      show (segs.getD i (.ops [])).wNext (accs.getD i []) (wAt i) = _
+      rw [hseg, hacc]; rfl
+    rw [hW]
+    show (segs.getD i (.ops [])).kappa (accs.getD i []) (wAt i) = _
+    rw [hseg, hacc]; rfl
+  have hu := ra_U_pos hk
+  -- outside the accumulators the map before is below the map after
+  have h0 : ∀ r, r ∉ acc → RAM.bits (m r) ≤ (wAt (i + 1)).getD r 0 * U k := by
+    intro r hr
+    refine le_trans (hw r) (Nat.mul_le_mul_right _ ?_)
+    by_cases hlt' : r < R.top
+    · have := List.all_eq_true.1 hmono r (List.mem_range.2 hlt')
+      simp only [Bool.or_eq_true, decide_eq_true_eq, List.contains_iff_mem] at this
+      rcases this with h' | h'
+      · exact absurd h' hr
+      · exact h'
+    · rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by omega)]
+      simp
+  -- the accumulators have one unit
+  have hacc1 : ∀ j ≤ n, ∀ r ∈ acc, RAM.bits (iter body j m r) ≤ (wAt (i + 1)).getD r 0 * U k := by
+    intro j hj r hr
+    have h1 := List.all_eq_true.1 hone r hr
+    simp only [beq_iff_eq] at h1
+    rw [h1, one_mul]
+    exact bits_le_of_lt (hlt j hj r hr)
+  obtain ⟨hw', hc'⟩ := loop_cost x body acc (wAt (i + 1)) (U k) n m hu (by rw [hlen]; exact hdb) hstab h0 hacc1
+  refine ⟨iter body n m, loopCost x body n m + 1, ?_, hf', hw', ?_⟩
+  · rw [hseg]; exact SegRuns.loop x body m n hne hz
+  · unfold segBound
+    rw [hK]
+    have h2 : n * ((2 + (wAt (i + 1)).getD x 0 + wcostOps body (wAt (i + 1))) * U k)
+        ≤ 2 ^ k * ((2 + (wAt (i + 1)).getD x 0 + wcostOps body (wAt (i + 1))) * U k) :=
+      Nat.mul_le_mul_right _ hn
+    have e : 2 ^ k * ((2 + (wAt (i + 1)).getD x 0 + wcostOps body (wAt (i + 1))) * U k)
+        = (2 + (wAt (i + 1)).getD x 0 + wcostOps body (wAt (i + 1))) * (2 ^ k * U k) := by ring
+    omega
 
 /-! ## Frame lemmas for fact lists -/
 

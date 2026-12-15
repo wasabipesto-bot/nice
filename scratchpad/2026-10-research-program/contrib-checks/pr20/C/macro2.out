@@ -1,0 +1,9 @@
+bits of n: 5080629
+h_0, h_1 = 64 124
+bits of n^2, n^3: 10161257 15241885
+square bulk gaps matching the predicted periodic word exactly: 33, mismatches: 0
+cube bulk gaps: expansion of xi/d^2 matches the whole gap and xi = 3k'(c_(i-1)-c_i) mod d: 60, failures: 0
+cube gaps with xi a unit mod d: 60, not a unit: 0
+good-difference long gaps: worst l1 over one period = 0.2143 * (b/d)  (claim (2): <= 2)
+state 0: indices with difference not +-1: [4] (claim: at most b-1 = 1)
+state 1: indices with difference not +-1: [2] (claim: at most b-1 = 1)

@@ -345,6 +345,18 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[1], "search") && argc >= 4) {
         long lo = atol(argv[2]), hi = atol(argv[3]);
         for (long b = lo; b <= hi; b++) search_base(b);
+    } else if (!strcmp(argv[1], "dump") && argc >= 4) {
+        /* diagnostics: dump lo hi : per base, every c with K_c - 1 >= h and every
+         * a < m with P_a + 4 >= h (h = ceil(L/2)); used only for the comparison */
+        for (long b = atol(argv[2]); b <= atol(argv[3]); b++) {
+            if (b < 3 || b % 5 == 1) continue;
+            Lr = (b + 3) / 5; if (Lr < 2) continue;
+            setup(b); Res r; memset(&r, 0, sizeof r); compute_tables(&r);
+            long h = (Lr + 1) / 2;
+            for (i64 c = 0; c <= M; c++) if (K[c] - 1 >= h) printf("J %ld %ld %d\n", b, (long)c, K[c] - 1);
+            for (i64 a = 1; a < M; a++) if (PA[a] + 4 >= h) printf("A %ld %ld %d %c\n", b, (long)a, PA[a], RA[a]);
+            teardown();
+        }
     } else if (!strcmp(argv[1], "list")) {
         long b; while (scanf("%ld", &b) == 1) search_base(b);
     } else if (!strcmp(argv[1], "verify") && argc >= 7) {

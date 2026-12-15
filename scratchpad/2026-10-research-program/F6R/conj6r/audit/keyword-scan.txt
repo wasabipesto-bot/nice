@@ -1,0 +1,182 @@
+F6R/Blocks.lean:8:namespace F6R
+F6R/Blocks.lean:33:    have hi1 : R.i ≠ R.c1 := by decide
+F6R/Blocks.lean:85:    have hc1' : execOps bLogBody m R.c1 = 1 := by rw [s4 _ (by decide)]; exact hc1
+F6R/Blocks.lean:86:    have hc2' : execOps bLogBody m R.c2 = 2 := by rw [s4 _ (by decide)]; exact hc2
+F6R/Blocks.lean:129:    have hc1' : execOps bCstarBody m R.c1 = 1 := by rw [s3 _ (by decide)]; exact hc1
+F6R/Blocks.lean:130:    have hX' : execOps bCstarBody m R.X = m R.X := s3 _ (by decide)
+F6R/Blocks.lean:131:    have hb' : execOps bCstarBody m R.b = m R.b := s3 _ (by decide)
+F6R/Blocks.lean:177:  obtain ⟨t1, t2⟩ := third_block m1 (by rw [h1fr _ (by decide) (by decide)]; exact hc3)
+F6R/Blocks.lean:182:    rw [t1, h1aP, h1aN, h1fr R.pp (by decide) (by decide)]
+F6R/Blocks.lean:183:  have m2pp := g R.pp (by decide) (by decide) (by decide)
+F6R/Blocks.lean:184:  have m2DD := g R.DD (by decide) (by decide) (by decide)
+F6R/Blocks.lean:185:  have m2S := g R.S (by decide) (by decide) (by decide)
+F6R/Blocks.lean:186:  have m2Bm := g R.Bm (by decide) (by decide) (by decide)
+F6R/Blocks.lean:187:  have m2n1 := g R.n1 (by decide) (by decide) (by decide)
+F6R/Blocks.lean:188:  have m2d3 := g R.d3 (by decide) (by decide) (by decide)
+F6R/Blocks.lean:189:  have m2i := g R.i (by decide) (by decide) (by decide)
+F6R/Blocks.lean:190:  have m2c1 := g R.c1 (by decide) (by decide) (by decide)
+F6R/Blocks.lean:227:      (by rw [s4 _ (by decide)]; exact hc1) (by rw [s4 _ (by decide)]; exact hc3)
+F6R/Blocks.lean:228:      (by rw [s4 _ (by decide)]; exact hz) (by rw [s4 _ (by decide)]; exact hp)
+F6R/Blocks.lean:229:      (by rw [s4 _ (by decide)]; exact hD) (by rw [s4 _ (by decide)]; exact hB)
+F6R/Blocks.lean:230:      (by rw [s4 _ (by decide)]; exact hd) hS' hn'
+F6R/Main.lean:10:namespace F6R
+F6R/Arith.lean:11:namespace F6R
+F6R/Run.lean:9:namespace F6R
+F6R/Run.lean:83:    refine holds_append.2 ⟨rc_holds_keep (holds_append.1 h').1 rfl (by decide +kernel) i4, ?_⟩
+F6R/Run.lean:87:    · rw [i4 R.b (by decide)]; exact hb
+F6R/Run.lean:89:    · rw [i4 R.cst (by decide)]; exact hcst
+F6R/Run.lean:99:    holds_frame' bBasic h (regs := (facts 0 2).map Prod.fst) rfl (by decide +kernel)
+F6R/Run.lean:142:  obtain ⟨a1, a2, a3, a4, a5⟩ := rc_pow_loop R.p2 R.c2 (by decide) (by decide) (by decide) (by decide)
+F6R/Run.lean:146:    refine holds_append.2 ⟨rc_holds_keep (holds_append.1 h').1 (fst_fBasic k) (by decide +kernel) a5, ?_⟩
+F6R/Run.lean:150:    · rw [a5 R.cst (by decide)]; exact hcst
+F6R/Run.lean:212:  decide +kernel
+F6R/Run.lean:240:  have hfr : Holds (re_L6 k) (execOps re_P6 m) := holds_frame' re_P6 h (re_fst6 k) (by decide +kernel)
+F6R/Run.lean:265:  have hfr : Holds (re_L7 k) (execOps re_P7 m) := holds_frame' re_P7 h (re_fst7 k) (by decide +kernel)
+F6R/Run.lean:292:local macro "re_mem" : tactic =>
+F6R/Run.lean:298:  have hfr : Holds (facts k 4) (execOps re_P0 m) := holds_frame' re_P0 h (re_fst0 k) (by decide +kernel)
+F6R/Run.lean:316:  have hfr : Holds (re_L1 k) (execOps re_P1 m) := holds_frame' re_P1 h (re_fst1 k) (by decide +kernel)
+F6R/Run.lean:332:  have hfr : Holds (re_L2 k) (execOps re_P2 m) := holds_frame' re_P2 h (re_fst2 k) (by decide +kernel)
+F6R/Run.lean:354:  have hfr : Holds (re_L3 k) (execOps re_P3 m) := holds_frame' re_P3 h (re_fst3 k) (by decide +kernel)
+F6R/Run.lean:370:  have t3 : execOps bThird (execOps re_P3a m) R.zero = 0 := by rw [t2 R.zero (by decide)]; exact e5
+F6R/Run.lean:383:  have hfr : Holds (re_L4 k) (execOps re_P4 m) := holds_frame' re_P4 h (re_fst4 k) (by decide +kernel)
+F6R/Run.lean:400:  have t3 : execOps bThird (execOps re_P4a m) R.zero = 0 := by rw [t2 R.zero (by decide)]; exact e5
+F6R/Run.lean:413:  have hfr : Holds (re_L5 k) (execOps re_P5 m) := holds_frame' re_P5 h (re_fst5 k) (by decide +kernel)
+F6R/Run.lean:434:  have hfr : Holds (re_L8 k) (execOps re_P8 m) := holds_frame' re_P8 h (re_fst8 k) (by decide +kernel)
+F6R/Run.lean:475:  obtain ⟨a1, a2, a3, a4, a5⟩ := rc_pow_loop R.X R.b (by decide) (by decide) (by decide) (by decide)
+F6R/Run.lean:479:    refine holds_append.2 ⟨rc_holds_keep (holds_append.1 h').1 (fst_fParams k) (by decide +kernel) a5, ?_⟩
+F6R/Run.lean:483:    · rw [a5 R.cst (by decide)]; exact hcst
+F6R/Run.lean:498:    holds_frame' bFlag h (regs := (facts 0 6).map Prod.fst) rfl (by decide +kernel)
+F6R/Run.lean:526:    refine holds_append.2 ⟨rc_holds_keep (holds_append.1 h').1 (fst_fParams k) (by decide +kernel)
+F6R/Run.lean:531:    · rw [(C _).2.2 R.X (by decide)]; exact hX
+F6R/Run.lean:542:  have hfr : Holds (fC k) (execOps bPow1 m) := holds_frame' bPow1 h (fst_fC k) (by decide +kernel)
+F6R/Run.lean:562:  obtain ⟨a1, a2, a3, a4, a5⟩ := rc_pow_loop R.Bm R.b (by decide) (by decide) (by decide) (by decide)
+F6R/Run.lean:566:    refine holds_append.2 ⟨rc_holds_keep (holds_append.1 h').1 (fst_fC k) (by decide +kernel) a5, ?_⟩
+F6R/Run.lean:580:    holds_frame' bPow2 h (regs := (facts 0 10).map Prod.fst) rfl (by decide +kernel)
+F6R/Run.lean:602:  obtain ⟨a1, a2, a3, a4, a5⟩ := rc_pow_loop R.H R.b (by decide) (by decide) (by decide) (by decide)
+F6R/Run.lean:606:    refine holds_append.2 ⟨rc_holds_keep (holds_append.1 h').1 (fst_fC k) (by decide +kernel) a5, ?_⟩
+F6R/Run.lean:610:    · rw [a5 R.Bm (by decide)]; exact hB
+F6R/Run.lean:621:    holds_frame' bPow3 h (regs := (facts 0 12).map Prod.fst) rfl (by decide +kernel)
+F6R/Run.lean:644:  obtain ⟨a1, a2, a3, a4, a5⟩ := rc_pow_loop R.Rr R.Bm (by decide) (by decide) (by decide) (by decide)
+F6R/Run.lean:649:    refine holds_append.2 ⟨rc_holds_keep (holds_append.1 h').1 (fst_fC k) (by decide +kernel) a5, ?_⟩
+F6R/Run.lean:653:    · rw [a5 R.Bm (by decide)]; exact hB
+F6R/Run.lean:654:    · rw [a5 R.H (by decide)]; exact hH
+F6R/Run.lean:668:  have hfr : Holds (fPow k) (execOps bHorner0 m) := holds_frame' bHorner0 h (fst_fPow k) (by decide +kernel)
+F6R/Run.lean:708:    decide
+F6R/Run.lean:719:    rw [tF r (by revert hr; revert r; decide), a3 r hr]
+F6R/Run.lean:778:    refine holds_append.2 ⟨rc_holds_keep (holds_append.1 h').1 (fst_fPow k) (by decide +kernel)
+F6R/Run.lean:850:    decide
+F6R/Run.lean:861:    rw [tF r (by revert r; decide), a3 r (by revert hr; revert r; decide)]
+F6R/Run.lean:940:    have hw : (wAt 0).getD 0 0 = 1 := by decide
+F6R/Run.lean:946:theorem K0_eq : K0 = 5190 := by decide +kernel
+F6R/Run.lean:949:theorem kap_0 : kap 0 = 82 := by decide +kernel
+F6R/Run.lean:950:theorem kap_1 : kap 1 = 22 := by decide +kernel
+F6R/Run.lean:951:theorem kap_2 : kap 2 = 174 := by decide +kernel
+F6R/Run.lean:952:theorem kap_3 : kap 3 = 26 := by decide +kernel
+F6R/Run.lean:953:theorem kap_4 : kap 4 = 1841 := by decide +kernel
+F6R/Run.lean:954:theorem kap_5 : kap 5 = 21 := by decide +kernel
+F6R/Run.lean:955:theorem kap_6 : kap 6 = 92 := by decide +kernel
+F6R/Run.lean:956:theorem kap_7 : kap 7 = 134 := by decide +kernel
+F6R/Run.lean:957:theorem kap_8 : kap 8 = 16 := by decide +kernel
+F6R/Run.lean:958:theorem kap_9 : kap 9 = 27 := by decide +kernel
+F6R/Run.lean:959:theorem kap_10 : kap 10 = 13 := by decide +kernel
+F6R/Run.lean:960:theorem kap_11 : kap 11 = 18 := by decide +kernel
+F6R/Run.lean:961:theorem kap_12 : kap 12 = 8 := by decide +kernel
+F6R/Run.lean:962:theorem kap_13 : kap 13 = 15 := by decide +kernel
+F6R/Run.lean:963:theorem kap_14 : kap 14 = 1427 := by decide +kernel
+F6R/Run.lean:964:theorem kap_15 : kap 15 = 242 := by decide +kernel
+F6R/Run.lean:965:theorem kap_16 : kap 16 = 1015 := by decide +kernel
+F6R/Spec.lean:13:namespace F6R
+F6R/Spec.lean:109:            (accs.getD i []).contains r || decide ((wAt i).getD r 0 ≤ (wAt (i + 1)).getD r 0)))
+F6R/Spec.lean:111:theorem prog_checks : progChecks = true := by decide +kernel
+F6R/Spec.lean:113:theorem wAt_length : ∀ i, i ≤ 17 → (wAt i).length = R.top := by decide +kernel
+F6R/Spec.lean:116:private theorem ra_U_pos {k : ℕ} (hk : 1 ≤ k) : 1 ≤ U k :=
+F6R/Spec.lean:120:private theorem ra_check_i {i : ℕ} (hi : i < 17) :
+F6R/Spec.lean:127:            (accs.getD i []).contains r || decide ((wAt i).getD r 0 ≤ (wAt (i + 1)).getD r 0))) = true := by
+F6R/Spec.lean:184:      simp only [Bool.or_eq_true, decide_eq_true_eq, List.contains_iff_mem] at this
+F6R/Spec.lean:218:/-- the same with the side condition as a closed Boolean (`hL` by `rfl`, `hd` by `decide +kernel`): the
+F6R/Spec.lean:219:cells of a fact list do not depend on `k`, its values do, and `decide` refuses free variables -/
+F6R/Prog.lean:10:namespace F6R
+F6R/Prog.lean:15:namespace R
+F6R/Prog.lean:16:@[reducible] def b : ℕ := 0
+F6R/Prog.lean:17:@[reducible] def zero : ℕ := 1
+F6R/Prog.lean:18:@[reducible] def k : ℕ := 2
+F6R/Prog.lean:19:@[reducible] def e2 : ℕ := 3      -- k % 2
+F6R/Prog.lean:20:@[reducible] def r4 : ℕ := 4      -- k % 4
+F6R/Prog.lean:21:@[reducible] def pp : ℕ := 5
+F6R/Prog.lean:22:@[reducible] def LL : ℕ := 6
+F6R/Prog.lean:23:@[reducible] def mu : ℕ := 7
+F6R/Prog.lean:24:@[reducible] def gam : ℕ := 8
+F6R/Prog.lean:25:@[reducible] def jj : ℕ := 9
+F6R/Prog.lean:26:@[reducible] def p2 : ℕ := 10     -- 2 ^ jj
+F6R/Prog.lean:27:@[reducible] def mm : ℕ := 11
+F6R/Prog.lean:28:@[reducible] def FF : ℕ := 12
+F6R/Prog.lean:29:@[reducible] def ss : ℕ := 13
+F6R/Prog.lean:30:@[reducible] def EE : ℕ := 14
+F6R/Prog.lean:31:@[reducible] def VV : ℕ := 15
+F6R/Prog.lean:32:@[reducible] def JJ : ℕ := 16
+F6R/Prog.lean:33:@[reducible] def DD : ℕ := 17
+F6R/Prog.lean:34:@[reducible] def v0 : ℕ := 18
+F6R/Prog.lean:35:@[reducible] def v2 : ℕ := 19
+F6R/Prog.lean:36:@[reducible] def hh : ℕ := 20
+F6R/Prog.lean:37:@[reducible] def zz : ℕ := 21
+F6R/Prog.lean:38:@[reducible] def k0P : ℕ := 22    -- kap0 = k0P - k0N
+F6R/Prog.lean:39:@[reducible] def k0N : ℕ := 23
+F6R/Prog.lean:40:@[reducible] def kap2 : ℕ := 24
+F6R/Prog.lean:41:@[reducible] def bet : ℕ := 25
+F6R/Prog.lean:42:@[reducible] def aa : ℕ := 26
+F6R/Prog.lean:43:@[reducible] def cc : ℕ := 27
+F6R/Prog.lean:44:@[reducible] def tn : ℕ := 28     -- tnum
+F6R/Prog.lean:45:@[reducible] def X : ℕ := 29      -- b ^ tnum
+F6R/Prog.lean:46:@[reducible] def cst : ℕ := 30    -- cstar
+F6R/Prog.lean:47:@[reducible] def Bm : ℕ := 31     -- b ^ mm
+F6R/Prog.lean:48:@[reducible] def H : ℕ := 32      -- b ^ (LL - 3)
+F6R/Prog.lean:49:@[reducible] def Rr : ℕ := 33     -- b ^ EE
+F6R/Prog.lean:50:@[reducible] def S : ℕ := 34      -- Horner accumulator
+F6R/Prog.lean:51:@[reducible] def n1 : ℕ := 35     -- minus the numerator of the middle T
+F6R/Prog.lean:52:@[reducible] def d3 : ℕ := 36     -- 3 DD²
+F6R/Prog.lean:53:@[reducible] def i : ℕ := 37      -- loop counter
+F6R/Prog.lean:54:@[reducible] def ne : ℕ := 38     -- 1 - k % 2
+F6R/Prog.lean:55:@[reducible] def t1 : ℕ := 39     -- (k % 4) % 2
+F6R/Prog.lean:56:@[reducible] def t2 : ℕ := 40     -- (k % 4) / 2
+F6R/Prog.lean:57:@[reducible] def t3 : ℕ := 41     -- t1 * t2
+F6R/Prog.lean:59:@[reducible] def aP : ℕ := 42
+F6R/Prog.lean:60:@[reducible] def aN : ℕ := 43
+F6R/Prog.lean:61:@[reducible] def aR : ℕ := 44
+F6R/Prog.lean:63:@[reducible] def t : ℕ := 45
+F6R/Prog.lean:64:@[reducible] def u : ℕ := 46
+F6R/Prog.lean:65:@[reducible] def v : ℕ := 47
+F6R/Prog.lean:66:@[reducible] def w : ℕ := 48
+F6R/Prog.lean:67:@[reducible] def x : ℕ := 49      -- LOG's shrinking copy of b
+F6R/Prog.lean:68:@[reducible] def flag : ℕ := 50
+F6R/Prog.lean:70:@[reducible] def c1 : ℕ := 51
+F6R/Prog.lean:71:@[reducible] def c2 : ℕ := 52
+F6R/Prog.lean:72:@[reducible] def c3 : ℕ := 53
+F6R/Prog.lean:73:@[reducible] def c4 : ℕ := 54
+F6R/Prog.lean:74:@[reducible] def c5 : ℕ := 55
+F6R/Prog.lean:75:@[reducible] def c6 : ℕ := 56
+F6R/Prog.lean:76:@[reducible] def c7 : ℕ := 57
+F6R/Prog.lean:77:@[reducible] def c10 : ℕ := 58
+F6R/Prog.lean:78:@[reducible] def c11 : ℕ := 59
+F6R/Prog.lean:79:@[reducible] def c12 : ℕ := 60
+F6R/Prog.lean:80:@[reducible] def c15 : ℕ := 61
+F6R/Prog.lean:81:@[reducible] def c30 : ℕ := 62
+F6R/Prog.lean:82:@[reducible] def c36 : ℕ := 63
+F6R/Prog.lean:83:@[reducible] def c45 : ℕ := 64
+F6R/Prog.lean:84:@[reducible] def c90 : ℕ := 65
+F6R/Prog.lean:86:@[reducible] def top : ℕ := 66
+F6R/Prog.lean:92:@[reducible] def cp (d x : ℕ) : Op := .add d x R.zero
+F6R/Width.lean:10:program's blocks, evaluated by `decide`. In a loop the cells whose width would grow (`acc`: the accumulators)
+F6R/Width.lean:14:namespace F6R
+F6R/Width.lean:57:  (List.range w.length).all (fun r => acc.contains r || decide ((wOps body w).getD r 0 ≤ w.getD r 0))
+F6R/Width.lean:60:def destsBelow (l : List Op) (n : ℕ) : Bool := l.all (fun o => decide (o.dest < n))
+F6R/Width.lean:87:private theorem ra_getD_set_self (w : List ℕ) (d a : ℕ) (hd : d < w.length) :
+F6R/Width.lean:91:private theorem ra_getD_set_ne (w : List ℕ) (d a r : ℕ) (h : d ≠ r) :
+F6R/Width.lean:95:private theorem ra_le_mul (a u : ℕ) (hu : 1 ≤ u) : a ≤ a * u := by
+F6R/Width.lean:99:private theorem ra_val_bits (o : Op) (w : List ℕ) (u : ℕ) (m : Mem) (hu : 1 ≤ u) (h : WB w u m) :
+F6R/Width.lean:182:    have hd' : destsBelow (o :: os) w.length = (decide (o.dest < w.length) && destsBelow os w.length) := rfl
+F6R/Width.lean:183:    rw [hd', Bool.and_eq_true, decide_eq_true_iff] at hd
+F6R/Width.lean:215:      simp only [Bool.or_eq_true, decide_eq_true_eq, List.contains_iff_mem] at this
+F6R/Machine.lean:5:# F6R.Machine: runs of his RAM (`Niceness.RAM`, `Machine.lean` at `7eb2feab`) through a flat structured language
+F6R/Machine.lean:6:(BLUEPRINT-F6R §2, §3). Nothing is defined in namespace `Niceness`.
+F6R/Machine.lean:15:namespace F6R
+Check.lean:11:example : prog.length = 273 := by decide +kernel

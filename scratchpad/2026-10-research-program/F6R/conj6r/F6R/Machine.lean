@@ -201,13 +201,69 @@ def CodeAt (p : RAM.Program) (o : ℕ) (code : List RAM.Instr) : Prop :=
 theorem reaches_ops (p : RAM.Program) (l : List Op) (o : ℕ) (m : Mem)
     (h : CodeAt p o (l.map Op.toInstr)) :
     Reaches p ⟨o, m⟩ ⟨o + l.length, execOps l m⟩ (costOps l m) := by
-  sorry
+  induction l generalizing o m with
+  | nil => simpa [execOps, costOps] using Reaches.refl (p := p) (⟨o, m⟩ : RAM.State)
+  | cons op os ih =>
+    have h0 : p[o]? = some op.toInstr := by
+      have := h 0 (by simp)
+      simpa using this
+    have hs := step_op p ⟨o, m⟩ op h0
+    have ht : CodeAt p (o + 1) (os.map Op.toInstr) := by
+      intro i hi
+      have hi' : i + 1 < (List.map Op.toInstr (op :: os)).length := by
+        simp only [List.length_map, List.length_cons] at hi ⊢; omega
+      have := h (i + 1) hi'
+      have e : o + 1 + i = o + (i + 1) := by omega
+      rw [e, this, List.map_cons, List.getElem?_cons_succ]
+    have := Reaches.step _ _ _ _ _ hs (ih (o + 1) (op.exec m) ht)
+    have e : o + (op :: os).length = o + 1 + os.length := by simp only [List.length_cons]; omega
+    rw [e]
+    exact this
 
 theorem reaches_loop (p : RAM.Program) (x : ℕ) (body : List Op) (o : ℕ) (m : Mem) (n : ℕ)
     (h : CodeAt p o ((Seg.loop x body).code o))
     (hne : ∀ i < n, iter body i m x ≠ 0) (hz : iter body n m x = 0) :
     Reaches p ⟨o, m⟩ ⟨o + body.length + 2, iter body n m⟩ (loopCost x body n m + 1) := by
-  sorry
+  have hj : p[o]? = some (RAM.Instr.jz x (o + body.length + 2)) := by
+    have := h 0 (by simp [Seg.code])
+    simpa [Seg.code] using this
+  have hb : CodeAt p (o + 1) (body.map Op.toInstr) := by
+    intro i hi
+    have hi' : i + 1 < ((Seg.loop x body).code o).length := by
+      simp only [Seg.code, List.length_cons, List.length_append, List.length_map] at hi ⊢; omega
+    have := h (i + 1) hi'
+    have e : o + 1 + i = o + (i + 1) := by omega
+    rw [e, this]
+    simp only [Seg.code, List.getElem?_cons_succ]
+    exact List.getElem?_append_left hi
+  have hjmp : p[o + 1 + body.length]? = some (RAM.Instr.jmp o) := by
+    have hi' : body.length + 1 < ((Seg.loop x body).code o).length := by
+      simp [Seg.code]
+    have := h (body.length + 1) hi'
+    have e : o + 1 + body.length = o + (body.length + 1) := by omega
+    rw [e, this]
+    simp [Seg.code]
+  induction n generalizing m with
+  | zero =>
+    have hz0 : m x = 0 := hz
+    have := Reaches.single (step_jz p ⟨o, m⟩ x (o + body.length + 2) hj)
+    simp only [hz0, ite_true] at this
+    have e : loopCost x body 0 m + 1 = 1 + RAM.bits 0 := by simp [loopCost, RAM.bits]
+    rw [e]
+    exact this
+  | succ n ih =>
+    have hx : m x ≠ 0 := hne 0 (by omega)
+    have r1 := Reaches.single (step_jz p ⟨o, m⟩ x (o + body.length + 2) hj)
+    simp only [hx, ite_false] at r1
+    have r2 := reaches_ops p body (o + 1) m hb
+    have r3 := Reaches.single (step_jmp p ⟨o + 1 + body.length, execOps body m⟩ o hjmp)
+    have r4 := ih (execOps body m) (fun i hi => hne (i + 1) (by omega)) hz
+    have := r1.trans (r2.trans (r3.trans r4))
+    have e : loopCost x body (n + 1) m + 1
+        = 1 + RAM.bits (m x) + (costOps body m + (1 + (loopCost x body n (execOps body m) + 1))) := by
+      simp only [loopCost]; omega
+    rw [e]
+    exact this
 
 theorem reaches_seg (p : RAM.Program) (s : Seg) (o : ℕ) (m m' : Mem) (c : ℕ)
     (h : CodeAt p o (s.code o)) (hr : SegRuns s m m' c) :
@@ -222,7 +278,30 @@ theorem reaches_seg (p : RAM.Program) (s : Seg) (o : ℕ) (m m' : Mem) (c : ℕ)
 theorem reaches_prog (p : RAM.Program) (P : List Seg) (o : ℕ) (m m' : Mem) (c : ℕ)
     (h : CodeAt p o (compileFrom o P)) (hr : ProgRuns P m m' c) :
     Reaches p ⟨o, m⟩ ⟨o + progLen P, m'⟩ c := by
-  sorry
+  revert h
+  induction hr generalizing o with
+  | nil m => intro _; simpa [progLen] using Reaches.refl (p := p) (⟨o, m⟩ : RAM.State)
+  | cons s ss m m1 m2 c c1 hs _ ih =>
+    intro h
+    have hlen := Seg.code_length o s
+    have h1 : CodeAt p o (s.code o) := by
+      intro i hi
+      have hi' : i < (compileFrom o (s :: ss)).length := by
+        simp only [compileFrom, List.length_append]; omega
+      rw [h i hi']
+      simp only [compileFrom]
+      exact List.getElem?_append_left hi
+    have h2 : CodeAt p (o + s.len) (compileFrom (o + s.len) ss) := by
+      intro i hi
+      have hi' : s.len + i < (compileFrom o (s :: ss)).length := by
+        simp only [compileFrom, List.length_append]; omega
+      have := h (s.len + i) hi'
+      rw [Nat.add_assoc, this]
+      simp only [compileFrom]
+      rw [List.getElem?_append_right (by omega)]
+      congr 1; omega
+    have := (reaches_seg p s o m m1 c h1 hs).trans (ih (o + s.len) h2)
+    simpa [progLen, Nat.add_assoc] using this
 
 /-- **compiler correctness**: a run of the segments is a halting run of his machine on the compiled list, with
 the same final memory and the same cost. -/

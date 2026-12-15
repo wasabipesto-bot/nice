@@ -20,7 +20,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   from the foundations); the contributed scripts were not run; not formalised (the contributed `Transfer.lean` compiles
   and proves one step); no human has read it. Contributed by Lumen.
 
-## C12.26 Conjecture 12: D ≤ (1 − 10^(−12,000))·b for every two-run root when b − 1 ≥ 10^72,000; so no nice two-run number there, the lowest threshold so far (in writing): a contributed written proof (Lumen, pull request 24), checked twice here, a third reading in progress (2026-12-15, checks to 05:11 UTC; `contrib/lumen/c12-bridge/`, `contrib-checks/pr24/`)
+## C12.26 Conjecture 12: D ≤ (1 − 10^(−12,000))·b for every two-run root when b − 1 ≥ 10^72,000; so no nice two-run number there, the lowest threshold so far (in writing): a contributed written proof (Lumen, pull request 24), checked three times here (2026-12-15, checks to 05:11 UTC; `contrib/lumen/c12-bridge/`, `contrib-checks/pr24/`)
 
 - **Theorem** (the referees' recordable statement): let m = b − 1 ≥ 10^72,000 (any factorisation), L = ⌈b/5⌉, and
   n = [a]^u[c]^v with u, v ≥ 1, u + v = L, 1 ≤ a ≤ m, 0 ≤ c ≤ m (a = c, c = 0, c = m, a = m and a run of length one all
@@ -30,16 +30,20 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   gap; slips only. Both found the same binding inequality with their own exact ledgers: the additivity of lifts in §4,
   log₁₀ m > 70,844.6 (a margin of about 1,155 decades at the threshold); the stated threshold 10^72,000 is what is recorded.
 - **Not checked:** the linear lemma imported from C12.19 was not re-derived by these two referees (it was checked three
-  times there); the third reading in progress is aimed at the imports.
-- **Order of the thresholds for "no nice two-run number":** 10^72,000 (C12.26, written, checked twice, third reading in
-  progress) < 10^5,592,406 + 1 (C12.24, Lean, audited) < 10^8,000,000 (C12.19, written, checked three times; superseded in
+  times there); the third reading (below) traced the imports.
+- **Order of the thresholds for "no nice two-run number":** 10^72,000 (C12.26, written, checked three times) < 10^5,592,406 + 1 (C12.24, Lean, audited) < 10^8,000,000 (C12.19, written, checked three times; superseded in
   range by both). Conjecture 12's finite range is therefore the bases up to 10^72,000 in writing and up to 10^5,592,406 in
   Lean.
 - **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text, one
-  from the foundations), a third reading in progress; the contributed scripts were not run; not formalised; no human has
+  from the foundations), and a third time; the contributed scripts were not run; not formalised; no human has
   read it. Contributed by Lumen.
+- **Third reading** (2026-12-15, `contrib-checks/pr24/CHECK-C.md`, 05:22 UTC): PROVED AS STATED; every lemma imported from
+  `c12-density` traced and its hypotheses met at the new parameters; no step needs the old constants; the same binding
+  inequality (least threshold m > 4·10^70,844). All three referees share one thing none re-derived: the ℓ^(101/100) linear
+  lemma, which rests on the three reports of pull request 12. Label: checked three times.
 
-## C5.7 Conjecture 5 in every base b ≥ 2, in writing: a contributed written proof (Lumen, pull request 20), checked twice here, relative to the cited statements of `PUSH24/V2`, a third reading in progress (2026-12-15, checks to 05:12 UTC; `contrib/lumen/c5-small/`, `contrib-checks/pr20/`)
+
+## C5.7 Conjecture 5 in every base b ≥ 2, in writing: a contributed written proof (Lumen, pull request 20), checked three times here, relative to the cited statements of `PUSH24/V2`, each re-read at b = 2 and 3 (2026-12-15, checks to 05:12 UTC; `contrib/lumen/c5-small/`, `contrib-checks/pr20/`)
 
 - **Theorem** (the referees' recordable statement): for every integer b ≥ 2 there is K_b (not evaluated) such that every
   k ≥ K_b with the pinned `KFeasible b k` has an n ≥ 1 with `KNice b k n`: the pinned `conj5` with b₀ = 2. For k ≥ K_b this
@@ -52,12 +56,20 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   **relative to the statements of `PUSH24/V2/PROOF.md` it cites** (§1, Lemmas 3.1–3.5, Definition 6.1, Lemmas 6.2–6.6, 7.2),
   which both re-read with the new parameters, including at b = 2 and 3, and which rest on that text's three referee reports.
   The §6 table recomputed exactly for all 18 bases by both. No k-nice number can be computed, so nothing is testable end
-  to end; the third reading in progress goes through each cited lemma's proof at b = 2 and 3.
+  to end; the third reading (below) went through each cited lemma's proof at b = 2 and 3.
 - **State of conjecture 5:** Lean, audited, for b ≥ 216 (C5.6); in writing for every b ≥ 2 (contributed: b ≥ 20 by C5.5,
   2 ≤ b ≤ 19 by C5.7, each checked twice). Open: an explicit k-nice number, any bound on K_b, Lean below 216.
 - **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text, one
-  from the foundations), a third reading in progress; the contributed scripts were not run; not formalised; no human has
+  from the foundations), and a third time; the contributed scripts were not run; not formalised; no human has
   read it. Contributed by Lumen.
+- **Third reading** (2026-12-15, `contrib-checks/pr20/CHECK-C.md`, 05:24 UTC): PROVED AS STATED; each cited statement of
+  `PUSH24/V2/PROOF.md` gone through line by line at b = 2 and 3 with the new parameters: all valid from b ≥ 2; no rescue
+  argument needed. The theorem has content at b = 2 (feasible k: k ≢ 3 mod 5 with k ≥ 6, and k = 1) and b = 3 (even k with
+  k ≢ 2 mod 5). The referee built a genuine binary root of 5.08 million bits: 33 square and 60 cube bulk gaps match the
+  formulas digit for digit. It found one harmless slip in our `PUSH24/V2/PROOF.md` (Lemma 1.2), corrected there with a
+  dated note. Label: checked three times, relative to the cited statements of the construction, each re-read at b = 2
+  and 3.
+
 
 ## C6E.2 Conjecture 6, existence form, for every θ < 1 − 3/(5e) = 0.779272… in all sufficiently large bases (threshold not evaluated), and a partial result towards conjecture 3: a contributed written proof (Lumen, pull request 30), checked twice here (2026-12-15, checks 04:59–05:10 UTC; `contrib/lumen/middle-alphabet/`, `contrib-checks/pr30/`)
 
@@ -2618,6 +2630,9 @@ Best fraction of distinct digits:
   blind. Every step of the level ladder with statistical power is at the model's rate. The only step that
   matters for his conjecture 1, the last, has 866 events at this base and is 2 σ low. More exact hits would
   need base 32 (3.4 × 10¹⁴ candidates: a card job of about a day, not proposed today).
+- **Independent recount, interim** (2026-12-15, in progress; an interim record, not yet published): bases 24 and 26
+  recounted in full by separate code written from the pinned definitions, equal level by level; base 30 sampled, equal.
+
 
 ## C7.1 Conjecture 7 of DAN12 proved: pandigital digit words have no Fourier bias beyond the digit sum, with explicit constants; its stated corollary corrected (2026-12-01 05:47–06:50 UTC; one Opus agent, one outside referee, my own reading; `DAN12/C7/PROOF.md`)
 
@@ -2720,6 +2735,9 @@ Best fraction of distinct digits:
   per one-repeat near miss are 2,349/2,408 = 0.975 against the model's 0.995: the last repeat is repaired at the
   fair rate, with no arithmetic penalty visible at the 3 % level.
 - **Cost:** 7.6 h of ivory's four cores and 4.2 h of six M4 cores; nothing rented. The M4 directory is removed.
+- **Independent recount, interim** (2026-12-15, in progress; an interim record, not yet published): every listed hit
+  verified by separate code; the upper bound so far supported by samples only.
+
 
 ## CUBE.0 Pandigital cubes at bases 27, 28, 30: an exact-event test of the odds model, rules fixed before the count (2026-11-30 12:39–13:00 UTC; ivory and the M4; `CUBE/README.md`)
 

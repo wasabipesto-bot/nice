@@ -196,7 +196,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "PUSH24/BRIEF-READING.md", "F6R/BLUEPRINT-F6R", "F6R/scratch-6rb-snapshot/", "F6R/scratch-6rb-logs/",
                     "F6R/conj6r/", "F6R/referee/", "F6R/REFEREE.md", "F6R/extract_statements.py",
                     # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):
-                    "contrib-checks/pr20/C/", "contrib-checks/pr20/CHECK-C", "contrib-checks/pr24/C/", "contrib-checks/pr24/CHECK-C", 
+                    
                     "contrib-checks/ASSIGNMENTS-2026-12-15.md")
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",

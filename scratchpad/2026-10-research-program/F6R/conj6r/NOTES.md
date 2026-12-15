@@ -49,11 +49,11 @@ disjoint and their union is exactly the set of declarations with `sorry` (61 = 1
 
 | leg | module: statements (every one is a `sorry` of the skeleton) | count | status |
 |---|---|---|---|
-| **A** machine and cost | `Machine`: `reaches_ops`, `reaches_loop`, `reaches_prog`; `Width`: `bits_const_le`, `bits_add_le`, `bits_mul_le`, `wd_sound`, `wOps_sound`, `loop_cost`; `Spec`: `segOK_ops`, `segOK_loop`; `Run`: `init_wb` | 12 | open |
+| **A** machine and cost | `Machine`: `reaches_ops`, `reaches_loop`, `reaches_prog`; `Width`: `bits_const_le`, `bits_add_le`, `bits_mul_le`, `wd_sound`, `wOps_sound`, `loop_cost`; `Spec`: `segOK_ops`, `segOK_loop`; `Run`: `init_wb` | 12 | **proved** (RA, clone `c6r-ra` `d655b20`, standard axioms) |
 | **B** arithmetic | `Arith`: `emodN_eq`, `thirdN_eq`, `pp_mod3_le`, `pp_pos`, `mu_eq`, `gam_eq`, `jj_eq`, `tnum_eq`, `FF_eq`, `JJ_eq`, `v0_eq`, `hh_eq`, `zz_eq`, `ediv_pair`, `kap0_pair`, `kap2_nat`, `bet_eq`, `aa_eq`, `cc_eq`, `cstar_scan`, `TT0_eq`, `TTmid_eq`, `TTlast_eq`, `hsum_zero`, `hsum_succ`, `root_eq_hsum`, `coef_lt`, `hsum_lt`, `size_facts` | 29 | **proved** (RB, clone `c6r-rb` commit `1960e02`, not merged) |
-| **C** loops | `Blocks`: `log_iter`, `cstar_iter`, `horner_iter`; `Run`: `loop1`, `loop3`, `loop5`, `loop7`, `loop9`, `loop11`, `loop13`, `loop15`, `passes_le` | 12 | open |
-| **D1** straight blocks | `Run`: `ops0`, `ops2`, `ops6`, `ops10`, `ops12`, `ops14`, `ops16` | 7 | open |
-| **D2** the parameter block | `Run`: `ops4` | 1 | open |
+| **C** loops | `Blocks`: `log_iter`, `cstar_iter`, `horner_iter`; `Run`: `loop1`, `loop3`, `loop5`, `loop7`, `loop9`, `loop11`, `loop13`, `loop15`, `passes_le` | 12 | proved (RC, clone `c6r-rc` `df24e9a`) |
+| **D1** straight blocks | `Run`: `ops0`, `ops2`, `ops6`, `ops10`, `ops12`, `ops14`, `ops16` | 7 | proved (RD, clone `c6r-rd` `130ddb7`, awaiting merge) |
+| **D2** the parameter block | `Run`: `ops4` | 1 | proved (RE, clone `c6r-re` `7b004c1`; sorryAx via leg B only) |
 
 `sorry` per module: Machine 3, Prog 0, Width 6, Spec 2, Arith 29, Blocks 3, Run 18, Main 0.
 
@@ -112,3 +112,63 @@ None yet; the referee's report is `F6R/REFEREE.md` when it exists.
   with `Nat.mul_le_mul`, generalize the eight atoms, one `nlinarith`. Warnings only: `if_pos`/`if_neg` are
   deprecated in this toolchain (harmless); `hk` of `cc_eq` and `hs` of `root_eq_hsum` are unused (statements fixed).
 - Nothing in the fixed files looks wrong to this leg.
+
+### RD (leg D1, straight blocks in `Run`; 2026-12-15, finished 05:21 UTC)
+
+- All 7 proved: `ops0`, `ops2`, `ops6`, `ops10`, `ops12`, `ops14`, `ops16`; clone `~/research/leanc/c6r-rd`,
+  commit `130ddb7` (only `F6R/Run.lean`, the 7 bodies, +256/−7 lines; no helper lemmas, no statement or other file
+  changed). `#print axioms`: `ops0/6/10/12` standard three; `ops2`, `ops14`, `ops16` add `sorryAx` only through
+  leg B's statements (`mu_eq gam_eq jj_eq tnum_eq`; `TT0_eq hsum_zero`; `TTlast_eq hsum_succ root_eq_hsum`,
+  `size_facts` for `1 ≤ ss k`), all proved in RB's `1960e02`. Build in the clone: `F6R.Run` (153 s), `F6R.Main`,
+  `F6R` exit 0; no `F6A` rebuild.
+- Pattern for the blocks with a `third` block (`ops14`, `ops16`): restate the block as `A ++ bThird ++ B` by `rfl`,
+  `execOps_append` twice; read `aP`, `aN` after `A` by `simp`; frame the cells needed later through `A` with
+  `revert r; decide`; `generalize execOps A m = m1`, apply `third_block`, `generalize execOps bThird m1 = m2`;
+  read each output cell after `B` symbolically in `m2` (`simp`, no values) and then `rw` the values in. Each of
+  the two ≈ 25 s in `lake env lean`. `ops0`/`ops2`: `simp only [Holds, facts, …, forall_eq_or_imp, forall_eq]`,
+  `and_intros`, per conjunct frame (`refine hfr (_, _) ?_; simp …; done`, inside `first`) or `simp` through the
+  block. Warnings only: unused `hk`/`h4` (statements fixed).
+- Nothing in the fixed files looks wrong to this leg.
+
+### RA (leg A, 2026-12-15)
+
+All 12 statements proved, each on `[propext, Classical.choice, Quot.sound]` (`#print axioms`, also
+`compile_sound`); clone `c6r-ra` commit `d655b20` (Machine, Width, Spec, Run; +329/−12 lines). `segOK_loop` and
+`segOK_ops` are proved generically at a symbolic `i` (no per-loop fall-back of §12.1 item 2 was needed):
+`unfold progChecks` + `List.all_eq_true` gives the match of segment `i` (`ra_check_i`); `rw [hseg]` in it, then
+`simp only [Bool.and_eq_true]` and `rw [hacc]` split the four conjuncts; `wAt (i+1)` and `kap i` are identified by
+`show (segs.getD i (.ops [])).wNext/kappa … ; rw [hseg, hacc]; rfl`. Helpers (private, `ra_`): `ra_getD_set_self`,
+`ra_getD_set_ne`, `ra_le_mul`, `ra_val_bits` (Width, above `wd_sound`), `ra_U_pos`, `ra_check_i` (Spec, above
+`segOK_ops`). Pitfalls: `if_true`/`if_false` are deprecated (use `ite_true`/`ite_false`); `omega` handles the
+products `w[x]*u` as atoms once `add_mul` is applied on both sides. Build log `c6r-ra/logs/final-ra.log`
+(Machine, Width, Spec, Run, Main, `F6R`: every exit 0).
+
+### RC (leg C, 2026-12-15 05:23 UTC)
+
+All 12 proved, clone `c6r-rc` commits `f551ebb` (Blocks) and `df24e9a` (Run); +460 lines. `#print axioms`: `log_iter`,
+`cstar_iter`, `loop1`, `loop3`, `loop5` standard three; `sorryAx` in the others only through leg B (`hsum_succ`,
+`TTmid_eq`, `cstar_scan`, `size_facts`, `hsum_lt`). No statement or fact list changed, no hypothesis added.
+Helpers (prefix `rc_`): Blocks: `rc_log_step`, `rc_cstar_step`, `rc_cstar_gen` (CSTAR from any candidate c0),
+`rc_horner_step` (one pass: split `A ++ bThird ++ B` by `execOps_append`, `third_block` on the middle,
+`generalize` the memory after it, read the six last operations by `simp`), `rc_horner_gen` (induction from any
+term j0, the facts carried as explicit cell equations). Run: `rc_holds_keep` (frame of a fact list under any
+memory change that keeps the cells outside a list `ex`; closed Boolean by `decide +kernel`), `rc_small_lt_U`,
+`rc_pow_loop` (the five power loops from `pow_iter`), `rc_pow_lt_U`. Pitfalls: in `Blocks` the `Op`
+constructors need the `Op.` prefix (Prog's `open Op` does not reach); the CSTAR flag after `simp` needs `ring_nf`
+then `simp` (simp splits the product equation into a disjunction). Every `simp`/`decide` is fast (Run builds in
+25 s). Build log `c6r-rc/logs/final-rc.log` (Blocks, Run, Main, `F6R`: every exit 0).
+
+### RE (leg D2, 2026-12-15)
+
+`ops4` proved in clone `c6r-re`, commit `7b004c1` (+302 lines, `Run.lean` only, all directly above `ops4`).
+Design: `re_P0 … re_P8` (the nine sub-blocks of §8, `re_P3 = re_P3a ++ bThird ++ [cp hh aR]`, same for `re_P4`),
+`re_split : bParams = re_P0 ++ … ++ re_P8` by `decide +kernel`; stage lists `re_L1 … re_L9` (each the previous
+`++` the cells of one sub-block; `re_L0` is `facts k 4`), one lemma per sub-block `re_st1 … re_st9`
+(`Holds re_L(j) m → Holds re_L(j+1) (execOps re_P(j) m)`: frame by `holds_frame'` + `decide +kernel`, each new
+cell by one `simp` with the mirror lemma in the simp set), `re_fin` (facts 5 ⊆ `re_L9`, `simp only` + `tauto`),
+`ops4` composes them through `execOps_append`. No private mirror lemma was needed: `FF_eq`, `JJ_eq`, `v0_eq`/`v0w`,
+`bet_eq`, `aa_eq`, `cc_eq` are already in the shape `simp` produces; `hh_eq`, `zz_eq` via `third_block` and
+`rw`. sorryAx enters `ops4` only through those eight `Arith` statements (leg B). Pitfall: `h (R.pp, _)` lets
+unification unfold the value (`2 ^ k - 1`), so give fact values explicitly. Run builds in ~150 s at load 15
+(all of `re_st*` together ≈ 2 min). Build log `c6r-re/logs/final-re.log` (Run, Main, `F6R`: every exit 0); the
+only new warning is the unused `h4` of `ops4` (statement binder left as is).

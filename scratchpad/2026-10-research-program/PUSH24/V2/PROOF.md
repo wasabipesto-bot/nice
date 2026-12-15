@@ -1,5 +1,10 @@
 # PUSH24/V2 — k-nice numbers by an explicit construction: a written proof of conjecture 5
 
+*Correction 2026-12-15 05:43 UTC, from the third reading of pull request 20 (`contrib-checks/pr20/CHECK-C.md`): in the proof of
+Lemma 1.2, "(w > ℓ(A_r) by (S2))" holds strictly only at b = 2; for b ≥ 3, (S2) gives ℓ(A_r) ≤ w. The formula is unaffected
+(the term w − ℓ(A_r) may be 0). The Lean package `F5/conj5/` states the lemma (`count_formula`, `Sites.lean`) with the
+natural-number subtraction w − len A and uses only len U ≤ pos + w, i.e. the correct non-strict form.*
+
 Written 2026-12-12 08:36–09:05 UTC by one prover, alone (plan: `SKETCH.md`, 07:55 UTC). **Status: a complete written argument for statement (A)
 (`conj5` as stated, b₀ = 216), not yet read by anyone else and not formalised.** Every lemma is proved below; the
 exact tests in `check.py` (output `check_out.txt`) were used to look for errors and are never used as a step. No
@@ -124,7 +129,7 @@ and ℓ(U) = e_r + ℓ(A_r).
 through e_{k+1} − e_k − w consecutive integers, a multiple of P; {b^ρ F_k} depends on ρ mod P only; so these
 positions contribute ((e_{k+1} − e_k − w)/P)·π(F_k, σ_k). Positions e_k ≤ i < e_k + w contribute Ω(F_k, A_k, σ_{k−1}) by
 Lemma 1.1 (b). For k = r: F_r = 0, σ_{r−1} = + by (S4), X_i = A_r b^{−i}, so the window shows the digits of the integer
-A_r followed by w − ℓ(A_r) zeros (w > ℓ(A_r) by (S2)), and all higher positions are 0 by Lemma 1.1 (a). ∎
+A_r followed by w − ℓ(A_r) zeros (ℓ(A_r) ≤ w by (S2); strictly less only for b = 2), and all higher positions are 0 by Lemma 1.1 (a). ∎
 
 **Corollary 1.3 (exact affineness).** Let two site expansions (same b, D, P, w) have the same number r of sites and
 the same coefficients A_1, …, A_r in the same order. Then N(U′) − N(U) = Σ_{k<r} ((e′_{k+1} − e′_k) − (e_{k+1} − e_k))/P · π(F_k, σ_k).

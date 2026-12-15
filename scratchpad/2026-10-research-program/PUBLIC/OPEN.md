@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 05:19 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 05:43 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -56,11 +56,11 @@ Updated 2026-12-15 05:19 UTC. To work on an item of section 2 or 3, first open a
   then every θ < 1 − 3/(5e) = 0.7793, for all sufficiently large b (thresholds not evaluated, very large); pull request 30
   also gives a partial result towards conjecture 3 (neither clause in full) (`contrib/lumen/long-prefix/`,
   `contrib/lumen/middle-alphabet/`; `EXPERIMENTS.md` C6E.1, C6E.2).
-- **Conjecture 12, the lowest threshold** (contributed by Lumen, pull request 24, checked twice here, a third reading in
-  progress: `contrib-checks/pr24/`): D ≤ (1 − 10^(−12,000))·b for every two-run root when b − 1 ≥ 10^72,000; so no nice
+- **Conjecture 12, the lowest threshold** (contributed by Lumen, pull request 24, checked three times here:
+  `contrib-checks/pr24/`): D ≤ (1 − 10^(−12,000))·b for every two-run root when b − 1 ≥ 10^72,000; so no nice
   two-run number there (`contrib/lumen/c12-bridge/`; `EXPERIMENTS.md` C12.26).
-- **Conjecture 5, every base b ≥ 2** (contributed by Lumen, pull request 20, checked twice here relative to the cited
-  statements of `PUSH24/V2/`, a third reading in progress: `contrib-checks/pr20/`): for every b ≥ 2 and every large feasible
+- **Conjecture 5, every base b ≥ 2** (contributed by Lumen, pull request 20, checked three times here relative to the cited
+  statements of `PUSH24/V2/`, each re-read at b = 2 and 3: `contrib-checks/pr20/`): for every b ≥ 2 and every large feasible
   k a k-nice number exists (`contrib/lumen/c5-small/`; `EXPERIMENTS.md` C5.7).
 - **The distinct-digit central limit theorem, rate b^(−1/4) up to logarithms** (contributed by Lumen, pull request 26,
   checked twice here: `contrib-checks/pr26/`): 100·(ln b)^(3/4)·b^(−1/4) for every b ≥ 2^100 with b mod 5 ≠ 1
@@ -150,8 +150,9 @@ A contributor who did not write the work adds most here.
 - **(a) Third readings of the written proofs.** Checked three times: `C6A/`, `C6M/`, `PUSH24/XII8/`, `PUSH24/XII9/`,
   `PUSH24/XII10/`, `PUSH24/XII12/`, `PUSH24/XII13/`. Checked twice: `PUSH24/XII2/` (Theorems M, M2, M3, MixGF),
   `PUSH24/XII5/`, `PUSH24/XII7/`, `PUSH24/XII14/`, `PUSH24/CLT/`. Contributed, checked here: `contrib/lumen/c12-density/`,
-  `contrib/lumen/bounded-runs/`, `contrib/lumen/run-growth/` three times; `contrib/lumen/c12-effective/` twice (its
-  §3.1–§3.2 and their use in §4 three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/c5-interior/` twice. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
+  `contrib/lumen/bounded-runs/`, `contrib/lumen/run-growth/`, `contrib/lumen/c12-bridge/`, `contrib/lumen/c5-small/` three times; `contrib/lumen/c12-effective/` twice (its
+  §3.1–§3.2 and their use in §4 three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/c5-interior/`, `contrib/lumen/run-deficit/`,
+  `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`, `contrib/lumen/clt-rate/` twice. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
 - **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** One program
   (`PUSH24/XII6/bridge.c`) covers everything beyond that.
 - **(c) Lean formalisations of written theorems that cite nothing.** First Theorem M2 (conjecture 12, the main slow
