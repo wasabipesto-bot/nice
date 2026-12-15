@@ -460,7 +460,11 @@ independent uniform digits. Three statements of that model are now theorems.
   The proof uses nine statements of the package `edge`, Esseen's smoothing inequality and, for Theorem B, Billingsley's
   convergence of moments; the central limit theorem for the occupancy model is proved in the text. The rate b^(−1/6)
   comes from the edge digits, whose number grows with the order of the moments used; the model alone has rate of
-  order b^(−1/2). An independent checker found it sound (no error; one gap, the mean-zero hypothesis of Esseen's lemma,
+  order b^(−1/2). **Improved rate, contributed** (written proof by Lumen, checked twice here, 2026-12-15;
+  `contrib/lumen/clt-rate/`, `contrib-checks/pr26/`): for the same count, centring and scale, the bound
+  100·(ln b)^(3/4)·b^(−1/4) for every b ≥ 2^100 with b mod 5 ≠ 1 (7.159·10⁻⁵ at b = 2^100 + 1), by a concentration estimate
+  for the edge increment in place of its deterministic cost; it cites §2 and Lemmas 3, 8–12 of this proof and the Lean
+  statement `Edge.E1` at two parameter sets. No local limit theorem; not formalised. An independent checker found it sound (no error; one gap, the mean-zero hypothesis of Esseen's lemma,
   repaired by centring at negligible cost; four slips, repaired) and tested the model's law and D(n) on sampled roots
   at bases 20–80 (`PUSH24/CLT/CHECK.md`).
 - **Not proved:** a better rate than (ln b)^(2/3)·b^(−1/6), a local limit theorem for D(n), and the counts of digit
@@ -1831,5 +1835,5 @@ fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reductio
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root, without the running
 time), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
 build notes for all seventeen packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

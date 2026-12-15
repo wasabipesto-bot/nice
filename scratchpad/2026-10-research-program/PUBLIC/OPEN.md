@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 05:16 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 05:19 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -19,14 +19,6 @@ Updated 2026-12-15 05:16 UTC. To work on an item of section 2 or 3, first open a
 - **(e) The RAM-statement formalisation for k ≥ 36: five proving legs at work here** (`F6R/`, started 2026-12-15 05:05 UTC).
 - **(f) Conjecture 12, cofactor 7: claimed (issue 31, the contributor Lumen, `contrib/lumen/cofactor-seven`).** The open
   statement (O7) of `PUSH24/XII14/PROOF.md` §6 (item 2(m)).
-
-### Submitted, under check (not established)
-
-Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each started 04:58 UTC; reports will be in
-`contrib-checks/pr20/` … `pr30/`. Nothing here is a result until the reports are in.
-
-- **Pull request 26** (`contrib/lumen/clt-rate`, item 2(f)): the central limit theorem for the number of distinct digits
-  with Kolmogorov distance at most 100·(ln b)^(3/4)·b^(−1/4), for every b ≥ 2^100 with b mod 5 ≠ 1.
 
 ### Contributed results
 
@@ -70,6 +62,9 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
 - **Conjecture 5, every base b ≥ 2** (contributed by Lumen, pull request 20, checked twice here relative to the cited
   statements of `PUSH24/V2/`, a third reading in progress: `contrib-checks/pr20/`): for every b ≥ 2 and every large feasible
   k a k-nice number exists (`contrib/lumen/c5-small/`; `EXPERIMENTS.md` C5.7).
+- **The distinct-digit central limit theorem, rate b^(−1/4) up to logarithms** (contributed by Lumen, pull request 26,
+  checked twice here: `contrib-checks/pr26/`): 100·(ln b)^(3/4)·b^(−1/4) for every b ≥ 2^100 with b mod 5 ≠ 1
+  (`contrib/lumen/clt-rate/`; `EXPERIMENTS.md` CLT.2).
 - **Revised texts of the two contributed conjecture 12 proofs** (pull request 9, `contrib/lumen/c12-revisions/`):
   reviewed here (`contrib-checks/pr9/REVIEW.md`), faithful incorporations of the reports, nothing of the mathematics
   changed; a formaliser should use the revised texts.
@@ -109,7 +104,8 @@ Merged as submitted on 2026-12-15 04:57 UTC; two independent referees each start
   question in itself.
 - **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
-  distinct digits (`PUSH24/CLT/`, written proof, checked twice). A better rate than b^(−1/6) in that theorem: claimed; submission under check (pull request 26).
+  distinct digits (`PUSH24/CLT/`, written proof, checked twice). Its rate: b^(−1/4) up to logarithms, done (contributed, CLT.2). Open: the optimal rate, a local limit theorem, Lean
+  for either central limit theorem.
 - **(g) Conjectures 1–4.** Open. Read `DEAD-ENDS.md` §1 first. Conjecture 3: a contributed partial result (C6E.2, pull
   request 30) gives neither clause in full; both clauses remain open, and the result's threshold is not evaluated.
   - 1: open; the calibration counts show no penalty, and a few percent is not excluded. Not yet tried: an

@@ -1,0 +1,84 @@
+OK   delta*b >= 61 
+OK   2δb+57 <= 3δb and 2δb+61 <= 3δb 
+OK   anchor length >= b/20 
+OK   C*^alpha <= 1e7  [(2e6)^101 <= 10^700] 
+OK   forcing at rho=1e-146 
+OK   forcing at rho=1 too 
+OK   3δ <= rho/1e13 
+OK   3δ <= rho/2 (gamma >= rho/2) 
+OK   long end: (1/(400C*))^(101/99) >= 2/1e11 
+OK   long end: 3δ <= 1e-11 
+OK   (7) t <= 1e28 t7=26.709
+OK   (7) |tau| <= 1e38 E7=37.107
+OK   short: gcd(2x^3,m) <= 800 
+OK   short: 2|tau| <= 2e38 <= 1e2100 
+OK   square-end gcd: (2e145)^3 <= (1e218)^2 
+OK   short end density >= 1e-146 [w-4 >= b/1e146 at w=m/1e145] 
+OK   square short end >= m/(2e145) [w-3-3δb] 
+OK   short-end multiplier <= 1e247 246.107
+OK   short-end remainder <= 1e405 404.505
+OK   (8) q <= 1e275 
+OK   (8) |U|,|V| <= 1e433 
+OK   gcd(X1,m) <= 1e581 579.845
+OK   r <= 1e610 609.107
+OK   |K| <= 1e768 767.505
+OK   |C| <= 1e1044 1043.477
+OK   |D| <= 1e1929 1928.954
+OK   entries <= 1e2088 2086.954
+OK   |E_X| <= 64*entries <= 1e2100 
+OK   ends do not split: |D| 1e218 < m 
+OK   lift heights r <= 1e22906 22905.204
+OK   lift heights |p| <= 1e22906 22905.806
+OK   2|p| g < m 
+OK   (4): t|E| + 2|p tau| < m lhs~1e35236.5
+OK   g <= m^(3/100)  [g^100 <= m^3] 
+OK   m^(1/4)/g >= m^(21/100)  [m^4 >= g^100] 
+OK   spacing cost < 1/(2A) log10 cost -13492.8 vs -10402.3
+OK   5 L0/m <= 1/(8A^2) 
+OK   L0 <= m^(1/1000) at 1e72000 
+OK   sqrt(2/m^(3/8)+5L0/m) <= 2 m^(-3/16) (2 + tiny <= 4)
+OK   short: #lin <= 10^1 
+OK   long: #lin 5+9e1929 <= 1e1931 
+OK   short: 1+5C* <= 1e8 
+OK   long: 1+(5+9e1929)C* <= 1e1938 
+OK   long: 3δ 10^(3B) <= 1e-6000 
+OK   short: 3δ 10^3 <= 1e-6000 
+OK   long: 9δ <= η/10 
+OK   short: 9δ + 12e-145 <= η/10 
+OK   mean mu >= 1/20: (m/10-8)/b >= 1/20 
+OK   F̂(0) mu >= 1/400 
+OK   u1^40 >= 10^-157 
+OK   u2^20 >= 10^-57 
+OK   (10) total < 1/400 1.658e-03
+OK   A = 10^(s+2) <= 1e10402 (long s=10400) 
+OK   |f̂|/10 >= 10^-(s+2) 
+OK   h0 heights <= 1e2126 2125.806
+OK   additivity 4e(3*22906+2126) < b 
+OK   r_h0/b < 1e-17 
+OK   2π 1e-16 + 1e-17 < 1e-15 
+OK   r_h0 > 1e16 > 20 
+  short: logW=9.480 logPf=-65.260 logD=19.541 logPP<=-55.303
+OK   short: W 
+OK   short: P-f 
+OK   short: D 
+OK   short: P-P^2 
+OK   short: ||P-G(P)|| <= 1e-43 -43.52
+OK   short: RHS 6||D|| ||P-P^2|| <= 6e-34 
+  long: logW=2061.380 logPf=-4169.310 logD=1995.991 logPP<=-2107.453
+OK   long: W 
+OK   long: P-f 
+OK   long: D 
+OK   long: P-P^2 
+OK   long: ||P-G(P)|| <= 1e-43 -43.52
+OK   long: RHS 6||D|| ||P-P^2|| <= 6e-34 
+OK   final: 1e-16 (1e-10 - 1e-43) > 6e-34 
+m-dependent requirements (least log10 m):
+      70844.60  additivity 4e70844 < b (written heights)
+      70842.02  additivity with unrounded heights
+      70000.00  g <= m^(3/100)
+      55517.27  spacing cost < 1/(2A) (approx, L0~2.4e5)
+      35235.52  (4) integer equality
+      25006.11  2|p|g < m
+       2147.00  |D|1e218 < m
+       2143.00  r_h0/b < 1e-17
+ALL OK

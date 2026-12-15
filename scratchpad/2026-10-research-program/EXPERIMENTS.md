@@ -5,6 +5,21 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## CLT.2 The central limit theorem for the number of distinct digits with rate (ln b)^(3/4)·b^(−1/4): a contributed written proof (Lumen, pull request 26), checked twice here (2026-12-15, checks to 05:19 UTC; `contrib/lumen/clt-rate/`, `contrib-checks/pr26/`)
+
+- **Theorem** (the referees' recordable statement): for every b ≥ 2^100 with b mod 5 ≠ 1, n uniform on I_b and D the number
+  of distinct digits of n² and n³, with the same centring μ_b = b(1 − (1 − 1/b)^b) and scale σ_b (the (b, b) occupancy
+  variance) as CLT.1's Corollary A: sup_x |P(D ≤ μ_b + xσ_b) − Φ(x)| ≤ 100·(ln b)^(3/4)·b^(−1/4) (7.159·10⁻⁵ at
+  b = 2^100 + 1). CLT.1 had 180·(ln b)^(2/3)·b^(−1/6). With (1 − 1/e)b and c₀b in place of μ_b, σ_b: add 1.3/√b.
+- It cites CLT.1's §2 and Lemmas 3, 8–12 (checked twice) and the Lean statement `Edge.E1` at two parameter sets (every
+  hypothesis checked against the Lean statement). No local limit theorem and no rare-event conclusion.
+- **Referee A** (`CHECK-A.md`, from the text; `Transfer.lean` compiled: it proves the one expansion step (5) ⇒ (6)) and
+  **referee B** (`CHECK-B.md`, from the foundations; the proof's own terms total 85.3·u at b = 2^100 + 1, a 15 % margin):
+  PROVED AS STATED.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text, one
+  from the foundations); the contributed scripts were not run; not formalised (the contributed `Transfer.lean` compiles
+  and proves one step); no human has read it. Contributed by Lumen.
+
 ## C12.26 Conjecture 12: D ≤ (1 − 10^(−12,000))·b for every two-run root when b − 1 ≥ 10^72,000; so no nice two-run number there, the lowest threshold so far (in writing): a contributed written proof (Lumen, pull request 24), checked twice here, a third reading in progress (2026-12-15, checks to 05:11 UTC; `contrib/lumen/c12-bridge/`, `contrib-checks/pr24/`)
 
 - **Theorem** (the referees' recordable statement): let m = b − 1 ≥ 10^72,000 (any factorisation), L = ⌈b/5⌉, and
@@ -1512,6 +1527,8 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   occurring exactly r ≥ 1 times.
 - **Second reading** (2026-12-15, `PUSH24/CLT/CHECK-B.md`): proved as stated, no gap; one harmless slip (Lemma 12's
   coefficient 2.42 could be 1.02; already said in the text, kept). Label: checked twice.
+
+- **Rate improved by CLT.2** (2026-12-15, contributed, checked twice): 100·(ln b)^(3/4)·b^(−1/4) for the same statement.
 
 
 ## C5.1 Conjecture 5: three partial theorems and the exact gap; the conjecture is not proved (2026-12-12 04:20–05:38 UTC; ivory, eventeo; `PUSH24/V/`)

@@ -50,7 +50,7 @@ disjoint and their union is exactly the set of declarations with `sorry` (61 = 1
 | leg | module: statements (every one is a `sorry` of the skeleton) | count | status |
 |---|---|---|---|
 | **A** machine and cost | `Machine`: `reaches_ops`, `reaches_loop`, `reaches_prog`; `Width`: `bits_const_le`, `bits_add_le`, `bits_mul_le`, `wd_sound`, `wOps_sound`, `loop_cost`; `Spec`: `segOK_ops`, `segOK_loop`; `Run`: `init_wb` | 12 | open |
-| **B** arithmetic | `Arith`: `emodN_eq`, `thirdN_eq`, `pp_mod3_le`, `pp_pos`, `mu_eq`, `gam_eq`, `jj_eq`, `tnum_eq`, `FF_eq`, `JJ_eq`, `v0_eq`, `hh_eq`, `zz_eq`, `ediv_pair`, `kap0_pair`, `kap2_nat`, `bet_eq`, `aa_eq`, `cc_eq`, `cstar_scan`, `TT0_eq`, `TTmid_eq`, `TTlast_eq`, `hsum_zero`, `hsum_succ`, `root_eq_hsum`, `coef_lt`, `hsum_lt`, `size_facts` | 29 | open |
+| **B** arithmetic | `Arith`: `emodN_eq`, `thirdN_eq`, `pp_mod3_le`, `pp_pos`, `mu_eq`, `gam_eq`, `jj_eq`, `tnum_eq`, `FF_eq`, `JJ_eq`, `v0_eq`, `hh_eq`, `zz_eq`, `ediv_pair`, `kap0_pair`, `kap2_nat`, `bet_eq`, `aa_eq`, `cc_eq`, `cstar_scan`, `TT0_eq`, `TTmid_eq`, `TTlast_eq`, `hsum_zero`, `hsum_succ`, `root_eq_hsum`, `coef_lt`, `hsum_lt`, `size_facts` | 29 | **proved** (RB, clone `c6r-rb` commit `1960e02`, not merged) |
 | **C** loops | `Blocks`: `log_iter`, `cstar_iter`, `horner_iter`; `Run`: `loop1`, `loop3`, `loop5`, `loop7`, `loop9`, `loop11`, `loop13`, `loop15`, `passes_le` | 12 | open |
 | **D1** straight blocks | `Run`: `ops0`, `ops2`, `ops6`, `ops10`, `ops12`, `ops14`, `ops16` | 7 | open |
 | **D2** the parameter block | `Run`: `ops4` | 1 | open |
@@ -94,3 +94,21 @@ None yet; the referee's report is `F6R/REFEREE.md` when it exists.
 ## Hand-over sections
 
 (one per runner, newest last)
+
+### RB (leg B, `Arith`; 2026-12-15, finished 05:18 UTC)
+
+- All 29 statements of `F6R.Arith` proved; clone `~/research/leanc/c6r-rb`, commit `1960e02` (only
+  `F6R/Arith.lean`: the 29 `sorry` lines replaced by proofs, +236 lines; no statement, definition or other file
+  changed; no helper lemmas added). `#print axioms` of each: `[propext, Classical.choice, Quot.sound]` or a subset;
+  no `sorryAx`. Build in the clone `./build.sh` for `F6R.Arith`, `F6R.Blocks`, `F6R.Run`, `F6R.Main`, `F6R`: every
+  exit 0 (`logs/final-rb*.log`); `lake env lean F6R/Arith.lean` ≈ 26 s.
+- Routes as in the blueprint §7, with these points: `emodN_eq` via the cast `((emodN : ℕ) : ℤ) = (P − N) % p`
+  (`Int.natCast_mod`, `Nat.cast_sub`, `Int.add_emod_right`, `← Int.sub_emod`; `Int.add_emod_self` does not exist
+  in this toolchain), then `Int.toNat_natCast`. `thirdN_eq`: `rw [← emodN_eq hp]` inside `F6A.third`, generalize,
+  `split_ifs`. `ediv_pair` (P < N): generalize d = N − P, q, the remainder and t = p·q, then
+  `Int.ediv_emod_unique` with remainder t − d (`omega` closes the bounds over the casts). `aa_eq`/`cc_eq`: cases on
+  k % 2; the even case is `emodN_eq` at p = 3, unfolded, then `kap0_pair`/`kap2_nat`, `congr 2; push_cast; ring`.
+  `cstar_scan`: `omega` treats `(c+1)^5` and `2^(k·tnum)` as atoms. `size_facts`: bound every summand by p², p³
+  with `Nat.mul_le_mul`, generalize the eight atoms, one `nlinarith`. Warnings only: `if_pos`/`if_neg` are
+  deprecated in this toolchain (harmless); `hk` of `cc_eq` and `hs` of `root_eq_hsum` are unused (statements fixed).
+- Nothing in the fixed files looks wrong to this leg.
