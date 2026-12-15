@@ -1,6 +1,14 @@
 # BLUEPRINT-F6R-NOTES (designer's working notes; newest "where I am" first)
 
 ## Where I am
+- 2026-12-15 03:30 UTC: **kill test 1 passed in Lean**: `F6R.conj6constructive_from36` (Main.lean) compiles,
+  derived from `main_run` (Spec.lean, proved from the 17 segment statements `seg0..seg16` + `cost_sum`),
+  `compile_sound` (Machine.lean, proved from `reaches_prog`), `F6A.conj6_constructive`. Build `logs/build7.log`
+  exit 0. Constants: C = K0 = 5190, e = 3. Width analysis tested on real runs (k = 14, 15, 18; `logs/testsw1.log`).
+  Pitfall: `omega` timed out (whnf) on the 17-term cost sum; replaced by explicit `Nat.add_le_add` + `ring` + `linarith`.
+  One tool call (03:08, build + TestsW) exceeded the harness's default 120 s and was moved to the background by
+  the harness (its output file is under /tmp on ivory, a few kB); since then every call carries an explicit timeout.
+  Next: TestsS (facts at every boundary), lower-level statements (mirror lemmas, loop lemmas), blueprint text.
 - 2026-12-15 03:07 UTC: **the program exists and runs** (`scratch-6rb-snapshot/F6R/Prog.lean`, 273 instructions,
   a flat list of 17 segments: 9 straight blocks, 8 loops, compiled by `F6R.compile` of `Machine.lean`).
   `Tests.lean` (log `logs/tests1.log` on eventeo): output cell 0 = `F6A.root k` at k = 14, 15, 18, 19; all 30

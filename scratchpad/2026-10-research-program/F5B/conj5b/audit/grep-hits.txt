@@ -1,0 +1,14 @@
+Check.lean:18:#print axioms F5B.conj5_holds
+Check.lean:19:#print axioms F5B.theoremA
+Check.lean:20:#print axioms F5B.theoremC
+Check.lean:21:#print axioms F5B.ic_of_216
+Check.lean:22:#print axioms F5B.des_ic_D216
+Check.lean:23:#print axioms F5B.class_big216
+Check.lean:24:#print axioms F5B.class_core216
+Check.lean:25:#print axioms F5B.doubles
+Check.lean:26:#print axioms F5B.six_double
+F5B/Classes.lean:13:set_option linter.unusedVariables false
+F5B/Main.lean:33:  have hMB : MacroBounds b (mm b) (Mr b r) := macroOf_bounds hb20 (strs b) (liftsOf b r) hL (HcOf b r) hHc
+F5B/Main.lean:214:    set M₀' := macroOf b (strs b) (fun _ => 0) 0 with hM₀'
+F5B/Main.lean:220:      simp only [hM₀', Mr, macroOf]; push_cast; ring
+lakefile.toml:41:leanOptions = {autoImplicit = false}

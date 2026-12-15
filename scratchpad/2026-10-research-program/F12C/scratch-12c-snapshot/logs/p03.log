@@ -1,0 +1,61 @@
+=== Probe2 03:06:27
+⚠ [18254/18300] Replayed NicenessConjectures.Basic
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18300] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18300] Replayed NicenessConjectures.Machine
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18300] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18300] Replayed WeylTop.Basic
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18300] Ran WeylTop.Basic:irArts
+warning: WeylTop/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18300] Replayed WeylTop.Expo
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18300] Ran WeylTop.Expo:irArts
+warning: WeylTop/Expo.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18300] Replayed F12.Defs
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18300] Ran F12.Defs:irArts
+warning: F12/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18274/18300] Replayed F12.Digits
+warning: F12/Digits.lean:146:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:169:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: F12/Digits.lean:176:41: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18294/18300] Replayed F12B.Defs
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18295/18300] Ran F12B.Defs:irArts
+warning: F12B/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18296/18300] Replayed F12B.Scale
+warning: F12B/Scale.lean:98:2: exponent 8000000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: F12B/Scale.lean:136:51: exponent 2000000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: F12B/Scale.lean:145:46: exponent 2000000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+✖ [18298/18300] Building Probe2 (18s)
+trace: .> LEAN_PATH=/home/claude/research/leanc/digitsum-crude/.lake/packages/Cli/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/batteries/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/Qq/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/aesop/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/importGraph/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/plausible/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean:/home/claude/research/leanc/conj10/.lake/packages/niceness-conjectures/conjectures/lean/.lake/build/lib/lean:/home/claude/research/leanc/weyl-top/.lake/build/lib/lean:/home/claude/research/leanc/conj12p/.lake/build/lib/lean:/home/claude/research/leanc/conj12b/.lake/build/lib/lean:/home/claude/research/leanc/scratch-12c/.lake/build/lib/lean /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/claude/research/leanc/scratch-12c/Probe2.lean -o /home/claude/research/leanc/scratch-12c/.lake/build/lib/lean/Probe2.olean -i /home/claude/research/leanc/scratch-12c/.lake/build/lib/lean/Probe2.ilean -c /home/claude/research/leanc/scratch-12c/.lake/build/ir/Probe2.c --setup /home/claude/research/leanc/scratch-12c/.lake/build/ir/Probe2.setup.json --json
+warning: Probe2.lean:9:30: exponent 8000000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Probe2.lean:12:41: exponent 7000000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Probe2.lean:19:16: exponent 8000000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Probe2.lean:22:39: exponent 8000000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+error: Probe2.lean:22:39: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Some required targets logged failures:
+- Probe2
+error: build failed
+=== exit 1 03:07:55

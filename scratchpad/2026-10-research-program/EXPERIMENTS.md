@@ -5,6 +5,41 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C5.5 Conjecture 5 for every base b ≥ 20 in writing: a contributed change of the target state marginals of `PUSH24/V2` removes the interior condition; checked twice here (2026-12-15, checks 03:10–03:29 UTC; `contrib/lumen/c5-interior/`, `contrib-checks/pr18/`)
+
+- **Theorem** (the referees' recordable statement): for every integer b ≥ 20 there is K(b) such that every k ≥ K(b)
+  with `KFeasible b k` has an n ≥ 1 with N(n) = k·**1** (`KNice b k n`). It is `PUSH24/V2`'s Theorem A with 216
+  replaced by 20: the same `KNice`, the same `KFeasible`, every feasible k ≥ K(b); K(b) not evaluated (it differs from
+  V2's). So the 19 bases in [21, 70] where V2's interior condition IC(b) fails are covered; the bases below 20 stay open
+  (claimed, issue 19).
+- **What changed:** only the p − 1 nonzero coordinates of the target state marginals (V2's Definition 5.2); Q, Ā, X, ε, w,
+  the offsets, the box and the rest of V2's construction are V2's own. The new marginals satisfy every property V2's
+  argument asks of its marginals at every b ≥ 20 by a uniform hand argument (no finite check needed).
+- **Referee A** (`CHECK-A.md`, from the contribution): PROVED AS STATED (relative to V2); the complete table of V2's uses of
+  Definition 5.2 checked section by section; every size condition of V2 other than IC, with the smallest base at which it
+  holds (exact, `contrib-checks/pr18/A/thresholds.py`): b ≥ 216 is used nowhere in V2 except Proposition IC, and 20 is binding (Lemma 8.1's
+  written line and the contribution's (p − 1)Q ≥ 3/2); exact rationals at every b ∈ [20, 215] (and light mode above):
+  every claim holds, smallest (p − 1)·entry ≈ 0.5554 at b = 22. `Interior.lean` compiled (by the first agent in the role;
+  exit 0, standard axioms): it proves the interior inequalities only. **Referee B** (`CHECK-B.md`, from V2): PROVED AS
+  STATED (relative to V2's written proof); the complete list of what V2 needs from the marginals (P1–P7) and of every
+  "b large" step of V2 with its smallest valid base (`contrib-checks/pr18/B/v2facts.py`); exact checks at every b ∈ [20, 215], no failure.
+  Neither found a gap; neither ran a contributed script.
+- **The two lists of smallest bases differ on two lemmas**, both far below 20 either way, so harmless: Lemmas 2.7, 2.9:
+  A records the stated hypothesis b ≥ 7 (digit b − 6 ≥ 1); B the smallest base at which the conclusion holds, b ≥ 6.
+  Lemma 5.1: A gives p ≥ 8 for (a) and every p ≥ 2 for (b), reading (b) as the inequalities used (1 − 3z ≥ ε₀,
+  z < 2t₁, the separation); B gives (a) from p ≥ 8 and, for (b), p ≥ 16 for the written intermediate step "3z ≤ 0.82"
+  (the separation for every p). The difference is between a stated or written step and its conclusion, not a
+  disagreement about the mathematics.
+- **Each referee role was restarted once:** the reports are by the second agents, who could use their predecessors'
+  partial notes in the same role (each re-verified what it kept).
+- **Trust:** a written proof by an outside contributor that modifies one choice (the target state marginals) of the
+  written construction `PUSH24/V2/PROOF.md` and depends on the rest of it (V2: three AI referee reports, not
+  formalised); read twice independently here (one referee from the contribution, one from V2: the complete list of
+  what V2 needs from the marginals, and the smallest base at which each "b large" step of V2 holds; the only use of 216
+  was the interior condition); exact rationals at every base 20–215; `Interior.lean` compiles and proves the interior
+  inequalities only; the contributed scripts were not run; not formalised (Lean: b ≥ 4096, audited, C5.4; a Lean
+  package from 216, `F5B/`, compiles, audit in progress); no human has read it. Contributed by Lumen.
+
 ## C6W.3 Conjecture 6, constructive form: kernel-checked witnesses at k = 3, 5, 6, 7, 13 against the pinned definitions, in Lean and audited (2026-12-15, audit passed 03:02 UTC; ivory and eventeo; `F6W/`)
 
 - **Statements** (`F6W/conj6w/`, one per base): `F6W.witness_k : ∃ n ∈ Niceness.I (2^k), 3 * 2^k ≤ 4 *

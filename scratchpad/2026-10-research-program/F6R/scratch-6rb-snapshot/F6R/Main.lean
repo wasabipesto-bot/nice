@@ -1,4 +1,4 @@
-import F6R.Spec
+import F6R.Blocks
 
 /-!
 # F6R.Main: the restricted constructive statement, from the run of the program (BLUEPRINT-F6R §1).

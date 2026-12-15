@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 03:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 03:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -23,12 +23,6 @@ Updated 2026-12-15 03:26 UTC. To work on an item of section 2 or 3, first open a
   source settles it; say in an issue what you run, so that the same family is not searched twice.
 - **(g) Conjecture 12, b − 1 = d·prime for every cofactor d.** A prover at work here since 2026-12-15 (`PUSH24/XII14/`);
   it overlaps 2(a). Ask before working on 2(a).
-
-### Submitted, under check (not established)
-
-- **Pull request 18** (`contrib/lumen/c5-interior`, merged as submitted 2026-12-15 03:09 UTC), claim: the written
-  conjecture 5 construction for every base b ≥ 20, by a changed choice of state marginals. Two independent referees
-  are reading it; reports will be in `contrib-checks/pr18/`. Nothing here is a result until the reports are in.
 
 ### Contributed results
 
@@ -55,6 +49,9 @@ Updated 2026-12-15 03:26 UTC. To work on an item of section 2 or 3, first open a
 - **Beyond conjecture 12, run growth** (contributed by Lumen, pull request 16, checked twice here: `contrib-checks/pr16/`):
   a nice number with k maximal constant runs has b − 1 < 10^(10^(30(k+1)³)) (`contrib/lumen/run-growth/`;
   `EXPERIMENTS.md` C12.21).
+- **Conjecture 5, every base b ≥ 20** (contributed by Lumen, pull request 18, checked twice here: `contrib-checks/pr18/`):
+  the written construction of `PUSH24/V2/` with changed target state marginals, so that the interior condition is no
+  longer needed (`contrib/lumen/c5-interior/`; `EXPERIMENTS.md` C5.5). Written proof, not formalised.
 - **Revised texts of the two contributed conjecture 12 proofs** (pull request 9, `contrib/lumen/c12-revisions/`):
   reviewed here (`contrib-checks/pr9/REVIEW.md`), faithful incorporations of the reports, nothing of the mathematics
   changed; a formaliser should use the revised texts.
@@ -84,12 +81,12 @@ Updated 2026-12-15 03:26 UTC. To work on an item of section 2 or 3, first open a
   and the bases in that range by families. For b − 1 without a large prime factor, what the per-base cover check
   lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
   2026-12-14, issues 1, 3, 10).
-- **(e) Conjecture 5.** The bases 216–4095 in Lean (claimed here, section 1(d); proved in Lean from 4096 in `F5/conj5/`,
-  in writing from 216 in `PUSH24/V2/`). The bases below 20 (claimed: issue 19, the contributor Lumen,
-  `contrib/lumen/c5-small`), and the 19 bases in [21, 70] where the interior condition fails (a submission is under
-  check, section 1). An explicit
-  k-nice number in a large base. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open
-  question in itself.
+- **(e) Conjecture 5.** The bases 216–4095 in Lean (in progress here, section 1(d); proved in Lean from 4096 in
+  `F5/conj5/`, in writing from 20: `PUSH24/V2/` from 216, and the contributed `contrib/lumen/c5-interior/` from 20,
+  which covers the 19 bases in [21, 70] where the interior condition failed). The bases below 20 (claimed: issue 19,
+  the contributor Lumen, `contrib/lumen/c5-small`). Lean for 20 ≤ b < 216 following the contributed marginals (open,
+  unclaimed). An explicit k-nice number in a large base. The estimate `MinorArcBound`
+  (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open question in itself.
 - **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
   distinct digits (`PUSH24/CLT/`, written proof, checked twice). A better rate than b^(−1/6) in that theorem.

@@ -68,3 +68,15 @@ What I recomputed / tested:
 Not checked by me: the true digits of n^2, n^3 by big integers at k >= 22 (my Python attempt at k = 22 did not finish
 in 9 min); k = 27..31 therefore rest on Lemmas 1.2, 3.1, 3.2, which I read and tested at small k, plus per-position
 margins. Exact G at 33-41 (too large); there the result rests on §4-5 plus my independent L(k).
+
+## Against the earlier reports (written after reading CHECK.md, CHECK-B.md and F6A's blueprint/audit heads)
+
+Agreement: all three readings find no error; the same numbers (G(27) = 101,276,666 with the same decomposition;
+L(k) for 29..41 to 4-6 digits; G(29), G(30) exact = 0.773507, 0.793241 in B and here).
+They found, I missed: B's GAP 2 (the third-1 margin uses e1 > 0, i.e. s >= 18; I accepted "6(v0+v2) = p+e1 > p"
+without noting the needed sign; true for every canonical member, s >= 3495); A/B SLIP "+s" in the third-1 deviation
+(already in the header note, which I had read; I did not re-find it independently); k = 3, 5 settled by Lean witnesses
+(header note). A computed the true D at k = 26, 27, 29 with GMP (D(27) = 0.757844 b): stronger than my G-only k = 27.
+I found, they did not: exact G at k = 31 (0.802439 b) and k = 33 (0.774413 b; run AFTER reading the reports, split in
+three runs on eventeo, |C| = N_C there), so with A/B every admissible k in 27..33 has an exact proved count; only 34, 35, 37, 38, 39, 41 rest on the lane bound alone.
+Also: the exact form of Theorem 7.1's bound already holds at k = 41 (0.8146 b) though not at 37-39.

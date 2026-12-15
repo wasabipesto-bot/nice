@@ -1,0 +1,107 @@
+@F5B.theoremC : ∀ {b : ℕ}, 216 ≤ b → ∀ (k : ℕ), Conj5.KK b ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+F5B.theoremA : ∀ (b : ℕ), 216 ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+F5B.conj5_holds : Niceness.conj5
+@F5B.ic_of_216 : ∀ {b : ℕ}, 216 ≤ b → Conj5.IC b
+@F5B.des_ic_D216 : ∀ {b : ℕ}, 216 ≤ b → 1198 / 10000 ≤ Conj5.zz b - 3 / 20 ∧ Conj5.zz b - 3 / 20 ≤ 1203 / 10000
+@F5B.class_big216 : ∀ {b w : ℕ}, 216 ≤ b → w % 5 ≠ 1 → 15 ≤ w → ∃ N₁ M w₂ w₃, KNice5.BigClass b w N₁ M w₂ w₃
+@F5B.class_core216 : ∀ {b K i : ℕ},
+  216 ≤ b →
+    1 ≤ K →
+      i ≤ 3 →
+        ∃ N₁ N₂ w₂ w₃,
+          KNice5.ClassData b (5 * K + 2 + i) N₁ (N₂ - N₁) w₂ w₃ ∧
+            b ^ K ≤ N₁ ∧ 2 * N₁ ≤ N₂ ∧ b ^ w₂ ≤ b ^ 2 * (b ^ K) ^ 2 ∧ b ^ w₃ ≤ b ^ 2 * N₁ ^ 3 ∧ 2 * K + 1 ≤ w₂ ∧ w₂ ≤ w₃
+@F5B.six_double : ∀ {u y S b : ℕ}, 216 ≤ b → 10 * u ≤ 22 * y → y ^ 6 < S → u ^ 6 < S * b
+@F5B.doubles : ∀ {b B X1 X2 X3 : ℕ},
+  216 ≤ b →
+    b ≤ B →
+      (∀ (n : ℕ), n < X1 ↔ n ^ 3 < B ^ 3 * b) →
+        (∀ (n : ℕ), n < X2 ↔ n ^ 2 < B ^ 2 * b) →
+          (∀ (n : ℕ), n < X3 ↔ n ^ 3 < B ^ 3 * b ^ 2) → 2 * B ≤ X1 ∧ 2 * X1 ≤ X2 ∧ 2 * X2 ≤ X3 ∧ 2 * X3 ≤ b * B
+@Conj5.theoremC : ∀ {b : ℕ}, 4096 ≤ b → ∀ (k : ℕ), Conj5.KK b ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+Conj5.theoremA : ∀ (b : ℕ), 4096 ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+@Conj5.ic_of_large : ∀ {b : ℕ}, 4096 ≤ b → Conj5.IC b
+@Conj5.des_ic_D : ∀ {b : ℕ}, 4096 ≤ b → 1199 / 10000 ≤ Conj5.zz b - 3 / 20 ∧ Conj5.zz b - 3 / 20 ≤ 1201 / 10000
+@KNice5.class_big : ∀ {b w : ℕ}, 4096 ≤ b → w % 5 ≠ 1 → 15 ≤ w → ∃ N₁ M w₂ w₃, KNice5.BigClass b w N₁ M w₂ w₃
+@KNice5.class_core_gen : ∀ {b K i : ℕ},
+  2 ≤ b →
+    1 ≤ K →
+      i ≤ 3 →
+        (∀ {X1 X2 X3 : ℕ},
+            (∀ (n : ℕ), n < X1 ↔ n ^ 3 < (b ^ K) ^ 3 * b) →
+              (∀ (n : ℕ), n < X2 ↔ n ^ 2 < (b ^ K) ^ 2 * b) →
+                (∀ (n : ℕ), n < X3 ↔ n ^ 3 < (b ^ K) ^ 3 * b ^ 2) →
+                  b ^ K + b ≤ X1 ∧ X1 + b ≤ X2 ∧ X2 + b ≤ X3 ∧ X3 + b ≤ b * b ^ K) →
+          ∃ N₁ N₂ w₂ w₃,
+            KNice5.ClassData b (5 * K + 2 + i) N₁ (N₂ - N₁) w₂ w₃ ∧
+              b ^ K ≤ N₁ ∧
+                (4096 ≤ b → 3 * N₁ ≤ N₂) ∧
+                  b ^ w₂ ≤ b ^ 2 * (b ^ K) ^ 2 ∧ b ^ w₃ ≤ b ^ 2 * N₁ ^ 3 ∧ 2 * K + 1 ≤ w₂ ∧ w₂ ≤ w₃
+@KNice5.six_triple : ∀ {u y S b : ℕ}, 4096 ≤ b → 10 * u ≤ 33 * y → y ^ 6 < S → u ^ 6 < S * b
+@KNice5.triples : ∀ {b B X1 X2 X3 : ℕ},
+  4096 ≤ b →
+    b ≤ B →
+      (∀ (n : ℕ), n < X1 ↔ n ^ 3 < B ^ 3 * b) →
+        (∀ (n : ℕ), n < X2 ↔ n ^ 2 < B ^ 2 * b) →
+          (∀ (n : ℕ), n < X3 ↔ n ^ 3 < B ^ 3 * b ^ 2) → 3 * B ≤ X1 ∧ 3 * X1 ≤ X2 ∧ 3 * X2 ≤ X3 ∧ 3 * X3 ≤ b * B
+structure KNice5.BigClass (b w N₁ M w₂ w₃ : ℕ) : Prop
+number of parameters: 6
+parents:
+  KNice5.BigClass.toClassData : KNice5.ClassData b w N₁ M w₂ w₃
+fields:
+  KNice5.ClassData.hw : w₂ + w₃ = w
+  KNice5.ClassData.mem : ∀ (n : ℕ), Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = w ↔ N₁ ≤ n ∧ n < N₁ + M
+  KNice5.ClassData.l2 : ∀ t < M, Niceness.len b ((N₁ + t) ^ 2) = w₂
+  KNice5.ClassData.l3 : ∀ t < M, Niceness.len b ((N₁ + t) ^ 3) = w₃
+  KNice5.ClassData.r2 : ∀ t < M, (N₁ + t) ^ 2 < b ^ w₂
+  KNice5.ClassData.r3 : ∀ t < M, (N₁ + t) ^ 3 < b ^ w₃
+  KNice5.ClassData.hbM : b ≤ M
+  KNice5.ClassData.hN1 : 1 ≤ N₁
+  KNice5.BigClass.hN : N₁ ≤ M + 1
+  KNice5.BigClass.s2 : b ^ w₂ ≤ b ^ 2 * M ^ 2
+  KNice5.BigClass.s3 : b ^ w₃ ≤ b ^ 2 * M ^ 3
+  KNice5.BigClass.h2b : 2 * b ≤ M
+  KNice5.BigClass.hw2 : w ≤ 3 * w₂
+  KNice5.BigClass.hw23 : w₂ ≤ w₃
+constructor:
+  KNice5.BigClass.mk {b w N₁ M w₂ w₃ : ℕ} (toClassData : KNice5.ClassData b w N₁ M w₂ w₃) (hN : N₁ ≤ M + 1)
+    (s2 : b ^ w₂ ≤ b ^ 2 * M ^ 2) (s3 : b ^ w₃ ≤ b ^ 2 * M ^ 3) (h2b : 2 * b ≤ M) (hw2 : w ≤ 3 * w₂) (hw23 : w₂ ≤ w₃) :
+    KNice5.BigClass b w N₁ M w₂ w₃
+field notation resolution order:
+  KNice5.BigClass, KNice5.ClassData
+structure KNice5.ClassData (b w N₁ M w₂ w₃ : ℕ) : Prop
+number of parameters: 6
+fields:
+  KNice5.ClassData.hw : w₂ + w₃ = w
+  KNice5.ClassData.mem : ∀ (n : ℕ), Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = w ↔ N₁ ≤ n ∧ n < N₁ + M
+  KNice5.ClassData.l2 : ∀ t < M, Niceness.len b ((N₁ + t) ^ 2) = w₂
+  KNice5.ClassData.l3 : ∀ t < M, Niceness.len b ((N₁ + t) ^ 3) = w₃
+  KNice5.ClassData.r2 : ∀ t < M, (N₁ + t) ^ 2 < b ^ w₂
+  KNice5.ClassData.r3 : ∀ t < M, (N₁ + t) ^ 3 < b ^ w₃
+  KNice5.ClassData.hbM : b ≤ M
+  KNice5.ClassData.hN1 : 1 ≤ N₁
+constructor:
+  KNice5.ClassData.mk {b w N₁ M w₂ w₃ : ℕ} (hw : w₂ + w₃ = w)
+    (mem : ∀ (n : ℕ), Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = w ↔ N₁ ≤ n ∧ n < N₁ + M)
+    (l2 : ∀ t < M, Niceness.len b ((N₁ + t) ^ 2) = w₂) (l3 : ∀ t < M, Niceness.len b ((N₁ + t) ^ 3) = w₃)
+    (r2 : ∀ t < M, (N₁ + t) ^ 2 < b ^ w₂) (r3 : ∀ t < M, (N₁ + t) ^ 3 < b ^ w₃) (hbM : b ≤ M) (hN1 : 1 ≤ N₁) :
+    KNice5.ClassData b w N₁ M w₂ w₃
+def Conj5.IC : ℕ → Prop :=
+fun b =>
+  ∀ c < b - 1, 1 / (2 * (↑b - 2)) ≤ Conj5.Astar b c ∧ ∀ l ∈ Finset.Icc 1 (b - 1), 1 / (2 * (↑b - 2)) ≤ Conj5.Al b l c
+def Niceness.conj5 : Prop :=
+∃ b₀, ∀ (b : ℕ), b₀ ≤ b → ∃ K, ∀ (k : ℕ), K ≤ k → Niceness.KFeasible b k → ∃ n, Niceness.KNice b k n
+def Niceness.KFeasible : ℕ → ℕ → Prop :=
+fun b k =>
+  ∃ n, Niceness.len b (n ^ 2) + Niceness.len b (n ^ 3) = k * b ∧ n ^ 2 + n ^ 3 ≡ k * (b * (b - 1) / 2) [MOD b - 1]
+def Niceness.KNice : ℕ → ℕ → ℕ → Prop :=
+fun b k n => ∀ d < b, List.count d (Niceness.word b 2 3 n) = k
+'F5B.conj5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5B.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5B.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5B.ic_of_216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5B.des_ic_D216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5B.class_big216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5B.class_core216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5B.six_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5B.doubles' depends on axioms: [propext, Classical.choice, Quot.sound]

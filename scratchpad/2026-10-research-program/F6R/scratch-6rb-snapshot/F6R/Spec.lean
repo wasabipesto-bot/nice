@@ -82,39 +82,131 @@ def SegOK (k i : ℕ) : Prop :=
     ∃ m' c, SegRuns (segs.getD i (.ops [])) m m' c ∧ Holds (facts k (i + 1)) m'
       ∧ WB (wAt (i + 1)) (U k) m' ∧ c ≤ segBound k i
 
-/-! ## The seventeen segments (legs B, C, D; statements only) -/
+/-! ## The reduction of a segment to statements about values (leg A proves the two generic lemmas) -/
+
+/-- a straight block takes the facts of stage `i` to those of stage `i + 1` -/
+def OpsOK (k i : ℕ) (l : List Op) : Prop :=
+  ∀ m : Mem, Holds (facts k i) m → Holds (facts k (i + 1)) (execOps l m)
+
+/-- a loop: from the facts of stage `i` it makes exactly `n` passes, the facts of stage `i + 1` hold after
+them, and at every head each accumulator is below `2 ^ U k` -/
+def LoopOK (k i x : ℕ) (body : List Op) (acc : List ℕ) (n : ℕ) : Prop :=
+  ∀ m : Mem, Holds (facts k i) m →
+    (∀ j < n, iter body j m x ≠ 0) ∧ iter body n m x = 0 ∧ Holds (facts k (i + 1)) (iter body n m)
+      ∧ ∀ j ≤ n, ∀ r ∈ acc, iter body j m r < 2 ^ U k
+
+/-- the syntactic side conditions of the width analysis, for every segment: destinations below `R.top`; for a
+loop, the map after it is stable under the body outside the accumulators, gives one unit to each accumulator,
+and is at least the map before it outside the accumulators. **Proved by kernel evaluation.** -/
+def progChecks : Bool :=
+  (List.range 17).all (fun i =>
+    match segs.getD i (.ops []) with
+    | .ops l => destsBelow l R.top
+    | .loop _ body =>
+      destsBelow body R.top && wStable body (accs.getD i []) (wAt (i + 1))
+        && (accs.getD i []).all (fun r => (wAt (i + 1)).getD r 0 == 1)
+        && (List.range R.top).all (fun r =>
+            (accs.getD i []).contains r || decide ((wAt i).getD r 0 ≤ (wAt (i + 1)).getD r 0)))
+
+theorem prog_checks : progChecks = true := by decide +kernel
+
+theorem wAt_length : ∀ i, i ≤ 17 → (wAt i).length = R.top := by decide +kernel
+
+/-- **a straight segment**: values only; the map and the cost come from `wOps_sound` -/
+theorem segOK_ops {k i : ℕ} {l : List Op} (hk : 1 ≤ k) (hi : i < 17)
+    (hseg : segs.getD i (.ops []) = .ops l) (h : OpsOK k i l) : SegOK k i := by
+  sorry
+
+/-- **a loop segment**: values, the number of passes and the size of the accumulators only; the map and the
+cost come from `loop_cost` and `prog_checks` -/
+theorem segOK_loop {k i x n : ℕ} {body : List Op} {acc : List ℕ} (hk : 1 ≤ k) (hi : i < 17)
+    (hseg : segs.getD i (.ops []) = .loop x body) (hacc : accs.getD i [] = acc)
+    (hn : n ≤ 2 ^ k) (h : LoopOK k i x body acc n) : SegOK k i := by
+  sorry
+
+/-! ## The seventeen value statements (legs B, C, D) -/
+
+/-- the pass counts are at most `2 ^ k` -/
+theorem passes_le {k : ℕ} (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
+    k ≤ 2 ^ k ∧ F6A.jj k ≤ 2 ^ k ∧ F6A.tnum k ≤ 2 ^ k ∧ F6A.cstar k ≤ 2 ^ k ∧ F6A.mm k ≤ 2 ^ k
+      ∧ F6A.LL k - 3 ≤ 2 ^ k ∧ F6A.ss k ≤ 2 ^ k ∧ F6A.ss k - 1 ≤ 2 ^ k := by
+  sorry
 
 /-- constants, entry of LOG -/
-theorem seg0 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 0 := by sorry
+theorem ops0 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 0 (bConsts ++ bLogInit) := by sorry
 /-- LOG: `k` passes -/
-theorem seg1 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 1 := by sorry
+theorem loop1 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : LoopOK k 1 R.flag bLogBody [R.k] k := by sorry
 /-- `k % 2 … j, tnum` -/
-theorem seg2 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 2 := by sorry
+theorem ops2 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 2 bBasic := by sorry
 /-- `2 ^ j`: `j` passes -/
-theorem seg3 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 3 := by sorry
+theorem loop3 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
+    LoopOK k 3 R.i (bPowBody R.p2 R.c2) [R.p2] (F6A.jj k) := by sorry
 /-- the parameters `m … c` -/
-theorem seg4 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 4 := by sorry
+theorem ops4 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 4 bParams := by sorry
 /-- `X = b ^ tnum`: `tnum` passes -/
-theorem seg5 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 5 := by sorry
+theorem loop5 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
+    LoopOK k 5 R.i (bPowBody R.X R.b) [R.X] (F6A.tnum k) := by sorry
 /-- the first CSTAR test -/
-theorem seg6 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 6 := by sorry
+theorem ops6 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 6 bFlag := by sorry
 /-- CSTAR: `cstar k` passes -/
-theorem seg7 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 7 := by sorry
-theorem seg8 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 8 := by sorry
+theorem loop7 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
+    LoopOK k 7 R.flag bCstarBody [R.cst] (F6A.cstar k) := by sorry
+theorem ops8 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 8 bPow1 := by sorry
 /-- `Bm = b ^ m`: `m` passes -/
-theorem seg9 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 9 := by sorry
-theorem seg10 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 10 := by sorry
+theorem loop9 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
+    LoopOK k 9 R.i (bPowBody R.Bm R.b) [R.Bm] (F6A.mm k) := by sorry
+theorem ops10 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 10 bPow2 := by sorry
 /-- `H = b ^ (L - 3)`: `L - 3` passes -/
-theorem seg11 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 11 := by sorry
-theorem seg12 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 12 := by sorry
+theorem loop11 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
+    LoopOK k 11 R.i (bPowBody R.H R.b) [R.H] (F6A.LL k - 3) := by sorry
+theorem ops12 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 12 bPow3 := by sorry
 /-- `Rr = Bm ^ s = b ^ E`: `s` passes -/
-theorem seg13 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 13 := by sorry
+theorem loop13 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
+    LoopOK k 13 R.i (bPowBody R.Rr R.Bm) [R.Rr] (F6A.ss k) := by sorry
 /-- the first Horner term and the entry of the middle loop -/
-theorem seg14 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 14 := by sorry
+theorem ops14 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 14 bHorner0 := by sorry
 /-- the middle Horner terms: `s - 1` passes -/
-theorem seg15 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 15 := by sorry
+theorem loop15 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) :
+    LoopOK k 15 R.i bHornerBody [R.S, R.n1] (F6A.ss k - 1) := by sorry
 /-- the last Horner term and the output -/
-theorem seg16 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 16 := by sorry
+theorem ops16 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : OpsOK k 16 bLast := by sorry
+
+/-! ## The seventeen segments (proved from the value statements) -/
+
+theorem seg0 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 0 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops0 k hk h4)
+theorem seg1 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 1 :=
+  segOK_loop (by omega) (by norm_num) rfl rfl (passes_le hk h4).1 (loop1 k hk h4)
+theorem seg2 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 2 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops2 k hk h4)
+theorem seg3 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 3 :=
+  segOK_loop (by omega) (by norm_num) rfl rfl (passes_le hk h4).2.1 (loop3 k hk h4)
+theorem seg4 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 4 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops4 k hk h4)
+theorem seg5 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 5 :=
+  segOK_loop (by omega) (by norm_num) rfl rfl (passes_le hk h4).2.2.1 (loop5 k hk h4)
+theorem seg6 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 6 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops6 k hk h4)
+theorem seg7 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 7 :=
+  segOK_loop (by omega) (by norm_num) rfl rfl (passes_le hk h4).2.2.2.1 (loop7 k hk h4)
+theorem seg8 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 8 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops8 k hk h4)
+theorem seg9 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 9 :=
+  segOK_loop (by omega) (by norm_num) rfl rfl (passes_le hk h4).2.2.2.2.1 (loop9 k hk h4)
+theorem seg10 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 10 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops10 k hk h4)
+theorem seg11 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 11 :=
+  segOK_loop (by omega) (by norm_num) rfl rfl (passes_le hk h4).2.2.2.2.2.1 (loop11 k hk h4)
+theorem seg12 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 12 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops12 k hk h4)
+theorem seg13 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 13 :=
+  segOK_loop (by omega) (by norm_num) rfl rfl (passes_le hk h4).2.2.2.2.2.2.1 (loop13 k hk h4)
+theorem seg14 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 14 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops14 k hk h4)
+theorem seg15 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 15 :=
+  segOK_loop (by omega) (by norm_num) rfl rfl (passes_le hk h4).2.2.2.2.2.2.2 (loop15 k hk h4)
+theorem seg16 (k : ℕ) (hk : 36 ≤ k) (h4 : ¬ 4 ∣ k) : SegOK k 16 :=
+  segOK_ops (by omega) (by norm_num) rfl (ops16 k hk h4)
 
 /-! ## The whole run -/
 

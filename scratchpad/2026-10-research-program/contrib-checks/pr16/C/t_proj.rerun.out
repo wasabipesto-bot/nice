@@ -1,0 +1,5 @@
+Part A: 300 random cases exact in F_p, all three identities hold; control with A not inside C: Q - RHS = AC - A != 0
+Part B: 391 float cases, max_h|Q^(h)| <= eta2 W(P) + eta1 W(C) + eta1 in all; largest ratio 0.461
+Part C: chain identity exact in 120 cases with 4*T0 < N; negative control (wrap-around) fails in 40 of 40
+Part D: additivity/uniqueness of lifts exact in 60 cases under 4R^4 zmax < N; violated-bound control: 198 of 200 fail
+ALL ASSERTIONS PASSED
