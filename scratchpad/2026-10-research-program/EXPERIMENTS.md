@@ -5,6 +5,42 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C8.2 Conjecture 8: an independent recount by separate code; bases 24 and 26 in full, base 30 by a 1 % sample; no disagreement (2026-12-15; eventeo; `REVERIFY/2026-12-15-conj8-9-recount.md`, `REVERIFY/c89/`)
+
+- **Code:** written from the pinned Lean definitions without reading this program's counting code; it reproduces
+  the published Q_j at bases 12 to 20.
+- **Recounted in full:** base 24: 60, 2,040, 12,198, 19,780, 9,455, 1,150, 23; base 26: 91, 3,651, 25,944, 53,086,
+  35,740, 7,370, 350; equal level by level, root lists equal.
+- **Base 30, sampled:** 30 random chunks (1 % of the candidates), every chunk equal at every level; all 51,686
+  listed base-30 roots are correct, so Q₁ ≥ 50,820. Falsifying the conjecture at base 30 would need more than 40 %
+  of the level-1 roots to have been missed.
+- **Not done:** base 30 beyond 1 %.
+- **Trust:** counted exhaustively by this program's code; bases 24 and 26 independently recounted in full; base 30
+  supported by the 1 % sample and the 40 % margin.
+
+## CUBE.2 Conjecture 9: an independent recount by separate code; lower bound and candidate tiling in full, upper bound supported by random samples (3.2 %); no disagreement (2026-12-15, to 09:18 UTC; eventeo; `REVERIFY/2026-12-15-conj8-9-recount.md`, `REVERIFY/c89/`)
+
+- **Code:** written from the pinned Lean definitions without reading this program's counting code; only the
+  published output (per-chunk `C` lines, hit lists) was read. 9.03 core-hours over two verifiers (shared with C8.2).
+- **Record:** S = 97 + 1,743 + 509 = 2,349 against ΣE₃ = 2,338.16 (N₃, β₃, E₃ agree to the last digit); the pinned
+  `conj9` (bases 27, 28, 30) holds iff 2,105 ≤ S ≤ 2,571.
+- **Lower bound, proved independently:** all 2,349 listed hits are pandigital cubes in range, so S ≥ 2,105.
+- **Candidate sets and coverage, checked independently** (`REVERIFY/c89/tiling.py`): recomputed from the definition (base 27:
+  195,528,140,641 candidates; base 28: 7,181,322,244,728; base 30: 13,808,714,635,451); the published chunk records
+  tile each set exactly (183, 6,696 and 12,900 chunks; no gap, no overlap). This checks the records, not the
+  computation inside each chunk.
+- **Upper bound, supported by samples, not proved:** uniformly random published chunks recounted; in every one the
+  hit count equals the published one and the hits equal the listed hits: base 27, 15 of 183 chunks, 8.24 % of the
+  candidates, 8 = 8 hits; base 28, 213 of 6,696, 3.19 %, 45 = 45; base 30, 405 of 12,900, 3.14 %, 15 = 15; pooled
+  633 chunks, 3.20 %, 68 = 68. Breaking the upper bound needs M ≥ 223 missed hits; if they were placed at random,
+  the chance of seeing none in the sample is at most 0.0007 pooled (≤ 0.0008 if all in base 28, ≤ 0.0009 if all in
+  base 30, ≤ 5·10⁻⁹ if all in base 27). This says nothing about an error confined to a small structured set of
+  candidates that the random chunks avoid.
+- **Not done:** a full independent recount (about 2 more core-hours for base 27, about 100 and 190 for bases 28
+  and 30). Planned here on the M4 (plan line RC9).
+- **Trust:** conjecture 9 is counted exhaustively by this program's code; the lower bound is independently proved;
+  the upper bound rests on this program's own count, with the samples as support.
+
 ## C6R.2 Conjecture 6, constructive form as pinned, restricted to k ≥ 36: `F6R.conj6constructive_from36`, in Lean and audited; the pinned `conj6constructive` is NOT proved (2026-12-15 02:50–06:03 UTC; ivory and eventeo; `F6R/`)
 
 - **Statement** (`F6R/conj6r/F6R/Main.lean`):
@@ -2715,8 +2751,8 @@ Best fraction of distinct digits:
   blind. Every step of the level ladder with statistical power is at the model's rate. The only step that
   matters for his conjecture 1, the last, has 866 events at this base and is 2 σ low. More exact hits would
   need base 32 (3.4 × 10¹⁴ candidates: a card job of about a day, not proposed today).
-- **Independent recount, interim** (2026-12-15, in progress; an interim record, not yet published): bases 24 and 26
-  recounted in full by separate code written from the pinned definitions, equal level by level; base 30 sampled, equal.
+- **Independent recount** (2026-12-15, final: C8.2): bases 24 and 26 recounted in full by separate code written from
+  the pinned definitions, equal level by level; base 30 by a 1 % sample, equal; no disagreement.
 
 
 ## C7.1 Conjecture 7 of DAN12 proved: pandigital digit words have no Fourier bias beyond the digit sum, with explicit constants; its stated corollary corrected (2026-12-01 05:47–06:50 UTC; one Opus agent, one outside referee, my own reading; `DAN12/C7/PROOF.md`)
@@ -2820,8 +2856,9 @@ Best fraction of distinct digits:
   per one-repeat near miss are 2,349/2,408 = 0.975 against the model's 0.995: the last repeat is repaired at the
   fair rate, with no arithmetic penalty visible at the 3 % level.
 - **Cost:** 7.6 h of ivory's four cores and 4.2 h of six M4 cores; nothing rented. The M4 directory is removed.
-- **Independent recount, interim** (2026-12-15, in progress; an interim record, not yet published): every listed hit
-  verified by separate code; the upper bound so far supported by samples only.
+- **Independent recount** (2026-12-15, final: CUBE.2): every listed hit verified by separate code and the candidate
+  tiling checked; the upper bound supported by random samples (3.2 % of the candidates, every hit matched), not
+  recounted in full; no disagreement.
 
 
 ## CUBE.0 Pandigital cubes at bases 27, 28, 30: an exact-event test of the odds model, rules fixed before the count (2026-11-30 12:39–13:00 UTC; ivory and the M4; `CUBE/README.md`)

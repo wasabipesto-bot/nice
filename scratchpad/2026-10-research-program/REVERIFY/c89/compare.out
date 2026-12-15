@@ -1,0 +1,23 @@
+pb b=24: segments=40 candidates=7,617,937,806 (exact 7,617,937,806, complete) cpu=344s
+   Q_j mine (j = 0, 1, ...): 60, 2,040, 12,198, 19,780, 9,455, 1,150, 23
+   level-0/1 roots: mine 2100, published 2100, only mine 0, only published 0
+pb b=26: segments=344 candidates=68,478,897,012 (exact 68,478,897,012, complete) cpu=3298s
+   Q_j mine (j = 0, 1, ...): 91, 3,651, 25,944, 53,086, 35,740, 7,370, 350
+   level-0/1 roots: mine 3742, published 3742, only mine 0, only published 0
+c8b30: chunks done 30/30, candidates 32,212,254,720, cpu=1913s, chunks differing: 0
+   summed mine:      [5137, 1, 59, 507, 1705, 1893, 835, 133, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+   summed published: [5137, 1, 59, 507, 1705, 1893, 835, 133, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+   listed events in these chunks: published 60, mine 60, only mine [], only published []
+cu27: chunks done 15/15, candidates 16,106,127,360, cpu=750s, chunks differing: 0
+   summed mine:      [8, 5, 4, 0]
+   summed published: [8, 5, 4, 0]
+   listed events in these chunks: published 17, mine 17, only mine [], only published []
+cu28: chunks done 2/50, candidates 2,147,483,648, cpu=108s, chunks differing: 0
+   summed mine:      [0, 0, 2, 0]
+   summed published: [0, 0, 2, 0]
+   listed events in these chunks: published 2, mine 2, only mine [], only published []
+cu30: chunks done 0/25, candidates 0, cpu=0s, chunks differing: 0
+   summed mine:      None
+   summed published: None
+   listed events in these chunks: published 0, mine 0, only mine [], only published []
+total cpu in counted runs: 6413s = 1.781 core-hours

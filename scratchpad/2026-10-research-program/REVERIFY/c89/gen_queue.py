@@ -4,8 +4,10 @@ Units are the published runs' chunks (tiling.py checked that they tile the candi
 exactly).  Writes queue.txt, lines "B n0 count step", in this order:
   phase A: bases 28 and 30, a random permutation of each (seed SEED), interleaved so that both
            bases reach the same candidate fraction together, up to FRAC_A of each base;
-  phase B: every base-27 chunk (the full base-27 count);
-  phase C: the rest of the two permutations, same interleaving.
+  phase C: the rest of the two permutations, same interleaving;
+  phase B: every base-27 chunk (the full base-27 count), last.
+(Order changed 2026-12-15 07:11 UTC after phase A: B moved after C, because more base-28/30
+coverage tightens the upper bound more than a full base-27 count; phase A is unchanged.)
 The driver works through the queue in order and skips chunks already in a log, so any prefix
 of the work done is a random sample of bases 28 and 30.
 Run from the program root:  python3 -I REVERIFY/c89/gen_queue.py"""
@@ -59,7 +61,7 @@ rest = {b: perm[b][idx[b]:] for b in perm}
 Bq = [(27, n0, c) for n0, c in ch[27]]
 C, _ = interleave(rest, 2.0)
 with open(OUT + "queue.txt", "w") as f:
-    for b, n0, c in A + Bq + C:
+    for b, n0, c in A + C + Bq:
         f.write(f"{b} {n0} {c} {b - 1}\n")
 print("phase A", len(A), "phase B", len(Bq), "phase C", len(C), "seed", SEED,
       {b: f"{tot[b]:,}" for b in tot})

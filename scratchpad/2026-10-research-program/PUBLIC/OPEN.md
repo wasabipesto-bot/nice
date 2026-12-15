@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 06:08 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-15 09:20 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -162,7 +162,11 @@ A contributor who did not write the work adds most here.
 - **(e) Re-verification of published witnesses and certificates by separate code.** Done here for every published
   conjecture 6 witness up to k = 27 and the three lower bounds (`REVERIFY/2026-12-15-conj6-witnesses.md`). Remaining:
   k = 29, 30 (C6A members, beyond the memory of that run), a second code path at k = 25–27, and the witnesses and
-  certificates of the other conjectures.
+  certificates of the other conjectures. Conjectures 8 and 9 (`REVERIFY/2026-12-15-conj8-9-recount.md`): done, by
+  separate code, conjecture 8 at bases 24 and 26 in full and at base 30 by a 1 % sample; conjecture 9's lower bound
+  and candidate tiling in full and its upper bound by random samples (3.2 % of the candidates). Open: a full
+  independent recount of conjecture 9's count (about 300 core-hours; **planned here** on the M4 after its current
+  count ends) and conjecture 8 at base 30 beyond 1 %.
 
 ## How to claim
 

@@ -1,0 +1,8 @@
+b=27: chunks 15, candidates 16,106,127,360 of 195,528,140,641 (f = 8.237 %); hits mine 8, listed inside 8, only mine [], only listed []; chunks differing 0
+   P(no miss seen | 223 misses in this base) <= 4.73e-09; misses M with P <= 0.05: M >= 35; P <= 0.01: M >= 54
+b=28: chunks 213, candidates 228,707,008,512 of 7,181,322,244,728 (f = 3.185 %); hits mine 45, listed inside 45, only mine [], only listed []; chunks differing 0
+   P(no miss seen | 223 misses in this base) <= 0.000734; misses M with P <= 0.05: M >= 93; P <= 0.01: M >= 143
+b=30: chunks 405, candidates 434,156,190,484 of 13,808,714,635,451 (f = 3.144 %); hits mine 15, listed inside 15, only mine [], only listed []; chunks differing 0
+   P(no miss seen | 223 misses in this base) <= 0.000806; misses M with P <= 0.05: M >= 94; P <= 0.01: M >= 145
+pooled: 678,969,326,356 of 21,185,565,020,820 (F = 3.205 %); P(no miss seen | 223 misses spread over the three bases) <= 0.0007; M at 0.05: 92, at 0.01: 142
+cpu in this continuation's S lines: 26091 s = 7.248 core-hours

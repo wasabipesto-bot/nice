@@ -90,7 +90,8 @@ COPY = [
     ("F5B", "F5B"),   # conj5b with AUDIT.md and audit/
     ("REVERIFY/2026-12-15-conj6-witnesses.md", "REVERIFY/2026-12-15-conj6-witnesses.md"), ("REVERIFY/c6w", "REVERIFY/c6w"),
     ("REVERIFY/2026-12-15-c12-second-implementation.md", "REVERIFY/2026-12-15-c12-second-implementation.md"),
-    ("REVERIFY/c12-second", "REVERIFY/c12-second"),   # c89/: not recorded yet
+    ("REVERIFY/c12-second", "REVERIFY/c12-second"),
+    ("REVERIFY/2026-12-15-conj8-9-recount.md", "REVERIFY/2026-12-15-conj8-9-recount.md"), ("REVERIFY/c89", "REVERIFY/c89"),
     ("F6W2", "F6W2"),   # conj6w2 (AUDIT.md, audit/) and work/; the k = 15 file is one long line, never transformed
     ("F6W", "F6W"),   # conj6w (with AUDIT.md, audit/) and work/
     ("F6R", "F6R"),   # the assessment, its scratch Lean package (Restricted.lean with sorry, probes), the design and conj6r (C6R.2)
