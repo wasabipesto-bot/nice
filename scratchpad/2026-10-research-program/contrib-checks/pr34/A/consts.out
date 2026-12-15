@@ -1,0 +1,57 @@
+(a) max_t,lam sum|c(lam(i-t))| = 1.062231  (claim < 1.5)
+(b) max_t sum_{|i|>=9}|c(i-t)| = 0.002432  (claim < .006)
+(c) max |c(u)|*2|u|(1+|u|) on grid = 1.000000 (claim <= 1)
+--- P=36000000: T_even=9000067 (T/P=0.250002), T_odd=5399922 (T/P=0.149998), b/T_odd=26.6671
+ even median cost 2b sqrtP/T^2 + 8/b^3 = 0.02133 (claim < .022)
+ odd  median cost 2b sqrt(m)/T^2 + 8/b^3 = 0.11852 (claim < .12)
+ odd  smooth cost 1.5 m^1.5/T^2 + 8/b^3 = 0.08889 (claim < .09)
+ even: |t| bound 2P/(pi T sqrt .05) = 11.388 (claim < 12); with 3.14: 11.394
+ odd: tau bound m*4^.75/(3.14 T sqrt .05) = 107.425 (claim <= 110)
+ even D_T(1/P) = 0.81057 (claim < .84)
+ 2W(jP/b) j=2,4,6: [0.90915, 0.5, 0.09085] (claims .92,.51,.11); 2W(m/b)=0.50000
+ even |t|>=4 total 0.45268; |t|=2,q>=4: 0.45040 (need < .5)
+ D_T bound at 70/m: (m/(3.14*70*T))^2 = 0.01472; exact D_T(70/m) = 0.01255 (claim < .015)
+ arc: small-freq cost 0.00112 (<.002), large 0.00448 (<.005), M >= 0.13440 (>.13)
+ (H/P)(S/P)M sqrtP = 5.020; special (H/P)(S1/P) sqrtP = 7.500; need > 1+8/sqrtP = 1.00133
+ odd case I: .245 vs 0.21319; case II small: .245 vs 0.23280; case II |tau|>=11: .5 vs 0.42475
+ V(m) bound .251+1.5*.015+.006 = 0.2795; V(jP) bound 1.5*.015+.006 = 0.0285
+ size: 49*70^3+8^3*110^2 = 23002200 < P: True; 60^3+40^3 = 280000; 70^3+512*100 = 394200
+ inactive |U| <= 1/(T^2 sin^2(pi*.07)) = 7.21e-13; even q∤j: 1/(T^2 sin^2(.14pi)) = 6.81e-14
+ B_T(2) = 0.707107 (claim < .708)
+ 2.1 coverage: 2(E-7)-252 - P = 14 (>= 0 needed)
+--- P=36000007: T_even=9000069 (T/P=0.250002), T_odd=5399924 (T/P=0.149998), b/T_odd=26.6670
+ even median cost 2b sqrtP/T^2 + 8/b^3 = 0.02133 (claim < .022)
+ odd  median cost 2b sqrt(m)/T^2 + 8/b^3 = 0.11852 (claim < .12)
+ odd  smooth cost 1.5 m^1.5/T^2 + 8/b^3 = 0.08889 (claim < .09)
+ even: |t| bound 2P/(pi T sqrt .05) = 11.388 (claim < 12); with 3.14: 11.394
+ odd: tau bound m*4^.75/(3.14 T sqrt .05) = 107.425 (claim <= 110)
+ even D_T(1/P) = 0.81057 (claim < .84)
+ 2W(jP/b) j=2,4,6: [0.90915, 0.5, 0.09085] (claims .92,.51,.11); 2W(m/b)=0.50000
+ even |t|>=4 total 0.45268; |t|=2,q>=4: 0.45040 (need < .5)
+ D_T bound at 70/m: (m/(3.14*70*T))^2 = 0.01472; exact D_T(70/m) = 0.01255 (claim < .015)
+ arc: small-freq cost 0.00112 (<.002), large 0.00448 (<.005), M >= 0.13440 (>.13)
+ (H/P)(S/P)M sqrtP = 5.020; special (H/P)(S1/P) sqrtP = 7.500; need > 1+8/sqrtP = 1.00133
+ odd case I: .245 vs 0.21319; case II small: .245 vs 0.23280; case II |tau|>=11: .5 vs 0.42475
+ V(m) bound .251+1.5*.015+.006 = 0.2795; V(jP) bound 1.5*.015+.006 = 0.0285
+ size: 49*70^3+8^3*110^2 = 23002200 < P: True; 60^3+40^3 = 280000; 70^3+512*100 = 394200
+ inactive |U| <= 1/(T^2 sin^2(pi*.07)) = 7.21e-13; even q∤j: 1/(T^2 sin^2(.14pi)) = 6.81e-14
+ B_T(2) = 0.707107 (claim < .708)
+ 2.1 coverage: 2(E-7)-252 - P = 15 (>= 0 needed)
+--- P=1000000000: T_even=250000067 (T/P=0.250000), T_odd=149999922 (T/P=0.150000), b/T_odd=26.6667
+ even median cost 2b sqrtP/T^2 + 8/b^3 = 0.00405 (claim < .022)
+ odd  median cost 2b sqrt(m)/T^2 + 8/b^3 = 0.02249 (claim < .12)
+ odd  smooth cost 1.5 m^1.5/T^2 + 8/b^3 = 0.01687 (claim < .09)
+ even: |t| bound 2P/(pi T sqrt .05) = 11.388 (claim < 12); with 3.14: 11.394
+ odd: tau bound m*4^.75/(3.14 T sqrt .05) = 107.424 (claim <= 110)
+ even D_T(1/P) = 0.81057 (claim < .84)
+ 2W(jP/b) j=2,4,6: [0.90915, 0.5, 0.09085] (claims .92,.51,.11); 2W(m/b)=0.50000
+ even |t|>=4 total 0.45268; |t|=2,q>=4: 0.45040 (need < .5)
+ D_T bound at 70/m: (m/(3.14*70*T))^2 = 0.01472; exact D_T(70/m) = 0.01255 (claim < .015)
+ arc: small-freq cost 0.00112 (<.002), large 0.00448 (<.005), M >= 0.13440 (>.13)
+ (H/P)(S/P)M sqrtP = 26.456; special (H/P)(S1/P) sqrtP = 39.528; need > 1+8/sqrtP = 1.00025
+ odd case I: .245 vs 0.21319; case II small: .245 vs 0.23280; case II |tau|>=11: .5 vs 0.42475
+ V(m) bound .251+1.5*.015+.006 = 0.2795; V(jP) bound 1.5*.015+.006 = 0.0285
+ size: 49*70^3+8^3*110^2 = 23002200 < P: True; 60^3+40^3 = 280000; 70^3+512*100 = 394200
+ inactive |U| <= 1/(T^2 sin^2(pi*.07)) = 9.34e-16; even q∤j: 1/(T^2 sin^2(.14pi)) = 8.83e-17
+ B_T(2) = 0.707107 (claim < .708)
+ 2.1 coverage: 2(E-7)-252 - P = 14 (>= 0 needed)

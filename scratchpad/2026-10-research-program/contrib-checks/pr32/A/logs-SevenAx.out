@@ -1,0 +1,17 @@
+matched : ∀ (P Y k₀ q t a ρ σ C n z : ℤ),
+  0 < P →
+    q * Y = P * a + t →
+      0 ≤ ρ →
+        ρ < 7 →
+          1 ≤ σ →
+            σ < P →
+              2 ≤ z →
+                z ≤ P - 3 →
+                  stepQ Y k₀ q a C n % P = z →
+                    -P ^ 2 < drift P Y k₀ t ρ σ C n →
+                      drift P Y k₀ t ρ σ C n < P ^ 2 →
+                        4 * P ≤ ((z + if z ≥ σ then 0 else P) - σ) * P + drift P Y k₀ t ρ σ C n →
+                          ((z + if z ≥ σ then 0 else P) - σ) * P + drift P Y k₀ t ρ σ C n ≤ P ^ 2 - 4 * P →
+                            digit P Y (k₀ + q * n) = 7 * z + ρ + if z ≥ σ then 1 else 0
+'Lumen.Seven.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -5,6 +5,63 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.31 Conjecture 12, b − 1 = 8·P: an end bound for the class τ = ±24 inside 𝒦₈ (P ≥ 400,000): a contributed written proof (Lumen, pull request 38), checked twice here; settles nothing of (O8) by itself (2026-12-15, checks to 10:07 UTC; `contrib/lumen/eight-24/`, `contrib-checks/pr38/`)
+
+- **Theorem** (the referees' statement): for every prime P ≥ 400,000, m = 8P, b = m + 1, every digit 1 ≤ x ≤ m − 1 with
+  gcd(x², m) = 4 and x³ ≡ ±24 (mod 4m) (at most six digits) has J(x), K(x) < min(13m/100, m/12 + 12·P^(3/4)); the
+  second bound is the smaller exactly for P ≥ 1,067,427.
+- **What it is:** an end bound for one class. The class lies inside 𝒦₈, and (O8) concerns digits outside 𝒦₈, so it
+  proves no part of (O8); it is not needed for C12.30 (the ±24 digits are handled there by Corollary 8(a)/(b)).
+- **Referee A** (`CHECK-A.md`; `Class24.lean` compiled) and **referee B** (`CHECK-B.md`): PROVED; two slips in the
+  justification of the overlap estimate (2), corrected in the reports, the margins intact when recomputed exactly.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text,
+  with the contributed Lean file compiled; one from `PUSH24/XII14/PROOF.md` §6), no gap; the contributed scripts were
+  not run; not formalised (the contributed Lean file proves auxiliary lemmas only); no human has read it. It rests
+  on our earlier written results: [C12] and Lemmas 1–2 of `PUSH24/XII5/`. Contributed by Lumen.
+
+## C12.30 Conjecture 12, b − 1 = 8·P: no nice two-run number for every prime P ≥ 200,000,000, unconditionally ((O8) in that range): a contributed written proof (Lumen, pull request 36), checked twice here (2026-12-15, checks to 10:07 UTC; `contrib/lumen/cofactor-eight/`, `contrib-checks/pr36/`)
+
+- **Theorem** (the referees' statement): for every prime P ≥ 200,000,000, m = 8P, b = m + 1: every digit 1 ≤ x ≤ m − 1
+  outside 𝒦₈(m) = {x : gcd(x², m) = 4, x³ ≡ ±8 or ±24 (mod 4m)} has J(x), K(x) < 0.5999·P. Since
+  0.5999·P ≤ L − P − 1,029 from P ≥ 10,288,000, this is (O8) of `PUSH24/XII14/PROOF.md` §6 for P ≥ 2·10⁸.
+- **Consequence:** with Corollary 8(c), no nice two-run number in base 8P + 1 for every prime P ≥ 200,000,000,
+  **unconditionally** (both referees): pairs inside 𝒦₈ are excluded by Corollary 8(b), which uses only Proposition E;
+  the ±24 class is not on the path.
+- **Referee A** (`CHECK-A.md`; `Eight.lean` compiled) and **referee B** (`CHECK-B.md`): PROVED AS STATED, no gap;
+  wording slips only.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text,
+  with the contributed Lean file compiled; one from `PUSH24/XII14/PROOF.md` §6), no gap; the contributed scripts were
+  not run; not formalised (the contributed Lean file proves auxiliary lemmas only); no human has read it. It rests
+  on our earlier written results: Lemmas 1–8 of `PUSH24/XII5/` (not Theorem C), Lemma R of `PUSH24/XII7/` §6, and Corollary 8 of `PUSH24/XII14/` (with Proposition E, Theorem 3 of `PUSH24/XII8/`, M2 of `PUSH24/XII2/` and [C12]). Contributed by Lumen.
+
+## C12.29 Conjecture 12, b − 1 = 4·P: no nice two-run number for every prime P ≥ 36,000,000 ((O4)): a contributed written proof (Lumen, pull request 34), checked twice here (2026-12-15, checks to 10:07 UTC; `contrib/lumen/cofactor-four/`, `contrib-checks/pr34/`)
+
+- **Theorem** (the referees' statement): for every prime P ≥ 36,000,000, m = 4P, b = 4P + 1: every digit 1 ≤ x ≤ m − 1
+  has J(x), K(x) < P/2 + 140 if x is even and J(x), K(x) < 3P/10 − 150 if x is odd. This is (O4) of
+  `PUSH24/XII14/PROOF.md` §6.
+- **Consequence:** with Corollary 4 of `PUSH24/XII14/` (a nice two-run number of base 4P + 1 has an odd digit) and [C12],
+  no nice two-run number in base 4P + 1 for every prime P ≥ 36,000,000.
+- **Referee A** (`CHECK-A.md`; `Four.lean` compiled) and **referee B** (`CHECK-B.md`): PROVED AS STATED, no gap. Slips: two
+  inequalities written the wrong way round (§3.2, §3.3); the weighted form of inequality (1) of XII-5 (weights with
+  V(0) ≤ 1) is used but not stated there, an immediate extension to be written out; others harmless.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text,
+  with the contributed Lean file compiled; one from `PUSH24/XII14/PROOF.md` §6), no gap; the contributed scripts were
+  not run; not formalised (the contributed Lean file proves auxiliary lemmas only); no human has read it. It rests
+  on our earlier written results: Lemmas 1–8 of `PUSH24/XII5/` (inequality (1) in a weighted form), Lemma R of `PUSH24/XII7/`, Corollary 4 of `PUSH24/XII14/` and [C12]. Contributed by Lumen.
+
+## C12.28 Conjecture 12, b − 1 = 7·P: no nice two-run number for every prime P ≥ 3,603,600 (contains (O7)): a contributed written proof (Lumen, pull request 32), checked twice here (2026-12-15, checks to 10:07 UTC; `contrib/lumen/cofactor-seven/`, `contrib-checks/pr32/`)
+
+- **Theorem** (the referees' statement): for every prime P ≥ 3,603,600 (the smallest is 3,603,619), m = 7P: every digit
+  1 ≤ x ≤ m − 1 has J(x), K(x) < m/10; hence no nice two-run number in base 7P + 1, directly by the closing argument
+  of Theorem U (`PUSH24/XII14/` §4); Corollary 7 is not needed, and so neither is Theorem C of XII-5. It contains (O7)
+  and more (every digit, not only the classes).
+- **Referee A** (`CHECK-A.md`; `Seven.lean` compiled) and **referee B** (`CHECK-B.md`): PROVED AS STATED, no gap; wording
+  slips only. Thin margins noted: 0.004 at the threshold; |d₀| ≤ 0.639 holds by 2.5·10⁻⁴.
+- **Trust:** a written proof by an outside contributor, read twice independently here (one referee from the text,
+  with the contributed Lean file compiled; one from `PUSH24/XII14/PROOF.md` §6), no gap; the contributed scripts were
+  not run; not formalised (the contributed Lean file proves auxiliary lemmas only); no human has read it. It rests
+  on our earlier written results: [C12], Lemmas 1–8 of `PUSH24/XII5/` (not Theorem C), Theorem W of `PUSH24/XII9/`, Lemma R of `PUSH24/XII7/` and the closing argument of Theorem U (`PUSH24/XII14/`). Contributed by Lumen.
+
 ## C8.2 Conjecture 8: an independent recount by separate code; bases 24 and 26 in full, base 30 by a 1 % sample; no disagreement (2026-12-15; eventeo; `REVERIFY/2026-12-15-conj8-9-recount.md`, `REVERIFY/c89/`)
 
 - **Code:** written from the pinned Lean definitions without reading this program's counting code; it reproduces
@@ -361,6 +418,12 @@ hypothesis 10^8,000,000 + 1 ≤ b).
 - **Trust:** a written proof made here, read twice independently (two referees, one from the proof, one from the
   foundations, neither saw the other's work), no error; not formalised; no human has read it; conditional on [C12] and
   on Theorem C of XII-5, **whose case r > 1 has never been tested numerically by anyone** (it is vacuous in all data).
+- **Addendum** (2026-12-15, C12.28–C12.30, contributed by Lumen, each checked twice): d = 4, 7, 8 are no longer open
+  above explicit thresholds. With them, for b − 1 = d·P with P prime, conjecture 12 now holds for every cofactor d ≥ 1 once P is at least an explicit
+  threshold: d = 1: P ≥ 6,880,923 (Theorem P; in Lean from b ≥ 2²⁴); d = 2, 5, 6, 10: no nice number at all;
+  d = 3: P ≥ 3,700,000; d = 4: P ≥ 36,000,000 (contributed); d = 7: P ≥ 3,603,600 (contributed); d = 8:
+  P ≥ 200,000,000 (contributed); d = 9: P ≥ 10⁶; d ≥ 11: P ≥ 6216·d·min(d, 168,723)^(7/4) (Theorem U). All in
+  writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach.
 
 ## C5.6 Conjecture 5 in Lean with the explicit threshold 216 (was 4096): `F5B.conj5_holds : Niceness.conj5`, audited (2026-12-15, audit passed 03:37 UTC; ivory and eventeo; `F5B/conj5b/`)
 

@@ -1546,12 +1546,31 @@ least 11. Proposition V: d = 2, 5, 6, 10 have no nice number at all (parity; the
 ingredient is a reflection wall (Lemma W): a slow digit repeats a cube digit by reflection about a vertex of its
 parabola, and the vertices recur with period P, so no end is longer than P + O(qd) = m/d + O(d²); this beats m/10
 exactly when d ≥ 11. It rests on [C12] and on Theorem C of `PUSH24/XII5` at α = 1/10 (checked twice), whose case r > 1
-has never been tested numerically by anyone. Open: d = 4, 7, 8 (reductions and the open statements (O4), (O7), (O8) in
-the proof's §6), and small P below P₀(d) for every d. The smallest base in range is about 5.0·10⁷; the finite range
+has never been tested numerically by anyone. Open then: d = 4, 7, 8 (reductions and the open statements (O4), (O7), (O8) in
+the proof's §6; since settled above explicit thresholds by contributed proofs, next paragraph), and small P below P₀(d)
+for every d. The smallest base in range is about 5.0·10⁷; the finite range
 below the analytic threshold is still open in general, and this theorem covers within it exactly the bases its
 statement names. Two referees (one from the proof, one from the foundations, neither seeing the other's work) found
 it proved as stated, with exact ends tested on real bases inside the range (classes and samples, not all digits).
 No human has read it.
+
+**The cofactors 4, 7 and 8 (contributed by Lumen, pull requests 32, 34, 36, 38; each written proof read twice
+independently here, no gap; 2026-12-15).** d = 7 (`contrib/lumen/cofactor-seven/`): for every prime P ≥ 3,603,600 every
+digit of base 7P + 1 has J, K < m/10, so no nice two-run number there, by the closing argument of Theorem U, without
+Theorem C of XII-5. d = 4 (`contrib/lumen/cofactor-four/`): for every prime P ≥ 36,000,000, even digits have
+J, K < P/2 + 140 and odd digits J, K < 3P/10 − 150, which is (O4); with Corollary 4 and [C12], no nice two-run number in
+base 4P + 1. d = 8 (`contrib/lumen/cofactor-eight/`): for every prime P ≥ 200,000,000 every digit outside 𝒦₈ has
+J, K < 0.5999·P, which is (O8) in that range; with Corollary 8, no nice two-run number in base 8P + 1, unconditionally
+(pairs inside 𝒦₈ are excluded by Corollary 8(b), which uses only Proposition E). A fourth contribution
+(`contrib/lumen/eight-24/`) bounds the ends of the class x³ ≡ ±24 inside 𝒦₈ by min(13m/100, m/12 + 12·P^(3/4)) for
+P ≥ 400,000; it settles nothing of (O8) by itself. **What this adds up to:** for b − 1 = d·P with P prime, conjecture 12 now holds for every cofactor d ≥ 1 once P is at least an explicit
+threshold: d = 1: P ≥ 6,880,923 (Theorem P; in Lean from b ≥ 2²⁴); d = 2, 5, 6, 10: no nice number at all;
+d = 3: P ≥ 3,700,000; d = 4: P ≥ 36,000,000 (contributed); d = 7: P ≥ 3,603,600 (contributed); d = 8:
+P ≥ 200,000,000 (contributed); d = 9: P ≥ 10⁶; d ≥ 11: P ≥ 6216·d·min(d, 168,723)^(7/4) (Theorem U). All in
+writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach.
+The contributed proofs rest on our earlier written results (`PUSH24/XII5/` Lemmas 1–8, `PUSH24/XII7/` Lemma R,
+`PUSH24/XII9/` Theorem W for d = 7, Corollaries 4 and 8 of `PUSH24/XII14/`, [C12]); the contributed scripts were not
+run; not formalised; no human has read them.
 
 **What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII13/` and the contributed bound): only finitely many
 bases: none with b − 1 ≥ 10^72,000 (in writing: contributed, checked three times; earlier 10^(10⁹), then
@@ -1562,7 +1581,7 @@ most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
 so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
-both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) m = d·P with d ≥ 11 and P ≥ P₀(d) is closed by Theorem U above (d = 4, 7, 8 and small P open); composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
+both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) m = d·P with d ≥ 11 and P ≥ P₀(d) is closed by Theorem U above (d = 4, 7, 8 settled above explicit thresholds by contributed proofs; small P open); composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
 complete proof needs the whole finite range below 10^72,000 (in writing; below 10^5,592,406 in Lean): by a smaller bound, by families, or both; for the bases
 with b − 1 prime it is within reach, by the computation in (1).
 
@@ -1865,5 +1884,5 @@ fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reductio
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root; the
 pinned statement restricted to k ≥ 36, with a program), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
 build notes for all nineteen packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

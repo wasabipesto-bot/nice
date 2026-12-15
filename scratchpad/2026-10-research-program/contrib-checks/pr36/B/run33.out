@@ -1,0 +1,141 @@
+P=200000033 (mod 3 = 2) m=1600000264 E=119980020 digits=70 cap=300000
+g4 q=1 v=5             x=1426806242 K8=False low: cube j=23 square p=3803755 end<=3803755 (0.019019 P) ok=True
+g4 q=1 v=5             x=1426806242 K8=False high: no collision within cap 300000
+g4 q=1 v=-5            x=173194022 K8=False low: cube j=12 square p=45208569 end<=45208569 (0.226043 P) ok=True
+g4 q=1 v=-5            x=173194022 K8=False high: no collision within cap 300000
+g4 q=1 v=7             x=167543710 K8=False low: no collision within cap 300000
+g4 q=1 v=7             x=167543710 K8=False high: no collision within cap 300000
+g4 q=1 v=-7            x=1432456554 K8=False low: no collision within cap 300000
+g4 q=1 v=-7            x=1432456554 K8=False high: no collision within cap 300000
+g4 q=1 v=15            x=187983774 K8=False low: no collision within cap 300000
+g4 q=1 v=15            x=187983774 K8=False high: no collision within cap 300000
+g4 q=1 v=-15           x=1412016490 K8=False low: no collision within cap 300000
+g4 q=1 v=-15           x=1412016490 K8=False high: no collision within cap 300000
+g4 q=2 v=2             x=800000134 K8=False low: cube j=12248 square p=100031868 end<=100031868 (0.500159 P) ok=True
+g4 q=2 v=2             x=800000134 K8=False high: cube j=15814 square p=58835 end<=58837 (0.000294 P) ok=True
+g4 q=2 v=-2            x=800000130 K8=False low: cube j=7069 square p=99997448 end<=99997448 (0.499987 P) ok=True
+g4 q=2 v=-2            x=800000130 K8=False high: cube j=15169 square p=119969755 end<=119969757 (0.599849 P) ok=True
+g4 q=2 v=6             x=582667826 K8=False low: cube j=46 square p=33941551 end<=33941551 (0.169708 P) ok=True
+g4 q=2 v=6             x=582667826 K8=False high: cube j=9 square p=69564658 end<=69564660 (0.347823 P) ok=True
+g4 q=2 v=-6            x=1017332438 K8=False low: cube j=123 square p=57340268 end<=57340268 (0.286701 P) ok=True
+g4 q=2 v=-6            x=1017332438 K8=False high: cube j=9 square p=58310676 end<=58310678 (0.291553 P) ok=True
+g4 q=3 v=1             x=1372963438 K8=False low: cube j=67 square p=5822613 end<=5822613 (0.029113 P) ok=True
+g4 q=3 v=1             x=1372963438 K8=False high: cube j=3 square p=103143207 end<=103143209 (0.515716 P) ok=True
+g4 q=3 v=-1            x=227036826 K8=False low: cube j=34 square p=18309854 end<=18309854 (0.091549 P) ok=True
+g4 q=3 v=-1            x=227036826 K8=False high: cube j=5 square p=107426121 end<=107426123 (0.537131 P) ok=True
+g4 q=3 v=5             x=74510398 K8=False low: cube j=3 square p=61099664 end<=61099664 (0.305498 P) ok=True
+g4 q=3 v=5             x=74510398 K8=False high: cube j=15 square p=85285955 end<=85285957 (0.426430 P) ok=True
+g4 q=3 v=-5            x=1525489866 K8=False low: cube j=24 square p=20720886 end<=20720886 (0.103604 P) ok=True
+g4 q=3 v=-5            x=1525489866 K8=False high: cube j=6 square p=104936055 end<=104936057 (0.524680 P) ok=True
+g4 q=5 v=1             x=1070717114 K8=False low: cube j=0 square p=71587529 end<=71587529 (0.357938 P) ok=True
+g4 q=5 v=1             x=1070717114 K8=False high: cube j=12 square p=12813782 end<=12813784 (0.064069 P) ok=True
+g4 q=5 v=-1            x=529283150 K8=False low: cube j=1 square p=46133719 end<=46133719 (0.230669 P) ok=True
+g4 q=5 v=-1            x=529283150 K8=False high: cube j=25 square p=7439911 end<=7439913 (0.037200 P) ok=True
+g4 q=7 v=3             x=1428956610 K8=False low: cube j=8 square p=74298922 end<=74298922 (0.371495 P) ok=True
+g4 q=7 v=3             x=1428956610 K8=False high: cube j=29 square p=117738803 end<=117738805 (0.588694 P) ok=True
+g4 q=7 v=-3            x=171043654 K8=False low: cube j=9 square p=84036365 end<=84036365 (0.420182 P) ok=True
+g4 q=7 v=-3            x=171043654 K8=False high: cube j=12 square p=10607984 end<=10607986 (0.053040 P) ok=True
+g4 q=15 v=1            x=501884438 K8=False low: cube j=25 square p=100009613 end<=100009613 (0.500048 P) ok=True
+g4 q=15 v=1            x=501884438 K8=False high: cube j=8 square p=23054541 end<=23054543 (0.115273 P) ok=True
+g4 q=15 v=-1           x=1098115826 K8=False low: cube j=9 square p=101700033 end<=101700033 (0.508500 P) ok=True
+g4 q=15 v=-1           x=1098115826 K8=False high: cube j=3 square p=35511142 end<=35511144 (0.177556 P) ok=True
+g4 q=1 v=1             x=2 K8=True low: cube j=1 square p=5 end<=5 (0.000000 P) ok=True
+g4 q=1 v=1             x=2 K8=True high: cube j=3 square p=3 end<=6 (0.000000 P) ok=True
+g4 q=1 v=-1            x=1600000262 K8=True low: no collision within cap 300000
+g4 q=1 v=-1            x=1600000262 K8=True high: no collision within cap 300000
+g4 q=1 v=3             x=1382667958 K8=True low: no collision within cap 300000
+g4 q=1 v=3             x=1382667958 K8=True high: cube j=4 square p=119801389 end<=119801391 (0.599007 P) ok=True
+g4 q=1 v=-3            x=217332306 K8=True low: cube j=6 square p=66740390 end<=66740390 (0.333702 P) ok=True
+g4 q=1 v=-3            x=217332306 K8=True high: no collision within cap 300000
+g8 q=1 eps=1           x=4 K8=False low: cube j=0 square p=3 end<=3 (0.000000 P) ok=True
+g8 q=1 eps=1           x=4 K8=False high: cube j=3 square p=5 end<=7 (0.000000 P) ok=True
+g8 q=1 eps=1           x=800000136 K8=False low: no collision within cap 300000
+g8 q=1 eps=1           x=800000136 K8=False high: no collision within cap 300000
+g8 q=1 eps=-1          x=800000128 K8=False low: no collision within cap 300000
+g8 q=1 eps=-1          x=800000128 K8=False high: cube j=4 square p=87500008 end<=87500010 (0.437500 P) ok=True
+g8 q=1 eps=-1          x=1600000260 K8=False low: no collision within cap 300000
+g8 q=1 eps=-1          x=1600000260 K8=False high: no collision within cap 300000
+g8 q=2 eps=1           x=529196772 K8=False low: cube j=1426 square p=82727022 end<=82727022 (0.413635 P) ok=True
+g8 q=2 eps=1           x=529196772 K8=False high: no collision within cap 300000
+g8 q=2 eps=1           x=1329196904 K8=False low: no collision within cap 300000
+g8 q=2 eps=1           x=1329196904 K8=False high: cube j=34 square p=98546903 end<=98546905 (0.492734 P) ok=True
+g8 q=2 eps=-1          x=270803360 K8=False low: no collision within cap 300000
+g8 q=2 eps=-1          x=270803360 K8=False high: no collision within cap 300000
+g8 q=2 eps=-1          x=1070803492 K8=False low: no collision within cap 300000
+g8 q=2 eps=-1          x=1070803492 K8=False high: no collision within cap 300000
+g8 q=3 eps=1           x=345926480 K8=False low: cube j=19 square p=16316797 end<=16316797 (0.081584 P) ok=True
+g8 q=3 eps=1           x=345926480 K8=False high: cube j=3 square p=96157352 end<=96157354 (0.480787 P) ok=True
+g8 q=3 eps=1           x=1145926612 K8=False low: cube j=1 square p=102092803 end<=102092803 (0.510464 P) ok=True
+g8 q=3 eps=1           x=1145926612 K8=False high: cube j=38 square p=52159916 end<=52159918 (0.260800 P) ok=True
+g8 q=3 eps=-1          x=454073652 K8=False low: cube j=3 square p=22187569 end<=22187569 (0.110938 P) ok=True
+g8 q=3 eps=-1          x=454073652 K8=False high: cube j=3 square p=49161566 end<=49161568 (0.245808 P) ok=True
+g8 q=3 eps=-1          x=1254073784 K8=False low: no collision within cap 300000
+g8 q=3 eps=-1          x=1254073784 K8=False high: cube j=11 square p=16251582 end<=16251584 (0.081258 P) ok=True
+g8 q=4 eps=1           x=721776552 K8=False low: cube j=11 square p=11844815 end<=11844815 (0.059224 P) ok=True
+g8 q=4 eps=1           x=721776552 K8=False high: cube j=9 square p=97346832 end<=97346834 (0.486734 P) ok=True
+g8 q=4 eps=1           x=1521776684 K8=False low: cube j=11 square p=37875440 end<=37875440 (0.189377 P) ok=True
+g8 q=4 eps=1           x=1521776684 K8=False high: cube j=15 square p=67442639 end<=67442641 (0.337213 P) ok=True
+g8 q=4 eps=-1          x=78223580 K8=False low: cube j=1 square p=98986193 end<=98986193 (0.494931 P) ok=True
+g8 q=4 eps=-1          x=78223580 K8=False high: cube j=29 square p=102371299 end<=102371301 (0.511856 P) ok=True
+g8 q=4 eps=-1          x=878223712 K8=False low: cube j=38 square p=1416215 end<=1416215 (0.007081 P) ok=True
+g8 q=4 eps=-1          x=878223712 K8=False high: cube j=77 square p=53240865 end<=53240867 (0.266204 P) ok=True
+g8 q=5 eps=1           x=541433964 K8=False low: cube j=11 square p=100273143 end<=100273143 (0.501366 P) ok=True
+g8 q=5 eps=1           x=541433964 K8=False high: cube j=14 square p=56871524 end<=56871526 (0.284358 P) ok=True
+g8 q=5 eps=1           x=1341434096 K8=False low: cube j=5 square p=78663557 end<=78663557 (0.393318 P) ok=True
+g8 q=5 eps=1           x=1341434096 K8=False high: cube j=6 square p=46998493 end<=46998495 (0.234992 P) ok=True
+g8 q=5 eps=-1          x=258566168 K8=False low: cube j=4 square p=107947254 end<=107947254 (0.539736 P) ok=True
+g8 q=5 eps=-1          x=258566168 K8=False high: cube j=5 square p=115577371 end<=115577373 (0.577887 P) ok=True
+g8 q=5 eps=-1          x=1058566300 K8=False low: cube j=17 square p=80524954 end<=80524954 (0.402625 P) ok=True
+g8 q=5 eps=-1          x=1058566300 K8=False high: cube j=6 square p=67016233 end<=67016235 (0.335081 P) ok=True
+g8 q=6 eps=1           x=189975884 K8=False low: cube j=15 square p=11649719 end<=11649719 (0.058249 P) ok=True
+g8 q=6 eps=1           x=189975884 K8=False high: cube j=11 square p=101759446 end<=101759448 (0.508797 P) ok=True
+g8 q=6 eps=1           x=989976016 K8=False low: cube j=4 square p=93943724 end<=93943724 (0.469719 P) ok=True
+g8 q=6 eps=1           x=989976016 K8=False high: cube j=25 square p=92309381 end<=92309383 (0.461547 P) ok=True
+g8 q=6 eps=-1          x=610024248 K8=False low: cube j=13 square p=86216728 end<=86216728 (0.431084 P) ok=True
+g8 q=6 eps=-1          x=610024248 K8=False high: cube j=12 square p=98290410 end<=98290412 (0.491452 P) ok=True
+g8 q=6 eps=-1          x=1410024380 K8=False low: cube j=2 square p=11499071 end<=11499071 (0.057495 P) ok=True
+g8 q=6 eps=-1          x=1410024380 K8=False high: cube j=15 square p=99378693 end<=99378695 (0.496893 P) ok=True
+g8 q=7 eps=1           x=304123940 K8=False low: cube j=9 square p=80162273 end<=80162273 (0.400811 P) ok=True
+g8 q=7 eps=1           x=304123940 K8=False high: cube j=15 square p=119749842 end<=119749844 (0.598749 P) ok=True
+g8 q=7 eps=1           x=1104124072 K8=False low: cube j=11 square p=60886312 end<=60886312 (0.304432 P) ok=True
+g8 q=7 eps=1           x=1104124072 K8=False high: cube j=12 square p=34796887 end<=34796889 (0.173984 P) ok=True
+g8 q=7 eps=-1          x=495876192 K8=False low: cube j=3 square p=3855931 end<=3855931 (0.019280 P) ok=True
+g8 q=7 eps=-1          x=495876192 K8=False high: cube j=7 square p=95146648 end<=95146650 (0.475733 P) ok=True
+g8 q=7 eps=-1          x=1295876324 K8=False low: cube j=8 square p=62523652 end<=62523652 (0.312618 P) ok=True
+g8 q=7 eps=-1          x=1295876324 K8=False high: cube j=5 square p=35706653 end<=35706655 (0.178533 P) ok=True
+odd-I q=1 tau=1        x=800000133 K8=False low: cube j=44723 square p=73200 end<=73200 (0.000366 P) ok=True
+odd-I q=1 tau=1        x=800000133 K8=False high: cube j=20001 square p=19968 end<=20004 (0.000100 P) ok=True
+odd-I q=1 tau=-1       x=800000131 K8=False low: cube j=30983 square p=119934001 end<=119934001 (0.599670 P) ok=True
+odd-I q=1 tau=-1       x=800000131 K8=False high: cube j=12654 square p=119976136 end<=119976138 (0.599881 P) ok=True
+odd-I q=1 tau=3        x=1491334111 K8=False low: cube j=3 square p=101467041 end<=101467041 (0.507335 P) ok=True
+odd-I q=1 tau=3        x=1491334111 K8=False high: cube j=28 square p=34764161 end<=34764163 (0.173821 P) ok=True
+odd-I q=1 tau=-3       x=108666153 K8=False low: cube j=2 square p=35079282 end<=35079282 (0.175396 P) ok=True
+odd-I q=1 tau=-3       x=108666153 K8=False high: cube j=28 square p=61481808 end<=61481810 (0.307409 P) ok=True
+odd-I q=3 tau=1        x=686481719 K8=False low: cube j=23 square p=104043134 end<=104043134 (0.520216 P) ok=True
+odd-I q=3 tau=1        x=686481719 K8=False high: cube j=23 square p=34808236 end<=34808238 (0.174041 P) ok=True
+odd-I q=3 tau=-1       x=913518545 K8=False low: cube j=5 square p=66475253 end<=66475253 (0.332376 P) ok=True
+odd-I q=3 tau=-1       x=913518545 K8=False high: cube j=7 square p=26905234 end<=26905236 (0.134526 P) ok=True
+odd-I q=3 tau=7        x=735425673 K8=False low: cube j=8 square p=115208463 end<=115208463 (0.576042 P) ok=True
+odd-I q=3 tau=7        x=735425673 K8=False high: cube j=8 square p=1994560 end<=1994562 (0.009973 P) ok=True
+odd-I q=3 tau=-7       x=864574591 K8=False low: cube j=0 square p=51154034 end<=51154034 (0.255770 P) ok=True
+odd-I q=3 tau=-7       x=864574591 K8=False high: cube j=55 square p=25469298 end<=25469300 (0.127346 P) ok=True
+odd-I q=5 tau=3        x=334110803 K8=False low: cube j=4 square p=31758899 end<=31758899 (0.158794 P) ok=True
+odd-I q=5 tau=3        x=334110803 K8=False high: cube j=4 square p=40262473 end<=40262475 (0.201312 P) ok=True
+odd-I q=5 tau=-3       x=1265889461 K8=False low: cube j=7 square p=86245909 end<=86245909 (0.431229 P) ok=True
+odd-I q=5 tau=-3       x=1265889461 K8=False high: cube j=49 square p=47327873 end<=47327875 (0.236639 P) ok=True
+odd-I q=15 tau=1       x=250942219 K8=False low: cube j=1 square p=31543924 end<=31543924 (0.157720 P) ok=True
+odd-I q=15 tau=1       x=250942219 K8=False high: cube j=8 square p=7979410 end<=7979412 (0.039897 P) ok=True
+odd-I q=15 tau=-1      x=1349058045 K8=False low: cube j=30 square p=50574309 end<=50574309 (0.252872 P) ok=True
+odd-I q=15 tau=-1      x=1349058045 K8=False high: cube j=7 square p=115822257 end<=115822259 (0.579111 P) ok=True
+odd-II tau=3           x=691333979 K8=False low: cube j=21 square p=34497730 end<=34497730 (0.172489 P) ok=True
+odd-II tau=3           x=691333979 K8=False high: cube j=13 square p=118976939 end<=118976941 (0.594885 P) ok=True
+odd-II tau=-3          x=908666285 K8=False low: cube j=30 square p=9582050 end<=9582050 (0.047910 P) ok=True
+odd-II tau=-3          x=908666285 K8=False high: cube j=9 square p=110214381 end<=110214383 (0.551072 P) ok=True
+odd-II tau=9           x=1259445025 K8=False low: cube j=2 square p=14669666 end<=14669666 (0.073348 P) ok=True
+odd-II tau=9           x=1259445025 K8=False high: cube j=37 square p=23288002 end<=23288004 (0.116440 P) ok=True
+odd-II tau=-9          x=340555239 K8=False low: cube j=25 square p=89514770 end<=89514770 (0.447574 P) ok=True
+odd-II tau=-9          x=340555239 K8=False high: cube j=5 square p=12812570 end<=12812572 (0.064063 P) ok=True
+odd-II x=1             x=1 K8=False low: cube j=1 square p=2 end<=2 (0.000000 P) ok=True
+odd-II x=1             x=1 K8=False high: cube j=3 square p=2 end<=6 (0.000000 P) ok=True
+odd-II x=m-1           x=1600000263 K8=False low: cube j=54402 square p=119966643 end<=119966643 (0.599833 P) ok=True
+odd-II x=m-1           x=1600000263 K8=False high: cube j=3 square p=5 end<=7 (0.000000 P) ok=True

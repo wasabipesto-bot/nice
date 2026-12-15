@@ -1,0 +1,7 @@
+c(u) formula vs numerical integral, max abs diff: 1.9405158903362807e-14
+max |c| on grid <= 1/2: 0.5
+sup_{t, lambda in [.999,1]} sum_p |c(lambda(p-t))| (|p|<=400, tail < 1e-5): 1.0622270158146192 (claim < 1.5)
+max |sum_n W(t+n) - 1|: 2.220446049250313e-16
+P=13 T=9: max (|V(h)| - RHS(4)) = 0.00e+00 (<= ~0 expected; RHS truncated |r|<=60); max mass/(1.5 m/T) = 0.6770 (<= 1 claimed)
+P=31 T=20: max (|V(h)| - RHS(4)) = 0.00e+00 (<= ~0 expected; RHS truncated |r|<=60); max mass/(1.5 m/T) = 0.6576 (<= 1 claimed)
+P=53 T=30: max (|V(h)| - RHS(4)) = 0.00e+00 (<= ~0 expected; RHS truncated |r|<=60); max mass/(1.5 m/T) = 0.6653 (<= 1 claimed)

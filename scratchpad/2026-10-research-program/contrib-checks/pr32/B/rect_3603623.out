@@ -1,0 +1,15 @@
+P=3603623 m=25225361 T=1261266 H=57657 S=1257664 R=439642; class digits (7|x, q even, t=+-1, gcd(a,q)=1): 12
+section 4 separation: min |nu| over digits, 1<=|r|<=40: 34592 (claim >= 27)
+x=1062530 q=4 t=-1 done; rectangles so far 6, min pairs 19407, 1s
+x=2506098 q=6 t=1 done; rectangles so far 12, min pairs 19407, 3s
+x=9440697 q=10 t=1 done; rectangles so far 18, min pairs 19407, 4s
+x=9555693 q=2 t=1 done; rectangles so far 24, min pairs 19407, 46s
+x=11544092 q=8 t=1 done; rectangles so far 30, min pairs 19407, 47s
+x=12044669 q=12 t=1 done; rectangles so far 36, min pairs 19407, 49s
+x=13180692 q=12 t=-1 done; rectangles so far 42, min pairs 19405, 50s
+x=13681269 q=8 t=-1 done; rectangles so far 48, min pairs 19405, 51s
+x=15669668 q=2 t=-1 done; rectangles so far 54, min pairs 19405, 65s
+x=15784664 q=10 t=-1 done; rectangles so far 60, min pairs 19405, 66s
+x=22719263 q=6 t=-1 done; rectangles so far 66, min pairs 19405, 68s
+x=24162831 q=4 t=1 done; rectangles so far 72, min pairs 19405, 69s
+rectangles 72; predicted pairs 1413036; min per rectangle 19405; directly checked 3729; mismatches/failures 0; square-formula mismatches 0

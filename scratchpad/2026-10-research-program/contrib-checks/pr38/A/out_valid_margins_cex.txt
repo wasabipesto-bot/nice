@@ -1,0 +1,17 @@
+valid 170153 71674 K expect 8372 got 8372 OK
+valid 310137 2010 J expect 18292 got 18292 OK
+valid 250025 10890 K expect 12085 got 12085 OK
+valid 120105 100006 K expect 8453 got 8453 OK
+valid 200105 200102 J expect 25011 got 25011 OK
+valid 310137 84478 J expect 25106 got 25106 OK
+crossover: P^(1/4) > 225/7 = 32.142857  P > 1067426.3327780091
+first integer P with 12P^(3/4) < 28P/75 (float check): 1067427
+fixed: H S R 18660 207960 111920 E 416000 2S-1 <= E-4 True 2H+7<E True
+  |d(k0)| <= 0.57998375 span 0.71993375 arc length 224045.0 2R 223840 True
+  separation 10*33^3 = 359370 < P True
+  M0-|M1| >= 0.1333997841425155  left side of (1) = 1.0231200423949627
+sublinear P 400009 span 0.642156 arc-2R 132.0 sep True supports True left side of (1) 1.01915
+sublinear P 1067000 span 0.719983 arc-2R 303.0 sep True supports True left side of (1) 1.02747
+sublinear P 10000000 span 0.839955 arc-2R 1767.0 sep True supports True left side of (1) 1.03978
+sublinear P 1000000000 span 0.949389 arc-2R 56223.0 sep True supports True left side of (1) 1.05091
+cex count 0 S2R*M0 5407257903 S2R*M1 5407257903 one-term main 27049807929931.273 err 8347925241397.472 one-term main > err: True  two-term main 0

@@ -1,0 +1,9 @@
+selftest ok: closed-form low square digit and [X5.1] cube digits agree with direct extraction
+x=4P+2 end=low p-range=[112000019,116000019] hits(first per j)=[(3, 3182, -12731, 112071987)]
+   independent: cube digit #12730 = 48287884, square digit #112071987 = 48287884, formula value 48287884: COLLISION
+x=4P+2 end=high p-range=[20000004,28000004] hits(first per j)=[(3, 4108, 16435, 20117402)]
+   independent: cube digit #16436 = 480469672, square digit #20117402 = 480469672, formula value 480469672: COLLISION
+x=4P-2 end=low p-range=[20000004,28000004] hits(first per j)=[(4, 2761, -11048, 27914099)]
+   independent: cube digit #11047 = 1311656600, square digit #27914099 = 1311656600, formula value 1311656600: COLLISION
+x=4P-2 end=high p-range=[112000019,116000019] hits(first per j)=[(4, 3824, 15300, 115948309)]
+   independent: cube digit #15301 = 863793296, square digit #115948309 = 863793296, formula value 863793296: COLLISION

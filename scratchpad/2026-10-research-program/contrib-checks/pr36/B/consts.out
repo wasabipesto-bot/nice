@@ -1,0 +1,186 @@
+==== P = 200000033
+OK   T in (.2999P,.3P)  T/P=0.2999500
+OK   b/T < 26.7  26.67111
+OK   bar: E-1 < .5999P <= L-P-1029  L-P-1029-.5999P=18971.2
+OK   median cost odd < .036  0.035567
+OK   median cost even < .013  0.012575
+OK   8P/(3.14 T sqrt .03) < 50  49.0400
+OK   2T sqrt.03 >= 1/.001 (theta<.001 first step, r=8)
+OK   8P/(3.14T) < 8.51  8.4940
+OK   .013+1.65(8.51/16)^2+1e-6 < .5  0.47977
+OK   sum 1/l^2 (l<=15) < 1.65
+OK   (1-750/(8P))/15 > .06
+OK   2W(8P/b)<=.51, D_T(1/P)<.79, .013+.51*.79<.5  2W=0.500000 DT=0.73692
+OK   2.1 margins q odd<=7
+OK   2.1 fit: 2(E-7)-252 > P
+OK   3.1 g=8 width < .903  (0.9020000399999935, (2, 8))
+OK   3.1 g=4 width < .76  (0.7505000099999983, (2, 2))
+OK   g=8 arc room P(1-w)-9 >= 2R-1  199993
+OK   g=8 square window fits  slack 379999
+OK   g=8 M bound  M>=0.04713
+OK   g=8 (H/P)(S/P)M sqrtP > 1+8/sqrtP  1.2455
+OK   g=4 arc room P(1-w)-9 >= 2R-1  1999994
+OK   g=4 square window fits  slack 780002
+OK   g=4 M bound  M>=0.10782
+OK   g=4 (H/P)(S/P)M sqrtP > 1+8/sqrtP  1.4200
+OK   sizes 3.3 g=8
+OK   sizes 3.3 g=4
+OK   sizes 4.2
+OK   tau bound 240  233.53
+OK   4: j=8 inactive in I: (.5-240/m)/15 > .03
+OK   4: B_T(2) < .708
+OK   sum 2W(jP/b) < 7.51  7.500000
+OK   D_T at 70/m < .015  0.01472
+OK   4.1 cost < .027  0.026676
+OK   4.2 .245 > .027+7.51*.708*.029
+OK   4.2 runs: T*70/m < 3
+OK   4.2 distance .12
+OK   4.2 one factor < .001: 5/(2*.12)/ceil(T/2)
+OK   4.3 .036+.51(26.7/(3.14*11))^2 < .5  0.3408
+OK   |c(-m/b)| < .251  0.250000
+OK   4.3 .245 > .027+.51*.280
+OK   3.4 step < .003P  452602 vs 600000
+OK   3.4 sweep > 2P
+OK   3.4 |d_n-eps/2| < .001
+OK   3.4 x=m-1: 0.051m < E-3 (square pos)
+P0(8) = 1892380.5252753699  <= 2e8: True
+==== P = 200000000
+OK   T in (.2999P,.3P)  T/P=0.2999500
+OK   b/T < 26.7  26.67111
+OK   bar: E-1 < .5999P <= L-P-1029  L-P-1029-.5999P=18972.0
+OK   median cost odd < .036  0.035567
+OK   median cost even < .013  0.012575
+OK   8P/(3.14 T sqrt .03) < 50  49.0400
+OK   2T sqrt.03 >= 1/.001 (theta<.001 first step, r=8)
+OK   8P/(3.14T) < 8.51  8.4940
+OK   .013+1.65(8.51/16)^2+1e-6 < .5  0.47977
+OK   sum 1/l^2 (l<=15) < 1.65
+OK   (1-750/(8P))/15 > .06
+OK   2W(8P/b)<=.51, D_T(1/P)<.79, .013+.51*.79<.5  2W=0.500000 DT=0.73692
+OK   2.1 margins q odd<=7
+OK   2.1 fit: 2(E-7)-252 > P
+OK   3.1 g=8 width < .903  (0.90200004, (2, 8))
+OK   3.1 g=4 width < .76  (0.75050001, (2, 2))
+OK   g=8 arc room P(1-w)-9 >= 2R-1  199992
+OK   g=8 square window fits  slack 379997
+OK   g=8 M bound  M>=0.04713
+OK   g=8 (H/P)(S/P)M sqrtP > 1+8/sqrtP  1.2455
+OK   g=4 arc room P(1-w)-9 >= 2R-1  1999992
+OK   g=4 square window fits  slack 779998
+OK   g=4 M bound  M>=0.10782
+OK   g=4 (H/P)(S/P)M sqrtP > 1+8/sqrtP  1.4200
+OK   sizes 3.3 g=8
+OK   sizes 3.3 g=4
+OK   sizes 4.2
+OK   tau bound 240  233.53
+OK   4: j=8 inactive in I: (.5-240/m)/15 > .03
+OK   4: B_T(2) < .708
+OK   sum 2W(jP/b) < 7.51  7.500000
+OK   D_T at 70/m < .015  0.01472
+OK   4.1 cost < .027  0.026676
+OK   4.2 .245 > .027+7.51*.708*.029
+OK   4.2 runs: T*70/m < 3
+OK   4.2 distance .12
+OK   4.2 one factor < .001: 5/(2*.12)/ceil(T/2)
+OK   4.3 .036+.51(26.7/(3.14*11))^2 < .5  0.3408
+OK   |c(-m/b)| < .251  0.250000
+OK   4.3 .245 > .027+.51*.280
+OK   3.4 step < .003P  452602 vs 600000
+OK   3.4 sweep > 2P
+OK   3.4 |d_n-eps/2| < .001
+OK   3.4 x=m-1: 0.051m < E-3 (square pos)
+P0(8) = 1892380.5252753699  <= 2e8: True
+==== P = 1000000000
+OK   T in (.2999P,.3P)  T/P=0.2999500
+OK   b/T < 26.7  26.67111
+OK   bar: E-1 < .5999P <= L-P-1029  L-P-1029-.5999P=98972.0
+OK   median cost odd < .036  0.015906
+OK   median cost even < .013  0.005624
+OK   8P/(3.14 T sqrt .03) < 50  49.0400
+OK   2T sqrt.03 >= 1/.001 (theta<.001 first step, r=8)
+OK   8P/(3.14T) < 8.51  8.4940
+OK   .013+1.65(8.51/16)^2+1e-6 < .5  0.47977
+OK   sum 1/l^2 (l<=15) < 1.65
+OK   (1-750/(8P))/15 > .06
+OK   2W(8P/b)<=.51, D_T(1/P)<.79, .013+.51*.79<.5  2W=0.500000 DT=0.73692
+OK   2.1 margins q odd<=7
+OK   2.1 fit: 2(E-7)-252 > P
+OK   3.1 g=8 width < .903  (0.902000008, (2, 8))
+OK   3.1 g=4 width < .76  (0.750500002, (2, 2))
+OK   g=8 arc room P(1-w)-9 >= 2R-1  999992
+OK   g=8 square window fits  slack 1899997
+OK   g=8 M bound  M>=0.04713
+OK   g=8 (H/P)(S/P)M sqrtP > 1+8/sqrtP  2.7849
+OK   g=4 arc room P(1-w)-9 >= 2R-1  9999992
+OK   g=4 square window fits  slack 3899998
+OK   g=4 M bound  M>=0.10782
+OK   g=4 (H/P)(S/P)M sqrtP > 1+8/sqrtP  3.1751
+OK   sizes 3.3 g=8
+OK   sizes 3.3 g=4
+OK   sizes 4.2
+OK   tau bound 240  233.53
+OK   4: j=8 inactive in I: (.5-240/m)/15 > .03
+OK   4: B_T(2) < .708
+OK   sum 2W(jP/b) < 7.51  7.500000
+OK   D_T at 70/m < .015  0.01472
+OK   4.1 cost < .027  0.011930
+OK   4.2 .245 > .027+7.51*.708*.029
+OK   4.2 runs: T*70/m < 3
+OK   4.2 distance .12
+OK   4.2 one factor < .001: 5/(2*.12)/ceil(T/2)
+OK   4.3 .036+.51(26.7/(3.14*11))^2 < .5  0.3408
+OK   |c(-m/b)| < .251  0.250000
+OK   4.3 .245 > .027+.51*.280
+OK   3.4 step < .003P  1011962 vs 3000000
+OK   3.4 sweep > 2P
+OK   3.4 |d_n-eps/2| < .001
+OK   3.4 x=m-1: 0.051m < E-3 (square pos)
+P0(8) = 1892380.5252753699  <= 2e8: True
+==== P = 1000000000000
+OK   T in (.2999P,.3P)  T/P=0.2999500
+OK   b/T < 26.7  26.67111
+OK   bar: E-1 < .5999P <= L-P-1029  L-P-1029-.5999P=99998972.0
+OK   median cost odd < .036  0.000503
+OK   median cost even < .013  0.000178
+OK   8P/(3.14 T sqrt .03) < 50  49.0400
+OK   2T sqrt.03 >= 1/.001 (theta<.001 first step, r=8)
+OK   8P/(3.14T) < 8.51  8.4940
+OK   .013+1.65(8.51/16)^2+1e-6 < .5  0.47977
+OK   sum 1/l^2 (l<=15) < 1.65
+OK   (1-750/(8P))/15 > .06
+OK   2W(8P/b)<=.51, D_T(1/P)<.79, .013+.51*.79<.5  2W=0.500000 DT=0.73692
+OK   2.1 margins q odd<=7
+OK   2.1 fit: 2(E-7)-252 > P
+OK   3.1 g=8 width < .903  (0.902000000008, (2, 8))
+OK   3.1 g=4 width < .76  (0.750500000002, (2, 2))
+OK   g=8 arc room P(1-w)-9 >= 2R-1  999999992
+OK   g=8 square window fits  slack 1899999997
+OK   g=8 M bound  M>=0.04713
+OK   g=8 (H/P)(S/P)M sqrtP > 1+8/sqrtP  88.0697
+OK   g=4 arc room P(1-w)-9 >= 2R-1  9999999992
+OK   g=4 square window fits  slack 3899999998
+OK   g=4 M bound  M>=0.10782
+OK   g=4 (H/P)(S/P)M sqrtP > 1+8/sqrtP  100.4067
+OK   sizes 3.3 g=8
+OK   sizes 3.3 g=4
+OK   sizes 4.2
+OK   tau bound 240  233.53
+OK   4: j=8 inactive in I: (.5-240/m)/15 > .03
+OK   4: B_T(2) < .708
+OK   sum 2W(jP/b) < 7.51  7.500000
+OK   D_T at 70/m < .015  0.01472
+OK   4.1 cost < .027  0.000377
+OK   4.2 .245 > .027+7.51*.708*.029
+OK   4.2 runs: T*70/m < 3
+OK   4.2 distance .12
+OK   4.2 one factor < .001: 5/(2*.12)/ceil(T/2)
+OK   4.3 .036+.51(26.7/(3.14*11))^2 < .5  0.3408
+OK   |c(-m/b)| < .251  0.250000
+OK   4.3 .245 > .027+.51*.280
+OK   3.4 step < .003P  32000058 vs 3000000000
+OK   3.4 sweep > 2P
+OK   3.4 |d_n-eps/2| < .001
+OK   3.4 x=m-1: 0.051m < E-3 (square pos)
+P0(8) = 1892380.5252753699  <= 2e8: True
+max_t,a sum|c(a(i-t))| over grid = 1.06223 claim < 1.5: True
+max_{0<=t<=2} sum_{|i|>=9}|c(i-t)| = 0.002432 claim < .006: True
