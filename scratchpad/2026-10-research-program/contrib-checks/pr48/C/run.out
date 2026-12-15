@@ -1,0 +1,12 @@
+controls e=7 [(1455, 244, 244, True), (1461, 244, 244, True)]
+controls e=8 [(4371, 730, 730, True), (4377, 730, 730, True)]
+controls e=9 [(13119, 2188, 2188, True), (13125, 2188, 2188, True)]
+controls e=10 [(39363, 6562, 6562, True), (39369, 6562, 6562, True)]
+controls e=11 [(118095, 19684, 19684, True), (118101, 19684, 19684, True)]
+controls e=12 [(354291, 59050, 59050, True), (354297, 59050, 59050, True)]
+middle e=7 (checked, bad, c1 not div by 27) = (4430, 0, 0)
+middle e=8 (checked, bad, c1 not div by 27) = (4810, 0, 0)
+full e=4 m=81 tested=104976 nice=[]
+full e=5 m=243 tested=2834352 nice=[]
+low e=5 m=243 tested=581526 nice=[]
+low e=6 m=729 tested=9546992 nice=[]

@@ -1,0 +1,8 @@
+e=8 m=6561 E=583 m/9+4=733 max unit end=(240, 4694, 21, 240) (/m=0.0366) max g=9 (J,K)=[730, 278] non-unit digits with an end >= E: 2, all with (x/3)^3 mod 243 in S: True
+   sample: [(4371, 9, 730, 35, True), (4377, 9, 730, 21, True)]
+e=9 m=19683 E=1748 m/9+4=2191 max unit end=(414, 946, 89, 414) (/m=0.0210) max g=9 (J,K)=[2188, 524] non-unit digits with an end >= E: 2, all with (x/3)^3 mod 243 in S: True
+   sample: [(13119, 9, 2188, 48, True), (13125, 9, 2188, 24, True)]
+e=10 m=59049 E=5244 m/9+4=6565 max unit end=(702, 35227, 702, 18) (/m=0.0119) max g=9 (J,K)=[6562, 1504] non-unit digits with an end >= E: 2, all with (x/3)^3 mod 243 in S: True
+   sample: [(39363, 9, 6562, 66, True), (39369, 9, 6562, 58, True)]
+e=11 m=177147 E=15731 m/9+4=19687 max unit end=(1245, 60395, 200, 1245) (/m=0.0070) max g=9 (J,K)=[19684, 4508] non-unit digits with an end >= E: 2, all with (x/3)^3 mod 243 in S: True
+   sample: [(118095, 9, 19684, 161, True), (118101, 9, 19684, 48, True)]

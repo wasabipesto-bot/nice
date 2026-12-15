@@ -53,7 +53,7 @@ progress are being worked on here: ask in an issue before duplicating them. Issu
 
 ## Building the Lean packages
 
-Requirements, the same for all twenty-two packages:
+Requirements, the same for all twenty-three packages:
 - Toolchain `leanprover/lean4:v4.36.0` (each package's `lean-toolchain`).
 - Mathlib tag `v4.36.0`; the manifests pin commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 - The conjectures repository `danstoyell/nice_numbers_research`, commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`,
@@ -120,6 +120,9 @@ ln -s ../PUSH24/V/knice F5C/knice
 ln -s ../F5/conj5 F5C/conj5f
 ln -s ../F6A/conj6a F6R/conj6a
 ln -s ../F6A/conj6a F6X/conj6a
+ln -s ../F6A/conj6a F6P/conj6a
+ln -s ../F6R/conj6r F6P/conj6r
+ln -s ../F6X/conj6x F6P/conj6x
 ```
 
 What each package needs (package: its `../` paths):
@@ -129,6 +132,7 @@ What each package needs (package: its `../` paths):
 - `F5/conj5`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`, `knice`.
 - `F6R/conj6r`: `conj6a` (the package `F6A/conj6a`); default target `F6R`, or module by module with its `build.sh`.
 - `F6X/conj6x`: `conj6a` (the package `F6A/conj6a`); module by module with its `build.sh`.
+- `F6P/conj6p`: `conj6a`, `conj6r`, `conj6x` (whose own `../conj6a` resolve through the `F6R/` and `F6X/` links); module by module with its `build.sh`.
 - `F5B/conj5b`: `weyl-top`, `digitsum-crude`, `conj10`, `ladder`, `knice` and `conj5f` (the package `F5/conj5`).
 - `F5C/conj5c`: the same six as `F5B/conj5b`.
 - `LEAN610/conj10`, `LEAN610/conj6`: `weyl-top`, `digitsum-crude`.
@@ -139,6 +143,6 @@ What each package needs (package: its `../` paths):
 
 Dependencies reached through a link (for example `F5/conj10` needs `../weyl-top`) resolve through the same links.
 
-**Unfinished (statements with `sorry`; not among the twenty-two above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
+**Unfinished (statements with `sorry`; not among the twenty-three above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
 None of this has been built in the published layout. Each package's `AUDIT.md`, where present, records the build
 that was audited.

@@ -1,0 +1,36 @@
+=== drive start 2026-12-15T15:31:37Z
+--- build-F6P.Dispatch 15:31:37 load 9.87 avail_GB 14
+=== wall 47.1 s, peak RSS 6598 MiB, exit 0
+=== F6P.Dispatch exit 0
+--- build-F6P.Main 15:32:24 load 10.61 avail_GB 13
+=== wall 54.8 s, peak RSS 6606 MiB, exit 0
+=== F6P.Main exit 0
+--- build-F6P.Small29 15:33:19 load 11.81 avail_GB 13
+=== wall 47.9 s, peak RSS 6553 MiB, exit 0
+=== F6P.Small29 exit 0
+--- build-F6P.Probe 15:34:07 load 11.32 avail_GB 13
+=== wall 34.6 s, peak RSS 6562 MiB, exit 0
+=== F6P.Probe exit 0
+--- build-F6P 15:34:42 load 10.92 avail_GB 13
+=== wall 37.8 s, peak RSS 6544 MiB, exit 0
+=== F6P exit 0
+--- check 15:35:20 load 10.50 avail_GB 13
+=== wall 7.7 s, peak RSS 6545 MiB, exit 0
+=== Check.lean exit 0
+--- audit 15:35:28 load 10.27 avail_GB 14
+=== wall 12.0 s, peak RSS 6602 MiB, exit 1
+=== Audit.lean exit 1
+--- leanchecker-F6P.Dispatch 15:35:40 load 10.31 avail_GB 13
+=== leanchecker F6P.Dispatch exit 0
+=== wall 13.8 s, peak RSS 6110 MiB, exit 0
+--- leanchecker-F6P.Main 15:35:54 load 10.02 avail_GB 13
+=== leanchecker F6P.Main exit 0
+=== wall 15.0 s, peak RSS 6121 MiB, exit 0
+--- leanchecker-F6P.Small29 15:36:10 load 9.87 avail_GB 13
+=== leanchecker F6P.Small29 exit 0
+=== wall 14.7 s, peak RSS 6109 MiB, exit 0
+--- leanchecker-F6P.Probe 15:36:25 load 9.68 avail_GB 13
+=== leanchecker F6P.Probe exit 0
+=== wall 14.9 s, peak RSS 6109 MiB, exit 0
+=== drive end 2026-12-15T15:36:40Z
+ALL DONE

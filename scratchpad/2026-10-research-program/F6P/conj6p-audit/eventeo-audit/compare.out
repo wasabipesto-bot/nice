@@ -1,0 +1,7 @@
+Lean list length 476 ; mine 203 + F6R 273 = 476
+table part (0..202) equal to my transcription: True
+rest (203..) equal to F6R.prog with jump targets + 203: True
+differences: []
+cells named by the table: [0, 101, 102, 103]
+max cell named by F6R code: 65 ; F6R code names 101-103: False
+instruction kinds in F6R code: ['add', 'const', 'div', 'jmp', 'jz', 'mod', 'mul', 'sub']

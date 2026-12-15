@@ -1,0 +1,18 @@
+# k = 22: regenerated data (untrusted; see NOTES.md). size bytes, sha256
+cert/m22.bin 22544384 9e76b0f9490edf223ff3bddc267c026c472ee3992d08c16573e95e045ee32462
+k=22 l2=1677722 l3=2516582 D=3285910 changes=3285909 sorted=1 4*changes>=3b=1 margin=140181 n%1e9+7=361960617 stages=43 bytes=22544384 time=4s
+# literal oleans (module, size bytes, sha256; olean bytes are not guaranteed identical across rebuilds,
+# the [lit] lines below are the values themselves: bit length and residue mod 2^61-1)
+build/C6K2/G22_n1.olean 12067688 d5f59a1e5dda5b22a49fa49db09cf27c53d02b09e60d459a5e54dbbbc7bde3ee
+build/C6K2/G22_n2.olean 12067704 374c92aeeb763459b9fcd8ca911ea0f8603d7ca3e689911f176d4a7154830076
+build/C6K2/G22_pk.olean 24120928 2b99a5b03696fcac8944437db2c3ae54409aff52b2472e5c92dc0595786abb71
+build/C6K2/G22_p.olean 11537648 ea0d30cd89a1b893dd623507b37d3e3f2a56bf71837f602d5e0a2e599a70ecb8
+build/C6K2/G22_w1.olean 12062008 f49dcc911a54ecea12bf030786a98204a30a3509b689425f8e299eda977017ca
+[lit] C6K2.L22.c1 bits 96468990 mod_2^61-1 1886983512549585257
+[lit] C6K2.L22.c2 bits 96468991 mod_2^61-1 2121114374567039409
+[lit] C6K2.L22.p_P0 bits 96468968 mod_2^61-1 1361743789978113535
+[lit] C6K2.L22.p_P1 bits 96468878 mod_2^61-1 1128613754153593498
+[root] C6K2.root22 bits 18454934 mod_2^61-1 2229074539778921179
+[lit] C6K2.L22.d0 bits 92274684 mod_2^61-1 1824557136823094292
+[lit] C6K2.L22.d1 bits 96468987 mod_2^61-1 1570760806697761998
+build/C6K2 total for k=22: 71917688 bytes

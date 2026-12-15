@@ -1,0 +1,48 @@
+keys (25): [3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35]
+k  halted_by  pc  cell0==stored  cost  table_part(=cost-1-bits n)  bound_table=8475+225k  bits_n  k*2^k  pkg_bound=8475+225k+bits_n  5191*8^k_ok
+3 halt 7 True 32 25 9150 6 24 9156 True OK
+5 halt 15 True 121 85 9600 35 160 9635 True OK
+6 halt 23 True 237 158 9825 78 384 9903 True OK
+7 halt 31 True 429 246 10050 182 896 10232 True OK
+9 halt 39 True 1306 378 10500 927 4608 11427 True OK
+10 halt 47 True 2556 505 10725 2050 10240 12775 True OK
+11 halt 55 True 5158 647 10950 4510 22528 15460 True OK
+13 halt 63 True 22159 851 11400 21307 106496 32707 True OK
+14 halt 71 True 46911 1032 11625 45878 229376 57503 True OK
+15 halt 79 True 99539 1228 11850 98310 491520 110160 True OK
+17 halt 87 True 447160 1504 12300 445655 2228224 457955 True OK
+18 halt 95 True 945462 1739 12525 943722 4718592 956247 True OK
+19 halt 103 True 1994292 1989 12750 1992302 9961472 2005052 True OK
+21 halt 111 True 8810389 2337 13200 8808051 44040192 8821251 True OK
+22 halt 119 True 18457569 2626 13425 18454942 92274688 18468367 True OK
+23 halt 127 True 38590537 2930 13650 38587606 192937984 38601256 True OK
+25 halt 135 True 167775526 3350 14100 167772175 838860800 167786275 True OK
+26 halt 143 True 348969792 3693 14325 348966098 1744830464 348980423 True OK
+27 halt 151 True 724779794 4051 14550 724775742 3623878656 724790292 True OK
+29 halt 159 True 3113855851 4543 15000 3113851307 15569256448 3113866307 True OK
+30 halt 167 True 6442455891 4940 15225 6442450950 32212254720 6442466175 True OK
+31 halt 175 True 13314403983 5352 15450 13314398630 66571993088 13314414080 True OK
+33 halt 183 True 56693574244 5916 15900 56693568327 283467841536 56693584227 True OK
+34 halt 191 True 116823116826 6367 16125 116823110458 584115552256 116823126583 True OK
+35 halt 199 True 240518175424 6833 16350 240518168590 1202590842880 240518184940 True OK
+ALL SMALL OK
+large k=37 4|k=False: reached stop_pc pc=203 nonzero cells=[0] cell0==b True cost=7277 pkg table+clear bound 25*unitB+3=16803 ok=True
+large k=38 4|k=False: reached stop_pc pc=203 nonzero cells=[0] cell0==b True cost=7427 pkg table+clear bound 25*unitB+3=17028 ok=True
+large k=39 4|k=False: reached stop_pc pc=203 nonzero cells=[0] cell0==b True cost=7577 pkg table+clear bound 25*unitB+3=17253 ok=True
+large k=41 4|k=False: reached stop_pc pc=203 nonzero cells=[0] cell0==b True cost=7877 pkg table+clear bound 25*unitB+3=17703 ok=True
+large k=50 4|k=False: reached stop_pc pc=203 nonzero cells=[0] cell0==b True cost=9227 pkg table+clear bound 25*unitB+3=19728 ok=True
+large k=100 4|k=True: reached stop_pc pc=203 nonzero cells=[0] cell0==b True cost=16727 pkg table+clear bound 25*unitB+3=30978 ok=True
+large k=1000 4|k=True: reached stop_pc pc=203 nonzero cells=[0] cell0==b True cost=151727 pkg table+clear bound 25*unitB+3=233478 ok=True
+non-member b=0: reached stop_pc pc=203 nonzero cells=[] cost=3709
+non-member b=1: reached stop_pc pc=203 nonzero cells=[0] cost=3659
+non-member b=2: reached stop_pc pc=203 nonzero cells=[0] cost=3709
+non-member b=4: reached stop_pc pc=203 nonzero cells=[0] cost=3759
+non-member b=12: reached stop_pc pc=203 nonzero cells=[0] cost=3809
+non-member b=16: reached stop_pc pc=203 nonzero cells=[0] cost=3863
+non-member b=16: reached stop_pc pc=203 nonzero cells=[0] cost=3863
+non-member b=256: reached stop_pc pc=203 nonzero cells=[0] cost=4103
+non-member b=4096: reached stop_pc pc=203 nonzero cells=[0] cost=4391
+non-member b=4294967296: reached stop_pc pc=203 nonzero cells=[0] cost=6551
+non-member b=68719476736: reached stop_pc pc=203 nonzero cells=[0] cost=7127
+non-member b=1099511627776: reached stop_pc pc=203 nonzero cells=[0] cost=7727
+non-member b=3072: reached stop_pc pc=203 nonzero cells=[0] cost=4337

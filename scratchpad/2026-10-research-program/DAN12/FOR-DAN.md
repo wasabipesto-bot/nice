@@ -447,6 +447,16 @@ exact code and found that the count fails at k = 25, 26, 27, so the range is hon
 here concerns the program below 36: the pinned program statement is still proved only for k ≥ 36. No human has read
 either package.
 
+**The program part, conditionally (in Lean, audited, 2026-12-15; `F6P/conj6p/`).** `F6P.conj6constructive_of_small29`:
+if every member 2ᵏ of the family with k < 29 (nineteen exponents) has a root n ∈ I(2ᵏ) with 3·2ᵏ ≤ 4·distinctLetters,
+then `Niceness.conj6constructive`, the repository's statement itself (C = 5191, exponent 3); the audit compiled the
+converse, so the statement is equivalent to the existence of roots at those nineteen exponents. **The pinned
+`conj6constructive` is NOT proved.** For k < 36 the program is a table of 25 stored roots chosen from the hypothesis
+(existence only, no algorithm); this is within the letter of the pinned statement, which bounds nothing about the
+program's size. For k ≥ 36 it is the audited program above, unchanged, at an offset. An independent audit
+(`F6P/conj6p/AUDIT.md`) rebuilt it and ran it with stand-in roots. Of the nineteen exponents, thirteen have audited
+kernel-checked roots (every admissible k ≤ 19); six are open in Lean: 21, 22, 23, 25, 26, 27.
+
 **How it was checked.** Nothing is cited: every inequality (Weyl differencing for degree 2 and 3, the divisor
 bound, the Fejér kernel, the congruence counts, Bonferroni) is proved in the file. `check.py` tests twelve
 ingredients by machine (the greedy count is attained with slack 0 for every b in 7…130). Three independent
@@ -1601,7 +1611,7 @@ most min(1/g, (g − 2q)/|τ|)·m + o(m), is measured, not proved; measured: for
 long ends occur by coset separation modulo g, and the only end-passing pairs (b ≥ 3,000) are g = 4 with τ ∈ {±8, ±16,
 ±24, ±32}, g = 3 with τ = ±9, and g = 9 with q = 2 and τ = ±27; by that law the two ends cannot exclude these pairs,
 so the middle of the word is needed there; Theorem 3 does this for the class pairs of m = 3M, 8M, 9M (M prime) with
-both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) m = d·P with d ≥ 11 and P ≥ P₀(d) is closed by Theorem U above (d = 4, 7, 8 settled above explicit thresholds by contributed proofs; small P open); composite m without a large prime factor: nothing proved; a per-base cover check is measured (next paragraph). A
+both runs long (every split for 9M), while the g = 4 pairs with m/4 prime fall to the 2-adic lemma; two cofactors are now proved from a threshold: 9M for every prime M ≥ 10⁶ (Theorems A–D and computations, checked three times; M ≤ 111,111 by the run to 10⁶; the 67,954 bases with 111,119 ≤ M ≤ 999,983 not run) and 3M for every prime M ≥ 3,700,000 (Theorems E, R, D, C and computations, checked twice; M ≤ 333,333 by the run to 10⁶; 333,334 ≤ M < 3,700,000 not yet computed); still open: 8M (words with a digit outside the classes and the unbalanced splits) and every other cofactor; (3) m = d·P with d ≥ 11 and P ≥ P₀(d) is closed by Theorem U above (d = 4, 7, 8 settled above explicit thresholds by contributed proofs; small P open); composite m without a large prime factor: nothing proved here except the rows b − 1 = 3^e (e ≥ 16) and 4·3^j (j ≥ 29), contributed (below); a per-base cover check is measured (next paragraph). A
 complete proof needs the whole finite range below 10^72,000 (in writing; below 10^5,592,406 in Lean): by a smaller bound, by families, or both; for the bases
 with b − 1 prime it is within reach, by the computation in (1).
 
@@ -1619,6 +1629,15 @@ the unit class fails (no divisor of m in about [30, √m/6]; the worst curvature
 and two added certificates raised the share near 9·10⁶ from 21.4 % to 33.2 %. By the rule fixed in advance this fails
 as a route to the bases without a large prime factor; it remains usable as a pre-filter before the all-digit program.
 The lemmas proved in `PUSH24/XII11/PROOF-NOTES.md` are not independently checked.
+
+**Two rows of bases without a large prime factor (contributed by Lumen, pull requests 48 and 50; each read three times
+independently here, no gap; 2026-12-15).** b − 1 = 3^e: no nice two-run number for every e ≥ 16
+(`contrib/lumen/ternary-ends/`; e ≥ 19 by the written proof, e = 16, 17, 18 by an exhaustive computation re-run here with
+independent programs). b − 1 = 4·3^j: none for every j ≥ 29 (`contrib/lumen/mixed-ends/`; written proof only; j ≤ 28
+claimed by the contributor, j ≤ 13 inside the exact run). These are the first results for rows of bases whose b − 1 has
+no large prime factor, the part where our own route was closed (the per-base cover check above; its "fails as a route"
+concerned that check, not these arguments). The third readings opened the proofs of the cited lemmas and found no
+hidden use of primality in the parts used. Neither uses the exact run; not formalised; no human has read them.
 
 ## Conjecture 5 is proved in Lean (b₀ = 216; first 4096) and in writing (b₀ = 216; contributed, 20) by a construction; the analytic route stops at an open estimate (`F5/conj5/`, `PUSH24/V2/PROOF.md`, `PUSH24/V/PROOF.md`)
 
@@ -1877,8 +1896,9 @@ the objects proved about or counted above.
   (C6W.4), so a root exists at every k of the family; no verified program covers k < 36, so `conj6constructive` itself is open. The witness statement `∃ n ∈ I (2^k), 3·2^k ≤ 4·distinctLetters (2^k) n` is in Lean (kernel-checked,
   audited) for k = 3, 5, 6, 7, 13 (`F6W/`), 11, 14, 15 (`F6W2/`), 17, 18, 19 (`F6K/`, 2026-12-15), 9, 10 (contributed,
   checked here), so for every admissible k ≤ 19, and for every k ≥ 29 with 4 ∤ k (`F6A/` from 36, `F6X/` from 29,
-  2026-12-15); not in Lean: k = 21, 22, 23, 25, 26 (exact computation only) and k = 27 (the written theorem only), and
-  the program for k < 36.
+  2026-12-15); not in Lean: k = 21, 22, 23, 25, 26 (exact computation only) and k = 27 (the written theorem only). With
+  `F6P.conj6constructive_of_small29` (conditional, audited) the pinned `conj6constructive` follows in Lean from roots at
+  exactly these six exponents; it is not proved.
 - **`conj12`** is not proved. In Lean, audited: `F12.conj12_prime` (b ≥ 2²⁴ with b − 1 prime), `F12B.conj12_above`
   (every b ≥ 10^(10⁹) + 1) and `F12C.conj12_ge` (every b ≥ 10^5,592,406 + 1; 2026-12-15); with the last, `conj12` reduces in
   Lean to the bases 2 ≤ b ≤ 10^5,592,406 (`audit_conj12_reduction`, `F12C/conj12c/audit/Audit.lean`).
@@ -1913,9 +1933,9 @@ degrees 2, 3, 4; it needs the three `LEANC` packages) and `PUSH24/E/edge/`
 (the uniform-digit model for the middle digits and θ = 0.6405; it needs `LEAN610/conj6/` and the first two `LEANC`
 packages); `F5/conj5/` proves `Niceness.conj5` (`F5B/conj5b/` from 216 and `F5C/conj5c/` from 20 beside it; it needs `PUSH24/V/knice/` and the packages that one needs); a
 fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reduction R (it needs
-`PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). `F6A/conj6a/`, `F6X/conj6x/`, `F6R/conj6r/`, `F6W/conj6w/`, `F6K/conj6k/`,
+`PUSH24/L/ladder/`, `LEAN610/conj10/` and the first two `LEANC` packages). `F6A/conj6a/`, `F6X/conj6x/`, `F6R/conj6r/`, `F6P/conj6p/`, `F6W/conj6w/`, `F6K/conj6k/`,
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root; the
 pinned statement restricted to k ≥ 36, with a program), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
-build notes for all twenty-two packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C5.8, C6W.6, C6A.3, C12.34, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+build notes for all twenty-three packages are in `CONTRIBUTING.md`. The
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C5.8, C6W.6, C6A.3, C12.34, C6R.3, C12.35, C12.36, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.

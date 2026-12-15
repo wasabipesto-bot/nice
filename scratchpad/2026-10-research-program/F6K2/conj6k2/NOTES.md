@@ -128,7 +128,9 @@ for comparing independent regenerations; olean bytes are not guaranteed identica
 | `build.sh` | 125 | — | the build; `tools/wrap.py` (5) measures wall and peak RSS |
 
 Keyword scan of all `.lean` files (`logs/keyword-scan.txt`): no `sorry`, `admit`, `axiom` (except `#print axioms`),
-`native_decide`, `implemented_by`, `extern`, `opaque`, `unsafe`, `partial`, `noncomputable`, `instance`; no pinned
+`native_decide`, `implemented_by`, `extern`, `opaque`, `unsafe`, `partial`, `noncomputable`, `instance`,
+`#eval`, `run_cmd`, `macro`/`syntax`/`notation` (the word `evalConst` occurs once, in a comment of Gen.lean; `elab` occurs only in Gen.lean, its four
+commands); no pinned
 name is redefined (everything is in namespace `C6K2`, top-level names only in `Check.lean`: `witness_<k>`).
 `set_option` only `maxRecDepth 100000` in the `K*` modules (an elaborator limit).
 
@@ -162,9 +164,9 @@ Two runs, eventeo (15 GiB, shared; load 6–8 from other jobs; 13–15 GB availa
 
 - Run 1, `./build.sh 21 22 23` (clean: `build/` and `cert/` deleted), source commit `85bb0e1` (sources clean; the
   only modified tracked file was a log of an aborted earlier run, `logs/trial/25-aborted/G25_w1.log`),
-  14:10:31–14:30:11 UTC (19 min 40 s), 107 steps.
+  14:10:31–14:30:11 UTC (19 min 40 s), 97 steps.
 - Run 2, `KEEP=1 ./build.sh 25` (on top of run 1's `build/`), commit `7622cbe` (clean; adds k = 25 to
-  Check.lean), 14:30:34–@@END25@@ UTC.
+  Check.lean), 14:30:34–15:25:07 UTC (54 min 33 s), 103 steps.
 
 | step | k = 21 | k = 22 | k = 23 | k = 25 |
 |---|---|---|---|---|
@@ -178,8 +180,8 @@ Two runs, eventeo (15 GiB, shared; load 6–8 from other jobs; 13–15 GB availa
 | kernel wall, sum of K* (incl. ~1.3 s start-up each) | 15.6 s | 26.0 s | 55.6 s | 264.9 s |
 | max peak RSS of a kernel check | 4.31 GiB | 4.70 GiB | 5.14 GiB | 6.08 GiB |
 | Final<k> (Mathlib glue) | 6.7 s / 6,786 | 7.2 s / 6,789 | 7.2 s / 6,836 | 11.3 s / 6,778 |
-| leanchecker, K* modules | 11.7–13.0 s / ≤ 4,216 | 11.2–14.8 s / ≤ 4,613 | 10.5–18.3 s / ≤ 5,053 | @@RP25@@ |
-| leanchecker, G* and Final modules | 8.8–12.4 s / ≤ 6,282 (Final) | same | same | @@RPG25@@ |
+| leanchecker, K* modules | 11.7–13.0 s / ≤ 4,216 | 11.2–14.8 s / ≤ 4,613 | 10.5–18.3 s / ≤ 5,053 | 11.3–49.6 s / ≤ 6,034 |
+| leanchecker, G* and Final modules | 8.8–12.4 s / ≤ 6,282 (Final) | same | same | G*: 9.0–17.3 s / 1,346; Final 17.6 s / 6,276; Check 17.4 s / 6,327 |
 | oleans of k (G*, K*, Final) | 28.6 MB | 71.9 MB | 250.7 MB | 2,722 MB |
 | certificate `cert/m<k>.bin` | 10.7 MB | 22.5 MB | 47.2 MB | 205.5 MB |
 
@@ -191,7 +193,7 @@ not read: a K* module's RSS is set by its own declaration. Disk at the end: `bui
 eventeo `/` 12 GB free.
 
 **Expected time, peak memory and disk per step** (for `build.sh`'s header and an auditor's planning): as in the
-table; a full `./build.sh 21 22 23` takes ~20 min, `KEEP=1 ./build.sh 25` ~@@T25@@ min, of which ~30 min is the
+table; a full `./build.sh 21 22 23` takes ~20 min, `KEEP=1 ./build.sh 25` ~55 min, of which ~30 min is the
 single untrusted step `G25_pk` (converting 49 masks from bits to fields in the interpreter; see "k = 26").
 
 ### k = 25 against the leg's extrapolation (ASSESS/C6-KERNEL2.md)
@@ -217,7 +219,7 @@ above). The only Lean option is `maxRecDepth 100000` (an elaborator recursion li
 
 ## k = 26: not attempted
 
-Not run, for lack of time in this leg (the k = 25 run alone took @@T25@@ min, ~30 of them in mask packing), so no
+Not run, for lack of time in this leg (the k = 25 run alone took 55 min, ~30 of them in mask packing), so no
 measurement exists against the leg's extrapolation (k = 26: 26 chunks of 2 stages, word in ~9 parts, `fin` split in
 2–3, 7.5–9 GiB per declaration, ~9 min of kernel time, ~50 min of literal building, ~9 GiB of oleans). `root26` is
 defined in Roots.lean (the PR 6 row) but no module uses it, and nothing is claimed for k = 26. What a k = 26 run
@@ -243,7 +245,36 @@ needs, from this package's numbers:
 
 ## Git
 
-Repository `~/research/leanc/conj6k2/.git`, local only (no remote). @@GIT@@
+Repository `~/research/leanc/conj6k2/.git`, local only (no remote). Commits: `d129d10` sources, generator,
+generated modules; `0f97485` logs of a trial build (k = 21) and a first 21–23 build with the leg's builder;
+`ec9c90c` builder without `partial`/`unsafe`/`evalConst` (only `C6K2/Gen.lean` changed); `85bb0e1` those logs
+moved to `logs/trial/` (**run 1 built this commit**); `359300e` run 1 logs; `7622cbe` Check.lean with k = 25
+(**run 2 built this commit**); the last commit adds NOTES.md, `logs/25/`, `logs/keyword-scan.txt` and nothing else
+(check with `git diff --stat 7622cbe HEAD`). The final head is in `../MIRROR.sha256`'s header.
+
+`logs/trial/` (not results): `21/` a trial `./build.sh 21` with the leg's builder (passed); `21-22-23-old-builder/` a full 21–23 build
+with the leg's builder (passed); `25-aborted/` a k = 25 run stopped by me (kill of its recorded `build.sh` PID)
+after K25_p, to replace the builder; its last child (G25_w1) finished on its own before run 1 started.
+
+## Build products kept
+
+Disk was not short (12 GB free on eventeo after run 2), so nothing was deleted: `build/` (3.08 GB: the oleans of
+all four exponents, `benes`) and `cert/` (286 MB) are in `~/research/leanc/conj6k2/` and are reproducible by
+`build.sh`. An auditor rebuilding in a separate checkout needs ~3.4 GB; they may delete
+`~/research/leanc/conj6k2/build/` and `cert/` first if needed (nothing else depends on them). `scratch-6k2/build/`
+(3.4 GB, the leg's) was not touched.
+
+## For an auditor: where to look first
+
+1. `C6K2/Bridge2.lean` `chain_sound` and `C6K2/Fields2.lean` `cstage_fld` (the claim that any mask gives a
+   conditional swap of whole fields) and `changes2_le`; these carry the soundness. They are the leg's files byte
+   for byte.
+2. `C6K2/Core2.lean` `fin`, `cstage`, `rowRoot`, and `C6K2/Roots.lean` against the PR 6 rows: the roots are what
+   `root_spec_<k>` is about; check `[root]` bit lengths and residues in `logs/*/data-<k>.txt` against an
+   independent computation from the rows.
+3. `C6K2/Final<k>.lean` and `Check.lean`: the statements, and that every `K*` module is imported by its Final.
+4. `gen/mkk.py` only as a convenience: its output is ordinary Lean, read `C6K2/K<k>_*.lean` directly (each is one
+   `decide +kernel` equation). `C6K2/Gen.lean` and `gen/benes.c` need not be trusted.
 
 ## Limits
 

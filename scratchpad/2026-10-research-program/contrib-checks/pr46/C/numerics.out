@@ -1,0 +1,66 @@
+== binding inequalities
+e=29 T/m=0.050000 (>=.04999: True)
+  reflection 6|tau|qD^2 <= m: 768*256*4200=825753600 vs m=536870912 -> False
+  Lemma 9 mass g=1: 5.5938 (<7.66: True)
+  Lemma 9 mass g=4: 7.6250 (<7.66: True)
+  second pass 1/8 - p|t|/m (p<2^21,|t|<=23) = 0.03516 >= 1/16: False
+  (9^2+11^2)85^3 = 124053250 < P=67108864: False
+  M >= 0.06347 ; final (H/P)(S/P)M sqrt(P) = 0.8892 (>1: False); 4S+1<=E-3: True; 85<=.001P: True
+  4qD + m/16 <= E-6 with 4qD<=16384: True
+  first pass: m*theta bound 64/(.04999*3.14*.1)=4077.2
+  B_T(512)=0.044194 B_T(2^20)=0.000977 B_T(2^18)=0.001953
+  second pass |U| <= 64 q^2 r^1.5/T^2 at q=15,r=2^17: 9.48e-04
+  r=1: |jY|_m bound 1/(T/m*3.14*sqrt(.007)) = 76.13
+e=30 T/m=0.050000 (>=.04999: True)
+  reflection 6|tau|qD^2 <= m: 768*256*4200=825753600 vs m=1073741824 -> True
+  Lemma 9 mass g=1: 5.5352 (<7.66: True)
+  Lemma 9 mass g=4: 7.6250 (<7.66: True)
+  second pass 1/8 - p|t|/m (p<2^21,|t|<=23) = 0.08008 >= 1/16: True
+  (9^2+11^2)85^3 = 124053250 < P=134217728: True
+  M >= 0.06347 ; final (H/P)(S/P)M sqrt(P) = 1.2575 (>1: True); 4S+1<=E-3: True; 85<=.001P: True
+  4qD + m/16 <= E-6 with 4qD<=16384: True
+  first pass: m*theta bound 64/(.04999*3.14*.1)=4077.2
+  B_T(512)=0.044194 B_T(2^20)=0.000977 B_T(2^18)=0.001953
+  second pass |U| <= 64 q^2 r^1.5/T^2 at q=15,r=2^17: 2.37e-04
+  r=1: |jY|_m bound 1/(T/m*3.14*sqrt(.007)) = 76.13
+e=31 T/m=0.050000 (>=.04999: True)
+  reflection 6|tau|qD^2 <= m: 768*256*4200=825753600 vs m=2147483648 -> True
+  Lemma 9 mass g=1: 5.5059 (<7.66: True)
+  Lemma 9 mass g=4: 7.5469 (<7.66: True)
+  second pass 1/8 - p|t|/m (p<2^21,|t|<=23) = 0.10254 >= 1/16: True
+  (9^2+11^2)85^3 = 124053250 < P=268435456: True
+  M >= 0.06347 ; final (H/P)(S/P)M sqrt(P) = 1.7783 (>1: True); 4S+1<=E-3: True; 85<=.001P: True
+  4qD + m/16 <= E-6 with 4qD<=16384: True
+  first pass: m*theta bound 64/(.04999*3.14*.1)=4077.2
+  B_T(512)=0.044194 B_T(2^20)=0.000977 B_T(2^18)=0.001953
+  second pass |U| <= 64 q^2 r^1.5/T^2 at q=15,r=2^17: 5.93e-05
+  r=1: |jY|_m bound 1/(T/m*3.14*sqrt(.007)) = 76.13
+== d=8 weights 2W(j/8*m/b), upper bounds of the text
+ j= 1 2W=0.99841 text=0.999 ok=True
+ j= 2 2W=0.98754 text=0.988 ok=True
+ j= 3 2W=0.95954 text=0.960 ok=True
+ j= 4 2W=0.90915 text=0.910 ok=True
+ j= 5 2W=0.83454 text=0.835 ok=True
+ j= 6 2W=0.73754 text=0.738 ok=True
+ j= 7 2W=0.62341 text=0.624 ok=True
+ j= 8 2W=0.50000 text=0.501 ok=True
+ j= 9 2W=0.37659 text=0.377 ok=True
+ j=10 2W=0.26246 text=0.263 ok=True
+ j=11 2W=0.16546 text=0.166 ok=True
+ j=12 2W=0.09085 text=0.091 ok=True
+ j=13 2W=0.04046 text=0.041 ok=True
+ j=14 2W=0.01246 text=0.013 ok=True
+ j=15 2W=0.00159 text=0.002 ok=True
+ sum i^-2, i<=15: 1.58044
+ .38+1.65(6.4/24)^2 = 0.49733 ; d=1 .501(6.4/7)^2=0.41880 (+.081=0.49980), (6.4/9)^2*.501=0.2533
+ G=2,q=1,|t|>=3: 0.2973 ; G=8 |t|=13: 0.4809 ; 6.4 vs 1/(3.14*.04999)=6.3707
+== Lemma 7 at r = 2^k: |c_t| = r^(-1/2) with eta = 1/2 (and the untwisted sums for contrast)
+ r=2 max||c_t|-r^-1/2| = 1.1e-16 ; untwisted coefficients that vanish: 1
+ r=4 max||c_t|-r^-1/2| = 5.6e-17 ; untwisted coefficients that vanish: 2
+ r=8 max||c_t|-r^-1/2| = 6.1e-16 ; untwisted coefficients that vanish: 4
+ r=16 max||c_t|-r^-1/2| = 4.3e-15 ; untwisted coefficients that vanish: 8
+ r=32 max||c_t|-r^-1/2| = 2.2e-14 ; untwisted coefficients that vanish: 16
+ r=64 max||c_t|-r^-1/2| = 8.1e-14 ; untwisted coefficients that vanish: 32
+ r=128 max||c_t|-r^-1/2| = 3.0e-13 ; untwisted coefficients that vanish: 64
+== reflection identities (exact), random small cases m = 2^e
+ centres tested 565, identity failures 0

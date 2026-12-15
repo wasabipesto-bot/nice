@@ -1,0 +1,8 @@
+=== conj6k2 build [25] keep=1 start 2026-12-15T14:08:42Z host eventeo git 0f9748510827b5b9508c2f9f0cb9c69aa36565ff dirty=0 LEAN_NAT_MAX_SIZE=unset
+pid 1118063
+gen-check exit 0 wall 0.0 s, peak RSS 10 MiB, exit 0 cap_kB 12027412 sorry/error-lines 0 14:08:43
+benes-cc exit 0 wall 0.3 s, peak RSS 32 MiB, exit 0 cap_kB 12011184 sorry/error-lines 0 14:08:43
+benes-25 exit 0 wall 42.1 s, peak RSS 978 MiB, exit 0 cap_kB 11997868 sorry/error-lines 0 14:09:25
+G25_p exit 0 wall 9.8 s, peak RSS 2044 MiB, exit 0 cap_kB 11867332 sorry/error-lines 0 14:09:36
+K25_p exit 0 wall 17.1 s, peak RSS 3425 MiB, exit 0 cap_kB 11845436 sorry/error-lines 0 14:09:53
+=== aborted by me (kill of recorded build.sh PID 1118063) 14:09:54 to remove partial/unsafe from the builder Gen.lean

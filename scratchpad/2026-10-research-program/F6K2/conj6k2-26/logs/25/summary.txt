@@ -1,0 +1,128 @@
+=== conj6k2 build [25] keep=1 start 2026-12-15T14:30:34Z host eventeo git 7622cbec4cda7531462b301825c492a86ef6dc38 dirty=0 LEAN_NAT_MAX_SIZE=unset
+pid 1133736
+gen-check exit 0 wall 0.1 s, peak RSS 10 MiB, exit 0 cap_kB 11869684 sorry/error-lines 0 14:30:34
+benes-cc exit 0 wall 0.3 s, peak RSS 31 MiB, exit 0 cap_kB 11864784 sorry/error-lines 0 14:30:34
+benes-25 exit 0 wall 42.9 s, peak RSS 992 MiB, exit 0 cap_kB 11846584 sorry/error-lines 0 14:31:18
+G25_p exit 0 wall 9.8 s, peak RSS 2098 MiB, exit 0 cap_kB 10943136 sorry/error-lines 0 14:31:29
+K25_p exit 0 wall 16.7 s, peak RSS 3421 MiB, exit 0 cap_kB 11746112 sorry/error-lines 0 14:31:45
+G25_w1 exit 0 wall 36.7 s, peak RSS 2281 MiB, exit 0 cap_kB 11951024 sorry/error-lines 0 14:32:22
+K25_w1 exit 0 wall 36.6 s, peak RSS 5169 MiB, exit 0 cap_kB 11813076 sorry/error-lines 0 14:32:59
+G25_w2 exit 0 wall 24.5 s, peak RSS 2279 MiB, exit 0 cap_kB 11719136 sorry/error-lines 0 14:33:23
+K25_w2 exit 0 wall 24.8 s, peak RSS 5623 MiB, exit 0 cap_kB 11554444 sorry/error-lines 0 14:33:48
+G25_w3 exit 0 wall 11.6 s, peak RSS 2329 MiB, exit 0 cap_kB 11917740 sorry/error-lines 0 14:34:00
+K25_w3 exit 0 wall 11.7 s, peak RSS 5653 MiB, exit 0 cap_kB 11706064 sorry/error-lines 0 14:34:12
+G25_w4 exit 0 wall 7.3 s, peak RSS 2274 MiB, exit 0 cap_kB 11955424 sorry/error-lines 0 14:34:19
+K25_w4 exit 0 wall 7.5 s, peak RSS 5614 MiB, exit 0 cap_kB 11591728 sorry/error-lines 0 14:34:27
+G25_w5 exit 0 wall 6.6 s, peak RSS 2273 MiB, exit 0 cap_kB 11763636 sorry/error-lines 0 14:34:33
+K25_w5 exit 0 wall 7.0 s, peak RSS 5601 MiB, exit 0 cap_kB 11399308 sorry/error-lines 0 14:34:40
+G25_pk exit 0 wall 1795.5 s, peak RSS 2633 MiB, exit 0 cap_kB 11739968 sorry/error-lines 0 15:04:36
+G25_n1 exit 0 wall 7.2 s, peak RSS 2742 MiB, exit 0 cap_kB 11541220 sorry/error-lines 0 15:04:43
+K25_n1 exit 0 wall 6.9 s, peak RSS 5159 MiB, exit 0 cap_kB 11536236 sorry/error-lines 0 15:04:50
+G25_n2 exit 0 wall 7.8 s, peak RSS 2745 MiB, exit 0 cap_kB 11840676 sorry/error-lines 0 15:04:58
+K25_n2 exit 0 wall 8.5 s, peak RSS 5943 MiB, exit 0 cap_kB 11514640 sorry/error-lines 0 15:05:07
+G25_n3 exit 0 wall 8.0 s, peak RSS 2743 MiB, exit 0 cap_kB 11885724 sorry/error-lines 0 15:05:15
+K25_n3 exit 0 wall 8.7 s, peak RSS 6101 MiB, exit 0 cap_kB 11619764 sorry/error-lines 0 15:05:24
+G25_n4 exit 0 wall 8.6 s, peak RSS 2715 MiB, exit 0 cap_kB 11814516 sorry/error-lines 0 15:05:32
+K25_n4 exit 0 wall 9.2 s, peak RSS 6129 MiB, exit 0 cap_kB 11528832 sorry/error-lines 0 15:05:41
+G25_n5 exit 0 wall 8.6 s, peak RSS 2717 MiB, exit 0 cap_kB 11850288 sorry/error-lines 0 15:05:50
+K25_n5 exit 0 wall 9.2 s, peak RSS 6147 MiB, exit 0 cap_kB 11575740 sorry/error-lines 0 15:05:59
+G25_n6 exit 0 wall 8.6 s, peak RSS 2798 MiB, exit 0 cap_kB 11816628 sorry/error-lines 0 15:06:08
+K25_n6 exit 0 wall 9.4 s, peak RSS 6161 MiB, exit 0 cap_kB 11483536 sorry/error-lines 0 15:06:18
+G25_n7 exit 0 wall 8.2 s, peak RSS 2800 MiB, exit 0 cap_kB 11865920 sorry/error-lines 0 15:06:26
+K25_n7 exit 0 wall 8.8 s, peak RSS 6174 MiB, exit 0 cap_kB 11561844 sorry/error-lines 0 15:06:35
+G25_n8 exit 0 wall 8.1 s, peak RSS 2715 MiB, exit 0 cap_kB 11867632 sorry/error-lines 0 15:06:43
+K25_n8 exit 0 wall 8.6 s, peak RSS 6109 MiB, exit 0 cap_kB 11646804 sorry/error-lines 0 15:06:52
+G25_n9 exit 0 wall 7.9 s, peak RSS 2846 MiB, exit 0 cap_kB 11869120 sorry/error-lines 0 15:07:00
+K25_n9 exit 0 wall 8.7 s, peak RSS 6226 MiB, exit 0 cap_kB 11637608 sorry/error-lines 0 15:07:09
+G25_n10 exit 0 wall 8.7 s, peak RSS 2798 MiB, exit 0 cap_kB 11787016 sorry/error-lines 0 15:07:18
+K25_n10 exit 0 wall 8.8 s, peak RSS 6122 MiB, exit 0 cap_kB 11601104 sorry/error-lines 0 15:07:27
+G25_n11 exit 0 wall 8.5 s, peak RSS 2798 MiB, exit 0 cap_kB 11833624 sorry/error-lines 0 15:07:36
+K25_n11 exit 0 wall 8.9 s, peak RSS 6122 MiB, exit 0 cap_kB 11545280 sorry/error-lines 0 15:07:44
+G25_n12 exit 0 wall 8.6 s, peak RSS 2781 MiB, exit 0 cap_kB 11880860 sorry/error-lines 0 15:07:53
+K25_n12 exit 0 wall 8.8 s, peak RSS 6122 MiB, exit 0 cap_kB 11635612 sorry/error-lines 0 15:08:02
+G25_n13 exit 0 wall 8.5 s, peak RSS 2688 MiB, exit 0 cap_kB 11849672 sorry/error-lines 0 15:08:11
+K25_n13 exit 0 wall 8.7 s, peak RSS 6121 MiB, exit 0 cap_kB 11523208 sorry/error-lines 0 15:08:19
+G25_n14 exit 0 wall 7.9 s, peak RSS 2747 MiB, exit 0 cap_kB 11848696 sorry/error-lines 0 15:08:27
+K25_n14 exit 0 wall 8.8 s, peak RSS 6111 MiB, exit 0 cap_kB 11580548 sorry/error-lines 0 15:08:36
+G25_n15 exit 0 wall 8.4 s, peak RSS 2746 MiB, exit 0 cap_kB 11833620 sorry/error-lines 0 15:08:45
+K25_n15 exit 0 wall 8.0 s, peak RSS 6015 MiB, exit 0 cap_kB 11555812 sorry/error-lines 0 15:08:53
+G25_n16 exit 0 wall 7.1 s, peak RSS 2743 MiB, exit 0 cap_kB 11819304 sorry/error-lines 0 15:09:00
+K25_n16 exit 0 wall 7.0 s, peak RSS 5561 MiB, exit 0 cap_kB 11630032 sorry/error-lines 0 15:09:07
+G25_n17 exit 0 wall 3.3 s, peak RSS 2431 MiB, exit 0 cap_kB 11864660 sorry/error-lines 0 15:09:11
+K25_n17 exit 0 wall 3.0 s, peak RSS 3000 MiB, exit 0 cap_kB 11571420 sorry/error-lines 0 15:09:14
+K25_f exit 0 wall 20.6 s, peak RSS 5566 MiB, exit 0 cap_kB 11603184 sorry/error-lines 0 15:09:35
+Final25 exit 0 wall 11.3 s, peak RSS 6778 MiB, exit 0 cap_kB 11568564 sorry/error-lines 0 15:09:46
+Check exit 0 wall 7.4 s, peak RSS 6835 MiB, exit 0 cap_kB 11873712 sorry/error-lines 0 15:10:08
+replay-C6K2.G25_p exit 0 wall 9.4 s, peak RSS 1346 MiB, exit 0 cap_kB 11826456 sorry/error-lines 0 15:10:18
+replay-C6K2.K25_p exit 0 wall 25.4 s, peak RSS 3236 MiB, exit 0 cap_kB 11829880 sorry/error-lines 0 15:10:43
+replay-C6K2.G25_w1 exit 0 wall 9.7 s, peak RSS 1346 MiB, exit 0 cap_kB 11588164 sorry/error-lines 0 15:10:53
+replay-C6K2.K25_w1 exit 0 wall 49.6 s, peak RSS 4969 MiB, exit 0 cap_kB 11561424 sorry/error-lines 0 15:11:43
+replay-C6K2.G25_w2 exit 0 wall 9.9 s, peak RSS 1346 MiB, exit 0 cap_kB 11592532 sorry/error-lines 0 15:11:53
+replay-C6K2.K25_w2 exit 0 wall 39.7 s, peak RSS 5423 MiB, exit 0 cap_kB 11566860 sorry/error-lines 0 15:12:33
+replay-C6K2.G25_w3 exit 0 wall 9.4 s, peak RSS 1346 MiB, exit 0 cap_kB 11798656 sorry/error-lines 0 15:12:43
+replay-C6K2.K25_w3 exit 0 wall 21.2 s, peak RSS 5455 MiB, exit 0 cap_kB 11780152 sorry/error-lines 0 15:13:04
+replay-C6K2.G25_w4 exit 0 wall 9.6 s, peak RSS 1346 MiB, exit 0 cap_kB 11814872 sorry/error-lines 0 15:13:14
+replay-C6K2.K25_w4 exit 0 wall 16.5 s, peak RSS 5471 MiB, exit 0 cap_kB 11828108 sorry/error-lines 0 15:13:30
+replay-C6K2.G25_w5 exit 0 wall 9.9 s, peak RSS 1346 MiB, exit 0 cap_kB 11847828 sorry/error-lines 0 15:13:40
+replay-C6K2.K25_w5 exit 0 wall 15.8 s, peak RSS 5411 MiB, exit 0 cap_kB 11817992 sorry/error-lines 0 15:13:56
+replay-C6K2.G25_pk exit 0 wall 9.0 s, peak RSS 1346 MiB, exit 0 cap_kB 11867888 sorry/error-lines 0 15:14:05
+replay-C6K2.G25_n1 exit 0 wall 9.2 s, peak RSS 1346 MiB, exit 0 cap_kB 11816076 sorry/error-lines 0 15:14:15
+replay-C6K2.K25_n1 exit 0 wall 14.7 s, peak RSS 4927 MiB, exit 0 cap_kB 11813732 sorry/error-lines 0 15:14:30
+replay-C6K2.G25_n2 exit 0 wall 9.2 s, peak RSS 1346 MiB, exit 0 cap_kB 11786340 sorry/error-lines 0 15:14:39
+replay-C6K2.K25_n2 exit 0 wall 17.8 s, peak RSS 5737 MiB, exit 0 cap_kB 11768212 sorry/error-lines 0 15:14:57
+replay-C6K2.G25_n3 exit 0 wall 9.9 s, peak RSS 1347 MiB, exit 0 cap_kB 11763332 sorry/error-lines 0 15:15:07
+replay-C6K2.K25_n3 exit 0 wall 26.6 s, peak RSS 5916 MiB, exit 0 cap_kB 11749008 sorry/error-lines 0 15:15:34
+replay-C6K2.G25_n4 exit 0 wall 17.3 s, peak RSS 1344 MiB, exit 0 cap_kB 11484840 sorry/error-lines 0 15:15:52
+replay-C6K2.K25_n4 exit 0 wall 31.9 s, peak RSS 5943 MiB, exit 0 cap_kB 11480324 sorry/error-lines 0 15:16:24
+replay-C6K2.G25_n5 exit 0 wall 12.9 s, peak RSS 1346 MiB, exit 0 cap_kB 10960452 sorry/error-lines 0 15:16:37
+replay-C6K2.K25_n5 exit 0 wall 18.3 s, peak RSS 5963 MiB, exit 0 cap_kB 11742776 sorry/error-lines 0 15:16:55
+replay-C6K2.G25_n6 exit 0 wall 9.9 s, peak RSS 1346 MiB, exit 0 cap_kB 11826832 sorry/error-lines 0 15:17:05
+replay-C6K2.K25_n6 exit 0 wall 20.7 s, peak RSS 5950 MiB, exit 0 cap_kB 11831792 sorry/error-lines 0 15:17:26
+replay-C6K2.G25_n7 exit 0 wall 11.4 s, peak RSS 1345 MiB, exit 0 cap_kB 8792884 sorry/error-lines 0 15:17:38
+replay-C6K2.K25_n7 exit 0 wall 23.9 s, peak RSS 5962 MiB, exit 0 cap_kB 11865556 sorry/error-lines 0 15:18:32
+replay-C6K2.G25_n8 exit 0 wall 14.8 s, peak RSS 1342 MiB, exit 0 cap_kB 11497900 sorry/error-lines 0 15:18:47
+replay-C6K2.K25_n8 exit 0 wall 25.5 s, peak RSS 5929 MiB, exit 0 cap_kB 11515340 sorry/error-lines 0 15:19:13
+replay-C6K2.G25_n9 exit 0 wall 12.2 s, peak RSS 1345 MiB, exit 0 cap_kB 10887624 sorry/error-lines 0 15:19:25
+replay-C6K2.K25_n9 exit 0 wall 21.9 s, peak RSS 6034 MiB, exit 0 cap_kB 10826124 sorry/error-lines 0 15:19:47
+replay-C6K2.G25_n10 exit 0 wall 14.0 s, peak RSS 1345 MiB, exit 0 cap_kB 11585044 sorry/error-lines 0 15:20:02
+replay-C6K2.K25_n10 exit 0 wall 23.7 s, peak RSS 5927 MiB, exit 0 cap_kB 11544168 sorry/error-lines 0 15:20:25
+replay-C6K2.G25_n11 exit 0 wall 11.4 s, peak RSS 1346 MiB, exit 0 cap_kB 10998760 sorry/error-lines 0 15:20:37
+replay-C6K2.K25_n11 exit 0 wall 18.2 s, peak RSS 5923 MiB, exit 0 cap_kB 11771728 sorry/error-lines 0 15:20:55
+replay-C6K2.G25_n12 exit 0 wall 13.3 s, peak RSS 1346 MiB, exit 0 cap_kB 11561196 sorry/error-lines 0 15:21:09
+replay-C6K2.K25_n12 exit 0 wall 23.7 s, peak RSS 5923 MiB, exit 0 cap_kB 11494488 sorry/error-lines 0 15:21:33
+replay-C6K2.G25_n13 exit 0 wall 12.8 s, peak RSS 1346 MiB, exit 0 cap_kB 11453620 sorry/error-lines 0 15:21:46
+replay-C6K2.K25_n13 exit 0 wall 22.8 s, peak RSS 5922 MiB, exit 0 cap_kB 10997352 sorry/error-lines 0 15:22:09
+replay-C6K2.G25_n14 exit 0 wall 13.6 s, peak RSS 1346 MiB, exit 0 cap_kB 11541456 sorry/error-lines 0 15:22:23
+replay-C6K2.K25_n14 exit 0 wall 24.9 s, peak RSS 5912 MiB, exit 0 cap_kB 11431616 sorry/error-lines 0 15:22:48
+replay-C6K2.G25_n15 exit 0 wall 9.3 s, peak RSS 1346 MiB, exit 0 cap_kB 11201808 sorry/error-lines 0 15:22:58
+replay-C6K2.K25_n15 exit 0 wall 18.7 s, peak RSS 5816 MiB, exit 0 cap_kB 11765112 sorry/error-lines 0 15:23:16
+replay-C6K2.G25_n16 exit 0 wall 9.2 s, peak RSS 1346 MiB, exit 0 cap_kB 11835488 sorry/error-lines 0 15:23:26
+replay-C6K2.K25_n16 exit 0 wall 16.5 s, peak RSS 5369 MiB, exit 0 cap_kB 11903884 sorry/error-lines 0 15:23:42
+replay-C6K2.G25_n17 exit 0 wall 9.0 s, peak RSS 1346 MiB, exit 0 cap_kB 11756696 sorry/error-lines 0 15:23:52
+replay-C6K2.K25_n17 exit 0 wall 11.3 s, peak RSS 2770 MiB, exit 0 cap_kB 11875400 sorry/error-lines 0 15:24:03
+replay-C6K2.K25_f exit 0 wall 28.8 s, peak RSS 5366 MiB, exit 0 cap_kB 11668152 sorry/error-lines 0 15:24:32
+replay-C6K2.Final25 exit 0 wall 17.6 s, peak RSS 6276 MiB, exit 0 cap_kB 11334684 sorry/error-lines 0 15:24:50
+replay-Check exit 0 wall 17.4 s, peak RSS 6327 MiB, exit 0 cap_kB 11313100 sorry/error-lines 0 15:25:07
+=== axioms:
+'C6K2.root_spec_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.root_spec_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.chain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.chain_sound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.L21.hf' depends on axioms: [propext]
+'C6K2.L22.hf' depends on axioms: [propext]
+'C6K2.L23.hf' depends on axioms: [propext]
+'C6K2.L25.hf' depends on axioms: [propext]
+=== disk: build/ 3077629088 bytes, cert/ 285999104 bytes, free 11772352 kB
+=== conj6k2 build OK end 2026-12-15T15:25:07Z

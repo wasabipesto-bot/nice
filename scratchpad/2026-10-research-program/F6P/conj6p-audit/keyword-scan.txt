@@ -1,0 +1,39 @@
+# raw grep, whole words, comments included: F6P.lean F6P/*.lean Check.lean
+## sorry
+## admit
+## axiom
+## native_decide
+## unsafe
+## implemented_by
+## extern
+## opaque
+## partial
+## noncomputable
+F6P/Probe.lean:26:noncomputable def probeProg : RAM.Program := [.const 0 (F6A.root 35), .halt]
+F6P/Main.lean:111:noncomputable def storedRoot
+## Classical
+F6P/Main.lean:7:The stored roots are *chosen* from the hypothesis (`Classical.choose`); the program `progP (storedRoot h)` holds
+F6P/Main.lean:115:  if hk : 3 ≤ k ∧ k < 36 ∧ ¬ 4 ∣ k then Classical.choose (h k hk.1 hk.2.1 hk.2.2) else 0
+F6P/Main.lean:122:  have e : storedRoot h k = Classical.choose (h k h3 h36 h4) := dif_pos ⟨h3, h36, h4⟩
+F6P/Main.lean:124:  exact Classical.choose_spec (h k h3 h36 h4)
+## instance
+## notation
+## macro
+## syntax
+## elab
+## export
+## _root_
+## attribute
+## scoped
+## set_option
+## local
+## private
+## @\[
+## decide
+F6P/Probe.lean:45:  ⟨_, _, probe_run, probe_post_gen 35 (F6X.conj6_constructive_29 35 (by norm_num) (by decide)), le_refl _⟩
+F6P/Main.lean:17:theorem keys_le : ∀ k ∈ keys, k ≤ 35 := by decide
+## Iff.rfl
+Check.lean:16:-- the pinned statement, for comparison (`Iff.rfl`)
+Check.lean:20:        (fun t => t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)) := Iff.rfl
+## lakefile options
+29:leanOptions = {autoImplicit = false}

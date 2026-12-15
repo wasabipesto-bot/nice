@@ -1,0 +1,18 @@
+=== start 2026-12-15T15:35:20Z load 10.50 avail_kB 14538592 cap_kB 11392864 mode lean Check.lean
+F6P.conj6constructive_of_small : (∀ (k : ℕ),
+    3 ≤ k → k < 36 → ¬4 ∣ k → ∃ n ∈ Niceness.I (2 ^ k), 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n) →
+  Niceness.conj6constructive
+F6P.conj6constructive_of_small29 : (∀ (k : ℕ),
+    3 ≤ k → k < 29 → ¬4 ∣ k → ∃ n ∈ Niceness.I (2 ^ k), 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n) →
+  Niceness.conj6constructive
+'F6P.conj6constructive_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.conj6constructive_of_small29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.progP_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.progP_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.disp_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.disp_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.probe_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.probe_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 7.7 s, peak RSS 6545 MiB, exit 0
+=== Check.lean exit 0
+ALL DONE

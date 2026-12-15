@@ -1,0 +1,18 @@
+=== Local start 2026-12-15T15:31:20Z avail_kB 14844552 cap_kB 13795976
+=== Local exit 0 end 2026-12-15T15:31:30Z
+'Lumen.Ternary.root_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Ternary.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Ternary.reduce_middle' depends on axioms: [propext, Quot.sound]
+'Lumen.Ternary.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Ax start 2026-12-15T15:31:30Z avail_kB 14756408 cap_kB 13707832
+=== Ax exit 0 end 2026-12-15T15:31:34Z
+'Lumen.Ternary.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Ternary.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Ternary.root_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Ternary.no_pair : ∀ (a c : ℤ),
+  a % 3 = c % 3 →
+    a % 9 ≠ c % 9 →
+      a ^ 3 % 243 ∈ Lumen.Ternary.slopes →
+        c ^ 3 % 243 ∈ Lumen.Ternary.slopes →
+          Lumen.Ternary.middle a c % 243 ∈ Lumen.Ternary.slopes →
+            Lumen.Ternary.middle c a % 243 ∈ Lumen.Ternary.slopes → False

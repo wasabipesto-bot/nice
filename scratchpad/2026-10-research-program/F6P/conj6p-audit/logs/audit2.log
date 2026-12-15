@@ -1,0 +1,558 @@
+=== start 2026-12-15T15:36:54Z load 9.19 avail_kB 14595344 cap_kB 11449616 mode lean Audit.lean
+F6P.conj6constructive_of_small : (∀ (k : ℕ),
+    3 ≤ k → k < 36 → ¬4 ∣ k → ∃ n ∈ Niceness.I (2 ^ k), 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n) →
+  Niceness.conj6constructive
+F6P.conj6constructive_of_small29 : (∀ (k : ℕ),
+    3 ≤ k → k < 29 → ¬4 ∣ k → ∃ n ∈ Niceness.I (2 ^ k), 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n) →
+  Niceness.conj6constructive
+def Niceness.conj6constructive : Prop :=
+∃ p C k,
+  ∀ b ∈ Niceness.powTwoFamily,
+    Niceness.RAM.RunsWithin p [b] (↑C * ↑b ^ k) fun t =>
+      t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+def Niceness.RAM.RunsWithin : Niceness.RAM.Program → List ℕ → ℝ → (Niceness.RAM.State → Prop) → Prop :=
+fun p input T post => ∃ t c, Niceness.RAM.RunsTo p (Niceness.RAM.initState input) t c ∧ post t ∧ ↑c ≤ T
+@[reducible] def Niceness.I : ℕ → Finset ℕ :=
+fun b => Niceness.lengthRoots b 2 3
+F6P.conj6constructive_of_small: type == my transcription (Expr equality, binder names ignored): true; defeq: true; conclusion is the constant Niceness.conj6constructive: true
+F6P.conj6constructive_of_small29: type == my transcription (Expr equality, binder names ignored): true; defeq: true; conclusion is the constant Niceness.conj6constructive: true
+F6R.main_run : ∀ (k : ℕ),
+  36 ≤ k →
+    ¬4 ∣ k →
+      ∃ m' c,
+        F6R.ProgRuns F6R.segs (Niceness.RAM.initState [2 ^ k]).mem m' c ∧ m' 0 = F6A.root k ∧ c ≤ F6R.K0 * (2 ^ k) ^ 3
+F6R.reaches_prog : ∀ (p : Niceness.RAM.Program) (P : List F6R.Seg) (o : ℕ) (m m' : F6R.Mem) (c : ℕ),
+  F6R.CodeAt p o (F6R.compileFrom o P) →
+    F6R.ProgRuns P m m' c → F6R.Reaches p { pc := o, mem := m } { pc := o + F6R.progLen P, mem := m' } c
+F6R.reaches_ops : ∀ (p : Niceness.RAM.Program) (l : List F6R.Op) (o : ℕ) (m : F6R.Mem),
+  F6R.CodeAt p o (List.map F6R.Op.toInstr l) →
+    F6R.Reaches p { pc := o, mem := m } { pc := o + l.length, mem := F6R.execOps l m } (F6R.costOps l m)
+@F6R.runsTo_of_reaches : ∀ {p : Niceness.RAM.Program} {s t : Niceness.RAM.State} {c : ℕ},
+  F6R.Reaches p s t c → Niceness.RAM.step p t = Option.none → Niceness.RAM.RunsTo p s t c
+F6R.step_end : ∀ (p : Niceness.RAM.Program) (s : Niceness.RAM.State),
+  List.length p ≤ s.pc → Niceness.RAM.step p s = Option.none
+F6R.step_jz : ∀ (p : Niceness.RAM.Program) (s : Niceness.RAM.State) (x t : ℕ),
+  p[s.pc]? = Option.some (Niceness.RAM.Instr.jz x t) →
+    Niceness.RAM.step p s =
+      Option.some ({ pc := if s.mem x = 0 then t else s.pc + 1, mem := s.mem }, 1 + Niceness.RAM.bits (s.mem x))
+F6R.step_jmp : ∀ (p : Niceness.RAM.Program) (s : Niceness.RAM.State) (t : ℕ),
+  p[s.pc]? = Option.some (Niceness.RAM.Instr.jmp t) → Niceness.RAM.step p s = Option.some ({ pc := t, mem := s.mem }, 1)
+F6R.step_op : ∀ (p : Niceness.RAM.Program) (s : Niceness.RAM.State) (o : F6R.Op),
+  p[s.pc]? = Option.some o.toInstr →
+    Niceness.RAM.step p s = Option.some ({ pc := s.pc + 1, mem := o.exec s.mem }, F6R.Op.cost s.mem o)
+F6R.execOps_frame : ∀ (l : List F6R.Op) (m : F6R.Mem), ∀ r ∉ List.map F6R.Op.dest l, F6R.execOps l m r = m r
+F6R.compileFrom_length : ∀ (o : ℕ) (P : List F6R.Seg), (F6R.compileFrom o P).length = F6R.progLen P
+@F6R.Reaches.trans : ∀ {p : Niceness.RAM.Program} {s t u : Niceness.RAM.State} {c c' : ℕ},
+  F6R.Reaches p s t c → F6R.Reaches p t u c' → F6R.Reaches p s u (c + c')
+@F6R.Reaches.single : ∀ {p : Niceness.RAM.Program} {s s' : Niceness.RAM.State} {c : ℕ},
+  Niceness.RAM.step p s = Option.some (s', c) → F6R.Reaches p s s' c
+F6R.K0_eq : F6R.K0 = 5190
+F6R.segs : List F6R.Seg
+F6A.conj6_constructive : ∀ (k : ℕ),
+  36 ≤ k → ¬4 ∣ k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+F6X.conj6_constructive_29 : ∀ (k : ℕ),
+  29 ≤ k → ¬4 ∣ k → F6A.root k ∈ Niceness.I (2 ^ k) ∧ 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) (F6A.root k)
+'F6P.conj6constructive_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.conj6constructive_of_small29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.progP_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.progP_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.disp_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.disp_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.storedRoot_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.bits_le_of_mem_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.probe_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.progP' depends on axioms: [propext]
+'F6P.keys' does not depend on any axioms
+'F6P.storedRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6R.main_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6A.conj6_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6X.conj6_constructive_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_iff36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_iff29' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35]
+476
+273
+const 101 8
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 6
+jmp 8
+const 0 1003
+halt
+const 101 32
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 14
+jmp 16
+const 0 1005
+halt
+const 101 64
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 22
+jmp 24
+const 0 1006
+halt
+const 101 128
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 30
+jmp 32
+const 0 1007
+halt
+const 101 512
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 38
+jmp 40
+const 0 1009
+halt
+const 101 1024
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 46
+jmp 48
+const 0 1010
+halt
+const 101 2048
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 54
+jmp 56
+const 0 1011
+halt
+const 101 8192
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 62
+jmp 64
+const 0 1013
+halt
+const 101 16384
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 70
+jmp 72
+const 0 1014
+halt
+const 101 32768
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 78
+jmp 80
+const 0 1015
+halt
+const 101 131072
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 86
+jmp 88
+const 0 1017
+halt
+const 101 262144
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 94
+jmp 96
+const 0 1018
+halt
+const 101 524288
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 102
+jmp 104
+const 0 1019
+halt
+const 101 2097152
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 110
+jmp 112
+const 0 1021
+halt
+const 101 4194304
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 118
+jmp 120
+const 0 1022
+halt
+const 101 8388608
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 126
+jmp 128
+const 0 1023
+halt
+const 101 33554432
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 134
+jmp 136
+const 0 1025
+halt
+const 101 67108864
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 142
+jmp 144
+const 0 1026
+halt
+const 101 134217728
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 150
+jmp 152
+const 0 1027
+halt
+const 101 536870912
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 158
+jmp 160
+const 0 1029
+halt
+const 101 1073741824
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 166
+jmp 168
+const 0 1030
+halt
+const 101 2147483648
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 174
+jmp 176
+const 0 1031
+halt
+const 101 8589934592
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 182
+jmp 184
+const 0 1033
+halt
+const 101 17179869184
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 190
+jmp 192
+const 0 1034
+halt
+const 101 34359738368
+sub 102 0 101
+sub 103 101 0
+add 102 102 103
+jz 102 198
+jmp 200
+const 0 1035
+halt
+const 101 0
+const 102 0
+const 103 0
+const 51 1
+const 52 2
+const 53 3
+const 54 4
+const 55 5
+const 56 6
+const 57 7
+const 58 10
+const 59 11
+const 60 12
+const 61 15
+const 62 30
+const 63 36
+const 64 45
+const 65 90
+add 49 0 1
+sub 50 49 51
+jz 50 225
+div 49 49 52
+add 2 2 51
+sub 50 49 51
+jmp 220
+mod 3 2 52
+mod 4 2 54
+sub 38 51 3
+sub 5 0 51
+add 45 0 53
+div 6 45 55
+mul 45 3 58
+sub 7 61 45
+mul 45 3 56
+add 8 53 45
+mod 39 4 52
+div 40 4 52
+mul 41 39 40
+sub 46 52 39
+sub 46 46 41
+div 45 2 60
+mul 45 54 45
+sub 9 45 46
+sub 45 39 41
+sub 28 52 45
+sub 45 40 41
+add 28 28 45
+add 10 51 1
+add 37 9 1
+jz 37 253
+mul 10 10 52
+sub 37 37 51
+jmp 249
+mul 11 7 10
+div 45 0 10
+mul 45 8 45
+sub 45 5 45
+div 12 45 55
+div 13 12 11
+mul 14 13 11
+mod 15 12 11
+mul 45 52 11
+add 45 5 45
+mod 45 45 53
+add 45 45 51
+div 45 45 52
+add 16 45 51
+mul 45 16 5
+sub 45 45 11
+div 17 45 53
+mul 45 56 15
+sub 46 45 63
+add 48 5 13
+add 48 48 45
+add 48 48 46
+sub 48 48 62
+add 48 48 59
+div 48 48 60
+mod 45 48 53
+sub 45 53 45
+mod 45 45 53
+mul 45 45 38
+add 18 48 45
+sub 19 18 15
+add 42 18 1
+add 43 1 1
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+add 20 44 1
+add 42 1 1
+add 43 19 11
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+add 21 44 1
+mul 45 53 20
+sub 46 45 18
+div 22 46 5
+sub 46 18 45
+add 46 46 5
+sub 46 46 51
+div 23 46 5
+add 45 19 11
+mul 46 53 21
+add 45 45 46
+div 24 45 5
+sub 45 11 51
+mul 45 11 45
+div 25 45 52
+mul 45 54 5
+add 45 45 64
+div 48 45 65
+mod 46 22 53
+add 46 46 53
+add 47 23 48
+mod 47 47 53
+sub 46 46 47
+mod 46 46 53
+mul 46 46 38
+add 26 48 46
+mul 45 57 5
+add 45 45 64
+div 48 45 65
+add 46 51 53
+add 47 13 24
+add 47 47 48
+mod 47 47 53
+sub 46 46 47
+mod 46 46 53
+mul 46 46 38
+add 27 48 46
+add 29 51 1
+add 37 28 1
+jz 37 356
+mul 29 29 0
+sub 37 37 51
+jmp 352
+add 45 30 51
+mul 46 45 45
+mul 46 46 46
+mul 46 46 45
+add 47 29 51
+sub 47 47 46
+add 48 0 51
+sub 48 48 45
+mul 50 47 48
+jz 50 377
+add 30 30 51
+add 45 30 51
+mul 46 45 45
+mul 46 46 46
+mul 46 46 45
+add 47 29 51
+sub 47 47 46
+add 48 0 51
+sub 48 48 45
+mul 50 47 48
+jmp 365
+add 31 51 1
+add 37 11 1
+jz 37 383
+mul 31 31 0
+sub 37 37 51
+jmp 379
+add 32 51 1
+sub 37 6 53
+jz 37 389
+mul 32 32 0
+sub 37 37 51
+jmp 385
+add 33 51 1
+add 37 13 1
+jz 37 395
+mul 33 33 31
+sub 37 37 51
+jmp 391
+add 42 26 23
+mul 45 20 20
+mul 45 53 45
+add 43 22 45
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+mul 45 5 44
+add 34 20 45
+mul 45 11 18
+add 35 52 45
+add 35 35 25
+add 35 35 16
+mul 45 56 20
+mul 45 45 17
+add 35 35 45
+mul 45 17 17
+mul 36 53 45
+sub 37 13 51
+jz 37 445
+add 42 1 1
+add 43 35 1
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+mul 45 5 44
+add 45 17 45
+mul 34 34 31
+add 34 34 45
+add 35 35 36
+sub 37 37 51
+jmp 423
+mul 45 21 21
+mul 45 53 45
+add 42 51 45
+add 43 13 24
+mul 45 11 19
+add 43 43 45
+add 43 43 25
+add 43 43 27
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+mul 45 5 44
+add 45 21 45
+mul 34 34 31
+add 34 34 45
+mul 45 5 5
+mul 45 30 45
+mul 45 45 32
+sub 46 33 51
+div 46 46 5
+add 45 45 46
+add 0 45 34
+END
+constants declared by F6P modules: 93; outside F6P.*: [Niceness.lengthRoots.eq_1]
+=== wall 13.0 s, peak RSS 6602 MiB, exit 0
+=== Audit.lean exit 0
+ALL DONE

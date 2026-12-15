@@ -1,0 +1,274 @@
+const 51 1
+const 52 2
+const 53 3
+const 54 4
+const 55 5
+const 56 6
+const 57 7
+const 58 10
+const 59 11
+const 60 12
+const 61 15
+const 62 30
+const 63 36
+const 64 45
+const 65 90
+add 49 0 1
+sub 50 49 51
+jz 50 22
+div 49 49 52
+add 2 2 51
+sub 50 49 51
+jmp 17
+mod 3 2 52
+mod 4 2 54
+sub 38 51 3
+sub 5 0 51
+add 45 0 53
+div 6 45 55
+mul 45 3 58
+sub 7 61 45
+mul 45 3 56
+add 8 53 45
+mod 39 4 52
+div 40 4 52
+mul 41 39 40
+sub 46 52 39
+sub 46 46 41
+div 45 2 60
+mul 45 54 45
+sub 9 45 46
+sub 45 39 41
+sub 28 52 45
+sub 45 40 41
+add 28 28 45
+add 10 51 1
+add 37 9 1
+jz 37 50
+mul 10 10 52
+sub 37 37 51
+jmp 46
+mul 11 7 10
+div 45 0 10
+mul 45 8 45
+sub 45 5 45
+div 12 45 55
+div 13 12 11
+mul 14 13 11
+mod 15 12 11
+mul 45 52 11
+add 45 5 45
+mod 45 45 53
+add 45 45 51
+div 45 45 52
+add 16 45 51
+mul 45 16 5
+sub 45 45 11
+div 17 45 53
+mul 45 56 15
+sub 46 45 63
+add 48 5 13
+add 48 48 45
+add 48 48 46
+sub 48 48 62
+add 48 48 59
+div 48 48 60
+mod 45 48 53
+sub 45 53 45
+mod 45 45 53
+mul 45 45 38
+add 18 48 45
+sub 19 18 15
+add 42 18 1
+add 43 1 1
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+add 20 44 1
+add 42 1 1
+add 43 19 11
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+add 21 44 1
+mul 45 53 20
+sub 46 45 18
+div 22 46 5
+sub 46 18 45
+add 46 46 5
+sub 46 46 51
+div 23 46 5
+add 45 19 11
+mul 46 53 21
+add 45 45 46
+div 24 45 5
+sub 45 11 51
+mul 45 11 45
+div 25 45 52
+mul 45 54 5
+add 45 45 64
+div 48 45 65
+mod 46 22 53
+add 46 46 53
+add 47 23 48
+mod 47 47 53
+sub 46 46 47
+mod 46 46 53
+mul 46 46 38
+add 26 48 46
+mul 45 57 5
+add 45 45 64
+div 48 45 65
+add 46 51 53
+add 47 13 24
+add 47 47 48
+mod 47 47 53
+sub 46 46 47
+mod 46 46 53
+mul 46 46 38
+add 27 48 46
+add 29 51 1
+add 37 28 1
+jz 37 153
+mul 29 29 0
+sub 37 37 51
+jmp 149
+add 45 30 51
+mul 46 45 45
+mul 46 46 46
+mul 46 46 45
+add 47 29 51
+sub 47 47 46
+add 48 0 51
+sub 48 48 45
+mul 50 47 48
+jz 50 174
+add 30 30 51
+add 45 30 51
+mul 46 45 45
+mul 46 46 46
+mul 46 46 45
+add 47 29 51
+sub 47 47 46
+add 48 0 51
+sub 48 48 45
+mul 50 47 48
+jmp 162
+add 31 51 1
+add 37 11 1
+jz 37 180
+mul 31 31 0
+sub 37 37 51
+jmp 176
+add 32 51 1
+sub 37 6 53
+jz 37 186
+mul 32 32 0
+sub 37 37 51
+jmp 182
+add 33 51 1
+add 37 13 1
+jz 37 192
+mul 33 33 31
+sub 37 37 51
+jmp 188
+add 42 26 23
+mul 45 20 20
+mul 45 53 45
+add 43 22 45
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+mul 45 5 44
+add 34 20 45
+mul 45 11 18
+add 35 52 45
+add 35 35 25
+add 35 35 16
+mul 45 56 20
+mul 45 45 17
+add 35 35 45
+mul 45 17 17
+mul 36 53 45
+sub 37 13 51
+jz 37 242
+add 42 1 1
+add 43 35 1
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+mul 45 5 44
+add 45 17 45
+mul 34 34 31
+add 34 34 45
+add 35 35 36
+sub 37 37 51
+jmp 220
+mul 45 21 21
+mul 45 53 45
+add 42 51 45
+add 43 13 24
+mul 45 11 19
+add 43 43 45
+add 43 43 25
+add 43 43 27
+mod 45 42 5
+add 45 45 5
+mod 46 43 5
+sub 45 45 46
+mod 45 45 5
+add 46 45 45
+mod 46 46 53
+mod 47 5 53
+mul 46 46 47
+mul 46 46 5
+add 46 45 46
+div 44 46 53
+mul 45 5 44
+add 45 21 45
+mul 34 34 31
+add 34 34 45
+mul 45 5 5
+mul 45 30 45
+mul 45 45 32
+sub 46 33 51
+div 46 46 5
+add 45 45 46
+add 0 45 34
+END

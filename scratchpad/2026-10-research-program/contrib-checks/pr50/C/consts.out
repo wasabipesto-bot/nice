@@ -1,0 +1,166 @@
+--- j = 29, m = 274521509459532
+PASS T/m >= .06499 (I)
+PASS T/m < .065 (I)
+PASS T/m >= .03499 (II)
+PASS T/m >= .04439 (III)
+PASS 2b/S < 31 (I); also b/n2  30.76923
+PASS 2b/S < 401/10 (II); also b/n2  40.00000
+PASS 2b/S < 451/10 (III); also b/n2  45.04505
+PASS B_T(520000) < 7/5000 (I)
+PASS sqrt(m)/T < gamma (I)
+PASS theta < .001 (I)
+PASS 2 m theta < 11000000 (I)  value 5071364.8
+PASS r=4: 2 m theta < 1500 (I)  value 740.74
+PASS B_T(520000) < 7/5000 (II)
+PASS sqrt(m)/T < gamma (II)
+PASS theta < .001 (II)
+PASS 2 m theta < 11000000 (II)  value 9418249.0
+PASS r=4: 2 m theta < 1500 (II)  value 1375.67
+PASS B_T(700000) < 3/2500 (III)
+PASS sqrt(m)/T < gamma (III)
+PASS theta < .001 (III)
+PASS 2 m theta < 11000000 (III)  value 10021894.3
+PASS r=4: 2 m theta < 1200 (III)  value 1171.31
+PASS sin(pi x) >= 3.14x up to .001
+PASS 2f(3/4) < .738  0.737540
+PASS 2f(6/4) < .091  0.090845
+PASS cost < 11/250 (I)  0.043077
+PASS cost < 57/1000 (II)  0.056000
+PASS cost < 11/200 (III)  0.054054
+PASS sec4 I |t|>=12 total < .5  0.25807
+PASS sin numerators <= .945, .65  0.94088 0.63771
+PASS sec4 I |t|=6 total < .5  0.49002
+     sec4 I |t|=6 with the actual T: 0.4850832605444162
+PASS sec4 II d=1 total < .5  0.49043
+PASS sec4 mixed total < .5  0.49466
+PASS .0888m + m/9 + 4 < m/5
+PASS 1/(3.14*.04439) < 7.18
+PASS 4(3/2 + B/4) < 7.1
+PASS 3qD/2 >= 5B for qD >= 4
+PASS d=1: M odd power of 3, dDM=m
+PASS d=1: M+J+2qD <= alpha m - 6
+PASS d=1: M+4qD(small) <= alpha m - 6
+PASS d=4: M odd power of 3, dDM=m
+PASS d=4: M+J+2qD <= alpha m - 6
+PASS d=4: M+4qD(small) <= alpha m - 6
+PASS d=27: M odd power of 3, dDM=m
+PASS d=27: M+J+2qD <= alpha m - 6
+PASS d=27: M+4qD(small) <= alpha m - 6
+     d=1: 7.1 d |t_new| q_new D^2 = 2.623560e+14  vs m = 2.745215e+14  ratio m/lhs = 1.0464
+PASS binding d=1
+     d=4: 7.1 d |t_new| q_new D^2 = 1.639725e+13  vs m = 2.745215e+14  ratio m/lhs = 16.7419
+PASS binding d=4
+     d=27: 7.1 d |t_new| q_new D^2 = 1.457533e+13  vs m = 2.745215e+14  ratio m/lhs = 18.8347
+PASS binding d=27
+--- j = 30, m = 823564528378596
+PASS T/m >= .06499 (I)
+PASS T/m < .065 (I)
+PASS T/m >= .03499 (II)
+PASS T/m >= .04439 (III)
+PASS 2b/S < 31 (I); also b/n2  30.76923
+PASS 2b/S < 401/10 (II); also b/n2  40.00000
+PASS 2b/S < 451/10 (III); also b/n2  45.04505
+PASS B_T(520000) < 7/5000 (I)
+PASS sqrt(m)/T < gamma (I)
+PASS theta < .001 (I)
+PASS 2 m theta < 11000000 (I)  value 5071364.8
+PASS r=4: 2 m theta < 1500 (I)  value 740.74
+PASS B_T(520000) < 7/5000 (II)
+PASS sqrt(m)/T < gamma (II)
+PASS theta < .001 (II)
+PASS 2 m theta < 11000000 (II)  value 9418249.0
+PASS r=4: 2 m theta < 1500 (II)  value 1375.67
+PASS B_T(700000) < 3/2500 (III)
+PASS sqrt(m)/T < gamma (III)
+PASS theta < .001 (III)
+PASS 2 m theta < 11000000 (III)  value 10021894.3
+PASS r=4: 2 m theta < 1200 (III)  value 1171.31
+PASS sin(pi x) >= 3.14x up to .001
+PASS 2f(3/4) < .738  0.737540
+PASS 2f(6/4) < .091  0.090845
+PASS cost < 11/250 (I)  0.043077
+PASS cost < 57/1000 (II)  0.056000
+PASS cost < 11/200 (III)  0.054054
+PASS sec4 I |t|>=12 total < .5  0.25807
+PASS sin numerators <= .945, .65  0.94088 0.63771
+PASS sec4 I |t|=6 total < .5  0.49002
+     sec4 I |t|=6 with the actual T: 0.48508326054436623
+PASS sec4 II d=1 total < .5  0.49043
+PASS sec4 mixed total < .5  0.49466
+PASS .0888m + m/9 + 4 < m/5
+PASS 1/(3.14*.04439) < 7.18
+PASS 4(3/2 + B/4) < 7.1
+PASS 3qD/2 >= 5B for qD >= 4
+PASS d=1: M odd power of 3, dDM=m
+PASS d=1: M+J+2qD <= alpha m - 6
+PASS d=1: M+4qD(small) <= alpha m - 6
+PASS d=4: M odd power of 3, dDM=m
+PASS d=4: M+J+2qD <= alpha m - 6
+PASS d=4: M+4qD(small) <= alpha m - 6
+PASS d=27: M odd power of 3, dDM=m
+PASS d=27: M+J+2qD <= alpha m - 6
+PASS d=27: M+4qD(small) <= alpha m - 6
+     d=1: 7.1 d |t_new| q_new D^2 = 2.623560e+14  vs m = 8.235645e+14  ratio m/lhs = 3.1391
+PASS binding d=1
+     d=4: 7.1 d |t_new| q_new D^2 = 1.639725e+13  vs m = 8.235645e+14  ratio m/lhs = 50.2258
+PASS binding d=4
+     d=27: 7.1 d |t_new| q_new D^2 = 1.457533e+13  vs m = 8.235645e+14  ratio m/lhs = 56.5040
+PASS binding d=27
+--- j = 40, m = 48630661836227715204
+PASS T/m >= .06499 (I)
+PASS T/m < .065 (I)
+PASS T/m >= .03499 (II)
+PASS T/m >= .04439 (III)
+PASS 2b/S < 31 (I); also b/n2  30.76923
+PASS 2b/S < 401/10 (II); also b/n2  40.00000
+PASS 2b/S < 451/10 (III); also b/n2  45.04505
+PASS B_T(520000) < 7/5000 (I)
+PASS sqrt(m)/T < gamma (I)
+PASS theta < .001 (I)
+PASS 2 m theta < 11000000 (I)  value 5071364.8
+PASS r=4: 2 m theta < 1500 (I)  value 740.74
+PASS B_T(520000) < 7/5000 (II)
+PASS sqrt(m)/T < gamma (II)
+PASS theta < .001 (II)
+PASS 2 m theta < 11000000 (II)  value 9418249.0
+PASS r=4: 2 m theta < 1500 (II)  value 1375.67
+PASS B_T(700000) < 3/2500 (III)
+PASS sqrt(m)/T < gamma (III)
+PASS theta < .001 (III)
+PASS 2 m theta < 11000000 (III)  value 10021894.3
+PASS r=4: 2 m theta < 1200 (III)  value 1171.31
+PASS sin(pi x) >= 3.14x up to .001
+PASS 2f(3/4) < .738  0.737540
+PASS 2f(6/4) < .091  0.090845
+PASS cost < 11/250 (I)  0.043077
+PASS cost < 57/1000 (II)  0.056000
+PASS cost < 11/200 (III)  0.054054
+PASS sec4 I |t|>=12 total < .5  0.25807
+PASS sin numerators <= .945, .65  0.94088 0.63771
+PASS sec4 I |t|=6 total < .5  0.49002
+     sec4 I |t|=6 with the actual T: 0.48508326054433887
+PASS sec4 II d=1 total < .5  0.49043
+PASS sec4 mixed total < .5  0.49466
+PASS .0888m + m/9 + 4 < m/5
+PASS 1/(3.14*.04439) < 7.18
+PASS 4(3/2 + B/4) < 7.1
+PASS 3qD/2 >= 5B for qD >= 4
+PASS d=1: M odd power of 3, dDM=m
+PASS d=1: M+J+2qD <= alpha m - 6
+PASS d=1: M+4qD(small) <= alpha m - 6
+PASS d=4: M odd power of 3, dDM=m
+PASS d=4: M+J+2qD <= alpha m - 6
+PASS d=4: M+4qD(small) <= alpha m - 6
+PASS d=27: M odd power of 3, dDM=m
+PASS d=27: M+J+2qD <= alpha m - 6
+PASS d=27: M+4qD(small) <= alpha m - 6
+     d=1: 7.1 d |t_new| q_new D^2 = 2.623560e+14  vs m = 4.863066e+19  ratio m/lhs = 185361.3345
+PASS binding d=1
+     d=4: 7.1 d |t_new| q_new D^2 = 1.639725e+13  vs m = 4.863066e+19  ratio m/lhs = 2965781.3522
+PASS binding d=4
+     d=27: 7.1 d |t_new| q_new D^2 = 1.457533e+13  vs m = 4.863066e+19  ratio m/lhs = 3336504.0212
+PASS binding d=27
+j=27: worst-row lhs 2.623560e+14, m 3.050239e+13, holds False
+j=28: worst-row lhs 2.623560e+14, m 9.150717e+13, holds False
+j=29: worst-row lhs 2.623560e+14, m 2.745215e+14, holds True
+ALL PASS

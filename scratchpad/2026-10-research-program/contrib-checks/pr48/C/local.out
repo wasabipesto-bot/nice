@@ -1,0 +1,55 @@
+== binding inequalities ==
+e=18 m=387420489 E=34402940 T=17201467 T/m=0.0444000 T>=.04439m:True
+  second->first test: 7.1*27*16*372546 = 1.142673e+09  m = 387420489  ok=False  ratio=2.9494
+  7.1*27*16*54.01*6900 = 1.143050e+09 < m: False
+  unit r<=81: 7.1*800*161*729 = 6.666559e+08 <= m: False
+  G=27: 7.1*27*16*53*235 = 3.820198e+07 < m: True
+  two centres fit: True
+  both lengths >= E: (E-1)+(m//9+4) < L : True;  m/27+4 < E: True
+  inactive theta >= 0.000698 (>.00069: True)
+e=19 m=1162261467 E=103208819 T=51604407 T/m=0.0444000 T>=.04439m:True
+  second->first test: 7.1*27*16*372546 = 1.142673e+09  m = 1162261467  ok=True  ratio=0.9831
+  7.1*27*16*54.01*6900 = 1.143050e+09 < m: True
+  unit r<=81: 7.1*800*161*729 = 6.666559e+08 <= m: True
+  G=27: 7.1*27*16*53*235 = 3.820198e+07 < m: True
+  two centres fit: True
+  both lengths >= E: (E-1)+(m//9+4) < L : True;  m/27+4 < E: True
+  inactive theta >= 0.000699 (>.00069: True)
+e=20 m=3486784401 E=309626455 T=154813225 T/m=0.0444000 T>=.04439m:True
+  second->first test: 7.1*27*16*372546 = 1.142673e+09  m = 3486784401  ok=True  ratio=0.3277
+  7.1*27*16*54.01*6900 = 1.143050e+09 < m: True
+  unit r<=81: 7.1*800*161*729 = 6.666559e+08 <= m: True
+  G=27: 7.1*27*16*53*235 = 3.820198e+07 < m: True
+  two centres fit: True
+  both lengths >= E: (E-1)+(m//9+4) < L : True;  m/27+4 < E: True
+  inactive theta >= 0.000699 (>.00069: True)
+== section 3 numerics (sin bounds), at m = 3^19 ==
+  unit 800: r^(3/4)/(.04439*3.14*sqrt(g)) = 764.51
+  nonunit 6900: r^(3/4)/(.04439*3.14*sqrt(g)) = 6880.56
+  B_T(243)~1/sqrt(243) = 0.064150; 1/sqrt(2187) = 0.021383; 1/sqrt(3^11) = 0.002376; 1/sqrt(3^10)=0.004115
+  Lemma 9 mass d=1: 5.5069
+  Lemma 9 mass d=27: 17.5618
+  unit cost: 0.46108  -> D_T >= 0.0389
+  |Z|_m from D_T>=.038: 36.80
+  nonunit cost: 0.44152
+  .45+53*.00094 = 0.49982;  |jZ|_m bound 234.00
+  1/(3.14*.04439) = 7.1744;  .45+1.65*(7.18/45)^2 = 0.49201; sum i^-2 to 53 = 1.6262
+  r<=3^9 bound: 2.186e-04;  .0042*45.1 = 0.1894
+== section 4 table (own) ==
+  retained: [(3, 1, 1), (3, 2, 1), (9, 1, 1), (9, 1, 2), (9, 1, 4), (9, 1, 5), (9, 2, 1), (9, 2, 5), (9, 4, 1), (9, 5, 1), (9, 5, 2), (9, 5, 4), (9, 7, 1), (9, 7, 2), (9, 8, 1), (9, 10, 1)]
+  closest to .3: [(9, 11, 1, 0.286586), (9, 11, 2, 0.286586), (9, 2, 5, 0.315005), (9, 7, 4, 0.261265), (9, 4, 5, 0.254161)]
+  equals PROOF table: True  missing: set()  extra: set()
+  S (as +-) = [1, 2, 4, 5, 35, 49, 61, 73, 91, 97, 98, 104, 119, 121]  size 28
+  equals PROOF S: True
+== section 5 local test, directly mod 243 ==
+  roots mod 81: [1, 16, 25, 31, 40, 41, 50, 56, 65, 80]
+  pairs mod 243 (A,C) agreeing mod 3, differing mod 9: 288 (= 32.0 pairs mod 81)
+  pass Z7: 90 (mod 81 classes: 10)
+  pass Z7 and Z1: 0  []
+  pass Z1 alone (mod 81 pairs): 10
+  Z7 mod 243 depends on (A,C) mod 81 only: True
+== positive control trace: c = 2m/3+3, C = 2*3^(e-2)+1 ==
+  e=19: C mod 81 = 1, C^3 mod m = 774840979 (2m/3+1 = 774840979), |9Z|_m = 9, C^3 mod 243 in S: True
+   partner A mod 81, (Z7 in S, Z1 in S): [(16, False, False), (25, False, True), (31, False, True), (40, True, False)]
+  e=20: C mod 81 = 1, C^3 mod m = 2324522935 (2m/3+1 = 2324522935), |9Z|_m = 9, C^3 mod 243 in S: True
+   partner A mod 81, (Z7 in S, Z1 in S): [(16, False, False), (25, False, True), (31, False, True), (40, True, False)]

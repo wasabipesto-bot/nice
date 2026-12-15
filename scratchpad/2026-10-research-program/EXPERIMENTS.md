@@ -5,6 +5,66 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6R.3 Conjecture 6, constructive form as pinned: the program part as a CONDITIONAL theorem, in Lean and audited; `conj6constructive` is equivalent to roots at nineteen exponents k < 29; the pinned `conj6constructive` is NOT proved (2026-12-15, audit passed 15:39 UTC; ivory and eventeo; `F6P/`)
+
+- **Statements** (`F6P/conj6p/`, library `F6P`, on top of `F6R/conj6r` and `F6X/conj6x`):
+  `F6P.conj6constructive_of_small`: if every member 2ᵏ of the pinned family with k < 36 (25 exponents) has a root
+  n ∈ I(2ᵏ) with 3·2ᵏ ≤ 4·distinctLetters(2ᵏ, n), then `Niceness.conj6constructive`; `F6P.conj6constructive_of_small29`:
+  the same with k < 29 (nineteen exponents; 29–35 discharged by C6A.3). The conclusion is the pinned constant itself.
+  The audit also compiled the converse, so `conj6constructive` is **equivalent** to the existence of roots at those
+  nineteen exponents. Axioms `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. C = 5191, exponent 3.
+- **The program** (the audit's wording): `progP (storedRoot h)`, a table of 25 stored numbers in front of F6R's audited
+  program, which is unchanged and relocated to offset 203. For k < 36 the stored numbers are chosen from the
+  hypothesis, so the program is a table of 25 stored roots, not a computation of them: existence only, no algorithm.
+  This is within the letter of the pinned statement, which bounds nothing about the program's size. For k ≥ 36 it is
+  the audited program of C6R.2, unchanged.
+- **Package:** four modules (Dispatch, Main, Small29, Probe), 501 lines; build head `96963fd` (from the prover's
+  log, as the audit reports it; the package's own `NOTES.md` left its build table and git head as placeholders and
+  is not published).
+- **Audit** (`F6P/conj6p/AUDIT.md`, evidence `F6P/conj6p-audit/`; PASSED): rebuilt on a separate checkout from an
+  empty build directory, one module at a time; every module, `Check.lean` and `leanchecker` (one module per process)
+  exit 0; no `sorry`; the statements are kernel-identical to the auditor's own transcriptions; conj6r, conj6x and
+  conj6a not rebuilt or edited; the auditor's own interpreter ran the program with stand-in roots of the largest
+  admissible size. **Not checked:** the proofs line by line (the kernel is the evidence); no run with any real root for
+  k < 36; no run at any k ≥ 36.
+- **What is left for the unconditional theorem:** of the nineteen exponents, thirteen have audited kernel-checked roots
+  (every admissible k ≤ 19; k = 9, 10 by contributed Lean checked here); six are open in Lean: 21, 22, 23, 25, 26, 27.
+- **Trust:** Lean, audited once; a conditional theorem, not `conj6constructive`; no human has read it.
+
+## C12.36 Conjecture 12, b − 1 = 4·3^j: no nice two-run number for every j ≥ 29: a contributed written proof (Lumen, pull request 50), checked three times here (2026-12-15; `contrib/lumen/mixed-ends/`, `contrib-checks/pr50/`)
+
+- **Theorem** (the referees' statement): for every j ≥ 29 and b = 4·3^j + 1 there is no nice two-run number
+  [a]^u[c]^v. Written proof only; nothing for j ≤ 28 (claimed by the contributor, issue 51; j ≤ 13 lies inside the
+  exact run to 16,000,000); nothing for other rows 2^i·3^j. It does not use the exact run.
+- **Binding inequality:** 7.1·36²·2592·B·1.1·10⁷ ≈ 2.62·10¹⁴ ≤ m; margin 4.6 % at j = 29; fails at j = 28.
+- **New in kind:** with C12.35, the first results on conjecture 12 for rows of bases whose b − 1 has no large prime factor, the part where our own
+  route was closed (C12.14; that entry's "fails as a route" concerned the per-base cover check, not these arguments).
+- **Readings:** referees A, B and C: PROVED AS STATED, no gap; the third readings opened the proofs of the cited lemmas (XII5 Lemmas 1–9, XII8 Lemmas 1–3, XII14 §2, XII2 §0) and
+  found no hidden use of primality in the parts used (XII8 Lemma 3(c) and XII14 §2 Step 2 need a prime; neither is
+  used, the second is replaced correctly).
+- **Trust:** a written proof by an outside contributor, read three times independently here, no gap; the contributed
+  scripts were not run; not formalised; no human has read it. It rests on our earlier written results it cites (XII5,
+  XII8, XII14 §2, XII2 §0, as above). Contributed by Lumen.
+
+## C12.35 Conjecture 12, b − 1 = 3^e: no nice two-run number for every e ≥ 16 (e ≥ 19 written, e = 16, 17, 18 by exhaustive computation re-run here): a contributed proof (Lumen, pull request 48), checked three times here (2026-12-15; `contrib/lumen/ternary-ends/`, `contrib-checks/pr48/`)
+
+- **Theorem** (the referees' statement): if b − 1 = 3^e with e ≥ 16, base b has no nice two-run number. e ≥ 19 by the
+  written proof; e = 16, 17, 18 by an exhaustive check (every unit has both ends below ⌈0.0888m⌉, every digit with
+  v₃ = 1 its high end; square periods for the rest), re-run here with independent programs: e = 16 by two programs,
+  e = 17 and e = 18 by one (`contrib-checks/pr48/RUNS-E17-E18.md`: at e = 18, 4 of 602,654,094 windows needed a
+  larger search cap and were re-run with it; all certified). Not a short-end claim: a digit divisible by 3 exactly once
+  can have a long low end (up to m/9 + 1). Nothing for e ≤ 15 (inside the exact run). It does not use the exact run.
+- **Binding inequality:** 7.1·27·16·54.01·6900 ≈ 1.143·10⁹ < 3^19 (margin 1.7 %); fails at e = 18.
+- **New in kind:** with C12.36, the first results on conjecture 12 for rows of bases whose b − 1 has no large prime factor, the part where our own
+  route was closed (C12.14; that entry's "fails as a route" concerned the per-base cover check, not these arguments).
+- **Readings:** referees A, B and C (C on the written part, e ≥ 19): PROVED AS STATED, no gap; the third readings opened the proofs of the cited lemmas (XII5 Lemmas 1–9, XII8 Lemmas 1–3, XII14 §2, XII2 §0) and
+  found no hidden use of primality in the parts used (XII8 Lemma 3(c) and XII14 §2 Step 2 need a prime; neither is
+  used, the second is replaced correctly).
+- **Trust:** a written proof by an outside contributor, read three times independently here, no gap, with an
+  exhaustive computation for e = 16, 17, 18 re-run here by independent programs (e = 17, 18 by one program each); the
+  contributed scripts were not run; not formalised; no human has read it. It rests on our earlier written results it
+  cites (as above). Contributed by Lumen.
+
 ## C6A.3 Conjecture 6, constructive form: the root property for every admissible k ≥ 29 (was 36), in Lean and audited: `F6X.conj6_constructive_29`; new exponents exactly 29, 30, 31, 33, 34, 35 (2026-12-15 13:38–15:05 UTC; ivory and eventeo; `F6X/`)
 
 - **Statement** (`F6X/conj6x/F6X/Main.lean`): `F6X.conj6_constructive_29 : ∀ k : ℕ, 29 ≤ k → ¬ 4 ∣ k → F6A.root k ∈
@@ -271,6 +331,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   Lean statement); `fst_fConsts` is a tautology (harmless); the blueprint's §0 lists too few k with s = 0 (s = 0 for
   every k ≤ 11 and k = 13, 17, 21); a test running loop 7 at k ≥ 38, k ≡ 2 (mod 4) will not finish. The last two
   have a dated note in the blueprint; no Lean file was edited.
+- **Since** (2026-12-15): the pinned statement is reduced in Lean to roots at k = 21, 22, 23, 25, 26, 27 (C6R.3, a conditional
+  theorem; the program for k < 36 is a table of stored roots).
 
 ## C12.27 Conjecture 12: a second, independent exact search above b = 10⁵, run on 5,309 bases; no nice two-run number there, in agreement with the published record (2026-12-15 02:57–05:50 UTC; eventeo; `REVERIFY/2026-12-15-c12-second-implementation.md`, `REVERIFY/c12-second/`)
 
@@ -1134,6 +1196,8 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
 - **Verdict** (rule fixed in `SKETCH.md` before any run): **fails** as a route (below half of the bases closed);
   usable as a pre-filter before the all-digit program. Reflection-progression certificates cannot reach m with no
   divisor in about [30, √m/6].
+- **Since** (2026-12-15): the rows b − 1 = 3^e (e ≥ 16) and 4·3^j (j ≥ 29) are settled by contributed proofs
+  (C12.35, C12.36). This entry's "fails as a route" concerned the per-base cover check, not those arguments.
 
 ## C12.13 Conjecture 12 for b = 9M + 1, M prime ≥ 10⁶: Theorems A, B, D and C, written and checked once, with computations; the bases 111,119 ≤ M ≤ 999,983 not run (2026-12-14 10:36–14:07 UTC; ivory and eventeo; `PUSH24/XII10/`)
 
