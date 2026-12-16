@@ -1,0 +1,186 @@
+# 1001<=m<=10^6: 28301 end-passing ordered pairs in 16053 bases
+
+## families by (g,d,Q,tau) of a and of c (count)
+  6294  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,-8)
+  3487  a:(g,d,Q,tau)=(4,4,1,8)  c:(g,d,Q,tau)=(4,4,1,-8)
+  3373  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,8)
+  2072  a:(g,d,Q,tau)=(4,4,1,-16)  c:(g,d,Q,tau)=(4,4,1,-8)
+  2022  a:(g,d,Q,tau)=(4,4,1,16)  c:(g,d,Q,tau)=(4,4,1,-8)
+  1845  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,16)
+  1755  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,-16)
+  1618  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(4,8,1,-8)
+   859  a:(g,d,Q,tau)=(4,8,1,8)  c:(g,d,Q,tau)=(4,8,1,-8)
+   768  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(4,8,1,8)
+   564  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,24)
+   532  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,-24)
+   528  a:(g,d,Q,tau)=(4,4,1,24)  c:(g,d,Q,tau)=(4,4,1,-8)
+   528  a:(g,d,Q,tau)=(4,4,1,-24)  c:(g,d,Q,tau)=(4,4,1,-8)
+   310  a:(g,d,Q,tau)=(4,4,1,8)  c:(g,d,Q,tau)=(4,4,1,8)
+   153  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(4,8,1,-24)
+   153  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(4,8,1,24)
+   136  a:(g,d,Q,tau)=(4,8,2,-16)  c:(g,d,Q,tau)=(4,8,1,-8)
+   133  a:(g,d,Q,tau)=(4,4,1,-16)  c:(g,d,Q,tau)=(4,4,1,16)
+   128  a:(g,d,Q,tau)=(4,8,1,-24)  c:(g,d,Q,tau)=(4,8,1,-8)
+   117  a:(g,d,Q,tau)=(4,8,1,24)  c:(g,d,Q,tau)=(4,8,1,-8)
+    87  a:(g,d,Q,tau)=(4,4,1,-16)  c:(g,d,Q,tau)=(4,4,1,8)
+    86  a:(g,d,Q,tau)=(4,4,1,16)  c:(g,d,Q,tau)=(4,4,1,8)
+    81  a:(g,d,Q,tau)=(4,4,1,8)  c:(g,d,Q,tau)=(4,4,1,-16)
+    80  a:(g,d,Q,tau)=(4,4,1,8)  c:(g,d,Q,tau)=(4,4,1,16)
+    80  a:(g,d,Q,tau)=(4,4,1,16)  c:(g,d,Q,tau)=(4,4,1,-16)
+    73  a:(g,d,Q,tau)=(3,3,1,9)  c:(g,d,Q,tau)=(3,3,1,-9)
+    70  a:(g,d,Q,tau)=(3,3,1,-9)  c:(g,d,Q,tau)=(3,3,1,9)
+    46  a:(g,d,Q,tau)=(9,9,2,27)  c:(g,d,Q,tau)=(9,9,2,-27)
+    38  a:(g,d,Q,tau)=(9,9,2,-27)  c:(g,d,Q,tau)=(9,9,2,27)
+    35  a:(g,d,Q,tau)=(4,4,1,16)  c:(g,d,Q,tau)=(4,4,1,16)
+    35  a:(g,d,Q,tau)=(4,4,1,-16)  c:(g,d,Q,tau)=(4,4,1,-16)
+    26  a:(g,d,Q,tau)=(3,3,1,9)  c:(g,d,Q,tau)=(3,3,1,9)
+    22  a:(g,d,Q,tau)=(3,3,1,-9)  c:(g,d,Q,tau)=(3,3,1,-9)
+    21  a:(g,d,Q,tau)=(9,9,2,-27)  c:(g,d,Q,tau)=(9,9,2,-27)
+    16  a:(g,d,Q,tau)=(9,9,2,27)  c:(g,d,Q,tau)=(9,9,2,27)
+    15  a:(g,d,Q,tau)=(4,8,1,8)  c:(g,d,Q,tau)=(4,8,1,8)
+     8  a:(g,d,Q,tau)=(4,4,1,24)  c:(g,d,Q,tau)=(4,4,1,8)
+     7  a:(g,d,Q,tau)=(4,4,1,-16)  c:(g,d,Q,tau)=(4,4,1,24)
+     6  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,-32)
+     6  a:(g,d,Q,tau)=(4,4,1,16)  c:(g,d,Q,tau)=(4,4,1,24)
+     5  a:(g,d,Q,tau)=(4,4,1,-16)  c:(g,d,Q,tau)=(4,4,1,-24)
+     5  a:(g,d,Q,tau)=(4,4,1,32)  c:(g,d,Q,tau)=(4,4,1,-8)
+     5  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,32)
+     5  a:(g,d,Q,tau)=(4,4,1,16)  c:(g,d,Q,tau)=(4,4,1,-24)
+     5  a:(g,d,Q,tau)=(4,4,1,-24)  c:(g,d,Q,tau)=(4,4,1,8)
+     4  a:(g,d,Q,tau)=(4,4,1,8)  c:(g,d,Q,tau)=(4,4,1,24)
+     4  a:(g,d,Q,tau)=(4,4,1,8)  c:(g,d,Q,tau)=(4,4,1,-24)
+     3  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(8,8,2,-64)
+     3  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(8,8,2,64)
+     3  a:(g,d,Q,tau)=(4,4,1,-32)  c:(g,d,Q,tau)=(4,4,1,-8)
+     3  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,2,16)
+     3  a:(g,d,Q,tau)=(4,4,1,24)  c:(g,d,Q,tau)=(4,4,1,16)
+     2  a:(g,d,Q,tau)=(8,8,2,-64)  c:(g,d,Q,tau)=(4,8,1,-8)
+     2  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(4,8,2,-16)
+     2  a:(g,d,Q,tau)=(1,1,1,109)  c:(g,d,Q,tau)=(3,3,1,9)
+     2  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,2,-16)
+     2  a:(g,d,Q,tau)=(4,8,1,8)  c:(g,d,Q,tau)=(4,8,1,-24)
+     1  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,40)
+     1  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,1,-40)
+     1  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(1,1,1,-3)
+     1  a:(g,d,Q,tau)=(1,1,1,-64)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,4,37)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,1,5)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,1,47)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,27,3)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,11,17)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(3,3,3,-9)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(3,3,1,27)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,5,-38)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,3,72)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(4,4,2,-32)
+     1  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(1,1,14,-2)
+     1  a:(g,d,Q,tau)=(4,4,1,-8)  c:(g,d,Q,tau)=(1,1,7,-43)
+     1  a:(g,d,Q,tau)=(3,3,1,-9)  c:(g,d,Q,tau)=(3,3,1,-18)
+     1  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(1,1,7,5)
+     1  a:(g,d,Q,tau)=(1,1,5,-23)  c:(g,d,Q,tau)=(4,4,1,8)
+     1  a:(g,d,Q,tau)=(1,1,5,-23)  c:(g,d,Q,tau)=(4,4,1,-8)
+     1  a:(g,d,Q,tau)=(8,8,2,64)  c:(g,d,Q,tau)=(4,8,1,-8)
+     1  a:(g,d,Q,tau)=(1,1,12,3)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,1,-16)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(1,1,1,-28)  c:(g,d,Q,tau)=(3,3,1,9)
+     1  a:(g,d,Q,tau)=(4,8,1,-8)  c:(g,d,Q,tau)=(1,1,3,49)
+     1  a:(g,d,Q,tau)=(4,8,2,-16)  c:(g,d,Q,tau)=(4,8,1,8)
+     1  a:(g,d,Q,tau)=(4,4,2,16)  c:(g,d,Q,tau)=(4,4,1,-8)
+     1  a:(g,d,Q,tau)=(4,4,1,24)  c:(g,d,Q,tau)=(4,4,1,-16)
+     1  a:(g,d,Q,tau)=(4,8,1,8)  c:(g,d,Q,tau)=(4,8,1,24)
+     1  a:(g,d,Q,tau)=(4,4,1,-24)  c:(g,d,Q,tau)=(4,4,1,-16)
+
+## (g_a, g_c) by decade of m
+(g_a,g_c) 10^3 10^4 10^5
+(1, 3)       13     0     0
+(1, 4)        2     0     0
+(3, 3)       15    31   148
+(4, 1)        5     0     0
+(4, 4)      647  3331 23979
+(4, 8)        6     0     0
+(8, 4)        3     0     0
+(9, 9)        0    13   108
+
+## shape of m (G = m / largest prime factor, when that prime exceeds sqrt m)
+ 24009  G=4
+  3964  G=8
+   178  G=3
+   121  G=9
+    29  G=6
+
+## pairs with a digit outside (S): 23
+  b=1029 a=1026 c=934 a:(4, 4, 1, -8, 1) c:(4, 4, 1, 40, 0) Ka=135 Jc=73
+  b=1053 a=1050 c=190 a:(4, 4, 1, -8, 1) c:(4, 4, 1, -40, 0) Ka=138 Jc=73
+  b=1085 a=1082 c=141 a:(4, 4, 1, -8, 1) c:(1, 1, 1, -3, 0) Ka=142 Jc=76
+  b=1102 a=35 c=72 a:(1, 1, 1, -64, 1) c:(3, 3, 1, 9, 0) Ka=79 Jc=159
+  b=1102 a=106 c=72 a:(1, 1, 4, 37, 0) c:(3, 3, 1, 9, 0) Ka=62 Jc=159
+  b=1102 a=389 c=72 a:(1, 1, 1, 5, 0) c:(3, 3, 1, 9, 0) Ka=62 Jc=159
+  b=1102 a=419 c=72 a:(1, 1, 1, 47, 0) c:(3, 3, 1, 9, 0) Ka=63 Jc=159
+  b=1102 a=427 c=72 a:(1, 1, 27, 3, 0) c:(3, 3, 1, 9, 0) Ka=62 Jc=159
+  b=1102 a=433 c=72 a:(1, 1, 11, 17, 0) c:(3, 3, 1, 9, 0) Ka=63 Jc=159
+  b=1102 a=799 c=72 a:(1, 1, 1, 109, 0) c:(3, 3, 1, 9, 0) Ka=63 Jc=159
+  b=1102 a=849 c=72 a:(3, 3, 1, 27, 1) c:(3, 3, 1, 9, 0) Ka=83 Jc=159
+  b=1102 a=953 c=72 a:(1, 1, 5, -38, 0) c:(3, 3, 1, 9, 0) Ka=64 Jc=159
+  b=1102 a=955 c=72 a:(1, 1, 3, 72, 0) c:(3, 3, 1, 9, 0) Ka=66 Jc=159
+  b=1102 a=991 c=72 a:(1, 1, 1, 109, 0) c:(3, 3, 1, 9, 0) Ka=62 Jc=159
+  b=1125 a=1122 c=343 a:(4, 4, 1, -8, 1) c:(1, 1, 14, -2, 0) Ka=147 Jc=79
+  b=1173 a=1170 c=911 a:(4, 4, 1, -8, 1) c:(1, 1, 7, -43, 0) Ka=153 Jc=82
+  b=1209 a=1206 c=627 a:(4, 8, 1, -8, 1) c:(1, 1, 7, 5, 0) Ka=158 Jc=88
+  b=1253 a=593 c=1054 a:(1, 1, 5, -23, 0) c:(4, 4, 1, 8, 1) Ka=102 Jc=154
+  b=1253 a=593 c=1250 a:(1, 1, 5, -23, 0) c:(4, 4, 1, -8, 1) Ka=102 Jc=154
+  b=1318 a=14 c=1005 a:(1, 1, 12, 3, 0) c:(3, 3, 1, 9, 0) Ka=86 Jc=179
+  b=1318 a=383 c=1005 a:(1, 1, 1, -16, 0) c:(3, 3, 1, 9, 0) Ka=85 Jc=179
+  b=1318 a=890 c=1005 a:(1, 1, 1, -28, 0) c:(3, 3, 1, 9, 0) Ka=88 Jc=179
+  b=1433 a=1430 c=1219 a:(4, 8, 1, -8, 1) c:(1, 1, 3, 49, 0) Ka=186 Jc=105
+
+## named digits (a, c): {('other', 'other'): 2834, ('other', 'm-2'): 13027, ('m-2', 'other'): 12440}
+
+## exclusion
+pairs with every split covered by a cross-end collision of forced digits: 28301 of 28301
+splits: total 252572358, covered 252572358, uncovered 0
+uncovered splits by class: A(within one end region)=0 B(cross-end incl. unforced)=0 C(middle)=0 nice=0
+max first-collision depth over splits, / sqrt(m): min 0.001 median 0.424 max 17.172
+  largest: [(8.97, 237629, 232926, 237626, 4375), (9.61, 285940, 220704, 237927, 5140), (11.09, 746668, 688785, 472848, 9582), (11.5, 743320, 642615, 190581, 9919), (17.17, 583109, 574434, 583106, 13113)]
+  type of the deepest first collision (a high, c low): {('cu', 'cu'): 8700, ('sq', 'sq'): 5485, ('cu', 'sq'): 7084, ('sq', 'cu'): 7032}
+
+## gap test (65): margin = G - alpha|tau_src|/Q_src - 2 h beta, per split; negative predicts a collision of the lemma type
+orientation 1 (source a high cube, target c low square)
+  splits 252572358; margin < 0 at 76; of these without a lemma-type collision: 0; lemma-type collision present at 164968685 splits, of which margin >= 0 (not predicted): 164968609
+  per-pair minimum margin: min -5.0981, 1% 1.0500, median 2.4000, max 2.4000; pairs with min < 0: 19
+  (h, G) counts: {(1, 1.0): 5, (3, 0.037): 1, (3, 0.0833): 1, (3, 0.1818): 1, (3, 0.3333): 1, (3, 0.4): 1, (3, 0.5): 1, (3, 1.0): 1, (3, 2.0): 7, (3, 3.0): 193, (4, 0.2): 2, (4, 2.0): 138, (4, 4.0): 27822, (8, 4.0): 6, (9, 4.5): 121}
+  pairs with a predicted split lacking a lemma-type collision: 0
+  KILL candidates (predicted split with no cross-end collision of any type): 0
+orientation 2 (source c low cube, target a high square)
+  splits 252572358; margin < 0 at 72; of these without a lemma-type collision: 0; lemma-type collision present at 153836867 splits, of which margin >= 0 (not predicted): 153836795
+  per-pair minimum margin: min -1.8811, 1% 1.0701, median 2.4000, max 2.4000; pairs with min < 0: 21
+  (h, G) counts: {(1, 1.0): 15, (3, 3.0): 194, (4, 0.1429): 2, (4, 0.2857): 1, (4, 0.3333): 1, (4, 1.0): 1, (4, 2.0): 8, (4, 4.0): 27955, (8, 4.0): 3, (9, 4.5): 121}
+  pairs with a predicted split lacking a lemma-type collision: 0
+  KILL candidates (predicted split with no cross-end collision of any type): 0
+
+## variant (66) (+2; only for targets whose tau/Q is not a rational cube)
+  orientation 1: splits with margin66 < 0: 14820, without lemma-type collision: 0; noncube-target pairs 5838, min margin66 -6.2371
+  orientation 2: splits with margin66 < 0: 9397, without lemma-type collision: 102; noncube-target pairs 6231, min margin66 -2.2997
+
+## pairs with a unit digit (g = 1): 20
+  b=1085 a=1082 c=141 a:(4, 4, 1, -8, 1) c:(1, 1, 1, -3, 0) Ka=142 Jc=76 L=217
+  b=1102 a=35 c=72 a:(1, 1, 1, -64, 1) c:(3, 3, 1, 9, 0) Ka=79 Jc=159 L=221
+  b=1102 a=106 c=72 a:(1, 1, 4, 37, 0) c:(3, 3, 1, 9, 0) Ka=62 Jc=159 L=221
+  b=1102 a=389 c=72 a:(1, 1, 1, 5, 0) c:(3, 3, 1, 9, 0) Ka=62 Jc=159 L=221
+  b=1102 a=419 c=72 a:(1, 1, 1, 47, 0) c:(3, 3, 1, 9, 0) Ka=63 Jc=159 L=221
+  b=1102 a=427 c=72 a:(1, 1, 27, 3, 0) c:(3, 3, 1, 9, 0) Ka=62 Jc=159 L=221
+  b=1102 a=433 c=72 a:(1, 1, 11, 17, 0) c:(3, 3, 1, 9, 0) Ka=63 Jc=159 L=221
+  b=1102 a=799 c=72 a:(1, 1, 1, 109, 0) c:(3, 3, 1, 9, 0) Ka=63 Jc=159 L=221
+  b=1102 a=953 c=72 a:(1, 1, 5, -38, 0) c:(3, 3, 1, 9, 0) Ka=64 Jc=159 L=221
+  b=1102 a=955 c=72 a:(1, 1, 3, 72, 0) c:(3, 3, 1, 9, 0) Ka=66 Jc=159 L=221
+  b=1102 a=991 c=72 a:(1, 1, 1, 109, 0) c:(3, 3, 1, 9, 0) Ka=62 Jc=159 L=221
+  b=1125 a=1122 c=343 a:(4, 4, 1, -8, 1) c:(1, 1, 14, -2, 0) Ka=147 Jc=79 L=225
+  b=1173 a=1170 c=911 a:(4, 4, 1, -8, 1) c:(1, 1, 7, -43, 0) Ka=153 Jc=82 L=235
+  b=1209 a=1206 c=627 a:(4, 8, 1, -8, 1) c:(1, 1, 7, 5, 0) Ka=158 Jc=88 L=242
+  b=1253 a=593 c=1054 a:(1, 1, 5, -23, 0) c:(4, 4, 1, 8, 1) Ka=102 Jc=154 L=251
+  b=1253 a=593 c=1250 a:(1, 1, 5, -23, 0) c:(4, 4, 1, -8, 1) Ka=102 Jc=154 L=251
+  b=1318 a=14 c=1005 a:(1, 1, 12, 3, 0) c:(3, 3, 1, 9, 0) Ka=86 Jc=179 L=264
+  b=1318 a=383 c=1005 a:(1, 1, 1, -16, 0) c:(3, 3, 1, 9, 0) Ka=85 Jc=179 L=264
+  b=1318 a=890 c=1005 a:(1, 1, 1, -28, 0) c:(3, 3, 1, 9, 0) Ka=88 Jc=179 L=264
+  b=1433 a=1430 c=1219 a:(4, 8, 1, -8, 1) c:(1, 1, 3, 49, 0) Ka=186 Jc=105 L=287
+
+## congruence-passing splits: 670; nice: 0

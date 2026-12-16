@@ -1,0 +1,29 @@
+bar ALPHA = 0.075; Q1 = 80, kappa = 400, pass 1 (a0, beta, gamma) = (0.026, 0.012, 0.009); pass 2 rho = 0.0005, beta = gamma = 0.26 S, nu = 0.03 S
+L1 | pass 1, g =  2 (d <=  2) | least m 8.849e+16
+L1 | pass 1, g =  3 (d <=  3) | least m 1.066e+16
+L1 | pass 1, g =  4 (d <=  8) | least m 4.205e+15
+L1 | pass 1, g =  5 (d <=  5) | least m 6.706e+14
+L1 | pass 1, g =  6 (d <=  6) | least m 2.488e+14
+L1 | pass 1, g =  7 (d <=  7) | least m 9.780e+13
+L1 | pass 1, g =  8 (d <=  8) | least m 3.130e+13
+L1 | pass 1, g =  9 (d <= 27) | least m 7.062e+13
+L1 | pass 1, g = 10 (d <= 10) | least m 1.274e+13
+L1 | pass 1, g = 11 (d <= 11) | least m 7.122e+12
+L1 | pass 1, g = 12 (d <= 24) | least m 7.713e+12
+L1 | pass 1, g = 13 (d <= 13) | least m 2.151e+12
+L2 | pass 2, g =  2: worst case Q in [6,6], u in [2,2] | least m 6.596e+19
+L2 | pass 2, g =  3: worst case Q in [4,4], u in [6,6] | least m 4.684e+17
+L2 | pass 2, g =  4: worst case Q in [6,6], u in [2,2] | least m 3.091e+18
+L2 | pass 2, g =  5: worst case Q in [2,2], u in [10,10] | least m 5.607e+14
+L2 | pass 2, g =  6: worst case Q in [4,4], u in [6,6] | least m 1.409e+16
+L2 | pass 2, g =  7: worst case Q in [4,4], u in [7,7] | least m 1.426e+13
+L2 | pass 2, g =  8: worst case Q in [6,6], u in [2,2] | least m 3.408e+16
+L2 | pass 2, g =  9: worst case Q in [4,4], u in [6,6] | least m 3.948e+15
+L2 | pass 2, g = 10: worst case Q in [2,2], u in [10,10] | least m 3.752e+13
+L2 | pass 2, g = 11: worst case Q in [25,80], u in [16,400] | least m 1.079e+12
+L2 | pass 2, g = 12: worst case Q in [4,4], u in [6,6] | least m 5.332e+14
+L2 | pass 2, g = 13: worst case Q in [25,80], u in [16,400] | least m 6.017e+11
+L2 | 579 cases
+least threshold for passes 1 and 2 at the bar 3/40: all g >= 2: 6.596e+19; g in {3,4,7,8,9,11,12,13} (5 does not divide m, m != 2 mod 4): 3.091e+18
+L6 | two-dimensional pruning at M = 1e+20: classes allowed by 2Q + u <= 13: 68; excluded: 43; surviving: 25; failures: 0
+L6 | SURVIVING (g, Q, |tau|, why): [(2, 1, 8, 'cube 2/1, r0 <= 86'), (2, 2, 16, 'cube 2/1, r0 <= 7'), (2, 4, 4, 'cube 1/2, r0 <= 7'), (3, 1, 9, 'arc'), (3, 1, 27, 'cube 3/1, r0 <= 5'), (4, 1, 8, 'arc*'), (4, 1, 16, 'arc'), (4, 1, 24, 'arc'), (4, 2, 16, 'cube 1/1, r0 <= 97'), (4, 3, 24, 'cube 1/1, r0 <= 18'), (5, 1, 25, 'arc'), (6, 1, 36, 'arc'), (7, 1, 49, 'arc'), (8, 1, 64, 'arc*'), (9, 1, 27, 'arc*'), (9, 1, 54, 'arc'), (9, 1, 81, 'arc'), (9, 2, 27, 'arc'), (9, 2, 54, 'arc*'), (9, 3, 27, 'arc'), (10, 1, 100, 'arc'), (11, 1, 121, 'arc'), (12, 1, 72, 'arc'), (12, 2, 72, 'arc'), (12, 3, 72, 'arc')]

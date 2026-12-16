@@ -53,7 +53,7 @@ progress are being worked on here: ask in an issue before duplicating them. Issu
 
 ## Building the Lean packages
 
-Requirements, the same for all twenty-five packages:
+Requirements, the same for all twenty-seven packages:
 - Toolchain `leanprover/lean4:v4.36.0` (each package's `lean-toolchain`).
 - Mathlib tag `v4.36.0`; the manifests pin commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 - The conjectures repository `danstoyell/nice_numbers_research`, commit `7eb2feab5b3d1cc61ca5d67cc75c25ead954cc6c`,
@@ -64,6 +64,11 @@ Packages whose dependencies resolve as published (no local path, or `../` paths 
 - `LEAN7/pkg` (no local path);
 - `F6W2/conj6w2` (no local path; built like `F6W/conj6w`, file by file with its `build.sh`; the k = 15 file needs
   about 8.3 GB of memory, most of it the loaded Mathlib);
+- `F6FULL/conj6full` (no lakefile: its `build.sh` compiles the assembly against the built `F6A/conj6a`, `F6R/conj6r`,
+  `F6X/conj6x`, `F6P/conj6p`, `F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k` and `F6K2/conj6k2-27` through an explicit search
+  path; see its `NOTES.md` and `AUDIT.md`);
+- `F6K2/conj6k2-27` (no local path; the extension of `F6K2/conj6k2-26` by k = 27, built like it; about 10.1 GiB per
+  step and about 53 GB of build products for all six large exponents; `LEAN_NAT_MAX_SIZE` raised);
 - `F6K2/conj6k2-26` (no local path; the extension of `F6K2/conj6k2` by k = 26, built like it; at k = 26 it needs
   about 8.6 GiB per step, leaves 8.6 GB of build products, and needs `LEAN_NAT_MAX_SIZE` raised, as in its `build.sh`
   and `AUDIT.md`);
@@ -148,6 +153,6 @@ What each package needs (package: its `../` paths):
 
 Dependencies reached through a link (for example `F5/conj10` needs `../weyl-top`) resolve through the same links.
 
-**Unfinished (statements with `sorry`; not among the twenty-five above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
+**Unfinished (statements with `sorry`; not among the twenty-seven above):** `F6R/lean` (an assessment's scratch package: `Restricted.lean` with `sorry`, and kernel-cost probes; no local path).
 None of this has been built in the published layout. Each package's `AUDIT.md`, where present, records the build
 that was audited.

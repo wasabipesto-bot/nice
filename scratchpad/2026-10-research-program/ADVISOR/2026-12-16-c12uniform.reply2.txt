@@ -1,0 +1,26 @@
+Thank you. I tested what could be tested by exact computation. Results first, then one sharper request.
+
+WHAT I CHECKED
+
+1. Your family (Section 1). For every n with P = 700n² + 510n + 93 prime and 4P + 1 ≤ 2·10⁷ (18 values: n = 1, 5, 7, 8, 10, 11, 17, 25, 35, 40, 43, 55, 56, 59, 70, 73, 76, 82), a = 2z satisfies a³ ≡ 8 and c = m − 2 satisfies c³ ≡ −8 (mod 4m), and b ≡ 3 (mod 5). Exact ends at n = 5, 7, 8, 10, 11, 17, 25, 35: K(a) ≥ m/10, J(c) ≥ m/10 and K(a) + J(c) ≥ L in every case (e.g. b = 1,801,373: K(a) = 222,072, J(c) = 225,169, L = 360,275). The high cube digits of a are 0, 14(z − 1), ...; the leading 0 is not a forced digit, and 14(z − 1) = 4k + 8 is the low square digit of c at position k = (14(z − 1) − 8)/4 (e.g. 5,236 at position 1,307 for b = 80,573), far inside every admissible v. Confirmed. I should have said: we already knew that end-passing pairs exist (16,053 bases up to 10⁶ have one, all with m = G·P, G ∈ {3, 4, 6, 8, 9}), and the existing exclusion of the class "x³ ≡ ±8, ±16 with g = 4" is exactly a cross-end collision theorem. So your correction of the pair conclusion is right; the target is "no nice word", with cross-end collisions part of it.
+
+2. Lemma (5) (the resultant step): 19,997 random exact cases (m up to 10⁶, q ≤ 50, |l|, |n| ≤ 50, r the least positive integer with m | r(lX + ngx)): 0 failures. The bound (9) for the Fejér average of e(aC(k,2)/r + βk): 400 random cases with T ≥ r, largest ratio to 1/√r + 4√r/T is 0.83. Both confirmed.
+
+3. Part B on the whole database (80,025 ends ≥ m/10, bases to 10⁶), with primitive QX = gmA + τ, Q ≤ 30, centred mod gm, best Q·|τ|:
+- (S) holds for all 80,025: g ∈ {3, 4, 9}, Q ≤ 2, |τ| ≤ 8d, modulo gm. The strengthening to modulus gm is confirmed.
+- τ/Q is a rational cube for 74,160 ends; not a cube for 5,865 (τ = ±9 with g = 3; τ = ±16 with g = 4; and a few others).
+- Law (16) with α = E/m: violated by 559 ends, all non-cube. For g = 4, τ = ±16 the excess E − (g − 2Q)m/|τ| is at most 6.5 positions at every size. For g = 3, τ = ±9 the excess is O(√m): its maximum over excess/√m is 1.19 (m < 10⁴), 1.87 (10⁴–10⁵), 3.02 (10⁵–10⁶), slowly growing; largest absolute case m = 223,206, x = 156,579, low end 26,226 = m/9 + 1,425. So (16) holds as α ≤ (g − 2Q)/|τ| + O(m^{-1/2}·something slowly growing), not with a bounded error in positions for that class.
+- Lower bar m/30 (411 ends in 334 bases 2^i·3^j·w): 88 violate (16) with α = E/m, and every one of the 88 is cube-degenerate (3x³ ≡ ±192 = 3·(±4)³, 2x³ ≡ −16, 4x³ ≡ ±108, 3x³ ≡ ±81). As you predicted.
+- H = denominator of (x − Z)/m for the cube-degenerate ends: H = 1 for 67,410 (x = m − 2, x = m − 3), H = 3 for 24 (x = 2m/3 ± 3), but also hundreds with H ≈ P (up to 249,973): these are the non-trivial cube roots of ±8 modulo P at m = 4P (your a = 2z is one). They satisfy (S) too, so they do not leave the dichotomy, but they show that "cube-degenerate" is not "small H".
+
+So: everything checkable is confirmed; nothing refuted. What is not tested: the square-address coordinates (2)–(3), the box/kernel ledger of 3.3, and the continuity step in 3.4 (you let k/m vary continuously across residue classes; the discrete version is not written).
+
+WHAT I ASK NOW (one request, depth over breadth)
+
+A. The dichotomy as a checkable lemma. Please write the proof of "(S) or (A)" in a form a referee can check line by line, with two changes if they are possible: (i) do not start from the Theorem C resonance (q0 ≤ 6.75·10⁵, |τ0| ≤ 2.2·10⁶): start from the box test itself, using the full region cut out by (1)–(2) instead of an inscribed box, so that the first resonance already has bounded Q and τ; (ii) write the discrete version of 3.4 (integer k on a residue class mod Q, the rounding, the subwindow). Give the constant ledger and the resulting threshold. Is 10¹⁵–10²⁰ reachable this way, and which single inequality binds?
+
+B. The (S) side, finished uniformly. In (S) the parameters are tiny: g ∈ {3, 4, 7, 8, 9}, Q ≤ 4, |τ| ≤ 8d modulo gm. Our data say the true end lengths in these classes obey a coset law: g = 4: end ≤ m/8 + O(1) for τ = ±8 (including the non-trivial cube roots); g = 9: ≤ m/9 + O(1); g = 3: ≤ m/9 + O(√m). Can your drifting-grid geometry, applied to the (S) parameters, give a uniform end bound of the form end ≤ c(g, Q, τ)·m + o(m) with c(g, Q, τ) < 1/5 − (the smallest other c), i.e. strong enough that any end-passing pair has both digits in an explicit finite list of (g, Q, τ) classes, each with its offset Z? And then: is there a uniform cross-end collision (like D_a(1) = 14(z − 1) in your family) for each pair of such classes, using only the residues of a and c modulo small numbers and the shape of the low square segment? State the first lemma precisely.
+
+C. The (A) side: can a digit be in (A) and not in (S) at all, for m above your threshold? If x = Am/H + Z with Z³ = τ0/q0 and H small, then x³ ≡ Z³ + 3Z²Am/H (mod m/H²-type terms); please say whether such a digit with an end ≥ m/10 can exist without satisfying (S), or give the mechanism that would make it exist.
+
+For each answer: a prediction we can test by exact computation at m ≤ 10⁷ (we can compute exact ends of every digit of any base up to about 1.6·10⁷ in seconds per base, and of selected digits in bases up to about 4·10⁹).

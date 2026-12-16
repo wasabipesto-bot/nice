@@ -50,7 +50,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 | 3 | many roots have distinct exterior letters and a disjoint cube middle | open; judged out of reach here | [section](#conjecture-3-distinct-exterior-letters) |
 | 4 | end-passing pairs listed in M^(2−δ) + Z operations | open; its claimed payoff does not follow | [section](#conjecture-4-listing-end-passing-pairs) |
 | 5 | k-nice numbers exist in a fixed base for all large k | proved in Lean (b ≥ 20); in writing for every b | [section](#conjecture-5-k-nice-numbers) |
-| 6 | some root has more than (1 − 1/e)·b distinct digits; constructive 3b/4 | proved in Lean (existence); constructive form reduced to k = 27 | [section](#conjecture-6-atypically-diverse-roots) |
+| 6 | some root has more than (1 − 1/e)·b distinct digits; constructive 3b/4 | proved in Lean (existence and constructive forms) | [section](#conjecture-6-atypically-diverse-roots) |
 | 7 | pandigital digit words have no Fourier bias beyond the digit sum | proved in Lean | [section](#conjecture-7-no-fourier-bias-in-pandigital-words) |
 | 8 | a near-miss ratio for (n, n²) lies in [½, 2] at bases 24, 26, 30 | true (counted, partly recounted) | [section](#conjecture-8-near-miss-ratio-for-n-and-its-square) |
 | 9 | pandigital cubes at bases 27, 28, 30 within 0.9–1.1 of 2,338.1 | true (counted, partly recounted) | [section](#conjecture-9-pandigital-cubes-at-bases-27-28-30) |
@@ -137,26 +137,33 @@ The short forms are paraphrases; the authoritative statements are on the conject
 
 - **Statement:** some root has more than (1 − 1/e)·b distinct digits among those of n² and n³; constructive form: a
   root with at least 3b/4 distinct digits in polynomial time for b = 2ᵏ (4 ∤ k).
-- **Status:** the existence form is proved in Lean; the pinned constructive statement `conj6constructive` is **not
-  proved**: it follows in Lean from a root at k = 27 (in progress here).
+- **Status:** both pinned statements are proved in Lean: the existence form `Niceness.conj6` and, since 2026-12-16,
+  the constructive form `Niceness.conj6constructive`.
 - **In Lean** (audited): the existence form as the conjectures repository's own statement `Niceness.conj6`, imported
-  unchanged; best constant in Lean θ = 0.6405 for every b ≥ 2^100 with b mod 5 ≠ 1 (`Edge.theta_I`). Constructive
-  form: the root property for every admissible k ≥ 29; kernel-checked roots at every admissible k ≤ 26 (at k = 9, 10
-  contributed Lean, checked here); the pinned `conj6constructive` restricted to k ≥ 36, with an explicit program,
-  C = 5190 and exponent 3; and the pinned statement reduced to the existence of a root at k = 27 (a conditional
-  theorem; its program for k < 36 is a table of stored roots).
+  unchanged; best constant in Lean θ = 0.6405 for every b ≥ 2^100 with b mod 5 ≠ 1 (`Edge.theta_I`). The constructive
+  form as `Conj6Full.conj6constructive : Niceness.conj6constructive` (`F6FULL/conj6full/`), assembled from a conditional
+  reduction (`F6P/`), kernel-checked roots at every admissible k ≤ 27 (k = 9, 10 by contributed Lean, checked here),
+  the root property for every admissible k ≥ 29, and the explicit program for k ≥ 36 (`F6R/`, C = 5190, exponent 3
+  there).
+- **What a reader must know about the constructive proof:** the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, unchanged at the present head
+  `2c578d2`), for the family b = 2ᵏ with k ≥ 3 and 4 ∤ k only; for the 25 exponents k < 36 the program is a table of
+  stored roots chosen from existence facts (existence only, no algorithm there, and the program cannot be printed from
+  the proof); for k ≥ 36 it is the explicit audited program (`F6R/`); C = 5191, exponent 3. It is checked by the Lean
+  kernel and by independent audits, by no human. Nothing has been submitted to the conjectures' author; whether it
+  counts as resolved there is his decision.
 - **In writing** (checked three times): the constructive form for every k ≥ 27 with 4 ∤ k and for k = 13, 17, 19.
 - **Contributed:** existence for every θ < 0.6707 and every θ < 1 − 3/(5e) = 0.7793 for all sufficiently large b (not
   evaluated; checked twice); constructive witnesses at k = 9, 10, 18, 21, 22, 23, 25, 26 (verified here).
-- **Computed:** witnesses at k = 3, 5, 6, 7, 11, 14, 15 (k = 11, 14, 15 each checked twice); so a root with at least 3b/4
+- **Computed:** witnesses at k = 3, 5, 6, 7, 11, 14, 15 (k = 11, 14, 15 each checked twice); a root with at least 3b/4
   distinct digits is known at every b = 2ᵏ of the family.
-- **Open:** in Lean, a root at k = 27; so the pinned `conj6constructive` is not proved.
+- **Open:** nothing for the two pinned statements. Still worth doing: an explicit program below 36, a human reading, and
+  Lean for the written constants θ < 0.7793.
 - **Read:** [`LEAN610/conj6/`](LEAN610/conj6/), [`PUSH24/E/edge/`](PUSH24/E/edge/), [`C6/PROOF.md`](C6/PROOF.md),
   [`C6C/`](C6C/), [`VIC2/`](VIC2/), [`ADVISOR/2026-12-14-c6c.md`](ADVISOR/2026-12-14-c6c.md), [`C6M/`](C6M/), [`C6T/`](C6T/),
-  [`C6A/`](C6A/), [`F6A/`](F6A/), [`F6X/`](F6X/), [`F6R/`](F6R/), [`F6P/`](F6P/), [`F6W/`](F6W/), [`F6W2/`](F6W2/), [`F6K/`](F6K/),
-  [`F6K2/`](F6K2/), [`contrib/lumen/c6-witnesses/`](contrib/lumen/c6-witnesses/), [`contrib-checks/pr6/`](contrib-checks/pr6/),
-  [`contrib/lumen/c6-perturb/`](contrib/lumen/c6-perturb/), [`contrib/lumen/long-prefix/`](contrib/lumen/long-prefix/),
-  [`contrib/lumen/middle-alphabet/`](contrib/lumen/middle-alphabet/).
+  [`C6A/`](C6A/), [`F6A/`](F6A/), [`F6X/`](F6X/), [`F6R/`](F6R/), [`F6P/`](F6P/), [`F6FULL/`](F6FULL/), [`F6W/`](F6W/),
+  [`F6W2/`](F6W2/), [`F6K/`](F6K/), [`F6K2/`](F6K2/), [`contrib/lumen/c6-witnesses/`](contrib/lumen/c6-witnesses/),
+  [`contrib-checks/pr6/`](contrib-checks/pr6/), [`contrib/lumen/c6-perturb/`](contrib/lumen/c6-perturb/),
+  [`contrib/lumen/long-prefix/`](contrib/lumen/long-prefix/), [`contrib/lumen/middle-alphabet/`](contrib/lumen/middle-alphabet/).
 
 ### Conjecture 7: no Fourier bias in pandigital words
 
@@ -231,14 +238,14 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Rows without a large prime factor** (contributed, checked twice or three times; computations re-run here):
   2^e: every e (e ≥ 24 contributed, the rest by our computations). 3^e: e ≥ 16 (e ≤ 15 inside the exact run to
   16,000,000; e ≤ 12 already covered by the verification to 10⁶). 4·3^j: j ≥ 14 (j ≤ 13 inside the exact run).
-  9·2^i: i ≥ 21 (i ≤ 20 inside the exact run). Claimed by the contributor: 3·2^i. Open: every other mixed row 2^i·3^j
-  and smooth bases in general.
+  9·2^i: i ≥ 21 (i ≤ 20 inside the exact run). 3·2^i: i ≥ 23 (i ≤ 22 inside the exact run). Claimed by the contributor:
+  a uniform treatment of 2^i·3^j. Open: every other mixed row 2^i·3^j and smooth bases in general.
 - **Verified ranges:** every base ≤ 1,000,000 (two programs to 10⁵; above 10⁵ a second program on 5,309 bases: every
   base 100,000–105,999, the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, and 100 random bases).
 - **Partial theorems (in writing):** M2, M3, MixGF, C.
 - **How checked, in short:** count to a bound; contributed written proofs, checked twice or three times (the explicit
-  bounds and the cofactors 4, 7, 8; 10^72,000 and the rows 2^e, 3^e, 4·3^j checked three times; the row 9·2^i twice,
-  its finite table a third time); Lean (prime b − 1, b ≥ 2²⁴; every b ≥ 10^5,592,406 + 1), audited; written proofs,
+  bounds and the cofactors 4, 7, 8; 10^72,000 and the rows 2^e, 3^e, 4·3^j checked three times; the rows 9·2^i and 3·2^i twice,
+  the finite table of 9·2^i a third time); Lean (prime b − 1, b ≥ 2²⁴; every b ≥ 10^5,592,406 + 1), audited; written proofs,
   checked three times (9·prime, 3·prime, the middle theorem, Theorem E), twice (M, M2, M3, MixGF, Theorem C, Theorem P
   with an exact computation, Theorem U) or once (the others).
 - **Beyond conjecture 12:** two contributed theorems on the number of runs of a nice number (bounded runs, run growth),
@@ -255,9 +262,9 @@ The short forms are paraphrases; the authoritative statements are on the conject
   [`contrib/lumen/eight-bridge/`](contrib/lumen/eight-bridge/), [`contrib/lumen/smooth-ends/`](contrib/lumen/smooth-ends/),
   [`contrib/lumen/ternary-ends/`](contrib/lumen/ternary-ends/), [`contrib/lumen/mixed-ends/`](contrib/lumen/mixed-ends/),
   [`contrib/lumen/mixed-bridge/`](contrib/lumen/mixed-bridge/), [`contrib/lumen/nine-dyadic/`](contrib/lumen/nine-dyadic/),
-  [`contrib/lumen/nine-bridge/`](contrib/lumen/nine-bridge/); checks: [`contrib-checks/pr4/`](contrib-checks/pr4/),
+  [`contrib/lumen/nine-bridge/`](contrib/lumen/nine-bridge/), [`contrib/lumen/three-dyadic/`](contrib/lumen/three-dyadic/); checks: [`contrib-checks/pr4/`](contrib-checks/pr4/),
   [`contrib-checks/pr12/`](contrib-checks/pr12/), [`contrib-checks/pr24/`](contrib-checks/pr24/), and `contrib-checks/pr32/`
-  to `contrib-checks/pr56/`.
+  to `contrib-checks/pr58/`.
 
 ## Side results
 
@@ -319,7 +326,7 @@ standards used here and how to build the Lean packages: [`CONTRIBUTING.md`](CONT
 | `PUSH24/XII7/` | conjecture 12, Theorem P (prime b − 1 ≥ 6,880,923): `PROOF.md`, `SKETCH.md`, `NOTES.md`, `check.py` with `lib7.py` and `check.out`, the exact computation for the primes below 14,287,922 (`gap.py`, `gap_6880923_14287922.out`, the raw file and run log), the middle experiment `mid.py` / `mid.out`, the independent check `CHECK.md` with `check2/` |
 | `PUSH24/CLT/` | the central limit theorem for the number of distinct digits: `PROOF.md` (first version `PROOF-v1.md`), `check.py`, the independent check `CHECK.md` with `check2/`, `NOTES.md` |
 | `C6A/`, `C6M/` | conjecture 6, constructive form: the block-reset theorem (every k ≥ 27) and the Mersenne-prime theorem, each with its checks |
-| `F6A/`, `F6X/`, `F6W/`, `F6W2/`, `F6K/`, `F6K2/`, `F6R/`, `F6P/` | conjecture 6 in Lean: the explicit root for k ≥ 36 (`conj6a`) and from k = 29 (`conj6x`, with its design `F6X/BLUEPRINT-F6X.md`), kernel-checked witnesses (`conj6w`; `conj6w2` for k = 11, 14, 15; `conj6k` for k = 17, 18, 19; `F6K2/conj6k2` for k = 21, 22, 23, 25, and its extension `F6K2/conj6k2-26` for k = 26), each with `AUDIT.md`; the pinned RAM statement restricted to k ≥ 36 (`F6R/conj6r`, with `AUDIT.md`), its design (`F6R/BLUEPRINT-F6R.md`) and the earlier assessment (`F6R/ASSESSMENT.md`; its scratch package `F6R/lean` is unfinished); the pinned statement reduced to roots below 29, now at k = 27 alone (`F6P/conj6p`, conditional, with `AUDIT.md`) |
+| `F6A/`, `F6X/`, `F6W/`, `F6W2/`, `F6K/`, `F6K2/`, `F6R/`, `F6P/`, `F6FULL/` | conjecture 6 in Lean: the explicit root for k ≥ 36 (`conj6a`) and from k = 29 (`conj6x`, with its design `F6X/BLUEPRINT-F6X.md`), kernel-checked witnesses (`conj6w`; `conj6w2` for k = 11, 14, 15; `conj6k` for k = 17, 18, 19; `F6K2/conj6k2` for k = 21, 22, 23, 25, and its extensions `F6K2/conj6k2-26` for k = 26 and `F6K2/conj6k2-27` for k = 27), each with `AUDIT.md`; the pinned RAM statement restricted to k ≥ 36 (`F6R/conj6r`, with `AUDIT.md`), its design (`F6R/BLUEPRINT-F6R.md`) and the earlier assessment (`F6R/ASSESSMENT.md`; its scratch package `F6R/lean` is unfinished); the pinned statement reduced to roots below 29 (`F6P/conj6p`, conditional, with `AUDIT.md`); the pinned `conj6constructive` itself (`F6FULL/conj6full`, with `AUDIT.md` and `conj6full-audit/`) |
 | `F12/`, `F12B/`, `F12C/` | conjecture 12 in Lean: prime b − 1 with b ≥ 2²⁴ (`conj12p`), every b ≥ 10^(10⁹) + 1 (`conj12b`) and every b ≥ 10^5,592,406 + 1 (`conj12c`), each with `AUDIT.md` |
 | `PUSH24/XII8/` … `PUSH24/XII14/` | conjecture 12: the middle theorem, the 9·prime and 3·prime families, the per-base cover check, Theorem U (every cofactor d ≥ 11); proofs, checks and computations |
 | `contrib-checks/` | the checks made here of each contribution, one directory per pull request |
@@ -356,11 +363,11 @@ machines' accounts). Some vocabulary:
 
 ## Reproducing
 
-- **Lean:** twenty-five packages (`LEAN7/pkg`, `LEAN610/conj10`, `LEAN610/conj6`, `LEANC/weyl-top`, `LEANC/digitsum-crude`,
+- **Lean:** twenty-seven packages (`LEAN7/pkg`, `LEAN610/conj10`, `LEAN610/conj6`, `LEANC/weyl-top`, `LEANC/digitsum-crude`,
   `LEANC/digitsum-exact`, `PUSH24/L/ladder`, `PUSH24/T/digitsum-low`, `PUSH24/E/edge`, `PUSH24/V/knice`, `F5/conj5`,
-  `F5B/conj5b`, `F5C/conj5c`, `F6A/conj6a`, `F6X/conj6x`, `F6R/conj6r`, `F6P/conj6p`, `F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k`, `F6K2/conj6k2`, `F6K2/conj6k2-26` (an extension of `F6K2/conj6k2`), `F12/conj12p`, `F12B/conj12b`, `F12C/conj12c`); their requirements, the symlinks that resolve their `../`
+  `F5B/conj5b`, `F5C/conj5c`, `F6A/conj6a`, `F6X/conj6x`, `F6R/conj6r`, `F6P/conj6p`, `F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k`, `F6K2/conj6k2`, `F6K2/conj6k2-26` and `F6K2/conj6k2-27` (extensions of `F6K2/conj6k2`), `F6FULL/conj6full`, `F12/conj12p`, `F12B/conj12b`, `F12C/conj12c`); their requirements, the symlinks that resolve their `../`
   paths, and each package's needs are in [`CONTRIBUTING.md`](CONTRIBUTING.md). Then `lake exe cache get && lake build`
-  (`F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k`, `F6K2/conj6k2`, `F6K2/conj6k2-26`: their `build.sh`) and `lake env lean Check.lean` for the axioms (in `PUSH24/T/digitsum-low/` it includes
+  (`F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k`, `F6K2/conj6k2`, `F6K2/conj6k2-26`, `F6K2/conj6k2-27`, `F6FULL/conj6full`: their `build.sh`) and `lake env lean Check.lean` for the axioms (in `PUSH24/T/digitsum-low/` it includes
   the corollary `digit_sum_local_limit_pow2`).
 - **Proof checks:** `python3 check.py` in a proof directory (Python 3, standard library only).
 - **Counts:** each counter is a single C file with its build line in the directory's README or run script; the
@@ -382,4 +389,4 @@ conjectures, two theorems on the number of runs of a nice number (`contrib/lumen
 `contrib/lumen/run-growth/`, each checked three times here), made explicit (`contrib/lumen/run-deficit/`, checked twice here); conjecture 5 in writing for every base b ≥ 20 (`contrib/lumen/c5-interior/`) and every b ≥ 2 (`contrib/lumen/c5-small/`), checked
 twice and three times here; conjecture 12, no nice two-run root for b − 1 ≥ 10^72,000 (`contrib/lumen/c12-bridge/`, checked three times here); conjecture 6, larger existence constants for all large bases (`contrib/lumen/long-prefix/`,
 `contrib/lumen/middle-alphabet/`, checked twice here), the latter with a partial result towards conjecture 3; the distinct-digit central limit theorem with rate
-(ln b)^(3/4)·b^(−1/4) (`contrib/lumen/clt-rate/`, checked twice here); conjecture 12 for b − 1 = 7·prime, 4·prime and 8·prime above explicit thresholds (`contrib/lumen/cofactor-seven/`, `contrib/lumen/cofactor-four/`, `contrib/lumen/cofactor-eight/`, each checked twice here) and an end bound for one class of base 8·prime + 1 (`contrib/lumen/eight-24/`, checked twice here), the thresholds for 4·prime and 7·prime lowered to the boundary of the exact run (`contrib/lumen/four-bridge/`, `contrib/lumen/seven-bridge/`, each checked twice here), and that for 8·prime to 2,000,000 (`contrib/lumen/eight-bridge/`, checked twice here); conjecture 12 for b − 1 = 3^e, e ≥ 16, and 4·3^j, j ≥ 29 (`contrib/lumen/ternary-ends/`, `contrib/lumen/mixed-ends/`, each checked three times here); conjecture 12 for b − 1 = 2^e, e ≥ 24 (`contrib/lumen/smooth-ends/`, checked three times here); conjecture 12 for b − 1 = 4·3^j, j ≥ 14 (`contrib/lumen/mixed-bridge/`, checked twice here), and for b − 1 = 9·2^i, i ≥ 21 (`contrib/lumen/nine-dyadic/`, checked twice and its finite table a third time, and `contrib/lumen/nine-bridge/`, checked twice here). All twenty-seven contributed by Lumen.
+(ln b)^(3/4)·b^(−1/4) (`contrib/lumen/clt-rate/`, checked twice here); conjecture 12 for b − 1 = 7·prime, 4·prime and 8·prime above explicit thresholds (`contrib/lumen/cofactor-seven/`, `contrib/lumen/cofactor-four/`, `contrib/lumen/cofactor-eight/`, each checked twice here) and an end bound for one class of base 8·prime + 1 (`contrib/lumen/eight-24/`, checked twice here), the thresholds for 4·prime and 7·prime lowered to the boundary of the exact run (`contrib/lumen/four-bridge/`, `contrib/lumen/seven-bridge/`, each checked twice here), and that for 8·prime to 2,000,000 (`contrib/lumen/eight-bridge/`, checked twice here); conjecture 12 for b − 1 = 3^e, e ≥ 16, and 4·3^j, j ≥ 29 (`contrib/lumen/ternary-ends/`, `contrib/lumen/mixed-ends/`, each checked three times here); conjecture 12 for b − 1 = 2^e, e ≥ 24 (`contrib/lumen/smooth-ends/`, checked three times here); conjecture 12 for b − 1 = 4·3^j, j ≥ 14 (`contrib/lumen/mixed-bridge/`, checked twice here), and for b − 1 = 9·2^i, i ≥ 21 (`contrib/lumen/nine-dyadic/`, checked twice and its finite table a third time, and `contrib/lumen/nine-bridge/`, checked twice here); conjecture 12 for b − 1 = 3·2^i, i ≥ 23 (`contrib/lumen/three-dyadic/`, checked twice here). All twenty-eight contributed by Lumen.

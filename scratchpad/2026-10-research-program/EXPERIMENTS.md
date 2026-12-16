@@ -5,6 +5,67 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6R.4 Conjecture 6, constructive form: the pinned `Niceness.conj6constructive` is proved in Lean, unconditionally: `Conj6Full.conj6constructive`, audited (2026-12-15 21:01 – 2026-12-16 03:46 UTC; ivory and eventeo; `F6FULL/`)
+
+- **Statement:** `Conj6Full.conj6constructive : Niceness.conj6constructive`, the pinned constant itself. In ordinary
+  mathematics (the audit's quotable summary): there are a program p of the pinned log-cost RAM model and naturals C, e
+  such that for every b = 2^k with k ≥ 3 and 4 ∤ k, p started on input [b] halts with total cost at most C·b^e and
+  leaves in cell 0 a number n with n < b^(⌊(b−2)/5⌋+1), ℓ_b(n²) + ℓ_b(n³) = b, and at least 3b/4 distinct digit values
+  among the base-b digits of n² and n³. Axioms `propext`, `Classical.choice`, `Quot.sound` only.
+- **How:** package `F6FULL/conj6full` (2026-12-15 21:01–23:07 UTC): a case split over k < 29 handing each case to an
+  existing, separately built theorem, and the conditional theorem `F6P.conj6constructive_of_small29` (C6R.3). The
+  nineteen existence facts k = 3 … 27: C6W.3, C6W.5, the contributed Lean for 9 and 10, C6W.6, C6W.7, C6W.8, C6W.9;
+  29–35 from C6A.3; k ≥ 36 from C6R.2. No new mathematics.
+- **Audit** (`F6FULL/conj6full/AUDIT.md`, evidence `F6FULL/conj6full-audit/`; PASSED 2026-12-16 03:46 UTC, work from
+  23:20): a full independent rebuild of the whole `C6K2` library (777 steps, every exit 0, 380 `leanchecker` replays,
+  one module per process) and of the three small witness packages, then the assembly against those builds (`Main`,
+  `Check`, `leanchecker Conj6Full.Main`: exit 0); every generated certificate, pack, root file and literal regenerated
+  identically; the statement is the pinned constant, unchanged at the present upstream head `2c578d2`. **Not checked by
+  it:** the kernel's GMP arithmetic (on numbers up to 3,758,096,384 bits); conj6a, conj6r, conj6x, conj6p and the
+  conjectures library were used as built after source-hash checks (replayed in their own audits); the contributed
+  `Witness.lean`/`AtPin.lean` certificate method; D recomputed exactly only at k = 27.
+- **What a reader must know:** the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, unchanged at the present head
+  `2c578d2`), for the family b = 2ᵏ with k ≥ 3 and 4 ∤ k only; for the 25 exponents k < 36 the program is a table of
+  stored roots chosen from existence facts (existence only, no algorithm there, and the program cannot be printed from
+  the proof); for k ≥ 36 it is the explicit audited program of C6R.2; C = 5191, exponent 3. It is checked by the Lean
+  kernel and by independent audits, by no human. Nothing has been submitted to the conjectures' author; whether it
+  counts as resolved there is his decision.
+- **With the existence form** (`Niceness.conj6`, LEAN610.6): both pinned statements of conjecture 6 are now proved in
+  Lean.
+- **Trust:** Lean, audited once; no human has checked it.
+
+## C6W.9 Conjecture 6, constructive form: a kernel-checked root at k = 27 (b = 134,217,728) against the pinned definitions, in Lean and audited (made 2026-12-15 17:45–20:59 UTC, audited with C6R.4, PASSED 2026-12-16 03:46 UTC; ivory and eventeo; `F6K2/conj6k2-27/`)
+
+- **Statements** (`F6K2/conj6k2-27/`, library `C6K2`, an extension of `conj6k2-26`): `C6K2.witness_27 : ∃ n ∈
+  Niceness.I (2^27), 3 * 2^27 ≤ 4 * Niceness.distinctLetters (2^27) n` and `C6K2.root_spec_27`. The root is a stored
+  literal equal to the block-reset root `F6A.root 27` (the auditor's own construction equals it byte for byte);
+  D = 101,716,160 against 3b/4 = 100,663,296.
+- **Measured:** 22.5 minutes of kernel time, at most 10.1 GiB per step, about 53 GB of build products for the unified
+  build of all six large exponents (`F6K2/conj6k2-27/NOTES.md`, `DIFF-FROM-26.md`); `LEAN_NAT_MAX_SIZE` raised as for
+  k = 26.
+- **Audit:** in `F6FULL/conj6full/AUDIT.md` (part A): the mirror matches its 1,454-line hash list; the difference from
+  conj6k2-26 verified against `DIFF-FROM-26.md`; the whole library rebuilt and replayed (see C6R.4).
+- **Trust:** Lean, audited once.
+
+## C12.41 Conjecture 12, b − 1 = 3·2^i: no nice two-run number for every i ≥ 23: a contributed proof (Lumen, pull request 58), checked twice here (2026-12-16; `contrib/lumen/three-dyadic/`, `contrib-checks/pr58/`)
+
+- **Theorem** (the referees' statement): for every i ≥ 23, base b = 3·2^i + 1 has no nice two-run number. With
+  E = ⌈.084m⌉, E′ = ⌈.116m⌉: no digit has an end ≥ E′, and a digit with an end ≥ E is of the form 3A with A odd and
+  9A³ ≡ ±3 (mod m) (or, for i ≥ 58, in the d = 3 table); the surviving high-end and low-end digits are equal, so they
+  form no pair. Individual ends can be long: a digit with an exact end of 0.107·m exists at i = 25.
+- **How:** 23 ≤ i ≤ 57 by a necessary list plus a finite computation, re-run here at every exponent with our own
+  generator and certifier (referee A: 326,663 listed digits, the contribution's number, 653,326 ends all certified;
+  referee B: its own generator with the same sizes, and exact end lengths at i = 23, 24); i ≥ 58 written, with finite
+  tables, all recomputed here.
+- **What follows (a conditional):** i ≤ 22 lies inside the exact run to 16,000,000; once that run is complete and
+  merged, the row would be closed for every i.
+- **Referee A** (`CHECK-A.md`) and **referee B** (`CHECK-B.md`): PROVED AS STATED, no gap.
+- **Not published:** referee B's raw outputs `contrib-checks/pr58/B/e23.out`, `e24.out` (3.0 and 3.1 MB), over the size
+  limit; the program that regenerates them is published beside them.
+- **Trust:** a written proof by an outside contributor, read twice independently here, no gap, with the finite
+  computation re-run here at every exponent; the contributed scripts were not run; not formalised; no human has read
+  it. It rests on our earlier written results it cites ([C12], XII2 §0, XII5 Lemmas). Contributed by Lumen.
+
 ## C12.40 Conjecture 12, b − 1 = 9·2^i: no nice two-run number for 21 ≤ i ≤ 57 (a necessary list plus a finite computation re-run here at all 37 exponents); with C12.39 the row 9·2^i is settled for every i ≥ 21: a contributed proof (Lumen, pull request 56), checked twice here (2026-12-15; `contrib/lumen/nine-bridge/`, `contrib-checks/pr56/`)
 
 - **Theorem** (the referees' statement): for b = 9·2^i + 1 with 21 ≤ i ≤ 57 and E = ⌈.0888m⌉, every digit
@@ -81,6 +142,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Consequence:** with C6R.3 and C6W.7, the pinned `conj6constructive` now follows in Lean from a root at one
   exponent, k = 27; it is still not proved.
 - **Trust:** Lean, audited once.
+- **Since** (2026-12-16): k = 27 (C6W.9) and the pinned `conj6constructive` itself (C6R.4).
 
 ## C6W.7 Conjecture 6, constructive form: kernel-checked roots at k = 21, 22, 23, 25 against the pinned definitions, in Lean and audited; the pinned `conj6constructive` now follows (C6R.3) from roots at k = 26 and 27 alone; it is still not proved (2026-12-15, audit passed 16:46 UTC; ivory and eventeo; `F6K2/`)
 
@@ -168,6 +230,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** Lean, audited once; a conditional theorem, not `conj6constructive`; no human has read it.
 - **Since** (2026-12-15): roots at k = 21, 22, 23, 25 are kernel-checked (C6W.7); the statement now waits on k = 26, 27
   only.
+- **Since** (2026-12-16): the root at k = 27 is kernel-checked (C6W.9) and the pinned statement is proved
+  unconditionally (C6R.4).
 
 ## C12.36 Conjecture 12, b − 1 = 4·3^j: no nice two-run number for every j ≥ 29: a contributed written proof (Lumen, pull request 50), checked three times here (2026-12-15; `contrib/lumen/mixed-ends/`, `contrib-checks/pr50/`)
 
@@ -472,6 +536,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   have a dated note in the blueprint; no Lean file was edited.
 - **Since** (2026-12-15): the pinned statement is reduced in Lean to roots at k = 21, 22, 23, 25, 26, 27 (C6R.3, a conditional
   theorem; the program for k < 36 is a table of stored roots).
+- **Since** (2026-12-16): the pinned `conj6constructive` is proved for the whole family (C6R.4), with this
+  program for k ≥ 36 and a table of stored roots below.
 
 ## C12.27 Conjecture 12: a second, independent exact search above b = 10⁵, run on 5,309 bases; no nice two-run number there, in agreement with the published record (2026-12-15 02:57–05:50 UTC; eventeo; `REVERIFY/2026-12-15-c12-second-implementation.md`, `REVERIFY/c12-second/`)
 

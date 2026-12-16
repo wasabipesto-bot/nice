@@ -1,0 +1,20 @@
+all m in [200, 20000] with 3 | m or 4 | m: E1   digits    8800 | max end/ceil(m/10) = 1.0000 at (m, x, J, K) = (234, 157, 12, 24) | max end/sqrt(m) = 3.368 | long ends: 3
+all m in [200, 20000] with 3 | m or 4 | m: E2   digits    9902 | max end/ceil(m/10) = 0.8095 at (m, x, J, K) = (204, 103, 1, 17) | max end/sqrt(m) = 1.222 | long ends: 0
+all m in [200, 20000] with 3 | m or 4 | m: E3a  digits    8796 | max end/ceil(m/10) = 1.0370 at (m, x, J, K) = (270, 29, 15, 28) | max end/sqrt(m) = 2.533 | long ends: 2
+all m in [200, 20000] with 3 | m or 4 | m: E3b  digits    8800 | max end/ceil(m/10) = 1.0476 at (m, x, J, K) = (204, 67, 1, 22) | max end/sqrt(m) = 2.816 | long ends: 4
+all m in [200, 20000] with 3 | m or 4 | m: T    digits   19802 | max end/ceil(m/10) = 0.3500 at (m, x, J, K) = (200, 1, 0, 7) | max end/sqrt(m) = 0.495 | long ends: 0
+300 random m in [1e+06, 1e+07): E1   digits     860 | max end/ceil(m/10) = 0.0129 at (m, x, J, K) = (1207224, 402407, 1562, 7) | max end/sqrt(m) = 2.134 | long ends: 0
+300 random m in [1e+06, 1e+07): E2   digits     380 | max end/ceil(m/10) = 0.0081 at (m, x, J, K) = (1054128, 527065, 1, 849) | max end/sqrt(m) = 0.990 | long ends: 0
+300 random m in [1e+06, 1e+07): E3a  digits    1824 | max end/ceil(m/10) = 0.0179 at (m, x, J, K) = (1056672, 939263, 1374, 1892) | max end/sqrt(m) = 2.246 | long ends: 0
+300 random m in [1e+06, 1e+07): E3b  digits      78 | max end/ceil(m/10) = 0.0111 at (m, x, J, K) = (1562574, 520859, 1, 1739) | max end/sqrt(m) = 1.746 | long ends: 0
+300 random m in [1e+06, 1e+07): T    digits     600 | max end/ceil(m/10) = 0.0001 at (m, x, J, K) = (1007368, 1, 0, 7) | max end/sqrt(m) = 0.007 | long ends: 0
+300 random m in [1e+08, 1e+09): E1   digits     820 | max end/ceil(m/10) = 0.0021 at (m, x, J, K) = (224120592, 74706863, 46629, 7) | max end/sqrt(m) = 3.115 | long ends: 0
+300 random m in [1e+08, 1e+09): E2   digits     354 | max end/ceil(m/10) = 0.0009 at (m, x, J, K) = (127918952, 63959477, 1, 10958) | max end/sqrt(m) = 0.982 | long ends: 0
+300 random m in [1e+08, 1e+09): E3a  digits    1572 | max end/ceil(m/10) = 0.0016 at (m, x, J, K) = (115437285, 89784556, 2, 18411) | max end/sqrt(m) = 2.398 | long ends: 0
+300 random m in [1e+08, 1e+09): E3b  digits      78 | max end/ceil(m/10) = 0.0011 at (m, x, J, K) = (322862952, 107620985, 1, 34390) | max end/sqrt(m) = 1.914 | long ends: 0
+300 random m in [1e+08, 1e+09): T    digits     600 | max end/ceil(m/10) = 0.0000 at (m, x, J, K) = (101609532, 1, 0, 7) | max end/sqrt(m) = 0.001 | long ends: 0
+7 random m in [1e+10, 1e+11): E1   digits      16 | max end/ceil(m/10) = 0.0001 at (m, x, J, K) = (20555389737, 6851796578, 161143, 7) | max end/sqrt(m) = 1.361 | long ends: 0
+7 random m in [1e+10, 1e+11): E2   digits       8 | max end/ceil(m/10) = 0.0000 at (m, x, J, K) = (48411610092, 24205805047, 1, 198853) | max end/sqrt(m) = 0.904 | long ends: 0
+7 random m in [1e+10, 1e+11): E3a  digits      48 | max end/ceil(m/10) = 0.0001 at (m, x, J, K) = (20555389737, 4567864387, 305370, 39025) | max end/sqrt(m) = 2.130 | long ends: 0
+7 random m in [1e+10, 1e+11): E3b  digits       4 | max end/ceil(m/10) = 0.0000 at (m, x, J, K) = (93484509744, 62323006495, 1, 235374) | max end/sqrt(m) = 0.770 | long ends: 0
+7 random m in [1e+10, 1e+11): T    digits      14 | max end/ceil(m/10) = 0.0000 at (m, x, J, K) = (20555389737, 1, 0, 7) | max end/sqrt(m) = 0.000 | long ends: 0

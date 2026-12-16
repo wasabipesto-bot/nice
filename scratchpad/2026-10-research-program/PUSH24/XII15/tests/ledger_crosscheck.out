@@ -1,0 +1,4 @@
+U = U_{0.084000,0.016000}: direct partial sums (1e6 terms) S0 >= 1.576111, S_1/2 >= 5.437167; ledger bounds S0 <= 1.576154, S_1/2 <= 5.481114; tail bounds at 2e5: 0.000063, 0.056640
+P = U_{0.047000,0.012000}: direct partial sums (1e6 terms) S0 >= 1.495883, S_1/2 >= 6.199884; ledger bounds S0 <= 1.495940, S_1/2 <= 6.258485; tail bounds at 2e5: 0.000084, 0.075520
+Lambda_- = 0.032070 (a0 = .035, Q1 = 60, kappa = 300, m/T = 20.000000)
+by hand: a0 - (pi^2/6) a0 e^2 - (1/(3 a0 Q1^2)) (1 + (pi^2/4) e^2) with e = 0.066667: 0.032070

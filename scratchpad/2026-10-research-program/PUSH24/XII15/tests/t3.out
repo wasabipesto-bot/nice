@@ -1,0 +1,6 @@
+C : 2440 cases, max |S|/bound = 0.994091
+C : resonant beta, max |S|/bound = 1.000000
+E1: 60 trapezoids; coefficients = formula; max (numeric L)/(analytic L) = 0.9980, max (numeric B)/(analytic B) = 0.4762
+E2: projection >= w - p in 400 cases (min excess 0.0056); line Fourier sum = integral (max diff 1.2e-05, 60 cases); refined (1,4) ratio max 0.6871
+F : 300 cases with the hypothesis, min (E_T Lambda - lower bound) = 0.00863
+L : sum_j a0 sinc^2(a0 (j - lambda)) = 1 within 4.3e-05 (40 cases, |j| <= 1e5; the truncated tail is <= 2/(pi^2 a0 J))

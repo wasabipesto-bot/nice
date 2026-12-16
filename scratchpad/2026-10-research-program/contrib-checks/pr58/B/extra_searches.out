@@ -1,0 +1,23 @@
+Referee B, PR 58: outputs of the heavier one-off certifier calls run on ivory (cert.py, verification by modular powers),
+copied here from the terminal.
+
+i = 32 (x = 259969305 = x+, x^3 = 9 mod m), K side, E = 1082331759, E2 = 1494648620:
+  W = E,  ncube 60000: None
+  W = E2, ncube 60000: (('c', 1458010360), ('s', 558152316))       -> K(x+) < E2 (cube digit 1458010360 <= E2-4)
+
+i = 62, x+ = 5173557364086722841 (x^3 = 9 mod m), x- = 8661500691195440871 (x^3 = -9 mod m):
+  x+ K, W = E,  ncube 40000/600000: None
+  x+ J, W = E,  ncube 40000: (('c', 1136416057576167072), ('s', 1057297007627084239))   -> J(x+) < E
+  x- J, W = E,  ncube 40000/600000: None
+  x+ K, W = E2: (('c', 1397513533698081076), ('s', 1354879733464316345))
+  x- J, W = E2: (('c', 1527637881001831895), ('s', 1462017425571138071))
+  x+ K, W = ceil(.095 m): (('c', 1280629359477164243), ('s', 840708110127437437));  W = ceil(.090 m): None
+  x- J, W = ceil(.095 m): (('c', 1288364808538798088), ('s', 89255217993189557));   W = ceil(.090 m): None
+  L = 2767011611056432743; both ends < ceil(.095 m) = 1314330515251805553, so K(x+) + J(x-) <= 2*1314330515251805552 < L:
+  the unequal pair (a = x+, c = x-) is excluded at i = 62 by end lengths alone.
+
+m - 2 (both ends certified < E at i = 16, 25, 31, 57, 58, 63 by cube-cube pairs at displacement 4):
+  e.g. i = 57: J (('c', 27021597764222975), ('c', 27021597764222971)), K (('c', 13510798882111489), ('c', 13510798882111493))
+
+x = 3 at i = 58, 63: high cube digit 3 (k = 2) = high square digit 4 = 27; low cube digit 1 (k = -2) = low square digit 8 = 81
+(zeros z2 = 1, z3 = 2), as in §7.2.

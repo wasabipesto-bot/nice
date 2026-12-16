@@ -1,0 +1,13 @@
+C6K2/Gen.lean:1:import Lean
+C6K2/Gen.lean:26:open Lean Elab Command
+C6K2/Gen.lean:132:elab "#c6pre " out:ident k:num l2:num nn:ident : command => liftCoreM do
+C6K2/Gen.lean:142:elab "#c6spread " out:ident prev:ident k:num t:num u:num : command => liftCoreM do
+C6K2/Gen.lean:148:elab "#c6pack " pre:ident k:num f:str q:num : command => liftCoreM do
+C6K2/Gen.lean:161:elab "#c6packf " pre:ident k:num f:str q:num : command => liftCoreM do
+C6K2/Gen.lean:177:elab "#c6rootf " out:ident k:num f:str : command => liftCoreM do
+C6K2/Gen.lean:186:elab "#c6mul " out:ident a:ident b:ident : command => liftCoreM do
+C6K2/Gen.lean:194:elab "#c6pre3 " out:ident q2:ident q3:ident k:num l2:num : command => liftCoreM do
+C6K2/Gen.lean:202:elab "#c6ones " out:ident k:num : command => liftCoreM do
+C6K2/Gen.lean:208:elab "#c6shl " out:ident a:ident s:num : command => liftCoreM do
+C6K2/Gen.lean:215:elab "#c6prev2 " out:ident y:ident k:num : command => liftCoreM do
+C6K2/Gen.lean:222:elab "#c6pchunk " out:ident prev:ident k:num s0:num s1:num pre:ident : command => liftCoreM do

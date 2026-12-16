@@ -1,0 +1,5 @@
+rows 80025
+A: ends >= ceil(m/10): 80025; unit digits among them: 0; g >= 2 not satisfying (S): 0
+A: by g: [(3, 2673), (4, 76235), (9, 1117)]
+A: classes (g, Q, |tau|/g): count (least-Q representation): [((3, 1, 3), 2672), ((3, 1, 6), 1), ((4, 1, 2), 74115), ((4, 1, 4), 2116), ((4, 1, 6), 3), ((4, 2, 4), 1), ((9, 1, 3), 44), ((9, 2, 3), 1073)]
+B: my J/K = data on 150 sampled long ends (b <= 6000); Lemma A in situ: 133 lifts with address in the window, 0 violations

@@ -1,0 +1,4 @@
+=== rootcheck-21 start 23:22:21 load 5.13 avail_kB 15154244 cap_kB 12008516 kind py disk_free 83612056kB LEAN_NAT_MAX_SIZE=8589934592
+rootcheck k=21 rowRoot 21 (PR 6 row)
+rootcheck k=21 equal_to_file=True bits=8808035 file_bits=8808035 mod_2^61-1=2107916885277560703 mod_1e9+7=49615689 mod_998244353=64822668 mod_2^31-1=1809341116 below_root_bound=True
+=== wall 0.1 s, peak RSS 15 MiB, exit 0

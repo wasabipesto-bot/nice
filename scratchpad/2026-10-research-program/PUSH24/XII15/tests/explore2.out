@@ -1,0 +1,26 @@
+1 (2, 2) (7, 7) (3021513989626598.5, 0.0005, 0.26, 0.03)
+1 (3, 3) (5, 5) (7.332201221022118e+16, 0.0005, 0.26, 0.03)
+1 (4, 4) (3, 3) (7.371463355396082e+17, 0.0005, 0.26, 0.03)
+1 (4, 4) (4, 4) (6720360617707324.0, 0.0005, 0.26, 0.03)
+1 (5, 5) (1, 1) (4.5405084912088576e+18, 0.0005, 0.26, 0.03)
+1 (5, 5) (2, 2) (4.295924504982323e+16, 0.0005, 0.26, 0.03)
+1 (5, 5) (3, 3) (3003731664709901.0, 0.0005, 0.26, 0.03)
+1 (6, 6) (1, 1) (1.2322483411687796e+16, 0.002, 0.26, 0.03)
+Traceback (most recent call last):
+  File "/home/claude/research/xii15/tests/explore2.py", line 23, in <module>
+    mm = min_m(f, 1e8, 1e32)
+  File "/home/claude/research/xii15/tests/ledger_lib.py", line 97, in min_m
+    if not fn(hi): return None
+           ~~^^^^
+  File "/home/claude/research/xii15/tests/explore2.py", line 21, in f
+    r = pass2(g, m, Qa, Qb, ulo, uhi, c1 * S, c1 * S, c2 * S, rho, N)
+  File "/home/claude/research/xii15/tests/ledger_lib.py", line 83, in pass2
+    B0, B1 = norms(w * g, beta * g, p * g, gamma * g, N)
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/research/xii15/tests/ledger_lib.py", line 42, in norms
+    s0U, shU = trap_sums(aU, bU, N)
+               ~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/research/xii15/tests/ledger_lib.py", line 21, in trap_sums
+    assert 0 < beta <= a and a + beta < 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-15 23:22 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-16 03:50 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -13,12 +13,10 @@ Updated 2026-12-15 23:22 UTC. To work on an item of section 2 or 3, first open a
   10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
   base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
-- **(d) Conjecture 6, constructive form in Lean: k = 27: in progress here.** The program part is done conditionally
-  (`F6P/conj6p/`, audited) and roots at every other admissible k ≤ 26 are kernel-checked (`F6K2/` for 21, 22, 23, 25
-  and 26), so the pinned statement follows from a root at k = 27. Ask before working on it.
-- **(e) Conjecture 12, the row b − 1 = 3·2^i: claimed (issue 57, the contributor Lumen).**
-- **(f) Nothing is under check here now.** Pull requests 46 to 56 are checked and recorded (C12.35 to C12.40). Issues
-  39, 41, 43, 45, 47, 49, 51, 53 and 55 were delivered and are closed.
+- **(d) Conjecture 12, a uniform treatment of the family b − 1 = 2^i·3^j: claimed (issue 59, the contributor Lumen,
+  `contrib/lumen/smooth-interior`).**
+- **(e) Nothing is under check here now.** Pull requests 46 to 58 are checked and recorded (C12.35 to C12.41). Issues
+  39, 41, 43, 45, 47, 49, 51, 53, 55 and 57 were delivered and are closed.
 
 ### Contributed results
 
@@ -101,6 +99,9 @@ Updated 2026-12-15 23:22 UTC. To work on an item of section 2 or 3, first open a
   twice plus a third check of its §5, `contrib-checks/pr56/` twice with the computation re-run at all 37 exponents): no
   nice two-run number for every i ≥ 21 (`contrib/lumen/nine-dyadic/` for i ≥ 58, C12.39; `contrib/lumen/nine-bridge/` for
   21 ≤ i ≤ 57, C12.40).
+- **Conjecture 12, b − 1 = 3·2^i** (contributed by Lumen, pull request 58, checked twice here: `contrib-checks/pr58/`, with
+  the computation for 23 ≤ i ≤ 57 re-run here): no nice two-run number for every i ≥ 23 (`contrib/lumen/three-dyadic/`;
+  C12.41).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -109,31 +110,31 @@ Updated 2026-12-15 23:22 UTC. To work on an item of section 2 or 3, first open a
   exact run to 16,000,000 (section 1(b)). Open: the individual-digit bound (O8) of `PUSH24/XII14/PROOF.md` §6 for
   P₀(8) ≈ 1.89·10⁶ ≤ P < 2·10⁸ (no longer needed for conjecture 12 once that run is merged). The end bound for the class τ = ±24 is done (contributed, C12.31); pointers for the
   method: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9, `contrib/lumen/cofactor-eight/`.
-- **(b) Conjecture 6, constructive form.** A root with at least 3b/4 distinct digits is now known at every b = 2ᵏ of the
-  family: proved for every k ≥ 27 (`C6A/`; in Lean for k ≥ 29, `F6X/`) and for k = 13, 17, 19 (`C6M/`); witnesses at
-  k = 3, 5 (Lean, in the conjectures repository), 6, 7 (`C6C/winners.out`), 9, 10 (contributed, `contrib/lumen/c6-perturb/`),
-  11, 14, 15 (`C6T/`, 2026-12-15) and 18, 21, 22, 23, 25, 26 (contributed, verified). What `conj6constructive` asks
-  for, one program with a polynomial cost bound and a proof, is not written for the whole family. Open and unclaimed:
-  a proof that the greedy step of the `C6T/` design succeeds for every k (a second constructive theorem with a simple
-  polynomial-time procedure; `C6T/NOTES.md` §4–§5).
-  Separately, in Lean (audited): the pinned RAM statement restricted to k ≥ 36 (`F6R/conj6r/`), the root property
-  for every admissible k ≥ 29 (`F6X/conj6x/`) and kernel-checked roots at every admissible k ≤ 26 (`F6W/`, `F6W2/`,
-  `F6K/`, `F6K2/`, `contrib-checks/pr11/`) are done. Open in Lean: a root at k = 27 (in progress here,
-  section 1(d)); with it the pinned statement follows from the conditional theorem `F6P.conj6constructive_of_small29`
-  (`F6P/conj6p/`, audited), whose program for k < 36 is a table of stored roots (existence only, no algorithm).
+- **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
+  unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, unchanged at the present head
+  `2c578d2`), for the family b = 2ᵏ with k ≥ 3 and 4 ∤ k only; for the 25 exponents k < 36 the program is a table of
+  stored roots chosen from existence facts (existence only, no algorithm there, and the program cannot be printed from
+  the proof); for k ≥ 36 it is the explicit audited program (`F6R/`); C = 5191, exponent 3. It is checked by the Lean
+  kernel and by independent audits, by no human. Nothing has been submitted to the conjectures' author; whether it
+  counts as resolved there is his decision.
+  With the existence form (`Niceness.conj6`), both pinned statements of conjecture 6 are proved in Lean. Still worth
+  doing, open and unclaimed: an explicit program for k < 36 (for example a proof that the greedy step of the `C6T/`
+  design succeeds for every k, `C6T/NOTES.md` §4–§5); a human reading of the Lean proofs; Lean for the written
+  existence constants θ < 0.7793 (contributed, `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`).
 - **(c) Conjecture 12, b − 1 = 2^i·3^j.** The only other shape with long ends among the bases up to 10⁶ (24 bases;
-  `EXPERIMENTS.md` C12.14). Four rows settled (contributed, checked here): 2^e for every e (C12.37 for e ≥ 24,
+  `EXPERIMENTS.md` C12.14). Five rows settled (contributed, checked here): 2^e for every e (C12.37 for e ≥ 24,
   `contrib/lumen/smooth-ends/`; e ≤ 19 by the verification to 10⁶; 20 ≤ e ≤ 23 by all-digit exhaustive runs, e = 20–22
   referee B, e = 23 the same program run by the coordinator, `contrib-checks/pr46/RUN-E23-ALL.md`); 3^e for e ≥ 16
   (C12.35, `contrib/lumen/ternary-ends/`; e ≤ 15 inside the exact run to 16,000,000, e ≤ 12 already covered by the
   verification to 10⁶); 4·3^j for j ≥ 14 (C12.38, `contrib/lumen/mixed-bridge/`; j ≤ 13 inside the exact run); 9·2^i for
-  i ≥ 21 (C12.39, C12.40, `contrib/lumen/nine-dyadic/`, `contrib/lumen/nine-bridge/`; i ≤ 20 inside the exact run).
-  Claimed: 3·2^i (section 1(e)). Open: every other mixed row 2^i·3^j and smooth bases in general.
+  i ≥ 21 (C12.39, C12.40, `contrib/lumen/nine-dyadic/`, `contrib/lumen/nine-bridge/`; i ≤ 20 inside the exact run);
+  3·2^i for i ≥ 23 (C12.41, `contrib/lumen/three-dyadic/`; i ≤ 22 inside the exact run). Claimed: a uniform treatment of
+  2^i·3^j (section 1(d)). Open: every other mixed row 2^i·3^j and smooth bases in general.
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
   writing). Open: the gap between about 1.6·10⁷, where the exact computation in progress will end, and 10^72,000 (in
   writing; 10^5,592,406 in Lean), by a smaller bound or by families; Lean at the 10^72,000 threshold; a Lean statement of
   the deficit;
-  and the bases in that range by families. For b − 1 without a large prime factor: four rows are settled by
+  and the bases in that range by families. For b − 1 without a large prime factor: five rows are settled by
   contributed proofs (item (c)); smooth bases in general remain open; what the per-base cover check lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
   2026-12-14, issues 1, 3, 10).
 - **(e) Conjecture 5.** The bases below 20: done in writing (contributed, C5.7, `contrib/lumen/c5-small/`). Open: Lean for

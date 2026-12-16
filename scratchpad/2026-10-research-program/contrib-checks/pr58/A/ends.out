@@ -1,0 +1,15 @@
+i=9 m=1536 E=130 E'=179: ends >= E: [(1305, 'low', 140, 'centred 9y^3 mod m', 3), (1305, 'high', 157, 'centred 9y^3 mod m', 3)]
+i=10 m=3072 E=259 E'=357: ends >= E: []
+i=11 m=6144 E=517 E'=713: ends >= E: []
+i=12 m=12288 E=1033 E'=1426: ends >= E: [(4377, 'high', 1080, 'centred 9y^3 mod m', 3)]
+i=13 m=24576 E=2065 E'=2851: ends >= E: []
+i=25 x=42020583 low: first repeat at length 10796274 -> end <= 10796273; E=8455717 E'=11676943
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/claude/research/contrib-check-pr58-a/ends58.py", line 64, in <module>
+    l = low_end(m, x, lim) if side == 'low' else high_end(m, x, lim)
+                                                 ~~~~~~~~^^^^^^^^^^^
+MemoryError

@@ -1,0 +1,21 @@
+A mod 128 with 9A^3 in signed list: [1, 41, 51, 77, 87, 127]
+pairs passing interiors mod 128: [(1, 1), (41, 41), (51, 51), (77, 77), (87, 87), (127, 127)]
+signed reps distinct mod 128: True
+2^8: 6 admissible A, unequal passing pairs 0
+2^9: 6 admissible A, unequal passing pairs 0
+2^10: 6 admissible A, unequal passing pairs 0
+2^11: 6 admissible A, unequal passing pairs 0
+2^12: 6 admissible A, unequal passing pairs 0
+2^13: 6 admissible A, unequal passing pairs 0
+2^14: 6 admissible A, unequal passing pairs 0
+i 23 {'9y3=+3': 8311065, '9y3=-3': 16854759, '9y3=+9': 3, '9y3=-9': 25165821, '27y3=+3': 10613115, '27y3=-3': 14552709} unequal pairs passing both interior tests: 0
+i 25 {'9y3=+3': 58642713, '9y3=-3': 42020583, '9y3=+9': 3, '9y3=-9': 100663293, '27y3=+3': 86110587, '27y3=-3': 14552709} unequal pairs passing both interior tests: 0
+i 57  unequal pairs passing both interior tests: 0
+i 58  unequal pairs passing both interior tests: 0
+i 59  unequal pairs passing both interior tests: 0
+i 60  unequal pairs passing both interior tests: 0
+i 61  unequal pairs passing both interior tests: 0
+i 62  unequal pairs passing both interior tests: 0
+i 63  unequal pairs passing both interior tests: 0
+i 100  unequal pairs passing both interior tests: 0
+i 200  unequal pairs passing both interior tests: 0

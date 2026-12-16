@@ -1,0 +1,3 @@
+Wed Dec 16 01:30:45 AM UTC 2026
+HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120"},"provider_name":null}},"user_id":"user_39aDngpE2eK2os3UfvzFl5uYiWD"}
+Wed Dec 16 01:30:45 AM UTC 2026

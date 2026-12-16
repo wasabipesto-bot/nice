@@ -1,0 +1,45 @@
+# family m<=1e8: 349 end-passing ordered pairs in 349 bases
+
+## families by (g,d,Q,tau) of a and of c (count)
+   349  a:(g,d,Q,tau)=(4,4,1,8)  c:(g,d,Q,tau)=(4,4,1,-8)
+
+## (g_a, g_c) by decade of m
+(g_a,g_c) 10^3 10^4 10^5 10^6 10^7
+(4, 4)        4    13    35    83   214
+
+## shape of m (G = m / largest prime factor, when that prime exceeds sqrt m)
+   349  G=4
+
+## pairs with a digit outside (S): 0
+
+## named digits (a, c): {('other', 'm-2'): 349}
+
+## exclusion
+pairs with every split covered by a cross-end collision of forced digits: 349 of 349
+splits: total 503256978, covered 503256978, uncovered 0
+uncovered splits by class: A(within one end region)=0 B(cross-end incl. unforced)=0 C(middle)=0 nice=0
+max first-collision depth over splits, / sqrt(m): min 0.053 median 0.398 max 1.233
+  largest: [(1.03, 1554773, 3298, 1554770, 1281), (1.09, 1250813, 2958, 1250810, 1216), (1.22, 6495437, 6742, 6495434, 3102), (1.23, 68434397, 21886, 68434394, 10147), (1.23, 96207773, 25950, 96207770, 12097)]
+  type of the deepest first collision (a high, c low): {('cu', 'sq'): 347, ('sq', 'cu'): 2}
+
+## gap test (65): margin = G - alpha|tau_src|/Q_src - 2 h beta, per split; negative predicts a collision of the lemma type
+orientation 1 (source a high cube, target c low square)
+  splits 503256978; margin < 0 at 0; of these without a lemma-type collision: 0; lemma-type collision present at 503256978 splits, of which margin >= 0 (not predicted): 503256978
+  per-pair minimum margin: min 2.3980, 1% 2.3993, median 2.4000, max 2.4000; pairs with min < 0: 0
+  (h, G) counts: {(4, 4.0): 349}
+  pairs with a predicted split lacking a lemma-type collision: 0
+  KILL candidates (predicted split with no cross-end collision of any type): 0
+orientation 2 (source c low cube, target a high square)
+  splits 503256978; margin < 0 at 0; of these without a lemma-type collision: 0; lemma-type collision present at 503256978 splits, of which margin >= 0 (not predicted): 503256978
+  per-pair minimum margin: min 2.3980, 1% 2.3993, median 2.4000, max 2.4000; pairs with min < 0: 0
+  (h, G) counts: {(4, 4.0): 349}
+  pairs with a predicted split lacking a lemma-type collision: 0
+  KILL candidates (predicted split with no cross-end collision of any type): 0
+
+## variant (66) (+2; only for targets whose tau/Q is not a rational cube)
+  orientation 1: splits with margin66 < 0: 0, without lemma-type collision: 0; noncube-target pairs 0, min margin66 -
+  orientation 2: splits with margin66 < 0: 0, without lemma-type collision: 0; noncube-target pairs 0, min margin66 -
+
+## pairs with a unit digit (g = 1): 0
+
+## congruence-passing splits: 0; nice: 0

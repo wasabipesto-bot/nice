@@ -1,0 +1,5 @@
+=== Main start 03:41:57 load 7.82 avail_kB 15140428 cap_kB 11994700 disk_free 29128712kB LEAN_NAT_MAX_SIZE=8589934592
+=== command: /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o build/Conj6Full/Main.olean Conj6Full/Main.lean
+'Conj6Full.small29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6Full.conj6constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 10.4 s, peak RSS 10184 MiB, exit 0

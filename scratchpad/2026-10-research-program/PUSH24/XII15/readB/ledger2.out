@@ -1,0 +1,108 @@
+NT 30000
+S' pass1 g=2 m=1e20 lhs 1.3319e-03 rhs 2.2893e-04 least m 8.738e+16
+S' pass1 g=3 m=1e20 lhs 1.9979e-03 rhs 2.0238e-04 least m 1.055e+16
+S' pass1 g=4 m=1e20 lhs 2.6639e-03 rhs 2.1390e-04 least m 4.168e+15
+S' pass1 g=5 m=1e20 lhs 3.3299e-03 rhs 1.6891e-04 least m 6.648e+14
+S' pass1 g=6 m=1e20 lhs 3.9958e-03 rhs 1.5815e-04 least m 2.469e+14
+S' pass1 g=7 m=1e20 lhs 4.6618e-03 rhs 1.4608e-04 least m 9.715e+13
+S' pass1 g=8 m=1e20 lhs 5.3278e-03 rhs 1.2548e-04 least m 3.109e+13
+S' pass1 g=9 m=1e20 lhs 5.9938e-03 rhs 1.7319e-04 least m 7.015e+13
+S' pass1 g=10 m=1e20 lhs 6.6597e-03 rhs 1.2524e-04 least m 1.266e+13
+S' pass1 g=11 m=1e20 lhs 7.3257e-03 rhs 1.1906e-04 least m 7.081e+12
+S' pass1 g=12 m=1e20 lhs 7.9917e-03 rhs 1.3258e-04 least m 7.668e+12
+S' pass1 g=13 m=1e20 lhs 8.6576e-03 rhs 1.0418e-04 least m 2.139e+12
+S' pass2 g=2 Q=6 u=2 least m 5.231e+19
+S' pass2 g=4 Q=6 u=2 least m 2.625e+18
+S' pass2 g=3 Q=4 u=6 least m 4.043e+17
+line 9 g=1 Q=6 u=1 least m 1.195e+16
+Prop3 Q=1 tau=1 mu'=0.04472 N0=11.837 resultant bound 3.317e+03
+Prop3 Q=1 tau=2 mu'=0.04909 N0=10.784 resultant bound 1.254e+04
+Prop3 Q=1 tau=3 mu'=0.05353 N0=9.891 resultant bound 2.903e+04
+Prop3 Q=1 tau=4 mu'=0.05798 N0=9.131 resultant bound 5.177e+04
+Prop3 Q=1 tau=5 mu'=0.06241 N0=8.483 resultant bound 7.936e+04
+Prop3 Q=1 tau=6 mu'=0.06686 N0=7.918 resultant bound 1.102e+05
+Prop3 Q=1 tau=7 mu'=0.07131 N0=7.424 resultant bound 1.432e+05
+Prop3 Q=1 tau=8 mu'=0.07577 N0=6.987 resultant bound 1.774e+05
+Prop3 Q=2 tau=1 mu'=0.06440 N0=8.221 resultant bound 2.222e+04
+Prop3 Q=2 tau=2 mu'=0.06663 N0=7.945 resultant bound 6.420e+04
+Prop3 Q=2 tau=3 mu'=0.06885 N0=7.689 resultant bound 1.418e+05
+Prop3 Q=2 tau=4 mu'=0.07108 N0=7.448 resultant bound 2.644e+05
+Prop3 Q=2 tau=5 mu'=0.07332 N0=7.220 resultant bound 4.367e+05
+Prop3 Q=2 tau=6 mu'=0.07556 N0=7.006 resultant bound 6.604e+05
+Prop3 Q=2 tau=7 mu'=0.07779 N0=6.805 resultant bound 9.353e+05
+Prop3 Q=2 tau=8 mu'=0.08006 N0=6.613 resultant bound 1.258e+06
+Prop3 Q=3 tau=1 mu'=0.07080 N0=7.478 resultant bound 1.129e+05
+Prop3 Q=3 tau=2 mu'=0.07229 N0=7.324 resultant bound 2.758e+05
+Prop3 Q=3 tau=3 mu'=0.07377 N0=7.176 resultant bound 5.388e+05
+Prop3 Q=3 tau=4 mu'=0.07528 N0=7.032 resultant bound 9.388e+05
+Prop3 Q=3 tau=5 mu'=0.07678 N0=6.895 resultant bound 1.505e+06
+Prop3 Q=3 tau=6 mu'=0.07828 N0=6.763 resultant bound 2.255e+06
+Prop3 Q=3 tau=7 mu'=0.07979 N0=6.635 resultant bound 3.202e+06
+Prop3 Q=3 tau=8 mu'=0.08131 N0=6.511 resultant bound 4.352e+06
+Prop3 Q=4 tau=1 mu'=0.07388 N0=7.165 resultant bound 4.002e+05
+Prop3 Q=4 tau=2 mu'=0.07502 N0=7.057 resultant bound 8.996e+05
+Prop3 Q=4 tau=3 mu'=0.07613 N0=6.954 resultant bound 1.614e+06
+Prop3 Q=4 tau=4 mu'=0.07726 N0=6.852 resultant bound 2.635e+06
+Prop3 Q=4 tau=5 mu'=0.07840 N0=6.753 resultant bound 4.040e+06
+Prop3 Q=4 tau=6 mu'=0.07954 N0=6.656 resultant bound 5.888e+06
+Prop3 Q=4 tau=7 mu'=0.08067 N0=6.563 resultant bound 8.230e+06
+Prop3 Q=4 tau=8 mu'=0.08184 N0=6.469 resultant bound 1.109e+07
+Prop3 Q=5 tau=1 mu'=0.07567 N0=6.997 resultant bound 1.113e+06
+Prop3 Q=5 tau=2 mu'=0.07657 N0=6.914 resultant bound 2.396e+06
+Prop3 Q=5 tau=3 mu'=0.07748 N0=6.833 resultant bound 4.067e+06
+Prop3 Q=5 tau=4 mu'=0.07839 N0=6.754 resultant bound 6.315e+06
+Prop3 Q=5 tau=5 mu'=0.07930 N0=6.676 resultant bound 9.297e+06
+Prop3 Q=5 tau=6 mu'=0.08021 N0=6.600 resultant bound 1.315e+07
+Prop3 Q=5 tau=7 mu'=0.08114 N0=6.524 resultant bound 1.798e+07
+Prop3 Q=5 tau=8 mu'=0.08208 N0=6.449 resultant bound 2.388e+07
+Prop3 min mu' 0.04472
+Prop4: tbar 0.1060 p 0.1160 pi- 0.04940 rhs 0.00163
+Prop5 Q=1 mu'=0.04651 survivors r0: [(1, 0.09287), (2, 0.06688), (3, 0.06176), (4, 0.0478)]
+Prop5 Q=2 mu'=0.07114 survivors r0: [(1, 0.10197), (2, 0.08424)]
+Prop5 Q=3 mu'=0.07835 survivors r0: [(1, 0.08998)]
+alpha 0.100: classes 36, kept 15, excluded min mu' 0.02279, max resultant bound 3.416e+07
+    (2, 4, 4, 0.201, '*')
+    (2, 1, 8, 0.604, '*')
+    (3, 1, 9, 1.055, '')
+    (4, 1, 8, 1.604, '*')
+    (4, 1, 16, 1.208, '')
+    (4, 2, 16, 0.604, '*')
+    (5, 1, 25, 1.263, '')
+    (6, 1, 36, 1.218, '')
+    (7, 1, 49, 1.075, '')
+    (8, 1, 64, 0.832, '*')
+    (9, 1, 27, 3.164, '*')
+    (9, 2, 27, 1.582, '')
+    (9, 3, 27, 1.055, '')
+    (9, 1, 54, 1.827, '')
+    (9, 2, 54, 0.914, '*')
+alpha 0.075: classes 68, kept 25, excluded min mu' 0.01281, max resultant bound 3.892e+10
+    (2, 4, 4, 0.213, '*')
+    (2, 1, 8, 0.704, '*')
+    (2, 2, 16, 0.204, '*')
+    (3, 1, 9, 1.167, '')
+    (3, 1, 27, 0.501, '*')
+    (4, 1, 8, 1.704, '*')
+    (4, 1, 16, 1.408, '')
+    (4, 2, 16, 0.704, '*')
+    (4, 1, 24, 1.112, '')
+    (4, 3, 24, 0.371, '*')
+    (5, 1, 25, 1.575, '')
+    (6, 1, 36, 1.668, '')
+    (7, 1, 49, 1.687, '')
+    (8, 1, 64, 1.632, '*')
+    (9, 1, 27, 3.501, '*')
+    (9, 2, 27, 1.751, '')
+    (9, 3, 27, 1.167, '')
+    (9, 1, 54, 2.502, '')
+    (9, 2, 54, 1.251, '*')
+    (9, 1, 81, 1.503, '')
+    (10, 1, 100, 1.3, '')
+    (11, 1, 121, 1.023, '')
+    (12, 1, 72, 3.336, '')
+    (12, 2, 72, 1.668, '')
+    (12, 3, 72, 1.112, '')
+
+real	0m21.809s
+user	0m21.654s
+sys	0m0.016s

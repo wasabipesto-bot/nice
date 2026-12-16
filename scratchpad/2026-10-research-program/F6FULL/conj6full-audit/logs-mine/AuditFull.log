@@ -1,0 +1,931 @@
+Conj6Full.conj6constructive : Niceness.conj6constructive
+def Niceness.conj6constructive : Prop :=
+∃ p C k,
+  ∀ b ∈ Niceness.powTwoFamily,
+    Niceness.RAM.RunsWithin p [b] (↑C * ↑b ^ k) fun t =>
+      t.mem 0 ∈ Niceness.I b ∧ 3 * b ≤ 4 * Niceness.distinctLetters b (t.mem 0)
+def Niceness.RAM.RunsWithin : Niceness.RAM.Program → List ℕ → ℝ → (Niceness.RAM.State → Prop) → Prop :=
+fun p input T post => ∃ t c, Niceness.RAM.RunsTo p (Niceness.RAM.initState input) t c ∧ post t ∧ ↑c ≤ T
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+'Conj6Full.conj6constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6Full.small29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6Full.witness_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conj6Full.witness_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6P.conj6constructive_of_small29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Small.output512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Small.output1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6W.witness_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K.witness_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K.witness_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K.witness_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C6K2.witness_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+F6P.conj6constructive_of_small29 : (∀ (k : ℕ),
+    3 ≤ k → k < 29 → ¬4 ∣ k → ∃ n ∈ Niceness.I (2 ^ k), 3 * 2 ^ k ≤ 4 * Niceness.distinctLetters (2 ^ k) n) →
+  Niceness.conj6constructive
+Lumen.Small.output512 : Lumen.Small.n9 ∈ Niceness.I 512 ∧ 3 * 512 ≤ 4 * Niceness.distinctLetters 512 Lumen.Small.n9
+Lumen.Small.output1024 : Lumen.Small.n10 ∈ Niceness.I 1024 ∧
+  3 * 1024 ≤ 4 * Niceness.distinctLetters 1024 Lumen.Small.n10
+Conj6Full.conj6constructive: 19642 reachable constants; sorryAx reachable: false; Niceness.*: [Niceness.I,
+ Niceness.conj6constructive,
+ Niceness.dig,
+ Niceness.distinctLetters,
+ Niceness.len,
+ Niceness.lengthRoots,
+ Niceness.powTwoFamily,
+ Niceness.rootBound,
+ Niceness.word,
+ Niceness.RAM.Instr,
+ Niceness.RAM.Program,
+ Niceness.RAM.RunsTo,
+ Niceness.RAM.RunsWithin,
+ Niceness.RAM.State,
+ Niceness.RAM.arith,
+ Niceness.RAM.bits,
+ Niceness.RAM.initState,
+ Niceness.RAM.step,
+ Niceness.word.eq_1,
+ Niceness.RAM.Instr.add,
+ Niceness.RAM.Instr.casesOn,
+ Niceness.RAM.Instr.const,
+ Niceness.RAM.Instr.div,
+ Niceness.RAM.Instr.halt,
+ Niceness.RAM.Instr.jmp,
+ Niceness.RAM.Instr.jz,
+ Niceness.RAM.Instr.load,
+ Niceness.RAM.Instr.mod,
+ Niceness.RAM.Instr.mul,
+ Niceness.RAM.Instr.rec,
+ Niceness.RAM.Instr.store,
+ Niceness.RAM.Instr.sub,
+ Niceness.RAM.RunsTo.done,
+ Niceness.RAM.RunsTo.next,
+ Niceness.RAM.State.mem,
+ Niceness.RAM.State.mk,
+ Niceness.RAM.State.pc,
+ Niceness.RAM.step.match_1]
+non-library modules (constants reached): [(C6K2.G21_r, 1),
+ (C6K2.G27_n37, 2),
+ (C6K2.K27_fs, 2),
+ (C6K2.G26_n8, 2),
+ (C6K2.K27_w18, 2),
+ (C6K2.G26_p, 1),
+ (C6K2.G25_n14, 2),
+ (C6K2.K26_n16, 2),
+ (C6K2.G27_n31, 2),
+ (C6K2.K27_fa2, 2),
+ (C6K2.G27_w8, 1),
+ (C6K2.K27_w16, 2),
+ (C6K2.Bridge2, 18),
+ (C6K2.K27_n31, 2),
+ (C6K2.G22_w1, 1),
+ (C6K2.K25_n5, 2),
+ (C6K2.G27_w16, 1),
+ (C6K2.G27_n3, 2),
+ (NicenessConjectures.Statements, 1),
+ (C6K2.G26_w7, 1),
+ (C6K2.K26_w5, 2),
+ (C6K2.K25_f, 2),
+ (C6K2.K27_w2, 2),
+ (C6K2.G27_p, 1),
+ (C6K2.G27_w26, 1),
+ (C6K2.K25_n12, 2),
+ (C6K2.K26_n7, 2),
+ (C6K2.K26_n21, 2),
+ (C6K2.K27_n43, 2),
+ (C6K2.K27_w7, 2),
+ (C6K2.G21_q3, 1),
+ (C6K2.G23_n2, 2),
+ (C6K2.G27_q3, 1),
+ (C6K2.G27_n51, 2),
+ (C6K.Core, 19),
+ (C6K2.K26_w1, 2),
+ (C6K2.G26_n1, 2),
+ (C6K2.K26_fc, 2),
+ (C6K2.G25_n12, 2),
+ (F6W5, 10),
+ (C6K2.G26_n2, 2),
+ (C6K2.G26_n19, 2),
+ (C6K2.G27_n34, 2),
+ (C6K2.G27_w14, 1),
+ (C6K2.G25_w2, 1),
+ (C6K2.K25_n7, 2),
+ (C6K2.K23_n3, 2),
+ (C6K2.K25_w1, 2),
+ (C6K2.G27_w20, 1),
+ (C6K2.K23_n1, 2),
+ (C6K2.G26_n6, 2),
+ (C6K2.K27_n44, 2),
+ (F6X.Phase, 20),
+ (C6K2.G27_n38, 2),
+ (C6K2.G27_n7, 2),
+ (C6K2.K21_q2, 2),
+ (C6K2.G23_w2, 1),
+ (C6K2.K27_w24, 2),
+ (C6K2.G26_w8, 1),
+ (C6K2.K27_n10, 2),
+ (C6K2.K27_n40, 2),
+ (C6K2.K25_n13, 2),
+ (C6K2.K27_n42, 2),
+ (C6K2.K25_w2, 2),
+ (C6K2.G26_n3, 2),
+ (C6K2.K25_n3, 2),
+ (C6K2.K25_n14, 2),
+ (C6K2.G27_n44, 2),
+ (C6K2.K27_w8, 2),
+ (C6K2.G26_n26, 2),
+ (C6K2.K27_n41, 2),
+ (C6K2.K27_w25, 2),
+ (C6K2.K27_n23, 2),
+ (C6K2.K27_w5, 2),
+ (C6K2.K27_n29, 2),
+ (F6X.Cert, 206),
+ (C6K2.K27_n22, 2),
+ (C6K2.G25_p, 1),
+ (C6K2.K27_w4, 2),
+ (C6K2.G27_o, 1),
+ (C6K2.Final21, 2),
+ (C6K2.K27_n1, 2),
+ (C6K2.K27_n14, 2),
+ (C6K2.G27_n48, 2),
+ (C6K2.G27_n32, 2),
+ (C6K2.K26_w3, 2),
+ (C6K2.G27_n49, 2),
+ (C6K2.G27_w3, 1),
+ (C6K2.K27_w11, 2),
+ (C6K2.G27_n42, 2),
+ (C6K2.G27_n13, 2),
+ (C6K2.Core2, 22),
+ (F6R.Arith, 78),
+ (C6K2.G26_n15, 2),
+ (C6K.Fields, 147),
+ (C6K2.G26_n4, 2),
+ (C6K2.K22_n1, 2),
+ (C6K2.K21_fa2, 2),
+ (C6K2.K21_n1, 2),
+ (C6K2.K27_n51, 2),
+ (C6K2.K27_n47, 2),
+ (C6K2.K25_w5, 2),
+ (C6K2.K27_n27, 2),
+ (C6K2.G25_n2, 2),
+ (C6K2.FinSplit, 2),
+ (C6K2.G27_w10, 1),
+ (C6K2.K21_w1, 2),
+ (F6A.Main, 10),
+ (C6K2.G27_w12, 1),
+ (C6K2.K26_n23, 2),
+ (C6K2.K27_n16, 2),
+ (C6K2.G27_w9, 1),
+ (C6K2.K27_fa3, 2),
+ (C6K2.G23_n3, 2),
+ (C6K2.K27_n33, 2),
+ (C6K2.G27_pk, 2),
+ (C6K2.G21_n3, 2),
+ (C6K2.G26_n7, 2),
+ (C6K2.K27_w13, 2),
+ (C6K2.G25_n17, 2),
+ (C6K2.G27_n25, 2),
+ (F6W7, 10),
+ (C6K2.K26_fa, 2),
+ (C6K2.Final27, 2),
+ (C6K2.G26_n22, 2),
+ (C6K2.G23_w1, 1),
+ (C6K2.K26_n2, 2),
+ (C6K2.K26_n12, 2),
+ (C6K2.G26_w4, 1),
+ (C6K2.G27_n39, 2),
+ (C6K2.K25_n15, 2),
+ (C6K2.G27_n16, 2),
+ (C6K2.K25_n9, 2),
+ (C6K2.K26_n17, 2),
+ (C6K2.K27_q2, 2),
+ (F6A.Count, 128),
+ (C6K2.K25_n4, 2),
+ (C6K2.K27_n37, 2),
+ (C6K2.K27_w23, 2),
+ (C6K2.Split, 10),
+ (C6K2.K25_p, 2),
+ (C6K2.Fields2, 150),
+ (C6K2.G26_w3, 1),
+ (C6K2.K26_w8, 2),
+ (C6K2.K27_n28, 2),
+ (C6K2.K23_f, 2),
+ (C6K2.K26_n9, 2),
+ (C6K2.K27_w27, 2),
+ (C6K2.K27_n48, 2),
+ (C6K2.K25_w4, 2),
+ (C6K2.K27_w1, 2),
+ (C6K2.G26_n18, 2),
+ (C6K2.G27_w1, 1),
+ (C6K2.G21_pv, 1),
+ (C6K2.G26_n12, 2),
+ (C6K2.G27_n17, 2),
+ (C6K2.G27_w18, 1),
+ (C6K2.K21_fa1, 2),
+ (C6K2.G27_n21, 2),
+ (C6K2.K22_f, 2),
+ (C6K2.K22_p, 2),
+ (C6K2.K27_w20, 2),
+ (F6R.Blocks, 36),
+ (C6K2.K26_n15, 2),
+ (C6K2.G27_n4, 2),
+ (C6K2.G21_g, 1),
+ (C6K2.G23_p, 1),
+ (C6K2.G27_q2, 1),
+ (C6K2.G25_n6, 2),
+ (C6K2.K27_p, 2),
+ (C6K2.G27_n29, 2),
+ (C6K2.G27_n27, 2),
+ (C6K2.G27_n8, 2),
+ (C6K2.K26_n8, 2),
+ (C6K2.G27_n9, 2),
+ (C6K2.G27_n15, 2),
+ (C6K2.G27_w7, 1),
+ (C6K2.G27_n52, 2),
+ (C6K2.Roots, 5),
+ (C6K2.K27_n6, 2),
+ (C6K2.G26_w1, 1),
+ (F6A.Defs, 91),
+ (C6K2.K26_n20, 2),
+ (C6K2.Final22, 2),
+ (C6K2.K27_fa1, 2),
+ (C6K2.G26_n14, 2),
+ (C6K2.G25_n7, 2),
+ (C6K2.G27_w25, 1),
+ (C6K2.G27_n18, 2),
+ (C6K2.G25_n9, 2),
+ (C6K2.G27_r, 1),
+ (C6K2.G27_n33, 2),
+ (F6R.Prog, 84),
+ (C6K2.G26_n24, 2),
+ (C6K2.K23_w2, 2),
+ (C6K2.G27_n2, 2),
+ (C6K2.K26_n18, 2),
+ (C6K.Witness, 3),
+ (C6K2.K27_n45, 2),
+ (C6K2.G25_pk, 2),
+ (C6K2.K27_n30, 2),
+ (C6K2.K26_w4, 2),
+ (C6K2.K23_w3, 2),
+ (C6K2.K27_w12, 2),
+ (C6K2.K26_n6, 2),
+ (C6K2.K21_r, 2),
+ (C6K2.G27_n35, 2),
+ (C6K2.K27_q3, 2),
+ (C6K2.G21_n2, 2),
+ (C6K2.G27_n43, 2),
+ (C6K2.G27_n45, 2),
+ (C6K2.K22_w1, 2),
+ (F6X.Count, 4),
+ (C6K2.K21_n2, 2),
+ (C6K2.G22_n1, 2),
+ (C6K.D19, 3),
+ (C6K2.K23_w1, 2),
+ (C6K2.G27_w6, 1),
+ (C6K2.K27_g, 2),
+ (C6K2.K26_n5, 2),
+ (C6K2.K27_n2, 2),
+ (C6K2.K26_n3, 2),
+ (C6K2.K25_n6, 2),
+ (C6K2.G27_w24, 1),
+ (C6K2.K25_n16, 2),
+ (C6K2.K27_n50, 2),
+ (F6R.Machine, 160),
+ (C6K2.G27_n24, 2),
+ (C6K2.G21_p, 1),
+ (C6K2.G26_n17, 2),
+ (C6K2.K21_g, 2),
+ (C6K2.G27_n50, 2),
+ (C6K2.K27_n49, 2),
+ (C6K2.Final26, 2),
+ (C6K2.K25_w3, 2),
+ (F6A.Prefix, 322),
+ (C6K2.K27_n26, 2),
+ (C6K2.G23_n1, 2),
+ (C6K2.G27_n41, 2),
+ (C6K2.K26_n11, 2),
+ (C6K2.K26_w7, 2),
+ (C6K2.G26_w2, 1),
+ (C6K2.K25_n1, 2),
+ (F6R.Run, 291),
+ (C6K2.K27_n17, 2),
+ (C6K2.K26_n26, 2),
+ (C6K2.G21_q2, 1),
+ (C6K2.G27_w17, 1),
+ (C6K2.K27_n46, 2),
+ (C6K2.G21_o, 1),
+ (C6K2.G27_n11, 2),
+ (C6K2.K21_fa3, 2),
+ (C6K2.K23_n4, 2),
+ (C6K2.G27_w21, 1),
+ (C6K2.K26_n1, 2),
+ (C6K2.K27_n12, 2),
+ (F6W13, 10),
+ (C6K2.K27_n52, 2),
+ (C6K2.K21_w2, 2),
+ (C6K2.G26_w5, 1),
+ (C6K2.G26_n5, 2),
+ (C6K2.G27_n53, 2),
+ (C6K2.G27_n47, 2),
+ (C6K2.G27_pv, 1),
+ (C6K2.G26_pk, 2),
+ (C6K2.G27_w4, 1),
+ (C6K2.G26_n16, 2),
+ (C6K2.G25_n1, 2),
+ (C6K2.G25_n8, 2),
+ (C6K2.K26_n4, 2),
+ (C6K2.G22_n2, 2),
+ (F6X.Main, 9),
+ (C6K2.G27_n28, 2),
+ (C6K2.K27_n18, 2),
+ (C6K2.G27_n1, 2),
+ (C6K2.G27_w5, 1),
+ (C6K2.G26_w9, 1),
+ (C6K2.K23_n2, 2),
+ (F6R.Width, 52),
+ (C6K2.K27_n7, 2),
+ (C6K2.G27_n19, 2),
+ (C6K2.G26_n9, 2),
+ (C6K2.G26_n10, 2),
+ (C6K2.K26_w9, 2),
+ (C6K2.G21_n1, 2),
+ (C6K2.G25_n11, 2),
+ (C6K2.K27_n39, 2),
+ (C6K2.K27_n15, 2),
+ (C6K2.G27_n6, 2),
+ (C6K2.K26_n19, 2),
+ (C6K2.Final25, 2),
+ (F6P.Main, 23),
+ (C6K2.K27_n9, 2),
+ (C6K2.K23_p, 2),
+ (C6K2.K26_n14, 2),
+ (F6P.Dispatch, 52),
+ (C6K2.G27_w2, 1),
+ (C6K2.G26_n23, 2),
+ (C6K2.K22_n2, 2),
+ (C6K2.K21_p, 2),
+ (C6K2.K27_w10, 2),
+ (C6K2.G25_n3, 2),
+ (C6K2.K27_w6, 2),
+ (C6K2.K21_q3, 2),
+ (C6K2.K25_n8, 2),
+ (C6K2.G27_w27, 1),
+ (C6K2.G23_pk, 2),
+ (C6K2.K27_n4, 2),
+ (Conj6Full.Main, 4),
+ (C6K2.G25_n13, 2),
+ (C6K2.K27_n36, 2),
+ (F6A.Inj, 29),
+ (C6K2.K27_w26, 2),
+ (C6K2.K27_o, 2),
+ (C6K2.K27_n19, 2),
+ (C6K2.G25_n10, 2),
+ (C6K.D17, 3),
+ (F6W3, 10),
+ (C6K2.K21_w3, 2),
+ (C6K2.G25_w3, 1),
+ (C6K2.K27_n3, 2),
+ (C6K2.G26_n25, 2),
+ (C6K2.G25_w5, 1),
+ (C6K2.K27_w14, 2),
+ (Witness, 34),
+ (C6K2.G27_w15, 1),
+ (C6K2.G27_n22, 2),
+ (C6K2.K27_n35, 2),
+ (C6K2.G27_w19, 1),
+ (C6K2.G26_n13, 2),
+ (C6K2.K27_w17, 2),
+ (C6K2.K27_n8, 2),
+ (C6K2.G27_n26, 2),
+ (C6K2.K26_w2, 2),
+ (C6K2.K27_n38, 2),
+ (F6X.Defs, 19),
+ (C6K2.G27_n36, 2),
+ (F6W14, 10),
+ (C6K2.G25_w4, 1),
+ (C6K2.K27_n5, 2),
+ (C6K2.G27_g, 1),
+ (C6K2.G26_n21, 2),
+ (C6K2.G26_n20, 2),
+ (C6K2.K21_fc, 2),
+ (F6P.Small29, 2),
+ (C6K2.G27_w11, 1),
+ (C6K2.K25_n17, 2),
+ (C6K2.K27_n53, 2),
+ (C6K2.K26_w6, 2),
+ (C6K.D18, 6),
+ (C6K2.K27_n13, 2),
+ (C6K2.K27_fc, 2),
+ (C6K2.G27_w13, 1),
+ (C6K2.G27_n10, 2),
+ (AtPin, 3),
+ (C6K2.K25_n10, 2),
+ (C6K2.G25_w1, 1),
+ (F6W15, 10),
+ (C6K2.G25_n15, 2),
+ (F6W6, 10),
+ (C6K2.G23_w3, 1),
+ (C6K2.K26_n24, 2),
+ (F6X.Rows, 21),
+ (C6K2.G27_n5, 2),
+ (C6K2.K27_n20, 2),
+ (C6K2.G26_n11, 2),
+ (C6K2.G27_n20, 2),
+ (C6K2.G27_n14, 2),
+ (C6K2.G27_n23, 2),
+ (C6K2.G27_n46, 2),
+ (C6K2.Split3, 7),
+ (C6K2.K26_n25, 2),
+ (C6K2.K27_n32, 2),
+ (NicenessConjectures.Machine, 28),
+ (C6K2.G27_n40, 2),
+ (F6R.Spec, 43),
+ (C6K2.K26_p, 2),
+ (C6K2.K27_w19, 2),
+ (C6K2.K27_w15, 2),
+ (C6K2.G21_w3, 1),
+ (C6K2.K27_pv, 2),
+ (C6K2.K27_n21, 2),
+ (C6K2.K27_n11, 2),
+ (C6K2.K27_n24, 2),
+ (C6K2.K21_fs, 2),
+ (C6K2.G25_n5, 2),
+ (C6K2.G21_w1, 1),
+ (F6A.Arith, 61),
+ (C6K2.G25_n4, 2),
+ (C6K2.K25_n2, 2),
+ (C6K2.K27_w22, 2),
+ (C6K2.G25_n16, 2),
+ (C6K2.G27_w22, 1),
+ (C6K2.G22_pk, 2),
+ (C6K2.K26_n13, 2),
+ (C6K2.K27_w21, 2),
+ (C6K2.K26_fs, 2),
+ (C6K2.K27_w3, 2),
+ (C6K.Bridge, 19),
+ (C6K2.K21_o, 2),
+ (C6K2.G23_n4, 2),
+ (F6A.Expand, 128),
+ (C6K2.K27_w9, 2),
+ (C6K2.K26_n10, 2),
+ (C6K2.K26_n22, 2),
+ (C6K2.G21_pk, 2),
+ (C6K2.G21_w2, 1),
+ (C6K2.G22_p, 1),
+ (C6K2.K25_n11, 2),
+ (C6K2.K21_pv, 2),
+ (C6K2.Final23, 2),
+ (C6K2.G27_n30, 2),
+ (F6W11, 10),
+ (C6K2.K27_n34, 2),
+ (F6A.Length, 59),
+ (C6K2.K27_n25, 2),
+ (F6A.Params, 244),
+ (NicenessConjectures.Basic, 8),
+ (C6K2.G26_w6, 1),
+ (C6K2.K21_n3, 2),
+ (C6K2.G27_w23, 1),
+ (C6K2.G27_n12, 2)]
+[mod] Lake.Config.Glob
+[mod] Lake.Util.String
+[mod] Lake.Util.Date
+[mod] Lake.Util.Version
+[mod] Lake.Build.Trace
+[mod] Lake.Util.Casing
+[mod] NicenessConjectures.Basic
+[mod] NicenessConjectures.Machine
+[mod] NicenessConjectures.Statements
+[mod] F6R.Machine
+[mod] F6R.Prog
+[mod] F6R.Width
+[mod] F6A.Defs
+[mod] F6A.Arith
+[mod] F6A.Inj
+[mod] F6A.Prefix
+[mod] F6A.Params
+[mod] F6A.Count
+[mod] F6A.Expand
+[mod] F6A.Length
+[mod] F6A.Main
+[mod] F6R.Spec
+[mod] F6R.Arith
+[mod] F6R.Blocks
+[mod] F6R.Run
+[mod] F6R.Main
+[mod] F6P.Dispatch
+[mod] F6P.Main
+[mod] F6X.Defs
+[mod] F6X.Rows
+[mod] F6X.Phase
+[mod] F6X.Count
+[mod] F6X.Cert
+[mod] F6X.Main
+[mod] F6P.Small29
+[mod] Witness
+[mod] AtPin
+[mod] F6W3
+[mod] F6W5
+[mod] F6W6
+[mod] F6W7
+[mod] F6W13
+[mod] F6W11
+[mod] F6W14
+[mod] F6W15
+[mod] C6K.Core
+[mod] C6K.Fields
+[mod] C6K.Bridge
+[mod] C6K.D17
+[mod] C6K.D18
+[mod] C6K.D19
+[mod] C6K.Witness
+[mod] C6K2.Core2
+[mod] C6K2.Fields2
+[mod] C6K2.Bridge2
+[mod] C6K2.FinSplit
+[mod] C6K2.Split
+[mod] C6K2.Split3
+[mod] C6K2.Roots
+[mod] C6K2.Gen
+[mod] C6K2.G21_r
+[mod] C6K2.K21_r
+[mod] C6K2.G21_q2
+[mod] C6K2.K21_q2
+[mod] C6K2.G21_q3
+[mod] C6K2.K21_q3
+[mod] C6K2.G21_p
+[mod] C6K2.K21_p
+[mod] C6K2.G21_w1
+[mod] C6K2.K21_w1
+[mod] C6K2.G21_w2
+[mod] C6K2.K21_w2
+[mod] C6K2.G21_w3
+[mod] C6K2.K21_w3
+[mod] C6K2.G21_pk
+[mod] C6K2.G21_n1
+[mod] C6K2.K21_n1
+[mod] C6K2.G21_n2
+[mod] C6K2.K21_n2
+[mod] C6K2.G21_n3
+[mod] C6K2.K21_n3
+[mod] C6K2.G21_o
+[mod] C6K2.K21_o
+[mod] C6K2.G21_g
+[mod] C6K2.K21_g
+[mod] C6K2.G21_pv
+[mod] C6K2.K21_pv
+[mod] C6K2.K21_fa1
+[mod] C6K2.K21_fa2
+[mod] C6K2.K21_fa3
+[mod] C6K2.K21_fs
+[mod] C6K2.K21_fc
+[mod] C6K2.Final21
+[mod] C6K2.G22_p
+[mod] C6K2.K22_p
+[mod] C6K2.G22_w1
+[mod] C6K2.K22_w1
+[mod] C6K2.G22_pk
+[mod] C6K2.G22_n1
+[mod] C6K2.K22_n1
+[mod] C6K2.G22_n2
+[mod] C6K2.K22_n2
+[mod] C6K2.K22_f
+[mod] C6K2.Final22
+[mod] C6K2.G23_p
+[mod] C6K2.K23_p
+[mod] C6K2.G23_w1
+[mod] C6K2.K23_w1
+[mod] C6K2.G23_w2
+[mod] C6K2.K23_w2
+[mod] C6K2.G23_w3
+[mod] C6K2.K23_w3
+[mod] C6K2.G23_pk
+[mod] C6K2.G23_n1
+[mod] C6K2.K23_n1
+[mod] C6K2.G23_n2
+[mod] C6K2.K23_n2
+[mod] C6K2.G23_n3
+[mod] C6K2.K23_n3
+[mod] C6K2.G23_n4
+[mod] C6K2.K23_n4
+[mod] C6K2.K23_f
+[mod] C6K2.Final23
+[mod] C6K2.G25_p
+[mod] C6K2.K25_p
+[mod] C6K2.G25_w1
+[mod] C6K2.K25_w1
+[mod] C6K2.G25_w2
+[mod] C6K2.K25_w2
+[mod] C6K2.G25_w3
+[mod] C6K2.K25_w3
+[mod] C6K2.G25_w4
+[mod] C6K2.K25_w4
+[mod] C6K2.G25_w5
+[mod] C6K2.K25_w5
+[mod] C6K2.G25_pk
+[mod] C6K2.G25_n1
+[mod] C6K2.K25_n1
+[mod] C6K2.G25_n2
+[mod] C6K2.K25_n2
+[mod] C6K2.G25_n3
+[mod] C6K2.K25_n3
+[mod] C6K2.G25_n4
+[mod] C6K2.K25_n4
+[mod] C6K2.G25_n5
+[mod] C6K2.K25_n5
+[mod] C6K2.G25_n6
+[mod] C6K2.K25_n6
+[mod] C6K2.G25_n7
+[mod] C6K2.K25_n7
+[mod] C6K2.G25_n8
+[mod] C6K2.K25_n8
+[mod] C6K2.G25_n9
+[mod] C6K2.K25_n9
+[mod] C6K2.G25_n10
+[mod] C6K2.K25_n10
+[mod] C6K2.G25_n11
+[mod] C6K2.K25_n11
+[mod] C6K2.G25_n12
+[mod] C6K2.K25_n12
+[mod] C6K2.G25_n13
+[mod] C6K2.K25_n13
+[mod] C6K2.G25_n14
+[mod] C6K2.K25_n14
+[mod] C6K2.G25_n15
+[mod] C6K2.K25_n15
+[mod] C6K2.G25_n16
+[mod] C6K2.K25_n16
+[mod] C6K2.G25_n17
+[mod] C6K2.K25_n17
+[mod] C6K2.K25_f
+[mod] C6K2.Final25
+[mod] C6K2.G26_p
+[mod] C6K2.K26_p
+[mod] C6K2.G26_w1
+[mod] C6K2.K26_w1
+[mod] C6K2.G26_w2
+[mod] C6K2.K26_w2
+[mod] C6K2.G26_w3
+[mod] C6K2.K26_w3
+[mod] C6K2.G26_w4
+[mod] C6K2.K26_w4
+[mod] C6K2.G26_w5
+[mod] C6K2.K26_w5
+[mod] C6K2.G26_w6
+[mod] C6K2.K26_w6
+[mod] C6K2.G26_w7
+[mod] C6K2.K26_w7
+[mod] C6K2.G26_w8
+[mod] C6K2.K26_w8
+[mod] C6K2.G26_w9
+[mod] C6K2.K26_w9
+[mod] C6K2.G26_pk
+[mod] C6K2.G26_n1
+[mod] C6K2.K26_n1
+[mod] C6K2.G26_n2
+[mod] C6K2.K26_n2
+[mod] C6K2.G26_n3
+[mod] C6K2.K26_n3
+[mod] C6K2.G26_n4
+[mod] C6K2.K26_n4
+[mod] C6K2.G26_n5
+[mod] C6K2.K26_n5
+[mod] C6K2.G26_n6
+[mod] C6K2.K26_n6
+[mod] C6K2.G26_n7
+[mod] C6K2.K26_n7
+[mod] C6K2.G26_n8
+[mod] C6K2.K26_n8
+[mod] C6K2.G26_n9
+[mod] C6K2.K26_n9
+[mod] C6K2.G26_n10
+[mod] C6K2.K26_n10
+[mod] C6K2.G26_n11
+[mod] C6K2.K26_n11
+[mod] C6K2.G26_n12
+[mod] C6K2.K26_n12
+[mod] C6K2.G26_n13
+[mod] C6K2.K26_n13
+[mod] C6K2.G26_n14
+[mod] C6K2.K26_n14
+[mod] C6K2.G26_n15
+[mod] C6K2.K26_n15
+[mod] C6K2.G26_n16
+[mod] C6K2.K26_n16
+[mod] C6K2.G26_n17
+[mod] C6K2.K26_n17
+[mod] C6K2.G26_n18
+[mod] C6K2.K26_n18
+[mod] C6K2.G26_n19
+[mod] C6K2.K26_n19
+[mod] C6K2.G26_n20
+[mod] C6K2.K26_n20
+[mod] C6K2.G26_n21
+[mod] C6K2.K26_n21
+[mod] C6K2.G26_n22
+[mod] C6K2.K26_n22
+[mod] C6K2.G26_n23
+[mod] C6K2.K26_n23
+[mod] C6K2.G26_n24
+[mod] C6K2.K26_n24
+[mod] C6K2.G26_n25
+[mod] C6K2.K26_n25
+[mod] C6K2.G26_n26
+[mod] C6K2.K26_n26
+[mod] C6K2.K26_fa
+[mod] C6K2.K26_fs
+[mod] C6K2.K26_fc
+[mod] C6K2.Final26
+[mod] C6K2.G27_r
+[mod] C6K2.G27_q2
+[mod] C6K2.K27_q2
+[mod] C6K2.G27_q3
+[mod] C6K2.K27_q3
+[mod] C6K2.G27_p
+[mod] C6K2.K27_p
+[mod] C6K2.G27_w1
+[mod] C6K2.K27_w1
+[mod] C6K2.G27_w2
+[mod] C6K2.K27_w2
+[mod] C6K2.G27_w3
+[mod] C6K2.K27_w3
+[mod] C6K2.G27_w4
+[mod] C6K2.K27_w4
+[mod] C6K2.G27_w5
+[mod] C6K2.K27_w5
+[mod] C6K2.G27_w6
+[mod] C6K2.K27_w6
+[mod] C6K2.G27_w7
+[mod] C6K2.K27_w7
+[mod] C6K2.G27_w8
+[mod] C6K2.K27_w8
+[mod] C6K2.G27_w9
+[mod] C6K2.K27_w9
+[mod] C6K2.G27_w10
+[mod] C6K2.K27_w10
+[mod] C6K2.G27_w11
+[mod] C6K2.K27_w11
+[mod] C6K2.G27_w12
+[mod] C6K2.K27_w12
+[mod] C6K2.G27_w13
+[mod] C6K2.K27_w13
+[mod] C6K2.G27_w14
+[mod] C6K2.K27_w14
+[mod] C6K2.G27_w15
+[mod] C6K2.K27_w15
+[mod] C6K2.G27_w16
+[mod] C6K2.K27_w16
+[mod] C6K2.G27_w17
+[mod] C6K2.K27_w17
+[mod] C6K2.G27_w18
+[mod] C6K2.K27_w18
+[mod] C6K2.G27_w19
+[mod] C6K2.K27_w19
+[mod] C6K2.G27_w20
+[mod] C6K2.K27_w20
+[mod] C6K2.G27_w21
+[mod] C6K2.K27_w21
+[mod] C6K2.G27_w22
+[mod] C6K2.K27_w22
+[mod] C6K2.G27_w23
+[mod] C6K2.K27_w23
+[mod] C6K2.G27_w24
+[mod] C6K2.K27_w24
+[mod] C6K2.G27_w25
+[mod] C6K2.K27_w25
+[mod] C6K2.G27_w26
+[mod] C6K2.K27_w26
+[mod] C6K2.G27_w27
+[mod] C6K2.K27_w27
+[mod] C6K2.G27_pk
+[mod] C6K2.G27_n1
+[mod] C6K2.K27_n1
+[mod] C6K2.G27_n2
+[mod] C6K2.K27_n2
+[mod] C6K2.G27_n3
+[mod] C6K2.K27_n3
+[mod] C6K2.G27_n4
+[mod] C6K2.K27_n4
+[mod] C6K2.G27_n5
+[mod] C6K2.K27_n5
+[mod] C6K2.G27_n6
+[mod] C6K2.K27_n6
+[mod] C6K2.G27_n7
+[mod] C6K2.K27_n7
+[mod] C6K2.G27_n8
+[mod] C6K2.K27_n8
+[mod] C6K2.G27_n9
+[mod] C6K2.K27_n9
+[mod] C6K2.G27_n10
+[mod] C6K2.K27_n10
+[mod] C6K2.G27_n11
+[mod] C6K2.K27_n11
+[mod] C6K2.G27_n12
+[mod] C6K2.K27_n12
+[mod] C6K2.G27_n13
+[mod] C6K2.K27_n13
+[mod] C6K2.G27_n14
+[mod] C6K2.K27_n14
+[mod] C6K2.G27_n15
+[mod] C6K2.K27_n15
+[mod] C6K2.G27_n16
+[mod] C6K2.K27_n16
+[mod] C6K2.G27_n17
+[mod] C6K2.K27_n17
+[mod] C6K2.G27_n18
+[mod] C6K2.K27_n18
+[mod] C6K2.G27_n19
+[mod] C6K2.K27_n19
+[mod] C6K2.G27_n20
+[mod] C6K2.K27_n20
+[mod] C6K2.G27_n21
+[mod] C6K2.K27_n21
+[mod] C6K2.G27_n22
+[mod] C6K2.K27_n22
+[mod] C6K2.G27_n23
+[mod] C6K2.K27_n23
+[mod] C6K2.G27_n24
+[mod] C6K2.K27_n24
+[mod] C6K2.G27_n25
+[mod] C6K2.K27_n25
+[mod] C6K2.G27_n26
+[mod] C6K2.K27_n26
+[mod] C6K2.G27_n27
+[mod] C6K2.K27_n27
+[mod] C6K2.G27_n28
+[mod] C6K2.K27_n28
+[mod] C6K2.G27_n29
+[mod] C6K2.K27_n29
+[mod] C6K2.G27_n30
+[mod] C6K2.K27_n30
+[mod] C6K2.G27_n31
+[mod] C6K2.K27_n31
+[mod] C6K2.G27_n32
+[mod] C6K2.K27_n32
+[mod] C6K2.G27_n33
+[mod] C6K2.K27_n33
+[mod] C6K2.G27_n34
+[mod] C6K2.K27_n34
+[mod] C6K2.G27_n35
+[mod] C6K2.K27_n35
+[mod] C6K2.G27_n36
+[mod] C6K2.K27_n36
+[mod] C6K2.G27_n37
+[mod] C6K2.K27_n37
+[mod] C6K2.G27_n38
+[mod] C6K2.K27_n38
+[mod] C6K2.G27_n39
+[mod] C6K2.K27_n39
+[mod] C6K2.G27_n40
+[mod] C6K2.K27_n40
+[mod] C6K2.G27_n41
+[mod] C6K2.K27_n41
+[mod] C6K2.G27_n42
+[mod] C6K2.K27_n42
+[mod] C6K2.G27_n43
+[mod] C6K2.K27_n43
+[mod] C6K2.G27_n44
+[mod] C6K2.K27_n44
+[mod] C6K2.G27_n45
+[mod] C6K2.K27_n45
+[mod] C6K2.G27_n46
+[mod] C6K2.K27_n46
+[mod] C6K2.G27_n47
+[mod] C6K2.K27_n47
+[mod] C6K2.G27_n48
+[mod] C6K2.K27_n48
+[mod] C6K2.G27_n49
+[mod] C6K2.K27_n49
+[mod] C6K2.G27_n50
+[mod] C6K2.K27_n50
+[mod] C6K2.G27_n51
+[mod] C6K2.K27_n51
+[mod] C6K2.G27_n52
+[mod] C6K2.K27_n52
+[mod] C6K2.G27_n53
+[mod] C6K2.K27_n53
+[mod] C6K2.G27_o
+[mod] C6K2.K27_o
+[mod] C6K2.G27_g
+[mod] C6K2.K27_g
+[mod] C6K2.G27_pv
+[mod] C6K2.K27_pv
+[mod] C6K2.K27_fa1
+[mod] C6K2.K27_fa2
+[mod] C6K2.K27_fa3
+[mod] C6K2.K27_fs
+[mod] C6K2.K27_fc
+[mod] C6K2.Final27
+[mod] Conj6Full.Main
+=== wall 12.8 s, peak RSS 10230 MiB, exit 0

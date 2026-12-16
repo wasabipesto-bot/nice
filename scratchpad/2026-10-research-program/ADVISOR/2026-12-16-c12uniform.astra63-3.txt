@@ -1,0 +1,312 @@
+There is one correction to Lemma 5 as I started to state it: the line-projection bound must be capped at 1. This matters when the projected address interval covers the entire digit circle. With that correction, the geometry gives a useful finite reduction, and a short refinement of your reflection argument supplies the missing \(m/8\) bound.
+
+I distinguish below between asymptotic results (which do not need the numerical ledger of Theorem 1) and the explicit threshold calculation.
+
+## 1. Lemma 5 and the finite list
+
+### Lemma 5 (corrected)
+
+Fix \(g,Q,\tau\), with
+\[
+ QX=gmA+\tau,\qquad (Q,A)=1,\qquad \tau\ne0.
+\]
+Suppose along a sequence \(m\to\infty\) there is an end of length \((\alpha+o(1))m\), with \(\alpha>0\).
+
+Pass to a subsequence if necessary. In all cases \(\alpha\leq1/g\).
+
+**Case 1: no bounded-denominator mixed direction.** Then
+\[
+ \boxed{2Q+\alpha|\tau|\leq g.} \tag{62}
+\]
+
+**Case 2: a bounded-denominator mixed direction exists.** Then
+\[
+ Z^3=\tau/Q,\qquad Z\in\mathbb Q\setminus\{0\}.
+\]
+Write \(Z^2/g=N/L\) in lowest terms, with \(N,L>0\). Then
+\[
+ \boxed{
+ \frac{(g-\alpha|\tau|)_+}{2Q}
+ \ \geq\
+ \min\left(1,\ 1-\frac1L+\alpha Z^2\right).
+ } \tag{63}
+\]
+
+In particular, when the second argument of the minimum is at most 1, this gives
+\[
+ 2Q(1-1/L)+\alpha(|\tau|+2QZ^2)\leq g.
+ \tag{64}
+\]
+
+A rational-cube resonance need not be in Case 2. Your nontrivial roots modulo \(P\) with growing \(H\) are good examples of the distinction.
+
+### Proof sketch of Case 2
+
+Let \((l,n)\) be the primitive exceptional direction. The bounded-denominator resultant identity gives
+\[
+ (l\tau)^3+n^3Q^2g^3\tau=0.
+\]
+Consequently
+\[
+ Z=-\frac{l\tau}{nQg},\qquad Z^3=\tau/Q,\qquad
+ \frac{|n|}{|l|}=\frac{Z^2}{g}.
+\]
+
+Thus \(|l|=L,\ |n|=N\).
+
+On a sufficiently short macroscopic interval, and on a residue class modulo \(Q\), the lift \(t\) is effectively constant. Refine the progression further by the bounded quadratic denominator of the exceptional direction. All Fourier modes off the exceptional line then tend to zero by the determinant estimate and the Gauss bound. Equivalently, any limiting distribution is a mixture of uniform measures on translates of
+\[
+ (z,V)=(z_0+nu,V_0-lu),\qquad u\in\mathbb R/\mathbb Z.
+\]
+
+The square-address interval has length \(\alpha g\). On any such translate, its preimage projects onto the \(z\)-circle as \(L\) equally spaced arcs, each of length
+\[
+ \frac NL\alpha g=\alpha Z^2.
+\]
+The shortest circular interval containing their union has length
+\[
+ \min(1,1-1/L+\alpha Z^2).
+\]
+
+But the forbidden digit arc has length \(|t|\) when \(|t|<1\). Therefore collision avoidance requires \(|t|\) at least the displayed length.
+
+Finally the drifting-grid lemma, with an arbitrarily small interior trimming, supplies a progression with
+\[
+ |t|\leq \frac{(g-\alpha|\tau|)_+}{2Q}+o(1).
+\]
+This proves (63). Case 1 is the same argument with the entire digit circle as the projection of the address region.
+
+Strict inequalities can be handled using continuous minorants supported inside the collision region; no assertion of equidistribution on a boundary is needed.
+
+---
+
+## 2. The missing \(m/8\) bound
+
+For \(g=4,\ Q=1,\ |\tau|=8\), neither (62) nor (63) gives the desired bound. There is, however, a direct cube self-collision argument which works for **all** the roots, including the nontrivial roots.
+
+### Lemma 6 (half-integral reflection)
+
+Suppose
+\[
+ m=4P,\qquad X=4mA+8e,\qquad e\in\{-1,1\}.
+\]
+Here \(P\) need not be prime. Then every repetition-free consecutive cube window has length at most
+\[
+ \boxed{m/8+O(1).}
+\]
+An absolute additive allowance of 12 positions suffices for large \(m\).
+
+**Proof.** Choose a sum of indices \(S\) satisfying
+\[
+ e(S-1)+A\equiv0\pmod P.
+\]
+The possible midpoints \(S/2\) have spacing \(P/2=m/8\).
+
+For indices \(k_\pm=(S\pm D)/2\), with \(D\equiv S\bmod2\), direct subtraction gives
+\[
+ F(k_+)-F(k_-)\equiv \frac{8eD}{m}\pmod m.
+\]
+Put \(H(k)=bF(k)/m\). Modulo \(b\), the two \(H\)-values have separation \(8bD/m^2\).
+
+If the two digits differ, the midpoint of these two nearby representatives must be within \(4bD/m^2\) of an integer.
+
+The midpoint modulo 1, as a function of \(D\), is
+\[
+ H(S/2)+\frac{bX}{8m}D^2
+ \equiv H(S/2)+\frac A2D^2+\frac e mD^2\pmod1.
+\]
+The term \(AD^2/2\) is constant modulo 1 for a fixed parity of \(D\).
+
+Use \(D=1,7\) for odd \(S\), or \(D=2,8\) for even \(S\). The midpoint separations are respectively \(48/m\) and \(60/m\), whereas the sums of the permitted distances from integers are respectively \(32b/m^2\) and \(40b/m^2\).
+
+Both pairs cannot miss. One is a cube repetition. \(\square\)
+
+The gain over the integer-centre wall is exactly that we use both integral and half-integral centres, as appropriate to \(S\). No invertibility modulo \(P\) is required here.
+
+**Prediction:** for every digit satisfying this congruence, search for the first such midpoint inside the cube window with four positions of clearance. One of the two specified displacement pairs must collide. This tests the mechanism, not just the resulting end bound.
+
+---
+
+## 3. Explicit list for end-passing pairs
+
+There is a small logical point: Theorem 1 at the \(m/10\) bar is insufficient for this list. The shorter member of a pair need only have length about \(3m/40\).
+
+The **asymptotic** version of the first-pass Fourier argument works at any fixed positive bar: choose a triangular first-coordinate weight narrower than the address interval, then choose fixed trapezoids with a positive projection margin. A missing region forces a bounded \(Q,\tau\) by the first-coordinate separation argument. The off-line error tends to zero. This gives bounded parameters depending on the bar, without a numerical threshold.
+
+Applying this first at \(1/10\), using Lemmas 5–6 and the divisibilities, gives a maximum possible end of
+\[
+ m/8+o(m).
+\]
+Consequently both members of an end-passing pair must have length at least
+\[
+ (3/40-o(1))m.
+\]
+
+At that bar the possible square gcds are
+\[
+ 1,3,4,7,8,9,11,12,13.
+\]
+
+For the nonunit classes, the following is my finite outer list. Signs of \(\tau\) are independent where arithmetically possible. A dash means that no rational cube offset exists. An offset in the table means that it is **possible** to have a bounded-denominator direction, not that one necessarily occurs.
+
+The bound column gives \(c\) in \(E\leq cm+o(m)\).
+
+| \(g\) | \(Q\) | \(|\tau|\) | Possible \(|Z|\) | \(c\) |
+|---:|---:|---:|---:|---:|
+| 3 | 1 | 9 | — | \(1/9\) |
+| 4 | 1 | 8 | 2 | \(1/8\) |
+| 4 | 1 | 16 | — | \(1/8\) |
+| 4 | 1 | 24 | — | \(1/12\) |
+| 4 | 2 | 16 | 2 | \(1/8\) |
+| 4 | 3 | 24 | 2 | \(1/12\) |
+| 7 | 1 | 49 | — | \(5/49\) |
+| 8 | 1 | 64 | 4 | \(3/32\) |
+| 9 | 1 | 27 | 3 | \(1/9\) |
+| 9 | 1 | 54 | — | \(1/9\) |
+| 9 | 1 | 81 | — | \(7/81\) |
+| 9 | 2 | 27 | — | \(1/9\) |
+| 9 | 2 | 54 | 3 | \(1/10\) |
+| 12 | 1 | 72 | — | \(1/12\) |
+| 12 | 3 | 72 | — | \(1/12\) |
+
+Discard pairs of rows whose two bounds sum to less than \(1/5\).
+
+### How to reproduce the enumeration
+
+For Case 1 use
+\[
+ c=\min\left(\frac1g,\frac{g-2Q}{|\tau|}\right).
+\]
+The compulsory divisors of \(\tau\), in order of increasing nonunit \(g\), are
+\[
+ 9,\ 8,\ 49,\ 64,\ 27,\ 121,\ 72,\ 169.
+\]
+For example, \(g=11\) is excluded since \(9/121<3/40\).
+
+For Case 2 enumerate rational cubes in (63). The additional surviving rows are the integral offsets \(2\) and \(3\) shown in the table. In particular, when \(g=4,\ |Z|=2,\ L=1\), (64) reads \(\alpha\leq1/(4Q)\), accounting for the \(Q=2,3\) rows.
+
+Two useful arithmetic deletions are
+\[
+ (g,Q,|\tau|)=(9,3,27),\quad(12,2,72).
+\]
+They are impossible by reduction modulo 81 and 16 respectively.
+
+### Qualification about the unit class
+
+The list requires extending the unit-direction exclusion in C.2 to the \(3/40\) bar. Asymptotically this is easier than the explicit calculation:
+
+* (63) excludes \(|l|\geq2\), and then \(Z\) is an integer.
+* It excludes \(|Z|\geq2\), since already for \(Q=1,\ |Z|=2\) the lift bound is \(0.2\) while the projected interval has length \(0.3\).
+* For \(Z=\pm1\), the containing arc for the phase residues has length at most \(1/(2Q)-3\alpha/2\). For \(Q\geq2\) this forces the difference grid to be trivial. For \(Q=1\) it forces \(h\leq4\), with even \(h\) impossible because the difference grid would contain \(1/2\). The remaining \(h=1,3\) cases are the starting-phase cases of C.2.
+
+This is an asymptotic reduction; I am **not** claiming the \(10^{20}\) threshold for the shorter \(3/40\) bar.
+
+The list is deliberately an outer list. In particular, your data suggest that several rows will be removed by a more careful use of the starting phase or cube self-collisions.
+
+---
+
+## 4. Cross-end lemma
+
+Here is a version that does not require either digit itself to be close to a small integer.
+
+Let \(a\) be the source of a cube window of length \(\alpha m\), and \(c\) the target of an opposite square window of length \(\beta m\). Use subscripts \(a,c\) for their separate gcds and parameters. Write
+\[
+ h=g_c,\qquad Q=Q_a,\qquad
+ Q a^3=g_a m A+\tau_a.
+\]
+
+On the circle of circumference \(h\), form the finite set
+\[
+ {\cal R}=
+ \left\{
+ a^3\binom j2+\frac{g_a A j}{Q}\pmod h:
+             0\leq j<2hQ
+ \right\}.
+\]
+Let \(G\) be its largest circular gap.
+
+### Lemma 7 (opposite-end gap test)
+
+A cross-end collision is forced asymptotically if
+\[
+ \boxed{G<\alpha|\tau_a|/Q+2h\beta.}
+ \tag{65}
+\]
+If the target square digit \(c\) has a non-rational-cube resonance, the stronger sufficient condition is
+\[
+ \boxed{G<\alpha|\tau_a|/Q+2.}
+ \tag{66}
+\]
+
+These statements hold in either orientation, with strict inequalities bounded away from equality.
+
+**Proof.** For the target address use \(R_c\) in Lemma 2, and replace the square constant there by the target's constant. The first-coordinate lift for a source cube is now
+\[
+ a^3\binom k2+\frac{g_aAk}{Q}
+ +\frac{\tau_a k}{Qm}+\text{constant}\pmod h.
+\]
+The unspecified constant incorporates the target square phase. It is deliberately irrelevant.
+
+The first two terms have period dividing \(2hQ\). The translated residue set sweeps arcs of length \(\alpha|\tau_a|/Q\). Thus some progression has
+\[
+ |t|\leq \tfrac12(G-\alpha|\tau_a|/Q)_++o(1).
+\]
+The target address has length \(h\beta\), so the rank-one projection argument forces a collision if \(|t|<h\beta\). This proves (65).
+
+For (66), a bounded-denominator mixed direction would imply a bounded integer relation
+\[
+ m\mid C(lc^2+nh)
+\]
+for fixed nonzero integers \(C,l,n\): multiply the source denominator relation by \(c^2\) and use the bounded gcd of \(a^3\) with \(m\). Combining with the target cubic resonance forces \(\tau_c/Q_c\) to be a rational cube, by the same resultant calculation as before. Thus in the noncube case the two coordinates equidistribute, and \(|t|<1\) suffices. \(\square\)
+
+The input to (65) is genuinely finite local information: \(a^3\bmod h\), \(g_a A\bmod hQ\), and the two lengths. It does not require knowing the target's offset denominator.
+
+### Which pairs does this settle?
+
+The following are applications independent of the signs and starting phases. I state only ones where the gap calculation is straightforward.
+
+* **\(g=3\) versus \(g=4,7,8\).** Use the \(g=3\) digit as target. The source cubic coefficient is a unit modulo 3. Its quadratic residue set has maximum gap at most 2; a denominator divisible by 3 only supplies additional translates here. Apply (66), since the \(g=3\) row is noncube.
+* **\(g=4\) versus \(g=7\).** Use \(g=4\) as target. For an odd source cube with integral linear coefficient, the triangular polynomial modulo 4 runs through every residue (use its period 8). Hence \(G=1\), and (65) has ample margin since the drift from the \(g=7\) source alone exceeds 1.
+* **\(g=7\) versus \(g=9\).** Use the noncube \(g=7\) target. The quadratic residue set modulo 7 has maximum gap at most 3 (check also 2 as a nonsquare multiplier if enumerating units). The \(g=9\) source supplies drift greater than 1 even in the smallest case, \(Q=2,\ |\tau|=27\). Thus (66) applies.
+* **\(g=8\) versus \(g=9\).** Use \(g=9\) as target. The \(g=8\) source has unit quadratic coefficient modulo 9, with maximum gap at most 3. Its drift is at least \(64(3/40)>4\), so (65) applies without any target nondegeneracy assumption.
+
+For the other pairs I would use the actual residue-set test (65)–(66), not assert universal coverage. In particular **the same-prime pairs are the serious remaining problem**: \(4\) versus \(4\) or \(8\), \(3\) versus \(3\) or \(9\), \(9\) versus \(9\), and the possible \(4\) versus \(12\) cases. The residue set can collapse to a single point, and the unknown starting translation becomes indispensable. The existing cross-end theorem you mention for \(g=4,\ |\tau|=8,16\) is stronger than this gap test in precisely that respect.
+
+I do not have a proof that all remaining pairs are eliminated by finite local data alone.
+
+**Computational prediction:** tabulate \(G\) for every end-passing pair in your existing database, in both orientations. For pairs with no early cross-collision, the quantities
+\[
+ G-\alpha|\tau_a|/Q-2g_c\beta
+\]
+should be nonnegative up to a shrinking boundary layer, and the corresponding version with 2 should hold for noncube targets. This is a relatively cheap way of measuring exactly how much of the pair problem the lemma can remove.
+
+---
+
+## 5. The \(10^{20}\) ledger
+
+The intended binding inequality in my previous proof was the first-pass unit-digit estimate
+\[
+ \boxed{
+ 63m^{-1/4}+449m^{-1/2}
+ <
+ (0.076-0.045)\cdot0.024
+ =0.000744.
+ }
+\]
+Ignoring the negligible second term, its threshold is approximately
+\[
+ (63/0.000744)^4=5.14\cdot10^{19}.
+\]
+
+I should qualify my earlier numerical claim: the complete ledger, especially the revised A.7 and C.2 estimates, warrants an independent audit before treating \(10^{20}\) as a certified theorem. The asymptotic line argument above does not depend on those numerical roundings.
+
+**The single change I would make first** is to improve the determinant off-line estimate by retaining the denominator of the smallest exceptional direction.
+
+If that direction has denominator \(r_0\) and primitive index \(v_0\), every independent mode satisfies
+\[
+ \frac1{\sqrt{r_v}}
+ \leq Q\sqrt{\frac{d\,r_0|\det(v,v_0)|}{m}}.
+\]
+This is an \(m^{-1/2}\) estimate rather than \(m^{-1/4}\) when \(r_0\) is small. When \(r_0\) is large, the exceptional line itself has small contribution by (47), so one should compare against the **full product mean**, not the much smaller projection margin \(w-p\).
+
+The current ledger combines the worst off-line error with the worst possible exceptional-line loss even though those two extremes need not occur together. Optimizing that trade-off is where I would look for the largest reduction in the threshold. I cannot yet give a certified new numerical threshold from it.

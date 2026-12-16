@@ -1,0 +1,31 @@
+               total        used        free      shared  buff/cache   available
+Mem:              15           2           5           0           8          13
+Wed Dec 16 01:19:15 AM UTC 2026
+'Lumen.ThreeDyadic.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeDyadic.second' depends on axioms: [propext, Quot.sound]
+'Lumen.ThreeDyadic.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeDyadic.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Centres exit 0
+'Lumen.ThreeDyadic.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeDyadic.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local exit 0
+'Lumen.ThreeDyadic.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeDyadic.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeDyadic.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeDyadic.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeDyadic.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeDyadic.second' depends on axioms: [propext, Quot.sound]
+'Lumen.ThreeDyadic.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ThreeDyadic.diagonal : ∀ {i : ℕ},
+  7 ≤ i →
+    ∀ {a c : ℤ},
+      0 < a ∧ a < 2 ^ i →
+        0 < c ∧ c < 2 ^ i →
+          a % 2 = 1 →
+            c % 2 = 1 →
+              Lumen.ThreeDyadic.short i (9 * a ^ 3) →
+                Lumen.ThreeDyadic.short i (9 * c ^ 3) →
+                  Lumen.ThreeDyadic.short i (Lumen.ThreeDyadic.middle a c) →
+                    Lumen.ThreeDyadic.short i (Lumen.ThreeDyadic.middle c a) → a = c
+Axioms58 exit 0
+Wed Dec 16 01:19:43 AM UTC 2026

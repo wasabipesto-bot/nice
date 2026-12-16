@@ -1,0 +1,788 @@
+I think there are two issues here which are worth separating quite sharply.
+
+* **I would bet against the pair assertion in Q1**, even with the exceptional set replaced by the *actual* set of long-end digits. There is a fairly simple quadratic-prime family that appears to obstruct it. This is not an obstruction to the nice-number conjecture: in this family there is an explicit collision *between* the two ends.
+* For the individual-end assertion, I would try to use the square progression to construct a **two-dimensional quadratic distribution certificate**, with a third, linear coordinate. There is a useful dichotomy in this approach: either one gets essentially your proposed small \(q,\tau\) classification, or one gets a digit which is close to a rational multiple of \(m\) in a very particular, bounded-complexity sense. The latter is an exception to the proof, not necessarily an exception to the classification.
+
+I'll give the construction in the first point, and a quantitative partial theorem for the second. The partial theorem has a threshold of \(10^{44}\), not \(10^{30}\), but no dependence whatsoever on the number of prime factors. Its main deficiency is a residual rational-affine class. I do not know how to remove that class uniformly.
+
+## 1. A problem with the proposed pair conclusion
+
+Here is the family. Let
+\[
+ z=70n+25,\qquad P=\frac{z^2+z+1}{7}
+                 =700n^2+510n+93,
+\]
+and suppose that \(P\) is prime. Put
+\[
+ m=4P,\qquad a=2z,\qquad c=m-2.
+\]
+
+For all sufficiently large \(n\) (in fact \(n\geq4\) suffices for the estimates below), I get
+\[
+ \boxed{K(a)\geq m/10,\qquad J(c)\geq m/10,\qquad
+                  K(a)+J(c)\geq L.}
+\]
+
+Both digits belong to your proposed exceptional set. Both have \((g,d)=(4,4)\), with
+\[
+ a^3\equiv8\pmod m,\qquad c^3\equiv-8\pmod m.
+\]
+
+The point is that the two ends are internally disjoint, but not disjoint from one another.
+
+### 1.1 The high end of \(a\)
+
+The identities responsible for the construction are
+\[
+ \frac{a^2}{m}=7-\frac{z+1}{P},
+ \qquad
+ \frac{a^3}{m}=14(z-1)+\frac8m.
+\]
+In particular, \(B=6\), \(4\mid s\), and \(4\mid14(z-1)\).
+
+The high square digits, by your formula, are all congruent to \(2\) or \(3\pmod4\). They are distinct for the first \(P\) positions: the square progression has precisely that period, and the map from its representatives to digits modulo \(b\) is injective.
+
+For the cube, write \(Z_k=\{F(k)/m\}\). It is useful to use the exact identity
+\[
+ D(k)\equiv\lfloor F(k)+Z_k\rfloor\pmod m.
+\]
+Thus, for this particular \(a\),
+\[
+ D(k)\equiv
+ 8\binom{k}{2}+14(z-1)k+
+ \left\lfloor
+ \frac{8k+14(z-1)}m+\frac8{m^2}+Z_k
+ \right\rfloor \pmod m.
+\]
+
+Take, say,
+\[
+ N=\lceil m/10\rceil+100.
+\]
+For \(1\leq k\leq N\) the floor on the right is either 0 or 1. Consequently these cube digits are \(0\) or \(1\pmod4\). There are no square–cube collisions in this window.
+
+For a cube–cube collision the two floor terms have to be equal, by reduction modulo 4. Hence it would be necessary that
+\[
+ P\mid(k-k')\left(k+k'-1+\frac{7(z-1)}2\right).
+\]
+But both factors are nonzero modulo \(P\) in the indicated window, since
+\[
+ 2N+\frac{7(z-1)}2<P.
+\]
+This is the one place where primality of \(P\) is used.
+
+The first actual square digit is 6, and the first actual cube digit is \(D(1)\); there is no problem with an omitted leading zero. The extra 100 positions in the choice of \(N\) are just to make the harmless indexing conventions immaterial.
+
+### 1.2 The low end of \(c\)
+
+Here the square expansion begins, from the right,
+\[
+ 9,\ 12,\ 16,\ 20,\ldots
+\]
+and throughout our window the digits after the first are \(4k+8\), \(k\geq1\), without carries.
+
+For the cube, substitution of \(k=-l\), \(l\geq1\), gives
+\[
+ D(-l)\equiv
+ -4l(l+1)-12l-6+
+ \left\lfloor\frac{8l+12}{m}-\frac8{m^2}+Z_{-l}\right\rfloor
+ \pmod m.
+\]
+Again the floor is 0 or 1. These digits are \(2\) or \(3\pmod4\), so they miss all the low square digits, including the initial 9.
+
+A repetition would require
+\[
+ P\mid(l-l')(l+l'+4),
+\]
+which is impossible in the window since \(2N+4<P\).
+
+This proves the two lower bounds, with room to spare for the length rounding.
+
+### 1.3 This is not a candidate nice number
+
+In fact there is a very cheap cross-end collision:
+\[
+ \boxed{D_a(1)=14(z-1).}
+\]
+This is a multiple of 4, and is among the low square digits of \(c\), well inside their window.
+
+The construction also respects the necessary length residue: \(P\equiv3\pmod5\), so \(b\equiv3\pmod5\). This is the length type one would want for the leading square and cube sizes of this \(a\).
+
+Thus this is not just an artefact of taking a base excluded by your elementary congruences, or of putting very small leading digits into the wrong length class.
+
+### 1.4 What it does and does not disprove
+
+The polynomial \(700n^2+510n+93\) is irreducible, has positive leading coefficient and has no fixed prime divisor. Its discriminant is \(-300\).
+
+Infinitely many prime values are therefore predicted by the usual prime-values conjecture. I cannot prove that there are infinitely many. So I am **not** claiming an unconditional counterexample to the existence of some unspecified \(M_0\).
+
+But a theorem as in Q1, with *any* exceptional set containing all the individual long ends and with its proposed pair conclusion, would imply that this particular admissible quadratic polynomial has only finitely many prime values.
+
+That is a very strong reason not to aim for that theorem.
+
+There is also a second logical issue: excluding pairs of exceptional digits would not by itself exclude a mixed pair, one of whose ends is \(0.125m\) and the other \(0.08m\).
+
+I would change the pair conclusion to something like:
+
+> If the individual-end bounds allow a split \(u+v=L\), there is either a length/congruence obstruction or a collision in the union of the four appropriately truncated end windows.
+
+In particular, the cross-end collision should be part of the theorem, not just a last resort for a handful of named digits.
+
+---
+
+## 2. A factorisation-free individual-end dichotomy
+
+Here is my more positive suggestion.
+
+The square side gives more than a mass bound: it gives an inverse coordinate in which **membership in the square sample is membership in an interval**. That is the information I would try to exploit.
+
+I get the following partial result. The large constants are deliberately conservative so that the quantitative argument is relatively easy to check.
+
+### Partial theorem
+
+Assume your stated Theorem C, the square and cube formulae, and the usual bounded end-index corrections. Suppose
+\[
+ m\geq10^{44},\qquad 5\nmid m,\qquad m\not\equiv2\pmod4,
+\]
+and a digit \(x\) has an end of length at least \(m/10\).
+
+Then at least one of the following holds.
+
+**(S) Slow coset.**
+\[
+ \begin{gathered}
+ g\in\{3,4,7,8,9\},\\
+ 1\leq Q\leq4,\qquad 0<|\tau|\leq8d,\\
+ Qx^3\equiv\tau\pmod{gm}.
+ \end{gathered}
+\]
+In particular \(d\mid\tau\).
+
+**(A) Rational-affine degeneracy.** There is a nonzero rational number \(Z\) and a positive integer \(H\) such that
+\[
+ \begin{gathered}
+ |Z|\leq131,\qquad H\leq 6\cdot10^{21},\\
+ H(x-Z)\in m\mathbb Z,
+ \end{gathered}
+\]
+and \(Z^3\) is one of the rational numbers \(\tau_0/q_0\) occurring in a Theorem C certificate for this digit, with
+\[
+ q_0\leq675000,\qquad |\tau_0|\leq 2.2\cdot10^6,
+\]
+**or** in a certificate of the intermediate form
+\[
+ q_0\leq900,\qquad |\tau_0|\leq7000,\qquad
+ q_0X\equiv\tau_0\pmod{gm}.
+\]
+
+Equivalently, the rational \(Z\) in (A) is a bounded rational cube root, and
+\[
+ \frac{x}{m}=\frac{A}{H}+\frac{Z}{m}
+\]
+for some integer \(A\).
+
+The content of the theorem is not the numerical bound on \(H\), which is poor. It is that **outside this particular rank-degenerate situation, your proposed small parameters follow without any restriction on the divisors of \(m\)**. In fact the slow congruence obtained is modulo \(gm\), which is stronger than the one in your question.
+
+The proof below explains where (A) comes from. It is important that it is a *rational cube* degeneracy, not a generic near-rationality exception.
+
+## 3. The proof mechanism
+
+### 3.1 An exact square-address coordinate
+
+Put \(s=x^2\bmod m\), and choose
+\[
+ R(s/g)\equiv1\pmod{m/g},\qquad 1\leq R\leq m/g.
+\]
+
+Use \(\epsilon=1\) at the high end and \(\epsilon=-1\) at the low end. Apart from the bounded initial exceptions, the square digits can be written as
+\[
+ y\equiv \epsilon B+i s+w\pmod m,
+\]
+where \(i\) runs through an interval of consecutive integers (with the appropriate orientation), and \(w\) accounts for the wrap modulo \(m+1\).
+
+For a candidate cube digit, put
+\[
+ z=\{F(k)/m\},\qquad
+ W=\left\{\frac{R(F(k)-\epsilon B)}m\right\},\qquad
+ f=F(k)-\epsilon\frac{x^2}{m}\pmod g.
+\]
+
+Away from the square wrap boundaries,
+\[
+ w=\lfloor z+\epsilon s/m\rfloor.
+\]
+Here and below, avoidance by a fixed positive amount is more than sufficient to deal with the \(O(1/m)\) difference between the normalized digit and \(z\).
+
+Suppose that \(f\) has a representative \(t\) such that
+\[
+ \lfloor \epsilon x^2/m+t+z\rfloor
+       =\lfloor \epsilon x^2/m+z\rfloor.                  \tag{1}
+\]
+Then the square-residue condition modulo \(g\) holds automatically. Moreover, the address of this candidate in the square progression is
+\[
+ \frac{i}{m/g}
+ \equiv W+\frac Rm(w-\epsilon s/m-t)\pmod1.              \tag{2}
+\]
+The square window gives an available interval of length at least \(0.099g\) in this address coordinate.
+
+These facts follow just by using
+\[
+ D(k)\equiv\lfloor F(k)+z\rfloor\pmod m
+\]
+and then inverting \(s/g\) modulo \(m/g\).
+
+The useful feature is that the three coordinates
+\[
+ \boxed{\quad
+ \{F(k)/g-\epsilon x^2/(gm)\},\quad z,\quad W
+ \quad}                                                   \tag{3}
+\]
+are respectively **linear, quadratic, quadratic** modulo 1. Indeed \(g\mid X\), so the binomial term in the first coordinate vanishes modulo 1.
+
+A long end means this orbit misses certain boxes. The boxes need not be tiny.
+
+For example, the following box is available in every case:
+
+* the first coordinate is within \(0.02\) of 0;
+* \(z\) belongs to an interval of radius \(0.14\);
+* \(W\) belongs to an interval of radius \(0.025g\).
+
+To see this, use \(|t|\leq0.02g\leq0.18\). The condition that \(z+\epsilon s/m\) stay at least \(0.2\) from an integer leaves a circular interval of length \(0.6\), with a nonwrapping component of length at least \(0.3\). Choose the \(z\) interval in that component. Equation (1) then holds, and the movement in (2) attributable to \(t\) is at most \(0.02g\), smaller than the spare address radius.
+
+This is the first lemma I would use in place of another refinement of the single-frequency certificate in Section 2.2.
+
+### 3.2 The key arithmetic lemma: a small denominator forces a rational cube
+
+Suppose we already have any congruence
+\[
+ qX\equiv\tau\pmod m,\qquad \tau\ne0.                   \tag{4}
+\]
+
+For a Fourier mode \((j,l,n)\) of (3), the quadratic coefficient, in binomial notation, is
+\[
+ \frac{(l+nR)X}{m}.
+\]
+Its reduced denominator is
+\[
+ r=\frac{m}{\gcd(m,(l+nR)X)}.
+\]
+
+Since \(Rx^2\equiv g\pmod m\), we have
+\[
+ RX\equiv gx\pmod m.
+\]
+Consequently
+\[
+ m\mid r(lX+ngx),
+\]
+and hence
+\[
+ m\mid r(l\tau+nqgx).
+\]
+Cubing the underlying linear relation, or simply using the difference-of-cubes identity with the factor \(r\) left outside, gives
+\[
+ \boxed{\quad
+ m\mid r\left((l\tau)^3+n^3q^2g^3\tau\right).
+ \quad}                                                  \tag{5}
+\]
+
+In particular, if
+\[
+ m>r\left(|l\tau|^3+|n|^3q^2g^3|\tau|\right),            \tag{6}
+\]
+a mode with \((l,n)\ne(0,0)\) can have this denominator only if
+\[
+ (l\tau)^3+n^3q^2g^3\tau=0.                             \tag{7}
+\]
+
+Neither \(l\) nor \(n\) can be zero in (7). Set
+\[
+ Z=-\frac{l\tau}{nqg}.
+\]
+Then
+\[
+ Z^3=\frac{\tau}{q},\qquad
+ rqn g(x-Z)\in m\mathbb Z.
+\]
+One can remove the factor \(q\) in the last assertion in this particular situation: \(r(lX+ngx)\equiv0\), but using (4) only modulo \(m\) does not in general justify that cancellation directly. For the bounds below it is convenient instead to note the exact identity
+\[
+ lX+ngx=(x-Z)\bigl(l(x^2+xZ+Z^2)+ng\bigr),
+\]
+and, more simply, to retain \(q\) unless one separately verifies the cancellation. In the numerical bounds below I use the safe relation with \(q\).
+
+The progression version is equally useful: if \(k=k_0+Qv\), its quadratic denominator is that of \(Q^2(l+nR)X/m\). In (5) and (6) replace \(r\) by \(rQ^2\).
+
+This is a standard little resultant calculation, but it is the part that makes the method factorisation-free. No prime factor is dropped from \(m\), no invertibility of \(\tau\) is assumed, and no divisor chains are used.
+
+There is a useful improvement in the progression version when (4) is itself modulo \(gm\) with \(q=Q\). Write \(QX=gmA+\tau\). Then
+\[
+ Q^2(lX+ngx)=Q l(gmA+\tau)+Q^2ngx .
+\]
+Thus in the affine conclusion one needs only
+\[
+ rQ^2ng(x-Z)\in m\mathbb Z,                             \tag{8}
+\]
+not \(rQ^3ng(x-Z)\) **provided** the \(Q\) cancellation is valid after accounting for the modulus. To avoid relying on that cancellation at all, one may derive (8) directly from
+\[
+ Q^2(lX+ngx)-Q^2ng(x-Z)=Q^2l(X-Z^3)
+                      =Ql(gmA).
+\]
+The same observation in the initial, unstepped case gives the safe bound \(r q|n|g\) for \(H\). I give the resulting conservative bounds below.
+
+### 3.3 A quantitative box test
+
+Here are explicit constants for turning a missing box into a denominator bound. They are intentionally not optimized.
+
+For \(N\geq2\) use the trigonometric polynomial
+\[
+ V_N(t)=
+ \left(\frac{\sin(\pi Nt)}{N\sin(\pi t)}\right)^{12}.
+\]
+It has the following convenient properties:
+
+* Fourier support in \([-6(N-1),6(N-1)]\);
+* nonnegative Fourier coefficients with sum 1;
+* constant coefficient at least \(1/(6N)\);
+* if \(\|t\|\geq a\) and \(N\geq3/a\), then
+  \[
+  V_N(t)\leq6^{-12}.
+  \]
+
+The constant coefficient bound follows by integrating on \(|t|\leq1/(6N)\).
+
+Use a normalized Fejér average on a consecutive \(k\)-window, of width \(T\). For a quadratic phase with binomial coefficient of reduced denominator \(r\), the Gauss expansion, including its even-denominator half shift, gives uniformly in the linear term
+\[
+ |\mathbb E_T e(\text{phase})|
+ \leq \frac1{\sqrt r}+\frac{4\sqrt r}{T}.                \tag{9}
+\]
+For example, sum the normalized Fejér kernels over the shifted \(1/r\)-grid, bounding the nearest term by 1 and the rest by the sum of the bounds
+\(\min(1,1/(4T^2\|\cdot\|^2))\).
+
+This bound is less sharp than your tailored estimates at individual frequencies. Its advantage is that **we only need it for a bounded rectangular set of modes**.
+
+Use \(T\geq m/22\) and the product of the three box polynomials in Section 3.1, with
+\[
+ N_f=150,\qquad N_z=22,\qquad N_W=\lceil120/g\rceil.
+\]
+The product has constant coefficient at least
+\[
+ \mu=\frac1{216\cdot150\cdot22\cdot120}
+       >1.16\cdot10^{-8}.
+\]
+If the box is missed, its average is at most \(6^{-12}\).
+
+All mixed modes with \(r\geq10^{17}\) contribute in absolute value at most
+\[
+ 10^{-8.5}+\frac{88}{\sqrt m},
+\]
+since the Fourier coefficient \(\ell^1\) norm of the product is 1.
+
+The pure first-coordinate modes have frequencies
+\[
+ 1\leq |j|<900,\qquad \frac{jX}{gm}.
+\]
+If none gives
+\[
+ \boxed{\quad qX\equiv\tau\pmod{gm},\qquad
+             1\leq q\leq900,\quad |\tau|\leq7000,\quad} \tag{10}
+\]
+then their normalized Fejér values are at most
+\[
+ \left(\frac{22g}{2\cdot7000}\right)^2
+ \leq 0.000201 .
+\]
+Their *total* error is at most this times the product of the two other constant coefficients. This is less than \(0.181\) times the product constant coefficient, because the first-coordinate constant coefficient is at least \(1/900\).
+
+The total error is insufficient for the box to be missed.
+
+We have proved that either (10) holds, or there is a mixed mode satisfying
+\[
+ r<10^{17},\qquad |l|<132,\qquad |n|g<720.                \tag{11}
+\]
+
+Now insert the initial Theorem C bounds
+\[
+ q_0\leq675000,\qquad |\tau_0|\leq2.2\cdot10^6.
+\]
+The right hand side of (6) is bounded by
+\[
+ 10^{17}\left(
+ (132\cdot2.2\cdot10^6)^3
+ +720^3\cdot675000^2\cdot2.2\cdot10^6
+ \right)<4.1\cdot10^{43}.
+\]
+
+Thus at \(m\geq10^{44}\), a mixed obstruction gives precisely the rational-affine alternative, with the safe bound
+\[
+ H\leq10^{17}\cdot675000\cdot720
+       <4.9\cdot10^{25}.                                \tag{12}
+\]
+
+**Correction to the preliminary numerical statement of the partial theorem:** the bound on \(H\) should therefore be \(5\cdot10^{25}\), not \(6\cdot10^{21}\), if one uses the safe initial cancellation-free argument. The latter bound applies to the second pass below. This changes neither the \(m\) threshold nor the nature of the dichotomy.
+
+Also, \(\tau=0\) in (10) is impossible at this scale since it would imply \(m/d\mid q\).
+
+### 3.4 The geometric second pass: why \(Q\leq4\) emerges
+
+This is the part of the approach I find most suggestive in view of your data.
+
+Assume (10). Write it in primitive form
+\[
+ QX=gmA+\tau,\qquad (Q,A)=1,
+ \qquad Q\leq900,\quad 0<|\tau|\leq7000.
+\]
+It is legitimate to divide out a common factor of \(Q,A\), also dividing \(\tau\).
+
+The square-residue phase is now exactly
+\[
+ f(k)=\frac{gAk}{Q}+\frac{\tau k}{Qm}
+                +\frac{X}{m^2}-\epsilon\frac{x^2}{m}
+                   \pmod g.                             \tag{13}
+\]
+
+There are two components:
+
+1. a grid of \(Q\) points, equally spaced by \(g/Q\);
+2. a common drift of speed \(\tau/(Qm)\).
+
+For the sake of the argument temporarily let the macroscopic variable \(k/m\) vary continuously, independently of the residue class of \(k\bmod Q\).
+
+Over an interior interval of length \(0.097m\) the union of the drifting grid points has complementary gaps of length at most
+\[
+ \frac{(g-0.097|\tau|)_+}{Q}.
+\]
+It follows that **some** residue class and some interior point have signed phase \(f\) with
+\[
+ |f|\leq \frac{(g-0.097|\tau|)_+}{2Q}.                  \tag{14}
+\]
+
+This is a geometric assertion about a circle of circumference \(g\). In particular it is independent of any arithmetic of \(m\).
+
+Now note that \(d\mid\tau\), \(g\leq9\) and \(g\mid d\). Therefore, if any one of
+\[
+ g=1,\qquad Q\geq5,\qquad |\tau|>8d                    \tag{15}
+\]
+holds, the right hand side of (14) is at most \(0.9\).
+
+Indeed, in the last case \(|\tau|\geq9d\geq9g\), giving a bound of \(0.0635g\leq0.5715\). The worst case in (15) is \(g=9,Q=5\).
+
+Choose the indicated residue class and a subwindow of radius \(10^{-6}m\) about that point. On this subwindow the phase varies by at most \(0.007\). The integer rounding in choosing the progression is immaterial at the stated threshold.
+
+The important difference from the first pass is that the first coordinate no longer needs a Fourier polynomial. We have fixed it to within a small error by restricting \(k\) to a progression.
+
+Condition (1) now leaves an available \(z\)-arc of length at least \(0.093\). We can choose a nonwrapping interval of radius \(0.015\) on which both the wrap and (1) are stable, using the central phase and allowing for its variation. Equation (2) then permits a \(W\) interval of radius \(0.025g\).
+
+So a long end would force a **two-dimensional** quadratic orbit on this progression to miss a box of these sizes.
+
+Use the same \(V_N\) test with
+\[
+ N_z=200,\qquad N_W=\lceil120/g\rceil.
+\]
+Its constant coefficient is at least
+\[
+ \frac1{36\cdot200\cdot120}>1.15\cdot10^{-6}.
+\]
+The progression supports a Fejér window of width \(T\geq m/10^9\).
+
+By (9), a missing box gives a frequency with
+\[
+ |l|<1200,\qquad |n|g<720,\qquad r<10^{13},
+\]
+where \(r\) is the quadratic denominator on the progression.
+
+Apply (5) on the progression, using \(q=Q\) in (4). The relevant bound is now
+\[
+ 10^{13}\cdot900^2
+ \left((1200\cdot7000)^3+720^3\cdot900^2\cdot7000\right)
+ <5\cdot10^{39}.
+\]
+Again the only possible mixed obstruction above the stated threshold is the rational-cube degeneracy. Equation (8) gives
+\[
+ H<10^{13}\cdot900^2\cdot720<6\cdot10^{21}.
+\]
+
+If there is no such degeneracy, none of (15) holds. Since \(g\leq10\) and the elementary excluded-base congruences leave only \(1,3,4,7,8,9\) as possibilities for \(g\), we obtain (S).
+
+This completes the claimed dichotomy, with the corrected conservative bound (12).
+
+---
+
+## 4. What the geometric calculation predicts beyond the theorem
+
+The exact \(0.097\), \(0.9\), and the kernel constants above are not what I would try to preserve in an optimized proof.
+
+The substantive prediction for ends of length \(\alpha m\) is the following approximate necessary inequality, outside rational-affine degeneracy:
+\[
+ \boxed{\qquad 2Q+\alpha|\tau|\ \leq\ g+o(1),\qquad
+       QX\equiv\tau\pmod{gm}.\qquad}                    \tag{16}
+\]
+Here \(Q,A\) are taken primitive in (13).
+
+The reasoning is that unless the drifting grid avoids the open unit neighbourhood of zero on the circle of circumference \(g\), one should get a square–cube collision. The two-dimensional box argument makes this rigorous whenever the failure to avoid that neighbourhood has a fixed positive margin and the quadratic orbit is nondegenerate.
+
+This is a **much more restrictive prediction than small \(|\tau|\) modulo \(m\)**.
+
+For instance, for \(\alpha=1/10\) it predicts approximately:
+
+| \(g\) | Primitive \(Q\) | Possible \(|\tau|\) from (16) |
+|---:|---:|---:|
+| 1 | none | none |
+| 3 | 1 | \(\leq10\) |
+| 4 | 1 | \(\leq20\) |
+| 7 | 1, 2, 3 | \(\leq50,30,10\) |
+| 8 | 1, 2, 3 | \(\leq60,40,20\) |
+| 9 | 1, 2, 3, 4 | \(\leq70,50,30,10\) |
+
+In addition one must impose \(d\mid\tau\), the actual starting phase of the drift, and cube self-avoidance.
+
+For \(g=3,d=3\), this immediately puts the scale of \(|\tau|/d\) at 3, not at \(10^6\). For \(g=4,d=8\), it puts \(|\tau|/d\) at most 2. It also gives a good conceptual reason why the \(g=1\) class behaves so differently.
+
+I would not assert (16) without the degeneracy qualification. Some of your most important examples, including \(x=m-2\), are exactly in the degenerate class.
+
+### What is left in the rational-affine case?
+
+The exception has the particularly rigid form
+\[
+ x=\frac{A}{H}m+\frac vw,\qquad (v,w)=1,
+ \qquad \left(\frac vw\right)^3=\frac{\tau_0}{q_0}.
+\]
+Hence
+\[
+ w^3\mid q_0,\qquad |v|^3\mid|\tau_0|.
+\]
+Already the first-pass bounds give
+\[
+ w\leq87,\qquad |v|\leq130.
+\]
+
+These are not arbitrary digits close to a rational multiple of \(m\). The offset is prescribed by the resonance and must be a rational cube root.
+
+This is also why an argument based merely on \(x/m\) being close to a rational is not an adequate classification. It is a characterization of the rank loss of this particular proof, not of the observed long ends.
+
+I don't yet have a satisfactory way of bounding \(H\) by a genuinely small constant, or of proving that all these degenerate classes either satisfy (S) or have a collision. In this case the two quadratic coordinates are related, so appealing to another generic equidistribution theorem in the same two coordinates will not solve it.
+
+My inclination would be to analyze the remaining one-dimensional orbit on the appropriate cosets of that relation, particularly using the *position* of the square interval rather than just its length.
+
+---
+
+## 5. How this answers the factorisation questions
+
+### (a) The Gauss denominators
+
+The half shift is essential to a sharp estimate at a specified frequency, but it is not a source of loss in (9). The grid sum is independent of its translation.
+
+In this approach the original Theorem C is used just once to produce **one** rational approximation in the congruence sense. There is no enumeration of its list of possible \(r,p,\tau\).
+
+Afterwards the new denominators belong to a bounded set of Fourier *indices* \((l,n)\), and a small denominator has to satisfy the resultant identity (5).
+
+That is the replacement I would try for summing over the \(r<6250\) list.
+
+### (b) The centre congruence
+
+The calculation (5) is designed to avoid dividing by any nonunit of \(m\). The argument never needs a centre, so a common prime factor of \(\tau\) and \(m\), or several such primes, causes no special problem in the nondegenerate case.
+
+This does not mean your wall is dispensable. I would regard it as particularly promising for finishing some of the residual rational-affine classes, where the macroscopic distribution argument loses a dimension.
+
+### (c) Subgroup masses
+
+There is a basic distinction here between disjoint denominator layers and overlapping subgroup bounds.
+
+If \(w(h)\) denotes the nonnegative square-side mass and
+\[
+ S(D)=\sum_{r_h\mid D}w(h),\qquad
+ W(r)=\sum_{r_h=r}w(h),
+\]
+then of course
+\[
+ S(D)=\sum_{r\mid D}W(r).
+\]
+Summing all the \(S(D)\) introduces the exact multiplicity
+\[
+ \sum_{D\mid m/d}S(D)
+ =\sum_{r\mid m/d}W(r)\,\mathop{\rm d}\left(\frac{m/d}{r}\right),
+\]
+where \(\mathop{\rm d}\) is the divisor-counting function. This is not a uniform operation.
+
+On the other hand, for decreasing weights there are elementary positive majorizations which do not pay the full divisor count. For example,
+\[
+ r^{-1/2}
+ \leq\sum_{\substack{D\mid m/d\\r\mid D}}D^{-1/2}
+\]
+implies
+\[
+ \sum_{r\mid m/d}\frac{W(r)}{\sqrt r}
+ \leq\sum_{D\mid m/d}\frac{S(D)}{\sqrt D}.
+\]
+This is only useful if the available bounds on \(S(D)\) make the latter sum genuinely small. A constant bound on \(S(D)\) does not: the Euler product for \(\sum_{D\mid M}D^{-1/2}\) is unbounded.
+
+The global mass bound also gives, without any subgroup estimate,
+\[
+ \sum_{r>R}\frac{W(r)}{\sqrt r}
+ \leq \frac{\sum_h w(h)}{\sqrt R}.
+\]
+This is uniform but is precisely why the original style of estimates naturally leaves a rather large finite range of denominators.
+
+I do not see a sufficiently strong uniform weighted subgroup inequality from the mass estimates you state alone. The advantage of the box test is that it changes which spectrum one needs to control. It doesn't try to prove a stronger subgroup inequality.
+
+### (d) The local pair tests
+
+I now think it is important to split this into:
+
+1. tests depending only on small-prime data;
+2. tests using the actual leading or trailing digit values at opposite ends.
+
+The family in Section 1 illustrates the second kind. The certificate \(D_a(1)=14(z-1)\) is particularly cheap because the low square segment is an ordinary interval in a single residue class.
+
+This suggests a more general pair test: a long square segment that is concentrated in a few ordinary intervals of residue classes is a strong **target** for the opposite cube orbit. It may be considerably easier to prove entry into that target than to improve the individual end bound.
+
+The fact that both ends could separately be legitimate slow-coset ends does not undermine this strategy.
+
+---
+
+## 6. Constants and the best intermediate theorem
+
+I don't think factorisation uniformity in itself forces anything remotely like a tower.
+
+The losses in the partial theorem have quite identifiable origins:
+
+* The first Fourier box has small volume, of order \(10^{-6}\) to \(10^{-8}\) with the particular elementary kernels used above.
+* A Gauss bound of size \(r^{-1/2}\) then gives an inverse-square loss in that volume for the denominator.
+* The resultant test costs
+  \[
+  r\left(|l\tau|^3+|n|^3q^2g^3|\tau|\right).
+  \]
+  With the original Theorem C constants, the second term in this expression dominates the numerical threshold.
+
+So in this particular alternative method the bottleneck is not the product \(6|\tau|qD^2\), but the combination of **the coarse first resonance, the cube in the resultant, and the cost of finding a small box**.
+
+There is quite some room between these deliberately crude estimates and an optimized argument. For example, the first-coordinate test does not actually require a fixed small box in each of the other two coordinates. One could integrate over the full region defined by (1) and (2). That region has substantially larger measure than the inscribed box used here.
+
+I think \(10^{30}\) is a reasonable research target for the nondegenerate part. I do not have an estimate establishing it. I would be much less confident about \(10^{10}\) without either a substantially stronger initial certificate or a computationally verified finite collection of inverse cases.
+
+**My choice of intermediate theorem** would be:
+
+> For all admissible \(m\) above an explicit threshold, every long end for which no Theorem C resonance has \(\tau_0/q_0\) a rational cube satisfies the strengthened slow congruence (S).
+
+The argument above essentially gives this, with one qualification: one must also exclude rational cubes from the second-pass coarse certificate unless one first uses proportionality of the two resonances.
+
+That qualification can in fact be removed at the stated scale. If
+\[
+ q_0X\equiv\tau_0\pmod m,\qquad QX\equiv\tau\pmod m,
+\]
+then
+\[
+ m\mid q_0\tau-Q\tau_0.
+\]
+For the bounds above the absolute value on the right is below \(7\cdot10^9\). Thus the two rational numbers are identical when \(m\geq10^{44}\).
+
+So, in particular, the following neat statement follows:
+
+\[
+\boxed{
+\begin{array}{l}
+\text{For admissible }m\geq10^{44},\text{ a long-end digit either satisfies (S)}\\
+\text{or its Theorem C rational resonance is a rational cube, and}\\
+x/m=A/H+Z/m,\quad Z^3=\tau_0/q_0,\quad H\leq5\cdot10^{25}.
+\end{array}}
+\]
+
+The first alternative has exactly the scale of parameters sought in Q1. The second includes the most troublesome named digits, but it is a substantially more structured problem than unrestricted factorisation.
+
+I would prefer pursuing this split over extending the list of solved smooth rows, because it singles out an obstruction in the *digit*, not in the factorisation of the base.
+
+---
+
+## 7. The computational experiment I would run first
+
+I would run the following two parts together. The first is decisive about the proposed formulation of Q1; the second tests the geometric mechanism.
+
+### Part A: try to break the pair conclusion deliberately
+
+Generate the prime values
+\[
+ P=700n^2+510n+93,\qquad
+ m=4P,\qquad a=140n+50,\qquad c=m-2.
+\]
+For \(m\leq10^9\) this takes only about 600 candidate \(n\)'s.
+
+Here is Sage-style code for selecting the bases:
+
+```python
+for n in range(4, 600):
+    P = 700*n*n + 510*n + 93
+    if 4*P > 10^9:
+        break
+    if not ZZ(P).is_prime(proof=True):
+        continue
+
+    z = 70*n + 25
+    m = 4*P
+    a = 2*z
+    c = m - 2
+    L = (m + 5)//5
+    N = (m + 9)//10 + 100
+
+    assert 2*N + 7*(z-1)//2 < P
+    assert 2*N + 4 < P
+    assert (8*N + 14*(z-1))*m + 8 < m*m
+
+    assert gcd(a*a, m) == gcd(a**3, m) == 4
+    assert gcd(c*c, m) == gcd(c**3, m) == 4
+    assert (a**3 - 8) % (4*m) == 0
+    assert (c**3 + 8) % (4*m) == 0
+
+    print(n, m, a, c)
+```
+
+For the smallest few resulting bases, compute the ends by your existing exact implementation, not by the congruence arguments I gave.
+
+**Predictions:**
+
+* Both indicated ends exceed \(m/10\).
+* Their sum exceeds \(L\).
+* The first nonzero high cube digit of \(a\) is \(14(z-1)\).
+* That digit occurs in the low square window of \(c\).
+
+One failure of the first two predictions, after aligning indexing conventions, would kill my construction. A success at some large base kills the pair conclusion with any threshold below that base.
+
+There is no need to stop at \(10^9\) for this experiment's analytic part. Prime testing and the three inequalities give very cheap certificates at much larger sizes. For example, one can search for prime values with \(n>10^{16}\) to test proposed thresholds around \(10^{30}\), without generating the digit windows there.
+
+### Part B: test the drifting-grid law on your existing long-end database
+
+For every known long-end digit, compute the primitive representations
+\[
+ QX=gmA+\tau,\qquad (Q,A)=1,
+\]
+initially for \(1\leq Q\leq30\), using centered remainders modulo \(gm\), **not modulo \(m\)**.
+
+Record:
+
+1. The best \(Q,\tau\).
+2. Whether \(\tau/Q\) is a rational cube in lowest terms.
+3. For a rational cube \(Z^3=\tau/Q\), the exact reduced denominator
+   \[
+   H=\operatorname{denominator}\left(\frac{x-Z}{m}\right).
+   \]
+4. The predicted clearance
+   \[
+   C=g-2Q-\frac{E}{m}|\tau|.
+   \]
+5. More importantly, the *actual* minimum distance from zero of the drifting grid (13) over the end window, first continuously on each residue class, and then at the nearest allowed integer indices.
+
+My prediction for genuinely nondegenerate digits is stronger than just \(C\geq0\): the actual drifting grid should avoid \((-1,1)\pmod g\), up to a boundary layer that decreases with \(m\).
+
+Look especially at \(g=3,4,9\) digits which are not the named small-offset digits. I would also use your \(m/30\) dataset, replacing \(E/m\) accordingly; it has the great advantage of including other \(g\)'s and other \(Q\)'s.
+
+**What would make me abandon the approach:** a population of increasing \(m\), non-rational-cube resonances, and long ends for which the primitive drifting grid spends a macroscopic interval a fixed distance inside \((-1,1)\pmod g\). For instance, repeated examples in which the minimum is below \(0.7\) and the residence time below \(0.8\) is at least \(0.005m\) would be particularly informative. They would say that the rank obstruction is much more prevalent at attainable sizes than the asymptotic resultant argument suggests.
+
+Conversely, if most of the apparent violations of the clearance law are concentrated at small \(H\) with rational-cube offset, that would be strong evidence for treating the rational-affine degeneracy as a separate final problem.
+
+---
+
+My overall assessment is therefore:
+
+* The proposed **individual** exceptional congruence is plausible, and I would strengthen its modulus from \(m\) to \(gm\) as a working hypothesis for nondegenerate digits.
+* The proposed **pair** assertion is very probably false. Cross-end collisions need to be part of a uniform theorem.
+* The most promising way I see of avoiding the factorisation obstacles is not to improve the divisor lattice bounds, but to bring the inverse square address into the quadratic Fourier analysis. Its exceptional case is governed by a rational-cube identity, rather than by the number and arrangement of prime factors of \(m\).
+
+The main thing I remain unsure about is whether the rank-degenerate rational-affine case can itself be finished with small uniform constants. The calculations above isolate it; they do not solve it.

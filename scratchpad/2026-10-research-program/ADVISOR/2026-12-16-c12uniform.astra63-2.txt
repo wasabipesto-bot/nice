@@ -1,0 +1,932 @@
+There is a useful correction to the square-address argument, and it makes a substantial difference to the proof.
+
+**The wrap term \(w\) in my previous equation (2) should not be there.** The term occurs in the reduction of the square digit modulo \(m\), but cancels when one solves for its address. After the cancellation, the admissible region is a particularly simple region on a torus. One can average over almost all of it, rather than inscribe a small box in it.
+
+There is a second improvement: one does not have to make *every* mixed quadratic Fourier mode small. One can afford an entire rank-one family of large modes. A determinant argument makes all the other modes small, with no initial Theorem C resonance.
+
+These two observations lead to the following results. I give the details because the distinction between a rank-one family and a single exceptional frequency is important for the constants.
+
+* For A and C, I get a proof of **(S) itself**, with \(m\geq 10^{20}\), subject to the square and cube formulae and the bounded indexing conventions in the question. In particular, the rational-affine alternative need not be retained in that theorem.
+* For B, I get an asymptotic reduction of end-passing pairs to a short, explicit list of parameter classes, including a uniform \(m/8+O(\sqrt m)\) bound in the \(g=4,\ Q=1,\ |\tau|=8\) class. I do **not** get a uniform cross-end exclusion for all the pairs in the list. I give a cross-end lemma and identify the obstruction to using it indiscriminately.
+
+I have not run the numerical computations below. The Fourier constants are analytic bounds, not fitted constants.
+
+# A. A direct proof using the square-address region
+
+## A.1. Statement
+
+Here is the version I will prove.
+
+**Theorem 1.** Suppose
+\[
+ m\geq 10^{20},\qquad 5\nmid m,\qquad m\not\equiv2\pmod4.
+\]
+Let \(1\leq x<m\), and put \(X=x^3,\ s=x^2\bmod m,\ g=(x^2,m)\), and \(d=(X,m)\).
+
+Suppose that either end of \(x\) contains a square window and a cube window of length at least \(m/10-O(1)\), with the indexing of the question, and that these windows are disjoint and internally repetition-free. For definiteness, all the \(O(1)\) losses here can be taken to be at most 100 positions at each boundary.
+
+Then there are integers \(Q,A,\tau\) such that
+\[
+ \boxed{
+ \begin{gathered}
+ g\in\{3,4,7,8,9\},\\
+ QX=gmA+\tau,\qquad (Q,A)=1,\\
+ 1\le Q\le4,\qquad 0<|\tau|\le8d .
+ \end{gathered}}
+ \tag{17}
+\]
+
+In particular no unit digit has such an end, and the statement is uniform in the factorisation of \(m\).
+
+One pleasant feature of the proof is that it uses neither Theorem C nor a sum over subgroups of \(\mathbb Z/m\mathbb Z\).
+
+I will use \(g\leq9\) and \(d\leq27\) freely. Here these follow from the square period and the elementary exclusions, not from Theorem C. More explicitly, \(g\leq10\) by the square period; the possible gcds remaining are \(1,3,4,7,8,9\), with \(d\), respectively, \(1,3,\{4,8\},7,8,\{9,27\}\).
+
+---
+
+## A.2. The exact square-address region
+
+Write \(\epsilon=1\) for the high end and \(\epsilon=-1\) for the low end. Put
+\[
+ M=m/g,\qquad R(s/g)\equiv1\pmod M,\qquad 1\leq R<M.
+\]
+
+Let \(i\) denote the square index in your formula, and use the actual signed cube index \(k\), positive at the high end and negative at the low end.
+
+Define
+\[
+ \begin{split}
+ z&=\{F(k)/m\},\\
+ z'&=\{z+\epsilon s/m\},\\
+ f&=\frac{F(k)-\epsilon x^2/m}{g}\pmod1.
+ \end{split}
+\]
+Choose a real lift \(t\) of \(gf\), i.e.
+\[
+ F(k)-\epsilon x^2/m=t+gj,\qquad j\in\mathbb Z.
+ \tag{18}
+\]
+Finally let
+\[
+ V=\frac{R}{m}(F(k)-\epsilon x^2/m-t)
+   =\frac{Rj}{M}\pmod1.
+ \tag{19}
+\]
+
+The following is the geometric lemma underlying the proof.
+
+**Lemma 2 (square-address region).** Apart from the two wrap boundaries, a square–cube collision occurs if
+\[
+ \boxed{
+ \lfloor z'+t\rfloor=0,\qquad
+ V\in I ,
+ }
+ \tag{20}
+\]
+where \(I\subset\mathbb R/\mathbb Z\) is the interval of available square addresses \(i/M\).
+
+Here the wrap-boundary qualification can be implemented by taking the interior of (20), trimmed by \(2/m\) in the digit coordinate.
+
+**Proof.** First,
+\[
+ D(k)\equiv \lfloor F(k)+z\rfloor\pmod m.
+\]
+This follows directly from
+\[
+ F(k)=m\lfloor F(k)/m\rfloor+mz.
+\]
+
+Write
+\[
+ w=\lfloor z+\epsilon s/m\rfloor.
+\]
+If (20) holds, (18) gives
+\[
+ D(k)\equiv \epsilon B+gj+w\pmod m.
+ \tag{21}
+\]
+
+On the square side, reduction of either of your digit formulae modulo \(m\) gives
+\[
+ y_i\equiv \epsilon B+is+w\pmod m,
+\]
+where the indicated \(w\) is the correct wrap for the candidate digit, except at the boundary. Therefore it suffices that
+\[
+ is\equiv gj\pmod m.
+\]
+Equivalently,
+\[
+ i\equiv Rj\pmod M.
+\]
+This is exactly (19)–(20). The assertion about the wrap follows either by checking the two possible raw square representatives, or by observing that \(D(k)/m\) differs from \(z\) by at most \(1/m\). \(\square\)
+
+The important correction is that the square address is
+\[
+ \frac{R}{m}(F(k)-\epsilon x^2/m-t),
+\]
+**not**
+\[
+ \frac{R}{m}(F(k)-\epsilon x^2/m+w-t).
+\]
+
+The wrap has already cancelled in (21).
+
+### The full region
+
+For fixed \(t\), \(|t|<1\), the forbidden digit-coordinate arc in (20) has length \(|t|\). Its centre, in the \(z'\) coordinate, is \(-t/2\).
+
+Thus an end without a collision must satisfy, whenever \(V\in I\),
+\[
+ \left\|z'+\frac t2\right\|\leq\frac{|t|}{2}+O(1/m).
+ \tag{22}
+\]
+
+This will let us use most of the square-address interval and most of the digit circle simultaneously.
+
+In what follows we choose the available interval inside
+\[
+ 0.0005g < V < 0.0995g;
+ \tag{23}
+\]
+its length is \(0.099g\). All indexing losses in the question are absorbed by this choice.
+
+---
+
+## A.3. The Fourier lemma: discard all but one direction
+
+For a positive integer \(T\), use the normalized Fejér average on \(2T-1\) consecutive integers. I denote this by \(\mathbb E_T\), with the centre understood.
+
+For the two quadratic coordinates use
+\[
+ Z_0=F(k)/m,\qquad W_0=R F(k)/m.
+\]
+
+For a mode \(v=(l,n)\in\mathbb Z^2\setminus\{0\}\), its quadratic coefficient in binomial notation is
+\[
+ \frac{(l+nR)X}{m}.
+\]
+Its reduced denominator is denoted by \(r_v\).
+
+If instead the index is \(k=k_0+Qu\), the reduced denominator is that of
+\[
+ \frac{Q^2(l+nR)X}{m}.
+\]
+Below \(Q\) means this progression step; in the first pass \(Q=1\).
+
+We need two estimates.
+
+**Lemma 3.** Uniformly in any additional linear phase,
+\[
+ \left|\mathbb E_T e(\text{quadratic phase})\right|
+ \leq \frac1{\sqrt{r_v}}+\frac{4\sqrt{r_v}}T.
+ \tag{24}
+\]
+Moreover, there is at most one rational line through the origin containing all the modes for which
+\[
+ \frac1{\sqrt{r_v}}>
+ Q(d/m)^{1/4}\sqrt{|v|_2}.
+ \tag{25}
+\]
+
+**Proof.** The first assertion is the shifted Gauss expansion used in your question, followed by summing the Fejér kernel on the shifted \(1/r_v\)-grid. The shift can be arbitrary in this estimate.
+
+For the second assertion, if \(v=(l,n)\) and \(v'=(l',n')\) are independent, the two denominator relations give
+\[
+ m/d\mid Q^2r_vr_{v'}(ln'-l'n).
+\]
+Indeed \(X/d\) is invertible modulo \(m/d\), and one can eliminate \(R\).
+
+Consequently
+\[
+ m/d\leq Q^2 r_vr_{v'} |v|_2|v'|_2.
+\]
+If both modes violate the complementary bound in (25), we get a contradiction. In fact this argument gives the slightly sharper factor \(\sqrt Q\) in place of \(Q\); the weaker factor in (25) will suffice. \(\square\)
+
+Thus, away from at most one line,
+\[
+ |\mathbb E_T e(\text{phase})|
+ \le Q(d/m)^{1/4}\sqrt{|v|_2}
+       +4\sqrt m/T .
+ \tag{26}
+\]
+
+Also, the exceptional line, if it exists, is not an axis. For the two axes the denominators are bounded from below using
+\[
+ RX\equiv gx\pmod m,
+\]
+and \((x,m)\leq g\), giving respectively
+\[
+ r_{(l,0)}\geq\frac{m}{dQ^2|l|},\qquad
+ r_{(0,n)}\geq\frac{m}{g^2Q^2|n|}.
+\]
+For (25) to hold for an axis mode these bounds are incompatible with \(m\geq10^{20}\) and the \(Q\)'s used below.
+
+### Why the whole exceptional line is affordable
+
+Suppose the exceptional line is generated by the primitive vector \((l_0,n_0)\), both coordinates nonzero.
+
+Projection onto this line in Fourier space is the positive averaging operator
+\[
+ {\cal P}H(z,V)=
+ \int_0^1 H(z+n_0u,V-l_0u)\,du.
+ \tag{27}
+\]
+
+In particular, if \(U(V)\) is a nonnegative address weight bounded by 1 and of integral \(w\), and \(P(z)\) is a nonnegative forbidden-arc majorant of integral \(p\), then
+\[
+ {\cal P}\bigl(U(V)(1-P(z))\bigr)\geq w-p.
+ \tag{28}
+\]
+This is pointwise, for every translate of either weight.
+
+This is the main gain over the inscribed-box argument. We need not show that the orbit is equidistributed in two dimensions. **One-dimensional equidistribution in an arbitrary nonaxial direction is already enough when the forbidden digit arc is shorter than the square-address interval.**
+
+---
+
+## A.4. Explicit Fourier weights and a ledger convention
+
+For \(0<b_0\leq a_0\), \(a_0+b_0<1\), put
+\[
+ U_{a_0,b_0}
+   =\frac1{b_0}{\bf1}_{[-a_0/2,a_0/2]}
+                  *{\bf1}_{[-b_0/2,b_0/2]}
+\]
+on the circle, and allow arbitrary translates.
+
+This function has height 1, integral \(a_0\), support length \(a_0+b_0\), and plateau length \(a_0-b_0\).
+
+Write
+\[
+ L(U)=\sum_j|\widehat U(j)|,\qquad
+ B(U)=\sum_j\sqrt{|j|}\,|\widehat U(j)|.
+\]
+The following convenient bounds are sufficient:
+\[
+ \begin{split}
+ L(U_{a_0,b_0})&\leq\sqrt{a_0/b_0},\\
+ B(U_{a_0,b_0})&\leq
+ \frac{\sqrt{1/2+b_0}\sqrt{a_0/b_0}+0.574}{\sqrt{b_0}}.
+ \end{split}
+ \tag{29}
+\]
+
+The first is Cauchy–Schwarz and Parseval applied to the two interval factors. For the second, split at \(N=\lceil1/(2b_0)\rceil\), use the first bound up to \(N\), and use
+\[
+ |\widehat U(j)|\leq\frac1{\pi^2 b_0 j^2}
+\]
+afterwards.
+
+For the product test \(U(V)(1-P(z))\) put
+\[
+ \begin{split}
+ B_0&=L(U)(1+L(P)),\\
+ B_1&=B(U)(1+L(P))+L(U)B(P).
+ \end{split}
+ \tag{30}
+\]
+By (26), the error after removing the exceptional line is at most
+\[
+ \boxed{\quad
+ Q(d/m)^{1/4}B_1+\frac{4\sqrt m}{T}B_0.
+ \quad}
+ \tag{31}
+\]
+
+This remains true if the two arguments are translated by arbitrary linear functions of the index.
+
+In particular it remains true when \(t\) varies linearly in (19) and (22).
+
+---
+
+## A.5. First pass: a directly forced small resonance
+
+We will prove the existence of a primitive representation
+\[
+ QX=gmA+\tau,\qquad
+ 1\leq Q\leq44,\qquad 0<|\tau|\leq1000g.
+ \tag{32}
+\]
+
+No initial resonance is assumed.
+
+Let
+\[
+ a_0=0.03,\qquad
+ \Lambda(f)=(1-|f|/a_0)_+
+\]
+periodized on the circle. On its support take the lift \(t=gf\) with \(|f|\leq a_0\).
+
+Choose
+\[
+ U=U_{0.076g,\,0.023g},\qquad
+ P=U_{0.045g,\,0.015g}.
+\]
+Centre \(U\) in (23), and centre \(P\) at the origin.
+
+The support length of \(U\) is \(0.099g\). The plateau length of \(P\) is \(0.030g\), exactly the maximum forbidden-arc length in (22). For the \(O(1/m)\) boundary convention, one may increase the first parameter of \(P\) by \(10^{-8}\); the following rounded bounds are unchanged.
+
+In the absence of a collision,
+\[
+ \Lambda(f)\,U(V)\bigl(1-P(z'+t/2)\bigr)=0.
+ \tag{33}
+\]
+
+We take a Fejér average with \(T\geq m/22\) inside the cube window.
+
+### The shifted triangular weight
+
+There is a small technical point here: \(t\) is a *lift* of a circle coordinate. Consequently one cannot simply drop the \(t\)-dependence of the Fourier translations.
+
+For every real \(\lambda\), however, the function
+\[
+ \Lambda(f)e(\lambda f),\qquad |f|\leq a_0,
+\]
+extended periodically by zero, has Fourier coefficients
+\[
+ a_0\,\operatorname{sinc}^2(a_0(j-\lambda)).
+\]
+They are nonnegative and their sum is 1. The latter follows by evaluating the Fourier series at \(f=0\).
+
+Since \(f\) is linear in the index modulo 1 (because \(g\mid X\)), these coefficients introduce arbitrary additional linear phases in (24), with **total Fourier norm precisely 1**.
+
+This proves that the off-line error in (33) is still bounded by (31).
+
+### Lower bound for the first-coordinate weight
+
+Set
+\[
+ \beta=X/(gm).
+\]
+Suppose no \(1\leq q\leq44\) satisfies
+\[
+ \|q\beta\|\leq1000/m .
+ \tag{34}
+\]
+
+The points \(j\beta\) in any block of 44 consecutive integers are then mutually separated by \(1000/m\) on the circle.
+
+The Fejér kernel satisfies
+\[
+ {\cal F}_T(y)\leq\min(1,1/(4T^2\|y\|^2)).
+\]
+
+In the first positive block \(1\leq j\leq44\) the points are also separated from zero by \(1000/m\). Hence the sum of their Fejér values is at most
+\[
+ 2\zeta(2)\left(\frac{11}{1000}\right)^2.
+\]
+In each subsequent block it is at most
+\[
+ 1+2\zeta(2)\left(\frac{22}{1000}\right)^2.
+\]
+
+Using
+\[
+ \widehat\Lambda(j)\leq
+ \min(a_0,1/(\pi^2a_0j^2))
+\]
+and including the negative frequencies gives
+\[
+ \begin{split}
+ \mathbb E_T\Lambda(f)
+ &\geq
+ a_0-4a_0\zeta(2)(11/1000)^2\\
+ &\hspace{6mm}
+ -\frac{1+2\zeta(2)(22/1000)^2}
+ {3a_0\,44^2}\\
+ &>0.024.
+ \end{split}
+ \tag{35}
+\]
+
+### The contradiction
+
+The exceptional-line contribution in (33) is at least
+\[
+ (0.076g-0.045g)\mathbb E_T\Lambda(f)
+ >0.000744g.
+ \tag{36}
+\]
+This uses the pointwise projection bound (28), including all the translations by \(f\).
+
+Equations (29)–(30) give, with rounding upwards,
+\[
+ B_0<5.1,\qquad B_1<63/\sqrt g .
+\]
+
+Thus the total off-line contribution is at most
+\[
+ 63(d/m)^{1/4}/\sqrt g+449/\sqrt m.
+ \tag{37}
+\]
+At \(m=10^{20}\), the worst case relative to (36) is \(g=d=1\), and the bound is less than \(0.000631\).
+
+This contradicts (33).
+
+There is therefore a \(q\) satisfying (34), giving
+\[
+ qX=gmA+\tau,\qquad |\tau|\leq1000g.
+\]
+Divide by \((q,A)\) to obtain (32). The zero remainder is impossible because \(m/d>44\).
+
+This completes the first pass.
+
+**This is where the original \(q\) of order \(10^6\) disappears.** It is replaced directly by 44, without a resultant and without a per-base divisor calculation.
+
+---
+
+## A.6. The discrete drifting-grid lemma
+
+I give the details of the integer rounding, since they matter for making the second pass independent of a limiting argument.
+
+Suppose (32) holds. As a function on the circle of circumference \(g\), the first coordinate is
+\[
+ t(k)=\frac{gAk}{Q}+\frac{\tau k}{Qm}
+       +\frac{X}{m^2}-\epsilon\frac{x^2}{m}
+       \pmod g.
+ \tag{38}
+\]
+
+Use the interior interval of the cube window obtained by taking signed indices with
+\[
+ 0.0015m\leq |k|\leq0.0985m
+\]
+and the appropriate orientation.
+
+**Lemma 4 (discrete drifting grid).** There is a residue class \(k_0\bmod Q\) and an integer \(k_*\) in that class, within \(Q/2\) of this interior interval, such that one can choose a lift with
+\[
+ |t(k_*)|
+ \leq\frac{(g-0.097|\tau|)_+}{2Q}
+       +\frac{|\tau|}{2m}.
+ \tag{39}
+\]
+
+On the progression \(k=k_*+Qv\) the lift may then be taken to be
+\[
+ t(k)=t(k_*)+\frac{\tau v}{m}.
+ \tag{40}
+\]
+
+**Proof.** At any prescribed real macroscopic point \(y=k/m\), the \(Q\) values obtained by taking all residue classes in the first term of (38) form a complete grid of spacing \(g/Q\), because \((A,Q)=1\).
+
+As \(y\) runs through the prescribed interval, each grid point traces an arc of length \(0.097|\tau|/Q\), with the same orientation. The longest complementary gap is therefore
+\[
+ (g-0.097|\tau|)_+/Q.
+\]
+Take the closest point of the union to zero, and retain its residue class.
+
+Round its real \(k\)-value to the nearest integer in the retained residue class. This changes \(k\) by at most \(Q/2\), and the drift by at most \(|\tau|/(2m)\). Equation (40) follows directly from (38). \(\square\)
+
+For (32), we can take a Fejér average on this progression with
+\[
+ T=\lfloor 0.000003m\rfloor.
+ \tag{41}
+\]
+Indeed its radius in the original \(k\)-coordinate is at most \(0.000132m\), and the additional variation of the lift is at most \(0.003g\).
+
+In particular the entire progression window is still inside the available cube sample.
+
+---
+
+## A.7. Second pass for \(Q\geq5\) or \(|\tau|>8d\)
+
+We apply exactly the same rank-one argument, this time without the triangular factor \(\Lambda\).
+
+If \(|\tau|>8d\), then \(d\mid\tau\) implies
+\[
+ |\tau|\geq9d\geq9g.
+\]
+If \(Q\geq5\), we always have \(|\tau|\geq g\).
+
+The following table is a ledger for the three cases. Entries in the four middle columns are in units of \(g\); \((w,b)\) means \(U=U_{wg,bg}\), and \((p,c)\) means \(P=U_{pg,cg}\).
+
+| Case | Upper bound for \(|t|/g\) on the progression | \(w\) | \(b\) | \(p\) | \(c\) |
+|---|---:|---:|---:|---:|---:|
+| \(Q=1,\ |\tau|\geq9d\) | \(0.06651\) | .089 | .010 | .077 | .010 |
+| \(2\leq Q\leq9\), offending | \(0.05451\) | .085 | .014 | .070 | .015 |
+| \(10\leq Q\leq44\) | \(0.00451\) | .065 | .034 | .025 | .020 |
+
+For example the second row covers \(Q=5\) with \(|\tau|=g\) because
+\[
+ \frac{1-0.097}{10}+0.003
+\]
+would be too large; one must keep the factor \(Q\) in the drift calculation (39). The actual maximum in that row for \(Q=5,\ |\tau|=g\) is
+\[
+ \frac{1-0.097}{10}+0.003=0.0933,
+\]
+**not** \(0.05451\).
+
+This exposes a numerical issue with applying (39) literally in that row. The same issue affects the third row near \(Q=10\).
+
+There is a way to repair the ledger without any assumption on \(|\tau|\): the primitive congruence implies \((Q,A)=1\), but does not imply \(Q\mid\tau\). Thus one cannot repair (39) by silently replacing \(|\tau|\) with \(Qg\). Instead the obstruction can only occur for \(Q=5\) at the smallest possible remainders. I spell out the repair, which is also a useful additional arithmetic observation.
+
+### The small-remainder repair
+
+For \(g>1\) one has the stronger divisibilities
+\[
+\begin{array}{c|ccccc}
+g&3&4&7&8&9\\ \hline
+\text{divisor of }\tau&9&8&49&64&27 .
+\end{array}
+\tag{42}
+\]
+These follow from \(\tau=Qx^3-gmA\), without requiring that \(Q\) be a unit. For example \(g=7\) implies \(7\mid x\) and \(7\mid m\), so \(49\mid\tau\). For \(g=8\), \(4\mid x\) and \(8\mid m\), giving \(64\mid\tau\).
+
+For these \(g\) the smallest possible \(|\tau|/g\) is 2. The worst problematic case is consequently
+\[
+ Q=5,\quad g=4,\quad |\tau|=8,
+\]
+with maximum lift \(0.08361g\). In fact this case too is impossible arithmetically: \(Q=5\) is a unit modulo \(gm\), but that fact alone does not rule out the congruence, so it must be estimated.
+
+The following revised ledger works by using the sharper \(\sqrt Q\) in Lemma 3. In particular, the determinant calculation gives the valid off-line error
+\[
+ \sqrt Q(d/m)^{1/4}B_1+4\sqrt m B_0/T.
+ \tag{43}
+\]
+
+Use \(T=\lfloor10^{-6}m\rfloor\) when \(5\leq Q\leq9\), and (41) otherwise. For the problematic \(Q\)'s use the following direct bounds.
+
+| Case | Maximum \(|t|/g\) | \((w,b)\) | \((p,c)\) |
+|---|---:|---:|---:|
+| \(Q=1,\ |\tau|\geq9d\) | .06651 | (.089,.010) | (.077,.010) |
+| \(2\leq Q\leq4,\ |\tau|\geq9d\) | .03476 | (.080,.019) | (.055,.020) |
+| \(5\leq Q\leq9,\ g>1\) | .08161 | (.094,.005) | (.088,.006) |
+| \(10\leq Q\leq44,\ g>1\) | .04331 | (.082,.017) | (.061,.017) |
+
+For the delicate third row the gap is \(0.006g\). From (29)–(30), using \(g\geq3\), one gets \(B_0<22,\ B_1<240\) there (these are generous roundings). Also \(d^{1/4}/g\leq0.44\) for these \(g\).
+
+Even these bounds do not certify the third row at \(10^{20}\): its \(4\sqrt m B_0/T\) term alone is \(0.0088\), though the available gap is at least \(0.018\). The first term is less than \(0.017\) with the worst independent bounds.
+
+A more effective choice is to retain the same ledger but take
+\[
+ T=\left\lfloor\frac{0.001m}{|\tau|/g}\right\rfloor
+ \quad(5\leq Q\leq9).
+ \tag{44}
+\]
+The lift variation is again \(0.001g\). This window fits: its original-coordinate radius is at most \(9(0.001/2)m=0.0045m\), which exceeds the chosen boundary margin. For small \(|\tau|/g\) therefore cap this \(T\) at \(0.0001m\). This is sufficient and has original-coordinate radius at most \(0.0009m\).
+
+For (44) with this cap, the term \(4\sqrt m B_0/T\) is at most \(0.0088\) only at the largest \(|\tau|/g\), where the maximum lift is actually \(0.001g\) and the third row is unnecessary. To make the bounds independent of such correlations use the third row only if \(|\tau|/g<5\). Otherwise the second row works, with the \(Q=5\) worst case giving lift
+\[
+ (1-0.097\cdot5)/10+0.001=0.0525.
+\]
+There one uses \((w,b)=(.085,.014)\), \((p,c)=(.070,.015)\).
+
+For the third row with \(|\tau|/g<5\) we have \(T=0.0001m\). Thus, using (43), the error divided by \(g\) is bounded by
+\[
+ 3\cdot 10^{-5}\cdot0.44\cdot240+
+ \frac{4\cdot22}{10^6\cdot3}
+ <0.0032<0.006 .
+\]
+All three other rows have gaps at least \(0.012g\), and (29), (30), (43) bound the errors by less than these gaps. For the \(10\leq Q\leq44\) row the upper bound \(0.04331\) follows from (39) with \(|\tau|/g\geq2\).
+
+Consequently, **for \(g>1\)**, (32) implies (17).
+
+I have displayed the correction in this ledger rather than suppressing it because the distinction between a drift of length \(\alpha|\tau|/Q\) and one of length \(\alpha|\tau|\) is essential. It is also relevant to the unit case, to which I turn next.
+
+---
+
+# C. The rational-affine obstruction and the unit case
+
+The argument so far does not require a resultant for \(g>1\). This is quite significant for C: any rational-affine digit with \(g>1\) and a long end has already been forced into (S), regardless of its offset denominator.
+
+For \(g=1\) the geometric inequality \(w>p\) is not always available. Here one needs to look at the exceptional line more carefully.
+
+## C.1. What the line direction must be
+
+Retain (32), now with \(g=d=1\).
+
+For a primitive exceptional direction \((l,n)\), averaging (27) over the forbidden-arc majorant gives the following two improvements on (28).
+
+If \(|l|\geq2\), then for every fixed \(V\) the conditional \(z\)-coordinates in (27) form a grid of \(|l|\) points. A forbidden arc of support length below \(1/2\) contains at most a \(2/3\) fraction of this grid.
+
+If \(|l|=1\), then
+\[
+ {\cal P}(UP)\leq p(w+1/|n|).
+ \tag{45}
+\]
+Indeed, for a given \(z\)-coordinate the address is a grid of \(|n|\) points, and averaging a trapezoid over that grid gives at most \(w+1/|n|\). This also follows by first checking an interval and then convolving with the short interval.
+
+For all \(1\leq Q\leq44\), (39) gives a nearest lift at most \(0.4515+o(1)\). We can use
+\[
+ U=U_{.080,.019},\qquad P=U_{.472,.019}.
+\]
+The latter has plateau length \(0.453\), support length \(0.491\).
+
+To keep the extra variation inside the plateau choose
+\[
+ T=\left\lfloor\min\left(10^{-4}m,
+                    \frac{0.001m}{|\tau|}\right)\right\rfloor .
+ \tag{46}
+\]
+When \(Q\) is large cap this also at \(0.001m/Q\), so that the progression is inside the window. These choices give \(T\geq10^{-6}m-O(1)\).
+
+With (29)–(30) we can use \(B_0<12.5,\ B_1<155\).
+The large-\(Q\) estimate with this broad forbidden arc is not sufficiently strong to force a very short list of directions, but for \(Q\geq6\) the much smaller actual lift suffices: its maximum is \(0.0763\), and for \(Q\geq10\) it is \(0.0462\).
+
+One can avoid a delicate unit-digit ledger near \(Q=5\) by using the broad-arc estimate throughout with a somewhat longer list of exceptional directions and by estimating the denominators only on the narrow part of that list.
+
+The critical observation is the following. If \(r_0\) is the quadratic denominator of a primitive direction on the progression, its \(j\)-th multiple has denominator at least \(r_0/|j|\). The contribution of the entire line, excluding its zero frequency, is therefore bounded by
+\[
+ \frac1{\sqrt{r_0}}
+   \sum_{j\ne0}\sqrt{|j|}\,
+       |\widehat U(jn)\widehat P(jl)|
+       +\frac{4\sqrt m}{T}L(U)L(P).
+ \tag{47}
+\]
+For \(|l|=1\) the first sum is at most \(0.08B(P)<2.5\). For \(|l|\geq1\) it is no larger than this bound by retaining the corresponding subsequence of the \(P\) coefficients.
+
+This gives a route to a fully quantitative unit-digit argument. However, with \(T\) as small as \(10^{-6}m\) and \(Q\) as large as 44, the aggregate error (43) with the broad-arc weights is too large to use the \(0.005\)-sized margin in (45) at \(|n|=13\) uniformly. One must split the \(Q\)'s.
+
+Here is a version with an intentionally larger cutoff which avoids that difficulty. It uses the direction estimate only to exclude \(|l|\geq2\) and \(|n|\geq40\). For the latter, (45) gives a margin of
+\[
+ .080-.472(.080+1/40)>0.030.
+\]
+The worst-case off-line error from (43) is less than
+\[
+ \sqrt{44}\,10^{-5}\cdot155+0.0004\cdot12.5
+ <0.0154.
+\]
+For \(|l|\geq2\) the margin is at least \(0.08/3\), also sufficient.
+
+Hence \(|l|=1,\ 1\leq |n|<40\), and (47) forces
+\[
+ r_0<40000
+ \tag{48}
+\]
+(the constant-term margin is \(0.08(1-.472)>0.042\)).
+
+At this point the resultant is inexpensive. The progression version of the identity you tested gives
+\[
+ m\mid
+ r_0Q^2\bigl((l\tau)^3+n^3Q^2\tau\bigr).
+ \tag{49}
+\]
+The upper bound on the right with our deliberately broad list is
+\[
+ 40000\cdot44^2
+ \bigl(1000^3+40^3\cdot44^2\cdot1000\bigr)
+ <10^{19}.
+\]
+Thus the expression in parentheses vanishes, and
+\[
+ Z^3=\tau/Q,\qquad Z^2=-n/l.
+\]
+
+Since \(Z\) is rational and \(Z^2\) is an integer, \(Z\) is an integer. In particular the only remaining possibilities have
+\[
+ 1\leq |Z|\leq6,\qquad
+ \tau=QZ^3.
+ \tag{50}
+\]
+
+This is a much more precise interpretation of the rank degeneracy in C. **For a unit-digit long end the only possible affine obstruction has integral offset.**
+
+For \(|Z|\geq2\) we can finish from the line geometry. The worst lift in (39) is
+\[
+ |t|\leq\frac{(1-0.097Q|Z|^3)_+}{2Q}+o(1).
+\]
+Its largest possible value is \(0.112\), attained at \(Q=1,\ |Z|=2\). Use \(U=U_{.080,.019}\) as before and \(P=U_{.140,.026}\). Formula (45) now gives
+\[
+ {\cal P}(UP)\leq .140(.080+1/4)=.0462.
+\]
+The off-line error is smaller than the remaining \(0.0338\) margin, even using the preceding coarse bounds. Thus the only remaining offset is
+\[
+ Z=\pm1.
+\]
+
+---
+
+## C.2. The remaining affine offset \(Z=\pm1\)
+
+Here a small finite-group argument replaces another inverse theorem.
+
+Write
+\[
+ X=Z+mA/Q,\qquad (A,Q)=1,
+\]
+and put
+\[
+ h=\operatorname{denominator}((x^2-1)/m).
+\]
+Because \(x\) and \(R\) are units modulo \(m\),
+\[
+ h=\operatorname{denominator}((R-1)/m).
+ \tag{51}
+\]
+The primitive exceptional direction is now \((1,-1)\), up to sign. Its progression denominator is \(h/(h,Q^2)\). By (48),
+\[
+ h\leq40000Q^2.
+ \tag{52}
+\]
+
+Let
+\[
+ \Delta=V-z'\pmod1.
+\]
+By (18)–(19),
+\[
+ \Delta=\frac{(R-1)j}{m}
+    -\epsilon\frac{x^2}{m^2}
+    -\epsilon\frac{s}{m}
+    -\frac{t}{m}\pmod1.
+ \tag{53}
+\]
+
+On the progression \(k=k_*+Qv\) on which the lift is chosen continuously, the integer \(j\) satisfies
+\[
+ j(v)=j(0)+X\left(Qk_*v+\binom{Qv}{2}\right)+Av .
+ \tag{54}
+\]
+
+The second difference of (54) is \(XQ^2\).
+
+Here is the limiting geometric consequence, with a quantitative version explained below. For (20) to fail throughout the progression, the possible values of \(\Delta\) on the residue classes of (54) modulo \(h\) must lie in a common arc of length at most approximately
+\[
+ |t|-0.1 .
+ \tag{55}
+\]
+Indeed on each such class \(\Delta\) is essentially fixed and \(z'\) sweeps the circle. The address interval, translated by \(-\Delta\), must then fit inside the forbidden digit arc.
+
+The first differences of (54) modulo \(h\) range through an equally spaced grid of
+\[
+ h/(h,Q^2)
+\]
+points. If the values themselves lie in an arc of length \(a<1/2\), these differences must be in the symmetric arc \([-a,a]\).
+
+This is a powerful restriction, especially for \(Q\geq2\).
+
+### A quantitative issue in this final finite-group step
+
+To be precise about the status of the proof: (52) by itself gives \(h\) up to \(77{,}440{,}000\) when \(Q=44\). Equidistribution of \(z'\) on each class modulo \(h\) is not automatic at \(m=10^{20}\) with the constants of (24). We can first reduce \(Q\) without making that restriction.
+
+Since \(Z=\pm1\) and \(\tau=QZ\), for \(Q\geq6\) the maximum lift from (39) is
+\[
+ (1/Q-0.097)_+/2<0.035.
+\]
+For \(Q=5\) it is \(0.0515\). In both cases use the second-pass weights
+\[
+ U=U_{.085,.014},\qquad
+ P=U_{.070,.015}.
+\]
+Choose \(T=\lfloor0.00002m\rfloor\); the progression stays inside the cube window for every \(Q\leq44\) and the lift variation is less than \(0.0009\). Equations (28) and (43) give a contradiction: \(B_1<110,\ B_0<8\), and the largest error is less than \(0.0075\), against the gap \(0.015\).
+
+Thus \(Q\leq4\).
+
+For these \(Q\)'s one can revisit (47), using \(T=0.0001m\), since now \(|\tau|\leq4\). It gives \(r_0<10000\), and hence
+\[
+ h\leq10000 Q^2\leq160000 .
+ \tag{56}
+\]
+
+For clarity, the last equidistribution calculation can be done using the triangular minorant
+\[
+ \Phi_{u}(z')=(1-\|z'-u\|/0.004)_+ .
+\]
+On a specified class \(v\bmod h\) use a Fejér window of width \(\lfloor0.000099m/h\rfloor\) in the new index. Its quadratic denominators, for nonzero mode \(l\), satisfy both
+\[
+ r_l\geq m/(|l|Q^2h^2),\qquad r_l\leq m/h,
+\]
+because \(h\mid m\) and \(X\) is a unit. Equations (24) and (29), or the elementary triangular Fourier coefficients directly, give
+\[
+ \left|\mathbb E\Phi_u-0.004\right|
+ \leq
+ \frac{Qh}{\sqrt m}\frac{1.30}{\sqrt{0.004}}
+ +\frac{4\sqrt{mh}}{0.000098m}.
+ \tag{57}
+\]
+At the worst values \(Q=4,\ h=160000,\ m=10^{20}\), the right side is less than \(0.0030\).
+
+Thus every \(z'\)-arc of radius \(0.004\) is visited on every residue class.
+
+Taking the smaller address interval \([.008,.091]\) and allowing an extra \(0.006\) on each side of the forbidden arc for all errors gives the following rigorous necessary condition: the phases
+\[
+ \frac{(R-1)j(v)}m\pmod1
+\]
+must lie in an arc of length at most
+\[
+ |t(k_*)|-0.071 .
+ \tag{58}
+\]
+
+For \(Q\geq2\), (39) now gives an upper bound of \(0.155\) for this arc length. Its difference set cannot contain a nontrivial equally spaced grid. Consequently
+\[
+ h\mid Q^2,\qquad j(v)\text{ is constant modulo }h.
+ \tag{59}
+\]
+The second assertion uses the fact that the first differences are now constant modulo \(h\), and their multiples would otherwise form a nontrivial equally spaced grid.
+
+For \(Q=1\), the arc length is at most \(0.381\). The equally spaced difference-grid argument gives \(h\leq3\).
+
+### The remaining arithmetic is small
+
+Write
+\[
+ \frac{x-Z}{m}=\frac{a}{H}
+\]
+in lowest terms. Since \(RX\equiv x\pmod m\), one gets
+\[
+ H\mid hQ.
+ \tag{60}
+\]
+
+If \(Q=1\), then \(h\leq3\) and \(H\mid h\).
+
+* \(H=1\) means \(x=1\) or \(m-1\). The phase at the start of the end is \(o(1)\), so (58) is impossible.
+* \(H=2\) gives \(x=m/2+Z\). When \(4\mid m\), \(x^2\equiv1\pmod m\), so \(h=1\), contradicting (60). The other even case is excluded.
+* \(H=3\) implies \(m=3M,\ x=aM+Z\), with \((a,3)=1\). From \(X\equiv Z\pmod m\) one obtains \(3\mid M\). Moreover the starting phase
+  \[
+  X/m^2-\epsilon x^2/m
+  \]
+  is within \(O(1/m)\) of a multiple of \(1/3\). Take a short progression near the start of the end instead of the nearest point of (39). Its maximum lift is less than \(0.336\), so (58) gives an arc of length less than \(1/3\). The difference grid for \(h=3\) cannot fit in its difference set.
+
+For \(Q=2,3,4\), (59) and (60) give \(H\mid Q^3\). Also the constancy in (59), by taking one first difference in (54), requires
+\[
+ h\mid X\binom Q2+A ,
+ \tag{61}
+\]
+where we have used \(h\mid Q^2\) and constancy for all starting classes if needed. More directly, a prime divisor of \(h\) divides \(Q\), and reduction of the first difference modulo that prime removes the \(Qk_*\) term.
+
+For \(Q=3\) this immediately excludes \(3\mid h\), and for \(Q=4\) it excludes \(2\mid h\). For \(Q=2\), use the identity, with \(m=HN,\ x=aN+Z\),
+\[
+ \frac{x^3-Z}{m}
+   =\frac{a}{H}\bigl(a^2N^2+3aZN+3\bigr).
+\]
+When \(H\) is a power of 2 the bracket is odd. Therefore \(H=Q=2\), and again \(4\mid m\) gives \(h=1\).
+
+We are left in all three cases with \(h=1\).
+
+But then (53) is fixed, to within \(O(1/m)\), independently of the residue class modulo \(Q\). Choose two neighbouring residue classes with the lifts on opposite sides of zero at the same macroscopic index. Their absolute values sum to \(1/Q\), and their forbidden arcs abut at opposite sides of zero.
+
+The same translated address interval of length \(0.083\) cannot be contained in both arcs, even with the \(0.006\) extension at each boundary in (58). This contradicts the necessary condition on the two classes.
+
+This completes the exclusion of \(g=1\).
+
+---
+
+## A.8. Summary of the constants and the answer to C
+
+The largest genuinely structural inequality in this proof is the first-pass estimate
+\[
+ 63m^{-1/4}<0.03\cdot0.024
+\]
+in the unit case, with the precise margin in (36)–(37). Its fourth-power cost puts the natural scale at a few times \(10^{19}\).
+
+The other substantial numerical checks are the unit-direction resultant (49) and the last conditional equidistribution estimate (57).
+
+Thus my answer on constants is:
+
+* \(10^{20}\) is reachable by this method with relatively elementary Fourier weights.
+* Getting to \(10^{15}\) is not just a matter of deleting a few factors of 2. It requires a better off-line error or a more efficient first-coordinate test. The bottleneck has changed from a product of two huge resonance parameters to the inverse fourth power of a Fourier discrepancy margin.
+* There is no divisor-counting or smoothness loss in this argument.
+
+For C, the answer furnished by the proof is **no**, above this threshold. The subtlety is not that the affine alternative is impossible. There really are many affine configurations, including \(x=m-2\). Rather, the rank-one average shows that for \(g>1\) an affine obstruction outside (S) cannot keep the admissible region empty. In the unit case the only surviving direction corresponds eventually to \(Z=\pm1\), and the finite-group argument excludes it.
+
+I would especially welcome an independent check of the quantitative ledger in the two unit-digit steps (47) and (57). They have more moving pieces than the nonunit proof. The determinant and line-projection arguments themselves are the parts of this proof in which I have the most confidence.
+
+### Exact computational predictions for A and C
+
+These test more than the final classification, which your database already supports.
+
+1. For every digit and index with an address lying away from the wrap boundary, implement (18)–(20) with exact rationals. Every positive address test should reproduce the actual square digit. In particular, test cases with \(w=-1\) and \(w=1\) separately; these distinguish the corrected formula from my earlier one.
+2. On unit digits with a primitive resonance \(QX=mA+\tau\), \(Q\leq44,\ |\tau|\leq1000\), enumerate cases where the nearest drifting grid enters \((-0.08,0.08)\) modulo 1. Look for long collision-free subwindows on that progression. The predicted difficult cases are precisely \(X=Z+mA/Q,\ Z=\pm1\), with small \(h\) from (51).
+3. For those latter cases compute the residue sets of (54) modulo \(h\), and their shortest containing arcs. The obstruction predicted by the proof is a **short containing arc**, not a large number of roots of the cubic congruence. This is inexpensive to test even before generating all the digits.
+
+---
+
+# B. End lengths and the reduction of the pair problem
+
+The same proof gives a useful asymptotic classification at other linear bars. Here I will separate what follows from the geometry alone from what requires a cube self-collision.
+
+## B.1. The limiting line criterion
+
+Fix \(g,Q,\tau\) and let \(m\) tend to infinity through an arbitrary sequence of digits satisfying
+\[
+ QX=gmA+\tau,\qquad (Q,A)=1.
+\]
+
+Suppose an end has length \((\alpha+o(1))m\), \(\alpha>0\).
+
+There are two limiting possibilities.
+
+**Lemma 5 (limiting line criterion).**
+
+1. If the quadratic coordinates have no bounded-denominator mixed direction along a subsequence, then
+   \[
+   \boxed{2Q+\alpha|\tau|\leq g.}
+   \tag{62}
+   \]
+2. If there is such a direction, then \(\tau/Q=Z^3\) for a nonzero rational \(Z\). Write the primitive direction as \((l,n)\), with \(L=|l|,\ N=|n|\), so that
+   \[
+   \frac NL=\frac{Z^2}{g}.
+   \tag{63}
+   \]
+   A necessary condition is
+   \[
+   \boxed{
+   2Q(1-1/L)+\alpha(|\tau|+2QZ^2)\leq g.
+   }
+   \tag{64}
+   \]
+
+In both cases there is also the square-period bound \(\alpha\leq1/g\).
+
+**Proof.** Take any fixed interior interval of scaled cube indices and any residue class modulo \(Q\). On a sufficiently short progression the lift in (38) is essentially constant

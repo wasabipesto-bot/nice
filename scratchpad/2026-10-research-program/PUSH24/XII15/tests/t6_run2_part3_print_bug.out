@@ -1,0 +1,16 @@
+PART 1: 22786 exact cases (tau_plus, J, R s = 1, V_plus, V_minus, sweep identity, dependence on residues only): 0 failures
+PART 2: 17656 classes (h, a, Z, eps, N mod h^3); least overlap 41/810 = 0.05062 at (9, 2, 1, -1, 8); classes with overlap < 1/1000: 0; best lift by kind (a: t_plus, b: t_minus, z: Psi = 0 mod h^2): [('a', 9573), ('b', 5832), ('z', 2251)]
+        h = 2: 16 classes, least overlap 1/10
+        h = 3: 144 classes, least overlap 1/10
+        h = 9: 17496 classes, least overlap 41/810
+        ledger line 14, h = 2 (w = 8): 1/40 >= ((w+2) sqrt(2m) + 4w^2 + 6w + 26)/m and kmax <= min(m/10, m/h^2) - 5 hold for m >= 3.467e+05
+        ledger line 14, h = 3 (w = 18): 1/40 >= ((w+2) sqrt(2m) + 4w^2 + 6w + 26)/m and kmax <= min(m/10, m/h^2) - 5 hold for m >= 1.394e+06
+        ledger line 14, h = 9 (w = 162): 1/40 >= ((w+2) sqrt(2m) + 4w^2 + 6w + 26)/m and kmax <= min(m/10, m/h^2) - 5 hold for m >= 9.437e+07
+Traceback (most recent call last):
+  File "/home/claude/research/xii15/tests/t6_sweep.py", line 241, in <module>
+    part3(rng, table, n3)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/research/xii15/tests/t6_sweep.py", line 233, in part3
+    print('PART 3: %d (m, x, eps), m from 1e12 to 1e21: the predicted square-cube collision occurs in every case, inside the windows; by shape %s; max |k|/sqrt(2m) = %.3f' % (done, sorted(stats.items()), maxratio))
+                                                                                                                                                                                     ~~~~~~^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'Fraction'

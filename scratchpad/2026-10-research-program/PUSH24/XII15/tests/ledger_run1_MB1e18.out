@@ -1,0 +1,58 @@
+constants: Q1 = 60, kappa = 300, pass 1 (a0, beta, gamma) = (0.035, 0.016, 0.012); pass 2 rho = 0.0005, beta = gamma = 0.26 S, nu = 0.03 S; N = 200000
+L0   | g <= 10 needs m > 440; tau != 0 needs m > d*Q1 = 1620; non-axial line needs m >= Q1^2 * max(d, g^4/d) <= 36000000
+L1   | pass 1, g = 1 (d <= 1)             | margin 1.187e-03 > error 7.531e-04 at M      | least m 1.719e+17  | at M=1e+18: OK
+L1   | pass 1, g = 2 (d <= 2)             | margin 2.373e-03 > error 1.930e-03 at M      | least m 4.566e+15  | at M=1e+16: OK
+L1   | pass 1, g = 3 (d <= 3)             | margin 3.560e-03 > error 1.663e-03 at M      | least m 4.941e+14  | at M=1e+16: OK
+L1   | pass 1, g = 4 (d <= 8)             | margin 4.746e-03 > error 1.751e-03 at M      | least m 1.914e+14  | at M=1e+16: OK
+L1   | pass 1, g = 5 (d <= 5)             | margin 5.933e-03 > error 1.408e-03 at M      | least m 3.274e+13  | at M=1e+16: OK
+L1   | pass 1, g = 6 (d <= 6)             | margin 7.119e-03 > error 1.162e-03 at M      | least m 7.359e+12  | at M=1e+16: OK
+L1   | pass 1, g = 7 (d <= 7)             | margin 8.306e-03 > error 1.170e-03 at M      | least m 4.082e+12  | at M=1e+16: OK
+L1   | pass 1, g = 8 (d <= 8)             | margin 9.493e-03 > error 1.097e-03 at M      | least m 1.854e+12  | at M=1e+16: OK
+L1   | pass 1, g = 9 (d <= 27)            | margin 1.068e-02 > error 1.359e-03 at M      | least m 2.709e+12  | at M=1e+16: OK
+L1   | pass 1, g = 10 (d <= 10)           | margin 1.187e-02 > error 9.527e-04 at M      | least m 4.329e+11  | at M=1e+16: OK
+L2   | pass 2, g=1 Q in [3,3] u in [5,5]  | S 0.0158 tbar 0.0846 margin 7.125e-03 > err 3.429e-03 | least m 7.336e+16  | at M=1e+18: OK
+L2   | pass 2, g=1 Q in [4,4] u in [3,3]  | S 0.0121 tbar 0.0882 margin 5.456e-03 > err 4.716e-03 | least m 7.369e+17  | at M=1e+18: OK
+L2   | pass 2, g=1 Q in [5,5] u in [2,2]  | S 0.0198 tbar 0.0808 margin 8.910e-03 > err 3.770e-03 | least m 4.295e+16  | at M=1e+18: OK
+L2*  | pass 2, g=1 WORST: Q [4,4] u [3,3] | S 0.0121 tbar 0.0882 margin 5.456e-03 > err 4.716e-03 | least m 7.369e+17  | at M=1e+18: OK
+L2   | pass 2, g=2 Q in [5,5] u in [2,2]  | S 0.0198 tbar 0.0808 margin 1.782e-02 > err 1.004e-02 | least m 1.350e+15  | at M=1e+16: OK
+L2*  | pass 2, g=2 WORST: Q [5,5] u [2,2] | S 0.0198 tbar 0.0808 margin 1.782e-02 > err 1.004e-02 | least m 1.350e+15  | at M=1e+16: OK
+L2   | pass 2, g=3 Q in [4,4] u in [3,3]  | S 0.0121 tbar 0.0882 margin 1.637e-02 > err 1.087e-02 | least m 2.457e+15  | at M=1e+16: OK
+L2*  | pass 2, g=3 WORST: Q [4,4] u [3,3] | S 0.0121 tbar 0.0882 margin 1.637e-02 > err 1.087e-02 | least m 2.457e+15  | at M=1e+16: OK
+L2*  | pass 2, g=4 WORST: Q [5,5] u [2,2] | S 0.0198 tbar 0.0808 margin 3.564e-02 > err 9.392e-03 | least m 7.815e+13  | at M=1e+16: OK
+L2*  | pass 2, g=5 WORST: Q [3,3] u [5,5] | S 0.0158 tbar 0.0846 margin 3.562e-02 > err 6.582e-03 | least m 2.968e+13  | at M=1e+16: OK
+L2*  | pass 2, g=6 WORST: Q [25,60] u [6,6] | S 0.0919 tbar 0.0109 margin 2.481e-01 > err 8.633e-03 | least m 1.710e+12  | at M=1e+16: OK
+L2*  | pass 2, g=7 WORST: Q [25,60] u [7,7] | S 0.0939 tbar 0.0090 margin 2.957e-01 > err 7.783e-03 | least m 9.427e+11  | at M=1e+16: OK
+L2*  | pass 2, g=8 WORST: Q [5,5] u [2,2] | S 0.0198 tbar 0.0808 margin 7.128e-02 > err 5.594e-03 | least m 1.953e+12  | at M=1e+16: OK
+L2*  | pass 2, g=9 WORST: Q [4,4] u [3,3] | S 0.0121 tbar 0.0882 margin 4.911e-02 > err 8.118e-03 | least m 1.385e+13  | at M=1e+16: OK
+L2*  | pass 2, g=10 WORST: Q [25,60] u [10,10] | S 0.0998 tbar 0.0032 margin 4.491e-01 > err 6.491e-03 | least m 2.571e+11  | at M=1e+16: OK
+L2   | 582 cases checked at M; skipped (not excluded by pass 2): [(1, 5, 1)]
+L3   | 2D step (g = 1), pairs (Q, |tau|): [(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (3, 1), (3, 2), (3, 3), (3, 4), (4, 1), (4, 2), (5, 1)]
+L3   | 2D, (Q,|tau|) = (1,1)              | tbar 0.4525 p 0.4925 mu' 0.0450 |l0 n0| <= 11.75 resultant < 3.25e+03 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (1,2)              | tbar 0.4030 p 0.4430 mu' 0.0494 |l0 n0| <= 10.71 resultant < 1.23e+04 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (1,3)              | tbar 0.3535 p 0.3935 mu' 0.0539 |l0 n0| <= 9.82 resultant < 2.84e+04 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (1,4)              | tbar 0.3040 p 0.3440 mu' 0.0583 |l0 n0| <= 9.07 resultant < 5.08e+04 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (1,5)              | tbar 0.2545 p 0.2945 mu' 0.0628 |l0 n0| <= 8.43 resultant < 7.80e+04 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (1,6)              | tbar 0.2050 p 0.2450 mu' 0.0672 |l0 n0| <= 7.87 resultant < 1.08e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (1,7)              | tbar 0.1555 p 0.1955 mu' 0.0717 |l0 n0| <= 7.39 resultant < 1.41e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (1,8)              | tbar 0.1060 p 0.1460 mu' 0.0761 |l0 n0| <= 6.95 resultant < 1.75e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (2,1)              | tbar 0.2273 p 0.2672 mu' 0.0649 |l0 n0| <= 8.15 resultant < 2.17e+04 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (2,2)              | tbar 0.2025 p 0.2425 mu' 0.0672 |l0 n0| <= 7.88 resultant < 6.27e+04 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (2,3)              | tbar 0.1778 p 0.2178 mu' 0.0694 |l0 n0| <= 7.63 resultant < 1.39e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (2,4)              | tbar 0.1530 p 0.1930 mu' 0.0716 |l0 n0| <= 7.39 resultant < 2.59e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (2,5)              | tbar 0.1283 p 0.1683 mu' 0.0738 |l0 n0| <= 7.17 resultant < 4.27e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (2,6)              | tbar 0.1035 p 0.1435 mu' 0.0761 |l0 n0| <= 6.96 resultant < 6.47e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (3,1)              | tbar 0.1522 p 0.1922 mu' 0.0715 |l0 n0| <= 7.41 resultant < 1.10e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (3,2)              | tbar 0.1357 p 0.1757 mu' 0.0729 |l0 n0| <= 7.26 resultant < 2.68e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (3,3)              | tbar 0.1192 p 0.1592 mu' 0.0744 |l0 n0| <= 7.11 resultant < 5.25e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (3,4)              | tbar 0.1027 p 0.1427 mu' 0.0759 |l0 n0| <= 6.97 resultant < 9.15e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (4,1)              | tbar 0.1146 p 0.1546 mu' 0.0746 |l0 n0| <= 7.09 resultant < 3.88e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (4,2)              | tbar 0.1023 p 0.1423 mu' 0.0758 |l0 n0| <= 6.99 resultant < 8.73e+05 | least m 1.000e+13  | at M=1e+18: OK
+L3   | 2D, (Q,|tau|) = (5,1)              | tbar 0.0921 p 0.1321 mu' 0.0765 |l0 n0| <= 6.92 resultant < 1.08e+06 | least m 1.000e+14  | at M=1e+18: OK
+L3   | resultant condition m > N^3 Q^3 |tau| (tau^2 + Q^2): largest right side 1.077e+06  (M_B = 1e+18)
+L3   | pairs with Q/|tau| a rational cube: [(1, 1), (1, 8), (2, 2), (3, 3)]
+L4   | refined projection, (1,8), line (1,-4) | tbar 0.1060 p 0.1160 margin 0.0494 > err 1.07e-03 | least m 1.000e+13  | at M=1e+18: OK
+L5   | (Q,|tau|) = (1,1): beta 0.006 gamma 0.040 mu' 0.0469; general bound r0 <= (Lambda/mu')^2 = 8.20; surviving r0 (exact gcd weights, r0 < 400): [1, 2, 3, 4]
+L5   | (Q,|tau|) = (2,2): beta 0.006 gamma 0.010 mu' 0.0721; general bound r0 <= (Lambda/mu')^2 = 5.59; surviving r0 (exact gcd weights, r0 < 400): [1, 2]
+L5   | (Q,|tau|) = (3,3): beta 0.006 gamma 0.010 mu' 0.0796; general bound r0 <= (Lambda/mu')^2 = 4.16; surviving r0 (exact gcd weights, r0 < 400): [1]
+worst least-m: class A (g >= 2) 4.566e+15, class B (g = 1) 7.369e+17
+ALL LINES HOLD

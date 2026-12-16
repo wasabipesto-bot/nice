@@ -1,0 +1,10 @@
+62c62
+< w1=$R/conj6w/build; w2=$R/conj6w2/build
+---
+> w1=$R/audit-conj6full-deps/conj6w/build; w2=$R/audit-conj6full-deps/conj6w2/build
+71,72c71,72
+< ln -s $R/conj6k/build/C6K lib/C6K
+< ln -s $R/conj6k2-27/build/C6K2 lib/C6K2
+---
+> ln -s $R/audit-conj6full-deps/conj6k/build/C6K lib/C6K
+> ln -s $R/audit-conj6k2-27/build/C6K2 lib/C6K2

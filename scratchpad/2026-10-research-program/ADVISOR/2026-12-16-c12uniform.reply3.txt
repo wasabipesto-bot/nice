@@ -1,0 +1,12 @@
+Your answer was cut off by the length limit in B.1, at the proof of Lemma 5. Tests so far:
+
+- Lemma 2 (square-address region, wrap cancelled): implemented with exact rationals on 15,632 random (base, digit, index, end) cases with ⌊z' + t⌋ = 0, including 3,944 with w = 1 and 3,941 with w = −1: in every case the cube digit D(k) equals the square digit at address i ≡ Rj (mod M). 0 mismatches. Confirmed.
+- The divisibilities (42) and the elimination giving m/d | Q²·r_v·r_v'·(ln' − l'n) (I checked that gcd(X/d, m/d) = 1 always): correct.
+- The projection inequality (28): correct (U ≤ 1 gives U(1 − P) ≥ U − P pointwise; a nonzero integer slope averages each factor to its mean).
+- Data: all 80,025 ends ≥ m/10 for bases to 10⁶ satisfy (17) with Q ≤ 2; no unit digit has an end ≥ m/10 there. Consistent with Theorem 1 but not a test of its ledger, which is asymptotic.
+Not yet checked: the ledger of A.5–A.7 and C.1–C.2.
+
+One last short request (please be brief; the budget allows about 4,000 words of output at most including your reasoning, so keep the reasoning short):
+1. Finish B in compressed form: the statement of Lemma 5 with a proof sketch of case 2, and the resulting explicit finite list of (g, Q, τ, Z) classes that can contain both digits of an end-passing pair (K(a) + J(c) ≥ L) for large m, with the end bound for each class.
+2. State the cross-end lemma you mentioned, precisely, and say for which pairs of classes in the list it applies and for which it does not.
+3. The single inequality in Theorem 1 that binds at 10²⁰, and the one change that would lower the threshold most.
