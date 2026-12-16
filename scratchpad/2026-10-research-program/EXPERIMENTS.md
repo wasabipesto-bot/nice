@@ -5,16 +5,49 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)
+
+- **Results** (`PUSH24/XII16/PROOF.md`, m = b − 1): walls for every divisor D of m at integral and half-integral centres
+  (Proposition 4, Corollary 5 (a)–(e), Proposition 6) and **Law B′** (Theorem B′): an explicit upper bound for the ends
+  of a digit of a class (g; Q; |τ|) in terms of the divisors of m/g; tight on the data (largest ratio 0.99999).
+  **Theorem L:** for m ≥ 2·10¹⁷ with 5 ∤ m and m ≢ 2 (mod 4), a digit with an end ≥ ⌈m/10⌉ exists only if
+  m ∈ {3P, 4P, 8P, 9P}, P prime, or m is heavy-smooth: m of the form (α′) 2^e·H′ with H′ odd ≤ 2,177, (β′) 3^f·W with 3 ∤ W ≤ 10,560, or (γ′) 2^e·3^f·H with
+  gcd(H, 6) = 1, H ≤ 2,688 (so m divided by its powers of 2 and 3 is at most 10,560); with a table class by class; Theorem L⁺ without the congruences;
+  Theorem L₀ (the wall part from m ≥ 1.02·10¹⁰ without Theorem S); Proposition M; **Theorem P** (an end-passing pair only
+  at those m).
+- **Corollary 12: for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth there is no nice two-run number.** It uses
+  C12.42 (Theorem S (a), (b)), the feasibility facts for 5 | m and m ≡ 2 (mod 4) (Proposition V), and for m = 3P, 4P,
+  8P, 9P the earlier cofactor theorems (C12.16 with C12.15, C12.32, C12.34, C12.13), whose statements both readings
+  opened and found to cover every prime in range with no further hypothesis.
+- **Readings:** reading A (`READING-A.md`, written by the coordinator from the referee's returned text: the harness
+  refused the referee's own write; scripts in `readA/`) re-derived every lemma and the ledger and wrote an independent
+  table; reading B (`READING-B.md`, `readB/`) attacked the case split and hunted counterexamples on about 3.6 million
+  wall checks and 90,000 exact ends: none. All their corrections were applied (revision of 07:37; list at the end of
+  `PROOF.md`, checks in `rev1216/`); no statement changed. **A third reading (`PUSH24/XII16/READING-C.md`, 2026-12-16, finished 09:08 UTC) agrees: Corollary 12 proved as stated, no gap.** It did what the first two had not: it opened the proofs of the cited results (Theorem S (a), (b); the feasibility facts for 5 | m and m ≡ 2 mod 4; the cofactor theorems for 3P, 4P, 8P, 9P; [C12] and XII5 Lemma 1) and found each citation sound for every prime P ≥ 2.2·10¹⁶ (no cited proof assumes P below some size or rests on a computation over a limited range at this size; it did not referee those proofs again), and it computed exact ends with its own program for 234 class digits at 57 moduli between 1.02·10¹⁰ and 10¹² (G·P for G = 3, 4, 7, 8, 9, 12; composite and balanced cofactors; moduli just above and below the heavy-smooth cut-offs; 5 | m): no violation of Theorem B′ (tight to an additive 9–17 at G·P), three long ends, all in Theorem L's table (3P, 4P, 8P). The referee reported that a shell read of the earlier readings was refused by the harness and that it then read them with the file tool, at the end, as its brief allowed.
+- **What it means:** the uniform exclusion that started at b − 1 ≥ 10^72,000 (contributed, C12.26) now starts at
+  2·10¹⁷ outside the heavy-smooth family. Conjecture 12 remains OPEN: (i) the heavy-smooth family above 2·10¹⁷ (of which the rows 2^e, 3^e (e ≥ 16), 4·3^j (j ≥ 14), 9·2^i (i ≥ 21),
+  3·2^i (i ≥ 23) are settled by contributed proofs, and the family 2^i·3^j as a whole is claimed, issue 59; the forms
+  with a small extra factor are open); (ii) every base with 1.6·10⁷ < b − 1 < 2·10¹⁷ outside the settled families (no
+  method; computation reaches 1.6·10⁷); (iii) the range up to 1.6·10⁷ once the exact run is merged. Also open inside
+  the proof's own list: the class (4; 2; 16) is not sharp; the bars below 1/10.
+- **Trust:** written proof, checked twice; not in Lean; no human has read it; the cited earlier theorems were not
+  re-proved by these readings (each was checked when recorded); exact ends were computed up to m ≈ 10⁶–10⁷ by the first two readings and for 234 digits at 10¹⁰–10¹² by the third, far
+  below the theorem's range.
+
 ## XII15.E2 Conjecture 12: the unproved §13 of Theorem S's text tested on exact data (an experiment, not a result) (2026-12-16 04:02–05:36 UTC; eventeo; `PUSH24/XII15/exp2/`)
 
 - **Data:** every base to 2·10⁵ including 5 | m (a copy of the bridge with the 5 | m skip removed, validated against
   exact big-integer ends), the long-end data to 10⁶ (5 ∤ m), families to 1.6·10⁷ (`RESULT.md` has the table of ranges).
 - **Observations:** no kill. Conjecture L holds from m = 784 (bases with a long end are 3P, 4P, 8P, 9P or 2^i·3^j);
   Conjecture P holds (largest exception m = 768); the general-divisor wall holds at every tested centre, also with the
-  weaker hypothesis q·D ≥ 2; a second family of walls at half-integral centres appears in the data ([W-D½], not
+  weaker hypothesis q·D ≥ 2 (FALSE, see the correction below); a second family of walls at half-integral centres appears in the data ([W-D½], not
   proved); Law B′ is tight in seven classes. Of the four open items, G = 7 and the balanced semiprime cofactor look
   like artefacts; the heavy-smooth family (2^i·3^j) is the one real obstacle.
 - **What it is not:** observations on exact data; nothing here is proved.
+- **Correction** (2026-12-16): the finding "[W-D] holds with the weaker hypothesis q·D ≥ 2" is FALSE for the pairs
+  c ∓ qD, c ∓ 2qD: 135 counterexamples among 310,755 walls for b ≤ 2,200, the first at b = 70, x = 7, q = 2, τ = −4,
+  D = 1, c = 3 (confirmed by both readings of C12.43 from the digits). The correct statements are Corollary 5 (a)–(e) of
+  `PUSH24/XII16/PROOF.md` (C12.43).
 
 ## C12.42 Conjecture 12: Theorem S, a classification of long ends uniform in the factorisation of b − 1 (written, checked twice; it settles no new base by itself) (2026-12-16 01:39–04:07 UTC; ivory and eventeo; `PUSH24/XII15/`)
 

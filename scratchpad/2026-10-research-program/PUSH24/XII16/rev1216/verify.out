@@ -1,0 +1,22 @@
+H*(2;4;4) = 22500
+OK   H*(2;4;4) = 22,500
+OK   m>=2e17: H/25 > H* at least H
+OK   m>=2e17: H > H*^2 (two big primes impossible)
+OK   m>=1.02e10 (L0): H/25 > H* at least H
+OK   m>=1.02e10 (L0): H > H*^2 (two big primes impossible)
+OK   2h>=11 for h=9,15,25
+OK   2p>=11 for prime p>=7
+H*(9;3;27) = 24040  H*(9;1;27) = 24160/3
+OK   3*55*3 = 495
+OK   r' bound 2|tau|+1 = 55 for |tau| = 27
+ledger 12 threshold m > 1070982540/7 = 152997505.7142857
+OK   ledger 12 least m = 152,997,506
+OK   the smaller H* would give a smaller (insufficient-for-(9;3;27)) threshold
+OK   9a' < (2|t|+3)^2 and (a'+2)^2 < (2|t|+3)^2 for |t|=1..5000 at worst m
+OK   |t|=1 (worst m = 5): 9a' = 21.6 < 22.5 < 25 while 9(2|t|+1) = 27 > 25
+OK   disc of 4t^2-6t+4.5 is negative
+OK   N_min > 12|t|(1+1/m), |t|=1..5000, worst m
+OK   a not an integer for m in (4|t|, 4|t|+200], |t| <= 60
+OK   (4;1;8), 8P, A even, D=1: walls are one class mod P, gap P (294 cases)
+OK   m/16 + 12 + 6 < m/10 for m >= 2e17
+ALL OK

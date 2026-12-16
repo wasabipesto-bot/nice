@@ -96,6 +96,7 @@ COPY = [
     ("F6W2", "F6W2"),   # conj6w2 (AUDIT.md, audit/) and work/; the k = 15 file is one long line, never transformed
     ("F6W", "F6W"),   # conj6w (with AUDIT.md, audit/) and work/
     ("F6K", "F6K"),   # conj6k (k = 17, 18, 19; C6W.6) with AUDIT.md and audit/
+    ("PUSH24/XII16", "PUSH24/XII16"),   # walls, Law B′, Theorems L and P, Corollary 12 (C12.43), readings, tests, readA/, readB/, rev1216/; binaries skipped
     ("PUSH24/XII15", "PUSH24/XII15"),   # Theorem S (C12.42), readings, tests, readA/, readB/, rev1216/, exp1/, exp2/; .gz and binaries skipped
     ("F6FULL", "F6FULL"),   # conj6full (C6R.4) with AUDIT.md, conj6full-audit/, the mirror list and unified-22-23-25-26/
     ("F6K2", "F6K2"),   # conj6k2 (k = 21, 22, 23, 25; C6W.7) and conj6k2-26 (k = 26; C6W.8), each with AUDIT.md and its audit evidence; without conj6k2-27/ (in progress): EXCLUDE_PREFIXES
@@ -164,7 +165,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",

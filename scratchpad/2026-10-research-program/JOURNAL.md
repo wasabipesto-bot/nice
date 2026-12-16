@@ -12,6 +12,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Watched repositories:** Dan's at `58492d5` (credits two filters on #12 by D. Zelenskii; no statement changed); the other watched repository's new batch has no hit (`L7/2026-12-16-heads.md`).
 - **Machines:** the M4's base-32 count (#1) at piece 659 of 720 at 04:34 UTC, due about 18:00 UTC today; the prime run on eventeo 62.4 % done, due 2026-12-17 08:11 UTC.
 - **Usage:** 49 % all-models and 45 % Fable at 05:43 UTC.
+- **Then (07:39 UTC): C12.43, Corollary 12 of `PUSH24/XII16/`:** no nice two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (walls for every divisor, Law B′, Theorems L and P; written, checked twice, a third reading running). XII15.E2's "[W-D] with q·D ≥ 2" corrected (false; 135 counterexamples).
 - **In flight:** `PUSH24/XII16/` (the layer above Theorem S); issue 59 (a uniform treatment of 2^i·3^j, claimed by Lumen).
 
 ## 2026-12-15, 05:44 UTC: cycle 36: conjecture 12 in Lean from 10^5,592,406 and in writing from 10^72,000; conjecture 5 in Lean from 216 and in writing in every base; roots at every k for the constructive conjecture 6; fourteen outside contributions checked

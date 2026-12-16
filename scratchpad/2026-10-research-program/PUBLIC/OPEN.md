@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-16 05:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-16 07:39 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -17,8 +17,9 @@ Updated 2026-12-16 05:46 UTC. To work on an item of section 2 or 3, first open a
   `contrib/lumen/smooth-interior`).**
 - **(e) Nothing is under check here now.** Pull requests 46 to 58 are checked and recorded (C12.35 to C12.41). Issues
   39, 41, 43, 45, 47, 49, 51, 53, 55 and 57 were delivered and are closed.
-- **(f) Conjecture 12, the layer above Theorem S (the walls, the theorem on single long ends, the pair theorem): in progress
-  here.** Theorem S itself: `PUSH24/XII15/` (C12.42).
+- **(f) Conjecture 12, the layer above Theorem S: done as far as Corollary 12** (`PUSH24/XII16/`, C12.43: no nice
+  two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times). Nothing further is in
+  progress on it here. Theorem S itself: `PUSH24/XII15/` (C12.42).
 
 ### Contributed results
 
@@ -133,8 +134,9 @@ Updated 2026-12-16 05:46 UTC. To work on an item of section 2 or 3, first open a
   3·2^i for i ≥ 23 (C12.41, `contrib/lumen/three-dyadic/`; i ≤ 22 inside the exact run). Claimed: a uniform treatment of
   2^i·3^j (section 1(d)). Open: every other mixed row 2^i·3^j and smooth bases in general.
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
-  writing). Open: the gap between about 1.6·10⁷, where the exact computation in progress will end, and 10^72,000 (in
-  writing; 10^5,592,406 in Lean), by a smaller bound or by families; Lean at the 10^72,000 threshold; a Lean statement of
+  writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked twice). Open: the
+  gap between about 1.6·10⁷, where the exact computation in progress will end, and 2·10¹⁷ (outside the settled families;
+  10^5,592,406 in Lean), and the heavy-smooth family above 2·10¹⁷; Lean at the 10^72,000 threshold; a Lean statement of
   the deficit;
   and the bases in that range by families. For b − 1 without a large prime factor: five rows are settled by
   contributed proofs (item (c)); smooth bases in general remain open; what the per-base cover check lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
@@ -192,6 +194,12 @@ Updated 2026-12-16 05:46 UTC. To work on an item of section 2 or 3, first open a
   readings tested the classes and samples only.
 - **(q) A Lean formalisation of Theorem S** (`PUSH24/XII15/PROOF.md`, C12.42: the classification of long ends uniform in
   the factorisation of b − 1; written, checked twice). The family b − 1 = 2^i·3^j as a whole is claimed (section 1(d)).
+- **(r) Conjecture 12, the heavy-smooth forms with a small extra factor** above 2·10¹⁷: m = 2^e·H′ (H′ odd ≤ 2,177),
+  3^f·W (3 ∤ W ≤ 10,560), 2^e·3^f·H (gcd(H, 6) = 1, H ≤ 2,688) with H′, W, H not 1 (the pure 2^i·3^j family is claimed,
+  section 1(d)); `PUSH24/XII16/PROOF.md`, Theorem L and Proposition L′.
+- **(s) A Lean formalisation of the walls** of `PUSH24/XII16/` (they are elementary: Lemmas 1–3, Proposition 4).
+- **(t) Sharper thresholds for Corollary 12:** the 2·10¹⁷ comes only from the unit-digit half of Theorem S; the walls
+  need only 10¹⁰ (Theorem L₀ from 1.02·10¹⁰).
 
 ## 3. Wanted because it is independent
 

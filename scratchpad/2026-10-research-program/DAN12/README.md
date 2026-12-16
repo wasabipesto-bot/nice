@@ -29,7 +29,7 @@ when the few-word status of that conjecture changes. Keep every table cell to a 
 | 9 | pandigital cubes at bases 27, 28, 30 within 0.9–1.1 of 2,338.1 | true (counted, partly recounted) | [section](#conjecture-9-pandigital-cubes-at-bases-27-28-30) |
 | 10 | for b = 2ᵏ, c·\|A_b\|/√b roots have exactly b/2 low output digits | proved in Lean | [section](#conjecture-10-half-the-digits-in-the-lower-half) |
 | 11 | collision-free endings for primes p ≡ 13 mod 20 | proved elsewhere | [section](#conjecture-11-collision-free-endings) |
-| 12 | the only nice root made of two constant runs is 69 | open; reduced to finitely many bases; many rows settled | [section](#conjecture-12-two-run-roots) |
+| 12 | the only nice root made of two constant runs is 69 | open; settled above 2·10¹⁷ outside a thin family | [section](#conjecture-12-two-run-roots) |
 
 ### Conjecture 1: completing a near miss
 
@@ -174,7 +174,7 @@ when the few-word status of that conjecture changes. Keep every table cell to a 
 
 - **Statement:** two-run roots: only 69
 - **Kind:** proof
-- **Status:** open; reduced to finitely many bases; many rows settled.
+- **Status:** open; settled above 2·10¹⁷ outside a thin family.
 - **Record** (results with their identifiers; details in `EXPERIMENTS.md`):
   - **verified in every base ≤ 100,000, 2026-12-04 (C12.1), by two independent programs since 2026-12-13 (C12.7)**
   - above 10⁵, 5,309 bases also by an independent program (C12.27, 2026-12-15: every base 100,000–105,999, the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, 100 random; none nice); not proved for every base
@@ -183,11 +183,13 @@ when the few-word status of that conjecture changes. Keep every table cell to a 
   - **C12.24 (2026-12-15, Lean, audited): `F12C.conj12_ge`, no nice two-run root for every b ≥ 10^5,592,406 + 1 (a re-run of C12.22 with two changes; not a formalisation of C12.19; `conj12` reduced in Lean to 2 ≤ b ≤ 10^5,592,406).** **C12.22 (2026-12-15, Lean, audited; superseded in range by C12.24): `F12B.conj12_large`, no nice two-run root for every b ≥ 10^(10⁹) + 1 (formalises C12.17; `conj12` itself not proved, reduced in Lean to 2 ≤ b ≤ 10^(10⁹)).** **C12.19 (contributed by Lumen, checked three times): D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000, so no nice two-run root there (threshold lowered from 10^(10⁹)); #12 open, finitely many bases remain.** C12.20, C12.21 (contributed, checked three times; beyond #12; constants made explicit and 30 → 9/4 in C12.25, contributed, checked twice): a nice number has more than k runs for b ≥ B_k (qualitative), and b − 1 < 10^(10^(30(k+1)³)) for k runs. **C12.16 (checked three times, with computations; range A by a computation verified by separate code): no nice two-run root for b = 3M + 1, M prime ≥ 3,700,000** (Theorems R, D, C + bridge + range A, verified by separate code; under Theorem E); 333,334 ≤ M < 3,700,000 not yet computed. C12.14 (measured): per-base cover check for bases without a large prime factor closes 12.67 % of the rest over 10⁶–10⁷; fails as a route, usable as a pre-filter; lemmas not independently checked. Reduction (C12.0): each run forces digits of both powers at its own end; a nice root needs J(c) + K(a) ≥ L, both one-digit quantities (`C12/SKETCH.md`). 30,157 candidates reach an exact check; only 69 is nice. Proof for every base **not attempted** (kill criterion met): digits whose cube is nearly a simple fraction of b − 1 (c³ ≡ −8, ±9, 2c³ ≡ −27) reach J, K ≈ 0.625·L, and pairs of them pass both ends in 2.5–6.6 % of bases
   - **C12.41 (2026-12-16, contributed by Lumen, checked twice): 3·2^i for i ≥ 23 (23 ≤ i ≤ 57 by a computation re-run here at every exponent; i ≤ 22 inside the exact run). Rows now: 2^e every e; 3^e from 16; 4·3^j from 14; 9·2^i from 21; 3·2^i from 23; a uniform treatment of 2^i·3^j claimed (issue 59).**
   - **C12.42 (2026-12-16, written, checked twice): Theorem S, long ends classified uniformly in the factorisation of b − 1: non-unit digits from m ≥ 10¹⁶ (15 classes; 11 when 5 ∤ m, m ≢ 2 mod 4), no unit digit from 2·10¹⁷, Theorem S′ at 3m/40 from 10²⁰ (25 classes); settles no new base by itself; §13 not proved. Experiments XII15.E1, XII15.E2: data only.** Elsewhere: two filters by D. Zelenskii credited on his page (`58492d5`).
+  - **C12.43 (2026-12-16, written, checked three times): Corollary 12, no nice two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (m₆ ≤ 10,560 by Proposition L′), with walls for every divisor, Law B′, Theorems L, L⁺, L₀, P; open: the heavy-smooth family above 2·10¹⁷ (rows settled, 2^i·3^j claimed), 1.6·10⁷ < b − 1 < 2·10¹⁷ outside the families, the range to 1.6·10⁷ until the exact run is merged.** XII15.E2's "[W-D] with q·D ≥ 2" corrected (false; Corollary 5 is right).
 - **Angles tried:** the reduction; an exact probe to base 400; a fast exact program to 10⁵ on the M4 with an independent second implementation at 27 bases and an independent re-check of every candidate
 - **Angles not yet tried:** the slow families through their middle digits or a collision between the two ends (explicit digit formulas, as in his repdigit proof, but with two parameters); the computation to 1.6·10⁷ (running, `OPEN.md` 1(b))
 
 
 Log (newest first):
+- 2026-12-16 07:39 UTC: **C12.43 recorded**: #12 settled above 2·10¹⁷ outside the heavy-smooth family (written, checked twice); XII15.E2 corrected.
 - 2026-12-16 05:46 UTC: **C12.42, XII15.E1, XII15.E2 recorded**: #12 Theorem S (written, checked twice); his repository at `58492d5` (credits two filters on #12 by D. Zelenskii; no statement changed).
 - 2026-12-16 03:50 UTC: **C6W.9, C6R.4, C12.41 recorded**: #6's pinned `conj6constructive` proved in Lean, unconditionally, audited (with `conj6`, both #6 statements); #12 row 3·2^i from i = 23 (Lumen, PR 58).
 - 2026-12-15 23:24 UTC: **C12.38–C12.40 recorded** (Lumen, PRs 52, 54, 56): #12 rows 4·3^j from 14 and 9·2^i from 21; status section restructured into a compact table and one section per conjecture (the user's request).

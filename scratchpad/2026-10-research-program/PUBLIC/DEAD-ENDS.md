@@ -131,7 +131,8 @@ needs a divisor of m in about [30, √m/6], a large enough curvature and a Diric
 certificates raise the share near 9·10⁶ only from 21.4 % to 33.2 %. Fails as a route by the rule fixed in advance;
 usable as a pre-filter (C12.14; its lemmas are not independently checked). This concerns the per-base cover check only:
 since 2026-12-15 five rows of such bases (b − 1 = 2^e, every e; 3^e, e ≥ 16; 4·3^j, j ≥ 14; 9·2^i, i ≥ 21; 3·2^i, i ≥ 23)
-are settled by other, contributed arguments (C12.37, C12.35, C12.38, C12.39, C12.40, C12.41).
+are settled by other, contributed arguments (C12.37, C12.35, C12.38, C12.39, C12.40, C12.41), and since 2026-12-16
+every base with b − 1 ≥ 2·10¹⁷ outside a thin heavy-smooth family is settled by a written proof (C12.43).
 
 ## 3a. Conjecture 3: assessed, out of reach of these tools
 

@@ -56,7 +56,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 | 9 | pandigital cubes at bases 27, 28, 30 within 0.9–1.1 of 2,338.1 | true (counted, partly recounted) | [section](#conjecture-9-pandigital-cubes-at-bases-27-28-30) |
 | 10 | for b = 2ᵏ, c·\|A_b\|/√b roots have exactly b/2 low output digits | proved in Lean | [section](#conjecture-10-half-the-digits-in-the-lower-half) |
 | 11 | collision-free endings for primes p ≡ 13 mod 20 | proved elsewhere | [section](#conjecture-11-collision-free-endings) |
-| 12 | the only nice root made of two constant runs is 69 | open; reduced to finitely many bases; many rows settled | [section](#conjecture-12-two-run-roots) |
+| 12 | the only nice root made of two constant runs is 69 | open; settled above 2·10¹⁷ outside a thin family | [section](#conjecture-12-two-run-roots) |
 
 ### Conjecture 1: completing a near miss
 
@@ -214,10 +214,12 @@ The short forms are paraphrases; the authoritative statements are on the conject
 ### Conjecture 12: two-run roots
 
 - **Statement:** the only nice root made of two constant runs of digits is 69.
-- **Status:** open; reduced to finitely many bases; many families of bases settled. **Not proved:** the rest of the
-  finite range; a bound small enough for a computation to meet. Details in [`FINDINGS.md`](FINDINGS.md), section on
-  conjecture 12.
+- **Status:** open; settled for every base with b − 1 ≥ 2·10¹⁷ outside a thin heavy-smooth family; many families of
+  smaller bases settled. Details in [`FINDINGS.md`](FINDINGS.md), section on conjecture 12.
 - **Every base, by size:**
+  - none with b − 1 ≥ 2·10¹⁷ unless b − 1 is heavy-smooth: m of the form (α′) 2^e·H′ with H′ odd ≤ 2,177, (β′) 3^f·W with 3 ∤ W ≤ 10,560, or (γ′) 2^e·3^f·H with
+    gcd(H, 6) = 1, H ≤ 2,688 (so m divided by its powers of 2 and 3 is at most 10,560) (written, checked three times, 2026-12-16;
+    Corollary 12 of `PUSH24/XII16/`, using Theorem S and the cofactor theorems below);
   - none with b − 1 ≥ 10^72,000, where moreover D ≤ (1 − 10^(−12,000))·b (contributed proof, checked three times);
   - none with b ≥ 10^5,592,406 + 1 (Lean, audited);
   - at most (1 − δ)·b digit values for some δ > 0 in every large base (contributed, checked twice, non-effective).
@@ -251,8 +253,19 @@ The short forms are paraphrases; the authoritative statements are on the conject
   25 classes.
   What it does not give: it does not settle conjecture 12 for any new base by itself: it classifies which digits can have a long end;
   pairs of such digits, and the window between about 1.6·10⁷ and 10¹⁶, remain. Its §13 (end-length laws, the
-  general-divisor wall, Conjectures L and P) is NOT proved. The earlier uniform result (b − 1 ≥ 10^72,000, contributed)
+  general-divisor wall, Conjectures L and P) is not proved there (walls for every divisor and Theorems L and P are
+  proved since in `PUSH24/XII16/`, next sentences). The earlier uniform result (b − 1 ≥ 10^72,000, contributed)
   is not superseded: it excludes nice two-run numbers outright there; this theorem is a structure statement from 10¹⁶. The route came from an outside consultation as a sketch; every lemma was proved here.
+  On top of it (written, checked three times, 2026-12-16; not in Lean): walls for every divisor D of m at
+  integral and half-integral centres, and Law B′, an explicit bound for the ends of a digit of each class in terms of
+  the divisors of m/g (tight on the data). Theorem L: for m ≥ 2·10¹⁷ with 5 ∤ m and m ≢ 2 (mod 4) a digit with an end
+  ≥ ⌈m/10⌉ exists only if m ∈ {3P, 4P, 8P, 9P}, P prime, or m is heavy-smooth; Theorem P: an end-passing pair only at
+  those m. Exact ends were computed up to m ≈ 10⁶–10⁷, and for a few hundred digits at 57 moduli between 10¹⁰ and 10¹², still far below this range.
+- **Open:** (i) the heavy-smooth family above 2·10¹⁷ (of which the rows 2^e, 3^e (e ≥ 16), 4·3^j (j ≥ 14), 9·2^i (i ≥ 21),
+  3·2^i (i ≥ 23) are settled by contributed proofs, and the family 2^i·3^j as a whole is claimed, issue 59; the forms
+  with a small extra factor are open); (ii) every base with 1.6·10⁷ < b − 1 < 2·10¹⁷ outside the settled families (no
+  method; computation reaches 1.6·10⁷); (iii) the range up to 1.6·10⁷ once the exact run is merged. Also open inside
+  the proof's own list: the class (4; 2; 16) is not sharp; the bars below 1/10.
 - **Data (observations, not results):** every end-passing pair for 1,001 ≤ m ≤ 10⁶ with 5 ∤ m occurs at m = G·P with
   G ∈ {3, 4, 6, 8, 9} and P the largest prime factor, and is excluded by a collision between the two ends within 17·√m
   positions; the unproved end-length laws of Theorem S's last section survive every test to 2·10⁵ (including 5 | m) and
@@ -270,7 +283,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Read:** [`C12/`](C12/), [`F12C/`](F12C/), [`F12B/`](F12B/), [`F12/`](F12/), [`PUSH24/XII2/`](PUSH24/XII2/),
   [`PUSH24/XII5/`](PUSH24/XII5/), [`PUSH24/XII6/`](PUSH24/XII6/), [`REVERIFY/c12-second/`](REVERIFY/c12-second/),
   [`PUSH24/XII7/`](PUSH24/XII7/), [`PUSH24/XII8/`](PUSH24/XII8/), [`PUSH24/XII9/`](PUSH24/XII9/), [`PUSH24/XII10/`](PUSH24/XII10/),
-  [`PUSH24/XII12/`](PUSH24/XII12/), [`PUSH24/XII13/`](PUSH24/XII13/), [`PUSH24/XII14/`](PUSH24/XII14/), [`PUSH24/XII15/`](PUSH24/XII15/);
+  [`PUSH24/XII12/`](PUSH24/XII12/), [`PUSH24/XII13/`](PUSH24/XII13/), [`PUSH24/XII14/`](PUSH24/XII14/), [`PUSH24/XII15/`](PUSH24/XII15/), [`PUSH24/XII16/`](PUSH24/XII16/);
   contributed: [`contrib/lumen/c12-effective/`](contrib/lumen/c12-effective/), [`contrib/lumen/c12-continuity/`](contrib/lumen/c12-continuity/),
   [`contrib/lumen/c12-density/`](contrib/lumen/c12-density/), [`contrib/lumen/c12-bridge/`](contrib/lumen/c12-bridge/),
   [`contrib/lumen/cofactor-seven/`](contrib/lumen/cofactor-seven/), [`contrib/lumen/cofactor-four/`](contrib/lumen/cofactor-four/),

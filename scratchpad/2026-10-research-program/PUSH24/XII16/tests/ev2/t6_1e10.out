@@ -1,0 +1,71 @@
+{'cases': 108721, 'excluded by the proof': 93437, 'bound verified': 93437, 'allowed by the table': 15284}
+FAILURES: 75
+   ('table/proof mismatch', '2^e 3^f H', 11222971038, (9, 1, 54), -867398, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11222971038, (9, 1, 54), -788356, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11222971038, (9, 1, 54), 522524, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11222971038, (9, 1, 54), -472976, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11222971038, (9, 1, 54), -809051, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11222971038, (9, 1, 54), 129247, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11231474094, (9, 1, 54), -875544, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11231474094, (9, 1, 54), 256613, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11231474094, (9, 1, 54), 484522, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11231474094, (9, 1, 54), -744065, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11231474094, (9, 1, 54), 432990, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11231474094, (9, 1, 54), 680757, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 1, 54), 478196, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 1, 54), 824960, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 1, 54), 189716, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 1, 54), -4531, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 1, 54), -744324, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 1, 54), 297173, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 2, 54), 968457, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 2, 54), 228357, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16975288422, (9, 2, 54), 360299, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16996546062, (9, 2, 54), 997253, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 16996546062, (9, 2, 54), -247291, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 17041187106, (9, 2, 54), 624609, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 17066696274, (9, 2, 54), 575403, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 17066696274, (9, 2, 54), 384423, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 17066696274, (9, 2, 54), 937231, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 17066696274, (9, 2, 54), 425545, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 17066696274, (9, 2, 54), -715041, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19787674194, (9, 2, 54), -757301, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19787674194, (9, 2, 54), -668159, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19787674194, (9, 2, 54), -874935, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19808931834, (9, 2, 54), -387773, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19808931834, (9, 2, 54), -79433, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19808931834, (9, 2, 54), -117903, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19808931834, (9, 2, 54), -133045, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19808931834, (9, 2, 54), -168837, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 19808931834, (9, 2, 54), -706207, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11222971038, (9, 1, 54), 818284, None, False)
+   ('table/proof mismatch', '2^e 3^f H', 11222971038, (9, 1, 54), 176513, None, False)
+
+allowed (m, class): least wall bound / m over the divisors tried (inf = no wall at all); < 0.1 would mean
+the table is not tight for that A:
+   ((2, 1, 8), '2*P') 0.2500 63733044322
+   ((2, 4, 4), '10*P') 0.1000 218141842370
+   ((2, 4, 4), '2*P') 0.5000 11060141122
+   ((2, 4, 4), '6*P') 0.1667 244954473342
+   ((3, 1, 9), '2^e 3^f H') 0.3333 12884901888
+   ((3, 1, 9), '3*P') 0.1667 320744003691
+   ((3, 1, 9), '6*P') 0.1667 244954473342
+   ((4, 1, 16), '4*P') 0.1250 402464971196
+   ((4, 1, 8), '2^e 3^f H') 0.1250 17179869184
+   ((4, 1, 8), '4*P') 0.1250 402464971196
+   ((4, 1, 8), '8*P') 0.0625 257620237048
+   ((4, 2, 16), '2^e 3^f H') 0.0001 23088670441472
+   ((4, 2, 16), '4*P') 0.2500 402464971196
+   ((4, 2, 16), '7-family') 1000000000.0000 None
+   ((4, 2, 16), '8*P') 0.1250 257620237048
+   ((5, 1, 25), '10*P') 0.1000 218141842370
+   ((5, 1, 25), '5*P') 0.1000 349582022495
+   ((7, 1, 49), '2^e 3^f H') 0.1429 15032385536
+   ((7, 1, 49), '7-family') 0.1429 15032385536
+   ((9, 1, 27), '2^e 3^f H') 0.0000 3375207300168
+   ((9, 1, 54), '2^e 3^f H') 0.0000 27922169483208
+   ((9, 2, 27), '2^e 3^f H') 0.0000 446057354851128
+   ((9, 2, 27), '9*P') 0.1111 426180833919
+   ((9, 2, 54), '2^e 3^f H') 0.0000 3375207300168
+   ((9, 2, 54), '9*P') 0.1111 426180833919
+   ((9, 3, 27), '2^e 3^f H') 0.1111 9895604649984

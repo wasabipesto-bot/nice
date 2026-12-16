@@ -1,0 +1,43 @@
+walls with qD = 2, 6|tau|qD^2 <= m, all four positions within |k| <= L: 310755
+neither of the pairs (c-+2, c-+4) collides: 135
+of these, Corollary 5(b) applies: 135  and its pairs (c-+2, c-+6) fail: 0
+FAIL b=70 x=7 q=2 tau=-4 D=1 c=3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=130 x=124 q=2 tau=8 D=1 c=-18  hyp(b)=True pairs(2,6) collide=True
+FAIL b=209 x=18 q=1 tau=8 D=2 c=-3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=209 x=18 q=2 tau=16 D=1 c=-3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=293 x=18 q=1 tau=-8 D=2 c=3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=293 x=18 q=2 tau=-16 D=1 c=3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=347 x=12 q=1 tau=-2 D=2 c=3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=347 x=12 q=2 tau=-4 D=1 c=3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=365 x=346 q=1 tau=-8 D=2 c=29  hyp(b)=True pairs(2,6) collide=True
+FAIL b=365 x=346 q=2 tau=-16 D=1 c=29  hyp(b)=True pairs(2,6) collide=True
+FAIL b=381 x=22 q=1 tau=8 D=2 c=-3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=381 x=22 q=2 tau=16 D=1 c=-3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=389 x=266 q=1 tau=-8 D=2 c=50  hyp(b)=True pairs(2,6) collide=True
+FAIL b=389 x=266 q=2 tau=-16 D=1 c=50  hyp(b)=True pairs(2,6) collide=True
+FAIL b=411 x=16 q=1 tau=-4 D=2 c=3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=411 x=16 q=2 tau=-8 D=1 c=3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=421 x=178 q=1 tau=-8 D=2 c=-1  hyp(b)=True pairs(2,6) collide=True
+FAIL b=421 x=178 q=2 tau=-16 D=1 c=-1  hyp(b)=True pairs(2,6) collide=True
+FAIL b=431 x=124 q=1 tau=4 D=2 c=-33  hyp(b)=True pairs(2,6) collide=True
+FAIL b=431 x=124 q=2 tau=8 D=1 c=-33  hyp(b)=True pairs(2,6) collide=True
+FAIL b=440 x=216 q=2 tau=24 D=1 c=63  hyp(b)=True pairs(2,6) collide=True
+FAIL b=449 x=62 q=1 tau=-8 D=2 c=67  hyp(b)=True pairs(2,6) collide=True
+FAIL b=449 x=62 q=2 tau=-16 D=1 c=67  hyp(b)=True pairs(2,6) collide=True
+FAIL b=519 x=464 q=1 tau=8 D=2 c=-19  hyp(b)=True pairs(2,6) collide=True
+FAIL b=519 x=464 q=2 tau=16 D=1 c=-19  hyp(b)=True pairs(2,6) collide=True
+FAIL b=555 x=442 q=1 tau=16 D=2 c=23  hyp(b)=True pairs(2,6) collide=True
+FAIL b=555 x=442 q=2 tau=32 D=1 c=23  hyp(b)=True pairs(2,6) collide=True
+FAIL b=605 x=190 q=1 tau=-24 D=2 c=71  hyp(b)=True pairs(2,6) collide=True
+FAIL b=605 x=190 q=2 tau=-48 D=1 c=71  hyp(b)=True pairs(2,6) collide=True
+FAIL b=607 x=536 q=1 tau=-4 D=2 c=-102  hyp(b)=True pairs(2,6) collide=True
+FAIL b=607 x=536 q=2 tau=-8 D=1 c=-102  hyp(b)=True pairs(2,6) collide=True
+FAIL b=659 x=24 q=1 tau=6 D=2 c=-3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=659 x=24 q=2 tau=12 D=1 c=-3  hyp(b)=True pairs(2,6) collide=True
+FAIL b=667 x=608 q=1 tau=26 D=2 c=-69  hyp(b)=True pairs(2,6) collide=True
+FAIL b=667 x=608 q=2 tau=52 D=1 c=-69  hyp(b)=True pairs(2,6) collide=True
+FAIL b=675 x=256 q=1 tau=8 D=2 c=-78  hyp(b)=True pairs(2,6) collide=True
+FAIL b=675 x=256 q=2 tau=16 D=1 c=-78  hyp(b)=True pairs(2,6) collide=True
+FAIL b=707 x=632 q=1 tau=20 D=2 c=55  hyp(b)=True pairs(2,6) collide=True
+FAIL b=707 x=632 q=2 tau=40 D=1 c=55  hyp(b)=True pairs(2,6) collide=True
+FAIL b=734 x=33 q=2 tau=40 D=1 c=108  hyp(b)=True pairs(2,6) collide=True
