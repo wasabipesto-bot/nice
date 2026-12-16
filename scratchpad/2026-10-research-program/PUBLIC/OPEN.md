@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-16 07:39 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-16 15:03 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -8,10 +8,12 @@ Updated 2026-12-16 07:39 UTC. To work on an item of section 2 or 3, first open a
 
 - **(a) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`; written proofs checked
   three times; 3,700,000 ≤ m/3 < 10,819,336 by a computation verified by separate code); the bases
-  below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000 in progress.
-- **(b) Conjecture 12, exact computations.** Every base up to 16,000,000 (running on a cluster) and the primes
-  10⁶ < b − 1 < 6,880,923 (running); their merges; the statements that follow ("every base with b − 1 prime", "every
-  base with b − 1 = 9·prime"). Program: `PUSH24/XII6/bridge.c`.
+  below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000, merged and verified on
+  2026-12-16 (C12.44): closed for every prime.
+- **(b) Conjecture 12, exact computations: done to 16,000,000** (2026-12-16, C12.44: every base ≤ 16,000,000 merged and
+  verified, none nice; with the recorded theorems every base with b − 1 = P, 3P, 4P, 7P, 8P, 9P and the five power rows
+  are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine is now a cross-machine check only. Program:
+  `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
 - **(d) Conjecture 12, a uniform treatment of the family b − 1 = 2^i·3^j: claimed (issue 59, the contributor Lumen,
   `contrib/lumen/smooth-interior`).**
@@ -110,8 +112,9 @@ Updated 2026-12-16 07:39 UTC. To work on an item of section 2 or 3, first open a
 
 - **(a) Conjecture 12, b − 1 = 8·prime: (O8) below 200,000,000.** No nice two-run number for every prime P ≥ 2,000,000
   (contributed: C12.30 from 2·10⁸ with (O8), C12.34 from 2·10⁶, pairs only); the primes P < 2,000,000 are inside the
-  exact run to 16,000,000 (section 1(b)). Open: the individual-digit bound (O8) of `PUSH24/XII14/PROOF.md` §6 for
-  P₀(8) ≈ 1.89·10⁶ ≤ P < 2·10⁸ (no longer needed for conjecture 12 once that run is merged). The end bound for the class τ = ±24 is done (contributed, C12.31); pointers for the
+  exact run to 16,000,000, merged on 2026-12-16 (C12.44): b − 1 = 8P is closed for every prime. Open: the
+  individual-digit bound (O8) of `PUSH24/XII14/PROOF.md` §6 for P₀(8) ≈ 1.89·10⁶ ≤ P < 2·10⁸, no longer needed for
+  conjecture 12. The end bound for the class τ = ±24 is done (contributed, C12.31); pointers for the
   method: `PUSH24/XII10/PROOF.md` §10, `PUSH24/XII9/PROOF.md` §9, `contrib/lumen/cofactor-eight/`.
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, unchanged at the present head
@@ -128,14 +131,15 @@ Updated 2026-12-16 07:39 UTC. To work on an item of section 2 or 3, first open a
   `EXPERIMENTS.md` C12.14). Five rows settled (contributed, checked here): 2^e for every e (C12.37 for e ≥ 24,
   `contrib/lumen/smooth-ends/`; e ≤ 19 by the verification to 10⁶; 20 ≤ e ≤ 23 by all-digit exhaustive runs, e = 20–22
   referee B, e = 23 the same program run by the coordinator, `contrib-checks/pr46/RUN-E23-ALL.md`); 3^e for e ≥ 16
-  (C12.35, `contrib/lumen/ternary-ends/`; e ≤ 15 inside the exact run to 16,000,000, e ≤ 12 already covered by the
-  verification to 10⁶); 4·3^j for j ≥ 14 (C12.38, `contrib/lumen/mixed-bridge/`; j ≤ 13 inside the exact run); 9·2^i for
-  i ≥ 21 (C12.39, C12.40, `contrib/lumen/nine-dyadic/`, `contrib/lumen/nine-bridge/`; i ≤ 20 inside the exact run);
-  3·2^i for i ≥ 23 (C12.41, `contrib/lumen/three-dyadic/`; i ≤ 22 inside the exact run). Claimed: a uniform treatment of
-  2^i·3^j (section 1(d)). Open: every other mixed row 2^i·3^j and smooth bases in general.
+  (C12.35, `contrib/lumen/ternary-ends/`; e ≤ 15 inside the exact run to 16,000,000 [done 2026-12-16: C12.44], e ≤ 12 already covered by the
+  verification to 10⁶); 4·3^j for j ≥ 14 (C12.38, `contrib/lumen/mixed-bridge/`; j ≤ 13 inside the exact run [done 2026-12-16: C12.44]); 9·2^i for
+  i ≥ 21 (C12.39, C12.40, `contrib/lumen/nine-dyadic/`, `contrib/lumen/nine-bridge/`; i ≤ 20 inside the exact run [done 2026-12-16: C12.44]);
+  3·2^i for i ≥ 23 (C12.41, `contrib/lumen/three-dyadic/`; i ≤ 22 inside the exact run [done 2026-12-16: C12.44]). Claimed: a uniform treatment of
+  2^i·3^j (section 1(d)). All five rows are closed for every exponent since 2026-12-16 (C12.44 for the exponents in the
+  run). Open: every other mixed row 2^i·3^j and smooth bases in general.
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
-  writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked twice). Open: the
-  gap between about 1.6·10⁷, where the exact computation in progress will end, and 2·10¹⁷ (outside the settled families;
+  writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked three times), and every base ≤ 16,000,000 by computation (C12.44). Open: the
+  gap 16,000,000 < b − 1 < 2·10¹⁷ (outside the settled families and rows;
   10^5,592,406 in Lean), and the heavy-smooth family above 2·10¹⁷; Lean at the 10^72,000 threshold; a Lean statement of
   the deficit;
   and the bases in that range by families. For b − 1 without a large prime factor: five rows are settled by
@@ -182,11 +186,11 @@ Updated 2026-12-16 07:39 UTC. To work on an item of section 2 or 3, first open a
   2(k+1)³ (`contrib-checks/pr16/`).
 - **(m) Conjecture 12, the cofactors d = 4, 7, 8 below their thresholds.** (O4), (O7), (O8) of `PUSH24/XII14/PROOF.md` §6
   are done for P ≥ 4,000,000 (d = 4), 7P ≥ 16,000,000 (d = 7) and P ≥ 200,000,000 (d = 8) (contributed, checked twice:
-  C12.32, C12.33, C12.30); for d = 8 the pairs are settled from P ≥ 2,000,000 (C12.34). Open: d = 4: 250,000 ≤ P < 4,000,000 and d = 7: 142,857 < P < 2,285,715, both inside the
-  exact run to 16,000,000 (section 1(b)), so closed for every prime once that run is complete and merged; d = 8:
-  125,000 ≤ P < 2,000,000, likewise inside that run (pairs settled from 2,000,000 by C12.34; (O8) itself open below
-  2·10⁸, item (a));
-  and Lean for any of them. The other cofactors' open ranges: d = 1, 3, 9 in sections 1(a), 1(b); d ≥ 11 below P₀(d).
+  C12.32, C12.33, C12.30); for d = 8 the pairs are settled from P ≥ 2,000,000 (C12.34). The ranges below them
+  (d = 4: 250,000 ≤ P < 4,000,000; d = 7: 142,857 < P < 2,285,715; d = 8: 125,000 ≤ P < 2,000,000) are inside the exact
+  run to 16,000,000, merged and verified on 2026-12-16 (C12.44): d = 4, 7, 8 are closed for every prime, and so are
+  d = 1, 3, 9. Open: (O8) itself below 2·10⁸ (item (a), not needed for conjecture 12); Lean for any of them; d ≥ 11
+  below P₀(d).
 - **(n) Lean for Theorem U** (`PUSH24/XII14/`; it rests on Theorem C of `PUSH24/XII5/`).
 - **(o) A numerical test of Theorem C of `PUSH24/XII5/` in its case r > 1**, which is vacuous in all data so far and has
   never been tested; Theorem U rests on it.

@@ -5,6 +5,56 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.44 Conjecture 12 verified in every base b ≤ 16,000,000: the exact run over 1,000,001 … 16,000,000 on a cluster, merged and verified here; with the recorded theorems, b − 1 = P, 3P, 4P, 7P, 8P, 9P closed for every prime and the five power rows for every exponent (2026-12-16, merge and sample 12:28–14:58 UTC; a cluster and eventeo; `PUSH24/XII6/anvil/`, `PUSH24/XII6/anvil/RESULT.md`, `PUSH24/XII6/anvil/result/`)
+
+- **What:** the exact run of the compiled search (`PUSH24/XII6/bridge.c`, the program of C12.7 and C12.9) for every base
+  1,000,001 … 16,000,000 with b mod 5 ≠ 1 (12,000,000 bases, 20,400 blocks), run by the user on a cluster with our
+  package `PUSH24/XII6/anvil/`, merged and verified by our `merge.py` on eventeo: **VERIFIED**, every block complete,
+  every base present exactly once and in order, every per-base checksum recomputing, 0 errors. Totals: pass-2 bases
+  432,019; lines for a digit with an end ≥ ⌈L/2⌉ 932,898; end-passing pairs 320,829; words with u + v = L enumerated
+  50,266,556,499; words through the digit-sum congruence 7,522; **nice two-run words: 0**. Every job reported its
+  built program's self-test (15 reference bases byte-identical).
+- **Trust:** measured: exact computation by one program; merge and checksums verified here; a different program
+  (`PUSH24/XII15/exp1/c12pairs.c` with three additions) re-ran 205 bases with all digits, checked 600 bases (300 random
+  over the whole range) on every reported value and on the slow-coset candidates, and checked all 208 pairs at the
+  sampled bases split by split; no difference. **Limits** (RESULT.md §6): completeness on digits outside the slow-coset
+  candidates was checked by a different program only at the 205 bases, and the random bases among them only up to
+  7.6·10⁶; the 7,522 congruence words were not re-derived; the hash of the built program is not in the logs (the job
+  script stops on a mismatch, and every job went on); no proof was re-read.
+- **Consequences**, each resting on this computation together with the named theorem under its own existing label:
+  1. Conjecture 12 is verified in every base b ≤ 16,000,000 (with C12.1, C12.9, and the fact that b ≡ 1 (mod 5) has no
+     nice number at all).
+  2. b − 1 = P: closed for every prime (Theorem P, C12.8, written, checked twice, with an exact computation, from
+     m ≥ 6,880,923; in Lean from b ≥ 2²⁴, C12.11): every prime m ≤ 15,999,999 is in the run; what rests on the written
+     Theorem P alone is now 16,000,000 ≤ m ≤ 16,777,214.
+  3. b − 1 = 3P: closed for every prime (C12.16, written, checked three times, from P ≥ 3,700,000; largest prime below
+     3,699,961, base 11,099,884).
+  4. b − 1 = 4P: closed for every prime (C12.32, contributed, checked twice, from P ≥ 4,000,000; the run reaches exactly
+     P ≤ 3,999,999).
+  5. b − 1 = 7P: closed for every prime (C12.33, contributed, checked twice, from 7P ≥ 16,000,000; the run reaches
+     exactly P ≤ 2,285,714; no prime in 2,285,712 … 2,285,740).
+  6. b − 1 = 8P: closed for every prime (C12.34, contributed, checked twice, from P ≥ 2,000,000, pairs only; the run
+     reaches exactly P ≤ 1,999,999); (O8) itself is no longer needed for conjecture 12.
+  7. b − 1 = 9P: closed for every prime (C12.13, written, checked three times, from P ≥ 10⁶; the 67,954 bases with
+     111,119 ≤ P ≤ 999,983 are in the run).
+  With Proposition V (d = 2, 5, 6, 10: no nice number at all), every cofactor d ≤ 10 is now closed for every prime;
+  d ≥ 11 stays as in C12.23 (Theorem U from P ≥ P₀(d); small P below P₀(d) open).
+  8. The five power rows are closed for every exponent: 2^e (e = 20 … 23 in the run; e ≥ 24 C12.37), 3^e (e = 13, 14, 15
+     in the run; e ≥ 16 C12.35), 4·3^j (j = 12, 13 in the run; j ≥ 14 C12.38), 9·2^i (i = 17 … 20 in the run; i ≥ 21
+     C12.39, C12.40), 3·2^i (i = 19 … 22 in the run; i ≥ 23 C12.41); none of the 17 members in the run has b ≡ 1
+     (mod 5), and all 17 were also checked with all digits by the independent program.
+- **Statistics (data only):** all 320,829 end-passing pairs occur at m = G·P with G ∈ {3, 4, 6, 8, 9} and P the largest
+  prime factor, 0 exceptions (extends XII15.E1 from 10⁶ to 1.6·10⁷): G = 4: 274,189 pairs at 144,468 bases; G = 8:
+  44,118 at 37,119; G = 9: 1,247 at 1,123; G = 3: 1,108 at 985; G = 6: 167 at 161. By class: both digits g = 4 with
+  |τ| ∈ {8, 16, 24}: 318,307 (no |τ| = 32); both g = 3, |τ| = 9: 1,275; both g = 9 with 2x³ ≡ ±27: 1,247; no pair mixes
+  classes. The 932,898 long ends lie in five classes, (4; 1; 8) 874,739, (3; 1; 9) 24,074, (4; 1; 16) 21,786, (9; 2; 27)
+  12,279, (9; 1; 27) 20, all inside Theorem L's table (with L⁺'s additions); a consistency check only, since the table
+  is stated for m ≥ 2·10¹⁷.
+- **What stays open for conjecture 12:** (i) bases with 16,000,000 < b − 1 < 2·10¹⁷ outside the settled families and
+  rows; (ii) the heavy-smooth family above 2·10¹⁷ outside the settled rows (the family 2^i·3^j as a whole claimed,
+  issue 59). The prime-m run on eventeo (`xii6prime`) is now a cross-machine check only.
+- **Cost:** cluster core-hours not recorded here; eventeo about 6.2 CPU-hours for the all-digit sample plus the merge.
+
 ## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)
 
 - **Results** (`PUSH24/XII16/PROOF.md`, m = b − 1): walls for every divisor D of m at integral and half-integral centres
@@ -1804,7 +1854,7 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, 100 random bases): none nice, in agreement with this run.
   The rest of 100,001–1,000,000 rests on this run alone.
 
-## C12.8 Conjecture 12: Theorem P, no nice two-run root in any base with b − 1 a prime ≥ 6,880,923, written with an exact computation and checked once; the primes 100,001 < b − 1 < 6,880,923 are not covered (2026-12-13 14:47–16:41 UTC; ivory; `PUSH24/XII7/`)
+## C12.8 Conjecture 12: Theorem P, no nice two-run root in any base with b − 1 a prime ≥ 6,880,923, written with an exact computation and checked once (twice since 2026-12-15, second check below); the primes 100,001 < b − 1 < 6,880,923 are not covered (2026-12-13 14:47–16:41 UTC; ivory; `PUSH24/XII7/`)
 
 - **Theorem P** (`PROOF.md`; `check.py` exit 0, 46 s): for prime m ≥ 6,880,923 every digit 1 ≤ x ≤ m − 1 has
   J(x), K(x) < m/10, so base m + 1 has no nice two-run number (§3.7 handles the digits 0 and m). Analytic for

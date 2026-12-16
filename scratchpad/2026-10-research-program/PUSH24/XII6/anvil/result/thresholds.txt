@@ -1,0 +1,32 @@
+run: every b with 10^6 < b <= 16000000, b % 5 != 1
+P (Theorem P from m >= 6,880,923; Lean from b >= 2^24): largest prime below threshold P=6880891, b = 1*6880891+1 = 6880892, b <= 16000000: True, b % 5 = 2; smallest prime >= threshold 6880931; largest P with G P + 1 <= 16000000: P <= 15999999; primes P with G P + 1 > 16000000 and P < threshold: []
+   below the run: G P + 1 <= 10^6 iff P <= 999999 (covered by the verification to 10^6, C12.1 + C12.9)
+3P (C12.16, P >= 3,700,000): largest prime below threshold P=3699961, b = 3*3699961+1 = 11099884, b <= 16000000: True, b % 5 = 4; smallest prime >= threshold 3700001; largest P with G P + 1 <= 16000000: P <= 5333333; primes P with G P + 1 > 16000000 and P < threshold: []
+   below the run: G P + 1 <= 10^6 iff P <= 333333 (covered by the verification to 10^6, C12.1 + C12.9)
+4P (C12.32, P >= 4,000,000): largest prime below threshold P=3999971, b = 4*3999971+1 = 15999885, b <= 16000000: True, b % 5 = 0; smallest prime >= threshold 4000037; largest P with G P + 1 <= 16000000: P <= 3999999; primes P with G P + 1 > 16000000 and P < threshold: []
+   below the run: G P + 1 <= 10^6 iff P <= 249999 (covered by the verification to 10^6, C12.1 + C12.9)
+7P (C12.33, 7P >= 16,000,000 i.e. P >= 2,285,715): largest prime below threshold P=2285711, b = 7*2285711+1 = 15999978, b <= 16000000: True, b % 5 = 3; smallest prime >= threshold 2285741; largest P with G P + 1 <= 16000000: P <= 2285714; primes P with G P + 1 > 16000000 and P < threshold: []
+   below the run: G P + 1 <= 10^6 iff P <= 142857 (covered by the verification to 10^6, C12.1 + C12.9)
+8P (C12.34, P >= 2,000,000): largest prime below threshold P=1999993, b = 8*1999993+1 = 15999945, b <= 16000000: True, b % 5 = 0; smallest prime >= threshold 2000003; largest P with G P + 1 <= 16000000: P <= 1999999; primes P with G P + 1 > 16000000 and P < threshold: []
+   below the run: G P + 1 <= 10^6 iff P <= 124999 (covered by the verification to 10^6, C12.1 + C12.9)
+9P (C12.13, P >= 10^6): largest prime below threshold P=999983, b = 9*999983+1 = 8999848, b <= 16000000: True, b % 5 = 3; smallest prime >= threshold 1000003; largest P with G P + 1 <= 16000000: P <= 1777777; primes P with G P + 1 > 16000000 and P < threshold: []
+   below the run: G P + 1 <= 10^6 iff P <= 111111 (covered by the verification to 10^6, C12.1 + C12.9)
+row member 2^20: b = 1048577, in (10^6, 1.6e7]: True, b % 5 = 2
+row member 2^21: b = 2097153, in (10^6, 1.6e7]: True, b % 5 = 3
+row member 2^22: b = 4194305, in (10^6, 1.6e7]: True, b % 5 = 0
+row member 2^23: b = 8388609, in (10^6, 1.6e7]: True, b % 5 = 4
+row member 3^13: b = 1594324, in (10^6, 1.6e7]: True, b % 5 = 4
+row member 3^14: b = 4782970, in (10^6, 1.6e7]: True, b % 5 = 0
+row member 3^15: b = 14348908, in (10^6, 1.6e7]: True, b % 5 = 3
+row member 4*3^12: b = 2125765, in (10^6, 1.6e7]: True, b % 5 = 0
+row member 4*3^13: b = 6377293, in (10^6, 1.6e7]: True, b % 5 = 3
+row member 9*2^17: b = 1179649, in (10^6, 1.6e7]: True, b % 5 = 4
+row member 9*2^18: b = 2359297, in (10^6, 1.6e7]: True, b % 5 = 2
+row member 9*2^19: b = 4718593, in (10^6, 1.6e7]: True, b % 5 = 3
+row member 9*2^20: b = 9437185, in (10^6, 1.6e7]: True, b % 5 = 0
+row member 3*2^19: b = 1572865, in (10^6, 1.6e7]: True, b % 5 = 0
+row member 3*2^20: b = 3145729, in (10^6, 1.6e7]: True, b % 5 = 4
+row member 3*2^21: b = 6291457, in (10^6, 1.6e7]: True, b % 5 = 2
+row member 3*2^22: b = 12582913, in (10^6, 1.6e7]: True, b % 5 = 3
+next members above the run: 2^24+1=16777217, 3^16+1=43046722, 4*3^14+1=19131877, 9*2^21+1=18874369, 3*2^23+1=25165825
+largest members at or below 10^6: 2^19+1=524289, 3^12+1=531442, 4*3^11+1=708589, 9*2^16+1=589825, 3*2^18+1=786433

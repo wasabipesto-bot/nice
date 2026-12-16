@@ -56,7 +56,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 | 9 | pandigital cubes at bases 27, 28, 30 within 0.9–1.1 of 2,338.1 | true (counted, partly recounted) | [section](#conjecture-9-pandigital-cubes-at-bases-27-28-30) |
 | 10 | for b = 2ᵏ, c·\|A_b\|/√b roots have exactly b/2 low output digits | proved in Lean | [section](#conjecture-10-half-the-digits-in-the-lower-half) |
 | 11 | collision-free endings for primes p ≡ 13 mod 20 | proved elsewhere | [section](#conjecture-11-collision-free-endings) |
-| 12 | the only nice root made of two constant runs is 69 | open; settled above 2·10¹⁷ outside a thin family | [section](#conjecture-12-two-run-roots) |
+| 12 | the only nice root made of two constant runs is 69 | open; verified to 1.6·10⁷; settled above 2·10¹⁷ outside a thin family | [section](#conjecture-12-two-run-roots) |
 
 ### Conjecture 1: completing a near miss
 
@@ -214,8 +214,8 @@ The short forms are paraphrases; the authoritative statements are on the conject
 ### Conjecture 12: two-run roots
 
 - **Statement:** the only nice root made of two constant runs of digits is 69.
-- **Status:** open; settled for every base with b − 1 ≥ 2·10¹⁷ outside a thin heavy-smooth family; many families of
-  smaller bases settled. Details in [`FINDINGS.md`](FINDINGS.md), section on conjecture 12.
+- **Status:** open; verified in every base ≤ 16,000,000; settled for every base with b − 1 ≥ 2·10¹⁷ outside a thin
+  heavy-smooth family; many families of smaller bases settled. Details in [`FINDINGS.md`](FINDINGS.md), section on conjecture 12.
 - **Every base, by size:**
   - none with b − 1 ≥ 2·10¹⁷ unless b − 1 is heavy-smooth: m of the form (α′) 2^e·H′ with H′ odd ≤ 2,177, (β′) 3^f·W with 3 ∤ W ≤ 10,560, or (γ′) 2^e·3^f·H with
     gcd(H, 6) = 1, H ≤ 2,688 (so m divided by its powers of 2 and 3 is at most 10,560) (written, checked three times, 2026-12-16;
@@ -223,8 +223,9 @@ The short forms are paraphrases; the authoritative statements are on the conject
   - none with b − 1 ≥ 10^72,000, where moreover D ≤ (1 − 10^(−12,000))·b (contributed proof, checked three times);
   - none with b ≥ 10^5,592,406 + 1 (Lean, audited);
   - at most (1 − δ)·b digit values for some δ > 0 in every large base (contributed, checked twice, non-effective).
-- **b − 1 = d·P with P prime, by cofactor d:** none once P passes an explicit threshold, for every d; smaller P not all
-  run (the primes below each threshold are open except where the exact runs reach).
+- **b − 1 = d·P with P prime, by cofactor d:** none once P passes an explicit threshold, for every d; smaller P not all run (the primes below each threshold are open except where the exact runs reach). [2026-12-16: for
+  d = 1, 3, 4, 7, 8, 9 every prime below the threshold is inside the exact run to 1.6·10⁷ (C12.44), so these cofactors are
+  closed for every prime; with d = 2, 5, 6, 10 every d ≤ 10 is closed; d ≥ 11 as stated.]
 
   | cofactor | none when | how |
   |---|---|---|
@@ -239,12 +240,14 @@ The short forms are paraphrases; the authoritative statements are on the conject
 
 - **Rows without a large prime factor** (contributed, checked twice or three times; computations re-run here):
   2^e: every e (e ≥ 24 contributed, the rest by our computations). 3^e: e ≥ 16 (e ≤ 15 inside the exact run to
-  16,000,000; e ≤ 12 already covered by the verification to 10⁶). 4·3^j: j ≥ 14 (j ≤ 13 inside the exact run).
-  9·2^i: i ≥ 21 (i ≤ 20 inside the exact run). 3·2^i: i ≥ 23 (i ≤ 22 inside the exact run). Claimed by the contributor:
+  16,000,000 [done 2026-12-16: C12.44]; e ≤ 12 already covered by the verification to 10⁶). 4·3^j: j ≥ 14 (j ≤ 13 inside the exact run [done 2026-12-16: C12.44]).
+  9·2^i: i ≥ 21 (i ≤ 20 inside the exact run [done 2026-12-16: C12.44]). 3·2^i: i ≥ 23 (i ≤ 22 inside the exact run [done 2026-12-16: C12.44]). Claimed by the contributor:
   a uniform treatment of 2^i·3^j. Open: every other mixed row 2^i·3^j and smooth bases in general.
 - **Verified ranges:** every base ≤ 1,000,000 (the programs skip the bases with 5 | b − 1, which have no nice number at
   all by the digit count modulo 5; two programs to 10⁵; above 10⁵ a second program on 5,309 bases: every
-  base 100,000–105,999, the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, and 100 random bases).
+  base 100,000–105,999, the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, and 100 random bases). Since 2026-12-16
+  every base ≤ 16,000,000 (next bullet).
+- **Exact run to 1.6·10⁷:** **C12.44 (2026-12-16; measured: exact computation by one program; merge and checksums verified here; a different program re-ran 205 bases with all digits and checked 600 bases on every reported value; no difference):** every base 1,000,001 … 16,000,000 with b mod 5 ≠ 1 (12,000,000 bases) run on a cluster with our package `PUSH24/XII6/anvil/`, 0 nice two-run words. So conjecture 12 is verified in every base b ≤ 16,000,000; with the theorems above, b − 1 = P, 3P, 4P, 7P, 8P, 9P are closed for every prime P and the rows 2^e, 3^e, 4·3^j, 9·2^i, 3·2^i for every exponent. Details: `EXPERIMENTS.md` C12.44, `PUSH24/XII6/anvil/RESULT.md`.
 - **Structure, uniform in the factorisation** (Theorem S, written, checked twice, 2026-12-16; not in Lean): with m = b − 1 and g = gcd(x², m): (a) for every m ≥ 10¹⁶, whatever its factorisation, every non-unit digit x with
   an end J(x) or K(x) ≥ ⌈m/10⌉ has 2 ≤ g ≤ 9 and satisfies Q·x³ = g·m·A + τ with gcd(Q, A) = 1, τ ≠ 0 and
   2Q + |τ|/g ≤ 10, and lies in one of 15 explicit classes (g; Q; |τ|) (11 when 5 ∤ m and m ≢ 2 mod 4), with no
@@ -264,7 +267,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Open:** (i) the heavy-smooth family above 2·10¹⁷ (of which the rows 2^e, 3^e (e ≥ 16), 4·3^j (j ≥ 14), 9·2^i (i ≥ 21),
   3·2^i (i ≥ 23) are settled by contributed proofs, and the family 2^i·3^j as a whole is claimed, issue 59; the forms
   with a small extra factor are open); (ii) every base with 1.6·10⁷ < b − 1 < 2·10¹⁷ outside the settled families (no
-  method; computation reaches 1.6·10⁷); (iii) the range up to 1.6·10⁷ once the exact run is merged. Also open inside
+  method; computation reaches 1.6·10⁷); (iii) the range up to 1.6·10⁷ once the exact run is merged [done 2026-12-16: C12.44]. Also open inside
   the proof's own list: the class (4; 2; 16) is not sharp; the bars below 1/10.
 - **Data (observations, not results):** every end-passing pair for 1,001 ≤ m ≤ 10⁶ with 5 ∤ m occurs at m = G·P with
   G ∈ {3, 4, 6, 8, 9} and P the largest prime factor, and is excluded by a collision between the two ends within 17·√m
