@@ -5,6 +5,47 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C1.1 Conjecture 1 at base 32: the count is finished; R(32) = 1.0209 ± 0.0254, inside [½, 2]; the last step shows no deficit at the level measured (verdict by the rule fixed beforehand) (2026-12-10 → 2026-12-16 17:31 UTC; the M4, collected on eventeo and ivory; `DAN12/C1/`, `DAN12/C1/runs/`)
+
+- **The count** (`runs/sum_b32.txt`): 720 pieces, all ended rc = 0; 315,360 chunks; candidates 338,267,855,850,524,
+  **equal to the exact count**; error files clean; every copied file equal by sha256; all 98,024 listed level-0/1 roots
+  re-verified with Python integers (`runs/roots_b32.txt`). It ran on the M4 from 2026-12-10 to 2026-12-16 17:31 UTC
+  (about 6.5 days at low priority; no cost recorded).
+- **Levels against the model frozen before the count** (`runs/compare_b32.out`; v3, the primary model):
+
+  | level j | counted Q_j | v3 prediction | ratio | z |
+  |---|---|---|---|---|
+  | 0 | 1,640 | 1,594.0 | 1.0288 | +1.15 |
+  | 1 | 96,384 | 96,475.4 | 0.9991 | −0.29 |
+  | 2 | 1,107,415 | 1,107,102.5 | 1.0003 | +0.30 |
+  | 3 | 4,102,348 | 4,095,791.1 | 1.0016 | +3.24 |
+  | 4 | 5,819,959 | 5,812,261.0 | 1.0013 | +3.19 |
+  | 5 | 3,289,234 | 3,285,128.8 | 1.0012 | +2.26 |
+  | 6 | 690,631 | 690,897.9 | 0.9996 | −0.32 |
+  | 7 | 43,145 | 42,710.5 | 1.0102 | +2.10 |
+  | 8 | 312 | 337.0 | 0.9258 | −1.36 |
+  | total | 15,151,068 | 15,132,298 | 1.0012 | +4.83 |
+
+- **R(32)** = m(m − 1)·Q₀/(4·Q₁) = 1.0209 ± 0.0254 (1 σ), m = 16: inside the band [½, 2], about four times the quarter
+  of the conjecture's inequality; the frozen model says 0.9914.
+- **Last step** (level 0 hits against v3): base 32 alone H = 1,640, E = 1,594.03, ratio 1.0288, σ 0.0247; base 30 was
+  866 against 926.86 (0.9343, σ 0.0340); pooled H = 2,506, E = 2,520.89, ratio 0.9941, σ 0.0200, 2 σ interval
+  [0.9541, 1.0340]. **Verdict by rule 3 of `C1/SKETCH.md`: no deficit at the level measured.** Base 30's shortfall
+  is not reproduced at base 32 (1.15 σ high).
+- **The frozen model is not exact at the 0.1 % level:** levels 3, 4, 5 are 0.12–0.16 % above v3 (z = +3.24, +3.19,
+  +2.26), the total is z = +4.83 above v3; level 8 has 312 against 337.0 (z = −1.36). The step ratios counted/fair for
+  j = 2 … 6 are 0.990–0.992; the model's are 0.991.
+- **What it establishes and what not:** data at one base, the first power of two with enough hits; the conjecture is
+  a statement for large b = 2ᵏ and stays open. A penalty of "a few percent" at the last step is now bounded by the
+  pooled interval (not below 0.954 at 2 σ under the frozen model); a fourfold penalty is excluded at base 32 as it was
+  at base 30.
+- **Collection** (`runs/COLLECT-2026-12-16.md`): the collection script stopped at its time limit during the file copy,
+  and the same steps were done by hand with a compressed copy (every file equal by sha256) and the summaries computed
+  on eventeo with the frozen-prediction checksums checked. The 1,440 raw log and error files are kept in one archive,
+  which is not published.
+- **Trust:** measured (exact count, one program validated beforehand as in C1.0, one machine; roots re-verified by
+  separate code; no second full count).
+
 ## C12.44 Conjecture 12 verified in every base b ≤ 16,000,000: the exact run over 1,000,001 … 16,000,000 on a cluster, merged and verified here; with the recorded theorems, b − 1 = P, 3P, 4P, 7P, 8P, 9P closed for every prime and the five power rows for every exponent (2026-12-16, merge and sample 12:28–14:58 UTC; a cluster and eventeo; `PUSH24/XII6/anvil/`, `PUSH24/XII6/anvil/RESULT.md`, `PUSH24/XII6/anvil/result/`)
 
 - **What:** the exact run of the compiled search (`PUSH24/XII6/bridge.c`, the program of C12.7 and C12.9) for every base

@@ -18,7 +18,7 @@ when the few-word status of that conjecture changes. Keep every table cell to a 
 
 | # | conjecture (paraphrase) | status | details |
 |---|---|---|---|
-| 1 | a near miss is completed at no less than a quarter of the fair rate | open; base-32 count running | [section](#conjecture-1-completing-a-near-miss) |
+| 1 | a near miss is completed at no less than a quarter of the fair rate | open; no penalty seen at bases 30 and 32 | [section](#conjecture-1-completing-a-near-miss) |
 | 2 | all nice numbers of a base listed in b^((1/2−ε)L) operations | open | [section](#conjecture-2-listing-nice-numbers-faster) |
 | 3 | many roots have distinct exterior letters and a disjoint cube middle | open; judged out of reach here | [section](#conjecture-3-distinct-exterior-letters) |
 | 4 | end-passing pairs listed in M^(2−δ) + Z operations | open; its claimed payoff does not follow | [section](#conjecture-4-listing-end-passing-pairs) |
@@ -35,11 +35,12 @@ when the few-word status of that conjecture changes. Keep every table cell to a 
 
 - **Statement:** Q₀ ≥ Q₁/(m(m−1)): complete a one-swap near miss at a quarter of the fair rate, large b = 2ᵏ
 - **Kind:** existence
-- **Status:** open; base-32 count running.
+- **Status:** open; no penalty seen at bases 30 and 32.
 - **Record** (results with their identifiers; details in `EXPERIMENTS.md`):
-  - open; two data points: cubes (CUBE.1: hits per one-repeat near miss 0.975 of the model) and (n, n²) at base 30 (C8.1: last step 0.93 of the edge model, 2.1 σ low; every earlier step on the model). No penalty supported; a few percent not excluded; fourfold excluded in both settings
-- **Angles tried:** the cube analogue and the (n, n²) analogue, by count against a model frozen beforehand
-- **Angles not yet tried:** base 32 for (n, n²) being counted (C1.0; about 1,600 exact hits expected by the frozen prediction); an arithmetic identity tying the two missing labels to n (the H4 result says statistics cannot do it)
+  - open; two data points: cubes (CUBE.1: hits per one-repeat near miss 0.975 of the model) and (n, n²) at base 30 (C8.1: last step 0.93 of the edge model, 2.1 σ low [note 2026-12-16: the 2.1 σ is the ratio R(30) against the model, 0.895 ± 0.031 against 0.960; the level-0 hits against the model, 0.934 ± 0.034, are 1.9 σ low]; every earlier step on the model). No penalty supported; a few percent not excluded; fourfold excluded in both settings
+  - **C1.1 (2026-12-16; measured: exact count, one program validated beforehand, one machine; roots re-verified by separate code; no second full count):** the base-32 count for (n, n²) is finished: 338,267,855,850,524 candidates (equal to the exact count), 15,151,068 pair-balanced roots, Q₀ = 1,640, Q₁ = 96,384; R(32) = m(m − 1)·Q₀/(4·Q₁) = 1.0209 ± 0.0254, inside [½, 2]. Last step against the model frozen before the count: 1,640 against 1,594.03 (1.0288 ± 0.0247); pooled with base 30, 2,506 against 2,520.89 (0.9941 ± 0.0200). Verdict by the rule fixed beforehand: no deficit at the level measured. Data at one base; the conjecture (large b = 2ᵏ) stays open.
+- **Angles tried:** the cube analogue and the (n, n²) analogue, by count against a model frozen beforehand; base 32 for (n, n²) (C1.1, 2026-12-16)
+- **Angles not yet tried:** base 32 for (n, n²) being counted (C1.0; about 1,600 exact hits expected by the frozen prediction) [moved to tried 2026-12-16: C1.1]; an arithmetic identity tying the two missing labels to n (the H4 result says statistics cannot do it)
 
 ### Conjecture 2: listing nice numbers faster
 
@@ -190,6 +191,7 @@ when the few-word status of that conjecture changes. Keep every table cell to a 
 
 
 Log (newest first):
+- 2026-12-16 18:34 UTC: **C1.1 recorded**: #1 base-32 count finished; R(32) = 1.0209 ± 0.0254; pooled last step 0.9941 ± 0.0200 against the frozen model: no deficit at the level measured (rule 3).
 - 2026-12-16 15:03 UTC: **C12.44 recorded**: #12 verified in every base ≤ 16,000,000 (cluster run merged and verified here); b − 1 = P, 3P, 4P, 7P, 8P, 9P closed for every prime and the five power rows for every exponent.
 - 2026-12-16 07:39 UTC: **C12.43 recorded**: #12 settled above 2·10¹⁷ outside the heavy-smooth family (written, checked twice; three times since 09:10 UTC); XII15.E2 corrected.
 - 2026-12-16 05:46 UTC: **C12.42, XII15.E1, XII15.E2 recorded**: #12 Theorem S (written, checked twice); his repository at `58492d5` (credits two filters on #12 by D. Zelenskii; no statement changed).

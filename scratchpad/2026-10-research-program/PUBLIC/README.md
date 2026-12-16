@@ -45,7 +45,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 
 | # | conjecture (paraphrase) | status | details |
 |---|---|---|---|
-| 1 | a near miss is completed at no less than a quarter of the fair rate | open; base-32 count running | [section](#conjecture-1-completing-a-near-miss) |
+| 1 | a near miss is completed at no less than a quarter of the fair rate | open; no penalty seen at bases 30 and 32 | [section](#conjecture-1-completing-a-near-miss) |
 | 2 | all nice numbers of a base listed in b^((1/2−ε)L) operations | open | [section](#conjecture-2-listing-nice-numbers-faster) |
 | 3 | many roots have distinct exterior letters and a disjoint cube middle | open; judged out of reach here | [section](#conjecture-3-distinct-exterior-letters) |
 | 4 | end-passing pairs listed in M^(2−δ) + Z operations | open; its claimed payoff does not follow | [section](#conjecture-4-listing-end-passing-pairs) |
@@ -62,13 +62,14 @@ The short forms are paraphrases; the authoritative statements are on the conject
 
 - **Statement:** a root that misses niceness by one swapped pair is completed at no less than a quarter of the fair
   rate (Q₀ ≥ Q₁/(m(m−1)), large b = 2ᵏ).
-- **Status:** open.
+- **Status:** open; no penalty seen at bases 30 and 32.
 - **Computed:** calibration counts. For cubes (bases 27–30) exact hits per one-repeat near miss are 0.975 against the
   model's 0.995; for (n, n²) the last step is at 0.972 of the fair rate at base 26 and 0.895 ± 0.031 at base 30 (2.1σ
   below an edge model that expects 0.960). Nothing near a fourfold penalty appears; a penalty of a few percent is not
   excluded.
+- **Base 32:** **C1.1 (2026-12-16; measured: exact count, one program validated beforehand, one machine; roots re-verified by separate code; no second full count):** the base-32 count for (n, n²) is finished: 338,267,855,850,524 candidates (equal to the exact count), 15,151,068 pair-balanced roots, Q₀ = 1,640, Q₁ = 96,384; R(32) = m(m − 1)·Q₀/(4·Q₁) = 1.0209 ± 0.0254, inside [½, 2]. Last step against the model frozen before the count: 1,640 against 1,594.03 (1.0288 ± 0.0247); pooled with base 30, 2,506 against 2,520.89 (0.9941 ± 0.0200). Verdict by the rule fixed beforehand: no deficit at the level measured. Data at one base; the conjecture (large b = 2ᵏ) stays open.
 - **Open:** base 32 (3.4 × 10¹⁴ candidates, about 1,600 expected exact hits, prediction frozen before the count) is
-  being counted.
+  being counted [done 2026-12-16: C1.1, above]. The conjecture is a statement for large b = 2ᵏ and stays open.
 - **Read:** [`C1/`](C1/), [`C8/`](C8/), [`CUBE/`](CUBE/).
 
 ### Conjecture 2: listing nice numbers faster

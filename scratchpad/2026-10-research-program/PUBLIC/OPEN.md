@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-16 15:03 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-16 18:34 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -14,7 +14,8 @@ Updated 2026-12-16 15:03 UTC. To work on an item of section 2 or 3, first open a
   verified, none nice; with the recorded theorems every base with b − 1 = P, 3P, 4P, 7P, 8P, 9P and the five power rows
   are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine is now a cross-machine check only. Program:
   `PUSH24/XII6/bridge.c`.
-- **(c) Conjecture 1.** The base-32 count (running; prediction frozen in `C1/`).
+- **(c) Conjecture 1.** The base-32 count: done 2026-12-16 (C1.1: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
+  the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.
 - **(d) Conjecture 12, a uniform treatment of the family b − 1 = 2^i·3^j: claimed (issue 59, the contributor Lumen,
   `contrib/lumen/smooth-interior`).**
 - **(e) Nothing is under check here now.** Pull requests 46 to 58 are checked and recorded (C12.35 to C12.41). Issues
