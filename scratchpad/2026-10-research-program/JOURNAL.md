@@ -4,6 +4,16 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-16, 05:46 UTC: cycle 37: the pinned constructive conjecture 6 in Lean; five rows and a uniform structure theorem for conjecture 12
+
+- **In Lean and audited since the last cycle:** C6W.6–C6W.9 (kernel-checked roots at k = 17–27), C6A.3 (the root property from k = 29), C6R.3 (the program part, conditionally) and **C6R.4: the pinned `Niceness.conj6constructive`, unconditionally** (`Conj6Full.conj6constructive`; for k < 36 a table of stored roots, for k ≥ 36 the explicit program; C = 5191, exponent 3; no human has checked it; nothing submitted to Dan). With `conj6`, both #6 statements are in Lean. Also C5.8 (#5 in Lean from b = 20).
+- **Conjecture 12:** contributed by Lumen and checked here: the cofactors 4, 7, 8 down to the boundary of the exact run (C12.28–C12.34) and five rows without a large prime factor (C12.35–C12.41: 2^e every e, 3^e from 16, 4·3^j from 14, 9·2^i from 21, 3·2^i from 23). Ours: **C12.42, Theorem S** (a classification of long ends uniform in the factorisation of b − 1, from 10¹⁶; written, checked twice; it settles no new base by itself), with two experiments on exact data (XII15.E1, E2). The long-end data to 10⁶ skip 5 | m; C12.14's wording corrected.
+- **Outside consultation:** one, for the route of Theorem S ($2.66; December $32.12 of $40).
+- **Watched repositories:** Dan's at `58492d5` (credits two filters on #12 by D. Zelenskii; no statement changed); the other watched repository's new batch has no hit (`L7/2026-12-16-heads.md`).
+- **Machines:** the M4's base-32 count (#1) at piece 659 of 720 at 04:34 UTC, due about 18:00 UTC today; the prime run on eventeo 62.4 % done, due 2026-12-17 08:11 UTC.
+- **Usage:** 49 % all-models and 45 % Fable at 05:43 UTC.
+- **In flight:** `PUSH24/XII16/` (the layer above Theorem S); issue 59 (a uniform treatment of 2^i·3^j, claimed by Lumen).
+
 ## 2026-12-15, 05:44 UTC: cycle 36: conjecture 12 in Lean from 10^5,592,406 and in writing from 10^72,000; conjecture 5 in Lean from 216 and in writing in every base; roots at every k for the constructive conjecture 6; fourteen outside contributions checked
 
 - **Since this entry (recorder, to 10:31 UTC):** contributed by Lumen and checked twice each: conjecture 12 for b − 1 = 7P (C12.28, then C12.33: 7P ≥ 16,000,000), 4P (C12.29, then C12.32: P ≥ 4,000,000) and 8P (C12.30: P ≥ 2·10⁸, unconditional), and an end bound for one class of 8P (C12.31). Every cofactor of b − 1 = d·prime now has an explicit threshold; once the exact run to 1.6·10⁷ is complete and merged, d = 4 and d = 7 would be closed for every prime. Also recorded: C6R.2 (`conj6constructive` restricted to k ≥ 36, Lean, audited; design refereed), C12.27 (second conjecture 12 program, 5,309 bases above 10⁵), C8.2 and CUBE.2 (independent recounts of 8 and 9, in part). Open claim: issue 43 (8P down to 2·10⁶).

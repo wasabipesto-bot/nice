@@ -240,9 +240,26 @@ The short forms are paraphrases; the authoritative statements are on the conject
   16,000,000; e ≤ 12 already covered by the verification to 10⁶). 4·3^j: j ≥ 14 (j ≤ 13 inside the exact run).
   9·2^i: i ≥ 21 (i ≤ 20 inside the exact run). 3·2^i: i ≥ 23 (i ≤ 22 inside the exact run). Claimed by the contributor:
   a uniform treatment of 2^i·3^j. Open: every other mixed row 2^i·3^j and smooth bases in general.
-- **Verified ranges:** every base ≤ 1,000,000 (two programs to 10⁵; above 10⁵ a second program on 5,309 bases: every
+- **Verified ranges:** every base ≤ 1,000,000 (the programs skip the bases with 5 | b − 1, which have no nice number at
+  all by the digit count modulo 5; two programs to 10⁵; above 10⁵ a second program on 5,309 bases: every
   base 100,000–105,999, the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, and 100 random bases).
+- **Structure, uniform in the factorisation** (Theorem S, written, checked twice, 2026-12-16; not in Lean): with m = b − 1 and g = gcd(x², m): (a) for every m ≥ 10¹⁶, whatever its factorisation, every non-unit digit x with
+  an end J(x) or K(x) ≥ ⌈m/10⌉ has 2 ≤ g ≤ 9 and satisfies Q·x³ = g·m·A + τ with gcd(Q, A) = 1, τ ≠ 0 and
+  2Q + |τ|/g ≤ 10, and lies in one of 15 explicit classes (g; Q; |τ|) (11 when 5 ∤ m and m ≢ 2 mod 4), with no
+  exceptional digits; (b) for every m ≥ 2·10¹⁷ no unit digit has such an end (the proof includes a finite table of
+  17,656 residue classes computed exactly); (c) Theorem S′: the same at the bar 3m/40 for non-unit digits, m ≥ 10²⁰,
+  25 classes.
+  What it does not give: it does not settle conjecture 12 for any new base by itself: it classifies which digits can have a long end;
+  pairs of such digits, and the window between about 1.6·10⁷ and 10¹⁶, remain. Its §13 (end-length laws, the
+  general-divisor wall, Conjectures L and P) is NOT proved. The earlier uniform result (b − 1 ≥ 10^72,000, contributed)
+  is not superseded: it excludes nice two-run numbers outright there; this theorem is a structure statement from 10¹⁶. The route came from an outside consultation as a sketch; every lemma was proved here.
+- **Data (observations, not results):** every end-passing pair for 1,001 ≤ m ≤ 10⁶ with 5 ∤ m occurs at m = G·P with
+  G ∈ {3, 4, 6, 8, 9} and P the largest prime factor, and is excluded by a collision between the two ends within 17·√m
+  positions; the unproved end-length laws of Theorem S's last section survive every test to 2·10⁵ (including 5 | m) and
+  on families to 1.6·10⁷; the heavy-smooth family 2^i·3^j is the one real obstacle seen.
 - **Partial theorems (in writing):** M2, M3, MixGF, C.
+- **Elsewhere:** the conjectures page credits two elementary filters by D. Zelenskii: if c³ < b then v < c; and if
+  u = v, every prime p > 3 dividing b − 1 divides a + c, or n ≡ −1 (mod p).
 - **How checked, in short:** count to a bound; contributed written proofs, checked twice or three times (the explicit
   bounds and the cofactors 4, 7, 8; 10^72,000 and the rows 2^e, 3^e, 4·3^j checked three times; the rows 9·2^i and 3·2^i twice,
   the finite table of 9·2^i a third time); Lean (prime b − 1, b ≥ 2²⁴; every b ≥ 10^5,592,406 + 1), audited; written proofs,
@@ -253,7 +270,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Read:** [`C12/`](C12/), [`F12C/`](F12C/), [`F12B/`](F12B/), [`F12/`](F12/), [`PUSH24/XII2/`](PUSH24/XII2/),
   [`PUSH24/XII5/`](PUSH24/XII5/), [`PUSH24/XII6/`](PUSH24/XII6/), [`REVERIFY/c12-second/`](REVERIFY/c12-second/),
   [`PUSH24/XII7/`](PUSH24/XII7/), [`PUSH24/XII8/`](PUSH24/XII8/), [`PUSH24/XII9/`](PUSH24/XII9/), [`PUSH24/XII10/`](PUSH24/XII10/),
-  [`PUSH24/XII12/`](PUSH24/XII12/), [`PUSH24/XII13/`](PUSH24/XII13/), [`PUSH24/XII14/`](PUSH24/XII14/);
+  [`PUSH24/XII12/`](PUSH24/XII12/), [`PUSH24/XII13/`](PUSH24/XII13/), [`PUSH24/XII14/`](PUSH24/XII14/), [`PUSH24/XII15/`](PUSH24/XII15/);
   contributed: [`contrib/lumen/c12-effective/`](contrib/lumen/c12-effective/), [`contrib/lumen/c12-continuity/`](contrib/lumen/c12-continuity/),
   [`contrib/lumen/c12-density/`](contrib/lumen/c12-density/), [`contrib/lumen/c12-bridge/`](contrib/lumen/c12-bridge/),
   [`contrib/lumen/cofactor-seven/`](contrib/lumen/cofactor-seven/), [`contrib/lumen/cofactor-four/`](contrib/lumen/cofactor-four/),

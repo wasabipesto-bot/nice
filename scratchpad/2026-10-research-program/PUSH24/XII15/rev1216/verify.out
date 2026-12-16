@@ -1,0 +1,45 @@
+--- Lemma G, g = 11, 12, 13 (direct enumeration over m = g*k <= LIM, every x with gcd(x^2, m) = g)
+g = 11: 100439 digits, d values [11], d_max = 11; tau checks 502195, failures 0
+g = 12: 164079 digits, d values [12, 24], d_max = 24; tau checks 820395, failures 0
+g = 13: 101651 digits, d values [13], d_max = 13; tau checks 508255, failures 0
+--- bar 3/40, g = 13: iota*g = 13(3/40 - 5/m) = 0.975000 (< 1: True); a0*g = 169/500 = 0.338 (< 1: True)
+    bar 1/10, g = 10, m = 1e16: iota*g = 1.000000, a0*g = 0.350
+--- line 0c: max Q1^2 max(d, g^4/d) = 3600000
+--- g*tbar0 (and g*(tbar0 + nu)) for the 36 classes, largest first:
+   (9, 1, 27)   g*tbar0 = 3.1635   g*(tbar0+nu) = 2.9472
+   (9, 1, 54)   g*tbar0 = 1.8270   g*(tbar0+nu) = 1.7443
+   (4, 1, 8)    g*tbar0 = 1.6040   g*(tbar0+nu) = 1.5436
+   (9, 2, 27)   g*tbar0 = 1.5818   g*(tbar0+nu) = 1.5236
+   (5, 1, 25)   g*tbar0 = 1.2625   g*(tbar0+nu) = 1.2363
+   (6, 1, 36)   g*tbar0 = 1.2180   g*(tbar0+nu) = 1.1962
+   (4, 1, 16)   g*tbar0 = 1.2080   g*(tbar0+nu) = 1.1872
+   (7, 1, 49)   g*tbar0 = 1.0745   g*(tbar0+nu) = 1.0671
+   (9, 3, 27)   g*tbar0 = 1.0545   g*(tbar0+nu) = 1.0491
+   (3, 1, 9)    g*tbar0 = 1.0545   g*(tbar0+nu) = 1.0491
+   (9, 2, 54)   g*tbar0 = 0.9135   g*(tbar0+nu) = 0.9222
+   (8, 1, 64)   g*tbar0 = 0.8320   g*(tbar0+nu) = 0.8480
+   (4, 1, 24)   g*tbar0 = 0.8120   g*(tbar0+nu) = 0.8200
+   (4, 2, 8)    g*tbar0 = 0.8020   g*(tbar0+nu) = 0.8100
+   (2, 1, 4)    g*tbar0 = 0.8020   g*(tbar0+nu) = 0.8060
+   (5, 2, 25)   g*tbar0 = 0.6313   g*(tbar0+nu) = 0.6413
+   (6, 2, 36)   g*tbar0 = 0.6090   g*(tbar0+nu) = 0.6210
+   (3, 1, 18)   g*tbar0 = 0.6090   g*(tbar0+nu) = 0.6150
+   (4, 2, 16)   g*tbar0 = 0.6040   g*(tbar0+nu) = 0.6120
+   (2, 1, 8)    g*tbar0 = 0.6040   g*(tbar0+nu) = 0.6080
+   (4, 3, 8)    g*tbar0 = 0.5347   g*(tbar0+nu) = 0.5427
+   (3, 2, 9)    g*tbar0 = 0.5273   g*(tbar0+nu) = 0.5333
+   (4, 1, 32)   g*tbar0 = 0.4160   g*(tbar0+nu) = 0.4240
+   (4, 2, 24)   g*tbar0 = 0.4060   g*(tbar0+nu) = 0.4140
+   (2, 1, 12)   g*tbar0 = 0.4060   g*(tbar0+nu) = 0.4100
+   (4, 3, 16)   g*tbar0 = 0.4027   g*(tbar0+nu) = 0.4107
+   (4, 4, 8)    g*tbar0 = 0.4010   g*(tbar0+nu) = 0.4090
+   (2, 2, 4)    g*tbar0 = 0.4010   g*(tbar0+nu) = 0.4050
+   (3, 3, 9)    g*tbar0 = 0.3515   g*(tbar0+nu) = 0.3575
+   (3, 2, 18)   g*tbar0 = 0.3045   g*(tbar0+nu) = 0.3105
+   (2, 2, 8)    g*tbar0 = 0.3020   g*(tbar0+nu) = 0.3060
+   (2, 3, 4)    g*tbar0 = 0.2673   g*(tbar0+nu) = 0.2713
+   (2, 1, 16)   g*tbar0 = 0.2080   g*(tbar0+nu) = 0.2120
+   (2, 2, 12)   g*tbar0 = 0.2030   g*(tbar0+nu) = 0.2070
+   (2, 3, 8)    g*tbar0 = 0.2013   g*(tbar0+nu) = 0.2053
+   (2, 4, 4)    g*tbar0 = 0.2005   g*(tbar0+nu) = 0.2045
+--- Prop. 3: least mu' = 0.044732 at (Q,|tau|) = (1,1); N0 = 0.5294/mu' = 11.8349; N0^2 = 140.06

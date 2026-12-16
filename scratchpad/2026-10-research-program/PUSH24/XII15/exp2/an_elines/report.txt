@@ -1,0 +1,93 @@
+## an_elines: 46319 digits with an end >= ceil(3m/40) (or >= h for elines), 37093 bases with an end >= ceil(m/10)
+
+### Conjecture L (5∤m, m≢2 mod 4, end >= ceil(m/10)): 0 bases outside 'G·P, G∈{3,4,8,9}, or 2^i3^j'
+
+### Shapes of bases with a long end (congruence class, shape with G = 7-smooth part): count, largest m
+  congr-ok   4·P                      21991  max m 999956
+  congr-ok   8·P                      11704  max m 999928
+  congr-ok   3·P                       1877  max m 999861
+  congr-ok   9·P                        994  max m 999441
+  congr-ok   smooth                      18  max m 589824
+  m≡2(4)     6·P                        503  max m 996186
+  m≡2(4)     smooth                       6  max m 354294
+
+### Section 13.4 (1)/(2)/(3) for congruence-ok bases with a long end: {'(1)': 36566, '(3)': 18}
+
+### Class membership (class = (g;Q;|τ|) of least 2Q+|τ|/g, Q<=13)
+  ends >= m/10 outside the 15 classes: 4 digits; largest m: 1964
+    m=1964 (2^2·491) x=1930 J=None K=200 cls=(4, 1, 24) score=8.00
+    m=1864 (2^3·233) x=1794 J=None K=205 cls=(4, 1, 24) score=8.00
+    m=1756 (2^2·439) x=954 J=None K=178 cls=(4, 1, 24) score=8.00
+    m=1293 (3·431) x=81 J=135 K=None cls=(3, 1, 18) score=8.00
+  ends >= 3m/40 (complete bases only) outside the 25 classes: 0; largest m: 0
+
+### Law B ([W-D] corollary): exact end > bound
+  class representation: 0 violations among 44107 digits with a usable D
+  any q<=12: 0 violations among 46268
+  e / bound(class): max 0.9999, median 0.5000
+
+### Law A (non-rational-cube, g>=2): e/m > (g-2Q)/|τ|: 558 digits
+    m=994641 (3·331547) x=49284 e/m=0.11112 lawA=0.11111 cls=(3, 1, 9)
+    m=991761 (3·330587) x=584871 e/m=0.11187 lawA=0.11111 cls=(3, 1, 9)
+    m=984189 (3·328063) x=498879 e/m=0.11250 lawA=0.11111 cls=(3, 1, 9)
+    m=980817 (3·326939) x=245544 e/m=0.11130 lawA=0.11111 cls=(3, 1, 9)
+    m=975651 (3·325217) x=116964 e/m=0.11114 lawA=0.11111 cls=(3, 1, 9)
+    m=974478 (2·3·162413) x=20397 e/m=0.11196 lawA=0.11111 cls=(3, 1, 9)
+    m=962781 (3·320927) x=732495 e/m=0.11267 lawA=0.11111 cls=(3, 1, 9)
+    m=960117 (3·320039) x=872436 e/m=0.11149 lawA=0.11111 cls=(3, 1, 9)
+    m=959019 (3·319673) x=741825 e/m=0.11115 lawA=0.11111 cls=(3, 1, 9)
+    m=956643 (3·318881) x=131769 e/m=0.11115 lawA=0.11111 cls=(3, 1, 9)
+  Law A excess max (e - αm)/√m by class: (3, 1, 9): 3.02 @ m=223206, (3, 1, 18): 1.76 @ m=1293, (4, 1, 16): 0.13 @ m=1732, (4, 1, 24): 1.15 @ m=1864
+  same, m >= 10^5 only: (3, 1, 9): 3.02, (4, 1, 16): 0.02
+  Law B nearly tight (e/bound > 0.95): (class, shape, D): ((4, 1, 8), '8·P', 4): 12026, ((9, 2, 27), '9·P', 3): 473
+
+### Largest e/m by class and shape (m >= 10^4); entries: max e/m @ m [n digits]
+  (3, 1, 9)      3·P                  max 0.12405 @     11157 [2080]  (g-2Q)/|τ|=0.1111
+  (3, 1, 9)      6·P                  max 0.12406 @     10938 [501]  (g-2Q)/|τ|=0.1111
+  (3, 1, 9)      smooth               max 0.10719 @    393216 [1]  (g-2Q)/|τ|=0.1111
+  (4, 1, 8)      4·P                  max 0.12565 @     10012 [26913]  (g-2Q)/|τ|=0.2500
+  (4, 1, 8)      8·P                  max 0.12569 @     10072 [12901]  (g-2Q)/|τ|=0.2500
+  (4, 1, 16)     4·P                  max 0.12560 @     10924 [2059]  (g-2Q)/|τ|=0.1250
+  (9, 1, 27)     smooth               max 0.11127 @     18432 [22]  (g-2Q)/|τ|=0.2593
+  (9, 2, 27)     9·P                  max 0.11129 @     16407 [1059]  (g-2Q)/|τ|=0.1852
+
+### Pairs: 177991 end-passing ordered pairs
+  ('', '1·P', False): 39728
+  ('', '4·P', True): 36857
+  ('m≡2(4) ', '2·P', False): 23284
+  ('', '3·P', True): 14814
+  ('', '8·P', True): 12395
+  ('', 'smooth', False): 10894
+  ('m≡2(4) ', '6·P', True): 9798
+  ('', '1·P1·P2', False): 7676
+  ('', '7·P', False): 5735
+  ('', '9·P', True): 5275
+  ('', '12·P', False): 4103
+  ('m≡2(4) ', 'smooth', False): 2583
+  ('m≡2(4) ', '14·P', False): 1672
+  ('', '16·P', False): 1372
+  ('m≡2(4) ', '18·P', False): 719
+  ('m≡2(4) ', '2·P1·P2', False): 441
+  ('', '21·P', False): 194
+  ('', '24·P', False): 186
+  ('', '27·P', False): 130
+  ('', '28·P', False): 81
+  ('', '3·P1·P2', False): 42
+  ('', '32·P', False): 9
+  ('', '36·P', False): 1
+  ('', '48·P', False): 1
+  ('', '49·P', False): 1
+  pairs at m not of the form G·P (G∈{3,4,6,8,9}, P prime): 98852; largest m 768
+    m=768 (2^8·3) a=34 c=537 ca=(4, 5, 88) cc=(3, 1, 9)
+    m=768 (2^8·3) a=78 c=537 ca=(12, 2, 144) cc=(3, 1, 9)
+    m=768 (2^8·3) a=123 c=537 ca=(3, 3, 9) cc=(3, 1, 9)
+    m=768 (2^8·3) a=231 c=537 ca=(3, 1, 9) cc=(3, 1, 9)
+    m=768 (2^8·3) a=409 c=537 ca=(1, 13, 11) cc=(3, 1, 9)
+    m=768 (2^8·3) a=581 c=537 ca=(1, 5, 49) cc=(3, 1, 9)
+    m=601 (601) a=397 c=494 ca=(1, 10, 19) cc=(1, 3, 14)
+    m=576 (2^6·3^2) a=433 c=254 ca=(1, 4, 4) cc=(4, 9, 72)
+    m=576 (2^6·3^2) a=433 c=573 ca=(1, 4, 4) cc=(9, 1, 27)
+    m=576 (2^6·3^2) a=573 c=113 ca=(9, 1, 27) cc=(1, 1, 17)
+    m=576 (2^6·3^2) a=573 c=254 ca=(9, 1, 27) cc=(4, 9, 72)
+    m=576 (2^6·3^2) a=573 c=310 ca=(9, 1, 27) cc=(4, 8, 64)
+  of them with m > 1,432: 0

@@ -1,0 +1,45 @@
+centres tested / failures: {'H': [717527, 0], 'noH': [10186643, 6681639]}
+smallest 6|tau|qD^2/m among failures with qD >= 4: [1.728, (18001, 2996, 1, -64, 9, -3015)]
+by hypothesis status (key, which, ratio 6|tau|qD^2/m bin): [centres, failures]
+   ('H', 'ok', 'le1') [717527, 0] rate 0.000
+   ('noH', '6tqD2>m', 'gt16') [9186295, 6634129] rate 0.722
+   ('noH', '6tqD2>m', 'le1.5') [101895, 0] rate 0.000
+   ('noH', '6tqD2>m', 'le16') [505859, 11941] rate 0.024
+   ('noH', '6tqD2>m', 'le2') [93946, 72] rate 0.001
+   ('noH', '6tqD2>m', 'le4') [212927, 221] rate 0.001
+   ('noH', 'q*D<4', 'gt16') [6739, 6739] rate 1.000
+   ('noH', 'q*D<4', 'le1') [45292, 123] rate 0.003
+   ('noH', 'q*D<4', 'le1.5') [1528, 796] rate 0.521
+   ('noH', 'q*D<4', 'le16') [21430, 19860] rate 0.927
+   ('noH', 'q*D<4', 'le2') [3532, 2015] rate 0.570
+   ('noH', 'q*D<4', 'le4') [7200, 5743] rate 0.798
+FAIL b=10202 x=2 q=1 tau=8 D=101 c=-1363 sigma=101 6|tau|qD^2/m=48.000
+FAIL b=10202 x=2 q=1 tau=8 D=101 c=-50 sigma=101 6|tau|qD^2/m=48.000
+FAIL b=10202 x=2 q=2 tau=16 D=101 c=-151 sigma=101 6|tau|qD^2/m=192.000
+FAIL b=10202 x=2 q=2 tau=16 D=101 c=1162 sigma=101 6|tau|qD^2/m=192.000
+FAIL b=10202 x=2 q=2 tau=16 D=101 c=1263 sigma=101 6|tau|qD^2/m=192.000
+FAIL b=10202 x=2 q=3 tau=24 D=101 c=-1161 sigma=101 6|tau|qD^2/m=432.000
+FAIL b=10202 x=2 q=3 tau=24 D=101 c=-252 sigma=101 6|tau|qD^2/m=432.000
+FAIL b=10202 x=2 q=3 tau=24 D=101 c=-151 sigma=101 6|tau|qD^2/m=432.000
+FAIL b=10202 x=2 q=3 tau=24 D=101 c=-50 sigma=101 6|tau|qD^2/m=432.000
+FAIL b=10202 x=2 q=3 tau=24 D=101 c=1162 sigma=101 6|tau|qD^2/m=432.000
+FAIL b=10202 x=2 q=4 tau=32 D=101 c=-959 sigma=101 6|tau|qD^2/m=768.000
+FAIL b=10202 x=2 q=4 tau=32 D=101 c=-353 sigma=101 6|tau|qD^2/m=768.000
+FAIL b=10202 x=2 q=4 tau=32 D=101 c=-151 sigma=101 6|tau|qD^2/m=768.000
+FAIL b=10202 x=2 q=4 tau=32 D=101 c=-50 sigma=101 6|tau|qD^2/m=768.000
+FAIL b=10202 x=2 q=4 tau=32 D=101 c=51 sigma=101 6|tau|qD^2/m=768.000
+FAIL b=10202 x=2 q=4 tau=32 D=101 c=1061 sigma=101 6|tau|qD^2/m=768.000
+FAIL b=10202 x=2 q=4 tau=32 D=101 c=1162 sigma=101 6|tau|qD^2/m=768.000
+FAIL b=10202 x=2 q=5 tau=40 D=101 c=-959 sigma=101 6|tau|qD^2/m=1200.000
+FAIL b=10202 x=2 q=5 tau=40 D=101 c=-454 sigma=101 6|tau|qD^2/m=1200.000
+FAIL b=10202 x=2 q=5 tau=40 D=101 c=-151 sigma=101 6|tau|qD^2/m=1200.000
+FAIL b=10202 x=2 q=5 tau=40 D=101 c=-50 sigma=101 6|tau|qD^2/m=1200.000
+FAIL b=10202 x=2 q=5 tau=40 D=101 c=354 sigma=101 6|tau|qD^2/m=1200.000
+FAIL b=10202 x=2 q=5 tau=40 D=101 c=960 sigma=101 6|tau|qD^2/m=1200.000
+FAIL b=10202 x=2 q=6 tau=48 D=101 c=-454 sigma=101 6|tau|qD^2/m=1728.000
+FAIL b=10202 x=2 q=6 tau=48 D=101 c=-252 sigma=101 6|tau|qD^2/m=1728.000
+FAIL b=10202 x=2 q=6 tau=48 D=101 c=-50 sigma=101 6|tau|qD^2/m=1728.000
+FAIL b=10202 x=2 q=6 tau=48 D=101 c=51 sigma=101 6|tau|qD^2/m=1728.000
+FAIL b=10202 x=2 q=6 tau=48 D=101 c=253 sigma=101 6|tau|qD^2/m=1728.000
+FAIL b=10202 x=2 q=6 tau=48 D=101 c=354 sigma=101 6|tau|qD^2/m=1728.000
+FAIL b=10202 x=2 q=6 tau=48 D=101 c=455 sigma=101 6|tau|qD^2/m=1728.000

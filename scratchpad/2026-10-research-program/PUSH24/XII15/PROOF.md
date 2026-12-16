@@ -1,6 +1,7 @@
 # XII-15: Theorem S, a classification of long ends that is uniform in the factorisation of b − 1 (2026-12-16)
 
-*No independent check yet. Nothing is in Lean.* The route (an exact square-address coordinate, a determinant that puts
+*Checked by two independent readings on 2026-12-16 (`READING-A.md`, `READING-B.md`: (a) and (b) proved as stated;
+(c) proved, its write-up completed) and revised after them (see the last section). Nothing is in Lean.* The route (an exact square-address coordinate, a determinant that puts
 all Fourier modes of small quadratic denominator on one line, projection onto that line as a positive averaging) is
 the one sketched by an outside model in `ADVISOR/2026-12-16-c12uniform.astra63-2.txt`. I took it as a lead only: every
 lemma below is proved here, every constant is derived here, and three parts are **not** the sketch's: the treatment of
@@ -54,7 +55,7 @@ quadratic denominator r₀ ≤ 23, 4, 31, 13, 189.
 
 If moreover 5 ∤ m and m ≢ 2 (mod 4) (the only bases in which a nice number can exist), then **g ∈ {3, 4, 7, 8, 9}** and
 the class is one of **11**: (3; 1; 9); (4; 1; 8), (4; 1; 16), (4; 2; 16); (7; 1; 49); (8; 1; 64); (9; 1; 27), (9; 1; 54),
-(9; 2; 27), (9; 2; 54), (9; 3; 27). (The six classes that occur among the 80,025 long ends of the bases ≤ 10⁶ are
+(9; 2; 27), (9; 2; 54), (9; 3; 27). (The six classes that occur among the 80,025 long ends of the bases 1,001 ≤ b ≤ 10⁶ with 5 ∤ m are
 (3; 1; 9), (4; 1; 8), (4; 1; 16), (4; 2; 16), (9; 1; 27), (9; 2; 27), apart from four ends at m < 2,000: `t4b`.)
 
 **(b) Unit digits.** If g = 1 and **m ≥ 2·10¹⁷**, the hypothesis is impossible: **no unit digit has a long end**
@@ -348,13 +349,17 @@ ledger evaluates (L1) at M₀ and also reports, by bisection, the least M₀ at 
 ## 8. Pass 2: the drifting grid on a progression
 
 **Lemma G (divisibility).** If Q·X = g·m·A + τ for integers Q, A, τ, then **g·rad(g) | τ**. For g = 8, 64 | τ.
-Moreover d ≤ d_max(g) with d_max = 1, 2, 3, 8, 5, 6, 7, 8, 27, 10 for g = 1, …, 10.
+Moreover d ≤ d_max(g) with d_max = 1, 2, 3, 8, 5, 6, 7, 8, 27, 10 for g = 1, …, 10, and d_max = 11, 24, 13 for
+g = 11, 12, 13 (used in §13.2).
 
 *Proof.* Let p | g, a = v_p(x) ≥ 1, e = v_p(m) ≥ 1. Then v_p(g) = min(2a, e), v_p(Q·X) ≥ 3a, v_p(g·m·A) ≥ min(2a, e) +
 e. If e ≥ 2a: v_p(g) = 2a, and 3a ≥ 2a + 1, 2a + e ≥ 2a + 1. If e < 2a: v_p(g) = e, and 3a ≥ 2a ≥ e + 1, 2e ≥ e + 1.
 So v_p(τ) ≥ v_p(g) + 1. For g = 8: min(2a, e) = 3 forces e = 3 and a ≥ 2, so v₂(τ) ≥ min(6, 6). v_p(d) = min(3a, e):
 if v_p(g) = 1 then e = 1 and v_p(d) = 1; if v_p(g) = 2 then (a = 1, e ≥ 2) or (a ≥ 2, e = 2) and v_p(d) ≤ 3; if
-v_p(g) = 3 then e = 3 and v_p(d) = 3. ∎ [`t2` G1: 17,604 exact cases for τ; the bound d ≤ d_max(g) on 2,462 digits with g ≤ 10.]
+v_p(g) = 3 then e = 3 and v_p(d) = 3. For g = 11 and g = 13 (v_p(g) = 1) this gives d = g; for g = 12 = 2²·3 it gives
+v₂(d) ≤ 3 and v₃(d) = 1, so d ≤ 24. ∎ [`t2` G1: 17,604 exact cases for τ; the bound d ≤ d_max(g) on 2,462 digits with g ≤ 10.
+g = 11, 12, 13: `rev1216/verify.py`, every digit with gcd(x², m) = g for m = g·k ≤ 600g: d_max 11, 24, 13 attained, and
+g·rad(g) | τ for Q ≤ 5.]
 
 **Lemma H (drifting grid).** Let Q·X = g·m·A + τ with gcd(Q, A) = 1, and let k₁ ≤ k₂ be integers. There is an integer
 k* with k₁ − Q/2 ≤ k* ≤ k₂ + Q/2 and a real t* ≡ T(k*) (mod g) with
@@ -381,6 +386,10 @@ let π₋ be a lower bound for ∫₀¹U(V − l₀u)(1 − P(y + n₀u))du vali
 2/m) always qualifies). Then
 
  **(L2) π₋ ≤ √Q·(d/m)^{1/4}·B₁ + (√m/T₂)·B₀.**
+
+The same holds with t̄ replaced by any t̄′ ≥ t̄ (in P, in the two conditions and in π₋) for which the conditions still
+hold: the proof uses t̄ only through |t(v)| ≤ g·t̄ ≤ g·t̄′. The ledger uses this: for a range of Q or u it takes one
+trapezoid, with t̄′ evaluated at the worst end of the range.
 
 *Proof.* Let [k_lo, k_hi] = 𝒲 (k_hi − k_lo ≥ E − 7). Put k₁ = k_lo + Q·T₂, k₂ = k_hi − Q·T₂; then
 (k₂ − k₁)/m ≥ (E − 7)/m − 2ρ ≥ α₁. Take k*, t* from Lemma H. The integers k* + Q·v, |v| ≤ T₂ − 1, lie in 𝒲
@@ -439,7 +448,7 @@ admissible choice of trapezoids in Proposition 2 and with **μ′ := w·(1 − p
  ≤ 0.5294/|l₀n₀|.**
 
 Consequently, with the ledger's trapezoids (L3: β = 0.01, γ = 0.04, ν = 0.002, ρ = 0.0005; μ′ ≥ 0.0447 in all 40
-cases): |l₀n₀| ≤ 11, r₀ ≤ (11.83/|l₀n₀|)², **l₀³τ² + n₀³Q² = 0**, and therefore **|τ|/Q is the cube of a rational c/e
+cases): |l₀n₀| ≤ 11, r₀ ≤ (11.835/|l₀n₀|)², **l₀³τ² + n₀³Q² = 0**, and therefore **|τ|/Q is the cube of a rational c/e
 and v₀ = ±(e², −c²)**.
 
 *Proof.* Use the construction of Proposition 2 (same k*, t(v), V, y, G; G(v) = 0). Now keep the zero mode separately:
@@ -449,7 +458,7 @@ Lemma D(iii)). For v = j·v₀ the coefficient θ_Q(v) = j·θ_Q(v₀) has denom
 |E e(φ_v)| ≤ (gcd(j, r₀)/r₀)^{1/2} + √m/T₂; off the line Corollary D applies. Summing, 0 ≥ μ′ − Σ_{j≠0}|c(jv₀)|·
 (gcd(j, r₀)/r₀)^{1/2}, which is the first inequality of (L3) (|c(jv₀)| = |Û(jn₀)||P̂(jl₀)| for j ≠ 0, as l₀ ≠ 0). The
 second uses gcd(j, r₀) ≤ |j|, the third |Û(n)| ≤ 1/(π|n|), |P̂(l)| ≤ 1/(π|l|) and 2ζ(3/2)/π² < 0.5294. So
-|l₀n₀| ≤ 0.5294/μ′ =: N₀ ≤ 11.83 and r₀ ≤ (N₀/|l₀n₀|)². Then
+|l₀n₀| ≤ 0.5294/μ′ =: N₀ ≤ 11.835 and r₀ ≤ (N₀/|l₀n₀|)². Then
 r₀Q³|τ|·(|l₀|³τ² + |n₀|³Q²) ≤ N₀²·Q³|τ|(τ² + Q²)·max(|l₀|, |n₀|)³/(l₀n₀)² ≤ N₀³Q³|τ|(τ² + Q²) ≤ 2.39·10⁷ < m, so by Lemma R
 the integer l₀³τ² + n₀³Q² vanishes. Comparing p-adic valuations in l₀³τ² = −n₀³Q²: 2(v_p(τ) − v_p(Q)) =
 3(v_p(n₀) − v_p(l₀)), so 3 | v_p(τ) − v_p(Q) for every p: |τ|/Q = (c/e)³ in lowest terms, and l₀³/n₀³ = −e⁶/c⁶ with
@@ -608,7 +617,7 @@ r₀Q³|τ|(|l₀|³τ² + |n₀|³Q²g³) ≤ N₀³Q³|τ|(τ² + Q²g³) ≤ 
 (n₀/l₀)³ = −u²/(Q²g). ∎
 
 **Proof of (S⁺).** Of the 36 classes allowed by (S) and Lemma G, 26 have g·t̄₀ ≤ 0.98 (ledger L6: the largest value is
-0.922 for (9; 2; 54), then 0.848 for (8; 1; 64)); among these, u²/(Q²g) is a rational cube only for (2; 1; 8) (c/e = 2),
+0.914 for (9; 2; 54), then 0.832 for (8; 1; 64)); among these, u²/(Q²g) is a rational cube only for (2; 1; 8) (c/e = 2),
 (2; 4; 4) (1/2), (4; 2; 16) (1), (8; 1; 64) (2), (9; 2; 54) (1). The other 21 are impossible by Proposition 7. The
 remaining 10 classes have g·t̄₀ ≥ 1.05: (3; 1; 9), (4; 1; 8), (4; 1; 16), (5; 1; 25), (6; 1; 36), (7; 1; 49), (9; 1; 27),
 (9; 1; 54), (9; 2; 27), (9; 3; 27); there the forbidden arc can cover the whole circle and the step says nothing. ∎
@@ -634,7 +643,7 @@ the monotonicity remarks each inequality then holds for every larger m.
 |---|---|---|---|---|---|
 | 0a | Lemma B(c) | g ≤ 10 | m/(m/10 − 4) < 11 | 441 | all |
 | 0b | Prop. 1 | τ ≠ 0: m > d·Q₁ | Q₁ = 60, d ≤ 27 | 1,621 | all |
-| 0c | Lemma D(iii) | line not an axis: m ≥ Q²·max(d, g⁴/d) | Q ≤ 60, g ≤ 10 | 3.6·10⁷ | all |
+| 0c | Lemma D(iii) | line not an axis: m ≥ Q²·max(d, g⁴/d) | Q ≤ 60, g ≤ 10 | 3.6·10⁶ | all |
 | 0d | Lemma T | ⌈m/10⌉ > 7 | | 71 | (b) |
 | **1** | **Prop. 1, g = 1** | **(L1): 1.187·10⁻³ > 1.126·10⁻³ at 2·10¹⁷** | a₀ = .035, β = .016, γ = .012, Q₁ = 60, κ = 300 | **1.72·10¹⁷** | **(b) binding** |
 | **2** | **Prop. 1, g = 2** | **(L1): 2.373·10⁻³ > 1.930·10⁻³ at 10¹⁶** | same | **4.57·10¹⁵** | **(a) binding** |
@@ -673,8 +682,8 @@ B₀ = 6.517, √4·(3/m)^{1/4}·B₁ + (√m/T₂)·B₀ = 1.0871·10⁻² agai
 | `t1_address.py` → `t1.out` | [X5.1] digit forms from the definitions; Lemma A | 1,232,552 digits and 318,729 Lemma-A cases, 0 failures |
 | `t2_arith.py` → `t2.out` | Lemma D (i)–(iii), progression identities, Lemma G, Lemma H, Lemma R, the shape of §9.3 | 23,402 + 46,175 + 1,896 (10,766 small vectors) + 11,736 + 17,604 + 2,462 + 417 + 4,892 + 1,081 checks, 0 failures |
 | `t3_analytic.py` → `t3.out` (double precision) | Lemma C, trapezoid coefficients and norms, Lemma E, Lemma F | 0 violations; Lemma C's bound is attained (ratio 1.000000) |
-| `t4_data.py` → `t4.out`, `t4b_classes.py` → `t4b.out` | the conclusion of Theorem S on all 80,025 ends ≥ ⌈m/10⌉ of the bases ≤ 10⁶; my J, K against the data; Lemma A inside real windows | no unit digit; all satisfy (S); 80,021 are in a class of (S⁺), the other 4 at m ≤ 1,964; my J, K = data on 150 sampled ends; 133 in-situ lifts, 0 violations |
-| `t5_except.py` → `t5.out` | exact ends of the digits of 𝔈(m) and of 1, m − 1 | all m ≤ 20,000 with 3 \| m or 4 \| m (36,298 digits of 𝔈) and 607 random m up to 10¹¹: for m ≥ 10⁶ every end is ≤ 3.2·√m; 9 long ends, all at m < 1,000 (the data file has none for 1,000 ≤ m ≤ 10⁶) |
+| `t4_data.py` → `t4.out`, `t4b_classes.py` → `t4b.out` | the conclusion of Theorem S on all 80,025 ends ≥ ⌈m/10⌉ of the bases 1,001 ≤ b ≤ 10⁶ with 5 ∤ m; my J, K against the data; Lemma A inside real windows | no unit digit; all satisfy (S); 80,021 are in a class of (S⁺), the other 4 at m ≤ 1,964; my J, K = data on 150 sampled ends; 133 in-situ lifts, 0 violations |
+| `t5_except.py` → `t5.out` | exact ends of the digits of 𝔈(m) and of 1, m − 1 | all m ≤ 20,000 with 3 \| m or 4 \| m (36,298 digits of 𝔈) and 607 random m up to 10¹¹: for m ≥ 10⁶ every end is ≤ 3.2·√m; 9 long ends, all at m < 1,000 (the data file has none for 1,000 ≤ m ≤ 10⁶ with 5 ∤ m) |
 | `t6_sweep.py` → `t6.out` | Lemma U (part 1), the table of Proposition 6 (part 2), the predicted collisions (part 3) | 22,786 exact cases; 17,656 classes, least overlap 41/810; 800 predicted collisions at m from 10¹² to 10²¹, all present; part 4: every class checked once on a real base (17,656 exact collisions) |
 | `t7_resultant.py` → `t7.out` | Lemma R′ | 46,640 exact cases, 0 failures |
 | `ledger.py`, `ledger6.py`, `ledger_values.py`, `ledger_a075.py` | the ledger (and the bar 3/40) | all lines hold |
@@ -685,7 +694,7 @@ Adversarial moduli used in t1, t2, t7: highly composite (720, 840, 1260, 2520, 5
 (4·1009, 9·1013, 8·997, 3·2003, 4·250007, 7·100003, 27·10007, 12·100003, 36·10007), the rows 2·3^e, 4·3^e, 9·2^i, and
 random m up to 10¹³.
 
-**Which hypotheses hold below M₀.** The data (m ≤ 10⁶) are far below both thresholds, so they test the *statement*,
+**Which hypotheses hold below M₀.** The data (m ≤ 10⁶, 5 ∤ m) are far below both thresholds, so they test the *statement*,
 not the ledger: Lemmas A, B, C, D, E, F, G, H, R, R′, T, U hold for every m and are tested as such, and Proposition 6
 needs only m ≥ 10⁸; what fails below M₀ is the size of the off-line error in (L1)–(L3), i.e. Propositions 1–5 and 7
 have no content there. That every long end of the data with m ≥ 1,965 nevertheless lies in a class of (S⁺), and that no
@@ -702,7 +711,7 @@ sketch, what the proof does not give, and where it is weakest:
 1. **The sketch's unit-digit part (its C.1–C.2) was not audited and is not used.** Its C.1 bounds the denominator of the
    exceptional direction by 40,000 and its C.2 then needs conditional equidistribution on residue classes modulo
    h ≤ 160,000 (its (57)) and a chain of case distinctions that the model itself flagged. Here Proposition 3 gives
-   |l₀n₀| ≤ 11 and r₀ ≤ 139 at once, Proposition 5 gives r₀ ≤ 4, the arithmetic of §9.3 leaves ≤ 18 explicit digits, and
+   |l₀n₀| ≤ 11 and r₀ ≤ 140 at once, Proposition 5 gives r₀ ≤ 4, the arithmetic of §9.3 leaves ≤ 18 explicit digits, and
    Proposition 6 removes them by a deterministic sweep (no equidistribution) and a finite table. *Why Fourier
    averaging cannot remove 𝔈(m):* for those digits the orbit (z′, V) lies on boundedly many translates of the diagonal
    and the pair (address arc, forbidden arc) could be nested for every k; whether it is depends on the **phases**
@@ -769,7 +778,9 @@ and the longest end is m/8 + O(1) in the data (the director's exact computation 
 is 0.004), 3.09·10¹⁸ (g = 4, the same case), 4.68·10¹⁷ (g = 3, Q = 4, u = 6), less for the other g; g = 13 needs u ≥ 13 and
 is impossible. Of the 68 classes with 2Q + u ≤ 13 (rad(g) | u; 8 | u for g = 8), 43 have (g − α₁|τ|)/(2Q) ≤ 0.98 and
 u²/(Q²g) not a rational cube and are excluded by Proposition 7 (evaluated at m = 10²⁰: μ′ > 0 and the resultant bound
-below m in every case). ∎
+below m in every case). At this bar Lemma B gives g ≤ 13, and Lemma G is used with d_max(11) = 11, d_max(12) = 24,
+d_max(13) = 13. Two admissibility conditions are tight at g = 13 and hold: the trapezoid U = U_{(ι−β)g, βg} needs
+ι·g = 13(3/40 − 5/m) < 1 (it is 0.975), and the lift of Proposition 1 needs a₀·g < 1 (it is 0.338). ∎
 
 **Status of Theorem S′.** It was derived at the end of the session from the proof of Theorem S by changing the one
 parameter; the three propositions were not re-written with α and the ledger at 3/40 was run once. A referee should
@@ -849,7 +860,7 @@ G the 7-smooth part of m. (i) If 11 ≤ G ≤ √(m/648), take D = G: m_D = H is
 
 Conjecture P follows from Conjecture L for the bases m ≠ 2^i·3^j, because the longer end of an end-passing pair is
 ≥ ⌈m/10⌉: the bar 1/10 is enough for this statement, the bar 3/40 is needed only to describe the second digit. In the
-range 1,001 ≤ m ≤ 10⁶ both hold exactly (the report's e1 for L: 37,093 bases with a long end, all G·P with
+bases 1,001 ≤ b ≤ 10⁶ with 5 ∤ m (the coverage of the data file) both hold exactly (the report's e1 for L: 37,093 bases with a long end, all G·P with
 G ∈ {3, 4, 6, 8, 9} or 2^i·3^j, 24 bases; the director's computation for P). For the five cofactors the conjecture 12
 itself is settled above explicit prime thresholds by the earlier theorems (the director's statement; I did not
 re-read them).
@@ -894,3 +905,45 @@ What is proved towards Conjecture L: Theorem S (the digit is in (S⁺)). What re
 7. **Proposition 6**: Lemma U(3)–(5) (that τ₀, J, ω₁, ω₂ depend only on N mod h³ and k mod 2h²), the three situations
    of the table and the margins (12/m, 5/m, k_max/m), and the sweep (monotone, steps ≤ η, total length ≥ 1). The table
    itself should be recomputed independently.
+
+## Revision of 2026-12-16 after two readings
+
+Applied about 04:07 UTC by a reviser, after `READING-A.md` (A) and `READING-B.md` (B). No statement and no threshold of
+Theorem S (a), (b) or S′ changed. Checks: `rev1216/verify.py` → `rev1216/verify.out` (exact arithmetic, eventeo).
+The ledger was re-run on eventeo after the revision (`rev1216/ledger.out`, `rev1216/ledger6.out`): both identical to
+`tests/ledger.out`, `tests/ledger6.out` byte for byte. (`ledger.py` prints the cruder line-0c bound Q₁²·g⁴ = 3.6·10⁷;
+it is still a valid bound, so the script was left unchanged.)
+
+1. §9.2 Prop. 3 (statement and proof): N₀ ≤ 11.83 → 11.835 (twice). A, slip 1. Least μ′ over the 40 cases is
+   0.044732 at (1, 1) with the ledger's own code, N = 200,000; 0.5294/0.044732 = 11.8349. |l₀n₀| ≤ 11 unchanged.
+2. §12 item 1: r₀ ≤ 139 → r₀ ≤ 140 (the same slip: N₀² = 140.06). A, slip 1 (consequence). Same check.
+3. §10 ledger line 0c: 3.6·10⁷ → 3.6·10⁶. A, slip 2. g | d gives g⁴/d ≤ g³ ≤ 1000, d ≤ 27; exact maximum of
+   Q₁²·max(d, g⁴/d) over g ≤ 10, g | d ≤ d_max(g) is 3,600,000 (`verify.out`).
+4. §8 Prop. 2: added the sentence that any t̄′ ≥ t̄ satisfying the conditions may be used, and that the ledger takes
+   one trapezoid per range of (Q, u) with t̄′ at the worst end. A, slip 4. Checked against the proof (t̄ enters only
+   via |t(v)| ≤ g·t̄ and the plateau of P) and against `ledger_lib.pass2` (t̄′ from Q_lo, u_lo, u_hi).
+5. §8 Lemma G: added d_max(11) = 11, d_max(12) = 24, d_max(13) = 13 and their proof (one sentence). B, change for (c).
+   Direct enumeration of every digit with gcd(x², m) = g, m = g·k ≤ 600g: d values {11}, {12, 24}, {13}; and
+   g·rad(g) | τ for Q ≤ 5 in 1,830,845 cases, 0 failures.
+6. §13.2 proof of Theorem S′: added g ≤ 13, the use of d_max(11..13), and the two conditions tight at g = 13:
+   ι·g = 13(3/40 − 5/m) = 0.975 < 1 (trapezoid U) and a₀·g = 0.026·13 = 0.338 < 1 (lift). B, change for (c).
+   Recomputed exactly at m = 10²⁰ (`verify.out`).
+7. Coverage of the data file `XII11/data/elines_1001_1e6.txt`: "bases ≤ 10⁶" → "bases 1,001 ≤ b ≤ 10⁶ with 5 ∤ m"
+   in §0 (the six classes), §11 rows t4 and t5, the §11 paragraph "Which hypotheses hold below M₀" ("m ≤ 10⁶, 5 ∤ m")
+   and §13.5 ("bases 1,001 ≤ b ≤ 10⁶ with 5 ∤ m (the coverage of the data file)"). B, slip 1. Checked:
+   `XII6/bridge.c` `do_base` returns at once for b ≡ 1 (mod 5); the file has 80,025 lines, 0 with b ≡ 1 (mod 5),
+   b from 1,005 to 999,957; e1 of §13.5 is from this file (`ADVISOR/2026-12-16-c12uniform.md` line 38).
+8. §9.5 proof of (S⁺): 0.922 → 0.914 for (9; 2; 54), 0.848 → 0.832 for (8; 1; 64) (these are g·t̄₀; the old values
+   were g·(t̄₀ + ν)). B, slip 2. Exact: 0.9135…, 0.8320; the next is 0.8120 (4; 1; 24); the least value of the other
+   group is 1.0545, so the cut 0.98 and the ≥ 1.05 group are unchanged.
+
+Not applied:
+
+- A, slip 3 (§0: r₀ ≤ 189 → 188 for (9; 2; 54)). The proof's own ledger (line 15, 50,000 terms) gives
+  (N₀/|l₀n₀|)² = 189.1 (`tests/ledger6.out`, re-run identical); 188.95 is the referee's sharper evaluation with
+  2·10⁶ terms (with 200,000 terms the ledger prints 189.0: `rev1216/ledger6_N200k.out`). r₀ ≤ 189 is what the stated
+  ledger supports and is true; A calls it "weaker but true".
+- B, slip 3 (§10 line 15: "largest right side 6.6·10⁹" is "a uniform over-estimate; per class ≤ 3.4·10⁷"). The
+  6.55·10⁹ is the per-class bound of the cube class (9; 2; 54) (`tests/ledger6.out`); Proposition 7 needs the
+  resultant there too (it puts the small vectors on ℤ(1, −1)). 3.4·10⁷ is the largest over the 21 excluded classes
+  only ((4; 2; 8)). The text is correct as written.

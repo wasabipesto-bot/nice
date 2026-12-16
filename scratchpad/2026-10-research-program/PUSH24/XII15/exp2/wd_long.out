@@ -1,0 +1,39 @@
+centres tested / failures: {'H': [113260, 0], 'noH': [30274, 3819]}
+by hypothesis status (key, which, ratio 6|tau|qD^2/m bin): [centres, failures]
+   ('H', 'ok', 'le1') [113260, 0] rate 0.000
+   ('noH', '6tqD2>m', 'gt16') [1027, 921] rate 0.897
+   ('noH', '6tqD2>m', 'le1.5') [808, 0] rate 0.000
+   ('noH', '6tqD2>m', 'le16') [530, 14] rate 0.026
+   ('noH', '6tqD2>m', 'le2') [420, 0] rate 0.000
+   ('noH', '6tqD2>m', 'le4') [728, 5] rate 0.007
+   ('noH', 'q*D<4', 'le1') [26761, 2879] rate 0.108
+FAIL b=416013 x=416010 q=1 tau=-8 D=1 c=2 sigma=104003 6|tau|qD^2/m=0.000
+FAIL b=175497 x=175494 q=1 tau=-8 D=1 c=2 sigma=21937 6|tau|qD^2/m=0.000
+FAIL b=913005 x=913002 q=1 tau=-8 D=1 c=2 sigma=228251 6|tau|qD^2/m=0.000
+FAIL b=75789 x=75786 q=1 tau=-8 D=1 c=2 sigma=18947 6|tau|qD^2/m=0.001
+FAIL b=733589 x=733586 q=1 tau=-8 D=1 c=2 sigma=183397 6|tau|qD^2/m=0.000
+FAIL b=101705 x=101702 q=1 tau=-8 D=1 c=2 sigma=12713 6|tau|qD^2/m=0.000
+FAIL b=476889 x=476886 q=1 tau=-8 D=1 c=2 sigma=59611 6|tau|qD^2/m=0.000
+FAIL b=805977 x=805974 q=1 tau=-8 D=1 c=2 sigma=100747 6|tau|qD^2/m=0.000
+FAIL b=58649 x=58646 q=1 tau=-8 D=1 c=2 sigma=7331 6|tau|qD^2/m=0.001
+FAIL b=689693 x=689690 q=1 tau=-8 D=1 c=2 sigma=172423 6|tau|qD^2/m=0.000
+FAIL b=261429 x=261426 q=1 tau=-8 D=1 c=2 sigma=65357 6|tau|qD^2/m=0.000
+FAIL b=35717 x=35714 q=1 tau=-8 D=1 c=2 sigma=8929 6|tau|qD^2/m=0.001
+FAIL b=91605 x=91602 q=1 tau=-8 D=1 c=2 sigma=22901 6|tau|qD^2/m=0.001
+FAIL b=554969 x=554966 q=1 tau=-8 D=1 c=2 sigma=69371 6|tau|qD^2/m=0.000
+FAIL b=72933 x=72930 q=1 tau=-8 D=1 c=2 sigma=18233 6|tau|qD^2/m=0.001
+FAIL b=297429 x=297426 q=1 tau=-8 D=1 c=2 sigma=74357 6|tau|qD^2/m=0.000
+FAIL b=756329 x=756326 q=1 tau=-8 D=1 c=2 sigma=94541 6|tau|qD^2/m=0.000
+FAIL b=564713 x=564710 q=1 tau=-8 D=1 c=2 sigma=70589 6|tau|qD^2/m=0.000
+FAIL b=59849 x=59846 q=1 tau=-8 D=1 c=2 sigma=7481 6|tau|qD^2/m=0.001
+FAIL b=139653 x=139650 q=1 tau=-8 D=1 c=2 sigma=34913 6|tau|qD^2/m=0.000
+FAIL b=875493 x=875490 q=1 tau=-8 D=1 c=2 sigma=218873 6|tau|qD^2/m=0.000
+FAIL b=806309 x=806306 q=1 tau=-8 D=1 c=2 sigma=201577 6|tau|qD^2/m=0.000
+FAIL b=63045 x=63042 q=1 tau=-8 D=1 c=2 sigma=15761 6|tau|qD^2/m=0.001
+FAIL b=796857 x=796854 q=1 tau=-8 D=1 c=2 sigma=99607 6|tau|qD^2/m=0.000
+FAIL b=522525 x=522522 q=1 tau=-8 D=1 c=2 sigma=130631 6|tau|qD^2/m=0.000
+FAIL b=49013 x=49010 q=1 tau=-8 D=1 c=2 sigma=12253 6|tau|qD^2/m=0.001
+FAIL b=270185 x=270182 q=1 tau=-8 D=1 c=2 sigma=33773 6|tau|qD^2/m=0.000
+FAIL b=45609 x=45606 q=1 tau=-8 D=1 c=2 sigma=5701 6|tau|qD^2/m=0.001
+FAIL b=764997 x=764994 q=1 tau=-8 D=1 c=2 sigma=191249 6|tau|qD^2/m=0.000
+FAIL b=152409 x=152406 q=1 tau=-8 D=1 c=2 sigma=19051 6|tau|qD^2/m=0.000

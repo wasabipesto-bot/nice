@@ -5,6 +5,49 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## XII15.E2 Conjecture 12: the unproved §13 of Theorem S's text tested on exact data (an experiment, not a result) (2026-12-16 04:02–05:36 UTC; eventeo; `PUSH24/XII15/exp2/`)
+
+- **Data:** every base to 2·10⁵ including 5 | m (a copy of the bridge with the 5 | m skip removed, validated against
+  exact big-integer ends), the long-end data to 10⁶ (5 ∤ m), families to 1.6·10⁷ (`RESULT.md` has the table of ranges).
+- **Observations:** no kill. Conjecture L holds from m = 784 (bases with a long end are 3P, 4P, 8P, 9P or 2^i·3^j);
+  Conjecture P holds (largest exception m = 768); the general-divisor wall holds at every tested centre, also with the
+  weaker hypothesis q·D ≥ 2; a second family of walls at half-integral centres appears in the data ([W-D½], not
+  proved); Law B′ is tight in seven classes. Of the four open items, G = 7 and the balanced semiprime cofactor look
+  like artefacts; the heavy-smooth family (2^i·3^j) is the one real obstacle.
+- **What it is not:** observations on exact data; nothing here is proved.
+
+## C12.42 Conjecture 12: Theorem S, a classification of long ends uniform in the factorisation of b − 1 (written, checked twice; it settles no new base by itself) (2026-12-16 01:39–04:07 UTC; ivory and eventeo; `PUSH24/XII15/`)
+
+- **Theorem S** (`PUSH24/XII15/PROOF.md` §0) with m = b − 1 and g = gcd(x², m): (a) for every m ≥ 10¹⁶, whatever its factorisation, every non-unit digit x with
+  an end J(x) or K(x) ≥ ⌈m/10⌉ has 2 ≤ g ≤ 9 and satisfies Q·x³ = g·m·A + τ with gcd(Q, A) = 1, τ ≠ 0 and
+  2Q + |τ|/g ≤ 10, and lies in one of 15 explicit classes (g; Q; |τ|) (11 when 5 ∤ m and m ≢ 2 mod 4), with no
+  exceptional digits; (b) for every m ≥ 2·10¹⁷ no unit digit has such an end (the proof includes a finite table of
+  17,656 residue classes computed exactly); (c) Theorem S′: the same at the bar 3m/40 for non-unit digits, m ≥ 10²⁰,
+  25 classes.
+- **Readings:** reading A (`READING-A.md`, written by the coordinator from the referee's returned text: the harness
+  refused the referee's own write; scripts in `readA/`) re-derived every ledger line with its own program and recomputed
+  the table: (a), (b), (c) PROVED AS STATED, no gap. Reading B (`READING-B.md`, `readB/`) hunted counterexamples on
+  adversarial bases and found none, and recomputed the table. The readings' corrections were applied (revision of
+  04:07; list at the end of `PROOF.md` and in `rev1216/`); two requested corrections were declined with reasons; no
+  statement or threshold changed.
+- **Origin:** the route came from an outside consultation as a sketch (the consultation files are not published); every lemma
+  was proved here, and the unit-digit part and the second pass are not the sketch's.
+- **What it does not give:** it does not settle conjecture 12 for any new base by itself: it classifies which digits can have a long end;
+  pairs of such digits, and the window between about 1.6·10⁷ and 10¹⁶, remain. Its §13 (end-length laws, the
+  general-divisor wall, Conjectures L and P) is NOT proved. The earlier uniform result (b − 1 ≥ 10^72,000, contributed)
+  is not superseded: it excludes nice two-run numbers outright there; this theorem is a structure statement from 10¹⁶.
+- **Trust:** written proof, checked twice; not in Lean; no human has read it.
+
+## XII15.E1 Conjecture 12: every end-passing pair for 1,001 ≤ m ≤ 10⁶ with 5 ∤ m, and how it is excluded (an experiment, not a result) (2026-12-16 01:49–02:37 UTC; eventeo; `PUSH24/XII15/exp1/`)
+
+- **Data:** 28,301 end-passing ordered pairs in 16,053 bases (5 ∤ m; the pair lists are the bridge's, every end
+  recomputed by own code with 0 disagreements; exhaustive own run to b = 20,000).
+- **Observations:** every pair occurs at m = G·P with G ∈ {3, 4, 6, 8, 9} and P the largest prime factor; above
+  m = 31,622 exactly 12 classes, all same-prime; every split is excluded by a collision between the two ends within
+  17·√m positions. The consultation's cross-end gap test is uninformative on real data (it fires only at m ≤ 1,432) and
+  is dropped.
+- **What it is not:** observations on exact data; nothing here is proved.
+
 ## C6R.4 Conjecture 6, constructive form: the pinned `Niceness.conj6constructive` is proved in Lean, unconditionally: `Conj6Full.conj6constructive`, audited (2026-12-15 21:01 – 2026-12-16 03:46 UTC; ivory and eventeo; `F6FULL/`)
 
 - **Statement:** `Conj6Full.conj6constructive : Niceness.conj6constructive`, the pinned constant itself. In ordinary
@@ -1380,14 +1423,15 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
 
 ## C12.14 Conjecture 12, bases without a large prime factor: the per-base cover check, measured; fails as a route, usable as a pre-filter (2026-12-14 13:36–14:50 UTC and two consultations; eventeo; `PUSH24/XII11/`, `ADVISOR/2026-12-14-c12smooth.md`, `ADVISOR/2026-12-14-c12smooth2.md`)
 
-- **Measured fact** (every base 1,001–10⁶, the all-digit runs; first consultation's log): 37,093 bases have a digit
+- **Measured fact** (every base 1,001–10⁶ with 5 ∤ m, 799,200 bases (the all-digit runs skip 5 | m; corrected 2026-12-16, see
+  below); first consultation's log): 37,093 bases have a digit
   with an end ≥ m/10, every one with m = G·P (P prime, G ∈ {3, 4, 6, 8, 9}) or m = 2^i·3^j (24 bases); every base
   with an end-passing pair has G ∈ {3, 4, 6, 8, 9}; the 27,031 bases with P(m) < m^(1/3) have no end-passing pair.
 - **What the cover check certifies** (`PROOF-NOTES.md`, Lemma 0, 1A, 1B, Theorem 2; **not independently checked**):
   per base, per class d = gcd(x³, m) of the digits with g ≤ 9, a pass at N = h − 6 proves that every digit of the
   class has a cube–cube collision in every h − 6 consecutive positions, so J ≤ h − 7 and K ≤ h − 1; if every class
   passes, the base has no nice two-run number (g ≥ 11 by the square period; g = 10 impossible).
-- **Soundness tests:** A1, every base 1,001–10⁶ (799,200 bases) against the 80,025 exact E lines: 0 violations;
+- **Soundness tests:** A1, every base 1,001–10⁶ with 5 ∤ m (799,200 bases) against the 80,025 exact E lines: 0 violations;
   B, 414 bases, 20,694,504 digits at their minimal windows: 0 violations (largest run/N* 0.40); Lemma 1A directly
   on 54 bases, 34,618 instances: 0 failures (the bound attained); `val_cover.py` against the C code: 0 mismatches.
 - **Coverage 10⁶ < b ≤ 10⁷** (7,200,000 bases): prime and G·P (G ≤ 9) 0 %; 2^i·3^j 0 %; the rest (5,568,270 bases)
@@ -1403,6 +1447,9 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
   divisor in about [30, √m/6].
 - **Since** (2026-12-15): the rows b − 1 = 3^e (e ≥ 16) and 4·3^j (j ≥ 29) are settled by contributed proofs
   (C12.35, C12.36). This entry's "fails as a route" concerned the per-base cover check, not those arguments.
+- **Correction** (2026-12-16): the long-end data behind the measured fact come from `PUSH24/XII6/bridge.c`, which skips every
+  base with 5 | m (they have no nice number at all, by the digit count modulo 5); "every base 1,001–10⁶" meant every base
+  with 5 ∤ m. In bases with 5 | m long ends of class (5; 1; 25) do occur (reading B of C12.42; XII15.E2).
 
 ## C12.13 Conjecture 12 for b = 9M + 1, M prime ≥ 10⁶: Theorems A, B, D and C, written and checked once, with computations; the bases 111,119 ≤ M ≤ 999,983 not run (2026-12-14 10:36–14:07 UTC; ivory and eventeo; `PUSH24/XII10/`)
 

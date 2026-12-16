@@ -1,0 +1,46 @@
+## an_fam: 47 digits with an end >= ceil(3m/40) (or >= h for elines), 23 bases with an end >= ceil(m/10)
+
+### Conjecture L (5∤m, m≢2 mod 4, end >= ceil(m/10)): 0 bases outside 'G·P, G∈{3,4,8,9}, or 2^i3^j'
+
+### Shapes of bases with a long end (congruence class, shape with G = 7-smooth part): count, largest m
+  congr-ok   smooth                       7  max m 2359296
+  congr-ok   4·P                          6  max m 15730292
+  congr-ok   8·P                          6  max m 15734296
+  congr-ok   3·P                          1  max m 5983491
+  m≡2(4)     smooth                       3  max m 3188646
+
+### Section 13.4 (1)/(2)/(3) for congruence-ok bases with a long end: {'(1)': 13, '(3)': 7}
+
+### Class membership (class = (g;Q;|τ|) of least 2Q+|τ|/g, Q<=13)
+  ends >= m/10 outside the 15 classes: 0 digits; largest m: 0
+  ends >= 3m/40 (complete bases only) outside the 25 classes: 0; largest m: 0
+
+### Law B ([W-D] corollary): exact end > bound
+  class representation: 0 violations among 22 digits with a usable D
+  any q<=12: 0 violations among 25
+  e / bound(class): max 1.0000, median 0.6269
+
+### Law A (non-rational-cube, g>=2): e/m > (g-2Q)/|τ|: 1 digits
+    m=294884 (2^2·73721) x=46478 e/m=0.08341 lawA=0.08333 cls=(4, 1, 24)
+  Law A excess max (e - αm)/√m by class: (4, 1, 24): 0.04 @ m=294884
+  same, m >= 10^5 only: (4, 1, 24): 0.04
+  Law B nearly tight (e/bound > 0.95): (class, shape, D): ((4, 1, 8), '8·P', 4): 6
+
+### Largest e/m by class and shape (m >= 10^4); entries: max e/m @ m [n digits]
+  (3, 1, 9)      3·P                  max 0.10509 @   5983491 [3]  (g-2Q)/|τ|=0.1111
+  (3, 1, 9)      6·P                  max 0.09524 @    976926 [1]  (g-2Q)/|τ|=0.1111
+  (3, 1, 9)      smooth               max 0.10719 @    393216 [2]  (g-2Q)/|τ|=0.1111
+  (4, 1, 8)      4·P                  max 0.12502 @    294884 [7]  (g-2Q)/|τ|=0.2500
+  (4, 1, 8)      8·P                  max 0.12502 @    299384 [7]  (g-2Q)/|τ|=0.2500
+  (4, 1, 24)     4·P                  max 0.08341 @    294884 [1]  (g-2Q)/|τ|=0.0833
+  (4, 1, 24)     8·P                  max 0.07836 @  15734296 [1]  (g-2Q)/|τ|=0.0833
+  (5, 1, 25)     5·P                  max 0.09104 @   2988065 [2]  (g-2Q)/|τ|=0.1200
+  (9, 1, 27)     smooth               max 0.11112 @    294912 [14]  (g-2Q)/|τ|=0.2593
+  (9, 2, 27)     9·P                  max 0.08778 @    295011 [3]  (g-2Q)/|τ|=0.1852
+  (9, 2, 54)     smooth               max 0.08447 @    236196 [6]  (g-2Q)/|τ|=0.0926
+
+### Pairs: 4 end-passing ordered pairs
+  ('', '4·P', True): 2
+  ('', '8·P', True): 2
+  pairs at m not of the form G·P (G∈{3,4,6,8,9}, P prime): 0; largest m 0
+  of them with m > 1,432: 0

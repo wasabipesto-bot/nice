@@ -1,0 +1,26 @@
+## an_ext: 0 digits with an end >= ceil(3m/40) (or >= h for elines), 0 bases with an end >= ceil(m/10)
+
+### Conjecture L (5∤m, m≢2 mod 4, end >= ceil(m/10)): 0 bases outside 'G·P, G∈{3,4,8,9}, or 2^i3^j'
+
+### Shapes of bases with a long end (congruence class, shape with G = 7-smooth part): count, largest m
+
+### Section 13.4 (1)/(2)/(3) for congruence-ok bases with a long end: {}
+
+### Class membership (class = (g;Q;|τ|) of least 2Q+|τ|/g, Q<=13)
+  ends >= m/10 outside the 15 classes: 0 digits; largest m: 0
+  ends >= 3m/40 (complete bases only) outside the 25 classes: 0; largest m: 0
+
+### Law B ([W-D] corollary): exact end > bound
+  class representation: 0 violations among 0 digits with a usable D
+  any q<=12: 0 violations among 0
+
+### Law A (non-rational-cube, g>=2): e/m > (g-2Q)/|τ|: 0 digits
+  Law A excess max (e - αm)/√m by class: 
+  same, m >= 10^5 only: 
+  Law B nearly tight (e/bound > 0.95): (class, shape, D): 
+
+### Largest e/m by class and shape (m >= 10^4); entries: max e/m @ m [n digits]
+
+### Pairs: 0 end-passing ordered pairs
+  pairs at m not of the form G·P (G∈{3,4,6,8,9}, P prime): 0; largest m 0
+  of them with m > 1,432: 0

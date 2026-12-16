@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-16 03:50 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-16 05:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -17,6 +17,8 @@ Updated 2026-12-16 03:50 UTC. To work on an item of section 2 or 3, first open a
   `contrib/lumen/smooth-interior`).**
 - **(e) Nothing is under check here now.** Pull requests 46 to 58 are checked and recorded (C12.35 to C12.41). Issues
   39, 41, 43, 45, 47, 49, 51, 53, 55 and 57 were delivered and are closed.
+- **(f) Conjecture 12, the layer above Theorem S (the walls, the theorem on single long ends, the pair theorem): in progress
+  here.** Theorem S itself: `PUSH24/XII15/` (C12.42).
 
 ### Contributed results
 
@@ -188,6 +190,8 @@ Updated 2026-12-16 03:50 UTC. To work on an item of section 2 or 3, first open a
   never been tested; Theorem U rests on it.
 - **(p) An all-digit exact run of one base inside Theorem U's range** (m ≈ 5·10⁷ or above; about 10¹² steps); the
   readings tested the classes and samples only.
+- **(q) A Lean formalisation of Theorem S** (`PUSH24/XII15/PROOF.md`, C12.42: the classification of long ends uniform in
+  the factorisation of b − 1; written, checked twice). The family b − 1 = 2^i·3^j as a whole is claimed (section 1(d)).
 
 ## 3. Wanted because it is independent
 

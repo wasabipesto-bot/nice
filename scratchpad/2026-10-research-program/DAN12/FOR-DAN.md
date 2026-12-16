@@ -1670,7 +1670,8 @@ with b − 1 prime it is within reach, by the computation in (1).
 
 **The per-base cover check for bases without a large prime factor (2026-12-14; measured; fails as a route, usable as a
 pre-filter; `PUSH24/XII11/`, `ADVISOR/2026-12-14-c12smooth.md`, `ADVISOR/2026-12-14-c12smooth2.md`).** Measured over
-every base 1,001–10⁶ (the all-digit runs): a digit with an end ≥ m/10 occurs only for m = G·P with P prime and G ∈ {3,
+every base 1,001–10⁶ with 5 ∤ m (the all-digit runs skip 5 | m, where no nice number exists; in those bases long ends of
+class (5; 1; 25) do occur): a digit with an end ≥ m/10 occurs only for m = G·P with P prime and G ∈ {3,
 4, 6, 8, 9}, or m = 2^i·3^j (24 bases); the 27,031 bases with largest prime factor below m^(1/3) have no end-passing
 pair. The cover check certifies, per base and per class of digits (g = gcd(x², m) ≤ 9), that every digit of the class
 has a cube–cube collision in every h − 6 consecutive positions (h = ⌈L/2⌉), so both ends are below h; if every class
@@ -1725,6 +1726,25 @@ of 0.107·m at i = 25); the surviving pairs have equal digits. i ≤ 22 lies ins
 now stand: 2^e: every e. 3^e: e ≥ 16 (e ≤ 15 inside the exact run to 16,000,000; e ≤ 12 already covered by the
 verification to 10⁶). 4·3^j: j ≥ 14 (j ≤ 13 inside the exact run). 9·2^i: i ≥ 21 (i ≤ 20 inside the exact run).
 3·2^i: i ≥ 23 (i ≤ 22 inside the exact run). Open: every other mixed row 2^i·3^j and smooth bases in general.
+
+**Theorem S: a classification of long ends uniform in the factorisation of b − 1 (written proof, checked twice,
+2026-12-16; `PUSH24/XII15/`; not in Lean).** With m = b − 1 and g = gcd(x², m): (a) for every m ≥ 10¹⁶, whatever its factorisation, every non-unit digit x with
+an end J(x) or K(x) ≥ ⌈m/10⌉ has 2 ≤ g ≤ 9 and satisfies Q·x³ = g·m·A + τ with gcd(Q, A) = 1, τ ≠ 0 and
+2Q + |τ|/g ≤ 10, and lies in one of 15 explicit classes (g; Q; |τ|) (11 when 5 ∤ m and m ≢ 2 mod 4), with no
+exceptional digits; (b) for every m ≥ 2·10¹⁷ no unit digit has such an end (the proof includes a finite table of
+17,656 residue classes computed exactly); (c) Theorem S′: the same at the bar 3m/40 for non-unit digits, m ≥ 10²⁰,
+25 classes. Two independent
+readings: one re-derived every ledger line with its own program and recomputed the table, the other hunted
+counterexamples on adversarial bases and found none; their corrections were applied and no statement or threshold
+changed. Origin: the route came from an outside consultation as a sketch (the consultation files are not published); every lemma
+was proved here, and the unit-digit part and the second pass are not the sketch's. **What it does not give:** it does not settle conjecture 12 for any new base by itself: it classifies which digits can have a long end;
+pairs of such digits, and the window between about 1.6·10⁷ and 10¹⁶, remain. Its §13 (end-length laws, the
+general-divisor wall, Conjectures L and P) is NOT proved. The earlier uniform result (b − 1 ≥ 10^72,000, contributed)
+is not superseded: it excludes nice two-run numbers outright there; this theorem is a structure statement from 10¹⁶. Two experiments on exact
+data (observations, not results): every end-passing pair for 1,001 ≤ m ≤ 10⁶ with 5 ∤ m occurs at m = G·P with
+G ∈ {3, 4, 6, 8, 9} and is excluded by a collision between the two ends within 17·√m positions; and the unproved §13
+survives every test to 2·10⁵ (including 5 | m) and on families to 1.6·10⁷, the heavy-smooth family 2^i·3^j being the
+one real obstacle. No human has read the proof.
 
 ## Conjecture 5 is proved in Lean (b₀ = 216; first 4096) and in writing (b₀ = 216; contributed, 20) by a construction; the analytic route stops at an open estimate (`F5/conj5/`, `PUSH24/V2/PROOF.md`, `PUSH24/V/PROOF.md`)
 
@@ -2024,5 +2044,5 @@ fourth, `PUSH24/V/knice/`, holds the conjecture-5 theorems F, V and the reductio
 `F12/conj12p/`, `F12B/conj12b/` and `F12C/conj12c/` hold the constructive conjecture 6 for k ≥ 36 (the explicit root; the
 pinned statement restricted to k ≥ 36, with a program), the kernel-checked witnesses, and conjecture 12 for prime b − 1 with b ≥ 2²⁴ and for every b ≥ 10^(10⁹) + 1, then 10^5,592,406 + 1;
 build notes for all twenty-seven packages are in `CONTRIBUTING.md`. The
-full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C5.8, C6W.6, C6A.3, C12.34, C6R.3, C12.35, C12.36, C6W.7, C12.37, C6W.8, C12.38, C12.39, C12.40, C6W.9, C6R.4, C12.41, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
+full record of each experiment is in `EXPERIMENTS.md` (by identifier; the main ones: LEAN7.1, LEAN610.6, LEAN610.10, LEANC.A, LEANC.C, LEANC.X, LADDER.1, LOW.1–LOW.3, BX.5, EDGE.1, CLT.1, C5.1, C5.2, C12.0–C12.18, C5.3, C5.4, C6.1, C6C.0, C6C.1, C6C.2, C6M.1, C6A.1, C6A.2, C6W.1, C6W.2, C6C.3, C6R.1, F12B.0, C12.19, C12.20, C12.21, C12.22, C6W.3, C5.5, C5.6, C12.23, C12.24, C6W.4, C6W.5, C12.25, C6E.1, C6E.2, C12.26, C5.7, CLT.2, C12.27, C6R.2, C12.28, C12.29, C12.30, C12.31, C12.32, C12.33, C5.8, C6W.6, C6A.3, C12.34, C6R.3, C12.35, C12.36, C6W.7, C12.37, C6W.8, C12.38, C12.39, C12.40, C6W.9, C6R.4, C12.41, XII15.E1, C12.42, XII15.E2, C8.2, CUBE.2, C10.0, C10.1, C10J.1, C10S.1, C10S3.1, C10F.1, C10D.1, C10B.1, C10U.1, C8.0, C8.1, CUBE.0, CUBE.1, C1.0, C7.1, BX.4, REP.0–REP.2).
 Conjecture 12: `DAN12/C12/SKETCH.md` (the reduction), `halfblock.c`, `NOTES.md`, `verify_director.py`.
