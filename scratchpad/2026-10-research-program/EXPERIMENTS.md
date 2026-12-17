@@ -94,6 +94,14 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **What stays open for conjecture 12:** (i) bases with 16,000,000 < b − 1 < 2·10¹⁷ outside the settled families and
   rows; (ii) the heavy-smooth family above 2·10¹⁷ outside the settled rows (the family 2^i·3^j as a whole claimed,
   issue 59). The prime-m run on eventeo (`xii6prime`) is now a cross-machine check only.
+   **Done 2026-12-17 05:45 UTC (coordinator):** the prime-m run finished (400 of 400 blocks); `merge.py` on eventeo: VERIFIED, 390,565
+   bases (b − 1 prime, 10⁶ < b − 1 < 6,880,923), no digit with an end ≥ L/2, 0 nice two-run words
+   (`PUSH24/XII6/runprime/MERGE.txt`). Cross-machine check (`PUSH24/XII6/runprime/crosscheck.py`, on eventeo): the
+   output lines of all 390,565 bases are byte-identical in the eventeo run and in the cluster run
+   (`PUSH24/XII6/runprime/CROSSCHECK.txt`: identical 390,565, different 0, missing 0). Same program on both
+   machines: this checks the machines and the run machinery, not the program. A random all-digit sample by the
+   different program (`c12pairs_e`, 150 random bases in 7,600,001 … 16,000,000, seed 20261217) was started on
+   eventeo at 05:44 UTC to close the gap named in the limits above; result at the next cycle.
 - **Cost:** cluster core-hours not recorded here; eventeo about 6.2 CPU-hours for the all-digit sample plus the merge.
 
 ## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)

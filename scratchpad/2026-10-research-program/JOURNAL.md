@@ -4,6 +4,15 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-17, 05:45 UTC: cycle 38: the cluster run to 16,000,000 and the base-32 count are in; two cross-checks run
+
+- **Since the last cycle (recorded at the time):** C12.44 (conjecture 12 verified in every base ≤ 16,000,000; cofactors d ≤ 10 closed for every prime, five rows closed for every exponent), C1.1 (base-32 count: no penalty at the last step, pooled with base 30), C12.43 checked a third time. A Manifold exchange on conjecture 12 read at the user's request: nothing new to us (note in the unsynced digest).
+- **This cycle:** the prime-m run on eventeo finished early; merged (VERIFIED, 390,565 bases, 0 nice) and compared base by base with the cluster run: identical at every base (`PUSH24/XII6/runprime/CROSSCHECK.txt`). Noted under C12.44.
+- **Running:** RC9, the full independent recount of conjecture 9 on the M4 (10,105 of 19,779 chunks at 05:42 UTC, every finished chunk equal to the published value; due about 16:15 UTC); a random all-digit sample of 150 bases above 7.6·10⁶ for C12.44 on eventeo (started 05:44 UTC, about 19 hours, five processes; hold file `keep-up.w51` stays until it ends).
+- **Watched repositories:** unchanged (`openai/math d8a83e9`, `anthropics/formal-math 6bb031d`, Dan's `58492d5`). Public queue: no pull request; issue 59 (claim) open. Draft #286: no comment, no review, main unchanged.
+- **Usage:** 58 % all-models, 57 % Fable at 05:42 UTC; nothing new is started on Fable this week; the week ends Sunday 2026-12-20 14:00 UTC.
+- **Next cycle (12-18):** collect RC9 and compare on eventeo; compare the random sample; one recorder round for both; the weekly literature sweep with `L7/WATCH.md` (re-clone Dan's repository, Manifold comments); then release eventeo.
+
 ## 2026-12-16, 05:46 UTC: cycle 37: the pinned constructive conjecture 6 in Lean; five rows and a uniform structure theorem for conjecture 12
 
 - **In Lean and audited since the last cycle:** C6W.6–C6W.9 (kernel-checked roots at k = 17–27), C6A.3 (the root property from k = 29), C6R.3 (the program part, conditionally) and **C6R.4: the pinned `Niceness.conj6constructive`, unconditionally** (`Conj6Full.conj6constructive`; for k < 36 a table of stored roots, for k ≥ 36 the explicit program; C = 5191, exponent 3; no human has checked it; nothing submitted to Dan). With `conj6`, both #6 statements are in Lean. Also C5.8 (#5 in Lean from b = 20).
