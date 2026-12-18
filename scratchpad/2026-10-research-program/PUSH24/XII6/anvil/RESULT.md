@@ -159,3 +159,12 @@ m ≥ 2·10¹⁷, so this is a consistency check, not a test of the theorem.
 `compare_full.py`, `extract_pairs.py`, `index_bases.py`, `sample.py`, `families.py`, `stats.py`, `find_class.py`,
 `thresholds.py`, `run_list.sh`). On eventeo only (`~/research/xii6anvil/`): the extracted run (`results/`), the
 per-base all-digit outputs (`work/full/`), `work/index.txt` (432,020 bases with lines).
+
+## Addendum (2026-12-18 08:46 UTC, by the research coordinator): a random all-digit sample above 7.6·10⁶
+
+Section 3 (A) had random bases with all digits only up to 7.6·10⁶. Added: 150 random bases in 7,600,001 … 16,000,000
+(b mod 5 ≠ 1, seed 20261217; `result/random150_bases.txt`), each run with all digits by `c12pairs_e brute` on eventeo
+(2026-12-17 05:44 → 2026-12-18 06:51 UTC, 122.1 core-hours) and compared with the run's lines by
+`result/code/compare_full.py`: **150 of 150 identical** (`result/random150_compare_final.txt`; five bases with long
+ends, one with an end-passing pair). The first limit of section 6 now reads: completeness on non-candidate digits
+was checked by an independent program at 355 bases (the 205 of (A) and these 150); elsewhere the run's sieve is trusted.

@@ -344,6 +344,12 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
    **Note (2026-12-18 05:25 UTC, updated 06:04 UTC):** 146 of the 150 random bases in 7,600,001 … 16,000,000 compared
    with the cluster run by `compare_full.py` at 05:54 UTC, 0 differences; four still running; the final count will be
    added by the coordinator.
+   **Final (2026-12-18 08:46 UTC, coordinator):** all 150 random bases finished (2026-12-17 05:44 → 2026-12-18 06:51 UTC on eventeo,
+   122.1 core-hours, five processes); `compare_full.py` against the cluster run: 150 compared, 0 differences (the same E
+   lines, the same pairs, the run's S line with nice = 0, bad = 0; five of the bases have long ends, one has an
+   end-passing pair). Files: `PUSH24/XII6/anvil/result/random150_bases.txt`, `random150_compare_final.txt`,
+   `random150_times.txt`. With this, random bases with the full all-digit treatment by the different program cover the
+   whole range 1,000,001 … 16,000,000 (7 up to 7.6·10⁶ in sample (A), 150 above); the trust label of C12.44 is unchanged.
 - **Cost:** cluster core-hours not recorded here; eventeo about 6.2 CPU-hours for the all-digit sample plus the merge.
 
 ## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)
