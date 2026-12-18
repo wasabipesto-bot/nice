@@ -1,0 +1,15 @@
+# m=28672 E=2581 Lp=26379 cap=26379 rec=860 skip=0 x=[1,28672)
+R 2052 g=16 eh=99 el=1796 ehf=0.00345 elf=0.06264
+R 6148 g=16 eh=1199 el=93 ehf=0.04182 elf=0.00324
+R 14332 g=16 eh=148 el=1796 ehf=0.00516 elf=0.06264
+R 14334 g=4 eh=84 el=1799 ehf=0.00293 elf=0.06274
+R 14340 g=16 eh=292 el=1796 ehf=0.01018 elf=0.06264
+R 15356 g=16 eh=217 el=941 ehf=0.00757 elf=0.03282
+R 22524 g=16 eh=1796 el=1796 ehf=0.06264 elf=0.06264
+R 24815 g=7 eh=594 el=1420 ehf=0.02072 elf=0.04953
+R 26620 g=16 eh=986 el=973 ehf=0.03439 elf=0.03394
+R 28203 g=7 eh=962 el=315 ehf=0.03355 elf=0.01099
+# tested=28671 skipped(m/g<=E-5)=0 reachE_hi=0 reachE_lo=0 reachLp_hi=0 reachLp_lo=0
+# max_hi=1796 (0.062640 m) at x=22524 ; max_lo=1799 (0.062744 m) at x=14334
+# hist of max(eh,el)/m in bins of 0.005: 11870 15666 1052 64 3 6 3 0 1 1 0 0 5 0 0 0 0 0 0 0 0
+# done

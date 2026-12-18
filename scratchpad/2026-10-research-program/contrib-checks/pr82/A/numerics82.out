@@ -1,0 +1,28 @@
+== thresholds ==
+i=22 m=29360128 E=2642412 L'=2701132 L=5872026 2(L'-1)=5402262 T=1321203 T/m=0.045000
+i=23 m=58720256 E=5284824 L'=5402264 L=11744052 2(L'-1)=10804526 T=2642409 T/m=0.045000
+i=24 m=117440512 E=10569647 L'=10804528 L=23488103 2(L'-1)=21609054 T=5284821 T/m=0.045000
+i=36 m=481036337152 E=43293270344 L'=44255343018 L=96207267431 2(L'-1)=88510686034 T=21646635169 T/m=0.045000
+i=43 m=61572651155456 E=5541538603992 L'=5664683906302 L=12314530231092 2(L'-1)=11329367812602 T=2770769301993 T/m=0.045000
+7*2^21+1=14680065, 7*2^22+1=29360129, 7*2^43=61572651155456, 7*2^44=123145302310912
+possible g <= 11: [1, 4, 7]
+d=1: cost at i=22 text form 0.459449 (Lemma 9 exact N_k, exact n2: 0.458144); max over 22..43 0.459449; claim table .460/.434/.487
+d=8: cost at i=22 text form 0.433462 (Lemma 9 exact N_k, exact n2: 0.416362); max over 22..43 0.433462; claim table .460/.434/.487
+d=7: cost at i=22 text form 0.486464 (Lemma 9 exact N_k, exact n2: 0.485478); max over 22..43 0.486464; claim table .460/.434/.487
+== frequency classes (structural enumeration on m = 7*2^22) ==
+d=1: odd-r N-set size 12 max 13 equals text formula: True; largest even r 448; max q = 2N 1790 (< 4dr)
+d=8: odd-r N-set size 98 max 111 equals text formula: True; largest even r 448; max q = 2N 14334 (< 4dr)
+d=7: odd-r N-set size 13 max 13 equals text formula: True; largest even r 512; max q = 2N 14334 (< 4dr)
+== inversion ==
+d=1: odd r=7: m*theta <= 144.87 <= 164; even r=448: |t| <= 6556.0 < 7400
+d=8: odd r=7: m*theta <= 144.87 <= 164; even r=448: |t| <= 6556.0 < 7400
+d=7: odd r=1: m*theta <= 40.03 <= 46; even r=512: |t| <= 8618.1 < 9700
+== section 3 ==
+d=1 D=14: M=m/14=2^21, P=524288, room 3P+2qD=1623012 <= E-6=2642406; 2eps=0.01411
+d=8 D=7: M=m/56=2^19, P=131072, room 3P+2qD=593906 <= E-6=2642406; 2eps=0.05646
+d=7 D=1: M=m/7=2^22, P=1048576, room 2P+2qD=2125822 <= E-6=2642406; 2eps=0.00925
+i=22: 7*1086500*(12+4/m) = 91266000 vs m=29360128: Cor 5(b) applies: False
+i=23: 7*1086500*(12+4/m) = 91266000 vs m=58720256: Cor 5(b) applies: False
+i=24: 7*1086500*(12+4/m) = 91266000 vs m=117440512: Cor 5(b) applies: True
+112*beta*9700 at i=22: 1086400.0370 < 1086500
+ALL CHECKS PASSED

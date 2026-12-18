@@ -1,0 +1,45 @@
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          12           0           2          14
+Fri Dec 18 01:09:58 PM UTC 2026
+'Lumen.Wall.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.left_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_halfTerm' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_far' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.double_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wall exit 0
+'Lumen.SevenDyadic.short_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SevenDyadic.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spacing exit 0
+'Lumen.SevenDyadic.short_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SevenDyadic.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SevenDyadic.at_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SevenDyadic.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.SevenDyadic.short_residue : ∀ (m Z k q H t P v : ℤ),
+  0 < m →
+    28 * P = m →
+      P % 2 = 0 →
+        Z % 2 = 1 →
+          2 ∣ t →
+            q * Z = m * H + t →
+              t * (2 * k + 2 * q - 1) + 2 * H = 4 * P * v →
+                Lumen.Wall.digit m (7 * Z) k ≠ Lumen.Wall.digit m (7 * Z) (k + 2 * q) →
+                  Lumen.Wall.digit m (7 * Z) (k + P) ≠ Lumen.Wall.digit m (7 * Z) (k + P + 2 * q) →
+                    ∃ A, A % 2 = 1 ∧ (2 * Z - m * A) % 4 = 2 ∧ m * |2 * Z - m * A| < 112 * (m + 1) * |t|
+Lumen.SevenDyadic.triple : ∀ (m X k P d N : ℤ),
+  0 < m →
+    Lumen.SevenDyadic.Bad (Lumen.Wall.scale m) (m + 1) d (Lumen.Wall.raw m X k) →
+      Lumen.SevenDyadic.Bad (Lumen.Wall.scale m) (m + 1) d (Lumen.Wall.raw m X (k + P)) →
+        Lumen.SevenDyadic.Bad (Lumen.Wall.scale m) (m + 1) d (Lumen.Wall.raw m X (k + 2 * P)) →
+          14 * |d| < Lumen.Wall.scale m → 7 * (m + 1) * X * P ^ 2 = m * N → 7 ∣ N
+Lumen.SevenDyadic.at_wall : ∀ (m X q D N ζ τ k v : ℤ),
+  m = D * N →
+    q * X = m * ζ + τ →
+      τ * (2 * k + 2 * q * D - 1) + 2 * ζ = N * v →
+        Lumen.Wall.digit m X k ≠ Lumen.Wall.digit m X (k + 2 * q * D) →
+          Lumen.SevenDyadic.Bad (Lumen.Wall.scale m) (m + 1) (2 * Lumen.Wall.drift m D τ) (Lumen.Wall.raw m X k)
+Axioms82 exit 0
+Fri Dec 18 01:10:12 PM UTC 2026

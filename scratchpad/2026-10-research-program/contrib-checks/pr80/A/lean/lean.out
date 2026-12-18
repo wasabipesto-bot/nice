@@ -1,0 +1,81 @@
+=== Wall start 13:05:25 avail_GB 14
+'Lumen.Wall.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.left_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_halfTerm' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_far' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.double_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Wall exit 0 13:05:32
+=== Short start 13:05:32 avail_GB 14
+'Lumen.SixClasses.small_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Short exit 0 13:05:36
+=== Scaled start 13:05:36 avail_GB 14
+'Lumen.SixClasses.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Scaled exit 0 13:05:41
+=== AxCheck start 13:05:41 avail_GB 14
+scaled : ∀ (m X D g H B t s v f c : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          X = m * B + g * t →
+            g * t * (s - 1) + 2 * B = g * H * v →
+              parity s 1 D v →
+                1 ≤ f →
+                  f % 2 = s % 2 →
+                    5 ≤ c →
+                      c % 2 = 1 →
+                        2 * (c + 2) ^ 2 ≤ H →
+                          2 * f * |t| * (m + 1) ≤ c * m →
+                            ¬H ∣ f ^ 2 * t * D →
+                              ∃ r,
+                                1 ≤ r ∧
+                                  r ≤ c ∧
+                                    r % 2 = 1 ∧
+                                      (digit m X (left s 1 D (f * r)) = digit m X (right s 1 D (f * r)) ∨
+                                        digit m X (left s 1 D (3 * (f * r))) = digit m X (right s 1 D (3 * (f * r))))
+small_four : ∀ (m X A e H D z w a : ℤ),
+  X = 2 * m * A + 8 * e →
+    e = 1 ∨ e = -1 →
+      m = 4 * D * H →
+        7 ≤ H →
+          4 * z = 1 + H * w →
+            H ≤ 255 →
+              16000000 < m → ∃ l, a ≤ l ∧ l < l + 2 * D ∧ 500 * (l + 2 * D - a) < 49 * m ∧ Z m X l = Z m X (l + 2 * D)
+scale_choice : ∀ (H a c : ℤ),
+  5 ≤ c → c % 2 = 1 → 2 * (c + 2) ^ 2 ≤ H → ¬H ∣ a → ∃ r, 1 ≤ r ∧ r ≤ c ∧ r % 2 = 1 ∧ far H (r ^ 2 * a) (c * r)
+hit : ∀ (f : ℤ → ℤ) (D C w : ℤ),
+  0 < C →
+    30 * C ≤ D →
+      (∀ (i : ℤ), f (i + 1) - f i ≡ w + i * C [ZMOD D]) →
+        ∃ i, 0 ≤ i ∧ 6 * (i * C) ≤ 7 * D ∧ 0 < f i % D ∧ 5 * (f i % D) ≤ 2 * D
+criterion : ∀ (m X q D N ζ τ s t i j n p : ℤ),
+  0 < m →
+    m = D * N →
+      q * X = m * ζ + τ →
+        τ * (s - 1) + 2 * ζ = N * t →
+          parity s q D t →
+            i % 2 = s % 2 →
+              j % 2 = s % 2 →
+                0 ≤ i →
+                  0 ≤ j →
+                    2 * n = j - i →
+                      2 * p = i + j →
+                        far (scale m) (omegaNum m q D τ n p - m ^ 3 * halfTerm m q D ζ τ s t n p) (p * |drift m D τ|) →
+                          digit m X (left s q D i) = digit m X (right s q D i) ∨
+                            digit m X (left s q D j) = digit m X (right s q D j)
+def Lumen.SixClasses.Z : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.SixClasses.raw m X k / (2 * m ^ 3) % (m + 1)
+def Lumen.Wall.digit : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.Wall.raw m X k / scale m % (m + 1)
+'Lumen.SixClasses.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SixClasses.small_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SixClasses.scale_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SixClasses.choose_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SixClasses.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== AxCheck exit 0 13:05:43
+=== all done

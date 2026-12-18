@@ -1,0 +1,14 @@
+m=481036337152 x=122067316497 x mod 14=7 y=x/7=17438188071 g=7 E=43293270344 L'=44255343018
+list rule: N=1: 49*N*y^3 = 7 (mod m)
+list rule: N=2: 49*N*y^3 = 14 (mod m)
+list rule: N=3: 49*N*y^3 = 21 (mod m)
+list rule: N=4: 49*N*y^3 = 28 (mod m)
+list rule: N=5: 49*N*y^3 = 35 (mod m)
+list rule: N=6: 49*N*y^3 = 42 (mod m)
+contribution: C(-44016364159) = 405316056495, S(33192808717) = 405316056495, equal True, binomial recheck in L'-window True; cube digit j=44016364158, square digit p=33192808717: low end <= 44016364158 = 0.091503 m; in E-window: False
+mine: C(-44132929826) = 411430717810, S(2437692272) = 411430717810, equal True, binomial recheck in L'-window True; cube digit j=44132929825, square digit p=2437692272: low end <= 44132929825 = 0.091746 m; in E-window: False
+one i=36 x=122067316497 side=-1 bound=E l=43293270344: None recheck False
+
+real	0m4.901s
+user	0m4.881s
+sys	0m0.020s

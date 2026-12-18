@@ -1,0 +1,18 @@
+rank lemma: windows tested 279778
+  max 4G1G2G3/(Z L^3) = 0.2559375 (229320, 50889)
+  max 27G1..G4/(Z L^6) = 0.0012400096893310547 (9172800, 5584761)
+  small-L tightness (L=4): [(0.75, (12, 0))]
+5.1: min over H<=10560 (gcd(H,30)=1) of ceil(M/(9H))/(7000H) = 1.2813163990096466 at H = 10559
+5.1: 63000*10560^2 = 7025356800000 < M: True ; largest H with 63000H^2<=M: 11952
+5.1: 9*7000*10560^2 = 7025356800000
+5.1: 512*216 = 110592 <= 2*63000 : True
+5.1: span H + 7R/3 < m/20 at m = M for all 7<=H<=10560: True
+5.2: isqrt(M) = 3000000 (3e6 exactly: True )
+5.2: S=2R^2<= 882 ; S/N<1/380: True ; 24S+12+8/M<N: True ; 9S/N<.024: True ; 9*98/N<.0003: True 147/500000 ; 400/N<.01: True ; 2N+m/18<m/16-5: True ; 4(N-S)(N-2S)>m: True ; 3S+N<100N-5: True
+5.2: (.5294/mu)^2 cap from ledger must be < 22 (see ledger.out)
+5.3: least i with 7*2^i >= M: 41 15393162788864 ; 7*2^(i0-1) = 7696581394432
+5.3: 49(.098-23/M) = 4.801999999874778 > 4: True
+5.3: 245(.083-7/M) = 20.334999999809444 > 7
+5.3: alpha+beta=.2: True ; 1/16+4/M<beta: True ; 2*.0424+7/M<beta: True
+5.3: 5a^3 mod 7m with a^3 = +-49: 5*49 = 245
+synthesis: M/9 = 1000000000000 > 44,184,955: True ; M >= 1.02e10: True

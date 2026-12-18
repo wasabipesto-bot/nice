@@ -1,0 +1,14 @@
+check82.py
+selftest labels tested 40768 mismatches 0
+gentest i=8: generator 1238 brute 1238 equal True
+gentest i=10: generator 3095 brute 3095 equal True
+gentest i=12: generator 7325 brute 7325 equal True
+gentest i=14: generator 13502 brute 13502 equal True
+gentest i=12: generator 5331 brute 5331 equal True
+gentest i=14: generator 5364 brute 5364 equal True
+gentest i=16: generator 5364 brute 5364 equal True
+i=24 listed=5364 rows(d1,d8,d7,(2)-only)=(1062, 4248, 54, 0) E=10569647 L'=10804528 sq=10726 cc=2 needL'=[] uncertified_at_L'=[] cc_ends=2 g4cc=2 g7cc=0 hash=10114112550133146492
+
+real	0m1.135s
+user	0m1.127s
+sys	0m0.008s

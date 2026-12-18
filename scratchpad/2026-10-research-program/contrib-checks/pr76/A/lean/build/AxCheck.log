@@ -1,0 +1,25 @@
+'Lumen.Ranks.rankThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Ranks.rankFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.RankHit.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.RankHit.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.RankHit.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.RankHit.nine : ∀ (m X y A e H R z w a : ℤ),
+  Lumen.RankHit.classes m X A e →
+    e = 1 ∨ e = -1 →
+      X = 27 * y ^ 3 →
+        m = 9 * R * H →
+          7 ≤ H →
+            6 * z = 1 + H * w →
+              7000 * H ≤ R →
+                2 ∣ R ∨ 3 ∣ R →
+                  (2 ∣ R → ¬2 ∣ X) →
+                    ∃ l,
+                      a ≤ l ∧
+                        l < l + 2 * R ∧
+                          20 * (l + 2 * R - a) < m ∧ Lumen.RankHit.Z m X l = Lumen.RankHit.Z m X (l + 2 * R)
+Lumen.Ranks.rankFour : ∀ (m a b c d x y z t L : ℤ),
+  0 < m →
+    a ∣ m →
+      b ∣ m →
+        c ∣ m →
+          d ∣ m → a ∣ x → b ∣ y → c ∣ z → d ∣ t → x < y → y < z → z < t → t - x ≤ L → 27 * (a * b * c * d) ≤ m * L ^ 6

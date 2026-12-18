@@ -1,0 +1,44 @@
+== §4 projection rows
+g=3 Q 8..60 t 1..13: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 39000e-6 cost <= 34295.376e-6 ratio 1.1371795 least M ~ 6.21e+12
+g=3 Q 1..60 t 14..300: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 135000e-6 cost <= 37714.35e-6 ratio 3.5795393 least M ~ 4.847e+11
+g=4 Q 8..60 t 1..13: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 52000e-6 cost <= 41157.356e-6 ratio 1.2634437 least M ~ 4.502e+12
+g=4 Q 1..60 t 14..300: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 180000e-6 cost <= 40998.926e-6 ratio 4.3903589 least M ~ 2.8e+11
+g=7 Q 8..60 t 1..13: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 91000e-6 cost <= 30340.496e-6 ratio 2.9992917 least M ~ 3.728e+11
+g=7 Q 1..60 t 14..300: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 315000e-6 cost <= 35667.074e-6 ratio 8.8316749 least M ~ 6.04e+10
+g=8 Q 8..60 t 1..13: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 104000e-6 cost <= 29984.397e-6 ratio 3.4684706 least M ~ 2.542e+11
+g=8 Q 1..60 t 14..300: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 360000e-6 cost <= 35085.142e-6 ratio 10.260754 least M ~ 4.312e+10
+g=9 Q 8..60 t 1..13: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 117000e-6 cost <= 35002.115e-6 ratio 3.3426552 least M ~ 2.623e+11
+g=9 Q 1..60 t 14..300: {'sU': True, 'plat': True, 'sP': True, 'T': True} margin 405000e-6 cost <= 39274.095e-6 ratio 10.312141 least M ~ 3.603e+10
+g=3 Q 1..7 t 9..13: {'sU': True, 'plat': True, 'sP': True, 'T': True} D=0.183 p-c=0.185 margin 45000e-6 cost <= 16750.513e-6 ratio 2.6864848 least M ~ 9.19e+11
+g=4 Q 3..7 t 6..13: {'sU': True, 'plat': True, 'sP': True, 'T': True} D=0.28266667 p-c=0.29 margin 30000e-6 cost <= 19914.243e-6 ratio 1.5064594 least M ~ 3.305e+12
+g=9 Q 3..7 t 9..13: {'sU': True, 'plat': True, 'sP': True, 'T': True} D=0.195 p-c=0.3 margin 300000e-6 cost <= 17136.151e-6 ratio 17.506849 least M ~ 1.017e+10
+
+== §4 zero-mode rows (.085g,.014g,.89,.035,.0005,.001), Q+ = 7, t+ = 13
+g=3: pairs 13; zero mode 28050e-6; cost <= 16565.64e-6; J = 47; (4) value 3949861730724 < M: True; supports U True; failures []
+g=4: pairs 19; zero mode 37400e-6; cost <= 17725.183e-6; J = 27; (4) value 2050225369920 < M: True; supports U True; failures []
+g=7: pairs 6; zero mode 65450e-6; cost <= 17025.136e-6; J = 11; (4) value 1042268491264 < M: True; supports U True; failures []
+g=8: pairs 6; zero mode 74800e-6; cost <= 16771.207e-6; J = 10; (4) value 1280767488000 < M: True; supports U True; failures []
+g=9: pairs 13; zero mode 84150e-6; cost <= 18725.656e-6; J = 9; (4) value 1445514205590 < M: True; supports U True; failures []
+total pairs 57
+
+== §5.2 (4;2;16), (.35,.049,.655,.03,.002,.002), Q=2, t=4 (units of g)
+checks {'sU': True, 'plat': True, 'sP': True, 'T': True} D=0.624 p-c=0.625; zero 120750e-6 cost <= 7229.4815e-6; mu >= 0.11352052; sqrt(r)|ln| <= 4.6634741; r <= 21 on |ln| = 1; (4) at J=5: 8192000
+least M with r <= 21 still forced ~ 7.123e+12
+sweep at N = 3e6, S = 882: S/N = 0.000294 < 1/380 = 0.00263: True; 24S+12 < N: True; 28S+12 < N: True; N > 4S: True; 9S/N = 0.002646 (< .024); R=7: 9*98/N = 0.000294; 400/N = 0.000133
+
+== §5.3 sevens, d- = d+ = 7
+M = 9000000000000: lambda (pi^2 -> 10) = 0.023828734, with pi bound 0.023830925
+  extraction: margin 4765.7468e-6 (claimed 4765); cost <= 1466.446e-6 (claimed 1476); ratio 3.2498618
+  alpha t=7: margin 44000e-6 (claimed 44000); cost <= 18947.647e-6 (claimed 19017); ratio 2.3221881
+  beta Q=3 t=7: margin 40000e-6 (claimed 40000); cost <= 22832.67e-6 (claimed 23032); ratio 1.7518757
+  beta Q>=4 / t>=14: margin 70000e-6 (claimed 70000); cost <= 67161.62e-6 (claimed 67473); ratio 1.0422619
+  cross g=1,4: margin 30000e-6 (claimed 30000); cost <= 22494.465e-6 (claimed 22542); ratio 1.3336614
+  interior: margin 70000e-6 (claimed 70000); cost <= 21326.996e-6 (claimed 21368); ratio 3.2822251
+M = 15393162788864: lambda (pi^2 -> 10) = 0.023828734, with pi bound 0.023830925
+  extraction: margin 4765.7468e-6 (claimed 4765); cost <= 1245.2941e-6 (claimed 1476); ratio 3.827005
+  alpha t=7: margin 44000e-6 (claimed 44000); cost <= 14816.796e-6 (claimed 19017); ratio 2.9696029
+  beta Q=3 t=7: margin 40000e-6 (claimed 40000); cost <= 18153.456e-6 (claimed 23032); ratio 2.2034372
+  beta Q>=4 / t>=14: margin 70000e-6 (claimed 70000); cost <= 53766.419e-6 (claimed 67473); ratio 1.3019279
+  cross g=1,4: margin 30000e-6 (claimed 30000); cost <= 17511.359e-6 (claimed 22542); ratio 1.7131737
+  interior: margin 70000e-6 (claimed 70000); cost <= 16479.733e-6 (claimed 21368); ratio 4.2476416
+7*2^40 = 7696581394432 < M0; 7*2^41 = 15393162788864

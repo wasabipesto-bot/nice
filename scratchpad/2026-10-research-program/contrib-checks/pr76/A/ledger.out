@@ -1,0 +1,94 @@
+== first pass ==
+L1 g=1                       margin=    1314.790ppm cost=[   1203.829,   1251.136]ppm ratio=[1.050877,1.092173] OK Mfail~7.7050e+12
+L1 g=1 rank3-only (should fail) margin=    1314.790ppm cost=[   1439.006,   1487.629]ppm ratio=[0.883815,0.913679] FAIL
+L1 g=3                       margin=    3944.369ppm cost=[   1584.225,   1620.831]ppm ratio=[2.433548,2.489778] OK Mfail~5.6465e+11
+L1 g=4                       margin=    5259.159ppm cost=[   2101.765,   2144.485]ppm ratio=[2.452411,2.502259] OK Mfail~5.3877e+11
+L1 g=7                       margin=    9203.528ppm cost=[   1903.463,   1936.934]ppm ratio=[4.751596,4.835150] OK Mfail~6.1345e+10
+L1 g=8                       margin=   10518.318ppm cost=[   1853.794,   1886.007]ppm ratio=[5.577031,5.673941] OK Mfail~3.5894e+10
+L1 g=9                       margin=   11833.108ppm cost=[   2500.736,   2541.443]ppm ratio=[4.656059,4.731850] OK Mfail~6.2168e+10
+t=15s
+== units, pass 2 ==
+U 24..60 x 1..13             margin=   34000.000ppm cost=[  19285.047,  19557.110]ppm ratio=[1.738498,1.763024] OK Mfail~2.0818e+12 D+2g/M slack=3.750e-03
+U 13..23 x 1..13             margin=   24000.000ppm cost=[  13441.483,  13663.362]ppm ratio=[1.756522,1.785517] OK Mfail~2.2126e+12 D+2g/M slack=1.923e-03
+U 8..12 x 1..13              margin=   17000.000ppm cost=[  13148.041,  13457.436]ppm ratio=[1.263242,1.292968] OK Mfail~4.9985e+12 D+2g/M slack=1.000e-03
+U 1..60 x 14..300            margin=   45000.000ppm cost=[  35668.547,  35952.061]ppm ratio=[1.251667,1.261616] OK Mfail~5.4119e+12 D+2g/M slack=1.000e-03
+U (4,4)                      margin=   13198.000ppm cost=[  11203.565,  11822.837]ppm ratio=[1.116314,1.178018] OK Mfail~6.7034e+12 D+2g/M slack=1.000e-06
+U 5..7 x 5..7                margin=   20000.000ppm cost=[   9127.184,   9356.160]ppm ratio=[2.137629,2.191256] OK Mfail~1.3658e+12 D+2g/M slack=1.000e-03
+U line 1..7 x 1..13          margin=   44000.000ppm cost=[  12871.869,  13469.090]ppm ratio=[3.266739,3.418307] OK Mfail~3.4257e+11 D+2g/M slack=1.000e-03
+  mu = 0.03053090981362885  .5294/mu = 17.3398042584266  J=18 ok: True  (4): True
+U slope (1,8)                margin=   48961.700ppm cost=[   8949.882,   9094.983]ppm ratio=[5.383374,5.470653] OK Mfail~2.3961e+11 D+2g/M slack=1.000e-03
+t=20s
+== unit diagonal ==
+diag Q=1 (1)                 margin=   47657.493ppm cost=[   5066.729,   5469.994]ppm ratio=[8.712531,9.405969] OK Mfail~1.6765e+10 D+2g/M slack=1.000e-04
+  Q=1 mu=0.042187 Lambda_up=0.137340 cap=10
+  diag Q=1 r=1               margin=   47657.493ppm cost=[  93595.779,  93650.390]ppm ratio=[0.508887,0.509184] FAIL survives
+  diag Q=1 r=2               margin=   47657.493ppm cost=[  67596.267,  67651.205]ppm ratio=[0.704459,0.705031] FAIL survives
+  diag Q=1 r=3               margin=   47657.493ppm cost=[  62571.930,  62627.121]ppm ratio=[0.760972,0.761643] FAIL survives
+  diag Q=1 r=4               margin=   47657.493ppm cost=[  48558.483,  48613.885]ppm ratio=[0.980327,0.981445] FAIL survives
+  diag Q=1 r=5               margin=   47657.493ppm cost=[  46838.585,  46894.174]ppm ratio=[1.016277,1.017484] OK Mfail~2.8271e+12 excluded
+  diag Q=1 r=6               margin=   47657.493ppm cost=[  45293.320,  45349.078]ppm ratio=[1.050903,1.052197] OK Mfail~7.9375e+11 excluded
+  diag Q=1 r=7               margin=   47657.493ppm cost=[  38057.161,  38113.075]ppm ratio=[1.250424,1.252261] OK Mfail~7.7575e+10 excluded
+  diag Q=1 r=8               margin=   47657.493ppm cost=[  34764.107,  34820.165]ppm ratio=[1.368675,1.370882] OK Mfail~4.5134e+10 excluded
+  diag Q=1 r=9               margin=   47657.493ppm cost=[  36973.547,  37029.741]ppm ratio=[1.287006,1.288962] OK Mfail~6.4135e+10 excluded
+  diag Q=1 r=10              margin=   47657.493ppm cost=[  33934.142,  33990.465]ppm ratio=[1.402084,1.404411] OK Mfail~4.0387e+10 excluded
+diag Q=2 (1)                 margin=   73977.213ppm cost=[   7944.757,   8362.138]ppm ratio=[8.846687,9.311451] OK Mfail~3.5213e+10 D+2g/M slack=1.000e-04
+  Q=2 mu=0.065615 Lambda_up=0.174053 cap=7
+  diag Q=2 r=1               margin=   73977.213ppm cost=[ 104853.123, 104921.528]ppm ratio=[0.705072,0.705532] FAIL survives
+  diag Q=2 r=2               margin=   73977.213ppm cost=[  87104.887,  87174.510]ppm ratio=[0.848611,0.849289] FAIL survives
+  diag Q=2 r=3               margin=   73977.213ppm cost=[  71129.627,  71200.182]ppm ratio=[1.039003,1.040034] OK Mfail~2.3306e+12 excluded
+  diag Q=2 r=4               margin=   73977.213ppm cost=[  64995.419,  65066.762]ppm ratio=[1.136943,1.138191] OK Mfail~5.3849e+11 excluded
+  diag Q=2 r=5               margin=   73977.213ppm cost=[  50119.160,  50191.197]ppm ratio=[1.473908,1.476027] OK Mfail~1.0578e+11 excluded
+  diag Q=2 r=6               margin=   73977.213ppm cost=[  58804.641,  58877.305]ppm ratio=[1.256464,1.258017] OK Mfail~2.3340e+11 excluded
+  diag Q=2 r=7               margin=   73977.213ppm cost=[  43841.237,  43914.477]ppm ratio=[1.684575,1.687389] OK Mfail~6.9846e+10 excluded
+diag Q=3 (1)                 margin=   81779.130ppm cost=[   9302.651,   9672.402]ppm ratio=[8.454894,8.790949] OK Mfail~5.2259e+10 D+2g/M slack=4.333e-04
+  Q=3 mu=0.072107 Lambda_up=0.165859 cap=5
+  diag Q=3 r=1               margin=   81779.130ppm cost=[  94340.176,  94417.783]ppm ratio=[0.866141,0.866854] FAIL survives
+  diag Q=3 r=2               margin=   81779.130ppm cost=[  79376.633,  79456.049]ppm ratio=[1.029237,1.030267] OK Mfail~3.7588e+12 excluded
+  diag Q=3 r=3               margin=   81779.130ppm cost=[  65648.704,  65729.507]ppm ratio=[1.244177,1.245708] OK Mfail~3.9567e+11 excluded
+  diag Q=3 r=4               margin=   81779.130ppm cost=[  61281.770,  61363.743]ppm ratio=[1.332695,1.334477] OK Mfail~2.6925e+11 excluded
+  diag Q=3 r=5               margin=   81779.130ppm cost=[  49077.308,  49160.312]ppm ratio=[1.663519,1.666333] OK Mfail~1.2109e+11 excluded
+t=24s
+== nonunits ==
+g=3 8..60 x 1..13            margin=   39000.000ppm cost=[  33955.693,  34447.551]ppm ratio=[1.132156,1.148556] OK Mfail~6.2853e+12 D+2g/M slack=3.750e-03
+g=3 1..60 x 14..300          margin=  135000.000ppm cost=[  37578.498,  37778.681]ppm ratio=[3.573444,3.592480] OK Mfail~4.8593e+11 D+2g/M slack=3.000e-03
+g=3 1..7 x 9..13             margin=   45000.000ppm cost=[  16633.519,  16804.244]ppm ratio=[2.677895,2.705381] OK Mfail~9.2385e+11 D+2g/M slack=2.000e-03
+g=3 noncube (13 pairs)       margin=   28050.000ppm cost=[  16493.026,  16600.058]ppm ratio=[1.689753,1.700719] OK Mfail~6.9876e+12 maxD=0.6120 J=47 (4)lhs=3.950e+12<M:True keep-cubes=[False]
+g=4 8..60 x 1..13            margin=   52000.000ppm cost=[  40773.631,  41332.313]ppm ratio=[1.258096,1.275334] OK Mfail~4.5552e+12 D+2g/M slack=5.000e-03
+g=4 1..60 x 14..300          margin=  180000.000ppm cost=[  40845.569,  41071.325]ppm ratio=[4.382620,4.406843] OK Mfail~2.8061e+11 D+2g/M slack=4.000e-03
+g=4 3..7 x 6..13             margin=   30000.000ppm cost=[  19760.520,  19984.405]ppm ratio=[1.501171,1.518179] OK Mfail~3.3282e+12 D+2g/M slack=7.333e-03
+g=4 noncube (19 pairs)       margin=   37400.000ppm cost=[  17652.216,  17758.460]ppm ratio=[2.106038,2.118714] OK Mfail~5.1716e+12 maxD=0.8160 J=27 (4)lhs=2.050e+12<M:True keep-cubes=[True, False, True]
+g=7 8..60 x 1..13            margin=   91000.000ppm cost=[  30090.984,  30455.963]ppm ratio=[2.987921,3.024162] OK Mfail~3.7571e+11 D+2g/M slack=8.750e-03
+g=7 1..60 x 14..300          margin=  315000.000ppm cost=[  35547.310,  35724.524]ppm ratio=[8.817472,8.861430] OK Mfail~6.0502e+10 D+2g/M slack=7.000e-03
+g=7 noncube (6 pairs)        margin=   65450.000ppm cost=[  16976.350,  17047.000]ppm ratio=[3.839385,3.855364] OK Mfail~2.6429e+12 maxD=0.5443 J=11 (4)lhs=1.042e+12<M:True keep-cubes=[False]
+g=8 8..60 x 1..13            margin=  104000.000ppm cost=[  29765.297,  30084.040]ppm ratio=[3.456982,3.494002] OK Mfail~2.5586e+11 D+2g/M slack=1.000e-02
+g=8 1..60 x 14..300          margin=  360000.000ppm cost=[  34968.571,  35141.036]ppm ratio=[10.244433,10.294959] OK Mfail~4.3167e+10 D+2g/M slack=8.000e-03
+g=8 noncube (6 pairs)        margin=   74800.000ppm cost=[  16725.656,  16791.654]ppm ratio=[4.454594,4.472171] OK Mfail~2.4042e+12 maxD=0.4240 J=10 (4)lhs=1.281e+12<M:True keep-cubes=[True]
+g=9 8..60 x 1..13            margin=  117000.000ppm cost=[  34761.152,  35114.075]ppm ratio=[3.331997,3.365826] OK Mfail~2.6408e+11 D+2g/M slack=1.125e-02
+g=9 1..60 x 14..300          margin=  405000.000ppm cost=[  39126.124,  39345.070]ppm ratio=[10.293539,10.351140] OK Mfail~3.6076e+10 D+2g/M slack=9.000e-03
+g=9 3..7 x 9..13             margin=  300000.000ppm cost=[  17034.625,  17182.430]ppm ratio=[17.459696,17.611189] OK Mfail~1.0187e+10 D+2g/M slack=1.050e-01
+g=9 noncube (13 pairs)       margin=   84150.000ppm cost=[  18670.734,  18749.535]ppm ratio=[4.488111,4.507054] OK Mfail~2.6393e+12 maxD=0.7999 J=9 (4)lhs=1.446e+12<M:True keep-cubes=[True, False, False, True, False]
+t=26s
+== 5.2 fours ==
+four Q=2 t=4 zero            margin=  120750.000ppm cost=[   7146.918,   7266.164]ppm ratio=[16.618122,16.895395] OK Mfail~8.1199e+09 D+2g/M slack=1.000e-03
+  .5294/mu = 4.6649815419959  r cap (squared) = 21.762052787162443  J=5: True  (4): True
+== 5.3 sevens ==
+7 extraction                 margin=    4765.747ppm cost=[   1450.803,   1473.062]ppm ratio=[3.235265,3.284903] OK Mfail~2.1027e+11
+7 alpha t=7                  margin=   44000.000ppm cost=[  18840.222,  19001.666]ppm ratio=[2.315586,2.335429] OK Mfail~1.4833e+12
+7 beta Q=3 t=7               margin=   40000.000ppm cost=[  22650.369,  22919.960]ppm ratio=[1.745204,1.765976] OK Mfail~2.5093e+12
+7 beta Q>=4 t=7              margin=   70000.000ppm cost=[  66870.845,  67329.822]ppm ratio=[1.039658,1.046794] OK Mfail~8.1997e+12
+7 beta t>=14                 margin=   70000.000ppm cost=[  66870.845,  67329.822]ppm ratio=[1.039658,1.046794] OK Mfail~8.1997e+12
+7 cross g=1                  margin=   30000.000ppm cost=[  22402.167,  22541.526]ppm ratio=[1.330877,1.339156] OK Mfail~4.8935e+12
+7 cross g=4                  margin=   30000.000ppm cost=[  22402.167,  22541.526]ppm ratio=[1.330877,1.339156] OK Mfail~4.8935e+12
+7 interior                   margin=   70000.000ppm cost=[  21289.339,  21351.230]ppm ratio=[3.278500,3.288031] OK Mfail~7.7896e+11
+trim checks: True True True True
+== summary ==
+rows failing: [('  diag Q=1 r=1', False, 0.5088872875180211), ('  diag Q=1 r=2', False, 0.7044588882678727), ('  diag Q=1 r=3', False, 0.7609721219321413), ('  diag Q=1 r=4', False, 0.980326763911922), ('  diag Q=2 r=1', False, 0.7050718194952091), ('  diag Q=2 r=2', False, 0.8486106009837042), ('  diag Q=3 r=1', False, 0.8661411768626973)]
+tight: ('  diag Q=1 r=5', True, 1.0162774834396557)
+tight: ('  diag Q=3 r=2', True, 1.029237314544548)
+tight: ('  diag Q=2 r=3', True, 1.0390031388989005)
+tight: ('7 beta Q>=4 t=7', True, 1.0396581754239664)
+tight: ('7 beta t>=14', True, 1.0396581754239664)
+tight: ('L1 g=1', True, 1.05087713811058)
+tight: ('  diag Q=1 r=6', True, 1.0509032429581089)
+tight: ('U (4,4)', True, 1.1163141472031561)
+done t=27s
