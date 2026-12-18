@@ -1,0 +1,26 @@
+cx (2,4): zeta=10 t=0 H=-676 ||Om-H/2||=4/23 p*eps=280/1587 crit=False pair1=False pair2=False far=False
+cx (2,6): zeta=10 t=0 H=-4136 ||Om-H/2||=32/69 p*eps=1120/4761 crit=True pair1=False pair2=True far=True
+two_misses: (T,B,i,j,delta,C) with far at equality: 10218
+L1                                            11820
+L2 misses                                     950
+crit H tau+ j2eps<1                           34
+crit H tau- j2eps<1                           56
+crit I tau+ j2eps<1                           20
+crit I tau- j2eps<1                           222
+crit, exactly one pair collides               85
+criterion(lean) applies                       370
+criterion(lean) not                           6986
+dict                                          17784
+expansion                                     7410
+lean-general type H                           31
+lean-general type I                           38
+lean-general walls                            69
+no crit, no collision                         4916
+test1 applies                                 256
+test2 applies                                 160
+two_misses cases                              4371948
+walls H tau+                                  450
+walls H tau-                                  735
+walls I tau+                                  630
+walls I tau-                                  4095
+FAILURES 0

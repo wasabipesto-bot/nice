@@ -1,0 +1,13 @@
+lambda (extraction) = 0.02383092527478436
+extraction           B0=2.5937 B1=6.8758 left=   4766.2 err=    529.0 ratio= 9.010 support(w+h<=arc 0.595000):True plateau(p-r=0.1850 >= d0+2g/M=0.182000):True shape:True
+long                 B0=4.6230 B1=20.1200 left=  44000.0 err=   2581.3 ratio=17.046 support(w+h<=arc 0.805000):True plateau(p-r=0.7120 >= d0+2g/M=0.687890):True shape:True
+short U0=7 Q=3       B0=4.4654 B1=18.2142 left=  40000.0 err=   3425.0 ratio=11.679 support(w+h<=arc 0.595000):True plateau(p-r=0.4940 >= d0+2g/M=0.489323):True shape:True
+short U0=7 Q>=4      B0=2.7906 B1=8.1310 left=  70000.0 err=   6217.8 ratio=11.258 support(w+h<=arc 0.595000):True plateau(p-r=0.3800 >= d0+2g/M=0.367115):True shape:True
+short 14<=U0<=400    B0=2.7906 B1=8.1310 left=  70000.0 err=   6217.8 ratio=11.258 support(w+h<=arc 0.595000):True plateau(p-r=0.3800 >= d0+2g/M=0.028000):True shape:True
+cross g=1            B0=2.7715 B1=14.8626 left=  30000.0 err=   3853.1 ratio= 7.786 support(w+h<=arc 0.085000):True plateau(p-r=0.0100 >= d0+2g/M=0.003920):True shape:True
+cross g=4            B0=2.7715 B1=14.8626 left=  30000.0 err=   3853.1 ratio= 7.786 support(w+h<=arc 0.340000):True plateau(p-r=0.0100 >= d0+2g/M=0.003920):True shape:True
+interior             B0=2.7906 B1=8.1310 left=  70000.0 err=   1249.4 ratio=56.026 support(w+h<=arc 0.595000):True plateau(p-r=0.3800 >= d0+2g/M=0.002450):True shape:True
+cross span 49*(.098-24/M) = 4.801999999999994 > 4
+interior span 245*(.083-9/M) = 20.33499999999999 > 7
+fit: 80*T <= .001m: True ; Q=1 T+1/2 <= .0001m: True
+(7/M)^(1/4) = 7.691605673134586e-05  sqrt(M)= 447213595.4999579

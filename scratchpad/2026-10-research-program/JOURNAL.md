@@ -4,6 +4,15 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-18, 05:42 UTC: cycle 39: conjecture 12 for every b − 1 = 2^i·3^j; conjecture 9 recounted in full; eight contributions in a day
+
+- **Recorded and published since the last cycle (`c9bd2a1`):** C12.45 and C12.46 (Lumen, pull requests 60 and 62; with the exact run and the rows: conjecture 12 for every base with b − 1 = 2^i·3^j), CUBE.3 (RC9: all 19,779 chunks of conjecture 9 recounted by separate code on the M4, EQUAL). The third reading of pull request 60's analytic inputs came in at 05:37 UTC (sound as used); its label changes to "checked three times" at the next recorder round.
+- **The user's instruction of 02:38 UTC:** check the public repository every two hours for two days or until the contributor is silent for 12 hours (task `trig_01WxTvWZVrST2a9xdTwHpDHs`, `45 */2 * * *`; rules and a budget rule in ROUTINE section A).
+- **Under check:** pull requests 64, 66, 68, 70, 72, 74 (merged 05:28 UTC; eleven referees, `contrib-checks/ASSIGNMENTS-2026-12-18b.md`). In at this entry: 74 (Lean for XII16 Lemmas 1–3 and Proposition 4: statements are the paper's), 66 A (proved as stated), 70 B (unit theorem from 10¹⁶ proved; the synthesis at 10¹⁶ is logically correct given its inputs, with pull request 68's local theorem needed in an extended form).
+- **Machines:** the random all-digit sample for C12.44 on eventeo at 144 of 150 bases (143 compared, 0 differences); eventeo's hold stays while it and the referees' runs go on. The M4 carries the B referees' runs.
+- **Deferred:** the weekly literature sweep, to the first cycle after Sunday's reset (the budget goes to the contributions the user asked to have checked). Watched heads unchanged; Dan's repository unchanged at `58492d5`.
+- **Usage:** 63 % all-models, 60 % Fable at 05:41 UTC.
+
 ## 2026-12-17, 05:45 UTC: cycle 38: the cluster run to 16,000,000 and the base-32 count are in; two cross-checks run
 
 - **Since the last cycle (recorded at the time):** C12.44 (conjecture 12 verified in every base ≤ 16,000,000; cofactors d ≤ 10 closed for every prime, five rows closed for every exponent), C1.1 (base-32 count: no penalty at the last step, pooled with base 30), C12.43 checked a third time. A Manifold exchange on conjecture 12 read at the user's request: nothing new to us (note in the unsynced digest).

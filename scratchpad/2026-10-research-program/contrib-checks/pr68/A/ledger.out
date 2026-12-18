@@ -1,0 +1,13 @@
+lambda 0.023828733832801048
+extraction                   g=7 q=1 d0=0.182000 p-r=0.1850 w+h=0.5900 arc>=0.595000 B0=2.5937 B1=6.8758 left=0.004766 err=0.000530 ratio=0.111 support=True plateau=True OK=True
+long a=.115 Q=1 U0=7         g=7 q=1 d0=0.687890 p-r=0.7120 w+h=0.8040 arc>=0.805000 B0=4.6230 B1=20.1200 left=0.044000 err=0.002583 ratio=0.059 support=True plateau=True OK=True
+short Q=3 U0=7               g=7 q=3 d0=0.489323 p-r=0.4940 w+h=0.5900 arc>=0.595000 B0=4.4654 B1=18.2142 left=0.040000 err=0.003428 ratio=0.086 support=True plateau=True OK=True
+short 4<=Q<=80 U0=7          g=7 q=80 d0=0.367115 p-r=0.3800 w+h=0.5900 arc>=0.595000 B0=2.7906 B1=8.1310 left=0.070000 err=0.006224 ratio=0.089 support=True plateau=True OK=True
+short U0 14..400 Q<=80       g=7 q=80 d0=0.028000 p-r=0.3800 w+h=0.5900 arc>=0.595000 B0=2.7906 B1=8.1310 left=0.070000 err=0.006224 ratio=0.089 support=True plateau=True OK=True
+cross g=1                    g=1 q=8 d0=0.003920 p-r=0.0100 w+h=0.0840 arc>=0.085000 B0=2.7715 B1=14.8626 left=0.030000 err=0.003857 ratio=0.129 support=True plateau=True OK=True
+cross g=4                    g=4 q=8 d0=0.003920 p-r=0.0100 w+h=0.0840 arc>=0.340000 B0=2.7715 B1=14.8626 left=0.030000 err=0.003857 ratio=0.129 support=True plateau=True OK=True
+interior                     g=7 q=1 d0=0.002450 p-r=0.3800 w+h=0.5900 arc>=0.595000 B0=2.7906 B1=8.1310 left=0.070000 err=0.001250 ratio=0.018 support=True plateau=True OK=True
+cross span 4.801999999999994 > 4: True
+interior span 20.33499999999999 > 7: True
+max d0/(p-r) over individual short cells 0.9905330634278012
+ALL ROWS OK

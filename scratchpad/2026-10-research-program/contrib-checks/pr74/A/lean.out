@@ -1,0 +1,77 @@
+=== Wall start 05:37:16 avail_GB 14
+'Lumen.Wall.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.left_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_halfTerm' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_far' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.double_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Wall exit 0 05:37:25
+=== AxCheck start 05:37:25 avail_GB 13
+pair : ∀ (m X q D N ζ τ s t j : ℤ),
+  m = D * N →
+    q * X = m * ζ + τ →
+      τ * (s - 1) + 2 * ζ = N * t →
+        parity s q D t →
+          j % 2 = s % 2 → ∃ v, phase m X (right s q D j) = phase m X (left s q D j) + j * (2 * m * D * τ) + scale m * v
+pair_raw : ∀ (m X q D N ζ τ s t j : ℤ),
+  m = D * N →
+    q * X = m * ζ + τ →
+      τ * (s - 1) + 2 * ζ = N * t →
+        parity s q D t →
+          j % 2 = s % 2 →
+            ∃ v, raw m X (right s q D j) = raw m X (left s q D j) + j * drift m D τ + scale m * ((m + 1) * v)
+miss : ∀ (a a' b T v : ℤ),
+  0 < T → (∃ c, a' = a + v + T * (b * c)) → a / T % b ≠ a' / T % b → (0 ≤ v → T - v ≤ a % T) ∧ (v ≤ 0 → a % T < -v)
+left_difference : ∀ (m X q D N ζ τ s t i j n p : ℤ),
+  m = D * N →
+    q * X = m * ζ + τ →
+      τ * (s - 1) + 2 * ζ = N * t →
+        parity s q D t →
+          i % 2 = s % 2 →
+            j % 2 = s % 2 →
+              2 * n = j - i →
+                2 * p = i + j →
+                  raw m X (left s q D i) - raw m X (left s q D j) =
+                    m ^ 3 * halfTerm m q D ζ τ s t n p - omegaNum m q D τ n p + n * drift m D τ
+even_halfTerm : ∀ (m q D ζ τ s t n p : ℤ), parity s q D t → 2 ∣ n ∨ s % 2 = 1 ∧ 2 ∣ p → 2 ∣ halfTerm m q D ζ τ s t n p
+two_misses : ∀ (a a' b b' B T i j n p δ C : ℤ),
+  0 < T →
+    0 ≤ i →
+      0 ≤ j →
+        2 * n = j - i →
+          2 * p = i + j →
+            (∃ c, a' = a + i * δ + T * (B * c)) →
+              (∃ c, b' = b + j * δ + T * (B * c)) →
+                a - b = -C + n * δ → far T C (p * |δ|) → a / T % B = a' / T % B ∨ b / T % B = b' / T % B
+criterion : ∀ (m X q D N ζ τ s t i j n p : ℤ),
+  0 < m →
+    m = D * N →
+      q * X = m * ζ + τ →
+        τ * (s - 1) + 2 * ζ = N * t →
+          parity s q D t →
+            i % 2 = s % 2 →
+              j % 2 = s % 2 →
+                0 ≤ i →
+                  0 ≤ j →
+                    2 * n = j - i →
+                      2 * p = i + j →
+                        far (scale m) (omegaNum m q D τ n p - m ^ 3 * halfTerm m q D ζ τ s t n p) (p * |drift m D τ|) →
+                          digit m X (left s q D i) = digit m X (right s q D i) ∨
+                            digit m X (left s q D j) = digit m X (right s q D j)
+even_far : ∀ (m H W r : ℤ), 2 ∣ H → far (scale m) W r → far (scale m) (W - m ^ 3 * H) r
+double_far : ∀ (m H W r : ℤ), far (scale m) (2 * W) (2 * r) → far (scale m) (W - m ^ 3 * H) r
+digit_eq : ∀ (m X k : ℤ), 0 < m → digit m X k = (m + 1) * (phase m X k % scale m) / scale m
+'Lumen.Wall.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.pair_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.left_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_halfTerm' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_far' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.double_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== AxCheck exit 0 05:37:28

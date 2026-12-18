@@ -210,6 +210,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "contrib-checks/pr54/B/c_14.txt", "contrib-checks/pr54/B/c_15.txt", "contrib-checks/pr54/B/c_16.txt", "contrib-checks/pr54/B/c_17.txt",
                     "contrib-checks/pr58/B/e23.out", "contrib-checks/pr58/B/e24.out",
                     "contrib-checks/pr60/C/", "contrib-checks/pr60/CHECK-C.md",   # third reading in progress (C12.45)
+                    "contrib-checks/pr64/", "contrib-checks/pr66/", "contrib-checks/pr68/", "contrib-checks/pr70/", "contrib-checks/pr72/", "contrib-checks/pr74/",   # referee work in progress since 2026-12-18 05:33 (remove each when its reports are in and read)
                       # 3.0, 3.1 MB raw outputs (C12.41)   # 2.1–18.4 MB raw outputs (C12.39)
                       # NOTES: placeholders and an internal plan
                     "F6R/BRIEF-LEG.md",

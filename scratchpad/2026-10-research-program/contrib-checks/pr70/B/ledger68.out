@@ -1,0 +1,14 @@
+m=1e+16 extraction           support ok True plateau ok True left 0.004766 cost 0.001119 ratio 4.26 True
+m=1e+16 long                 support ok True plateau ok True left 0.044000 cost 0.008102 ratio 5.43 True
+m=1e+16 short Q=3            support ok True plateau ok True left 0.040000 cost 0.009866 ratio 4.05 True
+m=1e+16 short Q 4..80 U0=7   support ok True plateau ok True left 0.070000 cost 0.014905 ratio 4.70 True
+m=1e+16 short U0 14..400     support ok True plateau ok True left 0.070000 cost 0.014905 ratio 4.70 True
+m=1e+16 interior             support ok True plateau ok True left 0.070000 cost 0.004398 ratio 15.92 True
+m=1e+16 cross g=1/4          support ok True plateau ok True left 0.030000 cost 0.009668 ratio 3.10 True
+m=2e+17 extraction           support ok True plateau ok True left 0.004766 cost 0.000529 ratio 9.01 True
+m=2e+17 long                 support ok True plateau ok True left 0.044000 cost 0.002627 ratio 16.75 True
+m=2e+17 short Q=3            support ok True plateau ok True left 0.040000 cost 0.003485 ratio 11.48 True
+m=2e+17 short Q 4..80 U0=7   support ok True plateau ok True left 0.070000 cost 0.006282 ratio 11.14 True
+m=2e+17 short U0 14..400     support ok True plateau ok True left 0.070000 cost 0.006282 ratio 11.14 True
+m=2e+17 interior             support ok True plateau ok True left 0.070000 cost 0.001313 ratio 53.31 True
+m=2e+17 cross g=1/4          support ok True plateau ok True left 0.030000 cost 0.003866 ratio 7.76 True

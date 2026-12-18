@@ -1,0 +1,38 @@
+== small m brute force: m=33030144 (2^19 3^2 7) R=524288 R>=50000H:True W=ceil(m/20)=1651508
+  (1;27) e=+1 x=18874371 window [-1651508,0): gap-2R collisions=12388 first at l-a=3
+  (1;27) e=+1 x=18874371 window [0,1651508): gap-2R collisions=12332 first at l-a=33
+  (1;27) e=+1 x=18874371 window [1234567,2886075): gap-2R collisions=12171 first at l-a=7
+  (1;27) e=-1 x=4718589 window [-1651508,0): gap-2R collisions=12331 first at l-a=11
+  (1;27) e=-1 x=4718589 window [0,1651508): gap-2R collisions=12268 first at l-a=20
+  (1;27) e=-1 x=4718589 window [1234567,2886075): gap-2R collisions=12465 first at l-a=29
+  (1;54) e=+1: none
+  (1;54) e=-1: none
+  (2;27) e=+1: none
+  (2;27) e=-1: none
+  (2;54) e=+1 x=3 window [-1651508,0): gap-2R collisions=12223 first at l-a=42
+  (2;54) e=+1 x=3 window [0,1651508): gap-2R collisions=12178 first at l-a=2
+  (2;54) e=+1 x=3 window [1234567,2886075): gap-2R collisions=12230 first at l-a=39
+  (2;54) e=-1 x=14155773 window [-1651508,0): gap-2R collisions=12506 first at l-a=40
+  (2;54) e=-1 x=14155773 window [0,1651508): gap-2R collisions=12322 first at l-a=0
+  (2;54) e=-1 x=14155773 window [1234567,2886075): gap-2R collisions=12443 first at l-a=16
+  (3;27) e=+1: none
+  (3;27) e=-1: none
+== small m brute force: m=33480783 (2^0 3^14 7) R=531441 R>=50000H:True W=ceil(m/20)=1674040
+  (1;27) e=+1 x=15943233 window [-1674040,0): gap-2R collisions=12466 first at l-a=28
+  (1;27) e=+1 x=15943233 window [0,1674040): gap-2R collisions=12447 first at l-a=17
+  (1;27) e=+1 x=15943233 window [1234567,2908607): gap-2R collisions=12464 first at l-a=12
+  (1;27) e=-1 x=20726196 window [-1674040,0): gap-2R collisions=12427 first at l-a=13
+  (1;27) e=-1 x=20726196 window [0,1674040): gap-2R collisions=12446 first at l-a=44
+  (1;27) e=-1 x=20726196 window [1234567,2908607): gap-2R collisions=12517 first at l-a=4
+  (1;54) e=+1: none
+  (1;54) e=-1: none
+  (2;27) e=+1: none
+  (2;27) e=-1: none
+  (2;54) e=+1 x=23914848 window [-1674040,0): gap-2R collisions=12472 first at l-a=17
+  (2;54) e=+1 x=23914848 window [0,1674040): gap-2R collisions=12440 first at l-a=13
+  (2;54) e=+1 x=23914848 window [1234567,2908607): gap-2R collisions=12441 first at l-a=29
+  (2;54) e=-1 x=22320519 window [-1674040,0): gap-2R collisions=12443 first at l-a=10
+  (2;54) e=-1 x=22320519 window [0,1674040): gap-2R collisions=12464 first at l-a=860
+  (2;54) e=-1 x=22320519 window [1234567,2908607): gap-2R collisions=12443 first at l-a=1
+  (3;27) e=+1: none
+  (3;27) e=-1: none
