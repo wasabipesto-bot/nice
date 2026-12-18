@@ -1,0 +1,14 @@
+'Lumen.UnitCutoff.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.UnitCutoff.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.UnitCutoff.diagonal' depends on axioms: [propext, Quot.sound]
+Lumen.UnitCutoff.block : ∀ (m L a b c t i j k : ℤ),
+  0 < m →
+    i < j →
+      j < k →
+        k - i ≤ L →
+          a ∣ m →
+            b ∣ m →
+              c ∣ m →
+                a ∣ t + i → b ∣ t + j → c ∣ t + k → m * L ^ 3 < a ^ 3 → m * L ^ 3 < b ^ 3 → m * L ^ 3 < c ^ 3 → False
+Lumen.UnitCutoff.diagonal : ∀ (m q r s R l n : ℤ),
+  m ∣ r * q ^ 2 * (1 - R) → m ∣ s * q ^ 2 * (l + n * R) → m ∣ r * s * q ^ 2 * (l + n)

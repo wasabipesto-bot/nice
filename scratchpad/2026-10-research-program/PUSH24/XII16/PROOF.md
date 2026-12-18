@@ -612,6 +612,9 @@ with b − 1 ≥ 10^72,000 by the contributed uniform bound; the rest of (α′)
   (4; 1; 16) only), would reduce (α) to m = 2^e, 3·2^e, 7·2^e, 9·2^e·…, and would give E_max ≤ m/8 + 18 at 4P, 8P.
   The walls cannot do it (Q even: no type H; the type I centres are P apart). Similarly (9; 2; 54) at 9P (no long end
   in the data; allowed here).
+  *Correction (2026-12-18):* "ends ≤ m/16 at 4P, 8P" is not exact: exact ends exceed m/16 by up to about 2.3·√m (at
+  m = 2,400,000,712 = 8P, K = m/16 + 1.715·√m). The law J, K < m/16 + 100√m is proved from m ≥ 10¹⁶ (contributed, pull
+  request 64, checked twice: `contrib-checks/pr64/`; `EXPERIMENTS.md` C12.47).
 - **O3. Below 2·10¹⁷.** Theorem L₀ holds from 1.02·10¹⁰ for class digits; what is missing is a classification of the
   digits with a long end (Theorem S) below 10¹⁶ (non-unit) and 2·10¹⁷ (unit). The exact runs reach 1.6·10⁷.
 - **O4. A bar below 3/40, and unit digits at it** (for a description of both digits of a pair; not needed for

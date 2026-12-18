@@ -1,0 +1,33 @@
+unit zero-mode (and J<19, keeps cube denominators <=7 argument): least m 5.765e+13
+unit Q4-4 t4-4: least m 5.429e+13; cost/margin at 1e14 = 1.281
+68 short Q>=4: least m 5.090e+13; cost/margin at 1e14 = 1.326
+unit Q8-15 t1-13: least m 4.477e+13; cost/margin at 1e14 = 1.390
+pass1 g=1: least m 4.454e+13
+nonunit g=3 Q..60 t..13: least m 3.831e+13; cost/margin at 1e14 = 1.419
+unit Q16-60 t1-13: least m 3.584e+13; cost/margin at 1e14 = 1.503
+68 cross: least m 3.174e+13; cost/margin at 1e14 = 1.707
+nonunit g=4 Q..60 t..13: least m 2.677e+13; cost/margin at 1e14 = 1.588
+zero-mode g=3: least m 2.568e+13
+68 short Q=3: least m 1.792e+13; cost/margin at 1e14 = 2.072
+zero-mode g=4: least m 1.702e+13
+68 long: least m 1.241e+13; cost/margin at 1e14 = 2.496
+unit Q1-60 t14-300: least m 7.241e+12; cost/margin at 1e14 = 2.958
+unit Q5-7 t5-7: least m 6.111e+12; cost/margin at 1e14 = 3.113
+nonunit g=4 small box: least m 5.921e+12; cost/margin at 1e14 = 2.767
+68 interior: least m 5.442e+12; cost/margin at 1e14 = 4.074
+zero-mode g=7: least m 5.002e+12
+zero-mode g=9: least m 4.425e+12
+zero-mode g=8: least m 4.045e+12
+nonunit g=7 Q..60 t..13: least m 3.378e+12; cost/margin at 1e14 = 3.263
+nonunit g=9 Q..60 t..13: least m 2.907e+12; cost/margin at 1e14 = 3.222
+nonunit g=8 Q..60 t..13: least m 2.568e+12; cost/margin at 1e14 = 3.573
+nonunit g=3 small box: least m 1.297e+12; cost/margin at 1e14 = 5.434
+68 extraction: least m 1.039e+12; cost/margin at 1e14 = 3.774
+nonunit g=3 Q..60 t..300: least m 6.417e+11; cost/margin at 1e14 = 7.752
+nonunit g=4 Q..60 t..300: least m 3.896e+11; cost/margin at 1e14 = 8.866
+unit (1,8): least m 2.719e+11; cost/margin at 1e14 = 13.149
+nonunit g=7 Q..60 t..300: least m 1.000e+11; cost/margin at 1e14 = 17.523
+nonunit g=8 Q..60 t..300: least m 1.000e+11; cost/margin at 1e14 = 20.052
+nonunit g=9 Q..60 t..300: least m 1.000e+11; cost/margin at 1e14 = 18.533
+nonunit g=9 small box: least m 1.000e+11; cost/margin at 1e14 = 29.486
+PR64 handoff zero-mode: least m 1.000e+11

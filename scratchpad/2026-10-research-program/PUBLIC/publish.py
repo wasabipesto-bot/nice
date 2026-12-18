@@ -165,7 +165,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -209,8 +209,8 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F6P/scratch/", "F6P/conj6p/NOTES.md", 
                     "contrib-checks/pr54/B/c_14.txt", "contrib-checks/pr54/B/c_15.txt", "contrib-checks/pr54/B/c_16.txt", "contrib-checks/pr54/B/c_17.txt",
                     "contrib-checks/pr58/B/e23.out", "contrib-checks/pr58/B/e24.out",
-                    "contrib-checks/pr60/C/", "contrib-checks/pr60/CHECK-C.md",   # third reading in progress (C12.45)
-                    "contrib-checks/pr64/", "contrib-checks/pr66/", "contrib-checks/pr68/", "contrib-checks/pr70/", "contrib-checks/pr72/", "contrib-checks/pr74/",   # referee work in progress since 2026-12-18 05:33 (remove each when its reports are in and read)
+                    "contrib-checks/pr72/C/", "contrib-checks/pr72/CHECK-C.md",   # third reading of the chain at 10¹⁴ in progress (C12.53)
+                    "contrib-checks/pr64/B/sweep_25000.out.gz",   # raw output, 2.6 MB
                       # 3.0, 3.1 MB raw outputs (C12.41)   # 2.1–18.4 MB raw outputs (C12.39)
                       # NOTES: placeholders and an internal plan
                     "F6R/BRIEF-LEG.md",

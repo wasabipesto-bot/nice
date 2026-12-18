@@ -1,0 +1,69 @@
+N = 4096
+P1 g=1 d=1                               admissible=True margin=  1186.511 cost=   940.917 ratio= 1.2610 OK least m 4.6e+13
+   detail {'A': 0.000316228, 'Y': 2.1544e-05, 'B0': 4.074009587, 'B1': 24.778420665, 'ax': 5.96e-07, 'ordinary': 0.000509376, 'exc': 0.000422797, 'tail': 8.148e-06, 'u': 1.577948241, 'v': 1.498348122, 'H1': 5.682763121, 'K1': 6.527280392}
+   old estimate A*B1 + tail = 7843.773 millionths
+P1 g=3 d=3                               admissible=True margin=  3559.534 cost=  1263.525 ratio= 2.8171 OK least m 2.99e+12
+P1 g=4 d=4                               admissible=True margin=  4746.045 cost=  1347.723 ratio= 3.5215 OK least m 1.35e+12
+P1 g=4 d=8                               admissible=True margin=  4746.045 cost=  1643.600 ratio= 2.8876 OK least m 2.67e+12
+P1 g=7 d=7                               admissible=True margin=  8305.579 cost=  1593.613 ratio= 5.2118 OK least m 3.07e+11
+P1 g=8 d=8                               admissible=True margin=  9492.091 cost=  1591.872 ratio= 5.9628 OK least m 1.87e+11
+P1 g=9 d=9                               admissible=True margin= 10678.602 cost=  1612.980 ratio= 6.6204 OK least m 1.24e+11
+P1 g=9 d=27                              admissible=True margin= 10678.602 cost=  2182.119 ratio= 4.8937 OK least m 3.62e+11
+U large Q                                admissible=True margin= 23000.000 cost= 15360.760 ratio= 1.4973 OK least m 3.62e+13 D=0.032313
+U medium Q                               admissible=True margin= 20000.000 cost= 14490.839 ratio= 1.3802 OK least m 4.55e+13 D=0.059375
+U large t                                admissible=True margin= 45000.000 cost= 15274.516 ratio= 2.9461 OK least m 7.3e+12 D=0.014000
+U (4,4)                                  admissible=True margin= 12000.000 cost=  9474.654 ratio= 1.2665 OK least m 5.57e+13 D=0.076300
+U 5..7                                   admissible=True margin= 23000.000 cost=  7447.577 ratio= 3.0883 OK least m 6.2e+12 D=0.053000
+U line Q<=7 t<=13                        admissible=True margin= 44000.000 cost= 13562.356 ratio= 3.2443 OK least m 4.06e+12 D=0.452500
+   mu= 0.03043764380261857 J needed 17.392936307193903 J used 18 ok resultant 5669065584 < M
+U slope (1,8)                            admissible=True margin= 48961.700 cost=  3758.309 ratio=13.0276 OK least m 2.75e+11 D=0.106000
+2 zeta(3/2)/pi^2 = 0.5293779248937885
+diag Q=1                                 admissible=True margin= 47657.493 cost=  5072.173 ratio= 9.3959 OK D=0.452500
+   Q=1 cap=10 survivors=[1, 2, 3, 4]
+diag Q=2                                 admissible=True margin= 73977.213 cost=  6454.450 ratio=11.4614 OK D=0.202500
+   Q=2 cap=6 survivors=[1, 2]
+diag Q=3                                 admissible=True margin= 81779.130 cost=  7490.421 ratio=10.9178 OK D=0.119167
+   Q=3 cap=4 survivors=[1]
+NU Q8+ g=3 d=3                           admissible=True margin= 39000.000 cost= 27629.405 ratio= 1.4115 OK least m 3.88e+13
+NU t14+ g=3 d=3                          admissible=True margin=135000.000 cost= 17464.273 ratio= 7.7301 OK least m 6.44e+11
+NU proj g=3 Q1..7 t9..13                 admissible=True margin= 45000.000 cost=  8327.838 ratio= 5.4036 OK least m 1.31e+12 D=0.18300
+NU zero-mode g=3 (13 pairs)              admissible=True margin= 28050.000 cost= 14156.782 ratio= 1.9814 OK Dmax=0.61200 cube-pairs among todo=[] kept rational-cube=[]
+   J=39 resultant bound 2.257e+12 < M
+   zero-mode+resultant least m 2.64e+13
+NU Q8+ g=4 d=8                           admissible=True margin= 52000.000 cost= 32907.876 ratio= 1.5802 OK least m 2.71e+13
+NU t14+ g=4 d=8                          admissible=True margin=180000.000 cost= 20361.975 ratio= 8.8400 OK least m 3.91e+11
+NU proj g=4 Q3..7 t6..13                 admissible=True margin= 30000.000 cost= 10909.148 ratio= 2.7500 OK least m 6e+12 D=0.28267
+NU zero-mode g=4 (19 pairs)              admissible=True margin= 37400.000 cost= 15583.183 ratio= 2.4000 OK Dmax=0.81600 cube-pairs among todo=[] kept rational-cube=[(2, 4), (1, 2)]
+   J=25 resultant bound 1.628e+12 < M
+   zero-mode+resultant least m 1.74e+13
+NU Q8+ g=7 d=7                           admissible=True margin= 91000.000 cost= 28039.852 ratio= 3.2454 OK least m 3.42e+12
+NU t14+ g=7 d=7                          admissible=True margin=315000.000 cost= 18029.569 ratio=17.4713 OK least m 7.84e+10
+NU zero-mode g=7 (6 pairs)               admissible=True margin= 65450.000 cost= 12854.254 ratio= 5.0917 OK Dmax=0.54425 cube-pairs among todo=[] kept rational-cube=[]
+   J=11 resultant bound 1.042e+12 < M
+   zero-mode+resultant least m 5.37e+12
+NU Q8+ g=8 d=8                           admissible=True margin=104000.000 cost= 29262.747 ratio= 3.5540 OK least m 2.6e+12
+NU t14+ g=8 d=8                          admissible=True margin=360000.000 cost= 18006.981 ratio=19.9922 OK least m 5.56e+10
+NU zero-mode g=8 (6 pairs)               admissible=True margin= 74800.000 cost= 12327.305 ratio= 6.0678 OK Dmax=0.42400 cube-pairs among todo=[] kept rational-cube=[(1, 8)]
+   J=9 resultant bound 9.337e+11 < M
+   zero-mode+resultant least m 4.33e+12
+NU Q8+ g=9 d=27                          admissible=True margin=117000.000 cost= 36520.640 ratio= 3.2037 OK least m 2.95e+12
+NU t14+ g=9 d=27                         admissible=True margin=405000.000 cost= 21924.755 ratio=18.4723 OK least m 5.02e+10
+NU proj g=9 Q3..7 t9..13                 admissible=True margin=300000.000 cost= 10225.077 ratio=29.3396 OK least m 1.38e+10 D=0.19500
+NU zero-mode g=9 (13 pairs)              admissible=True margin= 84150.000 cost= 14905.497 ratio= 5.6456 OK Dmax=0.79988 cube-pairs among todo=[] kept rational-cube=[(2, 6), (1, 3)]
+   J=8 resultant bound 1.015e+12 < M
+   zero-mode+resultant least m 4.54e+12
+total noncube pairs 57
+fours (4,2,4) zero mode                  admissible=True margin=119000.000 cost=  7075.256 ratio=16.8192 OK D=0.61200
+   J needed 4.729963917070217 r cap 22.37255865678623 resultant 8192000
+#68 extraction                           admissible=True margin=  4766.185 cost=  1269.269 ratio= 3.7551 OK d0=0.182000 plateau=0.185000
+#68 long                                 admissible=True margin= 44000.000 cost= 17743.466 ratio= 2.4798 OK d0=0.689360 plateau=0.712000
+#68 short Q=3                            admissible=True margin= 40000.000 cost= 19422.731 ratio= 2.0594 OK d0=0.490793 plateau=0.494000
+#68 short 4<=Q<=80                       admissible=True margin= 70000.000 cost= 52991.434 ratio= 1.3210 OK d0=0.367115 plateau=0.380000
+#68 short 14<=U0<=400                    admissible=True margin= 70000.000 cost= 52991.434 ratio= 1.3210 OK d0=0.028000 plateau=0.380000
+#68 cross g=1                            admissible=True margin= 30000.000 cost= 17615.642 ratio= 1.7030 OK d0=0.007840 plateau=0.010000
+#68 cross g=4                            admissible=True margin= 30000.000 cost= 17615.642 ratio= 1.7030 OK d0=0.007840 plateau=0.010000
+#68 interior                             admissible=True margin= 70000.000 cost= 17207.082 ratio= 4.0681 OK d0=0.004900 plateau=0.380000
+span checks: 49*(.098-24/M) = 4.80199999998824 > 4;  245*(.083-9/M) = 20.33499999997795 > 7
+7*2^43 = 61572651155456  7*2^44 = 123145302310912
+--- sensitivity: pass 1 g=1 with exact block sums pi^2/2 and 2^1.5*(1-2^-1.5)*zeta(1.5)
+   P1 g=1 cost 919.5635084923186

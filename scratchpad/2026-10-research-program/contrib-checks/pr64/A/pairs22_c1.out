@@ -1,0 +1,20 @@
+admissible odd R in [3,361] other than 7: 58 [3, 13, 19, 21, 31, 37, 39, 43, 49, 57, 61, 67] ... [343, 349, 361]
+admissible R with a prime factor not 3 and not 1 mod 3: [] ; 5 admissible: False ; 9 admissible: False
+R=3 cases with 3 not dividing P: 0
+mexp=22: two-cube cases 2680, failures 0, max |frac-1/2| 0.00001
+m=1000108 fac={2: 2, 250027: 1} x=583564 e=-1 J=208 K=1039 m/16=62506.8 J/m=0.00021 K/m=0.00104 maxEnd-m/16=-61467.8 (in sqrt m: -61.464) below m/16+100sqrt(m): True z2=0 z3=0
+m=1000108 fac={2: 2, 250027: 1} x=916600 e=-1 J=1169 K=1750 m/16=62506.8 J/m=0.00117 K/m=0.00175 maxEnd-m/16=-60756.8 (in sqrt m: -60.753) below m/16+100sqrt(m): True z2=0 z3=0
+m=1000108 fac={2: 2, 250027: 1} x=500052 e=-1 J=21066 K=31423 m/16=62506.8 J/m=0.02106 K/m=0.03142 maxEnd-m/16=-31083.8 (in sqrt m: -31.082) below m/16+100sqrt(m): True z2=0 z3=0
+m=1000108 fac={2: 2, 250027: 1} x=500056 e=+1 J=395 K=181 m/16=62506.8 J/m=0.00039 K/m=0.00018 maxEnd-m/16=-62111.8 (in sqrt m: -62.108) below m/16+100sqrt(m): True z2=0 z3=0
+m=1000108 fac={2: 2, 250027: 1} x=83508 e=+1 J=4341 K=1645 m/16=62506.8 J/m=0.00434 K/m=0.00164 maxEnd-m/16=-58165.8 (in sqrt m: -58.163) below m/16+100sqrt(m): True z2=0 z3=0
+m=1000108 fac={2: 2, 250027: 1} x=416544 e=+1 J=755 K=674 m/16=62506.8 J/m=0.00075 K/m=0.00067 maxEnd-m/16=-61751.8 (in sqrt m: -61.748) below m/16+100sqrt(m): True z2=0 z3=0
+m=10000036 fac={2: 2, 2500009: 1} x=576396 e=-1 J=2908 K=2635 m/16=625002.2 J/m=0.00029 K/m=0.00026 maxEnd-m/16=-622094.2 (in sqrt m: -196.723) below m/16+100sqrt(m): True z2=0 z3=0
+m=10000036 fac={2: 2, 2500009: 1} x=4423624 e=-1 J=974 K=2698 m/16=625002.2 J/m=0.00010 K/m=0.00027 maxEnd-m/16=-622304.2 (in sqrt m: -196.790) below m/16+100sqrt(m): True z2=0 z3=0
+m=10000036 fac={2: 2, 2500009: 1} x=5000016 e=-1 J=2434 K=1484 m/16=625002.2 J/m=0.00024 K/m=0.00015 maxEnd-m/16=-622568.2 (in sqrt m: -196.873) below m/16+100sqrt(m): True z2=0 z3=0
+m=10000036 fac={2: 2, 2500009: 1} x=5000020 e=+1 J=289899 K=625007 m/16=625002.2 J/m=0.02899 K/m=0.06250 maxEnd-m/16=4.8 (in sqrt m: 0.002) below m/16+100sqrt(m): True z2=0 z3=0
+m=10000036 fac={2: 2, 2500009: 1} x=5576412 e=+1 J=5012 K=701 m/16=625002.2 J/m=0.00050 K/m=0.00007 maxEnd-m/16=-619990.2 (in sqrt m: -196.058) below m/16+100sqrt(m): True z2=0 z3=0
+m=10000036 fac={2: 2, 2500009: 1} x=9423640 e=+1 J=1386 K=3133 m/16=625002.2 J/m=0.00014 K/m=0.00031 maxEnd-m/16=-621869.2 (in sqrt m: -196.652) below m/16+100sqrt(m): True z2=0 z3=0
+
+real	0m2.740s
+user	0m2.728s
+sys	0m0.012s

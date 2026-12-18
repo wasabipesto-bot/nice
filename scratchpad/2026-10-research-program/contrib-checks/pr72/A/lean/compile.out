@@ -1,0 +1,16 @@
+=== start 2026-12-18T05:42:58Z avail 13 GB load 4.62
+'Lumen.JointCutoff.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.JointCutoff.factor' depends on axioms: [propext, Quot.sound]
+'Lumen.JointCutoff.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Reduced exit 0
+'Lumen.JointCutoff.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.JointCutoff.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.JointCutoff.factor' depends on axioms: [propext, Quot.sound]
+'Lumen.JointCutoff.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.JointCutoff.denominator : ∀ (m X q h z R l n t r j : ℤ),
+  h = ↑(m.gcd (q ^ 2 * X)) →
+    m = h * z → h ≠ 0 → t = ↑(z.gcd (l + n * R)) → z = t * r → t ≠ 0 → (m ∣ j * q ^ 2 * (l + n * R) * X ↔ r ∣ j)
+Lumen.JointCutoff.factor : ∀ (m X q h d : ℤ), h = ↑(m.gcd (q ^ 2 * X)) → d = ↑(m.gcd X) → h ∣ q ^ 2 * d
+Lumen.JointCutoff.axis : ∀ (R s z n k : ℤ), R * s = 1 + z * k → ↑(z.gcd (n * R)) ∣ n
+=== AxCheck exit 0
+=== end 2026-12-18T05:43:07Z

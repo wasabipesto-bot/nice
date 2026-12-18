@@ -12,6 +12,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Machines:** the random all-digit sample for C12.44 on eventeo at 144 of 150 bases (143 compared, 0 differences); eventeo's hold stays while it and the referees' runs go on. The M4 carries the B referees' runs.
 - **Deferred:** the weekly literature sweep, to the first cycle after Sunday's reset (the budget goes to the contributions the user asked to have checked). Watched heads unchanged; Dan's repository unchanged at `58492d5`.
 - **Usage:** 63 % all-models, 60 % Fable at 05:41 UTC.
+- **Then (recorder, 2026-12-18 06:04 UTC):** C12.47–C12.53 (Lumen, pull requests 64, 66, 68, 70, 72, 74): the class (4; 2; 16) from 10¹⁶, g = 9 at heavy-smooth m, 7·2^i, unit digits from 10¹⁶ and 10¹⁴, the walls in Lean (one audit), and three syntheses (2·10¹⁷, 10¹⁶, 10¹⁴): no nice two-run number for b − 1 ≥ 10¹⁴, so conjecture 12 is open only for 16,000,000 < b − 1 < 10¹⁴ (each input checked twice, each synthesis's logic by two; a third reading of the chain at 10¹⁴ started 05:57 UTC). C12.45 checked three times (pr60 CHECK-C: sound as used). C12.44's sample: 146 of 150 compared, 0 differences. New claim: issue 75. XII16 §8 O2 given a dated correction.
 
 ## 2026-12-17, 05:45 UTC: cycle 38: the cluster run to 16,000,000 and the base-32 count are in; two cross-checks run
 

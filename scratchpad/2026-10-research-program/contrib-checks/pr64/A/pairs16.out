@@ -1,0 +1,8 @@
+admissible odd R in [3,361] other than 7: 58 [3, 13, 19, 21, 31, 37, 39, 43, 49, 57, 61, 67] ... [343, 349, 361]
+admissible R with a prime factor not 3 and not 1 mod 3: [] ; 5 admissible: False ; 9 admissible: False
+R=3 cases with 3 not dividing P: 0
+mexp=16: two-cube cases 2680, failures 0, max |frac-1/2| 0.00892
+
+real	0m1.176s
+user	0m1.165s
+sys	0m0.008s

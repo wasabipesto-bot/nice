@@ -5,6 +5,177 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.53 Conjecture 12: no nice two-run number in any base with b − 1 ≥ 10¹⁴; with the exact run, open only for 16,000,000 < b − 1 < 10¹⁴: three conditional syntheses (Lumen, pull requests 68 §6, 70 §6, 72 §5), each input recorded with its own label, the logic of each checked by two referees (2026-12-18; `contrib/lumen/heavy-seven/`, `contrib/lumen/unit-cutoff/`, `contrib/lumen/joint-cutoff/`, `contrib-checks/pr68/`, `pr70/`, `pr72/`)
+
+- **(S1) At 2·10¹⁷** (pull request 68 §6). IF XII14 Proposition V (5 | m or m ≡ 2 mod 4: no nice number; written, checked
+  twice); XII15 Theorem S(a) from 10¹⁶ and (b) from 2·10¹⁷ (C12.42, written, checked twice); XII16 Theorem L, its table,
+  Proposition L′ and Corollary 12 with [C3], [C4], [C8], [C9] at m ≥ 2·10¹⁷ (C12.43, written, checked three times; the
+  cofactor theorems with their own labels); the rows C12.35 (3^e, e ≥ 16), C12.37 (2^e, e ≥ 24), C12.38 (4·3^j, j ≥ 14),
+  C12.39 + C12.40 (9·2^i, i ≥ 21), C12.41 (3·2^i, i ≥ 23) (contributed, checked twice or three times); C12.45 (2^i·3^j,
+  i, j ≥ 3, m ≥ 10¹⁶; contributed, checked three times); C12.47 ((4; 2; 16) from 10¹⁶; contributed, checked twice);
+  C12.48 (g = 9, 7 ≤ m₆ ≤ 31,886, from 10¹⁶; contributed, checked twice); C12.49 (7·2^i ≥ 2·10¹⁷; contributed, checked
+  twice) — THEN no base b with b − 1 ≥ 2·10¹⁷ has a nice two-run number. logic checked by two referees: every open cell of Theorem L's table lands in exactly one input, used in its stated form and range (`pr68/CHECK-A.md`, `CHECK-B.md`).
+  Every input is used in its stated form and range.
+- **(S2) At 10¹⁶** (pull request 70 §6). IF C12.50 (unit digits from 10¹⁶, and Corollary 12 from 10¹⁶ for m₆ > 10,560;
+  contributed, checked twice; with S(a) from 10¹⁶, V, XII16 L₀ from 1.02·10¹⁰, L′, [C3], [C4], [C8], [C9] with
+  P ≥ m/9 > 1.1·10¹⁵); the five rows as in (S1); C12.45; C12.47; C12.48; and C12.49 **extended to m = 7·2^i ≥ 10¹⁶
+  (i ≥ 51)** — THEN no base b with b − 1 ≥ 10¹⁶ has a nice two-run number. logic checked by two referees: every open cell of Theorem L's table lands in exactly one input, used in its stated form and range, except the one extended use: C12.49
+  at 10¹⁶ is NOT its stated range (2·10¹⁷); both referees of pull request 70 recomputed its seven numerical rows at 10¹⁶
+  (all hold; left/cost 3.10–15.92 in B's run) and its other size uses, and found no other size use; its algebra is
+  unchanged (`pr70/CHECK-A.md`, `CHECK-B.md`).
+- **(S3) At 10¹⁴** (pull request 72 §5). IF C12.51 (i) (unit digits from 10¹⁴, the eleven classes, Corollary 12 from 10¹⁴
+  for m₆ > 10,560; contributed, checked twice; with XII16 L₀, L′ (from 1.02·10¹⁰), V, [C3], [C4], [C8], [C9] (P ≥ m/9 ≥
+  1.1·10¹³), XII15 Proposition 6 (from 10¹²) and Lemma T, at their own thresholds); the five rows as in (S1) (thresholds
+  below 5·10⁷); C12.46 (2^i·3^j, i, j ≥ 3, 1.6·10⁷ < m < 10¹⁶; contributed, checked twice, computation re-run) and C12.45
+  (m ≥ 10¹⁶) for the family 2^i·3^j; C12.47 §§1.2–4 **with its §1.1 replaced** by pull request 72's zero-mode test at the
+  bar .1 (giving the line ±(1, −1) and m | 4r(X − 4x); every size use of §§2–4 re-checked at N = √m ≥ 10⁷); C12.48's Lean
+  theorem `nine` (size-free) **with its size hypothesis** R = m/(9H) ≥ 50,000·H checked at 10¹⁴ for 7 ≤ H ≤ 10,560 (its
+  written passage citing S(a) at 10¹⁶ replaced by C12.51 (i)(b)); C12.49 **re-proved at 10¹⁴** (i ≥ 44) with pull request
+  72's error bound and new progression lengths (all rows re-checked) — THEN no base b with b − 1 ≥ 10¹⁴ has a nice two-run
+  number. logic checked by two referees: every open cell of Theorem L's table lands in exactly one input, used in its stated form and range; the extended or re-proved uses are the three named in bold, each re-checked by both referees of pull
+  request 72 (`pr72/CHECK-A.md`, `CHECK-B.md`).
+- **Consequence:** no nice two-run number in any base with b − 1 ≥ 10¹⁴; with the exact run (C12.44), conjecture 12 is open only for 16,000,000 < b − 1 < 10¹⁴.
+- **Supersedes in range:** C12.43 (2·10¹⁷ outside the heavy-smooth family), C12.26 (10^72,000) and C12.24 (10^5,592,406,
+  which stays the lowest threshold IN LEAN). (S1) and (S2) are kept: they use fewer extended inputs.
+- **Not checked by these referees:** the inputs themselves (each has its own entry and readings); XII15 and XII16 lemmas
+  beyond their readings; no interval arithmetic for the 10¹⁴ ledgers (floating point with rigorous tails; least margin
+  ratio 1.26–1.28); exact ends near 10¹⁴ (out of reach).
+- **Trust:** contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ started 2026-12-18 05:57 UTC (`contrib-checks/pr72/CHECK-C.md` when in); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.
+
+## C12.52 Conjecture 12: XII16 Lemmas 1–3, Proposition 4 and its two sufficient tests in Lean (integer form): contributed (Lumen, pull request 74); Lean, statements audited by one referee (2026-12-18; `contrib/lumen/two-pair/`, `contrib-checks/pr74/`)
+
+- **Statement** (referee A): in Lean (Mathlib v4.36.0, `fc4f59e`; axioms ⊆ {propext, Classical.choice, Quot.sound}): for
+  all integers with m > 0, m = D·N, q·X = m·ζ + τ, τ(s − 1) + 2ζ = N·t, and the wall parity (s even, or s odd, qD odd and
+  t even): Lemma 1 (`pair`, `pair_raw`, `indices`) for every j ≡ s (mod 2); Lemma 2 (`miss`) for any integer drift,
+  without jε < 1; Lemma 3 (`left_difference`) as an exact integer identity before reduction mod 1, with the parity claims
+  (`even_halfTerm`); Proposition 4 (`criterion`) for all i, j ≥ 0 of the parity of s, without j₁ < j₂ and without
+  j₂ε < 1; the two tests (`even_far`: H even and ‖Ω‖ ≥ pε; `double_far`: ‖2Ω‖ ≥ 2pε). The digit is ⌊b·P/T⌋ mod b with
+  Euclidean division, T = 2m³, and equals Z(k) of XII16 §1 for every integer k (`digit_eq` plus the written step
+  φ = (P mod T)/T).
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED in Lean, and the Lean statements are the statements of XII16 Lemmas 1, 2,
+  3, Proposition 4 and its two tests, read through the dictionary of `NOTES.md` (checked line by line and tested): every
+  Lean hypothesis is implied by the paper's, every Lean conclusion implies the paper's. Scan clean; `Wall.lean` compiled
+  (exit 0, warnings as errors); independent exact tests (dictionary 17,784 cases; Lemma 1 113,310; walls 56,655;
+  Proposition 4 at 3,061 applying instances; `two_misses` exhaustively, 4.37 M cases), 0 failures; the XII16 §0 example
+  reproduced. Slip (harmless): NOTES says nine printed axiom lists (ten with `pair_raw`).
+- **In writing only:** the rational reading of the integer statements (the dictionary, one line each); Corollary 5, the
+  "data form fails" analysis, Propositions 6 and 7, §§4–8; the identification Z(k) ↔ cube digits ([X5.1], cited).
+- **Not checked:** Lemma W of XII-14 as a special case (not stated in Lean); non-vacuity in Lean (tested numerically
+  only); `test.py` not run. One referee only.
+- **Trust:** Lean, statements audited by one referee. Contributed by Lumen.
+
+## C12.51 Conjecture 12: from b − 1 ≥ 10¹⁴ no unit digit has a long end, a long digit lies in the eleven classes (5 ∤ m, m ≢ 2 mod 4), and Corollary 12 holds for m₆ > 10,560: a contributed written proof (Lumen, pull request 72 (i)), checked twice here (2026-12-18; `contrib/lumen/joint-cutoff/`, `contrib-checks/pr72/`)
+
+- **Theorem** (the referees' statement): let m = b − 1 ≥ 10¹⁴ and 1 ≤ x ≤ m − 1. (a) If gcd(x, m) = 1 then J(x),
+  K(x) < ⌈m/10⌉ (no condition on m). (b) If 5 ∤ m, m ≢ 2 (mod 4) and J(x) or K(x) ≥ ⌈m/10⌉, then Q·x³ = g·m·A + τ,
+  gcd(Q, A) = 1, g = gcd(x², m), with (g; Q; |τ|) one of the eleven classes (3;1;9), (4;1;8), (4;1;16), (4;2;16),
+  (7;1;49), (8;1;64), (9;1;27), (9;1;54), (9;2;27), (9;2;54), (9;3;27). (c) Hence XII16 Corollary 12 for every m ≥ 10¹⁴
+  with m₆ > 10,560 (through XII16 Theorem L₀ from 1.02·10¹⁰, Proposition L′, XII14 V, [C3], [C4], [C8], [C9] with
+  P ≥ m/9 > 1.1·10¹³). It does not use Theorem S below its thresholds: both passes are re-run at 10¹⁴; it cites XII15
+  Lemmas A–H, R′, the proofs of Propositions 1–3, 5′, 7, and Lemma T and Proposition 6 at their own thresholds.
+- **New ingredient:** a reduced modulus Z = m/gcd(m, Q²X) with the block lemma of pull request 70 (all but two l per
+  block of 100 cost 10·(dQ²/m)^{1/3}); `Reduced.lean` proves the reduced-denominator criterion, the gcd factor and the
+  axis bound.
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED; all 45 ledger lines at 10¹⁴ hold; binding line unit pass 2,
+  (Q, t) = (4, 4), ratio 1.267, failing below m ≈ 5.57·10¹³ (5.46·10¹³ with 40,000 terms); exact tests on 14,760
+  (m, x, Q), 0 failures; `Reduced.lean` compiled (exit 0, standard axioms). Slips: the diagonal cap is 9, not 10, with
+  40,000 terms; §5's R ≤ 22, H ≤ 968: in fact R ≤ 21. **Referee B** (`CHECK-B.md`): PROVED AS STATED; its own ledger
+  (N = 200,000), at least 27 % slack on every cost; binding Q = t = 4 fails below ≈ 5.4·10¹³; exact controls on 243,780
+  cases, 0 failures. Slips: §5's "r ≤ 22" is loose (r ≤ 4 with exact gcd weights, so R ∈ {1, 3}); §1's "Q ≤ 80" (the
+  passes use 60).
+- **Not checked:** XII15/XII16 lemmas themselves (their readings); `bounds.py`, `test.py` (not run); B did not compile;
+  interval arithmetic (both ledgers floating point with rigorous tails); exact ends near 10¹⁴.
+- **Trust:** a written proof by an outside contributor, read twice independently here; Lean for three algebraic lemmas
+  only; no human has read it. Its §5 (the synthesis at 10¹⁴) is C12.53 (S3). Contributed by Lumen.
+
+## C12.50 Conjecture 12: from b − 1 ≥ 10¹⁶ no unit digit has a long end, and Corollary 12 holds from 10¹⁶ for m₆ > 10,560: a contributed written proof (Lumen, pull request 70 (i) and §5), checked twice here (2026-12-18; `contrib/lumen/unit-cutoff/`, `contrib-checks/pr70/`)
+
+- **Theorem** (the referees' statement): (1) for every m = b − 1 ≥ 10¹⁶ and every x with 1 ≤ x < m, gcd(x, m) = 1:
+  J(x) < ⌈m/10⌉ and K(x) < ⌈m/10⌉ (XII15 Theorem S(b) with 2·10¹⁷ replaced by 10¹⁶). (2) Corollary 12 from 10¹⁶: every
+  base with m ≥ 10¹⁶ and m₆ > 10,560 has no nice two-run number (inputs: (1), XII15 Theorem S(a) from 10¹⁶, XII14
+  Proposition V, XII16 Theorem L₀ (from 1.02·10¹⁰), Proposition L′, [C3], [C4], [C8], [C9] with P ≥ m/9 > 1.1·10¹⁵).
+- **New ingredient:** a three-divisor block lemma (no three gcds > L·m^{1/3} in a block of L), replacing Corollary D's
+  off-line estimate in XII15 Proposition 1's first pass; `Block.lean` (`triple`, `block`, `diagonal`).
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED (both); ledger recomputed in integer fixed point with upward rounding
+  at 10¹⁶ (every line holds); smallest relative margin the diagonal exclusion Q = 1, r = 5 (3.6 %, independent of m);
+  binding m-dependent line Q 8–15, least m ≈ 7·10¹⁵; block lemma tested (112,500 translates, 4,000 CRT constructions,
+  200,000 triples: never three; the divisibility is sharp); `Block.lean` compiled (exit 0). Slips: `bounds.py` tails
+  coarse but rigorous; NOTES' axiom list for `diagonal` is a superset. **Referee B** (`CHECK-B.md`): (1) PROVED AS
+  STATED, §5 PROVED; the lemma tested exhaustively for m ≤ 40 and on every cyclic window for m ≤ 2,000 (19,974,680
+  windows): never three; its ledger (floating point) holds; pass 1 alone would hold down to ≈ 2.0·10¹⁴. Remarks: a loose
+  bound in §2; XII16's "> 2·10¹⁶" becomes "> 1.1·10¹⁵" at 10¹⁶, harmless.
+- **Not checked:** XII15 Proposition 6 / Lemma U and its 17,656-class table (cited); interval evaluation (B floating
+  point); B did not compile.
+- **Trust:** a written proof by an outside contributor, read twice independently here; Lean for the block lemma and two
+  identities only; no human has read it. Extended to 10¹⁴ by C12.51. Its §6 (the synthesis at 10¹⁶) is C12.53 (S2).
+  Contributed by Lumen.
+
+## C12.49 Conjecture 12, b − 1 = 7·2^i ≥ 2·10¹⁷: a nice two-run number has no run ≥ m/10 of a digit with gcd(x², m) = 7: a contributed written proof (Lumen, pull request 68 (i)), checked twice here (2026-12-18; `contrib/lumen/heavy-seven/`, `contrib-checks/pr68/`)
+
+- **Theorem** (the referees' statement): let m = b − 1 = 7·2^i ≥ 2·10¹⁷ (i ≥ 55). If n = [a]^u[c]^v (a ≠ c) is a nice
+  two-run number in base b, then neither run has length ≥ m/10 with a digit x such that gcd(x², m) = 7 (a statement
+  about pairs, not single digits). On the way: a digit with gcd(x², m) = 7 and an end ≥ ⌈.085m⌉ has x³ ≡ ±49 (mod 7m)
+  (exactly two such digits, summing to m), and no such digit has an end ≥ ⌈.115m⌉. Inputs: [C12], [X5.1], XII15 Lemmas
+  A–F, H and the proofs of Propositions 1, 2 (re-run with d = 7 and an external cube), XII8 Lemmas 1, 3; not Theorem S,
+  not any pending pull request.
+- **Referee A** (`CHECK-A.md`): PROVED, WITH THE GAPS FILLED (four unstated verifications, none changes the statement:
+  the external cube in Lemma A; the axis bound gcd(RX, m) = 7; Lemma B for a run; the span constants); all seven ledger
+  rows recomputed; exact digit tests (177,084 checks at i = 8–10; 33,552 addresses at i = 55–128, all equal);
+  `Seven.lean` compiled (the §4 algebra and the circuit lemma only). **Referee B** (`CHECK-B.md`): PROVED AS STATED (two
+  harmless slips: a plateau condition stronger than needed; a crude error column); all rows recomputed; 2,700 digit
+  comparisons and 34,782 predicted collisions at i = 55–100, all equal; exact ends at i = 6–13: longest .0915m, none
+  ≥ .115m.
+- **Extended forms used by the syntheses (C12.53):** at 10¹⁶ (m = 7·2^i ≥ 10¹⁶, i ≥ 51), used by pull request 70: not
+  its stated range; it rests on its seven numerical rows and size facts re-evaluated at 10¹⁶ by both referees of pull
+  request 70 (all hold), its algebra unchanged. At 10¹⁴ (i ≥ 44), used by pull request 72: re-proved there with 72's
+  error bound and new progression lengths; all rows re-checked by both referees of pull request 72 (A: lowest ratio 1.32).
+- **Not checked:** XII15's lemmas themselves (their readings); `bounds.py`, `test.py` (not run); B did not compile.
+- **Trust:** a written proof by an outside contributor, read twice independently here; Lean for the algebra and the
+  circuit lemma only; no human has read it. Its §6 (the synthesis at 2·10¹⁷) is C12.53 (S1). Contributed by Lumen.
+
+## C12.48 Conjecture 12, digits with gcd(x², m) = 9 when 7 ≤ m₆ ≤ 31,886: no end ≥ ⌈m/10⌉ for b − 1 ≥ 10¹⁶: a contributed proof, local step in Lean (Lumen, pull request 66), checked twice here (2026-12-18; `contrib/lumen/heavy-nine/`, `contrib-checks/pr66/`)
+
+- **Theorem** (the referees' statement): let m = b − 1 ≥ 10¹⁶ and H = m₆ = m/(2^{v₂(m)}·3^{v₃(m)}) with 7 ≤ H ≤ 31,886
+  (no condition on 5 | m or m mod 4). Every digit x with gcd(x², m) = 9 has J(x) < ⌈m/10⌉ and K(x) < ⌈m/10⌉. Conditional
+  only on XII15 Theorem S(a) (at its own threshold 10¹⁶ and bar ⌈m/10⌉) and XII16 §1 (E) / [X5.1]. Shape: S(a) puts a
+  long-end digit in one of the five g = 9 classes; three are impossible by congruences; for the two survivors (1; 27),
+  (2; 54) the Lean theorem `Lumen.HeavyNine.nine` gives a collision Z(l) = Z(l + 2R) within every ⌈m/20⌉ consecutive
+  cube positions, so J ≤ ⌈m/20⌉ − 1, K ≤ ⌈m/20⌉ + 5. The local part needs only R = m/(9H) ≥ 50,000·H, i.e.
+  m ≥ 450,000·H² (A); H ≤ (m/450,000)^{1/2}, 149,071 at m = 10¹⁶ (B).
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED; statement audit of `nine` (Euclidean division, each hypothesis case by
+  case); `Nine.lean` compiled (propext, Classical.choice, Quot.sound); 504/504 collisions confirmed by independent digits
+  at 12 moduli (seven ≥ 10¹⁶); a class-digit search found exactly the two surviving classes. No gap. **Referee B**
+  (`CHECK-B.md`): PROVED AS STATED, re-derived by its own route; slips of presentation only.
+- **Not checked:** Theorem S(a) itself (two readings) and nothing below 10¹⁶; `check.py`, `reproduce.sh` (not run); the
+  remark on XII16 O1 (B); B did not compile.
+- **Trust:** a proof by an outside contributor, read twice independently here; the local step in Lean (compiled here),
+  the reduction to it in writing; rests on Theorem S(a) (written, checked twice); no human has read it. Contributed by
+  Lumen.
+
+## C12.47 Conjecture 12, the class (4; 2; 16): for b − 1 ≥ 10¹⁶ its ends are < m/16 + 100√m (closes XII16 O2 from 10¹⁶): a contributed written proof with a finite table (Lumen, pull request 64), checked twice here (2026-12-18; `contrib/lumen/four-sixteenth/`, `contrib-checks/pr64/`)
+
+- **Theorem** (the referees' statement): for every m = b − 1 ≥ 10¹⁶ and every digit 1 ≤ x < m with gcd(x², m) = 4 and
+  x³ = 2mA + 8ε (equivalently 2x³ = 4mA + 16ε), A odd, ε = ±1: J(x) < m/16 + 100√m and K(x) < m/16 + 100√m. No condition
+  on the odd part of m, on v₂(m) ≥ 2 or on 5 | m. Hence no digit of this class has an end ≥ ⌈m/10⌉ from 10¹⁶; this removes
+  (4; 2; 16) from Theorem L's table (XII16 O2).
+- **Sharpness** (B's controls): x = m/2 + 2ε is always a class digit and reaches m/16; the √m term is needed (at
+  m = 2,400,000,712 = 8P, K = m/16 + 1.715√m); the largest (end − m/16)/√m over every class digit for m = 4M,
+  3 ≤ M ≤ 25,000 is 2.335; the constant 100 is not sharp.
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED; 49 ledger checks in exact fractions at 10¹⁶, 0 failures; the
+  18,848-case table recomputed; brute force over every class digit for every 4 | m ≤ 16,000 (25,678 digits); `Sweep.lean`
+  compiled (two local algebraic steps, not the theorem). At m = 9.8·10¹⁵ two of the text's constants fail. Slips: r ≤ 361
+  and R ≤ 361 where r ≤ 360, R ≤ 359 (only more conservative); a remark on (L3). **Referee B** (`CHECK-B.md`): PROVED AS
+  STATED (on the analytic side, given XII15's lemmas as checked in their readings); its own ledger; 103,309 exact pairs
+  for §3, 0 failures; exact ends of 189,424 class digits and at 16 moduli up to 2.5·10⁹; the threshold 10¹⁶ is bound by
+  the sweep (H/N < 1/380: m ≥ 9.8·10¹⁵), not by the Fourier step. Remarks: the true bounds are smaller than r ≤ 361,
+  H ≤ 260,642 (B: r ≤ 300).
+- **Not checked:** B did not recompute the R = 1, 7 interval table (A did); `sweep.py`'s extra bisection tests (read,
+  not run); XII15 beyond the lemmas named; B did not compile.
+- **Correction to XII16:** its §8 O2 remark "ends ≤ m/16 at 4P, 8P" is not exact; a dated note points here
+  (`PUSH24/XII16/PROOF.md` §8).
+- **Trust:** a written proof with a finite table by an outside contributor, read twice independently here, the table
+  recomputed here; Lean for two local steps only; no human has read it. Contributed by Lumen.
+
 ## CUBE.3 Conjecture 9: the full independent recount; every chunk of the cube counts at bases 27, 28, 30 recounted by separate code, all equal (2026-12-16 18:44 → 2026-12-17 about 16:15 UTC; the M4, collected and compared on eventeo 2026-12-18; `REVERIFY/RC9-LAUNCH.md`, `REVERIFY/c89/rc9/collected/`)
 
 - **What:** every one of the 19,779 chunks of the published conjecture 9 count (183 at base 27, 6,696 at 28, 12,900 at
@@ -42,12 +213,12 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   heavy-smooth family above 2·10¹⁷: the heavy-smooth members above 2·10¹⁷ whose cofactor prime to 6 is greater than 1: m of the forms (α′) 2^e·H′,
   (β′) 3^f·W, (γ′) 2^e·3^f·H of C12.43 (Corollary 12, Proposition L′) with m₆ = m/(2^{v₂(m)}·3^{v₃(m)}) between 2 and
   10,560. Bases with 16,000,000 < b − 1 < 2·10¹⁷ outside the settled
-  families remain open.
+  families remain open [superseded 2026-12-18: C12.53].
 - **Trust:** a proof by an outside contributor with a finite computation, read twice independently here, the
   computation re-run in full here by separate code; not formalised (the Lean file proves one auxiliary step); no human
   has read it. Contributed by Lumen.
 
-## C12.45 Conjecture 12, b − 1 = 2^i·3^j with i, j ≥ 3 and b − 1 ≥ 10¹⁶: no nice two-run number: a contributed written proof (Lumen, pull request 60), checked twice here; a third reading of its analytic inputs is running (2026-12-18; `contrib/lumen/smooth-interior/`, `contrib-checks/pr60/`)
+## C12.45 Conjecture 12, b − 1 = 2^i·3^j with i, j ≥ 3 and b − 1 ≥ 10¹⁶: no nice two-run number: a contributed written proof (Lumen, pull request 60), checked three times here (2026-12-18; `contrib/lumen/smooth-interior/`, `contrib-checks/pr60/`)
 
 - **Theorem** (the referees' statement): for b − 1 = m = 2^i·3^j with i, j ≥ 3 and m ≥ 10¹⁶, E = ⌈.0888·m⌉: a digit with an
   end ≥ E is x = 3y with y a unit and y³ ≡ ±1 (mod m/6) (at most 12 digits per base); base b has no nice two-run number.
@@ -62,9 +233,16 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **What neither checked:** the cited lemmas of XII5, XII15 and XII16 themselves (used as their readings state them);
   the XII15 propositions at the bar .0888 (taken from §13.2 and its readings); the ledger is in floating point (double
   precision with a safety factor), not interval arithmetic. A third reading of exactly these analytic inputs was
-  started at 05:25 UTC (`contrib-checks/pr60/CHECK-C.md` when in).
-- **Trust:** a written proof by an outside contributor, read twice independently here, no gap that changes the
-  statement; not formalised (the Lean file proves auxiliary lemmas only); no human has read it. Contributed by Lumen.
+  started at 05:25 UTC (`contrib-checks/pr60/CHECK-C.md` when in) [done 2026-12-18: next bullet].
+- **Third reading** (`CHECK-C.md`, 2026-12-18 05:36 UTC; the analytic inputs only): SOUND AS USED. The XII15
+  projection inequalities at the bar .0888 (the bar enters in exactly four places, each re-derived), the ledger in
+  rigorous interval arithmetic (all 23 projection lines hold at 10¹⁶; binding line pass 2, g = 4, Q 3–5, U 6–11, margin
+  in [2.0886·10⁻³, 2.2589·10⁻³], 13 %; it fails near 6.2·10¹⁵), the unit argument through XII5 Lemma 9 with two
+  residues (tested exactly), and the size hypotheses of the XII16 reflections (the false form of Corollary 5 is never
+  used). Not redone: §1 case table, §4 certificates, brute force, §5, Lean.
+- **Trust:** a written proof by an outside contributor, read twice independently here and its analytic inputs a third
+  time, no gap that changes the statement; not formalised (the Lean file proves auxiliary lemmas only); no human has
+  read it. Contributed by Lumen.
 
 ## C1.1 Conjecture 1 at base 32: the count is finished; R(32) = 1.0209 ± 0.0254, inside [½, 2]; the last step shows no deficit at the level measured (verdict by the rule fixed beforehand) (2026-12-10 → 2026-12-16 17:31 UTC; the M4, collected on eventeo and ivory; `DAN12/C1/`, `DAN12/C1/runs/`)
 
@@ -163,9 +341,9 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
    machines: this checks the machines and the run machinery, not the program. A random all-digit sample by the
    different program (`c12pairs_e`, 150 random bases in 7,600,001 … 16,000,000, seed 20261217) was started on
    eventeo at 05:44 UTC to close the gap named in the limits above; result at the next cycle.
-   **Note (2026-12-18 05:25 UTC):** at 05:20 UTC on 2026-12-18, 143 of the 150 random bases in 7,600,001 … 16,000,000 had
-   finished (115 core-hours); compared with the cluster run by `compare_full.py`: 143 compared, 0 differences; the last
-   seven are still running and the final count will be added by the coordinator.
+   **Note (2026-12-18 05:25 UTC, updated 06:04 UTC):** 146 of the 150 random bases in 7,600,001 … 16,000,000 compared
+   with the cluster run by `compare_full.py` at 05:54 UTC, 0 differences; four still running; the final count will be
+   added by the coordinator.
 - **Cost:** cluster core-hours not recorded here; eventeo about 6.2 CPU-hours for the all-digit sample plus the merge.
 
 ## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)
@@ -196,6 +374,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** written proof, checked twice; not in Lean; no human has read it; the cited earlier theorems were not
   re-proved by these readings (each was checked when recorded); exact ends were computed up to m ≈ 10⁶–10⁷ by the first two readings and for 234 digits at 10¹⁰–10¹² by the third, far
   below the theorem's range.
+- **Since** (2026-12-18): superseded in range by C12.53 (no nice two-run number for every b − 1 ≥ 10¹⁴; contributed,
+  each input checked twice, the logic of each synthesis by two).
 
 ## XII15.E2 Conjecture 12: the unproved §13 of Theorem S's text tested on exact data (an experiment, not a result) (2026-12-16 04:02–05:36 UTC; eventeo; `PUSH24/XII15/exp2/`)
 
@@ -843,7 +1023,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   `c12-density` traced and its hypotheses met at the new parameters; no step needs the old constants; the same binding
   inequality (least threshold m > 4·10^70,844). All three referees share one thing none re-derived: the ℓ^(101/100) linear
   lemma, which rests on the three reports of pull request 12. Label: checked three times.
-
+- **Since** (2026-12-18): superseded in range by C12.53 (b − 1 ≥ 10¹⁴, written, contributed); the deficit statement here
+  is not superseded.
 
 ## C5.7 Conjecture 5 in every base b ≥ 2, in writing: a contributed written proof (Lumen, pull request 20), checked three times here, relative to the cited statements of `PUSH24/V2`, each re-read at b = 2 and 3 (2026-12-15, checks to 05:12 UTC; `contrib/lumen/c5-small/`, `contrib-checks/pr20/`)
 
@@ -1024,6 +1205,8 @@ hypothesis 10^8,000,000 + 1 ≤ b).
 - **State of conjecture 12:** in Lean, audited, for every b ≥ 10^5,592,406 + 1 (C12.24); in writing, with an explicit
   deficit, for b − 1 ≥ 10^8,000,000 (C12.19); the families and computations below as before; open in between.
 - **Trust:** Lean, audited once. No human has read it.
+- **Since** (2026-12-18): superseded in range by C12.53 (b − 1 ≥ 10¹⁴, in writing); this stays the lowest threshold in
+  Lean.
 
 ## C12.23 Conjecture 12 for b − 1 = d·P with every cofactor d ≥ 11 and P a prime ≥ P₀(d): Theorem U, written and checked twice; d = 2, 5, 6, 10 settled outright (Proposition V); d = 4, 7, 8 open (2026-12-15 02:50–04:20 UTC; ivory and eventeo; `PUSH24/XII14/`)
 

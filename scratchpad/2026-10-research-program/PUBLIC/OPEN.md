@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-18 05:25 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-18 06:04 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -16,14 +16,16 @@ Updated 2026-12-18 05:25 UTC. To work on an item of section 2 or 3, first open a
   `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count: done 2026-12-16 (C1.1: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.
-- **(d) Conjecture 12, the class (4; 2; 16) of `PUSH24/XII16/` (its open item O2: eliminate it from the large-m table or
-  prove the m/16 law): claimed (issue 63, the contributor Lumen, `contrib/lumen/four-sixteenth`).**
-- **(e) Under check here:** a third reading of the analytic inputs of pull request 60 (C12.45). Pull requests 46 to 62
-  are checked and recorded (C12.35 to C12.46). Issues 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59 and 61 were delivered
-  and are closed.
+- **(d) Conjecture 12, weighted divisor ranks and a lower Corollary 12 cutoff (item 2(t)): claimed (issue 75, the
+  contributor Lumen).** [The earlier claim here, issue 63 (the class (4; 2; 16)), was delivered 2026-12-18: C12.47.]
+- **(e) Under check here:** a third reading of the whole chain at 10¹⁴ (C12.53 (S3); started 2026-12-18 05:57 UTC,
+  `contrib-checks/pr72/CHECK-C.md` when in). The third reading of pull request 60's analytic inputs is done (C12.45,
+  checked three times). Pull requests 46 to 74 are checked and recorded (C12.35 to C12.53). Issues 39, 41, 43, 45, 47,
+  49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71 and 73 were delivered and are closed.
 - **(f) Conjecture 12, the layer above Theorem S: done as far as Corollary 12** (`PUSH24/XII16/`, C12.43: no nice
   two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times). Nothing further is in
-  progress on it here. Theorem S itself: `PUSH24/XII15/` (C12.42).
+  progress on it here. Theorem S itself: `PUSH24/XII15/` (C12.42). [2026-12-18: carried down to 10¹⁴ by contributed
+  proofs, C12.47–C12.53.]
 
 ### Contributed results
 
@@ -109,6 +111,24 @@ Updated 2026-12-18 05:25 UTC. To work on an item of section 2 or 3, first open a
 - **Conjecture 12, b − 1 = 3·2^i** (contributed by Lumen, pull request 58, checked twice here: `contrib-checks/pr58/`, with
   the computation for 23 ≤ i ≤ 57 re-run here): no nice two-run number for every i ≥ 23 (`contrib/lumen/three-dyadic/`;
   C12.41).
+- **Conjecture 12, the family b − 1 = 2^i·3^j** (contributed by Lumen, pull requests 60 and 62, `contrib-checks/pr60/` three
+  times, `contrib-checks/pr62/` twice with the computation re-run): no nice two-run number for i, j ≥ 3 above 1.6·10⁷
+  (`contrib/lumen/smooth-interior/`, C12.45; `contrib/lumen/smooth-bridge/`, C12.46).
+- **Conjecture 12, the class (4; 2; 16)** (contributed by Lumen, pull request 64, checked twice here: `contrib-checks/pr64/`):
+  ends < m/16 + 100√m from b − 1 ≥ 10¹⁶ (`contrib/lumen/four-sixteenth/`; C12.47).
+- **Conjecture 12, g = 9 at heavy-smooth m** (contributed by Lumen, pull request 66, checked twice here:
+  `contrib-checks/pr66/`): no end ≥ ⌈m/10⌉ for 7 ≤ m₆ ≤ 31,886 from 10¹⁶; local step in Lean (`contrib/lumen/heavy-nine/`;
+  C12.48).
+- **Conjecture 12, b − 1 = 7·2^i** (contributed by Lumen, pull request 68, checked twice here: `contrib-checks/pr68/`): no
+  run ≥ m/10 of a digit with gcd(x², m) = 7 in a nice two-run number from 2·10¹⁷ (`contrib/lumen/heavy-seven/`; C12.49).
+- **Conjecture 12, unit digits from 10¹⁶** (contributed by Lumen, pull request 70, checked twice here:
+  `contrib-checks/pr70/`): and Corollary 12 from 10¹⁶ for m₆ > 10,560 (`contrib/lumen/unit-cutoff/`; C12.50).
+- **Conjecture 12, unit digits and the eleven classes from 10¹⁴** (contributed by Lumen, pull request 72, checked twice
+  here: `contrib-checks/pr72/`): and Corollary 12 from 10¹⁴ for m₆ > 10,560 (`contrib/lumen/joint-cutoff/`; C12.51).
+- **Conjecture 12 from 10¹⁴** (contributed by Lumen, pull requests 68, 70, 72; the logic of each synthesis checked by two
+  referees here): no nice two-run number for every b − 1 ≥ 10¹⁴ (C12.53; contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ started 2026-12-18 05:57 UTC (`contrib-checks/pr72/CHECK-C.md` when in); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.)
+- **The walls of XII16 in Lean** (contributed by Lumen, pull request 74; statements audited by one referee here:
+  `contrib-checks/pr74/`): Lemmas 1–3, Proposition 4 and its two tests (`contrib/lumen/two-pair/`; C12.52).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -142,9 +162,14 @@ Updated 2026-12-18 05:25 UTC. To work on an item of section 2 or 3, first open a
   bases between 1.6·10⁷ and 10¹⁶, the rows, the exact run, and Proposition V for 2·3^j; contributed, each part checked at
   least twice; nothing in Lean). Open: the heavy-smooth members above 2·10¹⁷ whose cofactor prime to 6 is greater than 1: m of the forms (α′) 2^e·H′,
   (β′) 3^f·W, (γ′) 2^e·3^f·H of C12.43 (Corollary 12, Proposition L′) with m₆ = m/(2^{v₂(m)}·3^{v₃(m)}) between 2 and
-  10,560; and smooth bases in general below 2·10¹⁷.
+  10,560; and smooth bases in general below 2·10¹⁷. [superseded 2026-12-18: C12.53, which closes these cells from 10¹⁴ with
+  C12.47 ((4; 2; 16)), C12.48 (g = 9) and C12.49 (7·2^i)]
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
-  writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked three times), and every base ≤ 16,000,000 by computation (C12.44). Open: the
+  writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked three times), and every base ≤ 16,000,000 by computation (C12.44). **Since 2026-12-18 from 10¹⁴** (C12.53: contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ started 2026-12-18 05:57 UTC (`contrib-checks/pr72/CHECK-C.md` when in); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.)
+  **The remaining problem is the range 16,000,000 < b − 1 < 10¹⁴.** Exact computation cannot cover it: the cost grows
+  about like b^1.6 per base and there are about 10¹⁴ bases; a lower cutoff by proof is the route (item (t), claimed:
+  issue 75). Also wanted: Lean for the chain; a human reading. [The older list follows, superseded 2026-12-18:
+  C12.53.] Open: the
   gap 16,000,000 < b − 1 < 2·10¹⁷ (outside the settled families and rows;
   10^5,592,406 in Lean), and the heavy-smooth family above 2·10¹⁷ (since 2026-12-18 only its members with a cofactor prime
   to 6 greater than 1, item (c)); Lean at the 10^72,000 threshold; a Lean statement of
@@ -204,13 +229,19 @@ Updated 2026-12-18 05:25 UTC. To work on an item of section 2 or 3, first open a
 - **(p) An all-digit exact run of one base inside Theorem U's range** (m ≈ 5·10⁷ or above; about 10¹² steps); the
   readings tested the classes and samples only.
 - **(q) A Lean formalisation of Theorem S** (`PUSH24/XII15/PROOF.md`, C12.42: the classification of long ends uniform in
-  the factorisation of b − 1; written, checked twice). The family b − 1 = 2^i·3^j as a whole is claimed (section 1(d)).
+  the factorisation of b − 1; written, checked twice). The family b − 1 = 2^i·3^j as a whole is claimed (section 1(d))
+  [delivered 2026-12-18: C12.45, C12.46].
 - **(r) Conjecture 12, the heavy-smooth forms with a small extra factor** above 2·10¹⁷: m = 2^e·H′ (H′ odd ≤ 2,177),
   3^f·W (3 ∤ W ≤ 10,560), 2^e·3^f·H (gcd(H, 6) = 1, H ≤ 2,688) with H′, W, H not 1 (the pure 2^i·3^j family is claimed,
-  section 1(d)); `PUSH24/XII16/PROOF.md`, Theorem L and Proposition L′.
-- **(s) A Lean formalisation of the walls** of `PUSH24/XII16/` (they are elementary: Lemmas 1–3, Proposition 4).
+  section 1(d)); `PUSH24/XII16/PROOF.md`, Theorem L and Proposition L′. [done 2026-12-18, XII16 O1 from 10¹⁶ (2·10¹⁷ for
+  7·2^i) and within C12.53 from 10¹⁴: g = 9 by C12.48, 7·2^i by C12.49, (4; 2; 16) by C12.47; contributed, each checked
+  twice]
+- **(s) A Lean formalisation of the walls** of `PUSH24/XII16/` (they are elementary: Lemmas 1–3, Proposition 4). [done
+  2026-12-18 for Lemmas 1–3, Proposition 4 and its two tests, integer form: C12.52, contributed, Lean, statements audited by
+  one referee. Still in writing: the rational reading of the integer statements, Corollary 5, Propositions 6, 7, §§4–8.]
 - **(t) Sharper thresholds for Corollary 12:** the 2·10¹⁷ comes only from the unit-digit half of Theorem S; the walls
-  need only 10¹⁰ (Theorem L₀ from 1.02·10¹⁰).
+  need only 10¹⁰ (Theorem L₀ from 1.02·10¹⁰). [2026-12-18: the lower cutoff is now 10¹⁴ (C12.50 from 10¹⁶, C12.51 from
+  10¹⁴; C12.53). Further: weighted divisor ranks and a lower cutoff, claimed (issue 75, section 1(d)).]
 
 ## 3. Wanted because it is independent
 

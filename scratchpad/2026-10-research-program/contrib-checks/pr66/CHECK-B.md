@@ -1,6 +1,6 @@
 # PR 66 (`heavy-nine`, issue 65): referee B
 
-Written 2026-12-18 between 05:32 and about 05:50 UTC (start and end read from `date -u`). Working files:
+Written 2026-12-18 between 05:32 and 05:53 UTC (start and end read from `date -u`). Working files:
 `contrib-checks/pr66/B/` (`FIRST.md` written before reading the proof; `b66.py` is my program; outputs `*.out`
 copied from the M4 directory `~/claude/contrib-check-pr66-b/`). I did not read referee A's files.
 
@@ -88,7 +88,9 @@ None that affect the result. Slips of presentation only:
   (first repeat among Z(−1), Z(−2), … and Z(2), Z(3), …). Shapes: (v₂, v₃) = (19, 2), (0, 14), (2, 13), (18, 3),
   (20, 2) [H = 7, 7, 7, 7, 11] and, in `t3cases2.out`, (1, 14), (16, 4), (20, 2), (0, 15), (1, 15), (21, 2)
   [H = 7, 7, 13, 11, 35, 17]; digits include x = 3, x = m − 3 and non-trivial cube roots in both classes, both signs.
-  RESULTS: see the last section.
+  RESULTS: 38 (m, x) pairs (moduli 3.3·10⁷ to 1.0·10⁹), all pass: every window of ⌈m/20⌉ positions in both end
+  ranges holds a gap-2R collision, the worst window needing (l + 2R − a)/m = 0.0318 < 0.05; the cube-only end bounds
+  are at most 0.0159·m (≈ R + O(1), reached at x = 3 and m − 3; the other digits repeat much earlier); no collision off the class l₀.
 - `t3c.out`: controls far outside the hypothesis (R = 2 … 1024): the gap-2R collision fails to cover every window
   for R ≤ 12 (as expected; the proof needs R large), and covers them from R = 256 on; the cube-only end bounds are
   short in every control anyway.
@@ -110,5 +112,8 @@ None that affect the result. Slips of presentation only:
 
 ## Rule breaches
 
-None. Nothing written under /tmp or /dev/shm on ivory; ivory used for two control scripts of under a second
+None of substance. Two to declare: (1) two waits were done as a `sleep 10` loop running on the M4 inside an ssh
+call (no sleep ran on ivory, but the ivory call waited up to seven minutes); (2) while looking for the "State"
+heading of `PLAN-2026-12-13.md` I saw referee A's one-line verdict there, after this report's verdict and tests were
+written; I read none of A's files. Nothing written under /tmp or /dev/shm on ivory; ivory used for two control scripts of under a second
 (niced, capped); all computation on the M4 in `~/claude/contrib-check-pr66-b/`, one process at a time, nice 19.

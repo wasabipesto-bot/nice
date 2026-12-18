@@ -1,0 +1,53 @@
+PASS1 Lambda_- 0.03206960753903935
+PASS1 g=1 margin=1186.5 cost=931.9 (orig 7530.3, block 923.8, tail 8.13) ratio=0.7855 fits=True
+PASS1 g=1 least m (bisection) ~ 4.454e+13
+PASS1 g=3 margin=3559.5 cost=1254.7 (orig 5257.0, block 1247.3, tail 7.40) ratio=0.3525 fits=True
+PASS1 g=4 margin=4746.0 cost=1632.6 (orig 5533.9, block 1625.6, tail 7.01) ratio=0.3440 fits=True
+PASS1 g=7 margin=8305.6 cost=1583.4 (orig 3698.7, block 1577.1, tail 6.33) ratio=0.1906 fits=True
+PASS1 g=8 margin=9492.1 cost=1581.4 (orig 3467.9, block 1575.3, tail 6.10) ratio=0.1666 fits=True
+PASS1 g=9 margin=10678.6 cost=2168.0 (orig 4296.3, block 2162.1, tail 5.84) ratio=0.2030 fits=True
+UNIT Q16-60 t1-13: D=0.032313 p-c=0.033000 plateau_ok=True fit=True margin=23000 cost=15298.2 ok=True
+UNIT Q8-15 t1-13: D=0.059375 p-c=0.061000 plateau_ok=True fit=True margin=20000 cost=14386.6 ok=True
+UNIT Q1-60 t14-300: D=0.014000 p-c=0.015000 plateau_ok=True fit=True margin=45000 cost=15213.2 ok=True
+UNIT Q4-4 t4-4: D=0.076300 p-c=0.076600 plateau_ok=True fit=True margin=12000 cost=9368.3 ok=True
+UNIT Q5-7 t5-7: D=0.053000 p-c=0.055000 plateau_ok=True fit=True margin=23000 cost=7388.4 ok=True
+UNIT zero-mode Q1-7 t1-13: maxD(Q=1,t=1)=0.452500 p-c=0.46 zero=44000 cost=13301.5 J=17.245 resultant=4.985e+09 < M: True
+UNIT (1,8): D=0.106000 p-c=0.107000 ok=True margin=48961.7 cost=3723.7
+DIAG Q=1: D=0.452500 p-c=0.453000 ok=True zero=47657 cost=4898.1 cap=9.52 survivors=[1, 2, 3, 4]
+DIAG Q=2: D=0.202500 p-c=0.203000 ok=True zero=73977 cost=6331.2 cap=6.21 survivors=[1, 2]
+DIAG Q=3: D=0.119167 p-c=0.120000 ok=True zero=81779 cost=7386.4 cap=4.65 survivors=[1]
+NONUNIT g=3 Q8-60 t1-13: D=0.146625 p-c=0.189000 ok=True fit=True supp<1=True margin=39000 cost=27488.7 ok=True
+NONUNIT g=3 Q1-60 t14-300: D=0.042000 p-c=0.045000 ok=True fit=True supp<1=True margin=135000 cost=17414.4 ok=True
+NONUNIT g=4 Q8-60 t1-13: D=0.219000 p-c=0.252000 ok=True fit=True supp<1=True margin=52000 cost=32737.2 ok=True
+NONUNIT g=4 Q1-60 t14-300: D=0.056000 p-c=0.060000 ok=True fit=True supp<1=True margin=180000 cost=20302.5 ok=True
+NONUNIT g=7 Q8-60 t1-13: D=0.177625 p-c=0.441000 ok=True fit=True supp<1=True margin=91000 cost=27885.1 ok=True
+NONUNIT g=7 Q1-60 t14-300: D=0.098000 p-c=0.105000 ok=True fit=True supp<1=True margin=315000 cost=17976.8 ok=True
+NONUNIT g=8 Q8-60 t1-13: D=0.156000 p-c=0.504000 ok=True fit=True supp<1=True margin=104000 cost=29106.3 ok=True
+NONUNIT g=8 Q1-60 t14-300: D=0.112000 p-c=0.120000 ok=True fit=True supp<1=True margin=360000 cost=17953.3 ok=True
+NONUNIT g=9 Q8-60 t1-13: D=0.439875 p-c=0.567000 ok=True fit=True supp<1=True margin=117000 cost=36307.4 ok=True
+NONUNIT g=9 Q1-60 t14-300: D=0.126000 p-c=0.135000 ok=True fit=True supp<1=True margin=405000 cost=21852.7 ok=True
+NONUNIT g=3 Q1-7 t9-13: D=0.183000 p-c=0.185000 ok=True fit=True margin=45000 cost=8281.9 ok=True
+NONUNIT g=4 Q3-7 t6-13: D=0.282667 p-c=0.290000 ok=True fit=True margin=30000 cost=10842.4 ok=True
+NONUNIT g=9 Q3-7 t9-13: D=0.195000 p-c=0.300000 ok=True fit=True margin=300000 cost=10174.4 ok=True
+ZERO g=3: count=13 zero=28050 cost=13998.9 J=37.677 resultant=2.035e+12 <M True; failing pairs=[]
+ZERO g=4: count=19 zero=37400 cost=15431.5 J=24.098 resultant=1.458e+12 <M True; failing pairs=[]
+ZERO g=7: count=6 zero=65450 cost=12768.9 J=10.049 resultant=7.947e+11 <M True; failing pairs=[]
+ZERO g=8: count=6 zero=74800 cost=12249.8 J=8.464 resultant=7.765e+11 <M True; failing pairs=[]
+ZERO g=9: count=13 zero=84150 cost=14812.3 J=7.635 resultant=8.825e+11 <M True; failing pairs=[]
+PR64 (4,2,4): D=0.612000 p-c=0.625000 ok=True fit=True supp<1=True zero=119000 cost=7006.5 J=4.727 resultant=6.922e+06 capsqrt=5.09 survivors_exact_gcd=[1, 2, 3, 4]
+PR68 extraction: margin=4766 cost=1262.9 ok=True
+PR68 long: margin=44000 cost=17625.4 ok=True
+PR68 short Q=3: margin=40000 cost=19307.1 ok=True
+PR68 short Q>=4: margin=70000 cost=52800.6 ok=True
+PR68 short t>=14: margin=70000 cost=52800.6 ok=True
+PR68 cross: margin=30000 cost=17573.1 ok=True
+PR68 interior: margin=70000 cost=17180.1 ok=True
+PR68 plateau long: d0=0.689360 p-r=0.712000 ok=True ; w+h=0.804 vs arc=0.805000
+PR68 plateau short Q=3: d0=0.490793 p-r=0.494000 ok=True ; w+h=0.5900000000000001 vs arc=0.595000
+PR68 plateau short Q>=4: d0=0.367115 p-r=0.380000 ok=True ; w+h=0.59 vs arc=0.595000
+PR68 plateau short U0>=14: d0=0.027930 p-r=0.380000 ok=True ; w+h=0.59 vs arc=0.595000
+PR68 plateau cross: d0=0.007840 p-r=0.010000 ok=True ; w+h=0.084 vs arc=0.085000
+PR68 plateau interior: d0=0.004900 p-r=0.380000 ok=True ; w+h=0.59 vs arc=0.595000
+PR68 fit: QT+Q/2 <= rho m: long True short Q=3 True Q<=80 f=1e-5 True cross True
+PR68 i>=44: 7*2^43 = 61572651155456  7*2^44 = 123145302310912
+PR66: 9*50000*10560^2 = 50181120000000 < M True ; largest H with R>=50000H at M: 14907

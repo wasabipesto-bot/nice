@@ -1,0 +1,5 @@
+identity/factor/unit/axis checks on 14760 (m,x,Q) triples: 0 failures
+CRT case Z=3^15*5^11, n=1: max per block 2 ; threshold 100 Z^(1/3) = 8881704
+block lemma: worst count of large-gcd indices per block over 300 planted adversarial cases: 2 (claim <= 2)
+Vandermonde identity: 1000 random cases ok
+kept (g;Q;|tau|): [(3, 1, 9), (4, 1, 8), (4, 1, 16), (4, 2, 16), (7, 1, 49), (8, 1, 64), (9, 1, 27), (9, 1, 54), (9, 2, 27), (9, 2, 54), (9, 3, 27)]

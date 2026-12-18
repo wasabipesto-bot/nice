@@ -163,3 +163,40 @@ vacuous hypotheses; say exactly which statements of XII16 are and are not covere
 are not claimed: confirm); (4) a small independent test of the integer statements at random parameters with your
 own code, including the q·D = 2 counterexample of XII16 §0 item 2. Recordable statement: what is in Lean, what
 remains in writing. Report: `contrib-checks/pr74/CHECK-A.md`.
+
+## Third reading of the synthesis at 10¹⁴ (referee C; added 05:56 UTC after all eleven reports, all positive)
+
+Why: with pull requests 60, 62, 64, 66, 68, 70 and 72 the recorded statement becomes "no nice two-run number in
+any base with b − 1 ≥ 10¹⁴". Each local theorem has two positive reports and each synthesis has two reports that
+its handoff logic is complete (`contrib-checks/pr64/` … `pr72/`, `CHECK-A.md`, `CHECK-B.md`; `pr60/CHECK-C.md`).
+What no referee did: read the chain at 10¹⁴ as ONE argument, and recompute its tightest inequalities in
+arithmetic that does not rest on floating point. That is your reading. Working files `contrib-checks/pr72/C/`,
+report `contrib-checks/pr72/CHECK-C.md`. Computation: the M4, `~/claude/contrib-check-pr72-c/`, one process,
+`nice -n 19` (rules as in "Machines"). Form your own view first; read the A and B reports of pull requests 64–72
+only at the end, for a section "Against the earlier reports".
+
+1. **The chain, top down, at m ≥ 10¹⁴.** Start from the definition ([C12], `PUSH24/XII2/PROOF.md` §0: u + v = ⌈b/5⌉,
+   u ≤ K(a), v ≤ J(c)) and write the complete case tree for a nice two-run number in a base with b − 1 = m ≥ 10¹⁴:
+   5 | m or m ≡ 2 (mod 4); unit digits; non-unit digits by class; then by the shape of m (part prime to 6 above
+   10,560; equal to 1; between 7 and 10,560; the shapes G·P of Theorem L). For each leaf name the statement that
+   closes it, where it is proved, its hypotheses and threshold, and check the hypotheses AT THAT LEAF. A leaf with
+   no closing statement, or a statement used outside its hypotheses, is the finding that matters. Pay particular
+   attention to (a) pairs: a statement about a single digit's ends versus a statement about a pair of runs (pull
+   request 68 is of the second kind: where exactly is it applied, and is the other run's digit unrestricted
+   there?); (b) the three places where `joint-cutoff` §5 re-proves an input below its stated threshold (the class
+   (4; 2; 16) at the bar m/10; the row 7·2^i for i ≥ 44; the size hypothesis of `nine`): read each as a proof;
+   (c) Proposition 5′ of XII15, stated from 2·10¹⁷ and used here from 10¹⁴ as "pure algebra": read its proof and
+   say whether any step uses the size of m; (d) Theorem L₀ and Proposition L′ of XII16 "from 1.02·10¹⁰" and the
+   constant 10,560: read where the threshold enters.
+2. **The binding inequalities in exact arithmetic.** For `joint-cutoff`: unit pass 2 at (Q, t) = (4, 4) and pass 1
+   at g = 1 (the referees found ratios 1.27 and 1.26 in double precision); for `unit-cutoff`: the diagonal
+   exclusion at Q = 1, r = 5 (margin 3.6 %). Recompute each with exact rational or interval arithmetic and
+   rigorous tails, and give the margin as an interval.
+3. **One control from the definitions.** Choose three real moduli between 10¹⁴ and 10¹⁵ of different shapes (one
+   with part prime to 6 equal to 7, one heavy-smooth with a larger cofactor, one generic) and, for a few hundred
+   digits of each relevant kind (units; the class (4; 2; 16); g = 9; gcd 7), find the collision that each proof
+   predicts inside the window of length ⌈m/10⌉ and confirm it by exact digits with your own code.
+
+Do not redo the interval tables, the brute-force runs or the Lean compiles. Verdict: THE CHAIN HOLDS AS RECORDED /
+HOLDS, WITH THE GAPS FILLED BELOW / NOT ESTABLISHED (naming the leaf), and the exact statement that may be
+recorded with its list of inputs.
