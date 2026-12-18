@@ -1,0 +1,26 @@
+S2 g=3: main 20000.0 loss 980.8 common 630.5 (5) 8575.0 (ppm)
+  final mu >= 17216.2 ppm, D^2 = 44, caps [((1, 1), 44), ((1, 2), 15), ((1, 3), 4), ((1, 6), 1), ((2, 1), 2)]
+S2 g=4: main 20000.0 loss 1491.0 common 587.3 (5) 11515.3 (ppm)
+  final mu >= 15793.3 ppm, D^2 = 70, caps [((1, 1), 70), ((1, 2), 16), ((1, 4), 2), ((1, 5), 1), ((2, 1), 4)]
+S2 g=7: main 20000.0 loss 1861.4 common 475.1 (5) 10799.6 (ppm)
+  final mu >= 16103.8 ppm, D^2 = 72, caps [((1, 1), 72), ((1, 2), 2), ((1, 3), 2), ((2, 1), 4)]
+S2 g=8: main 20000.0 loss 2265.6 common 464.8 (5) 10106.8 (ppm)
+  final mu >= 15789.4 ppm, D^2 = 66, caps [((1, 1), 66), ((1, 2), 8), ((2, 1), 4)]
+S2 g=9: main 20000.0 loss 2732.2 common 540.4 (5) 12481.5 (ppm)
+  final mu >= 14270.5 ppm, D^2 = 64, caps [((1, 1), 64), ((1, 2), 13), ((2, 1), 4)]
+S6 Q=3 d=4: margin 55000.0 cost <= 50519.4 ratio <= 0.91853 (S=7512.7 ppm, b=226.8 ppm)
+S6 Q=1 d=4: margin 21250.0 cost <= 18583.7 ratio <= 0.87453 mu >= 2666.3 ppm
+   34 directions survive (12); largest d*16*r*(36L^3+4N^3) = 48222208 < M: True
+S6 Q=3 d=8: margin 55000.0 cost <= 37362.4 ratio <= 0.67932 (S=5312.3 ppm, b=226.8 ppm)
+S6 Q=1 d=8: margin 21250.0 cost <= 15940.0 ratio <= 0.75012 mu >= 5310.0 ppm
+   19 directions survive (12); largest d*16*r*(36L^3+4N^3) = 23715840 < M: True
+  diagonal g=3 worst r=42 mixed 1387.2 ppm
+S3 g=3: lambda >= 0.033392; worst (L,N)=(1,1) margin >= 3305.7 cost <= 2984.9 ratio <= 0.90295
+S4 g=3: 7920 combinations, all with d+ g^2 r (L^3 t^2 + N^3 g Q^2) < M; 8 equalities; min lambda' >= 0.038421 at (Q,t)=(9,81) (L,N)=(1,3); need lambda <= 0.033392: True
+  diagonal g=4 worst r=70 mixed 2213.5 ppm
+S3 g=4: lambda >= 0.033392; worst (L,N)=(1,1) margin >= 4407.7 cost <= 3644.0 ratio <= 0.82675
+S4 g=4: 11800 combinations, all with d+ g^2 r (L^3 t^2 + N^3 g Q^2) < M; 28 equalities; min lambda' >= 0.037477 at (Q,t)=(6,96) (L,N)=(1,4); need lambda <= 0.033392: True
+S3 g=7: lambda >= 0.027194; worst (L,N)=(1,1) margin >= 6281.6 cost <= 4606.8 ratio <= 0.73338
+S3 g=8: lambda >= 0.027194; worst (L,N)=(1,1) margin >= 7178.9 cost <= 4081.4 ratio <= 0.56852
+S3 g=9: lambda >= 0.027194; worst (L,N)=(1,1) margin >= 8076.3 cost <= 5810.9 ratio <= 0.71950
+bridge combinations 19720

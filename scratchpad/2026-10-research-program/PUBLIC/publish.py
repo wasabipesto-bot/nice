@@ -210,7 +210,6 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "contrib-checks/pr54/B/c_14.txt", "contrib-checks/pr54/B/c_15.txt", "contrib-checks/pr54/B/c_16.txt", "contrib-checks/pr54/B/c_17.txt",
                     "contrib-checks/pr58/B/e23.out", "contrib-checks/pr58/B/e24.out",
                     "contrib-checks/pr64/B/sweep_25000.out.gz",   # raw output, 2.6 MB
-                    "contrib-checks/pr88/C/", "contrib-checks/pr88/CHECK-C.md",   # third reading at 10⁹ in progress (C12.63)
                     "contrib-checks/pr84/B/small.out", "contrib-checks/pr88/B/m4_outputs.tgz",   # raw outputs, 5.4 MB, 12.8 MB
                     "contrib-checks/pr90/B/out_b.txt", "contrib-checks/pr90/B/jobs_b.txt", "contrib-checks/pr90/B/jobs_a.txt", "contrib-checks/pr90/B/out_a_full.txt",   # raw outputs, 5.7, 6.2, 7.4, 6.8 MB
                       # 3.0, 3.1 MB raw outputs (C12.41)   # 2.1–18.4 MB raw outputs (C12.39)

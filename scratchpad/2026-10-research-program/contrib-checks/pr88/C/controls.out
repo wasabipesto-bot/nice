@@ -1,0 +1,27 @@
+validation: 3274 digits agree with brute force (low and high, 12 positions)
+m = 4P = 1600000172 (E = 160000018): 176 digits
+   cube            120 ends, longest     87483 = 0.000055 m  (('cube-11', 1452576033, 'K'))
+   near+1            4 ends, longest     20004 = 0.000013 m  (('near+1/h=2', 800000087, 'K'))
+   near+2            4 ends, longest     49435 = 0.000031 m  (('near+2/h=4', 400000045, 'K'))
+   near-1            4 ends, longest         7 = 0.000000 m  (('near-1/h=2', 800000085, 'K'))
+   near-2            4 ends, longest     55967 = 0.000035 m  (('near-2/h=4', 400000041, 'K'))
+   random          120 ends, longest     66172 = 0.000041 m  (('random', 1005442219, 'J'))
+   row-class         9 ends, longest     87316 = 0.000055 m  (('row(4,1,4) CLASS', 489164632, 'K'))
+   row-nonclass     57 ends, longest    153939 = 0.000096 m  (('row(4,2,8)', 310835454, 'K'))
+   unresolved (no repeat within 4000000 positions): [('row(4,1,2) CLASS', 1600000170, 'J'), ('row(4,1,2) CLASS', 1600000170, 'K'), ('row(4,1,4) CLASS', 1110835540, 'J'), ('row(4,1,6)', 217168034, 'J'), ('row(4,1,6)', 1382832138, 'J'), ('row(4,1,8)', 938439696, 'J'), ('row(4,1,8)', 938439696, 'K'), ('row(4,1,8)', 661560476, 'J'), ('row(4,1,8)', 661560476, 'K'), ('row(4,1,10)', 371657038, 'J'), ('row(4,1,10)', 1228343134, 'K'), ('row(4,1,12)', 606975396, 'J'), ('row(4,1,12)', 606975396, 'K'), ('row(4,1,12)', 993024776, 'K'), ('row(4,1,14)', 989965042, 'J'), ('row(4,1,14)', 989965042, 'K'), ('row(4,2,4) CLASS', 800000084, 'J'), ('row(4,2,4) CLASS', 800000084, 'K'), ('row(4,2,4) CLASS', 1600000170, 'J'), ('row(4,2,4) CLASS', 1600000170, 'K'), ('row(4,2,8)', 1110835540, 'J'), ('row(4,2,12)', 217168034, 'J'), ('row(4,2,12)', 1382832138, 'J'), ('row(4,2,16)', 938439696, 'J'), ('row(4,2,16)', 938439696, 'K'), ('row(4,2,16)', 661560476, 'J'), ('row(4,2,16)', 661560476, 'K'), ('row(4,3,6)', 1600000170, 'J'), ('row(4,3,6)', 1600000170, 'K'), ('row(4,3,12)', 1110835540, 'J')]
+m = 1008P = 5040081648 (E = 504008165): 158 digits
+   near+1           86 ends, longest    118355 = 0.000023 m  (('near+1/h=3', 3360054433, 'J'))
+   near+2           12 ends, longest    102618 = 0.000020 m  (('near+2/h=16', 945015311, 'K'))
+   near-1           86 ends, longest    131229 = 0.000026 m  (('near-1/h=7', 2880046655, 'J'))
+   near-2           12 ends, longest     92509 = 0.000018 m  (('near-2/h=16', 1575025513, 'J'))
+   random          120 ends, longest    157016 = 0.000031 m  (('random', 1636101233, 'K'))
+   unresolved (no repeat within 4000000 positions): []
+m = prime = 9100000037 (E = 910000004): 184 digits
+   cube            240 ends, longest    235148 = 0.000026 m  (('cube+7', 3318785410, 'K'))
+   near+1            2 ends, longest         7 = 0.000000 m  (('near+1/h=1', 1, 'K'))
+   near+2            2 ends, longest         7 = 0.000000 m  (('near+2/h=1', 2, 'K'))
+   near-1            2 ends, longest         7 = 0.000000 m  (('near-1/h=1', 9100000036, 'K'))
+   near-2            2 ends, longest     92810 = 0.000010 m  (('near-2/h=1', 9100000035, 'J'))
+   random          120 ends, longest    160722 = 0.000018 m  (('random', 3723487090, 'J'))
+   unresolved (no repeat within 4000000 positions): []
+longest non-class end / m over all moduli: 0.000096 (bar 0.1)
