@@ -53,7 +53,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 | 6 | some root has more than (1 − 1/e)·b distinct digits; constructive 3b/4 | proved in Lean (existence and constructive forms) | [section](#conjecture-6-atypically-diverse-roots) |
 | 7 | pandigital digit words have no Fourier bias beyond the digit sum | proved in Lean | [section](#conjecture-7-no-fourier-bias-in-pandigital-words) |
 | 8 | a near-miss ratio for (n, n²) lies in [½, 2] at bases 24, 26, 30 | true (counted, partly recounted) | [section](#conjecture-8-near-miss-ratio-for-n-and-its-square) |
-| 9 | pandigital cubes at bases 27, 28, 30 within 0.9–1.1 of 2,338.1 | true (counted, partly recounted) | [section](#conjecture-9-pandigital-cubes-at-bases-27-28-30) |
+| 9 | pandigital cubes at bases 27, 28, 30 within 0.9–1.1 of 2,338.1 | true (counted, recounted in full) | [section](#conjecture-9-pandigital-cubes-at-bases-27-28-30) |
 | 10 | for b = 2ᵏ, c·\|A_b\|/√b roots have exactly b/2 low output digits | proved in Lean | [section](#conjecture-10-half-the-digits-in-the-lower-half) |
 | 11 | collision-free endings for primes p ≡ 13 mod 20 | proved elsewhere | [section](#conjecture-11-collision-free-endings) |
 | 12 | the only nice root made of two constant runs is 69 | open; verified to 1.6·10⁷; settled above 2·10¹⁷ outside a thin family | [section](#conjecture-12-two-run-roots) |
@@ -193,7 +193,9 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Computed:** counted exhaustively by this program's code. Independently recounted by separate code (2026-12-15,
   CUBE.2): the lower bound in full (all 2,349 listed hits verified), the candidate sets and their exact tiling by the
   published chunks; the upper bound rests on this program's own count, supported by random recounted chunks (8.2 %,
-  3.2 %, 3.1 % of the candidates at bases 27, 28, 30; every hit matched).
+  3.2 %, 3.1 % of the candidates at bases 27, 28, 30; every hit matched). Since 2026-12-18 recounted in full by separate
+  code on another machine (CUBE.3): all 19,779 chunks, candidates, exact hits 97 / 1,743 / 509 and every chunk's level
+  counts equal to the published ones.
 - **Read:** [`CUBE/`](CUBE/), [`REVERIFY/c89/`](REVERIFY/c89/).
 
 ### Conjecture 10: half the digits in the lower half
@@ -243,7 +245,17 @@ The short forms are paraphrases; the authoritative statements are on the conject
   2^e: every e (e ≥ 24 contributed, the rest by our computations). 3^e: e ≥ 16 (e ≤ 15 inside the exact run to
   16,000,000 [done 2026-12-16: C12.44]; e ≤ 12 already covered by the verification to 10⁶). 4·3^j: j ≥ 14 (j ≤ 13 inside the exact run [done 2026-12-16: C12.44]).
   9·2^i: i ≥ 21 (i ≤ 20 inside the exact run [done 2026-12-16: C12.44]). 3·2^i: i ≥ 23 (i ≤ 22 inside the exact run [done 2026-12-16: C12.44]). Claimed by the contributor:
-  a uniform treatment of 2^i·3^j. Open: every other mixed row 2^i·3^j and smooth bases in general.
+  a uniform treatment of 2^i·3^j [delivered 2026-12-18: C12.45, C12.46]. Open: every other mixed row 2^i·3^j and smooth
+  bases in general.
+- **The family 2^i·3^j:** **C12.45 (2026-12-18, contributed by Lumen, pull request 60, checked twice; a third reading of its analytic inputs is running):** for b − 1 = m = 2^i·3^j with i, j ≥ 3 and m ≥ 10¹⁶, a digit with an end ≥ ⌈.0888·m⌉ is x = 3y, y a unit, y³ ≡ ±1 (mod m/6); no nice two-run number in these bases (`contrib/lumen/smooth-interior/`). **C12.46 (2026-12-18, contributed by Lumen, pull request 62, checked twice, the computation re-run in full here):** for the 591 bases b − 1 = 2^i·3^j, i, j ≥ 3, 16,000,000 < b − 1 < 10¹⁶, every digit has both ends < ⌈.0888·m⌉; no nice two-run number there (`contrib/lumen/smooth-bridge/`).
+  **Combined:** with C12.45, C12.46, the exact run (C12.44), the rows (C12.35 3^e, C12.37 2^e, C12.38 4·3^j, C12.39/C12.40
+  9·2^i, C12.41 3·2^i) and the case b − 1 ≡ 2 (mod 4) (Proposition V, for 2·3^j), conjecture 12 holds for every base
+  with b − 1 = 2^i·3^j (only base 10 has a nice two-run number). Each part keeps its own label; the combined statement
+  is in writing and by computation, each part checked at least twice; nothing in Lean. What is left of the
+  heavy-smooth family above 2·10¹⁷: the heavy-smooth members above 2·10¹⁷ whose cofactor prime to 6 is greater than 1: m of the forms (α′) 2^e·H′,
+  (β′) 3^f·W, (γ′) 2^e·3^f·H of C12.43 (Corollary 12, Proposition L′) with m₆ = m/(2^{v₂(m)}·3^{v₃(m)}) between 2 and
+  10,560. Bases with 16,000,000 < b − 1 < 2·10¹⁷ outside the settled
+  families remain open.
 - **Verified ranges:** every base ≤ 1,000,000 (the programs skip the bases with 5 | b − 1, which have no nice number at
   all by the digit count modulo 5; two programs to 10⁵; above 10⁵ a second program on 5,309 bases: every
   base 100,000–105,999, the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, and 100 random bases). Since 2026-12-16
@@ -267,7 +279,10 @@ The short forms are paraphrases; the authoritative statements are on the conject
   those m. Exact ends were computed up to m ≈ 10⁶–10⁷, and for a few hundred digits at 57 moduli between 10¹⁰ and 10¹², still far below this range.
 - **Open:** (i) the heavy-smooth family above 2·10¹⁷ (of which the rows 2^e, 3^e (e ≥ 16), 4·3^j (j ≥ 14), 9·2^i (i ≥ 21),
   3·2^i (i ≥ 23) are settled by contributed proofs, and the family 2^i·3^j as a whole is claimed, issue 59; the forms
-  with a small extra factor are open); (ii) every base with 1.6·10⁷ < b − 1 < 2·10¹⁷ outside the settled families (no
+  with a small extra factor are open) [2026-12-18: the family 2^i·3^j is settled (C12.45, C12.46, above); what is left is
+  the heavy-smooth members above 2·10¹⁷ whose cofactor prime to 6 is greater than 1: m of the forms (α′) 2^e·H′,
+  (β′) 3^f·W, (γ′) 2^e·3^f·H of C12.43 (Corollary 12, Proposition L′) with m₆ = m/(2^{v₂(m)}·3^{v₃(m)}) between 2 and
+  10,560]; (ii) every base with 1.6·10⁷ < b − 1 < 2·10¹⁷ outside the settled families (no
   method; computation reaches 1.6·10⁷); (iii) the range up to 1.6·10⁷ once the exact run is merged [done 2026-12-16: C12.44]. Also open inside
   the proof's own list: the class (4; 2; 16) is not sharp; the bars below 1/10.
 - **Data (observations, not results):** every end-passing pair for 1,001 ≤ m ≤ 10⁶ with 5 ∤ m occurs at m = G·P with
@@ -296,9 +311,9 @@ The short forms are paraphrases; the authoritative statements are on the conject
   [`contrib/lumen/eight-bridge/`](contrib/lumen/eight-bridge/), [`contrib/lumen/smooth-ends/`](contrib/lumen/smooth-ends/),
   [`contrib/lumen/ternary-ends/`](contrib/lumen/ternary-ends/), [`contrib/lumen/mixed-ends/`](contrib/lumen/mixed-ends/),
   [`contrib/lumen/mixed-bridge/`](contrib/lumen/mixed-bridge/), [`contrib/lumen/nine-dyadic/`](contrib/lumen/nine-dyadic/),
-  [`contrib/lumen/nine-bridge/`](contrib/lumen/nine-bridge/), [`contrib/lumen/three-dyadic/`](contrib/lumen/three-dyadic/); checks: [`contrib-checks/pr4/`](contrib-checks/pr4/),
+  [`contrib/lumen/nine-bridge/`](contrib/lumen/nine-bridge/), [`contrib/lumen/three-dyadic/`](contrib/lumen/three-dyadic/), [`contrib/lumen/smooth-interior/`](contrib/lumen/smooth-interior/), [`contrib/lumen/smooth-bridge/`](contrib/lumen/smooth-bridge/); checks: [`contrib-checks/pr4/`](contrib-checks/pr4/),
   [`contrib-checks/pr12/`](contrib-checks/pr12/), [`contrib-checks/pr24/`](contrib-checks/pr24/), and `contrib-checks/pr32/`
-  to `contrib-checks/pr58/`.
+  to `contrib-checks/pr62/`.
 
 ## Side results
 
@@ -423,4 +438,4 @@ conjectures, two theorems on the number of runs of a nice number (`contrib/lumen
 `contrib/lumen/run-growth/`, each checked three times here), made explicit (`contrib/lumen/run-deficit/`, checked twice here); conjecture 5 in writing for every base b ≥ 20 (`contrib/lumen/c5-interior/`) and every b ≥ 2 (`contrib/lumen/c5-small/`), checked
 twice and three times here; conjecture 12, no nice two-run root for b − 1 ≥ 10^72,000 (`contrib/lumen/c12-bridge/`, checked three times here); conjecture 6, larger existence constants for all large bases (`contrib/lumen/long-prefix/`,
 `contrib/lumen/middle-alphabet/`, checked twice here), the latter with a partial result towards conjecture 3; the distinct-digit central limit theorem with rate
-(ln b)^(3/4)·b^(−1/4) (`contrib/lumen/clt-rate/`, checked twice here); conjecture 12 for b − 1 = 7·prime, 4·prime and 8·prime above explicit thresholds (`contrib/lumen/cofactor-seven/`, `contrib/lumen/cofactor-four/`, `contrib/lumen/cofactor-eight/`, each checked twice here) and an end bound for one class of base 8·prime + 1 (`contrib/lumen/eight-24/`, checked twice here), the thresholds for 4·prime and 7·prime lowered to the boundary of the exact run (`contrib/lumen/four-bridge/`, `contrib/lumen/seven-bridge/`, each checked twice here), and that for 8·prime to 2,000,000 (`contrib/lumen/eight-bridge/`, checked twice here); conjecture 12 for b − 1 = 3^e, e ≥ 16, and 4·3^j, j ≥ 29 (`contrib/lumen/ternary-ends/`, `contrib/lumen/mixed-ends/`, each checked three times here); conjecture 12 for b − 1 = 2^e, e ≥ 24 (`contrib/lumen/smooth-ends/`, checked three times here); conjecture 12 for b − 1 = 4·3^j, j ≥ 14 (`contrib/lumen/mixed-bridge/`, checked twice here), and for b − 1 = 9·2^i, i ≥ 21 (`contrib/lumen/nine-dyadic/`, checked twice and its finite table a third time, and `contrib/lumen/nine-bridge/`, checked twice here); conjecture 12 for b − 1 = 3·2^i, i ≥ 23 (`contrib/lumen/three-dyadic/`, checked twice here). All twenty-eight contributed by Lumen.
+(ln b)^(3/4)·b^(−1/4) (`contrib/lumen/clt-rate/`, checked twice here); conjecture 12 for b − 1 = 7·prime, 4·prime and 8·prime above explicit thresholds (`contrib/lumen/cofactor-seven/`, `contrib/lumen/cofactor-four/`, `contrib/lumen/cofactor-eight/`, each checked twice here) and an end bound for one class of base 8·prime + 1 (`contrib/lumen/eight-24/`, checked twice here), the thresholds for 4·prime and 7·prime lowered to the boundary of the exact run (`contrib/lumen/four-bridge/`, `contrib/lumen/seven-bridge/`, each checked twice here), and that for 8·prime to 2,000,000 (`contrib/lumen/eight-bridge/`, checked twice here); conjecture 12 for b − 1 = 3^e, e ≥ 16, and 4·3^j, j ≥ 29 (`contrib/lumen/ternary-ends/`, `contrib/lumen/mixed-ends/`, each checked three times here); conjecture 12 for b − 1 = 2^e, e ≥ 24 (`contrib/lumen/smooth-ends/`, checked three times here); conjecture 12 for b − 1 = 4·3^j, j ≥ 14 (`contrib/lumen/mixed-bridge/`, checked twice here), and for b − 1 = 9·2^i, i ≥ 21 (`contrib/lumen/nine-dyadic/`, checked twice and its finite table a third time, and `contrib/lumen/nine-bridge/`, checked twice here); conjecture 12 for b − 1 = 3·2^i, i ≥ 23 (`contrib/lumen/three-dyadic/`, checked twice here); conjecture 12 for the whole family b − 1 = 2^i·3^j with i, j ≥ 3 above 1.6·10⁷ (`contrib/lumen/smooth-interior/` from 10¹⁶, checked twice here; `contrib/lumen/smooth-bridge/` below it, checked twice here with the computation re-run). All thirty contributed by Lumen.

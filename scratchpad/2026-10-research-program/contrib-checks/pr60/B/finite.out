@@ -1,0 +1,9 @@
+(1) (g, d, v2(x), v3(x), i==3) with g <= 11: [(1, 1, 0, 0, False), (1, 1, 0, 0, True), (4, 8, 1, 0, False), (4, 8, 1, 0, True), (8, 8, '>=2', 0, True), (9, 27, 0, 1, False), (9, 27, 0, 1, True)]
+    brute force g <= 11 outside {1,4,8(i=3),9}: 0
+(2) survivors: [(1, 3, 3), (1, 4, 4), (4, 2, 4), (9, 1, 3), (9, 2, 6)]
+(3) D=32: lift ok True; final table nonzero True
+(3) D=243: lift ok True; final table nonzero True
+(4) l=6: modulus 5184, orbit size 11, equals family residues True, cases x2 sides = 132
+(4) l=9: modulus 6561, orbit size 243, equals family residues False, cases x2 sides = 5832
+(4) l=12: modulus 20736, orbit size 25, equals family residues True, cases x2 sides = 600
+    total cases 6564

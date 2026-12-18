@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-16 18:34 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-18 05:25 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -16,10 +16,11 @@ Updated 2026-12-16 18:34 UTC. To work on an item of section 2 or 3, first open a
   `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count: done 2026-12-16 (C1.1: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.
-- **(d) Conjecture 12, a uniform treatment of the family b − 1 = 2^i·3^j: claimed (issue 59, the contributor Lumen,
-  `contrib/lumen/smooth-interior`).**
-- **(e) Nothing is under check here now.** Pull requests 46 to 58 are checked and recorded (C12.35 to C12.41). Issues
-  39, 41, 43, 45, 47, 49, 51, 53, 55 and 57 were delivered and are closed.
+- **(d) Conjecture 12, the class (4; 2; 16) of `PUSH24/XII16/` (its open item O2: eliminate it from the large-m table or
+  prove the m/16 law): claimed (issue 63, the contributor Lumen, `contrib/lumen/four-sixteenth`).**
+- **(e) Under check here:** a third reading of the analytic inputs of pull request 60 (C12.45). Pull requests 46 to 62
+  are checked and recorded (C12.35 to C12.46). Issues 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59 and 61 were delivered
+  and are closed.
 - **(f) Conjecture 12, the layer above Theorem S: done as far as Corollary 12** (`PUSH24/XII16/`, C12.43: no nice
   two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times). Nothing further is in
   progress on it here. Theorem S itself: `PUSH24/XII15/` (C12.42).
@@ -136,12 +137,17 @@ Updated 2026-12-16 18:34 UTC. To work on an item of section 2 or 3, first open a
   verification to 10⁶); 4·3^j for j ≥ 14 (C12.38, `contrib/lumen/mixed-bridge/`; j ≤ 13 inside the exact run [done 2026-12-16: C12.44]); 9·2^i for
   i ≥ 21 (C12.39, C12.40, `contrib/lumen/nine-dyadic/`, `contrib/lumen/nine-bridge/`; i ≤ 20 inside the exact run [done 2026-12-16: C12.44]);
   3·2^i for i ≥ 23 (C12.41, `contrib/lumen/three-dyadic/`; i ≤ 22 inside the exact run [done 2026-12-16: C12.44]). Claimed: a uniform treatment of
-  2^i·3^j (section 1(d)). All five rows are closed for every exponent since 2026-12-16 (C12.44 for the exponents in the
-  run). Open: every other mixed row 2^i·3^j and smooth bases in general.
+  2^i·3^j [delivered 2026-12-18]. All five rows are closed for every exponent since 2026-12-16 (C12.44 for the exponents in the
+  run). **Since 2026-12-18 the whole family 2^i·3^j is settled** (C12.45 for i, j ≥ 3 from 10¹⁶, C12.46 for the 591
+  bases between 1.6·10⁷ and 10¹⁶, the rows, the exact run, and Proposition V for 2·3^j; contributed, each part checked at
+  least twice; nothing in Lean). Open: the heavy-smooth members above 2·10¹⁷ whose cofactor prime to 6 is greater than 1: m of the forms (α′) 2^e·H′,
+  (β′) 3^f·W, (γ′) 2^e·3^f·H of C12.43 (Corollary 12, Proposition L′) with m₆ = m/(2^{v₂(m)}·3^{v₃(m)}) between 2 and
+  10,560; and smooth bases in general below 2·10¹⁷.
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
   writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked three times), and every base ≤ 16,000,000 by computation (C12.44). Open: the
   gap 16,000,000 < b − 1 < 2·10¹⁷ (outside the settled families and rows;
-  10^5,592,406 in Lean), and the heavy-smooth family above 2·10¹⁷; Lean at the 10^72,000 threshold; a Lean statement of
+  10^5,592,406 in Lean), and the heavy-smooth family above 2·10¹⁷ (since 2026-12-18 only its members with a cofactor prime
+  to 6 greater than 1, item (c)); Lean at the 10^72,000 threshold; a Lean statement of
   the deficit;
   and the bases in that range by families. For b − 1 without a large prime factor: five rows are settled by
   contributed proofs (item (c)); smooth bases in general remain open; what the per-base cover check lacks: `EXPERIMENTS.md` C12.14, `DEAD-ENDS.md` §3, `PUSH24/XII11/NOTES.md` (claimed and released by Lumen on
@@ -229,9 +235,8 @@ A contributor who did not write the work adds most here.
   k = 29, 30 (C6A members, beyond the memory of that run), a second code path at k = 25–27, and the witnesses and
   certificates of the other conjectures. Conjectures 8 and 9 (`REVERIFY/2026-12-15-conj8-9-recount.md`): done, by
   separate code, conjecture 8 at bases 24 and 26 in full and at base 30 by a 1 % sample; conjecture 9's lower bound
-  and candidate tiling in full and its upper bound by random samples (3.2 % of the candidates). Open: a full
-  independent recount of conjecture 9's count (about 300 core-hours; **planned here** on the M4 after its current
-  count ends) and conjecture 8 at base 30 beyond 1 %.
+  and candidate tiling in full and its upper bound by random samples (3.2 % of the candidates); since 2026-12-18 conjecture 9's count is recounted
+  in full by separate code (CUBE.3, all equal). Open: conjecture 8 at base 30 beyond 1 %.
 
 ## How to claim
 

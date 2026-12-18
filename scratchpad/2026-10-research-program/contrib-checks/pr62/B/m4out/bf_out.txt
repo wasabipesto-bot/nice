@@ -1,0 +1,137 @@
+SURV m=216 x=7 side=high gcd(x,m)=1 true=1
+SURV m=216 x=11 side=low gcd(x,m)=1 true=1
+SURV m=216 x=21 side=high gcd(x,m)=3 true=1
+SURV m=216 x=26 side=high gcd(x,m)=2 true=1
+SURV m=216 x=33 side=low gcd(x,m)=3 true=1
+SURV m=216 x=34 side=low gcd(x,m)=2 true=1
+SURV m=216 x=34 side=high gcd(x,m)=2 true=0
+SURV m=216 x=38 side=high gcd(x,m)=2 true=0
+SURV m=216 x=39 side=low gcd(x,m)=3 true=1
+SURV m=216 x=41 side=high gcd(x,m)=1 true=1
+SURV m=216 x=43 side=high gcd(x,m)=1 true=0
+SURV m=216 x=51 side=high gcd(x,m)=3 true=1
+SURV m=216 x=57 side=high gcd(x,m)=3 true=1
+SURV m=216 x=58 side=high gcd(x,m)=2 true=1
+SURV m=216 x=75 side=low gcd(x,m)=3 true=1
+SURV m=216 x=77 side=high gcd(x,m)=1 true=1
+SURV m=216 x=79 side=high gcd(x,m)=1 true=1
+SURV m=216 x=80 side=high gcd(x,m)=8 true=0
+SURV m=216 x=83 side=low gcd(x,m)=1 true=1
+SURV m=216 x=85 side=low gcd(x,m)=1 true=1
+SURV m=216 x=86 side=high gcd(x,m)=2 true=1
+SURV m=216 x=93 side=low gcd(x,m)=3 true=1
+SURV m=216 x=95 side=low gcd(x,m)=1 true=1
+SURV m=216 x=98 side=low gcd(x,m)=2 true=1
+SURV m=216 x=104 side=high gcd(x,m)=8 true=1
+SURV m=216 x=110 side=high gcd(x,m)=2 true=1
+SURV m=216 x=122 side=high gcd(x,m)=2 true=1
+SURV m=216 x=129 side=low gcd(x,m)=3 true=0
+SURV m=216 x=136 side=high gcd(x,m)=8 true=1
+SURV m=216 x=140 side=high gcd(x,m)=4 true=0
+SURV m=216 x=143 side=high gcd(x,m)=1 true=0
+SURV m=216 x=147 side=high gcd(x,m)=3 true=0
+SURV m=216 x=152 side=high gcd(x,m)=8 true=0
+SURV m=216 x=155 side=high gcd(x,m)=1 true=1
+SURV m=216 x=158 side=high gcd(x,m)=2 true=1
+SURV m=216 x=161 side=high gcd(x,m)=1 true=1
+SURV m=216 x=164 side=high gcd(x,m)=4 true=0
+SURV m=216 x=166 side=high gcd(x,m)=2 true=1
+SURV m=216 x=187 side=high gcd(x,m)=1 true=0
+SURV m=216 x=188 side=high gcd(x,m)=4 true=0
+SURV m=216 x=190 side=low gcd(x,m)=2 true=0
+SURV m=216 x=201 side=high gcd(x,m)=3 true=1
+SURV m=216 x=205 side=high gcd(x,m)=1 true=0
+SURV m=216 x=206 side=high gcd(x,m)=2 true=1
+SURV m=216 x=214 side=high gcd(x,m)=2 true=1
+DONE m=216 E=20 x=[1,216) sub_surv low=12 high=33 true_surv low=10 high=21 secs=0
+SURV m=432 x=23 side=high gcd(x,m)=1 true=0
+SURV m=432 x=65 side=high gcd(x,m)=1 true=0
+SURV m=432 x=67 side=high gcd(x,m)=1 true=1
+SURV m=432 x=151 side=low gcd(x,m)=1 true=1
+SURV m=432 x=255 side=high gcd(x,m)=3 true=1
+SURV m=432 x=267 side=low gcd(x,m)=3 true=0
+SURV m=432 x=322 side=high gcd(x,m)=2 true=1
+SURV m=432 x=346 side=high gcd(x,m)=2 true=1
+SURV m=432 x=349 side=low gcd(x,m)=1 true=1
+SURV m=432 x=395 side=high gcd(x,m)=1 true=1
+DONE m=432 E=39 x=[1,432) sub_surv low=3 high=7 true_surv low=2 high=5 secs=0
+DONE m=648 E=58 x=[1,648) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=864 E=77 x=[1,864) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=1296 E=116 x=[1,1296) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=1728 E=154 x=[1,1728) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=1944 E=173 x=[1,1944) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=2592 E=231 x=[1,2592) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=3456 E=307 x=[1,3456) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=3888 E=346 x=[1,3888) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=5184 E=461 x=[1,5184) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=5832 E=518 x=[1,5832) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=6912 E=614 x=[1,6912) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=7776 E=691 x=[1,7776) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=10368 E=921 x=[1,10368) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=11664 E=1036 x=[1,11664) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=13824 E=1228 x=[1,13824) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=15552 E=1382 x=[1,15552) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=17496 E=1554 x=[1,17496) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=20736 E=1842 x=[1,20736) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=23328 E=2072 x=[1,23328) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=27648 E=2456 x=[1,27648) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=31104 E=2763 x=[1,31104) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=34992 E=3108 x=[1,34992) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=41472 E=3683 x=[1,41472) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=46656 E=4144 x=[1,46656) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=52488 E=4661 x=[1,52488) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=55296 E=4911 x=[1,55296) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=62208 E=5525 x=[1,62208) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=69984 E=6215 x=[1,69984) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=82944 E=7366 x=[1,82944) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=93312 E=8287 x=[1,93312) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=104976 E=9322 x=[1,104976) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=110592 E=9821 x=[1,110592) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=124416 E=11049 x=[1,124416) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=139968 E=12430 x=[1,139968) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=157464 E=13983 x=[1,157464) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=165888 E=14731 x=[1,165888) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=186624 E=16573 x=[1,186624) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=209952 E=18644 x=[1,209952) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=221184 E=19642 x=[1,221184) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=248832 E=22097 x=[1,248832) sub_surv low=0 high=0 true_surv low=0 high=0 secs=0
+DONE m=279936 E=24859 x=[1,279936) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=314928 E=27966 x=[1,314928) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=331776 E=29462 x=[1,331776) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=373248 E=33145 x=[1,373248) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=419904 E=37288 x=[1,419904) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=442368 E=39283 x=[1,442368) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=472392 E=41949 x=[1,472392) sub_surv low=0 high=0 true_surv low=0 high=0 secs=2
+DONE m=497664 E=44193 x=[1,497664) sub_surv low=0 high=0 true_surv low=0 high=0 secs=1
+DONE m=559872 E=49717 x=[1,559872) sub_surv low=0 high=0 true_surv low=0 high=0 secs=2
+DONE m=629856 E=55932 x=[1,629856) sub_surv low=0 high=0 true_surv low=0 high=0 secs=3
+DONE m=663552 E=58924 x=[1,663552) sub_surv low=0 high=0 true_surv low=0 high=0 secs=2
+DONE m=746496 E=66289 x=[1,746496) sub_surv low=0 high=0 true_surv low=0 high=0 secs=3
+DONE m=839808 E=74575 x=[1,839808) sub_surv low=0 high=0 true_surv low=0 high=0 secs=4
+DONE m=884736 E=78565 x=[1,884736) sub_surv low=0 high=0 true_surv low=0 high=0 secs=3
+DONE m=944784 E=83897 x=[1,944784) sub_surv low=0 high=0 true_surv low=0 high=0 secs=5
+DONE m=995328 E=88386 x=[1,995328) sub_surv low=0 high=0 true_surv low=0 high=0 secs=4
+DONE m=1119744 E=99434 x=[1,1119744) sub_surv low=0 high=0 true_surv low=0 high=0 secs=6
+DONE m=1259712 E=111863 x=[1,1259712) sub_surv low=0 high=0 true_surv low=0 high=0 secs=7
+DONE m=1327104 E=117847 x=[1,1327104) sub_surv low=0 high=0 true_surv low=0 high=0 secs=7
+DONE m=1417176 E=125846 x=[1,1417176) sub_surv low=0 high=0 true_surv low=0 high=0 secs=9
+DONE m=1492992 E=132578 x=[1,1492992) sub_surv low=0 high=0 true_surv low=0 high=0 secs=9
+DONE m=1679616 E=149150 x=[1,1679616) sub_surv low=0 high=0 true_surv low=0 high=0 secs=11
+DONE m=1769472 E=157130 x=[1,1769472) sub_surv low=0 high=0 true_surv low=0 high=0 secs=12
+DONE m=1889568 E=167794 x=[1,1889568) sub_surv low=0 high=0 true_surv low=0 high=0 secs=14
+DONE m=1990656 E=176771 x=[1,1990656) sub_surv low=0 high=0 true_surv low=0 high=0 secs=14
+DONE m=2239488 E=198867 x=[1,2239488) sub_surv low=0 high=0 true_surv low=0 high=0 secs=18
+DONE m=2519424 E=223725 x=[1,2519424) sub_surv low=0 high=0 true_surv low=0 high=0 secs=21
+DONE m=2654208 E=235694 x=[1,2654208) sub_surv low=0 high=0 true_surv low=0 high=0 secs=27
+DONE m=2834352 E=251691 x=[1,2834352) sub_surv low=0 high=0 true_surv low=0 high=0 secs=33
+DONE m=2985984 E=265156 x=[1,2985984) sub_surv low=0 high=0 true_surv low=0 high=0 secs=35
+DONE m=3359232 E=298300 x=[1,3359232) sub_surv low=0 high=0 true_surv low=0 high=0 secs=43
+DONE m=3538944 E=314259 x=[1,3538944) sub_surv low=0 high=0 true_surv low=0 high=0 secs=47
+DONE m=3779136 E=335588 x=[1,3779136) sub_surv low=0 high=0 true_surv low=0 high=0 secs=52
+DONE m=3981312 E=353541 x=[1,3981312) sub_surv low=0 high=0 true_surv low=0 high=0 secs=56
+DONE m=4251528 E=377536 x=[1,4251528) sub_surv low=0 high=0 true_surv low=0 high=0 secs=63
+DONE m=4478976 E=397734 x=[1,4478976) sub_surv low=0 high=0 true_surv low=0 high=0 secs=69
+DONE m=5038848 E=447450 x=[1,5038848) sub_surv low=0 high=0 true_surv low=0 high=0 secs=78
+DONE m=5308416 E=471388 x=[1,5308416) sub_surv low=0 high=0 true_surv low=0 high=0 secs=86
+DONE m=5668704 E=503381 x=[1,5668704) sub_surv low=0 high=0 true_surv low=0 high=0 secs=108
+DONE m=5971968 E=530311 x=[1,5971968) sub_surv low=0 high=0 true_surv low=0 high=0 secs=128

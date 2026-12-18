@@ -12,6 +12,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Watched repositories:** unchanged (`openai/math d8a83e9`, `anthropics/formal-math 6bb031d`, Dan's `58492d5`). Public queue: no pull request; issue 59 (claim) open. Draft #286: no comment, no review, main unchanged.
 - **Usage:** 58 % all-models, 57 % Fable at 05:42 UTC; nothing new is started on Fable this week; the week ends Sunday 2026-12-20 14:00 UTC.
 - **Next cycle (12-18):** collect RC9 and compare on eventeo; compare the random sample; one recorder round for both; the weekly literature sweep with `L7/WATCH.md` (re-clone Dan's repository, Manifold comments); then release eventeo.
+- **Then (recorder, 2026-12-18 05:25 UTC):** C12.45 and C12.46 (Lumen, pull requests 60 and 62, each checked twice; 62's computation re-run in full): with the rows and the exact run, conjecture 12 holds for every base with b − 1 = 2^i·3^j; a third reading of 60's analytic inputs started 05:25 UTC. CUBE.3: RC9 finished, every chunk of conjecture 9's count equal (M4, about 21 hours at six low-priority processes). C12.44's random all-digit sample: 143 of 150 bases compared, 0 differences. New claim: issue 63 (Lumen, the class (4; 2; 16)).
 
 ## 2026-12-16, 05:46 UTC: cycle 37: the pinned constructive conjecture 6 in Lean; five rows and a uniform structure theorem for conjecture 12
 

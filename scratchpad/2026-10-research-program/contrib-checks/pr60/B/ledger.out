@@ -1,0 +1,29 @@
+N = 100000
+pass 1 (lhs (w-p)Lam_-, rhs Err(1,T), must be lhs > rhs):
+  least m ~ 9.69e+14
+  g=4: lhs 3986.9e-6  rhs 2223.9e-6  ratio 1.7927  B0 3.684 B1 13.219
+  least m ~ 1.08e+13
+  g=8: lhs 7973.7e-6  rhs 1441.1e-6  ratio 5.5329  B0 3.142 B1 8.565
+  least m ~ 1.51e+13
+  g=9: lhs 8970.4e-6  rhs 1764.2e-6  ratio 5.0849  B0 2.956 B1 7.736
+pass 2 (lhs w-p, rhs Err(Q+,T2), must be lhs > rhs):
+  g=1 Q 80..248 U 1..900: lhs 0.042345 rhs 0.033551 ratio 1.2621 conds True B0 3.09 B1 17.75  least m ~ 4.55e+15
+  g=1 Q 40..79 U 1..900: lhs 0.039440 rhs 0.023096 ratio 1.7077 conds True B0 3.45 B1 20.33  least m ~ 1.82e+15
+  g=1 Q 16..39 U 1..900: lhs 0.031303 rhs 0.023429 ratio 1.3361 conds True B0 4.23 B1 27.38  least m ~ 4.08e+15
+  g=4 Q 16..80 U 1..400: lhs 0.108527 rhs 0.021399 ratio 5.0717 conds True B0 3.30 B1 10.72  least m ~ 8.88e+13
+  g=8 Q 16..80 U 1..400: lhs 0.217054 rhs 0.013986 ratio 15.5196 conds True B0 2.62 B1 6.51  least m ~ 7.11e+12
+  g=9 Q 16..80 U 1..400: lhs 0.244186 rhs 0.015696 ratio 15.5575 conds True B0 2.42 B1 5.80  least m ~ 5.39e+12
+  g=1 Q 1..15 U 12..900: lhs 0.039960 rhs 0.009607 ratio 4.1595 conds True B0 2.97 B1 16.16  least m ~ 2.05e+14
+  g=4 Q 1..15 U 12..400: lhs 0.159838 rhs 0.006136 ratio 26.0478 conds True B0 2.56 B1 7.45  least m ~ 1.27e+12
+  g=8 Q 1..15 U 12..400: lhs 0.319676 rhs 0.003995 ratio 80.0204 conds True B0 2.05 B1 4.56  least m ~ 1.43e+11
+  g=9 Q 1..15 U 12..400: lhs 0.359636 rhs 0.004774 ratio 75.3303 conds True B0 2.00 B1 4.27  least m ~ 1.15e+11
+  g=1 Q 12..15 U 1..11: lhs 0.022856 rhs 0.011963 ratio 1.9106 conds True B0 4.31 B1 27.55  least m ~ 1.03e+15
+  g=4 Q 12..15 U 1..11: lhs 0.091423 rhs 0.009146 ratio 9.9964 conds True B0 3.60 B1 12.38  least m ~ 6.79e+12
+  g=8 Q 12..15 U 1..11: lhs 0.182846 rhs 0.005776 ratio 31.6558 conds True B0 2.85 B1 7.56  least m ~ 4.77e+11
+  g=9 Q 12..15 U 1..11: lhs 0.205702 rhs 0.006328 ratio 32.5048 conds True B0 2.47 B1 6.33  least m ~ 3.19e+11
+  g=1 Q 6..15 U 6..11: lhs 0.022215 rhs 0.012250 ratio 1.8134 conds True B0 4.38 B1 28.24  least m ~ 1.23e+15
+  g=4 Q 6..15 U 3..11: lhs 0.049348 rhs 0.013916 ratio 3.5463 conds True B0 4.55 B1 19.27  least m ~ 1.28e+14
+  g=8 Q 6..15 U 3..11: lhs 0.098696 rhs 0.008754 ratio 11.2746 conds True B0 3.58 B1 11.79  least m ~ 5.1e+12
+  g=9 Q 6..15 U 3..11: lhs 0.111033 rhs 0.010579 ratio 10.4961 conds True B0 3.40 B1 10.83  least m ~ 4.82e+12
+  g=4 Q 3..5 U 6..11: lhs 0.017878 rhs 0.015853 ratio 1.1278 conds True B0 6.54 B1 40.01  least m ~ 6.34e+15
+  g=9 Q 3..5 U 6..11: lhs 0.040226 rhs 0.012068 ratio 3.3334 conds True B0 4.89 B1 22.50  least m ~ 1.19e+14

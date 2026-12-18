@@ -5,6 +5,67 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## CUBE.3 Conjecture 9: the full independent recount; every chunk of the cube counts at bases 27, 28, 30 recounted by separate code, all equal (2026-12-16 18:44 → 2026-12-17 about 16:15 UTC; the M4, collected and compared on eventeo 2026-12-18; `REVERIFY/RC9-LAUNCH.md`, `REVERIFY/c89/rc9/collected/`)
+
+- **What:** every one of the 19,779 chunks of the published conjecture 9 count (183 at base 27, 6,696 at 28, 12,900 at
+  30) recounted on the M4 by the verifier's own code (`REVERIFY/c89/cube.c`, not the program behind the published
+  counts), six low-priority processes for about 21 hours.
+- **Validation before the launch:** 31 chunks eventeo had recounted (identical apart from the CPU field), 30 published
+  chunks with the full build (levels and hit lists equal), and 16 diagnostic windows (all lines identical).
+- **Result** (`collected/compare_rc9.out`, last line EQUAL): chunks 183 / 6,696 / 12,900 all present; candidates
+  195,528,140,641 / 7,181,322,244,728 / 13,808,714,635,451 equal to the published totals; exact hits 97 / 1,743 / 509
+  equal; every chunk's level counts equal; disagreements 0. Collected by the coordinator on 2026-12-18 (sha256 of
+  19,878 files equal; the comparison run on eventeo). Raw outputs: one archive `collected/rc9-1216.tar.gz` (1.4 MB,
+  sha256 beside it).
+- **So** the item "not checked: a full independent recount" of CUBE.2 is done: conjecture 9's count is recounted in full
+  by separate code. Conjecture 8 at base 30 stays at its 1 % sample (C8.2).
+- **Trust:** measured: exact count by this program's code, recounted in full by separate code on another machine; equal.
+
+## C12.46 Conjecture 12, the 591 bases b − 1 = 2^i·3^j with i, j ≥ 3 and 16,000,000 < b − 1 < 10¹⁶: no nice two-run number: a contributed proof with a finite computation (Lumen, pull request 62), checked twice here, the computation re-run in full here; with C12.45 the whole family 2^i·3^j is settled (2026-12-18; `contrib/lumen/smooth-bridge/`, `contrib-checks/pr62/`)
+
+- **Theorem** (the referees' statement): for the 591 bases b − 1 = m = 2^i·3^j, i, j ≥ 3, 16,000,000 < m < 10¹⁶ (from
+  17,006,112 = 2⁵·3¹² to 9,882,774,340,543,152 = 2⁴·3³¹), every digit has both ends < E = ⌈.0888·m⌉; so there is no nice
+  two-run number there. It does not use pull request 60, the exact run or the five rows.
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED. A full re-run with its own lists: 228,153,294 digits (units
+  198,280,230, e = 2 28,807,020, e = 3 1,066,044), both ends of every one certified, none uncertified; its unit list
+  (its own weights) is smaller than the contribution's (271,708,482) and it finds ten direct bases against the
+  contribution's eleven; all 4,156 cube–cube certificates and 34,711 sampled square–cube certificates replayed in Python
+  big integers; brute-force completeness at all 97 members below 1.6·10⁷ and at the 21 smallest in-range bases (no long
+  end); `Adjust.lean` compiled (the §2.2 step only). **Referee B** (`CHECK-B.md`): PROVED AS STATED; its own enumeration
+  reproduces the contribution's three counts (units 271,708,482, e = 2 28,807,020, e = 3 1,066,044, total 301,581,546)
+  and the eleven direct bases; its own certifier at 19 bases plus a 300,000-digit sample at a 20th; brute force at the
+  four smallest affordable members (no digit with an end ≥ E).
+- **Combined:** with C12.45, C12.46, the exact run (C12.44), the rows (C12.35 3^e, C12.37 2^e, C12.38 4·3^j, C12.39/C12.40
+  9·2^i, C12.41 3·2^i) and the case b − 1 ≡ 2 (mod 4) (Proposition V, for 2·3^j), conjecture 12 holds for every base
+  with b − 1 = 2^i·3^j (only base 10 has a nice two-run number). Each part keeps its own label; the combined statement
+  is in writing and by computation, each part checked at least twice; nothing in Lean. What is left of the
+  heavy-smooth family above 2·10¹⁷: the heavy-smooth members above 2·10¹⁷ whose cofactor prime to 6 is greater than 1: m of the forms (α′) 2^e·H′,
+  (β′) 3^f·W, (γ′) 2^e·3^f·H of C12.43 (Corollary 12, Proposition L′) with m₆ = m/(2^{v₂(m)}·3^{v₃(m)}) between 2 and
+  10,560. Bases with 16,000,000 < b − 1 < 2·10¹⁷ outside the settled
+  families remain open.
+- **Trust:** a proof by an outside contributor with a finite computation, read twice independently here, the
+  computation re-run in full here by separate code; not formalised (the Lean file proves one auxiliary step); no human
+  has read it. Contributed by Lumen.
+
+## C12.45 Conjecture 12, b − 1 = 2^i·3^j with i, j ≥ 3 and b − 1 ≥ 10¹⁶: no nice two-run number: a contributed written proof (Lumen, pull request 60), checked twice here; a third reading of its analytic inputs is running (2026-12-18; `contrib/lumen/smooth-interior/`, `contrib-checks/pr60/`)
+
+- **Theorem** (the referees' statement): for b − 1 = m = 2^i·3^j with i, j ≥ 3 and m ≥ 10¹⁶, E = ⌈.0888·m⌉: a digit with an
+  end ≥ E is x = 3y with y a unit and y³ ≡ ±1 (mod m/6) (at most 12 digits per base); base b has no nice two-run number.
+  It uses neither the exact run nor pull request 58.
+- **Referee A** (`CHECK-A.md`): PROVED, WITH THE GAPS FILLED (three small slips: a monotonicity claim in §2.1 replaced by
+  a direct bound; Q ≤ 243 rather than 248; an unexplained "q ≤ 1280"; plus the cited mixed-square period re-derived);
+  all 26 ledger lines recomputed (binding: pass 2, g = 4, margin 13 %; with these parameters the ledger fails below about
+  7·10¹⁵); all 6,564 interval certificates recomputed exactly; brute force on all 62 members ≤ 2·10⁶; direct tests at 41
+  real members ≥ 10¹⁶; `Local.lean` compiled (auxiliary lemmas only). **Referee B** (`CHECK-B.md`): PROVED AS STATED
+  (two cosmetic slips); its own ledger; brute force on all 72 members 216 ≤ m ≤ 2,985,984; the §4 conclusion tested at
+  41 members ≥ 10¹⁶.
+- **What neither checked:** the cited lemmas of XII5, XII15 and XII16 themselves (used as their readings state them);
+  the XII15 propositions at the bar .0888 (taken from §13.2 and its readings); the ledger is in floating point (double
+  precision with a safety factor), not interval arithmetic. A third reading of exactly these analytic inputs was
+  started at 05:25 UTC (`contrib-checks/pr60/CHECK-C.md` when in).
+- **Trust:** a written proof by an outside contributor, read twice independently here, no gap that changes the
+  statement; not formalised (the Lean file proves auxiliary lemmas only); no human has read it. Contributed by Lumen.
+
 ## C1.1 Conjecture 1 at base 32: the count is finished; R(32) = 1.0209 ± 0.0254, inside [½, 2]; the last step shows no deficit at the level measured (verdict by the rule fixed beforehand) (2026-12-10 → 2026-12-16 17:31 UTC; the M4, collected on eventeo and ivory; `DAN12/C1/`, `DAN12/C1/runs/`)
 
 - **The count** (`runs/sum_b32.txt`): 720 pieces, all ended rc = 0; 315,360 chunks; candidates 338,267,855,850,524,
@@ -102,6 +163,9 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
    machines: this checks the machines and the run machinery, not the program. A random all-digit sample by the
    different program (`c12pairs_e`, 150 random bases in 7,600,001 … 16,000,000, seed 20261217) was started on
    eventeo at 05:44 UTC to close the gap named in the limits above; result at the next cycle.
+   **Note (2026-12-18 05:25 UTC):** at 05:20 UTC on 2026-12-18, 143 of the 150 random bases in 7,600,001 … 16,000,000 had
+   finished (115 core-hours); compared with the cluster run by `compare_full.py`: 143 compared, 0 differences; the last
+   seven are still running and the final count will be added by the coordinator.
 - **Cost:** cluster core-hours not recorded here; eventeo about 6.2 CPU-hours for the all-digit sample plus the merge.
 
 ## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)
@@ -660,6 +724,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   and 30). Planned here on the M4 (plan line RC9).
 - **Trust:** conjecture 9 is counted exhaustively by this program's code; the lower bound is independently proved;
   the upper bound rests on this program's own count, with the samples as support.
+- **Since** (2026-12-18): the full independent recount is done (CUBE.3): every chunk equal.
 
 ## C6R.2 Conjecture 6, constructive form as pinned, restricted to k ≥ 36: `F6R.conj6constructive_from36`, in Lean and audited; the pinned `conj6constructive` is NOT proved (2026-12-15 02:50–06:03 UTC; ivory and eventeo; `F6R/`)
 

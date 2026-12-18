@@ -1,0 +1,74 @@
+== listcheck
+BASE m=17006112 i=5 j=12 E=1510143 direct=0 listed units=97512 e2=86247 e3=1806 enum_secs=0
+LISTCHECK e=1 direct_count=97512 root_count=97512 missing=0
+LISTCHECK e=2 direct_count=86247 root_count=86247 missing=0
+LISTCHECK e=3 direct_count=1806 root_count=1806 missing=0
+BASE m=17915904 i=13 j=7 E=1590933 direct=1 listed units=5971968 e2=83124 e3=1974 enum_secs=0
+LISTCHECK e=1 direct_count=5971968 root_count=5971968 missing=0
+LISTCHECK e=2 direct_count=83124 root_count=83124 missing=0
+LISTCHECK e=3 direct_count=1974 root_count=1974 missing=0
+BASE m=20155392 i=10 j=9 E=1789799 direct=1 listed units=6718464 e2=76212 e3=2002 enum_secs=0
+LISTCHECK e=1 direct_count=6718464 root_count=6718464 missing=0
+LISTCHECK e=2 direct_count=76212 root_count=76212 missing=0
+LISTCHECK e=3 direct_count=2002 root_count=2002 missing=0
+BASE m=28311552 i=20 j=3 E=2514066 direct=0 listed units=16728 e2=64317 e3=1936 enum_secs=1
+LISTCHECK e=1 direct_count=16728 root_count=16728 missing=0
+LISTCHECK e=2 direct_count=64317 root_count=64317 missing=0
+LISTCHECK e=3 direct_count=1936 root_count=1936 missing=0
+BASE m=38263752 i=3 j=14 E=3397822 direct=0 listed units=27756 e2=116259 e3=1838 enum_secs=0
+LISTCHECK e=1 direct_count=27756 root_count=27756 missing=0
+LISTCHECK e=2 direct_count=116259 root_count=116259 missing=0
+LISTCHECK e=3 direct_count=1838 root_count=1838 missing=0
+== count all 591
+== cert 20 bases
+BASE m=17006112 i=5 j=12 E=1510143 direct=0 listed units=97512 e2=86247 e3=1806 enum_secs=0
+DONE m=17006112 digits=185565 ends=371130 sqcube_seq=360333 sqcube_rand=10776 cubecube_probe=20 wall=1 fullscan=0 UNCERT=0 secs=1
+BASE m=17915904 i=13 j=7 E=1590933 direct=1 listed units=5971968 e2=83124 e3=1974 enum_secs=1
+DONE m=17915904 digits=6057066 ends=12114132 sqcube_seq=12065944 sqcube_rand=48094 cubecube_probe=94 wall=0 fullscan=0 UNCERT=0 secs=44
+BASE m=20155392 i=10 j=9 E=1789799 direct=1 listed units=6718464 e2=76212 e3=2002 enum_secs=0
+DONE m=20155392 digits=6796678 ends=13593356 sqcube_seq=13541573 sqcube_rand=51680 cubecube_probe=102 wall=1 fullscan=0 UNCERT=0 secs=50
+BASE m=28311552 i=20 j=3 E=2514066 direct=0 listed units=16728 e2=64317 e3=1936 enum_secs=0
+DONE m=28311552 digits=82981 ends=165962 sqcube_seq=157896 sqcube_rand=8047 cubecube_probe=18 wall=1 fullscan=0 UNCERT=0 secs=0
+BASE m=38263752 i=3 j=14 E=3397822 direct=0 listed units=27756 e2=116259 e3=1838 enum_secs=0
+DONE m=38263752 digits=145853 ends=291706 sqcube_seq=265311 sqcube_rand=26369 cubecube_probe=24 wall=0 fullscan=2 UNCERT=0 secs=1
+BASE m=161243136 i=13 j=9 E=14318391 direct=1 listed units=53747712 e2=48681 e3=1906 enum_secs=1
+DONE m=161243136 digits=300000 ends=600000 sqcube_seq=598036 sqcube_rand=1963 cubecube_probe=1 wall=0 fullscan=0 UNCERT=0 secs=3
+BASE m=509607936 i=21 j=5 E=45253185 direct=0 listed units=6498 e2=46488 e3=1920 enum_secs=0
+DONE m=509607936 digits=54906 ends=109812 sqcube_seq=104157 sqcube_rand=5649 cubecube_probe=4 wall=2 fullscan=0 UNCERT=0 secs=0
+BASE m=3057647616 i=22 j=6 E=271519109 direct=0 listed units=3048 e2=46368 e3=1840 enum_secs=1
+DONE m=3057647616 digits=51256 ends=102512 sqcube_seq=96728 sqcube_rand=5778 cubecube_probe=3 wall=3 fullscan=0 UNCERT=0 secs=1
+BASE m=19591041024 i=12 j=14 E=1739684443 direct=0 listed units=3024 e2=46713 e3=1882 enum_secs=0
+DONE m=19591041024 digits=51619 ends=103238 sqcube_seq=97481 sqcube_rand=5749 cubecube_probe=2 wall=6 fullscan=0 UNCERT=0 secs=0
+BASE m=27894275208 i=3 j=20 E=2477011639 direct=0 listed units=1968 e2=93543 e3=1706 enum_secs=1
+UNCERT m=27894275208 x=18596183469 side=low
+UNCERT m=27894275208 x=18596183475 side=low
+DONE m=27894275208 digits=97217 ends=194434 sqcube_seq=172894 sqcube_rand=21534 cubecube_probe=0 wall=4 fullscan=0 UNCERT=2 secs=1
+BASE m=28991029248 i=30 j=3 E=2574403398 direct=0 listed units=2976 e2=46038 e3=1720 enum_secs=0
+DONE m=28991029248 digits=50734 ends=101468 sqcube_seq=95732 sqcube_rand=5726 cubecube_probe=0 wall=10 fullscan=0 UNCERT=0 secs=1
+BASE m=99179645184 i=8 j=18 E=8807152493 direct=0 listed units=2904 e2=46476 e3=1836 enum_secs=0
+DONE m=99179645184 digits=51216 ends=102432 sqcube_seq=96593 sqcube_rand=5830 cubecube_probe=4 wall=5 fullscan=0 UNCERT=0 secs=0
+BASE m=1004193907488 i=5 j=22 E=89172418985 direct=0 listed units=2808 e2=46254 e3=1790 enum_secs=0
+DONE m=1004193907488 digits=50852 ends=101704 sqcube_seq=95903 sqcube_rand=5795 cubecube_probe=0 wall=6 fullscan=0 UNCERT=0 secs=1
+BASE m=4518872583696 i=4 j=24 E=401275885433 direct=0 listed units=2232 e2=46080 e3=1728 enum_secs=0
+UNCERT m=4518872583696 x=3012581722461 side=low
+UNCERT m=4518872583696 x=3012581722467 side=low
+DONE m=4518872583696 digits=50040 ends=100080 sqcube_seq=94445 sqcube_rand=5629 cubecube_probe=0 wall=4 fullscan=0 UNCERT=2 secs=0
+BASE m=10030613004288 i=21 j=14 E=890718434781 direct=0 listed units=2964 e2=46482 e3=1888 enum_secs=0
+DONE m=10030613004288 digits=51334 ends=102668 sqcube_seq=96924 sqcube_rand=5736 cubecube_probe=2 wall=6 fullscan=0 UNCERT=0 secs=1
+BASE m=100192997081088 i=37 j=6 E=8897138140801 direct=0 listed units=2904 e2=46197 e3=1750 enum_secs=0
+DONE m=100192997081088 digits=50851 ends=101702 sqcube_seq=95947 sqcube_rand=5749 cubecube_probe=0 wall=6 fullscan=0 UNCERT=0 secs=0
+BASE m=1014454095446016 i=34 j=10 E=90083523675607 direct=0 listed units=2904 e2=46512 e3=1734 enum_secs=0
+DONE m=1014454095446016 digits=51150 ends=102300 sqcube_seq=96492 sqcube_rand=5802 cubecube_probe=0 wall=6 fullscan=0 UNCERT=0 secs=1
+BASE m=4941387170271576 i=3 j=31 E=438795180720116 direct=0 listed units=1968 e2=93765 e3=1740 enum_secs=0
+UNCERT m=4941387170271576 x=3294258113514381 side=low
+UNCERT m=4941387170271576 x=3294258113514387 side=low
+DONE m=4941387170271576 digits=97473 ends=194946 sqcube_seq=171439 sqcube_rand=23499 cubecube_probe=2 wall=4 fullscan=0 UNCERT=2 secs=1
+BASE m=7599824371187712 i=48 j=3 E=674864404161469 direct=0 listed units=2976 e2=46059 e3=1808 enum_secs=0
+DONE m=7599824371187712 digits=50843 ends=101686 sqcube_seq=95900 sqcube_rand=5775 cubecube_probe=1 wall=10 fullscan=0 UNCERT=0 secs=0
+BASE m=9882774340543152 i=4 j=31 E=877590361440232 direct=0 listed units=2196 e2=46158 e3=1674 enum_secs=1
+UNCERT m=9882774340543152 x=6588516227028765 side=low
+UNCERT m=9882774340543152 x=6588516227028771 side=low
+DONE m=9882774340543152 digits=50028 ends=100056 sqcube_seq=94366 sqcube_rand=5683 cubecube_probe=1 wall=4 fullscan=0 UNCERT=2 secs=1
+== verify witnesses (python big integers)
+verified witnesses: sq-cube 14695, cube-cube(probe) 278, cube-cube(wall) 79
+== bf: in-range smallest, then the rest below the range

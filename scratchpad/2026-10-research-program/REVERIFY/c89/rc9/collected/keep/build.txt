@@ -1,0 +1,21 @@
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+flags: -O2 -march=native
+cc -O2 -march=native -DB=27 -o bin/cube27 cube.c
+cc -O3  -march=native -DB=27 -DHITONLY -o bin/cubeH27 cube.c
+cc -O2 -march=native -DB=27 -DDIAG -o bin/cube27d cube.c
+cc -O2 -march=native -DB=28 -o bin/cube28 cube.c
+cc -O3  -march=native -DB=28 -DHITONLY -o bin/cubeH28 cube.c
+cc -O2 -march=native -DB=28 -DDIAG -o bin/cube28d cube.c
+cc -O2 -march=native -DB=30 -o bin/cube30 cube.c
+cc -O3  -march=native -DB=30 -DHITONLY -o bin/cubeH30 cube.c
+cc -O2 -march=native -DB=30 -DDIAG -o bin/cube30d cube.c
+b5b322853bcd5463e6217530e0e13733189a4933d7678a93d44fcbbd771bced9  cube.c
+3dc1af5e3046cd304e38d903a8ce79f33879469212be494c55c5f75de50084e2  bin/cube27
+ef16d72221680ae664a3fbd7680a7bd340b943fbd15ba8b2470c9783eab2037a  bin/cube27d
+1edf0e4f1bdf35e2a1aea60e7d2a1cf93db2158c17a639c6417a8d789d3360b0  bin/cube28
+26e4963ee11423ba6dfe412326929940ffd9f3766a7dd20e1d7a67ca028aab7b  bin/cube28d
+4a53ef5ac239c4546f49d18e75d1928a3975a71cbdeee899d000014a2e482cfb  bin/cube30
+2492eabae495a2c15acafde85425fd20e1ced2598ca6ee048bc32b676af727bd  bin/cube30d
+4a48c958b20a884917d78281ce3c6c8075ea8a861f5bbf91a0b58f47d2404689  bin/cubeH27
+9ab6b514ff46d9521a83c70768d8d4bd756930598325321af4568a6647092c22  bin/cubeH28
+c65da9cc4ae66c2f4df13854c42b15499c915ff39dd610ae74ae6dd89cb1f613  bin/cubeH30
