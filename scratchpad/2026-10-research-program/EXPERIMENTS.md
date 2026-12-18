@@ -5,6 +5,106 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.63 Conjecture 12: no nice two-run number in any base with b − 1 ≥ 10⁹; (i) the non-unit classification from 10⁹ and (ii) the synthesis there: a contributed written proof with a finite calculation and a conditional synthesis (Lumen, pull request 90), checked twice here; supersedes C12.55 in range (2026-12-18; `contrib/lumen/spaced-lifts/`, `contrib-checks/pr90/`)
+
+- **(i) Theorem** (the referees' statement): let m = b − 1 ≥ 10⁹ with 5 ∤ m and m ≢ 2 (mod 4), 1 ≤ x < m,
+  g = gcd(m, x²) > 1. If J(x) ≥ ⌈m/10⌉ or K(x) ≥ ⌈m/10⌉, then Q·x³ = g·m·A + τ with gcd(A, Q) = 1 and (g; Q; |τ|) one of
+  the eleven classes (3;1;9), (4;1;8), (4;1;16), (4;2;16), (7;1;49), (8;1;64), (9;1;27), (9;1;54), (9;2;27), (9;2;54),
+  (9;3;27). Label: contributed, checked twice (A: proved as stated, the whole calculation recomputed in exact
+  arithmetic, tightest lines cost/margin 0.903 and 0.9185; B: not refuted, 171,152 exact ends of digits outside the
+  classes at 34 moduli in [10⁹, 9.6·10⁹], longest 0.0761·m; B did not redo the ledger).
+- **(ii) Synthesis (conditional):** IF C12.62 (no unit digit with a long end from 10⁹; it uses C12.60 for x = ±1 + j·m/H,
+  2 ≤ H ≤ 24, where 2048(H² + 2)² ≤ 684,204,032 < 10⁹), (i), C12.59 (its range 16,000,000 < m < 9·10¹² contains
+  [10⁹, 9·10¹²)), C12.55 (m ≥ 9·10¹²) and XII14 Proposition V (5 | m or m ≡ 2 mod 4), with [C12], THEN no base b with
+  b − 1 ≥ 10⁹ has a nice two-run number. Logic checked by both referees: units by C12.62, non-units by (i), so the
+  hypothesis of C12.59 holds on [10⁹, 9·10¹²); every input used in its stated form and range. Pull request 86
+  (C12.61) is not used.
+- **Consequence:** **no nice two-run number in any base with b − 1 ≥ 10⁹**; with the exact run, conjecture 12 is open only
+  for 16,000,000 < b − 1 < 10⁹, where it reduces (C12.59) to the classification of long ends (no unit digit with an end ≥ ⌈m/10⌉; long non-unit digits only in the eleven classes) for 16,000,000 < b − 1 < 10⁹.
+- **Referee A** (`CHECK-A.md`): §§2–6 recomputed in directed exact arithmetic, every table of the text reproduced; tightest
+  analytic line §3 at g = 3 (cost/margin ≤ 0.90296, failing below about 8.64·10⁸), then §6 Q = 3, d = 4 (≤ 0.91854,
+  about 8.44·10⁸): the threshold has 14–16 % room in m; 19,720 bridge combinations and the 2,826-triple grid reproduced
+  (kept: exactly the eleven); some grid steps are thin ((val/μ)² ≤ 0.999652) but not load-bearing (backed by (11));
+  `Translate.lean` compiled (exit 0). Slips: "origin 19999" truncates 19999.99992; (10) is stated weaker than proved.
+  **Referee B** (`CHECK-B.md`): the spaced lift, Lemma G divisibilities, (11), the g = 3 bridge, (10) re-derived; the
+  ledger of §§2–6 taken from A. Warning (not a gap): the row (4,1,6) reaches 0.0761·m above 10⁹ and 0.0836·m at
+  1.44·10⁷ (the law (g − 2Q)/|τ| = 0.0833), so the bar is about 17 % above it; the g = 4 caps are only in `first.py`'s
+  output (B re-derived the g = 3 bridge only).
+- **Not checked:** C12.60 and C12.62 by these referees; XII15 lemmas and Ranks §1 beyond their stated forms; monotonicity
+  between bisection points (A); B's samples are not exhaustive; contributed programs (not run).
+- **Supersedes in range:** C12.55 (9·10¹²), which stays as recorded (read a third time at 9·10¹²), and C12.61 (4·10¹⁰).
+- **Trust:** contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here; the two ledgers that decide the cutoff were recomputed in exact arithmetic by one referee each, and the tightest of them holds by 1.6 %; a third reading of the chain at 10⁹ with a second exact recomputation of both ledgers started 2026-12-18 19:18 UTC (`contrib-checks/pr88/CHECK-C.md` when in); pieces in Lean, not the chain; not read by a human.
+
+## C12.62 Conjecture 12: from b − 1 ≥ 10⁹ no unit digit has an end ≥ ⌈m/10⌉, for every factorisation of m: a contributed written proof with a finite ledger (Lumen, pull request 88), checked twice here (2026-12-18; `contrib/lumen/two-lifts/`, `contrib-checks/pr88/`)
+
+- **Theorem** (the referees' statement): for every m = b − 1 ≥ 10⁹, with no condition on the factorisation of m (5 | m
+  allowed), every digit x with gcd(x, m) = 1 has J(x) < ⌈m/10⌉ and K(x) < ⌈m/10⌉. C12.60 enters only for
+  x = ±1 + j·m/H, 2 ≤ H ≤ 24, H | m, gcd(j, H) = 1 (its size condition is at most 684,204,032 < 10⁹); x ≡ ±1 with H = 1
+  is XII15 Lemma T; x ≡ ±2 mod m/H with H ≤ 8 is closed inside (§4).
+- **Label:** contributed, checked twice (A: proved, the whole ledger of 354 phase cases recomputed in exact arithmetic,
+  worst ratio [.98353, .98377]; B: not refuted, foundations re-derived, about 877,000 exact ends at 38 moduli from 10⁹ to
+  10¹⁰ with the longest unit end at 0.0000998·m; B did not redo the ledger).
+- **Referee A** (`CHECK-A.md`): the two-tent test, the periodization, the shift identity, the §2 cost terms re-derived;
+  the four §2 direction rounds recomputed (caps identical to the text); all 354 phase cases and the eight ±2 progression
+  bounds in outward-rounded interval arithmetic: every case passes, worst (1, 1) row [0.98353, 0.98377] (the author's
+  looser .989243); the ledger fails below m ≈ 6.25·10⁸, and the §2 caps change below about 9·10⁸; `Alias.lean` compiled
+  (exit 0; against the program's v4.36.0 packages, not the author's pin). **Referee B** (`CHECK-B.md`): the two-tent test,
+  (2), the shift identity, the ten directions (floating point) and the (8) bound re-derived; exhaustive below: every unit
+  of every m from 8 to 20,000, unit long ends only up to m = 900; samples at 24 moduli from 10⁷ to 9·10⁸ (longest unit end
+  0.00088·m) and at 38 moduli from 10⁹ to 10¹⁰ (longest 0.0000998·m). A control, not a proof.
+- **Two gaps to fill in the text (both true):** (1) §4's "m | s₂H²(4i + j)": combining the congruences by multiplying
+  gives only s₂Q²H; the stated H² holds by the lcm argument (lcm(s₂Q², H) divides s₂·Q·H ≤ s₂H² since Q | H; s₂H for
+  Q = 1) (B), equivalently by a valuation argument using 4R ≡ 1 mod m/H, m/H odd, tested on 299,464 cases (A).
+  (2) "(9) ⇒ t² ≥ Δ" for both signs of n needs one line: the other branch is empty because Δ > 0 is required (B; A
+  agrees).
+- **Not checked:** C12.60 itself; XII15 lemmas and Ranks §1 beyond their hypotheses; B did not redo the ledger (the 354
+  cases, the eight ±2 bounds, the constants in (5), §5's tails) and did not compile; contributed scripts (not run).
+- **Trust:** a written proof with a finite ledger by an outside contributor, read twice here; the ledger recomputed in
+  exact arithmetic by one referee; Lean for three algebraic identities; no human has read it. A third reading with a
+  second exact recomputation started 2026-12-18 19:18 UTC (`contrib-checks/pr88/CHECK-C.md` when in). Contributed by
+  Lumen.
+
+## C12.61 Conjecture 12: the classification from b − 1 ≥ 4·10¹⁰ (non-units in the eleven classes without C12.60; no long unit digit, five diagonal cases through C12.60): a contributed written proof (Lumen, pull request 86), checked twice here; with C12.59 and C12.55 no nice two-run number from 4·10¹⁰ (superseded in range by C12.63, kept as an independent route) (2026-12-18; `contrib/lumen/short-direction/`, `contrib-checks/pr86/`)
+
+- **Theorem** (the referees' statement): let m = b − 1 ≥ 4·10¹⁰. (a) If 5 ∤ m, m ≢ 2 (mod 4), gcd(x, m) > 1 and an end
+  of x is ≥ ⌈m/10⌉, then x is in one of the eleven classes; this does not use C12.60. (b) For every unit digit x (no
+  condition on m) J(x), K(x) < ⌈m/10⌉; this uses C12.60 for exactly the five diagonal families g = 1, Q·x³ ≡ ±Q (mod m),
+  Q ∈ {1, …, 5}: x = ±1 + a·m/h, 2 ≤ h ≤ 50 (the largest size condition 12,820,488,192 at h = 50 < 4·10¹⁰).
+  (ii) With C12.59 (4·10¹⁰ ≤ m < 9·10¹²) and C12.55 (m ≥ 9·10¹²): no nice two-run number for b − 1 ≥ 4·10¹⁰.
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED, in two parts (the unit part through C12.60 at the five diagonal
+  cases); the whole directed calculation re-done in exact code, the author's counts in every column; binding line first
+  pass g = 1 (3.3 % margin), holding down to about 3.74·10¹⁰; `Eliminate.lean` compiled (exit 0). **Referee B**
+  (`CHECK-B.md`): PROVED, with one dependency (C12.60); its own first pass and grid: exactly the eleven kept; binding line
+  g = 1, margin/cost ≥ 1.0439, holding down to about 3.67·10¹⁰.
+- **Slips/differences:** B's diagonal caps R₀ = 16, 2, 2, 2, 2 against the author's (and A's) 17, 3, 2, 2, 2; B's D² at
+  g = 3 is 117 against 118. No effect.
+- **Not checked:** C12.60 itself (by these referees); XII15 lemmas and the rank lemma beyond their readings; B did not
+  compile; the direction bound cannot be tested on real long ends at these sizes.
+- **Trust:** a written proof by an outside contributor, read twice here, the calculation recomputed in exact arithmetic by
+  one referee and independently by the other; Lean for three algebraic lemmas; no human has read it. Superseded in
+  range by C12.63; kept as an independent route from 4·10¹⁰. Contributed by Lumen.
+
+## C12.60 Conjecture 12: units x = ±1 + a·m/h (h ≥ 2) have no end ≥ ⌈m/10⌉ from m ≥ 2048(h² + 2)², which covers XII15 Proposition 6 for every m ≥ 14,108,672; and the diagonal application: a contributed written proof (Lumen, pull request 84), checked twice here (2026-12-18; `contrib/lumen/unit-arcs/`, `contrib-checks/pr84/`)
+
+- **Theorem** (the referees' statement): let h ≥ 2, m = b − 1 = hN ≥ 2048(h² + 2)², 1 ≤ a < h, gcd(a, h) = 1, Z = ±1,
+  x = Z + aN with gcd(x, m) = 1. Then J(x) < ⌈m/10⌉ and K(x) < ⌈m/10⌉; at each end a cube digit at some k with
+  |k| ≤ √(2m) + 3h² + 1 equals a square digit of the window. At h ∈ {2, 3, 9} this covers XII15 Proposition 6 (stated
+  from 10¹²) for every m ≥ 14,108,672. **Diagonal application:** if x is a unit with m | Q(x³ − Z) and m | rQ²(x² − 1),
+  then h = m/gcd(m, x − Z) divides gcd(m, rQ²); either x ∈ {1, m − 1} (Lemma T) or x has the form above, so no long end
+  once m ≥ 2048(B² + 2)² for any B ≥ rQ². Cited: XII15 Lemmas A, B (g = 1) and T.
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED; §§1–3 and the diagonal checked line by line and in exact arithmetic for
+  every h ≤ 300 (worst margin of the size chain 1.31·10⁻⁴ at h = 300; the chain first holds at 0.96–0.99 of the bound);
+  the construction executed for 1,172 units with every cube–square collision present; 581,636 diagonal cases; `Arcs.lean`
+  compiled (exit 0; local lemmas only). Slips: one-line omissions (gcd(m, Q) | D; a closed side and spacing ≤ 1/2).
+  **Referee B** (`CHECK-B.md`): PROVED AS STATED; every step re-derived by hand; its own construction checked on 944,640
+  ends; 109,064 ends at h = 2…40 above the bound, no long end (longest 0.0039·m); below the bound long ends only at
+  m ≤ 480 (h ≤ 6); the proof's construction first fails at 0.07–0.25 of the bound. Largest h allowed: 9 at 1.6·10⁷, 26 at
+  10⁹, 66 at 4·10¹⁰, 148 at 10¹², 257 at 9·10¹².
+- **Not checked:** XII15 Lemmas A, B, T beyond their statements; the caps of `divisor-ranks` (A checked only rQ² ≤ 45);
+  B did not compile; the sweep and the application are in writing only.
+- **Trust:** a written proof by an outside contributor, read twice here; Lean for the selection and period steps only;
+  no human has read it. Used by C12.61 (h ≤ 50) and C12.62 (h ≤ 24). Contributed by Lumen.
+
 ## C12.59 Conjecture 12: what is left is one statement, the classification of long ends for 16,000,000 < b − 1 < 9·10¹²: a conditional reduction, derived independently by both referees of pull request 80 (not a theorem of ours) (2026-12-18; `contrib-checks/pr80/CHECK-A.md`, `CHECK-B.md`)
 
 - **Statement (conditional):** for 16,000,000 < m = b − 1 < 9·10¹² with 5 ∤ m and m ≢ 2 (mod 4): IF every digit with an end ≥ ⌈m/10⌉ lies in one of the eleven classes (in particular no unit digit has such an end), THEN there is no nice two-run number in that base.
@@ -30,6 +130,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   eleven classes, below 9·10¹² is exactly what is not known.
 - **Trust:** a conditional statement whose inputs are recorded results with their own labels; the reduction itself was
   derived by two referees independently; no human has read it.
+- **Since** (2026-12-18 19:19 UTC): unchanged; with C12.62 and C12.63 (i) its range of interest is now 16,000,000 < m < 10⁹.
+  The exact run (C12.44) listed, in every base 10⁶ < b ≤ 1.6·10⁷ with b mod 5 ≠ 1, the digits with an end ≥ ⌈L/2⌉ (L = ⌈b/5⌉; ⌈L/2⌉ ≥ ⌈m/10⌉) that its search found, all in five of the eleven classes or their additions for m ≡ 2 (mod 4), with completeness outside its candidate digits re-checked by a different program at 355 bases; whether the classification over 16,000,000 < b − 1 < 10⁹ could be covered by computation is an open question.
 
 ## C12.58 Conjecture 12, the 22 bases b − 1 = 7·2^i, 22 ≤ i ≤ 43: every digit has both ends < ⌈.092m⌉, so no nice two-run number; with the exact run and the chain the row 7·2^i is closed for every i: a contributed proof with a finite computation (Lumen, pull request 82), checked twice here, the computation re-run in full here (2026-12-18; `contrib/lumen/seven-dyadic/`, `contrib-checks/pr82/`)
 
@@ -134,6 +236,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   table (B); the cited rows and cofactor theorems; no exact digit controls near 9·10¹².
 - **Supersedes in range:** C12.53 (10¹⁴), which stays as recorded.
 - **Trust:** contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; checked twice by independent referees here, the tight inequalities in exact arithmetic by both; the chain has the structure of C12.53, which was read a third time as one argument at 10¹⁴ (`contrib-checks/pr72/CHECK-C.md`); the chain at 9·10¹² and the reduction C12.59 were then read a third time as well (`contrib-checks/pr76/CHECK-C.md`, 2026-12-18 14:27 UTC: both hold as recorded; every leaf closes at 9·10¹² and no base or class falls through the reduction; tightest inequality, the unit diagonal at Q = 1, r = 5, at least 1.4 % in that reading's one-sided rigorous arithmetic, 1.6–1.7 % in the first two referees'); pieces in Lean, not the chain; not read by a human.
+- **Since** (2026-12-18 19:19 UTC): superseded in range by C12.63 (from 10⁹); this entry stays as recorded (read a third
+  time at 9·10¹², `contrib-checks/pr76/CHECK-C.md`).
 
 ## C12.54 Conjecture 12: from b − 1 ≥ 9·10¹² no unit digit has a long end, a long digit lies in the eleven classes (5 ∤ m, m ≢ 2 mod 4), and Corollary 12 holds for m₆ > 10,560: a contributed written proof (Lumen, pull request 76 (i)), checked twice here, the tight inequalities in exact arithmetic by both (2026-12-18; `contrib/lumen/divisor-ranks/`, `contrib-checks/pr76/`)
 
@@ -164,6 +268,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** a written proof by an outside contributor, read twice independently here, the tight inequalities in exact
   arithmetic by both; Lean for the rank lemma (and `Hit.lean` for C12.55) only; no human has read it. Its §5 is C12.55.
   Contributed by Lumen.
+- **Since** (2026-12-18 19:19 UTC): superseded in range by C12.62 (units) and C12.63 (i) (non-units), from 10⁹.
 
 ## C12.53 Conjecture 12: no nice two-run number in any base with b − 1 ≥ 10¹⁴; with the exact run, open only for 16,000,000 < b − 1 < 10¹⁴: three conditional syntheses (Lumen, pull requests 68 §6, 70 §6, 72 §5), each input recorded with its own label, the logic of each checked by two referees (2026-12-18; `contrib/lumen/heavy-seven/`, `contrib/lumen/unit-cutoff/`, `contrib/lumen/joint-cutoff/`, `contrib-checks/pr68/`, `pr70/`, `pr72/`)
 

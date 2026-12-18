@@ -1,0 +1,15 @@
+M = 1000000000
+grid g=3: 416 {'class': 1, 'eliminate': 415}
+open: g=4 Q=1 t=6 cap=None
+§6 Q=1 d=4: margin 21250.000 cost 18583.698 ratio 0.874527; largest d*16*r*(36L^3+4N^3) = 48222208 < M: True
+§6 Q=1 d=8: margin 21250.000 cost 15939.989 ratio 0.750117; largest d*16*r*(36L^3+4N^3) = 23715840 < M: True
+open: g=4 Q=3 t=6 cap={(1, 1): 1}
+§6 Q=3 d=4: margin 55000.000 cost 50519.364 ratio 0.918534
+§6 Q=3 d=8: margin 55000.000 cost 37362.358 ratio 0.679316
+grid g=4: 640 {'class': 3, 'sharp': 2, 'eliminate': 318, 'line': 315, 'parity': 1, 'project': 1}
+grid g=7: 420 {'class': 1, 'line': 418, 'eliminate': 1}
+grid g=8: 360 {'class': 1, 'line': 359}
+grid g=9: 990 {'class': 5, 'line': 981, 'eliminate': 4}
+grid triples: 2826
+tightest projection decisions: [(0.47534789696844987, 4, 4, 8, 'projection')]
+ALL OK

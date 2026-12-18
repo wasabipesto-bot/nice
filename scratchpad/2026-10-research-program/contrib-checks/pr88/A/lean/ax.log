@@ -1,0 +1,9 @@
+'Lumen.TwoLifts.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.TwoLifts.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.TwoLifts.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.TwoLifts.linear : ∀ (k l n m r R u g v d s P : ℤ),
+  r * (l + n * R) = m * u → k = g * v → r = g * d → P = d * s + v * u → d * (s * m + k * (l + n * R)) = P * m
+Lumen.TwoLifts.eliminate : ∀ (m r l n x y t : ℤ),
+  m ∣ r * (l * x ^ 2 + n) → y * x ^ 3 ≡ t [ZMOD m] → m ∣ r * (l ^ 3 * t ^ 2 + n ^ 3 * y ^ 2)
+Lumen.TwoLifts.recover : ∀ (m r y H x Z R : ℤ),
+  R * x ^ 2 ≡ 1 [ZMOD m] → r ∣ H → y ∣ H → m ∣ r * (x ^ 2 - Z ^ 2) → m ∣ y * (x ^ 3 - Z ^ 3) → m ∣ H * (x - Z)

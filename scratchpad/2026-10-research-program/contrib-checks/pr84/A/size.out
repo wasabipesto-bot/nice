@@ -1,0 +1,25 @@
+h=2 bound=73728 m0=73728 S1=True S2=True S3=True 1/30-lhs=7.270e-04 (exact 67/92160) least multiple of h with S1: 71222 (0.966 of m0)
+h=3 bound=247808 m0=247809 S1=True S2=True S3=True 1/30-lhs=5.177e-04 (exact 1283/2478090) least multiple of h with S1: 238263 (0.961 of m0)
+h=4 bound=663552 m0=663552 S1=True S2=True S3=True 1/30-lhs=7.391e-04 (exact 613/829440) least multiple of h with S1: 639904 (0.964 of m0)
+h=5 bound=1492992 m0=1492995 S1=True S2=True S3=True 1/30-lhs=3.399e-04 (exact 29/85314) least multiple of h with S1: 1457765 (0.976 of m0)
+h=9 bound=14108672 m0=14108679 S1=True S2=True S3=True 1/30-lhs=4.566e-04 (exact 64423/141086790) least multiple of h with S1: 13913199 (0.986 of m0)
+h=24 bound=684204032 m0=684204048 S1=True S2=True S3=True 1/30-lhs=2.464e-04 (exact 210707/855255060) least multiple of h with S1: 669169272 (0.978 of m0)
+h=50 bound=12820488192 m0=12820488200 S1=True S2=True S3=True 1/30-lhs=1.571e-04 (exact 755371/4807683075) least multiple of h with S1: 12572465150 (0.981 of m0)
+h=100 bound=204881928192 m0=204881928200 S1=True S2=True S3=True 1/30-lhs=1.369e-04 (exact 10521496/76830723075) least multiple of h with S1: 201039846700 (0.981 of m0)
+h=150 bound=1036984328192 m0=1036984328250 S1=True S2=True S3=True 1/30-lhs=1.332e-04 (exact 3541769/26589341750) least multiple of h with S1: 1002464008200 (0.967 of m0)
+h=200 bound=3277127688192 m0=3277127688200 S1=True S2=True S3=True 1/30-lhs=1.319e-04 (exact 672556/5099265075) least multiple of h with S1: 3168158233200 (0.967 of m0)
+h=250 bound=8000512008192 m0=8000512008250 S1=True S2=True S3=True 1/30-lhs=1.313e-04 (exact 3151074973/24001536024750) least multiple of h with S1: 7734622236750 (0.967 of m0)
+h=300 bound=16589537288192 m0=16589537288400 S1=True S2=True S3=True 1/30-lhs=1.310e-04 (exact 543128999/4147384322100) least multiple of h with S1: 16038356018700 (0.967 of m0)
+worst margin over h=2..300 at m0: h=300 m0=16589537288400 margin=1.309570e-04
+h=2: S1 fails at 0 multiples of h in [m0, 3m0)
+h=3: S1 fails at 0 multiples of h in [m0, 3m0)
+h=4: S1 fails at 0 multiples of h in [m0, 3m0)
+h=5: S1 fails at 0 multiples of h in [m0, 3m0)
+2048*(9^2+2)^2 = 14108672
+2048*(128^2+2)^2 = 549890039808
+2048*(257^2+2)^2 = 8934880462848 < 9e12: True
+2048*(258^2+2)^2 = 9074754265088 < 9e12: False
+2048*(24^2+2)^2 = 684204032
+2048*(45^2+2)^2 = 8414676992 < 9e12: True
+17*30 < 512 (1/32+4/2048 = 17/512 < 1/30): True 17/512
+exit 0

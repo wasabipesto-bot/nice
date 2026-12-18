@@ -1,0 +1,24 @@
+M=6324555320 margin-cost=-1.342e-2 D2=None
+M=15905414575 margin-cost=-6.197e-4 D2=41
+M=25223334098 margin-cost=-2.411e-4 D2=40
+M=31763711432 margin-cost=-8.764e-5 D2=40
+M=35644753573 margin-cost=-1.727e-5 D2=40
+M=37759636425 margin-cost=1.642e-5 D2=40
+M=36686958655 margin-cost=-3.064e-7 D2=40
+M=37219433370 margin-cost=8.086e-6 D2=40
+M=36952236918 margin-cost=3.897e-6 D2=40
+M=36819358876 margin-cost=1.797e-6 D2=40
+M=36753099145 margin-cost=7.459e-7 D2=40
+M=36720014008 margin-cost=2.199e-7 D2=40
+M=36703482610 margin-cost=-4.326e-8 D2=40
+M=36711747378 margin-cost=8.831e-8 D2=40
+M=36707614761 margin-cost=2.252e-8 D2=40
+M=36705548627 margin-cost=-1.037e-8 D2=40
+M=36706581679 margin-cost=6.079e-9 D2=40
+M=36706065149 margin-cost=-2.144e-9 D2=40
+M=36706323413 margin-cost=1.968e-9 D2=40
+M=36706194281 margin-cost=-8.797e-11 D2=40
+M=36706258847 margin-cost=9.399e-10 D2=40
+M=36706226564 margin-cost=4.260e-10 D2=40
+least M found (pass) <= 36706226564 fails at 36706194281
+nice -n 19 timeout 500 /opt/homebrew/bin/python3 -I ledger.py thresh 1  3.66s user 0.03s system 99% cpu 3.719 total

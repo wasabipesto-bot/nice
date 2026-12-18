@@ -1,0 +1,40 @@
+M = 1000000000
+§2 g=3: origin 20000.000 loss 980.810 common 630.537 initial(5) 8575.040
+§2 g=3: rounds 5 final mu 17216.192 D2 44 caps [((1, 1), 44), ((1, 2), 15), ((1, 3), 4), ((1, 6), 1), ((2, 1), 2)]
+§3 g=3 (L,N)=(1,1) r<=44: margin 3305.744 cost 2984.930 ratio 0.902953 diag worst r=42
+§3 g=3 (L,N)=(1,2) r<=15: margin 5910.349 cost 4556.166 ratio 0.770879 
+§3 g=3 (L,N)=(1,3) r<=4: margin 6778.550 cost 3468.819 ratio 0.511735 
+§3 g=3 (L,N)=(1,6) r<=1: margin 6778.550 cost 2920.797 ratio 0.430888 
+§3 g=3 (L,N)=(2,1) r<=2: margin 3305.744 cost 2678.015 ratio 0.810109 
+§3 g=3 WORST (L,N)=(1,1) margin 3305.744 cost 2984.930 ratio 0.902953  [320.814 ppm slack]
+§4 g=3: tested 7920, (11)-bound failures 0, largest d+ g^2 r (L^3t^2+N^3gQ^2) = 32432400, equalities 8; min lambda' 38420.897 at (Q,t)=(9,81) dir (1,3) vs lambda 33392.366: OK; remainder 5.066e-06 < 1e-5: True
+§2 g=4: origin 20000.000 loss 1491.047 common 587.334 initial(5) 11515.258
+§2 g=4: rounds 5 final mu 15793.272 D2 70 caps [((1, 1), 70), ((1, 2), 16), ((1, 4), 2), ((1, 5), 1), ((2, 1), 4)]
+§3 g=4 (L,N)=(1,1) r<=70: margin 4407.659 cost 3644.017 ratio 0.826747 diag worst r=70
+§3 g=4 (L,N)=(1,2) r<=16: margin 7880.465 cost 5424.386 ratio 0.688333 
+§3 g=4 (L,N)=(1,4) r<=2: margin 7880.465 cost 3427.456 ratio 0.434931 
+§3 g=4 (L,N)=(1,5) r<=1: margin 8575.026 cost 3009.238 ratio 0.350931 
+§3 g=4 (L,N)=(2,1) r<=4: margin 4407.659 cost 3427.456 ratio 0.777614 
+§3 g=4 WORST (L,N)=(1,1) margin 4407.659 cost 3644.017 ratio 0.826747  [763.642 ppm slack]
+§4 g=4: tested 11800, (11)-bound failures 0, largest d+ g^2 r (L^3t^2+N^3gQ^2) = 258944000, equalities 28; min lambda' 37477.202 at (Q,t)=(6,96) dir (1,4) vs lambda 33392.366: OK; remainder 5.066e-06 < 1e-5: True
+§2 g=7: origin 20000.000 loss 1861.421 common 475.086 initial(5) 10799.597
+§2 g=7: rounds 5 final mu 16103.833 D2 72 caps [((1, 1), 72), ((1, 2), 2), ((1, 3), 2), ((2, 1), 4)]
+§3 g=7 (L,N)=(1,1) r<=72: margin 6281.579 cost 4606.778 ratio 0.733379 
+§3 g=7 (L,N)=(1,2) r<=2: margin 6281.579 cost 1849.282 ratio 0.294398 
+§3 g=7 (L,N)=(1,3) r<=2: margin 6281.579 cost 2040.402 ratio 0.324823 
+§3 g=7 (L,N)=(2,1) r<=4: margin 6281.579 cost 2201.524 ratio 0.350473 
+§3 g=7 WORST (L,N)=(1,1) margin 6281.579 cost 4606.778 ratio 0.733379  [1674.801 ppm slack]
+§2 g=8: origin 20000.000 loss 2265.576 common 464.758 initial(5) 10106.760
+§2 g=8: rounds 5 final mu 15789.431 D2 66 caps [((1, 1), 66), ((1, 2), 8), ((2, 1), 4)]
+§3 g=8 (L,N)=(1,1) r<=66: margin 7178.947 cost 4081.387 ratio 0.568522 
+§3 g=8 (L,N)=(1,2) r<=8: margin 7178.947 cost 2471.410 ratio 0.344258 
+§3 g=8 (L,N)=(2,1) r<=4: margin 7178.947 cost 2014.042 ratio 0.280548 
+§3 g=8 WORST (L,N)=(1,1) margin 7178.947 cost 4081.387 ratio 0.568522  [3097.560 ppm slack]
+§2 g=9: origin 20000.000 loss 2732.189 common 540.434 initial(5) 12481.490
+§2 g=9: rounds 6 final mu 14270.517 D2 64 caps [((1, 1), 64), ((1, 2), 13), ((2, 1), 4)]
+§3 g=9 (L,N)=(1,1) r<=64: margin 8076.315 cost 5810.936 ratio 0.719503 
+§3 g=9 (L,N)=(1,2) r<=13: margin 8076.315 cost 4059.538 ratio 0.502647 
+§3 g=9 (L,N)=(2,1) r<=4: margin 8076.315 cost 2688.721 ratio 0.332914 
+§3 g=9 WORST (L,N)=(1,1) margin 8076.315 cost 5810.936 ratio 0.719503  [2265.379 ppm slack]
+bridge combinations: 19720
+ALL OK
