@@ -1,0 +1,32 @@
+m=15393162788864 x=7696581394434 R=1 eps=1 end=low: (962072674303, 962072674304, -0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=7696581394434 R=1 eps=1 end=high: (962072674303, 4, -0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=7696581394430 R=1 eps=-1 end=low: None  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=7696581394430 R=1 eps=-1 end=high: None  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=1099511627778 R=7 eps=1 end=low: (962072674317, 776950818813, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=1099511627778 R=7 eps=1 end=high: (962072674304, 718048409979, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=3298534883330 R=7 eps=1 end=low: (962072674302, 479633898851, -0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=3298534883330 R=7 eps=1 end=high: (962072674315, 381463217897, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=12094627905534 R=7 eps=-1 end=low: (962072674311, 934023908196, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=12094627905534 R=7 eps=-1 end=high: (962072674303, 364633958181, -0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=14293651161086 R=7 eps=-1 end=low: (962072674390, 479633890950, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=14293651161086 R=7 eps=-1 end=high: (962072674332, 813414213800, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=5990875398146 R=1 eps=1 end=low: (748859424767, 748859424768, -0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=5990875398146 R=1 eps=1 end=high: (748859424767, 4, -0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=5990875398142 R=1 eps=-1 end=low: None  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=5990875398142 R=1 eps=-1 end=high: None  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=2567518027778 R=7 eps=1 end=low: (748859424808, 678994990333, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=2567518027778 R=7 eps=1 end=high: (748859424774, 419186616804, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=4279196712958 R=7 eps=-1 end=low: (748859424770, 740126370235, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=4279196712958 R=7 eps=-1 end=high: (748859424774, 205226781118, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=7702554083330 R=7 eps=1 end=low: (748859424772, 665895406884, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=7702554083330 R=7 eps=1 end=high: (748859424777, 558915489112, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=9414232768510 R=7 eps=-1 end=low: (748859424784, 237975735219, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=11981750796288 x=9414232768510 R=7 eps=-1 end=high: (748859424781, 467218416516, 0.0)  (cube pos, square pos, (cube pos - m/16)/sqrt m)
+m=15393162788864 x=m/2-2 end=low scan from 3: first match (693283, 962464573588); allowance m/16+100N = 962465015504
+m=15393162788864 x=m/2-2 end=low scan from 962072674301: first match (962074061438, 962071046848); allowance m/16+100N = 962465015504
+m=15393162788864 x=m/2-2 end=high scan from 3: first match (1550867, 962072887274); allowance m/16+100N = 962465015504
+m=15393162788864 x=m/2-2 end=high scan from 962072674301: first match (962073654961, 962461609913); allowance m/16+100N = 962465015504
+m=11981750796288 x=m/2-2 end=low scan from 3: first match (611623, 749203690714); allowance m/16+100N = 749205571368
+m=11981750796288 x=m/2-2 end=low scan from 748859424765: first match (748862161296, 748855863283); allowance m/16+100N = 749205571368
+m=11981750796288 x=m/2-2 end=high scan from 3: first match (1368267, 748859560598); allowance m/16+100N = 749205571368
+m=11981750796288 x=m/2-2 end=high scan from 748859424765: first match (748860289937, 749205344233); allowance m/16+100N = 749205571368
