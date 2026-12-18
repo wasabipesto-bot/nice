@@ -40,7 +40,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Not checked by these referees:** the inputs themselves (each has its own entry and readings); XII15 and XII16 lemmas
   beyond their readings; no interval arithmetic for the 10¹⁴ ledgers (floating point with rigorous tails; least margin
   ratio 1.26–1.28); exact ends near 10¹⁴ (out of reach).
-- **Trust:** contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ started 2026-12-18 05:57 UTC (`contrib-checks/pr72/CHECK-C.md` when in); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.
+- **Trust:** contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ as one argument found no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC: every leaf of the case tree has exactly one closing statement, each input used inside its range; tightest inequality, the diagonal exclusion at Q = 1, r = 5 at 10¹⁴, holds by at least 1.8 % in exact arithmetic); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.
 
 ## C12.52 Conjecture 12: XII16 Lemmas 1–3, Proposition 4 and its two sufficient tests in Lean (integer form): contributed (Lumen, pull request 74); Lean, statements audited by one referee (2026-12-18; `contrib/lumen/two-pair/`, `contrib-checks/pr74/`)
 

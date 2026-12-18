@@ -209,7 +209,6 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F6P/scratch/", "F6P/conj6p/NOTES.md", 
                     "contrib-checks/pr54/B/c_14.txt", "contrib-checks/pr54/B/c_15.txt", "contrib-checks/pr54/B/c_16.txt", "contrib-checks/pr54/B/c_17.txt",
                     "contrib-checks/pr58/B/e23.out", "contrib-checks/pr58/B/e24.out",
-                    "contrib-checks/pr72/C/", "contrib-checks/pr72/CHECK-C.md",   # third reading of the chain at 10¹⁴ in progress (C12.53)
                     "contrib-checks/pr64/B/sweep_25000.out.gz",   # raw output, 2.6 MB
                       # 3.0, 3.1 MB raw outputs (C12.41)   # 2.1–18.4 MB raw outputs (C12.39)
                       # NOTES: placeholders and an internal plan

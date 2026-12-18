@@ -18,8 +18,8 @@ Updated 2026-12-18 06:04 UTC. To work on an item of section 2 or 3, first open a
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.
 - **(d) Conjecture 12, weighted divisor ranks and a lower Corollary 12 cutoff (item 2(t)): claimed (issue 75, the
   contributor Lumen).** [The earlier claim here, issue 63 (the class (4; 2; 16)), was delivered 2026-12-18: C12.47.]
-- **(e) Under check here:** a third reading of the whole chain at 10¹⁴ (C12.53 (S3); started 2026-12-18 05:57 UTC,
-  `contrib-checks/pr72/CHECK-C.md` when in). The third reading of pull request 60's analytic inputs is done (C12.45,
+- **(e) Under check here:** nothing at the moment. The third reading of the whole chain at 10¹⁴ (C12.53 (S3)) is done:
+  no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC). The third reading of pull request 60's analytic inputs is done (C12.45,
   checked three times). Pull requests 46 to 74 are checked and recorded (C12.35 to C12.53). Issues 39, 41, 43, 45, 47,
   49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71 and 73 were delivered and are closed.
 - **(f) Conjecture 12, the layer above Theorem S: done as far as Corollary 12** (`PUSH24/XII16/`, C12.43: no nice
@@ -126,7 +126,7 @@ Updated 2026-12-18 06:04 UTC. To work on an item of section 2 or 3, first open a
 - **Conjecture 12, unit digits and the eleven classes from 10¹⁴** (contributed by Lumen, pull request 72, checked twice
   here: `contrib-checks/pr72/`): and Corollary 12 from 10¹⁴ for m₆ > 10,560 (`contrib/lumen/joint-cutoff/`; C12.51).
 - **Conjecture 12 from 10¹⁴** (contributed by Lumen, pull requests 68, 70, 72; the logic of each synthesis checked by two
-  referees here): no nice two-run number for every b − 1 ≥ 10¹⁴ (C12.53; contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ started 2026-12-18 05:57 UTC (`contrib-checks/pr72/CHECK-C.md` when in); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.)
+  referees here): no nice two-run number for every b − 1 ≥ 10¹⁴ (C12.53; contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ as one argument found no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC: every leaf of the case tree has exactly one closing statement, each input used inside its range; tightest inequality, the diagonal exclusion at Q = 1, r = 5 at 10¹⁴, holds by at least 1.8 % in exact arithmetic); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.)
 - **The walls of XII16 in Lean** (contributed by Lumen, pull request 74; statements audited by one referee here:
   `contrib-checks/pr74/`): Lemmas 1–3, Proposition 4 and its two tests (`contrib/lumen/two-pair/`; C12.52).
 
@@ -165,7 +165,7 @@ Updated 2026-12-18 06:04 UTC. To work on an item of section 2 or 3, first open a
   10,560; and smooth bases in general below 2·10¹⁷. [superseded 2026-12-18: C12.53, which closes these cells from 10¹⁴ with
   C12.47 ((4; 2; 16)), C12.48 (g = 9) and C12.49 (7·2^i)]
 - **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
-  writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked three times), and every base ≤ 16,000,000 by computation (C12.44). **Since 2026-12-18 from 10¹⁴** (C12.53: contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ started 2026-12-18 05:57 UTC (`contrib-checks/pr72/CHECK-C.md` when in); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.)
+  writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked three times), and every base ≤ 16,000,000 by computation (C12.44). **Since 2026-12-18 from 10¹⁴** (C12.53: contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ as one argument found no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC: every leaf of the case tree has exactly one closing statement, each input used inside its range; tightest inequality, the diagonal exclusion at Q = 1, r = 5 at 10¹⁴, holds by at least 1.8 % in exact arithmetic); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.)
   **The remaining problem is the range 16,000,000 < b − 1 < 10¹⁴.** Exact computation cannot cover it: the cost grows
   about like b^1.6 per base and there are about 10¹⁴ bases; a lower cutoff by proof is the route (item (t), claimed:
   issue 75). Also wanted: Lean for the chain; a human reading. [The older list follows, superseded 2026-12-18:

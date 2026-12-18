@@ -1,0 +1,30 @@
+plateau slack (4,4): p-c-D-2/M = 0.0003
+diag Q=1: zero>=0.04765749 Err(1)<=0.005078035 sum sqrt(j)a_j<=0.1375707 r<= 10.43883  plateau slack 0.0005
+   r=1: rhs<=0.093606525 (Err'=0.0008052852, line=0.092801239) zero/rhs>=0.509126 left
+   r=2: rhs<=0.067572464 (Err'=0.0008063562, line=0.066766108) zero/rhs>=0.70528 left
+   r=3: rhs<=0.062549425 (Err'=0.000807178, line=0.061742247) zero/rhs>=0.761917 left
+   r=4: rhs<=0.048508204 (Err'=0.0008078708, line=0.047700333) zero/rhs>=0.982463 left
+   r=5: rhs<=0.046804657 (Err'=0.0008084812, line=0.045996176) zero/rhs>=1.01822 EXCLUDED
+   r=6: rhs<=0.045243125 (Err'=0.000809033, line=0.044434092) zero/rhs>=1.05336 EXCLUDED
+   r=7: rhs<=0.037994227 (Err'=0.0008095405, line=0.037184686) zero/rhs>=1.25434 EXCLUDED
+   r=8: rhs<=0.034692662 (Err'=0.0008100128, line=0.033882649) zero/rhs>=1.37371 EXCLUDED
+   r=9: rhs<=0.036909836 (Err'=0.0008104565, line=0.03609938) zero/rhs>=1.29119 EXCLUDED
+   r=10: rhs<=0.033873729 (Err'=0.0008108761, line=0.033062853) zero/rhs>=1.40692 EXCLUDED
+diag Q=2: zero>=0.07397721 Err(1)<=0.006462031 sum sqrt(j)a_j<=0.1742162 r<= 6.658468  plateau slack 0.0005
+   r=1: rhs<=0.10453194 (Err'=0.002386049, line=0.1021459) zero/rhs>=0.7077 left
+   r=2: rhs<=0.086770016 (Err'=0.002389706, line=0.08438031) zero/rhs>=0.852567 left
+   r=3: rhs<=0.070770465 (Err'=0.002392513, line=0.068377953) zero/rhs>=1.04531 EXCLUDED
+   r=4: rhs<=0.064630521 (Err'=0.002394878, line=0.062235642) zero/rhs>=1.14462 EXCLUDED
+   r=5: rhs<=0.049735414 (Err'=0.002396963, line=0.047338451) zero/rhs>=1.48742 EXCLUDED
+   r=6: rhs<=0.058427742 (Err'=0.002398847, line=0.056028895) zero/rhs>=1.26613 EXCLUDED
+diag Q=3: zero>=0.08177913 Err(1)<=0.007499451 sum sqrt(j)a_j<=0.166058 r<= 4.99781  plateau slack 0.0008333333
+   r=1: rhs<=0.093809048 (Err'=0.003530758, line=0.09027829) zero/rhs>=0.871762 left
+   r=2: rhs<=0.078821707 (Err'=0.003536178, line=0.075285529) zero/rhs>=1.03752 EXCLUDED
+   r=3: rhs<=0.065072412 (Err'=0.003540336, line=0.061532076) zero/rhs>=1.25674 EXCLUDED
+   r=4: rhs<=0.060699631 (Err'=0.003543842, line=0.057155789) zero/rhs>=1.34728 EXCLUDED
+fours (4,2,4): zero=0.119 cost<=0.007082132 .5294/mu<=4.730255 r<=22.37531; plateau slack 0.013
+unit-cutoff 1e16 Q=1 r=4: zero>=0.04765749 rhs<=0.04778112 zero/rhs>=0.997413 Err(1) plain<=0.002665922
+unit-cutoff 1e16 Q=1 r=5: zero>=0.04765749 rhs<=0.046077024 zero/rhs>=1.0343 Err(1) plain<=0.002665922
+pass1 g=1 (joint): margin>=0.001186511 cost<=0.0009419305 ratio>=1.25966  u=1.57891 H1=5.68772 v=1.49947 K1=6.53353 B0=4.07823 B1=24.8136 first=0.00784676 second=0.000933774
+unit pass2 (4,4) (joint): margin>=0.012 cost<=0.009485918 ratio>=1.26503  u=2.02521 H1=10.0611 v=2.01708 K1=10.5361 B0=6.22006 B1=51.8585 first=0.0327982 second=0.00450987
+pi in 3.141592653589793116 3.141592653589793116
