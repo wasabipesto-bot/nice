@@ -151,3 +151,37 @@ order of an hour or two of one core; B does it, with two processes if it helps, 
 finds, for every listed digit and each end, two equal digits inside the window: A re-runs all 22 bases in full
 (the lists are small); B at five or six exponents with an independent program; the exceptional end at i = 36
 computed exactly by both; (4) what `Spacing.lean` proves and what the text needs. A compiles `Spacing.lean`.
+
+## Third reading of the chain at 9·10¹² and of the reduction C12.59 (referee C; added 14:20 UTC after all eight reports, all positive)
+
+Why: the recorded statement is now "no nice two-run number in any base with b − 1 ≥ 9·10¹²" (C12.55) and "below
+it, down to the exact run, only the classification of long ends is missing" (C12.59). The chain at 10¹⁴ was read
+a third time as one argument (`contrib-checks/pr72/CHECK-C.md`: read it first, it is your model and you may rely
+on it for everything that does not depend on the threshold); the chain at 9·10¹² was not. Its two referees left
+unchecked: "the algebra of #64 and #68 is cited, not re-read; only its size checks were redone" and "digit-level
+checks at real moduli". Working files `contrib-checks/pr76/C/`, report `contrib-checks/pr76/CHECK-C.md`.
+Computation: the M4 (`ssh justin@mayalaran`, only `~/claude/contrib-check-pr76-c/`, one process, `nice -n 19`);
+other rules as in "Machines". Read the A and B reports of pull requests 76–82 only at the end ("Against the
+earlier reports").
+
+1. **The chain at m ≥ 9·10¹², leaf by leaf**, as in the model: for each leaf of the case tree the closing
+   statement, its hypotheses and threshold, checked AT THAT LEAF at 9·10¹². Go through what changed against 10¹⁴:
+   the classification (C12.54: the four-rank bound in both passes), the g = 9 collision with R ≥ 7,000·H
+   (`divisor-ranks/Hit.lean` and §5.1; what makes 7,000 enough where 50,000 was used), the class (4; 2; 16) at
+   the bar m/10 (§5.2, with the parts of `four-sixteenth` it cites: read those parts as used here, at
+   √m = 3·10⁶), the row 7·2^i for i ≥ 41 (§5.3, with the algebra of `heavy-seven` it cites: read that algebra as
+   used here, and the answers §5.3 gives to the gaps our referees found in pull request 68).
+2. **The reduction C12.59** (`EXPERIMENTS.md`): the conditional statement for 16,000,000 < m < 9·10¹². Check its
+   logic from the definitions: where exactly "one end is ≥ ⌈m/10⌉" comes from; that the class-conditional bounds
+   C12.56 (window m/12) and C12.57 (window 49m/500) do exclude an end ≥ ⌈m/10⌉ for BOTH ends (the +5 for K);
+   that the union of their hypotheses and exception shapes covers every m in the range with 5 ∤ m, m ≢ 2 (mod 4)
+   (m/9 prime, m/9 = 2^i·3^j, 9 ∤ m with g = 9 impossible, the table of C12.57, the class (3, 27)); that each
+   exception shape is closed as a WHOLE BASE by a recorded result whose threshold covers the range (the table in
+   C12.59); and whether "eleven classes" in the hypothesis is the same list the two class-conditional results
+   cover (5 + 6). A base or a class that falls through is the finding that matters.
+3. **Controls from the definitions** at three real moduli between 9·10¹² and 10¹⁴ of different shapes (one 7·2^i,
+   one with part prime to 6 between 7 and 10,560, one generic) as in the model: the collisions the proofs
+   predict, confirmed by exact digits with your own code.
+
+Verdict: THE CHAIN AND THE REDUCTION HOLD AS RECORDED / HOLD, WITH THE GAPS FILLED BELOW / NOT ESTABLISHED (naming
+the leaf), with the exact statements that may be recorded.

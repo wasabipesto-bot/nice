@@ -1,0 +1,32 @@
+pass1 g=1: margin>=0.00131479 cost<=0.001252865 ratio>=1.049427  first=2.101467e-06 tail=2.88136e-05 third=0.0005831409 fourth=0.0006388086 A=0.0005773503 V=0.0003412878 U=0.0002457854 C=0.2839699 b0=0.00471771 b1=0.05131195 b2=0.04385516
+(4,4) plateau slack p-c-D-2/M = 9.999990556e-07  w+h slack 9.999994e-07
+unit (4,4): margin 0.013198 cost<=0.01183861 ratio>=1.114826
+diag Q=1: plateau slack 0.0001 zero>=0.04765749 Err(1)<=0.0054775 r<=10.63749
+   r=1: zero/rhs>=0.5082628 left
+   r=2: zero/rhs>=0.7035989 left
+   r=3: zero/rhs>=0.7599328 left
+   r=4: zero/rhs>=0.9791328 left
+   r=5: zero/rhs>=1.014614 EXCLUDED
+   r=6: zero/rhs>=1.049475 EXCLUDED
+   r=7: zero/rhs>=1.248785 EXCLUDED
+   r=8: zero/rhs>=1.367008 EXCLUDED
+   r=9: zero/rhs>=1.285233 EXCLUDED
+   r=10: zero/rhs>=1.399809 EXCLUDED
+diag Q=2: plateau slack 0.0001 zero>=0.07397721 Err(1)<=0.008373557 r<=7.052143
+   r=1: zero/rhs>=0.704509 left
+   r=2: zero/rhs>=0.8478574 left
+   r=3: zero/rhs>=1.038146 EXCLUDED
+   r=4: zero/rhs>=1.135935 EXCLUDED
+   r=5: zero/rhs>=1.472644 EXCLUDED
+   r=6: zero/rhs>=1.255319 EXCLUDED
+   r=7: zero/rhs>=1.683189 EXCLUDED
+diag Q=3: plateau slack 0.0004333333 zero>=0.08177913 Err(1)<=0.009686181 r<=5.305596
+   r=1: zero/rhs>=0.8652996 left
+   r=2: zero/rhs>=1.028217 EXCLUDED
+   r=3: zero/rhs>=1.242932 EXCLUDED
+   r=4: zero/rhs>=1.331242 EXCLUDED
+   r=5: zero/rhs>=1.66156 EXCLUDED
+fours plateau slack 0.001  w+h slack 0.001
+fours (4,2,4): zero=0.12075 cost<=0.007275526 .5294/mu<=4.665366 r<=21.76564
+sevens beta Q>=4 at M=9e+12: margin 0.07 cost<=0.06741509 ratio>=1.038343
+sevens beta Q>=4 at M=1.539e+13: margin 0.07 cost<=0.05398031 ratio>=1.296769
