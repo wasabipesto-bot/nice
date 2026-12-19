@@ -1,0 +1,19 @@
+start 06:10:42 avail 14
+'Lumen.AliasPair.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.AliasPair.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pair exit 0
+'Lumen.AliasPair.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.AliasPair.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.AliasPair.separate : ∀ (P Q U V D e j A B : ℤ) (γ t H : ℝ),
+  0 < ↑D →
+    0 < H →
+      Q - P = e * D * j →
+        A * P + B * D = 1 →
+          |↑P| ≤ H →
+            |↑Q| ≤ H →
+              (∀ (n : ℤ), t < |2 * ↑j * (↑e * γ) - ↑n|) →
+                |2 * ↑P * γ - ↑U| < 1 / (2 * H) →
+                  |2 * ↑Q * γ - ↑V| < 1 / (2 * H) →
+                    |2 * ↑P * γ - ↑U| < ↑D * t / 2 → |2 * ↑Q * γ - ↑V| < ↑D * t / 2 → False
+AxCheck exit 0
+end 06:10:51

@@ -24,6 +24,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Reconcile:** #286 unchanged (no comment, no review, 22 passed, 3 cancelled, 3 skipped; main has not moved).
   Vast: nothing rented. Watched repositories unchanged. Usage 75 % all-models, 66 % Fable (budgets 85 % until
   Sunday 14:00 UTC). eventeo 0.73 kWh in the last 24 hours.
+- **Then (recorder, 2026-12-19 06:34 UTC):** C12.67–C12.69 (Lumen, pull requests 98, 100, 102; six referees, none negative; findings posted 06:23, 06:27, 06:31 UTC): the non-unit half for 16,000,000 ≤ b − 1 < 10⁹ is reduced to the eleven classes and three residual triples (3, 1, 6), (4, 1, 6), (9, 4, 3); open only through those (claim: issue 103; issues 95, 97, 101 closed, 99 open). Evidence only: no long end at the residual triples in the referees' samples in the range. Machines: eventeo on 05:42–06:12 UTC for the three compiles, two own-code runs and one certificate, then off; the M4 for the B referees. Deviations as reported: B of 102 wrote FIRST.md after reading the proof (statement and proof are one file), had an idle shell wrapper beside its two processes on the M4, and ran four short scripts on ivory; A of 98 reused the interval code of referee A of 96 for one function. Usage at 06:31 UTC: 76 % / 67 % (estimates).
 
 ## 2026-12-18, 05:42 UTC: cycle 39: conjecture 12 for every b − 1 = 2^i·3^j; conjecture 9 recounted in full; eight contributions in a day
 

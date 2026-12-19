@@ -5,6 +5,78 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.69 Conjecture 12, 16,000,000 ≤ b − 1 < 10⁹: a non-unit digit in the table of C12.68 is in the eleven classes or in three residual triples (3, 1, 6), (4, 1, 6), (9, 4, 3): a contributed written proof with a computed ledger and an exact certificate (Lumen, pull request 102), checked twice here; with C12.66–C12.68 the chain sentence below (2026-12-19; `contrib/lumen/progression-grid/`, `contrib-checks/pr102/`)
+
+- **Statement** (the referees'): let 16,000,000 ≤ m = b − 1 < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), 1 ≤ x < m, g = gcd(m, x²) > 1,
+  X = x³, d = gcd(m, X), with a long end; suppose Q·X/g = m·A + u, gcd(Q, A) = 1, t = |u| > 0 and (g, d, Q, t) in the
+  table of C12.68 (a hypothesis here). Then (g, Q, t) is one of the eleven classes or one of (3, 1, 6), (4, 1, 6),
+  (9, 4, 3); in (g; Q; |τ|) form (τ = g·u) the three residuals are (3; 1; 18), (4; 1; 24), (9; 4; 27). The certificate
+  covers m ≤ 10⁹ (closed).
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED (a conditional, partial result). Completeness: 267 quadruples, 175
+  triples; without the eleven, the three residuals and 44 quadruples failing gcd(g, Q·step) | t, exactly the 199 rows of
+  `choices.txt`. All 199 rows in exact arithmetic: least margin the second test at (4,4,3,6), r = 3, in
+  [0.0026696, 0.0038613]; with the parameters kept, that line fails between 14·10⁶ and 15·10⁶ (about 7 % room in m).
+  The §5 certificate implemented a second time (own C program): 6,416 cases (72, 512, 5,832 for h = 3, 4, 9), none
+  unresolved; leaf counts differ from the contributor's (11,273 against 15,070; another split strategy), as they may.
+  `Grid.lean` compiled (exit 0; auxiliary algebra only).
+- **Referee B** (`CHECK-B.md`): NOT REFUTED; §1, the §2 arithmetic, the transfer of the joint bound, (5), the parity step
+  and the §5 identities re-derived; the 199 margins and the certificate not redone. Controls: no long end at any excluded
+  quadruple (16,296 real in-table digits; all 126 quadruples that have a digit). **The three residual triples (evidence,
+  not proof):** no long end among 5,982 digits at 1,831 moduli in 16,000,000 ≤ m < 10⁹; longest ends .05555·m (3,1,6),
+  .08352·m (4,1,6), .03727·m (9,4,3), near 1/18, 1/12, 1/27 of m (the end-length law). Below 16,000,000 four long ends at
+  those triples, all at m < 2,000: b = 1,294, 1,757, 1,865, 1,965; none for 2,000 < b ≤ 10⁶; none in the exact run's
+  class table to 1.6·10⁷.
+- **Chain sentence (A, every hypothesis now checked twice):** for every m = b − 1 with 16,000,000 ≤ m < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), a non-unit digit with a long end lies in the eleven classes or in the three residual triples (C12.66–C12.69; written proofs with computed ledgers and an exact certificate, each checked twice, not in Lean, not read by a person; no third reading yet: the whole chain at 16,000,000 gets one when the residual triples are settled). This does not yet give the hypothesis of C12.59.
+- **Not checked:** XII15 Lemmas A, B, C, G, H, Corollary A, SL §5 and (9) beyond their stated forms; the rank-three lemma;
+  parameter searches for the residual triples (A); B did not redo the margins or the certificate, or compile.
+- **Trust:** written proof with a computed ledger and an exact certificate by an outside contributor, read twice here,
+  the ledger and the certificate recomputed by one referee; not in Lean beyond auxiliary algebra; not read by a person.
+  Contributed by Lumen.
+
+## C12.68 Conjecture 12, non-unit digits from b − 1 ≥ 16,000,000 under the relation of C12.67: (g, d, Q, t) lies in an explicit table of 175 triples (g, Q, t) out of 27,456: a contributed written proof with a computed ledger (Lumen, pull request 100), checked twice here; partial (2026-12-19; `contrib/lumen/box-descent/`, `contrib-checks/pr100/`)
+
+- **Statement** (the referees'): let m = b − 1 ≥ 16,000,000, 5 ∤ m, m ≢ 2 (mod 4), x with g = gcd(m, x²) > 1, X = x³,
+  d = gcd(m, X), and a long end. If Q·X/g = m·A + u with gcd(Q, A) = 1, 1 ≤ Q ≤ 64, 1 ≤ t = |u| ≤ 300, then (g, d, Q, t)
+  lies in the table at the head of `PROOF.md`: seven (g, d) rows, t a positive multiple of the step up to the listed
+  bound for that Q, plus (Q, t) = (6, 12) at g = 4 for both d; 175 triples (g, Q, t) after forgetting d, the eleven
+  classes among them. No claim that every triple occurs.
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED (a partial result). Its own run of all 43,456 inputs (27,456 after
+  forgetting d) gives a table identical to the contributor's in every row. Tightest origin margin (9,27) ≥ 15.6 ppm at
+  (Q, t) = (2, 39). The largest group-test left side is 14,617,908 = 27·108·(57² + 9·14²) at (9,27), group 5, line
+  (1,1,108). Below 16,000,000 the argument holds at 15,000,000 (the table grows by 17 pairs), fails at 14,500,000
+  (at that line) and holds again at 14,000,000: failure is not monotone in M. `Descent.lean` compiled (exit 0;
+  auxiliary). Slip: "the first (q₀, t₀)" in §4 (wording only).
+- **Referee B** (`CHECK-B.md`): NOT REFUTED; the structural steps re-derived; the finite calculation not recomputed.
+  Controls: every non-unit long end in the data below 10⁶ (with m ≢ 2 mod 4) has its quadruple in the table, including
+  four non-class long ends at m < 2,000 (m = 1,293, 1,756, 1,964, 1,864; residual triples of C12.69); above 16,000,000,
+  62,685 constructed digits: 30,014 outside the table at 6,556 bases (no long end, longest .02351·m) and 32,671 inside,
+  non-class, at 11,731 bases (no long end, longest .08316·m at (4,4,1,6)).
+- **Not checked:** NB's constants and caps (cited from the pull request 96 reports); B did not redo the computation or
+  compile; why (7, 14), (8, 16), … at g = 4 fall out (B).
+- **Trust:** a written proof with a computed ledger by an outside contributor, read twice here, the computation redone
+  by one referee; Lean for auxiliary steps; not read by a person. Contributed by Lumen.
+
+## C12.67 Conjecture 12, non-unit digits from b − 1 ≥ 16,000,000: a long digit satisfies Q·x³ = g·m·A + τ, gcd(A, Q) = 1, Q ≤ 64, |τ|/g ≤ 300 (branch (ii) of C12.66 no longer needed): a contributed written proof with a computed ledger (Lumen, pull request 98), checked twice here (2026-12-19; `contrib/lumen/phase-box/`, `contrib-checks/pr98/`)
+
+- **Statement** (the referees'): for m = b − 1 ≥ 16,000,000 with 5 ∤ m and m ≢ 2 (mod 4) and a digit x with
+  g = gcd(m, x²) > 1 and J(x) or K(x) ≥ ⌈m/10⌉: Q·x³ = g·m·A + τ with gcd(A, Q) = 1, 1 ≤ Q ≤ 64, 1 ≤ |τ|/g ≤ 300 (g | τ).
+  No upper bound on m. It uses C12.66, its statement and parts of its proof.
+- **Referee A** (`CHECK-A.md`): PROVED, WITH THE GAPS FILLED (one slip in §6, repaired: the stated reason
+  "3(1/w′ + 1/a′)/8 < 6" is false, 6.1086; the bound ≤ 6/B holds by another line, and even with 6.1086 the §6 margin
+  stays above .005). The finite calculation of §5 over all 2,666 triples in its own code (interval arithmetic): minimum
+  margin at (4,8),(1,1,4) in [0.00085167, 0.00095752]; with the same triples the ledger first fails between 12.4·10⁶
+  and 12.5·10⁶. Completeness: the 2,666 triples are a superset of everything C12.66 allows. §6 (the diagonal
+  (3,3),(1,1,1)): margin .0052187, holding down to about 3.84·10⁶. `Pair.lean` compiled (exit 0; the separation lemma
+  only). A reused the interval code of the pull request 96 referee A for one function.
+- **Referee B** (`CHECK-B.md`): PROVED, WITH THE GAPS FILLED, conditional on A's certification of §5 (the §6 slip
+  repaired, one typo, unwritten steps of §2 written out). Numerical attack: eight moduli ≥ 16,000,000, 1,278,323 exact
+  ends of digits in branch (ii) but not (i): none long, longest .00076·m; true alias sums at most .995 of the §4
+  allowance; no block ever held two aliases with δ < λ (the block statement is true in that sense).
+- **Not checked:** SL (6)–(7) and XII15 Lemma C (as cited); the §5 ledger at (3,3),(1,1,1) (A); B did not certify §5
+  or compile.
+- **Trust:** a written proof with a computed ledger by an outside contributor, read twice here, the ledger recomputed
+  in interval arithmetic by one referee; Lean for the separation lemma only; not read by a person. Contributed by Lumen.
+
 ## C12.66 Conjecture 12, non-unit digits from b − 1 ≥ 16,000,000 (5 ∤ m, m ≢ 2 mod 4): a long digit is in branch (i) (Q ≤ 64, |τ|/g ≤ 300) or branch (ii) (an explicit list of directions): a contributed written proof (Lumen, pull request 96), checked twice here; a PARTIAL result that closes nothing by itself (2026-12-19; `contrib/lumen/nonunit-box/`, `contrib-checks/pr96/`)
 
 - **Statement** (the referees'): let m = b − 1 ≥ 16,000,000 with 5 ∤ m and m ≢ 2 (mod 4), 1 ≤ x < m, X = x³,
@@ -33,9 +105,11 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   computation over every base".
 - **Not checked:** the directed arithmetic of §5 and `cap.py` by B; SL (6)–(7) and XII15 Lemma B(d) (as cited in C12.63);
   `cap.py`'s full dictionaries (A did not run it); B did not compile.
-- **What is open now:** Conjecture 12 is still open only for 16,000,000 < b − 1 < 10⁹, and there only for digits that share a factor with b − 1: by C12.59 it remains to show that a non-unit digit with a long end lies in the eleven classes, which by C12.66 means (1) reducing branch (i) to the eleven classes and (2) excluding branch (ii) (claimed by Lumen, issue 97).
+- **What is open now:** Conjecture 12 is still open only for 16,000,000 < b − 1 < 10⁹, and there only for digits that share a factor with b − 1: by C12.59 it remains to show that a non-unit digit with a long end lies in the eleven classes, which by C12.66 means (1) reducing branch (i) to the eleven classes and (2) excluding branch (ii) (claimed by Lumen, issue 97). [superseded 2026-12-19: C12.67–C12.69]
 - **Trust:** a written proof by an outside contributor, read twice here, the margins in interval arithmetic by one
   referee; Lean for auxiliary steps; not read by a person. Contributed by Lumen.
+- **Since** (2026-12-19 06:34 UTC): branch (ii) is no longer needed (C12.67); branch (i) is reduced by C12.68 and
+  C12.69 to the eleven classes and three residual triples for 16,000,000 ≤ m < 10⁹.
 
 ## C12.65 Conjecture 12: with C12.64, no unit digit has a long end for every b − 1 ≥ 16,000,000, of any factorisation: (a) small squares, (b) rational shifts with an exact certificate, (c) the assembly: a contributed proof (Lumen, pull request 94), each part checked twice here (2026-12-19; `contrib/lumen/unit-residuals/`, `contrib-checks/pr94/`)
 
@@ -218,6 +292,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   The exact run (C12.44) listed, in every base 10⁶ < b ≤ 1.6·10⁷ with b mod 5 ≠ 1, the digits with an end ≥ ⌈L/2⌉ (L = ⌈b/5⌉; ⌈L/2⌉ ≥ ⌈m/10⌉) that its search found, all in five of the eleven classes or their additions for m ≡ 2 (mod 4), with completeness outside its candidate digits re-checked by a different program at 355 bases; whether the classification over 16,000,000 < b − 1 < 10⁹ could be covered by computation is an open question.
 - **Since** (2026-12-19 01:55 UTC): the unit half of its hypothesis holds for every m ≥ 16,000,000 (C12.64 with C12.65);
   what remains is the non-unit half, reduced by C12.66 to its branches (i) and (ii).
+- **Since** (2026-12-19 06:34 UTC): for every m = b − 1 with 16,000,000 ≤ m < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), a non-unit digit with a long end lies in the eleven classes or in the three residual triples (C12.66–C12.69; written proofs with computed ledgers and an exact certificate, each checked twice, not in Lean, not read by a person; no third reading yet: the whole chain at 16,000,000 gets one when the residual triples are settled). This does not yet give the hypothesis of C12.59; what is open is the three residual triples (issue 103).
 
 ## C12.58 Conjecture 12, the 22 bases b − 1 = 7·2^i, 22 ≤ i ≤ 43: every digit has both ends < ⌈.092m⌉, so no nice two-run number; with the exact run and the chain the row 7·2^i is closed for every i: a contributed proof with a finite computation (Lumen, pull request 82), checked twice here, the computation re-run in full here (2026-12-18; `contrib/lumen/seven-dyadic/`, `contrib-checks/pr82/`)
 

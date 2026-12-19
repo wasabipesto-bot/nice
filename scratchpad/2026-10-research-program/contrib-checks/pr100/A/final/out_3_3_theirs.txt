@@ -1,0 +1,17 @@
+g=3 d=3 M=16000000 main=[19000.0, 19000.0] loss=[64.0, 64.0] base=[3999.8, 4001.8] axis=[27.9, 41.8] tail=[1136.7, 1210.1] joint=[8895.0, 8895.0] mu=[4787.3, 4876.6] theta=0.000255 Cmax=0.000223 nexc=9
+W in [13746.2, 13835.6] ppm, mu* in [4851.2, 4940.6] ppm
+caps {(1, 1): 552, (1, 2): 270, (1, 3): 126, (1, 4): 14, (1, 5): 16, (1, 6): 28, (1, 7): 18, (1, 8): 4, (1, 10): 2, (1, 11): 1, (2, 1): 96, (2, 3): 16, (2, 5): 1, (2, 7): 1, (3, 1): 24, (3, 2): 10, (4, 1): 8, (4, 3): 1, (5, 1): 4, (5, 2): 1, (6, 1): 2, (7, 1): 1} sum 1196
+own kept == table: True own-only [] table-only []
+min margin (mu*-O-mu0) over pairs outside table: 364.263 ppm at (2, 18)
+pairs with undecided threshold (ppm lo,hi): [(1, 24, -0.4129685468429076, 88.91021349266349)] 1
+off computed 1196
+group (36, 145) pairs 4672 qm,tm 64 300 Omax ppm 76.0 surviving lines 7 largest left side 1841184 at (1, 1, 6) top3 [(1841184, 1, 1, 6), (1227456, 1, 1, 4), (1129824, 1, 2, 2)] fails 0 least slack of an eliminated line ppm 124.22 at (1, 1, 8)
+group (22, 84) pairs 1112 qm,tm 36 144 Omax ppm 217.0 surviving lines 16 largest left side 886464 at (1, 1, 12) top3 [(886464, 1, 1, 12), (812592, 1, 1, 11), (664848, 1, 1, 9)] fails 0 least slack of an eliminated line ppm 252.66 at (1, 1, 14)
+group (17, 68) pairs 242 qm,tm 22 84 Omax ppm 345.0 surviving lines 30 largest left side 694800 at (2, 1, 4) top3 [(694800, 2, 1, 4), (612576, 1, 1, 24), (561528, 1, 1, 22)] fails 0 least slack of an eliminated line ppm 158.36 at (1, 1, 26)
+group (14, 58) pairs 108 qm,tm 17 66 Omax ppm 456.3 surviving lines 42 largest left side 564084 at (1, 1, 36) top3 [(564084, 1, 1, 36), (532746, 1, 1, 34), (501408, 1, 1, 32)] fails 0 least slack of an eliminated line ppm 162.36 at (1, 1, 33)
+group (0, 0) pairs 250 qm,tm 14 57 Omax ppm 2487.0 surviving lines 132 largest left side 1312254 at (1, 1, 114) top3 [(1312254, 1, 1, 114), (1289232, 1, 1, 112), (1243188, 1, 1, 108)] fails 0 least slack of an eliminated line ppm 56.85 at (1, 2, 38)
+zero cases (counting r): 53 tuples [(1, 3, 2, 18), (1, 3, 3, 27), (1, 3, 4, 36), (1, 3, 6, 54), (1, 3, 7, 63), (1, 3, 8, 72), (1, 3, 9, 81), (1, 3, 11, 99), (1, 3, 12, 108), (1, 3, 13, 117), (1, 3, 14, 126), (1, 3, 16, 144), (3, 1, 9, 3)]
+zero survivors {}
+least zero-case slack ppm 689.78 at (1, 3, 2, 18, 2)
+least slack of an eliminated zero case ppm 689.78 at (1, 3, 2, 18, 2)
+final kept pairs 16 extra beyond origin set []

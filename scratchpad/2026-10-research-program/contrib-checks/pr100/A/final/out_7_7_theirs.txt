@@ -1,0 +1,15 @@
+g=7 d=7 M=16000000 main=[19000.0, 19000.0] loss=[195.0, 195.0] base=[2392.9, 2393.5] axis=[95.3, 108.1] tail=[775.5, 829.6] joint=[10472.1, 10472.1] mu=[5001.6, 5069.1] theta=0.000370 Cmax=0.000348 nexc=9
+W in [15668.8, 15736.2] ppm, mu* in [5196.6, 5264.1] ppm
+caps {(1, 1): 420, (1, 2): 20, (1, 3): 52, (1, 4): 4, (1, 5): 2, (1, 8): 1, (2, 1): 78, (2, 3): 5, (3, 1): 22, (4, 1): 8, (5, 1): 3, (6, 1): 1, (7, 1): 1} sum 617
+own kept == table: True own-only [] table-only []
+min margin (mu*-O-mu0) over pairs outside table: 415.146 ppm at (6, 14)
+pairs with undecided threshold (ppm lo,hi): [] 0
+off computed 617
+group (36, 145) pairs 1968 qm,tm 64 294 Omax ppm 104.6 surviving lines 3 largest left side 2417268 at (1, 1, 3) top3 [(2417268, 1, 1, 3), (1611512, 1, 1, 2), (805756, 1, 1, 1)] fails 0 least slack of an eliminated line ppm 1668.27 at (1, 1, 4)
+group (22, 84) pairs 456 qm,tm 36 140 Omax ppm 272.9 surviving lines 15 largest left side 3612672 at (1, 1, 18) top3 [(3612672, 1, 1, 18), (3211264, 1, 1, 16), (2809856, 1, 1, 14)] fails 0 least slack of an eliminated line ppm 273.58 at (1, 1, 17)
+group (17, 68) pairs 111 qm,tm 22 84 Omax ppm 461.2 surviving lines 20 largest left side 1754592 at (1, 1, 24) top3 [(1754592, 1, 1, 24), (1608376, 1, 1, 22), (1535268, 1, 1, 21)] fails 0 least slack of an eliminated line ppm 503.94 at (1, 1, 23)
+group (14, 58) pairs 41 qm,tm 17 63 Omax ppm 569.4 surviving lines 26 largest left side 1174432 at (1, 1, 28) top3 [(1174432, 1, 1, 28), (1132488, 1, 1, 27), (1090544, 1, 1, 26)] fails 0 least slack of an eliminated line ppm 215.10 at (1, 1, 29)
+group (0, 0) pairs 95 qm,tm 14 56 Omax ppm 2381.5 surviving lines 106 largest left side 3976056 at (1, 1, 126) top3 [(3976056, 1, 1, 126), (3723608, 1, 1, 118), (3692052, 1, 1, 117)] fails 0 least slack of an eliminated line ppm 80.05 at (1, 1, 123)
+zero cases (counting r): 0 tuples []
+zero survivors {}
+final kept pairs 17 extra beyond origin set []

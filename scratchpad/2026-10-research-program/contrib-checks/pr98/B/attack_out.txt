@@ -1,0 +1,101 @@
+=== 19891872 start 05:56:28
+SUMMARY m=19891872 E=1989188 T=994591
+row (4,8): digits 2280960  (i) 9450  (ii)env&~(i) 191018
+row (7,7): digits 760320  (i) 558  (ii)env&~(i) 87232
+row (9,27): digits 1520640  (i) 6696  (ii)env&~(i) 191796
+line-analysed digits 1176
+(ii)&~(i) digits 470046; ends computed 470046; long 0; longest end 14082 at x=17379633 = 0.000708 m
+worst true/bound ratio 0.97019 (true 0.000148) at x=16275175 line (1,-7) r=1
+lines analysed 5550 (r<=8: 4380, worst ratio among them 0.97019)
+largest true line 0.013230 (bound 0.013799) at x=6625474 line (1,-1) r=1
+worst ratio among true>1e-3: 0.95876 (true 0.013230) at x=6625474 (1,-1) r=1
+max #aliases with delta<lambda in a 32/g block: 1 ; max #large (A*sqrtD>.5) in a block: 1
+=== 19891872 end 06:02:24
+=== 16000632 start 06:02:24
+SUMMARY m=16000632 E=1600064 T=800029
+row (4,8): digits 2666736  (i) 3978  (ii)env&~(i) 2616
+row (8,8): digits 2666736  (i) 4644  (ii)env&~(i) 2736
+row (9,27): digits 1777824  (i) 2592  (ii)env&~(i) 1728
+line-analysed digits 142
+(ii)&~(i) digits 7080; ends computed 7080; long 0; longest end 10120 at x=7521494 = 0.000632 m
+worst true/bound ratio 0.96765 (true 0.000176) at x=2390612 line (1,7) r=1
+lines analysed 2259 (r<=8: 2160, worst ratio among them 0.96765)
+largest true line 0.000295 (bound 0.000821) at x=3846704 line (5,-1) r=1
+worst ratio among true>1e-3: 0.00000 (true 0.000000) at x=0 (0,0) r=0
+max #aliases with delta<lambda in a 32/g block: 1 ; max #large (A*sqrtD>.5) in a block: 1
+=== 16000632 end 06:03:08
+=== 20593188 start 06:03:08
+SUMMARY m=20593188 E=2059319 T=1029657
+row (4,4): digits 4561920  (i) 10530  (ii)env&~(i) 146628
+row (7,7): digits 760320  (i) 882  (ii)env&~(i) 61056
+row (9,9): digits 2280960  (i) 4734  (ii)env&~(i) 111302
+line-analysed digits 798
+(ii)&~(i) digits 318986; ends computed 159493; long 0; longest end 13849 at x=6853472 = 0.000673 m
+worst true/bound ratio 0.99293 (true 0.001984) at x=18020174 line (1,-4) r=1
+lines analysed 3739 (r<=8: 2948, worst ratio among them 0.99293)
+largest true line 0.013230 (bound 0.013341) at x=9895426 line (1,-1) r=1
+worst ratio among true>1e-3: 0.99293 (true 0.001984) at x=18020174 (1,-4) r=1
+max #aliases with delta<lambda in a 32/g block: 1 ; max #large (A*sqrtD>.5) in a block: 2
+=== 20593188 end 06:05:34
+=== 16000029 start 06:05:34
+SUMMARY m=16000029 E=1600003 T=799999
+row (9,9): digits 5333340  (i) 7852  (ii)env&~(i) 210
+line-analysed digits 11
+(ii)&~(i) digits 210; ends computed 210; long 0; longest end 8437 at x=4060239 = 0.000527 m
+worst true/bound ratio 0.94236 (true 0.005602) at x=1309566 line (1,1) r=1
+lines analysed 210 (r<=8: 210, worst ratio among them 0.94236)
+largest true line 0.005602 (bound 0.005945) at x=1309566 line (1,1) r=1
+worst ratio among true>1e-3: 0.94236 (true 0.005602) at x=1309566 (1,1) r=1
+max #aliases with delta<lambda in a 32/g block: 1 ; max #large (A*sqrtD>.5) in a block: 1
+=== 16000029 end 06:05:59
+=== 43046721 start 06:05:59
+SUMMARY m=43046721 E=4304673 T=2152334
+row (9,27): digits 9565938  (i) 5160  (ii)env&~(i) 95970
+line-analysed digits 1920
+(ii)&~(i) digits 95970; ends computed 95970; long 0; longest end 19907 at x=11929164 = 0.000462 m
+worst true/bound ratio 0.68541 (true 0.002382) at x=2117679 line (1,2) r=1
+lines analysed 2966 (r<=8: 1062, worst ratio among them 0.68541)
+largest true line 0.002382 (bound 0.003475) at x=2117679 line (1,2) r=1
+worst ratio among true>1e-3: 0.68541 (true 0.002382) at x=2117679 (1,2) r=1
+max #aliases with delta<lambda in a 32/g block: 1 ; max #large (A*sqrtD>.5) in a block: 2
+=== 43046721 end 06:08:24
+=== 161414428 start 06:08:24
+SUMMARY m=161414428 E=16141443 T=8070719
+row (4,4): digits 69177612  (i) 10158  (ii)env&~(i) 4952
+line-analysed digits 100
+(ii)&~(i) digits 4952; ends computed 4952; long 0; longest end 34135 at x=100424186 = 0.000211 m
+worst true/bound ratio 0.99347 (true 0.002164) at x=30077734 line (1,5) r=1
+lines analysed 754 (r<=8: 668, worst ratio among them 0.99347)
+largest true line 0.007253 (bound 0.007304) at x=49724240 line (1,-2) r=1
+worst ratio among true>1e-3: 0.99347 (true 0.002164) at x=30077734 (1,5) r=1
+max #aliases with delta<lambda in a 32/g block: 1 ; max #large (A*sqrtD>.5) in a block: 1
+=== 161414428 end 06:14:24
+=== 35243208 start 06:14:24
+SUMMARY m=35243208 E=3524321 T=1762158
+row (4,8): digits 4199040  (i) 12312  (ii)env&~(i) 94992
+row (7,7): digits 1399680  (i) 918  (ii)env&~(i) 45444
+row (8,8): digits 4199040  (i) 15876  (ii)env&~(i) 100312
+row (9,27): digits 2799360  (i) 11340  (ii)env&~(i) 126360
+line-analysed digits 918
+(ii)&~(i) digits 367108; ends computed 183554; long 0; longest end 18388 at x=25958206 = 0.000522 m
+worst true/bound ratio 0.97019 (true 0.000148) at x=12815719 line (1,-7) r=1
+lines analysed 4506 (r<=8: 3596, worst ratio among them 0.97019)
+largest true line 0.013230 (bound 0.013799) at x=8696378 line (1,-1) r=1
+worst ratio among true>1e-3: 0.96701 (true 0.001989) at x=387292 (1,-2) r=1
+max #aliases with delta<lambda in a 32/g block: 1 ; max #large (A*sqrtD>.5) in a block: 1
+=== 35243208 end 06:18:05
+=== 16744728 start 06:18:05
+SUMMARY m=16744728 E=1674473 T=837234
+row (3,3): digits 1843200  (i) 2556  (ii)env&~(i) 64922
+row (4,8): digits 1843200  (i) 3978  (ii)env&~(i) 118790
+row (7,7): digits 614400  (i) 780  (ii)env&~(i) 68342
+row (8,8): digits 1843200  (i) 3168  (ii)env&~(i) 104964
+line-analysed digits 893
+(ii)&~(i) digits 357018; ends computed 357018; long 0; longest end 12682 at x=13562465 = 0.000757 m
+worst true/bound ratio 0.99486 (true 0.005587) at x=1858035 line (1,-3) r=1
+lines analysed 4304 (r<=8: 3410, worst ratio among them 0.99486)
+largest true line 0.013230 (bound 0.013799) at x=253706 line (1,-1) r=1
+worst ratio among true>1e-3: 0.99486 (true 0.005587) at x=1858035 (1,-3) r=1
+max #aliases with delta<lambda in a 32/g block: 1 ; max #large (A*sqrtD>.5) in a block: 9
+=== 16744728 end 06:22:01
+ALLDONE
