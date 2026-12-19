@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0, ".")
+from rig import *
+rec158 = sorted(tuple(map(int, l.split())) for l in open("classes158.txt"))
+rec49 = sorted(tuple(map(int, l.split())) for l in open("classes49.txt"))
+a = lists(3700000, AL, lambda s: None); b = lists(7875024, AL, lambda s: None); c = lists(44184955, AL, lambda s: None)
+print("3.7M 3!|x == classes158:", sorted(a["3!|x"]) == rec158)
+print("3.7M 3|x:", a["3|x"])
+print("7875024 3!|x == classes49:", sorted(b["3!|x"]) == rec49)
+print("7875024 3|x:", b["3|x"])
+print("M3 3|x:", c["3|x"]); print("M3 3!|x:", c["3!|x"])
