@@ -297,7 +297,7 @@ between 5.3 and 44.2 million rest on computations of this program that were run 
 (update 13:11 UTC: both parts have now been run a second time in full by an independent program, with
 identical results, `PUSH24/XII13/rangeA2/REPORT.md` and `PUSH24/XII13/bridge2/REPORT.md`; and the
 thresholds of that proof, which had been computed in floating point, were recomputed in rigorous interval
-arithmetic at 13:26 UTC: all on the safe side, `PUSH24/XII13/thresholds2/REPORT.md`); everything below 16,000,000 rests on the one cluster run with partial
+arithmetic at 13:19 UTC: all on the safe side, `PUSH24/XII13/thresholds2/REPORT.md`); everything below 16,000,000 rests on the one cluster run with partial
 re-runs; three of the computed ledgers were recomputed by one referee only.
 
 - **Default (what happens if you say nothing):** it is published in the public repository with exactly that

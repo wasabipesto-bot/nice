@@ -3,7 +3,7 @@
 **Recorded by the director from the verifier's returned text** (the harness had declined the verifier's writes
 of its two earlier report files, so it returned this one as text; the wording below is the verifier's, lightly
 arranged; the programs and outputs in this directory are the verifier's own). Time of recording: 2026-12-19
-13:26 UTC.
+13:19 UTC.
 
 ## Verdict
 
