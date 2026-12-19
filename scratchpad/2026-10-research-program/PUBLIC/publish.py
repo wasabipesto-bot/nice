@@ -197,7 +197,6 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F12B/scratch-12b-snapshot/", "F12B/BRIEF-LEG.md",
                     "F12C/scratch-12c-snapshot/", "F12C/BRIEF-LEG.md", "F12C/ASSESSMENT.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
-                    "PUSH24/XII13/rangeA2/",   # second run of range A by an independent program, in progress since 2026-12-19 12:41 UTC
                                         "contrib-checks/BRIEF-CHECK.md",
                     # readings and designs in progress since 2026-12-15 02:50 (remove each when its report is in and read):
                     

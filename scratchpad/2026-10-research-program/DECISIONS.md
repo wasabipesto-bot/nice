@@ -294,8 +294,9 @@ step was checked by at least two independent AI referees, most computed parts we
 referee with its own program, and the whole chain was read a third time as one argument. **It is not in Lean as a whole and no
 person has read it.** Weakest inputs, named in the public status: bases with b − 1 = 3·prime and the prime
 between 5.3 and 44.2 million rest on computations of this program that were run once and only sample-checked
-(for the part up to 10.8 million a full second run started 12:41 UTC, `PUSH24/XII13/rangeA2/`; the part from
-10.8 to 44.2 million has none yet); everything below 16,000,000 rests on the one cluster run with partial
+(update 12:57 UTC: the part up to 10.8 million has now been run a second time in full by an independent
+program, identical at every base, `PUSH24/XII13/rangeA2/REPORT.md`; the part from 10.8 to 44.2 million has no
+second run yet); everything below 16,000,000 rests on the one cluster run with partial
 re-runs; three of the computed ledgers were recomputed by one referee only.
 
 - **Default (what happens if you say nothing):** it is published in the public repository with exactly that
