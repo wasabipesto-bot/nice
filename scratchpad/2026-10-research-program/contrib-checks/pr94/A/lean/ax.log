@@ -1,0 +1,7 @@
+'Lumen.Residual.lift' depends on axioms: [propext, Quot.sound]
+'Lumen.Residual.cell' depends on axioms: [propext]
+'Lumen.Residual.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Residual.shift' depends on axioms: [propext, Quot.sound]
+'Lumen.Residual.stable' depends on axioms: [propext, Quot.sound]
+'Lumen.Residual.binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Residual.locate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-18 19:19 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-19 01:55 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -16,16 +16,19 @@ Updated 2026-12-18 19:19 UTC. To work on an item of section 2 or 3, first open a
   `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count: done 2026-12-16 (C1.1: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.
-- **(d) Conjecture 12, a finite list of unit directions near the 16M boundary (item 2(t)): claimed (issue 91, the
-  contributor Lumen).** [Earlier claims here, delivered 2026-12-18: issue 63 (the class (4; 2; 16)), C12.47; issue 75
+- **(d) Conjecture 12, excluding branch (ii) of C12.66 (item 2(d)): claimed (issue 97, the contributor Lumen,
+  acknowledged).** Also Lumen's and still open: issue 95, the box for the cube alone (not delivered; C12.66 is the
+  partial result). [Delivered 2026-12-19: issue 91 (a finite list of unit directions near the 16M boundary), C12.64;
+  issue 93, C12.65.] [Earlier claims here, delivered 2026-12-18: issue 63 (the class (4; 2; 16)), C12.47; issue 75
   (weighted divisor ranks and a lower Corollary 12 cutoff), C12.54, C12.55; issue 83 (unit exceptions at the exact-run
   boundary and wider diagonal denominators), C12.60; issues 85, 87, 89, C12.61–C12.63.]
-- **(e) Under check here:** nothing at the moment. The third reading of the chain at 10⁹ is done: holds as recorded
+- **(e) Under check here:** nothing at the moment. The chain at 16,000,000 (C12.64, C12.65 and the non-unit half) will
+  be read as one argument when the non-unit half is in. The third reading of the chain at 10⁹ is done: holds as recorded
   (`contrib-checks/pr88/CHECK-C.md`, 2026-12-18). The third reading at
   9·10¹² is done (`contrib-checks/pr76/CHECK-C.md`). The third reading of the whole chain at 10¹⁴ (C12.53 (S3)) is done:
   no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC). The third reading of pull request 60's analytic inputs is done (C12.45,
-  checked three times). Pull requests 46 to 90 are checked and recorded (C12.35 to C12.63). Issues 39, 41, 43, 45, 47,
-  49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87 and 89 were delivered and are closed.
+  checked three times). Pull requests 46 to 96 are checked and recorded (C12.35 to C12.66). Issues 39, 41, 43, 45, 47,
+  49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91 and 93 were delivered and are closed; issue 95 stays open.
 - **(f) Conjecture 12, the layer above Theorem S: done as far as Corollary 12** (`PUSH24/XII16/`, C12.43: no nice
   two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times). Nothing further is in
   progress on it here. Theorem S itself: `PUSH24/XII15/` (C12.42). [2026-12-18: carried down to 10¹⁴ by contributed
@@ -154,6 +157,12 @@ Updated 2026-12-18 19:19 UTC. To work on an item of section 2 or 3, first open a
 - **Conjecture 12 from 10⁹** (contributed by Lumen, pull request 90, checked twice here: `contrib-checks/pr90/`): non-unit
   digits in the eleven classes from 10⁹ and the synthesis: no nice two-run number for every b − 1 ≥ 10⁹ (C12.63; contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here; the two ledgers that decide the cutoff were recomputed in exact arithmetic by one referee each, and the tightest of them holds by 1.6 %; a third reading then read the chain at 10⁹ as one argument and recomputed both ledgers a second time in exact arithmetic (`contrib-checks/pr88/CHECK-C.md`, 2026-12-18 19:43 UTC: holds as recorded, no gap; worst ratio of the unit ledger in [0.98001, 0.98406] over all 354 cases, of the non-unit ledger at most 0.91853); pieces in Lean, not the chain; not read by a human.)
   (`contrib/lumen/spaced-lifts/`).
+- **Conjecture 12, unit digits from 16,000,000** (contributed by Lumen, pull requests 92 and 94, each part checked twice
+  here: `contrib-checks/pr92/`, `contrib-checks/pr94/`): a necessary condition (C12.64) and the residual cases with an
+  exact certificate (C12.65): for every m = b − 1 ≥ 16,000,000, of any factorisation, no unit digit has a long end (C12.64 with C12.65; written proof with a computed ledger and an exact certificate, each part checked twice, the ledger of pull request 92 recomputed by one referee, the certificate run by the contributor and by one referee; not in Lean; not read by a person; no third reading yet: the chain at 16,000,000 will be read as one argument when the non-unit half is in) (`contrib/lumen/unit-list/`, `contrib/lumen/unit-residuals/`).
+- **Conjecture 12, the non-unit box from 16,000,000** (contributed by Lumen, pull request 96, checked twice here:
+  `contrib-checks/pr96/`): a long non-unit digit is in branch (i) or (ii); a partial result that closes nothing by itself
+  (`contrib/lumen/nonunit-box/`; C12.66).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -201,7 +210,10 @@ Updated 2026-12-18 19:19 UTC. To work on an item of section 2 or 3, first open a
   [superseded 2026-12-18: C12.63, next sentences.] **Since 2026-12-18 (evening) from 10⁹** (C12.63: contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here; the two ledgers that decide the cutoff were recomputed in exact arithmetic by one referee each, and the tightest of them holds by 1.6 %; a third reading then read the chain at 10⁹ as one argument and recomputed both ledgers a second time in exact arithmetic (`contrib-checks/pr88/CHECK-C.md`, 2026-12-18 19:43 UTC: holds as recorded, no gap; worst ratio of the unit ledger in [0.98001, 0.98406] over all 354 cases, of the non-unit ledger at most 0.91853); pieces in Lean, not the chain; not read by a human.)
   **The one remaining problem** (C12.59, unchanged, now of interest for 16,000,000 < m < 10⁹): the classification of long ends (no unit digit with an end ≥ ⌈m/10⌉; long non-unit digits only in the eleven classes) for 16,000,000 < b − 1 < 10⁹; if it
   holds, there is no nice two-run number in that range. It is proved from 10⁹ (C12.62, C12.63 (i)). The exact run (C12.44) listed, in every base 10⁶ < b ≤ 1.6·10⁷ with b mod 5 ≠ 1, the digits with an end ≥ ⌈L/2⌉ (L = ⌈b/5⌉; ⌈L/2⌉ ≥ ⌈m/10⌉) that its search found, all in five of the eleven classes or their additions for m ≡ 2 (mod 4), with completeness outside its candidate digits re-checked by a different program at 355 bases; whether the classification over 16,000,000 < b − 1 < 10⁹ could be covered by computation is an open question.
-  A lower cutoff by proof is a route (item (t); claimed: issue 91). Also wanted: Lean for the chain; a human reading. [The older list follows, superseded 2026-12-18:
+  A lower cutoff by proof is a route (item (t); claimed: issue 91). Also wanted: Lean for the chain; a human reading.
+  [2026-12-19: the unit half is done: for every m = b − 1 ≥ 16,000,000, of any factorisation, no unit digit has a long end (C12.64 with C12.65; written proof with a computed ledger and an exact certificate, each part checked twice, the ledger of pull request 92 recomputed by one referee, the certificate run by the contributor and by one referee; not in Lean; not read by a person; no third reading yet: the chain at 16,000,000 will be read as one argument when the non-unit half is in).] **What is open now:** Conjecture 12 is still open only for 16,000,000 < b − 1 < 10⁹, and there only for digits that share a factor with b − 1: by C12.59 it remains to show that a non-unit digit with a long end lies in the eleven classes, which by C12.66 means (1) reducing branch (i) to the eleven classes and (2) excluding branch (ii) (claimed by Lumen, issue 97).
+  Referees' planning estimates (not results): a direct exact computation over what remains is not within reach as it
+  stands (`contrib-checks/pr96/CHECK-A.md`, `CHECK-B.md`). [The older list follows, superseded 2026-12-18:
   C12.53.] Open: the
   gap 16,000,000 < b − 1 < 2·10¹⁷ (outside the settled families and rows;
   10^5,592,406 in Lean), and the heavy-smooth family above 2·10¹⁷ (since 2026-12-18 only its members with a cofactor prime
@@ -277,7 +289,8 @@ Updated 2026-12-18 19:19 UTC. To work on an item of section 2 or 3, first open a
   10¹⁴; C12.53). Further: weighted divisor ranks and a lower cutoff, claimed (issue 75, section 1(d)) [delivered
   2026-12-18: C12.54 and C12.55, cutoff 9·10¹²]. Further: unit exceptions at the exact-run boundary and wider diagonal
   denominators, claimed (issue 83, section 1(d)) [delivered 2026-12-18: C12.60–C12.63, cutoff 10⁹]. Further: a finite
-  list of unit directions near the 16M boundary, claimed (issue 91, section 1(d)).]
+  list of unit directions near the 16M boundary, claimed (issue 91, section 1(d)) [delivered 2026-12-19: C12.64, C12.65:
+  no long unit digit from 16,000,000].]
 
 ## 3. Wanted because it is independent
 

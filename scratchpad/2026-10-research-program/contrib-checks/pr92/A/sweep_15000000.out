@@ -1,0 +1,26 @@
+M 15000000 S [0.005163998, 0.005163998] b0 [0.000288676, 0.000288676] u [1.261052052, 1.261052052] H1 [3.879889064, 3.879889064] K [1.059150372, 1.059150372] Y [0.202642421, 0.202642421]
+C (baseline+axes) ppm [6815, 6815]  tails E ppm [857, 857]  n_ax 356
+small 0 O ppm [15937, 15937]
+  pass 1 W ppm [5724, 5724] mu ppm [3397, 3397] D 324 pairs 18
+    layers+tails ppm [3551, 3551]  determinant ppm [10365, 10365]
+  pass 2 W ppm [3551, 3551] mu ppm [5570, 5570] D 126 pairs 14
+    layers+tails ppm [2433, 2433]  determinant ppm [4969, 4969]
+  pass 3 W ppm [2433, 2433] mu ppm [6689, 6689] D 80 pairs 13
+    layers+tails ppm [1892, 1892]  determinant ppm [3262, 3262]
+  pass 4 W ppm [1892, 1892] mu ppm [7229, 7229] D 72 pairs 12
+    layers+tails ppm [1787, 1787]  determinant ppm [2934, 2934]
+  pass 5 W ppm [1787, 1787] mu ppm [7334, 7334] D 72 pairs 12
+  final caps {(1, 1): 42, (1, 2): 30, (1, 3): 24, (1, 4): 16, (1, 5): 12, (1, 6): 8, (1, 7): 5, (1, 8): 4, (1, 9): 2, (1, 10): 1, (2, 1): 2, (2, 3): 1}  other end: {(1, 1): 42, (1, 2): 30, (1, 3): 24, (1, 4): 16, (1, 5): 12, (1, 6): 8, (1, 7): 5, (1, 8): 4, (1, 9): 2, (1, 10): 1, (2, 1): 2, (2, 3): 1}
+phase L,N 1 1 cases 541 worst r,u0 38 21 ratio ppm [942024, 942024] OK
+phase L,N 1 2 cases 277 worst r,u0 30 7 ratio ppm [752152, 752152] OK
+phase L,N 1 3 cases 179 worst r,u0 24 11 ratio ppm [688235, 688235] OK
+phase L,N 1 4 cases 79 worst r,u0 11 6 ratio ppm [918865, 918865] OK
+phase L,N 1 5 cases 45 worst r,u0 12 5 ratio ppm [548732, 548732] OK
+phase L,N 1 6 cases 22 worst r,u0 1 0 ratio ppm [987960, 987960] OK
+phase L,N 1 7 cases 10 worst r,u0 1 0 ratio ppm [912502, 912502] OK
+phase L,N 1 8 cases 6 worst r,u0 1 0 ratio ppm [830048, 830048] OK
+phase L,N 1 9 cases 2 worst r,u0 1 0 ratio ppm [843990, 843990] OK
+phase L,N 1 10 cases 1 worst r,u0 1 0 ratio ppm [670783, 670783] OK
+phase L,N 2 1 cases 2 worst r,u0 2 1 ratio ppm [415283, 415283] OK
+phase L,N 2 3 cases 1 worst r,u0 1 0 ratio ppm [413634, 413634] OK
+phase cases 1165 worst (1, 6, 1, 0) ratio [0.9879609, 0.9879609]

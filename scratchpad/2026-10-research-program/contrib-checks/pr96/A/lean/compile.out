@@ -1,0 +1,18 @@
+=== start 2026-12-19T00:28:37Z avail 14 GB load 3.91
+'Lumen.PrimeCharge.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.PrimeCharge.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.PrimeCharge.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Charge exit 0
+Lumen.PrimeCharge.det : ∀ (q R i j k l : ℤ), q ∣ i + j * R → q ∣ k + l * R → q ∣ i * l - k * j
+@Lumen.PrimeCharge.charge : ∀ {α β : Type} (directions : Finset α) (powers : Finset β) (mass : β → ℝ) (slope : α → ℝ)
+  (hit : α → β → ℝ) (extra : β → ℝ) (θ : ℝ),
+  (∀ q ∈ powers, 0 ≤ mass q) →
+    (∀ q ∈ powers, ∑ i ∈ directions, slope i * hit i q ≤ θ + extra q) →
+      ∑ i ∈ directions, slope i * ∑ q ∈ powers, hit i q * mass q ≤
+        θ * ∑ q ∈ powers, mass q + ∑ q ∈ powers, extra q * mass q
+Lumen.PrimeCharge.excess : ∀ (x c s : ℝ), max 0 (x - s) ≤ max 0 (c - s) + max 0 (x - c)
+'Lumen.PrimeCharge.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.PrimeCharge.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.PrimeCharge.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== AxCheck exit 0
+=== end 2026-12-19T00:28:54Z

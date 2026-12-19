@@ -1,0 +1,15 @@
+M 15000000 S [0.005163998, 0.005163998] b0 [0.000288676, 0.000288676] u [1.261052052, 1.261052052] H1 [3.879889064, 3.879889064] K [1.059150372, 1.059150372] Y [0.202642421, 0.202642421]
+C (baseline+axes) ppm [6815, 6815]  tails E ppm [857, 857]  n_ax 356
+small 1 O ppm [11666, 11666]
+  W ppm [2209, 2209]  mu ppm [2641, 2641]
+  surcharge ppm [995, 995]
+  cube cap {(1, 1): 279}  (other end of interval: {(1, 1): 279} )
+  alt pairs 37 resultant bound 44118 < M
+small 8 O ppm [11666, 11666]
+  W ppm [2845, 2845]  mu ppm [2005, 2005]
+  surcharge ppm [1007, 1007]
+Traceback (most recent call last):
+  File "/home/claude/research/contrib-check-pr92-a/ledger.py", line 280, in <module>
+    assert ex.hi < Fr(1, 1000)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError

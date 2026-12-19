@@ -5,6 +5,89 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.66 Conjecture 12, non-unit digits from b − 1 ≥ 16,000,000 (5 ∤ m, m ≢ 2 mod 4): a long digit is in branch (i) (Q ≤ 64, |τ|/g ≤ 300) or branch (ii) (an explicit list of directions): a contributed written proof (Lumen, pull request 96), checked twice here; a PARTIAL result that closes nothing by itself (2026-12-19; `contrib/lumen/nonunit-box/`, `contrib-checks/pr96/`)
+
+- **Statement** (the referees'): let m = b − 1 ≥ 16,000,000 with 5 ∤ m and m ≢ 2 (mod 4), 1 ≤ x < m, X = x³,
+  g = gcd(m, x²) > 1, d = gcd(m, X), Z = m/d. Then (g, d) is one of (3,3), (4,4), (4,8), (7,7), (8,8), (9,9), (9,27). If
+  J(x) or K(x) ≥ ⌈m/10⌉, then (i) Q·X = g·m·A + τ with gcd(Q, A) = 1, 1 ≤ Q ≤ 64, 1 ≤ |τ|/g ≤ 300, or (ii) for a listed
+  coprime (l, |n|) with l ≤ 7, |n| ≤ 8 and either sign of n, r = Z/gcd(Z, l + nR) is at most the row's cap (all caps
+  ≤ 340). The eleven classes lie in branch (i) (Q ≤ 3, |τ|/g ≤ 8).
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED (a partial result). The seven margins μ in fixed-point interval
+  arithmetic (millionths): (3,3) [4787.3, 4876.6], (4,4) [4558.1, 4635.4], (4,8) [2897.1, 3002.9], (7,7) [5001.6, 5069.1],
+  (8,8) [5010.2, 5075.9], (9,9) [5931.8, 5994.0], (9,27) [2019.9, 2108.9]; the smallest, row (9,27), is ≥ 0.0020199
+  (the contributor's printed 0.002009); with these parameters the rows fail only near 5.6–10.9·10⁶. A's own caps
+  (with its lower bound on μ) are the same as or tighter than the stated ones; with the contributor's printed μ the
+  largest r per row is 222, 256, 336, 210, 198, 142, 276 against the stated 222, 260, 340, 210, 198, 142, 276, so the
+  stated caps hold as upper caps. `Charge.lean` compiled (exit 0, the contributor's pin; auxiliary steps only: the
+  determinant divisibility, the interchange of sums, the positive-part excess). Slip: "B = 32 or 64" (128 and 256 also
+  listed in `price.py`, inadmissible, no effect).
+- **Referee B** (`CHECK-B.md`): PROVED, WITH THE GAPS FILLED (three, none changes the statement: the reduction keeps
+  |τ|/g ≤ 300; α(kP) = √gcd(k, r)·α(P) needs gcd(Z/G, (L + nR)/G) = 1; the exceptional box charge is at the clip),
+  conditional on the directed arithmetic of §5 and `cap.py` (A's part). Adversarial test of (3): largest ratio 0.436.
+  Controls: all 46,319 distinct non-unit digits with a long end below 10⁶ and all 932,898 E lines of the exact run (by its
+  class table) are in branch (i). Above 16,000,000, at six moduli (its table; one sentence of the report says five),
+  exact ends of every digit in the (ii) envelope and not in (i), 1,360,586 digits: no long end, longest 0.00067·m.
+- **Planning measurements (referees' estimates, not results):** A: roughly 10³–10⁴ candidates per row and base, about
+  10¹²–10¹³ candidate digits over the gap; checking each exactly "does not look within reach". B: about 3·10⁵ core-hours
+  for branch (ii) alone at 1.0–1.7 ms per digit (M4), with the per-base counts of its table; "not within reach as a direct
+  computation over every base".
+- **Not checked:** the directed arithmetic of §5 and `cap.py` by B; SL (6)–(7) and XII15 Lemma B(d) (as cited in C12.63);
+  `cap.py`'s full dictionaries (A did not run it); B did not compile.
+- **What is open now:** Conjecture 12 is still open only for 16,000,000 < b − 1 < 10⁹, and there only for digits that share a factor with b − 1: by C12.59 it remains to show that a non-unit digit with a long end lies in the eleven classes, which by C12.66 means (1) reducing branch (i) to the eleven classes and (2) excluding branch (ii) (claimed by Lumen, issue 97).
+- **Trust:** a written proof by an outside contributor, read twice here, the margins in interval arithmetic by one
+  referee; Lean for auxiliary steps; not read by a person. Contributed by Lumen.
+
+## C12.65 Conjecture 12: with C12.64, no unit digit has a long end for every b − 1 ≥ 16,000,000, of any factorisation: (a) small squares, (b) rational shifts with an exact certificate, (c) the assembly: a contributed proof (Lumen, pull request 94), each part checked twice here (2026-12-19; `contrib/lumen/unit-residuals/`, `contrib-checks/pr94/`)
+
+- **(a) Small squares** (statement of both referees): for m ≥ 16,000,000, a unit x with x² ≡ d (mod m), 1 ≤ |d| ≤ 5, and
+  m‖x³/m‖ ≥ 21 has J(x), K(x) < ⌈m/10⌉. A and B: PROVED AS STATED. Margin at m = 16,000,000: ≥ 0.0019589 (A, exact
+  rationals; first failure near 8.72·10⁶), +0.001929 at t₀ = 21 (B); at that m, t₀ ≥ 16 would already suffice (both).
+- **(b) Rational shifts:** for m ≥ 16,000,000, a unit x, Z ∈ {±1, ±2}, h = m/gcd(m, x − Z): both ends are short if
+  |Z| = 1 and h ≤ 100; |Z| = 1, h ≤ 231 and x³ ≡ Z³; |Z| = 2 and h ≤ 64; or |Z| = 2, h ≤ 159 and x³ ≡ Z³. A: PROVED, WITH
+  ONE-LINE GAPS FILLED (six, none changes the statement). B: NOT REFUTED (coordinates, grouping and tests re-derived;
+  the certificate's logic read; not re-run). Closed by (A's report): |Z| = 1, h = 1 (x = ±1) by XII15 Lemma T; |Z| = 1,
+  2 ≤ h ≤ 9 by C12.60 (size condition at most 14,108,672); every other row for 16,000,000 ≤ m < 10⁹, including x = 2 and
+  x = m − 2, by the exact certificate; rows with h > 1 and h | u by (a); m ≥ 10⁹ by C12.62.
+- **The certificate, run twice:** referee A implemented it again with its own C program (exact 128-bit interval
+  arithmetic) and ran all rows: rows 68,027,880, rows sent to (a) 1,092,528, shift bits 4,657,183,832, unresolved 0 — the
+  same as the contributor's run. The refinement counts differ, as they may (other k lists, integer bisection, exact
+  member tests): bits needing refinement 146,391 (contributor) against 141,734 (A); interval nodes 3,365,551 against
+  4,753,186.
+- **(c) Assembly:** IF C12.64 holds THEN no unit digit has a long end for any m ≥ 16,000,000: correct as a conditional
+  (A and B, case by case).
+- **Recorded consequence of C12.64 + C12.65:** for every m = b − 1 ≥ 16,000,000, of any factorisation, no unit digit has a long end (C12.64 with C12.65; written proof with a computed ledger and an exact certificate, each part checked twice, the ledger of pull request 92 recomputed by one referee, the certificate run by the contributor and by one referee; not in Lean; not read by a person; no third reading yet: the chain at 16,000,000 will be read as one argument when the non-unit half is in).
+- **Controls:** A: 119 real (m, x) against the definitions, 0 failures. B: 64,598 digits at 27 moduli from 16·10⁶ to
+  10⁹, exact ends: no long end, longest 6.41·10⁻⁴·m in the claim's rows.
+- **Lean:** `Coordinates.lean` compiled by A against this program's packages (not the author's pin), exit 0; seven local
+  identities only (`lift`, `cell`, `address`, `shift`, `stable`, `binomial`, `locate`).
+- **Not checked:** C12.64, C12.60, C12.62 and XII15 Lemmas A–C, T beyond their stated forms; B did not re-run the
+  certificate or compile; the contributed programs (not run).
+- **Trust:** written proof with a computed ledger and an exact certificate, each part checked twice; not in Lean; not
+  read by a person. Contributed by Lumen.
+
+## C12.64 Conjecture 12, unit digits from b − 1 ≥ 16,000,000: a necessary condition for a long end (a short list of shapes): a contributed written proof with a computed ledger (Lumen, pull request 92), checked twice here (2026-12-19; `contrib/lumen/unit-list/`, `contrib-checks/pr92/`)
+
+- **Statement** (the referees'): for m = b − 1 ≥ 16,000,000 (any factorisation) and a unit x with J(x) or K(x) ≥ ⌈m/10⌉,
+  with t₀ = m‖x³/m‖ and H_Z = m/gcd(m, x − Z): if t₀ ≤ 20, x³ ≡ Z³ (mod m) for a Z ∈ {±1, ±2} and H_Z ≤ 231 (|Z| = 1) or
+  ≤ 159 (|Z| = 2); if t₀ ≥ 21, x² ≡ ±N (mod m) for some 1 ≤ N ≤ 5, or H_Z ≤ 100 for a Z = ±1, or H_Z ≤ 64 for a Z = ±2.
+  A necessary condition only.
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED; the whole ledger recomputed in interval arithmetic (865 phase cases,
+  same caps and D sequence): worst ratio [0.975012, 0.975013] (line (1,6), r = 1, u₀ = 0; claimed ≤ .975107). With the caps
+  allowed to move, the argument closes at 14,200,000 and first fails at about 14,100,000. Sharpenings: t₀ ∈ {1, 8} in the
+  first case, and gcd(H_Z, 10) = 1; the 100 and 64 are upper caps: the same ledger proves the second case with 36 and 15
+  (thin at 36). **Referee B** (`CHECK-B.md`): NOT REFUTED; every structural step re-derived (spacing lemma, row
+  maximisation, §3 tails, §4 surcharge, r = H_Z, gcd(r, 10) = 1, §§5–7 coherence and exhaustiveness); caps 231, 159 and
+  the §5 caps reproduced; the numerical ledger not redone. Controls: the row DP against exhaustive subsets (4,024
+  instances) and real gcd rows (18,138 pairs), 0 mismatches; below 16,000,000 unit long ends stop at m = 900 (all-digit
+  run m ≤ 4,000); above, 26,592 digits at 15 moduli: no long end, longest unit end 0.000736·m.
+- **Lean:** `Spacing.lean` compiled by A (exit 0); it proves the pair and triple gap bounds only.
+- **Planning (B; moot since C12.65):** the unit list has about 130–280 digits per open base, ≈ 6·10⁴–1.3·10⁵ core-hours
+  for an exact check over the gap.
+- **Not checked:** the author's brute-force controls (A); the ledger by B; TL §3 (8)–(10) as used in §6 by B; B did not
+  compile.
+- **Trust:** a written proof with a computed ledger by an outside contributor, read twice here, the ledger recomputed by
+  one referee; not in Lean beyond the gap bounds; not read by a person. Closed with C12.65. Contributed by Lumen.
+
 ## C12.63 Conjecture 12: no nice two-run number in any base with b − 1 ≥ 10⁹; (i) the non-unit classification from 10⁹ and (ii) the synthesis there: a contributed written proof with a finite calculation and a conditional synthesis (Lumen, pull request 90), checked twice here; supersedes C12.55 in range (2026-12-18; `contrib/lumen/spaced-lifts/`, `contrib-checks/pr90/`)
 
 - **(i) Theorem** (the referees' statement): let m = b − 1 ≥ 10⁹ with 5 ∤ m and m ≢ 2 (mod 4), 1 ≤ x < m,
@@ -63,6 +146,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   exact arithmetic by one referee; Lean for three algebraic identities; no human has read it. A third reading with a
   second exact recomputation started 2026-12-18 19:18 UTC (`contrib-checks/pr88/CHECK-C.md` when in). Contributed by
   Lumen.
+- **Since** (2026-12-19 01:55 UTC): extended down to 16,000,000 by C12.64 with C12.65.
 
 ## C12.61 Conjecture 12: the classification from b − 1 ≥ 4·10¹⁰ (non-units in the eleven classes without C12.60; no long unit digit, five diagonal cases through C12.60): a contributed written proof (Lumen, pull request 86), checked twice here; with C12.59 and C12.55 no nice two-run number from 4·10¹⁰ (superseded in range by C12.63, kept as an independent route) (2026-12-18; `contrib/lumen/short-direction/`, `contrib-checks/pr86/`)
 
@@ -132,6 +216,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   derived by two referees independently; no human has read it.
 - **Since** (2026-12-18 19:19 UTC): unchanged; with C12.62 and C12.63 (i) its range of interest is now 16,000,000 < m < 10⁹.
   The exact run (C12.44) listed, in every base 10⁶ < b ≤ 1.6·10⁷ with b mod 5 ≠ 1, the digits with an end ≥ ⌈L/2⌉ (L = ⌈b/5⌉; ⌈L/2⌉ ≥ ⌈m/10⌉) that its search found, all in five of the eleven classes or their additions for m ≡ 2 (mod 4), with completeness outside its candidate digits re-checked by a different program at 355 bases; whether the classification over 16,000,000 < b − 1 < 10⁹ could be covered by computation is an open question.
+- **Since** (2026-12-19 01:55 UTC): the unit half of its hypothesis holds for every m ≥ 16,000,000 (C12.64 with C12.65);
+  what remains is the non-unit half, reduced by C12.66 to its branches (i) and (ii).
 
 ## C12.58 Conjecture 12, the 22 bases b − 1 = 7·2^i, 22 ≤ i ≤ 43: every digit has both ends < ⌈.092m⌉, so no nice two-run number; with the exact run and the chain the row 7·2^i is closed for every i: a contributed proof with a finite computation (Lumen, pull request 82), checked twice here, the computation re-run in full here (2026-12-18; `contrib/lumen/seven-dyadic/`, `contrib-checks/pr82/`)
 

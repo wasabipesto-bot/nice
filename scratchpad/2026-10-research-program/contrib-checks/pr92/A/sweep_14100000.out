@@ -1,0 +1,29 @@
+M 14100000 S [0.005326259, 0.005326259] b0 [0.000297746, 0.000297746] u [1.261052052, 1.261052052] H1 [3.879889064, 3.879889064] K [1.059150390, 1.059150390] Y [0.202642425, 0.202642425]
+C (baseline+axes) ppm [7029, 7029]  tails E ppm [871, 871]  n_ax 356
+small 0 O ppm [15937, 15937]
+  pass 1 W ppm [5801, 5801] mu ppm [3106, 3106] D 396 pairs 23
+    layers+tails ppm [3725, 3725]  determinant ppm [12265, 12265]
+  pass 2 W ppm [3725, 3725] mu ppm [5182, 5182] D 144 pairs 14
+    layers+tails ppm [2661, 2661]  determinant ppm [5750, 5750]
+  pass 3 W ppm [2661, 2661] mu ppm [6246, 6246] D 96 pairs 13
+    layers+tails ppm [2151, 2151]  determinant ppm [4008, 4008]
+  pass 4 W ppm [2151, 2151] mu ppm [6756, 6756] D 80 pairs 13
+    layers+tails ppm [1931, 1931]  determinant ppm [3365, 3365]
+  pass 5 W ppm [1931, 1931] mu ppm [6976, 6976] D 72 pairs 13
+    layers+tails ppm [1824, 1824]  determinant ppm [3027, 3027]
+  pass 6 W ppm [1824, 1824] mu ppm [7083, 7083] D 72 pairs 13
+  final caps {(1, 1): 48, (1, 2): 36, (1, 3): 24, (1, 4): 18, (1, 5): 12, (1, 6): 9, (1, 7): 6, (1, 8): 4, (1, 9): 3, (1, 10): 2, (1, 11): 1, (2, 1): 2, (2, 3): 1}  other end: {(1, 1): 48, (1, 2): 36, (1, 3): 24, (1, 4): 18, (1, 5): 12, (1, 6): 9, (1, 7): 6, (1, 8): 4, (1, 9): 3, (1, 10): 2, (1, 11): 1, (2, 1): 2, (2, 3): 1}
+phase L,N 1 1 cases 711 worst r,u0 38 21 ratio ppm [958814, 958814] OK
+phase L,N 1 2 cases 395 worst r,u0 32 31 ratio ppm [893709, 893709] OK
+phase L,N 1 3 cases 179 worst r,u0 24 11 ratio ppm [714426, 714426] OK
+phase L,N 1 4 cases 101 worst r,u0 12 7 ratio ppm [935656, 935656] OK
+phase L,N 1 5 cases 45 worst r,u0 12 5 ratio ppm [566549, 566549] OK
+phase L,N 1 6 cases 28 worst r,u0 1 0 ratio ppm [1000937, 1000937] FAIL
+phase L,N 1 7 cases 12 worst r,u0 1 0 ratio ppm [925479, 925479] OK
+phase L,N 1 8 cases 6 worst r,u0 1 0 ratio ppm [843025, 843025] OK
+phase L,N 1 9 cases 4 worst r,u0 1 0 ratio ppm [856967, 856967] OK
+phase L,N 1 10 cases 2 worst r,u0 1 0 ratio ppm [683760, 683760] OK
+phase L,N 1 11 cases 1 worst r,u0 1 0 ratio ppm [628383, 628383] OK
+phase L,N 2 1 cases 2 worst r,u0 2 1 ratio ppm [428300, 428300] OK
+phase L,N 2 3 cases 1 worst r,u0 1 0 ratio ppm [426614, 426614] OK
+phase cases 1487 worst (1, 6, 1, 0) ratio [1.0009379, 1.0009379]

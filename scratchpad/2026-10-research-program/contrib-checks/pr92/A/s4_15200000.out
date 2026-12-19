@@ -1,0 +1,17 @@
+M 15200000 S [0.005129912, 0.005129912] b0 [0.000286770, 0.000286770] u [1.261052052, 1.261052052] H1 [3.879889064, 3.879889064] K [1.059150368, 1.059150368] Y [0.202642421, 0.202642421]
+C (baseline+axes) ppm [6770, 6770]  tails E ppm [854, 854]  n_ax 356
+small 1 O ppm [11666, 11666]
+  W ppm [2199, 2199]  mu ppm [2696, 2696]
+  surcharge ppm [992, 992]
+  (sweep: surcharge taken at its computed value, .001 rounding holds )
+  cube cap {(1, 1): 273}  (other end of interval: {(1, 1): 273} )
+  alt pairs 34 resultant bound 41040 < M
+small 8 O ppm [11666, 11666]
+  W ppm [2833, 2833]  mu ppm [2062, 2062]
+  surcharge ppm [1003, 1003]
+  (sweep: surcharge taken at its computed value, .001 rounding FAILS )
+  cube cap {(1, 4): 193}  (other end of interval: {(1, 4): 193} )
+  alt pairs 45 resultant bound 148200 < M
+small 20 O ppm [11666, 11666]
+  W ppm [3452, 3452]  mu ppm [1443, 1443]
+  alt pairs 39 resultant bound 505260 < M
