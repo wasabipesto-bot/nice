@@ -197,6 +197,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F12B/scratch-12b-snapshot/", "F12B/BRIEF-LEG.md",
                     "F12C/scratch-12c-snapshot/", "F12C/BRIEF-LEG.md", "F12C/ASSESSMENT.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
+                    "contrib-checks/pr108/", "contrib-checks/pr110/", "contrib-checks/pr112/", "contrib-checks/pr114/",   # merged 2026-12-19 23:47 UTC; referees start after the reset of 2026-12-20 14:00 UTC
                                         "contrib-checks/BRIEF-CHECK.md",
                     # readings and designs in progress since 2026-12-15 02:50 (remove each when its report is in and read):
                     
