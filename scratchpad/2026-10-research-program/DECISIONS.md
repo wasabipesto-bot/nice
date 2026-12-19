@@ -283,6 +283,34 @@ not read by a human; no explicit k-nice number is produced". Dan's page does not
   2026, and his page repeats one sentence about conjecture 4 that the consistency pass of 2026-12-12 corrected
   here: the number of passing pairs exceeds what an ideal join needs, not the search's present overlap join).
 
+## 14. Conjecture 12 is recorded as settled in every base: anything you want done differently? (new 2026-12-19 12:42 UTC)
+
+On 2026-12-19 the last step came in and was checked: conjecture 12 (the only nice root made of two constant runs
+of digits is 69 in base 10) is recorded as settled in every base (`EXPERIMENTS.md` C12.72; the reading of the whole
+argument `contrib-checks/pr104/CHECK-C.md`). What it is: an exact computation for b ≤ 16,000,000 (the cluster
+run you submitted) and, above that, a written proof with computed parts. Most of the mathematics above
+16,000,000 is by the contributor Lumen (pull requests 60 to 106) on top of this program's own proofs. Every
+step was checked by at least two independent AI referees, most computed parts were re-run in full by one
+referee with its own program, and the whole chain was read a third time as one argument. **It is not in Lean as a whole and no
+person has read it.** Weakest inputs, named in the public status: bases with b − 1 = 3·prime and the prime
+between 5.3 and 44.2 million rest on computations of this program that were run once and only sample-checked
+(for the part up to 10.8 million a full second run started 12:41 UTC, `PUSH24/XII13/rangeA2/`; the part from
+10.8 to 44.2 million has none yet); everything below 16,000,000 rests on the one cluster run with partial
+re-runs; three of the computed ledgers were recomputed by one referee only.
+
+- **Default (what happens if you say nothing):** it is published in the public repository with exactly that
+  label. The second run of the weak input is recorded when it ends, and the label is corrected the same hour
+  if it disagrees. After Sunday's reset the first line of the next plan is an assessment of putting the chain
+  into Lean (size first, then a go or no-go), as I said on 2026-12-18. Nothing is sent to Dan, nothing is
+  submitted to his site, nothing is posted on Manifold.
+- **Options that are yours:** (a) tell Dan or submit it to his site: his market on the conjectures resolves
+  whatever is unresolved as NO at the end of 2026, and resolution goes by submissions to him; he has so far
+  picked up results from the public repository by himself (conjecture 5 on 2026-12-13), so he may do so again
+  without anyone telling him; if you want it submitted, a submission would have to say plainly that the proof
+  is checked by AI referees only. (b) answer the tag on Manifold. (c) hold the public label at "claimed, in
+  checking" until the second run of the weak input is in, or until a person has read it. (d) ask for a
+  reading by a person. My recommendation: leave the default, and decide (a) yourself before 31 December.
+
 ## What happens next if you say nothing
 
 1. Pull request #286 stays a draft. I watch its CI, fix a red check with a new commit and say so, answer review

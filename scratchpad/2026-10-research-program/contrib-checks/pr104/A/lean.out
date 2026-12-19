@@ -1,0 +1,99 @@
+419e1d12d131fb91545a73dfed9f21b4513da500fff1d719bb0da57f87e6bd22  src/Ax.lean
+ac4187c26c1f352c90bab3aa4ac14dc5d02a0ff95fcee4216131cddd504c94f4  src/Integral.lean
+9e0bc564bbbdd7330f53b14a65b3d0fbcc8d988afdf7d7949a4cbfff51a17d80  src/Nine.lean
+d987019d0221f72bfe4bf75c076cb4d8a0993c3c51b718514d711ddeaa9747ad  src/Scaled.lean
+679716bb62bc568a60284062db085309d6462eb47d4ee821c6445b9f7defaa7a  src/Small.lean
+670c89028149bb4e4a1b92beaf44fd9219a989f3fc730abf158fb059b792e45b  src/Translate.lean
+65f47402ef2dd6236cbccb881e0385ec6ac871011341e5a16c3b5a7190a476d3  src/Wall.lean
+=== Nine start 12:06:04 avail_GB 14
+'Lumen.HeavyNine.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.HeavyNine.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.HeavyNine.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Nine exit 0 12:06:21
+=== Wall start 12:06:21 avail_GB 14
+'Lumen.Wall.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.left_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_halfTerm' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_far' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.double_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Wall exit 0 12:06:25
+=== Scaled start 12:06:25 avail_GB 14
+'Lumen.SixClasses.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Scaled exit 0 12:06:29
+=== Translate start 12:06:29 avail_GB 14
+'Lumen.Translates.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Translates.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Translates.small_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Translate exit 0 12:06:35
+=== Integral start 12:06:35 avail_GB 14
+'Lumen.ThreeResiduals.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Integral exit 0 12:06:41
+=== Small start 12:06:41 avail_GB 14
+'Lumen.ThreeResiduals.translate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.shortTranslate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Small exit 0 12:06:45
+=== Ax start 12:06:45 avail_GB 14
+Lumen.ThreeResiduals.placed : ∀ (m X q D g H B t z w c a : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          0 < q →
+            q * X = m * B + g * t →
+              g ∣ 2 * B →
+                2 * t * z = 1 + H * w →
+                  5 ≤ c →
+                    c % 2 = 1 →
+                      2 * (c + 2) ^ 2 ≤ H →
+                        4 * |t| * (m + 1) ≤ c * m →
+                          500 * (H + 6 * c * q * D) < 49 * m →
+                            ∃ i j,
+                              a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ Lumen.Wall.digit m X i = Lumen.Wall.digit m X j
+Lumen.ThreeResiduals.translate8 : ∀ (m X A e H R z w a : ℤ),
+  X = 4 * m * A + 24 * e →
+    e = 1 ∨ e = -1 →
+      m = 8 * R * H →
+        61 ≤ H →
+          6 * z = 1 + H * w →
+            144 ≤ R →
+              ¬R ∣ 3 * H →
+                ∃ l,
+                  a ≤ l ∧
+                    l < l + 2 * R ∧
+                      12 * (l + 2 * R - a) < m ∧ Lumen.HeavyNine.Z m X l = Lumen.HeavyNine.Z m X (l + 2 * R)
+Lumen.ThreeResiduals.shortTranslate8 : ∀ (m X A e H R z w a : ℤ),
+  X = 4 * m * A + 24 * e →
+    e = 1 ∨ e = -1 →
+      m = 8 * R * H →
+        7 ≤ H →
+          6 * z = 1 + H * w →
+            144 ≤ R →
+              H ≤ 60 →
+                16000000 < m →
+                  ∃ l,
+                    a ≤ l ∧
+                      l < l + 2 * R ∧
+                        12 * (l + 2 * R - a) < m ∧ Lumen.HeavyNine.Z m X l = Lumen.HeavyNine.Z m X (l + 2 * R)
+def Lumen.Wall.digit : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.Wall.raw m X k / Lumen.Wall.scale m % (m + 1)
+def Lumen.Wall.raw : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => (m + 1) * Lumen.Wall.phase m X k
+def Lumen.Wall.phase : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => X * (m ^ 2 * k * (k - 1) + 2 * m * k + 2)
+def Lumen.Wall.scale : ℤ → ℤ :=
+fun m => 2 * m ^ 3
+def Lumen.HeavyNine.Z : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.HeavyNine.raw m X k / (2 * m ^ 3) % (m + 1)
+def Lumen.HeavyNine.raw : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => (m + 1) * X * (m ^ 2 * k * (k - 1) + 2 * m * k + 2)
+'Lumen.ThreeResiduals.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.translate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.shortTranslate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Ax exit 0 12:06:47
+=== all done

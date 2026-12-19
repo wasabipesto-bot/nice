@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-19 06:34 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-19 12:44 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -16,19 +16,19 @@ Updated 2026-12-19 06:34 UTC. To work on an item of section 2 or 3, first open a
   `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count: done 2026-12-16 (C1.1: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.
-- **(d) Conjecture 12, the three residual triples (3, 1, 6), (4, 1, 6), (9, 4, 3) for 16,000,000 < b − 1 < 10⁹ (item
-  2(d)): claimed (issue 103, the contributor Lumen, acknowledged).** Also Lumen's and still open: issue 99 (partly
-  delivered, C12.68). [Delivered 2026-12-19: issues 95 and 97, C12.67; issue 101, C12.69.] [Delivered 2026-12-19: issue 91 (a finite list of unit directions near the 16M boundary), C12.64;
-  issue 93, C12.65.] [Earlier claims here, delivered 2026-12-18: issue 63 (the class (4; 2; 16)), C12.47; issue 75
-  (weighted divisor ranks and a lower Corollary 12 cutoff), C12.54, C12.55; issue 83 (unit exceptions at the exact-run
-  boundary and wider diagonal denominators), C12.60; issues 85, 87, 89, C12.61–C12.63.]
-- **(e) Under check here:** nothing at the moment. The chain at 16,000,000 (C12.64–C12.69) will be read as one argument
-  when the residual triples are settled. The third reading of the chain at 10⁹ is done: holds as recorded
+- **(d) Conjecture 12: done 2026-12-19 (C12.72: settled; the only nice two-run root in any base is 69 in base 10;
+  a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above 16,000,000 run by their authors and, except range A of C12.16 and the bridge of C12.16 (sampled), re-run in full by a referee's own program; the chain read a third time as one argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; parts in Lean (the lemmas named in the entries, and separately every b ≥ 10^5,592,406 + 1); not in Lean as a whole; not read by a person).** Issues 99, 103 and 105 delivered and closed (C12.68–C12.71); items 2(d) and 2(t) leave this section
+  as done. **Claimed: item 2(a), the individual bound (O8) for primes P₀(8) ≤ P < 200,000,000 (issue 107, the
+  contributor Lumen, acknowledged).** **In progress here:** a full second run of C12.16's range A by an independent
+  program (started 2026-12-19 12:41 UTC, `PUSH24/XII13/rangeA2/`).
+  [Earlier text of this item, superseded 2026-12-19: (d) Conjecture 12, the three residual triples (3, 1, 6), (4, 1, 6), (9, 4, 3) for 16,000,000 < b − 1 < 10⁹ (item 2(d)): claimed (issue 103, the contributor Lumen, acknowledged). Also Lumen's and still open: issue 99 (partly delivered, C12.68). [Delivered 2026-12-19: issues 95 and 97, C12.67; issue 101, C12.69.] [Delivered 2026-12-19: issue 91 (a finite list of unit directions near the 16M boundary), C12.64; issue 93, C12.65.] [Earlier claims here, delivered 2026-12-18: issue 63 (the class (4; 2; 16)), C12.47; issue 75 (weighted divisor ranks and a lower Corollary 12 cutoff), C12.54, C12.55; issue 83 (unit exceptions at the exact-run boundary and wider diagonal denominators), C12.60; issues 85, 87, 89, C12.61–C12.63.]]
+- **(e) Under check here:** nothing at the moment. The chain in the gap was read a third time as one argument (`contrib-checks/pr104/CHECK-C.md`, 2026-12-19: it holds
+  as stated). The third reading of the chain at 10⁹ is done: holds as recorded
   (`contrib-checks/pr88/CHECK-C.md`, 2026-12-18). The third reading at
   9·10¹² is done (`contrib-checks/pr76/CHECK-C.md`). The third reading of the whole chain at 10¹⁴ (C12.53 (S3)) is done:
   no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC). The third reading of pull request 60's analytic inputs is done (C12.45,
-  checked three times). Pull requests 46 to 102 are checked and recorded (C12.35 to C12.69). Issues 39, 41, 43, 45, 47,
-  49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97 and 101 were delivered and are closed; issue 99 stays open (partly delivered).
+  checked three times). Pull requests 46 to 106 are checked and recorded (C12.35 to C12.72). Issues 39, 41, 43, 45, 47,
+  49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103 and 105 were delivered and are closed.
 - **(f) Conjecture 12, the layer above Theorem S: done as far as Corollary 12** (`PUSH24/XII16/`, C12.43: no nice
   two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times). Nothing further is in
   progress on it here. Theorem S itself: `PUSH24/XII15/` (C12.42). [2026-12-18: carried down to 10¹⁴ by contributed
@@ -170,7 +170,7 @@ Updated 2026-12-19 06:34 UTC. To work on an item of section 2 or 3, first open a
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
-- **(a) Conjecture 12, b − 1 = 8·prime: (O8) below 200,000,000.** No nice two-run number for every prime P ≥ 2,000,000
+- **(a) Conjecture 12, b − 1 = 8·prime: (O8) below 200,000,000.** [Claimed 2026-12-19: issue 107, Lumen, section 1(d).] No nice two-run number for every prime P ≥ 2,000,000
   (contributed: C12.30 from 2·10⁸ with (O8), C12.34 from 2·10⁶, pairs only); the primes P < 2,000,000 are inside the
   exact run to 16,000,000, merged on 2026-12-16 (C12.44): b − 1 = 8P is closed for every prime. Open: the
   individual-digit bound (O8) of `PUSH24/XII14/PROOF.md` §6 for P₀(8) ≈ 1.89·10⁶ ≤ P < 2·10⁸, no longer needed for
@@ -202,7 +202,7 @@ Updated 2026-12-19 06:34 UTC. To work on an item of section 2 or 3, first open a
   (β′) 3^f·W, (γ′) 2^e·3^f·H of C12.43 (Corollary 12, Proposition L′) with m₆ = m/(2^{v₂(m)}·3^{v₃(m)}) between 2 and
   10,560; and smooth bases in general below 2·10¹⁷. [superseded 2026-12-18: C12.53, which closes these cells from 10¹⁴ with
   C12.47 ((4; 2; 16)), C12.48 (g = 9) and C12.49 (7·2^i)]
-- **(d) Conjecture 12, the finite range.** A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
+- **(d) Conjecture 12, the finite range.** [Done 2026-12-19: C12.72, conjecture 12 settled; section 1(d).] A lower threshold: done in this form (contributed, C12.26: b − 1 ≥ 10^72,000, in
   writing), and since 2026-12-16 from 2·10¹⁷ outside the heavy-smooth family (C12.43, written, checked three times), and every base ≤ 16,000,000 by computation (C12.44). **Since 2026-12-18 from 10¹⁴** (C12.53: contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ as one argument found no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC: every leaf of the case tree has exactly one closing statement, each input used inside its range; tightest inequality, the diagonal exclusion at Q = 1, r = 5 at 10¹⁴, holds by at least 1.8 % in exact arithmetic); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.)
   [superseded 2026-12-18: C12.55, C12.59, next sentences] **The remaining problem is the range 16,000,000 < b − 1 < 10¹⁴.** Exact computation cannot cover it: the cost grows
   about like b^1.6 per base and there are about 10¹⁴ bases; a lower cutoff by proof is the route (item (t), claimed:
@@ -216,7 +216,8 @@ Updated 2026-12-19 06:34 UTC. To work on an item of section 2 or 3, first open a
   holds, there is no nice two-run number in that range. It is proved from 10⁹ (C12.62, C12.63 (i)). The exact run (C12.44) listed, in every base 10⁶ < b ≤ 1.6·10⁷ with b mod 5 ≠ 1, the digits with an end ≥ ⌈L/2⌉ (L = ⌈b/5⌉; ⌈L/2⌉ ≥ ⌈m/10⌉) that its search found, all in five of the eleven classes or their additions for m ≡ 2 (mod 4), with completeness outside its candidate digits re-checked by a different program at 355 bases; whether the classification over 16,000,000 < b − 1 < 10⁹ could be covered by computation is an open question.
   A lower cutoff by proof is a route (item (t); claimed: issue 91). Also wanted: Lean for the chain; a human reading.
   [2026-12-19: the unit half is done: for every m = b − 1 ≥ 16,000,000, of any factorisation, no unit digit has a long end (C12.64 with C12.65; written proof with a computed ledger and an exact certificate, each part checked twice, the ledger of pull request 92 recomputed by one referee, the certificate run by the contributor and by one referee; not in Lean; not read by a person; no third reading yet: the chain at 16,000,000 will be read as one argument when the non-unit half is in).] **What is open now:** Conjecture 12 is still open only for 16,000,000 < b − 1 < 10⁹, and there only for digits that share a factor with b − 1: by C12.59 it remains to show that a non-unit digit with a long end lies in the eleven classes, which by C12.66 means (1) reducing branch (i) to the eleven classes and (2) excluding branch (ii) (claimed by Lumen, issue 97). [superseded 2026-12-19: C12.67–C12.69]
-  [2026-12-19, later] With C12.66–C12.69: for every m = b − 1 with 16,000,000 ≤ m < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), a non-unit digit with a long end lies in the eleven classes or in the three residual triples (C12.66–C12.69; written proofs with computed ledgers and an exact certificate, each checked twice, not in Lean, not read by a person; no third reading yet: the whole chain at 16,000,000 gets one when the residual triples are settled). This does not yet give the hypothesis of C12.59. **What is open now:** Conjecture 12 is open only for 16,000,000 < b − 1 < 10⁹, and there only through three residual families of digits, (g, Q, t) = (3, 1, 6), (4, 1, 6), (9, 4, 3) (in (g; Q; |τ|) form (3; 1; 18), (4; 1; 24), (9; 4; 27)): either they are shown to have no long end in that range, or the reduction C12.59 is extended to them (claimed by Lumen, issue 103). Evidence, not proof: the referees' exact computations found no long end at those triples in the range (5,982 digits at 1,831 moduli).
+  [2026-12-19, later] With C12.66–C12.69: for every m = b − 1 with 16,000,000 ≤ m < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), a non-unit digit with a long end lies in the eleven classes or in the three residual triples (C12.66–C12.69; written proofs with computed ledgers and an exact certificate, each checked twice, not in Lean, not read by a person; no third reading yet: the whole chain at 16,000,000 gets one when the residual triples are settled). This does not yet give the hypothesis of C12.59. **What is open now:** Conjecture 12 is open only for 16,000,000 < b − 1 < 10⁹, and there only through three residual families of digits, (g, Q, t) = (3, 1, 6), (4, 1, 6), (9, 4, 3) (in (g; Q; |τ|) form (3; 1; 18), (4; 1; 24), (9; 4; 27)): either they are shown to have no long end in that range, or the reduction C12.59 is extended to them (claimed by Lumen, issue 103). Evidence, not proof: the referees' exact computations found no long end at those triples in the range (5,982 digits at 1,831 moduli). [superseded 2026-12-19: C12.70–C12.72, conjecture 12 settled]
+  **[2026-12-19] Done:** **Settled (2026-12-19): the only nice root made of two constant runs of digits is 69 in base 10** (C12.72). Evidence: a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above 16,000,000 run by their authors and, except range A of C12.16 and the bridge of C12.16 (sampled), re-run in full by a referee's own program; the chain read a third time as one argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; parts in Lean (the lemmas named in the entries, and separately every b ≥ 10^5,592,406 + 1); not in Lean as a whole; not read by a person. The mathematics above 16,000,000 is mostly by the contributor Lumen (pull requests 60–106) on top of this program's XII-series. Weakest inputs: (i) C12.16 for b − 1 = 3P rests, for 5,333,334 ≤ P ≤ 10,819,335, on its range A, one run of this program's prober verified on samples by separate code (a full second run by an independent program was started 2026-12-19 12:41 UTC, `PUSH24/XII13/rangeA2/`, not yet in), and, for 10,819,336 ≤ P < 44,184,955, on its bridge and a second computation, one run each, audited by sample (no second run yet); (ii) below 16,000,000 everything rests on the exact run C12.44, one cluster run with partial re-runs by a second program (355 bases with all digits, 600 bases on every reported value), with C12.1, C12.7, C12.9, C12.27 below 10⁶; (iii) the ledgers of C12.64, C12.66 and C12.67 were each recomputed by one referee only (the third reading re-did the tightest line of C12.69 and the bound of C12.68, not those).
   Referees' planning estimates (not results): a direct exact computation over what remains is not within reach as it
   stands (`contrib-checks/pr96/CHECK-A.md`, `CHECK-B.md`). [The older list follows, superseded 2026-12-18:
   C12.53.] Open: the
@@ -289,7 +290,7 @@ Updated 2026-12-19 06:34 UTC. To work on an item of section 2 or 3, first open a
 - **(s) A Lean formalisation of the walls** of `PUSH24/XII16/` (they are elementary: Lemmas 1–3, Proposition 4). [done
   2026-12-18 for Lemmas 1–3, Proposition 4 and its two tests, integer form: C12.52, contributed, Lean, statements audited by
   one referee. Still in writing: the rational reading of the integer statements, Corollary 5, Propositions 6, 7, §§4–8.]
-- **(t) Sharper thresholds for Corollary 12:** the 2·10¹⁷ comes only from the unit-digit half of Theorem S; the walls
+- **(t) Sharper thresholds for Corollary 12:** [Done 2026-12-19 for conjecture 12: C12.72.] the 2·10¹⁷ comes only from the unit-digit half of Theorem S; the walls
   need only 10¹⁰ (Theorem L₀ from 1.02·10¹⁰). [2026-12-18: the lower cutoff is now 10¹⁴ (C12.50 from 10¹⁶, C12.51 from
   10¹⁴; C12.53). Further: weighted divisor ranks and a lower cutoff, claimed (issue 75, section 1(d)) [delivered
   2026-12-18: C12.54 and C12.55, cutoff 9·10¹²]. Further: unit exceptions at the exact-run boundary and wider diagonal
@@ -297,6 +298,12 @@ Updated 2026-12-19 06:34 UTC. To work on an item of section 2 or 3, first open a
   list of unit directions near the 16M boundary, claimed (issue 91, section 1(d)) [delivered 2026-12-19: C12.64, C12.65:
   no long unit digit from 16,000,000].] [2026-12-19: non-unit digits from 16,000,000 to 10⁹ reduced to the eleven classes and
   three residual triples (C12.67–C12.69); the residual triples claimed (issue 103, section 1(d)).]
+
+- **(u) A Lean proof of the whole chain for conjecture 12** (C12.72 and its inputs; today only every b ≥
+  10^5,592,406 + 1 and local lemmas are in Lean). Unclaimed.
+- **(v) A reading of the proof of conjecture 12 by a person.** Unclaimed.
+- **(w) Third recomputations of the ledgers of C12.64, C12.66 and C12.67** (each recomputed by one referee only).
+  Unclaimed.
 
 ## 3. Wanted because it is independent
 

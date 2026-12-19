@@ -1,0 +1,72 @@
+start 12:00:11
+shortTranslate8 H=7 R=285715 m=16000040 A=3789938 e=-1: worst (l+2R-a)/m = 0.03584 (< 1/12 = .08333 needed), failures 0
+shortTranslate8 H=11 R=181819 m=16000072 A=12890127 e=-1: worst (l+2R-a)/m = 0.02283 (< 1/12 = .08333 needed), failures 0
+shortTranslate8 H=13 R=153847 m=16000088 A=2156391 e=1: worst (l+2R-a)/m = 0.01932 (< 1/12 = .08333 needed), failures 0
+shortTranslate8 H=17 R=117648 m=16000128 A=7012118 e=1: worst (l+2R-a)/m = 0.01479 (< 1/12 = .08333 needed), failures 0
+shortTranslate8 H=19 R=105264 m=16000128 A=-9119533 e=-1: worst (l+2R-a)/m = 0.01324 (< 1/12 = .08333 needed), failures 0
+shortTranslate8 H=29 R=68966 m=16000112 A=-73765 e=1: worst (l+2R-a)/m = 0.00868 (< 1/12 = .08333 needed), failures 0
+shortTranslate8 H=49 R=40817 m=16000264 A=-672754 e=-1: worst (l+2R-a)/m = 0.00515 (< 1/12 = .08333 needed), failures 0
+shortTranslate8 H=59 R=33899 m=16000328 A=2799856 e=1: worst (l+2R-a)/m = 0.00429 (< 1/12 = .08333 needed), failures 0
+short exit 0 12:00:47
+real m=16160691 (3*P*P' (3,1,6)): 2 residual digits; W=1583748, E=1616070
+  ok (3, 1, 6) x=5467911 e=-1: longest injective run in [-2W,2W) 4641 (0.00029 m) < W; run from -1 down 2891 (0.00018 m), from 0 up 3503 (0.00022 m)
+  ok (3, 1, 6) x=10692780 e=1: longest injective run in [-2W,2W) 4641 (0.00029 m) < W; run from -1 down 3505 (0.00022 m), from 0 up 2871 (0.00018 m)
+real m=16328667 (3*P^2 (3,1,6)): 2 residual digits; W=1600210, E=1632867
+  ok (3, 1, 6) x=2640315 e=-1: longest injective run in [-2W,2W) 6998 (0.00043 m) < W; run from -1 down 4275 (0.00026 m), from 0 up 2723 (0.00017 m)
+  ok (3, 1, 6) x=13688352 e=1: longest injective run in [-2W,2W) 6998 (0.00043 m) < W; run from -1 down 3154 (0.00019 m), from 0 up 3844 (0.00024 m)
+real m=16000149 (3*11*P (3,1,6)): 2 residual digits; W=1568015, E=1600015
+  ok (3, 1, 6) x=10305795 e=-1: longest injective run in [-2W,2W) 242442 (0.01515 m) < W; run from -1 down 211360 (0.01321 m), from 0 up 31082 (0.00194 m)
+  ok (3, 1, 6) x=5694354 e=1: longest injective run in [-2W,2W) 242442 (0.01515 m) < W; run from -1 down 161008 (0.01006 m), from 0 up 81424 (0.00509 m)
+real m=16817877 (9*P*P' (9,4,3)): 2 residual digits; W=1648152, E=1681788
+  ok (9, 4, 3) x=12694737 e=1: longest injective run in [-2W,2W) 6852 (0.00041 m) < W; run from -1 down 6254 (0.00037 m), from 0 up 5607 (0.00033 m)
+  ok (9, 4, 3) x=4123140 e=-1: longest injective run in [-2W,2W) 6852 (0.00041 m) < W; run from -1 down 5609 (0.00033 m), from 0 up 5803 (0.00035 m)
+real m=16001073 (9*11*P (9,4,3)): 2 residual digits; W=1568106, E=1600108
+  ok (9, 4, 3) x=15701109 e=-1: longest injective run in [-2W,2W) 161670 (0.01010 m) < W; run from -1 down 150892 (0.00943 m), from 0 up 10778 (0.00067 m)
+  ok (9, 4, 3) x=299964 e=1: longest injective run in [-2W,2W) 161670 (0.01010 m) < W; run from -1 down 152620 (0.00954 m), from 0 up 9050 (0.00057 m)
+real m=16670889 (9*P^2 (9,4,3)): 2 residual digits; W=1633748, E=1667089
+  ok (9, 4, 3) x=3767919 e=-1: longest injective run in [-2W,2W) 8165 (0.00049 m) < W; run from -1 down 6291 (0.00038 m), from 0 up 5957 (0.00036 m)
+  ok (9, 4, 3) x=12902970 e=1: longest injective run in [-2W,2W) 8165 (0.00049 m) < W; run from -1 down 5575 (0.00033 m), from 0 up 6673 (0.00040 m)
+real m=16240324 (4*P*P' j=0): 2 residual digits; W=1591552, E=1624033
+  ok (4, 1, 6) x=8675642 e=1: longest injective run in [-2W,2W) 4029 (0.00025 m) < W; run from -1 down 2217 (0.00014 m), from 0 up 2650 (0.00016 m)
+  ok (4, 1, 6) x=7564682 e=-1: longest injective run in [-2W,2W) 4029 (0.00025 m) < W; run from -1 down 2396 (0.00015 m), from 0 up 2477 (0.00015 m)
+real m=16000996 (4*11*P j=0): 2 residual digits; W=1568098, E=1600100
+  ok (4, 1, 6) x=12557230 e=-1: longest injective run in [-2W,2W) 181845 (0.01136 m) < W; run from -1 down 20723 (0.00130 m), from 0 up 161122 (0.01007 m)
+  ok (4, 1, 6) x=3443766 e=1: longest injective run in [-2W,2W) 181845 (0.01136 m) < W; run from -1 down 95575 (0.00597 m), from 0 up 86270 (0.00539 m)
+real m=16004648 (8*11*P j=1): 2 residual digits; W=1568456, E=1600465
+  ok (4, 1, 6) x=13665670 e=1: longest injective run in [-2W,2W) 90951 (0.00568 m) < W; run from -1 down 77249 (0.00483 m), from 0 up 13702 (0.00086 m)
+  ok (4, 1, 6) x=2338978 e=-1: longest injective run in [-2W,2W) 181892 (0.01136 m) < W; run from -1 down 54439 (0.00340 m), from 0 up 127453 (0.00796 m)
+real m=16427624 (8*P*P' j=1): 2 residual digits; W=1609908, E=1642763
+  ok (4, 1, 6) x=605390 e=1: longest injective run in [-2W,2W) 4304 (0.00026 m) < W; run from -1 down 3295 (0.00020 m), from 0 up 3352 (0.00020 m)
+  ok (4, 1, 6) x=15822234 e=-1: longest injective run in [-2W,2W) 2865 (0.00017 m) < W; run from -1 down 2224 (0.00014 m), from 0 up 2067 (0.00013 m)
+real m=16000592 (16*P j=2): 2 residual digits; W=1568059, E=1600060
+  ok (4, 1, 6) x=7953626 e=-1: longest injective run in [-2W,2W) 1000038 (0.06250 m) < W; run from -1 down 805874 (0.05037 m), from 0 up 194164 (0.01213 m)
+  ok (4, 1, 6) x=8046966 e=1: longest injective run in [-2W,2W) 1000040 (0.06250 m) < W; run from -1 down 56885 (0.00356 m), from 0 up 443135 (0.02769 m)
+real m=16000384 (128*P j=5): 2 residual digits; W=1568038, E=1600039
+  ok (4, 1, 6) x=9750134 e=1: longest injective run in [-2W,2W) 125014 (0.00781 m) < W; run from -1 down 117627 (0.00735 m), from 0 up 7385 (0.00046 m)
+  ok (4, 1, 6) x=6250250 e=-1: longest injective run in [-2W,2W) 125033 (0.00781 m) < W; run from -1 down 116391 (0.00727 m), from 0 up 8643 (0.00054 m)
+real m=16019456 (4096*P j=10): 2 residual digits; W=1569907, E=1601946
+  ok (4, 1, 6) x=2678026 e=-1: longest injective run in [-2W,2W) 4685 (0.00029 m) < W; run from -1 down 3912 (0.00024 m), from 0 up 4094 (0.00026 m)
+  ok (4, 1, 6) x=13341430 e=1: longest injective run in [-2W,2W) 4294 (0.00027 m) < W; run from -1 down 2416 (0.00015 m), from 0 up 1782 (0.00011 m)
+real m=29556736 (4*2^14*451 (H=451, D=2^13)): 2 residual digits; W=2896561, E=2955674
+  ok (4, 1, 6) x=3072758 e=1: longest injective run in [-2W,2W) 3203 (0.00011 m) < W; run from -1 down 719 (0.00002 m), from 0 up 2619 (0.00009 m)
+  ok (4, 1, 6) x=26483978 e=-1: longest injective run in [-2W,2W) 8642 (0.00029 m) < W; run from -1 down 3840 (0.00013 m), from 0 up 4377 (0.00015 m)
+real m=29425664 (4*2^14*449 (H=449, translate8)): 2 residual digits; W=2883716, E=2942567
+  ok (4, 1, 6) x=11854582 e=1: longest injective run in [-2W,2W) 3394 (0.00012 m) < W; run from -1 down 643 (0.00002 m), from 0 up 2304 (0.00008 m)
+  ok (4, 1, 6) x=17571082 e=-1: longest injective run in [-2W,2W) 8640 (0.00029 m) < W; run from -1 down 1911 (0.00006 m), from 0 up 6729 (0.00023 m)
+real m=30932992 (4*2^17*59 (H=59, short)): 2 residual digits; W=3031434, E=3093300
+  ok (4, 1, 6) x=11803914 e=-1: longest injective run in [-2W,2W) 3463 (0.00011 m) < W; run from -1 down 2092 (0.00007 m), from 0 up 1331 (0.00004 m)
+  ok (4, 1, 6) x=19129078 e=1: longest injective run in [-2W,2W) 65594 (0.00212 m) < W; run from -1 down 32694 (0.00106 m), from 0 up 32900 (0.00106 m)
+real m=46137344 (4*2^20*11 (H=11, short)): 2 residual digits; W=4521460, E=4613735
+  ok (4, 1, 6) x=25420534 e=1: longest injective run in [-2W,2W) 4351 (0.00009 m) < W; run from -1 down 2070 (0.00004 m), from 0 up 2441 (0.00005 m)
+  ok (4, 1, 6) x=20716810 e=-1: longest injective run in [-2W,2W) 524298 (0.01136 m) < W; run from -1 down 245295 (0.00532 m), from 0 up 279003 (0.00605 m)
+real m=29360128 (4*2^20*7 (H=7, U=7: expect none)): 0 residual digits; W=2877293, E=2936013
+real m=16000148 (EXCEPTION 4P): 2 residual digits; W=1568015, E=1600015
+  FAIL (4, 1, 6) x=998190 e=1: longest injective run in [-2W,2W) 2000019 (0.12500 m) < W; run from -1 down 3705 (0.00023 m), from 0 up 1996314 (0.12477 m)
+  FAIL (4, 1, 6) x=15001958 e=-1: longest injective run in [-2W,2W) 2000019 (0.12500 m) < W; run from -1 down 1246261 (0.07789 m), from 0 up 753758 (0.04711 m)
+real m=16000029 (EXCEPTION 9P): 2 residual digits; W=1568003, E=1600003
+  FAIL (9, 4, 3) x=4101279 e=-1: longest injective run in [-2W,2W) 1777784 (0.11111 m) < W; run from -1 down 1573882 (0.09837 m), from 0 up 203902 (0.01274 m)
+  FAIL (9, 4, 3) x=11898750 e=1: longest injective run in [-2W,2W) 1777784 (0.11111 m) < W; run from -1 down 1106663 (0.06917 m), from 0 up 671121 (0.04194 m)
+real m=16000161 (EXCEPTION 3P): 2 residual digits; W=1568016, E=1600017
+  FAIL (3, 1, 6) x=12106113 e=-1: longest injective run in [-2W,2W) 1837227 (0.11483 m) < W; run from -1 down 612799 (0.03830 m), from 0 up 1810896 (0.11318 m)
+  FAIL (3, 1, 6) x=3894048 e=1: longest injective run in [-2W,2W) 1826650 (0.11416 m) < W; run from -1 down 820137 (0.05126 m), from 0 up 1792087 (0.11200 m)
+real exit 0 12:04:56

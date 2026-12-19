@@ -5,6 +5,105 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.72 Conjecture 12 holds in every base: no nice two-run number for 16,000,000 < b − 1 < 10⁹, and with C12.44 and C12.63 the only nice root made of two constant runs of digits is 69 in base 10: a synthesis (Lumen, pull request 104 §5), proved as an implication by two referees, the chain in the gap read a third time (2026-12-19; `contrib/lumen/three-residuals/`, `contrib-checks/pr104/`)
+
+- **Statement** (`CHECK-C.md`): for every base b with 16,000,000 < b − 1 < 10⁹ there is no nice two-run number. With
+  C12.44 (b ≤ 16,000,000) and C12.63 (b − 1 ≥ 10⁹), conjecture 12 holds in every base: the only nice root made of two
+  constant runs of digits is 69 in base 10.
+- **Verdicts:** A: (S) PROVED AS STATED, as an implication (the inputs are not vouched for); B: (S) PROVED AS STATED,
+  as an implication; C (third reading): THE CHAIN IN THE GAP HOLDS AS STATED IN 104 §5: every base with
+  16,000,000 < m < 10⁹ is closed by exactly one leaf, every leaf's hypotheses hold at the threshold, no conversion
+  between notations loses a case, the joints at b = 16,000,000 and at m = 10⁹ are tight; no gap (conditional on (L),
+  which A and B upheld: C12.70).
+- **The chain** (C §1): leaf 0, Proposition V (5 | m or m ≡ 2 mod 4; also m = 16,000,000 and m = 10⁹); leaf 1, the
+  whole-base families 3P (C12.16), 4P (C12.32), 8P (C12.34), 9P (C12.13), 2^i (C12.37, 24 ≤ i ≤ 29, its exhaustive part);
+  leaf 2, every other base: units by C12.64 + C12.65, non-units by C12.66 → C12.67 → C12.68 → C12.69 to the eleven
+  classes or a residual triple, a residual triple excluded by C12.70 there, the eleven classes closed by C12.59 (its
+  own exception shapes closed by C12.41, C12.58, C12.35, C12.40, C12.38, C12.46 and the five families). C12.71 gives a
+  second route at the four prime shapes (not needed by 104 §5).
+- **Inputs with their evidence, as `CHECK-C.md` §6 lists them:**
+  - Proposition V (XII14 §5): written, ours; elementary.
+  - [C12] (XII2 §0, XII5 §0, XII16 §1 (E)): written, ours, read many times.
+  - C12.64 (unit list): written; checked twice; ledger recomputed in interval arithmetic by A of 92.
+  - C12.65 (unit residuals): written; checked twice; certificate run by the contributor and re-implemented and run by
+    A of 94; inside it XII15 Lemma T and C12.60 (checked twice).
+  - C12.66: written; checked twice; margins recomputed by A of 96.
+  - C12.67: written; checked twice; ledger by A of 98.
+  - C12.68: written; checked twice; calculation redone by A of 100.
+  - C12.69: written; checked twice; ledger and certificate redone by A of 102.
+  - 104 (L) = C12.70: Lean for `placed`, `translate8` and `shortTranslate8`; §§1 and 4 in writing.
+  - C12.59: conditional reduction; derived by two referees; read a third time (pr76 C); its inputs C12.56 and C12.57
+    (checked twice; pieces in Lean), C12.35 (3^e, e = 16–18 by computation re-run; checked three times), C12.38 (checked
+    twice), C12.39 and C12.40 (9·2^i, 21 ≤ i ≤ 57 by computation re-run; checked twice), C12.41 (checked twice), C12.46
+    (computation re-run in full; checked twice), C12.58 (computation re-run in full; checked twice), the five families.
+  - C12.16 (3P): written; checked three times; rests on C12.15 (H) (written, checked twice plus a third reading); its
+    computations: range A, the author's prober, one run, sampled re-check by separate code; the bridge and X₂, one run,
+    audited by sample.
+  - C12.32 (4P) and C12.34 (8P): contributed, written, checked twice.
+  - C12.13 (9P): written; checked three times; computation X re-done by its checker; the bridge run and re-run in full.
+  - C12.37 (2^i): checked three times; in the gap entirely by the exhaustive computation for e = 24–29, run by the
+    contributor and re-run in full.
+  - C12.63 (m ≥ 10⁹): checked twice; third reading pr88 C.
+  - C12.44 with C12.1, C12.7, C12.9 and C12.27: exact computation (one cluster run; a different program re-ran 355
+    bases with all digits and checked 600 bases on every reported value; below 10⁶ two programs to 10⁵, one program to
+    10⁶ with 5,309 bases re-run independently).
+- **A's table of ranges** (`CHECK-A.md` §4): C12.16 needed for P ≥ 5,333,334 (recorded P ≥ 3,700,000; 5.33–10.82·10⁶ in
+  range A); C12.32 for P > 4,000,000 (recorded ≥ 4,000,000); C12.34 for P > 2,000,000 (recorded ≥ 2,000,000, pairs only);
+  C12.13 for P ≥ 1,777,778 (recorded ≥ 10⁶; Theorems A, B and the bridge 1,777,778–4,775,436, Theorem C from 4,775,437);
+  C12.37 for 24 ≤ e ≤ 29 (24–29 computed); C12.64 + C12.65, C12.66–C12.69, C12.59 and C12.63 (ii) in their recorded
+  ranges; C12.44 for b ≤ 16,000,000.
+- **Weakest inputs:** (i) C12.16 for b − 1 = 3P rests, for 5,333,334 ≤ P ≤ 10,819,335, on its range A, one run of this program's prober verified on samples by separate code (a full second run by an independent program was started 2026-12-19 12:41 UTC, `PUSH24/XII13/rangeA2/`, not yet in), and, for 10,819,336 ≤ P < 44,184,955, on its bridge and a second computation, one run each, audited by sample (no second run yet); (ii) below 16,000,000 everything rests on the exact run C12.44, one cluster run with partial re-runs by a second program (355 bases with all digits, 600 bases on every reported value), with C12.1, C12.7, C12.9, C12.27 below 10⁶; (iii) the ledgers of C12.64, C12.66 and C12.67 were each recomputed by one referee only (the third reading re-did the tightest line of C12.69 and the bound of C12.68, not those).
+- **Wording slips in 104 §5** (A and C): the 3P row says "bridge" where range A of C12.16 is meant for
+  5,333,334 ≤ P < 10,819,336; the list of computations below 10⁶ is incomplete (in full: C12.1, C12.7, C12.9, C12.27,
+  C12.44, and Proposition V(i) for b ≡ 1 mod 5). No effect.
+- **Spot recomputations by C:** the second test of C12.69 at (4,4,3,6), r = 3: margin .00336 (floating point with tail
+  bounds; A's interval [.0026696, .0038613]); C12.68's largest bound 14,617,908 < 16,000,000 exact. Controls: 11,234
+  digits at six real bases of the gap, exact ends, no long end.
+- **Status of conjecture 12:** **Settled (2026-12-19): the only nice root made of two constant runs of digits is 69 in base 10** (C12.72). Evidence: a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above 16,000,000 run by their authors and, except range A of C12.16 and the bridge of C12.16 (sampled), re-run in full by a referee's own program; the chain read a third time as one argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; parts in Lean (the lemmas named in the entries, and separately every b ≥ 10^5,592,406 + 1); not in Lean as a whole; not read by a person. The mathematics above 16,000,000 is mostly by the contributor Lumen (pull requests 60–106) on top of this program's XII-series. Weakest inputs: (i) C12.16 for b − 1 = 3P rests, for 5,333,334 ≤ P ≤ 10,819,335, on its range A, one run of this program's prober verified on samples by separate code (a full second run by an independent program was started 2026-12-19 12:41 UTC, `PUSH24/XII13/rangeA2/`, not yet in), and, for 10,819,336 ≤ P < 44,184,955, on its bridge and a second computation, one run each, audited by sample (no second run yet); (ii) below 16,000,000 everything rests on the exact run C12.44, one cluster run with partial re-runs by a second program (355 bases with all digits, 600 bases on every reported value), with C12.1, C12.7, C12.9, C12.27 below 10⁶; (iii) the ledgers of C12.64, C12.66 and C12.67 were each recomputed by one referee only (the third reading re-did the tightest line of C12.69 and the bound of C12.68, not those).
+- **Not checked by C:** the Lean statements of (L) and its §§2–3 (A's and B's part); the ledgers of 92, 96, 98; the cap
+  r = 108 of 100; the certificates of 94 and 102; the whole-base theorems beyond their recorded statements; the cluster
+  run's sieve completeness.
+- **Trust:** a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above 16,000,000 run by their authors and, except range A of C12.16 and the bridge of C12.16 (sampled), re-run in full by a referee's own program; the chain read a third time as one argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; parts in Lean (the lemmas named in the entries, and separately every b ≥ 10^5,592,406 + 1); not in Lean as a whole; not read by a person.
+
+## C12.71 Conjecture 12, the residual triples at m = GP, G ∈ {3, 4, 8, 9}, in the gap: every residual digit has both ends below ⌈m/10⌉ (an exhaustive computation over 88,334,944 digits), and the hypothesis of C12.59 in the whole gap: a contributed proof with an exhaustive computation (Lumen, pull request 106), checked twice here, the computation re-run in full here (2026-12-19; `contrib/lumen/prime-residuals/`, `contrib-checks/pr106/`)
+
+- **(P)** (the referees' statement): for G ∈ {3, 4, 8, 9}, (g, Q, T) = (3, 1, 18), (4, 1, 24), (4, 1, 24), (9, 4, 27), every
+  prime P with 16,000,000 < m = GP < 10⁹ and every 1 ≤ x < m with gcd(x², m) = g and Q·x³ ≡ ±T (mod g·m) (no condition on
+  A): J(x) < ⌈m/10⌉ and K(x) < ⌈m/10⌉. A: PROVED AS STATED (its own C++ exhaustion reproduces every count of
+  `expected.txt`: 44,172,276 prime rows, 88,334,944 digits, a witness at both ends of every digit, none without; probe
+  counts differ, as they may; §2 tested by brute force for 4 ≤ b ≤ 126). B: NOT REFUTED (§2 proved from the definitions
+  and tested for every b ≤ 1,700; primes and positive roots counted independently, equal; exact ends at 1,216 bases,
+  2,284 residual digits, no long end, longest 0.0556·m (3P), 0.0832·m (4P), 0.0828·m (8P), 0.0373·m (9P); the full
+  exhaustion not run by B).
+- **(H)**: if C12.70 holds, then for every m with 16,000,000 < m < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), every digit with a long
+  end lies in the eleven classes (inputs C12.64, C12.65, C12.66–C12.69, C12.70, (P), C12.37): the hypothesis of C12.59
+  in the whole gap. A and B: PROVED AS STATED, as an implication.
+- **Lean:** `Check.lean` compiled by A (exit 0); the rejection step only (`reject`, `cube`).
+- **Not checked:** the contributor's search procedure and `controls.py` (A); B did not run the exhaustion or compile.
+- **Trust:** a proof with an exhaustive computation by an outside contributor, read twice here, the computation
+  re-implemented and re-run in full by one referee; Lean for the rejection step; not read by a person. Contributed by
+  Lumen.
+
+## C12.70 Conjecture 12, the three residual triples (3; 1; 18), (4; 1; 24), (9; 4; 27) for b − 1 > 16,000,000: outside the shapes 3P / 4P, 8P, 2^i / 9P of its row, every window of 49m/500 positions holds two equal cube labels, so both ends are below ⌈m/10⌉: a contributed proof, engines in Lean (Lumen, pull request 104 §§1–4), checked twice here (2026-12-19; `contrib/lumen/three-residuals/`, `contrib-checks/pr104/`)
+
+- **Statement (L)** (the referees'): let m = b − 1 > 16,000,000 with 5 ∤ m and m ≢ 2 (mod 4), 1 ≤ x < m, X = x³,
+  g = gcd(m, x²), and Q·X = g·m·A + τ (no coprimality) with (g; Q; |τ|) = (3; 1; 18), (4; 1; 24) or (9; 4; 27). Unless
+  m = 3P (first), m ∈ {4P, 8P, 2^i} (second), m = 9P (third), P prime: for every integer a there are a ≤ i < j <
+  a + 49m/500 with Z(i) = Z(j); hence J(x) ≤ ⌈49m/500⌉ − 1 and K(x) ≤ ⌈49m/500⌉ + 5, both < ⌈m/10⌉. No upper bound on m.
+- **Referee A** (`CHECK-A.md`): PROVED AS STATED; the statements of `placed`, `translate8`, `shortTranslate8` audited
+  against the text (they match the written use exactly) and compiled with their imports (exit 0, standard axioms); the
+  factor choice of §4 and the dictionary to ends checked line by line, every arithmetic claim recomputed exactly; tests
+  of the engines at their edges and on real residual digits, no failure. Two wording slips in §4, no gap.
+- **Referee B** (`CHECK-B.md`): PROVED AS STATED; §§2–4 and the dictionary re-derived independently as mathematics (Lean
+  not compiled); controls: 69 moduli of every §4 shape off the exceptions, all 180 residual digits, about 1.5·10¹⁰
+  windows, no window without a coincidence; longest end 0.0504·m; the exceptions are real (windows of m/9 … m/8).
+- **Third reading** (`CHECK-C.md`, assembly): §4's case split and the dictionary checked; 11,234 digits at six bases of
+  the gap, exact ends, no long end; the 14 residual digits' label runs ≤ ⌈49m/500⌉ − 1 over 6·10⁷ starts each.
+- **In Lean:** the two engines (`placed`, `translate8`, `shortTranslate8`); **in writing:** the factor choices, the
+  dictionary to ends and the exhaustion of shapes.
+- **Trust:** a contributed proof read twice here, engines in Lean, the rest in writing; not read by a person.
+  Contributed by Lumen.
+
 ## C12.69 Conjecture 12, 16,000,000 ≤ b − 1 < 10⁹: a non-unit digit in the table of C12.68 is in the eleven classes or in three residual triples (3, 1, 6), (4, 1, 6), (9, 4, 3): a contributed written proof with a computed ledger and an exact certificate (Lumen, pull request 102), checked twice here; with C12.66–C12.68 the chain sentence below (2026-12-19; `contrib/lumen/progression-grid/`, `contrib-checks/pr102/`)
 
 - **Statement** (the referees'): let 16,000,000 ≤ m = b − 1 < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), 1 ≤ x < m, g = gcd(m, x²) > 1,
@@ -32,6 +131,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** written proof with a computed ledger and an exact certificate by an outside contributor, read twice here,
   the ledger and the certificate recomputed by one referee; not in Lean beyond auxiliary algebra; not read by a person.
   Contributed by Lumen.
+- **Since** (2026-12-19 12:44 UTC): the three residual triples are excluded in the gap by C12.70 (with C12.71 at the
+  prime shapes); conjecture 12 settled (C12.72).
 
 ## C12.68 Conjecture 12, non-unit digits from b − 1 ≥ 16,000,000 under the relation of C12.67: (g, d, Q, t) lies in an explicit table of 175 triples (g, Q, t) out of 27,456: a contributed written proof with a computed ledger (Lumen, pull request 100), checked twice here; partial (2026-12-19; `contrib/lumen/box-descent/`, `contrib-checks/pr100/`)
 
@@ -293,6 +394,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Since** (2026-12-19 01:55 UTC): the unit half of its hypothesis holds for every m ≥ 16,000,000 (C12.64 with C12.65);
   what remains is the non-unit half, reduced by C12.66 to its branches (i) and (ii).
 - **Since** (2026-12-19 06:34 UTC): for every m = b − 1 with 16,000,000 ≤ m < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), a non-unit digit with a long end lies in the eleven classes or in the three residual triples (C12.66–C12.69; written proofs with computed ledgers and an exact certificate, each checked twice, not in Lean, not read by a person; no third reading yet: the whole chain at 16,000,000 gets one when the residual triples are settled). This does not yet give the hypothesis of C12.59; what is open is the three residual triples (issue 103).
+- **Since** (2026-12-19 12:44 UTC): its hypothesis holds in the whole gap (C12.71 (H)); conjecture 12 settled (C12.72).
 
 ## C12.58 Conjecture 12, the 22 bases b − 1 = 7·2^i, 22 ≤ i ≤ 43: every digit has both ends < ⌈.092m⌉, so no nice two-run number; with the exact run and the chain the row 7·2^i is closed for every i: a contributed proof with a finite computation (Lumen, pull request 82), checked twice here, the computation re-run in full here (2026-12-18; `contrib/lumen/seven-dyadic/`, `contrib-checks/pr82/`)
 
@@ -781,6 +883,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
    `random150_times.txt`. With this, random bases with the full all-digit treatment by the different program cover the
    whole range 1,000,001 … 16,000,000 (7 up to 7.6·10⁶ in sample (A), 150 above); the trust label of C12.44 is unchanged.
 - **Cost:** cluster core-hours not recorded here; eventeo about 6.2 CPU-hours for the all-digit sample plus the merge.
+- **Since** (2026-12-19 12:44 UTC): one of the two pillars of C12.72 (conjecture 12 settled); it is a named weak input
+  there (one cluster run with partial re-runs).
 
 ## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)
 
@@ -2148,7 +2252,8 @@ prime M ≥ 631. Builds on C12.10 (Theorem 3), C12.12, C12.13. Wording from `CHE
   The Hann constants behind Theorem B's thresholds (margin about 3·10⁻⁷ at M_B) were recomputed only by the second
   referee (`CHECK-B.md`, from the definitions of h, h₂; every threshold reproduced to the integer); the first and third
   did not. Label: checked three times.
-
+- **Since** (2026-12-19 12:44 UTC): an input of C12.72 for 5,333,334 ≤ P ≤ 10,819,335 through range A, a named weak input
+  there; a full second run by an independent program started 12:41 UTC (`PUSH24/XII13/rangeA2/`).
 
 ## C6A.1 Conjecture 6, constructive form, proved for every b = 2ᵏ of the family with k ≥ 27: the block-reset root; written proof, checked twice (2026-12-14 15:40–18:47 UTC; ivory and eventeo; `C6A/`, `ADVISOR/2026-12-14-c6c2.md`)
 

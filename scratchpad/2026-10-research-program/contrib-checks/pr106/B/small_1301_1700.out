@@ -1,0 +1,6 @@
+bases 1301..1700 digits 599400
+formula mismatches: low square 0 high square 0 low cube 0 high cube 0
+equality inside window of E<=end (E>=8): low 0 high 0
+E=ceil(m/10): long low 38 long high 41, long ends with a witness 0; short digits 599347 with witnesses at both ends 590552
+z2=1: 15280  z3=2: 4367  b|x^2 (carry at 1): 852  K raised to 7: 9578
+nice -n 19 ./small 1301 1700  22.62s user 0.01s system 99% cpu 22.627 total

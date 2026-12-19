@@ -1,0 +1,12 @@
+placed: 1500 random instances (noncubes, edges c=5 / H=2(c+2)^2 / D=1 included), k-range 4m+3W each, failures 0
+translate8 H=61 R=144 m=70272 A=20170 e=-1: worst (l+2R-a)/m = 0.00669 (< 1/12 = .08333 needed), failures 0
+translate8 H=61 R=145 m=70760 A=-29738 e=1: worst (l+2R-a)/m = 0.00581 (< 1/12 = .08333 needed), failures 0
+translate8 H=61 R=146 m=71248 A=-17494 e=-1: worst (l+2R-a)/m = 0.00665 (< 1/12 = .08333 needed), failures 0
+translate8 H=67 R=150 m=80400 A=44024 e=1: worst (l+2R-a)/m = 0.00622 (< 1/12 = .08333 needed), failures 0
+translate8 H=449 R=144 m=517248 A=-38264 e=-1: worst (l+2R-a)/m = 0.00229 (< 1/12 = .08333 needed), failures 0
+translate8 H=449 R=256 m=919552 A=255459 e=1: worst (l+2R-a)/m = 0.00153 (< 1/12 = .08333 needed), failures 0
+translate8 H=1001 R=145 m=1161160 A=214023 e=1: worst (l+2R-a)/m = 0.00197 (< 1/12 = .08333 needed), failures 0
+translate8 H=73 R=4096 m=2392064 A=857588 e=-1: worst (l+2R-a)/m = 0.00358 (< 1/12 = .08333 needed), failures 0
+translate8 H=61 R=1024 m=499712 A=-257744 e=-1: worst (l+2R-a)/m = 0.00446 (< 1/12 = .08333 needed), failures 0
+contrast R|3H H=61 R=183 m=89304 A=5 e=1: worst (l+2R-a)/m = 0.00545 (< 1/12 = .08333 needed), failures 0
+contrast R|3H H=67 R=201 m=107736 A=7 e=-1: worst (l+2R-a)/m = 0.00497 (< 1/12 = .08333 needed), failures 0
