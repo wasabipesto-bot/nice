@@ -1,0 +1,14 @@
+quadruples 267 triples 175 triples outside eleven 164
+eleven all present: True  residuals present: True
+per row (inputs incl eleven, eleven, residual, divisibility, need a choice):
+  (3, 3) [16, 1, 1, 0, 14] inputs excl eleven = 15
+  (4, 4) [39, 3, 1, 9, 26] inputs excl eleven = 36
+  (4, 8) [42, 3, 1, 9, 29] inputs excl eleven = 39
+  (7, 7) [17, 1, 0, 0, 16] inputs excl eleven = 16
+  (8, 8) [15, 1, 0, 0, 14] inputs excl eleven = 14
+  (9, 9) [53, 5, 1, 10, 37] inputs excl eleven = 48
+  (9, 27) [85, 5, 1, 16, 63] inputs excl eleven = 80
+need 199 choices 199
+missing from choices: []
+extra in choices: []
+divisibility eliminated: [(4, 4, 2, 2), (4, 4, 2, 6), (4, 4, 2, 10), (4, 4, 2, 14), (4, 4, 2, 18), (4, 4, 2, 22), (4, 4, 4, 2), (4, 4, 4, 6), (4, 4, 4, 10), (4, 8, 2, 2), (4, 8, 2, 6), (4, 8, 2, 10), (4, 8, 2, 14), (4, 8, 2, 18), (4, 8, 2, 22), (4, 8, 4, 2), (4, 8, 4, 6), (4, 8, 4, 10), (9, 9, 3, 6), (9, 9, 3, 12), (9, 9, 3, 15), (9, 9, 3, 21), (9, 9, 6, 3), (9, 9, 6, 6), (9, 9, 6, 12), (9, 9, 6, 15), (9, 9, 9, 3), (9, 9, 9, 6), (9, 27, 3, 6), (9, 27, 3, 12), (9, 27, 3, 15), (9, 27, 3, 21), (9, 27, 3, 24), (9, 27, 3, 30), (9, 27, 3, 33), (9, 27, 6, 3), (9, 27, 6, 6), (9, 27, 6, 12), (9, 27, 6, 15), (9, 27, 6, 21), (9, 27, 6, 24), (9, 27, 9, 3), (9, 27, 9, 6), (9, 27, 9, 12)]

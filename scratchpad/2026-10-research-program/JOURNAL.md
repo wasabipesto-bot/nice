@@ -4,6 +4,27 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-19, 05:48 UTC: cycle 40: conjecture 12 open only below 10⁹ and only for non-unit digits; six more contributions in checking
+
+- **Since cycle 39 (all from the contributor Lumen, each checked by two referees; third readings of the chain at
+  10¹⁴, 9·10¹², 10⁹):** the cutoff of conjecture 12's written proof fell from 2·10¹⁷ outside heavy-smooth to
+  b − 1 ≥ 10⁹ for every base (C12.53–C12.63); since 01:58 UTC no unit digit has a long end for any
+  b − 1 ≥ 16,000,000 (C12.64, C12.65) and a partial result for non-units is recorded (C12.66). Published at
+  `e5a871a`. Weekly literature sweep #11 done on 12-18 (`L7/2026-12-18.md`: no prior work found for the
+  mathematics of conjecture 12).
+- **This cycle:** pull requests 98, 100, 102 (the cube box for every non-unit long end; its reduction to 175
+  triples; their reduction to the eleven classes plus three residual triples) scope-reviewed and merged 05:42 UTC
+  (`ff7a761`); claims 95, 97, 101 closed as delivered, 99 kept open (partial), 103 (the three residual triples)
+  acknowledged; `contrib-checks/ASSIGNMENTS-2026-12-19b.md`; six referees started (A on eventeo with hold file
+  `keep-up.contrib1219b`, B on the M4). Nothing of this batch is recorded yet.
+- **The user's question of 12-18 (what after conjecture 12):** answered: Lean for the conjecture 12 chain first,
+  then conjecture 2; and a correction: the remaining range is not within reach of brute force with the exact
+  program (about 25–30 million core-hours by extrapolation; the referees of 92–96 confirm that a direct
+  computation over the remaining candidates is out of reach too).
+- **Reconcile:** #286 unchanged (no comment, no review, 22 passed, 3 cancelled, 3 skipped; main has not moved).
+  Vast: nothing rented. Watched repositories unchanged. Usage 75 % all-models, 66 % Fable (budgets 85 % until
+  Sunday 14:00 UTC). eventeo 0.73 kWh in the last 24 hours.
+
 ## 2026-12-18, 05:42 UTC: cycle 39: conjecture 12 for every b − 1 = 2^i·3^j; conjecture 9 recounted in full; eight contributions in a day
 
 - **Recorded and published since the last cycle (`c9bd2a1`):** C12.45 and C12.46 (Lumen, pull requests 60 and 62; with the exact run and the rows: conjecture 12 for every base with b − 1 = 2^i·3^j), CUBE.3 (RC9: all 19,779 chunks of conjecture 9 recounted by separate code on the M4, EQUAL). The third reading of pull request 60's analytic inputs came in at 05:37 UTC (sound as used); its label changes to "checked three times" at the next recorder round.
