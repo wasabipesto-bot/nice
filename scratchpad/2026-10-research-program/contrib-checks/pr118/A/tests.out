@@ -1,0 +1,14 @@
+(4) max lhs/rhs over 300 random blocks = 0.1128 (must be <= 1)
+(6) max sum/[2(L+q)(1+log q)] over 400 = 0.3324 (must be <= 1)
+gcd sum: max ratio = 0.9465 (must be <= 1)
+(8) max lhs/rhs over 3000 = 0.6667 (must be <= 1)
+§5 b=2^3: max col/(G P_a') = 0.8788; free/(2G) = 0.6349; J = 2.9631 <= bound 4.3362: True; pairing identity err 8.88e-16
+§5 b=2^4: max col/(G P_a') = 0.8679; free/(2G) = 0.6705; J = 3.5547 <= bound 4.5793: True; pairing identity err 2.22e-15
+§5 b=2^5: max col/(G P_a') = 0.8485; free/(2G) = 0.6828; J = 4.0366 <= bound 4.8998: True; pairing identity err 5.33e-15
+§5 b=2^6: max col/(G P_a') = 0.8393; free/(2G) = 0.6944; J = 4.4841 <= bound 5.2698: True; pairing identity err 1.09e-14
+§5 b=2^8: max col/(G P_a') = 0.8399; free/(2G) = 0.7190; J = 5.3591 <= bound 6.0881: True; pairing identity err 4.33e-14
+§5 b=2^10: max col/(G P_a') = 0.8498; free/(2G) = 0.7428; J = 6.2355 <= bound 6.9505: True; pairing identity err 1.75e-13
+§5 b=2^12: max col/(G P_a') = 0.8609; free/(2G) = 0.7638; J = 7.1155 <= bound 7.8270: True; pairing identity err 7.03e-13
+envelope b=64: max(|factor| - envelope) = -6.47e-04 (must be <= ~0)
+envelope b=256: max(|factor| - envelope) = -4.04e-05 (must be <= ~0)
+envelope b=1024: max(|factor| - envelope) = -1.36e-05 (must be <= ~0)

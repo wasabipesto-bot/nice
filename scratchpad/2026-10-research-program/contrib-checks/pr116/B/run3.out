@@ -1,0 +1,14 @@
+leading            cases 2222269  max ratio 0.00501553  (fam 4, A=2.9727218171657832e-07, B=0.99944057188590429, n=1881, q=0, |S|=1662.598968)
+quadratic_inverse  cases 2222269  max ratio 0.00501553  (fam 4, A=2.9727218171657832e-07, B=0.99944057188590429, n=1881, q=0, |S|=1662.598968)
+c10_3_eq3          cases 854631  max ratio 0.00501548  (fam 4, A=3.6692798864416953e-12, B=0.99999803209500182, n=535800, q=0, |S|=473409.374929)
+linear_transfer    cases 7521758382  max ratio 0.665276  (fam 3, A=6.3992545713386501e-10, B=0.16293996092253521, n=850, q=1, |S|=2.041529)
+d in [0.0,0.1): cases 0  max leading 0  max qinv 0
+d in [0.1,0.2): cases 89859  max leading 0.0002655  max qinv 0.0002655
+d in [0.2,0.3): cases 176509  max leading 0.0005077  max qinv 0.0005077
+d in [0.3,0.4): cases 157436  max leading 0.0009582  max qinv 0.0009582
+d in [0.4,0.5): cases 160026  max leading 0.001564  max qinv 0.001564
+d in [0.5,0.6): cases 125306  max leading 0.002114  max qinv 0.002114
+d in [0.6,0.7): cases 176012  max leading 0.003301  max qinv 0.003301
+d in [0.7,0.8): cases 209044  max leading 0.004496  max qinv 0.004496
+d in [0.8,0.9): cases 284996  max leading 0.005016  max qinv 0.005016
+d in [0.9,1.0): cases 843081  max leading 0.004987  max qinv 0.004987

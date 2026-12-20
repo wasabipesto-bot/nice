@@ -1,0 +1,88 @@
+(i) 276 cases: max ratio  sum_{q nmid k}F / 2(L+q)Lam = 7.8343 ; multiples / (tau Lam^2/(2|nu|)) = 1.2068 ; DS / bound = 0.4219
+(ii) 300 blocks: max delta^4 / (10/L + 16 DS/L^3) = 0.001637
+(iii) chain, M=2^22, bottom length in [512,1024)
+  case  0: xi=0/1+1.36e-20  delta0=0.9569  bottom L=512  Dirichlet r=1 nu_r=1.36e-20
+     L=     512 delta=1.0000 L^3|nu|=1.82e-12 hyp=1 delta^4/rhs=4.34e-15
+     L=    1024 delta=1.0000 L^3|nu|=1.46e-11 hyp=1 delta^4/rhs=2.89e-14
+     L=   16384 delta=1.0000 L^3|nu|=5.96e-08 hyp=1 delta^4/rhs=6.5e-11
+     L=  262144 delta=1.0000 L^3|nu|=0.000244 hyp=1 delta^4/rhs=1.68e-07
+     L= 4194304 delta=0.9569 L^3|nu|=1 hyp=1 delta^4/rhs=0.000397
+     max delta^4/rhs over levels with hypothesis = 0.0003969
+  case  1: xi=0/1+4.07e-19  delta0=0.2777  bottom L=512  Dirichlet r=1 nu_r=4.07e-19
+     L=     512 delta=1.0000 L^3|nu|=5.46e-11 hyp=1 delta^4/rhs=1.3e-13
+     L=    1024 delta=1.0000 L^3|nu|=4.37e-10 hyp=1 delta^4/rhs=8.67e-13
+     L=   16384 delta=1.0000 L^3|nu|=1.79e-06 hyp=1 delta^4/rhs=1.95e-09
+     L=  262144 delta=1.0000 L^3|nu|=0.00732 hyp=1 delta^4/rhs=5.04e-06
+     L= 4194304 delta=0.2777 L^3|nu|=30 hyp=1 delta^4/rhs=8.44e-05
+     max delta^4/rhs over levels with hypothesis = 0.0002552
+  case  2: xi=0/1+0  delta0=0.0000  bottom L=512  Dirichlet r=1 nu_r=0
+     L=     512 delta=0.0034 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     L=    1024 delta=0.0017 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     L=   16384 delta=0.0001 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     L=  262144 delta=0.0000 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     L= 4194304 delta=0.0000 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     max delta^4/rhs over levels with hypothesis = 0
+  case  3: xi=1/5+4.07e-20  delta0=0.0000  bottom L=512  Dirichlet r=5 nu_r=2.03e-19
+     L=     512 delta=0.0016 L^3|nu|=2.73e-11 hyp=1 delta^4/rhs=2.08e-25
+     L=    1024 delta=0.0027 L^3|nu|=2.18e-10 hyp=1 delta^4/rhs=1.13e-23
+     L=   16384 delta=0.0002 L^3|nu|=8.94e-07 hyp=1 delta^4/rhs=4.06e-25
+     L=  262144 delta=0.0000 L^3|nu|=0.00366 hyp=1 delta^4/rhs=3.18e-26
+     L= 4194304 delta=0.0000 L^3|nu|=15 hyp=1 delta^4/rhs=2.4e-26
+     max delta^4/rhs over levels with hypothesis = 6.071e-23
+  case  4: xi=5/12+6.78e-21  delta0=0.1450  bottom L=512  Dirichlet r=12 nu_r=8.13e-20
+     L=     512 delta=0.1541 L^3|nu|=1.09e-11 hyp=1 delta^4/rhs=2.45e-18
+     L=    1024 delta=0.1475 L^3|nu|=8.73e-11 hyp=1 delta^4/rhs=1.37e-17
+     L=   16384 delta=0.1466 L^3|nu|=3.58e-07 hyp=1 delta^4/rhs=3.01e-14
+     L=  262144 delta=0.1466 L^3|nu|=0.00146 hyp=1 delta^4/rhs=7.75e-11
+     L= 4194304 delta=0.1450 L^3|nu|=6 hyp=1 delta^4/rhs=2.09e-07
+     max delta^4/rhs over levels with hypothesis = 2.09e-07
+  case  5: xi=7/12+6.78e-19  delta0=0.0006  bottom L=512  Dirichlet r=12 nu_r=8.13e-18
+     L=     512 delta=0.0475 L^3|nu|=1.09e-09 hyp=1 delta^4/rhs=2.2e-18
+     L=    1024 delta=0.0181 L^3|nu|=8.73e-09 hyp=1 delta^4/rhs=3.1e-19
+     L=   16384 delta=0.0059 L^3|nu|=3.58e-05 hyp=1 delta^4/rhs=7.71e-18
+     L=  262144 delta=0.0024 L^3|nu|=0.146 hyp=1 delta^4/rhs=5.97e-16
+     L= 4194304 delta=0.0006 L^3|nu|=600 hyp=1 delta^4/rhs=7.62e-15
+     max delta^4/rhs over levels with hypothesis = 2.956e-14
+  case  6: xi=1/97+2.71e-20  delta0=0.0000  bottom L=512  Dirichlet r=97 nu_r=2.63e-18
+     L=     512 delta=0.0156 L^3|nu|=3.53e-10 hyp=1 delta^4/rhs=2.51e-20
+     L=    1024 delta=0.0184 L^3|nu|=2.82e-09 hyp=1 delta^4/rhs=3.24e-19
+     L=   16384 delta=0.0004 L^3|nu|=1.16e-05 hyp=1 delta^4/rhs=2.08e-22
+     L=  262144 delta=0.0001 L^3|nu|=0.0474 hyp=1 delta^4/rhs=1.05e-21
+     L= 4194304 delta=0.0000 L^3|nu|=194 hyp=1 delta^4/rhs=5.46e-25
+     max delta^4/rhs over levels with hypothesis = 3.238e-19
+  case  7: xi=3/7+1.36e-16  delta0=0.0000  bottom L=512  Dirichlet r=7 nu_r=9.49e-16
+     L=     512 delta=0.0017 L^3|nu|=1.27e-07 hyp=1 delta^4/rhs=1.25e-21
+     L=    1024 delta=0.0019 L^3|nu|=1.02e-06 hyp=1 delta^4/rhs=1.33e-20
+     L=   16384 delta=0.0001 L^3|nu|=0.00417 hyp=1 delta^4/rhs=4.56e-22
+     L=  262144 delta=0.0000 L^3|nu|=17.1 hyp=1 delta^4/rhs=2.65e-24
+     L= 4194304 delta=0.0000 L^3|nu|=7e+04 hyp=1 delta^4/rhs=1.18e-24
+     max delta^4/rhs over levels with hypothesis = 1.33e-20
+  case  8: xi=0/1+1.36e-14  delta0=0.0000  bottom L=512  Dirichlet r=1 nu_r=1.36e-14
+     L=     512 delta=0.0034 L^3|nu|=1.82e-06 hyp=1 delta^4/rhs=5.68e-19
+     L=    1024 delta=0.0017 L^3|nu|=1.46e-05 hyp=1 delta^4/rhs=2.37e-19
+     L=   16384 delta=0.0001 L^3|nu|=0.0596 hyp=1 delta^4/rhs=7.54e-21
+     L=  262144 delta=0.0000 L^3|nu|=244 hyp=1 delta^4/rhs=3.72e-22
+     L= 4194304 delta=0.0000 L^3|nu|=1e+06 hyp=1 delta^4/rhs=3.69e-24
+     max delta^4/rhs over levels with hypothesis = 5.684e-19
+  case  9: xi=2/5+-2.71e-19  delta0=0.0000  bottom L=512  Dirichlet r=5 nu_r=-1.36e-18
+     L=     512 delta=0.0038 L^3|nu|=1.82e-10 hyp=1 delta^4/rhs=4.62e-23
+     L=    1024 delta=0.0014 L^3|nu|=1.46e-09 hyp=1 delta^4/rhs=5.88e-24
+     L=   16384 delta=0.0001 L^3|nu|=5.96e-06 hyp=1 delta^4/rhs=2.02e-25
+     L=  262144 delta=0.0000 L^3|nu|=0.0244 hyp=1 delta^4/rhs=7.88e-27
+     L= 4194304 delta=0.0000 L^3|nu|=100 hyp=1 delta^4/rhs=7.65e-29
+     max delta^4/rhs over levels with hypothesis = 4.625e-23
+  case 10: xi=1/30+0  delta0=0.0000  bottom L=512  Dirichlet r=30 nu_r=0
+     L=     512 delta=0.0070 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     L=    1024 delta=0.0012 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     L=   16384 delta=0.0001 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     L=  262144 delta=0.0000 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     L= 4194304 delta=0.0000 L^3|nu|=0 hyp=1 delta^4/rhs=0
+     max delta^4/rhs over levels with hypothesis = 0
+  case 11: xi=11/60+1.36e-20  delta0=0.0004  bottom L=512  Dirichlet r=60 nu_r=8.13e-19
+     L=     512 delta=0.0659 L^3|nu|=1.09e-10 hyp=1 delta^4/rhs=4.08e-19
+     L=    1024 delta=0.0626 L^3|nu|=8.73e-10 hyp=1 delta^4/rhs=2.21e-18
+     L=   16384 delta=0.0082 L^3|nu|=3.58e-06 hyp=1 delta^4/rhs=1.47e-18
+     L=  262144 delta=0.0015 L^3|nu|=0.0146 hyp=1 delta^4/rhs=3.86e-18
+     L= 4194304 delta=0.0004 L^3|nu|=60 hyp=1 delta^4/rhs=9.29e-17
+     max delta^4/rhs over levels with hypothesis = 1.393e-16
+(iv) 856955 (sum,q) pairs: max ||2qB|| / (q/(dM)+12M||2qA||) = 0.7071

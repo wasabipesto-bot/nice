@@ -1,0 +1,41 @@
+(11) with ln2<.694: k=124 holds: False
+(11) with ln2<.694: k=125 holds: True
+(11) with ln2<.694: k=126 holds: True
+  k=118  G^21.05<=b : upper-G False lower-G False
+  k=119  G^21.05<=b : upper-G False lower-G False
+  k=120  G^21.05<=b : upper-G False lower-G False
+  k=121  G^21.05<=b : upper-G False lower-G False
+  k=122  G^21.05<=b : upper-G False lower-G False
+  k=123  G^21.05<=b : upper-G False lower-G False
+  k=124  G^21.05<=b : upper-G False lower-G False
+  k=125  G^21.05<=b : upper-G True lower-G True
+  k=126  G^21.05<=b : upper-G True lower-G True
+  k=127  G^21.05<=b : upper-G True lower-G True
+  k=128  G^21.05<=b : upper-G True lower-G True
+  k=129  G^21.05<=b : upper-G True lower-G True
+  k=130  G^21.05<=b : upper-G True lower-G True
+  k=125: 21.05 ln G = 86.343857 vs ln b = 86.643398, margin 0.2995
+  21.05/125 = 0.1684 < ln2: True
+(G) k=   2  2+pi/b+(1+pi/b)J <= 10.296057   G >= 5.887228   ok=False
+(G) k=   3  2+pi/b+(1+pi/b)J <= 8.434277   G >= 6.330843   ok=False
+(G) k=   5  2+pi/b+(1+pi/b)J <= 7.480983   G >= 7.218071   ok=False
+(G) k=  10  2+pi/b+(1+pi/b)J <= 8.977673   G >= 9.436142   ok=True
+(G) k=  20  2+pi/b+(1+pi/b)J <= 13.359752   G >= 13.872284   ok=True
+(G) k=  50  2+pi/b+(1+pi/b)J <= 26.604551   G >= 27.180710   ok=True
+(G) k= 125  2+pi/b+(1+pi/b)J <= 59.716677   G >= 60.451774   ok=True
+(G) k=1000  2+pi/b+(1+pi/b)J <= 446.024819   G >= 448.614196   ok=True
+  J majorant checked k=2..20 (float sums)
+(int) b>=2000U^2 ln b at 125: True  log2 ratio 7.60
+(int) blocks: True   -ln .96*... : 20*500/ ...  True
+(3) 8.41/45 + 6*2^45/(125*2^50) = 0.18838888888888888 <= .19: True
+(3) 4.195/45 + 6/(125*32) = 0.09472222222222222 <= .095: True
+(3) 45(j+1)<=64*2^j all j: True
+(6) 1-2^(-1/421) > 1/1024: True 0.0016450757346960776
+(6) (10+21U)/21.05 <= U: True
+(6) final lower bound at k=125 >= 0.796805  > .79: True ; 7/11 > .797^2: True ; 16D^2/(b-4D) <= 32D^2/b: True ; 2D <= (b-4D)/4: True
+     2/pi > 7/11 via pi<22/7: True
+(4) .095+4+4.195/2 = 6.1925  .095+2+4.195 = 6.290000000000001  u exponent .095+2+4.195/2 = 4.192500000000001
+(4) u: 9+4.5k <= .0075 log2T: True   W: 9+3k+10+2.5k <= .01 log2T: True
+(3') 8+3k < .005 log2T: True  5+6k <= .1 log2T: True  100 b^3/T^4.2 <= T^-4/2: 7.7+3k <= .2log2T: True
+(6) (b-11)/5 - log_b 4 >= 6.3U at k=125: True
+(6) prefix 2I+1 <= 10U+1 with I <= 1+4.2U:  True ; suffix 3-1+6.3U <= 7U+3: True ; 17U+4 < 2D: True

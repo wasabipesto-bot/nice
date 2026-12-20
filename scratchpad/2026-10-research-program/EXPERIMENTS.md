@@ -5,6 +5,45 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C10.6 Explicit thresholds for C10.2 and three further statements, each conditional on the argument of pull request 118 re-run at other parameters: a contributed written proof (Lumen, pull request 120), checked twice here (2026-12-20; `contrib/lumen/explicit-intervals/`, `contrib-checks/pr120/`)
+
+- **Statements** (A, "PROVED AS STATED, GIVEN" the inputs [118-§3], [118-§4], [118-§5] re-run at the exponents of 120,
+  not vouched for there; B, "PROVED, GIVEN the named inputs from #118"): (J) the joint law (2) with explicit tests, with
+  m = 45, γ = .047: δ = .001 from b ≥ 2^192, δ = .010 from 2^256, δ = .040 from 2^2048; (H) from b ≥ 2^256, on any nonempty
+  union of residue classes of the length interval, in any integer base: an interval of ⌊b/2⌋ or ⌈b/2⌉ labels occurs exactly
+  ⌊b/2⌋ times with probability ≥ .79/√b; for every fixed δ < 1/20, (2) for all large b; (C) the conditional law (3), up to
+  ⌊b^.39⌋ prescribed interior digits, given (2).
+- **Conditional, exactly as the referees say:** it reuses 118's argument (§3 initial block, lifting and assembly; §4 the
+  coverage table; §5 (9)) re-run at other exponents, not 118's theorem; 120 replaces every base-specific item by its own.
+- **The thresholds** (B): the δ = .001 row is nearly vacuous at its endpoint (at b = 2^192, b^δ = 1.14: every edge partition
+  is a single interval, no two-part partition or half interval is eligible); 256 and 2048 are valid but chosen floors (the
+  first B where the conditions hold is 192, 225 and 1587); the useful explicit statement is (H), through δ = .010.
+- **What C10.2's earlier figure becomes** (A): C10.2 as written needed ln b ≈ 1.1·10⁵ (G ≤ b^(1/900)); with 118's coverage
+  table the slope is 21, so γ ≈ 1/21 suffices, which brings ln b down to ≈ 125–135 (B ≈ 178–192 at δ = .001).
+- **Trust:** a written proof by an outside contributor, read twice here, conditional on 118's argument; Lean only for
+  `Relative.lean` (compiled by A). Contributed by Lumen.
+
+## C10.5 Conjecture 10's written cutoff lowered from k = 353 to k = 125 at c = 0.79: a contributed written proof (Lumen, pull request 118), checked twice here; nothing changes for the Lean theorem (2026-12-20; `contrib/lumen/cubic-cutoff/`, `contrib-checks/pr118/`)
+
+- **Statement** (B): for every b = 2^k with k ≥ 125 and 4 ∤ k, on any residue class of the length interval,
+  |P(S = b/2) − P(S_mod = b/2)| < 2b⁻², hence √b·P(S = b/2) > 0.79 in every class, and so on the sieve.
+- **Referees:** A: PROVED AS STATED; every margin at k = 125 in exact arithmetic; the binding inequality (11),
+  G^21.05 ≤ b, gives G^21.05/b ≈ 0.7412 at k = 125 and fails at every k ≤ 124: **125 is exactly the cutoff of this
+  argument**; four conservative slips; `Lift.lean` compiled (no analytic content). B: PROVED AS STATED; §§2–6 re-derived;
+  margin at 125 is 0.30 in ln b.
+- **Trust:** a written proof by an outside contributor, read twice here; Lean only for the lifting identity. The Lean
+  theorem `Conj10.conj10_holds` and its witnesses are unchanged. Contributed by Lumen.
+
+## C10.4 §2 of C10.3 (equations (2) and (3)) proved in Lean: five theorems in `Lumen.Quadratic` on our `LEANC/weyl-top/` taken unmodified (Lumen, pull request 116), checked twice here (2026-12-20; `contrib/lumen/quadratic-inverse/`, `contrib-checks/pr116/`)
+
+- **What it is:** `spacing` (equation (2), with zero tolerance also allowed), `leading`, `linear_transfer`,
+  `quadratic_inverse` (a stronger form of (3): M ≥ 512/d⁴, B-numerator 3104) and `c10_3_eq3` (equation (3) exactly).
+- **Referees:** A: PROVED IN LEAN AS STATED; all four files compiled against `WeylTop.Basic` and `WeylTop.VanDerCorput`
+  unmodified, standard axioms only. B: the five statements are (2) and (3) of C10.3 §2, some stronger; none refuted in about
+  18 million parameter cases (and 46 billion (n, q) pairs for `linear_transfer`).
+- **What remains written:** §§1 and 3–6 of C10.3 and its cutoff.
+- **Trust:** Lean, compiled and statement-audited by two referees. Contributed by Lumen.
+
 ## F12S.8 Conjecture 12 in Lean: the map of what remains after F12S.7 (the designer's assessment, not a result) (2026-12-20 04:09–04:15 UTC; `F12S/DESIGN-ROUND4.md` Part 1)
 
 - **What it is:** for each hypothesis left, a judgment of what discharging it in Lean would take. It is an assessment by
@@ -188,6 +227,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   lemma proves more than stated; two conservative bounds.
 - **Claim 115** (Lumen: a Lean proof of its §2) is open and acknowledged.
 - **Trust:** a written proof by an outside contributor, read twice here; no Lean. Contributed by Lumen.
+- **Since** (2026-12-20 05:34 UTC): its §2 is in Lean (C10.4); its written cutoff is superseded by 125 (C10.5).
 
 ## C10.2 The joint estimate, the interval local limit and the balanced-histogram law for the digits of n² and n³ in every large base b ≢ 1 (mod 5): a contributed written proof (Lumen, pull request 112), checked twice here; asymptotic only (2026-12-20; `contrib/lumen/interval-law/`, `contrib-checks/pr112/`)
 
@@ -201,6 +241,9 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   ln b ≳ 1.1·10⁵), and no threshold may be quoted. C10's Lemma 6.2 (dyadic) fails in general bases (B: a denominator made of
   primes of b need not divide b^K) and is correctly replaced by a dichotomy with a logarithmic edge.
 - **Trust:** an asymptotic written proof by an outside contributor, read twice here; no Lean. Contributed by Lumen.
+- **Since** (2026-12-20 05:34 UTC): explicit thresholds, conditional on the argument of pull request 118 re-run at other
+  parameters (C10.6): from 2^192 (δ = .001, nearly vacuous there), 2^256 (δ = .010), 2^2048 (δ = .040); the earlier ln b ≈ 1.1·10⁵
+  becomes ≈ 125–135.
 
 ## C12.72 Conjecture 12 holds in every base: no nice two-run number for 16,000,000 < b − 1 < 10⁹, and with C12.44 and C12.63 the only nice root made of two constant runs of digits is 69 in base 10: a synthesis (Lumen, pull request 104 §5), proved as an implication by two referees, the chain in the gap read a third time (2026-12-19; `contrib/lumen/three-residuals/`, `contrib-checks/pr104/`)
 

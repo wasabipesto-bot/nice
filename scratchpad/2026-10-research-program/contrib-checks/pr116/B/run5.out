@@ -1,0 +1,19 @@
+leading            cases 2450652  max ratio 0.00501558  (fam 6, A=0.99999968916858584, B=0.00057079515339212759, n=1837, q=0, |S|=1624.823199)
+quadratic_inverse  cases 2450652  max ratio 0.00501558  (fam 6, A=0.99999968916858584, B=0.00057079515339212759, n=1837, q=0, |S|=1624.823199)
+c10_3_eq3          cases 684899  max ratio 0.00501527  (fam 4, A=1.3102520745895269e-09, B=0.99996273443270545, n=28380, q=0, |S|=25063.603030)
+linear_transfer    cases 7599606243  max ratio 0.666627  (fam 3, A=2.1101677805286656e-12, B=0.16657552734665507, n=75110, q=1, |S|=2.000990)
+d in [0.0,0.1): cases 0  max leading 0  max qinv 0
+d in [0.1,0.2): cases 16688  max leading 0.000205  max qinv 0.000205
+d in [0.2,0.3): cases 122954  max leading 0.0005094  max qinv 0.0005094
+d in [0.3,0.4): cases 158393  max leading 0.000979  max qinv 0.000979
+d in [0.4,0.5): cases 176050  max leading 0.001563  max qinv 0.001563
+d in [0.5,0.6): cases 153488  max leading 0.002117  max qinv 0.002117
+d in [0.6,0.7): cases 207230  max leading 0.003304  max qinv 0.003304
+d in [0.7,0.8): cases 253712  max leading 0.004494  max qinv 0.004494
+d in [0.8,0.9): cases 346870  max leading 0.005016  max qinv 0.005016
+d in [0.9,1.0): cases 1015267  max leading 0.004987  max qinv 0.004987
+B-part of quadratic_inverse: max over cases of min over q meeting the A-bound of ||2qB||/(3104/(d^4M)) = 0.0004287 (n=605484, |S|=534283.759)
+linear_transfer, cases where 12M||2qA|| >= q/|S|: 2792975033, max ratio 0.3651 (fam 6)
+real 24.06
+user 23.96
+sys 0.01

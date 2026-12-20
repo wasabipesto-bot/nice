@@ -1,0 +1,22 @@
+c0 1/5 kappa 21 omega 13/1000 gamma<1/kappa True
+U = 2^50 when A+k+6 <= .013*2^50; .013*2^50 = 14636698788954.111
+delta=1/1000 B0=192: tests(.694)=(True, True, True, True) derivative conds=(True, True)
+   first integer B (no 192 floor), true ln2: 178
+   first integer B (no 192 floor), .694: 178
+delta=1/100 B0=256: tests(.694)=(True, True, True, True) derivative conds=(True, True)
+   first integer B (no 192 floor), true ln2: 225
+   first integer B (no 192 floor), .694: 225
+delta=1/25 B0=2048: tests(.694)=(True, True, True, True) derivative conds=(True, True)
+   first integer B (no 192 floor), true ln2: 1587
+   first integer B (no 192 floor), .694: 1587
+derivative conditions sufficient: 1/ln2 < 1.4426950408889634  2/ln2 < 2.8853900817779268
+divisor: seed m*exp = 8.47591796875 <= 8.55; lift 4.26091796875 <= 4.275
+affine exponent table checked at c0 -> 0+ and c0 = 1/5
+  exact values at c0=1/5: {'L^2<=T^(8+2.05c)': ('42/5', '841/100'), 'seed contradiction: .95c - R0 + s < -4': ('-1001/250', '-4'), 'lift 4+.475c+s <= R0': ('512/125', '839/200'), 'cube W: R0+s <= X': ('1049/250', '21/5'), 'sq term1 4+R0/2+tau+s <= Y0': ('12387/2000', '63/10'), 'sq term2 2+R0+tau+s <= Y0': ('6291/1000', '63/10'), 'sq denom 2+R0/2+tau+s <= X': ('8387/2000', '21/5'), '100Lam/H: 4+s <= X': ('4001/1000', '21/5'), 'slope both 3X+Y0 <= kappa': ('189/10', '21'), 'slope cube 2X+2Y0 <= kappa': ('21', '21'), 'slope none 5X <= kappa': ('21', '21')}
+69^2/2^20 = 0.004540443420410156
+ordered pairs with gap in [N/4,N/2] >= N^2/8 for 16<=N<=20000; failures: []
+eta max 0.009080886840820312 eps < 1/50: True
+pi^3/2 + 1/pi^2 < 15.60456845445524
+scaled local error at B=256 <= 1.0842021724855044e-18
+.79 margin at B=256: lower bound 0.797 >= .79: True
+smallest integer log2 b with some delta (grid 1e-3) making the .79 argument work, m=45, gamma=.047: (223, Fraction(9, 1000))

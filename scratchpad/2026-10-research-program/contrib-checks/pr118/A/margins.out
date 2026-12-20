@@ -1,0 +1,64 @@
+ln2 in [0.69314718055994528623, 0.69314718055994528623]  pi in [3.141592653589793116, 3.141592653589793116]
+
+sec | inequality                                                     | at k=125                                                     | holds | k0 (all k in [k0,400]) | fails at (100..124, last 3)
+2   | (2a) 2^20 b^20 <= T^.001                                       | log2: 2520 <= 1.407e14                                       | True  | 1     | []  || ext: linear in k, positive slope; T-monotone
+2   | (2b) 1 + 3 b ln b <= b^3                                       | 1+3b*86.64 vs b^3                                            | True  | 1     | []  || ext: b^3 grows faster
+2   | (3a) 8.41/45 + 6*2^45/(kU) <= .19                              | 0.188388888889 <= 0.19                                       | True  | 61    | []  || ext: cost decreasing in k
+2   | (3b) 4.195/45 + 6*2^45/(kU) <= .095                            | 0.0947222222222 <= 0.095 (slack 0.000277777777778)           | True  | 106   | [103, 104, 105]  || ext: cost decreasing in k
+3   | L^2 <= 4T^8.40 <= T^8.41                                       | 2 <= .01kU                                                   | True  | 1     | []  || ext: monotone
+3   | initial: 256 Lambda T^.19 / R < T^-4  <=> 8+3k < .005kU        | 383 < 7.0e14                                                 | True  | 1     | []  || ext: monotone
+3   | H = floor(T^4.2) >= R = T^4.195 (T^.005 >= 2)                  | 1 <= .005kU                                                  | True  | 1     | []  || ext: monotone
+3   | lift: L^2|nu| <= 27R/H < 1/2  <=> 108 < T^.005                 | log2 108 = 6.75 < 7.0e14                                     | True  | 1     | []  || ext: monotone
+3   | lift: 100 Lambda/L <= T^-4/2  <=  400 b^3 <= T^.2              | 9+3k <= .2kU                                                 | True  | 1     | []  || ext: monotone
+3   | lift: 32 tau(r) Lambda^2 T^4 <= R  <=  32 b^6 <= T^.1 (tau<=T^.095) | 5+6k <= .1kU                                                 | True  | 1     | []  || ext: monotone
+4   | cube: 6 b^3 R <= T^4.2 and 64 b^4 V <= T^4.2                   | 6+4k <= .005kU                                               | True  | 1     | []  || ext: monotone
+4   | H' >= 16/eta  <=  512 b^1.5 T^2.095 <= T^6.3                   | 196.5 <= 5.9e17                                              | True  | 1     | []  || ext: monotone
+4   | eps <= eta/32  <=  2^15 b^2.5 <= T^.01                         | 327.5 <= 1.4e15                                              | True  | 1     | []  || ext: monotone
+4   | square u: 512 b^4.5 T^4.1925 <= T^4.2                          | 9+4.5k <= .0075kU                                            | True  | 1     | []  || ext: monotone
+4   | square radius: 512 b^3 * 1024 b b^1.5 T^6.29 <= T^6.30         | 19+5.5k <= .01kU                                             | True  | 1     | []  || ext: monotone
+5   | (1 + ln b)/b <= .001                                           | 87.6/2^125                                                   | True  | 14    | []  || ext: decreasing
+5   | pi/b <= .001                                                   | tiny                                                         | True  | 12    | []  || ext: decreasing
+5   | column: 2 + pi/b + (1+pi/b) J <= G = 5 + .64 ln b              | 59.6882188922 <= [60.4517744448, 60.4517744448]              | True  | 6     | []  || ext: slope (1+pi/b)(2/pi) <= .6376 < .64; intercept 4.535 < 5 for all k >= 14
+5   | free: 2 + pi/b + (2 + pi/b) J <= 2G                            | 117.376437784 <= [120.90354889, 120.90354889]                | True  | 4     | []  || ext: slope 1.2739 < 1.28
+5   | (10) intercepts 4/k <= 1, 10/k <= 1                            | 0.08                                                         | True  | 10    | []  || ext: decreasing
+6   | (11) G^21.05 <= b, G = 5 + .64 ln b                            | G in [60.4517744447956, 60.4517744447956]; G^21.05/b in [0.741158533073, 0.741158533073] | True  | 125   | [122, 123, 124]  || ext: proved in text: d/dk 21.05 ln(5+.64k ln2) < 21.05/k < ln 2 for k >= 31; I re-verify k <= 400 and the derivative bound
+6   | contributor's majorant (5+.64*.694k)^21.05 <= 2^k              | ratio [0.758966827387, 0.758966827387]                       | True  | None  | []  || ext: same derivative argument
+6   | 1 - 2^(-1/421) > 1/1024  <=> 2*1023^421 > 1024^421             | constant                                                     | True  | 1     | []  || ext: constant
+6   | tail: 2^22 b^(1-U/421) < b^-2                                  | 22 + 125(1-U/421) < -250                                     | True  | 1     | []  || ext: monotone
+6   | M >= b^((b-11)/5)/4 >= T0^6.30                                 | holds                                                        | True  | 55    | []  || ext: b grows
+6   | w_j >= (2b-7)/5 > 2D                                           | holds                                                        | True  | 57    | []  || ext: linear in b
+6   | edge mass: 10 + 21U <= 21.05U                                  | 10 <= .05U                                                   | True  | 1     | []  || ext: constant
+6   | dyadic: 2 pi b^(1-9U) <= b^(-3U)                               | holds                                                        | True  | 1     | []  || ext: trivial for k >= 1 (2pi b < b^(6U))
+6   | blocks: floor((w-2D)/(5U+1)) >= b/(20U)                        | holds                                                        | True  | 58    | []  || ext: slope 2/(25U+5) > 1/(20U)
+6   | ln(1/.96) >= .04 (exp(-b/500U) step)                           | 0.0407986111111 >= .04                                       | True  | None  | []  || ext: constant
+6   | decay: b >= 2000 U^2 ln b                                      | 2^125 / (2000 U^2 * 125 ln2) = 193.635250585                 | True  | 118   | [115, 116, 117]  || ext: b / ln b increasing
+6   | 2 b^(-4U) <= b^(-3U); 2^11 b^(-2U) < b^(-2)                    | holds                                                        | True  | 1     | []  || ext: monotone
+6   | 2D <= (b - 4D)/4  (12D <= b)                                   | holds                                                        | True  | 58    | []  || ext: monotone
+6   | central: sqrt(2b/(pi(b+1)))(1-16D^2/(b-4D)) - 2b^-1.5 > .79    | lower bound 0.797787162785189                                | True  | 119   | [116, 117, 118]  || ext: each factor increasing in b
+6   | text's sufficient form: 797(b-1)(b-32D^2) - 2000b > 790 b^2    | holds                                                        | True  | 120   | [117, 118, 119]  || ext: monotone
+
+(11) status near the cutoff (rigorous):
+  k=118 4|k=False:  G^21.05<=b FAILS;   G^21<=b FAILS
+  k=119 4|k=False:  G^21.05<=b FAILS;   G^21<=b FAILS
+  k=120 4|k=True:  G^21.05<=b FAILS;   G^21<=b FAILS
+  k=121 4|k=False:  G^21.05<=b FAILS;   G^21<=b FAILS
+  k=122 4|k=False:  G^21.05<=b FAILS;   G^21<=b FAILS
+  k=123 4|k=False:  G^21.05<=b FAILS;   G^21<=b FAILS
+  k=124 4|k=True:  G^21.05<=b FAILS;   G^21<=b FAILS
+  k=125 4|k=False:  G^21.05<=b holds;   G^21<=b holds
+  k=126 4|k=False:  G^21.05<=b holds;   G^21<=b holds
+  k=127 4|k=False:  G^21.05<=b holds;   G^21<=b holds
+  k=128 4|k=True:  G^21.05<=b holds;   G^21<=b holds
+  k=129 4|k=False:  G^21.05<=b holds;   G^21<=b holds
+  k=130 4|k=False:  G^21.05<=b holds;   G^21<=b holds
+  k=131 4|k=False:  G^21.05<=b holds;   G^21<=b holds
+G^21/b at 125 in [0.603727085518, 0.603727085518]
+sharper G* = column LHS, exponent 21 (what the structure needs at least):
+  k=119: G*^21 <= b ? False   (G* = 57.0405916904)
+  k=120: G*^21 <= b ? False   (G* = 57.4818628907)
+  k=121: G*^21 <= b ? False   (G* = 57.923134091)
+  k=122: G*^21 <= b ? False   (G* = 58.3644052913)
+  k=123: G*^21 <= b ? False   (G* = 58.8056764916)
+  k=124: G*^21 <= b ? True   (G* = 59.2469476919)
+  k=125: G*^21 <= b ? True   (G* = 59.6882188922)
+  k=126: G*^21 <= b ? True   (G* = 60.1294900925)

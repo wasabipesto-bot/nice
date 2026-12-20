@@ -1,0 +1,5 @@
+b=64 (k=6) interval size ~2^75.0, 63 classes sampled x 40000: sqrt(b)P mean 0.770 min 0.739 (se~0.012) max 0.806; sieve classes 8: mean 0.774 min 0.761
+b=128 (k=7) interval size ~2^177.6, 127 classes sampled x 20000: sqrt(b)P mean 0.792 min 0.731 (se~0.020) max 0.851; sieve classes 2: mean 0.795 min 0.773
+b=512 (k=9) interval size ~2^920.8, 63 classes sampled x 6000: sqrt(b)P mean 0.801 min 0.698 (se~0.051) max 0.947; sieve classes 4: mean 0.778 min 0.705
+b=1024 (k=10) interval size ~2^2046.1, 67 classes sampled x 4000: sqrt(b)P mean 0.797 min 0.640 (se~0.072) max 0.952; sieve classes 8: mean 0.801 min 0.664
+b=2048 (k=11) interval size ~2^4504.0, 64 classes sampled x 3000: sqrt(b)P mean 0.770 min 0.558 (se~0.092) max 1.071; sieve classes 4: mean 0.747 min 0.603

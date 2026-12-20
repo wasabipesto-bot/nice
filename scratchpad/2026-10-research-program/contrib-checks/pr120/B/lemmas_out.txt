@@ -1,0 +1,72 @@
+
+== A. thresholds of the table (m=45, gamma=.047, U=2^50, A+k+6 <= .013*2^50)
+kappa 21 1/kappa 0.047619047619047616 omega 13/1000
+delta=0.001: at B0=192: {'B>=192': True, 'U<=b^.4': True, 'mass': True, 'contraction': True} | first B with (1): 192, holds on [192,3192): True
+   at B0: b^delta = 2^0.192 = 1.142; interior tests need |V| >= J*b^(1-delta) = 0.875 J b; edge partition: at most 1 interval(s)
+   M >= b^(Y0 U): True | w_i - 2D > b/3: True | d+k <= 69UB: True | (69UB)^2 <= b^(1-delta)/2^20*69^2... check (69UB)^2 * 200 <= b^(1-delta): True | absorption .005c0*U*B >= 20B+20: True
+delta=0.01: at B0=256: {'B>=192': True, 'U<=b^.4': True, 'mass': True, 'contraction': True} | first B with (1): 225, holds on [225,3225): True
+   at B0: b^delta = 2^2.560 = 5.897; interior tests need |V| >= J*b^(1-delta) = 0.170 J b; edge partition: at most 5 interval(s)
+   M >= b^(Y0 U): True | w_i - 2D > b/3: True | d+k <= 69UB: True | (69UB)^2 <= b^(1-delta)/2^20*69^2... check (69UB)^2 * 200 <= b^(1-delta): True | absorption .005c0*U*B >= 20B+20: True
+delta=0.04: at B0=2048: {'B>=192': True, 'U<=b^.4': True, 'mass': True, 'contraction': True} | first B with (1): 1587, holds on [1587,4587): True
+   at B0: b^delta = 2^81.920 = 4574854063881718614458368.000; interior tests need |V| >= J*b^(1-delta) = 0.000 J b; edge partition: at most 4574854063881718614458368 interval(s)
+   M >= b^(Y0 U): True | w_i - 2D > b/3: True | d+k <= 69UB: True | (69UB)^2 <= b^(1-delta)/2^20*69^2... check (69UB)^2 * 200 <= b^(1-delta): True | absorption .005c0*U*B >= 20B+20: True
+
+== A2. smallest B where some eligible test is nontrivial (b^delta >= 2: a two-interval edge partition, a half interval)
+delta=0.001: b^delta >= 2 from B = 1000; b^delta >= 4 (half-count eligibility 2b^-delta <= 1/2) from B = 2000
+delta=0.01: b^delta >= 2 from B = 100; b^delta >= 4 (half-count eligibility 2b^-delta <= 1/2) from B = 200
+delta=0.04: b^delta >= 2 from B = 25; b^delta >= 4 (half-count eligibility 2b^-delta <= 1/2) from B = 50
+
+== A3. smallest B at which the half-count route works, m=45, gamma=.047 (delta free, delta*B >= log2(4b/(b-1)))
+first B: 219 with delta ~ 0.009133420091324201
+
+== B. exponent bookkeeping of §2, exact, c0 in {0, 1/5} (all linear in c0)
+c0 = 0 {'seed divisor': True, 'lift divisor': True, 'L^2 <= T^(8+2.05c0)': True, 'initial r<=R (need R0 - .95c0 - 4 >= s)': True, 'lift 27R/H<1/2 (X-R0 >= s)': True, 'lift 32L^2T^(4+.475c0)<=R': True, 'cube row R0+s <= X (u=6rc^3)': True, 'square width 6+.9625c0 + s <= Y0': True, 'square width 6+1.45c0 + s <= Y0': True, 'square denominator 4+.9625c0 + s <= X': True, 'slopes <= kappa': True}
+   margins: lift divisor 0.20908203125  square width 0.0
+c0 = 1/5 {'seed divisor': True, 'lift divisor': True, 'L^2 <= T^(8+2.05c0)': True, 'initial r<=R (need R0 - .95c0 - 4 >= s)': True, 'lift 27R/H<1/2 (X-R0 >= s)': True, 'lift 32L^2T^(4+.475c0)<=R': True, 'cube row R0+s <= X (u=6rc^3)': True, 'square width 6+.9625c0 + s <= Y0': True, 'square width 6+1.45c0 + s <= Y0': True, 'square denominator 4+.9625c0 + s <= X': True, 'slopes <= kappa': True}
+   margins: lift divisor 0.01408203125  square width 0.01
+the general-m divisor cost: log_T(m^(2^m)) <= 2^m log2(m) / (U B) with U >= 2^(m+5)(m/45)^2:
+   m=45: 8.939e-04  vs  claimed 45^2/(30720 m) = 1.465e-03  ; c0=0.2000
+   m=46: 8.604e-04  vs  claimed 45^2/(30720 m) = 1.433e-03  ; c0=0.1957
+   m=60: 5.408e-04  vs  claimed 45^2/(30720 m) = 1.099e-03  ; c0=0.1500
+   m=100: 2.190e-04  vs  claimed 45^2/(30720 m) = 6.592e-04  ; c0=0.0900
+   m=200: 6.298e-05  vs  claimed 45^2/(30720 m) = 3.296e-04  ; c0=0.0450
+
+== C. divisor bound tau(n) <= m^(2^m) n^(1/m): spot check of the per-prime inequality a+1 <= m p^(a/m), p < 2^m
+violations: 0
+
+== D. completion sums: direct vs falling-factorial formula (own code), the 168 cases and more
+the 168-case family: cases 168 failures 0
+wider family (multinomial direct): cases 2802 failures 0
+
+== E. the eta bound: |formula/P_* - 1| <= 2 v^2 / min m  (with v <= min m / 2), exhaustive small
+cases 200 violations 0 max dev/eta 0.1197
+the without-replacement factor for j = b^.39 prescribed labels all in one part of size b/2 (iid model):
+   B=64: j^2/(2m) - j^2/(2b) = 2.887e-05
+   B=128: j^2/(2m) - j^2/(2b) = 1.667e-09
+   B=256: j^2/(2m) - j^2/(2b) = 5.559e-18
+   B=512: j^2/(2m) - j^2/(2b) = 6.179e-35
+
+== F. envelope g(a) dominates every union-of-intervals mean; G <= 2(2+ln b) b^delta
+random tests 5415 violations 0
+G bound held on the sample bases
+
+== G. §3 contraction pieces: pair count >= N^2/8 (N>=16), 1-cos(2 pi x) >= 8x^2 on |x|<=1/2
+N in [16,3000] failures: 0
+1-cos >= 8x^2 min slack on grid: 0.0
+N||t||>=1 => |interval mean| <= 1/2 sampled max: 0.22010541276929005
+
+== H. §5 local law constants
+max |z - gauss| / (v|t|^3): 0.165 (must be <= 1);  max max(|z|,gauss)/exp(-2vt^2/pi^2): 1.0
+pi^3/2 + 1/pi^2 = 15.604459523792245 <= 17
+max over the grid of sup_t |Bin - Gauss| * s^2 = 0.1228 (proof uses 17)
+   b=101 h=50: sqrt(b)*gauss = 0.79792 >= .797(1-5/(2b)) = 0.77727: True
+   b=101 h=51: sqrt(b)*gauss = 0.78228 >= .797(1-5/(2b)) = 0.77727: True
+   b=1001 h=500: sqrt(b)*gauss = 0.79788 >= .797(1-5/(2b)) = 0.79501: True
+   b=1001 h=501: sqrt(b)*gauss = 0.79629 >= .797(1-5/(2b)) = 0.79501: True
+   b=1000001 h=500000: sqrt(b)*gauss = 0.79788 >= .797(1-5/(2b)) = 0.79700: True
+   b=1000001 h=500001: sqrt(b)*gauss = 0.79788 >= .797(1-5/(2b)) = 0.79700: True
+scaled local error at B=256 (5(40+4d)/sqrt b + b^-5/2) = 1.0842021724855044e-18 ; contributor wrote (200+1360 U B)/sqrt b = 1.1519648082658485e-18
+2 b^-.010 <= (b-1)/(2b) at B=256: True  (2^-2.56*2 = 0.33915108186191795 )
+
+== I. k = floor(b^.39): smallest B (log2 scale, floats, trend only) where some m, gamma, delta meet (1), A=3
+first B (step 10) with (1) satisfiable at k=b^.39: 230  log2(eta) there ~ -16.3  (m, delta, gamma) = (80, 0.001, 0.03791496960486322)

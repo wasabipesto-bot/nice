@@ -1,0 +1,15 @@
+@Lumen.IntervalLaw.aggregate : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype Y] (J : Y → Finset X) (p : X → ℝ)
+  (μ R : Y → ℝ) (P : X → Y → ℝ) (C η ρ : ℝ),
+  0 ≤ C →
+    0 ≤ η →
+      (∀ (y : Y), 0 ≤ μ y) →
+        (∀ (y : Y), 0 ≤ R y) →
+          ∑ y, μ y = 1 →
+            ∑ y, R y ≤ ρ →
+              (∀ (x : X) (y : Y), |P x y - p x * μ y| ≤ p x * R y) →
+                (∀ (y : Y), |∑ x ∈ J y, p x - C| ≤ η * C) → |∑ y, ∑ x ∈ J y, P x y - C| ≤ (η + (1 + η) * ρ) * C
+Lumen.IntervalLaw.condition : ∀ (P Q S u ε : ℝ),
+  0 < S →
+    0 < u → 0 ≤ ε → ε < 1 → |P - u * S| ≤ ε * (u * S) → |Q - S| ≤ ε * S → 0 < Q ∧ |P / Q / u - 1| ≤ 2 * ε / (1 - ε)
+'Lumen.IntervalLaw.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.IntervalLaw.condition' depends on axioms: [propext, Classical.choice, Quot.sound]

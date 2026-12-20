@@ -1,0 +1,3 @@
+# part (i) of cubic.c after the units fix (nu = r*xi - a), run with ONLY_I=1 on the M4; copied from the terminal
+(i) worst per-h case L=2000 r=1826 h=1862 nu=-6.71e-11
+(i) 252 cases: max ratio  sum_{q nmid k}F / 2(L+q)Lam = 0.2976 ; multiples / (tau Lam^2/(2|nu|)) [proof allows twice this] = 0.4912 ; DS / bound = 0.4000

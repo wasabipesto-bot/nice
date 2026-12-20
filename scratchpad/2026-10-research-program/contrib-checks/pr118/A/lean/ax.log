@@ -1,0 +1,16 @@
+Lumen.Cubic.lift : ∀ (f : ℕ → ℂ) (δ : ℝ) (H M : ℕ),
+  1 ≤ H →
+    H ≤ M →
+      ∀ (err : ℕ → ℝ) (R : ℝ),
+        (∀ (r : ℕ), 0 ≤ err r) →
+          Lumen.Cubic.Large f δ 0 M →
+            (∀ (x L : ℕ),
+                x + L ≤ M → H ≤ L → L < 2 * H → Lumen.Cubic.Large f δ x L → ∃ r, 1 ≤ r ∧ ↑r ≤ R ∧ ↑L ^ 3 * err r ≤ R) →
+              (∀ (x L : ℕ),
+                  x + L ≤ M →
+                    H ≤ L →
+                      Lumen.Cubic.Large f δ x L →
+                        ∀ (r : ℕ), 1 ≤ r → ↑r ≤ R → ↑L ^ 3 * err r ≤ 27 * R → ↑L ^ 3 * err r ≤ R) →
+                ∃ r, 1 ≤ r ∧ ↑r ≤ R ∧ ↑M ^ 3 * err r ≤ R
+Lumen.Cubic.Large : (ℕ → ℂ) → ℝ → ℕ → ℕ → Prop
+'Lumen.Cubic.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
