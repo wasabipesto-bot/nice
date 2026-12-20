@@ -1,0 +1,25 @@
+M = 9*10^12 = 9000000000000
+7*2^40 = 7696581394432 < M: True ; 7*2^41 = 15393162788864 >= M: True
+least i with 7*2^i >= M: 41
+least i with 9*2^i > 16e6: 21 (C12.40 from 21)
+least i with 9*2^i >= M: 40 (C12.40 to 57, C12.39 from 58)
+9*2^57 = 1297036692682702848 9*2^58 = 2594073385365405696
+3^j: least exponent above 1.6e7 = 16 (row needs >= 16: True); least exponent >= M = 28
+4*3^j: least exponent above 1.6e7 = 14 (row needs >= 14: True); least exponent >= M = 26
+2^i: least exponent above 1.6e7 = 24 (row needs >= 24: True); least exponent >= M = 44
+3*2^i: least exponent above 1.6e7 = 23 (row needs >= 23: True); least exponent >= M = 42
+1e16 of the form 2^i3^j (i,j>=3)? False
+3P: P >= ceil(M/3) = 3000000000000 >= 3700000: True
+4P: P >= ceil(M/4) = 2250000000000 >= 4000000: True
+8P: P >= ceil(M/8) = 1125000000000 >= 2000000: True
+9P: P >= ceil(M/9) = 1000000000000 >= 1000000: True
+C12.15E needs P >= 631: True
+9*7000*10560^2 = 7025356800000 < M: True
+largest H with 63000 H^2 <= M: 11952 check True False
+admissible H with 9*(7000H-1)*H >= M (would break the size step): []
+min over admissible H of ceil(M/(9H))/(7000H) = 1.2813
+R >= 7000*7 = 49000 > 1
+isqrt(M) = 3000000 exact: True
+1.02e10 <= M: True ; 1e9 <= M: True
+Window20 -> Window: 500*(j-a) = 25*(20*(j-a)) < 25*m <= 49*m for m > 0
+smallest k > 1 coprime to 30: 7

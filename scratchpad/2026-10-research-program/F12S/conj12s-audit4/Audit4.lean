@@ -85,7 +85,10 @@ open Lean Meta in
   -- the terms of toRemaining2 and in59
   for (thm, mk, fs) in [(`F12S.Remaining3.toRemaining2, `F12S.Remaining2.mk, f2),
       (`F12S.Remaining3.in59, `F12S.Next.In59.mk, f59)] do
-    let some v := (← getConstInfo thm).value? | throwError "no value {thm}"
+    let v ← match (← getConstInfo thm) with
+      | .thmInfo t => pure t.value
+      | .defnInfo d => pure d.value
+      | _ => throwError "no value {thm}"
     let body := v.bindingBody!
     let fn := body.getAppFn
     let args := body.getAppArgs
@@ -100,6 +103,8 @@ open Lean Meta in
     logInfo m!"{thm}: {mk} applied to exactly the expected projections/theorems: {good}"
     if !good then ok := false
   -- conj12_of_remaining3's value
-  let some v := (← getConstInfo `F12S.conj12_of_remaining3).value? | throwError "no value"
+  let v ← match (← getConstInfo `F12S.conj12_of_remaining3) with
+    | .thmInfo t => pure t.value
+    | _ => throwError "no value"
   logInfo m!"conj12_of_remaining3 := {v}"
   logInfo m!"ALL-EXPR-EQUAL: {ok}"

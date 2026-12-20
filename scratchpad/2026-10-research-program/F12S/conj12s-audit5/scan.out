@@ -1,0 +1,17 @@
+F12S/C55/C55n.lean:88:  have n3 : ((9 : ℕ) = 3) ↔ False := by decide
+F12S/C55/C55n.lean:89:  have n4 : ((9 : ℕ) = 4) ↔ False := by decide
+F12S/C55/C55n.lean:90:  have n7 : ((9 : ℕ) = 7) ↔ False := by decide
+F12S/C55/C55n.lean:91:  have n8 : ((9 : ℕ) = 8) ↔ False := by decide
+F12S/C55/Smooth.lean:69:  interval_cases k <;> simp_all
+F12S/C55/Assembly.lean:88:      (by simp only [Adm, not_and_or, not_not] at hA; rcases hA with h | h <;> simp_all) hN
+F12S/Remaining5.lean:24:  /-- C12.44 (`PUSH24/XII6/anvil/RESULT.md`): exact computation, one cluster run; partial re-runs -/
+F12S/Remaining4.lean:26:  /-- C12.44 (`PUSH24/XII6/anvil/RESULT.md`): exact computation, one cluster run; partial re-runs -/
+CheckC55.lean:4:`Classical.choice`, `Quot.sound`). -/
+Lumen/Hit.lean:9:set_option maxHeartbeats 1000000
+Lumen/Hit.lean:42:    | zero => simpa using mul_nonneg (show (0 : ℤ) ≤ 16 by decide) (hr n).1
+Lumen/Hit.lean:95:  have := grows 16 (by decide)
+Lumen/Hit.lean:172:  have he : e^2 = 1 := by rcases hs with rfl | rfl <;> decide
+Lumen/Hit.lean:182:    mul_pos (mul_pos (by decide) hm2) (pow_pos hH _)
+Lumen/Hit.lean:210:    exact (floor_eq _ _ _ _ _ e (mul_pos (by decide) (pow_pos hM _)) hs hl ht hv hv').symm
+Lumen/Hit.lean:218:    rcases ha with h|h|h|h|h|h|h|h|h <;> rw [h] <;> decide
+CheckAll.lean:5:exactly `propext`, `Classical.choice`, `Quot.sound`. `build-all.sh` counts the lines. -/

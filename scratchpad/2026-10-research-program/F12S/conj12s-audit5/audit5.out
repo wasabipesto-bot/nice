@@ -1,0 +1,164 @@
+F12S.C55.c12_55_holds : F12S.Next.Rows →
+  F12S.Next.In59 → F12S.C55.F62 → F12S.C55.F63i → F12S.C55.In55 → ∀ (m : ℕ), 9 * 10 ^ 12 ≤ m → F12S.NoTwoRun (m + 1)
+F12S.C55.N.c12_55n_holds : ∀ (m x Q : ℕ) (A τ : ℤ),
+  9 * 10 ^ 12 ≤ m →
+    1 ≤ x →
+      x < m →
+        F12S.gN m x = 9 →
+          F12S.Rel m x 9 Q A τ →
+            (9, Q, τ.natAbs) ∈ F12S.ElevenT →
+              7 ≤ F12S.C55.m6 m → F12S.C55.m6 m ≤ 10560 → F12S.C55.Window20 (↑m) (↑x ^ 3)
+F12S.Remaining4.toRemaining3 : F12S.Remaining4 → F12S.Remaining3
+F12S.Remaining5.toRemaining4 : F12S.Remaining5 → F12S.Remaining4
+F12S.conj12_of_remaining4 : F12S.Remaining4 → Niceness.conj12
+F12S.conj12_of_remaining5 : F12S.Remaining5 → Niceness.conj12
+Lumen.RankHit.nine : ∀ (m X y A e H R z w a : ℤ),
+  Lumen.RankHit.classes m X A e →
+    e = 1 ∨ e = -1 →
+      X = 27 * y ^ 3 →
+        m = 9 * R * H →
+          7 ≤ H →
+            6 * z = 1 + H * w →
+              7000 * H ≤ R →
+                2 ∣ R ∨ 3 ∣ R →
+                  (2 ∣ R → ¬2 ∣ X) →
+                    ∃ l,
+                      a ≤ l ∧
+                        l < l + 2 * R ∧
+                          20 * (l + 2 * R - a) < m ∧ Lumen.RankHit.Z m X l = Lumen.RankHit.Z m X (l + 2 * R)
+'F12S.C55.c12_55_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C55.N.c12_55n_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining4.toRemaining3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining5.toRemaining4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.RankHit.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Remaining3 24 fields, Remaining4 29, Remaining5 28, In55 6
+Remaining5 fields: [c12_1,
+ c12_9,
+ c12_44,
+ c12_15E,
+ c12_16,
+ c12_32,
+ c12_34,
+ c12_13,
+ c12_37,
+ c12_64,
+ c12_65a,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_41,
+ c12_58,
+ c12_35,
+ c12_40,
+ c12_38,
+ c12_46,
+ c12_62,
+ c12_63i,
+ c12_43L0,
+ c12_39,
+ c12_45,
+ c12_55f,
+ c12_55s]
+OK   Remaining4 fields = Remaining3 \ c12_55 ++ In55
+OK   Remaining5 fields = Remaining4 \ c12_55n
+OK   Remaining4.c12_1 Expr-equal to F12S.Remaining3.c12_1
+OK   Remaining4.c12_9 Expr-equal to F12S.Remaining3.c12_9
+OK   Remaining4.c12_44 Expr-equal to F12S.Remaining3.c12_44
+OK   Remaining4.c12_15E Expr-equal to F12S.Remaining3.c12_15E
+OK   Remaining4.c12_16 Expr-equal to F12S.Remaining3.c12_16
+OK   Remaining4.c12_32 Expr-equal to F12S.Remaining3.c12_32
+OK   Remaining4.c12_34 Expr-equal to F12S.Remaining3.c12_34
+OK   Remaining4.c12_13 Expr-equal to F12S.Remaining3.c12_13
+OK   Remaining4.c12_37 Expr-equal to F12S.Remaining3.c12_37
+OK   Remaining4.c12_64 Expr-equal to F12S.Remaining3.c12_64
+OK   Remaining4.c12_65a Expr-equal to F12S.Remaining3.c12_65a
+OK   Remaining4.c12_65b Expr-equal to F12S.Remaining3.c12_65b
+OK   Remaining4.c12_67 Expr-equal to F12S.Remaining3.c12_67
+OK   Remaining4.c12_68 Expr-equal to F12S.Remaining3.c12_68
+OK   Remaining4.c12_69 Expr-equal to F12S.Remaining3.c12_69
+OK   Remaining4.c12_41 Expr-equal to F12S.Remaining3.c12_41
+OK   Remaining4.c12_58 Expr-equal to F12S.Remaining3.c12_58
+OK   Remaining4.c12_35 Expr-equal to F12S.Remaining3.c12_35
+OK   Remaining4.c12_40 Expr-equal to F12S.Remaining3.c12_40
+OK   Remaining4.c12_38 Expr-equal to F12S.Remaining3.c12_38
+OK   Remaining4.c12_46 Expr-equal to F12S.Remaining3.c12_46
+OK   Remaining4.c12_62 Expr-equal to F12S.Remaining3.c12_62
+OK   Remaining4.c12_63i Expr-equal to F12S.Remaining3.c12_63i
+OK   Remaining4.c12_43L0 Expr-equal to F12S.C55.In55.c12_43L0
+OK   Remaining4.c12_39 Expr-equal to F12S.C55.In55.c12_39
+OK   Remaining4.c12_45 Expr-equal to F12S.C55.In55.c12_45
+OK   Remaining4.c12_55n Expr-equal to F12S.C55.In55.c12_55n
+OK   Remaining4.c12_55f Expr-equal to F12S.C55.In55.c12_55f
+OK   Remaining4.c12_55s Expr-equal to F12S.C55.In55.c12_55s
+OK   Remaining5.c12_1 Expr-equal to Remaining4.c12_1
+OK   Remaining5.c12_9 Expr-equal to Remaining4.c12_9
+OK   Remaining5.c12_44 Expr-equal to Remaining4.c12_44
+OK   Remaining5.c12_15E Expr-equal to Remaining4.c12_15E
+OK   Remaining5.c12_16 Expr-equal to Remaining4.c12_16
+OK   Remaining5.c12_32 Expr-equal to Remaining4.c12_32
+OK   Remaining5.c12_34 Expr-equal to Remaining4.c12_34
+OK   Remaining5.c12_13 Expr-equal to Remaining4.c12_13
+OK   Remaining5.c12_37 Expr-equal to Remaining4.c12_37
+OK   Remaining5.c12_64 Expr-equal to Remaining4.c12_64
+OK   Remaining5.c12_65a Expr-equal to Remaining4.c12_65a
+OK   Remaining5.c12_65b Expr-equal to Remaining4.c12_65b
+OK   Remaining5.c12_67 Expr-equal to Remaining4.c12_67
+OK   Remaining5.c12_68 Expr-equal to Remaining4.c12_68
+OK   Remaining5.c12_69 Expr-equal to Remaining4.c12_69
+OK   Remaining5.c12_41 Expr-equal to Remaining4.c12_41
+OK   Remaining5.c12_58 Expr-equal to Remaining4.c12_58
+OK   Remaining5.c12_35 Expr-equal to Remaining4.c12_35
+OK   Remaining5.c12_40 Expr-equal to Remaining4.c12_40
+OK   Remaining5.c12_38 Expr-equal to Remaining4.c12_38
+OK   Remaining5.c12_46 Expr-equal to Remaining4.c12_46
+OK   Remaining5.c12_62 Expr-equal to Remaining4.c12_62
+OK   Remaining5.c12_63i Expr-equal to Remaining4.c12_63i
+OK   Remaining5.c12_43L0 Expr-equal to Remaining4.c12_43L0
+OK   Remaining5.c12_39 Expr-equal to Remaining4.c12_39
+OK   Remaining5.c12_45 Expr-equal to Remaining4.c12_45
+OK   Remaining5.c12_55f Expr-equal to Remaining4.c12_55f
+OK   Remaining5.c12_55s Expr-equal to Remaining4.c12_55s
+OK   c12_55n_holds type Expr-equal to In55.c12_55n
+OK   c12_55n_holds type Expr-equal to Remaining4.c12_55n
+c12_55_holds hypotheses: [F12S.Next.Rows, F12S.Next.In59, F12S.C55.F62, F12S.C55.F63i, F12S.C55.In55]
+OK   c12_55_holds conclusion independent of its five hypotheses
+OK   c12_55_holds conclusion Expr-equal to Remaining3.c12_55
+OK   c12_55_holds conclusion Expr-equal to In63.c12_55
+OK   c12_55_holds hypotheses are exactly Rows, In59, F62, F63i, In55 (no In63)
+OK   F12S.C55.F62 Expr-equal to In63.c12_62
+OK   F12S.C55.F62 Expr-equal to Remaining3.c12_62
+OK   F12S.C55.F62 Expr-equal to Remaining4.c12_62
+OK   F12S.C55.F63i Expr-equal to In63.c12_63i
+OK   F12S.C55.F63i Expr-equal to Remaining3.c12_63i
+OK   F12S.C55.F63i Expr-equal to Remaining4.c12_63i
+OK   F12S.Next.Rows has no field c12_55
+OK   F12S.Next.In59 has no field c12_55
+OK   F12S.C55.In55 has no field c12_55
+F12S.Remaining4.toRemaining3.c12_55 := F12S.C55.c12_55_holds (F12S.Remaining4.rows R) (F12S.Remaining4.in59 R) R.c12_62
+  R.c12_63i (F12S.Remaining4.in55 R)
+OK   F12S.Remaining4.toRemaining3: F12S.Remaining3.mk with bare projections except c12_55
+F12S.Remaining5.toRemaining4.c12_55n := F12S.C55.N.c12_55n_holds
+OK   F12S.Remaining5.toRemaining4: F12S.Remaining4.mk with bare projections except c12_55n
+OK   toRemaining3.c12_55 = c12_55_holds R.rows R.in59 R.c12_62 R.c12_63i R.in55
+OK   toRemaining4.c12_55n = F12S.C55.N.c12_55n_holds
+OK   F12S.Remaining4.rows: bare projections (closed terms listed above)
+OK   F12S.Remaining4.in55: bare projections (closed terms listed above)
+  F12S.Remaining4.in59.c12_0 := F12S.Next.c12_0_holds
+  F12S.Remaining4.in59.c12_56 := F12S.Next.C56.c12_56_holds
+  F12S.Remaining4.in59.c12_57 := F12S.C57.c12_57_holds
+OK   F12S.Remaining4.in59: bare projections (closed terms listed above)
+c12_55_holds reaches 292 F12S/Lumen constants
+F12S.Next.Rows: used [c12_15E, c12_16, c12_32, c12_34, c12_13, c12_37]; NOT used []
+F12S.Next.In59: used [c12_0, c12_41, c12_35, c12_40, c12_38, c12_46]; NOT used [c12_56, c12_57, c12_58]
+F12S.C55.In55: used [c12_43L0, c12_39, c12_45, c12_55n, c12_55f, c12_55s]; NOT used []
+F12S.Next.In63: used []; NOT used [c12_62, c12_63i, c12_55]
+hypothesis F12S.Next.Rows: occurs in the body: true
+hypothesis F12S.Next.In59: occurs in the body: true
+hypothesis F12S.C55.F62: occurs in the body: true
+hypothesis F12S.C55.F63i: occurs in the body: true
+hypothesis F12S.C55.In55: occurs in the body: true
+OK   all five hypotheses of c12_55_holds occur in its proof term
+AUDIT5-ALL: true

@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Generate README.md of the package from its files: structure sizes, the fields of Remaining5 with their doc
+comments, the discharged statements with their files and line counts, the audit reports present."""
+import re, sys, pathlib
+pkg = pathlib.Path(sys.argv[1])
+
+def fields(path, struct):
+    lines = (pkg / path).read_text().split("\n")
+    i = next(k for k, l in enumerate(lines) if l.startswith(f"structure {struct} : Prop where")) + 1
+    out, doc = [], []
+    while i < len(lines) and not re.match(r"^(namespace|end|theorem)\b", lines[i]):
+        l = lines[i]
+        if l.startswith("  /--"):
+            doc = [l]
+            while not doc[-1].rstrip().endswith("-/"):
+                i += 1; doc.append(lines[i])
+        else:
+            m = re.match(r"^  ([A-Za-z0-9_]+) :", l)
+            if m:
+                d = " ".join(x.strip() for x in doc)
+                d = re.sub(r"^/--\s*", "", d); d = re.sub(r"\s*-/$", "", d)
+                out.append((m.group(1), d)); doc = []
+        i += 1
+    return out
+
+def nlines(p):
+    return len((pkg / p).read_text().rstrip("\n").split("\n"))
+
+chain = [("Inputs", "F12S/Inputs.lean", "conj12_of_inputs", "F12S/Main.lean"),
+         ("Remaining", "F12S/Remaining.lean", "conj12_of_remaining", "F12S/Remaining.lean"),
+         ("Remaining2", "F12S/Remaining2.lean", "conj12_of_remaining2", "F12S/Remaining2.lean"),
+         ("Remaining3", "F12S/Remaining3.lean", "conj12_of_remaining3", "F12S/Remaining3.lean"),
+         ("Remaining4", "F12S/Remaining4.lean", "conj12_of_remaining4", "F12S/Remaining4.lean"),
+         ("Remaining5", "F12S/Remaining5.lean", "conj12_of_remaining5", "F12S/Remaining5.lean")]
+sizes = {s: len(fields(p, s)) for s, p, _, _ in chain}
+for s, p, t, f in chain:
+    assert re.search(rf"^theorem {t}\b", (pkg / f).read_text(), re.M), t
+
+# discharged statements: (full name, what it fills, files of its proof; the first defines it)
+dis = [
+ ("F12S.endpoints", "the proposition `Endpoints` taken by `conj12_of_inputs_E`", ["F12S/Endpoints.lean"]),
+ ("F12S.propV_holds", "field `propV` of `Inputs`", ["F12S/PropV.lean"]),
+ ("F12S.C70.c12_70_holds", "field `c12_70` of `Inputs`",
+  ["F12S/C70/Final.lean", "F12S/C70/Shapes.lean", "F12S/C70/Bridge.lean", "Lumen/Nine.lean", "Lumen/Wall.lean",
+   "Lumen/Scaled.lean", "Lumen/Translate.lean", "Lumen/Integral.lean", "Lumen/Small.lean"]),
+ ("F12S.Next.c12_59_holds", "field `c12_59` of `Remaining` (from `Rows`, `In59`)",
+  ["F12S/Next/Assembly59.lean", "F12S/Next/Shapes59.lean", "F12S/Next/Fields.lean", "F12S/Next/Defs.lean"]),
+ ("F12S.Next.c12_63_holds", "field `c12_63` of `Remaining` (from `Rows`, `In59`, `In63`)",
+  ["F12S/Next/Assembly63.lean"]),
+ ("F12S.Next.C56.c12_56_holds", "field `c12_56` of `In59` / `Remaining2`",
+  ["F12S/Next/C56.lean", "Lumen/Large.lean", "Lumen/Combine.lean"]),
+ ("F12S.Next.c12_0_holds", "field `c12_0` of `In59` / `Remaining2`", ["F12S/Next/C0.lean"]),
+ ("F12S.C57.c12_57_holds", "field `c12_57` of `In59` / `Remaining2`",
+  ["F12S/C57/Final.lean", "F12S/C57/Cases37.lean", "F12S/C57/Cases48.lean", "F12S/C57/Engines.lean",
+   "Lumen/Short.lean"]),
+ ("F12S.C55.c12_55_holds", "field `c12_55` of `Remaining3` (from `Rows`, `In59`, `c12_62`, `c12_63i`, `In55`)",
+  ["F12S/C55/Assembly.lean", "F12S/C55/Table.lean", "F12S/C55/Smooth.lean", "F12S/C55/Defs.lean"]),
+ ("F12S.C55.N.c12_55n_holds", "field `c12_55n` of `In55` / `Remaining4`", ["F12S/C55/C55n.lean", "Lumen/Hit.lean"]),
+]
+for full, _, files in dis:
+    short = full.split(".")[-1]
+    assert re.search(rf"^theorem {short}\b", (pkg / files[0]).read_text(), re.M), (full, files[0])
+
+def recid(doc):
+    m = re.match(r"(C12\.\d+(?: \((?:a|b|i)\)| Theorem E)?)", doc)
+    return m.group(1) if m else "?"
+
+R5 = fields("F12S/Remaining5.lean", "Remaining5")
+audits = [a for a in ["AUDIT.md", "AUDIT-DISCHARGE.md", "AUDIT-NEXT.md", "AUDIT-C0-C57.md"] if (pkg / a).exists()]
+def verdict(a):
+    t = (pkg / a).read_text()
+    m = re.search(r"## 0\. Verdict\s*\n\s*\n\*\*([A-Z ]+)\.?\*\*", t)
+    title = t.split("\n")[0].lstrip("# ").strip()
+    return title, (m.group(1).strip() if m else "see the report")
+
+o = []
+o.append("# conj12s: the assembly of conjecture 12 in Lean")
+o.append("")
+o.append(f"`F12S.conj12_of_remaining5 : F12S.Remaining5 → Niceness.conj12` states that Dan Stoyell's conjecture 12 "
+         f"(`Niceness.conj12`, as stated in his package `NicenessConjectures`, rev pinned in `lakefile.toml`) follows "
+         f"from the {sizes['Remaining5']} hypotheses of the structure `Remaining5`, one per recorded result. This package "
+         "is the Lean check of the ASSEMBLY of conjecture 12 and of some of its inputs; it is NOT a Lean proof of "
+         f"conjecture 12. The {sizes['Remaining5']} hypotheses are not proved in Lean here: conjecture 12 follows in "
+         "Lean only to the extent that each of those records is true.")
+o.append("")
+o.append("This file is generated by `int-tools/gen_readme.py` from the sources; do not edit it by hand.")
+o.append("")
+o.append("## Chain of structures")
+o.append("")
+o.append("Each structure is the previous one with some fields replaced by proved theorems, or by the inputs of a proof.")
+o.append("")
+o.append("| structure | fields | file | theorem |")
+o.append("|---|---|---|---|")
+for s, p, t, f in chain:
+    o.append(f"| `{s}` | {sizes[s]} | `{p}` | `{t}` (`{f}`) |")
+o.append("")
+o.append(f"## The {len(R5)} fields of `Remaining5`")
+o.append("")
+o.append("Doc comments as they stand in `F12S/Remaining5.lean` (copied there verbatim from `Remaining4`).")
+o.append("")
+o.append("| field | record | doc comment |")
+o.append("|---|---|---|")
+for n, d in R5:
+    o.append(f"| `{n}` | {recid(d)} | {d.replace('|', '\\|')} |")
+o.append("")
+o.append("## Discharged statements")
+o.append("")
+o.append("Proved in Lean here; any hypotheses they take (such as `Rows` or `In59`) are part of their stated types. The "
+         "first file defines the theorem; the others are the main files of its proof (imports not repeated) (`Lumen/` = contributed files, copied unmodified, hashes in "
+         "`Lumen/SHA256SUMS`). Line counts by `wc -l`.")
+o.append("")
+o.append("| theorem | fills | files (lines) |")
+o.append("|---|---|---|")
+for full, what, files in dis:
+    fl = ", ".join(f"`{f}` ({nlines(f)})" for f in files)
+    o.append(f"| `{full}` | {what} | {fl} |")
+o.append("")
+o.append("`CheckAll.lean` prints the axioms of the six `conj12_of_*` theorems and of every theorem above.")
+o.append("")
+o.append("## How to rebuild")
+o.append("")
+o.append("On a machine with the resolved packages (Mathlib and Dan's package already built, paths in `leanpath.txt`): "
+         "`./build-all.sh` (directory chosen with `INTDIR=`). It deletes `build/`, compiles every `.lean` file of the "
+         "package one at a time in dependency order with `lean -o` under a shared lock, stops at the first non-zero exit "
+         "or the first `declaration uses 'sorry'`, and checks that every axiom line of `CheckAll` is exactly "
+         "`[propext, Classical.choice, Quot.sound]`. The order is checked against the imports by "
+         "`int-tools/toposort.py . --check build-all.sh`. The log of the last full run is `build-all.log`.")
+o.append("")
+o.append("## Audits")
+o.append("")
+for a in audits:
+    t, v = verdict(a)
+    o.append(f"- `{a}`: {t}. Verdict: {v}.")
+o.append("")
+missing = [] if "AUDIT-C0-C57.md" in audits else ["`F12S/Next/C0.lean`, `F12S/C57/`, `Remaining3`"]
+o.append("Not yet audited: " + "; ".join(missing + ["the `F12S/C55/` files (`c12_55_holds`, `c12_55n_holds`)",
+         "`Remaining4`", "`Remaining5`"]) + ".")
+o.append("")
+mods = re.search(r'^MODS="([^"]*)"', (pkg / "build-all.sh").read_text(), re.M).group(1).split()
+srcs = set()
+for m in mods:
+    if m in ("Nine", "Wall", "Scaled", "Translate", "Integral", "Small", "Large", "Combine", "Short", "Hit"):
+        srcs.add(f"Lumen/{m}.lean")
+    elif m == "AxiomsY":
+        srcs.add("probe-tools/AxiomsY.lean")
+    else:
+        srcs.add(m.replace(".", "/") + ".lean")
+present = [str(f.relative_to(pkg)) for f in sorted(pkg.glob("F12S/**/*.lean")) + sorted(pkg.glob("Lumen/*.lean"))
+           + sorted(pkg.glob("*.lean")) + sorted(pkg.glob("probe-tools/*.lean"))]
+outside = [f for f in present if f not in srcs]
+if outside:
+    o.insert(o.index("## Audits"), "Files present in the package but not in `build-all.sh` when this page was generated "
+             "(work in progress, not part of the theorem above): " + ", ".join(f"`{f}`" for f in outside) + ".")
+    o.insert(o.index("## Audits"), "")
+(pkg / "README.md").write_text("\n".join(o))
+print(sizes, len(R5), audits)

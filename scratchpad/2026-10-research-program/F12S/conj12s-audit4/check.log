@@ -1,0 +1,137 @@
+=== Audit4 start 04:12:09
+=== Audit4 exit 1 04:12:15
+=== noAutoImplicit F12S/Next/C0.lean exit 0 04:12:39
+=== noAutoImplicit Lumen/Short.lean exit 0 04:12:45
+=== noAutoImplicit F12S/C57/Engines.lean exit 0 04:13:08
+Lumen.SixClasses.scaled : ∀ (m X D g H B t s v f c : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          X = m * B + g * t →
+            g * t * (s - 1) + 2 * B = g * H * v →
+              parity s 1 D v →
+                1 ≤ f →
+                  f % 2 = s % 2 →
+                    5 ≤ c →
+                      c % 2 = 1 →
+                        2 * (c + 2) ^ 2 ≤ H →
+                          2 * f * |t| * (m + 1) ≤ c * m →
+                            ¬H ∣ f ^ 2 * t * D →
+                              ∃ r,
+                                1 ≤ r ∧
+                                  r ≤ c ∧
+                                    r % 2 = 1 ∧
+                                      (digit m X (left s 1 D (f * r)) = digit m X (right s 1 D (f * r)) ∨
+                                        digit m X (left s 1 D (3 * (f * r))) = digit m X (right s 1 D (3 * (f * r))))
+Lumen.SixClasses.small_four : ∀ (m X A e H D z w a : ℤ),
+  X = 2 * m * A + 8 * e →
+    e = 1 ∨ e = -1 →
+      m = 4 * D * H →
+        7 ≤ H →
+          4 * z = 1 + H * w →
+            H ≤ 255 →
+              16000000 < m →
+                ∃ l,
+                  a ≤ l ∧
+                    l < l + 2 * D ∧
+                      500 * (l + 2 * D - a) < 49 * m ∧ Lumen.SixClasses.Z m X l = Lumen.SixClasses.Z m X (l + 2 * D)
+Lumen.ThreeResiduals.nonzero : ∀ (m X q D g H B t s v c : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          q * X = m * B + g * t →
+            g * t * (s - 1) + 2 * B = g * H * v →
+              2 ∣ s →
+                5 ≤ c →
+                  c % 2 = 1 →
+                    2 * (c + 2) ^ 2 ≤ H →
+                      4 * |t| * (m + 1) ≤ c * m →
+                        ¬H ∣ 4 * t * q * D →
+                          ∃ r,
+                            1 ≤ r ∧
+                              r ≤ c ∧
+                                (digit m X (left s q D (2 * r)) = digit m X (right s q D (2 * r)) ∨
+                                  digit m X (left s q D (6 * r)) = digit m X (right s q D (6 * r)))
+Lumen.ThreeResiduals.zero : ∀ (m X q D g H B t s v : ℤ),
+  0 < m →
+    m = g * D * H →
+      q * X = m * B + g * t →
+        g * t * (s - 1) + 2 * B = g * H * v →
+          2 ∣ s →
+            H ∣ 4 * t * q * D →
+              2 * |2 * drift m D (g * t)| < scale m →
+                digit m X (left s q D 2) = digit m X (right s q D 2) ∨
+                  digit m X (right s q D 2) = digit m X (right s q D 6)
+Lumen.ThreeResiduals.center : ∀ (a t z w H C : ℤ),
+  0 < H → 2 * t * z = 1 + H * w → ∃ k v, a ≤ k ∧ k < a + H ∧ t * (2 * k - 1) + C = H * v
+Lumen.ThreeResiduals.placed : ∀ (m X q D g H B t z w c a : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          0 < q →
+            q * X = m * B + g * t →
+              g ∣ 2 * B →
+                2 * t * z = 1 + H * w →
+                  5 ≤ c →
+                    c % 2 = 1 →
+                      2 * (c + 2) ^ 2 ≤ H →
+                        4 * |t| * (m + 1) ≤ c * m →
+                          500 * (H + 6 * c * q * D) < 49 * m →
+                            ∃ i j, a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ digit m X i = digit m X j
+=== noAutoImplicit F12S/C57/Cases37.lean exit 0 04:13:39
+F12S/C57/Cases37.lean:78:25: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C57/Cases37.lean:222:67: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C57/Cases37.lean:222:80: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C57/Cases37.lean:243:67: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C57/Cases37.lean:243:80: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== noAutoImplicit F12S/C57/Cases48.lean exit 0 04:13:59
+F12S/C57/Cases48.lean:197:55: warning: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C57/Cases48.lean:229:5: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C57/Cases48.lean:229:18: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== noAutoImplicit F12S/C57/Final.lean exit 0 04:14:08
+=== noAutoImplicit F12S/C57/ProbeC57.lean exit 0 04:14:18
+=== noAutoImplicit F12S/Remaining3.lean exit 0 04:14:28
+CHECK-DONE

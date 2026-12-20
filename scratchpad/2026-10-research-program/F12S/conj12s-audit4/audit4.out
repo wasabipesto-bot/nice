@@ -1,0 +1,193 @@
+F12S.Next.c12_0_holds : ∀ (b n u v a c : ℕ),
+  3 ≤ b →
+    1 ≤ u →
+      1 ≤ v →
+        a ≠ c →
+          a ≠ 0 →
+            a < b →
+              c < b →
+                b.digits n = List.replicate v c ++ List.replicate u a →
+                  Niceness.Nice b n → u + v = F12S.Lw b ∧ F12S.JGe b c v ∧ F12S.KGe b a u
+F12S.C57.c12_57_holds : ∀ (m x Q : ℕ) (A T : ℤ),
+  16000000 < m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          (F12S.gN m x, Q, T.natAbs) ∈ F12S.Next.Six →
+            ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * ↑m * A + T →
+              ¬F12S.Next.Exc57 (F12S.gN m x) Q T.natAbs m → F12S.C70.Window (↑m) (↑x ^ 3)
+F12S.C57.placed_half : ∀ (m X D g H B t z w c a : ℤ),
+  m = g * D * H →
+    0 < D →
+      D % 2 = 1 →
+        0 < g →
+          0 < m →
+            X = m * B + g * t →
+              g ∣ B →
+                t * z = 1 + H * w →
+                  5 ≤ c →
+                    c % 2 = 1 →
+                      2 * (c + 2) ^ 2 ≤ H →
+                        2 * |t| * (m + 1) ≤ c * m →
+                          500 * (H + 3 * c * D + 1) < 49 * m →
+                            ∃ i j,
+                              a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ Lumen.Wall.digit m X i = Lumen.Wall.digit m X j
+F12S.C57.placed_both : ∀ (m X g H B t z w a : ℤ),
+  m = g * H →
+    H % 2 = 1 →
+      0 < g →
+        0 < m →
+          X = m * B + g * t →
+            g ∣ B →
+              t * z = 1 + H * w →
+                2 ≤ |t| →
+                  2 * (4 * |t| + 3) ^ 2 ≤ H →
+                    4 * |t| * (m + 1) ≤ (4 * |t| + 1) * m →
+                      1000 * (6 * (4 * |t| + 1) + 1) + 500 * H < 98 * m →
+                        ∃ i j, a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ Lumen.Wall.digit m X i = Lumen.Wall.digit m X j
+F12S.Remaining3.toRemaining2 : F12S.Remaining3 → F12S.Remaining2
+F12S.Remaining3.in59 : F12S.Remaining3 → F12S.Next.In59
+F12S.conj12_of_remaining3 : F12S.Remaining3 → Niceness.conj12
+Lumen.SixClasses.small_four : ∀ (m X A e H D z w a : ℤ),
+  X = 2 * m * A + 8 * e →
+    e = 1 ∨ e = -1 →
+      m = 4 * D * H →
+        7 ≤ H →
+          4 * z = 1 + H * w →
+            H ≤ 255 →
+              16000000 < m →
+                ∃ l,
+                  a ≤ l ∧
+                    l < l + 2 * D ∧
+                      500 * (l + 2 * D - a) < 49 * m ∧ Lumen.SixClasses.Z m X l = Lumen.SixClasses.Z m X (l + 2 * D)
+Lumen.SixClasses.scaled : ∀ (m X D g H B t s v f c : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          X = m * B + g * t →
+            g * t * (s - 1) + 2 * B = g * H * v →
+              Lumen.Wall.parity s 1 D v →
+                1 ≤ f →
+                  f % 2 = s % 2 →
+                    5 ≤ c →
+                      c % 2 = 1 →
+                        2 * (c + 2) ^ 2 ≤ H →
+                          2 * f * |t| * (m + 1) ≤ c * m →
+                            ¬H ∣ f ^ 2 * t * D →
+                              ∃ r,
+                                1 ≤ r ∧
+                                  r ≤ c ∧
+                                    r % 2 = 1 ∧
+                                      (Lumen.Wall.digit m X (Lumen.Wall.left s 1 D (f * r)) =
+                                          Lumen.Wall.digit m X (Lumen.Wall.right s 1 D (f * r)) ∨
+                                        Lumen.Wall.digit m X (Lumen.Wall.left s 1 D (3 * (f * r))) =
+                                          Lumen.Wall.digit m X (Lumen.Wall.right s 1 D (3 * (f * r))))
+Lumen.ThreeResiduals.placed : ∀ (m X q D g H B t z w c a : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          0 < q →
+            q * X = m * B + g * t →
+              g ∣ 2 * B →
+                2 * t * z = 1 + H * w →
+                  5 ≤ c →
+                    c % 2 = 1 →
+                      2 * (c + 2) ^ 2 ≤ H →
+                        4 * |t| * (m + 1) ≤ c * m →
+                          500 * (H + 6 * c * q * D) < 49 * m →
+                            ∃ i j,
+                              a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ Lumen.Wall.digit m X i = Lumen.Wall.digit m X j
+'F12S.Next.c12_0_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.c12_57_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.placed_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.placed_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining3.toRemaining2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining3.in59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.zero_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.window_of_small_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.row7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C57.g8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.C56.c12_56_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.SixClasses.small_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem F12S.conj12_of_remaining3 : F12S.Remaining3 → Niceness.conj12 :=
+fun R => F12S.conj12_of_remaining2 (F12S.Remaining3.toRemaining2 R)
+def Niceness.conj12 : Prop :=
+∀ (b n u v a c : ℕ),
+  2 ≤ b →
+    1 ≤ u →
+      1 ≤ v →
+        a ≠ c →
+          a ≠ 0 →
+            a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → Niceness.Nice b n → b = 10 ∧ n = 69
+def F12S.Next.Six : List (ℕ × ℕ × ℕ) :=
+[(3, 1, 9), (4, 1, 8), (4, 2, 16), (4, 1, 16), (7, 1, 49), (8, 1, 64)]
+def F12S.Next.Exc57 : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun g Q T m =>
+  (g, Q, T) = (3, 1, 9) ∧ (F12S.IsGP 3 m ∨ F12S.Next.IsGPow2 3 m) ∨
+    ((g, Q, T) = (4, 1, 8) ∨ (g, Q, T) = (4, 2, 16)) ∧
+        (F12S.IsGP 4 m ∨ F12S.IsGP 8 m ∨ F12S.IsPow2 m ∨ F12S.Next.IsGPow2 3 m) ∨
+      (g, Q, T) = (4, 1, 16) ∧ F12S.IsGP 4 m ∨ (g, Q, T) = (7, 1, 49) ∧ F12S.Next.IsGPow2 7 m
+def F12S.C70.Window : ℤ → ℤ → Prop :=
+fun m X => ∀ (a : ℤ), ∃ i j, a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ F12S.C70.lab m X i = F12S.C70.lab m X j
+@[reducible] def F12S.C70.lab : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.Wall.digit m X k
+def F12S.LowOK : ℕ → ℕ → ℕ → Prop :=
+fun b x v =>
+  ∃ y z,
+    y < b ^ v ∧
+      z < b ^ v ∧
+        ↑b ^ v ∣ ↑y * (↑b - 1) ^ 2 - ↑x ^ 2 ∧
+          ↑b ^ v ∣ ↑z * (↑b - 1) ^ 3 + ↑x ^ 3 ∧
+            (List.map (Niceness.dig b y) (List.range v) ++ List.map (Niceness.dig b z) (List.range v)).Nodup
+def F12S.HighOK : ℕ → ℕ → ℕ → Prop :=
+fun b x u =>
+  (List.map (F12S.fracDig b (x ^ 2) ((b - 1) ^ 2)) (List.Ico (F12S.lead0 b (x ^ 2) ((b - 1) ^ 2) + 1) (u - 2)) ++
+      List.map (F12S.fracDig b (x ^ 3) ((b - 1) ^ 3)) (List.Ico (F12S.lead0 b (x ^ 3) ((b - 1) ^ 3) + 1) (u - 3))).Nodup
+def F12S.JGe : ℕ → ℕ → ℕ → Prop :=
+fun b x E => ∃ v, E ≤ v ∧ v ≤ F12S.Lw b - 1 ∧ F12S.LowOK b x v
+def F12S.KGe : ℕ → ℕ → ℕ → Prop :=
+fun b x E => E ≤ 7 ∨ ∃ u, E ≤ u ∧ u ≤ F12S.Lw b - 1 ∧ F12S.HighOK b x u
+def F12S.Lw : ℕ → ℕ :=
+fun b => F12S.cdiv b 5
+def F12S.lead0 : ℕ → ℕ → ℕ → ℕ :=
+fun b p q => if q ≤ b * p then 0 else if q ≤ b ^ 2 * p then 1 else 2
+def F12S.fracDig : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b p q j => b ^ j * p / q % b
+Remaining3 fields (24): [c12_1,
+ c12_9,
+ c12_44,
+ c12_15E,
+ c12_16,
+ c12_32,
+ c12_34,
+ c12_13,
+ c12_37,
+ c12_64,
+ c12_65a,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_41,
+ c12_58,
+ c12_35,
+ c12_40,
+ c12_38,
+ c12_46,
+ c12_62,
+ c12_63i,
+ c12_55]
+Remaining3 = Remaining2 minus c12_0, c12_56, c12_57 (in order): true
+every Remaining3 field Expr-equal to Remaining2's: true
+F12S.Next.c12_0_holds: type == In59.c12_0: true; type == Remaining2.c12_0: true
+F12S.Next.C56.c12_56_holds: type == In59.c12_56: true; type == Remaining2.c12_56: true
+F12S.C57.c12_57_holds: type == In59.c12_57: true; type == Remaining2.c12_57: true
+F12S.Remaining3.toRemaining2: F12S.Remaining2.mk applied to exactly the expected projections/theorems: true
+F12S.Remaining3.in59: F12S.Next.In59.mk applied to exactly the expected projections/theorems: true
+conj12_of_remaining3 := fun R => F12S.conj12_of_remaining2 (F12S.Remaining3.toRemaining2 R)
+ALL-EXPR-EQUAL: true
