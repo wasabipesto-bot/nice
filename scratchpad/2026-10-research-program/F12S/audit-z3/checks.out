@@ -1,0 +1,42 @@
+== 1. numerals
+9*7000*10560^2 = 7025356800000 < M: True
+largest H with 63000 H^2 <= M: 11952
+min over 7<=H<=10560 of floor(M/(9H))/(7000H) >= 1: True
+7*2^40 = 7696581394432 < M <= 15393162788864 : True
+9*2^39 = 4947802324992 < M < 9895604649984
+  (2;1;8) H* = 10950.0  H** = 1155
+  (2;4;4) H* = 22500.0  H** = 2244
+  (3;1;9) H* = 8200.0  H** = 962
+  (4;1;8) H* = 5505.0  H** = 577
+  (4;1;16) H* = 10785.0  H** = 2177
+  (4;2;16) H* = 21510.0  H** = 2177
+  (5;1;25) H* = 13392.0  H** = 4161
+  (6;1;36) H* = 16010.0  H** = 7105
+  (7;1;49) H* = 18634.3  H** = 11201
+  (8;1;64) H* = 21262.5  H** = 16640
+  (9;1;27) H* = 8053.3  H** = 2688
+  (9;1;54) H* = 15973.3  H** = 10560
+  (9;2;27) H* = 16046.7  H** = 2688
+  (9;2;54) H* = 31886.7  H** = 10560
+  (9;3;27) H* = 24040.0  H** = 2688
+max H* = 31886.666666666668  10*H*^2 = 10167595111.11111 < 1.02e10: True
+1.02e10/31887 = 319879 > 110
+== 2. TabL rows that contain 9*2^e and 7*2^e (e small), m6 = 1 or 7
+  m = 288 (m6 = 1): rows [(4, 2, 16), (9, 1, 27), (9, 1, 54), (9, 2, 27), (9, 2, 54), (9, 3, 27)]
+  m = 18 (m6 = 1): rows [(9, 1, 27), (9, 2, 27), (9, 2, 54), (9, 3, 27)]
+  m = 448 (m6 = 7): rows [(4, 2, 16), (7, 1, 49), (9, 1, 54), (9, 2, 54)]
+  Adm m < 3e5 with m6 > 10560 in a non-GP cell: 0
+== 3. Hit.lean `classes` at the use: g = 9 forces 3 | x, and m even forces x odd (m <= 3000)
+  relations: 5186 violations: 0
+== 4. (4;2;16) relations with A even are (4;1;8) relations; their ends at small Adm m
+  m = 256: A even 2 digits, 0 long, max end/m 0.0625; A odd 2, 0 long, max 0.0781
+  m = 512: A even 2 digits, 0 long, max end/m 0.0352; A odd 2, 0 long, max 0.0469
+  m = 1024: A even 2 digits, 0 long, max end/m 0.0254; A odd 2, 0 long, max 0.0654
+  m = 2048: A even 2 digits, 0 long, max end/m 0.0146; A odd 2, 0 long, max 0.0679
+  m = 4096: A even 2 digits, 0 long, max end/m 0.0112; A odd 2, 0 long, max 0.0627
+  m = 8192: A even 2 digits, 0 long, max end/m 0.0066; A odd 2, 0 long, max 0.0636
+  m = 112: A even 6 digits, 2 long, max end/m 0.1250; A odd 6, 4 long, max 0.1518
+  m = 336: A even 6 digits, 0 long, max end/m 0.0476; A odd 6, 0 long, max 0.0833
+  m = 1008: A even 18 digits, 0 long, max end/m 0.0268; A odd 18, 0 long, max 0.0496
+  m = 352: A even 2 digits, 0 long, max end/m 0.0540; A odd 2, 0 long, max 0.0625
+  m = 2496: A even 6 digits, 0 long, max end/m 0.0152; A odd 6, 0 long, max 0.0236

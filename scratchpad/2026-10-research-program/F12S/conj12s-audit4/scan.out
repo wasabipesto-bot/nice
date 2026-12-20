@@ -1,0 +1,33 @@
+== F12S/Next/C0.lean
+== F12S/C57/Engines.lean
+78:  have hP : (u * D) % 2 = 1 := by rw [Int.mul_emod, huo, hDo]; decide
+79:  have hX : (c * D) % 2 = 1 := by rw [Int.mul_emod, ho, hDo]; decide
+92:  have hP : 0 < 2 * m * D * g := mul_pos (mul_pos (mul_pos (by decide) hM) hD) hg
+128:    have h1 := hb' 1 (by decide) (by omega) (by decide)
+129:    have h3 := hb' 3 (by decide) (by omega) (by decide)
+179:      rw [Int.mul_emod, hHo, one_mul, Int.emod_emod_of_dvd _ (by decide)] at h2
+181:    have hp : parity s 1 1 v := Or.inr ⟨hso, by decide, hv⟩
+== F12S/C57/Cases37.lean
+5:Statements as in the skeleton; the helpers `c37_*` are new and local to this file.
+== F12S/C57/Cases48.lean
+== F12S/C57/Final.lean
+23:      ⟨fun _ h => hexc (Or.inr (Or.inl ⟨Or.inl ?_, h⟩)), fun h => absurd h (by decide)⟩
+27:      ⟨fun _ h => hexc (Or.inr (Or.inl ⟨Or.inr ?_, h⟩)), fun h => absurd h (by decide)⟩
+32:      ⟨fun h => absurd h (by decide), fun _ h => hexc (Or.inr (Or.inr (Or.inl ⟨?_, h⟩)))⟩
+== F12S/C57/ProbeC57.lean
+13:   `zero_half`'s conclusion at an instance with H ∣ tD and 2|drift| < scale.
+29:  !(decide L.Nodup)
+77:  decide (2 * |drift m D (g * t)| < scale m) &&
+== Lumen/Short.lean
+8:set_option maxHeartbeats 1000000
+41:    | zero => simpa using mul_nonneg (show (0 : ℤ) ≤ 4 by decide) (hr n).1
+94:  have := grows 4 (by decide)
+170:  have he : e^2 = 1 := by rcases hs with rfl | rfl <;> decide
+183:    mul_pos (mul_pos (by decide) hm2) (pow_pos hH _)
+186:      linarith only [hbase, mul_le_mul hup hup hH.le (by decide)]
+210:    exact (floor_eq _ _ _ _ _ e (mul_pos (by decide) (pow_pos hM _)) hs hl ht hv hv').symm
+== F12S/Remaining3.lean
+27:  /-- C12.44 (`PUSH24/XII6/anvil/RESULT.md`): exact computation, one cluster run; partial re-runs -/
+== CheckC0.lean
+7:run_cmd liftTermElabM do
+== CheckC57.lean

@@ -44,7 +44,7 @@ def TabL (g Q T m : ℕ) : Prop :=
 
 structure In55 : Prop where
   /-- C12.43: XII16 Theorem L₀ (the wall part, from 1.02·10¹⁰) with Proposition L′ (`PUSH24/XII16/PROOF.md` §6);
-  written, checked three times. Stated for the eleven classes with 5 ∤ m, m ≢ 2 (mod 4). -/
+  written, checked twice, with a third reading that tested the statements on data. Stated for the eleven classes with 5 ∤ m, m ≢ 2 (mod 4). -/
   c12_43L0 : ∀ m x (Q : ℕ) (A τ : ℤ), 10200000000 ≤ m → Adm m → 1 ≤ x → x < m →
     Rel m x (gN m x) Q A τ → Int.gcd (Q : ℤ) A = 1 → (gN m x, Q, τ.natAbs) ∈ ElevenT →
     Long (m + 1) x → TabL (gN m x) Q τ.natAbs m

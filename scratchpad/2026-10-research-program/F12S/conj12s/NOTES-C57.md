@@ -45,7 +45,21 @@ centre), `small_drift` (2|drift| < scale from 2|t|(m+1) ≤ cm, c < H), `both_bo
 zero-residue branches are void because D = 1 and 0 < 4|t| < H (`Int.eq_zero_of_abs_lt_dvd`), so neither `zero`
 nor `zero_half` is called there. The odd-centre v is even because H is odd.
 
-Leg 4 (Final, Remaining3, CheckC57) waits for `Cases37.lean` and `Cases48.lean` to be free of `sorry`.
+**Leg 4 done: 2026-12-20 04:02 UTC** (`date -u`). With `Cases37.lean` (`5a9dae60…`) and `Cases48.lean`
+(`d3c3b202…`) as their roles left them, all compiled in order in `~/research/f12s-c57e/` with exit 0 and no
+`sorry`/error in any log: `Large`, `Combine` (C56's contributed modules, not in the `f12s-na` build),
+`F12S.Next.C56`, `F12S.Next.C0` (both as found, no `sorry`), `F12S.C57.Engines`, `Cases37`, `Cases48`, `Final`,
+`ProbeC57`, `F12S.Remaining3`, `CheckC57`. `CheckC57` printed exactly `[propext, Classical.choice, Quot.sound]` for
+`placed_half`, `placed_both`, `c12_57_holds`, `Remaining3.toRemaining2`, `conj12_of_remaining3`, and checks
+`{ I with c12_57 := c12_57_holds }` for `In59` and `Remaining2`.
+- `Final.lean` unchanged from the skeleton (`c12_57_holds`, exactly the field's type).
+- `F12S/Remaining3.lean` (154 lines): 24 fields (Remaining2's 27 without `c12_0`, `c12_56`, `c12_57`, copied
+  verbatim by script from `Remaining2.lean`); `toRemaining2` (flat, as `Remaining2` is flat) and `in59` (the
+  sub-structure rebuilt field by field) use bare projections plus `Next.c12_0_holds`, `Next.C56.c12_56_holds`,
+  `C57.c12_57_holds`; `conj12_of_remaining3 : Remaining3 → Niceness.conj12`.
+- Fields of `Remaining3`: c12_1 c12_9 c12_44 c12_15E c12_16 c12_32 c12_34 c12_13 c12_37 c12_64 c12_65a c12_65b
+  c12_67 c12_68 c12_69 c12_41 c12_58 c12_35 c12_40 c12_38 c12_46 c12_62 c12_63i c12_55.
+- `build-c57.sh` (default: everything in order) now also compiles `Large Combine` from `Lumen/`.
 
 ## C57-G37 (cases g = 3 and g = 7, `F12S/C57/Cases37.lean`)
 

@@ -1,0 +1,51 @@
+== tight lines (exact integers)
+g=3 R=4 U=2001: 500(U+78R) = 1156500 < 147RU = 1176588: True, margin 0.0171 (1.71 %)
+   design form 500/D + 3000c/H with c=13: 144.49025487256372 < 147
+g=4 R=1 p=3 H=2001 c=17: 500(H+102D) = 1153500 < 196DH = 1176588: True, margin 1.96 %
+   design form 500/D + 3000c/H: 192.15392303848077 < 196
+   least H with H^2 > 4e6: 2001
+   g3: holds on a grid D in [4,64), H in [2001,5001): True
+   g4R1: holds on a grid D in [3,63), H in [2001,5001): True
+== one more line at the smallest admissible m: g = 8, H = m/8 >= 2,000,001 (m = 16,000,008)
+   hb 2*35^2 = 2450 <= H: True ; 32(m+1) <= 33m: True ; 1000*(6*33+1) + 500H < 98m: True (1000199500 < 1568000784)
+   and g = 7 m odd, least H = m/7 with m > 16e6, m = 7H odd: H = 2285715
+   g7_odd: 2*31^2 <= H: True ; 28(m+1) <= 29m: True ; 1000*175 + 500H < 98m: True
+   small_p g=3 corner p=7 (5 excluded by Adm), H=2667: 500(H+21p+1) < 147pH: True ; at p=5 (prover used p>=5): True
+   small_p g=7 corner p=3, H=1143: 500(H+45p+1) < 343pH: True
+   least H: g=3 2667  g=7 1143
+   g4_R12 R=2 corner D=6,H=1415: True  least H with H^2>2e6: 1415
+   g4_R4_big D=8,U=256: True ; D=4, U=10^6+1: True
+== ProbeC57 window guards: samples and a control
+   (3, 1, 9) m=2001 x=546: class digit True, outside Exc57 True, windows 6/6
+   (3, 1, 9) m=2004 x=327: class digit True, outside Exc57 True, windows 6/6
+   (3, 1, 9) m=2013 x=81: class digit True, outside Exc57 True, windows 6/6
+   (3, 1, 9) m=2076 x=741: class digit True, outside Exc57 True, windows 6/6
+   (3, 1, 9) m=2091 x=729: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 8) m=2004 x=2002: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 8) m=2016 x=94: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 8) m=2024 x=2022: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 8) m=2028 x=46: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 8) m=2032 x=546: class digit True, outside Exc57 True, windows 6/6
+   (4, 2, 16) m=2004 x=1000: class digit True, outside Exc57 True, windows 6/6
+   (4, 2, 16) m=2016 x=50: class digit True, outside Exc57 True, windows 6/6
+   (4, 2, 16) m=2024 x=1010: class digit True, outside Exc57 True, windows 6/6
+   (4, 2, 16) m=2028 x=44: class digit True, outside Exc57 True, windows 6/6
+   (4, 2, 16) m=2032 x=294: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 16) m=2004 x=20: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 16) m=2068 x=52: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 16) m=2076 x=716: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 16) m=2108 x=288: class digit True, outside Exc57 True, windows 6/6
+   (4, 1, 16) m=2116 x=768: class digit True, outside Exc57 True, windows 6/6
+   (7, 1, 49) m=2023 x=994: class digit True, outside Exc57 True, windows 6/6
+   (7, 1, 49) m=2044 x=35: class digit True, outside Exc57 True, windows 6/6
+   (7, 1, 49) m=2051 x=238: class digit True, outside Exc57 True, windows 6/6
+   (7, 1, 49) m=2121 x=973: class digit True, outside Exc57 True, windows 6/6
+   (7, 1, 49) m=2128 x=287: class digit True, outside Exc57 True, windows 6/6
+   (8, 1, 64) m=2008 x=1000: class digit True, outside Exc57 True, windows 6/6
+   (8, 1, 64) m=2024 x=1008: class digit True, outside Exc57 True, windows 6/6
+   (8, 1, 64) m=2056 x=1024: class digit True, outside Exc57 True, windows 6/6
+   (8, 1, 64) m=2072 x=108: class digit True, outside Exc57 True, windows 6/6
+   (8, 1, 64) m=2088 x=344: class digit True, outside Exc57 True, windows 6/6
+   samples: 180/180 windows have a repeated label
+   control (random x, same m, same a): 888/900 windows have a repeated label
+   birthday estimate: 197 labels among 2002 values, P(no repeat) ~ exp(-n(n-1)/2N) = 6.49e-05

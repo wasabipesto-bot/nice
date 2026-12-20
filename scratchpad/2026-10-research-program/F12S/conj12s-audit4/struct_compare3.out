@@ -1,0 +1,32 @@
+Remaining2 fields: 27
+Remaining3 fields: 24 ['c12_1', 'c12_9', 'c12_44', 'c12_15E', 'c12_16', 'c12_32', 'c12_34', 'c12_13', 'c12_37', 'c12_64', 'c12_65a', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_41', 'c12_58', 'c12_35', 'c12_40', 'c12_38', 'c12_46', 'c12_62', 'c12_63i', 'c12_55']
+Remaining3 has a discharged field: []
+Remaining3 order == Remaining2 order minus discharged: True
+  c12_1: TOKEN-IDENTICAL to Remaining2
+  c12_9: TOKEN-IDENTICAL to Remaining2
+  c12_44: TOKEN-IDENTICAL to Remaining2
+  c12_15E: TOKEN-IDENTICAL to Remaining2
+  c12_16: TOKEN-IDENTICAL to Remaining2
+  c12_32: TOKEN-IDENTICAL to Remaining2
+  c12_34: TOKEN-IDENTICAL to Remaining2
+  c12_13: TOKEN-IDENTICAL to Remaining2
+  c12_37: TOKEN-IDENTICAL to Remaining2
+  c12_64: TOKEN-IDENTICAL to Remaining2
+  c12_65a: TOKEN-IDENTICAL to Remaining2
+  c12_65b: TOKEN-IDENTICAL to Remaining2
+  c12_67: TOKEN-IDENTICAL to Remaining2
+  c12_68: TOKEN-IDENTICAL to Remaining2
+  c12_69: TOKEN-IDENTICAL to Remaining2
+  c12_41: TOKEN-IDENTICAL to Remaining2
+  c12_58: TOKEN-IDENTICAL to Remaining2
+  c12_35: TOKEN-IDENTICAL to Remaining2
+  c12_40: TOKEN-IDENTICAL to Remaining2
+  c12_38: TOKEN-IDENTICAL to Remaining2
+  c12_46: TOKEN-IDENTICAL to Remaining2
+  c12_62: TOKEN-IDENTICAL to Remaining2
+  c12_63i: TOKEN-IDENTICAL to Remaining2
+  c12_55: TOKEN-IDENTICAL to Remaining2
+differing: 0  missing: []
+in59: 9 assignments, all as expected: True, extra: []
+toRemaining2: 27 assignments, all as expected: True, extra: []
+theorem conj12_of_remaining3 (R : Remaining3) : Niceness.conj12 := conj12_of_remaining2 R.toRemaining2
