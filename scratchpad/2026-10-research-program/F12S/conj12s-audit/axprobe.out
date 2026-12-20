@@ -1,0 +1,7 @@
+'F12S.jGe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.kGe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.k3List_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.long_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+F12S.jGe_iff : ∀ (b x E : ℕ), 2 ≤ b → (F12S.JGe b x E ↔ E ≤ F12S.jEnd b x)
+F12S.kGe_iff : ∀ (b x E : ℕ), F12S.KGe b x E ↔ E ≤ F12S.kEnd b x
+exit 0

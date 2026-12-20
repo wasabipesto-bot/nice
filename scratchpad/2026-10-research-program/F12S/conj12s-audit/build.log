@@ -1,0 +1,50 @@
+=== dan/NicenessConjectures/Basic.lean start 03:01:00
+=== dan/NicenessConjectures/Basic.lean exit 0 03:01:04
+=== dan/NicenessConjectures/Machine.lean start 03:01:04
+=== dan/NicenessConjectures/Machine.lean exit 0 03:01:09
+=== dan/NicenessConjectures/Statements.lean start 03:01:09
+=== dan/NicenessConjectures/Statements.lean exit 0 03:01:14
+=== F12S/Defs.lean start 03:01:14
+=== F12S/Defs.lean exit 0 03:01:18
+=== F12S/Inputs.lean start 03:01:18
+=== F12S/Inputs.lean exit 0 03:01:23
+=== F12S/Units.lean start 03:01:23
+=== F12S/Units.lean exit 0 03:01:32
+=== F12S/NonUnits.lean start 03:01:32
+=== F12S/NonUnits.lean exit 0 03:01:45
+=== F12S/Assembly.lean start 03:01:45
+=== F12S/Assembly.lean exit 0 03:01:49
+=== F12S/Endpoints.lean start 03:01:49
+=== F12S/Endpoints.lean exit 0 03:01:54
+=== F12S/Probe.lean start 03:01:54
+F12S/Probe.lean:37:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+F12S/Probe.lean:39:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+(19, 244)
+[(72, 41, 54), (354, 27, 20), (426, 18, 31), (1431, 19, 244), (1503, 17, 56), (1785, 54, 29)]
+[]
+([(1431, 19, 244)], [])
+[(103, 39, 1, 44), (151, 63, 0, 64), (151, 249, 0, 61), (193, 441, 1, 80), (271, 237, 1, 108), (281, 618, 1, 111),
+  (367, 72, 0, 159), (401, 1017, 1, 157), (439, 1005, 0, 179), (619, 1431, 1, 244)]
+[(641, 2), (643, 6), (647, 2), (653, 2), (659, 2), (661, 6), (677, 2), (683, 2), (701, 2), (719, 2), (727, 6), (743, 2),
+  (757, 6), (761, 2), (773, 2), (787, 6), (797, 2), (809, 2), (821, 2), (827, 2), (839, 2), (853, 6), (857, 2),
+  (863, 2), (881, 2), (887, 2), (911, 2), (919, 6), (929, 2), (941, 2), (947, 2), (953, 2), (967, 6), (971, 2),
+  (977, 2), (983, 2), (991, 6), (997, 6)]
+(838, 0)
+=== F12S/Probe.lean exit 0 03:02:39
+=== F12S/Main.lean start 03:02:39
+=== F12S/Main.lean exit 0 03:03:03
+=== Check.lean start 03:03:03
+F12S.conj12_of_inputs_E : F12S.Inputs → F12S.Endpoints → Niceness.conj12
+'F12S.conj12_of_inputs_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+F12S.conj12_of_inputs : F12S.Inputs → Niceness.conj12
+'F12S.conj12_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+F12S.endpoints : F12S.Endpoints
+'F12S.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Check.lean exit 0 03:03:15
+ALL-OK

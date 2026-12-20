@@ -1,0 +1,31 @@
+F12S/Inputs.lean:23:  /-- C12.44 (`PUSH24/XII6/anvil/RESULT.md`): exact computation, one cluster run; partial re-runs -/
+F12S/Units.lean:45:theorem eleven_conv : ∀ e ∈ ElevenU, (e.1, e.2.1, e.1 * e.2.2) ∈ ElevenT := by decide
+F12S/Units.lean:46:theorem resid_conv : ∀ e ∈ ResidU, (e.1, e.2.1, e.1 * e.2.2) ∈ ResidT := by decide
+F12S/Endpoints.lean:11:Self-contained on `F12S.Defs` (the helper lemmas are private).
+F12S/Endpoints.lean:17:private theorem coprime_b (b v e : ℕ) : IsCoprime ((b : ℤ) ^ v) (((b : ℤ) - 1) ^ e) := by
+F12S/Endpoints.lean:22:private theorem resid_unique (b v e : ℕ) (y y' : ℕ) (T : ℤ) (hy : y < b ^ v) (hy' : y' < b ^ v)
+F12S/Endpoints.lean:40:private theorem not_nodup_range {f : ℕ → ℕ} {v i j : ℕ} (hi : i < v) (hj : j < v) (hij : i ≠ j)
+F12S/Endpoints.lean:45:private theorem lead0_le (b p q : ℕ) : lead0 b p q ≤ 2 := by
+F12S/Probe.lean:9:* Probes (`#guard`, evaluated by the elaborator; no kernel reduction, nothing added to the trusted base): the 838 (J, K) pairs of
+F12S/Probe.lean:56:  decide (((List.range v).map (dig b (yLow b x V)) ++ (List.range v).map (dig b (zLow b x V))).Nodup)
+F12S/Probe.lean:205:def highOKb (b x u : ℕ) : Bool := decide (highList b x u).Nodup
+F12S/Probe.lean:250:#eval (jEnd 1858 1431, kEnd 1858 1431)
+F12S/Probe.lean:251:#guard kEnd 1858 1431 == 244
+F12S/Probe.lean:302:#eval (k3List 619).map fun x => (x, jEnd 1858 x, kEnd 1858 x)
+F12S/Probe.lean:303:#eval (k3List 631).map fun x => (x, jEnd 1894 x, kEnd 1894 x)
+F12S/Probe.lean:305:#eval (killList 619, killList 631)
+F12S/Probe.lean:306:#guard killList 619 == [(1431, (jEnd 1858 1431), 244)]
+F12S/Probe.lean:307:#guard killList 631 == []
+F12S/Probe.lean:322:#eval killRange 101 620
+F12S/Probe.lean:323:#guard (killRange 101 620).length == 10
+F12S/Probe.lean:324:#guard (killRange 101 620).getLast? == some (619, 1431, 1, 244)
+F12S/Probe.lean:325:#guard killRange 620 1000 == []
+F12S/Probe.lean:328:#eval (((List.range' 620 380).filter isPrimeB).map fun P => (P, (k3List P).length)).filter (·.2 != 0)
+F12S/Probe.lean:329:#guard (k3List 631).length == 0
+F12S/Probe.lean:330:#guard ((((List.range' 620 380).filter isPrimeB).map fun P => (k3List P).length).sum) > 0
+F12S/Probe.lean:336:   | some (s, bs) => decide (1 ≤ Q ∧ Q ≤ bs.length ∧ 0 < t ∧ t % s = 0 ∧ t ≤ bs.getD (Q - 1) 0)
+F12S/Probe.lean:343:#guard quadsProbe.length == 267
+F12S/Probe.lean:344:#guard (quadsProbe.map fun q => (q.1, q.2.2.1, q.2.2.2)).dedup.length == 175
+F12S/Probe.lean:463:#eval (endsSmall.length, endsMismatch.length)
+F12S/Probe.lean:464:#guard endsSmall.length == 838
+F12S/Probe.lean:465:#guard endsMismatch == []
