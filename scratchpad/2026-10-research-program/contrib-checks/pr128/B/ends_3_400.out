@@ -1,0 +1,9 @@
+(copied from the terminal: `./ends 3 400 ends_m.txt` on the M4, 2026-12-20 ~14:22 UTC, 1.2 s)
+b=[3,400]: bases 398, digits 79401, maxJ 49 maxK 56
+labels: cube 8564402 fails 0; high square 4361602 fails 0; low square (kappa>=2) 4044040 fails 0; b|x^2 digits 574
+low square formula at kappa=0: 79395 digits, 79395 differ (573 with b|x^2); kappa=1: 79365, 570 differ (570 with b|x^2)
+XII5 Lemma 1(a) formula k>=1: 4123405 digits, 0 differ (0 at k=1)
+windows: high 67625, low 79401, failing 0; period fails 0; long ends 10858, g>10 at m>440: 0 (g>10 at m<=440: 123)
+forbidden: 60990 nontrivial (k,j) with |t|<1 inside the arc, conclusion fails 0, lemmaA hyp holds 0
+lemmaA positive vs true digits: 3230281 instances (b|x^2: 22357), fails 0
+ends_m.txt (838 lines, the bases m = 30, 49, 96, 127, 200, 342) is identical, after sorting, to contrib-checks/pr104/C/ends_small.out.

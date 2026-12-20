@@ -1,0 +1,34 @@
+M2 Occ(m,m) m=10: mean-a m=0.192010 (1/(2e)=0.183940)  var-v m=0.020707
+M2 Occ(m,m) m=30: mean-a m=0.186538 (1/(2e)=0.183940)  var-v m=0.019544
+M2 Occ(m,m) m=100: mean-a m=0.184710 (1/(2e)=0.183940)  var-v m=0.019201
+M2 Occ(m,m) m=1000: mean-a m=0.184016 (1/(2e)=0.183940)  var-v m=0.019077
+M2 Occ(m,m) m=10000: mean-a m=0.183947 (1/(2e)=0.183940)  var-v m=0.019065
+M2 Occ(m,m) m=100000: mean-a m=0.183940 (1/(2e)=0.183940)  var-v m=0.019064
+M2 Occ(m,m) m=1000000: mean-a m=0.183940 (1/(2e)=0.183940)  var-v m=0.019070
+M2 exact vs formula m=3: dmean=0.00e+00 dvar=-1.11e-16
+M2 exact vs formula m=5: dmean=0.00e+00 dvar=1.11e-16
+M2 exact vs formula m=8: dmean=0.00e+00 dvar=-1.78e-15
+M2 exact vs formula m=12: dmean=8.88e-16 dvar=1.33e-15
+M2 mean (7): max |mean-(am-h/e)|/(1+h^2/m) over m>=1000, h<=m/2: 0.2188
+M2 var (7): max |var-vm|/(.7+4.03h): 0.0273 at (m,h,var-vm)=(1000, 0, 0.019076809943982198)
+M2 parts b=30 r=2: E(D|E)-ab=0.3785 (r/(2e)=0.3679); Var(D|E)-vb=0.0402; unconditional: mean-ab=0.1865 var-vb=0.0195
+M2 parts b=30 r=3: E(D|E)-ab=0.5760 (r/(2e)=0.5518); Var(D|E)-vb=0.0621; unconditional: mean-ab=0.1865 var-vb=0.0195
+M2 parts b=1000 r=2: E(D|E)-ab=0.3682 (r/(2e)=0.3679); Var(D|E)-vb=0.0382; unconditional: mean-ab=0.1840 var-vb=0.0191
+M2 parts b=1000 r=7: E(D|E)-ab=1.2913 (r/(2e)=1.2876); Var(D|E)-vb=0.1341; unconditional: mean-ab=0.1840 var-vb=0.0191
+M2 parts b=100000 r=10: E(D|E)-ab=1.8395 (r/(2e)=1.8394); Var(D|E)-vb=0.1906; unconditional: mean-ab=0.1839 var-vb=0.0191
+M2 parts b=1000000 r=50: E(D|E)-ab=9.1972 (r/(2e)=9.1970); Var(D|E)-vb=0.9532; unconditional: mean-ab=0.1839 var-vb=0.0191
+M3 identity (4): 1595 random cases, 0 failures; log bound (d < m_*/2): 0 failures
+M4 e_k(q) <= (sum q)^k/k!: 2000 cases, 0 failures; hit sum (5) <= p: 2000 cases, 0 failures
+M1 b=3 parts=[1, 2] edges=none P(E)=4/9 law==conv: True
+M1 b=4 parts=[2, 2] edges=none P(E)=3/8 law==conv: True
+M1 b=4 parts=[2, 2] edges=none P(E)=3/8 law==conv: True
+M1 b=5 parts=[2, 3] edges=none P(E)=216/625 law==conv: True
+M1 b=5 parts=[1, 2, 2] edges=none P(E)=96/625 law==conv: True
+M1 b=5 parts=[2, 3] edges=none P(E)=216/625 law==conv: True
+M1 b=6 parts=[3, 3] edges=none P(E)=5/16 law==conv: True
+M1 b=6 parts=[2, 2, 2] edges=none P(E)=10/81 law==conv: True
+M1 b=6 parts=[2, 4] edges=none P(E)=80/243 law==conv: True
+M1 b=7 parts=[3, 4] edges=none P(E)=34560/117649 law==conv: True
+M1 b=7 parts=[2, 2, 3] edges=none P(E)=12960/117649 law==conv: True
+M1 b=7 parts=[2, 5] edges=none P(E)=37500/117649 law==conv: True
+M1 summary: 56 cases, 0 failures

@@ -1,0 +1,73 @@
+c12_65a_holds type == Remaining6.c12_65a field type (Expr ==): true
+Lumen.FiniteSquare.c12_65a type == field type (Expr ==): true
+constants in the field type of c12_65a, with their modules:
+Nat  [Init.Prelude]
+Int  [Init.Data.Int.Basic]
+LE.le  [Init.Prelude]
+instLENat  [Init.Prelude]
+OfNat.ofNat  [Init.Prelude]
+instOfNatNat  [Init.Prelude]
+LT.lt  [Init.Prelude]
+instLTNat  [Init.Prelude]
+Nat.Coprime  [Init.Data.Nat.Coprime]
+Int.instLEInt  [Init.Data.Int.Basic]
+instOfNat  [Init.Data.Int.Basic]
+abs  [Mathlib.Algebra.Order.Group.Unbundled.Abs]
+instLatticeInt  [Mathlib.Order.Lattice]
+Int.instAddGroup  [Mathlib.Algebra.Group.Int.Defs]
+Dvd.dvd  [Init.Prelude]
+Int.instDvd  [Init.Data.Int.Basic]
+Nat.cast  [Init.Data.Cast]
+instNatCastInt  [Init.Data.Int.Basic]
+HSub.hSub  [Init.Prelude]
+instHSub  [Init.Prelude]
+Int.instSub  [Init.Data.Int.Basic]
+HPow.hPow  [Init.Prelude]
+instHPow  [Init.Prelude]
+NPow.toPow  [Mathlib.Algebra.Group.Monoid]
+Monoid.toNPow  [Mathlib.Algebra.Group.Monoid]
+Int.instMonoid  [Mathlib.Algebra.Group.Int.Defs]
+F12S.t0  [F12S.Defs]
+Not  [Init.Prelude]
+F12S.Long  [F12S.Defs]
+HAdd.hAdd  [Init.Prelude]
+instHAdd  [Init.Prelude]
+instAddNat  [Init.Prelude]
+Remaining6: 27 fields; Remaining7: 26 fields
+Remaining7 fields = Remaining6 fields minus c12_65a, same order: true
+fields of Remaining7 whose type is Expr-identical to Remaining6's: 26 of 26
+conj12_of_remaining7 type is (Remaining7 → Niceness.conj12) syntactically: true
+Niceness.conj12 is from module NicenessConjectures.Statements; F12S.Long from F12S.Defs; F12S.t0 from F12S.Defs
+remaining6_of_remaining7 body head: F12S.Remaining6.mk, 27 arguments
+bare projections of the same field: 26; other arguments: [c12_65a := F12S.c12_65a_holds]
+autoImplicit = true, relaxedAutoImplicit = true
+F12S.c12_65a_holds : ∀ (m x : ℕ) (d : ℤ),
+  16000000 ≤ m →
+    1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+Lumen.FiniteSquare.c12_65a : ∀ (m x : ℕ) (d : ℤ),
+  16000000 ≤ m →
+    1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+F12S.Remaining6.c12_65a : F12S.Remaining6 →
+  ∀ (m x : ℕ) (d : ℤ),
+    16000000 ≤ m →
+      1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+F12S.conj12_of_remaining7 : F12S.Remaining7 → Niceness.conj12
+theorem F12S.remaining6_of_remaining7 : F12S.Remaining7 → F12S.Remaining6 :=
+fun R =>
+  { c12_1 := R.c12_1, c12_9 := R.c12_9, c12_44 := R.c12_44, c12_15E := R.c12_15E, c12_16 := R.c12_16,
+    c12_32 := R.c12_32, c12_34 := R.c12_34, c12_13 := R.c12_13, c12_37 := R.c12_37, c12_64 := R.c12_64,
+    c12_65a := F12S.c12_65a_holds, c12_65b := R.c12_65b, c12_67 := R.c12_67, c12_68 := R.c12_68, c12_69 := R.c12_69,
+    c12_41 := R.c12_41, c12_58 := R.c12_58, c12_35 := R.c12_35, c12_40 := R.c12_40, c12_38 := R.c12_38,
+    c12_46 := R.c12_46, c12_62 := R.c12_62, c12_63i := R.c12_63i, c12_39 := R.c12_39, c12_45 := R.c12_45,
+    c12_55f := R.c12_55f, c12_55s := R.c12_55s }
+theorem F12S.c12_65a_holds : ∀ (m x : ℕ) (d : ℤ),
+  16000000 ≤ m →
+    1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x :=
+Lumen.FiniteSquare.c12_65a
+'F12S.conj12_of_remaining7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining6_of_remaining7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.c12_65a_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.FiniteSquare.c12_65a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.FiniteSquare.small_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit7.remaining7_of_remaining6' depends on axioms: [propext, Classical.choice, Quot.sound]

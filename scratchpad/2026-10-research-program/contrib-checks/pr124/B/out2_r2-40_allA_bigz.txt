@@ -1,0 +1,11 @@
+range r=2..40 mode=0  max |naive - exactly reduced| = 0.000e+00
+all                cases=  209760  max true/rho=1.000000000000 (excess +5.11e-15)  max true/sharp=1.000000000000  at r=31 a=34 n=-3 T=31 z=-970865667960 beta=2.903225805978
+T<=r               cases=   52440  max true/rho=1.000000000000 (excess +5.11e-15)  max true/sharp=1.000000000000  at r=31 a=34 n=-3 T=31 z=-970865667960 beta=2.903225805978
+T>r                cases=  157320  max true/rho=0.997298794672 (excess -2.70e-03)  max true/sharp=1.000000000000  at r=40 a=-79 n=-3 T=141 z=-636701230180 beta=0.512499999860
+T=r                cases=    1956  max true/rho=1.000000000000 (excess +5.11e-15)  max true/sharp=1.000000000000  at r=31 a=34 n=-3 T=31 z=-970865667960 beta=2.903225805978
+T=r+1              cases=    1956  max true/rho=0.909284927737 (excess -9.07e-02)  max true/sharp=0.981187183869  at r=3 a=11 n=-3 T=4 z=-316297594233 beta=-0.342364959914
+r=1                cases=       0  max true/rho=0.000000000000 (excess -1.00e+00)  max true/sharp=0.000000000000  at 
+r even             cases=   75744  max true/rho=1.000000000000 (excess +3.77e-15)  max true/sharp=1.000000000000  at r=40 a=83 n=3 T=40 z=-175495188327 beta=1.812500000368
+a<0                cases=   82624  max true/rho=1.000000000000 (excess +3.77e-15)  max true/sharp=1.000000000000  at r=37 a=-80 n=-3 T=37 z=778174101234 beta=-0.081081081479
+beta random        cases=  157320  max true/rho=0.999999958581 (excess -4.14e-08)  max true/sharp=0.999999999534  at r=15 a=37 n=3 T=15 z=-337365841464 beta=0.400010742096
+beta adversarial   cases=   52440  max true/rho=1.000000000000 (excess +5.11e-15)  max true/sharp=1.000000000000  at r=31 a=34 n=-3 T=31 z=-970865667960 beta=2.903225805978

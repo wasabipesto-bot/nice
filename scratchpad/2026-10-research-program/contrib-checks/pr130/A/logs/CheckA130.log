@@ -1,0 +1,21 @@
+'Lumen.FiniteSquare.small_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.FiniteSquare.c12_65a' depends on axioms: [propext, Classical.choice, Quot.sound]
+src/CheckA130.lean:14:25: warning: Variable name `R` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _R
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S.Remaining6.c12_65a : F12S.Remaining6 →
+  ∀ (m x : ℕ) (d : ℤ),
+    16000000 ≤ m →
+      1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+Lumen.FiniteSquare.c12_65a : ∀ (m x : ℕ) (d : ℤ),
+  16000000 ≤ m →
+    1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+Lumen.FiniteSquare.small_square : ∀ (m x : ℕ) (d : ℤ),
+  16000000 ≤ m →
+    1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 10 → ↑m ∣ ↑x ^ 2 - d → 20 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+'checkA130_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkA130_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining6' depends on axioms: [propext, Classical.choice, Quot.sound]

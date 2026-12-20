@@ -1,0 +1,8 @@
+b=[3,900]: bases 898, digits 403651, maxJ 109 maxK 118
+labels: cube 97359902 fails 0; high square 49083602 fails 0; low square (kappa>=2) 47469040 fails 0; b|x^2 digits 1505
+low square formula at kappa=0: 403645 digits, 403645 differ (1504 with b|x^2); kappa=1: 403615, 1501 differ (1501 with b|x^2)
+XII5 Lemma 1(a) formula k>=1: 47872655 digits, 0 differ (0 at k=1)
+windows: high 373940, low 403651, failing 0; period fails 0; long ends 11241, g>10 at m>440: 0 (g>10 at m<=440: 123)
+forbidden: 389399 nontrivial (k,j) with |t|<1 inside the arc, conclusion fails 0, lemmaA hyp holds 0
+lemmaA positive vs true digits: 37815501 instances (b|x^2: 126749), fails 0
+in situ: lemmaA hypotheses with t = -u exactly: 0 (k,eps) instances; with b | x^2: 472677

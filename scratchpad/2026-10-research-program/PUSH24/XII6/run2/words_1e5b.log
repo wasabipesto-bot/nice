@@ -1,0 +1,15 @@
+b 100000 L 20000 cand -1 maxK 1131 minP 1 maxP 913 lenA 2154 collA 97844 surv 0 dsok 0 nice 0 cpu 0.523
+b 100001 L - cand 0 surv 0 nice 0 cpu 0.000 (no admissible length)
+b 100002 L 20001 cand -1 maxK 2727 minP 1 maxP 351 lenA 99954 collA 46 surv 0 dsok 0 nice 0 cpu 0.304
+Sun Dec 20 15:17:39 UTC 2026
+words: c12_128        3, c12x        3
+words IDENTICAL
+W 100665 21770 100662 9557 10576 not
+W 101625 10710 101622 11968 8357 not
+W 104265 21622 104262 10204 10649 not
+bases:      183 /      147; bases with survivors:        4
+c_1e5b.txt d_1e5b.txt differ: char 13, line 1
+Sun Dec 20 15:18:55 UTC 2026
+# rerun of the last comparison with the corrected awk field numbers (script fixed afterwards), 15:19 UTC:
+#   147 bases with a length class; per-base surv, dsok, nice IDENTICAL
+#   bases with survivors: 100665 2704 1 0 | 101625 4491 1 0 | 101645 13556 0 0 | 104265 3429 1 0

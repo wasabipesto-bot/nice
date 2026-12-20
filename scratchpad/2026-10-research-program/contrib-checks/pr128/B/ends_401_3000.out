@@ -1,0 +1,7 @@
+b=[401,3000]: bases 2600, digits 4416100, maxJ 371 maxK 380
+labels: cube 3593228600 fails 0; high square 1801030400 fails 0; low square (kappa>=2) 1783366000 fails 0; b|x^2 digits 5424
+low square formula at kappa=0: 4416100 digits, 4416100 differ (5424 with b|x^2); kappa=1: 4416100, 5424 differ (5424 with b|x^2)
+XII5 Lemma 1(a) formula k>=1: 1787782100 digits, 0 differ (0 at k=1)
+windows: high 4316757, low 4416100, failing 0; period fails 0; long ends 759, g>10 at m>440: 0 (g>10 at m<=440: 0)
+forbidden: 5218169 nontrivial (k,j) with |t|<1 inside the arc, conclusion fails 0, lemmaA hyp holds 0
+lemmaA positive vs true digits: 1423734234 instances (b|x^2: 1583183), fails 0

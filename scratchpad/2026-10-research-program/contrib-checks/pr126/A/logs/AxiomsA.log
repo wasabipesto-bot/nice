@@ -1,0 +1,131 @@
+def Lumen.Projection.red : ℕ → ℤ → ℕ :=
+fun m z => m / z.gcd ↑m
+def Lumen.Projection.numer : ℤ → ℤ → ℕ → Vec → ℤ :=
+fun x R Q v => ↑Q ^ 2 * (v.1 + v.2 * R) * x ^ 3
+def Lumen.Projection.den : ℕ → ℤ → ℤ → ℕ → Vec → ℕ :=
+fun m x R Q v => red m (numer x R Q v)
+def Lumen.Projection.det : Vec → Vec → ℤ :=
+fun v w => v.1 * w.2 - w.1 * v.2
+def Lumen.Projection.d : ℕ → ℤ → ℕ :=
+fun m x => (x ^ 3).gcd ↑m
+def Lumen.Projection.g : ℕ → ℤ → ℕ :=
+fun m x => (x ^ 2).gcd ↑m
+def Lumen.Projection.size : Vec → ℝ :=
+fun v => √(↑v.1 ^ 2 + ↑v.2 ^ 2)
+def Lumen.Projection.cost : ℕ → ℤ → ℤ → ℕ → Vec → ℝ :=
+fun m x R Q v => ↑(den m x R Q v) * ↑Q * size v
+def Lumen.Projection.Small : ℕ → ℤ → ℤ → ℕ → Vec → Prop :=
+fun m x R Q v => v ≠ 0 ∧ cost m x R Q v < √(↑m / ↑(d m x))
+def Lumen.Projection.factor : ℕ → ℤ → ℕ → ℝ :=
+fun m x Q => √↑Q * √√(↑(d m x) / ↑m)
+@[reducible] def Lumen.Projection.Mode : Type :=
+{ v // v ≠ 0 }
+def Lumen.Projection.offTerm : Vec → ℕ → ℤ → (Mode → ℂ) → (Mode → ℝ) → (Mode → ℝ) → (Mode → ℝ) → Mode → ℂ :=
+fun line T z c θ β γ v => if det line ↑v = 0 then 0 else c v * tent T z fun i => ee (phase (θ v) (β v) (γ v) i)
+def Lumen.Fejer.tent : ℕ → ℤ → (ℤ → ℂ) → ℂ :=
+fun T z f => ∑ k ∈ Finset.Icc (1 - ↑T) (↑T - 1), ↑((↑T - |↑k|) / ↑T ^ 2) * f (z + k)
+def Lumen.Fejer.phase : ℝ → ℝ → ℝ → ℤ → ℝ :=
+fun θ β γ x => θ * (↑x * (↑x - 1) / 2) + β * ↑x + γ
+def Lumen.Fejer.rho : ℕ → ℕ → ℝ :=
+fun T r => if T ≤ r then √↑r / ↑T else 1 / √↑r + ↑r * √↑r / (4 * ↑T ^ 2)
+def WeylTop.ee : ℝ → ℂ :=
+fun x => Complex.exp (2 * ↑Real.pi * Complex.I * ↑x)
+@reduce : ∀ {m : ℕ},
+  0 < m →
+    ∀ (z : ℤ),
+      0 < red m z ∧ red m z ≤ m ∧ ∃ a, IsCoprime a ↑(red m z) ∧ z = ↑(z.gcd ↑m) * a ∧ ↑m = ↑(z.gcd ↑m) * ↑(red m z)
+@red_dvd : ∀ {m : ℕ}, 0 < m → ∀ (z u : ℤ), ↑m ∣ u * z ↔ ↑(red m z) ∣ u
+@reduced_phase : ∀ {m : ℕ}, 0 < m → ∀ (z : ℤ), ∃ a, IsCoprime a ↑(red m z) ∧ ↑z / ↑m = ↑a / ↑(red m z)
+@det_dvd : ∀ {m : ℕ},
+  0 < m → ∀ (x R : ℤ) (Q : ℕ) (v w : Vec), ↑(red m (x ^ 3)) ∣ ↑(den m x R Q v) * ↑(den m x R Q w) * ↑Q ^ 2 * det v w
+@haxis : ∀ {m Q : ℕ}, 0 < m → 0 < Q → ∀ (x R l : ℤ), l ≠ 0 → ↑m ≤ ↑(d m x) * ↑Q ^ 2 * |↑l| * ↑(den m x R Q (l, 0))
+@vaxis : ∀ {m Q : ℕ},
+  0 < m →
+    0 < Q →
+      ∀ (x R n : ℤ), R * x ^ 2 ≡ ↑(g m x) [ZMOD ↑m] → n ≠ 0 → ↑m ≤ ↑(g m x) ^ 2 * ↑Q ^ 2 * |↑n| * ↑(den m x R Q (0, n))
+hadamard : ∀ (v w : Vec), |↑(det v w)| ≤ size v * size w
+@determinant : ∀ {m Q : ℕ},
+  0 < m → 0 < Q → ∀ (x R : ℤ) (v w : Vec), det v w ≠ 0 → ↑m ≤ ↑(d m x) * cost m x R Q v * cost m x R Q w
+@collinear : ∀ {m Q : ℕ},
+  0 < m →
+    0 < Q → ∀ {x R : ℤ} {v w : Vec}, Lumen.Projection.Small m x R Q v → Lumen.Projection.Small m x R Q w → det v w = 0
+@off_axes : ∀ {m Q : ℕ},
+  0 < m →
+    0 < Q →
+      ∀ {x R : ℤ},
+        R * x ^ 2 ≡ ↑(g m x) [ZMOD ↑m] →
+          ↑Q ^ 2 * ↑(d m x) ≤ ↑m →
+            ↑Q ^ 2 * ↑(g m x) ^ 4 ≤ ↑m * ↑(d m x) → ∀ {v : Vec}, Lumen.Projection.Small m x R Q v → v.1 ≠ 0 ∧ v.2 ≠ 0
+@exists_line : ∀ {m Q : ℕ},
+  0 < m → 0 < Q → ∀ (x R : ℤ), ∃ v, v ≠ 0 ∧ ∀ (w : Vec), Lumen.Projection.Small m x R Q w → det v w = 0
+@exists_non_axis : ∀ {m Q : ℕ},
+  0 < m →
+    0 < Q →
+      ∀ (x R : ℤ),
+        R * x ^ 2 ≡ ↑(g m x) [ZMOD ↑m] →
+          ↑Q ^ 2 * ↑(d m x) ≤ ↑m →
+            ↑Q ^ 2 * ↑(g m x) ^ 4 ≤ ↑m * ↑(d m x) →
+              ∃ v, v.1 ≠ 0 ∧ v.2 ≠ 0 ∧ ∀ (w : Vec), Lumen.Projection.Small m x R Q w → det v w = 0
+@Lumen.Projection.small_iff : ∀ {m Q : ℕ},
+  0 < Q →
+    ∀ (x R : ℤ) (v : Vec),
+      v ≠ 0 → (Lumen.Projection.Small m x R Q v ↔ ↑(den m x R Q v) < √(↑m / ↑(d m x)) / (↑Q * size v))
+@non_small : ∀ {m : ℕ},
+  0 < m →
+    ∀ (Q : ℕ) (x R : ℤ) (v : Vec),
+      v ≠ 0 → ¬Lumen.Projection.Small m x R Q v → 1 / √↑(den m x R Q v) ≤ factor m x Q * √(size v)
+@pointwise : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (Q : ℕ) (x R : ℤ) (line : Vec),
+        (∀ (w : Vec), Lumen.Projection.Small m x R Q w → det line w = 0) →
+          ∀ (z : ℤ) (c : Mode → ℂ) (θ β γ : Mode → ℝ) (v : Mode),
+            (∃ n, θ v = ↑(numer x R Q ↑v) / ↑m + ↑n) →
+              ‖offTerm line T z c θ β γ v‖ ≤ factor m x Q * (‖c v‖ * √(size ↑v)) + √↑m / ↑T * ‖c v‖
+@finite_bound : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (Q : ℕ) (x R : ℤ) (line : Vec),
+        (∀ (w : Vec), Lumen.Projection.Small m x R Q w → det line w = 0) →
+          ∀ (z : ℤ) (c : Mode → ℂ) (θ β γ : Mode → ℝ) (S : Finset Mode),
+            (∀ v ∈ S, ∃ n, θ v = ↑(numer x R Q ↑v) / ↑m + ↑n) →
+              ‖∑ v ∈ S, offTerm line T z c θ β γ v‖ ≤
+                factor m x Q * ∑ v ∈ S, ‖c v‖ * √(size ↑v) + √↑m / ↑T * ∑ v ∈ S, ‖c v‖
+@corollaryD : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (Q : ℕ) (x R : ℤ) (line : Vec),
+        (∀ (w : Vec), Lumen.Projection.Small m x R Q w → det line w = 0) →
+          ∀ (z : ℤ) (c : Mode → ℂ) (θ β γ : Mode → ℝ),
+            (∀ (v : Mode), ∃ n, θ v = ↑(numer x R Q ↑v) / ↑m + ↑n) →
+              (Summable fun v => ‖c v‖) →
+                (Summable fun v => ‖c v‖ * √(size ↑v)) →
+                  Summable (offTerm line T z c θ β γ) ∧
+                    ‖∑' (v : Mode), offTerm line T z c θ β γ v‖ ≤
+                      factor m x Q * ∑' (v : Mode), ‖c v‖ * √(size ↑v) + √↑m / ↑T * ∑' (v : Mode), ‖c v‖
+lemmaC : ∀ (r T : ℕ),
+  0 < r →
+    0 < T →
+      ∀ (a : ℤ),
+        IsCoprime a ↑r →
+          ∀ (θ β γ : ℝ), (∃ n, θ = ↑a / ↑r + ↑n) → ∀ (z : ℤ), ‖tent T z fun x => ee (phase θ β γ x)‖ ≤ rho T r
+rho_le : ∀ (T r : ℕ), 0 < T → 0 < r → rho T r ≤ 1 / √↑r + √↑r / ↑T
+'Lumen.Projection.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.red_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.reduced_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.det_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.haxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.vaxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.off_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.exists_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.exists_non_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.non_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Projection.corollaryD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Fejer.lemmaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Fejer.rho_le' depends on axioms: [propext, Classical.choice, Quot.sound]

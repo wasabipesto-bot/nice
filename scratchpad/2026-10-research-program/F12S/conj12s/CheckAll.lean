@@ -1,4 +1,5 @@
 import F12S.Remaining6
+import F12S.Remaining7
 import F12S.Next.C56
 
 /-! Axioms of the seven forms of the main theorem and of every discharged statement. Expected for each line:
@@ -10,6 +11,7 @@ open F12S
 example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c12_55n_holds }
 
 #check @F12S.conj12_of_remaining6
+#check @F12S.conj12_of_remaining7
 
 #print axioms F12S.conj12_of_inputs
 #print axioms F12S.conj12_of_remaining
@@ -18,6 +20,7 @@ example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c1
 #print axioms F12S.conj12_of_remaining4
 #print axioms F12S.conj12_of_remaining5
 #print axioms F12S.conj12_of_remaining6
+#print axioms F12S.conj12_of_remaining7
 
 #print axioms F12S.endpoints
 #print axioms F12S.propV_holds
@@ -30,3 +33,5 @@ example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c1
 #print axioms F12S.C55.c12_55_holds
 #print axioms F12S.C55.N.c12_55n_holds
 #print axioms F12S.C43.c12_43L0_holds
+#print axioms Lumen.FiniteSquare.small_square
+#print axioms F12S.c12_65a_holds

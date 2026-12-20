@@ -1,0 +1,24 @@
+random sample: 48 bases, 17 with b = 0 mod 5 (need 0)
+  bridge     k = 1.395e-07 CPU-s per unit b (sum t / sum b); exponent of t in b: 0.96
+  c12x-cmp   k = 1.016e-07 CPU-s per unit b (sum t / sum b); exponent of t in b: 0.99
+  c12x-lean  k = 8.774e-08 CPU-s per unit b (sum t / sum b); exponent of t in b: 1.02
+  by need (bases, k_bridge, ratio cmp, ratio lean):
+    need 0: 17 bases, k_bridge 1.406e-07, cmp/bridge 1.00, lean/bridge 1.00
+    need 1: 10 bases, k_bridge 1.539e-07, cmp/bridge 0.57, lean/bridge 0.43
+    need 2: 11 bases, k_bridge 1.309e-07, cmp/bridge 0.60, lean/bridge 0.43
+    need 3: 10 bases, k_bridge 1.388e-07, cmp/bridge 0.54, lean/bridge 0.39
+stratified ratio (each need class 1/4 of the bases): cmp/bridge 0.677, lean/bridge 0.560
+raw ratio of sums: cmp/bridge 0.728, lean/bridge 0.629
+bridge on one M4 core for the whole range: 3996 core-hours (k_strat 1.410e-07 x sum b 1.02e14)
+c12x-cmp: x0.677 of the first run: planned 7,300 (5,100-9,500) -> 4941 (3452-6430) cluster core-hours
+c12x-lean: x0.560 of the first run: planned 7,300 (5,100-9,500) -> 4091 (2858-5323) cluster core-hours
+test bases (b, bridge, cmp, lean, cmp/bridge):
+    1000109   0.31   0.10   0.07  0.32
+    2359297   0.57   0.18   0.12  0.32
+    4782970   0.91   0.92   0.92  1.01
+    8035969   1.46   0.65   0.52  0.45
+    9437185   3.28   1.91   1.91  0.58
+   12209442   1.36   0.78   0.59  0.57
+   14348908   2.79   1.15   0.67  0.41
+   14821685   4.94   4.87   4.92  0.99
+   15947938   3.51   1.51   0.75  0.43

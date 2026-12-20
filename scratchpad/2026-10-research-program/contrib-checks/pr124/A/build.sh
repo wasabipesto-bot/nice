@@ -1,6 +1,6 @@
 #!/bin/bash
 # Referee A, PR 124: compile, one file at a time, on eventeo in ~/research/contrib-check-pr124-a/lean/:
-# WeylTop.Basic (UNMODIFIED, program directory LEANC/weyl-top/), F12.Defs, F12.Digits, F12.Forms, F12.Expsum
+# the whole package WeylTop (UNMODIFIED, program directory LEANC/weyl-top/: F12.Defs imports the umbrella), F12.Defs, F12.Digits, F12.Forms, F12.Expsum
 # (UNMODIFIED and COMPLETE, program directory F12/conj12p/, on the resolved NicenessConjectures.Statements at
 # 7eb2feab), then the four contributed files (warnings as errors), then the referee's Axioms.lean, Explicit.lean.
 # All with autoImplicit = false (the option of the F12 package). Usage: ./build.sh
@@ -10,7 +10,7 @@ export PATH=$HOME/.elan/bin:$PATH
 mkdir -p build/WeylTop build/F12 logs
 S=logs/summary.txt
 echo "=== start $(date -u +%FT%TZ) host $(hostname) lean $(lake env lean --version 2>&1 | head -1)" > $S
-sha256sum src/WeylTop/*.lean src/F12/*.lean src/*.lean >> $S
+sha256sum src/WeylTop.lean src/WeylTop/*.lean src/F12/*.lean src/*.lean >> $S
 step() {  # step <module path without .lean> <extra lean options>
   local f=$1; shift
   local avail=$(free -m | awk '/Mem:/{print $7}')
@@ -24,6 +24,11 @@ step() {  # step <module path without .lean> <extra lean options>
   [ $e -eq 0 ] || { echo "=== FAILED at $f" | tee -a $S; exit 1; }
 }
 step WeylTop/Basic
+step WeylTop/Expo
+step WeylTop/Vinogradov
+step WeylTop/VanDerCorput
+step WeylTop/Main
+step WeylTop
 step F12/Defs
 step F12/Digits
 step F12/Forms

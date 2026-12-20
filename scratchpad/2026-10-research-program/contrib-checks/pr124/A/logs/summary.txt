@@ -1,0 +1,35 @@
+=== start 2026-12-20T14:19:49Z host eventeo lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ad2ba0efc18b40ba506685355c47883058b8e0d7a30816d881eac9b00fe490bb  src/WeylTop.lean
+17e58b496817ece42f87bc5ba38049ac89e8c1f1315eda5f5ea08675c11ce643  src/WeylTop/Basic.lean
+e4e078fc4178f9ee338a12ba858a9c91aa97c339ea9310c3e11b1ce923c85c5d  src/WeylTop/Expo.lean
+2cd568a3c4e10bf8a479d7142ac227e206b324e5131edd5d0cdd5e003a3ab0d8  src/WeylTop/Main.lean
+322cdc252da80f1d9c2d7d25f74c3b8c920ccad5787ca49bf88e0fd13e3eb335  src/WeylTop/VanDerCorput.lean
+4477074990d149b57bd024612b72d88238445268931943384e9facf7f0790150  src/WeylTop/Vinogradov.lean
+1f7d21eaa950f5fff746befd5616ee2bdcbb8b29c30391013af27fcfd3c3fb24  src/F12/Defs.lean
+ee21faf10a3d3512286793afdbb317be8cdc4c55580b9413db7dfd90de681d07  src/F12/Digits.lean
+7657f31e5aa23b58dd4325469523d0a2fa70d3749116a328eab02bb4594675dd  src/F12/Expsum.lean
+406a54dcd93da339b373090c5e2e61f397424b2343de6e69bb99cb28f1c5ed5a  src/F12/Forms.lean
+08fb9cbf4fb2278a1dbdac7eca0bf6bc58ec0cde5d7691936e631ed8a515aa3b  src/Axioms.lean
+6b09f1fd03486f232b56c4c95df075ec046af2856e6ab4aade6d5347a4dd08f0  src/Explicit.lean
+b7ee403921b740f0b84383811012282d2611caba64b2a443c35eaf71111d3c24  src/LemmaC.lean
+850f137a7476d8143c568f286c74c744d0cf3f0daad0605fecb697c0d727fc21  src/Quadratic.lean
+e19d3adb13ee32858dcdc1fae9c7df66d289db02f9a4aaedba58ac4ab5c3471a  src/Residues.lean
+ec05def13591043770c18949c3ab5baaf44d8b85804b41b40a2e570fe8531747  src/Tent.lean
+ad2ba0efc18b40ba506685355c47883058b8e0d7a30816d881eac9b00fe490bb  src/WeylTop.lean
+WeylTop/Basic exit 0 wall 15 s avail_before 14448 MB
+WeylTop/Expo exit 0 wall 37 s avail_before 15018 MB
+WeylTop/Vinogradov exit 0 wall 35 s avail_before 14897 MB
+WeylTop/VanDerCorput exit 0 wall 40 s avail_before 15028 MB
+WeylTop/Main exit 0 wall 48 s avail_before 15002 MB
+WeylTop exit 0 wall 21 s avail_before 14983 MB
+F12/Defs exit 0 wall 23 s avail_before 14835 MB
+F12/Digits exit 0 wall 27 s avail_before 14852 MB
+F12/Forms exit 0 wall 32 s avail_before 14979 MB
+F12/Expsum exit 0 wall 16 s avail_before 14956 MB
+Residues exit 0 wall 16 s avail_before 14874 MB
+Quadratic exit 0 wall 18 s avail_before 14971 MB
+Tent exit 0 wall 16 s avail_before 14962 MB
+LemmaC exit 0 wall 16 s avail_before 14892 MB
+Axioms exit 0 wall 16 s avail_before 14917 MB
+Explicit exit 0 wall 18 s avail_before 14841 MB
+=== done 2026-12-20T14:26:24Z

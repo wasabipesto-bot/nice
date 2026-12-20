@@ -1,0 +1,8 @@
+instances 40584
+det_dvd pairs 3955357224 ; determinant pairs (det!=0) 3867168192, min ratio d Q^2 r r' |v||w| / m = 1.000000
+haxis 243504000, min ratio 1.000000 ; vaxis 175026000 in 29171 instances with the congruence, min ratio 1.000000
+small vectors (exhaustive) 6032568 in 20328 instances; instances with >=2: 20328; max per instance 4968; brute-checked instances 0
+off_axes: 18744 instances meet the hypotheses (5999272 small vectors there); instances failing them with a small axis vector: 92
+non_small 17749876, min ratio Q^2 d |v|^2 r^2 / m = 1.000000
+pointwise 2054552, max |tent|/bound = 0.724999
+FAILURES 0

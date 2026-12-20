@@ -1,0 +1,13 @@
+Sun Dec 20 15:09:53 UTC 2026
+stest 101..3000 cut 1/10: digits 3593680 errors 0 kept low 6317 (true 1657) kept high 2054 (true 620) selfchecks 12111485
+stest 101..3000 cut 1/16: digits 3593680 errors 0 kept low 42610 (true 17850) kept high 13031 (true 5908) selfchecks 12954773
+stest 101..3000 cut 1/30: digits 3593680 errors 0 kept low 477511 (true 264994) kept high 133736 (true 76920) selfchecks 13599230
+stest 101..3000 cut 3/40: digits 3593680 errors 0 kept low 19688 (true 7241) kept high 6230 (true 2536) selfchecks 12637096
+stest 3001..6000 cut 1/10: digits 10797600 errors 0 kept low 2791 (true 208) kept high 692 (true 52) selfchecks 36689015
+stest 99532..99536 cut 1/10: digits 398126 errors 0 kept low 8 (true 1) kept high 0 (true 0) selfchecks 1432017
+stest 100125..100125 cut 1/10: digits 100123 errors 0 kept low 1 (true 1) kept high 1 (true 1) selfchecks 392048
+stest 100665..100665 cut 1/16: digits 100663 errors 0 kept low 6 (true 1) kept high 6 (true 2) selfchecks 410387
+words 101-4000 vs c12_128 search: IDENTICAL (    4252 words)
+J lines 101-4000 vs bridge E-J lines: IDENTICAL (    1732 lines)
+fast nice total: 0 (69 is in base 10, outside the range)
+Sun Dec 20 15:10:16 UTC 2026

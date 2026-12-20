@@ -1,0 +1,31 @@
+Lumen.Fejer.lemmaC : ∀ (r T : ℕ),
+  0 < r →
+    0 < T →
+      ∀ (a : ℤ),
+        IsCoprime a ↑r →
+          ∀ (θ β γ : ℝ),
+            (∃ n, θ = ↑a / ↑r + ↑n) →
+              ∀ (z : ℤ), ‖Lumen.Fejer.tent T z fun x => WeylTop.ee (Lumen.Fejer.phase θ β γ x)‖ ≤ Lumen.Fejer.rho T r
+Lumen.Fejer.rho_le : ∀ (T r : ℕ), 0 < T → 0 < r → Lumen.Fejer.rho T r ≤ 1 / √↑r + √↑r / ↑T
+Lumen.Fejer.tent_identity : ∀ (T : ℕ) (z : ℤ) (f : ℤ → ℂ),
+  Lumen.Fejer.tent T z f = (∑ i ∈ Finset.range T, ∑ j ∈ Finset.range T, f (z + ↑i - ↑j)) / ↑T ^ 2
+def Lumen.Fejer.tent : ℕ → ℤ → (ℤ → ℂ) → ℂ :=
+fun T z f => ∑ k ∈ Finset.Icc (1 - ↑T) (↑T - 1), ↑((↑T - |↑k|) / ↑T ^ 2) * f (z + k)
+def Lumen.Fejer.phase : ℝ → ℝ → ℝ → ℤ → ℝ :=
+fun θ β γ x => θ * (↑x * (↑x - 1) / 2) + β * ↑x + γ
+def Lumen.Fejer.rho : ℕ → ℕ → ℝ :=
+fun T r => if T ≤ r then √↑r / ↑T else 1 / √↑r + ↑r * √↑r / (4 * ↑T ^ 2)
+def WeylTop.ee : ℝ → ℂ :=
+fun x => Complex.exp (2 * ↑Real.pi * Complex.I * ↑x)
+@F12.quad_diff : ∀ {m : ℕ},
+  ↑m ≠ 0 →
+    ∀ (c : ℤ) (β γ : ℝ) (k₀ : ℤ) (k' k₁ k₂ : ℕ),
+      ↑c * (↑(k₀ + ↑k' - ↑k₁) * (↑(k₀ + ↑k' - ↑k₁) - 1) / 2) / ↑m + β * ↑(k₀ + ↑k' - ↑k₁) + γ -
+          (↑c * (↑(k₀ + ↑k' - ↑k₂) * (↑(k₀ + ↑k' - ↑k₂) - 1) / 2) / ↑m + β * ↑(k₀ + ↑k' - ↑k₂) + γ) =
+        ↑(c * (↑k₂ - ↑k₁)) * ↑k' / ↑m + (↑c * (↑k₂ - ↑k₁) * (2 * ↑k₀ - ↑k₁ - ↑k₂ - 1) / (2 * ↑m) + β * (↑k₂ - ↑k₁))
+@F12.sum_ee_full_period : ∀ {m : ℕ},
+  0 < m → ∀ (n : ℤ), ∑ k ∈ Finset.range m, WeylTop.ee (↑n * ↑k / ↑m) = if ↑m ∣ n then ↑m else 0
+'Lumen.Fejer.lemmaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Fejer.rho_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Fejer.tent_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refA_chain_form' depends on axioms: [propext, Classical.choice, Quot.sound]

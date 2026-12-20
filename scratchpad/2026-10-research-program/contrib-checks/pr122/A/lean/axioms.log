@@ -1,0 +1,18 @@
+@Lumen.Balanced.total_hits : ∀ {I : Type u_1} [inst : Fintype I] (n m a : I → ℝ) (p : ℝ),
+  (∀ (i : I), 0 < m i) → (∀ (i : I), n i ≤ m i) → (∀ (i : I), 0 ≤ a i) → ∑ i, a i ≤ p → ∑ i, n i * (a i / m i) ≤ p
+@Lumen.Balanced.shared : ∀ {W : Type u_1} [inst : Fintype W] {b : ℕ} {I : Type u_2} [inst_1 : Fintype I]
+  (Δ : ((W → Fin b) → ℝ) →ₗ[ℝ] ℝ) (ban : I → W → Finset (Fin b)) (support : I → Finset (Fin b)),
+  (∀ (i : I) (w : W), ban i w ⊆ support i) →
+    (∀ (i : I), (support i).card ≤ 1) →
+      ∀ (c : I → ℝ) (p : ℕ) (ε : ℝ),
+        (∀ (S : Finset (Fin b)),
+            S.card ≤ p → ∀ (A : W → Finset (Fin b)), (∀ (w : W), A w ⊆ S) → |Δ (Lumen.Transfer.avoid A)| ≤ ε) →
+          |Δ fun x => (∑ i, c i * Lumen.Transfer.avoid (ban i) x) ^ p| ≤ (∑ i, |c i|) ^ p * ε
+@Lumen.Transfer.moment : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : Fintype ι] (Δ : (Ω → ℝ) →ₗ[ℝ] ℝ) (F : ι → Ω → ℝ)
+  (c : ι → ℝ) (p : ℕ) (ε : ℝ),
+  (∀ (a : Fin p → ι), |Δ fun x => ∏ j, F (a j) x| ≤ ε) → |Δ fun x => (∑ i, c i * F i x) ^ p| ≤ (∑ i, |c i|) ^ p * ε
+def Lumen.Transfer.avoid.{u_3} : {W : Type u_3} → [Fintype W] → {b : ℕ} → (W → Finset (Fin b)) → (W → Fin b) → ℝ :=
+fun {W} [Fintype W] {b} A x => if ∀ (w : W), x w ∉ A w then 1 else 0
+'Lumen.Balanced.total_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Balanced.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Transfer.moment' depends on axioms: [propext, Classical.choice, Quot.sound]

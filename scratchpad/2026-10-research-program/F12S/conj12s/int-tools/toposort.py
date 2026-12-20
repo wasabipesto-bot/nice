@@ -5,7 +5,8 @@ With --check FILE: verify that the MODS list in build-all.sh covers every file o
 import re, sys, pathlib
 pkg = pathlib.Path(sys.argv[1])
 files = sorted(pkg.glob("F12S/**/*.lean")) + sorted(pkg.glob("Lumen/*.lean")) + sorted(pkg.glob("*.lean")) \
-    + sorted(pkg.glob("probe-tools/*.lean"))
+    + sorted(pkg.glob("probe-tools/*.lean")) + sorted(pkg.glob("WeylTop/**/*.lean")) + sorted(pkg.glob("F12/**/*.lean"))
+# (INT7: WeylTop/** and F12/** are our own sources copied in, module names WeylTop.X and F12.X)
 mod = {}
 for f in files:
     r = f.relative_to(pkg)
