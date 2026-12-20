@@ -1,0 +1,70 @@
+== (a) Defs/Fields vs sketch
+  def IsGPow2 (Next/Defs.lean): TOKEN-IDENTICAL
+  def Six (Next/Defs.lean): TOKEN-IDENTICAL
+  def NineCls (Next/Defs.lean): TOKEN-IDENTICAL
+  def Exc57 (Next/Defs.lean): TOKEN-IDENTICAL
+  def Cond56 (Next/Defs.lean): TOKEN-IDENTICAL
+  def Window12 (Next/Defs.lean): TOKEN-IDENTICAL
+  structure In59 (Next/Fields.lean): TOKEN-IDENTICAL
+  structure In63 (Next/Fields.lean): TOKEN-IDENTICAL
+  structure Rows (Next/Fields.lean): TOKEN-IDENTICAL
+  sketch defs/structures not in package: ['Remaining2']
+  differing: 0
+== (a2) theorem statements: sketch vs Assembly59/Shapes59/Assembly63
+  long_digit (Next/Assembly59.lean): STATEMENT TOKEN-IDENTICAL
+  long_digit_range (Next/Assembly59.lean): STATEMENT TOKEN-IDENTICAL
+  nine_three_empty (Next/Assembly59.lean): STATEMENT TOKEN-IDENTICAL
+  eleven_split (Next/Assembly59.lean): STATEMENT TOKEN-IDENTICAL
+  window_of_window12 (Next/Assembly59.lean): STATEMENT TOKEN-IDENTICAL
+  smooth23 (Next/Shapes59.lean): STATEMENT TOKEN-IDENTICAL
+  exc57_closed (Next/Shapes59.lean): STATEMENT TOKEN-IDENTICAL
+  exc56_closed (Next/Shapes59.lean): STATEMENT TOKEN-IDENTICAL
+  class_digit_short (Next/Assembly59.lean): STATEMENT TOKEN-IDENTICAL
+  c12_59_holds (Next/Assembly59.lean): STATEMENT TOKEN-IDENTICAL
+  c12_63_holds (Next/Assembly63.lean): STATEMENT TOKEN-IDENTICAL
+  rows: NOT IN PACKAGE
+  conj12_of_remaining2: NOT IN PACKAGE
+== (b) Remaining2 fields: 27 ['c12_1', 'c12_9', 'c12_44', 'c12_15E', 'c12_16', 'c12_32', 'c12_34', 'c12_13', 'c12_37', 'c12_64', 'c12_65a', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_0', 'c12_56', 'c12_57', 'c12_41', 'c12_58', 'c12_35', 'c12_40', 'c12_38', 'c12_46', 'c12_62', 'c12_63i', 'c12_55']
+  has c12_59: False  has c12_63: False
+  kept from Remaining (15 expected): 15
+  c12_1: IDENTICAL to Remaining
+  c12_9: IDENTICAL to Remaining
+  c12_44: IDENTICAL to Remaining
+  c12_15E: IDENTICAL to Remaining
+  c12_16: IDENTICAL to Remaining
+  c12_32: IDENTICAL to Remaining
+  c12_34: IDENTICAL to Remaining
+  c12_13: IDENTICAL to Remaining
+  c12_37: IDENTICAL to Remaining
+  c12_64: IDENTICAL to Remaining
+  c12_65a: IDENTICAL to Remaining
+  c12_65b: IDENTICAL to Remaining
+  c12_67: IDENTICAL to Remaining
+  c12_68: IDENTICAL to Remaining
+  c12_69: IDENTICAL to Remaining
+  c12_0: IDENTICAL to In59
+  c12_56: IDENTICAL to In59
+  c12_57: IDENTICAL to In59
+  c12_41: IDENTICAL to In59
+  c12_58: IDENTICAL to In59
+  c12_35: IDENTICAL to In59
+  c12_40: IDENTICAL to In59
+  c12_38: IDENTICAL to In59
+  c12_46: IDENTICAL to In59
+  c12_62: IDENTICAL to In63
+  c12_63i: IDENTICAL to In63
+  c12_55: IDENTICAL to In63
+  missing: []
+  Rows.c12_15E vs Remaining.c12_15E: IDENTICAL
+  Rows.c12_16 vs Remaining.c12_16: IDENTICAL
+  Rows.c12_32 vs Remaining.c12_32: IDENTICAL
+  Rows.c12_34 vs Remaining.c12_34: IDENTICAL
+  Rows.c12_13 vs Remaining.c12_13: IDENTICAL
+  Rows.c12_37 vs Remaining.c12_37: IDENTICAL
+  differing: 0
+== (c) assignments
+  rows: 6 assignments, all as expected: True
+  in59: 9 assignments, all as expected: True
+  in63: 3 assignments, all as expected: True
+  toRemaining: 17 assignments, all as expected: True
+   theorem conj12_of_remaining2 (R : Remaining2) : Niceness.conj12 := conj12_of_remaining R.toRemaining

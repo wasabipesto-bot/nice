@@ -1,0 +1,250 @@
+=== dan/NicenessConjectures/Basic.lean start 03:44:46
+=== dan/NicenessConjectures/Basic.lean exit 0 03:44:51
+=== dan/NicenessConjectures/Machine.lean start 03:44:51
+=== dan/NicenessConjectures/Machine.lean exit 0 03:44:55
+=== dan/NicenessConjectures/Statements.lean start 03:44:55
+=== dan/NicenessConjectures/Statements.lean exit 0 03:45:00
+=== Lumen/Nine.lean start 03:45:00
+'Lumen.HeavyNine.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.HeavyNine.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.HeavyNine.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Lumen/Nine.lean exit 0 03:45:13
+=== Lumen/Wall.lean start 03:45:13
+'Lumen.Wall.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.left_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_halfTerm' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.even_far' depends on axioms: [propext, Quot.sound]
+'Lumen.Wall.double_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Wall.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Lumen/Wall.lean exit 0 03:45:16
+=== Lumen/Scaled.lean start 03:45:16
+'Lumen.SixClasses.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Lumen/Scaled.lean exit 0 03:45:19
+=== Lumen/Translate.lean start 03:45:19
+'Lumen.Translates.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Translates.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Translates.small_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Lumen/Translate.lean exit 0 03:45:35
+=== Lumen/Integral.lean start 03:45:35
+'Lumen.ThreeResiduals.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Lumen/Integral.lean exit 0 03:45:40
+=== Lumen/Small.lean start 03:45:40
+'Lumen.ThreeResiduals.translate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.shortTranslate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Lumen/Small.lean exit 0 03:45:43
+=== Lumen/Large.lean start 03:45:43
+'Lumen.Large.scale_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Large.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Lumen/Large.lean exit 0 03:45:48
+=== Lumen/Combine.lean start 03:45:48
+'Lumen.NineTranslates.nine_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Lumen/Combine.lean exit 0 03:45:50
+=== F12S/Defs.lean start 03:45:50
+=== F12S/Defs.lean exit 0 03:45:54
+=== F12S/Inputs.lean start 03:45:54
+=== F12S/Inputs.lean exit 0 03:46:10
+=== F12S/Units.lean start 03:46:10
+=== F12S/Units.lean exit 0 03:46:18
+=== F12S/NonUnits.lean start 03:46:18
+=== F12S/NonUnits.lean exit 0 03:46:24
+=== F12S/Assembly.lean start 03:46:24
+=== F12S/Assembly.lean exit 0 03:46:40
+=== F12S/Endpoints.lean start 03:46:40
+=== F12S/Endpoints.lean exit 0 03:46:44
+=== F12S/Probe.lean start 03:46:44
+F12S/Probe.lean:37:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+F12S/Probe.lean:39:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+(19, 244)
+[(72, 41, 54), (354, 27, 20), (426, 18, 31), (1431, 19, 244), (1503, 17, 56), (1785, 54, 29)]
+[]
+([(1431, 19, 244)], [])
+[(103, 39, 1, 44), (151, 63, 0, 64), (151, 249, 0, 61), (193, 441, 1, 80), (271, 237, 1, 108), (281, 618, 1, 111),
+  (367, 72, 0, 159), (401, 1017, 1, 157), (439, 1005, 0, 179), (619, 1431, 1, 244)]
+[(641, 2), (643, 6), (647, 2), (653, 2), (659, 2), (661, 6), (677, 2), (683, 2), (701, 2), (719, 2), (727, 6), (743, 2),
+  (757, 6), (761, 2), (773, 2), (787, 6), (797, 2), (809, 2), (821, 2), (827, 2), (839, 2), (853, 6), (857, 2),
+  (863, 2), (881, 2), (887, 2), (911, 2), (919, 6), (929, 2), (941, 2), (947, 2), (953, 2), (967, 6), (971, 2),
+  (977, 2), (983, 2), (991, 6), (997, 6)]
+(838, 0)
+=== F12S/Probe.lean exit 0 03:47:30
+=== F12S/Main.lean start 03:47:30
+=== F12S/Main.lean exit 0 03:47:34
+=== F12S/PropV.lean start 03:47:34
+=== F12S/PropV.lean exit 0 03:47:41
+=== F12S/C70/Bridge.lean start 03:47:41
+Lumen.ThreeResiduals.placed : ∀ (m X q D g H B t z w c a : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          0 < q →
+            q * X = m * B + g * t →
+              g ∣ 2 * B →
+                2 * t * z = 1 + H * w →
+                  5 ≤ c →
+                    c % 2 = 1 →
+                      2 * (c + 2) ^ 2 ≤ H →
+                        4 * |t| * (m + 1) ≤ c * m →
+                          500 * (H + 6 * c * q * D) < 49 * m →
+                            ∃ i j,
+                              a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ Lumen.Wall.digit m X i = Lumen.Wall.digit m X j
+Lumen.ThreeResiduals.translate8 : ∀ (m X A e H R z w a : ℤ),
+  X = 4 * m * A + 24 * e →
+    e = 1 ∨ e = -1 →
+      m = 8 * R * H →
+        61 ≤ H →
+          6 * z = 1 + H * w →
+            144 ≤ R →
+              ¬R ∣ 3 * H →
+                ∃ l,
+                  a ≤ l ∧
+                    l < l + 2 * R ∧
+                      12 * (l + 2 * R - a) < m ∧ Lumen.HeavyNine.Z m X l = Lumen.HeavyNine.Z m X (l + 2 * R)
+Lumen.ThreeResiduals.shortTranslate8 : ∀ (m X A e H R z w a : ℤ),
+  X = 4 * m * A + 24 * e →
+    e = 1 ∨ e = -1 →
+      m = 8 * R * H →
+        7 ≤ H →
+          6 * z = 1 + H * w →
+            144 ≤ R →
+              H ≤ 60 →
+                16000000 < m →
+                  ∃ l,
+                    a ≤ l ∧
+                      l < l + 2 * R ∧
+                        12 * (l + 2 * R - a) < m ∧ Lumen.HeavyNine.Z m X l = Lumen.HeavyNine.Z m X (l + 2 * R)
+Lumen.Wall.digit : ℤ → ℤ → ℤ → ℤ
+Lumen.HeavyNine.Z : ℤ → ℤ → ℤ → ℤ
+F12S/C70/Bridge.lean:97:35: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Bridge.lean:103:35: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Bridge.lean:132:49: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Bridge.lean:132:62: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Bridge.lean:150:32: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== F12S/C70/Bridge.lean exit 0 03:47:55
+=== F12S/C70/Shapes.lean start 03:47:55
+F12S/C70/Shapes.lean:102:69: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Shapes.lean:102:82: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Shapes.lean:155:69: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Shapes.lean:155:82: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Shapes.lean:205:75: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Shapes.lean:205:88: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+F12S/C70/Shapes.lean:206:23: warning: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== F12S/C70/Shapes.lean exit 0 03:48:29
+=== F12S/C70/Final.lean start 03:48:29
+=== F12S/C70/Final.lean exit 0 03:49:01
+=== F12S/Remaining.lean start 03:49:01
+=== F12S/Remaining.lean exit 0 03:49:05
+=== F12S/Next/Defs.lean start 03:49:05
+=== F12S/Next/Defs.lean exit 0 03:49:09
+=== F12S/Next/Fields.lean start 03:49:09
+=== F12S/Next/Fields.lean exit 0 03:49:14
+=== F12S/Next/Shapes59.lean start 03:49:14
+F12S/Next/Shapes59.lean:95:5: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== F12S/Next/Shapes59.lean exit 0 03:49:19
+=== F12S/Next/Assembly59.lean start 03:49:19
+F12S/Next/Assembly59.lean:57:38: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== F12S/Next/Assembly59.lean exit 0 03:49:24
+=== F12S/Next/Assembly63.lean start 03:49:24
+=== F12S/Next/Assembly63.lean exit 0 03:49:33
+=== F12S/Remaining2.lean start 03:49:33
+=== F12S/Remaining2.lean exit 0 03:49:42
+=== F12S/Next/C56.lean start 03:49:42
+=== F12S/Next/C56.lean exit 0 03:49:52
+=== CheckNext.lean start 03:49:52
+'F12S.Next.c12_59_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.c12_63_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining2' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CheckNext.lean exit 0 03:49:56
+=== CheckC56.lean start 03:49:56
+c12_56_holds : ∀ (m x Q : ℕ) (A T : ℤ),
+  16000000 < m →
+    ¬5 ∣ m →
+      Cond56 m →
+        1 ≤ x →
+          x < m → F12S.gN m x = 9 → (Q, T.natAbs) ∈ NineCls → ↑Q * ↑x ^ 3 = 9 * ↑m * A + T → Window12 (↑m) (↑x ^ 3)
+'F12S.Next.C56.c12_56_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.C56.split56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.C56.classes_of56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.C56.odd_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CheckC56.lean exit 0 03:50:00
+ALL-OK all 03:50:00

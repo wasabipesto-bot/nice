@@ -1,0 +1,194 @@
+F12S.Next.c12_59_holds : F12S.Next.Rows →
+  F12S.Next.In59 →
+    ∀ (m : ℕ),
+      16000000 < m →
+        m < 9 * 10 ^ 12 → F12S.Adm m → (∀ x ≤ m, F12S.Long (m + 1) x → F12S.InClasses m x) → F12S.NoTwoRun (m + 1)
+F12S.Next.c12_63_holds : F12S.Next.Rows →
+  F12S.Next.In59 → F12S.Next.In63 → ∀ (m : ℕ), 10 ^ 9 ≤ m → F12S.NoTwoRun (m + 1)
+F12S.Next.C56.c12_56_holds : ∀ (m x Q : ℕ) (A T : ℤ),
+  16000000 < m →
+    ¬5 ∣ m →
+      F12S.Next.Cond56 m →
+        1 ≤ x →
+          x < m →
+            F12S.gN m x = 9 →
+              (Q, T.natAbs) ∈ F12S.Next.NineCls → ↑Q * ↑x ^ 3 = 9 * ↑m * A + T → F12S.Next.Window12 (↑m) (↑x ^ 3)
+F12S.Remaining2.toRemaining : F12S.Remaining2 → F12S.Remaining
+F12S.conj12_of_remaining2 : F12S.Remaining2 → Niceness.conj12
+F12S.conj12_of_remaining : F12S.Remaining → Niceness.conj12
+Lumen.NineTranslates.nine_translates : ∀ (m X y A e H D z w a : ℤ),
+  Lumen.HeavyNine.classes m X A e →
+    e = 1 ∨ e = -1 →
+      X = 27 * y ^ 3 →
+        m = 9 * D * H →
+          2 ≤ D →
+            7 ≤ H →
+              6 * z = 1 + H * w →
+                (2 ∣ D → ¬2 ∣ X) →
+                  16000000 < m →
+                    (H ≤ 1333 → (2 ∣ D ∨ 3 ∣ D) ∧ ∃ u v, H * u = 1 + D * v) →
+                      ∃ i j, a ≤ i ∧ i < j ∧ 12 * (j - a) < m ∧ Lumen.HeavyNine.Z m X i = Lumen.HeavyNine.Z m X j
+'F12S.Next.c12_59_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.c12_63_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.C56.c12_56_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining2.toRemaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining2.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining2.in59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining2.in63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.nine_three_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.smooth23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.exc57_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.exc56_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.class_digit_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Next.long_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.NineTranslates.nine_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+def F12S.Next.IsGPow2 : ℕ → ℕ → Prop :=
+fun G m => ∃ i, m = G * 2 ^ i
+def F12S.Next.Six : List (ℕ × ℕ × ℕ) :=
+[(3, 1, 9), (4, 1, 8), (4, 2, 16), (4, 1, 16), (7, 1, 49), (8, 1, 64)]
+def F12S.Next.NineCls : List (ℕ × ℕ) :=
+[(1, 27), (1, 54), (2, 27), (2, 54)]
+def F12S.Next.Exc57 : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun g Q T m =>
+  (g, Q, T) = (3, 1, 9) ∧ (F12S.IsGP 3 m ∨ F12S.Next.IsGPow2 3 m) ∨
+    ((g, Q, T) = (4, 1, 8) ∨ (g, Q, T) = (4, 2, 16)) ∧
+        (F12S.IsGP 4 m ∨ F12S.IsGP 8 m ∨ F12S.IsPow2 m ∨ F12S.Next.IsGPow2 3 m) ∨
+      (g, Q, T) = (4, 1, 16) ∧ F12S.IsGP 4 m ∨ (g, Q, T) = (7, 1, 49) ∧ F12S.Next.IsGPow2 7 m
+def F12S.Next.Cond56 : ℕ → Prop :=
+fun m => 9 ∣ m ∧ ¬Nat.Prime (m / 9) ∧ ∃ p, Nat.Prime p ∧ p ∣ m / 9 ∧ p ≠ 2 ∧ p ≠ 3
+def F12S.Next.Window12 : ℤ → ℤ → Prop :=
+fun m X => ∀ (a : ℤ), ∃ i j, a ≤ i ∧ i < j ∧ 12 * (j - a) < m ∧ F12S.C70.lab m X i = F12S.C70.lab m X j
+def F12S.C70.Window : ℤ → ℤ → Prop :=
+fun m X => ∀ (a : ℤ), ∃ i j, a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ F12S.C70.lab m X i = F12S.C70.lab m X j
+@[reducible] def F12S.C70.lab : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.Wall.digit m X k
+def F12S.ElevenT : List (ℕ × ℕ × ℕ) :=
+[(3, 1, 9), (4, 1, 8), (4, 1, 16), (4, 2, 16), (7, 1, 49), (8, 1, 64), (9, 1, 27), (9, 1, 54), (9, 2, 27), (9, 2, 54),
+  (9, 3, 27)]
+def F12S.InClasses : ℕ → ℕ → Prop :=
+fun m x =>
+  ∃ Q A τ, 1 ≤ Q ∧ F12S.Rel m x (F12S.gN m x) Q A τ ∧ (↑Q).gcd A = 1 ∧ (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ElevenT
+def F12S.Rel : ℕ → ℕ → ℕ → ℕ → ℤ → ℤ → Prop :=
+fun m x g Q A τ => ↑Q * ↑x ^ 3 = ↑g * ↑m * A + τ
+def F12S.gN : ℕ → ℕ → ℕ :=
+fun m x => m.gcd (x ^ 2)
+def F12S.IsGP : ℕ → ℕ → Prop :=
+fun G m => ∃ P, Nat.Prime P ∧ m = G * P
+def F12S.IsPow2 : ℕ → Prop :=
+fun m => ∃ i, m = 2 ^ i
+def F12S.Adm : ℕ → Prop :=
+fun m => ¬5 ∣ m ∧ m % 4 ≠ 2
+def F12S.NoTwoRun : ℕ → Prop :=
+fun b => ∀ (n : ℕ), ¬F12S.TwoRunNice b n
+def F12S.Long : ℕ → ℕ → Prop :=
+fun b x => F12S.JGe b x (F12S.bar (b - 1)) ∨ F12S.KGe b x (F12S.bar (b - 1))
+def Lumen.HeavyNine.classes : ℤ → ℤ → ℤ → ℤ → Prop :=
+fun m X A e =>
+  X = 9 * m * A + 27 * e ∨
+    X = 9 * m * A + 54 * e ∨ 2 * X = 9 * m * A + 27 * e ∨ 2 * X = 9 * m * A + 54 * e ∨ 3 * X = 9 * m * A + 27 * e
+theorem F12S.Remaining2.toRemaining : F12S.Remaining2 → F12S.Remaining :=
+fun R =>
+  { c12_1 := R.c12_1, c12_9 := R.c12_9, c12_44 := R.c12_44, c12_15E := R.c12_15E, c12_16 := R.c12_16,
+    c12_32 := R.c12_32, c12_34 := R.c12_34, c12_13 := R.c12_13, c12_37 := R.c12_37, c12_64 := R.c12_64,
+    c12_65a := R.c12_65a, c12_65b := R.c12_65b, c12_67 := R.c12_67, c12_68 := R.c12_68, c12_69 := R.c12_69,
+    c12_59 := F12S.Next.c12_59_holds (F12S.Remaining2.rows R) (F12S.Remaining2.in59 R),
+    c12_63 := F12S.Next.c12_63_holds (F12S.Remaining2.rows R) (F12S.Remaining2.in59 R) (F12S.Remaining2.in63 R) }
+theorem F12S.Remaining2.rows : F12S.Remaining2 → F12S.Next.Rows :=
+fun R =>
+  { c12_15E := R.c12_15E, c12_16 := R.c12_16, c12_32 := R.c12_32, c12_34 := R.c12_34, c12_13 := R.c12_13,
+    c12_37 := R.c12_37 }
+theorem F12S.Remaining2.in59 : F12S.Remaining2 → F12S.Next.In59 :=
+fun R =>
+  { c12_0 := R.c12_0, c12_56 := R.c12_56, c12_57 := R.c12_57, c12_41 := R.c12_41, c12_58 := R.c12_58,
+    c12_35 := R.c12_35, c12_40 := R.c12_40, c12_38 := R.c12_38, c12_46 := R.c12_46 }
+theorem F12S.Remaining2.in63 : F12S.Remaining2 → F12S.Next.In63 :=
+fun R => { c12_62 := R.c12_62, c12_63i := R.c12_63i, c12_55 := R.c12_55 }
+theorem F12S.conj12_of_remaining2 : F12S.Remaining2 → Niceness.conj12 :=
+fun R => F12S.conj12_of_remaining (F12S.Remaining2.toRemaining R)
+Remaining2 fields (27): [c12_1,
+ c12_9,
+ c12_44,
+ c12_15E,
+ c12_16,
+ c12_32,
+ c12_34,
+ c12_13,
+ c12_37,
+ c12_64,
+ c12_65a,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_0,
+ c12_56,
+ c12_57,
+ c12_41,
+ c12_58,
+ c12_35,
+ c12_40,
+ c12_38,
+ c12_46,
+ c12_62,
+ c12_63i,
+ c12_55]
+Remaining2 has c12_59 or c12_63: false
+Remaining2 = kept ++ In59 ++ In63 (in order): true
+Remaining2.c12_1 Expr-equal to F12S.Remaining.c12_1: true
+Remaining2.c12_9 Expr-equal to F12S.Remaining.c12_9: true
+Remaining2.c12_44 Expr-equal to F12S.Remaining.c12_44: true
+Remaining2.c12_15E Expr-equal to F12S.Remaining.c12_15E: true
+Remaining2.c12_16 Expr-equal to F12S.Remaining.c12_16: true
+Remaining2.c12_32 Expr-equal to F12S.Remaining.c12_32: true
+Remaining2.c12_34 Expr-equal to F12S.Remaining.c12_34: true
+Remaining2.c12_13 Expr-equal to F12S.Remaining.c12_13: true
+Remaining2.c12_37 Expr-equal to F12S.Remaining.c12_37: true
+Remaining2.c12_64 Expr-equal to F12S.Remaining.c12_64: true
+Remaining2.c12_65a Expr-equal to F12S.Remaining.c12_65a: true
+Remaining2.c12_65b Expr-equal to F12S.Remaining.c12_65b: true
+Remaining2.c12_67 Expr-equal to F12S.Remaining.c12_67: true
+Remaining2.c12_68 Expr-equal to F12S.Remaining.c12_68: true
+Remaining2.c12_69 Expr-equal to F12S.Remaining.c12_69: true
+Remaining2.c12_0 Expr-equal to F12S.Next.In59.c12_0: true
+Remaining2.c12_56 Expr-equal to F12S.Next.In59.c12_56: true
+Remaining2.c12_57 Expr-equal to F12S.Next.In59.c12_57: true
+Remaining2.c12_41 Expr-equal to F12S.Next.In59.c12_41: true
+Remaining2.c12_58 Expr-equal to F12S.Next.In59.c12_58: true
+Remaining2.c12_35 Expr-equal to F12S.Next.In59.c12_35: true
+Remaining2.c12_40 Expr-equal to F12S.Next.In59.c12_40: true
+Remaining2.c12_38 Expr-equal to F12S.Next.In59.c12_38: true
+Remaining2.c12_46 Expr-equal to F12S.Next.In59.c12_46: true
+Remaining2.c12_62 Expr-equal to F12S.Next.In63.c12_62: true
+Remaining2.c12_63i Expr-equal to F12S.Next.In63.c12_63i: true
+Remaining2.c12_55 Expr-equal to F12S.Next.In63.c12_55: true
+Rows.c12_15E Expr-equal to Remaining.c12_15E: true
+Rows.c12_16 Expr-equal to Remaining.c12_16: true
+Rows.c12_32 Expr-equal to Remaining.c12_32: true
+Rows.c12_34 Expr-equal to Remaining.c12_34: true
+Rows.c12_13 Expr-equal to Remaining.c12_13: true
+Rows.c12_37 Expr-equal to Remaining.c12_37: true
+c12_59_holds (after Rows, In59) Expr-equal to Remaining.c12_59: true
+c12_63_holds (after Rows, In59, In63) Expr-equal to Remaining.c12_63: true
+c12_56_holds Expr-equal to In59.c12_56: true
+binder types of c12_59_holds: F12S.Next.Rows, F12S.Next.In59
+ALL-EXPR-EQUAL: true
+F12S.Next.In59.c12_0 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In59.c12_56 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In59.c12_57 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In59.c12_41 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In59.c12_58 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In59.c12_35 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In59.c12_40 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In59.c12_38 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In59.c12_46 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In63.c12_62 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In63.c12_63i occurs in the proof of conj12_of_remaining2: true
+F12S.Next.In63.c12_55 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.Rows.c12_15E occurs in the proof of conj12_of_remaining2: true
+F12S.Next.Rows.c12_16 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.Rows.c12_32 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.Rows.c12_34 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.Rows.c12_13 occurs in the proof of conj12_of_remaining2: true
+F12S.Next.Rows.c12_37 occurs in the proof of conj12_of_remaining2: true
+Remaining2 projections reachable: 27 of 27

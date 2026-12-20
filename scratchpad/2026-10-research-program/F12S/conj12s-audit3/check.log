@@ -1,0 +1,24 @@
+=== Audit3 start 03:50:11
+=== Audit3 exit 0 03:50:16
+=== noAutoImplicit F12S/Next/Defs.lean exit 0 03:50:20
+=== noAutoImplicit F12S/Next/Fields.lean exit 0 03:50:25
+=== noAutoImplicit F12S/Next/Shapes59.lean exit 0 03:51:13
+F12S/Next/Shapes59.lean:95:5: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== noAutoImplicit F12S/Next/Assembly59.lean exit 0 03:51:18
+F12S/Next/Assembly59.lean:57:38: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== noAutoImplicit F12S/Next/Assembly63.lean exit 0 03:51:22
+=== noAutoImplicit F12S/Remaining2.lean exit 0 03:51:50
+=== noAutoImplicit F12S/Next/C56.lean exit 0 03:51:59
+=== noAutoImplicit Lumen/Large.lean exit 0 03:52:04
+=== noAutoImplicit Lumen/Combine.lean exit 0 03:52:29
+CHECK-DONE

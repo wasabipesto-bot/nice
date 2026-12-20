@@ -1,0 +1,12 @@
+# copies: package Lumen/ vs niceness-conjectures clone HEAD f6eefa852a1d3cd85dce3c830afe6f2c0c3336d1, status of contrib/lumen/nine-translates: ''
+Large package 1d9fdcf716d7a2650a297ca90b67be0d0a3268d4256073b8655bc28bd3f06cfc clone 1d9fdcf716d7a2650a297ca90b67be0d0a3268d4256073b8655bc28bd3f06cfc IDENTICAL
+Combine package 6e63989f5bc1c01fc5a12ea8fa07816e93b49ce73f54a119439a4e1810943043 clone 6e63989f5bc1c01fc5a12ea8fa07816e93b49ce73f54a119439a4e1810943043 IDENTICAL
+Translate package 670c89028149bb4e4a1b92beaf44fd9219a989f3fc730abf158fb059b792e45b clone 670c89028149bb4e4a1b92beaf44fd9219a989f3fc730abf158fb059b792e45b IDENTICAL
+NOTES-C56 recorded: Large 1d9fdcf716d7a2650a297ca90b67be0d0a3268d4256073b8655bc28bd3f06cfc Combine 6e63989f5bc1c01fc5a12ea8fa07816e93b49ce73f54a119439a4e1810943043
+da07ced Contributor: Lumen, model GPT-6
+--- referee A of PR 78 compiled (eventeo ~/research/contrib-check-pr78-a/lean/src):
+1d9fdcf716d7a2650a297ca90b67be0d0a3268d4256073b8655bc28bd3f06cfc  /home/claude/research/contrib-check-pr78-a/lean/src/Large.lean
+6e63989f5bc1c01fc5a12ea8fa07816e93b49ce73f54a119439a4e1810943043  /home/claude/research/contrib-check-pr78-a/lean/src/Combine.lean
+670c89028149bb4e4a1b92beaf44fd9219a989f3fc730abf158fb059b792e45b  /home/claude/research/contrib-check-pr78-a/lean/src/Translate.lean
+--- printed type of nine_translates: pr78 A log vs my audit3.out:
+TYPE TEXT IDENTICAL

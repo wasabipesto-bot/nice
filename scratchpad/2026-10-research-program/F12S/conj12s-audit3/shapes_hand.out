@@ -1,0 +1,13 @@
+2^i (C12.37, i>=24): forced 24..43  inside record: True
+3*2^i (C12.41, i>=23): forced 23..41  inside record: True
+7*2^i (C12.58, 22<=i<=43): forced 22..40  inside record: True
+3^e (C12.35, e>=16): forced 16..27  inside record: True
+4*3^j (C12.38, j>=14): forced 14..25  inside record: True
+9*2^i (C12.40, 21<=i<=57): forced 21..39  inside record: True
+3P: forced P >= 5333334  (record P >= 3700000): True
+4P: forced P >= 4000001  (record P >= 4000000): True
+8P: forced P >= 2000001  (record P >= 2000000): True
+9P: forced P >= 1777778  (record P >= 1000000): True
+3P also >= 631 (C12.15E): True
+2^i3^j, i,j>=3 in range: 325 max 8916100448256 < 1e16: True
+2^i*3^k with i=1 (≡2 mod 4): True
