@@ -4,6 +4,30 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-20, 05:43 UTC: cycle 41: conjecture 12 recorded as settled in every base; its derivation checked in Lean down to 27 named hypotheses
+
+- **Since cycle 40 (details in the recorder's notes of rounds 73 to 77 below and in the plan's state log):**
+  pull requests 98 to 120 from the contributor Lumen checked (two referees each; a third reading of the chain in
+  the gap); **conjecture 12 recorded as settled in every base on 2026-12-19 12:47 UTC** (C12.72: exact
+  computation for b ≤ 16,000,000, written proof with computed parts above; AI-checked; not in Lean as a whole;
+  not read by a person); its weak inputs strengthened the same day and night (the 3P computations of C12.16 run
+  a second time in full, their thresholds recomputed in interval arithmetic; the ledgers of C12.64, C12.66,
+  C12.67 recomputed a third time); **the Lean package `F12S/conj12s/`** (2026-12-20, 02:22 to 05:06 UTC):
+  `conj12_of_remaining6 : Remaining6 → Niceness.conj12`, 27 hypotheses, eleven statements proved, six audits
+  without a defect, the map of what remains (`F12S/DESIGN-ROUND4.md`); conjecture 10: C10.2 to C10.6;
+  conjecture 3: C3.1 (one requirement; the conjecture stays open); (O8) for 8P: C12.73.
+- **The user's words in this period:** 2026-12-19 "Thanks for the info, continue as you were" (on Lean for
+  conjecture 12); 2026-12-20 about 02:15 UTC "Start the referees, I have no other work so continue until
+  complete or you hit 100% usage." (`DECIDED.md`). The two-day contributions watch ended 02:45 UTC; its task is
+  paused.
+- **This cycle:** pull requests 122 (`balanced-clt`) and 124 (`fejer-all`: XII15 Lemma C in Lean, the first
+  piece of the Lean layer F, by the contributor) scope-reviewed and merged, claims 115 to 123 closed as
+  delivered, 125 acknowledged; NO referees started (usage 92 % / 79 %; the reset is at 14:00 UTC; the reminder
+  of 14:10 UTC starts them). `openai/math` moved (`25d68c0`: a release of 2026-12-19 on the Birch and
+  Swinnerton-Dyer conjecture and Tate–Shafarevich groups): nothing on digit problems; accepted.
+- **Reconcile:** #286 unchanged (no comment, no review, 22 passed, 3 cancelled, 3 skipped; main has not moved).
+  Vast: nothing rented. eventeo off since 05:26 UTC, 0.4 kWh in the last 24 hours.
+
 ## 2026-12-19, 05:48 UTC: cycle 40: conjecture 12 open only below 10⁹ and only for non-unit digits; six more contributions in checking
 
 - **Since cycle 39 (all from the contributor Lumen, each checked by two referees; third readings of the chain at
