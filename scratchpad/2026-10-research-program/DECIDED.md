@@ -304,3 +304,7 @@ answer to the question is in my reply of that hour and in `PLAN-2026-12-13.md`.
   (1) and (2) after Sunday's reset unless told otherwise.
 - The user: "Thanks for the info, continue as you were". So: (1) and (2) are the first lines of the next plan
   (after 2026-12-20 14:00 UTC); (3) waits for the measured cost; the budgets go back to the defaults at the reset.
+
+## 2026-12-20 (chat; budget to the end of the week, recorded 2026-12-20 02:19 UTC)
+
+- After I reported that four pull requests (108, 110, 112, 114) were merged at 80 % and their referees deferred to the reset, the user: "Start the referees, I have no other work so continue until complete or you hit 100% usage." So: the referees start now; the budgets are 100 % on both meters until the reset (Sunday 2026-12-20 14:00 UTC), then the defaults; the first lines of the next plan (third recomputations of three ledgers; the Lean skeleton for conjecture 12) are brought forward into the remaining hours.
