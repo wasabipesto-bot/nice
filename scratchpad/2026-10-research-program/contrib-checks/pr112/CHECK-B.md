@@ -224,7 +224,7 @@ No Lean file is involved.
 
 One run was not detached. The b = 34 enumeration was launched inside a foreground ssh call with a 560-second
 limit. When the call timed out, the process kept running on the M4 for about 2.5 minutes, not detached with
-nohup. I then stopped it by its PIDs (17977, 17978), which I took from `ps -U justin`, and discarded its empty
+nohup. I then stopped it by its PIDs (17977, 17978), which I took from `ps` for my user, and discarded its empty
 output. Nothing ran on ivory beyond file writes, tar, and an ssh client. Nothing was written under `/tmp`. I did
 not use eventeo.
 

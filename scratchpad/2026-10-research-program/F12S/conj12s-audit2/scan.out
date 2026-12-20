@@ -1,0 +1,84 @@
+CheckC70.lean:5:#print axioms F12S.C70.c12_70_holds
+CheckC70.lean:6:#print axioms F12S.Remaining.toInputs
+CheckC70.lean:7:#print axioms F12S.conj12_of_remaining
+CheckV.lean:10:#eval [2, 3, 6, 7, 11].map fun b => (b, (List.range 2000).filter fun n => decide (Niceness.Nice b n))
+CheckV.lean:11:#eval (List.range 2000).filter fun n => decide (Niceness.Nice 10 n)
+CheckV.lean:6:#print axioms F12S.propV_holds
+F12S/C70/ProbeC70.lean:35:#guard ms.all fun m => (xs m).all fun x => ks.all fun k => decide (0 < rho m ((x : ℤ) ^ 3) k)
+F12S/C70/Shapes.lean:34:    · exact absurd hcop (by decide)
+F12S/C70/Shapes.lean:35:    · exact absurd hcop (by decide)
+F12S/C70/Shapes.lean:366:        all_goals exact absurd hU (by decide)
+F12S/C70/Shapes.lean:37:    · exact absurd hcop (by decide)
+F12S/PropV.lean:152:example : Nice 10 69 := by decide
+F12S/PropV.lean:153:example : ¬ (5 ∣ 10 - 1 ∨ (10 - 1) % 4 = 2) := by decide
+F12S/Remaining.lean:25:  /-- C12.44 (`PUSH24/XII6/anvil/RESULT.md`): exact computation, one cluster run; partial re-runs -/
+Lumen/Integral.lean:138:      have hP : 0 < 2*m*D*g := mul_pos (mul_pos (mul_pos (by decide) hM) hd) hg
+Lumen/Integral.lean:149:    have h1 := pair_bound 1 (by decide) (by omega)
+Lumen/Integral.lean:150:    have h3 := pair_bound 3 (by decide) (by omega)
+Lumen/Integral.lean:157:      rw [show (2:ℤ)*1 = 2 by decide, show (2:ℤ)*3 = 6 by decide]
+Lumen/Integral.lean:167:#print axioms placed
+Lumen/Integral.lean:28:    mul_pos (mul_pos (mul_pos (by decide) (pow_pos hM _)) hg) hd
+Lumen/Integral.lean:31:      mul_pos (mul_pos (mul_pos (mul_pos (by omega) (by decide)) hM) hd) hg
+Lumen/Integral.lean:48:    mul_pos (mul_pos (mul_pos (mul_pos (by decide) hM) hg) hd) hr
+Lumen/Integral.lean:7:set_option maxHeartbeats 2000000
+Lumen/Integral.lean:96:  exact adjacent _ _ _ _ _ _ (mul_pos (by decide) (pow_pos hM 3)) hsmall hab hbc
+Lumen/Integral.lean:98:#print axioms nonzero
+Lumen/Integral.lean:99:#print axioms zero
+Lumen/Nine.lean:171:  have he : e^2 = 1 := by rcases hs with rfl | rfl <;> decide
+Lumen/Nine.lean:181:    mul_pos (mul_pos (by decide) hm2) (pow_pos hH _)
+Lumen/Nine.lean:209:    exact (floor_eq _ _ _ _ _ e (mul_pos (by decide) (pow_pos hM _)) hs hl ht hv hv').symm
+Lumen/Nine.lean:217:    rcases ha with h|h|h|h|h|h|h|h|h <;> rw [h] <;> decide
+Lumen/Nine.lean:262:#print axioms hit
+Lumen/Nine.lean:263:#print axioms collision
+Lumen/Nine.lean:264:#print axioms nine
+Lumen/Nine.lean:41:    | zero => simpa using mul_nonneg (show (0 : ℤ) ≤ 32 by decide) (hr n).1
+Lumen/Nine.lean:8:set_option maxHeartbeats 1000000
+Lumen/Nine.lean:94:  have := grows 32 (by decide)
+Lumen/Scaled.lean:107:    mul_pos (mul_pos (mul_pos (by decide) (pow_pos hM _)) hg) hd
+Lumen/Scaled.lean:110:      mul_pos (mul_pos (mul_pos (mul_pos (by omega) (by decide)) hM) hd) hg
+Lumen/Scaled.lean:125:  have hpos' : 0 < 2*m*g*D*r := mul_pos (mul_pos (mul_pos (mul_pos (by decide) hM) hg) hd) hr
+Lumen/Scaled.lean:128:#print axioms scaled
+Lumen/Scaled.lean:13:  · exact ⟨1, by decide, by omega, by decide, by simpa using h, by simpa using hu⟩
+Lumen/Scaled.lean:6:set_option maxHeartbeats 1800000
+Lumen/Small.lean:103:  have he : e^2 = 1 := by rcases hs with rfl | rfl <;> decide
+Lumen/Small.lean:113:    mul_pos (mul_pos (by decide) hm2) (pow_pos hH _)
+Lumen/Small.lean:116:      linarith only [hbase, mul_le_mul hup hup hH.le (by decide)]
+Lumen/Small.lean:132:        linarith only [hbase, mul_le_mul h h hH.le (by decide)]
+Lumen/Small.lean:150:    exact (shortFloor _ _ _ _ _ e (mul_pos (by decide) (pow_pos hM _)) hs hl ht' hv).symm
+Lumen/Small.lean:152:#print axioms translate8
+Lumen/Small.lean:153:#print axioms shortTranslate8
+Lumen/Small.lean:57:  have hd : 0 < D := mul_pos (by decide) (pow_pos (by omega) _)
+Lumen/Small.lean:67:  have he' : e^2 = 1 := by rcases he with rfl|rfl <;> decide
+Lumen/Small.lean:75:  have hv : 0 < v := mul_pos (mul_pos (mul_pos (by decide) (by omega)) (by omega)) hR
+Lumen/Small.lean:8:set_option maxHeartbeats 1800000
+Lumen/Translate.lean:123:  have hd : 0 < D := mul_pos (by decide) (pow_pos (by omega) _)
+Lumen/Translate.lean:133:  have he' : e^2 = 1 := by rcases he with rfl|rfl <;> decide
+Lumen/Translate.lean:141:  have hv : 0 < v := mul_pos (mul_pos (mul_pos (by decide) (by omega)) (by omega)) hR
+Lumen/Translate.lean:162:#print axioms escape
+Lumen/Translate.lean:163:#print axioms translate
+Lumen/Translate.lean:196:    | zero => simpa using mul_nonneg (show (0 : ℤ) ≤ 16 by decide) (hr n).1
+Lumen/Translate.lean:250:  have := grows 16 (by decide)
+Lumen/Translate.lean:282:  have he : e^2 = 1 := by rcases hs with rfl | rfl <;> decide
+Lumen/Translate.lean:292:    mul_pos (mul_pos (by decide) hm2) (pow_pos hH _)
+Lumen/Translate.lean:295:      linarith only [hbase, mul_le_mul hup hup hH.le (by decide)]
+Lumen/Translate.lean:311:        linarith only [hbase, mul_le_mul h h hH.le (by decide)]
+Lumen/Translate.lean:329:    exact (shortFloor _ _ _ _ _ e (mul_pos (by decide) (pow_pos hM _)) hs hl ht' hv).symm
+Lumen/Translate.lean:351:    have := Int.le_of_dvd (by decide) hd
+Lumen/Translate.lean:355:#print axioms small_cofactor
+Lumen/Translate.lean:8:set_option maxHeartbeats 1800000
+Lumen/Wall.lean:204:    (mul_pos (by decide) (pow_pos hm0 _)) h1 h2 hn ha
+Lumen/Wall.lean:222:  · rw [abs_of_nonneg (mul_nonneg (by decide) ha)] at h'
+Lumen/Wall.lean:224:  · rw [abs_of_nonpos (mul_nonpos_of_nonneg_of_nonpos (by decide) ha)] at h'
+Lumen/Wall.lean:227:#print axioms pair
+Lumen/Wall.lean:228:#print axioms miss
+Lumen/Wall.lean:229:#print axioms left_difference
+Lumen/Wall.lean:230:#print axioms even_halfTerm
+Lumen/Wall.lean:231:#print axioms two_misses
+Lumen/Wall.lean:232:#print axioms criterion
+Lumen/Wall.lean:233:#print axioms even_far
+Lumen/Wall.lean:234:#print axioms double_far
+Lumen/Wall.lean:241:  have ht : 0 < T := mul_pos (by decide) (pow_pos hm _)
+Lumen/Wall.lean:251:#print axioms digit_eq
+Lumen/Wall.lean:51:    · rw [Int.emod_eq_zero_of_dvd h, zero_mul]; decide
+Lumen/Wall.lean:52:    · rw [h,h']; decide
+Lumen/Wall.lean:9:set_option maxHeartbeats 1500000

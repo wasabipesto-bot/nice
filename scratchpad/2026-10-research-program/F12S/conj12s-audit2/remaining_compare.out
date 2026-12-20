@@ -1,0 +1,45 @@
+Inputs fields: 19 ['c12_1', 'c12_9', 'c12_44', 'propV', 'c12_15E', 'c12_16', 'c12_32', 'c12_34', 'c12_13', 'c12_37', 'c12_64', 'c12_65a', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_70', 'c12_59', 'c12_63']
+Remaining fields: 17 ['c12_1', 'c12_9', 'c12_44', 'c12_15E', 'c12_16', 'c12_32', 'c12_34', 'c12_13', 'c12_37', 'c12_64', 'c12_65a', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_59', 'c12_63']
+dropped: ['propV', 'c12_70']
+extra in Remaining: []
+order preserved: True
+c12_1: IDENTICAL
+c12_9: IDENTICAL
+c12_44: IDENTICAL
+c12_15E: IDENTICAL
+c12_16: IDENTICAL
+c12_32: IDENTICAL
+c12_34: IDENTICAL
+c12_13: IDENTICAL
+c12_37: IDENTICAL
+c12_64: IDENTICAL
+c12_65a: IDENTICAL
+c12_65b: IDENTICAL
+c12_67: IDENTICAL
+c12_68: IDENTICAL
+c12_69: IDENTICAL
+c12_59: IDENTICAL
+c12_63: IDENTICAL
+fields differing: 0
+toInputs assignments: 19
+  c12_1 := R.c12_1  OK
+  c12_9 := R.c12_9  OK
+  c12_44 := R.c12_44  OK
+  propV := propV_holds  OK
+  c12_15E := R.c12_15E  OK
+  c12_16 := R.c12_16  OK
+  c12_32 := R.c12_32  OK
+  c12_34 := R.c12_34  OK
+  c12_13 := R.c12_13  OK
+  c12_37 := R.c12_37  OK
+  c12_64 := R.c12_64  OK
+  c12_65a := R.c12_65a  OK
+  c12_65b := R.c12_65b  OK
+  c12_67 := R.c12_67  OK
+  c12_68 := R.c12_68  OK
+  c12_69 := R.c12_69  OK
+  c12_70 := C70.c12_70_holds  OK
+  c12_59 := R.c12_59  OK
+  c12_63 := R.c12_63  OK
+toInputs all bare projections / exact theorems: True ; extra keys: []
+conj12_of_remaining line: theorem conj12_of_remaining (R : Remaining) : Niceness.conj12 := conj12_of_inputs R.toInputs

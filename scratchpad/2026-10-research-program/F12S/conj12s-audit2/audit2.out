@@ -1,0 +1,564 @@
+F12S.propV_holds : ∀ (b n : ℕ), 2 ≤ b → 5 ∣ b - 1 ∨ (b - 1) % 4 = 2 → ¬Niceness.Nice b n
+F12S.C70.c12_70_holds : ∀ (m x Q : ℕ) (A τ : ℤ),
+  16000000 < m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          F12S.Rel m x (F12S.gN m x) Q A τ →
+            (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ResidT → ¬F12S.Exc70 (F12S.gN m x) m → ¬F12S.Long (m + 1) x
+F12S.Remaining.toInputs : F12S.Remaining → F12S.Inputs
+F12S.conj12_of_remaining : F12S.Remaining → Niceness.conj12
+F12S.conj12_of_inputs : F12S.Inputs → Niceness.conj12
+'F12S.propV_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.PropV.propV_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C70.c12_70_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining.toInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C70.not_long_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C70.badic_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C70.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C70.row9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C70.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.translate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ThreeResiduals.shortTranslate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ThreeResiduals.placed : ∀ (m X q D g H B t z w c a : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          0 < q →
+            q * X = m * B + g * t →
+              g ∣ 2 * B →
+                2 * t * z = 1 + H * w →
+                  5 ≤ c →
+                    c % 2 = 1 →
+                      2 * (c + 2) ^ 2 ≤ H →
+                        4 * |t| * (m + 1) ≤ c * m →
+                          500 * (H + 6 * c * q * D) < 49 * m →
+                            ∃ i j,
+                              a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ Lumen.Wall.digit m X i = Lumen.Wall.digit m X j
+Lumen.ThreeResiduals.translate8 : ∀ (m X A e H R z w a : ℤ),
+  X = 4 * m * A + 24 * e →
+    e = 1 ∨ e = -1 →
+      m = 8 * R * H →
+        61 ≤ H →
+          6 * z = 1 + H * w →
+            144 ≤ R →
+              ¬R ∣ 3 * H →
+                ∃ l,
+                  a ≤ l ∧
+                    l < l + 2 * R ∧
+                      12 * (l + 2 * R - a) < m ∧ Lumen.HeavyNine.Z m X l = Lumen.HeavyNine.Z m X (l + 2 * R)
+Lumen.ThreeResiduals.shortTranslate8 : ∀ (m X A e H R z w a : ℤ),
+  X = 4 * m * A + 24 * e →
+    e = 1 ∨ e = -1 →
+      m = 8 * R * H →
+        7 ≤ H →
+          6 * z = 1 + H * w →
+            144 ≤ R →
+              H ≤ 60 →
+                16000000 < m →
+                  ∃ l,
+                    a ≤ l ∧
+                      l < l + 2 * R ∧
+                        12 * (l + 2 * R - a) < m ∧ Lumen.HeavyNine.Z m X l = Lumen.HeavyNine.Z m X (l + 2 * R)
+def Lumen.Wall.digit : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.Wall.raw m X k / Lumen.Wall.scale m % (m + 1)
+def Lumen.Wall.raw : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => (m + 1) * Lumen.Wall.phase m X k
+def Lumen.Wall.phase : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => X * (m ^ 2 * k * (k - 1) + 2 * m * k + 2)
+def Lumen.Wall.scale : ℤ → ℤ :=
+fun m => 2 * m ^ 3
+def Lumen.HeavyNine.Z : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.HeavyNine.raw m X k / (2 * m ^ 3) % (m + 1)
+def Lumen.HeavyNine.raw : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => (m + 1) * X * (m ^ 2 * k * (k - 1) + 2 * m * k + 2)
+@[reducible] def F12S.C70.lab : ℤ → ℤ → ℤ → ℤ :=
+fun m X k => Lumen.Wall.digit m X k
+def F12S.C70.Window : ℤ → ℤ → Prop :=
+fun m X => ∀ (a : ℤ), ∃ i j, a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ F12S.C70.lab m X i = F12S.C70.lab m X j
+F12S.C70.not_long_of_window : ∀ (m x : ℕ),
+  16000000 < m → 1 ≤ x → x < m → F12S.C70.Window (↑m) (↑x ^ 3) → ¬F12S.Long (m + 1) x
+F12S.C70.lowOK_inj : ∀ (m x v : ℕ),
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        F12S.LowOK (m + 1) x v →
+          ∀ (i j : ℤ), -↑v ≤ i → i < j → j ≤ -1 → F12S.C70.lab (↑m) (↑x ^ 3) i ≠ F12S.C70.lab (↑m) (↑x ^ 3) j
+F12S.C70.highOK_inj : ∀ (m x u : ℕ),
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        F12S.HighOK (m + 1) x u →
+          ∀ (i j : ℤ),
+            ↑(F12S.lead0 (m + 1) (x ^ 3) ((m + 1 - 1) ^ 3)) ≤ i →
+              i < j → j ≤ ↑u - 5 → F12S.C70.lab (↑m) (↑x ^ 3) i ≠ F12S.C70.lab (↑m) (↑x ^ 3) j
+F12S.C70.dig_low_eq_lab : ∀ (m x v z j : ℕ),
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        z < (m + 1) ^ v →
+          ↑(m + 1) ^ v ∣ ↑z * (↑(m + 1) - 1) ^ 3 + ↑x ^ 3 →
+            j < v → ↑(Niceness.dig (m + 1) z j) = F12S.C70.lab (↑m) (↑x ^ 3) (-↑j - 1)
+F12S.C70.fracDig_eq_lab : ∀ (m x j : ℕ),
+  2 ≤ m →
+    1 ≤ x → x < m → 1 ≤ j → ↑(F12S.fracDig (m + 1) (x ^ 3) ((m + 1 - 1) ^ 3) j) = F12S.C70.lab (↑m) (↑x ^ 3) (↑j - 1)
+F12S.C70.badic_digit : ∀ (b Q R v z j ρ : ℕ),
+  2 ≤ b →
+    b.Coprime Q →
+      0 < R →
+        R < Q →
+          z < b ^ v →
+            ↑b ^ v ∣ ↑z * ↑Q + ↑R → j < v → 0 < ρ → ρ < Q → ↑Q ∣ ↑ρ * ↑b ^ (j + 1) - ↑R → Niceness.dig b z j = b * ρ / Q
+F12S.C70.row3 : ∀ (m x : ℕ) (A e : ℤ),
+  16000000 < m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          F12S.gN m x = 3 →
+            e = 1 ∨ e = -1 → ↑x ^ 3 = 3 * ↑m * A + 18 * e → ¬F12S.IsGP 3 m → F12S.C70.Window (↑m) (↑x ^ 3)
+F12S.C70.row9 : ∀ (m x : ℕ) (A e : ℤ),
+  16000000 < m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          F12S.gN m x = 9 →
+            e = 1 ∨ e = -1 → 4 * ↑x ^ 3 = 9 * ↑m * A + 27 * e → ¬F12S.IsGP 9 m → F12S.C70.Window (↑m) (↑x ^ 3)
+F12S.C70.row4 : ∀ (m x : ℕ) (A e : ℤ),
+  16000000 < m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          F12S.gN m x = 4 →
+            e = 1 ∨ e = -1 →
+              ↑x ^ 3 = 4 * ↑m * A + 24 * e →
+                ¬(F12S.IsGP 4 m ∨ F12S.IsGP 8 m ∨ F12S.IsPow2 m) → F12S.C70.Window (↑m) (↑x ^ 3)
+F12S.C70.resid_rows : ∀ (m x Q : ℕ) (A τ : ℤ),
+  F12S.Rel m x (F12S.gN m x) Q A τ →
+    (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ResidT →
+      ∃ e,
+        (e = 1 ∨ e = -1) ∧
+          (F12S.gN m x = 3 ∧ ↑x ^ 3 = 3 * ↑m * A + 18 * e ∨
+            F12S.gN m x = 4 ∧ ↑x ^ 3 = 4 * ↑m * A + 24 * e ∨ F12S.gN m x = 9 ∧ 4 * ↑x ^ 3 = 9 * ↑m * A + 27 * e)
+def Niceness.dig : ℕ → ℕ → ℕ → ℕ :=
+fun b x i => x / b ^ i % b
+def F12S.Long : ℕ → ℕ → Prop :=
+fun b x => F12S.JGe b x (F12S.bar (b - 1)) ∨ F12S.KGe b x (F12S.bar (b - 1))
+def F12S.Exc70 : ℕ → ℕ → Prop :=
+fun g m => g = 3 ∧ F12S.IsGP 3 m ∨ g = 4 ∧ (F12S.IsGP 4 m ∨ F12S.IsGP 8 m ∨ F12S.IsPow2 m) ∨ g = 9 ∧ F12S.IsGP 9 m
+structure F12S.Remaining : Prop
+number of parameters: 0
+fields:
+  F12S.Remaining.c12_1 : ∀ (b n : ℕ), 2 ≤ b → b ≤ 100000 → b % 5 ≠ 1 → F12S.TwoRunNice b n → b = 10 ∧ n = 69
+  F12S.Remaining.c12_9 : ∀ (b : ℕ), 100001 ≤ b → b ≤ 1000000 → b % 5 ≠ 1 → F12S.NoTwoRun b
+  F12S.Remaining.c12_44 : ∀ (b : ℕ), 1000001 ≤ b → b ≤ 16000000 → b % 5 ≠ 1 → F12S.NoTwoRun b
+  F12S.Remaining.c12_15E : ∀ (P : ℕ),
+      Nat.Prime P →
+        631 ≤ P →
+          ∀ (x : ℕ),
+            F12S.K3 P x →
+              F12S.JLe (3 * P + 1) x (F12S.cdiv (13 * (3 * P)) 100 - 1) ∧
+                F12S.KLe (3 * P + 1) x (F12S.cdiv (13 * (3 * P)) 100 - 1)
+  F12S.Remaining.c12_16 : ∀ (P : ℕ), Nat.Prime P → 3700000 ≤ P → F12S.HypH P → F12S.NoTwoRun (3 * P + 1)
+  F12S.Remaining.c12_32 : ∀ (P : ℕ), Nat.Prime P → 4000000 ≤ P → F12S.NoTwoRun (4 * P + 1)
+  F12S.Remaining.c12_34 : ∀ (P : ℕ), Nat.Prime P → 2000000 ≤ P → F12S.NoTwoRun (8 * P + 1)
+  F12S.Remaining.c12_13 : ∀ (P : ℕ), Nat.Prime P → 1000000 ≤ P → F12S.NoTwoRun (9 * P + 1)
+  F12S.Remaining.c12_37 : ∀ (e : ℕ), 24 ≤ e → F12S.NoTwoRun (2 ^ e + 1)
+  F12S.Remaining.c12_64 : ∀ (m x : ℕ),
+      16000000 ≤ m →
+        1 ≤ x →
+          x < m →
+            x.Coprime m →
+              F12S.Long (m + 1) x →
+                (F12S.t0 m x ≤ 20 →
+                    ∃ Z ∈ [1, -1, 2, -2],
+                      ↑m ∣ ↑x ^ 3 - Z ^ 3 ∧
+                        (Z.natAbs = 1 → F12S.HZ m x Z ≤ 231) ∧ (Z.natAbs = 2 → F12S.HZ m x Z ≤ 159)) ∧
+                  (21 ≤ F12S.t0 m x →
+                    (∃ N, 1 ≤ N ∧ N ≤ 5 ∧ (↑m ∣ ↑x ^ 2 - N ∨ ↑m ∣ ↑x ^ 2 + N)) ∨
+                      (∃ Z ∈ [1, -1], F12S.HZ m x Z ≤ 100) ∨ ∃ Z ∈ [2, -2], F12S.HZ m x Z ≤ 64)
+  F12S.Remaining.c12_65a : ∀ (m x : ℕ) (d : ℤ),
+      16000000 ≤ m →
+        1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+  F12S.Remaining.c12_65b : ∀ (m x : ℕ) (Z : ℤ),
+      16000000 ≤ m →
+        1 ≤ x →
+          x < m →
+            x.Coprime m →
+              Z ∈ [1, -1, 2, -2] →
+                Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 100 ∨
+                    Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 231 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 ∨
+                      Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 64 ∨ Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 159 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 →
+                  ¬F12S.Long (m + 1) x
+  F12S.Remaining.c12_67 : ∀ (m x : ℕ),
+      16000000 ≤ m →
+        F12S.Adm m →
+          1 ≤ x →
+            x < m →
+              1 < F12S.gN m x →
+                F12S.Long (m + 1) x →
+                  ∃ Q A τ,
+                    F12S.Rel m x (F12S.gN m x) Q A τ ∧
+                      A.gcd ↑Q = 1 ∧
+                        1 ≤ Q ∧ Q ≤ 64 ∧ ↑(F12S.gN m x) ∣ τ ∧ ↑(F12S.gN m x) ≤ |τ| ∧ |τ| ≤ 300 * ↑(F12S.gN m x)
+  F12S.Remaining.c12_68 : ∀ (m x Q : ℕ) (A u : ℤ),
+      16000000 ≤ m →
+        F12S.Adm m →
+          1 ≤ x →
+            x < m →
+              1 < F12S.gN m x →
+                F12S.Long (m + 1) x →
+                  ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                    (↑Q).gcd A = 1 →
+                      1 ≤ Q → Q ≤ 64 → 1 ≤ |u| → |u| ≤ 300 → F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs
+  F12S.Remaining.c12_69 : ∀ (m x Q : ℕ) (A u : ℤ),
+      16000000 ≤ m →
+        m < 10 ^ 9 →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                1 < F12S.gN m x →
+                  F12S.Long (m + 1) x →
+                    ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                      (↑Q).gcd A = 1 →
+                        u ≠ 0 →
+                          F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs →
+                            (F12S.gN m x, Q, u.natAbs) ∈ F12S.ElevenU ++ F12S.ResidU
+  F12S.Remaining.c12_59 : ∀ (m : ℕ),
+      16000000 < m →
+        m < 9 * 10 ^ 12 → F12S.Adm m → (∀ x ≤ m, F12S.Long (m + 1) x → F12S.InClasses m x) → F12S.NoTwoRun (m + 1)
+  F12S.Remaining.c12_63 : ∀ (m : ℕ), 10 ^ 9 ≤ m → F12S.NoTwoRun (m + 1)
+constructor:
+  F12S.Remaining.mk (c12_1 : ∀ (b n : ℕ), 2 ≤ b → b ≤ 100000 → b % 5 ≠ 1 → F12S.TwoRunNice b n → b = 10 ∧ n = 69)
+    (c12_9 : ∀ (b : ℕ), 100001 ≤ b → b ≤ 1000000 → b % 5 ≠ 1 → F12S.NoTwoRun b)
+    (c12_44 : ∀ (b : ℕ), 1000001 ≤ b → b ≤ 16000000 → b % 5 ≠ 1 → F12S.NoTwoRun b)
+    (c12_15E :
+      ∀ (P : ℕ),
+        Nat.Prime P →
+          631 ≤ P →
+            ∀ (x : ℕ),
+              F12S.K3 P x →
+                F12S.JLe (3 * P + 1) x (F12S.cdiv (13 * (3 * P)) 100 - 1) ∧
+                  F12S.KLe (3 * P + 1) x (F12S.cdiv (13 * (3 * P)) 100 - 1))
+    (c12_16 : ∀ (P : ℕ), Nat.Prime P → 3700000 ≤ P → F12S.HypH P → F12S.NoTwoRun (3 * P + 1))
+    (c12_32 : ∀ (P : ℕ), Nat.Prime P → 4000000 ≤ P → F12S.NoTwoRun (4 * P + 1))
+    (c12_34 : ∀ (P : ℕ), Nat.Prime P → 2000000 ≤ P → F12S.NoTwoRun (8 * P + 1))
+    (c12_13 : ∀ (P : ℕ), Nat.Prime P → 1000000 ≤ P → F12S.NoTwoRun (9 * P + 1))
+    (c12_37 : ∀ (e : ℕ), 24 ≤ e → F12S.NoTwoRun (2 ^ e + 1))
+    (c12_64 :
+      ∀ (m x : ℕ),
+        16000000 ≤ m →
+          1 ≤ x →
+            x < m →
+              x.Coprime m →
+                F12S.Long (m + 1) x →
+                  (F12S.t0 m x ≤ 20 →
+                      ∃ Z ∈ [1, -1, 2, -2],
+                        ↑m ∣ ↑x ^ 3 - Z ^ 3 ∧
+                          (Z.natAbs = 1 → F12S.HZ m x Z ≤ 231) ∧ (Z.natAbs = 2 → F12S.HZ m x Z ≤ 159)) ∧
+                    (21 ≤ F12S.t0 m x →
+                      (∃ N, 1 ≤ N ∧ N ≤ 5 ∧ (↑m ∣ ↑x ^ 2 - N ∨ ↑m ∣ ↑x ^ 2 + N)) ∨
+                        (∃ Z ∈ [1, -1], F12S.HZ m x Z ≤ 100) ∨ ∃ Z ∈ [2, -2], F12S.HZ m x Z ≤ 64))
+    (c12_65a :
+      ∀ (m x : ℕ) (d : ℤ),
+        16000000 ≤ m →
+          1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x)
+    (c12_65b :
+      ∀ (m x : ℕ) (Z : ℤ),
+        16000000 ≤ m →
+          1 ≤ x →
+            x < m →
+              x.Coprime m →
+                Z ∈ [1, -1, 2, -2] →
+                  Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 100 ∨
+                      Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 231 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 ∨
+                        Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 64 ∨ Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 159 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 →
+                    ¬F12S.Long (m + 1) x)
+    (c12_67 :
+      ∀ (m x : ℕ),
+        16000000 ≤ m →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                1 < F12S.gN m x →
+                  F12S.Long (m + 1) x →
+                    ∃ Q A τ,
+                      F12S.Rel m x (F12S.gN m x) Q A τ ∧
+                        A.gcd ↑Q = 1 ∧
+                          1 ≤ Q ∧ Q ≤ 64 ∧ ↑(F12S.gN m x) ∣ τ ∧ ↑(F12S.gN m x) ≤ |τ| ∧ |τ| ≤ 300 * ↑(F12S.gN m x))
+    (c12_68 :
+      ∀ (m x Q : ℕ) (A u : ℤ),
+        16000000 ≤ m →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                1 < F12S.gN m x →
+                  F12S.Long (m + 1) x →
+                    ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                      (↑Q).gcd A = 1 →
+                        1 ≤ Q → Q ≤ 64 → 1 ≤ |u| → |u| ≤ 300 → F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs)
+    (c12_69 :
+      ∀ (m x Q : ℕ) (A u : ℤ),
+        16000000 ≤ m →
+          m < 10 ^ 9 →
+            F12S.Adm m →
+              1 ≤ x →
+                x < m →
+                  1 < F12S.gN m x →
+                    F12S.Long (m + 1) x →
+                      ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                        (↑Q).gcd A = 1 →
+                          u ≠ 0 →
+                            F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs →
+                              (F12S.gN m x, Q, u.natAbs) ∈ F12S.ElevenU ++ F12S.ResidU)
+    (c12_59 :
+      ∀ (m : ℕ),
+        16000000 < m →
+          m < 9 * 10 ^ 12 → F12S.Adm m → (∀ x ≤ m, F12S.Long (m + 1) x → F12S.InClasses m x) → F12S.NoTwoRun (m + 1))
+    (c12_63 : ∀ (m : ℕ), 10 ^ 9 ≤ m → F12S.NoTwoRun (m + 1)) : F12S.Remaining
+structure F12S.Inputs : Prop
+number of parameters: 0
+fields:
+  F12S.Inputs.c12_1 : ∀ (b n : ℕ), 2 ≤ b → b ≤ 100000 → b % 5 ≠ 1 → F12S.TwoRunNice b n → b = 10 ∧ n = 69
+  F12S.Inputs.c12_9 : ∀ (b : ℕ), 100001 ≤ b → b ≤ 1000000 → b % 5 ≠ 1 → F12S.NoTwoRun b
+  F12S.Inputs.c12_44 : ∀ (b : ℕ), 1000001 ≤ b → b ≤ 16000000 → b % 5 ≠ 1 → F12S.NoTwoRun b
+  F12S.Inputs.propV : ∀ (b n : ℕ), 2 ≤ b → 5 ∣ b - 1 ∨ (b - 1) % 4 = 2 → ¬Niceness.Nice b n
+  F12S.Inputs.c12_15E : ∀ (P : ℕ),
+      Nat.Prime P →
+        631 ≤ P →
+          ∀ (x : ℕ),
+            F12S.K3 P x →
+              F12S.JLe (3 * P + 1) x (F12S.cdiv (13 * (3 * P)) 100 - 1) ∧
+                F12S.KLe (3 * P + 1) x (F12S.cdiv (13 * (3 * P)) 100 - 1)
+  F12S.Inputs.c12_16 : ∀ (P : ℕ), Nat.Prime P → 3700000 ≤ P → F12S.HypH P → F12S.NoTwoRun (3 * P + 1)
+  F12S.Inputs.c12_32 : ∀ (P : ℕ), Nat.Prime P → 4000000 ≤ P → F12S.NoTwoRun (4 * P + 1)
+  F12S.Inputs.c12_34 : ∀ (P : ℕ), Nat.Prime P → 2000000 ≤ P → F12S.NoTwoRun (8 * P + 1)
+  F12S.Inputs.c12_13 : ∀ (P : ℕ), Nat.Prime P → 1000000 ≤ P → F12S.NoTwoRun (9 * P + 1)
+  F12S.Inputs.c12_37 : ∀ (e : ℕ), 24 ≤ e → F12S.NoTwoRun (2 ^ e + 1)
+  F12S.Inputs.c12_64 : ∀ (m x : ℕ),
+      16000000 ≤ m →
+        1 ≤ x →
+          x < m →
+            x.Coprime m →
+              F12S.Long (m + 1) x →
+                (F12S.t0 m x ≤ 20 →
+                    ∃ Z ∈ [1, -1, 2, -2],
+                      ↑m ∣ ↑x ^ 3 - Z ^ 3 ∧
+                        (Z.natAbs = 1 → F12S.HZ m x Z ≤ 231) ∧ (Z.natAbs = 2 → F12S.HZ m x Z ≤ 159)) ∧
+                  (21 ≤ F12S.t0 m x →
+                    (∃ N, 1 ≤ N ∧ N ≤ 5 ∧ (↑m ∣ ↑x ^ 2 - N ∨ ↑m ∣ ↑x ^ 2 + N)) ∨
+                      (∃ Z ∈ [1, -1], F12S.HZ m x Z ≤ 100) ∨ ∃ Z ∈ [2, -2], F12S.HZ m x Z ≤ 64)
+  F12S.Inputs.c12_65a : ∀ (m x : ℕ) (d : ℤ),
+      16000000 ≤ m →
+        1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+  F12S.Inputs.c12_65b : ∀ (m x : ℕ) (Z : ℤ),
+      16000000 ≤ m →
+        1 ≤ x →
+          x < m →
+            x.Coprime m →
+              Z ∈ [1, -1, 2, -2] →
+                Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 100 ∨
+                    Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 231 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 ∨
+                      Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 64 ∨ Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 159 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 →
+                  ¬F12S.Long (m + 1) x
+  F12S.Inputs.c12_67 : ∀ (m x : ℕ),
+      16000000 ≤ m →
+        F12S.Adm m →
+          1 ≤ x →
+            x < m →
+              1 < F12S.gN m x →
+                F12S.Long (m + 1) x →
+                  ∃ Q A τ,
+                    F12S.Rel m x (F12S.gN m x) Q A τ ∧
+                      A.gcd ↑Q = 1 ∧
+                        1 ≤ Q ∧ Q ≤ 64 ∧ ↑(F12S.gN m x) ∣ τ ∧ ↑(F12S.gN m x) ≤ |τ| ∧ |τ| ≤ 300 * ↑(F12S.gN m x)
+  F12S.Inputs.c12_68 : ∀ (m x Q : ℕ) (A u : ℤ),
+      16000000 ≤ m →
+        F12S.Adm m →
+          1 ≤ x →
+            x < m →
+              1 < F12S.gN m x →
+                F12S.Long (m + 1) x →
+                  ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                    (↑Q).gcd A = 1 →
+                      1 ≤ Q → Q ≤ 64 → 1 ≤ |u| → |u| ≤ 300 → F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs
+  F12S.Inputs.c12_69 : ∀ (m x Q : ℕ) (A u : ℤ),
+      16000000 ≤ m →
+        m < 10 ^ 9 →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                1 < F12S.gN m x →
+                  F12S.Long (m + 1) x →
+                    ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                      (↑Q).gcd A = 1 →
+                        u ≠ 0 →
+                          F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs →
+                            (F12S.gN m x, Q, u.natAbs) ∈ F12S.ElevenU ++ F12S.ResidU
+  F12S.Inputs.c12_70 : ∀ (m x Q : ℕ) (A τ : ℤ),
+      16000000 < m →
+        F12S.Adm m →
+          1 ≤ x →
+            x < m →
+              F12S.Rel m x (F12S.gN m x) Q A τ →
+                (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ResidT → ¬F12S.Exc70 (F12S.gN m x) m → ¬F12S.Long (m + 1) x
+  F12S.Inputs.c12_59 : ∀ (m : ℕ),
+      16000000 < m →
+        m < 9 * 10 ^ 12 → F12S.Adm m → (∀ x ≤ m, F12S.Long (m + 1) x → F12S.InClasses m x) → F12S.NoTwoRun (m + 1)
+  F12S.Inputs.c12_63 : ∀ (m : ℕ), 10 ^ 9 ≤ m → F12S.NoTwoRun (m + 1)
+constructor:
+  F12S.Inputs.mk (c12_1 : ∀ (b n : ℕ), 2 ≤ b → b ≤ 100000 → b % 5 ≠ 1 → F12S.TwoRunNice b n → b = 10 ∧ n = 69)
+    (c12_9 : ∀ (b : ℕ), 100001 ≤ b → b ≤ 1000000 → b % 5 ≠ 1 → F12S.NoTwoRun b)
+    (c12_44 : ∀ (b : ℕ), 1000001 ≤ b → b ≤ 16000000 → b % 5 ≠ 1 → F12S.NoTwoRun b)
+    (propV : ∀ (b n : ℕ), 2 ≤ b → 5 ∣ b - 1 ∨ (b - 1) % 4 = 2 → ¬Niceness.Nice b n)
+    (c12_15E :
+      ∀ (P : ℕ),
+        Nat.Prime P →
+          631 ≤ P →
+            ∀ (x : ℕ),
+              F12S.K3 P x →
+                F12S.JLe (3 * P + 1) x (F12S.cdiv (13 * (3 * P)) 100 - 1) ∧
+                  F12S.KLe (3 * P + 1) x (F12S.cdiv (13 * (3 * P)) 100 - 1))
+    (c12_16 : ∀ (P : ℕ), Nat.Prime P → 3700000 ≤ P → F12S.HypH P → F12S.NoTwoRun (3 * P + 1))
+    (c12_32 : ∀ (P : ℕ), Nat.Prime P → 4000000 ≤ P → F12S.NoTwoRun (4 * P + 1))
+    (c12_34 : ∀ (P : ℕ), Nat.Prime P → 2000000 ≤ P → F12S.NoTwoRun (8 * P + 1))
+    (c12_13 : ∀ (P : ℕ), Nat.Prime P → 1000000 ≤ P → F12S.NoTwoRun (9 * P + 1))
+    (c12_37 : ∀ (e : ℕ), 24 ≤ e → F12S.NoTwoRun (2 ^ e + 1))
+    (c12_64 :
+      ∀ (m x : ℕ),
+        16000000 ≤ m →
+          1 ≤ x →
+            x < m →
+              x.Coprime m →
+                F12S.Long (m + 1) x →
+                  (F12S.t0 m x ≤ 20 →
+                      ∃ Z ∈ [1, -1, 2, -2],
+                        ↑m ∣ ↑x ^ 3 - Z ^ 3 ∧
+                          (Z.natAbs = 1 → F12S.HZ m x Z ≤ 231) ∧ (Z.natAbs = 2 → F12S.HZ m x Z ≤ 159)) ∧
+                    (21 ≤ F12S.t0 m x →
+                      (∃ N, 1 ≤ N ∧ N ≤ 5 ∧ (↑m ∣ ↑x ^ 2 - N ∨ ↑m ∣ ↑x ^ 2 + N)) ∨
+                        (∃ Z ∈ [1, -1], F12S.HZ m x Z ≤ 100) ∨ ∃ Z ∈ [2, -2], F12S.HZ m x Z ≤ 64))
+    (c12_65a :
+      ∀ (m x : ℕ) (d : ℤ),
+        16000000 ≤ m →
+          1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 5 → ↑m ∣ ↑x ^ 2 - d → 21 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x)
+    (c12_65b :
+      ∀ (m x : ℕ) (Z : ℤ),
+        16000000 ≤ m →
+          1 ≤ x →
+            x < m →
+              x.Coprime m →
+                Z ∈ [1, -1, 2, -2] →
+                  Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 100 ∨
+                      Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 231 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 ∨
+                        Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 64 ∨ Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 159 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 →
+                    ¬F12S.Long (m + 1) x)
+    (c12_67 :
+      ∀ (m x : ℕ),
+        16000000 ≤ m →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                1 < F12S.gN m x →
+                  F12S.Long (m + 1) x →
+                    ∃ Q A τ,
+                      F12S.Rel m x (F12S.gN m x) Q A τ ∧
+                        A.gcd ↑Q = 1 ∧
+                          1 ≤ Q ∧ Q ≤ 64 ∧ ↑(F12S.gN m x) ∣ τ ∧ ↑(F12S.gN m x) ≤ |τ| ∧ |τ| ≤ 300 * ↑(F12S.gN m x))
+    (c12_68 :
+      ∀ (m x Q : ℕ) (A u : ℤ),
+        16000000 ≤ m →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                1 < F12S.gN m x →
+                  F12S.Long (m + 1) x →
+                    ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                      (↑Q).gcd A = 1 →
+                        1 ≤ Q → Q ≤ 64 → 1 ≤ |u| → |u| ≤ 300 → F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs)
+    (c12_69 :
+      ∀ (m x Q : ℕ) (A u : ℤ),
+        16000000 ≤ m →
+          m < 10 ^ 9 →
+            F12S.Adm m →
+              1 ≤ x →
+                x < m →
+                  1 < F12S.gN m x →
+                    F12S.Long (m + 1) x →
+                      ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                        (↑Q).gcd A = 1 →
+                          u ≠ 0 →
+                            F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs →
+                              (F12S.gN m x, Q, u.natAbs) ∈ F12S.ElevenU ++ F12S.ResidU)
+    (c12_70 :
+      ∀ (m x Q : ℕ) (A τ : ℤ),
+        16000000 < m →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                F12S.Rel m x (F12S.gN m x) Q A τ →
+                  (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ResidT → ¬F12S.Exc70 (F12S.gN m x) m → ¬F12S.Long (m + 1) x)
+    (c12_59 :
+      ∀ (m : ℕ),
+        16000000 < m →
+          m < 9 * 10 ^ 12 → F12S.Adm m → (∀ x ≤ m, F12S.Long (m + 1) x → F12S.InClasses m x) → F12S.NoTwoRun (m + 1))
+    (c12_63 : ∀ (m : ℕ), 10 ^ 9 ≤ m → F12S.NoTwoRun (m + 1)) : F12S.Inputs
+Inputs fields (19): [c12_1,
+ c12_9,
+ c12_44,
+ propV,
+ c12_15E,
+ c12_16,
+ c12_32,
+ c12_34,
+ c12_13,
+ c12_37,
+ c12_64,
+ c12_65a,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_70,
+ c12_59,
+ c12_63]
+Remaining fields (17): [c12_1,
+ c12_9,
+ c12_44,
+ c12_15E,
+ c12_16,
+ c12_32,
+ c12_34,
+ c12_13,
+ c12_37,
+ c12_64,
+ c12_65a,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_59,
+ c12_63]
+Remaining = Inputs minus propV, c12_70 (in order): true
+field c12_1: Expr-equal to Inputs.c12_1: true
+field c12_9: Expr-equal to Inputs.c12_9: true
+field c12_44: Expr-equal to Inputs.c12_44: true
+field c12_15E: Expr-equal to Inputs.c12_15E: true
+field c12_16: Expr-equal to Inputs.c12_16: true
+field c12_32: Expr-equal to Inputs.c12_32: true
+field c12_34: Expr-equal to Inputs.c12_34: true
+field c12_13: Expr-equal to Inputs.c12_13: true
+field c12_37: Expr-equal to Inputs.c12_37: true
+field c12_64: Expr-equal to Inputs.c12_64: true
+field c12_65a: Expr-equal to Inputs.c12_65a: true
+field c12_65b: Expr-equal to Inputs.c12_65b: true
+field c12_67: Expr-equal to Inputs.c12_67: true
+field c12_68: Expr-equal to Inputs.c12_68: true
+field c12_69: Expr-equal to Inputs.c12_69: true
+field c12_59: Expr-equal to Inputs.c12_59: true
+field c12_63: Expr-equal to Inputs.c12_63: true
+propV_holds type Expr-equal to Inputs.propV: true
+c12_70_holds type Expr-equal to Inputs.c12_70: true
+ALL-EXPR-EQUAL: true

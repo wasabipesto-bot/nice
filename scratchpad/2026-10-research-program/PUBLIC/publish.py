@@ -103,7 +103,8 @@ COPY = [
     ("F6X", "F6X"),   # conj6x (k ≥ 29; C6A.3), its design and notes, the audit evidence conj6x-audit/; without the scratch: EXCLUDE_PREFIXES
     ("F6P", "F6P"),   # conj6p (conditional, C6R.3) with AUDIT.md and conj6p-audit/; without scratch/ and NOTES.md: EXCLUDE_PREFIXES
     ("F6R", "F6R"),   # the assessment, its scratch Lean package (Restricted.lean with sorry, probes), the design and conj6r (C6R.2)
-    ("F12C", "F12C"),   # Lean from 10^5,592,406 + 1 (C12.24); without scratch-12c-snapshot, BRIEF-LEG.md, ASSESSMENT.md (internal planning): EXCLUDE_PREFIXES
+    ("F12C", "F12C"),
+    ("F12S", "F12S"),   # the assembly of conjecture 12 in Lean (F12S.1–F12S.3); without BRIEF-DESIGN.md, BRIEF-LEG.md, sketch/, DESIGN-NEXT.md: EXCLUDE_PREFIXES   # Lean from 10^5,592,406 + 1 (C12.24); without scratch-12c-snapshot, BRIEF-LEG.md, ASSESSMENT.md (internal planning): EXCLUDE_PREFIXES
     ("F12B", "F12B"),   # finished and audited (C12.22); incl. REFEREE.md, referee/, conj12b/AUDIT.md and audit/; without scratch-12b-snapshot, BRIEF-LEG.md: EXCLUDE_PREFIXES
     ("ADVISOR/2026-12-14-c6c2-tests", "ADVISOR/2026-12-14-c6c2-tests"),
     ("C6M", "C6M"),   # __pycache__ and binaries skipped; every file under 0.1 MB
@@ -165,7 +166,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.54", "C12.55", "C12.56", "C12.57", "C12.58", "C12.59", "C12.60", "C12.61", "C12.62", "C12.63", "C12.64", "C12.65", "C12.66", "C12.67", "C12.68", "C12.69", "C12.70", "C12.71", "C12.72", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.54", "C12.55", "C12.56", "C12.57", "C12.58", "C12.59", "C12.60", "C12.61", "C12.62", "C12.63", "C12.64", "C12.65", "C12.66", "C12.67", "C12.68", "C12.69", "C12.70", "C12.71", "C12.72", "C12.73", "C3.1", "C10.2", "C10.3", "F12S.1", "F12S.2", "F12S.3", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -198,8 +199,8 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F12C/scratch-12c-snapshot/", "F12C/BRIEF-LEG.md", "F12C/ASSESSMENT.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
                     "contrib-checks/BRIEF-RECOMP.md",
-                    "contrib-checks/pr92/R/", "contrib-checks/pr92/RECOMP.md", "contrib-checks/pr96/R/", "contrib-checks/pr96/RECOMP.md", "contrib-checks/pr98/R/", "contrib-checks/pr98/RECOMP.md",   # third recomputations of the ledgers, in progress since 2026-12-20
-                    "contrib-checks/pr108/", "contrib-checks/pr110/", "contrib-checks/pr112/", "contrib-checks/pr114/",   # merged 2026-12-19 23:47 UTC; referees start after the reset of 2026-12-20 14:00 UTC
+                    "F12S/BRIEF-DESIGN.md", "F12S/BRIEF-LEG.md", "F12S/sketch/", "F12S/DESIGN-NEXT.md",   # design briefs, sketches with sorry, work in progress
+                    "F12S/conj12s/F12S/Next/", "F12S/conj12s/F12S/Remaining2.lean",   # Lean work of DESIGN-NEXT in progress since 2026-12-20 03:36 UTC, not audited
                                         "contrib-checks/BRIEF-CHECK.md",
                     # readings and designs in progress since 2026-12-15 02:50 (remove each when its report is in and read):
                     
@@ -224,7 +225,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     
                     )
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
-NEVER_TRANSFORM_DIRS = ("LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
+NEVER_TRANSFORM_DIRS = ("F12S/conj12s/Lumen/", "LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",
                          "PUSH24/T/digitsum-low/DigitSumLow", "PUSH24/E/edge/Edge",
                          "PUSH24/V/knice/KNice5",
