@@ -198,6 +198,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F12B/scratch-12b-snapshot/", "F12B/BRIEF-LEG.md",
                     "F12C/scratch-12c-snapshot/", "F12C/BRIEF-LEG.md", "F12C/ASSESSMENT.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
+                    "contrib-checks/pr116/", "contrib-checks/pr118/", "contrib-checks/pr120/",   # in progress since 2026-12-20 05:25 UTC
                     "contrib-checks/BRIEF-RECOMP.md",
                     "F12S/BRIEF-DESIGN.md", "F12S/BRIEF-LEG.md", "F12S/BRIEF-C43.md", "F12S/sketch/",   # design briefs, sketches with sorry
                     "F12S/l0c-work/", "F12S/l0d-work/", "F12S/l0e-work/", "F12S/c43-l0b-work/", "F12S/c57e-work/",   # provers' work directories
