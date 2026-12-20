@@ -1,0 +1,67 @@
+== stage compare 2026-12-20T20:44:09Z; nice  15
+--- a. miniature run directory against the first run (partial)
+mode partial: bases compared 80
+low ends: run 1 E..J lines 4 (duplicate lines 0, values above L - 1 capped 0), run 2 J lines 4, identical 4
+words through the congruence: run 1 3, run 2 3; in both with the same verdict 3; only in run 1 and failing the length condition (accepted) 0
+diagnostic A lines at b % 5 == 0: 3; K - P in {2, 3}: 2; other K - P: 0; no E..K line although P + 3 >= h: 0; P + 3 < h (not listed by run 1): 1; A lines at b % 5 != 0: 0
+RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical, words consistent
+exit 0
+--- t. exact word lengths of compare12.py against direct big integers
+word_lengths: 2681 random words (bases 3..2*10^5), 171 with lengths summing to b, 0 mismatches
+exit 0
+--- b. raw outputs: 309 bases from /pkg/cmp_bases.txt
+mode files: bases compared 309
+low ends: run 1 E..J lines 88 (duplicate lines 0, values above L - 1 capped 0), run 2 J lines 88, identical 88
+words through the congruence: run 1 40, run 2 17; in both with the same verdict 17; only in run 1 and failing the length condition (accepted) 23
+diagnostic A lines at b % 5 == 0: 41; K - P in {2, 3}: 32; other K - P: 0; no E..K line although P + 3 >= h: 0; P + 3 < h (not listed by run 1): 9; A lines at b % 5 != 0: 1
+RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical, words consistent
+exit 0
+--- c. negative copies of the run-2 output
+dropped: J 1000025 1000022 125001
+changed to: J 1000029 1000026 125000
+nice=1 at: 1000029
+LOW END ONLY IN RUN 1: b=1000025 c=1000022 J=125001 (run 2: no line)
+NICE IN RUN 2: b=1000029 nice=1 
+LOW END ONLY IN RUN 1: b=1000029 c=1000026 J=125001 (run 2: [125000])
+LOW END ONLY IN RUN 2: b=1000029 c=1000026 J=125000 (run 1: [125001])
+mode files: bases compared 309
+low ends: run 1 E..J lines 88 (duplicate lines 0, values above L - 1 capped 0), run 2 J lines 87, identical 86
+words through the congruence: run 1 40, run 2 17; in both with the same verdict 17; only in run 1 and failing the length condition (accepted) 23
+DIFFERENCES LOW END ONLY IN RUN 1: 2
+DIFFERENCES LOW END ONLY IN RUN 2: 1
+DIFFERENCES NICE IN RUN 2: 1
+RUNS DIFFER
+exit 1
+--- c2. word negatives: (i) a word in both removed from run 2, (ii) a verdict changed, (iii) a word only in run 2
+removed: W 1920520 620238 1300281 192052 192052 not
+verdict changed to: W 1920520 620238 1300281 186748 197356 NICE
+added: W 1920520 7 3 1 384103 not
+NICE IN RUN 2: b=1920520 nice=0 W 1920520 620238 1300281 186748 197356 NICE
+WORD ONLY IN RUN 2: b=1920520 a=7 c=3 u=1 v=384103 not
+VERDICT DIFFERS: b=1920520 a=620238 c=1300281 u=186748 v=197356 run 1 not, run 2 NICE
+WORD ONLY IN RUN 1 (lengths sum to b): b=1920520 a=620238 c=1300281 u=192052 v=192052 not; len(n^2) 768208 + len(n^3) 1152312 = b
+mode files: bases compared 309
+low ends: run 1 E..J lines 88 (duplicate lines 0, values above L - 1 capped 0), run 2 J lines 88, identical 88
+words through the congruence: run 1 40, run 2 17; in both with the same verdict 15; only in run 1 and failing the length condition (accepted) 23
+DIFFERENCES NICE IN RUN 2: 1
+DIFFERENCES VERDICT DIFFERS: 1
+DIFFERENCES WORD ONLY IN RUN 1 (lengths sum to b): 1
+DIFFERENCES WORD ONLY IN RUN 2: 1
+RUNS DIFFER
+exit 1
+--- d. a base in run 2 that run 1 does not have (fake S line for 16000005 appended)
+BASE ONLY IN RUN 2: 16000005
+DIFFERENCES BASE ONLY IN RUN 2: 1
+RUNS DIFFER
+exit 1
+--- e. full mode (not partial) on the miniature: every one of the first run's 12,000,000 bases is read;
+    all but the miniature's bases must be reported as BASE ONLY IN RUN 1 (time = the cost of reading run 1 in full)
+BASE ONLY IN RUN 1: (further differences of this kind counted, not printed)
+mode full: bases compared 80
+low ends: run 1 E..J lines 4 (duplicate lines 0, values above L - 1 capped 0), run 2 J lines 4, identical 4
+words through the congruence: run 1 3, run 2 3; in both with the same verdict 3; only in run 1 and failing the length condition (accepted) 0
+diagnostic A lines at b % 5 == 0: 3; K - P in {2, 3}: 2; other K - P: 0; no E..K line although P + 3 >= h: 0; P + 3 < h (not listed by run 1): 1; A lines at b % 5 != 0: 0
+DIFFERENCES BASE ONLY IN RUN 1: 11999920
+RUNS DIFFER
+exit 1; 198 s
+== end of stage compare 2026-12-20T20:47:30Z

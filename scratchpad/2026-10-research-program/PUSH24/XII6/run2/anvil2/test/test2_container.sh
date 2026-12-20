@@ -8,7 +8,7 @@
 #   setup    versions; unpack; sha256sum -c SHA256SUMS; compile every Python file under 3.6; audit2.py; bash -n
 #   blocks   blocks2.py make for the full range (CHECKSUMS2 check), sums == CHECKSUMS2, info
 #   calib    calib2.sh with 2 processes x 1 rep (64 timed bases)
-#   mini     the run path as run2.sbatch calls it, C12X2_TEST=1 (48 bases, 8 blocks): two jobs on one run/, a stale
+#   mini     the run path as run2.sbatch calls it, C12X2_TEST=1 (80 bases 1,920,502..1,920,600, 8 blocks, words at 1,920,520 and 1,920,585): two jobs on one run/, a stale
 #            claim of a dead job, a worker stopped by SIGTERM and one killed by SIGKILL (by recorded PID), a
 #            resubmission; progress2.py; merge2.py and its negative copies; then a time-limit SIGTERM to a job's
 #            process group and the resubmission; the block files against the program run directly
@@ -53,19 +53,21 @@ blocks)
   ;;
 calib)
   cd "$P" && rm -rf calib2 calib2-*.txt
-  echo "(eventeo is slower than a cluster core: the test raises the limit to 20000 with C12X2_LIMIT so that the"
-  echo " submit line is printed; the estimate step is then re-run on the same timings with the shipped limit 10000)"
-  SLURM_JOB_ID=c2proc C12X2_LIMIT=20000 timeout 3000 bash ./calib2.sh 2 1 > /work/calib-stdout.log 2>&1; echo "calib2.sh exit $?"
+  echo "(reduced sample: 2 processes, 1 rep (64 random bases), the first 8 word-bearing bases of ref2/wbases.txt."
+  echo " eventeo's cores are slower than a cluster core, so the limit is raised to 20000 with C12X2_LIMIT, and its"
+  echo " 15 GB hold 8 workers, not 128, so C12X2_WORKERS=8 for the memory check; the estimate step is then re-run on"
+  echo " the same timings with the shipped values 10000 and 128, which must refuse on eventeo)"
+  SLURM_JOB_ID=c2proc C12X2_LIMIT=20000 C12X2_WORKERS=8 timeout 3000 bash ./calib2.sh 2 1 8 > /work/calib-stdout.log 2>&1; echo "calib2.sh exit $?"
   cat calib2-c2proc.txt
   echo "--- estimate step again with the shipped limit (10000), same timing files:"
   python3 -I - calib2.sh /work/estimate.py <<'EOF2'
 import sys
 L = open(sys.argv[1]).read().split('\n')
 i = next(k for k, l in enumerate(L) if 'LIMIT_UNITS" "$ok"' in l and l.startswith('python3'))
-j = next(k for k in range(i + 1, len(L)) if L[k] == 'EOF')
+j = next(k for k in range(i + 1, len(L)) if L[k] == 'PYEOF')
 open(sys.argv[2], 'w').write('\n'.join(L[i + 1:j]) + '\n')
 EOF2
-  python3 -I /work/estimate.py calib2/c2proc 2 10000 1 | tail -n 4
+  python3 -I /work/estimate.py calib2/c2proc 2 10000 1 128 | tail -n 5
   ;;
 mini)
   export C12X2_TEST=1 STALE_MIN=2     # 2 minutes (the heartbeat is touched every 60 s)
@@ -113,7 +115,7 @@ EOF2
   echo "--- negative: first J line of $f deleted"; python3 -I merge2.py neg/jline | grep -E 'PROBLEM|VERIFIED|FAILED'
   cp -r run neg/done; f=neg/done/done/00006.gz; zcat $f | sed '$d' | gzip -n > neg/x.gz; mv neg/x.gz $f
   echo "--- negative: DONE line of block 00006 deleted"; python3 -I merge2.py neg/done | grep -E 'PROBLEM|VERIFIED|FAILED'
-  cp -r run neg/err; f=neg/err/done/00001.gz; (zcat $f | head -n 2; echo "SELFCHECK low square b=1000010 c=5"; zcat $f | tail -n +3) | gzip -n > neg/x.gz; mv neg/x.gz $f
+  cp -r run neg/err; f=neg/err/done/00001.gz; (zcat $f | head -n 2; echo "SELFCHECK low square b=1920510 c=5"; zcat $f | tail -n +3) | gzip -n > neg/x.gz; mv neg/x.gz $f
   echo "--- negative: an error line inserted"; python3 -I merge2.py neg/err | grep -E 'PROBLEM|VERIFIED|FAILED'
   rm -rf neg; mv run run-A
   # ---- B: time limit, then a resubmission in which one worker is killed with SIGKILL
@@ -145,8 +147,8 @@ EOF2
   echo "--- block files of A and B identical:"; n=0
   for f in run/done/*.gz; do n=$((n + 1)); cmp -s <(zcat "$f") <(zcat "run-A/done/${f##*/}") || echo "DIFF $f"; done; echo "compared $n"
   # ---- C: the program run directly on the same bases
-  echo "$(now) C: c12x run 1000002 1000060 directly, against the blocks"
-  gcc -O2 -o /work/c12x.direct c12x.c && /work/c12x.direct run 1000002 1000060 > /work/direct.out; echo "direct exit $?"
+  echo "$(now) C: c12x run 1920502 1920600 directly, against the blocks"
+  gcc -O2 -o /work/c12x.direct c12x.c && /work/c12x.direct run 1920502 1920600 > /work/direct.out; echo "direct exit $?"
   for i in 0 1 2 3 4 5 6 7; do zcat run-A/done/0000$i.gz | grep -v '^DONE '; done > /work/blocks.cat
   grep -v '^DONE ' /work/direct.out | cmp - /work/blocks.cat && echo "the 8 blocks' lines are byte-identical to the direct run ($(wc -l < /work/blocks.cat) lines, $(grep -c '^S ' /work/blocks.cat) bases)"
   ;;
@@ -167,24 +169,38 @@ refuse)
   echo "--- 3. no compiler on PATH (PATH=/work/nocc-bin, which has every /usr/bin tool except gcc/cc)"
   (export PATH=/work/nocc-bin; command -v gcc || echo "gcc: not found, as intended"; sbatch_like 9003 1 1 "$d"; echo "exit $?")
   (export PATH=/work/nocc-bin; cd "$d" && SLURM_JOB_ID=n1 bash ./calib2.sh 2 1; echo "calib2.sh exit $?")
-  d=$(fresh mixed); sed -i 's/^PKGVER=1$/PKGVER=2/' "$d/worker2.sh"
+  d=$(fresh mixed); sed -i 's/^PKGVER=.*/PKGVER=99/' "$d/worker2.sh"
   echo "--- 4. mixed package (worker2.sh of another version)"; sbatch_like 9004 1 1 "$d"; echo "exit $?"
   d=$(fresh chk); sed -i '1s/^4/5/' "$d/CHECKSUMS2.test"; head -c 8 "$d/CHECKSUMS2.test"; echo
   echo "--- 5. CHECKSUMS2.test changed"; sbatch_like 9005 1 1 "$d"; echo "exit $?"
   d=$(fresh lock); mkdir -p "$d/run"; echo 0000000000000000000000000000000000000000000000000000000000000000 > "$d/run/PROGRAM.lock"
   echo "--- 6. run/ started with another program"; sbatch_like 9006 1 1 "$d"; echo "exit $?"
+  d=$(fresh halt)
+  sed -i 's|^        for (long b = lo; b <= hi; b++) fast_base(b, 1, 16, 1, stdout);|        for (long b = lo; b <= hi; b++) { if (b == 1920540) { fprintf(stderr, "SELFCHECK word injected b=%ld\\n", b); return 6; } fast_base(b, 1, 16, 1, stdout); }|' "$d/c12x.c"
+  grep -c 'injected' "$d/c12x.c"; (cd "$d" && sha256sum c12x.c > PROGRAM.sha256)
+  echo "--- 7. a block fails (exit code 6 injected at base 1,920,540 in run mode; selftest unaffected): jobs 9007_1 and 9007_2 (1 worker each)"
+  sbatch_like 9007 1 1 "$d" > "$R/j9007_1.log" 2>&1 & h1=$!
+  sbatch_like 9007 2 1 "$d" > "$R/j9007_2.log" 2>&1 & h2=$!
+  wait $h1; e1=$?; wait $h2; e2=$?
+  echo "9007_1 exit $e1; 9007_2 exit $e2"; tail -n 9 "$R/j9007_1.log"; tail -n 9 "$R/j9007_2.log"
+  cat "$d"/run/logs/9007_*/w.*.log; echo "failed/: $(ls "$d/run/failed" | tr '\n' ' ')"; cat "$d"/run/failed/*.err
+  echo "done blocks: $(ls "$d/run/done" | tr '\n' ' ')"
+  echo "--- 7b. resubmission after the halt"; sbatch_like 9008 1 1 "$d"; echo "exit $?"
+  echo "--- 7c. progress2.py"; (cd "$d" && C12X2_TEST=1 python3 -I progress2.py run); echo "exit $?"
   ;;
 gcc8)
   cd "$P" || exit 1
   /usr/bin/gcc -O2 -o /work/c12x.gcc8 c12x.c 2>&1; echo "gcc 8 build exit $? ($(/usr/bin/gcc --version | head -n 1)); sha256 $(sha256sum /work/c12x.gcc8 | cut -c1-16)"
   /work/c12x.gcc8 selftest | tail -n 1; echo "selftest exit ${PIPESTATUS[0]}"
-  /work/c12x.gcc8 run 1000002 1000060 > /work/direct.gcc8.out; echo "run exit $?"
-  cmp /work/direct.gcc8.out /work/direct.out && echo "gcc 8.5 output byte-identical to gcc 11.2 output (bases 1000002..1000060)"
+  /work/c12x.gcc8 run 1920502 1920600 > /work/direct.gcc8.out; echo "run exit $?"
+  cmp /work/direct.gcc8.out /work/direct.out && echo "gcc 8.5 output byte-identical to gcc 11.2 output (bases 1920502..1920600)"
   ;;
 compare)
   cd "$P" || exit 1
   echo "--- a. miniature run directory against the first run (partial)"
   C12X2_TEST=1 python3 -I compare12.py run-A /run1 partial; echo "exit $?"
+  echo "--- t. exact word lengths of compare12.py against direct big integers"
+  python3 -I /pkg/test_lengths.py "$P" 3000 2; echo "exit $?"
   echo "--- b. raw outputs: $(wc -l < /pkg/cmp_bases.txt) bases from /pkg/cmp_bases.txt"
   python3 -I compare12.py --files /pkg/cmp_run1.txt /work/cmp_run2.txt; echo "exit $?"
   echo "--- c. negative copies of the run-2 output"
@@ -204,13 +220,40 @@ for l in L:
 open(sys.argv[2], 'w').write('\n'.join(out))
 EOF
   python3 -I compare12.py --files /pkg/cmp_run1.txt /work/neg2.txt | grep -v '^diagnostic'; echo "exit ${PIPESTATUS[0]}"
+  echo "--- c2. word negatives: (i) a word in both removed from run 2, (ii) a verdict changed, (iii) a word only in run 2"
+  python3 -I - /work/cmp_run2.txt /work/negw.txt <<'EOF2'
+import sys
+L = open(sys.argv[1]).read().split('\n'); out = []; added = changed = removed = False
+for l in L:
+    p = l.split()
+    if p and p[0] == 'W' and not removed:
+        removed = True; print('removed: ' + l); continue
+    if p and p[0] == 'W' and removed and not changed:
+        changed = True; l = l[:-3] + 'NICE'; print('verdict changed to: ' + l)
+    if p and p[0] == 'S' and not added and changed:
+        added = True; w = 'W %s 7 3 1 %d not' % (p[1], int(p[2][2:]) - 1); out.append(w); print('added: ' + w)
+    out.append(l)
+open(sys.argv[2], 'w').write('\n'.join(out))
+EOF2
+  python3 -I compare12.py --files /pkg/cmp_run1.txt /work/negw.txt | grep -v '^diagnostic'; echo "exit ${PIPESTATUS[0]}"
   echo "--- d. a base in run 2 that run 1 does not have (fake S line for 16000005 appended)"
   (cat /work/cmp_run2.txt; echo "S 16000005 L=3200001 need=0 nice=0 chk=0") > /work/neg3.txt
   python3 -I compare12.py --files /pkg/cmp_run1.txt /work/neg3.txt | grep -E 'ONLY|RUNS'; echo "exit ${PIPESTATUS[0]}"
   echo "--- e. full mode (not partial) on the miniature: every one of the first run's 12,000,000 bases is read;"
-  echo "    all but the 48 must be reported as BASE ONLY IN RUN 1 (time = the cost of reading run 1 in full)"
+  echo "    all but the miniature's bases must be reported as BASE ONLY IN RUN 1 (time = the cost of reading run 1 in full)"
   t0=$(date +%s); C12X2_TEST=1 python3 -I compare12.py run-A /run1 > /work/full.txt; rc=$?
   grep -v '^BASE ONLY IN RUN 1: [0-9]*$' /work/full.txt; echo "exit $rc; $(( $(date +%s) - t0 )) s"
+  ;;
+v3cmp)
+  echo "--- version 3 against version 2 (outputs saved from the v2 round as /work/*_v2.*)"
+  cmp /work/direct.out /work/direct_v2.out && echo "miniature 1920502..1920600: v3 output byte-identical to v2 ($(grep -c '^S ' /work/direct.out) bases, $(grep -c '^W ' /work/direct.out) W lines)"
+  for i in 0 1 2 3 4 5 6 7; do zcat "$P/run-A/done/0000$i.gz" | grep -v '^DONE '; done | cmp - <(grep -v '^DONE ' /work/direct_v2.out) && echo "v3 miniature blocks (run path) byte-identical to v2's lines"
+  cmp /work/cmp_run2.txt /work/cmp_run2_v2.txt && echo "compare bases: v3 output byte-identical to v2 ($(grep -c '^S ' /work/cmp_run2.txt) bases, $(grep -c '^W ' /work/cmp_run2.txt) W lines)"
+  ;;
+v4cmp)
+  echo "--- version 4 against version 3 (v3 miniature output saved as /work/direct_v3.out)"
+  cmp /work/direct.out /work/direct_v3.out && echo "miniature 1920502..1920600: v4 direct output byte-identical to v3 ($(grep -c '^S ' /work/direct.out) bases, $(grep -c '^W ' /work/direct.out) W lines)"
+  for i in 0 1 2 3 4 5 6 7; do zcat "$P/run-A/done/0000$i.gz" | grep -v '^DONE '; done | cmp - <(grep -v '^DONE ' /work/direct_v3.out) && echo "v4 miniature blocks (run path) byte-identical to v3's lines"
   ;;
 esac
 echo "== end of stage $stage $(now)"

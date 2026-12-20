@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-20 19:08 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-20 21:36 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -12,7 +12,7 @@ Updated 2026-12-20 19:08 UTC. To work on an item of section 2 or 3, first open a
   2026-12-16 (C12.44): closed for every prime.
 - **(b) Conjecture 12, exact computations: done to 16,000,000** (2026-12-16, C12.44: every base ≤ 16,000,000 merged and
   verified, none nice; with the recorded theorems every base with b − 1 = P, 3P, 4P, 7P, 8P, 9P and the five power rows
-  are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine is now a cross-machine check only. [Done 2026-12-17: merged and verified, and identical base by base to the cluster run at all 390,565 bases.] Program:
+  are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine is now a cross-machine check only. [Done 2026-12-17: merged and verified, and identical base by base to the cluster run at all 390,565 bases.] [2026-12-20 21:36 UTC: a second full run 1,000,001–16,000,000 with an independent program is prepared, not run (C12.81, `PUSH24/XII6/run2/`); whether it runs is with the user.] Program:
   `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count: done 2026-12-16 (C1.1: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.

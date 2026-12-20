@@ -1,0 +1,15 @@
+v00 selftest_exit=0 run_exit=0 run101-3000=same w8000265_exit=0 w8000265=same largeL_digit_fail=0/4 found69=1 (unmodified)
+m02 selftest_exit=0 run_exit=0 run101-3000=same w8000265_exit=0 w8000265=same largeL_digit_fail=0/4 found69=1 (low square period test off by one (>=))
+m15 selftest_exit=1 run_exit=0 run101-3000=DIFF w8000265_exit=0 w8000265=same largeL_digit_fail=0/4 found69=1 (second high pass condition strict)
+m18 selftest_exit=6 run_exit=6 run101-3000=DIFF w8000265_exit=0 w8000265=same largeL_digit_fail=0/4 found69=1 (schoolbook exact: leading zeros of n^2 kept)
+SELFCHECK word division remainder b=10
+q1 selftest_exit=6 run_exit=6 run101-3000=DIFF w8000265_exit=6 w8000265=DIFF largeL_digit_fail=4/4 found69=0 (X b^k - X: top digit of the shifted copy dropped)
+q2 selftest_exit=6 run_exit=6 run101-3000=DIFF w8000265_exit=0 w8000265=same largeL_digit_fail=3/4 found69=0 (n^3 leading-zero strip starts one digit low)
+SELFCHECK word division remainder b=10
+q3 selftest_exit=6 run_exit=6 run101-3000=DIFF w8000265_exit=6 w8000265=DIFF largeL_digit_fail=4/4 found69=0 (division by m skips the top digit)
+SELFCHECK word carry out b=10
+q4 selftest_exit=6 run_exit=6 run101-3000=DIFF w8000265_exit=6 w8000265=DIFF largeL_digit_fail=2/4 found69=0 (final carry loop one cell short)
+q5 selftest_exit=6 run_exit=6 run101-3000=DIFF w8000265_exit=0 w8000265=same largeL_digit_fail=4/4 found69=0 (accumulate by assignment (second term overwrites))
+q6 selftest_exit=0 run_exit=0 run101-3000=same w8000265_exit=0 w8000265=same largeL_digit_fail=0/4 found69=1 (verdict ignores the top digit of n^2 (lenient))
+q7 selftest_exit=0 run_exit=0 run101-3000=same w8000265_exit=0 w8000265=same largeL_digit_fail=0/4 found69=1 (n^3 from the trimmed n^2 (lx = XLS2): stale cells above lp)
+q8 selftest_exit=0 run_exit=0 run101-3000=same w8000265_exit=0 w8000265=same largeL_digit_fail=0/4 found69=1 (verdict ignores the top digit of n^3 (lenient))

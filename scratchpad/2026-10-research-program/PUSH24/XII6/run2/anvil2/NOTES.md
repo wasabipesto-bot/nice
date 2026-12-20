@@ -1,12 +1,152 @@
 # c12x run-2 Anvil package: design and tests (2026-12-20)
 
-Package `anvil-c12x.tar.gz` (built by `make_package2.sh`; sha256 in `anvil-c12x.tar.gz.sha256`; unpacks to
-`anvil-c12x/`, with `SHA256SUMS` of every file). The user reads `README.md`. Program: `c12x.c` v1, sha256
-`38a0c722…1d1f` (the frozen source of `../IMPLEMENTATION.md`, copied unchanged). Tests ran on eventeo
-(`~/research/c12x-pkg/`, `nice -n 15`, at most two busy processes) in the Rocky Linux 8.10 image
-`localhost/anvil2-rhel8:test` built for the first package. Logs: `test/logs/`.
+## State of the package
 
-## BLOCKING FINDING: the word check of c12x v1 is quadratic, and its cost was not in the estimate
+- **Program:** `c12x.c` version 4, sha256 `c8bb3af4e0a403f7b5dbbc15ae545b6a499a452e64b4f10a9c4012be14f22326`
+  (the frozen `../c12x.c`, copied unchanged by `set_program.sh`).
+- **Package version:** 2 (scripts unchanged since the v2 round).
+- **Tarball:** `anvil-c12x.tar.gz`, sha256
+  `9b459be3dc2744c4fbb1eb0b5366b55ba624ddebbed2a2da7899ad3b8b7f0451`.
+- **Tested with exactly this program:**
+  - eventeo, ASan + UBSan (gcc 14): `run 101 3000`, 15,982,665 and `selftest`;
+  - Rocky 8 container (gcc 11.2): setup, `sha256sum -c` and the Python 3.6 / bash 4.4 audit;
+  - the calibration on the reduced sample;
+  - the miniature run path with both jobs, killed workers, time limit and merge, and its lines against v3.
+- **Tested only with earlier versions:**
+  - the 7 refusal paths and the HALT on a failing block (program v2; the scripts have not changed since);
+  - the gcc 8.5 build (v2);
+  - `compare12.py` on the 309 bases and its negatives (v2 and v3; not re-run with v4, whose output was identical
+    to v3's at every base run this round: the miniature, 101..3,000 and 15,982,665);
+  - the full-range block rule (unchanged).
+- **Never tested:** SLURM itself, the cluster filesystem, the cluster's own gcc and Python, 128 workers at once, a
+  full production block.
+
+Package `anvil-c12x.tar.gz` (built by `make_package2.sh`; unpacks to `anvil-c12x/`, with `SHA256SUMS` of every file).
+The user reads `README.md`. Tests ran on eventeo (`~/research/c12x-pkg/`, `nice -n 15`, at most two busy processes)
+in the Rocky Linux 8.10 image `localhost/anvil2-rhel8:test`. Logs per round under `test/logs/` (`v4/`, `v3/`,
+`v2final/`, earlier v1 rounds at the top level).
+
+## Version 4 round (2026-12-20, 21:09-21:40 UTC)
+
+`bash set_program.sh ../c12x.c c8bb3af4…2326`: **only `c12x.c`, `PROGRAM.sha256`, `SHA256SUMS` changed** (diff of the
+unpacked trees). No script or README change.
+
+| test (v4) | outcome |
+|---|---|
+| eventeo gcc 14 `-O2 -Wall -Wextra` | no warning |
+| ASan + UBSan (gcc 14, leak detection on; `test/logs/v4/san4.log`): `run 101 3000`, `run 15982665 15982665`, `selftest` | **no report** (exit 0, empty stderr); outputs byte-identical to the plain build and to v3's (sha256 `4fb0a817…`, `cb07fdf6…`, selftest output `94a9ef7f…`, all as in the v3 round); selftest PASSED, 329 s under the sanitizers |
+| container setup + audit | `sha256sum -c` OK; audit: no incompatibility |
+| calibration, reduced sample (`C12X2_LIMIT=20000 C12X2_WORKERS=8 calib2.sh 2 1 8`) | selftest `22 bases + run 101..3000 + length controls: PASSED`; RUNS AGREE at the 12 first-run bases; limits OK; run path OK; **VALIDATION PASSED**; 64 + 8 samples (5 W lines), 0 failed; slowest 15,973,785 in 25.7 s; **ESTIMATE 14,168 eventeo core-hours ± 3.1 %**; **PEAK MEMORY 520 MB**; **`sbatch --array=1-12 --time=13:00:00 run2.sbatch`**; shipped values: `DO NOT SUBMIT: memory; cost above the limit` (expected on eventeo) |
+| miniature run path (80 bases with words at 1,920,520 and 1,920,585): jobs 8001_1 and 8001_2 on one run/ with stale/old/live claims, a SIGTERMed worker, resubmission; a time-limit SIGTERM to a job's process group; a resubmission with a SIGKILLed worker | every block done exactly once in both runs (16 of 16 "done" lines once each); takeovers logged; merge2 VERIFIED (80 bases, 4 J, 3 A, 3 W, NICE 0); merge2 negatives all FAILED, `partial` VERIFIED (partial); blocks of both runs identical and byte-identical to a direct `run` |
+| v4 against v3 (`v4cmp`) | the miniature's direct output and the run path's blocks **byte-identical to v3's** (80 bases, 3 W lines); S lines carry no timing field |
+| final tarball | `make_package2.sh`; unpacked afresh, `sha256sum -c SHA256SUMS`: all OK |
+
+## Version 3 round (2026-12-20, 20:15-21:00 UTC)
+
+Program `c12x.c` version 3, sha256 `6db5ead2…13de` (a run-time modular check of every word's digit strings; no
+change of output). `bash set_program.sh ../c12x.c 6db5ead2…13de`: **only `c12x.c`, `PROGRAM.sha256`, `SHA256SUMS`
+changed** (diff of the unpacked trees). No script changed, so the package version stays 2: v3's exit codes are v2's
+(6 already halts the run) and its test switch `C12X_CORRUPT` is read only by mode `word`, never by `run`/`selftest`.
+README: one wording change (no program version named, so a later replacement needs no README edit); checked
+against the package: cost and range, node needs, three commands, the four lines to check, what to send back,
+HALT. Final tarball `55bfa323…7b80`.
+
+| test (v3) | outcome |
+|---|---|
+| build on eventeo, gcc 14 `-O2 -Wall -Wextra` | no warning |
+| **ASan + UBSan** (gcc 14, `-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all`, leak detection on; `host/san3.sh`, log `test/logs/v3/san3.log`): `run 101 3000`, `run` at 1,920,520, 1,920,585, 15,982,665, `selftest` | **no report** (exit 0, empty stderr, everywhere); each output byte-identical to the plain build; `run 101 3000` sha256 `4fb0a817…` (v1's and v2's reference); 15,982,665 in 90 s, selftest PASSED in 339 s under the sanitizers |
+| container: setup, audit | sha256sum -c OK; audit: no incompatibility |
+| compare bases (309, as in the v2 round) run by v3 in the container | **byte-identical to v2's output** (`cmp`) |
+| calibration, reduced sample (`C12X2_LIMIT=20000 C12X2_WORKERS=8 calib2.sh 2 1 8`) | selftest `22 bases + run 101..3000 + length controls: PASSED`; RUNS AGREE at the 12 first-run bases; limits OK (199 MB at 16,000,000); run path OK; **VALIDATION PASSED** (126 s); 64 + 8 samples, 0 failed; word-bearing b ≡ 0 1.85×; slowest 15,973,785 in 25.8 s; **ESTIMATE 14,166 eventeo core-hours ± 3.1 %**; **PEAK MEMORY 520 MB**; **`sbatch --array=1-12 --time=13:00:00 run2.sbatch`**; shipped values (10,000, 128 workers) on the same timings: `DO NOT SUBMIT: memory; cost above the limit` (expected on eventeo) |
+| miniature run path (80 bases, 1,920,502–1,920,600, words at 1,920,520 and 1,920,585): two jobs on one run/ with stale, old and live claims, a SIGTERMed worker, resubmission; then a time-limit SIGTERM to a job's process group, and a resubmission with a SIGKILLed worker | every block done exactly once in both; takeovers logged; merge2 VERIFIED (80 bases, 4 J, 3 A, 3 W, NICE 0); merge2 negatives all FAILED, `partial` VERIFIED (partial); blocks of both runs identical; blocks byte-identical to a direct `run` |
+| v3 against v2 (`v3cmp`) | miniature: direct output and the run path's blocks **byte-identical to v2's** (80 bases, 3 W lines); compare bases byte-identical to v2 (309 bases, 17 W lines). The S lines carry no timing field, so "identical apart from timing" is plain identity |
+| compare12 | word lengths 2,681/0 mismatches; miniature (partial) and 309 bases: RUNS AGREE (words: 40 in run 1, 17 in run 2, all same verdict, 23 accepted by exact length); all injected differences reported (J, nice, word only in run 2, verdict, removed word whose lengths sum to b, extra base); full read of the first run 198 s |
+
+**Not tested in this round:** refusal paths (scripts unchanged since the v2 round, where all 7 passed), gcc 8.5 (passed
+with v2), and as before SLURM, GPFS, the cluster's own gcc/Python, 128 workers at once, a full production block.
+The sanitizers ran on eventeo's gcc 14, not in the container.
+
+## Version 2 round (2026-12-20, 19:12-20:25 UTC)
+
+**Step 1, the one-step replacement.** `bash set_program.sh ../c12x.c 118da1fa…8d32`: the new tarball differs from
+the v1 one in exactly `c12x.c`, `PROGRAM.sha256`, `SHA256SUMS` (diff of the unpacked trees). Then the scripts below
+changed, so the package version is now 2 (`MIXED PACKAGE` refuses a mix with version 1).
+
+**What changed for v2, and why.**
+- `worker2.sh`: any failed block (program exit 1..127: v2 codes 3 closed-form self-check, 4 write error,
+  5 allocation, 6 word-check self-check, 7 impossible expansion; or a failed output check) is kept in `failed/`
+  with the meaning of its code, and writes `run/HALT`: no worker of any job takes another block. v1's package let
+  the other blocks go on.
+- `runjob2.sh`: refuses to start while `run/HALT` exists; ends a halted job with a framed `RUN HALTED: …` and exit
+  code 3; accepts any selftest whose last line ends in `: PASSED` (v2 prints `selftest 22 bases + run 101..3000 +
+  length controls: PASSED`; v1's exact string would have stopped every job); unsets the program's test switches
+  (`C12X_TESTPRED` etc.). `progress2.py` prints `RUN HALTED` with the reason.
+- `calib2.sh`: the v1 term for schoolbook word checks is gone. Instead the calibration **times word-bearing bases**:
+  `ref2/wbases.txt` (made by `test/make_wbases.py` from the first run's 6,265 bases with a word through the
+  congruence) lists the 4 largest with b ≡ 0 (mod 5) (15,982,665, 15,981,465, 15,975,225, 15,973,785) and 60 spread
+  over the range; the cluster job times the first 64 under full load, alongside 8,192 random bases. Their extra
+  cost (measured rate minus the random-base rate, × the first run's weight of such bases, per group b ≡ 0 / other)
+  is added. Every base now runs through a small Python runner (`os.wait4`) that records wall time and **peak
+  resident memory**; the report prints `PEAK MEMORY` and whether 128 workers of that size fit the node
+  (`MEMORY OK` / `MEMORY TOO SMALL`, then no submit line). A base over 300 s is stopped and counted as failed.
+  Validation (b) now compares 12 bases with the first run, 4 of them with words (1,002,153 with first-run words
+  that v2's length rule drops, 1,006,425, 8,000,265, 15,982,665). The `DO NOT SUBMIT` line lists every reason.
+  Test switches: `C12X2_LIMIT`, `C12X2_WORKERS` (the shipped values 10,000 and 128 apply unless set).
+- `compare12.py`: words through the congruence are compared. A word of run 2 not in run 1 is a difference
+  (`WORD ONLY IN RUN 2`); a word in both with different verdicts is a difference (`VERDICT DIFFERS`); a word of run 1
+  not in run 2 is accepted only if len(n²) + len(n³) ≠ b, computed exactly (sparse expansion of (a b^L + (c−a) b^v
+  − c)^k in powers of b with an exact sign test against m^k b^K, no huge powers formed); otherwise `WORD ONLY IN
+  RUN 1 (lengths sum to b)`.
+- Miniature test range moved to 1,920,502–1,920,600 (80 bases, 8 blocks) so that it holds two word-bearing bases,
+  1,920,520 (b ≡ 0, two W lines) and 1,920,585 (b ≡ 0, one W line); `CHECKSUMS2.test` recomputed. The full-range
+  rule and `CHECKSUMS2` are unchanged.
+- `README.md`: final text (cost 7,000, range 4,900–9,400; what a node needs; HALT; what to check and send back).
+
+**v2 measurements on eventeo (host build, gcc 14):** a word now costs nothing visible: 1,006,425 in 1.4 s (v1:
+930 s), 1,101,225 1.5 s, 1,991,145 2.7 s, 1,920,520 2.5 s, 1,920,585 2.6 s; c12x v2 writes no W line at 1,101,273,
+1,991,098, 1,002,153 (b ≡ 3: the length rule). Selftest 94–100 s per job start on eventeo.
+
+| test (v2) | outcome |
+|---|---|
+| setup: unpack, `sha256sum -c`, compile under 3.6.8, `test/audit2.py` (now also every `PYEOF` heredoc and the runner), `bash -n` | all OK; **no incompatibility**; new library names checked by hand: `os.wait4`, `os.WNOHANG`, `os.WEXITSTATUS`, `signal.SIGKILL`, `subprocess.Popen` (all in 3.6) |
+| blocks: full rule under 3.6.8 | CHECKSUMS2 matched (unchanged), sums byte-identical |
+| word lengths: `test/test_lengths.py` (compare12's exact lengths vs direct big integers) | 2,681 random words, bases 3..2·10⁵, 171 with lengths summing to b: **0 mismatches** (also 2,661/158/0 on the host) |
+| calib, reduced sample: `calib2.sh 2 1 8` (2 processes, 64 random + 8 word-bearing bases incl. the 4 largest b ≡ 0), `C12X2_LIMIT=20000 C12X2_WORKERS=8` | see the final round below |
+| mini A (two jobs, stale/old/live claims, SIGTERM of a worker, resubmission) | as in v1: every block once, takeovers logged, live claim respected until its heartbeat stopped; merge2 VERIFIED: 80 bases, 4 J, 3 A, **3 W lines**, NICE 0 |
+| merge2 negatives (6 kinds) | each FAILED with its problem (the deleted J line hit base 1,920,520); `partial` VERIFIED (partial) |
+| mini B (time-limit SIGTERM to the process group; resubmission with a SIGKILLed worker) | claims released, nothing left; dead PID's claim taken over inside the live job; every block once; merge2 VERIFIED; blocks identical to A's |
+| mini C: the 8 blocks against `c12x run 1920502 1920600` | byte-identical (90 lines, 80 bases) |
+| gcc 8.5.0 build | selftest PASSED; output byte-identical to gcc 11.2.1's on the miniature |
+| compare a: miniature dir vs the first run (partial) | 80 bases; 4 = 4 J; words: run 1 3, run 2 3, same verdicts 3; RUNS AGREE |
+| compare b: 309 bases run by v2 in the container (`test/pick_bases.py`: the v1 set + 35 word-bearing bases from `test/extra_bases.txt`, b ≡ 0, 2, 3, 4, incl. 15,973,785–15,982,665 and 8,000,265) | 88 = 88 J lines; **words: run 1 40, run 2 17, all 17 in run 1 with the same verdict; the other 23 accepted because len(n²)+len(n³) ≠ b**; RUNS AGREE |
+| compare c, c2, d, e (negatives) | J line dropped / value changed / nice=1: all reported; **word negatives: a word in both removed from run 2 → `WORD ONLY IN RUN 1 (lengths sum to b)` (768,208 + 1,152,312 = b); verdict changed → `VERDICT DIFFERS` (and `NICE IN RUN 2`); an invented word → `WORD ONLY IN RUN 2`**; fake base → `BASE ONLY IN RUN 2`; full mode reads the whole first run in 196 s; all exit 1 / RUNS DIFFER |
+| refuse 1–3, 5, 6 | as in v1 (hash, failing selftest of the v2 program, no compiler, CHECKSUMS2.test, PROGRAM.lock): each STOP, exit 1 |
+| refuse 4 (mixed package) | first v2 round: **the test itself was wrong** (it set PKGVER 1→2, which is now the right version, so the job ran); fixed to PKGVER=99; final round below |
+| refuse 7: a failing block (exit 6 injected at base 1,920,540 in `run` only; selftest passes) with two jobs (1 worker each) | the block went to `failed/00003…` with `exit code 6: word-check SELF-CHECK failed`; `run/HALT` written; the other job's worker finished its block and stopped (`run/HALT exists`); both jobs ended with the framed `RUN HALTED` and exit 3; 3 blocks done, 4 untouched; resubmission refused (`STOP: RUN HALTED earlier …`); progress2 `RUN HALTED` |
+
+**Final round on the final tarball** (`695ed73a…15edb`; after two fixes: the `DO NOT SUBMIT` line now lists every
+reason, and the mixed-package test uses PKGVER=99): setup and audit as above. **Calibration (reduced sample:
+`C12X2_LIMIT=20000 C12X2_WORKERS=8 calib2.sh 2 1 8`)**: a. selftest `22 bases + run 101..3000 + length controls:
+PASSED`; b. RUNS AGREE at the 12 first-run bases (words: run 1 5, run 2 3, same verdict 3, 2 accepted by length);
+c. 16,000,000 runs (199 MB), 16,000,001 and 100 refused; d. run path OK; **VALIDATION PASSED** (143 s). Timing:
+64 random + 8 word-bearing bases (5 W lines), 208 s, 0 failed; word-bearing bases at b ≡ 0 1.82× the random rate,
+others 1.16×, extra 6 units; slowest base 15,973,785 in 26.9 s; **ESTIMATE 15,561 eventeo core-hours ± 2.9 %** (the
+same figure as v1's 14,078 sieve part plus a few per cent; eventeo cores are about half a cluster core, hence ≈ 7,000
+there); output ≈ 1.5 GB raw / 0.5 GB gz; **PEAK MEMORY 519 MB** (518 MB at a word-bearing base; 199 MB at 16,000,000):
+8 workers need 4.1 GB of 15.5: MEMORY OK; COST WITHIN THE LIMIT (20,000); **submit line printed: `sbatch
+--array=1-13 --time=13:00:00 run2.sbatch`**. The estimate step re-run with the shipped values (10,000; 128 workers)
+on the same timings: `65.0 GB … MEMORY TOO SMALL`, `COST ABOVE THE LIMIT`, `DO NOT SUBMIT: memory; cost above the
+limit` (as it must on eventeo). Refusals 1–7 all as intended, including `MIXED PACKAGE: … worker2.sh 99` and the
+halt (both jobs exit 3, resubmission refused). First v2 round's calibration: 15,028, the same submit logic.
+
+**Memory note for the README:** 519–558 MB at a word-bearing base (558 MB is the author's figure on another
+build), 199 MB otherwise; 128 × 558 MB = 71 GB if every worker were at such a base at once; an Anvil node has
+256 GB.
+
+**Not tested (v2):** as for v1 below (SLURM, GPFS, the cluster's gcc/Python, 128 workers at once, a full production
+block), and the calibration with all 64 word-bearing bases (8 were timed: the 4 largest b ≡ 0 and 4 spread).
+
+## (v1, resolved by v2) BLOCKING FINDING: the word check of c12x v1 is quadratic, and its cost was not in the estimate
 
 `exact()` in `c12x.c` computes n² and n³ by schoolbook multiplication (`mul`, one 64-bit division per digit
 step): 3·L² steps per word through the digit-sum congruence (W line), with L = (b + 3)/5. Measured on eventeo
@@ -106,7 +246,7 @@ with K − P ∈ {2, 3}.
 bases; **463,486 E..J lines** (so run 2 should have 463,486 J lines); no duplicate E..J line; no E..J value above
 L − 1 (the cap never applies); 117,551 E..K lines at b ≡ 0 (mod 5); nice = 0 and bad = 0 on every S line.
 
-## Tests (eventeo, 2026-12-20; container image `localhost/anvil2-rhel8:test`)
+## Tests of the version-1 package (eventeo, 2026-12-20; container image `localhost/anvil2-rhel8:test`)
 
 Driver: `test/run_tests.sh STAGE…` (host) → `test/test2_container.sh STAGE` (container, `nice -n 15`, package
 read-only at /pkg, first run read-only at /run1, writable `~/research/c12x-pkg/work`). Logs copied to `test/logs/`.

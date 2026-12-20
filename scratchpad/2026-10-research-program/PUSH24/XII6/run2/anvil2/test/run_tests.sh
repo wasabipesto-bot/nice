@@ -6,7 +6,7 @@
 set -u
 T=$HOME/research/c12x-pkg; IMG=localhost/anvil2-rhel8:test
 mkdir -p "$T/logs" "$T/work" "$T/pkgtest"
-cp "$T/src/anvil-c12x.tar.gz" "$T/src/test/test2_container.sh" "$T/src/test/audit2.py" "$T/pkgtest/"
+cp "$T/src/anvil-c12x.tar.gz" "$T/src/test/test2_container.sh" "$T/src/test/audit2.py" "$T/src/test/test_lengths.py" "$T/src/test/extra_bases.txt" "$T/pkgtest/"
 for s in "$@"; do
   echo "== $s start $(date -u +%FT%TZ)" >> "$T/logs/progress.log"
   if [ "$s" = cmprun ]; then   # run c12x (gcc 11, in the container) on the compare bases, one process

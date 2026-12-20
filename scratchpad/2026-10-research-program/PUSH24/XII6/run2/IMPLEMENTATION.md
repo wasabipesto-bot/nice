@@ -1,11 +1,153 @@
-# c12x version 2: frozen source for packaging (2026-12-20)
+# c12x version 4: frozen source for the cluster (2026-12-20)
 
-**Frozen source: `c12x.c`, sha256 `118da1fa501e4a9fbf2e7e36a5578c077152e9ba0163a31d730e845645768d32`.**
+**Frozen source: `c12x.c`, sha256 `c8bb3af4e0a403f7b5dbbc15ae545b6a499a452e64b4f10a9c4012be14f22326`.**
+Version 3 kept as `c12x_v3.c` (`6db5ead2…8bc13de`, reviewed in `REVIEW-V3.md`); v2, v1, v0 as before.
+Build and use as for v3 (below). Logs in `v4/`.
+
+## Changes from v3
+
+One addition (REVIEW-V3 H1): in `exact_lin`, immediately after the two products and before any use of the digits
+(the verdict indexes a table of size b), every digit of the n² and n³ strings (all 2L and 3L positions) must be
+< b. The digits are `uint64_t`, so ≥ 0 holds by type. A violation calls the new `wdigit`: a message naming the base,
+the word, the power and the position, then exit 6. Header note for v4. Nothing else changed.
+
+## What is certified at run time for each word, and what is not
+
+For every word that reaches the word check, at every L, the run certifies that the two digit strings are **the base-b
+representations of n² and n³**, except with probability about 2⁻¹²². Four checks give this:
+- (i) every digit < b;
+- (ii) the trimmed lengths are at most 2L and 3L and the top digits are non-zero;
+- (iii) and (iv) the strings agree, modulo 2⁶¹ − 1 and modulo 2⁶¹ − 31, with n², n³ computed from (a, u, c, v, b)
+  by the closed form.
+
+(i) and (ii) make each string a canonical representation of some integer. (iii) and (iv) make that integer
+congruent to the true value modulo both primes. A wrong canonical string would have to differ from the truth by a
+multiple of their product, which is about 2¹²².
+
+The aborts inside the product (negative difference, non-zero remainder, carry out) are further checks on the way.
+
+**Not certified at run time:**
+- **The verdict logic:** the total-length test and the all-digits-distinct test that turn the certified strings into
+  "nice" or "not". It is tested by the selftest (base 10 with 69 nice, the length controls, the reference bases) and
+  by the mutants n07, n08, but no run-time check recomputes it.
+- **Which words reach the word check** at all: the sieve, the cuts and the word loop. These rest on the proofs and
+  the comparisons of REVIEW.md, not on run-time checks (as before).
+
+## Validation of the change
+
+| test | result |
+|---|---|
+| builds | gcc -std=c99, -std=c11 and default with `-O2 -Wall -Wextra`: 0 warnings (`v4/v4gcc.log`); clang `-O2 -Wall -Wextra`: 0 warnings |
+| selftest | PASSED: M4 25 s; eventeo 103 s (default build), 101 s (-std=c99), 101 s (-std=c11) (`v4/v3val_*`, `v4/v4builds.log`) |
+| byte identity with v3 | `run` at the 9 test bases and the 3 word bases (1,006,425, 8,000,265, 15,982,665): sha256 equal to v3 on both machines; `run 101 3000`: sha256 4fb0a817…246dc6 (equal to v3); the 320 word-bearing bases: 320 of 320 outputs byte-identical to v3's (eventeo), every exit 0 |
+| `wtest 101 3000` | 225,430 words, 0 mismatches (both machines) |
+| the reviewer's q9 (non-canonical digit, same value; `review/v3/mutate_v3.py`), `v4/q9.c`, `v4/q9test.sh` | **exit 6 at all five of the reviewer's large words** (104,265; 1,006,425; 200,003 twice; 15,982,665), each with `SELFCHECK word digit >= b in n^2 …` (`v4/q9test.log`); v3 was silent at four of them |
+| cost at the largest word (b = 15,982,665, L = 3,196,533) | `word …`: 0.479 s v4 against 0.488 s v3 on the M4: no measurable change (one comparison per digit over 5L digits) |
+
+
+# (history) c12x version 3 (2026-12-20)
+
+**Version 3 source, now `c12x_v3.c`, sha256 `6db5ead27b92c4cf3923d70f9a113c507e3af45f2924ac34cb0b4a0938bc13de`.**
+Version 2 kept as `c12x_v2.c` (`118da1fa…68d32`, reviewed in `REVIEW-V2.md`); v1 as `c12x_v1.c`; v0 as `c12x_v0.c`.
+Work 19:25–20:30 UTC; logs in `v3/`.
+
+## Build
+
+    gcc -O2 -Wall -Wextra -o c12x c12x.c     # also with -std=c99 and -std=c11: all three warning-free (gcc 14.2, eventeo)
+    cc  -O2 -Wall -Wextra -o c12x c12x.c     # Apple clang 17, also -std=c99: warning-free
+    ./c12x selftest                          # "... PASSED", exit 0
+
+## Changes from v2
+
+Unchanged: the sieve, the exact ends, the linear product and the verdict. Additions only:
+
+| where | change | reason |
+|---|---|---|
+| lines 1–2 | `#define _POSIX_C_SOURCE 200809L` before any include | declares `open_memstream` and `clock_gettime` under `-std=c99` / `-std=c11` (REVIEW-V2 caution) |
+| header | v3 note | |
+| new: `MODP[]`, `mulp`, `powp`, `horner`, `mod_check`, `g_corrupt` | the modular check below | REVIEW-V2 R1 |
+| `word_check` | calls `mod_check` for every word at every L, after the linear product; test-only corruption hook | R1 |
+| `main`, mode `word` | goes through `word_check` (the production path) and reads `C12X_CORRUPT` (test only; no other mode reads it) | demonstration |
+
+**The modular check (R1).** For p₁ = 2⁶¹ − 1 and p₂ = 2⁶¹ − 31 (both prime: deterministic Miller–Rabin with the first 12
+prime bases, valid below 3.3·10²⁴; both exceed m, so m is invertible mod p):
+- n mod p = a·b^v·R_u + c·R_v, with R_k = (b^k − 1)·m⁻¹ mod p. This is computed from (a, u, c, v, b) alone by
+  square-and-multiply, with m⁻¹ = m^(p−2), never from a digit string.
+- Horner's rule over the trimmed digits of n² and n³ must then give (n mod p)² and (n mod p)³.
+- It also checks that the trimmed lengths are within 2L and 3L and that their top digits are non-zero (Horner is
+  blind to leading zeros).
+
+Bounds: residues < 2⁶¹; a product of two residues < 2¹²²; a Horner step h·b + d < 2⁶¹·2²⁴ + 2²⁴ < 2⁸⁶; all in
+`unsigned __int128`. Any mismatch is exit 6, with the base and word named.
+
+**Cost.** Per prime, Horner passes over the 2L digits of n² and the 3L digits of n³, with a 128-bit remainder per digit.
+At the largest word-bearing base (b = 15,982,665, L = 3,196,533) the word check takes 0.48 s instead of 0.18 s on the
+M4 (+0.30 s: `c12x word 15982665 15982662 7783194 1766829`, v3 against v2). The first run had 7,522 such words: under
+two core-hours in all.
+
+## Validation of the change
+
+| test | result |
+|---|---|
+| builds | gcc with -std=c99, with -std=c11 and with no -std option, each `-O2 -Wall -Wextra`: 0 warnings (`v3/v3gcc.log`); clang default and -std=c99: 0 warnings |
+| selftest | PASSED on all builds: M4 27 s; eventeo 107 s for the default build (another agent's container job was running there), 101 s each for the -std=c99 and -std=c11 builds |
+| byte identity with v2 | `run` at the 9 test bases: sha256 equal to v1 and v2 on both machines. `run 101 3000`: sha256 4fb0a817…246dc6, equal to v1 and v2. The word bases 1,006,425 and 8,000,265: output equal to v2's. 1,006,425, 8,000,265, 15,982,665: equal between the M4 and eventeo (`v3/v3val_*.log`) |
+| `wtest 101 3000` | 225,430 words, 0 mismatches, no abort (both machines) |
+| the 320 word-bearing bases of v2 (c), eventeo | 320 of 320 exit 0, no abort; every output byte-identical to v2's; 213 words in both runs with the same verdict, 163 first-run words removed by the length rule, 0 only in c12x (`v3/wcmp3_report.txt`) |
+| deliberate corruption at L = 3,196,533 | one middle digit of n² (`C12X_CORRUPT=2`) and of n³ (`=3`) at b = 15,982,665: each stopped with `SELFCHECK word modular … p=2305843009213693951`, exit 6 |
+
+**Mutants of the word check against v3** (`v3/mut/`, `v3/mtest3.sh`, `v3/mtest3_final.txt`): the reviewer's q1–q8 and my
+n01–n11. "Production" means the path at L > 20,000, where the schoolbook cross-check is off: `run 1006425`,
+`run 8000265`, `word 15982665 …`.
+
+| mutant | change | caught in production | selftest |
+|---|---|---|---|
+| n01 | v2: zero-remainder check removed | no | pass |
+| n02 | v2: term a placed one position too high (off = v + 1) | exit 6 (carry out) | exit 6 |
+| n03 | v2: borrow lost in X b^k - X | exit 6 (division remainder) | exit 6 |
+| n04 | v2: carry-out check removed | no | pass |
+| n05 | v2: leading zeros of n^2 not stripped | no | exit 6 |
+| n06 | v2: leading zeros of n^3 not stripped | no | exit 6 |
+| n07 | v2: length condition dropped from the verdict | no | exit 6 |
+| n08 | v2: digits of n^3 not tested | no | exit 6 |
+| n09 | v2: digits a and c swapped in the product | exit 6 (modular) | exit 6 |
+| n10 | v2: production cross-check (L <= 20000) disabled | no | pass |
+| n11 | v2: division remainder discarded (rem = 0) | exit 6 (modular) | exit 6 |
+| q1 | X b^k - X: top digit of the shifted copy dropped | exit 6 (division remainder) | exit 6 |
+| q2 | n^3 leading-zero strip starts one digit low | exit 6 (modular) | exit 6 |
+| q3 | division by m skips the top digit | exit 6 (division remainder) | exit 6 |
+| q4 | final carry loop one cell short | exit 6 (carry out) | exit 6 |
+| q5 | accumulate by assignment (second term overwrites) | exit 6 (modular) | exit 6 |
+| q6 | verdict ignores the top digit of n^2 (lenient) | no | pass |
+| q7 | n^3 from the trimmed n^2 (lx = XLS2): stale cells above lp | no | pass |
+| q8 | verdict ignores the top digit of n^3 (lenient) | no | pass |
+
+- **Now caught in production** (v2 caught them only in the selftest): q2, q5, n09, n11, all by the modular check.
+- **n05, n06** (leading zeros of n² or n³ kept): inert on these three words, whose squares and cubes have full length.
+  On a word with a short square (`word 15999999 1 0 1600000`, ℓ(n²) = 2L − 1) both stop with `SELFCHECK word length`,
+  exit 6.
+- **Still only in the selftest:** n07, n08, the verdict logic. No run-time check can tell a correct verdict from a
+  wrong one without recomputing it.
+- **Never caught:**
+  - n01, n04, n10 each remove a check that cannot fire on correct code;
+  - q6, q8 are lenient: they could only add a false NICE, never lose a nice word, and any NICE would be checked by hand;
+  - q7 is an equivalent mutant.
+
+# (history) c12x version 2 (2026-12-20)
+
+**Version 2 source, now `c12x_v2.c`, sha256 `118da1fa501e4a9fbf2e7e36a5578c077152e9ba0163a31d730e845645768d32`.**
 Version 1 kept unchanged as `c12x_v1.c`, sha256 `38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f`
 (reviewed in `REVIEW.md`); v0 as `c12x_v0.c` (`d24cba34…af1d123b`).
 
 Work 17:55–19:30 UTC. The M4 (`~/claude/c12-run2/`, nice 19, at most three processes) and eventeo
 (`~/research/c12x/`, nice 15, at most two). Logs of this round in `v2/` unless named otherwise.
+
+## Build and use
+
+    cc  -O2 -Wall -Wextra -o c12x c12x.c     # Apple clang 17, arm64: no warnings
+    gcc -O2 -Wall -Wextra -o c12x c12x.c     # gcc 14.2, x86-64: no warnings
+    ./c12x selftest                          # must print "... PASSED", exit 0
+    ./c12x run LO HI                         # 101 <= LO <= HI <= 16000000
 
 ## Why version 2
 
@@ -81,7 +223,7 @@ words to check).
    match, the length-only verdict must match, the real verdict must be "not", and for L ≤ 2,000 the schoolbook lengths
    too.
 
-Time: **24 s on the M4, 103 s on eventeo** (one core; measured while a sanitizer run used the second core).
+Time of the frozen build: **25 s on the M4, 94 s on eventeo** (one core each; on eventeo while a sanitizer run used a second core; `v2/selftest_v2final_m4.log`, `v2/selftest_v3_eventeo.*`).
 
 ## Validation of version 2
 
@@ -95,6 +237,7 @@ Time: **24 s on the M4, 103 s on eventeo** (one core; measured while a sanitizer
 | (c) first run's W lines (eventeo, `v2/wcmp_*`) | 320 bases with first-run words (every 21st of the 6,265 such bases plus the 20 largest with b ≡ 0 mod 5; 193 at b ≡ 0, 122 at b ≡ 3): every run exit 0, nice = 0; 376 first-run words; 213 c12x words, **all 213 also in the first run with the same verdict "not"**; the other 163 first-run words have a top digit that c12x's length rule removes (checked digit by digit with `c12x ends`: P_a ≤ 3, reason L, for all 163); 0 words only in c12x |
 | (d) UBSan (clang, M4) and ASan+UBSan (gcc, eventeo) | `run 101 3000` (sha256 = v1's), `wtest 101 3000` (225,430 words, 0 mismatches), `run` at 1,006,425, 8,000,265, 15,982,665 (W lines and checksums as reference), selftest: **no report** (`v2/san2_*`) |
 | byte identity | 9 test bases: v2 = v1 on both machines; the 3 word bases: eventeo = M4 |
+| all-digit `stest` left running in v1 at 15,999,995 (b ≡ 0 mod 5) | finished 17:49 UTC: 15,999,993 digits, 0 false discards (`~/claude/c12-run2/stest_wide_p1.log`) |
 
 ## Fault injection on version 2 (`v2/mutate2.py`, `v2/mtest2.sh`, results `v2/mtest2_final.txt`)
 

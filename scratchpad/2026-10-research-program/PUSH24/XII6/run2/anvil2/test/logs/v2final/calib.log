@@ -1,0 +1,47 @@
+== stage calib 2026-12-20T20:04:47Z; nice  15
+(reduced sample: 2 processes, 1 rep (64 random bases), the first 8 word-bearing bases of ref2/wbases.txt.
+ eventeo's cores are slower than a cluster core, so the limit is raised to 20000 with C12X2_LIMIT, and its
+ 15 GB hold 8 workers, not 128, so C12X2_WORKERS=8 for the memory check; the estimate step is then re-run on
+ the same timings with the shipped values 10000 and 128, which must refuse on eventeo)
+calib2.sh exit 0
+== c12x run 2 calibration, package version 2, job c2proc, 2026-12-20T20:04:47Z
+host 2f9adb2659cb; AMD FX(tm)-6300 Six-Core Processor; nproc 6; mem 15 GB
+Python 3.6.8; bash 4.4.20(1)-release; loaded modules: none
+source c12x.c sha256 118da1fa501e4a9fbf2e7e36a5578c077152e9ba0163a31d730e845645768d32 (matches PROGRAM.sha256)
+binary sha256 413cdce88d3cebf9667045a13374f917a3bc1dcb76dc46c5965255fd85358d78; compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9); build /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2
+a. selftest: selftest 22 bases + run 101..3000 + length controls: PASSED
+b. against the first run at 12 bases: RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical, words consistent
+   words through the congruence: run 1 5, run 2 3; in both with the same verdict 3; only in run 1 and failing the length condition (accepted) 2
+c. limits: b = 16,000,000 runs (nice=0, peak memory 199 MB); 16,000,001 and 100 refused (exit 2)
+d. run path: blocks2.txt OK (sha256 51310b61b75efa29...): 21000 blocks, 12000000 bases 1000001..16000000; matches CHECKSUMS2; worker2.sh and progress2.py OK
+VALIDATION PASSED
+(validation phase: 143 s)
+(timing phase: 2 processes x 32 random bases + 8 word-bearing bases, 208 s wall)
+random samples 64, word-bearing samples 8 (with 5 W lines); failed samples 0
+wall seconds per unit of weight (w = b, or 2b if b % 5 == 0) per process, 2 processes at once:
+  ( 1000000,  2875000]  b%5=0 3.672e-07  b%5=2 3.282e-07  b%5=3 3.565e-07  b%5=4 3.982e-07
+  ( 2875000,  4750000]  b%5=0 3.678e-07  b%5=2 4.128e-07  b%5=3 4.034e-07  b%5=4 4.071e-07
+  ( 4750000,  6625000]  b%5=0 4.200e-07  b%5=2 3.930e-07  b%5=3 4.263e-07  b%5=4 3.961e-07
+  ( 6625000,  8500000]  b%5=0 6.075e-07  b%5=2 3.901e-07  b%5=3 3.615e-07  b%5=4 4.731e-07
+  ( 8500000, 10375000]  b%5=0 3.923e-07  b%5=2 3.984e-07  b%5=3 4.094e-07  b%5=4 4.145e-07
+  (10375000, 12250000]  b%5=0 6.112e-07  b%5=2 4.299e-07  b%5=3 3.936e-07  b%5=4 3.685e-07
+  (12250000, 14125000]  b%5=0 4.411e-07  b%5=2 3.795e-07  b%5=3 4.090e-07  b%5=4 3.838e-07
+  (14125000, 16000000]  b%5=0 4.116e-07  b%5=2 3.703e-07  b%5=3 4.350e-07  b%5=4 3.963e-07
+word-bearing bases, b % 5 = 0: 5 timed, 8.249e-07 s per unit weight against 4.523e-07 for random bases (1.82x); the first run has 3325 such bases
+word-bearing bases, b % 5 != 0: 3 timed, 4.619e-07 s per unit weight against 3.973e-07 for random bases (1.16x); the first run has 2940 such bases
+slowest base: 15973785 in 26.9 s; slowest word-bearing base: 15973785 in 26.9 s
+bases 12000000 (expected 12000000); total weight 1.2750e+14
+ESTIMATE: 15561 units (core-hours) +- 2.9 % sampling error (random part 15101, extra for word-bearing bases 6, +3 % overhead); 121.6 node-hours; one block about 44 core-minutes
+output: about 1516 MB raw, 491 MB gzipped (126 / 41 bytes per base in the samples)
+PEAK MEMORY: 519 MB resident in one process (largest seen; 518 MB at a word-bearing base); 8 workers at that size need 4.1 GB; this node has 15.5 GB: MEMORY OK
+COST WITHIN THE LIMIT: 15561 <= 20000 units
+submit (13 nodes, about 9.4 h each):
+    sbatch --array=1-13 --time=13:00:00 run2.sbatch
+== end of calibration 2026-12-20T20:10:39Z; send calib2-c2proc.txt back
+--- estimate step again with the shipped limit (10000), same timing files:
+ESTIMATE: 15561 units (core-hours) +- 2.9 % sampling error (random part 15101, extra for word-bearing bases 6, +3 % overhead); 121.6 node-hours; one block about 44 core-minutes
+output: about 1516 MB raw, 491 MB gzipped (126 / 41 bytes per base in the samples)
+PEAK MEMORY: 519 MB resident in one process (largest seen; 518 MB at a word-bearing base); 128 workers at that size need 65.0 GB; this node has 15.5 GB: MEMORY TOO SMALL
+COST ABOVE THE LIMIT: 15561 > 10000 units: do not submit; send this file back
+DO NOT SUBMIT: memory; cost above the limit
+== end of stage calib 2026-12-20T20:10:39Z

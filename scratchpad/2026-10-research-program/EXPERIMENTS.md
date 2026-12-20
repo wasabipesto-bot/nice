@@ -5,6 +5,55 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C12.81 Conjecture 12, PREPARATION of a second run of the exact computation 1,000,001 ≤ b ≤ 16,000,000 (b mod 5 ≠ 1) with an independent program: program `c12x.c` version 4 reviewed and a cluster package built and tested; NOT RUN (2026-12-20 14:53–21:40 UTC; the M4 and eventeo; `PUSH24/XII6/run2/`: `DESIGN.md`, `IMPLEMENTATION.md`, `REVIEW.md`, `REVIEW-V2.md`, `REVIEW-V3.md` (with "Version 4"), `PUSH24/XII6/run2/anvil2/README.md`, `PUSH24/XII6/run2/anvil2/NOTES.md`)
+
+- **Status: prepared; NOT RUN.** Nothing was submitted to the cluster; whether it runs is the user's decision. Nothing about
+  conjecture 12 changes: below 16,000,000 the record still rests on the one run of C12.44.
+- **Why:** everything below 16,000,000 rests on one run of one program (`bridge.c`, C12.44). The design's finding about that
+  run: `bridge.c` uses no classification theorem (Theorem L is not used); the completeness of its sieve rests on the
+  correctness of the digit closed forms and of the inversion, and on the pigeonhole step max(K(a), J(c)) ≥ ⌈L/2⌉.
+- **The program:** `c12x.c` version 4, sha256 `c8bb3af4e0a403f7b5dbbc15ae545b6a499a452e64b4f10a9c4012be14f22326`: the
+  independent implementation of 2026-12-15 (`REVERIFY/c12-second/`) lifted to 128 bits, with a linear-time sieve and a
+  linear-time exact word check through the repunit identity n = c·R_v + a·b^v·R_u. No line of code in common with
+  `bridge.c` or its package. **Caveat (the design's own):** the sieve was written by an author who had read `bridge.c`,
+  so it is independent in code, not in authorship; every digit's closed forms are checked against definitional digits
+  at run time.
+- **Review** (one reviewer who had not read the first program), over four versions:
+
+  | version | change | reviewer's verdict |
+  |---|---|---|
+  | v1 | — | fit to run after one change: the word check was quadratic (about 26 h per word near the top on the M4; the packager found it independently, about 56 h on eventeo) |
+  | v2 | linear word check | fit to run as it is |
+  | v3 | every word's digit strings checked modulo 2⁶¹ − 1 and 2⁶¹ − 31 | fit to run; no defect |
+  | v4 | every digit < b | fit to run |
+
+  The reviewer proved every step of the chain from the definition (every discard rule and closed form), checked the
+  integer ranges at b ≤ 16,000,000, ran fault injection (mutants), and wrote an own brute force: every two-run word in
+  bases 2 to 300 (611,953,325 words; the only nice one is 69 in base 10), and exact ends and survivor sets at every base
+  101 to 10,000 and ten larger bases (0 mismatching bases).
+- **Certified at run time for each word that reaches the word check (the reviewer's words):** "The two strings consist of
+  digits in [0, b)"; their lengths are ≤ 2L and ≤ 3L with non-zero top digits; they agree with n² and n³ modulo
+  p₁p₂ ≈ 2¹²², "unless a wrong value agrees with the true one modulo both primes", "a coincidence of probability about
+  2⁻¹²² per word". **Not certified at run time:** "that the word is the intended one (enumeration, L, the cuts); that
+  discarded digits and words were rightly discarded (the sieve, LOW/HIGH/AM); the verdict logic itself". These rest on
+  the proofs, the closed-form self-checks and the tests.
+- **Agreement with the first run:** at 320 word-bearing bases, 213 words in both runs with the same verdict, 163 first-run
+  words excluded by this program's length rule (confirmed by exact lengths), none only in the new program; 309 further
+  bases compared line by line by `compare12.py`: the runs agree. ASan and UBSan builds: no report.
+- **The package** `PUSH24/XII6/run2/anvil2/` (package version 2; tarball sha256
+  `9b459be3dc2744c4fbb1eb0b5366b55ba624ddebbed2a2da7899ad3b8b7f0451`; 21,000 blocks with its own block rule and merge;
+  `compare12.py` for the base-by-base comparison with the first run; the allocation is a placeholder):
+
+  | tested | how |
+  |---|---|
+  | with program v4 | end to end in a Rocky Linux 8 container with Python 3.6 (setup, checksums, audit, reduced calibration, a miniature run with killed workers, a time limit and the merge); sanitizers on eventeo |
+  | only with earlier program versions | the seven refusal paths and the halt on a failing block; the gcc 8.5 build; `compare12.py` on its 309 bases |
+  | not testable from here | the scheduler, the cluster's filesystem, compiler and Python, 128 workers at once, a full production block |
+
+- **Cost:** about 7,000 core-hours (4,900 to 9,400) by the package's model. The first program's own calibration on the
+  cluster came to 8,504; this program measured 0.965 times the first on the same x86 machine. The calibration job refuses
+  above 10,000.
+
 ## F12S.12 Conjecture 12 in Lean, round INT9: `c12_37` and `c12_58` derived from six other hypotheses (`conj12_of_remaining10`, 23 hypotheses, two of them narrowed); 16 statements proved; 118 files; the ninth audit. This is not a Lean proof of conjecture 12. (2026-12-20 18:21–19:02 UTC; eventeo; `F12S/conj12s/NOTES-INT9.md`, `AUDIT-INT9.md`, `README.md`, `build-all.log`)
 
 - **What it is:** the eleven Lean files of pull requests 134 (`dyadic-row`, C12.79) and 136 (`seven-row`, C12.80) copied
@@ -568,6 +617,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Since** (2026-12-20 15:26 UTC): the derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.9; 99 files, seven audits): `conj12_of_remaining7 : Remaining7 → Niceness.conj12` derives Dan's statement, imported unchanged, from 26 recorded results taken as hypotheses, with twelve statements proved there (Proposition V; the reduction [C12]; C12.56; C12.57; C12.70; XII16 Theorem L₀ with Proposition L′; the assemblies C12.59 and C12.63; C12.55's statement, from C12.62 and C12.63 (i) in place of C12.54 (a), (b); C12.55a; C12.65 (a), discharged by contributed Lean (pull request 130 on top of 124, `Denominator` of 126, and 128) checked by two AI referees and an independent audit of the integration, read by no person; the endpoints x = 0 and x = m); this is not a Lean proof of conjecture 12 [superseded 2026-12-20 17:35 UTC: now 25 hypotheses, two narrowed, 14 statements proved, eight audits (F12S.11)]. By the designer's assessment (`F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 26 hypotheses **12 are written mathematics that could enter Lean only after two layers that do not exist** (the projection framework of XII15, and certified interval evaluation of the sinc/π ledgers): C12.55b, C12.55c, C12.45, C12.39, C12.62, C12.63 (i), C12.64, C12.67, C12.68, C12.69, C12.32, C12.34; and **14 contain computations a kernel cannot replay**: C12.65 (b), C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.37, C12.41, C12.58, C12.35, C12.40, C12.38, C12.46.
 - **Since** (2026-12-20 17:35 UTC): the derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.11; 105 files, eight audits): `conj12_of_remaining9 : Remaining9 → Niceness.conj12` derives Dan's statement, imported unchanged, from 25 recorded results taken as hypotheses, two of them narrowed (C12.45 only for 3 ≤ i ≤ 10; C12.46 only at its 194 bases with i ≤ 10 or m < 10⁹), with 14 statements proved there; `c12_55f` (C12.55b) is NOT proved, it is no longer used; `c12_43L0_holds` and `c12_55n_holds` stay proved but are no longer used by the main theorem; this is not a Lean proof of conjecture 12 [superseded 2026-12-20 19:08 UTC: now 23 hypotheses, two narrowed, 16 statements proved, nine audits (F12S.12)]. By the designers' assessment (`F12S/DESIGN-ROUND5.md` §2.4 and `F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 25 hypotheses **11 are written mathematics** (in Round 5's ranking: C12.45 for 3 ≤ i ≤ 10, C12.62, C12.69, C12.64, C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34), each more than eight legs away and, for ranks 4 to 10, needing a certified evaluator, and **14 contain computations a kernel cannot replay** (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.37, C12.65 (b), C12.41, C12.58, C12.35, C12.40, C12.38, C12.46 as narrowed).
 - **Since** (2026-12-20 19:08 UTC): the derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.12; 118 files, nine audits): `conj12_of_remaining10 : Remaining10 → Niceness.conj12` derives Dan's statement, imported unchanged, from 23 recorded results taken as hypotheses, two of them narrowed (C12.45 only for 3 ≤ i ≤ 10; C12.46 only at its 194 bases with i ≤ 10 or m < 10⁹), with 16 statements proved there; `c12_37` and `c12_58` are DERIVED in Lean from six other hypotheses, which remain hypotheses; they are not proved outright; `c12_55f` (C12.55b) is NOT proved, it is no longer used; this is not a Lean proof of conjecture 12. `c12_37` and `c12_58` are DERIVED in Lean from six other hypotheses, which remain hypotheses; they are not proved outright. The written part and computation of C12.37 and the certifier run of C12.58 are no longer inputs of the main theorem; they remain an independent second route outside the package. By the designers' assessment (`F12S/DESIGN-ROUND5.md` §2.4 and `F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 23 hypotheses **11 are written mathematics** (in Round 5's ranking: C12.45 for 3 ≤ i ≤ 10, C12.62, C12.69, C12.64, C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34), each more than eight legs away and, for ranks 4 to 10, needing a certified evaluator, and **12 contain computations a kernel cannot replay** (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.65 (b), C12.41, C12.35, C12.40, C12.38, C12.46 as narrowed).
+- **Since** (2026-12-20 21:36 UTC), to the weakest-inputs paragraph (item (i), which still names the single run C12.44): a reviewed second program and a tested cluster package for a full second run below 16,000,000 exist (C12.81); it has not been run.
 
 ## C12.71 Conjecture 12, the residual triples at m = GP, G ∈ {3, 4, 8, 9}, in the gap: every residual digit has both ends below ⌈m/10⌉ (an exhaustive computation over 88,334,944 digits), and the hypothesis of C12.59 in the whole gap: a contributed proof with an exhaustive computation (Lumen, pull request 106), checked twice here, the computation re-run in full here (2026-12-19; `contrib/lumen/prime-residuals/`, `contrib-checks/pr106/`)
 
@@ -1429,6 +1479,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Since** (2026-12-19 12:44 UTC): one of the two pillars of C12.72 (conjecture 12 settled); it is a named weak input
   there (one cluster run with partial re-runs).
 - **Correction** (2026-12-20 03:39 UTC): [Correction 2026-12-20: the exact runs C12.1, C12.9 and C12.44 covered every base 2 ≤ b ≤ 16,000,000 with b mod 5 ≠ 1 and no other base was skipped; the bases b ≡ 1 (mod 5) are settled by Proposition V (`F12S/AUDIT-STATEMENTS.md`).]
+- **Since** (2026-12-20 21:36 UTC): a second run of this computation with an independent program is PREPARED, not run (C12.81, `PUSH24/XII6/run2/`: program `c12x.c` v4 reviewed over four versions, cluster package tested in a container); whether it runs is with the user. This entry is still the only full run.
 
 ## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)
 

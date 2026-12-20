@@ -350,6 +350,51 @@ It is not a Lean proof of conjecture 12 and cannot become one in full.
   evaluated by scripts" with "checked by Lean's kernel" for that step; it does not touch the 14 computations,
   for which the second cluster run (prepared separately, coming to you as its own question) is the remedy.
 
+## 16. A second cluster run below 16,000,000 with an independent program: shall it run? (new 2026-12-20 21:33 UTC)
+
+**What it is for.** Conjecture 12 is recorded as settled in every base. Above 16,000,000 that rests on a written
+proof; below, on ONE run of one program on the cluster (the run you submitted on 2026-12-15). That single run is
+the weakest input of the whole result. A second program now exists that shares no code with the first, and a
+package to run it over the same 12,000,000 bases.
+
+**What was done to make it trustworthy** (`PUSH24/XII6/run2/`: `DESIGN.md`, `IMPLEMENTATION.md`, `REVIEW.md`,
+`REVIEW-V2.md`, `REVIEW-V3.md`, `anvil2/NOTES.md`):
+- The program is the independent checker of 2026-12-15 lifted to 128-bit arithmetic, with a fast filter and a
+  linear-time exact check of each candidate number. Caveat: its author wrote the filter after reading the first
+  program, so the filter is independent in code, not in authorship; the program checks the filter's formulas
+  against digits computed from the definition for every digit as it runs.
+- A reviewer who was barred from reading the first program proved every step of its logic from the definition,
+  checked every integer range, ran its own brute force (611,953,325 two-run numbers in bases 2 to 300: the only
+  nice one is 69 in base 10; exact agreement at every base from 101 to 10,000) and injected faults; the gaps it
+  found were closed over three further versions, each re-read by it. Final verdict: fit to run.
+- The packager found, before anything went to the cluster, that the first version's final check would have
+  taken about 56 hours per candidate near the top of the range; that check was replaced and re-reviewed.
+- Each candidate's digit strings are certified at run time (right length, every digit in range, agreement with
+  the true square and cube modulo two 61-bit primes).
+- On 320 bases with candidates, and on about 300 others, it agrees with the first run line by line.
+- The package was tested end to end in a Rocky Linux 8 container with Python 3.6, as the first one was after
+  its first version failed: killed workers, time limits, resubmission, merge, refusals.
+
+**What it costs you.** Units: our estimate is about 7,000 core-hours (range 4,900 to 9,400). The first program's
+own calibration on the cluster came to 8,504, and this program measured 0.965 times the first on the same x86
+machine, so 7,000 to 9,000 is the honest expectation. The calibration job measures it on a node and refuses
+above 10,000. Your time: the same three steps as last time (unpack, a calibration job of 5 to 10 minutes, one
+array job of about 6 or 7 nodes for 9 to 12 hours), then one tar file back. Not tested, because it cannot be
+from here: the cluster's own scheduler, filesystem, compiler and Python, and 128 workers at once; the
+calibration job is the test of those.
+
+**The package.** `~/projects/nice/scratchpad/2026-12-anvil-c12/anvil-c12x-ready.tar.gz` (the allocation of the
+first run is filled in; that folder is not synced anywhere). Its `README.md` has the three commands and what to
+check. Nothing is submitted by me.
+
+- **Options:** (a) run it (my recommendation: it removes the one input of the result that rests on a single
+  run, for about the cost of the first run); (b) not now: the package stays ready; (c) a smaller run first
+  (the calibration job alone costs at most about 43 units and tests the package on the cluster).
+- **Default (what happens if you say nothing):** nothing runs. The record keeps naming the single run as the
+  weakest input.
+- **When results come back:** put the tar file in that folder; I merge, verify and compare base by base with
+  the first run, and the record changes only if every base agrees.
+
 ## What happens next if you say nothing
 
 1. Pull request #286 stays a draft. I watch its CI, fix a red check with a new commit and say so, answer review

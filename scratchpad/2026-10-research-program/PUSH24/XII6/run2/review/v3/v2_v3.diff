@@ -1,0 +1,50 @@
+0a1,2
+> /* v3: feature-test macro first, so that open_memstream and clock_gettime are declared under -std=c99 / -std=c11 */
+> #define _POSIX_C_SOURCE 200809L
+4a7,8
+>  * Version 3 (2026-12-20): every word that reaches the word check is also checked modulo two primes (n mod p from the
+>  * closed form, compared with the digit strings of n^2 and n^3 by Horner's rule): exit 6 on a mismatch.
+439a444,472
+> 
+> /* v3: independent modular check of every word's digit strings (reviewer R1).  For p in {2^61 - 1, 2^61 - 31} (both
+>  * prime, both > m): n mod p = a b^v R_u + c R_v with R_k = (b^k - 1) m^-1 (mod p), computed from (a, u, c, v, b) by
+>  * modular exponentiation (m^-1 = m^(p-2)); the digit strings of n^2 and n^3 are evaluated mod p by Horner's rule and
+>  * must equal (n mod p)^2 and (n mod p)^3.  Bounds: residues < p < 2^61; a product of two residues < 2^122; in Horner
+>  * h b + d < 2^61 * 2^24 + 2^24 < 2^86: all in unsigned __int128.  A mismatch is exit 6. */
+> static const u64 MODP[2] = { 2305843009213693951ULL, 2305843009213693921ULL };
+> static inline u64 mulp(u64 x, u64 y, u64 p) { return (u64)(((u128)x * y) % p); }
+> static u64 powp(u64 x, u64 e, u64 p) { u64 r = 1 % p; x %= p; while (e) { if (e & 1) r = mulp(r, x, p); x = mulp(x, x, p); e >>= 1; } return r; }
+> static u64 horner(const u64 *D, int len, u64 b, u64 p) { u128 h = 0; for (int i = len - 1; i >= 0; i--) h = (h * b + D[i]) % p; return (u64)h; }
+> static void mod_check(i64 a, i64 c, int v) {
+>     u64 b = (u64)B, m = (u64)M; int L = (int)Lr, u = L - v;
+>     /* the trimmed lengths: within 2L and 3L, top digit non-zero (the Horner values below are blind to leading zeros) */
+>     if (XLS2 < 1 || XLS2 > 2 * L || XS2[XLS2 - 1] == 0 || XLC2 < 1 || XLC2 > 3 * L || XC2[XLC2 - 1] == 0) {
+>         fprintf(stderr, "SELFCHECK word length b=%ld a=%lld c=%lld u=%d v=%d\n", (long)B, (long long)a, (long long)c, u, v);
+>         exit(6);
+>     }
+>     for (int k = 0; k < 2; k++) {
+>         u64 p = MODP[k], im = powp(m, p - 2, p);
+>         u64 Ru = mulp((powp(b, (u64)u, p) + p - 1) % p, im, p), Rv = mulp((powp(b, (u64)v, p) + p - 1) % p, im, p);
+>         u64 n = (mulp(mulp((u64)a % p, powp(b, (u64)v, p), p), Ru, p) + mulp((u64)c % p, Rv, p)) % p;
+>         u64 n2 = mulp(n, n, p), n3 = mulp(n2, n, p);
+>         if (horner(XS2, XLS2, b, p) != n2 || horner(XC2, XLC2, b, p) != n3) {
+>             fprintf(stderr, "SELFCHECK word modular b=%ld a=%lld c=%lld u=%d v=%d p=%llu\n", (long)B, (long long)a, (long long)c, u, v, (unsigned long long)p);
+>             exit(6);
+>         }
+>     }
+> }
+> static int g_corrupt = 0;   /* test only (mode word): 2 or 3 corrupts one middle digit of n^2 or n^3 before the checks */
+443a477,479
+>     if (g_corrupt == 2 && XLS2 > 2) XS2[XLS2 / 2] = (XS2[XLS2 / 2] + 1) % (u64)B;
+>     if (g_corrupt == 3 && XLC2 > 2) XC2[XLC2 / 2] = (XC2[XLC2 / 2] + 1) % (u64)B;
+>     mod_check(a, c, v);   /* v3: every word, every L */
+868c904,905
+<     if (argc >= 2 && !strcmp(argv[1], "word") && argc >= 6) {   /* v2 test: word b a c v: the linear check alone, timed */
+---
+>     if (argc >= 2 && !strcmp(argv[1], "word") && argc >= 6) {   /* test: word b a c v: the production word check, timed;
+>                                                                     env C12X_CORRUPT=2|3 corrupts n^2 / n^3 (v3) */
+870c907,908
+<         int r = exact_lin(atol(argv[3]), atol(argv[4]), atoi(argv[5]));
+---
+>         if (getenv("C12X_CORRUPT")) g_corrupt = atoi(getenv("C12X_CORRUPT"));
+>         int r = word_check(atol(argv[3]), atol(argv[4]), atoi(argv[5]));   /* v3: the production path (+ modular check) */

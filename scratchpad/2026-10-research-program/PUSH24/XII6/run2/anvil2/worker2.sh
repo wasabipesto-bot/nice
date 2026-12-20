@@ -11,12 +11,14 @@
 # For a block the worker runs, once,   PROGRAM run first last   into out/NNNNN.JOB.W.tmp and accepts the output
 # only if: exit code 0; last line "DONE first last"; every other line is a J, A, W or S line; the S lines name
 # exactly the block's bases, in order (b % 5 != 1).  Then gzip -> done/NNNNN.gz.JOB.W.tmp -> rename to
-# done/NNNNN.gz (atomic).  Exit code 1..127 or a wrong output: kept in failed/, marker failed/NNNNN, not retried.
+# done/NNNNN.gz (atomic).  Exit code 1..127 (c12x v2: 3 closed-form self-check, 4 write error, 5 allocation,
+# 6 word-check self-check, 7 impossible expansion) or a wrong output: kept in failed/, marker failed/NNNNN, not
+# retried, and run/HALT is written: no worker of any job takes another block, the jobs end and say so loudly.
 # A signal (time limit) kills the program, deletes the partial output and releases the claim: the block is redone
 # by a later job.  After a pass that took a block, another pass (to pick up stale claims); stop after a pass that
 # took none.  Log: logs/JOB/w.W.log.
 RUN=$1; PROG=$2; JOB=$3; W=$4
-PKGVER=1
+PKGVER=2
 STALE_MIN=${STALE_MIN:-10}
 cd "$RUN" || exit 1
 HOST=$(hostname)
@@ -77,6 +79,9 @@ while :; do
   pass=$((pass + 1)); took=0
   while read -r idx first last n wt <&3; do
     id=$(printf %05d "$idx")
+    if [ -e HALT ]; then
+      echo "$(now) worker $W: run/HALT exists (a failed block): stops without taking more blocks" >> "$log"; exit 3
+    fi
     [ -e "done/$id.gz" ] && continue
     [ -e "failed/$id" ] && continue
     claim || { id=; continue; }
@@ -97,9 +102,22 @@ while :; do
     else
       rm -f "done/$id.gz.$JOB.$W.tmp"
       mv -f "$tmp" "failed/$id.$JOB.$W.out"; mv -f "$tmp.err" "failed/$id.$JOB.$W.err"
-      echo "$(now) exit code $rc, output check $( [ "$rc" -eq 0 ] && echo failed || echo not-run ), job $JOB worker $W host $HOST" > "failed/$id"
+      case $rc in
+        0) why="the output check failed (or gzip/rename failed: disk full?)" ;;
+        2) why="range refused or usage error" ;;
+        3) why="closed-form digit or inverse SELF-CHECK failed" ;;
+        4) why="write error on the output (disk full?)" ;;
+        5) why="memory allocation failed" ;;
+        6) why="word-check SELF-CHECK failed" ;;
+        7) why="impossible expansion (no repeat within the cap)" ;;
+        *) why="unexpected exit code" ;;
+      esac
+      msg="block $id (bases $first..$last) FAILED: exit code $rc: $why; job $JOB worker $W host $HOST; output in failed/$id.$JOB.$W.out/.err"
+      echo "$(now) $msg" > "failed/$id"
+      echo "$(now) $msg" > "HALT.$JOB.$W.$$"; mv -n "HALT.$JOB.$W.$$" HALT; rm -f "HALT.$JOB.$W.$$"
       release
-      echo "$(now) FAILED block $id (exit code $rc): output kept in failed/" >> "$log"
+      echo "$(now) FAILED $msg; run/HALT written: every worker of every job stops after its current block" >> "$log"
+      exit 3
     fi
     id=; tmp=
   done 3< blocks2.txt

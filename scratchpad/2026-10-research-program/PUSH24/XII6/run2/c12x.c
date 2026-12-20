@@ -1,7 +1,12 @@
+/* v3: feature-test macro first, so that open_memstream and clock_gettime are declared under -std=c99 / -std=c11 */
+#define _POSIX_C_SOURCE 200809L
 /* c12x.c -- run2 candidate (PUSH24/XII6/run2/DESIGN.md): c12_128.c (the 128-bit copy of
  * REVERIFY/c12-second/c12.c, which shares no code with PUSH24/XII6/bridge.c) plus a linear-time sieve,
  * mode "fast".  Everything above the line "run2 sieve" is c12_128.c unchanged.
  *
+ * Version 4 (2026-12-20): every digit of the n^2 and n^3 strings is checked to be < b (exit 6), before the verdict.
+ * Version 3 (2026-12-20): every word that reaches the word check is also checked modulo two primes (n mod p from the
+ * closed form, compared with the digit strings of n^2 and n^3 by Horner's rule): exit 6 on a mismatch.
  * Version 2 (2026-12-20): the word check is linear (section "v2: linear word check", above the sieve; the c12_128
  * part above it is unchanged); exit 6 on a word self-check failure; test modes wtest, wrand, env C12X_TESTPRED.
  * Version 1 (frozen for review and packaging; changes from v0 in run2/IMPLEMENTATION.md):
@@ -415,6 +420,10 @@ static void times_n(const u64 *X, int lx, u64 a, u64 c, int u, int v, u64 *P) {
     for (int i = 0; i < lp; i++) { u64 cur = P[i] + carry; P[i] = cur % b; carry = cur / b; }
     if (carry) wfail("carry out");
 }
+static void wdigit(i64 a, i64 c, int v, int pw, int pos) {   /* v4 (H1) */
+    fprintf(stderr, "SELFCHECK word digit >= b in n^%d at position %d b=%ld a=%lld c=%lld u=%d v=%d\n", pw, pos, (long)B, (long long)a, (long long)c, (int)Lr - v, v);
+    exit(6);
+}
 /* n^2 into XS2 (XLS2 digits), n^3 into XC2 (XLC2); verdict exactly as exact(): lengths sum to b, all digits distinct.
  * Test-only predicates (C12X_TESTPRED, refused by run): 1 the length condition alone; 2 the digits of n^2 distinct;
  * 3 the length condition and the digits of n^2 distinct (two of the three parts of "nice"). */
@@ -424,6 +433,12 @@ static int exact_lin(i64 a, i64 c, int v) {
     for (int i = v; i < L; i++) XN[i] = (u64)a;
     times_n(XN, L, (u64)a, (u64)c, u, v, XS2); XLS2 = 2 * L; while (XLS2 > 0 && XS2[XLS2 - 1] == 0) XLS2--;
     times_n(XS2, 2 * L, (u64)a, (u64)c, u, v, XC2); XLC2 = 3 * L; while (XLC2 > 0 && XC2[XLC2 - 1] == 0) XLC2--;
+    /* v4 (H1): every digit of both strings must be < b (they are unsigned, so >= 0), checked before any use (the
+     * verdict indexes a table of size b).  With the length/top-digit check and the two modular checks in mod_check,
+     * the strings are then the unique base-b representations of n^2 and n^3, except with probability about 2^-122
+     * (a wrong canonical string would have to agree with the true value modulo both 61-bit primes). */
+    for (int i = 0; i < 2 * L; i++) if (XS2[i] >= (u64)B) wdigit(a, c, v, 2, i);
+    for (int i = 0; i < 3 * L; i++) if (XC2[i] >= (u64)B) wdigit(a, c, v, 3, i);
     if (g_pred == 1) return XLS2 + XLC2 == B;
     if (g_pred == 2 || g_pred == 3) {
         if (g_pred == 3 && XLS2 + XLC2 != B) return 0;
@@ -437,10 +452,42 @@ static int exact_lin(i64 a, i64 c, int v) {
     for (int i = 0; i < XLC2; i++) if (++XCNT[XC2[i]] > 1) return 0;
     return 1;
 }
+
+/* v3: independent modular check of every word's digit strings (reviewer R1).  For p in {2^61 - 1, 2^61 - 31} (both
+ * prime, both > m): n mod p = a b^v R_u + c R_v with R_k = (b^k - 1) m^-1 (mod p), computed from (a, u, c, v, b) by
+ * modular exponentiation (m^-1 = m^(p-2)); the digit strings of n^2 and n^3 are evaluated mod p by Horner's rule and
+ * must equal (n mod p)^2 and (n mod p)^3.  Bounds: residues < p < 2^61; a product of two residues < 2^122; in Horner
+ * h b + d < 2^61 * 2^24 + 2^24 < 2^86: all in unsigned __int128.  A mismatch is exit 6. */
+static const u64 MODP[2] = { 2305843009213693951ULL, 2305843009213693921ULL };
+static inline u64 mulp(u64 x, u64 y, u64 p) { return (u64)(((u128)x * y) % p); }
+static u64 powp(u64 x, u64 e, u64 p) { u64 r = 1 % p; x %= p; while (e) { if (e & 1) r = mulp(r, x, p); x = mulp(x, x, p); e >>= 1; } return r; }
+static u64 horner(const u64 *D, int len, u64 b, u64 p) { u128 h = 0; for (int i = len - 1; i >= 0; i--) h = (h * b + D[i]) % p; return (u64)h; }
+static void mod_check(i64 a, i64 c, int v) {
+    u64 b = (u64)B, m = (u64)M; int L = (int)Lr, u = L - v;
+    /* the trimmed lengths: within 2L and 3L, top digit non-zero (the Horner values below are blind to leading zeros) */
+    if (XLS2 < 1 || XLS2 > 2 * L || XS2[XLS2 - 1] == 0 || XLC2 < 1 || XLC2 > 3 * L || XC2[XLC2 - 1] == 0) {
+        fprintf(stderr, "SELFCHECK word length b=%ld a=%lld c=%lld u=%d v=%d\n", (long)B, (long long)a, (long long)c, u, v);
+        exit(6);
+    }
+    for (int k = 0; k < 2; k++) {
+        u64 p = MODP[k], im = powp(m, p - 2, p);
+        u64 Ru = mulp((powp(b, (u64)u, p) + p - 1) % p, im, p), Rv = mulp((powp(b, (u64)v, p) + p - 1) % p, im, p);
+        u64 n = (mulp(mulp((u64)a % p, powp(b, (u64)v, p), p), Ru, p) + mulp((u64)c % p, Rv, p)) % p;
+        u64 n2 = mulp(n, n, p), n3 = mulp(n2, n, p);
+        if (horner(XS2, XLS2, b, p) != n2 || horner(XC2, XLC2, b, p) != n3) {
+            fprintf(stderr, "SELFCHECK word modular b=%ld a=%lld c=%lld u=%d v=%d p=%llu\n", (long)B, (long long)a, (long long)c, u, v, (unsigned long long)p);
+            exit(6);
+        }
+    }
+}
+static int g_corrupt = 0;   /* test only (mode word): 2 or 3 corrupts one middle digit of n^2 or n^3 before the checks */
 /* the word check used by fast_base: linear; plus the schoolbook product and a full comparison when L <= g_xlimit
  * (always in mode wtest) */
 static int word_check(i64 a, i64 c, int v) {
     int r = exact_lin(a, c, v);
+    if (g_corrupt == 2 && XLS2 > 2) XS2[XLS2 / 2] = (XS2[XLS2 / 2] + 1) % (u64)B;
+    if (g_corrupt == 3 && XLC2 > 2) XC2[XLC2 / 2] = (XC2[XLC2 / 2] + 1) % (u64)B;
+    mod_check(a, c, v);   /* v3: every word, every L */
     if (g_wtest || Lr <= g_xlimit) {
         int r0 = exact(a, c, v), L = (int)Lr, same = 1;
         if (XLS != XLS2 || XLC != XLC2) same = 0;
@@ -865,9 +912,11 @@ int main(int argc, char **argv) {
         printf("wtest %s..%s: words compared %ld, mismatches %ld, predicate %d\n", argv[2], argv[3], g_wtest_n, g_wtest_bad, g_pred);
         return g_wtest_bad ? 1 : 0;
     }
-    if (argc >= 2 && !strcmp(argv[1], "word") && argc >= 6) {   /* v2 test: word b a c v: the linear check alone, timed */
+    if (argc >= 2 && !strcmp(argv[1], "word") && argc >= 6) {   /* test: word b a c v: the production word check, timed;
+                                                                    env C12X_CORRUPT=2|3 corrupts n^2 / n^3 (v3) */
         long b = atol(argv[2]); word_bufs(b); double t0 = cpu_s();
-        int r = exact_lin(atol(argv[3]), atol(argv[4]), atoi(argv[5]));
+        if (getenv("C12X_CORRUPT")) g_corrupt = atoi(getenv("C12X_CORRUPT"));
+        int r = word_check(atol(argv[3]), atol(argv[4]), atoi(argv[5]));   /* v3: the production path (+ modular check) */
         printf("word b=%ld a=%s c=%s v=%s L=%ld len2=%d len3=%d %s cpu=%.3f\n", b, argv[3], argv[4], argv[5], (long)Lr, XLS2, XLC2, r ? "NICE" : "not", cpu_s() - t0);
         word_free(); return 0;
     }

@@ -1,14 +1,25 @@
+/* v3: feature-test macro first, so that open_memstream and clock_gettime are declared under -std=c99 / -std=c11 */
+#define _POSIX_C_SOURCE 200809L
 /* c12x.c -- run2 candidate (PUSH24/XII6/run2/DESIGN.md): c12_128.c (the 128-bit copy of
  * REVERIFY/c12-second/c12.c, which shares no code with PUSH24/XII6/bridge.c) plus a linear-time sieve,
  * mode "fast".  Everything above the line "run2 sieve" is c12_128.c unchanged.
  *
+ * Version 4 (2026-12-20): every digit of the n^2 and n^3 strings is checked to be < b (exit 6), before the verdict.
+ * Version 3 (2026-12-20): every word that reaches the word check is also checked modulo two primes (n mod p from the
+ * closed form, compared with the digit strings of n^2 and n^3 by Horner's rule): exit 6 on a mismatch.
+ * Version 2 (2026-12-20): the word check is linear (section "v2: linear word check", above the sieve; the c12_128
+ * part above it is unchanged); exit 6 on a word self-check failure; test modes wtest, wrand, env C12X_TESTPRED.
  * Version 1 (frozen for review and packaging; changes from v0 in run2/IMPLEMENTATION.md):
  *   c12x run LO HI        production, every base LO..HI (inclusive), 101 <= LO <= HI <= 16000000; bases with
  *                         b mod 5 = 1 produce no line; per base J/A/W lines and an S line (no CPU field), then
- *                         "DONE LO HI".  High-side self-check on every digit.  Exit 0 only if everything passed;
- *                         2 bad range, 3 closed-form/inverse self-check failure, 2 (lowK/highP) impossible
- *                         expansion, 4 write error, 5 allocation failure.
- *   c12x selftest         19 reference bases with expected checksums; one line each, then PASSED/FAILED (exit 0/1).
+ *                         "DONE LO HI".  High-side self-check on every digit.
+ *   Exit codes (v2, one meaning each): 0 everything passed; 1 selftest / wtest / wrand found a mismatch; 2 usage or
+ *   range refused (also C12X_TESTPRED with run/selftest); 3 closed-form digit or inverse self-check failed;
+ *   4 write error on stdout; 5 allocation failure; 6 word-check self-check failed (negative difference, non-zero
+ *   remainder, carry out, or linear and schoolbook products differ); 7 lowK/highP found no repeat within the
+ *   pigeonhole cap (impossible).  (The c12_128 diagnostic modes search/verify/list keep their own exit 1.)
+ *   c12x selftest         22 reference bases (base 10 with the nice root 69; 6 with a word through the congruence),
+ *                         the whole output of run 101..3000, 20 length controls of the word check; one line each, then PASSED/FAILED (exit 0/1).
  *   c12x fast LO HI [hn hd [cmp]]   v0's diagnostic mode (S line with CPU seconds); c12x stest/ends/search/verify/dump.
  *   Build: cc -O2 -Wall -Wextra -o c12x c12x.c   (C99 with __int128; libc only)
  *
@@ -127,7 +138,7 @@ static int lowK(i64 c, int *dd2, int *dd3) {
         if (hit) return k + 1;
     }
     fprintf(stderr, "lowK: no repeat within cap (impossible)\n");
-    exit(2);
+    exit(7);   /* v2: own exit code */
 }
 
 /* HIGH digits for a < m.  Fractional digits f = 1..P of a^2/m^2 and a^3/m^3.
@@ -159,7 +170,7 @@ static int highP(i64 a, char *reason, int *z2o, int *z3o, int *f2, int *f3) {
         if (hit) { *reason = 'C'; *z2o = z2; *z3o = z3; return f; }
     }
     fprintf(stderr, "highP: no repeat within cap (impossible)\n");
-    exit(2);
+    exit(7);   /* v2: own exit code */
 }
 
 /* exact arithmetic */
@@ -338,8 +349,9 @@ static void verify_base(i64 b, long S, long X) {
     int *d2 = calloc(cpu_cap + 4, sizeof(int)), *d3 = calloc(cpu_cap + 4, sizeof(int));
     int *f2 = calloc(cpu_cap + 8, sizeof(int)), *f3 = calloc(cpu_cap + 8, sizeof(int));
     long before[8]; memcpy(before, vstat, sizeof before);
-    long n = (long)(L - 1) * M * M, done = 0;
-    if (n <= X) {
+    /* v2: (L-1) m^2 overflows 64 bits above b ~ 2e6 (reviewer D3); compared and printed in floating point */
+    double n = (double)(L - 1) * (double)M * (double)M; long done = 0;
+    if (n <= (double)X) {
         for (int v = 1; v <= L - 1; v++)
             for (i64 a = 1; a <= M; a++)
                 for (i64 c = 0; c <= M; c++) if (c != a) { check_cand(a, c, v, d2, d3, f2, f3); done++; }
@@ -355,7 +367,7 @@ static void verify_base(i64 b, long S, long X) {
             check_cand(a, c, v, d2, d3, f2, f3); done++;
         }
     }
-    printf("b %ld L %d cand %ld checked %ld low %ld highC %ld highL %ld am %ld surv %ld nice %ld\n",
+    printf("b %ld L %d cand %.0f checked %ld low %ld highC %ld highL %ld am %ld surv %ld nice %ld\n",
            (long)b, L, n, done, vstat[0] - before[0], vstat[1] - before[1], vstat[2] - before[2],
            vstat[3] - before[3], vstat[4] - before[4], vstat[5] - before[5]);
     fflush(stdout);
@@ -363,6 +375,132 @@ static void verify_base(i64 b, long S, long X) {
     teardown();
 }
 
+
+
+/* ======================================================================================== v2: linear word check
+ * n = [a]^u [c]^v = a b^v R_u + c R_v with R_k = (b^k - 1)/m, m = b - 1.  For a digit string X (base b, low first):
+ *   X n = a b^v (X b^u - X)/m + c (X b^v - X)/m.
+ * Each term: a shifted copy minus X (non-negative: the final borrow must be 0), an exact division by the single
+ * digit m from the top (the remainder must be 0), a multiplication by one digit, an addition; O(length).
+ * Bounds (b <= 16,000,001 < 2^24): digits < 2^24; in the division rem*b + digit < m b + b = b^2 < 2^48; each
+ * accumulator cell receives at most two products digit*digit < 2^48, so < 2^49, plus a carry < 2^26: all in u64.
+ * Any violated exactness condition stops the program with exit code 6. */
+static u64 *XS2, *XC2, *WT, *WD;   /* linear results and scratch, each of length >= 3L + 4 */
+static int XLS2, XLC2;
+static int g_wtest = 0, g_pred = 0; static long g_wtest_n = 0, g_wtest_bad = 0;
+static long g_xlimit = 20000;      /* production: both methods, compared, when L <= g_xlimit */
+static void wfail(const char *what) { fprintf(stderr, "SELFCHECK word %s b=%ld\n", what, (long)B); exit(6); }
+/* P[0 .. lx+L-1] = X[0 .. lx-1] * n, n = [a]^u [c]^v, u + v = L */
+static void times_n(const u64 *X, int lx, u64 a, u64 c, int u, int v, u64 *P) {
+    int L = u + v; u64 b = (u64)B, m = (u64)M;
+    int lp = lx + L;
+    memset(P, 0, sizeof(u64) * (size_t)(lp + 1));
+    for (int term = 0; term < 2; term++) {
+        int k = term == 0 ? u : v, off = term == 0 ? v : 0; u64 mult = term == 0 ? a : c;
+        int lt = lx + k;
+        /* WT = X b^k - X */
+        u64 borrow = 0;
+        for (int i = 0; i < lt; i++) {
+            u64 sh = (i >= k && i - k < lx) ? X[i - k] : 0, sub = i < lx ? X[i] : 0;
+            u64 need = sub + borrow;
+            if (sh >= need) { WT[i] = sh - need; borrow = 0; } else { WT[i] = sh + b - need; borrow = 1; }
+        }
+        if (borrow) wfail("negative difference");
+        /* WD = WT / m exactly */
+        u64 rem = 0;
+        for (int i = lt - 1; i >= 0; i--) { u64 cur = rem * b + WT[i]; WD[i] = cur / m; rem = cur - WD[i] * m; }
+        if (rem) wfail("division remainder");
+        /* P += mult * WD * b^off */
+        for (int i = 0; i < lt; i++) if (WD[i]) {
+            if (i + off >= lp) wfail("length");
+            P[i + off] += mult * WD[i];
+        }
+    }
+    u64 carry = 0;
+    for (int i = 0; i < lp; i++) { u64 cur = P[i] + carry; P[i] = cur % b; carry = cur / b; }
+    if (carry) wfail("carry out");
+}
+static void wdigit(i64 a, i64 c, int v, int pw, int pos) {   /* v4 (H1) */
+    fprintf(stderr, "SELFCHECK word digit >= b in n^%d at position %d b=%ld a=%lld c=%lld u=%d v=%d\n", pw, pos, (long)B, (long long)a, (long long)c, (int)Lr - v, v);
+    exit(6);
+}
+/* n^2 into XS2 (XLS2 digits), n^3 into XC2 (XLC2); verdict exactly as exact(): lengths sum to b, all digits distinct.
+ * Test-only predicates (C12X_TESTPRED, refused by run): 1 the length condition alone; 2 the digits of n^2 distinct;
+ * 3 the length condition and the digits of n^2 distinct (two of the three parts of "nice"). */
+static int exact_lin(i64 a, i64 c, int v) {
+    int L = (int)Lr, u = L - v;
+    for (int i = 0; i < v; i++) XN[i] = (u64)c;
+    for (int i = v; i < L; i++) XN[i] = (u64)a;
+    times_n(XN, L, (u64)a, (u64)c, u, v, XS2); XLS2 = 2 * L; while (XLS2 > 0 && XS2[XLS2 - 1] == 0) XLS2--;
+    times_n(XS2, 2 * L, (u64)a, (u64)c, u, v, XC2); XLC2 = 3 * L; while (XLC2 > 0 && XC2[XLC2 - 1] == 0) XLC2--;
+    /* v4 (H1): every digit of both strings must be < b (they are unsigned, so >= 0), checked before any use (the
+     * verdict indexes a table of size b).  With the length/top-digit check and the two modular checks in mod_check,
+     * the strings are then the unique base-b representations of n^2 and n^3, except with probability about 2^-122
+     * (a wrong canonical string would have to agree with the true value modulo both 61-bit primes). */
+    for (int i = 0; i < 2 * L; i++) if (XS2[i] >= (u64)B) wdigit(a, c, v, 2, i);
+    for (int i = 0; i < 3 * L; i++) if (XC2[i] >= (u64)B) wdigit(a, c, v, 3, i);
+    if (g_pred == 1) return XLS2 + XLC2 == B;
+    if (g_pred == 2 || g_pred == 3) {
+        if (g_pred == 3 && XLS2 + XLC2 != B) return 0;
+        memset(XCNT, 0, sizeof(int) * B);
+        for (int i = 0; i < XLS2; i++) if (++XCNT[XS2[i]] > 1) return 0;
+        return 1;
+    }
+    if (XLS2 + XLC2 != B) return 0;
+    memset(XCNT, 0, sizeof(int) * B);
+    for (int i = 0; i < XLS2; i++) if (++XCNT[XS2[i]] > 1) return 0;
+    for (int i = 0; i < XLC2; i++) if (++XCNT[XC2[i]] > 1) return 0;
+    return 1;
+}
+
+/* v3: independent modular check of every word's digit strings (reviewer R1).  For p in {2^61 - 1, 2^61 - 31} (both
+ * prime, both > m): n mod p = a b^v R_u + c R_v with R_k = (b^k - 1) m^-1 (mod p), computed from (a, u, c, v, b) by
+ * modular exponentiation (m^-1 = m^(p-2)); the digit strings of n^2 and n^3 are evaluated mod p by Horner's rule and
+ * must equal (n mod p)^2 and (n mod p)^3.  Bounds: residues < p < 2^61; a product of two residues < 2^122; in Horner
+ * h b + d < 2^61 * 2^24 + 2^24 < 2^86: all in unsigned __int128.  A mismatch is exit 6. */
+static const u64 MODP[2] = { 2305843009213693951ULL, 2305843009213693921ULL };
+static inline u64 mulp(u64 x, u64 y, u64 p) { return (u64)(((u128)x * y) % p); }
+static u64 powp(u64 x, u64 e, u64 p) { u64 r = 1 % p; x %= p; while (e) { if (e & 1) r = mulp(r, x, p); x = mulp(x, x, p); e >>= 1; } return r; }
+static u64 horner(const u64 *D, int len, u64 b, u64 p) { u128 h = 0; for (int i = len - 1; i >= 0; i--) h = (h * b + D[i]) % p; return (u64)h; }
+static void mod_check(i64 a, i64 c, int v) {
+    u64 b = (u64)B, m = (u64)M; int L = (int)Lr, u = L - v;
+    /* the trimmed lengths: within 2L and 3L, top digit non-zero (the Horner values below are blind to leading zeros) */
+    if (XLS2 < 1 || XLS2 > 2 * L || XS2[XLS2 - 1] == 0 || XLC2 < 1 || XLC2 > 3 * L || XC2[XLC2 - 1] == 0) {
+        fprintf(stderr, "SELFCHECK word length b=%ld a=%lld c=%lld u=%d v=%d\n", (long)B, (long long)a, (long long)c, u, v);
+        exit(6);
+    }
+    for (int k = 0; k < 2; k++) {
+        u64 p = MODP[k], im = powp(m, p - 2, p);
+        u64 Ru = mulp((powp(b, (u64)u, p) + p - 1) % p, im, p), Rv = mulp((powp(b, (u64)v, p) + p - 1) % p, im, p);
+        u64 n = (mulp(mulp((u64)a % p, powp(b, (u64)v, p), p), Ru, p) + mulp((u64)c % p, Rv, p)) % p;
+        u64 n2 = mulp(n, n, p), n3 = mulp(n2, n, p);
+        if (horner(XS2, XLS2, b, p) != n2 || horner(XC2, XLC2, b, p) != n3) {
+            fprintf(stderr, "SELFCHECK word modular b=%ld a=%lld c=%lld u=%d v=%d p=%llu\n", (long)B, (long long)a, (long long)c, u, v, (unsigned long long)p);
+            exit(6);
+        }
+    }
+}
+static int g_corrupt = 0;   /* test only (mode word): 2 or 3 corrupts one middle digit of n^2 or n^3 before the checks */
+/* the word check used by fast_base: linear; plus the schoolbook product and a full comparison when L <= g_xlimit
+ * (always in mode wtest) */
+static int word_check(i64 a, i64 c, int v) {
+    int r = exact_lin(a, c, v);
+    if (g_corrupt == 2 && XLS2 > 2) XS2[XLS2 / 2] = (XS2[XLS2 / 2] + 1) % (u64)B;
+    if (g_corrupt == 3 && XLC2 > 2) XC2[XLC2 / 2] = (XC2[XLC2 / 2] + 1) % (u64)B;
+    mod_check(a, c, v);   /* v3: every word, every L */
+    if (g_wtest || Lr <= g_xlimit) {
+        int r0 = exact(a, c, v), L = (int)Lr, same = 1;
+        if (XLS != XLS2 || XLC != XLC2) same = 0;
+        (void)L;   /* lengths equal (checked above); compare every significant digit (the schoolbook buffers hold stale
+                      data above XLS + L, so the comparison stops at the trimmed lengths) */
+        for (int i = 0; i < XLS && same; i++) if (XS[i] != XS2[i]) same = 0;
+        for (int i = 0; i < XLC && same; i++) if (XC[i] != XC2[i]) same = 0;
+        if (!g_pred && r0 != r) same = 0;
+        if (g_wtest) { g_wtest_n++; if (!same) { g_wtest_bad++; fprintf(stderr, "WTEST MISMATCH b=%ld a=%lld c=%lld v=%d\n", (long)B, (long long)a, (long long)c, v); } }
+        else if (!same) wfail("linear and schoolbook products differ");
+    }
+    return r;
+}
 
 /* ======================================================================================== run2 sieve
  * Per base: decide which a can have P_a >= cut and which c can have J_c = K_c - 1 >= cut, without
@@ -560,7 +698,9 @@ static inline int zsum(u64 a) { return (a < A21) + (a < A31) + (a < A32); }
 typedef struct { u64 x, e; } xe_t;
 static xe_t *HL, *LL; static size_t nH, nL, capH, capL;
 static void push(xe_t **v, size_t *n, size_t *cap, u64 x, u64 e) {
-    if (*n == *cap) { *cap = *cap ? 2 * *cap : 64; *v = realloc(*v, sizeof(xe_t) * *cap); }
+    if (*n == *cap) { *cap = *cap ? 2 * *cap : 64; xe_t *nv = realloc(*v, sizeof(xe_t) * *cap);
+        if (!nv) { fprintf(stderr, "ALLOC failure (list) b=%ld\n", (long)B); exit(5); }   /* v2: checked (reviewer D3) */
+        *v = nv; }
     (*v)[*n].x = x; (*v)[*n].e = e; (*n)++;
 }
 static int cmpxe(const void *p, const void *q) { const xe_t *a = p, *b = q; return a->x < b->x ? -1 : a->x > b->x; }
@@ -607,7 +747,8 @@ static u64 fast_base(i64 b, u64 hnum, u64 hden, int prod, FILE *fo) {
     seen = calloc(b, sizeof(int)); gen = 0;
     int Lm = (int)Lr + 2;
     XN = calloc(Lm, sizeof(u64)); XS = calloc(2 * Lm + 2, sizeof(u64)); XC = calloc(3 * Lm + 3, sizeof(u64)); XCNT = calloc(b, sizeof(int));
-    if (!seen || !XN || !XS || !XC || !XCNT) { fprintf(stderr, "ALLOC failure b=%ld\n", (long)b); exit(5); }
+    XS2 = calloc(3 * Lm + 4, sizeof(u64)); XC2 = calloc(3 * Lm + 4, sizeof(u64)); WT = calloc(3 * Lm + 4, sizeof(u64)); WD = calloc(3 * Lm + 4, sizeof(u64));
+    if (!seen || !XN || !XS || !XC || !XCNT || !XS2 || !XC2 || !WT || !WD) { fprintf(stderr, "ALLOC failure b=%ld\n", (long)b); exit(5); }
     u64 L = (u64)Lr, h = (L + 1) / 2; int need = (int)(5 * L - (u64)b);
     g_tex = 0; g_probes = 0; double tA = cpu_s();
     zthr(); egcd_table();
@@ -645,9 +786,13 @@ static u64 fast_base(i64 b, u64 hnum, u64 hden, int prod, FILE *fo) {
             u64 hi = J < L - 1 ? J : L - 1;
             for (u64 v = lo; v <= hi; v++) {
                 surv++;
+                if (g_wtest) {   /* test mode: every surviving word through both products, no congruence filter */
+                    int nw = word_check((i64)a, (i64)c, (int)v);
+                    if (nw) { snprintf(line, sizeof line, "WT %ld %llu %llu %llu %llu NICE-by-test\n", (long)b, (unsigned long long)a, (unsigned long long)c, (unsigned long long)(L - v), (unsigned long long)v); fputs(line, fo); }
+                }
                 if (!digsum_ok((i64)a, (i64)c, (int)(L - v), (int)v)) continue;
                 dsok++;
-                int nc = exact((i64)a, (i64)c, (int)v); nice += nc;
+                int nc = g_wtest ? exact_lin((i64)a, (i64)c, (int)v) : word_check((i64)a, (i64)c, (int)v); nice += nc;
                 snprintf(line, sizeof line, "W %ld %llu %llu %llu %llu %s\n", (long)b, (unsigned long long)a, (unsigned long long)c, (unsigned long long)(L - v), (unsigned long long)v, nc ? "NICE" : "not");
                 fputs(line, fo); hs = fnv1(hs, line);
             }
@@ -666,6 +811,7 @@ static u64 fast_base(i64 b, u64 hnum, u64 hden, int prod, FILE *fo) {
     if (getenv("C12X_TIME")) fprintf(stderr, "T %ld table=%.3f high1=%.3f low=%.3f high2=%.3f words=%.3f exact=%.3f probes/digit=%.2f\n", (long)b, tB - tA, tC - tB, tD - tC, tE - tD, cpu_s() - tE, g_tex, (double)g_probes / (double)gm);
     fflush(fo);
     free(seen); free(XN); free(XS); free(XC); free(XCNT); free(TG); free(TI); TG = TI = NULL;
+    free(XS2); free(XC2); free(WT); free(WD); XS2 = XC2 = WT = WD = NULL;
     return hs;
 }
 
@@ -706,12 +852,97 @@ static const struct { long b; unsigned long long chk; } REF[] = {
     { 1000109, 0xa7ac3220ccf21087ULL }, { 1000125, 0xa762e93949295771ULL }, { 1048577, 0x6b3ae4e5dd3f4ebbULL },
     { 2359297, 0xe502cdc757858049ULL }, { 4782970, 0x3e7bbb5a868114f3ULL }, { 9437185, 0x7bccc41c9d71a4c8ULL },
     { 14348908, 0x06b558f77d34a8a7ULL }, { 14821685, 0xcb208a1dcce40307ULL }, { 15947938, 0x78796fdcd6759625ULL },
-    { 15999999, 0x941fd63fef13e8dfULL },
+    /* v2: bases with a word through the digit-sum congruence (100,665, 101,625, 104,265 above also have one).
+     * 1,006,425: chk equal in v1 (schoolbook, 930 s on eventeo, anvil2/test/logs/wtime.log) and v2; 8,000,265 and
+     * 15,982,665 (b = 0 mod 5): v2 on both machines; their W lines equal the first run's. */
+    /* v2: base 10, where the root 69 is nice: its checksum covers the line "W 10 6 9 1 1 NICE" (positive control of
+     * the whole reporting path; also catches a verdict that ignores the length condition, mutant n07) */
+    { 10, 0xf4cfa0fc51f09983ULL },
+    { 1006425, 0xcf09077a1327697dULL }, { 8000265, 0x2da8cc5129f21c12ULL }, { 15982665, 0x1e8de987f4ecda0eULL },
 };
 static int out_ok(void) { fflush(stdout); return !ferror(stdout); }
 
+/* v2 selftest part 2: FNV-1a (64-bit) of the whole text that `run 101 3000` writes before its DONE line.  Reference
+ * 8f9cebbc77ddea43 = FNV-1a of v1's `run 101 3000` output (sha256 4fb0a817...246dc6, the reviewer's reference;
+ * computed with Python from that file, 1,058,955 bytes). */
+#define RUN101_3000_FNV 0x8f9cebbc77ddea43ULL
+/* v2 selftest part 3: length controls of the word check.  (b, a, c, v, len n^2, len n^3, length-only verdict) from
+ * Python big integers (run2/v2/lenctl.py): every case (z2, z3) in {(0,0), (0,1), (1,1), (1,2)} at bases with
+ * 5L - b = 3, 2, 1, 0, and at b = 100,665 (L = 20,133). */
+static const struct { long b, a, c; int v, l2, l3, lp; } LCTL[] = {
+    { 102, 22, 0, 10, 42, 63, 0 },
+    { 102, 11, 0, 10, 42, 62, 0 },
+    { 102, 5, 0, 10, 41, 62, 0 },
+    { 102, 1, 0, 10, 41, 61, 1 },
+    { 103, 22, 0, 10, 42, 63, 0 },
+    { 103, 11, 0, 10, 42, 62, 0 },
+    { 103, 5, 0, 10, 41, 62, 1 },
+    { 103, 1, 0, 10, 41, 61, 0 },
+    { 104, 22, 0, 10, 42, 63, 0 },
+    { 104, 11, 0, 10, 42, 62, 1 },
+    { 104, 5, 0, 10, 41, 62, 0 },
+    { 104, 1, 0, 10, 41, 61, 0 },
+    { 105, 23, 0, 10, 42, 63, 1 },
+    { 105, 11, 0, 10, 42, 62, 0 },
+    { 105, 5, 0, 10, 41, 62, 0 },
+    { 105, 1, 0, 10, 41, 61, 0 },
+    { 100665, 5000, 0, 10066, 40266, 60399, 1 },
+    { 100665, 1000, 0, 10066, 40266, 60398, 0 },
+    { 100665, 50, 0, 10066, 40265, 60398, 0 },
+    { 100665, 1, 0, 10066, 40265, 60397, 0 }
+};
+static void word_bufs(long b) {
+    B = b; M = b - 1; Lr = (b + 3) / 5; int Lm = (int)Lr + 2;
+    XN = calloc(Lm, sizeof(u64)); XS = calloc(2 * Lm + 2, sizeof(u64)); XC = calloc(3 * Lm + 3, sizeof(u64)); XCNT = calloc(b, sizeof(int));
+    XS2 = calloc(3 * Lm + 4, sizeof(u64)); XC2 = calloc(3 * Lm + 4, sizeof(u64)); WT = calloc(3 * Lm + 4, sizeof(u64)); WD = calloc(3 * Lm + 4, sizeof(u64));
+    if (!XN || !XS || !XC || !XCNT || !XS2 || !XC2 || !WT || !WD) { fprintf(stderr, "ALLOC failure\n"); exit(5); }
+}
+static void word_free(void) { free(XN); free(XS); free(XC); free(XCNT); free(XS2); free(XC2); free(WT); free(WD); XN = XS = XC = XS2 = XC2 = WT = WD = NULL; XCNT = NULL; }
+
 int main(int argc, char **argv) {
+    if (getenv("C12X_TESTPRED")) g_pred = atoi(getenv("C12X_TESTPRED"));
+    if (argc >= 2 && !strcmp(argv[1], "wtest") && argc >= 4) {   /* v2 test: wtest LO HI: run's work, every surviving
+                                                                    word through both products (no congruence filter) */
+        g_wtest = 1;
+        for (long b = atol(argv[2]); b <= atol(argv[3]); b++) {
+            long n0 = g_wtest_n, e0 = g_wtest_bad;
+            u64 h = fast_base(b, 1, 16, 1, stdout);
+            if (h) printf("WTS %ld words %ld mismatches %ld\n", b, g_wtest_n - n0, g_wtest_bad - e0);
+        }
+        printf("wtest %s..%s: words compared %ld, mismatches %ld, predicate %d\n", argv[2], argv[3], g_wtest_n, g_wtest_bad, g_pred);
+        return g_wtest_bad ? 1 : 0;
+    }
+    if (argc >= 2 && !strcmp(argv[1], "word") && argc >= 6) {   /* test: word b a c v: the production word check, timed;
+                                                                    env C12X_CORRUPT=2|3 corrupts n^2 / n^3 (v3) */
+        long b = atol(argv[2]); word_bufs(b); double t0 = cpu_s();
+        if (getenv("C12X_CORRUPT")) g_corrupt = atoi(getenv("C12X_CORRUPT"));
+        int r = word_check(atol(argv[3]), atol(argv[4]), atoi(argv[5]));   /* v3: the production path (+ modular check) */
+        printf("word b=%ld a=%s c=%s v=%s L=%ld len2=%d len3=%d %s cpu=%.3f\n", b, argv[3], argv[4], argv[5], (long)Lr, XLS2, XLC2, r ? "NICE" : "not", cpu_s() - t0);
+        word_free(); return 0;
+    }
+    if (argc >= 2 && !strcmp(argv[1], "wrand") && argc >= 6) {   /* v2 test: wrand LO HI N SEED: N uniformly random
+                                                                    words (a, c, v) per base, both products compared */
+        long lo = atol(argv[2]), hi = atol(argv[3]), N = atol(argv[4]); rng_s = (u64)atol(argv[5]) * 2654435761u + 88172645463325252ull;
+        g_wtest = 1; long nn = 0;
+        for (long b = lo; b <= hi; b++) {
+            if (b < 3 || b % 5 == 1 || (b + 3) / 5 < 2) continue;
+            B = b; M = b - 1; Lr = (b + 3) / 5; int Lm = (int)Lr + 2;
+            XN = calloc(Lm, sizeof(u64)); XS = calloc(2 * Lm + 2, sizeof(u64)); XC = calloc(3 * Lm + 3, sizeof(u64)); XCNT = calloc(b, sizeof(int));
+            XS2 = calloc(3 * Lm + 4, sizeof(u64)); XC2 = calloc(3 * Lm + 4, sizeof(u64)); WT = calloc(3 * Lm + 4, sizeof(u64)); WD = calloc(3 * Lm + 4, sizeof(u64));
+            if (!XN || !XS || !XC || !XCNT || !XS2 || !XC2 || !WT || !WD) { fprintf(stderr, "ALLOC failure\n"); return 5; }
+            for (long t = 0; t < N; t++) {
+                i64 a = 1 + (i64)(rnd() % (u64)M), c; do c = (i64)(rnd() % (u64)b); while (c == a);
+                int v = 1 + (int)(rnd() % (u64)(Lr - 1));
+                if (word_check(a, c, v)) printf("WR %ld %lld %lld %ld %d NICE\n", b, (long long)a, (long long)c, (long)(Lr - v), v);
+                nn++;
+            }
+            free(XN); free(XS); free(XC); free(XCNT); free(XS2); free(XC2); free(WT); free(WD); XS2 = XC2 = WT = WD = NULL;
+        }
+        printf("wrand %ld..%ld N=%ld: words compared %ld, mismatches %ld\n", lo, hi, N, nn, g_wtest_bad);
+        return g_wtest_bad ? 1 : 0;
+    }
     if (argc >= 2 && !strcmp(argv[1], "run")) {          /* v1 production: run LO HI (inclusive) */
+        if (g_pred) { fprintf(stderr, "C12X_TESTPRED is for tests only; run refused\n"); return 2; }
         if (argc != 4) { fprintf(stderr, "usage: c12x run LO HI   (101 <= LO <= HI <= 16000000)\n"); return 2; }
         char *e1, *e2; long lo = strtol(argv[2], &e1, 10), hi = strtol(argv[3], &e2, 10);
         if (*e1 || *e2 || lo < 101 || hi > 16000000 || lo > hi) { fprintf(stderr, "range refused: need 101 <= LO <= HI <= 16000000\n"); return 2; }
@@ -721,6 +952,7 @@ int main(int argc, char **argv) {
         if (!out_ok()) { fprintf(stderr, "write error on stdout\n"); return 4; }
         return 0;
     }
+    if (argc >= 2 && !strcmp(argv[1], "selftest") && g_pred) { fprintf(stderr, "C12X_TESTPRED is for tests only; selftest refused\n"); return 2; }
     if (argc >= 2 && !strcmp(argv[1], "selftest")) {     /* v1: reference bases; per-base lines go to /dev/null, one result line each */
         g_chkstep = 1; int fail = 0; size_t n = sizeof REF / sizeof REF[0];
         FILE *sink = fopen("/dev/null", "w");
@@ -732,12 +964,35 @@ int main(int argc, char **argv) {
             fflush(stdout);
         }
         fclose(sink);
-        printf("selftest %zu bases: %s\n", n, fail ? "FAILED" : "PASSED");
+        /* part 2: the whole output of run 101..3000 */
+        { char *buf = NULL; size_t len = 0; FILE *ms = open_memstream(&buf, &len);
+          if (!ms) { fprintf(stderr, "open_memstream failed\n"); return 5; }
+          for (long b = 101; b <= 3000; b++) fast_base(b, 1, 16, 1, ms);
+          fclose(ms);
+          u64 h = 1469598103934665603ULL; for (size_t i = 0; i < len; i++) { h ^= (unsigned char)buf[i]; h *= 1099511628211ULL; }
+          int ok = h == RUN101_3000_FNV; fail |= !ok;
+          printf("selftest run 101..3000: %zu bytes fnv=%016llx expected=%016llx %s\n", len, (unsigned long long)h, RUN101_3000_FNV, ok ? "ok" : "MISMATCH");
+          free(buf); }
+        /* part 3: length controls of the word check, the real predicate and the length-only one */
+        { int nb = 0, nl = (int)(sizeof LCTL / sizeof LCTL[0]);
+          for (int i = 0; i < nl; i++) {
+              word_bufs(LCTL[i].b);
+              g_pred = 0; int r = exact_lin(LCTL[i].a, LCTL[i].c, LCTL[i].v);
+              int ok = XLS2 == LCTL[i].l2 && XLC2 == LCTL[i].l3 && r == 0;
+              g_pred = 1; int rp = exact_lin(LCTL[i].a, LCTL[i].c, LCTL[i].v); g_pred = 0;
+              ok = ok && rp == LCTL[i].lp;
+              if (Lr <= 2000) { int r0 = exact(LCTL[i].a, LCTL[i].c, LCTL[i].v); ok = ok && r0 == 0 && XLS == LCTL[i].l2 && XLC == LCTL[i].l3; }
+              if (!ok) { nb++; printf("selftest length control b=%ld a=%ld c=%ld v=%d: lengths %d,%d expected %d,%d MISMATCH\n", LCTL[i].b, LCTL[i].a, LCTL[i].c, LCTL[i].v, XLS2, XLC2, LCTL[i].l2, LCTL[i].l3); }
+              word_free();
+          }
+          fail |= nb != 0;
+          printf("selftest length controls: %d words, %d mismatches %s\n", nl, nb, nb ? "MISMATCH" : "ok"); }
+        printf("selftest %zu bases + run 101..3000 + length controls: %s\n", n, fail ? "FAILED" : "PASSED");
         if (!out_ok()) return 4;
         return fail ? 1 : 0;
     }
-    if (argc < 2) { fprintf(stderr, "see header\n"); return 1; }
-    if (argc >= 4 && atol(argv[3]) > 16000001) { fprintf(stderr, "b > 16000001 unsupported (run2 copy)\n"); return 1; }
+    if (argc < 2) { fprintf(stderr, "see header\n"); return 2; }
+    if (argc >= 4 && atol(argv[3]) > 16000001) { fprintf(stderr, "b > 16000001 unsupported (run2 copy)\n"); return 2; }
     if (!strcmp(argv[1], "fast") && argc >= 4) {          /* run2: fast b_lo b_hi [hnum hden [cmp]] */
         long lo = atol(argv[2]), hi = atol(argv[3]);
         u64 hn = argc > 5 ? (u64)atol(argv[4]) : 1, hd = argc > 5 ? (u64)atol(argv[5]) : 16;
@@ -779,6 +1034,6 @@ int main(int argc, char **argv) {
         printf("TOTAL low %ld/%ld highC %ld/%ld highL %ld/%ld am %ld/%ld surv %ld nice %ld soundfail %ld\n",
                vfail[0], vstat[0], vfail[1], vstat[1], vfail[2], vstat[2], vfail[3], vstat[3],
                vstat[4], vstat[5], vfail[5]);
-    } else { fprintf(stderr, "bad args\n"); return 1; }
+    } else { fprintf(stderr, "bad args\n"); return 2; }
     return 0;
 }

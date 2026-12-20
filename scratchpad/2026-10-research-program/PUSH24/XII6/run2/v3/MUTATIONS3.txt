@@ -1,0 +1,19 @@
+q1	X b^k - X: top digit of the shifted copy dropped
+q2	n^3 leading-zero strip starts one digit low
+q3	division by m skips the top digit
+q4	final carry loop one cell short
+q5	accumulate by assignment (second term overwrites)
+q6	verdict ignores the top digit of n^2 (lenient)
+q7	n^3 from the trimmed n^2 (lx = XLS2): stale cells above lp
+q8	verdict ignores the top digit of n^3 (lenient)
+n01	v2: zero-remainder check removed
+n02	v2: term a placed one position too high (off = v + 1)
+n03	v2: borrow lost in X b^k - X
+n04	v2: carry-out check removed
+n05	v2: leading zeros of n^2 not stripped
+n06	v2: leading zeros of n^3 not stripped
+n07	v2: length condition dropped from the verdict
+n08	v2: digits of n^3 not tested
+n09	v2: digits a and c swapped in the product
+n10	v2: production cross-check (L <= 20000) disabled
+n11	v2: division remainder discarded (rem = 0)

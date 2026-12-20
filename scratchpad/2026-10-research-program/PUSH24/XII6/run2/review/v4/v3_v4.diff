@@ -1,0 +1,14 @@
+6a7
+>  * Version 4 (2026-12-20): every digit of the n^2 and n^3 strings is checked to be < b (exit 6), before the verdict.
+421a423,426
+> static void wdigit(i64 a, i64 c, int v, int pw, int pos) {   /* v4 (H1) */
+>     fprintf(stderr, "SELFCHECK word digit >= b in n^%d at position %d b=%ld a=%lld c=%lld u=%d v=%d\n", pw, pos, (long)B, (long long)a, (long long)c, (int)Lr - v, v);
+>     exit(6);
+> }
+430a436,441
+>     /* v4 (H1): every digit of both strings must be < b (they are unsigned, so >= 0), checked before any use (the
+>      * verdict indexes a table of size b).  With the length/top-digit check and the two modular checks in mod_check,
+>      * the strings are then the unique base-b representations of n^2 and n^3, except with probability about 2^-122
+>      * (a wrong canonical string would have to agree with the true value modulo both 61-bit primes). */
+>     for (int i = 0; i < 2 * L; i++) if (XS2[i] >= (u64)B) wdigit(a, c, v, 2, i);
+>     for (int i = 0; i < 3 * L; i++) if (XC2[i] >= (u64)B) wdigit(a, c, v, 3, i);

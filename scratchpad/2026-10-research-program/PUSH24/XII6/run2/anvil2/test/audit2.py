@@ -43,7 +43,7 @@ def py_sources(pkg):
             yield fn, open(p, 'rb').read().decode('utf-8')
         elif fn.endswith('.sh') or fn.endswith('.sbatch'):
             s = open(p, 'rb').read().decode('utf-8')
-            for k, m in enumerate(re.finditer(r"python3[^\n]*<<'EOF'[^\n]*\n(.*?)\nEOF\n", s, re.S)):
+            for k, m in enumerate(re.finditer(r"<<'(?:EOF|PYEOF)'[^\n]*\n(.*?)\n(?:EOF|PYEOF)\n", s, re.S)):
                 yield '%s[heredoc %d, line %d]' % (fn, k + 1, s[:m.start()].count('\n') + 2), m.group(1)
             for k, m in enumerate(re.finditer(r"python3 -I -c '\n(.*?)'", s, re.S)):
                 yield '%s[-c program %d, line %d]' % (fn, k + 1, s[:m.start()].count('\n') + 2), m.group(1)

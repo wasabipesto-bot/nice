@@ -1,0 +1,7 @@
+== stage gcc8 2026-12-20T19:51:38Z; nice  15
+gcc 8 build exit 0 (gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-31)); sha256 be6138fd9ac53f08
+selftest 22 bases + run 101..3000 + length controls: PASSED
+selftest exit 0
+run exit 0
+gcc 8.5 output byte-identical to gcc 11.2 output (bases 1920502..1920600)
+== end of stage gcc8 2026-12-20T19:54:36Z

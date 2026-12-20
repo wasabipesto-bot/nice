@@ -1,0 +1,46 @@
+== stage setup 2026-12-20T19:23:45Z; nice  15
+Rocky Linux release 8.10 (Green Obsidian)
+Python 3.6.8
+GNU bash, version 4.4.20(1)-release (x86_64-redhat-linux-gnu)
+gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-31)
+coreutils-single-8.30-15.el8.x86_64
+gzip-1.9-15.el8_10.x86_64
+gawk-4.2.1-5.el8_10.x86_64
+sed-4.5-5.el8_10.x86_64
+grep-3.1-6.el8.x86_64
+findutils-4.6.0-24.el8_10.x86_64
+util-linux-2.32.1-50.el8_10.x86_64
+procps-ng-3.3.15-14.el8.x86_64
+diffutils-3.6-6.el8.x86_64
+hostname-3.20-6.el8.x86_64
+python36-3.6.8-39.module+el8.10.0+1910+234ad790.x86_64
+bash-4.4.20-5.el8.x86_64
+tar-1.30-9.el8.x86_64
+sha256sum -c SHA256SUMS: exit 0
+c12x.c: OK
+compile under 3.6 OK blocks2.py
+compile under 3.6 OK compare12.py
+compile under 3.6 OK merge2.py
+compile under 3.6 OK progress2.py
+Python 3.6.8
+findings (incompatibilities):
+  none
+notes (checked by hand):
+  calib2.sh:158 tool used: check it is in RHEL 8 base: 'nproc'
+  calib2.sh:196 tool used: check it is in RHEL 8 base: 'nproc'
+  calib2.sh:35 tool used: check it is in RHEL 8 base: 'nproc'
+  runjob2.sh:40 mv -T / -n (coreutils 8.30: both present): 'mv -n'
+  worker2.sh:117 mv -T / -n (coreutils 8.30: both present): 'mv -n'
+  worker2.sh:31 mv -T / -n (coreutils 8.30: both present): 'mv -T'
+  worker2.sh:6 mv -T / -n (coreutils 8.30: both present): 'mv -T'
+  worker2.sh:61 mv -T / -n (coreutils 8.30: both present): 'mv -T'
+library names used:
+  bisect.bisect_right, blocks.append, body.append, builtin Diff, builtin Report, builtin SystemExit, builtin abs, builtin all, builtin any, builtin bases, builtin cell_weight, builtin check_base, builtin compare, builtin dict, builtin dir_texts, builtin enumerate, builtin expected_bases, builtin finish, builtin float, builtin fnv, builtin int, builtin keep, builtin len, builtin listdir, builtin main, builtin make_blocks, builtin map, builtin max, builtin min, builtin next, builtin open, builtin open_text, builtin per_base, builtin print, builtin range, builtin set, builtin sign_sparse, builtin sorted, builtin str, builtin sum, builtin sums, builtin text_of, builtin tuple, builtin utc, builtin w, builtin weight, builtin word_lengths, cur.append, diff.add, diff.count, errs.append, f.write, fails.append, fn.endswith, glob.glob, gzip.compress, gzip.open, h.hexdigest, h.update, hashlib.sha256, import bisect, import glob, import gzip, import hashlib, import math, import os, import random, import resource, import signal, import subprocess, import sys, import time, j.startswith, j1.add, k.get, k.setdefault, kv.get, l.split, l.startswith, l.strip, line.split, lines.pop, ln.split, ln.startswith, math.ceil, math.sqrt, missing.append, nice_words.append, nxt.get, o.endswith, o.split, os.WEXITSTATUS, os.WIFEXITED, os.WNOHANG, os.WTERMSIG, os.environ, os.getpid, os.kill, os.listdir, os.makedirs, os.path, os.replace, os.uname, os.wait4, out.append, outs.append, p.pid, poly.items, present.append, random.Random, rep.bad, rep.problems, resource.RUSAGE_CHILDREN, resource.getrusage, rnd.randint, row.append, rows.append, rss.append, ru.ru_maxrss, s.encode, self.count, self.problems, signal.SIGKILL, sline.split, subprocess.Popen, subprocess.STDOUT, subprocess.call, sys.argv, sys.exit, sys.stdout, t.get, terms.items, text.encode, text.split, time.gmtime, time.sleep, time.strftime, time.time, want.get, x.isdigit, x.split, x.startswith
+audit2.py under 3.6: exit 0
+bash -n OK calib2.sh
+bash -n OK runjob2.sh
+bash -n OK worker2.sh
+bash -n OK calib2.sbatch
+bash -n OK run2.sbatch
+== end of stage setup 2026-12-20T19:23:45Z

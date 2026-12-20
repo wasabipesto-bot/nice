@@ -6,9 +6,12 @@
 # 2. writes run/blocks2.txt from the rule and checks it against CHECKSUMS2 (blocks2.py);
 # 3. builds the program with gcc -O2 into bin/c12x.JOB and writes into this job's log the sha256 of the source and
 #    of the binary, the compiler version and the package version; refuses if run/ was started with another program;
-# 4. runs "c12x selftest" (19 reference bases built into the program); stops the job unless it says PASSED;
+# 4. runs "c12x selftest" (reference bases, run 101..3000 and length controls built into the program, about 1-2
+#    minutes); stops the job unless its last line ends with ": PASSED";
 # 5. touches run/alive/JOB every minute (heartbeat), starts NWORKERS workers (worker2.sh), waits for them;
 # 6. at the end, or on SIGTERM at the time limit, stops the workers (they release their blocks), prints progress.
+# A failed block writes run/HALT (worker2.sh): all workers stop taking blocks, each job ends with "RUN HALTED" and
+# exit code 3, and later jobs refuse to start.
 # Several jobs (one per node) may share run/: every block is done once.
 set -u
 cd "$(dirname "$0")" || exit 1
@@ -16,7 +19,8 @@ PKG=$(pwd); RUN=$PKG/run
 NW=${1:-128}
 JOB=${SLURM_JOB_ID:-local$$}
 [ -n "${SLURM_ARRAY_JOB_ID:-}" ] && [ -n "${SLURM_ARRAY_TASK_ID:-}" ] && JOB=${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}
-PKGVER=1
+PKGVER=2
+unset C12X_TESTPRED C12X_CHKSTEP C12X_TIME C12_WORDS     # test/diagnostic switches of the program: never in a run
 now() { date -u +%FT%TZ; }
 stop() { echo "$(now) STOP: $*"; exit 1; }
 echo "$(now) c12x run 2, package version $PKGVER; job $JOB; host $(hostname); workers $NW; $(python3 --version 2>&1); bash $BASH_VERSION"
@@ -28,6 +32,7 @@ CC=${CC:-$(command -v gcc 2>/dev/null)}
 sha256sum -c --quiet PROGRAM.sha256 > /dev/null 2>&1 \
   || stop "PROGRAM HASH MISMATCH: c12x.c has sha256 $(sha256sum c12x.c 2>/dev/null | cut -d' ' -f1), PROGRAM.sha256 says $(cut -d' ' -f1 PROGRAM.sha256 2>/dev/null)"
 SRCSHA=$(sha256sum c12x.c | cut -d' ' -f1)
+[ -e "$RUN/HALT" ] && stop "RUN HALTED earlier: $(cat "$RUN/HALT"). Do not resubmit; send the results back (see README)"
 python3 -I blocks2.py make "$RUN" || stop "block list check failed"
 mkdir -p "$RUN"/alive "$RUN"/claims "$RUN"/done "$RUN"/out "$RUN"/failed "$RUN/logs/$JOB" bin
 L=$RUN/logs/$JOB
@@ -46,7 +51,9 @@ BINSHA=$(sha256sum "$PROG" | cut -d' ' -f1)
   echo "host $(hostname); $(grep -m1 'model name' /proc/cpuinfo | sed 's/.*: //')"
 } | tee "$L/build-info.txt"
 "$PROG" selftest > "$L/selftest.txt" 2>&1; rc=$?
-if [ "$rc" -ne 0 ] || [ "$(tail -n 1 "$L/selftest.txt")" != "selftest 19 bases: PASSED" ]; then
+st=$(tail -n 1 "$L/selftest.txt")
+case $st in "selftest "*": PASSED") stok=1 ;; *) stok=0 ;; esac
+if [ "$rc" -ne 0 ] || [ "$stok" -ne 1 ]; then
   cat "$L/selftest.txt"; stop "SELFTEST FAILED on $(hostname) (exit code $rc): nothing computed"
 fi
 echo "$(now) selftest passed: $(tail -n 1 "$L/selftest.txt")"
@@ -56,6 +63,13 @@ finish() {
   kill "$HB" 2>/dev/null; rm -f "$RUN/alive/$JOB"
   echo "$(now) job $JOB: workers finished or stopped; blocks done by this job: $(grep -h ' done: ' "$L"/w.*.log 2>/dev/null | wc -l)"
   python3 -I progress2.py "$RUN"
+  if [ -e "$RUN/HALT" ]; then
+    echo "################################################################################"
+    echo "RUN HALTED: $(cat "$RUN/HALT")"
+    echo "Do not resubmit. Send the results back as the README says (run/failed/ is included)."
+    echo "################################################################################"
+    return 3
+  fi
 }
 trap 'kill "${PIDS[@]}" 2>/dev/null; wait "${PIDS[@]}"; finish; exit 143' TERM INT
 for w in $(seq 0 $((NW - 1))); do

@@ -204,7 +204,9 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F12S/audit7-work/", "F12S/audit8-work/", "F12S/audit9-work/",   # the INT7/INT8/INT9 auditors' evidence
                     "contrib-checks/pr132/B/elines_hits.txt",   # 3.8 MB raw hit list (referee B, pull request 132)
                       # the INT7 auditor's evidence (not published, by the practice for this round)
-                    "PUSH24/XII6/run2/",   # an assessment in progress; not published
+                    # run 2 (C12.81): published except raw outputs and mutant sources
+                    "PUSH24/XII6/run2/out/", "PUSH24/XII6/run2/v2/mut/", "PUSH24/XII6/run2/v3/mut/",
+                    "PUSH24/XII6/run2/v2/pred1.out", "PUSH24/XII6/run2/v2/plain_run_101_3000.out",
                                         "contrib-checks/BRIEF-CHECK.md",
                     # readings and designs in progress since 2026-12-15 02:50 (remove each when its report is in and read):
                     

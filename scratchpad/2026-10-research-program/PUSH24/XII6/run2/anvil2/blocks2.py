@@ -19,10 +19,10 @@ and the program is run on a block as "c12x run first last".  The rule's output i
 silently change the blocks."""
 import sys, os, hashlib
 
-PKGVER = 1                                     # package version: runjob2.sh, worker2.sh, calib2.sh carry the same
+PKGVER = 2                                     # package version: runjob2.sh, worker2.sh, calib2.sh carry the same
 FIRST, LAST, NBLK, CHK = 1000001, 16000000, 21000, 'CHECKSUMS2'
-if os.environ.get('C12X2_TEST') == '1':        # miniature for testing the machinery: 48 bases in 8 blocks
-    FIRST, LAST, NBLK, CHK = 1000001, 1000060, 8, 'CHECKSUMS2.test'
+if os.environ.get('C12X2_TEST') == '1':        # miniature for testing: 80 bases in 8 blocks, two with words (1,920,520 and 1,920,585)
+    FIRST, LAST, NBLK, CHK = 1920501, 1920600, 8, 'CHECKSUMS2.test'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

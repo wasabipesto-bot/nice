@@ -12,6 +12,10 @@ Required (DESIGN.md section 4, item 5), per base:
   - nice = 0 in both runs (S lines, and no NICE word); the first run's bad = 0;
   - the low ends agree: every J line "J b c J" of run 2 is an "E b c J J" line of run 1 and conversely, the
     first run's value taken as min(J, L - 1) (run 2 caps at L - 1; the number capped is reported).
+  - the words through the digit-sum congruence (W lines "W b a c u v verdict"): every word of run 2 is a word of
+    run 1 with the same verdict; a word of run 1 missing from run 2 is accepted only if its root n = [a]^u [c]^v
+    fails the length condition len(n^2) + len(n^3) = b (lengths computed here with exact integers: run 2's length
+    rule removes such words, and none of them can be nice); otherwise it is a difference.
 Diagnostic only (reported, not required): at b % 5 == 0 each A line "A b a P" of run 2 with P + 3 >= h should have an "E b a K K"
 line in run 1 with K - P in {2, 3}; A lines at b % 5 != 0 are counted.
 Prints every difference (the first 500 of each kind in full, then counts) and "RUNS AGREE" (exit 0) or
@@ -27,6 +31,51 @@ def open_text(fn):
     return open(fn, 'rb').read().decode('ascii')
 
 
+def sign_sparse(terms, b):
+    """Exact sign of sum(coef * b**e) for a dict {e: coef} of integers, without forming the huge powers."""
+    items = sorted(((e, c) for e, c in terms.items() if c), reverse=True)
+    if not items:
+        return 0
+    rest = [0] * (len(items) + 1)
+    for i in range(len(items) - 1, -1, -1):
+        rest[i] = rest[i + 1] + abs(items[i][1])
+    S, cur = items[0][1], items[0][0]
+    for i in range(1, len(items)):
+        e, c = items[i]
+        gap = cur - e
+        if S != 0 and (gap > 12 or b ** gap > rest[i]):
+            return 1 if S > 0 else -1          # |S| b^cur > (sum of the rest) b^e >= |rest of the sum|
+        S = S * b ** gap + c if gap <= 12 else c
+        cur = e
+    return (S > 0) - (S < 0)
+
+
+def word_lengths(b, a, c, u, v):
+    """Exact numbers of base-b digits of n^2 and n^3 for n = [a]^u [c]^v (u digits a on top of v digits c)."""
+    m = b - 1; L = u + v; d = c - a
+    # N = m*n = a b^L + d b^v - c (an integer polynomial in b with three terms)
+    base = [(L, a), (v, d), (0, -c)]
+    out = []
+    for k in (2, 3):
+        poly = {0: 1}
+        for _ in range(k):
+            nxt = {}
+            for e1, c1 in poly.items():
+                for e2, c2 in base:
+                    nxt[e1 + e2] = nxt.get(e1 + e2, 0) + c1 * c2
+            poly = nxt
+        mk = m ** k
+        length = None
+        for K in range(k * L - 1, k * L - k - 3, -1):      # n^k < b^(kL); its top digit is within k+1 places
+            t = dict(poly); t[K] = t.get(K, 0) - mk        # sign of N^k - m^k b^K = sign of n^k - b^K
+            if sign_sparse(t, b) >= 0:
+                length = K + 1; break
+        if length is None:
+            raise SystemExit('word_lengths: no length found for b=%d a=%d c=%d u=%d v=%d' % (b, a, c, u, v))
+        out.append(length)
+    return out[0], out[1]
+
+
 def per_base(texts, kind):
     """Yield (b, info) in file order from an iterable of output texts.  kind 1: bridge.c, 2: c12x.c."""
     for text in texts:
@@ -40,7 +89,7 @@ def per_base(texts, kind):
             b = int(p[1])
             kv = dict(x.split('=', 1) for x in p[2:] if '=' in x)
             info = {'L': int(kv['L']), 'nice': int(kv['nice']), 'bad': int(kv.get('bad', '0')),
-                    'J': [], 'K': {}, 'A': [], 'nicew': [], 'other': []}
+                    'J': [], 'K': {}, 'A': [], 'nicew': [], 'other': [], 'W': {}}
             for q in cur:
                 if len(q) < 2 or q[1] != str(b):
                     info['other'].append(' '.join(q)); continue
@@ -52,8 +101,10 @@ def per_base(texts, kind):
                     info['J'].append((int(q[2]), int(q[3])))
                 elif kind == 2 and q[0] == 'A':
                     info['A'].append((int(q[2]), int(q[3])))
-                elif q[0] == 'W' and q[-1] != 'not':
-                    info['nicew'].append(' '.join(q))
+                elif q[0] == 'W':
+                    info['W'][tuple(int(x) for x in q[2:6])] = q[6]
+                    if q[-1] != 'not':
+                        info['nicew'].append(' '.join(q))
             cur = []
             yield b, info
 
@@ -126,6 +177,24 @@ def compare(it1, it2, need_all_run1, diff, st):
         for x, J in sorted(j2 - j1):
             diff.add('LOW END ONLY IN RUN 2', 'b=%d c=%d J=%d (run 1: %s)' % (b, x, J, [v for (y, v) in j1 if y == x] or 'no line'))
         st['J_same'] += len(j1 & j2)
+        w1, w2 = r1['W'], r2['W']
+        st['W1'] += len(w1); st['W2'] += len(w2)
+        for key in sorted(w2):
+            if key not in w1:
+                diff.add('WORD ONLY IN RUN 2', 'b=%d a=%d c=%d u=%d v=%d %s' % ((b,) + key + (w2[key],)))
+            elif w1[key] != w2[key]:
+                diff.add('VERDICT DIFFERS', 'b=%d a=%d c=%d u=%d v=%d run 1 %s, run 2 %s' % ((b,) + key + (w1[key], w2[key])))
+            else:
+                st['W_same'] += 1
+        for key in sorted(w1):
+            if key in w2:
+                continue
+            l2, l3 = word_lengths(b, *key)
+            if l2 + l3 != b:
+                st['W_len'] += 1
+            else:
+                diff.add('WORD ONLY IN RUN 1 (lengths sum to b)', 'b=%d a=%d c=%d u=%d v=%d %s; len(n^2) %d + len(n^3) %d = b'
+                         % ((b,) + key + (w1[key], l2, l3)))
         for a, P in r2['A']:
             if b % 5 != 0:
                 st['A_not0'] += 1; continue
@@ -149,7 +218,7 @@ def compare(it1, it2, need_all_run1, diff, st):
 def main():
     a = sys.argv[1:]
     diff = Diff()
-    st = dict((k, 0) for k in ('bases', 'J1', 'J2', 'J_same', 'run1_dup', 'run1_capped', 'A0', 'A_ok', 'A_off', 'A_noK', 'A_low', 'A_not0'))
+    st = dict((k, 0) for k in ('bases', 'J1', 'J2', 'J_same', 'run1_dup', 'run1_capped', 'A0', 'A_ok', 'A_off', 'A_noK', 'A_low', 'A_not0', 'W1', 'W2', 'W_same', 'W_len'))
     if len(a) == 3 and a[0] == '--files':
         it1 = per_base([open_text(a[1])], 1)
         it2 = per_base([open_text(a[2])], 2)
@@ -179,6 +248,8 @@ def main():
     print('mode %s: bases compared %d' % (mode, st['bases']))
     print('low ends: run 1 E..J lines %d (duplicate lines %d, values above L - 1 capped %d), run 2 J lines %d, '
           'identical %d' % (st['J1'], st['run1_dup'], st['run1_capped'], st['J2'], st['J_same']))
+    print('words through the congruence: run 1 %d, run 2 %d; in both with the same verdict %d; only in run 1 and '
+          'failing the length condition (accepted) %d' % (st['W1'], st['W2'], st['W_same'], st['W_len']))
     print('diagnostic A lines at b %% 5 == 0: %d; K - P in {2, 3}: %d; other K - P: %d; no E..K line although '
           'P + 3 >= h: %d; P + 3 < h (not listed by run 1): %d; A lines at b %% 5 != 0: %d'
           % (st['A0'], st['A_ok'], st['A_off'], st['A_noK'], st['A_low'], st['A_not0']))
@@ -187,7 +258,7 @@ def main():
             print('DIFFERENCES %s: %d' % (k, diff.count[k]))
         print('RUNS DIFFER')
         sys.exit(1)
-    print('RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical')
+    print('RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical, words consistent')
 
 
 main()

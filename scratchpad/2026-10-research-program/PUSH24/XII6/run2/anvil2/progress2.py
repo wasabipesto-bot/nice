@@ -4,7 +4,8 @@
 Counts blocks done (done/NNNNN.gz), blocks in progress (a claim of a live job), FAILED blocks (failed/NNNNN), blocks
 remaining, bases done of 12,000,000, the share of the estimated cost done (by the blocks' weights), live jobs
 (alive/JOB touched in the last 10 minutes), the rate over the last hour and the time left at that rate.
-The last line is "all done" exactly when every block is complete."""
+The last line is "all done" exactly when every block is complete.  If run/HALT exists (a failed block stopped the
+run), it says RUN HALTED with the reason."""
 import sys, os, time
 
 d = sys.argv[1] if len(sys.argv) > 1 else 'run'
@@ -57,6 +58,9 @@ if wrecent and nd < len(blocks):
     left = (tot_w - wd) / float(wrecent)
     out.append('rate over the last hour: %.4f of the run per hour; at that rate %.1f h left (about %s)'
                % (wrecent / float(tot_w), left, utc(now + 3600 * left)))
+if os.path.exists(os.path.join(d, 'HALT')):
+    out.append('RUN HALTED: ' + open(os.path.join(d, 'HALT')).read().strip())
+    out.append('do not resubmit; send the results back (see README)')
 if nd == len(blocks):
     out.append('all done')
 elif nfail and nd + nfail == len(blocks):
