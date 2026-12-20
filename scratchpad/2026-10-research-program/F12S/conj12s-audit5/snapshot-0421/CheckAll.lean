@@ -1,0 +1,30 @@
+import F12S.Remaining5
+import F12S.Next.C56
+
+/-! Axioms of the six forms of the main theorem and of every discharged statement. Expected for each line:
+exactly `propext`, `Classical.choice`, `Quot.sound`. `build-all.sh` counts the lines. -/
+
+open F12S
+
+/-- `c12_55n_holds` has exactly the type of the field `In55.c12_55n`: it fills that field -/
+example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c12_55n_holds }
+
+#check @F12S.conj12_of_remaining5
+
+#print axioms F12S.conj12_of_inputs
+#print axioms F12S.conj12_of_remaining
+#print axioms F12S.conj12_of_remaining2
+#print axioms F12S.conj12_of_remaining3
+#print axioms F12S.conj12_of_remaining4
+#print axioms F12S.conj12_of_remaining5
+
+#print axioms F12S.endpoints
+#print axioms F12S.propV_holds
+#print axioms F12S.C70.c12_70_holds
+#print axioms F12S.Next.c12_59_holds
+#print axioms F12S.Next.c12_63_holds
+#print axioms F12S.Next.C56.c12_56_holds
+#print axioms F12S.Next.c12_0_holds
+#print axioms F12S.C57.c12_57_holds
+#print axioms F12S.C55.c12_55_holds
+#print axioms F12S.C55.N.c12_55n_holds

@@ -66,3 +66,29 @@ by reading the files, audit verdicts from each report's §0). Rerun it after any
 - `AUDIT-C0-C57.md` appeared at 04:17 UTC (CLEAN WITH REMARKS); README regenerated at 04:20 UTC to include it.
   Not audited: `F12S/C55/` (`c12_55_holds`, `c12_55n_holds`), `Remaining4`, `Remaining5`.
 - Nothing of mine running on ivory or eventeo (04:20 UTC).
+
+## 7. Second pass (Remaining6 / C43), 04:43–05:02 UTC
+
+- `build-all.sh`: added `F12S.C43.{Engines,ExclH,ExclI,StepsS1,ClassesA,ClassesB,Final,ProbeC43}`, `F12S.Remaining6`
+  after `Remaining5`; `CheckL0C` (L0-C's check file, root) and `CheckC43` before `CheckAll`; expected axiom lines
+  16 → 18. `toposort.py --check`: 67 files, none missing, no violations.
+- `CheckAll.lean`: imports `F12S.Remaining6`; added `conj12_of_remaining6` and `C43.c12_43L0_holds`.
+- Full rebuild from empty `build/` in eventeo `~/research/f12s-int/` (sources replaced by tar stream at 04:43):
+  04:43:4x–05:01:14 UTC, **67 of 67 exit 0, no sorry, status 0; CheckAll 18 of 18 lines exactly
+  `[propext, Classical.choice, Quot.sound]`**. Built sources byte-identical to ivory at 05:01. `build-all.log` replaced.
+- `README.md` regenerated (05:01 UTC) by the rewritten `int-tools/gen_readme.py`: chain with what changed (computed
+  from field sets), 27 fields, 11 discharged statements, the designer's assessment parsed from
+  `../DESIGN-ROUND4.md` Part 1 (asserts its 27 non-discharged fields = `Remaining6`'s; 0 / 13 / 14), audits found
+  with their bold verdict line; a placeholder verdict (`@@VERDICT@@`, `AUDIT-C43.md` at 05:01) counts as in
+  progress. Rerun the script when the C43 audit finishes.
+- No Lean source or audit file edited. Nothing of mine running (05:02 UTC).
+
+## 8. Third pass: README faults from AUDIT-C55 §6 (05:06–05:10 UTC)
+
+- `int-tools/gen_readme.py` (previous version kept as `gen_readme.py.prev`): first sentence as the coordinator gave it;
+  25/2 sentence (re-proofs detected from the doc comments `C12.55, re-proof §…`); a "label" column with the
+  auditors' wording for `c12_55_holds` and `c12_43L0_holds`; section "Known wording slips in comments" (emitted only
+  while `Remaining4`/`Remaining5` keep the old `c12_43L0` text and `C55/Defs.lean` the corrected one); audits with
+  their bold verdict lines (all six now have one); "Not yet audited: nothing in `build-all.sh`"; the directories
+  outside the build listed from the file system. README regenerated.
+- No Lean source or audit file edited. Sources still byte-identical to the 67-file rebuild (05:01 UTC); no rebuild.

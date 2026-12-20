@@ -1,0 +1,41 @@
+(A) Remaining5 fields: 28  Remaining6 fields: 27
+    Remaining6 names = Remaining5 names minus c12_43L0, same order: True
+    fields whose tokens differ: none
+    Remaining6 fields: c12_1, c12_9, c12_44, c12_15E, c12_16, c12_32, c12_34, c12_13, c12_37, c12_64, c12_65a, c12_65b, c12_67, c12_68, c12_69, c12_41, c12_58, c12_35, c12_40, c12_38, c12_46, c12_62, c12_63i, c12_39, c12_45, c12_55f, c12_55s
+    toRemaining5: 28 assignments; names in structure order: True; not as expected: none
+      special: [('c12_43L0', 'F12S.C43.c12_43L0_holds')]
+    in55: 6 assignments; names in structure order: True; not as expected: none
+      special: [('c12_43L0', 'F12S.C43.c12_43L0_holds'), ('c12_55n', 'F12S.C55.N.c12_55n_holds')]
+
+(B) sketch declarations: 21
+    scaled_q           theorem  Engines.lean    token-identical: True
+    zero_half_q        theorem  Engines.lean    token-identical: True
+    excl_I             theorem  ExclI.lean      token-identical: True
+    excl_H             theorem  ExclH.lean      token-identical: True
+    excl_both          theorem  ExclI.lean      token-identical: True
+    excl_IV_odd        theorem  ExclI.lean      token-identical: True
+    excl_IV_even       theorem  ExclH.lean      token-identical: True
+    ClassHyp           abbrev   StepsS1.lean    token-identical: True
+    piPart             def      StepsS1.lean    token-identical: True
+    steps12            theorem  StepsS1.lean    token-identical: True
+    c391               theorem  ClassesA.lean   token-identical: True
+    c418               theorem  ClassesA.lean   token-identical: True
+    c4116              theorem  ClassesA.lean   token-identical: True
+    c4216              theorem  ClassesA.lean   token-identical: True
+    c7                 theorem  ClassesA.lean   token-identical: True
+    c8                 theorem  ClassesB.lean   token-identical: True
+    c9odd              theorem  ClassesB.lean   token-identical: True
+    c9154              theorem  ClassesB.lean   token-identical: True
+    c9227              theorem  ClassesB.lean   token-identical: True
+    c9254              theorem  ClassesB.lean   token-identical: True
+    c12_43L0_holds     theorem  Final.lean      token-identical: True
+    identical: 21 of 21
+    new declarations in the package: X4gen, X5gen, bez_of_cop, c9154_of, c9254_of, ca_cop, ca_le_fact, ca_lt_fact, ca_minFac, ca_pi3, ca_pi4, ca_pi7, ca_pow_big, ca_pow_small, ca_sq_free, ca_v2_ne_one, center_quarter, cop12, cop2, cop3, cop6, decomp6, drift_u, e_ne1, excl_IV_even_gen, excl_IV_odd_gen, f_ge2, f_ge3, fact23, form4216, form9227, isGPb, isGPow2b, isPow2b, isPrimeN, left_q, longClassDigits, mSamples, nine_dvd, not3W, odd3pow, odd_of_cop, pairQ, piPart9, piPartB, piPart_dvd, piPart_mul, piPart_ndvd, pow3Wb, pow_dvd_piPart, right_q, s1_arith, s1_arith2, s1_cop, s1_core, s1_gdvd, s1_hex, s1_ndvd, s1_rel, seven_dvd_piPart, sizes, small_S, tabLb, tau_split, three_dvd_piPart, two_dvd_piPart, vpB, wallH, wallI, win_H_3, win_H_p, win_IV_even, win_IV_odd, window_H, x4gen_holds, x5gen_holds
+
+(C) scan (raw text, comments included; then the same words outside comments):
+    F12S/C43/ClassesB.lean: decide: lines [46, 80, 217, 256, 282, 320, 351]; occurrences outside comments: 7
+    F12S/C43/Engines.lean: decide: lines [33, 36, 51]; occurrences outside comments: 3
+    F12S/C43/ExclH.lean: decide: lines [42, 43]; occurrences outside comments: 4
+    F12S/C43/ExclI.lean: decide: lines [41, 70, 80, 81]; occurrences outside comments: 5
+    F12S/C43/ProbeC43.lean: decide: lines [126, 137]; occurrences outside comments: 2
+    F12S/Remaining6.lean: partial: lines [24]; occurrences outside comments: 0

@@ -1,0 +1,452 @@
+F12S.C43.c12_43L0_holds : ∀ (m x Q : ℕ) (A τ : ℤ),
+  10200000000 ≤ m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          F12S.Rel m x (F12S.gN m x) Q A τ →
+            (↑Q).gcd A = 1 →
+              (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ElevenT → F12S.Long (m + 1) x → F12S.C55.TabL (F12S.gN m x) Q τ.natAbs m
+F12S.Remaining6.toRemaining5 : F12S.Remaining6 → F12S.Remaining5
+F12S.Remaining6.in55 : F12S.Remaining6 → F12S.C55.In55
+F12S.conj12_of_remaining6 : F12S.Remaining6 → Niceness.conj12
+F12S.C43.scaled_q : ∀ (m X q D g H B t s v c : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          0 < q →
+            q * X = m * B + g * t →
+              g * t * (s - 1) + 2 * B = g * H * v →
+                s % 2 = 1 →
+                  q * D % 2 = 1 →
+                    2 ∣ v →
+                      5 ≤ c →
+                        c % 2 = 1 →
+                          2 * (c + 2) ^ 2 ≤ H →
+                            2 * |t| * (m + 1) ≤ c * m →
+                              ¬H ∣ t * q * D →
+                                ∃ r,
+                                  1 ≤ r ∧
+                                    r ≤ c ∧
+                                      r % 2 = 1 ∧
+                                        (Lumen.Wall.digit m X (Lumen.Wall.left s q D r) =
+                                            Lumen.Wall.digit m X (Lumen.Wall.right s q D r) ∨
+                                          Lumen.Wall.digit m X (Lumen.Wall.left s q D (3 * r)) =
+                                            Lumen.Wall.digit m X (Lumen.Wall.right s q D (3 * r)))
+F12S.C43.zero_half_q : ∀ (m X q D g H B t s v : ℤ),
+  0 < m →
+    m = g * D * H →
+      q * X = m * B + g * t →
+        g * t * (s - 1) + 2 * B = g * H * v →
+          s % 2 = 1 →
+            q * D % 2 = 1 →
+              2 ∣ v →
+                H ∣ t * q * D →
+                  2 * |Lumen.Wall.drift m D (g * t)| < Lumen.Wall.scale m →
+                    Lumen.Wall.digit m X (Lumen.Wall.left s q D 1) = Lumen.Wall.digit m X (Lumen.Wall.right s q D 1) ∨
+                      Lumen.Wall.digit m X (Lumen.Wall.right s q D 1) = Lumen.Wall.digit m X (Lumen.Wall.right s q D 3)
+F12S.C43.excl_I : ∀ (m x Q g D N₀ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * N₀ →
+              0 < D →
+                0 < g →
+                  1 ≤ u →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      N₀.Coprime (2 * u) →
+                        2 * (4 * u + 3) ^ 2 ≤ N₀ → 500 * (N₀ + 6 * (4 * u + 1) * Q * D) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_H : ∀ (m x Q g D N₀ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * N₀ →
+              0 < D →
+                0 < g →
+                  2 ≤ u →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      Q * D % 2 = 1 →
+                        N₀.Coprime u →
+                          2 * (2 * u + 3) ^ 2 ≤ N₀ →
+                            500 * (N₀ + 3 * (2 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_both : ∀ (m x Q g D N₀ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * N₀ →
+              0 < D →
+                0 < g →
+                  2 ≤ u →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      Q * D % 2 = 1 →
+                        N₀.Coprime (2 * u) →
+                          2 * (4 * u + 3) ^ 2 ≤ N₀ →
+                            1000 * (6 * (4 * u + 1) * Q * D + 1) + 500 * N₀ < 98 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_IV_odd : ∀ (m x Q g D N₁ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * (4 * N₁) →
+              0 < D →
+                0 < g →
+                  u % 4 = 2 →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      A % 2 = 1 →
+                        N₁.Coprime (2 * u) →
+                          2 * (4 * u + 3) ^ 2 ≤ 4 * N₁ →
+                            500 * (N₁ + 6 * (4 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_IV_odd_gen : ∀ (m x Q g D N₁ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * (4 * N₁) →
+              0 < D →
+                0 < g →
+                  u % 4 = 2 →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      A % 2 = 1 →
+                        N₁.Coprime (u / 2) →
+                          2 * (4 * u + 3) ^ 2 ≤ 4 * N₁ →
+                            500 * (N₁ + 6 * (4 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_IV_even : ∀ (m x Q g D N₁ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * (4 * N₁) →
+              0 < D →
+                0 < g →
+                  u % 4 = 2 →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      A % 2 = 0 →
+                        Q * D % 2 = 1 →
+                          N₁.Coprime (2 * u) →
+                            2 * (2 * u + 3) ^ 2 ≤ 4 * N₁ →
+                              500 * (2 * N₁ + 3 * (2 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_IV_even_gen : ∀ (m x Q g D N₁ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * (4 * N₁) →
+              0 < D →
+                0 < g →
+                  u % 4 = 2 →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      A % 2 = 0 →
+                        Q * D % 2 = 1 →
+                          N₁.Coprime (u / 2) →
+                            2 * (2 * u + 3) ^ 2 ≤ 4 * N₁ →
+                              500 * (2 * N₁ + 3 * (2 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.center_quarter : ∀ (a t z w N A : ℤ),
+  0 < N → A % 2 = 1 → t * z = 1 + 2 * N * w → ∃ k v, a ≤ k ∧ k < a + N ∧ 2 * t * (2 * k - 1) + 2 * A = 4 * N * v
+@F12S.C43.steps12 : ∀ {m x Q : ℕ} {A τ : ℤ} {g0 Q0 T0 u hb : ℕ},
+  (g0, Q0, T0) ∈ F12S.ElevenT →
+    T0 = g0 * u →
+      2 * (4 * u + 3) ^ 2 ≤ hb + 1 ∧ 135 * (4 * u + 1) * Q0 ≤ 2 * g0 * hb →
+        F12S.C43.ClassHyp m x Q A τ g0 Q0 T0 →
+          F12S.C43.piPart g0 m ≤ 10 ∧ Nat.Prime (m / F12S.C43.piPart g0 m) ∨
+            110 ≤ F12S.C43.piPart g0 m ∧ m / F12S.C43.piPart g0 m ≤ hb
+@F12S.C43.c391 : ∀ {m x Q : ℕ} {A τ : ℤ}, F12S.C43.ClassHyp m x Q A τ 3 1 9 → F12S.IsGP 3 m ∨ F12S.Next.IsGPow2 3 m
+@F12S.C43.c418 : ∀ {m x Q : ℕ} {A τ : ℤ},
+  F12S.C43.ClassHyp m x Q A τ 4 1 8 → F12S.IsGP 4 m ∨ F12S.IsGP 8 m ∨ F12S.IsPow2 m
+@F12S.C43.c4116 : ∀ {m x Q : ℕ} {A τ : ℤ}, F12S.C43.ClassHyp m x Q A τ 4 1 16 → F12S.IsGP 4 m
+@F12S.C43.c4216 : ∀ {m x Q : ℕ} {A τ : ℤ},
+  F12S.C43.ClassHyp m x Q A τ 4 2 16 →
+    F12S.IsGP 4 m ∨ F12S.IsGP 8 m ∨ ∃ e H, 4 ≤ e ∧ H % 2 = 1 ∧ H ≤ 2177 ∧ m = 2 ^ e * H
+@F12S.C43.c7 : ∀ {m x Q : ℕ} {A τ : ℤ}, F12S.C43.ClassHyp m x Q A τ 7 1 49 → F12S.Next.IsGPow2 7 m
+@F12S.C43.c8 : ∀ {m x Q : ℕ} {A τ : ℤ}, F12S.C43.ClassHyp m x Q A τ 8 1 64 → False
+@F12S.C43.c9odd : ∀ {m x Q Q0 : ℕ} {A τ : ℤ},
+  Q0 = 1 ∨ Q0 = 3 → F12S.C43.ClassHyp m x Q A τ 9 Q0 27 → F12S.Next.IsGPow2 9 m ∨ F12S.C55.Pow3W m 2688 fun f x => 3 ≤ f
+@F12S.C43.c9154 : ∀ {m x Q : ℕ} {A τ : ℤ},
+  F12S.C43.ClassHyp m x Q A τ 9 1 54 → F12S.C55.Pow3W m 10560 fun f W => 4 ∣ W ∨ W % 2 = 1 ∧ 3 ≤ f
+@F12S.C43.c9227 : ∀ {m x Q : ℕ} {A τ : ℤ},
+  F12S.C43.ClassHyp m x Q A τ 9 2 27 →
+    F12S.IsGP 9 m ∨ ∃ e f H, 2 ≤ f ∧ (e, f) ≠ (0, 2) ∧ H.Coprime 6 ∧ H ≤ 2688 ∧ m = 2 ^ e * 3 ^ f * H
+@F12S.C43.c9254 : ∀ {m x Q : ℕ} {A τ : ℤ},
+  F12S.C43.ClassHyp m x Q A τ 9 2 54 → F12S.IsGP 9 m ∨ F12S.C55.Pow3W m 10560 fun f W => 4 ∣ W ∨ W % 2 = 1 ∧ 3 ≤ f
+F12S.C70.not_long_of_window : ∀ (m x : ℕ),
+  16000000 < m → 1 ≤ x → x < m → F12S.C70.Window (↑m) (↑x ^ 3) → ¬F12S.Long (m + 1) x
+F12S.C57.center_half : ∀ (a t z w H C : ℤ), 0 < H → t * z = 1 + H * w → ∃ k v, a ≤ k ∧ k < a + H ∧ t * k + C = H * v
+F12S.C57.half_bound : ∀ (a k D c H m : ℤ),
+  0 < D →
+    D % 2 = 1 →
+      c % 2 = 1 →
+        a + (3 * c * D - 1) / 2 ≤ k →
+          k < a + (3 * c * D - 1) / 2 + H →
+            500 * (H + 3 * c * D + 1) < 49 * m →
+              ∀ (u : ℤ),
+                1 ≤ u →
+                  u ≤ 3 * c →
+                    u % 2 = 1 →
+                      a ≤ Lumen.Wall.left (2 * k + 1) 1 D u ∧
+                        Lumen.Wall.left (2 * k + 1) 1 D u < Lumen.Wall.right (2 * k + 1) 1 D u ∧
+                          500 * (Lumen.Wall.right (2 * k + 1) 1 D u - a) < 49 * m
+F12S.C57.small_drift : ∀ (m D g H t c : ℤ),
+  m = g * D * H →
+    0 < D → 0 < g → 0 < m → c < H → 2 * |t| * (m + 1) ≤ c * m → 2 * |Lumen.Wall.drift m D (g * t)| < Lumen.Wall.scale m
+Lumen.ThreeResiduals.center : ∀ (a t z w H C : ℤ),
+  0 < H → 2 * t * z = 1 + H * w → ∃ k v, a ≤ k ∧ k < a + H ∧ t * (2 * k - 1) + C = H * v
+Lumen.ThreeResiduals.nonzero : ∀ (m X q D g H B t s v c : ℤ),
+  m = g * D * H →
+    0 < D →
+      0 < g →
+        0 < m →
+          q * X = m * B + g * t →
+            g * t * (s - 1) + 2 * B = g * H * v →
+              2 ∣ s →
+                5 ≤ c →
+                  c % 2 = 1 →
+                    2 * (c + 2) ^ 2 ≤ H →
+                      4 * |t| * (m + 1) ≤ c * m →
+                        ¬H ∣ 4 * t * q * D →
+                          ∃ r,
+                            1 ≤ r ∧
+                              r ≤ c ∧
+                                (Lumen.Wall.digit m X (Lumen.Wall.left s q D (2 * r)) =
+                                    Lumen.Wall.digit m X (Lumen.Wall.right s q D (2 * r)) ∨
+                                  Lumen.Wall.digit m X (Lumen.Wall.left s q D (6 * r)) =
+                                    Lumen.Wall.digit m X (Lumen.Wall.right s q D (6 * r)))
+Lumen.ThreeResiduals.zero : ∀ (m X q D g H B t s v : ℤ),
+  0 < m →
+    m = g * D * H →
+      q * X = m * B + g * t →
+        g * t * (s - 1) + 2 * B = g * H * v →
+          2 ∣ s →
+            H ∣ 4 * t * q * D →
+              2 * |2 * Lumen.Wall.drift m D (g * t)| < Lumen.Wall.scale m →
+                Lumen.Wall.digit m X (Lumen.Wall.left s q D 2) = Lumen.Wall.digit m X (Lumen.Wall.right s q D 2) ∨
+                  Lumen.Wall.digit m X (Lumen.Wall.right s q D 2) = Lumen.Wall.digit m X (Lumen.Wall.right s q D 6)
+Lumen.SixClasses.scale_choice : ∀ (H a c : ℤ),
+  5 ≤ c →
+    c % 2 = 1 → 2 * (c + 2) ^ 2 ≤ H → ¬H ∣ a → ∃ r, 1 ≤ r ∧ r ≤ c ∧ r % 2 = 1 ∧ Lumen.Wall.far H (r ^ 2 * a) (c * r)
+Lumen.Wall.criterion : ∀ (m X q D N ζ τ s t i j n p : ℤ),
+  0 < m →
+    m = D * N →
+      q * X = m * ζ + τ →
+        τ * (s - 1) + 2 * ζ = N * t →
+          Lumen.Wall.parity s q D t →
+            i % 2 = s % 2 →
+              j % 2 = s % 2 →
+                0 ≤ i →
+                  0 ≤ j →
+                    2 * n = j - i →
+                      2 * p = i + j →
+                        Lumen.Wall.far (Lumen.Wall.scale m)
+                            (Lumen.Wall.omegaNum m q D τ n p - m ^ 3 * Lumen.Wall.halfTerm m q D ζ τ s t n p)
+                            (p * |Lumen.Wall.drift m D τ|) →
+                          Lumen.Wall.digit m X (Lumen.Wall.left s q D i) =
+                              Lumen.Wall.digit m X (Lumen.Wall.right s q D i) ∨
+                            Lumen.Wall.digit m X (Lumen.Wall.left s q D j) =
+                              Lumen.Wall.digit m X (Lumen.Wall.right s q D j)
+Lumen.Wall.pair_raw : ∀ (m X q D N ζ τ s t j : ℤ),
+  m = D * N →
+    q * X = m * ζ + τ →
+      τ * (s - 1) + 2 * ζ = N * t →
+        Lumen.Wall.parity s q D t →
+          j % 2 = s % 2 →
+            ∃ v,
+              Lumen.Wall.raw m X (Lumen.Wall.right s q D j) =
+                Lumen.Wall.raw m X (Lumen.Wall.left s q D j) + j * Lumen.Wall.drift m D τ +
+                  Lumen.Wall.scale m * ((m + 1) * v)
+'F12S.C43.c12_43L0_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.scaled_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.zero_half_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.excl_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.excl_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.excl_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.excl_IV_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.excl_IV_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.excl_IV_odd_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.excl_IV_even_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.center_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.window_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.wallI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.wallH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.steps12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.s1_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c391' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c418' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c4116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c4216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c9odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c9154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c9227' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C43.c9254' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining6.toRemaining5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Remaining6.in55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining6' depends on axioms: [propext, Classical.choice, Quot.sound]
+def F12S.C43.piPart : ℕ → ℕ → ℕ :=
+fun g m =>
+  (2 ^ m.factorization 2 * if g = 3 ∨ g = 9 then 3 ^ m.factorization 3 else 1) *
+    if g = 7 then 7 ^ m.factorization 7 else 1
+@[reducible] def F12S.C43.ClassHyp : ℕ → ℕ → ℕ → ℤ → ℤ → ℕ → ℕ → ℕ → Prop :=
+fun m x Q A τ g0 Q0 T0 =>
+  10200000000 ≤ m ∧
+    F12S.Adm m ∧
+      1 ≤ x ∧
+        x < m ∧
+          F12S.Rel m x (F12S.gN m x) Q A τ ∧
+            (↑Q).gcd A = 1 ∧ F12S.Long (m + 1) x ∧ F12S.gN m x = g0 ∧ Q = Q0 ∧ τ.natAbs = T0
+def F12S.C55.TabL : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun g Q T m =>
+  (g, Q, T) = (3, 1, 9) ∧ (F12S.IsGP 3 m ∨ F12S.Next.IsGPow2 3 m) ∨
+    (g, Q, T) = (4, 1, 8) ∧ (F12S.IsGP 4 m ∨ F12S.IsGP 8 m ∨ F12S.IsPow2 m) ∨
+      (g, Q, T) = (4, 1, 16) ∧ F12S.IsGP 4 m ∨
+        (g, Q, T) = (4, 2, 16) ∧ (F12S.IsGP 4 m ∨ F12S.IsGP 8 m ∨ ∃ e H, 4 ≤ e ∧ H % 2 = 1 ∧ H ≤ 2177 ∧ m = 2 ^ e * H) ∨
+          (g, Q, T) = (7, 1, 49) ∧ F12S.Next.IsGPow2 7 m ∨
+            ((g, Q, T) = (9, 1, 27) ∨ (g, Q, T) = (9, 3, 27)) ∧
+                (F12S.Next.IsGPow2 9 m ∨ F12S.C55.Pow3W m 2688 fun f x => 3 ≤ f) ∨
+              ((g, Q, T) = (9, 1, 54) ∧ F12S.C55.Pow3W m 10560 fun f W => 4 ∣ W ∨ W % 2 = 1 ∧ 3 ≤ f) ∨
+                (g, Q, T) = (9, 2, 27) ∧
+                    (F12S.IsGP 9 m ∨
+                      ∃ e f H, 2 ≤ f ∧ (e, f) ≠ (0, 2) ∧ H.Coprime 6 ∧ H ≤ 2688 ∧ m = 2 ^ e * 3 ^ f * H) ∨
+                  (g, Q, T) = (9, 2, 54) ∧ (F12S.IsGP 9 m ∨ F12S.C55.Pow3W m 10560 fun f W => 4 ∣ W ∨ W % 2 = 1 ∧ 3 ≤ f)
+def F12S.C55.Pow3W : ℕ → ℕ → (ℕ → ℕ → Prop) → Prop :=
+fun m B c => ∃ f W, ¬3 ∣ W ∧ W ≤ B ∧ c f W ∧ m = 3 ^ f * W
+def F12S.IsGP : ℕ → ℕ → Prop :=
+fun G m => ∃ P, Nat.Prime P ∧ m = G * P
+def F12S.Next.IsGPow2 : ℕ → ℕ → Prop :=
+fun G m => ∃ i, m = G * 2 ^ i
+def F12S.IsPow2 : ℕ → Prop :=
+fun m => ∃ i, m = 2 ^ i
+def F12S.Adm : ℕ → Prop :=
+fun m => ¬5 ∣ m ∧ m % 4 ≠ 2
+def F12S.Rel : ℕ → ℕ → ℕ → ℕ → ℤ → ℤ → Prop :=
+fun m x g Q A τ => ↑Q * ↑x ^ 3 = ↑g * ↑m * A + τ
+def F12S.gN : ℕ → ℕ → ℕ :=
+fun m x => m.gcd (x ^ 2)
+def F12S.ElevenT : List (ℕ × ℕ × ℕ) :=
+[(3, 1, 9), (4, 1, 8), (4, 1, 16), (4, 2, 16), (7, 1, 49), (8, 1, 64), (9, 1, 27), (9, 1, 54), (9, 2, 27), (9, 2, 54),
+  (9, 3, 27)]
+def F12S.Long : ℕ → ℕ → Prop :=
+fun b x => F12S.JGe b x (F12S.bar (b - 1)) ∨ F12S.KGe b x (F12S.bar (b - 1))
+def F12S.C70.Window : ℤ → ℤ → Prop :=
+fun m X => ∀ (a : ℤ), ∃ i j, a ≤ i ∧ i < j ∧ 500 * (j - a) < 49 * m ∧ F12S.C70.lab m X i = F12S.C70.lab m X j
+theorem F12S.C43.excl_IV_odd : ∀ (m x Q g D N₁ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * (4 * N₁) →
+              0 < D →
+                0 < g →
+                  u % 4 = 2 →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      A % 2 = 1 →
+                        N₁.Coprime (2 * u) →
+                          2 * (4 * u + 3) ^ 2 ≤ 4 * N₁ →
+                            500 * (N₁ + 6 * (4 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x :=
+fun m x Q g D N₁ u A e hm h1 hx he hQ hmD hD hg hu4 hR hA hcop hN hW =>
+  F12S.C43.excl_IV_odd_gen m x Q g D N₁ u A e hm h1 hx he hQ hmD hD hg hu4 hR hA
+    (Nat.Coprime.coprime_dvd_right
+      (Exists.intro 4 (Decidable.byContradiction fun a => F12S.C43.excl_IV_odd._proof_1_1 m x Q g D N₁ u A e hu4 a))
+      hcop)
+    hN hW
+theorem F12S.C43.excl_IV_even : ∀ (m x Q g D N₁ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * (4 * N₁) →
+              0 < D →
+                0 < g →
+                  u % 4 = 2 →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      A % 2 = 0 →
+                        Q * D % 2 = 1 →
+                          N₁.Coprime (2 * u) →
+                            2 * (2 * u + 3) ^ 2 ≤ 4 * N₁ →
+                              500 * (2 * N₁ + 3 * (2 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x :=
+fun m x Q g D N₁ u A e hm h1 hx he hQ hmD hD hg hu4 hR hA hQD hcop hN hW =>
+  F12S.C43.excl_IV_even_gen m x Q g D N₁ u A e hm h1 hx he hQ hmD hD hg hu4 hR hA hQD
+    (Nat.Coprime.coprime_dvd_right
+      (Exists.intro 4 (Decidable.byContradiction fun a => F12S.C43.excl_IV_even._proof_1_1 m x Q g D N₁ u A e hu4 a))
+      hcop)
+    hN hW
+theorem F12S.C43.c9154 : ∀ {m x Q : ℕ} {A τ : ℤ},
+  F12S.C43.ClassHyp m x Q A τ 9 1 54 → F12S.C55.Pow3W m 10560 fun f W => 4 ∣ W ∨ W % 2 = 1 ∧ 3 ≤ f :=
+fun {m x Q} {A τ} h => F12S.C43.c9154_of F12S.C43.x4gen_holds F12S.C43.x5gen_holds h
+theorem F12S.C43.c9254 : ∀ {m x Q : ℕ} {A τ : ℤ},
+  F12S.C43.ClassHyp m x Q A τ 9 2 54 → F12S.IsGP 9 m ∨ F12S.C55.Pow3W m 10560 fun f W => 4 ∣ W ∨ W % 2 = 1 ∧ 3 ≤ f :=
+fun {m x Q} {A τ} h => F12S.C43.c9254_of F12S.C43.x4gen_holds h
+theorem F12S.conj12_of_remaining6 : F12S.Remaining6 → Niceness.conj12 :=
+fun R => F12S.conj12_of_remaining5 (F12S.Remaining6.toRemaining5 R)
+Remaining6 fields (27): [c12_1,
+ c12_9,
+ c12_44,
+ c12_15E,
+ c12_16,
+ c12_32,
+ c12_34,
+ c12_13,
+ c12_37,
+ c12_64,
+ c12_65a,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_41,
+ c12_58,
+ c12_35,
+ c12_40,
+ c12_38,
+ c12_46,
+ c12_62,
+ c12_63i,
+ c12_39,
+ c12_45,
+ c12_55f,
+ c12_55s]
+Remaining5 fields (28): [c12_1,
+ c12_9,
+ c12_44,
+ c12_15E,
+ c12_16,
+ c12_32,
+ c12_34,
+ c12_13,
+ c12_37,
+ c12_64,
+ c12_65a,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_41,
+ c12_58,
+ c12_35,
+ c12_40,
+ c12_38,
+ c12_46,
+ c12_62,
+ c12_63i,
+ c12_43L0,
+ c12_39,
+ c12_45,
+ c12_55f,
+ c12_55s]
+Remaining6 = Remaining5 minus c12_43L0 (in order): true
+every Remaining6 field Expr-equal to Remaining5's: true
+c12_43L0_holds: type == In55.c12_43L0: true; type == Remaining5.c12_43L0: true
+F12S.Remaining6.toRemaining5: F12S.Remaining5.mk applied to exactly the expected projections/theorems (28 args): true
+F12S.Remaining6.in55: F12S.C55.In55.mk applied to exactly the expected projections/theorems (6 args): true
+conj12_of_remaining6 := fun R => F12S.conj12_of_remaining5 (F12S.Remaining6.toRemaining5 R)
+ALL-EXPR-EQUAL: true

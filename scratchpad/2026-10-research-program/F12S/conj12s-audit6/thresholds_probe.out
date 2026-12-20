@@ -1,0 +1,30 @@
+(1)+(2) per class: u, engine c=4u+1, engine threshold T_e = max(2(4u+3)^2-1, ceil(135(4u+1)Q/(2g))),
+        XII16 r0, N_min, H*, H** (Prop L′), ratio H**/(T_e+1), hb passed, hbnd holds for hb
+  (3, 1, 9): u=3 c=13 T_e=449 (design form 449.0) r0=37 N_min=2888 H*=8200.0 H**=962 ratio=2.14 hb=449 hbnd=True
+  (4, 1, 8): u=2 c=9 T_e=241 (design form 241.0) r0=33 N_min=2312 H*=5505.0 H**=577 ratio=2.38 hb=241 hbnd=True
+  (4, 1, 16): u=4 c=17 T_e=721 (design form 721.0) r0=65 N_min=8712 H*=10785.0 H**=2177 ratio=3.02 hb=721 hbnd=True
+  (4, 2, 16): u=4 c=17 T_e=721 (design form 721.0) r0=65 N_min=8712 H*=21510.0 H**=2177 ratio=3.02 hb=2177 hbnd=True table bound 2177
+  (7, 1, 49): u=7 c=29 T_e=1921 (design form 1921.0) r0=197 N_min=78408 H*=18634.3 H**=11201 ratio=5.83 hb=1921 hbnd=True
+  (8, 1, 64): u=8 c=33 T_e=2449 (design form 2449.0) r0=257 N_min=133128 H*=21262.5 H**=16640 ratio=6.79 hb=None hbnd=None
+  (9, 1, 27): u=3 c=13 T_e=449 (design form 449.0) r0=109 N_min=24200 H*=8053.3 H**=2688 ratio=5.97 hb=2688 hbnd=True table bound 2688
+  (9, 1, 54): u=6 c=25 T_e=1457 (design form 1457.0) r0=217 N_min=95048 H*=15973.3 H**=10560 ratio=7.24 hb=10560 hbnd=True table bound 10560
+  (9, 2, 27): u=3 c=13 T_e=449 (design form 449.0) r0=109 N_min=24200 H*=16046.7 H**=2688 ratio=5.97 hb=2688 hbnd=True table bound 2688
+  (9, 2, 54): u=6 c=25 T_e=1457 (design form 1457.0) r0=217 N_min=95048 H*=31886.7 H**=10560 ratio=7.24 hb=10560 hbnd=True table bound 10560
+  (9, 3, 27): u=3 c=13 T_e=449 (design form 449.0) r0=109 N_min=24200 H*=24040.0 H**=2688 ratio=5.97 hb=2688 hbnd=True table bound 2688
+
+(3) tight lines of the proof (Lean inequalities, at their corners)
+  s1 heavy (3, 1, 9) gk=111 H=450: 500(H+6cQk)=1668000 < 49gkH=2447550: True (0.6815)
+  worst ratio over listed corners: 0.6815
+  hbnd-extreme hb=241: 500(H+6cQk)=1299222.2 vs 49SH=1304380: True
+  hbnd-extreme hb=449: 500(H+6cQk)=2420111.1 vs 49SH=2425500: True
+  hbnd-extreme hb=2177: 500(H+6cQk)=11732111.1 vs 49SH=11739420: True
+  s1_arith corner sigma=12 N=4000 X=108: 2324000 < 2352000 True
+  s1_arith2 corner sigma=11 H=10^6 X=981: 502943000 < 539000000
+  middle band: H >= ceil(1.02e10/109) = 93577982
+
+(4) ProbeC43 twin: scaled_q / zero_half_q conclusions at small instances, and a random-X control
+  scaled_q guard, true X: 60/60 instances with an equal pair
+  zero_half_q guard, true X: 24/24
+  control (random X), trial 0: scaled 1/60, zero 0/24
+  control (random X), trial 1: scaled 0/60, zero 0/24
+  control (random X), trial 2: scaled 0/60, zero 0/24

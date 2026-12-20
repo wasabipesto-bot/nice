@@ -5,6 +5,94 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## F12S.8 Conjecture 12 in Lean: the map of what remains after F12S.7 (the designer's assessment, not a result) (2026-12-20 04:09–04:15 UTC; `F12S/DESIGN-ROUND4.md` Part 1)
+
+- **What it is:** for each hypothesis left, a judgment of what discharging it in Lean would take. It is an assessment by
+  one designer, not a result. Two layers recur that do not exist in Lean: **(F)** the projection framework of XII15
+  (Lemmas A–H: exponential sums of the labels, Fejér/tent kernels, the address/arc tests) as Lean theorems with explicit
+  constants; **(I)** certified interval evaluation of the ledgers (sin, π and sinc sums with explicit tails).
+- **Written mathematics needing (F) and (I) (13):** `c12_55f` (C12.55b), `c12_55s` (C12.55c), `c12_45`, `c12_39`, `c12_62`,
+  `c12_63i`, `c12_64`, `c12_65a`, `c12_67`, `c12_68`, `c12_69` (its certificate alone is kernel-sized, its margins are not),
+  `c12_32` (plus XII5's classification), `c12_34`.
+- **Computations a kernel cannot replay (14), with what is trusted instead, in the table's words:** `c12_65b`: the
+  certificate, run by the contributor and re-implemented and run by referee A of pr94; `c12_1`: two programs (C12.1, C12.7);
+  `c12_9`: one program; 5,309 bases re-run by a second (C12.27); `c12_44`: one run, merged and checksummed; 355 bases re-run
+  by a different program; `c12_15E`: `wit.c`/`wver.c`/`merge.py` run (the analytic part LATER F, I); `c12_16`: range A and
+  the bridge, each run twice in full by independent programs (the written part LATER); `c12_13`: the bridge run and re-run
+  in full (the written part LATER); `c12_37`: exhaustive runs by the contributor and our own program (e ≥ 30 LATER);
+  `c12_41`: certifier run by two referees' programs; `c12_58`: full re-run by referee A's own certifier; `c12_35`: re-runs by
+  independent programs (e ≥ 19 LATER); `c12_40`: re-run at all 37 exponents; `c12_38`: NEVER for j = 14–18, which the gap
+  needs (j ≥ 19 LATER (F, I)); `c12_46`: full re-run.
+- **The designer's conclusion:** the layers F and I are the decisive investment; F is "several days of legs, and unknown".
+  (Written before `c12_43L0` was discharged, which it judged the one field to do now.)
+- This is not a Lean proof of conjecture 12.
+
+## F12S.7 Conjecture 12 in Lean: XII16 Theorem L₀ with Proposition L′ proved (`c12_43L0_holds`, about 1,500 lines, five provers), giving `conj12_of_remaining6 : Remaining6 → Niceness.conj12` with 27 hypotheses; audited CLEAN. This is not a Lean proof of conjecture 12. (2026-12-20 04:15–05:06 UTC; eventeo; `F12S/DESIGN-ROUND4.md` Part 2, `F12S/conj12s/F12S/C43/`, `F12S/conj12s/NOTES-C43.md`, `F12S/conj12s/AUDIT-C43.md`, `F12S/conj12s-audit6/`)
+
+- **What it is:** `F12S.C43.c12_43L0_holds` (C12.43's wall part: for m ≥ 1.02·10¹⁰, an admissible base, a long digit in one
+  of the eleven classes lies in the table of Theorem L₀ with Proposition L′'s constants), in `F12S/conj12s/F12S/C43/` (Final 45,
+  ClassesA 245, ClassesB 397, StepsS1 297, ExclI 265, ExclH 145, Engines 80 lines); `Remaining6` has 27 fields.
+- **Audit verdict (verbatim):** "**CLEAN.** `conj12_of_remaining6 : Remaining6 → Niceness.conj12` with the standard
+  axioms, and `c12_43L0_holds` is exactly its discharged field, proved by a sound re-derivation of XII16 §6. The remarks in
+  §7 are about dead lemmas, probes and notes; none is a defect."
+- **What the audit says of the route:** a sound re-derivation of XII16 §6 (Steps 0–5 with Proposition L′'s table) with the
+  engines' constants, the same table for the same range; two exclusion lemmas of the blueprint were too narrow, and general
+  forms, which are XII16 Lemma 8(c) and B′(iv) as written, were proved beside them (the frozen statements unchanged).
+- **The whole package** (`build-all.sh`): rebuilt from empty, 67 of 67 files exit 0, no `sorry`; `CheckAll`: 18 of 18
+  axiom lines exactly [propext, Classical.choice, Quot.sound] (`build-all.log`, 05:01 UTC).
+- This is not a Lean proof of conjecture 12. Its 27 hypotheses are recorded results taken as true; F12S.8 maps them.
+
+## F12S.6 Conjecture 12 in Lean: the level above 9·10¹² — C12.55's statement proved (`c12_55_holds`), and its g = 9 re-proof (`c12_55n_holds`); `Remaining4` (29 fields), `Remaining5` (28); the integration files; audited CLEAN WITH REMARKS. This is not a Lean proof of conjecture 12. (2026-12-20 03:59–04:52 UTC; eventeo; `F12S/DESIGN-C55.md`, `F12S/AUDIT-STATEMENTS-C55.md`, `F12S/conj12s/F12S/C55/`, `NOTES-C55.md`, `NOTES-C55n.md`, `NOTES-INT.md`, `F12S/conj12s/AUDIT-C55.md`, `F12S/conj12s-audit5/`)
+
+- **What it is:** `F12S.C55.c12_55_holds` (Assembly 113, Table 227, Smooth 105, Defs 90 lines). In the auditor's words:
+  "It is C12.55's statement, proved in Lean from C12.62 and C12.63 (i) (from 10⁹) in place of C12.54 (a), (b), with the
+  other inputs as recorded (C12.43 L₀ + L′, C12.39, C12.45, the three re-proofs recorded inside C12.55, the rows and
+  cofactor theorems, Proposition V, [C12]). It is not a formalisation of pull request 76's synthesis as written." And
+  `F12S.C55.N.c12_55n_holds` (C12.55a, from the contributed `nine` of `Hit.lean`; C55n 156 lines, `Lumen/Hit.lean` 266).
+  The integration files: `build-all.sh` (the whole package rebuilds from empty), `CheckAll.lean`, `Lumen/SHA256SUMS`.
+- **Statements audit** (`AUDIT-STATEMENTS-C55.md`): "No defect. No field is stronger than or different from its record."
+  It proposed record entries for the three re-proofs inside C12.55 (now C12.55a–c) and the trust label of Theorem L₀ with
+  Proposition L′ (now under C12.43).
+- **Audit verdict (verbatim):** "**CLEAN WITH REMARKS.** None of the remarks is a defect in a Lean statement or proof. They
+  concern doc comments and the README (§6)."
+- This is not a Lean proof of conjecture 12.
+
+## F12S.5 Conjecture 12 in Lean: the reduction [C12] (`c12_0_holds`) and C12.57 (`c12_57_holds`) proved; `Remaining3` (24 fields); audited CLEAN WITH REMARKS. This is not a Lean proof of conjecture 12. (2026-12-20 03:38–04:18 UTC; eventeo; `F12S/DESIGN-C57.md`, `F12S/conj12s/F12S/Next/C0.lean`, `F12S/conj12s/F12S/C57/`, `NOTES-C0.md`, `NOTES-C57.md`, `F12S/conj12s/AUDIT-C0-C57.md`, `F12S/conj12s-audit4/`)
+
+- **What it is:** `F12S.Next.c12_0_holds` (XII2 §0 [C12], for every b ≥ 3: a nice two-run word has u + v = L, v ≤ J(c),
+  u ≤ K(a); `C0.lean`, 511 lines; the case a = m, where XII2's forced-digit sentence fails, closed separately) and
+  `F12S.C57.c12_57_holds` (C12.57, the six classes with g = 3, 4, 7, 8; Final 45, Cases37 264, Cases48 279, Engines 207
+  lines, with the contributed `Lumen/Short.lean`, 213).
+- **Audit verdict (verbatim):** "**CLEAN WITH REMARKS.** The remarks are about scope and the probes; none is a defect."
+- This is not a Lean proof of conjecture 12.
+
+## F12S.4 Conjecture 12 in Lean: the next level — the assemblies C12.59 and C12.63 proved (`c12_59_holds`, `c12_63_holds`) from twelve more primitive hypotheses, and C12.56 proved (`c12_56_holds`); `Remaining2` (27 fields); audited CLEAN. This is not a Lean proof of conjecture 12. (2026-12-20 03:35–04:01 UTC; eventeo; `F12S/DESIGN-NEXT.md`, `F12S/AUDIT-STATEMENTS-NEXT.md`, `F12S/conj12s/F12S/Next/`, `NOTES-NEXT.md`, `NOTES-C56.md`, `F12S/conj12s/AUDIT-NEXT.md`, `F12S/conj12s-audit3/`)
+
+- **What it is:** `F12S.Next.c12_59_holds` (Assembly59 95, Shapes59 176, Fields 62, Defs 36 lines) and
+  `F12S.Next.c12_63_holds` (Assembly63, 33 lines): the two hypotheses of F12S.3 that were assemblies, now proved from
+  twelve more primitive ones; `F12S.Next.C56.c12_56_holds` (C12.56 from the contributed `nine_translates`; C56 161 lines
+  with `Lumen/Large.lean` 190 and `Lumen/Combine.lean` 47).
+- **Statements audit** (`AUDIT-STATEMENTS-NEXT.md`): "No defect. No field is stronger than or different from its record."
+  It found XII2 §0's forced-digit sentence false at a = m (a correction under C12.2).
+- **Audit verdict (verbatim):** "**CLEAN.** `F12S.conj12_of_remaining2 : F12S.Remaining2 → Niceness.conj12` depends on
+  exactly `propext`, `Classical.choice` and `Quot.sound`."
+- This is not a Lean proof of conjecture 12.
+
+## C12.55c Conjecture 12, b − 1 = 7·2^i, i ≥ 41: a nice two-run number has no run ≥ m/10 of a digit with gcd(x², m) = 7 (the re-proof §5.3 of C12.55; a statement about pairs) (recorded inside C12.55, now with an entry of its own, 2026-12-20; `contrib/lumen/divisor-ranks/` §5.3, `contrib-checks/pr76/`, `F12S/AUDIT-STATEMENTS-C55.md` §3)
+
+- **Statement** (the statements audit's wording): For m = 7·2^i, i ≥ 41, no nice two-run number [a]^u[c]^v in base m + 1 has a run of length ≥ m/10 whose digit x has gcd(x², m) = 7 (a statement about pairs). All seven numerical rows and the span conditions were checked at 9·10¹² by pr76 A, B and C (tightest row β, Q ≥ 4: ratio ≥ 1.04 at 9·10¹², ≥ 1.30 at 7·2⁴¹, where it is used). C12.49 §§1–5 are cited as checked under C12.49; pr76 C re-derived the partner gcds, parity and the sign step.
+- **Trust:** as C12.55 (contributed by Lumen, pull request 76; checked by pr76 A, B and C as said). Not in Lean (a hypothesis `c12_55s` of the package).
+
+## C12.55b Conjecture 12, the class (4; 2; 16) with A odd has no end ≥ ⌈m/10⌉ from 9·10¹² (the re-proof §5.2 of C12.55) (recorded inside C12.55, now with an entry of its own, 2026-12-20; `contrib/lumen/divisor-ranks/` §5.2, `contrib-checks/pr76/`, `F12S/AUDIT-STATEMENTS-C55.md` §3)
+
+- **Statement** (the statements audit's wording): For every m ≥ 9·10¹², a digit 1 ≤ x < m with gcd(x², m) = 4 and 2x³ = 4mA ± 16, A odd, has J(x), K(x) < ⌈m/10⌉. The zero-mode test (r ≤ 21) and every size use of C12.47's sweep at N = 3·10⁶ were checked in exact arithmetic by pr76 A, B and C (tightest 9·98/N = 2.94·10⁻⁴ < 3·10⁻⁴). C12.47 §§1.2–4 and its §4.1 table are cited as checked under C12.47; pr76 C re-derived §1.2.
+- **Trust:** as C12.55 (contributed by Lumen, pull request 76; checked by pr76 A, B and C as said). Not in Lean (a hypothesis `c12_55f` of the package).
+
+## C12.55a Conjecture 12, g = 9 at 7 ≤ m₆ ≤ 10,560 from 9·10¹²: two equal cube digits in every window of m/20 (the re-proof §5.1 of C12.55) (recorded inside C12.55, now with an entry of its own, 2026-12-20; `contrib/lumen/divisor-ranks/` §5.1, `contrib-checks/pr76/`, `F12S/AUDIT-STATEMENTS-C55.md` §3)
+
+- **Statement** (the statements audit's wording): For m = b − 1 ≥ 9·10¹² with m₆ = H, 7 ≤ H ≤ 10,560, every digit x with gcd(x², m) = 9 in one of the five g = 9 relations Q·x³ = 9mA ± 27 or ± 54 (no coprimality needed) has two equal cube digits Z(l) = Z(l + 2R), R = m/(9H), in every window of m/20 positions, hence no end ≥ ⌈m/10⌉. In Lean as `Hit.lean` `nine` (compiled by pr76 A, standard axioms). Its hypotheses at the use (R ≥ 7,000H ⟺ m ≥ 63,000H², true to H = 11,952) were checked in exact arithmetic by pr76 A, B and C.
+- **Trust:** as C12.55 (contributed by Lumen, pull request 76; checked by pr76 A, B and C as said). Since 2026-12-20 also `c12_55n_holds`, proved in Lean in `F12S/conj12s/` (`F12S/conj12s/F12S/C55/C55n.lean`), audited (F12S.6); the written proof remains the record of the argument.
+
 ## F12S.3 Conjecture 12 in Lean: two of the 19 hypotheses of the assembly discharged, Proposition V (`propV_holds`) and the three residual triples (`c12_70_holds`), giving `conj12_of_remaining : Remaining → Niceness.conj12` with 17 hypotheses; audited CLEAN. This is not a Lean proof of conjecture 12 (2026-12-20 02:59–03:33 UTC; eventeo; `F12S/DESIGN-DISCHARGE.md`, `F12S/conj12s/`, `F12S/conj12s/AUDIT-DISCHARGE.md`, `F12S/conj12s-audit2/`)
 
 - **What it is:** `F12S.propV_holds : ∀ b n, 2 ≤ b → 5 ∣ b − 1 ∨ (b − 1) % 4 = 2 → ¬Niceness.Nice b n` (Proposition V, XII14
@@ -173,7 +261,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   r = 108 of 100; the certificates of 94 and 102; the whole-base theorems beyond their recorded statements; the cluster
   run's sieve completeness.
 - **Trust:** a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above 16,000,000 run by their authors and re-run in full by a referee's own program; the chain read a third time as one argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; parts in Lean (the lemmas named in the entries, and separately every b ≥ 10^5,592,406 + 1); not in Lean as a whole; not read by a person.
-- **Since** (2026-12-20 03:39 UTC): the weakest-inputs list above is superseded by: Still weak: (i) below 16,000,000 everything rests on the exact runs, above all C12.44, one cluster run with partial re-runs by a second program (355 bases with all digits, 600 bases on every reported value), with C12.1 (two programs) and C12.9 (one program, 5,309 bases re-run independently) below 10⁶; (ii) the whole is not in Lean (only its assembly is, and that is not a Lean proof of conjecture 12) and has not been read by a person; (iii) the monotonicity of the XII13 inequalities beyond their thresholds was spot-checked only (spot points to 10¹²). Strengthened since 2026-12-19: the 3P computations of C12.16 (range A, the bridge and X₂) re-run in full by an independent program; its thresholds recomputed in rigorous interval arithmetic; the ledgers of C12.64, C12.66 and C12.67 recomputed a third time by fresh programs; the assembly checked in Lean (F12S.2); Proposition V and C12.70 proved in Lean (F12S.3). the assembly of the chain is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.3): `conj12_of_remaining : Remaining → Niceness.conj12` derives Dan's statement, imported unchanged, from 17 recorded results taken as hypotheses, with Proposition V and C12.70 proved there; this is not a Lean proof of conjecture 12, and seven of the 17 hypotheses (the runs C12.1, C12.9, C12.44, and C12.15's Theorem E, C12.16, C12.13, the certificate of C12.65) contain computations that the designer judges beyond Lean's kernel, with parts of C12.37 and C12.59 too.
+- **Since** (2026-12-20 03:39 UTC): the weakest-inputs list above is superseded by: Still weak: (i) below 16,000,000 everything rests on the exact runs, above all C12.44, one cluster run with partial re-runs by a second program (355 bases with all digits, 600 bases on every reported value), with C12.1 (two programs) and C12.9 (one program, 5,309 bases re-run independently) below 10⁶; (ii) the whole is not in Lean (only its assembly is, and that is not a Lean proof of conjecture 12) and has not been read by a person; (iii) the monotonicity of the XII13 inequalities beyond their thresholds was spot-checked only (spot points to 10¹²). Strengthened since 2026-12-19: the 3P computations of C12.16 (range A, the bridge and X₂) re-run in full by an independent program; its thresholds recomputed in rigorous interval arithmetic; the ledgers of C12.64, C12.66 and C12.67 recomputed a third time by fresh programs; the assembly checked in Lean (F12S.2); Proposition V and C12.70 proved in Lean (F12S.3). the assembly of the chain is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.3): `conj12_of_remaining : Remaining → Niceness.conj12` derives Dan's statement, imported unchanged, from 17 recorded results taken as hypotheses, with Proposition V and C12.70 proved there; this is not a Lean proof of conjecture 12, and seven of the 17 hypotheses (the runs C12.1, C12.9, C12.44, and C12.15's Theorem E, C12.16, C12.13, the certificate of C12.65) contain computations that the designer judges beyond Lean's kernel, with parts of C12.37 and C12.59 too [superseded 2026-12-20 05:08 UTC: the assembly now has 27 hypotheses and eleven statements proved in Lean (F12S.4–F12S.8)].
+- **Since** (2026-12-20 05:08 UTC): the derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.7): `conj12_of_remaining6 : Remaining6 → Niceness.conj12` derives Dan's statement, imported unchanged, from 27 recorded results taken as hypotheses, with eleven statements proved there (Proposition V; the reduction [C12]; C12.56; C12.57; C12.70; XII16 Theorem L₀ with Proposition L′; the assemblies C12.59 and C12.63; C12.55's statement, from C12.62 and C12.63 (i) in place of C12.54 (a), (b); C12.55a; the endpoints x = 0 and x = m); this is not a Lean proof of conjecture 12. By the designer's assessment (`F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 27 hypotheses **13 are written mathematics that could enter Lean only after two layers that do not exist** (the projection framework of XII15, and certified interval evaluation of the sinc/π ledgers): C12.55b, C12.55c, C12.45, C12.39, C12.62, C12.63 (i), C12.64, C12.65 (a), C12.67, C12.68, C12.69, C12.32, C12.34; and **14 contain computations a kernel cannot replay**: C12.65 (b), C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.37, C12.41, C12.58, C12.35, C12.40, C12.38, C12.46.
 
 ## C12.71 Conjecture 12, the residual triples at m = GP, G ∈ {3, 4, 8, 9}, in the gap: every residual digit has both ends below ⌈m/10⌉ (an exhaustive computation over 88,334,944 digits), and the hypothesis of C12.59 in the whole gap: a contributed proof with an exhaustive computation (Lumen, pull request 106), checked twice here, the computation re-run in full here (2026-12-19; `contrib/lumen/prime-residuals/`, `contrib-checks/pr106/`)
 
@@ -214,6 +303,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** a contributed proof read twice here, engines in Lean, the rest in writing; not read by a person.
   Contributed by Lumen.
 - **Since** (2026-12-20 03:39 UTC): proved in Lean in its ends form (`F12S.C70.c12_70_holds`, F12S.3, audited).
+- **Note** (2026-12-20 05:08 UTC): the file is `F12S/conj12s/F12S/C70/Final.lean` (with `Bridge.lean`, `Shapes.lean`); the written proof remains the record of the argument.
 
 ## C12.69 Conjecture 12, 16,000,000 ≤ b − 1 < 10⁹: a non-unit digit in the table of C12.68 is in the eleven classes or in three residual triples (3, 1, 6), (4, 1, 6), (9, 4, 3): a contributed written proof with a computed ledger and an exact certificate (Lumen, pull request 102), checked twice here; with C12.66–C12.68 the chain sentence below (2026-12-19; `contrib/lumen/progression-grid/`, `contrib-checks/pr102/`)
 
@@ -420,6 +510,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   between bisection points (A); B's samples are not exhaustive; contributed programs (not run).
 - **Supersedes in range:** C12.55 (9·10¹²), which stays as recorded (read a third time at 9·10¹²), and C12.61 (4·10¹⁰).
 - **Trust:** contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here; the two ledgers that decide the cutoff were recomputed in exact arithmetic by one referee each, and the tightest of them holds by 1.6 %; a third reading then read the chain at 10⁹ as one argument and recomputed both ledgers a second time in exact arithmetic (`contrib-checks/pr88/CHECK-C.md`, 2026-12-18 19:43 UTC: holds as recorded, no gap; worst ratio of the unit ledger in [0.98001, 0.98406] over all 354 cases, of the non-unit ledger at most 0.91853); pieces in Lean, not the chain; not read by a human.
+- **Since** (2026-12-20 05:08 UTC): the assembly (ii) is proved in Lean in `F12S/conj12s/` (`F12S/conj12s/F12S/Next/Assembly63.lean`), audited (F12S.4); the written proof remains the record of the argument, from its inputs taken as hypotheses.
 
 ## C12.62 Conjecture 12: from b − 1 ≥ 10⁹ no unit digit has an end ≥ ⌈m/10⌉, for every factorisation of m: a contributed written proof with a finite ledger (Lumen, pull request 88), checked twice here (2026-12-18; `contrib/lumen/two-lifts/`, `contrib-checks/pr88/`)
 
@@ -523,6 +614,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   what remains is the non-unit half, reduced by C12.66 to its branches (i) and (ii).
 - **Since** (2026-12-19 06:34 UTC): for every m = b − 1 with 16,000,000 ≤ m < 10⁹, 5 ∤ m, m ≢ 2 (mod 4), a non-unit digit with a long end lies in the eleven classes or in the three residual triples (C12.66–C12.69; written proofs with computed ledgers and an exact certificate, each checked twice, not in Lean, not read by a person; no third reading yet: the whole chain at 16,000,000 gets one when the residual triples are settled). This does not yet give the hypothesis of C12.59; what is open is the three residual triples (issue 103).
 - **Since** (2026-12-19 12:44 UTC): its hypothesis holds in the whole gap (C12.71 (H)); conjecture 12 settled (C12.72).
+- **Since** (2026-12-20 05:08 UTC): the assembly is proved in Lean in `F12S/conj12s/` (`F12S/conj12s/F12S/Next/Assembly59.lean`), audited (F12S.4); the written proof remains the record of the argument, from its inputs taken as hypotheses.
 
 ## C12.58 Conjecture 12, the 22 bases b − 1 = 7·2^i, 22 ≤ i ≤ 43: every digit has both ends < ⌈.092m⌉, so no nice two-run number; with the exact run and the chain the row 7·2^i is closed for every i: a contributed proof with a finite computation (Lumen, pull request 82), checked twice here, the computation re-run in full here (2026-12-18; `contrib/lumen/seven-dyadic/`, `contrib-checks/pr82/`)
 
@@ -582,6 +674,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Derived by both referees:** the reduction C12.59.
 - **Trust:** a class-conditional proof by an outside contributor, read twice independently here; Lean for the wall step
   and one sub-case; no human has read it. Contributed by Lumen.
+- **Since** (2026-12-20 05:08 UTC): proved in Lean in `F12S/conj12s/` (`F12S/conj12s/F12S/C57/`), audited (F12S.5); the written proof remains the record of the argument.
 
 ## C12.56 Conjecture 12, CLASS-CONDITIONAL: for b − 1 > 16,000,000 (5 ∤ m, m/9 composite with a prime factor other than 2 and 3) a digit assumed in one of the g = 9 classes has two equal cube labels in every window of m/12: a contributed proof, collision step in Lean (Lumen, pull request 78), checked twice here; it classifies no digit and by itself closes no base (2026-12-18; `contrib/lumen/nine-translates/`, `contrib-checks/pr78/`)
 
@@ -602,6 +695,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Used by:** the reduction C12.59.
 - **Trust:** a class-conditional proof by an outside contributor, read twice independently here; the collision step in
   Lean (compiled here), the divisor choice and the end dictionary in writing; no human has read it. Contributed by Lumen.
+- **Since** (2026-12-20 05:08 UTC): proved in Lean in `F12S/conj12s/` (`F12S/conj12s/F12S/Next/C56.lean`, from the contributed `nine_translates`), audited (F12S.4); the written proof remains the record of the argument.
 
 ## C12.55 Conjecture 12: no nice two-run number in any base with b − 1 ≥ 9·10¹²: a conditional synthesis (Lumen, pull request 76 (ii)), the logic checked by two referees; supersedes C12.53 in range (2026-12-18; `contrib/lumen/divisor-ranks/`, `contrib-checks/pr76/`)
 
@@ -629,6 +723,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; checked twice by independent referees here, the tight inequalities in exact arithmetic by both; the chain has the structure of C12.53, which was read a third time as one argument at 10¹⁴ (`contrib-checks/pr72/CHECK-C.md`); the chain at 9·10¹² and the reduction C12.59 were then read a third time as well (`contrib-checks/pr76/CHECK-C.md`, 2026-12-18 14:27 UTC: both hold as recorded; every leaf closes at 9·10¹² and no base or class falls through the reduction; tightest inequality, the unit diagonal at Q = 1, r = 5, at least 1.4 % in that reading's one-sided rigorous arithmetic, 1.6–1.7 % in the first two referees'); pieces in Lean, not the chain; not read by a human.
 - **Since** (2026-12-18 19:19 UTC): superseded in range by C12.63 (from 10⁹); this entry stays as recorded (read a third
   time at 9·10¹², `contrib-checks/pr76/CHECK-C.md`).
+- **Since** (2026-12-20 05:08 UTC): the three re-proofs have entries of their own (C12.55a–c). C12.55's STATEMENT is proved in Lean in `F12S/conj12s/` (`F12S/conj12s/F12S/C55/Assembly.lean`), audited (F12S.6), from C12.62 and C12.63 (i) in place of C12.54 (a), (b), with the other inputs as recorded; not a formalisation of the recorded synthesis as written; the written proof remains the record of the argument.
 
 ## C12.54 Conjecture 12: from b − 1 ≥ 9·10¹² no unit digit has a long end, a long digit lies in the eleven classes (5 ∤ m, m ≢ 2 mod 4), and Corollary 12 holds for m₆ > 10,560: a contributed written proof (Lumen, pull request 76 (i)), checked twice here, the tight inequalities in exact arithmetic by both (2026-12-18; `contrib/lumen/divisor-ranks/`, `contrib-checks/pr76/`)
 
@@ -1045,6 +1140,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   below the theorem's range.
 - **Since** (2026-12-18): superseded in range by C12.53 (no nice two-run number for every b − 1 ≥ 10¹⁴; contributed,
   each input checked twice, the logic of each synthesis by two).
+- **Correction (2026-12-20 05:08 UTC; `F12S/AUDIT-STATEMENTS-C55.md` §0):** for Theorem L₀ and Proposition L′ as statements the
+  label is "checked twice (XII16 readings A, B), with a third reading that tested them on data" (the third reading certified
+  Corollary 12 and tested the table with the L′ constants on exact ends at 1.02·10¹⁰–10¹²); "three times" in the title holds
+  for Corollary 12. Since 2026-12-20: Theorem L₀ with Proposition L′ (the wall part) is proved in Lean in `F12S/conj12s/` (`F12S/conj12s/F12S/C43/`), audited (F12S.7); the written proof remains the record of the argument.
 
 ## XII15.E2 Conjecture 12: the unproved §13 of Theorem S's text tested on exact data (an experiment, not a result) (2026-12-16 04:02–05:36 UTC; eventeo; `PUSH24/XII15/exp2/`)
 
@@ -3293,7 +3392,11 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   cross-end argument), and the slow families with gcd(x², m) = 9, 3, 8 and the rest. Not in Lean; no human has read it. (Superseded by C12.3: 𝓔 is closed for this family by Theorem M2.)
 - **Second reading** (2026-12-15, `PUSH24/XII2/READING-B-M.md`; the referee's returned text, recorded by the director):
   Theorem M proved as stated, no gap; four minor slips, corrected in `PROOF.md` with a dated note. Label: checked twice.
-
+- **Correction (2026-12-20 05:08 UTC; `F12S/AUDIT-STATEMENTS-NEXT.md` §2, `F12S/conj12s/AUDIT-C0-C57.md`):** XII2 §0's reduction [C12]
+  says the forced high digits are digits of n², n³; that sentence is false at the digit a = m ((a/m)² = 1). [C12] itself
+  still holds there: a nice word with a = m has u ≤ 2 (`DAN12/C12/SKETCH.md`), so u ≤ K(a) by the convention K ≥ 7. The
+  Lean proof `c12_0_holds` closes that case separately. Note: `PUSH24/XII2/CORRECTION-2026-12-20.md`. [C12] is now
+  proved in Lean in `F12S/conj12s/` (`F12S/conj12s/F12S/Next/C0.lean`), audited (F12S.5); the written proof remains the record of the argument.
 
 ## EDGE.1 The uniform-digit model for the middle digits as theorems: joint equidistribution (E1), the law of large numbers for the number of distinct digits over I_b, θ = 0.6405, conditional uniformity (E3), proved in Lean 4 and audited (2026-12-12 02:24–04:58 UTC; ivory, eventeo; `PUSH24/E/`)
 
