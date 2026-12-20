@@ -1,0 +1,57 @@
+--- sketch(§1-6)
++++ Defs+Inputs
+@@ -26,0 +27 @@
++def Endpoints : Prop := ∀ m, 16000000 < m → ¬ Long (m + 1) 0 ∧ ¬ Long (m + 1) m
+@@ -64,0 +66,4 @@
++end F12S
++import F12S.Defs
++namespace F12S
++open Niceness
+@@ -108,0 +114 @@
++end F12S
+==== sketch §7 vs Units.lean
+--- sketch§7
++++ Units
+@@ -0,0 +1,3 @@
++import F12S.Inputs
++namespace F12S
++open Niceness
+@@ -38,10 +41,28 @@
+-def inTableB (g d Q t : ℕ) : Bool :=
+-(g == 4 && (d == 4 || d == 8) && Q == 6 && t == 12) ||
+-(match rowTbl g d with
+-| some (s, bs) => decide (1 ≤ Q ∧ Q ≤ bs.length ∧ 0 < t ∧ t % s = 0 ∧ t ≤ bs.getD (Q - 1) 0)
+-| none => false)
+-def quads : List (ℕ × ℕ × ℕ × ℕ) :=
+-(List.range 10).flatMap fun g => (List.range 28).flatMap fun d => (List.range 12).flatMap fun Q =>
+-((List.range 43).filter fun t => inTableB g d Q t).map fun t => (g, d, Q, t)
+-#eval quads.length
+-#eval (quads.map fun q => (q.1, q.2.2.1, q.2.2.2)).dedup.length
++theorem unit_not_long (I : Inputs) {m x : ℕ} (hm : 16000000 ≤ m) (hx1 : 1 ≤ x) (hxm : x < m)
++(hc : Nat.Coprime x m) : ¬ Long (m + 1) x := by
++intro hL
++obtain ⟨hsmall, hbig⟩ := I.c12_64 m x hm hx1 hxm hc hL
++by_cases ht : t0 m x ≤ 20
++· obtain ⟨Z, hZ, hdvd, h1, h2⟩ := hsmall ht
++refine I.c12_65b m x Z hm hx1 hxm hc hZ ?_ hL
++have hZ' : Z = 1 ∨ Z = -1 ∨ Z = 2 ∨ Z = -2 := by simpa using hZ
++rcases hZ' with rfl | rfl | rfl | rfl
++· exact Or.inr (Or.inl ⟨rfl, h1 rfl, hdvd⟩)
++· exact Or.inr (Or.inl ⟨rfl, h1 rfl, hdvd⟩)
++· exact Or.inr (Or.inr (Or.inr ⟨rfl, h2 rfl, hdvd⟩))
++· exact Or.inr (Or.inr (Or.inr ⟨rfl, h2 rfl, hdvd⟩))
++· have ht' : 21 ≤ t0 m x := by omega
++rcases hbig ht' with ⟨N, hN1, hN5, hd | hd⟩ | ⟨Z, hZ, hH⟩ | ⟨Z, hZ, hH⟩
++· have hab : |N| = N := abs_of_pos (by omega)
++exact I.c12_65a m x N hm hx1 hxm hc (by rw [hab]; exact hN1) (by rw [hab]; exact hN5) hd ht' hL
++· have hab : |(-N)| = N := by rw [abs_neg]; exact abs_of_pos (by omega)
++exact I.c12_65a m x (-N) hm hx1 hxm hc (by rw [hab]; exact hN1) (by rw [hab]; exact hN5)
++(by rwa [sub_neg_eq_add]) ht' hL
++· have hZ' : Z = 1 ∨ Z = -1 := by simpa using hZ
++rcases hZ' with rfl | rfl
++· exact I.c12_65b m x 1 hm hx1 hxm hc (by simp) (Or.inl ⟨rfl, hH⟩) hL
++· exact I.c12_65b m x (-1) hm hx1 hxm hc (by simp) (Or.inl ⟨rfl, hH⟩) hL
++· have hZ' : Z = 2 ∨ Z = -2 := by simpa using hZ
++rcases hZ' with rfl | rfl
++· exact I.c12_65b m x 2 hm hx1 hxm hc (by simp) (Or.inr (Or.inr (Or.inl ⟨rfl, hH⟩))) hL
++· exact I.c12_65b m x (-2) hm hx1 hxm hc (by simp) (Or.inr (Or.inr (Or.inl ⟨rfl, hH⟩))) hL

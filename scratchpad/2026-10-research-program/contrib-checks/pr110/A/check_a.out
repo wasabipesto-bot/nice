@@ -1,0 +1,22 @@
+== 1. constants
+cost in [0.623143551314, 0.623143551314]
+2/5+log(5/4) in [0.623143551314, 0.623143551314]
+margin 0.624 - cost >= 0.000856449
+ext = 2/5+2/5(1-e^-1/2) in [0.557387736115, 0.557387736115], margin over .5573 >= 0.000087736
+all = ext+1/5(1-e^-1) in [0.683811847881, 0.683811847881], margin over .6838 >= 0.000011848
+J float bracket [-0.211999241, -0.211997855]; closed form -0.211998548
+4.1 factor bound b=1000: 0.944444
+4.1 factor bound b=1000000: 0.944444
+4.1 factor bound b=1000000000: 0.944444
+== 2. top-word scale exponents (12*exponent = 12l + (j-1)t, t = 12 kappa)
+kappa=2/12: frac parts (x/12) [2, 4], min gap 2/12 (claim >= 1/12)
+kappa=5/12: frac parts (x/12) [5, 10], min gap 2/12 (claim >= 1/12)
+kappa=7/12: frac parts (x/12) [2, 7], min gap 2/12 (claim >= 1/12)
+kappa=10/12: frac parts (x/12) [8, 10], min gap 2/12 (claim >= 1/12)
+== 3. lengths of n^j on [HP,(H+1)P): no power of b in (H^j, (H+1)^j]
+bases (<2000, and 2^k) where the length claim fails: 3 largest 13
+== 4. 4.1 small-denominator digit lemma, exhaustive small cases
+windows tested: 110848 no failure
+== 5. 4.1 joint denominator and two-difference bound, exact small cases
+pairs: 173324 max |K|^4*sqrt(d3) over d3>1: 1.522 (claim <= 12)
+done

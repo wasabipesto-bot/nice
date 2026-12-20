@@ -1,0 +1,13 @@
+D x=100 J=124 K=27 g=4 inK8=0 x3mod4m=16 x3modm=16
+D x=904 J=6 K=124 g=4 inK8=0 x3mod4m=-16 x3modm=-16
+D x=1002 J=123 K=132 g=4 inK8=1 x3mod4m=-8 x3modm=-8
+S m=1004 range=[0,1005) nin=4 nout=1001 outJ=124@100 outK=124@904 inJ=123@1002 inK=132@1002 cpu=0.0
+D x=8070 J=1007 K=1016 g=4 inK8=1 x3mod4m=-8 x3modm=-8
+S m=8072 range=[0,8073) nin=12 nout=8061 outJ=377@4032 outK=698@4034 inJ=1007@8070 inK=1016@8070 cpu=0.0
+D x=80070 J=10007 K=10016 g=4 inK8=1 x3mod4m=-8 x3modm=-8
+S m=80072 range=[0,80073) nin=6 nout=80067 outJ=4029@70184 outK=5255@40034 inJ=10007@80070 inK=10016@80070 cpu=0.3
+D x=600086 J=75009 K=75018 g=4 inK8=1 x3mod4m=-8 x3modm=-8
+S m=600088 range=[0,600089) nin=4 nout=600085 outJ=21625@236552 outK=28135@300040 inJ=75009@600086 inK=75018@600086 cpu=6.2
+D x=129610 J=69108 K=400 g=4 inK8=1 x3mod4m=8 x3modm=8
+D x=600102 J=75011 K=75020 g=4 inK8=1 x3mod4m=-8 x3modm=-8
+S m=600104 range=[0,600105) nin=6 nout=600099 outJ=31792@259224 outK=38405@300050 inJ=75011@600102 inK=75020@600102 cpu=6.2

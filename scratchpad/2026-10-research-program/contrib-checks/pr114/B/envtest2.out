@@ -1,0 +1,14 @@
+b=2 direct=1 tests=3767 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 1.000e+09 at t=0 a=0 a'=0
+b=4 direct=1 tests=8575 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 2.513e-01 at t=0.5625 a=2 a'=0
+b=8 direct=1 tests=28319 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 4.192e-02 at t=0.515624999999 a=4 a'=0
+b=16 direct=1 tests=56095 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 8.947e-03 at t=0.503906249999 a=8 a'=0
+b=32 direct=1 tests=95519 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 2.085e-03 at t=0.500976562499023 a=16 a'=0
+b=64 direct=1 tests=165151 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 5.041e-04 at t=0.500244140624756 a=32 a'=0
+b=128 direct=1 tests=322847 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=-4.441e-16 at t=5.82076609134674e-11 | uncapped cells r>=1: min slack 1.240e-04 at t=0.500061035156189 a=64 a'=0
+b=256 direct=1 tests=767263 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=-1.776e-15 at t=1.16415321826935e-10 | uncapped cells r>=1: min slack 3.076e-05 at t=0.500015258789047 a=128 a'=0
+b=512 direct=0 tests=2227487 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 7.659e-06 at t=0.500003814697262 a=256 a'=0
+b=1024 direct=0 tests=7488799 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 1.911e-06 at t=0.500000953674315 a=512 a'=0
+b=2048 direct=0 tests=27430175 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 4.773e-07 at t=0.500000238418579 a=1024 a'=0
+b=4096 direct=0 tests=105043231 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 1.193e-07 at t=0.500000059604645 a=2048 a'=0
+b=8192 direct=0 tests=411245855 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 4.022e-08 at t=0.249755874276161 a=2046 a'=0
+b=16384 direct=0 tests=1627612447 violations(g<1 cells, tol 1e-15)=0 min(g-psi)=0.000e+00 at t=0 | uncapped cells r>=1: min slack 1.132e-08 at t=0.0623779334127903 a=1022 a'=0

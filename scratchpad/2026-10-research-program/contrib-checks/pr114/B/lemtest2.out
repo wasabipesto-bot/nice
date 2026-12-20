@@ -1,0 +1,14 @@
+  (2) worst 0.02 eta=1 H=16 q0=1 a=0 nu=6.250e-04 cnt=16
+  (2) worst 0.04 eta=1 H=16 q0=1 a=0 nu=1.250e-03 cnt=16
+  (2) worst 0.06 eta=1 H=16 q0=1 a=0 nu=1.875e-03 cnt=16
+  (2) worst 0.06 eta=0.5 H=32 q0=2 a=1 nu=4.687e-04 cnt=16
+  (2) worst 0.06 eta=0.25 H=64 q0=3 a=2 nu=1.563e-04 cnt=16
+  (2) worst 0.06 eta=0.125 H=128 q0=3 a=2 nu=7.813e-05 cnt=16
+  (2) worst 0.06 eta=0.125 H=128 q0=6 a=1 nu=3.906e-05 cnt=16
+  (2) worst 0.06 eta=0.0625 H=256 q0=7 a=3 nu=1.674e-05 cnt=16
+  (2) worst 0.06 eta=0.0625 H=256 q0=12 a=1 nu=9.766e-06 cnt=16
+(2) SPACING adversarial: configurations meeting hypotheses=800, worst ratio=0.06 (must be <=1)
+  (3) worst 8.02e-05 q=1 a=0 c=0 N=65536 nu*M^2=0 lam*M=0.25 d=0.9003
+  (3) worst 0.001251 q=1 a=0 c=0 N=65536 nu*M^2=0.25 lam*M=0 d=0.8946
+(3) QUADRATIC adversarial: configurations meeting hypotheses=40, worst ratio=0.001251 (must be <=1)
+nice -n 19 ./lemtest2  6.76s user 0.00s system 99% cpu 6.812 total

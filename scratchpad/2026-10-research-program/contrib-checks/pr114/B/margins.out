@@ -1,0 +1,25 @@
+ok   (8) G^45 < 2^k for every k in [353, 200000] with ln2<.6932 (first failure [])
+ok   (8) contributor's form (6+.91*.694*353)^45 < 2^353
+ok   (8) fails at k=352 with ln2>.6931 (so 353 is the sharp cutoff of (8))
+ok   (8) tail: 45/k < ln 2 for k >= 353
+ok   (7) at k=353
+ok   (7') sup version at k=353
+ok   (7) at k=1000
+ok   (7') sup version at k=1000
+ok   (7) at k=1000000
+ok   (7') sup version at k=1000000
+ok   (11) 2^19 < b^(12/45) at k=353 (and increasing in k)
+ok   (11) 1-2^(-1/45) > 1/128 (float, margin 0.00747)
+ok   (12) 2^11 b^{-256+(26+5632)/45} < b^{-2} at k=353
+ok   Q_T0 = 2^28 b^3 T0^8 <= b^1028
+ok   W_T0 <= b^1541
+ok   prefix 2I+1 = 2057 and suffix <= 1543 below D = 4096
+ok   M > 2^41 b T0^12 (exponent comparison, w2 >= (2b-7)/5)
+FAIL .96^(1/4000) < exp(-1/100000)
+ok   exp(-b/1e5) <= b^-300 at k=353 (b/log b increasing)
+ok   dyadic interior 2*pi*b^2*b^-2556 <= b^-256
+ok   w2 <= 6+24 log_b T, w2+w3 <= 8+40 log_b T need 86/k, 140/k <= 1
+ok   sqrt(2b/(pi(b+1))) > .7978
+ok   final > .79 at k=353 (margin 0.007800)
+ok   2D <= (b-4D)/4 (C10 Lemma 8.2 hypothesis)
+nice -n 19 /opt/homebrew/bin/python3 -I margins.py  43.60s user 0.02s system 99% cpu 43.617 total

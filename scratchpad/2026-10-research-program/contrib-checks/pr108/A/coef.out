@@ -1,0 +1,3 @@
+max |quadrature - formula| over test u: 1.5016726973016148e-08
+closed form vs truncated sum max diff: 3.97865740353609e-10 1.5915017893997074e-05  (truncation tail ~1e-9 / 1e-5)
+max closed forms on (0,1/2): 1.0610327166023208 <= 1.16? True   1.2732383545084414 <= 4/pi? True

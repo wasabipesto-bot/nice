@@ -1,0 +1,14 @@
+(4) 64 <= 2^8: True  208 <= 2^8: True  -> V_T = 2^719 b^4 T^232 ok
+(4) (b-1)+3 n1/M < b + 12 b = 13 b using n1 < 4bM: ok symbolically
+    Q' = Q (b-1)^3 <= 2^240 T^78 b^3 = Q_T: ok
+(6) p_T+s_T <= 14+388 log_b T holds once log2 b >= 600.7924812503605 (exact need: log2 b >= 600 + log2(3)/2)
+G <= b^(1/900) once ln b >= 110776.0 i.e. log2 b >= 159816 (asymptotic only)
+   and stays true on a sample beyond: True
+Section 4 margins over 1<=A<=200, 0<=k<=200 (exponent of b by which the bound beats b^-A):
+  small sums: min margin 388/225 = 1.7244444444444444 at A,k = (1, 0) (const 638.7 )
+  large sums: min margin 4888/225 = 21.724444444444444 at A,k = (1, 0)
+  symbolic for every real A>=1, k>=0: small margin >= (340/900)(A+k) + 1212/900; large >= (9340A+10240k+10212)/900
+Section 5 (A=3,k=0): R = 40  K = 3124  V* = 9285  D = ceil(3124 log2 b) + 15623  small-sum exponent -137/25 = -5.48  large-sum exponent -1137/25 = -45.48
+  sum_y R_y <= b^-3 needs (with G <= b^(1/900)) log2 b >=  4.16 (small), 0.14 (large); binding is the G threshold above
+  edge positions d = 4D ~ 12496 log2 b; for (1) need d < min m_i >= b^(999/1000)
+(2) I: J b/|I| = 1/p <= b^d/2 <= b^d; complement: 2/(1-p) <= b^d: ok

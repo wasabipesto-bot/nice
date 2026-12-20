@@ -1,0 +1,14 @@
+b=2 direct=1 tests=9911 violations=0 min(g-psi)=0.000e+00 at t=0
+b=4 direct=1 tests=20863 violations=0 min(g-psi)=0.000e+00 at t=0
+b=8 direct=1 tests=52895 violations=0 min(g-psi)=0.000e+00 at t=0
+b=16 direct=1 tests=105247 violations=0 min(g-psi)=0.000e+00 at t=0
+b=32 direct=1 tests=193823 violations=0 min(g-psi)=0.000e+00 at t=0
+b=64 direct=1 tests=361759 violations=0 min(g-psi)=0.000e+00 at t=0
+b=128 direct=1 tests=716063 violations=0 min(g-psi)=-4.441e-16 at t=5.82076609134674e-11
+VIOLATION b=256 t=1.1641532182693481445e-10 a=0 a'=0 psi=1.00000000000000178 g=1
+VIOLATION b=256 t=0.99999999988358467817 a=255 a'=255 psi=1.00000000000000178 g=1
+b=256 direct=1 tests=1553695 violations=2 min(g-psi)=-1.776e-15 at t=1.16415321826935e-10
+b=512 direct=0 tests=3800351 violations=0 min(g-psi)=0.000e+00 at t=0
+b=1024 direct=0 tests=10634527 violations=0 min(g-psi)=0.000e+00 at t=0
+b=2048 direct=0 tests=33721631 violations=0 min(g-psi)=0.000e+00 at t=0
+b=4096 direct=0 tests=117626143 violations=0 min(g-psi)=0.000e+00 at t=0

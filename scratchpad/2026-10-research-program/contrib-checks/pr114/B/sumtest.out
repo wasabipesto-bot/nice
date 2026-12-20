@@ -1,0 +1,78 @@
+k= 1 max_a' sum_a g=2.000000 (a'=0) stated=8.202525 G=6.630764 | sum sup=2.000000 2G=13.261528 FAIL
+   w=1 envsum(trail0)=2.0000e+00 G^w=6.6308e+00 ratio=0.302 | free follower 2.0000e+00 2G^w=1.3262e+01 ok
+   w=3 envsum(trail0)=8.0000e+00 G^w=2.9153e+02 ratio=0.0274 | free follower 8.0000e+00 2G^w=5.8307e+02 ok
+   w=6 envsum(trail0)=6.4000e+01 G^w=8.4993e+04 ratio=0.000753 | free follower 6.4000e+01 2G^w=1.6999e+05 ok
+   exact b=2 w=1: sum_h prod psi=2.00000  sum prod g=2.00000  G^w=6.63076
+   exact b=2 w=2: sum_h prod psi=4.00000  sum prod g=4.00000  G^w=43.96703
+   exact b=2 w=3: sum_h prod psi=8.00000  sum prod g=8.00000  G^w=291.53500
+   exact b=2 w=4: sum_h prod psi=16.00000  sum prod g=16.00000  G^w=1933.09976
+   exact b=2 w=5: sum_h prod psi=32.00000  sum prod g=32.00000  G^w=12817.92816
+   exact b=2 w=6: sum_h prod psi=64.00000  sum prod g=64.00000  G^w=84992.65574
+   exact b=2 w=7: sum_h prod psi=128.00000  sum prod g=128.00000  G^w=563566.23633
+   exact b=2 w=8: sum_h prod psi=256.00000  sum prod g=256.00000  G^w=3736874.67446
+k= 2 max_a' sum_a g=4.000000 (a'=2) stated=7.541179 G=7.261528 | sum sup=4.000000 2G=14.523056 FAIL
+   w=1 envsum(trail0)=3.4463e+00 G^w=7.2615e+00 ratio=0.475 | free follower 4.0000e+00 2G^w=1.4523e+01 ok
+   w=3 envsum(trail0)=4.9265e+01 G^w=3.8290e+02 ratio=0.129 | free follower 5.7686e+01 2G^w=7.6580e+02 ok
+   w=6 envsum(trail0)=2.6871e+03 G^w=1.4661e+05 ratio=0.0183 | free follower 3.1464e+03 2G^w=2.9322e+05 ok
+   exact b=4 w=1: sum_h prod psi=2.41421  sum prod g=3.44635  G^w=7.26153
+   exact b=4 w=2: sum_h prod psi=6.03872  sum prod g=12.99438  G^w=52.72979
+   exact b=4 w=3: sum_h prod psi=15.18297  sum prod g=49.26547  G^w=382.89882
+   exact b=4 w=4: sum_h prod psi=38.20180  sum prod g=186.83159  G^w=2780.43044
+   exact b=4 w=5: sum_h prod psi=96.12909  sum prod g=708.53942  G^w=20190.17310
+   exact b=4 w=6: sum_h prod psi=241.89787  sum prod g=2687.06407  G^w=146611.50460
+   exact b=4 w=7: sum_h prod psi=608.70956  sum prod g=10190.41898  G^w=1064623.52654
+   exact b=4 w=8: sum_h prod psi=1531.75153  sum prod g=38646.13433  G^w=7730793.40758
+k= 3 max_a' sum_a g=5.464098 (a'=4) stated=7.349244 G=7.892292 | sum sup=6.445915 2G=15.784584 ok
+   w=1 envsum(trail0)=4.6093e+00 G^w=7.8923e+00 ratio=0.584 | free follower 6.4459e+00 2G^w=1.5785e+01 ok
+   w=3 envsum(trail0)=1.1758e+02 G^w=4.9160e+02 ratio=0.239 | free follower 1.6712e+02 2G^w=9.8319e+02 ok
+   w=6 envsum(trail0)=1.5317e+04 G^w=2.4167e+05 ratio=0.0634 | free follower 2.1770e+04 2G^w=4.8334e+05 ok
+   exact b=8 w=1: sum_h prod psi=2.84776  sum prod g=4.60929  G^w=7.89229
+   exact b=8 w=2: sum_h prod psi=8.52303  sum prod g=23.20640  G^w=62.28827
+   exact b=8 w=3: sum_h prod psi=25.63265  sum prod g=117.58277  G^w=491.59720
+   exact b=8 w=4: sum_h prod psi=77.12441  sum prod g=596.03829  G^w=3879.82857
+   exact b=8 w=5: sum_h prod psi=232.06467  sum prod g=3021.47490  G^w=30620.73920
+   exact b=8 w=6: sum_h prod psi=698.27736  sum prod g=15316.68929  G^w=241667.80899
+k= 4 max_a' sum_a g=6.067741 (a'=8) stated=7.478660 G=8.523056 | sum sup=7.535079 2G=17.046111 ok
+   w=1 envsum(trail0)=5.0216e+00 G^w=8.5231e+00 ratio=0.589 | free follower 7.5351e+00 2G^w=1.7046e+01 ok
+   w=3 envsum(trail0)=1.5005e+02 G^w=6.1914e+02 ratio=0.242 | free follower 2.2872e+02 2G^w=1.2383e+03 ok
+   w=6 envsum(trail0)=2.4710e+04 G^w=3.8333e+05 ratio=0.0645 | free follower 3.7668e+04 2G^w=7.6666e+05 ok
+   exact b=16 w=1: sum_h prod psi=3.28702  sum prod g=5.02158  G^w=8.52306
+   exact b=16 w=2: sum_h prod psi=11.41541  sum prod g=27.38297  G^w=72.64248
+   exact b=16 w=3: sum_h prod psi=39.80103  sum prod g=150.04505  G^w=619.13590
+   exact b=16 w=4: sum_h prod psi=138.80839  sum prod g=822.43010  G^w=5276.92977
+k= 5 max_a' sum_a g=6.612709 (a'=16) stated=7.812072 G=9.153820 | sum sup=8.395655 2G=18.307639 ok
+   w=1 envsum(trail0)=5.3494e+00 G^w=9.1538e+00 ratio=0.584 | free follower 8.3957e+00 2G^w=1.8308e+01 ok
+   w=3 envsum(trail0)=1.8011e+02 G^w=7.6702e+02 ratio=0.235 | free follower 2.8713e+02 2G^w=1.5340e+03 ok
+   w=6 envsum(trail0)=3.5420e+04 G^w=5.8832e+05 ratio=0.0602 | free follower 5.6466e+04 2G^w=1.1766e+06 ok
+k= 6 max_a' sum_a g=7.169219 (a'=32) stated=8.269143 G=9.784584 | sum sup=9.237489 2G=19.569167 ok
+   w=1 envsum(trail0)=5.7060e+00 G^w=9.7846e+00 ratio=0.583 | free follower 9.2375e+00 2G^w=1.9569e+01 ok
+   w=3 envsum(trail0)=2.1680e+02 G^w=9.3676e+02 ratio=0.231 | free follower 3.5616e+02 2G^w=1.8735e+03 ok
+   w=6 envsum(trail0)=5.1032e+04 G^w=8.7751e+05 ratio=0.0582 | free follower 8.3838e+04 2G^w=1.7550e+06 ok
+k= 7 max_a' sum_a g=7.747091 (a'=64) stated=8.798874 G=10.415348 | sum sup=10.086704 2G=20.830695 ok
+   w=1 envsum(trail0)=6.0925e+00 G^w=1.0415e+01 ratio=0.585 | free follower 1.0087e+01 2G^w=2.0831e+01 ok
+   w=3 envsum(trail0)=2.6192e+02 G^w=1.1299e+03 ratio=0.232 | free follower 4.3947e+02 2G^w=2.2597e+03 ok
+   w=6 envsum(trail0)=7.4124e+04 G^w=1.2766e+06 ratio=0.0581 | free follower 1.2438e+05 2G^w=2.5531e+06 ok
+k= 8 max_a' sum_a g=8.342244 (a'=128) stated=9.370350 G=11.046111 | sum sup=10.946603 2G=22.092223 ok
+   w=1 envsum(trail0)=6.5006e+00 G^w=1.1046e+01 ratio=0.588 | free follower 1.0947e+01 2G^w=2.2092e+01 ok
+   w=3 envsum(trail0)=3.1603e+02 G^w=1.3478e+03 ratio=0.234 | free follower 5.3865e+02 2G^w=2.6956e+03 ok
+   w=6 envsum(trail0)=1.0747e+05 G^w=1.8166e+06 ratio=0.0592 | free follower 1.8318e+05 2G^w=3.6332e+06 ok
+k= 9 max_a' sum_a g=8.949040 (a'=256) stated=9.965406 G=11.676875 | sum sup=11.814969 2G=23.353751 ok
+   w=1 envsum(trail0)=6.9225e+00 G^w=1.1677e+01 ratio=0.593 | free follower 1.1815e+01 2G^w=2.3354e+01 ok
+   w=3 envsum(trail0)=3.7937e+02 G^w=1.5921e+03 ratio=0.238 | free follower 6.5458e+02 2G^w=3.1843e+03 ok
+   w=6 envsum(trail0)=1.5433e+05 G^w=2.5349e+06 ratio=0.0609 | free follower 2.6628e+05 2G^w=5.0698e+06 ok
+k=10 max_a' sum_a g=9.563086 (a'=512) stated=10.573606 G=12.307639 | sum sup=12.689031 2G=24.615279 ok
+   w=1 envsum(trail0)=7.3527e+00 G^w=1.2308e+01 ratio=0.597 | free follower 1.2689e+01 2G^w=2.4615e+01 ok
+   w=3 envsum(trail0)=4.5214e+02 G^w=1.8643e+03 ratio=0.243 | free follower 7.8798e+02 2G^w=3.7287e+03 ok
+   w=6 envsum(trail0)=2.1852e+05 G^w=3.4758e+06 ratio=0.0629 | free follower 3.8084e+05 2G^w=6.9515e+06 ok
+k=11 max_a' sum_a g=10.181451 (a'=1024) stated=11.189055 G=12.938403 | sum sup=13.566646 2G=25.876807 ok
+k=12 max_a' sum_a g=10.802320 (a'=2048) stated=11.808467 G=13.569167 | sum sup=14.446384 2G=27.138334 ok
+k=13 max_a' sum_a g=11.424611 (a'=4096) stated=12.430030 G=14.199931 | sum sup=15.327354 2G=28.399862 ok
+k=2 sup psi on ||t||>=1/(3b): 0.965924 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5708 (claim<=2pi)
+k=3 sup psi on ||t||>=1/(3b): 0.957661 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5708 (claim<=2pi)
+k=4 sup psi on ||t||>=1/(3b): 0.955605 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5708 (claim<=2pi)
+k=5 sup psi on ||t||>=1/(3b): 0.955093 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5708 (claim<=2pi)
+k=6 sup psi on ||t||>=1/(3b): 0.954944 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5707 (claim<=2pi)
+k=7 sup psi on ||t||>=1/(3b): 0.954912 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5705 (claim<=2pi)
+k=8 sup psi on ||t||>=1/(3b): 0.954904 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5695 (claim<=2pi)
+k=9 sup psi on ||t||>=1/(3b): 0.954731 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5655 (claim<=2pi)
+k=10 sup psi on ||t||>=1/(3b): 0.954388 (claim<=.96); sup |phi-mu phi1|/(b||t||) sampled: 1.5497 (claim<=2pi)

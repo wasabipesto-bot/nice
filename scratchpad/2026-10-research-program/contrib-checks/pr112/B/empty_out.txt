@@ -1,0 +1,45 @@
+b 2 I_b=[1,2) size 1 |R| 1 classes hit 1 sieve nonempty True
+b 3 I_b empty size 0 |R| 0 classes hit 0 sieve nonempty False
+b 4 I_b=[2,3) size 1 |R| 2 classes hit 1 sieve nonempty True
+b 5 I_b=[3,5) size 2 |R| 1 classes hit 2 sieve nonempty False
+b 6 I_b empty size 0 |R| 2 classes hit 0 sieve nonempty False
+b 7 I_b=[7,14) size 7 |R| 0 classes hit 6 sieve nonempty False
+b 8 I_b=[16,23) size 7 |R| 2 classes hit 7 sieve nonempty True
+b 9 I_b=[27,39) size 12 |R| 3 classes hit 8 sieve nonempty True
+b 10 I_b=[47,100) size 53 |R| 4 classes hit 9 sieve nonempty True
+b 11 I_b empty size 0 |R| 0 classes hit 0 sieve nonempty False
+b 12 I_b=[144,330) size 186 |R| 2 classes hit 11 sieve nonempty True
+b 13 I_b=[398,610) size 212 |R| 2 classes hit 12 sieve nonempty True
+b 14 I_b=[734,1139) size 405 |R| 2 classes hit 13 sieve nonempty True
+b 15 I_b=[1369,3375) size 2006 |R| 0 classes hit 14 sieve nonempty False
+b 16 I_b empty size 0 |R| 4 classes hit 0 sieve nonempty False
+b 17 I_b=[4913,12633) size 7720 |R| 1 classes hit 16 sieve nonempty True
+b 18 I_b=[15285,24744) size 9459 |R| 2 classes hit 17 sieve nonempty True
+b 19 I_b=[29898,48839) size 18941 |R| 0 classes hit 18 sieve nonempty False
+b 20 I_b=[58945,160000) size 101055 |R| 2 classes hit 19 sieve nonempty True
+b 21 I_b empty size 0 |R| 2 classes hit 0 sieve nonempty False
+b 22 I_b=[234256,656395) size 422139 |R| 4 classes hit 21 sieve nonempty True
+b 23 I_b=[795831,1342071) size 546240 |R| 0 classes hit 22 sieve nonempty False
+b 24 I_b=[1625364,2760488) size 1135124 |R| 2 classes hit 23 sieve nonempty True
+b 25 I_b=[3339797,9765625) size 6425828 |R| 6 classes hit 24 sieve nonempty True
+b 26 I_b empty size 0 |R| 6 classes hit 0 sieve nonempty False
+b 27 I_b=[14348907,43046721) size 28697814 |R| 0 classes hit 26 sieve nonempty False
+b 28 I_b=[52260814,91068708) size 38807894 |R| 4 classes hit 27 sieve nonempty True
+b 29 I_b=[110455918,193607416) size 83151498 |R| 2 classes hit 28 sieve nonempty True
+b 30 I_b=[234613921,729000000) size 494386079 |R| 2 classes hit 29 sieve nonempty True
+b 31 I_b empty size 0 |R| 0 classes hit 0 sieve nonempty False
+b 32 I_b=[1073741824,3408917802) size 2335175978 |R| 2 classes hit 31 sieve nonempty True
+b 33 I_b=[4142427847,7418918654) size 3276490807 |R| 5 classes hit 32 sieve nonempty True
+b 34 I_b=[9007680237,16212853072) size 7205172835 |R| 4 classes hit 33 sieve nonempty True
+b 35 I_b=[19669212048,64339296875) size 44670084827 |R| 0 classes hit 34 sieve nonempty False
+b 36 I_b empty size 0 |R| 4 classes hit 0 sieve nonempty False
+b 37 I_b=[94931877133,316334075401) size 221402198268 |R| 4 classes hit 36 sieve nonempty True
+b 38 I_b=[384662374829,705305019488) size 320642644659 |R| 2 classes hit 37 sieve nonempty True
+b 39 I_b=[857007362029,1578199811606) size 721192449577 |R| 0 classes hit 38 sieve nonempty False
+b 40 I_b=[1916284264916,6553600000000) size 4637315735084 |R| 4 classes hit 39 sieve nonempty True
+rows 399
+ANOMALY 3 I_b empty pred False size 0
+ANOMALY 4 not all classes hit 1 of 3 size 1 sieve classes hit [2] R [0, 2]
+ANOMALY 5 sieve empty=True pred False size 2 classes hit 2 of 4 R [1]
+ANOMALY 5 not all classes hit 2 of 4 size 2 sieve classes hit [] R [1]
+anomalies 4

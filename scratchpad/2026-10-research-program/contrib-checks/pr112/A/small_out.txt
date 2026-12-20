@@ -1,0 +1,7 @@
+Sec 2: 6 <= b <= 700: I_b endpoints exact; I_b empty iff b = 1 mod 5 (b >= 6); Lemma 1.2 inequalities exact for 64 <= b <= 700, w2+w3 = b, w2 >= 2L-1
+Sec 2: exceptions to 'A_b nonempty iff b != 1 mod 5 and b != 3 mod 4' or to 'all classes met': [] count 0
+Sec 2 sieve: b = 1 mod 4 witness n0 = (b-1)/2 - 1 checked 5..5000; b = 3 mod 4 target odd, Q even, checked 3..5000
+Sec 4 dichotomy: smooth q <= b^K divides b^ceil(K log2 b): 506 q; non-smooth: ||b^i r|| >= 1/q and no K+1 consecutive i with ||b^i r|| < 1/(2b): 379901 rationals; all pass
+   smooth q needing more than K powers of b (why D grows like log b), e.g.: [(6, 1, 2), (6, 2, 3), (6, 2, 4), (6, 2, 5), (6, 3, 4), (6, 3, 5), (6, 3, 6), (6, 3, 7)]
+Sec 3 envelope: |phi_U(t)| <= min(1, (J b/|U|)/(2 max(1,min(a,b-1-a)))) on 364905 (U,t); max excess 0.0
+Sec 5.2: B_y/P_* = b^d/(b)_d prod (m_i)_{e_i}/m_i^{e_i} exact in 3000 cases; 1 - sum e_i^2/min m <= ratio <= 1 + 2d^2/b where d^2 <= b

@@ -1,0 +1,39 @@
+(A) b-adic divisibility
+  b=2 K=3: 4 smooth q <= b^K, 0 do not divide b^K; max minimal i with q|b^i = 3; ceil(K log2 b) = 3
+  b=6 K=1: 5 smooth q <= b^K, 1 do not divide b^K; max minimal i with q|b^i = 2; ceil(K log2 b) = 3
+  b=6 K=2: 14 smooth q <= b^K, 5 do not divide b^K; max minimal i with q|b^i = 5; ceil(K log2 b) = 6
+  b=6 K=3: 26 smooth q <= b^K, 10 do not divide b^K; max minimal i with q|b^i = 7; ceil(K log2 b) = 8
+  b=10 K=1: 6 smooth q <= b^K, 2 do not divide b^K; max minimal i with q|b^i = 3; ceil(K log2 b) = 4
+  b=10 K=2: 15 smooth q <= b^K, 6 do not divide b^K; max minimal i with q|b^i = 6; ceil(K log2 b) = 7
+  b=10 K=3: 29 smooth q <= b^K, 13 do not divide b^K; max minimal i with q|b^i = 9; ceil(K log2 b) = 10
+  b=12 K=1: 8 smooth q <= b^K, 2 do not divide b^K; max minimal i with q|b^i = 2; ceil(K log2 b) = 4
+  b=12 K=2: 23 smooth q <= b^K, 8 do not divide b^K; max minimal i with q|b^i = 4; ceil(K log2 b) = 8
+  b=12 K=3: 46 smooth q <= b^K, 18 do not divide b^K; max minimal i with q|b^i = 6; ceil(K log2 b) = 11
+  b=30 K=1: 18 smooth q <= b^K, 10 do not divide b^K; max minimal i with q|b^i = 4; ceil(K log2 b) = 5
+  b=30 K=2: 83 smooth q <= b^K, 56 do not divide b^K; max minimal i with q|b^i = 9; ceil(K log2 b) = 10
+  b=30 K=3: 228 smooth q <= b^K, 164 do not divide b^K; max minimal i with q|b^i = 14; ceil(K log2 b) = 15
+  b=32 K=3: 16 smooth q <= b^K, 0 do not divide b^K; max minimal i with q|b^i = 3; ceil(K log2 b) = 15
+  b=60 K=1: 26 smooth q <= b^K, 14 do not divide b^K; max minimal i with q|b^i = 3; ceil(K log2 b) = 6
+  b=60 K=2: 130 smooth q <= b^K, 85 do not divide b^K; max minimal i with q|b^i = 7; ceil(K log2 b) = 12
+  b=60 K=3: 370 smooth q <= b^K, 258 do not divide b^K; max minimal i with q|b^i = 11; ceil(K log2 b) = 18
+  all asserts passed for 2<=b<=60, K<=3
+(B) non-b-adic dichotomy
+  b=3 K=1: 1 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=3 K=2: 19 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=5 K=2: 175 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=6 K=1: 4 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=6 K=2: 306 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=7 K=2: 705 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=9 K=2: 1939 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=10 K=2: 2836 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=12 K=2: 5916 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=15 K=2: 14959 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=18 K=1: 66 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=6 K=3: 13610 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+  b=10 K=3: 301228 rationals checked, all windows of K+1 positions (start 0..2K+3) have ||b^i r|| >= 1/(2b)
+(C) envelope, random unions and partitions, adversarial t
+  max ratio |factor|/bound = 1.000000 (must be <= 1); summed edge factor / bound = 1.000000
+(D) shifted multinomial identity
+  300 exact cases, identity holds
+(E) contraction constant
+  min (1-|interval mean|)/(N||t||)^2 over N>=4, 0<N||t||<1: 1.0022 (> 0)

@@ -1,0 +1,5 @@
+box-descent == progression-grid: True ; == rowTbl: True ; rows [(3, 3), (4, 4), (4, 8), (7, 7), (8, 8), (9, 9), (9, 27)]
+quadruples 267 triples 175
+eleven in table True ; residuals in table True
+ElevenT = g*t: [(3, 1, 9), (4, 1, 8), (4, 1, 16), (4, 2, 16), (7, 1, 49), (8, 1, 64), (9, 1, 27), (9, 1, 54), (9, 2, 27), (9, 2, 54), (9, 3, 27)]
+ResidT = g*t: [(3, 1, 18), (4, 1, 24), (9, 4, 27)]

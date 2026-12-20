@@ -1,0 +1,6 @@
+  spacing new worst ratio 0.0625 eta=1 H=16 q=1 a=0 it=1 cnt=16
+SPACING: trials=880680 meeting hypotheses=33060 worst ratio (min_q<=8/eta ||q beta||)/(16eps/(eta H)) = 0.0625
+  quad new worst ratio 0.001052 M=65536 N=58171 d=0.8600 q=2 a=1 q2=2 c=2
+  quad new worst ratio 0.003223 M=65536 N=61945 d=0.9145 q=3 a=0 q2=3 c=0
+QUADRATIC: trials=3300 meeting hypotheses=5 worst ratio over trials of min_q max(||2qA||/bound1, ||2qB||/bound2) = 0.003223
+nice -n 19 ./lemtest  3.77s user 0.01s system 98% cpu 3.828 total

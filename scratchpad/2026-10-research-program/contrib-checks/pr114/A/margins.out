@@ -1,0 +1,26 @@
+(8) G^45 <= b, G=6+.91 ln b | §4 | G^45/b in [0.794222500143286, 0.794222500143286] | 1 | True | 353 | proved: 45*.91*.694/(6+.632k) < 45/k < ln2 for k>=65
+(8') majorant (6+.91*.694k)^45 < 2^k | §4 | 0.838189916566255 | 1 | True | 353 | same derivative argument
+(8) at 351, 352 fails? |  | True | True |  |  | 
+(7) envelope column sum [pair] | §4 | 224.604785682 | 228.659668811 | True | 3 | slope (sqrt2+pi/b)*2/pi <= .91 resp. (2+pi/b)*2/pi <= 1.82; intercepts fixed
+(7) envelope column sum [free] | §4 | 316.81070696 | 457.319337623 | True | 1 | slope (sqrt2+pi/b)*2/pi <= .91 resp. (2+pi/b)*2/pi <= 1.82; intercepts fixed
+1/sin x <= 1/x+1 needs x(1+x)<=6 at pi/2 | §4 | 4.03819742707 | 6 | True | - | constant
+I <= 5+8log_bT: 2^28 <= b | §5 | 28 | k=353 | True | 28 | monotone
+s <= 7-i+12log_bT: 3*2^44 <= b | §5 | 5.27765581332e+13 | b | True | 46 | monotone
+(10) 86/k <= 1 | §5 | 86 | k | True | 86 | monotone
+(10) 140/k <= 1 | §5 | 140 | k | True | 140 | monotone
+(11) 2^19 b^(-102/45) < b^-2 | §6 | 19*45=855 | 12k=4236 | True | 72 | monotone
+1-2^(-1/45) > 1/128 | §6 | 0.711624997791907 | 1 (ratio <1 needed) | True | - | constant
+both covered at T0: k(b-11)/5 > 43+1537k | §6 | - | - | True | 13 | monotone
+Q_T0 <= b^1028 | §6 | 2^28 | b | True | 28 | monotone
+W_T0 <= b^1541 | §6 | 2^44 | b | True | 44 | monotone
+prefix 2057 < D, suffix 1543 < D | §6 | 2057, 1543 | 4096 | True | - | constant
+dyadic 2 pi b^-2554 <= b^-256 | §6 | 2pi | b^2298 | True | 1 | monotone
+blocks >= b/4000 | §6 | - | - | True | 16 | monotone (linear in b, positive slope)
+.96^(b/4000) <= exp(-b/1e5) | §6 | ln(1/.96) >= .04+.0008 | .04 | True | - | constant
+exp(-b/1e5) <= b^-300 | §6 | b | 3e7 k ln2 | True | 30 | b/log b increasing
+(12) 2^11 b^(-256+5658/45) < b^-2 | §6 | - | - | True | 1 | monotone
+2D <= (b-4D)/4, 2D <= w2, 4D<=b/2 | §6 | 12D | b | True | 16 | monotone
+final: sqrt(2b/(pi(b+1)))(1-16D^2/(b-4D)) - 2b^-1.5 > .79 | §6 | >= 0.797884560802865 (lower bound) | .79 | True | 35 | each factor increasing in b
+sqrt(7/11) > .797 | §6 | 0.635209 | 7/11=0.636363636364 | True | - | constant
+C10 Lemmas 1.2, 3.2: b >= 64 | §1 | 64 | b | True | 6 | monotone
+sqrt2 + pi/b <= 1.42 | §4 | 1.41421356237 | 1.42 | True | 10 | monotone
