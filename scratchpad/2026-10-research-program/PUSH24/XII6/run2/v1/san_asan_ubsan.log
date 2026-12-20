@@ -1,0 +1,10 @@
+Sun Dec 20 04:00:39 PM UTC 2026
+run 101 3000 exit 0 lines 61333 S 2320
+stest 101..3000 cut 1/10: digits 3593680 errors 0 kept low 6317 (true 1657) kept high 2054 (true 620) selfchecks 12111485
+stest 101 3000 exit 0
+run 1000109 exit 0 chk=a7ac3220ccf21087
+run 1000125 exit 0 chk=a762e93949295771
+run 2359297 exit 0 chk=e502cdc757858049
+selftest exit 0
+Sun Dec 20 04:04:17 PM UTC 2026
+all done

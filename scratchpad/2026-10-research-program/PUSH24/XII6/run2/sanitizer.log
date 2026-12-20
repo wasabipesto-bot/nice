@@ -1,1 +1,3 @@
-Sun Dec 20 15:21:46 UTC 2026
+Sanitizer build (cc -O1 -g -fsanitize=address,undefined) of c12x.c, started 15:21:46 UTC on the M4: the ssh call returned
+'Terminated' (exit 143) without output; the test process (stest 101..800 under ASan/UBSan) was found still running at
+15:30 UTC and killed by its PID (pid_san_killed.txt on the M4). Not completed: no sanitizer result.

@@ -1,0 +1,373 @@
+@long : ∀ {m x : ℕ},
+  440 < m →
+    1 ≤ x →
+      x < m →
+        F12S.Long (m + 1) x →
+          F12S.gN m x ≤ 10 ∧
+            ∃ ε A lo hi,
+              (ε = 1 ∧ A = 1 ∨ ε = -1 ∧ A = 3) ∧ ↑(F12S.bar m) - 6 ≤ hi - lo + 1 ∧ Window m x (F12S.bar m) ε A lo hi
+@high : ∀ {m x E : ℕ}, 2 ≤ m → 1 ≤ x → x < m → 8 ≤ E → F12S.KGe (m + 1) x E → Window m x E 1 1 2 (↑E - 5)
+@low : ∀ {m x E : ℕ}, 2 ≤ m → 1 ≤ x → x < m → F12S.JGe (m + 1) x E → Window m x E (-1) 3 (-↑E) (-1)
+@square_high : ∀ {m : ℕ},
+  0 < m → ∀ (x a : ℕ), ↑(F12S.fracDig (m + 1) (x ^ 2) ((m + 1 - 1) ^ 2) (a + 1)) = square m x 1 ↑a
+@square_low : ∀ {m x v y k : ℕ},
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        y < (m + 1) ^ v →
+          ↑(m + 1) ^ v ∣ ↑y * (↑(m + 1) - 1) ^ 2 - ↑x ^ 2 →
+            2 ≤ k → k < v → ↑(Niceness.dig (m + 1) y k) = square m x (-1) ↑(k + 1)
+Window : ℕ → ℕ → ℕ → ℤ → ℤ → ℤ → ℤ → Prop
+@Window.period : ∀ {m x E : ℕ} {ε A lo hi : ℤ}, Window m x E ε A lo hi → 0 < m → E - 4 ≤ M m x
+@Window.ten : ∀ {m x : ℕ} {ε A lo hi : ℤ}, Window m x (F12S.bar m) ε A lo hi → 440 < m → F12S.gN m x ≤ 10
+@square_period : ∀ {m x : ℕ}, 0 < m → ∀ (ε a a' : ℤ), a ≡ a' [ZMOD ↑(M m x)] → square m x ε a = square m x ε a'
+@cube_eq : ∀ {m : ℕ}, 0 < m → ∀ (x : ℕ) (k : ℤ), digit m (Lumen.Address.phase m x k / ↑m) = F12S.C70.lab (↑m) (↑x ^ 3) k
+@square_eq : ∀ {m : ℕ},
+  0 < m → ∀ (x : ℕ) (ε a : ℤ), square m x ε a = (↑m + 1) * (↑x ^ 2 * (ε + ↑m * a) % ↑m ^ 2) / ↑m ^ 2
+@lemmaA : ∀ {m x : ℕ},
+  0 < m →
+    ∀ (ε a j : ℤ) (F t : ℝ),
+      ↑m ∣ a * ↑x ^ 2 - ↑(F12S.gN m x) * j →
+        F - ↑ε * ↑x ^ 2 / ↑m = t + ↑(F12S.gN m x) * ↑j →
+          -shifted m x ε F ≤ t →
+            t < 1 - shifted m x ε F →
+              1 / (↑m + 1) ≤ shifted m x ε F → shifted m x ε F < 1 - 1 / (↑m + 1) → digit m (F / ↑m) = square m x ε a
+@corollaryA : ∀ {m x : ℕ},
+  0 < m →
+    ∀ (ε a j : ℤ) (F t : ℝ),
+      ↑m ∣ a * ↑x ^ 2 - ↑(F12S.gN m x) * j →
+        F - ↑ε * ↑x ^ 2 / ↑m = t + ↑(F12S.gN m x) * ↑j →
+          digit m (F / ↑m) ≠ square m x ε a → ∃ i, |shifted m x ε F + t / 2 - ↑i| ≤ |t| / 2 + 1 / (↑m + 1)
+@lift : ∀ {p E : ℕ} {A r : ℤ}, 0 < p → Inside p E A (↑r / ↑p) → ∃ a, A < a ∧ a < A + ↑E - 5 ∧ a ≡ r [ZMOD ↑p]
+@Window.forbidden : ∀ {m x E : ℕ} {ε A lo hi : ℤ},
+  Window m x E ε A lo hi →
+    0 < m →
+      ∀ {R j k : ℤ},
+        R * ↑x ^ 2 ≡ ↑(F12S.gN m x) [ZMOD ↑m] →
+          lo ≤ k →
+            k ≤ hi →
+              Inside (M m x) E A (↑(R * j) / ↑(M m x)) →
+                ∀ (t : ℝ),
+                  Lumen.Address.phase m x k - ↑ε * ↑x ^ 2 / ↑m = t + ↑(F12S.gN m x) * ↑j →
+                    ∃ i, |shifted m x ε (Lumen.Address.phase m x k) + t / 2 - ↑i| ≤ |t| / 2 + 1 / (↑m + 1)
+digit_mod : ∀ (m : ℕ) (u : ℝ), digit m u = ⌊(↑m + 1) * u⌋ % (↑m + 1)
+@square_mod : ∀ {m x : ℕ} {d : ℤ},
+  0 < m →
+    ↑m ∣ ↑x ^ 2 - d →
+      ∀ (ε a : ℤ), square m x ε a = (⌊(↑m + 1) * ↑ε * ↑x ^ 2 / ↑m ^ 2 + ↑a * ↑d / ↑m⌋ + a * d) % (↑m + 1)
+@flat : ∀ {m L : ℕ} {d : ℤ},
+  0 < m → 40 * L ≤ m → |d| ≤ 10 → ∀ (c : ℝ), ∃ s, |s| ≤ ↑L ∧ ∀ (i : ℤ), |i| < ↑L → ⌊c + ↑(s + i) * ↑d / ↑m⌋ = ⌊c⌋
+@block : ∀ {m x : ℕ} {d : ℤ},
+  16000000 ≤ m →
+    1 ≤ x →
+      x < m →
+        |d| ≤ 10 →
+          ↑m ∣ ↑x ^ 2 - d →
+            F12S.Long (m + 1) x →
+              ∃ Y z,
+                ∀ (k i : ℤ),
+                  |k - z| < ↑(span m) →
+                    |i| < ↑(width m) → digit m (Lumen.Address.phase m x k / ↑m) ≠ (Y + d * i) % (↑m + 1)
+G : ℕ → ℕ → ℕ → ℤ → ℤ → ℝ
+W : ℕ → ℕ → ℕ → ℤ → ℕ → ℝ
+W_nonneg : ∀ (N L K : ℕ) (A : ℤ) (h : ℕ), 0 ≤ W N L K A h
+@Lumen.FiniteSquare.fourier : ∀ {N L K : ℕ},
+  0 < N → 0 < L → 0 < K → ∀ (A V : ℤ), ∑ h ∈ Finset.range N, ↑(W N L K A h) * ee (↑V * ↑h / ↑N) = ↑(G N L K A V)
+@project : ∀ {m N P L K : ℕ},
+  0 < m →
+    0 < P →
+      N = m * P →
+        0 < L →
+          0 < K → ∀ (A V : ℤ), ∑ h ∈ Finset.range N with m ∣ h, ↑(W N L K A h) * ee (↑V * ↑h / ↑N) = ↑(G P L K A V / ↑m)
+@G_zero : ∀ {N L K : ℕ}, 0 < N → 0 < L → 0 < K → ∀ {A : ℤ}, 2 * ↑K ≤ |A| → |A| * ↑L + ↑K ≤ ↑N → G N L K A 0 = 1
+G_nn : ∀ (N L K : ℕ) (A V : ℤ), 0 ≤ G N L K A V
+@G_lower : ∀ {N L K : ℕ} {i : ℤ},
+  i ∈ seg L → ∀ (A V : ℤ), B L i * Lumen.FiniteSquare.inner N K (V - A * i) ≤ G N L K A V
+@inner_dist : ∀ {N K : ℕ}, 0 < N → 0 < K → ∀ (v : ℤ), 1 - ↑N / ↑K * distInt (↑v / ↑N) ≤ Lumen.FiniteSquare.inner N K v
+@inner_lead : ∀ {N K : ℕ}, 0 < K → ∀ (v j : ℤ), ↑N ∣ v - j → 1 - |↑j| / ↑K ≤ Lumen.FiniteSquare.inner N K v
+@B_total : ∀ {L : ℕ}, 0 < L → ∑ i ∈ seg L, B L i = ↑L
+@Lumen.FiniteSquare.translate : ∀ {N L K m P : ℕ},
+  0 < m →
+    0 < K →
+      m ≤ 41 * L →
+        P * m = 2 * (m + 1) * K → ∀ (d : ℤ), |d| ≤ 10 → ∀ (j : ℕ), 1 - 61 * ↑j / ↑m ≤ G N L K (2 * ↑K * d) (↑P * d * ↑j)
+@full_mass : ∀ {N L K : ℕ} {A : ℤ}, 0 < N → 0 < L → 0 < K → G N L K A 0 = 1 → ∑ h ∈ Finset.range N, W N L K A h = 1
+opposite : ∀ (u v : ℝ), distInt v + distInt u + distInt (v - u) ≤ 1
+@multiple : ∀ {β : ℝ} {h : ℕ} {δ : ℝ}, δ ≤ ↑h * distInt β → ↑h * distInt β ≤ 1 - δ → δ ≤ distInt (↑h * β)
+@choose_step : ∀ {m T : ℕ},
+  16000000 ≤ m →
+    m ≤ 20 * T + 80 →
+      ∀ (β : ℝ), 20 ≤ ↑m * distInt β → ∃ h ≤ T, 239 / 1000 * ↑T ≤ (↑T - ↑h) * (distInt (↑h * β) - 1 / ↑m)
+@pair_average : ∀ {m T : ℕ},
+  16000000 ≤ m →
+    m ≤ 20 * T + 80 →
+      ∀ (β : ℝ),
+        20 ≤ ↑m * distInt β →
+          ∀ (f u : ℕ → ℝ),
+            (∀ i ∈ Finset.range T, 0 ≤ f i) →
+              (∀ i ∈ Finset.range T, 1 - 2 * (↑m + 1) / ↑m * distInt (u i) ≤ f i) →
+                (∀ (i h : ℕ), ∃ z, u (h + i) - u i = ↑h * β + ↑z) → 239 / 1000 * ↑T ≤ ∑ i ∈ Finset.range T, f i
+@projected : ∀ {m L K T P : ℕ},
+  16000000 ≤ m →
+    m ≤ 20 * T + 80 →
+      0 < L →
+        0 < K →
+          P * m = 2 * (m + 1) * K →
+            ∀ (β : ℝ),
+              20 ≤ ↑m * distInt β →
+                ∀ (A : ℤ) (V : ℕ → ℤ),
+                  (∀ (i h : ℕ), ∃ z, (↑(V (h + i)) - ↑(V i)) / ↑P = ↑h * β + ↑z) →
+                    239 / 1000 * ↑T * ↑L ≤ ∑ i ∈ Finset.range T, G P L K A (V i)
+@projected_mean : ∀ {m L K T P : ℕ},
+  16000000 ≤ m →
+    m ≤ 20 * T + 80 →
+      0 < L →
+        m ≤ 40 * L + 120 →
+          0 < K →
+            P * m = 2 * (m + 1) * K →
+              ∀ (β : ℝ),
+                20 ≤ ↑m * distInt β →
+                  ∀ (A z : ℤ) (V : ℤ → ℤ),
+                    (∀ (k : ℤ) (h : ℕ), ∃ q, (↑(V (k + ↑h)) - ↑(V k)) / ↑P = ↑h * β + ↑q) →
+                      59 / 10000 <
+                        (∑ i ∈ Finset.range T, ∑ j ∈ Finset.range T, G P L K A (V (z + ↑i - ↑j)) / ↑m) / ↑T ^ 2
+@gap : ∀ {m L T : ℕ},
+  16000000 ≤ m → m ≤ 40 * L + 120 → 0 < T → ∀ {s : ℝ}, 239 / 1000 * ↑T ≤ s → 59 / 10000 < ↑L / ↑m * (s / ↑T)
+@TranslationBound : {ι : Type u_1} → Finset ι → (ι → ℝ) → (ι → ℝ) → ℕ → Prop
+box : ∀ (α : ℝ) (H : ℕ), 1 ≤ ↑H * distInt α → ↑H / 2 ≤ ∑ j ∈ Finset.range H, loss α j
+@tail : ∀ {ι : Type u_1} (s : Finset ι) (w α : ι → ℝ) (m : ℕ),
+  0 < m →
+    (∀ i ∈ s, 0 ≤ w i) → TranslationBound s w α m → ∀ (B : ℝ), 0 < B → ∑ i ∈ s with B ≤ ↑m * distInt (α i), w i ≤ 61 / B
+extra : ℕ → ℝ → ℝ
+root_cost : ∀ (m : ℕ), ∀ x ≤ (↑m + 18) ^ 2, √x ≤ 18 + extra m x
+@total_extra : ∀ {ι : Type u_1} (s : Finset ι) (w α : ι → ℝ) (m : ℕ),
+  0 < m → (∀ i ∈ s, 0 ≤ w i) → TranslationBound s w α m → ∑ i ∈ s, w i * extra m (↑m * distInt (α i)) ≤ 61 / 17
+@price : ∀ {m r T : ℕ},
+  16000000 ≤ m → 0 < r → r ≤ m → m ≤ 20 * T + 80 → ∀ x ≤ ↑m, ↑m ≤ x * ↑r → rho T r ≤ 5001 / 1000000 + extra m x / 4000
+@off_row : ∀ {ι : Type u_1} (s : Finset ι) (w α : ι → ℝ) (r : ι → ℕ) (m T : ℕ),
+  16000000 ≤ m →
+    m ≤ 20 * T + 80 →
+      (∀ i ∈ s, 0 ≤ w i) →
+        ∑ i ∈ s, w i ≤ 1 →
+          TranslationBound s w α m →
+            (∀ i ∈ s, 0 < r i ∧ r i ≤ m ∧ 1 ≤ distInt (α i) * ↑(r i)) → ∑ i ∈ s, w i * rho T (r i) < 59 / 10000
+@denominator : ∀ {m x h : ℕ} {d : ℤ},
+  0 < m →
+    x.Coprime m →
+      ↑m ∣ ↑x ^ 2 - d → ¬m ∣ h → 0 < denom m x h ∧ denom m x h ≤ m ∧ 1 ≤ distInt (freq m d h) * ↑(denom m x h)
+@Lumen.FiniteSquare.spectrum : ∀ {m N P L K : ℕ} {d : ℤ},
+  0 < m →
+    0 < L →
+      0 < K →
+        0 < P →
+          N = m * P →
+            |d| ≤ 10 →
+              m ≤ 41 * L →
+                P * m = 2 * (m + 1) * K →
+                  G N L K (2 * ↑K * d) 0 = 1 → TranslationBound (off N m) (W N L K (2 * ↑K * d)) (freq m d) m
+@spectral_cost : ∀ {m N P L K T x : ℕ} {d : ℤ},
+  16000000 ≤ m →
+    m ≤ 20 * T + 80 →
+      0 < L →
+        0 < K →
+          0 < P →
+            N = m * P →
+              |d| ≤ 10 →
+                m ≤ 41 * L →
+                  P * m = 2 * (m + 1) * K →
+                    G N L K (2 * ↑K * d) 0 = 1 →
+                      x.Coprime m →
+                        ↑m ∣ ↑x ^ 2 - d → ∑ h ∈ off N m, W N L K (2 * ↑K * d) h * rho T (denom m x h) < 59 / 10000
+tent : ℕ → ℤ → (ℤ → ℂ) → ℂ
+tent_identity : ∀ (T : ℕ) (z : ℤ) (f : ℤ → ℂ),
+  tent T z f = (∑ i ∈ Finset.range T, ∑ j ∈ Finset.range T, f (z + ↑i - ↑j)) / ↑T ^ 2
+rho : ℕ → ℕ → ℝ
+rho_le : ∀ (T r : ℕ), 0 < T → 0 < r → rho T r ≤ 1 / √↑r + √↑r / ↑T
+lemmaC : ∀ (r T : ℕ),
+  0 < r →
+    0 < T →
+      ∀ (a : ℤ),
+        IsCoprime a ↑r →
+          ∀ (θ β γ : ℝ),
+            (∃ n, θ = ↑a / ↑r + ↑n) → ∀ (z : ℤ), ‖tent T z fun x => ee (Lumen.Fejer.phase θ β γ x)‖ ≤ rho T r
+red : ℕ → ℤ → ℕ
+@reduce : ∀ {m : ℕ},
+  0 < m →
+    ∀ (z : ℤ),
+      0 < red m z ∧ red m z ≤ m ∧ ∃ a, IsCoprime a ↑(red m z) ∧ z = ↑(z.gcd ↑m) * a ∧ ↑m = ↑(z.gcd ↑m) * ↑(red m z)
+@red_dvd : ∀ {m : ℕ}, 0 < m → ∀ (z u : ℤ), ↑m ∣ u * z ↔ ↑(red m z) ∣ u
+@reduced_phase : ∀ {m : ℕ}, 0 < m → ∀ (z : ℤ), ∃ a, IsCoprime a ↑(red m z) ∧ ↑z / ↑m = ↑a / ↑(red m z)
+linear_sum_bound : ∀ (γ₀ γ₁ : ℝ) (M : ℕ), ‖∑ m ∈ Finset.range M, ee (γ₀ + γ₁ * ↑m)‖ * distInt γ₁ ≤ 1 / 2
+@F12.sum_ee_full_period : ∀ {m : ℕ},
+  0 < m → ∀ (n : ℤ), ∑ k ∈ Finset.range m, ee (↑n * ↑k / ↑m) = if ↑m ∣ n then ↑m else 0
+@opposite_row : ∀ {m N P L K : ℕ},
+  0 < m →
+    0 < P →
+      N = m * P →
+        0 < L →
+          0 < K →
+            ∀ (A V : ℤ), G N L K A V = 0 → ∑ h ∈ off N m, ↑(W N L K A h) * ee (↑V * ↑h / ↑N) = -↑(G P L K A V / ↑m)
+@term_bound : ∀ {m N x T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (z : ℤ) (V : ℤ → ℤ) (u c : ℝ),
+        (∀ (k : ℤ), ↑(V k) / ↑N = Lumen.Fejer.phase (↑x ^ 3 / ↑m) u c k) →
+          ∀ (h : ℕ), ‖tent T z fun k => ee (↑(V k) * ↑h / ↑N)‖ ≤ rho T (denom m x h)
+@exchange : ∀ {ι : Type u_1} (s : Finset ι) (w : ι → ℝ) (T : ℕ) (z : ℤ) (f : ι → ℤ → ℂ),
+  ∑ h ∈ s, ↑(w h) * tent T z (f h) =
+    (∑ i ∈ Finset.range T, ∑ j ∈ Finset.range T, ∑ h ∈ s, ↑(w h) * f h (z + ↑i - ↑j)) / ↑T ^ 2
+@Lumen.FiniteSquare.compare : ∀ {m N P L K T x : ℕ} {d : ℤ},
+  16000000 ≤ m →
+    m ≤ 20 * T + 80 →
+      0 < L →
+        0 < K →
+          0 < P →
+            N = m * P →
+              |d| ≤ 10 →
+                m ≤ 41 * L →
+                  m ≤ 40 * L + 120 →
+                    P * m = 2 * (m + 1) * K →
+                      G N L K (2 * ↑K * d) 0 = 1 →
+                        x.Coprime m →
+                          ↑m ∣ ↑x ^ 2 - d →
+                            ∀ (z : ℤ) (V : ℤ → ℤ) (u c β : ℝ),
+                              (∀ (k : ℤ), ↑(V k) / ↑N = Lumen.Fejer.phase (↑x ^ 3 / ↑m) u c k) →
+                                20 ≤ ↑m * distInt β →
+                                  (∀ (k : ℤ) (h : ℕ), ∃ q, (↑(V (k + ↑h)) - ↑(V k)) / ↑P = ↑h * β + ↑q) →
+                                    (∀ (k : ℤ), |k - z| < ↑T → G N L K (2 * ↑K * d) (V k) = 0) → False
+@grid_eq : ∀ {m : ℕ},
+  0 < m →
+    ∀ (x : ℕ) (Y k : ℤ), ↑(grid m x Y k) / ↑(size m) = Lumen.Address.phase m x k / ↑m - (2 * ↑Y + 1) / (2 * (↑m + 1))
+@poly_eq : ∀ {m : ℕ},
+  0 < m →
+    ∀ (x : ℕ) (Y k : ℤ),
+      ↑(grid m x Y k) / ↑(size m) =
+        Lumen.Fejer.phase (↑x ^ 3 / ↑m) (↑x ^ 3 / ↑m ^ 2) (↑x ^ 3 / ↑m ^ 3 - (2 * ↑Y + 1) / (2 * (↑m + 1))) k
+@step : ∀ {m : ℕ},
+  0 < m →
+    ∀ (x : ℕ) (Y k : ℤ) (h : ℕ),
+      ∃ q, (↑(grid m x Y (k + ↑h)) - ↑(grid m x Y k)) / ↑(subsize m) = ↑h * (↑x ^ 3 / ↑m) + ↑q
+@cube_distance : ∀ {m x : ℕ}, 0 < m → 20 ≤ F12S.t0 m x → 20 ≤ ↑m * distInt (↑x ^ 3 / ↑m)
+@hit : ∀ {m : ℕ},
+  0 < m →
+    ∀ (x : ℕ) (Y k d i j : ℤ),
+      j ∈ seg (m ^ 3) →
+        ↑(size m) ∣ grid m x Y k - 2 * ↑(m ^ 3) * d * i - j →
+          digit m (Lumen.Address.phase m x k / ↑m) = (Y + d * i) % (↑m + 1)
+@miss : ∀ {m x : ℕ} {Y k d : ℤ},
+  0 < m →
+    (∀ (i : ℤ), |i| < ↑(width m) → digit m (Lumen.Address.phase m x k / ↑m) ≠ (Y + d * i) % (↑m + 1)) →
+      G (size m) (width m) (m ^ 3) (2 * ↑(m ^ 3) * d) (grid m x Y k) = 0
+@normalized : ∀ {m : ℕ} {d : ℤ},
+  16000000 ≤ m → 1 ≤ |d| → |d| ≤ 10 → G (size m) (width m) (m ^ 3) (2 * ↑(m ^ 3) * d) 0 = 1
+small_square : ∀ (m x : ℕ) (d : ℤ),
+  16000000 ≤ m →
+    1 ≤ x → x < m → x.Coprime m → 1 ≤ |d| → |d| ≤ 10 → ↑m ∣ ↑x ^ 2 - d → 20 ≤ F12S.t0 m x → ¬F12S.Long (m + 1) x
+F12S.C57.c12_57_holds : ∀ (m x Q : ℕ) (A T : ℤ),
+  16000000 < m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          (F12S.gN m x, Q, T.natAbs) ∈ F12S.Next.Six →
+            ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * ↑m * A + T →
+              ¬F12S.Next.Exc57 (F12S.gN m x) Q T.natAbs m → F12S.C70.Window (↑m) (↑x ^ 3)
+F12S.Next.C56.c12_56_holds : ∀ (m x Q : ℕ) (A T : ℤ),
+  16000000 < m →
+    ¬5 ∣ m →
+      F12S.Next.Cond56 m →
+        1 ≤ x →
+          x < m →
+            F12S.gN m x = 9 →
+              (Q, T.natAbs) ∈ F12S.Next.NineCls → ↑Q * ↑x ^ 3 = 9 * ↑m * A + T → F12S.Next.Window12 (↑m) (↑x ^ 3)
+F12S.C70.c12_70_holds : ∀ (m x Q : ℕ) (A τ : ℤ),
+  16000000 < m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          F12S.Rel m x (F12S.gN m x) Q A τ →
+            (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ResidT → ¬F12S.Exc70 (F12S.gN m x) m → ¬F12S.Long (m + 1) x
+F12S.C43.c12_43L0_holds : ∀ (m x Q : ℕ) (A τ : ℤ),
+  10200000000 ≤ m →
+    F12S.Adm m →
+      1 ≤ x →
+        x < m →
+          F12S.Rel m x (F12S.gN m x) Q A τ →
+            (↑Q).gcd A = 1 →
+              (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ElevenT → F12S.Long (m + 1) x → F12S.C55.TabL (F12S.gN m x) Q τ.natAbs m
+F12S.C70.not_long_of_window : ∀ (m x : ℕ),
+  16000000 < m → 1 ≤ x → x < m → F12S.C70.Window (↑m) (↑x ^ 3) → ¬F12S.Long (m + 1) x
+F12S.unit_not_long : F12S.Inputs → ∀ {m x : ℕ}, 16000000 ≤ m → 1 ≤ x → x < m → x.Coprime m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_I : ∀ (m x Q g D N₀ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * N₀ →
+              0 < D →
+                0 < g →
+                  1 ≤ u →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      N₀.Coprime (2 * u) →
+                        2 * (4 * u + 3) ^ 2 ≤ N₀ → 500 * (N₀ + 6 * (4 * u + 1) * Q * D) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_H : ∀ (m x Q g D N₀ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * N₀ →
+              0 < D →
+                0 < g →
+                  2 ≤ u →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      Q * D % 2 = 1 →
+                        N₀.Coprime u →
+                          2 * (2 * u + 3) ^ 2 ≤ N₀ →
+                            500 * (N₀ + 3 * (2 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_both : ∀ (m x Q g D N₀ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * N₀ →
+              0 < D →
+                0 < g →
+                  2 ≤ u →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      Q * D % 2 = 1 →
+                        N₀.Coprime (2 * u) →
+                          2 * (4 * u + 3) ^ 2 ≤ N₀ →
+                            1000 * (6 * (4 * u + 1) * Q * D + 1) + 500 * N₀ < 98 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_IV_odd_gen : ∀ (m x Q g D N₁ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * (4 * N₁) →
+              0 < D →
+                0 < g →
+                  u % 4 = 2 →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      A % 2 = 1 →
+                        N₁.Coprime (u / 2) →
+                          2 * (4 * u + 3) ^ 2 ≤ 4 * N₁ →
+                            500 * (N₁ + 6 * (4 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x
+F12S.C43.excl_IV_even_gen : ∀ (m x Q g D N₁ u : ℕ) (A e : ℤ),
+  16000000 < m →
+    1 ≤ x →
+      x < m →
+        e = 1 ∨ e = -1 →
+          1 ≤ Q →
+            m = g * D * (4 * N₁) →
+              0 < D →
+                0 < g →
+                  u % 4 = 2 →
+                    ↑Q * ↑x ^ 3 = ↑g * ↑m * A + e * ↑g * ↑u →
+                      A % 2 = 0 →
+                        Q * D % 2 = 1 →
+                          N₁.Coprime (u / 2) →
+                            2 * (2 * u + 3) ^ 2 ≤ 4 * N₁ →
+                              500 * (2 * N₁ + 3 * (2 * u + 1) * Q * D + 1) < 49 * m → ¬F12S.Long (m + 1) x

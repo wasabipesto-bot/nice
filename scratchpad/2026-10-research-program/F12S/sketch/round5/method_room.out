@@ -1,0 +1,24 @@
+1. The proof as written: M = 16,000,000, |d| <= 10, t0 >= 20, j0 = 18
+   upper side as proved (Cost.off_row): 5001/10^6 + 61/(17*4000) = 100267/17000000 = 0.005898058823529412
+   59/10000 - upper = 33/17000000 = 1.9411764705882353e-06
+   lower side as proved (Pairing.gap): 239/1000 * L/m, least over 16,000,000 <= m < 16,000,200 at m = 16000039 : 47799761/8000019500 = 0.00597495556104582
+   lower - 59/10000 = 11992919/160000390000 = 7.495556104581995e-05
+   this script's parametric sides at the same point: lower >= 0.00599992156259336  upper <= 0.005882382353099267  closes: True
+
+2. Least threshold M (to 3 digits) at which the same skeleton closes, by (dmax, tau), best j0 in 4..400
+   dmax \ tau            9          12          16          20          21          40         100        1000
+            1     4.08e+08    4.54e+07    2.02e+07     1.4e+07    1.32e+07    8.97e+06    8.97e+06    8.97e+06
+            5     4.25e+08    4.72e+07     2.1e+07    1.46e+07    1.37e+07    9.32e+06    9.32e+06    9.32e+06
+           10     4.46e+08    4.95e+07     2.2e+07    1.53e+07    1.44e+07    9.78e+06    9.78e+06    9.78e+06
+           20     2.32e+09    2.58e+08    1.15e+08    7.97e+07    7.49e+07     5.1e+07     5.1e+07     5.1e+07
+           50     2.74e+10    3.04e+09    1.35e+09     9.4e+08    8.83e+08    6.02e+08    6.02e+08    6.02e+08
+          100     2.12e+11    2.35e+10    1.05e+10    7.26e+09    6.82e+09    4.65e+09    4.65e+09    4.65e+09
+          300     5.52e+12    6.13e+11    2.72e+11    1.89e+11    1.78e+11    1.21e+11    1.21e+11    1.21e+11
+         1000        2e+14    2.22e+13    9.87e+12    6.85e+12    6.44e+12    4.39e+12    4.39e+12    4.39e+12
+
+3. At the thresholds of the remaining fields: largest dmax for which the skeleton closes at tau = 20, and least tau at dmax = 10
+   M = 16,000,000   largest dmax at tau = 20:     10    least tau at dmax = 10: 20
+   M = 10^9         largest dmax at tau = 20:     51    least tau at dmax = 10: 9
+   M = 9*10^12      largest dmax at tau = 20:   1050    least tau at dmax = 10: 9
+   M = 10^16        largest dmax at tau = 20:  11400    least tau at dmax = 10: 9
+   M = 9*2^58       largest dmax at tau = 20:  20000    least tau at dmax = 10: 9

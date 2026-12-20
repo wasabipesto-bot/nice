@@ -1,9 +1,12 @@
 import F12S.Remaining6
 import F12S.Remaining7
+import F12S.Remaining9
 import F12S.Next.C56
 
-/-! Axioms of the seven forms of the main theorem and of every discharged statement. Expected for each line:
-exactly `propext`, `Classical.choice`, `Quot.sound`. `build-all.sh` counts the lines. -/
+/-! Axioms of the ten forms of the main theorem (`conj12_of_inputs`, `conj12_of_remaining`,
+`conj12_of_remaining2` … `conj12_of_remaining9`), of every discharged or proved statement, and of the maps between
+`Remaining7`, `Remaining8`, `Remaining9`. Expected for each line: exactly `propext`, `Classical.choice`, `Quot.sound`.
+`build-all.sh` counts the lines (32). -/
 
 open F12S
 
@@ -12,6 +15,8 @@ example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c1
 
 #check @F12S.conj12_of_remaining6
 #check @F12S.conj12_of_remaining7
+#check @F12S.conj12_of_remaining8
+#check @F12S.conj12_of_remaining9
 
 #print axioms F12S.conj12_of_inputs
 #print axioms F12S.conj12_of_remaining
@@ -21,6 +26,8 @@ example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c1
 #print axioms F12S.conj12_of_remaining5
 #print axioms F12S.conj12_of_remaining6
 #print axioms F12S.conj12_of_remaining7
+#print axioms F12S.conj12_of_remaining8
+#print axioms F12S.conj12_of_remaining9
 
 #print axioms F12S.endpoints
 #print axioms F12S.propV_holds
@@ -35,3 +42,12 @@ example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c1
 #print axioms F12S.C43.c12_43L0_holds
 #print axioms Lumen.FiniteSquare.small_square
 #print axioms F12S.c12_65a_holds
+#print axioms F12S.C55.c12_55_holds'
+#print axioms F12S.Smooth.smooth_big
+#print axioms F12S.Smooth.c12_45_holds'
+#print axioms F12S.Smooth.c12_46_holds'
+#print axioms F12S.remaining8_of_remaining7
+#print axioms F12S.remaining8_of_remaining9
+#print axioms F12S.remaining9_of_remaining8
+#print axioms F12S.c12_55f_of_shapes
+#print axioms F12S.f62_of_units

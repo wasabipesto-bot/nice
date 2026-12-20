@@ -1,0 +1,9 @@
+Sun Dec 20 03:59:14 PM UTC 2026
+run 101 3000 exit 0 lines 61333 S 2320
+stest 101..3000 cut 1/10: digits 3593680 errors 0 kept low 6317 (true 1657) kept high 2054 (true 620) selfchecks 12111485
+stest 101 3000 exit 0
+c12x.c:632:5: runtime error: null pointer passed as argument 1, which is declared to never be null
+run 1000109 exit 1 
+run 1000125 exit 0 chk=a762e93949295771
+c12x.c:632:5: runtime error: null pointer passed as argument 1, which is declared to never be null
+run 2359297 exit 1 

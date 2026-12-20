@@ -313,6 +313,43 @@ re-runs; three of the computed ledgers were recomputed by one referee only.
   checking" until the second run of the weak input is in, or until a person has read it. (d) ask for a
   reading by a person. My recommendation: leave the default, and decide (a) yourself before 31 December.
 
+## 15. Putting the written parts of conjecture 12 into Lean: go on to a pilot, or stop at the assembly? (new 2026-12-20 17:36 UTC)
+
+You asked on 2026-12-19 whether Lean could settle conjecture 12 in full; I said no and promised a measured
+design before any proving. It is in (`F12S/DESIGN-ROUND5.md`, `F12S/DESIGN-LAYER-I.md`, both of 2026-12-20).
+
+**Where the Lean package stands** (`F12S/conj12s/`, audited): Dan's statement follows from 25 named hypotheses.
+14 of them are computations of 10⁵ to 10⁹ steps that Lean's kernel will never check. 11 are written proofs.
+It is not a Lean proof of conjecture 12 and cannot become one in full.
+
+**What was measured.**
+- The contributor's finite method, which proved one hypothesis on 2026-12-20, does not carry over to the other
+  written ones: each needs its analytic argument formalised (about 5 to 19 prover legs each; a leg is one
+  agent for 10 to 40 minutes) and, for most, its numerical table checked by the kernel.
+- The kernel can check those tables. Five real rows of one table were proved through a checker whose soundness
+  is proved once: 25 to 29 seconds and about 8 GB of memory per row, standard axioms only. Extrapolated kernel
+  time per table: minutes to hours for four of them, tens of hours for two, and 180 to 480 core-hours for the
+  largest (43,456 rows), which would be a cluster batch.
+
+**Options.**
+- **(a) A bounded pilot (my recommendation).** One written hypothesis end to end: `c12_64` (the unit digits in
+  the middle range; 865 table rows, about 1.7 hours of kernel time on eventeo). Its discharge also removes
+  `c12_62`, which follows from it in Lean, so the count would go from 25 to 23. Estimated 12 to 15 legs with
+  the audit, about 3 to 4 points of the weekly budget, half a day. It gives the real cost per hypothesis before
+  anything larger is decided.
+- **(b) The full written part that the design ranks as reachable** (five hypotheses: `c12_69`, `c12_64`,
+  `c12_67`, `c12_68`, `c12_63i`): about 50 legs, 10 to 13 points, two to three days, plus the cluster batch for
+  the largest table. The count would go to about 19, of which 14 are the computations.
+- **(c) Stop at the assembly.** Publish the two designs and the five proved rows, leave the analytic layers to
+  the contributor (who is writing Lean aimed at these hypotheses) with us checking and wiring, and spend the
+  budget on other lines (the second cluster run, conjecture 2).
+
+- **Default (what happens if you say nothing):** (c) until you answer. I start no proving on this line; the
+  designs are published; contributed Lean is checked and wired as it comes.
+- **What it buys, in one sentence:** each written hypothesis discharged replaces "checked by AI referees, table
+  evaluated by scripts" with "checked by Lean's kernel" for that step; it does not touch the 14 computations,
+  for which the second cluster run (prepared separately, coming to you as its own question) is the remedy.
+
 ## What happens next if you say nothing
 
 1. Pull request #286 stays a draft. I watch its CI, fix a red check with a new commit and say so, answer review

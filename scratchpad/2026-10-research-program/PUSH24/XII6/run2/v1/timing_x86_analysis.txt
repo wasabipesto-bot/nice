@@ -1,0 +1,18 @@
+need 0: 17 bases, k_bridge 4.575e-07, run/bridge 1.615, fast16/bridge 1.276, run/fast16 1.266
+need 1: 10 bases, k_bridge 5.144e-07, run/bridge 0.743, fast16/bridge 0.736, run/fast16 1.009
+need 2: 11 bases, k_bridge 4.648e-07, run/bridge 0.773, fast16/bridge 0.770, run/fast16 1.004
+need 3: 10 bases, k_bridge 4.594e-07, run/bridge 0.759, fast16/bridge 0.760, run/fast16 0.999
+stratified: run/bridge 0.965, fast16/bridge 0.881; high-side check on every digit adds 9.6% to the total
+bridge k on eventeo 4.740e-07 s per unit b -> 13431 eventeo core-hours for the range
+run (v1, production): x0.965 -> planned 7,300 (5,100-9,500) -> 7043 (4920-9165) cluster core-hours
+fast16: x0.881 -> planned 7,300 (5,100-9,500) -> 6428 (4491-8366) cluster core-hours
+test bases (b, bridge, run, fast16, run/bridge):
+    1000109    1.10    0.42    0.42 0.38
+    2359297    2.13    0.78    0.79 0.37
+    4782970    3.34    5.66    4.17 1.69
+    8035969    3.67    2.70    2.69 0.74
+    9437185    8.90   10.71    7.72 1.20
+   12209442    5.39    4.14    4.14 0.77
+   14348908   10.33    5.58    5.64 0.54
+   14821685   17.54   21.70   16.79 1.24
+   15947938   13.96    6.91    6.92 0.49

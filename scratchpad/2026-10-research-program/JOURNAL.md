@@ -27,6 +27,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   Swinnerton-Dyer conjecture and Tate–Shafarevich groups): nothing on digit problems; accepted.
 - **Reconcile:** #286 unchanged (no comment, no review, 22 passed, 3 cancelled, 3 skipped; main has not moved).
   Vast: nothing rented. eventeo off since 05:26 UTC, 0.4 kWh in the last 24 hours.
+- **Then (recorder, 2026-12-20 17:35 UTC):** F12S.10 (the round-5 design, an assessment: the finite method reaches none of the other written hypotheses; B0 bypasses `c12_55f`; B1 proves the smooth rows from i = 11 at m ≥ 10⁹; leads L1–L3; Part 4 lists what a certified evaluator needs) and F12S.11 (INT8: `conj12_of_remaining9`, 25 hypotheses, two narrowed, 14 statements proved, 105 of 105 files; audit: no defect in the Lean, one README wording defect and two remarks, corrected in `gen_readme9.py`, README regenerated 17:32 UTC). Not a Lean proof of conjecture 12. A note for the contributor on claim 131 was posted at 16:31 UTC. The harness declined the launch of the machine-replay agent (plan line CMP) at about 15:25 UTC; not done by another route; told to the user; parked. Integrator's deviations (`NOTES-INT8.md`): a fourth import in `Assembly2.lean`; three proof copies in `Remaining9.lean` forced by a circularity; `CheckInt8.lean` folded into `CheckAll`; nothing under `/tmp`. Usage estimate 9 % / 9 % at 17:33 UTC.
 
 ## 2026-12-19, 05:48 UTC: cycle 40: conjecture 12 open only below 10⁹ and only for non-unit digits; six more contributions in checking
 

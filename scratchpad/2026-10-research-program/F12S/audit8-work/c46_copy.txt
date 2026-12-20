@@ -1,0 +1,10 @@
+theorem c12_46_of_r (c62 : F62) (c63i : F63i)
+    (small : ∀ i j, 3 ≤ i → 3 ≤ j → 16000000 < 2 ^ i * 3 ^ j → 2 ^ i * 3 ^ j < 10 ^ 16 →
+      (i ≤ 10 ∨ 2 ^ i * 3 ^ j < 10 ^ 9) → NoTwoRun (2 ^ i * 3 ^ j + 1)) :
+    ∀ i j, 3 ≤ i → 3 ≤ j → 16000000 < 2 ^ i * 3 ^ j → 2 ^ i * 3 ^ j < 10 ^ 16 →
+      NoTwoRun (2 ^ i * 3 ^ j + 1) := by
+  intro i j hi hj hlo hhi
+  by_cases h : i ≤ 10 ∨ 2 ^ i * 3 ^ j < 10 ^ 9
+  · exact small i j hi hj hlo hhi h
+  · rw [not_or, not_le, not_lt] at h
+    exact smooth_big_c0 c62 c63i i j (by omega) hj h.2

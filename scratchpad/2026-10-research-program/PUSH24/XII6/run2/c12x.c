@@ -2,6 +2,16 @@
  * REVERIFY/c12-second/c12.c, which shares no code with PUSH24/XII6/bridge.c) plus a linear-time sieve,
  * mode "fast".  Everything above the line "run2 sieve" is c12_128.c unchanged.
  *
+ * Version 1 (frozen for review and packaging; changes from v0 in run2/IMPLEMENTATION.md):
+ *   c12x run LO HI        production, every base LO..HI (inclusive), 101 <= LO <= HI <= 16000000; bases with
+ *                         b mod 5 = 1 produce no line; per base J/A/W lines and an S line (no CPU field), then
+ *                         "DONE LO HI".  High-side self-check on every digit.  Exit 0 only if everything passed;
+ *                         2 bad range, 3 closed-form/inverse self-check failure, 2 (lowK/highP) impossible
+ *                         expansion, 4 write error, 5 allocation failure.
+ *   c12x selftest         19 reference bases with expected checksums; one line each, then PASSED/FAILED (exit 0/1).
+ *   c12x fast LO HI [hn hd [cmp]]   v0's diagnostic mode (S line with CPU seconds); c12x stest/ends/search/verify/dump.
+ *   Build: cc -O2 -Wall -Wextra -o c12x c12x.c   (C99 with __int128; libc only)
+ *
  * Original header of c12.c follows.
  * c12.c -- second, independent exact search for nice two-run numbers
  * (conjecture 12), written from the definition.  See
@@ -372,9 +382,9 @@ static void verify_base(i64 b, long S, long X) {
  * among the square digits of the window" is O(1).  Positions 0, 1 (low) and depths 1..3 (high) are
  * checked against the definitional digits for every digit x (abort on any mismatch).
  */
-#ifndef CHKSTEP
-#define CHKSTEP 16   /* high-side self-check on every 16th digit (the low side checks every digit) */
-#endif
+/* v1: high-side self-check on every g_chkstep-th digit (the low side checks every digit).  Mode run and selftest
+ * set it to 1 (every digit); mode fast keeps v0's 16; env C12X_CHKSTEP overrides in fast mode (for timing). */
+static u64 g_chkstep = 16;
 static u64 gm, gm2, gb; static double ginvm;
 static u64 A21, A31, A32;   /* z2 = [a < A21], z3 = [a < A31] + [a < A32] (set by zthr) */
 static long g_selfchk, g_probes;
@@ -402,6 +412,7 @@ static void egcd_table(void) {
     u64 m = gm;
     TG = malloc(sizeof(uint32_t) * (m + 1)); TI = malloc(sizeof(uint32_t) * (m + 1));
     unsigned char *nonunit = calloc(m + 1, 1);
+    if (!TG || !TI || !nonunit) { fprintf(stderr, "ALLOC failure b=%ld\n", (long)B); exit(5); }
     u64 r = m;
     for (u64 p = 2; p * p <= r; p++) if (r % p == 0) { while (r % p == 0) r /= p; for (u64 k = p; k <= m; k += p) nonunit[k] = 1; }
     if (r > 1) for (u64 k = r; k <= m; k += r) nonunit[k] = 1;
@@ -507,8 +518,8 @@ static int low_sieve(u64 c, u64 E) {
 static int high_sieve(u64 a, u64 E) {
     u64 m = gm, b = gb, a2 = a * a, q = a2 / m, s = a2 % m;
     u64 z2 = a < A21, z3 = (a < A31) + (a < A32);
-    /* self-check (every digit a == 0 mod CHKSTEP): definitional fractional digits 1..3 by long division, and z2, z3 */
-    int chk = (a % CHKSTEP) == 0; u64 fs[3] = {0, 0, 0}, fc[3] = {0, 0, 0};
+    /* self-check (every digit a == 0 mod g_chkstep): definitional fractional digits 1..3 by long division, and z2, z3 */
+    int chk = (a % g_chkstep) == 0; u64 fs[3] = {0, 0, 0}, fc[3] = {0, 0, 0};
     if (chk) { u128 r2 = a2, r3 = (u128)a2 * a, M3 = (u128)gm2 * m;
       for (int j = 0; j < 3; j++) { r2 *= b; fs[j] = qdiv(r2, gm2); r2 -= (u128)fs[j] * gm2; r3 *= b; fc[j] = qdiv(r3, M3); r3 -= (u128)fc[j] * M3; }
       if (z2 != (fs[0] ? 0u : 1u) || z3 != (fc[0] ? 0u : (fc[1] ? 1u : 2u))) { fprintf(stderr, "SELFCHECK high z b=%ld a=%llu\n", (long)B, (unsigned long long)a); exit(3); } }
@@ -534,9 +545,15 @@ static int high_sieve(u64 a, u64 E) {
 /* z2 + z3 by thresholds (z2 = [a^2 b < m^2], z3 = [a^3 b < m^3] + [a^3 b^2 < m^3]) */
 static void zthr(void) {
     u128 m2 = gm2, m3 = (u128)gm2 * gm; u64 a;
-    for (a = 1; (u128)a * a * gb < m2; a++); A21 = a;
-    for (a = 1; (u128)a * a * a * gb < m3; a++); A31 = a;
-    for (a = 1; (u128)a * a * a * gb * gb < m3; a++); A32 = a;
+    for (a = 1; (u128)a * a * gb < m2; a++)
+        ;
+    A21 = a;
+    for (a = 1; (u128)a * a * a * gb < m3; a++)
+        ;
+    A31 = a;
+    for (a = 1; (u128)a * a * a * gb * gb < m3; a++)
+        ;
+    A32 = a;
 }
 static inline int zsum(u64 a) { return (a < A21) + (a < A31) + (a < A32); }
 
@@ -579,15 +596,18 @@ static long low_pass(u64 E) {
 static int g_cmpmode = 1;   /* 1: low cut <= h so that every J >= h is listed (comparable with the first run) */
 static u64 fnv1(u64 h, const char *t) { for (; *t; t++) { h ^= (unsigned char)*t; h *= 1099511628211ULL; } return h; }
 
-static void fast_base(i64 b, u64 hnum, u64 hden) {
-    if (b < 3 || b % 5 == 1) return;
-    Lr = (b + 3) / 5; if (Lr < 2) return;
+/* v1: prod = 1 (modes run, selftest): S line without the CPU field (byte-identical across machines), allocation
+ * failures stop the program (exit 5).  Lines go to fo.  Returns the per-base checksum (0 if the base was skipped). */
+static u64 fast_base(i64 b, u64 hnum, u64 hden, int prod, FILE *fo) {
+    if (b < 3 || b % 5 == 1) return 0;
+    Lr = (b + 3) / 5; if (Lr < 2) return 0;
     struct timespec t0, t1; clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t0);
     B = b; M = b - 1; gm = (u64)M; gm2 = gm * gm; gb = (u64)b; ginvm = 1.0 / (double)gm; divm_init();
     cpu_cap = (int)(b / 2 + 3);
     seen = calloc(b, sizeof(int)); gen = 0;
     int Lm = (int)Lr + 2;
     XN = calloc(Lm, sizeof(u64)); XS = calloc(2 * Lm + 2, sizeof(u64)); XC = calloc(3 * Lm + 3, sizeof(u64)); XCNT = calloc(b, sizeof(int));
+    if (!seen || !XN || !XS || !XC || !XCNT) { fprintf(stderr, "ALLOC failure b=%ld\n", (long)b); exit(5); }
     u64 L = (u64)Lr, h = (L + 1) / 2; int need = (int)(5 * L - (u64)b);
     g_tex = 0; g_probes = 0; double tA = cpu_s();
     zthr(); egcd_table();
@@ -609,10 +629,11 @@ static void fast_base(i64 b, u64 hnum, u64 hden) {
         if (H2 < Hc) sH2 = high_pass(H2, need);
     }
     double tE = cpu_s();
-    qsort(HL, nH, sizeof(xe_t), cmpxe); qsort(LL, nL, sizeof(xe_t), cmpxe);
+    if (nH) qsort(HL, nH, sizeof(xe_t), cmpxe);   /* v1: no qsort on an empty (NULL) list (gcc UBSan, nonnull) */
+    if (nL) qsort(LL, nL, sizeof(xe_t), cmpxe);
     char line[256]; u64 hs = 1469598103934665603ULL;
-    for (size_t i = 0; i < nL; i++) if (LL[i].e >= h) { snprintf(line, sizeof line, "J %ld %llu %llu\n", (long)b, (unsigned long long)LL[i].x, (unsigned long long)(LL[i].e < L - 1 ? LL[i].e : L - 1)); fputs(line, stdout); hs = fnv1(hs, line); }
-    for (size_t i = 0; i < nH; i++) { snprintf(line, sizeof line, "A %ld %llu %llu\n", (long)b, (unsigned long long)HL[i].x, (unsigned long long)HL[i].e); fputs(line, stdout); hs = fnv1(hs, line); }
+    for (size_t i = 0; i < nL; i++) if (LL[i].e >= h) { snprintf(line, sizeof line, "J %ld %llu %llu\n", (long)b, (unsigned long long)LL[i].x, (unsigned long long)(LL[i].e < L - 1 ? LL[i].e : L - 1)); fputs(line, fo); hs = fnv1(hs, line); }
+    for (size_t i = 0; i < nH; i++) { snprintf(line, sizeof line, "A %ld %llu %llu\n", (long)b, (unsigned long long)HL[i].x, (unsigned long long)HL[i].e); fputs(line, fo); hs = fnv1(hs, line); }
     /* words: a in HL (exact P_a) or a = m (AM rule, lo = L - 2); c in LL with J_c >= lo_a */
     long surv = 0, dsok = 0, nice = 0;
     for (size_t ia = 0; ia <= nH; ia++) {
@@ -628,7 +649,7 @@ static void fast_base(i64 b, u64 hnum, u64 hden) {
                 dsok++;
                 int nc = exact((i64)a, (i64)c, (int)v); nice += nc;
                 snprintf(line, sizeof line, "W %ld %llu %llu %llu %llu %s\n", (long)b, (unsigned long long)a, (unsigned long long)c, (unsigned long long)(L - v), (unsigned long long)v, nc ? "NICE" : "not");
-                fputs(line, stdout); hs = fnv1(hs, line);
+                fputs(line, fo); hs = fnv1(hs, line);
             }
         }
     }
@@ -636,11 +657,16 @@ static void fast_base(i64 b, u64 hnum, u64 hden) {
     double cpu = (t1.tv_sec - t0.tv_sec) + 1e-9 * (t1.tv_nsec - t0.tv_nsec);
     snprintf(line, sizeof line, "%ld %d %llu %llu %llu %ld %ld %ld %zu %zu", (long)b, need, (unsigned long long)Hc, (unsigned long long)Lc, (unsigned long long)H2, surv, dsok, nice, nH, nL);
     hs = fnv1(hs, line);
-    printf("S %ld L=%llu need=%d Hc=%llu Lc=%llu H2=%llu survH=%ld,%ld survL=%ld nA=%zu nJ=%zu surv=%ld dsok=%ld nice=%ld chk=%016llx cpu=%.3f\n",
-           (long)b, (unsigned long long)L, need, (unsigned long long)Hc, (unsigned long long)Lc, (unsigned long long)H2, sH1, sH2, sL, nH, nL, surv, dsok, nice, (unsigned long long)hs, cpu);
+    if (prod)
+        fprintf(fo, "S %ld L=%llu need=%d Hc=%llu Lc=%llu H2=%llu survH=%ld,%ld survL=%ld nA=%zu nJ=%zu surv=%ld dsok=%ld nice=%ld chk=%016llx\n",
+               (long)b, (unsigned long long)L, need, (unsigned long long)Hc, (unsigned long long)Lc, (unsigned long long)H2, sH1, sH2, sL, nH, nL, surv, dsok, nice, (unsigned long long)hs);
+    else
+        fprintf(fo, "S %ld L=%llu need=%d Hc=%llu Lc=%llu H2=%llu survH=%ld,%ld survL=%ld nA=%zu nJ=%zu surv=%ld dsok=%ld nice=%ld chk=%016llx cpu=%.3f\n",
+               (long)b, (unsigned long long)L, need, (unsigned long long)Hc, (unsigned long long)Lc, (unsigned long long)H2, sH1, sH2, sL, nH, nL, surv, dsok, nice, (unsigned long long)hs, cpu);
     if (getenv("C12X_TIME")) fprintf(stderr, "T %ld table=%.3f high1=%.3f low=%.3f high2=%.3f words=%.3f exact=%.3f probes/digit=%.2f\n", (long)b, tB - tA, tC - tB, tD - tC, tE - tD, cpu_s() - tE, g_tex, (double)g_probes / (double)gm);
-    fflush(stdout);
+    fflush(fo);
     free(seen); free(XN); free(XS); free(XC); free(XCNT); free(TG); free(TI); TG = TI = NULL;
+    return hs;
 }
 
 /* sieve test: every digit of every base in [lo, hi]: sieve decision vs exact end at cut E = ceil(num m / den) */
@@ -670,14 +696,54 @@ static void stest(i64 lo, i64 hi, u64 num, u64 den) {
            (long)lo, (long)hi, (unsigned long long)num, (unsigned long long)den, nd, err, keptL, trueL, keptH, trueH, g_selfchk);
 }
 
+/* v1: reference bases for mode selftest.  Expected checksums = the chk field of the S line written by v0
+ * (c12x_v0.c, sha256 d24cba34...af1d123b) in mode "fast b b" (cut 1/16, comparison mode), Apple clang 17, arm64,
+ * 2026-12-20; the run/selftest S line hashes the same text, so they must agree on every machine. */
+static const struct { long b; unsigned long long chk; } REF[] = {
+    { 102, 0xb64e5c75fcb4709aULL }, { 104, 0x0c4007e1bb0cd4d0ULL }, { 105, 0x9c69db9e14ab994eULL }, { 110, 0x248fe4b912700e98ULL },
+    { 2000, 0x5b4f9c2b9b155b3cULL }, { 4000, 0x574e9f90927a27e6ULL },
+    { 100665, 0xa6c33dc1daca5b35ULL }, { 101625, 0x6dcaa8cad8672ea3ULL }, { 104265, 0x45ef3659471aade7ULL },
+    { 1000109, 0xa7ac3220ccf21087ULL }, { 1000125, 0xa762e93949295771ULL }, { 1048577, 0x6b3ae4e5dd3f4ebbULL },
+    { 2359297, 0xe502cdc757858049ULL }, { 4782970, 0x3e7bbb5a868114f3ULL }, { 9437185, 0x7bccc41c9d71a4c8ULL },
+    { 14348908, 0x06b558f77d34a8a7ULL }, { 14821685, 0xcb208a1dcce40307ULL }, { 15947938, 0x78796fdcd6759625ULL },
+    { 15999999, 0x941fd63fef13e8dfULL },
+};
+static int out_ok(void) { fflush(stdout); return !ferror(stdout); }
+
 int main(int argc, char **argv) {
+    if (argc >= 2 && !strcmp(argv[1], "run")) {          /* v1 production: run LO HI (inclusive) */
+        if (argc != 4) { fprintf(stderr, "usage: c12x run LO HI   (101 <= LO <= HI <= 16000000)\n"); return 2; }
+        char *e1, *e2; long lo = strtol(argv[2], &e1, 10), hi = strtol(argv[3], &e2, 10);
+        if (*e1 || *e2 || lo < 101 || hi > 16000000 || lo > hi) { fprintf(stderr, "range refused: need 101 <= LO <= HI <= 16000000\n"); return 2; }
+        g_chkstep = 1;
+        for (long b = lo; b <= hi; b++) fast_base(b, 1, 16, 1, stdout);   /* b mod 5 = 1: no line (no nice number, Proposition V) */
+        printf("DONE %ld %ld\n", lo, hi);
+        if (!out_ok()) { fprintf(stderr, "write error on stdout\n"); return 4; }
+        return 0;
+    }
+    if (argc >= 2 && !strcmp(argv[1], "selftest")) {     /* v1: reference bases; per-base lines go to /dev/null, one result line each */
+        g_chkstep = 1; int fail = 0; size_t n = sizeof REF / sizeof REF[0];
+        FILE *sink = fopen("/dev/null", "w");
+        if (!sink) { fprintf(stderr, "cannot open /dev/null\n"); return 2; }
+        for (size_t i = 0; i < n; i++) {
+            u64 got = fast_base(REF[i].b, 1, 16, 1, sink);
+            int ok = got == REF[i].chk; fail |= !ok;
+            printf("selftest b=%ld chk=%016llx expected=%016llx %s\n", REF[i].b, (unsigned long long)got, REF[i].chk, ok ? "ok" : "MISMATCH");
+            fflush(stdout);
+        }
+        fclose(sink);
+        printf("selftest %zu bases: %s\n", n, fail ? "FAILED" : "PASSED");
+        if (!out_ok()) return 4;
+        return fail ? 1 : 0;
+    }
     if (argc < 2) { fprintf(stderr, "see header\n"); return 1; }
     if (argc >= 4 && atol(argv[3]) > 16000001) { fprintf(stderr, "b > 16000001 unsupported (run2 copy)\n"); return 1; }
     if (!strcmp(argv[1], "fast") && argc >= 4) {          /* run2: fast b_lo b_hi [hnum hden [cmp]] */
         long lo = atol(argv[2]), hi = atol(argv[3]);
         u64 hn = argc > 5 ? (u64)atol(argv[4]) : 1, hd = argc > 5 ? (u64)atol(argv[5]) : 16;
         if (argc > 6) g_cmpmode = atoi(argv[6]);
-        for (long b = lo; b <= hi; b++) fast_base(b, hn, hd);
+        if (getenv("C12X_CHKSTEP")) { g_chkstep = (u64)atol(getenv("C12X_CHKSTEP")); if (g_chkstep < 1) g_chkstep = 1; }
+        for (long b = lo; b <= hi; b++) fast_base(b, hn, hd, 0, stdout);
         printf("DONE %ld %ld\n", lo, hi);
     } else if (!strcmp(argv[1], "ends") && argc >= 4) {   /* run2: ends b x1 x2 ...: exact J(x) (capped at L-1) and P_x */
         long b = atol(argv[2]); B = b; M = b - 1; Lr = (b + 3) / 5; cpu_cap = (int)(b / 2 + 3);

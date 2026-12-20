@@ -1,104 +1,110 @@
-build-all.sh start 2026-12-20T14:49:45Z in /home/claude/research/f12s-int, lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-=== Nine (Lumen/Nine.lean, sha256 9e0bc564bbbdd733) exit 0 14:49:45-14:49:58
-=== Wall (Lumen/Wall.lean, sha256 65f47402ef2dd623) exit 0 14:49:58-14:50:01
-=== Scaled (Lumen/Scaled.lean, sha256 d987019d0221f72b) exit 0 14:50:01-14:50:04
-=== Translate (Lumen/Translate.lean, sha256 670c89028149bb4e) exit 0 14:50:04-14:50:09
-=== Integral (Lumen/Integral.lean, sha256 ac4187c26c1f352c) exit 0 14:50:09-14:50:14
-=== Small (Lumen/Small.lean, sha256 679716bb62bc568a) exit 0 14:50:14-14:50:17
-=== Large (Lumen/Large.lean, sha256 1d9fdcf716d7a265) exit 0 14:50:17-14:50:22
-=== Combine (Lumen/Combine.lean, sha256 6e63989f5bc1c01f) exit 0 14:50:22-14:50:24
-=== Short (Lumen/Short.lean, sha256 fc60fbe6457d427e) exit 0 14:50:24-14:50:27
-=== Hit (Lumen/Hit.lean, sha256 1253ecde2d20970d) exit 0 14:50:27-14:50:41
-=== F12S.Defs (F12S/Defs.lean, sha256 89bf683492b1afff) exit 0 14:50:41-14:50:45
-=== F12S.Inputs (F12S/Inputs.lean, sha256 649440e36a9b70a1) exit 0 14:50:45-14:50:50
-=== F12S.Units (F12S/Units.lean, sha256 6e3d1d91ac2cf02a) exit 0 14:50:50-14:50:55
-=== F12S.NonUnits (F12S/NonUnits.lean, sha256 3da28bcc02fe5623) exit 0 14:50:55-14:51:01
-=== F12S.Assembly (F12S/Assembly.lean, sha256 c5df1dde9cb7e15a) exit 0 14:51:01-14:51:05
-=== F12S.Endpoints (F12S/Endpoints.lean, sha256 547fd42a33231978) exit 0 14:51:05-14:51:10
-=== F12S.Probe (F12S/Probe.lean, sha256 85b26f342beb09a4) exit 0 14:51:10-14:51:55
-=== F12S.Main (F12S/Main.lean, sha256 e18699c125ff451a) exit 0 14:51:55-14:52:00
-=== F12S.PropV (F12S/PropV.lean, sha256 1303aa4862a7f4a8) exit 0 14:52:00-14:52:07
-=== F12S.C70.Bridge (F12S/C70/Bridge.lean, sha256 cf0e684c78dc23ec) exit 0 14:52:07-14:52:21
-=== F12S.C70.Shapes (F12S/C70/Shapes.lean, sha256 1abe86ce6224c561) exit 0 14:52:21-14:52:32
-=== F12S.C70.Final (F12S/C70/Final.lean, sha256 c85b78d30b315ff1) exit 0 14:52:32-14:52:37
-=== F12S.C70.ProbeC70 (F12S/C70/ProbeC70.lean, sha256 738bf2046dc5ae40) exit 0 14:52:37-14:52:42
-=== F12S.Remaining (F12S/Remaining.lean, sha256 9db58c2f9e2df971) exit 0 14:52:42-14:52:47
-=== F12S.Next.Defs (F12S/Next/Defs.lean, sha256 e6863228f6726715) exit 0 14:52:47-14:52:51
-=== F12S.Next.Fields (F12S/Next/Fields.lean, sha256 8561392b76d32da1) exit 0 14:52:51-14:52:56
-=== F12S.Next.Shapes59 (F12S/Next/Shapes59.lean, sha256 b03bd966084d3558) exit 0 14:52:56-14:53:01
-=== F12S.Next.Assembly59 (F12S/Next/Assembly59.lean, sha256 2ff86c1ede48b727) exit 0 14:53:01-14:53:06
-=== F12S.Next.Assembly63 (F12S/Next/Assembly63.lean, sha256 eba47eada81b5197) exit 0 14:53:06-14:53:10
-=== F12S.Remaining2 (F12S/Remaining2.lean, sha256 ed78acff5d1c6501) exit 0 14:53:10-14:53:15
-=== F12S.Next.C0 (F12S/Next/C0.lean, sha256 d240d9ea54d8d230) exit 0 14:53:15-14:53:38
-=== F12S.Next.C56 (F12S/Next/C56.lean, sha256 e784b9ec4a9f5a68) exit 0 14:53:38-14:53:43
-=== F12S.C57.Engines (F12S/C57/Engines.lean, sha256 0495c2dab0d50b5e) exit 0 14:53:43-14:53:53
-=== F12S.C57.Cases37 (F12S/C57/Cases37.lean, sha256 5a9dae60df4eac8f) exit 0 14:53:53-14:54:20
-=== F12S.C57.Cases48 (F12S/C57/Cases48.lean, sha256 d3c3b202f21c9921) exit 0 14:54:20-14:54:30
-=== F12S.C57.Final (F12S/C57/Final.lean, sha256 eb3866072268df38) exit 0 14:54:30-14:54:35
-=== F12S.C57.ProbeC57 (F12S/C57/ProbeC57.lean, sha256 b4be6142beaf4411) exit 0 14:54:35-14:54:40
-=== F12S.Remaining3 (F12S/Remaining3.lean, sha256 eb6704b3c5164891) exit 0 14:54:40-14:54:45
-=== F12S.C55.Defs (F12S/C55/Defs.lean, sha256 b9033937d5775d87) exit 0 14:54:45-14:54:49
-=== F12S.C55.Smooth (F12S/C55/Smooth.lean, sha256 b60102b56effde57) exit 0 14:54:49-14:54:54
-=== F12S.C55.Table (F12S/C55/Table.lean, sha256 3b8d0d69bd00e320) exit 0 14:54:54-14:54:59
-=== F12S.C55.Assembly (F12S/C55/Assembly.lean, sha256 1f4dc2d136cba4a6) exit 0 14:54:59-14:55:04
-=== F12S.C55.C55n (F12S/C55/C55n.lean, sha256 26d40da70bfc92d8) exit 0 14:55:04-14:55:10
-=== F12S.Remaining4 (F12S/Remaining4.lean, sha256 e391fb2d0964be7e) exit 0 14:55:10-14:55:15
-=== F12S.Remaining5 (F12S/Remaining5.lean, sha256 749894eb1eb8ab12) exit 0 14:55:15-14:55:20
-=== F12S.C43.Engines (F12S/C43/Engines.lean, sha256 b03a9618405ad84b) exit 0 14:55:20-14:55:25
-=== F12S.C43.ExclH (F12S/C43/ExclH.lean, sha256 414dff6fa692a10e) exit 0 14:55:25-14:55:40
-=== F12S.C43.ExclI (F12S/C43/ExclI.lean, sha256 bab28297c8514856) exit 0 14:55:40-14:55:52
-=== F12S.C43.StepsS1 (F12S/C43/StepsS1.lean, sha256 cb41dc8f7bcdec6f) exit 0 14:55:52-14:56:22
-=== F12S.C43.ClassesA (F12S/C43/ClassesA.lean, sha256 9057d456b2be12a1) exit 0 14:56:22-14:56:35
-=== F12S.C43.ClassesB (F12S/C43/ClassesB.lean, sha256 f0293df89726df45) exit 0 14:56:35-14:56:43
-=== F12S.C43.Final (F12S/C43/Final.lean, sha256 4adef26be94e2b7e) exit 0 14:56:43-14:56:48
-=== F12S.C43.ProbeC43 (F12S/C43/ProbeC43.lean, sha256 5d9af4d41e09e903) exit 0 14:56:48-14:56:59
-=== F12S.Remaining6 (F12S/Remaining6.lean, sha256 630f9060ead532b4) exit 0 14:56:59-14:57:04
-=== WeylTop.Basic (WeylTop/Basic.lean, sha256 17e58b496817ece4) exit 0 14:57:04-14:57:10
-=== WeylTop.Expo (WeylTop/Expo.lean, sha256 e4e078fc4178f9ee) exit 0 14:57:10-14:57:17
-=== WeylTop.Vinogradov (WeylTop/Vinogradov.lean, sha256 4477074990d149b5) exit 0 14:57:17-14:57:35
-=== WeylTop.VanDerCorput (WeylTop/VanDerCorput.lean, sha256 322cdc252da80f1d) exit 0 14:57:35-14:57:40
-=== WeylTop.Main (WeylTop/Main.lean, sha256 2cd568a3c4e10bf8) exit 0 14:57:40-14:58:03
-=== WeylTop (WeylTop.lean, sha256 ad2ba0efc18b40ba) exit 0 14:58:03-14:58:07
-=== F12.Defs (F12/Defs.lean, sha256 1f7d21eaa950f5ff) exit 0 14:58:07-14:58:11
-=== F12.Digits (F12/Digits.lean, sha256 ee21faf10a3d3512) exit 0 14:58:11-14:58:18
-=== F12.Forms (F12/Forms.lean, sha256 406a54dcd93da339) exit 0 14:58:18-14:58:32
-=== F12.Expsum (F12/Expsum.lean, sha256 7657f31e5aa23b58) exit 0 14:58:32-14:58:37
-=== Residues (Lumen/Residues.lean, sha256 e19d3adb13ee3285) exit 0 14:58:37-14:58:42
-=== Quadratic (Lumen/Quadratic.lean, sha256 850f137a7476d814) exit 0 14:58:42-14:58:46
-=== Tent (Lumen/Tent.lean, sha256 ec05def135910437) exit 0 14:58:46-14:58:51
-=== LemmaC (Lumen/LemmaC.lean, sha256 b7ee403921b740f0) exit 0 14:58:51-14:58:56
-=== Denominator (Lumen/Denominator.lean, sha256 f6e92e12a9b71219) exit 0 14:58:56-14:59:01
-=== Address (Lumen/Address.lean, sha256 70e0602c418c125e) exit 0 14:59:01-14:59:08
-=== Labels (Lumen/Labels.lean, sha256 ce64611cb0c40b65) exit 0 14:59:08-14:59:14
-=== Windows (Lumen/Windows.lean, sha256 c6169ed1e709d271) exit 0 14:59:14-14:59:19
-=== Arc (Lumen/Arc.lean, sha256 2d696b72416ca349) exit 0 14:59:19-14:59:24
-=== Block (Lumen/Block.lean, sha256 67dbded1272bb137) exit 0 14:59:24-14:59:31
-=== Kernel (Lumen/Kernel.lean, sha256 4682edb592e2efe5) exit 0 14:59:31-14:59:36
-=== Physical (Lumen/Physical.lean, sha256 a3f4003681135475) exit 0 14:59:36-14:59:45
-=== Tail (Lumen/Tail.lean, sha256 e9aed15eba6732d7) exit 0 14:59:45-14:59:50
-=== Cost (Lumen/Cost.lean, sha256 735239aaa50d70c4) exit 0 14:59:50-15:00:00
-=== Pairing (Lumen/Pairing.lean, sha256 328fd5fd60c713c5) exit 0 15:00:00-15:00:09
-=== Zero (Lumen/Zero.lean, sha256 5e85adcfacd6c16d) exit 0 15:00:10-15:00:14
-=== Upper (Lumen/Upper.lean, sha256 ff188fc2f5854a25) exit 0 15:00:14-15:00:19
-=== Compare (Lumen/Compare.lean, sha256 b0215563d2f9150d) exit 0 15:00:19-15:00:24
-=== Grid (Lumen/Grid.lean, sha256 818920dd7f456786) exit 0 15:00:24-15:00:30
-=== Exclusion (Lumen/Exclusion.lean, sha256 aff019bc887e1c5c) exit 0 15:00:30-15:00:36
-=== F12S.C65a (F12S/C65a.lean, sha256 45a84df055802ef7) exit 0 15:00:36-15:00:40
-=== F12S.Remaining7 (F12S/Remaining7.lean, sha256 6689c9f24b11c4df) exit 0 15:00:40-15:00:45
-=== Check (Check.lean, sha256 f19ee1191201ef76) exit 0 15:00:45-15:00:49
-=== AxiomsY (probe-tools/AxiomsY.lean, sha256 d18428043c9b59ad) exit 0 15:00:49-15:00:53
-=== CheckV (CheckV.lean, sha256 d03266925becb23a) exit 0 15:00:53-15:00:58
-=== CheckC70 (CheckC70.lean, sha256 780408736ebacbce) exit 0 15:00:58-15:01:02
-=== CheckNext (CheckNext.lean, sha256 440655d1192a3c32) exit 0 15:01:02-15:01:07
-=== CheckC0 (CheckC0.lean, sha256 6ed47a646bab289e) exit 0 15:01:07-15:01:11
-=== CheckC56 (CheckC56.lean, sha256 25837c521aa54de2) exit 0 15:01:11-15:01:15
-=== CheckC57 (CheckC57.lean, sha256 44e2bd417bc1d50a) exit 0 15:01:15-15:01:20
-=== CheckC55 (CheckC55.lean, sha256 0415a6dd4a604a6e) exit 0 15:01:20-15:01:24
-=== CheckC55n (CheckC55n.lean, sha256 b48bedb4d93ea034) exit 0 15:01:24-15:01:28
-=== CheckL0C (CheckL0C.lean, sha256 bb2bf8815677cdf4) exit 0 15:01:28-15:01:33
-=== CheckC43 (CheckC43.lean, sha256 259f5e9d32236a07) exit 0 15:01:33-15:01:37
-=== CheckAll (CheckAll.lean, sha256 60b8a3b3036ee8e5) exit 0 15:01:37-15:01:41
-files compiled: 99 of 99
+build-all.sh start 2026-12-20T16:38:36Z in /home/claude/research/f12s-int, lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== Nine (Lumen/Nine.lean, sha256 9e0bc564bbbdd733) exit 0 16:38:36-16:38:49
+=== Wall (Lumen/Wall.lean, sha256 65f47402ef2dd623) exit 0 16:38:49-16:38:53
+=== Scaled (Lumen/Scaled.lean, sha256 d987019d0221f72b) exit 0 16:38:53-16:38:56
+=== Translate (Lumen/Translate.lean, sha256 670c89028149bb4e) exit 0 16:38:56-16:39:00
+=== Integral (Lumen/Integral.lean, sha256 ac4187c26c1f352c) exit 0 16:39:00-16:39:05
+=== Small (Lumen/Small.lean, sha256 679716bb62bc568a) exit 0 16:39:05-16:39:08
+=== Large (Lumen/Large.lean, sha256 1d9fdcf716d7a265) exit 0 16:39:08-16:39:13
+=== Combine (Lumen/Combine.lean, sha256 6e63989f5bc1c01f) exit 0 16:39:13-16:39:15
+=== Short (Lumen/Short.lean, sha256 fc60fbe6457d427e) exit 0 16:39:15-16:39:18
+=== Hit (Lumen/Hit.lean, sha256 1253ecde2d20970d) exit 0 16:39:18-16:39:32
+=== F12S.Defs (F12S/Defs.lean, sha256 89bf683492b1afff) exit 0 16:39:32-16:39:36
+=== F12S.Inputs (F12S/Inputs.lean, sha256 649440e36a9b70a1) exit 0 16:39:36-16:39:41
+=== F12S.Units (F12S/Units.lean, sha256 6e3d1d91ac2cf02a) exit 0 16:39:41-16:39:46
+=== F12S.NonUnits (F12S/NonUnits.lean, sha256 3da28bcc02fe5623) exit 0 16:39:46-16:39:52
+=== F12S.Assembly (F12S/Assembly.lean, sha256 c5df1dde9cb7e15a) exit 0 16:39:52-16:39:57
+=== F12S.Endpoints (F12S/Endpoints.lean, sha256 547fd42a33231978) exit 0 16:39:57-16:40:01
+=== F12S.Probe (F12S/Probe.lean, sha256 85b26f342beb09a4) exit 0 16:40:02-16:40:47
+=== F12S.Main (F12S/Main.lean, sha256 e18699c125ff451a) exit 0 16:40:47-16:40:56
+=== F12S.PropV (F12S/PropV.lean, sha256 1303aa4862a7f4a8) exit 0 16:40:56-16:41:02
+=== F12S.C70.Bridge (F12S/C70/Bridge.lean, sha256 cf0e684c78dc23ec) exit 0 16:41:02-16:41:16
+=== F12S.C70.Shapes (F12S/C70/Shapes.lean, sha256 1abe86ce6224c561) exit 0 16:41:16-16:41:28
+=== F12S.C70.Final (F12S/C70/Final.lean, sha256 c85b78d30b315ff1) exit 0 16:41:28-16:41:32
+=== F12S.C70.ProbeC70 (F12S/C70/ProbeC70.lean, sha256 738bf2046dc5ae40) exit 0 16:41:32-16:41:37
+=== F12S.Remaining (F12S/Remaining.lean, sha256 9db58c2f9e2df971) exit 0 16:41:38-16:41:55
+=== F12S.Next.Defs (F12S/Next/Defs.lean, sha256 e6863228f6726715) exit 0 16:41:55-16:41:59
+=== F12S.Next.Fields (F12S/Next/Fields.lean, sha256 8561392b76d32da1) exit 0 16:41:59-16:42:04
+=== F12S.Next.Shapes59 (F12S/Next/Shapes59.lean, sha256 b03bd966084d3558) exit 0 16:42:04-16:42:09
+=== F12S.Next.Assembly59 (F12S/Next/Assembly59.lean, sha256 2ff86c1ede48b727) exit 0 16:42:09-16:42:14
+=== F12S.Next.Assembly63 (F12S/Next/Assembly63.lean, sha256 eba47eada81b5197) exit 0 16:42:14-16:42:19
+=== F12S.Remaining2 (F12S/Remaining2.lean, sha256 ed78acff5d1c6501) exit 0 16:42:19-16:42:24
+=== F12S.Next.C0 (F12S/Next/C0.lean, sha256 d240d9ea54d8d230) exit 0 16:42:24-16:42:46
+=== F12S.Next.C56 (F12S/Next/C56.lean, sha256 e784b9ec4a9f5a68) exit 0 16:42:46-16:43:08
+=== F12S.C57.Engines (F12S/C57/Engines.lean, sha256 0495c2dab0d50b5e) exit 0 16:43:08-16:43:17
+=== F12S.C57.Cases37 (F12S/C57/Cases37.lean, sha256 5a9dae60df4eac8f) exit 0 16:43:17-16:43:50
+=== F12S.C57.Cases48 (F12S/C57/Cases48.lean, sha256 d3c3b202f21c9921) exit 0 16:43:50-16:44:17
+=== F12S.C57.Final (F12S/C57/Final.lean, sha256 eb3866072268df38) exit 0 16:44:17-16:44:21
+=== F12S.C57.ProbeC57 (F12S/C57/ProbeC57.lean, sha256 b4be6142beaf4411) exit 0 16:44:21-16:44:26
+=== F12S.Remaining3 (F12S/Remaining3.lean, sha256 eb6704b3c5164891) exit 0 16:44:26-16:44:31
+=== F12S.C55.Defs (F12S/C55/Defs.lean, sha256 b9033937d5775d87) exit 0 16:44:31-16:44:36
+=== F12S.C55.Smooth (F12S/C55/Smooth.lean, sha256 b60102b56effde57) exit 0 16:44:36-16:44:40
+=== F12S.C55.Table (F12S/C55/Table.lean, sha256 3b8d0d69bd00e320) exit 0 16:44:40-16:44:45
+=== F12S.C55.Assembly (F12S/C55/Assembly.lean, sha256 1f4dc2d136cba4a6) exit 0 16:44:45-16:44:51
+=== F12S.C55.C55n (F12S/C55/C55n.lean, sha256 26d40da70bfc92d8) exit 0 16:44:51-16:44:56
+=== F12S.Remaining4 (F12S/Remaining4.lean, sha256 e391fb2d0964be7e) exit 0 16:44:56-16:45:01
+=== F12S.Remaining5 (F12S/Remaining5.lean, sha256 749894eb1eb8ab12) exit 0 16:45:02-16:45:07
+=== F12S.C43.Engines (F12S/C43/Engines.lean, sha256 b03a9618405ad84b) exit 0 16:45:07-16:45:12
+=== F12S.C43.ExclH (F12S/C43/ExclH.lean, sha256 414dff6fa692a10e) exit 0 16:45:12-16:45:27
+=== F12S.C43.ExclI (F12S/C43/ExclI.lean, sha256 bab28297c8514856) exit 0 16:45:27-16:45:39
+=== F12S.C43.StepsS1 (F12S/C43/StepsS1.lean, sha256 cb41dc8f7bcdec6f) exit 0 16:45:39-16:46:09
+=== F12S.C43.ClassesA (F12S/C43/ClassesA.lean, sha256 9057d456b2be12a1) exit 0 16:46:09-16:46:22
+=== F12S.C43.ClassesB (F12S/C43/ClassesB.lean, sha256 f0293df89726df45) exit 0 16:46:22-16:46:30
+=== F12S.C43.Final (F12S/C43/Final.lean, sha256 4adef26be94e2b7e) exit 0 16:46:30-16:46:34
+=== F12S.C43.ProbeC43 (F12S/C43/ProbeC43.lean, sha256 5d9af4d41e09e903) exit 0 16:46:34-16:46:46
+=== F12S.Remaining6 (F12S/Remaining6.lean, sha256 630f9060ead532b4) exit 0 16:46:46-16:46:51
+=== WeylTop.Basic (WeylTop/Basic.lean, sha256 17e58b496817ece4) exit 0 16:46:51-16:46:57
+=== WeylTop.Expo (WeylTop/Expo.lean, sha256 e4e078fc4178f9ee) exit 0 16:46:57-16:47:04
+=== WeylTop.Vinogradov (WeylTop/Vinogradov.lean, sha256 4477074990d149b5) exit 0 16:47:04-16:47:22
+=== WeylTop.VanDerCorput (WeylTop/VanDerCorput.lean, sha256 322cdc252da80f1d) exit 0 16:47:22-16:47:27
+=== WeylTop.Main (WeylTop/Main.lean, sha256 2cd568a3c4e10bf8) exit 0 16:47:27-16:47:49
+=== WeylTop (WeylTop.lean, sha256 ad2ba0efc18b40ba) exit 0 16:47:49-16:48:00
+=== F12.Defs (F12/Defs.lean, sha256 1f7d21eaa950f5ff) exit 0 16:48:00-16:48:04
+=== F12.Digits (F12/Digits.lean, sha256 ee21faf10a3d3512) exit 0 16:48:04-16:48:10
+=== F12.Forms (F12/Forms.lean, sha256 406a54dcd93da339) exit 0 16:48:10-16:48:25
+=== F12.Expsum (F12/Expsum.lean, sha256 7657f31e5aa23b58) exit 0 16:48:25-16:48:36
+=== Residues (Lumen/Residues.lean, sha256 e19d3adb13ee3285) exit 0 16:48:36-16:48:41
+=== Quadratic (Lumen/Quadratic.lean, sha256 850f137a7476d814) exit 0 16:48:41-16:48:52
+=== Tent (Lumen/Tent.lean, sha256 ec05def135910437) exit 0 16:48:52-16:48:57
+=== LemmaC (Lumen/LemmaC.lean, sha256 b7ee403921b740f0) exit 0 16:48:57-16:49:01
+=== Denominator (Lumen/Denominator.lean, sha256 f6e92e12a9b71219) exit 0 16:49:01-16:49:06
+=== Address (Lumen/Address.lean, sha256 70e0602c418c125e) exit 0 16:49:06-16:49:13
+=== Labels (Lumen/Labels.lean, sha256 ce64611cb0c40b65) exit 0 16:49:13-16:49:24
+=== Windows (Lumen/Windows.lean, sha256 c6169ed1e709d271) exit 0 16:49:24-16:49:40
+=== Arc (Lumen/Arc.lean, sha256 2d696b72416ca349) exit 0 16:49:40-16:49:45
+=== Block (Lumen/Block.lean, sha256 67dbded1272bb137) exit 0 16:49:45-16:50:21
+=== Kernel (Lumen/Kernel.lean, sha256 4682edb592e2efe5) exit 0 16:50:21-16:50:26
+=== Physical (Lumen/Physical.lean, sha256 a3f4003681135475) exit 0 16:50:26-16:50:34
+=== Tail (Lumen/Tail.lean, sha256 e9aed15eba6732d7) exit 0 16:50:34-16:50:40
+=== Cost (Lumen/Cost.lean, sha256 735239aaa50d70c4) exit 0 16:50:40-16:50:50
+=== Pairing (Lumen/Pairing.lean, sha256 328fd5fd60c713c5) exit 0 16:50:50-16:51:00
+=== Zero (Lumen/Zero.lean, sha256 5e85adcfacd6c16d) exit 0 16:51:00-16:51:04
+=== Upper (Lumen/Upper.lean, sha256 ff188fc2f5854a25) exit 0 16:51:04-16:51:09
+=== Compare (Lumen/Compare.lean, sha256 b0215563d2f9150d) exit 0 16:51:09-16:51:14
+=== Grid (Lumen/Grid.lean, sha256 818920dd7f456786) exit 0 16:51:14-16:51:20
+=== Exclusion (Lumen/Exclusion.lean, sha256 aff019bc887e1c5c) exit 0 16:51:20-16:51:26
+=== F12S.C65a (F12S/C65a.lean, sha256 45a84df055802ef7) exit 0 16:51:26-16:51:30
+=== F12S.Remaining7 (F12S/Remaining7.lean, sha256 6689c9f24b11c4df) exit 0 16:51:30-16:51:35
+=== F12S.C55.Assembly2 (F12S/C55/Assembly2.lean, sha256 870175d78c40cd42) exit 0 16:51:35-16:51:40
+=== F12S.Remaining8 (F12S/Remaining8.lean, sha256 a1b9c8039f89513c) exit 0 16:51:40-16:51:45
+=== F12S.Smooth.Leaves (F12S/Smooth/Leaves.lean, sha256 0dec0546b9af5c44) exit 0 16:51:45-16:51:51
+=== F12S.Smooth.Big (F12S/Smooth/Big.lean, sha256 6b21ea3034fa8aec) exit 0 16:51:51-16:51:57
+=== F12S.Remaining9 (F12S/Remaining9.lean, sha256 708ed89750057f0a) exit 0 16:51:57-16:52:02
+=== Check (Check.lean, sha256 f19ee1191201ef76) exit 0 16:52:02-16:52:07
+=== AxiomsY (probe-tools/AxiomsY.lean, sha256 d18428043c9b59ad) exit 0 16:52:07-16:52:21
+=== CheckV (CheckV.lean, sha256 d03266925becb23a) exit 0 16:52:21-16:52:25
+=== CheckC70 (CheckC70.lean, sha256 780408736ebacbce) exit 0 16:52:25-16:52:30
+=== CheckNext (CheckNext.lean, sha256 440655d1192a3c32) exit 0 16:52:30-16:52:44
+=== CheckC0 (CheckC0.lean, sha256 6ed47a646bab289e) exit 0 16:52:44-16:52:48
+=== CheckC56 (CheckC56.lean, sha256 25837c521aa54de2) exit 0 16:52:48-16:52:52
+=== CheckC57 (CheckC57.lean, sha256 44e2bd417bc1d50a) exit 0 16:52:52-16:52:57
+=== CheckC55 (CheckC55.lean, sha256 0415a6dd4a604a6e) exit 0 16:52:57-16:53:01
+=== CheckC55n (CheckC55n.lean, sha256 b48bedb4d93ea034) exit 0 16:53:01-16:53:05
+=== CheckL0C (CheckL0C.lean, sha256 bb2bf8815677cdf4) exit 0 16:53:05-16:53:09
+=== CheckC43 (CheckC43.lean, sha256 259f5e9d32236a07) exit 0 16:53:09-16:53:14
+=== CheckSmooth (CheckSmooth.lean, sha256 82a0c01fd7d5000b) exit 0 16:53:14-16:53:18
+=== CheckAll (CheckAll.lean, sha256 4fa8485937827ddf) exit 0 16:53:18-16:53:22
+files compiled: 105 of 105
 --- CheckAll axioms:
 'F12S.conj12_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F12S.conj12_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -108,6 +114,8 @@ files compiled: 99 of 99
 'F12S.conj12_of_remaining5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F12S.conj12_of_remaining6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F12S.conj12_of_remaining7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F12S.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F12S.propV_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F12S.C70.c12_70_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -121,5 +129,14 @@ files compiled: 99 of 99
 'F12S.C43.c12_43L0_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lumen.FiniteSquare.small_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F12S.c12_65a_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-CheckAll: 21 of 21 axiom lines are exactly [propext, Classical.choice, Quot.sound] (expected 21 of 21)
-build-all.sh end 2026-12-20T15:01:41Z status 0
+'F12S.C55.c12_55_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.smooth_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.c12_45_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.c12_46_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining8_of_remaining7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining8_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining9_of_remaining8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.c12_55f_of_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.f62_of_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+CheckAll: 32 of 32 axiom lines are exactly [propext, Classical.choice, Quot.sound] (expected 32 of 32)
+build-all.sh end 2026-12-20T16:53:22Z status 0

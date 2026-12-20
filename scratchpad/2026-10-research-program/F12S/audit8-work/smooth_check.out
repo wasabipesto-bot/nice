@@ -1,0 +1,15 @@
+C12.46 bases (i,j>=3, 1.6e7 < m < 1e16): 591
+  smallest (5, 12, 17006112) largest (4, 31, 9882774340543152)
+  kept by c12_46r (i <= 10 or m < 1e9): 194 ; removed (i >= 11 and m >= 1e9): 397
+  of the kept: i <= 10: 148 ; i >= 11 and m < 1e9: 46
+c12_45r families: i in 3..10 ( 8 values of i )
+size162: lhs 162, rhs at corner i=8: 256, holds True; at i=7: 128, holds False
+size1458: lhs 1458, rhs at corner i=11: 2048, holds True; at i=10: 1024, holds False
+size450: lhs 450, rhs at corner i=11: 2048, holds True; at i=10: 1024, holds True
+winH: worst lhs/(49m) on grid = 0.4724 at i=8, j=3; strict < holds: True
+winIVo Q=1: worst lhs/(49m) on grid = 0.1777 at i=11, j=3; strict < holds: True
+winIVo Q=2: worst lhs/(49m) on grid = 0.2607 at i=11, j=3; strict < holds: True
+winIVe: worst lhs/(49m) on grid = 0.2107 at i=11, j=3; strict < holds: True
+below corner i=7, j=3: {'winH': 0.5669, 'winIVo Q=1': 1.4261, 'winIVo Q=2': 2.7547, 'winIVe': 0.5374}
+below corner i=10, j=3: {'winH': 0.4015, 'winIVo Q=1': 0.2609, 'winIVo Q=2': 0.427, 'winIVe': 0.2325}
+below corner i=8, j=2: {'winH': 1.2312, 'winIVo Q=1': 0.9522, 'winIVo Q=2': 1.6165, 'winIVe': 0.744}

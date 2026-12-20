@@ -1,0 +1,21 @@
+== m = 2^i 3^j, i >= 3, j >= 3, 10^16 <= m < 10^60 (the range of c12_45, cut at 10^60)
+moduli tested: 11044
+  class (9;1;u=3) Aeven: not covered at 460 moduli; i from 3 to 7 (5 values of i): i=3: j=32..123, i=4: j=32..123, i=5: j=31..122, i=6: j=30..121, i=7: j=30..121
+  class (9;1;u=3) Aodd: not covered at 460 moduli; i from 3 to 7 (5 values of i): i=3: j=32..123, i=4: j=32..123, i=5: j=31..122, i=6: j=30..121, i=7: j=30..121
+  class (9;1;u=6) Aeven: not covered at 552 moduli; i from 3 to 8 (6 values of i): i=3: j=32..123, i=4: j=32..123, i=5: j=31..122, i=6: j=30..121, i=7: j=30..121, i=8: j=29..120
+  class (9;1;u=6) Aodd: not covered at 737 moduli; i from 3 to 10 (8 values of i): i=3: j=32..123, i=4: j=32..123, i=5: j=31..122, i=6: j=30..121, i=7: j=30..121, i=8: j=29..120, i=9: j=28..120, i=10: j=28..119
+  class (9;2;u=3) Aodd: not covered at 11044 moduli; i from 3 to 194 (192 values of i): i=3: j=32..123, i=4: j=32..123, i=5: j=31..122, i=6: j=30..121, i=7: j=30..121, i=8: j=29..120, i=9: j=28..120, i=10: j=28..119, i=11: j=27..118, i=12: j=26..118, i=13: j=26..117, i=14: j=25..116 ...
+  class (9;2;u=6) Aodd: not covered at 737 moduli; i from 3 to 10 (8 values of i): i=3: j=32..123, i=4: j=32..123, i=5: j=31..122, i=6: j=30..121, i=7: j=30..121, i=8: j=29..120, i=9: j=28..120, i=10: j=28..119
+== m = 9 * 2^i, 58 <= i < 200 (the range of c12_39, cut): j = 2 only
+moduli tested: 142
+  class (9;1;u=3) Aeven: not covered at 142 moduli; i from 58 to 199 (142 values of i): i=58: j=2..2, i=59: j=2..2, i=60: j=2..2, i=61: j=2..2, i=62: j=2..2, i=63: j=2..2, i=64: j=2..2, i=65: j=2..2, i=66: j=2..2, i=67: j=2..2, i=68: j=2..2, i=69: j=2..2 ...
+  class (9;1;u=3) Aodd: not covered at 142 moduli; i from 58 to 199 (142 values of i): i=58: j=2..2, i=59: j=2..2, i=60: j=2..2, i=61: j=2..2, i=62: j=2..2, i=63: j=2..2, i=64: j=2..2, i=65: j=2..2, i=66: j=2..2, i=67: j=2..2, i=68: j=2..2, i=69: j=2..2 ...
+  class (9;2;u=3) Aodd: not covered at 142 moduli; i from 58 to 199 (142 values of i): i=58: j=2..2, i=59: j=2..2, i=60: j=2..2, i=61: j=2..2, i=62: j=2..2, i=63: j=2..2, i=64: j=2..2, i=65: j=2..2, i=66: j=2..2, i=67: j=2..2, i=68: j=2..2, i=69: j=2..2 ...
+== m = 2^i 3^j, i >= 3, j >= 3, 16,000,000 < m < 10^16 (the range of c12_46)
+moduli tested: 591
+  class (9;1;u=3) Aeven: not covered at 93 moduli; i from 3 to 7 (5 values of i): i=3: j=14..31, i=4: j=13..31, i=5: j=12..30, i=6: j=12..29, i=7: j=11..29
+  class (9;1;u=3) Aodd: not covered at 93 moduli; i from 3 to 7 (5 values of i): i=3: j=14..31, i=4: j=13..31, i=5: j=12..30, i=6: j=12..29, i=7: j=11..29
+  class (9;1;u=6) Aeven: not covered at 111 moduli; i from 3 to 8 (6 values of i): i=3: j=14..31, i=4: j=13..31, i=5: j=12..30, i=6: j=12..29, i=7: j=11..29, i=8: j=11..28
+  class (9;1;u=6) Aodd: not covered at 148 moduli; i from 3 to 10 (8 values of i): i=3: j=14..31, i=4: j=13..31, i=5: j=12..30, i=6: j=12..29, i=7: j=11..29, i=8: j=11..28, i=9: j=10..27, i=10: j=9..27
+  class (9;2;u=3) Aodd: not covered at 591 moduli; i from 3 to 48 (46 values of i): i=3: j=14..31, i=4: j=13..31, i=5: j=12..30, i=6: j=12..29, i=7: j=11..29, i=8: j=11..28, i=9: j=10..27, i=10: j=9..27, i=11: j=9..26, i=12: j=8..25, i=13: j=7..25, i=14: j=7..24 ...
+  class (9;2;u=6) Aodd: not covered at 148 moduli; i from 3 to 10 (8 values of i): i=3: j=14..31, i=4: j=13..31, i=5: j=12..30, i=6: j=12..29, i=7: j=11..29, i=8: j=11..28, i=9: j=10..27, i=10: j=9..27

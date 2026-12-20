@@ -1,0 +1,14 @@
+theorem long_digit_c0 {m n : ℕ} (hm : 16000000 < m) (hT : TwoRunNice (m + 1) n) :
+    ∃ x, x ≤ m ∧ Long (m + 1) x := by
+  obtain ⟨u, v, a, c, hu, hv, hac, ha0, ha, hc, hd, hN⟩ := hT
+  obtain ⟨hL, hJ, hK⟩ := F12S.Next.c12_0_holds (m + 1) n u v a c (by omega) hu hv hac ha0 ha hc hd hN
+  have hL' : u + v = (m + 1 + 5 - 1) / 5 := hL
+  have hbar : bar (m + 1 - 1) = (m + 10 - 1) / 10 := by simp only [bar, cdiv, Nat.add_sub_cancel]
+  have hb : bar (m + 1 - 1) ≤ u ∨ bar (m + 1 - 1) ≤ v := by rw [hbar]; omega
+  rcases hb with h | h
+  · refine ⟨a, by omega, Or.inr ?_⟩
+    rcases hK with h7 | ⟨u', h1, h2, h3⟩
+    · exact Or.inl (by omega)
+    · exact Or.inr ⟨u', by omega, h2, h3⟩
+  · obtain ⟨v', h1, h2, h3⟩ := hJ
+    exact ⟨c, by omega, Or.inl ⟨v', by omega, h2, h3⟩⟩

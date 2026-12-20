@@ -1,0 +1,19 @@
+== all m in [10000000001,10000006001)
+row (3, 3) tested 18400 covered by a wall lemma 16330 not covered but m has a row 2070 LEFT 0
+row (4, 4) tested 32400 covered by a wall lemma 28728 not covered but m has a row 3672 LEFT 0
+row (4, 8) tested 35400 covered by a wall lemma 32745 not covered but m has a row 2655 LEFT 0
+row (7, 7) tested 11025 covered by a wall lemma 10780 not covered but m has a row 0 LEFT 245
+row (8, 8) tested 6300 covered by a wall lemma 5985 not covered but m has a row 315 LEFT 0
+row (9, 9) tested 19418 covered by a wall lemma 18851 not covered but m has a row 567 LEFT 0
+row (9, 27) tested 16482 covered by a wall lemma 16482 not covered but m has a row 0 LEFT 0
+lemma used first: {'B': 18000, 'I': 95907, 'IVo': 9635, 'IVe': 3085, 'H': 3274}
+LEFT shapes, all triples together (shape: count), top 60:
+    2^0 3^0 7*P 245
+per triple: number LEFT (m,parity) and its 6 commonest shapes
+   (7, 7, 2, 7, 'Aodd') 35 [('2^0 3^0 7*P', 35)]
+   (7, 7, 2, 14, 'Aodd') 35 [('2^0 3^0 7*P', 35)]
+   (7, 7, 2, 21, 'Aodd') 35 [('2^0 3^0 7*P', 35)]
+   (7, 7, 4, 7, 'Aodd') 35 [('2^0 3^0 7*P', 35)]
+   (7, 7, 4, 14, 'Aodd') 35 [('2^0 3^0 7*P', 35)]
+   (7, 7, 6, 7, 'Aodd') 35 [('2^0 3^0 7*P', 35)]
+   (7, 7, 8, 7, 'Aodd') 35 [('2^0 3^0 7*P', 35)]

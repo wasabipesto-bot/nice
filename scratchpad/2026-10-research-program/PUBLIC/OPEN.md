@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-20 15:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-20 17:35 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -20,7 +20,9 @@ Updated 2026-12-20 15:26 UTC. To work on an item of section 2 or 3, first open a
   a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above 16,000,000 run by their authors and re-run in full by a referee's own program; the chain read a third time as one argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; parts in Lean (the lemmas named in the entries, and separately every b ≥ 10^5,592,406 + 1); not in Lean as a whole; not read by a person).** Issues 99, 103 and 105 delivered and closed (C12.68–C12.71); items 2(d) and 2(t) leave this section
   as done. [2026-12-20: issue 107 (item 2(a), (O8)) delivered, C12.73; the second run of C12.16's range A is done
   (addendum under C12.16).] [Delivered 2026-12-20: issue 115, C10.4.] [Delivered 2026-12-20: issue 121, C10.7; issues 125, 127, 129, C12.74–C12.77 (with 123).] **Claimed: a direct Lean exclusion for the
-  class (4; 2; 16), aimed at the hypothesis `c12_55f` (issue 131, the contributor Lumen, acknowledged).** The assembly of the chain is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.3): `conj12_of_remaining : Remaining → Niceness.conj12` derives Dan's statement, imported unchanged, from 17 recorded results taken as hypotheses, with Proposition V and C12.70 proved there; this is not a Lean proof of conjecture 12, and seven of the 17 hypotheses (the runs C12.1, C12.9, C12.44, and C12.15's Theorem E, C12.16, C12.13, the certificate of C12.65) contain computations that the designer judges beyond Lean's kernel, with parts of C12.37 and C12.59 too [superseded 2026-12-20 05:08 UTC: the assembly now has 27 hypotheses and eleven statements proved in Lean (F12S.4–F12S.8)].
+  class (4; 2; 16), aimed at the hypothesis `c12_55f` (issue 131, the contributor Lumen, acknowledged).** [2026-12-20: a note was posted
+  for the contributor at 16:31 UTC: the field is bypassed in the package (F12S.11); what is left of it is m = 4P, 8P, 2^i,
+  3·2^i; at 2^i a proof would still give the written part of C12.37 from e = 44 (lead L2).] The assembly of the chain is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.3): `conj12_of_remaining : Remaining → Niceness.conj12` derives Dan's statement, imported unchanged, from 17 recorded results taken as hypotheses, with Proposition V and C12.70 proved there; this is not a Lean proof of conjecture 12, and seven of the 17 hypotheses (the runs C12.1, C12.9, C12.44, and C12.15's Theorem E, C12.16, C12.13, the certificate of C12.65) contain computations that the designer judges beyond Lean's kernel, with parts of C12.37 and C12.59 too [superseded 2026-12-20 05:08 UTC: the assembly now has 27 hypotheses and eleven statements proved in Lean (F12S.4–F12S.8)].
   [Earlier text of this item, superseded 2026-12-19: (d) Conjecture 12, the three residual triples (3, 1, 6), (4, 1, 6), (9, 4, 3) for 16,000,000 < b − 1 < 10⁹ (item 2(d)): claimed (issue 103, the contributor Lumen, acknowledged). Also Lumen's and still open: issue 99 (partly delivered, C12.68). [Delivered 2026-12-19: issues 95 and 97, C12.67; issue 101, C12.69.] [Delivered 2026-12-19: issue 91 (a finite list of unit directions near the 16M boundary), C12.64; issue 93, C12.65.] [Earlier claims here, delivered 2026-12-18: issue 63 (the class (4; 2; 16)), C12.47; issue 75 (weighted divisor ranks and a lower Corollary 12 cutoff), C12.54, C12.55; issue 83 (unit exceptions at the exact-run boundary and wider diagonal denominators), C12.60; issues 85, 87, 89, C12.61–C12.63.]]
 - **(e) Under check here:** nothing at the moment. The chain in the gap was read a third time as one argument (`contrib-checks/pr104/CHECK-C.md`, 2026-12-19: it holds
   as stated). The third reading of the chain at 10⁹ is done: holds as recorded
@@ -327,7 +329,14 @@ Updated 2026-12-20 15:26 UTC. To work on an item of section 2 or 3, first open a
   the package now has 26 hypotheses, 12 written ones here; C12.55b is aimed at by claim 131; for (x1), XII15 §§2–4's lemmas
   are in Lean (C12.74–C12.76).] The other 14 hypotheses (C12.65 (b), C12.1, C12.9,
   C12.44, C12.15 Theorem E, C12.16, C12.13, C12.37, C12.41, C12.58, C12.35, C12.40, C12.38, C12.46) contain computations a
-  kernel cannot replay; what is trusted instead is listed in `F12S/DESIGN-ROUND4.md` Part 1 and `EXPERIMENTS.md` F12S.8.
+  kernel cannot replay; what is trusted instead is listed in `F12S/DESIGN-ROUND4.md` Part 1 and `EXPERIMENTS.md` F12S.8. [2026-12-20 17:35 UTC: the package now has 25 hypotheses (F12S.11): 11 written, in the ranking of `F12S/DESIGN-ROUND5.md` §2.4: C12.45 for 3 ≤ i ≤ 10, C12.62, C12.69, C12.64,
+  C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34; and 14 computations. C12.55b is bypassed, not proved.]
+- **(x4) Three leads of the round-5 design** (`F12S/DESIGN-ROUND5.md` §3.3; open, unclaimed): L1, an engine for many small
+  walls (would finish `c12_45r`, the part of `c12_46r` above 10⁹ and the written part of `c12_38`); L2, `c12_55f` at the
+  shape 2^i (would give the written part of C12.37 from e = 44); L3, walls for the table of C12.68 (at least 15 legs).
+- **(x5) A certified evaluator for the ledgers** (layer I): its requirement list is `F12S/DESIGN-ROUND5.md` Part 4 (π, sin,
+  sinc and roots at rational arguments with outward rounding; sums of up to 8,192 terms with tails; block maxima; rows
+  per field from 7 to 43,456; margins down to 1.6 % relative and 1.56·10⁻⁵ absolute). Unclaimed.
 - **(y) A third reading of C12.73's written reduction, and a rigorous (interval) proof of its §2.1 sums.** Unclaimed.
 
 ## 3. Wanted because it is independent

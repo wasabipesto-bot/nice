@@ -1,0 +1,10 @@
+S5 sizes: 162 <= 2^i from i = 8 (fails at 7); 1458 <= 2^i from i = 11 (fails at 10); 450 <= 2^i at i >= 11: ok
+S3, S4 identities and S6 windows hold for 8 (11) <= i < 160, 3 <= j < 160; largest lhs/(49m) and where:
+   winH         0.472411 at i = 8, j = 3
+   winIVe       0.210740 at i = 11, j = 3
+   winIVo Q=1   0.177708 at i = 11, j = 3
+   winIVo Q=2   0.260749 at i = 11, j = 3
+   (each difference 49m - lhs is increasing in 2^i and in 3^(j-2) from these corners: see DESIGN-ROUND5 §3.2)
+S1, S2: Adm and no exception shape of C12.57 at 1099 moduli 2^i 3^j (i >= 2, j >= 2, 16,000,000 < m <= 10^20)
+c12_45: left as hypothesis: i in [3, 4, 5, 6, 7, 8, 9, 10] (8 one-parameter families) of all i >= 3
+c12_46: bases in its range: 591 ; left as hypothesis (i <= 10 or m < 10^9): 194 ; proved by smooth_big: 397

@@ -1,0 +1,359 @@
+F12S.conj12_of_remaining8 : F12S.Remaining8 → Niceness.conj12
+F12S.conj12_of_remaining9 : F12S.Remaining9 → Niceness.conj12
+Niceness.conj12 : Prop
+fields: Remaining7 26, Remaining8 25, Remaining9 25
+Remaining8 fields = Remaining7 fields minus c12_55f, same order: true
+R8 field types Expr-identical to R7's: 25 of 25
+Remaining9 fields = Remaining8 fields with c12_45 -> c12_45r, c12_46 -> c12_46r in place: true
+R9 unchanged field types Expr-identical to R8's: 23 of 23
+c12_45r == small of c12_45_holds': true
+c12_46r == small of c12_46_holds': true
+conclusion of c12_45_holds' == R8 field c12_45: true
+conclusion of c12_46_holds' == R8 field c12_46: true
+conclusion of c12_46_of_r == R8 field c12_46: true
+conclusion of c12_46_of_r == In59 field c12_46: true
+conclusion of C55.c12_55_holds' (after its 7 hypotheses) == Remaining3 field c12_55: true
+conclusion of C55.c12_55_holds' == old C55.c12_55_holds conclusion type used before: true
+type of C55.c12_55_holds':
+F12S.Next.Rows →
+  F12S.Next.In59 →
+    F12S.C55.F62 →
+      F12S.C55.F63i → F12S.C55.F39 → F12S.C55.F45 → F12S.C55.F55s → ∀ (m : ℕ), 9 * 10 ^ 12 ≤ m → F12S.NoTwoRun (m + 1)
+F12S.Next.long_digit: first binder type F12S.Next.In59; rest closed: true; == type of F12S.Smooth.long_digit_c0: true
+F12S.Smooth.smooth_big: first binder type F12S.Next.In59; rest closed: true; == type of F12S.Smooth.smooth_big_c0: true
+F12S.Smooth.c12_46_holds': first binder type F12S.Next.In59; rest closed: true; == type of F12S.Smooth.c12_46_of_r: true
+c12_0_holds type == In59 field c12_0: true
+F12S.C55.F39 body == F12S.Remaining8.c12_39 type: true
+F12S.C55.F45 body == F12S.Remaining8.c12_45 type: true
+F12S.C55.F55s body == F12S.Remaining8.c12_55s type: true
+F12S.C55.F62 body == F12S.Remaining8.c12_62 type: true
+F12S.C55.F63i body == F12S.Remaining8.c12_63i type: true
+cone of F12S.conj12_of_remaining9: 3219 constants, 1666 outside the libraries
+  F12S.conj12_of_remaining9 cone contains F12S.C55.In55: false
+  F12S.conj12_of_remaining9 cone contains F12S.C43.c12_43L0_holds: false
+  F12S.conj12_of_remaining9 cone contains F12S.C55.N.c12_55n_holds: false
+  F12S.conj12_of_remaining9 cone contains F12S.Remaining7: false
+  F12S.conj12_of_remaining9 cone contains F12S.Remaining6: false
+  F12S.conj12_of_remaining9 cone contains F12S.Remaining5: false
+  F12S.conj12_of_remaining9 cone contains F12S.Remaining4: false
+  F12S.conj12_of_remaining9 cone contains F12S.Remaining8: true
+  F12S.conj12_of_remaining9 cone contains F12S.Remaining3: true
+  F12S.conj12_of_remaining9 cone contains F12S.C55.c12_55_holds: false
+  F12S.conj12_of_remaining9 cone contains F12S.C55.c12_55_holds': true
+  F12S.conj12_of_remaining9 cone contains F12S.C55.class_digit: false
+  F12S.conj12_of_remaining9 cone contains F12S.C55.smooth_rows: false
+  F12S.conj12_of_remaining9 cone contains F12S.C55.smooth_rows': true
+  F12S.conj12_of_remaining9 cone contains F12S.Smooth.smooth_big: true
+  F12S.conj12_of_remaining9 cone contains F12S.Smooth.smooth_big_c0: true
+  F12S.conj12_of_remaining9 cone contains F12S.Smooth.c12_46_holds': true
+  F12S.conj12_of_remaining9 cone contains F12S.Smooth.c12_45_holds': true
+  F12S.conj12_of_remaining9 cone contains F12S.c12_55f_of_shapes: false
+  F12S.conj12_of_remaining9 cone contains F12S.f62_of_units: false
+  F12S.conj12_of_remaining9 cone contains sorryAx: false
+  F12S.conj12_of_remaining9 cone contains Lean.ofReduceBool: false
+  F12S.conj12_of_remaining9 cone contains Lean.trustCompiler: false
+  constants of the cone mentioning the c12_55f type: []
+  constants of the cone mentioning the c12_43L0 type: []
+  constants of the cone mentioning the c12_55n type: []
+  modules of the cone outside the libraries (72): [Cost,
+ F12S.C55.Defs,
+ F12S.Next.Assembly63,
+ F12S.Inputs,
+ F12S.C57.Engines,
+ Translate,
+ Windows,
+ F12S.C70.Shapes,
+ Labels,
+ F12S.Smooth.Leaves,
+ F12S.Smooth.Big,
+ Nine,
+ F12S.Next.C56,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Short,
+ F12S.PropV,
+ Small,
+ Compare,
+ F12S.C57.Cases37,
+ Wall,
+ Arc,
+ F12S.Units,
+ F12S.C43.ExclI,
+ F12S.C70.Bridge,
+ Scaled,
+ Physical,
+ Large,
+ Block,
+ Address,
+ F12S.Next.C0,
+ F12S.Next.Shapes59,
+ Combine,
+ F12S.Remaining9,
+ Kernel,
+ F12S.C55.Assembly2,
+ F12S.C55.Assembly,
+ Pairing,
+ F12S.Next.Assembly59,
+ F12S.Defs,
+ F12S.C43.ExclH,
+ F12S.Remaining,
+ F12S.Remaining2,
+ Exclusion,
+ Integral,
+ F12S.C57.Cases48,
+ F12S.Remaining8,
+ F12S.Next.Fields,
+ F12S.Assembly,
+ F12S.Next.Defs,
+ Grid,
+ Tent,
+ Upper,
+ F12S.Remaining3,
+ Quadratic,
+ F12S.C43.Engines,
+ WeylTop.Basic,
+ F12S.C55.Table,
+ Denominator,
+ LemmaC,
+ F12.Expsum,
+ Residues,
+ NicenessConjectures.Statements,
+ F12S.C55.Smooth,
+ Tail,
+ F12S.NonUnits,
+ WeylTop.VanDerCorput,
+ F12S.C65a,
+ Zero,
+ F12S.Main,
+ F12S.C70.Final,
+ F12S.C57.Final]
+cone of F12S.conj12_of_remaining8: 3022 constants, 1490 outside the libraries
+  F12S.conj12_of_remaining8 cone contains F12S.C55.In55: false
+  F12S.conj12_of_remaining8 cone contains F12S.C43.c12_43L0_holds: false
+  F12S.conj12_of_remaining8 cone contains F12S.C55.N.c12_55n_holds: false
+  F12S.conj12_of_remaining8 cone contains F12S.Remaining7: false
+  F12S.conj12_of_remaining8 cone contains F12S.Remaining6: false
+  F12S.conj12_of_remaining8 cone contains F12S.Remaining5: false
+  F12S.conj12_of_remaining8 cone contains F12S.Remaining4: false
+  F12S.conj12_of_remaining8 cone contains F12S.Remaining8: true
+  F12S.conj12_of_remaining8 cone contains F12S.Remaining3: true
+  F12S.conj12_of_remaining8 cone contains F12S.C55.c12_55_holds: false
+  F12S.conj12_of_remaining8 cone contains F12S.C55.c12_55_holds': true
+  F12S.conj12_of_remaining8 cone contains F12S.C55.class_digit: false
+  F12S.conj12_of_remaining8 cone contains F12S.C55.smooth_rows: false
+  F12S.conj12_of_remaining8 cone contains F12S.C55.smooth_rows': true
+  F12S.conj12_of_remaining8 cone contains F12S.Smooth.smooth_big: false
+  F12S.conj12_of_remaining8 cone contains F12S.Smooth.smooth_big_c0: false
+  F12S.conj12_of_remaining8 cone contains F12S.Smooth.c12_46_holds': false
+  F12S.conj12_of_remaining8 cone contains F12S.Smooth.c12_45_holds': false
+  F12S.conj12_of_remaining8 cone contains F12S.c12_55f_of_shapes: false
+  F12S.conj12_of_remaining8 cone contains F12S.f62_of_units: false
+  F12S.conj12_of_remaining8 cone contains sorryAx: false
+  F12S.conj12_of_remaining8 cone contains Lean.ofReduceBool: false
+  F12S.conj12_of_remaining8 cone contains Lean.trustCompiler: false
+  constants of the cone mentioning the c12_55f type: []
+  constants of the cone mentioning the c12_43L0 type: []
+  constants of the cone mentioning the c12_55n type: []
+  modules of the cone outside the libraries (66): [Cost,
+ F12S.C55.Defs,
+ F12S.Next.Assembly63,
+ F12S.Inputs,
+ F12S.C57.Engines,
+ Translate,
+ Windows,
+ F12S.C70.Shapes,
+ Labels,
+ Nine,
+ F12S.Next.C56,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Short,
+ F12S.PropV,
+ Small,
+ Compare,
+ F12S.C57.Cases37,
+ Wall,
+ Arc,
+ F12S.Units,
+ F12S.C70.Bridge,
+ Scaled,
+ Physical,
+ Large,
+ Block,
+ Address,
+ F12S.Next.C0,
+ F12S.Next.Shapes59,
+ Combine,
+ Kernel,
+ F12S.C55.Assembly2,
+ F12S.C55.Assembly,
+ Pairing,
+ F12S.Next.Assembly59,
+ F12S.Defs,
+ F12S.Remaining,
+ F12S.Remaining2,
+ Exclusion,
+ Integral,
+ F12S.C57.Cases48,
+ F12S.Remaining8,
+ F12S.Next.Fields,
+ F12S.Assembly,
+ F12S.Next.Defs,
+ Grid,
+ Tent,
+ Upper,
+ F12S.Remaining3,
+ Quadratic,
+ WeylTop.Basic,
+ F12S.C55.Table,
+ Denominator,
+ LemmaC,
+ F12.Expsum,
+ Residues,
+ NicenessConjectures.Statements,
+ F12S.C55.Smooth,
+ Tail,
+ F12S.NonUnits,
+ WeylTop.VanDerCorput,
+ F12S.C65a,
+ Zero,
+ F12S.Main,
+ F12S.C70.Final,
+ F12S.C57.Final]
+cone of F12S.conj12_of_remaining7: 3604 constants, 2008 outside the libraries
+  F12S.conj12_of_remaining7 cone contains F12S.C55.In55: true
+  F12S.conj12_of_remaining7 cone contains F12S.C43.c12_43L0_holds: true
+  F12S.conj12_of_remaining7 cone contains F12S.C55.N.c12_55n_holds: true
+  F12S.conj12_of_remaining7 cone contains F12S.Remaining7: true
+  F12S.conj12_of_remaining7 cone contains F12S.Remaining6: true
+  F12S.conj12_of_remaining7 cone contains F12S.Remaining5: true
+  F12S.conj12_of_remaining7 cone contains F12S.Remaining4: true
+  F12S.conj12_of_remaining7 cone contains F12S.Remaining8: false
+  F12S.conj12_of_remaining7 cone contains F12S.Remaining3: true
+  F12S.conj12_of_remaining7 cone contains F12S.C55.c12_55_holds: true
+  F12S.conj12_of_remaining7 cone contains F12S.C55.c12_55_holds': false
+  F12S.conj12_of_remaining7 cone contains F12S.C55.class_digit: true
+  F12S.conj12_of_remaining7 cone contains F12S.C55.smooth_rows: true
+  F12S.conj12_of_remaining7 cone contains F12S.C55.smooth_rows': false
+  F12S.conj12_of_remaining7 cone contains F12S.Smooth.smooth_big: false
+  F12S.conj12_of_remaining7 cone contains F12S.Smooth.smooth_big_c0: false
+  F12S.conj12_of_remaining7 cone contains F12S.Smooth.c12_46_holds': false
+  F12S.conj12_of_remaining7 cone contains F12S.Smooth.c12_45_holds': false
+  F12S.conj12_of_remaining7 cone contains F12S.c12_55f_of_shapes: false
+  F12S.conj12_of_remaining7 cone contains F12S.f62_of_units: false
+  F12S.conj12_of_remaining7 cone contains sorryAx: false
+  F12S.conj12_of_remaining7 cone contains Lean.ofReduceBool: false
+  F12S.conj12_of_remaining7 cone contains Lean.trustCompiler: false
+  constants of the cone mentioning the c12_55f type: [F12S.C55.In55.c12_55f,
+ F12S.Remaining4.c12_55f,
+ F12S.Remaining5.mk,
+ F12S.Remaining6.mk,
+ F12S.C55.In55.mk,
+ F12S.Remaining7.c12_55f,
+ F12S.Remaining7.mk,
+ F12S.Remaining4.mk,
+ F12S.Remaining5.c12_55f,
+ F12S.Remaining6.c12_55f]
+  constants of the cone mentioning the c12_43L0 type: [F12S.C43.c12_43L0_holds,
+ F12S.Remaining5.mk,
+ F12S.Remaining5.c12_43L0,
+ F12S.C55.In55.mk,
+ F12S.Remaining4.c12_43L0,
+ F12S.Remaining4.mk,
+ F12S.C55.In55.c12_43L0]
+  constants of the cone mentioning the c12_55n type: [F12S.C55.In55.c12_55n,
+ F12S.C55.N.c12_55n_holds,
+ F12S.C55.In55.mk,
+ F12S.Remaining4.c12_55n,
+ F12S.Remaining4.mk]
+  modules of the cone outside the libraries (77): [Cost,
+ F12S.C55.Defs,
+ F12S.Next.Assembly63,
+ F12S.Inputs,
+ F12S.C57.Engines,
+ Translate,
+ Windows,
+ F12S.C70.Shapes,
+ Labels,
+ Nine,
+ F12S.Next.C56,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Short,
+ F12S.C43.StepsS1,
+ F12S.PropV,
+ Small,
+ Compare,
+ F12S.C57.Cases37,
+ F12S.C43.ClassesB,
+ Wall,
+ F12S.Remaining4,
+ Arc,
+ F12S.Remaining7,
+ F12S.Units,
+ F12S.C43.ExclI,
+ F12S.C70.Bridge,
+ Scaled,
+ Physical,
+ Large,
+ F12S.C43.ClassesA,
+ Block,
+ Address,
+ F12S.Remaining6,
+ F12S.Next.C0,
+ F12S.Next.Shapes59,
+ Combine,
+ Kernel,
+ F12S.C55.Assembly,
+ Pairing,
+ F12S.Next.Assembly59,
+ F12S.Defs,
+ F12S.C55.Table,
+ F12S.C43.ExclH,
+ F12S.Remaining,
+ F12S.Remaining2,
+ F12S.Remaining5,
+ Exclusion,
+ Integral,
+ F12S.C57.Cases48,
+ F12S.C55.Smooth,
+ F12S.Next.Fields,
+ F12S.Assembly,
+ F12S.Next.Defs,
+ Hit,
+ Grid,
+ Tent,
+ Upper,
+ F12S.Remaining3,
+ Quadratic,
+ F12S.C43.Engines,
+ WeylTop.Basic,
+ F12S.C55.C55n,
+ Denominator,
+ LemmaC,
+ F12.Expsum,
+ Residues,
+ NicenessConjectures.Statements,
+ Tail,
+ F12S.C43.Final,
+ F12S.NonUnits,
+ WeylTop.VanDerCorput,
+ F12S.C65a,
+ Zero,
+ F12S.Main,
+ F12S.C70.Final,
+ F12S.C57.Final]
+'F12S.conj12_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining8_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining9_of_remaining8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining8_of_remaining7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.C55.c12_55_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.smooth_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.c12_45_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.c12_46_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.c12_55f_of_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.f62_of_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.smooth_big_c0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.c12_46_of_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.Smooth.long_digit_c0' depends on axioms: [propext, Classical.choice, Quot.sound]

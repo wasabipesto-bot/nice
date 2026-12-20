@@ -1,12 +1,13 @@
 # A second computation for conjecture 12 in 10⁶ < b ≤ 1.6·10⁷ (b mod 5 ≠ 1) that shares no code with the first: design (2026-12-20)
 
-Work 14:53–15:30 UTC (times from `date -u` in the logs). Computation on the M4 only (`~/claude/c12-run2/`, at
+Work 14:53–15:50 UTC (times from `date -u` in the logs). Computation on the M4 only (`~/claude/c12-run2/`, at
 most three processes of mine at a time, all under `nice -n 19`); ivory for reading and writing only. Files in this
 directory: `c12_128.c` (the second implementation with its 64-bit bound lifted), `c12x.c` (the candidate),
 `test_small.sh`, `test_small_v.sh`, `timing.sh`, `timing2.sh`, `timing128.sh`, `sample.sh`, `stest_big.sh`
 (the scripts as run), `sample48_bases.txt`, `analyse_sample.py`, and the logs `test_small.log`,
 `test_small_v2.log`, `stest_small.log`, `sample.log`, `sample_analysis.txt`, `timing128.log`,
-`compare_testbases.txt`, `compare57.py` → `compare57.txt`, `stest_big_A.log`, `stest_big_B.log` (stopped, see
+`compare_testbases.txt`, `compare57.py` → `compare57.txt`, `stest_mid.log`, `words_1e5.sh`, `words_1e5.log`,
+`words_1e5b.log`, `timing_final_build.log`, `sanitizer.log` (an attempt that did not complete), `stest_big_A.log`, `stest_big_B.log` (stopped, see
 §2 (c)), `stest_big_C.log`, `out/` (per-base outputs of both programs at the 57 timed bases: `sb_` bridge, `sx_`
 c12x comparison mode, `sl_` c12x lean mode).
 
@@ -126,7 +127,8 @@ different exact-end routines (c12's), a different word check (schoolbook), and a
 |---|---|---|
 | `stest`: every digit's sieve decision (both sides) against its exact end, and the length rule against `highP` | every base 101–3,000 at cuts m/10, m/16, m/30, 3m/40; every base 3,001–6,000 at m/10; 99,532–99,536, 100,125 (m/10), 100,665 (m/16) | 0 false discards over ≈ 2.5·10⁷ digits (low and high side each); 0 self-check failures |
 | `stest` at mid-size bases (`stest_mid.log`) | every base 20,001–21,000 (m/10), 50,001–50,200 (m/16), 99,001–99,100 (3m/40) | 0 false discards over 3.2·10⁷ digits; 0 self-check failures |
-| `stest` at large bases | 1,000,109 and 2,000,002 (m/10), 1,000,125 (m/16), see §3 for the rest | STEST_BIG |
+| `stest` at large bases, every digit (`stest_big_A.log`, `stest_big_C.log`) | 1,000,109, 2,000,002, 4,000,004 (m/10); 1,000,125 (b ≡ 0 mod 5, m/16); 15,947,938 (m/16, 15,947,936 digits, 27 min) | 0 false discards, 0 self-check failures; the true long ends found (kept/true: low 2/2, 1/1, 8/4; high 3/2 at 1,000,125) |
+| the same at 9,437,185 (b ≡ 0 mod 5, every digit through `highP`) | still running at hand-back (M4 PID 32342, output appended to `~/claude/c12-run2/stest_big_A.log` on the M4); 14,821,685 was started and stopped by me after 4 min (estimated about an hour) | pending |
 | words through the digit sum: `c12x fast` against `c12_128 search` (no sieve) | every base 101–4,000 | identical, 4,252 words; no nice word (69 is in base 10) |
 | the same near 10⁵, plus the per-base number of surviving triples (a, c, v) and of those through the digit sum | 100,000–100,399; 100,600–100,700; 101,600–101,650; 104,250–104,280 (`words_1e5.log`, `words_1e5b.log`) | identical; 3 words through the digit sum (100,665; 101,625; 104,265: the 2026-12-15 write-up's three), none nice; survivors at 4 bases, counts equal (2,704; 4,491; 13,556; 3,429) |
 | J lines against the bridge's E…J lines (bridge rerun on the M4) | every base 101–4,000 | identical, 1,732 lines |
@@ -186,6 +188,9 @@ multiply-shift), so I expect the ratio to carry over within about ±25%. **Range
 central ≈ 5,000.** For scale: the bridge itself would take ≈ 4,000 M4 core-hours for the whole range
 (k = 1.41·10⁻⁷ × Σb = 1.02·10¹⁴), so c12x would take ≈ 2,700 M4 core-hours.
 
+**Addendum (2026-12-20 16:15 UTC, `IMPLEMENTATION.md`):** on x86 (eventeo, the same 48 bases) the ratio of the
+frozen v1 to the bridge is 0.965, not 0.68; the estimate becomes about 7,000 cluster core-hours (4,900–9,200).
+
 **Comparison with the first run at the test bases** (`compare_testbases.txt`; the first run's per-base lines are on
 eventeo only, so the references are (i) the bridge re-run on the M4 — the same program, deterministic — and (ii) the
 first run's own numbers kept on ivory: `anvil/result/class_9_1_27.txt` (E lines of the power rows),
@@ -195,11 +200,12 @@ first run's own numbers kept on ivory: `anvil/result/class_9_1_27.txt` (E lines 
 - **Every long low end, all 9 bases: identical.** c12x's J lines equal the bridge's E…J lines at every test base
   (1,000,109: J(583,562) = 101,077, J(1,000,106) = 125,011; 2,359,297: J(2,359,293) = 262,142; 4,782,970:
   J(3,188,643) = J(3,188,649) = 531,442; 9,437,185: J(9,437,181) = 1,048,574; 14,348,908: J(9,565,935) =
-  J(9,565,941) = 1,594,324; 14,821,685: J(1,570,534) = 1,558,733, J(14,821,682) = 1,852,708; none at 8,035,969,
-  12,209,442, 15,947,938), and these equal the first run's lines in `class_9_1_27.txt` and its counts.
+  J(9,565,941) = 1,594,324; 14,821,685: J(1,570,534) = 1,558,733, J(14,821,682) = 1,852,708; none at 8,035,969
+  and 12,209,442 (no E line) or at 15,947,938 (its one E line is a K line)), and these equal the first run's lines in `class_9_1_27.txt` and its counts.
 - **High ends: a different quantity.** Where c12x lists a top digit (only bases with b ≡ 0 mod 5 here), P_a = K(a) − 2
   or − 3 (9,437,181: K 1,048,579, P 1,048,577; 14,821,682: K 1,852,717, P 1,852,714), as the 2026-12-15 write-up found
-  at small bases. At b mod 5 ≠ 0 the length rule removes the bridge's long-K digits (all near m) at depth 1.
+  at small bases. At b mod 5 ≠ 0 the length rule removes the bridge's long-K digits at depth 1 (all of them are far above
+  m·b^{−1/3}: 2,359,293; 1,000,106; 8,786,742 here).
 - **End-passing pairs:** the run has 6 at these bases (4 at 1,000,109, 1 each at 14,821,685 and 15,947,938). `c12x
   ends` recomputes J of all 9 digits involved (both members of each pair): the low digits' values equal the run's P
   lines (J_c = 125,011, 81,432, 101,077 at 1,000,109; 1,558,733 at 14,821,685; 1,541,843 at 15,947,938) and the top

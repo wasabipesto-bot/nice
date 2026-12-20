@@ -17,7 +17,7 @@
 export PATH=$HOME/.elan/bin:$PATH
 cd "${INTDIR:-$HOME/research/f12s-int}" || exit 1
 export LEAN_PATH="$(cat leanpath.txt):$PWD/build"
-MODS="Nine Wall Scaled Translate Integral Small Large Combine Short Hit F12S.Defs F12S.Inputs F12S.Units F12S.NonUnits F12S.Assembly F12S.Endpoints F12S.Probe F12S.Main F12S.PropV F12S.C70.Bridge F12S.C70.Shapes F12S.C70.Final F12S.C70.ProbeC70 F12S.Remaining F12S.Next.Defs F12S.Next.Fields F12S.Next.Shapes59 F12S.Next.Assembly59 F12S.Next.Assembly63 F12S.Remaining2 F12S.Next.C0 F12S.Next.C56 F12S.C57.Engines F12S.C57.Cases37 F12S.C57.Cases48 F12S.C57.Final F12S.C57.ProbeC57 F12S.Remaining3 F12S.C55.Defs F12S.C55.Smooth F12S.C55.Table F12S.C55.Assembly F12S.C55.C55n F12S.Remaining4 F12S.Remaining5 F12S.C43.Engines F12S.C43.ExclH F12S.C43.ExclI F12S.C43.StepsS1 F12S.C43.ClassesA F12S.C43.ClassesB F12S.C43.Final F12S.C43.ProbeC43 F12S.Remaining6 WeylTop.Basic WeylTop.Expo WeylTop.Vinogradov WeylTop.VanDerCorput WeylTop.Main WeylTop F12.Defs F12.Digits F12.Forms F12.Expsum Residues Quadratic Tent LemmaC Denominator Address Labels Windows Arc Block Kernel Physical Tail Cost Pairing Zero Upper Compare Grid Exclusion F12S.C65a F12S.Remaining7 Check AxiomsY CheckV CheckC70 CheckNext CheckC0 CheckC56 CheckC57 CheckC55 CheckC55n CheckL0C CheckC43 CheckAll"
+MODS="Nine Wall Scaled Translate Integral Small Large Combine Short Hit F12S.Defs F12S.Inputs F12S.Units F12S.NonUnits F12S.Assembly F12S.Endpoints F12S.Probe F12S.Main F12S.PropV F12S.C70.Bridge F12S.C70.Shapes F12S.C70.Final F12S.C70.ProbeC70 F12S.Remaining F12S.Next.Defs F12S.Next.Fields F12S.Next.Shapes59 F12S.Next.Assembly59 F12S.Next.Assembly63 F12S.Remaining2 F12S.Next.C0 F12S.Next.C56 F12S.C57.Engines F12S.C57.Cases37 F12S.C57.Cases48 F12S.C57.Final F12S.C57.ProbeC57 F12S.Remaining3 F12S.C55.Defs F12S.C55.Smooth F12S.C55.Table F12S.C55.Assembly F12S.C55.C55n F12S.Remaining4 F12S.Remaining5 F12S.C43.Engines F12S.C43.ExclH F12S.C43.ExclI F12S.C43.StepsS1 F12S.C43.ClassesA F12S.C43.ClassesB F12S.C43.Final F12S.C43.ProbeC43 F12S.Remaining6 WeylTop.Basic WeylTop.Expo WeylTop.Vinogradov WeylTop.VanDerCorput WeylTop.Main WeylTop F12.Defs F12.Digits F12.Forms F12.Expsum Residues Quadratic Tent LemmaC Denominator Address Labels Windows Arc Block Kernel Physical Tail Cost Pairing Zero Upper Compare Grid Exclusion F12S.C65a F12S.Remaining7 F12S.C55.Assembly2 F12S.Remaining8 F12S.Smooth.Leaves F12S.Smooth.Big F12S.Remaining9 Check AxiomsY CheckV CheckC70 CheckNext CheckC0 CheckC56 CheckC57 CheckC55 CheckC55n CheckL0C CheckC43 CheckSmooth CheckAll"
 LUMEN=" Nine Wall Scaled Translate Integral Small Large Combine Short Hit Residues Quadratic Tent LemmaC Denominator Address Labels Windows Arc Block Kernel Physical Tail Cost Pairing Zero Upper Compare Grid Exclusion "
 rm -rf build logs-all
 mkdir -p build logs-all
@@ -46,8 +46,8 @@ if [ $status -eq 0 ]; then
   grep "axioms" logs-all/CheckAll.log
   good=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" logs-all/CheckAll.log)
   all=$(grep -c "axioms" logs-all/CheckAll.log)
-  echo "CheckAll: $good of $all axiom lines are exactly [propext, Classical.choice, Quot.sound] (expected 21 of 21)"
-  [ "$good" -eq 21 ] && [ "$all" -eq 21 ] || status=4
+  echo "CheckAll: $good of $all axiom lines are exactly [propext, Classical.choice, Quot.sound] (expected 32 of 32)"
+  [ "$good" -eq 32 ] && [ "$all" -eq 32 ] || status=4
 fi
 echo "build-all.sh end $(date -u +%Y-%m-%dT%H:%M:%SZ) status $status"
 exit $status
