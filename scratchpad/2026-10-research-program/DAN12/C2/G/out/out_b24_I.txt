@@ -1,0 +1,13 @@
+b=24 set=I L=5 range=[1625364,2760487] |I_b|=1135124 l2=10 l3=14 |P|=1135124
+b=24 set=I nice(X=0)=0 meanX=12.5482 (model (b-1)/2=11.50)
+b=24 set=I pair collisions: max=283781 at (0,10) rate=0.2500; min rate=0.0000; 1/b=0.0417
+b=24 set=I J2_min=851343 (ratio to |P|: 0.7500; model (b-1)/b=0.9583)
+b=24 set=I V_pair (ridge 1e-09, eps=5.16e-05): direct=106790.875214  formula |P|-lam.c=106790.875302  ratio to |P|=0.094079  model 2/(b+2)=0.076923  lam in [-0.1292,0.1711]
+b=24 set=I V_pair (ridge 1e-06, eps=0.0516): direct=106790.875214  formula |P|-lam.c=106790.963933  ratio to |P|=0.094079  model 2/(b+2)=0.076923  lam in [-0.1292,0.1711]
+b=24 set=I J3_min=654979 at (0,9,10) ratio=0.5770 model=0.8785
+b=24 set=I J4_min=484631 at (0,1,9,10) ratio=0.4269 model=0.7687
+b=24 set=I greedy junta path (d: position count): 1:0:1135124 2:10:851343 3:9:654979 4:1:484631 5:12:379722 6:8:295106 7:2:219054 8:19:154786 9:3:102904 10:18:63646 11:22:37037 12:20:19983 13:16:9939 14:21:4515 15:5:1850 16:17:662 17:6:207 18:7:52 19:14:13 20:4:2 21:23:0
+b=24 set=I d_greedy=21 (d_greedy/b=0.875)
+b=24 set=I |P|=1135124 support of X: 114 values, min X=1, max X=210; model mean mu=4.841e-04; V_CS = mu + 10^14.90
+b=24 set=I V_k: k=0:1.135e+06  k=1:1.431e+05  k=2:7.447e+04  k=3:4.093e+04  k=4:2.084e+04  k=5:9801  k=6:5742  k=8:1595  k=10:442.1  k=12:149.2  k=15:25.59  k=20:1.783  k=25:0.2346  k=30:0.0631
+b=24 set=I k_min=22 (V_22=0.7099, V_21=1.112); V_1/|P|=0.1260

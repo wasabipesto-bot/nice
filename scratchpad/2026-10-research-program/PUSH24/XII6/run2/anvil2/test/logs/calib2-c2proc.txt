@@ -1,0 +1,30 @@
+== c12x run 2 calibration, package version 1, job c2proc, 2026-12-20T17:50:28Z
+host 72021624ea18; AMD FX(tm)-6300 Six-Core Processor; nproc 6; mem 15 GB
+Python 3.6.8; bash 4.4.20(1)-release; loaded modules: none
+source c12x.c sha256 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f (matches PROGRAM.sha256)
+binary sha256 73d75daecd7c4b3d0725b78c88597311883f17d733048672d69e924867e340fc; compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9); build /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2
+a. selftest: selftest 19 bases: PASSED
+b. against the first run at 8 bases: RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical
+c. limits: b = 16,000,000 runs (nice=0, peak memory 199 MB); 16,000,001 and 100 refused (exit 2)
+d. run path: blocks2.txt OK (sha256 51310b61b75efa29...): 21000 blocks, 12000000 bases 1000001..16000000; matches CHECKSUMS2; worker2.sh and progress2.py OK
+VALIDATION PASSED
+(validation phase: 106 s)
+(timing phase: 2 processes x 32 bases, 134 s wall)
+timing samples 64; failed samples 0
+wall seconds per unit of weight (w = b, or 2b if b % 5 == 0) per process, 2 processes at once:
+  ( 1000000,  2875000]  b%5=0 3.362e-07  b%5=2 3.228e-07  b%5=3 3.346e-07  b%5=4 3.787e-07
+  ( 2875000,  4750000]  b%5=0 3.457e-07  b%5=2 3.754e-07  b%5=3 3.607e-07  b%5=4 3.685e-07
+  ( 4750000,  6625000]  b%5=0 3.806e-07  b%5=2 3.519e-07  b%5=3 3.884e-07  b%5=4 3.560e-07
+  ( 6625000,  8500000]  b%5=0 5.489e-07  b%5=2 3.522e-07  b%5=3 3.310e-07  b%5=4 4.271e-07
+  ( 8500000, 10375000]  b%5=0 3.540e-07  b%5=2 3.599e-07  b%5=3 3.689e-07  b%5=4 3.735e-07
+  (10375000, 12250000]  b%5=0 5.475e-07  b%5=2 3.891e-07  b%5=3 3.536e-07  b%5=4 3.295e-07
+  (12250000, 14125000]  b%5=0 3.930e-07  b%5=2 3.416e-07  b%5=3 3.670e-07  b%5=4 3.455e-07
+  (14125000, 16000000]  b%5=0 3.707e-07  b%5=2 3.396e-07  b%5=3 4.019e-07  b%5=4 3.713e-07
+word check: 7.99 s at b = 100,665 (L = 20133): 6.568e-09 s per digit step; one word at b = 16,000,000 takes 56.0 h
+sieve part 14078 units; word checks 74456 units (first-run words at b % 5 = 0) to 144735 (all first-run words)
+bases 12000000 (expected 12000000); total weight 1.2750e+14
+ESTIMATE: 88535 units (core-hours), up to 158813; sieve part +- 3.1 % sampling error; 691.7 node-hours; one block about 40 core-minutes without word checks
+output: about 1516 MB raw, 491 MB gzipped (126 / 41 bytes per base in the samples)
+COST ABOVE THE LIMIT: 88535 > 20000 units: do not submit; send this file back
+DO NOT SUBMIT: cost above the limit
+== end of calibration 2026-12-20T17:54:29Z; send calib2-c2proc.txt back

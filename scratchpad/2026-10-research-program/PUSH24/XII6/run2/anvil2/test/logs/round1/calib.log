@@ -1,0 +1,25 @@
+== stage calib 2026-12-20T17:35:42Z; nice  15
+(eventeo is slower than a cluster core: the test raises the limit to 20000 with C12X2_LIMIT so that the
+ submit line is printed; the estimate step is then re-run on the same timings with the shipped limit 10000)
+calib2.sh exit 0
+== c12x run 2 calibration, package version 1, job c2proc, 2026-12-20T17:35:42Z
+host 0d8db47922c4; AMD FX(tm)-6300 Six-Core Processor; nproc 6; mem 15 GB
+Python 3.6.8; bash 4.4.20(1)-release; loaded modules: none
+source c12x.c sha256 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f (matches PROGRAM.sha256)
+binary sha256 73d75daecd7c4b3d0725b78c88597311883f17d733048672d69e924867e340fc; compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9); build /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2
+a. selftest: selftest 19 bases: PASSED
+b. against the first run at 8 bases: RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical
+c. limits: b = 16,000,000 runs (nice=0, peak memory 199 MB); 16,000,001 and 100 refused (exit 2)
+d. run path: blocks2.txt OK (sha256 51310b61b75efa29...): 21000 blocks, 12000000 bases 1000001..16000000; matches CHECKSUMS; worker2.sh and progress2.py OK
+VALIDATION PASSED
+(validation phase: 107 s)
+(timing phase: 2 processes x 32 bases, 134 s wall)
+timing samples 64; failed samples 0
+== end of calibration 2026-12-20T17:39:44Z; send calib2-c2proc.txt back
+--- estimate step again with the shipped limit (10000), same timing files:
+Traceback (most recent call last):
+  File "/work/estimate.py", line 25, in <module>
+    print('wall seconds per unit of weight (w = b, or 2b if b % 5 == 0) per process, %d processes at once:' % nproc)
+ValueError: unsupported format character ' ' (0x20) at index 54
+timing samples 64; failed samples 0
+== end of stage calib 2026-12-20T17:39:44Z

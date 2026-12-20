@@ -1,0 +1,9 @@
+counts R9 25 R10 23
+R10 == R9 minus c12_37, c12_58 (names, types, order): True
+R10 names: c12_1 c12_9 c12_44 c12_15E c12_16 c12_32 c12_34 c12_13 c12_64 c12_65b c12_67 c12_68 c12_69 c12_41 c12_35 c12_40 c12_38 c12_46r c12_62 c12_63i c12_39 c12_45r c12_55s
+c12_37_of_six binder names: ['c12_64', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_63i']
+c12_37_of_six binders == R9 field texts: True names == [c12_64,c12_65b,c12_67,c12_68,c12_69,c12_63i]: True
+c12_37_of_six conclusion == R9 c12_37 : True | ∀ e, 24 ≤ e → NoTwoRun (2 ^ e + 1)
+c12_58_of_six binder names: ['c12_64', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_63i']
+c12_58_of_six binders == R9 field texts: True names == [c12_64,c12_65b,c12_67,c12_68,c12_69,c12_63i]: True
+c12_58_of_six conclusion == R9 c12_58 : True | ∀ i, 22 ≤ i → i ≤ 43 → NoTwoRun (7 * 2 ^ i + 1)

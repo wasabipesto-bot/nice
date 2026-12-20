@@ -1,0 +1,69 @@
+== stage refuse 2026-12-20T17:48:34Z; nice  15
+--- 1. wrong source hash: runjob2.sh
+2026-12-20T17:48:34Z c12x run 2, package version 1; job 9001_1; host f28eaf0f5658; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+2026-12-20T17:48:34Z STOP: PROGRAM HASH MISMATCH: c12x.c has sha256 12add6ce511de4ca15f3535ffb22eeffd041aff175e596eca2d1dd744f7b21db, PROGRAM.sha256 says 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f
+exit 1; done files: 0
+--- 1b. wrong source hash: calib2.sh
+== c12x run 2 calibration, package version 1, job h1, 2026-12-20T17:48:34Z
+host f28eaf0f5658; AMD FX(tm)-6300 Six-Core Processor; nproc 6; mem 15 GB
+Python 3.6.8; bash 4.4.20(1)-release; loaded modules: none
+PROGRAM HASH MISMATCH: c12x.c has sha256 12add6ce511de4ca15f3535ffb22eeffd041aff175e596eca2d1dd744f7b21db, PROGRAM.sha256 says 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f; VALIDATION FAILED; DO NOT RUN
+exit 1
+1
+--- 2. selftest failing (reference of base 102 changed by one bit; PROGRAM.sha256 updated to match)
+2026-12-20T17:48:35Z c12x run 2, package version 1; job 9002_1; host f28eaf0f5658; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+blocks2.txt OK (sha256 4ff5088275de2f66...): 8 blocks, 48 bases 1000001..1000060; matches CHECKSUMS2.test
+package version 1
+source c12x.c sha256 e9f605d231c5030580b8a05235000becef13464232f2e884919cf1e35df2114e (matches PROGRAM.sha256)
+binary bin/c12x.9002_1 sha256 221b8a04b0998e0d2ff8f70675b12af961598ffd26d077b6477a0ca4a8da3913
+compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+build: /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2 -o bin/c12x.9002_1 c12x.c
+host f28eaf0f5658; AMD FX(tm)-6300 Six-Core Processor
+selftest b=102 chk=b64e5c75fcb4709a expected=b64e5c75fcb4709b MISMATCH
+selftest b=104 chk=0c4007e1bb0cd4d0 expected=0c4007e1bb0cd4d0 ok
+selftest b=105 chk=9c69db9e14ab994e expected=9c69db9e14ab994e ok
+selftest b=110 chk=248fe4b912700e98 expected=248fe4b912700e98 ok
+selftest b=2000 chk=5b4f9c2b9b155b3c expected=5b4f9c2b9b155b3c ok
+selftest b=4000 chk=574e9f90927a27e6 expected=574e9f90927a27e6 ok
+selftest b=100665 chk=a6c33dc1daca5b35 expected=a6c33dc1daca5b35 ok
+selftest b=101625 chk=6dcaa8cad8672ea3 expected=6dcaa8cad8672ea3 ok
+selftest b=104265 chk=45ef3659471aade7 expected=45ef3659471aade7 ok
+selftest b=1000109 chk=a7ac3220ccf21087 expected=a7ac3220ccf21087 ok
+selftest b=1000125 chk=a762e93949295771 expected=a762e93949295771 ok
+selftest b=1048577 chk=6b3ae4e5dd3f4ebb expected=6b3ae4e5dd3f4ebb ok
+selftest b=2359297 chk=e502cdc757858049 expected=e502cdc757858049 ok
+selftest b=4782970 chk=3e7bbb5a868114f3 expected=3e7bbb5a868114f3 ok
+selftest b=9437185 chk=7bccc41c9d71a4c8 expected=7bccc41c9d71a4c8 ok
+selftest b=14348908 chk=06b558f77d34a8a7 expected=06b558f77d34a8a7 ok
+selftest b=14821685 chk=cb208a1dcce40307 expected=cb208a1dcce40307 ok
+selftest b=15947938 chk=78796fdcd6759625 expected=78796fdcd6759625 ok
+selftest b=15999999 chk=941fd63fef13e8df expected=941fd63fef13e8df ok
+selftest 19 bases: FAILED
+2026-12-20T17:50:06Z STOP: SELFTEST FAILED on f28eaf0f5658 (exit code 1): nothing computed
+exit 1; done files: 0; worker logs: build-info.txt build.log selftest.txt 
+--- 3. no compiler on PATH (PATH=/work/nocc-bin, which has every /usr/bin tool except gcc/cc)
+gcc: not found, as intended
+2026-12-20T17:50:08Z c12x run 2, package version 1; job 9003_1; host f28eaf0f5658; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+2026-12-20T17:50:08Z STOP: no C compiler: gcc not found (try 'module load gcc', then resubmit)
+exit 1
+== c12x run 2 calibration, package version 1, job n1, 2026-12-20T17:50:08Z
+host f28eaf0f5658; AMD FX(tm)-6300 Six-Core Processor; nproc 6; mem 15 GB
+Python 3.6.8; bash 4.4.20(1)-release; loaded modules: none
+NO C COMPILER: gcc not found (try 'module load gcc'); VALIDATION FAILED; DO NOT RUN
+calib2.sh exit 1
+--- 4. mixed package (worker2.sh of another version)
+2026-12-20T17:50:08Z c12x run 2, package version 1; job 9004_1; host f28eaf0f5658; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+2026-12-20T17:50:08Z STOP: MIXED PACKAGE: runjob2.sh is version 1, blocks2.py 1, worker2.sh 2, calib2.sh 1; unpack one package into a fresh directory
+exit 1
+5ff50882
+--- 5. CHECKSUMS2.test changed
+2026-12-20T17:50:08Z c12x run 2, package version 1; job 9005_1; host f28eaf0f5658; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+CHECKSUM MISMATCH (blocks2.txt): the block rule did not reproduce CHECKSUMS2.test; do not run
+2026-12-20T17:50:09Z STOP: block list check failed
+exit 1
+--- 6. run/ started with another program
+2026-12-20T17:50:09Z c12x run 2, package version 1; job 9006_1; host f28eaf0f5658; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+blocks2.txt OK (sha256 4ff5088275de2f66...): 8 blocks, 48 bases 1000001..1000060; matches CHECKSUMS2.test
+2026-12-20T17:50:09Z STOP: run/ was started with program sha256 0000000000000000000000000000000000000000000000000000000000000000; this package has 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f: do not mix (use a fresh directory)
+exit 1
+== end of stage refuse 2026-12-20T17:50:09Z

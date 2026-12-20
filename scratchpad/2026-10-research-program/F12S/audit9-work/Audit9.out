@@ -1,0 +1,737 @@
+F12S.conj12_of_remaining10 : F12S.Remaining10 → Niceness.conj12
+F12S.remaining9_of_remaining10 : F12S.Remaining10 → F12S.Remaining9
+F12S.remaining10_of_remaining9 : F12S.Remaining9 → F12S.Remaining10
+F12S.c12_37_of_six : (∀ (m x : ℕ),
+    16000000 ≤ m →
+      1 ≤ x →
+        x < m →
+          x.Coprime m →
+            F12S.Long (m + 1) x →
+              (F12S.t0 m x ≤ 20 →
+                  ∃ Z ∈ [1, -1, 2, -2],
+                    ↑m ∣ ↑x ^ 3 - Z ^ 3 ∧ (Z.natAbs = 1 → F12S.HZ m x Z ≤ 231) ∧ (Z.natAbs = 2 → F12S.HZ m x Z ≤ 159)) ∧
+                (21 ≤ F12S.t0 m x →
+                  (∃ N, 1 ≤ N ∧ N ≤ 5 ∧ (↑m ∣ ↑x ^ 2 - N ∨ ↑m ∣ ↑x ^ 2 + N)) ∨
+                    (∃ Z ∈ [1, -1], F12S.HZ m x Z ≤ 100) ∨ ∃ Z ∈ [2, -2], F12S.HZ m x Z ≤ 64)) →
+  (∀ (m x : ℕ) (Z : ℤ),
+      16000000 ≤ m →
+        1 ≤ x →
+          x < m →
+            x.Coprime m →
+              Z ∈ [1, -1, 2, -2] →
+                Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 100 ∨
+                    Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 231 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 ∨
+                      Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 64 ∨ Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 159 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 →
+                  ¬F12S.Long (m + 1) x) →
+    (∀ (m x : ℕ),
+        16000000 ≤ m →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                1 < F12S.gN m x →
+                  F12S.Long (m + 1) x →
+                    ∃ Q A τ,
+                      F12S.Rel m x (F12S.gN m x) Q A τ ∧
+                        A.gcd ↑Q = 1 ∧
+                          1 ≤ Q ∧ Q ≤ 64 ∧ ↑(F12S.gN m x) ∣ τ ∧ ↑(F12S.gN m x) ≤ |τ| ∧ |τ| ≤ 300 * ↑(F12S.gN m x)) →
+      (∀ (m x Q : ℕ) (A u : ℤ),
+          16000000 ≤ m →
+            F12S.Adm m →
+              1 ≤ x →
+                x < m →
+                  1 < F12S.gN m x →
+                    F12S.Long (m + 1) x →
+                      ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                        (↑Q).gcd A = 1 →
+                          1 ≤ Q → Q ≤ 64 → 1 ≤ |u| → |u| ≤ 300 → F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs) →
+        (∀ (m x Q : ℕ) (A u : ℤ),
+            16000000 ≤ m →
+              m < 10 ^ 9 →
+                F12S.Adm m →
+                  1 ≤ x →
+                    x < m →
+                      1 < F12S.gN m x →
+                        F12S.Long (m + 1) x →
+                          ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                            (↑Q).gcd A = 1 →
+                              u ≠ 0 →
+                                F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs →
+                                  (F12S.gN m x, Q, u.natAbs) ∈ F12S.ElevenU ++ F12S.ResidU) →
+          (∀ (m x : ℕ),
+              10 ^ 9 ≤ m →
+                F12S.Adm m →
+                  1 ≤ x →
+                    x < m →
+                      1 < F12S.gN m x →
+                        F12S.Long (m + 1) x →
+                          ∃ Q A τ,
+                            F12S.Rel m x (F12S.gN m x) Q A τ ∧
+                              A.gcd ↑Q = 1 ∧ (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ElevenT) →
+            ∀ (e : ℕ), 24 ≤ e → F12S.NoTwoRun (2 ^ e + 1)
+F12S.c12_58_of_six : (∀ (m x : ℕ),
+    16000000 ≤ m →
+      1 ≤ x →
+        x < m →
+          x.Coprime m →
+            F12S.Long (m + 1) x →
+              (F12S.t0 m x ≤ 20 →
+                  ∃ Z ∈ [1, -1, 2, -2],
+                    ↑m ∣ ↑x ^ 3 - Z ^ 3 ∧ (Z.natAbs = 1 → F12S.HZ m x Z ≤ 231) ∧ (Z.natAbs = 2 → F12S.HZ m x Z ≤ 159)) ∧
+                (21 ≤ F12S.t0 m x →
+                  (∃ N, 1 ≤ N ∧ N ≤ 5 ∧ (↑m ∣ ↑x ^ 2 - N ∨ ↑m ∣ ↑x ^ 2 + N)) ∨
+                    (∃ Z ∈ [1, -1], F12S.HZ m x Z ≤ 100) ∨ ∃ Z ∈ [2, -2], F12S.HZ m x Z ≤ 64)) →
+  (∀ (m x : ℕ) (Z : ℤ),
+      16000000 ≤ m →
+        1 ≤ x →
+          x < m →
+            x.Coprime m →
+              Z ∈ [1, -1, 2, -2] →
+                Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 100 ∨
+                    Z.natAbs = 1 ∧ F12S.HZ m x Z ≤ 231 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 ∨
+                      Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 64 ∨ Z.natAbs = 2 ∧ F12S.HZ m x Z ≤ 159 ∧ ↑m ∣ ↑x ^ 3 - Z ^ 3 →
+                  ¬F12S.Long (m + 1) x) →
+    (∀ (m x : ℕ),
+        16000000 ≤ m →
+          F12S.Adm m →
+            1 ≤ x →
+              x < m →
+                1 < F12S.gN m x →
+                  F12S.Long (m + 1) x →
+                    ∃ Q A τ,
+                      F12S.Rel m x (F12S.gN m x) Q A τ ∧
+                        A.gcd ↑Q = 1 ∧
+                          1 ≤ Q ∧ Q ≤ 64 ∧ ↑(F12S.gN m x) ∣ τ ∧ ↑(F12S.gN m x) ≤ |τ| ∧ |τ| ≤ 300 * ↑(F12S.gN m x)) →
+      (∀ (m x Q : ℕ) (A u : ℤ),
+          16000000 ≤ m →
+            F12S.Adm m →
+              1 ≤ x →
+                x < m →
+                  1 < F12S.gN m x →
+                    F12S.Long (m + 1) x →
+                      ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                        (↑Q).gcd A = 1 →
+                          1 ≤ Q → Q ≤ 64 → 1 ≤ |u| → |u| ≤ 300 → F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs) →
+        (∀ (m x Q : ℕ) (A u : ℤ),
+            16000000 ≤ m →
+              m < 10 ^ 9 →
+                F12S.Adm m →
+                  1 ≤ x →
+                    x < m →
+                      1 < F12S.gN m x →
+                        F12S.Long (m + 1) x →
+                          ↑Q * ↑x ^ 3 = ↑(F12S.gN m x) * (↑m * A + u) →
+                            (↑Q).gcd A = 1 →
+                              u ≠ 0 →
+                                F12S.InTable (F12S.gN m x) (F12S.dN m x) Q u.natAbs →
+                                  (F12S.gN m x, Q, u.natAbs) ∈ F12S.ElevenU ++ F12S.ResidU) →
+          (∀ (m x : ℕ),
+              10 ^ 9 ≤ m →
+                F12S.Adm m →
+                  1 ≤ x →
+                    x < m →
+                      1 < F12S.gN m x →
+                        F12S.Long (m + 1) x →
+                          ∃ Q A τ,
+                            F12S.Rel m x (F12S.gN m x) Q A τ ∧
+                              A.gcd ↑Q = 1 ∧ (F12S.gN m x, Q, τ.natAbs) ∈ F12S.ElevenT) →
+            ∀ (i : ℕ), 22 ≤ i → i ≤ 43 → F12S.NoTwoRun (7 * 2 ^ i + 1)
+Lumen.Dyadic.c12_37 : Lumen.Dyadic.Given → ∀ (e : ℕ), 24 ≤ e → F12S.NoTwoRun (2 ^ e + 1)
+Lumen.Seven.c12_58 : Lumen.Dyadic.Given → ∀ (i : ℕ), 22 ≤ i → i ≤ 43 → F12S.NoTwoRun (7 * 2 ^ i + 1)
+Niceness.conj12 : Prop
+module of Niceness.conj12: NicenessConjectures.Statements
+type of conj12_of_remaining10 == (Remaining10 → Niceness.conj12): true
+fields: Remaining9 25, Remaining10 23
+Remaining10 fields = Remaining9 fields minus c12_37, c12_58, same order: true
+R10 field types Expr-identical to R9's: 23 of 23
+c12_37 type: ∀ (e : ℕ), 24 ≤ e → F12S.NoTwoRun (2 ^ e + 1)
+c12_58 type: ∀ (i : ℕ), 22 ≤ i → i ≤ 43 → F12S.NoTwoRun (7 * 2 ^ i + 1)
+Remaining10 fields whose type contains the c12_37 or c12_58 type: []
+F12S.c12_37_of_six: six binder domains closed and Expr-identical to Remaining9 fields [c12_64,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_63i]: true
+F12S.c12_37_of_six: conclusion closed: true; == Remaining9.c12_37 type: true
+F12S.c12_58_of_six: six binder domains closed and Expr-identical to Remaining9 fields [c12_64,
+ c12_65b,
+ c12_67,
+ c12_68,
+ c12_69,
+ c12_63i]: true
+F12S.c12_58_of_six: conclusion closed: true; == Remaining9.c12_58 type: true
+Lumen.Dyadic.Given fields: [c12_64, c12_65b, c12_67, c12_68, c12_69, c12_63i]
+Given field types Expr-identical to Remaining9's: 6 of 6
+Lumen.Dyadic.c12_37 : Given → (c12_37 type): true
+Lumen.Seven.c12_58 : Given → (c12_58 type): true
+value of F12S.c12_37_of_six:
+fun c12_64 c12_65b c12_67 c12_68 c12_69 c12_63i =>
+  Lumen.Dyadic.c12_37
+    { c12_64 := c12_64, c12_65b := c12_65b, c12_67 := c12_67, c12_68 := c12_68, c12_69 := c12_69, c12_63i := c12_63i }
+value of F12S.c12_58_of_six:
+fun c12_64 c12_65b c12_67 c12_68 c12_69 c12_63i =>
+  Lumen.Seven.c12_58
+    { c12_64 := c12_64, c12_65b := c12_65b, c12_67 := c12_67, c12_68 := c12_68, c12_69 := c12_69, c12_63i := c12_63i }
+value of F12S.remaining9_of_remaining10:
+fun R =>
+  { c12_1 := R.c12_1, c12_9 := R.c12_9, c12_44 := R.c12_44, c12_15E := R.c12_15E, c12_16 := R.c12_16,
+    c12_32 := R.c12_32, c12_34 := R.c12_34, c12_13 := R.c12_13,
+    c12_37 := F12S.c12_37_of_six R.c12_64 R.c12_65b R.c12_67 R.c12_68 R.c12_69 R.c12_63i, c12_64 := R.c12_64,
+    c12_65b := R.c12_65b, c12_67 := R.c12_67, c12_68 := R.c12_68, c12_69 := R.c12_69, c12_41 := R.c12_41,
+    c12_58 := F12S.c12_58_of_six R.c12_64 R.c12_65b R.c12_67 R.c12_68 R.c12_69 R.c12_63i, c12_35 := R.c12_35,
+    c12_40 := R.c12_40, c12_38 := R.c12_38, c12_46r := R.c12_46r, c12_62 := R.c12_62, c12_63i := R.c12_63i,
+    c12_39 := R.c12_39, c12_45r := R.c12_45r, c12_55s := R.c12_55s }
+value of F12S.remaining10_of_remaining9:
+fun R =>
+  { c12_1 := R.c12_1, c12_9 := R.c12_9, c12_44 := R.c12_44, c12_15E := R.c12_15E, c12_16 := R.c12_16,
+    c12_32 := R.c12_32, c12_34 := R.c12_34, c12_13 := R.c12_13, c12_64 := R.c12_64, c12_65b := R.c12_65b,
+    c12_67 := R.c12_67, c12_68 := R.c12_68, c12_69 := R.c12_69, c12_41 := R.c12_41, c12_35 := R.c12_35,
+    c12_40 := R.c12_40, c12_38 := R.c12_38, c12_46r := R.c12_46r, c12_62 := R.c12_62, c12_63i := R.c12_63i,
+    c12_39 := R.c12_39, c12_45r := R.c12_45r, c12_55s := R.c12_55s }
+value of F12S.conj12_of_remaining10:
+fun R => F12S.conj12_of_remaining9 (F12S.remaining9_of_remaining10 R)
+remaining9_of_remaining10 body head: F12S.Remaining9.mk, 25 args
+[c12_1 := R.c12_1,
+ c12_9 := R.c12_9,
+ c12_44 := R.c12_44,
+ c12_15E := R.c12_15E,
+ c12_16 := R.c12_16,
+ c12_32 := R.c12_32,
+ c12_34 := R.c12_34,
+ c12_13 := R.c12_13,
+ c12_37 := F12S.c12_37_of_six [(some c12_64), (some c12_65b), (some c12_67), (some c12_68), (some c12_69), (some c12_63i)],
+ c12_64 := R.c12_64,
+ c12_65b := R.c12_65b,
+ c12_67 := R.c12_67,
+ c12_68 := R.c12_68,
+ c12_69 := R.c12_69,
+ c12_41 := R.c12_41,
+ c12_58 := F12S.c12_58_of_six [(some c12_64), (some c12_65b), (some c12_67), (some c12_68), (some c12_69), (some c12_63i)],
+ c12_35 := R.c12_35,
+ c12_40 := R.c12_40,
+ c12_38 := R.c12_38,
+ c12_46r := R.c12_46r,
+ c12_62 := R.c12_62,
+ c12_63i := R.c12_63i,
+ c12_39 := R.c12_39,
+ c12_45r := R.c12_45r,
+ c12_55s := R.c12_55s]
+non-conforming arguments: 0
+cone of Lumen.Dyadic.c12_37: 2026 constants, 672 outside the libraries
+  watched constants present: [F12S.Next.c12_0_holds, F12S.endpoints]
+  constants taking the c12_37 type as a hypothesis (binder domain in type or value): []
+  constants taking the c12_58 type as a hypothesis: []
+  constants whose type or value mentions the c12_37 type at all: [Lumen.Dyadic.c12_37]
+  constants whose type or value mentions the c12_58 type at all: []
+  structures in the cone with a field of the c12_37 or c12_58 type: []
+  modules of the cone outside the libraries (37): [Cost,
+ Windows,
+ Labels,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Affine,
+ F12S.PropV,
+ Six,
+ Compare,
+ Wall,
+ Arc,
+ F12S.C70.Bridge,
+ Physical,
+ Classes,
+ Block,
+ Address,
+ F12S.Next.C0,
+ Kernel,
+ Pairing,
+ F12S.Defs,
+ Exclusion,
+ Roots,
+ Pairs,
+ DigitInputs,
+ Grid,
+ Tent,
+ Upper,
+ Quadratic,
+ WeylTop.Basic,
+ Denominator,
+ LemmaC,
+ DyadicRow,
+ F12.Expsum,
+ Residues,
+ Tail,
+ WeylTop.VanDerCorput,
+ Zero]
+cone of Lumen.Seven.c12_58: 2042 constants, 683 outside the libraries
+  watched constants present: [F12S.Next.c12_0_holds, F12S.endpoints]
+  constants taking the c12_37 type as a hypothesis (binder domain in type or value): []
+  constants taking the c12_58 type as a hypothesis: []
+  constants whose type or value mentions the c12_37 type at all: []
+  constants whose type or value mentions the c12_58 type at all: [Lumen.Seven.c12_58]
+  structures in the cone with a field of the c12_37 or c12_58 type: []
+  modules of the cone outside the libraries (37): [Cost,
+ Windows,
+ Ledger,
+ Labels,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ CoverSeven,
+ SevenRow,
+ F12S.PropV,
+ Compare,
+ Wall,
+ Arc,
+ F12S.C70.Bridge,
+ Physical,
+ Block,
+ Address,
+ F12S.Next.C0,
+ Kernel,
+ Pairing,
+ F12S.Defs,
+ Exclusion,
+ DigitInputs,
+ SevenCheck,
+ Grid,
+ Tent,
+ Upper,
+ Quadratic,
+ WeylTop.Basic,
+ Denominator,
+ LemmaC,
+ F12.Expsum,
+ Residues,
+ Tail,
+ Pairs,
+ WeylTop.VanDerCorput,
+ Roots,
+ Zero]
+cone of F12S.c12_37_of_six: 2027 constants, 673 outside the libraries
+  watched constants present: [F12S.Next.c12_0_holds, F12S.endpoints]
+  constants taking the c12_37 type as a hypothesis (binder domain in type or value): []
+  constants taking the c12_58 type as a hypothesis: []
+  constants whose type or value mentions the c12_37 type at all: [Lumen.Dyadic.c12_37, F12S.c12_37_of_six]
+  constants whose type or value mentions the c12_58 type at all: []
+  structures in the cone with a field of the c12_37 or c12_58 type: []
+  modules of the cone outside the libraries (38): [Cost,
+ Windows,
+ Labels,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Affine,
+ F12S.PropV,
+ Six,
+ Compare,
+ Wall,
+ Arc,
+ F12S.C70.Bridge,
+ Physical,
+ Classes,
+ Block,
+ Address,
+ F12S.Next.C0,
+ Kernel,
+ Pairing,
+ F12S.Defs,
+ Exclusion,
+ Roots,
+ Pairs,
+ DigitInputs,
+ Grid,
+ Tent,
+ Upper,
+ Quadratic,
+ WeylTop.Basic,
+ Denominator,
+ LemmaC,
+ DyadicRow,
+ F12.Expsum,
+ Residues,
+ Tail,
+ WeylTop.VanDerCorput,
+ Zero,
+ F12S.C37C58]
+cone of F12S.c12_58_of_six: 2043 constants, 684 outside the libraries
+  watched constants present: [F12S.Next.c12_0_holds, F12S.endpoints]
+  constants taking the c12_37 type as a hypothesis (binder domain in type or value): []
+  constants taking the c12_58 type as a hypothesis: []
+  constants whose type or value mentions the c12_37 type at all: []
+  constants whose type or value mentions the c12_58 type at all: [Lumen.Seven.c12_58, F12S.c12_58_of_six]
+  structures in the cone with a field of the c12_37 or c12_58 type: []
+  modules of the cone outside the libraries (38): [Cost,
+ Windows,
+ Ledger,
+ Labels,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ CoverSeven,
+ SevenRow,
+ F12S.PropV,
+ Compare,
+ Wall,
+ Arc,
+ F12S.C70.Bridge,
+ Physical,
+ Block,
+ Address,
+ F12S.Next.C0,
+ Kernel,
+ Pairing,
+ F12S.Defs,
+ Exclusion,
+ DigitInputs,
+ SevenCheck,
+ Grid,
+ Tent,
+ Upper,
+ Quadratic,
+ WeylTop.Basic,
+ Denominator,
+ LemmaC,
+ F12.Expsum,
+ Residues,
+ Tail,
+ Pairs,
+ WeylTop.VanDerCorput,
+ Roots,
+ Zero,
+ F12S.C37C58]
+cone of F12S.remaining9_of_remaining10: 2233 constants, 863 outside the libraries
+  watched constants present: [F12S.Remaining9, F12S.Next.c12_0_holds, F12S.endpoints]
+  constants taking the c12_37 type as a hypothesis (binder domain in type or value): [F12S.Remaining9.mk]
+  constants taking the c12_58 type as a hypothesis: [F12S.Remaining9.mk]
+  constants whose type or value mentions the c12_37 type at all: [Lumen.Dyadic.c12_37,
+ F12S.Remaining9.mk,
+ F12S.c12_37_of_six]
+  constants whose type or value mentions the c12_58 type at all: [Lumen.Seven.c12_58,
+ F12S.c12_58_of_six,
+ F12S.Remaining9.mk]
+  structures in the cone with a field of the c12_37 or c12_58 type: [F12S.Remaining9]
+  modules of the cone outside the libraries (44): [Cost,
+ Windows,
+ Ledger,
+ Labels,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ CoverSeven,
+ Affine,
+ SevenRow,
+ F12S.PropV,
+ Six,
+ Compare,
+ Wall,
+ Arc,
+ F12S.C70.Bridge,
+ Physical,
+ Classes,
+ Block,
+ Address,
+ F12S.Next.C0,
+ Kernel,
+ Pairing,
+ F12S.Defs,
+ F12S.Remaining10,
+ Exclusion,
+ Roots,
+ Pairs,
+ DigitInputs,
+ SevenCheck,
+ Grid,
+ Tent,
+ Upper,
+ Quadratic,
+ WeylTop.Basic,
+ Denominator,
+ LemmaC,
+ DyadicRow,
+ F12.Expsum,
+ Residues,
+ Tail,
+ WeylTop.VanDerCorput,
+ Zero,
+ F12S.C37C58,
+ F12S.Remaining9]
+cone of F12S.conj12_of_remaining10: 3601 constants, 2027 outside the libraries
+  watched constants present: [F12S.Remaining9,
+ F12S.Remaining9.c12_37,
+ F12S.Remaining9.c12_58,
+ F12S.Remaining8,
+ F12S.Remaining3,
+ F12S.Inputs,
+ F12S.Next.Rows,
+ F12S.Next.In59,
+ F12S.Next.In63,
+ F12S.conj12_of_remaining9,
+ F12S.Next.c12_0_holds,
+ F12S.endpoints]
+  constants taking the c12_37 type as a hypothesis (binder domain in type or value): [F12S.Next.Rows.mk,
+ F12S.Remaining3.mk,
+ F12S.Remaining9.mk,
+ F12S.Remaining.mk,
+ F12S.Remaining8.mk,
+ F12S.Remaining2.mk,
+ F12S.Inputs.mk]
+  constants taking the c12_58 type as a hypothesis: [F12S.Next.In59.mk,
+ F12S.Remaining3.mk,
+ F12S.Remaining9.mk,
+ F12S.Remaining8.mk,
+ F12S.Remaining2.mk]
+  constants whose type or value mentions the c12_37 type at all: [F12S.Remaining2.c12_37,
+ F12S.Remaining.c12_37,
+ F12S.Next.Rows.mk,
+ F12S.Remaining8.c12_37,
+ Lumen.Dyadic.c12_37,
+ F12S.Remaining3.mk,
+ F12S.Remaining3.c12_37,
+ F12S.Remaining9.mk,
+ F12S.c12_37_of_six,
+ F12S.Remaining.mk,
+ F12S.Next.Rows.c12_37,
+ F12S.Remaining8.mk,
+ F12S.Remaining2.mk,
+ F12S.Remaining9.c12_37,
+ F12S.Inputs.mk,
+ F12S.Inputs.c12_37]
+  constants whose type or value mentions the c12_58 type at all: [F12S.Next.In59.mk,
+ Lumen.Seven.c12_58,
+ F12S.Remaining3.mk,
+ F12S.c12_58_of_six,
+ F12S.Remaining9.mk,
+ F12S.Remaining9.c12_58,
+ F12S.Remaining8.mk,
+ F12S.Remaining2.mk,
+ F12S.Remaining2.c12_58,
+ F12S.Remaining8.c12_58,
+ F12S.Next.In59.c12_58,
+ F12S.Remaining3.c12_58]
+  structures in the cone with a field of the c12_37 or c12_58 type: [F12S.Remaining9,
+ F12S.Inputs,
+ F12S.Remaining3,
+ F12S.Remaining2,
+ F12S.Remaining8,
+ F12S.Next.Rows,
+ F12S.Remaining,
+ F12S.Next.In59]
+  modules of the cone outside the libraries (85): [Cost,
+ F12S.C55.Defs,
+ F12S.Next.Assembly63,
+ F12S.Inputs,
+ F12S.C57.Engines,
+ Translate,
+ Windows,
+ F12S.C70.Shapes,
+ Ledger,
+ Labels,
+ F12S.Smooth.Leaves,
+ F12S.Smooth.Big,
+ Nine,
+ F12S.Next.C56,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ CoverSeven,
+ Affine,
+ Short,
+ SevenRow,
+ F12S.PropV,
+ Small,
+ Six,
+ Compare,
+ F12S.C57.Cases37,
+ Wall,
+ Arc,
+ F12S.Units,
+ F12S.C43.ExclI,
+ F12S.C70.Bridge,
+ Scaled,
+ Physical,
+ Large,
+ Classes,
+ Block,
+ Address,
+ F12S.Next.C0,
+ F12S.Next.Shapes59,
+ Combine,
+ F12S.Remaining9,
+ Kernel,
+ F12S.C55.Assembly2,
+ F12S.C55.Assembly,
+ Pairing,
+ F12S.Next.Assembly59,
+ F12S.Defs,
+ F12S.Remaining10,
+ F12S.C43.ExclH,
+ F12S.Remaining,
+ F12S.Remaining2,
+ Exclusion,
+ Integral,
+ F12S.C57.Cases48,
+ Roots,
+ F12S.Remaining8,
+ F12S.Next.Fields,
+ F12S.Assembly,
+ F12S.Next.Defs,
+ Pairs,
+ DigitInputs,
+ SevenCheck,
+ Grid,
+ Tent,
+ Upper,
+ F12S.Remaining3,
+ Quadratic,
+ F12S.C43.Engines,
+ WeylTop.Basic,
+ F12S.C55.Table,
+ Denominator,
+ LemmaC,
+ DyadicRow,
+ F12.Expsum,
+ Residues,
+ NicenessConjectures.Statements,
+ F12S.C55.Smooth,
+ Tail,
+ F12S.NonUnits,
+ WeylTop.VanDerCorput,
+ F12S.C65a,
+ Zero,
+ F12S.C37C58,
+ F12S.Main,
+ F12S.C70.Final,
+ F12S.C57.Final]
+cone of F12S.conj12_of_remaining9: 3219 constants, 1666 outside the libraries
+  watched constants present: [F12S.Remaining9,
+ F12S.Remaining9.c12_37,
+ F12S.Remaining9.c12_58,
+ F12S.Remaining8,
+ F12S.Remaining3,
+ F12S.Inputs,
+ F12S.Next.Rows,
+ F12S.Next.In59,
+ F12S.Next.In63,
+ F12S.conj12_of_remaining9,
+ F12S.Next.c12_0_holds,
+ F12S.endpoints]
+  constants taking the c12_37 type as a hypothesis (binder domain in type or value): [F12S.Next.Rows.mk,
+ F12S.Remaining3.mk,
+ F12S.Remaining9.mk,
+ F12S.Remaining.mk,
+ F12S.Remaining8.mk,
+ F12S.Remaining2.mk,
+ F12S.Inputs.mk]
+  constants taking the c12_58 type as a hypothesis: [F12S.Next.In59.mk,
+ F12S.Remaining3.mk,
+ F12S.Remaining9.mk,
+ F12S.Remaining8.mk,
+ F12S.Remaining2.mk]
+  constants whose type or value mentions the c12_37 type at all: [F12S.Remaining2.c12_37,
+ F12S.Remaining.c12_37,
+ F12S.Next.Rows.mk,
+ F12S.Remaining8.c12_37,
+ F12S.Remaining3.mk,
+ F12S.Remaining3.c12_37,
+ F12S.Remaining9.mk,
+ F12S.Remaining.mk,
+ F12S.Next.Rows.c12_37,
+ F12S.Remaining8.mk,
+ F12S.Remaining2.mk,
+ F12S.Remaining9.c12_37,
+ F12S.Inputs.mk,
+ F12S.Inputs.c12_37]
+  constants whose type or value mentions the c12_58 type at all: [F12S.Next.In59.mk,
+ F12S.Remaining3.mk,
+ F12S.Remaining9.mk,
+ F12S.Remaining9.c12_58,
+ F12S.Remaining8.mk,
+ F12S.Remaining2.mk,
+ F12S.Remaining2.c12_58,
+ F12S.Remaining8.c12_58,
+ F12S.Next.In59.c12_58,
+ F12S.Remaining3.c12_58]
+  structures in the cone with a field of the c12_37 or c12_58 type: [F12S.Remaining9,
+ F12S.Inputs,
+ F12S.Remaining3,
+ F12S.Remaining2,
+ F12S.Remaining8,
+ F12S.Next.Rows,
+ F12S.Remaining,
+ F12S.Next.In59]
+  modules of the cone outside the libraries (72): [Cost,
+ F12S.C55.Defs,
+ F12S.Next.Assembly63,
+ F12S.Inputs,
+ F12S.C57.Engines,
+ Translate,
+ Windows,
+ F12S.C70.Shapes,
+ Labels,
+ F12S.Smooth.Leaves,
+ F12S.Smooth.Big,
+ Nine,
+ F12S.Next.C56,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Short,
+ F12S.PropV,
+ Small,
+ Compare,
+ F12S.C57.Cases37,
+ Wall,
+ Arc,
+ F12S.Units,
+ F12S.C43.ExclI,
+ F12S.C70.Bridge,
+ Scaled,
+ Physical,
+ Large,
+ Block,
+ Address,
+ F12S.Next.C0,
+ F12S.Next.Shapes59,
+ Combine,
+ F12S.Remaining9,
+ Kernel,
+ F12S.C55.Assembly2,
+ F12S.C55.Assembly,
+ Pairing,
+ F12S.Next.Assembly59,
+ F12S.Defs,
+ F12S.C43.ExclH,
+ F12S.Remaining,
+ F12S.Remaining2,
+ Exclusion,
+ Integral,
+ F12S.C57.Cases48,
+ F12S.Remaining8,
+ F12S.Next.Fields,
+ F12S.Assembly,
+ F12S.Next.Defs,
+ Grid,
+ Tent,
+ Upper,
+ F12S.Remaining3,
+ Quadratic,
+ F12S.C43.Engines,
+ WeylTop.Basic,
+ F12S.C55.Table,
+ Denominator,
+ LemmaC,
+ F12.Expsum,
+ Residues,
+ NicenessConjectures.Statements,
+ F12S.C55.Smooth,
+ Tail,
+ F12S.NonUnits,
+ WeylTop.VanDerCorput,
+ F12S.C65a,
+ Zero,
+ F12S.Main,
+ F12S.C70.Final,
+ F12S.C57.Final]
+'F12S.conj12_of_remaining10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining9_of_remaining10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining10_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.c12_37_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.c12_58_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.c12_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Seven.c12_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Seven.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]

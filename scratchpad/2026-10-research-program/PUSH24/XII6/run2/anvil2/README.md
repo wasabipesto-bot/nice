@@ -17,11 +17,11 @@ slow final check that the program runs for a few thousand rare cases. The calibr
 whether the total is within the limit of **10,000 core-hours**. If it is above, do not submit; send the
 calibration file back.
 
-The calibration itself takes one node for about 5–10 minutes (limit 20 minutes), so it costs at most about 43 units.
+The calibration itself takes one node for about 5 minutes (limit 20 minutes), so it costs at most about 43 units.
 
 Requirements: gcc, bash 4.4 or later, coreutils, gzip and python3 3.6 or later. No network and no extra modules.
-If `gcc` is missing, run `module load gcc` first. Work in scratch space: the results are about 2 GB unpacked
-(about 0.3 GB gzipped, which is how they are stored).
+If `gcc` is missing, run `module load gcc` first. Work in scratch space: the results are about 1.5 GB unpacked
+(0.3–0.5 GB gzipped, which is how they are stored).
 
 ## Before submitting: account and partition
 
@@ -31,7 +31,7 @@ allocation used for the first run in **both** files. Each job takes one whole no
 ## The three commands
 
     tar xzf anvil-c12x.tar.gz && cd anvil-c12x       # 1. unpack (in scratch)
-    sbatch calib2.sbatch                             # 2. calibrate: one node, 5-10 minutes
+    sbatch calib2.sbatch                             # 2. calibrate: one node, about 5 minutes
     sbatch --array=1-N --time=H:00:00 run2.sbatch    # 3. the run: copy this line from the calibration file
 
 **Step 2** writes `calib2-JOBID.txt`. Check three things in it:
@@ -75,7 +75,7 @@ One tar file, made in `anvil-c12x/` when `progress2.py` says `all done` (or when
 
     tar cf c12x-anvil-results.tar calib2-*.txt slurm-c12x-*.out run/blocks2.txt run/progress2.txt run/PROGRAM.lock run/done run/failed run/logs
 
-Expected size: about 0.3 GB (the block outputs are already gzipped).
+Expected size: 0.3–0.5 GB (the block outputs are already gzipped).
 
 ## Files
 

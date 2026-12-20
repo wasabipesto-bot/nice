@@ -1,0 +1,15 @@
+== stage blocks 2026-12-20T17:12:24Z; nice  15
+blocks2.txt OK (sha256 51310b61b75efa29...): 21000 blocks, 12000000 bases 1000001..16000000; matches CHECKSUMS2
+blocks2.py make exit 0 (26 s)
+blocks2.py sums == CHECKSUMS2 (byte-identical)
+blocks 21000; bases 12000000 (1000001..16000000, b % 5 != 1); total weight 127500019500000; weight per block 6.071e+09
+51310b61b75efa29c91a93f2f086ba619657bdeb9d8f9d135be7e7dad8297d05  runfull/blocks2.txt
+21000
+0 1000002 1006055 4844 6073339384
+1 1006057 1012072 4813 6070530829
+20998 15999244 15999622 303 6063785031
+20999 15999623 16000000 303 6063928672
+blocks2.txt OK (sha256 51310b61b75efa29...): 21000 blocks, 12000000 bases 1000001..16000000; matches CHECKSUMS2
+second make on the existing file: exit 0
+378 303 6054 4844 (smallest and largest span, bases)
+== end of stage blocks 2026-12-20T17:13:58Z

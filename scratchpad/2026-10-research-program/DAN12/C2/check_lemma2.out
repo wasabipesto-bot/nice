@@ -1,0 +1,37 @@
+t0 zero frequency only             |P|= 40 |MM|=  1 |Hperp|=625 Z0=  9 max_Hperp Z_v= 30 max_G Z_v= 30 T_all= 105.851 T_MM=   7.680 U=  105.851 ok
+t0 low digits (5|A, 5|B)           |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  9 max_Hperp Z_v= 11 max_G Z_v= 30 T_all= 105.851 T_MM=  11.684 U=   99.687 ok
+t0 mixed <(5,-5)> (v2-v3 mod 5)    |P|= 40 |MM|=  5 |Hperp|=125 Z0=  9 max_Hperp Z_v= 11 max_G Z_v= 30 T_all= 105.851 T_MM=  11.684 U=   99.687 ok
+t0 all of v2 <(1,0)>               |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  9 max_Hperp Z_v= 13 max_G Z_v= 30 T_all= 105.851 T_MM=  11.973 U=   98.678 ok
+t0 mixed <(1,1)>                   |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  9 max_Hperp Z_v= 19 max_G Z_v= 30 T_all= 105.851 T_MM=  12.144 U=  101.227 ok
+t0 mixed <(1,24),(0,5)>            |P|= 40 |MM|=125 |Hperp|=  5 Z0=  9 max_Hperp Z_v=  9 max_G Z_v= 30 T_all= 105.851 T_MM=  27.616 U=   83.635 ok
+t0 30 random characters            |P|= 40 |MM|= 30 |Hperp|=  1 Z0=  9 max_Hperp Z_v=  9 max_G Z_v= 30 T_all= 105.851 T_MM=   4.798 U=  100.321 ok
+t0 whole dual group                |P|= 40 |MM|=625 |Hperp|=  1 Z0=  9 max_Hperp Z_v=  9 max_G Z_v= 30 T_all= 105.851 T_MM= 105.851 U=    9.000 ok
+
+t1 zero frequency only             |P|= 40 |MM|=  1 |Hperp|=625 Z0=  3 max_Hperp Z_v= 23 max_G Z_v= 23 T_all=  86.673 T_MM=   7.680 U=   86.673 ok
+t1 low digits (5|A, 5|B)           |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  3 max_Hperp Z_v= 13 max_G Z_v= 23 T_all=  86.673 T_MM=  11.329 U=   80.864 ok
+t1 mixed <(5,-5)> (v2-v3 mod 5)    |P|= 40 |MM|=  5 |Hperp|=125 Z0=  3 max_Hperp Z_v= 13 max_G Z_v= 23 T_all=  86.673 T_MM=  11.329 U=   80.864 ok
+t1 all of v2 <(1,0)>               |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  3 max_Hperp Z_v= 10 max_G Z_v= 23 T_all=  86.673 T_MM=  10.468 U=   82.205 ok
+t1 mixed <(1,1)>                   |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  3 max_Hperp Z_v= 18 max_G Z_v= 23 T_all=  86.673 T_MM=  12.632 U=   80.921 ok
+t1 mixed <(1,24),(0,5)>            |P|= 40 |MM|=125 |Hperp|=  5 Z0=  3 max_Hperp Z_v=  9 max_G Z_v= 23 T_all=  86.673 T_MM=  22.916 U=   69.157 ok
+t1 30 random characters            |P|= 40 |MM|= 30 |Hperp|=  1 Z0=  3 max_Hperp Z_v=  3 max_G Z_v= 23 T_all=  86.673 T_MM=   4.231 U=   82.831 ok
+t1 whole dual group                |P|= 40 |MM|=625 |Hperp|=  1 Z0=  3 max_Hperp Z_v=  3 max_G Z_v= 23 T_all=  86.673 T_MM=  86.673 U=    3.000 ok
+
+t2 zero frequency only             |P|= 40 |MM|=  1 |Hperp|=625 Z0=  0 max_Hperp Z_v= 23 max_G Z_v= 23 T_all=  91.573 T_MM=   7.680 U=   91.573 ok
+t2 low digits (5|A, 5|B)           |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  0 max_Hperp Z_v=  9 max_G Z_v= 23 T_all=  91.573 T_MM=  11.233 U=   85.380 ok
+t2 mixed <(5,-5)> (v2-v3 mod 5)    |P|= 40 |MM|=  5 |Hperp|=125 Z0=  0 max_Hperp Z_v= 11 max_G Z_v= 23 T_all=  91.573 T_MM=  11.233 U=   85.380 ok
+t2 all of v2 <(1,0)>               |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  0 max_Hperp Z_v= 12 max_G Z_v= 23 T_all=  91.573 T_MM=  10.977 U=   86.356 ok
+t2 mixed <(1,1)>                   |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  0 max_Hperp Z_v= 19 max_G Z_v= 23 T_all=  91.573 T_MM=  13.189 U=   85.104 ok
+t2 mixed <(1,24),(0,5)>            |P|= 40 |MM|=125 |Hperp|=  5 Z0=  0 max_Hperp Z_v=  8 max_G Z_v= 23 T_all=  91.573 T_MM=  23.805 U=   71.768 ok
+t2 30 random characters            |P|= 40 |MM|= 30 |Hperp|=  1 Z0=  0 max_Hperp Z_v=  0 max_G Z_v= 23 T_all=  91.573 T_MM=   6.276 U=   83.256 ok
+t2 whole dual group                |P|= 40 |MM|=625 |Hperp|=  1 Z0=  0 max_Hperp Z_v=  0 max_G Z_v= 23 T_all=  91.573 T_MM=  91.573 U=   -0.000 ok
+
+t3 zero frequency only             |P|= 40 |MM|=  1 |Hperp|=625 Z0=  0 max_Hperp Z_v= 25 max_G Z_v= 25 T_all=  95.692 T_MM=   7.680 U=   95.692 ok
+t3 low digits (5|A, 5|B)           |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  0 max_Hperp Z_v= 14 max_G Z_v= 25 T_all=  95.692 T_MM=  11.225 U=   89.986 ok
+t3 mixed <(5,-5)> (v2-v3 mod 5)    |P|= 40 |MM|=  5 |Hperp|=125 Z0=  0 max_Hperp Z_v= 14 max_G Z_v= 25 T_all=  95.692 T_MM=  11.225 U=   89.986 ok
+t3 all of v2 <(1,0)>               |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  0 max_Hperp Z_v= 15 max_G Z_v= 25 T_all=  95.692 T_MM=  11.319 U=   90.853 ok
+t3 mixed <(1,1)>                   |P|= 40 |MM|= 25 |Hperp|= 25 Z0=  0 max_Hperp Z_v= 19 max_G Z_v= 25 T_all=  95.692 T_MM=  12.881 U=   89.531 ok
+t3 mixed <(1,24),(0,5)>            |P|= 40 |MM|=125 |Hperp|=  5 Z0=  0 max_Hperp Z_v=  6 max_G Z_v= 25 T_all=  95.692 T_MM=  25.109 U=   74.183 ok
+t3 30 random characters            |P|= 40 |MM|= 30 |Hperp|=  1 Z0=  0 max_Hperp Z_v=  0 max_G Z_v= 25 T_all=  95.692 T_MM=   3.884 U=   90.527 ok
+t3 whole dual group                |P|= 40 |MM|=625 |Hperp|=  1 Z0=  0 max_Hperp Z_v=  0 max_G Z_v= 25 T_all=  95.692 T_MM=  95.692 U=   -0.000 ok
+
+cases 32, violations 0, certificates of emptiness (U < 1): 2

@@ -1,0 +1,46 @@
+Sun Dec 20 05:46:05 PM UTC 2026
+24 2:11 m-2:11 m/2+2:11 m/2-2:11
+25 2:11 m-2:11 m/2+2:11 m/2-2:11
+26 2:11 m-2:11 m/2+2:11 m/2-2:11
+27 2:11 m-2:11 m/2+2:11 m/2-2:11
+28 2:11 m-2:11 m/2+2:11 m/2-2:11
+29 2:11 m-2:11 m/2+2:11 m/2-2:11
+30 2:11 m-2:11 m/2+2:11 m/2-2:11
+31 2:11 m-2:11 m/2+2:11 m/2-2:11
+32 2:11 m-2:11 m/2+2:11 m/2-2:11
+33 2:11 m-2:11 m/2+2:11 m/2-2:11
+34 2:11 m-2:11 m/2+2:11 m/2-2:11
+35 2:11 m-2:11 m/2+2:11 m/2-2:11
+36 2:11 m-2:11 m/2+2:11 m/2-2:11
+37 2:11 m-2:11 m/2+2:11 m/2-2:11
+38 2:11 m-2:11 m/2+2:11 m/2-2:11
+39 2:11 m-2:11 m/2+2:11 m/2-2:11
+40 2:11 m-2:11 m/2+2:11 m/2-2:11
+48 2:11 m-2:11 m/2+2:11 m/2-2:11
+56 2:11 m-2:11 m/2+2:11 m/2-2:11
+64 2:11 m-2:11 m/2+2:11 m/2-2:11
+75 2:11 m-2:11 m/2+2:11 m/2-2:11
+100 2:11 m-2:11 m/2+2:11 m/2-2:11
+128 2:11 m-2:11 m/2+2:11 m/2-2:11
+table rows failing: 0 of 23
+
+real	0m0.021s
+user	0m0.010s
+sys	0m0.011s
+23 1 2224507 [True, True, True, True] high True low True lift-not-root True
+23 -1 6164101 [True, True, True, True] high True low True lift-not-root True
+24 1 2224507 [True, True, True, True] high True low True lift-not-root True
+24 -1 14552709 [True, True, True, True] high True low True lift-not-root True
+25 1 19001723 [True, True, True, True] high True low True lift-not-root True
+25 -1 14552709 [True, True, True, True] high True low True lift-not-root True
+26 1 52556155 [True, True, True, True] high True low True lift-not-root True
+26 -1 14552709 [True, True, True, True] high True low True lift-not-root True
+27 1 119665019 [True, True, True, True] high True low True lift-not-root True
+27 -1 14552709 [True, True, True, True] high True low True lift-not-root True
+28 1 253882747 [True, True, True, True] high True low True lift-not-root True
+28 -1 14552709 [True, True, True, True] high True low True lift-not-root True
+six rows failing: 0 of 12
+
+real	0m0.020s
+user	0m0.016s
+sys	0m0.004s

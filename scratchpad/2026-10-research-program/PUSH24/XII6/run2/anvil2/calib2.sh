@@ -85,7 +85,7 @@ if [ "$rc16" = 0 ] && [ "$(tail -n 1 "$C/val/lim16.out")" = "DONE 16000000 16000
 else say "c. LIMIT CHECK FAILED: 16000000 exit $rc16 last line '$(tail -n 1 "$C/val/lim16.out")'; refusals exit $rcno1, $rcno2"; ok=0; fi
 if [ "$rcblk" = 0 ] && [ "$rcw" = 0 ] && [ -e "$D/mini/done/00000.gz" ] && [ -e "$D/mini/done/00001.gz" ] && [ "$rcp" = 0 ] \
    && [ "$(tail -n 1 "$D/mini/progress2.txt")" = "all done" ]; then
-  say "d. run path: $(head -n 1 "$C/val/blocks.txt" | cut -c1-110); worker2.sh and progress2.py OK"
+  say "d. run path: $(head -n 1 "$C/val/blocks.txt" | cut -c1-130); worker2.sh and progress2.py OK"
 else say "d. RUN PATH FAILED: blocks2.py exit $rcblk, worker2.sh exit $rcw, progress2.py exit $rcp"; cat "$C/val/blocks.txt" "$C/val/worker.txt" "$C/val/progress.txt" | head -n 20 | tee -a "$REP"; ok=0; fi
 if [ "$ok" = 1 ]; then say "VALIDATION PASSED"; else say "VALIDATION FAILED: DO NOT RUN; send this file back"; fi
 say "(validation phase: $(( $(date +%s) - T0 )) s)"
@@ -127,7 +127,7 @@ say "(timing phase: $NPROC processes x $((32 * REPS)) bases, $(( $(date +%s) - T
 # the time of one check at b = 100,665 and the first run's words through the congruence (sum of L^2 by b % 5,
 # from ~/research/xii6anvil/results: 3,827 words at b % 5 = 0, 3,621 at 3, 34 at 2, 40 at 4).  c12x checks at least
 # every first-run word at b % 5 = 0 (lower bound); the upper bound assumes all of them.
-python3 -I - "$C" "$NPROC" "$LIMIT_UNITS" "$ok" <<'EOF' | tee -a "$REP"
+python3 -I - "$C" "$NPROC" "$LIMIT_UNITS" "$ok" <<'EOF' 2>&1 | tee -a "$REP"
 import sys, os, glob, gzip, math
 C, nproc, limit, valok = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4] == '1'
 SUML2 = {0: 1.3604e16, 2: 1.0865e14, 3: 1.2556e16, 4: 1.7603e14}     # first run: sum of L^2 over its W words
@@ -152,7 +152,7 @@ for fn in glob.glob(os.path.join(C, 't', '*.times')):
         raw += len(o) - len('DONE %d %d\n' % (b, b)); nb += 1; outs.append(o)
 gz = len(gzip.compress(''.join(outs).encode('ascii'), 6))
 print('timing samples %d; failed samples %d%s' % (nb, len(fails), (': ' + ' '.join(fails[:10])) if fails else ''))
-print('wall seconds per unit of weight (w = b, or 2b if b % 5 == 0) per process, %d processes at once:' % nproc)
+print('wall seconds per unit of weight (w = b, or 2b if b %% 5 == 0) per process, %d processes at once:' % nproc)
 units = 0.0; var = 0.0; nbases = 0; W = 0
 for s in range(8):
     row = []
@@ -204,4 +204,5 @@ else:
     print('DO NOT SUBMIT: %s' % ('validation failed' if not valok else ('; '.join(sorted(set(fails)))[:300]) if fails
                                  else 'cost above the limit'))
 EOF
+grep -q -E '^    sbatch --array=|^DO NOT SUBMIT' "$REP" || say "ESTIMATE FAILED (see the lines above); DO NOT SUBMIT"
 say "== end of calibration $(date -u +%FT%TZ); send calib2-$JOB.txt back"

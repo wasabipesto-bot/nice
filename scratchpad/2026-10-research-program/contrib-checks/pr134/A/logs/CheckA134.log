@@ -1,0 +1,205 @@
+'Lumen.Dyadic.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.c12_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fieldcheck134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fieldcheck134'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Dyadic.c12_37 : Lumen.Dyadic.Given → ∀ (e : ℕ), 24 ≤ e → F12S.NoTwoRun (2 ^ e + 1)
+Lumen.Dyadic.no_long : Lumen.Dyadic.Given → ∀ (e : ℕ), 24 ≤ e → ∀ x ≤ 2 ^ e, ¬F12S.Long (2 ^ e + 1) x
+Given fields: [c12_64, c12_65b, c12_67, c12_68, c12_69, c12_63i]
+Given.c12_64 Expr-identical to Remaining9.c12_64: true; defeq: true
+Given.c12_65b Expr-identical to Remaining9.c12_65b: true; defeq: true
+Given.c12_67 Expr-identical to Remaining9.c12_67: true; defeq: true
+Given.c12_68 Expr-identical to Remaining9.c12_68: true; defeq: true
+Given.c12_69 Expr-identical to Remaining9.c12_69: true; defeq: true
+Given.c12_63i Expr-identical to Remaining9.c12_63i: true; defeq: true
+c12_37 first binder: Lumen.Dyadic.Given; conclusion closed: true
+conclusion of Lumen.Dyadic.c12_37 Expr-identical to Remaining9.c12_37: true
+type of fieldcheck134 Expr-identical: true
+cone of Lumen.Dyadic.c12_37: 2026 constants, 672 outside the libraries
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining9: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining8: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining7: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining6: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining5: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining4: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining3: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining2: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Inputs: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Next.In59: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Next.In63: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Next.Rows: false
+  Lumen.Dyadic.c12_37 cone contains F12S.C55.In55: false
+  Lumen.Dyadic.c12_37 cone contains F12S.C70.c12_70_holds: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Exc70: false
+  Lumen.Dyadic.c12_37 cone contains F12S.c12_55f_of_shapes: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining9.c12_37: false
+  Lumen.Dyadic.c12_37 cone contains F12S.Remaining7.c12_55f: false
+  Lumen.Dyadic.c12_37 cone contains sorryAx: false
+  Lumen.Dyadic.c12_37 cone contains Lean.ofReduceBool: false
+  Lumen.Dyadic.c12_37 cone contains Lean.trustCompiler: false
+  Lumen.Dyadic.c12_37: constants mentioning the c12_37 type: [Lumen.Dyadic.c12_37]
+  Lumen.Dyadic.c12_37: constants mentioning the c12_55f type: []
+  Lumen.Dyadic.c12_37: modules: [Cost,
+ Windows,
+ Labels,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Affine,
+ F12S.PropV,
+ Six,
+ Compare,
+ Wall,
+ Arc,
+ F12S.C70.Bridge,
+ Physical,
+ Classes,
+ Block,
+ Address,
+ F12S.Next.C0,
+ Kernel,
+ Pairing,
+ F12S.Defs,
+ Exclusion,
+ Roots,
+ Pairs,
+ DigitInputs,
+ Grid,
+ Tent,
+ Upper,
+ Quadratic,
+ WeylTop.Basic,
+ Denominator,
+ LemmaC,
+ DyadicRow,
+ F12.Expsum,
+ Residues,
+ Tail,
+ WeylTop.VanDerCorput,
+ Zero]
+  Lumen.Dyadic.c12_37: Given projections in cone: [c12_64, c12_65b, c12_67, c12_68, c12_69, c12_63i]
+cone of Lumen.Dyadic.no_long: 1847 constants, 551 outside the libraries
+  Lumen.Dyadic.no_long cone contains F12S.Remaining9: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining8: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining7: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining6: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining5: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining4: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining3: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining2: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining: false
+  Lumen.Dyadic.no_long cone contains F12S.Inputs: false
+  Lumen.Dyadic.no_long cone contains F12S.Next.In59: false
+  Lumen.Dyadic.no_long cone contains F12S.Next.In63: false
+  Lumen.Dyadic.no_long cone contains F12S.Next.Rows: false
+  Lumen.Dyadic.no_long cone contains F12S.C55.In55: false
+  Lumen.Dyadic.no_long cone contains F12S.C70.c12_70_holds: false
+  Lumen.Dyadic.no_long cone contains F12S.Exc70: false
+  Lumen.Dyadic.no_long cone contains F12S.c12_55f_of_shapes: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining9.c12_37: false
+  Lumen.Dyadic.no_long cone contains F12S.Remaining7.c12_55f: false
+  Lumen.Dyadic.no_long cone contains sorryAx: false
+  Lumen.Dyadic.no_long cone contains Lean.ofReduceBool: false
+  Lumen.Dyadic.no_long cone contains Lean.trustCompiler: false
+  Lumen.Dyadic.no_long: constants mentioning the c12_37 type: []
+  Lumen.Dyadic.no_long: constants mentioning the c12_55f type: []
+  Lumen.Dyadic.no_long: modules: [Cost,
+ Windows,
+ Labels,
+ F12S.Endpoints,
+ Affine,
+ Six,
+ Compare,
+ Wall,
+ Arc,
+ F12S.C70.Bridge,
+ Physical,
+ Classes,
+ Block,
+ Address,
+ Kernel,
+ Pairing,
+ F12S.Defs,
+ Exclusion,
+ Roots,
+ Pairs,
+ DigitInputs,
+ Grid,
+ Tent,
+ Upper,
+ Quadratic,
+ WeylTop.Basic,
+ Denominator,
+ LemmaC,
+ DyadicRow,
+ F12.Expsum,
+ Residues,
+ Tail,
+ WeylTop.VanDerCorput,
+ Zero,
+ NicenessConjectures.Basic]
+  Lumen.Dyadic.no_long: Given projections in cone: [c12_64, c12_65b, c12_67, c12_68, c12_69, c12_63i]
+cone of fieldcheck134: 2040 constants, 685 outside the libraries
+  fieldcheck134 cone contains F12S.Remaining9: true
+  fieldcheck134 cone contains F12S.Remaining8: false
+  fieldcheck134 cone contains F12S.Remaining7: false
+  fieldcheck134 cone contains F12S.Remaining6: false
+  fieldcheck134 cone contains F12S.Remaining5: false
+  fieldcheck134 cone contains F12S.Remaining4: false
+  fieldcheck134 cone contains F12S.Remaining3: false
+  fieldcheck134 cone contains F12S.Remaining2: false
+  fieldcheck134 cone contains F12S.Remaining: false
+  fieldcheck134 cone contains F12S.Inputs: false
+  fieldcheck134 cone contains F12S.Next.In59: false
+  fieldcheck134 cone contains F12S.Next.In63: false
+  fieldcheck134 cone contains F12S.Next.Rows: false
+  fieldcheck134 cone contains F12S.C55.In55: false
+  fieldcheck134 cone contains F12S.C70.c12_70_holds: false
+  fieldcheck134 cone contains F12S.Exc70: false
+  fieldcheck134 cone contains F12S.c12_55f_of_shapes: false
+  fieldcheck134 cone contains F12S.Remaining9.c12_37: false
+  fieldcheck134 cone contains F12S.Remaining7.c12_55f: false
+  fieldcheck134 cone contains sorryAx: false
+  fieldcheck134 cone contains Lean.ofReduceBool: false
+  fieldcheck134 cone contains Lean.trustCompiler: false
+  fieldcheck134: constants mentioning the c12_37 type: [Lumen.Dyadic.c12_37, F12S.Remaining9.mk, fieldcheck134]
+  fieldcheck134: constants mentioning the c12_55f type: []
+  fieldcheck134: modules: [Cost,
+ Windows,
+ Labels,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Affine,
+ F12S.PropV,
+ Six,
+ Compare,
+ Wall,
+ Arc,
+ F12S.C70.Bridge,
+ Physical,
+ Classes,
+ Block,
+ Address,
+ F12S.Next.C0,
+ Kernel,
+ Pairing,
+ F12S.Defs,
+ Exclusion,
+ Roots,
+ Pairs,
+ DigitInputs,
+ Grid,
+ Tent,
+ Upper,
+ Quadratic,
+ F12S.Remaining9,
+ WeylTop.Basic,
+ Denominator,
+ LemmaC,
+ DyadicRow,
+ F12.Expsum,
+ Residues,
+ Tail,
+ WeylTop.VanDerCorput,
+ Zero]
+  fieldcheck134: Given projections in cone: [c12_64, c12_65b, c12_67, c12_68, c12_69, c12_63i]
+control cone of conj12_of_remaining9 contains Remaining9.c12_37: true, c12_70_holds: true

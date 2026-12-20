@@ -1,10 +1,14 @@
 # conj12s: the assembly of conjecture 12 in Lean
 
-`F12S.conj12_of_remaining9 : F12S.Remaining9 → Niceness.conj12` states that Dan Stoyell's conjecture 12 (`Niceness.conj12`, as stated in his package `NicenessConjectures`, rev pinned in `lakefile.toml`) follows from the 25 hypotheses of the structure `Remaining9`; it is a Lean check of the assembly of conjecture 12 and of some of its inputs, not a Lean proof of conjecture 12: the 25 hypotheses are recorded results that Lean does not prove.
+`F12S.conj12_of_remaining10 : F12S.Remaining10 → Niceness.conj12` states that Dan Stoyell's conjecture 12 (`Niceness.conj12`, as stated in his package `NicenessConjectures`, rev pinned in `lakefile.toml`) follows from the 23 hypotheses of the structure `Remaining10`; it is a Lean check of the assembly of conjecture 12 and of some of its inputs, not a Lean proof of conjecture 12: the 23 hypotheses are recorded results that Lean does not prove.
 
-24 of the 25 hypotheses are each the statement of one recorded result, two of them (`c12_45r`, `c12_46r`) narrowed to part of it; one (`c12_55s`) is a re-proof recorded inside the entry C12.55 (`divisor-ranks` §5.3) without an entry of its own at the time of the build.
+22 of the 23 hypotheses are each the statement of one recorded result, two of them (`c12_45r`, `c12_46r`) narrowed to part of it; one (`c12_55s`) is a re-proof recorded inside the entry C12.55 (`divisor-ranks` §5.3) without an entry of its own at the time of the build.
 
-**Latest round (INT8: `Remaining8` without `c12_55f`, `Remaining9` with `c12_45`, `c12_46` narrowed): built on 2026-12-20 16:38:36–16:53:22 UTC (eventeo `date -u`; 105 of 105 files exit 0, no sorry, `CheckAll` 32 of 32 axiom lines exactly `[propext, Classical.choice, Quot.sound]`); independent audit `AUDIT-INT8.md` (own rebuild from empty; report last written 2026-12-20 17:32 UTC): no defect in the Lean; its one finding (a stale row of this file's ranking table) and its two remarks on wording corrected after the report, at 17:32 UTC.**
+**Latest round (INT9: `c12_37`, `c12_58` derived from six other fields, `Remaining10`): built on 2026-12-20 18:25:33–18:40:31 UTC (eventeo `date -u`; 118 of 118 files exit 0, no sorry, `CheckAll` 41 of 41 axiom lines exactly `[propext, Classical.choice, Quot.sound]`); independent audit `AUDIT-INT9.md` (own rebuild from empty; report last written 2026-12-20 19:01 UTC): no defect in the Lean, the copies or the record-level dependency of the six fields; its one finding (a sentence of this file that said too much about C12.58) and its remarks on stale status wording corrected after the report, at 19:01 UTC.**
+
+**Previous round (INT8: `Remaining8` without `c12_55f`, `Remaining9` with `c12_45`, `c12_46` narrowed): built on 2026-12-20 16:38:36–16:53:22 UTC (eventeo `date -u`; 105 of 105 files exit 0, no sorry, `CheckAll` 32 of 32 axiom lines exactly `[propext, Classical.choice, Quot.sound]`); independent audit `AUDIT-INT8.md` (own rebuild from empty; report last written 2026-12-20 17:32 UTC): no defect in the Lean; its one finding (a stale row of this file's ranking table) and its two remarks on wording corrected after the report, at 17:32 UTC.**
+
+**`c12_37` and `c12_58` are no longer hypotheses; they are DERIVED in Lean from six other hypotheses, which remain.** `Remaining10` is `Remaining9` without the fields `c12_37` (the row m = 2^e, e ≥ 24: C12.37) and `c12_58` (the row m = 7·2^i, 22 ≤ i ≤ 43: C12.58). `F12S.c12_37_of_six` and `F12S.c12_58_of_six` (`F12S/C37C58.lean`) derive each field's exact type from the six fields `c12_64`, `c12_65b`, `c12_67`, `c12_68`, `c12_69`, `c12_63i` of the structure, which stay hypotheses, by the contributed `Lumen.Dyadic.c12_37` (pull request 134) and `Lumen.Seven.c12_58` (pull request 136), each checked by two AI referees and read by no person (`../../contrib-checks/pr134/`, `pr136/`), copied unmodified into `Lumen/`. So the written part and the exhaustive computation of C12.37 and the certifier run of C12.58 are no longer inputs of the main theorem; what C12.37 stated now rests on those six fields; of C12.58 the package now has only the field's statement (no end of at least ⌈m/10⌉, hence no nice two-run number), which is weaker than its recorded bound 0.092·m (the old proofs remain an independent second route outside the package).
 
 **`c12_55f` is NOT proved; it is no longer used.** `Remaining8` is `Remaining7` without the field `c12_55f` (C12.55 §5.2 with C12.47). It is bypassed: `F12S.C55.c12_55_holds'` (`F12S/C55/Assembly2.lean`) has exactly the type of the field `c12_55` of `Remaining3` and closes the class (4; 2; 16) above 9·10¹² by `c12_57_holds` and the whole-base rows that are already fields (the classes with g = 9 are closed in the same theorem by `c12_56_holds`; both are proved in Lean for every m > 16,000,000). So C12.55 §5.2 with C12.47 is no longer an input of the main theorem; `c12_43L0_holds` and `c12_55n_holds` stay proved but are no longer used by it (they were inputs of `c12_55_holds`, which the main theorem no longer goes through). What is left of the field itself: `F12S.c12_55f_of_shapes` (`F12S/Remaining8.lean`) proves its statement from its restriction to the four shapes m = 4P, 8P, 2^i, 3·2^i. `Remaining7` and `conj12_of_remaining7` stay as they were (26 hypotheses, `c12_55f` among them).
 
@@ -12,7 +16,7 @@
 
 The hypothesis `c12_65a` (C12.65 (a)) is discharged by contributed Lean: `Lumen.FiniteSquare.c12_65a` (pull request 130, on top of pull requests 124, 126 and 128), checked by two AI referees and read by no person (`../../contrib-checks/pr130/`), copied unmodified into `Lumen/`; `F12S/C65a.lean` fills the field with the bare constant and `Remaining7` drops the field.
 
-This file is generated by `int-tools/gen_readme9.py` from the sources; do not edit it by hand.
+This file is generated by `int-tools/gen_readme10.py` from the sources; do not edit it by hand.
 
 ## Chain of structures
 
@@ -28,12 +32,13 @@ This file is generated by `int-tools/gen_readme9.py` from the sources; do not ed
 | `Remaining7` | 26 | `conj12_of_remaining7` (`F12S/Remaining7.lean`) | removed, proved here: `c12_65a` (`c12_65a_holds`) |
 | `Remaining8` | 25 | `conj12_of_remaining8` (`F12S/Remaining8.lean`) | removed, NOT proved: `c12_55f` (no longer used: `c12_55` is filled by `c12_55_holds'`, which does not need it); maps to `Remaining3` directly, not through `Remaining7` |
 | `Remaining9` | 25 | `conj12_of_remaining9` (`F12S/Remaining9.lean`) | narrowed in place, not removed: `c12_45` → `c12_45r` (3 ≤ i ≤ 10), `c12_46` → `c12_46r` (i ≤ 10 or m < 10⁹); the rest is `smooth_big` |
+| `Remaining10` | 23 | `conj12_of_remaining10` (`F12S/Remaining10.lean`) | removed, DERIVED in Lean from six other fields (which stay): `c12_37` (`c12_37_of_six`), `c12_58` (`c12_58_of_six`), by contributed Lean (pull requests 134, 136) |
 
-Each `conj12_of_*` is derived from the previous one, where every kept field passes by bare projection, with one exception: `conj12_of_remaining8` goes to `Remaining3` directly (`Remaining8.toRemaining3`), not through `Remaining7`, since the bypass does not rebuild the field `c12_55f`. `remaining8_of_remaining7` shows that every field of `Remaining8` is a field of `Remaining7` (nothing added).
+Each `conj12_of_*` is derived from the previous one, where every kept field passes by bare projection, with one exception: `conj12_of_remaining8` goes to `Remaining3` directly (`Remaining8.toRemaining3`), not through `Remaining7`, since the bypass does not rebuild the field `c12_55f`. `remaining8_of_remaining7` shows that every field of `Remaining8` is a field of `Remaining7` (nothing added). In `remaining9_of_remaining10` the fields `c12_37`, `c12_58` are not projections but `c12_37_of_six`, `c12_58_of_six` fed by six projections; `remaining10_of_remaining9` shows that nothing is added.
 
-## The 25 fields of `Remaining9`
+## The 23 fields of `Remaining10`
 
-Doc comments as they stand in `F12S/Remaining9.lean`.
+Doc comments as they stand in `F12S/Remaining10.lean`.
 
 | field | record | doc comment |
 |---|---|---|
@@ -45,14 +50,12 @@ Doc comments as they stand in `F12S/Remaining9.lean`.
 | `c12_32` | C12.32 | C12.32 (`contrib/lumen/four-bridge/`): contributed, written, checked twice |
 | `c12_34` | C12.34 | C12.34 (`contrib/lumen/eight-bridge/`): contributed, written, checked twice (pairs form) |
 | `c12_13` | C12.13 | C12.13 (`PUSH24/XII10/`, XII9 Cor. 5 below 1,777,778): written with computations, checked three times |
-| `c12_37` | C12.37 | C12.37 (`contrib/lumen/smooth-ends/`): e ≥ 30 written, 24 ≤ e ≤ 29 exhaustive computation re-run; checked three times |
 | `c12_64` | C12.64 | C12.64 (`contrib/lumen/unit-list/`, `contrib-checks/pr92/CHECK-A.md`): written with a ledger, checked twice. The form recorded in EXPERIMENTS (not A's sharpening t₀ ∈ {1, 8}, gcd(H_Z, 10) = 1). |
 | `c12_65b` | C12.65 (b) | C12.65 (b) (`contrib/lumen/unit-residuals/`, `contrib-checks/pr94/CHECK-A.md`): written with an exact certificate (68,027,880 rows) run twice; inside: Lemma T, C12.60, C12.62 |
 | `c12_67` | C12.67 | C12.67 (`contrib/lumen/phase-box/`, `contrib-checks/pr98/CHECK-A.md`): written with a ledger, checked twice; uses C12.66 inside |
 | `c12_68` | C12.68 | C12.68 (`contrib/lumen/box-descent/`, `contrib-checks/pr100/CHECK-A.md`): written with a calculation, checked twice |
 | `c12_69` | C12.69 | C12.69 (`contrib/lumen/progression-grid/`, `contrib-checks/pr102/CHECK-A.md` §Statement): written, ledger + certificate, checked twice; not in Lean |
 | `c12_41` | C12.41 | C12.41 (`contrib/lumen/three-dyadic/`, pr58): contributed proof, checked twice |
-| `c12_58` | C12.58 | C12.58 (`contrib/lumen/seven-dyadic/`, pr82): proof with a finite computation re-run here, checked twice |
 | `c12_35` | C12.35 | C12.35 (`contrib/lumen/ternary-ends/`, pr48): e ≥ 19 written, 16–18 computed; checked three times |
 | `c12_40` | C12.40 | C12.40 (`contrib/lumen/nine-bridge/`, pr56): necessary list + finite computation; checked twice |
 | `c12_38` | C12.38 | C12.38 (`contrib/lumen/mixed-bridge/`, pr52): written + end enumeration j = 14…18; checked twice |
@@ -63,7 +66,7 @@ Doc comments as they stand in `F12S/Remaining9.lean`.
 | `c12_45r` | C12.45 | C12.45 RESTRICTED to 3 ≤ i ≤ 10 (`contrib/lumen/smooth-interior/`, pr60; written, checked three times): the hypothesis that `F12S.Smooth.c12_45_holds'` takes; the rest of C12.45 (i ≥ 11) is `F12S.Smooth.smooth_big` (Lean, from `c12_62`, `c12_63i`) |
 | `c12_55s` | C12.55 | C12.55, re-proof §5.3 (divisor-ranks §5.3 with C12.49 §§1–5 cited): at m = 7·2^i, i ≥ 41, a nice two-run number has no run of length ≥ m/10 whose digit has gcd(x², m) = 7 (a statement about pairs, C12.49's form); recorded inside C12.55 |
 
-## The 14 proved statements (discharged fields and the two round-5 results)
+## The 16 proved statements (discharged fields, the two round-5 results, the two derivations of round INT9)
 
 Proved in Lean here; any hypotheses they take (such as `Rows` or `In59`) are part of their stated types. The first file defines the theorem; the others are the main files of its proof (imports not repeated). `Lumen/` = contributed files, copied unmodified, hashes in `Lumen/SHA256SUMS`. Line counts by `wc -l`.
 
@@ -83,6 +86,8 @@ Proved in Lean here; any hypotheses they take (such as `Rows` or `In59`) are par
 | `F12S.c12_65a_holds` | field `c12_65a` of `Remaining6` | C12.65 (a), by the contributed `Lumen.FiniteSquare.c12_65a` (pull request 130, on 124, 126, 128; checked by two AI referees, read by no person); the bare constant fills the field. The contributed `small_square` is stronger (|d| ≤ 10, t₀ ≥ 20) | `F12S/C65a.lean` (22), `Lumen/Exclusion.lean` (50), `Lumen/Grid.lean` (114), `Lumen/Compare.lean` (78), `Lumen/Upper.lean` (92), `Lumen/Zero.lean` (72), `Lumen/Pairing.lean` (130), `Lumen/Physical.lean` (144), `Lumen/Kernel.lean` (116), `Lumen/Cost.lean` (127), `Lumen/Tail.lean` (74), `Lumen/Block.lean` (114), `Lumen/Arc.lean` (70), `Lumen/Windows.lean` (105), `Lumen/Labels.lean` (170), `Lumen/Address.lean` (148), `Lumen/Denominator.lean` (132), `Lumen/LemmaC.lean` (56), `Lumen/Tent.lean` (96), `Lumen/Quadratic.lean` (98), `Lumen/Residues.lean` (95), `F12/Expsum.lean` (230), `F12/Forms.lean` (281), `F12/Digits.lean` (280), `F12/Defs.lean` (50), `WeylTop/VanDerCorput.lean` (127), `WeylTop/Vinogradov.lean` (120), `WeylTop/Expo.lean` (187), `WeylTop/Main.lean` (353), `WeylTop/Basic.lean` (187), `WeylTop.lean` (5) |
 | `F12S.C55.c12_55_holds'` | field `c12_55` of `Remaining3`, in `Remaining8.toRemaining3` (from `Rows`, `In59`, `c12_62`, `c12_63i`, `c12_39`, `c12_45`, `c12_55s`; no `c12_55f`) | C12.55's statement from C12.56 and C12.57 (Lean) and the rows, without `c12_55f`, `c12_43L0`, `c12_55n` and without `In55` (blueprint B0); audited (`AUDIT-INT8.md`: identical to the field `c12_55` of `Remaining3`; `c12_55f`, `In55`, `c12_43L0_holds`, `c12_55n_holds` are outside the cone of the main theorem) | `F12S/C55/Assembly2.lean` (148) |
 | `F12S.Smooth.smooth_big` | with `c12_45_holds'`, `c12_46_holds'`: the fields `c12_45`, `c12_46` of `Remaining8`, in `remaining8_of_remaining9` (from `c12_45r`, `c12_46r`, `c12_62`, `c12_63i`) | no nice two-run number at m = 2^i·3^j ≥ 10⁹ with i ≥ 11, j ≥ 3, given `c12_62` and `c12_63i` and, from `In59`, only the proved `c12_0` (blueprint B1); with it `c12_45_holds'`, `c12_46_holds'` give the full fields `c12_45`, `c12_46` from their restrictions. `F12S/Remaining9.lean` holds a copy of its proof that takes no `In59` (`F12S.Smooth.smooth_big_c0`, with `c12_0_holds` for `I.c12_0`), used to rebuild `c12_46`, because `In59` contains the full `c12_46`; audited (`AUDIT-INT8.md`: each copy differs from its original only in where `c12_0` comes from) | `F12S/Smooth/Big.lean` (130), `F12S/Smooth/Leaves.lean` (172) |
+| `F12S.c12_37_of_six` | the field `c12_37` of `Remaining9`, in `remaining9_of_remaining10` (from six projections) | C12.37 (the row m = 2^e, e ≥ 24) DERIVED from the six fields `c12_64`, `c12_65b`, `c12_67`, `c12_68`, `c12_69`, `c12_63i` (which stay hypotheses) by the contributed `Lumen.Dyadic.c12_37` (pull request 134; checked by two AI referees, read by no person); audited (`AUDIT-INT9.md`: hypotheses and conclusion identical to the fields at the expression level; no circularity found in Lean or in the record) | `F12S/C37C58.lean` (83), `Lumen/DyadicRow.lean` (42), `Lumen/Classes.lean` (117), `Lumen/Affine.lean` (126), `Lumen/Six.lean` (43), `Lumen/Roots.lean` (50), `Lumen/Pairs.lean` (66), `Lumen/DigitInputs.lean` (140) |
+| `F12S.c12_58_of_six` | the field `c12_58` of `Remaining9`, in `remaining9_of_remaining10` (from six projections) | C12.58 (the row m = 7·2^i, 22 ≤ i ≤ 43) DERIVED from the same six fields by the contributed `Lumen.Seven.c12_58` (pull request 136, on the shared files of 134; checked by two AI referees, read by no person); audited (`AUDIT-INT9.md`: as above; the derived statement is the field, i.e. no end of at least ⌈m/10⌉, weaker than the recorded bound 0.092·m of C12.58) | `F12S/C37C58.lean` (83), `Lumen/SevenRow.lean` (123), `Lumen/CoverSeven.lean` (70), `Lumen/Ledger.lean` (893), `Lumen/SevenCheck.lean` (58), `Lumen/Roots.lean` (50), `Lumen/Pairs.lean` (66), `Lumen/DigitInputs.lean` (140) |
 
 `CheckAll.lean` prints the axioms of every `conj12_of_*` theorem and of every theorem above.
 
@@ -108,7 +113,7 @@ Proved in Lean here; any hypotheses they take (such as `Rows` or `In59`) are par
 
 Ranks 4 to 12 share layers (XII15 §§5–8 and the two-lift / spaced-lift tests for 4 to 8; XII5 and XII8 for 9 to 12), so the sum is less than the column suggests, but no single one is within eight legs.
 
-**The 14 others** (exact computations, or written results resting on a computation; Round 4's judgment for each, in the designer's words; (F) and (I) are the two layers named in `../DESIGN-ROUND4.md` Part 1):
+**The 12 others** (14 in round INT8; `c12_37` and `c12_58`, both in this group, are now derived; exact computations, or written results resting on a computation; Round 4's judgment for each, in the designer's words; (F) and (I) are the two layers named in `../DESIGN-ROUND4.md` Part 1):
 
 - `c12_1`: NEVER. Trusted: two programs (C12.1, C12.7)
 - `c12_9`: NEVER. Trusted: one program; 5,309 bases re-run by a second (C12.27)
@@ -116,10 +121,8 @@ Ranks 4 to 12 share layers (XII15 §§5–8 and the two-lift / spaced-lift tests
 - `c12_15E`: NEVER (the analytic part LATER F, I). Trusted: `wit.c`/`wver.c`/`merge.py` run
 - `c12_16`: NEVER (the written part LATER). Trusted: range A and the bridge, each run twice in full by independent programs (C12.72's "weakest inputs")
 - `c12_13`: NEVER (the written part LATER). Trusted: the bridge run and re-run in full
-- `c12_37`: NEVER (e ≥ 30 LATER). Trusted: exhaustive runs by the contributor and our own program
 - `c12_65b`: NEVER IN THE KERNEL. Trusted: the certificate, run by the contributor and re-implemented and run by referee A of pr94
 - `c12_41`: NEVER. Trusted: certifier run by two referees' programs
-- `c12_58`: NEVER. Trusted: full re-run by referee A's own certifier
 - `c12_35`: NEVER (e ≥ 19 LATER). Trusted: re-runs by independent programs
 - `c12_40`: NEVER. Trusted: re-run at all 37 exponents
 - `c12_38`: NEVER for j = 14–18, which the gap needs; j ≥ 19 LATER (F, I)
@@ -145,6 +148,8 @@ Every file below is a byte-identical copy; none is edited. Contributed files (fr
 | `off-line/` | 126 | `Denominator` |
 | `square-address/` | 128 | `Address`, `Labels`, `Windows`, `Arc` |
 | `finite-square/` | 130 | `Block`, `Kernel`, `Physical`, `Tail`, `Cost`, `Pairing`, `Zero`, `Upper`, `Compare`, `Grid`, `Exclusion` |
+| `dyadic-row/` | 134 | `Pairs`, `Roots`, `Affine`, `Six`, `Classes`, `DigitInputs`, `DyadicRow` |
+| `seven-row/` | 136 | `SevenCheck`, `Ledger`, `CoverSeven`, `SevenRow` |
 
 Our own sources from other packages of the program, needed by the imports of the contributed files, copied under their own module names, origin and sha256 in `DEPS-SHA256SUMS`: `WeylTop/Basic.lean` ← `LEANC/weyl-top/WeylTop/Basic.lean`, `WeylTop/Expo.lean` ← `LEANC/weyl-top/WeylTop/Expo.lean`, `WeylTop/Vinogradov.lean` ← `LEANC/weyl-top/WeylTop/Vinogradov.lean`, `WeylTop/VanDerCorput.lean` ← `LEANC/weyl-top/WeylTop/VanDerCorput.lean`, `WeylTop/Main.lean` ← `LEANC/weyl-top/WeylTop/Main.lean`, `WeylTop.lean` ← `LEANC/weyl-top/WeylTop.lean`, `F12/Defs.lean` ← `F12/conj12p/F12/Defs.lean`, `F12/Digits.lean` ← `F12/conj12p/F12/Digits.lean`, `F12/Forms.lean` ← `F12/conj12p/F12/Forms.lean`, `F12/Expsum.lean` ← `F12/conj12p/F12/Expsum.lean` (origins relative to the research-program directory).
 
@@ -162,7 +167,8 @@ On a machine with the resolved packages (Mathlib and Dan's package already built
 - `AUDIT-C43.md`: F12S `conj12s`: audit of `c12_43L0_holds` (C43) and `Remaining6`. Verdict: **CLEAN.**
 - `AUDIT-INT7.md`: F12S `conj12s`: audit of round INT7 (`c12_65a_holds`, `Remaining7`, the 30 copies). Verdict: **NO DEFECT IN THE LEAN OR IN THE COPIES. ONE WORDING DEFECT IN `README.md`.**
 - `AUDIT-INT8.md`: F12S `conj12s`: audit of round INT8 (B0 `Remaining8` without `c12_55f`; B1 `smooth_big`, `Remaining9`). Verdict: **NO DEFECT IN THE LEAN. ONE WORDING DEFECT IN `README.md`.**
+- `AUDIT-INT9.md`: F12S `conj12s`: audit of round INT9 (`c12_37`, `c12_58` derived from six fields; `Remaining10`). Verdict: **NO DEFECT IN THE LEAN, IN THE COPIES OR IN THE RECORD-LEVEL DEPENDENCY. ONE WORDING DEFECT IN `README.md`.**
 
 Not yet audited: nothing in `build-all.sh`.
 
-Outside the build, and not part of the package's theorem: the helper directories `int-tools/`, `l0a-tools/`, `probe-tools/` (scripts and data; `probe-tools/AxiomsY.lean` is built) and, next to the package in `F12S/`, the sketches, the prover work directories and the auditors' evidence: `audit-z/`, `audit-z2/`, `audit-z3/`, `audit7-work/`, `audit8-work/`, `c43-l0b-work/`, `c57e-work/`, `conj12s-audit/`, `conj12s-audit2/`, `conj12s-audit3/`, `conj12s-audit4/`, `conj12s-audit5/`, `conj12s-audit6/`, `l0c-work/`, `l0d-work/`, `l0e-work/`, `sketch/`.
+Outside the build, and not part of the package's theorem: the helper directories `int-tools/`, `l0a-tools/`, `probe-tools/` (scripts and data; `probe-tools/AxiomsY.lean` is built) and, next to the package in `F12S/`, the sketches, the prover work directories and the auditors' evidence: `audit-z/`, `audit-z2/`, `audit-z3/`, `audit7-work/`, `audit8-work/`, `audit9-work/`, `c43-l0b-work/`, `c57e-work/`, `conj12s-audit/`, `conj12s-audit2/`, `conj12s-audit3/`, `conj12s-audit4/`, `conj12s-audit5/`, `conj12s-audit6/`, `l0c-work/`, `l0d-work/`, `l0e-work/`, `sketch/`.

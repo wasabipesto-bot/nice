@@ -204,6 +204,13 @@ for l in L:
 open(sys.argv[2], 'w').write('\n'.join(out))
 EOF
   python3 -I compare12.py --files /pkg/cmp_run1.txt /work/neg2.txt | grep -v '^diagnostic'; echo "exit ${PIPESTATUS[0]}"
+  echo "--- d. a base in run 2 that run 1 does not have (fake S line for 16000005 appended)"
+  (cat /work/cmp_run2.txt; echo "S 16000005 L=3200001 need=0 nice=0 chk=0") > /work/neg3.txt
+  python3 -I compare12.py --files /pkg/cmp_run1.txt /work/neg3.txt | grep -E 'ONLY|RUNS'; echo "exit ${PIPESTATUS[0]}"
+  echo "--- e. full mode (not partial) on the miniature: every one of the first run's 12,000,000 bases is read;"
+  echo "    all but the 48 must be reported as BASE ONLY IN RUN 1 (time = the cost of reading run 1 in full)"
+  t0=$(date +%s); C12X2_TEST=1 python3 -I compare12.py run-A /run1 > /work/full.txt; rc=$?
+  grep -v '^BASE ONLY IN RUN 1: [0-9]*$' /work/full.txt; echo "exit $rc; $(( $(date +%s) - t0 )) s"
   ;;
 esac
 echo "== end of stage $stage $(now)"

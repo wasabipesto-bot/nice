@@ -1,0 +1,74 @@
+src/CheckA132.lean:33:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_right h'` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:34:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_left (by rwa [mul_comm] at h')` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:35:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_right (by rwa [mul_comm] at h')` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:42:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_right h'` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:43:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_left (by rwa [mul_comm] at h')` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:44:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_right (by rwa [mul_comm] at h')` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:51:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_left htm` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:53:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_left (by rwa [mul_comm] at htm)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:54:10: warning: Unused tactic linter: `exact hc.dvd_of_dvd_mul_right (by rwa [mul_comm] at htm)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/CheckA132.lean:33:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/CheckA132.lean:34:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/CheckA132.lean:35:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/CheckA132.lean:42:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/CheckA132.lean:43:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/CheckA132.lean:44:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/CheckA132.lean:53:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/CheckA132.lean:54:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+@Lumen.CubePair.no_long : ∀ {m x t : ℕ},
+  16000000 ≤ m →
+    7 ≤ t →
+      Odd t →
+        1000000 * t ^ 2 ≤ m →
+          2 * t ∣ m → ∀ (e A : ℤ), e = 1 ∨ e = -1 → ↑x ^ 3 = 2 * ↑m * A + 8 * e → 1 ≤ x → x < m → ¬Long (m + 1) x
+@Lumen.CubePair.fours : ∀ {m x t : ℕ} {A τ : ℤ},
+  9 * 10 ^ 12 ≤ m →
+    1 ≤ x → x < m → F12S.Rel m x 4 2 A τ → τ.natAbs = 16 → Odd t → 7 ≤ t → t ≤ 3000 → 2 * t ∣ m → ¬Long (m + 1) x
+@Lumen.CubePair.shape : ∀ {m x R P : ℕ} {A τ : ℤ},
+  9 * 10 ^ 12 ≤ m →
+    1 ≤ x →
+      x < m →
+        F12S.Rel m x 4 2 A τ →
+          τ.natAbs = 16 → m = 4 * R * P → Odd R → R ≤ 3000 → R ≠ 5 → (R = 3 → 3 ∣ P) → Long (m + 1) x → R = 1
+'Lumen.CubePair.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.CubePair.fours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.CubePair.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.CubePair.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkA132_field_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkA132_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.c12_55f_of_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]

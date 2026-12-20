@@ -1,0 +1,68 @@
+24 2 2 J 1 K 6 bar 1677722 short max/m=3.576e-07
+24 m-2 16777214 J 2557 K 2566 bar 1677722 short max/m=1.529e-04
+24 m/2+2 8388610 J 2150 K 350608 bar 1677722 short max/m=2.090e-02
+24 m/2-2 8388606 J 1048623 K 3753 bar 1677722 short max/m=6.250e-02
+24 2w(s=1) 4449014 J 3959 K 11374 bar 1677722 short max/m=6.779e-04
+24 2w(s=-1) 12328202 J 2363 K 204 bar 1677722 short max/m=1.408e-04
+25 2 2 J 1 K 6 bar 3355444 short max/m=1.788e-07
+25 m-2 33554430 J 3069 K 3078 bar 3355444 short max/m=9.173e-05
+25 m/2+2 16777218 J 2289 K 700306 bar 3355444 short max/m=2.087e-02
+25 m/2-2 16777214 J 405547 K 2714 bar 3355444 short max/m=1.209e-02
+25 2w(s=1) 4449014 J 1507 K 1813 bar 3355444 short max/m=5.403e-05
+25 2w(s=-1) 29105418 J 412503 K 6789 bar 3355444 short max/m=1.229e-02
+26 2 2 J 1 K 6 bar 6710887 short max/m=8.941e-08
+26 m-2 67108862 J 5117 K 5126 bar 6710887 short max/m=7.638e-05
+26 m/2+2 33554434 J 5221 K 1403816 bar 6710887 short max/m=2.092e-02
+26 m/2-2 33554430 J 4194305 K 5423 bar 6710887 short max/m=6.250e-02
+26 2w(s=1) 38003446 J 3767 K 4556 bar 6710887 short max/m=6.789e-05
+26 2w(s=-1) 29105418 J 206251 K 4004185 bar 6710887 short max/m=5.967e-02
+27 2 2 J 1 K 6 bar 13421773 short max/m=4.470e-08
+27 m-2 134217726 J 6141 K 6150 bar 13421773 short max/m=4.582e-05
+27 m/2+2 67108866 J 4579 K 2799165 bar 13421773 short max/m=2.086e-02
+27 m/2-2 67108862 J 8388615 K 11408 bar 13421773 short max/m=6.250e-02
+27 2w(s=1) 105112310 J 4961 K 1314 bar 13421773 short max/m=3.696e-05
+27 2w(s=-1) 29105418 J 6504 K 5789 bar 13421773 short max/m=4.846e-05
+28 2 2 J 1 K 6 bar 26843546 short max/m=2.235e-08
+28 m-2 268435454 J 10237 K 10246 bar 26843546 short max/m=3.817e-05
+28 m/2+2 134217730 J 17617 K 5605538 bar 26843546 short max/m=2.088e-02
+28 m/2-2 134217726 J 16777227 K 7668 bar 26843546 short max/m=6.250e-02
+28 2w(s=1) 239330038 J 6646 K 4621 bar 26843546 short max/m=2.476e-05
+28 2w(s=-1) 29105418 J 12634474 K 11155086 bar 26843546 short max/m=4.707e-02
+29 2 2 J 1 K 6 bar 53687092 short max/m=1.118e-08
+29 m-2 536870910 J 12285 K 12294 bar 53687092 short max/m=2.290e-05
+29 m/2+2 268435458 J 14940 K 11194374 bar 53687092 short max/m=2.085e-02
+Traceback (most recent call last):
+  File "/home/claude/research/pr134-a/py/recompute.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/research/pr134-a/py/recompute.py", line 184, in main
+    J = J_end(m, x, bar)
+  File "/home/claude/research/pr134-a/py/recompute.py", line 143, in J_end
+    seen.add(d3)
+    ~~~~~~~~^^^^
+MemoryError
+30 2 2 J 1 K 6 bar 107374183 short max/m=5.588e-09
+30 m-2 1073741822 J 20477 K 20486 bar 107374183 short max/m=1.908e-05
+Traceback (most recent call last):
+  File "/home/claude/research/pr134-a/py/recompute.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/research/pr134-a/py/recompute.py", line 185, in main
+    K = K_end(m, x, bar)
+  File "/home/claude/research/pr134-a/py/recompute.py", line 110, in K_end
+    seen.add(d)
+    ~~~~~~~~^^^
+MemoryError
+32 2 2 J 1 K 6 bar 429496730 short max/m=1.397e-09
+32 m-2 4294967294 J 40957 K 40966 bar 429496730 short max/m=9.538e-06
+Traceback (most recent call last):
+  File "/home/claude/research/pr134-a/py/recompute.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/research/pr134-a/py/recompute.py", line 185, in main
+    K = K_end(m, x, bar)
+  File "/home/claude/research/pr134-a/py/recompute.py", line 110, in K_end
+    seen.add(d)
+    ~~~~~~~~^^^
+MemoryError
+ENDSDONE

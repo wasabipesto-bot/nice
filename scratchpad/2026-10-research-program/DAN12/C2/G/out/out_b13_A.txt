@@ -1,0 +1,13 @@
+b=13 set=A L=3 range=[398,609] |I_b|=212 l2=5 l3=8 |P|=36
+b=13 set=A nice(X=0)=0 meanX=6.1111 (model (b-1)/2=6.00)
+b=13 set=A pair collisions: max=8 at (1,6) rate=0.2222; min rate=0.0000; 1/b=0.0769
+b=13 set=A J2_min=28 (ratio to |P|: 0.7778; model (b-1)/b=0.9231)
+b=13 set=A V_pair (ridge 1e-09, eps=2.82e-09): direct=0.000000  formula |P|-lam.c=0.000000  ratio to |P|=0.000000  model 2/(b+2)=0.133333  lam in [-0.2012,0.5032]
+b=13 set=A V_pair (ridge 1e-06, eps=2.82e-06): direct=0.000000  formula |P|-lam.c=0.000011  ratio to |P|=0.000000  model 2/(b+2)=0.133333  lam in [-0.2012,0.5032]
+b=13 set=A J3_min=19 at (0,5,9) ratio=0.5278 model=0.7811
+b=13 set=A J4_min=12 at (0,5,9,10) ratio=0.3333 model=0.6008
+b=13 set=A greedy junta path (d: position count): 1:0:36 2:9:29 3:5:19 4:10:12 5:2:7 6:7:4 7:1:2 8:6:0
+b=13 set=A d_greedy=8 (d_greedy/b=0.615)
+b=13 set=A |P|=36 support of X: 10 values, min X=2, max X=11; model mean mu=6.263e-04; V_CS = mu + 10^5.64
+b=13 set=A V_k: k=0:36  k=1:5.172  k=2:0.9468  k=3:0.1343  k=4:0.02384  k=5:0.005454  k=6:0.0008994  k=8:6.057e-06  k=10:0
+b=13 set=A k_min=2 (V_2=0.9468, V_1=5.172); V_1/|P|=0.1437

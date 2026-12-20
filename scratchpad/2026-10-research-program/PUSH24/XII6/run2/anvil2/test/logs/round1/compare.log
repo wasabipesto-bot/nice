@@ -1,0 +1,29 @@
+== stage compare 2026-12-20T17:48:34Z; nice  15
+--- a. miniature run directory against the first run (partial)
+mode partial: bases compared 48
+low ends: run 1 E..J lines 3 (duplicate lines 0, values above L - 1 capped 0), run 2 J lines 3, identical 3
+diagnostic A lines at b % 5 == 0: 1; K - P in {2, 3}: 1; other K - P: 0; no E..K line although P + 3 >= h: 0; P + 3 < h (not listed by run 1): 0; A lines at b % 5 != 0: 0
+RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical
+exit 0
+--- b. raw outputs: 274 bases from /pkg/cmp_bases.txt
+mode files: bases compared 274
+low ends: run 1 E..J lines 40 (duplicate lines 0, values above L - 1 capped 0), run 2 J lines 40, identical 40
+diagnostic A lines at b % 5 == 0: 19; K - P in {2, 3}: 14; other K - P: 0; no E..K line although P + 3 >= h: 0; P + 3 < h (not listed by run 1): 5; A lines at b % 5 != 0: 1
+RUNS AGREE: every base in both, nice = 0 in both, low-end lines identical
+exit 0
+--- c. negative copies of the run-2 output
+dropped: J 1000025 1000022 125001
+changed to: J 1000029 1000026 125000
+nice=1 at: 1000029
+LOW END ONLY IN RUN 1: b=1000025 c=1000022 J=125001 (run 2: no line)
+NICE IN RUN 2: b=1000029 nice=1 
+LOW END ONLY IN RUN 1: b=1000029 c=1000026 J=125001 (run 2: [125000])
+LOW END ONLY IN RUN 2: b=1000029 c=1000026 J=125000 (run 1: [125001])
+mode files: bases compared 274
+low ends: run 1 E..J lines 40 (duplicate lines 0, values above L - 1 capped 0), run 2 J lines 39, identical 38
+DIFFERENCES LOW END ONLY IN RUN 1: 2
+DIFFERENCES LOW END ONLY IN RUN 2: 1
+DIFFERENCES NICE IN RUN 2: 1
+RUNS DIFFER
+exit 1
+== end of stage compare 2026-12-20T17:48:34Z

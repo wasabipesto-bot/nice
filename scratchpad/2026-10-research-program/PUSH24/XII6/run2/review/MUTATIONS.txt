@@ -1,0 +1,22 @@
+m01	ap_hit window lengthened by one (p <= phi + 1)
+m02	low square period test off by one (>= instead of >)
+m03	high square window starts at a leading zero (plo = z2)
+m04	high cube probes include a leading zero (j >= z3)
+m05	low square residue A0 off by one
+m06	inverse off by one in ap_hit (unit case)
+m07	digit class skipped: high pass stops at A21 instead of A31
+m08	zthr: A31 one too small
+m09	cube recurrence: second difference dropped
+m10	HIGH margin 4 instead of 5 in the word loop (lo = L - P - 3)
+m11	digit-sum residue wrong (+1)
+m12	low square threshold +1
+m13	high square threshold +1
+m14	low cut one too high (L - 3 - maxP)
+m15	second high pass condition strict (> instead of >=)
+m16	ap_hit: the threshold value d == thr no longer excluded
+m17	lowK cube step loses the -e term
+m18	exact: leading zeros of n^2 not stripped
+m19	highP: length rule never fires
+m20	low sieve: cube loop window shortened by one at the top (i < E - 1) -- sound direction
+m21	low sieve: cube loop window lengthened by one (i <= E)
+m22	AM rule: lo = L - 1 instead of L - 2 for a = m (drops v = L - 2: unsound)

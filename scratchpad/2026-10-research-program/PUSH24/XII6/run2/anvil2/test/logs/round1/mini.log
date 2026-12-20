@@ -1,0 +1,205 @@
+== stage mini 2026-12-20T17:39:44Z; nice  15
+2026-12-20T17:39:44Z A: 8001_1 and 8001_2 (1 worker each) on one run/; prepared claims: 00005 of a job with no heartbeat,
+   00006 of a job whose heartbeat is 20 minutes old, 00007 of a live job on another host (must be left alone)
+2026-12-20T17:41:09Z SIGTERM to 8001_1's worker pid 944 (from run/logs/8001_1/pids) while it runs block 00001
+2026-12-20T17:41:09Z 8001_1 ended, exit 0; claims of block 00001 now: []; its tmp files: []
+2026-12-20T17:41:28Z 8001_2 ended, exit 0; blocks done: 00000.gz 00001.gz 00002.gz 00003.gz 00004.gz 00005.gz 00006.gz 
+--- block 00007 (live job's claim) must not be done yet: not done, correct
+2026-12-20T17:41:28Z the live job's heartbeat stops (alive/livejob set 5 minutes old); resubmission 8002_1 (1 worker)
+8002_1 exit 0
+--- j8001_1.log
+2026-12-20T17:39:44Z c12x run 2, package version 1; job 8001_1; host 4afdca5ebff2; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+blocks2.txt OK (sha256 4ff5088275de2f66...): 8 blocks, 48 bases 1000001..1000060; matches CHECKSUMS2.test
+package version 1
+source c12x.c sha256 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f (matches PROGRAM.sha256)
+binary bin/c12x.8001_1 sha256 73d75daecd7c4b3d0725b78c88597311883f17d733048672d69e924867e340fc
+compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+build: /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2 -o bin/c12x.8001_1 c12x.c
+host 4afdca5ebff2; AMD FX(tm)-6300 Six-Core Processor
+2026-12-20T17:41:09Z selftest passed: selftest 19 bases: PASSED
+2026-12-20T17:41:09Z started 1 workers
+2026-12-20T17:41:09Z job 8001_1: workers finished or stopped; blocks done by this job: 0
+as of 2026-12-20 17:41 UTC
+blocks done 0 of 8; bases done 0 of 48; estimated cost done 0.0000
+blocks in progress 2; blocks not started 6; FAILED blocks 0
+live jobs 2: 8001_2 livejob
+--- run/logs/8001_1/w.0.log
+2026-12-20T17:41:09Z worker 0 pid 944 host 4afdca5ebff2 start; package version 1; program /work/anvil-c12x/bin/c12x.8001_1
+2026-12-20T17:41:09Z worker 0 stopped by a signal; block 00001 released, partial output deleted
+--- j8001_2.log
+2026-12-20T17:39:44Z c12x run 2, package version 1; job 8001_2; host 4afdca5ebff2; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+blocks2.txt OK (sha256 4ff5088275de2f66...): 8 blocks, 48 bases 1000001..1000060; matches CHECKSUMS2.test
+package version 1
+source c12x.c sha256 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f (matches PROGRAM.sha256)
+binary bin/c12x.8001_2 sha256 73d75daecd7c4b3d0725b78c88597311883f17d733048672d69e924867e340fc
+compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+build: /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2 -o bin/c12x.8001_2 c12x.c
+host 4afdca5ebff2; AMD FX(tm)-6300 Six-Core Processor
+2026-12-20T17:41:09Z selftest passed: selftest 19 bases: PASSED
+2026-12-20T17:41:09Z started 1 workers
+2026-12-20T17:41:28Z job 8001_2: workers finished or stopped; blocks done by this job: 7
+as of 2026-12-20 17:41 UTC
+blocks done 7 of 8; bases done 43 of 48; estimated cost done 0.8833
+blocks in progress 1; blocks not started 0; FAILED blocks 0
+live jobs 1: livejob
+rate over the last hour: 0.8833 of the run per hour; at that rate 0.1 h left (about 2026-12-20 17:49 UTC)
+--- run/logs/8001_2/w.0.log
+2026-12-20T17:41:09Z worker 0 pid 917 host 4afdca5ebff2 start; package version 1; program /work/anvil-c12x/bin/c12x.8001_2
+2026-12-20T17:41:12Z block 00000 done: bases 1000002..1000009 (7) in 3 s
+2026-12-20T17:41:15Z block 00001 done: bases 1000010..1000017 (6) in 3 s
+2026-12-20T17:41:17Z block 00002 done: bases 1000018..1000024 (6) in 2 s
+2026-12-20T17:41:21Z block 00003 done: bases 1000025..1000032 (6) in 4 s
+2026-12-20T17:41:23Z block 00004 done: bases 1000033..1000039 (6) in 2 s
+2026-12-20T17:41:23Z block 00005: claim g.1 (deadjob 0 nowhere 1) was stale; taken as g.2
+2026-12-20T17:41:26Z block 00005 done: bases 1000040..1000047 (6) in 3 s
+2026-12-20T17:41:26Z block 00006: claim g.1 (oldjob 0 otherhost 1) was stale; taken as g.2
+2026-12-20T17:41:28Z block 00006 done: bases 1000048..1000054 (6) in 2 s
+2026-12-20T17:41:28Z worker 0: no block left after 2 passes (7 done by this worker)
+--- j8002_1.log
+2026-12-20T17:41:28Z c12x run 2, package version 1; job 8002_1; host 4afdca5ebff2; workers 1; Python 3.6.8; bash 4.4.20(1)-release
+blocks2.txt OK (sha256 4ff5088275de2f66...): 8 blocks, 48 bases 1000001..1000060; matches CHECKSUMS2.test
+package version 1
+source c12x.c sha256 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f (matches PROGRAM.sha256)
+binary bin/c12x.8002_1 sha256 73d75daecd7c4b3d0725b78c88597311883f17d733048672d69e924867e340fc
+compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+build: /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2 -o bin/c12x.8002_1 c12x.c
+host 4afdca5ebff2; AMD FX(tm)-6300 Six-Core Processor
+2026-12-20T17:42:51Z selftest passed: selftest 19 bases: PASSED
+2026-12-20T17:42:51Z started 1 workers
+2026-12-20T17:42:53Z job 8002_1: workers finished or stopped; blocks done by this job: 1
+as of 2026-12-20 17:42 UTC
+blocks done 8 of 8; bases done 48 of 48; estimated cost done 1.0000
+blocks in progress 0; blocks not started 0; FAILED blocks 0
+live jobs 1: livejob
+all done
+--- run/logs/8002_1/w.0.log
+2026-12-20T17:42:51Z worker 0 pid 1203 host 4afdca5ebff2 start; package version 1; program /work/anvil-c12x/bin/c12x.8002_1
+2026-12-20T17:42:51Z block 00007: claim g.1 (livejob 0 otherhost 1) was stale; taken as g.2
+2026-12-20T17:42:53Z block 00007 done: bases 1000055..1000060 (5) in 2 s
+2026-12-20T17:42:53Z worker 0: no block left after 2 passes (1 done by this worker)
+--- blocks done, by block (each must appear once):
+      1 block 00000 done
+      1 block 00001 done
+      1 block 00002 done
+      1 block 00003 done
+      1 block 00004 done
+      1 block 00005 done
+      1 block 00006 done
+      1 block 00007 done
+--- claim directories left: 00005/g.1 00006/g.1 00007/g.1 
+--- out/ left: []  failed/: []  alive/: [livejob oldjob ]
+--- progress2.py
+as of 2026-12-20 17:42 UTC
+blocks done 8 of 8; bases done 48 of 48; estimated cost done 1.0000
+blocks in progress 0; blocks not started 0; FAILED blocks 0
+live jobs 1: livejob
+all done
+exit 0
+--- merge2.py
+blocks complete 8 of 8; bases verified 48 of 48 (1000001..1000060, b % 5 != 1)
+lines 60; J lines (low ends >= h) 3; A lines (top digits with exact P_a) 1; W lines (words through the digit sum) 0; words tested (surv) 0; bases with a second high pass 1; bases with b % 5 == 0: 12
+NICE two-run words found: 0
+problems: 0
+VERIFIED
+exit 0
+--- negative: one checksum digit changed
+PROBLEM: base 1000018: checksum 1d1206a9d59caf77, recomputed 5d1206a9d59caf77
+FAILED
+--- negative: block 00004 missing
+MISSING BLOCKS: 1 (first: 00004)
+FAILED
+--- same, partial
+VERIFIED (partial: 1 blocks not present)
+--- negative: a base duplicated
+PROBLEM: base 1000025: nA=1 but 0 A lines; checksum 2a0b0be596f896a5, recomputed f2da59339e5bed6a
+PROBLEM: base sequence: block 00003 has base 1000025 where 1000027 was expected; stopping the sequence check
+FAILED
+--- negative: first J line of neg/jline/done/00003.gz deleted
+PROBLEM: base 1000025: checksum 2a0b0be596f896a5, recomputed da6cf0ef02d608cd
+FAILED
+--- negative: DONE line of block 00006 deleted
+PROBLEM: block 00006: last line is not "DONE 1000048 1000054"
+FAILED
+--- negative: an error line inserted
+PROBLEM: block 00001: unexpected line 'SELFCHECK low square b=1000010 c=5'
+FAILED
+2026-12-20T17:42:54Z B: job 8003_1 with 2 workers on a fresh run/; SIGTERM to its process group (as at a time limit)
+2026-12-20T17:44:20Z running: [00000.8003_1.0.tmp 00000.8003_1.0.tmp.err 00001.8003_1.1.tmp 00001.8003_1.1.tmp.err ]; SIGTERM to process group 1343 (leader 1343)
+2026-12-20T17:44:20Z 8003_1 exit 0
+--- processes left in group 1343: []
+--- after SIGTERM: claim dirs [] out [] alive [] done 0
+2026-12-20T17:42:54Z c12x run 2, package version 1; job 8003_1; host 4afdca5ebff2; workers 2; Python 3.6.8; bash 4.4.20(1)-release
+blocks2.txt OK (sha256 4ff5088275de2f66...): 8 blocks, 48 bases 1000001..1000060; matches CHECKSUMS2.test
+package version 1
+source c12x.c sha256 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f (matches PROGRAM.sha256)
+binary bin/c12x.8003_1 sha256 73d75daecd7c4b3d0725b78c88597311883f17d733048672d69e924867e340fc
+compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+build: /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2 -o bin/c12x.8003_1 c12x.c
+host 4afdca5ebff2; AMD FX(tm)-6300 Six-Core Processor
+2026-12-20T17:44:19Z selftest passed: selftest 19 bases: PASSED
+2026-12-20T17:44:20Z started 2 workers
+Terminated
+Terminated
+2026-12-20T17:44:20Z job 8003_1: workers finished or stopped; blocks done by this job: 0
+as of 2026-12-20 17:44 UTC
+blocks done 0 of 8; bases done 0 of 48; estimated cost done 0.0000
+blocks in progress 0; blocks not started 8; FAILED blocks 0
+live jobs 0: -
+2026-12-20T17:44:20Z worker 0 pid 3021 host 4afdca5ebff2 start; package version 1; program /work/anvil-c12x/bin/c12x.8003_1
+2026-12-20T17:44:20Z worker 0 stopped by a signal; block 00000 released, partial output deleted
+2026-12-20T17:44:20Z worker 1 pid 3028 host 4afdca5ebff2 start; package version 1; program /work/anvil-c12x/bin/c12x.8003_1
+2026-12-20T17:44:20Z worker 1 stopped by a signal; block 00001 released, partial output deleted
+2026-12-20T17:44:22Z resubmission 8004_1 (2 workers); worker 0 is killed with SIGKILL while it runs a block; worker 1 goes on
+2026-12-20T17:45:47Z SIGKILL to 8004_1's worker 0 pid 3981 while it runs block 00000
+8004_1 exit 0
+2026-12-20T17:44:22Z c12x run 2, package version 1; job 8004_1; host 4afdca5ebff2; workers 2; Python 3.6.8; bash 4.4.20(1)-release
+blocks2.txt OK (sha256 4ff5088275de2f66...): 8 blocks, 48 bases 1000001..1000060; matches CHECKSUMS2.test
+package version 1
+source c12x.c sha256 38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f (matches PROGRAM.sha256)
+binary bin/c12x.8004_1 sha256 73d75daecd7c4b3d0725b78c88597311883f17d733048672d69e924867e340fc
+compiler /opt/rh/gcc-toolset-11/root/usr/bin/gcc: gcc (GCC) 11.2.1 20220127 (Red Hat 11.2.1-9)
+build: /opt/rh/gcc-toolset-11/root/usr/bin/gcc -O2 -o bin/c12x.8004_1 c12x.c
+host 4afdca5ebff2; AMD FX(tm)-6300 Six-Core Processor
+2026-12-20T17:45:47Z selftest passed: selftest 19 bases: PASSED
+2026-12-20T17:45:47Z started 2 workers
+./runjob2.sh: line 66:  3981 Killed                  bash "$PKG/worker2.sh" "$RUN" "$PROG" "$JOB" "$w"
+2026-12-20T17:46:09Z job 8004_1: workers finished or stopped; blocks done by this job: 8
+as of 2026-12-20 17:46 UTC
+blocks done 8 of 8; bases done 48 of 48; estimated cost done 1.0000
+blocks in progress 0; blocks not started 0; FAILED blocks 0
+live jobs 0: -
+all done
+2026-12-20T17:45:47Z worker 0 pid 3981 host 4afdca5ebff2 start; package version 1; program /work/anvil-c12x/bin/c12x.8004_1
+2026-12-20T17:45:47Z worker 1 pid 3989 host 4afdca5ebff2 start; package version 1; program /work/anvil-c12x/bin/c12x.8004_1
+2026-12-20T17:45:50Z block 00001 done: bases 1000010..1000017 (6) in 3 s
+2026-12-20T17:45:53Z block 00002 done: bases 1000018..1000024 (6) in 3 s
+2026-12-20T17:45:56Z block 00003 done: bases 1000025..1000032 (6) in 3 s
+2026-12-20T17:45:59Z block 00004 done: bases 1000033..1000039 (6) in 3 s
+2026-12-20T17:46:01Z block 00005 done: bases 1000040..1000047 (6) in 2 s
+2026-12-20T17:46:04Z block 00006 done: bases 1000048..1000054 (6) in 3 s
+2026-12-20T17:46:06Z block 00007 done: bases 1000055..1000060 (5) in 2 s
+2026-12-20T17:46:06Z block 00000: claim g.1 (8004_1 0 4afdca5ebff2 3981) was stale; taken as g.2
+2026-12-20T17:46:09Z block 00000 done: bases 1000002..1000009 (7) in 3 s
+2026-12-20T17:46:09Z worker 1: no block left after 3 passes (8 done by this worker)
+--- blocks done, by block, over 8003_1 and 8004_1:
+      1 block 00000 done
+      1 block 00001 done
+      1 block 00002 done
+      1 block 00003 done
+      1 block 00004 done
+      1 block 00005 done
+      1 block 00006 done
+      1 block 00007 done
+--- left: claim dirs [00000/g.1 ] out [00000.8004_1.0.tmp 00000.8004_1.0.tmp.err ] failed [] alive []
+--- progress2.py
+all done
+--- merge2.py (run B)
+NICE two-run words found: 0
+problems: 0
+VERIFIED
+--- block files of A and B identical:
+compared 8
+2026-12-20T17:46:14Z C: c12x run 1000002 1000060 directly, against the blocks
+direct exit 0
+the 8 blocks' lines are byte-identical to the direct run (52 lines, 48 bases)
+== end of stage mini 2026-12-20T17:46:36Z

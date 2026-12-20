@@ -1,10 +1,33 @@
 # Independent review of `c12x.c` version 1 (2026-12-20)
 
 Reviewed: `PUSH24/XII6/run2/c12x.c`, sha256 `38a0c722b50be04e3f87db568172d69d202f816e7eed898be45a3d1f3a4d1d1f`
-(checked on ivory and on the M4 before any work). Line numbers below refer to that file.
+(checked on ivory and on the M4 before any work). Line numbers below refer to that file. **Note:** at 18:15 UTC
+the author overwrote `c12x.c` with version 2 (sha256 1751981f…); version 1 is now `c12x_v1.c` (same hash
+38a0c722…, checked 18:39 UTC), and an identical copy is `review/c12x.c`. Everything here is about version 1.
 Working files: `review/` (here) and `~/claude/c12-review/` on the M4 (all computation there, `nice -n 19`).
 
-__VERDICT__
+**Verdict: fit to run after one named change — the word check `exact()` (defect D1, a cost defect, already
+being replaced in version 2). No defect that can give a wrong answer was found:** every discard rule and every
+closed form was proved here from the definition, the code implements each exactly, every intermediate fits its
+type at b ≤ 16,000,000, and my own brute force agrees with `c12x run` on every base compared. The run-time
+self-checks are strong for the closed forms and the inverses, but blind to the window/cut/word-loop logic
+(§3): for those, the evidence is the proof in §1 plus comparisons, not anything the production run checks.
+
+### Defects by severity
+
+- **Wrong answer possible: none found.**
+- **D1 — wasted run (certain if any word passes the digit sum at a large base).** `exact()` (lines 166–192) is
+  schoolbook, measured on the M4 at **9.1·10⁻⁹·L² s per word** (3.6 s at b = 100,665, 58.5 s at b = 400,004,
+  `review/xexact.c`), i.e. ≈ 6 min at b = 10⁶ and **≈ 26 h per word near b = 1.6·10⁷** (M4; slower on x86). The
+  calibration never meets such a word (none in the 48 + 9 timed bases), so a block holding one would overrun its
+  wall time. Being fixed in version 2.
+- **D2 — test coverage (no wrong answer in v1, but the safety net has holes).** Mutants m02, m15, m18 pass
+  `selftest`, every run-time check, `stest` and my brute force on 101–3,000 (m15 differs from the reference only in
+  an S line); m03, m04, m16 pass `selftest` (caught only by `stest`/brute force/output diff). `selftest` alone is a
+  weak detector: adding the checksum of `run 101 3000` (0.5 s, sha256 `4fb0a817…246dc6`) catches 18 of 22.
+- **D3 — cosmetic.** Exit code 2 means both "range refused" and "impossible expansion"; `push` does not check
+  `realloc`; signed overflow in `verify_base` line 341 (diagnostic mode, b ≳ 2·10⁶); the header comment's
+  "(none when b = 1 mod 5)" etc. are right, nothing else misleading found.
 
 ## 0. The definition used
 
@@ -146,7 +169,7 @@ three thresholds by monotone scans (lines 546–557).
 | 642 `lo = L − 2` | a = m, v ≤ L − 3 | (5) AM | yes (L ≥ 3 in production) |
 | 644 | c = a | definition | yes |
 | 648 | digit sum | (3′) | yes |
-| 571, 573 | a ≥ A31 when need > 0; z₂ + z₃ ≠ need | (4) bounds, (9) | yes, *if* `zthr` is right (see §3: a silent class) |
+| 571, 573 | a ≥ A31 when need > 0; z₂ + z₃ ≠ need | (4) bounds, (9) | yes; digits skipped here never meet a run-time check (a wrong `zthr` was still caught, m08; a skipped class was not, m07, §3) |
 | 574, 586 | sieve discards | (8), (9) | yes |
 | 579, 591 | exact end below the cut | (6) | yes |
 | 621, 627–629 | cuts L_c, H₂ | (6) | yes, inequalities in the right direction, no off-by-one |
@@ -187,7 +210,99 @@ production path (`apw_t`, `cub_t` fully set before use; `TG/TI[0]` and `[m]` are
 Every array index is a digit < b or a position < 3L + 9. One signed overflow outside production: `verify_base`
 line 341, `(long)(L − 1) * M * M` overflows for b ≳ 2·10⁶ (diagnostic mode only).
 Allocation at b = 16,000,000: `seen`, `XCNT`, `TG`, `TI` 64 MB each, `nonunit` 16 MB (freed), `XN/XS/XC`
-25.6 + 51 + 77 MB (calloc'ed, touched only by `exact`), HL/LL small: ≈ 410 MB virtual, __RSS__.
+25.6 + 51 + 77 MB (calloc'ed, touched only by `exact`), HL/LL small: ≈ 410 MB virtual, 146 MB resident measured (`/usr/bin/time -l c12x run 15999999 15999999`, M4).
 `push` does not check `realloc` (a failure would crash with a signal: non-zero, not silent).
 
-__SECTIONS__
+## 3. Self-checks and fault injection
+
+**What the production run checks.** Low side, every digit sieved: definitional digits 0–2 of c²/m², −c³/m³ by
+carries, compared with the closed form (square at position 2, cube at 0–2 — these three cube positions exercise
+every parameter of the recurrence: lo, dlo, hi, dh, ddh). High side (every digit in `run`): fractional digits 1–3
+by long division against the closed forms, and z₂, z₃ against the thresholds. Every modular inverse by one
+multiplication. Every failure is `exit(3)` (non-zero), lowK/highP overflow of the cap `exit(2)`, allocation
+`exit(5)`, write error `exit(4)`. **Not checked at run time:** `ap_hit` (threshold inversion, AP solving, window
+bounds), the period tests, the skips at lines 571/573 for digits that never reach `high_sieve`, the cuts, the word
+loop, the digit sum, `exact`.
+
+**Fault injection** (`review/mutate.py`, `review/mtest.sh`, results `review/mtest.out`; on the M4). Detectors:
+`selftest`; the run-time checks (exit 3 in `run 101 3000` or at 5 larger bases); `run 101 3000` output against the
+reference; `stest 101 3000 1 10` (sieve vs exact ends); my brute force (`brute.py ends`) on the mutant's output of
+101–3,000; 69 in base 10 (`fast 10 10`).
+
+| mutant | change | selftest | run-time exit 3 | stest errors | brute-force bases differing | other |
+|---|---|---|---|---|---|---|
+| m00 | none | pass | – | 0 | 0 | 69 found |
+| m01 | `ap_hit` window +1 | FAIL | no | 239 | 497 | |
+| m02 | low period test `>=` | pass | no | 0 | 0 | **output identical: unreachable in all tested bases** (unsound only when M = E − 2) |
+| m03 | high square window from a leading zero | pass | no | 2 | 85 | |
+| m04 | high cube probes a leading zero | pass | no | 6 | 287 | |
+| m05 | low A₀ residue off by one | — | **yes** | – | all | |
+| m06 | inverse off by one in `ap_hit` | FAIL | no | 1,104 | 1,310 | |
+| m07 | a digit class skipped (amax = A21) | FAIL | no | 0 | 579 | |
+| m08 | `zthr` A31 one too small | — | **yes** | – | all | |
+| m09 | cube second difference dropped | — | **yes** | – | all | |
+| m10 | HIGH margin 4 in the word loop | FAIL | no | 0 | 80 | |
+| m11 | digit-sum residue +1 | FAIL | no | 0 | 132 | 69 lost |
+| m12 | low threshold +1 | — | **yes** | – | all | |
+| m13 | high threshold +1 | — | **yes** | – | all | |
+| m14 | low cut L − 3 − maxP | FAIL | no | 0 | 15 | |
+| m15 | second-pass condition `>` | pass | no | 0 | 0 | **only an S-line diff against the reference** |
+| m16 | `ap_hit` d = t not excluded | pass | no | 16 | 23 | |
+| m17 | `lowK` cube step loses −e | FAIL | no | 981 | 460 | |
+| m18 | `exact`: leading zeros of n² kept | pass | no | 0 | 0 | **silent everywhere** (a nice word with ℓ(n²) = 2L − 1 would be missed; my weakened-predicate control below would catch it) |
+| m19 | `highP` length rule never fires | FAIL | no | 2,663,446 | 31 | |
+| m20 | low cube window −1 (sound direction) | pass | no | 0 | 0 | survivor counts only; expected |
+| m21 | low cube window +1 | FAIL | no | 130 | 31 | |
+| m22 | AM lo = L − 1 | FAIL | no | 0 | 0 | |
+
+Every unsound mutant except m02, m15, m18 is caught by at least two detectors; the run-time checks catch exactly
+the closed-form and threshold mutants (5 of 22). m02 and m15 are boundary conditions that the proof in §1 (6), (8)
+covers for the frozen code; m18 shows that no test exercised a *nice* verdict with a short n² until the control
+below.
+
+## 4. Positive controls
+
+- **69 in base 10** through the production path (`fast_base`, `fast 2 100`): `W 10 6 9 1 1 NICE`, `nice=1`; the
+  only nice word in 2–3,000. `exact()` directly (`review/xexact.c`): 69/base 10 nice, 68 not.
+- **Weakened predicate** (`mut/wk.c`: `exact()` returns 1 for any word of total length b; nothing else changed):
+  `run 101 3000` and the three bases 100,665, 101,625, 104,265 report NICE on 4,100 of 4,252 words and nice > 0 at
+  111 bases; `review/weakcheck.py` recomputes ℓ(n²) + ℓ(n³) = b with big integers: **4,255 of 4,255 W lines agree,
+  S-line nice counts consistent at 2,323 of 2,323 bases.** So the reporting path (W `NICE`, S `nice=`, checksum)
+  and the length handling of `exact()` work with positive answers at production bases.
+- **Long ends kept by the sieve** (the sieve's positive cases): every J ≥ h and every P ≥ cut found by my brute
+  force is listed by `c12x` (§5), including the power rows 3¹⁰ + 1 (J = 6,562), 2¹⁶ + 1, 9·2¹³ + 1, 3¹¹ + 1 and the
+  three bases near 10⁵ with long ends of b − 3.
+
+## 5. Independent brute force (`review/brute.py`, Python big integers, written from the definition)
+
+- **Every two-run word**: every base 2–150 with every root length L ≥ 2 (no length lemma), every base 151–300 with
+  L = ⌊(b + 3)/5⌋: **299 bases, 611,953,325 words; exactly one nice word, 69 in base 10** (`bw_2_150.out`,
+  `bw_151_300.out`). `c12x` (`fast 2 100`, `run 101 3000`): nice only at b = 10. Agreement.
+- **Every digit's exact ends and the full survivor set**: J*(c) from the actual low digits of c…c (K digits, K
+  grown to L), P_a by long division, then the survivors of LOW/HIGH/AM over all a and c, the digit sum, and each
+  survivor's exact niceness; compared with `c12x run`'s J lines, A lines (at the S line's final cut), W lines and
+  verdicts, S `nice=`. **Every base 101–10,000 (7,920 bases with a length class, 80.0 million digits) and 59,050,
+  65,537, 73,729, 100,125, 100,665, 101,625, 104,265, 177,148, 196,609, 262,145 (2.5 million digits): 0 mismatching
+  bases**; 2,123 J lines, 169,285 A lines, 4,262 W words, all identical (`be_101_9000.out`, `be_9001_10000.out`,
+  `be_sel.out`). The W-set equality checks the cut logic of (6) end to end, not just the sieve.
+
+## 6. Answers to the coordinator's note (cost of `exact()`)
+
+(1) Yes: measured independently before the note (D1: 9.1·10⁻⁹ L² s/word on the M4, ≈ 26 h near 1.6·10⁷). Other
+steps whose cost could explode on rare inputs, checked: the second high pass at a tiny cut H₂ (if some J ≥ L − 5)
+and the low pass at L_c < 4 run `highP`/`lowK` on every digit — O(b^1.5), about the cost of `c12_128 search` (90 s
+at 4·10⁶, so minutes at 1.6·10⁷): bounded, not explosive; the word loop is O(1) per triple before the digit sum
+(447,115 triples at 14,821,685: fine). Only `exact()` explodes.
+(2) For the replacement I would want: the identity proved in writing (and the remainder-zero check shown to fail on
+a corrupted product); multi-limb carries and every product bounded at b = 16,000,000; the length computation of n²
+and n³ (leading zeros: both z₂ ∈ {0, 1}, z₃ ∈ {0, 1, 2} reached in tests); agreement with the schoolbook `exact()`
+on every W word of 101–3,000 and of the selftest bases, **under the weakened predicate as well** (length only, and
+"first repeated letter position"), so that positive verdicts are compared, not just "not"; 69 in base 10; a
+mutant set like §3's for the new routine; its worst-case time at b = 15,999,999.
+
+## 7. Process
+
+Forbidden files: none opened (`DESIGN.md` read: lines 1–25 preamble and §§2–4; not §1). Rule slips: the shell
+wrapping my two words runs sat idle at `nice` 5 (not 19) for 37 min, and with it four processes of mine existed
+(three computing); the five ~1 s `c12x run` calls making `run_sel5.ref` ran without `nice`. Nothing of mine is
+running on the M4 or ivory (checked 18:38 UTC). No file changed except `REVIEW.md` and `review/`.

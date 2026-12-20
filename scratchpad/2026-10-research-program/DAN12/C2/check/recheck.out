@@ -1,0 +1,70 @@
+A1 Z25xZ25 | random 40 n                          | empty set                      |MM|=  0 |perp|=625 Z0= 4 maxperpZ=24 maxZ=24 T=  91.454 T_MM=   0.000 U=  91.454 view_excl=False iv=(40.0, 1) ok
+A1 Z25xZ25 | random 40 n                          | trivial                        |MM|=  1 |perp|=625 Z0= 4 maxperpZ=24 maxZ=24 T=  91.454 T_MM=   7.680 U=  91.454 view_excl=False iv=(40.0, 1) ok
+A1 Z25xZ25 | random 40 n                          | level<=1 subgroup              |MM|= 25 |perp|= 25 Z0= 4 maxperpZ=10 maxZ=24 T=  91.454 T_MM=  11.383 U=  86.071 view_excl=False iv=(39.7, 25) ok
+A1 Z25xZ25 | random 40 n                          | mixed <(1,1)>                  |MM|= 25 |perp|= 25 Z0= 4 maxperpZ=18 maxZ=24 T=  91.454 T_MM=  11.806 U=  86.847 view_excl=False iv=(54.2, 25) ok
+A1 Z25xZ25 | random 40 n                          | generating pair {(1,0),(0,1)}  |MM|=  2 |perp|=  1 Z0= 4 maxperpZ= 4 maxZ=24 T=  91.454 T_MM=   0.069 U=  91.330 view_excl=False iv=(23.2, 625) ok
+A1 Z25xZ25 | random 40 n                          | 40 random characters           |MM|= 40 |perp|=  1 Z0= 4 maxperpZ= 4 maxZ=24 T=  91.454 T_MM=   4.512 U= 130.855 view_excl=False iv=(19.3, 625) ok
+A1 Z25xZ25 | random 40 n                          | half the dual at random        |MM|=312 |perp|=  1 Z0= 4 maxperpZ= 4 maxZ=24 T=  91.454 T_MM=  38.975 U=  51.255 view_excl=False iv=(22.3, 625) ok
+A1 Z25xZ25 | random 40 n                          | whole dual                     |MM|=625 |perp|=  1 Z0= 4 maxperpZ= 4 maxZ=24 T=  91.454 T_MM=  91.454 U=   4.000 view_excl=False iv=(19.3, 625) ok
+A1 Z25xZ25 | interval 1..60                       | empty set                      |MM|=  0 |perp|=625 Z0=11 maxperpZ=32 maxZ=32 T= 120.790 T_MM=   0.000 U= 120.790 view_excl=False iv=(78.0, 1) ok
+A1 Z25xZ25 | interval 1..60                       | trivial                        |MM|=  1 |perp|=625 Z0=11 maxperpZ=32 maxZ=32 T= 120.790 T_MM=  11.520 U= 120.790 view_excl=False iv=(60.0, 1) ok
+A1 Z25xZ25 | interval 1..60                       | level<=1 subgroup              |MM|= 25 |perp|= 25 Z0=11 maxperpZ=16 maxZ=32 T= 120.790 T_MM=  16.672 U= 112.758 view_excl=False iv=(62.4, 25) ok
+A1 Z25xZ25 | interval 1..60                       | mixed <(1,1)>                  |MM|= 25 |perp|= 25 Z0=11 maxperpZ=22 maxZ=32 T= 120.790 T_MM=  16.871 U= 115.119 view_excl=False iv=(61.9, 25) ok
+A1 Z25xZ25 | interval 1..60                       | generating pair {(1,0),(0,1)}  |MM|=  2 |perp|=  1 Z0=11 maxperpZ=11 maxZ=32 T= 120.790 T_MM=   0.188 U= 120.420 view_excl=False iv=(34.7, 625) ok
+A1 Z25xZ25 | interval 1..60                       | 40 random characters           |MM|= 40 |perp|=  1 Z0=11 maxperpZ=11 maxZ=32 T= 120.790 T_MM=   6.209 U= 162.391 view_excl=False iv=(47.5, 625) ok
+A1 Z25xZ25 | interval 1..60                       | half the dual at random        |MM|=312 |perp|=  1 Z0=11 maxperpZ=11 maxZ=32 T= 120.790 T_MM=  51.189 U=  69.201 view_excl=False iv=(35.9, 625) ok
+A1 Z25xZ25 | interval 1..60                       | whole dual                     |MM|=625 |perp|=  1 Z0=11 maxperpZ=11 maxZ=32 T= 120.790 T_MM= 120.790 U=  11.000 view_excl=False iv=(52.4, 625) ok
+A1 Z25xZ25 | empty subtree n==r mod 25 (Z0=0)     | empty set                      |MM|=  0 |perp|=625 Z0= 0 maxperpZ=40 maxZ=40 T= 302.756 T_MM=   0.000 U= 302.756 view_excl=False iv=(40.0, 1) ok
+A1 Z25xZ25 | empty subtree n==r mod 25 (Z0=0)     | trivial                        |MM|=  1 |perp|=625 Z0= 0 maxperpZ=40 maxZ=40 T= 302.756 T_MM=   7.680 U= 302.756 view_excl=False iv=(40.0, 1) ok
+A1 Z25xZ25 | empty subtree n==r mod 25 (Z0=0)     | level<=1 subgroup              |MM|= 25 |perp|= 25 Z0= 0 maxperpZ=40 maxZ=40 T= 302.756 T_MM=  15.360 U= 296.996 view_excl=False iv=(84.0, 25) ok
+A1 Z25xZ25 | empty subtree n==r mod 25 (Z0=0)     | mixed <(1,1)>                  |MM|= 25 |perp|= 25 Z0= 0 maxperpZ=40 maxZ=40 T= 302.756 T_MM=  22.946 U= 286.210 view_excl=False iv=(40.0, 25) ok
+A1 Z25xZ25 | empty subtree n==r mod 25 (Z0=0)     | generating pair {(1,0),(0,1)}  |MM|=  2 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=40 T= 302.756 T_MM=   0.659 U= 301.790 view_excl=True iv=(0.0, 625) ok
+A1 Z25xZ25 | empty subtree n==r mod 25 (Z0=0)     | 40 random characters           |MM|= 40 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=40 T= 302.756 T_MM=  15.771 U= 429.372 view_excl=True iv=(0.0, 625) ok
+A1 Z25xZ25 | empty subtree n==r mod 25 (Z0=0)     | half the dual at random        |MM|=312 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=40 T= 302.756 T_MM= 140.534 U= 163.751 view_excl=True iv=(12.0, 625) ok
+A1 Z25xZ25 | empty subtree n==r mod 25 (Z0=0)     | whole dual                     |MM|=625 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=40 T= 302.756 T_MM= 302.756 U=  -0.000 view_excl=True iv=(12.0, 625) ok
+A1 Z25xZ25 | empty, random n with pi(n) notin E   | empty set                      |MM|=  0 |perp|=625 Z0= 0 maxperpZ=24 maxZ=24 T=  93.439 T_MM=   0.000 U=  93.439 view_excl=False iv=(40.0, 1) ok
+A1 Z25xZ25 | empty, random n with pi(n) notin E   | trivial                        |MM|=  1 |perp|=625 Z0= 0 maxperpZ=24 maxZ=24 T=  93.439 T_MM=   7.680 U=  93.439 view_excl=False iv=(40.0, 1) ok
+A1 Z25xZ25 | empty, random n with pi(n) notin E   | level<=1 subgroup              |MM|= 25 |perp|= 25 Z0= 0 maxperpZ=10 maxZ=24 T=  93.439 T_MM=  11.090 U=  87.629 view_excl=False iv=(40.0, 25) ok
+A1 Z25xZ25 | empty, random n with pi(n) notin E   | mixed <(1,1)>                  |MM|= 25 |perp|= 25 Z0= 0 maxperpZ=19 maxZ=24 T=  93.439 T_MM=  12.522 U=  87.477 view_excl=False iv=(48.1, 25) ok
+A1 Z25xZ25 | empty, random n with pi(n) notin E   | generating pair {(1,0),(0,1)}  |MM|=  2 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=24 T=  93.439 T_MM=   0.143 U=  93.152 view_excl=True iv=(22.0, 625) ok
+A1 Z25xZ25 | empty, random n with pi(n) notin E   | 40 random characters           |MM|= 40 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=24 T=  93.439 T_MM=   4.627 U= 134.380 view_excl=True iv=(13.1, 625) ok
+A1 Z25xZ25 | empty, random n with pi(n) notin E   | half the dual at random        |MM|=312 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=24 T=  93.439 T_MM=  39.862 U=  50.333 view_excl=True iv=(17.1, 625) ok
+A1 Z25xZ25 | empty, random n with pi(n) notin E   | whole dual                     |MM|=625 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=24 T=  93.439 T_MM=  93.439 U=   0.000 view_excl=True iv=(14.2, 625) ok
+A2 (Z5)^4   | random 40 n                          | trivial                        |MM|=  1 |perp|=625 Z0=10 maxperpZ=17 maxZ=17 T=  44.833 T_MM=   7.680 U=  44.833 view_excl=False iv=(40.0, 1) ok
+A2 (Z5)^4   | random 40 n                          | digit-0 characters             |MM|=  9 |perp|= 25 Z0=10 maxperpZ=13 maxZ=17 T=  44.833 T_MM=   7.680 U=  44.833 view_excl=False iv=(35.9, 25) ok
+A2 (Z5)^4   | random 40 n                          | generators                     |MM|=  4 |perp|=  1 Z0=10 maxperpZ=10 maxZ=17 T=  44.833 T_MM=   0.000 U=  44.833 view_excl=False iv=(30.9, 625) ok
+A2 (Z5)^4   | random 40 n                          | 30 random                      |MM|= 30 |perp|=  1 Z0=10 maxperpZ=10 maxZ=17 T=  44.833 T_MM=   4.366 U=  39.900 view_excl=False iv=(18.2, 625) ok
+A2 (Z5)^4   | random 40 n                          | whole dual                     |MM|=625 |perp|=  1 Z0=10 maxperpZ=10 maxZ=17 T=  44.833 T_MM=  44.833 U=  10.000 view_excl=False iv=(22.8, 625) ok
+A2 (Z5)^4   | empty subtree n==7 mod 25            | trivial                        |MM|=  1 |perp|=625 Z0= 0 maxperpZ=40 maxZ=40 T= 168.960 T_MM=   7.680 U= 168.960 view_excl=False iv=(40.0, 1) ok
+A2 (Z5)^4   | empty subtree n==7 mod 25            | digit-0 characters             |MM|=  9 |perp|= 25 Z0= 0 maxperpZ=40 maxZ=40 T= 168.960 T_MM=   7.680 U= 168.960 view_excl=False iv=(52.0, 25) ok
+A2 (Z5)^4   | empty subtree n==7 mod 25            | generators                     |MM|=  4 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=40 T= 168.960 T_MM=   0.000 U= 168.960 view_excl=True iv=(44.0, 625) ok
+A2 (Z5)^4   | empty subtree n==7 mod 25            | 30 random                      |MM|= 30 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=40 T= 168.960 T_MM=  16.960 U= 147.500 view_excl=True iv=(0.0, 625) ok
+A2 (Z5)^4   | empty subtree n==7 mod 25            | whole dual                     |MM|=625 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ=40 T= 168.960 T_MM= 168.960 U=   0.000 view_excl=True iv=(12.0, 625) ok
+A3 (12,)    | t0 |E|= 2 |P|= 6 | |MM|=  4 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 3 T=   4.574 T_MM=   2.155 U=   3.419 view_excl=True iv=(2.0, 12) ok
+A3 (12,)    | t1 |E|= 2 |P|= 3 | |MM|= 11 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 1 T=   1.552 T_MM=   1.466 U=   0.109 view_excl=True iv=(0.6, 12) ok
+A3 (12,)    | t2 |E|= 4 |P|= 1 | |MM|= 10 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 1 T=   1.694 T_MM=   1.527 U=   0.083 view_excl=True iv=(0.3, 12) ok
+A3 (12,)    | t3 |E|= 3 |P|= 4 | |MM|=  9 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 3 T=   3.266 T_MM=   1.987 U=   0.321 view_excl=True iv=(2.2, 12) ok
+A3 (6, 4)   | t0 |E|= 2 |P|= 1 | |MM|= 11 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 1 T=   1.266 T_MM=   0.693 U=   0.427 view_excl=True iv=(1.1, 24) ok
+A3 (6, 4)   | t1 |E|= 8 |P|= 1 | |MM|= 22 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 1 T=   2.320 T_MM=   2.236 U=   0.083 view_excl=True iv=(0.0, 24) ok
+A3 (6, 4)   | t2 |E|= 8 |P|= 2 | |MM|=  1 |perp|=  6 Z0= 0 maxperpZ= 1 maxZ= 2 T=   3.099 T_MM=   0.167 U=   2.766 view_excl=False iv=(4.2, 4) ok
+A3 (6, 4)   | t3 |E|= 6 |P|= 4 | |MM|=  4 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 3 T=   4.164 T_MM=   0.212 U=   3.926 view_excl=True iv=(1.7, 24) ok
+A3 (2, 2, 2, 3)| t0 |E|= 4 |P|= 8 | |MM|= 22 |perp|=  1 Z0= 3 maxperpZ= 3 maxZ= 3 T=   3.793 T_MM=   3.626 U=   3.000 view_excl=False iv=(5.0, 24) ok
+A3 (2, 2, 2, 3)| t1 |E|= 5 |P|=10 | |MM|= 13 |perp|=  1 Z0= 2 maxperpZ= 2 maxZ= 5 T=   7.491 T_MM=   5.324 U=   3.584 view_excl=False iv=(3.1, 24) ok
+A3 (2, 2, 2, 3)| t2 |E|= 1 |P|= 3 | |MM|= 15 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 1 T=   1.563 T_MM=   0.959 U=   0.541 view_excl=True iv=(3.3, 24) ok
+A3 (2, 2, 2, 3)| t3 |E|= 3 |P|= 3 | |MM|=  0 |perp|= 24 Z0= 0 maxperpZ= 1 maxZ= 1 T=   2.438 T_MM=   0.000 U=   2.438 view_excl=False iv=(6.3, 1) ok
+A3 (8, 3)   | t0 |E|= 5 |P|=10 | |MM|= 23 |perp|=  1 Z0= 2 maxperpZ= 2 maxZ= 5 T=   7.842 T_MM=   7.456 U=   2.520 view_excl=False iv=(2.6, 24) ok
+A3 (8, 3)   | t1 |E|= 8 |P|= 2 | |MM|=  6 |perp|=  1 Z0= 1 maxperpZ= 1 maxZ= 2 T=   2.519 T_MM=   0.438 U=   2.248 view_excl=False iv=(1.0, 24) ok
+A3 (8, 3)   | t2 |E|= 8 |P|= 5 | |MM|= 21 |perp|=  1 Z0= 3 maxperpZ= 3 maxZ= 4 T=   6.484 T_MM=   5.619 U=   3.449 view_excl=False iv=(3.3, 24) ok
+A3 (8, 3)   | t3 |E|= 7 |P|= 1 | |MM|= 14 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 1 T=   2.296 T_MM=   1.304 U=   0.923 view_excl=True iv=(1.1, 24) ok
+A3 (7, 7)   | t0 |E|=12 |P|=10 | |MM|= 44 |perp|=  1 Z0= 3 maxperpZ= 3 maxZ= 5 T=   9.278 T_MM=   6.111 U=   3.299 view_excl=False iv=(4.2, 49) ok
+A3 (7, 7)   | t1 |E|=14 |P|= 1 | |MM|=  5 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 1 T=   3.074 T_MM=   0.304 U=   2.624 view_excl=True iv=(0.0, 49) ok
+A3 (7, 7)   | t2 |E|=10 |P|= 7 | |MM|= 15 |perp|=  1 Z0= 2 maxperpZ= 2 maxZ= 4 T=   7.226 T_MM=   2.217 U=   5.323 view_excl=False iv=(4.0, 49) ok
+A3 (7, 7)   | t3 |E|=16 |P|= 4 | |MM|= 17 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 4 T=   6.881 T_MM=   2.422 U=   3.779 view_excl=True iv=(1.4, 49) ok
+A3 (9, 2)   | t0 |E|= 1 |P|= 8 | |MM|= 14 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 2 T=   2.973 T_MM=   2.235 U=   0.879 view_excl=True iv=(3.1, 18) ok
+A3 (9, 2)   | t1 |E|= 2 |P|= 7 | |MM|=  8 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 2 T=   3.172 T_MM=   1.753 U=   2.030 view_excl=True iv=(1.4, 18) ok
+A3 (9, 2)   | t2 |E|= 1 |P|= 6 | |MM|=  7 |perp|=  1 Z0= 1 maxperpZ= 1 maxZ= 1 T=   2.141 T_MM=   0.999 U=   1.853 view_excl=False iv=(2.4, 18) ok
+A3 (9, 2)   | t3 |E|= 4 |P|= 2 | |MM|=  1 |perp|=  1 Z0= 0 maxperpZ= 0 maxZ= 2 T=   2.000 T_MM=   0.000 U=   2.000 view_excl=True iv=(1.4, 18) ok
+PART A: cases 66, cases with a violation 0
+PART C 2 n with pi(n) notin E      : main=0.384 Z0=0 max_v Z_v=2 | termwise U=9.649 | conjugate-pair sizes U=6.219 | level-block sizes U=1.344 | one aggregate block U=0.768
+PART C 40 n in an empty subtree    : main=7.680 Z0=0 max_v Z_v=40 | termwise U=302.756 | conjugate-pair sizes U=196.237 | level-block sizes U=38.400 | one aggregate block U=15.360
+PART B: exhaustive cases 741364, certificates U<1: 78474, violations/counterexamples: 0

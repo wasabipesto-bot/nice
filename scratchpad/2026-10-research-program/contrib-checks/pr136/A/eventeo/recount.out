@@ -1,0 +1,11 @@
+theorems parsed: 44 decide +kernel occurrences: 44
+digits certified: 308 failures: 0 non-dummy rows with false antecedent: 0
+lifts needing a hit per (i,s): {6: 44}
+collision types (high, low): {('cu', 'cu'): 128, ('sq', 'sq'): 132, ('cu', 'sq'): 33, ('sq', 'cu'): 15}
+small model i 15 s 1 g4 digits 6 g7 digits 1
+small model i 15 s -1 g4 digits 6 g7 digits 1
+small model i 16 s 1 g4 digits 6 g7 digits 1
+small model i 16 s -1 g4 digits 6 g7 digits 1
+small model i 17 s 1 g4 digits 6 g7 digits 1
+small model i 17 s -1 g4 digits 6 g7 digits 1
+small model 4..17: lift list complete and seven-root unique

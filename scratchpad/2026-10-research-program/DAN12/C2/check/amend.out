@@ -1,0 +1,19 @@
+Lemma 2b (b): 2760 (G, E, P, MM, K) cases, violations 0; (c): violations 0; (a): max |attained - sum|c||S|| = 1.33e-15
+Lemma 4 b=3 d=2: OA strength d: True; |E cap array| = 2 (claimed >= (b-1)(b-2) = 2); bound avg M >= 2/3^2 = 2.222e-01
+Lemma 4 b=3 d=3: OA strength d: True; |E cap array| = 2 (claimed >= (b-1)(b-2) = 2); bound avg M >= 2/3^3 = 7.407e-02
+Lemma 4 b=5 d=2: OA strength d: True; |E cap array| = 12 (claimed >= (b-1)(b-2) = 12); bound avg M >= 12/5^2 = 4.800e-01
+Lemma 4 b=5 d=3: OA strength d: True; |E cap array| = 12 (claimed >= (b-1)(b-2) = 12); bound avg M >= 12/5^3 = 9.600e-02
+Lemma 4 b=5 d=4: OA strength d: True; |E cap array| = 72 (claimed >= (b-1)(b-2) = 12); bound avg M >= 72/5^4 = 1.152e-01
+Lemma 4 b=5 d=5: OA strength d: True; |E cap array| = 72 (claimed >= (b-1)(b-2) = 12); bound avg M >= 72/5^5 = 2.304e-02
+Lemma 4 b=7 d=2: OA strength d: True; |E cap array| = 30 (claimed >= (b-1)(b-2) = 30); bound avg M >= 30/7^2 = 6.122e-01
+Lemma 4 b=7 d=3: OA strength d: True; |E cap array| = 30 (claimed >= (b-1)(b-2) = 30); bound avg M >= 30/7^3 = 8.746e-02
+Lemma 4 b=7 d=4: OA strength d: True; |E cap array| = 30 (claimed >= (b-1)(b-2) = 30); bound avg M >= 30/7^4 = 1.249e-02
+Lemma 4 b=7 d=5: OA strength d: True; |E cap array| = 450 (claimed >= (b-1)(b-2) = 30); bound avg M >= 450/7^5 = 2.677e-02
+Lemma 4 b=7 d=6: OA strength d: True; |E cap array| = 3600 (claimed >= (b-1)(b-2) = 30); bound avg M >= 3600/7^6 = 3.060e-02
+Lemma 4 b=7 d=7: OA strength d: True; |E cap array| = 3600 (claimed >= (b-1)(b-2) = 30); bound avg M >= 3600/7^7 = 4.371e-03
+Lemma 4 b=4 d=2: OA strength d: True; |E cap array| = 6 (claimed >= 6)
+Lemma 4 b=4 d=3: OA strength d: True; |E cap array| = 12 (claimed >= 6)
+Lemma 4 b=4 d=4: OA strength d: True; |E cap array| = 12 (claimed >= 6)
+Lemma 4 tightness b=5, order 4 (q^2, q pairwise): min avg = 0.28571 = 2/7; bound for d=4: 12/625 = 0.01920; holds: True
+angle G b=12 I: |P|=186 nice=0 V_CS=10^5.44 V_pair=25.5222 rank=n/a k_min=6 V_k={1: 61.34, 2: 24.39, 3: 5.812, 4: 2.256, 5: 1.196, 6: 0.4338, 7: 0.1366, 8: 0.03729}
+angle G b=12 A: |P|=33 nice=0 V_CS=10^5.06 V_pair=0.0000 rank=n/a k_min=2 V_k={1: 5.672, 2: 0.9176, 3: 0.207, 4: 0.02864, 5: 0.004526, 6: 0.0005508, 7: 7.267e-05, 8: 4.047e-06}
