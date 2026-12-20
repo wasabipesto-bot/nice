@@ -1,0 +1,20 @@
+x=7560090 J=1816 (0.0010P) K=472513 (0.2500P) g=4 s=4  even Q=4 t=-4 gcdQA=1 yodd ROW s=4
+x=7560094 J=472507 (0.2500P) K=1185 (0.0006P) g=4 s=4  even Q=4 t=4 gcdQA=1 yodd ROW s=4
+x=7560096 J=708758 (0.3750P) K=1804 (0.0010P) g=8 s=16  even Q=1 t=8 gcdQA=1 yeven
+x=7774300 J=721578 (0.3818P) K=786049 (0.4159P) g=8 s=10429008  even Q=2 t=8 gcdQA=1 yeven ROW
+x=8477890 J=1000235 (0.5292P) K=2299 (0.0012P) g=4 s=7718164  K8 even Q=2 t=-6 gcdQA=1 yodd
+x=9905680 J=555085 (0.2937P) K=22784 (0.0121P) g=8 s=1713664  even Q=1 t=-16 gcdQA=1 yeven
+x=12774596 J=37467 (0.0198P) K=685265 (0.3626P) g=8 s=1713664  even Q=1 t=16 gcdQA=1 yeven
+x=14905976 J=892 (0.0005P) K=658070 (0.3482P) g=8 s=10429008  even Q=2 t=-8 gcdQA=1 yeven ROW
+x=15120180 J=472504 (0.2500P) K=472512 (0.2500P) g=8 s=16  even Q=1 t=-8 gcdQA=1 yeven
+x=15120182 J=1890021 (1.0000P) K=1890030 (1.0000P) g=4 s=4  K8 even Q=2 t=-2 gcdQA=1 yodd s=4
+--- longest end per class (fraction of P):
+  K8                                       1.00000  (end 1890030 at x=15120182)
+  even Q=2 t=8                             0.41589  (end 786049 at x=7774300)
+  even Q=1 t=8                             0.37500  (end 708758 at x=7560096)
+  even Q=1 t=16                            0.36257  (end 685265 at x=12774596)
+  even Q=2 t=-8                            0.34818  (end 658070 at x=14905976)
+  even Q=1 t=-16                           0.29369  (end 555085 at x=9905680)
+  even Q=4 t=-4                            0.25000  (end 472513 at x=7560090)
+  even Q=1 t=-8                            0.25000  (end 472512 at x=15120180)
+  even Q=4 t=4                             0.25000  (end 472507 at x=7560094)
