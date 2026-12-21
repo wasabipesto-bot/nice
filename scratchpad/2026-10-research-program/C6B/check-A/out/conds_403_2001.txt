@@ -1,0 +1,9 @@
+k=601 | A2: j=197 x=0.496 bound/b=0.90000 loss=106.32 fails=[] | A1: j=197 x=0.496 bound/b=0.80000 loss=94.34 fails=[]
+k=801 | A2: j=265 x=1.250 bound/b=0.90000 loss=54.28 fails=[] | A1: j=265 x=1.250 bound/b=0.80000 loss=37.44 fails=[]
+k=1001 | A2: j=329 x=0.197 bound/b=0.90000 loss=263.11 fails=[] | A1: j=329 x=0.197 bound/b=0.80000 loss=237.73 fails=[]
+k=1201 | A2: j=397 x=0.496 bound/b=0.90000 loss=106.32 fails=[] | A1: j=397 x=0.496 bound/b=0.80000 loss=94.34 fails=[]
+k=1401 | A2: j=465 x=1.250 bound/b=0.90000 loss=54.28 fails=[] | A1: j=465 x=1.250 bound/b=0.80000 loss=37.44 fails=[]
+k=1601 | A2: j=529 x=0.197 bound/b=0.90000 loss=263.11 fails=[] | A1: j=529 x=0.197 bound/b=0.80000 loss=237.73 fails=[]
+k=1801 | A2: j=597 x=0.496 bound/b=0.90000 loss=106.32 fails=[] | A1: j=597 x=0.496 bound/b=0.80000 loss=94.34 fails=[]
+k=2001 | A2: j=665 x=1.250 bound/b=0.90000 loss=54.28 fails=[] | A1: j=665 x=1.250 bound/b=0.80000 loss=37.44 fails=[]
+worst over k>=31 (loss, k): {'A1': (237.72918154277002, 1541), 'A2': (263.10868081159566, 1541), 'A1f': (237.72918154277002, 1541)}

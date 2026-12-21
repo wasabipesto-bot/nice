@@ -1,0 +1,18 @@
+start 2026-12-21T18:17:07Z module Check157
+free: total 15 avail 14
+f601000aaa09abdc3e364dea4499d6e6d7bc160c8d75c61dfebf9318673bd006  mine/Check157.lean
+'Lumen.Mixed.c12_46r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.c12_45r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.c12_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.finite' depends on axioms: [propext, Quot.sound]
+mine/Check157.lean:13:14: error(lean.unknownIdentifier): Unknown constant `Lumen.Mixed.table`
+'Lumen.FourThree.c12_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.FourThree.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.audit137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.audit139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check157.from_r10_46r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check157.from_r10_45r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check157.from_r10_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 4.2 s, peak RSS 6.41 GiB (6720396 KiB), exit 1
+rc 1 end 2026-12-21T18:17:11Z

@@ -1,0 +1,88 @@
+{
+ "tag": "S19",
+ "kind": "S",
+ "params": "k=19 j=6 gam=6 Gam=-2 q=3 j0=1 t=0 opp=False m=320 s=296 E=94720 V=307 o=10135 J=2 e0=1217 e2=296 lam=(1, -4, 3) L=104858 a=163111 c=198063 d=19174",
+ "steps": {
+  "1_build_n": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.054,
+   "carry_iterations": 0,
+   "len_n": 104858,
+   "len_n_is_L": true,
+   "n_bits": 1992291,
+   "n_sha256": "f7a18f1407641c5a0473ef84bd1c4d2737b9f55a70fbc2e56d245126e5a6b137",
+   "n_checked_against_make_n": true
+  },
+  "2a_square": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.054,
+   "len_n2": 209715
+  },
+  "2b_square_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.064
+  },
+  "3_square_formulas_vs_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.064,
+   "used": 184112,
+   "used_exterior": 184112,
+   "mismatches": 0,
+   "used_per_part": [
+    91168,
+    92944
+   ],
+   "first_mismatch": null
+  },
+  "2c_cube_and_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.065,
+   "chunks": 8,
+   "len_n3": 314573,
+   "len_sum": 524288,
+   "in_I_b": true,
+   "top_digit_nonzero": true
+  },
+  "2d_cube_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.065
+  },
+  "3_cube_formulas_vs_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.065,
+   "used": 268176,
+   "used_exterior": 169792,
+   "mismatches": 0,
+   "used_per_part": [
+    86728,
+    89392,
+    92056
+   ],
+   "first_mismatch": null
+  },
+  "4_counts": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.065,
+   "b": 524288,
+   "L": 104858,
+   "D": 345686,
+   "D_over_b": 0.6593437194824219,
+   "exterior_positions": 419430,
+   "exterior_distinct": 297826,
+   "exterior_over_positions": 0.710073194573588,
+   "exterior_over_b": 0.5680580139160156,
+   "used_positions": 452288,
+   "used_over_b": 0.8626708984375,
+   "used_exterior_positions": 353904,
+   "G_formula_set": 337182,
+   "G_over_b": 0.6431236267089844,
+   "G_over_used": 0.7455028654308758,
+   "Gext_formula_set": 290425,
+   "Gext_over_exterior_positions": 0.6924278187063395,
+   "Gext_over_b": 0.5539417266845703,
+   "true_distinct_at_used": 337182,
+   "true_distinct_at_used_exterior": 290425,
+   "mismatches_total": 0
+  }
+ }
+}

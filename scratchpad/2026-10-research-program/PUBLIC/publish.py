@@ -113,7 +113,8 @@ COPY = [
     ("ADVISOR/2026-12-14-c12smooth-tests", "ADVISOR/2026-12-14-c12smooth-tests"),   # ev/ raw outputs excluded
     ("ADVISOR/2026-12-14-c12smooth2-tests", "ADVISOR/2026-12-14-c12smooth2-tests"),   # ev/ raw outputs excluded
     ("L7/2026-12-14-arxiv-2601.11376.md", "L7/2026-12-14-arxiv-2601.11376.md"),
-    ("C6A", "C6A"),   # __pycache__ and binaries skipped
+    ("C6A", "C6A"),
+    ("C6B", "C6B"), ("AGENDA/line-a-test", "AGENDA/line-a-test"),   # __pycache__ and binaries skipped
     ("F6A", "F6A"),   # without scratch-6a-snapshot, BRIEF-LEG.md, ar-work, ct-work: EXCLUDE_PREFIXES
     ("C6T", "C6T"), ("C6S", "C6S"),   # conjecture 6 witnesses at k = 11, 14, 15 (C6W.4) and the earlier search; all small
     ("F5B", "F5B"),   # conj5b with AUDIT.md and audit/
@@ -195,7 +196,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.54", "C12.55", "C12.56", "C12.57", "C12.58", "C12.59", "C12.60", "C12.61", "C12.62", "C12.63", "C12.64", "C12.65", "C12.66", "C12.67", "C12.68", "C12.69", "C12.70", "C12.71", "C12.72", "C12.73", "C3.1", "C10.2", "C10.3", "C10.4", "C10.5", "C10.6", "C10.7", "C12.74", "C12.75", "C12.76", "C12.77", "F12S.9", "F12S.10", "F12S.11", "F12S.12", "F12S.13", "F12S.14", "CMP.1", "TB.1", "AG.1", "F12S.1", "F12S.2", "F12S.3", "F12S.4", "F12S.5", "F12S.6", "F12S.7", "F12S.8", "C12.55a", "C12.55b", "C12.55c", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.54", "C12.55", "C12.56", "C12.57", "C12.58", "C12.59", "C12.60", "C12.61", "C12.62", "C12.63", "C12.64", "C12.65", "C12.66", "C12.67", "C12.68", "C12.69", "C12.70", "C12.71", "C12.72", "C12.73", "C3.1", "C10.2", "C10.3", "C10.4", "C10.5", "C10.6", "C10.7", "C12.74", "C12.75", "C12.76", "C12.77", "F12S.9", "F12S.10", "F12S.11", "F12S.12", "F12S.13", "F12S.14", "CMP.1", "TB.1", "AG.1", "C6B.1", "C6B.2", "TB.2", "F12S.1", "F12S.2", "F12S.3", "F12S.4", "F12S.5", "F12S.6", "F12S.7", "F12S.8", "C12.55a", "C12.55b", "C12.55c", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -231,8 +232,9 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F12S/BRIEF-DESIGN.md", "F12S/BRIEF-LEG.md", "F12S/BRIEF-C43.md", "F12S/sketch/",   # design briefs, sketches with sorry
                     "F12S/l0c-work/", "F12S/l0d-work/", "F12S/l0e-work/", "F12S/c43-l0b-work/", "F12S/c57e-work/",   # provers' work directories
                     "F12S/audit7-work/", "F12S/audit8-work/", "F12S/audit9-work/", "F12S/audit10-work/",   # the INT7–INT10 auditors' evidence
-                    "PUSH24/XII6/run2/sample1pct/",   # in progress (AGENDA/ is not copied except the files listed in COPY)
                     "contrib-checks/pr132/B/elines_hits.txt",
+                    "contrib-checks/pr157/B/keys_rows_bits.txt",   # raw output, 1.4 MB
+                    "PUSH24/XII6/run2/sample1pct/run1_lines.txt.gz",   # the first run's extracted lines (raw)
                     "contrib-checks/pr138/B/certify591.out", "contrib-checks/pr138/B/upper.out",   # raw outputs, 1.9 MB, 2.1 MB
                     "contrib-checks/pr144/B/out/e20k.out", "contrib-checks/pr144/B/out/keyw.txt",   # raw outputs, 1.8 MB, 2.9 MB
                     "contrib-checks/pr144/B/out/r20k.out", "contrib-checks/pr144/B/out/cov_all2.txt",   # raw outputs, 1.8 MB, 1.1 MB   # 3.8 MB raw hit list (referee B, pull request 132)

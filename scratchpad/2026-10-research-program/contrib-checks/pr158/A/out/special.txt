@@ -1,0 +1,10 @@
+odd squares mod 2^m, m=3..20: checked
+a=3 b=8 v=1 h=1: first labels [(4, 0)]; next square label uniform on multiples of 4: True; Pr(E2|class)=0 = 0.0000 <= 1-2^(4-h)/b = 0 : True; <= 1-2/b: True
+a=4 b=16 v=1 h=2: first labels [(4, 8)]; next square label uniform on multiples of 2: True; Pr(E2|class)=1/2 = 0.5000 <= 1-2^(4-h)/b = 3/4 : True; <= 1-2/b: True
+a=5 b=32 v=2 h=1: first labels [(16, 0)]; next square label uniform on multiples of 4: True; Pr(E2|class)=3/4 = 0.7500 <= 1-2^(4-h)/b = 3/4 : True; <= 1-2/b: True
+a=6 b=64 v=2 h=2: first labels [(16, 0)]; next square label uniform on multiples of 2: True; Pr(E2|class)=15/16 = 0.9375 <= 1-2^(4-h)/b = 15/16 : True; <= 1-2/b: True
+a=7 b=128 v=3 h=1: first labels [(64, 0)]; next square label uniform on multiples of 4: True; Pr(E2|class)=29/32 = 0.9062 <= 1-2^(4-h)/b = 15/16 : True; <= 1-2/b: True
+a=8 b=256 v=3 h=2: first labels [(64, 0)]; next square label uniform on multiples of 2: True; Pr(E2|class)=125/128 = 0.9766 <= 1-2^(4-h)/b = 63/64 : True; <= 1-2/b: True
+a=9 b=512 v=4 h=1: first labels [(256, 0)]; next square label uniform on multiples of 4: True; Pr(E2|class)=125/128 = 0.9766 <= 1-2^(4-h)/b = 63/64 : True; <= 1-2/b: True
+a=10 b=1024 v=4 h=2: first labels [(256, 0)]; next square label uniform on multiples of 2: True; Pr(E2|class)=509/512 = 0.9941 <= 1-2^(4-h)/b = 255/256 : True; <= 1-2/b: True
+a=11 b=2048 v=5 h=1: first labels [(1024, 0)]; next square label uniform on multiples of 4: True; Pr(E2|class)=509/512 = 0.9941 <= 1-2^(4-h)/b = 255/256 : True; <= 1-2/b: True

@@ -1,0 +1,33 @@
+== 1. asymptotic exponents (in B) of sqrt(U Q d), worst case in each row ==
+row1 (o=0, w<=s/2): x = 7/8, M-exponent of sqrt(UQd) = 35/38, cost exponent (no masks) = 73/38 = 2 - 3/38; claimed delta = 1/16; slack for 2^b = 5/304 = 0.016447; notes use 1/100: OK (margin 49/7600)
+row2 (any o, w<=s/3): x = 11/12, M-exponent of sqrt(UQd) = 55/57, cost exponent (no masks) = 112/57 = 2 - 2/57; claimed delta = 1/40; slack for 2^b = 23/2280 = 0.010088; notes use 1/100: OK (margin 1/11400)
+
+== 2. finite-b check of the two displayed bounds (exact integer exponents of b), 7 <= b <= 1500 ==
+checked 3283238 (b,o,w) cases, violations 0
+
+== 3. where 2^b <= M^(slack) with M = B^(19/20): the threshold b0 (float, margin 1e-9 relative) ==
+notes' 1/100: 2^b <= M^slack holds for ln b >= about 729.6286111157319
+row1 true slack 5/304: 2^b <= M^slack holds for ln b >= about 443.61419555836494
+row2 true slack 23/2280: 2^b <= M^slack holds for ln b >= about 723.2840144973343
+
+== 4. base 64 ==
+L=13 s=6 e=1 B=b^s=68719476736 (2^36) U=4398046511104 B^(19/20)=2^171/5=1.9734e+10
+uniform model for T_6(64) (bottoms y<B with 12 distinct low digits of y^2,y^3): 2.2892e+10; recorded T_k/model at k=1..4 is 0.8730-0.8742 (AGENDA/check-B/out_composite.txt) -> T_6 ~ 2.0008e+10
+X range [b^(L-s-1), b^(L-s)) = 4.3293e+12 prefixes; same model for 12 distinct top digits: 1.4422e+12
+o=0 w=3: d=b^2=4096 N=1073741824 Q=262144 T=16777216; work per (y,triple) >= 6.711e+07; (v,a) classes 258048; per y without any mask factor >= 1.732e+13 vs brute force per y = |X| <= 4.398e+12
+o=0 w=2: d=b^2=4096 N=1073741824 Q=4096 T=2097152; work per (y,triple) >= 8.389e+06; (v,a) classes 258048; per y without any mask factor >= 2.165e+12 vs brute force per y = |X| <= 4.398e+12
+o=0 w=1: d=b^1=64 N=68719476736 Q=64 T=2097152; work per (y,triple) >= 8.389e+06; (v,a) classes 4032; per y without any mask factor >= 3.382e+10 vs brute force per y = |X| <= 4.398e+12
+o=2 w=2: d=b^3=262144 N=16777216 Q=4096 T=262144; work per (y,triple) >= 1.049e+06; (v,a) classes 16515072; per y without any mask factor >= 1.732e+13 vs brute force per y = |X| <= 4.398e+12
+
+== 5. the kill criterion of angle F (ADVISOR/2026-12-12-subexp.md): b = 40, s = 4, w = 1, o = 0 ==
+L=8 s=4 e=0 d=40 N=64000 Q=40 T=1600: runs per (y, a) >= NQ/T = 1600; per y over the 40 values of a (one mask, one residue v): >= 64000; the criterion asks for an amortised run cost below Q = 40 per low residue
+
+== 6. base 64: output term Z_w of the SHORTENED test (uniform model, as CUBE/conj4_accounting.py) ==
+w=0: log10 Z_w ~ 19.54
+w=1: log10 Z_w ~ 19.34
+w=2: log10 Z_w ~ 19.14
+w=3: log10 Z_w ~ 18.93
+w=4: log10 Z_w ~ 18.73
+w=5: log10 Z_w ~ 18.52
+w=6: log10 Z_w ~ 18.32
+record: base-64 search made 1.7e19 pair tests in all (log10 19.23); 1.3e16 survivors (BX.3)

@@ -1,0 +1,24 @@
+row1: 35/38+1/100 = 1769/1900 < 15/16 True  margin 49/7600
+row2: 55/57+1/100 = 5557/5700 < 39/40 True  margin 1/11400
+(7/8)(20/19)= 35/38  (11/12)(20/19)= 55/57
+asymptotic threshold ln b >= 20000 ln2/19 = 729.6286111157318  -> b >= 10^316.9
+100 ratio (19/2000)(s/b) lnb/ln2 ~ 0.31558316901429945
+300 ratio (19/2000)(s/b) lnb/ln2 ~ 0.9467495070428984
+316 ratio (19/2000)(s/b) lnb/ln2 ~ 0.9972428140851863
+317 ratio (19/2000)(s/b) lnb/ln2 ~ 1.0003986457753293
+318 ratio (19/2000)(s/b) lnb/ln2 ~ 1.0035544774654723
+400 ratio (19/2000)(s/b) lnb/ln2 ~ 1.2623326760571978
+b=64 o=0 w=3: L=13 s=6 e=1 B=6.872e+10 U=4.398e+12 B^0.95=1.973e+10 d=4096 N=1.074e+09 Q=262144 sqrt(NQ)=1.678e+07 sqrt(UQd)=6.872e+10 2^b*b*sqrt(UQd)=8.113e+31
+b=64 o=0 w=6: L=13 s=6 e=1 B=6.872e+10 U=4.398e+12 B^0.95=1.973e+10 d=16777216 N=2.621e+05 Q=68719476736 sqrt(NQ)=1.342e+08 sqrt(UQd)=2.252e+15 2^b*b*sqrt(UQd)=2.658e+36
+dense row-1 method/brute ratio crosses 1 between b=999999999999999983222784 and b=1258925411794171442757632
+b=64 log10(method/brute per y, dense, row 1) = 7.5
+b=100 log10(method/brute per y, dense, row 1) = 12.3
+b=200 log10(method/brute per y, dense, row 1) = 29.1
+b=1000 log10(method/brute per y, dense, row 1) = 187.8
+b=10000 log10(method/brute per y, dense, row 1) = 2500.3
+b=1e+06 log10(method/brute per y, dense, row 1) = 226036.3
+b=1e+12 log10(method/brute per y, dense, row 1) = 151029995676.3
+b=1e+24 log10(method/brute per y, dense, row 1) = 1029995663981199491072.0
+b=1e+25 log10(method/brute per y, dense, row 1) = -114700043360186593705984.0
+b=1e+30 log10(method/brute per y, dense, row 1) = -73970004336018699783489191936.0
+masks as <=2s-subsets: dense row-1 method/brute crosses 1 between b=2e+17 and b=2.51e+17

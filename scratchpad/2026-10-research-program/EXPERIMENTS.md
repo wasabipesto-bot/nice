@@ -5,6 +5,84 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C6B.1 Designed roots, Theorem A2: for every odd k ≥ 21 an explicit root in base 2^k with at least 9b/10 − 311·b^(2/3) distinct digits (ours; written, checked twice; NOT in Lean) (2026-12-21 16:30–18:20 UTC; `C6B/`, `AGENDA/LINE-A-STEP1.md`, `AGENDA/line-a-test/`)
+
+- **Statement:** for every odd k ≥ 21, b = 2^k, the canonical three-lane member (ℓ₀ = 1, phases (⌊56p/180⌋, ⌊68p/180⌋)) is an
+  explicit n ∈ I_b, computable in O(b·k²) bit operations, with D(n) ≥ 9b/10 − 311·b^(2/3); the sharper explicit bound
+  D(n) ≥ (9/10)b − 30b/m − (326/3)s − (6 + 9/(4(1 − τ)))m² − 14.5m + 2.6 is Lemma 8(b) of Part 2.
+- **Against the record:** it improves the written (5/6 − o(1))·b of C6A. Conjecture 6 itself was already settled (C6R.4).
+- **Limits:** the bound is numerically vacuous at small k: it says something from about k = 26 and exceeds 5/6 only from
+  about k = 37. For the canonical member D(n)/b swings between about 0.70 and 0.80 at k = 21 to 29 (exact). The exact
+  value 0.8526 at k = 29 belongs to a tuned member of the design (another j, optimised phases), not to the theorem's member.
+  Even k is not treated. That 9/10 is the ceiling of this skeleton is an argument at model level, not a theorem.
+- **Trust:** a written proof in two parts (`C6B/PROOF-PART1.md`, `C6B/PROOF-PART2.md`) by two provers of this program; two
+  independent AI checkers, both "PROVED AS STATED" for both theorems: A line by line against `C6A/PROOF.md`, every constant
+  recomputed for odd k from 21 to 2001, n rebuilt from the text at k = 21, 23; B from the foundations, n rebuilt from the text
+  alone, exact digits at k = 21 to 29, side conditions for odd k to 4001. NOT in Lean; not read by a person. Two slips of
+  notation in Part 2 (κ₀, κ₂ name two things; one unused table row) are noted by the checkers and not yet corrected in the
+  proof file.
+- **Design and evidence:** line A of the research agenda (AG.1). The agenda's first table (13/15 for unequal lane counts)
+  was a model's error, withdrawn the same day; step 1 (`AGENDA/LINE-A-STEP1.md`) found the three-lane members; the kill
+  tests compared the digit formulas with exact big-integer digits at k = 25, 27, 29 (`AGENDA/line-a-test/RESULT.md`:
+  1,229,690,374 used positions of the members, zero mismatches) before any proof was written.
+
+## C6B.2 Designed roots, Theorem A1: for every odd k ≥ 25 an explicit root in base 2^k whose exterior digits take at least 4b/5 − 281·b^(2/3) distinct values (ours; written, checked twice; NOT in Lean) (2026-12-21 16:30–18:20 UTC; `C6B/`, `AGENDA/LINE-A-STEP1.md`, `AGENDA/line-a-test/`)
+
+- **Statement:** for every odd k ≥ 25, b = 2^k, the canonical three-lane member with ℓ₀ = −1 (phases (⌊53p/180⌋, ⌊67p/180⌋))
+  is an n ∈ I_b with at least 4b/5 − 281·b^(2/3) distinct digit values among its exterior positions (every position of n²
+  and n³ except the cube positions [L, 2L)); the sharper count 4E − 54s − 2o − 3m − 3 is in the text.
+- **Against the record:** the first explicit object of the kind conjecture 3 asks about (exterior distinct up to o(b)
+  defects). It proves nothing about conjecture 3: one root, with o(b) defects, where the conjecture asks for
+  e^(−0.85b)·|A_b| roots with every exterior letter distinct.
+- **Limits:** vacuous at small k; the first inequality also holds at k = 21 and 23 (checker B), the theorem is stated from 25;
+  even k not treated.
+- **Trust:** a written proof in two parts (`C6B/PROOF-PART1.md`, `C6B/PROOF-PART2.md`) by two provers of this program; two
+  independent AI checkers, both "PROVED AS STATED" for both theorems: A line by line against `C6A/PROOF.md`, every constant
+  recomputed for odd k from 21 to 2001, n rebuilt from the text at k = 21, 23; B from the foundations, n rebuilt from the text
+  alone, exact digits at k = 21 to 29, side conditions for odd k to 4001. NOT in Lean; not read by a person. Two slips of
+  notation in Part 2 (κ₀, κ₂ name two things; one unused table row) are noted by the checkers and not yet corrected in the
+  proof file.
+- **Design and evidence:** line A of the research agenda (AG.1). The agenda's first table (13/15 for unequal lane counts)
+  was a model's error, withdrawn the same day; step 1 (`AGENDA/LINE-A-STEP1.md`) found the three-lane members; the kill
+  tests compared the digit formulas with exact big-integer digits at k = 25, 27, 29 (`AGENDA/line-a-test/RESULT.md`:
+  1,229,690,374 used positions of the members, zero mismatches) before any proof was written.
+
+## TB.2 The tree bound in Lean for primes; in writing for every prime power and asymptotically for every base (contributed by Lumen; problem P1) (2026-12-21; pull request 158, `contrib/lumen/tail-tree/`; checks `contrib-checks/pr158/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-21b.md`; Lean compiles `contrib-checks/compile-2026-12-21/REPORT.md`)
+
+- **Lean (prime b):** `Lumen.Tail.prime_tree`, `prime_nice`, `level_one`: for every prime b ≥ 3 and k ≥ 1, T_1 = b − 2 and
+  T_k ≤ (b − 2)·∏_{i=1}^{k−1}(b ∸ 2i), and #{n ∈ I b : n nice} ≤ (b − 2)·∏_{i=1}^{L−1}(b − 2i); compiled unmodified against
+  Dan's pinned `Basic`, the three standard axioms; the statements are P1 as posed (and slightly more).
+- **Written, checked by two referees ("PROVED AS STATED"):** for every prime power b = p^a and 1 ≤ k ≤ b/2,
+  T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i), the first factor exact (it answers TB.1's open question for prime powers,
+  2^m included); for every base, T_L ≤ b^L·e^(−c·b + O(1)), c = ½(0.4 + 0.6·ln 0.6), as an asymptotic statement: the error
+  constant is not given (about 1.4·10⁴ along the notes' route, measured peak about 89), so it is below the main term only
+  for large b.
+- **Open:** the exact product bound for composite bases that are not prime powers. Conjecture 2 is unchanged.
+
+## C12.86 Conjecture 12, the contributor's generated Lean files for pull requests 138 and 140 and the accepted-key list of pull request 144, in the repository and checked (contributed by Lumen) (2026-12-21; pull request 157, `contrib/lumen/generated-lean/`; checks `contrib-checks/pr157/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-21b.md`; Lean compiles `contrib-checks/compile-2026-12-21/REPORT.md`)
+
+- **What:** the generated files (`MixedLedger.lean`, `OddCert.lean` and three others) are hash-matched to the original build
+  scripts of pull requests 138 and 140, statement-identical to the package's own (the same 591 bases and digits; independent
+  witnesses), and compiled: all 19 files of the two pull requests, exit 0, the three standard axioms; the ledger 127.7 s and
+  9.15 GiB. `passed.txt` (45,382 keys of pull request 144) is confirmed by two independent exact covering tests; it is a
+  strict subset of the 45,526 keys that referee B of 144 found.
+- **Effect:** the qualifications of C12.82, C12.83 and C12.85 about missing generated files are lifted. The Lean package
+  keeps the generated files it was audited with (F12S.14). The covering argument of 144 remains written and computed; about
+  12,000 keys stay uncovered. This is not a Lean proof of conjecture 12.
+
+## C4.2 Conjecture 4, a dense-list relative with a shortened window can be listed at cost poly(b)·(1 + M^(2−δ) + Z), δ = 1/16 and 1/40, asymptotically (contributed by Lumen; PROVED AS STATED in writing by both referees; no saving at any computable base) (2026-12-21; pull request 155, `contrib/lumen/window-list/`; checks `contrib-checks/pr155/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-21b.md`; Lean compiles `contrib-checks/compile-2026-12-21/REPORT.md`)
+
+- **Statement (B's):** with Dan's `JoinPasses` restricted to a window of w cube digits at positions L + o, …, L + o + w − 1
+  (everything else kept), for (o = 0, w ≤ s/2, δ = 1/16) and (any o, w ≤ s/3, δ = 1/40) there are a deterministic program and
+  constants C, k such that for every b and all lists with Dan's `JoinInput` and M ≥ B^(19/20), the passing pairs are listed
+  at cost ≤ C·b^k·(1 + M^(2−δ) + Z).
+- **Referees:** A and B: "PROVED AS STATED" (in writing). B's own implementation agreed with a brute-force join on 415
+  instances at bases 2 to 34 (431,443,610 pairs).
+- **Caveats:** the factor 2^b is absorbed into M^(1/100) only for ln b above about 730, so there is no saving at any
+  computable base; there is no RAM program, the cost is a written argument; at base 64 it would cost far more than the
+  search's present join. No conflict with C4.1. `ListWindow.lean` compiled (arithmetic lemmas only).
+- **For the conjectures:** 2 and 4 stay open. It closes line E of the agenda (AG.1) with a negative answer for the search.
+
 ## TB.1 An upper bound on the number of nice numbers in a prime base: the digit tree has at most (b − 2)·∏(b − 2i) nodes at depth k (ours; written, re-proved by one referee; not in Lean) (2026-12-21 07:43–08:17 UTC; `AGENDA/AGENDA-2026-12-21.md` line B (i), `AGENDA/CHECK-B.md`, `AGENDA/check-B/`, `AGENDA/treecount.py`, `AGENDA/probe_out_tree.txt`)
 
 - **Statement (the referee's, which the record carries):** "For every prime b ≥ 3 and every 1 ≤ k ≤ (b + 1)/2:
@@ -23,13 +101,13 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Size:** the bound is above |I_b| (vacuous) at every prime 5 ≤ b ≤ 53 with b ≢ 1 (mod 5), and below it at every such
   prime from 59 to 400 and at 1009 (and for all large b). The exponent is 4.7 % of the heuristic one.
 - **Trust:** a three-line proof by the agenda's designer, re-proved by one independent referee ("PROVED, WITH A NARROWER
-  STATEMENT"); exact counts at the primes 7 to 37 never exceed it, and no node at a prime base has more than b − 2i
-  children; not in Lean (asked for: problem P1 of `OPEN.md`). New to our record: earlier entries have lower bounds
-  on the same tree only (W1 of `PUSH24/III/NOTES.md`, C6E.1).
-- **Not proved for composite b or b = 2^m:** the per-node step fails, first at b = 10 (the node r = 82 has 8 children
-  against 6) and, among powers of two, at b = 16 (r = 6 has 16 children against 14). Observation: the total bound
-  T_k ≤ (b − 2)·∏(b − 2i) held in every count made (every composite b ≤ 36 and b = 39, 40, 45, 49, 64, at every depth
-  computed). Open question: does it hold for every b?
+  STATEMENT"); exact counts at the primes 7 to 37 never exceed it. In Lean for primes since TB.2 (contributed, compiled
+  against Dan's pinned definitions). New to our record when written: earlier entries have lower bounds on the same tree
+  only (W1 of `PUSH24/III/NOTES.md`, C6E.1).
+- **Other bases:** the per-node step fails for some composite b (first at b = 10; among powers of two at b = 16), yet
+  the bound holds for every prime power b = p^a, even with first factor b − p^⌊a/2⌋ − 1 (TB.2, written, checked twice), and
+  for every base asymptotically, T_L ≤ b^L·e^(−c·b + O(1)) (TB.2). Open: the exact product bound for composite bases that
+  are not prime powers; it held in every count made (every composite b ≤ 36 and b = 39, 40, 45, 49, 64).
 - **Data (observation):** T_k divided by the uniform model b^k·∏_{j<2k}(1 − j/b) stays between 0.90 and 1.02 at every depth
   computed for the primes 11 to 37 (to full depth at 11, 13, 17, 19, 23).
 
@@ -41,9 +119,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **The search at bases 60 to 100:** no line here moves it (measured ceilings on the join ×1.18, ×1.36, ×1.99; CEIL.1,
   BX.2a). Every line is for the mathematics.
 - **The lines, ranked, each with a kill criterion fixed in advance:** A, designed roots (the tiling of the alphabet in the
-  block-reset construction of conjecture 6; ours, in progress); B, the two ends as theorems (the bound TB.1 and a tail law;
-  posed as P1–P3); C, single labels by the product method (posed as P4); D, no further congruence (posed as P6); E, a
-  benchmark for the dense-list claim of issue 153 (only when it delivers).
+  block-reset construction of conjecture 6; ours): A1 and A2 are proved in writing and checked twice (C6B.2, C6B.1); A3 is not
+  pursued (its bar 0.97 is not met); B, the two ends as theorems (TB.1; in Lean for primes and in writing for prime powers,
+  TB.2; the tail law posed as P2–P3); C, single labels by the product method (posed as P4); D, no further congruence (posed
+  as P6); E, the dense-list claim of issue 153: closed by C4.2 with a negative answer for the search.
 - **Line A's probe is a MODEL** (`AGENDA/lanepack.c`, a model of §7(a) of `C6A/PROOF.md`): it reproduces 5/6 at the canonical
   member; the value 13/15 it reported for other lane counts is WRONG and was withdrawn by the designer the same day
   (step 1 of line A, `AGENDA/LINE-A-STEP1.md`: unequal lane counts contradict a congruence the model lacked, and no member
@@ -66,8 +145,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   and `c12_45r` are DERIVED in Lean from the six other hypotheses `c12_64`, `c12_65b` (rebuilt from `c12_65o`),
   `c12_67`, `c12_68`, `c12_69`, `c12_63i`, which remain hypotheses; they are not proved outright.
 - **Two generated files are ours:** `F12S/conj12s/Generated/MixedLedger.lean` and `F12S/conj12s/Generated/OddCert.lean`, from the referees' own
-  generators (referee A of 138 and of 140), which reproduce them byte for byte; the contributor's generated files are
-  not in the repository, and the request to add them stays open. The ledger file takes about 135 s to compile and
+  generators (referee A of 138 and of 140), which reproduce them byte for byte; the contributor's own generated files,
+  added to the repository afterwards and compiled, are statement-identical (C12.86). The ledger file takes about 135 s to compile and
   9.4 GiB.
 - **Build:** full rebuild from empty, 140 of 140 files, no `sorry`, 54 of 54 axiom lines exactly [propext,
   Classical.choice, Quot.sound] (integrator 06:05:53–06:43:18 UTC; the auditor's own rebuild 06:45:50–07:04:45 UTC).
@@ -180,9 +259,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   the accounting reproduced exactly: 57,471 keys, 58,557,904 rows in keys; on 100 random keys A's own implementation
   accepts 78, against the claimed rate 79.0 %). B: the written reduction "PROVED AS STATED"; the computation
   "CONFIRMED IN KIND" by an own exact program, which accepts 45,526 keys against the claimed 45,382.
-- **Limits:** the list of accepted keys (`passed.txt`) is not in the repository, so membership was not checked key by
-  key; about 12,000 keys (12,089 claimed) fail and stay with the original certificate. Lean proves only the step
-  identities and two integer arc lemmas. No field of the package is discharged. This is not a Lean proof of conjecture 12.
+- **Limits:** the list of accepted keys (`passed.txt`, 45,382 keys) is in the repository and confirmed by two independent
+  exact covering tests (C12.86); about 12,000 keys (12,089 claimed) fail and stay with the original certificate. The covering
+  argument is written and computed; Lean proves only the step identities and two integer arc lemmas. No field of the
+  package is discharged. This is not a Lean proof of conjecture 12.
 
 ## C12.84 Conjecture 12, units with cube-root congruences have no long end for 65 ≤ H ≤ 231 (|Z| = 1) or 65 ≤ H ≤ 159 (|Z| = 2) (`Lumen.UnitPairs.wide`, `no_long`; contributed by Lumen; PROVED IN LEAN AS STATED); the field `c12_65b` follows from the narrower `Ordinary` (2026-12-21; pull request 142, `contrib/lumen/unit-pairs/`; checks `contrib-checks/pr142/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-21a.md`)
 
@@ -205,10 +285,9 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Referees:** A: "PROVED AS STATED (in Lean, assuming the six field types), with one qualification on what was
   compiled". B: "PROVED, WITH THE GAP FILLED": the reduction to 24 digits is complete; no long end among all 19,131,875
   digits at j = 14; the 24 listed digits short at j = 14 to 19 exactly and by certified repeats up to j = 300.
-- **Qualification:** the generated `OddCert.lean` (made by the contributed `odd.py`, which referees do not run) is not in
-  the pull request. Both referees filled it independently: A compiled the contribution on top of an `OddCert.lean` from
-  its own generator; B proved twelve own certificates for every j ≥ 14 by exact polynomial inequalities. The contributor's
-  own file was not compiled; the contributor was asked to add the generated files.
+- **Generated certificates:** the proof imports a generated `OddCert.lean`. The contributor's file is in the repository and
+  compiled (C12.86); the package keeps the file of its audit, from referee A's own generator; referee B proved twelve own
+  certificates for every j ≥ 14 by exact polynomial inequalities.
 - **Use:** integrated into the Lean package and audited in round INT10 (F12S.14; `Remaining11`, 20 hypotheses). This is not a Lean proof of conjecture 12.
 
 ## C12.82 Conjecture 12, the mixed rows 2^i·3^j left in the package: `c12_46r`, `c12_45r` (and `c12_46`) in Lean from six recorded results (`Lumen.Mixed`; contributed by Lumen; PROVED IN LEAN, given the six; one qualification) (2026-12-21; pull request 138, `contrib/lumen/mixed-list/`; checks `contrib-checks/pr138/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-21a.md`)
@@ -219,17 +298,21 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Referees:** A: "PROVED AS STATED (in Lean, given the six field types)", with one qualification. B: "PROVED AS STATED
   (conditional on the six fields), as far as B can judge without compiling": the reduction is complete, and B's own exact
   digits give a certified repeat at both ends for every candidate digit at all 591 bases and in a sample of the upper row.
-- **Qualification:** the finite part imports a generated `MixedLedger.lean` that is not in the pull request (made by the
-  contributed `generate.py`, which referees do not run). A compiled the ten contributed files unmodified on top of a
-  ledger from its own certificate finder, every certificate checked by `decide +kernel`; the contributor's ledger was not
-  compiled; the contributor was asked to add the generated files.
+- **Generated ledger:** the finite part imports a generated `MixedLedger.lean`. The contributor's file is in the repository
+  and compiled (C12.86); the package keeps the file of its audit, made by referee A's own certificate finder (every
+  certificate checked by `decide +kernel`), which is statement-identical to the contributor's.
 - **Against the record:** C12.45 and C12.46 state more (digit-level end bounds); this gives the no-nice conclusions only.
 - **Use:** integrated into the Lean package and audited in round INT10 (F12S.14; `Remaining11`, 20 hypotheses). This is not a Lean proof of conjecture 12.
 
-## C12.81 Conjecture 12, PREPARATION of a second run of the exact computation 1,000,001 ≤ b ≤ 16,000,000 (b mod 5 ≠ 1) with an independent program: program `c12x.c` version 4 reviewed and a cluster package built and tested; NOT RUN (2026-12-20 14:53–21:40 UTC; the M4 and eventeo; `PUSH24/XII6/run2/`: `DESIGN.md`, `IMPLEMENTATION.md`, `REVIEW.md`, `REVIEW-V2.md`, `REVIEW-V3.md` (with "Version 4"), `PUSH24/XII6/run2/anvil2/README.md`, `PUSH24/XII6/run2/anvil2/NOTES.md`)
+## C12.81 Conjecture 12, a second program for the exact computation 1,000,001 ≤ b ≤ 16,000,000 (b mod 5 ≠ 1): `c12x.c` version 4 reviewed and a cluster package built and tested; not run on the cluster; a 1 % sample run, agreeing at every base (2026-12-20 14:53–21:40 UTC and 2026-12-21; the M4 and eventeo; `PUSH24/XII6/run2/`: `DESIGN.md`, `IMPLEMENTATION.md`, `REVIEW.md`, `REVIEW-V2.md`, `REVIEW-V3.md` (with "Version 4"), `PUSH24/XII6/run2/anvil2/README.md`, `PUSH24/XII6/run2/anvil2/NOTES.md`, `PUSH24/XII6/run2/sample1pct/`)
 
-- **Status: prepared; NOT RUN.** Nothing was submitted to the cluster; whether it runs is the user's decision. Nothing about
-  conjecture 12 changes: below 16,000,000 the record still rests on the one run of C12.44.
+- **Status:** not run on the cluster (the user's decision: no defect is known in the first program). Instead the second program was run on a 1 % sample of 121,712 bases (120,000 random, stratified over the range, plus 1,712 near
+  the top where the first run recorded a pair or word line) on our own machine and agrees with the first run at every
+  one: nice = 0 in both, 6,770 low-end lines identical, 68 words with the same verdict, 67 first-run words excluded by the
+  second program's length rule, no failure. It is not a second full run: everything below 16,000,000 still rests on one
+  full run; a defect of the first run affecting more than about one base in 25,000 would very likely have shown. The
+  machine restarted once during the run (a power cut); the run was resumed and lost nothing
+  (`PUSH24/XII6/run2/sample1pct/RESULT.md`, `compare_final.txt`).
 - **Why:** everything below 16,000,000 rests on one run of one program (`bridge.c`, C12.44). The design's finding about that
   run: `bridge.c` uses no classification theorem (Theorem L is not used); the completeness of its sieve rests on the
   correctness of the digit closed forms and of the inversion, and on the pigeonhole step max(K(a), J(c)) ≥ ⌈L/2⌉.
@@ -842,7 +925,9 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Since** (2026-12-20 15:26 UTC): the derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.9; 99 files, seven audits): `conj12_of_remaining7 : Remaining7 → Niceness.conj12` derives Dan's statement, imported unchanged, from 26 recorded results taken as hypotheses, with twelve statements proved there (Proposition V; the reduction [C12]; C12.56; C12.57; C12.70; XII16 Theorem L₀ with Proposition L′; the assemblies C12.59 and C12.63; C12.55's statement, from C12.62 and C12.63 (i) in place of C12.54 (a), (b); C12.55a; C12.65 (a), discharged by contributed Lean (pull request 130 on top of 124, `Denominator` of 126, and 128) checked by two AI referees and an independent audit of the integration, read by no person; the endpoints x = 0 and x = m); this is not a Lean proof of conjecture 12 [superseded 2026-12-20 17:35 UTC: now 25 hypotheses, two narrowed, 14 statements proved, eight audits (F12S.11)]. By the designer's assessment (`F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 26 hypotheses **12 are written mathematics that could enter Lean only after two layers that do not exist** (the projection framework of XII15, and certified interval evaluation of the sinc/π ledgers): C12.55b, C12.55c, C12.45, C12.39, C12.62, C12.63 (i), C12.64, C12.67, C12.68, C12.69, C12.32, C12.34; and **14 contain computations a kernel cannot replay**: C12.65 (b), C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.37, C12.41, C12.58, C12.35, C12.40, C12.38, C12.46.
 - **Since** (2026-12-20 17:35 UTC): the derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.11; 105 files, eight audits): `conj12_of_remaining9 : Remaining9 → Niceness.conj12` derives Dan's statement, imported unchanged, from 25 recorded results taken as hypotheses, two of them narrowed (C12.45 only for 3 ≤ i ≤ 10; C12.46 only at its 194 bases with i ≤ 10 or m < 10⁹), with 14 statements proved there; `c12_55f` (C12.55b) is NOT proved, it is no longer used; `c12_43L0_holds` and `c12_55n_holds` stay proved but are no longer used by the main theorem; this is not a Lean proof of conjecture 12 [superseded 2026-12-20 19:08 UTC: now 23 hypotheses, two narrowed, 16 statements proved, nine audits (F12S.12)]. By the designers' assessment (`F12S/DESIGN-ROUND5.md` §2.4 and `F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 25 hypotheses **11 are written mathematics** (in Round 5's ranking: C12.45 for 3 ≤ i ≤ 10, C12.62, C12.69, C12.64, C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34), each more than eight legs away and, for ranks 4 to 10, needing a certified evaluator, and **14 contain computations a kernel cannot replay** (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.37, C12.65 (b), C12.41, C12.58, C12.35, C12.40, C12.38, C12.46 as narrowed).
 - **Since** (2026-12-20 19:08 UTC): the derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.12; 118 files, nine audits): `conj12_of_remaining10 : Remaining10 → Niceness.conj12` derives Dan's statement, imported unchanged, from 23 recorded results taken as hypotheses, two of them narrowed (C12.45 only for 3 ≤ i ≤ 10; C12.46 only at its 194 bases with i ≤ 10 or m < 10⁹), with 16 statements proved there; `c12_37` and `c12_58` are DERIVED in Lean from six other hypotheses, which remain hypotheses; they are not proved outright; `c12_55f` (C12.55b) is NOT proved, it is no longer used; this is not a Lean proof of conjecture 12. `c12_37` and `c12_58` are DERIVED in Lean from six other hypotheses, which remain hypotheses; they are not proved outright. The written part and computation of C12.37 and the certifier run of C12.58 are no longer inputs of the main theorem; they remain an independent second route outside the package. By the designers' assessment (`F12S/DESIGN-ROUND5.md` §2.4 and `F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 23 hypotheses **11 are written mathematics** (in Round 5's ranking: C12.45 for 3 ≤ i ≤ 10, C12.62, C12.69, C12.64, C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34), each more than eight legs away and, for ranks 4 to 10, needing a certified evaluator, and **12 contain computations a kernel cannot replay** (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.65 (b), C12.41, C12.35, C12.40, C12.38, C12.46 as narrowed).
-- **Since** (2026-12-20 21:36 UTC), to the weakest-inputs paragraph (item (i), which still names the single run C12.44): a reviewed second program and a tested cluster package for a full second run below 16,000,000 exist (C12.81); it has not been run.
+- **Since** (2026-12-21), to the weakest-inputs paragraph (item (i)): below 16,000,000 the record rests on one full run (C12.44);
+  bases re-run by an independent program: 355 + 121,712 (the latter a 1 % sample by the second program of C12.81, all
+  agreeing; not a second full run).
 - **Since** (2026-12-21 07:19 UTC): the derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.14; 140 files, ten audits): `conj12_of_remaining11 : Remaining11 → Niceness.conj12` derives Dan's statement, imported unchanged, from 20 recorded results taken as hypotheses, one of them narrowed (`c12_65o`, the ordinary part of C12.65 (b)), with 20 statements proved there; `c12_37`, `c12_58`, `c12_38`, `c12_46r` and `c12_45r` are DERIVED in Lean from six other hypotheses, which remain hypotheses; they are not proved outright; `c12_55f` (C12.55b) is NOT proved, it is no longer used; this is not a Lean proof of conjecture 12. The six are `c12_64`, `c12_65b` (rebuilt in Lean from `c12_65o`), `c12_67`, `c12_68`, `c12_69` and `c12_63i`. The written proofs and computations of the five derived rows are no longer inputs of the main theorem; they remain an independent second route outside the package. By the designers' assessment (`F12S/DESIGN-ROUND5.md` §2.4 and `F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 20 hypotheses **10 are written mathematics** (in Round 5's ranking: C12.62, C12.69, C12.64, C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34; ranks 4 to 12 each more than eight legs away, ranks 4 to 10 needing a certified evaluator) and **10 contain computations a kernel cannot replay** (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.65 (b) narrowed to its ordinary part, C12.41, C12.35, C12.40).
 
 ## C12.71 Conjecture 12, the residual triples at m = GP, G ∈ {3, 4, 8, 9}, in the gap: every residual digit has both ends below ⌈m/10⌉ (an exhaustive computation over 88,334,944 digits), and the hypothesis of C12.59 in the whole gap: a contributed proof with an exhaustive computation (Lumen, pull request 106), checked twice here, the computation re-run in full here (2026-12-19; `contrib/lumen/prime-residuals/`, `contrib-checks/pr106/`)
@@ -1705,7 +1790,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Since** (2026-12-19 12:44 UTC): one of the two pillars of C12.72 (conjecture 12 settled); it is a named weak input
   there (one cluster run with partial re-runs).
 - **Correction** (2026-12-20 03:39 UTC): [Correction 2026-12-20: the exact runs C12.1, C12.9 and C12.44 covered every base 2 ≤ b ≤ 16,000,000 with b mod 5 ≠ 1 and no other base was skipped; the bases b ≡ 1 (mod 5) are settled by Proposition V (`F12S/AUDIT-STATEMENTS.md`).]
-- **Since** (2026-12-20 21:36 UTC): a second run of this computation with an independent program is PREPARED, not run (C12.81, `PUSH24/XII6/run2/`: program `c12x.c` v4 reviewed over four versions, cluster package tested in a container); whether it runs is with the user. This entry is still the only full run.
+- **Since** (2026-12-21): a second, independent program (C12.81) re-ran a 1 % sample of 121,712 of these bases and agrees at
+  every one; it is not a second full run, and this entry remains the only full run.
 
 ## C12.43 Conjecture 12: no nice two-run number for every base with b − 1 ≥ 2·10¹⁷ that is not heavy-smooth (Corollary 12), with the walls for every divisor, Law B′, Theorem L and Theorem P (written, checked three times) (2026-12-16 05:39–09:08 UTC; ivory and eventeo; `PUSH24/XII16/`)
 

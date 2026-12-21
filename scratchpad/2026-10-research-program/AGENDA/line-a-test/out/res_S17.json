@@ -1,0 +1,86 @@
+{
+ "tag": "S17",
+ "kind": "S",
+ "params": "k=17 j=5 gam=6 Gam=-2 q=3 j0=1 t=0 opp=False m=160 s=133 E=21280 V=19 o=4932 J=1 e0=191 e2=134 lam=(1, -4, 3) L=26215 a=40777 c=49515 d=128013",
+ "steps": {
+  "1_build_n": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.038,
+   "carry_iterations": 0,
+   "len_n": 26215,
+   "len_n_is_L": true,
+   "n_bits": 445642,
+   "n_sha256": "a83db8318b4875c6666e3676593c808b3e01359fe8ab979aafe0154637b04c29",
+   "n_checked_against_make_n": true
+  },
+  "2a_square": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.038,
+   "len_n2": 52429
+  },
+  "2b_square_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.041
+  },
+  "3_square_formulas_vs_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.041,
+   "used": 40166,
+   "used_exterior": 40166,
+   "mismatches": 0,
+   "used_per_part": [
+    19684,
+    20482
+   ],
+   "first_mismatch": null
+  },
+  "2c_cube": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.041,
+   "len_n3": 78643,
+   "len_sum": 131072,
+   "in_I_b": true
+  },
+  "2d_cube_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.043
+  },
+  "3_cube_formulas_vs_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.043,
+   "used": 56658,
+   "used_exterior": 33947,
+   "mismatches": 0,
+   "used_per_part": [
+    17689,
+    18886,
+    20083
+   ],
+   "first_mismatch": null
+  },
+  "4_counts": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.043,
+   "b": 131072,
+   "L": 26215,
+   "D": 81019,
+   "D_over_b": 0.6181259155273438,
+   "exterior_positions": 104857,
+   "exterior_distinct": 67262,
+   "exterior_over_positions": 0.6414640891881324,
+   "exterior_over_b": 0.5131683349609375,
+   "used_positions": 96824,
+   "used_over_b": 0.73870849609375,
+   "used_exterior_positions": 74113,
+   "G_formula_set": 75790,
+   "G_over_b": 0.5782318115234375,
+   "G_over_used": 0.7827604726100966,
+   "Gext_formula_set": 63337,
+   "Gext_over_exterior_positions": 0.6040321580819592,
+   "Gext_over_b": 0.48322296142578125,
+   "true_distinct_at_used": 75790,
+   "true_distinct_at_used_exterior": 63337,
+   "mismatches_total": 0
+  }
+ }
+}

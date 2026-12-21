@@ -1,0 +1,10 @@
+k=29 j=9 gam=6 Gam=-2 q=3 j0=1 t=0 opp=False m=2560 s=41451 E=106114560 V=1331 o=1259620 J=1 e0=45446 e2=41453 lam=(1, -4, 3) L=107374183 a=157333003 c=199835283 d=1253272
+1_build_n {'seconds': 3.6, 'peak_rss_gb': 3.593, 'carry_iterations': 0, 'len_n': 107374183, 'len_n_is_L': True, 'n_bits': 3113851284, 'n_sha256': '3cfa5be790099801a84fee5fedefe41daea87d38c7c2a298bdb5946ba7b337c4', 'n_checked_against_make_n': False}
+2a_square {'seconds': 8.8, 'peak_rss_gb': 5.379, 'len_n2': 214748365}
+2b_square_digits {'seconds': 2.3, 'peak_rss_gb': 6.57}
+3_square_formulas_vs_digits {'seconds': 2.2, 'peak_rss_gb': 6.769, 'used': 211483002, 'used_exterior': 211483002, 'mismatches': 0, 'used_per_part': [105617148, 105865854], 'first_mismatch': None}
+2c_cube_and_digits {'seconds': 60.7, 'peak_rss_gb': 7.989, 'chunks': 8, 'len_n3': 322122547, 'len_sum': 536870912, 'in_I_b': True, 'top_digit_nonzero': True}
+2d_cube_digits {'seconds': 2.0, 'peak_rss_gb': 7.989}
+3_cube_formulas_vs_digits {'seconds': 4.4, 'peak_rss_gb': 7.989, 'used': 316105326, 'used_exterior': 209494985, 'mismatches': 0, 'used_per_part': [104995383, 105368442, 105741501], 'first_mismatch': None}
+4_counts {'seconds': 0.2, 'peak_rss_gb': 7.989, 'b': 536870912, 'L': 107374183, 'D': 455071843, 'D_over_b': 0.8476373609155416, 'exterior_positions': 429496729, 'exterior_distinct': 420960698, 'exterior_over_positions': 0.9801255040524418, 'exterior_over_b': 0.7841004021465778, 'used_positions': 527588328, 'used_over_b': 0.9827098399400711, 'used_exterior_positions': 420977987, 'G_formula_set': 454090140, 'G_over_b': 0.8458087965846062, 'G_over_used': 0.8606902690993573, 'Gext_formula_set': 420108910, 'Gext_over_exterior_positions': 0.9781422805667048, 'Gext_over_b': 0.7825138233602047, 'true_distinct_at_used': 454090140, 'true_distinct_at_used_exterior': 420108910, 'mismatches_total': 0}
+total seconds 84.3

@@ -1,0 +1,8 @@
+start 2026-12-21T18:17:35Z module ListWindow
+free: total 15 avail 14
+e1ec1510d829077c4e68408fc4c9272e894d0549bbac3630d2460145789fa29f  src/ListWindow.lean
+'Lumen.ListWindow.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ListWindow.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ListWindow.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 1.72 GiB (1805164 KiB), exit 0
+rc 0 end 2026-12-21T18:17:37Z

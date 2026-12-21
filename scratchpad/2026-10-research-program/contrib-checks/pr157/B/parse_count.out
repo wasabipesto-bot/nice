@@ -1,0 +1,12 @@
+lines 45382 (trailing newline True), well-formed 45382, malformed 0
+distinct keys 45382, duplicates 0
+sorted as in file: numeric True, lexicographic-string False
+own enumeration: keys 57471, keyed rows 58557904, bits 3301034928, skipped rows 1092528, all-ordinary rows incl. 8 at h=1,z=2: 59650440
+contributed keys absent from the enumeration: 0 []
+contributed keys: rows 46105184 (claim 46105184: True), bits 2617788768 (claim 2617788768: True)
+complement in enumeration: keys 12089 rows 12452720 bits 683246160 (claim 12089 / 12452720 / 683246160)
+per-key rows/bits vs PR144-B keyw.txt: keys there 57471, differing keys 0 []
+contributed keys via keyw.txt: rows 46105184 bits 2617788768
+PR144-B cover: keys 57471, accepted both directions 45526 (rows 46231280 bits 2624627280)
+contributed keys NOT accepted by stored PR144-B cover: 0
+accepted by PR144-B cover but not contributed: 144 (rows 126096 bits 6838512)

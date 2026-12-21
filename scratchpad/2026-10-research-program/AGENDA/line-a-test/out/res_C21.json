@@ -1,0 +1,88 @@
+{
+ "tag": "C21",
+ "kind": "C6A",
+ "params": "k=21 j=7 m=640 s=609 E=389760 V=179 o=29668 J=1 v0=174987 v2=174808 delta=1010 L=419431 a=93207 c=163112 d=1150634",
+ "steps": {
+  "1_build_n": {
+   "seconds": 0.1,
+   "peak_rss_gb": 0.099,
+   "carry_iterations": 0,
+   "len_n": 419431,
+   "len_n_is_L": true,
+   "n_bits": 8808035,
+   "n_sha256": "d30ec909e9e62239137af4c70a7a9b05cbc3f7b99e54bac805246d5ccea8ef20",
+   "n_checked_against_make_n": true
+  },
+  "2a_square": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.099,
+   "len_n2": 838861
+  },
+  "2b_square_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.14
+  },
+  "3_square_formulas_vs_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.166,
+   "used": 768557,
+   "used_exterior": 768557,
+   "mismatches": 0,
+   "used_per_part": [
+    382452,
+    386105
+   ],
+   "first_mismatch": null
+  },
+  "2c_cube_and_digits": {
+   "seconds": 0.1,
+   "peak_rss_gb": 0.177,
+   "chunks": 8,
+   "len_n3": 1258291,
+   "len_sum": 2097152,
+   "in_I_b": true,
+   "top_digit_nonzero": true
+  },
+  "2d_cube_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.177
+  },
+  "3_cube_formulas_vs_digits": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.177,
+   "used": 1136394,
+   "used_exterior": 729593,
+   "mismatches": 0,
+   "used_per_part": [
+    373317,
+    378798,
+    384279
+   ],
+   "first_mismatch": null
+  },
+  "4_counts": {
+   "seconds": 0.0,
+   "peak_rss_gb": 0.177,
+   "b": 2097152,
+   "L": 419431,
+   "D": 1381441,
+   "D_over_b": 0.6587224006652832,
+   "exterior_positions": 1677721,
+   "exterior_distinct": 1187142,
+   "exterior_over_positions": 0.7075920251340956,
+   "exterior_over_b": 0.5660734176635742,
+   "used_positions": 1904951,
+   "used_over_b": 0.9083514213562012,
+   "used_exterior_positions": 1498150,
+   "G_formula_set": 1365565,
+   "G_over_b": 0.6511521339416504,
+   "G_over_used": 0.7168504596706162,
+   "Gext_formula_set": 1172968,
+   "Gext_over_exterior_positions": 0.6991436597622608,
+   "Gext_over_b": 0.5593147277832031,
+   "true_distinct_at_used": 1365565,
+   "true_distinct_at_used_exterior": 1172968,
+   "mismatches_total": 0
+  }
+ }
+}

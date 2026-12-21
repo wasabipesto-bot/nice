@@ -1,0 +1,10 @@
+start 2026-12-21T18:17:37Z module Check155
+free: total 15 avail 14
+f216aa858838ddb928a853a902a30ba0daceca02644deaa421eb6f874bfc0767  mine/Check155.lean
+'Lumen.ListWindow.cube' depends on axioms: [propext]
+'Lumen.ListWindow.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ListWindow.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ListWindow.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ListWindow.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.3 s, peak RSS 1.68 GiB (1760796 KiB), exit 0
+rc 0 end 2026-12-21T18:17:39Z

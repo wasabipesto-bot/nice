@@ -1,0 +1,22 @@
+k=21 j=5 m=160 s=2129 V=147 x=1.250 okA1=False okA2=True facts=True fails=['W2', 'W3'] A1/b=0.51953 A2/b=0.49402 c1=35.9 c2=52.0 tau=0.1879
+k=23 j=6 m=320 s=4751 V=115 x=1.575 okA1=False okA2=True facts=True fails=['W3'] A1/b=0.65672 A2/b=0.64060 c1=29.1 c2=52.7 tau=0.0939
+k=25 j=5 m=160 s=34078 V=115 x=0.496 okA1=True okA2=True facts=True fails=[] A1/b=0.52012 A2/b=0.59538 c1=90.3 c2=98.3 tau=0.1875
+k=27 j=6 m=320 s=76021 V=243 x=0.625 okA1=True okA2=True facts=True fails=[] A1/b=0.65690 A2/b=0.73819 c1=73.3 c2=82.8 tau=0.0938
+k=29 j=5 m=160 s=545259 V=83 x=0.197 okA1=True okA2=True facts=True fails=[] A1/b=0.52015 A2/b=0.60171 c1=227.4 c2=242.4 tau=0.1875
+k=31 j=6 m=320 s=1216348 V=51 x=0.248 okA1=True okA2=True facts=True fails=[] A1/b=0.65691 A2/b=0.74429 c1=184.6 c2=200.9 tau=0.0938
+k=33 j=9 m=2560 s=663224 V=819 x=1.250 okA1=True okA2=True facts=True fails=[] A1/b=0.78177 A2/b=0.87357 c1=37.3 c2=54.1 tau=0.0117
+k=35 j=10 m=5120 s=1334312 V=4915 x=1.575 okA1=True okA2=True facts=True fails=[] A1/b=0.79087 A2/b=0.88361 c1=29.7 c2=53.3 tau=0.0059
+k=37 j=9 m=2560 s=10611589 V=307 x=0.496 okA1=True okA2=True facts=True fails=[] A1/b=0.78177 A2/b=0.87950 c1=94.1 c2=105.8 tau=0.0117
+k=39 j=10 m=5120 s=21349007 V=1843 x=0.625 okA1=True okA2=True facts=True fails=[] A1/b=0.79087 A2/b=0.88953 c1=74.8 c2=85.8 tau=0.0059
+k=41 j=9 m=2560 s=169785425 V=2355 x=0.197 okA1=True okA2=True facts=True fails=[] A1/b=0.78177 A2/b=0.87987 c1=237.1 c2=261.8 tau=0.0117
+k=43 j=10 m=5120 s=341584117 V=3891 x=0.248 okA1=True okA2=True facts=True fails=[] A1/b=0.79087 A2/b=0.88990 c1=188.4 c2=208.6 tau=0.0059
+k=45 j=13 m=40960 s=171672862 V=29491 x=1.250 okA1=True okA2=True facts=True fails=[] A1/b=0.79886 A2/b=0.89834 c1=37.4 c2=54.3 tau=0.0007
+k=47 j=14 m=81920 s=343471554 V=45875 x=1.575 okA1=True okA2=True facts=True fails=[] A1/b=0.79943 A2/b=0.89898 c1=29.7 c2=53.3 tau=0.0004
+k=49 j=13 m=40960 s=2746765803 V=21299 x=0.496 okA1=True okA2=True facts=True fails=[] A1/b=0.79886 A2/b=0.89871 c1=94.3 c2=106.3 tau=0.0007
+k=51 j=14 m=81920 s=5495544872 V=78643 x=0.625 okA1=True okA2=True facts=True fails=[] A1/b=0.79943 A2/b=0.89934 c1=74.9 c2=86.0 tau=0.0004
+k=53 j=13 m=40960 s=43948252856 V=13107 x=0.197 okA1=True okA2=True facts=True fails=[] A1/b=0.79886 A2/b=0.89874 c1=237.7 c2=263.0 tau=0.0007
+k=55 j=14 m=81920 s=87928717967 V=29491 x=0.248 okA1=True okA2=True facts=True fails=[] A1/b=0.79943 A2/b=0.89937 c1=188.7 c2=209.1 tau=0.0004
+k=57 j=17 m=655360 s=43978451845 V=78643 x=1.250 okA1=True okA2=True facts=True fails=[] A1/b=0.79993 A2/b=0.89990 c1=37.4 c2=54.3 tau=0.0000
+k=59 j=18 m=1310720 s=87958916956 V=209715 x=1.575 okA1=True okA2=True facts=True fails=[] A1/b=0.79996 A2/b=0.89994 c1=29.7 c2=53.3 tau=0.0000
+k=61 j=17 m=655360 s=703655229521 V=602931 x=0.496 okA1=True okA2=True facts=True fails=[] A1/b=0.79993 A2/b=0.89992 c1=94.3 c2=106.3 tau=0.0000
+max over 31 <= k <= 2001 of (4b/5 - A1 bound)/b^(2/3) = 237.73, of (9b/10 - A2 bound)/b^(2/3) = 263.11

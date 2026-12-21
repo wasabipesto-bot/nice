@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-21 08:20 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-21 18:40 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -13,9 +13,8 @@ Updated 2026-12-21 08:20 UTC. To work on an item of section 2 or 3, first open a
 - **(b) Conjecture 12, exact computations: done to 16,000,000** (C12.44, 2026-12-16: every base ≤ 16,000,000 merged and
   verified, none nice; with the recorded theorems every base with b − 1 = P, 3P, 4P, 7P, 8P, 9P and the five power rows
   are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine agrees with the cluster run base by base at all
-  390,565 bases. A second full run with an independent program (C12.81, `PUSH24/XII6/run2/`) is prepared and will not be
-  run on the cluster; a random 1 % of the bases is being run with it on a local machine, as a search for a defect. Program:
-  `PUSH24/XII6/bridge.c`.
+  390,565 bases. A second program with no code in common (C12.81, `PUSH24/XII6/run2/`) re-ran a 1 % sample of 121,712
+  bases and agrees at every one; it is not a second full run. Program: `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count: done 2026-12-16 (C1.1: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.
 - **(d) Conjecture 12: settled on the record since 2026-12-19** (C12.72: the only nice two-run root in any base is 69 in
@@ -25,14 +24,11 @@ Updated 2026-12-21 08:20 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 20 named hypotheses, which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** **Claimed: output-sensitive listing on dense lists for a linear fraction of the window,
-  toward conjecture 2's reopening condition R2 and conjecture 4 (issue 153, the contributor Lumen, acknowledged 05:17 UTC).**
-  Under check: nothing. Open request: the contributor is asked to add the generated files of pull requests 138 and 140
-  to the repository (the package uses our own, made by the referees' generators).
-  Pull requests 46 to 152 are checked and recorded; every odd-numbered issue from 39 to 151 was delivered and is closed.
-  Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹ (`contrib-checks/pr88/CHECK-C.md`),
-  at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴ (`contrib-checks/pr72/CHECK-C.md`), and pull
-  request 60's analytic inputs (C12.45).
+- **(e) Claims and checks.** No claim is open. Under check: nothing. Pull requests 46 to 158 are checked and recorded;
+  every claim up to issue 156 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
+  (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
+  (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
 - **(f) Conjecture 12, the layer above Theorem S: done as far as Corollary 12** (`PUSH24/XII16/`, C12.43: no nice
   two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times). Nothing further is in
   progress on it here. Theorem S itself: `PUSH24/XII15/` (C12.42). [2026-12-18: carried down to 10¹⁴ by contributed
@@ -179,13 +175,12 @@ Updated 2026-12-21 08:20 UTC. To work on an item of section 2 or 3, first open a
 Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3; order = priority). Claim one as
 `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P7.
 
-- **(P1) The tree bound, in Lean.** For prime b ≥ 5 and 1 ≤ k ≤ (b − 1)/2: T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i). On the
-  pinned definitions: for prime b ≥ 5, #{n ∈ I b : n nice} ≤ (b − 2)·∏_{i=1}^{L−1}(b − 2i). Then the best such bound for
-  b = 2ᵏ (the square digit is 2-to-1 there and half the residues are even) and for general b. *Done:* the two Lean
-  theorems; the 2ᵏ and general forms in writing with exact counts at b = 32 (`PUSH24/III/out_tree_32.txt`). The prime
-  case is proved in writing (`EXPERIMENTS.md` TB.1; the referee's statement holds for prime b ≥ 3 and 1 ≤ k ≤ (b + 1)/2):
-  a Lean proof of it is asked for. Open question: for composite b and b = 2^m the per-node step fails (first at b = 10;
-  at b = 16 among powers of two), while the total bound held in every count made (`AGENDA/CHECK-B.md` §3).
+- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing).** TB.1 (ours, in writing) and TB.2
+  (contributed, pull request 158): for prime b the bound T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤
+  (b − 2)·∏_{i=1}^{L−1}(b − 2i) are proved in Lean on the pinned definitions; for every prime power b = p^a,
+  T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing; for every base, T_L ≤ b^L·e^(−c·b + O(1)) in writing, asymptotically.
+  *Still open:* the exact product bound for composite bases that are not prime powers (it held in every count made,
+  `AGENDA/CHECK-B.md` §3); an explicit constant in the every-base bound; the prime-power bound in Lean.
 - **(P2) The tail law.** T_k(b) = bᵏ·exp(b·G(2k/b) + o(b)) uniformly in k ≤ (b − 1)/2 for prime b; existence of a
   tail-nice residue for every prime b ≥ 5. Data and the handle: line B (ii), (iii) of the agenda. *Done:* a written
   proof. *Partial credit:* any exponent at k = L above −0.1195 from below (the greedy bound ∏(b − 4i − 1), valid off the
@@ -205,6 +200,11 @@ Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3;
 - **(P6) No further congruence.** For every admissible b ≥ b₀: an integer weighting w of the labels for which
   Σ_{digits of n², n³} w(d) is constant modulo some M on a class of A_b is of the form α + β·d with (b − 1)β ≡ 0;
   exact verification at 12 ≤ b ≤ 32.
+- **(P8) Designed roots in Lean.** Theorems A1 and A2 of `C6B/` (C6B.1, C6B.2: for odd k, explicit roots in base 2^k with
+  D(n) ≥ 9b/10 − 311·b^(2/3), and with at least 4b/5 − 281·b^(2/3) distinct exterior digits) in Lean, on the existing
+  packages `F6A/` and `F6X/` (the lane calculus of `C6A/` is there for the bound 3b/4). *Done:* the two theorems in Lean,
+  with the pinned D(n) of `F6A/conj6a/Check.lean`.
+- **(P9) Designed roots, even exponents.** The same two statements for even k (not treated in `C6B/`), or a reason they fail.
 - **(P7) Conjecture 1, rigidity sharp.** In Lean: C1.2 with the cutoffs L − 1 and 2L − 2 for every b ≥ 15 with 5 ∤ b
   (written by the referees of pull request 148, not formalised), and the list of bases where one more digit fails.
 
@@ -238,15 +238,15 @@ Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3;
     open rung: one pair-balanced root in every large base 2ᵏ; then the ratio of two adjacent single-label counts. P7.
   - 2: assessed and parked (C2.1). Reopening condition R1 now reads: an exact evaluation for about b simultaneous digit
     tests; C2.2 gives exact joint counts for a fixed number k of tests (δ ≤ 2^(−k)), and at base 64 nothing is saved
-    from 7 tests on. Dense lists: claimed (issue 153, item 1(e)).
+    from 7 tests on. Dense lists with a shortened window: C4.2, asymptotic only (no saving at any computable base).
   - 3: the open core is the exterior clause: the two digit trees produce 2L of the 4L exterior letters, and for the
-    other 2L there is no lower bound of any kind (not e^(−Cb)·|A_b| for any C, nor one root with all 4L exterior letters
-    distinct in a large base). The separation clause alone holds for prime powers b ≥ b₀ (C3.1, ineffective); the
+    other 2L there is no lower bound of any kind (not e^(−Cb)·|A_b| for any C); one explicit root in every base 2^k, k odd
+    ≥ 25, has at least 4b/5 − 281·b^(2/3) distinct exterior values (C6B.2), but not all 4L distinct. The separation clause alone holds for prime powers b ≥ b₀ (C3.1, ineffective); the
     Fourier certification of the middle falls below the requested rate in the uniform model (C3.2). P1–P3, P5 (iii).
   - 4: Hopcroft-hard for arbitrary lists; under the Orthogonal Vectors conjecture its relative with one fixed forbidden
-    set has no M^(2−δ) algorithm (C4.1), so an algorithm must use the forced digits or the lists' structure. Dense lists
-    are claimed (issue 153); a delivered method is priced against the record's benchmark (k certified digits per low
-    entry for less than b^⌈k/2⌉, `DEAD-ENDS.md` §1).
+    set has no M^(2−δ) algorithm (C4.1), so an algorithm must use the forced digits or the lists' structure. On dense lists
+    with a shortened window an asymptotic M^(2−δ) algorithm exists (C4.2, δ = 1/16 and 1/40), with no saving at any
+    computable base and far dearer than the present join at base 64.
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); on
   b = 2ᵏ the designed roots of `C6A/PROOF.md` (its Theorem 7.1) already give θ → 5/6, above 0.7793 there. Remaining:
   an explicit threshold for the contributed constants, any of them in Lean, constants above 0.6405 from an explicit

@@ -1,0 +1,8 @@
+k=25 A2 j=5 m=160 s=34078 V=115 E=5452480 o=1258404 L=6710887 c*=32 a=10439156 c=12676118 d=32745029
+  len(n)=6710887 (L=6710887) sha=08c8cf83adf2632f build 0.1s
+  len(n^2)=13421773 len(n^3)=20132659 sum=33554432 b=33554432 inIb=True (2L-1=13421773, 3L-2=20132659)
+  D=23675869 D/b=0.705596  exterior=19404931 ext/b=0.578312  (2.1s)
+  Lemma 5 formulas vs true digits: 0 mismatches in 25388110 used positions
+  Lemma 7(a) arc violations: {'T0': 0, 'T1': 0, 'T2': 0, 'S0': 0, 'S1': 0}
+  family sizes: {'T0': 4873154, 'T1': 5009466, 'T2': 5145778, 'S0': 5111700, 'S1': 5248012}
+  nonzero intersections: {'T1&S0': 2546894}

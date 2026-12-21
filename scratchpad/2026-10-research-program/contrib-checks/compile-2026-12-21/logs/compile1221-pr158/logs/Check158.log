@@ -1,0 +1,11 @@
+start 2026-12-21T18:17:31Z module Check158
+free: total 15 avail 14
+2960f4408569318db03cb329a7ccde9fc629318aecb8e1b6201eab0d5c21fff5  mine/Check158.lean
+'Lumen.Tail.prime_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.prime_nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.square_digit' depends on axioms: [propext]
+'Lumen.Tail.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 4.2 s, peak RSS 6.34 GiB (6644800 KiB), exit 0
+rc 0 end 2026-12-21T18:17:35Z
