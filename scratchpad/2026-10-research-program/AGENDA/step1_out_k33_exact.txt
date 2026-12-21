@@ -1,0 +1,24 @@
+### k=33 exact (lean), striped middle (1,-4,3), a=224/720 c=272/720 (the exact-fit phases 56U, 68U)
+# k=33 j=9 gam=6 Gam=-2 q=3 j0=1 t=0 m=2560 s=663224 E=1697853440 V=819 o=20133476 J=1 e0=665681 e2=663224 lam=(1, -4, 3) L=1717986919
+used total 8441515072 (0.98272 b)
+G 7609020167 G/b 0.885807 G/used 0.901381
+structural_exterior |S0+S1+T0+T2| 6755599664 /b 0.786455  (of 6755599664 used positions: 1.000000)
+exterior_conj3 used_positions 6735749319 distinct 6725873140 /b 0.782995 /(b-L) 0.978743
+seconds 40
+
+### k=33 exact (lean), striped middle (1,-4,3), a=220/720 c=270/720
+# k=33 j=9 gam=6 Gam=-2 q=3 j0=1 t=0 m=2560 s=663224 E=1697853440 V=819 o=20133476 J=1 e0=665681 e2=663224 lam=(1, -4, 3) L=1717986919
+used total 8441515072 (0.98272 b)
+G 7435587049 G/b 0.865616 G/used 0.880836
+structural_exterior |S0+S1+T0+T2| 6755599664 /b 0.786455  (of 6755599664 used positions: 1.000000)
+exterior_conj3 used_positions 6735749319 distinct 6723844083 /b 0.782758 /(b-L) 0.978448
+seconds 40
+
+### k=33 exact (lean), degenerate middle (-1,0,1), a=216/720 c=268/720
+# k=33 j=9 gam=6 Gam=-2 q=3 j0=1 t=0 m=2560 s=663224 E=1697853440 V=819 o=20133476 J=1 e0=665681 e2=663224 lam=(-1, 0, 1) L=1717986919
+used total 8441515072 (0.98272 b)
+G 6755600439 G/b 0.786455 G/used 0.800283
+structural_exterior |S0+S1+T0+T2| 6755599664 /b 0.786455  (of 6755599664 used positions: 1.000000)
+exterior_conj3 used_positions 6735749319 distinct 6715758294 /b 0.781817 /(b-L) 0.977271
+seconds 40
+

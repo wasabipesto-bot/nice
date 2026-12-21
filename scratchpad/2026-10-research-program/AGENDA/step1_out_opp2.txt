@@ -1,0 +1,16 @@
+### k=33 opposite-sign steps, (1,-4,3), toff=13, a=52U c=79U
+# k=33 j=9 gam=6 Gam=-2 q=3 j0=1 t=187 opp=True m=2560 s=663037 E=1697374720 V=479539 o=20612196 J=1 e0=663038 e2=-775579 lam=(1, -4, 3) L=1717986919 a=2481536659 c=3770026848 d=7406807591
+used T0 1679472721 T1 1685440054 T2 1691407387 S0 1689418276 S1 1693396498 total 8439134936 (0.98244 b)
+G 6891150719 G/b 0.802236 G/used 0.816571
+structural_exterior |S0+S1+T0+T2| 6753694882 /b 0.786234  (of 6753694882 used positions: 1.000000)
+exterior_conj3 used_positions 6733372549 distinct 6733372549 /b 0.783868 /(b-L) 0.979835
+middle_conj3 used_positions 1705762387 (of L = 1717986919) distinct 178197133 ; with a digit of the exterior set 242893997 (0.142396 of used middle positions)
+seconds 63
+
+  third 1 margin: 6(v0+v2) >= p                              ok 4.0
+  z >= 1 and h >= 1 (positive coefficients)                  ok 
+  steps: third 0 >= s, third 2 <= -s (all rows)              ok (663041, -767899, 663037)
+### big-integer test of the same kind of member at k=21 and 23 (opposite-sign steps, (1,-4,3))
+k=21 j=5 gam=6 Gam=-2 q=3 j0=1 t=11 opp=True m=160 s=2118 E=338880 V=1907 o=80548 J=1 e0=2120 e2=-3601 lam=(1, -4, 3) L=419431 a=605843 c=920416 d=1079821
+K1_cube=0 K1_square=0 len_n=419431 len_sum=2097152 in_I=True D=1401785 ext_positions=1677721 ext_distinct=1230305 mid_distinct=264084 mid_in_ext=212566 K2_cube_bad=0 K2_cube_used=902268 K2_square_bad=0 K2_square_used=639636 G=1328821 G_ext=1172092 fam_T0=281694 fam_T1=87673 fam_T2=319818 fam_S0=313464 fam_S1=326172
+D/b=0.66842 G/b=0.63363 ext_distinct/(b-L)=0.73332 ext_distinct/b=0.58666 G_ext/b=0.55890

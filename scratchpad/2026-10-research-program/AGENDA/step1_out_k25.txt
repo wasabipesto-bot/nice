@@ -1,0 +1,15 @@
+### k=25, three lanes, (1,-4,3), a=56U c=68U, j=5 (m=160) and j=9 (m=2560)
+# k=25 j=5 gam=6 Gam=-2 q=3 j0=1 t=0 m=160 s=34078 E=5452480 V=115 o=1258404 J=1 e0=34424 e2=34079 lam=(1, -4, 3) L=6710887
+used T0 4873154 T1 5009466 T2 5145778 S0 5111700 S1 5248012 total 25388110 (0.75662 b)
+distinct T0 4873154 T1 5009466 T2 5145778 S0 5111700 S1 5248012
+G 22841216 G/b 0.680721 G/used 0.899682
+structural_exterior |S0+S1+T0+T2| 20378644 /b 0.607331  (of 20378644 used positions: 1.000000)
+exterior_conj3 used_positions 19285409 distinct 18697393 /b 0.557226 /(b-L) 0.696532
+middle_conj3 used_positions 6102701 (of L = 6710887) distinct 6102701 ; with a digit of the exterior set 1958878 (0.320985 of used middle positions)
+# k=25 j=9 gam=6 Gam=-2 q=3 j0=1 t=0 m=2560 s=2590 E=6630400 V=1843 o=80484 J=1 e0=8120 e2=2591 lam=(1, -4, 3) L=6710887
+used T0 6560470 T1 6583780 T2 6607090 S0 6599320 S1 6614860 total 32965520 (0.98245 b)
+distinct T0 6560470 T1 6312536 T2 6607090 S0 6599320 S1 6614860
+G 23475833 G/b 0.699634 G/used 0.712133
+structural_exterior |S0+S1+T0+T2| 20949868 /b 0.624355  (of 26381740 used positions: 0.794105)
+exterior_conj3 used_positions 26302381 distinct 20903559 /b 0.622975 /(b-L) 0.778718
+middle_conj3 used_positions 6663139 (of L = 6710887) distinct 6370315 ; with a digit of the exterior set 3954654 (0.593512 of used middle positions)

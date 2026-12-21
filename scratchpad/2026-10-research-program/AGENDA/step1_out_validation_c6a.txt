@@ -1,0 +1,15 @@
+### validation against the record: canonical C6A member k=29 (m=640), k=27 (m=1280); record: G/b = 0.77351 and 0.75457
+# k=29 j=7 gam=9 Gam=-3 q=12 j0=1 t=0 opp=False m=640 s=155975 E=99824000 V=435 o=7550180 J=1 e0=161201 e2=155981 lam=(-2, 1, 1) L=107374183 a=23860929 c=41756626 d=470848505
+used T0 95612675 T1 97016450 T2 98420225 S0 97952300 S1 98888149 total 487889799 (0.90877 b)
+distinct T0 95612675 T1 97016450 T2 98420225 S0 97952300 S1 98888149
+G 415274146 G/b 0.773508 G/used 0.851164
+structural_exterior |S0+S1+T0+T2| 318257696 /b 0.592801  (of 390873349 used positions: 0.814222)
+exterior_conj3 used_positions 383747870 distinct 315610140 /b 0.587870 /(b-L) 0.734837
+middle_conj3 used_positions 104141929 (of L = 107374183) distinct 104141929 ; with a digit of the exterior set 4477923 (0.042998 of used middle positions)
+# k=27 j=8 gam=9 Gam=-3 q=12 j0=1 t=0 opp=False m=1280 s=20234 E=25899520 V=307 o=944023 J=2 e0=23921 e2=20237 lam=(-2, 1, 1) L=26843546 a=5965232 c=10439156 d=73044810
+used T0 25353202 T1 25535308 T2 25717414 S0 25656712 S1 25778115 total 128040751 (0.95398 b)
+distinct T0 25353202 T1 25535308 T2 25717414 S0 25656712 S1 25778115
+G 100824485 G/b 0.751201 G/used 0.787441
+structural_exterior |S0+S1+T0+T2| 82270324 /b 0.612962  (of 102505443 used positions: 0.802595)
+exterior_conj3 used_positions 101587979 distinct 81819999 /b 0.609606 /(b-L) 0.762008
+middle_conj3 used_positions 26452772 (of L = 26843546) distinct 26446940 ; with a digit of the exterior set 7442454 (0.281349 of used middle positions)

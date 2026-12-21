@@ -1,0 +1,24 @@
+### k=31 exact (lean), striped middle (1,-4,3), a=215/720 c=271/720
+# k=31 j=10 gam=6 Gam=-2 q=3 j0=1 t=0 m=5120 s=83394 E=426977280 V=2867 o=2519447 J=2 e0=91997 e2=83396 lam=(1, -4, 3) L=429496730
+used total 2128882032 (0.99134 b)
+G 1833191734 G/b 0.853646 G/used 0.861105
+structural_exterior |S0+S1+T0+T2| 1674001419 /b 0.779518  (of 1703405844 used positions: 0.982738)
+exterior_conj3 used_positions 1700904118 distinct 1670006445 /b 0.777657 /(b-L) 0.972072
+seconds 10
+
+### k=31 exact (lean), striped middle (1,-4,3), a=211/720 c=268/720
+# k=31 j=10 gam=6 Gam=-2 q=3 j0=1 t=0 m=5120 s=83394 E=426977280 V=2867 o=2519447 J=2 e0=91997 e2=83396 lam=(1, -4, 3) L=429496730
+used total 2128882032 (0.99134 b)
+G 1833068242 G/b 0.853589 G/used 0.861047
+structural_exterior |S0+S1+T0+T2| 1702974240 /b 0.793009  (of 1703405844 used positions: 0.999747)
+exterior_conj3 used_positions 1700904118 distinct 1698731531 /b 0.791034 /(b-L) 0.988792
+seconds 9
+
+### k=31 exact (lean), degenerate middle (-1,0,1), a=211/720 c=268/720
+# k=31 j=10 gam=6 Gam=-2 q=3 j0=1 t=0 m=5120 s=83394 E=426977280 V=2867 o=2519447 J=2 e0=91997 e2=83396 lam=(-1, 0, 1) L=429496730
+used total 2128882032 (0.99134 b)
+G 1703184907 G/b 0.793107 G/used 0.800037
+structural_exterior |S0+S1+T0+T2| 1703183350 /b 0.793107  (of 1703405844 used positions: 0.999869)
+exterior_conj3 used_positions 1700904118 distinct 1698172616 /b 0.790773 /(b-L) 0.988467
+seconds 10
+

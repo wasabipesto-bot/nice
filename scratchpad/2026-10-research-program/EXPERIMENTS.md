@@ -45,8 +45,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   posed as P1–P3); C, single labels by the product method (posed as P4); D, no further congruence (posed as P6); E, a
   benchmark for the dense-list claim of issue 153 (only when it delivers).
 - **Line A's probe is a MODEL** (`AGENDA/lanepack.c`, a model of §7(a) of `C6A/PROOF.md`): it reproduces 5/6 at the canonical
-  member; the value 13/15 for other lane counts was found by a model probe and is unchecked; the side conditions of the
-  construction were not verified for those members.
+  member; the value 13/15 it reported for other lane counts is WRONG and was withdrawn by the designer the same day
+  (step 1 of line A, `AGENDA/LINE-A-STEP1.md`: unequal lane counts contradict a congruence the model lacked, and no member
+  attains 13/15); what exists instead, still unproved: three-lane members with ideal packing 0.90 and disjoint exterior
+  families (formula digit sets; the digit formulas agree with big-integer digits at k = 17 to 23 only).
 - **Discarded, with reasons:** an upper bound from the histogram and pattern laws (sub-exponential only); three runs and
   periodic roots (thin families, cost); small-base or effective versions of the laws (they assert uniformity, prune
   nothing); a cheap necessary condition from a partial view (four rounds; the untested kind is line D); populated relatives

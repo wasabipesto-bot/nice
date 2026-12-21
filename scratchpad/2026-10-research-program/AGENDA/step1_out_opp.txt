@@ -1,0 +1,30 @@
+--- sscan k=31
+toff=0 t=12 s=83382 V=64307 e0=83384 e2=-109537  S mod p/3 = 55.527 U   (-e2-3m)/s = 1.129
+toff=1 t=13 s=83381 V=69427 e0=83381 e2=-124900  S mod p/3 = 14.658 U   (-e2-3m)/s = 1.314
+toff=2 t=14 s=83380 V=74547 e0=83381 e2=-140260  S mod p/3 = 35.254 U   (-e2-3m)/s = 1.498
+toff=3 t=15 s=83379 V=79667 e0=83381 e2=-155620  S mod p/3 = 57.314 U   (-e2-3m)/s = 1.682
+toff=4 t=16 s=83378 V=84787 e0=83378 e2=-170983  S mod p/3 = 20.840 U   (-e2-3m)/s = 1.866
+toff=5 t=17 s=83377 V=89907 e0=83378 e2=-186343  S mod p/3 = 45.830 U   (-e2-3m)/s = 2.051
+toff=6 t=18 s=83376 V=95027 e0=83378 e2=-201703  S mod p/3 = 12.285 U   (-e2-3m)/s = 2.235
+toff=7 t=19 s=83375 V=100147 e0=83375 e2=-217066  S mod p/3 = 40.205 U   (-e2-3m)/s = 2.419
+toff=8 t=20 s=83374 V=105267 e0=83375 e2=-232426  S mod p/3 = 9.590 U   (-e2-3m)/s = 2.604
+toff=9 t=21 s=83373 V=110387 e0=83375 e2=-247786  S mod p/3 = 40.439 U   (-e2-3m)/s = 2.788
+toff=10 t=22 s=83372 V=115507 e0=83372 e2=-263149  S mod p/3 = 12.753 U   (-e2-3m)/s = 2.972
+### k=33 opposite-sign steps, degenerate middle (-1,0,1), toff=2, a=52U c=77U
+# k=33 j=9 gam=6 Gam=-2 q=3 j0=1 t=176 opp=True m=2560 s=663048 E=1697402880 V=451379 o=20584036 J=1 e0=663050 e2=-691087 lam=(-1, 0, 1) L=1717986919 a=2481536659 c=3674583130 d=7353968918
+used T0 1679500584 T1 1685468016 T2 1691435448 S0 1689446304 S1 1693424592 total 8439274944 (0.98246 b)
+G 6753809470 G/b 0.786247 G/used 0.800283
+structural_exterior |S0+S1+T0+T2| 6753806928 /b 0.786247  (of 6753806928 used positions: 1.000000)
+exterior_conj3 used_positions 6733512359 distinct 6713075594 /b 0.781505 /(b-L) 0.976881
+middle_conj3 used_positions 1705762585 (of L = 1717986919) distinct 40736418 ; with a digit of the exterior set 1665028709 (0.976120 of used middle positions)
+seconds 64
+
+k=33 j=9 gam=6 Gam=-2 q=3 j0=1 t=176 opp=True m=2560 s=663048 E=1697402880 V=451379 o=20584036 J=1 e0=663050 e2=-691087 lam=(-1, 0, 1) L=1717986919 a=2481536659 c=3674583130 d=7353968918
+  o>=0 (Lemma 1.2: E <= L-3)                                 ok 20584036
+  tail: 10(s+1+2c*) < 4b                                     ok 6632430
+  thirds 0,2 margin: 6(v0+m+1) <= 5p                         ok 0.4
+  third 2: v2+m < p                                          ok 
+  third 1: v1c-2(m-1) >= 2                                   ok 
+  third 1 margin: 6(v0+v2) >= p                              ok 4.0
+  z >= 1 and h >= 1 (positive coefficients)                  ok 
+  steps: third 0 >= s, third 2 <= -s (all rows)              ok (663053, -683407, 663048)

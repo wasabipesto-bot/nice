@@ -23,7 +23,9 @@ def valid_js(k, gam):
     return [j for j in range(1, k) if p - gam * (1 << (k - j)) > 0 and (p - gam * (1 << (k - j))) % 5 == 0]
 
 def setup(k, j, gam=9, q=12, j0=1, ell0=-2, t=0, a_frac=(8, 180), c_frac=(14, 180), a_abs=None, c_abs=None,
-          e0_add=0):
+          e0_add=0, opp=False):
+    # opp: steps of opposite sign in the outer thirds (e0 = +s, e2 <= -s - q m), so that the middle third does not
+    # spread over rows; t is then counted from the least t that makes q V >= 2 s + q m + 12.
     assert k % 2 == 1 and k >= 5
     b = 1 << k; p = b - 1; L = (b + 3) // 5
     assert gam % 3 == 0
@@ -31,6 +33,13 @@ def setup(k, j, gam=9, q=12, j0=1, ell0=-2, t=0, a_frac=(8, 180), c_frac=(14, 18
     m = 5 << j
     Fn = p - gam * (1 << (k - j)); assert Fn > 0 and Fn % 5 == 0, "5 does not divide p - gam 2^(k-j)"
     F = Fn // 5
+    if opp:
+        tt = 0
+        while True:
+            s_ = F // m - tt; V_ = F - s_ * m
+            if q * V_ >= 2 * s_ + q * m + 12: break
+            tt += 1
+        t = tt + t
     s = F // m - t; E = s * m; V = F - E
     assert s >= 2
     J = 1 if (p - m) % 3 == 0 else 2
@@ -38,7 +47,7 @@ def setup(k, j, gam=9, q=12, j0=1, ell0=-2, t=0, a_frac=(8, 180), c_frac=(14, 18
     Ds = (J * p - m) // 3
     lam = (ell0, Gam - 2 * ell0, ell0 - Gam)
     # v0
-    e0 = s + max(q * V, 0) + e0_add
+    e0 = (s if opp else s + max(q * V, 0)) + e0_add
     e0 += (-j0 * p - e0) % q
     assert (j0 * p + e0) % q == 0
     v0 = (j0 * p + e0) // q
@@ -72,7 +81,7 @@ def setup(k, j, gam=9, q=12, j0=1, ell0=-2, t=0, a_frac=(8, 180), c_frac=(14, 18
     assert o >= 0
     return dict(k=k, b=b, p=p, L=L, gam=gam, Gam=Gam, j=j, m=m, F=F, s=s, E=E, V=V, J=J, Ds=Ds, q=q, j0=j0,
                 e0=e0, e2=e2, v0=v0, v2=v2, v1c=v1c, h=h, z=z, kap0=kap0, kap2=kap2, beta=beta, lam=lam,
-                a=a, c=c, d=d, S=S, T0=T0, Ts=Ts, Tfun=Tfun, cstar=cstar, o=o, t=t)
+                a=a, c=c, d=d, S=S, T0=T0, Ts=Ts, Tfun=Tfun, cstar=cstar, o=o, t=t, opp=opp)
 
 def Hcoef(P, i):
     if i == 0: return P['h']
@@ -271,17 +280,55 @@ def export(P, fh):
         X = sorted(excluded_rows(P, 2, h_, W2))
         print("square %d %d %d %d %d %s" % (h_, u, y0, step, len(X), " ".join(map(str, X))), file=fh)
 
+def conditions(P):
+    """The side conditions of C6A Lemmas 1.1(v), 1.2 and 3.2 and the lane conditions, re-read for this member.
+    Returns a dict name -> (bool, numbers)."""
+    b, p, m, s, q = P['b'], P['p'], P['m'], P['s'], P['q']
+    v0, v2, v1c, e0, e2, lam, cs = P['v0'], P['v2'], P['v1c'], P['e0'], P['e2'], P['lam'], P['cstar']
+    C = {}
+    C['o>=0 (Lemma 1.2: E <= L-3)'] = (P['o'] >= 0, P['o'])
+    C['tail: 10(s+1+2c*) < 4b'] = (10 * (s + 1 + 2 * cs) < 4 * b, 10 * (s + 1 + 2 * cs))
+    C['thirds 0,2 margin: 6(v0+m+1) <= 5p'] = (6 * (v0 + m + 1) <= 5 * p, round(6 * (v0 + m + 1) / (5 * p), 4))
+    C['third 2: v2+m < p'] = (v2 + m < p, None)
+    C['third 1: v1c-2(m-1) >= 2'] = (v1c - 2 * (m - 1) >= 2, None)
+    C['third 1 margin: 6(v0+v2) >= p'] = (6 * (v0 + v2) >= p, round(6 * (v0 + v2) / p, 4))
+    C['z >= 1 and h >= 1 (positive coefficients)'] = (P['z'] >= 1 and P['h'] >= 1, None)
+    # lane steps: thirds 0 and 2, rows r -> r + q: e + q r + C(q,2); third 1 (three lanes when q = 3): e0 + e2 + 2 (q r + C(q,2))
+    cq = q * (q - 1) // 2
+    if P.get('opp'):
+        C['steps: third 0 >= s, third 2 <= -s (all rows)'] = (e0 + cq >= s and e2 + q * (m - 1) + cq <= -s,
+                                                             (e0 + cq, e2 + q * (m - 1) + cq, s))
+    else:
+        C['steps of thirds 0, 2 >= s'] = (e0 + cq >= s and e2 + cq >= s, (e0 + cq, e2 + cq, s))
+    if q % 2 == 1 and not P.get('opp'):
+        need = 2 * s if lam[1] != 0 else 0
+        C['step of third 1 >= 2s (striped) '] = (e0 + e2 + 2 * cq >= need, (e0 + e2 + 2 * cq, need))
+        C['3 does not divide the steps of a third with |lambda| = 3'] = (
+            all((abs(l) != 3) or (e % 3 != 0) for l, e in ((lam[0], e0), (lam[2], e2))), (e0 % 3, e2 % 3))
+        C['|lambda_1| = 4: steps of third 1 odd'] = ((abs(lam[1]) != 4) or ((e0 + e2) % 2 == 1), (e0 + e2) % 2)
+    return C
+
 def describe(P):
-    keys = ['k', 'j', 'gam', 'Gam', 'q', 'j0', 't', 'm', 's', 'E', 'V', 'o', 'J', 'e0', 'e2', 'lam', 'L']
+    keys = ['k', 'j', 'gam', 'Gam', 'q', 'j0', 't', 'opp', 'm', 's', 'E', 'V', 'o', 'J', 'e0', 'e2', 'lam', 'L', 'a', 'c', 'd']
     return " ".join("%s=%s" % (kk, P[kk]) for kk in keys)
 
 if __name__ == "__main__":
     mode = sys.argv[1]
     k, j, gam, q, j0, ell0, t = map(int, sys.argv[2:9])
     an, ad, cn, cd = map(int, sys.argv[9:13])
+    opp = len(sys.argv) > 13 and sys.argv[13] == "opp"
     if mode == "js":
         print(valid_js(k, gam)); sys.exit(0)
-    P = setup(k, j, gam=gam, q=q, j0=j0, ell0=ell0, t=t, a_frac=(an, ad), c_frac=(cn, cd))
+    if mode == "sscan":
+        # the constant S = a + c + d (mod p/3), in units U = p/180, for t offsets 0..t (opposite-sign members)
+        for toff in range(0, t + 1):
+            P = setup(k, j, gam=gam, q=q, j0=j0, ell0=ell0, t=toff, a_frac=(an, ad), c_frac=(cn, cd), opp=opp)
+            p = P['p']
+            print("toff=%d t=%d s=%d V=%d e0=%d e2=%d  S mod p/3 = %.3f U   (-e2-3m)/s = %.3f" % (
+                toff, P['t'], P['s'], P['V'], P['e0'], P['e2'], (P['S'] % (p // 3)) * 180.0 / p,
+                (-P['e2'] - 3 * P['m']) / P['s']))
+        sys.exit(0)
+    P = setup(k, j, gam=gam, q=q, j0=j0, ell0=ell0, t=t, a_frac=(an, ad), c_frac=(cn, cd), opp=opp)
     if mode == "test":
         print(describe(P))
         r = test(P)
@@ -292,5 +339,9 @@ if __name__ == "__main__":
     elif mode == "export":
         export(P, sys.stdout)
         print("# " + describe(P))
+    elif mode == "cond":
+        print(describe(P))
+        for name, (ok, val) in conditions(P).items():
+            print("  %-58s %s %s" % (name, "ok" if ok else "FAILS", "" if val is None else val))
     elif mode == "js":
         print(valid_js(k, gam))

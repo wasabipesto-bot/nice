@@ -1,0 +1,48 @@
+k=29 j=9 gam=6 Gam=-2 q=3 j0=1 t=0 m=2560 s=41451 E=106114560 V=1331 o=1259620 J=1 e0=45446 e2=41453 lam=(1, -4, 3) L=107374183
+  o>=0 (Lemma 1.2: E <= L-3)                                 ok 1259620
+  tail: 10(s+1+2c*) < 4b                                     ok 415620
+  thirds 0,2 margin: 6(v0+m+1) <= 5p                         ok 0.4
+  third 2: v2+m < p                                          ok 
+  third 1: v1c-2(m-1) >= 2                                   ok 
+  third 1 margin: 6(v0+v2) >= p                              ok 4.0003
+  z >= 1 and h >= 1 (positive coefficients)                  ok 
+  steps of thirds 0, 2 >= s                                  ok (45449, 41456, 41451)
+  step of third 1 >= 2s (striped)                            ok (86905, 82902)
+  3 does not divide the steps of a third with |lambda| = 3   ok (2, 2)
+  |lambda_1| = 4: steps of third 1 odd                       ok 1
+k=31 j=10 gam=6 Gam=-2 q=3 j0=1 t=0 m=5120 s=83394 E=426977280 V=2867 o=2519447 J=2 e0=91997 e2=83396 lam=(1, -4, 3) L=429496730
+  o>=0 (Lemma 1.2: E <= L-3)                                 ok 2519447
+  tail: 10(s+1+2c*) < 4b                                     ok 942030
+  thirds 0,2 margin: 6(v0+m+1) <= 5p                         ok 0.4
+  third 2: v2+m < p                                          ok 
+  third 1: v1c-2(m-1) >= 2                                   ok 
+  third 1 margin: 6(v0+v2) >= p                              ok 4.0002
+  z >= 1 and h >= 1 (positive coefficients)                  ok 
+  steps of thirds 0, 2 >= s                                  ok (92000, 83399, 83394)
+  step of third 1 >= 2s (striped)                            ok (175399, 166788)
+  3 does not divide the steps of a third with |lambda| = 3   ok (2, 2)
+  |lambda_1| = 4: steps of third 1 odd                       ok 1
+k=33 j=9 gam=6 Gam=-2 q=3 j0=1 t=0 m=2560 s=663224 E=1697853440 V=819 o=20133476 J=1 e0=665681 e2=663224 lam=(1, -4, 3) L=1717986919
+  o>=0 (Lemma 1.2: E <= L-3)                                 ok 20133476
+  tail: 10(s+1+2c*) < 4b                                     ok 6634190
+  thirds 0,2 margin: 6(v0+m+1) <= 5p                         ok 0.4
+  third 2: v2+m < p                                          ok 
+  third 1: v1c-2(m-1) >= 2                                   ok 
+  third 1 margin: 6(v0+v2) >= p                              ok 4.0003
+  z >= 1 and h >= 1 (positive coefficients)                  ok 
+  steps of thirds 0, 2 >= s                                  ok (665684, 663227, 663224)
+  step of third 1 >= 2s (striped)                            ok (1328911, 1326448)
+  3 does not divide the steps of a third with |lambda| = 3   ok (2, 2)
+  |lambda_1| = 4: steps of third 1 odd                       ok 1
+k=27 j=6 gam=6 Gam=-2 q=3 j0=1 t=0 m=320 s=76021 E=24326720 V=243 o=2516823 J=2 e0=76751 e2=76022 lam=(1, -4, 3) L=26843546
+  o>=0 (Lemma 1.2: E <= L-3)                                 ok 2516823
+  tail: 10(s+1+2c*) < 4b                                     ok 795860
+  thirds 0,2 margin: 6(v0+m+1) <= 5p                         ok 0.4002
+  third 2: v2+m < p                                          ok 
+  third 1: v1c-2(m-1) >= 2                                   ok 
+  third 1 margin: 6(v0+v2) >= p                              ok 4.0023
+  z >= 1 and h >= 1 (positive coefficients)                  ok 
+  steps of thirds 0, 2 >= s                                  ok (76754, 76025, 76021)
+  step of third 1 >= 2s (striped)                            ok (152779, 152042)
+  3 does not divide the steps of a third with |lambda| = 3   ok (2, 2)
+  |lambda_1| = 4: steps of third 1 odd                       ok 1

@@ -198,12 +198,10 @@ Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3;
 - **(P4) Single labels.** For any set J of at most b^c labels: the number of roots in which each label of J occurs
   exactly once (more generally with prescribed multiplicities) is (1 + o(1)) times the multinomial model, with c
   explicit; one paragraph on what stops c.
-- **(P5) The simple skeleton, sharp.** For the family of `C6A/PROOF.md` §1 with general lane counts: (i) an explicit
-  member with D(n) ≥ (13/15 − o(1))·b for b = 2ᵏ, k ≥ k₀; (ii) D(n) ≤ (13/15 + o(1))·b for every member, whatever its
-  lane counts and phases; (iii) a member whose exterior digits take (4/5 − o(1))·b distinct values. The table of line A is
-  a model's output and may be wrong off the canonical member: side conditions are to be re-derived. *Done:* written,
-  with the digit formulas equal to big-integer digits at every used position at two exponents; Lean on `F6A`/`F6X`
-  optional.
+- **(P5) Withdrawn.** It asked for a member of the family of `C6A/PROOF.md` §1 with D(n) ≥ (13/15 − o(1))·b and a
+  matching upper bound. The table it rested on was a model's output and was wrong off the canonical member: no
+  member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is
+  being worked on by this program (`AGENDA/LINE-A-STEP1.md`); please do not claim it.
 - **(P6) No further congruence.** For every admissible b ≥ b₀: an integer weighting w of the labels for which
   Σ_{digits of n², n³} w(d) is constant modulo some M on a class of A_b is of the form α + β·d with (b − 1)β ≡ 0;
   exact verification at 12 ≤ b ≤ 32.
