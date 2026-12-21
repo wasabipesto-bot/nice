@@ -1,0 +1,28 @@
+b2sq rows=[(2, 75, 1)] H=1000 coll=0 nodes=3 leaves=1 probes=2 runs=1 rowruns=1 evals=4 runs/H=0.0010 leaves/H=0.0010 work/H=0.009 ok=True secs=0.0
+b2sq rows=[(2, 75, 1)] H=3162 coll=0 nodes=3 leaves=1 probes=2 runs=1 rowruns=1 evals=4 runs/H=0.0003 leaves/H=0.0003 work/H=0.003 ok=True secs=0.0
+b2sq rows=[(2, 75, 1)] H=10000 coll=0 nodes=3 leaves=1 probes=2 runs=1 rowruns=1 evals=4 runs/H=0.0001 leaves/H=0.0001 work/H=0.001 ok=True secs=0.0
+b2sq rows=[(2, 75, 1)] H=31623 coll=0 nodes=3 leaves=1 probes=2 runs=1 rowruns=1 evals=4 runs/H=0.0000 leaves/H=0.0000 work/H=0.000 ok=True secs=0.0
+b2sq rows=[(2, 75, 1)] H=100000 coll=0 nodes=3 leaves=1 probes=2 runs=1 rowruns=1 evals=4 runs/H=0.0000 leaves/H=0.0000 work/H=0.000 ok=True secs=0.0
+b2sq rows=[(2, 75, 1)] H=316228 coll=0 nodes=3 leaves=1 probes=2 runs=1 rowruns=1 evals=4 runs/H=0.0000 leaves/H=0.0000 work/H=0.000 ok=None secs=0.0
+b2sq rows=[(2, 75, 1)] H=1000000 coll=0 nodes=3 leaves=1 probes=2 runs=1 rowruns=1 evals=4 runs/H=0.0000 leaves/H=0.0000 work/H=0.000 ok=None secs=0.0
+b2joint rows=[(2, 75, 1), (3, 120, 1)] H=1000 coll=1000 nodes=6 leaves=1 probes=5 runs=1 rowruns=2 evals=10 runs/H=0.0010 leaves/H=0.0010 work/H=0.021 ok=True secs=0.0
+b2joint rows=[(2, 75, 1), (3, 120, 1)] H=3162 coll=3162 nodes=6 leaves=1 probes=5 runs=1 rowruns=2 evals=10 runs/H=0.0003 leaves/H=0.0003 work/H=0.007 ok=True secs=0.0
+b2joint rows=[(2, 75, 1), (3, 120, 1)] H=10000 coll=10000 nodes=6 leaves=1 probes=5 runs=1 rowruns=2 evals=10 runs/H=0.0001 leaves/H=0.0001 work/H=0.002 ok=True secs=0.0
+b2joint rows=[(2, 75, 1), (3, 120, 1)] H=31623 coll=31623 nodes=6 leaves=1 probes=5 runs=1 rowruns=2 evals=10 runs/H=0.0000 leaves/H=0.0000 work/H=0.001 ok=True secs=0.0
+b2joint rows=[(2, 75, 1), (3, 120, 1)] H=100000 coll=50770 nodes=7 leaves=2 probes=5 runs=4 rowruns=6 evals=56 runs/H=0.0000 leaves/H=0.0000 work/H=0.001 ok=True secs=0.0
+b2joint rows=[(2, 75, 1), (3, 120, 1)] H=316228 coll=168536 nodes=9 leaves=4 probes=7 runs=10 rowruns=14 evals=148 runs/H=0.0000 leaves/H=0.0000 work/H=0.001 ok=None secs=0.0
+b2joint rows=[(2, 75, 1), (3, 120, 1)] H=1000000 coll=507694 nodes=16 leaves=11 probes=14 runs=31 rowruns=42 evals=476 runs/H=0.0000 leaves/H=0.0000 work/H=0.001 ok=None secs=0.0
+b2lin rows=[(1, 30, 1)] H=1000 coll=0 nodes=35 leaves=34 probes=23 runs=64 rowruns=64 evals=289 runs/H=0.0640 leaves/H=0.0340 work/H=0.347 ok=True secs=0.0
+b2lin rows=[(1, 30, 1)] H=3162 coll=0 nodes=70 leaves=69 probes=47 runs=163 rowruns=163 evals=860 runs/H=0.0515 leaves/H=0.0218 work/H=0.309 ok=True secs=0.0
+b2lin rows=[(1, 30, 1)] H=10000 coll=0 nodes=115 leaves=114 probes=58 runs=229 rowruns=229 evals=1280 runs/H=0.0229 leaves/H=0.0114 work/H=0.145 ok=True secs=0.0
+b2lin rows=[(1, 30, 1)] H=31623 coll=0 nodes=251 leaves=250 probes=137 runs=471 rowruns=471 evals=2662 runs/H=0.0149 leaves/H=0.0079 work/H=0.096 ok=True secs=0.0
+b2lin rows=[(1, 30, 1)] H=100000 coll=0 nodes=389 leaves=388 probes=229 runs=845 rowruns=845 evals=5454 runs/H=0.0084 leaves/H=0.0039 work/H=0.061 ok=True secs=0.0
+b2lin rows=[(1, 30, 1)] H=316228 coll=0 nodes=663 leaves=662 probes=388 runs=1437 rowruns=1437 evals=9985 runs/H=0.0045 leaves/H=0.0021 work/H=0.035 ok=None secs=0.0
+b2lin rows=[(1, 30, 1)] H=1000000 coll=0 nodes=1049 leaves=1048 probes=856 runs=1366 rowruns=1366 evals=5994 runs/H=0.0014 leaves/H=0.0010 work/H=0.008 ok=None secs=0.0
+scaled15 rows=[(2, 3, 1), (3, 5, 1)] H=1000 coll=116 nodes=954 leaves=442 probes=720 runs=981 rowruns=1743 evals=4546 runs/H=0.9810 leaves/H=0.4420 work/H=6.220 ok=True secs=0.0
+scaled15 rows=[(2, 4, 1), (3, 6, 1)] H=3162 coll=332 nodes=3699 leaves=1671 probes=2736 runs=3112 rowruns=5492 evals=12303 runs/H=0.9842 leaves/H=0.5285 work/H=5.926 ok=True secs=0.1
+scaled15 rows=[(2, 5, 1), (3, 7, 1)] H=10000 coll=1044 nodes=6188 leaves=3035 probes=4683 runs=9305 rowruns=15486 evals=49412 runs/H=0.9305 leaves/H=0.3035 work/H=6.028 ok=True secs=0.2
+scaled15 rows=[(2, 6, 1), (3, 8, 1)] H=31623 coll=3044 nodes=4554 leaves=3352 probes=3198 runs=24360 rowruns=34050 evals=146531 runs/H=0.7703 leaves/H=0.1060 work/H=4.879 ok=True secs=0.4
+scaled15 rows=[(2, 7, 1), (3, 9, 1)] H=100000 coll=9983 nodes=8814 leaves=7332 probes=6270 runs=61109 rowruns=76293 evals=357961 runs/H=0.6111 leaves/H=0.0733 work/H=3.730 ok=True secs=0.9
+scaled15 rows=[(2, 7, 1), (3, 10, 1)] H=316228 coll=31717 nodes=110121 leaves=63938 probes=80113 runs=249928 rowruns=373516 evals=1395838 runs/H=0.7903 leaves/H=0.2022 work/H=5.016 ok=None secs=6.0
+scaled15 rows=[(2, 8, 1), (3, 11, 1)] H=1000000 coll=100245 nodes=53999 leaves=44988 probes=41060 runs=474376 rowruns=585675 evals=3197949 runs/H=0.4744 leaves/H=0.0450 work/H=3.293 ok=None secs=7.0

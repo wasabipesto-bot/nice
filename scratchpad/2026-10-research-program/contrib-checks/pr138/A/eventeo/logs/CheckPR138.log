@@ -1,0 +1,691 @@
+'pr138_field_46r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pr138_field_45r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pr138_full_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.c12_46r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.c12_45r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.c12_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.finite' depends on axioms: [propext, Quot.sound]
+F12S.Remaining10.c12_46r vs Lumen.Mixed.c12_46r: syntactically equal = true, fvars = false
+F12S.Remaining10.c12_45r vs Lumen.Mixed.c12_45r: syntactically equal = true, fvars = false
+F12S.Remaining10.c12_64 vs Lumen.Dyadic.Given.c12_64: syntactically equal = true, fvars = false
+F12S.Remaining10.c12_65b vs Lumen.Dyadic.Given.c12_65b: syntactically equal = true, fvars = false
+F12S.Remaining10.c12_67 vs Lumen.Dyadic.Given.c12_67: syntactically equal = true, fvars = false
+F12S.Remaining10.c12_68 vs Lumen.Dyadic.Given.c12_68: syntactically equal = true, fvars = false
+F12S.Remaining10.c12_69 vs Lumen.Dyadic.Given.c12_69: syntactically equal = true, fvars = false
+F12S.Remaining10.c12_63i vs Lumen.Dyadic.Given.c12_63i: syntactically equal = true, fvars = false
+Given has 6 fields: [c12_64, c12_65b, c12_67, c12_68, c12_69, c12_63i]
+cone of Lumen.Mixed.c12_46r: 31037 constants, 1854 outside the libraries
+  name pattern c12_45: []
+  name pattern c12_46: [Lumen.Mixed.c12_46, Lumen.Mixed.c12_46r]
+  name pattern smooth_big: []
+  name pattern c12_70_holds: []
+  name pattern Remaining: []
+  name pattern In59: []
+  name pattern In63: []
+  name pattern Inputs: []
+  name pattern Rows: []
+  name pattern c12_45_holds: []
+  name pattern c12_46_holds: []
+  name pattern sorryAx: []
+  name pattern ofReduceBool: []
+  name pattern trustCompiler: []
+  name pattern DyadicRow: []
+  name pattern SevenRow: []
+  name pattern Lumen.Dyadic.c12_37: []
+  name pattern Lumen.Seven.c12_58: []
+  name pattern no_long: [Lumen.Mixed.no_long._proof_1_1, Lumen.Mixed.no_long]
+  type c12_46r: taken as a hypothesis by []; mentioned in the type of [Lumen.Mixed.c12_46r]
+  type c12_45r: taken as a hypothesis by []; mentioned in the type of []
+  type c12_46: taken as a hypothesis by []; mentioned in the type of [Lumen.Mixed.c12_46]
+  type c12_45: taken as a hypothesis by []; mentioned in the type of []
+  structures in the cone: 688; with a field of a watched type: []
+  axioms in the cone: [Quot.sound, Classical.choice, propext]
+  non-library modules: [Upper,
+ WeylTop.VanDerCorput,
+ DigitInputs,
+ Windows,
+ Kernel,
+ SevenCheck,
+ F12S.C70.Bridge,
+ Grid,
+ Cost,
+ UpperRow,
+ F12S.PropV,
+ Roots,
+ MixedCheck,
+ Tail,
+ Physical,
+ Residues,
+ Pairs,
+ MixedRow,
+ Address,
+ LemmaC,
+ WeylTop.Basic,
+ Quadratic,
+ Arc,
+ F12S.Defs,
+ Tent,
+ CubeRoots,
+ Block,
+ Exclusion,
+ Labels,
+ MixedClasses,
+ F12.Expsum,
+ MixedLedger,
+ Denominator,
+ Compare,
+ F12S.Next.C0,
+ Pairing,
+ Wall,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Zero]
+cone of Lumen.Mixed.c12_45r: 29905 constants, 696 outside the libraries
+  name pattern c12_45: [Lumen.Mixed.c12_45r._proof_1_1, Lumen.Mixed.c12_45r]
+  name pattern c12_46: []
+  name pattern smooth_big: []
+  name pattern c12_70_holds: []
+  name pattern Remaining: []
+  name pattern In59: []
+  name pattern In63: []
+  name pattern Inputs: []
+  name pattern Rows: []
+  name pattern c12_45_holds: []
+  name pattern c12_46_holds: []
+  name pattern sorryAx: []
+  name pattern ofReduceBool: []
+  name pattern trustCompiler: []
+  name pattern DyadicRow: []
+  name pattern SevenRow: []
+  name pattern Lumen.Dyadic.c12_37: []
+  name pattern Lumen.Seven.c12_58: []
+  name pattern no_long: []
+  type c12_46r: taken as a hypothesis by []; mentioned in the type of []
+  type c12_45r: taken as a hypothesis by []; mentioned in the type of [Lumen.Mixed.c12_45r]
+  type c12_46: taken as a hypothesis by []; mentioned in the type of []
+  type c12_45: taken as a hypothesis by []; mentioned in the type of []
+  structures in the cone: 688; with a field of a watched type: []
+  axioms in the cone: [Quot.sound, Classical.choice, propext]
+  non-library modules: [Upper,
+ WeylTop.VanDerCorput,
+ DigitInputs,
+ Windows,
+ Kernel,
+ SevenCheck,
+ F12S.C70.Bridge,
+ Grid,
+ Cost,
+ OddGap,
+ UpperRow,
+ F12S.PropV,
+ Rotation,
+ Roots,
+ MixedCheck,
+ Tail,
+ Gaps,
+ Physical,
+ Residues,
+ Pairs,
+ MixedRow,
+ Address,
+ LemmaC,
+ WeylTop.Basic,
+ Quadratic,
+ Arc,
+ F12S.Defs,
+ Tent,
+ CubeRoots,
+ Block,
+ Exclusion,
+ Labels,
+ MixedClasses,
+ F12.Expsum,
+ Denominator,
+ Compare,
+ F12S.Next.C0,
+ Pairing,
+ Wall,
+ F12S.Endpoints,
+ SixPairs,
+ NicenessConjectures.Basic,
+ Zero]
+cone of pr138_field_46r: 31050 constants, 1867 outside the libraries
+  name pattern c12_45: []
+  name pattern c12_46: [Lumen.Mixed.c12_46, Lumen.Mixed.c12_46r]
+  name pattern smooth_big: []
+  name pattern c12_70_holds: []
+  name pattern Remaining: [F12S.Remaining10.c12_68,
+ F12S.Remaining10.c12_67,
+ F12S.Remaining10,
+ F12S.Remaining10.mk,
+ F12S.Remaining10.c12_63i,
+ F12S.Remaining10.c12_69,
+ F12S.Remaining10.c12_64,
+ F12S.Remaining10.c12_65b]
+  name pattern In59: []
+  name pattern In63: []
+  name pattern Inputs: []
+  name pattern Rows: []
+  name pattern c12_45_holds: []
+  name pattern c12_46_holds: []
+  name pattern sorryAx: []
+  name pattern ofReduceBool: []
+  name pattern trustCompiler: []
+  name pattern DyadicRow: []
+  name pattern SevenRow: []
+  name pattern Lumen.Dyadic.c12_37: []
+  name pattern Lumen.Seven.c12_58: []
+  name pattern no_long: [Lumen.Mixed.no_long._proof_1_1, Lumen.Mixed.no_long]
+  type c12_46r: taken as a hypothesis by [F12S.Remaining10.mk]; mentioned in the type of [pr138_field_46r,
+ Lumen.Mixed.c12_46r,
+ F12S.Remaining10.mk]
+  type c12_45r: taken as a hypothesis by [F12S.Remaining10.mk]; mentioned in the type of [F12S.Remaining10.mk]
+  type c12_46: taken as a hypothesis by []; mentioned in the type of [Lumen.Mixed.c12_46]
+  type c12_45: taken as a hypothesis by []; mentioned in the type of []
+  structures in the cone: 689; with a field of a watched type: [F12S.Remaining10]
+  axioms in the cone: [Quot.sound, Classical.choice, propext]
+  non-library modules: [Upper,
+ WeylTop.VanDerCorput,
+ DigitInputs,
+ Windows,
+ Kernel,
+ SevenCheck,
+ F12S.C70.Bridge,
+ Grid,
+ Cost,
+ UpperRow,
+ F12S.PropV,
+ F12S.Remaining10,
+ Roots,
+ MixedCheck,
+ Tail,
+ Physical,
+ Residues,
+ Pairs,
+ MixedRow,
+ Address,
+ LemmaC,
+ WeylTop.Basic,
+ Quadratic,
+ Arc,
+ F12S.Defs,
+ Tent,
+ CubeRoots,
+ Block,
+ Exclusion,
+ Labels,
+ MixedClasses,
+ F12.Expsum,
+ MixedLedger,
+ Denominator,
+ Compare,
+ F12S.Next.C0,
+ Pairing,
+ Wall,
+ F12S.Endpoints,
+ NicenessConjectures.Basic,
+ Zero]
+cone of pr138_field_45r: 29918 constants, 709 outside the libraries
+  name pattern c12_45: [Lumen.Mixed.c12_45r._proof_1_1, Lumen.Mixed.c12_45r]
+  name pattern c12_46: []
+  name pattern smooth_big: []
+  name pattern c12_70_holds: []
+  name pattern Remaining: [F12S.Remaining10.c12_68,
+ F12S.Remaining10.c12_67,
+ F12S.Remaining10,
+ F12S.Remaining10.mk,
+ F12S.Remaining10.c12_63i,
+ F12S.Remaining10.c12_69,
+ F12S.Remaining10.c12_64,
+ F12S.Remaining10.c12_65b]
+  name pattern In59: []
+  name pattern In63: []
+  name pattern Inputs: []
+  name pattern Rows: []
+  name pattern c12_45_holds: []
+  name pattern c12_46_holds: []
+  name pattern sorryAx: []
+  name pattern ofReduceBool: []
+  name pattern trustCompiler: []
+  name pattern DyadicRow: []
+  name pattern SevenRow: []
+  name pattern Lumen.Dyadic.c12_37: []
+  name pattern Lumen.Seven.c12_58: []
+  name pattern no_long: []
+  type c12_46r: taken as a hypothesis by [F12S.Remaining10.mk]; mentioned in the type of [F12S.Remaining10.mk]
+  type c12_45r: taken as a hypothesis by [F12S.Remaining10.mk]; mentioned in the type of [F12S.Remaining10.mk,
+ pr138_field_45r,
+ Lumen.Mixed.c12_45r]
+  type c12_46: taken as a hypothesis by []; mentioned in the type of []
+  type c12_45: taken as a hypothesis by []; mentioned in the type of []
+  structures in the cone: 689; with a field of a watched type: [F12S.Remaining10]
+  axioms in the cone: [Quot.sound, Classical.choice, propext]
+  non-library modules: [Upper,
+ WeylTop.VanDerCorput,
+ DigitInputs,
+ Windows,
+ Kernel,
+ SevenCheck,
+ F12S.C70.Bridge,
+ Grid,
+ Cost,
+ OddGap,
+ UpperRow,
+ F12S.PropV,
+ F12S.Remaining10,
+ Rotation,
+ Roots,
+ MixedCheck,
+ Tail,
+ Gaps,
+ Physical,
+ Residues,
+ Pairs,
+ MixedRow,
+ Address,
+ LemmaC,
+ WeylTop.Basic,
+ Quadratic,
+ Arc,
+ F12S.Defs,
+ Tent,
+ CubeRoots,
+ Block,
+ Exclusion,
+ Labels,
+ MixedClasses,
+ F12.Expsum,
+ Denominator,
+ Compare,
+ F12S.Next.C0,
+ Pairing,
+ Wall,
+ F12S.Endpoints,
+ SixPairs,
+ NicenessConjectures.Basic,
+ Zero]
+cone of F12S.conj12_of_remaining10: 31803 constants, 2027 outside the libraries
+  name pattern c12_45: [F12S.Smooth.c12_45_holds'._proof_1_1,
+ F12S.Smooth.c12_45_holds',
+ F12S.Remaining10.c12_45r,
+ F12S.Remaining8.c12_45,
+ F12S.Remaining9.c12_45r]
+  name pattern c12_46: [F12S.Remaining2.c12_46,
+ F12S.Smooth.c12_46_of_r._proof_1_1,
+ F12S.Smooth.c12_46_holds',
+ F12S.Smooth.c12_46_of_r,
+ F12S.Remaining8.c12_46,
+ F12S.Smooth.c12_46_holds'._proof_1_1,
+ F12S.Remaining3.c12_46,
+ F12S.Remaining9.c12_46r,
+ F12S.Remaining9.c12_46_full,
+ F12S.Next.In59.c12_46,
+ F12S.Remaining10.c12_46r]
+  name pattern smooth_big: [F12S.Smooth.smooth_big._simp_1_6,
+ F12S.Smooth.smooth_big_c0._proof_1_2,
+ F12S.Smooth.smooth_big._proof_1_2,
+ F12S.Smooth.smooth_big._proof_1_4,
+ F12S.Smooth.smooth_big._simp_1_7,
+ F12S.Smooth.smooth_big._proof_1_5,
+ F12S.Smooth.smooth_big_c0._proof_1_8,
+ F12S.Smooth.smooth_big_c0._proof_1_1,
+ F12S.Smooth.smooth_big_c0._simp_1_6,
+ F12S.Smooth.smooth_big._proof_1_1,
+ F12S.Smooth.smooth_big_c0,
+ F12S.Smooth.smooth_big._proof_1_3,
+ F12S.Smooth.smooth_big_c0._proof_1_5,
+ F12S.Smooth.smooth_big_c0._proof_1_3,
+ F12S.Smooth.smooth_big_c0._simp_1_7,
+ F12S.Smooth.smooth_big._proof_1_8,
+ F12S.Smooth.smooth_big,
+ F12S.Smooth.smooth_big_c0._proof_1_4]
+  name pattern c12_70_holds: [F12S.C70.c12_70_holds]
+  name pattern Remaining: [F12S.Remaining9.c12_15E,
+ F12S.Remaining10.c12_68,
+ F12S.Remaining.c12_32,
+ F12S.Remaining2.c12_64,
+ F12S.Remaining9.c12_16,
+ F12S.Remaining.c12_59,
+ F12S.Remaining9.c12_39,
+ F12S.Remaining8.c12_41,
+ F12S.Remaining10.c12_67,
+ F12S.Remaining8.toRemaining3,
+ F12S.Remaining3.c12_58,
+ F12S.Remaining9.c12_67,
+ F12S.Remaining2.c12_62,
+ F12S.Remaining9.c12_32,
+ F12S.Remaining.c12_65b,
+ F12S.Remaining2.toRemaining,
+ F12S.Remaining9.c12_68,
+ F12S.Remaining10.c12_1,
+ F12S.Remaining2.c12_46,
+ F12S.Remaining8.c12_38,
+ F12S.Remaining3.c12_1,
+ F12S.Remaining2.c12_57,
+ F12S.Remaining2.c12_35,
+ F12S.Remaining3.c12_40,
+ F12S.Remaining8.in59,
+ F12S.Remaining2.c12_69,
+ F12S.Remaining3.c12_62,
+ F12S.Remaining10.c12_15E,
+ F12S.Remaining3.c12_32,
+ F12S.Remaining10.c12_32,
+ F12S.Remaining2.c12_65b,
+ F12S.Remaining8.c12_40,
+ F12S.Remaining2.c12_55,
+ F12S.Remaining2.c12_44,
+ F12S.Remaining3.c12_69,
+ F12S.Remaining8.c12_58,
+ F12S.Remaining.c12_67,
+ F12S.Remaining9.c12_64,
+ F12S.Remaining2.c12_58,
+ F12S.Remaining.c12_65a,
+ F12S.Remaining3.c12_68,
+ F12S.Remaining,
+ F12S.Remaining.c12_16,
+ F12S.Remaining8.c12_15E,
+ F12S.Remaining9.c12_65b,
+ F12S.Remaining10,
+ F12S.Remaining2.c12_67,
+ F12S.Remaining10.c12_13,
+ F12S.Remaining9.c12_13,
+ F12S.Remaining2.c12_68,
+ F12S.Remaining10.c12_45r,
+ F12S.Remaining8,
+ F12S.Remaining8.rows,
+ F12S.Remaining9.c12_37,
+ F12S.Remaining9.c12_62,
+ F12S.Remaining9.c12_38,
+ F12S.Remaining2.mk,
+ F12S.Remaining.c12_68,
+ F12S.Remaining2.c12_65a,
+ F12S.Remaining2.c12_41,
+ F12S.Remaining9.c12_1,
+ F12S.Remaining8.c12_46,
+ F12S.Remaining3.c12_13,
+ F12S.Remaining2.c12_9,
+ F12S.Remaining8.mk,
+ F12S.Remaining9.c12_55s,
+ F12S.Remaining8.c12_32,
+ F12S.Remaining9.c12_69,
+ F12S.Remaining2.in59,
+ F12S.Remaining.c12_15E,
+ F12S.Remaining10.c12_16,
+ F12S.Remaining8.c12_35,
+ F12S.Remaining10.mk,
+ F12S.Remaining.c12_63,
+ F12S.Remaining10.c12_62,
+ F12S.Remaining10.c12_63i,
+ F12S.Remaining.toInputs,
+ F12S.Remaining.mk,
+ F12S.Remaining9.c12_35,
+ F12S.Remaining3.c12_35,
+ F12S.Remaining2,
+ F12S.Remaining3.c12_46,
+ F12S.Remaining10.c12_69,
+ F12S.Remaining10.c12_35,
+ F12S.Remaining9.c12_58,
+ F12S.Remaining8.c12_63i,
+ F12S.Remaining3.c12_64,
+ F12S.Remaining9.mk,
+ F12S.Remaining9.c12_41,
+ F12S.Remaining3.toRemaining2,
+ F12S.Remaining3.c12_16,
+ F12S.Remaining9.c12_63i,
+ F12S.Remaining9.c12_34,
+ F12S.Remaining3,
+ F12S.Remaining3.c12_15E,
+ F12S.Remaining9.c12_46r,
+ F12S.Remaining.c12_64,
+ F12S.Remaining2.c12_0,
+ F12S.Remaining10.c12_64,
+ F12S.Remaining.c12_13,
+ F12S.Remaining2.rows,
+ F12S.Remaining3.c12_65a,
+ F12S.Remaining9.c12_44,
+ F12S.Remaining8.c12_68,
+ F12S.Remaining3.c12_55,
+ F12S.Remaining3.c12_37,
+ F12S.Remaining8.c12_67,
+ F12S.Remaining2.c12_32,
+ F12S.Remaining3.c12_44,
+ F12S.Remaining8.c12_64,
+ F12S.Remaining2.c12_63i,
+ F12S.Remaining3.mk,
+ F12S.Remaining10.c12_44,
+ F12S.Remaining8.c12_13,
+ F12S.Remaining9.in59,
+ F12S.Remaining.c12_69,
+ F12S.Remaining3.c12_67,
+ F12S.Remaining3.c12_34,
+ F12S.Remaining.c12_44,
+ F12S.Remaining10.c12_9,
+ F12S.Remaining3.c12_41,
+ F12S.Remaining8.c12_65b,
+ F12S.Remaining8.c12_1,
+ F12S.Remaining8.c12_55s,
+ F12S.Remaining2.c12_15E,
+ F12S.Remaining2.in63,
+ F12S.Remaining3.c12_38,
+ F12S.Remaining9.c12_46_full,
+ F12S.Remaining8.c12_37,
+ F12S.Remaining10.c12_41,
+ F12S.Remaining8.c12_9,
+ F12S.Remaining3.c12_63i,
+ F12S.Remaining8.c12_62,
+ F12S.Remaining10.c12_38,
+ F12S.Remaining2.c12_16,
+ F12S.Remaining8.c12_45,
+ F12S.Remaining8.c12_16,
+ F12S.Remaining3.c12_65b,
+ F12S.Remaining2.c12_1,
+ F12S.Remaining2.c12_34,
+ F12S.Remaining2.c12_40,
+ F12S.Remaining.c12_37,
+ F12S.Remaining.c12_9,
+ F12S.Remaining9.c12_9,
+ F12S.Remaining8.c12_44,
+ F12S.Remaining10.c12_40,
+ F12S.Remaining2.c12_56,
+ F12S.Remaining9.c12_40,
+ F12S.Remaining10.c12_46r,
+ F12S.Remaining8.c12_39,
+ F12S.Remaining3.c12_9,
+ F12S.Remaining.c12_1,
+ F12S.Remaining.c12_34,
+ F12S.Remaining2.c12_13,
+ F12S.Remaining2.c12_37,
+ F12S.Remaining10.c12_39,
+ F12S.Remaining8.c12_34,
+ F12S.Remaining8.c12_69,
+ F12S.Remaining2.c12_38,
+ F12S.Remaining9,
+ F12S.Remaining9.c12_45r,
+ F12S.Remaining10.c12_55s,
+ F12S.Remaining10.c12_34,
+ F12S.Remaining10.c12_65b]
+  name pattern In59: [F12S.Next.In59.c12_40,
+ F12S.Next.In59,
+ F12S.Next.In59.c12_58,
+ F12S.Next.In59.c12_56,
+ F12S.Next.In59.c12_0,
+ F12S.Next.In59.c12_41,
+ F12S.Next.In59.c12_57,
+ F12S.Next.In59.mk,
+ F12S.Next.In59.c12_35,
+ F12S.Next.In59.c12_46,
+ F12S.Next.In59.c12_38]
+  name pattern In63: [F12S.Next.In63.c12_63i,
+ F12S.Next.In63.mk,
+ F12S.Next.In63.c12_55,
+ F12S.Next.In63,
+ F12S.Next.In63.c12_62]
+  name pattern Inputs: [F12S.Inputs.c12_68,
+ F12S.Inputs.c12_37,
+ F12S.Inputs.c12_1,
+ F12S.Inputs.c12_65b,
+ F12S.Inputs.c12_65a,
+ F12S.Inputs.c12_15E,
+ F12S.Inputs.c12_64,
+ F12S.Inputs.c12_44,
+ F12S.Inputs.mk,
+ F12S.Inputs.c12_69,
+ F12S.Inputs.c12_16,
+ F12S.Inputs.c12_34,
+ F12S.Remaining.toInputs,
+ F12S.Inputs.c12_32,
+ F12S.Inputs.c12_70,
+ F12S.Inputs.propV,
+ F12S.Inputs.c12_67,
+ F12S.Inputs.c12_63,
+ F12S.Inputs.c12_9,
+ F12S.Inputs,
+ F12S.Inputs.c12_59,
+ F12S.Inputs.c12_13]
+  name pattern Rows: [F12S.Next.Rows.c12_13,
+ F12S.Next.Rows.c12_16,
+ F12S.Next.Rows,
+ F12S.Next.Rows.c12_37,
+ F12S.Next.Rows.c12_34,
+ F12S.Next.Rows.c12_32,
+ F12S.Next.Rows.c12_15E,
+ F12S.Next.Rows.mk]
+  name pattern c12_45_holds: [F12S.Smooth.c12_45_holds'._proof_1_1, F12S.Smooth.c12_45_holds']
+  name pattern c12_46_holds: [F12S.Smooth.c12_46_holds', F12S.Smooth.c12_46_holds'._proof_1_1]
+  name pattern sorryAx: []
+  name pattern ofReduceBool: []
+  name pattern trustCompiler: []
+  name pattern DyadicRow: []
+  name pattern SevenRow: []
+  name pattern Lumen.Dyadic.c12_37: [Lumen.Dyadic.c12_37]
+  name pattern Lumen.Seven.c12_58: [Lumen.Seven.c12_58]
+  name pattern no_long: [Lumen.Seven.no_long._proof_1_1,
+ Lumen.Dyadic.no_long,
+ Lumen.Seven.no_long,
+ Lumen.Dyadic.no_long._proof_1_1]
+  type c12_46r: taken as a hypothesis by [F12S.Smooth.c12_46_holds',
+ F12S.Smooth.c12_46_of_r,
+ F12S.Remaining10.mk,
+ F12S.Remaining9.mk]; mentioned in the type of [F12S.Smooth.c12_46_holds',
+ F12S.Smooth.c12_46_of_r,
+ F12S.Remaining10.mk,
+ F12S.Remaining9.mk,
+ F12S.Remaining9.c12_46r,
+ F12S.Remaining10.c12_46r]
+  type c12_45r: taken as a hypothesis by [F12S.Smooth.c12_45_holds',
+ F12S.Remaining10.mk,
+ F12S.Remaining9.mk]; mentioned in the type of [F12S.Smooth.c12_45_holds',
+ F12S.Remaining10.c12_45r,
+ F12S.Remaining10.mk,
+ F12S.Remaining9.mk,
+ F12S.Remaining9.c12_45r]
+  type c12_46: taken as a hypothesis by [F12S.Remaining2.mk,
+ F12S.Remaining8.mk,
+ F12S.Remaining3.mk,
+ F12S.Next.In59.mk]; mentioned in the type of [F12S.Remaining2.c12_46,
+ F12S.Smooth.c12_46_holds',
+ F12S.Remaining2.mk,
+ F12S.Smooth.c12_46_of_r,
+ F12S.Remaining8.c12_46,
+ F12S.Remaining8.mk,
+ F12S.Remaining3.c12_46,
+ F12S.Remaining3.mk,
+ F12S.Next.In59.mk,
+ F12S.Remaining9.c12_46_full,
+ F12S.Next.In59.c12_46]
+  type c12_45: taken as a hypothesis by [F12S.Remaining8.mk]; mentioned in the type of [F12S.Smooth.c12_45_holds',
+ F12S.Remaining8.mk,
+ F12S.Remaining8.c12_45]
+  structures in the cone: 699; with a field of a watched type: [F12S.Next.In59,
+ F12S.Remaining10,
+ F12S.Remaining8,
+ F12S.Remaining2,
+ F12S.Remaining3,
+ F12S.Remaining9]
+  axioms in the cone: [Quot.sound, Classical.choice, propext]
+  non-library modules: [Upper,
+ WeylTop.VanDerCorput,
+ NicenessConjectures.Statements,
+ DigitInputs,
+ Short,
+ Nine,
+ F12S.Assembly,
+ Windows,
+ F12S.C55.Smooth,
+ Affine,
+ Kernel,
+ SevenCheck,
+ F12S.C70.Bridge,
+ Grid,
+ Cost,
+ F12S.C57.Final,
+ SevenRow,
+ DyadicRow,
+ Classes,
+ F12S.Next.Shapes59,
+ F12S.Remaining,
+ F12S.C57.Engines,
+ F12S.PropV,
+ F12S.Next.Assembly63,
+ F12S.Main,
+ F12S.Remaining10,
+ F12S.C55.Assembly2,
+ F12S.Next.Fields,
+ F12S.Remaining8,
+ F12S.NonUnits,
+ Roots,
+ F12S.C65a,
+ Integral,
+ F12S.C55.Assembly,
+ Tail,
+ F12S.C70.Final,
+ Physical,
+ Ledger,
+ Residues,
+ F12S.Remaining2,
+ Pairs,
+ F12S.Units,
+ Address,
+ LemmaC,
+ F12S.C55.Defs,
+ Combine,
+ F12S.Remaining3,
+ Six,
+ WeylTop.Basic,
+ Scaled,
+ Quadratic,
+ F12S.C57.Cases48,
+ Arc,
+ F12S.Smooth.Big,
+ F12S.Defs,
+ Tent,
+ Large,
+ F12S.C43.Engines,
+ Block,
+ F12S.Next.Assembly59,
+ F12S.C43.ExclI,
+ Exclusion,
+ F12S.C37C58,
+ Labels,
+ F12S.C70.Shapes,
+ F12S.Next.C56,
+ F12S.Inputs,
+ F12.Expsum,
+ F12S.Smooth.Leaves,
+ Denominator,
+ Compare,
+ F12S.Next.C0,
+ Pairing,
+ CoverSeven,
+ Wall,
+ F12S.Endpoints,
+ F12S.C55.Table,
+ F12S.Next.Defs,
+ F12S.C57.Cases37,
+ Translate,
+ Small,
+ F12S.C43.ExclH,
+ F12S.Remaining9,
+ NicenessConjectures.Basic,
+ Zero]
+=== wall 157.7 s, peak RSS 6.49 GiB (6802208 KiB), exit 0

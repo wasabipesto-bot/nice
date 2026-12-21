@@ -5,12 +5,14 @@ With --check FILE: verify that the MODS list in build-all.sh covers every file o
 import re, sys, pathlib
 pkg = pathlib.Path(sys.argv[1])
 files = sorted(pkg.glob("F12S/**/*.lean")) + sorted(pkg.glob("Lumen/*.lean")) + sorted(pkg.glob("*.lean")) \
-    + sorted(pkg.glob("probe-tools/*.lean")) + sorted(pkg.glob("WeylTop/**/*.lean")) + sorted(pkg.glob("F12/**/*.lean"))
+    + sorted(pkg.glob("probe-tools/*.lean")) + sorted(pkg.glob("WeylTop/**/*.lean")) + sorted(pkg.glob("F12/**/*.lean")) \
+    + sorted(pkg.glob("Generated/*.lean"))
+# (INT10: Generated/*.lean are our generated files, top-level modules like Lumen/*)
 # (INT7: WeylTop/** and F12/** are our own sources copied in, module names WeylTop.X and F12.X)
 mod = {}
 for f in files:
     r = f.relative_to(pkg)
-    if r.parts[0] in ("Lumen", "probe-tools") or len(r.parts) == 1:
+    if r.parts[0] in ("Lumen", "probe-tools", "Generated") or len(r.parts) == 1:
         name = r.stem
     else:
         name = ".".join(r.with_suffix("").parts)

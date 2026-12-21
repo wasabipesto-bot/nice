@@ -55,6 +55,24 @@ def main():
             b = 10; a = H; s = 1
             p = max(0, int(round(1.5 * ex)) - 1)
             rows = [(2, p, 1)]
+        elif reg == "b2sq":     # base 2, square only, D ~ H^1.5, generic large start
+            b = 2; a = 3 * 10**15 + 7; s = 1
+            rows = [(2, 75, 1)]
+        elif reg == "b2sqhard":   # base 2, square bit that changes about every step (2n ~ 2^53)
+            b = 2; a = 3 * 10**15 + 7; s = 1
+            rows = [(2, 52, 1)]
+        elif reg == "b2sqfast":   # base 2, square bit well below the per-step increment
+            b = 2; a = 3 * 10**15 + 7; s = 1
+            rows = [(2, 45, 1)]
+        elif reg == "b2jointhard":
+            b = 2; a = 3 * 10**15 + 7; s = 1
+            rows = [(2, 50, 1), (3, 102, 1)]
+        elif reg == "b2joint":  # base 2, joint, interior
+            b = 2; a = 3 * 10**15 + 7; s = 1
+            rows = [(2, 75, 1), (3, 120, 1)]
+        elif reg == "b2lin":    # base 2, degree-1 block of a progression (factor 1/2 claim)
+            b = 2; a = 3 * 10**15 + 7; s = 987654321987
+            rows = [(1, 30, 1)]
         else:
             raise SystemExit("unknown regime")
         st, dt, ok, coll = run(b, rows, a, s, H, verify)

@@ -46,15 +46,12 @@ open Lean Meta in
     cmp (`F12S.Remaining10 ++ f) (`Lumen.Dyadic.Given ++ f)
   logInfo m!"Given has {(getStructureFields (← getEnv) ``Lumen.Dyadic.Given).size} fields: {getStructureFields (← getEnv) ``Lumen.Dyadic.Given}"
 
-/-- does `e` contain a ∀ or λ binder whose domain is `ty`? -/
-partial def binderHas (ty : Lean.Expr) : Lean.Expr → Bool
-  | .forallE _ d b _ => d == ty || binderHas ty d || binderHas ty b
-  | .lam _ d b _ => d == ty || binderHas ty d || binderHas ty b
-  | .app f a => binderHas ty f || binderHas ty a
-  | .mdata _ e => binderHas ty e
-  | .letE _ t v b _ => binderHas ty t || binderHas ty v || binderHas ty b
-  | .proj _ _ e => binderHas ty e
-  | _ => false
+/-- does `e` contain a ∀ or λ binder whose domain is `ty`? (`Expr.find?` caches shared subterms) -/
+def binderHas (ty : Lean.Expr) (e : Lean.Expr) : Bool :=
+  (e.find? fun s => match s with
+    | .forallE _ d _ _ => d == ty
+    | .lam _ d _ _ => d == ty
+    | _ => false).isSome
 
 open Lean Meta in
 -- cone search: names, hypothesis types, structures, axioms, modules

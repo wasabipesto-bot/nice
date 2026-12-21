@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-20 21:36 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-21 07:19 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -10,33 +10,29 @@ Updated 2026-12-20 21:36 UTC. To work on an item of section 2 or 3, first open a
   three times; 3,700,000 ≤ m/3 < 10,819,336 by a computation verified by separate code); the bases
   below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000, merged and verified on
   2026-12-16 (C12.44): closed for every prime.
-- **(b) Conjecture 12, exact computations: done to 16,000,000** (2026-12-16, C12.44: every base ≤ 16,000,000 merged and
+- **(b) Conjecture 12, exact computations: done to 16,000,000** (C12.44, 2026-12-16: every base ≤ 16,000,000 merged and
   verified, none nice; with the recorded theorems every base with b − 1 = P, 3P, 4P, 7P, 8P, 9P and the five power rows
-  are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine is now a cross-machine check only. [Done 2026-12-17: merged and verified, and identical base by base to the cluster run at all 390,565 bases.] [2026-12-20 21:36 UTC: a second full run 1,000,001–16,000,000 with an independent program is prepared, not run (C12.81, `PUSH24/XII6/run2/`); whether it runs is with the user.] Program:
+  are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine agrees with the cluster run base by base at all
+  390,565 bases. A second full run with an independent program (C12.81, `PUSH24/XII6/run2/`) is prepared and will not be
+  run on the cluster; a random 1 % of the bases is being run with it on a local machine, as a search for a defect. Program:
   `PUSH24/XII6/bridge.c`.
 - **(c) Conjecture 1.** The base-32 count: done 2026-12-16 (C1.1: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) stays open.
-- **(d) Conjecture 12: done 2026-12-19 (C12.72: settled; the only nice two-run root in any base is 69 in base 10;
-  a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above 16,000,000 run by their authors and re-run in full by a referee's own program; the chain read a third time as one argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; parts in Lean (the lemmas named in the entries, and separately every b ≥ 10^5,592,406 + 1); not in Lean as a whole; not read by a person).** Issues 99, 103 and 105 delivered and closed (C12.68–C12.71); items 2(d) and 2(t) leave this section
-  as done. [2026-12-20: issue 107 (item 2(a), (O8)) delivered, C12.73; the second run of C12.16's range A is done
-  (addendum under C12.16).] [Delivered 2026-12-20: issue 115, C10.4.] [Delivered 2026-12-20: issue 121, C10.7; issues 125, 127, 129, C12.74–C12.77 (with 123).] **Claimed: a direct Lean exclusion for the
-  class (4; 2; 16), aimed at the hypothesis `c12_55f` (issue 131, the contributor Lumen, acknowledged).** [2026-12-20: a note was posted
-  for the contributor at 16:31 UTC: the field is bypassed in the package (F12S.11); what is left of it is m = 4P, 8P, 2^i,
-  3·2^i; at 2^i a proof would still give the written part of C12.37 from e = 44 (lead L2).] [2026-12-20 19:08 UTC: claims 131, 133 and 135
-  delivered (pull requests 132, 134, 136; C12.78–C12.80): 132 proves the class (4; 2; 16) only at moduli where m/2 has an
-  odd divisor 7 ≤ t ≤ 3000, which none of the four shapes has, so `c12_55f` stays bypassed, not proved; 134 and 136 derive
-  `c12_37` and `c12_58` in Lean from six other hypotheses, which remain (F12S.12).] **Claimed: a common Lean reduction for
-  C12.45 and C12.46 on the mixed powers 2^i·3^j (issue 137, the contributor Lumen, acknowledged 17:42 UTC with a note that
-  `smooth_big` already covers i ≥ 11 at m ≥ 10⁹ (F12S.11), so what is open there is 3 ≤ i ≤ 10 at m ≥ 10⁹ and the bases of
-  C12.46 below 10⁹).** The assembly of the chain is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.3): `conj12_of_remaining : Remaining → Niceness.conj12` derives Dan's statement, imported unchanged, from 17 recorded results taken as hypotheses, with Proposition V and C12.70 proved there; this is not a Lean proof of conjecture 12, and seven of the 17 hypotheses (the runs C12.1, C12.9, C12.44, and C12.15's Theorem E, C12.16, C12.13, the certificate of C12.65) contain computations that the designer judges beyond Lean's kernel, with parts of C12.37 and C12.59 too [superseded 2026-12-20 05:08 UTC: the assembly now has 27 hypotheses and eleven statements proved in Lean (F12S.4–F12S.8)].
-  [Earlier text of this item, superseded 2026-12-19: (d) Conjecture 12, the three residual triples (3, 1, 6), (4, 1, 6), (9, 4, 3) for 16,000,000 < b − 1 < 10⁹ (item 2(d)): claimed (issue 103, the contributor Lumen, acknowledged). Also Lumen's and still open: issue 99 (partly delivered, C12.68). [Delivered 2026-12-19: issues 95 and 97, C12.67; issue 101, C12.69.] [Delivered 2026-12-19: issue 91 (a finite list of unit directions near the 16M boundary), C12.64; issue 93, C12.65.] [Earlier claims here, delivered 2026-12-18: issue 63 (the class (4; 2; 16)), C12.47; issue 75 (weighted divisor ranks and a lower Corollary 12 cutoff), C12.54, C12.55; issue 83 (unit exceptions at the exact-run boundary and wider diagonal denominators), C12.60; issues 85, 87, 89, C12.61–C12.63.]]
-- **(e) Under check here:** nothing at the moment. The chain in the gap was read a third time as one argument (`contrib-checks/pr104/CHECK-C.md`, 2026-12-19: it holds
-  as stated). The third reading of the chain at 10⁹ is done: holds as recorded
-  (`contrib-checks/pr88/CHECK-C.md`, 2026-12-18). The third reading at
-  9·10¹² is done (`contrib-checks/pr76/CHECK-C.md`). The third reading of the whole chain at 10¹⁴ (C12.53 (S3)) is done:
-  no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC). The third reading of pull request 60's analytic inputs is done (C12.45,
-  checked three times). Pull requests 46 to 114 are checked and recorded (C12.35 to C12.73, C3.1, C10.2, C10.3). Issues 39, 41, 43, 45, 47,
-  49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133 and 135 were delivered and are closed.
+- **(d) Conjecture 12: settled on the record since 2026-12-19** (C12.72: the only nice two-run root in any base is 69 in
+  base 10; a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for
+  b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above
+  16,000,000 run by their authors and re-run in full by a referee's own program; the chain read a third time as one
+  argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
+  the assembly from 20 named hypotheses, which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
+  not read by a person).
+- **(e) Claims and checks.** **Claimed: output-sensitive listing on dense lists for a linear fraction of the window,
+  toward conjecture 2's reopening condition R2 and conjecture 4 (issue 153, the contributor Lumen, acknowledged 05:17 UTC).**
+  Under check: nothing. Open request: the contributor is asked to add the generated files of pull requests 138 and 140
+  to the repository (the package uses our own, made by the referees' generators).
+  Pull requests 46 to 152 are checked and recorded; every odd-numbered issue from 39 to 151 was delivered and is closed.
+  Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹ (`contrib-checks/pr88/CHECK-C.md`),
+  at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴ (`contrib-checks/pr72/CHECK-C.md`), and pull
+  request 60's analytic inputs (C12.45).
 - **(f) Conjecture 12, the layer above Theorem S: done as far as Corollary 12** (`PUSH24/XII16/`, C12.43: no nice
   two-run number for every b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times). Nothing further is in
   progress on it here. Theorem S itself: `PUSH24/XII15/` (C12.42). [2026-12-18: carried down to 10¹⁴ by contributed
@@ -246,16 +242,25 @@ Updated 2026-12-20 21:36 UTC. To work on an item of section 2 or 3, first open a
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
   distinct digits (`PUSH24/CLT/`, written proof, checked twice). Its rate: b^(−1/4) up to logarithms, done (contributed, CLT.2). Open: the optimal rate, a local limit theorem, Lean
   for either central limit theorem.
-- **(g) Conjectures 1–4.** Open. [2026-12-20, conjecture 3: C3.1 gives the separation requirement alone, at more than the requested count, for prime powers b ≥ b₀ (ineffective), b mod 5 ≠ 1; exterior distinctness jointly with separation stays open, and a model estimate (not a proof) says the fixed-M route cannot reach it.] Read `DEAD-ENDS.md` §1 first. Conjecture 3: a contributed partial result (C6E.2, pull
-  request 30) gives neither clause in full; both clauses remain open, and the result's threshold is not evaluated.
-  - 1: open; the calibration counts show no penalty, and a few percent is not excluded. Not yet tried: an
-    arithmetic identity tying the two missing labels to n (statistics cannot do it).
-  - 2: open; no method below exhaustive search (four rounds closed, and the Subset Sum method of BX.5). Not yet tried: a decision or counting method
-    that never lists pairs; using the structure of the lists (see 4).
-  - 3: open, assessed as out of reach of the tools here (`PUSH24/III/NOTES.md`). Not yet tried: a count at small
-    bases as calibration. The interval-like variant looks provable by the method of conjecture 10.
-  - 4: mis-accounted as stated, and Hopcroft-hard for arbitrary lists. Not yet tried: a join that walks both
-    prefix-closed digit trees and prunes on the interior block over a subtree (a p-adic or mixed bound).
+- **(g) Conjectures 1–4.** Open. Read `DEAD-ENDS.md` §1 first.
+  - 1: the calibration counts show no penalty at bases 30 and 32, and a few percent is not excluded; relabelling within
+    label pairs at fixed positions is ruled out as a route (C1.2: the pair record determines the root). Not yet tried:
+    an arithmetic identity tying the two missing labels to n (statistics cannot do it); switchings that move letters
+    between positions or pairs.
+  - 2: assessed and parked (C2.1): no method below exhaustive search; certificates with per-mode size bounds are closed by
+    proof; exact joint counts exist for a fixed number of digit tests on a progression (C2.2) but save nothing at
+    reachable sizes and no power for about b tests. Reopening conditions R1–R6 in `C2/ASSESSMENT.md` §5. Dense lists:
+    claimed (issue 153, item 1(e)).
+  - 3: assessed as out of reach of the tools here (`PUSH24/III/NOTES.md`). The separation requirement alone holds, at more
+    than the requested count, for prime powers b ≥ b₀ with b mod 5 ≠ 1 (C3.1, ineffective); exterior distinctness jointly
+    with separation stays open, and a model estimate (not a proof) says the fixed-M route cannot reach it; the Fourier
+    certification of the middle falls below the requested rate in the uniform model (C3.2); C6E.2 gives neither clause in
+    full. Not yet tried: a count at small bases as calibration. The interval-like variant looks provable by the method of
+    conjecture 10.
+  - 4: mis-accounted as stated; Hopcroft-hard for arbitrary lists; under the Orthogonal Vectors conjecture its relative
+    with one fixed forbidden set has no M^(2−δ) algorithm (C4.1), so an algorithm must use the forced digits or the
+    structure of the lists. Not yet tried: a join that walks both prefix-closed digit trees and prunes on the interior
+    block over a subtree (a p-adic or mixed bound); dense lists are claimed (issue 153, item 1(e)).
 - **(h) Conjecture 6, existence form.** Larger θ asymptotically: done (contributed, C6E.1, C6E.2: every θ < 0.7793 for all
   sufficiently large b). Remaining: an explicit threshold for those constants, any of them in Lean, and constants above
   0.6405 from an explicit base such as 2^100. A written, human-readable account of the equidistribution argument that
@@ -309,44 +314,36 @@ Updated 2026-12-20 21:36 UTC. To work on an item of section 2 or 3, first open a
   no long unit digit from 16,000,000].] [2026-12-19: non-unit digits from 16,000,000 to 10⁹ reduced to the eleven classes and
   three residual triples (C12.67–C12.69); the residual triples claimed (issue 103, section 1(d)).]
 
-- **(u) A Lean proof of the whole chain for conjecture 12** (C12.72 and its inputs; today only every b ≥
-  10^5,592,406 + 1 and local lemmas are in Lean). Unclaimed. [2026-12-20: the assembly is in Lean (F12S.2, F12S.3; not a Lean
-  proof of conjecture 12). What remains is to discharge its 17 hypotheses, item (x).]
+- **(u) A Lean proof of the whole chain for conjecture 12** (C12.72 and its inputs). In Lean today: every
+  b ≥ 10^5,592,406 + 1 (C12.24), local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining11`: Dan's statement
+  from 20 named hypotheses, 20 statements proved there, ten audits; not a Lean proof of conjecture 12). What remains is to
+  discharge the 20 hypotheses, items (x)–(x5). Unclaimed.
 - **(v) A reading of the proof of conjecture 12 by a person.** Unclaimed.
 - **(w) Third recomputations of the ledgers of C12.64, C12.66 and C12.67** (each recomputed by one referee only).
   Unclaimed. [Done 2026-12-20: all three hold (`contrib-checks/pr92/RECOMP.md`, `pr96/RECOMP.md`, `pr98/RECOMP.md`).]
-- **(x) Discharge in Lean the 17 remaining hypotheses of `F12S/conj12s/` (`Remaining`).** [Superseded 2026-12-20 05:08 UTC: the package is now at `Remaining6` with 27 hypotheses and eleven statements proved (F12S.4–F12S.7); the open items for Lean are (x1)–(x3) below.] Unclaimed. The designer's
-  first guesses (`F12S/DESIGN.md` §5; † = contains computations judged beyond Lean's kernel, dischargeable only by a
-  verified checker with a certificate, or not at all): `c12_1` † (10⁵ bases); `c12_9` † (720,000 bases); `c12_44` † (a
-  cluster run); `c12_15E` † (136,035,453 witnesses; analytic part unknown, several legs); `c12_16` † (range A, bridge, X,
-  X₂; written part ≥ 10 legs); `c12_13` † (written part ≥ 10 legs); `c12_32` (Fourier-analytic, 5–15 legs); `c12_34`
-  (as `c12_32`); `c12_37` (written part unknown; the computed part e = 24–29 beyond the kernel); `c12_64` (a
-  transcendental ledger, 5–10 legs); `c12_65a` (written, 2–4 legs); `c12_65b` † (68,027,880-row certificate); `c12_67`
-  (≥ 5 legs, transcendental ledger); `c12_68` (may fit the kernel only with a checker); `c12_69` (certificate maybe
-  kernel-sized; margins transcendental); `c12_59` (computed rows beyond the kernel; the logic 1–2 legs); `c12_63` (many legs;
-  10⁹ … 10^5,592,406 is the obstacle).
+- **(x) The 20 remaining hypotheses of `F12S/conj12s/` (`Remaining11`).** By the designers' grouping (an assessment,
+  `F12S/DESIGN-ROUND5.md` §2.4, `F12S/DESIGN-ROUND4.md` Part 1): 10 written (in Round 5's ranking: C12.62, C12.69, C12.64,
+  C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34) and 10 containing computations a kernel cannot replay
+  (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.65 (b) narrowed to its ordinary part, C12.41, C12.35,
+  C12.40); what is trusted in place of those computations is listed in `F12S/DESIGN-ROUND4.md` Part 1. Five rows are
+  derived in Lean from six of these hypotheses (C12.79, C12.80, C12.82, C12.83; F12S.12, F12S.14). Open to contributions.
 - **(x1) Lean, layer F: the projection framework of XII15** (Lemmas A–H: exponential sums of the labels, Fejér/tent
   kernels, the address/arc tests) as Lean theorems with explicit constants. Unclaimed. (`F12S/DESIGN-ROUND4.md` Part 1, the
   designer's assessment: "several days of legs, and unknown".)
 - **(x2) Lean, layer I: certified interval evaluation** of the sinc/π ledgers (hundreds to tens of thousands of rows).
   Unclaimed.
-- **(x3) Then the 13 written hypotheses that need (x1) and (x2):** C12.55b, C12.55c, C12.45, C12.39, C12.62, C12.63 (i),
-  C12.64, C12.65 (a), C12.67, C12.68, C12.69, C12.32, C12.34. Unclaimed. [2026-12-20 15:26 UTC: C12.65 (a) is discharged (C12.77, F12S.9);
-  the package now has 26 hypotheses, 12 written ones here; C12.55b is aimed at by claim 131; for (x1), XII15 §§2–4's lemmas
-  are in Lean (C12.74–C12.76).] The other 14 hypotheses (C12.65 (b), C12.1, C12.9,
-  C12.44, C12.15 Theorem E, C12.16, C12.13, C12.37, C12.41, C12.58, C12.35, C12.40, C12.38, C12.46) contain computations a
-  kernel cannot replay; what is trusted instead is listed in `F12S/DESIGN-ROUND4.md` Part 1 and `EXPERIMENTS.md` F12S.8. [2026-12-20 17:35 UTC: the package now has 25 hypotheses (F12S.11): 11 written, in the ranking of `F12S/DESIGN-ROUND5.md` §2.4: C12.45 for 3 ≤ i ≤ 10, C12.62, C12.69, C12.64,
-  C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34; and 14 computations. C12.55b is bypassed, not proved.] [2026-12-20 19:08 UTC: the package now has 23 hypotheses (F12S.12): the same 11 written, and 12 others; `c12_37` and `c12_58` are derived from six of the remaining hypotheses (C12.64, C12.65 (b), C12.67, C12.68, C12.69, C12.63 (i)), which remain hypotheses.]
+- **(x3) The 10 written hypotheses** need (x1) and (x2) (`F12S/DESIGN-ROUND5.md` §2.4: each more than eight legs away;
+  ranks 4 to 10 need a certified evaluator). Unclaimed.
 - **(x4) Three leads of the round-5 design** (`F12S/DESIGN-ROUND5.md` §3.3; open, unclaimed): L1, an engine for many small
-  walls (would finish `c12_45r`, the part of `c12_46r` above 10⁹ and the written part of `c12_38`); L2, `c12_55f` at the
-  shape 2^i (would give the written part of C12.37 from e = 44); L3, walls for the table of C12.68 (at least 15 legs). [2026-12-20 19:08 UTC:
-  `c12_37` is now derived from six other hypotheses (F12S.12).]
+  walls (its targets `c12_45r`, `c12_46r` and `c12_38` are now derived from six other hypotheses, C12.82, C12.83,
+  F12S.14); L2, `c12_55f` at the shape 2^i (the field is no longer used by the package); L3, walls for the table of
+  C12.68 (at least 15 legs).
 - **(x5) A certified evaluator for the ledgers** (layer I): its requirement list is `F12S/DESIGN-ROUND5.md` Part 4 (π, sin,
   sinc and roots at rational arguments with outward rounding; sums of up to 8,192 terms with tails; block maxima; rows
-  per field from 7 to 43,456; margins down to 1.6 % relative and 1.56·10⁻⁵ absolute). Unclaimed. [2026-12-20 19:08 UTC: a feasibility
-  study is in (F12S.13, `F12S/DESIGN-LAYER-I.md`): a checker on natural numbers with soundness proved once, rows by
-  `decide +kernel`, standard axioms; five real C12.62 rows proved (25–29 s, about 8.4 GB each); a C12.55s row not proved;
-  kernel time per ledger extrapolated; the evaluator alone discharges no hypothesis. Whether to build on it is with the user.]
+  per field from 7 to 43,456; margins down to 1.6 % relative and 1.56·10⁻⁵ absolute). A feasibility study
+  (F12S.13, `F12S/DESIGN-LAYER-I.md`) found it possible: a checker on natural numbers with soundness proved once, rows by
+  `decide +kernel`, standard axioms; five real C12.62 rows proved (25–29 s, about 8.4 GB each); kernel time per ledger
+  extrapolated; the evaluator alone discharges no hypothesis. No pilot is planned here; open to contributions.
 - **(y) A third reading of C12.73's written reduction, and a rigorous (interval) proof of its §2.1 sums.** Unclaimed.
 
 ## 3. Wanted because it is independent

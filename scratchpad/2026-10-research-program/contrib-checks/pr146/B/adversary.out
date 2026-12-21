@@ -1,0 +1,12 @@
+b=2 H=20000 cases=150 mismatches=0 runs/H: max=0.9162 median=0.4982 min=0.0465 secs=63.6
+  worst runs/H=0.9162 leaves/H=0.7571 {'a': 792, 's': 127, 'p': 26, 'q': 50}
+  worst runs/H=0.8964 leaves/H=0.6780 {'a': 9823, 's': 1, 'p': 13, 'q': 28}
+  worst runs/H=0.8955 leaves/H=0.6889 {'a': 3617, 's': 4, 'p': 16, 'q': 35}
+b=3 H=20000 cases=150 mismatches=0 runs/H: max=0.9607 median=0.5345 min=0.0309 secs=56.9
+  worst runs/H=0.9607 leaves/H=0.7548 {'a': 28118, 's': 5862, 'p': 22, 'q': 39}
+  worst runs/H=0.9507 leaves/H=0.7353 {'a': 121927, 's': 242, 'p': 16, 'q': 33}
+  worst runs/H=0.9460 leaves/H=0.7177 {'a': 33924, 's': 2913, 'p': 21, 'q': 38}
+b=10 H=20000 cases=150 mismatches=0 runs/H: max=0.9981 median=0.7097 min=0.0566 secs=65.5
+  worst runs/H=0.9981 leaves/H=0.8633 {'a': 277759, 's': 361132028, 'p': 18, 'q': 33}
+  worst runs/H=0.9974 leaves/H=0.7483 {'a': 853092018732, 's': 96019177, 'p': 17, 'q': 30}
+  worst runs/H=0.9974 leaves/H=0.7212 {'a': 38530317398, 's': 8572537, 'p': 15, 'q': 30}

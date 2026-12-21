@@ -1,0 +1,28 @@
+selftest b=102 chk=b64e5c75fcb4709a expected=b64e5c75fcb4709a ok
+selftest b=104 chk=0c4007e1bb0cd4d0 expected=0c4007e1bb0cd4d0 ok
+selftest b=105 chk=9c69db9e14ab994e expected=9c69db9e14ab994e ok
+selftest b=110 chk=248fe4b912700e98 expected=248fe4b912700e98 ok
+selftest b=2000 chk=5b4f9c2b9b155b3c expected=5b4f9c2b9b155b3c ok
+selftest b=4000 chk=574e9f90927a27e6 expected=574e9f90927a27e6 ok
+selftest b=100665 chk=a6c33dc1daca5b35 expected=a6c33dc1daca5b35 ok
+selftest b=101625 chk=6dcaa8cad8672ea3 expected=6dcaa8cad8672ea3 ok
+selftest b=104265 chk=45ef3659471aade7 expected=45ef3659471aade7 ok
+selftest b=1000109 chk=a7ac3220ccf21087 expected=a7ac3220ccf21087 ok
+selftest b=1000125 chk=a762e93949295771 expected=a762e93949295771 ok
+selftest b=1048577 chk=6b3ae4e5dd3f4ebb expected=6b3ae4e5dd3f4ebb ok
+selftest b=2359297 chk=e502cdc757858049 expected=e502cdc757858049 ok
+selftest b=4782970 chk=3e7bbb5a868114f3 expected=3e7bbb5a868114f3 ok
+selftest b=9437185 chk=7bccc41c9d71a4c8 expected=7bccc41c9d71a4c8 ok
+selftest b=14348908 chk=06b558f77d34a8a7 expected=06b558f77d34a8a7 ok
+selftest b=14821685 chk=cb208a1dcce40307 expected=cb208a1dcce40307 ok
+selftest b=15947938 chk=78796fdcd6759625 expected=78796fdcd6759625 ok
+selftest b=10 chk=f4cfa0fc51f09983 expected=f4cfa0fc51f09983 ok
+selftest b=1006425 chk=cf09077a1327697d expected=cf09077a1327697d ok
+selftest b=8000265 chk=2da8cc5129f21c12 expected=2da8cc5129f21c12 ok
+selftest b=15982665 chk=1e8de987f4ecda0e expected=1e8de987f4ecda0e ok
+selftest run 101..3000: 1058955 bytes fnv=8f9cebbc77ddea43 expected=8f9cebbc77ddea43 ok
+selftest length controls: 20 words, 0 mismatches ok
+selftest 22 bases + run 101..3000 + length controls: PASSED
+real 24.30
+user 24.10
+sys 0.08

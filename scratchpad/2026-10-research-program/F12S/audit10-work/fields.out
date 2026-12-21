@@ -1,0 +1,22 @@
+counts R10 23 R11 20
+R11 == R10 minus c12_38, c12_46r, c12_45r, with c12_65b -> c12_65o : Lumen.UnitPairs.Ordinary in place: True
+R11 names: c12_1 c12_9 c12_44 c12_15E c12_16 c12_32 c12_34 c12_13 c12_64 c12_65o c12_67 c12_68 c12_69 c12_41 c12_35 c12_40 c12_62 c12_63i c12_39 c12_55s
+c12_65b field : ∀ m x (Z : ℤ), 16000000 ≤ m → 1 ≤ x → x < m → Nat.Coprime x m → Z ∈ ([1, -1, 2, -2] : List ℤ) → ((Z.natAbs = 1 ∧ HZ m x Z ≤ 100) ∨ (Z.natAbs = 1 ∧ HZ m x Z ≤ 231 ∧ (m : ℤ) ∣ (x : ℤ) ^ 3 - Z ^ 3) ∨ (Z.natAbs = 2 ∧ HZ m x Z ≤ 64) ∨ (Z.natAbs = 2 ∧ HZ m x Z ≤ 159 ∧ (m : ℤ) ∣ (x : ℤ) ^ 3 - Z ^ 3)) → ¬ Long (m + 1) x
+Ordinary      : ∀ m x (Z : ℤ), 16000000 ≤ m → 1 ≤ x → x < m → Nat.Coprime x m → Z ∈ ([1, -1, 2, -2] : List ℤ) → ((Z.natAbs = 1 ∧ HZ m x Z ≤ 100) ∨ (Z.natAbs = 2 ∧ HZ m x Z ≤ 64)) → ¬ Long (m+1) x
+c12_65b with the two enlarged disjuncts deleted == Ordinary (spaces ignored): True
+  reduced: ∀ m x (Z : ℤ), 16000000 ≤ m → 1 ≤ x → x < m → Nat.Coprime x m → Z ∈ ([1, -1, 2, -2] : List ℤ) → ((Z.natAbs = 1 ∧ HZ m x Z ≤ 100) ∨ (Z.natAbs = 2 ∧ HZ m x Z ≤ 64)) → ¬ Long (m + 1) x
+c12_65b_of_ordinary binder names: ['h']
+c12_65b_of_ordinary binder == [(h, Lumen.UnitPairs.Ordinary)]: True
+c12_65b_of_ordinary conclusion == R10 c12_65b : True
+c12_38_of_six binder names: ['c12_64', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_63i']
+c12_38_of_six binders == R10 field texts: True ; names == six: True
+c12_38_of_six conclusion == R10 c12_38 : True
+c12_46r_of_six binder names: ['c12_64', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_63i']
+c12_46r_of_six binders == R10 field texts: True ; names == six: True
+c12_46r_of_six conclusion == R10 c12_46r : True
+c12_45r_of_six binder names: ['c12_64', 'c12_65b', 'c12_67', 'c12_68', 'c12_69', 'c12_63i']
+c12_45r_of_six binders == R10 field texts: True ; names == six: True
+c12_45r_of_six conclusion == R10 c12_45r : True
+R10 c12_38 : ∀ j, 14 ≤ j → NoTwoRun (4 * 3 ^ j + 1)
+R10 c12_46r : ∀ i j, 3 ≤ i → 3 ≤ j → 16000000 < 2 ^ i * 3 ^ j → 2 ^ i * 3 ^ j < 10 ^ 16 → (i ≤ 10 ∨ 2 ^ i * 3 ^ j < 10 ^ 9) → NoTwoRun (2 ^ i * 3 ^ j + 1)
+R10 c12_45r : ∀ i j, 3 ≤ i → i ≤ 10 → 3 ≤ j → 10 ^ 16 ≤ 2 ^ i * 3 ^ j → NoTwoRun (2 ^ i * 3 ^ j + 1)
