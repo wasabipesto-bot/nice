@@ -1,0 +1,252 @@
+b=4 k=1 T=1 T_unit_r0=1 T_nonunit_r0=0 bound=2 exceeds=0 T/model=0.3333
+b=4 k=2 T=1 T_unit_r0=1 T_nonunit_r0=0 bound=4 exceeds=0 T/model=0.6667
+b=4 k=3 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=0 exceeds=0 T/model=-1.0000
+rc=0 b=4 K=3 check=0
+b=6 k=1 T=2 T_unit_r0=1 T_nonunit_r0=1 bound=4 exceeds=0 T/model=0.4000
+b=6 k=2 T=4 T_unit_r0=2 T_nonunit_r0=2 bound=16 exceeds=0 T/model=0.4000
+b=6 k=3 T=1 T_unit_r0=1 T_nonunit_r0=0 bound=32 exceeds=0 T/model=0.3000
+b=6 k=4 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=0 exceeds=0 T/model=-1.0000
+rc=0 b=6 K=4 check=0
+b=8 k=1 T=5 T_unit_r0=3 T_nonunit_r0=2 bound=6 exceeds=0 T/model=0.7143
+b=8 k=2 T=8 T_unit_r0=8 T_nonunit_r0=0 bound=36 exceeds=0 T/model=0.3048
+b=8 k=3 T=13 T_unit_r0=13 T_nonunit_r0=0 bound=144 exceeds=0 T/model=0.3302
+b=8 k=4 T=2 T_unit_r0=2 T_nonunit_r0=0 bound=288 exceeds=0 T/model=0.2032
+b=8 k=5 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=0 exceeds=0 T/model=-1.0000
+rc=0 b=8 K=5 check=0
+b=9 k=1 T=5 T_unit_r0=5 T_nonunit_r0=0 bound=7 exceeds=0 T/model=0.6250
+b=9 k=2 T=21 T_unit_r0=21 T_nonunit_r0=0 bound=49 exceeds=0 T/model=0.5625
+b=9 k=3 T=53 T_unit_r0=53 T_nonunit_r0=0 bound=245 exceeds=0 T/model=0.6388
+b=9 k=4 T=45 T_unit_r0=45 T_nonunit_r0=0 bound=735 exceeds=0 T/model=0.8136
+b=9 k=5 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=735 exceeds=0 T/model=-1.0000
+rc=0 b=9 K=5 check=0
+b=10 k=1 T=6 T_unit_r0=3 T_nonunit_r0=3 bound=8 exceeds=0 T/model=0.6667
+b=10 k=2 T=36 T_unit_r0=22 T_nonunit_r0=14 bound=64 exceeds=0 T/model=0.7143
+b=10 k=3 T=126 T_unit_r0=70 T_nonunit_r0=56 bound=384 exceeds=0 T/model=0.8333
+b=10 k=4 T=147 T_unit_r0=87 T_nonunit_r0=60 bound=1536 exceeds=0 T/model=0.8102
+b=10 k=5 T=22 T_unit_r0=14 T_nonunit_r0=8 bound=3072 exceeds=0 T/model=0.6063
+b=10 k=6 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=0 exceeds=0 T/model=-1.0000
+rc=0 b=10 K=6 check=0
+b=12 k=1 T=6 T_unit_r0=3 T_nonunit_r0=3 bound=10 exceeds=0 T/model=0.5455
+b=12 k=2 T=45 T_unit_r0=21 T_nonunit_r0=24 bound=100 exceeds=0 T/model=0.5455
+b=12 k=3 T=211 T_unit_r0=92 T_nonunit_r0=119 bound=800 exceeds=0 T/model=0.5481
+b=12 k=4 T=411 T_unit_r0=225 T_nonunit_r0=186 bound=4800 exceeds=0 T/model=0.4270
+b=12 k=5 T=370 T_unit_r0=211 T_nonunit_r0=159 bound=19200 exceeds=0 T/model=0.3844
+b=12 k=6 T=42 T_unit_r0=36 T_nonunit_r0=6 bound=38400 exceeds=0 T/model=0.2618
+rc=0 b=12 K=6 check=0
+b=14 k=1 T=10 T_unit_r0=5 T_nonunit_r0=5 bound=12 exceeds=0 T/model=0.7692
+b=14 k=2 T=97 T_unit_r0=49 T_nonunit_r0=48 bound=144 exceeds=0 T/model=0.7914
+b=14 k=3 T=628 T_unit_r0=314 T_nonunit_r0=314 bound=1440 exceeds=0 T/model=0.7970
+b=14 k=4 T=2546 T_unit_r0=1258 T_nonunit_r0=1288 bound=11520 exceeds=0 T/model=0.8078
+b=14 k=5 T=5412 T_unit_r0=2760 T_nonunit_r0=2652 bound=69120 exceeds=0 T/model=0.8013
+b=14 k=6 T=4738 T_unit_r0=2386 T_nonunit_r0=2352 bound=276480 exceeds=0 T/model=0.8184
+rc=0 b=14 K=6 check=0
+b=15 k=1 T=11 T_unit_r0=7 T_nonunit_r0=4 bound=13 exceeds=0 T/model=0.7857
+b=15 k=2 T=110 T_unit_r0=68 T_nonunit_r0=42 bound=169 exceeds=0 T/model=0.7555
+b=15 k=3 T=738 T_unit_r0=497 T_nonunit_r0=241 bound=1859 exceeds=0 T/model=0.6912
+b=15 k=4 T=3552 T_unit_r0=2373 T_nonunit_r0=1179 bound=16731 exceeds=0 T/model=0.6931
+b=15 k=5 T=9418 T_unit_r0=6469 T_nonunit_r0=2949 bound=117117 exceeds=0 T/model=0.6563
+b=15 k=6 T=12604 T_unit_r0=8639 T_nonunit_r0=3965 bound=585585 exceeds=0 T/model=0.6587
+rc=0 b=15 K=6 check=0
+b=16 k=1 T=11 T_unit_r0=7 T_nonunit_r0=4 bound=14 exceeds=0 T/model=0.7333
+b=16 k=2 T=111 T_unit_r0=79 T_nonunit_r0=32 bound=196 exceeds=0 T/model=0.6505
+b=16 k=3 T=908 T_unit_r0=652 T_nonunit_r0=256 bound=2352 exceeds=0 T/model=0.6450
+b=16 k=4 T=5155 T_unit_r0=3719 T_nonunit_r0=1436 bound=23520 exceeds=0 T/model=0.6510
+b=16 k=5 T=18097 T_unit_r0=13005 T_nonunit_r0=5092 bound=188160 exceeds=0 T/model=0.6530
+b=16 k=6 T=33977 T_unit_r0=24433 T_nonunit_r0=9544 bound=1128960 exceeds=0 T/model=0.6539
+rc=0 b=16 K=6 check=0
+b=18 k=1 T=10 T_unit_r0=5 T_nonunit_r0=5 bound=16 exceeds=0 T/model=0.5882
+b=18 k=2 T=125 T_unit_r0=65 T_nonunit_r0=60 bound=256 exceeds=0 T/model=0.5515
+b=18 k=3 T=1279 T_unit_r0=673 T_nonunit_r0=606 bound=3584 exceeds=0 T/model=0.5581
+b=18 k=4 T=9306 T_unit_r0=4898 T_nonunit_r0=4408 bound=43008 exceeds=0 T/model=0.5537
+b=18 k=5 T=46424 T_unit_r0=24488 T_nonunit_r0=21936 bound=430080 exceeds=0 T/model=0.5524
+b=18 k=6 T=144333 T_unit_r0=75961 T_nonunit_r0=68372 bound=3440640 exceeds=0 T/model=0.5521
+rc=0 b=18 K=6 check=0
+b=20 k=1 T=14 T_unit_r0=7 T_nonunit_r0=7 bound=18 exceeds=0 T/model=0.7368
+b=20 k=2 T=229 T_unit_r0=121 T_nonunit_r0=108 bound=324 exceeds=0 T/model=0.7878
+b=20 k=3 T=2740 T_unit_r0=1440 T_nonunit_r0=1300 bound=5184 exceeds=0 T/model=0.7855
+b=20 k=4 T=25118 T_unit_r0=13105 T_nonunit_r0=12013 bound=72576 exceeds=0 T/model=0.7913
+b=20 k=5 T=165497 T_unit_r0=86508 T_nonunit_r0=78989 bound=870912 exceeds=0 T/model=0.7899
+b=20 k=6 T=746839 T_unit_r0=389096 T_nonunit_r0=357743 bound=8709120 exceeds=0 T/model=0.7921
+rc=0 b=20 K=6 check=0
+b=21 k=1 T=17 T_unit_r0=11 T_nonunit_r0=6 bound=19 exceeds=0 T/model=0.8500
+b=21 k=2 T=290 T_unit_r0=191 T_nonunit_r0=99 bound=361 exceeds=0 T/model=0.8904
+b=21 k=3 T=3771 T_unit_r0=2498 T_nonunit_r0=1273 bound=6137 exceeds=0 T/model=0.8939
+b=21 k=4 T=36900 T_unit_r0=24893 T_nonunit_r0=12007 bound=92055 exceeds=0 T/model=0.8747
+b=21 k=5 T=273015 T_unit_r0=185019 T_nonunit_r0=87996 bound=1196715 exceeds=0 T/model=0.8712
+b=21 k=6 T=1427242 T_unit_r0=968604 T_nonunit_r0=458638 bound=13163865 exceeds=0 T/model=0.8694
+rc=0 b=21 K=6 check=0
+b=22 k=1 T=18 T_unit_r0=9 T_nonunit_r0=9 bound=20 exceeds=0 T/model=0.8571
+b=22 k=2 T=302 T_unit_r0=156 T_nonunit_r0=146 bound=400 exceeds=0 T/model=0.8326
+b=22 k=3 T=4171 T_unit_r0=2185 T_nonunit_r0=1986 bound=7200 exceeds=0 T/model=0.8267
+b=22 k=4 T=45337 T_unit_r0=23853 T_nonunit_r0=21484 bound=115200 exceeds=0 T/model=0.8237
+b=22 k=5 T=375321 T_unit_r0=197061 T_nonunit_r0=178260 bound=1612800 exceeds=0 T/model=0.8243
+b=22 k=6 T=2253272 T_unit_r0=1181432 T_nonunit_r0=1071840 bound=19353600 exceeds=0 T/model=0.8248
+rc=0 b=22 K=6 check=0
+b=24 k=1 T=18 T_unit_r0=7 T_nonunit_r0=11 bound=22 exceeds=0 T/model=0.7826
+b=24 k=2 T=329 T_unit_r0=133 T_nonunit_r0=196 bound=484 exceeds=0 T/model=0.7431
+b=24 k=3 T=4883 T_unit_r0=2115 T_nonunit_r0=2768 bound=9680 exceeds=0 T/model=0.6966
+b=24 k=4 T=62039 T_unit_r0=27022 T_nonunit_r0=35017 bound=174240 exceeds=0 T/model=0.6941
+b=24 k=5 T=620025 T_unit_r0=270356 T_nonunit_r0=349669 bound=2787840 exceeds=0 T/model=0.6937
+b=24 k=6 T=4711170 T_unit_r0=2048360 T_nonunit_r0=2662810 bound=39029760 exceeds=0 T/model=0.6951
+rc=0 b=24 K=6 check=0
+b=25 k=1 T=19 T_unit_r0=19 T_nonunit_r0=0 bound=23 exceeds=0 T/model=0.7917
+b=25 k=2 T=385 T_unit_r0=385 T_nonunit_r0=0 bound=529 exceeds=0 T/model=0.7926
+b=25 k=3 T=6503 T_unit_r0=6503 T_nonunit_r0=0 bound=11109 exceeds=0 T/model=0.7969
+b=25 k=4 T=88965 T_unit_r0=88965 T_nonunit_r0=0 bound=211071 exceeds=0 T/model=0.7969
+b=25 k=5 T=967646 T_unit_r0=967646 T_nonunit_r0=0 bound=3588207 exceeds=0 T/model=0.7967
+b=25 k=6 T=8130058 T_unit_r0=8130058 T_nonunit_r0=0 bound=53823105 exceeds=0 T/model=0.7968
+rc=0 b=25 K=6 check=0
+b=26 k=1 T=22 T_unit_r0=11 T_nonunit_r0=11 bound=24 exceeds=0 T/model=0.8800
+b=26 k=2 T=477 T_unit_r0=245 T_nonunit_r0=232 bound=576 exceeds=0 T/model=0.8987
+b=26 k=3 T=8501 T_unit_r0=4329 T_nonunit_r0=4172 bound=12672 exceeds=0 T/model=0.9014
+b=26 k=4 T=124182 T_unit_r0=63270 T_nonunit_r0=60912 bound=253440 exceeds=0 T/model=0.9009
+b=26 k=5 T=1460388 T_unit_r0=744552 T_nonunit_r0=715836 bound=4561920 exceeds=0 T/model=0.9002
+b=26 k=6 T=13485392 T_unit_r0=6873932 T_nonunit_r0=6611460 bound=72990720 exceeds=0 T/model=0.9005
+rc=0 b=26 K=6 check=0
+b=27 k=1 T=23 T_unit_r0=17 T_nonunit_r0=6 bound=25 exceeds=0 T/model=0.8846
+b=27 k=2 T=522 T_unit_r0=378 T_nonunit_r0=144 bound=625 exceeds=0 T/model=0.9035
+b=27 k=3 T=9822 T_unit_r0=7125 T_nonunit_r0=2697 bound=14375 exceeds=0 T/model=0.9071
+b=27 k=4 T=153044 T_unit_r0=111092 T_nonunit_r0=41952 bound=301875 exceeds=0 T/model=0.9086
+b=27 k=5 T=1940313 T_unit_r0=1407975 T_nonunit_r0=532338 bound=5735625 exceeds=0 T/model=0.9094
+b=27 k=6 T=19545430 T_unit_r0=14184718 T_nonunit_r0=5360712 bound=97505625 exceeds=0 T/model=0.9094
+rc=0 b=27 K=6 check=0
+b=28 k=1 T=22 T_unit_r0=11 T_nonunit_r0=11 bound=26 exceeds=0 T/model=0.8148
+b=28 k=2 T=522 T_unit_r0=270 T_nonunit_r0=252 bound=676 exceeds=0 T/model=0.8328
+b=28 k=3 T=10218 T_unit_r0=5346 T_nonunit_r0=4872 bound=16224 exceeds=0 T/model=0.8269
+b=28 k=4 T=169201 T_unit_r0=88170 T_nonunit_r0=81031 bound=356928 exceeds=0 T/model=0.8299
+b=28 k=5 T=2293956 T_unit_r0=1195870 T_nonunit_r0=1098086 bound=7138560 exceeds=0 T/model=0.8290
+b=28 k=6 T=25057922 T_unit_r0=13068134 T_nonunit_r0=11989788 bound=128494080 exceeds=0 T/model=0.8287
+rc=0 b=28 K=6 check=0
+b=30 k=1 T=22 T_unit_r0=7 T_nonunit_r0=15 bound=28 exceeds=0 T/model=0.7586
+b=30 k=2 T=579 T_unit_r0=176 T_nonunit_r0=403 bound=784 exceeds=0 T/model=0.7923
+b=30 k=3 T=12454 T_unit_r0=3846 T_nonunit_r0=8608 bound=20384 exceeds=0 T/model=0.7865
+b=30 k=4 T=227536 T_unit_r0=70671 T_nonunit_r0=156865 bound=489216 exceeds=0 T/model=0.7810
+b=30 k=5 T=3502797 T_unit_r0=1087957 T_nonunit_r0=2414840 bound=10762752 exceeds=0 T/model=0.7807
+b=30 k=6 T=44422601 T_unit_r0=13776108 T_nonunit_r0=30646493 bound=215255040 exceeds=0 T/model=0.7817
+rc=0 b=30 K=6 check=0
+b=32 k=1 T=27 T_unit_r0=15 T_nonunit_r0=12 bound=30 exceeds=0 T/model=0.8710
+b=32 k=2 T=709 T_unit_r0=405 T_nonunit_r0=304 bound=900 exceeds=0 T/model=0.8412
+b=32 k=3 T=16811 T_unit_r0=9563 T_nonunit_r0=7248 bound=25200 exceeds=0 T/model=0.8443
+b=32 k=4 T=341321 T_unit_r0=194045 T_nonunit_r0=147276 bound=655200 exceeds=0 T/model=0.8439
+b=32 k=5 T=5886638 T_unit_r0=3347074 T_nonunit_r0=2539564 bound=15724800 exceeds=0 T/model=0.8437
+b=32 k=6 T=84995294 T_unit_r0=48327870 T_nonunit_r0=36667424 bound=345945600 exceeds=0 T/model=0.8438
+rc=0 b=32 K=6 check=0
+b=33 k=1 T=29 T_unit_r0=19 T_nonunit_r0=10 bound=31 exceeds=0 T/model=0.9062
+b=33 k=2 T=813 T_unit_r0=534 T_nonunit_r0=279 bound=961 exceeds=0 T/model=0.9015
+b=33 k=3 T=20084 T_unit_r0=13125 T_nonunit_r0=6959 bound=27869 exceeds=0 T/model=0.9051
+b=33 k=4 T=427328 T_unit_r0=279381 T_nonunit_r0=147947 bound=752463 exceeds=0 T/model=0.9053
+b=33 k=5 T=7772682 T_unit_r0=5080254 T_nonunit_r0=2692428 bound=18811575 exceeds=0 T/model=0.9056
+rc=0 b=33 K=5 check=0
+b=34 k=1 T=30 T_unit_r0=15 T_nonunit_r0=15 bound=32 exceeds=0 T/model=0.9091
+b=34 k=2 T=890 T_unit_r0=454 T_nonunit_r0=436 bound=1024 exceeds=0 T/model=0.9244
+b=34 k=3 T=22716 T_unit_r0=11616 T_nonunit_r0=11100 bound=30720 exceeds=0 T/model=0.9220
+b=34 k=4 T=505490 T_unit_r0=258082 T_nonunit_r0=247408 bound=860160 exceeds=0 T/model=0.9227
+b=34 k=5 T=9662240 T_unit_r0=4934184 T_nonunit_r0=4728056 bound=22364160 exceeds=0 T/model=0.9226
+rc=0 b=34 K=5 check=0
+b=35 k=1 T=31 T_unit_r0=23 T_nonunit_r0=8 bound=33 exceeds=0 T/model=0.9118
+b=35 k=2 T=948 T_unit_r0=688 T_nonunit_r0=260 bound=1089 exceeds=0 T/model=0.9241
+b=35 k=3 T=25096 T_unit_r0=18253 T_nonunit_r0=6843 bound=33759 exceeds=0 T/model=0.9207
+b=35 k=4 T=582585 T_unit_r0=423347 T_nonunit_r0=159238 bound=979011 exceeds=0 T/model=0.9213
+b=35 k=5 T=11682605 T_unit_r0=8489355 T_nonunit_r0=3193250 bound=26433297 exceeds=0 T/model=0.9211
+rc=0 b=35 K=5 check=0
+b=36 k=1 T=24 T_unit_r0=11 T_nonunit_r0=13 bound=34 exceeds=0 T/model=0.6857
+b=36 k=2 T=729 T_unit_r0=345 T_nonunit_r0=384 bound=1156 exceeds=0 T/model=0.6683
+b=36 k=3 T=20075 T_unit_r0=9501 T_nonunit_r0=10574 bound=36992 exceeds=0 T/model=0.6679
+b=36 k=4 T=484328 T_unit_r0=229599 T_nonunit_r0=254729 bound=1109760 exceeds=0 T/model=0.6667
+b=36 k=5 T=10172275 T_unit_r0=4822994 T_nonunit_r0=5349281 bound=31073280 exceeds=0 T/model=0.6668
+rc=0 b=36 K=5 check=0
+b=39 k=1 T=35 T_unit_r0=23 T_nonunit_r0=12 bound=37 exceeds=0 T/model=0.9211
+b=39 k=2 T=1168 T_unit_r0=772 T_nonunit_r0=396 bound=1369 exceeds=0 T/model=0.9000
+b=39 k=3 T=35708 T_unit_r0=23555 T_nonunit_r0=12153 bound=47915 exceeds=0 T/model=0.9017
+b=39 k=4 T=965431 T_unit_r0=637791 T_nonunit_r0=327640 bound=1581195 exceeds=0 T/model=0.9004
+b=39 k=5 T=23007249 T_unit_r0=15207846 T_nonunit_r0=7799403 bound=49017045 exceeds=0 T/model=0.8998
+rc=0 b=39 K=5 check=0
+b=40 k=1 T=34 T_unit_r0=15 T_nonunit_r0=19 bound=38 exceeds=0 T/model=0.8718
+b=40 k=2 T=1156 T_unit_r0=528 T_nonunit_r0=628 bound=1444 exceeds=0 T/model=0.8433
+b=40 k=3 T=36016 T_unit_r0=16634 T_nonunit_r0=19382 bound=51984 exceeds=0 T/model=0.8341
+b=40 k=4 T=1011938 T_unit_r0=466126 T_nonunit_r0=545812 bound=1767456 exceeds=0 T/model=0.8355
+b=40 k=5 T=25108806 T_unit_r0=11560393 T_nonunit_r0=13548413 bound=56558592 exceeds=0 T/model=0.8359
+rc=0 b=40 K=5 check=0
+b=45 k=1 T=37 T_unit_r0=23 T_nonunit_r0=14 bound=43 exceeds=0 T/model=0.8409
+b=45 k=2 T=1473 T_unit_r0=925 T_nonunit_r0=548 bound=1849 exceeds=0 T/model=0.8342
+b=45 k=3 T=53662 T_unit_r0=33671 T_nonunit_r0=19991 bound=75809 exceeds=0 T/model=0.8338
+b=45 k=4 T=1769029 T_unit_r0=1108626 T_nonunit_r0=660403 bound=2956551 exceeds=0 T/model=0.8347
+b=45 k=5 T=52362862 T_unit_r0=32814691 T_nonunit_r0=19548171 bound=109392387 exceeds=0 T/model=0.8347
+rc=0 b=45 K=5 check=0
+b=49 k=1 T=41 T_unit_r0=41 T_nonunit_r0=0 bound=47 exceeds=0 T/model=0.8542
+b=49 k=2 T=1800 T_unit_r0=1800 T_nonunit_r0=0 bound=2209 exceeds=0 T/model=0.8499
+b=49 k=3 T=72693 T_unit_r0=72693 T_nonunit_r0=0 bound=99405 exceeds=0 T/model=0.8494
+b=49 k=4 T=2679208 T_unit_r0=2679208 T_nonunit_r0=0 bound=4274415 exceeds=0 T/model=0.8494
+b=49 k=5 T=89672899 T_unit_r0=89672899 T_nonunit_r0=0 bound=175251015 exceeds=0 T/model=0.8494
+rc=0 b=49 K=5 check=0
+b=64 k=1 T=55 T_unit_r0=31 T_nonunit_r0=24 bound=62 exceeds=0 T/model=0.8730
+b=64 k=2 T=3251 T_unit_r0=1827 T_nonunit_r0=1424 bound=3844 exceeds=0 T/model=0.8732
+b=64 k=3 T=180003 T_unit_r0=101115 T_nonunit_r0=78888 bound=230640 exceeds=0 T/model=0.8741
+b=64 k=4 T=9298544 T_unit_r0=5223344 T_nonunit_r0=4075200 bound=13377120 exceeds=0 T/model=0.8742
+rc=0 b=64 K=4 check=0
+b=8 k=1 T=5 T_unit_r0=3 T_nonunit_r0=2 bound=6 exceeds=0 T/model=0.7143
+b=8 k=2 T=8 T_unit_r0=8 T_nonunit_r0=0 bound=36 exceeds=0 T/model=0.3048
+b=8 k=3 T=13 T_unit_r0=13 T_nonunit_r0=0 bound=144 exceeds=0 T/model=0.3302
+b=8 k=4 T=2 T_unit_r0=2 T_nonunit_r0=0 bound=288 exceeds=0 T/model=0.2032
+b=8 k=5 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=0 exceeds=0 T/model=-1.0000
+rc=0 b=8 full
+b=16 k=1 T=11 T_unit_r0=7 T_nonunit_r0=4 bound=14 exceeds=0 T/model=0.7333
+b=16 k=2 T=111 T_unit_r0=79 T_nonunit_r0=32 bound=196 exceeds=0 T/model=0.6505
+b=16 k=3 T=908 T_unit_r0=652 T_nonunit_r0=256 bound=2352 exceeds=0 T/model=0.6450
+b=16 k=4 T=5155 T_unit_r0=3719 T_nonunit_r0=1436 bound=23520 exceeds=0 T/model=0.6510
+b=16 k=5 T=18097 T_unit_r0=13005 T_nonunit_r0=5092 bound=188160 exceeds=0 T/model=0.6530
+b=16 k=6 T=33977 T_unit_r0=24433 T_nonunit_r0=9544 bound=1128960 exceeds=0 T/model=0.6539
+b=16 k=7 T=25376 T_unit_r0=18368 T_nonunit_r0=7008 bound=4515840 exceeds=0 T/model=0.6511
+b=16 k=8 T=3159 T_unit_r0=2255 T_nonunit_r0=904 bound=9031680 exceeds=0 T/model=0.6485
+b=16 k=9 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=0 exceeds=0 T/model=-1.0000
+rc=0 b=16 full
+b=9 k=1 T=5 T_unit_r0=5 T_nonunit_r0=0 bound=7 exceeds=0 T/model=0.6250
+b=9 k=2 T=21 T_unit_r0=21 T_nonunit_r0=0 bound=49 exceeds=0 T/model=0.5625
+b=9 k=3 T=53 T_unit_r0=53 T_nonunit_r0=0 bound=245 exceeds=0 T/model=0.6388
+b=9 k=4 T=45 T_unit_r0=45 T_nonunit_r0=0 bound=735 exceeds=0 T/model=0.8136
+b=9 k=5 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=735 exceeds=0 T/model=-1.0000
+rc=0 b=9 full
+b=10 k=1 T=6 T_unit_r0=3 T_nonunit_r0=3 bound=8 exceeds=0 T/model=0.6667
+b=10 k=2 T=36 T_unit_r0=22 T_nonunit_r0=14 bound=64 exceeds=0 T/model=0.7143
+b=10 k=3 T=126 T_unit_r0=70 T_nonunit_r0=56 bound=384 exceeds=0 T/model=0.8333
+b=10 k=4 T=147 T_unit_r0=87 T_nonunit_r0=60 bound=1536 exceeds=0 T/model=0.8102
+b=10 k=5 T=22 T_unit_r0=14 T_nonunit_r0=8 bound=3072 exceeds=0 T/model=0.6063
+b=10 k=6 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=0 exceeds=0 T/model=-1.0000
+rc=0 b=10 full
+b=12 k=1 T=6 T_unit_r0=3 T_nonunit_r0=3 bound=10 exceeds=0 T/model=0.5455
+b=12 k=2 T=45 T_unit_r0=21 T_nonunit_r0=24 bound=100 exceeds=0 T/model=0.5455
+b=12 k=3 T=211 T_unit_r0=92 T_nonunit_r0=119 bound=800 exceeds=0 T/model=0.5481
+b=12 k=4 T=411 T_unit_r0=225 T_nonunit_r0=186 bound=4800 exceeds=0 T/model=0.4270
+b=12 k=5 T=370 T_unit_r0=211 T_nonunit_r0=159 bound=19200 exceeds=0 T/model=0.3844
+b=12 k=6 T=42 T_unit_r0=36 T_nonunit_r0=6 bound=38400 exceeds=0 T/model=0.2618
+b=12 k=7 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=0 exceeds=0 T/model=-1.0000
+rc=0 b=12 full
+b=15 k=1 T=11 T_unit_r0=7 T_nonunit_r0=4 bound=13 exceeds=0 T/model=0.7857
+b=15 k=2 T=110 T_unit_r0=68 T_nonunit_r0=42 bound=169 exceeds=0 T/model=0.7555
+b=15 k=3 T=738 T_unit_r0=497 T_nonunit_r0=241 bound=1859 exceeds=0 T/model=0.6912
+b=15 k=4 T=3552 T_unit_r0=2373 T_nonunit_r0=1179 bound=16731 exceeds=0 T/model=0.6931
+b=15 k=5 T=9418 T_unit_r0=6469 T_nonunit_r0=2949 bound=117117 exceeds=0 T/model=0.6563
+b=15 k=6 T=12604 T_unit_r0=8639 T_nonunit_r0=3965 bound=585585 exceeds=0 T/model=0.6587
+b=15 k=7 T=4906 T_unit_r0=3419 T_nonunit_r0=1487 bound=1756755 exceeds=0 T/model=0.6410
+b=15 k=8 T=0 T_unit_r0=0 T_nonunit_r0=0 bound=1756755 exceeds=0 T/model=-1.0000
+rc=0 b=15 full
+b=32 k=1 T=27 T_unit_r0=15 T_nonunit_r0=12 bound=30 exceeds=0 T/model=0.8710
+b=32 k=2 T=709 T_unit_r0=405 T_nonunit_r0=304 bound=900 exceeds=0 T/model=0.8412
+b=32 k=3 T=16811 T_unit_r0=9563 T_nonunit_r0=7248 bound=25200 exceeds=0 T/model=0.8443
+b=32 k=4 T=341321 T_unit_r0=194045 T_nonunit_r0=147276 bound=655200 exceeds=0 T/model=0.8439
+b=32 k=5 T=5886638 T_unit_r0=3347074 T_nonunit_r0=2539564 bound=15724800 exceeds=0 T/model=0.8437
+b=32 k=6 T=84995294 T_unit_r0=48327870 T_nonunit_r0=36667424 bound=345945600 exceeds=0 T/model=0.8438
+b=32 k=7 T=1009312055 T_unit_r0=573894635 T_nonunit_r0=435417420 bound=6918912000 exceeds=0 T/model=0.8438
+rc=0 b=32 K=7
+b=5 L=1 I_b=[3,5) N_b=2 b^L=5 start>=b^(L-1):1 end<=b^L:1 lowdistinct_L=2 nice=0 bound=3
+rc=0 nicecount b=5
+nice n=69
+b=10 L=2 I_b=[47,100) N_b=53 b^L=100 start>=b^(L-1):1 end<=b^L:1 lowdistinct_L=20 nice=1 bound=64
+rc=0 nicecount b=10
+b=13 L=3 I_b=[398,610) N_b=212 b^L=2197 start>=b^(L-1):1 end<=b^L:1 lowdistinct_L=48 nice=0 bound=1089
+rc=0 nicecount b=13
+b=17 L=4 I_b=[4913,12633) N_b=7720 b^L=83521 start>=b^(L-1):1 end<=b^L:1 lowdistinct_L=1029 nice=0 bound=32175
+rc=0 nicecount b=17
+b=29 L=6 I_b=[110455918,193607416) N_b=83151498 b^L=594823321 start>=b^(L-1):1 end<=b^L:1 lowdistinct_L=5649822 nice=0 bound=167250825
+rc=0 nicecount b=29
+ALLDONE

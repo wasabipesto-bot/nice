@@ -6,7 +6,7 @@ Authors: a research program run by AI agents with a human maintainer, and an out
 where it is the author; each of its contributions cited here was read by at least two AI referees). **No
 mathematician is known to us to have checked any of the proofs or our Lean statements.** **Lean** means checked by
 the Lean 4 kernel (Mathlib, no `sorry`, the three standard axioms); a person then needs to read only the statement
-and its few definitions; as far as we know, only AI agents have. The literature searches named below were made by AI agents and settle no priority.
+and its few definitions; as far as we know, only AI agents have. The main theorem of each Lean package cited here was also accepted by an independent checker (nanoda), except the full constructive form of conjecture 6, where only its reduction theorem was. The literature searches named below were made by AI agents and settle no priority.
 
 | # | result | addresses | how checked |
 |---|---|---|---|

@@ -1,0 +1,148 @@
+b=4 k=1 T=1 T_unit_r0=1 T_nonunit_r0=0 bound=2 exceeds=0 T/model=0.3333
+rc=0 b=4 K=2
+b=6 k=1 T=2 T_unit_r0=1 T_nonunit_r0=1 bound=4 exceeds=0 T/model=0.4000
+rc=0 b=6 K=3
+b=8 k=1 T=5 T_unit_r0=3 T_nonunit_r0=2 bound=6 exceeds=0 T/model=0.7143
+rc=0 b=8 K=4
+b=9 k=1 T=5 T_unit_r0=5 T_nonunit_r0=0 bound=7 exceeds=0 T/model=0.6250
+rc=0 b=9 K=5
+b=10 k=1 T=6 T_unit_r0=3 T_nonunit_r0=3 bound=8 exceeds=0 T/model=0.6667
+b=10 depth i=2: 2 nodes with more than b-2i children; max excess 2 at r=82 (r0=2)
+rc=0 b=10 K=5
+b=12 k=1 T=6 T_unit_r0=3 T_nonunit_r0=3 bound=10 exceeds=0 T/model=0.5455
+b=12 depth i=1: 2 nodes with more than b-2i children; max excess 2 at r=3 (r0=3)
+b=12 depth i=2: 4 nodes with more than b-2i children; max excess 4 at r=27 (r0=3)
+b=12 depth i=3: 4 nodes with more than b-2i children; max excess 3 at r=1167 (r0=3)
+b=12 depth i=4: 9 nodes with more than b-2i children; max excess 4 at r=3764 (r0=8)
+rc=0 b=12 K=5
+b=14 k=1 T=10 T_unit_r0=5 T_nonunit_r0=5 bound=12 exceeds=0 T/model=0.7692
+b=14 depth i=1: 1 nodes with more than b-2i children; max excess 2 at r=10 (r0=10)
+b=14 depth i=2: 2 nodes with more than b-2i children; max excess 2 at r=58 (r0=2)
+b=14 depth i=3: 2 nodes with more than b-2i children; max excess 4 at r=362 (r0=12)
+b=14 depth i=4: 14 nodes with more than b-2i children; max excess 2 at r=4398 (r0=2)
+rc=0 b=14 K=5
+b=15 k=1 T=11 T_unit_r0=7 T_nonunit_r0=4 bound=13 exceeds=0 T/model=0.7857
+b=15 depth i=1: 1 nodes with more than b-2i children; max excess 2 at r=5 (r0=5)
+b=15 depth i=2: 11 nodes with more than b-2i children; max excess 4 at r=140 (r0=5)
+b=15 depth i=3: 33 nodes with more than b-2i children; max excess 6 at r=1265 (r0=5)
+b=15 depth i=4: 62 nodes with more than b-2i children; max excess 8 at r=13415 (r0=5)
+rc=0 b=15 K=5
+b=16 k=1 T=11 T_unit_r0=7 T_nonunit_r0=4 bound=14 exceeds=0 T/model=0.7333
+b=16 depth i=1: 1 nodes with more than b-2i children; max excess 2 at r=6 (r0=6)
+b=16 depth i=2: 4 nodes with more than b-2i children; max excess 4 at r=54 (r0=6)
+b=16 depth i=3: 32 nodes with more than b-2i children; max excess 6 at r=1638 (r0=6)
+b=16 depth i=4: 33 nodes with more than b-2i children; max excess 8 at r=62742 (r0=6)
+rc=0 b=16 K=5
+b=18 k=1 T=10 T_unit_r0=5 T_nonunit_r0=5 bound=16 exceeds=0 T/model=0.5882
+b=18 depth i=2: 15 nodes with more than b-2i children; max excess 3 at r=103 (r0=13)
+b=18 depth i=3: 60 nodes with more than b-2i children; max excess 4 at r=2810 (r0=2)
+b=18 depth i=4: 247 nodes with more than b-2i children; max excess 4 at r=14960 (r0=2)
+rc=0 b=18 K=5
+b=20 k=1 T=14 T_unit_r0=7 T_nonunit_r0=7 bound=18 exceeds=0 T/model=0.7368
+b=20 depth i=1: 4 nodes with more than b-2i children; max excess 2 at r=8 (r0=8)
+b=20 depth i=2: 19 nodes with more than b-2i children; max excess 4 at r=62 (r0=2)
+b=20 depth i=3: 247 nodes with more than b-2i children; max excess 6 at r=2084 (r0=4)
+b=20 depth i=4: 778 nodes with more than b-2i children; max excess 8 at r=55284 (r0=4)
+rc=0 b=20 K=5
+b=21 k=1 T=17 T_unit_r0=11 T_nonunit_r0=6 bound=19 exceeds=0 T/model=0.8500
+b=21 depth i=1: 1 nodes with more than b-2i children; max excess 2 at r=14 (r0=14)
+b=21 depth i=2: 27 nodes with more than b-2i children; max excess 4 at r=87 (r0=3)
+b=21 depth i=3: 112 nodes with more than b-2i children; max excess 6 at r=2712 (r0=3)
+b=21 depth i=4: 1233 nodes with more than b-2i children; max excess 8 at r=74742 (r0=3)
+rc=0 b=21 K=5
+b=22 k=1 T=18 T_unit_r0=9 T_nonunit_r0=9 bound=20 exceeds=0 T/model=0.8571
+b=22 depth i=2: 11 nodes with more than b-2i children; max excess 2 at r=68 (r0=2)
+b=22 depth i=3: 46 nodes with more than b-2i children; max excess 4 at r=4512 (r0=2)
+b=22 depth i=4: 520 nodes with more than b-2i children; max excess 6 at r=3104 (r0=2)
+rc=0 b=22 K=5
+b=24 k=1 T=18 T_unit_r0=7 T_nonunit_r0=11 bound=22 exceeds=0 T/model=0.7826
+b=24 depth i=1: 7 nodes with more than b-2i children; max excess 2 at r=3 (r0=3)
+b=24 depth i=2: 79 nodes with more than b-2i children; max excess 4 at r=266 (r0=2)
+b=24 depth i=3: 743 nodes with more than b-2i children; max excess 6 at r=2978 (r0=2)
+b=24 depth i=4: 5987 nodes with more than b-2i children; max excess 8 at r=72098 (r0=2)
+rc=0 b=24 K=5
+b=25 k=1 T=19 T_unit_r0=19 T_nonunit_r0=0 bound=23 exceeds=0 T/model=0.7917
+rc=0 b=25 K=5
+b=26 k=1 T=22 T_unit_r0=11 T_nonunit_r0=11 bound=24 exceeds=0 T/model=0.8800
+b=26 depth i=2: 18 nodes with more than b-2i children; max excess 4 at r=70 (r0=18)
+b=26 depth i=3: 90 nodes with more than b-2i children; max excess 6 at r=5452 (r0=18)
+b=26 depth i=4: 1152 nodes with more than b-2i children; max excess 8 at r=46766 (r0=18)
+rc=0 b=26 K=5
+b=27 k=1 T=23 T_unit_r0=17 T_nonunit_r0=6 bound=25 exceeds=0 T/model=0.8846
+b=27 depth i=1: 2 nodes with more than b-2i children; max excess 2 at r=6 (r0=6)
+b=27 depth i=2: 52 nodes with more than b-2i children; max excess 4 at r=192 (r0=3)
+b=27 depth i=3: 495 nodes with more than b-2i children; max excess 6 at r=3675 (r0=3)
+b=27 depth i=4: 10038 nodes with more than b-2i children; max excess 8 at r=336099 (r0=3)
+rc=0 b=27 K=5
+b=28 k=1 T=22 T_unit_r0=11 T_nonunit_r0=11 bound=26 exceeds=0 T/model=0.8148
+b=28 depth i=1: 5 nodes with more than b-2i children; max excess 2 at r=6 (r0=6)
+b=28 depth i=2: 43 nodes with more than b-2i children; max excess 4 at r=366 (r0=2)
+b=28 depth i=3: 846 nodes with more than b-2i children; max excess 6 at r=7954 (r0=2)
+b=28 depth i=4: 6772 nodes with more than b-2i children; max excess 8 at r=150642 (r0=2)
+rc=0 b=28 K=5
+b=30 k=1 T=22 T_unit_r0=7 T_nonunit_r0=15 bound=28 exceeds=0 T/model=0.7586
+b=30 depth i=1: 7 nodes with more than b-2i children; max excess 2 at r=5 (r0=5)
+b=30 depth i=2: 113 nodes with more than b-2i children; max excess 4 at r=153 (r0=3)
+b=30 depth i=3: 1296 nodes with more than b-2i children; max excess 6 at r=8163 (r0=3)
+b=30 depth i=4: 21922 nodes with more than b-2i children; max excess 8 at r=67563 (r0=3)
+rc=0 b=30 K=5
+b=32 k=1 T=27 T_unit_r0=15 T_nonunit_r0=12 bound=30 exceeds=0 T/model=0.8710
+b=32 depth i=1: 6 nodes with more than b-2i children; max excess 2 at r=6 (r0=6)
+b=32 depth i=2: 76 nodes with more than b-2i children; max excess 4 at r=162 (r0=2)
+b=32 depth i=3: 1263 nodes with more than b-2i children; max excess 6 at r=1186 (r0=2)
+b=32 depth i=4: 11887 nodes with more than b-2i children; max excess 8 at r=137378 (r0=2)
+rc=0 b=32 K=5
+b=33 k=1 T=29 T_unit_r0=19 T_nonunit_r0=10 bound=31 exceeds=0 T/model=0.9062
+b=33 depth i=1: 4 nodes with more than b-2i children; max excess 2 at r=9 (r0=9)
+b=33 depth i=2: 68 nodes with more than b-2i children; max excess 4 at r=77 (r0=11)
+b=33 depth i=3: 688 nodes with more than b-2i children; max excess 6 at r=3311 (r0=11)
+rc=0 b=33 K=4
+b=34 k=1 T=30 T_unit_r0=15 T_nonunit_r0=15 bound=32 exceeds=0 T/model=0.9091
+b=34 depth i=2: 27 nodes with more than b-2i children; max excess 4 at r=284 (r0=12)
+b=34 depth i=3: 222 nodes with more than b-2i children; max excess 6 at r=8240 (r0=12)
+rc=0 b=34 K=4
+b=35 k=1 T=31 T_unit_r0=23 T_nonunit_r0=8 bound=33 exceeds=0 T/model=0.9118
+b=35 depth i=1: 6 nodes with more than b-2i children; max excess 2 at r=7 (r0=7)
+b=35 depth i=2: 58 nodes with more than b-2i children; max excess 4 at r=40 (r0=5)
+b=35 depth i=3: 1554 nodes with more than b-2i children; max excess 6 at r=12255 (r0=5)
+rc=0 b=35 K=4
+b=36 k=1 T=24 T_unit_r0=11 T_nonunit_r0=13 bound=34 exceeds=0 T/model=0.6857
+b=36 depth i=1: 7 nodes with more than b-2i children; max excess 2 at r=8 (r0=8)
+b=36 depth i=2: 137 nodes with more than b-2i children; max excess 4 at r=110 (r0=2)
+b=36 depth i=3: 3197 nodes with more than b-2i children; max excess 6 at r=3998 (r0=2)
+rc=0 b=36 K=4
+b=39 k=1 T=35 T_unit_r0=23 T_nonunit_r0=12 bound=37 exceeds=0 T/model=0.9211
+b=39 depth i=1: 2 nodes with more than b-2i children; max excess 2 at r=18 (r0=18)
+b=39 depth i=2: 133 nodes with more than b-2i children; max excess 4 at r=159 (r0=3)
+b=39 depth i=3: 1463 nodes with more than b-2i children; max excess 6 at r=3060 (r0=18)
+rc=0 b=39 K=4
+b=40 k=1 T=34 T_unit_r0=15 T_nonunit_r0=19 bound=38 exceeds=0 T/model=0.8718
+b=40 depth i=1: 8 nodes with more than b-2i children; max excess 2 at r=5 (r0=5)
+b=40 depth i=2: 217 nodes with more than b-2i children; max excess 4 at r=122 (r0=2)
+b=40 depth i=3: 5369 nodes with more than b-2i children; max excess 6 at r=14522 (r0=2)
+rc=0 b=40 K=4
+b=45 k=1 T=37 T_unit_r0=23 T_nonunit_r0=14 bound=43 exceeds=0 T/model=0.8409
+b=45 depth i=1: 5 nodes with more than b-2i children; max excess 2 at r=9 (r0=9)
+b=45 depth i=2: 206 nodes with more than b-2i children; max excess 4 at r=183 (r0=3)
+b=45 depth i=3: 5543 nodes with more than b-2i children; max excess 6 at r=38613 (r0=3)
+rc=0 b=45 K=4
+b=49 k=1 T=41 T_unit_r0=41 T_nonunit_r0=0 bound=47 exceeds=0 T/model=0.8542
+rc=0 b=49 K=4
+b=64 k=1 T=55 T_unit_r0=31 T_nonunit_r0=24 bound=62 exceeds=0 T/model=0.8730
+b=64 depth i=1: 15 nodes with more than b-2i children; max excess 2 at r=10 (r0=10)
+b=64 depth i=2: 341 nodes with more than b-2i children; max excess 4 at r=194 (r0=2)
+b=64 depth i=3: 15129 nodes with more than b-2i children; max excess 6 at r=69826 (r0=2)
+rc=0 b=64 K=4
+rc=1 b=13 prime K=5
+rc=1 b=17 prime K=5
+rc=1 b=29 prime K=5
+rc=1 b=37 prime K=5
+b=31 k=1 T=29 T_unit_r0=29 T_nonunit_r0=0 bound=29 exceeds=0 T/model=0.9667
+b=31 k=2 T=760 T_unit_r0=760 T_nonunit_r0=0 bound=841 exceeds=0 T/model=0.9672
+b=31 k=3 T=17208 T_unit_r0=17208 T_nonunit_r0=0 bound=22707 exceeds=0 T/model=0.9670
+b=31 k=4 T=333104 T_unit_r0=333104 T_nonunit_r0=0 bound=567675 exceeds=0 T/model=0.9672
+b=31 k=5 T=5437024 T_unit_r0=5437024 T_nonunit_r0=0 bound=13056525 exceeds=0 T/model=0.9671
+b=31 k=6 T=73660994 T_unit_r0=73660994 T_nonunit_r0=0 bound=274187025 exceeds=0 T/model=0.9671
+b=31 k=7 T=812680696 T_unit_r0=812680696 T_nonunit_r0=0 bound=5209553475 exceeds=0 T/model=0.9672
+rc=0 b=31 K=7 secs=51
+ALLDONE

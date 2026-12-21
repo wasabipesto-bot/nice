@@ -5,6 +5,56 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## TB.1 An upper bound on the number of nice numbers in a prime base: the digit tree has at most (b − 2)·∏(b − 2i) nodes at depth k (ours; written, re-proved by one referee; not in Lean) (2026-12-21 07:43–08:17 UTC; `AGENDA/AGENDA-2026-12-21.md` line B (i), `AGENDA/CHECK-B.md`, `AGENDA/check-B/`, `AGENDA/treecount.py`, `AGENDA/probe_out_tree.txt`)
+
+- **Statement (the referee's, which the record carries):** "For every prime b ≥ 3 and every 1 ≤ k ≤ (b + 1)/2:
+  T_1(b) = b − 2 and T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i). Hence the number of nice numbers in a prime base b is at most
+  (b − 2)·∏_{i=1}^{L−1}(b − 2i) = b^L·e^(−c·b + O(1)) = |I_b|·e^(−c·b + β_b·ln b + O(1)), with L = ⌊(b + 3)/5⌋,
+  c = ½(0.4 + 0.6·ln 0.6) = 0.0467523…, and β_b = 1/3, 1/2, 2/3, 0 for b ≡ 4, 3, 2, 0 (mod 5) (for b ≡ 1 (mod 5) there is
+  nothing to count)." Here T_k(b) = #{r mod b^k : the low k digits of r² and of r³ are 2k distinct values}.
+- **Proof (three lines):** the digit at position i of (r + t·bⁱ)² is (c + 2r₀t) mod b, a bijection in t when b is odd and
+  r₀ a unit, and it must avoid the 2i letters already used; at level 1 the survivors are r₀ ∉ {0, 1} (the only place the
+  cube digit is used), so every surviving r₀ is a unit. A nice n lies in [0, b^L) and its residue mod b^L is counted by
+  T_L, each nice n once.
+- **Narrowings by the referee** of the agenda's statement: a range of k is needed (the literal product turns negative for
+  some k ≥ (b + 3)/2 while T_k = 0); the product in the corollary runs over 1 ≤ i ≤ L − 1 (one line of the agenda writes
+  ∏_{i<L}, which with i = 0 is b times larger); "N_b ≈ b^L" is off by b^(−β_b), so the error term against |I_b| is
+  O(log b) and one-signed; the cube digit enters at level 1 only.
+- **Size:** the bound is above |I_b| (vacuous) at every prime 5 ≤ b ≤ 53 with b ≢ 1 (mod 5), and below it at every such
+  prime from 59 to 400 and at 1009 (and for all large b). The exponent is 4.7 % of the heuristic one.
+- **Trust:** a three-line proof by the agenda's designer, re-proved by one independent referee ("PROVED, WITH A NARROWER
+  STATEMENT"); exact counts at the primes 7 to 37 never exceed it, and no node at a prime base has more than b − 2i
+  children; not in Lean (asked for: problem P1 of `OPEN.md`). New to our record: earlier entries have lower bounds
+  on the same tree only (W1 of `PUSH24/III/NOTES.md`, C6E.1).
+- **Not proved for composite b or b = 2^m:** the per-node step fails, first at b = 10 (the node r = 82 has 8 children
+  against 6) and, among powers of two, at b = 16 (r = 6 has 16 children against 14). Observation: the total bound
+  T_k ≤ (b − 2)·∏(b − 2i) held in every count made (every composite b ≤ 36 and b = 39, 40, 45, 49, 64, at every depth
+  computed). Open question: does it hold for every b?
+- **Data (observation):** T_k divided by the uniform model b^k·∏_{j<2k}(1 − j/b) stays between 0.90 and 1.02 at every depth
+  computed for the primes 11 to 37 (to full depth at 11, 13, 17, 19, 23).
+
+## AG.1 Research agenda of 2026-12-21: conjectures 1 to 4 behind one wall, ranked lines A to E with kill criteria, problems P1–P7 posed to the contributor (a plan and judgments, not results) (2026-12-21 07:59 UTC; `AGENDA/AGENDA-2026-12-21.md`, by one design agent; its line B checked in `AGENDA/CHECK-B.md`)
+
+- **One wall (a judgment):** conjectures 1 to 4 are all blocked by single-label resolution on the 3L = 0.6·b middle-regime
+  output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of
+  `DAN12/C2/ASSESSMENT.md` §1.2. This morning's contributions (C1.2, C2.2, C3.2, C4.1) map the wall; none moves it.
+- **The search at bases 60 to 100:** no line here moves it (measured ceilings on the join ×1.18, ×1.36, ×1.99; CEIL.1,
+  BX.2a). Every line is for the mathematics.
+- **The lines, ranked, each with a kill criterion fixed in advance:** A, designed roots (the tiling of the alphabet in the
+  block-reset construction of conjecture 6; ours, in progress); B, the two ends as theorems (the bound TB.1 and a tail law;
+  posed as P1–P3); C, single labels by the product method (posed as P4); D, no further congruence (posed as P6); E, a
+  benchmark for the dense-list claim of issue 153 (only when it delivers).
+- **Line A's probe is a MODEL** (`AGENDA/lanepack.c`, a model of §7(a) of `C6A/PROOF.md`): it reproduces 5/6 at the canonical
+  member; the value 13/15 for other lane counts was found by a model probe and is unchecked; the side conditions of the
+  construction were not verified for those members.
+- **Discarded, with reasons:** an upper bound from the histogram and pattern laws (sub-exponential only); three runs and
+  periodic roots (thin families, cost); small-base or effective versions of the laws (they assert uniformity, prune
+  nothing); a cheap necessary condition from a partial view (four rounds; the untested kind is line D); populated relatives
+  as calibration of conjecture 1 (done by the conjectures' author); a second nice number by design or lottery (CX stands);
+  existence through an L² or sup-norm hypothesis on the histogram torus (restates R4); lower thresholds for the
+  digit-sum theorems (watch item, not a line).
+- **Trust:** one design agent; line B (i) re-proved by one referee (TB.1); the rest unchecked.
+
 ## F12S.14 Conjecture 12 in Lean, round INT10: `c12_38`, `c12_46r`, `c12_45r` derived from six other hypotheses and `c12_65b` narrowed to `c12_65o` (`conj12_of_remaining11`, 20 hypotheses, one narrowed); 20 statements proved; 140 files; the tenth audit. This is not a Lean proof of conjecture 12. (2026-12-21 06:01–07:15 UTC; eventeo; `F12S/conj12s/NOTES-INT10.md`, `AUDIT-INT10.md`, `README.md`, `build-all.log`)
 
 - **What it is:** the Lean files of pull requests 138 (`mixed-list`, C12.82), 140 (`four-three`, C12.83) and 142
@@ -40,21 +90,25 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   generators (not run); the earlier audited files; Mathlib and the kernel (no independent replay in this audit).
 - This is not a Lean proof of conjecture 12. Ten audits now.
 
-## CMP.1 A second kernel for our Lean proofs: replay with lean4export and nanoda (a verification log) (2026-12-21 05:24–06:36 UTC; eventeo; `TOOLS/CMP/REPORT.md`, recorded by the director from the replay agent's returned text; helper scripts in `TOOLS/CMP/`; exports on eventeo only)
+## CMP.1 A second kernel for our Lean proofs: replay with lean4export and nanoda, two rounds (a verification log) (2026-12-21 05:24–06:36 and 07:16–07:26 UTC; eventeo; `TOOLS/CMP/REPORT.md`, `TOOLS/CMP/REPORT-2.md`, each recorded by the director from the replay agent's returned text; helper scripts in `TOOLS/CMP/`; exports on eventeo only)
 
 - **Tools:** lean4export `cd26dd8cde59` and nanoda `7aa17cf6d5ac`, built on eventeo after their sources were read;
   nanoda run with exactly the three axioms permitted.
-- **Accepted, each with exactly `propext`, `Classical.choice`, `Quot.sound`:** `F12S.conj12_of_remaining10` (the conjecture
-  12 package as it stood before INT10; a derivation from hypotheses, not a Lean proof of conjecture 12); the `LEANC`
-  packages, including the two headline corollaries; `conj10`; `conj6` (existence); `conj5` (F5 and F5B); `conj7`;
-  `conj12p`, `conj12b`, `conj12c`.
-- **Not replayed:** the full `Conj6Full.conj6constructive` (52.6 GB of compiled files); its reduction theorem was replayed
-  and accepted.
+- **Accepted, each with exactly `propext`, `Classical.choice`, `Quot.sound`:** `F12S.conj12_of_remaining11` (the conjecture
+  12 package as it is now, 20 fields; a derivation from hypotheses, not a Lean proof of conjecture 12; round 1 accepted it
+  at `Remaining10`); the `LEANC` packages, including the two headline corollaries; `DigitSum.digit_sum_local_limit_pow2_best`;
+  `Edge.LLN`, `Edge.E1`; `conj10`; `conj6` (existence); `conj5` (F5, F5B, `F5C.conj5_holds`); `conj7`; `conj12p`, `conj12b`,
+  `conj12c`. The 591 `decide +kernel` proofs of `MixedLedger` take nanoda 18.6 s and 134 MiB (Lean: 135 s, 9.4 GiB).
+- **Coverage:** with both rounds, the main theorem of every Lean package cited in `RESULTS.md` has been accepted,
+  except the full `Conj6Full.conj6constructive` (52.6 GB of compiled files; its reduction theorem was replayed and accepted).
+  That sentence is the director's reading of the two reports; not checked separately: that the names cited for `F12` and
+  `F12C` (`F12.conj12_prime`, `F12C.conj12_ge`) are the theorems replayed in round 1, and whether `F12S.propV_holds` lies in
+  the closure of the conjecture 12 package's main theorem.
 - **Statements:** on every shared declaration, identical with Dan's pinned file. A negative control (one literal of a
   `decide +kernel` certificate changed) was rejected.
 - **Comparator:** `leanprover/comparator` was not built; the toolchain's own `lake comparator` accepted the nine
   conjecture theorems on exports.
-- **Trust:** one agent; the harness declined its write of the report, which the director wrote from its returned text.
+- **Trust:** one agent; the harness declined its writes of the two reports, which the director wrote from its returned text.
 
 ## C4.1 Conjecture 4, a conditional lower bound for a relative: Orthogonal Vectors reduces to listing pairs that avoid one common forbidden set in the cube window (contributed by Lumen; PROVED for the relative, conditional on the OV conjecture; nothing about conjecture 4 itself) (2026-12-21; pull request 152, `contrib/lumen/window-ov/`; checks `contrib-checks/pr152/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-21a.md`)
 
