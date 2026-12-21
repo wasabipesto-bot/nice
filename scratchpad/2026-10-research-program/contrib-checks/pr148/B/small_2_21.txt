@@ -1,0 +1,65 @@
+b=2 L=1 b%5=2 |I_b|=1 I_b=[1,2) sizelemma(4*max<b^L)=False
+r=0:classes=1,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=1,coll=0,maxspread=0,b^r=2,diam_ok=True
+r=2:classes=1,coll=0,maxspread=0,b^r=4,diam_ok=True
+b=3 L=1 b%5=3 |I_b|=0 I_b=[2,2) sizelemma(4*max<b^L)=None EMPTY
+b=4 L=1 b%5=4 |I_b|=1 I_b=[2,3) sizelemma(4*max<b^L)=False
+r=0:classes=1,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=1,coll=0,maxspread=0,b^r=4,diam_ok=True
+r=2:classes=1,coll=0,maxspread=0,b^r=16,diam_ok=True
+b=5 L=1 b%5=0 |I_b|=2 I_b=[3,5) sizelemma(4*max<b^L)=False
+r=0:classes=2,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=2,coll=0,maxspread=0,b^r=5,diam_ok=True
+r=2:classes=2,coll=0,maxspread=0,b^r=25,diam_ok=True
+b=6 L=1 b%5=1 |I_b|=0 I_b=[6,6) sizelemma(4*max<b^L)=None EMPTY
+b=7 L=2 b%5=2 |I_b|=7 I_b=[7,14) sizelemma(4*max<b^L)=False
+r=0:classes=7,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=7,coll=0,maxspread=0,b^r=7,diam_ok=True
+r=2:classes=5,coll=2,maxspread=1,b^r=49,diam_ok=True
+b=8 L=2 b%5=3 |I_b|=7 I_b=[16,23) sizelemma(4*max<b^L)=False
+r=0:classes=7,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=7,coll=0,maxspread=0,b^r=8,diam_ok=True
+r=2:classes=6,coll=1,maxspread=1,b^r=64,diam_ok=True
+b=9 L=2 b%5=4 |I_b|=12 I_b=[27,39) sizelemma(4*max<b^L)=False
+r=0:classes=12,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=12,coll=0,maxspread=0,b^r=9,diam_ok=True
+r=2:classes=12,coll=0,maxspread=0,b^r=81,diam_ok=True
+b=10 L=2 b%5=0 |I_b|=53 I_b=[47,100) sizelemma(4*max<b^L)=False
+r=0:classes=53,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=53,coll=0,maxspread=0,b^r=10,diam_ok=True
+r=2:classes=51,coll=2,maxspread=8,b^r=100,diam_ok=True
+b=11 L=2 b%5=1 |I_b|=0 I_b=[121,121) sizelemma(4*max<b^L)=None EMPTY
+b=12 L=3 b%5=2 |I_b|=186 I_b=[144,330) sizelemma(4*max<b^L)=True
+r=0:classes=186,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=186,coll=0,maxspread=0,b^r=12,diam_ok=True
+r=2:classes=79,coll=60,maxspread=7,b^r=144,diam_ok=True
+b=13 L=3 b%5=3 |I_b|=212 I_b=[398,610) sizelemma(4*max<b^L)=False
+r=0:classes=212,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=212,coll=0,maxspread=0,b^r=13,diam_ok=True
+r=2:classes=195,coll=17,maxspread=1,b^r=169,diam_ok=True
+b=14 L=3 b%5=4 |I_b|=405 I_b=[734,1139) sizelemma(4*max<b^L)=False
+r=0:classes=405,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=405,coll=0,maxspread=0,b^r=14,diam_ok=True
+r=2:classes=401,coll=4,maxspread=2,b^r=196,diam_ok=True
+b=15 L=3 b%5=0 |I_b|=2006 I_b=[1369,3375) sizelemma(4*max<b^L)=False
+r=0:classes=2006,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=2006,coll=0,maxspread=0,b^r=15,diam_ok=True
+r=2:classes=1966,coll=37,maxspread=207,b^r=225,diam_ok=True
+b=16 L=3 b%5=1 |I_b|=0 I_b=[4096,4096) sizelemma(4*max<b^L)=None EMPTY
+b=17 L=4 b%5=2 |I_b|=7720 I_b=[4913,12633) sizelemma(4*max<b^L)=True
+r=0:classes=7720,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=7720,coll=0,maxspread=0,b^r=17,diam_ok=True
+r=2:classes=2976,coll=2246,maxspread=11,b^r=289,diam_ok=True
+b=18 L=4 b%5=3 |I_b|=9459 I_b=[15285,24744) sizelemma(4*max<b^L)=True
+r=0:classes=9459,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=9459,coll=0,maxspread=0,b^r=18,diam_ok=True
+r=2:classes=8518,coll=941,maxspread=1,b^r=324,diam_ok=True
+b=19 L=4 b%5=4 |I_b|=18941 I_b=[29898,48839) sizelemma(4*max<b^L)=False
+r=0:classes=18941,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=18941,coll=0,maxspread=0,b^r=19,diam_ok=True
+r=2:classes=18937,coll=4,maxspread=3,b^r=361,diam_ok=True
+b=20 L=4 b%5=0 |I_b|=101055 I_b=[58945,160000) sizelemma(4*max<b^L)=False
+r=0:classes=101055,coll=0,maxspread=0,b^r=1,diam_ok=True
+r=1:classes=101054,coll=1,maxspread=15,b^r=20,diam_ok=True
+r=2:classes=99458,coll=1596,maxspread=350,b^r=400,diam_ok=True
+b=21 L=4 b%5=1 |I_b|=0 I_b=[194481,194481) sizelemma(4*max<b^L)=None EMPTY

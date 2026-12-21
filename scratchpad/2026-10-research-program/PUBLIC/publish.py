@@ -205,6 +205,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "contrib-checks/pr132/B/elines_hits.txt",   # 3.8 MB raw hit list (referee B, pull request 132)
                       # the INT7 auditor's evidence (not published, by the practice for this round)
                     # run 2 (C12.81): published except raw outputs and mutant sources
+                    "contrib-checks/pr138/", "contrib-checks/pr140/", "contrib-checks/pr142/", "contrib-checks/pr144/", "contrib-checks/pr146/", "contrib-checks/pr148/", "contrib-checks/pr150/", "contrib-checks/pr152/",   # referees in progress (batch 2026-12-21a)
                     "PUSH24/XII6/run2/out/", "PUSH24/XII6/run2/v2/mut/", "PUSH24/XII6/run2/v3/mut/",
                     "PUSH24/XII6/run2/v2/pred1.out", "PUSH24/XII6/run2/v2/plain_run_101_3000.out",
                                         "contrib-checks/BRIEF-CHECK.md",

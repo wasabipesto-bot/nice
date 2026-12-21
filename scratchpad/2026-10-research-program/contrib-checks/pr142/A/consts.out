@@ -1,0 +1,23 @@
+Mon Dec 21 05:22:45 AM UTC 2026
+6.36 2.72 1.05
+W max 202248 at [(8, 159)] W min 4225
+drift: 625*32/65 = 4000/13  154*2 = 308  need (m+1)/m <= 1001/1000
+drift bound holds from m = 1000
+max actual drift/T at m=16e6: 0.24615386153846153 (8, 65)  bound 154/625 = 0.2464
+placement generic bound holds from m = 14446286 (W = 202248)
+WJ/m over one period from 16e6: min 0.4938271906381647 max 0.5061728395061729  bounds .493 .507
+positions generic bound from m = 7902
+max 10(q+5)/m over checks: 0.38468043269230767
+rectangle: 2*154/625 = 308/625 = 308/625  vs 493/1000 = 493/1000  margin 1/5000 T
+actual margin (lower side) min 0.006639676421513516 at (u,H) = (8, 65) ; upper side min 0.006639645344129554 at (8, 65)
+   (8, 65) W 33800 min WJ/m 0.4989473994984366 2*drift 0.49230772307692305 margin 0.006639676421513516
+   (8, 159) W 202248 min WJ/m 0.4938271906381647 2*drift 0.20125787421383648 margin 0.29256931642432826
+   (1, 65) W 4225 min WJ/m 0.4998680006104972 2*drift 0.06153846538461538 margin 0.4383295352258818
+   (1, 231) W 53361 min WJ/m 0.4983389014585043 2*drift 0.0173160183982684 margin 0.4810228830602359
+identities: pair shift and mixed second difference OK on random data
+factor lemma (H | c, H odd) on m < 3000: 28742 cases, failures 0
+realisable H, |Z|=1, 65..231: 28 smallest [67, 73, 79, 91, 93]
+realisable H, |Z|=2, 65..159: 16 smallest [67, 73, 79, 91, 93]
+binding realisable (u,H): (8, 67) margin 0.02126949269588293
+rc=0
+Mon Dec 21 05:23:48 AM UTC 2026

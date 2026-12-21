@@ -1,0 +1,48 @@
+r1n l=1: k = 1*(12*t + -1), a = 1*t + -87
+r1n l=-1: k = -1*(72*t + 1), a = 133*t + -1701
+  l=1: label Z = [-757, 63], cube turns deg 4, square turns deg 2
+  r1n cube l=1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r1n square l=1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+  l=-1: label Z = [-15335, 1143], cube turns deg 4, square turns deg 2
+  r1n cube l=-1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r1n square l=-1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+r1p l=1: k = 1*(36*t + 1), a = 121*t + 511
+r1p l=-1: k = -1*(48*t + -1), a = 73*t + 949
+  l=1: label Z = [4627, 1143], cube turns deg 4, square turns deg 2
+  r1p cube l=1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r1p square l=1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+  l=-1: label Z = [8513, 603], cube turns deg 4, square turns deg 2
+  r1p cube l=-1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r1p square l=-1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+r3n l=1: k = 1*(24*t + 1), a = 27*t + -201
+r3n l=-1: k = -1*(24*t + 0), a = 9*t + -176
+  l=1: label Z = [-1569, 729], cube turns deg 4, square turns deg 2
+  r3n cube l=1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r3n square l=1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+  l=-1: label Z = [-852, 1539], cube turns deg 4, square turns deg 2
+  r3n cube l=-1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r3n square l=-1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+r3p l=1: k = 1*(24*t + -1), a = 63*t + 285
+r3p l=-1: k = -1*(24*t + 0), a = 81*t + 257
+  l=1: label Z = [2811, 1053], cube turns deg 4, square turns deg 2
+  r3p cube l=1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r3p square l=1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+  l=-1: label Z = [2067, 243], cube turns deg 4, square turns deg 2
+  r3p cube l=-1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r3p square l=-1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+r5n l=1: k = 1*(192*t + 0), a = 95*t + -14161
+r5n l=-1: k = -1*(108*t + 1), a = 113*t + -3946
+  l=1: label Z = [-127751, 261], cube turns deg 4, square turns deg 2
+  r5n cube l=1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r5n square l=1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+  l=-1: label Z = [-35212, 1611], cube turns deg 4, square turns deg 2
+  r5n cube l=-1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r5n square l=-1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+r5p l=1: k = 1*(180*t + 0), a = 47*t + 12084
+r5p l=-1: k = -1*(120*t + -1), a = 173*t + 5730
+  l=1: label Z = [109436, 1773], cube turns deg 4, square turns deg 2
+  r5p cube l=1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r5p square l=1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)
+  l=-1: label Z = [50890, 207], cube turns deg 4, square turns deg 2
+  r5p cube l=-1: P1(u) coeffs nonneg True (deg 3), P2(u) coeffs nonneg and const>0 True (deg 3)
+  r5p square l=-1: P1(u) coeffs nonneg True (deg 2), P2(u) coeffs nonneg and const>0 True (deg 2)

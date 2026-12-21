@@ -1,0 +1,14 @@
+Mon Dec 21 05:23:33 AM UTC 2026
+part 2: collisions, offsets (ds, dc) from (L-2, 2L-3), y-x in 1..300, 80 x per base
+  offsets (0, 0): bases with a collision 0 of 144; first examples: []
+  offsets (1, 1): bases with a collision 0 of 144; first examples: []
+  offsets (2, 1): bases with a collision 90 of 144; first examples: [(67, 2, 12), (68, 4, 1), (72, 7, 6), (73, 3, 1), (77, 10, 10), (78, 3, 1)]
+  offsets (1, 2): bases with a collision 48 of 144; first examples: [(67, 3, 29), (72, 1, 36), (77, 1, 39), (82, 1, 41), (87, 1, 44), (92, 1, 46)]
+  offsets (2, 2): bases with a collision 96 of 144; first examples: [(67, 340, 1), (68, 20, 1), (72, 415, 1), (73, 25, 1), (77, 434, 1), (78, 26, 1)]
+  offsets (1, 0): bases with a collision 0 of 144; first examples: []
+  offsets (0, 1): bases with a collision 0 of 144; first examples: []
+
+real	4m3.344s
+user	2m58.763s
+sys	0m0.075s
+Mon Dec 21 05:27:36 AM UTC 2026

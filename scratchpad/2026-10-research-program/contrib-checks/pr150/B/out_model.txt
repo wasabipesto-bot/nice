@@ -1,0 +1,46 @@
+Part 1: brute force over all b^b words
+ b=5 L=1: P(C) formula True; every fixed-T formula exact: True
+   union over all 5 sets of size 1: exact 3.8400e-02, union bound 3.8400e-02
+ b=6 L=1: P(C) formula True; every fixed-T formula exact: True
+   union over all 6 sets of size 1: exact 1.5432e-02, union bound 1.5432e-02
+ b=7 L=2: P(C) formula True; every fixed-T formula exact: True
+   union over all 7 sets of size 1: exact 6.1199e-03, union bound 6.1199e-03
+   union over all 21 sets of size 2: exact 1.2240e-02, union bound 1.2240e-02
+
+Part 2: exponents (per b)
+ (1+ln ln 5)/5 = 0.295177;  -0.8 - that + 0.213 = -0.882177;  -0.8 - that = -1.095177
+ code exponent at K/b = 1/28, x = 1/141: 0.212329; optimal x: 0.212329; at K/b = 2sqrt2/100+1/200 = 0.033284: 0.200219
+ b  L  lnP(C)/b  max_t ln(exact per-T)/b  [t*/b]  relaxed(-1-ln a)L/b  claim_exp  exact_exp_with_0.213  exact_with_min(C(b,t),e^0.2002b)
+ 100 20 -0.79199 -0.32213 [0.0900] -0.29518 -0.87416 -0.90111 -0.88396
+ 1000 200 -0.79920 -0.32416 [0.0940] -0.29518 -0.88137 -0.91036 -0.91786
+ 10000 2000 -0.79992 -0.32440 [0.0934] -0.29518 -0.88210 -0.91132 -0.92336
+ 100000 20000 -0.79999 -0.32442 [0.0934] -0.29518 -0.88217 -0.91142 -0.92412
+ 1000000 200000 -0.80000 -0.32443 [0.0934] -0.29518 -0.88218 -0.91143 -0.92421
+ 10000000 2000000 -0.80000 -0.32443 [0.0934] -0.29518 -0.88218 -0.91143 -0.92422
+ limit: max_tau [lam H(tau/lam) - H(tau) + lam ln(tau/lam)] = -0.324426 at tau = 0.093423
+ limit exponent: -0.8 + that = -1.124426; +0.213 -> -0.911426; +0.2002 -> -0.924226
+ rigorous lower bound exponent of |T_b| (all sets of size <= b/1e4 + b/200): H(0.0051) = 0.03201
+
+Part 3: exact P(E) for T_{c,r} at small b vs union bound
+ b=10 L=2 c=0.3 r=0: |T|=1  P(C)=7.258e-04  exact P(E)=0.000e+00  union bound=0.000e+00  ratio=inf
+ b=10 L=2 c=0.3 r=1: |T|=11  P(C)=7.258e-04  exact P(E)=3.629e-04  union bound=3.629e-04  ratio=1.00
+ b=10 L=2 c=0.4 r=0: |T|=39  P(C)=7.258e-04  exact P(E)=5.645e-04  union bound=7.661e-04  ratio=1.36
+ b=10 L=2 c=0.4 r=1: |T|=189  P(C)=7.258e-04  exact P(E)=7.258e-04  union bound=1.089e-03  ratio=1.50
+ b=10 L=2 c=0.5 r=0: |T|=199  P(C)=7.258e-04  exact P(E)=7.258e-04  union bound=1.089e-03  ratio=1.50
+ b=10 L=2 c=0.5 r=1: |T|=689  P(C)=7.258e-04  exact P(E)=7.258e-04  union bound=1.089e-03  ratio=1.50
+ b=12 L=3 c=0.3 r=0: |T|=29  P(C)=2.418e-04  exact P(E)=4.542e-05  union bound=5.079e-05  ratio=1.12
+ b=12 L=3 c=0.3 r=1: |T|=245  P(C)=2.418e-04  exact P(E)=2.037e-04  union bound=3.121e-04  ratio=1.53
+ b=12 L=3 c=0.4 r=0: |T|=126  P(C)=2.418e-04  exact P(E)=1.919e-04  union bound=2.593e-04  ratio=1.35
+ b=12 L=3 c=0.4 r=1: |T|=714  P(C)=2.418e-04  exact P(E)=2.418e-04  union bound=4.835e-04  ratio=2.00
+ b=12 L=3 c=0.5 r=0: |T|=688  P(C)=2.418e-04  exact P(E)=2.418e-04  union bound=4.835e-04  ratio=2.00
+ b=12 L=3 c=0.5 r=1: |T|=2404  P(C)=2.418e-04  exact P(E)=2.418e-04  union bound=4.835e-04  ratio=2.00
+ b=14 L=3 c=0.3 r=0: |T|=25  P(C)=3.530e-05  exact P(E)=5.733e-06  union bound=6.337e-06  ratio=1.11
+ b=14 L=3 c=0.3 r=1: |T|=235  P(C)=3.530e-05  exact P(E)=2.927e-05  union bound=4.345e-05  ratio=1.48
+ b=14 L=3 c=0.4 r=0: |T|=235  P(C)=3.530e-05  exact P(E)=2.927e-05  union bound=4.345e-05  ratio=1.48
+ b=14 L=3 c=0.4 r=1: |T|=1593  P(C)=3.530e-05  exact P(E)=3.530e-05  union bound=7.061e-05  ratio=2.00
+ b=14 L=3 c=0.5 r=0: |T|=2552  P(C)=3.530e-05  exact P(E)=3.530e-05  union bound=7.061e-05  ratio=2.00
+ b=14 L=3 c=0.5 r=1: |T|=8670  P(C)=3.530e-05  exact P(E)=3.530e-05  union bound=7.061e-05  ratio=2.00
+
+Part 4: largest c (radius b/200) for which code exponent + per-T exponent < -0.85
+  written relaxation -0.8-0.29518: c_max = 0.01325  (i.e. A(S) <= 0.0132 sqrt(b))
+  exact per-T limit: c_max = 0.01545  (i.e. A(S) <= 0.0154 sqrt(b))

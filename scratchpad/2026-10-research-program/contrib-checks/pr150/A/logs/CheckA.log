@@ -1,0 +1,25 @@
+@budget : ∀ {A I : Type} [inst : Fintype A] [inst_1 : Fintype I] (code : A → I → ℕ),
+  Function.Injective code →
+    ∀ (K : ℕ),
+      (∀ (a : A), ∑ i, code a i ≤ K) →
+        ∀ (x : ℝ), 0 < x → x < 1 → ↑(Fintype.card A) * x ^ K ≤ (1 / (1 - x)) ^ Fintype.card I
+@approximate : ∀ {A I J : Type} [inst : Fintype A] [inst_1 : Fintype I] [inst_2 : Fintype J] (label : A → I → Bool),
+  Function.Injective label →
+    ∀ (coeff : A → J → ℝ) (read : (J → ℝ) → I → ℝ) (extra : A → ℝ),
+      (∀ (a : A) (v : J → ℝ), ∑ i, ↑(err (label a i) (read v i)) ≤ 4 * ∑ j, (coeff a j - v j) ^ 2 + extra a) →
+        ∀ (K : ℝ),
+          (∀ (a : A), 2 * ∑ j, |coeff a j| + extra a ≤ K) →
+            ∀ (x : ℝ),
+              0 < x → x < 1 → ↑(Fintype.card A) * x ^ ⌊K⌋₊ ≤ (1 / (1 - x)) ^ (2 * Fintype.card J + Fintype.card I)
+@encode : ∀ {A I J : Type} [inst : Fintype A] [inst_1 : Fintype I] [inst_2 : Fintype J] (label : A → I → Bool),
+  Function.Injective label →
+    ∀ (coeff : A → J → ℝ) (read : (J → ℝ) → I → ℝ),
+      (∀ (a : A) (v : J → ℝ), ∑ i, (indicator (label a i) - read v i) ^ 2 ≤ ∑ j, (coeff a j - v j) ^ 2) →
+        ∀ (K : ℝ),
+          (∀ (a : A), 2 * ∑ j, |coeff a j| ≤ K) →
+            ∀ (x : ℝ),
+              0 < x → x < 1 → ↑(Fintype.card A) * x ^ ⌊K⌋₊ ≤ (1 / (1 - x)) ^ (2 * Fintype.card J + Fintype.card I)
+'Lumen.Alphabet.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Alphabet.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Alphabet.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

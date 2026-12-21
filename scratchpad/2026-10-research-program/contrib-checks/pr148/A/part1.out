@@ -1,0 +1,86 @@
+Mon Dec 21 05:22:39 AM UTC 2026
+part 1: size lemma
+  b=16: I_b empty
+  b=21: I_b empty
+  b=26: I_b empty
+  b=31: I_b empty
+  b=36: I_b empty
+  b=41: I_b empty
+  b=46: I_b empty
+  b=51: I_b empty
+  b=56: I_b empty
+  b=61: I_b empty
+  b=66: I_b empty
+  b=71: I_b empty
+  b=76: I_b empty
+  b=81: I_b empty
+  b=86: I_b empty
+  b=91: I_b empty
+  b=96: I_b empty
+  b=101: I_b empty
+  b=106: I_b empty
+  b=111: I_b empty
+  b=116: I_b empty
+  b=121: I_b empty
+  b=126: I_b empty
+  b=131: I_b empty
+  b=136: I_b empty
+  b=141: I_b empty
+  b=146: I_b empty
+  b=151: I_b empty
+  b=156: I_b empty
+  b=161: I_b empty
+  b=166: I_b empty
+  b=171: I_b empty
+  b=176: I_b empty
+  b=181: I_b empty
+  b=186: I_b empty
+  b=191: I_b empty
+  b=196: I_b empty
+  b=201: I_b empty
+  b=206: I_b empty
+  b=211: I_b empty
+  b=216: I_b empty
+  b=221: I_b empty
+  b=226: I_b empty
+  b=231: I_b empty
+  b=236: I_b empty
+  b=241: I_b empty
+  b=246: I_b empty
+  b=251: I_b empty
+  b=256: I_b empty
+  b=261: I_b empty
+  b=266: I_b empty
+  b=271: I_b empty
+  b=276: I_b empty
+  b=281: I_b empty
+  b=286: I_b empty
+  b=291: I_b empty
+  b=296: I_b empty
+  b=301: I_b empty
+  b=306: I_b empty
+  b=311: I_b empty
+  b=316: I_b empty
+  b=321: I_b empty
+  b=326: I_b empty
+  b=331: I_b empty
+  b=336: I_b empty
+  b=341: I_b empty
+  b=346: I_b empty
+  b=351: I_b empty
+  b=356: I_b empty
+  b=361: I_b empty
+  b=366: I_b empty
+  b=371: I_b empty
+  b=376: I_b empty
+  b=381: I_b empty
+  b=386: I_b empty
+  b=391: I_b empty
+  b=396: I_b empty
+  failures (b, lower ok, upper ok): [(19, True, False), (24, True, False), (29, True, False), (34, True, False), (39, True, False), (44, True, False), (49, True, False), (54, True, False), (59, True, False)]
+  largest failing b: 59
+
+real	0m25.327s
+user	0m19.966s
+sys	0m0.004s
+Mon Dec 21 05:23:04 AM UTC 2026

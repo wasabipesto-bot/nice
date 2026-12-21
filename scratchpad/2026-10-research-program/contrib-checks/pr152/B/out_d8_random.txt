@@ -1,0 +1,4 @@
+d=8 c=83 b=14970 s=1497 L=2994 S=[7387..10873 step 498] side={'c_gt_10d': True, 'gcd_bc': True, 'b_gt_2c2': True, 'b_ge_360': True, 's_ge_8d16': True, 'L_eq_2s': True, 'b_div_30': True, 'S_size': True, 'S_below_b': True, 'c2_lt_b': True}
+  JoinInput on all 2^d encodings: True
+  {'pairs': 200, 'orth': 19, 'equiv_fail': [], 'notA': 0, 'nonunit': 0, 'sq12_nonzero': 0, 'joinpasses_true': 0, 'forced_nodup': 0, 'lowdigit_fail': 0, 'threshold_fail': 0, 'digsum_fail': 0, 'mod_b3_fail': 0, 'max_other_digit': 3984, 'carry_fail': 0}
+TOTAL equivalence failures: 0

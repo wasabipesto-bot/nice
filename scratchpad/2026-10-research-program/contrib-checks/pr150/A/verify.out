@@ -1,0 +1,38 @@
+== part 1: constants (rational enclosures, width shown)
+ln141 in [4.768137283455646, 4.980547231403356]
+code exponent c = ln141/28 + 5 ln(141/140) in [0.205877956111, 0.213464025680]; c < 0.213: False
+2*sqrt2/100 + 1/200 < 1/28 (exact, squared form): True ; values 0.028284 + 0.005000 = 0.033284 vs 0.035714
+optimal x = k/(k+n) = 1/141
+unrounded K/b = 0.033284: optimal exponent 0.200219 (vs 0.2123 with 1/28)
+ln5 in [1.609437912434100, 1.609437912434100]; lnln5 in [0.475884995327111, 0.475884995327111]
+d = (1 + ln ln 5)/5 in [0.295176999065, 0.295176999065]; d > 0.295: True
+exponent with code family: -0.8 + c - d <= -0.881712973385 ; <= -0.882: False
+exponent, exp(o(b)) family: -0.8 - d <= -1.095176999065 ; <= -1.095: True
+maximiser z* = 1/ln5 = 0.621335 (inside (0,1]: the sup is attained at an allowed t ~ 0.621 L)
+== part 2: model
+b=2 L=1: count(C)=2 formula=2 True; fixed-T counts (2 sets, expect 2) match: True
+b=3 L=1: count(C)=6 formula=6 True; fixed-T counts (3 sets, expect 3) match: True
+b=4 L=1: count(C)=24 formula=24 True; fixed-T counts (4 sets, expect 4) match: True
+b=5 L=1: count(C)=120 formula=120 True; fixed-T counts (5 sets, expect 5) match: True
+b=6 L=1: count(C)=720 formula=720 True; fixed-T counts (6 sets, expect 6) match: True
+b=7 L=2: count(C)=10080 formula=10080 True; fixed-T counts (28 sets, expect 28) match: True
+b=2..120, all t: ratio == C(L,t)/C(b,t)(t/L)^L and <= (L/b)^t (t/L)^L : failures 0
+ b        L   (lnP(C))/b+0.8   (1/b)ln max_t ratio   bound -L(1+ln ln(b/L))/b   total/b
+      10       2   +0.077171          -0.299573              -0.295177               -1.022402
+      32       7   +0.042207          -0.339129              -0.310318               -1.096922
+     128      26   +0.009331          -0.325977              -0.297823               -1.116645
+     512     103   +0.002737          -0.325238              -0.296175               -1.122501
+    2048     410   +0.000588          -0.324518              -0.295344               -1.123930
+    8192    1639   +0.000171          -0.324477              -0.295240               -1.124305
+   32768    6554   +0.000037          -0.324432              -0.295187               -1.124395
+  131072   26215   +0.000011          -0.324429              -0.295181               -1.124419
+  524288  104858   +0.000002          -0.324426              -0.295178               -1.124424
+ 1000002  200001   +0.000001          -0.324426              -0.295178               -1.124425
+== part 3: the code, small b, scaled thresholds
+b= 6 K0=1.6 r=1: |S-family|=  52 |U|=   64 injective=True decode ok=True cost<=2sum|u|+h: True; floor K=10, bound min_x x^-K (1-x)^-5b = 5.87e+09
+b= 8 K0=1.6 r=1: |S-family|= 104 |U|=  232 injective=True decode ok=True cost<=2sum|u|+h: True; floor K=12, bound min_x x^-K (1-x)^-5b = 1.58e+12
+b= 9 K0=1.8 r=1: |S-family|= 323 |U|=  512 injective=True decode ok=True cost<=2sum|u|+h: True; floor K=14, bound min_x x^-K (1-x)^-5b = 1.1e+14
+b=10 K0=1.8 r=1: |S-family|= 514 |U|= 1024 injective=True decode ok=True cost<=2sum|u|+h: True; floor K=14, bound min_x x^-K (1-x)^-5b = 3.99e+14
+b=12 K0=1.8 r=1: |S-family|=1024 |U|= 2872 injective=True decode ok=True cost<=2sum|u|+h: True; floor K=16, bound min_x x^-K (1-x)^-5b = 9.7e+16
+b=12 K0=2.2 r=2: |S-family|=4048 |U|= 4096 injective=True decode ok=True cost<=2sum|u|+h: True; floor K=21, bound min_x x^-K (1-x)^-5b = 1.35e+20
+b=13 K0=2.0 r=1: |S-family|=3681 |U|= 7880 injective=True decode ok=True cost<=2sum|u|+h: True; floor K=19, bound min_x x^-K (1-x)^-5b = 3.19e+19

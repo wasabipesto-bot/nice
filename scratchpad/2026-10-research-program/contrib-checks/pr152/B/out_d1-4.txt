@@ -1,0 +1,13 @@
+d=1 c=11 b=360 s=36 L=72 S=[187..187 step 66] side={'c_gt_10d': True, 'gcd_bc': True, 'b_gt_2c2': True, 'b_ge_360': True, 's_ge_8d16': True, 'L_eq_2s': True, 'b_div_30': True, 'S_size': True, 'S_below_b': True, 'c2_lt_b': True}
+  JoinInput on all 2^d encodings: True
+  {'pairs': 4, 'orth': 3, 'equiv_fail': [], 'notA': 0, 'nonunit': 0, 'sq12_nonzero': 0, 'joinpasses_true': 0, 'forced_nodup': 0, 'lowdigit_fail': 0, 'threshold_fail': 0, 'digsum_fail': 0, 'mod_b3_fail': 0, 'max_other_digit': 66, 'carry_fail': 0}
+d=2 c=23 b=1410 s=141 L=282 S=[667..805 step 138] side={'c_gt_10d': True, 'gcd_bc': True, 'b_gt_2c2': True, 'b_ge_360': True, 's_ge_8d16': True, 'L_eq_2s': True, 'b_div_30': True, 'S_size': True, 'S_below_b': True, 'c2_lt_b': True}
+  JoinInput on all 2^d encodings: True
+  {'pairs': 16, 'orth': 9, 'equiv_fail': [], 'notA': 0, 'nonunit': 0, 'sq12_nonzero': 0, 'joinpasses_true': 0, 'forced_nodup': 0, 'lowdigit_fail': 0, 'threshold_fail': 0, 'digsum_fail': 0, 'mod_b3_fail': 0, 'max_other_digit': 276, 'carry_fail': 0}
+d=3 c=31 b=2820 s=282 L=564 S=[1147..1519 step 186] side={'c_gt_10d': True, 'gcd_bc': True, 'b_gt_2c2': True, 'b_ge_360': True, 's_ge_8d16': True, 'L_eq_2s': True, 'b_div_30': True, 'S_size': True, 'S_below_b': True, 'c2_lt_b': True}
+  JoinInput on all 2^d encodings: True
+  {'pairs': 64, 'orth': 27, 'equiv_fail': [], 'notA': 0, 'nonunit': 0, 'sq12_nonzero': 0, 'joinpasses_true': 0, 'forced_nodup': 0, 'lowdigit_fail': 0, 'threshold_fail': 0, 'digsum_fail': 0, 'mod_b3_fail': 0, 'max_other_digit': 558, 'carry_fail': 0}
+d=4 c=41 b=3720 s=372 L=744 S=[1927..2665 step 246] side={'c_gt_10d': True, 'gcd_bc': True, 'b_gt_2c2': True, 'b_ge_360': True, 's_ge_8d16': True, 'L_eq_2s': True, 'b_div_30': True, 'S_size': True, 'S_below_b': True, 'c2_lt_b': True}
+  JoinInput on all 2^d encodings: True
+  {'pairs': 256, 'orth': 81, 'equiv_fail': [], 'notA': 0, 'nonunit': 0, 'sq12_nonzero': 0, 'joinpasses_true': 0, 'forced_nodup': 0, 'lowdigit_fail': 0, 'threshold_fail': 0, 'digsum_fail': 0, 'mod_b3_fail': 0, 'max_other_digit': 984, 'carry_fail': 0}
+TOTAL equivalence failures: 0

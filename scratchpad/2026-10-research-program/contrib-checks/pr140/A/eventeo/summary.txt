@@ -1,0 +1,38 @@
+=== MixedCheck start 2026-12-21T05:22:31Z avail 14G sha de761e24935ff5be
+=== MixedCheck end 2026-12-21T05:23:05Z exit 0; === wall 7.6 s, peak RSS 6.38 GiB, exit 0
+=== CubeRoots start 2026-12-21T05:23:05Z avail 14G sha ddef9f623a2de001
+=== CubeRoots end 2026-12-21T05:23:40Z exit 0; === wall 11.4 s, peak RSS 6.43 GiB, exit 0
+=== MixedClasses start 2026-12-21T05:23:40Z avail 13G sha 2d8e74ebf90a6f5f
+=== MixedClasses end 2026-12-21T05:24:02Z exit 0; === wall 12.1 s, peak RSS 6.43 GiB, exit 0
+=== Rotation start 2026-12-21T05:24:02Z avail 14G sha 0d646c7775bd4d00
+=== Rotation end 2026-12-21T05:24:17Z exit 0; === wall 15.3 s, peak RSS 6.45 GiB, exit 0
+=== SixPairs start 2026-12-21T05:24:17Z avail 14G sha 4ffe2a0a796fffc0
+=== SixPairs end 2026-12-21T05:24:29Z exit 0; === wall 11.9 s, peak RSS 6.42 GiB, exit 0
+=== Gaps start 2026-12-21T05:24:29Z avail 14G sha 6884a7da297dde90
+=== Gaps end 2026-12-21T05:24:40Z exit 0; === wall 10.5 s, peak RSS 6.43 GiB, exit 0
+=== Boundary start 2026-12-21T05:24:40Z avail 14G sha 1223e58e520da4b9
+=== Boundary end 2026-12-21T05:24:53Z exit 0; === wall 12.5 s, peak RSS 6.44 GiB, exit 0
+=== ShortStep start 2026-12-21T05:24:53Z avail 14G sha ad466abd10acbf98
+=== ShortStep end 2026-12-21T05:25:07Z exit 0; === wall 14.5 s, peak RSS 6.46 GiB, exit 0
+=== BoundaryGaps start 2026-12-21T05:25:07Z avail 14G sha 5c64fb7dec6368e3
+=== BoundaryGaps end 2026-12-21T05:25:24Z exit 0; === wall 15.5 s, peak RSS 6.44 GiB, exit 0
+=== OddCert start 2026-12-21T05:25:24Z avail 14G sha 69e3c6b0d6a95a47
+=== OddCert end 2026-12-21T05:26:20Z exit 1; === wall 50.8 s, peak RSS 6.56 GiB, exit 1
+=== done 2026-12-21T05:26:20Z
+=== OddCert start 2026-12-21T05:26:34Z avail 14G sha 12f9248f2a95d86a
+=== OddCert end 2026-12-21T05:26:55Z exit 250; === wall 0.2 s, peak RSS 0.08 GiB, exit -6
+=== done 2026-12-21T05:26:55Z
+=== (previous OddCert abort: my launch inherited ulimit -v 3000000 from the generator call; relaunched without it)
+=== OddCert start 2026-12-21T05:27:05Z avail 14G sha 12f9248f2a95d86a
+=== OddCert end 2026-12-21T05:28:13Z exit 0; === wall 67.0 s, peak RSS 6.70 GiB, exit 0
+=== FourThree start 2026-12-21T05:28:13Z avail 14G sha 834ac40391569fd0
+=== FourThree end 2026-12-21T05:28:22Z exit 0; === wall 9.4 s, peak RSS 6.41 GiB, exit 0
+=== CheckPR140 start 2026-12-21T05:28:22Z avail 14G sha b3158f775d80f67c
+=== CheckPR140 end 2026-12-21T05:28:41Z exit 1; === wall 18.6 s, peak RSS 6.45 GiB, exit 1
+=== done 2026-12-21T05:28:41Z
+=== CheckPR140 start 2026-12-21T05:29:06Z avail 13G sha 1b8d31b7190ca047
+=== CheckPR140 end 2026-12-21T05:30:27Z exit 0; === wall 72.7 s, peak RSS 6.46 GiB, exit 0
+=== done 2026-12-21T05:30:27Z
+=== CheckPR140 start 2026-12-21T05:31:22Z avail 13G sha a8f7c41a47442b42
+=== CheckPR140 end 2026-12-21T05:32:41Z exit 0; === wall 79.2 s, peak RSS 6.46 GiB, exit 0
+=== done 2026-12-21T05:32:41Z

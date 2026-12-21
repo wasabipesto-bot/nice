@@ -1,0 +1,11 @@
+== part 1: constants (rational enclosures, width shown)
+ln141 in [4.948759890378168, 4.948759890378168]
+code exponent c = ln141/28 + 5 ln(141/140) in [0.212328763501, 0.212328763501]; c < 0.213: True
+2*sqrt2/100 + 1/200 < 1/28 (exact, squared form): True ; values 0.028284 + 0.005000 = 0.033284 vs 0.035714
+optimal x = k/(k+n) = 1/141
+unrounded K/b = 0.033284: optimal exponent 0.200219 (vs 0.2123 with 1/28)
+ln5 in [1.609437912434100, 1.609437912434100]; lnln5 in [0.475884995327111, 0.475884995327111]
+d = (1 + ln ln 5)/5 in [0.295176999065, 0.295176999065]; d > 0.295: True
+exponent with code family: -0.8 + c - d <= -0.882848235565 ; <= -0.882: True
+exponent, exp(o(b)) family: -0.8 - d <= -1.095176999065 ; <= -1.095: True
+maximiser z* = 1/ln5 = 0.621335 (inside (0,1]: the sup is attained at an allowed t ~ 0.621 L)

@@ -1,0 +1,56 @@
+--- logs/AxOrbit.log
+'Lumen.Orbit.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Orbit.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Orbit.unscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Orbit.apart' depends on axioms: [propext, Quot.sound]
+'Lumen.Orbit.jump' depends on axioms: [propext, Quot.sound]
+'Lumen.Orbit.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Residual.lift' depends on axioms: [propext, Quot.sound]
+'Lumen.Residual.cell' depends on axioms: [propext]
+'Lumen.Residual.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Residual.shift' depends on axioms: [propext, Quot.sound]
+'Lumen.Residual.stable' depends on axioms: [propext, Quot.sound]
+Lumen.Orbit.forward : ∀ (Z a N h k C b i u G L : ℤ),
+  0 < h →
+    Lumen.Residual.sq Z a N + u * Lumen.Residual.digit Z a N ^ 2 = Z ^ 2 * h * L →
+      2 * G = h * (h - 1) →
+        have c := C + h * k + G;
+        have x := Lumen.Residual.digit Z a N;
+        have A := a ^ 2 * (x + 2 * Z) + G * a * (x ^ 2 + Z * x + Z ^ 2);
+        have B := -a ^ 2 * (2 * x + Z) + G * a * x ^ 2;
+        Lumen.Residual.P Z a N h (k + h) b ≡ Lumen.Residual.P Z a N h k b [ZMOD h ^ 2] ∧
+          Lumen.Residual.z0 Z a N h (k + h) c b ≡ Lumen.Residual.z0 Z a N h k C b + h ^ 2 * A [ZMOD h ^ 3] ∧
+            (Lumen.Orbit.Y Z a N h (k + h) c b i u - Lumen.Orbit.Y Z a N h k C b i u) * x ^ 2 ≡ Z ^ 2 * h ^ 2 * B [ZMOD
+                Z ^ 2 * h ^ 3] ∧
+              2 * (c - C) = (k + h) * (k + h - 1) - k * (k - 1)
+Lumen.Orbit.divide : ∀ (Z a N h k C b i u G L R : ℤ),
+  Z ^ 2 ≠ 0 →
+    0 < h →
+      Lumen.Residual.sq Z a N + u * Lumen.Residual.digit Z a N ^ 2 = Z ^ 2 * h * L →
+        1 + u * N = Z ^ 2 * R →
+          have c := C + h * k + G;
+          have x := Lumen.Residual.digit Z a N;
+          ∃ w,
+            Lumen.Orbit.Y Z a N h (k + h) c b i u - Lumen.Orbit.Y Z a N h k C b i u = Z ^ 2 * h ^ 2 * w ∧
+              w * x ^ 2 ≡ -a ^ 2 * (2 * x + Z) + G * a * x ^ 2 [ZMOD h]
+Lumen.Orbit.apart : ∀ (p a b u v q : ℤ),
+  0 < q → u < (b - a) % q → v < q - (b - a) % q → u < (p - a) % q ∨ v < (p - b) % q
+Lumen.Orbit.jump : ∀ (pos y len q step d : ℤ),
+  0 < q → (pos - y) % q + step ≤ len → len ≤ q → 0 ≤ d → d < step → (pos + d - y) % q < len
+--- logs/Coordinates.log
+'Lumen.Residual.lift' depends on axioms: [propext, Quot.sound]
+'Lumen.Residual.cell' depends on axioms: [propext]
+'Lumen.Residual.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Residual.shift' depends on axioms: [propext, Quot.sound]
+'Lumen.Residual.stable' depends on axioms: [propext, Quot.sound]
+'Lumen.Residual.binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Residual.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- logs/Orbit.log
+'Lumen.Orbit.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Orbit.unscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Orbit.apart' depends on axioms: [propext, Quot.sound]
+'Lumen.Orbit.jump' depends on axioms: [propext, Quot.sound]
+'Lumen.Orbit.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+-rw-r--r-- 1 claude claude    1136 Dec 21 00:23 build/AxOrbit.olean
+-rw-r--r-- 1 claude claude  686368 Dec 21 00:22 build/Coordinates.olean
+-rw-r--r-- 1 claude claude 1103296 Dec 21 00:23 build/Orbit.olean

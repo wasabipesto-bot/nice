@@ -1,0 +1,43 @@
+b = 2^14 = 16384, threshold sqrt(b)/100 = 1.2800
+  fft check: 2.0081327173 vs direct 2.0081327173
+  interval length 1: A = 1.0000
+  interval length 2: A = 1.2732
+  interval length 3: A = 1.4360
+  interval length 10: A = 1.9228
+  interval length 100: A = 2.8558
+  interval length 3276: A = 4.2122
+  interval length 8192: A = 3.8495
+  union of 1 random intervals: A = 3.860, 4.295, 4.595
+  union of 2 random intervals: A = 4.243, 5.565, 4.298
+  union of 4 random intervals: A = 7.403, 6.514, 7.288
+  union of 8 random intervals: A = 7.620, 8.344, 8.026
+  union of 16 random intervals: A = 10.858, 10.325, 10.770
+  random 1-set: A = 1.000, 1.000, 1.000  (sqrt(m) = 1.000, Rayleigh 0.886)
+  random 2-set: A = 1.273, 1.273, 1.273  (sqrt(m) = 1.414, Rayleigh 1.253)
+  random 4-set: A = 1.799, 1.799, 1.799  (sqrt(m) = 2.000, Rayleigh 1.772)
+  random 8-set: A = 2.527, 2.530, 2.527  (sqrt(m) = 2.828, Rayleigh 2.506)
+  random 16-set: A = 3.551, 3.565, 3.563  (sqrt(m) = 4.000, Rayleigh 3.544)
+  random 32-set: A = 5.033, 5.032, 5.007  (sqrt(m) = 5.657, Rayleigh 5.010)
+  random 64-set: A = 7.100, 7.086, 7.071  (sqrt(m) = 8.000, Rayleigh 7.079)
+  every set of size <= 1 = floor(b/1e4) qualifies (A <= sqrt|S|); with radius b/200 = 81.9: ln C(b, 82)/b = 0.03131
+b = 2^16 = 65536, threshold sqrt(b)/100 = 2.5600
+  interval length 1: A = 1.0000
+  interval length 2: A = 1.2732
+  interval length 3: A = 1.4360
+  interval length 10: A = 1.9228
+  interval length 100: A = 2.8558
+  interval length 13107: A = 4.7373
+  interval length 32768: A = 4.2908
+  union of 1 random intervals: A = 4.664, 5.101, 5.151
+  union of 2 random intervals: A = 6.340, 6.756, 6.430
+  union of 4 random intervals: A = 8.429, 7.746, 6.264
+  union of 8 random intervals: A = 9.872, 10.384, 9.178
+  union of 16 random intervals: A = 13.756, 13.548, 13.684
+  random 1-set: A = 1.000, 1.000, 1.000  (sqrt(m) = 1.000, Rayleigh 0.886)
+  random 2-set: A = 1.273, 1.273, 1.273  (sqrt(m) = 1.414, Rayleigh 1.253)
+  random 4-set: A = 1.799, 1.799, 1.799  (sqrt(m) = 2.000, Rayleigh 1.772)
+  random 8-set: A = 2.527, 2.526, 2.528  (sqrt(m) = 2.828, Rayleigh 2.507)
+  random 16-set: A = 3.560, 3.558, 3.562  (sqrt(m) = 4.000, Rayleigh 3.545)
+  random 32-set: A = 5.022, 5.022, 5.023  (sqrt(m) = 5.657, Rayleigh 5.012)
+  random 64-set: A = 7.098, 7.093, 7.099  (sqrt(m) = 8.000, Rayleigh 7.087)
+  every set of size <= 6 = floor(b/1e4) qualifies (A <= sqrt|S|); with radius b/200 = 327.7: ln C(b, 333)/b = 0.03185

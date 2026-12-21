@@ -1,0 +1,48 @@
+start 2026-12-21T05:19:52Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== WeylTop/Basic exit 0 05:19:52-05:20:11
+=== WeylTop/Expo exit 0 05:20:11-05:20:32
+=== WeylTop/Vinogradov exit 0 05:20:32-05:21:06
+=== WeylTop/VanDerCorput exit 0 05:21:06-05:21:27
+=== WeylTop/Main exit 0 05:21:27-05:22:19
+=== Return exit 0 05:22:19-05:22:48
+=== Step exit 0 05:22:48-05:23:21
+=== CheckA exit 0 05:23:21-05:23:49
+end 2026-12-21T05:23:49Z
+
+## logs/CheckA.log
+Lumen.Count.square : ∀ (U : ℕ), 1 ≤ U → ∀ (a : ℝ), ∃ n, 1 ≤ n ∧ n ≤ 2 ^ 23 * U ^ 10 ∧ distInt (a * ↑n ^ 2) ≤ (↑U)⁻¹
+Lumen.Count.cube : ∀ (U : ℕ), 1 ≤ U → ∀ (a : ℝ), ∃ n, 1 ≤ n ∧ n ≤ 2 ^ 92 * U ^ 33 ∧ distInt (a * ↑n ^ 3) ≤ (↑U)⁻¹
+Lumen.Count.step : ∀ (d U K M : ℕ),
+  1 ≤ d →
+    1 ≤ U →
+      K = U ^ 2 →
+        4 * K ≤ M →
+          Lumen.Count.cap d K ≤ ↑M →
+            Lumen.Count.cap d K ^ (d - 1) * (2 ^ expC d * (8 * ↑K) ^ expF d * (↑M)⁻¹ ^ d) ≤ (↑U)⁻¹ →
+              ∀ (a : ℝ), ∃ n, 1 ≤ n ∧ n ≤ M ∧ distInt (a * ↑n ^ d) ≤ (↑U)⁻¹
+Lumen.Count.force : ∀ (U K M : ℕ),
+  1 ≤ U →
+    K = U ^ 2 →
+      4 * K ≤ M →
+        ∀ (f : ℕ → ℝ),
+          (∀ n ∈ Finset.Ico 1 M, (↑U)⁻¹ < distInt (f n)) →
+            ∃ h ∈ Finset.Ico 1 K, ↑M / (8 * ↑K) ≤ ‖∑ n ∈ Finset.range M, ee (↑h * f n)‖
+'Lumen.Count.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTop.invTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+## logs/Return.log
+## logs/Step.log
+'Lumen.Count.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Count.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+## logs/WeylTop_Basic.log
+## logs/WeylTop_Expo.log
+## logs/WeylTop_Main.log
+## logs/WeylTop_VanDerCorput.log
+## logs/WeylTop_Vinogradov.log
