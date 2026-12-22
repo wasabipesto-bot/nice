@@ -1,0 +1,23 @@
+saddle exponent at kappa=0.2: y=0.809016994375, value=0.312445347221369
+f(0.8)/0.8 = 0.5976405219; 1+exp(1.19528) = 4.3044828962; 0.4*ln(4.3047) = 0.5838829796
+H(0.788) = 0.5165944939; e^0.85 = 2.3396468519; e^(8/7) = 3.135715
+1.5e(1+e) = 15.161007; 2e^(8/7) = 6.271430; ln15.17=2.71932; ln6.28=1.83737
+(b/(b-1))^b at b=8: 2.91029 vs e^(8/7)=3.13570
+(b/(b-1))^b at b=9: 2.88651 vs e^(8/7)=3.13570
+(b/(b-1))^b at b=10: 2.86797 vs e^(8/7)=3.13570
+(4/3)^4 = 3.16049, (5/4)^5 = 3.05176
+b=100 D*=38: k=18 ln||G_k||^2/b = 0.26319; even k=18: ln w_k/b = 0.25959
+b=200 D*=78: k=38 ln||G_k||^2/b = 0.28608; even k=38: ln w_k/b = 0.28426
+b=400 D*=158: k=78 ln||G_k||^2/b = 0.29840; even k=78: ln w_k/b = 0.29748
+b=800 D*=318: k=158 ln||G_k||^2/b = 0.30499; even k=158: ln w_k/b = 0.30453
+Lemma 2 (a),(b),(c) exact at b=8: w_s two ways agree for all s; E_U[G_k P]=P(pand) for deg P<=k<=4; G_k(pand)=||G_k||^2
+Lemma 2 (a),(b),(c) exact at b=9: w_s two ways agree for all s; E_U[G_k P]=P(pand) for deg P<=k<=4; G_k(pand)=||G_k||^2
+Lemma 2 (a),(b),(c) exact at b=11: w_s two ways agree for all s; E_U[G_k P]=P(pand) for deg P<=k<=4; G_k(pand)=||G_k||^2
+Lemma 2 (a),(b),(c) exact at b=13: w_s two ways agree for all s; E_U[G_k P]=P(pand) for deg P<=k<=4; G_k(pand)=||G_k||^2
+Lemma 4 + agreement-law formula: brute force over all 720 permutations, every profile, b=6: OK
+Lemma 3 at b=9,k=2: E_U[P phi]=P(pand) exact for all deg<=k (deg k+1 fails somewhere: True); max phi=5.317, V_2=43.42, ratio 8.17; 1/max phi=0.1881
+Lemma 3 at b=10,k=3: E_U[P phi]=P(pand) exact for all deg<=k (deg k+1 fails somewhere: True); max phi=20.34, V_2=139.5, ratio 6.86; 1/max phi=0.04916
+Lemma 3 at b=12,k=4: E_U[P phi]=P(pand) exact for all deg<=k (deg k+1 fails somewhere: True); max phi=100.5, V_2=629.4, ratio 6.27; 1/max phi=0.009955
+Lemma 3 at b=13,k=5: E_U[P phi]=P(pand) exact for all deg<=k (deg k+1 fails somewhere: True); max phi=447.6, V_2=2367, ratio 5.29; 1/max phi=0.002234
+Lemma 3 at b=14,k=3: E_U[P phi]=P(pand) exact for all deg<=k (deg k+1 fails somewhere: True); max phi=83.58, V_2=404, ratio 4.83; 1/max phi=0.01196
+Lemma 3 at b=11,k=3: E_U[P phi]=P(pand) exact for all deg<=k (deg k+1 fails somewhere: True); max phi=28.94, V_2=186.2, ratio 6.44; 1/max phi=0.03456

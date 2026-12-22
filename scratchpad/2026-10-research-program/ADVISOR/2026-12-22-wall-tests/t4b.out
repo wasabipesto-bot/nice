@@ -1,0 +1,14 @@
+K=21 b=2097152 L=419431: root? True (square 838861, cube 1258291 digits)
+  F1: distinct square labels 838860; S* subset of square labels: True; extra labels [1845497] (predicted among {1845497, 440405})
+  F2: C* = 504002, centre 503315.32, (C* - centre)/sqrt(b) = 0.474; distinct cube labels 592080; D = 1204470 = 0.5743 b
+K=19: root? True (sq 209715, cube 314573); u^2 partial sums [1, -3, 1, 3, -1]; u^3 partial sums [1, -5, 7, 10, 2, -10, 2, 5, -1]; |S|/b = 0.2003; D/b = 0.5687
+   stretch [0, 41942): 41922 digits, share in S 0.2013, minus |S|/b +0.0010
+   stretch [41942, 83884): 41922 digits, share in S 0.2052, minus |S|/b +0.0049
+   stretch [83884, 104857): 20953 digits, share in S 0.2012, minus |S|/b +0.0009
+   stretch [104857, 125826): 20949 digits, share in S 0.1986, minus |S|/b -0.0017
+   stretch [125826, 146799): 20953 digits, share in S 0.2021, minus |S|/b +0.0018
+   stretch [146799, 188741): 41922 digits, share in S 0.1991, minus |S|/b -0.0012
+   stretch [188741, 209714): 20953 digits, share in S 0.1989, minus |S|/b -0.0014
+   stretch [209714, 251656): 41922 digits, share in S 0.1991, minus |S|/b -0.0012
+   stretch [251656, 314571): 62895 digits, share in S 0.2015, minus |S|/b +0.0012
+   max |discrepancy| 0.0049

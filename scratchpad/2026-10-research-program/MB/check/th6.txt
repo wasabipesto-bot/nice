@@ -1,0 +1,13 @@
+b=50: ln V2/b = 0.62181; running max 0.65160
+b=100: ln V2/b = 0.67704; running max 0.69540
+b=150: ln V2/b = 0.69800; running max 0.71126
+b=200: ln V2/b = 0.70916; running max 0.71954
+b=250: ln V2/b = 0.71611; running max 0.72463
+b=300: ln V2/b = 0.72088; running max 0.72810
+b=320: ln V2/b = 0.72239; running max 0.72919
+Theorem 6 exact: V_2(b) <= 2.3396^b < e^(0.85 b) for all 8 <= b <= 320; max ln V2/b = 0.72919
+b=350: ln V2/b = 0.72434; running max 0.73061
+b=400: ln V2/b = 0.72699; running max 0.73252
+b=450: ln V2/b = 0.72907; running max 0.73403
+b=460: ln V2/b = 0.72943; running max 0.73429
+Theorem 6 exact: V_2(b) <= 2.3396^b < e^(0.85 b) for all 321 <= b <= 460; max ln V2/b = 0.73429

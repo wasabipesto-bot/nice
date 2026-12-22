@@ -1,0 +1,996 @@
+I found two results, one on each of your questions. The second is the more decisive one.
+
+- **On (ii):** The one-form product sum is #P-hard, even with two-valued weights, even with an integer slope, and even with slopes and offsets that genuinely arise from linearizing the square on a root interval. There is also a quantitative reduction from sparse #3SAT giving a conditional lower bound of \(2^{\Omega(b/\log\log b)}\) in the usual ETH sense. This rules out the continued-fraction/dynamic-programming hope in polynomial time, but leaves a small and important gap before ruling out \(2^{o(b)}\).
+- **On (i):** There is an unconditional obstruction to simultaneous affine coverage. In fact, it applies even if you abandon Heilbronn's theorem, use different affine approximations for every single digit, and allow arbitrary rational slopes and intercepts for those approximations. The obstruction is additive, not a limitation of our exponential-sum estimates.
+
+The second result also identifies a problem with item 3 of your new facts: fixing low residues and linearizing in the remaining variable are not independent operations in terms of the available power saving.
+
+I'll start there.
+
+# 1. Simultaneous affine coverage is impossible at the proposed scale
+
+## 1.1 A no-go theorem for the cube
+
+**Theorem 3 (proved).** Let \(H=b^L\), fix \(0<\alpha<1\), and put \(p=\lfloor\alpha L\rfloor\).
+
+Suppose a progression of roots
+
+\[
+n_v=a+tv,\qquad 0\leq v<R,\qquad t\geq1
+\]
+
+has the following property: for every cube digit position \(j\geq p\), there exist real numbers \(A_j,C_j\) such that
+
+\[
+d_j(n_v^3)=\lfloor A_j+C_jv\rfloor\bmod b
+\]
+
+throughout the progression.
+
+The affine forms can be entirely different at different positions.
+
+Then
+
+\[
+\boxed{R\leq 2^{O(b)}=H^{o(1)}.}
+\]
+
+Consequently, covering the roots by such progressions requires \(H^{1-o(1)}\) progressions.
+
+This rules out a fixed power saving by the simultaneous-affine-coverage strategy, even before considering the cost of the product-weighted counter.
+
+There is a corresponding version for just the missing band \([p,p+L)\), with the additional condition that the progression lies inside a sufficiently short ordinary interval. In particular, it holds within every coarse block of Theorem 1.
+
+### Proof
+
+The key is an elementary property of affine digit sequences.
+
+Suppose
+
+\[
+f(v)=\lfloor A+Cv\rfloor\bmod b.
+\]
+
+For any four indices satisfying
+
+\[
+v_1+v_2=v_3+v_4,
+\]
+
+we have
+
+\[
+f(v_1)+f(v_2)-f(v_3)-f(v_4)
+\equiv -1,\ 0,\ \text{or }1\pmod b.
+\]
+
+Indeed, before reduction modulo \(b\), the two sums of the affine expressions are identical; the discrepancy of the sums of their floors is an integer strictly between \(-2\) and 2.
+
+Now partition the digit alphabet into four consecutive intervals of sizes as equal as possible.
+
+If all four values of \(f\) belong to the same one of these intervals, their alternating sum has absolute value at most
+
+\[
+2(\lceil b/4\rceil-1).
+\]
+
+Together with the congruence, this forces the alternating sum to be one of \(-1,0,1\) **as an ordinary integer**, not just modulo \(b\).
+
+We need to remove even that remaining error of one. For this, additionally color an index \(v\) by which half of \([0,1)\) contains
+
+\[
+\{A+Cv\}.
+\]
+
+If the four fractional parts lie in the same half, their alternating sum has absolute value strictly less than 1. Since it is an integer, it vanishes.
+
+Thus, for each affine digit, there is a coloring with just eight colors such that
+
+\[
+v_1+v_2=v_3+v_4
+\]
+
+and equality of all four colors imply
+
+\[
+f(v_1)+f(v_2)=f(v_3)+f(v_4)
+\]
+
+exactly.
+
+Apply the product coloring to all the tested cube positions. There are at most
+
+\[
+K=8^{3L-p}
+\]
+
+colors.
+
+One color class has size at least \(R/K\). If \(R\) exceeds a constant times \(K^2\), this color class cannot be a Sidon set: there are more unordered pairs than possible pair sums.
+
+Hence there exist two distinct unordered pairs with equal sums, all four indices in one color class.
+
+For these pairs, every cube digit at position \(j\geq p\) has exactly equal pair sums. Consequently,
+
+\[
+\left|
+n_{v_1}^3+n_{v_2}^3-n_{v_3}^3-n_{v_4}^3
+\right|<2b^p. \tag{1}
+\]
+
+Only the untested low \(p\) digits can contribute to the difference.
+
+But the cubic has an exact identity along a progression. With
+
+\[
+S=v_1+v_2=v_3+v_4,
+\]
+
+the difference in (1) is
+
+\[
+3t^2(2a+tS)(v_1v_2-v_3v_4)
+\]
+
+up to sign.
+
+The two unordered pairs are distinct and have the same sum, so their products differ by a nonzero integer.
+
+In particular, the absolute value is at least
+
+\[
+6at^2\geq 6H/b.
+\]
+
+Here I have used only that a root has \(L\) digits.
+
+For fixed \(\alpha<1\) and large \(b\),
+
+\[
+6H/b>2b^p.
+\]
+
+Contradiction.
+
+Therefore \(R=O(K^2)=2^{O(b)}\), as claimed.
+
+**End of proof.**
+
+---
+
+## 1.2 Just the missing cube band
+
+The previous proof makes it particularly easy to isolate exactly where the two-theorem extension breaks.
+
+**Corollary (proved).** Suppose only the cube positions
+
+\[
+p,\ p+1,\ldots,p+L-1
+\]
+
+are required to be individually affine digits of \(v\).
+
+Suppose also that the diameter \(D\) of the progression satisfies
+
+\[
+6HD^2+2b^p<b^{p+L}. \tag{2}
+\]
+
+Then again
+
+\[
+R\leq 2^{O(b)}.
+\]
+
+### Proof
+
+The coloring argument now yields
+
+\[
+\left\|
+\frac{n_{v_1}^3+n_{v_2}^3-n_{v_3}^3-n_{v_4}^3}
+     {b^{p+L}}
+\right\|
+<
+\frac{2}{b^L}.
+\]
+
+On the other hand, the alternating sum of cubes is at most \(6HD^2\) in absolute value, by the same cubic identity.
+
+Condition (2) excludes proximity to any nonzero multiple of \(b^{p+L}\).
+
+Thus its absolute value must be less than \(2b^p\), giving the previous contradiction.
+
+In particular, the coarse blocks of Theorem 1 have
+
+\[
+D=O(H^{\alpha/3}),
+\]
+
+so that
+
+\[
+\frac{HD^2}{b^{p+L}}
+=H^{-\alpha/3+o(1)}.
+\]
+
+They satisfy (2) comfortably.
+
+**End of proof.**
+
+### What the corollary does and does not prohibit
+
+There is a distinction here worth preserving.
+
+The missing band **alone**, without any localization requirement, can be made affine on long progressions. For example, take
+
+\[
+t=b^{\lceil(p+L)/2\rceil}.
+\]
+
+Then the quadratic and cubic terms of
+
+\[
+(a+tv)^3=a^3+3a^2tv+3at^2v^2+t^3v^3
+\]
+
+are multiples of \(b^{p+L}\). The entire missing band is affine modulo its block modulus.
+
+The progression can have length
+
+\[
+H^{(1-\alpha)/2+o(1)}.
+\]
+
+But this destroys precisely the localization used to obtain the higher cube digits.
+
+So the answer to (i) is:
+
+| Coverage requested | Answer |
+|---|---|
+| Missing cube band alone, anywhere in the root range | Yes, by large-step progressions |
+| Missing cube band inside the coarse blocks of Theorem 1 | No fixed power saving by simultaneous affine representation |
+| All cube digits above \(\alpha L\), even without localization | No fixed power saving by simultaneous affine representation |
+
+This is not a claim about all possible nonlinear counting algorithms. It is a limitation on the proposed representation of the digits.
+
+---
+
+## 1.3 A stronger obstruction for a bounded number of affine bands
+
+The previous argument deliberately allowed a different affine form for each digit.
+
+If instead there are only \(k\) affine **bands**, the result strengthens considerably.
+
+**Corollary (proved).** Partition the cube positions from \(p\) upwards into \(k\) consecutive bands. Suppose that for each band of width \(h_i\) starting at \(q_i\), the entire band is represented by
+
+\[
+\left\lfloor\frac{n_v^3}{b^{q_i}}\right\rfloor\bmod b^{h_i}
+=
+\lfloor A_i+C_iv\rfloor\bmod b^{h_i}.
+\]
+
+Then, subject to the same hypotheses as Theorem 3,
+
+\[
+\boxed{R=O(64^k).}
+\]
+
+The proof is identical: treat an entire band as one digit in alphabet size \(b^{h_i}\).
+
+This is the most direct answer to your proposed simultaneous Heilbronn extension.
+
+For \(k=O(1/\alpha)\), the progression length is bounded by a constant depending on \(\alpha\), not by any positive power of \(H\).
+
+In particular, a better simultaneous small-fractional-parts theorem would not fix the problem. The desired simultaneous small values are incompatible with the arithmetic relationships among the coefficients.
+
+---
+
+## 1.4 Why the low residue class does not resolve this
+
+Your item 3 is correct algebraically, but there is a scale change.
+
+Write
+
+\[
+n=r+b^p v.
+\]
+
+The quadratic coefficient in the normalized square at position \(j\) is now
+
+\[
+b^{2p-j},
+\]
+
+rather than \(b^{-j}\).
+
+For the cube, the corresponding coefficient is
+
+\[
+3r\,b^{2p-j}
+\]
+
+when expanding around \(v=0\), or approximately
+
+\[
+3H\,b^{2p-j}
+\]
+
+around a typical point in the root interval.
+
+The real tangent argument with a block of \(R\) values of \(v\) now needs, roughly,
+
+\[
+R^3b^{2p-j}<1
+\]
+
+for the square, and
+
+\[
+R^3Hb^{2p-j}<1
+\]
+
+for the cube.
+
+The loss of \(2p\) in positional depth is important. At positions immediately above \(p\), these are not small errors.
+
+Certain positions benefit from the quadratic term being exactly integral modulo a digit-band modulus; that is the large-step phenomenon of §1.2. But it does not extend jointly to all higher positions.
+
+Theorem 3 is insensitive to how the progression step was chosen and therefore also covers this residue-class strategy.
+
+# 2. The one-form product sum is already #P-hard
+
+I'll now turn to (ii), independently of the preceding obstruction.
+
+The reduction below is from two-valued satisfiability counting. It uses an ordinary integer multiplication with no carries on admissible inputs. Its purpose is to establish hardness of the digital product-sum problem itself.
+
+## 2.1 The basic mechanism
+
+Consider the restricted sum
+
+\[
+S=\sum_{0\leq u<T}\prod_{j=0}^{m-1}h_j(d_j(Cu)),
+\]
+
+where \(C\) is a positive integer and all \(h_j\) take values in \(\{0,1\}\).
+
+**Observation (proved).** This model can impose local two-valued predicates on several prescribed digits of \(u\).
+
+Suppose, initially, that the digits of \(u\) are bits \(x_i\in\{0,1\}\). Choose an integer multiplier with a few nonzero digits. For example,
+
+\[
+C=1+b^D+b^{D+1}+b^{D+2}.
+\]
+
+Away from the low copy of the input, the output digit at \(D+i\) is
+
+\[
+x_i+x_{i-1}+x_{i-2},
+\]
+
+provided the input is sufficiently short relative to \(D\).
+
+A digit weight allowing \(\{1,2,3\}\) imposes a positive three-variable clause.
+
+More generally, with multiplier coefficients \(1,2,4\) instead of \(1,1,1\), the output digit encodes the ordered triple, so an arbitrary three-bit predicate can be imposed.
+
+The initial low copy of \(u\) enforces the input digit restrictions.
+
+The difficulty in a hardness reduction is not encoding a clause. It is encoding many unrelated clauses without allocating a separate long output interval for every occurrence or every variable.
+
+Here are two levels of that reduction.
+
+## 2.2 An elementary #P-hardness reduction
+
+**Theorem 4 (proved).** Exact computation of \(S\) is #P-complete for two-valued digit weights, already for an integer slope and zero intercept, with a base and number of digits polynomial in the size of the source instance.
+
+It remains #P-hard when the number of digit positions is \(\Theta(b)\).
+
+### Proof
+
+Take a 3-CNF formula on \(n\) variables with \(M\) clauses.
+
+Use the low \(n\) digits of \(u\) for the two-valued assignment, and take \(T=b^n\).
+
+Set
+
+\[
+C=1+\sum_{\ell=1}^{M}\left(
+b^{D_\ell-i_{\ell,1}}
++2b^{D_\ell-i_{\ell,2}}
++4b^{D_\ell-i_{\ell,3}}
+\right),
+\]
+
+where \(i_{\ell,1},i_{\ell,2},i_{\ell,3}\) are the variable indices of clause \(\ell\).
+
+Choose the \(D_\ell\) separated by more than \(2n\), with the first one greater than \(2n\).
+
+The \(n\) low digits of \(Cu\) are exactly those of \(u\). Put two-valued-input weights there.
+
+For every valid assignment, no carry occurs in any of the other copies, provided \(b\geq8\), since each clause's copies are isolated and their combined digit value is at most 7.
+
+At position \(D_\ell\), the output digit is exactly
+
+\[
+x_{i_{\ell,1}}+2x_{i_{\ell,2}}+4x_{i_{\ell,3}}.
+\]
+
+Put a weight there which rejects precisely the falsifying assignment to that clause, accounting for the signs of its literals.
+
+Every satisfying assignment contributes one; every other assignment contributes zero. No auxiliary witnesses are needed.
+
+The required number of positions is \(O(nM)\). Choose \(b\) of that order and pad with trivial weights so the number of positions is \(\Theta(b)\).
+
+Membership in #P is immediate.
+
+**End of proof.**
+
+This already rules out a polynomial-time exact algorithm unless FP = #P. In particular, a polynomial-state Ostrowski expansion that works for arbitrary digital products cannot exist under that assumption.
+
+But it does not yet say very much about your exponential target. For that we need a more economical encoding.
+
+# 3. A nearly linear-size reduction
+
+**Theorem 5 (proved below).** There is a parsimonious polynomial-time reduction from a 3-CNF formula with \(n\) variables and \(O(n)\) clauses to one two-valued-weight, integer-slope product sum with
+
+\[
+\boxed{b=O(n\log\log n),\qquad m=O(b).}
+\]
+
+Here \(m\) counts the entire digit range used, not just the positions with nontrivial weights.
+
+Consequently, under the counting exponential-time hypothesis for sparse 3SAT, there is no general algorithm with running time
+
+\[
+\boxed{2^{o(b/\log\log b)}\operatorname{poly}(\log H).}
+\]
+
+Under ordinary ETH, the same conditional bound holds for deciding whether the two-valued-weight sum is nonzero.
+
+There is a \(\log\log b\) gap between this result and a negative answer to your exact \(2^{o(b)}\) question. I do not know how to remove that gap.
+
+The reduction is more interesting than the elementary one because it exploits the particular freedom your problem gives us: the alphabet has size \(b\), and a weight is an arbitrary function of that alphabet.
+
+## 3.1 First turn the formula into a fixed routing problem
+
+Make one wire per literal occurrence, padding the number of wires to a power of two \(N=2^r=O(n)\).
+
+At the input, order occurrence wires by variable. Impose equality on adjacent occurrences of the same variable.
+
+At the output, order them by clause, with three consecutive wires per clause.
+
+What remains is a fixed permutation of \(N\) wires.
+
+A Beneš permutation network realizes this permutation in \(2r-1\) stages. I use only the following standard property of the network:
+
+- Each stage pairs wire \(i\) with either \(i+2^j\) or \(i-2^j\) for a particular \(j\).
+- The switches are set in advance, since the permutation is known.
+- After setting the switches, each output wire of a stage is a copy of one particular input wire of that stage.
+
+The routing can be computed in polynomial time.
+
+Let \(x_{i,s}\) be the two-valued value on wire \(i\) at stage \(s\).
+
+There are \(O(N\log N)\) such bits, but they have a very structured constraint graph: at each stage, all their nontrivial neighbor displacements are the same up to sign.
+
+A satisfying assignment uniquely determines the values of every intermediate wire. Conversely, a valid complete wiring that passes the endpoint tests gives a satisfying assignment.
+
+This is still a parsimonious reduction.
+
+## 3.2 Pack several stages into one digit
+
+This is where I use a small Chinese remainder construction.
+
+Set
+
+\[
+g=\lceil 2\log_2 r\rceil,\qquad
+c=\left\lfloor\frac{r}{100g}\right\rfloor.
+\]
+
+For sufficiently large \(r\), choose \(c\) distinct primes
+
+\[
+2^g<P_\lambda<2^{g+1}.
+\]
+
+There are enough such primes by the prime number theorem. Their product \(P\) satisfies
+
+\[
+P=\prod_{\lambda=1}^{c}P_\lambda
+\leq 2^{r/50}=N^{1/50}
+\]
+
+for large \(N\).
+
+One base-\(b\) digit can therefore store a number \(E<P\) representing \(cg\) two-valued stage values:
+
+\[
+E\bmod P_\lambda
+=
+\sum_{s=0}^{g-1}2^s x_{\lambda g+s}.
+\]
+
+The collection of permitted \(E\)'s is just a one-digit weight table. Reading any of its stored bits is likewise a one-digit operation.
+
+Use a constant number of such packed digits per wire to store the \(2r\) stage values. Allow one duplicated stage at a boundary between packed digits, and impose equality on the duplicates.
+
+There are a constant number of packs since \(cg=\Theta(r)\).
+
+So far we have encoded all \(O(N\log N)\) two-valued stage values using \(O(N)\) base-\(b\) input digits.
+
+## 3.3 The multiplexed neighbor query
+
+Here is the central lemma of the reduction.
+
+**Lemma (proved).** Suppose a stream of packed digits \(E_i<P\) is given, indexed by \(0\leq i<N\).
+
+For any prescribed displacements \(d_1,\ldots,d_c\), a multiplication with \(c\) nonzero coefficients can produce, simultaneously for all \(i\), a digit from which the following \(c\) residues can be read:
+
+\[
+E_{i+d_\lambda}\bmod P_\lambda,
+\qquad 1\leq\lambda\leq c.
+\]
+
+Out-of-range indices are interpreted as zero.
+
+### Proof
+
+Let \(e_\lambda\in[0,P)\) be the CRT idempotent satisfying
+
+\[
+e_\lambda\equiv1\pmod{P_\lambda},
+\qquad
+e_\lambda\equiv0\pmod{P_\mu},\quad\mu\ne\lambda.
+\]
+
+Use a convolution with the appropriate translated coefficients \(e_\lambda\). At the desired output positions, the result is
+
+\[
+Y_i=\sum_{\lambda=1}^{c}e_\lambda E_{i+d_\lambda}.
+\]
+
+Since
+
+\[
+0\leq Y_i<cP^2,
+\]
+
+there is no carry when \(b>cP^2\).
+
+Reducing \(Y_i\) modulo \(P_\lambda\) retrieves the designated neighboring residue.
+
+Moreover, by adding one more term with coefficient \(B_0>cP^2\), we can return
+
+\[
+B_0E_i+Y_i.
+\]
+
+The digit then contains both the entire local packed word \(E_i\) and the designated neighboring residues.
+
+The maximum digit is \(O(cP^3)\), still much less than \(N\) for large \(N\).
+
+**End of proof.**
+
+Notice what has happened: one output digit can check transitions for \(c\) different stages of the routing network, even though their wire displacements are different.
+
+For each such stage, the digit predicate extracts just the relevant bit of the appropriate neighboring residue.
+
+We do this for each bit offset \(s\in\{0,\ldots,g-1\}\) inside the residue words.
+
+For example, fixing \(s\), the selected stage in residue \(\lambda\) is \(\lambda g+s\). The desired displacement for this stage determines \(d_\lambda\).
+
+Use a positive-displacement query and a negative-displacement query. The digit predicate, which is allowed to depend on wire \(i\), checks precisely the precomputed switch decisions using the appropriate query. Straight-through transitions can be checked from the local word alone.
+
+Transitions crossing a pack boundary use the duplicated stage.
+
+Thus all the routing constraints are checked with \(O(g)\) types of output query per wire, rather than \(O(r)\).
+
+## 3.4 Putting all the queries into one multiplication
+
+For completeness, there is a bookkeeping issue here that matters: the many queries must come from one integer multiplier, not from independent multipliers.
+
+It is resolved by a common stride.
+
+Let \(D\) exceed the number of query types. We require
+
+\[
+D=O(g).
+\]
+
+Store each packed input stream at digit positions
+
+\[
+(3Nj+i)D,\qquad 0\leq i<N,
+\]
+
+where \(j\) indexes the constant number of packed streams.
+
+The stride-\(D\) gaps are zero. They are enforced by weights on the initial low copy of the input.
+
+Choose a common output origin \(K\), sufficiently large that all shifts below are positive and the output queries lie above the low copy.
+
+For a query type \(q\), which has its own residue \(q\bmod D\), place a multiplier coefficient \(w\) at
+
+\[
+(K-3Nj-d)D+q
+\]
+
+whenever the query requires coefficient \(w\) times the input stream \(j\) at index \(i+d\).
+
+Then at the output position
+
+\[
+(K+i)D+q
+\]
+
+the requested coefficient lands on exactly that input.
+
+- Different queries do not interfere because they use different residues modulo \(D\).
+- Different input streams do not interfere at the designated output positions because of the \(3N\) separation and the displacement bound \(N\).
+- Repeated multiplier positions can simply have their coefficients added.
+- There is no carry anywhere for a permitted input: a query uses \(O(c)\) coefficients of size at most \(O(cP^2)\), multiplied by input digits less than \(P\). Even a crude \(O(c^2P^3)\) bound is \(o(N)\).
+
+The endpoint equality constraints, pack-boundary consistency constraints and final clause predicates require only a constant number of additional query types. For example, one can return three neighboring packed digits in a digit as
+
+\[
+E_i+PE_{i+1}+P^2E_{i+2},
+\]
+
+and check any three designated bits by that digit's weight table.
+
+We also put a 1 in the units position of the multiplier, with every other multiplier position above the input range. This gives the initial low copy enforcing all input restrictions.
+
+The total digit range is
+
+\[
+O(ND)=O(N\log r)=O(n\log\log n).
+\]
+
+Choose \(b\) to be a sufficiently large constant times this range, and pad as necessary.
+
+All digit weights are two-valued and can be constructed in polynomial time by enumerating their \(b\) arguments.
+
+Every satisfying two-valued assignment has exactly one corresponding integer \(u\). All internal wire values, pack values, and padding zeros are forced.
+
+**This proves Theorem 5.**
+
+---
+
+## 3.5 Why the remaining \(\log\log b\) matters
+
+I want to be explicit about what this hardness result does not establish.
+
+Our conditional lower bound still permits, for example,
+
+\[
+2^{b/\sqrt{\log\log b}}.
+\]
+
+That is \(2^{o(b)}\), and it would satisfy your requested bound.
+
+The loss in my reduction has an identifiable source.
+
+Each prime in the multiplexed-neighbor lemma costs \(\Theta(\log\log N)\) bits. These bits are filled with stage values, so the input storage is efficient. But different bits inside the same residue word require different parallel queries because they correspond to stages with different displacements.
+
+The common stride costs \(g=\Theta(\log\log N)\).
+
+I do not have a way either to eliminate that stride loss in a hardness reduction or to exploit it in a matching upper-bound algorithm.
+
+So my answers to (a) are:
+
+| Problem | Status |
+|---|---|
+| Polynomial-time one-form algorithm for arbitrary weights | #P-hard, proved |
+| \(2^{o(b/\log\log b)}\) one-form algorithm | Excluded under sparse #ETH |
+| \(2^{o(b)}\) one-form algorithm | Open from this argument |
+| Polynomial-time two-form algorithm for arbitrary weights | #P-hard, proved |
+| Special restricted weights such as intervals or smooth functions | Not addressed by this hardness result |
+
+# 4. The actual square and cube slopes
+
+It is legitimate to ask whether all the hardness above concerns artificial affine multipliers which cannot occur in your arithmetic problem.
+
+For the square, they can occur quite directly.
+
+**Theorem 6 (proved).** The hardness results of §§2–3 continue to hold for a product sum on a single affine piece of the square of actual roots, with the slope and intercept determined by the left endpoint of the interval.
+
+They hold also for a two-form product sum with the genuine paired square and cube slopes.
+
+### Proof
+
+Let \(C\) be the constructed integer multiplier, with an input range \(0\leq u<b^m\), and let \(\ell\) bound the number of digits of \(Cu\). We can take both \(m\) and \(\ell\) to be smaller than a sufficiently small fixed fraction of \(L\) by choosing a larger constant in the base size of the reduction.
+
+Take an even base divisible by 5, so \(L=b/5\), and put \(H=b^L\).
+
+Choose \(p\) such that
+
+\[
+p\geq 3m+3,\qquad p\geq\ell,\qquad p+\ell<L-1.
+\]
+
+Set
+
+\[
+a=H/2+b^p C.
+\]
+
+For sufficiently large bases, every \(a+u\) in the input range has square length \(2L\) and cube length \(3L\), so they are roots.
+
+Moreover,
+
+\[
+\frac{(a+u)^2}{b^p}
+=
+\frac{a^2}{b^p}
++
+\left(b^{L-p}+2C\right)u
++
+\frac{u^2}{b^p}.
+\]
+
+The first term is an integer divisible by \(b^\ell\): \(a\) is divisible by \(b^p\).
+
+The \(b^{L-p}u\) term is also divisible by \(b^\ell\).
+
+And \(0\leq u^2/b^p<1\).
+
+Consequently,
+
+\[
+\boxed{
+\left\lfloor\frac{(a+u)^2}{b^p}\right\rfloor
+\equiv 2Cu\pmod{b^\ell}.
+}
+\]
+
+The factor 2 is harmless: choose the base constant large enough to retain the no-carry property after doubling the convolution, reserve the low input-copy range appropriately, and have the digit predicates read doubled values.
+
+More explicitly, one can use the input range \(0\leq u<b^m/2\), enforce that the low digits of \(2u\) are twice the permitted input digits, and decode them by division by two. Every intended input lies in this range.
+
+The tangent is exact on the whole input interval at the requested positions. Indeed, the normalized offset and slope are integers before adding the fractional remainder.
+
+Thus the artificial multiplier has been realized by the genuine slope
+
+\[
+2a/b^p.
+\]
+
+For two forms, use this square together with the actual cube slope \(3a^2/b^q\), putting unit weights on the cube positions.
+
+**End of proof.**
+
+The last extension is intentionally modest. It establishes worst-case hardness for the two-form problem with your actual dependence between slopes. It does not say that typical root blocks have hard slopes, or that a problem requiring particular nontrivial cube weights is equally hard.
+
+It also establishes hardness on an engineered interval of roots, not hardness of counting the nice roots over the whole root interval. Those distinctions could matter considerably.
+
+# 5. Small-base experiments
+
+Here are three tests. The first checks the simultaneous-approximation phenomenon in (i), the second checks the first ingredient of its proof, and the third checks the arithmetic realization of the hardness construction.
+
+I have not run these.
+
+## Test C: simultaneous quadratic coefficients, base 40
+
+Take
+
+```
+b     = 40
+L     = 8
+H     = 40^8
+p     = 4
+a     = H - 40^4
+W     = 40
+bands = [4,6), [6,8), [8,10), [10,12)
+```
+
+The four normalized coefficients for the quadratic term, measured at the tops of the bands, are
+
+\[
+\beta_j=\frac{3a}{40^j},
+\qquad j=6,8,10,12.
+\]
+
+Compute
+
+\[
+M(t)=\max_{j\in\{6,8,10,12\}}\|\beta_jt^2\|
+\]
+
+exactly for \(1\leq t\leq40\).
+
+**Prediction (proved by elementary arithmetic):**
+
+\[
+\boxed{\min_{1\leq t\leq40}M(t)=\frac{3}{1600}=0.001875.}
+\]
+
+The minimum is attained at \(t=1\) and \(t=40\).
+
+The interesting part is the normalization. To apply the small-remainder construction simultaneously to bands of width 2 would require bounds on
+
+\[
+40^2M(t).
+\]
+
+The predicted minimum of this quantity is **3**, not something substantially less than 1.
+
+Here is a short exact implementation:
+
+```python
+from fractions import Fraction
+
+b = 40
+H = b**8
+a = H - b**4
+tops = (6, 8, 10, 12)
+
+def norm(x):
+    r = x % 1
+    return min(r, 1-r)
+
+def err(t):
+    return max(norm(Fraction(3*a*t*t, b**j))
+               for j in tops)
+
+values = [(err(t), t) for t in range(1, 41)]
+best = min(e for e, t in values)
+
+print(best, float(best))
+print([t for e, t in values if e == best])
+print(b*b*best)
+```
+
+For hand verification, the first coefficient alone gives
+
+\[
+\|\beta_6t^2\|=\|3t^2/1600\|.
+\]
+
+For \(1\leq t<40\), the nearest approaches to a multiple of 1600 arise near \(t=1,23,33,40\). The only one giving distance at most \(3/1600\) before \(t=40\) is \(t=1\). At \(t=40\), the next coefficient supplies the \(3/1600\) error.
+
+This is a deliberately transparent anchor, not a statistical prediction for random anchors. A lower computed minimum would refute my calculation for this instance.
+
+## Test D: the additive obstruction, independent of tangent approximations
+
+Here is a way to test the mechanism of Theorem 3 without implementing any affine recognition algorithm or choosing approximation coefficients.
+
+Use
+
+```
+b = 25
+L = 5
+p = 2
+H = 25^5
+a = H - 1000
+t = 1
+R = 50
+```
+
+For every distinct pair of unordered index pairs
+
+\[
+i\leq j,\quad k\leq l,\quad i+j=k+l,
+\]
+
+compute whether the digit-sum vectors agree on the cube positions \(2,\ldots,6\):
+
+\[
+d_q((a+i)^3)+d_q((a+j)^3)
+=
+d_q((a+k)^3)+d_q((a+l)^3)
+\]
+
+for every \(2\leq q\leq6\).
+
+**Prediction (proved): zero agreements.**
+
+The result should remain zero if the interval is moved to any other location inside the base-25 root interval, retaining \(R=50\) and \(t=1\).
+
+This tests a rather strong property: the five-digit vector on this band is a Sidon map on those additive quadruples.
+
+To see the numerical scale, the absolute cubic difference is between \(6a\) and \(6H\cdot49^2\). The lower bound exceeds \(2\cdot25^2\), and the upper bound is less than \(25^7-2\cdot25^2\) only if the diameter is reduced. **Thus for this particular test of the band alone, use \(R=10\), not \(R=50\).** With \(R=10\),
+
+\[
+6H\cdot9^2<25^7-2\cdot25^2.
+\]
+
+The final two predictions are therefore:
+
+| Tested positions | \(R\) | Number of agreeing distinct pair sums |
+|---|---:|---:|
+| Cube \(2,\ldots,6\) | 10 | **0** |
+| All cube positions \(2,\ldots,14\) | 50 | **0** |
+
+For the second row, no diameter condition is needed.
+
+A single agreement in either row would refute the corresponding arithmetic claim. This test is small enough that one could also repeat it for thousands of random anchors.
+
+## Test E: a two-valued clause from an actual square slope
+
+Use the following miniature version of Theorem 6.
+
+```
+b = 40
+L = 8
+H = 40^8
+p = 4
+C = 1 + 40^2 + 40^3
+a = H/2 + 40^4*C
+T = 800
+```
+
+Impose the three square digit tests
+
+\[
+\begin{aligned}
+d_4((a+u)^2)&\in\{0,2\},\\
+d_5((a+u)^2)&\in\{0,2\},\\
+d_7((a+u)^2)&=2.
+\end{aligned}
+\]
+
+**Prediction (proved): exactly two inputs pass,**
+
+\[
+\boxed{u=1,\quad u=40.}
+\]
+
+Indeed, the first two tests encode
+
+\[
+u=x+40y,\qquad x,y\in\{0,1\}.
+\]
+
+The last digit is \(2(x+y)\), so the last test implements XOR.
+
+If instead the last acceptance set is \(\{2,4\}\), the predicted count is **3**, at \(u=1,40,41\). This implements OR.
+
+Here is the entire test:
+
+```python
+b = 40
+H = b**8
+C = 1 + b**2 + b**3
+a = H//2 + b**4*C
+
+def digit(z, j):
+    return z // b**j % b
+
+def accepted(z, allowed):
+    return (digit(z, 4) in (0, 2)
+            and digit(z, 5) in (0, 2)
+            and digit(z, 7) in allowed)
+
+for allowed in ({2}, {2, 4}):
+    direct = [u for u in range(800)
+              if accepted((a+u)**2, allowed)]
+
+    affine = [u for u in range(800)
+              if accepted(a*a + 2*a*u, allowed)]
+
+    print(direct, affine)
+```
+
+I expect the two methods to agree not just on those acceptance predicates but on every square digit in positions \(4,\ldots,7\) for all 800 inputs.
+
+This is the smallest useful instance of the reduction: a genuine middle-digit condition on the square is performing a two-valued constraint on the unknown input digits.
+
+The much larger CRT multiplexing construction is asymptotic. I would not expect its constants to be useful for an implementation at bases 10–40.
+
+# 6. What these results imply for the original research program
+
+I would separate three conclusions.
+
+**Proved:** Your proposed route from affine blocks to a full-event exact count breaks at coverage (i), regardless of how good a product-weighted affine counter becomes. The obstruction arises from the incompatibility between long simultaneous affine digit sequences and the additive curvature of the cube.
+
+**Proved, with a conditional quantitative consequence:** The unrestricted one-form product sum contains general two-valued constraint counting. The paired square/cube slopes do not remove that worst-case obstruction. A polynomial-time algorithm would be a major complexity-theoretic breakthrough; an algorithm beating \(2^{o(b/\log\log b)}\) would contradict sparse #ETH.
+
+**Open:** Whether the one-form problem has a \(2^{o(b)}\) algorithm. My reduction is close to, but does not reach, the lower bound needed to exclude it. In particular, I would not claim that the number of arbitrary digit-weight tables alone forces an exponential-in-\(b\) running time.
+
+There is also a subtle point concerning the desired application. Even a two-valued-weight counter costing \(2^{O(b)}\), rather than \(2^{o(b)}\), would fit inside an \(H^{o(1)}\) factor. Thus a genuinely exponential lower bound in the number of digits would not, by itself, have destroyed your intended power saving over the root count.
+
+The coverage theorem does destroy it, for this particular strategy.
+
+Of the two results, **I regard the additive obstruction as the more promising one to develop in your setting.** It applies to the actual middle letters, has no complexity assumption, and distinguishes simultaneous coverage from the individual-band uniformity and counting laws. Most importantly, it is not a barrier imported from a more general problem with arbitrary coefficients or arbitrary lists. It is a barrier supplied by the cube itself.

@@ -1,0 +1,22 @@
+K=21: root? True (sq 838861, cube 1258291); u^2 partial sums [1, -3, 1, 3, -1]; u^3 partial sums [1, -5, 7, 10, 2, -10, 2, 5, -1]; |S|/b = 0.2400; D/b = 0.5162
+   stretch [0, 167772): 167752 digits, share in S 0.2412, minus |S|/b +0.0012
+   stretch [167772, 335544): 167752 digits, share in S 0.2416, minus |S|/b +0.0016
+   stretch [335544, 419430): 83866 digits, share in S 0.2406, minus |S|/b +0.0006
+   stretch [419430, 503316): 83866 digits, share in S 0.2421, minus |S|/b +0.0021
+   stretch [503316, 587202): 83866 digits, share in S 0.2415, minus |S|/b +0.0015
+   stretch [587202, 754974): 167752 digits, share in S 0.2400, minus |S|/b -0.0000
+   stretch [754974, 838860): 83866 digits, share in S 0.2399, minus |S|/b -0.0001
+   stretch [838860, 1006632): 167752 digits, share in S 0.2381, minus |S|/b -0.0019
+   stretch [1006632, 1258290): 251638 digits, share in S 0.2414, minus |S|/b +0.0014
+   max |discrepancy| 0.0021
+K=23: root? True (sq 3355443, cube 5033165); u^2 partial sums [1, -3, 1, 3, -1]; u^3 partial sums [1, -5, 7, 10, 2, -10, 2, 5, -1]; |S|/b = 0.2400; D/b = 0.5769
+   stretch [0, 671088): 671068 digits, share in S 0.2405, minus |S|/b +0.0005
+   stretch [671088, 1342176): 671068 digits, share in S 0.2406, minus |S|/b +0.0006
+   stretch [1342176, 1677721): 335525 digits, share in S 0.2405, minus |S|/b +0.0005
+   stretch [1677721, 2013264): 335523 digits, share in S 0.2393, minus |S|/b -0.0007
+   stretch [2013264, 2348809): 335525 digits, share in S 0.2404, minus |S|/b +0.0003
+   stretch [2348809, 3019897): 671068 digits, share in S 0.2405, minus |S|/b +0.0005
+   stretch [3019897, 3355442): 335525 digits, share in S 0.2404, minus |S|/b +0.0003
+   stretch [3355442, 4026530): 671068 digits, share in S 0.2408, minus |S|/b +0.0008
+   stretch [4026530, 5033163): 1006613 digits, share in S 0.2403, minus |S|/b +0.0003
+   max |discrepancy| 0.0008

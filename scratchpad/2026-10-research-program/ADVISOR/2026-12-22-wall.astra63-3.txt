@@ -1,0 +1,991 @@
+There is a distinction between two kinds of rigidity here that I think is important.
+
+- The additive rigidity from Theorem 3 concerns variation **between roots**, with the digit position fixed.
+- For your explicit constructions, one needs rigidity **between digit positions**, with the root fixed.
+
+I do not see a way to transfer the first rigidity to the second. In fact, there is a counterexample to the proposed inference at the level of digit words: one arithmetic lane can supply all \(b-1\) nonzero residues without any repetition. The missing ingredient would have to be the power relation between the two words.
+
+But I found a different obstruction, which does apply within one root. It comes from the incompatibility between an arithmetic lane and a genuinely quadratic lane. It explains, in particular, why several of your unsuccessful rational constructions land in the vicinity of \(0.75\).
+
+My main results are:
+
+| Statement | Status |
+|---|---|
+| A mixture of arithmetic and genuinely quadratic lanes, in proportions \(1-\theta,\theta\), has \(D/b\leq 1-\theta(1-\theta)+o(1)\), under precise nondegeneracy hypotheses below | **Proved** |
+| A square composed of boundedly many arithmetic lanes and a cube composed of boundedly many genuinely quadratic lanes has \(D/b\leq 0.76+o(1)\), under the same hypotheses | **Proved** |
+| This \(0.76\) bound applies to the alternative skeleton \(1-2X^{s_1}+X^{s_2}\) with boundedly many correction monomials, for all odd \(K\) | **Proved** |
+| Any bounded-sparsity rational construction with denominator \(b-1\), even with coefficients depending arbitrarily on \(b\) subject to polynomial size, is capped strictly below 1 along prime \(K\) | **Proved** |
+| Every bounded-lane construction is capped below 1, without any nondegeneracy or mixed-lane hypothesis | **Open** |
+| A non-reset construction beating \(0.90\) | **I do not have one** |
+
+The qualification concerning boundedly many correction monomials is essential. These results do not contradict P10, and they identify rather precisely how P10 escapes the obstruction.
+
+## 1. The first lemma: arithmetic lanes and quadratic lanes must overlap
+
+Write \(p=b-1\). I'll first give the clean prime-\(p\) version, then explain the composite-modulus version needed for your bases.
+
+### Lemma 1 — cross-lane intersection (proved)
+
+Suppose \(p\) is an odd prime. Let \(S\subseteq\mathbb Z/p\) be the union of at most \(C\) arithmetic progressions of arbitrary lengths and arbitrary steps.
+
+Let
+
+\[
+Q(t)=at^2+ct+d\pmod p,\qquad a\ne0,
+\]
+
+and let \(I\) be an interval of at most \(p\) consecutive integers.
+
+Then, uniformly in all these parameters,
+
+\[
+\boxed{
+\#\{t\in I:Q(t)\in S\}
+=
+\frac{|I||S|}{p}
++O_C\big(\sqrt p\,(\log p)^{C+1}\big).
+}
+\]
+
+The important feature is that this concerns the *actual union of labels already occupied*, not the number of pairs of colliding positions.
+
+### Proof
+
+Use normalized finite Fourier transforms on \(\mathbb Z/p\).
+
+The indicator of an arithmetic progression has Fourier \(l^1\)-mass \(O(\log p)\): multiplication by a nonzero step just permutes the frequencies.
+
+For a union of \(C\) progressions, use
+
+\[
+1_S=1-\prod_{i=1}^C(1-1_{S_i})
+\]
+
+and submultiplicativity of Fourier \(l^1\)-mass. Thus
+
+\[
+\|\widehat{1_S}\|_1=O_C((\log p)^C).
+\]
+
+For each nonzero frequency \(h\), completion of an incomplete quadratic exponential sum gives
+
+\[
+\left|\sum_{t\in I}e_p(hQ(t))\right|
+\ll\sqrt p\log p.
+\]
+
+This follows from the ordinary complete quadratic Gauss sum and the Fourier mass of the interval \(I\).
+
+Expanding \(1_S\) in Fourier series proves the formula.
+
+**End of proof.**
+
+### The distinction from P2
+
+I appreciate that this looks like a return to a Fourier-mass argument, which is one of the barriers in your first question. Here the use of Fourier mass is fundamentally different.
+
+We are not imposing an arbitrary distinctness condition on a long output word. We are exploiting the fact that a proposed explicit construction has already forced a positive proportion of its occupied labels into an extremely structured set.
+
+That structure, which helps construct the square, becomes a liability when constructing the cube.
+
+## 2. A cap for mixed-lane constructions
+
+Here is the first consequence.
+
+### Theorem 7 — mixed-lane bound (proved)
+
+Suppose a word of \(b\) digits is partitioned, apart from \(o(b)\) exceptions, into:
+
+- at most \(C\) arithmetic lanes containing altogether \((1-\theta)b+o(b)\) positions;
+- at most \(C\) quadratic lanes containing altogether \(\theta b+o(b)\) positions.
+
+Suppose the lanes have the form in Lemma 1, with arbitrary starting points, steps, and lengths. In particular, every genuinely quadratic lane has nonzero quadratic coefficient modulo \(p\).
+
+Then
+
+\[
+\boxed{
+D\leq \big(1-\theta(1-\theta)\big)b+o(b).
+}
+\]
+
+**Proof.** Let \(S\) be the set of distinct labels occupied by the arithmetic lanes, and write \(s=|S|/b\).
+
+By Lemma 1, the quadratic lanes have
+
+\[
+s\theta b+o(b)
+\]
+
+positions whose labels are already in \(S\).
+
+We may optimistically assume that every remaining quadratic position contributes a different new label. Thus
+
+\[
+\begin{aligned}
+D/b
+&\leq s+\theta-s\theta+o(1)\\
+&\leq (1-\theta)+\theta-(1-\theta)\theta+o(1),
+\end{aligned}
+\]
+
+because \(s\leq1-\theta+o(1)\).
+
+This proves the theorem. Notice that no estimate for collisions *between* quadratic lanes was needed.
+
+**End of proof.**
+
+Some values:
+
+| Proportion genuinely quadratic | Upper bound on \(D/b\) |
+|---:|---:|
+| \(1/5\) | \(0.84\) |
+| \(2/5\) | \(0.76\) |
+| \(1/2\) | \(0.75\) |
+| \(3/5\) | \(0.76\) |
+| \(4/5\) | \(0.84\) |
+
+In particular, for the natural split of a square and cube,
+
+\[
+\boxed{D(n)\leq (19/25+o(1))b.}
+\]
+
+This is an upper bound even if the square is perfectly injective and the cube has no internal repetitions whatsoever.
+
+An additional consequence is relevant to your \(0.90\) target. To exceed \(0.90\) within this model, it is necessary that
+
+\[
+\theta(1-\theta)<0.10.
+\]
+
+That is,
+
+\[
+\boxed{
+\theta<0.112701665\ldots
+\quad\text{or}\quad
+\theta>0.887298334\ldots
+}
+\]
+
+So a construction that turns one or even two of the cube's thirds into arithmetic lanes but leaves the remaining third genuinely quadratic still cannot pass \(0.90\), under the hypotheses of the theorem.
+
+To obtain \(1-o(1)\), the dichotomy is sharper: the construction must be asymptotically entirely arithmetic or asymptotically entirely quadratic.
+
+This is a restriction on the *type* of possible construction, rather than just on its geometry.
+
+## 3. Making the obstruction applicable to actual powers and composite \(b-1\)
+
+There are two serious qualifications to the preceding proof.
+
+First, \(2^K-1\) is usually composite. Second, a formula for pre-carry values modulo \(p\) is not a formula for actual digits modulo \(b\). A change of one in a digit need not be harmless for the label sets under discussion.
+
+Both issues can be handled for a fairly broad class of rational constructions.
+
+### 3.1 The exact carry model
+
+Suppose a stretch of cube digits comes from the base-\(b\) expansion of
+
+\[
+\frac{U}{p^3},
+\]
+
+where \(U\) is any integer, positive or negative.
+
+Write
+
+\[
+U\equiv A+pV+p^2W\pmod{p^3},\qquad
+0\leq A,V,W<p.
+\]
+
+Read successive digits in the direction from more significant to less significant. Put
+
+\[
+v_t=(V+tA)\bmod p,
+\]
+
+and
+
+\[
+z_t=
+\left(
+W+tV+\binom{t}{2}A+
+\left\lfloor\frac{V+tA}{p}\right\rfloor
+\right)\bmod p.
+\]
+
+Then the exact digit is
+
+\[
+\boxed{
+d_t=z_t+
+\left\lfloor
+\frac{z_t}{p}
++\frac{(p+1)v_t}{p^2}
++\frac{(p+1)A}{p^3}
+\right\rfloor.
+}
+\]
+
+The last floor is either 0 or 1.
+
+**Proof.** Expand
+
+\[
+b^t=(1+p)^t\equiv1+tp+\binom t2p^2\pmod{p^3}.
+\]
+
+The residue of \(b^tU\) modulo \(p^3\) is precisely
+
+\[
+A+pv_t+p^2z_t.
+\]
+
+The next digit of the fractional expansion is obtained by multiplying the corresponding fraction by \(b=p+1\) and flooring. This gives the displayed formula.
+
+**End of proof.**
+
+Similarly, for a square stretch coming from \(U/p^2\), the actual digit is exactly
+
+\[
+\boxed{
+d_t=w_t+1_{\{w_t\geq p-A\}},
+\qquad
+w_t=(V+tA)\bmod p,
+}
+\]
+
+where \(U\equiv A+pV\pmod{p^2}\), \(0\leq A,V<p\).
+
+Thus a square lane occupies an arithmetic progression with a single cut and a translation of one side by 1. This still has a bounded-complexity description.
+
+The cube formula has a more substantial correction, but the additional variable \(v_t\) is linear in \(t\).
+
+### 3.2 A composite-modulus version
+
+The following sufficient condition is useful.
+
+**Lemma 2 (proved).** Suppose \(p\) runs through odd integers tending to infinity. Consider a cube stretch as in §3.1 of length \(M=\Theta(p)\).
+
+Suppose \(S\) is described by a bounded Boolean combination of conditions
+
+\[
+h_i d\bmod p\in J_i,
+\]
+
+where the \(J_i\) are intervals and the \(h_i\) are units modulo \(p\). Exceptional treatment of digit \(p\) is allowed.
+
+Assume that, for every fixed integer vector \((k_0,k_1,\ldots,k_C)\), the additive order modulo \(p\) of
+
+\[
+A\left(k_0+\sum_i k_i h_i\right)
+\]
+
+tends to infinity whenever the parenthesized frequency is nonzero modulo \(p\).
+
+Then
+
+\[
+\boxed{
+\#\{t<M:d_t\in S\}
+=\frac{M|S|}{b}+o(b).
+}
+\]
+
+Here \(d_t\) denotes the **actual** cube digit, including its carry.
+
+The hypothesis also implies that the additive order of \(A\) tends to infinity.
+
+### Proof
+
+I give details because the carry issue is where an apparently plausible argument about these lanes can go wrong.
+
+Define the real polynomial
+
+\[
+X_t=
+\frac{1}{p}\left(W+tV+\binom t2 A\right)
++\frac{V+tA}{p^2}+\frac{A}{p^3}.
+\]
+
+Then, modulo 1,
+
+\[
+X_t=\frac{z_t}{p}+\frac{v_t+A/p}{p^2}.
+\]
+
+For a frequency \(k\) modulo \(p\),
+
+\[
+e_p(kz_t)
+=
+e(kX_t)\,
+e\left(-\frac{k}{p}\frac{v_t+A/p}{p}\right).
+\]
+
+Choose the representative \(0\leq k<p\). The second factor, as a function of \((v_t+A/p)/p\), has uniformly bounded variation. So does its product with the indicator of any fixed interval of that variable.
+
+The first factor is a quadratic phase, with quadratic coefficient \(kA/(2p)\).
+
+If \(r\) is the additive order of \(kA\), completion over periods of length \(r\), allowing an arbitrary real linear term, gives
+
+\[
+\left|\sum_{t<M}e(kX_t+\gamma t)\right|
+\ll
+\left(\frac Mr+1\right)\sqrt r\log(2r)
+\]
+
+for any real \(\gamma\). This is \(o(M)\) when \(r\to\infty\) and \(M=\Theta(p)\).
+
+Approximating the bounded-variation factor by a fixed trigonometric polynomial, with an arbitrarily small limiting error, therefore proves
+
+\[
+\sum_{\substack{t<M\\v_t/p\in J}}e_p(kz_t)=o(M)
+\]
+
+for each of the required nonzero frequencies and each fixed interval \(J\). The approximation at discontinuities is justified by the diverging additive order of \(A\): the linear sequence \(v_t/p\) has \(o(1)\) normalized mass in intervals shrinking to a point.
+
+In other words, for the bounded collection of tests required here, the distribution is unchanged up to \(o(M)\) if \(z_t\) is replaced by an independent uniform residue modulo \(p\), retaining the actual \(v_t\).
+
+This follows first for finite trigonometric polynomials in
+
+\[
+z_t/p,\quad h_1z_t/p,\ldots,h_Cz_t/p
+\]
+
+and then for the interval conditions by upper and lower polynomial approximation. Zero frequencies are retained on both sides, so no independence between the different multiples \(h_i z_t\) is being assumed.
+
+Finally, for any fixed value of \(v_t\), the carry formula maps
+
+\[
+z=0,\ldots,p-1
+\]
+
+injectively to \(p\) of the \(p+1\) possible actual digits. It is just a cut followed by translation of the upper part by 1.
+
+An independent uniform \(z\) therefore supplies any prescribed set \(S\) of actual digits with probability
+
+\[
+|S|/b+O(1/p),
+\]
+
+uniformly in \(v_t\).
+
+Approximating the cut boundary by finitely many rectangles finishes the proof.
+
+**End of proof.**
+
+Two useful regimes in which the frequency hypothesis holds are:
+
+1. \(K\) runs through odd primes, \(p=2^K-1\), and \(A\) is a unit modulo \(p\). Indeed, every prime factor of \(p\) is at least \(2K+1\). The smallest nontrivial additive order therefore tends to infinity.
+2. \(K\) runs through **all odd integers**, \(A\) is any fixed nonzero integer modulo \(p\), and the \(h_i\) are inverses of fixed integers coprime to \(p\). Multiplying a fixed frequency combination by a common fixed denominator reduces the assertion to the additive order of a fixed nonzero integer modulo \(p\), which tends to infinity.
+
+In the second regime it is perfectly permissible that \(A\) have a bounded common divisor with \(p\).
+
+This is how we can get an obstruction applying to all odd \(K\), without making a Mersenne-prime assumption.
+
+## 4. Application to the alternative skeleton you mentioned
+
+Consider a rational construction
+
+\[
+n=\frac{U(b)}p,
+\]
+
+where, allowing overall shifts and a bounded number of additional endpoint terms,
+
+\[
+U(X)=1-2X^d+X^s+pH(X)+p^2T(X),
+\qquad 0<d<s.
+\]
+
+Assume:
+
+- \(n\) is a root;
+- the total number of monomials in \(H,T\) is bounded independently of \(b\);
+- the coefficients are polynomially bounded in \(b\);
+- the span of the three skeleton monomials is \(L+O(1)\).
+
+The sizes of the coefficients of the corrections do not otherwise matter.
+
+### Theorem 8 (proved)
+
+For all odd \(K\), along any such family of roots,
+
+\[
+\boxed{D(n)\leq (0.76+o(1))b.}
+\]
+
+This holds for arbitrary choices of the intermediate breakpoint \(d\), even if \(d/s\) varies with \(K\).
+
+### Proof
+
+Between two consecutive monomial positions of \(U^2\) or \(U^3\), the corresponding output digits are given by the expansion of a fixed rational with denominator \(p^2\) or \(p^3\). The only exceptions are a bounded number of positions near the monomials.
+
+To see this directly, split the numerator at the digit position under consideration. The low portion contributes less than \(1/p^e\) to the normalized power once the digit position is a sufficiently large constant distance from its support, since all coefficients are polynomially bounded. It therefore cannot move a nonintegral multiple of \(1/p^e\) across an integer boundary. In the integral case a negative low portion can cause a borrow; the resulting constant-digit stretches are harmless to an upper bound.
+
+Most importantly, the coefficients controlling the linear square phase and the quadratic cube phase are the partial sums of coefficients of the corresponding skeleton power, reduced modulo \(p\). The corrections \(pH+p^2T\) cannot change these partial sums modulo \(p\).
+
+Write \(u=1-2X^d+X^s\).
+
+For the square,
+
+\[
+u^2
+=
+1-4X^d+4X^{2d}+2X^s-4X^{s+d}+X^{2s}.
+\]
+
+The nonterminal partial sums of coefficients in increasing exponent order are
+
+\[
+1,-3,1,3,-1
+\]
+
+if \(2d<s\), and
+
+\[
+1,-3,-1,3,-1
+\]
+
+if \(2d>s\).
+
+When breakpoints coincide, the appropriate intermediate partial sum is simply omitted.
+
+Reading from the other end only reverses this list and changes signs, because \(u(1)=0\).
+
+Thus every macroscopic square stretch is an arithmetic lane of step in
+
+\[
+\{1,-1,3,-3\}\pmod p.
+\]
+
+All these steps are units modulo \(2^K-1\) for odd \(K\).
+
+For the cube,
+
+\[
+\begin{aligned}
+u^3={}&
+1-6X^d+12X^{2d}-8X^{3d}\\
+&+3X^s-12X^{s+d}+12X^{s+2d}\\
+&+3X^{2s}-6X^{2s+d}+X^{3s}.
+\end{aligned}
+\]
+
+Here there is a particularly convenient observation.
+
+**Every proper nonempty partial sum of coefficients is nonzero as an integer.**
+
+Indeed, until the last term \(X^{3s}\), the only coefficients not divisible by 3 are the initial 1 and the coefficient \(-8\) at \(3d\).
+
+Consequently each partial sum is either
+
+\[
+1\pmod3
+\qquad\text{or}\qquad
+1-8=2\pmod3.
+\]
+
+This also works when exponents coincide.
+
+The coefficients are bounded by an absolute constant. Therefore every macroscopic cube stretch is genuinely quadratic in the sense of Lemma 2, with a fixed bounded nonzero leading coefficient drawn from a finite set.
+
+The actual square digit set is described by boundedly many modular interval conditions, using the multipliers \(1,-1,3^{-1},-3^{-1}\), together with the carry cuts.
+
+The second regime following Lemma 2 applies. Hence the actual cube positions meet the occupied square labels at their uniform rate, up to \(o(b)\).
+
+There are \((2/5+o(1))b\) square positions and \((3/5+o(1))b\) cube positions. The calculation of Theorem 7 gives \(0.76\).
+
+**End of proof.**
+
+### What this says about exploring the nine cube families
+
+There is still a way the alternative skeleton could work, but it is narrower than the nine-family geometry alone suggests.
+
+It is not sufficient to tune a bounded number of coefficients of \(H,T\) so that their phases are favorably aligned. No matter how those phases are chosen, the quadratic coefficients survive on every macroscopic stretch.
+
+One would have to exploit a growing number of corrections to break up the quadratic stretches before the cross-lane intersection law takes effect.
+
+That is precisely the ingredient that distinguishes the successful reset construction from a sparse rational construction.
+
+The same proof gives \(0.76\) for the basic skeleton \(1-X^s\) with boundedly many corrections: its square has partial sums \(1,-1\) and its cube has partial sums \(1,-2,1\).
+
+## 5. A more general cap for bounded-sparsity rational roots
+
+There is a useful extension which does not require the skeleton coefficients to be fixed small integers.
+
+Here the cap is weaker, but the construction class is much larger.
+
+### Theorem 9 (proved)
+
+Let \(K\) tend to infinity through odd primes, without assuming \(2^K-1\) prime.
+
+Suppose
+
+\[
+n=\frac{\sum_{i=0}^{s-1}c_i b^{r_i}}{b-1},
+\]
+
+where:
+
+- \(s\geq2\) is fixed;
+- \(0=r_0<r_1<\cdots<r_{s-1}=L+O(1)\);
+- the \(c_i\) are arbitrary integers of size \(b^{O(1)}\);
+- \(n\) is a root.
+
+Then
+
+\[
+\boxed{
+\frac{D(n)}b
+\leq
+1-\frac{2}{25}\,3^{-\left(\lceil(s-1)/2\rceil-1\right)}
++o(1).
+}
+\]
+
+The exponent in this bound is not optimized. The important fact is that the loss is bounded away from zero for every fixed \(s\).
+
+In particular, **no such construction achieves \(1-o(1)\) along all odd \(K\)**.
+
+The proof uses a gap argument to find some long cube stretches which cannot be degenerate unless the square is already losing a comparable number of digits.
+
+### 5.1 The gap lemma
+
+Let
+
+\[
+0=r_0<r_1<\cdots<r_m=R,
+\qquad m=s-1.
+\]
+
+For every gap \((r_i,r_{i+1})\), put
+
+\[
+w_i=(r_{i+1}-3r_i)_+.
+\]
+
+Define the analogous quantities from the other end by reflecting the list in \(R/2\).
+
+Let \(W\) be the sum of all these quantities, from both ends.
+
+Then
+
+\[
+\boxed{
+W\geq
+\frac{R}{3^{\lceil m/2\rceil-1}}.
+}
+\]
+
+**Proof.** From the definition,
+
+\[
+r_{i+1}\leq3r_i+w_i.
+\]
+
+Iteration gives
+
+\[
+r_j\leq3^{j-1}\sum_{i<j}w_i.
+\]
+
+Apply this from the left to the first \(\lfloor m/2\rfloor\) gaps and from the right to the remaining gaps. The covered distances sum to \(R\), giving the bound.
+
+**End of proof.**
+
+### 5.2 Why those gaps give coupled square and cube information
+
+Focus on a left-hand gap with \(w_i>0\), and put
+
+\[
+C_i=\sum_{j\leq i}c_j.
+\]
+
+In the exponent interval
+
+\[
+3r_i<j<r_{i+1},
+\]
+
+every monomial of the numerator's cube involving only the first \(i+1\) terms has exponent below \(j\); every monomial involving any of the later terms has exponent above \(j\).
+
+Therefore the low partial coefficient sum of the cube is exactly
+
+\[
+C_i^3.
+\]
+
+For the square it is similarly \(C_i^2\), throughout the larger interval
+
+\[
+2r_i<j<r_{i+1}.
+\]
+
+Since the complete numerator is divisible by \(p\), the corresponding high partial coefficient sums, which determine the output digit expansion, are
+
+\[
+-C_i^3,\qquad -C_i^2\pmod p.
+\]
+
+The signs are unimportant here.
+
+This supplies a square stretch of at least the length of the cube stretch, controlled by the same \(C_i\).
+
+There is an identical observation from the high end.
+
+All the selected intervals are disjoint within each power, up to endpoints: the left-hand cube intervals are in the first \(R\) exponent positions and right-hand intervals in the last \(R\); the square intervals obey the analogous separation.
+
+### 5.3 Good gaps and bad gaps
+
+Call a gap good if \(C_i\) is a unit modulo \(p\), and bad otherwise.
+
+Because \(K\) is prime, every nontrivial divisor of \(p\) tends to infinity.
+
+On a bad gap the square step \(-C_i^2\) has additive order \(o(p)\). Consequently its square stretch supplies only \(o(p)\) distinct digits, even after the exact carry correction of §3.1.
+
+On a good gap the cube coefficient \(-C_i^3\) is a unit, so Lemma 2 applies to it against the entire collection of square lanes of unit step. Nonunit-step square lanes contribute only \(o(p)\) distinct digits and can be discarded from this comparison.
+
+Write
+
+\[
+w=W/b,\qquad x=W_{\rm bad}/b.
+\]
+
+The number of distinct square labels, divided by \(b\), is at most
+
+\[
+0.4-x+o(1).
+\]
+
+At least \((w-x)b+o(b)\) cube positions obey the cross-lane intersection law.
+
+If the square occupies \(yb\) labels, then
+
+\[
+D/b\leq y+0.6-y(w-x)+o(1).
+\]
+
+Since this is increasing in \(y\), and \(y\leq0.4-x+o(1)\),
+
+\[
+D/b
+\leq
+1-x-(0.4-x)(w-x)+o(1).
+\]
+
+Now \(w\leq0.4+o(1)\), since the selected cube intervals come only from the outer two thirds. In particular,
+
+\[
+x+(0.4-x)(w-x)
+=0.4w+x(0.6-w)+x^2
+\geq0.4w.
+\]
+
+Thus
+
+\[
+D/b\leq1-0.4w+o(1).
+\]
+
+Finally, \(R/b=1/5+o(1)\). Substituting the gap lemma proves Theorem 9.
+
+**End of proof.**
+
+### Interpretation
+
+This argument captures a tradeoff I hadn't appreciated in the sparse-rational approach.
+
+One might hope to choose the skeleton coefficients so that the troublesome quadratic coefficients of the cube vanish modulo a suitable divisor of \(p\). But in the extreme gaps the square and cube coefficients are powers of the *same* residue.
+
+There, making the cube degenerate makes the square lose its long additive orbit.
+
+It is possible that the gap argument can be considerably strengthened using relations among the other, non-extreme gaps. In its present form, however, it already rules out asymptotically perfect constructions in this rather broad class.
+
+## 6. Why this does not give a universal bounded-lane cap
+
+I would not claim that every construction comprising \(O(1)\) lanes is capped below 1. There are two obstacles to such a claim.
+
+### 6.1 Lane geometry by itself permits perfect coverage
+
+At the level of digit words alone:
+
+- A bounded number of arithmetic progressions can partition the entire label circle.
+- Even purely quadratic progressions can essentially partition it.
+
+For the latter, take a prime \(p\), choose a quadratic nonresidue \(\nu\), and consider the two lanes
+
+\[
+t^2,\qquad \nu t^2,\qquad 1\leq t\leq (p-1)/2.
+\]
+
+They partition the nonzero residues exactly. Add the two outstanding digits and one has a perfect word.
+
+So the number of lane families, their degree, and even injectivity within each lane do not give the desired universal cap.
+
+### 6.2 The reset construction is not a bounded number of long quadratic progressions
+
+Your five *families* are built out of many individual shorter row progressions. Their number grows with \(b\). In particular, the quadratic stretches on which one would apply Lemma 1 can be much shorter than \(\sqrt b\).
+
+That is not a technical difference in the proof.
+
+For a single quadratic stretch of length \(m\ll\sqrt p\), there is no reason its labels must meet an occupied interval at the uniform rate. For example, the quadratic progression \(t^2\) for \(0\leq t<m\) is entirely contained within an interval of length \(m^2=o(p)\).
+
+This is precisely the scale on which one can hope to manipulate quadratic lanes geometrically, rather than treating them by equidistribution.
+
+In particular, the obstruction I proved does not exclude a construction with a bounded number of macroscopic families, each of which is a growing collection of short individually controlled quadratic progressions.
+
+That is the important distinction between *boundedly many lanes* and *boundedly many types of lanes*.
+
+## 7. Predictions and exact small-base tests
+
+I would use two tests. One tests the cross-lane effect with a deliberately nearly injective square. The other checks the structural assertion concerning the new skeleton.
+
+I have not run these computations.
+
+### Test F — a nearly injective square with a genuinely quadratic cube
+
+Use \(K=13,17,21\). These are the odd \(K\equiv1\pmod4\) in your test range. Put
+
+\[
+b=2^K,\qquad
+L=(b+3)/5,\qquad
+c=(L+1)/2
+\]
+
+and take
+
+\[
+\boxed{
+n=\frac{b^L-1}{b-1}+c.
+}
+\]
+
+For these parameters \(L\) is odd, and \(n\) is a root with square length \(2L-1\) and cube length \(3L-2\).
+
+The square digit set can be derived exactly without large-integer multiplication.
+
+Put
+
+\[
+S_*=[1,L-1]\cup[L+4,2L+1].
+\]
+
+These intervals are inclusive.
+
+**Prediction F1 (proved):** Every label in \(S_*\) occurs in the square. The only additional possible labels are
+
+\[
+d_0=(c+1)^2\bmod b,
+\qquad
+d_1=L+3+\left\lfloor\frac{(c+1)^2}{b}\right\rfloor.
+\]
+
+Consequently,
+
+\[
+|S_*|=2L-3,\qquad
+D(n^2)\in\{2L-3,2L-2,2L-1\}.
+\]
+
+For the three specified \(K\), my predicted exact square counts are:
+
+| \(K\) | \(b\) | \(L\) | Distinct square labels |
+|---:|---:|---:|---:|
+| 13 | 8,192 | 1,639 | 3,275 |
+| 17 | 131,072 | 26,215 | 52,427 |
+| 21 | 2,097,152 | 419,431 | 838,860 |
+
+The calculation is simply the convolution of the length-\(L\) repunit with itself, together with \((L+1)\) times the repunit and the constant \(c^2\). Only the first two positions need special handling.
+
+Now compute
+
+\[
+C_*=\#\{j:d_j(n^3)\in S_*\},
+\]
+
+counting with multiplicity.
+
+By the proved cross-lane theorem,
+
+\[
+C_*=
+\frac{(3L-2)(2L-3)}b+o(b).
+\]
+
+The central numerical values are:
+
+| \(K\) | Predicted centre for \(C_*\) |
+|---:|---:|
+| 13 | 1,964.92 |
+| 17 | 31,456.12 |
+| 21 | 503,315.32 |
+
+**Prediction F2 (guessed finite-size error):** I expect the measured \(C_*\) to be within \(5\sqrt b\) of the displayed centre in each case. This particular constant is a guess, not a consequence of the asymptotic theorem.
+
+I expect this statistic to be much more stable than \(D(n)\), since it ignores collisions within the cube.
+
+Here is a basic implementation. The byte representation avoids repeated shifts of a multi-million-bit integer.
+
+```python
+def digits_pow2(z, K):
+    mask = (1 << K) - 1
+    raw = z.to_bytes((z.bit_length() + 7) // 8, 'little')
+    acc = 0
+    bits = 0
+    for x in raw:
+        acc |= x << bits
+        bits += 8
+        while bits >= K:
+            yield acc & mask
+            acc >>= K
+            bits -= K
+    if acc:
+        yield acc
+
+
+for K in (13, 17, 21):
+    b = 1 << K
+    L = (b + 3) // 5
+    c = (L + 1) // 2
+
+    n = ((1 << (K * L)) - 1) // (b - 1) + c
+    sq = n * n
+    cu = sq * n
+
+    seen2 = bytearray(b)
+    seen3 = bytearray(b)
+
+    for d in digits_pow2(sq, K):
+        seen2[d] = 1
+
+    C = 0
+    for d in digits_pow2(cu, K):
+        seen3[d] = 1
+        C += (1 <= d <= L - 1 or L + 4 <= d <= 2*L + 1)
+
+    D = sum(x | y for x, y in zip(seen2, seen3))
+    centre = (3*L - 2) * (2*L - 3) / b
+
+    print(K, sum(seen2), sum(seen3), D, D/b,
+          C, centre, (C-centre)/(b**0.5))
+```
+
+For \(K=21\) I would use GMP for the multiplications, or compute the powers by the sparse binomial formulas below, which require only shifts and division by relatively short integers:
+
+```python
+P = b - 1
+B = 1 << (K * L)
+a = c * P - 1
+
+sq = ((1 << (2*K*L)) + 2*a*B + a*a) // (P*P)
+cu = ((1 << (3*K*L))
+      + (3*a << (2*K*L))
+      + 3*a*a*B + a**3) // (P**3)
+```
+
+A wrong square-set prediction would refute my carry calculation. A large excess over \(5\sqrt b\) would refute my finite-size guess. A discrepancy in \(C_*/b\) that remained of fixed positive size along growing \(K\) would contradict the cross-lane theorem itself.
+
+### Test G — checking the alternative skeleton's quadratic coefficient
+
+For this test use **every** \(K=13,\ldots,23\) with \(K\) odd.
+
+Take
+
+\[
+s=L-1,\qquad d=\lfloor 2s/5\rfloor,
+\]
+
+and define
+
+\[
+n=\frac{b^s-2b^d+1}{p}+b^{L-1}.
+\]
+
+For \(K\equiv1\pmod4\) this is a root. For \(K\equiv3\pmod4\), replace the last term by
+
+\[
+\lceil b^{1/3}\rceil b^{L-1}
+\]
+
+to obtain the appropriate square and cube lengths. The multiplier of the high term is a correction modulo \(p\); it has no effect on the skeleton coefficients.
+
+The particular \(d/s\) makes all the interior cube breakpoints distinct for sufficiently large \(s\). Reading from the low end, the breakpoints occur in the order
+
+\[
+0,\ d,\ 2d,\ s,\ 3d,\ s+d,\ s+2d,\ 2s,\ 2s+d,\ 3s.
+\]
+
+**Prediction G1 (proved):** the nine successive low partial coefficient sums of \(u^3\) are exactly
+
+\[
+\boxed{1,\ -5,\ 7,\ 10,\ 2,\ -10,\ 2,\ 5,\ -1.}
+\]
+
+The corresponding square partial sums are
+
+\[
+\boxed{1,\ -3,\ 1,\ 3,\ -1.}
+\]
+
+There are zero degenerate macroscopic quadratic cube stretches.
+
+More substantially, reconstruct the actual cube digits on each stretch from the exact carry formula in §3.1, using the high numerator portion of
+
+\[
+\left(b^s-2b^d+1+
+p\,c_{\rm high}b^{L-1}\right)^3,
+\]
+
+where \(c_{\rm high}\) is the specified high-term multiplier.
+
+Exclude ten digit positions on either side of each breakpoint.
+
+**Prediction G2 (proved):** zero incorrect reconstructed cube digits.
+
+**Prediction G3 (asymptotic theorem, finite-size guess):** if \(S\) is the actual occupied square-label set, the fraction of cube positions on each of the nine stretches whose labels belong to \(S\) should tend to \(|S|/b\), rather than being affected by the particular coefficients \(-5,7,10,\ldots\). At \(K=21,23\), my finite-size guess is an absolute discrepancy below \(0.02\) on each stretch.
+
+The last statistic is the one I would find most interesting experimentally. Unlike predicting an overall value of \(D(n)\), it tests the specific obstruction proposed here on nine different quadratic coefficients, with the real carries and the structured occupied set of the real square.
+
+---
+
+## 8. Where I would look next
+
+This is a **research direction, not a proved construction**.
+
+If the aim is to beat \(0.90\) by something genuinely different from block resets, I would concentrate on the *other side* of the mixed-lane dichotomy: making both powers genuinely quadratic.
+
+The elementary arithmetic reason is that the mixed case pays an unavoidable overlap penalty, whereas the all-quadratic case admits exact complementarity at the level of label sets.
+
+There is even a necessary compatibility condition in the prime-modulus version.
+
+Suppose the lanes are
+
+\[
+Q_i(t)=a_i(t-c_i)^2+v_i\pmod p,
+\]
+
+on intervals of lengths \(\lambda_i p+o(p)\). If together they supply \(p-o(p)\) distinct labels in \(p+o(p)\) positions, then for every common vertex value \(v\),
+
+\[
+\boxed{
+\sum_{i:v_i=v}\lambda_i\chi(a_i)=o(1),
+}
+\]
+
+where \(\chi\) is the quadratic character.
+
+**Proof.** Sum \(\chi(d-v)\) over all the supplied labels with multiplicity. Near-perfect coverage forces this sum to be \(o(p)\). A lane with vertex \(v\) contributes \(\chi(a_i)\lambda_i p+o(p)\) exactly, up to its possible vertex position. A lane with a different vertex contributes \(O(\sqrt p\log p)\) by completion of the character sum of a nonsquare quadratic polynomial. Divide by \(p\).
+
+Thus genuinely complementary quadratic constructions must balance square and nonsquare leading coefficients separately at each vertex.
+
+I do not know how to realize this compatibility in actual powers. In particular, denominator-\(p\) sparse rational roots won't do it: they force the square to be arithmetic, which is exactly the obstruction in §§4–5.
+
+My principal conclusion is therefore negative but fairly specific:
+
+**The \(0.75\)-type ceiling of sparse rational roots is not merely a failure to find the right phases. There is an arithmetic cross-intersection law forcing it.** To escape, one needs either enough phase changes to destroy long quadratic stretches, as the reset construction already does, or a mechanism that changes the degree or degeneracy of the square lanes together with those of the cube.
+
+I cannot yet give you the latter mechanism, nor a universal cap on the reset geometry. The mixed-lane cap and the bounded-sparsity obstruction are the parts I believe can be established now.

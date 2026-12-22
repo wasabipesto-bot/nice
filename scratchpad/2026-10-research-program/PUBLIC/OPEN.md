@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-22 05:52 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-22 07:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -171,7 +171,7 @@ Updated 2026-12-22 05:52 UTC. To work on an item of section 2 or 3, first open a
 ### Problems posed to the contributor (2026-12-21)
 
 Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3; order = priority), P8 and P9 the same day
-from `C6B/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P9.
+from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`). Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P12.
 
 - **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing).** TB.1 (ours, in writing) and TB.2
   (contributed, pull request 158): for prime b the bound T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤
@@ -205,6 +205,15 @@ from `C6B/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) ar
   packages `F6A/` and `F6X/` (the lane calculus of `C6A/` is there for the bound 3b/4). *Done:* the two theorems in Lean,
   with the pinned D(n) of `F6A/conj6a/Check.lean`.
 - **(P9) Designed roots, even exponents.** The same two statements for even k (not treated in `C6B/`), or a reason they fail.
+- **(P10) The remainder of W.1.** An exact per-word counter for two affine forms in 2^(O(k))·poly(log H) per block (exact counts
+  of one prescribed word on Θ(b) upper-middle positions), or a reduction showing that it encodes the product sum of W.2
+  (`WALL/THEOREM-1.md`, `WALL/THEOREM-3.md`).
+- **(P11) Designed roots, the ceiling.** The ceiling 0.90 of the two-breakpoint reset skeleton as a theorem (the weak step of
+  `AGENDA/LINE-A-STEP1.md` §2.3), or a cap below 1 for every reset geometry whose lanes have length ≤ p^(1/2−ε). Known for
+  macroscopic lanes: W.3.
+- **(P12) The moment barrier, its open part.** The true exponent of M(b, 2⌊(b−1)/5⌋) between 0.312 and 0.85 (MB.1); whether
+  M(b, 4) stays above a constant; the same problem with the real constraints (nonzero leading digits, the digit-sum class,
+  two words) and with the proved coarse block laws added; Lean for MB.1 (`MB/`).
 
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
@@ -236,7 +245,7 @@ from `C6B/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) ar
     open rung: one pair-balanced root in every large base 2ᵏ; then the ratio of two adjacent single-label counts. P7.
   - 2: assessed and parked (C2.1). Reopening condition R1 reads: an exact evaluation for about b simultaneous digit
     tests; C2.2 gives exact joint counts for a fixed number k of tests (δ ≤ 2^(−k)), and at base 64 nothing is saved
-    from 7 tests on. Dense lists with a shortened window: C4.2, asymptotic only (no saving at any computable base).
+    from 7 tests on; W.1 gives them for up to √b tests in the upper positions, asymptotically (nothing at reachable bases). Dense lists with a shortened window: C4.2, asymptotic only (no saving at any computable base).
   - 3: the open core is the exterior clause: the two digit trees produce 2L of the 4L exterior letters, and for the
     other 2L there is no lower bound of any kind (not e^(−Cb)·|A_b| for any C); one explicit root in every base 2^k, k odd
     ≥ 25, has at least 4b/5 − 281·b^(2/3) distinct exterior values (C6B.2), but not all 4L distinct. The separation clause alone holds for prime powers b ≥ b₀ (C3.1, ineffective); the

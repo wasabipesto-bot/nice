@@ -1,0 +1,3 @@
+b25-pair-eq: b=25 L=5 J=[4466925,4496925) |J|=30000 A_b=False tests=[(2, 5), (3, 10)] T=148 blocks=203 pieces=376 cells=625 total=30000 | fast vs brute L1 diff=0 | uncorrected-tangent L1 diff=116 equal-digit count fast=1163 brute=1163 | time fast 0.4s brute 0.0s
+b25-three-full: b=25 L=5 J=[3339797,9765625) |J|=6425828 A_b=False tests=[(2, 5), (3, 12), (2, 8)] T=213 blocks=30169 pieces=51382 cells=15625 total=6425828 | fast vs brute L1 diff=0 | uncorrected-tangent L1 diff=13886 | time fast 3.4s brute 3.8s
+b25-four-Ab: b=25 L=5 J=[4466925,6466925) |J|=2000000 A_b=True tests=[(2, 5), (2, 7), (3, 12), (3, 13)] T=213 blocks=9390 pieces=15916 cells=119710 total=500000 | fast vs brute L1 diff=0 | uncorrected-tangent L1 diff=1846 | time fast 2.8s brute 0.4s

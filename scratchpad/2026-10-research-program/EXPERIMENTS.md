@@ -5,6 +5,81 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## MB.1 The moment barrier: label-symmetric statistics of degree < D can certify an upper bound on the pandigital mass only down to e^(−0.85b), and cap it from above by 2/(b + 2) and e^(−0.312b) (ours; written, checked once; not in Lean) (2026-12-22 07:14–07:27 UTC; `MB/PROOF.md` (being corrected by its author per the check), `MB/CHECK.md`, `MB/check/`; the question from `AGENDA/round2/LINE2-RESULT.md`)
+
+- **Setting:** words of b digits over b labels under the uniform model (b^b words). M(b, D) is the largest mass a law can put
+  on the pandigital profile (every label once) while agreeing with the uniform model on every label-symmetric polynomial of
+  degree < D in the digit counts; D* = 2⌊(b − 1)/5⌋ is the degree of the conjectures repository's constraint on existence
+  proofs ("H4", 2026-11-30, whose face there is the lower one: mass 0 is possible).
+- **Proved (the checker's verdicts):** (1) M(b, D) ≤ 2/(b + 2) for every D ≥ 5 (b ≥ 2), "PROVED AS STATED"; (2) M(b, D) ≥ e^(−0.85b)
+  for every b ≥ 8 and D ≤ D*, hence at least b!/b^b times e^(0.15b)/(e√b), "PROVED AS STATED"; (3) the shape only in the
+  checker's narrower form: (D/b)^(c₂D) ≤ M(b, D) ≤ (D/b)^(c₁D) for 5 ≤ D ≤ b/4 and b ≥ b₀, with absolute c₁, c₂ > 0 (b₀ not
+  computed); as worded it is false for D = 3, 4; (4) M(b, 2k + 1) ≤ 1/‖G_k‖², about e^(−0.312b + O(ln b)) at D = D*, "PROVED
+  AS STATED"; (5) M(b, 3) = (b − 1)/b, "PROVED AS STATED"; (6) the word-level equivalence (matching every label-symmetric
+  statistic of degree < D is the same as matching the law of the equality pattern on D − 1 positions), "PROVED AS STATED".
+- **Refuted:** the conjecture of `AGENDA/round2/LINE2-RESULT.md` §4 (a lower bound e^(−γD) with γ independent of b) is false
+  for every b ≥ 16 by (1).
+- **What it means:** statistics of the class used in the conjectures repository's constraint on existence proofs cannot
+  certify an upper bound on the pandigital mass within e^(0.15b) of the model either, but they do cap it exponentially; this
+  holds in the idealised label-symmetric model only (no nonzero leading digits, no digit-sum class, no split into two words,
+  and the proved coarse block laws not added).
+- **Trust:** question by the liaison, proof by one AI prover, checked by one independent AI checker with its own exact LP (50
+  values, none violated); a prior-work search found none (nearest: Peled, Yadin, Yehudayoff 2011, on two labels); not in
+  Lean; not read by a person.
+
+## W.1 Exact joint histograms of up to √b digit tests in the upper positions, asymptotically (collinearity lemma and counting theorem; proposed in a consultation, checked once) (2026-12-22 06:43 UTC; `WALL/THEOREM-1.md`, `WALL/t1/`; source `ADVISOR/2026-12-22-wall.astra63-1.txt`)
+
+- **Collinearity lemma (referee: proved as stated):** on a block of T integers where a function is within E of an affine G
+  with T·E < 1, the lattice points between G and G + E lie on one line, and every floor of the function is read off exactly
+  from that line.
+- **Counting theorem, in the referee's narrower form:** for fixed α ∈ (0, 1], every k ≤ ⌊√b⌋ tests at square positions ≥ αL
+  and cube positions ≥ (1 + α)L, and every interval J of roots, the exact joint histogram costs
+  (1 + |J|·H^(−α/3))·H^(ε(b)) bit operations, H = b^L, with ε(b) → 0 only as b grows (O(1/log b) or O(log b/√b) by the
+  counting variant); nothing at reachable bases (at b = 64 the bound says nothing).
+- **Weakest step:** the lattice-point count in growing dimension, cited (Barvinok's decomposition) and not checked against a
+  published dimension-explicit bound.
+- **Tests:** an exact counter for two to four tests against brute force, 48 of 48 histograms equal (bases 25 to 40); the
+  uncorrected tangent fails in most runs.
+- **What it does not give:** it prunes nothing in the search and settles no conjecture; it is a partial result on (H) of
+  C2.1 (at most √b tests, positions above αL and (1 + α)L), beyond C2.2's fixed number of tests.
+- **Trust:** proposed by an outside model in a consultation (AG.2), read once by the liaison, then re-derived and checked by one AI referee with its own code; not in Lean; not read by a person.
+
+## W.3 A cap 0.76 on the distinct digits of roots on few arithmetic and quadratic lanes (Theorems 7 and 8; proposed in a consultation, checked once, narrower) (2026-12-22 06:41 UTC; `WALL/THEOREMS-7-8.md`, `WALL/nogo/`; source `ADVISOR/2026-12-22-wall.astra63-3.txt`)
+
+- **Theorem 7 (prime b − 1 = p):** a word of p + 1 letters split, up to o(p) positions, into at most C arithmetic lanes holding
+  (1 − θ)p positions and at most C quadratic lanes holding θp has at most (1 − θ(1 − θ))p + o(p) distinct letters; 0.76 at
+  θ = 3/5.
+- **Theorem 8:** for b = 2^K, K odd → ∞, and n = U(b)/p ∈ I_b with U = (1 − 2X^d + X^s) + pH + p²T (and the variant 1 − X^s),
+  H and T with boundedly many monomials, coefficients of size b^(O(1)): D(n) ≤ (0.76 + o(1))·b.
+- **Narrower than the source:** the source's Lemma 2 (composite p) was wrong as written and was repaired by the referee; the
+  broad wording ("genuinely quadratic" read as a nonzero coefficient) is false for composite b − 1 (a word-level
+  counterexample with all p letters distinct is in the report).
+- **What it says:** the cap is derived (0.76 = 1 − θ(1 − θ)); the measured plateau 0.753 of sparse rational roots (C6M.1) lies
+  below it and is not explained by it. Block-reset roots (C6A, C6B) are outside the hypothesis (unboundedly many corrections).
+- **Trust:** proposed by an outside model in a consultation (AG.2), read once by the liaison, then re-derived and checked by one AI referee with its own code; not in Lean; not read by a person.
+
+## W.2 No long progressions of roots with affine cube digits, and #P-hardness of the per-block product sums (Theorems 3 and 4; proposed in a consultation, checked once) (2026-12-22 06:39 UTC; `WALL/THEOREM-3.md`, `WALL/nogo/`; source `ADVISOR/2026-12-22-wall.astra63-2.txt`)
+
+- **Theorem 3 (referee: proved as stated, with a sharper constant):** if n_v = a + tv (0 ≤ v < R), a ≥ b^p/3, and every cube digit
+  at a position j ≥ p is an affine digit sequence in v (each position with its own form), then R ≤ 4K² + K with K = 4^N,
+  N = ℓ(n³) − p. For roots with p ≤ L − 1 this is 2^(O(b)) = H^(o(1)), so covering I_b needs H^(1−o(1)) progressions and the
+  block route cannot reach the cube's digits between αL and L − 1. Vacuous at every computable base (it bites only for
+  log₂ b > 4(3 − α)).
+- **Theorem 4 (checked by reading only):** the per-block product-weighted digit sum S = Σ_u ∏_j h_j(d_j(Cu)) is #P-complete.
+  Theorems 5 and 6 (the conditional lower bound and the realisation on square slopes) were not checked.
+- **Trust:** proposed by an outside model in a consultation (AG.2), read once by the liaison, then re-derived and checked by one AI referee with its own code; not in Lean; not read by a person.
+
+## AG.2 Research agenda, round 2: one consultation on the obstruction behind conjectures 1 to 4 (a plan and judgments, not results) (2026-12-22 06:27 UTC; `AGENDA/ROUND2-2026-12-22.md`, `ADVISOR/2026-12-22-wall.md` with its prompt, replies, answers and tests)
+
+- **The consultation:** three turns with the outside advisor, $2.457. Verdict: nothing on the obstruction is worth a research
+  line of our own agents. What it produced was checked and recorded as W.1, W.2 and W.3.
+- **Line 2 (ours):** the moment barrier for upper bounds from symmetric statistics: the exact LP of `AGENDA/round2/` and then
+  MB.1, which refutes the conjecture of `LINE2-RESULT.md` §4.
+- **Posed onward to the contributor** (`OPEN.md`): P10 (the remainder of W.1), P11 (the 0.90 ceiling of the
+  two-breakpoint reset skeleton, or a cap below 1 for short-lane reset geometries), P12 (the open part of MB.1).
+- **Line A of the 12-21 agenda is closed** (C6B.1, C6B.2; its bar 0.97 not met).
+- **Trust:** one liaison; the advisor's claims count only as checked in W.1–W.3.
+
 ## C6B.1 Designed roots, Theorem A2: for every odd k ≥ 21 an explicit root in base 2^k with at least 9b/10 − 311·b^(2/3) distinct digits (ours; written, checked twice; NOT in Lean) (2026-12-21 16:30–18:20 UTC; `C6B/`, `AGENDA/LINE-A-STEP1.md`, `AGENDA/line-a-test/`)
 
 - **Statement:** for every odd k ≥ 21, b = 2^k, the canonical three-lane member (ℓ₀ = 1, phases (⌊56p/180⌋, ⌊68p/180⌋)) is an
@@ -103,7 +178,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** a three-line proof by the agenda's designer, re-proved by one independent referee ("PROVED, WITH A NARROWER
   STATEMENT"); exact counts at the primes 7 to 37 never exceed it. In Lean for primes since TB.2 (contributed, compiled
   against Dan's pinned definitions). New to our record when written: earlier entries have lower bounds on the same tree
-  only (W1 of `PUSH24/III/NOTES.md`, C6E.1). Prior work outside the record (`L7/2026-12-22.md`): the per-level bijection step,
+  only (W1 of `PUSH24/III/NOTES.md`, C6E.1). Prior work outside the record (literature check of 2026-12-22): the per-level bijection step,
   and for large primes p on the class r ≡ 2 (mod p) an asymptotic upper bound with about twice this exponent, are in the
   proof of conjecture 11 (in Lean, 2026-12-02); the exact product over all residues, and TB.2's prime-power and every-base
   forms, were not found there or elsewhere.

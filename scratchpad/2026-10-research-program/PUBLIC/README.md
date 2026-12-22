@@ -81,6 +81,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Status:** open; assessed 2026-12-20 and parked (C2.1).
 - **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0): conjectures 1 to 4 share one obstruction, single-label resolution on the 3L = 0.6·b middle-regime output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of [`C2/ASSESSMENT.md`](C2/ASSESSMENT.md) §1.2.
 - **An upper bound on the count (TB.1, TB.2):** for prime b ≥ 3 there are at most (b − 2)·∏_{i=1}^{L−1}(b − 2i) = b^L·e^(−c·b + O(1)) nice numbers, c = ½(0.4 + 0.6·ln 0.6) = 0.04675…, below |I_b| from the prime 59 on (ours in writing; in Lean, contributed); for every prime power b = p^a the same with first factor b − p^⌊a/2⌋ − 1, and for every base b^L·e^(−c·b + O(1)) asymptotically (contributed, in writing, checked twice; the constant not given); the exact product bound for other composite bases is open. Prior work (literature check of 2026-12-22): the per-level bijection step, and for large primes p on the residue class r ≡ 2 (mod p) an asymptotic upper bound with about twice this exponent (it also counts the cube's digit), are in the proof of conjecture 11 (in Lean, 2026-12-02, cited in that conjecture's section); the exact product over all residues, the prime-power form and the every-base form were not found there or elsewhere.
+- **What symmetric statistics can give (MB.1, ours; written, checked once; not in Lean):** in the idealised label-symmetric model, a law matching the uniform model on every label-symmetric statistic of degree < D puts at most 2/(b + 2) on the pandigital words for D ≥ 5 and at most about e^(−0.312b) at D = 2⌊(b − 1)/5⌋, but can put e^(−0.85b) there for every b ≥ 8 (e^(0.15b) above the model): such statistics cap the count exponentially but cannot certify it near the model.
 - **In writing:** no method below the meet-in-the-middle exponent found; four rounds of approaches are closed with
   reasons (the fourth, 2026-12-12: six angles and an outside consultation). A framing remark, based on the
   uniform-digit model and not a proof: the known methods cost N_b·e^(−cb), not b^(L/2), and the expected number of nice
@@ -89,6 +90,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
   a cost far below the pair count at bases 60–200.
 - **Assessment:** **C2.1 (2026-12-20): an assessment, PARKED AS A JUDGMENT; status open.** Refereed: Lemma 2 (certificates of exact character sums plus one modulus bound per other character are closed by proof; an exact part must carry more than half of the ℓ¹ mass), Lemma 2b (phase-blind aggregate bounds are no better than per-mode ones), Lemma 3 (two wording repairs), Lemma 4 (b ≥ 4); angle G undecided by its pre-set criterion, not pursued; reopening conditions R1–R6, of which R1 is met only in its weakest sense by C2.2 (the assessment's judgment that no exact sublinear pair-collision count exists is refuted as literally worded; not reopened) ([`C2/`](C2/)).
 - **Contributed:** **C2.2 (2026-12-21, contributed by Lumen, pull request 146; A: proved, with a narrower statement; B: proved as stated, one sentence overreaching):** for a FIXED list of k digit tests of n, n², n³ along a progression of H terms, the exact joint histogram in O_k(Σ b^w·H^(1−δ)·poly(B)) operations, δ the product of per-test factors: δ = 1/176400 for one square and one cube test, 1/1008 on an interval; only the short-step lemma in Lean. No saving at reachable sizes (H^δ beats one factor of log H only beyond H > 10^4175 on an interval); no power saving for about b simultaneous tests (δ ≤ 2^(−k)); conjecture 2 is not reopened.
+- **Exact counts of up to √b tests (W.1; an outside model's theorem, checked once; not in Lean):** for k ≤ √b digit tests at square positions ≥ αL and cube positions ≥ (1 + α)L, the exact joint histogram over an interval J of roots in (1 + |J|·H^(−α/3))·H^(ε(b)) bit operations, ε(b) → 0 only as b grows; nothing at reachable bases; it prunes nothing.
 - **Read:** [`DEAD-ENDS.md`](DEAD-ENDS.md), [`FINDINGS.md`](FINDINGS.md#conjecture-2-what-the-statement-can-mean),
   [`BX/`](BX/), [`N5/`](N5/), `PUSH24/X/`.
 
@@ -155,6 +157,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Status:** both pinned statements are proved in Lean: the existence form `Niceness.conj6` and the constructive form
   `Niceness.conj6constructive` (2026-12-16).
 - **Designed roots (C6B.1, ours; written, checked twice; not in Lean):** for every odd k ≥ 21, b = 2^k, an explicit n ∈ I_b with D(n) ≥ 9b/10 − 311·b^(2/3), against the written (5/6 − o(1))·b of C6A; vacuous at small k (it says something from about k = 26 and exceeds 5/6 only from about k = 37); even k not treated. It is a constant beyond the settled conjecture.
+- **A cap for few lanes (W.3; an outside model's theorems, checked once, narrower; not in Lean):** a root whose square lies on O(1) arithmetic lanes and whose cube on O(1) quadratic lanes has at most 0.76b + o(b) distinct digits (b − 1 prime; and the skeleton 1 − 2X^d + X^s with boundedly many corrections, odd K); block-reset roots are outside it.
 - **In Lean** (audited): the existence form as the conjectures repository's own statement `Niceness.conj6`, imported
   unchanged; best constant in Lean θ = 0.6405 for every b ≥ 2^100 with b mod 5 ≠ 1 (`Edge.theta_I`). The constructive
   form as `Conj6Full.conj6constructive : Niceness.conj6constructive` (`F6FULL/conj6full/`), assembled from a conditional
@@ -444,11 +447,11 @@ machines' accounts). Some vocabulary:
 
 ## Reproducing
 
-- **Lean:** twenty-seven packages (`LEAN7/pkg`, `LEAN610/conj10`, `LEAN610/conj6`, `LEANC/weyl-top`, `LEANC/digitsum-crude`,
+- **Lean:** twenty-eight packages (`LEAN7/pkg`, `LEAN610/conj10`, `LEAN610/conj6`, `LEANC/weyl-top`, `LEANC/digitsum-crude`,
   `LEANC/digitsum-exact`, `PUSH24/L/ladder`, `PUSH24/T/digitsum-low`, `PUSH24/E/edge`, `PUSH24/V/knice`, `F5/conj5`,
-  `F5B/conj5b`, `F5C/conj5c`, `F6A/conj6a`, `F6X/conj6x`, `F6R/conj6r`, `F6P/conj6p`, `F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k`, `F6K2/conj6k2`, `F6K2/conj6k2-26` and `F6K2/conj6k2-27` (extensions of `F6K2/conj6k2`), `F6FULL/conj6full`, `F12/conj12p`, `F12B/conj12b`, `F12C/conj12c`); their requirements, the symlinks that resolve their `../`
+  `F5B/conj5b`, `F5C/conj5c`, `F6A/conj6a`, `F6X/conj6x`, `F6R/conj6r`, `F6P/conj6p`, `F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k`, `F6K2/conj6k2`, `F6K2/conj6k2-26` and `F6K2/conj6k2-27` (extensions of `F6K2/conj6k2`), `F6FULL/conj6full`, `F12/conj12p`, `F12B/conj12b`, `F12C/conj12c`, `F12S/conj12s`); their requirements, the symlinks that resolve their `../`
   paths, and each package's needs are in [`CONTRIBUTING.md`](CONTRIBUTING.md). Then `lake exe cache get && lake build`
-  (`F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k`, `F6K2/conj6k2`, `F6K2/conj6k2-26`, `F6K2/conj6k2-27`, `F6FULL/conj6full`: their `build.sh`) and `lake env lean Check.lean` for the axioms (in `PUSH24/T/digitsum-low/` it includes
+  (`F6W/conj6w`, `F6W2/conj6w2`, `F6K/conj6k`, `F6K2/conj6k2`, `F6K2/conj6k2-26`, `F6K2/conj6k2-27`, `F6FULL/conj6full`: their `build.sh`; `F12S/conj12s`: its `build-all.sh` on resolved packages listed in `leanpath.txt`, then `CheckAll.lean`; it derives conjecture 12 from 20 named hypotheses and is not a Lean proof of conjecture 12) and `lake env lean Check.lean` for the axioms (in `PUSH24/T/digitsum-low/` it includes
   the corollary `digit_sum_local_limit_pow2`).
 - **Proof checks:** `python3 check.py` in a proof directory (Python 3, standard library only).
 - **Counts:** each counter is a single C file with its build line in the directory's README or run script; the

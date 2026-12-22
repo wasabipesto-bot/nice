@@ -1,0 +1,161 @@
+b=10 I_b=[47,99] size=53 L=2 len(n^3)=6
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 4.295e+09 (|I_b| = 53)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 4.195e+06 (|I_b| = 53)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=3 (a=48, t=2); length histogram={2: 1642, 3: 8}; colour classes checked=0 non-Sidon=0
+  B p=1: longest all-affine progression R=3 (a=77, t=2); length histogram={2: 1632, 3: 18}; colour classes checked=0 non-Sidon=0
+  C p=1: progression too short in I_b
+b=12 I_b=[144,329] size=186 L=3 len(n^3)=7
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 4.295e+09 (|I_b| = 186)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 4.195e+06 (|I_b| = 186)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3 (beyond L-1): quadruples=3800 digitwise-equal=5 floor-equal=6
+  B p=0: longest all-affine progression R=3 (a=154, t=2); length histogram={2: 1346, 3: 4}; colour classes checked=0 non-Sidon=0
+  B p=1: longest all-affine progression R=4 (a=286, t=1); length histogram={2: 1336, 3: 13, 4: 1}; colour classes checked=1 non-Sidon=0
+  B p=2: longest all-affine progression R=4 (a=298, t=1); length histogram={2: 1309, 3: 40, 4: 1}; colour classes checked=1 non-Sidon=0
+  C p=1: progression too short in I_b
+b=13 I_b=[398,609] size=212 L=3 len(n^3)=8
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 2.749e+11 (|I_b| = 212)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 6.711e+07 (|I_b| = 212)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=3 (a=425, t=11); length histogram={2: 1649, 3: 1}; colour classes checked=0 non-Sidon=0
+  B p=1: longest all-affine progression R=3 (a=570, t=3); length histogram={2: 1647, 3: 3}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=4 (a=523, t=3); length histogram={2: 1616, 3: 30, 4: 4}; colour classes checked=4 non-Sidon=0
+  C p=1: progression too short in I_b
+b=14 I_b=[734,1138] size=405 L=3 len(n^3)=8
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 2.749e+11 (|I_b| = 405)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 6.711e+07 (|I_b| = 405)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=2 (a=898, t=1); length histogram={2: 1800}; colour classes checked=0 non-Sidon=0
+  B p=1: longest all-affine progression R=3 (a=918, t=1); length histogram={2: 1798, 3: 2}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=3 (a=940, t=1); length histogram={2: 1783, 3: 17}; colour classes checked=0 non-Sidon=0
+  C p=1: progression too short in I_b
+b=15 I_b=[1369,3374] size=2006 L=3 len(n^3)=9
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 1.759e+13 (|I_b| = 2006)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 1.074e+09 (|I_b| = 2006)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=2 (a=1714, t=1); length histogram={2: 1800}; colour classes checked=0 non-Sidon=0
+  B p=1: longest all-affine progression R=2 (a=3123, t=1); length histogram={2: 1800}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=3 (a=2402, t=2); length histogram={2: 1788, 3: 12}; colour classes checked=0 non-Sidon=0
+  C p=1: t=b^2, R=8, band affine in 20/20 starts
+b=17 I_b=[4913,12632] size=7720 L=4 len(n^3)=10
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 1.759e+13 (|I_b| = 7720)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 1.074e+09 (|I_b| = 7720)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=4 (beyond L-1): quadruples=3800 digitwise-equal=2 floor-equal=18
+  B p=0: longest all-affine progression R=2 (a=9852, t=1); length histogram={2: 1500}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=3 (a=6568, t=2); length histogram={2: 1498, 3: 2}; colour classes checked=0 non-Sidon=0
+  B p=3: longest all-affine progression R=3 (a=12125, t=1); length histogram={2: 1491, 3: 9}; colour classes checked=0 non-Sidon=0
+  C p=1: progression too short in I_b
+  C p=2: progression too short in I_b
+b=18 I_b=[15285,24743] size=9459 L=4 len(n^3)=11
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 1.126e+15 (|I_b| = 9459)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 1.718e+10 (|I_b| = 9459)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=4 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=3 (a=17495, t=1); length histogram={2: 1497, 3: 3}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=3 (a=16509, t=1); length histogram={2: 1494, 3: 6}; colour classes checked=0 non-Sidon=0
+  B p=3: longest all-affine progression R=4 (a=17587, t=1); length histogram={2: 1468, 3: 29, 4: 3}; colour classes checked=3 non-Sidon=0
+  C p=1: progression too short in I_b
+  C p=2: progression too short in I_b
+b=19 I_b=[29898,48838] size=18941 L=4 len(n^3)=11
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 1.126e+15 (|I_b| = 18941)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 1.718e+10 (|I_b| = 18941)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=4 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=2 (a=47790, t=1); length histogram={2: 1950}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=3 (a=43458, t=1); length histogram={2: 1948, 3: 2}; colour classes checked=0 non-Sidon=0
+  B p=3: longest all-affine progression R=3 (a=43970, t=1); length histogram={2: 1935, 3: 15}; colour classes checked=0 non-Sidon=0
+  C p=1: progression too short in I_b
+  C p=2: progression too short in I_b
+b=20 I_b=[58945,159999] size=101055 L=4 len(n^3)=12
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 7.206e+16 (|I_b| = 101055)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 2.749e+11 (|I_b| = 101055)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=4 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=2 (a=61417, t=1); length histogram={2: 1950}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=3 (a=140340, t=2); length histogram={2: 1949, 3: 1}; colour classes checked=0 non-Sidon=0
+  B p=3: longest all-affine progression R=3 (a=118684, t=3); length histogram={2: 1948, 3: 2}; colour classes checked=0 non-Sidon=0
+  C p=1: t=b^3, R=12, band affine in 20/20 starts
+  C p=2: t=b^3, R=12, band affine in 20/20 starts
+b=22 I_b=[234256,656394] size=422139 L=5 len(n^3)=13
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 7.206e+16 (|I_b| = 422139)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 2.749e+11 (|I_b| = 422139)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=4: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=5 (beyond L-1): quadruples=3800 digitwise-equal=1 floor-equal=14
+  B p=0: longest all-affine progression R=2 (a=416821, t=1); length histogram={2: 1950}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=2 (a=485934, t=1); length histogram={2: 1950}; colour classes checked=0 non-Sidon=0
+  B p=4: longest all-affine progression R=3 (a=431552, t=2); length histogram={2: 1944, 3: 6}; colour classes checked=0 non-Sidon=0
+  C p=1: t=b^3, R=39, band affine in 20/20 starts
+  C p=2: progression too short in I_b
+b=23 I_b=[795831,1342070] size=546240 L=5 len(n^3)=14
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 4.612e+18 (|I_b| = 546240)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 4.398e+12 (|I_b| = 546240)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=4: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=5 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=2 (a=1258024, t=1); length histogram={2: 1950}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=3 (a=1168125, t=1); length histogram={2: 1949, 3: 1}; colour classes checked=0 non-Sidon=0
+  B p=4: longest all-affine progression R=4 (a=1051767, t=1); length histogram={2: 1916, 3: 30, 4: 4}; colour classes checked=4 non-Sidon=0
+  C p=1: t=b^3, R=44, band affine in 20/20 starts
+  C p=2: progression too short in I_b
+b=24 I_b=[1625364,2760487] size=1135124 L=5 len(n^3)=14
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 4.612e+18 (|I_b| = 1135124)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 4.398e+12 (|I_b| = 1135124)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=4: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=5 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=2 (a=2384928, t=1); length histogram={2: 2100}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=2 (a=2719528, t=1); length histogram={2: 2100}; colour classes checked=0 non-Sidon=0
+  B p=4: longest all-affine progression R=3 (a=2581727, t=1); length histogram={2: 2096, 3: 4}; colour classes checked=0 non-Sidon=0
+  C p=1: t=b^3, R=82, band affine in 20/20 starts
+  C p=2: t=b^4, R=3, band affine in 20/20 starts
+b=25 I_b=[3339797,9765624] size=6425828 L=5 len(n^3)=15
+  bound p=L-1, 8 colours/digit: R <= 4K^2+K = 2.951e+20 (|I_b| = 6425828)
+  bound p=L-1, 4 colours/digit: R <= 4K^2+K = 7.037e+13 (|I_b| = 6425828)
+  A p=0: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=1: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=2: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=3: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=4: quadruples=3800 digitwise-equal=0 floor-equal=0
+  A p=5 (beyond L-1): quadruples=3800 digitwise-equal=0 floor-equal=0
+  B p=0: longest all-affine progression R=2 (a=9056570, t=1); length histogram={2: 2100}; colour classes checked=0 non-Sidon=0
+  B p=2: longest all-affine progression R=2 (a=6682799, t=1); length histogram={2: 2100}; colour classes checked=0 non-Sidon=0
+  B p=4: longest all-affine progression R=3 (a=9758380, t=2); length histogram={2: 2099, 3: 1}; colour classes checked=0 non-Sidon=0
+  C p=1: t=b^3, R=411, band affine in 20/20 starts
+  C p=2: t=b^4, R=16, band affine in 20/20 starts

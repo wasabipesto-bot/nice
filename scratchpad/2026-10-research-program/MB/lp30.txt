@@ -1,0 +1,5 @@
+b=30 D=5: profiles 5604, constraints 12 (independent 5)
+  model pandigital mass 1.288316e-12; LP max 6.152778e-02 = 443/7200; ratio 4.775829e+10
+  dual check: P >= 1[pandigital] on every profile: True; E_model P = 6.152778e-02 (equals LP max: True); dual uses degree up to 4
+  optimal support: 54111111111111111111111:0.009398; 443211111111111111111:0.02954; 4322222211111111111:0.5156; 42222222222111111:0.384; 111111111111111111111111111111:0.06153
+  dual multipliers: F()=1; F(2,)=-0.0625; F(3,)=0.004167; F(4,)=0.001042; F(2, 2)=0.001042

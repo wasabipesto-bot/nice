@@ -1,0 +1,6 @@
+test C: min M(t) = 3/1600 0.001875 at t = [1, 40] ; b^2*min = 3
+test D: cube 2..6, R=10: 0 ; cube 2..14, R=50: 0 ; (cube 2..6 with R=50, outside the diameter condition: 0 )
+test D, 200 random anchors in I_25: agreements (2..6, R=10) 0; (2..14, R=50) 0
+test E allowed [2] direct [1, 40] affine [1, 40]
+test E allowed [2, 4] direct [1, 40, 41] affine [1, 40, 41]
+test E: square digits 4..7 equal under the tangent for all 800 inputs: True
