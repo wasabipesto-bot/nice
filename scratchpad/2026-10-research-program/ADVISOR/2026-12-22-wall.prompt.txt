@@ -1,0 +1,82 @@
+A research question in combinatorial number theory: the middle digits of n^2 and n^3 in a large base. I would like your help as a research partner with fresh eyes. Please read the whole problem, including what has already failed, before proposing anything.
+
+=== (a) The problem, with every definition ===
+
+Base b >= 5. For an integer x >= 0, "digit t of x" is floor(x / b^t) mod b (t = 0 is the units digit); l(x) is the number of base-b digits of x.
+
+- A root is a positive integer n with l(n^2) + l(n^3) = b. I_b is the set of roots, N_b = |I_b|. Every root has L = floor((b+3)/5) digits, so N_b is of order b^L (I_b is empty when b = 1 mod 5).
+- n is nice if the b digits of n^2 and n^3 together are 0, 1, ..., b-1, each exactly once. Since x = (sum of its digits) mod (b-1), a nice n satisfies n^2 + n^3 = b(b-1)/2 (mod b-1); A_b is the set of roots in those residue classes (empty when b = 3 mod 4).
+- Only one nice number is known: 69 in base 10 (69^2 = 4761, 69^3 = 328509). Every base up to about 60 has been searched exhaustively. Under the model "output digits are independent and uniform", the expected number of nice numbers is about N_b * b!/b^b = N_b * e^(-b) * sqrt(2 pi b); in base 64 that is about 10^-4, and nice numbers are expected in plenty only from about base 130.
+
+Ends and middle. Write n = x*b^k + y with 0 <= y < b^k. The low k digits of n^2 and of n^3 depend on y only (2k "low letters"). The leading digits of n^2 and of n^3, about L - k of each, depend on x only (up to a carry at one position). Everything else, about 3L = 0.6b output digits, depends on both x and y: these are the MIDDLE digits (for k near L/2: about L digits of n^2 around position L, and about 2L digits of n^3, among them the "middle third" of the cube, positions L .. 2L-1). Whatever the split, two ends of n fix at most about 0.4b output letters; the 0.6b middle letters are known only when n is complete.
+
+Four open statements live on these middle digits (stated as posed; P = the family of bases b = 2^K, K >= 3, 4 not dividing K):
+
+(1) Near misses. For b = 2m, group labels as pairs (0,1), (2,3), ..., (b-2, b-1). A root is pair-balanced if each pair supplies exactly two output digits; then for some j, j pairs double their even label and j pairs their odd label, and 2j labels are missing. Q_j(b) = number of such roots in A_b (Q_0 = number of nice roots). Under fair random labels Q_(j-1)/Q_j = 4j^2/((m-2j+1)(m-2j+2)). Conjecture: Q_0(b) >= Q_1(b)/(m(m-1)) for all large b in P (completing a one-swap near miss loses at most a factor 4 against fair labels).
+(2) Listing. Some eps > 0 and an algorithm with proven running time b^((1/2 - eps)L + o(L)) listing all nice numbers of base b.
+(3) Exterior. For large b in P, at least e^(-0.85b)*|A_b| roots whose b - L output digits outside the cube's middle third are pairwise distinct, and every middle-third cube digit is one of the L labels missing from that exterior (repeats inside the middle allowed). Uniform-model probability e^(-0.8b + o(b)).
+(4) A join. s = floor(L/2), B = b^s, n = xB + y. Given lists of at most M prefixes x and M suffixes y, list in O(poly(b)*(M^(2-delta) + Z)) the Z pairs with n in A_b whose end-forced digits (bottom s digits of each power; common leading digits of the powers over x's interval, capped at s) are distinct and distinct from the s cube digits starting at position L. For L = 2s the middle block is (3x^2*y + floor(3x*y^2/B + y^3/B^2)) mod B.
+
+A known constraint on existence proofs ("the moment barrier"): there is a distribution on legal digit words with NO pandigital outcome that agrees with the uniform model on every symmetric digit-count statistic of degree below 2*floor((b-1)/5) and on the joint law of any fewer than floor((b-1)/5) fixed positions. So existence statements (1), (3) cannot follow from low-order statistics alone; they must use the arithmetic of actual powers.
+
+=== (b) What is proved, what is measured, what failed ===
+
+Proved (in writing and checked by two independent readers, several also machine-checked):
+
+P1. Uniformity of boundedly many middle digits. For b >= 2^100: for any j, any set of at most j middle positions far enough from the ends (distance about 161*j*log2(b) digits), and any condition on (high part, low part) of n, the j digits are jointly uniform with relative error b^(-rho), outside an explicit exceptional set of low residues. This allows j up to about c*b/log(b) positions, so pattern laws give at most e^(-Theta(b/ln b)) information.
+P2. Product laws. For large b (no explicit threshold below about 2^192), sums over n in I_b (or in a residue class, or a box of ends) of products over ALL output positions of one-digit weights f_p(digit) whose finite Fourier transform on Z/b has l1-mass O(log b) per digit, with RELATIVE error b^(-A) even when the main term is exponentially small. Consequences: digit-sum local limit theorems for n^2, n^3 (and any integer polynomial); the interval local limit for the number of digits in an interval of labels; the balanced-histogram law: for a partition of the labels into parts of size >= b^(1 - 1/1000), Pr(part i receives exactly m_i digits for all i) = (1 + o(1)) times the multinomial value. Separately: exact balance among m blocks of labels for m <= b^(1/447). The l1-mass is the limit: a generic label set of density 1/5 has mass about 1.8*sqrt(b) per digit, and the indicator of "all exterior letters distinct" about b^(0.4b).
+P3. Distinct digits typically. D(n) = number of distinct output digit values: law of large numbers D ~ (1 - 1/e)b over I_b, a central limit theorem with rate b^(-1/4) up to logs; existence of roots with D >= theta*b for every theta < 0.7793 (large b, by long prescribed low prefixes plus equidistribution).
+P4. The two ends as an upper bound. T_k(b) = #{r mod b^k : the low k digits of r^2 and of r^3 are 2k distinct values}. For prime b: T_k <= (b-2)*prod_{1<=i<k}(b - 2i) (digit i of (r + t*b^i)^2 is (c + 2*r0*t) mod b, a bijection in t, which must avoid 2i used letters). Hence #nice <= N_b*e^(-0.0467b + O(log b)) for prime b; for prime powers and asymptotically every base similarly. The heuristic count is N_b*e^(-b). Measured: T_k / (b^k * prod_{j<2k}(1 - j/b)) lies in [0.90, 1.02] at every depth for primes 11..37. Nothing better than e^(-0.0467b) from above is proved; no information from the middle digits enters any proved upper bound.
+P5. A digit just above the low end, over a subtree: if n = r mod b^k is fixed and digit k of n runs, digit k of n^e (e = 2, 3) is (c_e + e*r0^(e-1)*d) mod b: a coset, each value equally often. No bound over a subtree (real, p-adic, mixed) restricts it further. Any test on digits s..s+k-1 of a (low, high) pair, via the bilinear structure of (high*b^t + mid*b^s + low)^2, is the low digit tree deepened by k levels.
+P6. Certificates cannot certify emptiness: in any finite Fourier representation of the event "a subset of roots contains a nice number", a certificate of the form "main term + one size bound per nonzero mode" is >= 1 for every subset; an exact part must carry more than half of the Fourier l1-mass. A remainder bound blind to the phases is no better.
+P7. Exact joint counts of a FIXED list of k digit tests of n, n^2, n^3 along a progression of H terms in O_k(H^(1-delta)) operations, delta <= 2^(-k) (from stepping methods for polynomial digit conditions). Useless for about b simultaneous tests.
+P8. Hardness for relatives. An interval test on frac(x*y/B) over arbitrary lists encodes point-line incidences (Hopcroft's problem), so exponent better than 2/3 is not expected without list structure. Under the Orthogonal Vectors conjecture, the relative of (4) in which the pair-dependent forced digits are replaced by one fixed forbidden set of Theta(sqrt b) labels has no M^(2-delta) algorithm. On dense lists with a shortened window, an M^(2-delta) algorithm (delta = 1/16) exists asymptotically with no saving at any computable base.
+P9. Around (1): the label-pair indices of the digits of n^2 at positions >= L-1 and of n^3 at positions >= 2L-2 determine n among the roots (b >= 15, 5 not dividing b), so no relabelling within pairs at fixed positions maps a root to another root. Around (3): for prime powers b >= b0 (ineffective), at least e^(-0.624b)*|A_b| roots have no middle-third letter in the exterior (separation alone); certification of the middle by label sets of small Wiener norm has model probability <= e^(-0.8828b), below the requested rate; at least e^(-0.1b)|A_b| roots have the low b/10 digits of both powers distinct.
+P10. Explicit designed roots (b = 2^K, K odd): n built from blocks of a repeating run with resets, whose output digits on long stretches lie on explicit "lanes" (arithmetic progressions on Z/(b-1) whose positions are linear or quadratic in the block index). Proved: D(n) >= (9/10)b - 311*b^(2/3) for every odd K >= 21; another member with >= (4/5)b - 281*b^(2/3) distinct exterior digits for odd K >= 25. These control about 90% of output positions by formula; the rest (O(b^(2/3)) "window" digits) are uncontrolled.
+
+Measured (exact computation, bases up to about 62 unless said):
+M1. Given both ends, the uncertified middle digits are uniform and independent to 1e-4 per digit at every order tested; the uniform-digit model holds to 10-20% down to probabilities 1e-6; no cheap feature of n predicts niceness in 7e9 exhaustive candidates.
+M2. The pairing step: the best order/key/skip rule on real lists gains x1.14-1.18 over the present join at base 64 (ceiling x1.36 with free auxiliary data, x1.99 for a perfect skip).
+M3. The "kernel" of the exact niceness indicator across a (high, low) split is full rank and as flat as a random matrix in 13 of 13 tested (base, split) pairs, bases 12-25. No additive quotient of the digit histogram separates across the split beyond the digit sum (defect lattice of index 1, or 2 at odd b, at 6 bases).
+M4. Counts of (1): base 32, (n, n^2) relative: Q_0 = 1,640, Q_1 = 96,384, normalized ratio 1.021 +- 0.025; no penalty in any populated relative.
+
+Failed, with the reason:
+F1. Prescribe middle digits and solve for n (polynomial progressions, congruences, lattices of Coppersmith type): a planted root is found only when the prescribed block is about 3u digits (squares) or 5-6u (cubes) for u unknown digits, so prescriptions outnumber the digit tree; convex sets of block values lose by x1.3-11 on 232 of 232 tested pairs.
+F2. Exact cover, inclusion-exclusion, SAT, the representation technique: no usable condition; Ryser and Fourier identities need about 2^64 cancelling exact counts at base 64.
+F3. Carries as a finite automaton with a compressed used-digit state: beyond a tree node the only information is the next digit's coset; prunes 0-9%.
+F4. Truncated exponential-sum certificates of an empty subtree: see P6; exact truncation needs 1e3-1e9 times more frequencies than the subtree has points (bases 12-20).
+F5. Resonant progressions (low residues y with d*y = c mod b^s certify interior blocks on whole classes of the high part): lose to deepening the low tree, which costs b^ceil(k/2) per low entry for k extra certified digits. This is the benchmark for any certificate idea.
+F6. Cell certificates on square- and cube-root cells instead of digit prefixes: sound, x1.2-2.1 fewer pairs, but destroys the list order the join needs; net x1.13.
+F7. Alias/checksum methods (the 2026 Subset Sum technique): need a homomorphism with a known target; the only one is the output histogram (2^b frequencies), whose per-frequency object is full rank across the split (M3).
+F8. Smoothed counts of bounded order as decision certificates: scale against the base (bases 12-29).
+F9. Explicit structured families (repdigit quotients, two-run numbers, floor(P*b^L/Q) for small Q, sparse rational roots) for diverse roots: tend to 1 - 0.6e^(-0.6) = 0.671; the square is controllable, the cube's digits behave randomly. Only the block-reset lane construction (P10) passed 3/4.
+F10. Upper bounds from histogram and pattern laws: only sub-exponential factors (balanced in b^delta parts: e^(-Theta(b^delta ln b)); patterns: e^(-Theta(b/ln b))).
+
+=== (c) The obstruction, as I understand it ===
+
+Single-label resolution on the middle digits, jointly with the ends. Every tool in (b) controls either boundedly many positions (P1), or products over positions of one-digit weights with small Fourier mass (P2), i.e. coarse statistics of the histogram, or the ends exactly (P4, P5). Niceness, and the existence statements (1) and (3), need for EACH of the b labels to know whether it occurs once, on about 0.6b middle positions whose letters must also avoid the 0.4b end letters. Two faces:
+(H) counting: no method computes F(P) = sum over n in P of prod_p h_p(digit p of n^2) * prod_q h'_q(digit q of n^3) exactly in |P|^(1-delta) operations for P an interval or a rectangle of (high, low) parts, when the h involve middle positions and about b of them are nontrivial; and approximations by size bounds are closed by P6.
+(O) listing: given the surviving lists X (high parts) and Y (low parts), no method decides for a sub-rectangle X' x Y' that no pair has admissible middle digits without visiting pairs.
+Even the first two-phase instance, #{n in an interval : digit p of n^2 = digit q of n^3} for middle p, q, has no known exact sublinear method beyond P7. On the upper-bound side, nothing about the middle digits has ever entered a proved exponential upper bound (P4 uses ends only).
+
+=== (d) What I ask ===
+
+What is the SMALLEST non-trivial statement about these middle digits that could be proved now? I mean a statement that resolves something at the level of single labels (or at least uses the middle letters to gain an exponential factor in b, or a power of N in an algorithm), even in a weakened form, not one more uniformity law of the kind in P1-P2. In order of preference:
+ 1. a statement with a proof, or an algorithm with a proven bound;
+ 2. a route: the statement, its first lemma stated precisely, and a sentence on why it avoids each obstruction above (the l1-mass limit of P2, the moment barrier, P6, P8, F5's benchmark);
+ 3. a reduction showing that even the smallest such statement is as hard as a named open problem (for example a known open problem on digits of squares, on exponential sums at single frequencies, or a fine-grained complexity conjecture), so that it should not be attempted.
+
+Some shapes I can imagine, only to calibrate what "smallest" means; you are free to choose another:
+ - an upper bound #nice <= N_b * e^(-(c + eta)b) where the gain eta > 0 comes from the middle letters (upper bounds need only majorants, and the moment barrier concerns existence; is that a real loophole, or does a variant of the barrier also cap upper bounds?);
+ - existence, for every large b, of one root whose 0.6b middle letters (or the cube's middle third alone, L letters) are pairwise distinct, or avoid a prescribed set of size epsilon*b that depends on the ends;
+ - an exact count, faster than visiting, of #{n in P : digit p of n^2 = digit q of n^3} for middle p, q, with P a rectangle of (high, low) parts, or the same for one fixed set of about log b middle tests;
+ - a one-sided listing statement for (4) on the actual lists (prefix-closed digit trees), even for a single middle digit test.
+
+In every case, give a PREDICTION that can be tested by exact computation at small bases (say 10 to 40, where all roots or all low/high lists can be enumerated) within minutes on one core: which computation, which number you expect, and which outcome would refute the idea. I will run it before replying.
+
+=== (e) Please ===
+
+- Say plainly what you are unsure of, and mark each claim as proved, sketched, or guessed.
+- Do not restate the failures listed in (b) as proposals unless you say precisely what is new.
+- Depth over breadth: your best one or two ideas worked out, rather than a list of ten.
+- Plain text with ASCII formulas is fine.

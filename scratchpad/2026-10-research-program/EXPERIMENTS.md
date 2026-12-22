@@ -103,7 +103,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Trust:** a three-line proof by the agenda's designer, re-proved by one independent referee ("PROVED, WITH A NARROWER
   STATEMENT"); exact counts at the primes 7 to 37 never exceed it. In Lean for primes since TB.2 (contributed, compiled
   against Dan's pinned definitions). New to our record when written: earlier entries have lower bounds on the same tree
-  only (W1 of `PUSH24/III/NOTES.md`, C6E.1).
+  only (W1 of `PUSH24/III/NOTES.md`, C6E.1). Prior work outside the record (`L7/2026-12-22.md`): the per-level bijection step,
+  and for large primes p on the class r ≡ 2 (mod p) an asymptotic upper bound with about twice this exponent, are in the
+  proof of conjecture 11 (in Lean, 2026-12-02); the exact product over all residues, and TB.2's prime-power and every-base
+  forms, were not found there or elsewhere.
 - **Other bases:** the per-node step fails for some composite b (first at b = 10; among powers of two at b = 16), yet
   the bound holds for every prime power b = p^a, even with first factor b − p^⌊a/2⌋ − 1 (TB.2, written, checked twice), and
   for every base asymptotically, T_L ≤ b^L·e^(−c·b + O(1)) (TB.2). Open: the exact product bound for composite bases that

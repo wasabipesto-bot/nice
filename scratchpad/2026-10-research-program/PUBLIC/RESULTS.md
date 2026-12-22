@@ -1,4 +1,4 @@
-# Results in brief (state of 2026-12-21)
+# Results in brief (state of 2026-12-22)
 
 A *nice number* in base b is an n whose square and cube together use each base-b digit exactly once (69 in base 10).
 Part 1: the results here that address a problem posed in public by someone else. Part 2: one more, chosen by us.
@@ -41,12 +41,14 @@ and its few definitions; as far as we know, only AI agents have. The main theore
   rebuilt, and the statements audited, by AI agents that did not write them. A person needs to read the statement
   and about sixty lines of definitions. The written proof ([`C10U/PROOF.md`](C10U/PROOF.md), 15,400 words) had four
   AI readers and no known human one, one of them a model of another vendor as referee: no error or gap in the theorems.
-- **Not claimed.** Priority: AI searches (2026-12-09, 2026-12-11; no zbMATH, no MathSciNet) found no such theorem
+- **Not claimed.** Priority: AI searches (2026-12-09, 2026-12-11, 2026-12-22; no zbMATH, no MathSciNet) found no such theorem
   for deg P ≥ 3 in any base. The outside referee, on the earlier prime-power version: "only a qualified answer",
   and "the cited open-problem statement is historical, not evidence of current priority"; on the every-base text: "I
   would not certify the exact identification with their numbered Problem 2, or any priority claim, from the
-  material supplied". The inverse theorem for Weyl sums behind the proof is known in shape, without explicit
-  exponents (T. Tao, *254B Notes 1: Equidistribution of polynomial sequences in tori*, 2010, Exercise 21).
+  material supplied". The inverse theorem for Weyl sums behind the proof is known: in shape (T. Tao, *254B
+  Notes 1: Equidistribution of polynomial sequences in tori*, 2010, Exercise 21), and with explicit exponents but
+  N^ε losses and unspecified constants (R. C. Baker, *J. London Math. Soc.* 25 (1982), 25–34). Ours has explicit
+  constants and no ε-loss; we do not claim better exponents.
 - **Start.** [`LEANC/digitsum-exact/README.md`](LEANC/digitsum-exact/README.md), section "The two headline
   statements" (108 lines). Ten minutes: check that the Lean statement and definitions there say the above.
 
@@ -108,7 +110,7 @@ number of distinct values among the base-b digits of n² and n³.
 
 ### 4. Limit laws for the digits of n² and n³ together, in a large base
 
-- **Statement** (chosen because it concerns the digits of two polynomials jointly, apart from any conjecture,
+- **Statement** (chosen because it concerns the digits of two polynomials jointly
   and its core is in Lean). Let b ≥ 2^100, b mod 5 ≠ 1, n uniform on I_b, D(n) as in item 2. (i) **Lean:** for
   every t > 0, |D(n) − (1 − 1/e)b| ≤ t√b + 4000(⌊log₂ b⌋ + 1)² for all n ∈ I_b but a proportion ≤ 3/t².
   (ii) Written: sup_x |Pr(D(n) ≤ μ_b + xσ_b) − Φ(x)| ≤ 180·(ln b)^(2/3)·b^(−1/6), with μ_b = b(1 − (1 − 1/b)^b)
@@ -116,8 +118,12 @@ number of distinct values among the base-b digits of n² and n³.
   (iii) Written, by Lumen, as b → ∞ (b mod 5 ≠ 1, no explicit threshold): for a partition of the b digit values
   into intervals of sizes m_i ≥ b^0.999, Pr(for every i, exactly m_i of the b digits of n² and n³ fall in
   interval i) = (1 + o(1))·(b!/b^b)·∏ m_i^(m_i)/m_i!.
-- **Problem.** None posed that we found: no paper found (2026-12-06) on the digits of n² and n³ jointly, or on
-  the number of distinct digits of polynomial values in a growing base.
+- **Problem.** Stoyell's repository states the qualitative law of large numbers as a theorem with a written proof
+  (`attack/h4-typical-coverage/` there, 2026-11-30): the occupancy profile of a uniform root tends in probability
+  to Poisson(1), so D(n)/b → 1 − 1/e. It poses a local limit theorem for a typical (n², n³) as open. (i) is an
+  explicit, Lean-checked form of the consequence D(n)/b → 1 − 1/e; (ii) and (iii) go beyond that law; none of the
+  three is that local limit theorem. No paper on the digits of n² and n³ jointly, or on the number of distinct
+  digits of polynomial values in a growing base, was found (searches 2026-12-06, 2026-12-22).
 - **Checked.** (i) `Edge.LLN` ([`PUSH24/E/edge/`](PUSH24/E/edge/), which also proves `Edge.E1`, the joint
   equidistribution of prescribed middle digits of n² and n³); I_b and D are imported from Stoyell's package;
   rebuilt and audited by an AI agent that did not write it: no error, three gaps of wording. (ii)

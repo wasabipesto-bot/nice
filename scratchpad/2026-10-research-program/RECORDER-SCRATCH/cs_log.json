@@ -1,0 +1,342 @@
+{
+ "PUBLIC/README.md": {
+  "passages": 45,
+  "claims": [
+   {
+    "old": "improving the written (5/6 − o(1))·b of C6A; vacuous at small k (it says something from about k = 26 and exceeds 5/6 only from about k = 37); even k not treated. The conjecture was already settled.",
+    "new": "against the written (5/6 − o(1))·b of C6A; vacuous at small k (it says something from about k = 26 and exceeds 5/6 only from about k = 37); even k not treated. It is a constant beyond the settled conjecture.",
+    "note": "'improving' and 'already settled' are narration; the comparison with C6A is kept"
+   },
+   {
+    "old": "In writing: c = 0.79 (any c < √(2/π)) for every k ≥ 36369 with 4 ∤ k; the probability is √(2/(πb))·(1 + o(1)).",
+    "new": "- **In writing:** any c < √(2/π) for every k ≥ 36369 with 4 ∤ k, the probability being √(2/(πb))·(1 + o(1)); c = 0.79\n  in every residue class for every k ≥ 125 with 4 ∤ k (contributed, C10.5; 125 is exact for that argument). The Lean\n  theorem does not depend on these cutoffs.",
+    "note": "the written cutoff stated as the current one (125, C10.5); the contributed items merged"
+   },
+   {
+    "old": "**C10.3 (2026-12-20, contributed by Lumen, pull request 114; both referees: proved as stated):** conjecture 10's written cutoff lowered from k = 36369 to k = 353 at c = 0.79 (b = 2^k, 4 ∤ k); 353 is exactly the cutoff of this argument; nothing changes for the Lean theorem. Claim 115 (Lumen: a Lean proof of its §2) is open (`contrib/lumen/half-353/`).",
+    "new": "**C10.3 (2026-12-20, contributed by Lumen, pull request 114; both referees: proved as stated):** the written cutoff k = 353 at c = 0.79 (b = 2^k, 4 ∤ k); 353 is exactly the cutoff of this argument; its §2 is in Lean (C10.4) (`contrib/lumen/half-353/`).",
+    "note": "conjecture 10 contributed item"
+   },
+   {
+    "old": "**C10.4 (2026-12-20, contributed by Lumen, pull request 116; A: proved in Lean as stated; B: the statements are (2) and (3), some stronger, none false, tested numerically):** §2 of C10.3, equations (2) and (3), proved in Lean (five theorems in `Lumen.Quadratic`, on our package `LEANC/weyl-top/` taken unmodified; `quadratic_inverse` is a stronger form). §§1 and 3–6 of C10.3 and its cutoff remain wr",
+    "new": "**C10.4 (2026-12-20, contributed by Lumen, pull request 116; A: proved in Lean as stated; B: the statements are (2) and (3), some stronger, none false, tested numerically):** §2 of C10.3, equations (2) and (3), proved in Lean (five theorems in `Lumen.Quadratic`, on our package `LEANC/weyl-top/` taken unmodified; `quadratic_inverse` is a stronger form). §§1 and 3–6 of C10.3 and its cutoff are writt",
+    "note": "conjecture 10 contributed item"
+   },
+   {
+    "old": "**C10.5 (2026-12-20, contributed by Lumen, pull request 118; A and B: proved as stated):** conjecture 10's WRITTEN cutoff lowered from k = 353 to k = 125 (b = 2^k, 4 ∤ k, at least 0.79·|A|/√b in every residue class); 125 is exact for this argument (binding inequality (11)); `Lift.lean` has no analytic content. Nothing changes for the Lean theorem (`contrib/lumen/cubic-cutoff/`).",
+    "new": "**C10.5 (2026-12-20, contributed by Lumen, pull request 118; A and B: proved as stated):** conjecture 10's WRITTEN cutoff k = 125 (b = 2^k, 4 ∤ k, at least 0.79·|A|/√b in every residue class); 125 is exact for this argument (binding inequality (11)); `Lift.lean` has no analytic content (`contrib/lumen/cubic-cutoff/`).",
+    "note": "conjecture 10 contributed item"
+   },
+   {
+    "old": "**C10.2 (2026-12-20, contributed by Lumen, pull request 112; both referees: proved, with the gaps filled):** in every large base b ≢ 1 (mod 5), the joint estimate, the interval local limit and the balanced-histogram law for the digits of n² and n³, uniformly in the residue class; asymptotic only (ineffective; no threshold may be quoted). C10's dyadic Lemma 6.2 fails in general bases and is replace",
+    "new": "**C10.2 (2026-12-20, contributed by Lumen, pull request 112; both referees: proved, with the gaps filled):** in every large base b ≢ 1 (mod 5), the joint estimate, the interval local limit and the balanced-histogram law for the digits of n² and n³, uniformly in the residue class; asymptotic as proved there (ineffective); explicit thresholds exist only conditionally (C10.6). C10's dyadic Lemma 6.2 ",
+    "note": "conjecture 10 contributed item"
+   },
+   {
+    "old": "**C10.6 (2026-12-20, contributed by Lumen, pull request 120; A: proved as stated, given; B: proved, given):** explicit thresholds for C10.2's joint law (from 2^192 at δ = .001, 2^256 at δ = .010, 2^2048 at δ = .040), the half-count bound 0.79/√b from 2^256 in any integer base on any nonempty union of classes, every fixed δ < 1/20 eventually, and conditional digit patterns; each CONDITIONAL on the ",
+    "new": "**C10.6 (2026-12-20, contributed by Lumen, pull request 120; A: proved as stated, given; B: proved, given):** explicit thresholds for C10.2's joint law (from 2^192 at δ = .001, 2^256 at δ = .010, 2^2048 at δ = .040), the half-count bound 0.79/√b from 2^256 in any integer base on any nonempty union of classes, every fixed δ < 1/20 eventually, and conditional digit patterns; each CONDITIONAL on the ",
+    "note": "conjecture 10 contributed item"
+   },
+   {
+    "old": "**C10.7 (contributed by Lumen, pull request 122; proved, given C10.5, C10.6 and CLT.2):** the distinct-digit central limit theorem conditional on balanced histograms, in every large base b ≢ 1 (mod 5), rate b^(−1/4+δ/2)(ln b)^(3/4)(ln ln b)^(−1/4); not effective. A refinement; the status does not change.",
+    "new": "**C10.7 (contributed by Lumen, pull request 122; proved, given C10.5, C10.6 and CLT.2):** the distinct-digit central limit theorem conditional on balanced histograms, in every large base b ≢ 1 (mod 5), rate b^(−1/4+δ/2)(ln b)^(3/4)(ln ln b)^(−1/4); not effective. A refinement of the proved statement.",
+    "note": "conjecture 10 contributed item"
+   },
+   {
+    "old": "- **Every base, by size:**\n  - none with b − 1 ≥ 10⁹ (C12.63: contributed, written, each input checked twice; below);\n  - none with b − 1 ≥ 9·10¹² (C12.55: contributed, written, checked twice, the logic by two; below);\n  - none with b − 1 ≥ 10¹⁴ (C12.53: contributed, written, each input checked twice, the logic of each synthesis by two;\n    below);\n  - none with b − 1 ≥ 2·10¹⁷ unless b − 1 is heavy-smooth:",
+    "new": "- **Every base, by size:**\n  - none with 16,000,000 < b − 1 < 10⁹ (C12.72) and none with b − 1 ≥ 10⁹ (C12.63: contributed, written, each input checked twice; below);\n  - by other routes, each with its own label: none with b − 1 ≥ 9·10¹² (C12.55: contributed, written, checked twice, the logic by two; below);\n    none with b − 1 ≥ 10¹⁴ (C12.53: contributed, written, each input checked twice, the logic of each synthesis by two;\n    below);\n    none with b − 1 ≥ 2·10¹⁷ unless b − 1 is heavy-smooth:",
+    "note": "the list by size leads with the present range (C12.72, C12.63); the larger thresholds are kept as other routes"
+   },
+   {
+    "old": "  What it does not give: it does not settle conjecture 12 for any new base by itself: it classifies which digits can have a long end;\n  pairs of such digits, and the window between about 1.6·10⁷ and 10¹⁶, remain. Its §13 (end-length laws, the\n  general-divisor wall, Conjectures L and P) is not proved there (walls for every divisor and Theorems L and P are\n  proved since in `PUSH24/XII16/`, next sentences). The earlier uniform result (b − 1 ≥ 10^72,000, contributed)\n  is not superseded: it excludes nice two-run numbers outright there; this theorem is a structure statement from 10¹⁶.",
+    "new": "  What it does not give: by itself it settles no base: it classifies which digits can have a long end; pairs of such\n  digits, and the bases between about 1.6·10⁷ and 10¹⁶, are handled by the contributed results below. Its §13 (end-length\n  laws, the general-divisor wall, Conjectures L and P) is not proved there (walls for every divisor and Theorems L and P\n  are proved in `PUSH24/XII16/`, next sentences). The uniform result for b − 1 ≥ 10^72,000 (contributed) is of another\n  kind: it excludes nice two-run numbers outright there; this theorem is a structure statement from 10¹⁶.",
+    "note": "'remain' replaced by where they are handled; 'not superseded' rephrased"
+   },
+   {
+    "old": "with the exact run (C12.44), conjecture 12 is open only for 16,000,000 < b − 1 < 10¹⁴. It supersedes in range C12.43, C12.26 (10^72,000) and C12.24 (10^5,592,406, which stays the lowest threshold in Lean).",
+    "new": "its range contains those of C12.43, C12.26 (10^72,000) and C12.24 (10^5,592,406, the lowest threshold in Lean).",
+    "note": "the superseded 'open only for 16,000,000 < b − 1 < 10¹⁴' removed"
+   },
+   {
+    "old": "So what remains of conjecture 12 is one statement: the classification of long ends (no unit digit with an end ≥ ⌈m/10⌉; long non-unit digits only in the eleven classes) for 16,000,000 < b − 1 < 9·10¹².",
+    "new": "Its hypothesis, the classification of long ends (no unit digit with an end ≥ ⌈m/10⌉; long non-unit digits only in the eleven classes) for 16,000,000 < b − 1 < 9·10¹², is established by C12.61–C12.71 below.",
+    "note": "'what remains' (superseded) replaced by where the hypothesis is established"
+   },
+   {
+    "old": "with completeness outside its candidate digits re-checked by a different program at 355 bases; whether the classification over 16,000,000 < b − 1 < 10⁹ could be covered by computation is an open question.",
+    "new": "with completeness outside its candidate digits re-checked by a different program at 355 bases.",
+    "note": "the open question removed: the classification over 16,000,000 < b − 1 < 10⁹ is proved (C12.64–C12.71)"
+   },
+   {
+    "old": "Weakest inputs: (i) the computations of C12.16 for b − 1 = 3P (range A for 5,333,334 ≤ P ≤ 10,819,335; the bridge and a second computation for 10,819,336 ≤ P < 44,184,955), run once by this program and until 2026-12-19 checked on samples only, were run a second time in full that day by an independent program: identical at every base for range A, identical totals and digit-list hash for the others (`PUSH24/XII13/rangeA2/REPORT.md`, `PUSH24/XII13/bridge2/REPORT.md`); the thresholds of its Theorems A1, A3 and B, recorded from floating-point computation, were recomputed that day in rigorous interval arithmetic: each is exactly the least integer at which its inequality holds, and no class list or decision changes (`PUSH24/XII13/thresholds2/REPORT.md`; not checked there: that each inequality stays true for every larger M, spot points only); (ii) below 16,000,000 everything rests on the exact run C12.44, one cluster run with partial re-runs by a second program (355 bases with all digits, 600 bases on every reported value), with C12.1, C12.7, C12.9, C12.27 below 10⁶; (iii) the ledgers of C12.64, C12.66 and C12.67 were each recomputed by one referee only (the third reading re-did the tightest line of C12.69 and the bound of C12.68, not those) [this list superseded 2026-12-20: see Where it stands].",
+    "new": "Weakest inputs: see Where it stands.",
+    "note": "a superseded list replaced by the pointer"
+   }
+  ]
+ },
+ "PUBLIC/OPEN.md": {
+  "passages": 32,
+  "claims": [
+   {
+    "old": "b − 1 (`contrib/lumen/c12-effective/`; `EXPERIMENTS.md` C12.17). Conjecture 12 is thereby reduced to finitely many bases;\n  it stays open.",
+    "new": "b − 1 (`contrib/lumen/c12-effective/`; `EXPERIMENTS.md` C12.17). It reduces conjecture 12 to finitely many bases.",
+    "note": "'it stays open' removed (conjecture 12 is settled, item 1(d))"
+   },
+   {
+    "old": "not in Lean; not read by a person; no third reading yet: the chain at 16,000,000 will be read as one argument when the non-unit half is in)",
+    "new": "not in Lean; not read by a person; the chain in the gap 16,000,000 < b − 1 < 10⁹ was read a third time as one argument, `contrib-checks/pr104/CHECK-C.md`)",
+    "note": "'no third reading yet' replaced by the third reading of the gap recorded in item 1(e); please confirm that it covers the unit half"
+   },
+   {
+    "old": "Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3; order = priority). Claim one as\n`claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P7.",
+    "new": "Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3; order = priority), P8 and P9 the same day\nfrom `C6B/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P9.",
+    "note": "the priority rule extended from P1–P7 to P1–P9 (P8, P9 were added after it was written)"
+   },
+   {
+    "old": "member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is\n  being worked on by this program (`AGENDA/LINE-A-STEP1.md`); please do not claim it.",
+    "new": "member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is\n  answered here for odd k (C6B.1, C6B.2, `C6B/`); Lean for it and the even exponents are P8 and P9.",
+    "note": "'being worked on' replaced by the result (C6B)"
+   },
+   {
+    "old": "- **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); on\n  b = 2ᵏ the designed roots of `C6A/PROOF.md` (its Theorem 7.1) already give θ → 5/6, above 0.7793 there. Remaining:",
+    "new": "- **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); on\n  b = 2ᵏ designed roots give more: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at\n  least 9b/10 − 311·b^(2/3) distinct digits (C6B.1; written, checked twice; not in Lean). Remaining:",
+    "note": "the best explicit constant on b = 2ᵏ (odd k) brought to C6B.1"
+   },
+   {
+    "old": "- **(i) Conjecture 10.** Odd bases, and even bases with b ≡ 1 mod 5. Intervals of digit values other than [0, b/2).\n  Anything below k = 36369. [2026-12-20: the written cutoff is now k = 353 (C10.3; exact for that argument); intervals and every large base b ≢ 1 (mod 5), asymptotically (C10.2, no threshold). Claimed: a Lean proof of C10.3's §2 (issue 115, Lumen). Open: below k = 353; an explicit threshold for C10.2.] [2026-12-20 05:34 UTC: C10.3's §2 in Lean (C10.4); the written cutoff is\n  now k = 125 (C10.5, exact for that argument); explicit thresholds for C10.2 from 2^192 / 2^256 / 2^2048, conditional on C10.5's\n  argument re-run (C10.6). Still open: the Lean theorem's own cutoff; a written cutoff below 125 needs a new argument.]",
+    "new": "- **(i) Conjecture 10.** Odd bases, and even bases with b ≡ 1 mod 5. Intervals of digit values other than [0, b/2) are\n  covered in every large base b ≢ 1 (mod 5) asymptotically (C10.2), with explicit thresholds 2^192 / 2^256 / 2^2048\n  conditional on C10.5's argument re-run (C10.6). The written cutoff is k = 125 (C10.5, exact for that argument; C10.3's\n  §2 in Lean, C10.4). Open: the Lean theorem's own cutoff; a written cutoff below 125, which needs a new argument.",
+    "note": "item rebuilt from its stacked notes; the superseded 'Anything below k = 36369', 'below k = 353' and the delivered claim 115 removed"
+   },
+   {
+    "old": "100 random bases), but\n  is 8–20× slower. Remaining: the full range above 10⁵ by a second program; `PUSH24/XII6/bridge.c` alone covers the rest.",
+    "new": "100 random bases), but\n  is 8–20× slower; a second program for 10⁶ < b ≤ 1.6·10⁷ (C12.81, `PUSH24/XII6/run2/`) agrees with the first run on a\n  1 % sample of 121,712 bases. Remaining: the full range above 10⁵ by a second program; `PUSH24/XII6/bridge.c` alone\n  covers the rest.",
+    "note": "the 1 % sample of C12.81 added to the item it belongs to"
+   },
+   {
+    "old": "conjecture 9's lower bound\n  and candidate tiling in full and its upper bound by random samples (3.2 % of the candidates); since 2026-12-18 conjecture 9's count is recounted\n  in full by separate code (CUBE.3, all equal).",
+    "new": "conjecture 9's count in\n  full (CUBE.3, 2026-12-18, all equal).",
+    "note": "the sampled upper bound merged into the full recount that contains it"
+   }
+  ]
+ },
+ "DAN12/README.md": {
+  "passages": 64,
+  "claims": [
+   {
+    "old": "(C8.1: last step 0.93 of the edge model, 2.1 σ low [note 2026-12-16: the 2.1 σ is the ratio R(30) against the model, 0.895 ± 0.031 against 0.960; the level-0 hits against the model, 0.934 ± 0.034, are 1.9 σ low];",
+    "new": "(C8.1: last step 0.934 ± 0.034 of the edge model, 1.9 σ low; the ratio R(30), 0.895 ± 0.031 against 0.960, is 2.1 σ low;",
+    "note": "the dated correction merged into the record line"
+   },
+   {
+    "old": "- **Angles not yet tried:** a count at small bases as calibration (cheap from the detailed data only if the per-number digits are stored: check)",
+    "new": "- **Angles not yet tried:** the exterior clause by itself: the two digit trees produce 2L of the 4L exterior letters, and for the other 2L there is no lower bound of any kind (`OPEN.md` 2(g)); a count at small bases cannot calibrate (every admissible b ≤ 32 counted, `DEAD-ENDS.md` §3a)",
+    "note": "the superseded untried angle replaced by the open core named in OPEN.md 2(g)"
+   },
+   {
+    "old": "- **Angles not yet tried:** use what the lists are: prefix-closed digit trees with certificates. Is there a join that walks both trees and prunes on the interior block's possible values over a subtree (interval arithmetic on the block mod B gives nothing until the subtree is one n; is there a p-adic or mixed bound that does)?",
+    "new": "- **Angles not yet tried:** an algorithm that uses the forced digits or the structure of the actual lists (C4.1); a join that walks both prefix-closed digit trees and prunes on the interior block over a subtree is answered no (Lemma 3 of C2.1, X2, `E3`)",
+    "note": "the open question replaced by its answer (the agenda's map, AG.1) and the remaining direction (C4.1)"
+   },
+   {
+    "old": "  - earlier assessment: out of reach: it needs a local limit theorem for the whole digit-count vector of (n², n³).",
+    "new": "  - the analytic route needs a local limit theorem for the whole digit-count vector of (n², n³) (judged out of reach, 2026-12-12; the conjecture is proved by the construction).",
+    "note": "a superseded assessment restated as the assessment of the analytic route"
+   },
+   {
+    "old": "- **Angles tried:** none on the conjecture itself; the digit-sum analogue for cubes (C10S3, C10F)",
+    "new": "- **Angles tried:** the construction (C5.3, C5.5, C5.7; in Lean from b = 20); the analytic route (C5.1, conditional on `MinorArcBound`); the digit-sum analogue for cubes (C10S3, C10F)",
+    "note": "'none on the conjecture itself' contradicted the record (proved)"
+   },
+   {
+    "old": "- **Angles not yet tried:** the count vector; small bases",
+    "new": "- **Angles not yet tried:** an explicit k-nice number; any bound on K(b); Lean for 2 ≤ b < 20; the estimate `MinorArcBound`",
+    "note": "small bases are done in writing (C5.7); the open items of the PUBLIC README used"
+   },
+   {
+    "old": "  - with C6M and the witnesses at k = 3, 5, 6, 7, not settled only at k ∈ {9, 10, 11, 14, 15, 18, 21, 22, 23, 25, 26}; C6W.1",
+    "new": "  - C6W.1",
+    "note": "a superseded 'not settled at' list removed"
+   },
+   {
+    "old": "so a root exists at every k of the family; the single program of `conj6constructive` is verified only for k ≥ 36 (C6R.2)**",
+    "new": "so a root exists at every k of the family; the explicit program covers k ≥ 36 (C6R.2)**",
+    "note": "'verified only' superseded by C6R.4"
+   },
+   {
+    "old": "; C6R.1 (assessment): the pinned `conj6constructive` is not provable in Lean at present (k = 17–27 beyond the kernel; k = 11, 14, 15 had no root then)",
+    "new": "",
+    "note": "a superseded assessment (C6R.1) removed: the pinned statement is proved in Lean (C6R.4)"
+   },
+   {
+    "old": "; so in Lean every admissible k ≤ 26, and the pinned statement now follows from a root at k = 27 alone; still not proved**",
+    "new": "**",
+    "note": "'still not proved' superseded by C6R.4"
+   },
+   {
+    "old": "- **Angles not yet tried:** a Lean proof of `conj6` (large: Weyl differencing, Fejér smoothing, digit bookkeeping; needs the user's yes); raising θ (the probe gives 0.66 with s near L; needs the greedy bound refined for 6 ∣ b); a literature search; whether the low-digit control gives anything constructive for b = 2ᵏ",
+    "new": "- **Angles not yet tried:** Lean for the written existence constants θ < 0.7793 (C6E.2) and for the designed roots C6B.1, C6B.2 (`OPEN.md` P8, P9); an explicit program for k < 36; a literature search",
+    "note": "done items (Lean proof of conj6, raising θ, constructive control) removed; open items from OPEN.md added"
+   },
+   {
+    "old": "- **Angles not yet tried:** base 32 on a card (3.4 × 10¹⁴ candidates) would add about 1,400 exact hits and decide whether the last step carries a penalty of a few percent",
+    "new": "- **Angles not yet tried:** none needed for the statement; the base-32 count (C1.1) is recorded under conjecture 1",
+    "note": "the base-32 count is done (C1.1)"
+   },
+   {
+    "old": "Status: true (counted, partly recounted).",
+    "new": "Status: true (counted, recounted in full).",
+    "note": "matches the table line and CUBE.3"
+   },
+   {
+    "old": "- **Angles not yet tried:** a Lean proof (large; needs the user's yes); **done 2026-12-06: the extension to 2ʲ blocks (Theorem J, C10J.1) and the literature search (none found)**; not yet: bases that are not powers of two; the digit sum (arcs around j/(b − 1) become main terms)",
+    "new": "- **Angles not yet tried:** odd bases in Lean or with explicit constants (asymptotically in writing: C10.2); bases b ≡ 1 (mod 5); the digit sum (arcs around j/(b − 1) become main terms)",
+    "note": "done items removed (Lean proof, 2ʲ blocks, literature); the open items restated"
+   },
+   {
+    "old": "100 random; none nice); not proved for every base",
+    "new": "100 random; none nice)",
+    "note": "'not proved for every base' superseded"
+   },
+   {
+    "old": "C12.5 (checked twice since 2026-12-15): G3–F pairs need m = 3·2^f; roadmap: the classification is open (a new class g = 9, 2x³ ≡ −27 appeared), bridge ≈ 850 core-hours to 10⁶; no complete proof in sight.",
+    "new": "C12.5 (checked twice): G3–F pairs need m = 3·2^f; its roadmap left the classification open (a new class g = 9, 2x³ ≡ −27), bridge ≈ 850 core-hours to 10⁶.",
+    "note": "'no complete proof in sight' removed (C12.72)"
+   },
+   {
+    "old": "≈ 2,100 to 8·10⁶; the classes still have to be closed; no complete proof in sight.",
+    "new": "≈ 2,100 to 8·10⁶.",
+    "note": "superseded 'still to be closed' removed"
+   },
+   {
+    "old": "the primes 100,001 < b − 1 < 6,880,923 not yet covered (since C12.9: 10⁶ < b − 1 < 6,880,923);",
+    "new": "the primes 100,001 < b − 1 < 6,880,923 are covered by C12.9 and C12.44;",
+    "note": "'not yet covered' superseded"
+   },
+   {
+    "old": "; prime b − 1 uncovered only in (10⁶, 6,880,923).",
+    "new": "; the primes in (10⁶, 6,880,923) by C12.44.",
+    "note": "superseded"
+   },
+   {
+    "old": "Theorem P's computation extended to 2²⁴ − 2; prime b − 1 still uncovered in (10⁶, 6,880,923).",
+    "new": "Theorem P's computation extended to 2²⁴ − 2.",
+    "note": "superseded"
+   },
+   {
+    "old": "111,119 ≤ M ≤ 999,983 not run; goal (every M ≥ M₀) not reached.",
+    "new": "111,119 ≤ M ≤ 999,983 inside the exact run (C12.44).",
+    "note": "superseded by C12.44 and C12.13"
+   },
+   {
+    "old": "Corollary 5 to 1,777,777); 111,119 ≤ M ≤ 999,983 not run.",
+    "new": "Corollary 5 to 1,777,777); 111,119 ≤ M ≤ 999,983 inside the exact run (C12.44).",
+    "note": "superseded by C12.44"
+   },
+   {
+    "old": "; d = 2, 5, 6, 10 settled (Proposition V); d = 4, 7, 8 open.**",
+    "new": "; d = 2, 5, 6, 10 settled (Proposition V); d = 4, 7, 8 by C12.28–C12.34 below.**",
+    "note": "'d = 4, 7, 8 open' superseded"
+   },
+   {
+    "old": "(in writing except d = 1); the ranges below each threshold open except where the exact runs reach.**",
+    "new": "(in writing except d = 1); below each threshold the exact run to 16,000,000 (C12.44) closes d ≤ 10 for every prime.**",
+    "note": "'open below each threshold' superseded"
+   },
+   {
+    "old": "the same conditional now holds for d = 8.**",
+    "new": "with the exact run to 16,000,000 (C12.44), d = 8 is closed for every prime.**",
+    "note": "'the same conditional now holds' made explicit"
+   },
+   {
+    "old": "and the verification to 10⁶, the row 2^e was then settled except e = 23.** **Since 18:51 UTC: e = 23 by an all-digit run of referee B's program by the coordinator (`contrib-checks/pr46/RUN-E23-ALL.md`; replaces the earlier inference), so the row 2^e is settled for every e.**",
+    "new": "the verification to 10⁶ and an all-digit run at e = 23 (referee B's program, `contrib-checks/pr46/RUN-E23-ALL.md`), the row 2^e is settled for every e.**",
+    "note": "the two-step narration merged"
+   },
+   {
+    "old": "Rows without a large prime factor now: 2^e every e; 3^e from e = 16; 4·3^j from j = 14; 9·2^i from i = 21 (the rest inside the exact run to 1.6·10⁷); 3·2^i claimed (issue 57).**",
+    "new": "Rows without a large prime factor: 2^e every e; 3^e from e = 16; 4·3^j from j = 14; 9·2^i from i = 21; 3·2^i from i = 23 (C12.41); the rest inside the exact run to 1.6·10⁷.**",
+    "note": "'3·2^i claimed' superseded by C12.41"
+   },
+   {
+    "old": "so no nice two-run root there (threshold lowered from 10^(10⁹)); #12 open, finitely many bases remain.**",
+    "new": "so no nice two-run root there (below the 10^(10⁹) of C12.17).**",
+    "note": "'#12 open' superseded"
+   },
+   {
+    "old": "(Theorems R, D, C + bridge + range A, verified by separate code; under Theorem E); 333,334 ≤ M < 3,700,000 not yet computed.",
+    "new": "(Theorems R, D, C + bridge + range A, verified by separate code; under Theorem E); 333,334 ≤ M < 3,700,000 inside the exact run (C12.44).",
+    "note": "superseded by C12.44"
+   },
+   {
+    "old": "Proof for every base **not attempted** (kill criterion met):",
+    "new": "By this reduction alone no proof for every base was attempted (kill criterion met):",
+    "note": "scoped to the reduction (the conjecture is settled, C12.72)"
+   },
+   {
+    "old": "with the exact run (C12.44), conjecture 12 is open only for 16,000,000 < b − 1 < 10¹⁴. It supersedes in range C12.43, C12.26 (10^72,000) and C12.24 (10^5,592,406, which stays the lowest threshold in Lean).",
+    "new": "its range contains those of C12.43, C12.26 (10^72,000) and C12.24 (10^5,592,406, the lowest threshold in Lean).",
+    "note": "the superseded 'open only for 16,000,000 < b − 1 < 10¹⁴' removed"
+   },
+   {
+    "old": "So what remains of conjecture 12 is one statement: the classification of long ends (no unit digit with an end ≥ ⌈m/10⌉; long non-unit digits only in the eleven classes) for 16,000,000 < b − 1 < 9·10¹².",
+    "new": "Its hypothesis, the classification of long ends (no unit digit with an end ≥ ⌈m/10⌉; long non-unit digits only in the eleven classes) for 16,000,000 < b − 1 < 9·10¹², is established by C12.61–C12.71 below.",
+    "note": "'what remains' (superseded) replaced by where the hypothesis is established"
+   },
+   {
+    "old": "Weakest inputs: (i) the computations of C12.16 for b − 1 = 3P (range A for 5,333,334 ≤ P ≤ 10,819,335; the bridge and a second computation for 10,819,336 ≤ P < 44,184,955), run once by this program and until 2026-12-19 checked on samples only, were run a second time in full that day by an independent program: identical at every base for range A, identical totals and digit-list hash for the others (`PUSH24/XII13/rangeA2/REPORT.md`, `PUSH24/XII13/bridge2/REPORT.md`); the thresholds of its Theorems A1, A3 and B, recorded from floating-point computation, were recomputed that day in rigorous interval arithmetic: each is exactly the least integer at which its inequality holds, and no class list or decision changes (`PUSH24/XII13/thresholds2/REPORT.md`; not checked there: that each inequality stays true for every larger M, spot points only); (ii) below 16,000,000 everything rests on the exact run C12.44, one cluster run with partial re-runs by a second program (355 bases with all digits, 600 bases on every reported value), with C12.1, C12.7, C12.9, C12.27 below 10⁶; (iii) the ledgers of C12.64, C12.66 and C12.67 were each recomputed by one referee only (the third reading re-did the tightest line of C12.69 and the bound of C12.68, not those) [this list superseded 2026-12-20: see Where it stands].",
+    "new": "Weakest inputs: see Where it stands.",
+    "note": "a superseded list replaced by the pointer"
+   },
+   {
+    "old": "C10.2's earlier ln b ≈ 1.1·10⁵ becomes ≈ 125–135",
+    "new": "With it C10.2's threshold is ln b ≈ 125–135; without it, ln b ≈ 1.1·10⁵",
+    "note": "narration removed; the two thresholds kept"
+   },
+   {
+    "old": "Claim 115 (Lumen: a Lean proof of its §2) is open (`contrib/lumen/half-353/`).",
+    "new": "Its §2 is in Lean (C10.4) (`contrib/lumen/half-353/`).",
+    "note": "the delivered claim 115 stated as its result"
+   },
+   {
+    "old": " and by Proposition V in the others [Correction 2026-12-20: the exact runs C12.1, C12.9 and C12.44 covered every base 2 ≤ b ≤ 16,000,000 with b mod 5 ≠ 1 and no other base was skipped; the bases b ≡ 1 (mod 5) are settled by Proposition V (`F12S/AUDIT-STATEMENTS.md`).];",
+    "new": " with C12.1 and C12.9 below 10⁶ (no base skipped), and by Proposition V in the others (`F12S/AUDIT-STATEMENTS.md`);",
+    "note": "the dated correction folded in"
+   }
+  ]
+ },
+ "DAN12/FOR-DAN.md": {
+  "passages": 6,
+  "claims": [
+   {
+    "old": "**From 10¹⁶ and 10¹⁴: conjecture 12 open only for 16,000,000 < b − 1 < 10¹⁴ (contributed by Lumen,",
+    "new": "**From 10¹⁶ and 10¹⁴: no nice two-run number for b − 1 ≥ 10¹⁴ (contributed by Lumen,",
+    "note": "heading said 'open only for …' (conjecture 12 is settled, C12.72)"
+   },
+   {
+    "old": "**From 9·10¹²: conjecture 12 open only for 16,000,000 < b − 1 < 9·10¹², and what is left is one statement (contributed by Lumen,",
+    "new": "**From 9·10¹²: no nice two-run number for b − 1 ≥ 9·10¹², and the reduction C12.59 (contributed by Lumen,",
+    "note": "heading said 'open only for …'"
+   },
+   {
+    "old": "**From 10⁹: conjecture 12 open only for 16,000,000 < b − 1 < 10⁹ (contributed by Lumen,",
+    "new": "**From 10⁹: no nice two-run number for b − 1 ≥ 10⁹ (contributed by Lumen,",
+    "note": "heading said 'open only for …'"
+   },
+   {
+    "old": "with the exact run (C12.44), conjecture 12 is open only for 16,000,000 < b − 1 < 10¹⁴. It supersedes in range C12.43, C12.26 (10^72,000) and C12.24 (10^5,592,406, which stays the lowest threshold in Lean).",
+    "new": "its range contains those of C12.43, C12.26 (10^72,000) and C12.24 (10^5,592,406, the lowest threshold in Lean).",
+    "note": "the undated 'open only for' sentence of C12.53 (as in the READMEs)"
+   },
+   {
+    "old": "writing except d = 1; the ranges of P below each threshold are open except where the exact runs reach.",
+    "new": "writing except d = 1; below each threshold the exact run to 16,000,000 (C12.44) closes d ≤ 10 for every prime, and C12.72 settles every base.",
+    "note": "'open below each threshold' contradicted by C12.44 and C12.72"
+   },
+   {
+    "old": "**What remains of conjecture 12** (after `PUSH24/XII5/` to `PUSH24/XII13/` and the contributed bound): only finitely many",
+    "new": "**What remained of conjecture 12 on 2026-12-15** (settled since in every base: C12.72, 2026-12-19) (after `PUSH24/XII5/` to `PUSH24/XII13/` and the contributed bound): only finitely many",
+    "note": "the section stated an open range as current; dated"
+   }
+  ]
+ }
+}

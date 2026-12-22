@@ -13,7 +13,7 @@ process at a time); copies of every output in `C6B/part2-work/out/`, code in `C6
 | Lemma 7 (extents: every family's digits lie in an explicit arc; lanes in distinct periods; injectivity on whole thirds and halves) | **proved** for every member satisfying Part 1's (C), both ℓ₀, all phases |
 | Lemma 8(a) (A1 count: four exterior families pairwise disjoint, ≥ 4E − 54s − 2o − 3m − 3 distinct exterior digits) | **proved** under (Q0), (W0)–(W3), both ℓ₀ |
 | Lemma 8(b) (A2 count: D ≥ 9b/10 − 30b/m − (326/3)s − (6 + 9/(4(1 − τ)))m² − 14.5m + 2.6) | **proved** under (Q0), (V1)–(V3), (V5), ℓ₀ = 1, (a, c) = (⌊56p/180⌋, ⌊68p/180⌋) |
-| (Q) for the canonical member | **proved** for every odd k ≥ 31 (§9.1); **computed exactly** for odd 21 ≤ k ≤ 29 (A2: all hold; A1: hold from k = 25, fail at 21 and 23) and, as a cross-check, up to k = 2001 |
+| (Q) for the canonical member | **proved** for every odd k ≥ 31 (§9.1); **computed exactly** for odd 21 ≤ k ≤ 29 (A2: all hold; A1: hold from k = 25; at 21 and 23 the sufficient primed forms fail) and, as a cross-check, up to k = 2001 |
 | **Theorem A2**: canonical ℓ₀ = 1 member, every odd k ≥ 21: n ∈ I_b and **D(n) ≥ (9/10)b − 311·b^{2/3}** | **proved** (with Part 1) |
 | **Theorem A1**: canonical ℓ₀ = −1 member, every odd k ≥ 25: n ∈ I_b, **≥ (4/5)b − 281·b^{2/3} distinct exterior digits** | **proved** (with Part 1) |
 | Remark 9.3: A1 with error O(b^{1/2}) for a non-canonical j | proved by the same lemmas for all sufficiently large k (no k₀ computed; not part of the theorems) |
@@ -47,8 +47,8 @@ member when k ≥ 21) and Lemma 2 (n ∈ I_b under (C1), k ≥ 21).
   matter here.)
 - (I5) o ≤ 6b/m + V − 11/5 (L ≤ (b + 3)/5, o = L − 3 − E and (I1)).
 
-**Error terms.** κ₀ := (m − 1)(V + 2/3) − V/3 + C(m − 1, 2) ≤ (3/2)m², κ₂ := (m − 1)(m/2 − 1/3) − V/3 ≤ m²/2,
-κ₁ := (m − 1)(V + 4/3) − 2V/3 + (m − 1)(m − 2) ≤ 2m² (using 1 ≤ V ≤ m − 1).
+**Error terms.** η₀ := (m − 1)(V + 2/3) − V/3 + C(m − 1, 2) ≤ (3/2)m², η₂ := (m − 1)(m/2 − 1/3) − V/3 ≤ m²/2,
+η₁ := (m − 1)(V + 4/3) − 2V/3 + (m − 1)(m − 2) ≤ 2m² (using 1 ≤ V ≤ m − 1).
 
 ## 7. Extents (blueprint lemma 7)
 
@@ -58,9 +58,9 @@ member when k ≥ 21) and Lemma 2 (n ∈ I_b under (C1), k ≥ 21).
 |---|---|---|---|
 | S1 (square half 1) | 3 | 20U − 2s/9 − 2m/3 | 32U − 2s/9 − 2b/m |
 | S0 (square half 0) | 3 | 40U + 2s/9 | 52U + 2s/9 + m − 2b/m + 1/9 |
-| T0 (cube third 0) | 3 | a − λ₀⁻(s − 1) | a + 12U − 2b/m − s/3 + κ₀ + λ₀⁺(s − 1) + 1 |
-| T2 (cube third 2) | 3 | c − λ₂⁻(s − 1) | c + 12U − 2b/m − s/3 + κ₂ + λ₂⁺(s − 1) + 1 |
-| T1 (cube third 1) | 3 | d̃ − 24U + 4b/m + 2s/3 − κ₁ − λ₁⁻(s − 1) | d̃ + λ₁⁺(s − 1) + 1 |
+| T0 (cube third 0) | 3 | a − λ₀⁻(s − 1) | a + 12U − 2b/m − s/3 + η₀ + λ₀⁺(s − 1) + 1 |
+| T2 (cube third 2) | 3 | c − λ₂⁻(s − 1) | c + 12U − 2b/m − s/3 + η₂ + λ₂⁺(s − 1) + 1 |
+| T1 (cube third 1) | 3 | d̃ − 24U + 4b/m + 2s/3 − η₁ − λ₁⁻(s − 1) | d̃ + λ₁⁺(s − 1) + 1 |
 
 Then:
 (a) every digit of family F at a used position, reduced mod p, lies in the arc [α_F, β_F];
@@ -77,11 +77,11 @@ square half.
 = d + ρν − (r/3)(e₀ + e₂) − 2C(r, 2). So lane ρ of a third sits at ρν plus (for third 1) the integer multiple of ν in
 (I4): the three lanes have n ≡ ρ + const (mod 3), pairwise distinct. Inside a lane, 0 ≤ r ≤ m − 1 and 0 ≤ i ≤ s − 1.
 - Third 0: 0 ≤ (r/3)e₀ + C(r, 2) ≤ (m − 1)e₀/3 + C(m − 1, 2) ≤ (m − 1)(s + 3V + 2)/3 + C(m − 1, 2)
-  = (E − s)/3 + (m − 1)(V + 2/3) + C(m − 1, 2) = 12U − 2b/m − s/3 + κ₀ by (I1). Adding λ₀i ∈ [−λ₀⁻(s − 1), λ₀⁺(s − 1)]
+  = (E − s)/3 + (m − 1)(V + 2/3) + C(m − 1, 2) = 12U − 2b/m − s/3 + η₀ by (I1). Adding λ₀i ∈ [−λ₀⁻(s − 1), λ₀⁺(s − 1)]
   gives Ŷ₀ ∈ [α_T0, β_T0 − 1] + ρν. By Lemma 5(a) the digit is Y or Y + 1 with Y ≡ Ŷ (mod p), hence (a), (b).
-- Third 2: the same with e₂ ≤ s + 2: (m − 1)(s + 2)/3 + C(m − 1, 2) = 12U − 2b/m − s/3 + κ₂.
+- Third 2: the same with e₂ ≤ s + 2: (m − 1)(s + 2)/3 + C(m − 1, 2) = 12U − 2b/m − s/3 + η₂.
 - Third 1: 0 ≤ (r/3)(e₀ + e₂) + 2C(r, 2) ≤ (m − 1)(2s + 3V + 4)/3 + (m − 1)(m − 2) = 2(E − s)/3 + (m − 1)(V + 4/3) +
-  (m − 1)(m − 2) = 24U − 4b/m − 2V/3 − 2s/3 + (m − 1)(V + 4/3) + (m − 1)(m − 2) = 24U − 4b/m − 2s/3 + κ₁; with
+  (m − 1)(m − 2) = 24U − 4b/m − 2V/3 − 2s/3 + (m − 1)(V + 4/3) + (m − 1)(m − 2) = 24U − 4b/m − 2s/3 + η₁; with
   d ≡_ν d̃ and λ₁i ∈ [−λ₁⁻(s − 1), λ₁⁺(s − 1)] this is the T1 row.
 
 **Square halves** (§7.1). Lane ℓ ∈ {0, 1, 2} of a half is the set of blocks i = ℓ + 3u, 0 ≤ u < n_ℓ := ⌈(s − ℓ)/3⌉ ≤
@@ -124,18 +124,18 @@ Each of S0, S1, T0, T2 carries 3 lanes × 12U = 36U of digits, which is E up to 
 Used-position counts (Part 1's interface): |X₀| ≤ 27, |X₁| ≤ 18, |X₂| = 9, |Y₀| ≤ 12, |Y₁| = 6.
 
 **Conditions.**
-- (Q0) 4s + 2m² ≤ 30U and κ₁ + 10s/3 < 36U. *(Then every arc of Lemma 7 is shorter than ν.)*
+- (Q0) 4s + 2m² ≤ 30U and η₁ + 10s/3 < 36U. *(Then every arc of Lemma 7 is shorter than ν.)*
 - For A1 (phases a, c read as real numbers in [52U, 68U]):
   (W0) s ≥ (2o + 6)/m + 1;
   (W1) a − λ₀⁻(s − 1) > 52U + 2s/9 + m − 2b/m + 1/9 (β_S0 < α_T0);
   (W2) β_T0 < α_T2;
   (W3) β_T2 < α_S1 + ν = 80U − 2s/9 − 2m/3.
   For the theorem's phases a = ⌊53p/180⌋, c = ⌊67p/180⌋ and ℓ₀ = −1 these follow from
-  (W1′) 11s/9 + m + 2 ≤ U, (W2′) κ₀ + 2 ≤ 2U, (W3′) 8s/9 + κ₂ + m ≤ U
-  (since a ∈ (53U − 1, 53U], c ∈ (67U − 1, 67U]: β_T0 ≤ 65U − 2b/m − s/3 + κ₀ + 1 < 67U − 1 < c by (W2′);
-  β_T2 ≤ 79U − 2b/m + 2s/3 + κ₂ < 80U − 2s/9 − 2m/3 by (W3′); α_T0 ≥ 53U − s > 52U + 2s/9 + m + 1/9 by (W1′)).
+  (W1′) 11s/9 + m + 2 ≤ U, (W2′) η₀ + 2 ≤ 2U, (W3′) 8s/9 + η₂ + m ≤ U
+  (since a ∈ (53U − 1, 53U], c ∈ (67U − 1, 67U]: β_T0 ≤ 65U − 2b/m − s/3 + η₀ + 1 < 67U − 1 < c by (W2′);
+  β_T2 ≤ 79U − 2b/m + 2s/3 + η₂ < 80U − 2s/9 − 2m/3 by (W3′); α_T0 ≥ 53U − s > 52U + 2s/9 + m + 1/9 by (W1′)).
 - For A2 (ℓ₀ = 1, a = ⌊56p/180⌋, c = ⌊68p/180⌋):
-  (V1) 68s/9 + 3m + 1 ≤ 4U, (V2) 8s/3 + κ₂ + 1 ≤ 12U, (V3) 8s/9 + κ₀ + m + 1 ≤ 12U, (V5) 34s/9 + 4b/m ≤ 8U.
+  (V1) 68s/9 + 3m + 1 ≤ 4U, (V2) 8s/3 + η₂ + 1 ≤ 12U, (V3) 8s/9 + η₀ + m + 1 ≤ 12U, (V5) 34s/9 + 4b/m ≤ 8U.
 
 ### 8(a). A1: the four exterior families are pairwise disjoint
 
@@ -184,15 +184,15 @@ The middle third alone contributes at least ½E − 44s − 3b/m − (9/4)m²/(1
 digits of third 1 disjoint from the other four, constructed in step 3.
 
 *Step 1 (the arcs at these phases).* a ∈ (56U − 1, 56U], c ∈ (68U − 1, 68U]. Lemma 7 with λ₀ = 1, λ₂ = 3:
-α_T0 = a > 56U − 1, β_T0 ≤ 68U + 2s/3 + κ₀ − 2b/m; α_T2 = c > 68U − 1, β_T2 ≤ 80U + 8s/3 + κ₂ − 2b/m − 2. Modulo ν the
+α_T0 = a > 56U − 1, β_T0 ≤ 68U + 2s/3 + η₀ − 2b/m; α_T2 = c > 68U − 1, β_T2 ≤ 80U + 8s/3 + η₂ − 2b/m − 2. Modulo ν the
 cyclic order is T2 (≡ [8U − 1, 20U + …]), S1, S0, T0. Pairs: S1/S0 disjoint (β_S1 < 40U ≤ α_S0, and
 β_S0 < 80U − 2s/9 − 2m/3 = α_S1 + ν by (V1)); S0/T0 disjoint (β_S0 ≤ 52U + 2s/9 + m + 1/9 < 56U − 1 by (V1));
-T0/S1 disjoint (β_T0 < α_S1 + ν ⟸ 8s/9 + κ₀ + 2m/3 < 12U, (V3)); T2/S0 disjoint (β_T2 < α_S0 + ν = 100U + 2s/9 by (V2));
+T0/S1 disjoint (β_T0 < α_S1 + ν ⟸ 8s/9 + η₀ + 2m/3 < 12U, (V3)); T2/S0 disjoint (β_T2 < α_S0 + ν = 100U + 2s/9 by (V2));
 T0/T2 and T2/S1 may overlap:
-- T0 ∩ T2 ⊂ [c, β_T0], of length ≤ 2s/3 + κ₀ + 1 per period (−c < −68U + 1);
-- T2 ∩ S1 ⊂ [α_S1 + ν, β_T2], of length ≤ 26s/9 + κ₂ + 2m/3 − 2 per period.
+- T0 ∩ T2 ⊂ [c, β_T0], of length ≤ 2s/3 + η₀ + 1 per period (−c < −68U + 1);
+- T2 ∩ S1 ⊂ [α_S1 + ν, β_T2], of length ≤ 26s/9 + η₂ + 2m/3 − 2 per period.
 A digit set inside an arc of length ℓ (mod ν) has at most 3(ℓ + 1) + 1 elements (three periods; the digits 0 and p
-share a residue). So |𝐓₀ ∩ 𝐓₂| + |𝐓₂ ∩ 𝐒₁| ≤ 3(32s/9 + κ₀ + κ₂ + 2m/3 + 1) + 2 ≤ 32s/3 + 6m² + 2m + 5.
+share a residue). So |𝐓₀ ∩ 𝐓₂| + |𝐓₂ ∩ 𝐒₁| ≤ 3(32s/9 + η₀ + η₂ + 2m/3 + 1) + 2 ≤ 32s/3 + 6m² + 2m + 5.
 
 *Step 2 (the four).* As in 8(a) (Lemma 5(c) for third 0 with S = all its used positions):
 |𝐒₀| + |𝐒₁| + |𝐓₀| + |𝐓₂| ≥ s(m − 12) + s(m − 6) − 1 + s(m − 27) − (m − 2) + s(m − 9) − (m − 2) = 4E − 54s − 2m + 3,
@@ -224,8 +224,8 @@ Since s > F/m − 1 = (F − m)/m and F − m = (p/5)(1 − τ) by (I1), 81mU/s 
   **N\* := Σ_ρ N_ρ ≥ 18U − 44s − 6b/m − (9/4)m²/(1 − τ) − 4.5m − 1.5.**
 *They are new.* A counted position has Y ≡_ν a point of J₁ ∪ J₂ and digit Y or Y + 1, so its residue lies in
 [α₁, β₁ + 1] ∪ [α₂, β₂ + 1] (mod ν). These avoid every other arc: β_S1 = 32U − 2s/9 − 2b/m < α₁; β₁ + 1 < 40U + 2s/9 ≤
-α_S0; β_S0 < α₂; β₂ + 1 < 56U − 1 < α_T0; T0 modulo ν is [a − ν, β_T0 − ν] ⊂ [−4U − 1, 8U + 2s/3 + κ₀] with
-8U + 2s/3 + κ₀ < 32U by (V3); T2 modulo ν is [c − ν, β_T2 − ν] ⊂ [8U − 1, 20U + 8s/3 + κ₂] with 20U + 8s/3 + κ₂ < 32U by
+α_S0; β_S0 < α₂; β₂ + 1 < 56U − 1 < α_T0; T0 modulo ν is [a − ν, β_T0 − ν] ⊂ [−4U − 1, 8U + 2s/3 + η₀] with
+8U + 2s/3 + η₀ < 32U by (V3); T2 modulo ν is [c − ν, β_T2 − ν] ⊂ [8U − 1, 20U + 8s/3 + η₂] with 20U + 8s/3 + η₂ < 32U by
 (V2) and its next copy starts at 68U − 1 > β₂ + 1. *They are distinct.* Y is injective on third 1 (Lemma 7(c)), so
 Lemma 5(c) (θ_max − θ_min ≤ 2(m − 1)) gives at least N\* − (2m − 3) distinct digits: this is 𝐓₁\*.
 
@@ -240,15 +240,14 @@ D(n) ≥ (4E − 54s − 2m + 3) − (32s/3 + 6m² + 2m + 5) + (18U − 44s − 
 |---|---|---|---|---|---|
 | A2: S1 | 3 | 20U − 2s/9 − 2m/3 | 32U − 2s/9 − 2b/m | s(m − 6) − 1 | 7, 8(b) |
 | A2: S0 | 3 | 40U + 2s/9 | 52U + 2s/9 + m − 2b/m + 1/9 | s(m − 12) | |
-| A2: T0 | 3 | a ∈ (56U − 1, 56U] | ≤ 68U + 2s/3 + κ₀ − 2b/m | s(m − 27) − (m − 2) | |
-| A2: T2 | 3 | c ∈ (68U − 1, 68U] | ≤ 80U + 8s/3 + κ₂ − 2b/m − 2 | s(m − 9) − (m − 2) | |
-| A2: T1 (all) | 3 | ≥ 32U − 10s/3 − κ₁ + 4b/m | ≤ 56U + V²/3 − 2s + 2 | (not used) | |
+| A2: T0 | 3 | a ∈ (56U − 1, 56U] | ≤ 68U + 2s/3 + η₀ − 2b/m | s(m − 27) − (m − 2) | |
+| A2: T2 | 3 | c ∈ (68U − 1, 68U] | ≤ 80U + 8s/3 + η₂ − 2b/m − 2 | s(m − 9) − (m − 2) | |
 | A2: T1 in J₁ ∪ J₂ | 3 | J₁ = [32U + 4b/m + 2, 40U + 2s/9 − 2] | J₂ = [52U + 2s/9 + m + 1, 56U − 10s/3 − 2m − 4] | N\* − 2m + 3 | 8(b) step 3 |
 | A1: S1, S0 | 3 each | as above | as above | as above | 8(a) |
-| A1: T0 (ℓ₀ = −1) | 3 | a − s + 1, a ∈ (53U − 1, 53U] | a + 12U − 2b/m − s/3 + κ₀ + 1 | s₀(m − 27) − (m − 2) (exterior blocks) | |
-| A1: T2 (ℓ₀ = −1) | 3 | c ∈ (67U − 1, 67U] | c + 12U − 2b/m + 2s/3 + κ₂ | s(m − 9) − (m − 2) | |
+| A1: T0 (ℓ₀ = −1) | 3 | a − s + 1, a ∈ (53U − 1, 53U] | a + 12U − 2b/m − s/3 + η₀ + 1 | s₀(m − 27) − (m − 2) (exterior blocks) | |
+| A1: T2 (ℓ₀ = −1) | 3 | c ∈ (67U − 1, 67U] | c + 12U − 2b/m + 2s/3 + η₂ | s(m − 9) − (m − 2) | |
 
-Overlaps counted (A2): T0 ∩ T2 ≤ 3(2s/3 + κ₀ + 2) + 1, T2 ∩ S1 ≤ 3(26s/9 + κ₂ + 2m/3 − 1) + 1; every other pair of
+Overlaps counted (A2): T0 ∩ T2 ≤ 3(2s/3 + η₀ + 2) + 1, T2 ∩ S1 ≤ 3(26s/9 + η₂ + 2m/3 − 1) + 1; every other pair of
 S0, S1, T0, T2, and T1-in-J against all four, is empty. A1: all six pairs empty.
 
 ## 9. The theorems
@@ -257,16 +256,16 @@ S0, S1, T0, T2, and T1-in-J against all four, is empty. A1: all six pairs empty.
 
 **Lemma 9.1.** For the canonical member (Part 1 §1) and every odd k ≥ 31, (Q0), (W0), (W1′)–(W3′), (V1)–(V3), (V5)
 hold. For odd 21 ≤ k ≤ 29 they were evaluated exactly (`qcheck.py`): (Q0), (V1)–(V3), (V5) hold at k = 21, 23, 25, 27,
-29; (W0)–(W3′) hold at k = 25, 27, 29 and fail at k = 21 ((W2′), (W3′)) and k = 23 ((W3′)).
+29; (W0)–(W3′) hold at k = 25, 27, 29; at k = 21 and 23 only the sufficient primed forms fail ((W2′), (W3′) at k = 21, (W3′) at k = 23).
 
 *Proof for k ≥ 31.* Put B = B₃ = b^{1/3} ≥ 2^{31/3} > 1290. Part 1 Lemma 1(viii): B/6 ≤ m < 8B/3, s ≤ b/(5m) ≤ (6/5)B²,
-b/m ≤ 6B², and κ₀ ≤ (3/2)m² < (32/3)B², κ₂ < (32/9)B², κ₁ < (128/9)B²; 180U = B³ − 1.
-(Q0) 4s + 2m² < 19.1B² ≤ (B³ − 1)/6 and κ₁ + 10s/3 < 18.3B² < (B³ − 1)/5;
+b/m ≤ 6B², and η₀ ≤ (3/2)m² < (32/3)B², η₂ < (32/9)B², η₁ < (128/9)B²; 180U = B³ − 1.
+(Q0) 4s + 2m² < 19.1B² ≤ (B³ − 1)/6 and η₁ + 10s/3 < 18.3B² < (B³ − 1)/5;
 (W1′) 11s/9 + m + 2 < 1.47B² + 2.7B + 2 ≤ (B³ − 1)/180 (needs B ≥ 268);
-(W2′) κ₀ + 2 < 10.67B² + 2 ≤ (B³ − 1)/90 (needs B ≥ 961);
-(W3′) 8s/9 + κ₂ + m < 4.63B² + 2.7B ≤ (B³ − 1)/180 (needs B ≥ 836);
+(W2′) η₀ + 2 < 10.67B² + 2 ≤ (B³ − 1)/90 (needs B ≥ 961);
+(W3′) 8s/9 + η₂ + m < 4.63B² + 2.7B ≤ (B³ − 1)/180 (needs B ≥ 836);
 (V1) 68s/9 + 3m + 1 < 9.07B² + 8B + 1 ≤ (B³ − 1)/45 (needs B ≥ 410);
-(V2) 8s/3 + κ₂ + 1 < 6.8B² ≤ (B³ − 1)/15; (V3) 8s/9 + κ₀ + m + 1 < 11.8B² ≤ (B³ − 1)/15;
+(V2) 8s/3 + η₂ + 1 < 6.8B² ≤ (B³ − 1)/15; (V3) 8s/9 + η₀ + m + 1 < 11.8B² ≤ (B³ − 1)/15;
 (V5) 34s/9 + 4b/m < 28.6B² ≤ 2(B³ − 1)/45 (needs B ≥ 644);
 (W0) by (I5) and Part 1, (2o + 6)/m + 1 < 12b/m² + 3 + 6/m and s > F/m − 1 = p/(5m) − 6b/m² − 1, so (W0) ⟸
 pm ≥ 90b + 25m, true for m ≥ 91 (m ≥ B/6 > 215). ∎
@@ -308,8 +307,8 @@ operations, polynomial in b.
 
 **Remark 9.3 (A1 with error O(b^{1/2}) for all sufficiently large odd k, no k₀ computed; not part of the theorems).** Lemma 8(a) does not lose m², which only
 enters (W2), (W3). Take instead of the canonical j the j ∈ 𝒥₆(k) with b/614400 ≤ m² < b/2400 (one per residue class of
-j mod 4, since the window has ratio 256 = 16²). Then (C) holds (as in Part 1 Lemma 1(viii)), κ₀ ≤ 1.5m² < b/1600 < 2U − 2,
-8s/9 + κ₂ + m < U, 11s/9 + m + 2 < U, (Q0) and (W0) hold for all sufficiently large odd k (each is an inequality c·b^{θ} ≤ b/180 with θ < 1; no k₀ was computed), and Lemma 8(a)
+j mod 4, since the window has ratio 256 = 16²). Then (C) holds (as in Part 1 Lemma 1(viii)), η₀ ≤ 1.5m² < b/1600 < 2U − 2,
+8s/9 + η₂ + m < U, 11s/9 + m + 2 < U, (Q0) and (W0) hold for all sufficiently large odd k (each is an inequality c·b^{θ} ≤ b/180 with θ < 1; no k₀ was computed), and Lemma 8(a)
 gives at least (4/5)b − 46.8b/m − 9m ≥ (4/5)b − 36,700·b^{1/2} distinct exterior digits. (For A2 no such gain: the m² of Step 3 is
 in the count.) Not checked numerically; the j = 9 member at k = 29 (m² = b/82) is outside this window and fails (W2′).
 
@@ -370,7 +369,7 @@ J₁ ∪ J₂ meet none of the four families (`T1J_meeting_four = 0`), and are a
 **Bounds against exact counts** (exact D and exact exterior from `AGENDA/line-a-test/RESULT.md`, big integers; G and
 G_ext = formula sets, which equal the true digits at used positions there and are ≤ the exact counts):
 
-| member | A2 bound, Lemma 8(b) (exact κ / b-form) | formula G | exact D |
+| member | A2 bound, Lemma 8(b) (exact η / b-form) | formula G | exact D |
 |---|---|---|---|
 | S25j5 c (k = 25) | 20,495,176 / 19,977,578 (0.611b / 0.595b) | 22,841,216 (0.681b) | 23,675,869 (0.706b) |
 | S27 c (k = 27) | 100,505,057 / 99,078,819 (0.749b / 0.738b) | 104,601,043 (0.779b) | 106,686,465 (0.795b) |

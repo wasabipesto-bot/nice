@@ -1,0 +1,581 @@
+I think there is a positive result on the exact-counting side. The key is that **one can make a local linearization of the powers exact, including its carries, without enumerating the exceptional inputs of the linearization**.
+
+This gives a power saving which, unlike the saving in P7 as stated, does not deteriorate with the number of digit tests. The tradeoff is a restriction on their positions. There is also a weaker extension that reaches the bottom of the cube's middle third.
+
+I would pursue this before pursuing an existence argument.
+
+## 1. Exact counting of a growing number of middle-digit tests
+
+Write \(H=b^L\). Thus \(H=N_b^{1+o(1)}\) along the nonempty bases.
+
+**Theorem 1 (proved below).** Fix \(0<\alpha\leq 1\). Select any \(k\leq \lfloor\sqrt b\rfloor\) digit positions, subject to the following restrictions:
+
+- Square positions \(p\geq \alpha L\).
+- Cube positions \(q\geq (1+\alpha)L\).
+
+The positions need not be consecutive or equally spaced. Square and cube tests can be mixed arbitrarily.
+
+Given an interval \(J\subseteq[0,H)\) of integers, the **exact joint histogram** of these \(k\) digits, over \(n\in J\), can be computed deterministically in
+
+\[
+\boxed{\left(1+|J|H^{-\alpha/3}\right)H^{o(1)}}
+\]
+
+bit operations, including the cost of producing the histogram.
+
+The same holds with \(J\) intersected with \(I_b\) or \(A_b\).
+
+In particular, this permits arbitrary predicates on the selected digits, not just prescribed values or products of independent tests.
+
+For a rectangle \(x\in X,\ y\in Y,\ n=xB+y\), where \(Y\) is an interval and \(X\) can even be an arbitrary list, the bound is
+
+\[
+\boxed{|X|\left(1+|Y|H^{-\alpha/3}\right)H^{o(1)}.}
+\]
+
+Here and below I am counting bit operations on integers of polynomially many bits in \(b\).
+
+### Some concrete consequences
+
+Over the full root interval:
+
+| Positions allowed | Number of tests | Exact counting time |
+|---|---:|---:|
+| Square \(p\geq L/2\), cube \(q\geq 3L/2\) | \(\lfloor\sqrt b\rfloor\) | \(H^{5/6+o(1)}\) |
+| Square \(p\geq 2L/3\), cube \(q\geq 5L/3\) | \(\lfloor\sqrt b\rfloor\) | \(H^{7/9+o(1)}\) |
+| Square \(p\geq 0.9L\), cube \(q\geq 1.9L\) | \(\lfloor\sqrt b\rfloor\) | \(H^{0.7+o(1)}\) |
+
+For example, one gets the exact count of
+
+\[
+\#\{n\in A_b:\ d_p(n^2)=d_q(n^3)\}
+\]
+
+in the indicated time. More substantially, one gets the exact count where any \(\lfloor\log b\rfloor\) selected square and cube digits are pairwise distinct, or avoid an arbitrary specified set of labels, with **the very same exponent**.
+
+The distinction from P7 is important: the saving here is independent of \(k\), even for growing \(k\). The constants implicit in the subpower factor are another matter; I would not expect the algorithm as given to be competitive at base 64.
+
+---
+
+## 2. The first lemma: exact linearization by collinearity
+
+This is the elementary part of the argument, and I think it is the most useful thing in this answer.
+
+**Lemma (proved).** Let \(F(u)\) be a rational polynomial of degree at most three, evaluated at integers \(0\leq u<T\). Suppose \(G(u)\) is rational affine and
+
+\[
+G(u)\leq F(u)\leq G(u)+E,\qquad TE<1.
+\]
+
+Then one can partition \([0,T)\cap\mathbb Z\) into at most four intervals such that, on each interval, either
+
+\[
+\lfloor F(u)\rfloor=\lfloor G(u)\rfloor
+\]
+
+throughout, or
+
+\[
+\lfloor F(u)\rfloor=\lfloor G(u)+E\rfloor
+\]
+
+throughout.
+
+The partition and the choice on each interval can be found in time polynomial in the bit lengths of the input, including \(\log T\).
+
+If \(F\) is convex, three intervals suffice.
+
+### Proof
+
+Consider the potentially dangerous integer points
+
+\[
+S=\{(u,z)\in\mathbb Z^2:
+0\leq u<T,\quad G(u)\leq z\leq G(u)+E\}.
+\]
+
+These are precisely the places where the lower and upper affine approximations could disagree after flooring, apart from harmless equalities at the lower boundary.
+
+**All points of \(S\) are collinear.**
+
+Indeed, if three of them were noncollinear, their triangle would have area at least \(1/2\), since its vertices are integer points.
+
+But subtracting \(G(u)\) from the vertical coordinate is an area-preserving affine transformation. The transformed points lie in a rectangle of width \(T-1\) and height \(E\). Any triangle in that rectangle has area at most
+
+\[
+\frac{(T-1)E}{2}<\frac12.
+\]
+
+This is a contradiction.
+
+Now find the leftmost and rightmost points in \(S\). This is just optimization over a two-dimensional rational polytope with integer variables. Fixed-dimensional integer programming suffices, or one can implement this particular problem with floor sums and binary search.
+
+If \(S\) is empty, use \(G\) everywhere.
+
+Otherwise let \(h(u)\) be the line through the two extreme points. If there is just one point, use a horizontal line through it.
+
+For every integer \(u\):
+
+- If there is no point of \(S\) over \(u\), both affine approximations give the right floor.
+- If there is such a point, its integer ordinate is \(h(u)\), and the right choice of approximation is determined by whether \(F(u)\geq h(u)\).
+
+Consequently, partition the interval according to the sign of
+
+\[
+F(u)-h(u).
+\]
+
+This is a polynomial of degree at most three. Its sign requires at most four intervals, computable by fixed-degree real-root isolation and integer comparisons. Convexity reduces the number to three.
+
+That proves the lemma.
+
+### Why I think this lemma matters
+
+The usual approximate-linearization argument would count or enumerate the inputs near an integer boundary. It would then need an exponential-sum estimate or some control on exceptional residues.
+
+Here the boundary set can actually contain a large fraction of the inputs. That does not matter. Its integer points are on a single line, so the correction of **all** their carries is a constant-complexity operation.
+
+In particular, a resonance is not an exceptional case that requires a separate estimate.
+
+---
+
+## 3. Applying the lemma to both powers
+
+**Proof of Theorem 1, geometric part.**
+
+Let \(p_0\) be the lowest selected square position and \(q_0\) the lowest selected cube position. Omit a power if it has no tests.
+
+Break \(J\) into intervals of length
+
+\[
+T=\left\lfloor \frac{H^{\alpha/3}}{2}\right\rfloor.
+\]
+
+On one such interval write \(n=a+u\), \(0\leq u<T\).
+
+For the square use
+
+\[
+F_2(u)=\frac{(a+u)^2}{b^{p_0}},
+\qquad
+G_2(u)=\frac{a^2+2au}{b^{p_0}}.
+\]
+
+The error is nonnegative and bounded by
+
+\[
+E_2=\frac{T^2}{b^{p_0}}\leq T^2H^{-\alpha}.
+\]
+
+For the cube use
+
+\[
+F_3(u)=\frac{(a+u)^3}{b^{q_0}},
+\qquad
+G_3(u)=\frac{a^3+3a^2u}{b^{q_0}}.
+\]
+
+The error is nonnegative and bounded by
+
+\[
+E_3=\frac{3HT^2}{b^{q_0}}\leq 3T^2H^{-\alpha}.
+\]
+
+In both cases \(TE_e<1\).
+
+Apply the lemma separately to the two powers and refine their partitions. This gives at most five intervals on which the following identities hold **exactly**:
+
+\[
+\begin{aligned}
+\left\lfloor\frac{n^2}{b^{p_0}}\right\rfloor
+ &=\lfloor A_2+C_2u\rfloor,\\
+\left\lfloor\frac{n^3}{b^{q_0}}\right\rfloor
+ &=\lfloor A_3+C_3u\rfloor.
+\end{aligned}
+\]
+
+The coefficients are rational and explicitly computable.
+
+Now comes the useful consequence of linearizing at the *lowest* selected position. For every \(j\geq0\),
+
+\[
+d_{p_0+j}(n^2)
+=
+\left\lfloor\frac{A_2+C_2u}{b^j}\right\rfloor\bmod b,
+\]
+
+and likewise for the cube.
+
+Thus **all higher digits have been simultaneously linearized**, not just the particular digit at which the error was controlled.
+
+There is no additional approximation error for each additional test.
+
+---
+
+## 4. Exact counting after linearization
+
+This part uses standard lattice-point counting, rather than a new number-theoretic estimate.
+
+Fix a word of \(k\) requested digit values \(d_1,\ldots,d_k\).
+
+Each constraint after linearization has the form
+
+\[
+\left\lfloor \frac{A+Cu}{b^j}\right\rfloor\bmod b=d_i.
+\]
+
+Equivalently, there exists an integer \(z_i\) such that
+
+\[
+b^{j+1}z_i+d_i b^j
+\ \leq\ A+Cu\
+< b^{j+1}z_i+(d_i+1)b^j.
+\]
+
+Introduce one integer variable \(z_i\) per constraint.
+
+Together with the interval constraint on \(u\), these inequalities define a rational polytope in dimension \(k+1\). Each admissible \(u\) has **exactly one** corresponding vector \((z_1,\ldots,z_k)\).
+
+So the problem has become exact integer-point counting in a particularly simple polytope: a sheared box.
+
+Strict inequalities are not an issue. Clear the denominators, then shift the strict bounds by one integer unit.
+
+### The growing-dimension calculation
+
+**Claim (proved using standard Barvinok decomposition).** For these polytopes, the counting cost is \(H^{o(1)}\) uniformly for \(k\leq\sqrt b\).
+
+It is worth checking this explicitly rather than invoking a fixed-dimension theorem with an unspecified dependence on dimension.
+
+Put \(d=k+1\). The polytope is a parallelotope, with at most \(2^d\) vertices and simplicial tangent cones. The input coefficients have \(O(\log H)\) bits.
+
+Here is the standard signed-cone complexity calculation:
+
+- For a simplicial integer cone of determinant \(D\), lattice reduction supplies a decomposition into at most \(d\) signed simplicial cones with determinants at most
+  \[
+  2^{(d-1)/2}D^{1-1/d}.
+  \]
+- Stop the decomposition when \(D\leq 2^{d^2}\). Until then, each step reduces the logarithm of the determinant by a factor at most \(1-1/(2d)\).
+- The initial logarithmic determinants are polynomial in \(d,\log H\).
+- Thus the depth is \(O(d\log(d\log H))\), and the leaf count per vertex is at most
+  \[
+  \exp\big(O(d\log(d+1)\log(d\log H))\big).
+  \]
+- At each leaf one may simply enumerate the fundamental parallelepiped, costing at most \(2^{d^2}\) times polynomial factors.
+
+One can use the usual generic infinitesimal translation to avoid lower-dimensional boundary terms, after moving the original facets slightly so that no original lattice-point decision changes. The generating functions are evaluated at one by the standard univariate Laurent-series specialization. The coefficient bit lengths throughout the cone decomposition remain polynomial in the dimension, input bit length and decomposition depth.
+
+This gives the sufficient, slightly wasteful bound
+
+\[
+\exp\left(
+O\left(d^2+d\log(d+1)\log(d\log H)\right)
+\right)\operatorname{poly}(d,\log H).
+\]
+
+In our regime \(\log H=\Theta(b\log b)\). For \(d\leq\sqrt b+1\), the logarithm of the displayed running time is
+
+\[
+O(b+\sqrt b\,(\log b)^2)=o(\log H).
+\]
+
+So each requested word costs \(H^{o(1)}\).
+
+Even computing all \(b^k\) words preserves this bound, since
+
+\[
+b^{\sqrt b}=H^{o(1)}.
+\]
+
+There are \(O(1+|J|/T)\) blocks and a constant number of affine pieces per block. This proves the theorem.
+
+To impose \(A_b\), intersect first with the root interval and then substitute \(n=r+(b-1)v\) on each affine piece for each allowed residue \(r\). The additional factor of at most \(b-1\) is harmless.
+
+For a rectangle, apply the interval algorithm on each row.
+
+**End of proof.**
+
+### A small further consequence
+
+A prescribed *consecutive word* of digits, however long, takes just **one** extra integer variable: replace the modulus \(b\) in the digit test by the appropriate power of \(b\).
+
+So the same method accommodates a growing number of isolated label tests together with a bounded number of prescribed long words, provided their lowest positions obey the same restrictions.
+
+It does not accommodate an arbitrary long distinctness predicate at this cost.
+
+---
+
+## 5. Reaching the bottom of the cube's middle third
+
+The restriction \(q\geq(1+\alpha)L\) is real for the preceding proof. At \(q=L\), the quadratic term of the normalized cube has order-one coefficient. Simple tangent linearization does not work.
+
+There is, however, a way of combining the collinearity lemma with a classical small-fractional-parts theorem.
+
+**Theorem 2 (proved, using Heilbronn's theorem).** Fix \(0<\alpha\leq1\), and fix a cube position \(q_*\geq\alpha L\). In addition to the positions permitted by Theorem 1, allow arbitrary cube tests in the band
+
+\[
+q_*\leq q<q_*+\alpha L/100.
+\]
+
+Keep the same total limit \(k\leq\sqrt b\).
+
+The full joint histogram over \(I_b\) or \(A_b\) can be computed in
+
+\[
+\boxed{H^{1-\alpha/100+o(1)}}.
+\]
+
+In particular, taking \(\alpha=1/2\) and \(q_*=L\) permits simultaneously:
+
+- Arbitrarily selected square positions above \(L/2\).
+- Arbitrarily selected cube positions in the first \(L/200\) positions of the middle third.
+- Arbitrarily selected cube positions in the upper half of the middle third.
+
+The fixed saving \(1/200\) here is deliberately conservative. The point is that it is independent of the number of tests.
+
+### Proof
+
+Use the following classical consequence of Heilbronn's theorem on small fractional parts of quadratic sequences: for every real \(\beta\) and sufficiently large \(W\), there is \(1\leq t\leq W\) with
+
+\[
+\|\beta t^2\|\ll W^{-1/3}.
+\]
+
+The classical theorem gives a stronger exponent than needed here.
+
+Write \(h\) for the width of the additional band, rounded down, so \(b^h\leq H^{\alpha/100}\).
+
+First split into the same coarse blocks \(n=a+u\) of length \(T\asymp H^{\alpha/3}\) as in Theorem 1. Handle the square and the high cube positions by the exact affine partitions already proved.
+
+Within one such block, take
+
+\[
+W=\lfloor H^{\alpha/5}\rfloor,\qquad
+R=\lfloor H^{\alpha/100}\rfloor.
+\]
+
+Apply the small-fractional-parts theorem to
+
+\[
+\beta=\frac{3a}{b^{q_*+h}}.
+\]
+
+It supplies \(1\leq t\leq W\) and an integer \(z\) such that
+
+\[
+\left|\frac{3at^2}{b^{q_*}}-zb^h\right|
+\ll H^{\alpha/100-\alpha/15}.
+\]
+
+We can find \(t\) by brute force in \(W\) operations up to polynomial bit factors; there is no need for an efficient constructive version of Heilbronn's theorem.
+
+Split each affine interval into progressions of step \(t\), and then into chunks of at most \(R\) terms. Write a chunk as
+
+\[
+n=a+r+tv,\qquad 0\leq v<R,\quad 0\leq r<T.
+\]
+
+For the extra cube band consider
+
+\[
+F(v)=\frac{(a+r+tv)^3}{b^{q_*}}-zb^h v^2.
+\]
+
+Subtracting \(zb^h v^2\) has no effect whatsoever on the \(h\) digits of interest.
+
+The remaining quadratic coefficient has absolute value at most
+
+\[
+O\left(H^{\alpha/100-\alpha/15}
++\frac{TW^2}{H^\alpha}\right),
+\]
+
+and the cubic coefficient is at most \(W^3/H^\alpha\).
+
+Let \(G(v)\) consist of the constant and linear terms of \(F(v)\). Then
+
+\[
+|F(v)-G(v)|\leq E,
+\]
+
+where
+
+\[
+E\ll R^2\left(
+H^{\alpha/100-\alpha/15}
++H^{-4\alpha/15}
+\right)+R^3H^{-2\alpha/5}.
+\]
+
+In particular \(2RE=o(1)\).
+
+Apply the collinearity lemma with lower approximation \(G-E\) and upper approximation \(G+E\). Convexity is no longer needed: degree three still gives at most four pieces.
+
+We have again obtained exact affine expressions for every tested digit. The lattice-point step is unchanged.
+
+Finally, the number of progression chunks in one coarse block is
+
+\[
+O(T/R+W).
+\]
+
+Including the brute-force search for \(t\), and multiplying by the number of coarse blocks, the total cost is
+
+\[
+H^{o(1)}
+\left(
+\frac{H}{R}+\frac{HW}{T}
+\right)
+=H^{1-\alpha/100+o(1)}.
+\]
+
+This proves Theorem 2.
+
+The argument also works on shorter intervals, with bound
+
+\[
+H^{o(1)}\left(1+\frac{|J|}{T}\right)(T/R+W)
+\]
+
+as written, and one can use the actual length in the chunk count for the final partial coarse block.
+
+### Why this is different from the previous progression attempts
+
+This is not a progression on which the desired output block is prescribed or even constant.
+
+The progression is chosen so that the **quadratic coefficient, modulo the entire tested digit band**, becomes small enough to permit an exact carry correction. All possible words in the band are still allowed, and we count the requested ones through simultaneous linear inequalities.
+
+The arithmetic progression is a change of coordinates for counting, not a certificate of admissibility.
+
+---
+
+## 6. Which obstructions does this actually avoid?
+
+| Obstruction | Status for this argument |
+|---|---|
+| P2, Fourier \(l^1\)-mass | No Fourier expansion of a digit indicator is used. Even a completely irregular forbidden set is allowed on the selected positions. |
+| Moment barrier | Not invoked. This computes exact joint counts for actual powers using their arithmetic. It does **not** turn those counts into an existence argument. |
+| P6, phase-blind certificates | No remainder bound or truncation. The potentially ambiguous carries are resolved exactly. |
+| P8, incidence and OV obstructions | The inputs are intervals, or rectangles with an interval on one side, not arbitrary pairs of sparse lists. I am not claiming an arbitrary-list algorithm. |
+| F5, deepening the low tree | The algorithm certifies no additional forced digits of a low-tree node. Instead it aggregates \(H^{\alpha/3}\) consecutive inputs at a time, exactly, with no branching on their digits. |
+
+The main limitation is equally clear: for \(k=\Theta(b)\), the lattice dimension and the cost of describing or summing the acceptable words are prohibitive. This is **not** a solution to (H) at full histogram resolution.
+
+What it changes is the intermediate regime. One need not lose the power saving as soon as the number of simultaneous single-label tests starts growing.
+
+---
+
+## 7. Exact predictions for small-base experiments
+
+I have not run these computations. The following numerical predictions are derived by hand, including a deliberately chosen example where uncorrected tangent linearization gives a wrong answer.
+
+### Test A: a carry correction that changes an equality count
+
+Use
+
+```
+b = 25
+L = 5
+H = 25^5 = 9765625
+p = 5           # square
+q = 9           # cube
+J = [H-1000, H)
+T = 50
+```
+
+All these inputs are roots. Do not impose \(A_b\) in this test.
+
+Compute three counts:
+
+1. The direct number of \(n\in J\) with \(d_5(n^2)=d_9(n^3)\).
+2. The same number after replacing each power on each length-50 block by its tangent at the **left endpoint** of the block, without correcting any carries.
+3. The same number after the collinearity correction.
+
+**Predictions:**
+
+| Computation | Count |
+|---|---:|
+| Exact powers | **41** |
+| Uncorrected tangent | **40** |
+| Corrected tangent | **41** |
+
+For verification, put \(n=H-t\), \(1\leq t\leq1000\). The exact digits simplify to
+
+\[
+d_5(n^2)=(-2t)\bmod25
+\]
+
+and
+
+\[
+d_9(n^3)=
+\left\lfloor
+\frac{3t^2}{390625}-\frac{t^3}{25^9}
+\right\rfloor\bmod25.
+\]
+
+The successive values of the latter floor are \(0,\ldots,7\). My predicted breakdown is:
+
+| Cube digit | Range of \(t\) | Equality count |
+|---:|---:|---:|
+| 0 | 1–360 | 14 |
+| 1 | 361–510 | 6 |
+| 2 | 511–625 | 5 |
+| 3 | 626–721 | 4 |
+| 4 | 722–806 | 4 |
+| 5 | 807–883 | 3 |
+| 6 | 884–954 | 3 |
+| 7 | 955–1000 | 2 |
+
+One specific lost equality in the uncorrected approximation should occur at \(t=362\). The exact cube digit is 1; the tangent taken at \(t=400\) gives 0.
+
+The block length 50 is intentional: the cube error satisfies the lemma with only a little room to spare,
+
+\[
+\frac{3HT^3}{b^9}
+=\frac{375000}{390625}=0.96.
+\]
+
+So this is not a test in a regime where the carry problem is negligible.
+
+A discrepancy in the corrected count, using exact rational arithmetic, would refute the implementation or the geometric claim. A discrepancy in my raw numerical counts would first call for checking my hand arithmetic.
+
+### Test B: exhaustive verification of the geometric compression
+
+For a more substantial test, use the same base and positions, but run over the entire root interval \(I_{25}\), still in blocks of 50.
+
+This is under ten million inputs; a direct C++ check with 128-bit or suitably reduced integer arithmetic should be quite manageable.
+
+For each power and block:
+
+1. Form the exact rational \(G\) and the upper error bound \(E\).
+2. For purposes of this experiment, enumerate the 50 offsets to find the set \(S\) of potentially dangerous integer points. There is no need to implement integer programming yet.
+3. Find its first and last points and compute their line \(h\).
+4. Verify the sign-rule correction on every offset.
+5. Merge the square and cube correction partitions.
+
+**Predictions (theorem-level, not statistical guesses):**
+
+- Number of blocks containing three noncollinear dangerous points: **0**.
+- Number of inputs with a wrong corrected square or cube digit: **0**.
+- Maximum number of merged affine pieces required by the sign-rule construction: **at most 5**.
+- Number of mismatches in any digit of the square above position 5 or cube above position 9 after using the same corrected affine expressions: **0**.
+
+The last check tests the simultaneous-higher-digits part of the argument, which is essential for the growing-\(k\) result.
+
+I would run this test before implementing any lattice-point machinery. If the geometric part fails, the rest of the proposal is irrelevant.
+
+---
+
+## 8. What I would regard as the next research question
+
+**Guessed direction, not a proved extension.** The weakest part of this algorithm is now very specific: it is the general-dimensional lattice-point counter being applied to a highly nongeneric polytope.
+
+After exact linearization, all the constraints involve just two affine forms of one variable, with nested power-of-\(b\) moduli. The integer variables in the sheared box are not general-purpose variables; they are quotient variables for those two forms.
+
+I would isolate the following problem:
+
+> Given two rational affine forms \(A+Cu\) and \(A'+C'u\) on \(0\leq u<T\), count the inputs satisfying \(k\) specified digit tests at arbitrary positions of their floors. Can the count be computed in \(2^{O(k)}\operatorname{poly}(\log H)\) bit operations, uniformly in the positions, for coefficients of \(O(\log H)\) bits?
+
+That dependence would put even \(k=\Theta(b)\) prescribed single-digit tests within the subpower budget of Theorem 1. It would not by itself solve distinctness, but it would be a significant advance toward (H), now phrased without squares, cubes, or nonlinear carries.
+
+I do not have that improved lattice-counting result. Nor do I currently see how to turn the results above into an exponential upper bound on niceness or an existence theorem. The exact growing-order counting statement is the part I believe can be established now.
