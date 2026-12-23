@@ -170,6 +170,22 @@ its scripts).
   have all middle-third cube digits in a fixed interval of L labels. These are superseded asymptotically for prime powers
   by the outside proof; W1 remains the only explicit, every-base statement.
 
+## 3b. Existence of a nice number past conjecture 3: routes closed (problem P13)
+
+- [P/M] **Lemma F′ via the outside paper's dense estimate (its Sections 11–15).** The reduction ends in ‖F‖_(U^(s+2)(ℤ/Kℤ)) of
+  the k-digit target word, s ≈ 1.2·10¹¹ = the number of eliminated windows, a full Gowers cube; it needs per-digit U^j ≤ b^(−a)
+  for all j ≤ s + 2. Fourier-flat factors do not give this: e(c d²/b) has per-digit U³ = 1 and its k-digit word has
+  U³ ≈ 0.88^(k−1) for b = 5–13 (exact). F′ itself is not refuted (no resonance at b ≤ 29) (EX.1).
+- [J] **Redoing the (log b)^(−1/3) torus decomposition against U^(s₀).** The structured part then has weight b^(Θ(1)), which the
+  outside paper's sparse comparison (its Section 17) does not accept (EX.1).
+- [claimed by the outside model, read once here, not refereed] **The outside proof's present output classes cannot certify a
+  single permutation:** power-saving dense products with factors small in every U^j, relative estimates on Fourier-uniform
+  mask products, the sparse comparison with low-weight factors, and fixed-label moments are all matched by a law with an
+  interval-quadratic hidden statistic that changes the permutation count (AG.3, turn 2).
+- [M/J] **The cancellation budget of exact product formulas** (inclusion–exclusion e^(1.2785L), sign averaging e^(0.4114L),
+  torus e^(0.0896L)) is not the obstruction when errors are kept absolute; the obstruction is which products the dense
+  estimate accepts (AG.3).
+
 ## 4. Conjecture 10: routes left behind on the way to the proof
 
 - **Controlling every digit position by Weyl sums directly.** [J] It handles every position except a band of

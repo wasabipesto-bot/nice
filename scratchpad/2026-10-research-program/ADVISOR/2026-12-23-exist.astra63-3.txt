@@ -1,0 +1,385 @@
+The synthesis is promising. I think there are two quite different conclusions:
+
+* **Step 2 is false as stated**, and the obstruction to it is quantitative, not just a missing regularity lemma. Even allowing the Bohr rank and radius to depend on \(b\) does not fix the proposed bounds for a nonnegative convolution kernel.
+* **Step 4 is substantially more accessible than I initially expected.** I get the full-permutation estimate for Fourier-typical remaining alphabets, by a different argument from S4. There is a qualification concerning atypical alphabets and a distinction between a lower bound at the model rate and a two-sided asymptotic.
+
+There is a modified dense lemma which would run essentially your entire argument, without a new regularity theorem.
+
+Also, thank you for catching the error in my previous finite gadget. The disjoint-shift repair is the appropriate one.
+
+# A. Checking the synthesis
+
+## A1. The torus formula is exactly right
+
+The identity follows by independent integration in each label variable. There is no coefficient loss: the integrating measure has total mass one.
+
+The advantage of your proposed argument over computing the projected answer separately for every \(\theta\) is fundamental. **The integration is performed after a uniform absolute-error comparison but before evaluating the projection.** Thus there is no torus cancellation budget in the projected main term.
+
+That part I fully agree with.
+
+## A2. The proposed Bohr smoothing is impossible
+
+Here is the precise obstruction.
+
+**Lemma 1 (positive smoothing obstruction).** Fix \(a>0\) and \(C<\infty\). For sufficiently large prime \(b\), and any Fourier-typical alphabet \(D\) of density \(p\sim1/5\), there is a function
+\[
+ v(d)=1_D(d)e(\theta_d)
+\]
+for which no nonnegative normalized convolution kernel \(K\) on \(\mathbb Z/b\) satisfies simultaneously
+\[
+ \max_h|\widehat{v-v*K}(h)|\leq b^{-a},
+ \qquad
+ \|\widehat K\|_1\leq b^{Ca}.
+ \tag{1}
+\]
+
+Here convolution and Fourier transforms use normalized counting measure. This rules out the usual low-rank, small-Fourier-mass Bohr kernel proposal. More strongly, the required kernel must concentrate on arbitrarily small polynomial-density sets.
+
+### Proof
+
+Choose a fixed integer \(r>4C+10\). We can choose \(r\) frequencies \(h_1,\ldots,h_r\) which have no nontrivial integer relation modulo \(b\) with coefficients bounded by \(b^\gamma\), where \(\gamma>0\) is sufficiently small depending on \(r\).
+
+For instance, random frequencies work by the union bound if \(r\gamma<1\).
+
+For the moment assume \(a\) is sufficiently small that \(ar<1\); equivalently, given an intended bound \(b^{Ca}\), choose \(r\) just larger than \(4C\) and then take \(a\) small. This is the regime your proposal needs.
+
+Take
+\[
+ v(d)=1_D(d)\,
+ \frac{\sum_{j=1}^r e(h_jd/b)}
+      {|\sum_{j=1}^r e(h_jd/b)|},
+\]
+with any convention at zeros.
+
+The distribution of the \(r\) phases on \(D\) converges to Haar measure on \(\mathbb T^r\): this follows from the absence of fixed-size relations and Fourier-typicality of \(D\). By symmetry,
+\[
+ |\widehat v(h_j)|\longrightarrow
+ \frac{p}{r}\mathbb E\left|\sum_{j=1}^r U_j\right|>0,
+ \tag{2}
+\]
+where the \(U_j\) are independent uniform unit complex numbers.
+
+Consequently (1) requires
+\[
+ 1-\Re\widehat K(h_j)\ll_r b^{-a}.
+\]
+By positivity, the probability measure \(K(d)/b\) must assign mass \(1-o(1)\) to
+\[
+ B=\{d:\|h_jd/b\|\leq b^{-a/4}\ \forall j\}.
+\]
+
+The elementary Bohr-box counting estimate, using the absence of short relations, gives
+\[
+ |B|/b\ll_r b^{-ar/4}.
+\]
+For example, majorize each interval by a constant multiple of a normalized Fejér kernel of degree \(O(b^{a/4})\), and multiply the majorants; only the constant Fourier term survives.
+
+Thus
+\[
+ \|\widehat K\|_1\geq\|K\|_\infty
+ \geq (1-o(1))b/|B|
+ \gg_r b^{ar/4}.
+\]
+This contradicts (1).
+
+More precisely, the lemma as proved applies whenever \(a\) is sufficiently small in terms of \(C\); the assertion for arbitrary \(a,C\) would need this restriction, since \(b^{Ca}\ge b\) permits the identity kernel. It is the small-\(a\), absolute-\(C\) version that matters here. \(\square\)
+
+There is an even simpler objection to the **fixed-rank, fixed-radius** formulation: even one nonvanishing Fourier coefficient forces the kernel's mass to concentrate into a shrinking arc.
+
+### A qualification about what this disproves
+
+Your desired weight condition is on \(s=v*K\), not necessarily on \(K\). The lemma disproves the proposed kernel construction via a small kernel Fourier mass; it does not establish that every sufficiently concentrated kernel produces a large-weight \(s\).
+
+Indeed smoothing could preserve just a few frequencies of a special \(v\). Nor does the argument exclude an entirely different, signed regularity decomposition.
+
+I do not know a general theorem giving
+\[
+ v=s+r,\quad
+ \|s\|_\infty=O(1),\quad
+ \mathcal W(s)\le b^{Ca},\quad
+ F(r)\le b^{-a}.
+ \tag{3}
+\]
+A naive Fourier truncation gives the last two bounds, but only \(\|s\|_\infty\ll b^a\). Losing that factor per digit is not harmless: Lemma F gives an unspecified \(\delta(a)\), with no reason for \(\delta(a)>a\).
+
+So I would not claim that Lemma F as formulated is sufficient yet.
+
+## A3. The sparse comparison and reassembly
+
+Conditional on (3), the algebra of your reassembly is correct, with one detail worth making explicit.
+
+For dense terms one needs both
+\[
+ \mathbb E[1_{X_D}\Phi f]\quad\text{and}\quad
+ \mathbb E[1_{X_D}\Phi\Pi f]
+\]
+to be negligible. The former follows from F. For the latter, every designated remainder factor contributes at most \(b^{-a}\) to every projection coefficient, because \(F\) is a supremum over **real** frequencies. Therefore
+\[
+ \|\Pi f\|_\infty
+ \leq Q^2\,2^L b^{-a\tau L}
+ =N^{-\Omega(1)}.
+\]
+No additional projection lemma is needed.
+
+For the sparse terms, here is exactly what I would check in (6). On a digit block of length \(u\) containing \(j\) arbitrary remainder factors, the shifted-weight argument costs at most
+\[
+ b^{Ca(u-j)+j+o(u)}.
+ \tag{4}
+\]
+If \(u\asymp\log_b Z\) and the cut guarantees \(j\leq\epsilon u\), this is
+\[
+ Z^{Ca+\epsilon+o(1)}.
+\]
+That is the right budget, and a sufficiently small **absolute** \(Ca\) works whenever the old exponent has fixed slack.
+
+But this conclusion requires that (6) charges only the relevant blocks of length \(O(\log_b Z)\), using boundedness or Parseval elsewhere. Charging \(b^{Ca}\) on all \(\Theta(L)\) digits at the lowest height \(Z=e^{O(b)}\) would be fatal.
+
+I cannot verify that distinction from the summary of (6) alone. It is the specific line in the written proof I would audit. There is no analogous difficulty with \(b^{o(1)}\) weights if the proof has the indicated fixed slack and localization.
+
+Thereafter the \(3^L\) expansion cost and the interchange of the projection and torus integration are sound.
+
+## A4. Full permutations: a block argument that works
+
+Here is my strongest positive conclusion.
+
+**Lemma 2 (full permutation, typical alphabet).** Let \(E\subseteq[b]\), \(M=|E|\asymp b\), and suppose
+\[
+ \max_{h\neq0}|\phi_E(h/b)|=o(1),\qquad
+ \phi_E(t)=M^{-1}\sum_{d\in E}e(td).
+\]
+Let \(\sigma\) be a uniform permutation of \(E\), and \(S_\sigma=\sum_{j<M}b^j\sigma(j)\). For \(Q=e^{Cb}\) and the rational set in S5,
+\[
+ \sum_{\substack{\theta\in\Theta\\(b-1)\theta\notin\mathbb Z}}
+ |\mathbb E_\sigma e(\theta S_\sigma)|=o(1).
+ \tag{5}
+\]
+In fact the result holds if the Fourier bias is below a sufficiently small constant depending on \(C\) and the lower bound on \(M/b\).
+
+I give the argument because conditioning on two blocks alone does not immediately solve the full-permutation problem.
+
+### First lemma inside the proof: private reservoirs
+
+Suppose \(t\) positions have phase differences \(\gamma_i\) from a common phase \(\alpha\), with
+\[
+ |\phi_E(\gamma_i)|\leq\epsilon.
+\]
+Suppose also there are \(ht\) other positions whose phases are within \(u/b\) of \(\alpha\).
+
+Group each distinguished position with \(h\) private reservoir positions. Expose the unordered label sets assigned to these groups successively.
+
+Conditional on its label set, the average phase product of a group, in modulus, is at most
+\[
+ \left|\frac1{h+1}\sum_{d\in\text{group}}e(\gamma_i d)\right|
+ +O(hu).
+\]
+This is because, after removing the common phase, all reservoir phases can be discarded with error \(O(hu)\).
+
+As long as at most \(\xi M\) labels have been exposed, the conditional expectation of this bound is at most
+\[
+ \epsilon+O(\xi+h^{-1/2}+hu).
+ \tag{6}
+\]
+The \(h^{-1/2}\) is just the variance bound for sampling without replacement.
+
+Thus, for any desired fixed \(\rho>0\), one can arrange a bound \(\rho^t\) by taking \(\epsilon,\xi,u\) small and \(h\) large, provided the reservoirs exist. The multiplication of the bounds follows by successively conditioning on the group label sets; the remaining permutation contributes modulus at most one.
+
+### Dense phase configurations
+
+Write \(\beta_j=b^j\theta\bmod1\).
+
+If there are \(\gg b\) disjoint pairs with phase separation at least \(u/b\), use ordinary random swaps within those pairs. The conditional expected modulus of a swap factor is bounded away from one, uniformly, because
+\[
+ \sup_{\|\gamma\|\geq u/b}|\phi_E(\gamma)|\leq1-c_u.
+\]
+This follows from Fourier-typicality by interpolation, or by approximating the real phase with a fixed-length Fourier expansion to the requisite accuracy. It survives removal of a sufficiently small proportion of the labels.
+
+This gives \(e^{-c b}\) suppression. To sum over \(\Theta\), reserve two fixed disjoint contiguous blocks of length
+\[
+ \ell\asymp_C b/\log b,\qquad b^\ell>10Q^2,
+\]
+before making the swaps. Removing these blocks destroys only \(o(b)\) pairs.
+
+Condition on their assigned label sets. The large sieve gives, for either block's normalized permutation characteristic function,
+\[
+ \sum_{\theta\in\Theta}|B(\theta)|^2
+ \leq (1+o(1))\, b^\ell/\ell!
+ =e^{o(b)}.
+\]
+Indeed there are \(\ell!\) distinct words, each with probability \(1/\ell!\). The start-position shift preserves rational separation since the denominators are coprime to \(b\).
+
+Cauchy on the two blocks now beats the number of frequencies. This deals with dense configurations.
+
+### Sparse phase configurations
+
+Otherwise, by a maximal separated matching, all but a sufficiently small proportion of the phases lie within \(u/b\) of a common \(\alpha\). Two consecutive such phases force
+\[
+ \|(b-1)\alpha\|\leq (b+1)u/b.
+\]
+Thus after subtracting some \(a/(b-1)\), all but a small proportion lie within \(3u/b\) of zero. This subtraction changes the permutation average by a constant unit phase only.
+
+Use centered representatives for the shifted phases and write
+\[
+ c_j=b\beta_j-\beta_{j+1}\in\mathbb Z.
+\]
+
+For each nonzero \(c_j\) at least one of \(j,j+1\) has arbitrarily small \(|\phi_E(\beta)|\), provided the Fourier bias is sufficiently small. Indeed:
+
+* If \(\|\beta_{j+1}\|\ge v\), its real-frequency characteristic function is small.
+* Otherwise \(\beta_j\) is within \(v/b\) of a nonzero grid frequency, giving a bound \(o(1)+2\pi v\).
+
+Here \(v>0\) is a sufficiently small fixed constant. Select disjoint pairs greedily; at least half the nonzero codes yield distinct distinguished positions. Their total number is small enough for the private reservoirs, by choosing the sparse-configuration threshold after \(h,u,\xi\).
+
+Consequently, writing \(k\) for the number of nonzero codes,
+\[
+ |\mathbb E_\sigma e(\theta S_\sigma)|\leq\rho^{k/2},
+ \tag{7}
+\]
+where \(\rho\) can be any sufficiently small fixed constant chosen in advance.
+
+Finally partition into \(P\asymp_C\log b\) coding blocks of length \(\ell\) as above, ignoring a terminal remainder. For any fixed shift \(a/(b-1)\), each block code uniquely determines the rational frequency, by separation. No block code can be identically zero for an off-congruence frequency; increase \(\ell\) by \(O(1)\) to pay the additional denominator \(b-1\).
+
+Hölder across the \(P\) blocks bounds the frequency sum for that shift by
+\[
+ (1+2b\rho^{P/2})^\ell-1.
+\]
+Choose \(\rho\) sufficiently small in terms of \(C\) to make this \(O(b^{-3})\). Sum over the \(b-1\) possible shifts.
+
+This proves (5). The order of choosing the constants matters, but all choices precede \(b\to\infty\).
+
+### Application and qualification
+
+Your formula for the projected bijection is correct, with value zero if the ends are not injective into \(D\). On good remaining alphabets \(E=D'\), Lemma 2 gives pointwise on roots
+\[
+ \Pi_{\rm core}1_{\rm bij}
+ =\frac{M!}{b^M}\bigl((b-1)+o(1)\bigr).
+ \tag{8}
+\]
+
+For a **lower bound**, insert the restriction that \(D'\) is Fourier-typical into the end/exterior test *before* applying the comparison. Under independent end injection, \(D'\) is a uniform \(M\)-subset of typical \(D\), and sampling concentration gives the required bias with probability \(1-o(1)\).
+
+This requires the end comparison to accommodate that bounded restriction, and the dense step likewise if it is not already uniform against the end test. One can alternatively partition by end label set at cost \(e^{O(b)}\), provided the available end comparison supports those masks and injection tests.
+
+I would not assert a two-sided asymptotic without controlling atypical \(D'\). The projection is signed, and their contribution is not automatically bounded by their probability. For the lower bound at \((1-o(1))\) times the model rate, discarding them before the comparison avoids that issue.
+
+The factorials in step 5 then give exactly
+\[
+ \frac{(b)_{b-L}}{b^{b-L}}\,
+ \frac{(L)_{L-M}}{b^{L-M}}\,
+ \frac{M!}{b^M}(b-1)
+ =(b-1)\frac{b!}{b^b}.
+\]
+
+# B. Status of Lemma F
+
+## B1. The binary analogy needs a correction
+
+The Rudin–Shapiro sequence is actually Gowers-uniform at every fixed order, with power savings. This is a result of Jakub Konieczny, *Gowers norms for the Thue–Morse and Rudin–Shapiro sequences*. Its normality along squares was also proved by Clemens Müllner, *The Rudin–Shapiro sequence and similar sequences are normal along squares*.
+
+So it is not an example of the required failure of Gowers uniformity.
+
+Nor does a large-base lemma imply a fixed-base theorem by a direct specialization. The simultaneous growth of \(b\) and the available per-digit Gauss savings is a genuine resource.
+
+Nevertheless, the obstruction to a generic Fourier-only treatment of the surviving windows is quite real.
+
+## B2. A precise barrier after linearization
+
+Consider four linear windows \(x,x+h,x+2h,x+3h\) on \(\mathbb Z/b^M\), for prime \(b>3\).
+
+Let \(I=[0,\lfloor b/5\rfloor)\), and take the four digit factors
+\[
+ f_j(d)=1_I(d)e(c_jd^2/b),
+ \qquad(c_0,c_1,c_2,c_3)=(1,-3,3,-1).
+\]
+All four have
+\[
+ F(f_j)\ll b^{-1/2}\log b.
+\]
+
+Write \(G_j\) for their \(M\)-digit products. Then
+\[
+ \boxed{\mathbb E_{x,h}\prod_{j=0}^3G_j(x+jh)\geq c^M}
+ \tag{9}
+\]
+for an absolute \(c>0\).
+
+Indeed, whenever all four factors are nonzero, the four digits at each position form an ordinary integer arithmetic progression. This follows inductively from the vanishing second differences modulo \(b^M\): their digit second differences have absolute value less than \(b\), so no nonzero carry is possible.
+
+The quadratic phases therefore cancel exactly by the third-difference identity. The integrand is nonnegative everywhere. Restricting the digits of \(x,h\) to \([0,\lfloor b/25\rfloor)\) supplies the lower bound.
+
+This rules out a generic \(b^{-\delta M}\) estimate from digit Fourier flatness even when **every** window factor is flat and every window is exactly linear.
+
+It does not disprove F on roots. It says the reduction must retain additional information distinguishing its window configuration from (9). In particular, merely replacing the final Gowers estimate by a Fourier estimate cannot work for arbitrary configurations of linear windows.
+
+I do not know an existing cubic analogue of the square Fourier-property method that proves your F, nor a way to verify the necessary nondegeneracy from the supplied intermediate statements.
+
+## B3. The modified dense estimate I would actually pursue
+
+There is a useful way to repair step 2 if one changes the target estimate.
+
+**Lemma F′ (proposed, not proved).** For every sufficiently large fixed \(K\), products with at least \(\tau L\) interior factors satisfying
+\[
+ F(v_i)\leq(\log b)^{-1/4}
+\]
+have root average at most \(e^{-Kb}\), uniformly against the required exterior and end tests. It suffices to require this for the remainders of the following decomposition, with the other core factors their corresponding smoothings.
+
+This is stronger in its flatness threshold but weaker in its requested saving and class of functions.
+
+The accompanying uniform decomposition **does exist**. Take the large Fourier spectrum at threshold \(\epsilon=(\log b)^{-1/3}\). Its size is at most \(\epsilon^{-2}\). Smooth with a normalized Bohr kernel of that rank and radius \(c\epsilon\).
+
+Then
+\[
+ \|s\|_\infty\leq1,\quad \|r\|_\infty\leq2,\quad
+ \max_h|\widehat r(h)|\ll\epsilon.
+\]
+The Bohr-set density is at least \((c'\epsilon)^{O(\epsilon^{-2})}=b^{-o(1)}\). By Cauchy and Parseval,
+\[
+ \|\widehat s\|_1
+ \leq\|\widehat v\|_2\|\widehat K\|_2=b^{o(1)}.
+\]
+Hence \(\mathcal W(s)=b^{o(1)}\).
+
+Finally real-frequency interpolation, splitting the geometric-series kernel at distance \(\epsilon^{-2}\) and using Cauchy–Schwarz on the tail, gives
+\[
+ F(r)\ll\epsilon\log(1/\epsilon)<(\log b)^{-1/4}.
+\]
+
+This exactly repairs the uniform decomposition. F′ would then run the torus argument with absolute exponential errors. The projected dense terms are automatically \(e^{-\omega(b)}\).
+
+A single window of length \(b/\log b\) is not enough for this version: even independent factors of mean \((\log b)^{-1/4}\) give only \(e^{-o(b)}\) there.
+
+# C. Finite test
+
+I would test the local linear-window obstruction (9), since it distinguishes a genuine obstacle from an artifact of the high-order norm estimate.
+
+For \(b=97\), \(I=\{0,\ldots,18\}\), the exact number of digit quadruples forming a progression is \(121\). The prediction for two-digit windows is exactly \(121^2=14641\) contributing pairs, all with phase one.
+
+```python
+b = 97
+I = range(b // 5)
+W = [x + b*y for x in I for y in I]
+A = set(W)
+N = b*b
+
+count = 0
+for x in W:
+    for y in W:
+        z = (2*y-x) % N
+        w = (3*y-2*x) % N
+        if z not in A or w not in A:
+            continue
+        for scale in (1, b):
+            a, c, d, f = [
+                (v//scale) % b for v in (x, y, z, w)
+            ]
+            assert a-2*c+d == 0
+            assert c-2*d+f == 0
+            assert a*a-3*c*c+3*d*d-f*f == 0
+        count += 1
+
+print(count)
+assert count == 121**2
+```
+
+Any failed assertion refutes the finite calculation. The test uses only about 130,000 pairs.
+
+**My overall assessment:** the projection of the full permutation is not the principal remaining obstacle. The important unresolved problem is a dense estimate that simultaneously fits a *uniform bounded decomposition* and escapes the four-window quadratic resonance. F′ makes the first requirement precise; the actual intermediate slope and carry identities in the cubic argument are where I would investigate the second.

@@ -1,0 +1,1593 @@
+Your objection is correct, subject to the qualification you made about the dense estimate. In fact, I think it identifies a useful distinction between two kinds of obstruction:
+
+* A hidden **linear** statistic of the digits is vulnerable to the low-weight sparse comparison.
+* A hidden statistic which is **quadratic in digit variables** can be invisible to both the low-weight comparison and the small-Gowers-norm estimates.
+
+I have a construction for Q1, including a stronger variant using a quadratic of a *coarsened* digit. The stronger variant has an interesting consequence for Q2: even adding ordinary polynomial phases of every fixed degree to the low-weight tests does not, by itself, close this class of obstructions.
+
+There is one precision issue concerning D+ which matters to the answer. I'll distinguish relative accuracy on positive rectangles, accuracy on signed products normalized by the density of their supporting rectangle, and literal relative accuracy on a complex-valued answer. These are substantially different.
+
+For Q3, I think the central projection argument works, with a modification to your major/minor arc division. There is a separate endpoint-averaging hypothesis needed for the full local limit theorem. I'll give both the result without that hypothesis and the additional lemma sufficient for the LLT.
+
+---
+
+# 1. Checking your objection
+
+Write \(m=b-1\), \(p=L/b\), and
+\[
+ \phi_D(t)=\frac1L\sum_{d\in D}e(td).
+\]
+
+I agree with the following steps.
+
+### 1.1. The modulated balanced factors are still small in the required norms
+
+For every real \(t\), write the restriction of \(e(td)\) to the digit alphabet as
+\[
+ e(td)=\sum_{h\bmod b}c_h e(hd/b).
+\]
+The geometric-series bound gives
+\[
+ \sum_h|c_h|\ll\log b
+\]
+uniformly in \(t\).
+
+Consequently, for \(r\geq2\),
+\[
+ \|e(t\,\cdot)h_D\|_{U^r(\mathbb Z/b)}
+ \ll \log b\,\|h_D\|_{U^r(\mathbb Z/b)}.
+\]
+The same holds for any digit function whose ordinary Fourier \(\ell^1\) norm is \(b^{o(1)}\).
+
+Thus, **if the designated-factor hypothesis of S3 is just the collection of Gowers bounds**, there is no loss of principle in the dense step. Likewise, your description of the shifted-weight sparse step accommodates the linear phase at every position.
+
+I cannot independently verify that the proof of S3 never uses another property of \(h_D\), since I have only its summary. That is the one root-proof qualification here.
+
+### 1.2. The projected linear bit is exponentially suppressed
+
+Put
+\[
+ t_0=\frac1{2m},\qquad \beta_j=b^j\theta\pmod1.
+\]
+
+For Fourier-typical \(D\), interpolation gives
+\[
+ \phi_D(u)=\phi(u)+O(b^{-1/2}\log^{3/2}b),
+ \qquad
+ \phi(u)=\frac1b\sum_{d<b}e(ud).
+ \tag{1}
+\]
+
+There is an absolute \(c>0\) such that, for every \(\theta\) and every consecutive pair,
+\[
+ |\phi_D(t_0-\beta_j)\phi_D(t_0-\beta_{j+1})|
+ \leq 1-c.
+ \tag{2}
+\]
+
+Indeed, if the first factor is extremely close to one, then \(\beta_j\) is within a sufficiently small constant times \(1/b\) of \(t_0\). But
+\[
+ bt_0=t_0+\frac12,
+\]
+so the next frequency is bounded away from \(t_0\) modulo one.
+
+The sum over rational frequencies needs more than (2) alone, because \(|\Theta|\) can be \(e^{Cb}\) for a large \(C\). Your two-block Cauchy argument is the right remedy.
+
+Use two disjoint blocks of length
+\[
+ \ell=O_C(b/\log b)
+\]
+with \(b^\ell\gg Q^2\). By the large-sieve inequality, a normalized block
+\[
+ B(\theta)=\prod_{j\in\text{block}}\phi_D(t_0-\beta_j)
+\]
+satisfies
+\[
+ \sum_{\theta\in\Theta}|B(\theta)|^2
+ \leq (1+o(1))p^{-\ell}.
+\]
+This is the normalized version of the bound in your question.
+
+On the remaining \(\Theta(L)\) positions use (2). Thus
+\[
+ \sum_{\theta\in\Theta}
+ \prod_{j\in\text{core}}|\phi_D(t_0-\beta_j)|
+ \leq p^{-\ell}e^{-c'L}
+ =e^{-\Omega(L)}.
+ \tag{3}
+\]
+
+This gives exactly the suppression needed for the projected answer.
+
+**Conclusion:** your extension, if justified at the two stated places in the root proof, rules out my previous law. The suppressed statistic is not just the unconditioned bit: the argument works with the membership masks in place.
+
+That is a substantive improvement over classes A–E.
+
+---
+
+# 2. Q1: a quadratic obstruction
+
+I'll start with the simplest construction, over odd prime bases. Infinitely many such bases are admissible, for example primes \(b\equiv13\pmod{20}\).
+
+Let
+\[
+ Q(z)=\sum_{i=0}^{L-1}z_i^2,\qquad
+ q_D=\sum_{d\in D}d^2.
+\]
+
+As before, let \(\lambda\) be the uniform word law, and set
+\[
+ W=m\,1_{\Sigma\equiv s\pmod m},\qquad
+ d\nu=\frac{W}{\mathbb E_\lambda W}\,d\lambda.
+\]
+
+Define
+\[
+ H(z)=\frac1{b-1}\sum_{a=1}^{b-1}
+ e\left(\frac{a(Q(z)-q_D)}b\right).
+ \tag{4}
+\]
+Equivalently,
+\[
+ H(z)=
+ \begin{cases}
+ 1,& Q(z)\equiv q_D\pmod b,\\[2mm]
+ -1/(b-1),&\text{otherwise}.
+ \end{cases}
+\]
+
+The initial modified density is
+\[
+ V=W(1-H).
+ \tag{5}
+\]
+
+This is nonnegative and vanishes on every permutation. The use of **all nonzero quadratic frequencies**, rather than just one cosine, is important for the mask estimates below.
+
+## 2.1. The theorem
+
+Choose a central interval \(J\) of \(M=\lfloor3L/5\rfloor\) positions, and put \(k=\lfloor M/16\rfloor\).
+
+For every sufficiently large odd prime \(b\) and every \(D\) of size \(L\), there is a law \(\mu_D\) with the following properties.
+
+**A.** It is supported on
+\[
+ \Sigma\equiv s\pmod m,\qquad Q\not\equiv q_D\pmod b.
+\]
+
+**B.** It agrees exactly with \(\nu\) on every test depending arbitrarily on the positions outside \(J\) and on at most \(k\) specified positions inside \(J\).
+
+**C+.** For bounded products \(F=\prod f_i(z_i)\) with at least \(\eta L\) positions satisfying
+\[
+ \|f_i\|_{U^3(\mathbb Z/b)}\leq b^{-\delta},
+\]
+we have
+\[
+ |\mathbb E_\mu F|+|\mathbb E_\nu F|
+ \leq b^{-\Omega_{\delta,\eta}(L)}.
+ \tag{6}
+\]
+In particular the assertion holds under the stronger hypothesis of smallness in every \(U^j\), \(2\leq j\leq s_0\).
+
+**E+.** For bounded products \(F\) with at least \(\eta L\) positions having shifted-weight sum \(b^{o(1)}\),
+\[
+ |\mathbb E_\mu F-\mathbb E_\nu F|
+ \leq b^{-\Omega_\eta(L)}.
+ \tag{7}
+\]
+The other positions can be arbitrary bounded digit functions. Moreover, for the rational projection onto a window of length \(\Theta(L)\) as in S5,
+\[
+ |\mathbb E_\mu(F-\Pi F)|\leq b^{-\Omega_\eta(L)}.
+ \tag{8}
+\]
+Here the positions of small weight in (8) need not be distributed in any particular manner.
+
+**D+, rectangle-normalized version.** Let
+\[
+ F=\prod_i v_i(z_i)1_{R_i}(z_i),\qquad |v_i|\leq1,
+ \qquad B=\prod_iR_i.
+\]
+If at least one of the \(R_i\) has size tending to infinity, then
+\[
+ |\mathbb E_\mu F-\mathbb E_\nu F|
+ \leq o(1)\lambda(B),
+ \tag{9}
+\]
+provided there are also enough Fourier-uniform masks to ensure that conditioning on the compulsory sum does not distort the estimate. More precisely, if at least \(\eta L\) of the masks are Fourier-uniform with bias at most \(b^{-\delta}\), then uniformly in **arbitrary** \(v_i\),
+\[
+ |\mathbb E_\mu F-\mathbb E_\nu F|
+ \ll_\eta
+ \left(\frac1{\min_{\rm good}|R_i|}
+          +e^{-cL}\right)\lambda(B).
+ \tag{10}
+\]
+
+In fact the same bound holds with \(\mathbb E_\mu\Pi F\) in place of \(\mathbb E_\nu F\), up to a power-saving error.
+
+A stronger construction in Section 3 improves (10) to \(e^{-\Omega(\log^2 b)}\), which is closer to the precision in your question.
+
+**Fixed-label statistics.** For typical \(D\), all joint factorial moments involving a fixed number of labels and fixed factorial orders, conditional on membership in \(D^L\), agree asymptotically with those of \(\nu\). The same is true of any fixed collection of prescribed positions and labels.
+
+The proofs follow.
+
+---
+
+## 2.2. First lemma: the new correction is power-saving, not merely exponentially small
+
+This is the main simplification furnished by the quadratic phase.
+
+Let \(P\) be the ANOVA projection from the previous answer onto functions supported on at most \(k\) of the central coordinates, with unrestricted dependence elsewhere.
+
+**Lemma 1 (quadratic correction).** For \(V\) defined by (5), there is a real \(g\) in the range of \(P\) such that
+\[
+ P(V(1+g))=PW,\qquad
+ \|g\|_\infty\leq b^{-\Omega(M)}.
+ \tag{11}
+\]
+
+This time one needs no phase-product coefficient norm for \(g\). Its sup norm is already small enough to pay every required power-saving error.
+
+### Proof
+
+The crucial one-digit bound, uniform in all real \(t\), is
+\[
+ \rho_b=
+ \max_{\substack{1\leq a<b\\t\in\mathbb R}}
+ \left|\mathbb E_{d<b}e(ad^2/b+td)\right|
+ \ll b^{-1/2}\log b.
+ \tag{12}
+\]
+
+For prime \(b\), expand the real linear phase on \(\mathbb Z/b\) and use the complete quadratic Gauss sum. Alternatively the elementary differencing bound gives \(O(\sqrt{\log b/b})\), which is also sufficient.
+
+For the nonconstant phases in \(W\) alone, one has the still better bound \(1/b\).
+
+Write
+\[
+ P=\sum_{|S|\leq k}\sum_{T\subseteq S}
+ (-1)^{|S|-|T|}E_T,\qquad
+ B_{M,k}=\sum_{j\leq k}{M\choose j}2^j.
+\]
+
+For \(u\in\operatorname{range}P\), use \(u=Pu\) in
+\[
+ Ku=P((1-V)u).
+\]
+
+Each term in the double expansion of the two projections has at least \(M-2k\) integrated coordinates on which \(u\)'s projected component is constant and the nonconstant phase in \(1-V\) remains.
+
+The Fourier coefficient mass of \(1-V\) is \(O(b)\). Hence
+\[
+ \|K\|_{\infty\to\infty}
+ \leq O(b)B_{M,k}^2\rho_b^{M-2k}
+ =b^{-\Omega(M)}.
+ \tag{13}
+\]
+Here the operator acts on the range of \(P\).
+
+Likewise
+\[
+ \|P(W-V)\|_\infty
+ \leq O(b)B_{M,k}\rho_b^{M-k}
+ =b^{-\Omega(M)}.
+\]
+
+Set
+\[
+ g=(I-K)^{-1}P(W-V).
+\]
+Exactly as before,
+\[
+ (I-K)g=P(Vg),
+\]
+which proves (11). \(\square\)
+
+The desired law is
+\[
+ d\mu=\frac{V(1+g)}{\mathbb E_\lambda W}\,d\lambda.
+ \tag{14}
+\]
+
+It is normalized and nonnegative and has properties A and B.
+
+A useful quantitative observation is that the argument works for **any fixed \(k/M<1/2\)**, not just \(1/16\). Indeed,
+\[
+ \log \|K\|_{\infty\to\infty}
+ \leq
+ -\left(\tfrac12-o(1)\right)(M-2k)\log b+O(M).
+\]
+
+This quadratic construction therefore admits substantially more exact marginal agreement than the old linear-bit construction.
+
+---
+
+## 2.3. Why C+ holds
+
+For any \(f\) and every \(a\in\mathbb Z/b\),
+\[
+ \left|\mathbb E_{d<b} f(d)e(ad^2/b)\right|
+ \leq \|f\|_{U^3(\mathbb Z/b)}.
+ \tag{15}
+\]
+This is the generalized von Neumann inequality against a genuine quadratic phase, or equivalently invariance of \(U^3\) under quadratic modulation followed by control of the mean.
+
+Adding a real linear phase costs \(O(\log b)\):
+\[
+ \left|\mathbb E_{d<b} f(d)e(ad^2/b+td)\right|
+ \ll (\log b)\|f\|_{U^3}.
+ \tag{16}
+\]
+
+Expand \(V\). Every term is a product of digit phases of exactly this form, with total coefficient mass \(O(b)\).
+
+Thus the designated positions yield
+\[
+ O(b)\left(Cb^{-\delta}\log b\right)^{\eta L}
+ =b^{-\Omega_{\delta,\eta}(L)}.
+\]
+
+The correction contributes at most \(b^{-\Omega(M)}\) by Lemma 1.
+
+The key reversal is:
+
+> The hidden phase has large \(U^3\), but precisely for that reason it has very small correlation with every test having small \(U^3\).
+
+One does not need the hidden phase itself to have small norm.
+
+---
+
+## 2.4. Why E+ holds, including the rational projection
+
+Let \(\mathcal W(v)\) denote the shifted-weight sum in your question. In particular,
+\[
+ \|\widehat v\|_1\leq\mathcal W(v).
+\]
+
+From the Gauss bound,
+\[
+ \left|\mathbb E_{d<b}v(d)e(ad^2/b+td)\right|
+ \ll \mathcal W(v)b^{-1/2}\log b
+ \tag{17}
+\]
+for \(a\ne0\), uniformly in \(t\).
+
+The density difference before correction is exactly
+\[
+ V-W=-WH.
+\]
+Every term in this expansion contains a nonzero quadratic phase at **every digit**.
+
+It follows that
+\[
+ |\mathbb E_\mu F-\mathbb E_\nu F|
+ \leq
+ O(b)(b^{-1/2+o(1)})^{\eta L}
+ +b^{-\Omega(M)},
+\]
+proving (7).
+
+There is an even stronger fact for the projection. For **every** bounded \(F\), with no digit-product assumption,
+\[
+ \boxed{
+ |\mathbb E_\mu\Pi F-\mathbb E_\nu\Pi F|
+  \leq b^{-\Omega(L)}.
+ }
+ \tag{18}
+\]
+
+Indeed, each summand of \(\Pi F\) has the form
+\[
+ c_\theta(x,z)e(\theta y),\qquad |c_\theta(x,z)|\leq1.
+\]
+The exterior variables \(x,z\) are outside the projected window. On all the positions of \(y\), the factor \(e(\theta y)\) is a product of real linear digit phases. Integrating those positions against \(WH\) contributes \(\rho_b^{|y|}\).
+
+Summing the at most \(e^{O(b)}\) rational frequencies is harmless. The correction is handled by its sup norm.
+
+Finally,
+\[
+ |\mathbb E_\nu(F-\Pi F)|\leq b^{-\Omega(L)}
+\]
+for every bounded \(F\), by rational separation and the fact that the compulsory frequencies \(a/m\) belong to the projection.
+
+Combining these estimates proves (8).
+
+This part is stronger than the sparse-coordinate projection lemma of my previous answer: there is no need to classify the rational frequencies by their centered digits.
+
+---
+
+## 2.5. The mask estimate: why averaging the quadratic frequencies matters
+
+Here there is a potential pitfall in the proposed quadratic obstruction.
+
+A mask can be very Fourier-uniform and nevertheless be highly correlated with a quadratic phase. For example, take the inverse image under \(d\mapsto d^2\bmod b\) of a short interval. Linear Fourier-uniformity alone does not make quadratic exponential sums over the mask small.
+
+A *single* hidden cosine is therefore unsafe.
+
+For the average (4), however, there is a simple orthogonality argument.
+
+Let the digits be independent uniform samples from their respective masks \(R_i\), and denote that product law by \(\lambda_B\). For any one coordinate,
+\[
+ \sup_{u\bmod b}\Pr_{\lambda_B}(z_i^2=u)
+ \leq \frac2{|R_i|}.
+ \tag{19}
+\]
+Convolution cannot increase the largest atom. Hence
+\[
+ \Pr_{\lambda_B}(Q=q_D)\leq \frac2{|R_i|}.
+ \tag{20}
+\]
+
+We must also impose the compulsory linear congruence. Split the good-mask positions into two sets \(I_1,I_2\), each of linear size. Apply (20) to \(I_1\), condition on those digits, and use the Fourier-uniformity on \(I_2\) to obtain a linear-sum bound.
+
+There is a slight subtlety: the quadratic condition on \(I_2\) must not be discarded while claiming a factor \(1/m\). A convenient rigorous way to handle both conditions is instead to use the following two independent estimates on the Fourier side.
+
+For
+\[
+ A_i(h,a)=
+ \mathbb E_{d\in R_i}e(hd/m+ad^2/b),
+\]
+orthogonality gives
+\[
+ \sum_{a\bmod b}|A_i(h,a)|^2\leq \frac{2b}{|R_i|}.
+ \tag{21}
+\]
+Also, when \(a=0\), the linear-sum estimate is available from (1).
+
+For the bound uniform in arbitrary mask sizes, one can use two independent groups of coordinates and the following elementary counting estimate, which avoids having to control the joint Fourier spectrum.
+
+For two independent digits \(x\in R_i,y\in R_j\), prescribed values of
+\[
+ x+y\bmod m,\qquad x^2+y^2\bmod b
+\]
+have at most six preimages. Indeed \(x+y\) has at most three lifts to the integer range, and each lift gives a quadratic equation modulo \(b\) with at most two roots.
+
+Thus
+\[
+ \sup_{u,v}\Pr_{\lambda_B}(\Sigma=u,Q=v)
+ \leq \frac6{|R_i||R_j|}.
+ \tag{22}
+\]
+
+**Correction to the strength of (10):** this elementary argument gives
+\[
+ \frac{|\mathbb E_\mu F-\mathbb E_\nu F|}{\lambda(B)}
+ \ll \frac{b}{|R_i||R_j|}+\frac1b+b^{-\Omega(L)}
+ \tag{23}
+\]
+for two large masks. This suffices for fixed-density masks, in particular \(R_i=D\), but does not prove (10) for arbitrarily thin Fourier-uniform masks. The separate bounds (19) and (21) are not by themselves sufficient to remove that issue.
+
+I therefore claim the scalar quadratic theorem with (23) in place of (10) for general masks. The stronger construction below resolves the thin-mask issue altogether, and gives much better accuracy too.
+
+I have left the distinction explicit because it is easy to overlook the loss of \(b\) from the compulsory congruence in this calculation.
+
+---
+
+## 2.6. Fixed-label factorial moments
+
+For typical \(D\), the scalar construction is particularly strong.
+
+Write
+\[
+ 1_D=p+(1-p)h_D.
+\]
+For every nonzero \(a\bmod b\), (12) and (16) give
+\[
+ \sup_t\left|
+ \mathbb E_{d\in D}e(ad^2/b+td)
+ \right|\leq b^{-c}
+ \tag{24}
+\]
+for some fixed \(c>0\). Here the \(U^3\) hypothesis on \(h_D\) suffices.
+
+Even after prescribing \(r=O(1)\) specific positions and their values, there remain \(L-r\) coordinates giving this saving. Consequently the difference of the corresponding membership-and-prescription probabilities under \(\mu\) and \(\nu\) is
+\[
+ p^{L-r}b^{-r}b^{-\Omega(L)}.
+\]
+
+The conditional factorial moments are sums of polynomially many such probabilities. They therefore agree up to power-saving errors.
+
+This is much stronger than just agreement of the Poisson limits. In particular, none of the fixed-label tests you mention distinguishes the construction.
+
+---
+
+# 3. A stronger Q1 obstruction: several quadratic checks, one per digit interval
+
+The scalar construction suggests the right improvement. We want the forbidden event to impose many independent equations, but the density difference must still consist entirely of phases that are structured in \(U^3\) and have strong cancellation against low-weight functions.
+
+The following construction does that.
+
+It also admits a variant which I think is particularly pertinent to Q2.
+
+## 3.1. The hidden statistic
+
+For now continue with prime \(b\). Partition the digit alphabet into
+\[
+ r=\lceil\log b\rceil
+\]
+consecutive intervals \(I_1,\ldots,I_r\), of sizes differing by at most one.
+
+For a word define
+\[
+ Q_u(z)=\sum_{i:z_i\in I_u} z_i^2,\qquad
+ q_u(D)=\sum_{d\in D\cap I_u}d^2.
+\]
+
+Consider the function
+\[
+ H_*(z)=\prod_{u=1}^r
+ \frac1{b-1}\sum_{a_u=1}^{b-1}
+ e\left(\frac{a_u(Q_u(z)-q_u(D))}b\right).
+ \tag{25}
+\]
+
+Each individual factor is either \(1\) or \(-1/(b-1)\). In particular
+\[
+ -1\leq H_*\leq1.
+\]
+Every permutation of \(D\) has \(H_*=1\).
+
+Set
+\[
+ V_*=W(1-H_*).
+\]
+
+Notice that \(V_*\) is not supported on the failure of one single quadratic equation. Rather it is supported on
+\[
+ (Q_1,\ldots,Q_r)\ne(q_1,\ldots,q_r).
+\]
+That is all that is needed to exclude permutations.
+
+The expansion of \(H_*\) is an average of digit products with common digit factor
+\[
+ h_{\boldsymbol a}(d)=
+ \sum_{u=1}^r1_{I_u}(d)e(a_ud^2/b),
+ \qquad a_u\ne0\quad\text{for all }u.
+ \tag{26}
+\]
+
+The crucial choice is that **none of the coefficients \(a_u\) is zero**.
+
+An interval indicator has Fourier \(\ell^1\) norm \(O(\log b)\). Consequently, uniformly in \(\boldsymbol a\),
+\[
+ \sup_t|\mathbb E_d h_{\boldsymbol a}(d)e(td)|
+ \leq b^{-1/2+o(1)},
+ \tag{27}
+\]
+and
+\[
+ \sup_t|\mathbb E_d f(d)h_{\boldsymbol a}(d)e(td)|
+ \leq b^{o(1)}\|f\|_{U^3}.
+ \tag{28}
+\]
+
+Thus Lemma 1 and the proofs of B, C+, E+ apply unchanged. The total coefficient mass is still one, regardless of the number of coefficient vectors.
+
+This is why using a vector of quadratic checks costs essentially nothing in the power-saving estimates.
+
+## 3.2. The stronger mask estimate
+
+Here is the useful new lemma.
+
+**Lemma 2 (many occupied quadratic checks).** Suppose at least \(\eta L\) of the masks \(R_i\) are Fourier-uniform with bias at most \(b^{-\delta}\). Under the independent uniform-mask law \(\lambda_B\),
+\[
+ \mathbb E_{\lambda_B}|H_*|
+ \leq e^{-\Omega_{\delta,\eta}(\log^2 b)}.
+ \tag{29}
+\]
+
+This needs no Gowers-uniformity of the masks.
+
+### Proof
+
+The Fourier assumption implies, by interval discrepancy,
+\[
+ \frac{|R_i\cap I_u|}{|R_i|}
+ =\frac1r+O(b^{-\delta}\log b)
+ =\frac{1+o(1)}r.
+ \tag{30}
+\]
+
+It also implies, by Parseval,
+\[
+ |R_i|\gg b^{\min(2\delta,1)}.
+ \tag{31}
+\]
+
+First expose the interval index of each sampled digit. For the \(\eta L\) good coordinates, these indices are independent and each interval has probability \((1+o(1))/r\).
+
+The probability that some interval receives no good coordinate is at most
+\[
+ r\exp(-cL/r).
+ \]
+
+On the complementary event, choose one good coordinate \(i_u\) in each interval. Conditional on the interval indices and all other digit values, these \(r\) remaining coordinates are independent, each uniform on \(R_{i_u}\cap I_u\).
+
+For its own quadratic equation, each has success probability at most
+\[
+ \frac2{|R_{i_u}\cap I_u|}
+ \ll r b^{-\min(2\delta,1)}.
+ \tag{32}
+\]
+
+The absolute value of the \(u\)-th factor in (25) is at most the indicator of success plus \(1/(b-1)\). Conditional independence gives
+\[
+ \mathbb E|H_*|
+ \leq r e^{-cL/r}
+ +\left(Cr b^{-\min(2\delta,1)}+\frac1{b-1}\right)^r.
+\]
+This is \(e^{-\Omega(\log^2 b)}\). \(\square\)
+
+Because \(W\leq b\), this estimate pays the compulsory-congruence factor without difficulty.
+
+For the corrected law \(\mu_*\) we obtain the following precise version of D+:
+
+\[
+ \boxed{
+ \left|\mathbb E_{\mu_*}F-\mathbb E_\nu F\right|
+ \leq e^{-\Omega_{\delta,\eta}(\log^2 b)}
+       \prod_i\frac{|R_i|}{b}
+ }
+ \tag{33}
+\]
+for
+\[
+ F=\prod_i v_i(z_i)1_{R_i}(z_i),\qquad |v_i|\leq1.
+\]
+
+**There is no shifted-weight restriction on the \(v_i\) in (33).**
+
+The same bound holds against the projected prediction:
+\[
+ \left|\mathbb E_{\mu_*}(F-\Pi F)\right|
+ \leq e^{-\Omega(\log^2 b)}
+       \prod_i\frac{|R_i|}{b}.
+ \tag{34}
+\]
+
+To see the latter assertion, use (18) with a small refinement. In bounding the projection coefficients, retain the trivial mask density from the projected window. Integrate the remaining mask indicators outside that window against the uniform product law. The same rational separation and Gauss argument then give the error relative to \(\lambda(B)\), rather than just an absolute error.
+
+For positive mask products, (33) is a genuine relative estimate, since \(\nu(B)=(1+o(1))\lambda(B)\) under these hypotheses. For signed products it is an estimate at the natural rectangle normalization.
+
+Moreover, \(r\) can be any fixed power of \(\log b\). Choosing \(r=\lceil\log^2 b\rceil\), for example, improves the right side of (33) to \(\exp(-\Omega(\log^3 b))\).
+
+### What this proves about Q1
+
+The interval-quadratic construction, with its multiplicative ANOVA correction, is my proposed obstruction against your enlarged classes:
+
+* exact agreement B, even for \(k/M\) arbitrarily close to \(1/2\);
+* power-saving C+;
+* power-saving E+, including arbitrary low-weight factors on linearly many positions;
+* rectangle-normalized D+ with better than \(e^{-\Omega(\log^2 b)}\) accuracy if desired;
+* all the fixed-label factorial moments;
+* zero permutations.
+
+For typical \(D\), one can in fact recover the power-saving prescribed-label estimates directly from (28), expanding \(1_D\) as before.
+
+This is the main result of my answer.
+
+---
+
+## 3.3. An important qualification about the meaning of D+
+
+If D+ is meant literally as
+\[
+ \left|\mathbb E_\mu F-\mathbb E_\nu F\right|
+ \leq o(1)\left|\mathbb E_\nu F\right|
+ \tag{35}
+\]
+for **every complex product**, then neither my construction nor, I think, the proposed extension of S6 gives such an estimate.
+
+In fact, (35) with such a rich class of functions is effectively an identification of the probability law.
+
+For example, take \(R_i=[b]\). Every singleton indicator has shifted-weight sum one:
+\[
+ v(d)=1_{d=d_0}
+ \quad\Longrightarrow\quad
+ \mathcal W(v)=1.
+\]
+Thus the products include individual-word indicators.
+
+If the prediction is \(\nu\), relative accuracy on these indicators alone excludes any law which removes a word of positive \(\nu\)-mass.
+
+Even without singleton products, cancellation between two low-weight functions can make the predicted complex answer zero, in which case literal relative accuracy would require exact equality.
+
+The actual sparse comparison as described in your question has an **absolute** \(e^{-100b}\) error. It cannot turn that into relative accuracy on individual words, whose probabilities are of order \(b^{-L}\).
+
+So I would formulate the meaningful obstruction theorem using (33)–(34), together with the independent power-saving comparisons (6)–(8). If you intend a different normalization by “relative accuracy against the projection's prediction,” that distinction needs to be resolved.
+
+---
+
+# 4. Q2: what new estimate on roots would defeat this?
+
+## 4.1. The scalar obstruction has a very specific detectable signature
+
+For the scalar law (5), on membership in \(D^L\) with typical \(D\),
+\[
+ \mathbb E_\mu\left[
+ e\left(\frac{a(Q-q_D)}b\right)\,\middle|\,D^L
+ \right]
+ =-\frac1{b-1}+b^{-\Omega(L)}
+ \tag{36}
+\]
+for every \(a\ne0\).
+
+This follows by multiplying the Fourier expansion (4) by the test phase. Exactly one term cancels the quadratic phase at every digit. The others have power-saving averages by (24).
+
+Thus the minimal root estimate that would exclude **this particular law** is weaker than a full quadratic local limit theorem.
+
+For instance, it would suffice to prove for \(a=1\) that
+\[
+ \mathbb E_n\left[
+ 1_X1_Y1_{D\ {\rm typical}}
+ e\left(\frac{Q(z)-q_D}{b}\right)
+ \right]
+ =
+ o\left(\frac{\Pr(X,Y,D\ {\rm typical})}{b}\right).
+ \tag{37}
+\]
+
+A more invariant and useful target is the following uniform bound.
+
+> **Quadratic digital Weyl estimate.** For every nonzero \(a\bmod b\),
+> \[
+> \left|\mathbb E_n
+> 1_X1_Y1_{D\ {\rm typical}}
+> e\left(\frac{a(Q(z)-q_D)}b\right)\right|
+> \leq o(b^{-1})\Pr(X,Y,D\ {\rm typical}).
+> \tag{QW}
+> \]
+
+By Fourier inversion, QW implies
+\[
+ \Pr(Q=q_D\bmod b\mid X,Y,D\ {\rm typical})
+ =\frac{1+o(1)}b.
+ \tag{38}
+\]
+
+That is a genuine new intermediate event on the way to being nice, although it only gains one modular constraint.
+
+For the interval-quadratic law of Section 3, the corresponding detectable statistic is \(H_*\) itself. Individual frequency coefficients in its expansion may be extremely small. One should target correlation with the **average of quadratic phases** (25), or a uniform relative estimate for that family, rather than expect any one scalar quadratic frequency to detect all variants.
+
+---
+
+## 4.2. Why the current high-order Gowers lifting cannot directly deliver QW
+
+There is a fairly concrete obstruction here, beyond the observation \(U^3(e(ad^2/b))=1\).
+
+Let
+\[
+ F(x)=\prod_{j=0}^{M-1}e(ax_j^2/b),
+ \qquad x\in\mathbb Z/b^M.
+\]
+
+Then, for \(a\ne0\),
+\[
+ \boxed{
+ \|F\|_{U^3(\mathbb Z/b^M)}
+ \geq (C\log b)^{-O(M)}.
+ }
+ \tag{39}
+\]
+
+In particular it cannot satisfy a bound \(b^{-cM}\) with an absolute \(c>0\).
+
+Here is one way to establish the lower bound.
+
+Choose shifts \(h\) all of whose base-\(b\) digits lie below \(b/4\). They comprise at least \(c^M\) of the shift space. On the box where every digit of \(x\) lies below \(b/2\), addition of \(h\) produces no carries, and therefore
+\[
+ F(x+h)\overline{F(x)}
+ =
+ e\left(\frac{a\sum_jh_j^2}{b}\right)
+ \prod_j e(2ah_jx_j/b).
+\]
+
+Multiply this derivative by the conjugate digit-product linear phase and the box indicator. Its average has modulus at least \(c^M\).
+
+The compensating digit product has Fourier \(\ell^1\) norm on \(\mathbb Z/b^M\) at most
+\[
+ (C\log b)^M.
+\]
+This follows from the same shifted-weight factorization used in your sparse step.
+
+Hence some ordinary Fourier coefficient of the derivative is at least \((C\log b)^{-O(M)}\), and so its \(U^2\) norm has that lower bound.
+
+Averaging over the indicated \(h\)'s in the \(U^3\) identity proves (39).
+
+By monotonicity the same obstruction applies at all higher Gowers orders.
+
+This has a specific implication for your machinery:
+
+**A transfer-matrix argument whose final gain is bounded by a high-order Gowers norm of the unmodified quadratic digit product cannot give the required power saving.**
+
+That does not rule out a modification of the differencing procedure. It says that the modification must do something before arriving at that norm.
+
+### My prediction about plausibility
+
+The most promising point at which to change the method is the treatment of the surviving exact linear floor windows after the two root Cauchy–Schwarz steps.
+
+For quadratic digit factors, one wants to retain **two or more different affine slopes simultaneously** and exploit non-cancellation of their quadratic coefficients.
+
+A toy example illustrates the distinction. On \(\mathbb F_b\),
+\[
+ \mathbb E_x
+ e\left(\frac{a}{b}\sum_{\ell=1}^t
+       \epsilon_\ell (u_\ell x+v_\ell)^2\right)
+\]
+has modulus \(b^{-1/2}\) whenever
+\[
+ \sum_\ell\epsilon_\ell u_\ell^2\ne0.
+ \tag{40}
+\]
+
+A generalized von Neumann bound which treats the individual quadratic phases as arbitrary bounded nuisance factors discards precisely the coefficient information in (40).
+
+The difficulty is that, in a full high-order additive cube of translates with the usual alternating signs, the quadratic coefficient vanishes identically. So one cannot simply insert Gauss sums at the end of the existing high-order Cauchy–Schwarz chain. One needs a configuration with genuinely different slopes before those cancellations are forced.
+
+I do not know whether the surviving floor windows in the actual proof admit such a configuration. That is a concrete question about the intermediate arithmetic identities, rather than a general question about improving the Gowers exponent.
+
+I would not identify QW with a particular named open problem on the information available. It resembles digital exponential-sum problems along polynomial sequences, but the exterior conditioning and the required uniformity in the digit modulus make the comparison with familiar fixed-base results quite uncertain.
+
+---
+
+# 5. Does a finite list of polynomial phases close the obstruction?
+
+I think the answer is **no**, in a stronger sense than just saying that arbitrary torus phases remain.
+
+There is a modification of the interval-quadratic construction in which the hidden statistic is structured enough to be controlled by \(U^3\) duality, but is not an ordinary polynomial phase on the digit alphabet, even approximately at power-saving scale.
+
+This is my second main idea.
+
+## 5.1. A quadratic of a coarsened digit
+
+Put
+\[
+ H_0=\lfloor\sqrt b\rfloor,\qquad
+ x(d)=\left\lfloor\frac d{H_0}\right\rfloor.
+\]
+Choose a prime
+\[
+ H_0<q<2H_0.
+\]
+
+Consider the digit phase
+\[
+ u_\alpha(d)=e(\alpha x(d)^2).
+ \tag{41}
+\]
+
+This is a simple example of a generalized polynomial phase. It is quadratic in a quotient digit, not in \(d\) itself.
+
+Choose a set \(K\subseteq\{1,\ldots,q-1\}\) consisting of coefficients satisfying
+\[
+ \left\|\frac{va}{q}\right\|\geq H_0^{-1/4}
+ \quad\text{for all }1\leq v\leq H_0^{1/8}.
+ \tag{42}
+\]
+
+A union bound gives
+\[
+ |K|=q-O(qH_0^{-1/8}).
+\]
+It is symmetric under \(a\mapsto q-a\).
+
+Two properties of this family are useful.
+
+### Property I: dual control by \(U^3\)
+
+Uniformly in real \(\alpha,t\),
+\[
+ \left|\mathbb E_{d<b}
+ f(d)e(\alpha x(d)^2+td)\right|
+ \leq (\log b)^{O(1)}\|f\|_{U^3(\mathbb Z/b)}.
+ \tag{43}
+\]
+
+Here is a proof sketch with the carry issue included.
+
+For a shift \(h\), consider
+\[
+ x(d+h\bmod b)-x(d).
+\]
+It is constant on a bounded number of pieces, obtained by separating:
+
+* whether \(d+h\) wraps modulo \(b\);
+* the carry of the remainder \(d\bmod H_0\) past the next multiple of \(H_0\).
+
+On each such piece the derivative of the phase (41) is a constant times
+\[
+ e(\gamma x(d)).
+\]
+Now
+\[
+ e(\gamma x(d))
+ =e(\gamma d/H_0)e(-\gamma\{d/H_0\}),
+\]
+where the second factor is periodic with period \(H_0\) and has Fourier \(\ell^1\) norm \(O(\log b)\) on that period. Restricting its Fourier expansion to the digit alphabet costs another logarithm by interpolation.
+
+The interval and remainder conditions defining each piece also have restricted Fourier \(\ell^1\) norm \((\log b)^{O(1)}\).
+
+Thus every derivative of the phase has Fourier \(\ell^1\) norm at most \((\log b)^{O(1)}\) on \(\mathbb Z/b\).
+
+Applying the \(U^2\) Fourier bound to the derivative of \(f\) and averaging over \(h\) proves (43) by the \(U^3\) identity and Hölder.
+
+The same argument allows multiplication by indicators of intervals, at polylogarithmic cost.
+
+### Property II: power-saving orthogonality to bounded-degree ordinary polynomials
+
+For every fixed degree \(R\), there exists \(c_R>0\) such that
+\[
+ \boxed{
+ \sup_{\deg P\leq R}
+ \left|\mathbb E_{d<b}
+ e\left(\frac aq x(d)^2+P(d)\right)\right|
+ \leq b^{-c_R}
+ }
+ \tag{44}
+\]
+uniformly in \(a\in K\), where \(P\) has arbitrary real coefficients.
+
+The conclusion also holds on intervals of length \(b/(\log b)^{O(1)}\), with normalized averaging.
+
+This is the feature that makes the example relevant even after ordinary quadratic and higher polynomial-phase estimates are added to the tools.
+
+### Proof idea for (44)
+
+I give the inverse-Weyl argument because it explains why the quotient digit is useful.
+
+Write
+\[
+ d=H_0x+y,\qquad 0\leq y<H_0.
+\]
+Up to an \(O(b^{-1/2})\) boundary error, the average becomes a two-variable polynomial average on an \(H_0\)-by-\(H_0\) box:
+\[
+ \mathbb E_{x,y}
+ e\left(\frac aq x^2+P(H_0x+y)\right).
+ \tag{45}
+\]
+
+Use the standard fixed-degree inverse theorem for polynomial Weyl sums on a box: if a polynomial average on a box of side \(H_0^{1-o(1)}\) has magnitude \(H_0^{-o(1)}\), then its nonconstant monomial coefficients admit simultaneous rational approximations, with common denominator \(H_0^{o(1)}\) and error \(H_0^{-\deg+o(1)}\) at each monomial.
+
+One can use the quantitative multiparameter polynomial equidistribution theorem here, or derive the needed fixed-degree assertion by Weyl differencing and coefficient descent.
+
+Suppose (44) fails along a sequence, and write \(P(d)=\sum_j\theta_jd^j\).
+
+For every \(j\geq3\), the coefficients of \(x^v y^{j-v}\) in (45) are
+\[
+ {j\choose v}H_0^v\theta_j,\qquad 0\leq v\leq j.
+\]
+The simultaneous approximations imply, after multiplying the denominator by a bounded degree-dependent integer, that
+\[
+ \|uH_0^v\theta_j\|\leq H_0^{-j+o(1)}
+ \quad(0\leq v\leq j)
+\]
+for some \(u=H_0^{o(1)}\).
+
+These successive constraints force the fractional part of \(u\theta_j\) to be \(H_0^{-2j+o(1)}\). In particular those higher coefficients are consistent with an ordinary polynomial close to a small-denominator rational polynomial on the full \(d\)-scale. They create no difficulty for the following degree-two contradiction.
+
+The three quadratic coefficients give
+\[
+ \begin{aligned}
+ \|u\theta_2\|&\leq H_0^{-2+o(1)},\\
+ \|2uH_0\theta_2\|&\leq H_0^{-2+o(1)},\\
+ \|u(H_0^2\theta_2+a/q)\|&\leq H_0^{-2+o(1)}.
+ \end{aligned}
+ \tag{46}
+\]
+
+The first two force
+\[
+ \|u\theta_2\|\leq H_0^{-3+o(1)}
+\]
+after harmless multiplication by two. Hence the third implies
+\[
+ \|ua/q\|\leq H_0^{-1+o(1)},
+\]
+contradicting (42).
+
+The same contradiction proves uniform power saving: otherwise one could choose a subsequence exhibiting \(H_0^{-o(1)}\) correlation.
+
+This proof uses a standard quantitative polynomial inverse result as an input. I have checked the coefficient argument following that input, but have not written out an independent elementary proof of the multiparameter inverse theorem.
+
+---
+
+## 5.2. Building the stronger obstruction from the coarsened digit
+
+Partition the digit alphabet into \(r=\lceil\log b\rceil\) intervals, aligned with the quotient-digit boundaries as far as possible. Define
+\[
+ Q_u'(z)=\sum_{i:z_i\in I_u}x(z_i)^2.
+\]
+
+Replace each factor of (25) by
+\[
+ \frac1{|K|}\sum_{a\in K}
+ e\left(\frac{a(Q_u'(z)-Q_u'(D))}q\right).
+ \tag{47}
+\]
+Their product, say \(H_*'\), is real, has absolute value at most one, and equals one on permutations.
+
+Now use the density \(W(1-H_*')\) and the same correction.
+
+The estimates needed for the proof follow from:
+
+* (43), for C+;
+* (44) with \(R=1\), for the low-weight comparison and the correction;
+* (44) with general fixed \(R\), for ordinary polynomial-phase tests;
+* the interval discrepancy argument of Lemma 2, for the mask estimate.
+
+For the last point, the fibers of
+\[
+ d\longmapsto x(d)^2\bmod q
+\]
+are unions of \(O(1)\) intervals of length \(O(\sqrt b)\), since \(x(d)\) has range comparable to \(q\). A Fourier-uniform mask therefore assigns each fiber probability at most
+\[
+ O(b^{-1/2}+b^{-\delta}\log b).
+\]
+Conditioning on its interval index costs at most \(O(r)\).
+
+Also, outside zero residue, each factor of (47) is at most \(O(H_0^{-1/8})\) in modulus, because \(K\) omits only an \(O(H_0^{-1/8})\) proportion of the full residue system.
+
+The proof of Lemma 2 then gives the same \(e^{-\Omega(\log^2 b)}\) estimate.
+
+### Consequence
+
+For this modified law, one has in addition to A, B, C+, D+, E+:
+\[
+ \left|
+ \mathbb E_{\mu_*'}\prod_i e(P_i(z_i))
+ -
+ \mathbb E_\nu\prod_i e(P_i(z_i))
+ \right|
+ \leq b^{-\Omega_R(L)}
+ \tag{48}
+\]
+whenever every \(P_i\) has degree at most \(R\), for any fixed \(R\).
+
+The same holds when the polynomial phases are multiplied by low-Fourier-\(\ell^1\) factors on a positive fraction of positions.
+
+Thus, subject to the standard inverse-Weyl input in (44), ***even adding all ordinary real polynomial phases of every fixed degree as power-saving comparisons does not remove the obstruction.***
+
+This does not say that the torus formula is the only possible way forward. It says that replacing arbitrary digit phases by a finite, or bounded-degree, hierarchy of ordinary polynomial phases misses structured functions of a different kind.
+
+The relevant enlargement appears to be toward generalized polynomial or other bounded-complexity higher-order Fourier objects. Whether some manageable class of those suffices is a separate question; I do not have a closure theorem.
+
+---
+
+# 6. Q3: an exact middle digit-sum local limit theorem
+
+I think this is a worthwhile intermediate theorem. The projected characteristic function calculation is quite tractable.
+
+There are two cautions:
+
+1. The complement of very narrow major arcs does **not** have uniform \(e^{-\Omega(L)}\) suppression. There is a Gaussian transition region.
+2. An LLT with the *full* variance \(L\operatorname{Var}_D(d)\) needs appropriate control of the end windows, not just control of their membership probability.
+
+I'll formulate the precise argument.
+
+## 6.1. The rational projection lemma for a variable linear phase
+
+Let \(M=\Theta(L)\) be the core length. Define
+\[
+ A_D(t,\theta)=
+ \prod_{j=0}^{M-1}\phi_D(t-b^j\theta).
+\]
+
+**Lemma 3 (linear-phase projection).** Suppose \(D\) has Fourier bias at most \(b^{-\delta}\). Uniformly for
+\[
+ |t|\leq \frac1{2m},
+\]
+one has
+\[
+ \sum_{\substack{\theta\in\Theta\\\theta\ne0}}
+ |A_D(t,\theta)|
+ \leq e^{-\Omega(\log^2 b)}.
+ \tag{49}
+\]
+Also
+\[
+ |\phi_D(t)|^M
+ \leq \exp(-cMb^2t^2).
+ \tag{50}
+\]
+
+For applications to the LLT, a uniform error \(o(L^{-1/2})\) in (49) would suffice.
+
+I believe (49) follows from the centered-digit coding already underlying S5. Here is a proof with the transition region included.
+
+Write \(u=b|t|\leq 0.51\), and use centered \(\beta_j=b^j\theta\), with
+\[
+ a_j=b\beta_j-\beta_{j+1}\in\mathbb Z.
+\]
+
+For \(u\) below a small fixed constant \(u_0\), the following bound is useful: each nonzero \(a_j\) can be charged to positions \(j,j+1\) with a loss
+\[
+ |\phi_D(t-\beta_j)\phi_D(t-\beta_{j+1})|
+ \leq C\big(u+b^{-\delta'}\big)
+ \tag{51}
+\]
+for some \(\delta'>0\).
+
+To verify it, distinguish two cases.
+
+* If \(\|\beta_{j+1}\|\geq b^{-\delta'}\), the factor at \(j+1\) is power-small by the geometric-series bound and interpolation.
+* Otherwise \(b\beta_j=a_j+\beta_{j+1}\), with nonzero integer \(a_j\). The numerator of the geometric sum at \(t-\beta_j\) is \(O(u+b^{-\delta'})\); its normalized denominator is bounded below by an absolute constant.
+
+A greedy disjoint-pair choice charges at least a constant fraction of the nonzero centered digits.
+
+Partition the core into an even number \(P\asymp\log b\) of blocks of length
+\[
+ \ell\asymp_C b/\log b,\qquad b^\ell>10Q^2.
+\]
+
+On each block, the centered-digit code is injective on the rational frequency set: identical codes imply initial frequencies within \(b^{-\ell}\), contradicting rational separation. A nonzero rational with denominator coprime to \(b\) also cannot have an all-zero code on a block this long. One can omit a bounded number of end digits to accommodate (51), increasing \(\ell\) slightly.
+
+By Hölder across blocks, it therefore suffices to sum the \(P\)-th powers of the block products. For each block the code count gives a bound of the form
+\[
+ \sum_{\theta\ne0}|A_{\rm block}(t,\theta)|^P
+ \leq
+ \left(1+C b\, [C(u+b^{-\delta'})]^{cP}\right)^\ell-1.
+ \tag{52}
+\]
+The constants absorb coding choices at the block boundaries.
+
+If \(u\leq b^{-\delta'}\), the right side is \(e^{-\Omega(\log^2 b)}\).
+
+For the intermediate range
+\[
+ b^{-\delta'}<u<u_0,
+\]
+also use a uniform pairwise contraction
+\[
+ |\phi_D(t-\beta_j)\phi_D(t-\beta_{j+1})|
+ \leq \exp(-c u^2).
+ \tag{53}
+\]
+This follows from the same dynamical observation as (2): two successive \(\beta_j\) cannot both be closer than a small constant times \(|t|\) to \(t\), since their discrepancy must account for \(mt\).
+
+A local variance bound and the geometric-series estimate then imply (53). Use half of the available exponent for (52) and half for (53). Choose the fixed \(u_0\) sufficiently small that the coding sum with the halved exponent is bounded. The other half gives
+\[
+ e^{-cMu^2}\leq e^{-b^{c'}}
+\]
+on this range, taking \(\delta'<1/2\).
+
+Finally, for \(u_0\leq u\leq0.51\), use the two-block large-sieve argument of Section 1 and the constant pairwise contraction.
+
+This proves (49), up to the same harmless block-end coding conventions as in S5. Bound (50) follows either from the variance and (1), or directly from the characteristic-function identity
+\[
+ 1-|\phi_D(t)|^2
+ =\mathbb E_{d,d'\in D}\big(1-\cos(2\pi t(d-d'))\big).
+\]
+
+In particular, the true main contribution near zero is
+\[
+ \phi_D(t)^M,
+\]
+not a discontinuous major-arc approximation switching immediately to exponential suppression.
+
+For example \(t=1/(b\sqrt L)\) gives a characteristic function of constant size. At \(t=(\log b)/(b\sqrt L)\), one expects \(e^{-\Theta(\log^2 b)}\), not \(e^{-\Theta(L)}\).
+
+---
+
+## 6.2. What follows directly from the projected comparison
+
+Let the end guards have total length \(g=L-M\), and let \(S_G\) be their digit sum. Put
+\[
+ \mu_D^{(1)}=\frac1L\sum_{d\in D}d,\qquad
+ \sigma_D^2=\frac1L\sum_{d\in D}(d-\mu_D^{(1)})^2.
+\]
+Thus \(s=L\mu_D^{(1)}\).
+
+Let \(\mathcal H\) denote the event that the exterior is distinct, \(D\) is typical, and the two guards lie in \(D\). On this event use a weight \(p^M\), corresponding to the independent membership probability of the core.
+
+Write \(\mathbb E_{\rm guard}\) for the resulting normalized law of the exterior, \(D\), and guards.
+
+Assume your extension of the sparse/dense comparison, uniformly in the real phase \(t\). Then Lemma 3 gives
+\[
+ \begin{split}
+ &\mathbb E\left[
+  e(t(\Sigma-s))\mid X,Y,D\ {\rm typical}
+ \right]\\
+ &\quad=
+ \mathbb E_{\rm guard}\left[
+ e(t(S_G-s))\phi_D(t)^M
+ \right]+O(e^{-\Omega(\log^2 b)})
+ \end{split}
+ \tag{54}
+\]
+uniformly on the fundamental interval \(|t|\leq1/(2m)\).
+
+The normalization at \(t=0\) comes from the same comparison and (49). The summed root errors \(e^{-100b}\) are negligible at this scale.
+
+Because \(\Sigma-s\) is automatically a multiple of \(m\),
+\[
+ 1_{\Sigma=s}
+ = m\int_{-1/(2m)}^{1/(2m)}
+ e(t(\Sigma-s))\,dt.
+ \tag{55}
+\]
+
+Apply (54), (55), and a uniform one-dimensional local central limit argument to the independent \(M\)-digit characteristic function. Typicality gives \(\sigma_D^2\asymp b^2\) and bounded normalized third moments. Hence
+
+\[
+\boxed{
+\begin{aligned}
+ &\Pr(\Sigma=s\mid X,Y,D\ {\rm typical})\\
+ &\quad=
+ \mathbb E_{\rm guard}
+ \left[
+ \frac{m}{\sqrt{2\pi M}\,\sigma_D}
+ \exp\left(
+ -\frac{(S_G-g\mu_D^{(1)})^2}{2M\sigma_D^2}
+ \right)
+ \right]
+ +o(L^{-1/2}).
+\end{aligned}}
+\tag{56}
+\]
+
+The error in the Gaussian approximation is uniform in the integer being sought; this follows by bounding the absolute integral of the difference of the characteristic functions. Therefore one does not need a preliminary bound on the guard sums to obtain (56).
+
+I think (56) is the right intermediate conclusion **without any additional claim about the guards**.
+
+It says that the core supplies an independent Gaussian smoothing kernel even after the exterior and end-window restrictions. This is already reasonably informative.
+
+---
+
+## 6.3. The endpoint lemma needed for the full LLT
+
+A sufficient additional statement is extremely specific:
+
+> **Guard CLT lemma.** Under the membership-weighted guard law above,
+> \[
+> \frac{S_G-g\mu_D^{(1)}}{\sigma_D\sqrt g}
+> \ \Longrightarrow\ \mathcal N(0,1).
+> \tag{57}
+> \]
+
+No local limit theorem or exponential precision at the guards is necessary. Ordinary weak convergence suffices.
+
+If \(g/L\) has a limit in \((0,1)\), then (57) gives
+\[
+ \mathbb E_{\rm guard}
+ \exp\left(
+ -\frac{(S_G-g\mu_D^{(1)})^2}{2M\sigma_D^2}
+ \right)
+ =
+ (1+o(1))\sqrt{\frac ML}.
+\]
+For \(g=o(L)\), the weaker tightness statement
+\[
+ S_G-g\mu_D^{(1)}=o_{\Pr}(b\sqrt L)
+\]
+is sufficient.
+
+Also, Fourier-typicality implies
+\[
+ \sigma_D^2=(1+o(1))\,b^2/12.
+\]
+This follows by interval discrepancy, or by Fourier approximation of the first two normalized moments.
+
+Consequently (56) becomes
+
+\[
+ \boxed{
+ \Pr(\Sigma=s\mid X,Y,D\ {\rm typical})
+ =(1+o(1))\frac{b-1}{\sqrt{2\pi L}\,\sigma_D}
+ =(1+o(1))\sqrt{\frac6{\pi L}}.
+ }
+ \tag{58}
+\]
+
+Equivalently,
+\[
+ \Pr(X,Y,D\ {\rm typical},\Sigma=s)
+ =(1+o(1))\sqrt{\frac6{\pi L}}\,
+ \Pr(X,Y,D\ {\rm typical}).
+ \tag{59}
+\]
+
+This is exactly the congruence-conditioned model value.
+
+### Does S6 already imply the guard lemma?
+
+That depends on the precise scope of the end-window averaging statement.
+
+If it averages the two guard windows against arbitrary bounded digit products of the form
+\[
+ \prod_{i\in G}1_D(z_i)
+ e\left(\frac{it_1(z_i-\mu_D^{(1)})}{\sigma_D\sqrt g}\right)
+\]
+(with \(i\) here denoting the imaginary unit in the exponential), at membership-relative \(o(1)\) accuracy, then the characteristic-function proof of (57) is immediate. Equivalently, use \(e(t_1(z_i-\mu_D^{(1)})/(2\pi\sigma_D\sqrt g))\) in your notation.
+
+If it is only an end-window estimate for the positive product \(\prod_{i\in G}1_D(z_i)\), then that single estimate is insufficient. The guard CLT is a real additional lemma.
+
+There is a useful way to seek it by **positive tests** rather than signed phases. It suffices to establish the endpoint averaging for small real exponential tilts,
+\[
+ \prod_{i\in G}1_D(z_i)
+ \exp\left(\frac{u(z_i-\mu_D^{(1)})}{\sigma_D\sqrt g}\right),
+ \qquad u\ \text{fixed}.
+ \tag{60}
+\]
+After normalization, every factor is nonnegative and differs from its mask by \(O(g^{-1/2})\) in relative size.
+
+Such products give the moment generating function of the normalized guard sum, and convergence to \(e^{u^2/2}\) implies (57).
+
+I would check the endpoint proof for (60) before trying to establish a full endpoint LLT.
+
+### Is (59) new, and does it buy anything?
+
+I cannot certify novelty without the full written proof and a literature check. It is not one of S1–S9 as stated, and it is a nontrivial strengthening of the compulsory congruence.
+
+It buys a necessary exact integer equality, at the correct polynomial cost. In particular, it reaches a genuinely thinner event than the membership condition without paying another exponential factor.
+
+It does **not** materially reduce the remaining exponential permutation cost. Indeed the interval-quadratic obstruction above is compatible with the linear digit-sum characteristic function and its LLT: the comparison (7) applies to the full linear characteristic function, and the typical-\(D\) membership version follows from the Gowers bounds. Yet no permutation survives.
+
+So I would regard the LLT as a valuable theorem about the arithmetic distribution, and an important test of the machinery, rather than evidence that the remaining permutation step has become a low-dimensional deviation problem.
+
+---
+
+# 7. Three finite tests
+
+These tests use only the Python standard library. I have not run them. I'll distinguish predictions implied by the proofs from numerical predictions based on the asymptotic picture.
+
+## Test 1 — Q1: uniformity of quadratic deletion on small fibers
+
+Take \(b=97,L=20\), and use your verified alphabet
+\[
+ D=\{19j+t:0\leq j<5,\ t\in\{0,1,4,6\}\}.
+\]
+
+For the scalar quadratic construction, look at all two-coordinate fibers before making the ANOVA correction. The remaining 18 independent digits have a joint distribution of
+\[
+ \left(\sum d\bmod96,\ \sum d^2\bmod97\right).
+\]
+
+My prediction is that removing the prescribed quadratic residue and multiplying by \(97/96\) changes the total mass of **every two-coordinate fiber** by less than \(2.5\cdot10^{-7}\) in relative value.
+
+This follows from the elementary finite bound
+\[
+ \max_{a\ne0,t}
+ \left|\mathbb E_{d<97}e(ad^2/97+td)\right|
+ \leq
+ \sqrt{\frac{1+2H_{48}}{97}}<\frac13,
+\]
+where \(H_{48}=\sum_{j=1}^{48}1/j\). The bound follows by squaring the sum and estimating its shifted geometric sums.
+
+The resulting relative error is bounded by
+\[
+ \frac{96\cdot3^{-18}}{1-95\cdot97^{-18}}
+ <2.5\cdot10^{-7}.
+\]
+
+Here is an exact integer test on all residues at once.
+
+```python
+b, m, length = 97, 96, 18
+
+# C[s][q] counts words by sum and quadratic sum.
+C = [[0]*b for _ in range(m)]
+C[0][0] = 1
+
+shifts = [(d % m, d*d % b) for d in range(b)]
+
+for step in range(length):
+    T = [[0]*b for _ in range(m)]
+    for ds, dq in shifts:
+        for s in range(m):
+            src = C[s]
+            dst = T[(s + ds) % m]
+            if dq == 0:
+                for q in range(b):
+                    dst[q] += src[q]
+            else:
+                for q in range(b):
+                    dst[(q + dq) % b] += src[q]
+    C = T
+
+worst_num, worst_den = 0, 1
+
+for row in C:
+    S = sum(row)
+    for a in row:
+        # Ratio after deleting this quadratic residue:
+        # 97*(S-a)/(96*S).
+        num = abs(S - 97*a)
+        den = 96*S
+        assert 4000000*num < den
+        if num*worst_den > worst_num*den:
+            worst_num, worst_den = num, den
+
+print("worst relative change:", worst_num / worst_den)
+```
+
+**Refutation criterion:** any failure of the assertion contradicts the stated finite Gauss/fiber calculation.
+
+The point of this test is not merely that a residue can be forbidden. It is that the uncorrected deletion is already extraordinarily close on all two-coordinate fibers, which is precisely the hypothesis behind the stronger correction lemma.
+
+---
+
+## Test 2 — Q2: the coarsened quadratic is independent of exact first and second power sums
+
+Here is a small exact combinatorial prediction illustrating why ordinary global quadratic information need not determine the quotient-digit quadratic.
+
+Use \(b=97\), \(H_0=9\), \(q=11\), and define two triples
+\[
+ A_s=(s,s+4,s+5),\qquad
+ B_s=(s+1,s+2,s+6).
+\]
+They have exactly the same sum and exactly the same sum of squares, over the integers.
+
+Choose the four shifts
+\[
+ s=8,12,26,30.
+\]
+
+Changing \(A_s\) to \(B_s\) changes
+\[
+ \sum_d\lfloor d/9\rfloor^2
+\]
+by \(1,3,5,7\), respectively.
+
+Let \(D\) be the union of the eight triples. It has exactly 20 labels. Begin with a permutation containing the four pairwise disjoint triples
+\[
+ B_8,\ A_{12},\ B_{26},\ A_{30}.
+\]
+Replace any subset of the four triples by its partner.
+
+**Prediction:** the resulting 16 words attain all 11 residues of the quotient-digit quadratic, while preserving the exact ordinary first and second digit power sums and using only labels in \(D\).
+
+```python
+from itertools import product
+
+def A(s):
+    return (s, s+4, s+5)
+
+def B(s):
+    return (s+1, s+2, s+6)
+
+ss = (8, 12, 26, 30)
+
+D = set()
+for s in ss:
+    D.update(A(s))
+    D.update(B(s))
+
+assert len(D) == 20
+
+original = [B(8), A(12), B(26), A(30)]
+partners = [A(8), B(12), A(26), B(30)]
+
+original_digits = [d for triple in original for d in triple]
+assert len(set(original_digits)) == 12
+
+tail = sorted(D - set(original_digits))
+
+S1 = sum(D)
+S2 = sum(d*d for d in D)
+
+residues = set()
+
+for choices in product((0, 1), repeat=4):
+    word = tail[:]
+    for i, c in enumerate(choices):
+        word.extend(partners[i] if c else original[i])
+
+    assert len(word) == 20
+    assert set(word) <= D
+    assert sum(word) == S1
+    assert sum(d*d for d in word) == S2
+
+    residues.add(sum((d//9)**2 for d in word) % 11)
+
+print(sorted(residues))
+assert residues == set(range(11))
+```
+
+This prediction is algebraic, not heuristic. Its failure would indicate an error in the explicit gadget.
+
+It does not test the full asymptotic inverse-Weyl argument. Rather, it tests the phenomenon that motivates going beyond an ordinary second power sum: even exact first and second sums, together with membership in the correct set, leave room for an independent structured quadratic constraint.
+
+---
+
+## Test 3 — Q3: the congruence-conditioned local limit prediction
+
+For the original \(97,20\) alphabet, count words in \(D^{20}\) by their exact sum. This costs very little.
+
+The exact model value is
+\[
+ \frac{\#\{z\in D^{20}:\Sigma(z)=815\}}
+      {\#\{z\in D^{20}:\Sigma(z)\equiv815\pmod{96}\}}.
+\]
+
+Here
+\[
+ \sigma_D^2=727.6875,
+\]
+so the LLT prediction is
+\[
+ \frac{96}{\sqrt{2\pi\cdot20\cdot727.6875}}
+ \simeq0.3175.
+\]
+
+My finite-size prediction is that the exact answer is between \(0.30\) and \(0.34\). Unlike Tests 1 and 2, this interval is a numerical prediction from the Gaussian approximation, not a proved finite-error bound.
+
+```python
+from math import sqrt, pi
+from fractions import Fraction
+
+b, L = 97, 20
+m = b - 1
+
+D = [19*j + t for j in range(5) for t in (0, 1, 4, 6)]
+s = sum(D)
+
+def sum_counts(alphabet, length):
+    C = [1]
+    for _ in range(length):
+        T = [0]*(len(C) + max(alphabet))
+        for x, count in enumerate(C):
+            if count:
+                for d in alphabet:
+                    T[x+d] += count
+        C = T
+    return C
+
+C = sum_counts(D, L)
+
+exact = Fraction(C[s], sum(C[s % m::m]))
+
+mean = Fraction(s, L)
+var = sum((Fraction(d)-mean)**2 for d in D) / L
+predicted = m / sqrt(2*pi*L*float(var))
+
+print("variance:", float(var))
+print("exact:", float(exact))
+print("LLT prediction:", predicted)
+print("ratio:", float(exact) / predicted)
+
+assert Fraction(30, 100) < exact < Fraction(34, 100)
+```
+
+One can also isolate the endpoint issue in (56). Split the word into a 12-digit core and 8 guards, calculate both sum distributions by the same DP, and compare the exact central probability to the average Gaussian smoothing kernel:
+
+```python
+M, g = 12, 8
+G = sum_counts(D, g)
+
+from math import exp
+
+sigma2 = float(var)
+mu = float(mean)
+
+smoothed = 0.0
+for S, count in enumerate(G):
+    smoothed += (
+        count / len(D)**g
+        * m / sqrt(2*pi*M*sigma2)
+        * exp(-(S-g*mu)**2 / (2*M*sigma2))
+    )
+
+print("guard-smoothed approximation:", smoothed)
+```
+
+A useful variant is to replace \(G\) by a point mass at its mean, or a distribution with twice its original variance. The smoothing prediction then changes, even though the core distribution and the total guard membership mass have not changed. This directly tests why the endpoint CLT lemma cannot simply be omitted.
+
+---
+
+# 8. What I would prioritize
+
+My view after your objection is that the most useful separation is now the following.
+
+| New information on roots | What it excludes |
+|---|---|
+| Low-weight linear-phase sparse comparison | The original hidden digit-sum bit |
+| Linear digit-sum LLT | The same bit, with much more arithmetic information |
+| Scalar quadratic digital Weyl estimate QW | The scalar quadratic-deletion law |
+| Interval-wise quadratic tests with sufficient uniformity | The interval-quadratic law |
+| All ordinary polynomial-phase tests of fixed degree | Still not the coarsened-digit quadratic law |
+| An estimate exploiting correlations between several quadratic slopes before high-order differencing | Potentially a starting point for genuinely new information |
+
+The result I am most confident about is the interval-quadratic obstruction of Section 3. Its proof uses only elementary Fourier estimates, the ANOVA correction, interval discrepancy, and conditional independence of one selected digit per interval. It addresses the precise failure of the old bit under your stronger sparse comparison.
+
+The coarsened-digit extension is more ambitious. Its key ingredient is the application of quantitative inverse Weyl theory to (45); I would want that step independently checked before treating the hierarchy claim as a finished written theorem.
+
+For the actual roots, I would first pursue the guard CLT and the linear digit-sum LLT. They look closest to the machinery already available. But for overcoming the obstruction, I would focus on the projected configuration immediately **before** the high-order Cauchy–Schwarz elimination in S3. The lower bound (39) suggests that trying to get the desired saving after that elimination is asking the wrong norm to distinguish the relevant functions.

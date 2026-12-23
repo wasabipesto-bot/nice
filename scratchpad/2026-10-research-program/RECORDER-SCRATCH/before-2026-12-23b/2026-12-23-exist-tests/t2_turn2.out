@@ -1,0 +1,5 @@
+T1 worst relative change over all fibers: 2.5773825911407215e-14 < 2.5e-7: True
+T1 max per-digit quadratic mean (a=1..4, t grid step 1/3104): 0.1683 at (1, 0.13917525773195877) ; bound sqrt((1+2H48)/97) = 0.3198
+T2 |D| = 18 all 16 words are permutations of D with equal power sums: False residues: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+T3 var 727.6875 exact 0.3149136452978691 prediction 0.3175 ratio 0.992 in (0.30,0.34): True
+T3 guard-smoothed approximation (12 core + 8 guards): 0.3164

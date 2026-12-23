@@ -5,6 +5,63 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## EX.2 The full-permutation rational-phase lemma (Lemma 2 of the consultation's third turn): holds with changes (one checker, by reading) (2026-12-23 04:45 UTC; `EX/LEMMA2-CHECK.md`, `EX/b/`; source `ADVISOR/2026-12-23-exist.astra63-3.txt`)
+
+- **Statement (as checked):** for an alphabet E ⊆ {0, …, b − 1} of size M ≥ μb whose Fourier bias max_(1≤h<b) |φ_E(h/b)| is at most a
+  small constant ε₀(C, μ) (any bias tending to 0 suffices), σ a uniform bijection from M positions onto E and S_σ = Σ_j b^j·σ(j):
+  the sum over the projection's reduced fractions θ (denominator ≤ e^(Cb), coprime to b) with (b − 1)θ ∉ ℤ of |E_σ e(θ·S_σ)| is
+  O(b^(−2)) + e^(−cb + o(b)), uniformly in E.
+- **Checked by:** one checker, by reading, line by line: **holds with changes**: the hypothesis is the alphabet's Fourier bias
+  at most a small constant ε₀ with M ≥ μb; the grid-to-real step needs an L²-truncated expansion; the bound is O(b^(−2)). The
+  application to the actual unused alphabet had a gap (ends and guards remove about 4 % of D); the checker repaired it with a
+  pointwise large-sieve bound and the paper's end estimate. The repair has not been checked by a second reader.
+- **Experiment (the M4, exact):** the kill criterion is not met (the sum falls about 50× from M = 7 to 13 at density 0.22 at fixed
+  Q); inconclusive at Q = e^(0.1b) at these sizes; alphabets inside one residue class mod 3 give |E| = 1, so typicality is
+  necessary.
+- **Unconditional corollary** (uniform permutations only, nothing about roots): S_σ mod q is equidistributed in total variation
+  apart from the class forced mod gcd(q, b − 1).
+- **What it does not give:** Lemma 2 alone says nothing about actual roots; it is step 5 of the route posed as P13.
+
+## EX.1 The route's key lemma F′ cannot be proved by the outside paper's dense estimate; F′ not refuted; Lemma Q stated (one agent, by reading and exact computation) (2026-12-23 04:44 UTC; `EX/CONFIGURATION.md`, `EX/a/`)
+
+- **Lemma F′ (the route's key statement, a conjecture):** on roots, a product of single-digit functions bounded by 1 with at least
+  τL interior middle factors of Fourier supremum at most (log b)^(−1/4) has average at most e^(−Kb) for every fixed K, uniformly
+  against the exterior and end tests (true in the uniform model).
+- **Finding (verified by reading the paper's Sections 11–15 and by exact computation):** the reduction there ends in a Gowers norm
+  U^(s+2), s + 2 ≥ 3, of the target word, on which quadratic digit phases cancel identically; quadratic digit words keep
+  U³ ≈ 0.88^(k−1) and U⁴ ≈ 0.92^(k−1) for b = 5, 7, 11, 13, independent of b (exact). The flatness level (log b)^(−1/4) also fails
+  at U² against the paper's carry-lifting loss. So F′ is dead by this route.
+- **Not refuted:** exact averages over all roots at b ≤ 29 of quadratic, cubic, the four-window pattern and random flat products
+  sit at the noise floor or at the model value.
+- **Lemma Q (quadratic digital sums along cubes; a conjecture):** let b run through admissible prime powers and fix τ > 0 and K > 0. For every set S of at least τL middle indices in [.01L, .99L], every choice of units c_i mod b (i ∈ S), and arbitrary digit factors of modulus ≤ 1 at all other square and cube positions, |E_(n∈A_b) ∏_(i∈S) e(c_i·d_(L+i)(n³)²/b)·∏_(other positions) f_j(digit_j)| ≤ e^(−Kb) for b ≥ b₀(τ, K). If Lemma Q is false, F′ is false; neither the paper's Section 15 nor its Section 17 covers it.
+- **Trust:** one agent (EX-A); its computations on the M4; not refereed.
+
+## AG.3 Consultation on existence of a nice number past conjecture 3 (leads and judgments, not results) (2026-12-23 03:59–04:33 UTC; `ADVISOR/2026-12-23-exist.md` with its prompt, replies, answers and tests)
+
+- **The consultation:** three turns with the outside model, $2.328 (December advisor spend about $36.91 of $40). The question: a
+  route from the outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`) to the bijection event, an obstruction, or a reachable intermediate event.
+- **The claimed route** (read by the liaison; the chain has not been checked line by line by anyone): (1) the torus formula for the
+  bijection indicator, compared uniformly in θ, integrated, then evaluated, so every error is absolute; (2) a decomposition of
+  each digit factor at ε = (log b)^(−1/3) into a low-weight smoothing (weight b^(o(1))) and a Fourier-flat remainder (read by the
+  liaison; its interpolation step only skimmed); (3) Lemma F′ for the flat part (a conjecture; EX.1); (4) the paper's sparse
+  comparison for weight b^(o(1)) per digit (verified by the liaison by reading the paper's §17 (6)); (5) the full-permutation
+  rational-phase lemma (EX.2: holds with changes).
+- **Verified by the liaison:** the four-window quadratic resonance (windows x, x + h, x + 2h, x + 3h with flat quadratic factors
+  (c_j) = (1, −3, 3, −1) average at least c^M; exhaustive at b = 97); the turn-1 construction and its finite prediction at b = 97
+  (exact); the positive-smoothing obstruction of turn 3 (by reading).
+- **Read by the liaison, not refereed:** the interval-quadratic obstruction: the outside proof's present output classes cannot
+  certify a single permutation.
+- **Untested leads:** the middle digit-sum local limit statement Pr(X, Y, Σ = ΣD) = (1 + o(1))·√(6/(πL))·Pr(X, Y); the
+  orthogonality of coarsened-digit quadratics to every fixed-degree polynomial phase.
+- **Refuted:** the liaison's Bohr decomposition with power-small weight (by the outside model's Lemma 1, verified by reading); the
+  turn-2 gadget as written (|D| = 18, not 20; the phenomenon holds with disjoint shifts); the reduction of Lemma F to a named binary
+  problem (that sequence is Gowers-uniform).
+- **The director's notes, as corrected (verified by exact computation):** cancellation budgets e^(1.2785L) (inclusion–exclusion),
+  e^(0.4114L) (sign averaging), e^(0.0896L) (torus); the partition-mixture weight goes by the number of distinct letters per block.
+  The framing that these budgets are the obstruction is withdrawn: with absolute errors the issue is which products the dense
+  estimate accepts.
+- **Line EX:** EX.1 and EX.2 checked the route's first two open steps; the route is posed as P13.
+
 ## Z3.4 The tail law (problem P2) from Section 3 of the outside proof of conjecture 3: refereed, with new exact counts (outside work, refereed once here) (2026-12-23 03:54 UTC; `Z3/REFEREE-P2.md`, `Z3/c/`)
 
 - **Claim:** Section 3 of zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab` (`paper/Conjecture_3.md`), with the forbidden list empty, is exactly our T_k: T_k(b) =

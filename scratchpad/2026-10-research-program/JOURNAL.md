@@ -7,6 +7,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 ## 2026-12-23, 04:00 UTC: conjecture 3 proved in Lean elsewhere, audited here
 
 - **Recorder, 2026-12-23 04:00 UTC:** conjecture 3 is proved in Lean elsewhere (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`); our audit accepted it (Z3.1); the written prime-power proof and its companion were read once (Z3.2, Z3.3) and the tail law P2 was refereed (Z3.4); P13 and P14 posed; status documents brought to the current state (open: 1, 2, 4). Subagent tokens: Z-A 190 k in its second leg, Z-B1 303 k, Z-B2 245 k, Z-C 143 k; eventeo awake 03:35–03:55 UTC, released.
+- **Recorder, 2026-12-23 04:50 UTC:** the daily outside watch was set up on the maintainer's instruction (`L7/watch_daily.py`, described in `L7/WATCH.md` part 1). Line EX started: one consultation (AG.3) proposed a route to a nice number past conjecture 3; EX.1 found its key lemma F′ not provable by the outside paper's dense estimate (not refuted; Lemma Q stated) and EX.2 found the permutation phase lemma to hold with changes. The route is posed as P13; the chain is not claimed.
 
 ## 2026-12-22, 05:58 UTC: cycle 43: reconcile quiet; a literature sweep, an advisor consultation and the C6B notation fix started; status documents brought to the current-state rule
 

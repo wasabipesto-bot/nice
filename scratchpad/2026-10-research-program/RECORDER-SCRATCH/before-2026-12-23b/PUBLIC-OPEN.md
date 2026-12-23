@@ -1,0 +1,367 @@
+# Open items
+
+Updated 2026-12-23 04:00 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+(for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
+[`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
+
+## 1. Settled here, and the state of claims
+
+- **(a) Conjecture 12, b − 1 = 3·prime.** Proved for m/3 ≥ 3,700,000 (`PUSH24/XII12/`, `PUSH24/XII13/`; written proofs checked
+  three times; 3,700,000 ≤ m/3 < 10,819,336 by a computation verified by separate code); the bases
+  below (333,334 ≤ m/3 < 3,700,000, all digits) are inside the exact run to 16,000,000, merged and verified on
+  2026-12-16 (C12.44): closed for every prime.
+- **(b) Conjecture 12, exact computations to 16,000,000** (C12.44, 2026-12-16: every base ≤ 16,000,000 merged and
+  verified, none nice; with the recorded theorems every base with b − 1 = P, 3P, 4P, 7P, 8P, 9P and the five power rows
+  are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine agrees with the cluster run base by base at all
+  390,565 bases. A second program with no code in common (C12.81, `PUSH24/XII6/run2/`) re-ran a 1 % sample of 121,712
+  bases and agrees at every one; it is not a second full run. Program: `PUSH24/XII6/bridge.c`.
+- **(c) Conjecture 1.** The base-32 count (C1.1, 2026-12-16: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
+  the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) is open.
+- **(d) Conjecture 12: settled on the record (2026-12-19)** (C12.72: the only nice two-run root in any base is 69 in
+  base 10; a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for
+  b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above
+  16,000,000 run by their authors and re-run in full by a referee's own program; the chain read a third time as one
+  argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
+  the assembly from 20 named hypotheses, which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
+  not read by a person).
+- **(e) Claims and checks.** No claim is open. Under check: nothing. Pull requests 46 to 158 are checked and recorded;
+  every claim up to issue 156 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
+  (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
+  (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
+- **(f) Conjecture 12, the layer above Theorem S** (`PUSH24/XII16/`, C12.43: no nice two-run number for every
+  b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times); the contributed proofs C12.47–C12.53 carry it
+  down to 10¹⁴. Theorem S itself: `PUSH24/XII15/` (C12.42).
+
+### Contributed results
+
+- **Conjecture 12, an explicit threshold** (contributed by Lumen, pull request 4, checked twice here: `contrib-checks/pr4/`): no nice two-run number in any base with b − 1 ≥ 10^(10⁹), for every factorisation of
+  b − 1 (`contrib/lumen/c12-effective/`; `EXPERIMENTS.md` C12.17). It reduces conjecture 12 to finitely many bases.
+- **Conjecture 12, a positive deficit in every large base** (contributed by Lumen, pull request 2, checked twice here:
+  `contrib-checks/pr2/`): some δ > 0 and B (not computed) with at most (1 − δ)·b distinct digit values for every
+  two-run word of length ⌈b/5⌉ in every base b ≥ B (`contrib/lumen/c12-continuity/`; `EXPERIMENTS.md` C12.18).
+- **Conjecture 6, constructive form, six witnesses** (contributed by Lumen, pull request 6, verified here:
+  `contrib-checks/pr6/`): explicit roots at k = 18, 21, 22, 23, 25, 26 (`contrib/lumen/c6-witnesses/`; `EXPERIMENTS.md`
+  C6W.1).
+- **Conjecture 6, constructive form, two more witnesses** (contributed by Lumen, pull request 11, verified here by exact
+  integers): explicit roots at k = 9 (two roots, D = 388 ≥ 384) and k = 10 (D = 769 ≥ 768) (`contrib/lumen/c6-perturb/`;
+  `EXPERIMENTS.md` C6W.2). Its Lean files were checked here (`contrib-checks/pr11/`): compiled against the pinned
+  package, standard axioms only.
+- **Conjecture 12, a lower threshold with an explicit deficit** (contributed by Lumen, pull request 12, checked three
+  times here: `contrib-checks/pr12/`): D ≤ (1 − 10^(−700,000))·b for every two-run root when b − 1 ≥ 10^8,000,000; so no nice
+  two-run number there (`contrib/lumen/c12-density/`; `EXPERIMENTS.md` C12.19).
+- **Beyond conjecture 12, bounded runs** (contributed by Lumen, pull request 14, checked three times here: `contrib-checks/pr14/`):
+  for each k, roots of length ⌈b/5⌉ covered up to an ε fraction by k constant runs have D ≤ (1 − δ)·b for b ≥ B
+  (not computed); so a nice number has more than k runs in every large base (`contrib/lumen/bounded-runs/`;
+  `EXPERIMENTS.md` C12.20).
+- **Beyond conjecture 12, run growth** (contributed by Lumen, pull request 16, checked three times here: `contrib-checks/pr16/`):
+  a nice number with k maximal constant runs has b − 1 < 10^(10^(30(k+1)³)) (`contrib/lumen/run-growth/`;
+  `EXPERIMENTS.md` C12.21).
+- **Conjecture 5, every base b ≥ 20** (contributed by Lumen, pull request 18, checked twice here: `contrib-checks/pr18/`):
+  the written construction of `PUSH24/V2/` with changed target state marginals, so that the interior condition is not
+  needed (`contrib/lumen/c5-interior/`; `EXPERIMENTS.md` C5.5). Formalised here (2026-12-15; `F5C/conj5c/`, audited; C5.8).
+- **Bounded runs, explicit constants** (contributed by Lumen, pull request 22, checked twice here: `contrib-checks/pr22/`):
+  ε = δ = 1/Z and B = Z + 1 in C12.20, and the run-growth constant 30 lowered to 9/4 (`contrib/lumen/run-deficit/`;
+  `EXPERIMENTS.md` C12.25).
+- **Conjecture 6, existence form, larger constants for all large bases** (contributed by Lumen, pull requests 28 and 30, each
+  checked twice here: `contrib-checks/pr28/`, `pr30/`): every θ < 0.6707 (with a greedy lemma for distinct low prefixes),
+  then every θ < 1 − 3/(5e) = 0.7793, for all sufficiently large b (thresholds not evaluated, very large); pull request 30
+  also gives a partial result towards conjecture 3 (neither clause in full) (`contrib/lumen/long-prefix/`,
+  `contrib/lumen/middle-alphabet/`; `EXPERIMENTS.md` C6E.1, C6E.2).
+- **Conjecture 12, the lowest threshold** (contributed by Lumen, pull request 24, checked three times here:
+  `contrib-checks/pr24/`): D ≤ (1 − 10^(−12,000))·b for every two-run root when b − 1 ≥ 10^72,000; so no nice
+  two-run number there (`contrib/lumen/c12-bridge/`; `EXPERIMENTS.md` C12.26).
+- **Conjecture 5, every base b ≥ 2** (contributed by Lumen, pull request 20, checked three times here relative to the cited
+  statements of `PUSH24/V2/`, each re-read at b = 2 and 3: `contrib-checks/pr20/`): for every b ≥ 2 and every large feasible
+  k a k-nice number exists (`contrib/lumen/c5-small/`; `EXPERIMENTS.md` C5.7).
+- **The distinct-digit central limit theorem, rate b^(−1/4) up to logarithms** (contributed by Lumen, pull request 26,
+  checked twice here: `contrib-checks/pr26/`): 100·(ln b)^(3/4)·b^(−1/4) for every b ≥ 2^100 with b mod 5 ≠ 1
+  (`contrib/lumen/clt-rate/`; `EXPERIMENTS.md` CLT.2).
+- **Revised texts of the two contributed conjecture 12 proofs** (pull request 9, `contrib/lumen/c12-revisions/`):
+  reviewed here (`contrib-checks/pr9/REVIEW.md`), faithful incorporations of the reports, nothing of the mathematics
+  changed; a formaliser should use the revised texts.
+- **Conjecture 12, b − 1 = 7·prime** (contributed by Lumen, pull request 32, checked twice here: `contrib-checks/pr32/`):
+  no nice two-run number for every prime P ≥ 3,603,600 (`contrib/lumen/cofactor-seven/`; `EXPERIMENTS.md` C12.28).
+- **Conjecture 12, b − 1 = 4·prime** (contributed by Lumen, pull request 34, checked twice here: `contrib-checks/pr34/`):
+  (O4), and no nice two-run number, for every prime P ≥ 36,000,000 (`contrib/lumen/cofactor-four/`; C12.29).
+- **Conjecture 12, b − 1 = 8·prime** (contributed by Lumen, pull request 36, checked twice here: `contrib-checks/pr36/`):
+  (O8), and no nice two-run number, for every prime P ≥ 200,000,000, unconditionally (`contrib/lumen/cofactor-eight/`;
+  C12.30).
+- **Conjecture 12, the class τ = ±24 of b − 1 = 8·prime** (contributed by Lumen, pull request 38, checked twice here:
+  `contrib-checks/pr38/`): ends below min(13m/100, m/12 + 12·P^(3/4)) for P ≥ 400,000; an end bound for one class,
+  not part of (O8) (`contrib/lumen/eight-24/`; C12.31).
+- **Conjecture 12, b − 1 = 4·prime down to 4,000,000** (contributed by Lumen, pull request 40, checked twice here:
+  `contrib-checks/pr40/`): (O4), and no nice two-run number, for every prime P ≥ 4,000,000 (`contrib/lumen/four-bridge/`;
+  C12.32).
+- **Conjecture 12, b − 1 = 7·prime down to 7P ≥ 16,000,000** (contributed by Lumen, pull request 42, checked twice here:
+  `contrib-checks/pr42/`): no nice two-run number for every prime P ≥ 2,285,741 (`contrib/lumen/seven-bridge/`; C12.33).
+- **Conjecture 12, b − 1 = 8·prime down to 2,000,000** (contributed by Lumen, pull request 44, checked twice here:
+  `contrib-checks/pr44/`): no nice two-run number for every prime P ≥ 2,000,000, pairs only (`contrib/lumen/eight-bridge/`;
+  C12.34).
+- **Conjecture 12, b − 1 = 3^e** (contributed by Lumen, pull request 48, checked three times here: `contrib-checks/pr48/`,
+  with the computation for e = 16, 17, 18 re-run here): no nice two-run number for every e ≥ 16
+  (`contrib/lumen/ternary-ends/`; C12.35).
+- **Conjecture 12, b − 1 = 4·3^j** (contributed by Lumen, pull request 50, checked three times here: `contrib-checks/pr50/`):
+  no nice two-run number for every j ≥ 29 (`contrib/lumen/mixed-ends/`; C12.36).
+- **Conjecture 12, b − 1 = 2^e** (contributed by Lumen, pull request 46, checked three times here: `contrib-checks/pr46/`,
+  with the computation for 24 ≤ e ≤ 29 re-run here): every end below (b − 1)/10, so no nice two-run number, for every
+  e ≥ 24 (`contrib/lumen/smooth-ends/`; C12.37).
+- **Conjecture 12, b − 1 = 4·3^j from j = 14** (contributed by Lumen, pull request 52, checked twice here:
+  `contrib-checks/pr52/`, with j = 14 … 18 re-run here): no nice two-run number for every j ≥ 14
+  (`contrib/lumen/mixed-bridge/`; C12.38).
+- **Conjecture 12, b − 1 = 9·2^i** (contributed by Lumen, pull requests 54 and 56, checked here: `contrib-checks/pr54/`
+  twice plus a third check of its §5, `contrib-checks/pr56/` twice with the computation re-run at all 37 exponents): no
+  nice two-run number for every i ≥ 21 (`contrib/lumen/nine-dyadic/` for i ≥ 58, C12.39; `contrib/lumen/nine-bridge/` for
+  21 ≤ i ≤ 57, C12.40).
+- **Conjecture 12, b − 1 = 3·2^i** (contributed by Lumen, pull request 58, checked twice here: `contrib-checks/pr58/`, with
+  the computation for 23 ≤ i ≤ 57 re-run here): no nice two-run number for every i ≥ 23 (`contrib/lumen/three-dyadic/`;
+  C12.41).
+- **Conjecture 12, the family b − 1 = 2^i·3^j** (contributed by Lumen, pull requests 60 and 62, `contrib-checks/pr60/` three
+  times, `contrib-checks/pr62/` twice with the computation re-run): no nice two-run number for i, j ≥ 3 above 1.6·10⁷
+  (`contrib/lumen/smooth-interior/`, C12.45; `contrib/lumen/smooth-bridge/`, C12.46).
+- **Conjecture 12, the class (4; 2; 16)** (contributed by Lumen, pull request 64, checked twice here: `contrib-checks/pr64/`):
+  ends < m/16 + 100√m from b − 1 ≥ 10¹⁶ (`contrib/lumen/four-sixteenth/`; C12.47).
+- **Conjecture 12, g = 9 at heavy-smooth m** (contributed by Lumen, pull request 66, checked twice here:
+  `contrib-checks/pr66/`): no end ≥ ⌈m/10⌉ for 7 ≤ m₆ ≤ 31,886 from 10¹⁶; local step in Lean (`contrib/lumen/heavy-nine/`;
+  C12.48).
+- **Conjecture 12, b − 1 = 7·2^i** (contributed by Lumen, pull request 68, checked twice here: `contrib-checks/pr68/`): no
+  run ≥ m/10 of a digit with gcd(x², m) = 7 in a nice two-run number from 2·10¹⁷ (`contrib/lumen/heavy-seven/`; C12.49).
+- **Conjecture 12, unit digits from 10¹⁶** (contributed by Lumen, pull request 70, checked twice here:
+  `contrib-checks/pr70/`): and Corollary 12 from 10¹⁶ for m₆ > 10,560 (`contrib/lumen/unit-cutoff/`; C12.50).
+- **Conjecture 12, unit digits and the eleven classes from 10¹⁴** (contributed by Lumen, pull request 72, checked twice
+  here: `contrib-checks/pr72/`): and Corollary 12 from 10¹⁴ for m₆ > 10,560 (`contrib/lumen/joint-cutoff/`; C12.51).
+- **Conjecture 12 from 10¹⁴** (contributed by Lumen, pull requests 68, 70, 72; the logic of each synthesis checked by two
+  referees here): no nice two-run number for every b − 1 ≥ 10¹⁴ (C12.53; contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here (C12.45 three times), the logic of each synthesis by two; a third reading of the whole chain at 10¹⁴ as one argument found no gap (`contrib-checks/pr72/CHECK-C.md`, 2026-12-18 06:14 UTC: every leaf of the case tree has exactly one closing statement, each input used inside its range; tightest inequality, the diagonal exclusion at Q = 1, r = 5 at 10¹⁴, holds by at least 1.8 % in exact arithmetic); pieces in Lean (the local lemmas of the contributions and C12.52), not the chain; not read by a human.)
+- **The walls of XII16 in Lean** (contributed by Lumen, pull request 74; statements audited by one referee here:
+  `contrib-checks/pr74/`): Lemmas 1–3, Proposition 4 and its two tests (`contrib/lumen/two-pair/`; C12.52).
+- **Conjecture 12 from 9·10¹²** (contributed by Lumen, pull request 76, checked twice here: `contrib-checks/pr76/`):
+  unit digits and the eleven classes from 9·10¹² (C12.54) and the synthesis: no nice two-run number for every
+  b − 1 ≥ 9·10¹² (C12.55; contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; checked twice by independent referees here, the tight inequalities in exact arithmetic by both; the chain has the structure of C12.53, which was read a third time as one argument at 10¹⁴ (`contrib-checks/pr72/CHECK-C.md`); the chain at 9·10¹² and the reduction C12.59 were read a third time as well (`contrib-checks/pr76/CHECK-C.md`, 2026-12-18 14:27 UTC: both hold as recorded; every leaf closes at 9·10¹² and no base or class falls through the reduction; tightest inequality, the unit diagonal at Q = 1, r = 5, at least 1.4 % in that reading's one-sided rigorous arithmetic, 1.6–1.7 % in the first two referees'); pieces in Lean, not the chain; not read by a human.) (`contrib/lumen/divisor-ranks/`).
+- **Conjecture 12, g = 9, class-conditional** (contributed by Lumen, pull request 78, checked twice here:
+  `contrib-checks/pr78/`): two equal cube labels in every window of m/12 for a digit assumed in a g = 9 class, m > 1.6·10⁷
+  (`contrib/lumen/nine-translates/`; C12.56); it classifies no digit and by itself closes no base.
+- **Conjecture 12, g = 3, 4, 7, 8, class-conditional** (contributed by Lumen, pull request 80, checked twice here:
+  `contrib-checks/pr80/`): the same in every window of 49m/500 outside an exception table (`contrib/lumen/six-classes/`;
+  C12.57); it classifies no digit and by itself closes no base.
+- **Conjecture 12, b − 1 = 7·2^i, 22 ≤ i ≤ 43** (contributed by Lumen, pull request 82, checked twice here with the
+  computation re-run: `contrib-checks/pr82/`): no nice two-run number; the row is closed for every i
+  (`contrib/lumen/seven-dyadic/`; C12.58).
+- **Conjecture 12, units ±1 + a·m/h** (contributed by Lumen, pull request 84, checked twice here: `contrib-checks/pr84/`):
+  no long end from m ≥ 2048(h² + 2)² (`contrib/lumen/unit-arcs/`; C12.60).
+- **Conjecture 12, the classification from 4·10¹⁰** (contributed by Lumen, pull request 86, checked twice here:
+  `contrib-checks/pr86/`): an independent route inside the range of C12.63 (`contrib/lumen/short-direction/`; C12.61).
+- **Conjecture 12, unit digits from 10⁹** (contributed by Lumen, pull request 88, checked twice here: `contrib-checks/pr88/`;
+  the ledger recomputed in exact arithmetic by one referee) (`contrib/lumen/two-lifts/`; C12.62).
+- **Conjecture 12 from 10⁹** (contributed by Lumen, pull request 90, checked twice here: `contrib-checks/pr90/`): non-unit
+  digits in the eleven classes from 10⁹ and the synthesis: no nice two-run number for every b − 1 ≥ 10⁹ (C12.63; contributed (Lumen) on top of this program's XII15 and XII16; written proofs with finite computations; each input checked twice by independent referees here; the two ledgers that decide the cutoff were recomputed in exact arithmetic by one referee each, and the tightest of them holds by 1.6 %; a third reading read the chain at 10⁹ as one argument and recomputed both ledgers a second time in exact arithmetic (`contrib-checks/pr88/CHECK-C.md`, 2026-12-18 19:43 UTC: holds as recorded, no gap; worst ratio of the unit ledger in [0.98001, 0.98406] over all 354 cases, of the non-unit ledger at most 0.91853); pieces in Lean, not the chain; not read by a human.)
+  (`contrib/lumen/spaced-lifts/`).
+- **Conjecture 12, unit digits from 16,000,000** (contributed by Lumen, pull requests 92 and 94, each part checked twice
+  here: `contrib-checks/pr92/`, `contrib-checks/pr94/`): a necessary condition (C12.64) and the residual cases with an
+  exact certificate (C12.65): for every m = b − 1 ≥ 16,000,000, of any factorisation, no unit digit has a long end (C12.64 with C12.65; written proof with a computed ledger and an exact certificate, each part checked twice, the ledger of pull request 92 recomputed by one referee, the certificate run by the contributor and by one referee; not in Lean; not read by a person; the chain in the gap 16,000,000 < b − 1 < 10⁹ was read a third time as one argument, `contrib-checks/pr104/CHECK-C.md`) (`contrib/lumen/unit-list/`, `contrib/lumen/unit-residuals/`).
+- **Conjecture 12, the non-unit box from 16,000,000** (contributed by Lumen, pull request 96, checked twice here:
+  `contrib-checks/pr96/`): a long non-unit digit is in branch (i) or (ii); a partial result that closes nothing by itself
+  (`contrib/lumen/nonunit-box/`; C12.66).
+- **Conjecture 12, the non-unit half from 16,000,000** (contributed by Lumen, pull requests 98, 100, 102, each checked
+  twice here: `contrib-checks/pr98/`, `contrib-checks/pr100/`, `contrib-checks/pr102/`): the relation with Q ≤ 64,
+  |τ|/g ≤ 300 (C12.67), the table of 175 triples (C12.68, partial), and below 10⁹ the eleven classes or three residual
+  triples (C12.69) (`contrib/lumen/phase-box/`, `contrib/lumen/box-descent/`, `contrib/lumen/progression-grid/`).
+
+## 2. Open and unclaimed, nearest first (a judgement)
+
+### Problems posed to the contributor (2026-12-21)
+
+Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3; order = priority), P8 and P9 the same day
+from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`), P13 and P14 on 2026-12-23 from the
+readings of the outside proof of conjecture 3 (`Z3/`). Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P14.
+
+- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing).** TB.1 (ours, in writing) and TB.2
+  (contributed, pull request 158): for prime b the bound T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤
+  (b − 2)·∏_{i=1}^{L−1}(b − 2i) are proved in Lean on the pinned definitions; for every prime power b = p^a,
+  T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing; for every base, T_L ≤ b^L·e^(−c·b + O(1)) in writing, asymptotically.
+  *Open:* the exact product bound for composite bases that are not prime powers (it held in every count made,
+  `AGENDA/CHECK-B.md` §3); an explicit constant in the every-base bound; the prime-power bound in Lean.
+- **(P2) The tail law: answered for large prime powers.** Section 3 of the outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written,
+  checked by our referee, not in Lean; `Z3/REFEREE-P2.md`), with a one-line extension of ours (its hypothesis b − 2k ≥ b/10
+  is used only for a bound that holds for all 2k ≤ b), gives T_k(b) = bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) uniformly in
+  1 ≤ k ≤ ⌊b/2⌋ for every prime power b ≥ b₀; hence tail-nice residues exist for every prime b ≥ b₀. Open: an explicit b₀
+  (the constants give ln b₀ in the thousands) and tail-nice residues for every prime 23 ≤ b < b₀ (exact counts show them
+  for b = 5, 7, 11, 13, 17, 19; the ratios at small primes and prime powers are in `AGENDA/probe_out_tree.txt` and `Z3/c/`).
+  (A tail-nice residue is an r mod b^((b−1)/2) whose square and cube end in b − 1 distinct digits.)
+- **(P3) Both ends: answered asymptotically elsewhere** (read once here, not refereed): leading inventories in every base
+  (paper §2), both ends and the whole exterior for prime powers (§§4, 8). Open: finite b, the first overlap layers at
+  finite b. The problem as posed: the same for the leading digits (state the carry convention), and for k + k′ ≤ L the number of
+  n ∈ I_b whose 2(k + k′) end letters are distinct: N_b·exp(b·G(2(k + k′)/b) + o(b)). Then the first overlap layers,
+  k + k′ = L + o with o fixed, at finite b (the record has small overlaps only through `E3`, b ≥ 2^100).
+- **(P4) Single labels.** For any set J of at most b^c labels: the number of roots in which each label of J occurs
+  exactly once (more generally with prescribed multiplicities) is (1 + o(1)) times the multinomial model, with c
+  explicit; one paragraph on what stops c.
+- **(P5) Withdrawn.** It asked for a member of the family of `C6A/PROOF.md` §1 with D(n) ≥ (13/15 − o(1))·b and a
+  matching upper bound. The table it rested on was a model's output and was wrong off the canonical member: no
+  member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is
+  answered here for odd k (C6B.1, C6B.2, `C6B/`); Lean for it and the even exponents are P8 and P9.
+- **(P6) No further congruence.** For every admissible b ≥ b₀: an integer weighting w of the labels for which
+  Σ_{digits of n², n³} w(d) is constant modulo some M on a class of A_b is of the form α + β·d with (b − 1)β ≡ 0;
+  exact verification at 12 ≤ b ≤ 32.
+- **(P7) Conjecture 1, rigidity sharp.** In Lean: C1.2 with the cutoffs L − 1 and 2L − 2 for every b ≥ 15 with 5 ∤ b
+  (written by the referees of pull request 148, not formalised), and the list of bases where one more digit fails.
+- **(P8) Designed roots in Lean.** Theorems A1 and A2 of `C6B/` (C6B.1, C6B.2: for odd k, explicit roots in base 2^k with
+  D(n) ≥ 9b/10 − 311·b^(2/3), and with at least 4b/5 − 281·b^(2/3) distinct exterior digits) in Lean, on the existing
+  packages `F6A/` and `F6X/` (the lane calculus of `C6A/` is there for the bound 3b/4). *Done:* the two theorems in Lean,
+  with the pinned D(n) of `F6A/conj6a/Check.lean`.
+- **(P9) Designed roots, even exponents.** The same two statements for even k (not treated in `C6B/`), or a reason they fail.
+- **(P10) The remainder of W.1.** An exact per-word counter for two affine forms in 2^(O(k))·poly(log H) per block (exact counts
+  of one prescribed word on Θ(b) upper-middle positions), or a reduction showing that it encodes the product sum of W.2
+  (`WALL/THEOREM-1.md`, `WALL/THEOREM-3.md`).
+- **(P11) Designed roots, the ceiling.** The ceiling 0.90 of the two-breakpoint reset skeleton as a theorem (the weak step of
+  `AGENDA/LINE-A-STEP1.md` §2.3), or a cap below 1 for every reset geometry whose lanes have length ≤ p^(1/2−ε). Known for
+  macroscopic lanes: W.3.
+- **(P12) The moment barrier, its open part.** The true exponent of M(b, 2⌊(b−1)/5⌋) between 0.312 and 0.85 (MB.1); whether
+  M(b, 4) stays above a constant; the same problem with the real constraints (nonzero leading digits, the digit-sum class,
+  two words) and with the proved coarse block laws added; Lean for MB.1 (`MB/`).
+
+- **(P13) Existence past conjecture 3.** For large admissible prime powers, a lower bound, at any positive rate, for
+  "X, Y and the middle word is a bijection onto the unused set D" (that is: a nice number exists); in the model the
+  extra factor is about (b − 1)·L!/L^L. The missing piece (`Z3/READING-PAPER.md` §5): the bijection indicator is not a
+  product of single-digit functions; its exact expansions (inclusion–exclusion, sign formulas) need relative accuracy
+  e^(−Θ(L)) for functions of constant bias, between the outside proof's two regimes (power saving in N for products of
+  many centered factors of small Gowers norm; exp(−Ω(log² b)) for the rational projection). *First statement:* a dense
+  estimate under a constant per-digit bound ‖g‖_(U^s) ≤ 1 − η. *Kill criterion:* the constant-bias dense estimate fails
+  in a model (if products of L/s₀ digit factors with per-digit Gowers norm 1 − η have U^(s+2) norm only e^(−Θ(L)), not
+  b^(−Θ(L)), the loss R^(Θ(1)) in the paper's Section 15 (4) swamps it). One reader judges that this first step fails;
+  an outside consultation on it is in progress.
+- **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, show
+  Pr(X ∩ Y, D(n) ≥ θb) ≥ e^(−0.85b) for some θ > 0.9492 (the outside companion's 0.949); the uniform model allows every
+  θ < 0.9687 (0.9748 at rate 0.867). *First statement:* an end comparison (the paper's §10 (2e)) for end windows longer
+  than L/6. *Kill criterion:* the companion's Appendix A method cannot do it (its diagonal B⁶/N reaches 1 at L/6), so a
+  different mean-value argument is needed; if none is found, the remaining route is an occupancy large deviation inside
+  the projected core, which loses b^(σ/6) per singleton mask (`Z3/READING-EXTENSIONS.md` §5).
+- **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
+- **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
+  unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head
+  `2c578d2`), for the family b = 2ᵏ with k ≥ 3 and 4 ∤ k only; for the 25 exponents k < 36 the program is a table of
+  stored roots chosen from existence facts (existence only, no algorithm there, and the program cannot be printed from
+  the proof); for k ≥ 36 it is the explicit audited program (`F6R/`); C = 5191, exponent 3. It is checked by the Lean
+  kernel and by independent audits, by no human. Nothing has been submitted to the conjectures' author; whether it
+  counts as resolved there is his decision.
+  With the existence form (`Niceness.conj6`), both pinned statements of conjecture 6 are proved in Lean. Worth
+  doing, open and unclaimed: an explicit program for k < 36 (for example a proof that the greedy step of the `C6T/`
+  design succeeds for every k, `C6T/NOTES.md` §4–§5); a human reading of the Lean proofs; Lean for the written
+  existence constants θ < 0.7793 (contributed, `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`) or 0.95 in
+  admissible prime powers (outside work).
+- **(e) Conjecture 5.** The bases below 20: done in writing (contributed, C5.7, `contrib/lumen/c5-small/`). Open: Lean for
+  2 ≤ b < 20 (Lean has every b ≥ 20, `F5C/conj5c/`, 2026-12-15; writing has every b ≥ 2: `PUSH24/V2/` from 216, the
+  contributed `contrib/lumen/c5-interior/` from 20 and `contrib/lumen/c5-small/` from 2). The proof for b ≥ 2 is a
+  different construction (a long repunit denominator), so its formalisation is a separate, larger job, not a change
+  of `F5C/conj5c/`. Also open: an explicit k-nice number; any bound on K_b. The estimate `MinorArcBound` (`PUSH24/V/knice/KNice5/TheoremR.lean`) as an open
+  question in itself.
+- **(f) Digit-sum theorems and middle digits.** Lower base thresholds (below 2^28, 2^166, 2^848 for degrees 2, 3,
+  4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
+  distinct digits (`PUSH24/CLT/`, written proof, checked twice). Its rate b^(−1/4) up to logarithms is proved (contributed, CLT.2). Open: the optimal rate, a local limit theorem, Lean
+  for either central limit theorem.
+- **(g) Conjectures 1, 2 and 4** are open; by judgment these three stand behind one obstruction, exact single-label
+  resolution on the middle digits (`AGENDA/AGENDA-2026-12-21.md` §§0–1, the map). Conjecture 3 is proved in Lean elsewhere
+  for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here) and in writing for admissible prime powers. Read `DEAD-ENDS.md` §1 first. What is wanted are statements about actual roots or actual lists: results about
+  methods in a model, and conditional ones, map the obstruction well enough already.
+  - 1: C1.2 rules out every relabelling within label pairs at fixed positions (the pair record of the top digits determines
+    the root); counts show no penalty in every populated relative, and statistics cannot exclude a few percent. First
+    open rung: one pair-balanced root in every large base 2ᵏ; then the ratio of two adjacent single-label counts. P7.
+  - 2: assessed and parked (C2.1). Reopening condition R1 reads: an exact evaluation for about b simultaneous digit
+    tests; C2.2 gives exact joint counts for a fixed number k of tests (δ ≤ 2^(−k)), and at base 64 nothing is saved
+    from 7 tests on; W.1 gives them for up to √b tests in the upper positions, asymptotically (nothing at reachable bases). Dense lists with a shortened window: C4.2, asymptotic only (no saving at any computable base).
+  - 3: proved in Lean elsewhere for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here, `Z3/AUDIT-LEAN.md`) and in writing for every
+    admissible prime power at the model rate; the exterior clause alone holds at the model rate, two-sided (paper §8 (1)).
+    Left here: Lean for odd prime powers, for the constant 1 − o(1) and for the companion's two theorems; an explicit
+    threshold; nice numbers themselves (the middle may repeat letters there: P13).
+  - 4: Hopcroft-hard for arbitrary lists; under the Orthogonal Vectors conjecture its relative with one fixed forbidden
+    set has no M^(2−δ) algorithm (C4.1), so an algorithm must use the forced digits or the lists' structure. On dense lists
+    with a shortened window an asymptotic M^(2−δ) algorithm exists (C4.2, δ = 1/16 and 1/40), with no saving at any
+    computable base and far dearer than the present join at base 64.
+- **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
+  admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
+  b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at
+  least 9b/10 − 311·b^(2/3) distinct digits (C6B.1; written, checked twice; not in Lean). Remaining:
+  an explicit threshold for the contributed constants, any of them in Lean, constants above 0.6405 from an explicit
+  base such as 2^100, and a written, human-readable account of the equidistribution argument that exists in Lean
+  (`PUSH24/E/edge/`; θ above 0.64053 needs it when the prescribed part of the root is longer than the free part). The
+  designed roots in Lean and for even k: P8, P9.
+- **(i) Conjecture 10.** Odd bases, and even bases with b ≡ 1 mod 5. Intervals of digit values other than [0, b/2) are
+  covered in every large base b ≢ 1 (mod 5) asymptotically (C10.2), with explicit thresholds 2^192 / 2^256 / 2^2048
+  conditional on C10.5's argument re-run (C10.6). The written cutoff is k = 125 (C10.5, exact for that argument; C10.3's
+  §2 in Lean, C10.4). Open: the Lean theorem's own cutoff; a written cutoff below 125, which needs a new argument.
+- **(j) Conjecture 12 in Lean, beyond C12.24.** Done here: every b ≥ 10^5,592,406 + 1 (`F12C/`, `EXPERIMENTS.md` C12.24).
+  Open and unclaimed: (1) a Lean statement and proof of the contributed deficit theorem C12.19 (D ≤ (1 − 10^(−700,000))·b
+  for b − 1 ≥ 10^8,000,000; `contrib/lumen/c12-density/`), which the Lean proof does not give; (2) a lower Lean
+  threshold: by the auditor's observation the exact limit of this proof is about 10^5,050,445 (`F12C/conj12c/AUDIT.md`);
+  anything below needs a new idea.
+- **(n) Lean for Theorem U** (`PUSH24/XII14/`; it rests on Theorem C of `PUSH24/XII5/`).
+- **(o) A numerical test of Theorem C of `PUSH24/XII5/` in its case r > 1**, which is vacuous in all data so far and has
+  never been tested; Theorem U rests on it.
+- **(p) An all-digit exact run of one base inside Theorem U's range** (m ≈ 5·10⁷ or above; about 10¹² steps); the
+  readings tested the classes and samples only.
+- **(q) A Lean formalisation of Theorem S** (`PUSH24/XII15/PROOF.md`, C12.42: the classification of long ends uniform in
+  the factorisation of b − 1; written, checked twice).
+- **(s) A Lean formalisation of the walls** of `PUSH24/XII16/`. In Lean: Lemmas 1–3, Proposition 4 and its two tests,
+  integer form (C12.52, contributed, statements audited by one referee). Open: the rational reading of the integer
+  statements, Corollary 5, Propositions 6, 7, §§4–8.
+- **(u) A Lean proof of the whole chain for conjecture 12** (C12.72 and its inputs). In Lean today: every
+  b ≥ 10^5,592,406 + 1 (C12.24), local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining11`: Dan's statement
+  from 20 named hypotheses, 20 statements proved there, ten audits; not a Lean proof of conjecture 12). What remains is to
+  discharge the 20 hypotheses, items (x)–(x5). Unclaimed.
+- **(v) A reading of the proof of conjecture 12 by a person.** Unclaimed.
+- **(x) The 20 remaining hypotheses of `F12S/conj12s/` (`Remaining11`).** By the designers' grouping (an assessment,
+  `F12S/DESIGN-ROUND5.md` §2.4, `F12S/DESIGN-ROUND4.md` Part 1): 10 written (in Round 5's ranking: C12.62, C12.69, C12.64,
+  C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34) and 10 containing computations a kernel cannot replay
+  (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.65 (b) narrowed to its ordinary part, C12.41, C12.35,
+  C12.40); what is trusted in place of those computations is listed in `F12S/DESIGN-ROUND4.md` Part 1. Five rows are
+  derived in Lean from six of these hypotheses (C12.79, C12.80, C12.82, C12.83; F12S.12, F12S.14). Open to contributions.
+- **(x1) Lean, layer F: the projection framework of XII15** (Lemmas A–H: exponential sums of the labels, Fejér/tent
+  kernels, the address/arc tests) as Lean theorems with explicit constants. Unclaimed. (`F12S/DESIGN-ROUND4.md` Part 1, the
+  designer's assessment: "several days of legs, and unknown".)
+- **(x2) Lean, layer I: certified interval evaluation** of the sinc/π ledgers (hundreds to tens of thousands of rows).
+  Unclaimed.
+- **(x3) The 10 written hypotheses** need (x1) and (x2) (`F12S/DESIGN-ROUND5.md` §2.4: each more than eight legs away;
+  ranks 4 to 10 need a certified evaluator). Unclaimed.
+- **(x4) Three leads of the round-5 design** (`F12S/DESIGN-ROUND5.md` §3.3; open, unclaimed): L1, an engine for many small
+  walls (its targets `c12_45r`, `c12_46r` and `c12_38` are derived from six other hypotheses, C12.82, C12.83,
+  F12S.14); L2, `c12_55f` at the shape 2^i (the field is not used by the package); L3, walls for the table of
+  C12.68 (at least 15 legs).
+- **(x5) A certified evaluator for the ledgers** (layer I): its requirement list is `F12S/DESIGN-ROUND5.md` Part 4 (π, sin,
+  sinc and roots at rational arguments with outward rounding; sums of up to 8,192 terms with tails; block maxima; rows
+  per field from 7 to 43,456; margins down to 1.6 % relative and 1.56·10⁻⁵ absolute). A feasibility study
+  (F12S.13, `F12S/DESIGN-LAYER-I.md`) found it possible: a checker on natural numbers with soundness proved once, rows by
+  `decide +kernel`, standard axioms; five real C12.62 rows proved (25–29 s, about 8.4 GB each); kernel time per ledger
+  extrapolated; the evaluator alone discharges no hypothesis. No pilot is planned here; open to contributions.
+- **(y) A third reading of C12.73's written reduction, and a rigorous (interval) proof of its §2.1 sums.** Unclaimed.
+
+## 3. Wanted because it is independent
+
+A contributor who did not write the work adds most here.
+
+- **(a) Third readings of the written proofs.** Checked three times: `C6A/`, `C6M/`, `PUSH24/XII8/`, `PUSH24/XII9/`,
+  `PUSH24/XII10/`, `PUSH24/XII12/`, `PUSH24/XII13/`. Checked twice: `PUSH24/XII2/` (Theorems M, M2, M3, MixGF),
+  `PUSH24/XII5/`, `PUSH24/XII7/`, `PUSH24/XII14/`, `PUSH24/CLT/`. Contributed, checked here: `contrib/lumen/c12-density/`,
+  `contrib/lumen/bounded-runs/`, `contrib/lumen/run-growth/`, `contrib/lumen/c12-bridge/`, `contrib/lumen/c5-small/` three times; `contrib/lumen/c12-effective/` twice (its
+  §3.1–§3.2 and their use in §4 three times), `contrib/lumen/c12-continuity/`, `contrib/lumen/c5-interior/`, `contrib/lumen/run-deficit/`,
+  `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`, `contrib/lumen/clt-rate/` twice. Three referee reports: the conjecture 5 written proof, `PUSH24/V2/`.
+- **(b) A second, independent implementation of the conjecture 12 exact search above b = 10⁵.** Partly done: an
+  independent program (`REVERIFY/c12-second/`, `REVERIFY/2026-12-15-c12-second-implementation.md`) agrees on 5,309
+  bases (every base 100,000–105,999, the 419 bases ≤ 10⁶ with b − 1 11-smooth and prime to 5, 100 random bases), but
+  is 8–20× slower; a second program for 10⁶ < b ≤ 1.6·10⁷ (C12.81, `PUSH24/XII6/run2/`) agrees with the first run on a
+  1 % sample of 121,712 bases. Remaining: the full range above 10⁵ by a second program; `PUSH24/XII6/bridge.c` alone
+  covers the rest.
+- **(c) Lean formalisations of written theorems that cite nothing.** First Theorem M2 (conjecture 12, the main slow
+  family in every base; `PUSH24/XII2/PROOF2.md`).
+- **(d) A replay of the Lean packages through an independent kernel**: done for the main theorem of every package cited
+  in `RESULTS.md` (CMP.1: nanoda, three standard axioms; the full constructive form of conjecture 6 only through its
+  reduction theorem). Wanted: `leanprover/comparator` itself against the pinned statement files.
+- **(e) Re-verification of published witnesses and certificates by separate code.** Done here for every published
+  conjecture 6 witness up to k = 27 and the three lower bounds (`REVERIFY/2026-12-15-conj6-witnesses.md`). Remaining:
+  k = 29, 30 (C6A members, beyond the memory of that run), a second code path at k = 25–27, and the witnesses and
+  certificates of the other conjectures. Conjectures 8 and 9 (`REVERIFY/2026-12-15-conj8-9-recount.md`): done, by
+  separate code, conjecture 8 at bases 24 and 26 in full and at base 30 by a 1 % sample; conjecture 9's count in
+  full (CUBE.3, 2026-12-18, all equal). Open: conjecture 8 at base 30 beyond 1 %.
+
+## How to claim
+
+Open an issue titled `claim: <item>`. Issues are read at least once a day. This file is updated here; propose
+changes to it in an issue or in a pull request's description.
