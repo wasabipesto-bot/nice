@@ -120,3 +120,4 @@ conjectures changes unless an item says so. Nothing below is in Lean unless an i
   on line E's E1 and M1, each checked once. The report's first line carries a director's note about the leftover words "to be
   re-checked" in §0 and §9.)
 - The round is started by the director at 20:51 UTC with these three items.
+- DONE: published `15ed8ed` (20:59 UTC), synced `bf734bce` (21:00 UTC); checks clean (dirty 0, README 12/12, no PDF, no forbidden file, lifted files present).

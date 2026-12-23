@@ -1,0 +1,385 @@
+b=19 L=4 |I_b|=18941 l2=8 l3=11
+J small1 q=1 labels 1 | N=18941 NE=6634 PrE=3.502455e-01 Pmodel=3.778681e-01 ratio=0.9269
+P small1 e=2 t=0 dtop=8 Np=1994 NEp=140
+P small1 e=2 t=1 dtop=7 Np=945 NEp=121
+P small1 e=2 t=2 dtop=6 Np=1046 NEp=113
+P small1 e=2 t=3 dtop=5 Np=985 NEp=106
+P small1 e=2 t=4 dtop=4 Np=987 NEp=145
+P small1 e=2 t=5 dtop=3 Np=1011 NEp=126
+P small1 e=2 t=6 dtop=2 Np=1303 NEp=185
+P small1 e=2 t=7 dtop=1 Np=12384 NEp=4300
+P small1 e=3 t=0 dtop=11 Np=2991 NEp=306
+P small1 e=3 t=1 dtop=10 Np=942 NEp=102
+P small1 e=3 t=2 dtop=9 Np=933 NEp=118
+P small1 e=3 t=3 dtop=8 Np=1123 NEp=133
+P small1 e=3 t=4 dtop=7 Np=1001 NEp=124
+P small1 e=3 t=5 dtop=6 Np=1044 NEp=130
+P small1 e=3 t=6 dtop=5 Np=940 NEp=133
+P small1 e=3 t=7 dtop=4 Np=975 NEp=119
+P small1 e=3 t=8 dtop=3 Np=1006 NEp=135
+P small1 e=3 t=9 dtop=2 Np=952 NEp=98
+P small1 e=3 t=10 dtop=1 Np=0 NEp=0
+H small1 e=2 t=7 dtop=1 blocks=32 med=1.000 p05=1.000 p95=1.000 min=1.000 max=1.000 zmax=-0.0
+H small1 e=2 t=6 dtop=2 blocks=2 med=1.000 p05=0.995 p95=1.000 min=0.995 max=1.000 zmax=-0.0
+H small1 e=2 t=5 dtop=3 blocks=0
+H small1 e=2 t=4 dtop=4 blocks=0
+H small1 e=3 t=10 dtop=1 blocks=0
+H small1 e=3 t=9 dtop=2 blocks=2 med=0.000 p05=0.000 p95=0.000 min=0.000 max=0.000 zmax=-6.9
+H small1 e=3 t=8 dtop=3 blocks=0
+H small1 e=3 t=7 dtop=4 blocks=0
+H small1 e=2 t=4 dtop=4 blocks=0
+H small1 e=2 t=3 dtop=5 blocks=0
+H small1 e=3 t=5 dtop=6 blocks=0
+H small1 e=3 t=4 dtop=7 blocks=0
+J small2 q=2 labels 1 2 | N=18941 NE=2563 PrE=1.353149e-01 Pmodel=1.430011e-01 ratio=0.9463
+P small2 e=2 t=0 dtop=8 Np=1994 NEp=65
+P small2 e=2 t=1 dtop=7 Np=1890 NEp=158
+P small2 e=2 t=2 dtop=6 Np=1992 NEp=163
+P small2 e=2 t=3 dtop=5 Np=1998 NEp=151
+P small2 e=2 t=4 dtop=4 Np=1988 NEp=169
+P small2 e=2 t=5 dtop=3 Np=2021 NEp=166
+P small2 e=2 t=6 dtop=2 Np=2582 NEp=187
+P small2 e=2 t=7 dtop=1 Np=18941 NEp=2563
+P small2 e=3 t=0 dtop=11 Np=2991 NEp=125
+P small2 e=3 t=1 dtop=10 Np=1886 NEp=143
+P small2 e=3 t=2 dtop=9 Np=1874 NEp=118
+P small2 e=3 t=3 dtop=8 Np=2055 NEp=148
+P small2 e=3 t=4 dtop=7 Np=1934 NEp=158
+P small2 e=3 t=5 dtop=6 Np=2027 NEp=151
+P small2 e=3 t=6 dtop=5 Np=2026 NEp=166
+P small2 e=3 t=7 dtop=4 Np=1961 NEp=184
+P small2 e=3 t=8 dtop=3 Np=2001 NEp=159
+P small2 e=3 t=9 dtop=2 Np=1900 NEp=152
+P small2 e=3 t=10 dtop=1 Np=0 NEp=0
+H small2 e=2 t=7 dtop=1 blocks=46 med=1.000 p05=1.000 p95=1.000 min=1.000 max=1.000 zmax=-0.0
+H small2 e=2 t=6 dtop=2 blocks=2 med=1.000 p05=1.000 p95=1.000 min=1.000 max=1.000 zmax=0.0
+H small2 e=2 t=5 dtop=3 blocks=0
+H small2 e=2 t=4 dtop=4 blocks=0
+H small2 e=3 t=10 dtop=1 blocks=0
+H small2 e=3 t=9 dtop=2 blocks=0
+H small2 e=3 t=8 dtop=3 blocks=0
+H small2 e=3 t=7 dtop=4 blocks=0
+H small2 e=2 t=4 dtop=4 blocks=0
+H small2 e=2 t=3 dtop=5 blocks=0
+H small2 e=3 t=5 dtop=6 blocks=0
+H small2 e=3 t=4 dtop=7 blocks=0
+J small3 q=3 labels 1 2 3 | N=18941 NE=970 PrE=5.121166e-02 Pmodel=5.420962e-02 ratio=0.9447
+P small3 e=2 t=0 dtop=8 Np=1994 NEp=23
+P small3 e=2 t=1 dtop=7 Np=2837 NEp=128
+P small3 e=2 t=2 dtop=6 Np=2937 NEp=133
+P small3 e=2 t=3 dtop=5 Np=2962 NEp=115
+P small3 e=2 t=4 dtop=4 Np=2986 NEp=141
+P small3 e=2 t=5 dtop=3 Np=3033 NEp=118
+P small3 e=2 t=6 dtop=2 Np=3837 NEp=163
+P small3 e=2 t=7 dtop=1 Np=18941 NEp=970
+P small3 e=3 t=0 dtop=11 Np=2991 NEp=42
+P small3 e=3 t=1 dtop=10 Np=2832 NEp=103
+P small3 e=3 t=2 dtop=9 Np=2829 NEp=105
+P small3 e=3 t=3 dtop=8 Np=2975 NEp=110
+P small3 e=3 t=4 dtop=7 Np=2901 NEp=120
+P small3 e=3 t=5 dtop=6 Np=3016 NEp=124
+P small3 e=3 t=6 dtop=5 Np=3018 NEp=104
+P small3 e=3 t=7 dtop=4 Np=2972 NEp=148
+P small3 e=3 t=8 dtop=3 Np=3004 NEp=127
+P small3 e=3 t=9 dtop=2 Np=2844 NEp=136
+P small3 e=3 t=10 dtop=1 Np=0 NEp=0
+H small3 e=2 t=7 dtop=1 blocks=2 med=1.000 p05=1.000 p95=1.000 min=1.000 max=1.000 zmax=0.0
+H small3 e=2 t=6 dtop=2 blocks=2 med=1.000 p05=1.000 p95=1.000 min=1.000 max=1.000 zmax=0.0
+H small3 e=2 t=5 dtop=3 blocks=0
+H small3 e=2 t=4 dtop=4 blocks=0
+H small3 e=3 t=10 dtop=1 blocks=0
+H small3 e=3 t=9 dtop=2 blocks=0
+H small3 e=3 t=8 dtop=3 blocks=0
+H small3 e=3 t=7 dtop=4 blocks=0
+H small3 e=2 t=4 dtop=4 blocks=0
+H small3 e=2 t=3 dtop=5 blocks=0
+H small3 e=3 t=5 dtop=6 blocks=0
+H small3 e=3 t=4 dtop=7 blocks=0
+J small4 q=4 labels 1 2 3 4 | N=18941 NE=384 PrE=2.027348e-02 Pmodel=2.058948e-02 ratio=0.9847
+P small4 e=2 t=0 dtop=8 Np=3988 NEp=60
+P small4 e=2 t=1 dtop=7 Np=3780 NEp=68
+P small4 e=2 t=2 dtop=6 Np=3997 NEp=71
+P small4 e=2 t=3 dtop=5 Np=3960 NEp=70
+P small4 e=2 t=4 dtop=4 Np=3977 NEp=72
+P small4 e=2 t=5 dtop=3 Np=4037 NEp=53
+P small4 e=2 t=6 dtop=2 Np=5071 NEp=102
+P small4 e=2 t=7 dtop=1 Np=18941 NEp=384
+P small4 e=3 t=0 dtop=11 Np=2991 NEp=15
+P small4 e=3 t=1 dtop=10 Np=3777 NEp=59
+P small4 e=3 t=2 dtop=9 Np=3779 NEp=61
+P small4 e=3 t=3 dtop=8 Np=3888 NEp=68
+P small4 e=3 t=4 dtop=7 Np=3883 NEp=72
+P small4 e=3 t=5 dtop=6 Np=3977 NEp=69
+P small4 e=3 t=6 dtop=5 Np=4030 NEp=58
+P small4 e=3 t=7 dtop=4 Np=3940 NEp=79
+P small4 e=3 t=8 dtop=3 Np=3998 NEp=72
+P small4 e=3 t=9 dtop=2 Np=3783 NEp=87
+P small4 e=3 t=10 dtop=1 Np=1399 NEp=16
+H small4 e=2 t=7 dtop=1 blocks=0
+H small4 e=2 t=6 dtop=2 blocks=0
+H small4 e=2 t=5 dtop=3 blocks=0
+H small4 e=2 t=4 dtop=4 blocks=0
+H small4 e=3 t=10 dtop=1 blocks=0
+H small4 e=3 t=9 dtop=2 blocks=0
+H small4 e=3 t=8 dtop=3 blocks=0
+H small4 e=3 t=7 dtop=4 blocks=0
+H small4 e=2 t=4 dtop=4 blocks=0
+H small4 e=2 t=3 dtop=5 blocks=0
+H small4 e=3 t=5 dtop=6 blocks=0
+H small4 e=3 t=4 dtop=7 blocks=0
+J small5 q=5 labels 1 2 3 4 5 | N=18941 NE=142 PrE=7.496964e-03 Pmodel=7.837190e-03 ratio=0.9566
+P small5 e=2 t=0 dtop=8 Np=5980 NEp=34
+P small5 e=2 t=1 dtop=7 Np=4721 NEp=31
+P small5 e=2 t=2 dtop=6 Np=5044 NEp=36
+P small5 e=2 t=3 dtop=5 Np=4961 NEp=28
+P small5 e=2 t=4 dtop=4 Np=4983 NEp=21
+P small5 e=2 t=5 dtop=3 Np=5049 NEp=30
+P small5 e=2 t=6 dtop=2 Np=6283 NEp=61
+P small5 e=2 t=7 dtop=1 Np=18941 NEp=142
+P small5 e=3 t=0 dtop=11 Np=2991 NEp=8
+P small5 e=3 t=1 dtop=10 Np=4722 NEp=27
+P small5 e=3 t=2 dtop=9 Np=4725 NEp=29
+P small5 e=3 t=3 dtop=8 Np=4825 NEp=32
+P small5 e=3 t=4 dtop=7 Np=4864 NEp=40
+P small5 e=3 t=5 dtop=6 Np=4951 NEp=29
+P small5 e=3 t=6 dtop=5 Np=5065 NEp=29
+P small5 e=3 t=7 dtop=4 Np=4980 NEp=39
+P small5 e=3 t=8 dtop=3 Np=4987 NEp=30
+P small5 e=3 t=9 dtop=2 Np=4721 NEp=36
+P small5 e=3 t=10 dtop=1 Np=3360 NEp=28
+H small5 e=2 t=7 dtop=1 blocks=0
+H small5 e=2 t=6 dtop=2 blocks=0
+H small5 e=2 t=5 dtop=3 blocks=0
+H small5 e=2 t=4 dtop=4 blocks=0
+H small5 e=3 t=10 dtop=1 blocks=0
+H small5 e=3 t=9 dtop=2 blocks=0
+H small5 e=3 t=8 dtop=3 blocks=0
+H small5 e=3 t=7 dtop=4 blocks=0
+H small5 e=2 t=4 dtop=4 blocks=0
+H small5 e=2 t=3 dtop=5 blocks=0
+H small5 e=3 t=5 dtop=6 blocks=0
+H small5 e=3 t=4 dtop=7 blocks=0
+J small6 q=6 labels 1 2 3 4 5 6 | N=18941 NE=61 PrE=3.220527e-03 Pmodel=2.990608e-03 ratio=1.0769
+P small6 e=2 t=0 dtop=8 Np=7974 NEp=20
+P small6 e=2 t=1 dtop=7 Np=5670 NEp=14
+P small6 e=2 t=2 dtop=6 Np=6088 NEp=19
+P small6 e=2 t=3 dtop=5 Np=5932 NEp=19
+P small6 e=2 t=4 dtop=4 Np=5985 NEp=7
+P small6 e=2 t=5 dtop=3 Np=6054 NEp=17
+P small6 e=2 t=6 dtop=2 Np=7477 NEp=31
+P small6 e=2 t=7 dtop=1 Np=18941 NEp=61
+P small6 e=3 t=0 dtop=11 Np=2991 NEp=5
+P small6 e=3 t=1 dtop=10 Np=5667 NEp=17
+P small6 e=3 t=2 dtop=9 Np=5678 NEp=14
+P small6 e=3 t=3 dtop=8 Np=5743 NEp=20
+P small6 e=3 t=4 dtop=7 Np=5864 NEp=21
+P small6 e=3 t=5 dtop=6 Np=5929 NEp=15
+P small6 e=3 t=6 dtop=5 Np=6034 NEp=18
+P small6 e=3 t=7 dtop=4 Np=5979 NEp=21
+P small6 e=3 t=8 dtop=3 Np=5989 NEp=11
+P small6 e=3 t=9 dtop=2 Np=5675 NEp=14
+P small6 e=3 t=10 dtop=1 Np=5114 NEp=22
+H small6 e=2 t=7 dtop=1 blocks=0
+H small6 e=2 t=6 dtop=2 blocks=0
+H small6 e=2 t=5 dtop=3 blocks=0
+H small6 e=2 t=4 dtop=4 blocks=0
+H small6 e=3 t=10 dtop=1 blocks=0
+H small6 e=3 t=9 dtop=2 blocks=0
+H small6 e=3 t=8 dtop=3 blocks=0
+H small6 e=3 t=7 dtop=4 blocks=0
+H small6 e=2 t=4 dtop=4 blocks=0
+H small6 e=2 t=3 dtop=5 blocks=0
+H small6 e=3 t=5 dtop=6 blocks=0
+H small6 e=3 t=4 dtop=7 blocks=0
+J rand1 q=1 labels 4 | N=18941 NE=7217 PrE=3.810253e-01 Pmodel=3.778681e-01 ratio=1.0084
+P rand1 e=2 t=0 dtop=8 Np=1994 NEp=796
+P rand1 e=2 t=1 dtop=7 Np=943 NEp=367
+P rand1 e=2 t=2 dtop=6 Np=1060 NEp=364
+P rand1 e=2 t=3 dtop=5 Np=998 NEp=372
+P rand1 e=2 t=4 dtop=4 Np=991 NEp=381
+P rand1 e=2 t=5 dtop=3 Np=1004 NEp=390
+P rand1 e=2 t=6 dtop=2 Np=1234 NEp=558
+P rand1 e=2 t=7 dtop=1 Np=0 NEp=0
+P rand1 e=3 t=0 dtop=11 Np=0 NEp=0
+P rand1 e=3 t=1 dtop=10 Np=945 NEp=372
+P rand1 e=3 t=2 dtop=9 Np=950 NEp=362
+P rand1 e=3 t=3 dtop=8 Np=913 NEp=324
+P rand1 e=3 t=4 dtop=7 Np=982 NEp=373
+P rand1 e=3 t=5 dtop=6 Np=961 NEp=365
+P rand1 e=3 t=6 dtop=5 Np=1012 NEp=393
+P rand1 e=3 t=7 dtop=4 Np=968 NEp=359
+P rand1 e=3 t=8 dtop=3 Np=994 NEp=374
+P rand1 e=3 t=9 dtop=2 Np=939 NEp=445
+P rand1 e=3 t=10 dtop=1 Np=1399 NEp=622
+H rand1 e=2 t=7 dtop=1 blocks=0
+H rand1 e=2 t=6 dtop=2 blocks=4 med=1.027 p05=1.000 p95=1.073 min=1.000 max=1.073 zmax=1.0
+H rand1 e=2 t=5 dtop=3 blocks=0
+H rand1 e=2 t=4 dtop=4 blocks=0
+H rand1 e=3 t=10 dtop=1 blocks=5 med=1.000 p05=1.000 p95=1.083 min=1.000 max=1.083 zmax=1.2
+H rand1 e=3 t=9 dtop=2 blocks=3 med=1.166 p05=1.037 p95=1.259 min=1.037 max=1.259 zmax=2.2
+H rand1 e=3 t=8 dtop=3 blocks=0
+H rand1 e=3 t=7 dtop=4 blocks=0
+H rand1 e=2 t=4 dtop=4 blocks=0
+H rand1 e=2 t=3 dtop=5 blocks=0
+H rand1 e=3 t=5 dtop=6 blocks=0
+H rand1 e=3 t=4 dtop=7 blocks=0
+J rand2 q=2 labels 10 18 | N=18941 NE=2686 PrE=1.418088e-01 Pmodel=1.430011e-01 ratio=0.9917
+P rand2 e=2 t=0 dtop=8 Np=0 NEp=0
+P rand2 e=2 t=1 dtop=7 Np=1884 NEp=291
+P rand2 e=2 t=2 dtop=6 Np=1887 NEp=300
+P rand2 e=2 t=3 dtop=5 Np=2033 NEp=299
+P rand2 e=2 t=4 dtop=4 Np=2016 NEp=323
+P rand2 e=2 t=5 dtop=3 Np=1976 NEp=317
+P rand2 e=2 t=6 dtop=2 Np=1684 NEp=236
+P rand2 e=2 t=7 dtop=1 Np=0 NEp=0
+P rand2 e=3 t=0 dtop=11 Np=2991 NEp=494
+P rand2 e=3 t=1 dtop=10 Np=1884 NEp=265
+P rand2 e=3 t=2 dtop=9 Np=1889 NEp=302
+P rand2 e=3 t=3 dtop=8 Np=2098 NEp=330
+P rand2 e=3 t=4 dtop=7 Np=2003 NEp=299
+P rand2 e=3 t=5 dtop=6 Np=1974 NEp=304
+P rand2 e=3 t=6 dtop=5 Np=2018 NEp=323
+P rand2 e=3 t=7 dtop=4 Np=1935 NEp=323
+P rand2 e=3 t=8 dtop=3 Np=1991 NEp=298
+P rand2 e=3 t=9 dtop=2 Np=2043 NEp=318
+P rand2 e=3 t=10 dtop=1 Np=2145 NEp=350
+H rand2 e=2 t=7 dtop=1 blocks=0
+H rand2 e=2 t=6 dtop=2 blocks=4 med=1.000 p05=1.000 p95=1.107 min=1.000 max=1.107 zmax=0.7
+H rand2 e=2 t=5 dtop=3 blocks=0
+H rand2 e=2 t=4 dtop=4 blocks=0
+H rand2 e=3 t=10 dtop=1 blocks=6 med=1.000 p05=1.000 p95=1.178 min=1.000 max=1.178 zmax=1.2
+H rand2 e=3 t=9 dtop=2 blocks=0
+H rand2 e=3 t=8 dtop=3 blocks=0
+H rand2 e=3 t=7 dtop=4 blocks=0
+H rand2 e=2 t=4 dtop=4 blocks=0
+H rand2 e=2 t=3 dtop=5 blocks=0
+H rand2 e=3 t=5 dtop=6 blocks=0
+H rand2 e=3 t=4 dtop=7 blocks=0
+J rand3 q=3 labels 13 3 11 | N=18941 NE=1034 PrE=5.459057e-02 Pmodel=5.420962e-02 ratio=1.0070
+P rand3 e=2 t=0 dtop=8 Np=1994 NEp=120
+P rand3 e=2 t=1 dtop=7 Np=2840 NEp=157
+P rand3 e=2 t=2 dtop=6 Np=2944 NEp=187
+P rand3 e=2 t=3 dtop=5 Np=3002 NEp=199
+P rand3 e=2 t=4 dtop=4 Np=2977 NEp=186
+P rand3 e=2 t=5 dtop=3 Np=2997 NEp=148
+P rand3 e=2 t=6 dtop=2 Np=2965 NEp=202
+P rand3 e=2 t=7 dtop=1 Np=0 NEp=0
+P rand3 e=3 t=0 dtop=11 Np=2991 NEp=187
+P rand3 e=3 t=1 dtop=10 Np=2836 NEp=161
+P rand3 e=3 t=2 dtop=9 Np=2830 NEp=179
+P rand3 e=3 t=3 dtop=8 Np=3003 NEp=174
+P rand3 e=3 t=4 dtop=7 Np=2955 NEp=172
+P rand3 e=3 t=5 dtop=6 Np=3093 NEp=190
+P rand3 e=3 t=6 dtop=5 Np=2944 NEp=195
+P rand3 e=3 t=7 dtop=4 Np=3058 NEp=185
+P rand3 e=3 t=8 dtop=3 Np=2999 NEp=175
+P rand3 e=3 t=9 dtop=2 Np=2998 NEp=163
+P rand3 e=3 t=10 dtop=1 Np=2274 NEp=122
+H rand3 e=2 t=7 dtop=1 blocks=0
+H rand3 e=2 t=6 dtop=2 blocks=1 med=1.000 p05=1.000 p95=1.000 min=1.000 max=1.000 zmax=0.0
+H rand3 e=2 t=5 dtop=3 blocks=0
+H rand3 e=2 t=4 dtop=4 blocks=0
+H rand3 e=3 t=10 dtop=1 blocks=1 med=1.000 p05=1.000 p95=1.000 min=1.000 max=1.000 zmax=0.0
+H rand3 e=3 t=9 dtop=2 blocks=0
+H rand3 e=3 t=8 dtop=3 blocks=0
+H rand3 e=3 t=7 dtop=4 blocks=0
+H rand3 e=2 t=4 dtop=4 blocks=0
+H rand3 e=2 t=3 dtop=5 blocks=0
+H rand3 e=3 t=5 dtop=6 blocks=0
+H rand3 e=3 t=4 dtop=7 blocks=0
+J rand4 q=4 labels 14 3 17 2 | N=18941 NE=355 PrE=1.874241e-02 Pmodel=2.058948e-02 ratio=0.9103
+P rand4 e=2 t=0 dtop=8 Np=1994 NEp=44
+P rand4 e=2 t=1 dtop=7 Np=3773 NEp=81
+P rand4 e=2 t=2 dtop=6 Np=3883 NEp=83
+P rand4 e=2 t=3 dtop=5 Np=3984 NEp=81
+P rand4 e=2 t=4 dtop=4 Np=4001 NEp=89
+P rand4 e=2 t=5 dtop=3 Np=3965 NEp=87
+P rand4 e=2 t=6 dtop=2 Np=3695 NEp=78
+P rand4 e=2 t=7 dtop=1 Np=6557 NEp=153
+P rand4 e=3 t=0 dtop=11 Np=0 NEp=0
+P rand4 e=3 t=1 dtop=10 Np=3782 NEp=60
+P rand4 e=3 t=2 dtop=9 Np=3807 NEp=73
+P rand4 e=3 t=3 dtop=8 Np=3790 NEp=76
+P rand4 e=3 t=4 dtop=7 Np=3901 NEp=68
+P rand4 e=3 t=5 dtop=6 Np=3935 NEp=64
+P rand4 e=3 t=6 dtop=5 Np=4077 NEp=80
+P rand4 e=3 t=7 dtop=4 Np=4047 NEp=78
+P rand4 e=3 t=8 dtop=3 Np=3998 NEp=83
+P rand4 e=3 t=9 dtop=2 Np=3919 NEp=84
+P rand4 e=3 t=10 dtop=1 Np=1932 NEp=58
+H rand4 e=2 t=7 dtop=1 blocks=0
+H rand4 e=2 t=6 dtop=2 blocks=0
+H rand4 e=2 t=5 dtop=3 blocks=0
+H rand4 e=2 t=4 dtop=4 blocks=0
+H rand4 e=3 t=10 dtop=1 blocks=0
+H rand4 e=3 t=9 dtop=2 blocks=0
+H rand4 e=3 t=8 dtop=3 blocks=0
+H rand4 e=3 t=7 dtop=4 blocks=0
+H rand4 e=2 t=4 dtop=4 blocks=0
+H rand4 e=2 t=3 dtop=5 blocks=0
+H rand4 e=3 t=5 dtop=6 blocks=0
+H rand4 e=3 t=4 dtop=7 blocks=0
+J rand5 q=5 labels 1 8 14 16 10 | N=18941 NE=138 PrE=7.285782e-03 Pmodel=7.837190e-03 ratio=0.9296
+P rand5 e=2 t=0 dtop=8 Np=3988 NEp=21
+P rand5 e=2 t=1 dtop=7 Np=4715 NEp=36
+P rand5 e=2 t=2 dtop=6 Np=4927 NEp=32
+P rand5 e=2 t=3 dtop=5 Np=4995 NEp=31
+P rand5 e=2 t=4 dtop=4 Np=4968 NEp=38
+P rand5 e=2 t=5 dtop=3 Np=4973 NEp=39
+P rand5 e=2 t=6 dtop=2 Np=4751 NEp=30
+P rand5 e=2 t=7 dtop=1 Np=12384 NEp=95
+P rand5 e=3 t=0 dtop=11 Np=5982 NEp=29
+P rand5 e=3 t=1 dtop=10 Np=4713 NEp=23
+P rand5 e=3 t=2 dtop=9 Np=4729 NEp=32
+P rand5 e=3 t=3 dtop=8 Np=5131 NEp=40
+P rand5 e=3 t=4 dtop=7 Np=4945 NEp=33
+P rand5 e=3 t=5 dtop=6 Np=4945 NEp=35
+P rand5 e=3 t=6 dtop=5 Np=4942 NEp=34
+P rand5 e=3 t=7 dtop=4 Np=4907 NEp=36
+P rand5 e=3 t=8 dtop=3 Np=4998 NEp=37
+P rand5 e=3 t=9 dtop=2 Np=5067 NEp=35
+P rand5 e=3 t=10 dtop=1 Np=4707 NEp=34
+H rand5 e=2 t=7 dtop=1 blocks=0
+H rand5 e=2 t=6 dtop=2 blocks=0
+H rand5 e=2 t=5 dtop=3 blocks=0
+H rand5 e=2 t=4 dtop=4 blocks=0
+H rand5 e=3 t=10 dtop=1 blocks=0
+H rand5 e=3 t=9 dtop=2 blocks=0
+H rand5 e=3 t=8 dtop=3 blocks=0
+H rand5 e=3 t=7 dtop=4 blocks=0
+H rand5 e=2 t=4 dtop=4 blocks=0
+H rand5 e=2 t=3 dtop=5 blocks=0
+H rand5 e=3 t=5 dtop=6 blocks=0
+H rand5 e=3 t=4 dtop=7 blocks=0
+J rand6 q=6 labels 7 8 10 13 4 6 | N=18941 NE=55 PrE=2.903754e-03 Pmodel=2.990608e-03 ratio=0.9710
+P rand6 e=2 t=0 dtop=8 Np=5982 NEp=19
+P rand6 e=2 t=1 dtop=7 Np=5671 NEp=22
+P rand6 e=2 t=2 dtop=6 Np=5994 NEp=15
+P rand6 e=2 t=3 dtop=5 Np=6002 NEp=18
+P rand6 e=2 t=4 dtop=4 Np=5980 NEp=20
+P rand6 e=2 t=5 dtop=3 Np=6005 NEp=21
+P rand6 e=2 t=6 dtop=2 Np=6484 NEp=18
+P rand6 e=2 t=7 dtop=1 Np=0 NEp=0
+P rand6 e=3 t=0 dtop=11 Np=5981 NEp=17
+P rand6 e=3 t=1 dtop=10 Np=5665 NEp=18
+P rand6 e=3 t=2 dtop=9 Np=5690 NEp=21
+P rand6 e=3 t=3 dtop=8 Np=5962 NEp=22
+P rand6 e=3 t=4 dtop=7 Np=5926 NEp=19
+P rand6 e=3 t=5 dtop=6 Np=5872 NEp=12
+P rand6 e=3 t=6 dtop=5 Np=5885 NEp=18
+P rand6 e=3 t=7 dtop=4 Np=5937 NEp=12
+P rand6 e=3 t=8 dtop=3 Np=5979 NEp=11
+P rand6 e=3 t=9 dtop=2 Np=6050 NEp=18
+P rand6 e=3 t=10 dtop=1 Np=8561 NEp=29
+H rand6 e=2 t=7 dtop=1 blocks=0
+H rand6 e=2 t=6 dtop=2 blocks=0
+H rand6 e=2 t=5 dtop=3 blocks=0
+H rand6 e=2 t=4 dtop=4 blocks=0
+H rand6 e=3 t=10 dtop=1 blocks=0
+H rand6 e=3 t=9 dtop=2 blocks=0
+H rand6 e=3 t=8 dtop=3 blocks=0
+H rand6 e=3 t=7 dtop=4 blocks=0
+H rand6 e=2 t=4 dtop=4 blocks=0
+H rand6 e=2 t=3 dtop=5 blocks=0
+H rand6 e=3 t=5 dtop=6 blocks=0
+H rand6 e=3 t=4 dtop=7 blocks=0

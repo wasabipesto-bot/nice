@@ -388,3 +388,36 @@ Driver **PID 65872, started 2026-12-23 20:12:16 UTC**.
 Phase 2b (through the lock, after M3) covers the other 91 manifest modules: everything that imports Mathlib, plus
 the N4 certificate files and `R6Check69N4C`. Then `F12S.Remaining12`, `R6Link`, `R6IntM3`/`Remaining12M3`,
 `R6CheckM3` and my own check file follow. The 131 `.olean` files of phase 2a are reused from my own `build/`.
+
+# Phase 2b (started 2026-12-23 22:49:56 UTC) — RUNNING
+
+**Facts checked at 22:47 UTC.**
+- Phase 2a ended at 22:44:28 UTC: 131 of 131 files exit 0, and PID 65872 is gone.
+- `gen/lean4/R6M3.lean` is 236 lines with sha256 `2dd4ffbe…`, identical on eventeo; the "Repair by builder N"
+  note is in NOTES-D.
+- The manifest's header line for R6M3 is updated, but its per-file table (l. 321) still lists the old 37-line
+  `add0b9bf…` (remark R7).
+
+**Edited generator: byte-identical.** I re-ran the edited `emit69.py` (sha256 `e409a5cf…`) in mode `okfiles`
+(eventeo `~/research/f12s-r6-audit/gen2/`, `nice 19`, 1.5 GB cap). It reproduces `R6M3.lean` and
+`R6Rows69OK_0…9` byte for byte.
+
+**Driver.**
+- `~/research/f12s-r6-audit/driver2b.sh` (copy in `audit11-work/p2b/`), **PID 114228, started 22:49:56 UTC**. It
+  logs to `driver2b.log`; its end marker is the file `DONE2B` plus a log line `END … status N`.
+- It follows the pattern of the round-8 driver2.sh, which I read and did not edit; `wrap.py` is a byte-identical
+  copy of theirs.
+- `LEAN_PATH` = `f12s-r6/leanpath.txt` (Mathlib, read only) : my `build/` (the 131 phase-2a oleans) :
+  `f12s-audit10/build` (the package's 140 modules, rebuilt from empty and audited at INT10, read only).
+- The run has 151 entries:
+  - the 91 remaining manifest modules, in manifest order, with R6M3 at `2dd4ffbe…`. `R6Check69N4D_*` and
+    `R6Check69N4C` are Mathlib-free but go through the lock because of their 5.7 GB peak.
+  - `R6IntH`, `R6IntM3`, `R6Link`, `R6CheckM3S`, and my `Audit11.lean`. That file holds the two link `example`s,
+    the Expr identity of `Field69` with the field type, `#check @c12_69_M3`, and 25 `#print axioms`.
+  - an elaboration pass with `autoImplicit false` and `relaxedAutoImplicit false` (no olean) over the 55
+    hand-written statement files plus `R6M3`, `R6Rows69All`, `R6Link`, `R6IntH`, `R6IntM3`.
+- The sha256 of every source is checked before its compile. Mathlib-dependent modules run in batches of ≤ 8 per
+  acquisition of `~/research/pr-lean.lock`, with no new module after 150 s; Mathlib-free ones run in a 4 GB
+  systemd scope.
+- **Estimate:** about 1.5 h of compiling plus about 0.5 h for the autoImplicit pass, plus waits for the lock.
+  **End expected 01:00–02:30 UTC.**

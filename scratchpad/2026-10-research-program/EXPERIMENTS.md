@@ -5,6 +5,70 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## BX.9 No further congruence for every admissible base from 810 to 3,201: certificates for all root classes, verified by an independent program (ours; computation alone for 810 to 1,321; the proved template part (Proposition 5(a′), refereed) plus a computed check for 1,322 to 3,201; the certificates checked by the referee's own verifier; not in Lean) (2026-12-23 runs 18:14–18:36 UTC, verification 21:05–21:52 UTC; the report `W2/P6-TEMPLATES.md` §7b; the referee's report on §7b and §7c, section "Part A: verification" (not published yet: the report also holds a section on Part B, whose runs are not finished; the Part A section is quoted here); certificates `W2/p6b/cert_810_3201_a.txt` (1,179,376 bytes, sha256 48bf805cb67667b8d3bda8827f4c67dac2a250478e7c020c83630e7461263d12) and `cert_810_3201_b.txt` (6,285,512 bytes, over the 5 MB limit of the public copy and not published, sha256 50f4726b77c223ababc9b12bdd1c59457c133791abd13efc2b536791bdba4f20), their `.summary` files, the program `W2/p6b/parta.py`; the referee's verifier `W2/p6b-ref/ab/verify_a.py` with `common.py`, logs `W2/p6b-ref/ab/verA_a.log`, `verA_b.log`)
+
+- **The referee's verdict:** "Every root class of every admissible base 810 ≤ b ≤ 3,201 is certified, and P6(b, C) holds there":
+  1,435 bases and 9,452 classes, counted by the referee's own enumeration (the r ∈ [0, m) with r²(r + 1) ≡ b(b − 1)/2 (mod m), by
+  brute force; the totals agree with his earlier independent count of the admissible bases and with `count_classes.txt`); every
+  class verified by his own program, 0 failures, 0 missing, 0 extra, 0 duplicates.
+- **810 ≤ b ≤ 1,321** (307 bases, 1,863 classes; `verA_a.log`): a computation only. Every τ check was rebuilt and passed (τ rebuilt
+  1,863): for each t ∈ {4, 6, 7, 9, …, m}, two members in C, with the stored or default H, whose difference has Σ = 0, Σd·v = 0,
+  ψ = 0, top label t and coefficient 1 (by the argument of the referee's §2 this gives T* ⊆ Λ_C); Φ(Λ_C) = M by the Φ check; so
+  P6(b, C) "by computation alone, given §2's proof that the checks suffice". Wall time 1,443 s.
+- **1,322 ≤ b ≤ 3,201** (1,128 bases, 7,589 classes; K ≥ 264; `verA_b.log`): T* ⊆ Λ_C for every root class by Proposition 5(a′)
+  (proved, refereed); Φ(Λ_C) = M verified by computation (the stored members lie in I_b and in C, and the Φ-images of their
+  differences have Hermite index 3); so Λ_C = Λ_triv by Implication*, i.e. P6(b, C). τ rebuilt 0 (every line is `tau=proved`,
+  7,589 by count). Wall time 2,289 s.
+- **The author's counts** (`W2/P6-TEMPLATES.md` §7b, the `.summary` files): 307 bases, 1,863 classes, 1,863 certified (all
+  `tau=checked`, 690 of them with an alternative H) and 1,128 bases, 7,589 classes, 7,589 certified (all `tau=proved`); 0 not
+  certified.
+- **Independent and shared:** the two programs share no routine. The referee's own: the digit expansion (self-tested against plain
+  division), I_b by bisection on the digit count, membership and class checks, histograms, the Φ map and the Hermite index in Z⁵,
+  the τ rebuild and test, the class enumeration. Shared by necessity: the certificate format and the member rule A·b^K + Y; the
+  τ-pair layout (the eight small pairs as data from `parta.py`, the families and the default H values from §7b's text); the
+  alternative H values, read from the certificate lines; the definitions of class, admissible and ψ/Φ from the record.
+- **The files:** the referee verified the copies on the machine that ran them; the copies here have the same sizes and the sha256
+  above. He did not hash the copies on that machine.
+- **Not checked by the referee:** for b ≥ 1,322 the τ part per class (it rests on Proposition 5(a′); the direct check at 1,322,
+  1,324, 1,325, 1,328 and 2,334 supports it); the author's run logs and seeds; the hash of the copies on the machine that ran them.
+- **State of item P6 after this** (the referee's list): P6 fails for every admissible b < 12 with A_b ≠ ∅ (classes too small);
+  12 ≤ b ≤ 100 verified (BX.6); **101 ≤ b ≤ 809 (425 bases, 2,145 classes) OPEN: Part B is still running and is not collected;
+  nothing of it is recorded**; 810 ≤ b ≤ 3,201 here; 3,202 ≤ b ≤ 7,021 by the certificates of BX.8; b ≥ 7,022 by Theorem P6*
+  (BX.7; written proof, refereed once, not in Lean). "So once Part B is verified, P6 holds for every admissible b ≥ 12 and every
+  root class."
+
+## SL.2 Single labels: the two-sided bound up to about (ln b)² labels prescribed once, and the upper bound for |J| ≤ b^(1/3−δ) reduced to one averaged open statement (ours; written; refereed once with independent recomputation, repairs 1 to 5 applied; not in Lean; problem P4) (2026-12-23 22:24–22:34, referee 22:40, repairs 22:41 UTC; `W2/P4T-TOP-BAND.md`, `W2/p4t/` (protocol `W2/p4t/PROTOCOL.md`, fixed 22:08 UTC before any run), `W2/REFEREE-P4T.md`, `W2/p4t-ref/`)
+
+- **Conditional on line E's E1, M1 and Lemma 1.2, each checked once** (and on the lemmas of SL.1's report, refereed). Setting as in
+  SL.1: n uniform on I_b, all b digits of n² and n³, E = E(J, m), the model P_b(m).
+- **Theorem U2 and its corollary** (proved as stated; b₃ is not computed, existence only): for ε ∈ (0, 1/8] and
+  c₀ < 1/(2 ln 2·ln 3) = 0.6566…, there is b₃(ε, c₀) such that for every b ≥ b₃ with b mod 5 ≠ 1 and every J with
+  q = |J| ≤ c₀(ln b)², every label prescribed once (m ≡ 1): 1 − 2ε ≤ #E(J, m)/(#I_b·P_b(m)) ≤ 1 + 3ε. No top-band hypothesis is used:
+  the top bands are handled by a chain over a ladder of top blocks and **Lemma JT** (joint hits of top digits at separated scales;
+  proved as stated). Lemmas T′, TOP′ and BAND are proved as stated (BAND is used by no theorem).
+- **Where the range comes from** (the referee): the tripling ladder has R = log₃ b − O(log ln b) steps; the last term costs
+  2^q·3^(−R²/2), so the comparison (R(R − 1)/2)ln 3 against q ln 2 gives exactly c₀ < 1/(2 ln 2·ln 3) (ln 2 from the 2^q sub-vectors,
+  ln 3 from the tripling ladder); b mod 5 ≠ 1 only makes I_b non-empty; "prescribed once" is used. U2 contains U1 (a) of SL.1 for
+  large b.
+- **Figures [computed]:** the largest q on a grid for which the explicit bounds give the ratio in [1 − 2ε, 1 + 3ε] (ε = 1/8, prime b):
+  1,436 at b = 2^100, 8,318 at 2^200, 39,634 at 2^400, 279,029 at 2^1000, reproduced exactly by the referee's own program. The
+  "7.9" at 2^100 is ε·log₃ b, the asymptotic range of U1 (a), not an explicit evaluation of Theorem U there (which gives a q of the
+  same order).
+- **Theorem S** (proved as stated): the averaged top-band statement (TBA) gives the upper bound #E ≤ (1 + 7b^(−δ/2))·#I_b·P_b(m) for
+  m ≡ 1, q ≤ b^(1/3−δ), b ≥ b_S(δ), b mod 5 ≠ 1. **Proposition 5.2** (proved as stated, C_A = 2C): the fibre statement (TB*) implies
+  (TBA). In the repaired wording: "(TB*) suffices for m ≡ 1 (Proposition 5.2 and Theorem S); (TB*) strengthens the report's (TB) in
+  three ways (§5.3); **whether the report's (TB) itself suffices is not shown.**" For multiplicities ≥ 2 a second open input
+  remains, the edge moment bound (BM). (TBA) and (TB*) are well posed and OPEN.
+- **Tests [computed]:** the protocol fixed before the programs and runs; run A exhaustive at 12 bases 17 ≤ b ≤ 30 (the referee
+  recounted b = 23: all 46 per-position counts match); run B with 3·10⁸ samples at b = 102, 128, 199, 200, with the two declared
+  deviations from the protocol (3·10⁸ samples; model controls at 10⁸). By the rules fixed before the runs the verdict is **"no
+  evidence either way"**: no refutation criterion is met anywhere, and the support rule fails. No support is claimed.
+- **Judgements (labelled so):** §5.3 item 1's "does not visibly imply" and Remark 6.1's construction (sketches).
+- **Not checked by the referee:** b₃, b_S beyond the grid evaluation; the composite-base absorption; §5.3 item 3; §6 (a); the C10.1
+  comparison; Lemma BAND's use in §1; run B's sampled data, the block-level analysis and `analyze.py`; `jt_check.py`; line E itself.
+- **Conjectures 1, 2 and 4: nothing moves** (the theorems control events of probability e^(−O(|J|)); the three conjectures concern all
+  b labels at probability e^(−Θ(b))). Nothing is claimed about the existence of nice numbers.
+
 ## SL.1 Single-label counts over ALL digit positions: a lower bound at the model rate for up to b^(1/3−δ) labels, and a two-sided bound for a logarithmic number of labels (ours; written; refereed once with independent recomputation, repairs applied, second pass on the repaired parts; not in Lean; problem P4) (2026-12-23 20:13–20:24, referee 20:46, repairs 20:48, second pass 20:50 UTC; `W2/P4-SINGLE-LABELS.md`, `W2/p4/`, `W2/REFEREE-P4.md` with its "Second pass", `W2/p4-ref/`)
 
 - **Setting:** n uniform on I_b (all residue classes; NOT A_b); positions = all b digits of n² and n³; for a label set J (|J| = q) and

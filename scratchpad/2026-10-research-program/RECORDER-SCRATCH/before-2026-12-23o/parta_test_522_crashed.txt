@@ -1,0 +1,21 @@
+TEST b=822 K=164 r=820 labels=816 failing=1 first=[18] equal_prediction=814 alt=[(9, 60), (12, 60), (15, 80), (21, 72), (24, 60)]
+TEST b=824 K=164 r=0 labels=818 failing=2 first=[18, 21] equal_prediction=816 alt=[(9, 60), (12, 60), (15, 80), (24, 60)]
+TEST b=825 K=164 r=411 labels=819 failing=0 first=[] equal_prediction=819 alt=[(9, 72), (12, 72), (15, 72), (18, 72), (21, 72), (24, 72)]
+TEST b=828 K=165 r=0 labels=822 failing=0 first=[] equal_prediction=822 alt=[(15, 72), (18, 72), (24, 72)]
+TEST b=830 K=165 r=828 labels=824 failing=0 first=[] equal_prediction=824 alt=[(15, 72), (18, 72), (24, 72)]
+TEST b=832 K=166 r=276 labels=826 failing=0 first=[] equal_prediction=826 alt=[(15, 72), (18, 72), (24, 72)]
+TEST b=833 K=166 r=351 labels=827 failing=0 first=[] equal_prediction=827 alt=[(15, 72), (18, 72), (24, 72)]
+Traceback (most recent call last):
+  File "/Users/justin/claude/w2-p6b/parta.py", line 182, in <module>
+    main()
+    ~~~~^^
+  File "/Users/justin/claude/w2-p6b/parta.py", line 137, in main
+    n, bad, eq, alt = tau_check(b, m, K, A0, r)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/justin/claude/w2-p6b/parta.py", line 88, in tau_check
+    if tau_ok(v, t):
+       ~~~~~~^^^^^^
+  File "/Users/justin/claude/w2-p6b/parta.py", line 64, in tau_ok
+    if max(v) != t or v[t] != 1:
+       ~~~^^^
+ValueError: max() iterable argument is empty

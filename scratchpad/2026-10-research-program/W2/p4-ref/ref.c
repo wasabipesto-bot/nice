@@ -50,6 +50,24 @@ int main(int argc,char**argv){
       double z1=(once[s]-N*P1)/sqrt(N*P1*(1-P1));
       printf("J={%s} q=%d once=%llu ratio_once=%.4f z=%.1f twice=%llu ratio_twice=%.4f\n",argv[3+s],q,once[s],r1,z1,twice[s],r2);}
     return 0;}
+  if(!strcmp(argv[1],"rho")){ /* P4T referee: per-position Np, NEp for one label set, exactly-once event */
+    int inJ[64]={0}; char buf[256]; strncpy(buf,argv[3],255); buf[255]=0;
+    for(char*t=strtok(buf,",");t;t=strtok(0,",")) inJ[atoi(t)]=1;
+    u64 lo,hi; interval(b,&lo,&hi);
+    static u64 Np[2][64], NEp[2][64]; u64 NE=0; int l2=0,l3=0;
+    for(u64 n=lo;n<hi;n++){
+      int dg[2][64]; int len[2]; u128 x=(u128)n*n; int h[64]={0};
+      for(int e=0;e<2;e++){ int k=0; for(u128 y=x;y;y/=b){dg[e][k]=(int)(y%b); h[dg[e][k]]++; k++;} len[e]=k; x*=n; }
+      l2=len[0]; l3=len[1];
+      int inE=1; for(u64 v=0;v<b;v++) if(inJ[v] && h[v]!=1) inE=0;
+      NE+=inE;
+      for(int e=0;e<2;e++) for(int t=0;t<len[e];t++) if(inJ[dg[e][t]]){Np[e][t]++; if(inE) NEp[e][t]++;}
+    }
+    printf("b=%llu J={%s} N=%llu NE=%llu l2=%d l3=%d\n",b,argv[3],hi-lo,NE,l2,l3);
+    for(int e=0;e<2;e++){int ln=e?l3:l2; for(int t=0;t<ln;t++)
+      printf("e=%d t=%d dtop=%d Np=%llu NEp=%llu rho=%.4f\n",e+2,t,ln-t,Np[e][t],NEp[e][t],
+             Np[e][t]? ((double)NEp[e][t]/Np[e][t])/((double)NE/(hi-lo)) : 0.0);}
+    return 0;}
   if(!strcmp(argv[1],"low")){
     int tmax=atoi(argv[3]);
     for(int e=2;e<=3;e++) for(int t=0;t<=tmax;t++){

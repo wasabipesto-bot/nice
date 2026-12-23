@@ -260,10 +260,15 @@ if __name__ == '__main__' and sys.argv[3] == 'okfiles':
         f.write(''.join('import %s\n' % o for o in order) + 'import R6Rows69All\nimport R6Complete69\n\n')
         f.write('/-! Round 6, M3 (builder D): the field `c12_69` from the kernel-checked ledger. -/\n\n'
                 'namespace F12S.R6\n\nopen C69\n\n')
-        f.write('/-- every decoded row passes `Row.OK` -/\ntheorem rows69_ok : ∀ e ∈ rowsOf69 pp69 rows69, e.1.OK e.2 := by\n'
-                '  have key : ∀ r ∈ rows69, (decode pp69 r).OK r.surv := by\n'
-                '    simp only [rows69, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]\n'
-                '    exact ⟨%s⟩\n' % ', '.join('row69_%d_ok' % k for k in range(n)))
+        # (repair by builder N, 2026-12-23: the deep `simp only` over the 199-element literal hit maxRecDepth;
+        # `key` is now the structural term `List.forall_mem_cons.2 ⟨row69_0_ok, … ⟨row69_198_ok, nil⟩…⟩`)
+        nest = 'fun _ h => nomatch h'
+        for k in reversed(range(n)):
+            nest = 'List.forall_mem_cons.2 ⟨row69_%d_ok,\n      %s⟩' % (k, nest)
+        f.write('set_option maxRecDepth 100000 in\n'
+                '/-- every decoded row passes `Row.OK` -/\ntheorem rows69_ok : ∀ e ∈ rowsOf69 pp69 rows69, e.1.OK e.2 := by\n'
+                '  have key : ∀ r ∈ rows69, (decode pp69 r).OK r.surv :=\n'
+                '    %s\n' % nest)
         f.write('  intro e he\n  obtain ⟨r, hr, rfl⟩ := List.mem_map.1 he\n  exact key r hr\n\n')
         f.write('/-- `Complete`, by the kernel -/\ntheorem completeOK_rows69 : completeOK rows69 = true := by decide +kernel\n\n')
         f.write('/-- M3: the field `c12_69` from the ledger, every piece checked by Lean -/\n'

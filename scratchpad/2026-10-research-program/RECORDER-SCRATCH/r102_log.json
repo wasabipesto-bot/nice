@@ -1,0 +1,42 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "BX.9, SL.2 added above SL.1 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 218,
+  "old": "- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for a logarithmic number.** For a set J of labels and\n  prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the multinomial model.\n  *State (SL.1), in the referee's allowed sentences:* \"P4 (refereed twice on the repaired parts): over all b digits of n², n³ on\n  I_b, #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5 (written proof, conditional on\n  line E's E1 and M1, each checked once). Two-sided: the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b, for every label prescribed\n  once and for bounded multiplicities, b large; so P4 holds as 1 + o(1) for M = o(log b). Open: the upper bound for polynomially many\n  labels; a candidate input is the top-band statement (TB), unchecked.\" (The repair for bounded multiplicities ≥ 2 is the referee's own\n  idea, written out by the author and checked by the same referee.) Nothing moves for conjectures 1, 2, 4. File: `W2/P4-SINGLE-LABELS.md`.",
+  "new": "- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for about (ln b)² labels prescribed once.** For a set J\n  of labels and prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the\n  multinomial model. *State (SL.1, SL.2), in the referees' sentences:* \"over all b digits of n², n³ on I_b,\n  #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5\" (SL.1); \"when each of q labels\n  is prescribed exactly once, the number of roots is (1 + O(ε)) times the model value for q ≤ c₀(ln b)² with any c₀ < 0.656 and b\n  large, and the averaged top-band statement (TBA), which follows from a fibre statement (TB*), would extend this to q ≤ b^(1/3−δ)\"\n  (SL.2); for bounded multiplicities ≥ 2 the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b (SL.1). Written proofs, conditional on\n  line E's E1, M1 (and, for SL.2, Lemma 1.2), each checked once. *Open:* \"(TBA) for c₀(ln b)² ≤ q ≤ b^(1/3−δ), and for\n  multiplicities ≥ 2 also the edge moment bound (BM); the tests at b ≤ 200 give no evidence either way.\" (TBA), as stated in\n  `W2/P4T-TOP-BAND.md` §7: there are an absolute C_A and, for each δ ∈ (0, 1/3), a b_A(δ), such that for every b ≥ b_A(δ) with\n  b mod 5 ≠ 1, every label set J with c₀(ln b)² ≤ |J| ≤ b^(1/3−δ) (c₀ < 0.6566 fixed), every position p of the band Θ₁ (top-distance\n  between κ + 4 and 4κ + 3D_T + 22, κ ≈ 655|J|) and every w ∈ J: #{n ∈ I_b : digit_p(n) = w and every label of J occurs exactly\n  once among the b digits of n², n³} ≤ C_A·#{n ∈ I_b : digit_p(n) = w}·P_b(1_J) + b^(−3)#I_b·P_b(1_J). The fibre statement (TB*)\n  implies it; whether the report's own (TB) does is not shown. Nothing moves for conjectures 1, 2, 4. Files:\n  `W2/P4-SINGLE-LABELS.md`, `W2/P4T-TOP-BAND.md`.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 239,
+  "old": "  *State:* verified by computation for every admissible 12 ≤ b ≤ 100 (BX.6; false below 12, the classes are too small); proved\n  for every admissible b ≥ 7,022 (BX.7; a written proof by explicit polynomial templates, refereed once with independent exact\n  recomputation, not in Lean); certified for every admissible 3,202 ≤ b ≤ 7,021 (BX.8; 2,292 bases, 17,691 root classes, stored\n  certificates checked by a second, independent program, with the written proof); *open* for the admissible bases\n  101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes), a finite computation.",
+  "new": "  *State:* fails below 12 (the classes are too small); verified by computation for every admissible 12 ≤ b ≤ 100 (BX.6);\n  *open* for the admissible bases 101 ≤ b ≤ 809 (425 bases, 2,145 classes), a finite computation, which is running (no outcome\n  recorded); certified for every admissible 810 ≤ b ≤ 3,201 (BX.9; 1,435 bases, 9,452 root classes, verified by a second,\n  independent program: by computation alone up to 1,321, and from 1,322 with the written, refereed Proposition 5(a′)); certified\n  for every admissible 3,202 ≤ b ≤ 7,021 (BX.8; 2,292 bases, 17,691 root classes, stored certificates checked by a second,\n  independent program, with the written proof); proved for every admissible b ≥ 7,022 (BX.7; a written proof by explicit\n  polynomial templates, refereed once with independent exact recomputation, not in Lean). The referee: \"once Part B is\n  verified, P6 holds for every admissible b ≥ 12 and every root class.\"",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(end of §3b)",
+  "new": "SL.2 paragraph added",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "W2/p6b/parta_test_522_crashed.txt",
+  "line": 9,
+  "old": "/Users/justin/claude/",
+  "new": "~/claude/",
+  "times": 4,
+  "mech": true
+ }
+]

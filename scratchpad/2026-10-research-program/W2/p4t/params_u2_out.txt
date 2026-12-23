@@ -1,0 +1,8 @@
+b=2^100: ln b=69.3, (ln b)^2/(2 ln2 ln3)=3155, largest q (grid) with ratio in [1-2eps, 1+3eps], eps=1/8: 1436; eps*log3 b (Cor. U1 (a)) = 7.9
+  k=100 q=1436: kappa=940837 c=940945 R=41 h_R/b=2^-16.2 D=81 sigma=21 U0=1.1255 chain=6.00e-21 rem=9.24e-09 exc=1.28e-07 upper=1.2863 lower=0.8745 (S,adm)=True
+b=2^200: ln b=138.6, (ln b)^2/(2 ln2 ln3)=12619, largest q (grid) with ratio in [1-2eps, 1+3eps], eps=1/8: 8318; eps*log3 b (Cor. U1 (a)) = 15.8
+  k=200 q=8318: kappa=5446143 c=5446381 R=101 h_R/b=2^-18.5 D=171 sigma=61 U0=1.1250 chain=1.59e-49 rem=2.33e-24 exc=8.02e-59 upper=1.2857 lower=0.8750 (S,adm)=True
+b=2^400: ln b=277.3, (ln b)^2/(2 ln2 ln3)=50474, largest q (grid) with ratio in [1-2eps, 1+3eps], eps=1/8: 39634; eps*log3 b (Cor. U1 (a)) = 31.5
+  k=400 q=39634: kappa=25941891 c=25942395 R=224 h_R/b=2^-21.3 D=355 sigma=143 U0=1.1250 chain=2.24e-108 rem=8.78e-287 exc=1.84e-04 upper=1.2859 lower=0.8750 (S,adm)=True
+b=2^1000: ln b=693.1, (ln b)^2/(2 ln2 ln3)=315465, largest q (grid) with ratio in [1-2eps, 1+3eps], eps=1/8: 279029; eps*log3 b (Cor. U1 (a)) = 78.9
+  k=1000 q=279029: kappa=182602655 c=182603977 R=599 h_R/b=2^-24.2 D=913 sigma=403 U0=1.1250 chain=2.67e-287 rem=0.00e+00 exc=2.79e-132 upper=1.2857 lower=0.8750 (S,adm)=True

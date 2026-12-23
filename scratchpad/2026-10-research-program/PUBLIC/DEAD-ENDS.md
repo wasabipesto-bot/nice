@@ -329,6 +329,14 @@ its scripts).
   therefore underestimate the edge discrepancies, which are reached only by indicators or densities. This matters for small-base
   numerics, not for the chain, which needs only unimodular factors (`EX/Q-CT-ADVERSARY.md` §6a).
 
+- [P/J] **Upper bounds for single labels beyond about (ln b)² labels (SL.2; nearest earlier item: SL.1's top band).** Three routes
+  stop (`W2/P4T-TOP-BAND.md` §6). (a) Line E's E1 and M1 need every counted position to be good (t + κ + 2 ≤ e·m); band digits are
+  genuinely non-uniform on a fibre, so no unconditional E1 with band positions can hold, and only a conditional count could serve.
+  (c) [P] Any bound in which the event enters only through its probability or a norm (Hölder, second moment, large sieve over the
+  positions) loses a factor P_b(m)^(−1/r′) = e^(q/r′): useful only for q ≲ ln b. (d) Nothing in the record implies (TB) or (TBA):
+  line E's E3 conditions only on events measurable in (H, n mod b^s), and E3.3 handles the leading digits by one ladder step.
+  Route (b), the ladder of top blocks, is carried to Theorem U2 and stops at about (ln b)²/(2 ln 2·ln 3) labels.
+
 ## 4. Conjecture 10: routes left behind on the way to the proof
 
 - **Controlling every digit position by Weyl sums directly.** [J] It handles every position except a band of

@@ -1,6 +1,7 @@
 import R8NCheckSoundClasses
 import R8NCheckSoundChords
 import R6Check69SoundI
+import R6Check69SoundK
 import R6Check69SoundT2
 import R6Row
 import R8NYwDefs
@@ -250,13 +251,15 @@ theorem loss_soundN (pp : List (ℕ × ℕ × ℕ)) (r : RowNc) (hwd : 0 < r.wd)
   unfold lossV at hleR
   unfold rq at hleR
   rw [qvR_mul, qvR_add (qmul_pos (qsub_pos py paag) (qmul_pos pM pM)) (qmul_pos p4 (qmul_pos ppi paa)),
-    qvR_mul, qvR_sub py paag, qvR_mul, qvR_mul, qvR_mul, qvR_mul, qvR_mul, qvR_mul] at hleR
+    qvR_mul, qvR_sub py paag] at hleR
+  simp only [qvR_mul] at hleR
   have ha := aq_val
   have hy := y0q_val
   unfold rq at ha hy
   rw [ha, hy] at hleR
   have hagR : ((qv (qmul (qmul aq aq) (1, r.g)) : ℚ) : ℝ) ≤ ((qv y0q : ℚ) : ℝ) := by exact_mod_cast hag'
-  rw [qvR_mul, qvR_mul, ha, hy] at hagR
+  simp only [qvR_mul] at hagR
+  rw [ha, hy] at hagR
   simp only [qvR_pair] at hleR hagR
   have hgR : (0 : ℝ) < r.g := by exact_mod_cast hg
   have hw : (((decN pp r).w : ℚ) : ℝ) = (r.wn : ℝ) / r.wd := cast_q _ _
@@ -300,6 +303,7 @@ theorem loss_soundN (pp : List (ℕ × ℕ × ℕ)) (r : RowNc) (hwd : 0 < r.wd)
         rw [sq]; linarith
     _ ≤ (r.lossUb : ℝ) / (D : ℕ) := by
         convert hleR using 2
+        simp only [wqN, qvR_pair]
 
 /-! ## tail -/
 
@@ -348,10 +352,10 @@ theorem tailUN_val (t6 : Tab69) (r : RowNc) (hhn : 0 < t6.hn) :
       (qmul_pos (qmul_pos pV pup) pVY),
     qvR_add (qmul_pos (qmul_pos p1 pD) (qadd_pos (qmul_pos (qmul_pos p1 pBY) pH) (qmul_pos (qmul_pos p1 pBYS) pU)))
       (qmul_pos (qmul_pos pV pVP) pU)]
-  rw [qvR_mul, qvR_mul, qvR_add (qmul_pos (qmul_pos p1 pbm) pKY) (qmul_pos (qmul_pos p1 pbms) pVY),
-    qvR_mul, qvR_mul, qvR_mul, qvR_mul, qvR_mul, qvR_mul, qvR_mul,
-    qvR_add (qmul_pos (qmul_pos p1 pBY) pH) (qmul_pos (qmul_pos p1 pBYS) pU), qvR_mul, qvR_mul, qvR_mul, qvR_mul,
-    qvR_mul, qvR_mul]
+  simp only [qvR_mul]
+  rw [qvR_add (qmul_pos (qmul_pos p1 pbm) pKY) (qmul_pos (qmul_pos p1 pbms) pVY),
+    qvR_add (qmul_pos (qmul_pos p1 pBY) pH) (qmul_pos (qmul_pos p1 pBYS) pU)]
+  simp only [qvR_mul]
   simp only [qvR_pair]
   push_cast
   ring
@@ -371,7 +375,7 @@ theorem tail_soundN (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (hsq : sqOK 
       outExG (decN pp r).xw (decN pp r).yw (decN pp r).Z₀ INB Z R ≤ (((r.tailUb : ℚ) / Dq : ℚ) : ℝ) := by
   intro Z R hZZ hR
   obtain ⟨e1, e2, e3, e4⟩ := tab6_eq t6 r hm
-  have hhn6 : 0 < t6.hn := by rw [e1.symm ▸ e3]; exact hhn
+  have hhn6 : 0 < t6.hn := by rw [e3]; exact hhn
   have hhd6 : 0 < t6.hd := by rw [e4]; exact hhd
   rw [xw_decN, yw_decN, ← Z0N_eqN] at *
   have hx : EvenW (fun n : ℤ => |coef ((r.wn : ℝ) / r.wd) ((r.hn : ℝ) / r.hd) n|) :=
@@ -402,10 +406,9 @@ theorem tail_soundN (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (hsq : sqOK 
   have hleR : rq (tailUN t6 r) ≤ rq (r.tailUb, D) := by unfold rq; exact_mod_cast hle
   rw [hv] at hleR
   unfold rq at hleR ⊢
-  rw [qvR_pair] at hleR
+  rw [show ((qv (r.tailUb, D) : ℚ) : ℝ) = (r.tailUb : ℝ) / (D : ℕ) from qvR_pair _ _] at hleR
   rw [cast_qD]
-  unfold INB
-  exact le_of_eq_of_le rfl hleR
+  exact hleR
 
 /-! ## axis -/
 
@@ -464,7 +467,7 @@ theorem axis_soundN (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (hsq : sqOK 
     rw [Nat.cast_mul, Nat.cast_sub hbS.le]
     rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub hbS.le] at k
     rw [show (((r.S : ℝ) - r.b0) * (D : ℕ) / ((D : ℕ) : ℝ) ^ 2) ^ 2 * (Z0N r : ℝ) =
-        (((r.S : ℝ) - r.b0) * ((r.S : ℝ) - r.b0) * (Z0N r : ℝ)) / (((D : ℕ) : ℝ) * (D : ℕ)) by field_simp; ring]
+        (((r.S : ℝ) - r.b0) * ((r.S : ℝ) - r.b0) * (Z0N r : ℝ)) / (((D : ℕ) : ℝ) * (D : ℕ)) by field_simp; try ring]
     rw [le_div_iff₀ (by positivity)]; linarith
   have hq1 : 1 ≤ ((r.qA : ℝ) / (D : ℕ)) ^ 2 * (((r.N0 : ℝ) + 1) * (Z0N r : ℝ)) := by
     have k := (Nat.cast_le (α := ℝ)).2 c2
@@ -493,11 +496,10 @@ theorem axis_soundN (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (hsq : sqOK 
   have hleR : rq (axisVN sq t6 r) ≤ rq (r.axisUb, D) := by unfold rq; exact_mod_cast hle
   unfold axisVN at hleR; rw [forceN_eq] at hleR
   unfold rq at hleR
-  rw [qvR_add (qmul_pos py pX) (qmul_pos pw pYq), qvR_mul, qvR_mul, qvR_mul, qvR_mul, qvR_pair, qvR_pair,
-    qvR_pair] at hleR
   have hy0v := y0q_val
   unfold rq at hy0v
-  rw [hy0v] at hleR
+  rw [qvR_add (qmul_pos py pX) (qmul_pos pw pYq), qvR_mul, hy0v] at hleR
+  simp only [qvR_mul, wqN, qvR_pair] at hleR
   have hXv : ∑' j : ℤ, (if j = 0 then 0 else |coef ((r.wn : ℝ) / r.wd) ((r.hn : ℝ) / r.hd) j| *
       max 0 (Real.sqrt (|(j : ℝ)| / (Z0N r : ℝ)) - s)) ≤ ((qv (axXN sq t6 r.iZ (sDN r)) : ℚ) : ℝ) := by
     have := hX2; unfold rq at this; linarith
@@ -539,7 +541,7 @@ theorem base_leN (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (t6 : Tab69) (r
   have Dp := Dr_pos
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   refine le_trans ?_ (le_max_right _ _)
-  unfold rq at hU ⊢
+  unfold rq
   linarith
 
 theorem budget_soundN (pp : List (ℕ × ℕ × ℕ)) (hpp : PPFactsN pp) (sq : List ℕ) (hsq : sqOK sq = true)
@@ -606,7 +608,7 @@ theorem budget_soundN (pp : List (ℕ × ℕ × ℕ)) (hpp : PPFactsN pp) (sq : 
   rw [e4] at hleR
   have hy0 := y0q_val
   unfold rq at hy0
-  rw [hy0] at hbase
+  rw [hy0] at hbase hleR
   linarith
 
 end F12S.R8.NC

@@ -1,0 +1,178 @@
+import R6LayerDefs
+
+/-!
+# Round 6, shared definitions of the ledger (builder C)
+
+Every declaration of the sketch `F12S/sketch/round6/R6Ledger.lean` that is not a theorem, verbatim, except
+`Leaf.check`, `Cover` (in `R6Diag`, leg 13) and `Ledger69` (in `R6Final`, leg 15). No theorem, no `sorry`.
+-/
+
+namespace F12S.R6
+
+open Real Finset F12S
+
+/-- the box half-width `I = 32` and the prime-power range `2I² = 2048` of PG §2 -/
+def I₀ : ℕ := 32
+
+def Qmax : ℕ := 2048
+
+/-- one row: the input quadruple, the parameters, and the certificate data produced by our generator -/
+structure Row where
+  g : ℕ
+  d : ℕ
+  Q : ℕ
+  t : ℕ
+  P : Par
+  /-- rational upper bounds `S ≥ √(M/e₋)/(fM − 1)`, `b₀ ≥ 1/(4√(fM − 1))` -/
+  S : ℚ
+  b₀ : ℚ
+  /-- the lower bound on μ claimed for the row -/
+  mu : ℚ
+  /-- the per-direction chord data `B_P`, `C_P`, a lower bound `Ulo_P` on `U_P`, the cap on `r` -/
+  dirs : List ((ℕ × ℤ) × ℚ × ℚ × ℚ × ℕ)
+  θ : ℚ
+  /-- the prime-power bounds `H_q` (q ≤ 2048, 5 ∤ q) -/
+  H : List (ℕ × ℚ)
+  /-- rational upper bounds for the finite parts and tails (see `Budget`) -/
+  ub : List ℚ
+
+/-- `Z₀ = ⌊M/e₊⌋` (the text uses `M/e₊`; the floor loses less than `1/Z₀` relatively) -/
+def Row.Z₀ (r : Row) : ℕ := 16000000 / eHi r.g r.d r.Q r.t
+
+/-- N1 (rational): the side conditions and the identity of the row's constants -/
+def Row.side (r : Row) : Prop :=
+  SideOK r.g r.Q r.t r.P ∧ 0 < r.mu ∧ r.b₀ < r.S ∧ 2 * I₀ ^ 2 < r.Z₀
+
+/-- N2 (real): `S` and `b₀` dominate their definitions at `M` -/
+def Row.consts (r : Row) : Prop :=
+  Real.sqrt (16000000 / (eLo r.d r.Q r.t : ℝ)) / ((r.P.f : ℝ) * 16000000 - 1) ≤ r.S ∧
+    1 / (4 * Real.sqrt ((r.P.f : ℝ) * 16000000 - 1)) ≤ r.b₀
+
+/-- the direction data as functions (0 outside the list) -/
+def Row.Bd (r : Row) (D : ℕ × ℤ) : ℚ := ((r.dirs.find? (fun e => e.1 = D)).map (fun e => e.2.1)).getD 0
+
+def Row.Cd (r : Row) (D : ℕ × ℤ) : ℚ := ((r.dirs.find? (fun e => e.1 = D)).map (fun e => e.2.2.1)).getD 0
+
+def Row.Ulo (r : Row) (D : ℕ × ℤ) : ℚ := ((r.dirs.find? (fun e => e.1 = D)).map (fun e => e.2.2.2.1)).getD 0
+
+def Row.cap (r : Row) (D : ℕ × ℤ) : ℕ := ((r.dirs.find? (fun e => e.1 = D)).map (fun e => e.2.2.2.2)).getD 0
+
+def Row.Hq (r : Row) (q : ℕ) : ℚ := ((r.H.find? (fun e => e.1 = q)).map (fun e => e.2)).getD 0
+
+/-- N3 (real, per direction of the box): the chord data (E1, E4) -/
+def Row.chords (r : Row) : Prop :=
+  let s : ℝ := r.S - r.b₀
+  ∀ D ∈ boxDirs I₀,
+    fP r.P r.Z₀ s (min (I₀ / D.1) (I₀ / D.2.natAbs)) D.1 D.2.natAbs 0 ≤ r.Bd D ∧
+    fP r.P r.Z₀ s (min (I₀ / D.1) (I₀ / D.2.natAbs)) D.1 D.2.natAbs
+        ((1 / 2) * Real.logb 2 ((r.Z₀ : ℝ) * ((D.1 : ℝ) ^ 2 + (D.2 : ℝ) ^ 2))) ≤ r.Bd D + r.Cd D * r.Ulo D ∧
+    0 < (r.Ulo D : ℝ) ∧ (r.Ulo D : ℝ) ≤ (1 / 2) * Real.logb 2 ((r.Z₀ : ℝ) * ((D.1 : ℝ) ^ 2 + (D.2 : ℝ) ^ 2)) ∧
+    0 ≤ r.Cd D ∧ r.Cd D ≤ r.θ
+
+/-- N4 (rational, finite; `decide`): the prime-power class sums (E3) -/
+def Row.classes (r : Row) : Prop :=
+  ∀ q ∈ Icc 2 Qmax, IsPrimePow q → ¬ 5 ∣ q → ∀ v ∈ Finset.range q, Nat.Coprime v q →
+    ∑ D ∈ (boxDirs I₀).filter (fun D => (q : ℤ) ∣ (D.1 : ℤ) + D.2 * v), r.Cd D ≤ r.Hq q
+
+/-- N5 (real): the budget `base + axis + joint + tail + μ ≤ w·p` with every infinite sum replaced by its first
+4096 terms plus the T6 tail (the evaluator's main inequality; the analytic layer proves that the true costs
+are at most these finite expressions) -/
+noncomputable def Row.costs (r : Row) : ℝ :=
+  let P := r.P
+  let s : ℝ := r.S - r.b₀
+  let Z₀ : ℝ := r.Z₀
+  let N : ℕ := 4096
+  let Ux : ℝ := 2 * ∑ j ∈ Icc (1 : ℕ) N, |coef P.w P.h j| + 2 / (π ^ 2 * P.h * N)
+  let Vy : ℝ := 2 * ∑ i ∈ Icc (1 : ℕ) N, |coef P.p P.c i| + 2 / (π ^ 2 * P.c * N)
+  let base : ℝ := r.S * ((P.w + Ux) * (P.p + Vy) - P.w * P.p)
+  let axis : ℝ :=
+    P.p * (2 * ∑ j ∈ Icc (1 : ℕ) N, |coef P.w P.h j| * max 0 (Real.sqrt ((j : ℝ) / Z₀) - s) +
+             4 / (π ^ 2 * P.h * Real.sqrt N) / Real.sqrt Z₀) +
+    P.w * (2 * ∑ i ∈ Icc (1 : ℕ) N, |coef P.p P.c i| * max 0 (Real.sqrt ((i : ℝ) / Z₀) - s) +
+             4 / (π ^ 2 * P.c * Real.sqrt N) / Real.sqrt Z₀)
+  let joint : ℝ := ∑ D ∈ boxDirs I₀, (r.Bd D : ℝ) + r.θ * Real.logb 2 Z₀ +
+      ∑ q ∈ (Icc 2 Qmax).filter (fun q => IsPrimePow q ∧ ¬ 5 ∣ q), max 0 ((r.Hq q : ℝ) - r.θ) * Real.logb 2 q.minFac
+  base + axis + joint
+
+/-- the tail of F2 must be bounded by the row's first `ub` entry (block maxima through 4096, envelope beyond) -/
+def Row.budget (r : Row) : Prop :=
+  ∃ tailUb : ℚ, r.ub.head? = some tailUb ∧
+    (∀ {Z : ℕ} {R : ℤ}, r.Z₀ ≤ Z → IsCoprime R (Z : ℤ) → outEx r.P r.Z₀ I₀ Z R ≤ tailUb) ∧
+    r.costs + tailUb + r.mu ≤ (r.P.w : ℝ) * r.P.p
+
+/-- N6 (real): far directions are excluded (G2), and in the box the cap holds (G3 and PG (4):
+`μ·√(cap + 1) > 2·(series to 64 + tail)` forces `r ≤ cap`) -/
+def Row.lines (r : Row) : Prop :=
+  10 / (3 * π ^ 3 * min (r.P.h : ℝ) r.P.c * ((I₀ : ℝ) + 1) ^ 2) < r.mu ∧
+  ∀ D ∈ boxDirs I₀,
+    2 * (∑ k ∈ Icc (1 : ℕ) 64, Real.sqrt (k : ℝ) * |coef r.P.w r.P.h ((k : ℤ) * D.2)| *
+            |coef r.P.p r.P.c ((k : ℤ) * D.1)| +
+          4 / (5 * π ^ 4 * (r.P.h : ℝ) * r.P.c * ((D.1 : ℝ) * |(D.2 : ℝ)|) ^ 2 * 64 ^ 2 * 8)) <
+      (r.mu : ℝ) * Real.sqrt ((r.cap D : ℝ) + 1)
+
+/-- N7 (integer; `decide`): elimination by (5): every box direction either has a nonzero polynomial that is
+too small for its cap, or is listed as a survivor (exact equality `L³t² = g·N³·Q²`, `n = −N`) -/
+def Row.elim (r : Row) (surv : List (ℕ × ℤ)) : Prop :=
+  ∀ D ∈ boxDirs I₀,
+    D ∈ surv ∨
+    ((D.1 : ℤ) ^ 3 * (r.t : ℤ) ^ 2 + (r.g : ℤ) * D.2 ^ 3 * (r.Q : ℤ) ^ 2 ≠ 0 ∧
+      eHi r.g r.d r.Q r.t * r.cap D * ((D.1 : ℤ) ^ 3 * (r.t : ℤ) ^ 2 + (r.g : ℤ) * D.2 ^ 3 * (r.Q : ℤ) ^ 2).natAbs
+        < 16000000)
+
+/-- everything numeric for one row -/
+def Row.OK (r : Row) (surv : List (ℕ × ℤ)) : Prop :=
+  r.side ∧ r.consts ∧ r.chords ∧ r.classes ∧ r.budget ∧ r.lines ∧ r.elim surv
+
+/-- one retest of PG §4: the surviving direction `(1, −N)` of an input, a value of `r`, new parameters -/
+structure Line4 where
+  g : ℕ
+  d : ℕ
+  Q : ℕ
+  t : ℕ
+  N : ℕ
+  r : ℕ
+  P : Par
+  S : ℚ
+  b₀ : ℚ
+
+/-- H2 (numeric, per retest): the inequality of H1 fails in finite form (sums through 64 resp. 4096 plus the
+tails of PG §§4, 6), so this `r` is impossible -/
+def Line4.OK (l : Line4) : Prop :=
+  let P := l.P
+  let s : ℝ := l.S - l.b₀
+  let e : ℝ := eHi l.g l.d l.Q l.t
+  let N : ℕ := 4096
+  let Ux : ℝ := 2 * ∑ j ∈ Icc (1 : ℕ) N, |coef P.w P.h j| + 2 / (π ^ 2 * P.h * N)
+  let Vy : ℝ := 2 * ∑ i ∈ Icc (1 : ℕ) N, |coef P.p P.c i| + 2 / (π ^ 2 * P.c * N)
+  let exJ : ℝ := 2 * ∑ j ∈ Icc (1 : ℕ) N, |coef P.w P.h j| * max 0 (Real.sqrt (e * l.r * j / 16000000) - s / 2) +
+      4 * Real.sqrt (e * l.r / 16000000) / (64 * π ^ 2 * P.h)
+  let exI : ℝ := 2 * ∑ i ∈ Icc (1 : ℕ) N, |coef P.p P.c i| * max 0 (Real.sqrt (e * l.r * l.N * i / 16000000) - s / 2) +
+      4 * Real.sqrt (e * l.r * l.N / 16000000) / (64 * π ^ 2 * P.c)
+  let lower1 : ℝ := (P.w : ℝ) * P.p - 2 * (∑ k ∈ Icc (1 : ℕ) 64, |coef P.w P.h ((k : ℤ) * l.N)| * |coef P.p P.c k| *
+      Real.sqrt (Nat.gcd k l.r / (l.r : ℝ)) + 2 / (3 * π ^ 4 * (P.h : ℝ) * P.c * (l.N : ℝ) ^ 2 * 64 ^ 3))
+  let lower2 : ℝ := (P.w : ℝ) - (1 - P.p) * (Nat.ceil ((l.N : ℝ) * (P.w + P.h)) : ℝ) / l.N
+  SideOK l.g l.Q l.t l.P ∧
+  Real.sqrt (16000000 / (eLo l.d l.Q l.t : ℝ)) / ((P.f : ℝ) * 16000000 - 1) ≤ l.S ∧
+  1 / (4 * Real.sqrt ((P.f : ℝ) * 16000000 - 1)) ≤ l.b₀ ∧ l.b₀ < l.S ∧
+  l.S * ((P.w + Ux) * (P.p + Vy) - P.w * P.p) + (P.p + Vy) * exJ + (P.w + Ux) * exI < max lower1 lower2
+
+/-- one leaf of the §5 certificate (our generator's format): case data and one index `j` that works on the whole
+interval `λ ∈ [lo, hi]/(M·S)`, `S = 2²⁴` -/
+structure Leaf where
+  h : ℕ
+  Nres : ℕ
+  a : ℕ
+  z : ℤ
+  ε : ℤ
+  B : ℕ
+  lo : ℕ
+  hi : ℕ
+  j : ℕ
+
+/-- J2: the table is covered: every quadruple of `InTable` outside the eleven, the three residuals and the
+divisibility exclusion has a row (`decide` over the generated list) -/
+def Complete (rows : List (Row × List (ℕ × ℤ))) : Prop :=
+  ∀ g d Q t, InTable g d Q t → (g, Q, t) ∉ ElevenU ++ ResidU → (Nat.gcd g (Q * (rowTbl g d).elim 1 Prod.fst) ∣ t) →
+    ∃ e ∈ rows, e.1.g = g ∧ e.1.d = d ∧ e.1.Q = Q ∧ e.1.t = t
+
+end F12S.R6

@@ -172,3 +172,83 @@ repair applies once the author stores the eight determinants (or reruns with mor
 - M4: busy count read in a separate call before every start (2 before the compile and the snapshot copies; then 2, 2, 2, 2, 3, 3, 2, 3, 2 before the nine Python starts); one process of mine at a
   time; `nice -n 19`, including the `cc` compile.
 - No sleep, no waiting loop, no pkill. Final state (date -u 18:26 UTC): no process of mine runs on the M4 (PIDs 5322, 5707, 14473 finished) or on ivory. Rules not followed: none that I know of.
+
+## Part A: verification (written 2026-12-23 after 21:50 UTC)
+
+**Verdict.** Every root class of every admissible base 810 ≤ b ≤ 3,201 is certified, and P6(b, C) holds there:
+- 1,435 bases and 9,452 classes, counted by my own enumeration;
+- every class verified by my own program, 0 failures;
+- for b ≥ 1,322 this combines a computation with Proposition 5(a′), refereed above and proved;
+- for 810 ≤ b ≤ 1,321 it is a computation only.
+
+My line for §7b (the author's file is not changed): *"§7b: verified by a second, independent program (referee,
+`W2/REFEREE-P6B-AB.md`, Part A: verification); 9,452 of 9,452 classes, 0 failures."*
+
+**Runs and logs** (M4, `nice -n 19`, PIDs 34034 and 34035, both started 21:05:54 UTC; logs copied to
+`W2/p6b-ref/ab/verA_a.log` and `verA_b.log`). Each log is complete: self-test line, one range line, progress lines,
+one SUMMARY line, and no FAIL, MISSING, EXTRA, Traceback or Error line.
+- `verA_a.log` (810–1,321, file `cert_810_3201_a.txt`): bases 307; classes expected 1,863, present 1,863, checked
+  1,863; τ rebuilt 1,863; verified 1,863; failures, missing, extra and duplicates 0; wall time 1,443 s.
+- `verA_b.log` (1,322–3,201, file `cert_810_3201_b.txt`): bases 1,128; classes expected 7,589, present 7,589,
+  checked 7,589; τ rebuilt 0 (every line is `tau=proved`, 7,589 by count); verified 7,589; failures, missing, extra
+  and duplicates 0; wall time 2,289 s.
+
+**Whose class list.** "Expected" is my own enumeration: the admissible b in the range, and for each the r ∈ [0, m)
+with r²(r + 1) ≡ b(b − 1)/2 (mod m), found by brute force. A missing or extra class would be printed, and none was.
+- The totals agree with my earlier independent count of the admissible bases (1,435 in 810–3,201).
+- They agree with the class count 9,452 in `count_classes.txt`.
+- The logs print totals only, not per-base lines. The per-base agreement is implied because the class sets are
+  compared as sets of (b, r).
+
+**Files.** I verified the M4 copies in `~/claude/w2-p6b/` (sizes at the start 1,179,376 and 6,285,512 bytes). The
+copies on ivory, `W2/p6b/cert_810_3201_{a,b}.txt`, have the same sizes:
+- sha256 `48bf805c…263d12` for `cert_810_3201_a.txt`;
+- sha256 `50f4726b…ba4f20` for `cert_810_3201_b.txt`.
+
+I did not hash the M4 copies: I was told to start nothing there.
+
+**What is established, in the theorem's terms.**
+- (a) For 1,322 ≤ b ≤ 3,201 (K ≥ 264):
+  - T\* ⊆ Λ_C for every root class, by Proposition 5(a′) (proved, refereed in §1);
+  - Φ(Λ_C) = M, verified by computation: the stored members lie in I_b and in C, and the Φ-images of their
+    differences have Hermite index 3;
+  - so Λ_C = Λ_triv by Implication\*, i.e. P6(b, C).
+- (b) For 810 ≤ b ≤ 1,321, every root class:
+  - every τ check was rebuilt and passed: for each t ∈ {4, 6, 7, 9, …, m}, two members in C, with the stored or
+    default H, whose difference has Σ = 0, Σd·v = 0, ψ = 0, top label t and coefficient 1 (by the argument of §2
+    this gives T\* ⊆ Λ_C);
+  - Φ(Λ_C) = M by the same Φ check;
+  - so P6(b, C), by computation alone, given §2's proof that the checks suffice.
+
+**Independent and shared.**
+- Mine, sharing no code with the author's:
+  - the digit expansion, with a self-test against plain division;
+  - I_b by bisection on the digit count, not the closed form;
+  - membership and class checks;
+  - histograms, the Φ map, and the Hermite index in Z⁵;
+  - the τ rebuild and test;
+  - the class enumeration.
+- Shared by necessity:
+  - the certificate format, and the member rule A·b^K + Y;
+  - the τ-pair layout: the eight small pairs as data from `parta.py`, the families and the default H values, taken
+    from §7b's text;
+  - the alternative H values, read from the certificate lines;
+  - the definitions of class, admissible and ψ/Φ from the record. No routine is shared.
+
+**Not checked.**
+- For b ≥ 1,322 the τ part is not recomputed per class; it rests on Proposition 5(a′). The direct check at 1,322,
+  1,324, 1,325, 1,328 and 2,334 (§1) supports it.
+- The author's run logs and seeds; the hash of the M4 copies.
+- Whether H values tried by the author but not stored matter: they do not, since only stored or default ones are
+  used.
+
+**What remains of the congruence item P6 after Part A.**
+- 101 ≤ b ≤ 809: Part B, still running; its files are not read here.
+- Below 101: 12 ≤ b ≤ 100 verified (BX.6); P6 fails for every admissible b < 12 with A_b ≠ ∅ (classes too small).
+- Above 3,201: 3,202 ≤ b ≤ 7,021 by the method-1 certificates, verified by my second program (BX.8); b ≥ 7,022 by
+  Theorem P6\* (written proof, refereed once, not in Lean).
+
+So once Part B is verified, P6 holds for every admissible b ≥ 12 and every root class.
+
+**Rules.** Read-only on the M4 after the runs: only `scp` of my two logs. On ivory: `sha256sum`, `grep` and `ls`, no
+computation. Nothing started on the M4.

@@ -5,6 +5,26 @@
 `F12S/r8-work/src/R8SLink.lean` (imports `F12S.Remaining11`, `R8SDefs`; `link55s`, `link55s'`; exit 0, standard axioms) belong in your
 manifests of rounds 7 and 8. `R6Link.lean` is now round 6 only.
 
+## Repair by builder N (2026-12-23 22:46 UTC, date -u): `R6M3` compiles; M3 of round 6 reached
+
+- **Defect:** `R6M3.lean` (37 lines, `add0b9bf…`) failed at 22:18:32 UTC: line 23, `simp only [rows69,
+  List.forall_mem_cons, …]` over the 199-element literal `rows69` hit "maximum recursion depth".
+- **Repair (no statement changed):** `key : ∀ r ∈ rows69, (decode pp69 r).OK r.surv` is now the structural term
+  `List.forall_mem_cons.2 ⟨row69_0_ok, List.forall_mem_cons.2 ⟨row69_1_ok, … ⟨row69_198_ok, fun _ h => nomatch h⟩ …⟩⟩`
+  (no `simp`), with `set_option maxRecDepth 100000 in` on `rows69_ok` only (an elaboration limit, the nesting is
+  199 deep). `completeOK_rows69` (`decide +kernel`) and `c12_69_M3` are unchanged and compiled as written.
+  Generator `gen/emit69.py` updated to emit the same text; file of record `gen/lean4/R6M3.lean` (236 lines,
+  sha256 `2dd4ffbebbb04e7417bb45f41d36e0d262766c794c55b3942b588fb25c981d65`, identical on eventeo `src/`).
+  Manifest line updated.
+- **Compiles (eventeo, `compile.sh`, in the lock):**
+  `R6M3` exit 0, 12.2 s, 7,007 MB (22:34:39–22:34:52); `R6IntM3` (`aff1b172…`) exit 0, 5.8 s, 6,677 MB;
+  `R6CheckM3S` (`ae43ad65…`) exit 0, 5.6 s, 6,675 MB; round 7 `R7M3` (`464b1dd2…`, builder G's, not edited)
+  exit 0, 5.5 s, 6,642 MB. (A first `R6IntM3`/`R6CheckM3S` attempt was cut by my own 180 s timeout while queued
+  on the lock — no orphan left — and the check failed for the missing `R6IntM3.olean`; both re-run, exit 0.)
+- **Axioms:** `F12S.R6.c12_69_M3`, `F12S.conj12_of_remaining12_M3`, `rows69_ok`, `completeOK_rows69`:
+  `[propext, Classical.choice, Quot.sound]` (all 24 lines of `R6CheckM3S` standard; `rows69_survData`: `[propext]`);
+  `F12S.R7.c12_63i_M3`: `[propext, Classical.choice, Quot.sound]`.
+
 ## Batch restarted OUTSIDE the lock (2026-12-23 20:07 UTC, director's instruction)
 Runner 45681 and follower 47829 stopped at 20:07:17 UTC (kill by PID). The in-flight `R6Rows69A_5_3` (waiting in the lock queue) was cancelled at 20:08 UTC, but its
 lock wrapper had just started lean (PID 64801, orphaned, under the lock): it compiles once there and was removed
@@ -304,3 +324,5 @@ whose sha256 0a16a7e2…945b equals `F12S/conj12s/F12S/Remaining11.lean` on ivor
 h69`. `src/R6IntM3.lean` (= `pkg/F12S/Remaining12M3.lean` with the import renamed): `conj12_of_remaining12_M3 (R :
 Remaining12) : Niceness.conj12 := conj12_of_remaining12 R F12S.R6.c12_69_M3`; appended to the follower's order
 (`gen-d/lean4/order_M3.txt`), so it compiles right after `R6M3`. README draft extended with the post-M3 wording.
+
+(Recorded by the director, 2026-12-23 22:51 UTC: the per-file table of `pkg/MANIFEST-R6.txt` (line 321) still had `R6M3` with its old 37 lines and sha256 `add0b9bf…` after builder N's repair; corrected to 236 lines and `2dd4ffbebbb04e74…`, the value read on ivory and eventeo at 22:46 UTC. The round-6 auditor's remark R7.)

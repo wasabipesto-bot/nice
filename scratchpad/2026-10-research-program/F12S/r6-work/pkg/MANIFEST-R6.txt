@@ -72,7 +72,7 @@ R6Leaves69_D              42 lines | cefa080230029acc819c7bb9c4c498d2f7ecdfb6464
 R6Leaves69                41 lines | b2342665e026cacbe841298bca3a6f6c8159b74588eedadd2d9c4822c011e0ac | kernel: 0 | — | gen: hand-written
 R6Ledger                  43 lines | 96ee942087572a067c5075666f1f50c0e72e23baa51c812aea8706a3dc1664a8 | kernel: 1 | see the builder notes | gen: hand-written
 R6Complete69              61 lines | d2dd74b6738fa507d34c9532462c09ef340123b5103ba761217d59fdaed30e02 | kernel: 0 | — | gen: hand-written
-R6M3                      37 lines | add0b9bfb54a3b5e56968353792414933ccd15d61afa8bb0ce7f5ee6048f4c3c | kernel: 1 | one decide +kernel (completeOK, ≈ 15,500 tuples), not yet measured | gen: emit69.py choices.txt OUT okfiles
+R6M3                     236 lines | 2dd4ffbebbb04e7417bb45f41d36e0d262766c794c55b3942b588fb25c981d65 | kernel: 1 | one decide +kernel (completeOK); whole file 12.2 s, 7,007 MB (22:34 UTC; repaired by builder N, see NOTES-D) | gen: emit69.py choices.txt OUT okfiles
 
 GENERATORS (ours; the contributor's scripts are never run). Input: progression-grid/choices.txt (contributor DATA).
   gen/gen69.py           sha256 8db372422c169f55d5c48a56fcff83d14f8e11dc25d45de2135a7330b6f4c2b1
@@ -318,7 +318,7 @@ PER-FILE TABLE (module, lines, sha256, #decide +kernel):
   R6Leaves69	41	b2342665e026cacbe841298bca3a6f6c8159b74588eedadd2d9c4822c011e0ac	0
   R6Ledger	43	96ee942087572a067c5075666f1f50c0e72e23baa51c812aea8706a3dc1664a8	1
   R6Complete69	61	d2dd74b6738fa507d34c9532462c09ef340123b5103ba761217d59fdaed30e02	0
-  R6M3	37	add0b9bfb54a3b5e56968353792414933ccd15d61afa8bb0ce7f5ee6048f4c3c	1
+  R6M3	236	2dd4ffbebbb04e7417bb45f41d36e0d262766c794c55b3942b588fb25c981d65	1
 
 WHAT THE AUDIT MUST CHECK THAT A COMPILE DOES NOT (builder D, 2026-12-23 19:30 UTC)
 

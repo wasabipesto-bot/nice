@@ -216,3 +216,23 @@ Reading only on ivory, plus four sub-second scripts and two 2-second generator r
 (sha256sum only). Nothing under `/tmp` or `/dev/shm`; no `pkill`/`pgrep -f`; no `keep-up.*` touched; no Lean anywhere;
 nothing sent or pushed. At 20:20 UTC `ps` shows no process of mine running. Writes: this file and
 `F12S/audit13-work/` only.
+
+# Phase 2 (rebuild from empty), in progress
+
+Started 21:19:49 UTC (`date -u`).
+- **Sources against the FINAL manifest:** all 74 modules of the `R8SM3` closure (the FINAL section of
+  `pkg/MANIFEST-R8.txt`) have the same sha256 on ivory (`r8-work/src`, `r6-work/src`). There are 0 differences
+  (`audit13-work/finalcmp.py`). Track S is unchanged since phase 1: every sha256 equals my phase-1 list.
+- **Forbidden constructs in the whole closure** (196 sources: round 6/8, package, Lumen, WeylTop, F12; staged copy
+  `audit13-work/stage/src`): I grepped for `sorry|admit|^\s*axiom |native_decide|ofReduceBool|trustCompiler|unsafe|
+  implemented_by|extern|csimp`. The only hits are docstrings that say "No `sorry`".
+- **Rebuild:** eventeo `~/research/f12s-r8-audit/`, empty `build/`, driver PID 82085 started at 21:22:28 UTC
+  (`audit13-work/RUNNING.md`). After the 196 modules it compiles `AuditM3.lean`, then the 22 hand-written R8 files
+  with autoImplicit off. `AuditM3.lean` does three things: it assigns `c12_55s_M3` to the field, reads the field back
+  as `Field55s`, and proves the field's type, written out by hand, by `c12_55s_M3`; it then prints the axioms of 20
+  results. Results are to follow at the end of the run.
+- **Driver restarted** at 22:03:58 UTC (new PID 93234, `driver2.sh`). One module per lock acquisition was starving
+  (14 modules in 40 min): the lock is shared with seven or more builders' queued `flock`s. The new driver takes up to
+  8 modules per acquisition (≤ 150 s per hold). The 15 modules already compiled in this directory were kept. Every
+  olean still comes from this rebuild, which started from the empty `build/` of 21:22 UTC; nothing was taken from
+  elsewhere.

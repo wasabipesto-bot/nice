@@ -229,6 +229,8 @@ theorem l5_period (h N m e X P A u k bit l Z a ψ : ℤ) (hh : 0 < h)
     linear_combination -2*h^3*N^2*l*he
 
 
+set_option maxHeartbeats 400000
+
 /-! ## The discrete sweep: a walk with bounded steps from `0` past `M` hits every residue window of width `S` -/
 
 theorem l5_ivt (f : ℕ → ℤ) (n : ℕ) (S v : ℤ) (hS : 0 < S) (h0 : f 0 = 0) (hv : 0 ≤ v)
@@ -326,7 +328,7 @@ theorem l5_collide {m x E : ℕ} {ε A lo hi : ℤ} (w : Lumen.Address.Window m 
       ring
     rw [e2, Int.fract_sub_intCast, l5_fract_div _ _ (by positivity), hZp]
     push_cast
-    first | rfl | norm_cast | (congr 1 <;> norm_cast) | simp
+    rfl
   have hga : (m : ℤ) ∣ a * (x : ℤ) ^ 2 - (gN m x : ℤ) * j := by
     rw [hg]
     have d1 := dvd_mul_of_dvd_left (Int.ModEq.dvd haj) ((x : ℤ) ^ 2)
@@ -359,5 +361,637 @@ theorem l5_collide {m x E : ℕ} {ε A lo hi : ℤ} (w : Lumen.Address.Window m 
   have key := Lumen.Address.lemmaA hm ε a j (Lumen.Address.phase m x k) t hga he
     (by rw [hsh]; linarith) (by rw [hsh]; linarith) (by rw [hsh]; exact hl0) (by rw [hsh]; exact hl1)
   exact w.disjoint a k ha ha' hk hk' key
+
+/-! ## §1: the identities of the text (scaled to integers) -/
+
+/-- `F(k) − εx²/m = J₀(k) + τ(k) + σ(k)` times `m²`, with `j = J₀ + i` (`J₀ = index − εB`) -/
+theorem l5_T_eq {h N a Z ε c B x m P e ψ X k fl τn bit : ℤ}
+    (hZ : Z = 1 ∨ Z = -1) (hε : ε = 1 ∨ ε = -1)
+    (hm : m = h * N) (hx : x = Z + a * N) (hcB : 2 * Z * a + a ^ 2 * N = c + h * B)
+    (hψ : ψ = 3 * Z * a ^ 2 + a ^ 3 * N) (he : e = 3 * a + N * ψ) (hX : X = x ^ 3)
+    (hP : P = ψ - ε * c * h) (hΨ : P + h * e * k = h ^ 2 * fl + τn) :
+    X * (m ^ 2 * l5_tri k + m * k + 1) - ε * x ^ 2 * m - (X * l5_tri k + fl - ε * B + bit) * m ^ 2 =
+      N ^ 2 * τn + m * (Z * k - ε) + 3 * a * N + Z - m ^ 2 * bit := by
+  have hc : c = 2 * Z * a + a ^ 2 * N - h * B := by linarith
+  have hτ : τn = P + h * e * k - h ^ 2 * fl := by linarith
+  subst hc hτ hm hx hX hP he hψ
+  rcases hZ with rfl | rfl <;> rcases hε with rfl | rfl <;> ring
+
+/-- equation (2) times `60·W·m³`: `60Wm²·Rj + m³·loc + Uδ = 60W(Φ + εx²m²) − 60εWm³B` -/
+theorem l5_addr_eq {h N a Z ε c B x m u R j T Φ : ℤ}
+    (hZ : Z = 1 ∨ Z = -1) (hε : ε = 1 ∨ ε = -1)
+    (hm : m = h * N) (hx : x = Z + a * N) (hcB : 2 * Z * a + a ^ 2 * N = c + h * B)
+    (hR : R = 1 + u * N) (hT : T = Φ - ε * x ^ 2 * m - j * m ^ 2) :
+    60 * h ^ 2 * m ^ 2 * (R * j) + m ^ 3 * (60 * ε * (c * h + a ^ 2) - 60 * h * u * j) +
+      (60 * h ^ 2 * (T + ε * m ^ 2 + ε * m) + 120 * h * a * Z * ε * m ^ 2) =
+    60 * h ^ 2 * (Φ + ε * x ^ 2 * m ^ 2) - 60 * ε * h ^ 2 * m ^ 3 * B := by
+  have hc : c = 2 * Z * a + a ^ 2 * N - h * B := by linarith
+  subst hc hm hx hR hT
+  rcases hZ with rfl | rfl <;> rcases hε with rfl | rfl <;> ring
+
+/-! ## §3: the sweep with step `W = h²` (via the ported `period`) -/
+
+theorem l5_sweep {h N m a Z ε β X e ψ P A' u k₀ bit x : ℤ} (q : ℤ) (hh : 0 < h)
+    (hZ : Z = 1 ∨ Z = -1) (hεβ : (ε = 1 ∧ β = 0) ∨ (ε = -1 ∧ β = 1))
+    (hm : m = h * N) (hx : x = Z + a * N) (hX : X = x ^ 3) (hψ : ψ = 3 * Z * a ^ 2 + a ^ 3 * N)
+    (he : e = 3 * a + N * ψ) :
+    l5_cut h e P (k₀ + ε * h ^ 2 * q) = l5_cut h e P k₀ ∧
+    l5_loc h e X P A' u (k₀ + ε * h ^ 2 * q) bit ≡ l5_loc h e X P A' u k₀ bit [ZMOD 60 * h ^ 2] ∧
+    m ^ 3 ∣ X * (m ^ 2 * l5_tri (k₀ + ε * h ^ 2 * q) + m * (k₀ + ε * h ^ 2 * q) + 1) -
+      X * (m ^ 2 * l5_tri k₀ + m * k₀ + 1) -
+      Z * m * (m * (h ^ 2) ^ 2 * l5_tri q +
+        q * (m * (h ^ 2) ^ 2 * β + ε * (m * (h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z) + h ^ 2))) := by
+  have hXe : X = Z + N * e := by
+    subst hX hx he hψ; rcases hZ with rfl | rfl <;> ring
+  have hp := l5_period h N m e X P A' u k₀ bit (ε * q) Z a ψ hh hm hXe he
+  dsimp only at hp
+  obtain ⟨hc, hl, hph⟩ := hp
+  have hk : k₀ + ε * h ^ 2 * q = k₀ + h ^ 2 * (ε * q) := by ring
+  rw [hk]
+  refine ⟨hc, hl, ?_⟩
+  have e1 : l5_phase m X (k₀ + h ^ 2 * (ε * q)) =
+      2 * (X * (m ^ 2 * l5_tri (k₀ + h ^ 2 * (ε * q)) + m * (k₀ + h ^ 2 * (ε * q)) + 1)) := by
+    unfold l5_phase; linear_combination (-(X * m ^ 2)) * l5_twice (k₀ + h ^ 2 * (ε * q))
+  have e0 : l5_phase m X k₀ = 2 * (X * (m ^ 2 * l5_tri k₀ + m * k₀ + 1)) := by
+    unfold l5_phase; linear_combination (-(X * m ^ 2)) * l5_twice k₀
+  rw [e1, e0] at hph
+  have hd := Int.ModEq.dvd hph
+  have t2 := l5_twice q
+  have t3 := l5_twice (h ^ 2)
+  have t3q : q * (2 * l5_tri (h ^ 2)) = q * (h ^ 2 * (h ^ 2 - 1)) := by rw [t3]
+  have t2h : (h ^ 2) ^ 2 * (2 * l5_tri q) = (h ^ 2) ^ 2 * (q * (q - 1)) := by rw [t2]
+  rcases hεβ with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · have t1 := l5_twice (h ^ 2 * (1 * q))
+    have htd : l5_tri (h ^ 2 * (1 * q)) = (h ^ 2) ^ 2 * l5_tri q + q * l5_tri (h ^ 2) := by linarith
+    rw [htd] at hd
+    have h2 : (2 : ℤ) * m ^ 3 ∣ 2 * -(X * (m ^ 2 * l5_tri (k₀ + h ^ 2 * (1 * q)) + m * (k₀ + h ^ 2 * (1 * q)) + 1) -
+        X * (m ^ 2 * l5_tri k₀ + m * k₀ + 1) -
+        Z * m * (m * (h ^ 2) ^ 2 * l5_tri q +
+          q * (m * (h ^ 2) ^ 2 * 0 + 1 * (m * (h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z) + h ^ 2)))) := by
+      convert hd using 1
+      rcases hZ with rfl | rfl <;> ring
+    have h3 := (mul_dvd_mul_iff_left (two_ne_zero : (2 : ℤ) ≠ 0)).mp h2
+    exact (dvd_neg).mp h3
+  · have t1 := l5_twice (h ^ 2 * (-1 * q))
+    have htd : l5_tri (h ^ 2 * (-1 * q)) = (h ^ 2) ^ 2 * (l5_tri q + q) - q * l5_tri (h ^ 2) := by linarith
+    rw [htd] at hd
+    have h2 : (2 : ℤ) * m ^ 3 ∣ 2 * -(X * (m ^ 2 * l5_tri (k₀ + h ^ 2 * (-1 * q)) + m * (k₀ + h ^ 2 * (-1 * q)) + 1) -
+        X * (m ^ 2 * l5_tri k₀ + m * k₀ + 1) -
+        Z * m * (m * (h ^ 2) ^ 2 * l5_tri q +
+          q * (m * (h ^ 2) ^ 2 * 1 + -1 * (m * (h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z) + h ^ 2)))) := by
+      convert hd using 1
+      rcases hZ with rfl | rfl <;> ring
+    have h3 := (mul_dvd_mul_iff_left (two_ne_zero : (2 : ℤ) ≠ 0)).mp h2
+    exact (dvd_neg).mp h3
+
+/-- the step constant `κ` of the sweep (text: `0 < κ < 2W² + 1` at high, `−W² < κ < W²` at low), in the unified
+form `κ'' = mW²β + ε(m(Wk₀ + C(W) + 3ahZ) + W)` -/
+theorem l5_kappa {h a Z ε β m k₀ : ℤ} (hh : 2 ≤ h) (ha1 : 1 ≤ a) (hah : a < h)
+    (hZ : Z = 1 ∨ Z = -1) (hm : 0 < m)
+    (hk : (ε = 1 ∧ β = 0 ∧ 2 ≤ k₀ ∧ k₀ ≤ h ^ 2 + 1) ∨ (ε = -1 ∧ β = 1 ∧ -(h ^ 2) ≤ k₀ ∧ k₀ ≤ -1)) :
+    1 ≤ m * (h ^ 2) ^ 2 * β + ε * (m * (h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z) + h ^ 2) ∧
+    m * (h ^ 2) ^ 2 * β + ε * (m * (h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z) + h ^ 2) ≤
+      2 * (h ^ 2) ^ 2 * m + h ^ 2 := by
+  have t := l5_twice (h ^ 2)
+  have hh0 : 0 ≤ h * (h - 1) := by nlinarith
+  have h6 : 0 ≤ h * (h + 1) - 6 := by nlinarith
+  have hbig : 6 * (h * (h - 1)) ≤ h ^ 2 * (h ^ 2 - 1) := by
+    have := mul_nonneg hh0 h6
+    nlinarith
+  have h3a : 3 * a * h ≤ 3 * (h * (h - 1)) := by nlinarith
+  have hT : 3 * (h * (h - 1)) ≤ l5_tri (h ^ 2) := by linarith
+  have hZa : -(3 * a * h) ≤ 3 * a * h * Z ∧ 3 * a * h * Z ≤ 3 * a * h := by
+    rcases hZ with rfl | rfl <;> constructor <;> nlinarith
+  have hsq : 0 ≤ h ^ 2 := sq_nonneg h
+  have hm1 : h ^ 2 ≤ m * h ^ 2 := by nlinarith
+  rcases hk with ⟨rfl, rfl, hk1, hk2⟩ | ⟨rfl, rfl, hk1, hk2⟩
+  · have p1 := mul_le_mul_of_nonneg_left hk1 hsq
+    have p2 := mul_le_mul_of_nonneg_left hk2 hsq
+    have g1 : 2 * h ^ 2 ≤ h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z := by linarith
+    have g2 : h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z ≤ 2 * (h ^ 2) ^ 2 := by linarith
+    have m1 := mul_le_mul_of_nonneg_left g1 hm.le
+    have m2 := mul_le_mul_of_nonneg_left g2 hm.le
+    constructor <;> linarith
+  · have p1 := mul_le_mul_of_nonneg_left hk1 hsq
+    have p2 := mul_le_mul_of_nonneg_left hk2 hsq
+    have g1 : -((h ^ 2) ^ 2) ≤ h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z := by linarith
+    have g2 : h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z ≤ (h ^ 2) ^ 2 - 2 * h ^ 2 := by linarith
+    have m1 := mul_le_mul_of_nonneg_left g1 hm.le
+    have m2 := mul_le_mul_of_nonneg_left g2 hm.le
+    constructor <;> linarith
+
+/-- the sizes of §3: `n = ⌊q/W⌋ + 2` with `q = ⌊√(2m)⌋` gives `W²C(n) ≥ m` and the placement budget
+`30·(W²(n + 2) + 2(K + 12)) ≤ m`, `K = W(n + 1) + 1` (text: `η + 2(K* + 12)/m < 1/30`) -/
+theorem l5_sizes {h m q : ℤ} (hh : 2 ≤ h) (hsize : 2048 * (h ^ 2 + 2) ^ 2 ≤ m) (hq0 : 0 ≤ q)
+    (hq1 : q ^ 2 ≤ 2 * m) (hq2 : 2 * m < (q + 1) ^ 2) :
+    2 ≤ q / h ^ 2 + 2 ∧ m ≤ (h ^ 2) ^ 2 * l5_tri (q / h ^ 2 + 2) ∧
+    30 * ((h ^ 2) ^ 2 * (q / h ^ 2 + 2 + 2) + 2 * (h ^ 2 * (q / h ^ 2 + 2 + 1) + 1 + 12)) ≤ m := by
+  have hW : 4 ≤ h ^ 2 := by nlinarith
+  have hd := Int.ediv_mul_add_emod q (h ^ 2)
+  have hr0 := Int.emod_nonneg q (by positivity : h ^ 2 ≠ 0)
+  have hr1 := Int.emod_lt_of_pos q (by positivity : 0 < h ^ 2)
+  set p := q / h ^ 2 with hp
+  set r := q % h ^ 2 with hr
+  have hp0 : 0 ≤ p := Int.ediv_nonneg hq0 (by positivity)
+  refine ⟨by omega, ?_, ?_⟩
+  · have t := l5_twice (p + 2)
+    have h1 : q + 1 ≤ h ^ 2 * (p + 1) := by linarith
+    have h2 : (q + 1) ^ 2 ≤ (h ^ 2 * (p + 1)) ^ 2 := pow_le_pow_left₀ (by omega) h1 2
+    have h3 : (h ^ 2) ^ 2 * ((p + 1) * (p + 1)) ≤ (h ^ 2) ^ 2 * ((p + 2) * (p + 2 - 1)) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity); nlinarith
+    have t' : (h ^ 2) ^ 2 * (2 * l5_tri (p + 2)) = (h ^ 2) ^ 2 * ((p + 2) * (p + 2 - 1)) := by rw [t]
+    linarith
+  · have hm0 : 0 ≤ m := by nlinarith
+    have k1 : 32 * (h ^ 2 + 2) * q ≤ m := by
+      by_contra hc
+      rw [not_le] at hc
+      have e1 : m * m < (32 * (h ^ 2 + 2) * q) * (32 * (h ^ 2 + 2) * q) := mul_self_lt_mul_self hm0 hc
+      have e2 := mul_le_mul_of_nonneg_left hq1 (by positivity : (0 : ℤ) ≤ 1024 * (h ^ 2 + 2) ^ 2)
+      have e3 := mul_le_mul_of_nonneg_right hsize hm0
+      linarith
+    have hWp : h ^ 2 * p ≤ q := by linarith
+    have k2 : (h ^ 2) ^ 2 * (p + 2 + 2) ≤ h ^ 2 * q + 4 * (h ^ 2) ^ 2 := by
+      have := mul_le_mul_of_nonneg_left hWp (by positivity : (0 : ℤ) ≤ h ^ 2)
+      linarith
+    linarith
+
+/-! ## The choices of §1: `c` even for even `h`, an even `u ≡ −c·s⁻¹ (mod h)` -/
+
+theorem l5_c_even {h N a Z x m c B : ℤ} (hZ : Z = 1 ∨ Z = -1) (hm : m = h * N) (hx : x = Z + a * N)
+    (hcop : IsCoprime a h) (hco : IsCoprime x m) (hcB : 2 * Z * a + a ^ 2 * N = c + h * B)
+    (hev : Even h) : Even c := by
+  have two_nu : ¬ IsUnit (2 : ℤ) := by
+    rw [Int.isUnit_iff]; omega
+  have ha : ¬ Even a := by
+    intro hae
+    exact two_nu (hcop.isUnit_of_dvd' (even_iff_two_dvd.mp hae) (even_iff_two_dvd.mp hev))
+  have hmev : Even m := by rw [hm]; exact hev.mul_right N
+  have hxo : ¬ Even x := by
+    intro hxe
+    exact two_nu (hco.isUnit_of_dvd' (even_iff_two_dvd.mp hxe) (even_iff_two_dvd.mp hmev))
+  have hZo : Odd Z := by
+    rcases hZ with rfl | rfl
+    · exact ⟨0, by norm_num⟩
+    · exact ⟨-1, by norm_num⟩
+  have haN : Even (a * N) := by
+    have hxo' : Odd x := Int.not_even_iff_odd.mp hxo
+    have : a * N = x - Z := by rw [hx]; ring
+    rw [this]; exact hxo'.sub_odd hZo
+  have hN : Even N := by
+    rcases Int.even_mul.mp haN with h1 | h1
+    · exact absurd h1 ha
+    · exact h1
+  have hsum : Even (2 * Z * a + a ^ 2 * N) := by
+    apply Even.add
+    · exact (even_two_mul Z).mul_right a
+    · exact hN.mul_left _
+  have hc : c = (2 * Z * a + a ^ 2 * N) - h * B := by linarith
+  rw [hc]
+  exact hsum.sub (hev.mul_right B)
+
+theorem l5_u {h s c : ℤ} (hs : IsCoprime s h) (hceven : Even h → Even c) :
+    ∃ u : ℤ, h ∣ u * s + c ∧ 2 ∣ u := by
+  obtain ⟨σ, τ, hστ⟩ := hs
+  have h0 : h ∣ (-c * σ) * s + c := ⟨c * τ, by linear_combination (-c) * hστ⟩
+  by_cases hu : Even (-c * σ)
+  · exact ⟨-c * σ, h0, even_iff_two_dvd.mp hu⟩
+  · by_cases hhe : Even h
+    · exact absurd (((hceven hhe).neg.mul_right σ)) hu
+    · refine ⟨-c * σ + h, ?_, ?_⟩
+      · have : (-c * σ + h) * s + c = ((-c * σ) * s + c) + h * s := by ring
+        rw [this]; exact dvd_add h0 (dvd_mul_right h s)
+      · exact even_iff_two_dvd.mp ((Int.not_even_iff_odd.mp hu).add_odd (Int.not_even_iff_odd.mp hhe))
+
+/-! ## The placement inequalities of §3 ("Shorten the interval of §2 by (K* + 12)/m …") -/
+
+theorem l5_final {m W N K τn bit Zp T Sg Lp Rp y r δU : ℤ}
+    (hm : 0 < m) (hW : 0 < W) (hK : 0 ≤ K) (hτ0 : 0 ≤ τn) (hτ1 : τn < W)
+    (hLR : (bit = 0 ∧ Lp = 0 ∧ Rp = 60 * (W - τn)) ∨ (bit = 1 ∧ Lp = 60 * (W - τn) ∧ Rp = 60 * W))
+    (hZp0 : 0 ≤ Zp) (hZp1 : Zp < m ^ 3)
+    (hlo1 : Lp * m ^ 3 + 60 * W * m ^ 2 * (K + 12) ≤ 60 * W * Zp)
+    (hlo2 : y * m ^ 3 + 60 * W * m ^ 2 * (K + 12) ≤ 60 * W * Zp)
+    (hhi1 : 60 * W * Zp ≤ Rp * m ^ 3 - 60 * W * m ^ 2 * (K + 12))
+    (hhi2 : 60 * W * Zp ≤ (y + 6 * W) * m ^ 3 - 60 * W * m ^ 2 * (K + 12))
+    (hWN : W * N ^ 2 = m ^ 2) (hT : T = N ^ 2 * τn + Sg - m ^ 2 * bit)
+    (hSg : |Sg| < m * (K + 5))
+    (hδ : |T| < m ^ 2 → |δU| < 5 * (60 * W * m ^ 2))
+    (hr0 : 0 ≤ r) (hr1 : r < m)
+    (haddr : ∃ c : ℤ, 60 * W * m ^ 2 * r = 60 * W * Zp - m ^ 3 * y - δU + 60 * W * m ^ 3 * c) :
+    m ^ 2 ≤ Zp ∧ Zp + m ^ 2 ≤ m ^ 3 ∧ 0 ≤ Zp + m * T ∧ Zp + m * T < m ^ 3 ∧ 7 ≤ r ∧ 10 * r + 70 ≤ m := by
+  set Q := 60 * W * m ^ 2 with hQ
+  have hQ0 : 0 < Q := by positivity
+  have hQK : 0 ≤ Q * K := mul_nonneg hQ0.le hK
+  have hτm : 0 ≤ τn * m ^ 3 := by positivity
+  have hτm' : τn * m ^ 3 ≤ (W - 1) * m ^ 3 := mul_le_mul_of_nonneg_right (by omega) (by positivity)
+  -- the two sides of the cut, in one form
+  have hV : Q * (K + 12) ≤ 60 * W * Zp ∧ 60 * W * Zp ≤ 60 * W * m ^ 3 - Q * (K + 12) ∧
+      Q * (K + 12) ≤ 60 * W * Zp + 60 * τn * m ^ 3 - 60 * W * m ^ 3 * bit ∧
+      60 * W * Zp + 60 * τn * m ^ 3 - 60 * W * m ^ 3 * bit ≤ 60 * W * m ^ 3 - Q * (K + 12) := by
+    rcases hLR with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+    · refine ⟨by linarith, ?_, by linarith, by linarith⟩
+      linarith
+    · have : 0 ≤ (W - τn) * m ^ 3 := mul_nonneg (by omega) (by positivity)
+      refine ⟨by linarith, by linarith, by linarith, by linarith⟩
+  obtain ⟨hV1, hV2, hV3, hV4⟩ := hV
+  have hQm : 60 * W * m ^ 3 = Q * m := by rw [hQ]; ring
+  -- (i)
+  have c1 : m ^ 2 ≤ Zp := by
+    have : 60 * W * m ^ 2 ≤ 60 * W * Zp := by linarith
+    exact le_of_mul_le_mul_left this (by positivity)
+  have c2 : Zp + m ^ 2 ≤ m ^ 3 := by
+    have : 60 * W * (Zp + m ^ 2) ≤ 60 * W * m ^ 3 := by linarith
+    exact le_of_mul_le_mul_left this (by positivity)
+  -- (ii)
+  have hS1 : 60 * W * m * Sg < Q * (K + 5) := by
+    have := mul_lt_mul_of_pos_left (lt_of_le_of_lt (le_abs_self Sg) hSg) (by positivity : (0 : ℤ) < 60 * W * m)
+    rw [hQ]; linarith
+  have hS2 : -(Q * (K + 5)) < 60 * W * m * Sg := by
+    have := mul_lt_mul_of_pos_left (lt_of_le_of_lt (neg_le_abs Sg) hSg) (by positivity : (0 : ℤ) < 60 * W * m)
+    rw [hQ]; linarith
+  have hzt : 60 * W * (Zp + m * T) = 60 * W * Zp + 60 * τn * m ^ 3 - 60 * W * m ^ 3 * bit +
+      60 * W * m * Sg := by
+    rw [hT]; linear_combination (60 * m * τn) * hWN
+  have c3 : 0 < Zp + m * T := by
+    have : 60 * W * 0 < 60 * W * (Zp + m * T) := by linarith
+    exact lt_of_mul_lt_mul_left this (by positivity)
+  have c4 : Zp + m * T < m ^ 3 := by
+    have : 60 * W * (Zp + m * T) < 60 * W * m ^ 3 := by linarith
+    exact lt_of_mul_lt_mul_left this (by positivity)
+  have hTb : |T| < m ^ 2 := by
+    rw [abs_lt]; constructor
+    · have : m * (-(m ^ 2)) < m * T := by linarith
+      exact lt_of_mul_lt_mul_left this hm.le
+    · have : m * T < m * m ^ 2 := by linarith
+      exact lt_of_mul_lt_mul_left this hm.le
+  -- the address
+  have hd := hδ hTb
+  have hd1 := lt_of_le_of_lt (le_abs_self δU) hd
+  have hd2 := lt_of_le_of_lt (neg_le_abs δU) hd
+  obtain ⟨c, hc⟩ := haddr
+  have hr0' : 0 ≤ Q * r := mul_nonneg hQ0.le hr0
+  have hr1' : Q * r < Q * m := mul_lt_mul_of_pos_left hr1 hQ0
+  have hc0 : c = 0 := by
+    have u1 : Q * m * c < Q * m * 1 := by linarith
+    have u2 : Q * m * (-1) < Q * m * c := by linarith
+    have v1 := lt_of_mul_lt_mul_left u1 (by positivity)
+    have v2 := lt_of_mul_lt_mul_left u2 (by positivity)
+    omega
+  subst hc0
+  refine ⟨c1, c2, c3.le, c4, ?_, ?_⟩
+  · have : Q * 7 < Q * r := by linarith
+    exact (lt_of_mul_lt_mul_left this hQ0.le).le
+  · have : Q * (10 * r) < Q * (m - 70) := by linarith
+    have := lt_of_mul_lt_mul_left this hQ0.le
+    omega
+
+/-! ## Assembly: §§1–3 against a concrete long end -/
+
+theorem l5_core {m x E : ℕ} {ε A lo hi : ℤ} (w : Lumen.Address.Window m x E ε A lo hi)
+    (hcase : (ε = 1 ∧ A = 1 ∧ lo = 2 ∧ hi = (E : ℤ) - 5) ∨ (ε = -1 ∧ A = 3 ∧ lo = -(E : ℤ) ∧ hi = -1))
+    (hE : (m : ℤ) ≤ 10 * E) (hg : gN m x = 1)
+    {h N a Z : ℤ} (hh : 2 ≤ h) (hmN : (m : ℤ) = h * N) (hsize : 2048 * (h ^ 2 + 2) ^ 2 ≤ (m : ℤ))
+    (ha1 : 1 ≤ a) (hah : a < h) (hcop : IsCoprime a h) (hZ : Z = 1 ∨ Z = -1)
+    (hx : (x : ℤ) = Z + a * N) (hco : IsCoprime (x : ℤ) (m : ℤ)) : False := by
+  have hε : ε = 1 ∨ ε = -1 := by
+    rcases hcase with ⟨h1, -⟩ | ⟨h1, -⟩
+    · exact Or.inl h1
+    · exact Or.inr h1
+  have hh0 : 0 < h := by omega
+  have hW0 : 0 < h ^ 2 := by positivity
+  have hm0 : (0 : ℤ) < m := by
+    have : (0 : ℤ) < (h ^ 2 + 2) ^ 2 := by positivity
+    linarith only [this, hsize]
+  have hmN' : 0 < m := by exact_mod_cast hm0
+  have hN0 : 0 < N := by
+    by_contra hc
+    rw [not_lt] at hc
+    nlinarith only [hc, hh0, hmN, hm0]
+  -- §1: c, B, ψ, e, X = x³, s = 1 + cN
+  obtain ⟨c, B, hcB, hc0, hch⟩ : ∃ c B : ℤ, 2 * Z * a + a ^ 2 * N = c + h * B ∧ 0 ≤ c ∧ c < h :=
+    ⟨(2 * Z * a + a ^ 2 * N) % h, (2 * Z * a + a ^ 2 * N) / h,
+      by have := Int.ediv_mul_add_emod (2 * Z * a + a ^ 2 * N) h; linarith only [this],
+      Int.emod_nonneg _ (by omega), Int.emod_lt_of_pos _ hh0⟩
+  obtain ⟨ψ, hψ⟩ : ∃ ψ : ℤ, ψ = 3 * Z * a ^ 2 + a ^ 3 * N := ⟨_, rfl⟩
+  obtain ⟨e, he⟩ : ∃ e : ℤ, e = 3 * a + N * ψ := ⟨_, rfl⟩
+  obtain ⟨X, hX⟩ : ∃ X : ℤ, X = (x : ℤ) ^ 3 := ⟨_, rfl⟩
+  have hxs : (x : ℤ) ^ 2 = (1 + c * N) + (m : ℤ) * B := by
+    rw [hx, hmN]
+    rcases hZ with rfl | rfl
+    · linear_combination N * hcB
+    · linear_combination N * hcB
+  have hxh : IsCoprime (x : ℤ) h := by
+    rw [hmN] at hco; exact hco.of_mul_right_left
+  have hsc : IsCoprime (1 + c * N) h := by
+    have := (hxh.pow_left (m := 2)).add_mul_left_left (-(N * B))
+    convert this using 1
+    rw [hxs, hmN]; ring
+  have hcev : Even h → Even c := l5_c_even hZ hmN hx hcop hco hcB
+  obtain ⟨u, ⟨q₂, hq₂⟩, hu2⟩ := l5_u hsc hcev
+  obtain ⟨R, hRdef⟩ : ∃ R : ℤ, R = 1 + u * N := ⟨_, rfl⟩
+  have hR : R * (x : ℤ) ^ 2 ≡ 1 [ZMOD (m : ℤ)] := by
+    apply Int.modEq_iff_dvd.mpr
+    refine ⟨-(q₂ + B * R), ?_⟩
+    rw [hxs, hRdef, hmN]
+    linear_combination (-N) * hq₂
+  have hX' : X = Z + N * e := by
+    rw [hX, hx, he, hψ]; rcases hZ with rfl | rfl <;> ring
+  have hsel1 : u * X = a - e + h * ((x : ℤ) * q₂ + B * x + u * x * N * B) := by
+    rw [hX, he, hψ, hx]
+    rcases hZ with rfl | rfl
+    · linear_combination (1 + a * N) * hq₂ + (1 + a * N) * (1 + u * N) * hcB
+    · linear_combination (-1 + a * N) * hq₂ + (-1 + a * N) * (1 + u * N) * hcB
+  obtain ⟨αa, βa, hαβ⟩ := hcop
+  -- §2: the selection
+  obtain ⟨P, hP⟩ : ∃ P : ℤ, P = ψ - ε * c * h := ⟨_, rfl⟩
+  obtain ⟨A', hA'⟩ : ∃ A' : ℤ, A' = 60 * ε * (c * h + a ^ 2) + 60 * h * u * ε * B := ⟨_, rfl⟩
+  obtain ⟨ks, hsel⟩ := l5_select h e X P A' a u αa (-βa) ((x : ℤ) * q₂ + B * x + u * x * N * B) hh0
+    (by linear_combination hαβ) hu2 hsel1
+  obtain ⟨bit, Lp, Rp, hLR, y, hy, hf1, hf2, hf3⟩ : ∃ bit Lp Rp : ℤ,
+      ((bit = 0 ∧ Lp = 0 ∧ Rp = l5_cut h e P ks) ∨ (bit = 1 ∧ Lp = l5_cut h e P ks ∧ Rp = 60 * h ^ 2)) ∧
+      ∃ y : ℤ, y ≡ l5_loc h e X P A' u ks bit [ZMOD 60 * h ^ 2] ∧ Lp + 2 * h ^ 2 ≤ Rp ∧
+        y + 2 * h ^ 2 ≤ Rp ∧ Lp + 2 * h ^ 2 ≤ y + 6 * h ^ 2 := by
+    rcases hsel with hs | hs
+    · exact ⟨0, 0, _, Or.inl ⟨rfl, rfl, rfl⟩, hs⟩
+    · exact ⟨1, _, _, Or.inr ⟨rfl, rfl, rfl⟩, hs⟩
+  -- the representative k₀ of the selected class
+  obtain ⟨β, k₀, l₁, hk₀, hεk⟩ : ∃ β k₀ l₁ : ℤ, ks + h ^ 2 * l₁ = k₀ ∧
+      ((ε = 1 ∧ β = 0 ∧ 2 ≤ k₀ ∧ k₀ ≤ h ^ 2 + 1) ∨ (ε = -1 ∧ β = 1 ∧ -(h ^ 2) ≤ k₀ ∧ k₀ ≤ -1)) := by
+    rcases hε with rfl | rfl
+    · refine ⟨0, 2 + (ks - 2) % h ^ 2, -((ks - 2) / h ^ 2), ?_, Or.inl ⟨rfl, rfl, ?_, ?_⟩⟩
+      · have := Int.ediv_mul_add_emod (ks - 2) (h ^ 2); linarith only [this]
+      · have := Int.emod_nonneg (ks - 2) hW0.ne'; linarith only [this]
+      · have := Int.emod_lt_of_pos (ks - 2) hW0; linarith only [this]
+    · refine ⟨1, -(h ^ 2) + (ks + h ^ 2) % h ^ 2, -((ks + h ^ 2) / h ^ 2), ?_, Or.inr ⟨rfl, rfl, ?_, ?_⟩⟩
+      · have := Int.ediv_mul_add_emod (ks + h ^ 2) (h ^ 2); linarith only [this]
+      · have := Int.emod_nonneg (ks + h ^ 2) hW0.ne'; linarith only [this]
+      · have := Int.emod_lt_of_pos (ks + h ^ 2) hW0; linarith only [this]
+  have hεβ : (ε = 1 ∧ β = 0) ∨ (ε = -1 ∧ β = 1) := by
+    rcases hεk with ⟨h1, h2, -⟩ | ⟨h1, h2, -⟩
+    · exact Or.inl ⟨h1, h2⟩
+    · exact Or.inr ⟨h1, h2⟩
+  have hp1 := l5_period h N m e X P A' u ks bit l₁ Z a ψ hh0 hmN hX' he
+  dsimp only at hp1
+  rw [hk₀] at hp1
+  obtain ⟨hcut0, hloc0, -⟩ := hp1
+  -- §3: the sizes
+  obtain ⟨q, hq0, hq1, hq2⟩ : ∃ q : ℤ, 0 ≤ q ∧ q ^ 2 ≤ 2 * m ∧ 2 * (m : ℤ) < (q + 1) ^ 2 :=
+    ⟨(Nat.sqrt (2 * m) : ℤ), by positivity, by exact_mod_cast Nat.sqrt_le' (2 * m),
+      by exact_mod_cast Nat.lt_succ_sqrt' (2 * m)⟩
+  obtain ⟨hn2, hnm, hbudget⟩ := l5_sizes hh hsize hq0 hq1 hq2
+  obtain ⟨n, hn⟩ : ∃ n : ℤ, n = q / h ^ 2 + 2 := ⟨_, rfl⟩
+  rw [← hn] at hn2 hnm hbudget
+  obtain ⟨K, hK⟩ : ∃ K : ℤ, K = h ^ 2 * (n + 1) + 1 := ⟨_, rfl⟩
+  have hbud : 30 * ((h ^ 2) ^ 2 * (n + 2) + 2 * (K + 12)) ≤ m := by rw [hK]; linarith only [hbudget]
+  have hK0 : 0 ≤ K := by
+    have : 0 ≤ h ^ 2 * (n + 1) := mul_nonneg (sq_nonneg h) (by linarith only [hn2])
+    rw [hK]; linarith only [this]
+  -- the sweep
+  obtain ⟨κ, hκ⟩ : ∃ κ : ℤ, κ = (m : ℤ) * (h ^ 2) ^ 2 * β +
+      ε * ((m : ℤ) * (h ^ 2 * k₀ + l5_tri (h ^ 2) + 3 * a * h * Z) + h ^ 2) := ⟨_, rfl⟩
+  have hκb := l5_kappa (m := (m : ℤ)) hh ha1 hah hZ hm0 hεk
+  rw [← hκ] at hκb
+  obtain ⟨hκ1, hκ2⟩ := hκb
+  set f : ℕ → ℤ := fun t => 60 * h ^ 2 * m * ((m : ℤ) * (h ^ 2) ^ 2 * l5_tri t + t * κ) with hfdef
+  have hf0 : f 0 = 0 := by simp [f, l5_tri]
+  have hfstep : ∀ t : ℕ, f (t + 1) = f t + 60 * h ^ 2 * m * ((m : ℤ) * (h ^ 2) ^ 2 * t + κ) := by
+    intro t
+    have t1 := l5_twice ((t : ℤ) + 1)
+    have t0 := l5_twice (t : ℤ)
+    have htt : l5_tri ((t : ℤ) + 1) = l5_tri t + t := by linarith only [t1, t0]
+    simp only [f]; push_cast; rw [htt]; ring
+  obtain ⟨nN, hnN⟩ : ∃ nN : ℕ, (nN : ℤ) = n := ⟨n.toNat, Int.toNat_of_nonneg (by omega)⟩
+  set S : ℤ := 60 * h ^ 2 * m * ((m : ℤ) * (h ^ 2) ^ 2 * (n + 2)) with hSdef
+  have hmh : 0 ≤ (m : ℤ) * (h ^ 2) ^ 2 := by positivity
+  have hstep : ∀ t, t < nN → f (t + 1) ≤ f t + S := by
+    intro t ht
+    rw [hfstep t]
+    have ht0 : (t : ℤ) < nN := by exact_mod_cast ht
+    have ht' : (t : ℤ) ≤ n - 1 := by linarith only [ht0, hnN]
+    have i1 := mul_le_mul_of_nonneg_left ht' hmh
+    have i2a : h ^ 2 ≤ (h ^ 2) ^ 2 := by
+      have h1 : 1 ≤ h ^ 2 := by linarith only [hW0]
+      have := mul_le_mul_of_nonneg_left h1 (sq_nonneg h)
+      linarith only [this]
+    have i2b := mul_le_mul_of_nonneg_right (show (1 : ℤ) ≤ m by omega) (sq_nonneg (h ^ 2))
+    have i3 : (m : ℤ) * (h ^ 2) ^ 2 * t + κ ≤ (m : ℤ) * (h ^ 2) ^ 2 * (n + 2) := by
+      linarith only [i1, i2a, i2b, hκ2]
+    have := mul_le_mul_of_nonneg_left i3 (by positivity : (0 : ℤ) ≤ 60 * h ^ 2 * m)
+    rw [hSdef]; linarith only [this]
+  have hfn : 60 * h ^ 2 * (m : ℤ) ^ 3 ≤ f nN := by
+    simp only [f]
+    rw [hnN]
+    have i1 := mul_le_mul_of_nonneg_left hnm hm0.le
+    have i2 : 0 ≤ n * κ := mul_nonneg (by linarith only [hn2]) (by linarith only [hκ1])
+    have i3 : (m : ℤ) * m ≤ (m : ℤ) * (h ^ 2) ^ 2 * l5_tri n + n * κ := by linarith only [i1, i2]
+    have := mul_le_mul_of_nonneg_left i3 (by positivity : (0 : ℤ) ≤ 60 * h ^ 2 * m)
+    linarith only [this]
+  -- the target interval of §2, shortened by (K + 12)/m
+  have hcutks : l5_cut h e P ks = 60 * (h ^ 2 - (P + h * e * ks) % h ^ 2) := rfl
+  have hτks0 := Int.emod_nonneg (P + h * e * ks) hW0.ne'
+  have hτks1 := Int.emod_lt_of_pos (P + h * e * ks) hW0
+  have hLp0 : 0 ≤ Lp := by
+    rcases hLR with ⟨-, rfl, -⟩ | ⟨-, rfl, -⟩
+    · exact le_rfl
+    · rw [hcutks]; linarith only [hτks1]
+  have hRp1 : Rp ≤ 60 * h ^ 2 := by
+    rcases hLR with ⟨-, -, rfl⟩ | ⟨-, -, rfl⟩
+    · rw [hcutks]; linarith only [hτks0]
+    · exact le_rfl
+  have hm3 : (0 : ℤ) < (m : ℤ) ^ 3 := by positivity
+  set μU : ℤ := 60 * h ^ 2 * (m : ℤ) ^ 2 * (K + 12) with hμU
+  have hμ0 : 0 < μU := by positivity
+  have hlh : 2 * h ^ 2 ≤ min Rp (y + 6 * h ^ 2) - max Lp y := by
+    have hmx : max Lp y ≤ min (Rp - 2 * h ^ 2) (y + 6 * h ^ 2 - 2 * h ^ 2) :=
+      max_le (le_min (by linarith only [hf1]) (by linarith only [hf3]))
+        (le_min (by linarith only [hf2]) (by linarith only [hW0]))
+    rw [min_sub_sub_right] at hmx
+    linarith only [hmx]
+  have hS0 : 0 < S := by
+    have : 0 < n + 2 := by linarith only [hn2]
+    positivity
+  have htlo : 0 ≤ max Lp y * (m : ℤ) ^ 3 + μU := by
+    have := mul_nonneg (le_trans hLp0 (le_max_left Lp y)) hm3.le
+    linarith only [this, hμ0]
+  have hthi : min Rp (y + 6 * h ^ 2) * (m : ℤ) ^ 3 - μU < 60 * h ^ 2 * (m : ℤ) ^ 3 := by
+    have := mul_le_mul_of_nonneg_right (le_trans (min_le_left Rp (y + 6 * h ^ 2)) hRp1) hm3.le
+    linarith only [this, hμ0]
+  have hSle : S ≤ (min Rp (y + 6 * h ^ 2) * (m : ℤ) ^ 3 - μU) - (max Lp y * (m : ℤ) ^ 3 + μU) + 1 := by
+    have i1 := mul_le_mul_of_nonneg_right hlh hm3.le
+    have i2 := mul_le_mul_of_nonneg_left hbud (by positivity : (0 : ℤ) ≤ 2 * h ^ 2 * (m : ℤ) ^ 2)
+    rw [hSdef, hμU]
+    linarith only [i1, i2]
+  obtain ⟨Zp0, hZp0⟩ : ∃ Zp0 : ℤ, Zp0 =
+      ((x : ℤ) ^ 3 * ((m : ℤ) ^ 2 * l5_tri k₀ + m * k₀ + 1) + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) % (m : ℤ) ^ 3 :=
+    ⟨_, rfl⟩
+  obtain ⟨t, ht, hlo_t, hhi_t⟩ := l5_hit (60 * h ^ 2 * (m : ℤ) ^ 3) S (60 * h ^ 2 * Zp0)
+    (max Lp y * (m : ℤ) ^ 3 + μU) (min Rp (y + 6 * h ^ 2) * (m : ℤ) ^ 3 - μU) Z f nN hZ hS0 hf0 hstep hfn
+    htlo hthi hSle
+  -- the hit position k
+  have hsw := l5_sweep (m := (m : ℤ)) (x := (x : ℤ)) (P := P) (A' := A') (u := u) (k₀ := k₀) (bit := bit)
+    (X := X) (e := e) (ψ := ψ) (β := β) (t : ℤ) hh0 hZ hεβ hmN hx hX hψ he
+  obtain ⟨hcut1, hloc1, hdvd⟩ := hsw
+  obtain ⟨k, hk⟩ : ∃ k : ℤ, k = k₀ + ε * h ^ 2 * t := ⟨_, rfl⟩
+  rw [← hk] at hcut1 hloc1 hdvd
+  rw [hX] at hdvd
+  obtain ⟨Φ, hΦ⟩ : ∃ Φ : ℤ, Φ = (x : ℤ) ^ 3 * ((m : ℤ) ^ 2 * l5_tri k + m * k + 1) := ⟨_, rfl⟩
+  obtain ⟨Zp, hZp⟩ : ∃ Zp : ℤ, Zp = (Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) % (m : ℤ) ^ 3 := ⟨_, rfl⟩
+  have hZpa := Int.emod_nonneg (Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) hm3.ne'
+  have hZpb := Int.emod_lt_of_pos (Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) hm3
+  rw [← hZp] at hZpa hZpb
+  have hmod : (60 * h ^ 2 * Zp0 + Z * f t) % (60 * h ^ 2 * (m : ℤ) ^ 3) = 60 * h ^ 2 * Zp := by
+    have hdv : 60 * h ^ 2 * (m : ℤ) ^ 3 ∣ 60 * h ^ 2 * Zp - (60 * h ^ 2 * Zp0 + Z * f t) := by
+      obtain ⟨c1, hc1⟩ := hdvd
+      have e1 := Int.ediv_mul_add_emod (Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) ((m : ℤ) ^ 3)
+      have e2 := Int.ediv_mul_add_emod
+        ((x : ℤ) ^ 3 * ((m : ℤ) ^ 2 * l5_tri k₀ + m * k₀ + 1) + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) ((m : ℤ) ^ 3)
+      rw [← hZp] at e1
+      rw [← hZp0] at e2
+      refine ⟨c1 - (Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) / (m : ℤ) ^ 3 +
+        ((x : ℤ) ^ 3 * ((m : ℤ) ^ 2 * l5_tri k₀ + m * k₀ + 1) + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) / (m : ℤ) ^ 3, ?_⟩
+      simp only [f]
+      rw [hΦ] at e1 ⊢
+      linear_combination (60 * h ^ 2) * e1 - (60 * h ^ 2) * e2 + (60 * h ^ 2) * hc1 -
+        (Z * 60 * h ^ 2 * m * t) * hκ
+    have hme := (Int.modEq_iff_dvd.mpr hdv).eq
+    rw [hme]
+    exact Int.emod_eq_of_lt (mul_nonneg (by positivity) hZpa) (mul_lt_mul_of_pos_left hZpb (by positivity))
+  rw [hmod] at hlo_t hhi_t
+  -- τ, ⌊Ψ/W⌋ and j at k
+  obtain ⟨τn, hτdef⟩ : ∃ τn : ℤ, τn = (P + h * e * k) % h ^ 2 := ⟨_, rfl⟩
+  obtain ⟨fl, hfldef⟩ : ∃ fl : ℤ, fl = (P + h * e * k) / h ^ 2 := ⟨_, rfl⟩
+  have hΨ : P + h * e * k = h ^ 2 * fl + τn := by
+    have := Int.ediv_mul_add_emod (P + h * e * k) (h ^ 2)
+    rw [hτdef, hfldef]; linarith only [this]
+  have hτ0 : 0 ≤ τn := by rw [hτdef]; exact Int.emod_nonneg _ hW0.ne'
+  have hτ1 : τn < h ^ 2 := by rw [hτdef]; exact Int.emod_lt_of_pos _ hW0
+  have hcutk : l5_cut h e P k = 60 * (h ^ 2 - τn) := by rw [hτdef]; rfl
+  have hidx : l5_index h e X P k = X * l5_tri k + fl := by rw [hfldef]; rfl
+  obtain ⟨j, hj⟩ : ∃ j : ℤ, j = X * l5_tri k + fl - ε * B + bit := ⟨_, rfl⟩
+  obtain ⟨T, hTdef⟩ : ∃ T : ℤ, T = Φ - ε * (x : ℤ) ^ 2 * m - j * (m : ℤ) ^ 2 := ⟨_, rfl⟩
+  have hTeq : T = N ^ 2 * τn + ((m : ℤ) * (Z * k - ε) + 3 * a * N + Z) - (m : ℤ) ^ 2 * bit := by
+    have := l5_T_eq (bit := bit) hZ hε hmN hx hcB hψ he hX hP hΨ
+    rw [hTdef, hj, hΦ, ← hX]
+    linarith only [this]
+  -- the address
+  have hlocj : l5_loc h e X P A' u k bit = 60 * ε * (c * h + a ^ 2) - 60 * h * u * j := by
+    unfold l5_loc; rw [hidx, hA', hj]; ring
+  have hyk : y ≡ l5_loc h e X P A' u k bit [ZMOD 60 * h ^ 2] := hy.trans (hloc0.symm.trans hloc1.symm)
+  obtain ⟨c3, hc3⟩ := Int.ModEq.dvd hyk
+  rw [hlocj] at hc3
+  have haddr0 := l5_addr_eq (j := j) (u := u) (Φ := Φ) hZ hε hmN hx hcB hRdef hTdef
+  have eR := Int.ediv_mul_add_emod (R * j) (m : ℤ)
+  have eY := Int.ediv_mul_add_emod (Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) ((m : ℤ) ^ 3)
+  rw [← hZp] at eY
+  -- the bounds of the hit position
+  have hcut_eq : l5_cut h e P ks = 60 * (h ^ 2 - τn) := by rw [← hcut0, ← hcut1, hcutk]
+  have hLR' : (bit = 0 ∧ Lp = 0 ∧ Rp = 60 * (h ^ 2 - τn)) ∨
+      (bit = 1 ∧ Lp = 60 * (h ^ 2 - τn) ∧ Rp = 60 * h ^ 2) := by
+    rw [← hcut_eq]; exact hLR
+  have ht' : (t : ℤ) ≤ n := by
+    have : (t : ℤ) ≤ nN := by exact_mod_cast ht
+    linarith only [this, hnN]
+  have hth := mul_le_mul_of_nonneg_left ht' hW0.le
+  have hth0 : 0 ≤ h ^ 2 * (t : ℤ) := by positivity
+  have hkK : -K ≤ k ∧ k ≤ K := by
+    rcases hεk with ⟨rfl, -, h1, h2⟩ | ⟨rfl, -, h1, h2⟩
+    · constructor <;> linarith only [h1, h2, hth, hth0, hk, hK]
+    · constructor <;> linarith only [h1, h2, hth, hth0, hk, hK]
+  have hSg : |(m : ℤ) * (Z * k - ε) + 3 * a * N + Z| < (m : ℤ) * (K + 5) := by
+    have p1 := mul_le_mul_of_nonneg_left hkK.2 hm0.le
+    have p2 := mul_le_mul_of_nonneg_left hkK.1 hm0.le
+    have p3 : a * N ≤ (h - 1) * N := mul_le_mul_of_nonneg_right (by omega) hN0.le
+    have p4 : 0 ≤ a * N := by positivity
+    rw [abs_lt]
+    rcases hZ with rfl | rfl <;> rcases hε with rfl | rfl <;> constructor <;>
+      linarith only [p1, p2, p3, p4, hmN, hm0, hN0]
+  have hδ : |T| < (m : ℤ) ^ 2 →
+      |60 * h ^ 2 * (T + ε * (m : ℤ) ^ 2 + ε * m) + 120 * h * a * Z * ε * (m : ℤ) ^ 2| <
+        5 * (60 * h ^ 2 * (m : ℤ) ^ 2) := by
+    intro hT
+    rw [abs_lt] at hT
+    have p1 := mul_lt_mul_of_pos_left hT.2 (by positivity : (0 : ℤ) < 60 * h ^ 2)
+    have p2 := mul_lt_mul_of_pos_left hT.1 (by positivity : (0 : ℤ) < 60 * h ^ 2)
+    have p3 : h * a ≤ h * (h - 1) := mul_le_mul_of_nonneg_left (by omega) hh0.le
+    have p4 := mul_le_mul_of_nonneg_right p3 (by positivity : (0 : ℤ) ≤ 120 * (m : ℤ) ^ 2)
+    have p5 : (m : ℤ) ≤ (m : ℤ) ^ 2 := by
+      have := mul_le_mul_of_nonneg_left (show (1 : ℤ) ≤ m by linarith only [hm0]) hm0.le
+      linarith only [this]
+    have p6 := mul_le_mul_of_nonneg_left p5 (by positivity : (0 : ℤ) ≤ 60 * h ^ 2)
+    have p7 : 0 ≤ h * a * (120 * (m : ℤ) ^ 2) := by positivity
+    have p8 : 0 ≤ h * (m : ℤ) ^ 2 := by positivity
+    have p9 : 0 ≤ 60 * h ^ 2 * (m : ℤ) := by positivity
+    have p10 : 0 ≤ 60 * h ^ 2 * (m : ℤ) ^ 2 := by positivity
+    rw [abs_lt]
+    rcases hZ with rfl | rfl <;> rcases hε with rfl | rfl <;> constructor <;>
+      linarith only [p1, p2, p4, p6, p7, p8, p9, p10]
+  have hfin := l5_final (m := (m : ℤ)) (W := h ^ 2) (N := N) (K := K) (τn := τn) (bit := bit) (Zp := Zp)
+    (T := T) (Sg := (m : ℤ) * (Z * k - ε) + 3 * a * N + Z) (Lp := Lp) (Rp := Rp) (y := y)
+    (r := (R * j) % (m : ℤ))
+    (δU := 60 * h ^ 2 * (T + ε * (m : ℤ) ^ 2 + ε * m) + 120 * h * a * Z * ε * (m : ℤ) ^ 2)
+    hm0 hW0 hK0 hτ0 hτ1 hLR' hZpa hZpb
+    (by have := mul_le_mul_of_nonneg_right (le_max_left Lp y) hm3.le; rw [hμU] at hlo_t; linarith only [this, hlo_t])
+    (by have := mul_le_mul_of_nonneg_right (le_max_right Lp y) hm3.le; rw [hμU] at hlo_t; linarith only [this, hlo_t])
+    (by have := mul_le_mul_of_nonneg_right (min_le_left Rp (y + 6 * h ^ 2)) hm3.le
+        rw [hμU] at hhi_t; linarith only [this, hhi_t])
+    (by have := mul_le_mul_of_nonneg_right (min_le_right Rp (y + 6 * h ^ 2)) hm3.le
+        rw [hμU] at hhi_t; linarith only [this, hhi_t])
+    (by rw [hmN]; ring) hTeq hSg hδ (Int.emod_nonneg _ hm0.ne') (Int.emod_lt_of_pos _ hm0)
+    ⟨(Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) / (m : ℤ) ^ 3 - ε * B - c3 - (R * j) / (m : ℤ), by
+      linear_combination haddr0 - (m : ℤ) ^ 3 * hc3 - (60 * h ^ 2) * eY + (60 * h ^ 2 * (m : ℤ) ^ 2) * eR⟩
+  obtain ⟨c1, c2, c3', c4, c5, c6⟩ := hfin
+  -- the window
+  have hKE : K + 5 ≤ (E : ℤ) := by
+    have : 0 ≤ (h ^ 2) ^ 2 * (n + 2) := mul_nonneg (by positivity) (by linarith only [hn2])
+    linarith only [this, hbud, hE]
+  have hkw : lo ≤ k ∧ k ≤ hi := by
+    rcases hcase with ⟨rfl, -, rfl, rfl⟩ | ⟨rfl, -, rfl, rfl⟩
+    · rcases hεk with ⟨-, -, h1, h2⟩ | ⟨h1, -⟩
+      · constructor <;> linarith only [h1, h2, hth, hth0, hk, hK, hKE]
+      · norm_num at h1
+    · rcases hεk with ⟨h1, -⟩ | ⟨-, -, h1, h2⟩
+      · norm_num at h1
+      · constructor <;> linarith only [h1, h2, hth, hth0, hk, hK, hKE]
+  have haw : A ≤ (R * j) % (m : ℤ) ∧ (R * j) % (m : ℤ) ≤ A + E - 5 := by
+    rcases hcase with ⟨-, rfl, -⟩ | ⟨-, rfl, -⟩ <;> constructor <;> linarith only [c5, c6, hE]
+  exact l5_collide w hmN' hg hR hkw.1 hkw.2 haw.1 haw.2 (Int.mod_modEq (R * j) (m : ℤ)) hΦ hZp hTdef
+    c1 c2 c3' c4
+
+/-- **D2 `unit_arcs`** (C12.60, §§1–3): units `x = Z + aN`, `Z = ±1`, `m = hN ≥ 2048(h² + 2)²`, `h ≥ 2`,
+`1 ≤ a < h`, `gcd(a, h) = 1`, have no long end -/
+theorem unit_arcs {m h N a x : ℕ} {Z : ℤ} (hh : 2 ≤ h) (hmN : m = h * N) (hsize : 2048 * (h ^ 2 + 2) ^ 2 ≤ m)
+    (ha1 : 1 ≤ a) (hah : a < h) (hcop : Nat.Coprime a h) (hZ : Z = 1 ∨ Z = -1)
+    (hx : (x : ℤ) = Z + a * N) (hxm : x < m) (hco : Nat.Coprime x m) : ¬ Long (m + 1) x := by
+  intro hL
+  have hm440 : 440 < m := by nlinarith
+  have hN2 : 2 ≤ N := by
+    by_contra hc
+    rw [not_le] at hc
+    have : m ≤ h * 1 := by rw [hmN]; exact Nat.mul_le_mul_left h (by omega)
+    nlinarith
+  have hx1 : 1 ≤ x := by
+    have : (1 : ℤ) ≤ x := by
+      rw [hx]
+      have : (2 : ℤ) ≤ N := by exact_mod_cast hN2
+      have : (1 : ℤ) ≤ a := by exact_mod_cast ha1
+      rcases hZ with rfl | rfl <;> nlinarith
+    exact_mod_cast this
+  have hg : gN m x = 1 := Nat.Coprime.symm (Nat.Coprime.pow_left 2 hco)
+  have hE : (m : ℤ) ≤ 10 * (bar m : ℤ) := by
+    have : m ≤ 10 * bar m := by unfold bar cdiv; omega
+    exact_mod_cast this
+  have hcopZ : IsCoprime (a : ℤ) (h : ℤ) := Nat.isCoprime_iff_coprime.mpr hcop
+  have hcoZ : IsCoprime (x : ℤ) (m : ℤ) := Nat.isCoprime_iff_coprime.mpr hco
+  have hmNZ : (m : ℤ) = (h : ℤ) * N := by exact_mod_cast hmN
+  have hsizeZ : 2048 * ((h : ℤ) ^ 2 + 2) ^ 2 ≤ (m : ℤ) := by exact_mod_cast hsize
+  unfold Long at hL
+  rw [Nat.add_sub_cancel] at hL
+  rcases hL with hJ | hK
+  · have w := Lumen.Address.low (by omega) hx1 hxm hJ
+    exact l5_core w (Or.inr ⟨rfl, rfl, rfl, rfl⟩) hE hg (by exact_mod_cast hh) hmNZ hsizeZ
+      (by exact_mod_cast ha1) (by exact_mod_cast hah) hcopZ hZ hx hcoZ
+  · have hE8 : 8 ≤ bar m := by unfold bar cdiv; omega
+    have w := Lumen.Address.high (by omega) hx1 hxm hE8 hK
+    exact l5_core w (Or.inl ⟨rfl, rfl, rfl, rfl⟩) hE hg (by exact_mod_cast hh) hmNZ hsizeZ
+      (by exact_mod_cast ha1) (by exact_mod_cast hah) hcopZ hZ hx hcoZ
 
 end F12S.R9

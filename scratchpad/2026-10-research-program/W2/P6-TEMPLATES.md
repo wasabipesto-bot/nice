@@ -384,6 +384,8 @@ BX.6 (12 ≤ b ≤ 100), what is open of item P6 is 101 ≤ b ≤ 3,201 (1,860 b
 
 ## 7b. Part A: 810 ≤ b ≤ 3,201 by method 2 repaired (unverified by a second program)
 
+(Director's note, 2026-12-23 22:52 UTC: since this section was written, the referee's own program has verified both certificate files of Part A: 1,435 bases, 9,452 classes by his own enumeration, no failure, missing, extra or duplicate. His verdict and what it does and does not establish are in the section "Part A: verification" of his report, quoted in the record entry BX.9. The words "unverified by a second program" in the heading above and "verification by the referee pending" below predate that verification. Part B, §7c, is still running and unverified.)
+
 **Layout B** (`W2/p6b/parta.py`). For each label t ∈ {4, 6, 7, 9, …, m} a pair (R, R′) and members
 n = A·b^K + u·b^H + R(b^g), u ≡ r − A − R(1) (mod m), A = ⌈b^θ₀⌉:
 - F1 (t ≡ 1, t ≥ 4) and F2 (t ≡ 2, t ≥ 11) as in §3; **F0′** (t ≡ 0, t ≥ 30): R = 1 + 3x + λx³, R′ = 1 + 3x + λx⁴,
@@ -428,7 +430,14 @@ fixed: an empty v fails the test) and was restarted with the longer ALT_H list.
    under alt, else the default (52 for F1/F2/F0′, 66 for the small pairs), g = 4 or 3, A = ⌈b^θ₀⌉ (the least A with
    A·b^K ∈ I_b), u = (r − A − R(1)) mod (b − 1); both members in I_b and ≡ r; the difference v of their histograms
    passes the test above.
-**Full run:** not yet started at hand-back (`runA.sh`, see `RUNNING.md`): it waits for the test to free a slot.
+**Full run** (computed; verification by the referee pending): `runA.sh` started by the director 18:14:48 UTC
+(PID 8567), finished 18:36:41 UTC (`runA.finished`). `cert_810_3201_a.txt.summary`: range 810–1,321, seed 20261226,
+draw limit 200, KPROVED 264, **307 bases, 1,863 classes, 1,863 certified, 0 not certified**, wall 1,247.7 s (all
+lines `tau=checked`, 690 of them with alternative H). `cert_810_3201_b.txt.summary`: range 1,322–3,201, seed
+20261227, **1,128 bases, 7,589 classes, 7,589 certified, 0 not certified**, wall 66.0 s (all `tau=proved`).
+Together 1,435 bases, 9,452 classes, the whole of 810–3,201. Files copied to `W2/p6b/` at 2026-12-23 21:06:19 UTC (`date -u`),
+sizes and sha256 equal on both machines (cert a 1,179,376 B, sha256 48bf805c…; cert b 6,285,512 B, sha256 50f4726b…).
+The Part A test finished with `SUMMARY classes=522 passed=522` (read by the director).
 
 ## 7c. Part B: 101 ≤ b ≤ 809 by general certificates in C (unverified by a second program)
 

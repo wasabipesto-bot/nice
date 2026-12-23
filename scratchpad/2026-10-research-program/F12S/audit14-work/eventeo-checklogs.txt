@@ -1,0 +1,98 @@
+== R9CheckL1 2026-12-23 16:20:45.913591618 -0500
+'F12S.R9.masterTL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.master_agg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.masterTL_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.master_agg_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l1_agg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l1_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l1_fejQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l1_gN_one' depends on axioms: [propext, Quot.sound]
+== R9CheckL2 2026-12-23 17:13:35.576541169 -0500
+'F12S.R9.series_U2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.split_TL' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9CheckL3 2026-12-23 16:19:41.989195653 -0500
+'F12S.R9.fej_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9CheckL4 2026-12-23 15:57:23.606177817 -0500
+'F12S.R9.elim9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.zero9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.u0_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.lemmaT' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9CheckL5 2026-12-23 16:18:02.512585626 -0500
+'F12S.R9.unit_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l5_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l5_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9CheckL7 2026-12-23 16:35:53.499626851 -0500
+'F12S.R9.tent_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l7_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l7_adiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9CheckL8 2026-12-23 17:28:38.063117803 -0500
+'F12S.R9.round_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.short_line_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.short_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9CheckL9 2026-12-23 17:30:38.943677481 -0500
+'F12S.R9.l9_rounds_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l9_rounds_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l9_rounds_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l9_rounds_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l9_rounds_final_dirs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l9_roundOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9CheckL10 
+== R9CheckL12 2026-12-23 16:52:09.738862814 -0500
+src/R9CheckL12.lean:36:7: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/R9CheckL12.lean:37:8: warning: Variable name `progs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _progs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/R9CheckL12.lean:37:23: warning: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/R9CheckL12.lean:37:25: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'F12S.R9.l12_unit_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l12_small4_not_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.l12_c12_62_of_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9CheckM3H 2026-12-23 17:21:59.005508983 -0500
+'F12S.R9.c12_62_M3_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+== R9F_CasesOK 
+== R9F_ProbeK 2026-12-23 17:02:07.319023068 -0500
+src/R9F_ProbeK.lean:12:83: warning: This simp argument is unused:
+  Bool.and_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cs2, l6_allF_append, l6_chunk_000_ok, l6_chunk_353_ok, Bool.and_self, Bool.true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+src/R9F_ProbeK.lean:12:98: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cs2, l6_allF_append, l6_chunk_000_ok, l6_chunk_353_ok, Bool.and_self, Bool.and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+src/R9F_ProbeK.lean:32:92: error: failed to synthesize
+  Decidable
+    (∀ L < 3,
+      ∀ N < 10,
+        ∀ r < 25,
+          ∀ u < 25,
+            1 ≤ r → r ≤ capT2 L N → u < r → u.Coprime r → (L, N, r, u) ∈ l6_chunk_000 ++ [(1, 9, 1, 0)] ++ l6_chunk_353)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'F12S.R9.ProbeK.cs2_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ls: cannot access '../build/R9F_CasesOK.olean': No such file or directory
+ls: cannot access '../build/R9F_CaseList.olean': No such file or directory

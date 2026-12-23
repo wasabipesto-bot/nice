@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 20:53 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 22:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -215,25 +215,35 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   finite b. The problem as posed: the same for the leading digits (state the carry convention), and for k + k′ ≤ L the number of
   n ∈ I_b whose 2(k + k′) end letters are distinct: N_b·exp(b·G(2(k + k′)/b) + o(b)). Then the first overlap layers,
   k + k′ = L + o with o fixed, at finite b (the record has small overlaps only through `E3`, b ≥ 2^100).
-- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for a logarithmic number.** For a set J of labels and
-  prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the multinomial model.
-  *State (SL.1), in the referee's allowed sentences:* "P4 (refereed twice on the repaired parts): over all b digits of n², n³ on
-  I_b, #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5 (written proof, conditional on
-  line E's E1 and M1, each checked once). Two-sided: the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b, for every label prescribed
-  once and for bounded multiplicities, b large; so P4 holds as 1 + o(1) for M = o(log b). Open: the upper bound for polynomially many
-  labels; a candidate input is the top-band statement (TB), unchecked." (The repair for bounded multiplicities ≥ 2 is the referee's own
-  idea, written out by the author and checked by the same referee.) Nothing moves for conjectures 1, 2, 4. File: `W2/P4-SINGLE-LABELS.md`.
+- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for about (ln b)² labels prescribed once.** For a set J
+  of labels and prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the
+  multinomial model. *State (SL.1, SL.2), in the referees' sentences:* "over all b digits of n², n³ on I_b,
+  #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5" (SL.1); "when each of q labels
+  is prescribed exactly once, the number of roots is (1 + O(ε)) times the model value for q ≤ c₀(ln b)² with any c₀ < 0.656 and b
+  large, and the averaged top-band statement (TBA), which follows from a fibre statement (TB*), would extend this to q ≤ b^(1/3−δ)"
+  (SL.2); for bounded multiplicities ≥ 2 the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b (SL.1). Written proofs, conditional on
+  line E's E1, M1 (and, for SL.2, Lemma 1.2), each checked once. *Open:* "(TBA) for c₀(ln b)² ≤ q ≤ b^(1/3−δ), and for
+  multiplicities ≥ 2 also the edge moment bound (BM); the tests at b ≤ 200 give no evidence either way." (TBA), as stated in
+  `W2/P4T-TOP-BAND.md` §7: there are an absolute C_A and, for each δ ∈ (0, 1/3), a b_A(δ), such that for every b ≥ b_A(δ) with
+  b mod 5 ≠ 1, every label set J with c₀(ln b)² ≤ |J| ≤ b^(1/3−δ) (c₀ < 0.6566 fixed), every position p of the band Θ₁ (top-distance
+  between κ + 4 and 4κ + 3D_T + 22, κ ≈ 655|J|) and every w ∈ J: #{n ∈ I_b : digit_p(n) = w and every label of J occurs exactly
+  once among the b digits of n², n³} ≤ C_A·#{n ∈ I_b : digit_p(n) = w}·P_b(1_J) + b^(−3)#I_b·P_b(1_J). The fibre statement (TB*)
+  implies it; whether the report's own (TB) does is not shown. Nothing moves for conjectures 1, 2, 4. Files:
+  `W2/P4-SINGLE-LABELS.md`, `W2/P4T-TOP-BAND.md`.
 - **(P5) Withdrawn.** It asked for a member of the family of `C6A/PROOF.md` §1 with D(n) ≥ (13/15 − o(1))·b and a
   matching upper bound. The table it rested on was a model's output and was wrong off the canonical member: no
   member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is
   answered here for odd k (C6B.1, C6B.2, `C6B/`); Lean for it and the even exponents are P8 and P9.
 - **(P6) No further congruence.** For every admissible b and every root class C of A_b (n ≡ r mod b − 1): an integer weighting
   w of the labels for which Σ_{digits of n², n³} w(d) is constant modulo some M on C is of the form α + β·d with (b − 1)β ≡ 0.
-  *State:* verified by computation for every admissible 12 ≤ b ≤ 100 (BX.6; false below 12, the classes are too small); proved
-  for every admissible b ≥ 7,022 (BX.7; a written proof by explicit polynomial templates, refereed once with independent exact
-  recomputation, not in Lean); certified for every admissible 3,202 ≤ b ≤ 7,021 (BX.8; 2,292 bases, 17,691 root classes, stored
-  certificates checked by a second, independent program, with the written proof); *open* for the admissible bases
-  101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes), a finite computation.
+  *State:* fails below 12 (the classes are too small); verified by computation for every admissible 12 ≤ b ≤ 100 (BX.6);
+  *open* for the admissible bases 101 ≤ b ≤ 809 (425 bases, 2,145 classes), a finite computation, which is running (no outcome
+  recorded); certified for every admissible 810 ≤ b ≤ 3,201 (BX.9; 1,435 bases, 9,452 root classes, verified by a second,
+  independent program: by computation alone up to 1,321, and from 1,322 with the written, refereed Proposition 5(a′)); certified
+  for every admissible 3,202 ≤ b ≤ 7,021 (BX.8; 2,292 bases, 17,691 root classes, stored certificates checked by a second,
+  independent program, with the written proof); proved for every admissible b ≥ 7,022 (BX.7; a written proof by explicit
+  polynomial templates, refereed once with independent exact recomputation, not in Lean). The referee: "once Part B is
+  verified, P6 holds for every admissible b ≥ 12 and every root class."
 - **(P7) Conjecture 1, rigidity sharp.** In Lean: C1.2 with the cutoffs L − 1 and 2L − 2 for every b ≥ 15 with 5 ∤ b
   (written by the referees of pull request 148, not formalised), and the list of bases where one more digit fails.
 - **(P8) Designed roots in Lean.** Theorems A1 and A2 of `C6B/` (C6B.1, C6B.2: for odd k, explicit roots in base 2^k with

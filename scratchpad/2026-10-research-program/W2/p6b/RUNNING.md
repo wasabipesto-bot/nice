@@ -17,3 +17,5 @@ Part A test (PID 92311): FINISHED, last line `SUMMARY classes=522 passed=522` (r
 
 At collection of Part B: `grep -h NOCERT cert_101_809_*.txt > nocert_final.txt`, drop (364, 264), run
 `partb_nocert.py 20261228 8 nocert_fix_2.txt nocert_final.txt` (one process, busy count first).
+
+Part A COLLECTED at 2026-12-23 21:06:19 UTC (`date -u`): both certificate files, summaries, `runA.log` (empty), `runA.started`, `runA.finished` copied to `W2/p6b/`; sha256 equal on both sides. Part B (PID 94372) still running, not touched.

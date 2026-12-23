@@ -333,6 +333,19 @@ def certBlockN (tab : List (List Nat)) (pp : List (Nat × Nat × Nat)) (cls : Li
   | _, [] => true
   | a, cl :: l => and (certQN tab (nthT3N pp a).1 (nthT3N pp a).2.1 cl (nthL cls a)) (certBlockN tab pp cls (Nat.add a 1) l)
 
+/-- the certificate stream `[v, c, m₁, …, m_c, v, c, …]` into classes (fuel `f` = number of classes; data only,
+no soundness depends on it): `splitN` returns the pair once, so that the remaining stream is never a chain of
+projections (the round-6 form `(takeN c l).2` made parsing quadratic: 1 ms per class measured) -/
+def splitN : Nat → List Nat → List Nat → List Nat × List Nat
+  | 0, acc, l => (List.reverse acc, l)
+  | _ + 1, acc, [] => (List.reverse acc, [])
+  | n + 1, acc, a :: l => splitN n (a :: acc) l
+def parseClN : Nat → List Nat → List (Nat × List Nat)
+  | 0, _ => []
+  | f + 1, v :: c :: l => match splitN c [] l with
+    | (ms, rest) => (v, ms) :: parseClN f rest
+  | _ + 1, _ => []
+
 /-! ## the whole row -/
 
 def dirsEqN : List Dir69 → List (Nat × Nat) → Bool := dirsEq

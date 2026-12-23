@@ -1,0 +1,1771 @@
+
+== run A, b=17 L=4 |I_b|=7720 l2=7 l3=10
+  small1  q=1 PrE/Pmodel=0.803 NE=2349 MIDnull=[0.968,1.120] n=9
+     TOP1^2=0.549(-13.5) TOP1^3=0.000(-23.6) TOP2^2=1.036(+0.5) TOP2^3=0.863(-2.0) TOP3^2=1.069(+1.0) TOP3^3=1.117(+1.7) TOP4^2=1.034(+0.5) TOP4^3=1.029(+0.4)
+     BOT1^2=0.557(-8.8) BOT1^3=0.000(-14.1) BOT2^2=0.939(-0.8) BOT2^3=1.014(+0.2)
+     block e=2 d= 1 blocks=   3 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=   1 med=1.058 p95=1.058 max=1.058 zmax=+0.5
+  small2  q=2 PrE/Pmodel=0.818 NE=909 MIDnull=[0.758,0.933] n=9
+     TOP1^2=0.805(-4.3) TOP1^3=0.598(-6.8) TOP2^2=0.780(-2.6) TOP2^3=0.585(-4.7) TOP3^2=0.765(-2.6) TOP3^3=0.922(-0.9) TOP4^2=0.758(-2.6) TOP4^3=0.843(-1.7)
+     BOT1^2=0.612(-6.0) BOT1^3=0.383(-6.8) BOT2^2=0.806(-2.1) BOT2^3=0.803(-2.1)
+     block e=2 d= 1 blocks=   6 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 1 blocks=   2 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+  small3  q=3 PrE/Pmodel=0.915 NE=387 MIDnull=[0.832,0.998] n=9
+     TOP1^2=0.869(-2.1) TOP1^3=0.684(-3.9) TOP2^2=0.759(-2.2) TOP2^3=0.592(-3.6) TOP3^2=0.840(-1.4) TOP3^3=0.950(-0.4) TOP4^2=0.876(-1.0) TOP4^3=0.877(-1.0)
+     BOT1^2=0.637(-3.6) BOT1^3=0.600(-3.4) BOT2^2=0.730(-2.2) BOT2^3=0.886(-0.9)
+  small4  q=4 PrE/Pmodel=0.960 NE=155 MIDnull=[0.694,1.108] n=9
+     TOP1^2=0.910(-1.0) TOP1^3=0.742(-2.2) TOP2^2=0.987(-0.1) TOP2^3=0.440(-3.5) TOP3^2=0.759(-1.5) TOP3^3=0.875(-0.8) TOP4^2=0.772(-1.4) TOP4^3=0.831(-1.0)
+     BOT1^2=0.695(-2.3) BOT1^3=0.768(-1.4) BOT2^2=0.874(-0.7) BOT2^3=0.670(-2.0)
+  small5  q=5 PrE/Pmodel=1.084 NE=67 MIDnull=[0.755,1.168] n=9
+     TOP1^2=0.971(-0.2) TOP1^3=0.746(-1.5) TOP2^2=0.735(-1.2) TOP2^3=0.675(-1.5) TOP3^2=0.856(-0.6) TOP3^3=1.112(+0.5) TOP4^2=0.765(-1.0) TOP4^3=0.852(-0.7)
+     BOT1^2=0.423(-2.8) BOT1^3=0.660(-1.5) BOT2^2=1.079(+0.3) BOT2^3=0.810(-0.8)
+  small6  q=6 PrE/Pmodel=1.433 NE=34 MIDnull=[0.741,1.168] n=9
+     TOP1^2=1.000(+0.0) TOP1^3=0.709(-1.3) TOP2^2=0.835(-0.6) TOP2^3=1.035(+0.1) TOP3^2=0.994(-0.0) TOP3^3=0.832(-0.6) TOP4^2=1.168(+0.6) TOP4^3=0.741(-0.9)
+     BOT1^2=0.250(-2.6) BOT1^3=1.167(+0.6) BOT2^2=0.708(-1.0) BOT2^3=0.620(-1.3)
+  rand1   q=1 PrE/Pmodel=0.803 NE=2349 MIDnull=[0.968,1.120] n=9
+     TOP1^2=0.549(-13.5) TOP1^3=0.000(-23.6) TOP2^2=1.036(+0.5) TOP2^3=0.863(-2.0) TOP3^2=1.069(+1.0) TOP3^3=1.117(+1.7) TOP4^2=1.034(+0.5) TOP4^3=1.029(+0.4)
+     BOT1^2=0.557(-8.8) BOT1^3=0.000(-14.1) BOT2^2=0.939(-0.8) BOT2^3=1.014(+0.2)
+     block e=2 d= 1 blocks=   3 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=   1 med=1.058 p95=1.058 max=1.058 zmax=+0.5
+  rand2   q=2 PrE/Pmodel=1.032 NE=1147 MIDnull=[0.956,1.230] n=9
+     TOP1^3=1.164(+1.7) TOP2^2=1.059(+0.7) TOP2^3=1.031(+0.4) TOP3^2=1.091(+1.1) TOP3^3=1.059(+0.7) TOP4^2=1.230(+2.9) TOP4^3=1.027(+0.3)
+     BOT1^2=1.260(+3.3) BOT1^3=1.090(+1.1) BOT2^2=1.211(+2.6) BOT2^3=1.255(+3.1)
+     block e=3 d= 1 blocks=   2 med=1.029 p95=1.029 max=1.029 zmax=+0.2
+  rand3   q=3 PrE/Pmodel=0.962 NE=407 MIDnull=[0.868,1.139] n=9
+     TOP1^2=0.801(-1.6) TOP1^3=1.119(+0.9) TOP2^2=1.005(+0.0) TOP2^3=0.707(-2.5) TOP3^2=0.888(-1.0) TOP3^3=1.050(+0.4) TOP4^2=0.993(-0.1) TOP4^3=0.912(-0.8)
+     BOT1^2=1.079(+1.0) BOT1^3=0.905(-0.8) BOT2^2=1.066(+0.6) BOT2^3=0.994(-0.0)
+  rand4   q=4 PrE/Pmodel=0.917 NE=148 MIDnull=[0.750,1.260] n=9
+     TOP1^2=0.927(-0.4) TOP1^3=0.965(-0.2) TOP2^2=0.998(-0.0) TOP2^3=1.340(+2.0) TOP3^2=1.260(+1.5) TOP3^3=0.750(-1.5) TOP4^2=1.152(+0.9) TOP4^3=1.185(+1.1)
+     BOT1^2=1.379(+1.6) BOT1^3=1.005(+0.0) BOT2^2=0.942(-0.3) BOT2^3=0.947(-0.3)
+  rand5   q=5 PrE/Pmodel=1.117 NE=69 MIDnull=[0.918,1.435] n=9
+     TOP1^2=1.114(+0.5) TOP1^3=0.854(-0.6) TOP2^2=0.858(-0.6) TOP2^3=1.092(+0.4) TOP3^2=1.435(+2.0) TOP3^3=1.327(+1.5) TOP4^2=1.082(+0.4) TOP4^3=1.297(+1.3)
+     BOT1^2=0.863(-0.4) BOT1^3=0.838(-0.7) BOT2^2=0.734(-1.2) BOT2^3=1.048(+0.2)
+  rand6   q=6 PrE/Pmodel=0.843 NE=20 MIDnull=[0.281,1.423] n=9
+     TOP1^2=1.008(+0.0) TOP1^3=1.667(+1.7) TOP2^2=1.139(+0.4) TOP2^3=0.715(-0.8) TOP3^2=1.423(+1.1) TOP3^3=0.712(-0.8) TOP4^2=0.281(-1.9) TOP4^3=0.991(-0.0)
+     BOT1^2=1.417(+1.1) BOT1^3=1.417(+1.1) BOT2^2=0.752(-0.6) BOT2^3=1.654(+1.7)
+
+== run A, b=18 L=4 |I_b|=9459 l2=7 l3=11
+  small1  q=1 PrE/Pmodel=0.956 NE=3421 MIDnull=[0.545,0.661] n=10
+     TOP1^3=0.982(-0.9) TOP2^2=0.628(-6.4) TOP2^3=0.672(-6.5) TOP3^2=0.571(-7.4) TOP3^3=0.636(-6.3) TOP4^2=0.616(-6.6) TOP4^3=0.655(-6.0)
+     BOT1^2=0.387(-14.9) BOT1^3=0.444(-16.6) BOT2^2=0.584(-4.8) BOT2^3=0.665(-6.2)
+     block e=3 d= 1 blocks=  12 med=1.000 p95=1.072 max=1.072 zmax=+0.7
+     block e=3 d= 2 blocks=   3 med=1.045 p95=1.153 max=1.153 zmax=+1.2
+  small2  q=2 PrE/Pmodel=0.977 NE=1326 MIDnull=[0.562,0.822] n=10
+     TOP1^3=1.016(+0.5) TOP2^2=0.685(-4.1) TOP2^3=0.808(-2.9) TOP3^2=0.767(-3.1) TOP3^3=0.755(-3.2) TOP4^2=0.814(-2.4) TOP4^3=0.771(-3.0)
+     BOT1^2=0.414(-7.7) BOT1^3=0.439(-9.0) BOT2^2=0.694(-4.0) BOT2^3=0.673(-4.1)
+     block e=3 d= 1 blocks=  19 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 2 blocks=   1 med=1.210 p95=1.210 max=1.210 zmax=+1.6
+  small3  q=3 PrE/Pmodel=1.024 NE=528 MIDnull=[0.654,1.010] n=10
+     TOP1^3=1.004(+0.1) TOP2^2=0.853(-1.4) TOP2^3=0.879(-1.3) TOP3^2=0.864(-1.3) TOP3^3=1.010(+0.1) TOP4^2=0.878(-1.2) TOP4^3=0.833(-1.6)
+     BOT1^2=0.392(-4.8) BOT1^3=0.512(-4.7) BOT2^2=0.601(-3.5) BOT2^3=0.736(-2.3)
+     block e=3 d= 1 blocks=   1 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+  small4  q=4 PrE/Pmodel=1.004 NE=197 MIDnull=[0.697,1.016] n=10
+     TOP1^3=1.000(+0.0) TOP2^2=0.915(-0.6) TOP2^3=0.777(-1.7) TOP3^2=1.004(+0.0) TOP3^3=1.016(+0.1) TOP4^2=0.822(-1.2) TOP4^3=0.849(-1.0)
+     BOT1^2=0.960(-0.3) BOT1^3=0.487(-3.0) BOT2^2=0.591(-2.8) BOT2^3=0.822(-1.1)
+  small5  q=5 PrE/Pmodel=0.908 NE=68 MIDnull=[0.843,1.110] n=10
+     TOP1^3=1.000(+0.0) TOP2^2=0.849(-0.7) TOP2^3=0.847(-0.7) TOP3^2=0.951(-0.2) TOP3^3=1.099(+0.4) TOP4^2=1.077(+0.3) TOP4^3=1.003(+0.0)
+     BOT1^2=1.192(+0.7) BOT1^3=0.441(-1.9) BOT2^2=0.665(-1.4) BOT2^3=0.794(-0.8)
+  small6  q=6 PrE/Pmodel=0.977 NE=28 MIDnull=[0.529,1.390] n=10
+     TOP1^3=1.000(+0.0) TOP2^2=1.290(+0.9) TOP2^3=0.929(-0.2) TOP3^2=1.390(+1.2) TOP3^3=0.954(-0.1) TOP4^2=0.958(-0.1) TOP4^3=1.177(+0.5)
+     BOT1^2=1.287(+0.7) BOT1^3=0.429(-1.2) BOT2^2=0.914(-0.3) BOT2^3=0.322(-2.1)
+  rand1   q=1 PrE/Pmodel=1.006 NE=3600 MIDnull=[1.076,1.257] n=10
+     TOP1^2=1.211(+4.6) TOP2^2=1.172(+3.1) TOP2^3=1.287(+4.8) TOP3^2=1.169(+3.1) TOP3^3=1.223(+4.0) TOP4^2=1.234(+4.3) TOP4^3=1.215(+3.8)
+     BOT2^2=1.206(+4.6) BOT2^3=1.186(+2.7)
+     block e=2 d= 1 blocks=   3 med=1.000 p95=1.163 max=1.163 zmax=+1.9
+     block e=3 d= 2 blocks=   3 med=1.109 p95=1.124 max=1.124 zmax=+1.6
+  rand2   q=2 PrE/Pmodel=0.946 NE=1284 MIDnull=[0.717,1.074] n=10
+     TOP1^2=0.969(-0.5) TOP2^2=1.202(+2.6) TOP2^3=1.044(+0.5) TOP3^2=0.981(-0.2) TOP3^3=0.963(-0.5) TOP4^2=1.000(+0.0) TOP4^3=1.007(+0.1)
+     BOT1^3=1.080(+1.3) BOT2^2=0.950(-0.8) BOT2^3=1.009(+0.1)
+     block e=2 d= 1 blocks=   4 med=1.000 p95=1.026 max=1.026 zmax=+0.2
+  rand3   q=3 PrE/Pmodel=0.776 NE=400 MIDnull=[0.970,1.322] n=10
+     TOP1^2=1.039(+0.4) TOP2^2=1.202(+1.7) TOP2^3=0.709(-2.4) TOP3^2=1.002(+0.0) TOP3^3=1.182(+1.5) TOP4^2=1.008(+0.1) TOP4^3=1.322(+2.7)
+     BOT1^2=0.000(-8.3) BOT1^3=0.577(-5.0) BOT2^2=1.189(+1.7) BOT2^3=1.472(+3.9)
+  rand4   q=4 PrE/Pmodel=1.009 NE=198 MIDnull=[0.883,1.263] n=10
+     TOP1^2=1.202(+1.6) TOP2^2=1.082(+0.6) TOP2^3=1.088(+0.5) TOP3^2=1.162(+1.1) TOP3^3=1.263(+1.8) TOP4^2=0.979(-0.1) TOP4^3=1.232(+1.6)
+     BOT1^2=0.955(-0.2) BOT1^3=1.121(+0.7) BOT2^2=1.146(+0.9) BOT2^3=0.894(-0.7)
+  rand5   q=5 PrE/Pmodel=0.935 NE=70 MIDnull=[0.947,1.453] n=10
+     TOP1^2=0.997(-0.0) TOP1^3=0.921(-0.4) TOP2^2=0.830(-0.8) TOP2^3=1.006(+0.0) TOP3^2=0.974(-0.1) TOP3^3=1.435(+1.9) TOP4^2=1.249(+1.1) TOP4^3=1.453(+2.0)
+     BOT1^2=0.000(-3.4) BOT1^3=0.000(-3.4) BOT2^2=0.785(-1.1) BOT2^3=1.306(+1.3)
+  rand6   q=6 PrE/Pmodel=0.873 NE=25 MIDnull=[0.836,1.546] n=10
+     TOP1^2=1.199(+0.6) TOP1^3=1.535(+1.3) TOP2^2=1.212(+0.6) TOP2^3=0.741(-0.7) TOP3^2=1.083(+0.2) TOP3^3=1.205(+0.6) TOP4^2=0.976(-0.1) TOP4^3=1.546(+1.6)
+     BOT1^2=1.079(+0.2) BOT1^3=0.720(-0.6) BOT2^2=0.682(-0.8) BOT2^3=1.440(+1.2)
+
+== run A, b=19 L=4 |I_b|=18941 l2=8 l3=11
+  small1  q=1 PrE/Pmodel=0.927 NE=6634 MIDnull=[0.307,0.419] n=11
+     TOP1^2=0.991(-0.7) TOP2^2=0.405(-15.8) TOP2^3=0.294(-16.0) TOP3^2=0.356(-15.0) TOP3^3=0.383(-14.4) TOP4^2=0.419(-13.4) TOP4^3=0.348(-14.9)
+     BOT1^2=0.200(-26.2) BOT1^3=0.292(-28.4) BOT2^2=0.366(-14.3) BOT2^3=0.309(-15.6)
+     block e=2 d= 1 blocks=  32 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=   2 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=3 d= 2 blocks=   2 med=0.000 p95=0.000 max=0.000 zmax=-6.9
+  small2  q=2 PrE/Pmodel=0.946 NE=2563 MIDnull=[0.465,0.693] n=11
+     TOP1^2=1.000(+0.0) TOP2^2=0.535(-9.3) TOP2^3=0.591(-7.0) TOP3^2=0.607(-7.0) TOP3^3=0.587(-7.3) TOP4^2=0.628(-6.6) TOP4^3=0.693(-5.4)
+     BOT1^2=0.241(-13.4) BOT1^3=0.309(-15.0) BOT2^2=0.618(-6.6) BOT2^3=0.560(-7.6)
+     block e=2 d= 1 blocks=  46 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=   2 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+  small3  q=3 PrE/Pmodel=0.945 NE=970 MIDnull=[0.673,0.972] n=11
+     TOP1^2=1.000(+0.0) TOP2^2=0.830(-2.5) TOP2^3=0.934(-0.8) TOP3^2=0.760(-3.1) TOP3^3=0.826(-2.2) TOP4^2=0.922(-1.0) TOP4^3=0.972(-0.3)
+     BOT1^2=0.225(-8.0) BOT1^3=0.274(-9.2) BOT2^2=0.881(-1.5) BOT2^3=0.710(-3.6)
+     block e=2 d= 1 blocks=   2 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=   2 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+  small4  q=4 PrE/Pmodel=0.985 NE=384 MIDnull=[0.648,0.989] n=11
+     TOP1^2=1.000(+0.0) TOP1^3=0.564(-2.3) TOP2^2=0.992(-0.1) TOP2^3=1.134(+1.2) TOP3^2=0.648(-3.2) TOP3^3=0.888(-1.0) TOP4^2=0.893(-1.0) TOP4^3=0.989(-0.1)
+     BOT1^2=0.742(-2.3) BOT1^3=0.247(-5.9) BOT2^2=0.887(-1.0) BOT2^3=0.771(-2.0)
+  small5  q=5 PrE/Pmodel=0.957 NE=142 MIDnull=[0.562,1.097] n=11
+     TOP1^2=1.000(+0.0) TOP1^3=1.112(+0.6) TOP2^2=1.295(+2.0) TOP2^3=1.017(+0.1) TOP3^2=0.793(-1.3) TOP3^3=0.802(-1.2) TOP4^2=0.562(-2.7) TOP4^3=1.045(+0.3)
+     BOT1^2=0.758(-1.6) BOT1^3=0.357(-3.1) BOT2^2=0.876(-0.7) BOT2^3=0.763(-1.4)
+  small6  q=6 PrE/Pmodel=1.077 NE=61 MIDnull=[0.363,1.112] n=11
+     TOP1^2=1.000(+0.0) TOP1^3=1.336(+1.4) TOP2^2=1.287(+1.4) TOP2^3=0.766(-1.0) TOP3^2=0.872(-0.6) TOP3^3=0.570(-1.9) TOP4^2=0.363(-2.8) TOP4^3=1.091(+0.4)
+     BOT1^2=0.779(-1.1) BOT1^3=0.519(-1.5) BOT2^2=0.767(-1.0) BOT2^3=0.931(-0.3)
+  rand1   q=1 PrE/Pmodel=1.008 NE=7217 MIDnull=[0.901,1.019] n=11
+     TOP1^3=1.167(+4.9) TOP2^2=1.187(+5.1) TOP2^3=1.244(+5.9) TOP3^2=1.019(+0.5) TOP3^3=0.987(-0.3) TOP4^2=1.009(+0.2) TOP4^3=0.973(-0.7)
+     BOT1^2=1.048(+1.7) BOT2^2=1.021(+0.5) BOT2^3=1.033(+0.8)
+     block e=2 d= 2 blocks=   4 med=1.027 p95=1.073 max=1.073 zmax=+1.0
+     block e=3 d= 1 blocks=   5 med=1.000 p95=1.083 max=1.083 zmax=+1.2
+     block e=3 d= 2 blocks=   3 med=1.166 p95=1.259 max=1.259 zmax=+2.2
+  rand2   q=2 PrE/Pmodel=0.992 NE=2686 MIDnull=[1.037,1.177] n=11
+     TOP1^3=1.151(+2.8) TOP2^2=0.988(-0.2) TOP2^3=1.098(+1.8) TOP3^2=1.131(+2.4) TOP3^3=1.055(+1.0) TOP4^2=1.130(+2.4) TOP4^3=1.177(+3.2)
+     BOT1^3=1.165(+3.7) BOT2^2=1.089(+1.6) BOT2^3=0.992(-0.1)
+     block e=2 d= 2 blocks=   4 med=1.000 p95=1.107 max=1.107 zmax=+0.7
+     block e=3 d= 1 blocks=   6 med=1.000 p95=1.178 max=1.178 zmax=+1.2
+  rand3   q=3 PrE/Pmodel=1.007 NE=1034 MIDnull=[0.905,1.214] n=11
+     TOP1^3=0.983(-0.2) TOP2^2=1.248(+3.2) TOP2^3=0.996(-0.1) TOP3^2=0.905(-1.3) TOP3^3=1.069(+0.9) TOP4^2=1.145(+1.9) TOP4^3=1.108(+1.4)
+     BOT1^2=1.102(+1.1) BOT1^3=1.145(+1.9) BOT2^2=1.013(+0.2) BOT2^3=1.040(+0.5)
+     block e=2 d= 2 blocks=   1 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 1 blocks=   1 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+  rand4   q=4 PrE/Pmodel=0.910 NE=355 MIDnull=[0.868,1.187] n=11
+     TOP1^2=1.245(+2.7) TOP1^3=1.602(+3.7) TOP2^2=1.126(+1.1) TOP2^3=1.144(+1.2) TOP3^2=1.171(+1.5) TOP3^3=1.108(+0.9) TOP4^2=1.187(+1.6) TOP4^3=1.028(+0.2)
+     BOT1^2=1.177(+1.1) BOT2^2=1.145(+1.2) BOT2^3=0.846(-1.3)
+  rand5   q=5 PrE/Pmodel=0.930 NE=138 MIDnull=[0.852,1.076] n=11
+     TOP1^2=1.053(+0.5) TOP1^3=0.991(-0.1) TOP2^2=0.867(-0.8) TOP2^3=0.948(-0.3) TOP3^2=1.076(+0.5) TOP3^3=1.016(+0.1) TOP4^2=1.050(+0.3) TOP4^3=1.007(+0.0)
+     BOT1^2=0.723(-1.5) BOT1^3=0.665(-2.2) BOT2^2=1.048(+0.3) BOT2^3=0.670(-1.9)
+  rand6   q=6 PrE/Pmodel=0.971 NE=55 MIDnull=[0.634,1.271] n=11
+     TOP1^3=1.167(+0.8) TOP2^2=0.956(-0.2) TOP2^3=1.025(+0.1) TOP3^2=1.204(+0.9) TOP3^3=0.634(-1.5) TOP4^2=1.152(+0.6) TOP4^3=0.696(-1.3)
+     BOT1^2=1.094(+0.4) BOT1^3=0.979(-0.1) BOT2^2=1.336(+1.4) BOT2^3=1.094(+0.4)
+
+== run A, b=20 L=4 |I_b|=101055 l2=8 l3=12
+  small1  q=1 PrE/Pmodel=0.978 NE=37280 MIDnull=[0.754,0.887] n=12
+     TOP1^3=0.878(-11.6) TOP2^2=0.775(-12.2) TOP2^3=0.773(-12.8) TOP3^2=0.835(-8.9) TOP3^3=0.781(-11.9) TOP4^2=0.822(-9.7) TOP4^3=0.802(-10.7)
+     BOT1^2=0.797(-22.0) BOT1^3=0.000(-54.3) BOT2^2=1.231(+14.8) BOT2^3=0.948(-2.9)
+     block e=2 d= 2 blocks=  19 med=0.991 p95=1.033 max=1.033 zmax=-6.8
+     block e=3 d= 1 blocks=  36 med=1.000 p95=1.000 max=1.000 zmax=-1.2
+     block e=3 d= 2 blocks=  22 med=0.972 p95=1.138 max=1.226 zmax=-6.7
+  small2  q=2 PrE/Pmodel=0.978 NE=14088 MIDnull=[0.937,1.013] n=12
+     TOP1^2=0.467(-11.8) TOP1^3=0.977(-1.5) TOP2^2=1.026(+1.0) TOP2^3=0.884(-4.8) TOP3^2=0.965(-1.4) TOP3^3=0.938(-2.5) TOP4^2=0.947(-2.2) TOP4^3=0.966(-1.4)
+     BOT1^2=0.799(-11.5) BOT1^3=0.000(-28.6) BOT2^2=1.132(+5.6) BOT2^3=0.971(-1.1)
+     block e=2 d= 1 blocks=   3 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=  22 med=1.013 p95=1.209 max=1.264 zmax=+2.2
+     block e=3 d= 1 blocks=  58 med=1.000 p95=1.000 max=1.270 zmax=+1.8
+     block e=3 d= 2 blocks=  20 med=1.010 p95=1.235 max=1.235 zmax=+1.6
+  small3  q=3 PrE/Pmodel=0.979 NE=5339 MIDnull=[0.923,1.019] n=12
+     TOP1^2=0.886(-3.0) TOP1^3=1.042(+1.9) TOP2^2=1.092(+2.7) TOP2^3=0.922(-2.3) TOP3^2=0.958(-1.2) TOP3^3=0.991(-0.3) TOP4^2=0.957(-1.3) TOP4^3=0.974(-0.8)
+     BOT1^2=0.799(-6.8) BOT1^3=0.530(-11.2) BOT2^2=1.114(+3.1) BOT2^3=0.974(-0.7)
+     block e=2 d= 1 blocks=   5 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=   9 med=1.000 p95=1.039 max=1.039 zmax=+0.3
+     block e=3 d= 1 blocks=  17 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 2 blocks=   4 med=1.000 p95=1.010 max=1.010 zmax=+0.1
+  small4  q=4 PrE/Pmodel=0.942 NE=1947 MIDnull=[0.864,0.949] n=12
+     TOP1^2=0.806(-3.9) TOP1^3=0.946(-1.5) TOP2^2=0.945(-1.1) TOP2^3=0.874(-2.6) TOP3^2=0.917(-1.7) TOP3^3=0.937(-1.2) TOP4^2=0.911(-1.8) TOP4^3=0.921(-1.6)
+     BOT1^2=0.883(-3.3) BOT1^3=0.791(-4.2) BOT2^2=0.954(-0.9) BOT2^3=0.913(-1.7)
+  small5  q=5 PrE/Pmodel=0.900 NE=707 MIDnull=[0.838,0.987] n=12
+     TOP1^2=0.887(-1.6) TOP1^3=0.938(-1.1) TOP2^2=0.988(-0.2) TOP2^3=0.981(-0.3) TOP3^2=0.987(-0.2) TOP3^3=0.943(-0.8) TOP4^2=0.905(-1.3) TOP4^3=0.950(-0.7)
+     BOT1^2=0.851(-2.8) BOT1^3=0.628(-5.0) BOT2^2=0.909(-1.3) BOT2^3=0.792(-2.6)
+  small6  q=6 PrE/Pmodel=0.917 NE=274 MIDnull=[0.748,1.078] n=12
+     TOP1^2=0.940(-0.6) TOP1^3=0.884(-1.4) TOP2^2=1.144(+1.3) TOP2^3=1.054(+0.5) TOP3^2=0.987(-0.1) TOP3^3=0.983(-0.2) TOP4^2=0.961(-0.4) TOP4^3=0.924(-0.7)
+     BOT1^2=0.883(-1.4) BOT1^3=0.657(-2.8) BOT2^2=0.901(-0.9) BOT2^3=0.842(-1.4)
+  rand1   q=1 PrE/Pmodel=1.027 NE=39158 MIDnull=[0.784,0.904] n=12
+     TOP1^2=0.886(-6.9) TOP1^3=0.881(-6.2) TOP2^2=0.817(-10.2) TOP2^3=0.855(-8.2) TOP3^2=0.854(-8.3) TOP3^3=0.847(-8.7) TOP4^2=0.827(-9.7) TOP4^3=0.864(-7.7)
+     BOT1^2=1.078(+8.8) BOT1^3=1.096(+5.4) BOT2^2=1.213(+7.6) BOT2^3=0.786(-10.8)
+     block e=2 d= 1 blocks=  15 med=1.000 p95=1.004 max=1.004 zmax=-0.3
+     block e=2 d= 2 blocks=  21 med=0.977 p95=1.069 max=1.122 zmax=-7.1
+     block e=3 d= 1 blocks=  12 med=1.000 p95=1.000 max=1.000 zmax=-1.2
+     block e=3 d= 2 blocks=  23 med=1.002 p95=1.099 max=1.114 zmax=-6.8
+  rand2   q=2 PrE/Pmodel=1.021 NE=14713 MIDnull=[0.919,1.027] n=12
+     TOP1^2=1.014(+0.6) TOP1^3=1.005(+0.2) TOP2^2=0.952(-2.0) TOP2^3=1.004(+0.2) TOP3^2=1.002(+0.1) TOP3^3=1.008(+0.3) TOP4^2=0.963(-1.5) TOP4^3=0.990(-0.4)
+     BOT1^2=1.067(+3.9) BOT1^3=1.083(+3.5) BOT2^2=1.186(+4.9) BOT2^3=1.010(+0.4)
+     block e=2 d= 1 blocks=  25 med=1.000 p95=1.111 max=1.188 zmax=+1.4
+     block e=2 d= 2 blocks=  21 med=1.043 p95=1.176 max=1.181 zmax=+1.1
+     block e=3 d= 1 blocks=  18 med=1.000 p95=1.113 max=1.113 zmax=+0.8
+     block e=3 d= 2 blocks=  14 med=1.086 p95=1.293 max=1.293 zmax=+1.9
+  rand3   q=3 PrE/Pmodel=0.919 NE=5013 MIDnull=[0.898,1.060] n=12
+     TOP1^2=0.967(-0.9) TOP1^3=1.021(+0.5) TOP2^2=1.023(+0.7) TOP2^3=1.004(+0.1) TOP3^2=0.942(-1.6) TOP3^3=0.999(-0.0) TOP4^2=0.984(-0.4) TOP4^3=1.039(+1.1)
+     BOT1^2=0.598(-13.0) BOT1^3=0.744(-9.3) BOT2^2=1.045(+1.6) BOT2^3=0.999(-0.0)
+     block e=2 d= 1 blocks=   2 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=   1 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+  rand4   q=4 PrE/Pmodel=1.014 NE=2097 MIDnull=[0.912,1.126] n=12
+     TOP1^2=1.006(+0.1) TOP1^3=1.031(+0.6) TOP2^2=0.962(-0.8) TOP2^3=0.917(-1.7) TOP3^2=1.095(+2.0) TOP3^3=0.984(-0.3) TOP4^2=0.972(-0.6) TOP4^3=0.912(-1.8)
+     BOT1^2=0.990(-0.2) BOT1^3=0.858(-2.5) BOT2^2=1.090(+1.6) BOT2^3=0.982(-0.4)
+  rand5   q=5 PrE/Pmodel=0.968 NE=760 MIDnull=[0.964,1.169] n=12
+     TOP1^2=1.147(+2.2) TOP1^3=1.156(+2.0) TOP2^2=1.101(+1.4) TOP2^3=0.968(-0.4) TOP3^2=1.169(+2.3) TOP3^3=0.964(-0.5) TOP4^2=1.078(+1.1) TOP4^3=1.045(+0.6)
+     BOT1^2=0.980(-0.2) BOT1^3=1.105(+1.1) BOT2^2=1.194(+2.0) BOT2^3=1.035(+0.5)
+  rand6   q=6 PrE/Pmodel=0.870 NE=260 MIDnull=[0.820,1.097] n=12
+     TOP1^2=0.995(-0.0) TOP1^3=0.970(-0.3) TOP2^2=0.788(-1.9) TOP2^3=0.890(-1.0) TOP3^2=1.065(+0.6) TOP3^3=0.986(-0.1) TOP4^2=0.820(-1.6) TOP4^3=1.025(+0.2)
+     BOT1^2=1.013(+0.2) BOT1^3=0.824(-1.7) BOT2^2=0.784(-1.8) BOT2^3=1.031(+0.3)
+
+== run A, b=22 L=5 |I_b|=422139 l2=9 l3=13
+  small1  q=1 PrE/Pmodel=0.824 NE=130978 MIDnull=[0.984,1.065] n=14
+     TOP1^2=0.506(-103.3) TOP1^3=0.000(-165.5) TOP2^2=1.086(+8.3) TOP2^3=1.021(+2.0) TOP3^2=1.023(+2.1) TOP3^3=1.054(+5.0) TOP4^2=1.044(+4.1) TOP4^3=1.032(+2.9)
+     BOT1^2=0.564(-57.3) BOT1^3=0.000(-92.9) BOT2^2=1.177(+12.2) BOT2^3=1.083(+7.4)
+     block e=2 d= 1 blocks=   5 med=1.000 p95=1.120 max=1.120 zmax=+3.4
+     block e=2 d= 2 blocks=   6 med=1.194 p95=1.204 max=1.204 zmax=+7.5
+     block e=2 d= 3 blocks=  35 med=1.190 p95=1.406 max=1.422 zmax=-20.7
+     block e=2 d= 4 blocks=  35 med=1.225 p95=1.412 max=1.413 zmax=-20.4
+     block e=3 d= 1 blocks=   1 med=0.000 p95=0.000 max=0.000 zmax=-27.2
+     block e=3 d= 2 blocks=  22 med=1.200 p95=1.376 max=1.384 zmax=-29.5
+     block e=3 d= 3 blocks=  35 med=1.245 p95=1.421 max=1.443 zmax=-20.3
+     block e=3 d= 4 blocks=  35 med=1.185 p95=1.408 max=1.454 zmax=-20.3
+     block e=2 d= 5 blocks=  35 med=1.214 p95=1.388 max=1.420 zmax=-20.3
+     block e=2 d= 6 blocks=  35 med=1.269 p95=1.376 max=1.397 zmax=-20.4
+     block e=3 d= 7 blocks=  35 med=1.210 p95=1.401 max=1.433 zmax=-20.3
+     block e=3 d= 8 blocks=  35 med=1.250 p95=1.470 max=1.471 zmax=-20.4
+  small2  q=2 PrE/Pmodel=0.825 NE=49401 MIDnull=[0.861,0.922] n=14
+     TOP1^2=0.791(-31.5) TOP1^3=0.520(-56.2) TOP2^2=0.829(-12.8) TOP2^3=0.780(-16.2) TOP3^2=0.886(-8.2) TOP3^3=0.913(-6.2) TOP4^2=0.913(-6.2) TOP4^3=0.892(-7.7)
+     BOT1^2=0.561(-31.3) BOT1^3=0.403(-42.6) BOT2^2=0.914(-5.9) BOT2^3=0.940(-4.1)
+     block e=2 d= 1 blocks=  12 med=1.000 p95=1.183 max=1.183 zmax=+2.6
+     block e=2 d= 2 blocks=   7 med=1.061 p95=1.131 max=1.131 zmax=-15.2
+     block e=2 d= 3 blocks=  34 med=1.108 p95=1.357 max=1.384 zmax=-15.8
+     block e=2 d= 4 blocks=  35 med=1.142 p95=1.346 max=1.349 zmax=-16.0
+     block e=3 d= 1 blocks=   5 med=1.000 p95=1.000 max=1.000 zmax=-3.1
+     block e=3 d= 2 blocks=  21 med=1.135 p95=1.242 max=1.251 zmax=-23.2
+     block e=3 d= 3 blocks=  35 med=1.127 p95=1.386 max=1.457 zmax=-15.5
+     block e=3 d= 4 blocks=  35 med=1.005 p95=1.351 max=1.443 zmax=-15.9
+     block e=2 d= 5 blocks=  35 med=1.133 p95=1.391 max=1.407 zmax=-16.0
+     block e=2 d= 6 blocks=  35 med=1.102 p95=1.340 max=1.380 zmax=-15.7
+     block e=3 d= 7 blocks=  35 med=1.044 p95=1.414 max=1.449 zmax=-16.0
+     block e=3 d= 8 blocks=  35 med=1.126 p95=1.366 max=1.389 zmax=-16.2
+  small3  q=3 PrE/Pmodel=0.817 NE=18456 MIDnull=[0.832,0.913] n=14
+     TOP1^2=0.891(-11.2) TOP1^3=0.665(-26.6) TOP2^2=0.755(-13.1) TOP2^3=0.828(-9.1) TOP3^2=0.869(-6.7) TOP3^3=0.870(-6.7) TOP4^2=0.887(-5.8) TOP4^3=0.874(-6.5)
+     BOT1^2=0.719(-16.6) BOT1^3=0.569(-22.1) BOT2^2=0.792(-9.5) BOT2^3=0.864(-6.6)
+     block e=2 d= 1 blocks=  17 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=   9 med=1.014 p95=1.358 max=1.358 zmax=-12.8
+     block e=2 d= 3 blocks=  33 med=0.920 p95=1.320 max=1.348 zmax=-6.5
+     block e=2 d= 4 blocks=  33 med=0.932 p95=1.309 max=1.395 zmax=-7.1
+     block e=3 d= 1 blocks=   8 med=1.000 p95=1.004 max=1.004 zmax=+0.1
+     block e=3 d= 2 blocks=  22 med=1.093 p95=1.393 max=1.448 zmax=-10.9
+     block e=3 d= 3 blocks=  33 med=0.923 p95=1.406 max=1.555 zmax=-7.9
+     block e=3 d= 4 blocks=  33 med=0.871 p95=1.399 max=1.439 zmax=-7.0
+     block e=2 d= 5 blocks=  33 med=0.879 p95=1.392 max=1.544 zmax=-6.5
+     block e=2 d= 6 blocks=  33 med=0.916 p95=1.348 max=1.390 zmax=-6.5
+     block e=3 d= 7 blocks=  33 med=1.020 p95=1.386 max=1.500 zmax=-6.7
+     block e=3 d= 8 blocks=  33 med=0.949 p95=1.307 max=1.339 zmax=-6.7
+  small4  q=4 PrE/Pmodel=0.817 NE=6979 MIDnull=[0.794,0.900] n=14
+     TOP1^2=0.932(-4.7) TOP1^3=0.764(-12.5) TOP2^2=0.737(-9.8) TOP2^3=0.790(-7.8) TOP3^2=0.831(-6.1) TOP3^3=0.856(-5.2) TOP4^2=0.894(-3.8) TOP4^3=0.873(-4.6)
+     BOT1^2=0.783(-9.6) BOT1^3=0.683(-11.4) BOT2^2=0.797(-7.0) BOT2^3=0.775(-7.7)
+     block e=2 d= 1 blocks=  23 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=   9 med=0.958 p95=1.110 max=1.110 zmax=-6.7
+     block e=2 d= 3 blocks=  26 med=0.871 p95=1.198 max=1.261 zmax=-4.2
+     block e=2 d= 4 blocks=  30 med=0.888 p95=1.298 max=1.494 zmax=-3.3
+     block e=3 d= 1 blocks=  11 med=1.000 p95=1.160 max=1.160 zmax=+1.9
+     block e=3 d= 2 blocks=  21 med=0.959 p95=1.190 max=1.250 zmax=-7.9
+     block e=3 d= 3 blocks=  30 med=0.874 p95=1.317 max=1.363 zmax=-4.7
+     block e=3 d= 4 blocks=  30 med=0.941 p95=1.322 max=1.530 zmax=-4.1
+     block e=2 d= 5 blocks=  30 med=0.867 p95=1.305 max=1.432 zmax=-4.0
+     block e=2 d= 6 blocks=  30 med=0.887 p95=1.321 max=1.322 zmax=-3.5
+     block e=3 d= 7 blocks=  30 med=0.999 p95=1.373 max=1.429 zmax=-3.6
+     block e=3 d= 8 blocks=  30 med=0.912 p95=1.289 max=1.515 zmax=-4.7
+  small5  q=5 PrE/Pmodel=0.801 NE=2589 MIDnull=[0.777,0.936] n=14
+     TOP1^2=0.941(-2.7) TOP1^3=0.799(-6.9) TOP2^2=0.737(-6.6) TOP2^3=0.853(-3.7) TOP3^2=0.809(-4.7) TOP3^3=0.785(-5.2) TOP4^2=0.936(-1.6) TOP4^3=0.894(-2.6)
+     BOT1^2=0.859(-4.3) BOT1^3=0.755(-6.0) BOT2^2=0.763(-5.9) BOT2^3=0.696(-7.4)
+     block e=2 d= 1 blocks=  25 med=1.000 p95=1.000 max=1.003 zmax=+0.0
+     block e=2 d= 2 blocks=   8 med=1.000 p95=1.126 max=1.126 zmax=-2.2
+     block e=2 d= 4 blocks=   1 med=0.897 p95=0.897 max=0.897 zmax=-0.6
+     block e=3 d= 1 blocks=  11 med=1.000 p95=1.000 max=1.000 zmax=-0.2
+     block e=3 d= 2 blocks=   6 med=0.969 p95=1.090 max=1.090 zmax=-3.3
+     block e=3 d= 4 blocks=   1 med=0.710 p95=0.710 max=0.710 zmax=-1.7
+     block e=2 d= 5 blocks=   1 med=0.867 p95=0.867 max=0.867 zmax=-0.8
+     block e=2 d= 6 blocks=   1 med=0.777 p95=0.777 max=0.777 zmax=-1.3
+     block e=3 d= 7 blocks=   1 med=0.568 p95=0.568 max=0.568 zmax=-2.4
+     block e=3 d= 8 blocks=   1 med=0.979 p95=0.979 max=0.979 zmax=-0.1
+  small6  q=6 PrE/Pmodel=0.828 NE=1015 MIDnull=[0.764,1.018] n=14
+     TOP1^2=0.978(-0.7) TOP1^3=0.819(-4.1) TOP2^2=0.708(-5.0) TOP2^3=0.928(-1.2) TOP3^2=0.903(-1.6) TOP3^3=0.872(-2.1) TOP4^2=1.018(+0.3) TOP4^3=0.870(-2.2)
+     BOT1^2=0.870(-2.5) BOT1^3=0.737(-4.4) BOT2^2=0.853(-2.5) BOT2^3=0.728(-4.5)
+     block e=2 d= 1 blocks=  15 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=   1 med=0.617 p95=0.617 max=0.617 zmax=-2.1
+     block e=3 d= 1 blocks=   6 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+  rand1   q=1 PrE/Pmodel=1.001 NE=159010 MIDnull=[0.815,0.841] n=14
+     TOP1^2=0.991(-1.6) TOP1^3=1.048(+6.4) TOP2^2=0.954(-5.2) TOP2^3=0.865(-14.8) TOP3^2=0.817(-19.7) TOP3^3=0.841(-17.1) TOP4^2=0.823(-19.1) TOP4^3=0.815(-19.9)
+     BOT1^2=0.866(-20.3) BOT1^3=0.895(-11.3) BOT2^2=0.739(-31.7) BOT2^3=0.657(-35.2)
+     block e=2 d= 1 blocks=   6 med=1.000 p95=1.030 max=1.030 zmax=+1.1
+     block e=2 d= 2 blocks=  10 med=1.071 p95=1.149 max=1.149 zmax=-34.1
+     block e=2 d= 3 blocks=  40 med=0.963 p95=1.273 max=1.288 zmax=-20.2
+     block e=2 d= 4 blocks=  40 med=1.032 p95=1.212 max=1.254 zmax=-18.7
+     block e=3 d= 1 blocks=   4 med=1.027 p95=1.108 max=1.108 zmax=+2.4
+     block e=3 d= 2 blocks=  22 med=1.042 p95=1.212 max=1.213 zmax=-28.0
+     block e=3 d= 3 blocks=  40 med=1.056 p95=1.307 max=1.323 zmax=-18.3
+     block e=3 d= 4 blocks=  40 med=1.009 p95=1.235 max=1.238 zmax=-18.6
+     block e=2 d= 5 blocks=  40 med=1.030 p95=1.237 max=1.313 zmax=-18.4
+     block e=2 d= 6 blocks=  40 med=1.005 p95=1.256 max=1.289 zmax=-18.9
+     block e=3 d= 7 blocks=  40 med=1.044 p95=1.245 max=1.264 zmax=-18.6
+     block e=3 d= 8 blocks=  40 med=1.048 p95=1.210 max=1.235 zmax=-18.2
+  rand2   q=2 PrE/Pmodel=0.990 NE=59324 MIDnull=[1.071,1.113] n=14
+     TOP1^3=1.118(+8.9) TOP2^2=1.119(+9.5) TOP2^3=1.060(+4.8) TOP3^2=1.113(+8.9) TOP3^3=1.113(+9.0) TOP4^2=1.098(+7.8) TOP4^3=1.071(+5.6)
+     BOT1^3=1.033(+2.6) BOT2^2=1.067(+6.0) BOT2^3=1.123(+9.3)
+     block e=2 d= 2 blocks=  14 med=1.122 p95=1.477 max=1.477 zmax=+4.6
+     block e=2 d= 3 blocks=  40 med=1.227 p95=1.390 max=1.437 zmax=-9.2
+     block e=2 d= 4 blocks=  40 med=1.164 p95=1.382 max=1.392 zmax=-6.2
+     block e=3 d= 1 blocks=   4 med=1.034 p95=1.069 max=1.069 zmax=+2.4
+     block e=3 d= 2 blocks=  29 med=1.178 p95=1.312 max=1.400 zmax=-9.5
+     block e=3 d= 3 blocks=  40 med=1.184 p95=1.380 max=1.435 zmax=-6.7
+     block e=3 d= 4 blocks=  40 med=1.094 p95=1.342 max=1.380 zmax=-5.3
+     block e=2 d= 5 blocks=  40 med=1.146 p95=1.359 max=1.389 zmax=-6.5
+     block e=2 d= 6 blocks=  40 med=1.138 p95=1.330 max=1.351 zmax=-4.7
+     block e=3 d= 7 blocks=  40 med=1.168 p95=1.365 max=1.366 zmax=-4.6
+     block e=3 d= 8 blocks=  40 med=1.151 p95=1.396 max=1.437 zmax=-5.6
+  rand3   q=3 PrE/Pmodel=0.986 NE=22291 MIDnull=[0.977,1.024] n=14
+     TOP1^2=1.013(+0.7) TOP1^3=1.087(+4.9) TOP2^2=1.035(+2.0) TOP2^3=0.988(-0.7) TOP3^2=1.005(+0.3) TOP3^3=1.024(+1.4) TOP4^2=1.001(+0.0) TOP4^3=1.004(+0.2)
+     BOT1^2=0.958(-2.7) BOT1^3=1.043(+2.4) BOT2^2=0.833(-9.6) BOT2^3=0.970(-1.6)
+     block e=2 d= 1 blocks=   6 med=1.000 p95=1.115 max=1.115 zmax=+1.2
+     block e=2 d= 2 blocks=  24 med=1.028 p95=1.271 max=1.323 zmax=-10.5
+     block e=2 d= 3 blocks=  40 med=1.060 p95=1.306 max=1.307 zmax=-5.2
+     block e=2 d= 4 blocks=  40 med=1.063 p95=1.345 max=1.363 zmax=-5.3
+     block e=3 d= 1 blocks=   8 med=1.032 p95=1.071 max=1.071 zmax=+1.1
+     block e=3 d= 2 blocks=  36 med=1.030 p95=1.399 max=1.408 zmax=-8.3
+     block e=3 d= 3 blocks=  40 med=1.034 p95=1.390 max=1.400 zmax=-5.2
+     block e=3 d= 4 blocks=  40 med=1.047 p95=1.349 max=1.369 zmax=-5.9
+     block e=2 d= 5 blocks=  40 med=1.053 p95=1.223 max=1.393 zmax=-6.0
+     block e=2 d= 6 blocks=  40 med=1.047 p95=1.266 max=1.266 zmax=-6.2
+     block e=3 d= 7 blocks=  40 med=1.080 p95=1.311 max=1.325 zmax=-6.7
+     block e=3 d= 8 blocks=  40 med=1.071 p95=1.270 max=1.394 zmax=-6.8
+  rand4   q=4 PrE/Pmodel=1.000 NE=8537 MIDnull=[0.906,1.048] n=14
+     TOP1^2=0.992(-0.4) TOP1^3=1.012(+0.6) TOP2^2=1.017(+0.7) TOP2^3=0.926(-3.0) TOP3^2=0.966(-1.3) TOP3^3=0.986(-0.6) TOP4^2=0.906(-3.7) TOP4^3=1.006(+0.2)
+     BOT1^2=0.890(-3.1) BOT1^3=1.011(+0.5) BOT2^2=0.920(-3.3) BOT2^3=1.011(+0.4)
+     block e=2 d= 1 blocks=  13 med=1.000 p95=1.207 max=1.207 zmax=-2.6
+     block e=2 d= 2 blocks=  23 med=1.078 p95=1.309 max=1.409 zmax=-6.7
+     block e=2 d= 3 blocks=  38 med=1.014 p95=1.340 max=1.395 zmax=-3.7
+     block e=2 d= 4 blocks=  38 med=0.938 p95=1.296 max=1.299 zmax=-3.8
+     block e=3 d= 1 blocks=  11 med=1.000 p95=1.371 max=1.371 zmax=+3.1
+     block e=3 d= 2 blocks=  29 med=1.018 p95=1.263 max=1.572 zmax=-7.2
+     block e=3 d= 3 blocks=  38 med=1.028 p95=1.330 max=1.367 zmax=-4.3
+     block e=3 d= 4 blocks=  38 med=1.037 p95=1.386 max=1.456 zmax=-3.4
+     block e=2 d= 5 blocks=  38 med=0.974 p95=1.261 max=1.454 zmax=-3.2
+     block e=2 d= 6 blocks=  38 med=0.952 p95=1.226 max=1.278 zmax=-3.5
+     block e=3 d= 7 blocks=  38 med=1.105 p95=1.370 max=1.421 zmax=-3.1
+     block e=3 d= 8 blocks=  38 med=1.025 p95=1.374 max=1.406 zmax=-3.0
+  rand5   q=5 PrE/Pmodel=0.936 NE=3026 MIDnull=[0.929,1.069] n=14
+     TOP1^2=1.024(+0.8) TOP1^3=1.068(+1.8) TOP2^2=1.026(+0.7) TOP2^3=1.027(+0.7) TOP3^2=1.027(+0.7) TOP3^3=0.997(-0.1) TOP4^2=1.006(+0.2) TOP4^3=1.015(+0.4)
+     BOT1^2=0.829(-4.5) BOT1^3=0.871(-3.4) BOT2^2=0.906(-2.4) BOT2^3=1.086(+2.2)
+     block e=2 d= 1 blocks=  13 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=   6 med=1.054 p95=1.123 max=1.123 zmax=-1.6
+     block e=3 d= 1 blocks=   9 med=1.000 p95=1.019 max=1.019 zmax=+0.1
+     block e=3 d= 2 blocks=   4 med=1.183 p95=1.194 max=1.194 zmax=+1.1
+  rand6   q=6 PrE/Pmodel=0.917 NE=1124 MIDnull=[0.957,1.145] n=14
+     TOP1^2=1.032(+0.5) TOP1^3=0.923(-1.3) TOP2^2=0.961(-0.7) TOP2^3=1.031(+0.5) TOP3^2=1.047(+0.8) TOP3^3=1.109(+1.9) TOP4^2=1.054(+0.9) TOP4^3=1.050(+0.9)
+     BOT1^2=0.995(-0.1) BOT1^3=0.985(-0.3) BOT2^2=0.950(-0.9) BOT2^3=1.104(+1.8)
+     block e=2 d= 1 blocks=   1 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 1 blocks=   2 med=1.030 p95=1.030 max=1.030 zmax=+0.2
+
+== run A, b=23 L=5 |I_b|=546240 l2=9 l3=14
+  small1  q=1 PrE/Pmodel=0.979 NE=201186 MIDnull=[0.665,0.741] n=15
+     TOP1^3=1.063(+21.9) TOP2^2=0.629(-42.2) TOP2^3=0.581(-53.7) TOP3^2=0.687(-36.8) TOP3^3=0.741(-30.7) TOP4^2=0.691(-36.4) TOP4^3=0.684(-37.1)
+     BOT1^2=0.360(-106.5) BOT1^3=0.000(-117.7) BOT2^2=0.682(-36.6) BOT2^3=0.683(-36.5)
+     block e=2 d= 2 blocks=  18 med=1.175 p95=1.322 max=1.322 zmax=-32.6
+     block e=2 d= 3 blocks=  46 med=1.078 p95=1.367 max=1.392 zmax=-21.5
+     block e=2 d= 4 blocks=  46 med=1.033 p95=1.311 max=1.356 zmax=-20.3
+     block e=3 d= 1 blocks=  18 med=1.000 p95=1.154 max=1.154 zmax=+8.6
+     block e=3 d= 2 blocks=   6 med=0.918 p95=1.136 max=1.136 zmax=-38.4
+     block e=3 d= 3 blocks=  46 med=1.184 p95=1.416 max=1.582 zmax=-23.3
+     block e=3 d= 4 blocks=  46 med=0.990 p95=1.342 max=1.413 zmax=-20.5
+     block e=2 d= 5 blocks=  46 med=1.078 p95=1.342 max=1.361 zmax=-20.7
+     block e=2 d= 6 blocks=  46 med=1.069 p95=1.322 max=1.436 zmax=-20.8
+     block e=3 d= 7 blocks=  46 med=1.058 p95=1.392 max=1.406 zmax=-20.4
+     block e=3 d= 8 blocks=  46 med=1.017 p95=1.402 max=1.504 zmax=-20.6
+  small2  q=2 PrE/Pmodel=0.980 NE=75788 MIDnull=[0.706,0.746] n=15
+     TOP1^3=1.013(+3.1) TOP2^2=0.667(-28.8) TOP2^3=0.675(-30.8) TOP3^2=0.727(-23.9) TOP3^3=0.734(-23.4) TOP4^2=0.718(-24.7) TOP4^3=0.734(-23.3)
+     BOT1^2=0.639(-44.6) BOT1^3=0.435(-49.4) BOT2^2=0.754(-21.1) BOT2^3=0.729(-23.2)
+     block e=2 d= 2 blocks=  19 med=0.696 p95=1.208 max=1.208 zmax=-17.8
+     block e=2 d= 3 blocks=  46 med=0.668 p95=1.254 max=1.315 zmax=-11.3
+     block e=2 d= 4 blocks=  46 med=0.622 p95=1.258 max=1.309 zmax=-12.3
+     block e=3 d= 1 blocks=  30 med=1.000 p95=1.000 max=1.163 zmax=+4.1
+     block e=3 d= 2 blocks=   8 med=0.992 p95=1.114 max=1.114 zmax=-22.2
+     block e=3 d= 3 blocks=  46 med=0.713 p95=1.255 max=1.413 zmax=-13.3
+     block e=3 d= 4 blocks=  46 med=0.648 p95=1.256 max=1.324 zmax=-12.3
+     block e=2 d= 5 blocks=  46 med=0.643 p95=1.223 max=1.276 zmax=-12.2
+     block e=2 d= 6 blocks=  46 med=0.609 p95=1.251 max=1.300 zmax=-12.2
+     block e=3 d= 7 blocks=  46 med=0.656 p95=1.268 max=1.395 zmax=-12.6
+     block e=3 d= 8 blocks=  46 med=0.615 p95=1.233 max=1.250 zmax=-12.0
+  small3  q=3 PrE/Pmodel=0.977 NE=28482 MIDnull=[0.743,0.798] n=15
+     TOP1^3=0.997(-0.5) TOP2^2=0.770(-14.3) TOP2^3=0.758(-16.4) TOP3^2=0.779(-13.8) TOP3^3=0.798(-12.7) TOP4^2=0.749(-15.7) TOP4^3=0.765(-14.7)
+     BOT1^2=0.700(-26.5) BOT1^3=0.520(-30.0) BOT2^2=0.745(-15.6) BOT2^3=0.743(-15.7)
+     block e=2 d= 2 blocks=  19 med=0.840 p95=1.164 max=1.164 zmax=-10.8
+     block e=2 d= 3 blocks=  45 med=0.746 p95=1.245 max=1.302 zmax=-6.9
+     block e=2 d= 4 blocks=  45 med=0.730 p95=1.155 max=1.286 zmax=-6.1
+     block e=3 d= 1 blocks=  39 med=1.000 p95=1.000 max=1.004 zmax=+0.1
+     block e=3 d= 2 blocks=  10 med=1.000 p95=1.043 max=1.043 zmax=-13.4
+     block e=3 d= 3 blocks=  45 med=0.785 p95=1.268 max=1.314 zmax=-6.9
+     block e=3 d= 4 blocks=  45 med=0.749 p95=1.062 max=1.241 zmax=-6.9
+     block e=2 d= 5 blocks=  45 med=0.757 p95=1.278 max=1.343 zmax=-5.8
+     block e=2 d= 6 blocks=  45 med=0.751 p95=1.089 max=1.202 zmax=-6.9
+     block e=3 d= 7 blocks=  45 med=0.751 p95=1.119 max=1.245 zmax=-7.3
+     block e=3 d= 8 blocks=  45 med=0.763 p95=1.091 max=1.189 zmax=-6.0
+  small4  q=4 PrE/Pmodel=0.977 NE=10747 MIDnull=[0.770,0.833] n=15
+     TOP1^3=1.000(+0.0) TOP2^2=0.788(-9.2) TOP2^3=0.755(-11.5) TOP3^2=0.788(-9.3) TOP3^3=0.833(-7.3) TOP4^2=0.774(-9.9) TOP4^3=0.798(-8.8)
+     BOT1^2=0.780(-13.6) BOT1^3=0.628(-16.2) BOT2^2=0.812(-8.0) BOT2^3=0.788(-9.1)
+     block e=2 d= 2 blocks=  17 med=0.866 p95=1.580 max=1.580 zmax=-6.5
+     block e=2 d= 3 blocks=  41 med=0.773 p95=1.045 max=1.202 zmax=-3.2
+     block e=2 d= 4 blocks=  40 med=0.808 p95=1.035 max=1.174 zmax=-4.1
+     block e=3 d= 1 blocks=  46 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 2 blocks=  12 med=0.992 p95=1.011 max=1.011 zmax=-8.1
+     block e=3 d= 3 blocks=  37 med=0.848 p95=1.119 max=1.241 zmax=-3.2
+     block e=3 d= 4 blocks=  40 med=0.822 p95=1.106 max=1.127 zmax=-3.4
+     block e=2 d= 5 blocks=  40 med=0.835 p95=1.197 max=1.215 zmax=-3.3
+     block e=2 d= 6 blocks=  40 med=0.795 p95=1.094 max=1.140 zmax=-3.9
+     block e=3 d= 7 blocks=  40 med=0.804 p95=1.034 max=1.037 zmax=-4.0
+     block e=3 d= 8 blocks=  40 med=0.768 p95=1.092 max=1.186 zmax=-3.3
+  small5  q=5 PrE/Pmodel=0.990 NE=4115 MIDnull=[0.827,0.931] n=15
+     TOP1^3=1.000(+0.0) TOP2^2=0.837(-4.9) TOP2^3=0.797(-6.5) TOP3^2=0.852(-4.4) TOP3^3=0.931(-2.1) TOP4^2=0.855(-4.3) TOP4^3=0.838(-4.9)
+     BOT1^2=0.785(-8.2) BOT1^3=0.722(-8.3) BOT2^2=0.861(-4.1) BOT2^3=0.859(-4.1)
+     block e=2 d= 2 blocks=  12 med=0.944 p95=1.160 max=1.160 zmax=-1.2
+     block e=3 d= 1 blocks=  45 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=3 d= 2 blocks=  11 med=1.000 p95=1.016 max=1.016 zmax=+0.1
+     block e=3 d= 3 blocks=   2 med=0.991 p95=0.991 max=0.991 zmax=-1.9
+  small6  q=6 PrE/Pmodel=1.025 NE=1612 MIDnull=[0.783,0.944] n=15
+     TOP1^3=1.000(+0.0) TOP2^2=0.850(-3.1) TOP2^3=0.864(-3.0) TOP3^2=0.910(-1.8) TOP3^3=0.944(-1.1) TOP4^2=0.925(-1.5) TOP4^3=0.872(-2.6)
+     BOT1^2=0.859(-3.7) BOT1^3=0.801(-4.1) BOT2^2=0.868(-2.7) BOT2^3=0.925(-1.5)
+     block e=2 d= 2 blocks=   3 med=0.897 p95=0.939 max=0.939 zmax=-0.8
+     block e=3 d= 1 blocks=  36 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 2 blocks=   7 med=1.000 p95=1.000 max=1.000 zmax=-0.2
+  rand1   q=1 PrE/Pmodel=1.004 NE=206186 MIDnull=[1.072,1.123] n=15
+     TOP1^2=1.157(+21.3) TOP2^2=1.130(+15.5) TOP2^3=1.212(+21.9) TOP3^2=1.101(+12.1) TOP3^3=1.094(+11.3) TOP4^2=1.095(+11.4) TOP4^3=1.091(+10.9)
+     BOT1^3=1.087(+10.5) BOT2^2=1.088(+10.3) BOT2^3=1.082(+9.6)
+     block e=2 d= 1 blocks=   3 med=1.001 p95=1.077 max=1.077 zmax=+5.7
+     block e=2 d= 2 blocks=  16 med=1.212 p95=1.503 max=1.503 zmax=-29.3
+     block e=2 d= 3 blocks=  46 med=1.203 p95=1.404 max=1.431 zmax=-20.7
+     block e=2 d= 4 blocks=  46 med=1.216 p95=1.367 max=1.399 zmax=-20.9
+     block e=3 d= 2 blocks=   3 med=1.136 p95=1.137 max=1.137 zmax=+8.5
+     block e=3 d= 3 blocks=  45 med=1.256 p95=1.379 max=1.412 zmax=-21.8
+     block e=3 d= 4 blocks=  46 med=1.208 p95=1.410 max=1.493 zmax=-20.9
+     block e=2 d= 5 blocks=  46 med=1.252 p95=1.379 max=1.476 zmax=-21.0
+     block e=2 d= 6 blocks=  46 med=1.238 p95=1.370 max=1.389 zmax=-21.2
+     block e=3 d= 7 blocks=  46 med=1.286 p95=1.412 max=1.499 zmax=-20.7
+     block e=3 d= 8 blocks=  46 med=1.250 p95=1.430 max=1.455 zmax=-20.6
+  rand2   q=2 PrE/Pmodel=0.989 NE=76446 MIDnull=[0.809,0.852] n=15
+     TOP1^2=0.909(-7.7) TOP1^3=1.070(+12.8) TOP2^2=0.798(-17.5) TOP2^3=0.755(-22.9) TOP3^2=0.809(-16.8) TOP3^3=0.824(-15.5) TOP4^2=0.821(-15.7) TOP4^3=0.827(-15.2)
+     BOT1^2=0.726(-34.1) BOT1^3=0.563(-38.5) BOT2^2=0.786(-18.4) BOT2^3=0.748(-21.6)
+     block e=2 d= 1 blocks=   4 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=  29 med=1.091 p95=1.311 max=1.336 zmax=-17.1
+     block e=2 d= 3 blocks=  46 med=0.958 p95=1.235 max=1.267 zmax=-14.9
+     block e=2 d= 4 blocks=  46 med=0.993 p95=1.272 max=1.371 zmax=-14.9
+     block e=3 d= 1 blocks=  18 med=1.000 p95=1.147 max=1.147 zmax=+4.3
+     block e=3 d= 2 blocks=  14 med=0.991 p95=1.146 max=1.146 zmax=-23.4
+     block e=3 d= 3 blocks=  45 med=0.957 p95=1.299 max=1.375 zmax=-13.9
+     block e=3 d= 4 blocks=  46 med=0.989 p95=1.290 max=1.310 zmax=-14.7
+     block e=2 d= 5 blocks=  46 med=0.965 p95=1.312 max=1.388 zmax=-14.9
+     block e=2 d= 6 blocks=  46 med=0.956 p95=1.244 max=1.357 zmax=-15.1
+     block e=3 d= 7 blocks=  46 med=1.012 p95=1.326 max=1.352 zmax=-14.9
+     block e=3 d= 8 blocks=  46 med=1.026 p95=1.289 max=1.363 zmax=-14.7
+  rand3   q=3 PrE/Pmodel=1.000 NE=29134 MIDnull=[1.077,1.129] n=15
+     TOP1^2=1.084(+5.3) TOP2^2=1.103(+6.5) TOP2^3=1.121(+7.7) TOP3^2=1.127(+8.0) TOP3^3=1.094(+5.9) TOP4^2=1.077(+4.9) TOP4^3=1.083(+5.3)
+     BOT1^3=1.097(+6.2) BOT2^2=1.124(+7.7) BOT2^3=1.139(+8.6)
+     block e=2 d= 1 blocks=   6 med=1.000 p95=1.022 max=1.022 zmax=+0.6
+     block e=2 d= 2 blocks=  32 med=1.146 p95=1.352 max=1.388 zmax=-9.3
+     block e=2 d= 3 blocks=  45 med=1.168 p95=1.383 max=1.471 zmax=-4.9
+     block e=2 d= 4 blocks=  45 med=1.132 p95=1.325 max=1.343 zmax=-5.2
+     block e=3 d= 2 blocks=  12 med=1.147 p95=1.281 max=1.281 zmax=+3.2
+     block e=3 d= 3 blocks=  45 med=1.158 p95=1.375 max=1.539 zmax=+5.3
+     block e=3 d= 4 blocks=  45 med=1.124 p95=1.402 max=1.431 zmax=-4.9
+     block e=2 d= 5 blocks=  45 med=1.163 p95=1.441 max=1.468 zmax=-5.2
+     block e=2 d= 6 blocks=  45 med=1.145 p95=1.414 max=1.467 zmax=-5.7
+     block e=3 d= 7 blocks=  45 med=1.165 p95=1.387 max=1.421 zmax=-5.6
+     block e=3 d= 8 blocks=  45 med=1.145 p95=1.395 max=1.536 zmax=-5.5
+  rand4   q=4 PrE/Pmodel=1.000 NE=10998 MIDnull=[1.024,1.120] n=15
+     TOP1^2=0.993(-0.3) TOP2^2=1.059(+2.6) TOP2^3=1.026(+1.1) TOP3^2=1.024(+1.1) TOP3^3=1.065(+2.9) TOP4^2=1.061(+2.7) TOP4^3=1.044(+1.9)
+     BOT1^2=1.125(+5.5) BOT1^3=1.148(+6.5) BOT2^2=1.083(+3.6) BOT2^3=1.073(+3.2)
+     block e=2 d= 1 blocks=   8 med=1.000 p95=1.000 max=1.000 zmax=-5.8
+     block e=2 d= 2 blocks=  30 med=1.105 p95=1.309 max=1.333 zmax=-6.2
+     block e=2 d= 3 blocks=  44 med=1.050 p95=1.274 max=1.442 zmax=+2.9
+     block e=2 d= 4 blocks=  44 med=1.106 p95=1.349 max=1.374 zmax=+2.4
+     block e=3 d= 2 blocks=  15 med=1.040 p95=1.199 max=1.199 zmax=-5.5
+     block e=3 d= 3 blocks=  42 med=1.108 p95=1.334 max=1.405 zmax=-3.1
+     block e=3 d= 4 blocks=  44 med=1.070 p95=1.299 max=1.311 zmax=-3.4
+     block e=2 d= 5 blocks=  44 med=1.123 p95=1.333 max=1.540 zmax=+3.5
+     block e=2 d= 6 blocks=  44 med=1.149 p95=1.393 max=1.496 zmax=+3.2
+     block e=3 d= 7 blocks=  44 med=1.124 p95=1.292 max=1.364 zmax=-2.3
+     block e=3 d= 8 blocks=  44 med=1.045 p95=1.305 max=1.391 zmax=+2.4
+  rand5   q=5 PrE/Pmodel=0.918 NE=3815 MIDnull=[0.954,1.134] n=15
+     TOP1^2=0.996(-0.1) TOP2^2=1.057(+1.6) TOP2^3=1.062(+1.8) TOP3^2=1.102(+3.0) TOP3^3=1.060(+1.7) TOP4^2=1.097(+2.8) TOP4^3=1.069(+2.0)
+     BOT1^2=0.782(-4.9) BOT1^3=0.919(-2.3) BOT2^2=0.976(-0.8) BOT2^3=0.944(-1.8)
+     block e=2 d= 1 blocks=  10 med=1.000 p95=1.000 max=1.000 zmax=-0.9
+     block e=2 d= 2 blocks=   5 med=0.987 p95=1.081 max=1.081 zmax=+0.5
+     block e=3 d= 2 blocks=  15 med=1.022 p95=1.352 max=1.352 zmax=+2.1
+  rand6   q=6 PrE/Pmodel=0.996 NE=1567 MIDnull=[0.953,1.126] n=15
+     TOP1^2=1.074(+1.3) TOP1^3=0.954(-0.8) TOP2^2=1.056(+1.1) TOP2^3=1.030(+0.6) TOP3^2=1.017(+0.4) TOP3^3=1.020(+0.4) TOP4^2=1.044(+0.9) TOP4^3=1.071(+1.4)
+     BOT1^2=0.958(-0.7) BOT1^3=1.076(+1.5) BOT2^2=1.020(+0.4) BOT2^3=1.026(+0.5)
+     block e=2 d= 1 blocks=   6 med=1.000 p95=1.035 max=1.035 zmax=+0.2
+     block e=3 d= 1 blocks=   6 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 2 blocks=   2 med=1.003 p95=1.003 max=1.003 zmax=+0.0
+
+== run A, b=24 L=5 |I_b|=1135124 l2=10 l3=14
+  small1  q=1 PrE/Pmodel=0.849 NE=362072 MIDnull=[0.336,0.424] n=16
+     TOP1^2=0.881(-67.1) TOP2^2=0.404(-96.8) TOP2^3=0.408(-88.9) TOP3^2=0.396(-90.8) TOP3^3=0.369(-93.8) TOP4^2=0.373(-93.3) TOP4^3=0.375(-92.9)
+     BOT1^2=0.474(-221.5) BOT1^3=0.000(-148.8) BOT2^2=0.481(-89.1) BOT2^3=0.302(-73.4)
+     block e=2 d= 1 blocks=  48 med=1.000 p95=1.000 max=1.000 zmax=-6.2
+     block e=2 d= 2 blocks=   3 med=0.975 p95=1.000 max=1.000 zmax=-33.1
+     block e=2 d= 3 blocks=  49 med=0.000 p95=0.913 max=1.023 zmax=-23.4
+     block e=2 d= 4 blocks=  81 med=0.000 p95=0.891 max=0.947 zmax=-17.3
+     block e=3 d= 2 blocks=  23 med=0.818 p95=0.890 max=0.930 zmax=-34.6
+     block e=3 d= 3 blocks=  81 med=0.000 p95=0.880 max=0.964 zmax=-18.0
+     block e=3 d= 4 blocks=  81 med=0.000 p95=0.876 max=0.959 zmax=-16.8
+     block e=2 d= 5 blocks=  81 med=0.000 p95=0.906 max=0.958 zmax=-16.9
+     block e=2 d= 6 blocks=  81 med=0.000 p95=0.891 max=0.924 zmax=-17.4
+     block e=3 d= 7 blocks=  81 med=0.000 p95=0.879 max=0.951 zmax=-17.6
+     block e=3 d= 8 blocks=  81 med=0.000 p95=0.871 max=0.947 zmax=-16.8
+  small2  q=2 PrE/Pmodel=0.869 NE=139408 MIDnull=[0.406,0.488] n=16
+     TOP1^2=1.000(+0.0) TOP2^2=0.515(-60.7) TOP2^3=0.523(-55.3) TOP3^2=0.454(-63.4) TOP3^3=0.444(-64.0) TOP4^2=0.467(-61.3) TOP4^3=0.459(-62.2)
+     BOT1^2=0.499(-115.2) BOT1^3=0.000(-81.4) BOT2^2=0.482(-64.3) BOT2^3=0.646(-49.9)
+     block e=2 d= 1 blocks=  80 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=   6 med=1.000 p95=1.142 max=1.142 zmax=-23.8
+     block e=2 d= 3 blocks=  51 med=0.493 p95=0.919 max=1.066 zmax=-17.7
+     block e=2 d= 4 blocks=  80 med=0.481 p95=0.742 max=0.779 zmax=-13.5
+     block e=3 d= 2 blocks=  25 med=0.508 p95=1.246 max=1.320 zmax=-19.0
+     block e=3 d= 3 blocks=  80 med=0.451 p95=0.729 max=0.774 zmax=-13.7
+     block e=3 d= 4 blocks=  80 med=0.464 p95=0.702 max=0.774 zmax=-13.7
+     block e=2 d= 5 blocks=  80 med=0.479 p95=0.719 max=0.748 zmax=-13.7
+     block e=2 d= 6 blocks=  80 med=0.476 p95=0.691 max=0.738 zmax=-13.5
+     block e=3 d= 7 blocks=  80 med=0.474 p95=0.696 max=0.818 zmax=-13.5
+     block e=3 d= 8 blocks=  80 med=0.474 p95=0.691 max=0.734 zmax=-13.9
+  small3  q=3 PrE/Pmodel=0.872 NE=52670 MIDnull=[0.634,0.738] n=16
+     TOP1^2=1.000(+0.0) TOP2^2=0.705(-26.6) TOP2^3=0.745(-21.3) TOP3^2=0.702(-24.9) TOP3^3=0.679(-26.7) TOP4^2=0.666(-27.7) TOP4^3=0.682(-26.4)
+     BOT1^2=0.493(-68.8) BOT1^3=0.751(-16.9) BOT2^2=0.675(-27.8) BOT2^3=0.768(-22.3)
+     block e=2 d= 1 blocks=  80 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=  10 med=1.000 p95=1.577 max=1.577 zmax=+4.5
+     block e=2 d= 3 blocks=  50 med=0.726 p95=1.173 max=1.477 zmax=-12.0
+     block e=2 d= 4 blocks=  80 med=0.700 p95=0.968 max=1.022 zmax=-9.2
+     block e=3 d= 2 blocks=  25 med=0.832 p95=1.200 max=1.287 zmax=-13.5
+     block e=3 d= 3 blocks=  79 med=0.715 p95=1.052 max=1.150 zmax=-10.2
+     block e=3 d= 4 blocks=  79 med=0.685 p95=0.937 max=1.025 zmax=-8.8
+     block e=2 d= 5 blocks=  79 med=0.706 p95=0.947 max=0.983 zmax=-9.2
+     block e=2 d= 6 blocks=  79 med=0.701 p95=1.002 max=1.075 zmax=-8.1
+     block e=3 d= 7 blocks=  79 med=0.710 p95=0.970 max=1.235 zmax=-9.9
+     block e=3 d= 8 blocks=  79 med=0.689 p95=0.981 max=1.159 zmax=-8.7
+  small4  q=4 PrE/Pmodel=0.868 NE=19756 MIDnull=[0.698,0.781] n=16
+     TOP1^2=1.000(+0.0) TOP1^3=0.761(-3.3) TOP2^2=0.794(-12.9) TOP2^3=0.823(-10.3) TOP3^2=0.766(-13.7) TOP3^3=0.768(-13.4) TOP4^2=0.755(-14.2) TOP4^3=0.750(-14.5)
+     BOT1^2=0.779(-22.1) BOT1^3=0.749(-10.3) BOT2^2=0.571(-25.3) BOT2^3=0.831(-10.3)
+     block e=2 d= 1 blocks=  80 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  14 med=1.000 p95=1.332 max=1.332 zmax=+4.7
+     block e=2 d= 3 blocks=  48 med=0.827 p95=1.235 max=1.280 zmax=-7.2
+     block e=2 d= 4 blocks=  70 med=0.780 p95=1.087 max=1.148 zmax=-4.5
+     block e=3 d= 1 blocks=   2 med=1.374 p95=1.374 max=1.374 zmax=+2.9
+     block e=3 d= 2 blocks=  28 med=0.919 p95=1.070 max=1.080 zmax=-6.9
+     block e=3 d= 3 blocks=  68 med=0.798 p95=1.186 max=1.217 zmax=-5.0
+     block e=3 d= 4 blocks=  70 med=0.756 p95=1.020 max=1.138 zmax=-4.4
+     block e=2 d= 5 blocks=  70 med=0.732 p95=1.028 max=1.283 zmax=-4.5
+     block e=2 d= 6 blocks=  70 med=0.762 p95=1.004 max=1.178 zmax=-4.1
+     block e=3 d= 7 blocks=  69 med=0.744 p95=1.071 max=1.186 zmax=-4.6
+     block e=3 d= 8 blocks=  71 med=0.818 p95=1.046 max=1.173 zmax=-4.2
+  small5  q=5 PrE/Pmodel=0.878 NE=7541 MIDnull=[0.774,0.881] n=16
+     TOP1^2=1.000(+0.0) TOP1^3=0.797(-5.6) TOP2^2=0.886(-4.9) TOP2^3=0.844(-6.3) TOP3^2=0.838(-6.5) TOP3^3=0.830(-6.8) TOP4^2=0.821(-7.1) TOP4^3=0.843(-6.2)
+     BOT1^2=0.781(-13.5) BOT1^3=0.686(-9.7) BOT2^2=0.587(-15.6) BOT2^3=0.917(-3.5)
+     block e=2 d= 1 blocks=  79 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  18 med=1.000 p95=1.183 max=1.183 zmax=+1.3
+     block e=2 d= 3 blocks=  25 med=0.899 p95=1.156 max=1.203 zmax=-3.3
+     block e=2 d= 4 blocks=   2 med=0.746 p95=0.746 max=0.746 zmax=-3.1
+     block e=3 d= 1 blocks=   6 med=1.000 p95=1.086 max=1.086 zmax=+0.8
+     block e=3 d= 2 blocks=  22 med=0.980 p95=1.117 max=1.325 zmax=-4.6
+     block e=3 d= 3 blocks=   1 med=0.692 p95=0.692 max=0.692 zmax=-1.8
+     block e=3 d= 4 blocks=   2 med=0.791 p95=0.791 max=0.791 zmax=-3.2
+     block e=2 d= 5 blocks=   2 med=0.855 p95=0.855 max=0.855 zmax=-2.8
+     block e=2 d= 6 blocks=   2 med=0.620 p95=0.620 max=0.620 zmax=-3.5
+     block e=3 d= 7 blocks=   2 med=0.732 p95=0.732 max=0.732 zmax=-2.6
+     block e=3 d= 8 blocks=   2 med=0.456 p95=0.456 max=0.456 zmax=-3.4
+  small6  q=6 PrE/Pmodel=0.862 NE=2796 MIDnull=[0.828,0.930] n=16
+     TOP1^2=1.000(+0.0) TOP1^3=0.791(-4.7) TOP2^2=0.919(-2.3) TOP2^3=0.867(-3.5) TOP3^2=0.882(-3.1) TOP3^3=0.828(-4.6) TOP4^2=0.828(-4.6) TOP4^3=0.855(-3.8)
+     BOT1^2=0.786(-8.0) BOT1^3=0.704(-5.5) BOT2^2=0.839(-4.4) BOT2^3=0.930(-1.9)
+     block e=2 d= 1 blocks=  50 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  11 med=1.000 p95=1.000 max=1.000 zmax=-0.1
+     block e=3 d= 1 blocks=   7 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=3 d= 2 blocks=   8 med=1.000 p95=1.036 max=1.036 zmax=+0.2
+  rand1   q=1 PrE/Pmodel=0.985 NE=419970 MIDnull=[1.106,1.185] n=16
+     TOP1^3=1.190(+28.7) TOP2^2=1.243(+28.9) TOP2^3=1.180(+30.8) TOP3^2=1.112(+18.6) TOP3^3=1.144(+24.1) TOP4^2=1.173(+28.8) TOP4^3=1.179(+29.8)
+     BOT1^3=1.083(+13.8) BOT2^2=1.256(+24.6) BOT2^3=1.091(+15.2)
+     block e=2 d= 2 blocks=   3 med=1.000 p95=1.140 max=1.140 zmax=+9.6
+     block e=2 d= 3 blocks=  45 med=1.212 p95=1.377 max=1.625 zmax=-26.2
+     block e=2 d= 4 blocks=  83 med=1.285 p95=1.516 max=1.622 zmax=-23.5
+     block e=3 d= 1 blocks=   4 med=1.000 p95=1.227 max=1.227 zmax=+7.5
+     block e=3 d= 2 blocks=  21 med=1.241 p95=1.332 max=1.394 zmax=-30.0
+     block e=3 d= 3 blocks=  83 med=1.277 p95=1.473 max=1.558 zmax=-23.7
+     block e=3 d= 4 blocks=  83 med=1.290 p95=1.473 max=1.545 zmax=-23.3
+     block e=2 d= 5 blocks=  83 med=1.264 p95=1.460 max=1.537 zmax=-23.2
+     block e=2 d= 6 blocks=  83 med=1.275 p95=1.491 max=1.545 zmax=-23.2
+     block e=3 d= 7 blocks=  83 med=1.259 p95=1.494 max=1.606 zmax=-24.1
+     block e=3 d= 8 blocks=  83 med=1.283 p95=1.469 max=1.630 zmax=-23.1
+  rand2   q=2 PrE/Pmodel=0.846 NE=135699 MIDnull=[0.672,0.922] n=16
+     TOP1^2=0.875(-37.9) TOP1^3=1.286(+23.9) TOP2^2=0.786(-25.3) TOP2^3=0.766(-26.5) TOP3^2=0.686(-35.7) TOP3^3=0.726(-31.0) TOP4^2=0.724(-31.3) TOP4^3=0.734(-30.1)
+     BOT1^2=0.483(-117.2) BOT1^3=0.553(-50.6) BOT2^2=0.605(-46.6) BOT2^3=0.558(-43.4)
+     block e=2 d= 1 blocks=  48 med=1.000 p95=1.000 max=1.000 zmax=-3.8
+     block e=2 d= 2 blocks=   8 med=1.000 p95=1.117 max=1.117 zmax=-18.6
+     block e=2 d= 3 blocks=  78 med=0.832 p95=1.419 max=1.651 zmax=-17.5
+     block e=2 d= 4 blocks=  81 med=0.655 p95=1.108 max=1.253 zmax=-13.7
+     block e=3 d= 1 blocks=   5 med=1.000 p95=1.066 max=1.066 zmax=-3.3
+     block e=3 d= 2 blocks=  42 med=0.858 p95=1.240 max=1.299 zmax=-19.3
+     block e=3 d= 3 blocks=  81 med=0.668 p95=1.122 max=1.164 zmax=-13.4
+     block e=3 d= 4 blocks=  81 med=0.694 p95=1.045 max=1.181 zmax=-13.7
+     block e=2 d= 5 blocks=  81 med=0.698 p95=1.078 max=1.239 zmax=-13.7
+     block e=2 d= 6 blocks=  81 med=0.693 p95=1.032 max=1.155 zmax=-13.6
+     block e=3 d= 7 blocks=  81 med=0.662 p95=1.035 max=1.137 zmax=-13.8
+     block e=3 d= 8 blocks=  81 med=0.688 p95=1.064 max=1.150 zmax=-13.4
+  rand3   q=3 PrE/Pmodel=0.830 NE=50141 MIDnull=[0.848,1.015] n=16
+     TOP1^3=1.024(+1.9) TOP2^2=1.025(+2.1) TOP2^3=0.972(-2.2) TOP3^2=0.986(-1.1) TOP3^3=0.977(-1.9) TOP4^2=1.014(+1.1) TOP4^3=0.985(-1.3)
+     BOT1^2=0.668(-43.9) BOT1^3=0.668(-43.9) BOT2^2=0.561(-42.7) BOT2^3=1.396(+22.7)
+     block e=2 d= 2 blocks=  16 med=1.000 p95=1.168 max=1.168 zmax=-3.3
+     block e=2 d= 3 blocks=  80 med=1.065 p95=1.264 max=1.305 zmax=-6.8
+     block e=2 d= 4 blocks=  83 med=1.025 p95=1.263 max=1.389 zmax=+3.5
+     block e=3 d= 1 blocks=  12 med=1.000 p95=1.037 max=1.037 zmax=-2.1
+     block e=3 d= 2 blocks=  51 med=1.018 p95=1.328 max=1.476 zmax=-10.9
+     block e=3 d= 3 blocks=  83 med=1.013 p95=1.249 max=1.420 zmax=-4.8
+     block e=3 d= 4 blocks=  83 med=0.992 p95=1.231 max=1.271 zmax=-4.1
+     block e=2 d= 5 blocks=  83 med=1.006 p95=1.196 max=1.421 zmax=-3.8
+     block e=2 d= 6 blocks=  83 med=1.006 p95=1.183 max=1.266 zmax=-6.8
+     block e=3 d= 7 blocks=  83 med=1.010 p95=1.211 max=1.290 zmax=-3.3
+     block e=3 d= 8 blocks=  83 med=1.046 p95=1.223 max=1.284 zmax=-2.9
+  rand4   q=4 PrE/Pmodel=0.953 NE=21685 MIDnull=[1.156,1.206] n=16
+     TOP1^3=1.191(+11.7) TOP2^2=1.190(+10.8) TOP2^3=1.184(+11.2) TOP3^2=1.158(+9.6) TOP3^3=1.205(+12.5) TOP4^2=1.173(+10.5) TOP4^3=1.156(+9.4)
+     BOT1^3=1.088(+3.8) BOT2^2=1.063(+2.6) BOT2^3=1.227(+12.0)
+     block e=2 d= 2 blocks=  15 med=1.000 p95=1.237 max=1.237 zmax=+2.3
+     block e=2 d= 3 blocks=  50 med=1.180 p95=1.377 max=1.462 zmax=+3.7
+     block e=2 d= 4 blocks=  81 med=1.191 p95=1.561 max=1.709 zmax=+4.4
+     block e=3 d= 1 blocks=  16 med=1.000 p95=1.362 max=1.362 zmax=+3.8
+     block e=3 d= 2 blocks=  42 med=1.245 p95=1.528 max=1.642 zmax=-6.6
+     block e=3 d= 3 blocks=  80 med=1.205 p95=1.604 max=1.786 zmax=+4.9
+     block e=3 d= 4 blocks=  81 med=1.164 p95=1.448 max=1.773 zmax=+4.4
+     block e=2 d= 5 blocks=  81 med=1.203 p95=1.556 max=1.775 zmax=+4.6
+     block e=2 d= 6 blocks=  81 med=1.240 p95=1.553 max=1.755 zmax=+4.7
+     block e=3 d= 7 blocks=  81 med=1.196 p95=1.541 max=1.761 zmax=+5.0
+     block e=3 d= 8 blocks=  81 med=1.204 p95=1.557 max=1.846 zmax=+5.3
+  rand5   q=5 PrE/Pmodel=0.992 NE=8518 MIDnull=[0.983,1.070] n=16
+     TOP1^2=1.074(+4.4) TOP1^3=1.008(+0.3) TOP2^2=0.873(-5.4) TOP2^3=1.021(+0.9) TOP3^2=1.061(+2.6) TOP3^3=1.046(+1.9) TOP4^2=1.002(+0.1) TOP4^3=1.012(+0.5)
+     BOT1^3=1.250(+8.2) BOT2^2=0.944(-2.1) BOT2^3=0.934(-3.4)
+     block e=2 d= 1 blocks=  33 med=1.000 p95=1.000 max=1.000 zmax=-0.3
+     block e=2 d= 2 blocks=  16 med=1.000 p95=1.112 max=1.112 zmax=-6.3
+     block e=2 d= 3 blocks=  18 med=1.119 p95=1.423 max=1.423 zmax=+2.4
+     block e=2 d= 4 blocks=   4 med=0.758 p95=0.769 max=0.769 zmax=-2.3
+     block e=3 d= 1 blocks=  11 med=1.000 p95=1.295 max=1.295 zmax=+2.0
+     block e=3 d= 2 blocks=  29 med=1.047 p95=1.469 max=1.796 zmax=+5.6
+     block e=3 d= 3 blocks=   5 med=0.781 p95=1.027 max=1.027 zmax=-3.2
+     block e=3 d= 4 blocks=   3 med=0.781 p95=0.882 max=0.882 zmax=-1.3
+     block e=2 d= 5 blocks=   3 med=0.814 p95=1.004 max=1.004 zmax=-1.4
+     block e=2 d= 6 blocks=   3 med=0.637 p95=1.013 max=1.013 zmax=-2.7
+     block e=3 d= 7 blocks=   3 med=0.853 p95=0.874 max=0.874 zmax=-2.5
+     block e=3 d= 8 blocks=   3 med=0.628 p95=0.775 max=0.775 zmax=-2.5
+  rand6   q=6 PrE/Pmodel=0.859 NE=2787 MIDnull=[0.770,0.983] n=16
+     TOP1^2=1.000(+0.0) TOP1^3=1.014(+0.3) TOP2^2=0.781(-5.9) TOP2^3=0.860(-3.7) TOP3^2=0.915(-2.2) TOP3^3=0.915(-2.2) TOP4^2=0.895(-2.8) TOP4^3=0.907(-2.4)
+     BOT1^2=0.470(-16.2) BOT1^3=0.868(-3.2) BOT2^2=0.690(-7.2) BOT2^3=1.036(+1.1)
+     block e=2 d= 1 blocks=  56 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=  10 med=1.000 p95=1.123 max=1.123 zmax=+0.7
+     block e=3 d= 1 blocks=  10 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+
+== run A, b=25 L=5 |I_b|=6425828 l2=10 l3=15
+  small1  q=1 PrE/Pmodel=0.971 NE=2341781 MIDnull=[0.905,0.989] n=17
+     TOP1^3=1.081(+57.3) TOP2^2=0.970(-11.8) TOP2^3=0.972(-11.2) TOP3^2=0.965(-13.6) TOP3^3=0.956(-17.1) TOP4^2=0.963(-14.3) TOP4^3=0.964(-13.8)
+     BOT1^2=0.500(-271.5) BOT1^3=0.000(-383.9) BOT2^2=1.032(+13.3) BOT2^3=0.979(-7.0)
+     block e=2 d= 2 blocks=  40 med=1.080 p95=1.297 max=1.380 zmax=-45.6
+     block e=2 d= 3 blocks= 396 med=1.261 p95=1.363 max=1.434 zmax=-26.4
+     block e=2 d= 4 blocks= 410 med=1.207 p95=1.349 max=1.407 zmax=-23.6
+     block e=3 d= 1 blocks=  55 med=1.000 p95=1.000 max=1.165 zmax=+9.2
+     block e=3 d= 2 blocks=  37 med=1.077 p95=1.235 max=1.281 zmax=-49.5
+     block e=3 d= 3 blocks= 365 med=1.256 p95=1.362 max=1.454 zmax=-33.7
+     block e=3 d= 4 blocks= 410 med=1.210 p95=1.352 max=1.497 zmax=-23.7
+     block e=2 d= 5 blocks= 410 med=1.213 p95=1.340 max=1.382 zmax=-23.6
+     block e=2 d= 6 blocks= 410 med=1.211 p95=1.341 max=1.458 zmax=-23.1
+     block e=3 d= 8 blocks= 410 med=1.222 p95=1.342 max=1.450 zmax=-23.6
+     block e=3 d= 9 blocks= 410 med=1.210 p95=1.342 max=1.411 zmax=-23.4
+  small2  q=2 PrE/Pmodel=0.971 NE=880320 MIDnull=[0.970,1.013] n=17
+     TOP1^2=1.390(+32.3) TOP1^3=1.073(+35.6) TOP2^2=1.001(+0.4) TOP2^3=0.977(-6.8) TOP3^2=0.988(-3.4) TOP3^3=0.987(-3.7) TOP4^2=1.003(+0.9) TOP4^3=0.996(-1.2)
+     BOT1^2=0.502(-142.4) BOT1^3=0.527(-135.2) BOT2^2=1.038(+11.0) BOT2^3=1.004(+1.1)
+     block e=2 d= 1 blocks=   4 med=1.000 p95=1.815 max=1.815 zmax=+26.8
+     block e=2 d= 2 blocks=  52 med=1.048 p95=1.256 max=1.450 zmax=-22.8
+     block e=2 d= 3 blocks= 394 med=1.197 p95=1.417 max=1.510 zmax=-21.0
+     block e=2 d= 4 blocks= 405 med=1.176 p95=1.394 max=1.509 zmax=-18.8
+     block e=3 d= 1 blocks=  92 med=1.000 p95=1.000 max=1.113 zmax=+3.2
+     block e=3 d= 2 blocks=  52 med=1.042 p95=1.214 max=1.247 zmax=-30.6
+     block e=3 d= 3 blocks= 370 med=1.212 p95=1.413 max=1.867 zmax=-21.7
+     block e=3 d= 4 blocks= 406 med=1.180 p95=1.367 max=1.477 zmax=-18.5
+     block e=2 d= 5 blocks= 405 med=1.177 p95=1.374 max=1.524 zmax=-18.5
+     block e=2 d= 6 blocks= 405 med=1.191 p95=1.381 max=1.505 zmax=-18.6
+     block e=3 d= 8 blocks= 405 med=1.191 p95=1.375 max=1.479 zmax=-18.2
+     block e=3 d= 9 blocks= 405 med=1.187 p95=1.360 max=1.444 zmax=-18.5
+  small3  q=3 PrE/Pmodel=0.972 NE=331294 MIDnull=[0.959,1.004] n=17
+     TOP1^2=1.040(+7.1) TOP1^3=1.066(+21.4) TOP2^2=0.986(-2.9) TOP2^3=0.914(-18.2) TOP3^2=0.987(-2.8) TOP3^3=0.991(-1.8) TOP4^2=0.990(-2.0) TOP4^3=0.993(-1.5)
+     BOT1^2=0.504(-82.9) BOT1^3=0.685(-64.5) BOT2^2=1.004(+0.8) BOT2^3=1.006(+1.2)
+     block e=2 d= 1 blocks=  30 med=1.000 p95=1.000 max=1.000 zmax=+0.0
+     block e=2 d= 2 blocks=  66 med=1.007 p95=1.190 max=1.376 zmax=-15.4
+     block e=2 d= 3 blocks= 393 med=1.090 p95=1.474 max=2.340 zmax=-12.4
+     block e=2 d= 4 blocks= 402 med=1.075 p95=1.397 max=1.547 zmax=-8.3
+     block e=3 d= 1 blocks= 119 med=1.000 p95=1.000 max=1.066 zmax=+1.0
+     block e=3 d= 2 blocks=  65 med=1.008 p95=1.233 max=1.426 zmax=-17.8
+     block e=3 d= 3 blocks= 370 med=1.149 p95=1.481 max=3.080 zmax=-16.2
+     block e=3 d= 4 blocks= 402 med=1.080 p95=1.389 max=1.580 zmax=-8.8
+     block e=2 d= 5 blocks= 401 med=1.090 p95=1.417 max=1.526 zmax=-7.8
+     block e=2 d= 6 blocks= 401 med=1.098 p95=1.428 max=1.558 zmax=-8.1
+     block e=3 d= 8 blocks= 402 med=1.090 p95=1.416 max=1.547 zmax=-8.4
+     block e=3 d= 9 blocks= 401 med=1.103 p95=1.412 max=1.536 zmax=-7.9
+  small4  q=4 PrE/Pmodel=0.972 NE=124759 MIDnull=[0.936,0.980] n=17
+     TOP1^2=1.015(+2.1) TOP1^3=1.039(+8.4) TOP2^2=0.955(-6.4) TOP2^3=0.921(-11.5) TOP3^2=0.961(-5.5) TOP3^3=0.969(-4.4) TOP4^2=0.951(-7.0) TOP4^3=0.959(-5.9)
+     BOT1^2=0.761(-34.1) BOT1^3=0.780(-31.4) BOT2^2=0.982(-2.5) BOT2^3=0.995(-0.7)
+     block e=2 d= 1 blocks=  57 med=1.000 p95=1.000 max=1.033 zmax=+0.5
+     block e=2 d= 2 blocks=  79 med=1.000 p95=1.229 max=1.446 zmax=-8.7
+     block e=2 d= 3 blocks= 357 med=1.018 p95=1.457 max=1.738 zmax=-8.8
+     block e=2 d= 4 blocks= 390 med=0.993 p95=1.396 max=1.544 zmax=-6.5
+     block e=3 d= 1 blocks= 143 med=1.000 p95=1.000 max=1.000 zmax=-1.0
+     block e=3 d= 2 blocks=  78 med=1.000 p95=1.212 max=1.446 zmax=-10.6
+     block e=3 d= 3 blocks= 355 med=1.061 p95=1.449 max=1.854 zmax=-9.2
+     block e=3 d= 4 blocks= 389 med=1.018 p95=1.388 max=1.623 zmax=-7.0
+     block e=2 d= 5 blocks= 390 med=1.029 p95=1.416 max=1.631 zmax=-6.2
+     block e=2 d= 6 blocks= 390 med=1.023 p95=1.427 max=1.704 zmax=-5.9
+     block e=3 d= 8 blocks= 389 med=1.024 p95=1.403 max=1.603 zmax=-6.4
+     block e=3 d= 9 blocks= 390 med=1.022 p95=1.408 max=1.625 zmax=-6.4
+  small5  q=5 PrE/Pmodel=0.974 NE=47131 MIDnull=[0.931,0.990] n=17
+     TOP1^2=1.072(+7.4) TOP1^3=1.057(+8.1) TOP2^2=0.943(-5.6) TOP2^3=0.945(-5.5) TOP3^2=0.962(-3.7) TOP3^3=0.972(-2.8) TOP4^2=0.961(-3.8) TOP4^3=0.966(-3.3)
+     BOT1^2=0.767(-20.3) BOT1^3=0.793(-18.0) BOT2^2=0.977(-2.2) BOT2^3=0.990(-1.0)
+     block e=2 d= 1 blocks=  80 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  82 med=1.000 p95=1.162 max=1.306 zmax=+1.8
+     block e=2 d= 3 blocks=  84 med=0.841 p95=1.250 max=1.429 zmax=-5.8
+     block e=2 d= 4 blocks=  44 med=0.745 p95=0.957 max=1.091 zmax=-3.0
+     block e=3 d= 1 blocks= 162 med=1.000 p95=1.000 max=1.000 zmax=-0.5
+     block e=3 d= 2 blocks=  89 med=1.000 p95=1.193 max=1.438 zmax=-6.6
+     block e=3 d= 3 blocks=  75 med=0.856 p95=1.263 max=1.512 zmax=-5.7
+     block e=3 d= 4 blocks=  42 med=0.714 p95=0.955 max=1.001 zmax=-3.7
+     block e=2 d= 5 blocks=  43 med=0.716 p95=1.006 max=1.165 zmax=-3.5
+     block e=2 d= 6 blocks=  43 med=0.710 p95=0.974 max=1.019 zmax=-4.1
+     block e=3 d= 8 blocks=  42 med=0.757 p95=0.998 max=1.051 zmax=-3.8
+     block e=3 d= 9 blocks=  44 med=0.730 p95=0.970 max=1.078 zmax=-3.3
+  small6  q=6 PrE/Pmodel=0.981 NE=17907 MIDnull=[0.930,0.995] n=17
+     TOP1^2=1.059(+4.2) TOP1^3=1.036(+3.3) TOP2^2=0.928(-4.7) TOP2^3=0.962(-2.6) TOP3^2=0.963(-2.5) TOP3^3=0.965(-2.3) TOP4^2=0.956(-2.9) TOP4^3=0.964(-2.4)
+     BOT1^2=0.849(-9.9) BOT1^3=0.824(-10.6) BOT2^2=0.990(-0.7) BOT2^3=0.975(-1.6)
+     block e=2 d= 1 blocks=  96 med=1.000 p95=1.000 max=1.000 zmax=-0.3
+     block e=2 d= 2 blocks=  74 med=1.000 p95=1.018 max=1.107 zmax=+0.7
+     block e=3 d= 1 blocks= 168 med=1.000 p95=1.000 max=1.000 zmax=-0.5
+     block e=3 d= 2 blocks=  79 med=1.000 p95=1.077 max=1.110 zmax=+0.7
+     block e=3 d= 3 blocks=   5 med=0.963 p95=1.076 max=1.076 zmax=-2.2
+  rand1   q=1 PrE/Pmodel=1.007 NE=2430094 MIDnull=[0.955,0.975] n=17
+     TOP1^2=0.998(-0.8) TOP1^3=0.973(-8.7) TOP2^2=0.990(-4.0) TOP2^3=0.999(-0.5) TOP3^2=0.970(-12.0) TOP3^3=0.975(-9.7) TOP4^2=0.959(-16.1) TOP4^3=0.963(-14.6)
+     BOT1^2=1.047(+26.1) BOT1^3=1.049(+19.3) BOT2^2=1.003(+1.4) BOT2^3=0.910(-31.9)
+     block e=2 d= 1 blocks=  16 med=1.000 p95=1.069 max=1.069 zmax=+4.3
+     block e=2 d= 2 blocks=  39 med=1.022 p95=1.192 max=1.236 zmax=-44.0
+     block e=2 d= 3 blocks= 399 med=1.145 p95=1.243 max=1.305 zmax=-23.6
+     block e=2 d= 4 blocks= 412 med=1.095 p95=1.218 max=1.295 zmax=-21.3
+     block e=3 d= 1 blocks=  12 med=1.000 p95=1.036 max=1.036 zmax=+2.2
+     block e=3 d= 2 blocks=  43 med=1.033 p95=1.166 max=1.263 zmax=-43.1
+     block e=3 d= 3 blocks= 364 med=1.142 p95=1.227 max=1.390 zmax=-28.0
+     block e=3 d= 4 blocks= 412 med=1.099 p95=1.226 max=1.280 zmax=-21.4
+     block e=2 d= 5 blocks= 412 med=1.100 p95=1.218 max=1.281 zmax=-21.1
+     block e=2 d= 6 blocks= 412 med=1.100 p95=1.212 max=1.279 zmax=-21.1
+     block e=3 d= 8 blocks= 412 med=1.095 p95=1.209 max=1.330 zmax=-21.6
+     block e=3 d= 9 blocks= 412 med=1.097 p95=1.214 max=1.290 zmax=-21.7
+  rand2   q=2 PrE/Pmodel=1.014 NE=919392 MIDnull=[0.897,0.936] n=17
+     TOP1^2=0.974(-9.1) TOP1^3=0.997(-1.1) TOP2^2=0.954(-13.5) TOP2^3=0.948(-15.5) TOP3^2=0.926(-21.8) TOP3^3=0.919(-23.9) TOP4^2=0.912(-25.8) TOP4^3=0.917(-24.4)
+     BOT1^2=1.002(+0.8) BOT1^3=1.006(+1.9) BOT2^2=0.949(-16.3) BOT2^3=0.896(-27.3)
+     block e=2 d= 1 blocks=  47 med=1.000 p95=1.000 max=1.046 zmax=+1.7
+     block e=2 d= 2 blocks=  74 med=1.025 p95=1.145 max=1.208 zmax=-25.6
+     block e=2 d= 3 blocks= 408 med=1.078 p95=1.262 max=1.386 zmax=-16.9
+     block e=2 d= 4 blocks= 408 med=1.023 p95=1.235 max=1.307 zmax=-14.1
+     block e=3 d= 1 blocks=  42 med=1.000 p95=1.021 max=1.053 zmax=-7.6
+     block e=3 d= 2 blocks=  81 med=1.037 p95=1.180 max=1.378 zmax=-25.3
+     block e=3 d= 3 blocks= 389 med=1.068 p95=1.252 max=1.391 zmax=-16.3
+     block e=3 d= 4 blocks= 408 med=1.025 p95=1.225 max=1.363 zmax=-14.2
+     block e=2 d= 5 blocks= 408 med=1.023 p95=1.226 max=1.310 zmax=-14.6
+     block e=2 d= 6 blocks= 408 med=1.020 p95=1.230 max=1.330 zmax=-14.2
+     block e=3 d= 8 blocks= 408 med=1.031 p95=1.221 max=1.311 zmax=-14.3
+     block e=3 d= 9 blocks= 408 med=1.021 p95=1.216 max=1.315 zmax=-14.2
+  rand3   q=3 PrE/Pmodel=1.002 NE=341668 MIDnull=[1.028,1.045] n=17
+     TOP1^2=1.045(+9.5) TOP1^3=1.078(+14.0) TOP2^2=1.026(+5.4) TOP2^3=0.979(-4.3) TOP3^2=1.031(+6.4) TOP3^3=1.042(+8.8) TOP4^2=1.042(+8.7) TOP4^3=1.042(+8.8)
+     BOT1^2=1.061(+10.3) BOT1^3=1.037(+6.3) BOT2^2=1.068(+13.6) BOT2^3=1.093(+20.7)
+     block e=2 d= 1 blocks=  51 med=1.000 p95=1.024 max=1.089 zmax=+1.0
+     block e=2 d= 2 blocks=  83 med=1.038 p95=1.389 max=1.453 zmax=-16.4
+     block e=2 d= 3 blocks= 409 med=1.122 p95=1.417 max=1.612 zmax=-10.9
+     block e=2 d= 4 blocks= 409 med=1.110 p95=1.363 max=1.469 zmax=-7.7
+     block e=3 d= 1 blocks=  38 med=1.000 p95=1.124 max=1.241 zmax=+4.4
+     block e=3 d= 2 blocks=  90 med=1.042 p95=1.334 max=1.513 zmax=-16.2
+     block e=3 d= 3 blocks= 404 med=1.125 p95=1.427 max=1.643 zmax=-9.9
+     block e=3 d= 4 blocks= 409 med=1.122 p95=1.385 max=1.485 zmax=-7.4
+     block e=2 d= 5 blocks= 409 med=1.111 p95=1.366 max=1.505 zmax=-8.0
+     block e=2 d= 6 blocks= 409 med=1.108 p95=1.366 max=1.454 zmax=-8.8
+     block e=3 d= 8 blocks= 409 med=1.106 p95=1.341 max=1.458 zmax=-7.9
+     block e=3 d= 9 blocks= 409 med=1.114 p95=1.351 max=1.539 zmax=-8.1
+  rand4   q=4 PrE/Pmodel=1.008 NE=129362 MIDnull=[1.001,1.032] n=17
+     TOP1^2=1.028(+4.8) TOP1^3=1.074(+11.5) TOP2^2=0.997(-0.4) TOP2^3=0.995(-0.8) TOP3^2=1.015(+2.1) TOP3^3=1.002(+0.2) TOP4^2=1.031(+4.5) TOP4^3=1.032(+4.7)
+     BOT1^2=0.991(-0.9) BOT1^3=1.020(+2.5) BOT2^2=0.984(-2.3) BOT2^3=1.006(+0.9)
+     block e=2 d= 1 blocks=  86 med=1.000 p95=1.000 max=1.557 zmax=+4.2
+     block e=2 d= 2 blocks= 110 med=1.057 p95=1.267 max=2.970 zmax=+11.2
+     block e=2 d= 3 blocks= 394 med=1.047 p95=1.449 max=1.826 zmax=-6.8
+     block e=2 d= 4 blocks= 397 med=1.054 p95=1.419 max=1.722 zmax=+4.6
+     block e=3 d= 1 blocks=  77 med=1.000 p95=1.142 max=1.212 zmax=+2.7
+     block e=3 d= 2 blocks= 114 med=1.048 p95=1.238 max=1.817 zmax=-9.5
+     block e=3 d= 3 blocks= 391 med=1.047 p95=1.451 max=1.652 zmax=-8.4
+     block e=3 d= 4 blocks= 397 med=1.034 p95=1.433 max=1.620 zmax=-5.0
+     block e=2 d= 5 blocks= 397 med=1.029 p95=1.378 max=1.581 zmax=-5.9
+     block e=2 d= 6 blocks= 397 med=1.034 p95=1.416 max=1.663 zmax=+4.4
+     block e=3 d= 8 blocks= 397 med=1.027 p95=1.398 max=1.698 zmax=+4.7
+     block e=3 d= 9 blocks= 397 med=1.046 p95=1.398 max=1.780 zmax=+5.1
+  rand5   q=5 PrE/Pmodel=0.982 NE=47470 MIDnull=[1.040,1.088] n=17
+     TOP1^2=1.068(+6.9) TOP1^3=1.049(+4.4) TOP2^2=1.087(+8.5) TOP2^3=1.093(+9.0) TOP3^2=1.040(+4.0) TOP3^3=1.057(+5.5) TOP4^2=1.065(+6.3) TOP4^3=1.075(+7.3)
+     BOT1^3=1.069(+6.0) BOT2^2=1.069(+6.1) BOT2^3=1.051(+5.0)
+     block e=2 d= 1 blocks=  86 med=1.000 p95=1.000 max=1.193 zmax=-5.6
+     block e=2 d= 2 blocks= 115 med=1.072 p95=1.378 max=1.516 zmax=-6.5
+     block e=2 d= 3 blocks=  52 med=0.861 p95=1.312 max=1.381 zmax=-3.6
+     block e=2 d= 4 blocks=  35 med=0.758 p95=1.244 max=1.256 zmax=-3.6
+     block e=3 d= 1 blocks=  65 med=1.000 p95=1.039 max=1.248 zmax=+1.7
+     block e=3 d= 2 blocks= 123 med=1.054 p95=1.301 max=1.422 zmax=-5.9
+     block e=3 d= 3 blocks=  49 med=0.943 p95=1.342 max=1.430 zmax=-4.5
+     block e=3 d= 4 blocks=  34 med=0.807 p95=1.084 max=1.294 zmax=-3.1
+     block e=2 d= 5 blocks=  34 med=0.787 p95=1.053 max=1.113 zmax=-3.3
+     block e=2 d= 6 blocks=  34 med=0.760 p95=1.098 max=1.123 zmax=-3.3
+     block e=3 d= 8 blocks=  33 med=0.759 p95=1.187 max=1.306 zmax=-3.4
+     block e=3 d= 9 blocks=  34 med=0.789 p95=1.006 max=1.041 zmax=-3.5
+  rand6   q=6 PrE/Pmodel=0.989 NE=18046 MIDnull=[0.984,1.025] n=17
+     TOP1^2=1.035(+2.3) TOP1^3=1.040(+3.0) TOP2^2=1.022(+1.4) TOP2^3=0.977(-1.6) TOP3^2=0.985(-1.0) TOP3^3=1.007(+0.5) TOP4^2=1.000(-0.0) TOP4^3=1.010(+0.7)
+     BOT1^2=0.889(-7.3) BOT1^3=0.863(-8.2) BOT2^2=1.006(+0.4) BOT2^3=1.035(+2.3)
+     block e=2 d= 1 blocks=  78 med=1.000 p95=1.000 max=1.190 zmax=+1.1
+     block e=2 d= 2 blocks=  49 med=1.001 p95=1.216 max=1.315 zmax=+1.9
+     block e=3 d= 1 blocks= 112 med=1.000 p95=1.000 max=1.158 zmax=+0.9
+     block e=3 d= 2 blocks=  49 med=1.000 p95=1.179 max=1.208 zmax=-1.7
+
+== run A, b=27 L=6 |I_b|=28697814 l2=11 l3=16
+  small1  q=1 PrE/Pmodel=0.848 NE=9120788 MIDnull=[0.864,0.962] n=19
+     TOP1^2=0.408(-985.5) TOP1^3=0.000(-1318.2) TOP2^2=0.899(-74.1) TOP2^3=0.887(-82.5) TOP3^2=0.900(-70.8) TOP3^3=0.880(-84.6) TOP4^2=0.878(-85.7) TOP4^3=0.884(-81.7)
+     BOT1^2=0.541(-457.1) BOT1^3=0.678(-392.8) BOT2^2=0.910(-59.6) BOT2^3=1.026(+23.4)
+     block e=2 d= 1 blocks=   5 med=1.000 p95=1.034 max=1.034 zmax=+8.2
+     block e=2 d= 2 blocks=   7 med=1.000 p95=1.012 max=1.012 zmax=+3.1
+     block e=2 d= 3 blocks=  47 med=1.027 p95=1.089 max=1.099 zmax=-112.2
+     block e=2 d= 4 blocks=  47 med=0.989 p95=1.062 max=1.084 zmax=-107.8
+     block e=3 d= 1 blocks=   1 med=0.000 p95=0.000 max=0.000 zmax=-60.6
+     block e=3 d= 2 blocks=  27 med=1.039 p95=1.061 max=1.074 zmax=-205.7
+     block e=3 d= 3 blocks=  47 med=1.004 p95=1.080 max=1.099 zmax=-111.3
+     block e=3 d= 4 blocks=  47 med=0.992 p95=1.061 max=1.086 zmax=-107.8
+     block e=2 d= 6 blocks=  47 med=0.986 p95=1.053 max=1.058 zmax=-107.7
+     block e=2 d= 7 blocks=  47 med=0.987 p95=1.050 max=1.063 zmax=-108.3
+     block e=3 d= 8 blocks=  47 med=0.995 p95=1.050 max=1.064 zmax=-107.3
+     block e=3 d= 9 blocks=  47 med=0.993 p95=1.057 max=1.059 zmax=-108.3
+  small2  q=2 PrE/Pmodel=0.853 NE=3443017 MIDnull=[0.861,0.912] n=19
+     TOP1^2=0.774(-270.0) TOP1^3=0.435(-525.7) TOP2^2=0.757(-135.9) TOP2^3=0.793(-115.1) TOP3^2=0.873(-68.4) TOP3^3=0.875(-67.6) TOP4^2=0.878(-65.4) TOP4^3=0.877(-66.2)
+     BOT1^2=0.533(-251.5) BOT1^3=0.674(-214.8) BOT2^2=0.881(-60.2) BOT2^3=1.005(+2.7)
+     block e=2 d= 1 blocks=  13 med=1.000 p95=1.024 max=1.024 zmax=+6.4
+     block e=2 d= 2 blocks=   9 med=1.029 p95=1.312 max=1.312 zmax=-117.1
+     block e=2 d= 3 blocks=  47 med=1.077 p95=1.218 max=1.231 zmax=-93.0
+     block e=2 d= 4 blocks=  47 med=1.089 p95=1.193 max=1.209 zmax=-89.9
+     block e=3 d= 1 blocks=   5 med=1.000 p95=1.063 max=1.063 zmax=+8.3
+     block e=3 d= 2 blocks=  28 med=1.086 p95=1.199 max=1.353 zmax=-147.7
+     block e=3 d= 3 blocks=  47 med=1.076 p95=1.217 max=1.225 zmax=-92.3
+     block e=3 d= 4 blocks=  47 med=1.083 p95=1.208 max=1.213 zmax=-89.9
+     block e=2 d= 6 blocks=  47 med=1.092 p95=1.182 max=1.208 zmax=-89.8
+     block e=2 d= 7 blocks=  47 med=1.079 p95=1.184 max=1.198 zmax=-90.0
+     block e=3 d= 8 blocks=  47 med=1.089 p95=1.190 max=1.199 zmax=-89.7
+     block e=3 d= 9 blocks=  47 med=1.075 p95=1.193 max=1.202 zmax=-90.1
+  small3  q=3 PrE/Pmodel=0.871 NE=1318886 MIDnull=[0.860,0.880] n=19
+     TOP1^2=0.907(-77.2) TOP1^3=0.653(-220.9) TOP2^2=0.707(-118.9) TOP2^3=0.839(-65.2) TOP3^2=0.879(-47.6) TOP3^3=0.875(-49.1) TOP4^2=0.880(-47.0) TOP4^3=0.874(-49.4)
+     BOT1^2=0.536(-148.4) BOT1^3=0.682(-124.7) BOT2^2=0.889(-45.9) BOT2^3=0.942(-22.8)
+     block e=2 d= 1 blocks=  20 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  11 med=1.012 p95=1.257 max=1.257 zmax=-96.7
+     block e=2 d= 3 blocks=  47 med=0.968 p95=1.224 max=1.235 zmax=-50.0
+     block e=2 d= 4 blocks=  47 med=1.002 p95=1.209 max=1.219 zmax=-43.4
+     block e=3 d= 1 blocks=   9 med=1.000 p95=1.036 max=1.036 zmax=+6.9
+     block e=3 d= 2 blocks=  29 med=1.123 p95=1.254 max=1.295 zmax=-87.7
+     block e=3 d= 3 blocks=  47 med=1.017 p95=1.208 max=1.232 zmax=-49.9
+     block e=3 d= 4 blocks=  47 med=0.997 p95=1.213 max=1.224 zmax=-44.2
+     block e=2 d= 6 blocks=  47 med=0.994 p95=1.203 max=1.227 zmax=-45.0
+     block e=2 d= 7 blocks=  47 med=1.013 p95=1.220 max=1.228 zmax=-45.1
+     block e=3 d= 8 blocks=  47 med=0.990 p95=1.202 max=1.214 zmax=-43.8
+     block e=3 d= 9 blocks=  47 med=0.988 p95=1.200 max=1.218 zmax=-45.2
+  small4  q=4 PrE/Pmodel=0.879 NE=500155 MIDnull=[0.862,0.881] n=19
+     TOP1^2=0.953(-26.1) TOP1^3=0.768(-98.7) TOP2^2=0.718(-79.9) TOP2^3=0.826(-49.2) TOP3^2=0.881(-32.7) TOP3^3=0.867(-36.7) TOP4^2=0.878(-33.6) TOP4^3=0.869(-36.0)
+     BOT1^2=0.737(-72.3) BOT1^3=0.683(-75.3) BOT2^2=0.885(-32.3) BOT2^3=0.939(-15.9)
+     block e=2 d= 1 blocks=  27 med=1.000 p95=1.000 max=1.015 zmax=+1.0
+     block e=2 d= 2 blocks=  14 med=1.031 p95=1.144 max=1.144 zmax=-45.9
+     block e=2 d= 3 blocks=  47 med=0.926 p95=1.196 max=1.239 zmax=-23.0
+     block e=2 d= 4 blocks=  47 med=0.904 p95=1.181 max=1.213 zmax=-20.7
+     block e=3 d= 1 blocks=  13 med=1.000 p95=1.272 max=1.272 zmax=+12.3
+     block e=3 d= 2 blocks=  30 med=1.029 p95=1.231 max=1.258 zmax=-50.8
+     block e=3 d= 3 blocks=  47 med=0.907 p95=1.186 max=1.198 zmax=-30.0
+     block e=3 d= 4 blocks=  47 med=0.907 p95=1.176 max=1.193 zmax=-20.3
+     block e=2 d= 6 blocks=  47 med=0.887 p95=1.173 max=1.220 zmax=-21.0
+     block e=2 d= 7 blocks=  47 med=0.895 p95=1.180 max=1.202 zmax=-21.2
+     block e=3 d= 8 blocks=  47 med=0.881 p95=1.163 max=1.207 zmax=-20.7
+     block e=3 d= 9 blocks=  47 med=0.900 p95=1.169 max=1.242 zmax=-21.1
+  small5  q=5 PrE/Pmodel=0.887 NE=189793 MIDnull=[0.878,0.906] n=19
+     TOP1^2=0.983(-6.3) TOP1^3=0.815(-51.8) TOP2^2=0.783(-42.2) TOP2^3=0.887(-21.9) TOP3^2=0.897(-19.5) TOP3^3=0.883(-22.0) TOP4^2=0.906(-17.7) TOP4^3=0.895(-19.8)
+     BOT1^2=0.727(-46.0) BOT1^3=0.684(-46.1) BOT2^2=0.884(-22.0) BOT2^3=0.936(-11.3)
+     block e=2 d= 1 blocks=  33 med=1.000 p95=1.000 max=1.132 zmax=+3.0
+     block e=2 d= 2 blocks=  15 med=1.007 p95=1.251 max=1.251 zmax=-20.2
+     block e=2 d= 3 blocks=  47 med=0.921 p95=1.206 max=1.272 zmax=-18.1
+     block e=2 d= 4 blocks=  47 med=0.913 p95=1.193 max=1.232 zmax=-14.0
+     block e=3 d= 1 blocks=  16 med=1.000 p95=1.283 max=1.283 zmax=+4.7
+     block e=3 d= 2 blocks=  31 med=0.985 p95=1.263 max=1.286 zmax=-9.8
+     block e=3 d= 3 blocks=  47 med=0.902 p95=1.210 max=1.217 zmax=-18.4
+     block e=3 d= 4 blocks=  47 med=0.922 p95=1.192 max=1.211 zmax=-13.2
+     block e=2 d= 6 blocks=  47 med=0.923 p95=1.177 max=1.221 zmax=-14.2
+     block e=2 d= 7 blocks=  47 med=0.898 p95=1.199 max=1.203 zmax=-13.9
+     block e=3 d= 8 blocks=  47 med=0.896 p95=1.195 max=1.201 zmax=-15.0
+     block e=3 d= 9 blocks=  47 med=0.950 p95=1.186 max=1.202 zmax=-15.6
+  small6  q=6 PrE/Pmodel=0.903 NE=72741 MIDnull=[0.893,0.923] n=19
+     TOP1^2=0.998(-0.5) TOP1^3=0.863(-25.1) TOP2^2=0.832(-22.0) TOP2^3=0.927(-9.6) TOP3^2=0.900(-12.8) TOP3^3=0.893(-13.7) TOP4^2=0.920(-10.2) TOP4^3=0.912(-11.2)
+     BOT1^2=0.720(-29.1) BOT1^3=0.684(-28.4) BOT2^2=0.887(-14.3) BOT2^3=0.920(-9.2)
+     block e=2 d= 1 blocks=  38 med=1.000 p95=1.000 max=1.055 zmax=+1.4
+     block e=2 d= 2 blocks=  15 med=1.000 p95=1.209 max=1.209 zmax=-11.8
+     block e=2 d= 3 blocks=  47 med=0.944 p95=1.206 max=1.275 zmax=-9.2
+     block e=2 d= 4 blocks=  47 med=0.927 p95=1.206 max=1.239 zmax=-8.0
+     block e=3 d= 1 blocks=  18 med=1.000 p95=1.094 max=1.094 zmax=+3.2
+     block e=3 d= 2 blocks=  31 med=1.021 p95=1.325 max=1.702 zmax=+6.1
+     block e=3 d= 3 blocks=  47 med=0.893 p95=1.178 max=1.219 zmax=-10.3
+     block e=3 d= 4 blocks=  47 med=0.901 p95=1.228 max=1.275 zmax=-7.6
+     block e=2 d= 6 blocks=  47 med=0.931 p95=1.222 max=1.236 zmax=-7.4
+     block e=2 d= 7 blocks=  47 med=0.914 p95=1.217 max=1.267 zmax=-8.0
+     block e=3 d= 8 blocks=  47 med=0.904 p95=1.162 max=1.286 zmax=-8.1
+     block e=3 d= 9 blocks=  47 med=0.932 p95=1.209 max=1.250 zmax=-8.1
+  rand1   q=1 PrE/Pmodel=1.017 NE=10940489 MIDnull=[0.884,0.931] n=19
+     TOP1^2=1.109(+167.6) TOP1^3=1.087(+98.3) TOP2^2=0.785(-179.4) TOP2^3=0.946(-44.6) TOP3^2=0.931(-55.9) TOP3^3=0.915(-69.2) TOP4^2=0.906(-75.8) TOP4^3=0.906(-75.8)
+     BOT2^2=0.915(-85.9) BOT2^3=0.882(-78.0)
+     block e=2 d= 1 blocks=   8 med=1.000 p95=1.150 max=1.150 zmax=+42.5
+     block e=2 d= 2 blocks=   9 med=1.051 p95=1.282 max=1.282 zmax=-277.0
+     block e=2 d= 3 blocks=  54 med=1.258 p95=1.338 max=1.348 zmax=-131.7
+     block e=2 d= 4 blocks=  54 med=1.193 p95=1.310 max=1.339 zmax=-128.3
+     block e=3 d= 1 blocks=   5 med=1.000 p95=1.205 max=1.205 zmax=+27.9
+     block e=3 d= 2 blocks=  28 med=1.258 p95=1.291 max=1.312 zmax=-189.5
+     block e=3 d= 3 blocks=  54 med=1.212 p95=1.348 max=1.375 zmax=-130.4
+     block e=3 d= 4 blocks=  54 med=1.190 p95=1.316 max=1.323 zmax=-128.1
+     block e=2 d= 6 blocks=  54 med=1.193 p95=1.297 max=1.306 zmax=-128.2
+     block e=2 d= 7 blocks=  54 med=1.192 p95=1.298 max=1.301 zmax=-128.1
+     block e=3 d= 8 blocks=  54 med=1.190 p95=1.304 max=1.310 zmax=-128.2
+     block e=3 d= 9 blocks=  54 med=1.190 p95=1.301 max=1.310 zmax=-128.5
+  rand2   q=2 PrE/Pmodel=0.987 NE=3984096 MIDnull=[1.119,1.142] n=19
+     TOP1^3=1.109(+51.2) TOP2^2=1.157(+90.6) TOP2^3=1.162(+93.6) TOP3^2=1.130(+76.1) TOP3^3=1.119(+69.4) TOP4^2=1.125(+73.1) TOP4^3=1.124(+72.4)
+     BOT1^2=1.152(+89.0) BOT2^2=1.074(+40.7) BOT2^3=1.101(+48.5)
+     block e=2 d= 2 blocks=  16 med=1.126 p95=1.244 max=1.244 zmax=-52.8
+     block e=2 d= 3 blocks=  54 med=1.175 p95=1.309 max=1.310 zmax=-37.3
+     block e=2 d= 4 blocks=  54 med=1.173 p95=1.286 max=1.304 zmax=-26.5
+     block e=3 d= 1 blocks=   4 med=1.067 p95=1.111 max=1.111 zmax=+24.1
+     block e=3 d= 2 blocks=  35 med=1.180 p95=1.303 max=1.379 zmax=-68.4
+     block e=3 d= 3 blocks=  54 med=1.161 p95=1.303 max=1.326 zmax=-25.8
+     block e=3 d= 4 blocks=  54 med=1.167 p95=1.281 max=1.293 zmax=-24.1
+     block e=2 d= 6 blocks=  54 med=1.179 p95=1.279 max=1.285 zmax=-24.9
+     block e=2 d= 7 blocks=  54 med=1.180 p95=1.280 max=1.284 zmax=-24.8
+     block e=3 d= 8 blocks=  54 med=1.175 p95=1.276 max=1.284 zmax=-25.7
+     block e=3 d= 9 blocks=  54 med=1.184 p95=1.288 max=1.302 zmax=-23.9
+  rand3   q=3 PrE/Pmodel=0.989 NE=1498266 MIDnull=[1.104,1.139] n=19
+     TOP1^2=1.168(+68.8) TOP1^3=1.159(+63.7) TOP2^2=1.107(+44.7) TOP2^3=1.134(+56.0) TOP3^2=1.139(+58.1) TOP3^3=1.109(+45.6) TOP4^2=1.112(+46.8) TOP4^3=1.115(+48.3)
+     BOT2^2=1.086(+34.2) BOT2^3=1.097(+33.3)
+     block e=2 d= 1 blocks=   7 med=1.000 p95=1.275 max=1.275 zmax=+18.7
+     block e=2 d= 2 blocks=  29 med=1.199 p95=1.418 max=1.434 zmax=-84.5
+     block e=2 d= 3 blocks=  54 med=1.237 p95=1.382 max=1.434 zmax=-39.2
+     block e=2 d= 4 blocks=  54 med=1.181 p95=1.340 max=1.408 zmax=-40.4
+     block e=3 d= 1 blocks=   8 med=1.031 p95=1.346 max=1.346 zmax=+18.2
+     block e=3 d= 2 blocks=  47 med=1.219 p95=1.378 max=1.602 zmax=-67.1
+     block e=3 d= 3 blocks=  54 med=1.175 p95=1.338 max=1.367 zmax=-39.9
+     block e=3 d= 4 blocks=  54 med=1.177 p95=1.344 max=1.362 zmax=-40.9
+     block e=2 d= 6 blocks=  54 med=1.170 p95=1.335 max=1.353 zmax=-40.8
+     block e=2 d= 7 blocks=  54 med=1.179 p95=1.328 max=1.338 zmax=-40.5
+     block e=3 d= 8 blocks=  54 med=1.175 p95=1.308 max=1.355 zmax=-39.5
+     block e=3 d= 9 blocks=  54 med=1.192 p95=1.310 max=1.422 zmax=-40.5
+  rand4   q=4 PrE/Pmodel=0.835 NE=475131 MIDnull=[0.964,1.005] n=19
+     TOP1^2=0.783(-91.1) TOP1^3=0.590(-148.7) TOP2^2=0.938(-16.8) TOP2^3=0.947(-14.4) TOP3^2=0.964(-9.6) TOP3^3=1.005(+1.4) TOP4^2=0.993(-1.8) TOP4^3=0.993(-1.8)
+     BOT1^2=0.790(-56.1) BOT1^3=0.685(-72.9) BOT2^2=1.024(+6.7) BOT2^3=0.991(-2.4)
+     block e=2 d= 1 blocks=  13 med=1.000 p95=1.019 max=1.019 zmax=+1.7
+     block e=2 d= 2 blocks=  27 med=1.067 p95=1.322 max=1.403 zmax=-41.4
+     block e=2 d= 3 blocks=  47 med=1.035 p95=1.202 max=1.256 zmax=-31.1
+     block e=2 d= 4 blocks=  47 med=1.053 p95=1.191 max=1.205 zmax=-24.9
+     block e=3 d= 1 blocks=  10 med=1.000 p95=1.169 max=1.169 zmax=+8.0
+     block e=3 d= 2 blocks=  46 med=1.094 p95=1.273 max=5.885 zmax=+86.2
+     block e=3 d= 3 blocks=  47 med=1.098 p95=1.232 max=1.260 zmax=-24.4
+     block e=3 d= 4 blocks=  47 med=1.084 p95=1.203 max=1.236 zmax=-25.0
+     block e=2 d= 6 blocks=  47 med=1.066 p95=1.205 max=1.240 zmax=-23.8
+     block e=2 d= 7 blocks=  47 med=1.082 p95=1.171 max=1.242 zmax=-25.0
+     block e=3 d= 8 blocks=  47 med=1.073 p95=1.181 max=1.195 zmax=-25.0
+     block e=3 d= 9 blocks=  47 med=1.079 p95=1.214 max=1.216 zmax=-25.2
+  rand5   q=5 PrE/Pmodel=0.978 NE=209424 MIDnull=[1.018,1.075] n=19
+     TOP1^2=0.998(-0.2) TOP1^3=0.978(-3.9) TOP2^2=1.004(+0.7) TOP2^3=0.987(-2.5) TOP3^2=1.027(+5.3) TOP3^3=1.018(+3.6) TOP4^2=1.029(+5.7) TOP4^3=1.025(+4.9)
+     BOT1^2=1.036(+6.3) BOT1^3=1.027(+5.9) BOT2^2=1.062(+12.4) BOT2^3=0.951(-10.0)
+     block e=2 d= 1 blocks=   5 med=1.000 p95=1.000 max=1.000 zmax=-0.1
+     block e=2 d= 2 blocks=  40 med=1.012 p95=1.251 max=1.290 zmax=-23.4
+     block e=2 d= 3 blocks=  54 med=1.059 p95=1.163 max=1.216 zmax=-13.0
+     block e=2 d= 4 blocks=  54 med=1.052 p95=1.176 max=1.183 zmax=-12.4
+     block e=3 d= 1 blocks=  12 med=1.000 p95=1.151 max=1.151 zmax=-23.4
+     block e=3 d= 2 blocks=  49 med=1.054 p95=1.215 max=1.346 zmax=-13.5
+     block e=3 d= 3 blocks=  54 med=1.054 p95=1.157 max=1.233 zmax=-14.3
+     block e=3 d= 4 blocks=  54 med=1.040 p95=1.163 max=1.200 zmax=-12.3
+     block e=2 d= 6 blocks=  54 med=1.061 p95=1.143 max=1.215 zmax=-12.7
+     block e=2 d= 7 blocks=  54 med=1.056 p95=1.183 max=1.232 zmax=-12.0
+     block e=3 d= 8 blocks=  54 med=1.050 p95=1.131 max=1.201 zmax=-12.8
+     block e=3 d= 9 blocks=  54 med=1.055 p95=1.169 max=1.224 zmax=-11.8
+  rand6   q=6 PrE/Pmodel=0.995 NE=80189 MIDnull=[1.063,1.091] n=19
+     TOP1^2=1.180(+16.0) TOP1^3=1.128(+15.0) TOP2^2=1.090(+11.9) TOP2^3=1.081(+10.7) TOP3^2=1.063(+8.4) TOP3^3=1.078(+10.4) TOP4^2=1.076(+10.1) TOP4^3=1.075(+10.1)
+     BOT1^3=1.100(+13.4) BOT2^2=1.083(+10.5) BOT2^3=1.073(+9.7)
+     block e=2 d= 1 blocks=   6 med=1.000 p95=1.067 max=1.067 zmax=+1.8
+     block e=2 d= 2 blocks=  36 med=1.130 p95=1.399 max=1.498 zmax=-19.2
+     block e=2 d= 3 blocks=  54 med=1.105 p95=1.289 max=1.377 zmax=-7.6
+     block e=2 d= 4 blocks=  54 med=1.114 p95=1.254 max=1.262 zmax=-5.3
+     block e=3 d= 1 blocks=  12 med=1.000 p95=1.165 max=1.165 zmax=-7.8
+     block e=3 d= 2 blocks=  51 med=1.125 p95=1.276 max=1.344 zmax=-11.9
+     block e=3 d= 3 blocks=  54 med=1.122 p95=1.281 max=1.327 zmax=+5.9
+     block e=3 d= 4 blocks=  54 med=1.110 p95=1.248 max=1.364 zmax=+6.3
+     block e=2 d= 6 blocks=  54 med=1.097 p95=1.263 max=1.304 zmax=-5.9
+     block e=2 d= 7 blocks=  54 med=1.114 p95=1.256 max=1.285 zmax=-5.1
+     block e=3 d= 8 blocks=  54 med=1.087 p95=1.247 max=1.356 zmax=+6.1
+     block e=3 d= 9 blocks=  54 med=1.110 p95=1.229 max=1.300 zmax=-5.2
+
+== run A, b=28 L=6 |I_b|=38807894 l2=11 l3=17
+  small1  q=1 PrE/Pmodel=0.930 NE=13516091 MIDnull=[0.555,0.619] n=20
+     TOP1^3=0.898(-275.5) TOP2^2=0.656(-289.4) TOP2^3=0.638(-349.3) TOP3^2=0.609(-336.5) TOP3^3=0.612(-335.4) TOP4^2=0.605(-340.2) TOP4^3=0.609(-336.1)
+     BOT1^2=0.600(-689.2) BOT1^3=0.531(-698.6) BOT2^2=0.725(-296.4) BOT2^3=0.444(-503.9)
+     block e=2 d= 2 blocks=  20 med=0.945 p95=0.993 max=0.993 zmax=-192.9
+     block e=2 d= 3 blocks=  64 med=0.879 p95=1.010 max=1.042 zmax=-113.4
+     block e=2 d= 4 blocks=  64 med=0.855 p95=0.965 max=0.978 zmax=-107.5
+     block e=3 d= 1 blocks=  23 med=1.000 p95=1.000 max=1.000 zmax=-1.0
+     block e=3 d= 2 blocks=   8 med=0.945 p95=0.977 max=0.977 zmax=-75.5
+     block e=3 d= 3 blocks=  64 med=0.876 p95=1.004 max=1.011 zmax=-128.6
+     block e=3 d= 4 blocks=  64 med=0.861 p95=0.975 max=1.020 zmax=-107.9
+     block e=2 d= 6 blocks=  64 med=0.855 p95=0.965 max=0.977 zmax=-107.5
+     block e=2 d= 7 blocks=  64 med=0.858 p95=0.969 max=0.976 zmax=-107.4
+     block e=3 d= 9 blocks=  64 med=0.858 p95=0.967 max=0.974 zmax=-107.6
+     block e=3 d=10 blocks=  64 med=0.846 p95=0.969 max=0.982 zmax=-107.6
+  small2  q=2 PrE/Pmodel=0.955 NE=5204158 MIDnull=[0.706,0.746] n=20
+     TOP1^3=0.984(-30.9) TOP2^2=0.703(-190.6) TOP2^3=0.783(-159.0) TOP3^2=0.733(-174.8) TOP3^3=0.724(-181.3) TOP4^2=0.724(-180.7) TOP4^3=0.727(-179.0)
+     BOT1^2=0.595(-375.5) BOT1^3=0.528(-379.0) BOT2^2=0.771(-175.1) BOT2^3=0.645(-230.6)
+     block e=2 d= 2 blocks=  22 med=0.962 p95=1.283 max=1.445 zmax=-102.0
+     block e=2 d= 3 blocks=  64 med=0.670 p95=1.150 max=1.175 zmax=-84.8
+     block e=2 d= 4 blocks=  64 med=0.650 p95=1.116 max=1.128 zmax=-84.7
+     block e=3 d= 1 blocks=  38 med=1.000 p95=1.000 max=1.000 zmax=-0.7
+     block e=3 d= 2 blocks=  11 med=1.007 p95=1.302 max=1.302 zmax=-44.9
+     block e=3 d= 3 blocks=  64 med=0.682 p95=1.144 max=1.172 zmax=-89.6
+     block e=3 d= 4 blocks=  64 med=0.649 p95=1.128 max=1.188 zmax=-85.6
+     block e=2 d= 6 blocks=  64 med=0.646 p95=1.112 max=1.118 zmax=-84.7
+     block e=2 d= 7 blocks=  64 med=0.647 p95=1.118 max=1.134 zmax=-84.8
+     block e=3 d= 9 blocks=  64 med=0.639 p95=1.117 max=1.142 zmax=-84.0
+     block e=3 d=10 blocks=  64 med=0.648 p95=1.120 max=1.144 zmax=-84.8
+  small3  q=3 PrE/Pmodel=0.980 NE=2002364 MIDnull=[0.788,0.814] n=20
+     TOP1^3=1.001(+1.6) TOP2^2=0.770(-106.8) TOP2^3=0.846(-81.4) TOP3^2=0.802(-94.3) TOP3^3=0.790(-100.1) TOP4^2=0.798(-96.2) TOP4^3=0.796(-97.1)
+     BOT1^2=0.599(-220.2) BOT1^3=0.532(-222.8) BOT2^2=0.811(-89.8) BOT2^3=0.748(-116.0)
+     block e=2 d= 2 blocks=  22 med=0.838 p95=1.208 max=1.251 zmax=-74.6
+     block e=2 d= 3 blocks=  64 med=0.806 p95=1.155 max=1.228 zmax=-42.1
+     block e=2 d= 4 blocks=  64 med=0.773 p95=1.159 max=1.197 zmax=-38.4
+     block e=3 d= 1 blocks=  50 med=1.000 p95=1.000 max=1.007 zmax=+1.3
+     block e=3 d= 2 blocks=  12 med=1.000 p95=1.102 max=1.102 zmax=-74.9
+     block e=3 d= 3 blocks=  64 med=0.810 p95=1.151 max=1.225 zmax=-48.9
+     block e=3 d= 4 blocks=  64 med=0.771 p95=1.175 max=1.196 zmax=-39.3
+     block e=2 d= 6 blocks=  64 med=0.772 p95=1.183 max=1.209 zmax=-38.8
+     block e=2 d= 7 blocks=  64 med=0.773 p95=1.173 max=1.194 zmax=-39.1
+     block e=3 d= 9 blocks=  64 med=0.765 p95=1.170 max=1.206 zmax=-39.6
+     block e=3 d=10 blocks=  64 med=0.771 p95=1.187 max=1.246 zmax=-39.1
+  small4  q=4 PrE/Pmodel=0.972 NE=745956 MIDnull=[0.781,0.811] n=20
+     TOP1^3=0.998(-1.4) TOP2^2=0.788(-68.3) TOP2^3=0.845(-56.5) TOP3^2=0.802(-65.1) TOP3^3=0.806(-64.2) TOP4^2=0.803(-64.8) TOP4^3=0.795(-67.7)
+     BOT1^2=0.790(-97.9) BOT1^3=0.543(-130.5) BOT2^2=0.784(-74.9) BOT2^3=0.748(-79.5)
+     block e=2 d= 2 blocks=  24 med=0.868 p95=0.984 max=0.991 zmax=-47.6
+     block e=2 d= 3 blocks=  64 med=0.839 p95=0.956 max=1.549 zmax=-22.4
+     block e=2 d= 4 blocks=  64 med=0.838 p95=0.965 max=1.177 zmax=-24.6
+     block e=3 d= 1 blocks=  61 med=1.000 p95=1.000 max=1.032 zmax=+2.2
+     block e=3 d= 2 blocks=  16 med=1.000 p95=1.070 max=1.070 zmax=-17.2
+     block e=3 d= 3 blocks=  64 med=0.853 p95=1.008 max=1.136 zmax=-28.4
+     block e=3 d= 4 blocks=  64 med=0.817 p95=0.935 max=1.091 zmax=-23.9
+     block e=2 d= 6 blocks=  64 med=0.821 p95=0.964 max=1.244 zmax=-23.9
+     block e=2 d= 7 blocks=  64 med=0.826 p95=0.944 max=1.244 zmax=-23.2
+     block e=3 d= 9 blocks=  64 med=0.820 p95=0.954 max=1.121 zmax=-22.9
+     block e=3 d=10 blocks=  64 med=0.822 p95=0.928 max=1.189 zmax=-22.8
+  small5  q=5 PrE/Pmodel=0.963 NE=277707 MIDnull=[0.850,0.879] n=20
+     TOP1^3=1.000(+0.0) TOP2^2=0.884(-25.2) TOP2^3=0.903(-23.9) TOP3^2=0.879(-27.0) TOP3^3=0.873(-28.4) TOP4^2=0.867(-29.6) TOP4^3=0.864(-30.3)
+     BOT1^2=0.776(-63.4) BOT1^3=0.545(-78.7) BOT2^2=0.799(-45.0) BOT2^3=0.828(-37.7)
+     block e=2 d= 2 blocks=  25 med=0.939 p95=1.027 max=1.164 zmax=-28.5
+     block e=2 d= 3 blocks=  63 med=0.889 p95=1.046 max=1.084 zmax=-10.8
+     block e=2 d= 4 blocks=  63 med=0.883 p95=1.008 max=1.088 zmax=-11.9
+     block e=3 d= 1 blocks=  64 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=3 d= 2 blocks=  18 med=1.000 p95=1.160 max=1.160 zmax=-24.8
+     block e=3 d= 3 blocks=  63 med=0.922 p95=1.065 max=1.097 zmax=-20.0
+     block e=3 d= 4 blocks=  63 med=0.887 p95=1.038 max=1.062 zmax=-11.7
+     block e=2 d= 6 blocks=  63 med=0.890 p95=1.021 max=1.070 zmax=-11.6
+     block e=2 d= 7 blocks=  63 med=0.905 p95=1.026 max=1.090 zmax=-10.6
+     block e=3 d= 9 blocks=  63 med=0.898 p95=0.997 max=1.073 zmax=-10.9
+     block e=3 d=10 blocks=  63 med=0.883 p95=1.013 max=1.062 zmax=-11.7
+  small6  q=6 PrE/Pmodel=0.957 NE=103774 MIDnull=[0.901,0.934] n=20
+     TOP1^3=1.000(+0.0) TOP2^2=0.940(-8.8) TOP2^3=0.946(-8.8) TOP3^2=0.924(-11.4) TOP3^3=0.918(-12.3) TOP4^2=0.915(-12.7) TOP4^3=0.901(-14.8)
+     BOT1^2=0.784(-37.3) BOT1^3=0.555(-47.0) BOT2^2=0.853(-22.2) BOT2^3=0.873(-18.3)
+     block e=2 d= 2 blocks=  28 med=0.970 p95=1.260 max=1.360 zmax=-16.8
+     block e=2 d= 3 blocks=  63 med=0.932 p95=1.076 max=1.150 zmax=-6.9
+     block e=2 d= 4 blocks=  63 med=0.935 p95=1.060 max=1.140 zmax=-7.1
+     block e=3 d= 1 blocks=  64 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=3 d= 2 blocks=  20 med=1.000 p95=1.154 max=1.154 zmax=-6.2
+     block e=3 d= 3 blocks=  63 med=0.965 p95=1.095 max=1.169 zmax=-9.8
+     block e=3 d= 4 blocks=  63 med=0.924 p95=1.063 max=1.152 zmax=-7.2
+     block e=2 d= 6 blocks=  63 med=0.933 p95=1.106 max=1.126 zmax=-6.5
+     block e=2 d= 7 blocks=  63 med=0.935 p95=1.085 max=1.122 zmax=-6.9
+     block e=3 d= 9 blocks=  63 med=0.923 p95=1.074 max=1.115 zmax=-6.0
+     block e=3 d=10 blocks=  63 med=0.918 p95=1.113 max=1.157 zmax=-9.5
+  rand1   q=1 PrE/Pmodel=0.986 NE=14336074 MIDnull=[1.109,1.168] n=20
+     TOP1^2=1.017(+19.2) TOP2^2=1.094(+85.3) TOP2^3=0.865(-116.5) TOP3^2=1.145(+130.3) TOP3^3=1.126(+113.2) TOP4^2=1.136(+122.9) TOP4^3=1.138(+124.7)
+     BOT2^2=1.232(+158.3) BOT2^3=1.078(+65.4)
+     block e=2 d= 1 blocks=   4 med=1.041 p95=1.094 max=1.094 zmax=+46.6
+     block e=2 d= 2 blocks=  20 med=1.245 p95=1.342 max=1.342 zmax=-184.0
+     block e=2 d= 3 blocks=  64 med=1.231 p95=1.372 max=1.399 zmax=-140.3
+     block e=2 d= 4 blocks=  64 med=1.275 p95=1.323 max=1.379 zmax=-134.9
+     block e=3 d= 2 blocks=   5 med=1.109 p95=1.135 max=1.135 zmax=-273.6
+     block e=3 d= 3 blocks=  63 med=1.307 p95=1.353 max=1.364 zmax=-140.0
+     block e=3 d= 4 blocks=  64 med=1.283 p95=1.339 max=1.361 zmax=-135.0
+     block e=2 d= 6 blocks=  64 med=1.278 p95=1.318 max=1.363 zmax=-134.9
+     block e=2 d= 7 blocks=  64 med=1.273 p95=1.327 max=1.375 zmax=-135.1
+     block e=3 d= 9 blocks=  64 med=1.275 p95=1.322 max=1.367 zmax=-135.6
+     block e=3 d=10 blocks=  64 med=1.284 p95=1.323 max=1.382 zmax=-134.2
+  rand2   q=2 PrE/Pmodel=0.981 NE=5345714 MIDnull=[1.090,1.156] n=20
+     TOP1^2=1.114(+86.4) TOP2^2=1.143(+95.7) TOP2^3=1.069(+42.8) TOP3^2=1.140(+93.3) TOP3^3=1.156(+103.8) TOP4^2=1.137(+91.2) TOP4^3=1.138(+91.6)
+     BOT2^2=1.072(+40.6) BOT2^3=1.061(+42.8)
+     block e=2 d= 1 blocks=   8 med=1.000 p95=1.332 max=1.332 zmax=+50.7
+     block e=2 d= 2 blocks=  36 med=1.239 p95=1.343 max=1.486 zmax=-106.6
+     block e=2 d= 3 blocks=  64 med=1.211 p95=1.358 max=1.399 zmax=-39.7
+     block e=2 d= 4 blocks=  64 med=1.193 p95=1.327 max=1.338 zmax=-36.5
+     block e=3 d= 2 blocks=  11 med=1.084 p95=1.196 max=1.196 zmax=-157.7
+     block e=3 d= 3 blocks=  64 med=1.232 p95=1.411 max=1.496 zmax=-61.1
+     block e=3 d= 4 blocks=  64 med=1.211 p95=1.335 max=1.356 zmax=-38.6
+     block e=2 d= 6 blocks=  64 med=1.204 p95=1.318 max=1.339 zmax=-39.0
+     block e=2 d= 7 blocks=  64 med=1.199 p95=1.323 max=1.345 zmax=-38.9
+     block e=3 d= 9 blocks=  64 med=1.205 p95=1.313 max=1.336 zmax=-39.6
+     block e=3 d=10 blocks=  64 med=1.206 p95=1.316 max=1.332 zmax=-37.8
+  rand3   q=3 PrE/Pmodel=0.947 NE=1935692 MIDnull=[0.806,0.871] n=20
+     TOP1^2=1.073(+32.6) TOP1^3=0.895(-88.6) TOP2^2=0.887(-52.5) TOP2^3=0.895(-49.2) TOP3^2=0.858(-66.3) TOP3^3=0.852(-69.3) TOP4^2=0.861(-65.1) TOP4^3=0.864(-63.4)
+     BOT1^2=0.610(-210.3) BOT1^3=0.894(-85.8) BOT2^2=0.954(-21.8) BOT2^3=0.782(-102.9)
+     block e=2 d= 1 blocks=   8 med=1.000 p95=1.040 max=1.040 zmax=+5.4
+     block e=2 d= 2 blocks=  50 med=1.011 p95=1.151 max=1.165 zmax=-62.8
+     block e=2 d= 3 blocks=  64 med=0.852 p95=1.063 max=1.111 zmax=-32.3
+     block e=2 d= 4 blocks=  64 med=0.868 p95=1.061 max=1.086 zmax=-31.5
+     block e=3 d= 1 blocks=  23 med=1.000 p95=1.000 max=1.000 zmax=-4.6
+     block e=3 d= 2 blocks=  17 med=0.986 p95=1.083 max=1.083 zmax=-30.7
+     block e=3 d= 3 blocks=  64 med=0.885 p95=1.083 max=7.871 zmax=+76.2
+     block e=3 d= 4 blocks=  64 med=0.877 p95=1.077 max=1.085 zmax=-30.0
+     block e=2 d= 6 blocks=  64 med=0.883 p95=1.063 max=1.083 zmax=-31.5
+     block e=2 d= 7 blocks=  64 med=0.875 p95=1.050 max=1.069 zmax=-31.3
+     block e=3 d= 9 blocks=  64 med=0.878 p95=1.065 max=1.082 zmax=-31.5
+     block e=3 d=10 blocks=  64 med=0.868 p95=1.073 max=1.081 zmax=-31.3
+  rand4   q=4 PrE/Pmodel=0.941 NE=722423 MIDnull=[0.897,0.949] n=20
+     TOP1^2=1.063(+13.2) TOP1^3=0.950(-17.3) TOP2^2=0.952(-15.6) TOP2^3=0.967(-11.2) TOP3^2=0.949(-16.4) TOP3^3=0.949(-16.7) TOP4^2=0.945(-17.9) TOP4^3=0.949(-16.5)
+     BOT1^2=0.784(-99.2) BOT1^3=0.842(-81.0) BOT2^2=1.015(+5.1) BOT2^3=0.888(-34.9)
+     block e=2 d= 1 blocks=   5 med=1.000 p95=1.149 max=1.149 zmax=+3.5
+     block e=2 d= 2 blocks=  40 med=1.032 p95=1.120 max=1.132 zmax=-41.3
+     block e=2 d= 3 blocks=  64 med=0.978 p95=1.107 max=1.143 zmax=-17.6
+     block e=2 d= 4 blocks=  64 med=0.966 p95=1.092 max=1.119 zmax=-15.3
+     block e=3 d= 1 blocks=  12 med=1.000 p95=1.050 max=1.050 zmax=+1.1
+     block e=3 d= 2 blocks=  25 med=1.030 p95=1.132 max=1.140 zmax=-53.6
+     block e=3 d= 3 blocks=  64 med=1.008 p95=1.149 max=1.171 zmax=-20.2
+     block e=3 d= 4 blocks=  64 med=0.966 p95=1.105 max=1.120 zmax=-16.1
+     block e=2 d= 6 blocks=  64 med=0.964 p95=1.089 max=1.132 zmax=-14.8
+     block e=2 d= 7 blocks=  64 med=0.982 p95=1.073 max=1.106 zmax=-15.1
+     block e=3 d= 9 blocks=  64 med=0.966 p95=1.100 max=1.118 zmax=-15.2
+     block e=3 d=10 blocks=  64 med=0.978 p95=1.096 max=1.125 zmax=-14.7
+  rand5   q=5 PrE/Pmodel=1.044 NE=300916 MIDnull=[0.996,1.018] n=20
+     TOP1^2=0.952(-10.6) TOP1^3=1.098(+26.7) TOP2^2=1.038(+8.9) TOP2^3=1.012(+2.9) TOP3^2=1.002(+0.5) TOP3^3=1.009(+2.1) TOP4^2=1.008(+1.8) TOP4^3=1.005(+1.2)
+     BOT1^3=1.063(+16.0) BOT2^2=1.002(+0.4) BOT2^3=1.026(+6.0)
+     block e=2 d= 1 blocks=  12 med=1.000 p95=1.082 max=1.082 zmax=-4.0
+     block e=2 d= 2 blocks=  63 med=1.102 p95=1.311 max=1.461 zmax=-25.6
+     block e=2 d= 3 blocks=  64 med=1.014 p95=1.187 max=1.234 zmax=-9.6
+     block e=2 d= 4 blocks=  64 med=1.039 p95=1.198 max=1.233 zmax=-8.1
+     block e=3 d= 1 blocks=  16 med=1.000 p95=1.030 max=1.030 zmax=+2.1
+     block e=3 d= 2 blocks=  29 med=1.085 p95=1.198 max=1.254 zmax=-36.5
+     block e=3 d= 3 blocks=  64 med=1.066 p95=1.267 max=1.295 zmax=-12.8
+     block e=3 d= 4 blocks=  64 med=1.015 p95=1.193 max=1.298 zmax=-9.0
+     block e=2 d= 6 blocks=  64 med=1.031 p95=1.173 max=1.320 zmax=-9.0
+     block e=2 d= 7 blocks=  64 med=1.025 p95=1.196 max=1.231 zmax=-8.8
+     block e=3 d= 9 blocks=  64 med=1.042 p95=1.175 max=1.238 zmax=-7.9
+     block e=3 d=10 blocks=  64 med=1.019 p95=1.186 max=1.256 zmax=-9.3
+  rand6   q=6 PrE/Pmodel=0.958 NE=103867 MIDnull=[1.047,1.071] n=20
+     TOP1^2=1.051(+9.4) TOP2^2=1.036(+5.4) TOP2^3=1.026(+3.7) TOP3^2=1.062(+9.2) TOP3^3=1.053(+7.9) TOP4^2=1.048(+7.1) TOP4^3=1.051(+7.6)
+     BOT1^2=0.988(-2.2) BOT1^3=0.000(-61.0) BOT2^2=1.113(+14.3) BOT2^3=1.111(+15.7)
+     block e=2 d= 1 blocks=  25 med=1.000 p95=1.210 max=1.341 zmax=+5.1
+     block e=2 d= 2 blocks=  47 med=1.094 p95=1.241 max=1.261 zmax=-8.6
+     block e=2 d= 3 blocks=  64 med=1.081 p95=1.237 max=1.548 zmax=+4.6
+     block e=2 d= 4 blocks=  64 med=1.061 p95=1.227 max=1.294 zmax=+5.3
+     block e=3 d= 2 blocks=  28 med=1.042 p95=1.170 max=1.190 zmax=-20.0
+     block e=3 d= 3 blocks=  64 med=1.074 p95=1.287 max=1.418 zmax=-9.5
+     block e=3 d= 4 blocks=  64 med=1.053 p95=1.203 max=1.332 zmax=+6.0
+     block e=2 d= 6 blocks=  64 med=1.065 p95=1.213 max=1.321 zmax=+5.7
+     block e=2 d= 7 blocks=  64 med=1.073 p95=1.228 max=1.270 zmax=+4.9
+     block e=3 d= 9 blocks=  64 med=1.090 p95=1.189 max=1.214 zmax=-4.4
+     block e=3 d=10 blocks=  64 med=1.062 p95=1.198 max=1.272 zmax=+4.8
+
+== run A, b=29 L=6 |I_b|=83151498 l2=12 l3=17
+  small1  q=1 PrE/Pmodel=1.000 NE=31126893 MIDnull=[0.448,0.469] n=21
+     TOP1^2=1.028(+146.3) TOP2^2=0.630(-592.5) TOP2^3=0.467(-689.4) TOP3^2=0.460(-712.5) TOP3^3=0.468(-695.9) TOP4^2=0.467(-697.8) TOP4^3=0.467(-697.6)
+     BOT1^2=0.242(-1404.0) BOT1^3=0.000(-1309.8) BOT2^2=0.482(-666.3) BOT2^3=0.482(-666.2)
+     block e=2 d= 1 blocks=  63 med=1.000 p95=1.000 max=1.000 zmax=-1.3
+     block e=2 d= 2 blocks=   7 med=1.000 p95=1.118 max=1.118 zmax=-282.6
+     block e=2 d= 3 blocks=  64 med=0.000 p95=1.250 max=1.290 zmax=-202.7
+     block e=2 d= 4 blocks= 116 med=0.000 p95=1.278 max=1.317 zmax=-140.6
+     block e=3 d= 2 blocks=  28 med=0.876 p95=1.209 max=1.296 zmax=-303.7
+     block e=3 d= 3 blocks= 116 med=0.000 p95=1.289 max=1.308 zmax=-145.9
+     block e=3 d= 4 blocks= 116 med=0.000 p95=1.266 max=1.293 zmax=-137.1
+     block e=2 d= 6 blocks= 116 med=0.000 p95=1.269 max=1.281 zmax=-137.3
+     block e=2 d= 7 blocks= 116 med=0.000 p95=1.272 max=1.281 zmax=-137.0
+     block e=3 d= 9 blocks= 116 med=0.000 p95=1.270 max=1.274 zmax=-137.2
+     block e=3 d=10 blocks= 116 med=0.000 p95=1.273 max=1.278 zmax=-137.1
+  small2  q=2 PrE/Pmodel=1.025 NE=11956038 MIDnull=[0.542,0.579] n=21
+     TOP1^2=1.000(-0.5) TOP2^2=0.605(-443.6) TOP2^3=0.483(-500.4) TOP3^2=0.542(-453.1) TOP3^3=0.579(-412.5) TOP4^2=0.574(-417.9) TOP4^3=0.575(-417.3)
+     BOT1^2=0.254(-732.0) BOT1^3=0.332(-655.0) BOT2^2=0.562(-421.9) BOT2^3=0.550(-434.3)
+     block e=2 d= 1 blocks= 112 med=1.000 p95=1.000 max=1.033 zmax=+8.2
+     block e=2 d= 2 blocks=  11 med=1.000 p95=1.428 max=1.428 zmax=-163.0
+     block e=2 d= 3 blocks=  67 med=0.661 p95=1.181 max=1.335 zmax=-124.3
+     block e=2 d= 4 blocks= 115 med=0.599 p95=0.686 max=1.228 zmax=-107.8
+     block e=3 d= 2 blocks=  32 med=0.656 p95=1.215 max=1.216 zmax=-184.1
+     block e=3 d= 3 blocks= 115 med=0.602 p95=0.723 max=1.239 zmax=-104.6
+     block e=3 d= 4 blocks= 115 med=0.591 p95=0.659 max=1.276 zmax=-106.3
+     block e=2 d= 6 blocks= 115 med=0.590 p95=0.647 max=1.270 zmax=-106.5
+     block e=2 d= 7 blocks= 115 med=0.591 p95=0.653 max=1.258 zmax=-106.5
+     block e=3 d= 9 blocks= 115 med=0.591 p95=0.648 max=1.256 zmax=-106.5
+     block e=3 d=10 blocks= 115 med=0.595 p95=0.650 max=1.261 zmax=-106.3
+  small3  q=3 PrE/Pmodel=1.022 NE=4467491 MIDnull=[0.703,0.752] n=21
+     TOP1^2=1.000(+0.0) TOP2^2=0.802(-153.7) TOP2^3=0.662(-233.0) TOP3^2=0.703(-208.3) TOP3^3=0.752(-173.0) TOP4^2=0.748(-176.2) TOP4^3=0.745(-178.3)
+     BOT1^2=0.256(-424.8) BOT1^3=0.596(-282.4) BOT2^2=0.725(-188.6) BOT2^3=0.710(-199.4)
+     block e=2 d= 1 blocks= 115 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  15 med=1.000 p95=1.137 max=1.137 zmax=-76.1
+     block e=2 d= 3 blocks=  73 med=0.808 p95=1.354 max=1.689 zmax=-79.4
+     block e=2 d= 4 blocks= 115 med=0.780 p95=0.882 max=0.940 zmax=-45.9
+     block e=3 d= 2 blocks=  35 med=0.764 p95=1.195 max=1.270 zmax=-103.4
+     block e=3 d= 3 blocks= 115 med=0.787 p95=0.904 max=1.000 zmax=-50.2
+     block e=3 d= 4 blocks= 115 med=0.775 p95=0.871 max=0.883 zmax=-48.2
+     block e=2 d= 6 blocks= 115 med=0.778 p95=0.865 max=0.875 zmax=-48.8
+     block e=2 d= 7 blocks= 115 med=0.778 p95=0.860 max=0.888 zmax=-48.8
+     block e=3 d= 9 blocks= 115 med=0.782 p95=0.862 max=0.880 zmax=-48.0
+     block e=3 d=10 blocks= 115 med=0.785 p95=0.872 max=0.876 zmax=-48.5
+  small4  q=4 PrE/Pmodel=1.029 NE=1687432 MIDnull=[0.799,0.825] n=21
+     TOP1^2=1.000(+0.0) TOP2^2=0.858(-75.5) TOP2^3=0.754(-118.4) TOP3^2=0.799(-98.4) TOP3^3=0.825(-85.1) TOP4^2=0.816(-89.5) TOP4^3=0.810(-92.5)
+     BOT1^2=0.698(-147.4) BOT1^3=0.733(-130.0) BOT2^2=0.805(-93.5) BOT2^3=0.797(-97.2)
+     block e=2 d= 1 blocks= 115 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  20 med=1.000 p95=1.097 max=1.097 zmax=-46.0
+     block e=2 d= 3 blocks=  76 med=0.883 p95=1.248 max=1.517 zmax=-55.8
+     block e=2 d= 4 blocks= 115 med=0.839 p95=0.956 max=1.028 zmax=-26.1
+     block e=3 d= 2 blocks=  40 med=0.867 p95=1.224 max=1.322 zmax=-63.0
+     block e=3 d= 3 blocks= 115 med=0.872 p95=0.982 max=1.098 zmax=-31.0
+     block e=3 d= 4 blocks= 115 med=0.849 p95=0.938 max=0.960 zmax=-28.1
+     block e=2 d= 6 blocks= 115 med=0.839 p95=0.938 max=0.966 zmax=-28.2
+     block e=2 d= 7 blocks= 115 med=0.844 p95=0.941 max=0.991 zmax=-28.6
+     block e=3 d= 9 blocks= 115 med=0.848 p95=0.943 max=0.970 zmax=-26.9
+     block e=3 d=10 blocks= 115 med=0.850 p95=0.946 max=0.966 zmax=-27.9
+  small5  q=5 PrE/Pmodel=1.035 NE=636919 MIDnull=[0.828,0.861] n=21
+     TOP1^2=1.000(+0.0) TOP1^3=0.580(-74.4) TOP2^2=0.889(-39.9) TOP2^3=0.819(-59.2) TOP3^2=0.851(-49.6) TOP3^3=0.861(-46.3) TOP4^2=0.850(-50.0) TOP4^3=0.844(-51.9)
+     BOT1^2=0.835(-60.2) BOT1^3=0.801(-66.0) BOT2^2=0.855(-47.3) BOT2^3=0.831(-55.2)
+     block e=2 d= 1 blocks= 115 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  23 med=1.000 p95=1.005 max=1.151 zmax=-29.2
+     block e=2 d= 3 blocks=  77 med=0.929 p95=1.214 max=1.625 zmax=-36.8
+     block e=2 d= 4 blocks= 115 med=0.866 p95=1.004 max=1.037 zmax=-16.0
+     block e=3 d= 1 blocks=   4 med=1.000 p95=1.000 max=1.000 zmax=-6.0
+     block e=3 d= 2 blocks=  43 med=0.906 p95=1.082 max=1.220 zmax=-38.3
+     block e=3 d= 3 blocks= 115 med=0.893 p95=1.023 max=1.083 zmax=-18.1
+     block e=3 d= 4 blocks= 115 med=0.874 p95=0.971 max=1.020 zmax=-16.7
+     block e=2 d= 6 blocks= 115 med=0.872 p95=0.990 max=1.014 zmax=-17.8
+     block e=2 d= 7 blocks= 115 med=0.877 p95=0.984 max=1.019 zmax=-15.9
+     block e=3 d= 9 blocks= 115 med=0.873 p95=0.990 max=1.008 zmax=-16.2
+     block e=3 d=10 blocks= 115 med=0.882 p95=0.995 max=1.013 zmax=-17.8
+  small6  q=6 PrE/Pmodel=1.034 NE=239175 MIDnull=[0.848,0.880] n=21
+     TOP1^2=1.000(+0.0) TOP1^3=0.846(-26.3) TOP2^2=0.890(-26.3) TOP2^3=0.840(-35.1) TOP3^2=0.880(-26.9) TOP3^3=0.879(-27.0) TOP4^2=0.865(-30.1) TOP4^3=0.864(-30.2)
+     BOT1^2=0.883(-30.2) BOT1^3=0.843(-35.0) BOT2^2=0.877(-26.9) BOT2^3=0.861(-30.5)
+     block e=2 d= 1 blocks= 115 med=1.000 p95=1.000 max=1.000 zmax=-0.0
+     block e=2 d= 2 blocks=  27 med=1.000 p95=1.000 max=1.242 zmax=-17.8
+     block e=2 d= 3 blocks=  79 med=0.951 p95=1.199 max=1.682 zmax=-22.3
+     block e=2 d= 4 blocks= 115 med=0.893 p95=1.023 max=1.074 zmax=-12.5
+     block e=3 d= 1 blocks=  13 med=1.000 p95=1.405 max=1.405 zmax=+11.3
+     block e=3 d= 2 blocks=  44 med=0.965 p95=1.100 max=1.298 zmax=-23.2
+     block e=3 d= 3 blocks= 115 med=0.914 p95=1.065 max=1.109 zmax=-13.3
+     block e=3 d= 4 blocks= 115 med=0.899 p95=1.037 max=1.072 zmax=-12.1
+     block e=2 d= 6 blocks= 115 med=0.887 p95=1.010 max=1.044 zmax=-12.6
+     block e=2 d= 7 blocks= 115 med=0.895 p95=1.033 max=1.063 zmax=-12.2
+     block e=3 d= 9 blocks= 115 med=0.895 p95=1.030 max=1.121 zmax=-12.9
+     block e=3 d=10 blocks= 115 med=0.884 p95=1.033 max=1.097 zmax=-12.9
+  rand1   q=1 PrE/Pmodel=1.008 NE=31365678 MIDnull=[0.992,1.027] n=21
+     TOP1^3=1.026(+32.5) TOP2^2=1.027(+33.6) TOP2^3=1.021(+28.1) TOP3^2=1.027(+35.7) TOP3^3=1.001(+1.9) TOP4^2=0.994(-7.8) TOP4^3=0.997(-3.8)
+     BOT1^2=1.071(+132.1) BOT1^3=1.069(+91.4) BOT2^2=1.026(+33.7) BOT2^3=1.026(+33.8)
+     block e=2 d= 2 blocks=   6 med=1.047 p95=1.098 max=1.098 zmax=+24.1
+     block e=2 d= 3 blocks=  62 med=1.126 p95=1.142 max=1.198 zmax=-173.9
+     block e=2 d= 4 blocks= 118 med=1.075 p95=1.195 max=1.230 zmax=-132.4
+     block e=3 d= 1 blocks=   4 med=1.000 p95=1.004 max=1.004 zmax=+2.1
+     block e=3 d= 2 blocks=  30 med=1.084 p95=1.132 max=1.189 zmax=-209.4
+     block e=3 d= 3 blocks= 118 med=1.094 p95=1.193 max=1.203 zmax=-130.0
+     block e=3 d= 4 blocks= 118 med=1.072 p95=1.172 max=1.190 zmax=-131.7
+     block e=2 d= 6 blocks= 118 med=1.069 p95=1.164 max=1.173 zmax=-131.8
+     block e=2 d= 7 blocks= 118 med=1.067 p95=1.158 max=1.166 zmax=-132.5
+     block e=3 d= 9 blocks= 118 med=1.064 p95=1.162 max=1.171 zmax=-131.8
+     block e=3 d=10 blocks= 118 med=1.065 p95=1.160 max=1.173 zmax=-132.6
+  rand2   q=2 PrE/Pmodel=0.968 NE=11286224 MIDnull=[0.713,1.059] n=21
+     TOP1^3=1.129(+103.2) TOP2^2=1.136(+145.8) TOP2^3=1.111(+104.1) TOP3^2=1.059(+56.2) TOP3^3=1.043(+40.5) TOP4^2=1.049(+46.0) TOP4^3=1.047(+44.2)
+     BOT1^2=0.723(-322.2) BOT1^3=0.537(-439.1) BOT2^2=0.696(-349.5) BOT2^3=0.696(-349.7)
+     block e=2 d= 2 blocks=  14 med=1.000 p95=1.328 max=1.328 zmax=-36.6
+     block e=2 d= 3 blocks=  82 med=1.151 p95=1.283 max=1.651 zmax=-145.5
+     block e=2 d= 4 blocks= 118 med=1.136 p95=1.253 max=1.302 zmax=-103.8
+     block e=3 d= 1 blocks=   6 med=1.000 p95=1.000 max=1.000 zmax=-0.2
+     block e=3 d= 2 blocks=  48 med=1.116 p95=1.244 max=1.267 zmax=-103.9
+     block e=3 d= 3 blocks= 118 med=1.123 p95=1.266 max=1.298 zmax=-102.2
+     block e=3 d= 4 blocks= 118 med=1.133 p95=1.251 max=1.302 zmax=-103.0
+     block e=2 d= 6 blocks= 118 med=1.131 p95=1.234 max=1.278 zmax=-103.0
+     block e=2 d= 7 blocks= 118 med=1.130 p95=1.241 max=1.264 zmax=-103.2
+     block e=3 d= 9 blocks= 118 med=1.138 p95=1.233 max=1.258 zmax=-103.2
+     block e=3 d=10 blocks= 118 med=1.134 p95=1.244 max=1.269 zmax=-103.1
+  rand3   q=3 PrE/Pmodel=1.018 NE=4449105 MIDnull=[1.014,1.024] n=21
+     TOP1^3=1.050(+35.3) TOP2^2=1.061(+40.7) TOP2^3=1.042(+29.4) TOP3^2=1.024(+17.0) TOP3^3=1.023(+16.2) TOP4^2=1.020(+13.6) TOP4^3=1.018(+12.3)
+     BOT1^2=1.073(+59.1) BOT1^3=1.076(+53.0) BOT2^2=1.041(+28.0) BOT2^3=1.050(+34.3)
+     block e=2 d= 2 blocks=  16 med=1.012 p95=1.193 max=1.193 zmax=+18.7
+     block e=2 d= 3 blocks= 103 med=1.118 p95=1.269 max=1.376 zmax=-67.5
+     block e=2 d= 4 blocks= 118 med=1.071 p95=1.182 max=1.245 zmax=-31.6
+     block e=3 d= 1 blocks=  15 med=1.000 p95=1.175 max=1.175 zmax=+18.3
+     block e=3 d= 2 blocks=  69 med=1.091 p95=1.197 max=1.386 zmax=-79.6
+     block e=3 d= 3 blocks= 118 med=1.069 p95=1.203 max=1.224 zmax=-30.7
+     block e=3 d= 4 blocks= 118 med=1.075 p95=1.173 max=1.216 zmax=-30.1
+     block e=2 d= 6 blocks= 118 med=1.080 p95=1.169 max=1.197 zmax=-30.9
+     block e=2 d= 7 blocks= 118 med=1.079 p95=1.166 max=1.209 zmax=-30.6
+     block e=3 d= 9 blocks= 118 med=1.069 p95=1.166 max=1.187 zmax=-30.9
+     block e=3 d=10 blocks= 118 med=1.076 p95=1.171 max=1.199 zmax=-31.5
+  rand4   q=4 PrE/Pmodel=1.013 NE=1661426 MIDnull=[0.997,1.009] n=21
+     TOP1^3=1.009(+5.4) TOP2^2=1.003(+1.7) TOP2^3=1.019(+9.1) TOP3^2=1.008(+3.7) TOP3^3=0.999(-0.6) TOP4^2=1.000(-0.0) TOP4^3=1.003(+1.6)
+     BOT1^2=1.040(+24.0) BOT1^3=1.046(+22.5) BOT2^2=1.012(+5.7) BOT2^3=1.022(+10.4)
+     block e=2 d= 2 blocks=  23 med=1.000 p95=1.157 max=1.202 zmax=-27.0
+     block e=2 d= 3 blocks= 117 med=1.100 p95=1.205 max=1.265 zmax=-44.4
+     block e=2 d= 4 blocks= 118 med=1.063 p95=1.186 max=1.232 zmax=-22.5
+     block e=3 d= 1 blocks=  24 med=1.000 p95=1.036 max=1.055 zmax=-23.7
+     block e=3 d= 2 blocks=  79 med=1.096 p95=1.206 max=1.541 zmax=-67.2
+     block e=3 d= 3 blocks= 118 med=1.059 p95=1.206 max=1.234 zmax=-23.9
+     block e=3 d= 4 blocks= 118 med=1.063 p95=1.174 max=1.248 zmax=-21.7
+     block e=2 d= 6 blocks= 118 med=1.058 p95=1.172 max=1.185 zmax=-21.9
+     block e=2 d= 7 blocks= 118 med=1.069 p95=1.170 max=1.193 zmax=-20.9
+     block e=3 d= 9 blocks= 118 med=1.064 p95=1.165 max=1.205 zmax=-21.9
+     block e=3 d=10 blocks= 118 med=1.072 p95=1.174 max=1.205 zmax=-21.6
+  rand5   q=5 PrE/Pmodel=1.032 NE=634886 MIDnull=[0.985,1.006] n=21
+     TOP1^3=1.027(+8.7) TOP2^2=1.036(+11.4) TOP2^3=1.012(+4.0) TOP3^2=1.006(+2.1) TOP3^3=0.991(-3.0) TOP4^2=0.997(-1.0) TOP4^3=1.001(+0.3)
+     BOT1^2=1.062(+29.0) BOT1^3=1.083(+27.7) BOT2^2=1.009(+2.9) BOT2^3=1.025(+8.1)
+     block e=2 d= 2 blocks=  27 med=1.000 p95=1.211 max=1.240 zmax=+4.3
+     block e=2 d= 3 blocks= 109 med=1.063 p95=1.193 max=1.330 zmax=-18.8
+     block e=2 d= 4 blocks= 118 med=1.031 p95=1.168 max=1.228 zmax=-10.7
+     block e=3 d= 1 blocks=  23 med=1.000 p95=1.083 max=1.117 zmax=+2.6
+     block e=3 d= 2 blocks=  74 med=1.064 p95=1.156 max=1.219 zmax=-30.1
+     block e=3 d= 3 blocks= 118 med=1.012 p95=1.168 max=1.214 zmax=-10.3
+     block e=3 d= 4 blocks= 118 med=1.033 p95=1.149 max=1.181 zmax=-10.9
+     block e=2 d= 6 blocks= 118 med=1.024 p95=1.146 max=1.219 zmax=-11.0
+     block e=2 d= 7 blocks= 118 med=1.033 p95=1.156 max=1.194 zmax=-10.9
+     block e=3 d= 9 blocks= 118 med=1.035 p95=1.164 max=1.187 zmax=-10.8
+     block e=3 d=10 blocks= 118 med=1.027 p95=1.158 max=1.222 zmax=-11.2
+  rand6   q=6 PrE/Pmodel=0.986 NE=227942 MIDnull=[1.027,1.044] n=21
+     TOP1^3=1.021(+5.4) TOP2^2=0.984(-3.5) TOP2^3=1.050(+10.8) TOP3^2=1.027(+5.8) TOP3^3=1.039(+8.5) TOP4^2=1.031(+6.7) TOP4^3=1.044(+9.6)
+     BOT1^2=1.075(+13.2) BOT1^3=1.057(+12.4) BOT2^2=1.053(+11.3) BOT2^3=1.045(+9.7)
+     block e=2 d= 2 blocks=  30 med=1.007 p95=1.164 max=1.186 zmax=-10.6
+     block e=2 d= 3 blocks= 116 med=1.096 p95=1.258 max=1.514 zmax=-14.3
+     block e=2 d= 4 blocks= 116 med=1.055 p95=1.222 max=1.291 zmax=-8.1
+     block e=3 d= 1 blocks=  39 med=1.000 p95=1.254 max=1.419 zmax=+4.2
+     block e=3 d= 2 blocks=  88 med=1.099 p95=1.449 max=1.891 zmax=-17.4
+     block e=3 d= 3 blocks= 116 med=1.048 p95=1.258 max=1.302 zmax=-6.8
+     block e=3 d= 4 blocks= 116 med=1.073 p95=1.212 max=1.278 zmax=-7.4
+     block e=2 d= 6 blocks= 116 med=1.072 p95=1.226 max=1.294 zmax=-6.0
+     block e=2 d= 7 blocks= 116 med=1.082 p95=1.231 max=1.284 zmax=-7.4
+     block e=3 d= 9 blocks= 116 med=1.071 p95=1.214 max=1.258 zmax=-6.4
+     block e=3 d=10 blocks= 116 med=1.057 p95=1.233 max=1.335 zmax=-7.5
+
+== run A, b=30 L=6 |I_b|=494386079 l2=12 l3=18
+  small1  q=1 PrE/Pmodel=0.979 NE=181081304 MIDnull=[0.852,0.925] n=22
+     TOP1^3=0.997(-16.5) TOP2^2=0.973(-81.4) TOP2^3=0.894(-338.6) TOP3^2=0.893(-330.4) TOP3^3=0.892(-334.4) TOP4^2=0.893(-330.6) TOP4^3=0.893(-328.9)
+     BOT1^2=0.796(-1260.5) BOT1^3=0.000(-3086.2) BOT2^2=1.111(+279.0) BOT2^3=1.049(+118.2)
+     block e=2 d= 2 blocks=  41 med=1.021 p95=1.108 max=1.129 zmax=-279.7
+     block e=2 d= 3 blocks= 582 med=1.127 p95=1.170 max=1.212 zmax=-165.4
+     block e=2 d= 4 blocks= 608 med=1.087 p95=1.151 max=1.204 zmax=-140.4
+     block e=3 d= 1 blocks=  73 med=1.000 p95=1.000 max=1.010 zmax=+7.2
+     block e=3 d= 2 blocks=  47 med=1.028 p95=1.124 max=1.139 zmax=-257.1
+     block e=3 d= 3 blocks= 530 med=1.129 p95=1.157 max=1.218 zmax=-222.8
+     block e=3 d= 4 blocks= 608 med=1.090 p95=1.157 max=1.213 zmax=-141.9
+     block e=2 d= 6 blocks= 608 med=1.089 p95=1.135 max=1.187 zmax=-139.2
+     block e=2 d= 7 blocks= 608 med=1.090 p95=1.141 max=1.207 zmax=-139.1
+     block e=3 d= 9 blocks= 608 med=1.088 p95=1.138 max=1.192 zmax=-139.5
+     block e=3 d=10 blocks= 608 med=1.091 p95=1.137 max=1.192 zmax=-139.5
+  small2  q=2 PrE/Pmodel=0.985 NE=68225045 MIDnull=[0.933,0.981] n=22
+     TOP1^3=1.018(+74.1) TOP2^2=0.958(-94.3) TOP2^3=0.964(-85.2) TOP3^2=0.948(-119.4) TOP3^3=0.941(-136.0) TOP4^2=0.945(-126.8) TOP4^3=0.947(-122.4)
+     BOT1^2=0.799(-652.4) BOT1^3=0.512(-1120.6) BOT2^2=1.032(+70.4) BOT2^3=1.087(+173.0)
+     block e=2 d= 2 blocks=  62 med=1.021 p95=1.158 max=1.375 zmax=-196.1
+     block e=2 d= 3 blocks= 587 med=1.161 p95=1.205 max=4.329 zmax=-130.1
+     block e=2 d= 4 blocks= 606 med=1.119 p95=1.193 max=1.249 zmax=-103.6
+     block e=3 d= 1 blocks= 124 med=1.000 p95=1.000 max=1.028 zmax=+9.5
+     block e=3 d= 2 blocks=  67 med=1.030 p95=1.168 max=1.246 zmax=-137.5
+     block e=3 d= 3 blocks= 535 med=1.162 p95=1.204 max=1.456 zmax=-167.8
+     block e=3 d= 4 blocks= 606 med=1.122 p95=1.192 max=1.270 zmax=-104.0
+     block e=2 d= 6 blocks= 606 med=1.126 p95=1.179 max=1.254 zmax=-105.8
+     block e=2 d= 7 blocks= 606 med=1.126 p95=1.179 max=1.254 zmax=-105.8
+     block e=3 d= 9 blocks= 606 med=1.126 p95=1.184 max=1.244 zmax=-105.7
+     block e=3 d=10 blocks= 606 med=1.129 p95=1.180 max=1.249 zmax=-105.6
+  small3  q=3 PrE/Pmodel=0.976 NE=25317434 MIDnull=[0.854,0.971] n=22
+     TOP1^2=0.944(-73.5) TOP1^3=1.015(+41.1) TOP2^2=0.959(-66.8) TOP2^3=0.921(-133.0) TOP3^2=0.954(-75.3) TOP3^3=0.949(-83.9) TOP4^2=0.952(-77.8) TOP4^3=0.953(-76.0)
+     BOT1^2=0.806(-366.6) BOT1^3=0.701(-487.8) BOT2^2=0.931(-108.8) BOT2^3=0.938(-107.9)
+     block e=2 d= 1 blocks=  35 med=1.000 p95=1.000 max=1.090 zmax=+16.6
+     block e=2 d= 2 blocks=  80 med=1.000 p95=1.135 max=1.277 zmax=-115.2
+     block e=2 d= 3 blocks= 587 med=1.141 p95=1.237 max=6.854 zmax=+141.0
+     block e=2 d= 4 blocks= 602 med=1.110 p95=1.207 max=1.276 zmax=-76.2
+     block e=3 d= 1 blocks= 162 med=1.000 p95=1.000 max=1.000 zmax=-1.1
+     block e=3 d= 2 blocks=  84 med=1.014 p95=1.124 max=1.185 zmax=-84.2
+     block e=3 d= 3 blocks= 540 med=1.157 p95=1.245 max=6.595 zmax=+164.5
+     block e=3 d= 4 blocks= 602 med=1.113 p95=1.206 max=3.283 zmax=-76.5
+     block e=2 d= 6 blocks= 602 med=1.125 p95=1.196 max=1.267 zmax=-77.3
+     block e=2 d= 7 blocks= 602 med=1.123 p95=1.196 max=1.274 zmax=-77.3
+     block e=3 d= 9 blocks= 602 med=1.123 p95=1.197 max=1.264 zmax=-77.3
+     block e=3 d=10 blocks= 602 med=1.126 p95=1.198 max=1.260 zmax=-77.2
+  small4  q=4 PrE/Pmodel=0.974 NE=9464568 MIDnull=[0.844,0.939] n=22
+     TOP1^2=0.922(-86.1) TOP1^3=0.978(-39.2) TOP2^2=0.932(-77.1) TOP2^3=0.918(-95.5) TOP3^2=0.925(-84.6) TOP3^3=0.916(-95.4) TOP4^2=0.921(-89.0) TOP4^3=0.922(-88.6)
+     BOT1^2=0.895(-168.9) BOT1^3=0.750(-283.4) BOT2^2=0.871(-146.6) BOT2^3=0.966(-40.6)
+     block e=2 d= 1 blocks=  73 med=1.000 p95=1.000 max=1.000 zmax=-20.8
+     block e=2 d= 2 blocks= 100 med=1.000 p95=1.077 max=1.325 zmax=-70.1
+     block e=2 d= 3 blocks= 588 med=0.988 p95=1.200 max=6.451 zmax=+81.7
+     block e=2 d= 4 blocks= 600 med=0.971 p95=1.167 max=1.254 zmax=-45.5
+     block e=3 d= 1 blocks= 197 med=1.000 p95=1.000 max=1.096 zmax=+7.1
+     block e=3 d= 2 blocks= 107 med=1.000 p95=1.076 max=1.153 zmax=-48.8
+     block e=3 d= 3 blocks= 546 med=1.044 p95=1.191 max=6.578 zmax=+96.3
+     block e=3 d= 4 blocks= 600 med=0.981 p95=1.169 max=1.259 zmax=-51.6
+     block e=2 d= 6 blocks= 600 med=0.980 p95=1.158 max=1.230 zmax=-39.7
+     block e=2 d= 7 blocks= 600 med=0.996 p95=1.156 max=1.206 zmax=-40.3
+     block e=3 d= 9 blocks= 600 med=0.974 p95=1.161 max=1.205 zmax=-40.0
+     block e=3 d=10 blocks= 600 med=0.983 p95=1.159 max=1.224 zmax=-39.9
+  small5  q=5 PrE/Pmodel=0.974 NE=3551002 MIDnull=[0.866,0.950] n=22
+     TOP1^2=0.959(-33.1) TOP1^3=0.996(-4.9) TOP2^2=0.938(-48.0) TOP2^3=0.922(-61.9) TOP3^2=0.950(-38.9) TOP3^3=0.943(-43.8) TOP4^2=0.943(-43.9) TOP4^3=0.943(-44.0)
+     BOT1^2=0.898(-99.8) BOT1^3=0.823(-136.7) BOT2^2=0.890(-78.1) BOT2^3=0.982(-14.5)
+     block e=2 d= 1 blocks= 103 med=1.000 p95=1.000 max=1.165 zmax=+10.2
+     block e=2 d= 2 blocks= 116 med=1.000 p95=1.137 max=1.361 zmax=-46.7
+     block e=2 d= 3 blocks= 587 med=1.000 p95=1.234 max=5.347 zmax=+40.7
+     block e=2 d= 4 blocks= 598 med=0.959 p95=1.192 max=1.297 zmax=-25.0
+     block e=3 d= 1 blocks= 226 med=1.000 p95=1.000 max=1.149 zmax=+6.7
+     block e=3 d= 2 blocks= 126 med=1.000 p95=1.184 max=1.356 zmax=-38.7
+     block e=3 d= 3 blocks= 550 med=1.014 p95=1.240 max=6.420 zmax=+64.4
+     block e=3 d= 4 blocks= 598 med=0.972 p95=1.193 max=1.360 zmax=-29.0
+     block e=2 d= 6 blocks= 598 med=0.963 p95=1.186 max=1.221 zmax=-20.7
+     block e=2 d= 7 blocks= 598 med=0.949 p95=1.184 max=1.277 zmax=-21.1
+     block e=3 d= 9 blocks= 598 med=0.954 p95=1.187 max=1.247 zmax=-20.8
+     block e=3 d=10 blocks= 598 med=0.953 p95=1.193 max=1.241 zmax=-20.8
+  small6  q=6 PrE/Pmodel=0.943 NE=1290745 MIDnull=[0.862,0.954] n=22
+     TOP1^2=0.980(-10.9) TOP1^3=0.998(-1.5) TOP2^2=0.932(-34.7) TOP2^3=0.947(-27.8) TOP3^2=0.954(-23.2) TOP3^3=0.945(-28.2) TOP4^2=0.947(-27.0) TOP4^3=0.949(-25.7)
+     BOT1^2=0.860(-92.2) BOT1^3=0.712(-146.5) BOT2^2=0.920(-38.7) BOT2^3=0.981(-10.0)
+     block e=2 d= 1 blocks= 133 med=1.000 p95=1.000 max=1.035 zmax=+1.5
+     block e=2 d= 2 blocks= 139 med=1.000 p95=1.122 max=1.382 zmax=-28.3
+     block e=2 d= 3 blocks= 589 med=1.010 p95=1.242 max=5.066 zmax=+26.1
+     block e=2 d= 4 blocks= 597 med=0.970 p95=1.203 max=1.312 zmax=-13.2
+     block e=3 d= 1 blocks= 252 med=1.000 p95=1.000 max=1.347 zmax=+4.3
+     block e=3 d= 2 blocks= 147 med=1.000 p95=1.173 max=1.667 zmax=-23.2
+     block e=3 d= 3 blocks= 554 med=1.020 p95=1.257 max=6.324 zmax=+40.7
+     block e=3 d= 4 blocks= 597 med=0.985 p95=1.197 max=1.408 zmax=-16.1
+     block e=2 d= 6 blocks= 597 med=0.969 p95=1.196 max=1.267 zmax=-11.1
+     block e=2 d= 7 blocks= 597 med=0.974 p95=1.199 max=1.301 zmax=-11.5
+     block e=3 d= 9 blocks= 597 med=0.965 p95=1.201 max=1.282 zmax=-11.4
+     block e=3 d=10 blocks= 597 med=0.971 p95=1.200 max=1.285 zmax=-12.0
+  rand1   q=1 PrE/Pmodel=0.958 NE=177248188 MIDnull=[1.055,1.143] n=22
+     TOP1^2=1.159(+489.4) TOP1^3=1.147(+391.1) TOP2^2=1.096(+291.6) TOP2^3=1.105(+316.3) TOP3^2=1.125(+379.4) TOP3^3=1.127(+384.1) TOP4^2=1.122(+369.4) TOP4^3=1.124(+375.0)
+     BOT1^2=0.000(-3034.9) BOT1^3=0.000(-3034.9) BOT2^2=1.120(+187.9) BOT2^3=1.171(+491.0)
+     block e=2 d= 1 blocks=  22 med=1.000 p95=1.086 max=1.176 zmax=+63.0
+     block e=2 d= 2 blocks=  48 med=1.108 p95=1.343 max=1.359 zmax=-336.8
+     block e=2 d= 3 blocks= 583 med=1.346 p95=1.404 max=1.715 zmax=-174.7
+     block e=2 d= 4 blocks= 611 med=1.301 p95=1.391 max=1.494 zmax=-152.9
+     block e=3 d= 1 blocks=  16 med=1.000 p95=1.072 max=1.072 zmax=+44.6
+     block e=3 d= 2 blocks=  49 med=1.130 p95=1.394 max=1.520 zmax=-341.1
+     block e=3 d= 3 blocks= 532 med=1.345 p95=1.385 max=1.559 zmax=-215.1
+     block e=3 d= 4 blocks= 611 med=1.300 p95=1.409 max=1.511 zmax=-152.7
+     block e=2 d= 6 blocks= 611 med=1.303 p95=1.376 max=1.455 zmax=-151.0
+     block e=2 d= 7 blocks= 611 med=1.301 p95=1.374 max=1.464 zmax=-151.0
+     block e=3 d= 9 blocks= 611 med=1.304 p95=1.376 max=1.460 zmax=-151.5
+     block e=3 d=10 blocks= 611 med=1.302 p95=1.378 max=1.475 zmax=-150.9
+  rand2   q=2 PrE/Pmodel=1.008 NE=69762678 MIDnull=[0.904,0.925] n=22
+     TOP1^2=0.968(-85.4) TOP1^3=0.945(-135.5) TOP2^2=0.934(-154.2) TOP2^3=0.964(-83.1) TOP3^2=0.920(-185.4) TOP3^3=0.923(-179.4) TOP4^2=0.916(-195.6) TOP4^3=0.915(-197.5)
+     BOT1^2=0.965(-115.1) BOT1^3=1.018(+40.8) BOT2^2=0.848(-388.6) BOT2^3=1.030(+84.8)
+     block e=2 d= 1 blocks=  57 med=1.000 p95=1.000 max=1.164 zmax=+23.0
+     block e=2 d= 2 blocks=  97 med=1.009 p95=1.131 max=1.307 zmax=-184.9
+     block e=2 d= 3 blocks= 609 med=1.076 p95=1.148 max=1.249 zmax=-110.5
+     block e=2 d= 4 blocks= 610 med=1.044 p95=1.108 max=1.194 zmax=-97.0
+     block e=3 d= 1 blocks=  47 med=1.000 p95=1.006 max=1.031 zmax=-24.6
+     block e=3 d= 2 blocks=  98 med=1.005 p95=1.133 max=1.200 zmax=-179.7
+     block e=3 d= 3 blocks= 579 med=1.077 p95=1.164 max=1.603 zmax=-111.2
+     block e=3 d= 4 blocks= 610 med=1.040 p95=1.113 max=1.186 zmax=-97.4
+     block e=2 d= 6 blocks= 610 med=1.051 p95=1.104 max=1.150 zmax=-97.7
+     block e=2 d= 7 blocks= 610 med=1.049 p95=1.099 max=1.153 zmax=-97.7
+     block e=3 d= 9 blocks= 610 med=1.050 p95=1.101 max=1.156 zmax=-97.9
+     block e=3 d=10 blocks= 610 med=1.049 p95=1.099 max=1.147 zmax=-97.7
+  rand3   q=3 PrE/Pmodel=1.001 NE=25963813 MIDnull=[1.053,1.062] n=22
+     TOP1^2=1.061(+97.9) TOP1^3=1.066(+89.7) TOP2^2=1.060(+99.8) TOP2^3=1.055(+89.5) TOP3^2=1.057(+95.0) TOP3^3=1.062(+102.4) TOP4^2=1.055(+91.4) TOP4^3=1.055(+90.5)
+     BOT1^3=1.069(+114.7) BOT2^2=1.095(+151.5) BOT2^3=1.052(+76.8)
+     block e=2 d= 1 blocks=  60 med=1.000 p95=1.083 max=1.209 zmax=-112.8
+     block e=2 d= 2 blocks= 133 med=1.065 p95=1.302 max=2.545 zmax=+125.7
+     block e=2 d= 3 blocks= 611 med=1.179 p95=1.305 max=1.600 zmax=-51.8
+     block e=2 d= 4 blocks= 611 med=1.162 p95=1.251 max=1.318 zmax=-64.9
+     block e=3 d= 1 blocks=  44 med=1.000 p95=1.011 max=1.107 zmax=-38.8
+     block e=3 d= 2 blocks= 153 med=1.078 p95=1.232 max=1.280 zmax=-113.0
+     block e=3 d= 3 blocks= 598 med=1.181 p95=1.317 max=1.485 zmax=-63.3
+     block e=3 d= 4 blocks= 611 med=1.167 p95=1.246 max=1.359 zmax=-64.5
+     block e=2 d= 6 blocks= 611 med=1.176 p95=1.235 max=1.276 zmax=-41.4
+     block e=2 d= 7 blocks= 611 med=1.169 p95=1.237 max=1.281 zmax=-42.0
+     block e=3 d= 9 blocks= 611 med=1.173 p95=1.237 max=1.319 zmax=-43.2
+     block e=3 d=10 blocks= 611 med=1.173 p95=1.235 max=1.284 zmax=-42.8
+  rand4   q=4 PrE/Pmodel=0.994 NE=9666436 MIDnull=[1.018,1.030] n=22
+     TOP1^2=0.980(-20.2) TOP1^3=1.019(+24.4) TOP2^2=1.038(+43.2) TOP2^3=1.034(+38.6) TOP3^2=1.028(+32.1) TOP3^3=1.030(+34.3) TOP4^2=1.027(+31.0) TOP4^3=1.029(+32.7)
+     BOT1^2=1.013(+10.4) BOT1^3=1.039(+44.9) BOT2^2=1.026(+29.8) BOT2^3=1.024(+25.5)
+     block e=2 d= 1 blocks=  63 med=1.000 p95=1.088 max=1.271 zmax=-45.8
+     block e=2 d= 2 blocks= 191 med=1.069 p95=1.266 max=1.949 zmax=-73.2
+     block e=2 d= 3 blocks= 604 med=1.074 p95=1.276 max=1.898 zmax=-36.5
+     block e=2 d= 4 blocks= 604 med=1.075 p95=1.227 max=1.277 zmax=-31.6
+     block e=3 d= 1 blocks=  99 med=1.000 p95=1.014 max=1.355 zmax=-53.6
+     block e=3 d= 2 blocks= 190 med=1.065 p95=1.242 max=1.691 zmax=-65.9
+     block e=3 d= 3 blocks= 604 med=1.101 p95=1.281 max=1.428 zmax=-39.4
+     block e=3 d= 4 blocks= 604 med=1.075 p95=1.232 max=1.333 zmax=-33.6
+     block e=2 d= 6 blocks= 604 med=1.083 p95=1.223 max=1.273 zmax=-32.9
+     block e=2 d= 7 blocks= 604 med=1.076 p95=1.222 max=1.271 zmax=-32.1
+     block e=3 d= 9 blocks= 604 med=1.079 p95=1.218 max=1.281 zmax=-32.4
+     block e=3 d=10 blocks= 604 med=1.079 p95=1.220 max=1.274 zmax=-32.5
+  rand5   q=5 PrE/Pmodel=0.966 NE=3521183 MIDnull=[1.059,1.078] n=22
+     TOP1^2=0.926(-55.0) TOP1^3=0.871(-82.7) TOP2^2=1.078(+60.3) TOP2^3=1.081(+61.3) TOP3^2=1.068(+52.3) TOP3^3=1.075(+57.5) TOP4^2=1.068(+52.4) TOP4^3=1.070(+53.7)
+     BOT1^3=1.058(+44.8) BOT2^2=1.090(+63.8) BOT2^3=1.053(+36.1)
+     block e=2 d= 1 blocks=  86 med=1.000 p95=1.000 max=1.321 zmax=+11.8
+     block e=2 d= 2 blocks= 193 med=1.061 p95=1.294 max=1.493 zmax=-40.7
+     block e=2 d= 3 blocks= 597 med=1.104 p95=1.326 max=1.564 zmax=-21.4
+     block e=2 d= 4 blocks= 597 med=1.116 p95=1.265 max=1.365 zmax=-20.9
+     block e=3 d= 1 blocks=  59 med=1.000 p95=1.031 max=1.438 zmax=-36.0
+     block e=3 d= 2 blocks= 202 med=1.061 p95=1.358 max=2.866 zmax=-40.7
+     block e=3 d= 3 blocks= 593 med=1.128 p95=1.327 max=2.320 zmax=-22.7
+     block e=3 d= 4 blocks= 597 med=1.115 p95=1.263 max=1.332 zmax=-20.8
+     block e=2 d= 6 blocks= 597 med=1.108 p95=1.259 max=1.351 zmax=-18.5
+     block e=2 d= 7 blocks= 597 med=1.117 p95=1.261 max=1.304 zmax=-18.9
+     block e=3 d= 9 blocks= 597 med=1.123 p95=1.261 max=1.308 zmax=-18.0
+     block e=3 d=10 blocks= 597 med=1.112 p95=1.264 max=1.318 zmax=-18.1
+  rand6   q=6 PrE/Pmodel=0.937 NE=1283149 MIDnull=[0.979,1.012] n=22
+     TOP1^2=0.935(-27.9) TOP1^3=0.961(-20.8) TOP2^2=1.032(+16.4) TOP2^3=1.020(+10.1) TOP3^2=1.006(+3.0) TOP3^3=1.004(+2.3) TOP4^2=1.010(+5.1) TOP4^3=1.006(+3.1)
+     BOT1^2=0.904(-63.0) BOT1^3=0.757(-123.0) BOT2^2=1.066(+33.9) BOT2^3=1.089(+40.3)
+     block e=2 d= 1 blocks=  80 med=1.000 p95=1.014 max=1.243 zmax=+4.9
+     block e=2 d= 2 blocks= 233 med=1.031 p95=1.257 max=1.464 zmax=-22.7
+     block e=2 d= 3 blocks= 596 med=1.032 p95=1.241 max=1.747 zmax=-19.0
+     block e=2 d= 4 blocks= 597 med=1.030 p95=1.200 max=1.323 zmax=-10.3
+     block e=3 d= 1 blocks= 128 med=1.000 p95=1.000 max=1.096 zmax=-12.0
+     block e=3 d= 2 blocks= 238 med=1.032 p95=1.246 max=1.650 zmax=-24.4
+     block e=3 d= 3 blocks= 593 med=1.032 p95=1.246 max=2.054 zmax=-14.6
+     block e=3 d= 4 blocks= 597 med=1.034 p95=1.199 max=1.284 zmax=-9.7
+     block e=2 d= 6 blocks= 597 med=1.035 p95=1.190 max=1.274 zmax=-9.0
+     block e=2 d= 7 blocks= 597 med=1.028 p95=1.206 max=1.352 zmax=-8.4
+     block e=3 d= 9 blocks= 597 med=1.032 p95=1.199 max=1.256 zmax=-9.1
+     block e=3 d=10 blocks= 597 med=1.026 p95=1.199 max=1.282 zmax=-9.2
+
+== run B, b=102 L=21 l2=41 l3=61 N=300000000 mode=roots
+  small2  q=2 PrE/Pmodel=0.914 NE=37472665 MIDnull=[0.922,0.926] n=66
+     TOP1^2=0.666(-974.4) TOP1^3=0.383(-1402.0) TOP2^2=0.866(-126.8) TOP2^3=0.892(-101.2) TOP3^2=0.922(-71.5) TOP3^3=0.925(-68.5) TOP4^2=0.925(-68.4) TOP4^3=0.924(-69.8) TOP5^2=0.921(-72.0) TOP5^3=0.924(-69.3) TOP6^2=0.926(-67.6) TOP6^3=0.924(-69.4) TOP7^2=0.922(-71.1) TOP7^3=0.923(-70.4) TOP8^2=0.925(-69.0) TOP8^3=0.926(-67.8)
+     BOT1^2=0.757(-315.2) BOT1^3=0.450(-503.8) BOT2^2=0.875(-131.2) BOT2^3=0.884(-115.9) BOT3^2=0.925(-69.4) BOT3^3=0.923(-68.0) BOT4^2=0.925(-68.5) BOT4^3=0.920(-73.2)
+  small4  q=4 PrE/Pmodel=0.916 NE=5132372 MIDnull=[0.905,0.914] n=66
+     TOP1^2=0.837(-216.5) TOP1^3=0.654(-347.3) TOP2^2=0.818(-84.9) TOP2^3=0.895(-48.6) TOP3^2=0.910(-40.6) TOP3^3=0.909(-41.2) TOP4^2=0.908(-41.5) TOP4^3=0.911(-40.1) TOP5^2=0.906(-42.4) TOP5^3=0.906(-42.4) TOP6^2=0.907(-42.1) TOP6^3=0.908(-41.7) TOP7^2=0.908(-41.8) TOP7^3=0.907(-42.2) TOP8^2=0.909(-41.0) TOP8^3=0.905(-42.9)
+     BOT1^2=0.849(-96.5) BOT1^3=0.694(-138.5) BOT2^2=0.870(-61.4) BOT2^3=0.896(-48.4) BOT3^2=0.906(-42.9) BOT3^3=0.914(-39.2) BOT4^2=0.913(-39.5) BOT4^3=0.908(-41.8)
+  small6  q=6 PrE/Pmodel=0.921 NE=705915 MIDnull=[0.911,0.932] n=66
+     TOP1^2=0.903(-54.7) TOP1^3=0.754(-103.2) TOP2^2=0.805(-41.0) TOP2^3=0.916(-17.5) TOP3^2=0.918(-16.7) TOP3^3=0.923(-15.6) TOP4^2=0.915(-17.3) TOP4^3=0.918(-16.8) TOP5^2=0.925(-15.3) TOP5^3=0.916(-17.2) TOP6^2=0.911(-18.2) TOP6^3=0.916(-17.2) TOP7^2=0.920(-16.4) TOP7^3=0.919(-16.5) TOP8^2=0.922(-15.9) TOP8^3=0.914(-17.6)
+     BOT1^2=0.843(-37.0) BOT1^3=0.794(-42.0) BOT2^2=0.899(-21.2) BOT2^3=0.913(-18.0) BOT3^2=0.919(-16.6) BOT3^3=0.922(-15.9) BOT4^2=0.920(-16.3) BOT4^3=0.922(-15.9)
+  small8  q=8 PrE/Pmodel=0.922 NE=96661 MIDnull=[0.898,0.953] n=66
+     TOP1^2=0.938(-14.3) TOP1^3=0.804(-33.1) TOP2^2=0.811(-16.9) TOP2^3=0.941(-5.3) TOP3^2=0.925(-6.5) TOP3^3=0.923(-6.7) TOP4^2=0.925(-6.6) TOP4^3=0.942(-5.0) TOP5^2=0.935(-5.7) TOP5^3=0.930(-6.1) TOP6^2=0.903(-8.5) TOP6^3=0.933(-5.8) TOP7^2=0.936(-5.6) TOP7^3=0.939(-5.3) TOP8^2=0.934(-5.8) TOP8^3=0.915(-7.4)
+     BOT1^2=0.843(-13.6) BOT1^3=0.809(-16.6) BOT2^2=0.909(-8.0) BOT2^3=0.916(-7.3) BOT3^2=0.929(-6.2) BOT3^3=0.931(-6.0) BOT4^2=0.940(-5.2) BOT4^3=0.918(-7.2)
+  rand2   q=2 PrE/Pmodel=1.000 NE=41012766 MIDnull=[1.014,1.021] n=66
+     TOP1^3=1.020(+13.5) TOP2^2=1.012(+11.0) TOP2^3=1.006(+6.0) TOP3^2=1.020(+19.0) TOP3^3=1.017(+16.5) TOP4^2=1.019(+18.2) TOP4^3=1.019(+18.3) TOP5^2=1.017(+16.8) TOP5^3=1.018(+17.7) TOP6^2=1.017(+16.6) TOP6^3=1.018(+17.3) TOP7^2=1.018(+16.9) TOP7^3=1.018(+17.7) TOP8^2=1.019(+18.0) TOP8^3=1.019(+18.6)
+     BOT1^2=1.031(+29.5) BOT1^3=1.029(+28.0) BOT2^2=1.048(+35.7) BOT2^3=1.022(+21.2) BOT3^2=1.020(+19.1) BOT3^3=1.026(+26.9) BOT4^2=1.018(+17.6) BOT4^3=1.019(+18.2)
+  rand4   q=4 PrE/Pmodel=1.000 NE=5606035 MIDnull=[1.012,1.020] n=66
+     TOP1^3=1.020(+6.9) TOP2^2=1.023(+10.6) TOP2^3=1.013(+6.2) TOP3^2=1.013(+6.0) TOP3^3=1.016(+7.5) TOP4^2=1.015(+6.9) TOP4^3=1.017(+7.9) TOP5^2=1.012(+5.7) TOP5^3=1.019(+9.2) TOP6^2=1.016(+7.6) TOP6^3=1.017(+8.0) TOP7^2=1.015(+7.0) TOP7^3=1.012(+5.9) TOP8^2=1.017(+8.1) TOP8^3=1.016(+7.4)
+     BOT1^2=1.014(+6.5) BOT1^3=1.022(+10.6) BOT2^2=1.013(+6.2) BOT2^3=1.015(+7.0) BOT3^2=1.013(+6.3) BOT3^3=1.015(+7.1) BOT4^2=1.014(+6.6) BOT4^3=1.015(+6.9)
+  rand6   q=6 PrE/Pmodel=1.000 NE=766358 MIDnull=[1.008,1.031] n=66
+     TOP1^3=1.020(+3.5) TOP2^2=1.005(+1.1) TOP2^3=1.014(+2.9) TOP3^2=1.022(+4.6) TOP3^3=1.021(+4.4) TOP4^2=1.027(+5.6) TOP4^3=1.025(+5.3) TOP5^2=1.022(+4.6) TOP5^3=1.020(+4.3) TOP6^2=1.026(+5.5) TOP6^3=1.028(+5.9) TOP7^2=1.017(+3.6) TOP7^3=1.018(+3.8) TOP8^2=1.018(+3.9) TOP8^3=1.018(+3.8)
+     BOT1^2=1.041(+5.1) BOT1^3=1.028(+6.1) BOT2^2=1.017(+3.6) BOT2^3=1.032(+7.1) BOT3^2=1.022(+4.7) BOT3^3=1.030(+6.4) BOT4^2=1.022(+4.6) BOT4^3=1.022(+4.6)
+  rand8   q=8 PrE/Pmodel=0.991 NE=103826 MIDnull=[0.993,1.040] n=66
+     TOP1^2=1.036(+2.1) TOP1^3=1.007(+0.5) TOP2^2=0.996(-0.3) TOP2^3=1.025(+2.2) TOP3^2=1.025(+2.2) TOP3^3=1.024(+2.2) TOP4^2=1.017(+1.6) TOP4^3=1.022(+2.0) TOP5^2=1.006(+0.5) TOP5^3=1.030(+2.7) TOP6^2=1.021(+1.9) TOP6^3=1.014(+1.2) TOP7^2=1.003(+0.3) TOP7^3=1.019(+1.8) TOP8^2=1.011(+1.0) TOP8^3=1.009(+0.8)
+     BOT1^2=0.876(-9.7) BOT1^3=0.896(-9.4) BOT2^2=1.034(+2.9) BOT2^3=1.020(+1.7) BOT3^2=1.001(+0.1) BOT3^3=0.999(-0.1) BOT4^2=1.022(+1.9) BOT4^3=1.019(+1.8)
+
+== run B, b=128 L=26 l2=51 l3=77 N=300000000 mode=roots
+  small2  q=2 PrE/Pmodel=0.995 NE=40699393 MIDnull=[0.834,0.840] n=92
+     TOP1^3=1.006(+23.6) TOP2^2=0.817(-156.2) TOP2^3=0.809(-176.3) TOP3^2=0.839(-137.7) TOP3^3=0.838(-139.1) TOP4^2=0.837(-139.9) TOP4^3=0.835(-141.2) TOP5^2=0.838(-139.1) TOP5^3=0.835(-141.3) TOP6^2=0.837(-140.2) TOP6^3=0.839(-138.4) TOP7^2=0.838(-139.2) TOP7^3=0.838(-139.1) TOP8^2=0.838(-139.0) TOP8^3=0.837(-140.0)
+     BOT1^2=0.612(-471.3) BOT1^3=0.000(-606.8) BOT2^2=0.855(-131.9) BOT2^3=0.842(-126.5) BOT3^2=0.834(-142.5) BOT3^3=0.840(-137.0) BOT4^2=0.838(-139.2) BOT4^3=0.833(-143.0)
+  small4  q=4 PrE/Pmodel=0.993 NE=5543797 MIDnull=[0.857,0.868] n=92
+     TOP1^3=1.000(-0.3) TOP2^2=0.854(-61.0) TOP2^3=0.852(-66.9) TOP3^2=0.864(-57.1) TOP3^3=0.863(-57.6) TOP4^2=0.862(-57.9) TOP4^3=0.861(-58.5) TOP5^2=0.861(-58.6) TOP5^3=0.861(-58.5) TOP6^2=0.865(-56.7) TOP6^3=0.861(-58.5) TOP7^2=0.862(-58.1) TOP7^3=0.863(-57.4) TOP8^2=0.863(-57.8) TOP8^3=0.863(-57.4)
+     BOT1^2=0.829(-124.8) BOT1^3=0.461(-160.2) BOT2^2=0.869(-56.7) BOT2^3=0.873(-53.4) BOT3^2=0.862(-58.2) BOT3^3=0.861(-58.0) BOT4^2=0.860(-58.8) BOT4^3=0.863(-57.5)
+  small6  q=6 PrE/Pmodel=0.995 NE=757948 MIDnull=[0.881,0.905] n=92
+     TOP1^3=1.001(+1.0) TOP2^2=0.885(-21.7) TOP2^3=0.884(-23.5) TOP3^2=0.879(-22.9) TOP3^3=0.883(-22.1) TOP4^2=0.892(-20.4) TOP4^3=0.891(-20.6) TOP5^2=0.889(-21.0) TOP5^3=0.885(-21.7) TOP6^2=0.895(-19.8) TOP6^3=0.886(-21.5) TOP7^2=0.887(-21.4) TOP7^3=0.882(-22.2) TOP8^2=0.885(-21.6) TOP8^3=0.889(-20.9)
+     BOT1^2=0.833(-44.6) BOT1^3=0.620(-50.7) BOT2^2=0.891(-20.5) BOT2^3=0.888(-20.6) BOT3^2=0.890(-20.8) BOT3^3=0.891(-20.5) BOT4^2=0.886(-21.4) BOT4^3=0.888(-21.2)
+  small8  q=8 PrE/Pmodel=0.994 NE=103300 MIDnull=[0.860,0.924] n=92
+     TOP1^3=1.001(+0.3) TOP2^2=0.896(-8.3) TOP2^3=0.918(-7.0) TOP3^2=0.907(-7.4) TOP3^3=0.886(-9.2) TOP4^2=0.899(-8.1) TOP4^3=0.913(-7.0) TOP5^2=0.912(-7.0) TOP5^3=0.898(-8.2) TOP6^2=0.894(-8.5) TOP6^3=0.901(-7.9) TOP7^2=0.910(-7.2) TOP7^3=0.888(-9.0) TOP8^2=0.904(-7.7) TOP8^3=0.894(-8.5)
+     BOT1^2=0.815(-18.2) BOT1^3=0.798(-16.3) BOT2^2=0.921(-6.8) BOT2^3=0.896(-8.1) BOT3^2=0.890(-8.9) BOT3^3=0.909(-7.2) BOT4^2=0.888(-9.0) BOT4^3=0.911(-7.2)
+  rand2   q=2 PrE/Pmodel=1.000 NE=40920558 MIDnull=[1.015,1.021] n=92
+     TOP1^2=1.032(+33.3) TOP2^2=1.010(+9.0) TOP2^3=1.019(+16.1) TOP3^2=1.019(+16.5) TOP3^3=1.019(+16.2) TOP4^2=1.017(+14.8) TOP4^3=1.018(+15.5) TOP5^2=1.016(+14.0) TOP5^3=1.018(+15.7) TOP6^2=1.018(+15.5) TOP6^3=1.019(+16.7) TOP7^2=1.018(+15.1) TOP7^3=1.019(+16.4) TOP8^2=1.020(+17.3) TOP8^3=1.019(+16.4)
+     BOT1^3=1.025(+15.2) BOT2^2=1.026(+21.1) BOT2^3=1.026(+20.8) BOT3^2=1.016(+14.0) BOT3^3=1.016(+13.4) BOT4^2=1.018(+15.5) BOT4^3=1.017(+14.4)
+  rand4   q=4 PrE/Pmodel=1.000 NE=5585477 MIDnull=[0.998,1.009] n=92
+     TOP1^2=1.008(+3.2) TOP1^3=1.018(+11.5) TOP2^2=0.988(-4.9) TOP2^3=0.982(-7.5) TOP3^2=1.008(+3.3) TOP3^3=1.009(+3.7) TOP4^2=1.004(+1.5) TOP4^3=1.003(+1.2) TOP5^2=1.010(+4.3) TOP5^3=1.005(+1.9) TOP6^2=1.001(+0.6) TOP6^3=1.005(+2.2) TOP7^2=1.001(+0.4) TOP7^3=1.007(+2.9) TOP8^2=1.004(+1.9) TOP8^3=1.001(+0.6)
+     BOT1^3=1.001(+0.2) BOT2^2=1.012(+4.7) BOT2^3=1.004(+1.8) BOT3^2=1.002(+0.9) BOT3^3=1.007(+2.8) BOT4^2=1.004(+1.6) BOT4^3=1.006(+2.7)
+  rand6   q=6 PrE/Pmodel=0.990 NE=754357 MIDnull=[0.957,0.983] n=92
+     TOP1^2=0.957(-8.3) TOP1^3=0.996(-1.6) TOP2^2=0.971(-5.4) TOP2^3=0.938(-11.8) TOP3^2=0.978(-4.2) TOP3^3=0.966(-6.4) TOP4^2=0.970(-5.6) TOP4^3=0.976(-4.6) TOP5^2=0.979(-4.0) TOP5^3=0.972(-5.2) TOP6^2=0.968(-6.1) TOP6^3=0.956(-8.3) TOP7^2=0.971(-5.4) TOP7^3=0.970(-5.6) TOP8^2=0.968(-6.0) TOP8^3=0.967(-6.1)
+     BOT1^2=0.887(-30.0) BOT1^3=0.763(-36.5) BOT2^2=0.977(-4.4) BOT2^3=0.980(-3.6) BOT3^2=0.973(-5.1) BOT3^3=0.973(-5.0) BOT4^2=0.970(-5.7) BOT4^3=0.964(-6.8)
+  rand8   q=8 PrE/Pmodel=1.003 NE=104237 MIDnull=[0.975,1.028] n=92
+     TOP1^2=1.012(+0.8) TOP2^2=1.002(+0.1) TOP2^3=1.000(+0.0) TOP3^2=0.969(-2.5) TOP3^3=0.998(-0.2) TOP4^2=0.995(-0.4) TOP4^3=1.003(+0.3) TOP5^2=1.020(+1.6) TOP5^3=0.997(-0.3) TOP6^2=0.981(-1.5) TOP6^3=0.997(-0.3) TOP7^2=0.979(-1.7) TOP7^3=0.993(-0.6) TOP8^2=1.004(+0.3) TOP8^3=0.997(-0.2)
+     BOT1^2=1.030(+3.4) BOT1^3=0.999(-0.1) BOT2^2=1.009(+0.7) BOT2^3=0.993(-0.5) BOT3^2=0.999(-0.1) BOT3^3=0.992(-0.6) BOT4^2=1.005(+0.4) BOT4^3=1.013(+1.0)
+
+== run B, b=199 L=40 l2=80 l3=119 N=300000000 mode=roots
+  small2  q=2 PrE/Pmodel=0.996 NE=40633570 MIDnull=[0.743,0.750] n=163
+     TOP1^2=1.000(+2.5) TOP2^2=0.744(-187.8) TOP2^3=0.754(-168.5) TOP3^2=0.748(-173.1) TOP3^3=0.748(-173.3) TOP4^2=0.747(-173.7) TOP4^3=0.747(-173.8) TOP5^2=0.747(-173.9) TOP5^3=0.749(-172.4) TOP6^2=0.747(-173.9) TOP6^3=0.747(-173.7) TOP7^2=0.747(-174.1) TOP7^3=0.744(-175.5) TOP8^2=0.747(-173.7) TOP8^3=0.747(-173.7)
+     BOT1^2=0.577(-410.8) BOT1^3=0.482(-436.4) BOT2^2=0.749(-172.0) BOT2^3=0.749(-172.0) BOT3^2=0.747(-174.3) BOT3^3=0.745(-174.7) BOT4^2=0.743(-176.3) BOT4^3=0.744(-176.2)
+  small4  q=4 PrE/Pmodel=0.999 NE=5545800 MIDnull=[0.782,0.797] n=163
+     TOP1^2=1.001(+2.0) TOP2^2=0.801(-71.5) TOP2^3=0.799(-67.3) TOP3^2=0.790(-70.7) TOP3^3=0.790(-70.9) TOP4^2=0.790(-70.6) TOP4^3=0.789(-71.2) TOP5^2=0.792(-70.0) TOP5^3=0.794(-69.5) TOP6^2=0.789(-71.1) TOP6^3=0.795(-69.2) TOP7^2=0.792(-70.2) TOP7^3=0.790(-70.9) TOP8^2=0.790(-70.8) TOP8^3=0.800(-67.3)
+     BOT1^2=0.670(-136.4) BOT1^3=0.485(-150.4) BOT2^2=0.792(-69.9) BOT2^3=0.784(-72.5) BOT3^2=0.792(-70.2) BOT3^3=0.785(-72.3) BOT4^2=0.787(-71.9) BOT4^3=0.788(-71.4)
+  small6  q=6 PrE/Pmodel=0.997 NE=752902 MIDnull=[0.823,0.861] n=163
+     TOP1^2=1.000(+0.0) TOP2^2=0.850(-24.1) TOP2^3=0.851(-22.4) TOP3^2=0.843(-23.8) TOP3^3=0.842(-23.8) TOP4^2=0.847(-23.1) TOP4^3=0.843(-23.6) TOP5^2=0.835(-24.9) TOP5^3=0.847(-23.0) TOP6^2=0.847(-23.0) TOP6^3=0.838(-24.4) TOP7^2=0.844(-23.5) TOP7^3=0.839(-24.3) TOP8^2=0.843(-23.7) TOP8^3=0.852(-22.4)
+     BOT1^2=0.726(-47.8) BOT1^3=0.683(-47.8) BOT2^2=0.844(-23.4) BOT2^3=0.832(-25.3) BOT3^2=0.844(-23.5) BOT3^3=0.840(-24.1) BOT4^2=0.832(-25.3) BOT4^3=0.835(-25.0)
+  small8  q=8 PrE/Pmodel=0.994 NE=102131 MIDnull=[0.843,0.929] n=163
+     TOP1^2=1.000(+0.0) TOP2^2=0.893(-7.3) TOP2^3=0.862(-8.8) TOP3^2=0.870(-8.3) TOP3^3=0.875(-8.0) TOP4^2=0.900(-6.4) TOP4^3=0.850(-9.6) TOP5^2=0.872(-8.2) TOP5^3=0.891(-7.0) TOP6^2=0.872(-8.2) TOP6^3=0.873(-8.1) TOP7^2=0.905(-6.1) TOP7^3=0.900(-6.4) TOP8^2=0.894(-6.8) TOP8^3=0.893(-6.8)
+     BOT1^2=0.818(-14.3) BOT1^3=0.753(-16.8) BOT2^2=0.873(-8.1) BOT2^3=0.869(-8.4) BOT3^2=0.874(-8.1) BOT3^3=0.890(-7.0) BOT4^2=0.891(-7.0) BOT4^3=0.880(-7.7)
+  rand2   q=2 PrE/Pmodel=1.000 NE=40801226 MIDnull=[1.001,1.010] n=163
+     TOP1^3=1.009(+6.0) TOP2^2=1.011(+7.8) TOP2^3=1.007(+4.9) TOP3^2=1.007(+5.1) TOP3^3=1.009(+6.0) TOP4^2=1.006(+3.8) TOP4^3=1.004(+2.5) TOP5^2=1.005(+3.1) TOP5^3=1.007(+4.7) TOP6^2=1.007(+4.5) TOP6^3=1.007(+4.8) TOP7^2=1.003(+2.0) TOP7^3=1.007(+4.6) TOP8^2=1.007(+4.5) TOP8^3=1.007(+4.8)
+     BOT1^2=1.009(+9.2) BOT2^2=1.000(-0.2) BOT2^3=1.005(+3.2) BOT3^2=1.004(+2.8) BOT3^3=1.003(+2.3) BOT4^2=1.007(+4.7) BOT4^3=1.006(+3.8)
+  rand4   q=4 PrE/Pmodel=0.998 NE=5540360 MIDnull=[1.001,1.018] n=163
+     TOP1^3=0.968(-14.0) TOP2^2=0.927(-25.3) TOP2^3=1.002(+0.8) TOP3^2=1.007(+2.4) TOP3^3=1.005(+1.8) TOP4^2=1.006(+1.9) TOP4^3=1.011(+3.8) TOP5^2=1.008(+2.7) TOP5^3=1.013(+4.5) TOP6^2=1.005(+1.6) TOP6^3=1.007(+2.4) TOP7^2=1.011(+3.6) TOP7^3=1.014(+4.6) TOP8^2=1.008(+2.6) TOP8^3=1.014(+4.9)
+     BOT1^2=1.010(+2.5) BOT2^2=1.005(+1.8) BOT2^3=1.010(+3.2) BOT3^2=1.016(+5.3) BOT3^3=1.010(+3.3) BOT4^2=1.011(+3.6) BOT4^3=1.009(+2.9)
+  rand6   q=6 PrE/Pmodel=1.000 NE=754793 MIDnull=[0.994,1.033] n=163
+     TOP1^3=1.018(+2.5) TOP2^2=1.019(+2.8) TOP2^3=1.016(+2.5) TOP3^2=1.007(+1.1) TOP3^3=1.012(+1.8) TOP4^2=1.015(+2.3) TOP4^3=1.010(+1.5) TOP5^2=1.015(+2.3) TOP5^3=1.013(+2.0) TOP6^2=1.025(+3.8) TOP6^3=1.019(+2.9) TOP7^2=0.999(-0.1) TOP7^3=1.009(+1.3) TOP8^2=1.010(+1.5) TOP8^3=1.008(+1.2)
+     BOT1^2=1.021(+2.6) BOT2^2=1.004(+0.7) BOT2^3=1.012(+1.8) BOT3^2=1.008(+1.2) BOT3^3=1.012(+1.7) BOT4^2=1.020(+3.0) BOT4^3=1.010(+1.5)
+  rand8   q=8 PrE/Pmodel=0.994 NE=102142 MIDnull=[0.933,1.019] n=163
+     TOP1^2=0.996(-0.6) TOP1^3=1.015(+0.9) TOP2^2=0.980(-1.3) TOP2^3=0.983(-1.1) TOP3^2=0.989(-0.7) TOP3^3=0.980(-1.3) TOP4^2=0.965(-2.2) TOP4^3=0.986(-0.9) TOP5^2=0.994(-0.4) TOP5^3=0.975(-1.6) TOP6^2=0.984(-1.0) TOP6^3=0.946(-3.5) TOP7^2=0.956(-2.8) TOP7^3=0.966(-2.2) TOP8^2=0.973(-1.7) TOP8^3=0.971(-1.8)
+     BOT1^2=0.870(-8.4) BOT1^3=0.741(-14.4) BOT2^2=0.985(-1.0) BOT2^3=0.958(-2.7) BOT3^2=0.986(-0.9) BOT3^3=0.976(-1.5) BOT4^2=0.966(-2.2) BOT4^3=0.953(-3.0)
+
+== run B, b=200 L=40 l2=80 l3=120 N=300000000 mode=roots
+  small2  q=2 PrE/Pmodel=0.995 NE=40589319 MIDnull=[0.953,0.961] n=164
+     TOP1^3=0.993(-13.8) TOP2^2=0.954(-31.8) TOP2^3=0.950(-34.9) TOP3^2=0.955(-30.5) TOP3^3=0.958(-28.7) TOP4^2=0.956(-30.2) TOP4^3=0.956(-30.2) TOP5^2=0.960(-27.4) TOP5^3=0.958(-29.0) TOP6^2=0.954(-31.2) TOP6^3=0.955(-30.9) TOP7^2=0.959(-28.1) TOP7^3=0.958(-28.9) TOP8^2=0.955(-30.8) TOP8^3=0.959(-28.3)
+     BOT1^2=0.845(-212.2) BOT1^3=0.000(-484.3) BOT2^2=0.962(-26.9) BOT2^3=0.959(-26.0) BOT3^2=0.953(-32.7) BOT3^3=0.960(-27.5) BOT4^2=0.955(-31.0) BOT4^3=0.952(-32.5)
+  small4  q=4 PrE/Pmodel=0.995 NE=5521584 MIDnull=[0.961,0.975] n=164
+     TOP1^3=0.996(-3.3) TOP2^2=0.964(-12.2) TOP2^3=0.964(-12.3) TOP3^2=0.962(-12.6) TOP3^3=0.965(-11.9) TOP4^2=0.973(-9.1) TOP4^3=0.966(-11.5) TOP5^2=0.969(-10.5) TOP5^3=0.973(-9.0) TOP6^2=0.968(-10.7) TOP6^3=0.967(-11.0) TOP7^2=0.963(-12.3) TOP7^3=0.968(-10.8) TOP8^2=0.965(-11.8) TOP8^3=0.973(-9.2)
+     BOT1^2=0.891(-63.5) BOT1^3=0.499(-118.8) BOT2^2=0.965(-12.8) BOT2^3=0.976(-7.4) BOT3^2=0.967(-11.2) BOT3^3=0.972(-9.6) BOT4^2=0.962(-12.8) BOT4^3=0.964(-11.9)
+  small6  q=6 PrE/Pmodel=0.995 NE=751067 MIDnull=[0.958,0.989] n=164
+     TOP1^2=0.967(-4.0) TOP1^3=0.999(-0.2) TOP2^2=0.978(-3.3) TOP2^3=0.977(-3.5) TOP3^2=0.974(-3.9) TOP3^3=0.971(-4.3) TOP4^2=0.979(-3.1) TOP4^3=0.977(-3.5) TOP5^2=0.981(-2.9) TOP5^3=0.984(-2.5) TOP6^2=0.975(-3.7) TOP6^3=0.970(-4.5) TOP7^2=0.969(-4.6) TOP7^3=0.968(-4.7) TOP8^2=0.974(-3.8) TOP8^3=0.975(-3.7)
+     BOT1^2=0.893(-22.7) BOT1^3=0.498(-43.5) BOT2^2=0.979(-3.3) BOT2^3=0.986(-2.0) BOT3^2=0.974(-4.0) BOT3^3=0.975(-3.7) BOT4^2=0.980(-3.0) BOT4^3=0.964(-5.4)
+  small8  q=8 PrE/Pmodel=1.001 NE=102795 MIDnull=[0.939,1.007] n=164
+     TOP1^2=0.964(-2.6) TOP1^3=0.999(-0.2) TOP2^2=0.982(-1.1) TOP2^3=0.977(-1.5) TOP3^2=0.969(-2.0) TOP3^3=0.951(-3.1) TOP4^2=0.971(-1.9) TOP4^3=0.975(-1.6) TOP5^2=0.998(-0.1) TOP5^3=0.974(-1.7) TOP6^2=0.956(-2.8) TOP6^3=0.991(-0.6) TOP7^2=0.991(-0.6) TOP7^3=0.946(-3.4) TOP8^2=0.974(-1.7) TOP8^3=0.973(-1.7)
+     BOT1^2=0.881(-9.3) BOT1^3=0.859(-8.4) BOT2^2=0.969(-2.1) BOT2^3=0.997(-0.2) BOT3^2=0.979(-1.3) BOT3^3=0.965(-2.2) BOT4^2=0.965(-2.3) BOT4^3=0.941(-3.8)
+  rand2   q=2 PrE/Pmodel=1.000 NE=40802020 MIDnull=[1.006,1.013] n=164
+     TOP1^2=1.011(+7.0) TOP1^3=1.011(+6.0) TOP2^2=1.012(+8.6) TOP2^3=1.008(+5.5) TOP3^2=1.010(+6.7) TOP3^3=1.009(+6.4) TOP4^2=1.009(+6.4) TOP4^3=1.009(+6.2) TOP5^2=1.010(+6.8) TOP5^3=1.008(+5.5) TOP6^2=1.010(+6.6) TOP6^3=1.009(+6.0) TOP7^2=1.009(+5.9) TOP7^3=1.008(+5.4) TOP8^2=1.006(+3.8) TOP8^3=1.010(+6.7)
+     BOT1^3=1.008(+5.7) BOT2^2=0.997(-2.1) BOT2^3=1.003(+1.9) BOT3^2=1.007(+5.1) BOT3^3=1.013(+8.8) BOT4^2=1.009(+5.9) BOT4^3=1.009(+6.4)
+  rand4   q=4 PrE/Pmodel=0.999 NE=5547041 MIDnull=[0.995,1.011] n=164
+     TOP1^2=1.004(+1.1) TOP1^3=1.001(+0.4) TOP2^2=1.005(+1.6) TOP2^3=1.004(+1.2) TOP3^2=1.004(+1.2) TOP3^3=0.999(-0.2) TOP4^2=1.002(+0.8) TOP4^3=1.003(+1.0) TOP5^2=1.004(+1.3) TOP5^3=1.003(+1.1) TOP6^2=1.002(+0.5) TOP6^3=1.011(+3.6) TOP7^2=1.001(+0.3) TOP7^3=1.008(+2.8) TOP8^2=1.000(+0.0) TOP8^3=1.002(+0.7)
+     BOT1^2=0.976(-8.0) BOT1^3=1.009(+3.7) BOT2^2=0.976(-7.7) BOT2^3=0.985(-4.8) BOT3^2=1.006(+2.0) BOT3^3=1.000(+0.0) BOT4^2=1.001(+0.2) BOT4^3=1.001(+0.2)
+  rand6   q=6 PrE/Pmodel=0.999 NE=754508 MIDnull=[0.988,1.026] n=164
+     TOP1^2=1.018(+2.5) TOP1^3=1.009(+1.1) TOP2^2=1.000(+0.0) TOP2^3=1.025(+3.8) TOP3^2=1.003(+0.4) TOP3^3=1.009(+1.4) TOP4^2=1.000(-0.1) TOP4^3=1.000(+0.1) TOP5^2=1.003(+0.4) TOP5^3=1.006(+0.8) TOP6^2=1.005(+0.7) TOP6^3=1.012(+1.8) TOP7^2=1.004(+0.6) TOP7^3=1.002(+0.3) TOP8^2=1.000(+0.0) TOP8^3=1.009(+1.4)
+     BOT1^3=1.001(+0.3) BOT2^2=1.005(+0.7) BOT2^3=0.988(-1.8) BOT3^2=0.991(-1.3) BOT3^3=0.999(-0.1) BOT4^2=1.012(+1.8) BOT4^3=0.993(-1.0)
+  rand8   q=8 PrE/Pmodel=0.999 NE=102610 MIDnull=[0.970,1.040] n=164
+     TOP1^2=0.984(-1.0) TOP1^3=1.005(+0.3) TOP2^2=1.007(+0.4) TOP2^3=1.018(+1.1) TOP3^2=0.988(-0.8) TOP3^3=0.986(-0.9) TOP4^2=1.023(+1.4) TOP4^3=0.995(-0.3) TOP5^2=1.003(+0.2) TOP5^3=0.993(-0.5) TOP6^2=1.035(+2.2) TOP6^3=1.016(+1.0) TOP7^2=1.016(+1.0) TOP7^3=0.958(-2.7) TOP8^2=1.006(+0.4) TOP8^3=0.995(-0.3)
+     BOT1^2=0.993(-0.4) BOT1^3=1.003(+0.2) BOT2^2=0.989(-0.7) BOT2^3=1.006(+0.4) BOT3^2=1.002(+0.1) BOT3^3=1.008(+0.5) BOT4^2=1.003(+0.2) BOT4^3=1.014(+0.9)
+
+== run M, b=102 L=21 l2=41 l3=61 N=100000000 mode=model
+  small2  q=2 PrE/Pmodel=1.000 NE=13660593 MIDnull=[0.995,1.005] n=66
+     TOP1^2=1.001(+0.5) TOP1^3=1.001(+0.6) TOP2^2=0.999(-0.5) TOP2^3=1.001(+0.4) TOP3^2=0.999(-0.4) TOP3^3=1.000(+0.1) TOP4^2=1.001(+0.4) TOP4^3=0.998(-1.2) TOP5^2=1.000(+0.2) TOP5^3=1.000(+0.2) TOP6^2=1.000(-0.0) TOP6^3=1.001(+0.3) TOP7^2=1.002(+1.4) TOP7^3=1.003(+1.4) TOP8^2=1.001(+0.5) TOP8^3=0.997(-1.6)
+     BOT1^2=1.003(+1.6) BOT1^3=0.998(-1.4) BOT2^2=1.001(+0.7) BOT2^3=1.002(+1.0) BOT3^2=1.001(+0.5) BOT3^3=1.000(+0.2) BOT4^2=1.000(-0.2) BOT4^3=1.000(-0.1)
+  small4  q=4 PrE/Pmodel=1.000 NE=1868778 MIDnull=[0.990,1.006] n=66
+     TOP1^2=0.994(-1.6) TOP1^3=0.998(-0.6) TOP2^2=1.000(+0.1) TOP2^3=0.997(-0.7) TOP3^2=0.995(-1.4) TOP3^3=1.003(+0.9) TOP4^2=1.001(+0.2) TOP4^3=0.993(-1.8) TOP5^2=0.999(-0.4) TOP5^3=1.003(+0.9) TOP6^2=1.002(+0.4) TOP6^3=0.998(-0.5) TOP7^2=1.007(+1.8) TOP7^3=0.998(-0.6) TOP8^2=1.001(+0.3) TOP8^3=1.000(+0.0)
+     BOT1^2=1.003(+0.8) BOT1^3=1.000(-0.1) BOT2^2=1.002(+0.6) BOT2^3=1.003(+0.8) BOT3^2=1.005(+1.4) BOT3^3=0.999(-0.2) BOT4^2=0.999(-0.2) BOT4^3=0.991(-2.4)
+  small6  q=6 PrE/Pmodel=1.002 NE=256061 MIDnull=[0.978,1.016] n=66
+     TOP1^2=1.004(+0.5) TOP1^3=0.992(-1.0) TOP2^2=0.993(-0.8) TOP2^3=0.991(-1.1) TOP3^2=1.012(+1.5) TOP3^3=1.001(+0.1) TOP4^2=1.001(+0.1) TOP4^3=0.983(-2.1) TOP5^2=0.999(-0.1) TOP5^3=1.008(+1.0) TOP6^2=1.008(+1.0) TOP6^3=1.011(+1.4) TOP7^2=1.002(+0.3) TOP7^3=1.003(+0.4) TOP8^2=1.001(+0.1) TOP8^3=0.994(-0.7)
+     BOT1^2=0.993(-0.9) BOT1^3=1.003(+0.4) BOT2^2=1.003(+0.4) BOT2^3=1.011(+1.4) BOT3^2=1.007(+0.9) BOT3^3=0.984(-2.0) BOT4^2=0.992(-0.9) BOT4^3=0.998(-0.3)
+  small8  q=8 PrE/Pmodel=1.004 NE=35072 MIDnull=[0.967,1.026] n=66
+     TOP1^2=1.006(+0.3) TOP1^3=0.984(-0.8) TOP2^2=0.986(-0.7) TOP2^3=0.977(-1.2) TOP3^2=1.015(+0.8) TOP3^3=1.020(+1.0) TOP4^2=1.005(+0.3) TOP4^3=1.002(+0.1) TOP5^2=0.995(-0.3) TOP5^3=1.031(+1.6) TOP6^2=0.990(-0.5) TOP6^3=1.019(+1.0) TOP7^2=0.984(-0.8) TOP7^3=1.007(+0.4) TOP8^2=1.052(+2.7) TOP8^3=0.996(-0.2)
+     BOT1^2=1.019(+1.0) BOT1^3=1.021(+1.1) BOT2^2=1.001(+0.1) BOT2^3=1.012(+0.6) BOT3^2=0.993(-0.3) BOT3^3=0.976(-1.2) BOT4^2=1.001(+0.1) BOT4^3=0.973(-1.4)
+  rand2   q=2 PrE/Pmodel=1.000 NE=13667750 MIDnull=[0.996,1.004] n=66
+     TOP1^2=1.000(-0.2) TOP1^3=0.998(-1.0) TOP2^2=1.000(+0.1) TOP2^3=1.002(+1.1) TOP3^2=1.000(+0.2) TOP3^3=1.001(+0.4) TOP4^2=0.998(-0.9) TOP4^3=1.001(+0.6) TOP5^2=1.003(+1.6) TOP5^3=1.001(+0.7) TOP6^2=1.001(+0.5) TOP6^3=1.000(-0.2) TOP7^2=1.000(+0.2) TOP7^3=1.000(+0.1) TOP8^2=1.001(+0.7) TOP8^3=1.000(+0.3)
+     BOT1^2=1.000(-0.3) BOT1^3=1.000(-0.1) BOT2^2=0.997(-1.4) BOT2^3=1.003(+1.6) BOT3^2=1.000(+0.1) BOT3^3=0.996(-2.3) BOT4^2=0.998(-1.1) BOT4^3=0.998(-0.9)
+  rand4   q=4 PrE/Pmodel=1.001 NE=1870106 MIDnull=[0.995,1.008] n=66
+     TOP1^2=0.994(-1.7) TOP1^3=1.002(+0.6) TOP2^2=0.994(-1.8) TOP2^3=1.001(+0.3) TOP3^2=0.993(-1.9) TOP3^3=1.005(+1.4) TOP4^2=0.994(-1.8) TOP4^3=1.006(+1.6) TOP5^2=0.997(-0.7) TOP5^3=0.995(-1.2) TOP6^2=1.002(+0.5) TOP6^3=1.003(+0.8) TOP7^2=1.000(-0.1) TOP7^3=0.993(-2.0) TOP8^2=1.004(+1.1) TOP8^3=0.998(-0.5)
+     BOT1^2=0.999(-0.4) BOT1^3=1.007(+1.8) BOT2^2=1.002(+0.5) BOT2^3=0.999(-0.3) BOT3^2=0.999(-0.2) BOT3^3=1.002(+0.5) BOT4^2=1.000(-0.1) BOT4^3=0.998(-0.6)
+  rand6   q=6 PrE/Pmodel=1.001 NE=255732 MIDnull=[0.982,1.025] n=66
+     TOP1^2=1.003(+0.3) TOP1^3=0.998(-0.3) TOP2^2=1.008(+1.0) TOP2^3=1.007(+0.8) TOP3^2=0.996(-0.4) TOP3^3=0.996(-0.5) TOP4^2=1.012(+1.5) TOP4^3=0.996(-0.5) TOP5^2=0.992(-1.0) TOP5^3=1.007(+0.8) TOP6^2=1.018(+2.2) TOP6^3=1.011(+1.3) TOP7^2=1.025(+3.0) TOP7^3=0.992(-0.9) TOP8^2=0.990(-1.2) TOP8^3=1.018(+2.2)
+     BOT1^2=0.997(-0.4) BOT1^3=0.998(-0.2) BOT2^2=1.000(+0.0) BOT2^3=0.998(-0.3) BOT3^2=1.007(+0.9) BOT3^3=1.000(-0.0) BOT4^2=0.994(-0.8) BOT4^3=1.013(+1.6)
+  rand8   q=8 PrE/Pmodel=1.005 NE=35116 MIDnull=[0.960,1.032] n=66
+     TOP1^2=1.015(+0.8) TOP1^3=1.019(+1.0) TOP2^2=1.038(+2.0) TOP2^3=1.000(-0.0) TOP3^2=0.970(-1.6) TOP3^3=1.010(+0.5) TOP4^2=0.983(-0.9) TOP4^3=0.983(-0.9) TOP5^2=1.032(+1.7) TOP5^3=1.009(+0.4) TOP6^2=0.985(-0.8) TOP6^3=0.996(-0.2) TOP7^2=1.035(+1.8) TOP7^3=1.019(+1.0) TOP8^2=0.998(-0.1) TOP8^3=1.014(+0.7)
+     BOT1^2=0.980(-1.1) BOT1^3=1.011(+0.6) BOT2^2=0.982(-0.9) BOT2^3=1.010(+0.5) BOT3^2=0.976(-1.2) BOT3^3=1.012(+0.6) BOT4^2=0.979(-1.1) BOT4^3=1.007(+0.4)
+
+== run M, b=128 L=26 l2=51 l3=77 N=100000000 mode=model
+  small2  q=2 PrE/Pmodel=1.000 NE=13638949 MIDnull=[0.994,1.005] n=92
+     TOP1^2=0.999(-0.4) TOP1^3=0.996(-2.0) TOP2^2=1.000(+0.0) TOP2^3=0.998(-1.0) TOP3^2=0.997(-1.7) TOP3^3=1.000(-0.2) TOP4^2=1.000(-0.2) TOP4^3=1.000(-0.2) TOP5^2=0.999(-0.5) TOP5^3=1.000(+0.0) TOP6^2=0.999(-0.5) TOP6^3=0.998(-1.1) TOP7^2=1.001(+0.3) TOP7^3=0.996(-1.8) TOP8^2=1.002(+0.8) TOP8^3=1.000(+0.1)
+     BOT1^2=1.000(-0.1) BOT1^3=1.004(+1.9) BOT2^2=1.002(+1.0) BOT2^3=0.998(-0.8) BOT3^2=1.000(+0.1) BOT3^3=1.004(+1.7) BOT4^2=1.001(+0.7) BOT4^3=1.001(+0.5)
+  small4  q=4 PrE/Pmodel=1.000 NE=1861241 MIDnull=[0.990,1.013] n=92
+     TOP1^2=0.994(-1.4) TOP1^3=1.001(+0.4) TOP2^2=1.004(+1.0) TOP2^3=1.004(+1.1) TOP3^2=0.995(-1.1) TOP3^3=1.003(+0.6) TOP4^2=1.001(+0.4) TOP4^3=1.001(+0.2) TOP5^2=0.999(-0.1) TOP5^3=1.000(+0.0) TOP6^2=0.997(-0.8) TOP6^3=0.999(-0.2) TOP7^2=0.998(-0.6) TOP7^3=0.999(-0.4) TOP8^2=1.002(+0.4) TOP8^3=1.001(+0.4)
+     BOT1^2=1.004(+0.9) BOT1^3=1.009(+2.1) BOT2^2=1.008(+1.9) BOT2^3=1.006(+1.4) BOT3^2=1.001(+0.2) BOT3^3=0.993(-1.8) BOT4^2=0.999(-0.3) BOT4^3=1.000(+0.1)
+  small6  q=6 PrE/Pmodel=0.999 NE=253711 MIDnull=[0.980,1.024] n=92
+     TOP1^2=1.002(+0.2) TOP1^3=0.988(-1.3) TOP2^2=1.013(+1.4) TOP2^3=1.005(+0.5) TOP3^2=0.988(-1.3) TOP3^3=1.005(+0.6) TOP4^2=0.987(-1.5) TOP4^3=0.995(-0.6) TOP5^2=1.006(+0.6) TOP5^3=1.000(-0.0) TOP6^2=1.003(+0.3) TOP6^3=0.991(-1.0) TOP7^2=1.009(+1.0) TOP7^3=1.007(+0.8) TOP8^2=0.996(-0.5) TOP8^3=0.996(-0.4)
+     BOT1^2=1.010(+1.1) BOT1^3=0.997(-0.3) BOT2^2=1.018(+1.9) BOT2^3=1.016(+1.7) BOT3^2=1.006(+0.6) BOT3^3=0.976(-2.6) BOT4^2=0.999(-0.1) BOT4^3=1.015(+1.6)
+  small8  q=8 PrE/Pmodel=0.998 NE=34576 MIDnull=[0.950,1.049] n=92
+     TOP1^2=0.967(-1.6) TOP1^3=0.989(-0.5) TOP2^2=1.016(+0.7) TOP2^3=0.994(-0.3) TOP3^2=1.011(+0.5) TOP3^3=0.974(-1.2) TOP4^2=1.019(+0.9) TOP4^3=1.004(+0.2) TOP5^2=1.064(+3.0) TOP5^3=0.992(-0.4) TOP6^2=0.997(-0.1) TOP6^3=1.003(+0.1) TOP7^2=1.023(+1.1) TOP7^3=0.986(-0.7) TOP8^2=1.006(+0.3) TOP8^3=0.980(-0.9)
+     BOT1^2=1.022(+1.0) BOT1^3=0.997(-0.2) BOT2^2=1.010(+0.5) BOT2^3=1.008(+0.4) BOT3^2=1.006(+0.3) BOT3^3=0.971(-1.3) BOT4^2=1.002(+0.1) BOT4^3=0.982(-0.9)
+  rand2   q=2 PrE/Pmodel=1.000 NE=13641875 MIDnull=[0.995,1.003] n=92
+     TOP1^2=0.999(-0.6) TOP1^3=0.996(-2.2) TOP2^2=0.999(-0.5) TOP2^3=0.998(-1.1) TOP3^2=1.001(+0.7) TOP3^3=1.004(+1.9) TOP4^2=1.002(+0.8) TOP4^3=0.997(-1.5) TOP5^2=1.000(-0.0) TOP5^3=1.003(+1.4) TOP6^2=1.001(+0.6) TOP6^3=1.001(+0.4) TOP7^2=1.001(+0.5) TOP7^3=1.003(+1.3) TOP8^2=1.002(+0.9) TOP8^3=0.998(-1.2)
+     BOT1^2=1.001(+0.6) BOT1^3=1.000(+0.0) BOT2^2=0.997(-1.5) BOT2^3=1.000(+0.2) BOT3^2=0.996(-1.9) BOT3^3=1.000(-0.2) BOT4^2=0.996(-2.0) BOT4^3=1.000(+0.0)
+  rand4   q=4 PrE/Pmodel=1.000 NE=1860920 MIDnull=[0.990,1.011] n=92
+     TOP1^2=0.999(-0.3) TOP1^3=0.994(-1.4) TOP2^2=0.995(-1.3) TOP2^3=0.998(-0.5) TOP3^2=0.996(-1.0) TOP3^3=0.998(-0.4) TOP4^2=1.001(+0.2) TOP4^3=0.996(-1.0) TOP5^2=0.996(-0.9) TOP5^3=1.006(+1.4) TOP6^2=1.003(+0.7) TOP6^3=1.001(+0.2) TOP7^2=1.002(+0.6) TOP7^3=0.999(-0.2) TOP8^2=1.003(+0.7) TOP8^3=1.001(+0.2)
+     BOT1^2=1.000(+0.1) BOT1^3=0.996(-0.9) BOT2^2=1.001(+0.2) BOT2^3=1.006(+1.5) BOT3^2=0.992(-2.0) BOT3^3=0.999(-0.1) BOT4^2=0.990(-2.3) BOT4^3=1.004(+1.1)
+  rand6   q=6 PrE/Pmodel=1.000 NE=253820 MIDnull=[0.979,1.022] n=92
+     TOP1^2=0.997(-0.3) TOP1^3=1.008(+0.9) TOP2^2=1.002(+0.3) TOP2^3=1.007(+0.8) TOP3^2=0.979(-2.3) TOP3^3=1.008(+0.9) TOP4^2=1.004(+0.4) TOP4^3=1.007(+0.7) TOP5^2=1.006(+0.6) TOP5^3=1.001(+0.1) TOP6^2=0.992(-0.9) TOP6^3=1.011(+1.2) TOP7^2=0.992(-0.9) TOP7^3=0.996(-0.4) TOP8^2=1.009(+0.9) TOP8^3=0.985(-1.6)
+     BOT1^2=0.985(-1.6) BOT1^3=1.008(+0.9) BOT2^2=0.988(-1.3) BOT2^3=1.006(+0.7) BOT3^2=1.010(+1.1) BOT3^3=1.014(+1.5) BOT4^2=0.996(-0.4) BOT4^3=0.999(-0.1)
+  rand8   q=8 PrE/Pmodel=1.010 NE=34983 MIDnull=[0.948,1.062] n=92
+     TOP1^2=0.995(-0.2) TOP1^3=1.024(+1.1) TOP2^2=0.999(-0.1) TOP2^3=1.040(+1.9) TOP3^2=0.966(-1.6) TOP3^3=0.990(-0.5) TOP4^2=0.968(-1.5) TOP4^3=1.010(+0.5) TOP5^2=1.048(+2.3) TOP5^3=1.004(+0.2) TOP6^2=1.018(+0.8) TOP6^3=1.019(+0.9) TOP7^2=1.018(+0.8) TOP7^3=0.980(-1.0) TOP8^2=0.965(-1.6) TOP8^3=1.007(+0.3)
+     BOT1^2=1.018(+0.8) BOT1^3=1.007(+0.3) BOT2^2=0.976(-1.1) BOT2^3=1.020(+0.9) BOT3^2=0.995(-0.2) BOT3^3=0.991(-0.4) BOT4^2=1.028(+1.3) BOT4^3=0.987(-0.6)
+
+== run M, b=199 L=40 l2=80 l3=119 N=100000000 mode=model
+  small2  q=2 PrE/Pmodel=1.000 NE=13603429 MIDnull=[0.993,1.007] n=163
+     TOP1^2=1.004(+1.6) TOP1^3=0.997(-1.2) TOP2^2=1.002(+0.9) TOP2^3=1.002(+0.8) TOP3^2=1.000(+0.1) TOP3^3=1.004(+1.6) TOP4^2=0.999(-0.5) TOP4^3=1.001(+0.3) TOP5^2=1.001(+0.2) TOP5^3=1.001(+0.4) TOP6^2=0.998(-0.9) TOP6^3=0.997(-1.0) TOP7^2=0.997(-1.2) TOP7^3=1.003(+1.2) TOP8^2=1.002(+0.8) TOP8^3=1.000(-0.1)
+     BOT1^2=0.997(-1.4) BOT1^3=0.996(-1.6) BOT2^2=1.003(+1.3) BOT2^3=0.996(-1.5) BOT3^2=0.998(-0.7) BOT3^3=0.999(-0.4) BOT4^2=0.999(-0.4) BOT4^3=0.995(-2.0)
+  small4  q=4 PrE/Pmodel=1.000 NE=1849651 MIDnull=[0.989,1.014] n=163
+     TOP1^2=1.011(+2.1) TOP1^3=0.993(-1.3) TOP2^2=1.012(+2.3) TOP2^3=0.994(-1.2) TOP3^2=0.990(-2.0) TOP3^3=1.003(+0.5) TOP4^2=1.009(+1.7) TOP4^3=1.008(+1.5) TOP5^2=0.999(-0.3) TOP5^3=0.992(-1.6) TOP6^2=1.003(+0.6) TOP6^3=1.002(+0.4) TOP7^2=0.989(-2.1) TOP7^3=1.004(+0.7) TOP8^2=1.007(+1.5) TOP8^3=0.995(-1.0)
+     BOT1^2=0.997(-0.6) BOT1^3=0.990(-2.0) BOT2^2=1.002(+0.3) BOT2^3=0.992(-1.6) BOT3^2=0.989(-2.1) BOT3^3=1.002(+0.4) BOT4^2=0.997(-0.7) BOT4^3=1.003(+0.5)
+  small6  q=6 PrE/Pmodel=0.998 NE=251127 MIDnull=[0.968,1.033] n=163
+     TOP1^2=0.997(-0.2) TOP1^3=0.979(-1.8) TOP2^2=1.021(+1.8) TOP2^3=1.020(+1.8) TOP3^2=0.990(-0.9) TOP3^3=0.979(-1.8) TOP4^2=1.022(+1.9) TOP4^3=1.012(+1.0) TOP5^2=1.014(+1.2) TOP5^3=0.987(-1.1) TOP6^2=1.010(+0.9) TOP6^3=1.021(+1.8) TOP7^2=0.982(-1.5) TOP7^3=0.997(-0.2) TOP8^2=1.012(+1.0) TOP8^3=0.996(-0.4)
+     BOT1^2=0.987(-1.2) BOT1^3=0.981(-1.6) BOT2^2=1.001(+0.1) BOT2^3=0.979(-1.8) BOT3^2=0.990(-0.8) BOT3^3=1.009(+0.8) BOT4^2=0.989(-1.0) BOT4^3=1.005(+0.4)
+  small8  q=8 PrE/Pmodel=0.997 NE=34142 MIDnull=[0.940,1.068] n=163
+     TOP1^2=1.016(+0.6) TOP1^3=0.971(-1.1) TOP2^2=1.048(+1.8) TOP2^3=0.977(-0.9) TOP3^2=1.006(+0.2) TOP3^3=0.968(-1.2) TOP4^2=1.010(+0.4) TOP4^3=1.040(+1.5) TOP5^2=1.009(+0.3) TOP5^3=0.994(-0.2) TOP6^2=0.957(-1.6) TOP6^3=0.976(-0.9) TOP7^2=0.979(-0.8) TOP7^3=1.022(+0.8) TOP8^2=1.010(+0.4) TOP8^3=0.981(-0.7)
+     BOT1^2=1.030(+1.1) BOT1^3=0.986(-0.5) BOT2^2=1.046(+1.7) BOT2^3=0.973(-1.0) BOT3^2=0.997(-0.1) BOT3^3=1.019(+0.7) BOT4^2=0.960(-1.5) BOT4^3=1.005(+0.2)
+  rand2   q=2 PrE/Pmodel=1.000 NE=13598224 MIDnull=[0.993,1.007] n=163
+     TOP1^2=1.000(+0.0) TOP1^3=1.001(+0.3) TOP2^2=0.998(-0.7) TOP2^3=1.001(+0.2) TOP3^2=1.001(+0.4) TOP3^3=1.002(+0.7) TOP4^2=0.998(-0.9) TOP4^3=0.997(-1.1) TOP5^2=0.997(-1.3) TOP5^3=0.996(-1.4) TOP6^2=0.999(-0.3) TOP6^3=1.000(-0.1) TOP7^2=0.997(-1.3) TOP7^3=1.001(+0.5) TOP8^2=0.999(-0.4) TOP8^3=0.996(-1.6)
+     BOT1^2=0.998(-0.6) BOT1^3=1.003(+1.2) BOT2^2=1.000(+0.0) BOT2^3=1.000(-0.2) BOT3^2=1.000(+0.0) BOT3^3=1.001(+0.3) BOT4^2=1.003(+1.1) BOT4^3=0.998(-0.6)
+  rand4   q=4 PrE/Pmodel=1.002 NE=1854626 MIDnull=[0.990,1.013] n=163
+     TOP1^2=0.999(-0.1) TOP1^3=0.998(-0.4) TOP2^2=1.004(+0.7) TOP2^3=0.996(-0.8) TOP3^2=1.007(+1.4) TOP3^3=0.998(-0.4) TOP4^2=0.997(-0.5) TOP4^3=0.995(-1.0) TOP5^2=0.999(-0.2) TOP5^3=1.005(+1.0) TOP6^2=0.992(-1.6) TOP6^3=0.999(-0.3) TOP7^2=0.993(-1.4) TOP7^3=1.000(+0.0) TOP8^2=0.998(-0.4) TOP8^3=1.001(+0.2)
+     BOT1^2=0.998(-0.4) BOT1^3=1.004(+0.8) BOT2^2=0.991(-1.7) BOT2^3=0.999(-0.1) BOT3^2=1.001(+0.1) BOT3^3=0.998(-0.4) BOT4^2=1.005(+1.1) BOT4^3=0.993(-1.4)
+  rand6   q=6 PrE/Pmodel=1.004 NE=252734 MIDnull=[0.967,1.038] n=163
+     TOP1^2=0.996(-0.4) TOP1^3=0.979(-1.8) TOP2^2=0.992(-0.7) TOP2^3=0.992(-0.7) TOP3^2=0.978(-1.9) TOP3^3=0.989(-1.0) TOP4^2=1.021(+1.9) TOP4^3=0.997(-0.2) TOP5^2=0.998(-0.2) TOP5^3=1.009(+0.8) TOP6^2=1.010(+0.9) TOP6^3=1.000(+0.0) TOP7^2=1.013(+1.1) TOP7^3=1.017(+1.5) TOP8^2=1.007(+0.6) TOP8^3=1.015(+1.4)
+     BOT1^2=1.028(+2.4) BOT1^3=0.994(-0.5) BOT2^2=1.003(+0.3) BOT2^3=1.007(+0.7) BOT3^2=1.007(+0.7) BOT3^3=1.004(+0.4) BOT4^2=0.991(-0.8) BOT4^3=1.021(+1.8)
+  rand8   q=8 PrE/Pmodel=0.999 NE=34206 MIDnull=[0.937,1.089] n=163
+     TOP1^2=1.011(+0.4) TOP1^3=1.001(+0.0) TOP2^2=0.998(-0.1) TOP2^3=0.977(-0.9) TOP3^2=0.997(-0.1) TOP3^3=1.004(+0.1) TOP4^2=0.971(-1.1) TOP4^3=0.996(-0.2) TOP5^2=0.977(-0.9) TOP5^3=0.983(-0.6) TOP6^2=1.049(+1.8) TOP6^3=1.031(+1.1) TOP7^2=1.008(+0.3) TOP7^3=0.996(-0.1) TOP8^2=1.010(+0.4) TOP8^3=0.960(-1.5)
+     BOT1^2=0.960(-1.5) BOT1^3=0.991(-0.3) BOT2^2=0.998(-0.1) BOT2^3=1.010(+0.4) BOT3^2=0.991(-0.3) BOT3^3=0.993(-0.3) BOT4^2=1.000(-0.0) BOT4^3=0.941(-2.2)
+
+== run M, b=200 L=40 l2=80 l3=120 N=100000000 mode=model
+  small2  q=2 PrE/Pmodel=1.000 NE=13594906 MIDnull=[0.994,1.007] n=164
+     TOP1^2=0.998(-0.9) TOP1^3=0.996(-1.7) TOP2^2=1.002(+0.8) TOP2^3=0.997(-1.1) TOP3^2=0.994(-2.2) TOP3^3=1.000(-0.1) TOP4^2=1.001(+0.5) TOP4^3=0.999(-0.3) TOP5^2=0.998(-0.8) TOP5^3=1.000(-0.1) TOP6^2=0.998(-0.9) TOP6^3=1.000(-0.0) TOP7^2=1.004(+1.5) TOP7^3=0.999(-0.3) TOP8^2=0.999(-0.5) TOP8^3=0.996(-1.7)
+     BOT1^2=1.004(+1.5) BOT1^3=0.996(-1.5) BOT2^2=1.004(+1.6) BOT2^3=0.998(-0.7) BOT3^2=1.005(+1.8) BOT3^3=1.001(+0.3) BOT4^2=0.999(-0.3) BOT4^3=0.997(-1.0)
+  small4  q=4 PrE/Pmodel=1.000 NE=1849709 MIDnull=[0.990,1.014] n=164
+     TOP1^2=0.996(-0.7) TOP1^3=0.997(-0.5) TOP2^2=0.996(-0.7) TOP2^3=1.004(+0.7) TOP3^2=0.999(-0.1) TOP3^3=1.001(+0.2) TOP4^2=1.000(+0.1) TOP4^3=0.995(-1.0) TOP5^2=0.994(-1.2) TOP5^3=1.000(+0.0) TOP6^2=0.997(-0.5) TOP6^3=1.004(+0.9) TOP7^2=1.006(+1.2) TOP7^3=0.999(-0.2) TOP8^2=1.002(+0.3) TOP8^3=0.996(-0.7)
+     BOT1^2=1.004(+0.8) BOT1^3=1.006(+1.2) BOT2^2=1.007(+1.4) BOT2^3=0.998(-0.3) BOT3^2=1.007(+1.3) BOT3^3=1.006(+1.2) BOT4^2=0.999(-0.1) BOT4^3=1.003(+0.6)
+  small6  q=6 PrE/Pmodel=0.994 NE=250120 MIDnull=[0.962,1.028] n=164
+     TOP1^2=0.988(-1.1) TOP1^3=0.986(-1.3) TOP2^2=1.015(+1.3) TOP2^3=1.002(+0.2) TOP3^2=1.000(+0.0) TOP3^3=0.993(-0.6) TOP4^2=0.996(-0.4) TOP4^3=0.989(-0.9) TOP5^2=1.018(+1.6) TOP5^3=0.990(-0.9) TOP6^2=0.987(-1.1) TOP6^3=1.000(+0.0) TOP7^2=1.022(+1.9) TOP7^3=0.978(-1.9) TOP8^2=1.020(+1.8) TOP8^3=0.977(-2.0)
+     BOT1^2=0.997(-0.3) BOT1^3=0.994(-0.6) BOT2^2=1.000(+0.0) BOT2^3=0.999(-0.1) BOT3^2=0.984(-1.4) BOT3^3=1.003(+0.2) BOT4^2=1.004(+0.3) BOT4^3=0.984(-1.4)
+  small8  q=8 PrE/Pmodel=0.987 NE=33797 MIDnull=[0.928,1.064] n=164
+     TOP1^2=1.032(+1.2) TOP1^3=0.944(-2.0) TOP2^2=1.027(+1.0) TOP2^3=0.986(-0.5) TOP3^2=0.989(-0.4) TOP3^3=1.016(+0.6) TOP4^2=1.003(+0.1) TOP4^3=0.985(-0.5) TOP5^2=1.044(+1.6) TOP5^3=0.963(-1.4) TOP6^2=0.994(-0.2) TOP6^3=1.015(+0.6) TOP7^2=1.023(+0.8) TOP7^3=1.012(+0.4) TOP8^2=1.020(+0.7) TOP8^3=0.946(-2.0)
+     BOT1^2=1.016(+0.6) BOT1^3=0.975(-0.9) BOT2^2=0.985(-0.6) BOT2^3=0.997(-0.1) BOT3^2=0.962(-1.4) BOT3^3=0.988(-0.4) BOT4^2=0.970(-1.1) BOT4^3=0.984(-0.6)
+  rand2   q=2 PrE/Pmodel=1.000 NE=13597711 MIDnull=[0.995,1.006] n=164
+     TOP1^2=1.006(+2.4) TOP1^3=0.998(-0.8) TOP2^2=0.995(-1.9) TOP2^3=1.002(+0.8) TOP3^2=1.000(-0.1) TOP3^3=1.002(+0.9) TOP4^2=1.002(+0.8) TOP4^3=1.000(-0.1) TOP5^2=0.996(-1.5) TOP5^3=0.999(-0.2) TOP6^2=0.998(-0.7) TOP6^3=1.001(+0.6) TOP7^2=0.997(-1.2) TOP7^3=1.001(+0.4) TOP8^2=1.000(-0.1) TOP8^3=0.998(-0.9)
+     BOT1^2=1.004(+1.4) BOT1^3=1.002(+0.7) BOT2^2=1.003(+1.1) BOT2^3=0.999(-0.3) BOT3^2=0.998(-0.6) BOT3^3=1.002(+0.9) BOT4^2=1.002(+0.8) BOT4^3=1.001(+0.3)
+  rand4   q=4 PrE/Pmodel=1.000 NE=1849507 MIDnull=[0.987,1.013] n=164
+     TOP1^2=1.006(+1.1) TOP1^3=1.002(+0.4) TOP2^2=1.000(-0.0) TOP2^3=1.000(-0.0) TOP3^2=0.998(-0.4) TOP3^3=1.006(+1.2) TOP4^2=1.004(+0.8) TOP4^3=1.000(-0.0) TOP5^2=1.003(+0.5) TOP5^3=0.998(-0.5) TOP6^2=0.991(-1.7) TOP6^3=1.002(+0.3) TOP7^2=0.996(-0.8) TOP7^3=1.002(+0.5) TOP8^2=1.002(+0.4) TOP8^3=0.998(-0.3)
+     BOT1^2=1.004(+0.8) BOT1^3=1.003(+0.7) BOT2^2=1.005(+1.0) BOT2^3=1.005(+1.0) BOT3^2=0.997(-0.5) BOT3^3=1.001(+0.1) BOT4^2=1.004(+0.8) BOT4^3=0.998(-0.4)
+  rand6   q=6 PrE/Pmodel=0.999 NE=251294 MIDnull=[0.977,1.028] n=164
+     TOP1^2=1.023(+2.0) TOP1^3=1.000(+0.0) TOP2^2=0.994(-0.5) TOP2^3=0.996(-0.3) TOP3^2=1.004(+0.3) TOP3^3=0.996(-0.3) TOP4^2=1.024(+2.1) TOP4^3=1.010(+0.8) TOP5^2=0.981(-1.7) TOP5^3=1.001(+0.1) TOP6^2=0.983(-1.5) TOP6^3=1.004(+0.3) TOP7^2=1.016(+1.4) TOP7^3=1.000(+0.0) TOP8^2=1.002(+0.1) TOP8^3=0.997(-0.3)
+     BOT1^2=1.024(+2.1) BOT1^3=1.000(+0.0) BOT2^2=0.994(-0.5) BOT2^3=0.999(-0.1) BOT3^2=0.987(-1.1) BOT3^3=1.038(+3.3) BOT4^2=1.000(+0.0) BOT4^3=0.978(-1.9)
+  rand8   q=8 PrE/Pmodel=1.002 NE=34288 MIDnull=[0.925,1.079] n=164
+     TOP1^2=1.041(+1.5) TOP1^3=0.966(-1.3) TOP2^2=0.978(-0.8) TOP2^3=0.976(-0.9) TOP3^2=0.976(-0.9) TOP3^3=0.968(-1.2) TOP4^2=0.981(-0.7) TOP4^3=1.005(+0.2) TOP5^2=0.994(-0.2) TOP5^3=1.027(+1.0) TOP6^2=0.992(-0.3) TOP6^3=1.014(+0.5) TOP7^2=1.048(+1.8) TOP7^3=1.002(+0.1) TOP8^2=0.986(-0.5) TOP8^3=1.050(+1.9)
+     BOT1^2=0.971(-1.1) BOT1^3=1.019(+0.7) BOT2^2=1.002(+0.1) BOT2^3=1.025(+0.9) BOT3^2=1.016(+0.6) BOT3^3=0.976(-0.9) BOT4^2=0.980(-0.7) BOT4^3=0.949(-1.9)
+
+== verdict checks (protocol): TOP_d^e with d >= 2
+  refutation candidates (rho >= 2*null max, z >= 5 at largest q): {}
+  classes with monotone increase in q (bases): {('small', 'TOP4^3'): [18, 19, 23, 24, 29, 128, 199], ('small', 'TOP2^2'): [23, 24, 28, 128, 199, 200], ('small', 'TOP3^2'): [23, 24, 28, 29, 128, 199], ('small', 'TOP4^2'): [23, 24, 28, 29, 128, 199], ('small', 'TOP2^3'): [24, 29, 102, 128, 199], ('small', 'TOP3^3'): [28, 29, 128, 199], ('rand', 'TOP2^3'): [102], ('rand', 'TOP5^3'): [102], ('small', 'TOP5^2'): [128, 199, 200], ('small', 'TOP5^3'): [128, 199], ('small', 'TOP6^3'): [128, 199, 200], ('small', 'TOP7^2'): [128, 199, 200], ('small', 'TOP7^3'): [128, 199], ('small', 'TOP8^2'): [128, 199], ('small', 'TOP8^3'): [128, 199], ('small', 'TOP6^2'): [199], ('rand', 'TOP6^3'): [200]}
+  support-rule failures (5):
+    ('A', 17, 'small2', 'TOP2^3', 0.585, -4.7, 0.758, 0.933)
+    ('A', 17, 'small3', 'TOP2^3', 0.592, -3.6, 0.832, 0.998)
+    ('A', 17, 'small4', 'TOP2^3', 0.44, -3.5, 0.694, 1.108)
+    ('A', 28, 'rand1', 'TOP2^3', 0.865, -116.5, 1.109, 1.168)
+    ('A', 29, 'small1', 'TOP2^2', 0.63, -592.5, 0.448, 0.469)
+
+== block-level checks (protocol): p95 of rho_H, TOP_d (d>=2) vs MID tracked positions
+  block refutation candidates (p95 >= 2x MID): [(29, 'small2', 2, 2, 2.1986143187066975)]
+  block support-rule failures (23): [(23, 'small4', 2, 2, 1.58, 1.104), (24, 'small2', 2, 3, 0.919, 0.699), (24, 'small2', 3, 2, 1.246, 0.699), (24, 'small3', 2, 2, 1.577, 0.975), (24, 'small4', 2, 2, 1.332, 1.037), (24, 'small5', 2, 2, 1.183, 0.666), (24, 'small5', 2, 3, 1.156, 0.666), (24, 'small5', 3, 2, 1.117, 0.666), (24, 'rand2', 2, 3, 1.419, 1.052), (24, 'rand4', 2, 2, 1.237, 1.552), (24, 'rand5', 2, 3, 1.423, 0.916), (24, 'rand5', 3, 2, 1.469, 0.916), (25, 'small5', 2, 3, 1.25, 0.987), (25, 'small5', 3, 3, 1.263, 0.987), (25, 'rand5', 2, 2, 1.378, 1.086), (29, 'small2', 2, 2, 1.428, 0.649), (29, 'small2', 2, 3, 1.181, 0.649), (29, 'small2', 3, 2, 1.215, 0.649), (29, 'small3', 2, 2, 1.137, 0.865), (29, 'small3', 2, 3, 1.354, 0.865), (29, 'small3', 3, 2, 1.195, 0.865), (29, 'small4', 2, 3, 1.248, 0.942), (29, 'small4', 3, 2, 1.224, 0.942)]
+  largest p95 ratio TOP/MID: (2.1986143187066975, (29, 'small2', 2, 2, 1.428, 0.649))
+
+== POST HOC (not in the protocol): rho_mod = Pr(E | digit_p in J)/P_b(m) and TOP/MID ratios, d >= 2
+  run A b=17: max rho_mod over TOP_d>=2 = 1.674 ('small6', 'TOP4^2', 0.6);  max rho/MIDmid = 1.671 ('rand6', 'TOP3^2', 1.423, 0.281, 1.423)
+  run A b=18: max rho_mod over TOP_d>=2 = 1.359 ('rand5', 'TOP4^3', 2.0);  max rho/MIDmid = 1.448 ('small6', 'TOP3^2', 1.39, 0.529, 1.39)
+  run A b=19: max rho_mod over TOP_d>=2 = 1.386 ('small6', 'TOP2^2', 1.4);  max rho/MIDmid = 1.745 ('small6', 'TOP2^2', 1.287, 0.363, 1.112)
+  run A b=20: max rho_mod over TOP_d>=2 = 1.131 ('rand5', 'TOP3^2', 2.3);  max rho/MIDmid = 1.253 ('small6', 'TOP2^2', 1.144, 0.748, 1.078)
+  run A b=22: max rho_mod over TOP_d>=2 = 1.108 ('rand2', 'TOP2^2', 9.5);  max rho/MIDmid = 1.152 ('rand1', 'TOP2^2', 0.954, 0.815, 0.841)
+  run A b=23: max rho_mod over TOP_d>=2 = 1.216 ('rand1', 'TOP2^3', 21.9);  max rho/MIDmid = 1.104 ('rand1', 'TOP2^3', 1.212, 1.072, 1.123)
+  run A b=24: max rho_mod over TOP_d>=2 = 1.224 ('rand1', 'TOP2^2', 28.9);  max rho/MIDmid = 1.170 ('small2', 'TOP2^3', 0.523, 0.406, 0.488)
+  run A b=25: max rho_mod over TOP_d>=2 = 1.073 ('rand5', 'TOP2^3', 9.0);  max rho/MIDmid = 1.041 ('rand2', 'TOP2^2', 0.954, 0.897, 0.936)
+  run A b=27: max rho_mod over TOP_d>=2 = 1.147 ('rand2', 'TOP2^3', 93.6);  max rho/MIDmid = 1.043 ('rand1', 'TOP2^3', 0.946, 0.884, 0.931)
+  run A b=28: max rho_mod over TOP_d>=2 = 1.134 ('rand2', 'TOP3^3', 103.8);  max rho/MIDmid = 1.118 ('small1', 'TOP2^2', 0.656, 0.555, 0.619)
+  run A b=29: max rho_mod over TOP_d>=2 = 1.099 ('rand2', 'TOP2^2', 145.8);  max rho/MIDmid = 1.373 ('small1', 'TOP2^2', 0.63, 0.448, 0.469)
+  run A b=30: max rho_mod over TOP_d>=2 = 1.080 ('rand1', 'TOP3^3', 384.1);  max rho/MIDmid = 1.096 ('small1', 'TOP2^2', 0.973, 0.852, 0.925)
+  run B b=102: max rho_mod over TOP_d>=2 = 1.028 ('rand6', 'TOP6^3', 5.9);  max rho/MIDmid = 1.018 ('small8', 'TOP4^3', 0.942, 0.898, 0.953)
+  run B b=128: max rho_mod over TOP_d>=2 = 1.023 ('rand8', 'TOP5^2', 1.6);  max rho/MIDmid = 1.029 ('small8', 'TOP2^3', 0.918, 0.86, 0.924)
+  run B b=199: max rho_mod over TOP_d>=2 = 1.025 ('rand6', 'TOP6^2', 3.8);  max rho/MIDmid = 1.022 ('small8', 'TOP7^2', 0.905, 0.843, 0.929)
+  run B b=200: max rho_mod over TOP_d>=2 = 1.034 ('rand8', 'TOP6^2', 2.2);  max rho/MIDmid = 1.030 ('rand8', 'TOP6^2', 1.035, 0.97, 1.04)
+  run M b=102: max rho_mod over TOP_d>=2 = 1.055 ('small8', 'TOP8^2', 2.7);  max rho/MIDmid = 1.056 ('small8', 'TOP8^2', 1.052, 0.967, 1.026)
+  run M b=128: max rho_mod over TOP_d>=2 = 1.062 ('small8', 'TOP5^2', 3.0);  max rho/MIDmid = 1.065 ('small8', 'TOP5^2', 1.064, 0.95, 1.049)
+  run M b=199: max rho_mod over TOP_d>=2 = 1.048 ('rand8', 'TOP6^2', 1.8);  max rho/MIDmid = 1.044 ('small8', 'TOP2^2', 1.048, 0.94, 1.068)
+  run M b=200: max rho_mod over TOP_d>=2 = 1.052 ('rand8', 'TOP8^3', 1.9);  max rho/MIDmid = 1.049 ('small8', 'TOP5^2', 1.044, 0.928, 1.064)
+  POST HOC: classes whose rho/MIDmid increases monotonically in q (bases): {('small', 'TOP2^3'): [102, 128], ('rand', 'TOP3^3'): [102], ('small', 'TOP2^2'): [128], ('rand', 'TOP5^2'): [128], ('small', 'TOP7^2'): [199]}
