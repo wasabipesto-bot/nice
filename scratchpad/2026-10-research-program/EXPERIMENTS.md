@@ -5,6 +5,86 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## EX.14 The two-sided question for cubes: what is proved, and the open comparison (CT) (ours, from an outside model's lead; written; refereed once with independent recomputation, repairs applied; the referee's label EX.Q10) (2026-12-23 18:19 referee, repairs 18:23 UTC; `EX/Q-CUBES-TWOSIDED.md`, `EX/q10/`, `EX/REFEREE-Q10.md`, `EX/q10-ref/`; the lead `ADVISOR/2026-12-23-cubes.md`)
+
+- **Nothing unconditional about existence follows.** (CT_K) and (SB_dig) are open.
+- **The exploration identity and Proposition W** (proved): on A_b, H1 ⇒ W3 ⇒ S3; W3 can replace H1 in step 3 of the
+  conditional theorem as written there (`EX/CONDITIONAL.md` not edited). Whether K > 2.3322 carries over to W3 was NOT checked.
+- **Lemma R and Theorem D** (proved as stated; the referee re-derived every carry, edge and constant): after two van der Corput
+  steps on the cube box, the average 𝓓 over a uniform common translate satisfies |𝓓| ≤ 4(2 + ln H)·Γ^(1/2)·max|Â₁|, Â₁ the
+  Fourier transform of the function of one block of h digits (H = b^h) of one corner, every other factor (all four corner words
+  outside that block, and any bounded weight of n, the square factors) arbitrary. **Lemma I** (proved): Γ ≤ (13π²/4)³·Σ|Ξ|²
+  (33,004 ≤ 3.4·10⁴; 4·√33,004 = 727 ≤ 740), for H ≥ 156; Γ → 1 for blocks in the interior of the window.
+- **Proposition S** (proved): (CT_K) with K > 2.53 implies H1 with that K, for every c* and flatness threshold η_b → 0.
+- **Theorem L** (proved, AS RESTATED after the referee): fix K > 0, ε ∈ (0, 1/16), D := ⌈(4K+1)b/ln b⌉; for every large prime
+  power b and n on an interval J ⊂ [b^(L−1), b^L) with |J| ≥ b^(L−1)/2 or a class mod b − 1 inside it (including I_b, A_b): if the
+  cube digit functions in the window [L − D − 3, 2L + 4D) have ∏W ≤ b^((1/16−ε)L) and some block of at most L/250 consecutive cube
+  positions in [1.01L, 1.995L) has ∏F ≤ e^(−5Kb), then |E ∏| ≤ e^(−Kb), with arbitrary factors at every square digit and every
+  cube digit outside the window. The first version allowed any D ≤ L/10⁴ and fails for ε below about 3.2·10⁻⁴. Coverage: dense
+  terms with |I| ≲ 0.105L and leaves with few unexplored positions, NOT the bulk |I| ≈ L/2; two-sided only outside the window
+  (inside it at most about L/8 heavy factors).
+- **(SB_dig) ⇒ (CT_K)** (proved, with two repairs: block lengths in [δL, 2δL], "for every J"); (SB_dig) is at least as strong
+  as (CT_K), not weaker.
+- **The lower bound (61)** (proved) excludes only arguments that see the window functions through ‖G‖₂ alone. **The
+  Rudin–Shapiro block version** (Proposition RS, proved): a base-2 comparison for four-corner block products implies the
+  Rudin–Shapiro sequence along cubes; (CT_K) is not shown to imply it.
+- **(CT) for window functions that are not digit products is false:** the referee's judgement with a sketch, turned by the
+  author into a proof (the indicator of the attained window values: 𝓑 ≈ 1, 𝓓 ≤ b^(−5D−3)) after the referee's pass, NOT
+  re-checked. So a proof of (CT_K) must use the product structure.
+- **Numerical search** for a counterexample to (CT_K) at b = 3, 5, 7 (the referee's): worst |Δ| 0.37, 0.19, 0.10, 0.058 at b = 3,
+  L = 5 to 8; 0.20, 0.057 at b = 5, L = 4, 5; 0.065 at b = 7, L = 4, decaying with L like sampling noise: not refuted, and no
+  evidence of truth at large b.
+- **Correction:** the report's correction of the lead's (46) was wrong and is withdrawn: (46) holds; no proved claim is affected.
+- **Not checked by the referee:** the report's §5.4, the papers, Theorem D's Steps 2 and 4 numerically, whether K > 2.3322
+  carries over to W3.
+
+## BX.8 No further congruence for every admissible base from 3,202 to 7,021, by certificates verified with a second program (ours; computation + the written proof of BX.7; the certificates checked by the referee's own verifier) (2026-12-23 17:51–18:02 UTC; `W2/REFEREE-P6B-CERT.md`, `W2/p6b-ref/cert/`; the report `W2/P6-TEMPLATES.md` §7a; certificates `W2/p6b/cert_3202_7021.txt` (sha256 17a45bcdc79406c4c701a9bbd11288adb452ea652917005a15327f2e17a7351b), `cert_retry_3202_7021.txt` (sha256 90f04cd6d1766828d38881c392fa878f4ada4225bbc93ea899e507f1aabe1679), `cert_3202_7021_SUMMARY.txt`, `cert_sha256.txt`)
+
+- **A certificate** is a list of explicit members of one root class whose images under Φ = (v_2, v_5, φ_1, φ_2, σ) span the
+  index-3 lattice M. **Why the checks suffice** (the referee, proved): for K ≥ 640, Proposition 5(a) puts every template vector in
+  Λ_C; every image lies in M; a rank-5 span of index 3 inside M is M itself; with Implication* this gives Λ_C = Λ_triv. His added
+  checks: completeness of the classes, derived by himself (no class can be empty for K ≥ 640); K on each line; images in M; at
+  least two members; no duplicates.
+- **Counts:** 2,292 admissible bases; 17,691 classes expected (derived independently), present and verified; 0 failures, 0
+  missing, 0 extra; the 724 classes of the author's declared second pass each have their certificate; wall time 596 s on one M4
+  core; a tampered copy was caught three ways.
+- **For the record (the referee's sentence):** "For every admissible base 3,202 ≤ b ≤ 7,021 (2,292 bases, 17,691 root classes),
+  P6 holds: stored certificates (explicit roots per class), checked by a second, independent program, combined with the written
+  proof that every template vector lies in the class lattice for these bases (refereed once, not in Lean)."
+- **State of item P6:** verified for every admissible 12 ≤ b ≤ 100 (BX.6); proved for b ≥ 7,022 (BX.7); certified for
+  3,202 ≤ b ≤ 7,021 (here); OPEN for the admissible bases 101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes), where two computations
+  are running; no outcome is recorded.
+
+## C1.5 Conjecture 1 on its family reduced to the open estimate H1 and statements of the outside paper: the exterior estimate EXT′ proved by the paper's transfer argument with a state (ours; written; refereed once with independent recomputation, repairs applied; not in Lean; problem P15) (2026-12-23 17:26–17:43, referee 18:00, repairs 18:00 UTC; `EX/P16-EXT.md`, `EX/p16/`, `EX/REFEREE-P16.md`, `EX/p16-ref/`)
+
+- **Conjecture 1 is NOT proved: H1 is open.** What follows is a conditional theorem.
+- **Theorem E** (proved, conditional on H3^int′): uniformly in r ≤ 2, R and W, Pr(X^R ∩ {W ⊆ D}) = (1 + o(1))·ν(R, W) for |W| = O(1)
+  and ≤ e^(O(b/log b))·ν(R, W) for |W| ≤ b/20 + 2; hence EXT-a⁺ with C_X = 1 and EXT′ with C₁ = C₂ = 1.
+- **Theorem P16** (the referee's statement as it stands): assume H1 (any fixed K > 1 + 2.2 ln 2): **open**; H2: a lemma of this
+  program, checked once; H3⁺ = H3 + §4 (1)–(2) + §10 (1), (1t): statements of the paper, each read line by line by one reader;
+  H3^int′ = the paper's lines 117, 71–75, 164 (with the Cauchy step of 170–172), (4) at 216, (5) at 236–240 (family size as a
+  parameter), 244, §5 (1) with 266 and 307, §6 (1), §7 (1), each for lists of size ≤ b/20 + 4: statements of the paper used within
+  their stated scope, each read line by line by one reader (§7 (1) by three); nothing new assumed. (The repaired report adds the
+  collision part of line 182 to that list: the author's addition, after the referee's pass.) Then for all sufficiently large b in
+  {2^k : k ≥ 3, 4 ∤ k}, Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b); more precisely Q₁ ≤ (676/625 + o(1))·M₁ and Q₀ ≥ (1 − o(1))·M₀; the threshold
+  is ineffective.
+- **Proved outright:** Proposition S (the sign identity for prescribed labels), Lemmas T, F, Θ. **A step-by-step correspondence to
+  the paper's proof, checked once:** Theorem J^R (the pattern version of §4 (1)–(2)) and the §8 chain.
+- **The referee's finding on the hypothesis as first written (in his words):** "H3^int is NOT the paper as written": of its 18
+  displays 8 are used within their stated scope, one ((5)) with a larger family than stated, its proof generic, and 8 are specific
+  to the paper's distinctness setting and were replaced by the report's own proved arguments; and "line 182 is false as written for
+  a forbidden label": for b = 2^k and the forbidden label 0 the units digit of n³ is 0 with probability at least b^(−1/3)/2, not
+  O(b^(−1/2)) (Pr·√b = 1.41, 2.0, 2.83, 4.0, 5.66, 8.0 at k = 3 to 18). The paper's own results are unaffected (line 254 uses the low
+  failure only for A = ∅). In the report this part is replaced by Lemma Θ.
+- **Negative results:** route (c) shows, over the class of all probability laws on exterior words, that no bound of the doubled
+  mass by distinctness-and-avoidance probabilities on supersets of one fixed set holds (narrowed by the referee; ratio
+  ≈ n_T³/(3n_e²)); route (b)'s figure 6.25 is a heuristic.
+- **Recomputations (the referee's):** Proposition S by his own checker (9,165 configurations, a mutated kernel caught); b = 32 by his
+  own counter: counts 4,717 and 3,038 identical, S₁ = 0.7531, S₂ = 0.7784, 10S₁ + 8S₂ = 13.76 (allowed 75); small bases cannot
+  test the asymptotic claim.
+- **Not checked by the referee:** the paper's displays in H3^int′ themselves (H8's and H27's re-derivations used); H1, H2, C1.3's
+  Theorem C beyond the places changed; the report's `verify16.py` and `lowpat.c`; the outside Lean development.
+
 ## TB.5 Conjecture T at level 3 for the bases 2q, and for 2p² (ours; written; refereed once with an independent recount, repairs applied; the 2p² proof written by the referee and checked once by the author; not in Lean) (2026-12-23 17:27, referee 17:47, repairs and the check of the 2p² proof 17:48 UTC; `W2/P1T-LEVEL3.md`, `W2/p1t/level3/`, `W2/REFEREE-P1T3.md`, `W2/p1t3-ref/`, `W2/REFEREE-P1T3-R4.md`)
 
 - **Theorem E** (proved; refereed once, every step checked): for every prime q ≥ 79 and b = 2q, Σ_(r∈R₃(b)) (Lb(r) − 6) ≥ 0,
@@ -51,6 +131,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   810 to 3,201 fails at 522 or more of its 1,435 bases (the referee), so no cost estimate for that range is sound. A
   computation for 3,202 to 7,021 has been run and awaits an independent check; no outcome is recorded.
 - **Not checked by the referee:** the report's own programs, the class counts, the cost samples, the §9 variant.
+- **Update (2026-12-23 18:03 UTC, BX.8):** the range 3,202 ≤ b ≤ 7,021 is no longer open: certified, the certificates checked by
+  a second program. Open now: the admissible bases 101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes).
 
 ## Z3.6 The tail law made effective for primes: witnesses to 613 and an explicit theorem from 3·10²³ (ours; written; refereed once with independent exact recomputation, repairs applied; not in Lean; problem P2) (2026-12-23 17:27, referee 17:35, repairs 17:36 UTC; `TL/EFFECTIVE.md`, `TL/e/`, `TL/REFEREE-TL.md`, `TL/e-ref/`)
 
@@ -90,7 +172,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Not checked by the referee:** whether the outside Lean development contains §4 (2); the paper's §§2–3 and the pattern versions
   of §§2–4; §10 (1), (1t) themselves (H10 relied on); C1.3's Theorems B and C beyond the places changed; whether Proposition K's
   K > 2.3322 serves the upper bounds; H1.
-- **Conditional on H1 (open), and EXT′ is open:** conjecture 1 stays OPEN; no status change.
+- **Conditional on H1 (open), and EXT′ is open:** conjecture 1 stays OPEN; no status change. [Superseded 2026-12-23: EXT′ is proved under the paper's statements, see the update.]
+- **Update (2026-12-23 18:00 UTC, C1.5):** EXT′ is no longer open under the paper's statements: it follows, with C₁ = C₂ = 1, from
+  statements of the outside paper used within their stated scope (Theorem E of C1.5); conjecture 1 on its family then rests on
+  H1, which is open. Conjecture 1 stays OPEN.
 
 ## TB.4 Conjecture T on the digit tree: proved at levels 1, 2 and 4 for the bases 2q and 2q² (ours; written; refereed once with independent recounts, repairs applied; not in Lean) (2026-12-23 16:35, referee 17:11, repairs 17:11 UTC; `W2/P1-CONJECTURE-T.md`, `W2/p1t/` with `m4out/`, `W2/REFEREE-P1T.md`, `W2/p1t-ref/`)
 

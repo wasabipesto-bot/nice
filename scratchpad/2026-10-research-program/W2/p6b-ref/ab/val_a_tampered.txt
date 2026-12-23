@@ -1,0 +1,13 @@
+digit routine self-test ok
+range 822-825 bases 3 classes_expected 10 present 2 missing 8 extra 0 duplicates 0 nocert_lines 0
+MISSING (822, 0) 
+MISSING (824, 0) 
+MISSING (824, 822) 
+MISSING (825, 102) 
+MISSING (825, 206) 
+MISSING (825, 514) 
+MISSING (825, 515) 
+MISSING (825, 618) 
+FAIL 822 820 tau t=9 H=66: vector fails
+FAIL 825 411 tau=proved with K < 264
+SUMMARY range 822-825 bases 3 classes_expected 10 present 2 checked 2 tau_rebuilt 1 verified 0 failures 2 missing 8 extra 0 duplicates 0 wall 0s

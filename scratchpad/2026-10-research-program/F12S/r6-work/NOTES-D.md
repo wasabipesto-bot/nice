@@ -1,6 +1,97 @@
 # Notes of builder D, round 6 (newest first)
 
-## Leg 10 (`gen/gen69.py`, `R6Check69`): IN PROGRESS (started 2026-12-23 16:20 UTC)
+## GOALS FOR B AND C (written 2026-12-23 18:25 UTC, date -u; the assembly will `exact` these)
+
+All in namespace `F12S.R6.C69`; `Row69`, `Tab69`, `check69`, `n4OK`, `tailU`, `qle`, `D`, … are in
+`R6Check69.lean`; `decode`, `Dq`, `N12`, `qv` in `R6Check69SoundA.lean`; `TabFacts` in `R6Check69SoundC.lean`
+(being extended by me now, see below). Statements are text: names and types are fixed, proofs are yours.
+
+**Shared prime-power facts (builder B defines this structure, in `R6Check69SoundP.lean`, exactly so):**
+```
+structure PPFacts (pp : List (ℕ × ℕ × ℕ)) : Prop where
+  nodup : (pp.map (·.1)).Nodup
+  mem : ∀ q : ℕ, q ∈ pp.map (·.1) ↔ (q ∈ Finset.Icc 2 Qmax ∧ IsPrimePow q ∧ ¬ 5 ∣ q)
+  minFac : ∀ e ∈ pp, e.2.1 = Nat.minFac e.1
+  log : ∀ e ∈ pp, Real.logb 2 (e.2.1 : ℝ) ≤ (e.2.2 : ℝ) / 256
+theorem pp69_facts : PPFacts pp69          -- B, from a Mathlib-free `ppOK pp69 = true` by decide +kernel
+```
+
+**Builder C (N4), in `R6Check69SoundN4*.lean`:** a Prop (or Bool check) of your choice for the shared
+certificate, proved once, and the soundness theorem:
+```
+def ClsCert (pp : List (ℕ × ℕ × ℕ)) (cls : List (List ℕ)) : Prop        -- yours
+theorem cls69_cert : ClsCert pp69 cls69                                     -- yours (decide +kernel on your packed data)
+theorem classes_sound (pp : List (ℕ × ℕ × ℕ)) (cls : List (List ℕ)) (r : Row69)
+    (hpp : PPFacts pp) (hcert : ClsCert pp cls)
+    (hd : dirsEq r.dirs (primAll 32) = true)
+    (hC : ∀ D ∈ boxDirs I₀, Row.Cd (decode pp r) D ≤ (decode pp r).θ)
+    (h4 : n4OK cls r = true) : (decode pp r).classes
+```
+`hC` comes from N3 (`chords_sound`, already proved). For `Row.Hq (decode pp r) q` use my lemma (file
+`R6Check69SoundG.lean`, coming; assume it as a hypothesis until it compiles):
+```
+theorem Hq_decode (pp : List (ℕ × ℕ × ℕ)) (r : Row69) (hnd : (pp.map (·.1)).Nodup) (i : ℕ) (e : ℕ × ℕ × ℕ) (h : ℕ)
+    (he : pp[i]? = some e) (hh : r.H[i]? = some h) : Row.Hq (decode pp r) e.1 = (h : ℚ) / Dq
+```
+
+**FOR BUILDER A (two pieces of N5 (a), in your new file `R6Check69SoundS.lean`; I assume them as hypotheses):**
+```
+-- Σ B over the box directions = 2·Σ over the encoded (primitive) directions
+theorem sumBd_eq (pp : List (ℕ × ℕ × ℕ)) (r : Row69) (hd : dirsEq r.dirs (primAll 32) = true) :
+    ∑ D ∈ boxDirs I₀, ((Row.Bd (decode pp r) D : ℚ) : ℝ) = 2 * ((sumB r.dirs : ℕ) : ℝ) / ((D : ℕ) : ℝ)
+-- the prime-power bill (`billAux` in R6Check69; `PPFacts` from builder B, `Hq_decode` from me: assume both)
+theorem bill_le (pp : List (ℕ × ℕ × ℕ)) (r : Row69) (hpp : PPFacts pp) (hlen : r.H.length = pp.length) :
+    ∑ q ∈ (Finset.Icc 2 Qmax).filter (fun q => IsPrimePow q ∧ ¬ 5 ∣ q),
+        max 0 (((Row.Hq (decode pp r) q : ℚ) : ℝ) - ((decode pp r).θ : ℝ)) * Real.logb 2 (q.minFac : ℝ) ≤
+      ((billAux r.th r.H pp : ℕ) : ℝ) / (((D : ℕ) : ℝ) * 256)
+```
+Useful from my files: `find_dec`, `mem_boxDirs`, `mem_primAll`, `primAll_nodup`, `dirsEq_keys`, `mem_decDirs`
+(`R6Check69SoundB`), `Dq_cast`, `cast_qD` (`R6Check69SoundA`), `cast_tsub_eq_max` (`R6Check69SoundE`).
+(`sumB` here is `F12S.R6.C69.sumB : List Dir69 → ℕ`, not `Enc.sumB`.) `hlen` comes from `n4OK` + C's certificate.
+
+**Batch:** started 2026-12-23 18:28:53 UTC (date -u) on eventeo, PID 32431, `gen-d/batch69.sh gen-d/orderA_all.txt
+gen-d/batchA.log`: 3 table files (`sqOK`, `sq64OK`, 24 × `tabOK`), then 10 data files `R6Rows69D_k` (20 rows each)
+and 40 files `R6Rows69A_k_m` (5 rows each, pieces `tm dirs n12 n3 n6 n7` = the pieces proved sound, one
+theorem `row69_i_<piece>` each). N4 and N5 pieces are run later (batch B) after their soundness compiles.
+
+**Builder B (N5 tail), in `R6Check69SoundT.lean`:**
+```
+theorem tail_sound (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (r : Row69) (tx ty : Tab69)
+    (fx : TabFacts tx) (fy : TabFacts ty) (gx : TabFacts2 sq tx) (gy : TabFacts2 sq ty) (hsq : sqOK sq = true)
+    (hm : tabsMatch tx ty r = true) (h12 : N12 pp r)
+    (ht : qle (tailU tx ty r) (r.tailUb, D) = true) :
+    ∀ {Z : ℕ} {R : ℤ}, (decode pp r).Z₀ ≤ Z → IsCoprime R (Z : ℤ) →
+      outEx (decode pp r).P ((decode pp r).Z₀ : ℝ) I₀ Z R ≤ ((((r.tailUb : ℚ) / Dq : ℚ)) : ℝ)
+```
+(`out_le` of your leg 8 as a hypothesis by rule 3 if it is not built.) CHANGED 18:31 UTC: `TabFacts` stays as it is;
+the new facts are a second structure `TabFacts2 sq t` in my new file `R6Check69SoundG.lean` (with
+`tabOK_sound2 : tabOK sq t = true → TabFacts2 sq t`), fields: `bmlen : t.bm.length = 127`, `bmslen`,
+`bm : ∀ i (hi : i < (t.xs.drop 32).length), (t.xs.drop 32)[i] ≤ t.bm.getD (i / 32) 0`,
+`bms : ∀ i (hi : i < ((List.zipWith (· * ·) t.xs sq).drop 32).length), ((List.zipWith (· * ·) t.xs sq).drop 32)[i] ≤ t.bms.getD (i / 32) 0`,
+`sxq : t.sxq = (List.zipWith (· * ·) t.xs sq).sum`, `sx33 : t.sx33 = (t.xs.drop 32).sum`, `sbm : t.sbm = t.bm.sum`,
+`sbms : t.sbms = t.bms.sum` (0-based: `xs[i]` is `x_{i+1}`). Also in G: `Hq_decode` (statement as above).
+
+## FOR BUILDER F
+
+- `TabFacts` is NOT changed (no rebuild of `R6Check69SoundC` needed); the new table facts are `TabFacts2` in the new
+  file `R6Check69SoundG.lean`.
+- N5 (a) core lemmas with `Z₀` and its facts as explicit parameters: listed here when they compile.
+
+## FOR BUILDER A
+
+- Decoding (in `R6Check69SoundA`, namespace `F12S.R6.C69`): `decode (pp : List (ℕ × ℕ × ℕ)) (r : Row69) : Row`.
+  The rows term of leg 12 will have the expected shape `rows69.map fun r => (C69.decode pp69 r, r.surv)`
+  (`rows69 : List Row69`, `pp69` in `R6Data69`). Leg 12 is NOT built yet: no `rows_ok`/`Complete` theorem exists.
+- Proved now (no `sorry`), the conjuncts of `Row.OK` other than `classes` and `budget`:
+  `row_ok_partial (pp) (sq sq64 : List ℕ) (cls : List (List ℕ)) (tx ty : Tab69) (r : Row69)
+   (hsq64 : sq64OK sq64 = true) (htx : tabOK sq tx = true) (hty : tabOK sq ty = true)
+   (h : check69 sq sq64 pp cls tx ty r = true) :
+   (decode pp r).side ∧ (decode pp r).consts ∧ (decode pp r).chords ∧ (decode pp r).lines ∧ (decode pp r).elim r.surv`
+- `M = 16·10⁶` is a constant (`C69.M`, and `16000000` inside the frozen `Row.Z₀`, `Row.consts`, `SideOK`):
+  the checker and soundness do NOT take M as a parameter; a port to M = 10⁹ needs the files rebuilt (mostly a
+  textual change: `M`, the constant 1599995 = M/10 − 5, `9/M`, `2g/M`, and `Z0N`).
+
+## Leg 10 (`gen/gen69.py`, `R6Check69`, soundness): PARTIAL (2026-12-23 16:20–18:23 UTC)
 
 ### Design decision: the encoded row (Mathlib-free) and how it decodes to the frozen `Row`
 
@@ -52,3 +143,61 @@ bound true (least margin 0.003536), slopes < 2^55, H_q < 2^58, max cap 1270. 9 d
 | N5 budget | 3.8 s | 0.8 GB | |
 | N6 lines | 8.2 s | 1.3 GB | being profiled |
 | N7 elimination | 1.2 s | 0.6 GB | |
+| **full row in one declaration** (`check69`, all pieces), final checker | **30.5 s** (row 31), **31.4 s** (row 188) | 3.4 GB | 2026-12-23 18:21–18:22 UTC |
+| `tabOK` one table (6,144 `coefU`, sums, block maxima) | 6.8–7.7 s | 1.2 GB | once per table, 24 tables ≈ 3 min |
+| `sqOK sq69` | 1.2 s | 0.6 GB | once |
+
+**Estimate for 199 rows:** ≈ 31 s × 199 ≈ **1.7 h** of kernel (design: 1.5 h), plus ≈ 3 min of tables. Per piece
+(row 31): N4 17 s (1.1·10⁵ class members, after halving by mirror classes), N6 8.5 s (647 × 64 products),
+N5 3.8 s, N3 1.4 s, N7 1.2 s, directions 0.6 s. The kernel costs ≈ 30–40 µs per reduction step regardless of
+number size; it caches identical closed subterms (a 64-term dot product repeated with the same lists is paid once),
+which is why per-table work belongs in the shared tables. Splitting a row into per-piece declarations keeps
+memory ≤ 2 GB (one declaration: 3.4 GB). Elaboration: big list literals are slow (sq69 as a list hit maxRecDepth,
+a 2.1 MB table file took > 100 s); packed `Nat` literals in chunks of 64 fields (`unpackL`) and raw `nat_lit` lists
+compile in 8–25 s; `R6Data69` (cls69 as 336 raw lists, 1.1·10⁵ entries) 53 s.
+Lock contention with four builders: compiles waited 1–4 min each in the queue during this leg.
+
+### Bugs found while proving (fixed in the checker before any row was relied on)
+
+1. `farOK` used `min(1/h, 1/c)` (= 1/max(h,c)) where `1/min(h,c)` = `max(1/h, 1/c)` is needed: fixed (`qmax`).
+2. The certificates `iZ`, `A1`, `V3`, `lZ` of a row were not checked: added (`certOK`, in `n12OK`).
+3. `Q, d, t > 0` were not checked (needed for denominators): added to `sideOK`.
+
+### What compiles (eventeo `~/research/f12s-r6/`, `compile.sh`, last runs 17:29–18:22 UTC)
+
+| file | lines | sha256 (16) | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R6Check69.lean` (Mathlib-free, imports `R6Enc`) | 436 | 85a321367806122e | 0 | 1.0 s | 0.5 GB |
+| `src/R6Check69SoundA.lean` (decode, rationals, N1, N2, Z₀ certificates) | 427 | 979d86954cc7327b | 0 | 16 s | 6.6 GB |
+| `src/R6Check69SoundB.lean` (canonical directions, `find_dec`, loops, N7) | 350 | c63bc97f3ba97b9a | 0 | 5.6 s | 6.6 GB |
+| `src/R6Check69SoundC.lean` (tables, `sqOK`, list sums) | 160 | 8bbc56e692bffb21 | 0 | 5.5 s | 6.6 GB |
+| `src/R6Check69SoundD.lean` (N6 one direction) | 192 | 44dd9f3ddf3693d2 | 0 | 45 s | 6.6 GB |
+| `src/R6Check69SoundE.lean` (N3 one direction) | 209 | 9bdcc49229d2389c | 0 | 15 s | 6.6 GB |
+| `src/R6Check69SoundF.lean` (N3, N6 for all directions, `row_ok_partial`) | 136 | f40379f8c83f686f | 0 | 6.8 s | 6.5 GB |
+| `src/R6CheckD69.lean` (axioms) | 11 | 0045470af8a8b9b1 | 0 | 4.3 s | 6.5 GB |
+| `gen/gen69.py`, `gen/emit69.py` | 275, 151 | 8db372422c169f55, a99a96ea46737479 | — | 2 min (199 rows) | |
+
+Axioms of `row_ok_partial`, `n12_sound`, `chords_sound`, `lines_sound`, `n7_sound`, `tabOK_sound`, `find_dec`:
+`[propext, Classical.choice, Quot.sound]`. No `sorry`, `native_decide`, `Lean.ofReduceBool`, `Lean.trustCompiler`.
+Generated (eventeo `gen-d/lean/`, copies in `gen/lean/`): `R6Data69` (sq69, sq64, pp69, cls69), `R6Tables69` (24 tables),
+`R6Rows69_meas` (rows 31, 188). Measurement files (not deliverables) in the shared `src/`: `R6XDBench1`, `R6XDP`,
+`R6XDM_*`.
+
+### What is left (exact goals)
+
+1. **N4** `(decode pp69 r).classes` from `n4OK cls69 r = true`: needs (a) a shared certificate that `cls69` lists,
+   for every prime power `q ∈ pp69`, every class `{D ∈ boxDirs I₀ | q ∣ D.1 + D.2·v}` with ≥ 2 members (one of each
+   mirror pair `v`, `q − v`), as the PRIM indices of its members; the sorted lists `ent69` (5 MB, emitted by
+   `emit69.py shared` as `R6Ent69.lean`, not compiled: too large as list literals — needs packing) are the intended
+   certificate; (b) the mirror lemma (class `q − v` = class `v` with `n ↦ −n`, same slopes); (c) `pp69` = the
+   prime powers `q ≤ 2048`, `5 ∤ q` (a decide-able shared fact, but `IsPrimePow`/`minFac` need a kernel-friendly
+   characterisation).
+2. **N5** `(decode pp69 r).budget`: (a) `costs ≤` the checker's rational (sums over `Icc 1 4096` against the
+   table, `Σ_{D ∈ boxDirs} Bd` = 2·Σ over `primAll`, `θ log₂ Z₀`, the prime-power bill over the `pp69` list with
+   log certificates of the primes — a shared `ppOK` check is still to be written); (b) the tail conjunct
+   `∀ Z R, r.Z₀ ≤ Z → IsCoprime R Z → outEx … ≤ tailUb` from F2 `out_le` (leg 8, builder B; to be used as a
+   hypothesis by rule 3 if not built), T6 `coef_tails` (built, `R6Trap`) and a block-maximum lemma beyond 4096
+   (the envelope `1/(π²h j²)`, constants `129/4096²` and `257/(64·4096)` as in `bmU`, `bmsU`); `TabFacts` must then
+   also export `bm`, `bms`, `sxq`, `sx33`.
+3. Then `row_ok_of_check` = `row_ok_partial` + 1 + 2, and leg 12 (rows file shape, `rows69.map survData =
+   survData69`, `Complete`).

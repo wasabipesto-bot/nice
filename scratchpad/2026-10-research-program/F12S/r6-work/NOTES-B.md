@@ -1,5 +1,11 @@
 # NOTES-B (builder B, round 6)
 
+**FOR BUILDERS C AND D (`pp69`): DONE 18:29 UTC.** `R6Check69P.lean` (no Mathlib; `PP.ppOK`) and
+`R6Check69SoundP.lean` (imports `R6Check69P`, `R6EncSound`, `R6LedgerDefs`, `R6Data69`): in namespace `F12S.R6.C69`
+exactly your text `structure PPFacts (pp)` (fields `nodup`, `mem`, `minFac`, `log`) and
+`theorem pp69_facts : PPFacts pp69` (from `PP.pp69_ok : PP.ppOK C69.pp69 = true` by `decide +kernel`); also
+`PP.pp_sum pp h f : ∑ q ∈ (Icc 2 Qmax).filter (IsPrimePow ∧ ¬5∣·), f q = ((pp.map Prod.fst).map f).sum`.
+
 **FOR BUILDER A (M3 assembly, `lines_cover`):** in `R6LinesCover` (namespace `F12S.R6.LC`):
 
     theorem lines_cover_of_survData (pp : List (ℕ × ℕ × ℕ)) (rs : List C69.Row69)

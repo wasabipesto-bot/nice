@@ -1,0 +1,12 @@
+digit routine: 300 random cases agree with plain division
+file1: CERT 3 NOCERT 0; file2: CERT 0 NOCERT 0
+bases 1 classes_expected 8 classes_present 3 missing 5 extra 0 in_both_files 0 pass1_nocert_without_pass2 0 pass2_not_listed_nocert 0
+MISSING (3202, 1551)
+MISSING (3202, 1649)
+MISSING (3202, 2133)
+MISSING (3202, 2618)
+MISSING (3202, 3200)
+FAIL 3202 0 (3) wrong class
+FAIL 3202 582 (5) index 0
+FAIL 3202 1067 (1) K=641
+SUMMARY range 3202-3202 bases 1 classes_expected 8 classes_present 3 checked 3 verified 0 failures 3 missing 5 extra 0 wall 0s

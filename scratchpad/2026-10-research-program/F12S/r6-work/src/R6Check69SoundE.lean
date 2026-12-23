@@ -44,7 +44,9 @@ theorem chordSum_ge (F : ℕ → ℝ) (e s : ℕ) :
       have e1 : (2 * (x : ℝ) * y * max 0 ((z : ℝ) * e - s) + (chordSum K la lb lc e s : ℝ)) / ((D : ℕ) : ℝ) ^ 4 =
           2 * ((x : ℝ) / (D : ℕ)) * ((y : ℝ) / (D : ℕ)) * max 0 (((z : ℝ) * e - s) / ((D : ℕ) : ℝ) ^ 2) +
             (chordSum K la lb lc e s : ℝ) / ((D : ℕ) : ℝ) ^ 4 := by
-        rw [← max_div_div_right (by positivity), zero_div]
+        have hm : max 0 (((z : ℝ) * e - s) / ((D : ℕ) : ℝ) ^ 2) = max 0 ((z : ℝ) * e - s) / ((D : ℕ) : ℝ) ^ 2 := by
+          rw [← max_div_div_right (by positivity), zero_div]
+        rw [hm]
         field_simp
       rw [e1]; linarith
 
@@ -89,7 +91,8 @@ theorem chord_sound (pp : List (ℕ × ℕ × ℕ)) (sq64 : List ℕ) (hsq : sq6
     0 ≤ (C : ℚ) / Dq ∧ (C : ℚ) / Dq ≤ (r.th : ℚ) / Dq := by
   intro P Z₀ s K
   obtain ⟨hwd, hhd, hpd, hcd, hfd, hQ, hhn, hcn, hd0, ht0⟩ := h12.pos
-  have hZ : (2048 : ℝ) < Z₀ := by exact_mod_cast h12.Z0big
+  have hZ : (2048 : ℝ) < Z₀ := by
+    show (2048 : ℝ) < (Z0N r : ℝ); exact_mod_cast h12.Z0big
   have hZp : (0 : ℝ) < Z₀ := by linarith
   have Dp := Dr_pos
   unfold tabsMatch at hm
@@ -104,13 +107,13 @@ theorem chord_sound (pp : List (ℕ × ℕ × ℕ)) (sq64 : List ℕ) (hsq : sq6
   obtain ⟨⟨h1, h2⟩, ⟨h3, h4, h5⟩, h6⟩ := h
   have hK : K = Nat.min (Nat.div 32 e.L) (Nat.div 32 e.N) := by
     show min (I₀ / e.L) (I₀ / n.natAbs) = _; rw [hn]; rfl
-  have hK32 : K ≤ 32 := by rw [hK]; simp only [eDv]; have := Nat.div_le_self 32 e.L; omega
+  have hK32 : K ≤ 32 := by rw [hK]; exact le_trans (Nat.min_le_left _ _) (Nat.div_le_self _ _)
   have hsD : ((sD r : ℕ) : ℝ) / ((D : ℕ) : ℝ) ^ 2 = s := sD_eq r h12.b0S
   have hX : (0 : ℝ) < ((e.L * e.L + e.N * e.N : ℕ) : ℝ) := by
     have : 0 < e.L * e.L + e.N * e.N := by positivity
     exact_mod_cast this
   have hnsq : ((e.L : ℕ) : ℝ) ^ 2 + (n : ℝ) ^ 2 = ((e.L * e.L + e.N * e.N : ℕ) : ℝ) := by
-    rw [← hn]; push_cast; rw [sq_abs]; ring
+    rw [← hn]; push_cast [natAbs_real]; rw [abs_mul_abs_self]; ring
   -- the summands, against the strided lists
   have hterm : ∀ (t : ℝ) (cert : ℕ), (∀ k : ℕ, 1 ≤ k → k ≤ 32 →
         Real.sqrt ((k : ℝ) / Z₀) * (2 : ℝ) ^ (t / 2) ≤ (sq64[k - 1]! : ℝ) / (D : ℕ) * ((cert : ℝ) / (D : ℕ))) →
@@ -119,13 +122,12 @@ theorem chord_sound (pp : List (ℕ × ℕ × ℕ)) (sq64 : List ℕ) (hsq : sq6
           ((D : ℕ) : ℝ) ^ 4 := by
     intro t cert hc
     unfold fP
-    rw [show Icc 1 K = Ico 1 (1 + K) by rfl]
+    rw [show Icc 1 K = Ico 1 (1 + K) by ext x; simp; omega]
     apply chordSum_ge
     intro k hk
     obtain ⟨hx1, hx2, hx⟩ := tab_str tx fx e.N hN1 hN k (by omega) (e.N : ℤ) (by simp)
     obtain ⟨hy1, hy2, hy⟩ := tab_str ty fy e.L hL1 hL k (by omega) (e.L : ℤ) (by simp)
-    rw [nthL_eq _ _ hx1, nthL_eq _ _ hy1]
-    simp only [eS]
+    simp only [eS, nthL_eq _ _ hx1, nthL_eq _ _ hy1]
     refine ⟨hx2, hy2, by omega, ?_⟩
     have hck := hc (1 + k) (by omega) (by omega)
     rw [show 1 + k - 1 = k by omega] at hck
@@ -151,14 +153,13 @@ theorem chord_sound (pp : List (ℕ × ℕ × ℕ)) (sq64 : List ℕ) (hsq : sq6
       have hs := sqOKAux_sound sq64 1 hsq (k - 1) (by omega)
       rw [show 1 + (k - 1) = k by omega] at hs
       rw [List.getElem!_eq_getElem?_getD, List.getElem?_eq_getElem (by omega), Option.getD_some]
-      gcongr
-      exact h12.iZ)
+      exact mul_le_mul hs h12.iZ (by positivity) (by positivity))
     refine this.trans ?_
     rw [div_le_iff₀ (by positivity)]
     have : ((chordSum K (nthL tx.st (Nat.sub e.N 1)) (nthL ty.st (Nat.sub e.L 1)) sq64 r.iZ (sD r) : ℕ) : ℝ) ≤
         ((e.B * Nat.pow D 3 : ℕ) : ℝ) := by rw [hK]; exact_mod_cast h1
     simp only [eP] at this; push_cast at this
-    rw [cast_q, show ((Dq : ℚ) : ℝ) = ((D : ℕ) : ℝ) by unfold Dq; push_cast; rfl]
+    rw [cast_qD]
     field_simp
     nlinarith
   · -- at U
@@ -174,30 +175,34 @@ theorem chord_sound (pp : List (ℕ × ℕ × ℕ)) (sq64 : List ℕ) (hsq : sq6
         have k3' : (((e.L * e.L + e.N * e.N : ℕ) : ℝ)) * ((D : ℕ) : ℝ) ^ 4 ≤ Z₀ * (e.cP : ℝ) ^ 4 := by
           have := (Nat.cast_le (α := ℝ)).2 k3; simp only [eP] at this; push_cast at this ⊢; linarith
         have hcp : 0 ≤ (e.cP : ℝ) / (D : ℕ) := by positivity
-        calc (((e.L * e.L + e.N * e.N : ℕ) : ℝ) / Z₀) ^ (1 / 4 : ℝ)
-            ≤ (((e.cP : ℝ) / (D : ℕ)) ^ (4 : ℕ)) ^ (1 / 4 : ℝ) := by
-              apply Real.rpow_le_rpow (by positivity) _ (by norm_num)
-              rw [div_pow, div_le_div_iff₀ hZp (by positivity)]; linarith
-          _ = (e.cP : ℝ) / (D : ℕ) := by rw [← Real.rpow_natCast, ← Real.rpow_mul hcp]; norm_num
-      gcongr)
+        have h4' : ((e.L * e.L + e.N * e.N : ℕ) : ℝ) / Z₀ ≤ ((e.cP : ℝ) / (D : ℕ)) ^ (4 : ℕ) := by
+          rw [div_pow, div_le_div_iff₀ hZp (by positivity)]; linarith
+        have e4 : (1 / 4 : ℝ) = ((4 : ℕ) : ℝ)⁻¹ := by norm_num
+        rw [e4]
+        exact le_trans (Real.rpow_le_rpow (by positivity) h4' (by positivity))
+          (le_of_eq (Real.pow_rpow_inv_natCast hcp (by norm_num)))
+      exact mul_le_mul hs hc (by positivity) (by positivity))
     refine this.trans ?_
     have k2 : ((512 * chordSum K (nthL tx.st (Nat.sub e.N 1)) (nthL ty.st (Nat.sub e.L 1)) sq64 e.cP (sD r) : ℕ) : ℝ) ≤
         (((512 * e.B + C * e.ua) * Nat.pow D 3 : ℕ) : ℝ) := by rw [hK]; simpa [eM, eA] using (Nat.cast_le (α := ℝ)).2 h2
     simp only [eP] at k2; push_cast at k2
-    rw [cast_q, cast_q, cast_q, show ((Dq : ℚ) : ℝ) = ((D : ℕ) : ℝ) by unfold Dq; push_cast; rfl]
+    rw [cast_qD, cast_qD]
+    push_cast
     rw [div_le_iff₀ (by positivity)]
     have e1 : ((e.B : ℝ) / (D : ℕ) + (C : ℝ) / (D : ℕ) * ((e.ua : ℝ) / 512)) * ((D : ℕ) : ℝ) ^ 4 =
         ((512 * (e.B : ℝ) + C * e.ua) * ((D : ℕ) : ℝ) ^ 3) / 512 := by field_simp
     rw [e1]; linarith
-  · rw [cast_q]; have : (0 : ℝ) < e.ua := by exact_mod_cast h4
-    positivity
-  · rw [cast_q]
+  · have : (0 : ℝ) < e.ua := by exact_mod_cast h4
+    push_cast; exact div_pos this (by norm_num)
+  · push_cast
     have := logLoOK_sound 256 (Z0N r * (e.L * e.L + e.N * e.N)) 1 e.ua (by norm_num) one_pos (by
       simpa [eM, eA] using h5)
     rw [hnsq]
     push_cast at this ⊢
+    rw [div_one] at this
+    show (e.ua : ℝ) / 512 ≤ 1 / 2 * Real.logb 2 ((Z0N r : ℝ) * ((e.L : ℝ) * e.L + (e.N : ℝ) * e.N))
     linarith
-  · positivity
+  · exact div_nonneg (Nat.cast_nonneg _) Dq_pos.le
   · have : (C : ℚ) ≤ r.th := by exact_mod_cast h6
     exact div_le_div_of_nonneg_right this Dq_pos.le
 

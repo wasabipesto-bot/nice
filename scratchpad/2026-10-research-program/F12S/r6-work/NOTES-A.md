@@ -1,5 +1,29 @@
 # Notes of builder A, round 6 (newest leg first)
 
+## FOR THE ASSEMBLY (2026-12-23 18:29 UTC): `R6Ledger.lean`
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R6Ledger.lean` (imports `R6Final`, `R6LinesCover`, `R6Leaves69`) | 43 | `96ee942087572a067c5075666f1f50c0e72e23baa51c812aea8706a3dc1664a8` | 0 | 4.3 s | 6549 MB |
+| `src/R6CheckLedger.lean` | 9 | `83a1475ed5e225abec6cdb10f699ea64a258592d545938626cd62477b9645d8e` | 0 | 4.3 s | 6539 MB |
+
+Axioms of `ledger69_of_parts`, `c12_69_of_parts`: `[propext, Classical.choice, Quot.sound]`. Shape as builder E's
+`R7Ledger` (encoded rows `rs : List C69.Row69` with `pp`, decoded by `C69.decode`; `rowsOf69 pp rs` =
+`rs.map fun r => (C69.decode pp r, r.surv)`; named `rowsOf69` so as not to clash with `F12S.R7.rowsOf`).
+
+    c12_69_of_parts (pp) (rs) (hrows_ok : ∀ e ∈ rowsOf69 pp rs, e.1.OK e.2) (hcomplete : Complete (rowsOf69 pp rs))
+      (hrs : rs.map LC.survData = LC.survData69) : Field69
+
+Used as they exist: `lines_ok := L4.lines69_ok` (builder B), `cover := cover69` (builder C, `R6Leaves69`),
+`lines_cover := LC.lines_cover_of_survData pp rs hrs` (builder B, `R6LinesCover`). Still to be discharged, at M3,
+with `pp := pp69`, `rs := rows69`:
+- `hrows_ok`: builder D — `row_ok_of_check` (N4 `classes` soundness by builder C, N5 `budget` by B (`pp69` check,
+  tail) and D (part a), assembled by D) applied to the 199 kernel-checked rows of leg 12.
+- `hcomplete`: `Complete (rowsOf69 pp69 rows69)` by `decide +kernel` over the generated list (builder D's leg 12,
+  or a Boolean checker + soundness if `decide` on the decoded rows is too slow).
+- `hrs`: builder B's one line `rows69.map LC.survData = LC.survData69` (`rfl`/`decide +kernel`).
+Then M3 is `c12_69_of_parts pp69 rows69 hrows_ok hcomplete hrs`.
+
 ## FOR BUILDER B (2026-12-23 17:44 UTC; guard `1 ≤ e.1.cap D →` added 17:50 UTC by the director's decision): the exact Lean text of `Ledger69'` (in `src/R6Final.lean`, namespace `F12S.R6`)
 
 ```lean
@@ -50,7 +74,46 @@ needs. Proposed added field (name `lines_cover`, decidable over the generated li
 (to be adjusted to the exact §5 hand-over of builder C's `cover_sound`). Until decided, leg 15 proves J3 as
 `c12_69_of_ledger'` from `Ledger69'` = `Ledger69` plus this field.
 
-## Leg 15 (`R6Final`): IN PROGRESS (started 17:40 UTC)
+## Leg 15 (`R6Final`: J3): DONE (2026-12-23 18:27 UTC)
+
+`c12_69_of_ledger' : Ledger69' rows lines leaves → Field69`, for arbitrary lists, with NO other hypothesis
+(`#check` in `R6CheckFinal`). The frozen `Ledger69` / `c12_69_of_ledger` are deliberately not defined (the frozen
+ledger is too weak, see the FLAG below); `Ledger69'` = the four frozen fields + `lines_cover` (text in the block FOR
+BUILDER B above, with the director's guard `1 ≤ e.1.cap D`).
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R6Final.lean` (imports `R6Row`, `R6Line`, `R6DiagSound`) | 727 | `b0a83e7846bc352aa657456cfdd6d5c579dbdd7c3c127263703426990949b9bc` | 0 | 15.3 s | 6730 MB |
+| `src/R6CheckFinal.lean` | 10 | `dbd1b9b66613fc44b98f4a6703c29291e7b4b232e2e0205ad4b261c121f607a6` | 0 | 4.4 s | 6530 MB |
+
+Axioms of `c12_69_of_ledger'`, `line_contra`, `diag_contra`, `diag_case`: `[propext, Classical.choice, Quot.sound]`.
+Uses builder C's `leaf_sound` from `R6DiagSound` (olean built 17:27 UTC, its check file prints the standard
+axioms; `NOTES-C.md` did not yet say DONE when I imported it), `diag_h`, `cover_sound`, `mem_cases69`; builder B's
+A1 `step_dvd`, A8 `no_4_4_4_8`, A4/A7 via `row_sound'`.
+
+Route of J3: InTable ⇒ `rowTbl` is `some` ⇒ A1 gives the divisibility side condition of `Complete` ⇒ a row `e`;
+`row_sound'` ⇒ R and a survivor D with `1 ≤ r(D) ≤ cap D` (`rN_pos`); `lines_cover` ⇒ D = (1, −N), N ≥ 1, and
+(a) a retest `l` ⇒ `line_contra` (H1 `fixed_line'` against `Line4.OK`: sums to 64/4096 plus tails, `line_series_le`,
+`ex_tail_le`, `U_le`), or (b) the diagonal ⇒ `diag_contra` (`diag_h` ⇒ h ∈ {3, 9} / 4; `diag_case` proves the digit's
+data pass `caseOK`, i.e. the case is in `cases69`; λ = 1/m ∈ [lo0, S]/(MS); `cover_sound` gives a checked leaf for
+ε = ±1; `leaf_sound` contradicts both branches of `Long`), or (c) (4,4,4,8) ⇒ A8.
+
+**The (4,4,4,8) disjunct:** PG §4, first paragraph: "At g=d=4, Q=4,t=8 is impossible. Indeed 4|m and 8|X force m/4
+odd by d=4, whereas C is even. Dividing (1) by 4 then gives A even, a contradiction." In Lean the case is closed
+in `c12_69_of_ledger'` (third `rcases` branch) by builder B's A8 `no_4_4_4_8` (R6Arith); it is not an assumption.
+
+**Caps in the data vs the design's count:** the design copied PG §4's table, which lists only the inputs that
+reach §4 (caps 3, 9, 9, 4, 2, 1 for (3,3,1,9), (4,4,3,6), (4,8,3,6), (4,8,4,8), (4,4,6,12), (4,8,6,12)); the data
+also carry the row (4,4,4,8) (cap 6), which PG discards before its table by A8, and builder D's generator recomputes
+the caps (design deviation 2), so the data's caps 3, 9, 6, 2, 9, 4, 1 are PG's table plus that row with recomputed
+values; the 34 pairs = 22 retests + 8 diagonal pairs (r ≤ 2 on four g = 4 rows) + 4 parity pairs.
+
+Exported helpers: `sum_Icc_shift_nat`, `inv_pow4_tail`, `line_term_le`, `line_series_le`, `ex_tail_le`,
+`tsum_split_y`, `tsum_wt_right`, `tsum_wt_left`, `ex_summable`, `sqrt4096`, `line_contra`, `gcd_cong_one`,
+`caseOK_intro`, `diag_y_odd`, `diag_yh`, `diag_pos`, `diag_case`, `diag_contra`. Technical: the closing step of
+`line_contra` follows builder E's recipe (`set` the finite quantities, `clear_value`, `lt_irrefl`) because
+`linarith`/`trans` on the unexpanded sums hits the recursion limit.
+
 
 ## Leg 11 (`R6Line`: H1): DONE (2026-12-23 17:37 UTC)
 

@@ -688,6 +688,21 @@ theorem line_excludesM (M : ℕ) (hM : 16000000 ≤ M) {m x : ℕ} {A u : ℤ} (
     exact hf
   have hchain := hmax.trans (hf'.trans (add_le_add hbase (add_le_add hprodJ hprodI)))
   rw [← add_assoc] at hchain
-  exact absurd hineq (not_lt.mpr hchain)
+  set Ux : ℝ := 2 * ∑ j ∈ Icc (1 : ℕ) 4096, |coef (l.P.w : ℝ) (l.P.h : ℝ) (j : ℤ)| +
+    2 / (π ^ 2 * (l.P.h : ℝ) * ((4096 : ℕ) : ℝ)) with hUx
+  set Vy : ℝ := 2 * ∑ i ∈ Icc (1 : ℕ) 4096, |coef (l.P.p : ℝ) (l.P.c : ℝ) (i : ℤ)| +
+    2 / (π ^ 2 * (l.P.c : ℝ) * ((4096 : ℕ) : ℝ)) with hVy
+  set L2 : ℝ := (l.P.w : ℝ) - (1 - l.P.p) * (Nat.ceil ((l.N : ℝ) * (l.P.w + l.P.h)) : ℝ) / l.N with hL2
+  set L1 : ℝ := (l.P.w : ℝ) * l.P.p - 2 * (∑ k ∈ Icc (1 : ℕ) 64, |coef l.P.w l.P.h ((k : ℤ) * l.N)| *
+    |coef l.P.p l.P.c k| * Real.sqrt (Nat.gcd k l.r / (l.r : ℝ)) +
+    2 / (3 * π ^ 4 * (l.P.h : ℝ) * l.P.c * (l.N : ℝ) ^ 2 * 64 ^ 3)) with hL1d
+  set exJ : ℝ := 2 * ∑ j ∈ Icc (1 : ℕ) 4096, |coef (l.P.w : ℝ) (l.P.h : ℝ) (j : ℤ)| *
+    max 0 (Real.sqrt ((eHi l.g l.d l.Q l.t : ℝ) * l.r * j / M) - s2) +
+    4 * Real.sqrt ((eHi l.g l.d l.Q l.t : ℝ) * l.r / M) / (64 * π ^ 2 * l.P.h) with hexJ
+  set exI : ℝ := 2 * ∑ i ∈ Icc (1 : ℕ) 4096, |coef (l.P.p : ℝ) (l.P.c : ℝ) (i : ℤ)| *
+    max 0 (Real.sqrt ((eHi l.g l.d l.Q l.t : ℝ) * l.r * l.N * i / M) - s2) +
+    4 * Real.sqrt ((eHi l.g l.d l.Q l.t : ℝ) * l.r * l.N / M) / (64 * π ^ 2 * l.P.c) with hexI
+  clear_value Ux Vy L1 L2 exJ exI
+  exact lt_irrefl _ (hineq.trans_le hchain)
 
 end F12S.R7

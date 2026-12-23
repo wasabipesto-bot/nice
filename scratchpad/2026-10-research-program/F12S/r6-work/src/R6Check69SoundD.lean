@@ -73,6 +73,7 @@ theorem tab_str (t : Tab69) (ft : TabFacts t) (s : ℕ) (hs1 : 1 ≤ s) (hs : s 
   · rw [he, hm]; push_cast at this ⊢; exact this
   · rw [he, hm, mul_neg, coef_neg]; push_cast at this ⊢; exact this
 
+set_option maxHeartbeats 1000000 in
 /-- the line test of one direction -/
 theorem lineOK_sound (sq64 : List ℕ) (hsq : sq64OK sq64 = true) (tx ty : Tab69) (r : Row69)
     (fx : TabFacts tx) (fy : TabFacts ty) (hm : tabsMatch tx ty r = true) (e : Dir69)

@@ -1,0 +1,39 @@
+digit routine: 300 random cases agree with plain division
+file1: CERT 16967 NOCERT 724; file2: CERT 724 NOCERT 0
+bases 2292 classes_expected 17691 classes_present 17691 missing 0 extra 0 in_both_files 0 pass1_nocert_without_pass2 0 pass2_not_listed_nocert 0
+progress 500/17691 b=3312 verified=500 fails=0 t=8s
+progress 1000/17691 b=3442 verified=1000 fails=0 t=16s
+progress 1500/17691 b=3529 verified=1500 fails=0 t=25s
+progress 2000/17691 b=3654 verified=2000 fails=0 t=37s
+progress 2500/17691 b=3758 verified=2500 fails=0 t=48s
+progress 3000/17691 b=3873 verified=3000 fails=0 t=59s
+progress 3500/17691 b=3977 verified=3500 fails=0 t=71s
+progress 4000/17691 b=4105 verified=4000 fails=0 t=82s
+progress 4500/17691 b=4225 verified=4500 fails=0 t=94s
+progress 5000/17691 b=4330 verified=5000 fails=0 t=106s
+progress 5500/17691 b=4457 verified=5500 fails=0 t=119s
+progress 6000/17691 b=4558 verified=6000 fails=0 t=133s
+progress 6500/17691 b=4670 verified=6500 fails=0 t=147s
+progress 7000/17691 b=4762 verified=7000 fails=0 t=162s
+progress 7500/17691 b=4878 verified=7500 fails=0 t=177s
+progress 8000/17691 b=4993 verified=8000 fails=0 t=192s
+progress 8500/17691 b=5093 verified=8500 fails=0 t=207s
+progress 9000/17691 b=5210 verified=9000 fails=0 t=221s
+progress 9500/17691 b=5330 verified=9500 fails=0 t=239s
+progress 10000/17691 b=5440 verified=10000 fails=0 t=257s
+progress 10500/17691 b=5545 verified=10500 fails=0 t=275s
+progress 11000/17691 b=5650 verified=11000 fails=0 t=293s
+progress 11500/17691 b=5770 verified=11500 fails=0 t=312s
+progress 12000/17691 b=5872 verified=12000 fails=0 t=331s
+progress 12500/17691 b=5977 verified=12500 fails=0 t=351s
+progress 13000/17691 b=6085 verified=13000 fails=0 t=374s
+progress 13500/17691 b=6180 verified=13500 fails=0 t=397s
+progress 14000/17691 b=6273 verified=14000 fails=0 t=416s
+progress 14500/17691 b=6394 verified=14500 fails=0 t=438s
+progress 15000/17691 b=6518 verified=15000 fails=0 t=460s
+progress 15500/17691 b=6625 verified=15500 fails=0 t=481s
+progress 16000/17691 b=6709 verified=16000 fails=0 t=505s
+progress 16500/17691 b=6782 verified=16500 fails=0 t=526s
+progress 17000/17691 b=6890 verified=17000 fails=0 t=554s
+progress 17500/17691 b=6974 verified=17500 fails=0 t=584s
+SUMMARY range 3202-7021 bases 2292 classes_expected 17691 classes_present 17691 checked 17691 verified 17691 failures 0 missing 0 extra 0 wall 596s

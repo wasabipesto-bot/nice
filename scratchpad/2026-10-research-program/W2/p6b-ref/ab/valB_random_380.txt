@@ -1,0 +1,7 @@
+digit routine self-test ok
+detp self-test ok (det -90)
+mode random range 380-393 bases 9 classes_expected 66 present 66 missing 0 extra 0 duplicates 0 nocert_lines 1
+CLASS 380 0 ok s=4 0.46s
+CLASS 380 378 ok s=3 0.36s
+CLASS 382 0 ok s=2 0.26s
+SUMMARY mode random range 380-393 bases 9 classes_expected 66 present 66 checked 3 verified 3 failures 0 missing 0 extra 0 duplicates 0 determinants 9 error_bound 4.14e-47 wall 1s

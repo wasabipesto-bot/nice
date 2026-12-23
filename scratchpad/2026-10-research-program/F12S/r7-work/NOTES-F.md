@@ -14,6 +14,52 @@
 `2 < f·16·10⁶`, hence `fMc − 1 > 0`). **Where it becomes `Mc`:** `Z₀`, N2 (`S`, `b₀`), the root/log certificates of
 `Z₀` (through `Z₀`), and the elimination bound — the same split as in B2.
 
+### Generator (leg 4) and the numbers (leg 7, risk 1): ALL FIVE ROWS PASS, in Python and in the kernel
+
+- `gen/gen63.py` = D's `gen69.py` with `M16 = 16·10⁶` in the side conditions and `MC = 10⁹` in `Z0`, `T = fMC − 1`,
+  `S` and the elimination bound (nothing else changed). `gen/choices63.txt`: the five quadruples with the designer's
+  parameters (design7-work/NOTES.md probe 1). `gen/emit63.py` = D's `emit69.py` writing namespace `F12S.R7.C9`
+  (`sq9`, `sq64_9`, `pp9`, `cls9`, `tab9_*`, `row9_k`); `gen/split9.py` splits each row check into three files.
+  Ran on eventeo `~/research/f12s-r6/gen-f/` 17:59:09–18:00:34 UTC. `R7Data9` is identical to D's `R6Data69`
+  up to the names (diffed).
+- Exact arithmetic (gen63): μ = .007584, .001777, .003863, .005767, .048588; far-test margin (μ − 10/(3π³min(h,c)33²))
+  .005390, **.000014 for (4,4,1,6)** (0.8 % of μ), .000572, .003299, .046120; max cap 616, 2168, 1493, 304, 9;
+  survivors none.
+- Kernel (`decide +kernel`, eventeo, 18:15–18:2x UTC): every piece of every row exit 0; per row: p1 (tabsMatch, dirsEq,
+  N1/N2, N3, N7) ≈ 2.9 s / 0.7 GB, N5+N6 ≈ 13 s / 1.5 GB, N4 ≈ 18 s / 2.0 GB.
+
+### State at 18:28 UTC: legs 4 and 7 PARTIAL, blocked on round 6's soundness of N4 and N5
+
+Compiled (eventeo, `compile.sh`, all exit 0; axioms of every theorem `[propext, Classical.choice, Quot.sound]`,
+the kernel row checks `[propext]` only; no `sorry`, no `native_decide`, no `ofReduceBool`):
+
+| file | lines | sha256 (16) | wall | peak | content |
+|---|---:|---|---:|---:|---|
+| `R7Check69M9` (Mathlib-free) | 57 | 5b91ff5a753aa252 | 0.4 s | 0.5 GB | `Z0M`, `n12OKM`, `n3OKM`, `elimOneM`, `n7AuxM`, `n7OKM`, `check69M`, `Mc9` |
+| `R7Check69M9SoundA` | 175 | 2dfaa82f074091b2 | 11.6 s | 6.6 GB | `Z0M_eq`, `N12M`, `n12M_sound` (port of D's `n12_sound`), `n7AuxM_sound`, `elimOneM_sound`, `n7M_sound` |
+| `R7Check69M9SoundB` | 169 | e64e8be852c4de0d | 16.0 s | 6.6 GB | `chord_soundM` (D's `chord_sound` text, `Z0N r` ↦ `Z0M Mc r`, `N12` ↦ `N12M Mc`), `n3M_sound` |
+| `R7Check69M9SoundC` | 59 | 60ea7eee4d787b5e | 6.5 s | 6.5 GB | `lines_soundM` (D's `lines_sound` with `N12M`), `check69M_sound_part` |
+| `R7Data9`, `R7Tables9` (generated) | — | 318f6f2773847ad6, 74690bb7c06f26d9 | 55 s, 9.8 s | 3.0, 0.8 GB | shared data, 9 tables |
+| `R7Tabs9A`, `R7Tabs9B` | 24, 22 | 6d67420c0d825153, d1b6cb857d094 2a3 | 30 s, 38 s | 1.4 GB | `sqOK sq9`, `sq64OK sq64_9`, `tabOK` of the 9 tables |
+| `R7Rows9_k`, `_k_n4`, `_k_n56` (k = 1…5) | 47/11/13 | in the shell log of 18:27 | ≤ 18 s each | ≤ 2.0 GB | the rows and their kernel checks |
+| `R7Resid9` | 107 | 23668b6effd70092 | 5.1 s | 6.6 GB | `row9_k_ok`, `rows9`, `Mc9_eq`, `rowTbl_some`, **`resid9_holds : Resid9 rows9`**, `rows9_part` |
+| `R7CheckRows9` | 9 | 1a5fcc593cb9b0fb | 4.3 s | 6.5 GB | axioms |
+
+`check69M_sound_part` / `rows9_part` give, for every row of `rows9`: `Row.sideM M9`, `Row.constsM M9`,
+`Row.chordsM M9`, `lines`, `Row.elimM M9` (survivors `[]`), plus the Boolean `n4OK … = true`, `n5OK … = true`.
+**Missing for `rows9_ok : ∀ e ∈ rows9, Row.OKM M9 e.1 e.2`:** `classes` (from `n4OK`; Mc-free: builder C's
+`classes_sound` per `NOTES-D.md` "GOALS FOR B AND C", with `hC` from my `chordsM` — usable as is once built) and
+`Row.budgetM M9` (from `n5OK`; needs builder B's `tail_sound` and D's N5 assembly, both stated with `N12` and
+`(decode pp r).Z₀` = `Z0N r`: they need a port to `N12M Mc` / `Z0M Mc r`, as I did for N3 and N6). Then
+`rows9_ok` is three lines in `R7Resid9` (or a new file).
+**Risk:** D announced (NOTES-D 18:25) that `TabFacts` becomes `TabFacts sq t` with more fields; when D rebuilds
+`R6Check69SoundC`, my `SoundB`/`SoundC` (which call `tabOK_sound` and take `TabFacts tx`) need the extra argument
+and a recompile, and everything after them too.
+**Deviations:** rows split into three kernel files each (no compile over a minute); my own shared data `R7Data9`
+(not D's `R6Data69`, which is not handed in; identical content). One background compile sequence of mine
+wrote its 1 KB progress output to the harness's task file under ivory `/tmp` (harness default; noted).
+Exported (names in no sketch): all declarations above, namespace `F12S.R7.C9`.
+
 ## Leg 8 (`R7Field69big`: D1): DONE with B4 as an explicit hypothesis (compiled 2026-12-23 17:55:59–17:56:04 UTC, check 17:56:49 UTC)
 
 **Statement form (first):** D1 is for builder E's guarded ledger `Ledger63'` (rule-5 change of `NOTES-E.md`;

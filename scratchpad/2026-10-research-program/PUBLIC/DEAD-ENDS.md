@@ -335,9 +335,9 @@ its scripts).
   additionally needs Q₁ ≤ (4 − δ)·M₁.
   The comparison is two-sided, but it lives on the exterior-distinct event X, and level-one roots with distinct exterior are
   only about 13 % of Q₁ in the model (at most 4/25 of M₁ by Theorem B). The other 87 % have one or two repeated labels in the
-  exterior, and no statement of the outside paper counts such exteriors. The route stops at one estimate, EXT′, an aggregated upper
-  count for exteriors with one or two prescribed coincidences (C1.4; H4 and the comparison part EXT-b are proved); with it,
-  conjecture 1 follows on the family (`OPEN.md` P15). Conjecture 1 gives no information at a base where Q₁ = 0 (Q₁(32) = Q₀(32) = 0, verified);
+  exterior, and no statement of the outside paper counts such exteriors. That gap is closed by running the paper's transfer argument
+  with the counts of the prescribed coincidences as a state (C1.5, conditional on statements of the paper as written); what
+  remains open for conjecture 1 on the family is H1 (`OPEN.md` P15, P13). Conjecture 1 gives no information at a base where Q₁ = 0 (Q₁(32) = Q₀(32) = 0, verified);
   deriving existence from it also needs Q₁(b) > 0 for all large b in the family, which is open (`EX/C1-CONDITIONAL.md`).
 
 ## 6. Conjecture 7: what is false or unproved around the statement

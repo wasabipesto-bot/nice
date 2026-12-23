@@ -1,20 +1,21 @@
 # P16: EXT′ from the paper's own method (prescribed doubled labels in the exterior)
 
-Written 2026-12-23 17:26–17:43 UTC (times from `date -u`) by an agent of this program, alone, as assignment P16. Not yet
-refereed. Labels: **[P]** proved here (proof given), **[V]** verified by computation (script, command, output), **[R]** read
-(source and place), **[J]** my judgement. "Paper" = the read-only clone
-`2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md` (@ 389b0ab), cited by section, display and line. P15 =
+*Refereed once on 2026-12-23 (`EX/REFEREE-P16.md`, files `EX/p16-ref/`); repairs R1 to R7 applied at 2026-12-23 18:00 UTC.*
+
+Written 2026-12-23 17:26–17:43 UTC (times from `date -u`) by an agent of this program, alone, as assignment P16. Labels: **[P]** proved here (proof given), **[V]** verified by computation (script, command, output), **[R]** read
+(source and place), **[J]** my judgement. "Paper" = the read-only clone,
+`paper/Conjecture_3.md` of a local clone of `github.com/zeolite311/Nice3-proof` (@ 389b0ab), cited by section, display and line. P15 =
 `EX/P15-EXTERIOR.md` with repairs R1–R8 applied (its first line says so, 17:25 UTC); REF15 = `EX/REFEREE-P15.md`; H8, H10,
 H27 = `EX/H3-SECTION8.md`, `EX/H3-SECTION10.md`, `EX/H3-CALLED.md`. Files: `EX/p16/`.
 
-**What is proved, in two sentences.** EXT-a⁺ holds with C_X = 1 (so EXT′ holds with C₁ = C₂ = 1), **conditional on the
-paper's intermediate estimates that its own proofs of §4 (1)–(2) and §8 (1) use, as written** (list H3^int in §5), by
-running those proofs with a finite state space (the counts of the prescribed labels) in place of "distinct so far": every
-step of the paper is test-agnostic and is applied unchanged, the only new ingredients being three short lemmas proved here
-(Proposition S: exact pattern projection; Lemma T: a convex-combination transfer; Lemma F: the fixed-depth start costs
-o(1) because its posterior weight is O(1/b)). Consequently conjecture 1 holds on ℬ = {2^k : k ≥ 3, 4 ∤ k} for all
-sufficiently large b under H1, H2, H3⁺ and H3^int, with Q₁ ≤ (1.0816 + o(1))·M₁; nothing here is unconditional, H1 is
-open, and the whole of §§3–4 below needs an independent referee before it enters the record.
+**What is proved, in two sentences.** EXT-a⁺ holds with C_X = 1 (so EXT′ holds with C₁ = C₂ = 1), **conditional on
+H3^int′, a list of statements of the paper used within their stated scope** (§5; (5) with its family size as a parameter,
+its proof being generic), by running the paper's proofs of §4 (1)–(2) and §8 (1) with a finite state space (the counts of
+the prescribed labels) in place of "distinct so far": every step of the paper used as a hypothesis is test-agnostic; the
+distinctness-specific steps are replaced by Proposition S, Lemma T and §3.4, with Lemmas F and Θ for the fixed-depth start
+(Lemma F: the start costs o(1) because its posterior weight is O(1/b) at linear final depth). Consequently, under H1, H2,
+H3⁺ and H3^int′, conjecture 1 holds for all sufficiently large b in ℬ = {2^k : k ≥ 3, 4 ∤ k}, with
+Q₁ ≤ (676/625 + o(1))·M₁; this pattern argument has been checked once, and H1 is open, so **conjecture 1 is not proved**.
 
 ## 1. The statements, and which (C₁, C₂) suffice
 
@@ -44,7 +45,7 @@ suffices (72 < 75); C₁ = C₂ = C suffices iff C < 75/18 = 25/6; C₂ = 1 allo
 **The weakest form Theorem C uses [P, by inspection of C1.3 step 6′ and its assembly lines 258–264].** Only the sum of the
 r = 1 and r = 2 contributions enters: Q₁ ≤ (4/25 + κ₁·R₁(b) + κ₂·R₂(b) + o(1))·M₁ with R_r(b) := LHS_r(b)/Σ_(𝒫_r)ν. So
 the weakest sufficient statement is the single inequality **EXT″: limsup (κ₁R₁(b) + κ₂R₂(b)) < 96/25** (κ₁ → 64/125,
-κ₂ → 256/625). EXT′ ⇒ EXT″ trivially; the converse fails in general (one ratio may be large if the other is small). Below
+κ₂ → 256/625). EXT′ ⇒ EXT″ trivially; the converse is not claimed. Below
 I prove the stronger EXT-a⁺ (conditionally), so the distinction does not matter for the outcome.
 
 ## 2. The cases the sum over 𝒫_r contains, and the paper's steps with a prescribed doubled exterior
@@ -63,11 +64,13 @@ MC, CC). For r = 2 the two labels are independent in the limit (36 + lower-order
 into these cases**: it carries the counts of the R-labels as a state through every step, so all placements are handled at
 once, with the case weights appearing only as the model's posterior kernels. The two cases that needed attention are
 (α) copies at fixed depth, where n² and n³ have arithmetic coincidences (the units digits of n² and n³ agree with
-probability ≍ b^(−1/2) for b = 2^k, line 182), handled by Lemma F; (β) copies in the averaged windows M, 𝒞, handled by the
+probability ≍ b^(−1/2) for b = 2^k, line 182; a prescribed units digit of n³ can have probability ≍ b^(−1/3), Lemma Θ),
+handled by Lemmas F and Θ; (β) copies in the averaged windows M, 𝒞, handled by the
 exact completion kernels of §4 (step 8.1/8.2 below).
 
 **Line-by-line marks for a prescribed exterior pattern.** "Unchanged" = the paper's display is applied verbatim to a new
-bounded test. Every step's original was read by H8 / H27 / H10 (one reader each, REF15 §1 table).
+bounded test. Every step's original was read by H8 / H27 / H10 (one reader each, REF15 §1 table), except the units-digit
+forbidden-label case of line 182, which nobody read and which is false as written (Lemma Θ, §5).
 
 | paper step (line) | what it gives | mark with the R-state | reason |
 |---|---|---|---|
@@ -78,12 +81,12 @@ bounded test. Every step's original was read by H8 / H27 / H10 (one reader each,
 | §3 offset comparison and line 164 | E_x\|E_z F(W_x(z))\|² ≤ b^(−m/16+o(m)) + √12 b^(−k/2) for each fixed [0,1] test | **unchanged** | test-agnostic as stated |
 | §3 sign step, lines 170–174 | \|q_d − q_(r+k)p_d/p_(r+k)\| ≤ 4^d b^(−m/32+o(m)) | **replaced by Proposition S** [P] | as for §2 |
 | §3 iteration, line 176 | q_d/p_d = q_T/p_T + O(b^(−2)) | **replaced by Lemma T** [P] | as for §2 |
-| §3 fixed depth, lines 178–182 | failure for a forbidden label at fixed depth O_H(b^(−1/2)) | **unchanged**, used as θ_low in Lemma F | the coincidences are real (≍ b^(−1/2) ≫ 1/b) but get posterior weight O(1/b) |
+| §3 fixed depth, lines 178–182 | failure for a forbidden label at fixed depth O_H(b^(−1/2)) | **false as written for the forbidden label 0 at the units digit (REF-P16 §1); not used; replaced by Lemma Θ** [P], θ_low = O(b^(−1/3)) | the coincidences are real (≍ b^(−1/2) ≫ 1/b) but get posterior weight O(1/b) at linear final depth |
 | §4 (4), (5), lines 210–240 | grid estimate, low transfer with frozen leading words, step error e^(C₀b+o(b))b^(−j/16) | **explicit factor** [P] | family of previous inventories: multisets with R-counts, ≤ 3^r(1 + 2^b) instead of 1 + 2^b; enters (5) under a square root; projection = model kernel (Proposition S, form (b)) |
 | §4.2 independence, line 244 | replace leading words / low root by independent laws, cost b^(c+i₀−L+O(1)) | **unchanged** | absolute, test-agnostic |
 | §4.2 low ratio, line 246; continuous transfer with extra low list, line 248 | O(b^(−2)) accuracy, bounded normalised high success for linear lists | **Lemma T form** [P] | |
 | §4.2 interchange, line 250 | ratio = joint start probability / model | **replaced by §3.4 below** [P] | identity in the product law; model kernels compose (Chapman–Kolmogorov) |
-| §4 first assertion, line 254 | start ratio 1 + O(b^(−1/9)) for bounded lists | **unchanged**, applied with list A ∪ R | |
+| §4 first assertion, line 254 | start ratio 1 + O(b^(−1/9)), stated for A = ∅ | **not used beyond scope**: for the bounded list A ∪ R the start ratio follows from lines 71–75 (high) and Lemma Θ (low), rate b^(−1/9) (repair R4) | |
 | §5 (1), line 264 | Σ_θ\|E e(θS)\| ≤ b^(−A) for an injective sample, under an inclusion hypothesis | **unchanged**, applied to the longest copy-free run (§4 below) | hypothesis supplied by Theorem J^R |
 | §6 (1), line 356 | central-square comparison for any \|F\| ≤ 1, \|ΠF\| ≤ 2 | **unchanged** | |
 | §7 (1), line 437 | cube-window comparison, any \|F\| ≤ 1 | **unchanged** | |
@@ -93,7 +96,8 @@ bounded test. Every step's original was read by H8 / H27 / H10 (one reader each,
 | §8.3 combine, line 668 | telescoping | **Chapman–Kolmogorov** [P] | |
 
 Constants (REF15's R7): the paper's §4 (1) constant C and (1a)'s C_δ are bounded, not 1 + o(1), for linear lists. For
-bounded lists, line 254 gives 1 + O(b^(−1/9)), and that is all EXT-a⁺ (ii) needs. EXT-a⁺ (i) tolerates any e^(o(b)); the
+bounded lists, lines 71–75 and Lemma Θ give 1 + O(b^(−1/9)) (line 254 states it for A = ∅ only), and that is all
+EXT-a⁺ (ii) needs. EXT-a⁺ (i) tolerates any e^(o(b)); the
 proof gives a bounded constant on 𝒯 and e^(O(b/log b)) after the windows.
 
 ## 3. The new lemmas [P]
@@ -153,10 +157,11 @@ the projection (c) against the closed-form K: 3,411 word pairs, 0 mismatches in 
 *Proof.* Divide step j by P_(e_j)^σ: ρ_(e_j)^σ = Σ_σ′ W_(e_(j−1),e_j)(σ′|σ)ρ_(e_(j−1))^(σ′) + θ_j(σ), |θ_j| ≤ E_j/P_(e_j)^σ.
 Substitute downwards; the W's are stochastic and compose to W_(H,d), so each θ_j is averaged with weights summing to one. □
 
-*Normalisation.* P_n^σ ≥ b^(−|σ|)·(b − r − u − n)_(n−|σ|)/b^(n−|σ|) ≥ b^(−4)·P_n^∅(A ∪ R) whenever b − r − u − n ≥ b/10.
-So the normalised errors are the paper's (b^(C₀−d/300) in §2, b^(−d/300) in §3, e^(−5b)·10^b in §4.1) times b⁴: summable
-over the chain once H (resp. T) is chosen larger in terms of A + 4; the paper allows any large fixed H and T (lines 125,
-176).
+*Normalisation (repair R2).* P_n^σ = [n!/((n − |σ|)!∏σ!)]·b^(−|σ|)(b − r − u)_(n−|σ|)/b^(n−|σ|) ≥ b^(−|σ|)P_n^∅(A ∪ R)
+≥ b^(−4)P_n^∅(A ∪ R), valid whenever n ≥ |σ| (otherwise P_n^σ = 0 and the ratio is undefined); every chain depth used is
+≥ min(H, T) ≥ 4, so this holds. So the normalised errors are the paper's step errors (b^(C₀−d/300) in §2, b^(−d/300) in §3,
+e^(−5b)·10^b in §4.1) times b⁴: b^(4−d/300) summed over d ≥ T = 10⁴ is b^(−29), and in §2 H is chosen larger in terms of
+A + 4 (the paper allows any large fixed H and T).
 
 **Lemma F (the fixed-depth start costs o(1)) [P].** Let the final configuration have N_f ≥ εb positions, and the start
 S consist of s₀ = O(1) positions with P_S^∅(A ∪ R) ≥ c₀ > 0. Let θ = max over x ∈ [b] and start positions of
@@ -171,25 +176,31 @@ K(σ′ → σ)/K(0 → σ) = [∏_x σ(x)!/∏_x(σ − σ′)(x)!]·(F₀ + δ
 ≤ 4(b/(N_f − s₀ − 4))^δ ≤ 4ε^(−4)(1 + o(1)). Finally Σ_(σ′≠0)p_S^(σ′) ≤ Pr(some R-label occurs in S) ≤ r s₀ θ. □
 
 *Inputs for θ [R].* Leading start (continuous law, H pairs): every prescribed digit or coincidence at fixed depth lies in
-{dist(P(X), ℤ) ≤ 1/b}, total O_H(b^(−1/9)) (§2 lines 71–75). Low start (root uniform modulo b^T): a prescribed label at
-the units place has probability O(b^(−1/2)) (expected multiplicity O(√b), line 182), higher places are uniform given the
-lower ones; total O_T(b^(−1/2)). So θ → 0 for the start of §4.2 (T low and H leading pairs).
+{dist(P(X), ℤ) ≤ 1/b}, total O_H(b^(−1/9)) (§2 lines 71–75). Low start (root uniform modulo b^T): by Lemma Θ (§5,
+repair R3; this replaces the first draft's citation of line 182, which is false as written), every prescribed digit has
+probability ≤ 4b^(−1/3) + O(b^(−1/2)); total O_T(b^(−1/3)). So θ = O_(T,H)(b^(−1/9)) → 0 for the start of §4.2 (T low and
+H leading pairs), which is the rate §3.4 step 6 uses; no conclusion changes. "Posterior weight O(1/b)" holds at linear
+final depth only (it is O(s₀/n) at depth n), and Lemma F is used only there.
 
-**Theorem L (one block) [P, conditional on the displays at lines 117 / 164 and the iteration bounds at lines 125 / 176].**
+**Theorem L (one block) [P, conditional on the displays at lines 117 / 164 (with the Cauchy step of 170–172) and lines
+71–75; the iteration bounds of lines 125 / 176 are replaced by Lemma T and the normalisation above].**
 For the leading block (§2) and the low block (§3) separately, uniformly in R (r ≤ 2), σ and |A| = O(1), and for a final
 depth with ≥ εb positions: ρ_d^σ = ρ_H^∅(A ∪ R) + O(θ + 1/b) + O(b^(−A)) = 1 + o(1). For linear |A| (with the paper's
 free-fraction condition): ρ_d^σ ≤ C(ε, H) bounded. *Proof:* Proposition S at each of the paper's steps, Lemma T, Lemma F
 (for linear A use Σ_σ′ Wρ^(σ′) ≤ (1 + 4ε^(−4))/P_S^∅ instead of θ). □
 
-### 3.4 Theorem J^R: the pattern version of §4 (1)–(2) [P, conditional on H3^int]
+### 3.4 Theorem J^R: the pattern version of §4 (1)–(2) [P, conditional on H3^int′]
 
 **Statement.** Let 𝒯 be the paper's tested set (m positions) and J^σ(A) the event "letters on 𝒯 in G^σ(A)". Uniformly in
 r ≤ 2, R, σ ∈ {0, 1, 2}^R and A:
 - (J1) Pr(J^σ(A)) = (1 + o(1))·P_m^σ(A) for |A| = O(1);
-- (J2) Pr(J^σ(A)) ≤ C·P_m^σ(A) for |A| ≤ b/20 + 2, with C a fixed constant;
+- (J2) Pr(J^σ(A)) ≤ C·P_m^σ(A) for |A| ≤ b/20 + 2, with C a fixed constant, independent of G (REF-P16 point (h));
+  together with R the lists reach |A ∪ W ∪ R| ≤ b/20 + 4, beyond the paper's u ≤ b/20 (repair R5: the paper's uses of
+  u ≤ b/20 — denominators ≥ 10^(−b), free fraction ≥ 1/10, §5's cutoff — all have the slack; alternatively cut §5's
+  expansion at b/20 − 4);
 - (J3) consequently, conditional on J^σ(A) with |A| = O(1), the available alphabet D_av (non-R, non-A letters unused on 𝒯,
   of deterministic size d_av = b − r − |A| − (m − |σ|)) satisfies Pr(W ⊆ D_av | J^σ(A)) ≤ C′(d_av)_w/(b − r − |A|)_w for
-  w ≤ b/20, with C′ fixed.
+  w ≤ b/20, with C′ fixed (this uses (J2) for lists A ∪ W of size ≤ b/20 + 2, i.e. ≤ b/20 + 4 with R).
 
 **Proof.** Follow the paper's proof of §4 (lines 222–254) with the state carried along.
 1. *§4.1 (outer chain, depth c down to i₀).* Each step is the paper's, with the test "pattern G^σ(A) through the current
@@ -215,18 +226,21 @@ r ≤ 2, R, σ ∈ {0, 1, 2}^R and A:
 6. *Assemble.* ρ_(i₀)^(σ′) = Σ_((τ′, τ″)) W_start(τ′, τ″ | σ′)·ρ_start^((τ′, τ″)) + O(b^(−2)), where the start S is the T
    low and H leading pairs in the product law and W_start is the model posterior (the model satisfies the same identities
    with no error, and its kernels compose). The configuration at i₀ has N_f ≥ 2L positions, so Lemma F applies with
-   θ = O_(T,H)(b^(−1/9)), and ρ_start^∅(A ∪ R) = 1 + O_(T,H)(b^(−1/9)) for bounded A (line 254: fixed low failure O(b^(−1/2)),
-   fixed high failure including collisions with the low list O(b^(−1/9)), model denominator 1 + O(1/b); A ∪ R is a bounded
-   list). Hence ρ_(i₀)^(σ′) = 1 + o(1) uniformly in σ′, and by step 1, ρ_𝒯^σ = 1 + o(1): (J1). For linear A, Lemma F's
+   θ = O_(T,H)(b^(−1/9)), and ρ_start^∅(A ∪ R) = 1 + O_(T,H)(b^(−1/9)) for bounded A (repair R4: line 254 states this only
+   for A = ∅; for the bounded nonempty list A ∪ R it follows from lines 71–75 (high: any forbidden label or coincidence,
+   O(b^(−1/9))) and Lemma Θ (low: a forbidden label at fixed depth, O(b^(−1/3))) with the low coincidences of line 182's
+   collision part (O(b^(−1/2)), read by H8), model denominator 1 + O(1/b)). The O(b^(−2)) error of step 5, summed against
+   Pr(low_T ∈ G^(τ′)), is O(b^(−2)) times a posterior average that Lemma F bounds (REF-P16 §3). Hence ρ_(i₀)^(σ′) = 1 + o(1) uniformly in σ′, and by step 1, ρ_𝒯^σ = 1 + o(1): (J1). For linear A, Lemma F's
    linear form gives ρ_start-average ≤ (1 + 4ε^(−4))/P_S^∅ ≤ C, and steps 1–5 hold with the paper's linear-list accuracy
    (lines 246, 248): (J2).
 7. *(J3).* Pr(W ⊆ D_av | J^σ(A)) = Pr(J^σ(A ∪ W))/Pr(J^σ(A)) ≤ C·P^σ(A ∪ W)/((1 − o(1))P^σ(A)), and
    P^σ(A ∪ W)/P^σ(A) = (F − n)_w/(F)_w = (d_av)_w/(F)_w with F = b − r − |A|, n = m − |σ|. □
 
-## 4. EXT-a⁺ with C_X = 1 [P, conditional on H3^int]
+## 4. EXT-a⁺ with C_X = 1 [P, conditional on H3^int′]
 
 **Theorem E.** Uniformly in r ≤ 2, R and W ⊆ [b] ∖ R: Pr(X^R ∩ {W ⊆ D}) = (1 + o(1))·ν(R, W) for |W| = O(1), and
-Pr(X^R ∩ {W ⊆ D}) ≤ e^(O(b/log b))·ν(R, W) for |W| ≤ b/20 + 2. Hence EXT-a⁺ holds with C_X = 1, and EXT′ with C₁ = C₂ = 1
+Pr(X^R ∩ {W ⊆ D}) ≤ e^(O(b/log b))·ν(R, W) for |W| ≤ b/20 + 2 (the lists entering the proof, W ∪ R and in (J3) A ∪ W ∪ R,
+reach b/20 + 4: R5). Hence EXT-a⁺ holds with C_X = 1, and EXT′ with C₁ = C₂ = 1
 (in the stronger form "for every fixed ε > 0", via P15 §4's Proposition).
 
 Write σ_R for the target "2 on R"; X^R ∩ {W ⊆ D} is the event that the whole exterior word lies in G^(σ_R)(W).
@@ -253,7 +267,8 @@ phase. Hence |E_(M′∈𝒞) e(−θM′)| ≤ E_(I, out)|E[e(−θb^(j₀)S_ru
 (denominators coprime to b are preserved), so Λ^(σ″)(D_av) := Σ_(θ≠0)|E e(−θM′)| ≤ E_(I,out) Σ_(θ≠0)|E[e(θS_run)|D″]|.
 Under the actual law conditional on J^(σ″)(W) (|W| = O(1)), D″ has deterministic size ≥ b/10 and, by (J3) and the
 subsampling argument of §5 §3 (line 307: removing a uniform sample multiplies the inclusion bound by (N)_u/(d)_u),
-Pr(W′ ⊆ D″) ≤ C′e^(0.3)(|D″|)_u/(b)_u for u ≤ b/20 (the ratio (b)_u/(b − r − |W|)_u ≤ e^(0.3)). §5 (1), which is "uniform
+Pr(W′ ⊆ D″) ≤ C′e^(0.3)(|D″|)_u/(b)_u for u ≤ b/20 (condition on I first, so that |D″| and t′ are deterministic, as §5
+requires; the ratio (b)_u/(b − r − |W|)_u ≤ e^(0.3)). §5 (1), which is "uniform
 in its distribution given the displayed hypothesis" and allows any t = o(b) with t ≥ G′b/log b (line 266), gives
 E[Λ^(σ″) | J^(σ″)(W)] ≤ b^(−2) once G is large (G − 1000 ≥ 5G′/2).
 *Truncation and comparison.* Exactly as lines 656–662 with p_s replaced by K_s(σ″ → σ′): zero the test where
@@ -268,32 +283,73 @@ Pr(X^R(W)) ≤ Σ_σ″ Pr(J^(σ″)(W)) ≤ C·Σ_σ″ P_m^(σ″)(W) by (J2),
 and for every σ″ the inner sum is ≥ b^(−8)·(0.14)^(t_s+2g) = e^(−O(b/log b)) (complete the missing R-copies first, then
 distinct letters; w ≤ b/20 + 2 leaves ≥ 0.14b free letters). □
 
-**Consequence [P, conditional].** **Theorem P16.** Assume H1 (C1.3 §3, K > 1 + 2.2 ln 2), H2, H3⁺ (P15 as repaired) and
-H3^int (§5). Then for all sufficiently large b ∈ ℬ, Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b); more precisely
-Q₁ ≤ (4/25 + 64/125 + 256/625 + o(1))·M₁ = (1.0816 + o(1))·M₁ and Q₀ ≥ (1 − o(1))·M₀. *Proof:* P15's Theorem with EXT′
-supplied by Theorem E (C₁ = C₂ = 1: 10 + 8 = 18 < 75). The threshold is ineffective.
+**Consequence: Theorem P16 [P, conditional; checked once, REF-P16 §7].** Assume:
+- H1 (C1.3 §3, any fixed K > 1 + 2.2 ln 2): **open**;
+- H2: a lemma of this program, checked once;
+- H3⁺ = H3 (§8 (1), (3a), §10 (2e), (3e), §17 (3)–(6)) + §4 (1)–(2) + §10 (1), (1t): statements of the paper, each read line
+  by line by one reader (H8, H10, H27; REF15 §1);
+- H3^int′ (§5) = the paper's lines 117, 71–75, 164 (with the Cauchy step of 170–172), the collision part of 182, (4) at 216, (5) at 236–240 (family
+  size as a parameter), 244, §5 (1) with 266 and 307, §6 (1), §7 (1), each for lists of size ≤ b/20 + 4: statements of the
+  paper, used within their stated scope, each read line by line by one reader (§7 (1) by three); nothing new is assumed.
+
+Then for all sufficiently large b ∈ ℬ = {2^k : k ≥ 3, 4 ∤ k}, Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b); more precisely
+Q₁ ≤ (676/625 + o(1))·M₁ (676/625 = 4/25 + 64/125 + 256/625 = 1.0816) and Q₀ ≥ (1 − o(1))·M₀. The threshold is ineffective.
+*Proof:* P15's Theorem with EXT′ (C₁ = C₂ = 1: 10 + 8 = 18 < 75) supplied by Theorem E, which rests on Proposition S and
+Lemmas T, F, Θ (complete proofs) and on Theorem L, Theorem J^R and §4's window steps, written as a step-by-step
+correspondence with the paper's §§2–4 and §8 and checked once, with repairs R1–R7. Conjecture 1 is not proved: H1 is open.
 
 ## 5. Hypotheses and reading depth
 
-**H3^int (new hypothesis: the paper's intermediate estimates, as written).** Each is a displayed estimate inside the proof
-of a statement already in H3⁺, valid for arbitrary bounded tests or arbitrary lists, so the pattern use is within its
-stated scope:
-- §2: the step display (line 117), the iteration with H(A) (line 125), the fixed initial segment (lines 71–75), the linear-
-  list transfer (line 50) and its use at line 248;
-- §3: the display at line 164 with the sign/Cauchy step (lines 170–172), the iteration (line 176, T fixed), the fixed-depth
-  bound (line 182);
-- §4: (4) (line 216), (5) and the step error (lines 236–240), the independence replacement (line 244), lines 246–254;
-- §5 (1) (line 264, with the length remark of line 266 and the subsampling remark of line 307);
-- §6 (1) (line 356); §7 (1) (line 437).
+**H3^int′ (repair R1; replaces the first draft's H3^int).** The first draft's list H3^int was not "the paper as written":
+of its 18 displays, 8 are used within their stated scope, (5) is used with a larger family (its proof is generic), 8
+(lines 121–123, 125, 50, the sign part of 170–172, 176, 246/248, 250, and 254, stated for A = ∅) are specific to the
+paper's distinctness test or list and are not used as written but replaced by this report's pattern arguments (Proposition
+S, Lemma T, Theorem L, §3.4), and line 182 is false as written (REF-P16 §1). H3^int′ is what the proof uses, each for lists
+of size ≤ b/20 + 4 (R5):
 
-Reading depth [R, REF15 §1 table]: §4's steps and §8 (3), (6) re-derived by H8; the §§2–3 estimates §4 calls re-derived by
-H27 (items 1, 2, 4); §5–§7 read for H3 by H8; one reader per item; a written outside proof, not machine-checked. I re-read
-lines 42–254 and 610–726 for this report (only to check the test-agnostic wording and the line numbers cited above).
+| display (line) | used for | in scope | reader |
+|---|---|---|---|
+| §2 line 117 | step estimate for any [0,1] tests A, F (Prop S) | yes | H27 item 1 (re-derived); H8 read |
+| §2 lines 71–75 | fixed initial segment, any prescribed label (θ_lead, start ratio) | yes | H8 (re-derived) |
+| §2 continuous estimates at depth c | line 117 and the survival step are depth-free in the continuous model | yes (H27 item 4, its R4) | H27 |
+| §3 line 164, with the Cauchy step of 170–172 | low step estimate for each fixed test, any prefix weight | yes | H27 item 2; H8 (root count 166–168, Cauchy) |
+| §3 line 182, collision part only (u² ≡ u³ at the units, multiplicities above the units) | low fixed-depth coincidences in the start ratio of §3.4 step 6 (added by me to the referee's list, for completeness; the forbidden-label part is replaced by Lemma Θ) | yes | H8 (re-derived that part) |
+| §4 (4), line 216 | centred grid estimate, f_z may encode any leading word | yes | H8 (re-derived) |
+| §4 (5), lines 236–240 | low transfer step error, family size as a parameter (3^r(1 + 2^b) here) | beyond stated family, proof generic (family enters only through the sum of squares, line 238) | H8 (re-derived); exponents also H27 |
+| §4.2 line 244 | independence replacement, absolute | yes | H27 item 4 (re-derived) |
+| §5 (1), line 264, with 266 and the identity at 307 | coefficient sum under an inclusion hypothesis | yes | H8 (all of §5, re-derived) |
+| §6 (1), line 356 | central-square comparison | yes | H8; H27 item 5 |
+| §7 (1), line 437 | cube-window comparison | yes | H8, H27 item 3, H10 (§7.4) |
+
+**Line 182 of the paper is false as written, and Lemma Θ replaces it.** For b = 2^k and the forbidden label 0, the units
+digit of n³ is 0 iff 2^⌈k/3⌉ | n, so the failure probability is 2^(−⌈k/3⌉) ≥ b^(−1/3)/2, not O(b^(−1/2)) (REF-P16 §1,
+`EX/p16-ref/theta.out` (1)); the paper's own results are unaffected (line 254 uses the low failure only for A = ∅, and with
+A ≠ ∅ only upper bounds are used).
+
+**Lemma Θ [P, REF-P16 §1].** Let b = p^e and n uniform modulo b^H, H fixed. For every label x and every index i < H,
+Pr(digit_i(n^j) = x) ≤ 4b^(−1/3) + O(b^(−1/2)) for j ∈ {2, 3} (≤ 4b^(−1/2) + O(log b/b) for j = 2).
+*Proof.* i = 0: the digit is u^j mod b, u = n mod b uniform. If x = 0 the probability is p^(−⌈e/j⌉) ≤ b^(−1/j). If x ≠ 0
+with t = v_p(x) < e, a solution needs j | t and u = p^(t/j)w, p ∤ w, w^j ≡ x/p^t mod p^(e−t); a unit has at most 4 j-th
+roots modulo a prime power for j ≤ 3, so the number of u mod p^e is ≤ 4p^((e−t/j)−(e−t)) = 4p^(t(1−1/j)), and the
+probability is ≤ 4p^(t(1−1/j)−e) ≤ 4p^(−e/j)·p^(−(1−1/j)) ≤ 4b^(−1/j). i ≥ 1: writing n = n′ + t_i b^i with n′ = n mod b^i,
+digit_i(n^j) = (⌊n′^j/b^i⌋ + j u^(j−1) t_i) mod b, with t_i uniform and independent of n′; so the conditional probability is
+≤ gcd(j u^(j−1), b)/b. Averaging over u with Pr(v_p(u) = s) ≤ p^(−s): for j = 2, ≤ Σ_s 2/b = O(log b/b); for j = 3,
+≤ Σ_(p^(2s)≤b) 3p^s/b + Σ_(p^(2s)>b) p^(−s) = O(b^(−1/2)). □ The bound is attained up to constants (x = 0, cube).
+
+Reading depth [R, REF15 §1 and REF-P16 §1 tables]: one reader per display (§7 (1) three); a written outside proof, not
+machine-checked. I re-read lines 42–254 and 610–726 for this report (only to check the test-agnostic wording and the line
+numbers cited above).
 
 **Status of each piece.**
-- Proposition S, Lemma T, Lemma F, the kernel formula, the identities of 4.1–4.3: [P] here, complete; S's algebra also [V].
-- Theorem L, Theorem J^R, Theorem E: [P, conditional on H3^int], with the proof written as a step-by-step correspondence to
-  the paper's proof. **Risk list for the referee [J]:** (a) whether the paper's §2 step at line 117 is really used with
+- Proposition S, Lemmas T, F, Θ, the kernel formula, the identities of 4.1–4.3: [P], complete; S's algebra also [V] (mine:
+  3,411 word pairs; the referee's own checker: 9,165 configurations, 0 mismatches, a mutated kernel caught).
+- Theorem L, Theorem J^R, Theorem E: [P, conditional on H3^int′], written as a step-by-step correspondence to the paper's
+  proof; checked once, step by step, by the referee (REF-P16 §3), no gap beyond R3–R5.
+- **Not checked** (REF-P16 §8): the displays of H3^int′ themselves beyond the readers' re-derivations (the referee re-read
+  lines 42–254, 256–310, 343–358, 418–440, 604–726 for scope and wording only); H1, H2, C1.3's Theorem C beyond the places
+  P15 changes; my `verify16.py` and `lowpat.c` (the referee checked the quoted numbers 128, 512, 5.00, 9.00 by hand);
+  whether the outside Lean development contains any of these displays.
+- **Risk list I gave the referee [J]; all four judged correct (REF-P16 §3):** (a) whether the paper's §2 step at line 117 is really used with
   A = an arbitrary test of the first r pairs at every depth of the chain (I read it so; the paper's own application is the
   sign test, which is of that form); (b) whether the §4.1 family count enters (5) only under the square root (line 236
   says "bound the squared maximum by the sum of squares", so yes); (c) Lemma F needs N_f ≥ εb at the level where it is
@@ -302,8 +358,8 @@ lines 42–254 and 610–726 for this report (only to check the test-agnostic wo
   model identity of step 4 in §3.4 needs the low kernel to depend on A_ℓ only through |A_ℓ|, which holds because the
   number of non-R letters of ℓ is fixed given τ.
 
-**Not claimed.** Nothing is unconditional. H1 is open. Theorem P16 adds H3^int to P15's hypotheses; it does not remove
-any. It says nothing about bases outside ℬ, about any particular base, or about the value of the threshold.
+**Not claimed.** Nothing is unconditional. H1 is open; conjecture 1 is not proved. Theorem P16 adds H3^int′ to P15's
+hypotheses (statements of the paper used within scope, nothing new); it does not remove any. It says nothing about bases outside ℬ, about any particular base, or about the value of the threshold.
 
 ## 6. Routes (b) and (c), and what they can and cannot give
 
@@ -322,21 +378,21 @@ all else distinct), so a two-sided §4 (1) for 𝒯 and for every 𝒯 ∖ {j}, 
 the one-double count with constant 1 + o(1) (the main terms are of the same order as the difference, ratio 4/5). The paper
 gives the two-sided statement for 𝒯 only.
 
-**Route (c), positivity from the distinct-label counts alone: fails [P].** Let 𝒮 be any family of position sets containing
-the exterior E and the tested sets 𝒯_G for G in any bounded range [G₀, G₁], and let 𝒦 be the collection of all numbers
-Pr(word restricted to S is distinct and avoids W), S ∈ 𝒮, W ⊆ [b]. Every such event requires distinctness on
-𝒯_(G₁) ⊆ ∩𝒮. Take any law μ on exterior words and move mass between two words that both have a coincidence inside 𝒯_(G₁)
-(for instance from a word with a triple to a word with exactly one doubled label x, both copies in 𝒯_(G₁), A ⊆ D): every
-number in 𝒦 is unchanged, while Pr(X^({x}) ∩ {A ⊆ D}) changes by the moved mass. Start from the uniform model: the mass of
-words with exactly one tripled label (any label ≠ x), all else distinct and avoiding A ∪ {x}, with the triple inside
-𝒯_(G₁), is ≥ c·b·ν({x}, A) for large b (a triple of one of ≈ b labels costs ≈ n_e³/(6b²)·b against n_e²/(2b) for the
-prescribed double; ratio ≈ n_e·b/(3(b − n_e)) ≍ b) [P, by the falling-factorial forms]. Moving all of it onto one word of
-X^({x}) ∩ {A ⊆ D} with both copies in 𝒯_(G₁) keeps 𝒦 and makes the doubled mass ≥ c·b·ν. So no inequality
-"doubled-label mass ≤ function of 𝒦" holds with a bounded constant; the moved law is a law on words, not the law of
-n ↦ word, which is the point: any second-moment or sieve bound for the label-multiplicity vector must
-use information about words that are not distinct on 𝒯, which only the method (not the paper's statements) provides. The
-aggregated sum over 𝒫_r is a moment of the multiplicity vector, but on the exponentially rare event "all other labels
-distinct", where unconditional moments carry no information.
+**Route (c), positivity from distinctness probabilities on supersets of one common set: fails [P, narrowed by repair R6].**
+Let 𝒮 be a family of position sets that all contain one common set T₀ (for instance 𝒮 = {E} ∪ {𝒯_G : G ∈ [G₀, G₁]},
+T₀ = 𝒯_(G₁); a family that also contains 𝒯 ∖ {j}, as route (b) uses, is **not** covered), and let 𝒦 be the collection of
+all numbers Pr(word restricted to S is distinct and avoids W), S ∈ 𝒮, W ⊆ [b]. Every such event requires distinctness on
+T₀. Take any law μ on exterior words and move mass between two words that both have a coincidence inside T₀ (from a word
+with a triple to a word with exactly one doubled label x, both copies in T₀, A ⊆ D): every number in 𝒦 is unchanged,
+while Pr(X^({x}) ∩ {A ⊆ D}) changes by the moved mass. Start from the uniform model: the mass of words with exactly one
+tripled label (any label ≠ x), all else distinct and avoiding A ∪ {x}, with the triple inside T₀, is ≈ n_T³/(3n_e²)·ν({x}, A)
+(≈ n_e/3 for T₀ ≈ E), hence ≍ b·ν (the first draft's n_e·b/(3(b − n_e)) was 5 times too large; REF-P16 §5 and
+`EX/p16-ref/theta.out` (2): 10.0, 42.0, 170.0, 682.0 at b = 40, 160, 640, 2560 with T₀ = E). Moving all of it onto one word
+of X^({x}) ∩ {A ⊆ D} with both copies in T₀ keeps 𝒦 and makes the doubled mass ≍ b·ν. **What this shows exactly:** over the
+class of all probability laws on exterior words, no inequality "doubled mass ≤ C·f(𝒦)" with C bounded holds when 𝒦
+consists of distinctness-and-avoidance probabilities on supersets of one fixed set. It does not show that the paper's
+statements together with other properties of the law of n ↦ word (digit uniformity, the step estimates) cannot give it;
+Theorem E uses exactly such properties.
 
 ## 7. Tests at small bases [V]
 
@@ -369,6 +425,10 @@ n² and n³ contain x exactly s times and are otherwise distinct). Commands: on 
   128 → 15.6 → 7.2 → 4.4 → 3.1 at b = 32, d = 1…5, and the aggregate over labels is already ≈ 1 at d ≥ 3. At the actual
   final depth (≈ L per block, and the whole exterior for the posterior) the weight is O(b^(−2)) for two copies and
   O(b^(−1)) for one, which is Lemma F's mechanism.
+- Reconciliation with Theorem E: these overweights (128 at b = 32, 512 at b = 64) are single-label ratios at depths d ≤ 5,
+  where the posterior weight of a fixed-depth copy is O(s₀/d), not O(1/b); Theorem E uses Lemma F only at final depth
+  N_f ≥ 2L (the configuration at i₀), where the excess is O(θ) = O(b^(−1/9)), so they are consistent with C_X = 1 + o(1)
+  and none of it is visible at reachable b (REF-P16 §2).
 - For targets s = 0, 1 the depth-1 posterior prediction Σ_s′ W(s′|s)ρ_1^(s′) matches ρ_d to within 0.08 (b = 32) and 0.014
   (b = 64) at d = 5; for s = 2 the prediction overshoots the worst label (pred 13.3 vs actual 8.0 at b = 64, d = 5). That is,
   Lemma T's error terms are not small at these depths (they are b^(−m/32) with m ≈ d/6 < 1), and the transfer from a
@@ -376,24 +436,25 @@ n² and n³ contain x exactly s times and are otherwise distinct). Commands: on 
   ρ^∅ ≈ 1; nothing here contradicts it, and nothing here verifies it.
 
 **(3) Empirical C₁, C₂ [V, from P15's and the referee's agreeing counts, `EX/p15/ratios.out`].** At b = 32 (the only base
-of ℬ where the counts are nonempty and the exterior count is feasible): S₁ = 0.75 (4,717 roots), S₂ = 0.78 (3,038), so
-10·C₁ + 8·C₂ = 13.7 against the allowed 75. At b = 8: one root (S₁ = 3.03, a count of 1; meaningless). The non-ℬ even bases
+of ℬ where the counts are nonempty and the exterior count is feasible): S₁ = 0.753 (4,717 roots), S₂ = 0.778 (3,038), so
+10·C₁ + 8·C₂ = 13.76 against the allowed 75 (recomputed by the referee with his own counter, `EX/p16-ref/ratios_ref.out`).
+This is consistent with, and no evidence for, C₁ = C₂ = 1. At b = 8: one root (S₁ = 3.03, a count of 1; meaningless). The non-ℬ even bases
 20–30 give 0.63–0.91 (not prime powers; REF15's R8).
 
 ## 8. Where each route stopped, and the weakest remaining statement
 
-- Route (a) went through, conditionally: Theorem E (C_X = 1) from H3^int. The decisive new points are that the paper's
+- Route (a) went through, conditionally: Theorem E (C_X = 1) from H3^int′. The decisive new points are that the paper's
   step estimates hold for any product test (so a finite state of R-counts can be carried), that the projections are exact
   model kernels after sign averaging (Proposition S), that ratios transfer as posterior averages (Lemma T, one-sided enough
   for the upper bound and two-sided for the inclusion hypothesis of §5), and that the arithmetic coincidences at fixed
-  depth enter with posterior weight O(1/b) (Lemma F).
-- Route (b) is subsumed by (a); on its own it stops at the one-more-digit factor (6.25 > 25/6 if dropped).
-- Route (c) fails from the paper's statements (§6, a non-identifiability argument).
-- **Weakest remaining statement:** H3^int itself, i.e. the correctness of the paper's intermediate displays as written.
-  It is not a new estimate; it is part of what H3⁺'s §4 (1)–(2) and §8 (1) already rest on, so in terms of trust it is not
-  stronger than H3⁺ [J], but formally it is a larger hypothesis set (statements inside proofs rather than displayed
-  results). If the referee rejects any step of §3.4 or §4, the weakest open statement is (J1) for |A| ≤ 2 together with
-  (J2)–(J3), which is strictly weaker than EXT-a⁺ in content (it concerns 𝒯 only; EXT-a⁺ follows from it by §4.1–4.3).
+  depth enter with posterior weight O(1/b) at linear final depth (Lemmas F and Θ).
+- Route (b) is subsumed by (a) [J]; on its own it stops at the one-more-digit factor (6.25 > 25/6 if dropped, heuristic).
+- Route (c) fails for distinctness data on supersets of one common set (§6, a non-identifiability argument).
+- **Weakest remaining statement:** H3^int′, statements of the paper used within their stated scope ((5) with its family
+  size as a parameter), each read by one reader; in trust it is not stronger than H3⁺ [J] (this judgement holds for
+  H3^int′, not for the first draft's H3^int, which contained the false line 182). If a later reader rejects any step of
+  §3.4 or §4, the weakest open statement is (J1) for |A| ≤ 2 together with (J2)–(J3), which is strictly weaker than
+  EXT-a⁺ in content (it concerns 𝒯 only; EXT-a⁺ follows from it by §4.1–4.3).
 
 ## 9. Housekeeping
 

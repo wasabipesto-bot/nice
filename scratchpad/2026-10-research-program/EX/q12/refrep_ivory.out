@@ -1,0 +1,14 @@
+# ctx b=5 L=4 D=1 mode=refrep seed=1 mu=0 Wc=12 Ws=8 elems=15840 pairs=32
+refrep fam=2 seed=1 b=5 L=4 D=1 |Delta|=7.026713e-03 avgB=7.0121e-03 avgD=1.4589e-05 |Dsamp|=7.0267e-03 |Dcarry|=0.0000e+00 maxpt=7.2852e-02 elems=15840 pairs=32
+# ctx b=3 L=6 D=1 mode=refrep seed=2 mu=2 Wc=14 Ws=8 elems=3768 pairs=8
+refrep fam=1 seed=2 b=3 L=6 D=1 |Delta|=1.344922e-02 avgB=1.3836e-02 avgD=3.8700e-04 |Dsamp|=1.3440e-02 |Dcarry|=9.3769e-06 maxpt=6.1297e-02 elems=3768 pairs=8
+# ctx b=2 L=7 D=2 mode=check seed=3 mu=2 Wc=20 Ws=13 elems=972 pairs=18
+check B identity mismatches: 0
+check elem 116: DP 0.010804311040-0.020382120768i brute 0.010804311040-0.020382120768i
+check elem 157: DP 0.002864110212+0.003962004504i brute 0.002864110212+0.003962004504i
+check elem 800: DP 0.000976065701-0.000452528490i brute 0.000976065701-0.000452528490i
+check elem 945: DP -0.002480244891+0.001530559791i brute -0.002480244891+0.001530559791i
+check worst |DP-brute| = 5.450e-14
+check gradient: analytic -5.7899134842e-10 finite-diff -5.7899134837e-10 rel.err 7.30e-11
+check-real-randu b=2 L=7 D=2 |Delta|=1.180396e-02 avgB=1.2024e-02 avgD=2.2032e-04 |Dsamp|=1.1831e-02 |Dcarry|=2.7070e-05 maxpt=2.6113e-01 elems=972 pairs=18
+check-null-randu b=2 L=7 D=2 |Delta|=1.051793e-02 avgB=1.0325e-02 avgD=2.2032e-04 |Dsamp|=1.0494e-02 |Dcarry|=2.7070e-05 maxpt=2.3688e-01 elems=972 pairs=18

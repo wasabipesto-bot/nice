@@ -1,0 +1,28 @@
+i=3: least q with every non-failing pair >= 0: 79 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 79; failing types []; i-2 = 1
+i=5: least q with every non-failing pair >= 0: 251 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 251; failing types [3]; i-2 = 3
+   d=3: (w=3,y=1) value -18 slope 0, (w=4,y=0) value -20 slope 0, (w=4,y=1) value -20 slope 0, (w=5,y=0) value -18 slope 0
+i=7: least q with every non-failing pair >= 0: 519 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 519; failing types [5]; i-2 = 5
+   d=5: (w=5,y=1) value -26 slope 0, (w=6,y=0) value -28 slope 0, (w=6,y=1) value -28 slope 0, (w=7,y=0) value -26 slope 0
+i=9: least q with every non-failing pair >= 0: 883 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 883; failing types [7]; i-2 = 7
+   d=7: (w=7,y=1) value -34 slope 0, (w=8,y=0) value -36 slope 0, (w=8,y=1) value -36 slope 0, (w=9,y=0) value -34 slope 0
+i=11: least q with every non-failing pair >= 0: 1343 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 1343; failing types [3, 9]; i-2 = 9
+   d=3: (w=9,y=1) value -42 slope 0, (w=10,y=0) value -44 slope 0, (w=10,y=1) value -44 slope 0, (w=11,y=0) value -42 slope 0
+   d=9: (w=9,y=1) value -42 slope 0, (w=10,y=0) value -44 slope 0, (w=10,y=1) value -44 slope 0, (w=11,y=0) value -42 slope 0
+i=13: least q with every non-failing pair >= 0: 1899 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 1899; failing types [11]; i-2 = 11
+   d=11: (w=11,y=1) value -50 slope 0, (w=12,y=0) value -52 slope 0, (w=12,y=1) value -52 slope 0, (w=13,y=0) value -50 slope 0
+i=15: least q with every non-failing pair >= 0: 2551 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 2551; failing types [13]; i-2 = 13
+   d=13: (w=13,y=1) value -58 slope 0, (w=14,y=0) value -60 slope 0, (w=14,y=1) value -60 slope 0, (w=15,y=0) value -58 slope 0
+i=17: least q with every non-failing pair >= 0: 3299 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 3299; failing types [3, 5, 15]; i-2 = 15
+   d=3: (w=15,y=1) value -66 slope 0, (w=16,y=0) value -68 slope 0, (w=16,y=1) value -68 slope 0, (w=17,y=0) value -66 slope 0
+   d=5: (w=15,y=1) value -66 slope 0, (w=16,y=0) value -68 slope 0, (w=16,y=1) value -68 slope 0, (w=17,y=0) value -66 slope 0
+   d=15: (w=15,y=1) value -66 slope 0, (w=16,y=0) value -68 slope 0, (w=16,y=1) value -68 slope 0, (w=17,y=0) value -66 slope 0
+i=19: least q with every non-failing pair >= 0: 4143 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 4143; failing types [17]; i-2 = 17
+   d=17: (w=17,y=1) value -74 slope 0, (w=18,y=0) value -76 slope 0, (w=18,y=1) value -76 slope 0, (w=19,y=0) value -74 slope 0
+i=21: least q with every non-failing pair >= 0: 5083 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 5083; failing types [19]; i-2 = 19
+   d=19: (w=19,y=1) value -82 slope 0, (w=20,y=0) value -84 slope 0, (w=20,y=1) value -84 slope 0, (w=21,y=0) value -82 slope 0
+i=23: least q with every non-failing pair >= 0: 6119 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 6119; failing types [3, 7, 21]; i-2 = 21
+   d=3: (w=21,y=1) value -90 slope 0, (w=22,y=0) value -92 slope 0, (w=22,y=1) value -92 slope 0, (w=23,y=0) value -90 slope 0
+   d=7: (w=21,y=1) value -90 slope 0, (w=22,y=0) value -92 slope 0, (w=22,y=1) value -92 slope 0, (w=23,y=0) value -90 slope 0
+   d=21: (w=21,y=1) value -90 slope 0, (w=22,y=0) value -92 slope 0, (w=22,y=1) value -92 slope 0, (w=23,y=0) value -90 slope 0
+i=25: least q with every non-failing pair >= 0: 7251 (class d,w,y = (2, 0, 0)); 12i^2-10i+1 = 7251; failing types [23]; i-2 = 23
+   d=23: (w=23,y=1) value -98 slope 0, (w=24,y=0) value -100 slope 0, (w=24,y=1) value -100 slope 0, (w=25,y=0) value -98 slope 0

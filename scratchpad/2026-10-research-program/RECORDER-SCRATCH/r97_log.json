@@ -1,0 +1,90 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "EX.14, BX.8, C1.5 added above TB.5 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 173,
+  "old": "- **Conditional on H1 (open), and EXT′ is open:** conjecture 1 stays OPEN; no status change.",
+  "new": "- **Conditional on H1 (open), and EXT′ is open:** conjecture 1 stays OPEN; no status change. [Superseded 2026-12-23: EXT′ is proved under the paper's statements, see the update.]\n- **Update (2026-12-23 18:00 UTC, C1.5):** EXT′ is no longer open under the paper's statements: it follows, with C₁ = C₂ = 1, from\n  statements of the outside paper used within their stated scope (Theorem E of C1.5); conjecture 1 on its family then rests on\n  H1, which is open. Conjecture 1 stays OPEN.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 110,
+  "old": "(BX.7)",
+  "new": "- **Update (2026-12-23 18:03 UTC, BX.8):** the range 3,202 ≤ b ≤ 7,021 is no longer open: certified, the certificates checked by\n  a second program. Open now: the admissible bases 101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 318,
+  "old": "- **(P15) The exterior with repeated labels (conjecture 1 beyond H1).** *Proved (C1.4; written, refereed once), the\n  referee's sentences:* \"Assume the open estimate H1 and the lemma H2 (checked once, not refereed twice), together with the\n  outside paper's statements §4 (1)–(2), §8 (1), (3a), §10 (1), (1t), (2e), (3e) and §17 (3)–(6) as written (each read line by\n  line once by this program, not machine-checked), and one further open estimate, EXT′, an aggregated upper bound with\n  constants C₁·64/125 + C₂·256/625 < 96/25 for level-one exteriors with one or two repeated labels; then conjecture 1 holds for\n  all sufficiently large b in its pinned family {2^k : k ≥ 3, 4 ∤ k}, with an ineffective threshold. Under the same hypotheses\n  without EXT′, the large-deviation statement H4 for the unused alphabet follows from the paper's §4 (2), so Q₀ = (1 + o(1))·M₀\n  and the level-one roots with distinct exterior number at most (4/25 + o(1))·M₁; nothing here is unconditional, and EXT′ is\n  open.\" *Open:* **EXT′** (as repaired, `EX/P15-EXTERIOR.md` §1): with 𝒫₂ = {({2a, 2c + 1}, {2a + 1, 2c}) : a ≠ c} and\n  𝒫₁ = {({2a}, {2a + 1, 2c}), ({2c + 1}, {2c, 2a + 1}) : a ≠ c}, there are constants C₁, C₂ ≥ 0 with C₁·64/125 + C₂·256/625 < 96/25\n  such that, for r = 1, 2, limsup_(b→∞, b∈ℬ) LHS_r(b)/Σ_((R,A)∈𝒫_r) ν(R, A) ≤ C_r, where LHS_r(b) := Σ_((R,A)∈𝒫_r)\n  [Pr(X^R ∩ {A ⊆ D}) + Λ_b·Pr(X^R ∩ {A ⊆ D} ∩ {bias(D) > ε₁/8})], n uniform on A_b, D the L + r labels absent from the exterior,\n  X^R the event that each label of R appears exactly twice among the exterior digits and every other at most once, ν(R, A) its\n  probability with A ⊆ D for independent uniform digits, and ε₁ = H2's constant. A sufficient form is EXT-a⁺ (the paper's\n  §4 (1)–(2) for exteriors with one or two prescribed doubled labels). An assignment on EXT′ is running; no outcome.\n  Files: `EX/P15-EXTERIOR.md`, `EX/REFEREE-P15.md`, `EX/C1-CONDITIONAL.md`.",
+  "new": "- **(P15) The exterior with repeated labels (conjecture 1 beyond H1): done conditionally.** *Proved (C1.4, C1.5; written,\n  each refereed once, not in Lean), the referee's sentences:* \"Assuming the open estimate H1, a lemma H2 of this program, and\n  statements of the outside paper's Sections 2–8 and 10 as written (each read line by line once by this program, not\n  machine-checked), the paper's own transfer argument, run with the counts of one or two prescribed doubled labels carried as a\n  state, gives the model count (1 + o(1))·ν for exteriors with one or two repeated labels, and with Theorem P15 this gives\n  conjecture 1 for all sufficiently large b in its family {2^k : k ≥ 3, 4 ∤ k}, with an ineffective threshold. This pattern\n  argument has been checked once, step by step against the paper's proof, and H1 is open, so conjecture 1 is not proved.\"\n  *What remains:* H1, which is P13. An independent second reading of the pattern argument (Theorem J^R and the §8 chain of\n  `EX/P16-EXT.md`), or a Lean formalisation of it, would raise its standing from \"checked once\"; neither changes the\n  dependence on H1. Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 215,
+  "old": "- **(P6) No further congruence.** For every admissible b ≥ b₀ and every root class C of A_b (n ≡ r mod b − 1): an integer\n  weighting w of the labels for which Σ_{digits of n², n³} w(d) is constant modulo some M on C is of the form α + β·d with\n  (b − 1)β ≡ 0. *Proved and verified (BX.6, BX.7), the referee's sentences:* \"For every admissible base b ≥ 7,022 and every\n  root class, the digit histogram of n² and n³ carries no congruence beyond the digit sum mod b − 1 (P6); this rests on a\n  written proof by explicit polynomial templates, refereed once by an agent of this program with independent exact\n  recomputation, and is not formalised in Lean. P6 is verified by computation for every admissible 12 ≤ b ≤ 100 and fails\n  below 12 (the classes are too small); the admissible bases 101 ≤ b ≤ 7,021 (4,152 bases, 29,288 classes) remain open, a\n  finite computation\" (a computation for 3,202 to 7,021 has been run and awaits an independent check; method 2 of the report\n  for 810 to 3,201 fails at 522 or more bases). *Open:* that finite range.",
+  "new": "- **(P6) No further congruence.** For every admissible b and every root class C of A_b (n ≡ r mod b − 1): an integer weighting\n  w of the labels for which Σ_{digits of n², n³} w(d) is constant modulo some M on C is of the form α + β·d with (b − 1)β ≡ 0.\n  *State:* verified by computation for every admissible 12 ≤ b ≤ 100 (BX.6; false below 12, the classes are too small); proved\n  for every admissible b ≥ 7,022 (BX.7; a written proof by explicit polynomial templates, refereed once with independent exact\n  recomputation, not in Lean); certified for every admissible 3,202 ≤ b ≤ 7,021 (BX.8; 2,292 bases, 17,691 root classes, stored\n  certificates checked by a second, independent program, with the written proof); *open* for the admissible bases\n  101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes), a finite computation.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 276,
+  "old": "  - *Route 3 for cubes (EX.10; written, refereed once):*",
+  "new": "  - *The two-sided question for cubes (EX.14), the referee's sentences:* \"after two van der Corput steps the average of the cube\n    box over a common translate is bounded by the Fourier sup of one block of one corner, with every other factor arbitrary, so\n    H1 follows from a comparison (CT) between the box and its common translate that involves no flatness; (CT) is open, and it\n    is false for window functions that are not digit products. Proved on the way: products with at most about L/8 heavy\n    factors in the cube window [L − O(b/log b), 2L + O(b/log b)) and one block of flat factors have average at most e^(−Kb),\n    with arbitrary factors at all square positions and all other cube positions; this covers some terms of the conditional\n    existence theorem but not most of them, so nothing unconditional about existence follows.\" (The non-product statement is\n    proved by the author after the referee's pass, not re-checked.)\n  - *Route 3 for cubes (EX.10; written, refereed once):*",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 75,
+  "old": "**C1.4** (ours; written, refereed once): under H1 and H2, with the outside paper's statements as written, the large-deviation statement H4 for the unused alphabet follows from the paper's §4 (2), so Q₀ = (1 + o(1))·M₀ and the level-one roots with distinct exterior number at most (4/25 + o(1))·M₁; with one further open estimate, EXT′ (an aggregated upper bound for level-one exteriors with one or two repeated labels), conjecture 1 would follow for all sufficiently large b in its pinned family ([`OPEN.md`](OPEN.md) P15). Nothing here is unconditional.",
+  "new": "**C1.4, C1.5** (ours; written, each refereed once, not in Lean): assuming the open estimate H1, a lemma H2 of this program, and statements of the outside paper's Sections 2–8 and 10 as written (each read line by line once here, not machine-checked), the paper's own transfer argument, run with the counts of one or two prescribed doubled labels carried as a state, gives the model count for exteriors with one or two repeated labels, and with it conjecture 1 for all sufficiently large b in its family {2^k : k ≥ 3, 4 ∤ k}, with an ineffective threshold. This pattern argument has been checked once, and H1 is open, so conjecture 1 is not proved ([`OPEN.md`](OPEN.md) P15, P13).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 338,
+  "old": "The route stops at one estimate, EXT′, an aggregated upper\n  count for exteriors with one or two prescribed coincidences (C1.4; H4 and the comparison part EXT-b are proved); with it,\n  conjecture 1 follows on the family (`OPEN.md` P15).",
+  "new": "That gap is closed by running the paper's transfer argument\n  with the counts of the prescribed coincidences as a state (C1.5, conditional on statements of the paper as written); what\n  remains open for conjecture 1 on the family is H1 (`OPEN.md` P15, P13).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EX/P16-EXT.md",
+  "line": 6,
+  "old": "the read-only clone\n`2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md`",
+  "new": "the read-only clone,\n`paper/Conjecture_3.md` of a local clone of `github.com/zeolite311/Nice3-proof`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-P16.md",
+  "line": 5,
+  "old": "the read-only clone `2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md`",
+  "new": "the read-only clone, `paper/Conjecture_3.md` of a local clone of `github.com/zeolite311/Nice3-proof`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q10.md",
+  "line": 415,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ }
+]

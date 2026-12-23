@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 17:53 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 18:28 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -212,15 +212,13 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   matching upper bound. The table it rested on was a model's output and was wrong off the canonical member: no
   member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is
   answered here for odd k (C6B.1, C6B.2, `C6B/`); Lean for it and the even exponents are P8 and P9.
-- **(P6) No further congruence.** For every admissible b ≥ b₀ and every root class C of A_b (n ≡ r mod b − 1): an integer
-  weighting w of the labels for which Σ_{digits of n², n³} w(d) is constant modulo some M on C is of the form α + β·d with
-  (b − 1)β ≡ 0. *Proved and verified (BX.6, BX.7), the referee's sentences:* "For every admissible base b ≥ 7,022 and every
-  root class, the digit histogram of n² and n³ carries no congruence beyond the digit sum mod b − 1 (P6); this rests on a
-  written proof by explicit polynomial templates, refereed once by an agent of this program with independent exact
-  recomputation, and is not formalised in Lean. P6 is verified by computation for every admissible 12 ≤ b ≤ 100 and fails
-  below 12 (the classes are too small); the admissible bases 101 ≤ b ≤ 7,021 (4,152 bases, 29,288 classes) remain open, a
-  finite computation" (a computation for 3,202 to 7,021 has been run and awaits an independent check; method 2 of the report
-  for 810 to 3,201 fails at 522 or more bases). *Open:* that finite range.
+- **(P6) No further congruence.** For every admissible b and every root class C of A_b (n ≡ r mod b − 1): an integer weighting
+  w of the labels for which Σ_{digits of n², n³} w(d) is constant modulo some M on C is of the form α + β·d with (b − 1)β ≡ 0.
+  *State:* verified by computation for every admissible 12 ≤ b ≤ 100 (BX.6; false below 12, the classes are too small); proved
+  for every admissible b ≥ 7,022 (BX.7; a written proof by explicit polynomial templates, refereed once with independent exact
+  recomputation, not in Lean); certified for every admissible 3,202 ≤ b ≤ 7,021 (BX.8; 2,292 bases, 17,691 root classes, stored
+  certificates checked by a second, independent program, with the written proof); *open* for the admissible bases
+  101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes), a finite computation.
 - **(P7) Conjecture 1, rigidity sharp.** In Lean: C1.2 with the cutoffs L − 1 and 2L − 2 for every b ≥ 15 with 5 ∤ b
   (written by the referees of pull request 148, not formalised), and the list of bases where one more digit fails.
 - **(P8) Designed roots in Lean.** Theorems A1 and A2 of `C6B/` (C6B.1, C6B.2: for odd k, explicit roots in base 2^k with
@@ -275,6 +273,14 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     at levels x ≥ 1/4 + s/2 − η, statement W′ of EX.11; the uniform form W(θ) over all classes and levels is false for θ > 1/3,
     and with the known exponents no positional bookkeeping goes past |S| < L/2, EX.11); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the
     core of H1).
+  - *The two-sided question for cubes (EX.14), the referee's sentences:* "after two van der Corput steps the average of the cube
+    box over a common translate is bounded by the Fourier sup of one block of one corner, with every other factor arbitrary, so
+    H1 follows from a comparison (CT) between the box and its common translate that involves no flatness; (CT) is open, and it
+    is false for window functions that are not digit products. Proved on the way: products with at most about L/8 heavy
+    factors in the cube window [L − O(b/log b), 2L + O(b/log b)) and one block of flat factors have average at most e^(−Kb),
+    with arbitrary factors at all square positions and all other cube positions; this covers some terms of the conditional
+    existence theorem but not most of them, so nothing unconditional about existence follows." (The non-product statement is
+    proved by the author after the referee's pass, not re-checked.)
   - *Route 3 for cubes (EX.10; written, refereed once):* after two van der Corput steps the twisted box is a box norm on
     linear boxes, and what remains is a box-local Lemma Q against arbitrary rank-one twists (it implies Lemma Q's estimate
     there; the converse is not shown); the first lemma proposed for this route is false for windows longer than n.
@@ -315,22 +321,16 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   coefficients, cannot pass windows of L/6 (proved); route (3), the occupancy large deviation in the projected core, stops
   unless SC(J) (both parts) is proved; the projection step is not the obstruction (proved); where the route stops is a
   judgement for centred memberships (`W2/P14-COVERAGE.md`).
-- **(P15) The exterior with repeated labels (conjecture 1 beyond H1).** *Proved (C1.4; written, refereed once), the
-  referee's sentences:* "Assume the open estimate H1 and the lemma H2 (checked once, not refereed twice), together with the
-  outside paper's statements §4 (1)–(2), §8 (1), (3a), §10 (1), (1t), (2e), (3e) and §17 (3)–(6) as written (each read line by
-  line once by this program, not machine-checked), and one further open estimate, EXT′, an aggregated upper bound with
-  constants C₁·64/125 + C₂·256/625 < 96/25 for level-one exteriors with one or two repeated labels; then conjecture 1 holds for
-  all sufficiently large b in its pinned family {2^k : k ≥ 3, 4 ∤ k}, with an ineffective threshold. Under the same hypotheses
-  without EXT′, the large-deviation statement H4 for the unused alphabet follows from the paper's §4 (2), so Q₀ = (1 + o(1))·M₀
-  and the level-one roots with distinct exterior number at most (4/25 + o(1))·M₁; nothing here is unconditional, and EXT′ is
-  open." *Open:* **EXT′** (as repaired, `EX/P15-EXTERIOR.md` §1): with 𝒫₂ = {({2a, 2c + 1}, {2a + 1, 2c}) : a ≠ c} and
-  𝒫₁ = {({2a}, {2a + 1, 2c}), ({2c + 1}, {2c, 2a + 1}) : a ≠ c}, there are constants C₁, C₂ ≥ 0 with C₁·64/125 + C₂·256/625 < 96/25
-  such that, for r = 1, 2, limsup_(b→∞, b∈ℬ) LHS_r(b)/Σ_((R,A)∈𝒫_r) ν(R, A) ≤ C_r, where LHS_r(b) := Σ_((R,A)∈𝒫_r)
-  [Pr(X^R ∩ {A ⊆ D}) + Λ_b·Pr(X^R ∩ {A ⊆ D} ∩ {bias(D) > ε₁/8})], n uniform on A_b, D the L + r labels absent from the exterior,
-  X^R the event that each label of R appears exactly twice among the exterior digits and every other at most once, ν(R, A) its
-  probability with A ⊆ D for independent uniform digits, and ε₁ = H2's constant. A sufficient form is EXT-a⁺ (the paper's
-  §4 (1)–(2) for exteriors with one or two prescribed doubled labels). An assignment on EXT′ is running; no outcome.
-  Files: `EX/P15-EXTERIOR.md`, `EX/REFEREE-P15.md`, `EX/C1-CONDITIONAL.md`.
+- **(P15) The exterior with repeated labels (conjecture 1 beyond H1): done conditionally.** *Proved (C1.4, C1.5; written,
+  each refereed once, not in Lean), the referee's sentences:* "Assuming the open estimate H1, a lemma H2 of this program, and
+  statements of the outside paper's Sections 2–8 and 10 as written (each read line by line once by this program, not
+  machine-checked), the paper's own transfer argument, run with the counts of one or two prescribed doubled labels carried as a
+  state, gives the model count (1 + o(1))·ν for exteriors with one or two repeated labels, and with Theorem P15 this gives
+  conjecture 1 for all sufficiently large b in its family {2^k : k ≥ 3, 4 ∤ k}, with an ineffective threshold. This pattern
+  argument has been checked once, step by step against the paper's proof, and H1 is open, so conjecture 1 is not proved."
+  *What remains:* H1, which is P13. An independent second reading of the pattern argument (Theorem J^R and the §8 chain of
+  `EX/P16-EXT.md`), or a Lean formalisation of it, would raise its standing from "checked once"; neither changes the
+  dependence on H1. Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head

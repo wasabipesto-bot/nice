@@ -44,6 +44,6 @@ with open(os.path.join(out, "R6Leaves69.lean"), "w") as f:
             "    simp only [List.mem_cons, List.not_mem_nil, or_false] at hb\n"
             "    rcases hb with " + " | ".join("rfl" for _ in names) + " <;>\n"
             "    simp only [leaves69, List.filter_append, " + ", ".join(f"filter_blk _ _ _ blk_{n}" for n in names) +
-            "] <;> simp only [Prod.mk.injEq, reduceCtorEq, if_true, if_false, List.append_nil, List.nil_append, " + ", ".join(f"cov_{n}" for n in names) + "]\n\n"
+            "] <;> simp [" + ", ".join(f"cov_{n}" for n in names) + "]\n\n"
             "#print axioms cover69\n\nend F12S.R6\n")
 print(len(groups), "proof files")

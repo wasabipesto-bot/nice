@@ -1,0 +1,8 @@
+explore: 30 instances x m=1..4 x {fixed, adaptive}: worst relative error 6.241e-14; exhausted leaves = sparse part: True
+bottom b=3 mu=1 ell=4 (block = window digit 0, h=1, same flat phase at all corners, all else 1, w=1):
+   (r=1,s=-2) |D|=1.000000000000  (r=1,s=-1) |D|=1.000000000000  (r=1,s=+1) |D|=1.000000000000  (r=1,s=+2) |D|=1.000000000000  (r=2,s=-2) |D|=1.000000000000  (r=2,s=-1) |D|=1.000000000000  (r=2,s=+1) |D|=1.000000000000  (r=2,s=+2) |D|=1.000000000000
+bottom b=5 mu=1 ell=4 (block = window digit 0, h=1, same flat phase at all corners, all else 1, w=1):
+   (r=1,s=-2) |D|=0.108155567201  (r=1,s=-1) |D|=0.147090810783  (r=1,s=+1) |D|=0.147090810783  (r=1,s=+2) |D|=0.108155567201  (r=2,s=-2) |D|=0.060477691640  (r=2,s=-1) |D|=0.136252233142  (r=2,s=+1) |D|=0.136252233142  (r=2,s=+2) |D|=0.060477691640
+step3 b=3 h=1 H=3: max|A1^| = 0.577350 (b^(-h/2) = 0.577350); worst E_a|K|^2 / max|A1^|^2 over xi = 1.000000000000
+step3 b=5 h=1 H=5: max|A1^| = 0.447214 (b^(-h/2) = 0.447214); worst E_a|K|^2 / max|A1^|^2 over xi = 1.000000000000
+step3 b=3 h=2 H=9: max|A1^| = 0.487301 (b^(-h/2) = 0.333333); worst E_a|K|^2 / max|A1^|^2 over xi = 0.502601398783

@@ -1,3 +1,5 @@
+refereed once on 2026-12-23 (`EX/REFEREE-Q10.md`); repairs applied 2026-12-23 18:23 UTC
+
 # Q10: the two-sided problem for cubes: the common-translation diagonal, a long-window theorem, and the open remainder
 
 Written 2026-12-23 (started 17:44 UTC, final time in §11) by an agent of this program (assignment Q10), alone. Folder
@@ -10,8 +12,10 @@ below rests on them. Earlier items of the record are cited by file and item.
 ## 0. Verdict
 
 1. **Lemma S3** is stated in §1.2 with all quantifiers. The **exploration identity** is proved (§1.3) [P, V]. It shows:
-   - H1 implies W3, and W3 implies S3 [P].
-   - W3, a hypothesis weaker than H1, can replace H1 in the conditional theorem of `CONDITIONAL.md` (Proposition W) [P].
+   - On A_b, H1 implies W3, and W3 implies S3 [P] (S3 itself also allows intervals and other classes; there it is not a
+     special case of H1).
+   - W3, a hypothesis weaker than H1, can replace H1 in `CONDITIONAL.md` step 3 as written there, the only place H1 is
+     used (Proposition W) [P]. `CONDITIONAL.md` is not edited.
    - S3 is not logically necessary for that chain. It is necessary only for a proof that bounds every term of the
      identity separately [P for that statement].
 2. **Theorem D [P] (§3).** Apply two van der Corput steps to the cubic box and replace the start by a uniform common
@@ -23,19 +27,22 @@ below rests on them. Earlier items of the record are cited by file and item.
    arbitrary: any functions of the lower and upper parts of all four corner words, and any bounded weight of n (the
    square factors). Γ is an explicit collision statistic of three increments; Lemma I gives Γ ≤ 3.4·10⁴·E, with E explicit
    and E → 1 for blocks in the interior of the window.
-   - This is the lead's (44) and (52), re-derived with explicit constants. One gap was repaired: a factor is missing in
-     (46).
+   - This is the lead's (44) and (52), re-derived with explicit constants. My first version claimed a missing factor in
+     the lead's (46); that claim is withdrawn after the referee's pass (§9 item 1): (46) holds, and my Lemma G is a valid
+     but weaker bound. No proved claim is affected.
    - The third increment, the moving cubic defect C(n), is what makes Γ bounded.
    - Theorem D makes the lead's low-conductor model 𝒫, its Proposition 2 diagonal argument, the pruning and (41)
      unnecessary for everything below.
 3. **Proposition S [P] (§5.1). All of H1 follows from the flatness-free comparison (CT_K)**, not only S3:
 
-       |W⁻¹ Σ_(r,s) w_r w_s (𝓑_(r,s) − 𝓓_(r,s))| ≤ e^(−4Kb) b^(−10)/2,
+       |Ω⁻¹ Σ_(r,s) w_r w_s (𝓑_(r,s) − 𝓓_(r,s))| ≤ e^(−4Kb) b^(−10)/2,
 
    for every family of digit functions of modulus ≤ 1. Here 𝓑 is the actual box and 𝓓 its common translate. The flats
    of H1 enter only through Theorem D, on one block, found by pigeonhole.
-4. **Theorem L [P] (§4): the first two-sided theorem for cubes in our record.** Fix K and ε > 0, and let b be a large
-   prime power. Suppose:
+4. **Theorem L [P] (§4): the first theorem for cubes in our record with arbitrary factors on both sides of the middle
+   window** (two-sided only outside the window: inside it at most about L/8 factors may be heavy; this is not two-sided in
+   H1's sense). Fix K and ε > 0, let b be a large prime power, and fix D := ⌈(4K+1)b/ln b⌉ (repair after the referee's
+   pass: my first statement allowed any D ≤ L/10⁴ and fails for ε < 3.2·10⁻⁴). Suppose:
    - the cube digit functions in the window [L − D − 3, 2L + 4D) have total shifted weight ∏W ≤ b^((1/16 − ε)L), that
      is, fewer than about (1/8 − 4ε)L heavy factors and light factors elsewhere;
    - some block of at most L/250 consecutive cube positions inside [1.01L, 1.99L) carries flat factors with
@@ -43,9 +50,15 @@ below rests on them. Earlier items of the record are cited by file and item.
 
    Then |E ∏| ≤ e^(−Kb) for n on I_b or on A_b. This holds with **arbitrary** factors of modulus ≤ 1 at every square
    digit and at every cube digit outside the window, on both sides of the middle band. `Q-CUBES.md` Theorem A and
-   C1–C2 need trivial factors on the gaps.
+   C1–C2 need trivial factors on the gaps. It covers some terms of the conditional existence theorem (dense terms with
+   |I| ≲ (0.105 − 3ε)L, leaves with few unexplored positions) but not the bulk (|I| near L/2); nothing unconditional
+   about existence follows (§4, Coverage; §8).
 5. **What remains (§5):** (CT_K), an open statement. The lead's moment route reduces it to (SB_dig) [P]. Every step of
-   that reduction is proved here: (67), (72), (74), (79) and the deletion lemma (83)–(84). (SB_dig) is open.
+   that reduction is proved here: (67), (72), (74), (79) (with blocks of length in [δL, 2δL]) and the deletion lemma
+   (83)–(84). (SB_dig), quantified over every J, is open; it is at least as strong as (CT_K), not weaker.
+   Also: (CT) is **false** for window functions that are not digit products (𝔉 = indicator of the set of attained window
+   values: 𝓑 ≈ 1, 𝓓 ≤ b^(−5D−3); proved by the author after the referee's pass, not re-checked, §5.1), so a proof of
+   (CT_K) must use the product structure.
 6. **The lower bound (61) [P]** rules out every argument that bounds 𝓑 − 𝓓 through the ℓ² norm of the frequency
    tensor alone, pointwise or averaged over the shifts. It does not rule out ℓ¹ arguments (Theorem L) or arguments
    that keep the product structure (the moment route).
@@ -53,7 +66,8 @@ below rests on them. Earlier items of the record are cited by file and item.
    along cubes. That version is the lead's (60) "for bounded block products", with independent corners and o(1)
    precision. The statement our chain needs, (CT_K), is not shown to imply anything about Rudin–Shapiro. The two
    regimes are not comparable by any reduction known to me [J].
-8. **Steps of the lead that were wrong or had a gap** are listed in §9 (none fatal).
+8. **Steps of the lead that were wrong or had a gap** are listed in §9 (none fatal; my correction of its (46) is
+   withdrawn).
 9. **Tests [V] (§7).** Worst ratios per step:
    - identities: 0 failures, or errors of order 10⁻¹⁵;
    - Theorem D chain: 0.25, 0.998 and 1.000 (equality is attained) per inequality, and 0.098 overall;
@@ -78,13 +92,18 @@ Facts used, all proved in `Q-CUBES.md`:
 - I_b is an interval with |I_b| ≥ b^(L−1)/2, and A_b is a union of classes mod b − 1 inside I_b (§1).
 
 **Differencing parameters, fixed throughout §§2–5.**
-- D is an integer with 8 ≤ D ≤ L/10⁴. The choices made later all have D = Θ(b/ln b), so D = o(L).
+- D is an integer with 8 ≤ D ≤ L/10⁴. The choices made later all have D = Θ(b/ln b), so D = o(L). In this report D
+  always means this differencing parameter; `CONDITIONAL.md`'s label set (also called D there) is written 𝐃 when it
+  occurs. Likewise τ, σ, c* always carry `CONDITIONAL.md`'s meanings (10⁻¹⁷, 10⁻¹⁴, 5·10⁻¹⁸ or H1's constant), the
+  carry fraction of Lemma R is κ_tr, the interval-completion kernel of Theorem D is ϰ(ξ), the shift normaliser is
+  Ω := Σ w_r w_s, the exponential sums of Lemma I are Ξ(j,k,l), H always means b^h, and integer frequencies in §§4–5
+  are ϑ.
 - μ := L − D − 3 (window bottom); ℓ₃ := 2L + 4D (cube top cut); ℓ₂ := L + 4D (square top cut).
 - M₃ := b^(ℓ₃−μ) = b^(L+5D+3) and M₂ := b^(ℓ₂−μ) = b^(5D+3).
 - R := S₀ := b^D.
 - The **cube window** is the set of positions [μ, ℓ₃) of n³; the **square window** is [μ, ℓ₂) of n².
 - Shifts are 1 ≤ r < R and 1 ≤ |s| < S₀, with u := s·b^μ. The corners are h = (h₁, h₂, h₃, h₄) = (0, r, u, r + u).
-- For a function F, F^(c) := F when c ∈ {1, 4} and F^(c) := F̄ (complex conjugate) when c ∈ {2, 3}.
+- For a function 𝔉, 𝔉^(c) := 𝔉 when c ∈ {1, 4} and 𝔉^(c) := 𝔉̄ (complex conjugate) when c ∈ {2, 3}. Window functions are written 𝔉 (cube) and 𝔊 (square); F always means the flatness of a digit function.
 
 ### 1.2 Lemma S3 (the target of the liaison's prompt, with all quantifiers)
 
@@ -103,8 +122,9 @@ Setting:
 
 Then |E_n ∏_j (factor at j)| ≤ e^(−Kb). The full version is wanted with K > 2.53, as in `CONDITIONAL.md` §5.
 
-S3 is the special case of H1 (`CONDITIONAL.md` §2) with 𝒥 = S, provided c* ≤ c. The positions L + i of S satisfy
-.01L ≤ i < .99L because T ⊂ [1.01L, 1.99L) [P, by inspection].
+For n on A_b, S3 is the special case of H1 (`CONDITIONAL.md` §2) with 𝒥 = S, provided c* ≤ c: the positions L + i of S
+satisfy .01L ≤ i < .99L because T ⊂ [1.01L, 1.99L) [P, by inspection]. H1 is stated for A_b only; for intervals and other
+classes S3 is not a special case of H1 (repair after the referee's pass).
 
 ### 1.3 The exploration identity [P; V: `q10/t1_identities.py`, part (E)]
 
@@ -148,7 +168,9 @@ J′ ⊆ J_λ with |J′| ≥ m/2, consider products with:
 W3(ν) asserts |E_(n∈A_b) ∏| ≤ e^(−Kb) for all such products.
 
 **Proposition W [P].** For any rule ν, W3(ν) with K > 2.53, together with H2 and H3, implies the conclusion of the
-conditional theorem of `CONDITIONAL.md` §1.
+conditional theorem of `CONDITIONAL.md` §1. H1 enters `CONDITIONAL.md` only in step 3 (the unprojected dense terms and
+case B of the projected ones); W3(ν) replaces H1 there, in step 3 as written, and nothing else in that file changes
+(`CONDITIONAL.md` itself is not edited). Whether `Q-ROUTES.md` Prop. K (K > 2.3322) carries over to W3 is not claimed.
 
 *Proof.* In `CONDITIONAL.md` step 2 write ∏_(g≤i<L−g) v_ψ(z_i) = Σ_I f_I, and split this sum by the identity of §1.3:
 - the part with |I| < m is the sparse part, handled by step 4 verbatim;
@@ -174,7 +196,7 @@ same as in step 3, so the ledger of `CONDITIONAL.md` §5 is unchanged. □
 **Relations [P].**
 - H1 ⇒ W3(ν) for every ν: a W3 product is an H1 product with 𝒥 = J′, and c* = 5·10⁻¹⁸ ≤ τ/2.
 - If ν starts with the m positions of a strip T (in any order), the leaf "r at each of them" has P_λ = J_λ = T. Hence
-  W3(ν) ⇒ S3 (full) at that strip with S = T.
+  W3(ν) ⇒ S3 (full) at that strip with S = T and λ = c = τ, for n on A_b (W3 is stated on A_b).
 - So any proof that bounds every leaf term separately must prove S3 at T. The converse does not follow, and the chain
   needs only the sum over leaves: S3 is not shown necessary for the chain itself.
 
@@ -185,13 +207,13 @@ By Proposition S (§5.1), H1 itself follows from (CT_K), so W3 and S3 are no lon
 **Lemma R.** Let b ≥ 4, L ≥ 8·10⁴, 8 ≤ D ≤ L/10⁴, θ ∈ ℝ, and let J ⊂ [b^(L−1), b^L) be an interval of N₀ ≥ b^(L−1)/2
 integers. Let Φ(n) = e(θn) ∏_(j<3L) φ_j(d_j(n³)) ∏_(j<2L) ψ_j(d_j(n²)). The factors have modulus 1 outside the two windows
 and modulus ≤ 1 inside them. Put:
-- F(x) := ∏_(0≤i<ℓ₃−μ) φ_(μ+i)(d_i(x)) on ℤ/M₃;
-- G(y) := ∏_(i<ℓ₂−μ) ψ_(μ+i)(d_i(y)) on ℤ/M₂;
+- 𝔉(x) := ∏_(0≤i<ℓ₃−μ) φ_(μ+i)(d_i(x)) on ℤ/M₃;
+- 𝔊(y) := ∏_(i<ℓ₂−μ) ψ_(μ+i)(d_i(y)) on ℤ/M₂;
 - X_c(n) := ⌊(n+h_c)³/b^μ⌋ mod M₃;
-- w_(r,s)(n) := ∏_c G^(c)(⌊(n+h_c)²/b^μ⌋ mod M₂);
+- w_(r,s)(n) := ∏_c 𝔊^(c)(⌊(n+h_c)²/b^μ⌋ mod M₂);
 - J(r,s) := J ∩ (J − r) ∩ (J − u) ∩ (J − r − u);
-- 𝓑_(r,s) := N₀⁻¹ Σ_(n∈J(r,s)) w_(r,s)(n) ∏_c F^(c)(X_c(n));
-- w_r := 1 − r/R, w_s := 1 − |s|/S₀, W := Σ_(r,s) w_r w_s, and 𝓛 := |W⁻¹ Σ_(r,s) w_r w_s 𝓑_(r,s)|.
+- 𝓑_(r,s) := N₀⁻¹ Σ_(n∈J(r,s)) w_(r,s)(n) ∏_c 𝔉^(c)(X_c(n));
+- w_r := 1 − r/R, w_s := 1 − |s|/S₀, Ω := Σ_(r,s) w_r w_s, and 𝓛 := |Ω⁻¹ Σ_(r,s) w_r w_s 𝓑_(r,s)|.
 
 Then
 
@@ -215,7 +237,7 @@ Counting 𝔅:
   ≤ b^(D+4) values of n.
 - Consecutive squares differ by ≥ 2b^(L−1). So each of the ≤ 2b^(L−4D) square windows holds ≤ b^(D+3) values.
 
-Hence |𝔅|/N₀ ≤ (2b^(L−3D+4) + 2b^(L−3D+3))/(b^(L−1)/2) ≤ 6b^(5−3D) =: τ.
+Hence |𝔅|/N₀ ≤ (2b^(L−3D+4) + 2b^(L−3D+3))/(b^(L−1)/2) ≤ 6b^(5−3D) =: κ_tr.
 
 (b) **Exact cancellation below μ.** (n + sb^μ)^k ≡ n^k (mod b^μ) for k = 2, 3, so the unimodular factors at positions
 < μ cancel in z_(n+u) z̄_n.
@@ -228,9 +250,9 @@ The computation:
 - By (b), U(r,s) = Σ_(n∈J(r,s)) z_(n+u) z̄_n = N₀·𝓑_(r,s), the corners n, n+r, n+u, n+r+u entering as F^(1), …, F^(4).
   The twist contributes e(θr)e(−θr) = 1.
 - b^μ S₀ = b^(L−3) ≤ N₀, so |T′_r|² ≤ (2N₀/S₀) B_r.
-- Cauchy–Schwarz over r, with Σ_r w_r = (R−1)/2 and Σ_r w_r B_r ≤ N₀(R−1)/2 + N₀W𝓛, gives
+- Cauchy–Schwarz over r, with Σ_r w_r = (R−1)/2 and Σ_r w_r B_r ≤ N₀(R−1)/2 + N₀Ω𝓛, gives
   (2/N₀) Σ_r w_r |T′_r| ≤ R(2/S₀ + 2𝓛)^(1/2).
-- Since R ≤ N₀: |E_J Φ|² ≤ (2/R)[1 + R(2/S₀ + 2𝓛)^(1/2) + 2Rτ]. This is (R).
+- Since R ≤ N₀: |E_J Φ|² ≤ (2/R)[1 + R(2/S₀ + 2𝓛)^(1/2) + 2Rκ_tr]. This is (R).
 
 The class statement is `Q-FOURFOLD.md` Step 7, verbatim. □
 
@@ -244,13 +266,13 @@ suffices in §5.
 **Theorem D.** The setting:
 - b ≥ 2, integers 0 ≤ μ < ℓ, M := b^(ℓ−μ), nonzero integers r and s, u := sb^μ, and h as in §1.1;
 - I is a set of X consecutive integers;
-- F₁, …, F₄ : ℤ/M → ℂ, and w : I → ℂ with |w| ≤ 1;
+- 𝔉₁, …, 𝔉₄ : ℤ/M → ℂ, and w : I → ℂ with |w| ≤ 1;
 - the **common-translation average** is
 
-      𝓓 := E_(n∈I) w(n) E_(V mod b^ℓ) ∏_c F_c^(c)(⌊((n+h_c)³ + V)/b^μ⌋ mod M);
+      𝓓 := E_(n∈I) w(n) E_(V mod b^ℓ) ∏_c 𝔉_c^(c)(⌊((n+h_c)³ + V)/b^μ⌋ mod M);
 
 - 0 ≤ ϖ and 1 ≤ h with ϖ + h ≤ ℓ − μ; H := b^h and T := b^(ϖ+h);
-- each F_c(x) = L_c(x mod b^ϖ) · A_c(⌊x/b^ϖ⌋ mod H) · U_c(⌊x/(b^ϖ H)⌋), with |L_c| ≤ 1 and |U_c| ≤ 1;
+- each 𝔉_c(x) = L_c(x mod b^ϖ) · A_c(⌊x/b^ϖ⌋ mod H) · U_c(⌊x/(b^ϖ H)⌋), with |L_c| ≤ 1 and |U_c| ≤ 1;
 - E_t|A_c(t)|² ≤ 1 for c = 2, 3, 4, and A₁ arbitrary.
 
 Then
@@ -260,7 +282,7 @@ Then
 where Γ := H³ Σ_(a∈(ℤ/H)³) p(a)². Here p is the law of a(n, z) := (⌊(z + E_c(n))/b^(μ+ϖ)⌋ mod H)_(c=2,3,4), with
 E_c(n) := (n+h_c)³ − n³. The variables n and z are independent and uniform on I and on {0, …, b^(μ+ϖ) − 1}.
 
-**Corollary D [P].** If F₁ is a digit product ∏_i φ_i(d_i(x)) with |φ_i| ≤ 1, then
+**Corollary D [P].** If 𝔉₁ is a digit product ∏_i φ_i(d_i(x)) with |φ_i| ≤ 1, then
 max_ξ |Â₁(ξ)| ≤ ∏_(ϖ≤i<ϖ+h) F(φ_i). Indeed Â₁(ξ) = ∏_(i<h) φ̂_(ϖ+i)(ξb^i/H), because the digits of a uniform t are
 independent. Digit products of modulus ≤ 1 at the other corners satisfy the hypotheses.
 
@@ -283,11 +305,11 @@ So for fixed (n, z, v₁) the integrand is κ(t)·Π(t), where:
 - κ is constant on each of at most four intervals I_1, …, I_4 that partition [0, H), and |κ| ≤ 1.
 
 *Step 2 (completion of the intervals).*
-- 1_I(t) = Σ_ξ 1̂_I(ξ) e(ξt/H), where |1̂_I(ξ)| = |H⁻¹ Σ_(t∈I) e(−ξt/H)| ≤ c*(ξ) := min(1, 1/(2H‖ξ/H‖)), uniformly in the
+- 1_I(t) = Σ_ξ 1̂_I(ξ) e(ξt/H), where |1̂_I(ξ)| = |H⁻¹ Σ_(t∈I) e(−ξt/H)| ≤ ϰ(ξ) := min(1, 1/(2H‖ξ/H‖)), uniformly in the
   endpoints.
-- Σ_ξ c*(ξ) ≤ 1 + Σ_(1≤ξ≤H/2) 1/ξ ≤ 2 + ln H.
-- Hence |E_t κΠ| ≤ 4 Σ_ξ c*(ξ) |K_ξ(a)|, with K_ξ(a) := E_t e(ξt/H) Π(t).
-- Averaging over (n, z, v₁) gives |𝓓| ≤ 4 Σ_ξ c*(ξ) E_(n,z)|K_ξ(a(n,z))|.
+- Σ_ξ ϰ(ξ) ≤ 1 + Σ_(1≤ξ≤H/2) 1/ξ ≤ 2 + ln H.
+- Hence |E_t κΠ| ≤ 4 Σ_ξ ϰ(ξ) |K_ξ(a)|, with K_ξ(a) := E_t e(ξt/H) Π(t).
+- Averaging over (n, z, v₁) gives |𝓓| ≤ 4 Σ_ξ ϰ(ξ) E_(n,z)|K_ξ(a(n,z))|.
 
 *Step 3 (three independent increments; lead 2 (54)).* Expand each function in its normalized discrete Fourier series.
 Then
@@ -300,7 +322,7 @@ Then
 *Step 4 (Cauchy–Schwarz against the law).* E|K_ξ(a)| = Σ_a p(a)|K_ξ(a)| ≤ (Σp²)^(1/2)(Σ_a |K_ξ|²)^(1/2), which equals
 Γ^(1/2)(E_a|K_ξ|²)^(1/2). Steps 2–4 give (D). □
 
-### 3.3 Lemma I: the collision statistic Γ is bounded in the interior (lead 2 (44)–(51), repaired) [P]
+### 3.3 Lemma I: the collision statistic Γ is bounded in the interior (lead 2 (44)–(51), re-derived; Lemma G is a valid bound weaker than the lead's (46)) [P]
 
 Torus coordinates (with b^(μ+ϖ)H = b^μ T):
 - Y(n) := E₂(n)/(b^μ T) = (3rn² + 3r²n + r³)/(b^μ T);
@@ -309,22 +331,22 @@ Torus coordinates (with b^(μ+ϖ)H = b^μ T):
 
 Then E₄/(b^μ T) = Y + Z + C.
 
-Put W(j,k,l) := E_(n∈I) e(jY(n) + kZ(n) + lC(n)), and let N_F + 1 := ⌊H/12⌋.
+Put Ξ(j,k,l) := E_(n∈I) e(jY(n) + kZ(n) + lC(n)), and let N_F + 1 := ⌊H/12⌋.
 
-**Lemma I.** Let b be a prime power and H ≥ 156. Then Γ ≤ (13π²/4)³ · Σ_(|j|,|k|,|l|≤N_F) |W(j,k,l)|². Moreover:
+**Lemma I.** Let b be a prime power and H ≥ 156. Then Γ ≤ (13π²/4)³ · Σ_(|j|,|k|,|l|≤N_F) |Ξ(j,k,l)|². Moreover:
 
-(W0) If j = k = 0 ≠ l and 12N_F|r||s| < T, then |W| ≤ T/(12X|l|).
+(W0) If j = k = 0 ≠ l and 12N_F|r||s| < T, then |Ξ| ≤ T/(12X|l|).
 
-(W1) If j = 0 ≠ k, let q_k := T/gcd(T, 3ks). Then |W|² ≤ 5(1 + ln q_k)(2/q_k + 1/X + q_k/X²).
+(W1) If j = 0 ≠ k, let q_k := T/gcd(T, 3ks). Then |Ξ|² ≤ 5(1 + ln q_k)(2/q_k + 1/X + q_k/X²).
 
 (W2) If j ≠ 0, let α₀ := 3jr/(b^μ T), let a/q be the reduced form of 3ks/T (q = 1 when k = 0), and let ρ := 2|α₀|X. Then
 
-    |W| ≤ X⁻¹ (4qρ + 1) √(2/q) (12 + 2.26|α₀|^(−1/2) + 5.1 q(1 + ln q)).                   (Lemma G)
+    |Ξ| ≤ X⁻¹ (4qρ + 1) √(2/q) (12 + 2.26|α₀|^(−1/2) + 5.1 q(1 + ln q)).                   (Lemma G)
 
 (E) Suppose further that I ⊂ [b^(L−1), b^L) with X ≥ b^(L−2), that 1 ≤ |r|, |s| < b^D, μ = L − D − 3, H² b^(2D) ≤ T, and
 HT ≤ N. Then
 
-    Σ_(|j|,|k|,|l|≤N_F) |W|² ≤ 1 + 10⁶ L² (log₂ b)² b^(4D+8) (H²/T + HT/N + H⁴/N) =: E.
+    Σ_(|j|,|k|,|l|≤N_F) |Ξ|² ≤ 1 + 10⁶ L² (log₂ b)² b^(4D+8) (H²/T + HT/N + H⁴/N) =: E.
 
 *Proof.*
 
@@ -337,12 +359,12 @@ Applied to E₂, E₃, E₄ this gives ‖ΔY‖ < 2/H, ‖ΔZ‖ < 2/H and ‖�
 **Fejér majorant.** Let K_N(x) = Σ_(|j|≤N)(1 − |j|/(N+1)) e(jx) = (N+1)⁻¹ (sin π(N+1)x / sin πx)² ≥ 0.
 - K_N(x) ≥ 4(N+1)/π² when ‖x‖ ≤ 1/(2(N+1)).
 - 6/H ≤ 1/(2(N_F+1)).
-- So Σp² ≤ (π²/(4(N_F+1)))³ E_(n,n′) K(ΔY) K(ΔZ) K(ΔC). The right side is a weighted sum of |W(j,k,l)|² with weights in
+- So Σp² ≤ (π²/(4(N_F+1)))³ E_(n,n′) K(ΔY) K(ΔZ) K(ΔC). The right side is a weighted sum of |Ξ(j,k,l)|² with weights in
   [0, 1].
 - H/(N_F+1) ≤ 13 for H ≥ 156.
 
 **The cases.**
-- (W0): the phase is linear with frequency 6lrs/T, and |6lrs| < T/2. So |W| ≤ 1/(2X‖6lrs/T‖) ≤ T/(12X|l|).
+- (W0): the phase is linear with frequency 6lrs/T, and |6lrs| < T/2. So |Ξ| ≤ 1/(2X‖6lrs/T‖) ≤ T/(12X|l|).
 - (W1): this is `Q-CUBES.md` Lemma 4, with q₂ ≥ q_k/2.
 - (W2), Lemma G, proof:
   - Complete Gauss sum: e(an²/q) = Σ_(m mod q) c_m e(mn/q) with c_m = q⁻¹ Σ_x e((ax² − mx)/q). Then |q c_m|² =
@@ -358,7 +380,7 @@ Applied to E₂, E₃, E₄ this gives ‖ΔY‖ < 2/H, ‖ΔZ‖ < 2/H and ‖�
   - Summing over the modes and the P pieces gives Lemma G.
 - (E): square Lemma G, using (Σ₆ x)² ≤ 6Σx²:
 
-      |W|² ≤ 1728/(qX²) + 61.4/(q|α₀|X²) + 312q(1+ln q)²/X² + 110592 qα₀² + 3925 q|α₀| + 19968 q³α₀²(1+ln q)².
+      |Ξ|² ≤ 1728/(qX²) + 61.4/(q|α₀|X²) + 312q(1+ln q)²/X² + 110592 qα₀² + 3925 q|α₀| + 19968 q³α₀²(1+ln q)².
 
   Then sum over |j|, |k|, |l| ≤ N_F ≤ H/12, using:
   - q_k ≤ T;
@@ -384,16 +406,21 @@ fixed γ > 0, with D = o(L). Then E = 1 + O(L²(log b)² b^(4D+8−γL)) → 1, 
 For the blocks used below, γ = 0.001 (§4).
 
 **The role of the defect [P, from the proof].**
-- If C ≡ const mod 1 (no defect), then lΔC ≡ 0 for all l, the l-sum in E has 2N_F + 1 terms of size |W(j,k,0)|², and
+- If C ≡ const mod 1 (no defect), then lΔC ≡ 0 for all l, the l-sum in E has 2N_F + 1 terms of size |Ξ(j,k,0)|², and
   E ≥ 2N_F + 1 ≍ H: the bound fails.
-- This happens exactly when T | 6rs. At such bottom blocks the box is a genuine linear box (t, t+a, t+b, t+a+b), on
-  which quadratic phases cancel exactly. This is the computation `t3` at b = 3, ϖ = 0 below: |𝓓| = 1 with a flat block.
-- Condition (W0), T > 12N_F|rs|, is what excludes this.
+- The defect is constant mod 1 exactly when T | 6rs. The observed failure is more degenerate than that (the referee's
+  description, which I checked and adopt) [P]: at b = 3, ϖ = 0 (T = H = 3) and μ ≥ 1,
+  - E₃/b^μ = 3sn² + 3s²b^μ n + s³b^(2μ) ≡ 0 (mod 3), so a₃ ≡ 0: corner 3 reads the same block digit as corner 1;
+  - E₄ − E₂ − E₃ = 3b^μ s(2rn + r(r+u)) ≡ 0 (mod 3b^μ), so a₄ ≡ a₂: corner 4 reads the same block digit as corner 2;
+  - so with the same unimodular block function A at the four corners, Π(t) = |A(t)|²|A(t + a₂)|² = 1, and |𝓓| = 1 for
+    any flat A. Both the Z-increment and the defect C degenerate here, not only C (T = 3 divides 3s and 6rs). This is
+    the computation `t3` at b = 3, ϖ = 0 below (|𝓓| = 1.000000; reproduced by the referee for all 8 shift pairs).
+- Condition (W0), T > 12N_F|rs|, together with H²b^(2D) ≤ T, excludes this.
 
-## 4. Theorem L: long windows with free factors on both sides [P]
+## 4. Theorem L: long windows with free factors on both sides of the window [P]
 
 **Theorem L.** Fix K > 0 and ε ∈ (0, 1/16). There is b₀(K, ε) such that the following holds for every prime power
-b ≥ b₀, with L = ⌈b/5⌉, any D with (4K+1)b/ln b ≤ D ≤ L/10⁴, and μ, ℓ₃, ℓ₂ as in §1.1. Let n be uniform on an
+b ≥ b₀, with L = ⌈b/5⌉, **D := ⌈(4K+1)b/ln b⌉**, and μ, ℓ₃, ℓ₂ as in §1.1. Let n be uniform on an
 interval J ⊂ [b^(L−1), b^L) with |J| ≥ b^(L−1)/2, or on a class mod b − 1 inside J; this includes I_b and A_b. Let φ_j
 (j < 3L) and ψ_j (j < 2L) be cube and square digit functions with modulus ≤ 1. Assume:
 
@@ -404,6 +431,12 @@ interval J ⊂ [b^(L−1), b^L) with |J| ≥ b^(L−1)/2, or on a class mod b �
 
 Then |E_n ∏_j φ_j(d_j(n³)) ∏_j ψ_j(d_j(n²))| ≤ e^(−Kb).
 
+*Repair after the referee's pass.* My first statement allowed any D with (4K+1)b/ln b ≤ D ≤ L/10⁴. The proof needs the
+O(D) terms of (S4) (10D from the square ℓ¹ mass and 5D/4 from the Weyl bound, 11.25D in all) to be o(εL); with D up to
+L/10⁴ they reach 0.0011L, and the statement fails for ε < 3.2·10⁻⁴. With D := ⌈(4K+1)b/ln b⌉ = O(b/ln b) = o(L) they are
+o(L). D is then the smallest allowed value, so the window is smallest and hypothesis (i) is weakest. (An alternative
+repair, not used: any D with (4K+1)b/ln b ≤ D ≤ εL/100.)
+
 **In words [P, arithmetic from Lemma 2 of `Q-CUBES.md`].** Condition (i) holds if the window contains at most
 (1/8 − 4ε)L heavy factors (W ≤ (4 + ln b)√b) and every other window factor has W ≤ b^(ε/2); trivial factors have
 W(1) ≤ 4 + ln b. Condition (ii) holds for quadratic phases on at least (10K + o(1))b/ln b positions of one block of
@@ -413,11 +446,11 @@ length ≤ L/250. Nothing is assumed about:
 
 *Proof.* First reduce to unimodular factors outside the windows by R0 of `Q-SQUARES.md` (the average is affine in each
 factor value). Apply Lemma R on each class. It suffices to show:
-- |W⁻¹ Σ w_r w_s (𝓑 − 𝓓)| ≤ e^(−4Kb) b^(−10)/2;
-- W⁻¹ Σ w_r w_s |𝓓| ≤ e^(−4Kb) b^(−10)/2.
+- |Ω⁻¹ Σ w_r w_s (𝓑 − 𝓓)| ≤ e^(−4Kb) b^(−10)/2;
+- Ω⁻¹ Σ w_r w_s |𝓓| ≤ e^(−4Kb) b^(−10)/2.
 
 Then 𝓛 ≤ e^(−4Kb)b^(−10), and with b^(−D) ≤ e^(−(4K+1)b), (R) gives |E_J Φ| ≤ 2.3e^(−Kb)b^(−2.5) and the class average
-≤ e^(−Kb). Here 𝓓_(r,s) := N₀⁻¹ Σ_(n∈J(r,s)) w_(r,s)(n) E_V ∏ F^(c)(…), as in Theorem D with weight w_(r,s).
+≤ e^(−Kb). Here 𝓓_(r,s) := N₀⁻¹ Σ_(n∈J(r,s)) w_(r,s)(n) E_V ∏ 𝔉^(c)(…), as in Theorem D with weight w_(r,s).
 
 *The diagonal.*
 - |J(r,s)| ≥ N₀ − 2b^(L−3) ≥ b^(L−1)/4.
@@ -427,14 +460,14 @@ Then 𝓛 ≤ e^(−4Kb)b^(−10), and with b^(−D) ≤ e^(−(4K+1)b), (R) giv
   - H²/T ≤ b^(−0.006L);
   - HT/N ≤ b^(−0.001L+D+3);
   - H⁴/N ≤ b^(−0.98L).
-- So E − 1 ≤ 3·10⁶ L²(log₂ b)² b^(5D+11−0.001L) → 0, because 5D ≤ 0.0005L.
+- So E − 1 ≤ 3·10⁶ L²(log₂ b)² b^(5D+11−0.001L) → 0, because D = O(b/ln b) = o(L).
 - If H < 156, enlarge B by neighbouring positions (all inside [1.01L, 1.995L)) until H ≥ 156; this only lowers
   ∏F. For b ≥ 156, h = 1 already suffices.
 - Corollary D and Lemma I give |𝓓_(r,s)| ≤ 740(2 + h ln b)(1 + o(1)) e^(−5Kb) ≤ e^(−4Kb)b^(−10)/2.
 
 *The rest, 𝓑 − 𝓓 (smoothing, then cubic Weyl × ℓ¹).*
 
-Let f(x) := F(⌊M₃x⌋) on ℝ/ℤ and let K_A be the Fejér kernel (≥ 0, mass 1). Put f* := K_A ∗ f with A := M₃b^(4D),
+Let f(x) := 𝔉(⌊M₃x⌋) on ℝ/ℤ and let K_A be the Fejér kernel (≥ 0, mass 1). Put f* := K_A ∗ f with A := M₃b^(4D),
 and smooth the square window function in the same way with A₂ := M₂b^(4D).
 
 (S1) **Away from cell edges.** If x is at distance ≥ η := b^(−2D)/M₃ from M₃⁻¹ℤ, then
@@ -461,26 +494,57 @@ is ≤ 2(12b^(−2D) + 7b^(−μ/3)). For squares it is ≤ 2(16b^(−2D) + 9b^(
   |∏a − ∏a′| ≤ Σ|a − a′|; per factor E|f − f*| ≤ b^(−2D) + 2·Pr(near an edge).
 - For 𝓓 the translate is uniform: ∫|f − f*| ≤ b^(−2D) + 2·2ηM₃ = 5b^(−2D), plus the same square term.
 
-(S4) **Off-diagonal.** Write f* = Σ_(|H|≤A) g(H) e(Hx), with g(H) = F̂(H mod M₃) · (1 − e(−H/M₃))/(2πiH/M₃) ·
-(1 − |H|/(A+1)).
-- By `Q-CUBES.md` Lemma 1 (ii) and the fibre sum Σ_(|t|≤A/M₃+1) min(1, 1/(π|t + h/M₃|)) ≤ 3 + 4D ln b:
+(S4) **Off-diagonal.** Write f* = Σ_(|ϑ|≤A) g(ϑ) e(ϑx), with g(ϑ) = 𝔉̂(ϑ mod M₃) · (1 − e(−ϑ/M₃))/(2πiϑ/M₃) ·
+(1 − |ϑ|/(A+1)).
+- By `Q-CUBES.md` Lemma 1 (ii) and the fibre sum Σ_(|t|≤A/M₃+1) min(1, 1/(π|t + ϑ₀/M₃|)) ≤ 3 + 4D ln b:
   Σ|g| ≤ (3 + 4D ln b) ∏_(window) W(φ_j).
 - Similarly, the square window has Σ|g₂| ≤ (3 + 4D ln b)((4 + ln b)√b)^(5D+3).
-- 𝓑* − 𝓓* is the sum over the frequency tuples with a := H₁ − H₂ − H₃ + H₄ ≠ 0, taken in the signed convention of the
+- 𝓑* − 𝓓* is the sum over the frequency tuples with a := ϑ₁ − ϑ₂ − ϑ₃ + ϑ₄ ≠ 0, taken in the signed convention of the
   four corners (`t1` (5) checks the phase algebra). Each term is a cubic exponential sum over n ∈ J(r,s) with leading
   coefficient a/b^(ℓ₃).
 - Since 0 < |a| ≤ 4A, the reduced denominator is q ∈ [b^(L−5D−3)/4, b^(2L+4D)].
 - `Q-CUBES.md` Lemmas 3 and 5 (cubic Weyl with the divisor bound), with X ≥ b^(L−1)/4, give a bound of
   (800C(ε)(1 + 3L ln b))^(1/4) b^(εL/2) b^((−L+5D+3)/4) per term.
-- So |𝓑* − 𝓓*| ≤ (3 + 4D ln b)⁸ b^(4(1/16−ε)L) b^(10D+o(D)) b^(−L/4+εL/2+O(D)+o(L)) = b^(−3.5εL+O(D)+o(L)).
+- So |𝓑* − 𝓓*| ≤ (3 + 4D ln b)⁸ b^(4(1/16−ε)L) b^(10D+o(D)) b^(−L/4+εL/2+5D/4+o(L)) = b^(−3.5εL+11.25D+o(L)).
 
-Altogether, |𝓑_(r,s) − 𝓓_(r,s)| ≤ 2·10³b^(−2D) + b^(−3.5εL+O(D)+o(L)) ≤ e^(−4Kb)b^(−10)/2 for b ≥ b₀(K, ε). □
+Altogether, |𝓑_(r,s) − 𝓓_(r,s)| ≤ 2·10³b^(−2D) + b^(−3.5εL+11.25D+o(L)) ≤ e^(−4Kb)b^(−10)/2 for b ≥ b₀(K, ε). □
+
+*Re-check of the proof under the restated hypothesis, line by line [P].*
+- Lemma R needs 8 ≤ D ≤ L/10⁴: true for b ≥ b₀, since D = (4K+1+o(1))b/ln b and L ≥ b/5.
+- b^(−D) ≤ e^(−(4K+1)b): from D ≥ (4K+1)b/ln b.
+- Diagonal: H²b^(2D) ≤ T and HT ≤ N hold for B ⊂ [1.01L, 1.995L) with h ≤ L/250, since 0.006L ≥ D + 3 for large b;
+  E − 1 ≤ 3·10⁶L²(log₂ b)²b^(5D+11−0.001L) → 0 because 5D = o(L); then |𝓓_(r,s)| ≤ e^(−4Kb)b^(−10)/2.
+- Smoothing: 10³b^(−2D) ≤ 10³e^(−(8K+2)b) ≤ e^(−4Kb)b^(−10)/4 for large b; the b^(−μ/3), b^(−μ/2) terms are smaller
+  since μ = L − D − 3 ≥ L/2.
+- Off-diagonal: the exponent −3.5εL + 11.25D + o(L) ≤ −3εL for b ≥ b₀(K, ε), and b^(−3εL) ≤ e^(−4Kb)b^(−10)/4 since
+  3εL ln b ≥ (3ε/5)b ln b ≫ 4Kb.
+- Lemma R then gives the bound per interval and per class, as stated. Nothing else in the proof depends on D.
 
 **What Theorem L covers, and what it does not [P].**
 - It covers every configuration with fewer than about L/8 heavy window factors and a flat block. The factors at all
-  square positions, and at all cube positions outside [L − D − 3, 2L + 4D), are completely arbitrary.
+  square positions, and at all cube positions outside [L − D − 3, 2L + 4D), are completely arbitrary. It is two-sided
+  only in that sense (free factors on both sides of the window); it is not two-sided in H1's sense.
 - It does not cover configurations with Θ(L) heavy window factors beyond L/8. Those are exactly S3 and the short
   windows of W3.
+
+**Coverage of the terms of the existence proof (the referee's count, §5 of `EX/REFEREE-Q10.md`, which I checked) [P,
+arithmetic; J where marked].** In `CONDITIONAL.md` steps 3–4 a dense term f_I has these window factors:
+- r/2 at I (flat, W up to (4 + ln b)√b/2);
+- s at the other middle positions (W ≤ b^(σ/4));
+- v_ψ = 1_𝐃 e(ψ) at the two g-ends: about 0.02L positions, heavy for general ψ;
+- inclusion–exclusion indicators 1_S at the exterior window positions [L − D − 3, L) ∪ [2L, 2L + 4D): O(D) heavy ones.
+
+So hypothesis (i) holds when |I| ≤ (1/8 − 3ε)L − 0.02L − O(D) ≈ (0.105 − 3ε)L, uniformly in ψ and 𝐃. Hypothesis (ii)
+needs ≥ 20Kb/ln ln b flats of F ≤ η_b in one block; pigeonhole gives ≥ τL/246, enough once ln ln b ≥ 2.5·10²¹K
+(astronomical, of the same kind as `CONDITIONAL.md` §5). Hence Theorem L bounds:
+- every dense f_I with τL ≤ |I| ≲ (0.105 − 3ε)L;
+- in the exploration form, every leaf with ≲ (0.105 − τ − 3ε)L unexplored positions (my first version wrote
+  (1/8 − 4ε − τ)L, omitting the 0.02L ends and the O(D) exterior; repaired).
+
+`Q-CUBES.md` C1/C2 cover none of these terms: every term carries 1_S at all exterior positions, so their gaps are never
+trivial. Theorem L does not cover the bulk of the terms (|I| near L/2) or the leaves with short explored windows. So the
+open hypothesis shrinks only to "H1 (or W3) for those terms" [J: a real but small step], and **nothing unconditional
+about existence follows**.
 - It does not answer the single-flat question of `Q-CUBES.md` O2. Lemma R loses a fourth root, so one flat digit
   (|𝓓| ≲ b^(−1/2+o(1))) gives at best b^(−1/8+o(1)).
 
@@ -492,7 +556,7 @@ Altogether, |𝓑_(r,s) − 𝓓_(r,s)| ≤ 2·10³b^(−2D) + b^(−3.5εL+O(D)
 every prime power b ≥ b₀ and every interval J ⊂ [b^(L−1), b^L) with |J| ≥ b^(L−1)/2. For every family of window digit
 functions φ_j (μ ≤ j < ℓ₃) and ψ_j (μ ≤ j < ℓ₂) of modulus ≤ 1, with 𝓑, 𝓓 as in §§2–4,
 
-    |W⁻¹ Σ_(1≤r<R, 1≤|s|<S₀) w_r w_s (𝓑_(r,s) − 𝓓_(r,s))| ≤ e^(−4Kb) b^(−10)/2.
+    |Ω⁻¹ Σ_(1≤r<R, 1≤|s|<S₀) w_r w_s (𝓑_(r,s) − 𝓓_(r,s))| ≤ e^(−4Kb) b^(−10)/2.
 
 (CT_K) involves no flatness at all. The pointwise version (|𝓑_(r,s) − 𝓓_(r,s)| ≤ … for each (r,s)) is stronger and
 also suffices. The lead's (60) is the pointwise version for block products with four independent corners, at precision
@@ -511,6 +575,30 @@ theorem. It also implies Lemma S3 (full) and W3(ν) for every ν.
 So the whole two-sided difficulty for cubes is the flatness-free comparison (CT). The flats are used once, inside
 Theorem D.
 
+**(CT) fails for window functions that are not digit products.** The remark is the referee's (`EX/REFEREE-Q10.md` §4,
+labelled there [J, with a sketch] using random signs off the image). The following deterministic version I proved after
+the referee's pass; it is **not re-checked** by anyone.
+
+*Claim.* Let V₀ := {⌊m³/b^μ⌋ mod M₃ : m ∈ J}, the window values attained on J, and take as window function at all four
+corners 𝔉 := 1_(V₀), which is real, bounded by 1 and not a digit product. Take square weight 𝔊 ≡ 1. Then for every
+(r, s):
+
+    𝓑_(r,s) = |J(r,s)|/N₀ ≥ 1 − 4/b²   and   0 ≤ 𝓓_(r,s) ≤ |V₀|/M₃ ≤ b^(−5D−3).
+
+So |Ω⁻¹Σ w_r w_s(𝓑 − 𝓓)| ≥ 1 − 4/b² − b^(−5D−3), far above the target of (CT_K).
+
+*Proof.*
+- For n ∈ J(r,s) all four corners n + h_c lie in J, so every X_c(n) ∈ V₀ and the product is 1. Then 𝓑_(r,s) =
+  |J(r,s)|/N₀ ≥ (N₀ − 2b^(L−3))/N₀ ≥ 1 − 4/b², using N₀ ≥ b^(L−1)/2.
+- In 𝓓, by Step 1 of §3.2, corner 1 reads v + ⌊z₀/b^μ⌋ = v (z₀ < b^μ), with v uniform mod M₃. The product of four
+  indicators is ≤ 1_(V₀)(v), and it is ≥ 0. So 0 ≤ 𝓓_(r,s) ≤ (|J(r,s)|/N₀)·|V₀|/M₃, with |V₀| ≤ |J| ≤ b^L and
+  M₃ = b^(L+5D+3). □
+
+So any proof of (CT_K) must use the digit-product form of the window functions; (61) alone does not say this. The
+referee's random-sign version (`Q-DEGREE-LOWERING.md` Lemma 5: g = 1 on V₀, random signs elsewhere) shows more: the
+failure persists for window functions with a small Fourier sup, so no flatness hypothesis on 𝔉 rescues (CT) without the
+product structure [J, the referee's sketch; not written out here].
+
 ### 5.2 The lead's moment route to (CT) (lead 3 §§1–4), checked [P]
 
 **(67) Telescoping [P; V: `t1`, b = 3 with L = 3, D = 1 and b = 2 with L = 4, D = 2; defect ≤ 7.4·10⁻¹⁵].** For
@@ -523,11 +611,11 @@ The second item holds because 1[b | V] = b⁻¹ Σ_(a mod b) e(aV/b), and V cond
 b^(ℓ−k−1)).
 
 **(72), (74) [P; V: `q10/t4_deletion.py`, six random row spaces, sup|P| found inside [Z^(1/2m), N_m^(1/2m) Z^(1/2m)] every
-time].** Let rows ω be distributed by some law, with coordinates Y_j(ω) ∈ [H_j], χ(ω) unimodular, and
+time].** Let rows ω be distributed by some law, with coordinates Y_j(ω) ∈ [𝔥_j], χ(ω) unimodular, and
 P(z) := E χ(ω) ∏_j z_(j,Y_j(ω)) for z in a torus. Then:
 - Z_m := ∫|P|^(2m) dz = E[bal · ∏_i χ(ω_i)^(ε_i)], where bal is the event that the first m and the last m of 2m
   independent rows have equal histograms in every coordinate;
-- Z_m^(1/2m) ≤ sup_(|z|≤1) |P| ≤ N_m^(1/2m) Z_m^(1/2m), with N_m := ∏_j C(H_j + m − 1, m).
+- Z_m^(1/2m) ≤ sup_(|z|≤1) |P| ≤ N_m^(1/2m) Z_m^(1/2m), with N_m := ∏_j C(𝔥_j + m − 1, m).
 
 The first holds by orthogonality of the z_(j,x). For the second: P^m has at most N_m monomials, so
 |P^m| ≤ N_m^(1/2)(Σ|coeff|²)^(1/2) = N_m^(1/2) Z_m^(1/2).
@@ -555,25 +643,35 @@ For the second form, put x := 2em√p*/Z_m^(1/2m). If x ≤ 1/4, the sum is ≤ 
 
 [V: `t4`, (84) holds in all six cases, but the right side exceeds 1 in every case: vacuous at computable sizes.]
 
-**(79) Rare neighbours [P].** Fix δ ∈ (0, 1/100) and a partition of the cube window into blocks of length ≤ 2δL. Call
+**(79) Rare neighbours [P].** Fix δ ∈ (0, 1/100) and a partition of the cube window into consecutive blocks of length
+in [δL, 2δL] (repair after the referee's pass: the count of collections below needs the lower bound δL; with blocks of
+arbitrary length the count is ≤ 2^(L+5D+3), which also suffices asymptotically). Call
 two rows neighbours if, in some corner, their words agree on whole blocks of total length ≥ 5δL. Then
 p* ≤ 4·2^(1/δ+1)(b^(−5δL) + b^(−L/4+o(L))).
 
 *Proof.* Take a sub-collection of length g ∈ [5δL, 7δL] (7δ < 1/4).
 - The indicator of the prescribed digits, as a function of m = (n + h_c)³ + b^kV mod b^(ℓ₃), has mean b^(−g).
-- Its Fourier coefficients vanish at the h with 1 < q_h | b^μ (`Q-CUBES.md` Lemma 1 (iv)), and its ℓ¹ mass is
+- Its Fourier coefficients vanish at the frequencies ϑ with 1 < q_ϑ | b^μ (`Q-CUBES.md` Lemma 1 (iv)), and its ℓ¹ mass is
   ≤ (3 + μ ln b)(4 + ln b)^(L+5D+3) = b^(o(L)) (Lemma 1 (ii)–(iii)).
-- Every remaining frequency has q_h > b^μ, so `Q-CUBES.md` Lemma 3 gives b^(−L/4+o(L)), uniformly in (r, s, V).
+- Every remaining frequency has q_ϑ > b^μ, so `Q-CUBES.md` Lemma 3 gives b^(−L/4+o(L)), uniformly in (r, s, V).
 - There are at most 4 corners and 2^(1/δ+1) collections. □
 
-**(SB_dig) [open; the lead's (SB) in its digit form].** Fix δ ∈ (0, 1/100), C ≥ 3 and η > 0.
+**(SB_dig) [open; the lead's (SB) in its digit form].** Fix δ ∈ (0, 1/100), C ≥ 3 and η > 0. The statement is
+quantified over **every** interval J ⊂ [b^(L−1), b^L) with |J| ≥ b^(L−1)/2 (repair after the referee's pass: the row law
+depends on J, and (CT_K) is quantified over J).
 - Rows are ω = (r, s, n, V): (r, s) with probability ∝ w_r w_s |J(r,s)|, n uniform on J(r,s), and V uniform mod
   b^(ℓ₃−k).
 - The coordinates are the digits of ⌊((n+h_c)³ + b^kV)/b^μ⌋ at the window positions and of ⌊(n+h_c)²/b^μ⌋ at the
   square window positions, for c = 1, …, 4.
 - m := ⌈Cb⌉. The event 𝓔 requires bal in every digit coordinate and no neighbouring pair in the sense of (79).
 
-The assertion: for b ≥ b₀ and all 0 ≤ k < ℓ₃ and 1 ≤ a < b, |E[1_𝓔 e((a/b) Σ_i ε_i V_i)]| ≤ b^(−2mηD).
+The assertion: for b ≥ b₀, every such J, all 0 ≤ k < ℓ₃ and 1 ≤ a < b, |E[1_𝓔 e((a/b) Σ_i ε_i V_i)]| ≤ b^(−2mηD).
+
+**Strength.** (SB_dig) implies (CT_K) (Proposition SB), so as a hypothesis it is **at least as strong** as (CT_K), not
+weaker: it bounds each of the ≤ b³ telescoping terms separately, at the 2m-th moment, on the deleted balanced event. The
+referee also observes [P, his §6; I checked it]: for μ ≤ k < ℓ₃, corner 1's digit at position k of n³ + b^kV is
+(d_k(n³) + V) mod b with no carry in, so on the balanced event e((a/b)Σε_iV_i) = e(−(a/b)Σε_i d_k(n_i³)); for these k the
+V-twist is a digit twist of the base points' cubes.
 
 **Proposition SB [P].** If (SB_dig)(δ, C, η) holds with D := ⌈(4K+2)b/(η ln b)⌉ and D ≤ L/10⁴, then (CT_K) holds.
 
@@ -594,12 +692,12 @@ common translations x ↦ x + t(1,1,1,1), and ρ := ν − ν̄.
 - Averaging over the translation group is an orthogonal projection, so ‖ρ‖₂² = ‖ν‖₂² − ‖ν̄‖₂².
 - ‖ν‖₂² ≥ 1/X, since the support has ≤ X points.
 - ‖ν̄‖₂² ≤ ‖ν̄‖_∞ ≤ 1/M₃, since every orbit has M₃ points.
-- Parseval: Σ_H |ρ̂(H)|² ≥ M₃⁴(1/X − 1/M₃) ≥ M₃⁴/(2N).
+- Parseval: Σ_ϑ |ρ̂(ϑ)|² ≥ M₃⁴(1/X − 1/M₃) ≥ M₃⁴/(2N).
 
-𝓑 − 𝓓 (without the square weight) is Σ_H G(H) ρ̂(−H), where G is the tensor of the four normalized window transforms
+𝓑 − 𝓓 (without the square weight) is Σ_ϑ G(ϑ) ρ̂(−ϑ), where G is the tensor of the four normalized window transforms
 and ‖G‖₂ ≤ 1. Hence:
 - for one (r,s), sup over ‖G‖₂ ≤ 1 of |Σ G ρ̂| = ‖ρ̂‖₂ ≥ M₃²(2N)^(−1/2) = b^(3L/2+10D+6)/√2;
-- for the operator from ℓ²(frequencies) to L² of the shift law w_r w_s/W, with W ≤ b^(2D), the norm is
+- for the operator from ℓ²(frequencies) to L² of the shift law w_r w_s/Ω, with Ω ≤ b^(2D), the norm is
   ≥ b^(3L/2+9D+6)/2;
 - the same holds for the averaged functional of (CT), since the averaged ρ̄ is supported on ≤ Nb^(2D) points.
 
@@ -611,6 +709,9 @@ structure. This is the ℓ² counterpart of `Q-DEGREE-LOWERING.md` Lemma 5 (sup 
 - ℓ¹ arguments, which use Σ|G| (Theorem L);
 - arguments that keep the tensor or product structure: the moment route of §5.2 uses only the separate histograms, so
   N_m counts histograms per coordinate.
+
+The exclusion of §5.1 (failure of (CT) for window functions that are not digit products) is stronger and more
+relevant than (61): it excludes every argument valid for all bounded window functions.
 
 The lead's (63) (one corner, identical rows) is a special case [P, the same Parseval argument: Σ_(H≠0)|ν̂|² ≥ M₃/X − 1].
 
@@ -662,7 +763,7 @@ uniformly:
   window [μ, ℓ₃] into consecutive blocks of length in [δL, 2δL]; the four corners may differ;
 - for the average over r and over even s (u ≡ 0 mod 2^(μ+1)).
 
-The assertion is W⁻¹ Σ w_r w_s (𝓑 − 𝓓) → 0. Then X⁻¹ Σ_(n<X) r(n³) → 0.
+The assertion is Ω⁻¹ Σ w_r w_s (𝓑 − 𝓓) → 0. Then X⁻¹ Σ_(n<X) r(n³) → 0.
 
 *Proof.*
 - **Differencing.** Apply Lemma R with b = 2 (the constants change by absolute factors; the cut is one digit higher) to
@@ -729,8 +830,8 @@ size. So the tests check each step separately.
 | automaton evaluation of 𝓓 (used by `t3`) | `t3_adv.c`, flag 1 | b = 3 (L = 4); b = 2 (L = 5); against brute force over V mod b^ℓ | agree to 12 digits |
 | (W2) Lemma G per term | `t2_collision.c` → `t2.out`, `t2_summary.txt` | 18 configurations, every block position, \|j\|,\|k\|,\|l\| ≤ 3 (2 for H = 49) | 0.128 |
 | (W1) Lemma 4 per term | same | same | 0.200 |
-| (W0) geometric sum | same | same | 1.000 (equality at frequencies ≡ 0 mod 1, where W = 1) |
-| summed bound vs Σ\|W\|² | same | same | 0.076 |
+| (W0) geometric sum | same | same | 1.000 (equality at frequencies ≡ 0 mod 1, where Ξ = 1) |
+| summed bound vs Σ\|Ξ\|² | same | same | 0.076 |
 | Theorem D, Step 2 (\|𝓓\| ≤ T_mid) | `t3_adv.c` → `t3.out`, `t3_summary.txt` | 60 optimizers, all block positions; b = 3 (L = 8, 9; h = 1, 2), b = 5 (L = 6), b = 7 (L = 5) | 0.250 |
 | Theorem D, Step 4 (Cauchy–Schwarz against p) | same | same | 0.998 |
 | Theorem D, Step 3 (Parseval) | same | same | 1.000 (equality for flat quadratic blocks, \|Â₁\| constant) |
@@ -780,8 +881,9 @@ three random starts. Results (from `t3_summary.txt`):
 - H1 ⟸ (CT_K) (Proposition S). The conditional theorem therefore holds with (CT_K) (K > 2.53), H2 and H3. A new item
   for §0: "(CT_K) + H2 + H3 ⇒ existence at the model rate".
 - H1 ⇒ W3(ν) ⇒ S3, and W3(ν) can replace H1 (Proposition W).
-- Theorem L proves W3(ν) for the leaves λ whose explored window P_λ misses fewer than (1/8 − 4ε − τ)L middle positions.
-  Light factors have W ≤ b^(σ/4) ≤ b^(ε/2).
+- Theorem L proves W3(ν) for the leaves λ whose explored window P_λ misses fewer than about (0.105 − τ − 3ε)L middle
+  positions (§4, Coverage; light factors have W ≤ b^(σ/4) ≤ b^(ε/2)), and it bounds the dense terms f_I with
+  τL ≤ |I| ≲ (0.105 − 3ε)L. It does not reach the bulk of the terms (|I| near L/2).
 - Theorem L proves (CT_K) for every configuration of window weight ≤ b^((1/16−ε)L).
 
 **What does not follow:** nothing unconditional about existence. The leaves with short windows (S3 among them) need
@@ -806,23 +908,30 @@ three random starts. Results (from `t3_summary.txt`):
 - *§5 route 1, judgement*: it said "no step of this route uses or preserves Fourier flatness … from the second step on
   the configuration is U³ or higher, where quadratic digit phases cancel identically". **That judgement was wrong for
   the common-translation part.** After both steps, 𝓓 is controlled by the Fourier sup of one block of one corner
-  (Theorem D), through the three increments Y, Z, C of which the third is the moving defect. It remains right for the
-  full box 𝓑 (`Q-DEGREE-LOWERING.md` Lemma 5, and (61)).
+  (Theorem D), through the three increments Y, Z, C of which the third is the moving defect (except at degenerate
+  blocks such as b = 3, ϖ = 0, §3.3). Replacement sentence (the referee's wording, which I adopt): "That judgement was
+  wrong: after both steps the common-translate part is controlled by the flatness of one block (Theorem D). The
+  remainder 𝓑 − 𝓓 does not involve flatness, and is open." No flatness bound on 𝓑 can hold for window functions that
+  are not digit products (`Q-DEGREE-LOWERING.md` Lemma 5; §5.1).
 
 **Against `Q-DEGREE-LOWERING.md` [P for the comparison, J where marked].**
 - Its proved statements stand: I1–I3, the box-norm identity, Lemma 4, and Lemma 5.
 - Its judgement, verdict item 2 ("degree lowering has nothing to lower except box → mean, and that step is no easier
   than Lemma Q"), is not contradicted but is now sharpened.
   - The lead's route does not lower the degree of the box norm. It goes around it: 𝓑 = 𝓓 + (𝓑 − 𝓓).
-  - The "mean" part 𝓓 is fully handled by Theorem D. This is the first lemma of `Q-LITERATURE.md` route 3 (control of
+  - The common-translate part 𝓓 (an intermediate between the box and the mean of that sentence) is fully handled by
+    Theorem D. This is the first lemma of `Q-LITERATURE.md` route 3 (control of
     the nonlinear configuration by a U¹/U²-type Fourier sup), true for the common translate at block level and false
     for the box itself (Lemma 5).
   - The remainder 𝓑 − 𝓓 is (CT_K), which by Proposition S carries the whole strength of H1 for the cube part [J that it
     is "no easier than Lemma Q"; not proved].
-- Its stopping point is passed for 𝓓. It is not passed for 𝓑 − 𝓓.
+- Its stopping point stands, and is now identified exactly: it is (CT_K), the step from the box to its common
+  translate, which is not passed. Everything after it is proved (Theorem D, Lemma I), and (CT_K) suffices for H1
+  (Proposition S); "no easier than Lemma Q" remains a judgement. (My first version said "its stopping point is passed
+  for 𝓓", which was misleading; withdrawn after the referee's pass.)
 
 **Against `Q-FOURFOLD.md` §5 [P].**
-- Its statement that the squares' diagonal step (a convolution of |F̂|²) fails for cubes remains correct. Theorem D is a
+- Its statement that the squares' diagonal step (a convolution of |𝔉̂|²) fails for cubes remains correct. Theorem D is a
   different argument that uses the moving defect instead of needing it constant.
 - Its judgement that the window length is fatal is wrong for 𝓓, which has no window restriction.
 - For 𝓑 − 𝓓 the window length is why the ℓ¹ part of Theorem L stops at L/8 heavy factors. In Corollary Q for squares
@@ -836,12 +945,14 @@ three random starts. Results (from `t3_summary.txt`):
 
 ## 9. Steps of the lead that were wrong or had a gap
 
-1. **(46)** omits a factor (1 + qρ) on the non-stationary modes. Kusmin–Landau must be applied on pieces where the
-   slow derivative varies by < 1/q, so it applies once per piece and not once in all.
-   - Repaired in Lemma G.
-   - The extra terms sum to ≪ b^(4D+6)L²(ln b)²H⁵T/N², harmless in the interior.
-   - Also, the third term of (50) should be H³T/N², not H²T/N² (the l-sum). This is harmless; the liaison already
-     noted it.
+1. **(46): my correction is withdrawn** (after the referee's pass, `EX/REFEREE-Q10.md` §9 item 1, which I checked). My
+   first version said (46) omits a factor (1 + qρ). It does not: the lead counts as near all modes that are stationary
+   or within 1/q of stationary over the whole n-range, b^(O(D))(1 + |j|q/T) of them (this includes the case where the
+   derivative range is longer than 1/q), and applies Kusmin–Landau over the whole range only to the others, whose
+   derivative ranges stay at distance ≥ i/q from ℤ; their sum is ≪ √q log q/X. So (46) holds up to b^(O(D)). My Lemma G
+   (pieces, one near mode per piece) is what I proved; it is valid but weaker. **No proved claim of this report is
+   affected**: Lemma G is used only in Lemma I, where its extra term is negligible in the interior.
+   - The remark that the third term of (50) should be H³T/N² (the l-sum) stays; the referee did not check it.
 2. **(42)** with h ≤ 2δL suffices for (44). For a block of general length, the condition H⁴ ≤ Nb^(−γL) (from the
    H⁴/N term) must be added. The condition T > 12N_F|rs| (Lemma I (W0)) is also needed; it is implied by (42) once
    γL > 2D. Without it the moving defect vanishes at block resolution and (44) fails: `t3` at b = 3, ϖ = 0 has
@@ -878,7 +989,9 @@ three random starts. Results (from `t3_summary.txt`):
 > corner, with every other factor arbitrary. Γ is bounded for interior blocks, because the moving defect 6rsn is a third
 > equidistributed increment (Theorem D). Hence H1 reduces to the flatness-free comparison (CT) of the box with its
 > common translate (Proposition S). (CT) holds by cubic Weyl × ℓ¹ when the window carries fewer than about L/8 heavy
-> factors. This gives a two-sided theorem with free factors everywhere outside the middle band (Theorem L).
+> factors. This gives a theorem with free factors everywhere outside the middle window, on both sides (Theorem L; at most
+> about L/8 heavy factors inside the window, so not two-sided in H1's sense). (CT) is false for window functions that
+> are not digit products, so a proof must use the product structure.
 >
 > The route stops at (CT) for Θ(L) heavy window factors. No argument that sees the frequency tensor only through its ℓ²
 > norm can give it: the operator norm is ≥ b^(3L/2+9D) (61). The moment reduction to separated balanced tuples (SB) is
@@ -887,7 +1000,13 @@ three random starts. Results (from `t3_summary.txt`):
 
 ## 11. Files, rules, state
 
-- **Report:** `EX/Q-CUBES-TWOSIDED.md` (this file).
+- **Report:** `EX/Q-CUBES-TWOSIDED.md` (this file). The pre-repair text is kept as `EX/q10/Q-CUBES-TWOSIDED.pre-repair.md`. Repairs after the
+  referee's pass (2026-12-23 18:23 UTC): notation (one meaning per symbol, §1.1), S3/W3 on A_b and Proposition W's placement (§1.2,
+  §1.4), the b = 3 bottom-block mechanism (§3.3), Theorem L restated with D := ⌈(4K+1)b/ln b⌉ and re-checked (§4), coverage
+  (§4), (79) block lengths and (SB_dig) over every J, at least as strong as (CT_K) (§5.2), the failure of (CT) for
+  non-product window functions (§5.1, proved after the pass, not re-checked), the withdrawn correction of the lead's (46)
+  (§9), and the wording on "two-sided", route 1 and the `Q-DEGREE-LOWERING.md` stopping point (§§0, 8, 10). No point
+  was contested. No computation was run for the repairs.
 - **Programs:** `EX/q10/t1_identities.py`, `t2_collision.c`, `t3_adv.c`, `t4_deletion.py`, `t5_boundary.py`, `run.sh`.
 - **Outputs:** `t1.out`, `t2.out` (+ `t2_summary.txt`), `t3.out` (+ `t3_summary.txt`), `t4.out`, `t5.out`, `run.log`,
   `run.start` and `run.done` (17:33:58–17:43 UTC).

@@ -1,5 +1,45 @@
 # Notes of builder C, round 6 (newest first)
 
+## Leg 14, leaves half: DONE (2026-12-23 18:17 UTC) — `cover69 : Cover leaves69` in `src/R6Leaves69.lean`
+
+- **Generator (ours):** `gen/genleaves.py` (port of the referee's `cert.c`: same case filter, same `ok`, same depth-first
+  bisection), run on eventeo 17:30:38–17:35:53 UTC (`nice -n 10`, one process): **6,416 cases, 11,273 leaves** (as
+  referee A), in 20 non-empty blocks of the 32 of `blocks69` (12 are empty: a = 0 or a not prime to h). Data files `src/R6Leaves69_D3`, `_D4`, `_D9` (one `def lv_<h>_<m2|p2>_<a> : List Leaf`
+  per block) and `R6Leaves69_D` (`leaves69` = the 32 block lists concatenated in the order of `blocks69`). Compiled
+  17:37–17:39 UTC: exit 0, 5.3 / 7.1 / 29.8 / 4.3 s, peaks 6.5 / 6.6 / 7.2 / 6.5 GB.
+- **Proof files** `gen/splitproofs.py` (ours): `R6Leaves69_1` (h = 3, 4), `_2` (the empty h = 9 blocks), `_3` … `_14`
+  (one non-empty h = 9 block each). Per block: `chk_<b> : lv_<b>.all Leaf.check = true`, `blk_<b> : lv_<b>.all
+  (fun L => L.blk == b) = true`, `cov_<b> : coverChain (caseBlock …) lv_<b> = true`, each `decide +kernel`. Then
+  `R6Leaves69.lean`: `filter_blk` (filter of a one-key list), `blocks69_eq`, and **`cover69 : Cover leaves69`** (what
+  `Ledger69.cover` takes, with `leaves := leaves69`).
+- A first layout (coverage on `leaves69.filter …` inside the kernel) peaked at 8.1–8.6 GB per file: replaced by the
+  per-block form above. All compiled through `compile.sh` (files 6–14 and `R6Leaves69` by `gen/runleaves.sh`, one
+  at a time, 18:04–18:17 UTC), every exit 0, no warning, no `sorry`: files 1–14 wall 27.0 / 66.8 / 24.2 / 23.7 / 24.9 /
+  26.1 / 25.0 / 27.9 / 25.2 / 26.7 / 26.0 / 26.9 / 26.8 / 26.9 s (each includes ≈4.4 s import), peaks 6.9–7.6 GB
+  (max 7,603 MB); `R6Leaves69` 15.2 s, 6,597 MB. **Total ≈ 7.8 min of compile for the leaves (≈ 6.7 min kernel),
+  data files included.** `#print axioms cover69`: `[propext, Classical.choice, Quot.sound]` (no `Lean.ofReduceBool`,
+  no `Lean.trustCompiler`). Lines/sha256 (first 16): `_D3` 326 `670efc70`, `_D4` 1,201 `5823980d`, `_D9` 9,825
+  `78eeec16`, `_D` 42 `cefa0802`, `_1` 62 `f414585a`, `_2` 29 `86c96c19`, `_3`…`_14` 9 lines each, `R6Leaves69` 41
+  `b2342665e026cacb`. Source of record: `src/` (identical to eventeo, checked by sha256), scripts in `gen/`.
+- **For leg 15:** `import R6Leaves69`; `Ledger69 rows lines leaves69` takes `cover := cover69`.
+
+## Leg 13, I2 `leaf_sound`: DONE (2026-12-23 17:29 UTC); frozen statement unchanged (textual compare: identical)
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R6DiagId.lean` (Mathlib only: `diag_ident`, `diag_err`, `fract_shift`) | 110 | `84e6b2687330d627ebdf8f4122f5d864017b5373bb5ca3a15a7ed00031ee2e04` | 0 | 16.6 s | 6,656 MB |
+| `src/R6DiagArith.lean` (imports `R6Diag`: `okCert_spec`, `caseOK_spec`, `check_spec`, `case_N`, `case_g`, `case_Ycop`, `leaf_int`) | 355 | `3a04f1af54c343cb2190fc6ffa307f5550ce1cd4842be18bb2accc4a9d15bfcf` | 0 | 11.6 s | 6,719 MB |
+| `src/R6DiagSound.lean` (imports `R6DiagArith`, `R6DiagId`: `fract_emod`, `fract_fract_add`, `two_oK`, `oK_nonneg`, `rho_bound`, `collide`, **`leaf_sound`**) | 335 | `c0ffbdf77da767c0c899d52ada0d7f57e2df70504a4d8712f81c0142a64393ab` | 0 | 41.8 s (17:27 UTC) | 6,974 MB |
+| `src/R6CheckDiagSound.lean` | 9 | `492d751ac40a6de774403a3f190cfa71064286cb0265877e42a329178d5edf5c` | 0 | 4.3 s | 6,514 MB |
+
+Axioms of `leaf_sound`, `leaf_int`, `case_g`, `diag_ident`, `diag_err`, `collide`: `[propext, Classical.choice,
+Quot.sound]`. No `sorry`, no `set_option` except `linter.unusedVariables`. `Leaf.check` body NOT changed.
+Route as planned in the leg-13 entry below: the filter forces gcd(m, x²) = 4 (`case_g`) and B′ ≡ B (mod h)
+(`case_Ycop`); exact identities in ℝ checked by `field_simp; ring` after the cases z = ±2, ε = ±1 (`diag_ident`, also
+tested in exact rationals at 200 random points first); `okCert` read through named pieces (`oV`, `oAp`, `oJh`, …,
+`okCert_spec` by unfolding); the collision via `Lumen.Address.lift`, `transfer`, `lemmaA`, `Window.disjoint`
+(`collide`). Exported names for others: `okCert_spec`, `check_spec`, `caseOK_spec`, `leaf_int`, `collide`.
+
 ## Leg 13 (`R6Diag`): PARTLY DONE (16:39 UTC) — I1, `Leaf.check`, `Cover` done; I2 `leaf_sound` NOT started in Lean
 
 | file | lines | sha256 | exit | wall | peak |
@@ -29,7 +69,7 @@ structure). Order: blocks in the order of `blocks69` (h = 3, 4, 9; z = −2, 2; 
 first `lo ≤ 268435`, each next `lo ≤` previous `hi`, last `hi ≥ 16777216` (cert.c's depth-first bisection gives
 exactly this). Discharge: `Cover leaves69` as `⟨all, fun b hb => …⟩`; `List.all_append` splits the first conjunct
 into chunks of ≤ 1,500 leaves (`decide +kernel` each); for the second, `simp only [blocks69, List.flatMap, …]` to the
-20 blocks and one `theorem blk_h_z_a : coverChain (caseBlock h (z) a) (leaves69.filter (fun L => L.blk == (h, (z : ℤ),
+32 blocks and one `theorem blk_h_z_a : coverChain (caseBlock h (z) a) (leaves69.filter (fun L => L.blk == (h, (z : ℤ),
 a))) = true := by decide +kernel` per block. Our script `gen/leafprobe.py` (port of `cert.c`) writes leaves in this
 format (`python3 -I leafprobe.py 9 2 1` = one block).
 

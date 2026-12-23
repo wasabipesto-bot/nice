@@ -1,0 +1,80 @@
+# Q12 protocol: numerical adversary for (CT_K)
+
+Fixed 2026-12-23 18:26 UTC (`date -u`), before any search run. Program: `EX/q12/ctx.c` (my own code; the
+referee's `EX/q10-ref/ct.c` was read as a description only). Changes after this time are listed at the end of this
+file with their time and reason; nothing above that list is edited after the first search run.
+
+## 1. The statistic (the small-base analogue)
+
+As the referee's `ct.c` and the report's §§2, 5.1 define it, with the following choices.
+- b ∈ {3, 5, 7, 9, 11}; L free (not ⌈b/5⌉); D ∈ {1, 2} (not ≥ (4K+1)b/ln b); μ = L − D − 3, ℓ₃ = 2L + 4D,
+  ℓ₂ = L + 4D, M₃ = b^(L+5D+3), M₂ = b^(5D+3), R = S₀ = b^D, J = [b^(L−1), b^L) (the full interval; |J| = N₀).
+- Shifts 1 ≤ r < R, 1 ≤ |s| < S₀, weights w_r w_s = (1 − r/R)(1 − |s|/S₀), Ω = Σ w_r w_s.
+- One cube window function 𝔉 = ∏_j φ_j(d_j(·)) on ℤ/M₃ and one square window function 𝔊 = ∏ ψ_j on ℤ/M₂, the same at
+  the four corners (conjugated at corners 2, 3), |φ_j|, |ψ_j| ≤ 1 (complex values in the closed unit disk).
+- 𝓑_(r,s) = N₀⁻¹ Σ_(n∈J(r,s)) w_(r,s)(n) ∏_c 𝔉^(c)(X_c(n)); 𝓓_(r,s) the same with the common translate V uniform
+  mod b^(ℓ₃), computed by a digit/carry transfer matrix and checked against brute force over V.
+- **Statistic:** Δ := Ω⁻¹ Σ w_r w_s (𝓑_(r,s) − 𝓓_(r,s)), reported as |Δ|. Also reported: max over (r,s) of
+  |𝓑_(r,s) − 𝓓_(r,s)| (pointwise form), |avg 𝓑|, |avg 𝓓|, and the split Δ = Δ_samp + Δ_carry defined in §6.
+- What is scaled: L, D and b are far below the regime of (CT_K) (b ≥ b₀, L = ⌈b/5⌉, D ≥ (4K+1)b/ln b, D ≤ L/10⁴);
+  J is the full interval; everything else is as stated.
+
+## 2. Reproduction first
+
+Before any search: reproduce at least two of the referee's values in `q10-ref/b1.out` with my own program, using a
+re-implementation of the random generator his families are drawn from (as described in his file), and reproduce his
+transfer-matrix check (DP = brute force over V) with my own brute force. If the values do not agree to 10⁻⁶ relative,
+stop and find out why before searching.
+
+## 3. Adversary classes
+
+1. **General digit products**, all cube and square window values free in the closed unit disk: projected Adam
+   gradient ascent on |Δ|² (exact Wirtinger gradient, analytic), from many random unimodular starts (seeds 1, 2, …
+   written in the run files), plus starts from the families below.
+2. **Indicator type:** random half-set indicators at every cube position; cylinders (one prescribed digit at k
+   consecutive window positions, all else 1) at the bottom, middle and top of the window.
+3. **Character type:** per-digit characters e(θ_j d) with random θ_j; additive characters of the whole window value
+   e(a x / M₃) (a digit product); quadratic phases e(c_j d²/b).
+4. **Projection of the referee's non-product example onto products:** the referee's g is 1 on the cube window values
+   and random elsewhere; its digit-product shadow is the first-order (mean-field) family: F = 1 + t·h with h the
+   direction of steepest first-order growth of Δ at F ≡ 1 (this is the digit-marginal deviation of the box corners
+   from the translate), t scanned; then used as a start for class 1.
+5. **Concentrated on the carry event:** φ = 1[d = b − 1] on the bottom k window positions (carry chains), random phases
+   on the bottom k positions only, and the same at the top for comparison.
+
+## 4. Bases, lengths, cost
+
+D = 1: b = 3, L = 5 … 11 (as far as cost allows); b = 5, L = 4 … 7; b = 7, L = 4 … 5; b = 9, L = 4; b = 11, L = 4.
+D = 2: b = 3, L = 5 … 9. Runs on the M4 (`~/claude/ex-q12/`) and eventeo (`~/research/ex-q12/`), one process each,
+nice 19, sequential batches. Restarts and iterations per cell are written in the batch files; larger cells get fewer.
+
+## 5. The null
+
+The same optimiser, same iterations and starts, on Δ_null, where the box base points n³ are replaced by independent
+uniform x mod b^(ℓ₃) (seeded), keeping each element's corner offsets E_c(n) = (n+h_c)³ − n³ and square weight. For
+every fixed family E_x[𝓑_null] = 𝓓 exactly, so the truth of the null is "no structure": any |Δ_null| the optimiser
+finds is overfitting of a finite sample. The real worst |Δ| is compared with the null worst |Δ| in every cell.
+
+## 6. Decomposition reported for extremal families
+
+For each element, X_c(n) = x₁ + q_c + κ_c(n) mod M₃ with x₁ = ⌊n³/b^μ⌋, E_c = q_c b^μ + ρ_c and κ_c the carry from
+below μ. (Expected and checked in code: ρ₃ = 0, ρ₄ = ρ₂, so one carry bit κ(n) shared by corners 2 and 4.) Then
+Δ_samp := Ω⁻¹Σ w(𝓑 − 𝓓|κ(n)) (the window value is sampled, the carry is the true one) and Δ_carry := Ω⁻¹Σ w(𝓓|κ(n) − 𝓓).
+Structure of extremal families: per-position ablation (reset φ_j to 1, report the change of |Δ|), per-position
+distance from constants, characters and quadratic phases, and where in the window the non-trivial positions sit.
+
+## 7. What counts
+
+- **Refutation** (of the analogue, and evidence against (CT_K) as stated): a family, written out exactly, with
+  reproducible |Δ| that does not decay with L at fixed (b, D) (|Δ| at the largest L ≥ half its value at the smallest
+  L of the same class, over at least three values of L), or a family that does not decay with D at fixed (b, L), AND
+  whose |Δ| exceeds the null worst of its cell by a factor ≥ 3 at the largest L. Note that (CT_K)'s precision does
+  not depend on L at all; in the real regime a non-decaying family of size ≥ e^(−4Kb)b^(−10)/2 refutes it; at small
+  b every nonzero |Δ| exceeds that number, so the criterion above is the only meaningful small-base one.
+- **Structural discrepancy short of refutation:** real worst ≥ 3 × null worst in a cell, while decaying.
+- **No evidence either way:** real worst within a factor 3 of null worst, decaying at least like the null. This
+  cannot support (CT_K): no reachable (b, L, D) is in its regime (D ≥ (4K+1)b/ln b ≥ 11b/ln b, and L ≥ 10⁴D).
+
+## Changes after the first run
+
+(none yet)

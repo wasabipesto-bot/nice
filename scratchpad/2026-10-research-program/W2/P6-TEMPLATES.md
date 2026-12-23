@@ -413,7 +413,10 @@ no H is NOCERT.
 
 **Test on the referee's 522 failing bases** (`ref_failing_bases.txt`, extracted from `W2/p6b-ref/f0_band_all.txt`;
 `parta.py test 20261225 1 <bases>`, one random class per base, every t checked, output `parta_test_522.txt`):
-PARTA_TEST. The first test run crashed on an empty difference vector at b = 833 (`parta_test_522_crashed.txt`;
+at hand-back 370 of the 522 bases done (b = 822 to about 1,700, which includes every listed base below
+1,322, the only ones where the layout is not proved), **every tested class passing**; 94 of the first 337 needed an
+alternative H for one to eight small labels, none above b = 990. The run continues (`RUNNING.md`); the final count
+will be filled in. The first test run crashed on an empty difference vector at b = 833 (`parta_test_522_crashed.txt`;
 fixed: an empty v fails the test) and was restarted with the longer ALT_H list.
 
 **Certificate format and what a verifier checks per class.** Lines `CERT b r K tau=proved | A:Y …` (K ≥ 264) or
@@ -425,7 +428,7 @@ fixed: an empty v fails the test) and was restarted with the longer ALT_H list.
    under alt, else the default (52 for F1/F2/F0′, 66 for the small pairs), g = 4 or 3, A = ⌈b^θ₀⌉ (the least A with
    A·b^K ∈ I_b), u = (r − A − R(1)) mod (b − 1); both members in I_b and ≡ r; the difference v of their histograms
    passes the test above.
-**Full run:** PARTA_RUN.
+**Full run:** not yet started at hand-back (`runA.sh`, see `RUNNING.md`): it waits for the test to free a slot.
 
 ## 7c. Part B: 101 ≤ b ≤ 809 by general certificates in C (unverified by a second program)
 
@@ -452,7 +455,49 @@ exactly, equal to D_j and nonzero; gcd(D_1, …, D_s) = b − 1.
 0.2, 0.3, 3.2, 15.9 s, i.e. 0.1, 0.15, 0.8, 2.0 s per class against 1.4, 5.9, 27, 41 s for the report's `gen2.py`
 (§7 item 3): 14 to 40 times faster. Re-estimate (`estimate.py 101 809 200:0.15 300:0.8 400:1.99`, output
 `estimate_partb_out.txt`): exponent 3.8, about 4 core-hours for 101–809 (8 with exponent 5).
-**Full run:** PARTB_RUN.
+**Full run:** running (`runB.sh`, PID 94372, started 17:57:13 UTC; `cert_101_809_a.txt` for 101–600, then
+`cert_101_809_b.txt` for 601–809); at 18:01 UTC it had reached b = 322. Counts to be filled in on collection.
+
+### 7c′. NOCERT classes of Part B (added after the referee's pre-check, `W2/REFEREE-P6B-AB.md` §3; unverified by a second program)
+
+**Lemma 7 [P].** Let C be a root class, x_1, …, x_N ∈ Λ_triv differences of members of C (on labels 1, …, m, as in BX.6
+Lemma 3), L their span, and Y the N × m matrix of their coordinates in the basis f_1 = m·e_1, f_d = e_d − d·e_1
+(2 ≤ d ≤ m) of Λ_triv, i.e. y_1 = (Σ_d d·x_d)/m, y_d = x_d (d ≥ 2). Suppose some m-subsets of the x_i have nonzero
+determinants D_1, …, D_s with gcd g = c·m, and for every prime p | c the rank of Y over F_p is m. Then L = Λ_triv,
+so Λ_C = Λ_triv and P6(b, C) holds.
+*Proof.* The change of basis from (e_1, …, e_m) to (f_1, …, f_m) has determinant m, so each m × m minor of X equals m
+times the corresponding minor of Y; hence the chosen minors of Y have gcd c. [Λ_triv : L] divides every nonzero
+maximal minor of Y (a nonsingular m-subset spans a sublattice of L of index |minor| in Λ_triv), so it divides c.
+If a prime p divided [Λ_triv : L], then Λ_triv / L would have a quotient Z/p, so L + pΛ_triv ≠ Λ_triv and the image
+of L in Λ_triv / pΛ_triv ≅ F_p^m (coordinates y) would have rank < m; this contradicts the hypothesis for every p | c.
+So [Λ_triv : L] = 1. ∎
+*Remarks.* (i) This is the referee's repair, rewritten in the coordinates of Λ_triv, which also settles the case he
+left open: a prime p dividing both c and m needs no separate treatment, because the rank is taken in
+Λ_triv / pΛ_triv, not in Z^m / pZ^m (in the latter the rank is always < m when p | m, since L ⊆ Λ_triv and
+Z^m / (Λ_triv + pZ^m) ≅ Z/p). For p ∤ m the two ranks agree (the change of basis is invertible mod p), so his
+version is the special case. (ii) The rank mod p is an exact computation in F_p (`detmod select p`, elimination with
+exact inverses mod p, p < 2^24), not a probabilistic one.
+
+**Program** `W2/p6b/partb_nocert.py SEED S OUT FILE…`: for each `NOCERT b r k …` line it regenerates the same k
+members (the rule of §7c), takes S subsets (the identity order, then shuffles from `random.Random(SEED)`), computes
+and **stores** the exact determinants, factors c = g/m by trial division (complete below 10⁷, otherwise the class
+stays open), and computes the F_p-rank of the full Y matrix (all k − 1 rows) for every prime p | c.
+**Format** (for the verifier): `CERTP b r k kind s | excl_1 ; … ; excl_s | D_1 … D_s | p_1:e_1:rank_1 …` with
+c = Π p_i^{e_i}; or `NOCERT2 b r k reason`. **A verifier checks**: the members, membership and histograms as for a
+CERT line; each listed determinant exactly (rows not in excl_j, increasing order), nonzero; g = gcd(D_j) is a
+multiple of m and g/m = Π p_i^{e_i} exactly; for each listed p_i (a prime): the rank over F_{p_i} of the matrix Y of
+all k − 1 difference rows in the coordinates y above is m.
+
+**Run** (M4, one process, `partb_nocert.py 20261228 8 nocert_fix_1.txt nocert_snapshot_1.txt`, PID 15173, started
+18:28:21 UTC; the snapshot of the NOCERT lines at 18:28 UTC, when Part B had reached b = 493, holds one class,
+(364, 264)): finished in 3.9 s (summary `nocert_fix_1.txt.summary`), output `W2/p6b/nocert_fix_1.txt`: **CERTP 364 264,
+k = 1,492, 8 determinants stored, gcd = m exactly (c = 1, so the prime list is empty)**: with this seed's subsets the
+class is certified by BX.6 Lemma 3 alone; Lemma 7 was not needed for it.
+
+**At collection:** the final NOCERT list of `cert_101_809_a.txt` and `cert_101_809_b.txt` (all NOCERT lines, minus
+those already treated) goes through the same program with the same parameters; its CERTP/NOCERT2 lines are reported
+with the run, and a NOCERT2 class stays open (named) — then the next step would be more members (k doubled) or more
+subsets, declared.
 
 ## 8. Nearest earlier item for each idea
 
@@ -512,3 +557,7 @@ coefficients the corank is exactly 4 (§3), and P6 for large b follows (§5).
   state: see the next line.
 - Final `ps` after the §7a run (ivory and M4, 2026-12-23 17:49 UTC, `date -u` in the same call): no process of this
   assignment runs on either machine. Rules not followed in this round: none that I know of.
+- Parts A and B (after the second instruction): ivory used for editing, one compile of `detmod.c` (`nice -n 19 cc -O2`,
+  allowed by IVORY-RULES rule 5) and tests of a few seconds under the full wrapper; M4: busy count read in a separate call
+  before each start (1, 2, 2), at most two of my processes at a time, compile with `nice -n 19`. Running at hand-back:
+  see `W2/p6b/RUNNING.md`. Rules not followed: none that I know of.

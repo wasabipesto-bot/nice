@@ -2,7 +2,7 @@
 
 Written 2026-12-23 17:56 UTC (`date -u`) by an agent of this program, alone, as referee of P16. Labels: **[P]** proved here,
 **[V]** verified by computation (script, command, output), **[R]** read (source and place), **[S]** a source's claim
-(unchecked), **[J]** my judgement. "Paper" = the read-only clone `2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md`
+(unchecked), **[J]** my judgement. "Paper" = the read-only clone, `paper/Conjecture_3.md` of a local clone of `github.com/zeolite311/Nice3-proof`
 (@ 389b0ab), cited by line. H8, H10, H27 = `EX/H3-SECTION8.md`, `EX/H3-SECTION10.md`, `EX/H3-CALLED.md`; P15, REF15 =
 `EX/P15-EXTERIOR.md`, `EX/REFEREE-P15.md`. My files: `EX/p16-ref/`. Nothing in the report or in `EX/p16/` was changed;
 `verify16.py` was not read.
