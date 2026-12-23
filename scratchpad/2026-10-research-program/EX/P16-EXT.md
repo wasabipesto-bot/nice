@@ -1,6 +1,7 @@
 # P16: EXT′ from the paper's own method (prescribed doubled labels in the exterior)
 
-*Refereed once on 2026-12-23 (`EX/REFEREE-P16.md`, files `EX/p16-ref/`); repairs R1 to R7 applied at 2026-12-23 18:00 UTC.*
+*Refereed once on 2026-12-23 (`EX/REFEREE-P16.md`, files `EX/p16-ref/`); repairs R1 to R7 applied at 2026-12-23 18:00 UTC; second referee 2026-12-23 (`EX/REFEREE-P16-SECOND.md`, files
+`EX/p16-ref2/`); repairs R8 to R11 applied at 2026-12-23 18:42 UTC.*
 
 Written 2026-12-23 17:26–17:43 UTC (times from `date -u`) by an agent of this program, alone, as assignment P16. Labels: **[P]** proved here (proof given), **[V]** verified by computation (script, command, output), **[R]** read
 (source and place), **[J]** my judgement. "Paper" = the read-only clone,
@@ -70,7 +71,9 @@ exact completion kernels of §4 (step 8.1/8.2 below).
 
 **Line-by-line marks for a prescribed exterior pattern.** "Unchanged" = the paper's display is applied verbatim to a new
 bounded test. Every step's original was read by H8 / H27 / H10 (one reader each, REF15 §1 table), except the units-digit
-forbidden-label case of line 182, which nobody read and which is false as written (Lemma Θ, §5).
+forbidden-label case of line 182, whose final union bound is false as written for a forbidden label at the units digit;
+the paper itself states and proves the correct rate at line 751 (§9.1: O(b^(−1/r)) at the units, O(b^(−1/2)) above), read
+by the second referee (Lemma Θ, §5).
 
 | paper step (line) | what it gives | mark with the R-state | reason |
 |---|---|---|---|
@@ -81,7 +84,7 @@ forbidden-label case of line 182, which nobody read and which is false as writte
 | §3 offset comparison and line 164 | E_x\|E_z F(W_x(z))\|² ≤ b^(−m/16+o(m)) + √12 b^(−k/2) for each fixed [0,1] test | **unchanged** | test-agnostic as stated |
 | §3 sign step, lines 170–174 | \|q_d − q_(r+k)p_d/p_(r+k)\| ≤ 4^d b^(−m/32+o(m)) | **replaced by Proposition S** [P] | as for §2 |
 | §3 iteration, line 176 | q_d/p_d = q_T/p_T + O(b^(−2)) | **replaced by Lemma T** [P] | as for §2 |
-| §3 fixed depth, lines 178–182 | failure for a forbidden label at fixed depth O_H(b^(−1/2)) | **false as written for the forbidden label 0 at the units digit (REF-P16 §1); not used; replaced by Lemma Θ** [P], θ_low = O(b^(−1/3)) | the coincidences are real (≍ b^(−1/2) ≫ 1/b) but get posterior weight O(1/b) at linear final depth |
+| §3 fixed depth, lines 178–182 | failure for a forbidden label at fixed depth O_H(b^(−1/2)) | **final union bound false as written for a forbidden label at the units digit (REF-P16 §1); not used; replaced by Lemma Θ** [P], θ_low = O(b^(−1/3)); the paper itself states and proves the correct rate at line 751 (§9.1), read by the second referee | the coincidences are real (≍ b^(−1/2) ≫ 1/b) but get posterior weight O(1/b) at linear final depth |
 | §4 (4), (5), lines 210–240 | grid estimate, low transfer with frozen leading words, step error e^(C₀b+o(b))b^(−j/16) | **explicit factor** [P] | family of previous inventories: multisets with R-counts, ≤ 3^r(1 + 2^b) instead of 1 + 2^b; enters (5) under a square root; projection = model kernel (Proposition S, form (b)) |
 | §4.2 independence, line 244 | replace leading words / low root by independent laws, cost b^(c+i₀−L+O(1)) | **unchanged** | absolute, test-agnostic |
 | §4.2 low ratio, line 246; continuous transfer with extra low list, line 248 | O(b^(−2)) accuracy, bounded normalised high success for linear lists | **Lemma T form** [P] | |
@@ -206,7 +209,8 @@ r ≤ 2, R, σ ∈ {0, 1, 2}^R and A:
 1. *§4.1 (outer chain, depth c down to i₀).* Each step is the paper's, with the test "pattern G^σ(A) through the current
    tested positions" and its family of previous inventories (≤ 3^r(1 + 2^b) members). Proposition S, form (b), gives the
    step with the paper's error e^(C₀b+o(b))b^(−j/16)·3^(r/2); Lemma T with the normalisation P ≥ 10^(−b)b^(−4) (the paper's
-   10^(−b), line 240) gives ρ_𝒯^σ = Σ_σ′ W(σ′|σ)ρ_(i₀)^(σ′) + e^(−4b), where ρ_(i₀)^(σ′) refers to the positions of the
+   10^(−b), line 240) gives ρ_𝒯^σ = Σ_σ′ W(σ′|σ)ρ_(i₀)^(σ′) + e^(−4b), taking G larger than the paper needs (the paper's
+   e^(−5b) absolute error over the denominator 10^(−b)b^(−4) gives only e^(−2.70b + o(b))), where ρ_(i₀)^(σ′) refers to the positions of the
    leading words plus the low positions below i₀. The freezing costs and the first projection that ignores the last v cube
    digits are absolute errors or untested positions, unchanged.
 2. *Independence (line 244).* Replace the leading words by the continuous legal-band law and the low root by an independent
@@ -268,7 +272,8 @@ phase. Hence |E_(M′∈𝒞) e(−θM′)| ≤ E_(I, out)|E[e(−θb^(j₀)S_ru
 Under the actual law conditional on J^(σ″)(W) (|W| = O(1)), D″ has deterministic size ≥ b/10 and, by (J3) and the
 subsampling argument of §5 §3 (line 307: removing a uniform sample multiplies the inclusion bound by (N)_u/(d)_u),
 Pr(W′ ⊆ D″) ≤ C′e^(0.3)(|D″|)_u/(b)_u for u ≤ b/20 (condition on I first, so that |D″| and t′ are deterministic, as §5
-requires; the ratio (b)_u/(b − r − |W|)_u ≤ e^(0.3)). §5 (1), which is "uniform
+requires; the ratio (b)_u/(b − r − |W|)_u ≤ e^((r+|W|)/19 + o(1)) ≤ e^(0.3) for r + |W| ≤ 5, which covers EXT-a⁺ (ii);
+for |W| ≤ w₀ the constant, and G, depend on w₀). §5 (1), which is "uniform
 in its distribution given the displayed hypothesis" and allows any t = o(b) with t ≥ G′b/log b (line 266), gives
 E[Λ^(σ″) | J^(σ″)(W)] ≤ b^(−2) once G is large (G − 1000 ≥ 5G′/2).
 *Truncation and comparison.* Exactly as lines 656–662 with p_s replaced by K_s(σ″ → σ′): zero the test where
@@ -288,9 +293,13 @@ distinct letters; w ≤ b/20 + 2 leaves ≥ 0.14b free letters). □
 - H2: a lemma of this program, checked once;
 - H3⁺ = H3 (§8 (1), (3a), §10 (2e), (3e), §17 (3)–(6)) + §4 (1)–(2) + §10 (1), (1t): statements of the paper, each read line
   by line by one reader (H8, H10, H27; REF15 §1);
-- H3^int′ (§5) = the paper's lines 117, 71–75, 164 (with the Cauchy step of 170–172), the collision part of 182, (4) at 216, (5) at 236–240 (family
-  size as a parameter), 244, §5 (1) with 266 and 307, §6 (1), §7 (1), each for lists of size ≤ b/20 + 4: statements of the
-  paper, used within their stated scope, each read line by line by one reader (§7 (1) by three); nothing new is assumed.
+- H3^int′ (§5, completed by repair R9) = the paper's lines 117, 71–75, 164 (with the Cauchy step of 170–172), the collision
+  part of 182, §2's continuous estimates through depth c with unequal word lengths (lines 50 and 248, H27 item 4), §4.1's
+  set-up (lines 224–232: descent parameters, freezing cost, translation), (4) at 216, (5) at 236–240 (family size as a
+  parameter), 244, §5 (1) with 266 and 307, §6 (1), §7 (1), and §8's separation of the outside tests (lines 627, 638, 640),
+  each for lists of size ≤ b/20 + 4: statements of the paper, used within their stated scope ((5) with a generic proof),
+  each read line by line by one reader (§7 (1) by three); the additions of R9 were read by H8 or H27 and are not new
+  assumptions; nothing new is assumed.
 
 Then for all sufficiently large b ∈ ℬ = {2^k : k ≥ 3, 4 ∤ k}, Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b); more precisely
 Q₁ ≤ (676/625 + o(1))·M₁ (676/625 = 4/25 + 64/125 + 256/625 = 1.0816) and Q₀ ≥ (1 − o(1))·M₀. The threshold is ineffective.
@@ -304,7 +313,8 @@ correspondence with the paper's §§2–4 and §8 and checked once, with repairs
 of its 18 displays, 8 are used within their stated scope, (5) is used with a larger family (its proof is generic), 8
 (lines 121–123, 125, 50, the sign part of 170–172, 176, 246/248, 250, and 254, stated for A = ∅) are specific to the
 paper's distinctness test or list and are not used as written but replaced by this report's pattern arguments (Proposition
-S, Lemma T, Theorem L, §3.4), and line 182 is false as written (REF-P16 §1). H3^int′ is what the proof uses, each for lists
+S, Lemma T, Theorem L, §3.4), and line 182 is false as written (REF-P16 §1). H3^int′ is what the proof uses (as completed by R9: the rows for lines 224–232 and 627/638/640 below and the §2 depth-c
+row for lines 50 and 248), each for lists
 of size ≤ b/20 + 4 (R5):
 
 | display (line) | used for | in scope | reader |
@@ -320,13 +330,20 @@ of size ≤ b/20 + 4 (R5):
 | §5 (1), line 264, with 266 and the identity at 307 | coefficient sum under an inclusion hypothesis | yes | H8 (all of §5, re-derived) |
 | §6 (1), line 356 | central-square comparison | yes | H8; H27 item 5 |
 | §7 (1), line 437 | cube-window comparison | yes | H8, H27 item 3, H10 (§7.4) |
+| §4.1 set-up, lines 224–232 | descent parameters, freezing cost O(b^(c+ℓ−L)), translation and progression in z (§3.4 step 1, "unchanged") | yes (R9) | H8 |
+| §8 separation, lines 627, 638, 640 | outside sets (≤ 4^b classes), low test a function of n mod b^(L−g₀), high test an interval function, class characters, "J = guards + outside" (§4.1, §4.2) | yes (R9) | H8 |
+
+(Lines 50 and 248, §2's continuous estimates through depth c with unequal word lengths, are the row "§2 continuous
+estimates at depth c" above; R9 names them in the hypothesis list.)
 
 **Line 182 of the paper is false as written, and Lemma Θ replaces it.** For b = 2^k and the forbidden label 0, the units
 digit of n³ is 0 iff 2^⌈k/3⌉ | n, so the failure probability is 2^(−⌈k/3⌉) ≥ b^(−1/3)/2, not O(b^(−1/2)) (REF-P16 §1,
-`EX/p16-ref/theta.out` (1)); the paper's own results are unaffected (line 254 uses the low failure only for A = ∅, and with
-A ≠ ∅ only upper bounds are used).
+`EX/p16-ref/theta.out` (1); confirmed by direct count for k = 3 to 20 by the second referee); the paper itself supplies the
+right rate at line 751 (§9.1). The paper's own results are unaffected: line 254 uses the low failure only for A = ∅, and
+where the paper uses the low start with A ≠ ∅ (line 749) it supplies the rate itself at line 751. [R, lines 749 and 751
+re-read by me for this repair.]
 
-**Lemma Θ [P, REF-P16 §1].** Let b = p^e and n uniform modulo b^H, H fixed. For every label x and every index i < H,
+**Lemma Θ [P, REF-P16 §1; the same statement and proof are in the paper at line 751].** Let b = p^e and n uniform modulo b^H, H fixed. For every label x and every index i < H,
 Pr(digit_i(n^j) = x) ≤ 4b^(−1/3) + O(b^(−1/2)) for j ∈ {2, 3} (≤ 4b^(−1/2) + O(log b/b) for j = 2).
 *Proof.* i = 0: the digit is u^j mod b, u = n mod b uniform. If x = 0 the probability is p^(−⌈e/j⌉) ≤ b^(−1/j). If x ≠ 0
 with t = v_p(x) < e, a solution needs j | t and u = p^(t/j)w, p ∤ w, w^j ≡ x/p^t mod p^(e−t); a unit has at most 4 j-th

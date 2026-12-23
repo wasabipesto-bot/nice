@@ -42,6 +42,28 @@ def fits(f):
     return const, ch, qd, min(abs(z) for z in f)
 
 
+def baseline(b, n=300, seed=12345):
+    import random
+    rnd = random.Random(seed)
+    acc = [0.0, 0.0, 0.0]
+    for _ in range(n):
+        f = [cmath.exp(2j * math.pi * rnd.random()) for _ in range(b)]
+        c, ch, qd, _ = fits(f)
+        acc[0] += c; acc[1] += ch; acc[2] += qd
+    return [a / n for a in acc]
+
+
+def summary(phi, psi, abl):
+    """one-line summary: active positions (ablation ratio < 0.5) and mean scores, cube and square."""
+    out = []
+    for kind, arr in (('cube', phi), ('square', psi)):
+        act = [j for j in range(len(arr)) if abl.get((kind, j), 1.0) < 0.5]
+        sc = [fits(f) for f in arr]
+        out.append(f"{kind}: active {len(act)}/{len(arr)} at {act}; mean const {sum(s[0] for s in sc)/len(sc):.3f} "
+                   f"char {sum(s[1] for s in sc)/len(sc):.3f} quad {sum(s[2] for s in sc)/len(sc):.3f}")
+    return out
+
+
 def main():
     head, phi, psi = load(sys.argv[1])
     abl = {}
@@ -51,6 +73,11 @@ def main():
                 t = line.split()
                 abl[(t[1], int(t[2]))] = float(t[4].split('=')[1])
     print(head)
+    b = len(phi[0])
+    bl = baseline(b)
+    print(f"random unimodular baseline (b={b}): const {bl[0]:.3f} char {bl[1]:.3f} quad {bl[2]:.3f}")
+    for line in summary(phi, psi, abl):
+        print("SUMMARY", line)
     print('kind  j  const  char   quad   min|f|  ablation(|Delta| after f_j:=1, ratio)')
     for kind, arr in (('cube', phi), ('square', psi)):
         for j, f in enumerate(arr):

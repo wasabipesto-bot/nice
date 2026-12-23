@@ -1,0 +1,30 @@
+# ctx b=2 L=6 D=1 mode=check seed=1 mu=2 Wc=14 Ws=8 elems=54 pairs=2 UNIMOD=1 DFREQ=10 LR=0.05 NULLKIND=1
+check B identity mismatches: 0
+check elem 45: DP 0.004881739393+0.002457292265i brute 0.004881739393+0.002457292265i
+check elem 17: DP -0.013026396165-0.013861830423i brute -0.013026396165-0.013861830423i
+check elem 8: DP -0.001531811663+0.002764935892i brute -0.001531811663+0.002764935892i
+check elem 48: DP 0.008246107970+0.008965549566i brute 0.008246107970+0.008965549566i
+check worst |DP-brute| = 3.001e-16
+check gradient: analytic -2.8407087902e-06 finite-diff -2.8407087906e-06 rel.err 1.20e-10
+check-real-randu b=2 L=6 D=1 |Delta|=8.287024e-02 avgB=8.3782e-02 avgD=9.1209e-04 |Dsamp|=8.2129e-02 |Dcarry|=7.4102e-04 maxpt=2.3845e-01 elems=54 pairs=2
+check-null-randu b=2 L=6 D=1 |Delta|=3.944978e-02 avgB=3.9039e-02 avgD=9.1209e-04 |Dsamp|=3.9796e-02 |Dcarry|=7.4102e-04 maxpt=1.6205e-01 elems=54 pairs=2
+# ctx b=2 L=7 D=2 mode=check seed=3 mu=2 Wc=20 Ws=13 elems=972 pairs=18 UNIMOD=1 DFREQ=10 LR=0.05 NULLKIND=1
+check B identity mismatches: 0
+check elem 116: DP 0.010804311040-0.020382120768i brute 0.010804311040-0.020382120768i
+check elem 157: DP 0.002864110212+0.003962004504i brute 0.002864110212+0.003962004504i
+check elem 800: DP 0.000976065701-0.000452528490i brute 0.000976065701-0.000452528490i
+check elem 945: DP -0.002480244891+0.001530559791i brute -0.002480244891+0.001530559791i
+check worst |DP-brute| = 5.450e-14
+check gradient: analytic -5.7899134842e-10 finite-diff -5.7899134837e-10 rel.err 7.30e-11
+check-real-randu b=2 L=7 D=2 |Delta|=1.180396e-02 avgB=1.2024e-02 avgD=2.2032e-04 |Dsamp|=1.1831e-02 |Dcarry|=2.7070e-05 maxpt=2.6113e-01 elems=972 pairs=18
+check-null-randu b=2 L=7 D=2 |Delta|=1.051793e-02 avgB=1.0325e-02 avgD=2.2032e-04 |Dsamp|=1.0494e-02 |Dcarry|=2.7070e-05 maxpt=2.3688e-01 elems=972 pairs=18
+# ctx b=3 L=5 D=1 mode=check seed=2 mu=1 Wc=13 Ws=8 elems=1248 pairs=8 UNIMOD=1 DFREQ=10 LR=0.05 NULLKIND=1
+check B identity mismatches: 0
+check elem 349: DP 0.001050103624+0.003144764158i brute 0.001050103624+0.003144764158i
+check elem 46: DP 0.006170409190+0.002687921328i brute 0.006170409190+0.002687921328i
+check elem 27: DP -0.003696946695-0.000061020759i brute -0.003696946695-0.000061020759i
+check elem 709: DP 0.011035927468+0.001848937177i brute 0.011035927468+0.001848937177i
+check worst |DP-brute| = 8.762e-15
+check gradient: analytic 3.5495289223e-07 finite-diff 3.5495289227e-07 rel.err 1.28e-10
+check-real-randu b=3 L=5 D=1 |Delta|=2.264148e-02 avgB=2.2360e-02 avgD=2.8148e-04 |Dsamp|=2.2673e-02 |Dcarry|=3.1286e-05 maxpt=1.0818e-01 elems=1248 pairs=8
+check-null-randu b=3 L=5 D=1 |Delta|=3.716292e-02 avgB=3.6889e-02 avgD=2.8148e-04 |Dsamp|=3.7193e-02 |Dcarry|=3.1286e-05 maxpt=1.4716e-01 elems=1248 pairs=8

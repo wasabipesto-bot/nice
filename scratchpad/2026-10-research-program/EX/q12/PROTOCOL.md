@@ -77,4 +77,13 @@ distance from constants, characters and quadratic phases, and where in the windo
 
 ## Changes after the first run
 
-(none yet)
+- **18:33 UTC (`date -u` 18:32:54), a second null added; the first is kept and reported.** Reason, seen in the first
+  cells (b = 3, L = 5, 6): the null of §5 draws an independent x for every element (n, r, s), while in the real
+  statistic all 2(R−1)(S₀−1) shift pairs share the same base point n³. The null of §5 therefore has about
+  2(R−1)(S₀−1) times more independent samples than the real statistic and its optimum is biased low. **Null 2**
+  (`NULLKIND=2`): one uniform x_n mod b^(ℓ₃) per n, shared by every pair, corners x_n + E_c(n). For every fixed family
+  E[𝓑_null2] = 𝓓 still holds exactly. The comparison in §7 ("≥ 3 × null worst") is made against null 2, the fairer
+  null; null 1 is reported alongside. Adversary settings for null 2 are those of the real run in the same cell.
+- Also added after the first run (no effect on any statistic): mode `pairs` (per-pair B − D and the share of Δ by
+  the carry bit κ, by n mod b and by the leading digit of n), for the structure section. The M4 and eventeo copies
+  of `ctx.c` used for the first batches lack modes `pairs` and `NULLKIND`; all other code is identical.

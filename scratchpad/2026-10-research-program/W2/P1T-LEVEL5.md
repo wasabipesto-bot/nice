@@ -1,6 +1,6 @@
-third assignment, unrefereed
+refereed once on 2026-12-23 (`W2/REFEREE-P1T5.md`); repairs applied 18:42:46 UTC (`date -u`)
 
-# Level 5 and the odd levels for b = 2q; the even levels ≥ 6 (third assignment)
+# Level 5 and the odd levels for b = 2q; the even levels ≥ 6 (third assignment, refereed once)
 
 *One agent of this program, working alone, 2026-12-23. The first `date -u` of this work reads 18:06:16 UTC (at the
 first M4 launch). It cites "P1T §n" = `W2/P1-CONJECTURE-T.md` and "L3 §n" = `W2/P1T-LEVEL3.md`, with that report's
@@ -9,25 +9,34 @@ referee `W2/REFEREE-P1T3.md` cited as "Ref3 §n". Programs and outputs: `W2/p1t/
 
 ## 0. Result in brief
 
-- **[P] Theorem F (odd levels, b = 2q).** Let i be odd with 3 ≤ i ≤ 17 and let q be a prime with
-  **q ≥ q₀(i) = 12i² − 10i + 1** and **gcd(q − 1, i − 2) = 1**. Then **T_{i+1}(2q) ≤ (2q − 2i)·T_i(2q)**.
+- **[P] Theorem F (odd levels, b = 2q), as it stands after the referee.** Let i be odd with 3 ≤ i ≤ 17 and let q be a
+  prime with **q ≥ q₀(i) = 12i² − 10i + 1**. Then **T_{i+1}(2q) ≤ (2q − 2i)·T_i(2q)**.
   - The thresholds are q₀ = 79, 251, 519, 883, 1343, 1899, 2551, 3299 for i = 3, 5, …, 17.
-  - For i = 3 this is Theorem E (L3), the gcd condition being empty. For i = 5 the condition reads q ≢ 1 (mod 3).
+  - For i = 3 this is Theorem E (L3).
+  - The submitted version also required gcd(q − 1, i − 2) = 1. The classes that needed it are now bounded by **the
+    referee's argument (`W2/REFEREE-P1T5.md` §3), checked by the author** (§3, Step 6).
   - The proof is uniform in i. Only its last step — the sign of finitely many explicit affine functions of q — was
     evaluated by an exact-arithmetic script for each i (`oddtable.py`). For i ≥ 19 it was not run: [J] the same pattern (binding class
     plain (0,0), failing exactly at d | i − 2) holds at every i checked, but no proof for all i is written.
 - **Level 5 for b = 2q, what is known:**
-  - proved for every prime q ≥ 251 with q ≡ 2 (mod 3);
-  - verified by exact count for every prime 7 ≤ q ≤ 31 (§5). For q = 5 level 5 is not posed, since 2i = b;
-  - **open** for the primes in between, and for q ≡ 1 (mod 3) above 251. The exact failing line is in §3, Step 6.
+  - proved for every prime q ≥ 251 (Theorem F with the referee's §3);
+  - for every prime q ≥ 149 by the referee's four-cap computation (§3c). It is not refereed; I checked it with my own
+    exact script and by reading;
+  - verified by exact count for every prime 7 ≤ q ≤ 31 (§5), and at q = 37 by the referee's count
+    (`W2/REFEREE-P1T5.md` §2). For q = 5 level 5 is not posed, since 2i = b;
+  - **open** at the primes 41 ≤ q ≤ 139 (after the referee's §3, his count at q = 37 and his four-cap computation, §3c). With the
+    one-cap and two-cap bounds alone the gap would be 41 ≤ q ≤ 241.
 - **Even levels ≥ 6 (§4).** The flip is missing at the members and at their parents (exact reason in §4).
-  - **Route tried:** the grandparents' flip (Theorem B (i) at depth i − 2). It gives Σ ≥ 0 over the descendants of
-    every residue r₀ with ord_q(3s) ≥ 5 for i = 6, for large q. It **fails** at the special residue (3s ≡ 1) and at
-    ord_q(3s) ∈ {2, 3, 4}. The special residue and order 2 (3s ≡ −1) exist for every q, so no congruence condition on q
+  - **Route tried:** the grandparents' flip (Theorem B (i) at depth i − 2). For i = 6, **with the one-cap family
+    bound F**, it gives Σ ≥ 0 over the descendants of every residue r₀ with ord_q(3s) ≥ 5 for large q, and fails at the
+    special residue (3s ≡ 1) and at ord_q(3s) ∈ {2, 3, 4}.
+  - With the referee's four-cap family bound, at i = 6 and q = 100001, only ord 2 (3s ≡ −1) still fails
+    (`W2/REFEREE-P1T5.md` §4, a computation at one q). Order 2 exists for every q, so no congruence condition on q
     rescues it. Exact failing line and the missing lemma: §4.
   - **[V]** Level 6 holds at every base where it was counted (b = 14, 22, 26, 34).
-- **Consecutive ratios [V]:** r_i = T_{i+1}/((b − 2i)T_i). Over all 598 bases b ≤ 600 with counts on file (864 pairs),
-  r_{i+1} ≤ r_i at every i ≥ 2. At i = 1 it fails at 12 bases, all divisible by 8 (b = 8, 48, 80, 120, 240, 288, …, 576).
+- **Consecutive ratios [V]:** r_i = T_{i+1}/((b − 2i)T_i). Over all 598 bases b ≤ 600 with counts on file there are 864
+  pairs: 594 at i = 1 and about 270 at i ≥ 2 (192 of these at i = 2, b ≤ 200; referee R5). r_{i+1} ≤ r_i at every
+  i ≥ 2. At i = 1 it fails at 12 bases, all divisible by 8 (b = 8, 48, 80, 120, 240, 288, …, 576).
   T_i is log-concave (T_{i+1}T_{i−1} ≤ T_i²) at every base except b = 8. Conjecture M below.
 - **2q²:** not done. §6 says what would carry over.
 
@@ -118,15 +127,34 @@ slope at q = 10⁶.
 - **Binding class:** plain type, w = 0, y = 0. Its pair is an all-even (0,0) parent with o = 0 and E = 4i − 3, bound
   q − 2i(4i − 3) − (2i − 1), with its θ-image, o = 1, E = 2i − 2, bound −2(i − 1)(2i − 1). Their sum is
   **q − (12i² − 10i + 1)**. By hand, this reproduces 79 at i = 3 (L3).
-- **Failing classes:** exactly the types d ≥ 2 with d | i − 2. They are the pairs in which a family with o = i − 1
+- **Failing classes of the one-cap bound:** exactly the types d ≥ 2 with d | i − 2. They are the pairs in which a family with o = i − 1
   (the (1,1) members, u = o = i − 1) or o = i + 1 (the (0,0) members, u = e = i − 1) is paired with a family with o = i.
   Since u − 1 = i − 2 ≡ 0 (mod d), Lb = 2u, so v_bad = −2, the slope is 0 and the value is −2E − 2. The partner with
   o = i has every member pattern ≥ 0, but its mixed members give exactly 0, so its bound has slope 0 as well. The pair
   sum is negative for every q.
   - At i = 5, d = 3 these are the classes (w, y) = (3, 1), (4, 0), (4, 1), (5, 0), with values −18, −20, −20, −18
     (`pairs5_out.txt`, which lists every pair at i = 5 as an exact affine function of q).
-- **Why the gcd condition removes them:** an element 3s of order d exists mod q iff d | q − 1. So for gcd(q − 1, i − 2) = 1
-  there is no such r₀.
+- **Why the gcd condition removed them** (submitted version): an element 3s of order d exists mod q iff d | q − 1. So
+  for gcd(q − 1, i − 2) = 1 there is no such r₀.
+- **The two-cap bound for these classes: the referee's argument (`W2/REFEREE-P1T5.md` §3), checked by the author.**
+  - **o = i:** both diagonal patterns have u = i. This would be exceptional only if d | i − 1, impossible with
+    d | i − 2 and d ≥ 2, so both have value +2; mixed has 0. Hence Φ ≥ 0.
+  - **o = i − 1, the values:** (1,1) has u = i − 1 ≡ 1 (mod d), value −2. (0,0) has u = i + 1; it would be exceptional
+    only if d | i, which with d | i − 2 forces d | 2, impossible as d | i − 2 is odd; value +4. Mixed has 2(i + 1) − 2i
+    = +2. So Φ = 2N + 2m₀₀ − 4m₁₁.
+  - **o = i − 1, the caps:** Lemma 8 at depth i − 1 gives m₁₀ + m₁₁ ≤ A (Π₂ = 1) and m₀₁ + m₁₁ ≤ A (Π₃ = 1). So
+    m₀₀ ≥ N − 2A + m₁₁, and Φ ≥ 2N + 2·max(0, N − 2A + m₁₁) − 4m₁₁. This is piecewise linear and decreasing in m₁₁, so
+    on 0 ≤ m₁₁ ≤ A, with N ≥ A, its minimum is at m₁₁ = A: Φ ≥ 4N − 6A.
+  - With N ≥ q − E and E ≤ 4i − 3: Φ ≥ q − 4E − 3 ≥ q − 16i + 9. N ≥ A holds once q ≥ 2E + 1, which follows from
+    q ≥ 8i − 5.
+  - **o = i + 1:** the same with (0,0) and (1,1) exchanged, using the caps on Π₂ = 0 and Π₃ = 0.
+
+  So every failing pair is ≥ q − 16i + 9 > 0 for q ≥ q₀(i). I re-derived each line above.
+  **[V]** On data (`r1check.py`; ivory b = 14, output `r1check_ivory.txt`; M4 b = 26, 38, 62, output
+  `r1check_m4.txt`). These are every family with o ∈ {i − 1, i, i + 1} of every parent whose r₀ has ord_q(3s) = 3,
+  at i = 5 and q = 7, 13, 19, 31 (176, 2988, 8700, 79078 families). Every o = i family has Φ ≥ 0. Every o = i ∓ 1 family
+  satisfies the two-cap bound and, where N ≥ A, Φ ≥ 4N − 6A. The least margin Φ − (q − 4E − 3) is 10, 16, 12 at
+  q = 13, 19, 31 (at q = 7, N < A throughout). **Checked by the author: holds.**
 
 Output (`oddtable_out.txt`):
 
@@ -160,6 +188,41 @@ Hence Theorem F. ∎
 No violation at b = 14 (i = 5), 22 (i = 3, 5) and 26 (i = 3) on ivory (`famcheck5_small.txt`), nor at b = 26 and 34 (i = 5) on the M4
 (`famcheck5_m4.txt`: 30204 and 124288 parents; Σ(Lb − 10) = 338220 and 2471268 per τ).
 
+## 3c. Four-cap thresholds (the referee's computation, checked by the author; not refereed)
+
+**The claim (`W2/REFEREE-P1T5.md` §3b).** Replace Step 4's bound by the exact minimum V(q) of the linear program
+min Σ_p v_p m_p over m = (m₀₀, m₀₁, m₁₀, m₁₁) ≥ 0, subject to:
+- q − E ≤ Σ m ≤ q;
+- the four Lemma-8 caps: members with Π₂ = 0, with Π₂ = 1, with Π₃ = 0 and with Π₃ = 1 each number at most A;
+- min(V, 0) for special r₀ with x = y.
+
+Then the least Q with every θ-pair sum ≥ 0 (and every family's V nondecreasing at Q) is Q = 49, 143, 285 for
+i = 3, 5, 7.
+
+**Standing:** the referee's computation, checked by the author to the following extent.
+- **(a) The convexity argument, checked by reading.** The value of a minimising linear program is a convex function
+  of its right-hand side. Here the right-hand side is affine in q (q − E, q, A = (q + 1)/2), so V is convex in q. If
+  V(Q + 1) ≥ V(Q), then V is nondecreasing on every integer ≥ Q. min(V, 0) keeps this property, and a sum of
+  nondecreasing functions that is ≥ 0 at Q stays ≥ 0. Every constraint is a valid one (Step 3 and Lemma 8 at depth
+  i − 1), so V is a valid lower bound for Φ.
+- **(b) The three thresholds, with my own exact script.** `lpmine.py` uses my own vertex enumeration (`eventable.lpmin`)
+  and my own Lb (`oddtable.Lb`), in exact Fractions, over every type (plain, special, d = 2 … 2i − 1) and every class
+  (w, y). It checks that the property holds at Q and fails at Q − 1 (outputs `lpmine_ivory.txt`, `lpmine_m4.txt`):
+
+  | i | holds at | fails at | failing types at Q − 1, class (0,0), pair sum −2 |
+  |---|---|---|---|
+  | 3 | 49 | 48 | d = 2, 4 |
+  | 5 | 143 | 142 | d = 2, 4, 8 |
+  | 7 | 285 | 284 | d = 2, 3, 4, 6, 12 |
+
+  This agrees with the referee's binding classes. Since the property persists, Q is the least threshold by this
+  criterion.
+- **Not checked:** larger i; and whether the referee's `lpq0.py` and my script share an error in the shared definitions
+  (both rest on Steps 2–3 as written).
+
+**Consequence (not folded into Theorem F).** Level i holds for b = 2q for every prime q ≥ 49 (i = 3), q ≥ 149 (i = 5),
+q ≥ 293 (i = 7), subject to the standing above.
+
 ## 4. Even levels ≥ 6
 
 **Why the flip is missing (proved; Ref3 §8b and P1T Proposition D).** For even i ≥ 6, R_i = X_{i, i/2−1}.
@@ -180,8 +243,9 @@ m ≥ i/2 − 1 iff it is ≡ 0 mod 2^{(i−2)/2}, and 2^{(i−2)/2} | b^{i−2}
 - So G(g) ≥ the minimum of the linear program Σ n_xy F(o_g, x, y) over n_xy ≥ 0 with Σ n_xy ∈ [q − E_g, q] and the four
   caps. `eventable.py` solves it exactly by vertex enumeration and evaluates the θ_g-pair sums.
 
-**Result of the route (i = 6; `eventable.py`, `evenq0.py`, outputs `evenq0_6.txt` and the ivory checks quoted
-here).**
+**Result of the route with the one-cap family bound F (i = 6; `eventable.py`, `evenq0.py`, outputs `evenq0_6.txt` and
+the ivory checks quoted here).** (Referee R4: with the four-cap family bound, only ord 2 still fails at q = 100001;
+`W2/REFEREE-P1T5.md` §4, his computation, not re-run here.)
 - At q = 100001 every θ_g-pair sum is ≥ 0 for the plain type (ord_q(3s) ≥ 12) and for ord_q(3s) ∈ {5, …, 11}.
   The least q found by bisection is **460** for the plain type and for each order 5 … 11; the sums are ≥ 0 at
   q = 460, 920 and 4600 as well (`evenq0_6.txt`). Monotonicity in q of the LP bound is not proved, so this is a
@@ -192,7 +256,7 @@ here).**
   - for ord 3, in 8 classes;
   - for ord 4, in 4 classes.
 
-**The exact failing line (proved by the same arithmetic).** Take ord 2 (3s ≡ −1 mod q). By Lemma 6′ every odd
+**The exact failing line of the one-cap bound (proved by the same arithmetic).** Take ord 2 (3s ≡ −1 mod q). By Lemma 6′ every odd
 u ∈ {3, 5} is exceptional, so every parent family with odd o_p (o_p = 1, 3, 5, and o_p = 7, 9 by e = 5, 3) has a bound of
 slope 0 and negative value.
 - In a grandfamily with o_g even, the mixed parents (o_p = o_g + 1, odd) can fill the whole grandfamily (the caps of
@@ -201,10 +265,13 @@ slope 0 and negative value.
   (n₀₀ = n₁₁ = A).
 - So both members of the pair are bounded only by −c·q.
 
-The special residue fails the same way through o_p = 0 (u = 0, L ≥ 0).
+The special residue fails the same way through o_p = 0 (u = 0, L ≥ 0). With four caps the referee finds that only ord 2
+remains (his §4): every odd u is exceptional there, the (0,0) value equals the mixed value, and the extra caps gain
+nothing.
 
-**The missing lemma** that would finish level 6 for b = 2q, q ≥ q₀: the negative mass of these few residues r₀ (special,
-ord 2, 3, 4: at most 1 + 1 + 2 + 2 = 6 residues) is O(q) per grandfamily pair. The positive mass of every other residue
+**The missing lemma** that would finish level 6 for b = 2q, q ≥ q₀. With the one-cap bound the negative mass comes from
+at most 1 + 1 + 2 + 2 = 6 residues r₀ (special, ord 2, 3, 4); with the referee's four-cap bound, from the one residue
+3s ≡ −1. That mass is O(q) per grandfamily pair. The positive mass of every other residue
 is ≥ c·q² per pair. So it suffices that
   #{grandparents g ∈ Y_4 with g ≡ r₀ (mod 2q)} ≤ C·q·#{grandparents g ∈ Y_4 with g ≡ r₀′ (mod 2q)}
 for every r₀ in the exceptional set and some plain r₀′, with C explicit (e.g. C = 1/100). This is a statement on the
@@ -219,7 +286,8 @@ r_i = T_{i+1}/((b − 2i)T_i). Together with level 5 for b = 2q (where proved), 
 level.
 
 Evidence (`ratios.py`, `ratios_out.txt`; data: every count file of the three P1T reports and TB.3):
-- 864 consecutive pairs over 598 bases, no failure at i ≥ 2;
+- 864 consecutive pairs over 598 bases: 594 at i = 1 (12 failures, below) and about 270 at i ≥ 2, with no failure.
+  The evidence for Conjecture M is these ≈ 270 pairs, not 864 (referee R5);
 - the depth reached is i ≤ 3 for b ≤ 200, i ≤ 2 for b ≤ 600, and deeper (full depth) for b ≤ 20 and b = 2q ≤ 34.
 
 At i = 1 the analogue fails exactly at b = 8, 48, 80, 120, 240, 288, 336, 360, 480, 504, 528, 576 (all ≡ 0 mod 8; the
@@ -253,7 +321,8 @@ No class of any `mtree` file has a positive excess at any level counted.
 - Level 5 holds at every prime 7 ≤ q ≤ 31; level 6 at q = 7, 11, 13, 17.
 - The margin is 2i + 1 to within 0.07 at every q ≥ 11.
 - The run times (b = 58: about 5 min; b = 62: about 8 min, one process) put q = 37 (b = 74, depth 6) at about 20
-  minutes. That is beyond "a few minutes", so the exact range stops at q = 31, and the gap 37 ≤ q ≤ 241 is open.
+  minutes. That is beyond "a few minutes", so my exact range stops at q = 31. The referee counted q = 37 (excess 10735308778 > 0;
+  `W2/REFEREE-P1T5.md` §2). The gap as it now stands is in §0.
 
 ## 6. 2q² (not done) and what remains
 
@@ -262,7 +331,8 @@ No class of any `mtree` file has a positive excess at any level counted.
   term p (Ref3 §8a). I expect level i for 2p² with a threshold of order 12i² + O(i·p) relative to Q = p². It is not
   written.
 - **Open:**
-  - level 5 for b = 2q at the primes 37 ≤ q ≤ 241, and at q ≡ 1 (mod 3), q ≥ 251;
+  - level 5 for b = 2q at the primes 41 ≤ q ≤ 139 (after the referee's §3, his count at q = 37 and his four-cap computation, §3c). With the
+    one-cap and two-cap bounds alone the gap would be 41 ≤ q ≤ 241;
   - odd i ≥ 19 (only the finite table is missing; see Step 6);
   - every even level ≥ 6 (§4);
   - Conjecture M.
@@ -282,4 +352,8 @@ No class of any `mtree` file has a positive excess at any level counted.
   - the two long ivory runs above;
   - one call contained a `sleep 0` (a no-op, but the rule says no sleep);
   - many short status calls to the M4 while runs were going (single `ls`/`cat`, no loop).
+- Repairs leg (after `W2/REFEREE-P1T5.md`):
+  - ivory runs ≤ 4.2 s (`lpmine.py 3:49` 4.2 s; `r1check.py 14` 0.06 s), in the full form;
+  - M4: busy count 2, then `run7.sh` (PID 17880, started 18:41:39 UTC, finished by 18:42:20 UTC);
+  - one look at the M4 per piece of work, no sleep.
 - `W2/P1-CONJECTURE-T.md` and `W2/P1T-LEVEL3.md` were not touched. Nothing pushed or sent.

@@ -8,7 +8,7 @@ echo "BATCH START $(date -u +%FT%TZ) pid $$ order $ORDER" >> $LOG
 while read F; do
   [ -z "$F" ] && continue
   for i in $(seq 1 60); do
-    other=$(find logs -name '*.log' -newermt '-60 seconds' ! -name 'R6Rows69*' ! -name 'R6Tab69OK*' | head -1)
+    other=$(find logs -name '*.log' -newermt '-60 seconds' ! -name 'R6Rows69*' ! -name 'R6Tab69OK*' ! -name 'R6Check69*' ! -name 'R6CheckD69*' | head -1)
     [ -z "$other" ] && break
     sleep 10
   done

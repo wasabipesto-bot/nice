@@ -64,7 +64,7 @@ def memOK (q p v m : Nat) : Bool :=
 /-- members of one class: all valid, strictly increasing -/
 def memsOK (q p v : Nat) : Nat → List Nat → Bool
   | _, [] => true
-  | prev, m :: l => and (and (Nat.blt prev m) (memOK q p v m)) (memsOK q p v (Nat.add m 1) l)
+  | prev, m :: l => and (and (Nat.ble prev m) (memOK q p v m)) (memsOK q p v (Nat.add m 1) l)
 
 /-- the classes: `v < q` strictly increasing, members valid -/
 def classesOK (q p : Nat) : Nat → List (Nat × List Nat) → Bool

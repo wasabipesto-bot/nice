@@ -1,0 +1,10 @@
+case (4, (0,), (), 1, 2, 1, (2,)) pairs 64 sign-identity mismatches 0 projection mismatches 0
+case (4, (0,), (3,), 2, 2, 1, (1,)) pairs 256 sign-identity mismatches 0 projection mismatches 0
+case (5, (0,), (4,), 1, 3, 1, (2,)) pairs 625 sign-identity mismatches 0 projection mismatches 0
+case (5, (0, 1), (), 1, 3, 1, (2, 1)) pairs 625 sign-identity mismatches 0 projection mismatches 0
+case (5, (0, 1), (4,), 2, 2, 0, (1, 1)) pairs 625 sign-identity mismatches 0 projection mismatches 0
+case (4, (0, 1), (), 2, 2, 1, (2, 2)) pairs 256 sign-identity mismatches 0 projection mismatches 0
+case (5, (2,), (0, 1), 1, 2, 0, (0,)) pairs 125 sign-identity mismatches 0 projection mismatches 0
+total pairs 2576 mismatches (a) 0 (c) 0
+Chapman-Kolmogorov + brute-force kernel mismatches: 0 0 0
+mutated kernel: projection mismatches 3 (must be > 0)

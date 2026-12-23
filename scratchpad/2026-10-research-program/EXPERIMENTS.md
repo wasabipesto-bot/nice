@@ -5,6 +5,29 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## TB.6 Conjecture T for b = 2q at the odd levels 3 to 17, and level 5 up to a finite gap (ours; written; refereed once with independent recounts; the referee's repair checked by the author; not in Lean) (2026-12-23 18:06, referee 18:40, repairs 18:42 UTC; `W2/P1T-LEVEL5.md`, `W2/p1t/level5/`, `W2/REFEREE-P1T5.md`, `W2/p1t5-ref/`)
+
+- **Theorem F** (as it now stands): for every odd i with 3 ≤ i ≤ 17 and every prime q ≥ q₀(i) = 12i² − 10i + 1, with no congruence
+  condition, T_{i+1}(2q) ≤ (2q − 2i)·T_i(2q). Thresholds 79, 251, 519, 883, 1343, 1899, 2551, 3299 for i = 3, 5, …, 17. At i = 3 it is
+  Theorem E of TB.5 with the same 79.
+- **Its two parts and their standing:** the author's proof (Lemma 6′, Steps 1 to 5, and a finite exact computation per i,
+  `oddtable.py`), refereed once, the threshold re-derived by hand and by the referee's own script for every odd i ≤ 17; and the
+  classes where ord_q(3s) divides i − 2, covered by the referee's two-cap argument (his §3: both caps on the bad diagonal give
+  Φ ≥ 4N − 6A ≥ q − 16i + 9), checked line by line by the author and on 88,942 families (q = 7, 13, 19, 31 at i = 5, least margin 10).
+  For i ≥ 19 the last step was not run (a judgement that the pattern continues).
+- **Level 5:** proved for q ≥ 251 (Theorem F); holds for 149 ≤ q < 251 by the referee's exact four-cap linear program (thresholds
+  49, 143, 285 for i = 3, 5, 7; the referee's computation, confirmed at the three thresholds by an exact script of the author;
+  NOT refereed as a proof); exact counts for 7 ≤ q ≤ 37 (the author's to 31, the referee's independent counter throughout and at
+  37); OPEN at the primes 41 ≤ q ≤ 139 (a count is running; no outcome is recorded).
+- **Recounts:** every count of the author reproduced by the referee's own counter; every family inequality checked on data at
+  q = 7 to 37, no violation.
+- **OPEN:** every even level i ≥ 6 for 2q (the flip is missing at the members and at their parents; with the referee's four-cap
+  family bound only the class 3s ≡ −1 still fails at i = 6, a computation at one q; level 6 verified only at q = 7, 11, 13, 17);
+  every level ≥ 5 for 2q²; every level for other composite bases that are not prime powers.
+- **Conjecture M** (a conjecture): the consecutive ratios r_i = T_{i+1}/((b − 2i)T_i) are non-increasing in i for i ≥ 2; it rests on
+  about 270 pairs (not 864: R5).
+- **Not checked by the referee:** the author's code, i ≥ 19, the even-level linear program, 2q².
+
 ## EX.14 The two-sided question for cubes: what is proved, and the open comparison (CT) (ours, from an outside model's lead; written; refereed once with independent recomputation, repairs applied; the referee's label EX.Q10) (2026-12-23 18:19 referee, repairs 18:23 UTC; `EX/Q-CUBES-TWOSIDED.md`, `EX/q10/`, `EX/REFEREE-Q10.md`, `EX/q10-ref/`; the lead `ADVISOR/2026-12-23-cubes.md`)
 
 - **Nothing unconditional about existence follows.** (CT_K) and (SB_dig) are open.
@@ -69,13 +92,13 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   {2^k : k ≥ 3, 4 ∤ k}, Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b); more precisely Q₁ ≤ (676/625 + o(1))·M₁ and Q₀ ≥ (1 − o(1))·M₀; the threshold
   is ineffective.
 - **Proved outright:** Proposition S (the sign identity for prescribed labels), Lemmas T, F, Θ. **A step-by-step correspondence to
-  the paper's proof, checked once:** Theorem J^R (the pattern version of §4 (1)–(2)) and the §8 chain.
+  the paper's proof, checked once:** Theorem J^R (the pattern version of §4 (1)–(2)) and the §8 chain. [Superseded 2026-12-23: checked by two referees, see the update below.]
 - **The referee's finding on the hypothesis as first written (in his words):** "H3^int is NOT the paper as written": of its 18
   displays 8 are used within their stated scope, one ((5)) with a larger family than stated, its proof generic, and 8 are specific
   to the paper's distinctness setting and were replaced by the report's own proved arguments; and "line 182 is false as written for
   a forbidden label": for b = 2^k and the forbidden label 0 the units digit of n³ is 0 with probability at least b^(−1/3)/2, not
   O(b^(−1/2)) (Pr·√b = 1.41, 2.0, 2.83, 4.0, 5.66, 8.0 at k = 3 to 18). The paper's own results are unaffected (line 254 uses the low
-  failure only for A = ∅). In the report this part is replaced by Lemma Θ.
+  failure only for A = ∅). In the report this part is replaced by Lemma Θ. [Superseded 2026-12-23: see the correction in the update below.]
 - **Negative results:** route (c) shows, over the class of all probability laws on exterior words, that no bound of the doubled
   mass by distinctness-and-avoidance probabilities on supersets of one fixed set holds (narrowed by the referee; ratio
   ≈ n_T³/(3n_e²)); route (b)'s figure 6.25 is a heuristic.
@@ -84,6 +107,22 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   test the asymptotic claim.
 - **Not checked by the referee:** the paper's displays in H3^int′ themselves (H8's and H27's re-derivations used); H1, H2, C1.3's
   Theorem C beyond the places changed; the report's `verify16.py` and `lowpat.c`; the outside Lean development.
+- **Update (2026-12-23 18:42 UTC; second referee, `EX/REFEREE-P16-SECOND.md`, `EX/p16-ref2/`; the report repaired, R8 to R11):**
+  Theorem P16 is proved with repairs, conditionally, no mathematical gap found; the pattern argument has been "checked by two
+  referees at the depth of a step-by-step correspondence with the paper" (the second referee's wording). The hypothesis list as
+  the repaired report states it: H1 (open), H2 (checked once), H3⁺ = H3 + §4 (1)–(2) + §10 (1), (1t), and H3^int′ completed by
+  R9 = the paper's lines 117, 71–75, 164 (with the Cauchy step of 170–172), the collision part of 182, §2's continuous estimates
+  through depth c with unequal word lengths (lines 50 and 248), §4.1's set-up (lines 224–232), (4) at 216, (5) at 236–240 (family
+  size as a parameter), 244, §5 (1) with 266 and 307, §6 (1), §7 (1), and §8's separation of the outside tests (lines 627, 638,
+  640), each for lists of size ≤ b/20 + 4: statements of the paper used within their stated scope, read by H8 or H27; the R9
+  additions are not new assumptions. **Correction of the earlier sentence on the paper's line 182:** the line is false as written
+  (confirmed by direct count: Pr(n³ ≡ 0 mod 2^k) = 2^(−⌈k/3⌉) for k = 3 to 20), and the paper itself states and proves the right
+  rate at its line 751 (§9.1, the report's Lemma Θ) and uses the low start with a nonempty list at line 749; the earlier wording
+  that this case was read by nobody is withdrawn. R10: the e^(−4b) of the report's §3.4 step 1 needs G larger than the paper
+  needs; R11: the factor e^(0.3) holds for r + |W| ≤ 5, which covers EXT-a⁺ (ii). Q₁ ≤ (676/625 + o(1))·M₁ unchanged.
+  The second referee reproduced the small-base tests with his own programs (b = 32 depths 1 to 5, b = 64 depths ≤ 4; Proposition S
+  on 2,576 word pairs). Not checked by either referee: the H3^int′ displays beyond scope and wording (read once by this
+  program), H1, H2, b = 64 at depth 5, the outside Lean development. Conjecture 1 stays OPEN: H1 is open.
 
 ## TB.5 Conjecture T at level 3 for the bases 2q, and for 2p² (ours; written; refereed once with an independent recount, repairs applied; the 2p² proof written by the referee and checked once by the author; not in Lean) (2026-12-23 17:27, referee 17:47, repairs and the check of the 2p² proof 17:48 UTC; `W2/P1T-LEVEL3.md`, `W2/p1t/level3/`, `W2/REFEREE-P1T3.md`, `W2/p1t3-ref/`, `W2/REFEREE-P1T3-R4.md`)
 
@@ -106,6 +145,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   computation.
 - Conjecture T stays open in general: at levels ≥ 5 for these bases and at every level for every other composite base that is
   not a prime power.
+- **Pointer (2026-12-23):** level 3 for 2q is the case i = 3 of Theorem F (TB.6), with the same threshold 79.
 
 ## BX.7 No further congruence: a theorem for every admissible base from 7,022 (ours; written; refereed once with independent exact recomputation, repairs applied; not in Lean; problem P6) (2026-12-23 16:35, referee 17:38, repairs 17:39 UTC; `W2/P6-TEMPLATES.md`, `W2/p6b/` (certificate files not published yet), `W2/REFEREE-P6B.md`, `W2/p6b-ref/`)
 

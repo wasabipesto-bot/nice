@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 18:28 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 18:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -186,9 +186,14 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   proof checked once, not in Lean):* for b = 2q and b = 2q² (q ≥ 5 prime) Conjecture T holds at the levels i = 1, 2, 3 and 4, so
   T_k(b) ≤ T₁(b)·∏_{1≤i<k}(b − 2i) for k ≤ 5 there. Level 1 for 2q² uses one finite exact count for 5 ≤ q ≤ 23; level 3 for 2q is a
   written proof for q ≥ 79 (refereed once) with exact counts for 5 ≤ q ≤ 73, recounted independently to q ≤ 199; level 3 for 2q²
-  is a proof for q ≥ 13 written by the referee and checked once by the author, with exact counts at q = 5, 7, 11. Conjecture T is
-  verified by exact counts at i = 1, 2, 3 for every b ≤ 200 and at i = 1, 2 for every b ≤ 600; it remains open at every level
-  i ≥ 5 for these bases and at every level for every other composite base that is not a prime power. Also open: the
+  is a proof for q ≥ 13 written by the referee and checked once by the author, with exact counts at q = 5, 7, 11. *Odd levels (TB.6; the
+  referee's sentences):* "For b = 2q, q ≥ 5 prime, Conjecture T is proved at every odd level 3 ≤ i ≤ 17 for all primes
+  q ≥ 12i² − 10i + 1 (a written proof plus a finite exact computation for each i; refereed once, with a referee's repair that removes
+  the author's congruence condition; not in Lean). Level 5 also holds for 7 ≤ q ≤ 37 (exact counts) and, by a sharper referee bound
+  that has not itself been refereed, for every prime q ≥ 149, so it is open only at 41 ≤ q ≤ 139; every even level i ≥ 6 is open for
+  b = 2q (verified at level 6 only for q = 7, 11, 13, 17), every level ≥ 5 is open for b = 2q², and Conjecture T is open at every
+  level for every other composite base that is not a prime power." Conjecture T is verified by exact counts at i = 1, 2, 3 for
+  every b ≤ 200 and at i = 1, 2 for every b ≤ 600. Also open: the
   prime-power bound in Lean.
 - **(P2) The tail law: answered for large prime powers; explicit for primes.** Section 3 of the outside proof of conjecture 3
   (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written, checked by our referee, not in Lean;
@@ -321,16 +326,17 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   coefficients, cannot pass windows of L/6 (proved); route (3), the occupancy large deviation in the projected core, stops
   unless SC(J) (both parts) is proved; the projection step is not the obstruction (proved); where the route stops is a
   judgement for centred memberships (`W2/P14-COVERAGE.md`).
-- **(P15) The exterior with repeated labels (conjecture 1 beyond H1): done conditionally.** *Proved (C1.4, C1.5; written,
-  each refereed once, not in Lean), the referee's sentences:* "Assuming the open estimate H1, a lemma H2 of this program, and
-  statements of the outside paper's Sections 2–8 and 10 as written (each read line by line once by this program, not
-  machine-checked), the paper's own transfer argument, run with the counts of one or two prescribed doubled labels carried as a
-  state, gives the model count (1 + o(1))·ν for exteriors with one or two repeated labels, and with Theorem P15 this gives
-  conjecture 1 for all sufficiently large b in its family {2^k : k ≥ 3, 4 ∤ k}, with an ineffective threshold. This pattern
-  argument has been checked once, step by step against the paper's proof, and H1 is open, so conjecture 1 is not proved."
-  *What remains:* H1, which is P13. An independent second reading of the pattern argument (Theorem J^R and the §8 chain of
-  `EX/P16-EXT.md`), or a Lean formalisation of it, would raise its standing from "checked once"; neither changes the
-  dependence on H1. Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
+- **(P15) The exterior with repeated labels (conjecture 1 beyond H1): done conditionally.** *Proved (C1.4, C1.5; written, not
+  in Lean), the second referee's sentences:* "Assuming the open estimate H1, a lemma H2 of this program, and statements of the
+  outside paper on conjecture 3 (zeolite311/Nice3-proof @ 389b0ab, Sections 2–8 and 10, used within their stated scope, each
+  read line by line once by this program, not machine-checked), the paper's own transfer argument, run with the counts of one
+  or two prescribed doubled labels carried as a state, shows that exteriors with one or two repeated labels occur at the model
+  rate up to a factor 1 + o(1), and with Theorem P15 this gives conjecture 1 for all sufficiently large b in
+  {2^k : k ≥ 3, 4 ∤ k}, in the form Q₁ ≤ (676/625 + o(1))·M₁, with an ineffective threshold. This pattern argument has been
+  checked by two referees at the depth of a step-by-step correspondence with the paper, and H1 is open, so conjecture 1 remains
+  open." *What remains:* H1, which is P13. A Lean formalisation of the pattern argument (Theorem J^R and the §8 chain of
+  `EX/P16-EXT.md`) would raise its standing beyond the two referees' readings; it would not change the dependence on H1.
+  Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head

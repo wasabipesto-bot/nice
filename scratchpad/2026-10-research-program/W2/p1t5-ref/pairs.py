@@ -53,7 +53,7 @@ def solve(M, rhs):          # exact Gaussian elimination, 4x4
                 A[r] = [a - f * bb for a, bb in zip(A[r], A[c])]
     return [A[r][n] / A[r][r] for r in range(n)]
 
-def F_lp(i, d, w, x, y, q):
+def F_lp_raw(i, d, w, x, y, q):
     o = w + x + y
     pats = ('00', '01', '10', '11')         # (Pi2, Pi3)
     v = [lb(i, o, p, d) - 2 * i for p in pats]
@@ -71,6 +71,10 @@ def F_lp(i, d, w, x, y, q):
             best = val if best is None or val < best else best
     if best is None:            # infeasible polytope (cannot happen for q >= q0)
         best = Fr(0)
+    return best
+
+def F_lp(i, d, w, x, y, q):
+    best = F_lp_raw(i, d, w, x, y, q)
     if d == 1 and x == y:
         best = min(best, Fr(0))
     return best

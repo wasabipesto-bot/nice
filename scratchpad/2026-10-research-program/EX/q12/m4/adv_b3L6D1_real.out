@@ -1,0 +1,12 @@
+# ctx b=3 L=6 D=1 mode=adv seed=1 mu=2 Wc=14 Ws=8 elems=3768 pairs=8 UNIMOD=1 DFREQ=10 LR=0.08
+  mf best t=0.30
+adv restart=0 null=0 b=3 L=6 D=1 |Delta|=8.770611e-02 avgB=3.6085e-01 avgD=2.7314e-01 |Dsamp|=8.6765e-02 |Dcarry|=9.4151e-04 maxpt=9.0574e-02 elems=3768 pairs=8
+adv restart=1 null=0 b=3 L=6 D=1 |Delta|=2.584862e-01 avgB=2.5832e-01 avgD=1.6168e-04 |Dsamp|=2.5848e-01 |Dcarry|=9.5209e-06 maxpt=3.3347e-01 elems=3768 pairs=8
+adv restart=2 null=0 b=3 L=6 D=1 |Delta|=1.673297e-01 avgB=1.6726e-01 avgD=6.7901e-05 |Dsamp|=1.6737e-01 |Dcarry|=4.1038e-05 maxpt=2.4650e-01 elems=3768 pairs=8
+adv restart=3 null=0 b=3 L=6 D=1 |Delta|=1.710700e-01 avgB=1.7104e-01 avgD=2.9829e-05 |Dsamp|=1.7113e-01 |Dcarry|=6.2889e-05 maxpt=2.6890e-01 elems=3768 pairs=8
+adv restart=4 null=0 b=3 L=6 D=1 |Delta|=2.600663e-01 avgB=2.6004e-01 avgD=2.4067e-05 |Dsamp|=2.6007e-01 |Dcarry|=3.1200e-07 maxpt=3.4223e-01 elems=3768 pairs=8
+adv restart=5 null=0 b=3 L=6 D=1 |Delta|=2.401378e-01 avgB=2.4011e-01 avgD=2.6304e-05 |Dsamp|=2.4012e-01 |Dcarry|=1.7695e-05 maxpt=2.9678e-01 elems=3768 pairs=8
+adv restart=6 null=0 b=3 L=6 D=1 |Delta|=1.750653e-01 avgB=1.7545e-01 avgD=3.8279e-04 |Dsamp|=1.7505e-01 |Dcarry|=1.7239e-05 maxpt=2.3273e-01 elems=3768 pairs=8
+adv restart=7 null=0 b=3 L=6 D=1 |Delta|=1.660061e-01 avgB=1.6582e-01 avgD=1.8659e-04 |Dsamp|=1.6602e-01 |Dcarry|=1.3895e-05 maxpt=2.3516e-01 elems=3768 pairs=8
+ADVBEST null=0 b=3 L=6 D=1 |Delta|=2.600663e-01 avgB=2.6004e-01 avgD=2.4067e-05 |Dsamp|=2.6007e-01 |Dcarry|=3.1200e-07 maxpt=3.4223e-01 elems=3768 pairs=8
+  same family on null=1 b=3 L=6 D=1 |Delta|=8.927233e-03 avgB=8.9490e-03 avgD=2.4067e-05 |Dsamp|=8.9275e-03 |Dcarry|=3.1200e-07 maxpt=7.5981e-02 elems=3768 pairs=8

@@ -45,7 +45,7 @@ theorem massU_ge (t : Tab69) (ft : TabFacts t) (hhn : 0 < t.hn) (hhd : 0 < t.hd)
     push_cast
     rw [qv_ipi2]
     unfold qv; simp only [eM]; push_cast; ring
-  rw [hv, ft.sx]
+  rw [hv, ft.sx, mul_div_assoc]
   linarith
 
 /-- `axSum` against a `Finset` sum -/

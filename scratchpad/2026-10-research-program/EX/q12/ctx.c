@@ -394,5 +394,23 @@ int main(int argc, char **argv){
     for (int p = 0; p < npairs; p++) printf("pair r=%lld s=%lld w=%.4f |B-D|=%.5e proj=%.5e\n", pr[p], ps[p], pw[p]/Wtot, cabs(pbd[p]), creal(conj(u)*pbd[p])*pw[p]/Wtot/cabs(d0));
     return 0;
   }
+
+  if (!strcmp(mode, "cylscan")){   /* all digit patterns on the bottom k (and top k) window positions, k <= KMAX; real and null */
+    int KMAX = atoi(argv[6]); const char *out = argv[7]; double best = -1; int bk = 0, bpat = 0, btop = 0;
+    for (int top = 0; top < 2; top++) for (int k = 1; k <= KMAX; k++){
+      int np = 1; for (int t = 0; t < k; t++) np *= b;
+      for (int pat = 0; pat < np; pat++){
+        ones(); int pp = pat;
+        for (int t = 0; t < k; t++){ int j = top ? Wc - k + t : t; int d0 = pp % b; pp /= b; for (int dd = 0; dd < b; dd++) phi[j*b+dd] = dd == d0; }
+        dfresh = 1; cx dr = evalg(0, 0); cx sB = lastB, sD = lastD, sDs = lastDs, sDc = lastDc; double spt = lastPt;
+        dfresh = 0; cx dn = evalg(1, 0); dfresh = 1;
+        printf("cyl %s k=%d pat=%d |Delta|=%.6e avgB=%.4e avgD=%.4e |Dsamp|=%.4e |Dcarry|=%.4e maxpt=%.4e | null |Delta|=%.6e\n",
+               top ? "top" : "bottom", k, pat, cabs(dr), cabs(sB), cabs(sD), cabs(sDs), cabs(sDc), spt, cabs(dn));
+        if (cabs(dr) > best){ best = cabs(dr); bk = k; bpat = pat; btop = top; } } }
+    ones(); int pp = bpat; for (int t = 0; t < bk; t++){ int j = btop ? Wc - bk + t : t; int d0 = pp % b; pp /= b; for (int dd = 0; dd < b; dd++) phi[j*b+dd] = dd == d0; }
+    dfresh = 1; cx d = evalg(0, 0); char tag[96]; snprintf(tag, sizeof tag, "CYLBEST %s k=%d pat=%d", btop ? "top" : "bottom", bk, bpat); report(tag, d);
+    dump(out, cabs(d)); fflush(stdout);
+    return 0;
+  }
   fprintf(stderr, "unknown mode\n"); return 1;
 }
