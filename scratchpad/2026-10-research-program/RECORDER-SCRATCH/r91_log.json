@@ -1,0 +1,282 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 340,
+  "old": "(none)",
+  "new": "EX.4, EX.5, C1.3, S23.1 added above EX.3 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 226,
+  "old": "§17 (3), (5) and the proofs of (4), (6), read line by line\n  here; §8 (1), §8 (3a), §10 (2e) and §10 (3e), read once here, not line by line; none is in Lean for prime powers.",
+  "new": "§17 (3), (5) and the proofs of (4), (6), read line by line\n  here; §§8 and 10 read line by line by one reader each (EX.4; one repair of substance in §10, R1, which the paper's own method supplies); five estimates they call (§2's real mixing estimate, §3's offset energy bound, §4.2's use of §2 beyond its stated range, §6's equidistribution step, §7's smoothing cost) read but not re-derived; none is in Lean for prime powers.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 231,
+  "old": "H1 cannot be proved by the outside\n  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Also open: a line-by-line reading (or Lean) of the\n  paper's §§8 and 10; effective thresholds.",
+  "new": "H1 cannot be proved by the outside\n  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Methods (EX.5): ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) with few flat positions is a separate matter, under check. The sup-norm method along squares is the one published method of the right kind; it breaks for cubes at a named step (after two\n  van der Corput steps the cube window is longer than n, and the alternating sum over four shifted cubes is 6rs′n + const, not\n  constant). Also open: a re-derivation of the five estimates above and second readers for §§8 and 10; effective thresholds.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 243,
+  "old": "(none)",
+  "new": "P15 added after P14 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 174,
+  "old": "P13 and P14 on 2026-12-23 from the\nreadings of the outside proof of conjecture 3 (`Z3/`). Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P14.",
+  "new": "P13 and P14 on 2026-12-23 from the\nreadings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P15.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "(in large prime-power bases existence is reduced, conditionally (written proof, refereed once, resting on an outside written proof), to one open analytic statement, Lemma F′",
+  "new": "(in large prime-power bases existence is reduced, conditionally (written proof, refereed once, resting on an outside written proof whose Sections 8 and 10 were read line by line here, one reader each), to one open analytic statement, Lemma F′",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 75,
+  "old": "- **Open:** the conjecture is a statement for large b = 2ᵏ; the counts at bases 30 and 32 (C8.1, C1.1) show no penalty, and a few percent is not excluded.",
+  "new": "- **Against the conditional existence theorem:** **C1.3 (ours; written, refereed once, six repairs applied; not in Lean):** the open statement H1 of that theorem, with its other two hypotheses, gives the lower bound Q₀ ≥ (1 − o(1))·M₀ but not the upper bound for Q₁, because about 87 % of level-one roots repeat an exterior label and the outside proof counts only distinct exteriors. Two further statements, H4 (the unused alphabet's bias) and EXT (exteriors with one or two repeated labels, constant C_X < 25/6), would give conjecture 1 ([`OPEN.md`](OPEN.md) P15). Exact counts by two programs: b = 8 has Q₀ = 0, Q₁ = 1 (so \"sufficiently large\" is needed); b = 10 has Q₀ = Q₁ = 1; b = 12 and b = 32 have Q₀ = Q₁ = 0, where the conjecture says nothing.\n- **Open:** the conjecture is a statement for large b = 2ᵏ; the counts at bases 30 and 32 (C8.1, C1.1) show no penalty, and a few percent is not excluded.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(end of §1)",
+  "new": "S23.1 paragraph added",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(end of §3b)",
+  "new": "two paragraphs of EX/Q-LITERATURE.md §7 added, with the ℓ¹ scope",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 223,
+  "old": "## 5. Conjectures 1 and 8: shortfalls that turned out not to be there, and one that is undecided",
+  "new": "## 5. Conjectures 1 and 8: shortfalls that turned out not to be there; conjecture 1 from H1",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 233,
+  "old": "- **Undecided:** the last step at base 30 is 2.1σ below the edge model (866 exact hits against 926.9). The\n  base-32 count (`C1/`) is running to decide whether that is a penalty of a few percent or a fluctuation.\n",
+  "new": "- **The last step at base 30** is 2.1σ below the edge model (866 exact hits against 926.9). [M] At base 32 there is no\n  deficit at the level measured: 1,640 against 1,594.03 (1.0288 ± 0.0247); pooled with base 30, 0.9941 ± 0.0200 (C1.1, `C1/`).\n- [P, conditional; refereed once] **Conjecture 1 from H1 (C1.3).** H1 with H2 and the outside paper's §§8, 10, 17 gives\n  Q₀ ≥ (1 − o(1))·M₀, and with one large-deviation statement H4 also Q₀ ~ M₀. Conjecture 1 additionally needs Q₁ ≤ (4 − δ)·M₁.\n  The comparison is two-sided, but it lives on the exterior-distinct event X, and level-one roots with distinct exterior are\n  only about 13 % of Q₁ in the model (at most 4/25 of M₁ by Theorem B). The other 87 % have one or two repeated labels in the\n  exterior, and no statement of the outside paper counts such exteriors. The route stops at EXT, an exterior count with one\n  or two prescribed coincidences with §10 (2e)/(3e) on those events, and at H4, because the paper controls atypical alphabets\n  only to O(b^(−A₀)) against a projection loss e^(Θ(b log log b/log b)). With both, conjecture 1 follows for C_X < 25/6\n  (Theorem C; `OPEN.md` P15). Conjecture 1 gives no information at a base where Q₁ = 0 (Q₁(32) = Q₀(32) = 0, verified);\n  deriving existence from it also needs Q₁(b) > 0 for all large b in the family, which is open (`EX/C1-CONDITIONAL.md`).\n",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EX/C1-CONDITIONAL.md",
+  "line": 4,
+  "old": "the read-only clone\n`2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md`",
+  "new": "the read-only clone, a local clone of `github.com/zeolite311/Nice3-proof`, `paper/Conjecture_3.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/C1-CONDITIONAL.md",
+  "line": 32,
+  "old": "`2026-11-external/dan-1214/conjectures/lean/NicenessConjectures/Statements.lean`",
+  "new": "a local clone of `github.com/danstoyell/nice_numbers_research`, `conjectures/lean/NicenessConjectures/Statements.lean`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-C1H.md",
+  "line": 4,
+  "old": "the read-only clone\n`2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md`",
+  "new": "the read-only clone, a local clone of `github.com/zeolite311/Nice3-proof`, `paper/Conjecture_3.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-C1H.md",
+  "line": 23,
+  "old": "`2026-11-external/dan-1214/conjectures/lean/NicenessConjectures/Statements.lean`",
+  "new": "a local clone of `github.com/danstoyell/nice_numbers_research`, `conjectures/lean/NicenessConjectures/Statements.lean`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/H3-SECTION8.md",
+  "line": 3,
+  "old": "the read-only clone `2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md`",
+  "new": "the read-only clone, a local clone of `github.com/zeolite311/Nice3-proof`, `paper/Conjecture_3.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/H3-SECTION10.md",
+  "line": 4,
+  "old": "read-only clone `2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md`",
+  "new": "read-only clone, a local clone of `github.com/zeolite311/Nice3-proof`, `paper/Conjecture_3.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 184,
+  "old": "The user tabled N2",
+  "new": "The maintainer tabled N2",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 188,
+  "old": "The user ruled out",
+  "new": "The maintainer ruled out",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-LITERATURE.md",
+  "line": 218,
+  "old": "(`PUBLIC/DEAD-ENDS.md` §7)",
+  "new": "(`DEAD-ENDS.md` §7)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 208,
+  "old": "`../2026-11-fresh-eyes/NOTES.md`",
+  "new": "the fresh-eyes notes of 2026-11 (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 14,
+  "old": "`2026-11-fresh-eyes/NOTES.md`",
+  "new": "the fresh-eyes notes of 2026-11 (not published)",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 208,
+  "old": "`../2026-08-cost-probability/METHODOLOGY.md`",
+  "new": "the cost-probability model's methodology (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 27,
+  "old": "`2026-08-cost-probability/curve.json`",
+  "new": "the cost-probability curve's data (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 40,
+  "old": "`G2/BUILD-NOTES-WIDE.md`",
+  "new": "the wide-path build notes (not published)",
+  "times": 3,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 201,
+  "old": "`PUBLIC/DEAD-ENDS.md`",
+  "new": "`DEAD-ENDS.md`",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 207,
+  "old": "`PUBLIC/RESULTS.md`",
+  "new": "`RESULTS.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 207,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 206,
+  "old": "`TOOLS/IVORY-RULES.md`",
+  "new": "the machine rules (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 210,
+  "old": "`../2026-10-next-steps/BACKLOG.md`",
+  "new": "the 2026-10 backlog (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "S23/DESIGN.md",
+  "line": 211,
+  "old": "`../2026-11-midout-design/DESIGN.md`",
+  "new": "the middle-out design (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/H3-SECTION8.md",
+  "line": 310,
+  "old": "(`lean/`)",
+  "new": "(in the outside repository)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/H3-SECTION10.md",
+  "line": 3,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-LITERATURE.md",
+  "line": 4,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-LITERATURE.md",
+  "line": 4,
+  "old": "`EX/q1/`",
+  "new": "EX/q1 (downloaded papers; not published)",
+  "times": 2,
+  "mech": true
+ }
+]

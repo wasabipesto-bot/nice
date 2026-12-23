@@ -1,0 +1,10 @@
+companion points (e = lam):
+  lam=0.332 q=0.034: C=0.8497518971 Z=0.9491515184
+  lam=0.332 q=0.0: C=0.8664000000 Z=0.9508513067
+R_end saddle vs exact DP (L=1000):
+  lam=0.3 e=0.3: saddle 0.05033  exact 0.05015
+  lam=0.3 e=0.28: saddle 0.00909  exact 0.01132
+  lam=0.3 e=0.25: saddle 0.00148  exact 0.00415
+  lam=0.33 e=0.3: saddle 0.00623  exact 0.00864
+rate 0.85, cap 0.3326: best Z=0.949138 at lam=0.3326 e=0.3298 q=0.0270 C=0.849519
+rate 0.867, cap 0.3326: best Z=0.950895 at lam=0.3326 e=0.3326 q=0.0000 C=0.866520

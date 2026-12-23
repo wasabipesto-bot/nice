@@ -58,6 +58,13 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
 - [J, literature] No algorithm and no lower bound was found for a sparse test on an interior block of a product
   (`ADVISOR/2026-12-01-middle-join.md`).
 
+- [J] **New ideas for the search itself (S23.1).** Thirteen directions were examined against the record and dropped, none
+  above an order of magnitude at bases 60 to 70: obstructions from residues, ends, parity and quadratic residues; further
+  congruences (mod (b − 1)², b + 1, b² + b + 1, b^r ± 1, per-power digit sums); exact counting or sampling without listing; a
+  search around the cube's middle digits or designed roots; lattices, Coppersmith, p-adic lifting; SAT and ILP; testing fewer
+  pairs; testing 64 of 65 digits at base 65; near misses as a stopping signal; shared work across bases; re-searching
+  single-pass bases; Grover; compute sourcing. A factor of ten buys about one more base (`S23/DESIGN.md`).
+
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 
 | attempt | outcome | record |
@@ -186,6 +193,20 @@ its scripts).
   torus e^(0.0896L)) is not the obstruction when errors are kept absolute; the obstruction is which products the dense
   estimate accepts (AG.3).
 
+- [P, proved in the report, not refereed; R] **ℓ¹ methods for H1 and Lemma Q** (Mauduit–Rivat 2009; Drmota–Mauduit–Rivat
+  2011; Drmota–Müllner–Rivat 2026; Maynard's large-base theorems; Drmota–Rivat 2025; our digit-sum theorem). They bound a
+  Fourier ℓ¹ sum of the digit window against an exponential-sum saving and need ℓ¹ ≤ b^η per digit with η small. For
+  unimodular φ, ℓ¹(φ̂) ≥ 1/F(φ) (Parseval), and quadratic phases have ℓ¹ = √b exactly, so these methods cannot reach H1 as
+  stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions); the condition fails by
+  a constant in the exponent, not by a log. The pure case (all other factors equal to 1) with few flat positions is a separate
+  matter, under check (EX.5).
+- [P, proved in the report, not refereed; R] **Mauduit–Rivat's L∞ squares method (2018) transferred to cubes as it stands.**
+  For cubes no shift r ≥ 1 leaves the digits below position 2L − 2 alone ((n + r)³ − n³ ≥ 3b^(2L−2)·r), and the bottom cut is at
+  most L. Two van der Corput truncations leave a window longer than n (for shifts r ≥ b^(ρ−1), ρ ≥ 4: length ≥ L + ρ − 3), which
+  the sum over n cannot equidistribute, and the box defect 6rs′n varies with n. Every published cube method pays for this with
+  ℓ¹ (large bases) or with iterated elimination ending in a Gowers norm of order 4(L + 1) (Spiegelhofer); both are out of
+  reach for quadratic digit phases (EX.1, EX.5).
+
 ## 4. Conjecture 10: routes left behind on the way to the proof
 
 - **Controlling every digit position by Weyl sums directly.** [J] It handles every position except a band of
@@ -199,7 +220,7 @@ its scripts).
 - **Statistics that are not products over digit positions** (the number of distinct digits, for instance) are
   outside the method: their per-digit Fourier mass is not logarithmic.
 
-## 5. Conjectures 1 and 8: shortfalls that turned out not to be there, and one that is undecided
+## 5. Conjectures 1 and 8: shortfalls that turned out not to be there; conjecture 1 from H1
 
 - **Fair labels alone** are 15 % off for the level counts of (n, n²) at base 30 (5,887,409 predicted, 5,033,535
   counted). [M] Not a penalty: an edge model with the true joint law of the low three and leading three digits
@@ -209,8 +230,17 @@ its scripts).
   low-digit pair: 598.3 against 598.6; the split of the digit sum between the two powers: ratio 1.0000 at every
   base). A blind held-out test on 3.0 × 10¹¹ never-counted n showed no deficit (1,012 against 1,004.9; 2,074
   against 2,133.8). With selection allowed for, the original deficit has p = 0.068 (REP.0–REP.2).
-- **Undecided:** the last step at base 30 is 2.1σ below the edge model (866 exact hits against 926.9). The
-  base-32 count (`C1/`) is running to decide whether that is a penalty of a few percent or a fluctuation.
+- **The last step at base 30** is 2.1σ below the edge model (866 exact hits against 926.9). [M] At base 32 there is no
+  deficit at the level measured: 1,640 against 1,594.03 (1.0288 ± 0.0247); pooled with base 30, 0.9941 ± 0.0200 (C1.1, `C1/`).
+- [P, conditional; refereed once] **Conjecture 1 from H1 (C1.3).** H1 with H2 and the outside paper's §§8, 10, 17 gives
+  Q₀ ≥ (1 − o(1))·M₀, and with one large-deviation statement H4 also Q₀ ~ M₀. Conjecture 1 additionally needs Q₁ ≤ (4 − δ)·M₁.
+  The comparison is two-sided, but it lives on the exterior-distinct event X, and level-one roots with distinct exterior are
+  only about 13 % of Q₁ in the model (at most 4/25 of M₁ by Theorem B). The other 87 % have one or two repeated labels in the
+  exterior, and no statement of the outside paper counts such exteriors. The route stops at EXT, an exterior count with one
+  or two prescribed coincidences with §10 (2e)/(3e) on those events, and at H4, because the paper controls atypical alphabets
+  only to O(b^(−A₀)) against a projection loss e^(Θ(b log log b/log b)). With both, conjecture 1 follows for C_X < 25/6
+  (Theorem C; `OPEN.md` P15). Conjecture 1 gives no information at a base where Q₁ = 0 (Q₁(32) = Q₀(32) = 0, verified);
+  deriving existence from it also needs Q₁(b) > 0 for all large b in the family, which is open (`EX/C1-CONDITIONAL.md`).
 
 ## 6. Conjecture 7: what is false or unproved around the statement
 

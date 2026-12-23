@@ -1,0 +1,11 @@
+Part 1 (Theorem A, Steps 3-4, exact)
+b=8 e=3 k=1 band=[4,6) X=60: |E_J Gamma - sum| = 9.18e-15, |E_J Gamma - mu| = 0.0212, nonzero freqs 258048, kappa-zero violations 0, denominator violations 0, max|S_J| = 0.4017, max |S_J|/Weyl bound = 0.1171
+b=8 e=3 k=0 band=[2,5) X=200: |E_J Gamma - sum| = 1.60e-17, |E_J Gamma - mu| = 0.0168, nonzero freqs 32704, kappa-zero violations 0, denominator violations 0, max|S_J| = 0.2079, max |S_J|/Weyl bound = 0.0653
+b=9 e=3 k=1 band=[4,6) X=60: |E_J Gamma - sum| = 3.46e-14, |E_J Gamma - mu| = 0.0221, nonzero freqs 524880, kappa-zero violations 0, denominator violations 0, max|S_J| = 0.3658, max |S_J|/Weyl bound = 0.1068
+b=9 e=2 k=1 band=[3,5) X=100: |E_J Gamma - sum| = 7.30e-15, |E_J Gamma - mu| = 0.0639, nonzero freqs 58320, kappa-zero violations 0, denominator violations 0, max|S_J| = 0.3180, max |S_J|/Weyl bound = 0.2030
+b=13 e=3 k=1 band=[4,5) X=40: |E_J Gamma - sum| = 2.90e-13, |E_J Gamma - mu| = 0.0306, nonzero freqs 342732, kappa-zero violations 0, denominator violations 0, max|S_J| = 0.4484, max |S_J|/Weyl bound = 0.1287
+b=13 e=2 k=1 band=[2,4) X=200: |E_J Gamma - sum| = 7.90e-16, |E_J Gamma - mu| = 0.0246, nonzero freqs 28392, kappa-zero violations 0, denominator violations 0, max|S_J| = 0.1290, max |S_J|/Weyl bound = 0.1894
+b=7 e=3 k=0 band=[2,5) X=300: |E_J Gamma - sum| = 9.70e-17, |E_J Gamma - mu| = 0.0091, nonzero freqs 16758, kappa-zero violations 0, denominator violations 0, max|S_J| = 0.2130, max |S_J|/Weyl bound = 0.0683
+b=4 e=3 k=1 band=[4,7) X=100: |E_J Gamma - sum| = 2.29e-16, |E_J Gamma - mu| = 0.0106, nonzero freqs 16128, kappa-zero violations 0, denominator violations 0, max|S_J| = 0.2471, max |S_J|/Weyl bound = 0.0757
+Part 2 (Lemma 3 / Lemma 4 vs exact sums)
+  7360 cases: max exact/Lemma3 = 0.3976, max exact/Lemma4 = 0.3900

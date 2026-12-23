@@ -1,0 +1,15 @@
+b=8 L=2 |I_b|/b^(L-1)=0.8750 |A_b|*(b-1)/|I_b|=2.0000 #class=2 interval_ok=True witness_ok=True
+b=32 L=7 |I_b|/b^(L-1)=2.1748 |A_b|*(b-1)/|I_b|=2.0000 #class=2 interval_ok=True witness_ok=True
+b=50 L=10 |I_b|/b^(L-1)=36.4279 |A_b|*(b-1)/|I_b|=8.0000 #class=8 interval_ok=True witness_ok=True
+b=64 L=13 |I_b|/b^(L-1)=8.0000 |A_b|*(b-1)/|I_b|=8.0000 #class=8 interval_ok=True witness_ok=True
+b=100 L=20 |I_b|/b^(L-1)=78.4557 |A_b|*(b-1)/|I_b|=8.0000 #class=8 interval_ok=True witness_ok=True
+b=128 L=26 |I_b|/b^(L-1)=6.2740 |A_b|*(b-1)/|I_b|=2.0000 #class=2 interval_ok=True witness_ok=True
+b=150 L=30 |I_b|/b^(L-1)=121.7689 |A_b|*(b-1)/|I_b|=2.0000 #class=2 interval_ok=True witness_ok=True
+b=200 L=40 |I_b|/b^(L-1)=165.8005 |A_b|*(b-1)/|I_b|=2.0000 #class=2 interval_ok=True witness_ok=True
+b=250 L=50 |I_b|/b^(L-1)=210.3150 |A_b|*(b-1)/|I_b|=4.0000 #class=4 interval_ok=True witness_ok=True
+b=300 L=60 |I_b|/b^(L-1)=255.1860 |A_b|*(b-1)/|I_b|=4.0000 #class=4 interval_ok=True witness_ok=True
+b=350 L=70 |I_b|/b^(L-1)=300.3356 |A_b|*(b-1)/|I_b|=2.0000 #class=2 interval_ok=True witness_ok=True
+b=400 L=80 |I_b|/b^(L-1)=345.7116 |A_b|*(b-1)/|I_b|=8.0000 #class=8 interval_ok=True witness_ok=True
+failures of 1 or 2: []
+last admissible b <= B_MAX with |I_b| < b^(L-1): 8
+last admissible b <= B_MAX with |A_b| < b^(L-2): None

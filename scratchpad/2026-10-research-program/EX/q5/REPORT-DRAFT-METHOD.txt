@@ -1,0 +1,34 @@
+## Setup (what was computed, exactly)
+
+Definitions as in `EX/CONFIGURATION.md` and `EX/CONDITIONAL.md` §0 (reused, not re-derived). b an admissible prime,
+L = ⌈b/5⌉, I_b = the L-digit n with len(n²) + len(n³) = b (an interval; the two lengths are constant on it, asserted for
+every root generated), A_b = {n ∈ I_b : n²(n + 1) ≡ b(b − 1)/2 mod (b − 1)}. Digit positions: the len₂ square digits and
+the len₃ cube digits (b in all). Middle = cube positions L + i, 0 ≤ i < L. Flat positions: L + i with .01L ≤ i < .99L,
+which at these sizes is 1 ≤ i ≤ L − 1. Exterior = every square position and every cube position outside [L, 2L).
+
+Admissible primes ≤ 31 are 5, 13, 17, 29 (7, 19, 23 are 3 mod 4; 11, 31 are 1 mod 5). b = 5 has L = 1 and no flat
+index, so the exhaustive bases are 13, 17, 29. Sampled: 37 (L = 8) and 53 (L = 11), the next admissible primes with a
+band.
+
+Data, all on the M4 (`gen.c`):
+- b = 13: A_b exhaustive, 36 roots (|I_b| = 212). b = 17: A_b exhaustive, 483 roots (|I_b| = 7,720).
+- b = 29: A_b exhaustive, 5,939,393 roots (|I_b| = 83,151,498; both counts equal EX-A's).
+- b = 37, 53: 6,000,000 roots drawn uniformly with replacement from A_b (uniform on I_b, rejection on the residue).
+
+Objective, for flat set S (|S| = k), units c_i:
+V = |mean_n ∏_(i∈S) e(c_i d_(L+i)(n³)²/b) · ∏_(j free) f_j(digit_j(n))|, |f_j| ≤ 1.
+Alternating maximisation (`opt.c`): given the others, the optimal f_j is conj(T_j(d))/|T_j(d)| with T_j(d) the
+conditional sum over roots with digit_j = d, and the value after the update is Σ_d |T_j(d)|/M, so V never decreases. One
+sweep updates every free position once; stop when a sweep gains less than 10⁻⁶ relative or after 40 sweeps. The final V
+is recomputed in double precision from the factors.
+
+Per (b, k): four (S, c) configurations, fixed by seed: (0) a centred block of k consecutive flat indices, all c = 1;
+(1) the same block, random units; (2) a random set (k = 1: the low edge i = 1), random units; (3) a set containing both
+edges i = 1 and i = L − 1 (k = 1: the high edge), random units. Three restarts each: one from f ≡ 1, two from independent
+uniform random phases. Restrictions: all (every non-S position free), cube (only cube positions free), ext (only exterior
+positions free); non-free positions carry 1.
+
+Controls, same configurations, restarts and sweep budget: C1 = i.i.d. uniform digits at all b positions, same M; C2 =
+the real data with the k flat columns permuted jointly across roots (one permutation per configuration): this keeps the
+law of the flat digits and of all other digits and kills every dependence between them, so whatever the optimiser gains
+on C2 is overfitting. Note that from f ≡ 1 the starting value is identical for real data and C2.

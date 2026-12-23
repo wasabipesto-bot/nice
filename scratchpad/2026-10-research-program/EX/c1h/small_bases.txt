@@ -1,0 +1,14 @@
+root n=21 level=1
+b=8 band_start=16 |A_b|=2 Q1=1
+root n=63 level=1
+root n=69 level=0
+b=10 band_start=47 |A_b|=24 Q0=1 Q1=1
+b=12 band_start=144 |A_b|=33
+b=14 band_start=734 |A_b|=62
+b=18 band_start=15285 |A_b|=1112
+root n=64448 level=3
+root n=109098 level=3
+b=20 band_start=58945 |A_b|=10638 Q3=2
+8 2 {1: 1}
+10 24 {1: 1, 0: 1}
+12 33 {}

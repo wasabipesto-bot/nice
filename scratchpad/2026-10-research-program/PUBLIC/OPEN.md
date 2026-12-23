@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 06:04 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 15:16 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -172,7 +172,7 @@ Updated 2026-12-23 06:04 UTC. To work on an item of section 2 or 3, first open a
 
 Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3; order = priority), P8 and P9 the same day
 from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`), P13 and P14 on 2026-12-23 from the
-readings of the outside proof of conjecture 3 (`Z3/`). Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P14.
+readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P15.
 
 - **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing).** TB.1 (ours, in writing) and TB.2
   (contributed, pull request 158): for prime b the bound T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤
@@ -224,13 +224,14 @@ readings of the outside proof of conjecture 3 (`Z3/`). Claim one as `claim: P1` 
   holds, then for every sufficiently large admissible prime power b, #nice ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform
   model's count. It also uses the permutation phase lemma (two independent readers, EX.2) and written statements of the
   outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`): §17 (3), (5) and the proofs of (4), (6), read line by line
-  here; §8 (1), §8 (3a), §10 (2e) and §10 (3e), read once here, not line by line; none is in Lean for prime powers. The route
+  here; §§8 and 10 read line by line by one reader each (EX.4; one repair of substance in §10, R1, which the paper's own method supplies); five estimates they call (§2's real mixing estimate, §3's offset energy bound, §4.2's use of §2 beyond its stated range, §6's equidistribution step, §7's smoothing cost) read but not re-derived; none is in Lean for prime powers. The route
   was proposed by an outside model (AG.3). *Open:* **H1 (Lemma F′, product form):** there is b₀ such that for every admissible prime power b ≥ b₀ (b mod 5 ≠ 1, b mod 4 ≠ 3; L = ⌈b/5⌉): if φ_j (j over the digit positions of n² and n³) are functions [b] → ℂ with |φ_j| ≤ 1, and a set 𝒥 of cube positions L + i with .01L ≤ i < .99L has |𝒥| ≥ c*L and F(φ_j) ≤ η_b for j ∈ 𝒥, then |E_(n∈A_b) ∏_j φ_j(digit_j(n², n³))| ≤ e^(−Kb); here c* = 5·10⁻¹⁸, η_b = (log b)^(−1/4), F(φ) = sup_(β∈ℝ) |mean_(d<b) φ(d)e(βd)|, and any fixed K > 1 + 2.2·ln 2 ≈ 2.53 suffices (K = 3 in the text). Its
   quadratic special case and first statement is Lemma Q (EX.1): let τ > 0 and K > 0 be fixed; for every set S of at least
   τL middle indices in [.01L, .99L], units c_i mod b (i ∈ S) and digit factors of modulus ≤ 1 at all other positions,
   |E_(n∈A_b) ∏_(i∈S) e(c_i·d_(L+i)(n³)²/b)·∏ f_j(digit_j)| ≤ e^(−Kb) for b ≥ b₀(τ, K). H1 cannot be proved by the outside
-  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Also open: a line-by-line reading (or Lean) of the
-  paper's §§8 and 10; effective thresholds. *Kill criteria:* a Fourier-flat product over the cube's middle digits whose
+  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Methods (EX.5): ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) with few flat positions is a separate matter, under check. The sup-norm method along squares is the one published method of the right kind; it breaks for cubes at a named step (after two
+  van der Corput steps the cube window is longer than n, and the alternating sum over four shifted cubes is 6rs′n + const, not
+  constant). Also open: a re-derivation of the five estimates above and second readers for §§8 and 10; effective thresholds. *Kill criteria:* a Fourier-flat product over the cube's middle digits whose
   root average is far above the model's at some base (H1 false); or a proof that every reduction to linear windows
   retains a Gowers cube of dimension ≥ 3. Files: `EX/`, `ADVISOR/2026-12-23-exist.md`.
 - **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, show
@@ -239,6 +240,22 @@ readings of the outside proof of conjecture 3 (`Z3/`). Claim one as `claim: P1` 
   than L/6. *Kill criterion:* the companion's Appendix A method cannot do it (its diagonal B⁶/N reaches 1 at L/6), so a
   different mean-value argument is needed; if none is found, the remaining route is an occupancy large deviation inside
   the projected core, which loses b^(σ/6) per singleton mask (`Z3/READING-EXTENSIONS.md` §5).
+- **(P15) The exterior with repeated labels (conjecture 1 beyond H1).** Under H1–H3 the conditional theorem gives
+  Q₀ ≥ (1 − o(1))·M₀ (M₀ = (b − 1)·b!/b^b·|A_b|, M₁ = (m(m − 1)/4)·M₀), but conjecture 1 also needs Q₁ ≤ (4 − δ)·M₁, and about 87 % of
+  level-one roots have one or two repeated exterior labels, which the outside paper does not count (C1.3). Two statements close
+  the gap. **H4:** for every fixed ε > 0, Λ_b·Pr(bias(D) > ε | X) → 0 as b → ∞ through admissible prime powers (D the unused
+  alphabet, bias(D) = max_(1≤h<b)|mean_(d∈D) e(hd/b)|, log Λ_b = O(b log log b/log b) the projection loss of EX.3). **EXT:** for
+  R ⊆ [b] with |R| = r ∈ {1, 2}, let X^R be the event that each label of R appears exactly twice among the b − L exterior digits
+  and every other label at most once, D the L + r labels absent from the exterior, and ν(R, A) the probability of
+  X^R ∩ {A ⊆ D} for b − L independent uniform digits; there is a constant C_X such that, uniformly over r ∈ {1, 2}, R and |A| = 2:
+  (EXT-a) Pr(X^R ∩ {A ⊆ D}) ≤ (C_X + o(1))·ν(R, A); (EXT-b) for every w ∈ [.01L, .03L] and every test 0 ≤ Ψ ≤ 1 of (D, W) with
+  |D| = L + r, E[1_(X^R)Ψ(D, W)] = E[1_(X^R)Ψ(D, W*)] + e^(−ω(b)), uniformly in r, R, w and Ψ, and for e^b ≤ E ≤ N^(10⁻⁹) and
+  H(κ) > E^50000, |E[1_(X^R)Φ(D, V)e(κM/A)]| ≤ b^(O(1))4^b/E with the O(1) uniform in r, R; (EXT-c) Λ_b·Pr(X^R ∩ {A ⊆ D} ∩
+  {bias(D) > ε}) = o(ν(R, A)) for every fixed ε > 0. With H1–H3 they give conjecture 1 when C_X < 25/6 (Theorem C; C_X = 1 in
+  the uniform model). *Kill criterion* (from the report's dead-end paragraph): the route stops if no exterior count with one
+  or two prescribed coincidences, with §10 (2e)/(3e) on those events, can be had (EXT), or if atypical alphabets cannot be
+  controlled beyond the paper's O(b^(−A₀)) against the projection loss e^(Θ(b log log b/log b)) (H4). Files: `EX/C1-CONDITIONAL.md`,
+  `EX/REFEREE-C1H.md`.
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head

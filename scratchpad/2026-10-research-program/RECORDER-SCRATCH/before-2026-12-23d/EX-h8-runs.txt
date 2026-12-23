@@ -1,0 +1,25 @@
+b=13 L=3 S2=5 S3=8 lengths_constant=1 |I_b|=212 |A_b|=36
+  model (b)_(b-L)/b^(b-L)=7.5283e-03  X on I_b: 1 (expected 1.6, ratio 0.627)  X on A_b: 0 (expected 0.27, ratio 0.000)
+  per-class ratio X/model over the 12 classes mod b-1: min 0.000 max 7.380 (expected per class 0.1)
+  Pr(label in D | X)/(L/b) over labels: min 0.000 max 4.333;  (3a) statistic sup/sqrt(log b/b): mean 0.580 max 0.580
+b=17 L=4 S2=7 S3=10 lengths_constant=1 |I_b|=7720 |A_b|=483
+  model (b)_(b-L)/b^(b-L)=1.4963e-03  X on I_b: 7 (expected 11.6, ratio 0.606)  X on A_b: 1 (expected 0.72, ratio 1.384)
+  per-class ratio X/model over the 16 classes mod b-1: min 0.000 max 5.546 (expected per class 0.7)
+  Pr(label in D | X)/(L/b) over labels: min 0.000 max 3.036;  (3a) statistic sup/sqrt(log b/b): mean 0.617 max 0.713
+b=25 L=5 S2=10 S3=15 lengths_constant=1 |I_b|=6425828 |A_b|=1606456
+  model (b)_(b-L)/b^(b-L)=1.4212e-05  X on I_b: 73 (expected 91.3, ratio 0.799)  X on A_b: 15 (expected 22.83, ratio 0.657)
+  per-class ratio X/model over the 24 classes mod b-1: min 0.000 max 1.840 (expected per class 3.8)
+  Pr(label in D | X)/(L/b) over labels: min 0.479 max 1.370;  (3a) statistic sup/sqrt(log b/b): mean 0.552 max 0.725
+
+# Commands (on the M4, ~/claude/exq-h8/, source = this folder's xcount.c):
+#   cc -O2 -o xcount xcount.c -lm ; nice -n 19 ./xcount 13 | 17 | 25        (output above)
+#   cc -O2 -DBASE=29 -o x29 xcount.c -lm ; nice -n 19 ./x29                (16 s)
+#   cc -O2 -DBASE=32 -o x32 xcount.c -lm ; nice -n 19 ./x32 32             (70 s, whole band)
+b=29 L=6 S2=12 S3=17 lengths_constant=1 |I_b|=83151498 |A_b|=5939393
+  model (b)_(b-L)/b^(b-L)=2.8448e-06  X on I_b: 259 (expected 236.5, ratio 1.095)  X on A_b: 22 (expected 16.90, ratio 1.302)
+  per-class ratio X/model over the 28 classes mod b-1: min 0.355 max 2.012 (expected per class 8.4)
+  Pr(label in D | X)/(L/b) over labels: min 0.504 max 1.269;  (3a) statistic sup/sqrt(log b/b): mean 0.555 max 0.798
+b=32 L=7 S2=13 S3=19 lengths_constant=1 |I_b|=2335175978 |A_b|=150656514
+  model (b)_(b-L)/b^(b-L)=1.2274e-06  X on I_b: 2204 (expected 2866.2, ratio 0.769)  X on A_b: 138 (expected 184.92, ratio 0.746)
+  per-class ratio X/model over the 31 classes mod b-1: min 0.595 max 1.027 (expected per class 92.5)
+  Pr(label in D | X)/(L/b) over labels: min 0.668 max 1.153;  (3a) statistic sup/sqrt(log b/b): mean 0.580 max 0.851

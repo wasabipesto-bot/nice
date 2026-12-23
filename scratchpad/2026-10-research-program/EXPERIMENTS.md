@@ -5,6 +5,88 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## S23.1 New ideas for the search itself: none above an order of magnitude (one agent; arithmetic on the record's measured costs; no experiment run) (2026-12-23 14:54 UTC; `S23/DESIGN.md`, `S23/s1/`)
+
+- **Verdict:** no idea changes the search by an order of magnitude at bases 60 to 70, and none changes which bases are
+  reachable; nothing ranked.
+- **What ×10 is worth** (arithmetic on the cost-probability curve and measured middle-out costs): each further live base
+  costs ×5 to ×12 more in odds per card-year; ×10 buys about one more base, +λ ≈ 3·10⁻⁴ to 1.9·10⁻³.
+- **Thirteen directions dropped**, each with its nearest earlier item: obstructions from residues, ends, parity and
+  quadratic residues; further congruences (mod (b − 1)², b + 1, b² + b + 1, b^r ± 1, per-power digit sums); exact counting or
+  sampling without listing; a search organised around the cube's middle digits or designed roots; lattices, Coppersmith,
+  p-adic lifting; SAT and ILP; testing fewer pairs; testing 64 of 65 digits at base 65; near misses as a stopping signal;
+  shared work across bases; re-searching single-pass bases; Grover; compute sourcing.
+- **A sketch, unchecked:** the conditions on n mod b − 1, on n mod b^k and on the leading digits are jointly independent
+  (CRT and scale separation), so a new empty base must come from the middle digits or a global identity.
+- **Side item:** the public cost curve still prices bases past 64 with the old stride model (LEDGER).
+
+## C1.3 Conjecture 1 against the conditional existence theorem: what H1 gives and what conjecture 1 still needs (ours; written, refereed once, six repairs applied; not in Lean) (2026-12-23 14:58, referee 15:08, repairs applied 15:11 UTC; `EX/C1-CONDITIONAL.md`, `EX/c1h/`, `EX/REFEREE-C1H.md`, `EX/c1h-ref/`)
+
+- **The statement:** the pinned Lean statement and definitions read and restated (ℬ = {2^k : k ≥ 3, 4 ∤ k}, Q_j = roots whose
+  word is pair-balanced at level j, M₀ = (b − 1)·b!/b^b·|A_b|, M₁ = (m(m − 1)/4)·M₀, m = b/2). Conjecture 1 says
+  Q₁/Q₀ ≤ 4·M₁/M₀: at most a fourfold penalty against the model.
+- **What H1 gives:** with H2 and H3 (EX.3) the lower bound Q₀ ≥ (1 − o(1))·M₀, but not the upper bound for Q₁ that
+  conjecture 1 needs: about 87 % of level-one roots have one or two repeated labels in the exterior (model shares 0.4608 and
+  0.4096), and the outside paper counts only distinct exteriors.
+- **Proved as conditional statements:** Lemma M (H2 for arrangements of multisets with at most two doubled labels);
+  Theorem B (under H1–H3 and a new hypothesis H4, a large-deviation bound for the unused alphabet's bias: Q₀ = (1 + o(1))·M₀,
+  and the level-one roots with distinct exterior number at most (4/25 + o(1))·M₁); Theorem C (under H1–H4 and a new exterior
+  count EXT with constant C_X < 25/6: conjecture 1). In the uniform model C_X = 1.
+- **Proposition R** (no H1; to the standard of the paper's Theorem 1, which rests on the same dense estimate): on typical
+  alphabets an exterior-distinct root whose middle leaves the unused alphabet at exactly one position is completed at the
+  fair rate p/(L(1 − p)).
+- **Exact counts, two independent programs:** b = 8: |A_b| = 2, Q₀ = 0, Q₁ = 1 (so "sufficiently large" is needed);
+  b = 10: |A_b| = 24, Q₀ = 1 (n = 69), Q₁ = 1 (n = 63); b = 12: |A_b| = 33, Q₀ = Q₁ = 0; b = 32: |A_b| = 150,656,514,
+  Q₀ = Q₁ = 0 (pair-balanced roots only at levels 3, 3, 4, 4, 4, 6; agrees with C1.1, which counts (n, n²)). The referee also
+  reproduced b = 14, 18, 20.
+- **On existence (the referee's corrected wording):** conjecture 1 gives no information at a base where Q₁ = 0; a
+  derivation of existence from it also needs Q₁(b) > 0 for all large b in the family, which is open.
+- **Checked by:** one independent referee: nothing wrong; Lemma M and Theorems B and C proved as conditional statements;
+  Proposition R proved to the standard stated; all counts reproduced; six repairs (R1, R2 cosmetic; R3 a claim about
+  existence that was labelled proved and is not; R4 EXT-b's uniformity written out; R5 a label; R6 a judgement that read
+  as a claim), applied by the author after the report. Open: H4 and EXT (P15).
+
+## EX.5 The literature on digit functions along squares and cubes, read against H1: a survey with four facts proved in the report, no result on H1 (one agent, by reading; no computation) (2026-12-23 14:58 UTC; `EX/Q-LITERATURE.md`)
+
+- **What was read, and how deeply** (the report's §1 table): 21 items, at depths from "full" (Drmota–Mauduit–Rivat 2011
+  §§2–3; Adamczewski–Drmota–Müllner 2022 §§7–8; the window step of Drmota–Mauduit–Rivat's paper on squares) to
+  "statements", "abstract" or "secondary" (known only through another paper's quotation). Not obtained: Mauduit–Rivat
+  2009 and Mauduit–Rivat 2018 (the squares paper, the key one for route 1), and Swaenepoel's papers; the degree-lowering
+  content of Peluse and Peluse–Prendiville is from memory.
+- **Answer:** no published method gives H1 or Lemma Q for cubes, and none gives Lemma Q for squares with the base growing.
+- **Facts proved in the report, not refereed:** (P1) bounded factors reduce to unimodular ones; (P2) products of
+  single-digit functions have the carry property with constant 1, uniformly in the base, and their Fourier property on a
+  window is the product of H1's F over the flat positions in it; (P3) a single-digit function of flatness F has Fourier ℓ¹
+  mass ≥ 1/F, and quadratic phases have exactly √b; (P5) for squares the alternating sum over the four shifted values is the
+  constant 2rs′, for cubes it is 6rs′n + const, and after two van der Corput steps the cube window is longer than n.
+- **Verdict per method:** ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) with few flat positions is a separate matter, under check. The sup-norm (L∞) method along squares (Mauduit–Rivat 2018; Adamczewski–Drmota–Müllner
+  2022, Theorem 8.5) is the one published method of the right kind; it breaks for cubes at the named step (P5). Gowers-norm
+  routes are excluded by EX.1.
+- **Ranked routes** (four): a uniform re-proof of the squares method; for cubes, a linearisation followed by an averaged-slope
+  L² lemma; control of the cube's twisted box by its nonlinearity (degree lowering); a carry-free test bed over F_p[t].
+  Routes 1 and 3 are separate assignments; no outcome is recorded here.
+
+## EX.4 The outside paper's Sections 8 and 10 read line by line (hypothesis H3 of EX.3): quotations match, every numbered step correct, one repair of substance in §10 (one reader per section, by reading and re-derivation) (2026-12-23 14:55 and 14:58 UTC; `EX/H3-SECTION8.md`, `EX/h8/`, `EX/H3-SECTION10.md`, `EX/h10/`)
+
+- **Quotations:** §8 (1), §8 (3a), §10 (2e) and §10 (3e) as `EX/CONDITIONAL.md` quotes them match the paper, hypotheses and
+  uniformities included ((3e) as quoted is a special case of the paper's and equals its §17 (2)); the consequence
+  Pr(D ∈ 𝒟 | X) = 1 − O(b^(−A₀)) drawn from (3a) is correct.
+- **Section 8:** every numbered step correct as written (one count loose, harmless; two points of §8.4 (2a) written out by
+  the reader); the calls §7 (1), §6 (1), §5 (1), §4 (1), (2) re-derived; the possible circularity between §5's guard length
+  and §4's inclusion constant is not one (§4's constant depends only on the fixed depths). Exact identities checked by
+  computation; exhaustive small-base counts (b = 13 to 32) contradict nothing and cannot test the asymptotic regime
+  (b^(−1/9) is 0.68 at b = 32).
+- **Section 10:** every numbered step correct, with repair R1: in the smoothing step the boundary exponential sums are
+  said to be exp(−ω(b)), which is not enough when E is as large as N^(10⁻⁹) (allowed in (1t) and (3e), used by §17's shells);
+  the explicit Weyl bounds of the paper's Section 7 method give the needed ≪ E^(−2). R2 (the class-character coefficient
+  sum is ≤ b − 1, not 1) is cosmetic. The reader supplied the details of the sketch's §§4–5. 37 exact checks pass
+  (`EX/h10/checks.py`).
+- **Limits:** one reader per section; in §10 the details supplied for §§4–5 have no second reader. Read but not
+  re-derived: §2's real mixing estimate, §3's offset energy bound, §7's smoothing cost, §4.2's use of §2 beyond its stated
+  range, §6's equidistribution step (order of magnitude only). Unread: §§9, 11–16, and §17's own proofs beyond what earlier
+  readers did. Nothing here is in Lean for prime powers.
+- **H3's standing now:** §§8 and 10 read line by line by one reader each (EX.4; one repair of substance in §10, R1, which the paper's own method supplies); five estimates they call (§2's real mixing estimate, §3's offset energy bound, §4.2's use of §2 beyond its stated range, §6's equidistribution step, §7's smoothing cost) read but not re-derived. §17 (3), (5) and the proofs of (4), (6) as in EX.3.
+
 ## EX.3 Conditional existence theorem: Lemma F′ (product form), the permutation lemma and named statements of the outside paper imply nice numbers in every large admissible prime-power base (written proof, one prover, one independent referee) (2026-12-23 05:52 and 06:01 UTC; `EX/CONDITIONAL.md`, `EX/c/`, `EX/REFEREE-CONDITIONAL.md`, `EX/d/`)
 
 - **Theorem (conditional):** under H1, H2 and H3, for every sufficiently large admissible prime power b (b mod 5 ≠ 1,

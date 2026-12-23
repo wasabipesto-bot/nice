@@ -1,0 +1,39 @@
+b=8 L=2 |I_b|=7 contiguous=1 b^(L-1)/2=4 ok=1
+  |A_b|=2  (R) violations=0  prod e(d/(b-1)) should be (-1)^b=1
+  max |prod - (-1)^b| = 0.00e+00
+  |gauss mean|*sqrt(b)=1.4142  F(psi)~0.5317 (grid lower est.)  |mean psi|=0.0197
+  (D) p=L+0: |E psi*T|=0.9239  |mean psi|*|E T|=0.01225  diff=0.9282
+  (D) p=L+1: |E psi*T|=0.3827  |mean psi|*|E T|=0.01225  diff=0.3762
+  (Q) c=1: |S|=1 max|E|=0.9239 (|mu|=0.5000); |S|=2 max|E|=0.7071 (|mu|=0.2500);
+  (Q) random units: |S|=1 max|E|=0.9239 (|mu|=0.5000); |S|=2 max|E|=0.7071 (|mu|=0.2500);
+  (U) 2 classes in A_b; max_class |E_class e(z^2/b) - gauss mean| = 1.3990 (p=L+1)
+b=9 L=2 |I_b|=12 contiguous=1 b^(L-1)/2=4 ok=1
+  |A_b|=5  (R) violations=0  prod e(d/(b-1)) should be (-1)^b=-1
+  max |prod - (-1)^b| = 1.22e-16
+  |gauss mean|*sqrt(b)=1.0000  F(psi)~0.5344 (grid lower est.)  |mean psi|=0.3262
+  (D) p=L+0: |E psi*T|=0.3192  |mean psi|*|E T|=0.24258  diff=0.2105
+  (D) p=L+1: |E psi*T|=0.7436  |mean psi|*|E T|=0.11299  diff=0.6649
+  (Q) c=1: |S|=1 max|E|=0.7436 (|mu|=0.3333); |S|=2 max|E|=0.6358 (|mu|=0.1111);
+  (Q) random units: |S|=1 max|E|=0.3192 (|mu|=0.3333); |S|=2 max|E|=0.3759 (|mu|=0.1111);
+  (U) 3 classes in A_b; max_class |E_class e(z^2/b) - gauss mean| = 0.7749 (p=L+1)
+b=13 L=3 |I_b|=212 contiguous=1 b^(L-1)/2=84 ok=1
+  |A_b|=36  (R) violations=0  prod e(d/(b-1)) should be (-1)^b=-1
+  max |prod - (-1)^b| = 1.22e-16
+  |gauss mean|*sqrt(b)=1.0000  F(psi)~0.4747 (grid lower est.)  |mean psi|=0.2743
+  (D) p=L+0: |E psi*T|=0.2359  |mean psi|*|E T|=0.04508  diff=0.2699
+  (D) p=L+1: |E psi*T|=0.2746  |mean psi|*|E T|=0.05473  diff=0.3112
+  (D) p=L+2: |E psi*T|=0.1897  |mean psi|*|E T|=0.03840  diff=0.1695
+  (Q) c=1: |S|=1 max|E|=0.2746 (|mu|=0.2774); |S|=2 max|E|=0.2973 (|mu|=0.0769); |S|=3 max|E|=0.1587 (|mu|=0.0213);
+  (Q) random units: |S|=1 max|E|=0.2633 (|mu|=0.2774); |S|=2 max|E|=0.1123 (|mu|=0.0769); |S|=3 max|E|=0.1541 (|mu|=0.0213);
+  (U) 2 classes in A_b; max_class |E_class e(z^2/b) - gauss mean| = 0.1780 (p=L+1)
+b=17 L=4 |I_b|=7720 contiguous=1 b^(L-1)/2=2456 ok=1
+  |A_b|=483  (R) violations=0  prod e(d/(b-1)) should be (-1)^b=-1
+  max |prod - (-1)^b| = 1.22e-16
+  |gauss mean|*sqrt(b)=1.0000  F(psi)~0.4040 (grid lower est.)  |mean psi|=0.2409
+  (D) p=L+0: |E psi*T|=0.1835  |mean psi|*|E T|=0.02489  diff=0.1725
+  (D) p=L+1: |E psi*T|=0.3114  |mean psi|*|E T|=0.02371  diff=0.3099
+  (D) p=L+2: |E psi*T|=0.2361  |mean psi|*|E T|=0.01655  diff=0.2244
+  (D) p=L+3: |E psi*T|=0.2002  |mean psi|*|E T|=0.01597  diff=0.1924
+  (Q) c=1: |S|=1 max|E|=0.3114 (|mu|=0.2425); |S|=2 max|E|=0.1058 (|mu|=0.0588); |S|=3 max|E|=0.0769 (|mu|=0.0143); |S|=4 max|E|=0.0162 (|mu|=0.0035);
+  (Q) random units: |S|=1 max|E|=0.2719 (|mu|=0.2425); |S|=2 max|E|=0.1146 (|mu|=0.0588); |S|=3 max|E|=0.0682 (|mu|=0.0143); |S|=4 max|E|=0.0639 (|mu|=0.0035);
+  (U) 1 classes in A_b; max_class |E_class e(z^2/b) - gauss mean| = 0.0224 (p=L+2)

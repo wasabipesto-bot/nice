@@ -1,1448 +1,0 @@
-19 pages
-
-===== page 1 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-XIYU HU
-Abstract. For an integer d ≥3, put ∆d = min{2d−1, d(d −1)}. Let a/q be reduced,
-let
-P(X) = a
-q Xd + αd−1Xd−1 + · · · + α0,
-and let I be an interval of H ≤q consecutive integers. We prove
-
-X
-n∈I
-e(P(n))
- ≪d,ε q1/dHε + H1−1/∆d+ε.
-Consequently, for every prime p > d, every degree-d polynomial P ∈Fp[X], and every
-interval I of H consecutive integers with p1/d < H < p1/(d−1), writing Hd/p = Hu, one
-has
-
-X
-n∈I
-ep(P(n))
- ≪d,ε H1−min{u/d, 1/∆d}+ε.
-At the level of the displayed power-saving exponents, this improves throughout the full
-natural short-interval window the canonical uniform pointwise benchmark obtained by
-taking the stronger of classical Weyl differencing and the optimal-VMVT consequence.
-Contents
-1.
-Introduction
-1
-2.
-Preliminaries
-6
-3.
-A maximal critical moment on a fixed-leading-coefficient fibre
-7
-4.
-An anisotropic sampling inequality
-8
-5.
-Translation-orbit collisions and the inverse theorem
-9
-6.
-Improved Weyl bounds on short intervals
-13
-7.
-Distribution and additive applications
-14
-8.
-Diophantine applications
-16
-9.
-Further consequences and remarks
-17
-Statement on the use of AI
-18
-References
-18
-1. Introduction
-1.1. Weyl sums and the scope of known bounds. For d ≥3 and z ∈R, write
-e(z) = exp(2πiz),
-∥z∥= dist(z, Z).
-Given
-α = (α1, . . . , αd) ∈Td,
-M ∈Z,
-H ∈N,
-the associated Weyl sum over a translated interval is
-Wd(α; M, H) =
-X
-M<n≤M+H
-e(α1n + · · · + αdnd).
-(1.1)
-2020 Mathematics Subject Classification. 11L15, 11J54, 11L07, 11L20.
-Key words and phrases. Weyl sums, short intervals, polynomial phases, Vinogradov mean value theorem,
-small fractional parts, exponential sums over primes.
-1
-arXiv:2609.02478v1  [math.NT]  2 Sep 2026
-
-===== page 2 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-Weyl introduced these sums in his study of uniform distribution modulo one [28]. They
-are now basic tools in Diophantine approximation, the circle method, Waring’s problem,
-estimates for the Riemann zeta-function, and related problems; see, for example, [3, 27]
-and [18].
-Suppose that (a, q) = 1 and
-αd −a
-q
- ≤q−2.
-Classical Weyl differencing gives
-|Wd(α; M, H)| ≪d,ε H1+ε 
-q−1 + H−1 + qH−d21−d
-;
-(1.2)
-see [27]. The modern theory culminated in proofs of the main conjecture in the Vinogradov
-mean value theorem, through efficient congruencing and decoupling; see [30, 9, 32], as well
-as [8] for an account of the resulting Weyl estimates. A standard consequence, conveniently
-recorded by Heath-Brown [16], is
-|Wd(α; M, H)| ≪d,ε H1+ε 
-q−1 + H−1 + qH−d1/[d(d−1)]
-.
-(1.3)
-Both bounds are uniform in the remaining coefficients and in M.
-It will be convenient to put
-∆d = min{2d−1, d(d −1)}.
-(1.4)
-In the nontrivial range, taking the stronger of (1.2) and (1.3) gives the canonical general
-uniform pointwise benchmark
-|Wd(α; M, H)| ≪d,ε H1+ε 
-q−1 + H−1 + qH−d1/∆d .
-(1.5)
-Among these two bounds, classical Weyl differencing is stronger in degrees 3, 4, 5, while
-the Vinogradov-mean-value exponent is stronger from degree six onwards.
-The word “general” is important here. There is no single best Weyl exponent with-
-out specifying which coefficients are fixed, which estimates must be uniform, and what
-arithmetic or metric hypotheses are imposed. Refinements of Weyl’s inequality and of the
-passage from mean values to pointwise estimates were obtained, in particular, by Heath-
-Brown and by Robert and Sargos [15, 25, 16]. Such estimates can improve the canonical
-bounds above in specific low-degree or restricted Diophantine-approximation regimes. In
-degree eight, Parsell obtained a further refinement of an estimate of Robert and Sargos,
-yielding improvements over other Weyl-type bounds in certain restricted denominator
-ranges [24].
-Substantially stronger estimates are also known for special classes of phases. Modulo
-a prime, Kerr obtained estimates for incomplete Gauss sums [19]. For the sparse cubic
-phase an3/q + γn with general rational modulus q, he improved Weyl differencing in a
-particular short range [20]. For a quartic monomial with a quadratic irrational coefficient,
-Heath-Brown obtained an exponent stronger than the classical quartic Weyl exponent
-[17]. These results are not uniform in arbitrary lower-order coefficients and are therefore
-not directly comparable with the problem considered here.
-A very recent preprint of
-Mirzoabdughafurov studies a uniform pointwise estimate for monomial short Weyl sums
-in an intermediate rational-approximation range arising in Waring’s problem with almost
-proportional summands [22]; its phase class and parameter range are different from those
-considered below.
-A different and especially relevant body of work relaxes pointwise uniformity in some
-coefficients. Wooley proved strong bounds holding for almost all choices of a collection
-of intermediate coefficients, uniformly in the remaining coefficients [31]. Chen and Sh-
-parlinski subsequently combined completion, continuity, and self-improvement arguments
-2
-
-===== page 3 =====
-XIYU HU
-to obtain sharper estimates for Weyl sums with partially prescribed coefficients [13]. Of
-particular relevance to translated intervals is their theorem that, for almost every xd ∈T,
-sup
-y∈Td−1 sup
-M∈Z
-
-X
-M<n≤M+N
-e(y1n + · · · + yd−1nd−1 + xdnd)
-
-≤N1−1/(d+1)+o(1)
-(N →∞).
-(1.6)
-For d > 3, the saving 1/(d + 1) is much larger than the 1/[d(d −1)] saving obtained
-by applying (1.3) directly. The quantifiers in (1.6), however, are fundamentally different
-from those in this paper: an almost-everywhere assertion does not furnish a bound for a
-prescribed rational value xd = a/q.
-More generally, Chen, Kerr, Maynard, and Shparlinski showed that the square-root
-scale occurs for a full-measure set of coefficient vectors along infinitely many lengths [12].
-Chen and Shparlinski studied mean values and almost-everywhere estimates when the
-coefficient vector is restricted to a measure space, including spheres, moment curves, and
-line segments [14]. These results describe typical or averaged behaviour rather than a
-pointwise estimate uniform on a prescribed rational fibre.
-One can obtain still better degree dependence by changing the summation set. For
-Weyl sums supported on smooth numbers, estimates of Vaughan, developed further by
-Wooley, have recently led, through work of Br¨udern and Wooley, to minor-arc exponents
-of order 1/(d log d) [26, 29, 11]. Such estimates have much stronger degree dependence
-than (1.3), but the summation is over smooth integers rather than over all integers in a
-consecutive interval.
-Finally, for a prime p > d, write ep(z) = e(z/p). Completion followed by the Weil
-bound gives, for every degree-d polynomial P ∈Fp[X] and every interval I ⊆Z of length
-H ≤p,
-
-X
-n∈I
-ep(P(n))
- ≪d p1/2 log p;
-(1.7)
-see, for example, [18]. This is powerful above the square-root scale, up to the logarithmic
-loss, but does not give a nontrivial saving near H = p1/d. Thus (1.5) is not an absolute
-upper envelope for every class of Weyl sums; it is the natural uniform pointwise benchmark
-for arbitrary lower coefficients in the short rational setting considered below.
-1.2. Short rational Weyl sums. Let
-P(X) = a
-q Xd + αd−1Xd−1 + · · · + α0,
-(a, q) = 1,
-and let I ⊂Z be an interval of H consecutive integers. The main object of this paper is
-the short rational Weyl sum
-SI(P) =
-X
-n∈I
-e(P(n)).
-(1.8)
-The scale H = q1/d is a genuine obstruction to uniform cancellation. Indeed, for the phase
-P(n) = nd/q, if H = o(q1/d), then nd/q = o(1) uniformly for n ≤H, and hence
-X
-n≤H
-e(nd/q) = (1 + o(1))H.
-Thus one cannot expect a uniform power saving below this threshold.
-Our principal
-short-interval result is the following.
-Theorem 1.1. Let d ≥3 be fixed, let (a, q) = 1, and let
-P(X) = a
-q Xd + αd−1Xd−1 + · · · + α0 ∈R[X].
-3
-
-===== page 4 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-If I ⊂Z is an interval of H consecutive integers with 1 ≤H ≤q, then, for every ε > 0,
-|SI(P)| ≪d,ε q1/dHε + H1−1/∆d+ε.
-(1.9)
-Now let p > d be prime. Choosing integer lifts of the coefficients gives the finite-field
-form.
-Corollary 1.2. Let p > d be prime, let P ∈Fp[X] have degree d ≥3, and let I be an
-interval of H ≤p consecutive integers. Then, for every ε > 0,
-
-X
-n∈I
-ep(P(n))
- ≪d,ε p1/dHε + H1−1/∆d+ε.
-(1.10)
-Recent work of Koh and Shparlinski [21] develops finite-field analogues of mean-value
-and restricted-mean-value results for short rational exponential sums. Their estimates
-average over coefficient families and use Mordell-type arguments in place of the Vinogradov
-mean value theorem. By contrast, Corollary 1.2 is an individual estimate, uniform in the
-lower coefficients and in the location of the interval.
-Consider now the natural short-interval window
-p1/d < H < p1/(d−1).
-(1.11)
-Its lower endpoint reflects the obstruction above, while its upper endpoint is the transition
-at which pH−d and H−1 are equal. Define u ∈(0, 1) by
-Hd
-p
-= Hu.
-(1.12)
-Throughout this window, pH−d = H−u dominates the other terms in (1.5), so the canon-
-ical general bound gives
-
-X
-n∈I
-ep(P(n))
- ≪d,ε H1−u/∆d+ε.
-(1.13)
-On the other hand, Corollary 1.2 gives
-
-X
-n∈I
-ep(P(n))
- ≪d,ε H1−τd(u)+ε,
-τd(u) = min
-u
-d, 1
-∆d
-
-.
-(1.14)
-Since ∆d > d, for every fixed 0 < u < 1 one has
-τd(u) > u
-∆d
-.
-Thus, at the level of the displayed power-saving exponents, the new estimate improves the
-canonical general bound throughout the full window (1.11). For d ≥6, this is precisely
-an improvement over the optimal-VMVT Weyl exponent. For d = 3, 4, 5, the relevant
-comparison is instead with classical Weyl differencing. The conclusion is uniform in all
-lower-order coefficients, so it is distinct from the metric estimate (1.6), as well as from
-bounds for monomial, sparse, or smooth-number-supported sums.
-For example, when d = 6 and H = ⌊p1/6+δ⌋, one has ∆6 = 30 and
-
-X
-n∈I
-ep(P(n))
- ≪ε
-(
-p1/6Hε,
-0 < δ ≤1/174,
-H29/30+ε,
-1/174 ≤δ < 1/30.
-(1.15)
-4
-
-===== page 5 =====
-XIYU HU
-1.3. The inverse theorem behind the short-interval estimate. For k ≥2, α =
-(α1, . . . , αk) ∈Rk (viewed modulo Zk), and N ≥1, put
-gk(α; N) =
-N
-X
-n=1
-e(α1n + · · · + αknk).
-(1.16)
-A second strand of the theory concerns the arithmetic structure forced by an unusually
-large Weyl sum. Baker’s inverse results show that a large value of (1.16) forces simultane-
-ous rational approximation of all the coefficients with a controlled common denominator;
-see [1, 2, 3, 4]. In particular, Baker [4, Theorem 4] obtained such a denominator for a
-general degree-k polynomial under the threshold
-|gk(α; N)| > N1−1/[2k(k−1)]+ε.
-When all intermediate coefficients vanish, he obtained the stronger threshold 1/[k(k −1)].
-The main analytic input of the present paper removes this sparsity restriction.
-Put
-Kk = k(k −1).
-(1.17)
-Theorem 1.3. Let k ≥3 be fixed and let ε > 0. Suppose that α ∈Rk, N is sufficiently
-large, and
-|gk(α; N)| ≥A > N1−1/Kk+ε.
-(1.18)
-Then there are integers q, a1, . . . , ak such that
-1 ≤q ≪k,ε Nε(NA−1)k
-(1.19)
-and
-|qαj −aj| ≪k,ε N−j+ε(NA−1)k
-(1 ≤j ≤k).
-(1.20)
-Combining Theorem 1.3 with the classical inverse theorem obtained by Weyl differencing
-gives the following convenient form.
-Corollary 1.4. Let k ≥3 be fixed and let ε > 0. Suppose that α ∈Rk, N is sufficiently
-large, and
-|gk(α; N)| ≥A > N1−1/∆k+ε.
-(1.21)
-Then the conclusions (1.19)–(1.20) hold.
-Baker–Chen–Shparlinski [6, Lemma 2.6] record the previous large-value parameter as
-min{2k−1, 2k(k −1)}.
-The first strict improvement occurs at k = 6:
-k
-4
-5
-6
-7
-8
-previous denominator
-8
-16
-32
-64
-112
-∆k
-8
-16
-30
-42
-56.
-For large k, the denominator governing the large-value threshold is reduced from 2k(k−1)
-to k(k −1).
-1.4. Diophantine and finite-field applications. The inverse theorem also improves
-two classical Diophantine applications. The first is the least fractional part of a general
-polynomial.
-Theorem 1.5. Let k ≥3, let N ≥1, and let α1, . . . , αk ∈R. For every ε > 0,
-min
-1≤n≤N
-αknk + · · · + α1n
- ≪k,ε N−1/∆k+ε.
-(1.22)
-In particular, for k ≥6 the exponent is 1/[k(k −1)].
-5
-
-===== page 6 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-For k ≥6, this extends to arbitrary intermediate coefficients the exponent that Baker
-obtained for binomial phases. Related work of Yeon [33] develops mean-value estimates
-and small-fractional-part results for sparse collections of degrees and for sums of several
-polynomials. Those results concern a different structural regime from the single general
-polynomial in Theorem 1.5.
-The second comes from Baker’s Harman-sieve argument for polynomial values at prime
-arguments [5].
-Theorem 1.6. Let k ≥4, and let f ∈R[X] have degree k and irrational leading coefficient.
-For every
-0 < ν < 0.4079
-∆k
-,
-(1.23)
-there are infinitely many primes ℓsuch that
-∥f(ℓ)∥< ℓ−ν.
-(1.24)
-For k = 4, 5 this reproduces Baker’s bound. It improves his general-polynomial denom-
-inator from 32 to 30 in degree six, from 64 to 42 in degree seven, and from 2k(k −1) to
-k(k −1) for every k ≥8.
-On the finite-field side, Corollary 1.2 yields quantitative equidistribution, a bound for
-the longest cyclic interval omitted by the short polynomial image, and an additive-basis
-criterion for sums of these values. These consequences are stated and proved in Section 7.
-1.5. The mechanism and organization. The proof of Theorem 1.3 uses all cuts of
-one large full-length sum. At each cut either the prefix or the tail remains large. After
-reversing prefixes, this gives linearly many large partial sums whose leading coefficient is
-fixed and whose lower coefficient vectors lie on one integer translation orbit. The critical
-Vinogradov mean value theorem in degree k−1 gives a maximal Kkth-moment estimate on
-this fixed-leading-coefficient fibre. An anisotropic band-limited sampling inequality then
-forces two orbit points to collide at the canonical coefficient scales N−j. The translation
-action is triangular, so the difference of the two translation parameters supplies a simul-
-taneous preliminary denominator. Baker’s denominator-compression lemma reduces it to
-the stated scale (NA−1)k.
-Sections 2–5 prove the inverse theorem. Section 6 proves the short rational and finite-
-field Weyl estimates. Section 7 develops discrepancy, omitted-interval, and additive-basis
-consequences. Section 8 treats small fractional parts over the integers and over the primes.
-Section 9 records briefly where the improved threshold enters related large-value arguments
-of Baker, Chen, Shparlinski, and Brandes.
-Throughout, the degree is fixed. Implied constants may depend on the degree and on
-displayed small parameters, but on no other quantities.
-2. Preliminaries
-2.1. Translation of polynomial coefficients. For α = (α1, . . . , αk) ∈Tk, write
-Pα(X) =
-k
-X
-j=1
-αjXj.
-For an integer m, define the translation map Tm : Tk →Tk by
-(Tmα)j =
-k
-X
-ℓ=j
-ℓ
-j
-
-αℓmℓ−j
-(mod 1)
-(1 ≤j ≤k).
-(2.1)
-Then
-Pα(m + X) = PTmα(X) + Pα(m)
-(mod 1).
-(2.2)
-6
-
-===== page 7 =====
-XIYU HU
-The maps form an integer unipotent action:
-TmTn = Tm+n,
-T −1
-m
-= T−m.
-(2.3)
-Let π : Tk →Tk−1 denote projection onto the first k −1 coordinates, and let
-R(α1, . . . , αk) = ((−1)1α1, . . . , (−1)kαk).
-(2.4)
-Thus the coefficients of Pα(m −X) are RTmα, apart from the constant term.
-2.2. The Vinogradov mean value theorem. For integers s, r ≥1, let Js,r(N) be the
-number of solutions of
-xj
-1 + · · · + xj
-s = yj
-1 + · · · + yj
-s
-(1 ≤j ≤r)
-with 1 ≤xi, yi ≤N. Equivalently,
-Js,r(N) =
-Z
-Tr
-
-N
-X
-n=1
-e(β1n + · · · + βrnr)
-
-2s
-dβ.
-The main conjecture in the Vinogradov mean value theorem was proved independently by
-Bourgain–Demeter–Guth and Wooley. It states that
-Js,r(N) ≪r,ε Ns+ε + N2s−r(r+1)/2+ε.
-(2.5)
-See [9, 32]. We use the critical case
-s = r(r + 1)
-2
-,
-Js,r(N) ≪r,ε Ns+ε.
-(2.6)
-2.3. Baker’s denominator-compression lemma. We quote the following lemma in
-the form used in Baker’s proof of [4, Theorem 4]. It is a restatement of [3, Lemma 4.6].
-Lemma 2.1 (Baker). Let k ≥3, and suppose that there are integers r, v2, . . . , vk satisfying
-gcd(r, v2, . . . , vk) = 1
-and
-|rαj −vj| ≤N1−j
-4k4
-(2 ≤j ≤k).
-(2.7)
-If, for some η > 0,
-|gk(α; N)| ≥A > r1−1/kNη,
-(2.8)
-then there is an integer t with 1 ≤t ≤2k2 such that
-tr ≤(NA−1)kNη,
-(2.9)
-t|rαj −vj| ≤(NA−1)kN−j+η
-(2 ≤j ≤k),
-(2.10)
-∥trα1∥≤(NA−1)N−1+η.
-(2.11)
-The key point for us is that the preliminary denominator r need only satisfy the canon-
-ical accuracy (2.7). It need not already have the final size (NA−1)k.
-3. A maximal critical moment on a fixed-leading-coefficient fibre
-Fix k ≥3 and put K = Kk = k(k −1). For θ ∈T, β = (β1, . . . , βk−1) ∈Tk−1, and
-1 ≤L ≤N, write
-Fθ(β; L) =
-L
-X
-n=1
-e
-
-θnk +
-k−1
-X
-j=1
-βjnj
-
-
-(3.1)
-and
-Mθ,N(β) = max
-1≤L≤N |Fθ(β; L)|.
-(3.2)
-7
-
-===== page 8 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-Theorem 3.1. For every fixed k ≥3, every ε > 0, and every θ ∈T,
-Z
-Tk−1 Mθ,N(β)Kdβ ≪k,ε NK/2+ε.
-(3.3)
-The implied constant is uniform in θ.
-Proof. Let s = K/2 = k(k−1)/2, which is the critical exponent for the Vinogradov system
-of degree k −1. First consider an integer interval J of length R ≤N. Expanding the 2sth
-moment and integrating in β1, . . . , βk−1 gives
-Z
-Tk−1
-
-X
-n∈J
-e
-
-θnk +
-k−1
-X
-j=1
-βjnj
-
-
-
-2s
-dβ
-=
-X
-x1,...,xs,y1,...,ys∈J
-P
-i xj
-i =P
-i yj
-i (1≤j≤k−1)
-e
- 
-θ
- X
-i
-xk
-i −
-X
-i
-yk
-i
-!!
-.
-Taking absolute values and translating J to an interval beginning at one, the right-hand
-side is at most Js,k−1(R). Translation preserves the system of equal power sums because
-the numbers of variables on the two sides are equal. Hence (2.6) gives
-Z
-Tk−1
-
-X
-n∈J
-e
-
-θnk +
-k−1
-X
-j=1
-βjnj
-
-
-
-K
-dβ ≪k,ε RK/2+ε.
-(3.4)
-Every initial interval [1, L] is the disjoint union of at most 1 + log2 N dyadic intervals
-from a fixed dyadic grid DN. Therefore
-Mθ,N(β)K ≪k (log N)K−1 X
-J∈DN
-
-X
-n∈J
-e
-
-θnk +
-k−1
-X
-j=1
-βjnj
-
-
-
-K
-.
-At dyadic scale R there are O(N/R) intervals. Integrating and using (3.4), we obtain
-Z
-Tk−1 MK
-θ,N ≪k,ε Nε
-X
-R dyadic≤N
-N
-R RK/2+ε ≪k,ε NK/2+2ε.
-Renaming 2ε as ε proves the theorem.
-□
-Remark 3.2. The only deep input in Theorem 3.1 is the critical Vinogradov mean value
-estimate in degree k −1. One may therefore view the theorem as a maximal fixed-leading-
-coefficient consequence of sharp moment-curve decoupling.
-4. An anisotropic sampling inequality
-The next result is a vector-valued sampling inequality for trigonometric polynomials.
-It allows the polynomial attached to the sampling point to vary, provided all polynomials
-are dominated by one maximal function.
-For positive integers L1, . . . , Lr, define the anisotropic metric
-dL(x, y) = max
-1≤j≤r Lj∥xj −yj∥
-(x, y ∈Tr).
-(4.1)
-A finite set X ⊂Tr is called δ-separated if dL(x, y) ≥δ for distinct x, y ∈X.
-Lemma 4.1. For every integer M ≥2 and L ≥1, there is a periodic kernel ΨL such that
-(i) c
-ΨL(n) = 1 for every integer |n| ≤L;
-(ii) ∥ΨL∥L1(T) ≪M 1;
-8
-
-===== page 9 =====
-XIYU HU
-(iii)
-|ΨL(x)| ≪M L(1 + L∥x∥)−M
-(x ∈T).
-Proof. Choose a smooth compactly supported function bψ on R that equals one on [−1, 1]
-and is supported in [−2, 2]. Periodise the inverse Fourier transform at scale L, or equiva-
-lently set
-ΨL(x) =
-X
-n∈Z
-bψ(n/L)e(nx).
-Poisson summation and rapid decay of the inverse Fourier transform give (ii) and (iii),
-while (i) is immediate.
-□
-Proposition 4.2 (Anisotropic sampling). Let p ≥1 and L1, . . . , Lr ≥1. Suppose that
-x1, . . . , xM ∈Tr are δ-separated with respect to (4.1). For each 1 ≤ν ≤M, let fν be a
-trigonometric polynomial satisfying
-Spec(fν) ⊆
-r
-Y
-j=1
-[−Lj, Lj] ∩Zr.
-(4.2)
-Then
-M
-X
-ν=1
-|fν(xν)|p ≪r,p,δ
-
-
-r
-Y
-j=1
-Lj
-
-
-Z
-Tr
-sup
-1≤ν≤M
-|fν(y)|pdy.
-(4.3)
-Proof. Let
-ΨL(x) =
-r
-Y
-j=1
-ΨLj(xj),
-where the kernels in Lemma 4.1 are chosen with a sufficiently large decay exponent, de-
-pending only on r. By (4.2), fν = fν ∗ΨL. H¨older’s inequality and the uniform L1 bound
-for the kernel give
-|fν(xν)|p ≪r,p
-Z
-Tr |fν(y)|p|ΨL(xν −y)|dy.
-(4.4)
-It remains to sum the kernels. After rescaling the jth coordinate by Lj, the δ-separation
-condition implies that every unit cube contains Or,δ(1) of the rescaled points. The rapid
-product decay in Lemma 4.1 therefore yields, uniformly in y,
-M
-X
-ν=1
-|ΨL(xν −y)| ≪r,δ
-r
-Y
-j=1
-Lj.
-(4.5)
-Summing (4.4), replacing |fν(y)| by the pointwise supremum, and using (4.5) proves
-(4.3).
-□
-Remark 4.3. A direct Lipschitz argument would only show that a value of size A = N/B
-persists pointwise on boxes of side lengths (BNj)−1. The sampling inequality works at the
-larger canonical scales N−j: it uses a local weighted Lp lower bound rather than pointwise
-persistence. This removes the factor B−(k−1) which would otherwise lead to the weaker
-denominator k2 −1.
-5. Translation-orbit collisions and the inverse theorem
-5.1. All cuts of one large sum.
-Lemma 5.1. Let k ≥3, let N ≥1, and set
-A = |gk(α; N)|.
-9
-
-===== page 10 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-There exist a sign type σ ∈{+, −}, a real number θ ∈{αk, (−1)kαk}, a set X of integers
-with
-|X| ≫k N,
-(5.1)
-contained in an interval of length at most N/(2k!), and integers 1 ≤Lx ≤N for x ∈X,
-such that
-|Fθ(β(x); Lx)| ≥A/2
-(x ∈X).
-(5.2)
-Moreover, either
-β(x) = π(Txα)
-(x ∈X)
-(5.3)
-or
-β(x) = π(RTxα)
-(x ∈X).
-(5.4)
-Proof. Let
-Sm =
-m
-X
-n=1
-e(Pα(n)),
-0 ≤m ≤N.
-Since SN = Sm + (SN −Sm), for every m at least one of |Sm| and |SN −Sm| is at least
-A/2.
-If the tail is large, then by (2.2)
-SN −Sm = e(Pα(m))Fαk(π(Tmα); N −m).
-If the prefix is large, reverse its order and put x = m + 1:
-Sm =
-m
-X
-h=1
-e(Pα(x −h)) = e(Pα(x))F(−1)kαk(π(RTxα); m).
-After assigning each cut to one of the two alternatives, one alternative occurs for at least
-(N +1)/2 cuts. Partition the corresponding parameter range into 4k! consecutive intervals.
-One interval contains ≫k N selected parameters and, for sufficiently large N, has length at
-most N/(2k!). Discarding a possible zero-length partial sum proves the lemma; bounded
-N is absorbed into the implied constants.
-□
-5.2. A collision at the canonical coefficient scales.
-Proposition 5.2. Let k ≥3 and K = k(k −1). For every sufficiently small fixed δ =
-δ(k) > 0 and every ε > 0, the following holds for all sufficiently large N. If
-|gk(α; N)| > N1−1/K+ε,
-(5.5)
-then, for the set of centres supplied by Lemma 5.1, there are distinct x, y ∈X such that
-∥βj(x) −βj(y)∥< δN−j
-(1 ≤j ≤k −1).
-(5.6)
-Proof. Suppose instead that the centres are δ-separated for the anisotropic scales
-Lj = Nj,
-1 ≤j ≤k −1.
-For each x ∈X, set
-fx(β) = Fθ(β; Lx).
-The Fourier support of fx is contained in
-[0, N] × [0, N2] × · · · × [0, Nk−1],
-and
-sup
-x∈X
-|fx(β)| ≤Mθ,N(β).
-Apply Proposition 4.2 with p = K. Since
-k−1
-Y
-j=1
-Nj = NK/2,
-10
-
-===== page 11 =====
-XIYU HU
-Lemma 5.1 and Theorem 3.1 give
-|X|(A/2)K ≪k,δ NK/2
-Z
-Tk−1 Mθ,N(β)Kdβ ≪k,η NK+η
-for every η > 0. Since |X| ≫k N, this implies
-A ≪k,η N1−1/K+η/K.
-Choosing η < Kε/2 contradicts (5.5) for sufficiently large N.
-□
-5.3. Extracting a common denominator from a collision. We first isolate an ele-
-mentary triangular-algebra lemma.
-Lemma 5.3. Let k ≥3, let 1 ≤|h| ≤N, and let α2, . . . , αk ∈R. Suppose that, for some
-η > 0,
-
-k
-X
-ℓ=j+1
-ℓ
-j
-
-αℓhℓ−j
-
-≤ηN−j
-(1 ≤j ≤k −1).
-(5.7)
-Then there are integers v2, . . . , vk such that
-|k!hαℓ−vℓ| ≪k ηN1−ℓ
-(2 ≤ℓ≤k).
-(5.8)
-Proof. Put xc = hαc+1 for 1 ≤c ≤k −1. Define the upper-triangular integer matrix
-Ah = (aj,c)1≤j,c≤k−1 by
-aj,c =
-
-
-
-c + 1
-j
-
-hc−j,
-c ≥j,
-0,
-c < j.
-Then the left side of (5.7) is the distance of the jth coordinate of Ahx from an integer.
-The diagonal entries of Ah are 2, 3, . . . , k, so
-det Ah = k!.
-(5.9)
-Moreover, with Dh = diag(h, h2, . . . , hk−1),
-Ah = D−1
-h A1Dh.
-Consequently the (c, j) entry of A−1
-h
-vanishes unless j ≥c, and in that case is Ok(|h|j−c).
-The same statement, multiplied by k!, holds for the integer matrix adj(Ah).
-Choose z ∈Zk−1 and an error vector e with
-Ahx = z + e,
-|ej| ≤ηN−j.
-Multiplying by the adjugate gives
-k!x = adj(Ah)z + adj(Ah)e.
-The first term is integral. For the cth coordinate of the error term,
-|(adj(Ah)e)c| ≪k
-k−1
-X
-j=c
-|h|j−cηN−j ≪k ηN−c.
-Since c = ℓ−1, this is (5.8).
-□
-Lemma 5.4. Under the hypotheses of Proposition 5.2, let x̸ = y satisfy (5.6), and put
-h = x −y. Then, if δ = δ(k) is sufficiently small, there are integers r, v2, . . . , vk such that
-1 ≤r ≤N,
-gcd(r, v2, . . . , vk) = 1,
-(5.10)
-and
-|rαj −vj| ≤N1−j
-4k4
-(2 ≤j ≤k).
-(5.11)
-11
-
-===== page 12 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-Proof. In the forward case (5.3), the collision means that the first k −1 coordinates of
-Txα −Tyα are within the scales in (5.6) of integers. In the backward case, apply the
-integer diagonal isometry R first and reach the same conclusion.
-Apply the integer map T−y. By (2.3), the resulting difference is Thα −α. Since |y| ≤
-N + 1, the triangular form of T−y and (5.6) imply
-∥(Thα −α)j∥≪k δN−j
-(1 ≤j ≤k −1).
-(5.12)
-Indeed, an error of size N−ℓin the ℓth coordinate is multiplied by at most Ok(Nℓ−j) when
-it reaches the jth coordinate.
-Expanding (5.12) gives the hypotheses of Lemma 5.3 with η ≪k δ. Hence k!hαj has an
-integral approximant with error Ok(δN1−j). By Lemma 5.1,
-|h| ≤N
-2k!.
-Set r0 = k!|h| ≤N/2, changing the signs of the approximating integers when necessary.
-Choose δ(k) > 0 sufficiently small that the resulting errors are at most N1−j/(4k4).
-Finally divide r0 and all approximating integers by their common greatest divisor. The
-denominator decreases and the errors do not increase, giving (5.10)–(5.11).
-□
-5.4. Proof of the main theorem.
-Proof of Theorem 1.3. Let
-B = NA−1 ≥1.
-Choose a small auxiliary parameter η > 0, depending on k and the displayed ε.
-By
-Proposition 5.2 and Lemma 5.4, there are integers r, v2, . . . , vk satisfying (5.10)–(5.11).
-We verify the amplitude hypothesis in Lemma 2.1. Since r ≤N,
-r1−1/kNη ≤N1−1/k+η.
-For k ≥3,
-1
-k −
-1
-k(k −1) =
-k −2
-k(k −1) > 0.
-Thus, after taking η sufficiently small and then N sufficiently large, (1.18) implies
-A > r1−1/kNη.
-Apply Lemma 2.1. With q = tr and aj = tvj for 2 ≤j ≤k, equations (2.9) and (2.10)
-give
-q ≤BkNη,
-|qαj −aj| ≤BkN−j+η
-(2 ≤j ≤k).
-Choose a1 ∈Z nearest to qα1. By (2.11),
-|qα1 −a1| ≤BN−1+η ≤BkN−1+η.
-Since the auxiliary parameter may be chosen smaller than the stated ε, this proves (1.19)–
-(1.20).
-□
-Proof of Corollary 1.4. The conclusion under the threshold A > N1−21−k+ε is the classical
-inverse theorem for Weyl sums; see Baker [1, 2] or Baker–Chen–Shparlinski [6, Lemma 2.6].
-Taking the stronger of that result and Theorem 1.3 gives (1.21).
-□
-12
-
-===== page 13 =====
-XIYU HU
-6. Improved Weyl bounds on short intervals
-6.1. A rational leading coefficient.
-Proof of Theorem 1.1. Translate I to [1, H].
-This changes only the lower coefficients,
-while the leading coefficient remains a/q. Let
-S =
-H
-X
-n=1
-e(P(n)),
-A = |S|.
-Fix η > 0 so small that 3dη < ε. If
-A ≤H1−1/∆d+3η,
-there is nothing to prove after enlarging the final Hε loss. Otherwise apply Corollary 1.4
-with auxiliary loss η. There is an integer r satisfying
-1 ≤r ≪(HA−1)dHη
-(6.1)
-and
-ra
-q
- ≪(HA−1)dH−d+η = A−dHη.
-(6.2)
-The lower bound on A gives
-r ≪Hd/∆d−(3d−1)η < H ≤q
-for sufficiently large H, since d/∆d < 1. As (a, q) = 1 and 1 ≤r < q,
-ra
-q
- ≥1
-q .
-Together with (6.2), this gives A ≪q1/dHη/d. Combining the two cases and renaming the
-small parameter proves (1.9). Bounded H is absorbed into the implied constant.
-□
-Proof of Corollary 1.2. Choose integer representatives for the coefficients of P. After di-
-vision by p, the leading coefficient is ad/p with (ad, p) = 1. Apply Theorem 1.1 with
-q = p.
-□
-6.2. Comparison with the classical and VMVT bounds. Taking the better of (1.2)
-and (1.3), and using (1.11), the dominant term is pH−d = H−u. Hence the standard
-generic estimate is
-
-X
-n∈I
-ep(P(n))
- ≪d,ε H1−u/∆d+ε.
-(6.3)
-On the other hand p = Hd−u, and therefore p1/d = H1−u/d. This proves (1.14). If the
-first branch of τd(u) is active, then
-u
-d > u
-∆d
-,
-because ∆d > d for d ≥3. If the second branch is active, then
-1
-∆d
-> u
-∆d
-,
-since u < 1.
-Thus the new estimate is strictly stronger throughout the full window,
-including the low degrees in which classical Weyl differencing is stronger than the VMVT
-consequence.
-Writing
-H =
-j
-p1/d+δk
-,
-0 < δ <
-1
-d(d −1),
-(6.4)
-13
-
-===== page 14 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-one has, up to a harmless o(1) in exponent calculations,
-u =
-d2δ
-1 + dδ.
-(6.5)
-The two branches meet at
-δbr(d) =
-1
-d(∆d −1).
-(6.6)
-Consequently
-
-X
-n∈I
-ep(P(n))
- ≪d,ε
-
-
-
-
-
-
-
-p1/dHε,
-0 < δ ≤
-1
-d(∆d −1),
-H1−1/∆d+ε,
-1
-d(∆d −1) ≤δ <
-1
-d(d −1).
-(6.7)
-For d ≥6, ∆d = d(d −1). Hence the plateau is H1−1/[d(d−1)]+ε, the branch point is
-δbr(d) =
-1
-d(d(d −1) −1) = 1
-d3 + 1
-d4 + O(d−5),
-and the strict improvement persists up to the endpoint 1/[d(d−1)] of the natural window.
-Formula (1.15) follows by substituting d = 6 and ∆6 = 30.
-7. Distribution and additive applications
-7.1. Discrepancy of short polynomial images. Let p be prime, let P ∈Fp[X], and
-let I have length H ≤p. For an interval J ⊂[0, 1) define
-NJ(P; I) = #
-(
-n ∈I :
-]
-P(n)
-p
-∈J
-)
-,
-where ]
-P(n) ∈{0, 1, . . . , p −1} is the standard representative, and put
-D(P; I) =
-sup
-J⊂[0,1)
-|NJ(P; I) −H|J|| .
-(7.1)
-Corollary 7.1. Let p > d be prime and let P ∈Fp[X] have degree d ≥3. Then
-D(P; I) ≪d,ε
-
-p1/d + H1−1/∆d
-
-Hε.
-(7.2)
-Proof. Set
-E = p1/d + H1−1/∆d.
-The Erd˝os–Tur´an inequality [23, Chapter 1] gives, for 1 ≤M < p,
-D(P; I) ≪H
-M +
-M
-X
-h=1
-1
-h
-
-X
-n∈I
-ep(hP(n))
- .
-Since h < p, the polynomial hP still has degree d. By Corollary 1.2, each inner sum is
-Od,ε(EHε). If E ≥H/2 the claimed estimate is trivial; otherwise choose M = ⌊H/E⌋< p.
-Then
-D(P; I) ≪EHε log(2H),
-and the logarithm is absorbed into Hε.
-□
-The gain is particularly transparent just above the natural threshold. If H = p1/d+δ
-and 0 < δ < 1/[d(∆d −1)], then the first branch is active and
-D(P; I)
-H
-≪d,ε p−δ+ε.
-(7.3)
-Using the standard generic estimate (6.3) in the same Erd˝os–Tur´an argument gives instead
-p−dδ/∆d+ε. Thus the exponent of the saving is larger by a factor ∆d/d; for d ≥6 this factor
-is d −1.
-14
-
-===== page 15 =====
-XIYU HU
-7.2. The longest omitted interval of residues. Identify intervals in Fp with cyclic
-intervals of consecutive residues. Let G(P; I) be the largest length of a cyclic interval
-containing none of the values P(n) with n ∈I.
-Corollary 7.2. Under the hypotheses of Corollary 7.1,
-G(P; I) ≪d,ε
-p
-H
-
-p1/d + H1−1/∆d
-
-Hε.
-(7.4)
-Proof. If a cyclic interval of Y residues contains no value P(n), split it at zero if necessary.
-For one of the resulting ordinary intervals, the expected number of hits is comparable to
-HY/p, while the actual number is zero. Hence HY/p ≪D(P; I). Applying (7.2) and
-solving for Y proves the result.
-□
-In the first branch H = p1/d+δ, this becomes
-G(P; I) ≪d,ε p1−δ+ε.
-(7.5)
-The corresponding consequence of the standard generic Weyl bound is p1−dδ/∆d+ε; for
-d ≥6 this is p1−δ/(d−1)+ε.
-7.3. An additive-basis consequence. For s ≥1 and a ∈Fp, let
-Rs(a) = # {(n1, . . . , ns) ∈Is : P(n1) + · · · + P(ns) = a} .
-(7.6)
-Thus Rs(a) > 0 for every a means that the short polynomial image, counted with its
-natural parametrisation, is an additive basis of order s for Fp.
-Put
-Ed(p, H) = p1/d + H1−1/∆d.
-(7.7)
-Corollary 7.3. Fix d ≥3, s ≥1, and η > 0. Under the hypotheses of Corollary 1.2,
-suppose that
-
-H
-Ed(p, H)
-s
-≥pHη.
-(7.8)
-Then, for sufficiently large H in terms of the fixed parameters,
-Rs(a) > 0
-(a ∈Fp).
-Proof. Fourier inversion gives
-Rs(a) = 1
-p
-X
-t∈Fp
-ep(−ta)
- X
-n∈I
-ep(tP(n))
-!s
-(7.9)
-= Hs
-p + O
- 
-max
-t∈F×
-p
-
-X
-n∈I
-ep(tP(n))
-
-s!
-.
-For t̸ = 0, the polynomial tP still has degree d. Choose the ε in Corollary 1.2 so small
-that sε < η/2. Then the error in (7.9) is
-≪d,s,η Ed(p, H)sHη/2.
-Condition (7.8) makes this o(Hs/p), after a harmless strengthening by a fixed constant.
-Therefore Rs(a) > 0 uniformly in a.
-□
-Suppose more explicitly that
-H = p1/d+δ,
-0 < δ <
-1
-d(∆d −1).
-Then Ed(p, H) ≍p1/d, so (7.8) is satisfied for every fixed integer
-s > 1
-δ .
-(7.10)
-15
-
-===== page 16 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-By comparison, the same pointwise Fourier argument based on the best of the classical
-and VMVT Weyl estimates requires
-s > ∆d
-dδ .
-(7.11)
-Thus, in the genuinely shortest part of the interval range, the new Weyl estimate reduces
-by a factor ∆d/d the number of variables supplied by this deterministic additive-basis
-method; for d ≥6 the factor is d −1. We do not claim that (7.10) is optimal among
-methods using higher moments or additional algebraic information.
-8. Diophantine applications
-8.1. Small fractional parts of general polynomials. We use the standard large-
-multiple lemma from Baker’s treatment of small fractional parts; see [3, Theorem 2.2]
-and the proof of [4, Theorem 1].
-Lemma 8.1 (Baker). Let P(X) = αkXk + · · · + α1X and let M ≥2. If
-∥P(n)∥> M−1
-(1 ≤n ≤N),
-then
-M
-X
-m=1
-|gk(mα; N)| ≫N.
-(8.1)
-Proof of Theorem 1.5. Put ∆= ∆k. Suppose, to the contrary, that
-∥P(n)∥> N−1/∆+ε
-(1 ≤n ≤N).
-(8.2)
-Let
-M =
-j
-N1/∆−ε/2k
-.
-By Lemma 8.1, there is an integer 1 ≤m ≤M such that
-|gk(mα; N)| ≫N/M.
-(8.3)
-After a harmless adjustment of the small parameters, this lies above the threshold in
-Corollary 1.4. Hence there are integers q, a1, . . . , ak satisfying
-q ≪M kNη,
-∥qmαj∥≪MkN−j+η
-(1 ≤j ≤k)
-(8.4)
-for arbitrarily small fixed η > 0.
-Set n = qm. Since ∆≥k + 1 for k ≥3,
-n ≪Mk+1Nη ≤N.
-Moreover,
-∥αjnj∥≤nj−1∥qmαj∥
-≪M(k+1)(j−1)+kN−j+jη ≪N−1/∆−ε/4
-when η is sufficiently small. Summing over j contradicts (8.2) for large N.
-□
-For k ≥6, this gives the exponent 1/[k(k −1)] for arbitrary intermediate coefficients.
-Baker obtained the same exponent for the binomial phase αknk + α1n, whereas his 2016
-theorem for a general polynomial used 1/[2k(k −1)] for k ≥8 [4, Theorems 1 and 2(a)].
-16
-
-===== page 17 =====
-XIYU HU
-8.2. Polynomial fractional parts at prime arguments. We now explain why Baker’s
-Harman-sieve argument [5] accepts the improved inverse threshold without further analytic
-changes.
-Proof of Theorem 1.6. Baker associates to a degree-k polynomial a denominator parame-
-ter J(f). For a general polynomial his choice is
-J(f) = 2k−1
-(k ≤7),
-J(f) = 2k(k −1)
-(k ≥8),
-while for the binomial αXk + β he uses J(f) = k(k −1) from degree six onward. His
-theorem states that, for k ≥4, every
-ν < 0.4079
-J(f)
-is admissible.
-The parameter J(f) first enters through [5, Lemma 5]. In the nonclassical case that
-lemma is applied with one selected large Weyl sum (M = 1), and its simultaneous approxi-
-mation conclusion is precisely the conclusion of Baker’s 2016 inverse theorem. Translating
-the interval and multiplying the phase by the selected integer do not affect the uniformity
-of Corollary 1.4. Thus [5, Lemma 5] remains valid for a general polynomial with
-J = ∆k.
-(8.5)
-For completeness, we record the parameter check in the part of Baker’s proof where J
-is subsequently used. Put
-ρ = 0.4079
-J
-.
-The Type I and Type II ranges involve the product Jρ = 0.4079, which is unchanged by
-(8.5), together with J ≥k + 1. In the new cases k ≥6, one has J = k(k −1), and the
-remaining numerical requirements used in the Type I and Type II estimates include
-ρ
-5
-2 −3
-2k
-
-< 1
-2k,
-ρ <
-3k
-20k + 5;
-both are immediate for ρ = 0.4079/[k(k −1)]. The complete-sum estimates, the Type I/II
-decompositions, and the final Harman-sieve calculation are otherwise unchanged. Baker’s
-proof therefore yields (1.24) for every ν in (1.23).
-□
-The numerical improvement begins in degree six:
-k
-6
-7
-8
-k ≥8
-Baker’s general denominator
-32
-64
-112
-2k(k −1)
-new denominator
-30
-42
-56
-k(k −1).
-Thus the prime-argument exponent is asymptotically doubled for general polynomials.
-This conclusion concerns arbitrary intermediate coefficients; specialized monomial esti-
-mates may be stronger in other regimes.
-9. Further consequences and remarks
-9.1. Maximal operators and denominators. Baker–Chen–Shparlinski [6] use their
-large-value inverse theorem as the entrance point to a refined prime-power factorisation
-of the common denominator and then to estimates for maximal Weyl operators. In every
-part of their argument whose lower amplitude range is limited only by [6, Lemma 2.6],
-one may replace
-Dk = min{2k−1, 2k(k −1)}
-by
-∆k = min{2k−1, k(k −1)}.
-In particular, the factorisation and large-value counting statements in their Lemmas 2.7
-and 2.9 extend to the enlarged range A > N1−1/∆k+ε. We do not reproduce the resulting
-17
-
-===== page 18 =====
-IMPROVED WEYL BOUNDS ON SHORT INTERVALS
-maximal-operator formulas here, since their proofs and conclusions are unchanged apart
-from this threshold substitution.
-9.2. Exceptional sets and local mean values. The same replacement propagates to
-two related developments. The covering argument in Baker–Chen–Shparlinski’s work on
-large Weyl sums and Hausdorff dimension [7] uses the large-value structure only above its
-inverse-theorem threshold; hence its corresponding upper bounds extend from the range
-governed by Dk to that governed by ∆k. Likewise, the local mean value arguments of
-Brandes–Chen–Shparlinski [10] invoke the refined denominator description before per-
-forming their box counting. Replacing that input by the enlarged version above improves
-the associated admissible moment ranges. These are direct transfers rather than new ar-
-guments, and we leave their numerous parameterized formulations in the notation of the
-cited papers.
-9.3. The critical threshold and a possible next step. The exponent k(k −1) is
-the critical moment exponent for the degree-(k −1) Vinogradov system.
-The all-cuts
-argument supplies ≍N sampling points, while the lower-coefficient frequency rectangle
-has volume Nk(k−1)/2. At the critical moment, the sampling inequality and the fixed-
-leading-coefficient maximal estimate give
-NAk(k−1) ≪Nk(k−1)+ε,
-which forces a collision at exactly the threshold A > N1−1/[k(k−1)]+ε.
-The orbit centres are, however, not arbitrary points of Tk−1: they lie on the polynomial
-translation orbit m 7→π(Tmα). Improving the threshold further would require exploiting
-this structure before the first collision. Expanding an orbit average and stratifying by the
-first nonvanishing power-sum difference produces a lower-degree Weyl phase in the orbit
-parameter. This suggests an orbit-restricted broad–narrow or decoupling refinement, with
-the narrow case feeding back additional rational structure. We do not pursue that iteration
-here.
-9.4. Uniformity in the degree. All estimates proved in this paper, unless explicitly
-stated otherwise, have the following order of quantifiers: the degree and the displayed small
-parameter are fixed, and then the estimates hold uniformly as the lengths, coefficients,
-moduli, and intervals vary. No uniformity is asserted for a degree tending to infinity with
-the length or modulus.
-Statement on the use of AI
-ChatGPT 5.6 Pro was used during exploratory work and in preparing an initial draft,
-including algebraic calculations, literature searches, exposition, and LATEX preparation.
-The author is responsible for checking every argument and for the mathematical content
-of any submitted version.
-References
-[1] R. C. Baker, Weyl sums and Diophantine approximation, J. London Math. Soc. (2) 25 (1982), no. 1,
-25–34, doi:10.1112/jlms/s2-25.1.25.
-[2] R. C. Baker, Correction to “Weyl sums and Diophantine approximation”, J. London Math. Soc. (2)
-46 (1992), no. 2, 202–204, doi:10.1112/jlms/s2-46.2.202.
-[3] R. C. Baker, Diophantine Inequalities, London Mathematical Society Monographs, New Series, vol. 1,
-Clarendon Press, Oxford University Press, New York, 1986.
-[4] R. C. Baker, Small fractional parts of polynomials, Funct. Approx. Comment. Math. 55 (2016), no. 1,
-131–137, doi:10.7169/facm/2016.55.1.9.
-[5] R. C. Baker, Fractional parts of polynomials over the primes, Mathematika 63 (2017), no. 3, 715–733,
-doi:10.1112/S0025579317000158.
-[6] R. C. Baker, C. Chen, and I. E. Shparlinski, Bounds on the norms of maximal operators on Weyl
-sums, J. Number Theory 256 (2024), 329–353, doi:10.1016/j.jnt.2023.10.001.
-18
-
-===== page 19 =====
-XIYU HU
-[7] R. C. Baker, C. Chen, and I. E. Shparlinski, Large Weyl sums and Hausdorff dimension, J. Math.
-Anal. Appl. 510 (2022), no. 2, Paper No. 126030, doi:10.1016/j.jmaa.2022.126030.
-[8] J. Bourgain, On the Vinogradov mean value, Proc. Steklov Inst. Math. 296 (2017), 30–40,
-doi:10.1134/S0081543817010035.
-[9] J. Bourgain, C. Demeter, and L. Guth, Proof of the main conjecture in Vinogradov’s mean
-value theorem for degrees higher than three, Ann. of Math. (2) 184 (2016), no. 2, 633–682,
-doi:10.4007/annals.2016.184.2.7.
-[10] J. Brandes, C. Chen, and I. E. Shparlinski, Local mean value estimates for Weyl sums, Rev. Mat.
-Iberoam. 40 (2024), no. 6, 2095–2134, doi:10.4171/RMI/1495.
-[11] J. Br¨udern and T. D. Wooley, Estimates for smooth Weyl sums on minor arcs, Bull. Lond. Math.
-Soc. 57 (2025), no. 3, 657–668, doi:10.1112/blms.13219.
-[12] C. Chen, B. Kerr, J. Maynard, and I. E. Shparlinski, Metric theory of Weyl sums, Math. Ann. 385
-(2023), no. 1–2, 309–355, doi:10.1007/s00208-021-02352-x.
-[13] C. Chen and I. E. Shparlinski, New bounds of Weyl sums, Int. Math. Res. Not. IMRN 2021, no. 11,
-8451–8491, doi:10.1093/imrn/rnz293.
-[14] C. Chen and I. E. Shparlinski, Restricted mean value theorems and the metric theory of restricted
-Weyl sums, Q. J. Math. 72 (2021), no. 3, 885–919, doi:10.1093/qmath/haaa052.
-[15] D. R. Heath-Brown, Weyl’s inequality, Hua’s inequality, and Waring’s problem, J. London Math. Soc.
-(2) 38 (1988), no. 2, 216–230, doi:10.1112/jlms/s2-38.2.216.
-[16] D. R. Heath-Brown, A new kth derivative estimate for exponential sums via Vinogradov’s mean value,
-Proc. Steklov Inst. Math. 296 (2017), 88–103, doi:10.1134/S0081543817010072.
-[17] D. R. Heath-Brown, Bounds for the quartic Weyl sum, J. Number Theory 259 (2024), 330–337,
-doi:10.1016/j.jnt.2024.01.015.
-[18] H. Iwaniec and E. Kowalski, Analytic Number Theory, American Mathematical Society Colloquium
-Publications, vol. 53, American Mathematical Society, Providence, RI, 2004.
-[19] B. Kerr,
-Incomplete Gauss sums modulo primes,
-Q. J. Math. 69 (2018),
-no. 2,
-729–745,
-doi:10.1093/qmath/hax059.
-[20] B.
-Kerr,
-On
-the
-cubic
-Weyl
-sum,
-preprint,
-arXiv:2101.08058
-[math.NT],
-2021,
-doi:10.48550/arXiv.2101.08058.
-[21] D. Koh and I. E. Shparlinski, Mean value theorems for short rational exponential sums, Finite Fields
-Appl. 110 (2026), Article No. 102719, doi:10.1016/j.ffa.2025.102719.
-[22] K.
-I.
-Mirzoabdughafurov,
-Intermediate-range
-estimates
-for
-short
-Weyl
-sums
-and
-Waring’s
-problem
-with
-almost
-proportional
-summands,
-preprint,
-arXiv:2608.25787
-[math.NT],
-2026,
-doi:10.48550/arXiv.2608.25787.
-[23] H. L. Montgomery, Ten Lectures on the Interface between Analytic Number Theory and Harmonic
-Analysis, CBMS Regional Conference Series in Mathematics, vol. 84, American Mathematical Society,
-Providence, RI, 1994.
-[24] S. T. Parsell, A note on Weyl’s inequality for eighth powers, Rocky Mountain J. Math. 44 (2014),
-no. 1, 259–268, doi:10.1216/RMJ-2014-44-1-259.
-[25] O. Robert and P. Sargos, Un th´eor`eme de moyenne pour les sommes d’exponentielles. Application `a
-l’in´egalit´e de Weyl, Publ. Inst. Math. (Beograd) (N.S.) 67(81) (2000), 14–30.
-[26] R. C. Vaughan, A new iterative method in Waring’s problem, Acta Math. 162 (1989), no. 1–2, 1–71,
-doi:10.1007/BF02392834.
-[27] R. C. Vaughan, The Hardy–Littlewood Method, 2nd ed., Cambridge Tracts in Mathematics, vol. 125,
-Cambridge University Press, Cambridge, 1997.
-[28] H. Weyl, ¨Uber die Gleichverteilung von Zahlen mod. Eins, Math. Ann. 77 (1916), no. 3, 313–352,
-doi:10.1007/BF01475864.
-[29] T. D. Wooley, New estimates for smooth Weyl sums, J. London Math. Soc. (2) 51 (1995), no. 1, 1–13,
-doi:10.1112/jlms/51.1.1.
-[30] T. D. Wooley, Vinogradov’s mean value theorem via efficient congruencing, Ann. of Math. (2) 175
-(2012), no. 3, 1575–1627, doi:10.4007/annals.2012.175.3.12.
-[31] T. D. Wooley, Perturbations of Weyl sums, Int. Math. Res. Not. IMRN 2016, no. 9, 2632–2646,
-doi:10.1093/imrn/rnv225.
-[32] T. D. Wooley, Nested efficient congruencing and relatives of Vinogradov’s mean value theorem, Proc.
-Lond. Math. Soc. (3) 118 (2019), no. 4, 942–1016, doi:10.1112/plms.12204.
-[33] K. Yeon, Small fractional parts of polynomials and mean values of exponential sums, Int. Math. Res.
-Not. IMRN 2024, no. 1, 635–674, doi:10.1093/imrn/rnad082.
-School of Mathematical Sciences, University of Chinese Academy of Sciences
-Email address: hxyqpr@gmail.com
-19

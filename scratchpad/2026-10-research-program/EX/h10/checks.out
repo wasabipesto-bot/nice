@@ -1,0 +1,38 @@
+PASS (3) vertical shift exact, b=2 T=2 B=4 N=b^16
+PASS (3) vertical shift exact, b=3 T=3 B=9 N=b^16
+PASS (3) vertical shift exact, b=4 T=4 B=16 N=b^16
+PASS words S,C,H = floor of coordinates, digit ranges, b=3
+PASS twist phase error <= 1/(2BT) (max ratio 0.480), b=3
+PASS words S,C,H = floor of coordinates, digit ranges, b=5
+PASS twist phase error <= 1/(2BT) (max ratio 0.491), b=5
+PASS mixed difference of a cube
+PASS m_u bounds (a) quad-difference, p=2 b=2 BT=64 (420 u-values)
+PASS m_u bounds (b) vanishing unless congruence, p=2 b=2
+PASS m_u bounds (c) count of admissible u, p=2 b=2
+PASS m_u bounds (a) quad-difference, p=3 b=3 BT=27 (300 u-values)
+PASS m_u bounds (b) vanishing unless congruence, p=3 b=3
+PASS m_u bounds (c) count of admissible u, p=3 b=3
+PASS m_u bounds (a) quad-difference, p=5 b=5 BT=125 (540 u-values)
+PASS m_u bounds (b) vanishing unless congruence, p=5 b=5
+PASS m_u bounds (c) count of admissible u, p=5 b=5
+PASS m_u bounds (a) quad-difference, p=2 b=4 BT=64 (420 u-values)
+PASS m_u bounds (b) vanishing unless congruence, p=2 b=4
+PASS m_u bounds (c) count of admissible u, p=2 b=4
+PASS low centering kills k = 0 mod B (max 1.3e-14), b=2
+PASS low centering kills k = 0 mod B (max 7.5e-14), b=3
+PASS (2) high-centered |f_l|^2 <= 16 pi^2 l^2/T^2 (max ratio 0.023), B=8 T=4
+PASS (2) high-centered |f_l|^2 <= 16 pi^2 l^2/T^2 (max ratio 0.023), B=16 T=8
+PASS exponent -.25+3.5(.03)+(2.25*8001+44)e-9 = -0.14498195375
+PASS support exponent of B,T,E: (1+1+2+2, 1+1+0+2, 60+8+16)=(6,4,84)
+PASS u=0 or v=0 weight 1/T+1/Y <= E^-6200
+PASS linear twisted total T^2 E^-49970 <= E^-33968 (T<=E^8001)
+PASS 6T^2 < E^50000 and T^2 E^60 << E^50000
+PASS omitted u fraction Y E^8 R^6/T <= E^-1594
+PASS k0 count <= E^75 (R^2 E^8 = E^74)
+PASS low centering (E^2009+E^3611)/T <= E^-4389
+PASS high: count E^207 >= 4R^6E^8 exponent 206
+PASS high: removed mass E^12000/T^2 <= E^-4000
+PASS high: E^1210 T/|l'v| <= E^-979 with |l'|>=E^4000, |v|>=T E^-1811
+PASS high: 600 - 564 = 36 > 0 (net E^-36)
+PASS boundary sums at E=N^1e-9: (T E^2/N)^(1/4) E^2 = N^(-0.25+2.0e-6)
+ALL PASS

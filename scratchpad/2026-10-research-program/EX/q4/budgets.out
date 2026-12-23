@@ -1,0 +1,29 @@
+(1) argmin x* = 0.646641, kappa_T = min g = 0.089580
+    f(0.647) in [1.759487825517, 1.759487825517]
+    g(0.647) <= 0.089580 (upper bound used in the proof: 0.0898)
+(2) L=3 k=2 words=15 formula=15 OK
+(2) L=4 k=2 words=28 formula=28 OK
+(2) L=4 k=3 words=256 formula=256 OK
+(2) L=5 k=3 words=545 formula=545 OK
+(2) L=6 k=3 words=996 formula=996 OK
+(3) even L: (1/L) ln( E|S_L|^L / L! ) and the proved bound 2 sqrt(k) e^{0.0898 L}
+    L=  20  rate=0.07831  ln-ratio=1.566  ln-bound=3.640  ok
+    L=  50  rate=0.08501  ln-ratio=4.250  ln-bound=6.793  ok
+    L= 100  rate=0.08728  ln-ratio=8.728  ln-bound=11.629  ok
+    L= 200  rate=0.08843  ln-ratio=17.686  ln-bound=20.956  ok
+    L= 400  rate=0.08900  ln-ratio=35.601  ln-bound=39.262  ok
+(4) sign budget (1/L) ln(E|R_L|^L / L!)
+    L=  50  rate=0.36404
+    L= 100  rate=0.38425
+    L= 200  rate=0.39608
+    L= 400  rate=0.40286
+    L= 800  rate=0.40668
+(5) I(u) for the planar walk: I(0.5)=0.2683 I(0.7)=0.5760; u* with I(u*)=1: 0.8561
+    sup_u (ln u - I(u)) = -0.9104 at u = 0.622  (=> gamma threshold e^{-1-sup} = 0.9143)
+(6) IE budget (1/L) ln( sum_t C(L,t)(1-t/L)^L / (L!/L^L) )
+    L=  100  rate=1.24501
+    L=  400  rate=1.26837
+    L= 1600  rate=1.27551
+(7) m=100: ln[(m/2)^m / m!] / m = 0.2746 (ln(e/2) = 0.3069)
+(7) m=1000: ln[(m/2)^m / m!] / m = 0.3025 (ln(e/2) = 0.3069)
+(8) H(1/5) = 0.50040 ; 0.2 ln5 - 0.8 = -0.47811 ; 0.2 ln 5 = 0.32189 ; 0.2 ln 2 = 0.13863

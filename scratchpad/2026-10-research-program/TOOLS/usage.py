@@ -47,6 +47,22 @@ def family(model):
     return "other"
 
 
+def rate_factor(t, _cache={}):
+    """Weight of a unit on the plan's meters at time t: 1, or the factor of a `rate_windows` entry of the
+    calibration file that contains t (the holiday promotion of 2026-12-23: usage counts half until 2027-01-04
+    00:00 UTC)."""
+    if "w" not in _cache:
+        try:
+            _cache["w"] = [(dt.datetime.fromisoformat(w["from"]), dt.datetime.fromisoformat(w["until"]), float(w["factor"]))
+                           for w in json.load(open(CAL)).get("rate_windows", [])]
+        except Exception:
+            _cache["w"] = []
+    for lo, hi, f in _cache["w"]:
+        if lo <= t < hi:
+            return f
+    return 1.0
+
+
 def records(since, until):
     files = [SESSION + ".jsonl"] + sorted(glob.glob(SESSION + "/subagents/agent-*.jsonl"))
     lo = since.strftime("%Y-%m-%dT%H:%M")
@@ -92,11 +108,19 @@ def records(since, until):
                        u.get("cache_read_input_tokens", 0), u.get("output_tokens", 0))
 
 
+WEIGHTED = {}   # id(tot) -> the same table with every token count multiplied by rate_factor(time of the message)
+
+
 def summarise(since, until):
     tot = collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0])   # msgs, in, w5m, w1h, read, out
+    wtot = collections.defaultdict(lambda: [0, 0, 0, 0, 0, 0])
     for t, where, fam, i, w5, w1, r, o in records(since, until):
         a = tot[(where, fam)]
         a[0] += 1; a[1] += i; a[2] += w5; a[3] += w1; a[4] += r; a[5] += o
+        f = rate_factor(t)
+        a = wtot[(where, fam)]
+        a[0] += 1; a[1] += f * i; a[2] += f * w5; a[3] += f * w1; a[4] += f * r; a[5] += f * o
+    WEIGHTED[id(tot)] = wtot
     return tot
 
 
@@ -110,6 +134,7 @@ def estimate(tot):
         cal = json.load(open(CAL))
     except Exception:
         return None
+    tot = WEIGHTED.get(id(tot), tot)
     return sum(cal["pct_per_Munit"].get(fam, cal["pct_per_Munit"].get("other", 0)) * units(a) / 1e6
                for (where, fam), a in tot.items())
 
@@ -147,13 +172,17 @@ def main():
         print(f"estimated all-models meter: {est:.0f}%  (budget {cal.get('budget_pct')}%; "
               f"calibration of {cal.get('as_of')}: an estimate, the plan's meter cannot be read from here)")
         fm = cal.get("fable_meter") or {}
-        fu = sum(units(v) for (where, fam), v in tot.items() if fam == "fable") / 1e6
+        wt = WEIGHTED.get(id(tot), tot)
+        wall = sum(units(v) for v in wt.values()) / 1e6
+        if abs(wall - sum(units(v) for v in tot.values()) / 1e6) > 0.05:
+            print(f"meter-weighted units: {wall:.1f} M (units inside a rate window of the calibration file count by its factor)")
+        fu = sum(units(v) for (where, fam), v in wt.items() if fam == "fable") / 1e6
         fest = fm.get("pct_per_Munit", 0) * fu
         ceil, nosub = fm.get("ceiling_pct"), fm.get("no_subagents_from_pct")
         ov = fm.get("override") or {}
         if ov and until < dt.datetime.fromisoformat(ov["until"]):
             ceil, nosub = ov.get("ceiling_pct", ceil), ov.get("no_subagents_from_pct", nosub)
-        print(f"estimated Fable meter: {fest:.0f}%  (ceiling {ceil}%; {fu:.1f} M Fable units; "
+        print(f"estimated Fable meter: {fest:.0f}%  (ceiling {ceil}%; {fu:.1f} M weighted Fable units; "
               f"no Fable subagents from {nosub}%)")
         hit = est >= cal.get("budget_pct", 100) or (fm and fest >= (ceil or 100))
         print("BUDGET " + ("REACHED" if hit else "not reached"))

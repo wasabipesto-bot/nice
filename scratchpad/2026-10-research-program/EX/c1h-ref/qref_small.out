@@ -1,0 +1,30 @@
+b=8 rootBound=2 top=64 band=[16,23) tot(lo)=8 tot(hi-1)=8
+pairbalanced n=21 level=1
+|A_b|=2 unequal=0 band_edge_violations=0
+Q_1=1
+Q_0=0 Q_1=1
+b=10 rootBound=2 top=100 band=[47,100) tot(lo)=10 tot(hi-1)=10
+pairbalanced n=63 level=1
+pairbalanced n=69 level=0
+|A_b|=24 unequal=0 band_edge_violations=0
+Q_0=1
+Q_1=1
+Q_0=1 Q_1=1
+b=12 rootBound=3 top=1728 band=[144,330) tot(lo)=12 tot(hi-1)=12
+|A_b|=33 unequal=0 band_edge_violations=0
+Q_0=0 Q_1=0
+b=14 rootBound=3 top=2744 band=[734,1139) tot(lo)=14 tot(hi-1)=14
+|A_b|=62 unequal=0 band_edge_violations=0
+Q_0=0 Q_1=0
+b=16 rootBound=3 top=4096 band=[4096,4096) tot(lo)=-1 tot(hi-1)=-1
+|A_b|=0 unequal=0 band_edge_violations=0
+Q_0=0 Q_1=0
+b=18 rootBound=4 top=104976 band=[15285,24744) tot(lo)=18 tot(hi-1)=18
+|A_b|=1112 unequal=0 band_edge_violations=0
+Q_0=0 Q_1=0
+b=20 rootBound=4 top=160000 band=[58945,160000) tot(lo)=20 tot(hi-1)=20
+pairbalanced n=64448 level=3
+pairbalanced n=109098 level=3
+|A_b|=10638 unequal=0 band_edge_violations=0
+Q_3=2
+Q_0=0 Q_1=0
