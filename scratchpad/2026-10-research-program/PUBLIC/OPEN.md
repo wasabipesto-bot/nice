@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 04:50 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 06:04 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -220,21 +220,19 @@ readings of the outside proof of conjecture 3 (`Z3/`). Claim one as `claim: P1` 
   two words) and with the proved coarse block laws added; Lean for MB.1 (`MB/`).
 
 - **(P13) Existence of a nice number past conjecture 3.** *Target:* a nice number in every large admissible prime-power
-  base, at the model rate (beyond the conjecture-3 event, the middle must be a bijection onto D; model cost (b − 1)·L!/L^L). *A claimed route*
-  (from a consultation of an outside model, AG.3), in five steps: (1) write the bijection indicator as an integral over a
-  torus of products of single-digit phases, compare uniformly in the phases, integrate, then evaluate, so that every error
-  is absolute; (2) split each digit factor into a smoothing of weight b^(o(1)) (Bohr rank ε^(−2), ε = (log b)^(−1/3)) and a
-  remainder of Fourier supremum at most (log b)^(−1/4); (3) Lemma F′ for the remainders: on roots, a product of single-digit
-  functions bounded by 1 with at least τL interior middle factors of Fourier supremum at most (log b)^(−1/4) averages at
-  most e^(−Kb), for every fixed K, uniformly against the exterior and end tests; (4) the outside proof's sparse comparison
-  (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`, its Section 17) for the smoothed terms; (5) the full-permutation rational-phase lemma, which makes the
-  projected bijection count the model's. *Checked:* step 5 by one checker, holds with changes (EX.2); step 2 read by the
-  liaison; step 4 (weight b^(o(1)) uniformly in the phases) read, not checked line by line. *Open:* Lemma F′ is a conjecture;
-  it cannot be proved by the outside paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. The chain
-  "F′ implies existence" has not been checked line by line by anyone and is not claimed. *First statement:* Lemma Q (quadratic digital sums along cubes; a conjecture): let b run through admissible prime powers and fix τ > 0 and K > 0. For every set S of at least τL middle indices in [.01L, .99L], every choice of units c_i mod b (i ∈ S), and arbitrary digit factors of modulus ≤ 1 at all other square and cube positions, |E_(n∈A_b) ∏_(i∈S) e(c_i·d_(L+i)(n³)²/b)·∏_(other positions) f_j(digit_j)| ≤ e^(−Kb) for b ≥ b₀(τ, K).
-  *Kill criteria:* a Fourier-flat product over the cube's middle digits whose root average is far above the model's at some
-  base (F′ false); or a proof that every reduction to linear windows retains a Gowers cube of dimension ≥ 3 (no route of this
-  family). Files: `EX/`, `ADVISOR/2026-12-23-exist.md`.
+  base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below
+  holds, then for every sufficiently large admissible prime power b, #nice ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform
+  model's count. It also uses the permutation phase lemma (two independent readers, EX.2) and written statements of the
+  outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`): §17 (3), (5) and the proofs of (4), (6), read line by line
+  here; §8 (1), §8 (3a), §10 (2e) and §10 (3e), read once here, not line by line; none is in Lean for prime powers. The route
+  was proposed by an outside model (AG.3). *Open:* **H1 (Lemma F′, product form):** there is b₀ such that for every admissible prime power b ≥ b₀ (b mod 5 ≠ 1, b mod 4 ≠ 3; L = ⌈b/5⌉): if φ_j (j over the digit positions of n² and n³) are functions [b] → ℂ with |φ_j| ≤ 1, and a set 𝒥 of cube positions L + i with .01L ≤ i < .99L has |𝒥| ≥ c*L and F(φ_j) ≤ η_b for j ∈ 𝒥, then |E_(n∈A_b) ∏_j φ_j(digit_j(n², n³))| ≤ e^(−Kb); here c* = 5·10⁻¹⁸, η_b = (log b)^(−1/4), F(φ) = sup_(β∈ℝ) |mean_(d<b) φ(d)e(βd)|, and any fixed K > 1 + 2.2·ln 2 ≈ 2.53 suffices (K = 3 in the text). Its
+  quadratic special case and first statement is Lemma Q (EX.1): let τ > 0 and K > 0 be fixed; for every set S of at least
+  τL middle indices in [.01L, .99L], units c_i mod b (i ∈ S) and digit factors of modulus ≤ 1 at all other positions,
+  |E_(n∈A_b) ∏_(i∈S) e(c_i·d_(L+i)(n³)²/b)·∏ f_j(digit_j)| ≤ e^(−Kb) for b ≥ b₀(τ, K). H1 cannot be proved by the outside
+  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Also open: a line-by-line reading (or Lean) of the
+  paper's §§8 and 10; effective thresholds. *Kill criteria:* a Fourier-flat product over the cube's middle digits whose
+  root average is far above the model's at some base (H1 false); or a proof that every reduction to linear windows
+  retains a Gowers cube of dimension ≥ 3. Files: `EX/`, `ADVISOR/2026-12-23-exist.md`.
 - **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, show
   Pr(X ∩ Y, D(n) ≥ θb) ≥ e^(−0.85b) for some θ > 0.9492 (the outside companion's 0.949); the uniform model allows every
   θ < 0.9687 (0.9748 at rate 0.867). *First statement:* an end comparison (the paper's §10 (2e)) for end windows longer

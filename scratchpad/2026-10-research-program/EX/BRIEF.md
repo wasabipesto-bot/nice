@@ -137,3 +137,42 @@ statements used), or "GAP" with each gap as a precise statement that would close
 is routine, a real lemma, or as hard as F′. Do not paper over a step: a marked gap is a good result. Verdict in five
 lines at the top. Small exact computations only as sanity checks (rules as above). Hand back at most 250 words,
 verdict first.
+
+## EX-D: referee of the conditional theorem
+
+`P/EX/CONDITIONAL.md` (by a prover of ours) claims: PROVED CONDITIONALLY: for large admissible prime powers b,
+#nice ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, on three hypotheses: H1 (Lemma F′ in a weakened product form: at least
+5·10⁻¹⁸·L flat cube-middle factors give an average ≤ e^(−3b)), H2 (the permutation phase lemma as checked in
+`P/EX/LEMMA2-CHECK.md`), H3 (named statements of the outside paper). You are its independent referee. Read ONLY that
+file, the outside paper where it is cited, and `P/EX/LEMMA2-CHECK.md` for the statement of H2; do not read the outside
+model's answers, the liaison's log or `P/EX/CONFIGURATION.md` before your verdict is written (afterwards you may, to
+compare). Check line by line and write `P/EX/REFEREE-CONDITIONAL.md`:
+1. Every step: verified, repaired (give the repair), or refuted (give the counterexample or the exact failing line).
+2. The weakening of F′: is the reduction of the exterior and end tests to products by inclusion–exclusion correct, with
+   the number of terms and their sizes as claimed, so that K > 1 + 2.2·ln 2 suffices? Is H1 as stated really all that
+   is used (search the text for any use of a dense estimate beyond H1)?
+3. The decomposition at ε = (log b)^(−1/3) with its constants, including the F(r) step; the torus identity and the
+   order of operations (all errors absolute); measurability and uniformity in θ.
+4. The sparse comparison for complex low-weight factors: the re-proof of the paper's Section 17 (6), and whether (3),
+   (4), (5) are used within their hypotheses as written in the paper (cite lines).
+5. The use of H2: exactly which form of the lemma is used and whether "o(b) suffices" is right; the treatment of
+   atypical alphabets and of the ends and guards.
+6. The ledger of o(1) terms and the final bound; is the constant (b − 1)·b!/b^b·|A_b| the uniform model's count?
+7. A small exact sanity check of any identity you doubt (seconds on ivory under the rules, or the M4).
+Verdict in five lines at the top: holds / holds with changes (list them) / fails (where); the exact list of hypotheses
+the theorem needs after your reading; which of the paper's statements it rests on that nobody here has read line by
+line. Hand back at most 250 words, verdict first.
+
+## EX-E: second reader of the permutation phase lemma
+
+`P/EX/LEMMA2-CHECK.md` (one checker) says the lemma holds with changes and repairs a gap in its application. You are the
+second, independent reader. Source of the proof: `P/ADVISOR/2026-12-23-exist.astra63-3.txt` (the outside model's Lemma 2;
+a claim, not a result). Read the source proof first and form your own verdict on each step (the first checker labels
+them S1–S6, D1, R1 and the large-sieve step: find the corresponding places yourself) BEFORE reading the first checker's
+report; then compare, and check the first checker's changes (the hypothesis on the alphabet's Fourier bias, the
+L²-truncated expansion in the grid-to-real step, the bound O(b^(−2))) and its repair for atypical alphabets (the pointwise
+large-sieve bound |Π_core 1_bij| ≤ (M!/b^M)·e^(o(b)) with the paper's end estimate). Write `P/EX/LEMMA2-SECOND.md`:
+each step verified / repaired / refuted; where you and the first checker differ; the statement you would sign, in full;
+whether the form used in `P/EX/CONDITIONAL.md` (read only its section that applies the lemma) is covered by it. Small
+exact computations as sanity checks only (rules as above). Verdict in three lines at the top. Hand back at most 200
+words, verdict first.

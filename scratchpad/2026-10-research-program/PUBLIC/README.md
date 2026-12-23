@@ -1,7 +1,7 @@
 # Niceness conjectures: proofs, counts, formalisations and dead ends
 
 A *nice number* in base b is an integer n whose square and cube together use every base-b digit exactly once
-(69 in base 10: 69² = 4761, 69³ = 328509). Whether a second one exists in any base is open; the distributed search
+(69 in base 10: 69² = 4761, 69³ = 328509). Whether a second one exists in any base is open (in large prime-power bases existence is reduced, conditionally (written proof, refereed once, resting on an outside written proof), to one open analytic statement, Lemma F′ ([`OPEN.md`](OPEN.md) P13, `EX/`); nothing is proved about existence); the distributed search
 is [wasabipesto/nice](https://github.com/wasabipesto/nice). In late 2026 Dan Stoyell published twelve "niceness
 conjectures" ([danstoyell/nice_numbers_research](https://github.com/danstoyell/nice_numbers_research),
 `conjectures/README.md`, with Lean statements in `conjectures/lean/`): subproblems that would explain, bound or

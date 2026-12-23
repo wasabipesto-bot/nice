@@ -9,4 +9,4 @@ with tempfile.TemporaryDirectory(prefix="nc-lint-", dir=os.path.expanduser("~/.c
     print(sorted(str(p.relative_to(st)) for p in (st/"EX").rglob("*")))
     print(sorted(p.name for p in (st/"ADVISOR").glob("2026-12-23*")))
     e=(st/"EXPERIMENTS.md").read_text() if (st/"EXPERIMENTS.md").exists() else ""
-    print("ids", [i for i in ("AG.3","EX.1","EX.2") if f"## {i} " in e])
+    print("ids", [i for i in ("AG.3","EX.1","EX.2","EX.3") if f"## {i} " in e])

@@ -5,22 +5,48 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
-## EX.2 The full-permutation rational-phase lemma (Lemma 2 of the consultation's third turn): holds with changes (one checker, by reading) (2026-12-23 04:45 UTC; `EX/LEMMA2-CHECK.md`, `EX/b/`; source `ADVISOR/2026-12-23-exist.astra63-3.txt`)
+## EX.3 Conditional existence theorem: Lemma F′ (product form), the permutation lemma and named statements of the outside paper imply nice numbers in every large admissible prime-power base (written proof, one prover, one independent referee) (2026-12-23 05:52 and 06:01 UTC; `EX/CONDITIONAL.md`, `EX/c/`, `EX/REFEREE-CONDITIONAL.md`, `EX/d/`)
 
-- **Statement (as checked):** for an alphabet E ⊆ {0, …, b − 1} of size M ≥ μb whose Fourier bias max_(1≤h<b) |φ_E(h/b)| is at most a
-  small constant ε₀(C, μ) (any bias tending to 0 suffices), σ a uniform bijection from M positions onto E and S_σ = Σ_j b^j·σ(j):
-  the sum over the projection's reduced fractions θ (denominator ≤ e^(Cb), coprime to b) with (b − 1)θ ∉ ℤ of |E_σ e(θ·S_σ)| is
-  O(b^(−2)) + e^(−cb + o(b)), uniformly in E.
-- **Checked by:** one checker, by reading, line by line: **holds with changes**: the hypothesis is the alphabet's Fourier bias
-  at most a small constant ε₀ with M ≥ μb; the grid-to-real step needs an L²-truncated expansion; the bound is O(b^(−2)). The
-  application to the actual unused alphabet had a gap (ends and guards remove about 4 % of D); the checker repaired it with a
-  pointwise large-sieve bound and the paper's end estimate. The repair has not been checked by a second reader.
-- **Experiment (the M4, exact):** the kill criterion is not met (the sum falls about 50× from M = 7 to 13 at density 0.22 at fixed
-  Q); inconclusive at Q = e^(0.1b) at these sizes; alphabets inside one residue class mod 3 give |E| = 1, so typicality is
-  necessary.
-- **Unconditional corollary** (uniform permutations only, nothing about roots): S_σ mod q is equidistributed in total variation
-  apart from the class forced mod gcd(q, b − 1).
-- **What it does not give:** Lemma 2 alone says nothing about actual roots; it is step 5 of the route posed as P13.
+- **Theorem (conditional):** under H1, H2 and H3, for every sufficiently large admissible prime power b (b mod 5 ≠ 1,
+  b mod 4 ≠ 3), #{n ∈ A_b : n nice} ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform model's count; in particular a nice number
+  exists. All thresholds ineffective.
+- **H1 (Lemma F′, product form; open):** there is b₀ such that for every admissible prime power b ≥ b₀ (b mod 5 ≠ 1, b mod 4 ≠ 3; L = ⌈b/5⌉): if φ_j (j over the digit positions of n² and n³) are functions [b] → ℂ with |φ_j| ≤ 1, and a set 𝒥 of cube positions L + i with .01L ≤ i < .99L has |𝒥| ≥ c\*L and F(φ_j) ≤ η_b for j ∈ 𝒥, then |E_(n∈A_b) ∏_j φ_j(digit_j(n², n³))| ≤ e^(−Kb); here c\* = 5·10⁻¹⁸, η_b = (log b)^(−1/4), F(φ) = sup_(β∈ℝ) |mean_(d<b) φ(d)e(βd)|, and any fixed K > 1 + 2.2·ln 2 ≈ 2.53 suffices (K = 3 in the text).
+- **H2:** the permutation phase lemma of EX.2 (only o(b) is used).
+- **H3:** the outside paper's §8 (1), §8 (3a), §10 (2e), §10 (3e) (= §17 (2)), §17 (3), (5), and the proofs of §17 (4), (6), with (6) re-proved for low-weight complex factors. The paper's dense estimate (§§11–16) is not used.
+- **Proof:** the torus formula with absolute errors; the decomposition at ε = (log b)^(−1/3) into a part of weight b^(o(1))
+  and a flat remainder (Lemma B, with constants); dense terms by H1 after inclusion–exclusion (2^(2.2b) signed products
+  against a main term ≥ e^(−b), hence K > 2.53); sparse terms by the paper's §17 comparison; the projection of the
+  bijection indicator by H2, with atypical unused alphabets bounded by the large sieve.
+- **Checked by:** one prover; one independent referee who saw only the file and the paper: **the chain holds, cosmetic
+  changes only**; every step checked by hand, none failed, none needed repair; the inclusion–exclusion count is right;
+  nothing denser than H1 is used. The two corrections (a remark's "raised" read "lowered" with the bound ε_b(…); the
+  case-A threshold log log b > 8·10²⁶) were applied after the report.
+- **Reading status of H3:** §17 (3), (5) and the proofs of (4), (6) read line by line here and re-verified by the referee
+  where used; §8 (1), §8 (3a), §10 (2e) and §10 (3e) with §10's general argument read once, not line by line by anyone here;
+  none is in Lean for prime powers.
+- **H1 is open:** it cannot be proved by the outside paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance;
+  its quadratic special case is Lemma Q (EX.1). The prover's judgement: as hard as the whole problem.
+- **Origin:** the route was proposed by the outside model in the consultation AG.3; written, proved conditionally and
+  refereed here. Nothing unconditional about existence follows.
+
+## EX.2 The full-permutation rational-phase lemma (Lemma 2 of the consultation's third turn): holds with changes (two independent readers, by reading) (2026-12-23 04:45 and 05:59 UTC; `EX/LEMMA2-CHECK.md`, `EX/b/`, `EX/LEMMA2-SECOND.md`, `EX/e/`; source `ADVISOR/2026-12-23-exist.astra63-3.txt`)
+
+- **Statement (as signed by the second reader):** fix C > 0 and μ ∈ (0, 1]; Q = ⌊e^(Cb)⌋, Θ = the reduced fractions mod 1
+  with denominator ≤ Q coprime to b. There are ε₀(C, μ) > 0, c(C, μ) > 0 and b₀(C, μ) such that for b ≥ b₀ and every
+  E ⊆ {0, …, b − 1} with |E| = M ≥ μb and max_(1≤h<b) |φ_E(h/b)| ≤ ε₀, with σ a uniform bijection {0, …, M − 1} → E and
+  S_σ = Σ_j b^j·σ(j): Σ_(θ∈Θ, (b−1)θ∉ℤ) |E_σ e(θS_σ)| ≤ O(b^(−2)) + e^(−cb + o(b)). Companion bound, for every E with M ≥ 2ℓ,
+  ℓ = min{ℓ : b^ℓ ≥ 10Q²}: Σ_(θ∈Θ) |E_σ e(θS_σ)| ≤ 1.1·b^ℓ/ℓ! = e^(o(b)). Constants ineffective.
+- **Checked by:** two independent readers, each by reading line by line; the second formed a verdict on every step
+  before opening the first report. Both: **holds with changes** (bias at most a small constant ε₀ at the grid frequencies,
+  a truncated expansion with an L² tail for real frequencies, only the first ≈ ξM pairs exposed in the dense swaps, bound
+  O(b^(−2))); no step fails. The first checker's treatment of atypical unused alphabets (the companion bound plus the
+  paper's §10 (2e)) is correct by the second reader; §10 (2e) itself was read, not checked.
+- **Experiment (the M4, exact, first checker):** the kill criterion is not met (the sum falls about 50× from M = 7 to 13 at
+  density 0.22 at fixed Q); inconclusive at Q = e^(0.1b); alphabets inside one residue class mod 3 give |E| = 1, so
+  typicality is necessary.
+- **Unconditional corollary** (uniform permutations only): S_σ mod q is equidistributed in total variation apart from the
+  class forced mod gcd(q, b − 1).
+- **Use:** it is hypothesis H2 of EX.3, which needs only o(b); alone it says nothing about actual roots.
 
 ## EX.1 The route's key lemma F′ cannot be proved by the outside paper's dense estimate; F′ not refuted; Lemma Q stated (one agent, by reading and exact computation) (2026-12-23 04:44 UTC; `EX/CONFIGURATION.md`, `EX/a/`)
 

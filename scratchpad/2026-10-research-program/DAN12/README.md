@@ -13,6 +13,8 @@ verdict, where the evidence is), and its numbers in `EXPERIMENTS.md`. An outside
 checkable question per conjecture, never "any ideas" (rules: `README.md`, "Outside models as advisors").
 Nothing is sent to Dan from here: findings worth passing on go in the daily report for the user.
 
+Existence of a second nice number: in large prime-power bases it is reduced, conditionally (written proof, refereed once, resting on an outside written proof), to one open analytic statement, Lemma F′ (`OPEN.md` P13, `EX/`); nothing is proved about existence.
+
 <!-- Editing rule (2026-12-15): a new result goes into its conjecture's section below. The table line changes only
 when the few-word status of that conjecture changes. Keep every table cell to a few words. -->
 

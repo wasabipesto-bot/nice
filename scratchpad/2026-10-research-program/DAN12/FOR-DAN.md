@@ -1984,7 +1984,7 @@ in M, the 2s low digits pairwise distinct and outside M, every exterior digit ou
 positions (T = ⌈b/√ln b⌉), D_ext ≥ 0.5573·b and D ≥ 0.6838·b; the same on the sieve. **It gives neither clause of
 conjecture 3 in full**: the exterior letters are distinct only for the 2s low ones (about 0.557·b of the 0.8·b exterior
 letters are distinct values), and the middle avoids the exterior except at o(b) positions. Conjecture 3 itself is proved elsewhere (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; in Lean for b = 2ᵏ, audited here; in writing for admissible prime powers). No
-human has read it.
+human has read it. Beyond conjecture 3, existence of a nice number in large admissible prime-power bases is reduced, conditionally (written proof `EX/CONDITIONAL.md`, refereed once, resting on that outside written proof), to one open analytic statement, Lemma F′ (`OPEN.md` P13); nothing is proved about existence.
 
 **The separation requirement alone (contributed by Lumen, pull request 110, each read twice; 2026-12-20).** C3.1 (2026-12-20, contributed by Lumen, pull request 110; A: proved, with the gaps filled; B: proved as stated): for every prime power b ≥ b₀ (ineffective; the proof's scales need at least log b > 3.5·10⁸) with b mod 5 ≠ 1, at least exp(−0.624b)·|A_b| roots have no middle letter in the exterior: the separation requirement of conjecture 3 alone, at more than the requested count. Conjecture 3 stays open: exterior distinctness jointly with separation is not shown (only about 2s ≈ 0.4b low letters are distinct); A remarks, as a model estimate and not a proof, that this fixed-M route cannot reach the joint statement (model cost 1.300 > 0.85) (`contrib/lumen/full-separation/`).
 
