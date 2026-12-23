@@ -114,3 +114,18 @@ distance from constants, characters and quadratic phases, and where in the windo
   their generic floor is given by the fit of §4 of the report, not measured. All later cells use NR = 2 (mean field +
   one random start): eventeo's batch ev4 was stopped at 19:16 by its shell PIDs 38356, 38357 (its last run, the disk
   adversary of b = 7, L = 4, left to finish), and b = 7, L = 5 runs in `batch5.sh` (tag ev5) with NR = 2, IT = 100.
+- **19:26 UTC, two extra runs (M4, `m4c.sh`).** Reason: at b = 3 the best edge |Δ| is 0.037, 0.026, 0.026 at
+  L = 9, 10, 11 (cylinder at L = 9 and 11, set indicator at L = 10), which meets the L-clause of §7 by its letter over
+  three values of L, a plateau that the period-3 pattern of the bottom digit marginal predicts (L = 10 and 11 both
+  see digit 7 of n³). To test it: the cylinder and set scans at b = 3, L = 12 (μ = 8); and, for the second condition
+  of §7 (≥ 3 × the null worst), one random-start adversary at b = 3, L = 11 on the real data and on null 2 (seed 2,
+  150 iterations), since the L = 11 runs had only the mean-field start.
+- **19:28 UTC:** the M4's batch m4b was stopped by its PIDs 19979, 24558, 24559 during the disk-valued run of b = 3,
+  L = 11 (redone at the end of m4c); `m4c.sh` (PID 24859, 19:28:26 UTC, busy count 2 before the start) runs the two
+  extra runs of 19:26 first, then the scans and lite cells of the 19:15 plan. Also at 19:27–19:28 the set scans of
+  b = 3, L = 5 … 9 were run on ivory (a few seconds each; `cyl/set_b3L*D1_ivory.out`) to see the edge series
+  before the M4 reaches them; the M4 repeats them in m4c.
+- **19:36 UTC (eventeo, cost):** b = 7, L = 5 runs about 8 s per iteration there. The batch shell (PID 48476) was
+  stopped; its real adversary (PIDs 48487/48488, mean field + one random start, 100 iterations) is left to finish,
+  then only the cylinder scan (k = 1) and the set scan run for that cell; its null 2 and disk runs are dropped, and
+  its generic null is taken from the floor law (§4 of the report), stated as such.

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 19:13 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 19:39 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -186,15 +186,15 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   proof checked once, not in Lean):* for b = 2q and b = 2q² (q ≥ 5 prime) Conjecture T holds at the levels i = 1, 2, 3 and 4, so
   T_k(b) ≤ T₁(b)·∏_{1≤i<k}(b − 2i) for k ≤ 5 there. Level 1 for 2q² uses one finite exact count for 5 ≤ q ≤ 23; level 3 for 2q is a
   written proof for q ≥ 79 (refereed once) with exact counts for 5 ≤ q ≤ 73, recounted independently to q ≤ 199; level 3 for 2q²
-  is a proof for q ≥ 13 written by the referee and checked once by the author, with exact counts at q = 5, 7, 11. *Odd and even levels for 2q (TB.6, TB.7; written,
-  refereed once, not in Lean):* Conjecture T is proved at every odd level 3 ≤ i ≤ 17 for all primes q ≥ 12i² − 10i + 1 (a written
-  proof plus a finite exact computation for each i, with a referee's repair that removes the author's congruence condition) and,
-  in the second referee's words, "at the even levels 6 and 8 for every prime q ≥ 293 and q ≥ 521 respectively (written proof plus
-  exact LP-duality certificates; refereed once, the certificates independently re-computed), so with the earlier levels
-  T_k(2q) ≤ T₁(2q)·∏_{1≤i<k}(2q − 2i) holds for every k ≤ 9 and every prime q ≥ 521." Level 5 also holds for 7 ≤ q ≤ 37 (exact
-  counts) and, by a sharper referee bound that has not itself been refereed, for every prime q ≥ 149. *Open:* "Level 5 remains
-  open at the primes 41 ≤ q ≤ 139 (a count is running); levels 6 and 8 below their thresholds, every even level ≥ 10, every level
-  ≥ 5 for b = 2q², and every level of every other composite base that is not a prime power remain open." Conjecture T is verified by exact counts at i = 1, 2, 3 for
+  is a proof for q ≥ 13 written by the referee and checked once by the author, with exact counts at q = 5, 7, 11. *All levels up to about √(q/96), and the sharper
+  thresholds (TB.6, TB.7, TB.8; written, each refereed once, not in Lean):* in the TB.8 referee's words, "For b = 2q with q prime,
+  Conjecture T is proved at every level i ≤ ≈ √(q/96): at odd i ≥ 3 for every prime q ≥ 36i² − 18i and at even i ≥ 6 for
+  q ≥ 96i² + 16i (a written proof with closed-form constants, uniform in i; refereed once), so T_k(2q) ≤ T₁(2q)·∏_{1≤i<k}(2q − 2i)
+  whenever 96(k − 1)² + 16(k − 1) ≤ q." Sharper at the levels they cover: odd 3 ≤ i ≤ 17 for every prime q ≥ 12i² − 10i + 1 (TB.6),
+  levels 6 and 8 for q ≥ 293 and q ≥ 521 (TB.7), so the product bound holds for every k ≤ 9 and every prime q ≥ 521; level 5 also
+  for 7 ≤ q ≤ 37 (exact counts) and, by a referee bound not itself refereed, for q ≥ 149. *Open:* level 5 at the primes
+  41 ≤ q ≤ 139 (a count is running); the gaps below the thresholds at each level; "the levels √q ≲ i ≤ q − 1 of the base-2q tree,
+  every level ≥ 5 for b = 2q², and every level of every other composite base that is not a prime power remain open." Conjecture T is verified by exact counts at i = 1, 2, 3 for
   every b ≤ 200 and at i = 1, 2 for every b ≤ 600. Also open: the
   prime-power bound in Lean.
 - **(P2) The tail law: answered for large prime powers; explicit for primes.** Section 3 of the outside proof of conjecture 3
@@ -280,6 +280,16 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     at levels x ≥ 1/4 + s/2 − η, statement W′ of EX.11; the uniform form W(θ) over all classes and levels is false for θ > 1/3,
     and with the known exponents no positional bookkeeping goes past |S| < L/2, EX.11); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the
     core of H1).
+  - *The open statement behind H1, parked (EX.15, EX.16; written, each refereed once):* H1 follows from (Δ-H1_K), equivalently (MS_K)
+    (up to immaterial losses), and from the bilinear statement E^π θ ≤ ε^Δ/ρ, which is sufficient with no loss. In the EX.16
+    referee's words: "with the four corners carrying the same function the twice-differenced average is exactly a sum of squares
+    (Schatten 4-norms of b^D × b^D digit rectangles of n), so the narrowest open statement (Δ-H1) is an upper bound on a mean square,
+    and it follows from a bound of order e^(−4Kb) on the average best correlation of the digit function along n with rank-one test
+    functions on those rectangles; positivity itself only gives the opposite (lower) bound. Every route to (Δ-H1), identical corners
+    or not, proves a single-copy bound along cubes of the kind still open in `Q-CUBES.md` (O1/O2), so the identity of the corners can
+    matter only for the precision, and the proved obstructions all reduce to digit functions that are identically 1 along the actual
+    cubes." Three provers stop at this statement; the line is parked there, and its next step is a consultation of an outside model
+    in January 2027. Nothing unconditional about existence follows.
   - *Narrowest open statement (EX.15, written, refereed once), the referee's sentences:* "H1 follows, through two van der Corput
     steps and a block version of the common-translate bound, from a statement (Δ-H1) about the twice-differenced average over n in
     I_b alone, for unimodular digit functions on the cube window [L − O(b/log b), 2L + O(b/log b)) with one flat block of o(b)

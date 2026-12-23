@@ -73,4 +73,4 @@ conjectures changes unless an item says so. Nothing below is in Lean unless an i
 
 - Item 1 (EX.15, Q11): READY (all six repairs applied 19:00 UTC, none contested).
 - Item 2 (TB.7, the even levels): READY (repairs R1 to R3 applied 19:10 UTC, none contested).
-- The round is started by the director at 19:10 UTC with these two items.
+- The round is started by the director at 19:10 UTC with these two items. DONE: published `8eb268e`, synced `7f166b50` (19:17, 19:18 UTC).

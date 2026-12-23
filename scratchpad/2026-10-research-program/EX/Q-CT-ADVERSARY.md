@@ -11,14 +11,16 @@ yet say "repairs applied" when I started; I took (CT_K), Lemma R and Theorem D i
 ## 0. Verdict
 
 **Main statement [C: `EX/q12/ctx.c`, cells b = 3 (L = 5 … 11, D = 1; L = 5 … 7, D = 2), b = 5 (L = 4 … 6), b = 7
-(L = 4, 5), b = 9 (L = 4); tables in §3 and `EX/q12/tables.md`].** No refutation of (CT_K), and no evidence for it.
-At every (b, D) the worst |Δ| found falls as L grows; no family of any class has non-decaying |Δ|. The worst cases
-are of exactly two kinds:
-- **edge families** (the worst case at b = 3, D = 1 from L = 8 on, and in every cell whose window reaches an end of
-  n³, μ = 0 or L ≤ 4D + 2): indicators or densities at the bottom (or top) window position, which see the
+(L = 4, 5), b = 9 (L = 4), plus edge scans at b = 3, L = 12; tables in §3 and `EX/q12/tables.md`].** No
+refutation of (CT_K), and no evidence for it. At every (b, D) the worst |Δ| found decreases with L, at b = 3, D = 1
+from 0.50 (L = 5) to 0.031 (L = 12) with a period-3 pattern (0.026 at L = 10, 0.050 at L = 11); no family of any
+class has non-decaying |Δ|, though one class meets my protocol's non-decay clause by its letter (below). The worst
+cases are of exactly two kinds:
+- **edge families** (the worst case at b = 3, D = 1 for L = 5 and every L ≥ 8, and in every cell whose window
+  reaches an end of n³, μ = 0 or L ≤ 4D + 2): indicators or densities at the bottom (or top) window position, which see the
   non-uniform digit marginals of cubes at the ends of the window (p-adic at the bottom: n divisible by p^j with
-  p^(3j) ≈ b^μ; leading digits at the top when the window reaches them). They are genuinely structural (10–80 times
-  their value on randomised base points) and decay only like b^(−m/3), m = min(μ, 3L − ℓ₃) the depth of the
+  p^(3j) ≈ b^μ; leading digits at the top when the window reaches them). They are genuinely structural (14–110 times
+  their own value on randomised base points at b = 3) and decay only like b^(−m/3), m = min(μ, 3L − ℓ₃) the depth of the
   window inside n³ (μ = L − D − 3), with a period-3 pattern;
 - **generic families**: dense unimodular configurations over the middle of both windows, at the sampling floor;
   they look like random functions position by position, appear equally on randomised base points, and exceed the
@@ -28,8 +30,17 @@ Nothing extremal is near a character (window characters give Δ = 0 exactly [P])
 event, except that the edge families carry a non-negligible carry part. In every cell the worst |Δ| is below
 b^(−m/3) [C].
 
-**Against my own protocol (PROTOCOL.md §7) [C, J].** The L-clause of the refutation criterion is not met by any
-family (§4). The D-clause ("does not decay with D at fixed (b, L)") is met literally: at b = 3 and L = 5, 6, 7 the
+**Against my own protocol (PROTOCOL.md §7) [C, J].** For the generic families the L-clause of the refutation
+criterion is not met (they fall like b^(−L/2), §4). **For the edge class it is met by its letter** at b = 3, D = 1 on L = 10, 11, 12 (best
+edge indicator 0.026, 0.050, 0.031: the value at L = 12 is more than half the value at L = 10, and more than 3 times
+the generic null optimum there, 0.0062 extrapolated from the floor law of §4; that law is measured up to L = 11,
+where the null optimum is 0.0105 and the edge indicator 0.050, 4.8 times more). I do not count
+this as a refutation, for three reasons: the class decays at the rate b^(−μ/3) along each residue of μ mod 3 (a
+factor about 3 every three steps; 0.501 → 0.031 from L = 5 to 12, α = 0.34), and the window L = 10 … 12 happens to
+start at a μ ≡ 0 (mod 3) dip; the clause "half its value over three values of L" cannot tell α = 1/3 at b = 3
+(3^(−2/3) = 0.48 over three steps) from no decay, so it was mis-calibrated, which I report instead of silently
+relabelling; and in the regime of (CT_K) the same rate gives b^(−m/3) = e^(−Ω(b log b)), far below its precision.
+The D-clause ("does not decay with D at fixed (b, L)") is met literally: at b = 3 and L = 5, 6, 7 the
 edge families are larger at D = 2 than at D = 1 and exceed the null by more than 3 (§3). I judge this not to be
 evidence against (CT_K), and the clause to have been mis-specified: at fixed L, raising D lowers the window bottom
 μ = L − D − 3 and raises the top ℓ₃ = 2L + 4D, so the depth m of the window inside n³ shrinks and the edge
@@ -76,8 +87,9 @@ own evaluation:
 | b = 5, L = 4, D = 1, quadratic phases (fam 2), seed 1 | 7.026713·10⁻³ | 7.026713·10⁻³ |
 | b = 3, L = 6, D = 1, digit characters (fam 1), seed 2 | 1.344922·10⁻² | 1.344922·10⁻² |
 
-avg 𝓑, avg 𝓓 and the pointwise maximum agree to all printed digits as well. My gradient adversary beats his
-coordinate ascent where both ran (b = 3, L = 5: 0.464 against 0.368; b = 7, L = 4: 0.289 against 0.065; see §3).
+avg 𝓑, avg 𝓓 and the pointwise maximum agree to all printed digits as well. My search finds larger |Δ| than his
+coordinate ascent in every cell where both ran: b = 3, L = 5 … 8: 0.464, 0.260, 0.133, 0.079 against 0.368, 0.194,
+0.103, 0.058; b = 5, L = 4, 5: 0.286, 0.089 against 0.200, 0.057; b = 7, L = 4: 0.757 against 0.065 (§3).
 
 **Adversary classes (PROTOCOL §3) [C: `batch.sh`, `batch4.sh`].**
 1. General digit products: Adam ascent on |Δ|² with the exact gradient, unimodular values (angle parametrisation),
@@ -89,8 +101,8 @@ coordinate ascent where both ran (b = 3, L = 5: 0.464 against 0.368; b = 7, L = 
 2. Indicator type: random half-sets; **all** digit patterns on the bottom k and the top k window positions
    (k ≤ 2 for b ≤ 7, k = 1 for b ≥ 9; "cylinder scan"), and the indicators of **all** digit sets at window
    positions 0, 1 and the top one (b ≤ 5; sets of size ≤ 2 at positions 0, 1 for b = 7; "set scan"), each evaluated
-   on the real data and on null 2. The disk-valued adversary started from the best cylinder never improved on its
-   start by more than the printed digits.
+   on the real data and on null 2. The disk-valued adversary then starts from the best cylinder; see §5 (A) for
+   what it found.
 3. Character type: random digit characters e(θ_j d), additive characters of the window value e(ax/M₃), a real
    character of the top digits, quadratic phases e(c_j d²/b).
 4. The referee's non-product example projected onto products: its digit-product shadow is the first-order direction
@@ -126,7 +138,7 @@ concrete families is in §3.
 
 (3) **Window characters are exact.** If 𝔉(x) = e(ax/M₃) (a digit product, φ_j(d) = e(adb^j/M₃)), then G_κ(x) =
 e(a(q₄ − q₂ − q₃)/M₃) does not depend on x or κ, so 𝓑_e = 𝓓_e for every element and every square weight: Δ = 0.
-[C: |Δ| ≤ 2·10⁻¹⁷ in every cell, `fams_*.out`.] Likewise Δ = 0 whenever 𝔉 ≡ 1, for every 𝔊.
+[C: |Δ| ≤ 7·10⁻¹⁷ in every cell with a `fams_*.out`; 𝔉 ≡ 1 gives ≤ 9·10⁻¹⁶.] Likewise Δ = 0 whenever 𝔉 ≡ 1, for every 𝔊.
 
 (4) **Positions where the corners agree see only the modulus.** If at window position j the corner digits satisfy
 d_j(X₁) = d_j(X₃) and d_j(X₂) = d_j(X₄) (or 1 = 2 and 3 = 4) for an element, then φ_j enters that element only as
@@ -146,9 +158,14 @@ Reading of the tables:
 - "adversary real" is the best of the restarts of the unimodular gradient adversary (the spread of the restarts is in
   brackets); "null 1/2" the same optimiser, same settings, on the two nulls; "best cylinder" the best digit pattern
   on the bottom or top k window positions, with the size of its carry part Δ_carry (§2 (1)) and its value on null 2;
-  "mean field" the projection of the referee's example (class 4) on the real data and on null 1.
-- Every value is reproducible from the files named in §8 (seed 1 everywhere; null 2 is seeded by the cell seed
-  + 777).
+  "mean field" the projection of the referee's example (class 4) on the real data and on the null (null 1 where it
+  comes from `fams`, null 2 where it is restart 0 of the adversary).
+- The second table gives, per cell, the worst |Δ| over every class, the family attaining it, and its ratio to the
+  null-2 optimum and to b^(−m/3). The fits and the floor table are in §4; the last table (edge series) lists the best
+  cylinder (with its Δ_samp and Δ_carry) and the best digit-set indicator, each with its own null-2 value.
+- Every value is reproducible from the files named in §8 (seed 1 everywhere except the two extra random-start runs
+  at b = 3, L = 11, seed 2, which `collect.py` merges into that cell; null 2 is seeded by the seed + 777). At b = 3,
+  L = 12 only the cylinder and set scans ran.
 
 ## 4. Decay, and what these bases can and cannot say
 
@@ -169,8 +186,8 @@ Reading of the tables:
   to the slow growth of P. The real generic optimum, in the same units, falls from 0.64 to 0.49 at b = 3 for
   L = 5 … 10, towards the null's 0.36: its excess over the null shrinks as L grows.
 - The edge families decay like b^(−m/3), m = min(μ, 3L − ℓ₃), i.e. α = 1/3 at fixed D, so at every fixed (b, D)
-  they overtake the generic floor as L grows (at b = 3, D = 1 this happens at L = 8 and again from L = 10 on; at
-  L = 9 the generic family is still ahead).
+  they overtake the generic floor as L grows (at b = 3, D = 1 the best edge indicator is ahead at L = 5 and at every
+  L ≥ 8; at L = 6 the two are equal, 0.260 and 0.259; at L = 7, the μ ≡ 0 dip, the generic family is ahead).
 - So the data can only (a) look for a family whose |Δ| does not decay as L grows at fixed (b, D) — none was found —
   and (b) identify which mechanisms set the decay. What they cannot do: say anything about b → ∞, about D ≥ 3, or
   about the regime D ≪ L ≪ b in which both window ends lie deep inside n³.
@@ -189,10 +206,10 @@ nulls).** These are the bottom-position cylinders, the digit-set indicators, and
   corners are uniform). Those marginals are not uniform at the two ends of the window [C: `marginals.py`,
   `marginals.out`]:
   - **bottom (p-adic):** at position μ the deviation is of order b^(−μ/3), with a pattern of period 3 in μ (it
-    vanishes for μ ≡ 0 mod 3 at b = 3 and 5): max_d |P(d_μ(n³) = d) − 1/b| = 0.333, 0.222, 0, 0.111, 0.074, 0,
-    0.037, 0.025, 0 for b = 3, μ = 1 … 9, that is 3^(−(μ+2)/3), 2·3^(−(μ+4)/3), 0 for μ ≡ 1, 2, 0 (mod 3), to the
-    printed digits [C: `marginals.out`, `digitbias.out`, `digitbias2.out`]; 0.160, 0.160, 0 for b = 5, μ = 1, 2, 3;
-    0.122 for b = 7, μ = 1. The mechanism [P, elementary]: if p^j ∥ n then
+    vanishes for μ ≡ 0 mod 3 at b = 3 and 5, not at b = 7): max_d |P(d_μ(n³) = d) − 1/b| = 0.333, 0.222, 0, 0.111, 0.074, 0,
+    0.037, 0.025, 0, 0.012, 0.008 for b = 3, μ = 1 … 11, that is 3^(−(μ+2)/3), 2·3^(−(μ+4)/3), 0 for μ ≡ 1, 2, 0 (mod 3),
+    to the printed digits [C: `marginals.out`, `digitbias.out`, `digitbias2.out`, `digitbias3.out` … `digitbias7.out`]; 0.160, 0.160, 0,
+    0.032, 0.032, 0, 0.0064 for b = 5, μ = 1 … 7 (a factor 5 per three steps); 0.122, 0.122, 0.041, 0.017, 0.017 for b = 7, μ = 1 … 5 (a factor 7 per three steps). The mechanism [J, elementary, not written as a proof]: if p^j ∥ n then
     n³ = p^(3j)m³, so digit μ of n³ is digit μ − 3j of m³ when 3j ≤ μ and 0 when 3j > μ; the cubes of units are
     uniform above the lowest one or two digits; so the deviation comes from the n with p^(3j) ≈ b^μ, a fraction
     ≈ b^(−μ/3) of all n;
@@ -203,14 +220,34 @@ nulls).** These are the bottom-position cylinders, the digit-set indicators, and
   bottom and 3L − ℓ₃ below the top. They are best reached with **non-unimodular** (indicator or density) factors,
   and at positions where the corners agree (§2 (4)) only so: at b = 3 the bottom position cancels identically for
   every unimodular φ₀, which is why the referee's coordinate ascent and my unimodular adversary never use it
-  (ablation ratio 1.000 at cube position 0 in every b = 3 extremal), and why indicators beat them from L = 8 on.
-- Their |Δ| is 10–80 times their own null-2 value, and it decays only like the bottom deviation, b^(−μ/3) up to
-  the period-3 pattern (§4).
+  (ablation ratio 1.000 at cube position 0 in every b = 3 extremal), and why indicators beat them at L = 5 and from L = 8 on.
+- **Where the window is all of n³** (m = 0: every cell with L = 4, D = 1 has μ = 0 and ℓ₃ = 3L), the disk-valued adversary
+  started from the best top cylinder (0.301) climbs to **|Δ| = 0.757** at b = 7, L = 4 (avg 𝓑 = 0.81, avg 𝓓 = 0.06;
+  `ev/best_b7L4D1_diskcyl.txt`). The family is the digit-product shadow of "x is a cube": at cube position 0 (digit 0
+  of n³) φ₀ ≈ (1, 1, −0.77, 0, 0, −0.77, 1) on d = 0 … 6, i.e. +1 on the cubic residues {0, 1, 6} mod 7; at the top
+  cube position (the leading digit of n³) φ ≈ 1 on d ≤ 4 and ≈ 0.06–0.1 on d = 5, 6; at the top square position the
+  same; every other factor is 1 to the printed digits [C: `structure.py`]. This is the referee's non-product example made
+  a product, and it works exactly when the window reaches both ends of n³.
+- They act **pointwise**, not through the shift average: for the b = 7, L = 4 mean-field extremal |𝓑_(r,s) − 𝓓_(r,s)|
+  lies in [0.2865, 0.2899] for all 72 shift pairs [C: `ev/pairs_b7L4D1_real.out`], whereas a generic family's
+  |𝓑 − 𝓓| varies by a factor of about 2.5 across pairs (b = 3, L = 7, 8: `pairs_ivory_b3.out`).
+- **The edge series at b = 3, D = 1** (best indicator of a digit set at window position 0 or 1; `cyl/set_*_ivory.out`,
+  `m4/set_*`): 0.501, 0.259, 0.077, 0.151, 0.109, 0.026, 0.050, 0.031 for L = 5 … 12 (the L = 12 value from
+  `m4/set_b3L12D1.out`, μ = 8). Along each residue of μ mod 3
+  it falls by a factor of about 3 every three steps: μ ≡ 1: 0.501, 0.151, 0.050 (L = 5, 8, 11); μ ≡ 2: 0.259, 0.109,
+  0.031 (L = 6, 9, 12); μ ≡ 0: 0.077, 0.026 (L = 7, 10). That is the rate b^(−μ/3) (least squares over L = 5 … 12: α = 0.34),
+  modulated by the period-3 pattern of the bottom digit marginal. Each value is 14–110 times the same family's value on null 2.
+  The size tracks the marginal deviation of the digit the indicator sits on: |Δ| = 1.2–1.5 times that deviation when
+  the indicator is at window position 0 (L = 5, 6, 8, 9, 11, 12) and 0.7 times when it is at position 1 (L = 7, 10,
+  where position 0 has deviation 0).
+- Their |Δ| is far above their own null-2 value (factors 10 to 10⁴), and decays only like the bottom deviation,
+  b^(−μ/3) up to the period-3 pattern (§4).
 - Their carry part Δ_carry is not small: 0.071, 0.029, 0.0064, 0.0065, 0.0127 for the b = 3 bottom cylinder at
   L = 5 … 9 (D = 1), against Δ_samp = 0.108–0.144, 0, 0.072, 0.048. The carry excess κ − ρ₂/b^μ has mean zero
   (§2 (2)) but correlates with the bottom digit of q₂: the largest correlation over r ∈ {1, 2} and the digit is
-  0.11, 0.17, 0.07, 0.03, 0.03, 0.02, 0.007, 0.005, 0.003 at b = 3, μ = 1 … 9, the last three falling by about
-  3^(−1/3) per step [C: `carrybias.py`, `carrybias.out`]; 0.10, 0.03, 0.02, 0.004 at b = 5, μ = 1 … 4. So the carry event matters exactly for the
+  0.11, 0.17, 0.07, 0.03, 0.03, 0.02, 0.007, 0.005, 0.003, 0.001 at b = 3, μ = 1 … 10, the last four falling by
+  about 3^(−1/3) to 3^(−1) per step [C: `carrybias.py`, `carrybias.out`, `carrybias3.out`]; 0.10, 0.03, 0.02, 0.004, 0.003 at b = 5, μ = 1 … 5
+  [C: also `carrybias2.out`]. So the carry event matters exactly for the
   edge families, and its effect also decays with μ.
 
 **(B) Generic families: dense unimodular configurations at the sampling floor (not structural).**
@@ -248,15 +285,16 @@ What the data say a proof of (CT_K) has to do, in decreasing order of confidence
 1. **Split the window by corner agreement [P for the identity, C for the sizes].** At positions where the corner
    digits agree (§2 (4): bottom position at b = 3, about 3D − 2 top cube and 3D − 2 top square positions in general,
    up to carries), a factor acts only through |φ_j|², a density. There, (CT) is a statement about the law of a few
-   digits of n³ and n² (and of the carry bit κ), not about cancellation: it is true with error the digit-marginal
-   deviation, of order b^(−μ/3) at the bottom (p-adic: n divisible by p^j with p^(3j) ≈ b^μ) and of order
-   b^(−(3L−ℓ₃)) at the top (leading digits). In the regime of (CT_K), μ = L − D − 3 ≈ b/5 and 3L − ℓ₃ = L − 4D ≈ b/5,
-   so both are e^(−Ω(b log b)), far below e^(−4Kb) [J, elementary]. This part should be provable by complete
+   digits of n³ and n² (and of the carry bit κ), not about cancellation, and I expect it to hold with an error of
+   the size of the digit-marginal deviation [J]: of order b^(−μ/3) at the bottom (p-adic: n divisible by p^j with
+   p^(3j) ≈ b^μ) and of order b^(−(3L−ℓ₃)) at the top (leading digits). In the regime of (CT_K), μ = L − D − 3 ≈ b/5 and 3L − ℓ₃ = L − 4D ≈ b/5,
+   so both are e^(−Ω(b log b)), far below e^(−4Kb) [J, elementary]. These families act pointwise in (r, s) (§5 (A)),
+   so the average over the shifts in (CT_K) buys nothing against them; it is the depth m that does. This part should be provable by complete
    exponential sums of n³ modulo b^(μ+k) (`Q-CUBES.md` Lemma 1 (iv) and Lemma 3 type bounds).
 2. **The carry bit is a covariance with mean zero [P, §2 (2)].** Δ_carry = Ω⁻¹Σ w (κ − ρ₂/b^μ)(E G₁ − E G₀) and
    Σ_n(κ − ρ₂/b^μ) = 0 over complete residue systems. Numerically Δ_carry is negligible (≤ 10⁻⁴) for every family
-   except the edge families, where its correlation with the bottom digit of q₂ decays with μ (0.17 → 0.003 for
-   μ = 2 → 9 at b = 3). Route (a) of the brief (the carry structure) therefore has a concrete target: bound
+   except the edge families, where its correlation with the bottom digit of q₂ decays with μ (0.17 → 0.001 for
+   μ = 2 → 10 at b = 3). Route (a) of the brief (the carry structure) therefore has a concrete target: bound
    E_n[(κ − ρ₂/b^μ)·Ψ(digits of q₂, q₃, q₄ at the bottom)] for functions Ψ of a bounded number of bottom digits.
 3. **The middle has no visible structure.** The worst families there are dense, use cube and square factors alike,
    and are indistinguishable from the extremals on randomised base points (§5 (B)). A proof must use the digit
@@ -284,12 +322,14 @@ What the data say a proof of (CT_K) has to do, in decreasing order of confidence
   works with unimodular values; values in the disk were searched only from the best cylinder (one restart per cell)
   and, at b = 3, L = 5, once from random starts (lower). Indicators were searched exhaustively only on one or two
   positions at the window ends.
-- D = 2 was reached only at b = 3 with L ≤ 8 (and the cells listed), where the window's top reaches the leading
+- D = 2 was reached only at b = 3 with L ≤ 7, where the window's top reaches the leading
   digits of n³ (ℓ₃ = 2L + 8 ≥ 3L − 2 for L ≤ 10): those cells measure the top edge, not the D-dependence of the
   middle. The dependence on D at fixed (b, L) with both edges deep was not measured.
 - b = 11 and b = 5, L = 7 were not run (cost; §8); b = 9 only at L = 4, where μ = 0.
-- The general claim that the edge families have |Δ| ≥ c·b^(−μ/3) for every b is a judgement from b = 3, 5, 7 and
+- The general claim that the edge families have |Δ| ≥ c·b^(−m/3) for every b is a judgement from b = 3, 5, 7 and
   the elementary mechanism of §5 (A); it is not proved.
+- The generic (random-start) search was not run at b = 3, L = 11 (only the mean-field start; PROTOCOL change of
+  19:16 UTC); its floor there is the extrapolation of §4.
 - The referee's non-product example itself (not its product shadow) was not re-run; Q11 has code for it (`q11/rsign.c`).
 
 ## 8. Rules, files, state
@@ -298,14 +338,15 @@ What the data say a proof of (CT_K) has to do, in decreasing order of confidence
 - `PROTOCOL.md` (fixed 18:26 UTC, changes listed with times and reasons).
 - `ctx.c`: the program (modes `check`, `refrep`, `fams`, `adv`, `evalf`, `pairs`, `cylscan`, `setscan`; build
   `cc -O2 -o ctx ctx.c -lm`; options by environment: `UNIMOD`, `DFREQ`, `LR`, `NULLKIND`, `SETMAXSZ`, `SETNPOS`).
-- `batch.sh` (first batches, tags m4a and ev1), `batch4.sh` (tags m4b, ev4); `batch2.sh`, `batch3.sh` were written
-  but superseded by `batch4.sh` before they ran.
+- `batch.sh` (first batches, tags m4a and ev1), `batch4.sh` (tags m4b, ev4), `batch5.sh` (tags m4c, ev5);
+  `batch2.sh`, `batch3.sh` were written but superseded by `batch4.sh` before they ran.
 - Outputs: `m4/` and `ev/` (copies of the remote folders: `fams_*`, `adv_*_{real,null,null2,diskcyl}.out`,
   `best_*.txt` (the extremal families, every value written out), `abl_*`, `pairs_*`, `cyl_*`, `set_*`, `*.log`);
   on ivory: `check_ivory.out`, `refrep_ivory.out`, `adv_b3L5D1_null2.out`, `cyl/` (bottom cylinders at b = 3),
-  `digitbias.out`, `marginals.out`, `carrybias.out`, `agree.out`, `precision.out`, `tables.md`.
+  `digitbias.out`, `digitbias2.out` … `digitbias7.out`, `marginals.out`, `carrybias.out`, `agree.out`,
+  `carrybias2.out`, `carrybias3.out`, `precision.out`, `adam_variants_b3L5.out`, `structure_summary.txt`, `tables.md`.
 - Analysis scripts: `structure.py`, `collect.py` (writes `tables.md`), `fill.py` (puts it into this report),
-  `digitbias.py`, `marginals.py`, `carrybias.py`, `agree.py`; `mf_b3L8D1.txt` with `abl_mf_b3L8D1.out` (the
+  `digitbias.py`, `digitbias2.py` … `digitbias7.py`, `marginals.py`, `carrybias.py`, `carrybias2.py`, `carrybias3.py`, `agree.py`; `mf_b3L8D1.txt` with `abl_mf_b3L8D1.out` (the
   mean-field family at b = 3, L = 8 and its ablation), `pairs_ivory_b3.out`.
 - To rerun a cell: `UNIMOD=1 DFREQ=10 LR=0.08 ./ctx b L D adv 1 NR IT 0 out.txt mf` (real) and the same with
   `NULLKIND=2` and `1` in place of `0` (null 2); `./ctx b L D cylscan 1 K out.txt` with `NULLKIND=2`.
@@ -324,8 +365,9 @@ What the data say a proof of (CT_K) has to do, in decreasing order of confidence
   (18:56:15 UTC); a 20-iteration timing probe (about 20 s, foreground, nice 19, under timeout) before the first batch.
 - eventeo (`~/research/ex-q12/`): hold file `~/research/keep-up.ex-q12` created before the first run; one process of
   mine at a time, nice 19, `ulimit -v 1500000`; batch PIDs 32986/32987 (18:31:27 UTC, stopped 18:51 by its PIDs
-  32986, 32987, 38167, 38168) and 38356 (18:51:35 UTC); `~/research/f12s-r6/` and its lock not touched; the off
-  script not run.
+  32986, 32987, 38167, 38168), 38356 (18:51:35 UTC; its shells 38356, 38357 stopped at 19:16 after b = 7, L = 4,
+  its last run left to finish) and 48476 (19:18:23 UTC, b = 7, L = 5); `~/research/f12s-r6/` and its lock not
+  touched; the off script not run.
 - No subagents, nothing sent, posted or pushed; other agents' files only read (`q10/`, `q10-ref/`, `q11/`).
 
 {{STATE}}

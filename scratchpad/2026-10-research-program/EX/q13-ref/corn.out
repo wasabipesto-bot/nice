@@ -1,0 +1,17 @@
+sos b=3 L=5 D=1 seed=1 N0=162 R=S=3 q=3
+  avgB(def)=-0.003229011227810-8.57e-18i  avgB(from U)=-0.003229011227810  |Q-(Diag+2 Om N0 avgB)|/Q=1.43e-16  Diag=799 in [162,810]
+  SOS1 worst rel err 1.91e-16;  SOS2 |Q - (RS)^-1 sum||GG*||^2|/Q = 5.70e-16;  sum ||G||_HS^2 = RS N0 ? True
+  avgB vs rho Qt - delta_D: 1.631e-16;  sandwich: (E th)^2=0.44093 <= E th^2=0.45339 <= N0^-1 sum th^2=0.45930 <= Qt=0.54680 <= E th=0.66402 : True
+  (avgB + delta_D)/rho = 0.54680 ; lower floor b^-D = 0.3333
+sos b=3 L=6 D=1 seed=2 N0=486 R=S=3 q=9
+  avgB(def)=0.017107993797860-3.87e-18i  avgB(from U)=0.017107993797860  |Q-(Diag+2 Om N0 avgB)|/Q=3.73e-16  Diag=2403 in [486,2430]
+  SOS1 worst rel err 1.15e-16;  SOS2 |Q - (RS)^-1 sum||GG*||^2|/Q = 1.87e-16;  sum ||G||_HS^2 = RS N0 ? True
+  avgB vs rho Qt - delta_D: 4.753e-16;  sandwich: (E th)^2=0.45413 <= E th^2=0.46736 <= N0^-1 sum th^2=0.47365 <= Qt=0.55706 <= E th=0.67389 : True
+  (avgB + delta_D)/rho = 0.55706 ; lower floor b^-D = 0.3333
+sos b=5 L=5 D=1 seed=3 N0=2500 R=S=5 q=5
+  avgB(def)=0.003014924696019-1.97e-18i  avgB(from U)=0.003014924696019  |Q-(Diag+2 Om N0 avgB)|/Q=1.61e-16  Diag=22452 in [2500,22500]
+  SOS1 worst rel err 1.84e-16;  SOS2 |Q - (RS)^-1 sum||GG*||^2|/Q = 1.13e-15;  sum ||G||_HS^2 = RS N0 ? True
+  avgB vs rho Qt - delta_D: 9.324e-17;  sandwich: (E th)^2=0.24451 <= E th^2=0.24846 <= N0^-1 sum th^2=0.24923 <= Qt=0.36116 <= E th=0.49448 : True
+  (avgB + delta_D)/rho = 0.36116 ; lower floor b^-D = 0.2000
+ex max b=3 L=5 D=1 block {6}: avgB = 98/729, avgD^(B,sh) = -16/2187, difference = 310/2187 (0.1417)
+ex min b=3 L=5 D=1 block {6}: avgB = -19/243, avgD^(B,sh) = 2/27, difference = -37/243 (-0.1523)

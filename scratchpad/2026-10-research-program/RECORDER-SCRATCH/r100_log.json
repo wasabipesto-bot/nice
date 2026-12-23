@@ -1,0 +1,82 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "TB.8, EX.16 added above TB.7 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 106,
+  "old": "  use that the four corners carry the same function, or prove such a single-copy bound, is a JUDGEMENT.",
+  "new": "  use that the four corners carry the same function, or prove such a single-copy bound, is a JUDGEMENT. [Superseded 2026-12-23: vacuous as worded, see the update below.]",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 82,
+  "old": "(EX.15)",
+  "new": "- **Update (2026-12-23 19:28 UTC; the referee of EX.16, `EX/REFEREE-Q13.md` §3 (c)):** the judgement above is vacuous as worded (its second\n  branch is always taken). Corrected sentence (the referee's; proved for the two implications, a judgement for the last clause): \"Every proof of (Δ-H1_K) proves an unweighted single-copy bound |E_(I_b) 𝔉(X³(n))| ≤ e^(−Kb)/(2b) for unimodular\n  cube-window digit products with a flat block (Lemma P), and a proof of the four-independent-corner version (CT⁴_K), such as the\n  moment route through (SB_dig), would prove an f_J-weighted one at e^(−4Kb); so the identity of the four corners is not needed to\n  avoid a single-copy problem, and what it could buy is only precision (the exponent), which we judge not to change the kind of\n  problem.\"",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 189,
+  "old": "*Odd and even levels for 2q (TB.6, TB.7; written,\n  refereed once, not in Lean):* Conjecture T is proved at every odd level 3 ≤ i ≤ 17 for all primes q ≥ 12i² − 10i + 1 (a written\n  proof plus a finite exact computation for each i, with a referee's repair that removes the author's congruence condition) and,\n  in the second referee's words, \"at the even levels 6 and 8 for every prime q ≥ 293 and q ≥ 521 respectively (written proof plus\n  exact LP-duality certificates; refereed once, the certificates independently re-computed), so with the earlier levels\n  T_k(2q) ≤ T₁(2q)·∏_{1≤i<k}(2q − 2i) holds for every k ≤ 9 and every prime q ≥ 521.\" Level 5 also holds for 7 ≤ q ≤ 37 (exact\n  counts) and, by a sharper referee bound that has not itself been refereed, for every prime q ≥ 149. *Open:* \"Level 5 remains\n  open at the primes 41 ≤ q ≤ 139 (a count is running); levels 6 and 8 below their thresholds, every even level ≥ 10, every level\n  ≥ 5 for b = 2q², and every level of every other composite base that is not a prime power remain open.\" ",
+  "new": "*All levels up to about √(q/96), and the sharper\n  thresholds (TB.6, TB.7, TB.8; written, each refereed once, not in Lean):* in the TB.8 referee's words, \"For b = 2q with q prime,\n  Conjecture T is proved at every level i ≤ ≈ √(q/96): at odd i ≥ 3 for every prime q ≥ 36i² − 18i and at even i ≥ 6 for\n  q ≥ 96i² + 16i (a written proof with closed-form constants, uniform in i; refereed once), so T_k(2q) ≤ T₁(2q)·∏_{1≤i<k}(2q − 2i)\n  whenever 96(k − 1)² + 16(k − 1) ≤ q.\" Sharper at the levels they cover: odd 3 ≤ i ≤ 17 for every prime q ≥ 12i² − 10i + 1 (TB.6),\n  levels 6 and 8 for q ≥ 293 and q ≥ 521 (TB.7), so the product bound holds for every k ≤ 9 and every prime q ≥ 521; level 5 also\n  for 7 ≤ q ≤ 37 (exact counts) and, by a referee bound not itself refereed, for q ≥ 149. *Open:* level 5 at the primes\n  41 ≤ q ≤ 139 (a count is running); the gaps below the thresholds at each level; \"the levels √q ≲ i ≤ q − 1 of the base-2q tree,\n  every level ≥ 5 for b = 2q², and every level of every other composite base that is not a prime power remain open.\" ",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 283,
+  "old": "  - *Narrowest open statement (EX.15, written, refereed once), the referee's sentences:*",
+  "new": "  - *The open statement behind H1, parked (EX.15, EX.16; written, each refereed once):* H1 follows from (Δ-H1_K), equivalently (MS_K)\n    (up to immaterial losses), and from the bilinear statement E^π θ ≤ ε^Δ/ρ, which is sufficient with no loss. In the EX.16\n    referee's words: \"with the four corners carrying the same function the twice-differenced average is exactly a sum of squares\n    (Schatten 4-norms of b^D × b^D digit rectangles of n), so the narrowest open statement (Δ-H1) is an upper bound on a mean square,\n    and it follows from a bound of order e^(−4Kb) on the average best correlation of the digit function along n with rank-one test\n    functions on those rectangles; positivity itself only gives the opposite (lower) bound. Every route to (Δ-H1), identical corners\n    or not, proves a single-copy bound along cubes of the kind still open in `Q-CUBES.md` (O1/O2), so the identity of the corners can\n    matter only for the precision, and the proved obstructions all reduce to digit functions that are identically 1 along the actual\n    cubes.\" Three provers stop at this statement; the line is parked there, and its next step is a consultation of an outside model\n    in January 2027. Nothing unconditional about existence follows.\n  - *Narrowest open statement (EX.15, written, refereed once), the referee's sentences:*",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 84,
+  "old": "level 5 has a gap at 41 ≤ q ≤ 139, and the even levels ≥ 10 are open (TB.6, TB.7; each refereed once).",
+  "new": "level 5 has a gap at 41 ≤ q ≤ 139; and, in the referee's words, \"Conjecture T is now proved for b = 2q at every level up to about √(q/96), uniformly in the level (with sharper computed thresholds at levels ≤ 17), while deeper levels and other composite bases remain open\" (TB.6, TB.7, TB.8; each refereed once).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 311,
+  "old": "Route (d) shows that a proof must use, in the report's\n  judgement, the identity of the four corner functions, which no tool in our record uses (N5 proves only that an\n  independent-corner proof yields an f_J-weighted single-copy bound), and more about the square weight than |w| ≤ 1 (N4), and it\n  must use the per-digit factorisation (blocks shorter than L, N3) (`EX/Q-CT.md` §6.6).",
+  "new": "Route (d) shows that a proof must use more about the\n  square weight than |w| ≤ 1 (N4) and the per-digit factorisation (blocks shorter than L, N3). On the four corners (EX.16's referee):\n  \"Every proof of (Δ-H1_K) proves an unweighted single-copy bound |E_(I_b) 𝔉(X³(n))| ≤ e^(−Kb)/(2b) for unimodular\n  cube-window digit products with a flat block (Lemma P), and a proof of the four-independent-corner version (CT⁴_K), such as the\n  moment route through (SB_dig), would prove an f_J-weighted one at e^(−4Kb); so the identity of the four corners is not needed to\n  avoid a single-copy problem, and what it could buy is only precision (the exponent), which we judge not to change the kind of\n  problem.\" (`EX/Q-CT.md` §6.6).\n- [P/J] **Positivity and resampling for (Δ-H1_K) (EX.16; nearest earlier items: EX.15's dead ends).** With identical corners the\n  twice-differenced average is exactly a sum of squares, so (Δ-H1_K) is an upper bound on a mean square; positivity gives only the\n  lower bound and convexity (the form of the resampled function is at most the resampled form), the opposite of the needed\n  comparison of the true fibre with the fibre average, which fails for positive forms with an arbitrary weight (Proposition 2, an\n  instance outside the class of (Δ-H1_K)) and has both signs in exact in-class examples at b = 3. The 16-term splitting returns the\n  same bound for g = f − Pf, a wider class (Lemma T). What remains is an arithmetic upper bound: cancellation along the cubic\n  progressions, the Weyl-sum problem where Theorem L stops (a judgement) (`EX/Q-CORNERS.md` §5).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EX/Q-CORNERS.md",
+  "line": 6,
+  "old": "`EX/BRIEF-3.md`",
+  "new": "brief 3 of line EX (not published)",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q13.md",
+  "line": 159,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P1T-ALL.md",
+  "line": 191,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ }
+]

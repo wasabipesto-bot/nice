@@ -5,6 +5,58 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## TB.8 Conjecture T for b = 2q at every level up to about √(q/96), uniformly in the level (ours; written; refereed once with independent exact tests; no repair needed, four notes applied; not in Lean) (2026-12-23 19:16–19:29, referee 19:36, notes 19:37 UTC; `W2/P1T-ALL-LEVELS.md`, `W2/p1t-all/`, `W2/REFEREE-P1T-ALL.md`, `W2/p1t-all-ref/`)
+
+- **Theorem H:** for b = 2q, q prime, level i holds, i.e. T_{i+1}(2q) ≤ (2q − 2i)·T_i(2q), (a) for every odd i ≥ 3 and every prime
+  q ≥ 36i² − 18i, (b) for every even i ≥ 6 and every prime q ≥ 96i² + 16i (the proof gives 96i² + 16i − 64), (c) at levels 1 to 4 for
+  every prime q ≥ 5 (TB.4, TB.5).
+- **Corollary H′:** T_k(2q) ≤ T₁(2q)·∏_(1≤i<k)(2q − 2i) for every k with 96(k − 1)² + 16(k − 1) ≤ q, and for every k ≤ 5 at every prime
+  q ≥ 5; for example k ≤ 11 at q = 10⁴ and k ≤ 102 at q = 10⁶.
+- **New:** a diagonal-balance lemma (the four caps force |m₀₀ − m₁₁| ≤ 2A − N ≤ E + 1 in every family) gives a closed family bound
+  σq + κ, σ ∈ {0, 1, 2}, κ ≥ −6δ(E + 1); the zero-pattern lemmas, proved for every i, say which families have slope 0 and that they
+  never meet in a pairing; for even i the class 3s ≡ −1 is paid through Lemma 4, whose proof is uniform in even i.
+- **The thresholds are about 3 to 12 times the computed ones** of TB.6 and TB.7 (odd i: 36i² − 18i against 12i² − 10i + 1; i = 6, 8:
+  3,552 and 6,272 against 293 and 521); TB.6 and TB.7 stay the sharper statements at the levels they cover; TB.8 does not replace them.
+  The author's computed levels 10 and 12 (q ≥ 813, q ≥ 1169) are computed only, not refereed.
+- **The referee's independent exact tests** (his own code; tests, not proof): family-bound LPs at i = 3, 5, 9, 11 (2,160 at i = 9 and
+  3,344 at i = 11), grandparent LPs at i = 6, 10, 12 (672, 2,400, 1,824), the zero-pattern enumeration to i = 80: 0 failures. His tests
+  share with the author's code the definitions of Lb and E.
+- **OPEN:** the levels between about √(q/96) and q − 1 (the tree has q − 1 levels; the method sets a slope of order q against
+  constants of order i² and stops near i ≈ √q: the last clause a judgement); level 5 at 41 ≤ q ≤ 139; the gaps below the thresholds at
+  each level; every level ≥ 5 for b = 2q²; every level of every other composite base that is not a prime power. Conjecture T stays
+  open in general.
+- **Not checked by the referee:** the levels between √(q/96) and q/2 and above; the computed levels 10 and 12; the step from nice
+  numbers to the tree; `closedtest.py` beyond its role; whether sharper closed constants are possible.
+
+## EX.16 The open statement behind H1 as an exact sum of squares, and as a bilinear statement sufficient for H1; the identity of the four corners gives no inequality in the needed direction (ours; written; refereed once with independent recomputation, repairs applied; the referee's label EX.Q13) (2026-12-23 19:02–19:21, referee 19:28, repairs 19:29 UTC; `EX/Q-CORNERS.md`, `EX/q13/`, `EX/REFEREE-Q13.md`, `EX/q13-ref/`)
+
+- **(Δ-H1_K) is NOT proved; nothing unconditional about existence follows.**
+- **Theorem 1, Corollaries 1, 2** (proved as stated; the referee's own recomputation at (b, L, D) = (3,5,1), (3,6,1), (5,5,1) to
+  1.1·10⁻¹⁵): the weighted average of 𝓑 is real and equals the sums of squares SOS1 and SOS2 (Schatten 4-norms of digit rectangles);
+  the truncation to J(r,s) costs nothing; avg 𝓑 ≥ −1/(S − 1), so (Δ-H1_K) is an UPPER bound on a sum of squares.
+- **(MS_K)** (the restatement): the mean square over r of the averages of f(n + r)·conj f(n) over b^D consecutive terms of n + b^μℤ is at
+  most (e^(−4Kb)/(512b⁴))·Σ w_r. (MS_K) ⇒ (Δ-H1_K) at ε^Δ(1 + 2b^(−D)); (Δ-H1_K) ⇒ (MS_K) at ε^Δ + b^(−D), an ADDITIVE loss (the
+  referee's repair), ε^Δ = e^(−4Kb)/(512b⁴).
+- **The sandwich** (proved as stated), with θ_m the best correlation of f on a digit rectangle with a rank-one test function and
+  E^π its weighted average: (E^π θ)² ≤ (avg 𝓑 + δ_D)/ρ ≤ E^π θ, ρ → 1, δ_D ≤ 3b^(−D). **The bilinear statement E^π θ ≤ ε^Δ/ρ is
+  sufficient for H1 with no loss; E^π θ ≤ (2ε^Δ)^(1/2) is only necessary** (the referee confirmed; the sufficient statement is not
+  trivially false).
+- **Resampling:** 𝓓 = E_V 𝓑(f_V) (the common translate is an average of the same positive form); the constant block shift; **Lemma D″**
+  (Theorem D for it, constant 5·(13π²/4)^(3/2) ≈ 908 ≤ 925) and (CT^(B,sh)_K)(h_b) ⇒ (Δ-H1_K) (proved by re-derivation).
+- **Proposition 2** (the referee's wording): its instance is outside the class of (Δ-H1_K) (the n-weight is not a square-digit
+  product); it refutes the principle "the true fibre is at most the fibre average plus ε" for positive identical-corner forms with an
+  arbitrary weight; it does not contradict (Δ-H1_K). **Lemma T** (as repaired): the 16-term splitting leaves the same form evaluated at
+  g = f − Pf, a wider class, not an instance of (Δ-H1_K). **N1 to N4** are all the function f ≡ 1 on J. **The two implications about
+  single-copy bounds** (proved): (Δ-H1_K) gives an unweighted single-copy bound at e^(−Kb)/(2b) (Lemma P); (CT⁴_K) gives an
+  f_J-weighted one at e^(−4Kb).
+- **Computations:** the author's identities at b = 3 and 5 (to 1.5·10⁻¹⁵); the referee's own recomputation as above; exact in-class
+  examples at b = 3 with both signs: L = 5 verified in exact rationals by the referee (±0.14); L = 6 (+436/6561, −503/6561) computed by
+  the author, families now printed, not reproduced by the referee.
+- **The author's judgement (recorded as a judgement):** what remains is cancellation along the cubic progressions, the Weyl-sum problem
+  where Theorem L stops; nothing narrower than (Δ-H1_K) was found.
+- **Not checked by the referee:** Lemma D″ numerically, the L = 6 and h = 2 rows, the unfrozen `mono` runs, `dsh_bound.py`, the case
+  (3, 7, 2), one [J] of §2.3, anything of `EX/q12/`.
+
 ## TB.7 Conjecture T for b = 2q: the even levels 6 and 8 (ours; written proof plus exact LP-duality certificates; refereed once, the certificates independently re-computed; repairs applied; not in Lean) (2026-12-23 18:45–18:56, referee 19:09, repairs 19:10 UTC; `W2/P1T-EVEN.md`, `W2/p1t-even/`, `W2/REFEREE-P1T-EVEN.md`, `W2/p1t-even-ref/`)
 
 - **Theorem G:** for b = 2q, q prime: level 6, T₇(2q) ≤ (2q − 12)·T₆(2q) for every prime q ≥ 293; level 8, T₉(2q) ≤ (2q − 16)·T₈(2q)
@@ -51,11 +103,17 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   Fourier sup, with its bounds); N3: for block products with one block of L consecutive window positions (a variant, not (CT_K)
   itself); N4: for an arbitrary unimodular weight in place of the square digits; N5: (CT) with four independent corner functions
   implies an f_J-weighted single-copy bound on intervals of the O1/O2 type of `Q-CUBES.md`. "(SB_dig) ⇒ (CT⁴_K)". That a proof must
-  use that the four corners carry the same function, or prove such a single-copy bound, is a JUDGEMENT.
+  use that the four corners carry the same function, or prove such a single-copy bound, is a JUDGEMENT. [Superseded 2026-12-23: vacuous as worded, see the update below.]
 - **Computations:** the author's `dext.c` (Lemma D′ exact at b = 3, 5, 7, L ≤ 7); the referee's brute-force recomputation of both
   partial translates (20 cases, worst ratio 0.0715).
 - **Not checked by the referee:** route (b)'s digit-sum paragraph, §4.3, the [J] parts, the author's programs, whether the f_J
   weight can be removed.
+- **Update (2026-12-23 19:28 UTC; the referee of EX.16, `EX/REFEREE-Q13.md` §3 (c)):** the judgement above is vacuous as worded (its second
+  branch is always taken). Corrected sentence (the referee's; proved for the two implications, a judgement for the last clause): "Every proof of (Δ-H1_K) proves an unweighted single-copy bound |E_(I_b) 𝔉(X³(n))| ≤ e^(−Kb)/(2b) for unimodular
+  cube-window digit products with a flat block (Lemma P), and a proof of the four-independent-corner version (CT⁴_K), such as the
+  moment route through (SB_dig), would prove an f_J-weighted one at e^(−4Kb); so the identity of the four corners is not needed to
+  avoid a single-copy problem, and what it could buy is only precision (the exponent), which we judge not to change the kind of
+  problem."
 
 ## TB.6 Conjecture T for b = 2q at the odd levels 3 to 17, and level 5 up to a finite gap (ours; written; refereed once with independent recounts; the referee's repair checked by the author; not in Lean) (2026-12-23 18:06, referee 18:40, repairs 18:42 UTC; `W2/P1T-LEVEL5.md`, `W2/p1t/level5/`, `W2/REFEREE-P1T5.md`, `W2/p1t5-ref/`)
 

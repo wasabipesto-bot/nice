@@ -16,3 +16,15 @@ statements of round 6 (`det_dvd'`, `axis_le'`, `joint'`, `box_le'`, `row_sound'`
 ledger field) are listed with their reasons in `R6/NOTES.md`. `remaining12_of_remaining11` shows that nothing is
 strengthened. The round-6 files are copied unmodified from `F12S/r6-work/src/` into `R6/` and compiled as flat
 modules (as `Lumen/`); hashes in `R6/SHA256SUMS`.
+
+<!-- Update by builder D (leg D-INT, 2026-12-23 19:40 UTC): the wording after M3. -->
+
+**After M3 (the ledger built by the kernel, before the audit):** `F12S.conj12_of_remaining12_M3 : F12S.Remaining12 →
+Niceness.conj12` (`F12S/Remaining12M3.lean`) derives Dan Stoyell's conjecture 12 from the 19 hypotheses of
+`Remaining12` alone: **`c12_69` is replaced by its numeric ledger: built, not audited.** The ledger's 199 rows, 22
+retests, certificate leaves, completeness and survivor table are checked by kernel evaluation (`decide +kernel`, no
+`native_decide`, standard axioms only), and `F12S.R6.c12_69_M3 : Field69` (`R6/R6M3.lean`) closes the field.
+`Field69` is definitionally the type of `Remaining11.c12_69` (`R6/R6Link.lean`: `link69`, `link69'`, compiled).
+The package remains a Lean check of the assembly of conjecture 12, not a Lean proof of conjecture 12: 19 hypotheses
+remain. After the audit (leg 17) the sentence becomes "`c12_69` is proved in Lean from its numeric ledger (audited)";
+never "proved" before.

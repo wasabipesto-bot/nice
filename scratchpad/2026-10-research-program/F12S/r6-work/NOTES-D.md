@@ -74,6 +74,25 @@ the new facts are a second structure `TabFacts2 sq t` in my new file `R6Check69S
 `sxq : t.sxq = (List.zipWith (· * ·) t.xs sq).sum`, `sx33 : t.sx33 = (t.xs.drop 32).sum`, `sbm : t.sbm = t.bm.sum`,
 `sbms : t.sbms = t.bms.sum` (0-based: `xs[i]` is `x_{i+1}`). Also in G: `Hq_decode` (statement as above).
 
+## STATUS 2026-12-23 19:21 UTC (date -u): everything of mine for M3 is written; only kernel batches outstanding
+
+- `R6Row69OK.lean` (compiled 19:16, exit 0): `row69_ok_of r tx ty …` closes `(decode pp69 r).OK r.surv` from the eight
+  per-row piece theorems and the two table theorems; all shared facts discharged (`pp69_facts`, `cls69_len`,
+  `classes_sound69` (C), `tail_sound` (B, T2), `sq69_ok`, `sq64_ok`).
+- `R6Complete69.lean` (compiled 19:13, exit 0): `completeOK` (Boolean, over the table's finite range) and
+  `complete_of_ok pp rs : completeOK rs = true → Complete (rowsOf69 pp rs)`.
+- Generated, queued (not yet compiled, they need the batch's files): `R6Rows69All` (`rows69`, the line
+  `rows69_survData : rows69.map LC.survData = LC.survData69` by `decide +kernel`), `R6Rows69OK_0…9`
+  (`row69_k_ok`), `R6M3.lean`: `rows69_ok`, `completeOK_rows69` (by `decide +kernel`) and
+  **`c12_69_M3 : Field69 := c12_69_of_parts pp69 rows69 rows69_ok (complete_of_ok …) rows69_survData`**.
+- Batches (eventeo, log `gen-d/batchA.log`): runner PID 45681 (`gen-d/batch69c.sh gen-d/orderAB.txt`, started
+  19:11:42 UTC): the rest of batch A (39 files, pieces `tm dirs n12 n3 n6 n7`) then batch B (70 files: `n4` 4 rows
+  per file, `n5` 10 rows per file, one theorem per row and piece). Follower PID 47829 (`gen-d/batchM3_wait.sh`) then
+  compiles `R6Rows69OK_0…9`, `R6Rows69All`, `R6M3` if batch A+B ended with BATCH DONE. Each file: at most ≈ 75 s
+  kernel, stop at first failure. The wait for other builders was cut from 10 to 2 min per file (with four builders and
+  round 8 compiling continuously the 10-min wait made each file take ~12 min).
+- Expected: batch A+B ≈ 7,000 s kernel + waits → end ≈ 22:30–23:30 UTC; M3 files ≈ 15 min after.
+
 ## STATUS 2026-12-23 19:09 UTC (date -u): N5 (a) and the assembly DONE
 
 `row_ok_of_pieces'` (`R6Check69SoundL.lean`): from `PPFacts pp`, `cls.length = pp.length`, `sqOK`, `sq64OK`,
@@ -231,3 +250,25 @@ Generated (eventeo `gen-d/lean/`, copies in `gen/lean/`): `R6Data69` (sq69, sq64
    also export `bm`, `bms`, `sxq`, `sx33`.
 3. Then `row_ok_of_check` = `row_ok_partial` + 1 + 2, and leg 12 (rows file shape, `rows69.map survData =
    survData69`, `Complete`).
+
+## Leg D-AUD: DONE (2026-12-23 19:31 UTC)
+`pkg/MANIFEST-R6.txt` (347 lines; the 222-module closure of `R6M3` in build order with lines, sha256, number of
+`decide +kernel`, measured or estimated kernel time and peak, generators and regeneration commands, kernel budget
+≈ 3.5 h, largest peak 7.9 GB, and the paragraph "what the audit must check that a compile does not");
+`pkg/build-all.sh` updated (R6 list = that closure + `R6CheckD69`; `bash -n` ok; not run).
+
+## Leg D-LINK: DONE (2026-12-23 19:36 UTC)
+`src/R6Link.lean` (imports `F12S.Remaining11`, `R6Base`, `R7Defs`, `R8SDefs`; exit 0, 5.1 s, 6.6 GB). All links are
+definitional (no lemma): `link69 (R) : R6.Field69 := R.c12_69`, `link69' (R) (h : Field69) : Remaining11 :=
+{ R with c12_69 := h }`; `link63`, `link63'` (`c12_63i`), `link67`, `link68` (`R.c12_67 : Field67`,
+`R.c12_68 : Field68`); `link55s`, `link55s'` (`c12_55s`). Axioms: `[propext, Classical.choice, Quot.sound]`.
+`F12S.Remaining11` = eventeo `~/research/f12s-r6/build/F12S/Remaining11.olean` (sha256 f52b5a93…), byte-identical
+to `~/research/f12s-audit10/build/F12S/Remaining11.olean`, built from `~/research/f12s-audit10/F12S/Remaining11.lean`
+whose sha256 0a16a7e2…945b equals `F12S/conj12s/F12S/Remaining11.lean` on ivory.
+
+## Leg D-INT: DONE as drafts (2026-12-23 19:40 UTC)
+`src/R6IntH.lean` = the leg-16 draft `pkg/F12S/Remaining12.lean` under a scratch module name (exit 0, 5.6 s):
+`Remaining12` (19 fields), `remaining11_of_remaining12 R h69`, `remaining12_of_remaining11`, `conj12_of_remaining12 R
+h69`. `src/R6IntM3.lean` (= `pkg/F12S/Remaining12M3.lean` with the import renamed): `conj12_of_remaining12_M3 (R :
+Remaining12) : Niceness.conj12 := conj12_of_remaining12 R F12S.R6.c12_69_M3`; appended to the follower's order
+(`gen-d/lean4/order_M3.txt`), so it compiles right after `R6M3`. README draft extended with the post-M3 wording.

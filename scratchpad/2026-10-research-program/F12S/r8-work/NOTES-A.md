@@ -1,6 +1,38 @@
 # Notes of builder A, round 8 (newest leg first)
 
-## Leg S7 (`R8STest`: T1 `test_sep`): IN PROGRESS (started 18:50 UTC)
+## Leg S9 (`R8SPass`: S5 `stage_extract`, S6 `stage_pass2`): IN PROGRESS (started 19:31 UTC)
+
+## Leg S7 (`R8STest`: T1): DONE (2026-12-23 19:30 UTC) — `test_sep'`, with `hS3` still open (rule 3)
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R8STest.lean` (imports `R8SVanish`, `R6Final`) | 951 | `a1007a7b5fd024b8ec9c33cd9e5b550b3baa4eb33097252b3df19268fdaacb90` | 0 | 42.8 s | 6755 MB |
+| `src/R8SCheckTest.lean` | 6 | `06c67d734cb384fd16eb023583edb8db7405412529248f0318cb9b79ebe40077` | 0 | 5.0 s | 6529 MB |
+
+Axioms of `test_sep'`: `[propext, Classical.choice, Quot.sound]`. Header = the frozen `test_sep` plus
+`(hfM : 2 < f * M55) (hS3 : S3Est w h p c (7 * Qp ^ 2 / M55))` (checked by script). **Open hypothesis:** `hS3`
+(leg S3, builder C): when `R8SRanks` proves `∀ w h p c a, <the conditions S3 needs> → S3Est w h p c a` (or the
+instance at `a = 7·Qp²/M55`), `hS3` is dropped and the final type is the announced one (frozen + `hfM` only).
+`S3Est` (defined in `R8STest`, name in no sketch): for every `Z > 0`, unit `R` mod `Z`, `1/Z ≤ a`: the mixed modes'
+cost `Σ_{l,n ≠ 0} |Û(n)|·|P̂(l)|·min(1/√r(l,n), A·(l²+n²)^{1/4})` is summable and ≤ `2A(CU + 2(b0U·u1U + b1U·uU))
++ U·uU(w,h)·uU(p,c) + (V − U)·uU(w,h)·(b2 + 2·b0U)` (the last three terms of (1), with the series at their finite
+upper values; `A, V, U` = `cA, cV, cU a` as in `Err`). S3's builder may prove it from the generic block estimates
+plus `C ≤ CU`, `b₀ ≤ b0U`, `b₁ ≤ b1U`, `Σ ≤ uU` (the last is `u_le_uU` here).
+
+Proof: `sep_core` (for a given `R` and line `(l₀, n₀)` off the axes: `vanish_prog`, the product of the series of
+`U` and `1 − P` (`fourier_product1`), tent average, the line projection `line2_hasSum` ≥ `w − p`
+(`proj_lower2`, XII15 Lemma E), and per mode Lemma C with the reduced denominator `red_eq_rN`); `exists_R_unit`
+(an `R` with `R·x² ≡ g (mod m)` that is a unit mod `Z = m/gcd(m, q²X)`: the text's "R is odd since N is even",
+for general `m` by shifting `R` by `N`); `small_line` (all small vectors on one line off the axes: `collinear`,
+`axis_not_small`); `mode_split` (each off-line mode ≤ the base `√(M/7)/(fM−1)` part + axis parts `A²√|n|` + the
+mixed part of `S3Est`); witnesses `u = uU w h`, `u₁ = u1U w h`, `v = uU p c`, `v₁ = u1U p c`, `C = CU`, `b₀ = b0U`,
+`b₁ = b1U` (`u_le_uU`, `u1_le_u1U` give the true series below them).
+
+Exported (names in no sketch): `cA cV cU S3Est xc_eq sum_xc_eq sum_sxc_eq u_le_uU u1_le_u1U Pt Pt_abs onemP_hasSum
+Pt_summable fourier_product1 line2_hasSum trap_line_mean proj_lower2 exists_R_unit red_eq_rN axis_not_small
+small_line sep_core axis1_tsum axis1_summable axis2_tsum axis2_summable sqrtT_mono cA_sq axis_cost clip_le_cA
+xc_nonneg uU_nonneg u1U_nonneg yy_nonneg zc_nonneg CU_nonneg b0U_nonneg b1U_nonneg mode_split`.
+
 
 **Proposed change (S7), T1 `test_sep` — false as frozen for small `f`:** the hypotheses allow any `f > 0` (with
 `f·m − 1 ≤ T`, `1 ≤ T`), but `Err`'s second term is `√(M/7)·B/(f·M − 1)`, which is negative when `f·M < 1`; then `Err`

@@ -1,0 +1,20 @@
+# ctx b=3 L=6 D=1 mode=setscan seed=1 mu=2 Wc=14 Ws=8 elems=3768 pairs=8 UNIMOD=1 DFREQ=10 LR=0.05 NULLKIND=2
+set pos=0 S=1 |Delta|=1.731951e-01 avgB=2.8898e-01 avgD=1.1579e-01 |Dsamp|=1.4449e-01 |Dcarry|=2.8705e-02 | null |Delta|=1.270132e-05
+set pos=0 S=2 |Delta|=4.354011e-02 avgB=7.2245e-02 avgD=1.1579e-01 |Dsamp|=7.2245e-02 |Dcarry|=2.8705e-02 | null |Delta|=1.107555e-02
+set pos=0 S=3 |Delta|=1.741096e-01 avgB=6.1408e-01 avgD=4.3997e-01 |Dsamp|=1.4540e-01 |Dcarry|=2.8705e-02 | null |Delta|=1.553371e-02
+set pos=0 S=4 |Delta|=4.354011e-02 avgB=7.2245e-02 avgD=1.1579e-01 |Dsamp|=7.2245e-02 |Dcarry|=2.8705e-02 | null |Delta|=1.816288e-03
+set pos=0 S=5 |Delta|=1.713662e-01 avgB=6.1134e-01 avgD=4.3997e-01 |Dsamp|=1.4266e-01 |Dcarry|=2.8705e-02 | null |Delta|=2.116039e-02
+set pos=0 S=6 |Delta|=2.593609e-01 avgB=1.8061e-01 avgD=4.3997e-01 |Dsamp|=2.8807e-01 |Dcarry|=2.8705e-02 | null |Delta|=1.850582e-02
+set pos=1 S=1 |Delta|=0.000000e+00 avgB=0.0000e+00 avgD=0.0000e+00 |Dsamp|=0.0000e+00 |Dcarry|=0.0000e+00 | null |Delta|=0.000000e+00
+set pos=1 S=2 |Delta|=0.000000e+00 avgB=0.0000e+00 avgD=0.0000e+00 |Dsamp|=0.0000e+00 |Dcarry|=0.0000e+00 | null |Delta|=0.000000e+00
+set pos=1 S=3 |Delta|=4.874483e-03 avgB=1.9364e-01 avgD=1.9852e-01 |Dsamp|=1.4454e-02 |Dcarry|=9.5796e-03 | null |Delta|=1.216504e-03
+set pos=1 S=4 |Delta|=0.000000e+00 avgB=0.0000e+00 avgD=0.0000e+00 |Dsamp|=0.0000e+00 |Dcarry|=0.0000e+00 | null |Delta|=0.000000e+00
+set pos=1 S=5 |Delta|=8.303838e-03 avgB=1.9021e-01 avgD=1.9852e-01 |Dsamp|=1.7883e-02 |Dcarry|=9.5796e-03 | null |Delta|=2.130999e-03
+set pos=1 S=6 |Delta|=5.331730e-03 avgB=1.9319e-01 avgD=1.9852e-01 |Dsamp|=1.4911e-02 |Dcarry|=9.5796e-03 | null |Delta|=5.103106e-03
+set pos=13 S=1 |Delta|=3.507605e-02 avgB=8.7334e-02 avgD=1.2241e-01 |Dsamp|=3.5076e-02 |Dcarry|=4.7800e-11 | null |Delta|=6.955339e-03
+set pos=13 S=2 |Delta|=5.020058e-02 avgB=1.7261e-01 avgD=1.2241e-01 |Dsamp|=5.0201e-02 |Dcarry|=4.7800e-11 | null |Delta|=1.846673e-03
+set pos=13 S=3 |Delta|=1.224128e-03 avgB=4.3667e-01 avgD=4.3545e-01 |Dsamp|=1.2241e-03 |Dcarry|=4.2489e-10 | null |Delta|=4.239449e-04
+set pos=13 S=4 |Delta|=3.525984e-03 avgB=1.1888e-01 avgD=1.2241e-01 |Dsamp|=3.5260e-03 |Dcarry|=4.7800e-11 | null |Delta|=1.046490e-03
+set pos=13 S=5 |Delta|=4.404336e-02 avgB=3.9140e-01 avgD=4.3545e-01 |Dsamp|=4.4043e-02 |Dcarry|=4.2489e-10 | null |Delta|=7.692196e-03
+set pos=13 S=6 |Delta|=5.472207e-02 avgB=4.9017e-01 avgD=4.3545e-01 |Dsamp|=5.4722e-02 |Dcarry|=4.2489e-10 | null |Delta|=6.825408e-03
+SETBEST pos=0 S=6 b=3 L=6 D=1 |Delta|=2.593609e-01 avgB=1.8061e-01 avgD=4.3997e-01 |Dsamp|=2.8807e-01 |Dcarry|=2.8705e-02 maxpt=3.7365e-01 elems=3768 pairs=8

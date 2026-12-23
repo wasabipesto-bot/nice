@@ -308,10 +308,20 @@ its scripts).
 - [P/J] **Attacks on the comparison (CT_K) behind H1 (EX.15; nearest earlier items: EX.14 and the moment route of
   `EX/Q-CUBES-TWOSIDED.md`).** Every route stops at (CT_K) or something stronger: (a) the carry route at (CT♮_K), which is (CT_K)
   without its carry part (a measure bound on carries gives only 2b^(−m₀)); (b) hybrids at a single-digit decorrelation stronger
-  than (CT^B_K); (c) the transfer operator at a restatement of (CT♮_K). Route (d) shows that a proof must use, in the report's
-  judgement, the identity of the four corner functions, which no tool in our record uses (N5 proves only that an
-  independent-corner proof yields an f_J-weighted single-copy bound), and more about the square weight than |w| ≤ 1 (N4), and it
-  must use the per-digit factorisation (blocks shorter than L, N3) (`EX/Q-CT.md` §6.6).
+  than (CT^B_K); (c) the transfer operator at a restatement of (CT♮_K). Route (d) shows that a proof must use more about the
+  square weight than |w| ≤ 1 (N4) and the per-digit factorisation (blocks shorter than L, N3). On the four corners (EX.16's referee):
+  "Every proof of (Δ-H1_K) proves an unweighted single-copy bound |E_(I_b) 𝔉(X³(n))| ≤ e^(−Kb)/(2b) for unimodular
+  cube-window digit products with a flat block (Lemma P), and a proof of the four-independent-corner version (CT⁴_K), such as the
+  moment route through (SB_dig), would prove an f_J-weighted one at e^(−4Kb); so the identity of the four corners is not needed to
+  avoid a single-copy problem, and what it could buy is only precision (the exponent), which we judge not to change the kind of
+  problem." (`EX/Q-CT.md` §6.6).
+- [P/J] **Positivity and resampling for (Δ-H1_K) (EX.16; nearest earlier items: EX.15's dead ends).** With identical corners the
+  twice-differenced average is exactly a sum of squares, so (Δ-H1_K) is an upper bound on a mean square; positivity gives only the
+  lower bound and convexity (the form of the resampled function is at most the resampled form), the opposite of the needed
+  comparison of the true fibre with the fibre average, which fails for positive forms with an arbitrary weight (Proposition 2, an
+  instance outside the class of (Δ-H1_K)) and has both signs in exact in-class examples at b = 3. The 16-term splitting returns the
+  same bound for g = f − Pf, a wider class (Lemma T). What remains is an arithmetic upper bound: cancellation along the cubic
+  progressions, the Weyl-sum problem where Theorem L stops (a judgement) (`EX/Q-CORNERS.md` §5).
 
 ## 4. Conjecture 10: routes left behind on the way to the proof
 

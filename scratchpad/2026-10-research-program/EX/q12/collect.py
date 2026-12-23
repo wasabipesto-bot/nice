@@ -14,7 +14,7 @@ def find(name):
     return None
 
 
-def advbest(fn):
+def advbest1(fn):
     if not fn:
         return None
     for line in open(fn):
@@ -24,10 +24,25 @@ def advbest(fn):
     return None
 
 
+def advbest(fn):
+    """best of adv_X.out and, if present, adv_XR.out (the extra random-start runs of m4c.sh, seed 2)"""
+    a = advbest1(fn)
+    if fn and fn.endswith('.out'):
+        b = advbest1(find(os.path.basename(fn)[:-4] + 'R.out'))
+        if b and (not a or b[0] > a[0]):
+            return b
+    return a
+
+
 def restarts(fn):
+    """restart values of adv_X.out, then those of adv_XR.out (random starts) appended"""
     if not fn:
         return []
-    return [float(re.search(r'\|Delta\|=' + num, l).group(1)) for l in open(fn) if l.startswith('adv restart')]
+    out = [float(re.search(r'\|Delta\|=' + num, l).group(1)) for l in open(fn) if l.startswith('adv restart')]
+    f2 = find(os.path.basename(fn)[:-4] + 'R.out')
+    if f2:
+        out += [float(re.search(r'\|Delta\|=' + num, l).group(1)) for l in open(f2) if l.startswith('adv restart')]
+    return out
 
 
 def cyl(fn):
@@ -121,16 +136,19 @@ def worst(c):
 
 import math
 print()
-print('| cell | worst real |Delta| | attained by | null-2 adversary | worst/null2 | worst/b^(-m/3), m = min(mu, 3L-l3) |')
+print('| cell | worst real |Delta| | attained by | null optimum (null 2; null 1 in brackets where null 2 did not run) | worst/null | worst/b^(-m/3), m = min(mu, 3L-l3) |')
 print('|---|---|---|---|---|---|')
 series = {}
 for c in sorted(cells, key=key):
-    w = worst(c); n2 = advbest(find(f'adv_{c}_null2.out'))
+    w = worst(c); n2 = advbest(find(f'adv_{c}_null2.out')); n1 = advbest(find(f'adv_{c}_null.out'))
     b, L, D = map(int, re.findall(r'\d+', c))
     if w:
         series.setdefault((b, D), []).append((L, w[0], n2[0] if n2 else None, cyl(find(f'cyl_{c}.out'))))
         m = max(min(L - D - 3, L - 4 * D), 0); ref = b ** (-m / 3)
-        print(f"| {c} | {w[0]:.4f} | {w[1]} | {n2[0]:.4f} | {w[0] / n2[0]:.2f} | {w[0] / ref:.2f} |" if n2 else f"| {c} | {w[0]:.4f} | {w[1]} | – | – | {w[0] / ref:.2f} |")
+        nn = n2[0] if n2 else (n1[0] if n1 else None)
+        ns = f'{n2[0]:.4f}' if n2 else (f'({n1[0]:.4f})' if n1 else '–')
+        rs = f'{w[0] / nn:.2f}' if nn else '–'
+        print(f"| {c} | {w[0]:.4f} | {w[1]} | {ns} | {rs} | {w[0] / ref:.2f} |")
 
 
 def fit(pts):

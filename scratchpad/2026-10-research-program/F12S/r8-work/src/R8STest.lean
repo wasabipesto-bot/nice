@@ -654,6 +654,98 @@ lemma clip_le_cA {Z : ℕ} (hZ : 0 < Z) {a : ℝ} (ha : 1 / (Z : ℝ) ≤ a) (ij
   exact Real.rpow_le_rpow (by positivity) (by rw [← one_div]; exact ha) (by norm_num)
 
 
+
+/-! ## Pointwise and nonnegativity lemmas for the assembly -/
+
+lemma xc_nonneg (a h : ℝ) (hh : 0 < h) (n : ℕ) : 0 ≤ xc a h n := by unfold xc; positivity
+
+lemma uU_nonneg (a h : ℝ) (hh : 0 < h) : 0 ≤ uU a h := by
+  unfold uU
+  exact add_nonneg (sum_nonneg (fun n _ => mul_nonneg (by norm_num) (xc_nonneg a h hh _))) (by positivity)
+
+lemma u1U_nonneg (a h : ℝ) (hh : 0 < h) : 0 ≤ u1U a h := by
+  unfold u1U
+  exact add_nonneg (sum_nonneg (fun n _ => mul_nonneg (by positivity) (xc_nonneg a h hh _))) (by positivity)
+
+lemma yy_nonneg (p c : ℝ) (hc : 0 < c) (i : ℕ) : 0 ≤ yy p c i := by
+  unfold yy; split_ifs
+  · exact le_refl 0
+  · exact xc_nonneg p c hc i
+  · positivity
+
+lemma zc_nonneg (p c : ℝ) (hc : 0 < c) (n : ℕ) : 0 ≤ zc p c n := by
+  unfold zc
+  refine le_trans ?_ (Finset.le_sup' _ (Finset.mem_range.mpr (by norm_num : 0 < 26)))
+  exact mul_nonneg (Real.rpow_nonneg (by positivity) _) (yy_nonneg p c hc 0)
+
+lemma CU_nonneg (w h p c : ℝ) (hh : 0 < h) (hc : 0 < c) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : 0 ≤ CU w h p c := by
+  unfold CU
+  apply add_nonneg
+  · exact mul_nonneg (by norm_num) (sum_nonneg (fun n _ => mul_nonneg (xc_nonneg w h hh _) (zc_nonneg p c hc _)))
+  · exact mul_nonneg (mul_nonneg (by positivity) (le_min hp0 (by linarith))) (by positivity)
+
+lemma b0U_nonneg (p c : ℝ) (hc : 0 < c) : 0 ≤ b0U p c := by
+  unfold b0U
+  refine add_nonneg (sum_nonneg (fun b _ => ?_)) (by positivity)
+  exact le_trans (xc_nonneg p c hc _) (Finset.le_sup' (fun l => xc p c (40 + 80 * b + l + 1))
+    (Finset.mem_range.mpr (by norm_num : 0 < 80)))
+
+lemma b1U_nonneg (p c : ℝ) (hc : 0 < c) : 0 ≤ b1U p c := by
+  unfold b1U
+  refine add_nonneg (sum_nonneg (fun b _ => ?_)) (by positivity)
+  exact le_trans (mul_nonneg (Real.sqrt_nonneg _) (xc_nonneg p c hc _))
+    (Finset.le_sup' (fun l => Real.sqrt ((40 + 80 * b + l + 1 : ℕ) : ℝ) * xc p c (40 + 80 * b + l + 1))
+      (Finset.mem_range.mpr (by norm_num : 0 < 80)))
+
+/-- the cost of one off-line mode, split into the four parts of (1) -/
+lemma mode_split {Z : ℕ} (hZ0 : 0 < Z) {R : ℤ} (hRc : IsCoprime R (Z : ℤ)) {a : ℝ} (hZa : 1 / (Z : ℝ) ≤ a)
+    {w h p c : ℝ} (hw0 : 0 ≤ w) (hp1 : p ≤ 1) {T : ℕ} (hT : 1 ≤ T) {S7 : ℝ}
+    (hsq : ∀ r : ℕ, r ≤ Z → Real.sqrt r / T ≤ S7)
+    (ij : ℤ × ℤ) (hoff : alpha Z R ij ≤ clip Z ij) (hax : ij ≠ 0) :
+    |Pt p c ij.1| * |coef w h ij.2| * Lumen.Fejer.rho T (rN Z R ij.1 ij.2) ≤
+      |Pt p c ij.1| * |coef w h ij.2| * S7 +
+      (if ij.1 = 0 then (1 - p) * (|coef w h ij.2| * (cA a ^ 2 * Real.sqrt |(ij.2 : ℝ)|)) else 0) +
+      (if ij.2 = 0 then w * (|coef p c ij.1| * (cA a ^ 2 * Real.sqrt |(ij.1 : ℝ)|)) else 0) +
+      (if ij.1 ≠ 0 ∧ ij.2 ≠ 0 then |coef w h ij.2| * |coef p c ij.1| *
+        min (1 / Real.sqrt (rN Z R ij.1 ij.2)) (cA a * ((ij.1 : ℝ) ^ 2 + (ij.2 : ℝ) ^ 2) ^ ((1 : ℝ) / 4)) else 0) := by
+  set r := rN Z R ij.1 ij.2 with hr
+  have hr0 : 0 < r := rN_pos hZ0 R ij.1 ij.2
+  have hrho := Lumen.Fejer.rho_le T r hT hr0
+  have hS := hsq r (rN_le (Z := Z) R ij.1 ij.2)
+  have hw8 : 0 ≤ |Pt p c ij.1| * |coef w h ij.2| := by positivity
+  have hmain := mul_le_mul_of_nonneg_left (hrho.trans (add_le_add le_rfl hS)) hw8
+  rw [mul_add] at hmain
+  have hp' : 0 ≤ 1 - p := by linarith
+  have hcA : 0 ≤ cA a := Real.rpow_nonneg (le_trans (by positivity) hZa) _
+  by_cases h1 : ij.1 = 0
+  · have h2 : ij.2 ≠ 0 := by intro h2; exact hax (Prod.ext h1 h2)
+    rw [if_pos h1, if_neg h2, if_neg (by tauto)]
+    have hc' := (axis_cost hZ0 hRc hZa h2).1
+    rw [← h1] at hc'
+    rw [Pt_abs p c hp1, if_pos h1] at hmain ⊢
+    have := mul_le_mul_of_nonneg_left hc' (mul_nonneg hp' (abs_nonneg (coef w h ij.2)))
+    have e : (1 - p) * |coef w h ij.2| * (1 / Real.sqrt r) = (1 - p) * |coef w h ij.2| *
+        (1 / Real.sqrt (rN Z R ij.1 ij.2)) := rfl
+    nlinarith
+  · by_cases h2 : ij.2 = 0
+    · rw [if_neg h1, if_pos h2, if_neg (by tauto)]
+      have hc' := (axis_cost hZ0 hRc hZa h1).2
+      rw [← h2] at hc'
+      rw [Pt_abs p c hp1, if_neg h1] at hmain
+      have hcw : |coef w h ij.2| = w := by
+        have : coef w h ij.2 = w := by rw [h2]; simp [coef]
+        rw [this, abs_of_nonneg hw0]
+      rw [hcw] at hmain
+      rw [Pt_abs p c hp1, if_neg h1, hcw]
+      have := mul_le_mul_of_nonneg_left hc' (mul_nonneg (abs_nonneg (coef p c ij.1)) hw0)
+      nlinarith
+    · rw [if_neg h1, if_neg h2, if_pos (And.intro h1 h2)]
+      have hal : 1 / Real.sqrt r ≤ cA a * ((ij.1 : ℝ) ^ 2 + (ij.2 : ℝ) ^ 2) ^ ((1 : ℝ) / 4) :=
+        hoff.trans (clip_le_cA hZ0 hZa ij)
+      rw [min_eq_left hal]
+      rw [Pt_abs p c hp1, if_neg h1] at hmain ⊢
+      nlinarith
+
 /-! ## T1 -/
 
 /-- T1 `test_sep` (heavy-seven §2, divisor-ranks §1 (1)), as `test_sep'`: the frozen statement plus `2 < f·M55`
@@ -766,6 +858,11 @@ theorem test_sep' {m x E : ℕ} {ε A : ℤ} (hm : 9000000000000 ≤ m) (hx1 : 1
   have sK2 : Summable K2 := axis1_summable sf2
   have sK3 : Summable K3 := axis2_summable sf3
   -- pointwise
+  have hsq7 : ∀ r : ℕ, r ≤ Z → Real.sqrt r / T ≤ S7 := by
+    intro r hr
+    have h1 : Real.sqrt r ≤ Real.sqrt (m / 7) := Real.sqrt_le_sqrt (le_trans (by exact_mod_cast hr) hZle)
+    have hTp : (0 : ℝ) < T := by exact_mod_cast hT
+    exact (div_le_div_of_nonneg_right h1 hTp.le).trans (sqrtT_mono hmR hfM hfT)
   have hpt : ∀ ij : ℤ × ℤ, ‖G ij‖ ≤ K1 ij + K2 ij + K3 ij + K4 ij := by
     intro ij
     refine (hGb ij).trans ?_
@@ -779,52 +876,8 @@ theorem test_sep' {m x E : ℕ} {ε A : ℤ} (hm : 9000000000000 ≤ m) (hx1 : 1
     split_ifs with hl
     · linarith
     rw [red_eq_rN m hm0 q X R ij.1 ij.2]
-    rw [← hZdef, ← hedef] at *
-    set r := rN Z R ij.1 ij.2 with hr
-    have hr0 : 0 < r := rN_pos hZ0 R ij.1 ij.2
-    have hrho := Lumen.Fejer.rho_le T r hT hr0
-    have hsq : Real.sqrt r / T ≤ S7 := by
-      have h1 : Real.sqrt r ≤ Real.sqrt (m / 7) := Real.sqrt_le_sqrt
-        (le_trans (by exact_mod_cast rN_le (Z := Z) R ij.1 ij.2) hZle)
-      have hTp : (0 : ℝ) < T := by exact_mod_cast hT
-      exact (div_le_div_of_nonneg_right h1 hTp.le).trans (sqrtT_mono hmR hfM hfT)
-    have hw8 : 0 ≤ |Pt p c ij.1| * |coef w h ij.2| := by positivity
-    have hmain : |Pt p c ij.1| * |coef w h ij.2| * Lumen.Fejer.rho T r ≤
-        |Pt p c ij.1| * |coef w h ij.2| * (1 / Real.sqrt r) + K1 ij := by
-      have := mul_le_mul_of_nonneg_left (hrho.trans (add_le_add le_rfl hsq)) hw8
-      simp only [hK1]; linarith
-    have hfirst : |Pt p c ij.1| * |coef w h ij.2| * (1 / Real.sqrt r) ≤ K2 ij + K3 ij + K4 ij := by
-      by_cases h1 : ij.1 = 0
-      · have h2 : ij.2 ≠ 0 := by intro h2; apply hl; rw [h1, h2]; ring
-        have hK2' : K2 ij = f2 ij.2 := by simp only [hK2, if_pos h1]
-        rw [hK2']
-        have hc' := (axis_cost hZ0 hRc hZa h2).1
-        rw [show r = rN Z R 0 ij.2 by rw [hr, h1]] at *
-        rw [Pt_abs p c (by linarith), if_pos h1]
-        simp only [hf2]
-        have := mul_le_mul_of_nonneg_left hc' (mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - p) (abs_nonneg (coef w h ij.2)))
-        nlinarith
-      · by_cases h2 : ij.2 = 0
-        · have hK3' : K3 ij = f3 ij.1 := by simp only [hK3, if_pos h2]
-          rw [hK3']
-          have hc' := (axis_cost hZ0 hRc hZa h1).2
-          rw [show r = rN Z R ij.1 0 by rw [hr, h2]] at *
-          rw [Pt_abs p c (by linarith), if_neg h1, h2]
-          have hcw : |coef w h 0| = w := by
-            have : coef w h 0 = w := by simp [coef]
-            rw [this, abs_of_nonneg hw0]
-          rw [hcw]
-          simp only [hf3]
-          have := mul_le_mul_of_nonneg_left hc' (mul_nonneg (abs_nonneg (coef p c ij.1)) hw0)
-          nlinarith
-        · have hK4' : K4 ij = |coef w h ij.2| * |coef p c ij.1| *
-              min (1 / Real.sqrt r) (cA a * ((ij.1 : ℝ) ^ 2 + (ij.2 : ℝ) ^ 2) ^ ((1 : ℝ) / 4)) := by
-            simp only [hK4, if_pos (And.intro h1 h2)]
-          have hal : 1 / Real.sqrt r ≤ cA a * ((ij.1 : ℝ) ^ 2 + (ij.2 : ℝ) ^ 2) ^ ((1 : ℝ) / 4) :=
-            (hoff ij hl).trans (clip_le_cA hZ0 hZa ij)
-          rw [hK4', min_eq_left hal, Pt_abs p c (by linarith), if_neg h1]
-          linarith
-    linarith
+    have hax : ij ≠ 0 := by rintro rfl; apply hl; simp
+    exact mode_split hZ0 hRc hZa hw0 (by linarith) hT hsq7 ij (hoff ij hl) hax
   -- the sums
   have hre := re_le_of_hasSum hGs (((sK1.add sK2).add sK3).add sK4) hpt
   rw [Complex.ofReal_re] at hre
@@ -877,47 +930,9 @@ theorem test_sep' {m x E : ℕ} {ε A : ℤ} (hm : 9000000000000 ≤ m) (hx1 : 1
     rw [e, hsq_eq (coef p c) (sqrt_coef_summable hc)]
     apply mul_le_mul_of_nonneg_left _ hw0
     exact mul_le_mul_of_nonneg_left (u1_le_u1U hc) (by positivity)
-  -- witnesses
-  have huU0 : ∀ a' h' : ℝ, 0 < h' → 0 ≤ uU a' h' := by
-    intro a' h' hh'
-    unfold uU
-    apply add_nonneg (sum_nonneg (fun n _ => by unfold xc; positivity)) (by positivity)
-  have hu1U0 : ∀ a' h' : ℝ, 0 < h' → 0 ≤ u1U a' h' := by
-    intro a' h' hh'
-    unfold u1U
-    apply add_nonneg (sum_nonneg (fun n _ => by unfold xc; positivity)) (by positivity)
-  have hxc0 : ∀ a' h' : ℝ, 0 < h' → ∀ n, 0 ≤ xc a' h' n := fun a' h' hh' n => by unfold xc; positivity
-  have hyy0 : ∀ i, 0 ≤ yy p c i := by
-    intro i; unfold yy; split_ifs
-    · exact le_refl 0
-    · exact hxc0 p c hc i
-    · positivity
-  have hCU0 : 0 ≤ CU w h p c := by
-    unfold CU
-    apply add_nonneg
-    · apply mul_nonneg (by norm_num)
-      apply sum_nonneg; intro n _
-      apply mul_nonneg (hxc0 w h hh _)
-      unfold zc
-      exact le_trans (mul_nonneg (Real.rpow_nonneg (by positivity) _) (hyy0 0))
-        (Finset.le_sup' (fun i => (((i : ℝ) ^ 2 + ((n + 1 : ℕ) : ℝ) ^ 2)) ^ ((1 : ℝ) / 4) * yy p c i)
-          (Finset.mem_range.mpr (by norm_num)))
-    · apply mul_nonneg (mul_nonneg (by positivity) (le_min hp0 (by linarith))) (by positivity)
-  have hb0U0 : 0 ≤ b0U p c := by
-    unfold b0U
-    apply add_nonneg _ (by positivity)
-    apply sum_nonneg; intro b _
-    exact le_trans (hxc0 p c hc _) (Finset.le_sup' (fun l => xc p c (40 + 80 * b + l + 1))
-      (Finset.mem_range.mpr (by norm_num : 0 < 80)))
-  have hb1U0 : 0 ≤ b1U p c := by
-    unfold b1U
-    apply add_nonneg _ (by positivity)
-    apply sum_nonneg; intro b _
-    exact le_trans (mul_nonneg (Real.sqrt_nonneg _) (hxc0 p c hc _))
-      (Finset.le_sup' (fun l => Real.sqrt ((40 + 80 * b + l + 1 : ℕ) : ℝ) * xc p c (40 + 80 * b + l + 1))
-        (Finset.mem_range.mpr (by norm_num : 0 < 80)))
-  refine ⟨uU w h, u1U w h, uU p c, u1U p c, CU w h p c, b0U p c, b1U p c, huU0 w h hh, hu1U0 w h hh,
-    huU0 p c hc, hu1U0 p c hc, hCU0, hb0U0, hb1U0, le_rfl, le_rfl, le_rfl, le_rfl, le_rfl, le_rfl, le_rfl, ?_⟩
+  refine ⟨uU w h, u1U w h, uU p c, u1U p c, CU w h p c, b0U p c, b1U p c, uU_nonneg w h hh, u1U_nonneg w h hh,
+    uU_nonneg p c hc, u1U_nonneg p c hc, CU_nonneg w h p c hh hc hp0 (by linarith), b0U_nonneg p c hc,
+    b1U_nonneg p c hc, le_rfl, le_rfl, le_rfl, le_rfl, le_rfl, le_rfl, le_rfl, ?_⟩
   have hfinal : w - p ≤ cA a ^ 2 * (u1U w h * (1 - p) + u1U p c * w) +
       Real.sqrt (M55 / 7) * ((w + uU w h) * (1 - p + uU p c)) / (f * M55 - 1) +
       (2 * cA a * (CU w h p c + 2 * (b0U p c * u1U w h + b1U p c * uU w h)) + cU a * uU w h * uU p c +
@@ -925,10 +940,12 @@ theorem test_sep' {m x E : ℕ} {ε A : ℤ} (hm : 9000000000000 ≤ m) (hx1 : 1
     have e1 : (1 - p + uU p c) * (w + uU w h) * S7 =
         Real.sqrt (M55 / 7) * ((w + uU w h) * (1 - p + uU p c)) / (f * M55 - 1) := by
       rw [hS7]; ring
-    nlinarith [hK1b, hK2b, hK3b, hK4le, hre, hI]
+    linarith only [hK1b, hK2b, hK3b, hK4le, hre, hI, e1]
+  clear_value a
+  subst hadef
   simp only [Err, Nat.cast_ofNat]
-  unfold cA cV cU at hfinal
-  rw [hadef] at hfinal
-  linarith [hfinal]
+  unfold cU at hfinal
+  unfold cV cA at hfinal
+  linarith only [hfinal]
 
 end F12S.R8.S
