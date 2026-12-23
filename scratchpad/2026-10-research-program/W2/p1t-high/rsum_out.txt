@@ -1,0 +1,11 @@
+b=14 q=7 i=4: R_i nodes 684, sum over R_i of (b-2i-ch) = 2676, failing in R_i 6; at r0*: nodes 124, sum 492
+b=14 q=7 i=6: R_i nodes 632, sum over R_i of (b-2i-ch) = 1136, failing in R_i 0; at r0*: nodes 120, sum 240
+b=22 q=11 i=4: R_i nodes 10632, sum over R_i of (b-2i-ch) = 60200, failing in R_i 292; at r0*: nodes 864, sum 4976
+b=22 q=11 i=6: R_i nodes 268856, sum over R_i of (b-2i-ch) = 1589408, failing in R_i 2016; at r0*: nodes 22128, sum 130336
+b=22 q=11 i=8: R_i nodes 1408800, sum over R_i of (b-2i-ch) = 6528800, failing in R_i 3552; at r0*: nodes 114800, sum 532096
+b=22 q=11 i=10: R_i nodes 525984, sum over R_i of (b-2i-ch) = 1006528, failing in R_i 384; at r0*: nodes 45600, sum 87104
+b=26 q=13 i=4: R_i nodes 30708, sum over R_i of (b-2i-ch) = 191800, failing in R_i 524; at r0*: nodes 3024, sum 18824
+b=26 q=13 i=6: R_i nodes 1643232, sum over R_i of (b-2i-ch) = 11518192, failing in R_i 11880; at r0*: nodes 145096, sum 1018144
+b=26 q=13 i=8: R_i nodes 29091776, sum over R_i of (b-2i-ch) = 190200960, failing in R_i 89072; at r0*: nodes 2578240, sum 16882816
+b=26 q=13 i=10: R_i nodes 108442592, sum over R_i of (b-2i-ch) = 525622272, failing in R_i 180384; at r0*: nodes 9508192, sum 46065728
+b=26 q=13 i=12: R_i nodes 28894656, sum over R_i of (b-2i-ch) = 55569024, failing in R_i 22912; at r0*: nodes 2526272, sum 4860032

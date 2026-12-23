@@ -323,6 +323,12 @@ its scripts).
   same bound for g = f − Pf, a wider class (Lemma T). What remains is an arithmetic upper bound: cancellation along the cubic
   progressions, the Weyl-sum problem where Theorem L stops (a judgement) (`EX/Q-CORNERS.md` §5).
 
+- [P/J] **Unimodular numerical searches for (CT) (EX.17; nearest earlier item: the edge cases of EX.14's numerical search).**
+  Unimodular-valued numerical searches for (CT) cannot see positions where the four corners' digits agree: there a unimodular factor
+  enters only as |φ|² and cancels identically (at b = 3, μ ≥ 1 this is the bottom window position for every element). Such searches
+  therefore underestimate the edge discrepancies, which are reached only by indicators or densities. This matters for small-base
+  numerics, not for the chain, which needs only unimodular factors (`EX/Q-CT-ADVERSARY.md` §6a).
+
 ## 4. Conjecture 10: routes left behind on the way to the proof
 
 - **Controlling every digit position by Weyl sums directly.** [J] It handles every position except a band of

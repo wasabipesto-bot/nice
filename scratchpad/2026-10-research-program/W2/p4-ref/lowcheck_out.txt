@@ -1,0 +1,191 @@
+== low.out
+primes: max over b, e, t of b*max_w pi = (3.0, 'b=97', 'e=3', 't=0')
+== lowc.out
+b=4 e=2 t=0 Z_e(b)=2 bound(iv)=8.0 OK
+b=4 e=2 t=1 b*pi=2.0000 (ii)=4.0000 G=3.000 (iii)G-bound=18.0 OK
+b=4 e=2 t=2 b*pi=1.5000 (ii)=4.0000 G=3.000 (iii)G-bound=18.0 OK
+b=4 e=2 t=3 b*pi=1.2500 (ii)=2.2500 G=5.000 (iii)G-bound=36.0 OK
+b=4 e=3 t=0 Z_e(b)=2 bound(iv)=15.1 OK
+b=4 e=3 t=1 b*pi=1.5000 (ii)=3.5000 G=2.500 (iii)G-bound=18.0 OK
+b=4 e=3 t=2 b*pi=1.7500 (ii)=3.5000 G=2.500 (iii)G-bound=18.0 OK
+b=4 e=3 t=3 b*pi=1.2500 (ii)=2.3750 G=5.500 (iii)G-bound=36.0 OK
+b=6 e=2 t=0 Z_e(b)=2 bound(iv)=39.2 OK
+b=6 e=2 t=1 b*pi=2.3333 (ii)=4.3333 G=3.333 (iii)G-bound=66.1 OK
+b=6 e=2 t=2 b*pi=1.6111 (ii)=4.3333 G=3.333 (iii)G-bound=66.1 OK
+b=6 e=2 t=3 b*pi=1.3704 (ii)=2.1667 G=7.000 (iii)G-bound=162.0 OK
+b=6 e=3 t=0 Z_e(b)=1 bound(iv)=118.9 OK
+b=6 e=3 t=1 b*pi=1.5000 (ii)=5.5000 G=4.500 (iii)G-bound=66.1 OK
+b=6 e=3 t=2 b*pi=1.9167 (ii)=5.5000 G=4.500 (iii)G-bound=66.1 OK
+b=6 e=3 t=3 b*pi=1.0000 (ii)=3.0833 G=12.500 (iii)G-bound=162.0 OK
+b=8 e=2 t=0 Z_e(b)=4 bound(iv)=11.3 OK
+b=8 e=2 t=1 b*pi=2.5000 (ii)=5.0000 G=4.000 (iii)G-bound=25.5 OK
+b=8 e=2 t=2 b*pi=1.2500 (ii)=5.0000 G=4.000 (iii)G-bound=25.5 OK
+b=8 e=2 t=3 b*pi=1.1875 (ii)=1.8750 G=7.000 (iii)G-bound=72.0 OK
+b=8 e=3 t=0 Z_e(b)=4 bound(iv)=24.0 OK
+b=8 e=3 t=1 b*pi=2.5000 (ii)=4.5000 G=3.500 (iii)G-bound=25.5 OK
+b=8 e=3 t=2 b*pi=1.7500 (ii)=4.5000 G=3.500 (iii)G-bound=25.5 OK
+b=8 e=3 t=3 b*pi=1.3750 (ii)=2.4375 G=11.500 (iii)G-bound=72.0 OK
+b=9 e=2 t=0 Z_e(b)=3 bound(iv)=12.0 OK
+b=9 e=2 t=1 b*pi=1.6667 (ii)=3.3333 G=2.333 (iii)G-bound=27.0 OK
+b=9 e=2 t=2 b*pi=1.2222 (ii)=3.3333 G=2.333 (iii)G-bound=27.0 OK
+b=9 e=2 t=3 b*pi=1.0741 (ii)=1.4074 G=3.667 (iii)G-bound=81.0 OK
+b=9 e=3 t=0 Z_e(b)=3 bound(iv)=26.0 OK
+b=9 e=3 t=1 b*pi=1.6667 (ii)=6.0000 G=5.000 (iii)G-bound=27.0 OK
+b=9 e=3 t=2 b*pi=2.0000 (ii)=6.0000 G=5.000 (iii)G-bound=27.0 OK
+b=9 e=3 t=3 b*pi=1.2222 (ii)=2.8889 G=17.000 (iii)G-bound=81.0 OK
+b=12 e=2 t=0 Z_e(b)=4 bound(iv)=55.4 OK
+b=12 e=2 t=1 b*pi=3.3333 (ii)=6.0000 G=5.000 (iii)G-bound=93.5 OK
+b=12 e=2 t=2 b*pi=1.5278 (ii)=6.0000 G=5.000 (iii)G-bound=93.5 OK
+b=12 e=2 t=3 b*pi=1.2338 (ii)=1.9722 G=11.667 (iii)G-bound=324.0 OK
+b=12 e=3 t=0 Z_e(b)=2 bound(iv)=188.7 OK
+b=12 e=3 t=1 b*pi=2.5000 (ii)=8.5000 G=7.500 (iii)G-bound=93.5 OK
+b=12 e=3 t=2 b*pi=2.0208 (ii)=8.5000 G=7.500 (iii)G-bound=93.5 OK
+b=12 e=3 t=3 b*pi=1.0556 (ii)=3.2917 G=27.500 (iii)G-bound=324.0 OK
+b=16 e=2 t=0 Z_e(b)=4 bound(iv)=16.0 OK
+b=16 e=2 t=1 b*pi=2.0000 (ii)=6.0000 G=5.000 (iii)G-bound=36.0 OK
+b=16 e=2 t=2 b*pi=1.2500 (ii)=6.0000 G=5.000 (iii)G-bound=36.0 OK
+b=16 e=2 t=3 b*pi=1.0625 (ii)=1.5625 G=9.000 (iii)G-bound=144.0 OK
+b=16 e=3 t=0 Z_e(b)=4 bound(iv)=38.1 OK
+b=16 e=3 t=1 b*pi=2.7500 (ii)=6.5000 G=5.500 (iii)G-bound=36.0 OK
+b=16 e=3 t=2 b*pi=1.8750 (ii)=6.5000 G=5.500 (iii)G-bound=36.0 OK
+b=16 e=3 t=3 b*pi=1.1875 (ii)=2.4688 G=23.500 (iii)G-bound=144.0 OK
+b=18 e=2 t=0 Z_e(b)=3 bound(iv)=67.9 OK
+b=18 e=2 t=1 b*pi=2.5556 (ii)=5.6667 G=4.667 (iii)G-bound=114.6 OK
+b=18 e=2 t=2 b*pi=1.3272 (ii)=5.6667 G=4.667 (iii)G-bound=114.6 OK
+b=18 e=2 t=3 b*pi=1.1104 (ii)=1.6111 G=11.000 (iii)G-bound=486.0 OK
+b=18 e=3 t=0 Z_e(b)=3 bound(iv)=247.3 OK
+b=18 e=3 t=1 b*pi=1.6667 (ii)=8.5000 G=7.500 (iii)G-bound=114.6 OK
+b=18 e=3 t=2 b*pi=2.0833 (ii)=8.5000 G=7.500 (iii)G-bound=114.6 OK
+b=18 e=3 t=3 b*pi=1.0972 (ii)=3.3611 G=42.500 (iii)G-bound=486.0 OK
+b=25 e=2 t=0 Z_e(b)=5 bound(iv)=20.0 OK
+b=25 e=2 t=1 b*pi=1.8000 (ii)=3.6000 G=2.600 (iii)G-bound=45.0 OK
+b=25 e=2 t=2 b*pi=1.1600 (ii)=3.6000 G=2.600 (iii)G-bound=45.0 OK
+b=25 e=2 t=3 b*pi=1.0320 (ii)=1.1680 G=4.200 (iii)G-bound=225.0 OK
+b=25 e=3 t=0 Z_e(b)=5 bound(iv)=51.3 OK
+b=25 e=3 t=1 b*pi=1.8000 (ii)=6.8000 G=5.800 (iii)G-bound=45.0 OK
+b=25 e=3 t=2 b*pi=1.9600 (ii)=6.8000 G=5.800 (iii)G-bound=45.0 OK
+b=25 e=3 t=3 b*pi=1.1600 (ii)=2.1920 G=29.800 (iii)G-bound=225.0 OK
+b=27 e=2 t=0 Z_e(b)=6 bound(iv)=20.8 OK
+b=27 e=2 t=1 b*pi=1.8889 (ii)=4.0000 G=3.000 (iii)G-bound=46.8 OK
+b=27 e=2 t=2 b*pi=1.1852 (ii)=4.0000 G=3.000 (iii)G-bound=46.8 OK
+b=27 e=2 t=3 b*pi=1.0329 (ii)=1.1852 G=5.000 (iii)G-bound=243.0 OK
+b=27 e=3 t=0 Z_e(b)=9 bound(iv)=54.0 OK
+b=27 e=3 t=1 b*pi=3.6667 (ii)=12.0000 G=11.000 (iii)G-bound=46.8 OK
+b=27 e=3 t=2 b*pi=1.8889 (ii)=12.0000 G=11.000 (iii)G-bound=46.8 OK
+b=27 e=3 t=3 b*pi=1.2963 (ii)=2.9630 G=53.000 (iii)G-bound=243.0 OK
+b=30 e=2 t=0 Z_e(b)=4 bound(iv)=350.5 OK
+b=30 e=2 t=1 b*pi=2.8667 (ii)=7.0000 G=6.000 (iii)G-bound=443.7 OK
+b=30 e=2 t=2 b*pi=1.3933 (ii)=7.0000 G=6.000 (iii)G-bound=443.7 OK
+b=30 e=2 t=3 b*pi=1.1083 (ii)=1.6067 G=18.200 (iii)G-bound=2430.0 OK
+b=30 e=3 t=0 Z_e(b)=1 bound(iv)=2085.5 OK
+b=30 e=3 t=1 b*pi=1.9000 (ii)=9.1000 G=8.100 (iii)G-bound=443.7 OK
+b=30 e=3 t=2 b*pi=1.9167 (ii)=9.1000 G=8.100 (iii)G-bound=443.7 OK
+b=30 e=3 t=3 b*pi=1.0000 (ii)=3.4167 G=72.500 (iii)G-bound=2430.0 OK
+b=32 e=2 t=0 Z_e(b)=8 bound(iv)=22.6 OK
+b=32 e=2 t=1 b*pi=2.2500 (ii)=7.0000 G=6.000 (iii)G-bound=50.9 OK
+b=32 e=2 t=2 b*pi=1.2500 (ii)=7.0000 G=6.000 (iii)G-bound=50.9 OK
+b=32 e=2 t=3 b*pi=1.0391 (ii)=1.3438 G=11.000 (iii)G-bound=288.0 OK
+b=32 e=3 t=0 Z_e(b)=8 bound(iv)=60.5 OK
+b=32 e=3 t=1 b*pi=2.7500 (ii)=8.5000 G=7.500 (iii)G-bound=50.9 OK
+b=32 e=3 t=2 b*pi=1.9375 (ii)=8.5000 G=7.500 (iii)G-bound=50.9 OK
+b=32 e=3 t=3 b*pi=1.2188 (ii)=2.4844 G=47.500 (iii)G-bound=288.0 OK
+b=36 e=2 t=0 Z_e(b)=6 bound(iv)=96.0 OK
+b=36 e=2 t=1 b*pi=2.5556 (ii)=8.0000 G=7.000 (iii)G-bound=162.0 OK
+b=36 e=2 t=2 b*pi=1.3549 (ii)=8.0000 G=7.000 (iii)G-bound=162.0 OK
+b=36 e=2 t=3 b*pi=1.0622 (ii)=1.5093 G=18.333 (iii)G-bound=972.0 OK
+b=36 e=3 t=0 Z_e(b)=6 bound(iv)=392.5 OK
+b=36 e=3 t=1 b*pi=1.9167 (ii)=13.5000 G=12.500 (iii)G-bound=162.0 OK
+b=36 e=3 t=2 b*pi=1.9352 (ii)=13.5000 G=12.500 (iii)G-bound=162.0 OK
+b=36 e=3 t=3 b*pi=1.1255 (ii)=3.5972 G=93.500 (iii)G-bound=972.0 OK
+b=48 e=2 t=0 Z_e(b)=8 bound(iv)=110.9 OK
+b=48 e=2 t=1 b*pi=3.0833 (ii)=9.3333 G=8.333 (iii)G-bound=187.1 OK
+b=48 e=2 t=2 b*pi=1.2448 (ii)=9.3333 G=8.333 (iii)G-bound=187.1 OK
+b=48 e=2 t=3 b*pi=1.0543 (ii)=1.4375 G=21.000 (iii)G-bound=1296.0 OK
+b=48 e=3 t=0 Z_e(b)=4 bound(iv)=475.5 OK
+b=48 e=3 t=1 b*pi=2.7500 (ii)=17.5000 G=16.500 (iii)G-bound=187.1 OK
+b=48 e=3 t=2 b*pi=1.9753 (ii)=17.5000 G=16.500 (iii)G-bound=187.1 OK
+b=48 e=3 t=3 b*pi=1.0694 (ii)=3.4479 G=117.500 (iii)G-bound=1296.0 OK
+b=49 e=2 t=0 Z_e(b)=7 bound(iv)=28.0 OK
+b=49 e=2 t=1 b*pi=1.8571 (ii)=3.7143 G=2.714 (iii)G-bound=63.0 OK
+b=49 e=2 t=2 b*pi=1.1224 (ii)=3.7143 G=2.714 (iii)G-bound=63.0 OK
+b=49 e=2 t=3 b*pi=1.0175 (ii)=1.0904 G=4.429 (iii)G-bound=441.0 OK
+b=49 e=3 t=0 Z_e(b)=7 bound(iv)=80.3 OK
+b=49 e=3 t=1 b*pi=3.8571 (ii)=8.8571 G=7.857 (iii)G-bound=63.0 OK
+b=49 e=3 t=2 b*pi=1.9796 (ii)=8.8571 G=7.857 (iii)G-bound=63.0 OK
+b=49 e=3 t=3 b*pi=1.1224 (ii)=2.1399 G=55.857 (iii)G-bound=441.0 OK
+b=60 e=2 t=0 Z_e(b)=8 bound(iv)=495.7 OK
+b=60 e=2 t=1 b*pi=3.5333 (ii)=10.0000 G=9.000 (iii)G-bound=627.4 OK
+b=60 e=2 t=2 b*pi=1.3822 (ii)=10.0000 G=9.000 (iii)G-bound=627.4 OK
+b=60 e=2 t=3 b*pi=1.0727 (ii)=1.5056 G=30.333 (iii)G-bound=4860.0 OK
+b=60 e=3 t=0 Z_e(b)=2 bound(iv)=3310.5 OK
+b=60 e=3 t=1 b*pi=1.9000 (ii)=14.5000 G=13.500 (iii)G-bound=627.4 OK
+b=60 e=3 t=2 b*pi=2.0167 (ii)=14.5000 G=13.500 (iii)G-bound=627.4 OK
+b=60 e=3 t=3 b*pi=1.0107 (ii)=3.6583 G=159.500 (iii)G-bound=4860.0 OK
+b=64 e=2 t=0 Z_e(b)=8 bound(iv)=32.0 OK
+b=64 e=2 t=1 b*pi=2.0000 (ii)=8.0000 G=7.000 (iii)G-bound=72.0 OK
+b=64 e=2 t=2 b*pi=1.1250 (ii)=8.0000 G=7.000 (iii)G-bound=72.0 OK
+b=64 e=2 t=3 b*pi=1.0156 (ii)=1.2031 G=13.000 (iii)G-bound=576.0 OK
+b=64 e=3 t=0 Z_e(b)=16 bound(iv)=96.0 OK
+b=64 e=3 t=1 b*pi=4.7500 (ii)=12.5000 G=11.500 (iii)G-bound=72.0 OK
+b=64 e=3 t=2 b*pi=1.9375 (ii)=12.5000 G=11.500 (iii)G-bound=72.0 OK
+b=64 e=3 t=3 b*pi=1.2344 (ii)=2.4922 G=95.500 (iii)G-bound=576.0 OK
+b=72 e=2 t=0 Z_e(b)=12 bound(iv)=135.8 OK
+b=72 e=2 t=1 b*pi=3.0000 (ii)=10.3333 G=9.333 (iii)G-bound=229.1 OK
+b=72 e=2 t=2 b*pi=1.2091 (ii)=10.3333 G=9.333 (iii)G-bound=229.1 OK
+b=72 e=2 t=3 b*pi=1.0348 (ii)=1.3565 G=25.667 (iii)G-bound=1944.0 OK
+b=72 e=3 t=0 Z_e(b)=12 bound(iv)=623.1 OK
+b=72 e=3 t=1 b*pi=3.2917 (ii)=18.5000 G=17.500 (iii)G-bound=229.1 OK
+b=72 e=3 t=2 b*pi=2.0122 (ii)=18.5000 G=17.500 (iii)G-bound=229.1 OK
+b=72 e=3 t=3 b*pi=1.1561 (ii)=3.7153 G=195.500 (iii)G-bound=1944.0 OK
+b=81 e=2 t=0 Z_e(b)=9 bound(iv)=36.0 OK
+b=81 e=2 t=1 b*pi=1.8889 (ii)=4.6667 G=3.667 (iii)G-bound=81.0 OK
+b=81 e=2 t=2 b*pi=1.0988 (ii)=4.6667 G=3.667 (iii)G-bound=81.0 OK
+b=81 e=2 t=3 b*pi=1.0110 (ii)=1.0782 G=6.333 (iii)G-bound=729.0 OK
+b=81 e=3 t=0 Z_e(b)=9 bound(iv)=112.3 OK
+b=81 e=3 t=1 b*pi=4.0000 (ii)=18.0000 G=17.000 (iii)G-bound=81.0 OK
+b=81 e=3 t=2 b*pi=1.9630 (ii)=18.0000 G=17.000 (iii)G-bound=81.0 OK
+b=81 e=3 t=3 b*pi=1.0988 (ii)=2.9876 G=161.000 (iii)G-bound=729.0 OK
+b=100 e=2 t=0 Z_e(b)=10 bound(iv)=160.0 OK
+b=100 e=2 t=1 b*pi=2.3600 (ii)=8.8000 G=7.800 (iii)G-bound=270.0 OK
+b=100 e=2 t=2 b*pi=1.1592 (ii)=8.8000 G=7.800 (iii)G-bound=270.0 OK
+b=100 e=2 t=3 b*pi=1.0185 (ii)=1.2100 G=21.000 (iii)G-bound=2700.0 OK
+b=100 e=3 t=0 Z_e(b)=10 bound(iv)=775.6 OK
+b=100 e=3 t=1 b*pi=1.8000 (ii)=15.5000 G=14.500 (iii)G-bound=270.0 OK
+b=100 e=3 t=2 b*pi=1.9600 (ii)=15.5000 G=14.500 (iii)G-bound=270.0 OK
+b=100 e=3 t=3 b*pi=1.0869 (ii)=2.6390 G=163.900 (iii)G-bound=2700.0 OK
+b=125 e=2 t=0 Z_e(b)=10 bound(iv)=44.7 OK
+b=125 e=2 t=1 b*pi=1.9600 (ii)=4.4000 G=3.400 (iii)G-bound=100.6 OK
+b=125 e=2 t=2 b*pi=1.0720 (ii)=4.4000 G=3.400 (iii)G-bound=100.6 OK
+b=125 e=3 t=0 Z_e(b)=25 bound(iv)=150.0 OK
+b=125 e=3 t=1 b*pi=5.8000 (ii)=10.8000 G=9.800 (iii)G-bound=100.6 OK
+b=125 e=3 t=2 b*pi=1.9600 (ii)=10.8000 G=9.800 (iii)G-bound=100.6 OK
+b=128 e=2 t=0 Z_e(b)=16 bound(iv)=45.3 OK
+b=128 e=2 t=1 b*pi=2.1250 (ii)=9.0000 G=8.000 (iii)G-bound=101.8 OK
+b=128 e=2 t=2 b*pi=1.1250 (ii)=9.0000 G=8.000 (iii)G-bound=101.8 OK
+b=128 e=3 t=0 Z_e(b)=16 bound(iv)=152.4 OK
+b=128 e=3 t=1 b*pi=4.8750 (ii)=16.5000 G=15.500 (iii)G-bound=101.8 OK
+b=128 e=3 t=2 b*pi=1.9688 (ii)=16.5000 G=15.500 (iii)G-bound=101.8 OK
+b=144 e=2 t=0 Z_e(b)=12 bound(iv)=192.0 OK
+b=144 e=2 t=1 b*pi=2.7500 (ii)=12.6667 G=11.667 (iii)G-bound=324.0 OK
+b=144 e=2 t=2 b*pi=1.1620 (ii)=12.6667 G=11.667 (iii)G-bound=324.0 OK
+b=144 e=3 t=0 Z_e(b)=12 bound(iv)=989.0 OK
+b=144 e=3 t=1 b*pi=3.0208 (ii)=28.5000 G=27.500 (iii)G-bound=324.0 OK
+b=144 e=3 t=2 b*pi=2.0247 (ii)=28.5000 G=27.500 (iii)G-bound=324.0 OK
+b=210 e=2 t=0 Z_e(b)=8 bound(iv)=3709.8 OK
+b=210 e=2 t=1 b*pi=2.9809 (ii)=12.1429 G=11.143 (iii)G-bound=3521.4 OK
+b=210 e=2 t=2 b*pi=1.1894 (ii)=12.1429 G=11.143 (iii)G-bound=3521.4 OK
+b=210 e=3 t=0 Z_e(b)=3 bound(iv)=45787.9 OK
+b=210 e=3 t=1 b*pi=1.9000 (ii)=16.0429 G=15.043 (iii)G-bound=3521.4 OK
+b=210 e=3 t=2 b*pi=2.0449 (ii)=16.0429 G=15.043 (iii)G-bound=3521.4 OK
+b=243 e=2 t=0 Z_e(b)=18 bound(iv)=62.4 OK
+b=243 e=2 t=1 b*pi=1.9630 (ii)=5.3333 G=4.333 (iii)G-bound=140.3 OK
+b=243 e=2 t=2 b*pi=1.0700 (ii)=5.3333 G=4.333 (iii)G-bound=140.3 OK
+b=243 e=3 t=0 Z_e(b)=27 bound(iv)=233.6 OK
+b=243 e=3 t=1 b*pi=3.8889 (ii)=36.0000 G=35.000 (iii)G-bound=140.3 OK
+b=243 e=3 t=2 b*pi=2.0000 (ii)=36.0000 G=35.000 (iii)G-bound=140.3 OK
+b=256 e=2 t=0 Z_e(b)=16 bound(iv)=64.0 OK
+b=256 e=2 t=1 b*pi=2.0000 (ii)=10.0000 G=9.000 (iii)G-bound=144.0 OK
+b=256 e=2 t=2 b*pi=1.0625 (ii)=10.0000 G=9.000 (iii)G-bound=144.0 OK
+b=256 e=3 t=0 Z_e(b)=32 bound(iv)=241.9 OK
+b=256 e=3 t=1 b*pi=4.8750 (ii)=24.5000 G=23.500 (iii)G-bound=144.0 OK
+b=256 e=3 t=2 b*pi=1.9844 (ii)=24.5000 G=23.500 (iii)G-bound=144.0 OK

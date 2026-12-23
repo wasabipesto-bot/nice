@@ -90,3 +90,55 @@ The critical path is S0 → S2 → S7 → S9 → S12: builder A starts on it.
 axioms); what is left, with the exact goal; every deviation and every proposed change to a frozen statement
 (first, if any); whether you can continue with your next leg in the same session; anything of yours still running
 on eventeo (there should be nothing).
+
+## Addendum of 2026-12-23 20:22 UTC (the director): track N is started
+
+Track S reached its milestone M3 at 20:18 UTC (`c12_55s_M3 : Field55s` with no hypothesis; built, not audited).
+**Track N is started now, by the director's word.** It has no field of its own: it proves C12.66 (NB) from a
+ledger of seven rows and builds the generic-weight layer that later rounds on `c12_62`, `c12_67`, `c12_68`
+need. It changes nothing in the package and nothing in any README, and it is never described as progress on the
+count of hypotheses.
+
+**Read:** `F12S/DESIGN-ROUND8.md` §2.1 (`R8Defs`), Part 2 (group N statements), §2.3 (degenerate values), §2.5
+(track N), Part 4 (the last paragraph of the leg table), Part 5; the sketches `F12S/sketch/round8/R8Defs.lean`,
+`R8Layer.lean`, `R8NB.lean` (namespace `F12S.R8`; every `sorry` in `R8Layer` and `R8NB` is a statement for a
+builder); the written texts the design cites for each statement (SL (6), (7); NB §§1 to 5 with `cap.py`).
+
+**Rules:** everything above in this brief binds (and through it rules 1, 2, 5, 6, 7, 8, 9, 10 of
+`F12S/BRIEF-LEG6.md`), with these changes:
+- **Files.** Flat modules with the prefix `R8N` (one per leg, table below), beside the shared `R8Defs.lean`, in
+  `F12S/r8-work/src/`; generators and their outputs in `F12S/r8-work/gen/`; notes in your
+  `F12S/r8-work/NOTES-<role>.md` under a new heading "Track N", newest leg first. `R8Defs.lean` is the sketch
+  copied verbatim (no theorem, no `sorry`), created and compiled by builder G as the very first action (leg N0);
+  no leg file defines a declaration of a sketch file.
+- **Test before proving (round 8's lesson: three frozen statements of track S were false as frozen).** Before an
+  hour goes into a proof, test the statement at degenerate values AND at vacuous instances: a hypothesis that
+  puts no condition on positions (`lo > hi`), a missing `1 ≤ u`, a parameter small enough to make a floor zero,
+  an empty list, a zero cap, `a` at the end of its range. A false statement is proved under the same name with
+  the suffix `'`, the change and its reason first in the notes and first in the hand-back; a ledger stays a list
+  of facts the kernel can decide.
+- **Middle legs start against explicit hypotheses** (rule 3) with the frozen (or primed) type and say in the
+  notes who discharges each.
+- **The lock.** Round 6's last files (about 21:40 UTC), then the auditors' rebuilds of rounds 6, 7 and 8 have
+  priority over track N. Each compile under two minutes. The checker leg (N5) is Mathlib-free; its row files may
+  run OUTSIDE the lock only as ONE niced stream of at most 2.5 GB per file, not before 21:30 UTC, and only after
+  `free -g` (in a call of its own) shows at least 5 GB available; record the PID and the start time. Soundness of
+  every piece of the checker compiles BEFORE any row runs.
+- **Never touch on eventeo:** the round-6 streams (PIDs 64086, 65008, 65009), the round-6 auditor's driver (PID
+  65872) and his directory `~/research/f12s-r6-audit/`, `~/research/p1t-gap/`, any `keep-up.*` file, other
+  builders' files and `.olean` files.
+- **If the director says stop** (the budget of this window may run out before track N is done): bring the file in
+  hand to a state that compiles, or mark it NOT COMPILED in the notes with the exact goal that is left, and hand
+  back. Everything must be resumable from the notes by another builder.
+
+| leg | builder | file(s) | proves (names of the sketch) | can start |
+|---|---|---|---|---|
+| N0 | G | `R8Defs` (verbatim copy, first action) | — | at once |
+| N2 | G | `R8NPorts` | G1 to G4: `split_G`, `box_le_G`, `out_le_G`, `line_le_G` (round 6's proofs with generic even weights) | after N0 |
+| N1 | B | `R8NTent` | group T: `alias_sum`, `Ycoef_bounds`, `Ycoef_hasSum`, `xw_evenW`, `yw_evenW` | after `build/R8Defs.olean` |
+| N3 | A | `R8NMaster` | M1 `master_SL` (group T as hypotheses until N1 is DONE) | after `build/R8Defs.olean` |
+| N4 | E | `R8NSpacing` | S1 `spacing_of_not_branch1`, S2 `loss_le` | after `build/R8Defs.olean` |
+| N5 | F | `R8NCheck`, `R8NCheckSound*`, `gen/genNB.py`, `R8NRows_*` | the NB checker (port of `R6Check69` to tent weights, box 64), its soundness (each field of `RowNB`'s `OK` from a Boolean check), the seven rows, `LedgerNB` | after `build/R8Defs.olean` |
+| N6 | (assigned later) | `R8NB` | `nb_row_sound`, `c12_66_of_ledger` | after N1 to N5 (against hypotheses earlier) |
+
+**Hand back (under 200 words):** as for track S.

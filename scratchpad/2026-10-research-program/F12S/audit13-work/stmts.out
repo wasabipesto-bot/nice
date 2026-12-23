@@ -1,0 +1,30 @@
+===== cross_runs -> cross_runs
+===== middle_runs -> middle_runs
+===== test_sep -> test_sep'
+  replace SKETCH: test_sep | BUILT: test_sep'
+  insert SKETCH:  | BUILT: ( hfM : 2 < f * M55 ) ( hS3 : S3Est w h p c ( 7 * Qp ^ 2 / M55 ) )
+===== test_sep -> test_sep_full
+  replace SKETCH: test_sep | BUILT: test_sep_full
+  insert SKETCH:  | BUILT: ( hfM : 2 < f * M55 )
+===== test_extract -> test_extract'
+  replace SKETCH: test_extract | BUILT: test_extract'
+  insert SKETCH:  | BUILT: ( hlohi : ( E85 m : ℤ ) - 7 ≤ hi - lo ) ( hS3 : S3Est w h p c ( 7 * ( ( 1 : ℕ ) : ℝ ) ^ 2 / M55 ) ) ( hFi : ∀ lam : ℝ, ∃ cf : ℤ → ℝ, ( ∀ j, 0 ≤ cf j ) ∧ HasSum cf 1 ∧ ∀ y : ℝ, HasSum ( fun j : ℤ => ( ( cf j : ℝ ) : ℂ ) * WeylTop.ee ( ( j : ℝ ) * y ) ) ( ( ( max 0 ( 1 - WeylTop.distInt y / ( 26 / 1000 ) ) : ℝ ) : ℂ ) * WeylTop.ee ( lam * ( y - round y ) ) ) ) ( hFii : ∀ { δ β₀ f₀ : ℝ } { T : ℕ } , 0 < δ → ( ∀ q : ℕ, 1 ≤ q → q ≤ 80 → δ < WeylTop.distInt ( ( q : ℝ ) * β₀ ) ) → 1 ≤ T → ∀ kc : ℤ, ( 26 / 1000 : ℝ ) - π ^ 2 / 6 * ( 26 / 1000 ) * ( 1 / ( T * δ ) ) ^ 2 - 1 / ( 3 * ( 26 / 1000 ) * ( ( 8
+===== stage_extract -> stage_extract_H
+  replace SKETCH: stage_extract | BUILT: stage_extract_H ( hT2 : T2Stmt )
+===== stage_pass2 -> stage_pass2_H
+  replace SKETCH: stage_pass2 | BUILT: stage_pass2_H ( hT1 : T1Stmt ) ( hT2 : T2Stmt )
+===== stage_pass2 -> stage_pass2_closed
+  replace SKETCH: stage_pass2 | BUILT: stage_pass2_closed
+===== stage_cross -> stage_cross_H
+  replace SKETCH: stage_cross | BUILT: stage_cross_H ( hS6 : ∀
+  insert SKETCH:  | BUILT: ) { i x : ℕ } ( hi : 41 ≤ i ) ( hx1 : 1 ≤ x ) ( hxm : x < 7 * 2 ^ i ) ( hg : gN ( 7 * 2 ^ i ) x = 7 ) ( hend : KGe ( 7 * 2 ^ i + 1 ) x ( E85 ( 7 * 2 ^ i ) ) ∨ JGe ( 7 * 2 ^ i + 1 ) x ( E85 ( 7 * 2 ^ i ) ) ) , ( ( 7 * 7 * 2 ^ i : ℤ ) ∣ ( x : ℤ ) ^ 3 - 49 ∨ ( 7 * 7 * 2 ^ i : ℤ ) ∣ ( x : ℤ ) ^ 3 + 49 ) ∧ ¬ KGe ( 7 * 2 ^ i + 1 ) x ( E115 ( 7 * 2 ^ i ) ) ∧ ¬ JGe ( 7 * 2 ^ i + 1 ) x ( E115 ( 7 * 2 ^ i ) ) ) { rows : List Row55 } ( hL : Ledger55 rows ) ( hS3r : ∀ r ∈ rows, S3Est ( r.w : ℝ ) r.h r.p r.c ( 7 * ( r.Qp : ℝ ) ^ 2 / M55 )
+  insert SKETCH:  | BUILT: ( hu1 : 1 ≤ u ) ( hv1 : 1 ≤ v )
+===== stage_pair -> stage_pair_H
+  replace SKETCH: stage_pair | BUILT: stage_pair_H ( hS6 : ∀
+  insert SKETCH:  | BUILT: ) { i x : ℕ } ( hi : 41 ≤ i ) ( hx1 : 1 ≤ x ) ( hxm : x < 7 * 2 ^ i ) ( hg : gN ( 7 * 2 ^ i ) x = 7 ) ( hend : KGe ( 7 * 2 ^ i + 1 ) x ( cdiv ( 85 * ( 7 * 2 ^ i ) ) 1000 ) ∨ JGe ( 7 * 2 ^ i + 1 ) x ( cdiv ( 85 * ( 7 * 2 ^ i ) ) 1000 ) ) , ( ( 7 * 7 * 2 ^ i : ℤ ) ∣ ( x : ℤ ) ^ 3 - 49 ∨ ( 7 * 7 * 2 ^ i : ℤ ) ∣ ( x : ℤ ) ^ 3 + 49 ) ∧ ¬ KGe ( 7 * 2 ^ i + 1 ) x ( cdiv ( 115 * ( 7 * 2 ^ i ) ) 1000 ) ∧ ¬ JGe ( 7 * 2 ^ i + 1 ) x ( cdiv ( 115 * ( 7 * 2 ^ i ) ) 1000 ) ) { rows : List Row55 } ( hL : Ledger55 rows ) ( hS3r : ∀ r ∈ rows, S3Est ( r.w : ℝ ) r.h r.p r.c ( 7 * ( r.Qp : ℝ ) ^ 2 / M55 )
+  replace SKETCH: E85 | BUILT: cdiv ( 85 *
+  insert SKETCH:  | BUILT: ) 1000
+  replace SKETCH: E85 | BUILT: cdiv ( 85 *
+  insert SKETCH:  | BUILT: ) 1000
+===== c12_55s_of_ledger -> c12_55s_of_ledger
+  insert SKETCH:  | BUILT: ( hS6 : ∀ { rows : List Row55 } , Ledger55 rows → ∀ { i x : ℕ } , 41 ≤ i → 1 ≤ x → x < 7 * 2 ^ i → gN ( 7 * 2 ^ i ) x = 7 → ( KGe ( 7 * 2 ^ i + 1 ) x ( E85 ( 7 * 2 ^ i ) ) ∨ JGe ( 7 * 2 ^ i + 1 ) x ( E85 ( 7 * 2 ^ i ) ) ) → ( ( 7 * 7 * 2 ^ i : ℤ ) ∣ ( x : ℤ ) ^ 3 - 49 ∨ ( 7 * 7 * 2 ^ i : ℤ ) ∣ ( x : ℤ ) ^ 3 + 49 ) ∧ ¬ KGe ( 7 * 2 ^ i + 1 ) x ( E115 ( 7 * 2 ^ i ) ) ∧ ¬ JGe ( 7 * 2 ^ i + 1 ) x ( E115 ( 7 * 2 ^ i ) ) ) ( hS7 : ∀ { rows : List Row55 } , Ledger55 rows → ∀ { i n u v a c : ℕ } , 41 ≤ i → Nat.digits ( 7 * 2 ^ i + 1 ) n = List.replicate v c ++ List.replicate u a → Nice ( 7 * 2 ^ i + 1 

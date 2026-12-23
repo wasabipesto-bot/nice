@@ -1,0 +1,63 @@
+q=M=1 (one label, exactly once), eps=0.01, prime b: smallest log2 b with Delta <= 0.1
+ log2 b = 100 Delta = 0.01 {'j': 10, 'rho': 1, 'kappa': 807, 'lam': 670292, 'hT': 812}
+
+largest q = 2^x (m = 1, M = q) with Delta <= 0.1, eps = 0.01 (x to 0.01), prime b / prime power b
+ log2 b =    100: log2 q_max prime =     26.19 (0.262 of log2 b)   prime power =     25.31 (0.253)
+ log2 b =    128: log2 q_max prime =     35.61 (0.278 of log2 b)   prime power =     34.70 (0.271)
+ log2 b =    200: log2 q_max prime =     59.66 (0.298 of log2 b)   prime power =     58.73 (0.294)
+ log2 b =    256: log2 q_max prime =     78.33 (0.306 of log2 b)   prime power =     77.40 (0.302)
+ log2 b =    400: log2 q_max prime =    126.33 (0.316 of log2 b)   prime power =    125.40 (0.313)
+ log2 b =    512: log2 q_max prime =    163.66 (0.320 of log2 b)   prime power =    162.73 (0.318)
+ log2 b =   1000: log2 q_max prime =    326.33 (0.326 of log2 b)   prime power =    325.40 (0.325)
+
+breakdown at log2 b = 1000, q = M = 2^200, prime b, eps = 0.01
+   Kp 11873755356535582104388268124533636687644773132913848231133184
+   rho 4636643094936510255897195152213306922652415695463808761856
+   j 13480693400794572379930230216874799290166976126696641066434561
+   d 40446716845478653650046587845776611177423580795785387008065539
+   kappa 1051614637982444994901211283990191890613013100690420062209704015
+   W 2157156686211163215832399386043035191693616758303322152493908134
+   lam 8637309294363100694482446862637180406738402168151008685149873906796
+   hT 1051614637982444994901211283990191890613013100690420062209704020
+   exceptional 1.8665272370064378e-301
+   M1 0.01
+   g_vs_b 5.234266484579715e-174
+   bottom 1.569945441801777e-173
+   partial0 1.3743923858857306e-100
+   topgap 1.1150119072740102e-177
+   topdet 8.709162020550458e-21
+   band 2.6424824267950087e-174
+  Delta = 0.01
+
+Theorem U (two-sided, all positions): ratio #E/(#I_b P_b(m)) in [lower, upper]; eps = 0.01, Rb = ceil(M/0.02)
+ log2 b=  100 q=  1 M=  1 Mbar=1: [0.9898, 1.0537]  R_t=47 M/R_t=0.021 F=1
+ log2 b=  100 q=  2 M=  2 Mbar=1: [0.9896, 1.0779]  R_t=47 M/R_t=0.043 F=1
+ log2 b=  100 q=  3 M=  3 Mbar=1: [0.9892, 1.1035]  R_t=47 M/R_t=0.064 F=1
+ log2 b=  100 q=  5 M=  5 Mbar=1: [0.9892, 1.1602]  R_t=46 M/R_t=0.109 F=1
+ log2 b=  100 q=  1 M=  2 Mbar=2: [0.9896, 1.0777]  R_t=47 M/R_t=0.043 F=4
+ log2 b=  100 q=  3 M=  6 Mbar=2: [0.9653, 1.1998]  R_t=47 M/R_t=0.128 F=64.1
+ log2 b=  100 q= 10 M= 10 Mbar=1: [0.9872, 1.3289]  R_t=46 M/R_t=0.217 F=1
+ log2 b=  100 q= 20 M= 20 Mbar=1: [0.9863, 2.2292]  R_t=45 M/R_t=0.444 F=1
+ log2 b=  200 q=  1 M=  1 Mbar=1: [0.9899, 1.0404]  R_t=110 M/R_t=0.009 F=1
+ log2 b=  200 q=  2 M=  2 Mbar=1: [0.9899, 1.0504]  R_t=109 M/R_t=0.018 F=1
+ log2 b=  200 q=  3 M=  3 Mbar=1: [0.9898, 1.0607]  R_t=109 M/R_t=0.028 F=1
+ log2 b=  200 q=  5 M=  5 Mbar=1: [0.9894, 1.0820]  R_t=109 M/R_t=0.046 F=1
+ log2 b=  200 q=  1 M=  2 Mbar=2: [0.9898, 1.0503]  R_t=110 M/R_t=0.018 F=4
+ log2 b=  200 q=  3 M=  6 Mbar=2: [0.9839, 1.0954]  R_t=109 M/R_t=0.055 F=64
+ log2 b=  200 q= 10 M= 10 Mbar=1: [0.9892, 1.1393]  R_t=108 M/R_t=0.093 F=1
+ log2 b=  200 q= 20 M= 20 Mbar=1: [0.9890, 1.2752]  R_t=107 M/R_t=0.187 F=1
+ log2 b= 1000 q=  1 M=  1 Mbar=1: [0.9900, 1.0323]  R_t=613 M/R_t=0.002 F=1
+ log2 b= 1000 q=  2 M=  2 Mbar=1: [0.9900, 1.0341]  R_t=613 M/R_t=0.003 F=1
+ log2 b= 1000 q=  3 M=  3 Mbar=1: [0.9900, 1.0358]  R_t=612 M/R_t=0.005 F=1
+ log2 b= 1000 q=  5 M=  5 Mbar=1: [0.9899, 1.0394]  R_t=612 M/R_t=0.008 F=1
+ log2 b= 1000 q=  1 M=  2 Mbar=2: [0.9900, 1.0341]  R_t=613 M/R_t=0.003 F=4
+ log2 b= 1000 q=  3 M=  6 Mbar=2: [0.9891, 1.0415]  R_t=612 M/R_t=0.010 F=64
+ log2 b= 1000 q= 10 M= 10 Mbar=1: [0.9899, 1.0483]  R_t=611 M/R_t=0.016 F=1
+ log2 b= 1000 q= 20 M= 20 Mbar=1: [0.9895, 1.0668]  R_t=611 M/R_t=0.033 F=1
+
+Theorem U upper end with the repaired ladder H = b^(5/6), Mbar = 2, eps(M1) = 0.01, Rb = ceil(M/eps_avg), eps_avg = 1/12, M = floor(log3(b)/12)
+ log2 b=600: q=16 M=31 Mbar=2: upper (H=b^(5/6)) = 1.2382  R_t=307;  upper (H=b/(400 log2 b)) = 2.3e+05
+ log2 b=800: q=21 M=42 Mbar=2: upper (H=b^(5/6)) = 1.2397  R_t=412;  upper (H=b/(400 log2 b)) = 6.66e+08
+ log2 b=1000: q=26 M=52 Mbar=2: upper (H=b^(5/6)) = 1.2376  R_t=517;  upper (H=b/(400 log2 b)) = 2.83e+11
+
+Theorem B, Delta_B at q = M = 1, b = 2^100, prime, eps = 0.01: 0.01002

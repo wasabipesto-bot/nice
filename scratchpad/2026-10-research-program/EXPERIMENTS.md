@@ -5,6 +5,82 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## SL.1 Single-label counts over ALL digit positions: a lower bound at the model rate for up to b^(1/3−δ) labels, and a two-sided bound for a logarithmic number of labels (ours; written; refereed once with independent recomputation, repairs applied, second pass on the repaired parts; not in Lean; problem P4) (2026-12-23 20:13–20:24, referee 20:46, repairs 20:48, second pass 20:50 UTC; `W2/P4-SINGLE-LABELS.md`, `W2/p4/`, `W2/REFEREE-P4.md` with its "Second pass", `W2/p4-ref/`)
+
+- **Setting:** n uniform on I_b (all residue classes; NOT A_b); positions = all b digits of n² and n³; for a label set J (|J| = q) and
+  multiplicities m (M = Σ m_v, M̄ = max m_v), E(J, m) = the roots in which each v ∈ J occurs exactly m_v times; the model
+  P_b(m) = b!/(m!(b − M)!)·b^(−M)(1 − q/b)^(b−M).
+- **Theorem B and Corollary B1** (proved as stated, conditional on line E's E1 and M1 (`PUSH24/E/PROOF.md` §5), each checked once):
+  for b ≥ 2^100 with b mod 5 ≠ 1 and the explicit size condition, #E ≥ (1 − Δ_B)·#I_b·P_b(m); M ≤ b^(1/3−δ) ⇒
+  #E ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for b ≥ b₁(δ); every base, with b₁ depending on ω(b) for composite b and at least exp(exp(5/δ))
+  there.
+- **Theorem U** (proved as stated): #E/#I_b ≤ [P_b(m)(1 + Δ_U) + 4b^(−1/3)]/(1 − M/R_b − M/R_t), with the additive 4b^(−1/3) term.
+- **Corollary U1** (the second pass): **(a)** every label once, ε ∈ (0, 1/8], M ≤ ε·log₃ b, b large: the ratio #E/(#I_b·P_b(m)) lies in
+  [1 − 2ε, 1 + 5ε]: proved as stated (bound 1.507 at ε = 1/8). **(b)** multiplicities ≥ 2: proved as stated, in the exact form: for
+  M̄₀ ≥ 2, ε ≤ 1/8 with ε·log₃(M̄₀ + 1) ≤ 1/12 and ε(1 + ln M̄₀!) ≤ 1/4, there is b₂(ε, M̄₀) such that for every b ≥ b₂ with
+  b mod 5 ≠ 1, M̄ ≤ M̄₀ and M ≤ ε·log₃ b the ratio lies in [1 − 2ε, 1 + 5ε]. **Caveat:** the repair of U1 (b) (top ladder capped at
+  b^(5/6)) was proposed by the referee, written out by the author and checked by the same referee: one referee, and the idea is his
+  own. Both corollaries rest on line E's E1 and M1, each checked once.
+- **Proposition A:** the middle-only statement is already line E's Lemma M1; with the exact ν it is proved in the range
+  q ≲ (b/(2.2·10⁴ log₂ b))^(1/2) (beyond it a judgement).
+- **Lemma LOW** (bottom digits): at most 3/b per position for primes, attained (the referee: the maximum of b·π is exactly 3 for primes
+  up to 199); Z₃ ≤ 6^ω·b^(2/3). **Lemma TOP**: the leading digit equals a small label w with probability up to ≍ b^(−1/6)·w^(−1/2) for
+  n² and of the shape b^(−1/6)·w^(−2/3) for n³; sharp at b ≡ 3, 4 mod 5 (the referee's exact values are 0.77 to 0.95 of the bound).
+- **What stops the exponent** (a judgement where the report labels it so): the leading-digit bias costs about √|J|·b^(−1/6) on the
+  lower bound; two-sided beyond log b, the top band of about 5κ ∝ |J| positions just below the leading digits.
+- **Computations:** exhaustive 17 ≤ b ≤ 30 (the referee's own exhaustive counts at b = 23, 25, 29 for three label sets identical);
+  samples at 32 to 40, not checked by the referee; `params.py` as corrected (Δ_B = 0.0100 at q = M = 1, b = 2^100; the largest allowed
+  log₂ q/log₂ b: 0.262 at 2^100 by the referee against the author's 0.258, 0.326 at 2^1000).
+- **(TB)** (the top-band statement, as restated): well posed, OPEN, checked by nobody; "the one open input" is a judgement.
+- **Conjectures 1, 2 and 4: nothing moves** (P4 at |J| ≤ b^(1/3) is a statement at precision e^(−O(|J|)); the three conjectures need all
+  b labels at precision e^(−Θ(b))).
+- **Not checked by the referee:** residue-class claims, the samples at b = 32 to 40, line E itself; in the second pass nothing was
+  re-run.
+
+## TB.9 Conjecture T for b = 2q above the proved range: the profile of the levels, and a sufficient condition for the top level (ours; three small statements written and refereed once with independent recomputation; no new range of levels proved; not in Lean) (2026-12-23 19:39–20:28, referee 20:31, repairs 20:32 UTC; `W2/P1T-HIGH-LEVELS.md`, `W2/p1t-high/`, `W2/REFEREE-P1T-HIGH.md`, `W2/p1t-high-ref/`)
+
+- **No second range of levels is proved.** TB.8 stays the sharpest proved statement; TB.9 adds no level.
+- **The profile [computed]:** full trees at q = 5, 7, 11, 13 and levels 1 to 6 at q = 17, 19: at every level μ_i = b(1 − ρ_i) ≈ 2i + 1,
+  within 0.07 for q ≥ 11 and i ≥ 3 (the random-digit heuristic); the inequality is tightest at the bottom and loosest at the top (the
+  reading for large q a judgement). The referee recomputed three levels at q = 11: 8.991, 12.999, 16.998.
+- **Lemma 2.1 and Proposition 2.2** (proved as stated): the per-node bound ch ≤ 2m (m = q − i) fails only at even nodes with Π₂ = Π₃ whose
+  parity class has more than m free letters; at the top level i = q − 1 the failing nodes are exactly at the residue 3s ≡ −1, each with
+  four children.
+- **Corollary 2.3** (with the referee's repair R1): Σ_(R_(q−1))(2 − ch) ≥ 0 is a SUFFICIENT condition for level q − 1, whose only negative
+  terms are at the residue 3s ≡ −1; it is OPEN. Computed margins 1,136 and 1,006,528 at q = 7, 11, both reproduced by the referee's own
+  program, and 55,569,024 at q = 13 (the author's only).
+- **Judgements (labelled so):** that the i² of the thresholds is intrinsic to the cap relaxation (from three LP thresholds 49, 143, 285;
+  R2); that averaging over the slope could reach further (computed only for a carry-free proxy at q = 1009; R3).
+- **Not checked by the referee:** q = 13; the author's programs (read, not run).
+
+## EX.17 A numerical adversary on the comparison (CT_K): no refutation and no evidence for it; two kinds of extremal family; the edge families and the digit marginals of cubes (ours; computed; refereed once with independent recomputation, seven repairs applied) (2026-12-23 from 18:21, referee 20:18–20:27, repairs applied 20:25 UTC; `EX/Q-CT-ADVERSARY.md`, `EX/q12/` (protocol `EX/q12/PROTOCOL.md`, fixed 18:26 UTC before the first runs at 18:31), `EX/REFEREE-Q12.md`, `EX/q12-ref/`)
+
+- **No refutation and no evidence:** nothing reachable is in the regime of (CT_K), which needs ln b ≥ 5·10⁴(4K + 1) (about 5.6·10⁵ at
+  K = 2.54).
+- **Coverage:** full runs at b = 3 (L = 5 … 11, D = 1; L = 5, 6, D = 2), b = 5 (L = 4 … 6), b = 7 (L = 4); edge scans only at b = 3, L = 12,
+  b = 5, L = 7, b = 7, L = 5, b = 9, L = 4.
+- **Worst values and their class:** the worst |Δ| decreases overall with L (α ≈ 0.36 at b = 3), not monotonically (the period-3 pattern).
+  Most worst families (the 0.757 at b = 7, L = 4 among them) are indicators or disk-valued and lie OUTSIDE the unimodular class the
+  chain to H1 needs (`EX/Q-CT.md` Lemma U); for that class the worst values are the unimodular adversary's: 0.464, 0.260, 0.133, 0.077 at
+  b = 3, L = 5 … 8; 0.286, 0.089 at b = 5, L = 4, 5; 0.289 at b = 7, L = 4.
+- **The edge families** see the digit marginals of cubes at the window's ends: at b = 3 the exact digit deviations of n³ are
+  3^(−(μ+2)/3), 2·3^(−(μ+4)/3), 0 for μ ≡ 1, 2, 0 (mod 3) (computed for μ ≤ 11 by the author, re-derived as exact rationals for μ ≤ 9 by
+  the referee); the period-3 pattern; the decay by about a factor b every three steps within a residue class of μ mod 3 (computed, not
+  proved). **The generic families** sit at the sampling floor and appear equally on randomised base points (the randomised null).
+  Nothing extremal is near a character, a quadratic phase or the carry event.
+- **Five proved statements** (with the referee's repairs): (1) one carry bit (already Q11 Lemma C1); (2) the carry excess has mean zero;
+  (3) window characters give Δ = 0 exactly (already in Q10, the Q10 referee); (4) proved for the bottom position at b = 3, μ ≥ 1 (positions
+  where the corners agree see only the modulus); its top-position sentence is computed and a judgement; (5) (CT_μ) ⇒ (CT_K) with
+  L = ⌈b/5⌉, m clamped at 0, the true threshold C < (10⁴ − 4)c. **(CT_μ) is STRONGER than (CT_K): it is NOT the narrowest open statement;
+  (Δ-H1_K) of EX.15/EX.16 stays the narrowest.**
+- **The protocol:** the author's own refutation criterion is met by its letter twice in the L-clause (the period-3 plateaus) and once in
+  the D-clause (windows above n³, impossible in the regime); the referee confirms the reading "criterion mis-calibrated, not a
+  refutation"; at L = 12 the null is extrapolated, not measured.
+- **Judgements (labelled so):** "exactly two kinds" (among the families found); "c ≤ 1/3 is forced"; "the edge part should follow from
+  complete exponential sums of n³".
+- **Not checked by the referee:** the Adam and null-1 runs, the k = 2 scans, b = 9 and b = 7, L = 5, the D = 2 cells, the fits, the carry
+  bias, the ablations.
+
 ## TB.8 Conjecture T for b = 2q at every level up to about √(q/96), uniformly in the level (ours; written; refereed once with independent exact tests; no repair needed, four notes applied; not in Lean) (2026-12-23 19:16–19:29, referee 19:36, notes 19:37 UTC; `W2/P1T-ALL-LEVELS.md`, `W2/p1t-all/`, `W2/REFEREE-P1T-ALL.md`, `W2/p1t-all-ref/`)
 
 - **Theorem H:** for b = 2q, q prime, level i holds, i.e. T_{i+1}(2q) ≤ (2q − 2i)·T_i(2q), (a) for every odd i ≥ 3 and every prime

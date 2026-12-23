@@ -1,6 +1,7 @@
 import R8SDefs
 import R6Trap
 import Tent
+import Mathlib.Analysis.Fourier.PoissonSummation
 
 /-!
 # Round 8, leg S4: Lemma F (i), (ii) of XII15 §6 (the cutoff `Λ`) (`R8SFcut`), builder B
@@ -611,5 +612,248 @@ theorem lemmaF_ii {a₀ δ β₀ f₀ : ℝ} {Q₁ T : ℕ} (ha : 0 < a₀) (ha2
       2 * C := by
     rw [hCdef, he1]; field_simp; ring
   linarith
+
+/-! ## Lemma F (i) -/
+
+open scoped FourierTransform
+
+/-- `sinc² y`, with value 1 at 0 -/
+noncomputable def sinc2 (y : ℝ) : ℝ := if y = 0 then 1 else (Real.sin (π * y) / (π * y)) ^ 2
+
+theorem sinc2_nonneg (y : ℝ) : 0 ≤ sinc2 y := by unfold sinc2; split_ifs <;> positivity
+
+theorem sinc2_neg (y : ℝ) : sinc2 (-y) = sinc2 y := by
+  unfold sinc2
+  by_cases h : y = 0
+  · simp [h]
+  · rw [if_neg (neg_ne_zero.mpr h), if_neg h, mul_neg, Real.sin_neg, neg_div_neg_eq]
+
+theorem sinc2_le_inv (y : ℝ) (hy : y ≠ 0) : sinc2 y ≤ 1 / (π * y) ^ 2 := by
+  unfold sinc2
+  rw [if_neg hy, div_pow]
+  have hp : 0 < (π * y) ^ 2 :=
+    lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 (mul_ne_zero pi_ne_zero hy)))
+  rw [div_le_div_iff_of_pos_right hp]
+  exact Real.sin_sq_le_one _
+
+/-- the real cosine integral of the tent -/
+theorem tent_cos_integral {a₀ : ℝ} (ha : 0 < a₀) (ξ : ℝ) :
+    ∫ v in (0 : ℝ)..a₀, 2 * (1 - v / a₀) * Real.cos (2 * π * ξ * v) = a₀ * sinc2 (a₀ * ξ) := by
+  by_cases hξ : ξ = 0
+  · subst hξ
+    simp only [mul_zero, zero_mul, Real.cos_zero, mul_one, sinc2, ↓reduceIte]
+    have hd : ∀ v ∈ Set.uIcc (0 : ℝ) a₀,
+        HasDerivAt (fun v : ℝ => 2 * v - v ^ 2 / a₀) (2 * (1 - v / a₀)) v := by
+      intro v _
+      have h1 := ((hasDerivAt_id' v).const_mul 2).sub ((hasDerivAt_pow 2 v).div_const a₀)
+      refine h1.congr_deriv ?_
+      rw [show (2 : ℕ) - 1 = 1 from rfl, pow_one]
+      push_cast
+      field_simp
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+      (by apply Continuous.intervalIntegrable; fun_prop)]
+    field_simp
+    ring
+  · have hπ : π ≠ 0 := pi_ne_zero
+    have ha' : a₀ ≠ 0 := ha.ne'
+    have hd : ∀ v ∈ Set.uIcc (0 : ℝ) a₀, HasDerivAt
+        (fun v : ℝ => (1 - v / a₀) * Real.sin (2 * π * ξ * v) / (π * ξ) -
+          Real.cos (2 * π * ξ * v) / (2 * π ^ 2 * ξ ^ 2 * a₀))
+        (2 * (1 - v / a₀) * Real.cos (2 * π * ξ * v)) v := by
+      intro v _
+      have hlin : HasDerivAt (fun v : ℝ => 2 * π * ξ * v) (2 * π * ξ * 1) v :=
+        (hasDerivAt_id' v).const_mul (2 * π * ξ)
+      have h1 : HasDerivAt (fun v : ℝ => 1 - v / a₀) (-(1 / a₀)) v := by
+        have := ((hasDerivAt_id' v).div_const a₀).const_sub 1
+        exact this.congr_deriv (by ring)
+      have h := ((h1.mul hlin.sin).div_const (π * ξ)).sub (hlin.cos.div_const (2 * π ^ 2 * ξ ^ 2 * a₀))
+      refine h.congr_deriv ?_
+      field_simp
+      ring
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+      (by apply Continuous.intervalIntegrable; fun_prop)]
+    have hcos : Real.cos (2 * π * ξ * a₀) = 1 - 2 * Real.sin (π * (a₀ * ξ)) ^ 2 := by
+      rw [show 2 * π * ξ * a₀ = 2 * (π * (a₀ * ξ)) by ring, Real.cos_two_mul, Real.cos_sq']
+      ring
+    simp only [sinc2, if_neg (mul_ne_zero ha' hξ), div_self ha', sub_self, zero_mul, zero_div,
+      mul_zero, Real.sin_zero, Real.cos_zero, hcos]
+    field_simp
+    ring
+
+/-- the Fourier transform of the tent times a character, on its support -/
+theorem tent_ft {a₀ : ℝ} (ha : 0 < a₀) (ξ : ℝ) :
+    ∫ v in (-a₀)..a₀, (((1 - |v| / a₀ : ℝ)) : ℂ) * ee (ξ * v) = ((a₀ * sinc2 (a₀ * ξ) : ℝ) : ℂ) := by
+  have hint : ∀ a b : ℝ, IntervalIntegrable (fun v : ℝ => (((1 - |v| / a₀ : ℝ)) : ℂ) * ee (ξ * v))
+      MeasureTheory.volume a b := by
+    intro a b; apply Continuous.intervalIntegrable; unfold ee; fun_prop
+  have hint' : ∀ a b : ℝ, IntervalIntegrable
+      (fun v : ℝ => (((1 - |v| / a₀ : ℝ)) : ℂ) * ee (-(ξ * v))) MeasureTheory.volume a b := by
+    intro a b; apply Continuous.intervalIntegrable; unfold ee; fun_prop
+  rw [← intervalIntegral.integral_add_adjacent_intervals (hint (-a₀) 0) (hint 0 a₀)]
+  have hneg : ∫ v in (-a₀)..0, (((1 - |v| / a₀ : ℝ)) : ℂ) * ee (ξ * v) =
+      ∫ v in (0 : ℝ)..a₀, (((1 - |v| / a₀ : ℝ)) : ℂ) * ee (-(ξ * v)) := by
+    have h := intervalIntegral.integral_comp_neg (a := 0) (b := a₀)
+      (f := fun v : ℝ => (((1 - |v| / a₀ : ℝ)) : ℂ) * ee (ξ * v))
+    simp only [neg_zero, abs_neg, mul_neg] at h
+    exact h.symm
+  rw [hneg, ← intervalIntegral.integral_add (hint' _ _) (hint _ _)]
+  have e : Set.EqOn (fun v : ℝ => (((1 - |v| / a₀ : ℝ)) : ℂ) * ee (-(ξ * v)) +
+      (((1 - |v| / a₀ : ℝ)) : ℂ) * ee (ξ * v))
+      (fun v : ℝ => ((2 * (1 - v / a₀) * Real.cos (2 * π * ξ * v) : ℝ) : ℂ)) (Set.uIcc 0 a₀) := by
+    intro v hv
+    have hv0 : 0 ≤ v := by rw [Set.uIcc_of_le ha.le] at hv; exact hv.1
+    simp only []
+    rw [abs_of_nonneg hv0, show 2 * π * ξ * v = 2 * π * (ξ * v) by ring]
+    simp only [Complex.ofReal_mul, Complex.ofReal_ofNat]
+    rw [cos_ee]
+    ring
+  rw [intervalIntegral.integral_congr e, intervalIntegral.integral_ofReal, tent_cos_integral ha]
+
+/-- the tent times a character, on all of ℝ -/
+noncomputable def tentC (a₀ lam : ℝ) (t : ℝ) : ℂ := ((max 0 (1 - |t| / a₀) : ℝ) : ℂ) * ee (lam * t)
+
+theorem tentC_cont (a₀ lam : ℝ) : Continuous (tentC a₀ lam) := by
+  have h1 : Continuous (fun t : ℝ => max 0 (1 - |t| / a₀)) :=
+    continuous_const.max (continuous_const.sub (continuous_abs.div_const _))
+  exact (Complex.continuous_ofReal.comp h1).mul (by unfold ee; fun_prop)
+
+theorem tentC_out {a₀ : ℝ} (ha : 0 < a₀) (lam : ℝ) {t : ℝ} (ht : a₀ ≤ |t|) : tentC a₀ lam t = 0 := by
+  unfold tentC
+  rw [max_eq_left (by rw [sub_nonpos, le_div_iff₀ ha]; linarith)]
+  simp
+
+theorem tentC_bigO {a₀ : ℝ} (ha : 0 < a₀) (lam : ℝ) :
+    Asymptotics.IsBigO (Filter.cocompact ℝ) (tentC a₀ lam) (fun x : ℝ => |x| ^ (-(2 : ℝ))) := by
+  have hev : tentC a₀ lam =ᶠ[Filter.cocompact ℝ] (fun _ => (0 : ℂ)) := by
+    filter_upwards [(isCompact_Icc (a := -a₀) (b := a₀)).compl_mem_cocompact] with x hx
+    apply tentC_out ha
+    simp only [Set.mem_compl_iff, Set.mem_Icc, not_and_or, not_le] at hx
+    rw [le_abs]
+    rcases hx with h | h
+    · right; linarith
+    · left; linarith
+  exact hev.trans_isBigO (Asymptotics.isBigO_zero _ _)
+
+theorem tentC_ft {a₀ : ℝ} (ha : 0 < a₀) (lam w : ℝ) :
+    𝓕 (tentC a₀ lam) w = ((a₀ * sinc2 (a₀ * (w - lam)) : ℝ) : ℂ) := by
+  rw [Real.fourier_real_eq_integral_exp_smul]
+  have hz : ∀ v, v ∉ Set.Ioc (-a₀) a₀ →
+      Complex.exp (↑(-2 * π * v * w) * Complex.I) • tentC a₀ lam v = 0 := by
+    intro v hv
+    rw [tentC_out ha, smul_zero]
+    simp only [Set.mem_Ioc, not_and_or, not_lt, not_le] at hv
+    rw [le_abs]
+    rcases hv with h | h
+    · right; linarith
+    · left; linarith
+  rw [← MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero hz,
+    ← intervalIntegral.integral_of_le (by linarith)]
+  rw [← sinc2_neg, show -(a₀ * (w - lam)) = a₀ * (lam - w) by ring, ← tent_ft ha (lam - w)]
+  apply intervalIntegral.integral_congr
+  intro v hv
+  rw [Set.uIcc_of_le (by linarith)] at hv
+  have hv' : |v| ≤ a₀ := abs_le.mpr hv
+  simp only [tentC, smul_eq_mul]
+  rw [max_eq_right (by rw [sub_nonneg, div_le_one ha]; exact hv')]
+  unfold ee
+  rw [mul_left_comm, ← Complex.exp_add]
+  congr 2
+  push_cast
+  ring
+
+theorem coef_summable {a₀ : ℝ} (ha : 0 < a₀) (lam : ℝ) :
+    Summable (fun n : ℤ => a₀ * sinc2 (a₀ * (n - lam))) := by
+  have hg : Summable (fun n : ℤ => (1 / (π ^ 2 * a₀)) * (1 / |(n : ℝ) + -lam| ^ (2 : ℝ))) :=
+    ((Real.summable_one_div_int_add_rpow (-lam) 2).mpr (by norm_num)).mul_left _
+  refine Summable.of_norm_bounded_eventually hg ?_
+  have hfin : ({n : ℤ | (n : ℝ) = lam} : Set ℤ).Finite := by
+    apply Set.Subsingleton.finite
+    intro m hm n hn
+    simp only [Set.mem_setOf_eq] at hm hn
+    exact_mod_cast hm.trans hn.symm
+  filter_upwards [hfin.compl_mem_cofinite] with n hn
+  simp only [Set.mem_compl_iff, Set.mem_setOf_eq] at hn
+  have hne : (n : ℝ) - lam ≠ 0 := sub_ne_zero.mpr hn
+  have hπ : π ≠ 0 := pi_ne_zero
+  have ha' : a₀ ≠ 0 := ha.ne'
+  rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg ha.le (sinc2_nonneg _)), ← sub_eq_add_neg,
+    Real.rpow_two, sq_abs]
+  calc a₀ * sinc2 (a₀ * (n - lam)) ≤ a₀ * (1 / (π * (a₀ * (n - lam))) ^ 2) :=
+        mul_le_mul_of_nonneg_left (sinc2_le_inv _ (mul_ne_zero ha' hne)) ha.le
+    _ = _ := by field_simp; try ring
+
+theorem tentC_tsum {a₀ : ℝ} (ha : 0 < a₀) (ha2 : a₀ < 1 / 2) (lam y : ℝ) :
+    ∑' n : ℤ, tentC a₀ lam (y + n) = tentC a₀ lam (y - round y) := by
+  rw [tsum_eq_single (-round y)]
+  · rw [Int.cast_neg, ← sub_eq_add_neg]
+  · intro n hn
+    apply tentC_out ha
+    have hk : n + round y ≠ 0 := fun h => hn (by omega)
+    have hk1 : (1 : ℝ) ≤ |((n + round y : ℤ) : ℝ)| := by
+      have := Int.one_le_abs hk
+      rw [← Int.cast_abs]; exact_mod_cast this
+    have hr := abs_sub_round y
+    have hsplit : y + n = (y - round y) + ((n + round y : ℤ) : ℝ) := by push_cast; ring
+    have h2 : |((n + round y : ℤ) : ℝ)| ≤
+        |(y - round y) + ((n + round y : ℤ) : ℝ)| + |y - round y| := by
+      calc |((n + round y : ℤ) : ℝ)|
+          = |((y - round y) + ((n + round y : ℤ) : ℝ)) + (-(y - round y))| := by congr 1; ring
+        _ ≤ _ := by rw [← abs_neg (y - round y)]; exact abs_add_le _ _
+    rw [hsplit]
+    linarith
+
+theorem tentC_round (a₀ lam y : ℝ) :
+    tentC a₀ lam (y - round y) = (cutL a₀ y : ℂ) * ee (lam * (y - round y)) := rfl
+
+theorem fourier_ee (n : ℤ) (y : ℝ) : fourier n (y : UnitAddCircle) = ee (n * y) := by
+  rw [fourier_coe_apply]
+  unfold ee
+  congr 1
+  push_cast
+  ring
+
+/-- **Lemma F (i)** (XII15 §6): the Fourier series of `cutL a₀ · e(λ·)` on ℝ/ℤ, with coefficients
+`a₀ sinc²(a₀(j − λ))` that do not depend on `y` -/
+theorem lemmaF_i {a₀ : ℝ} (ha : 0 < a₀) (ha2 : a₀ < 1 / 2) (lam y : ℝ) :
+    HasSum (fun j : ℤ => ((a₀ * sinc2 (a₀ * (j - lam)) : ℝ) : ℂ) * ee (j * y))
+      ((cutL a₀ y : ℂ) * ee (lam * (y - round y))) := by
+  have hS : Summable fun n : ℤ => 𝓕 (tentC a₀ lam) n :=
+    (Complex.summable_ofReal.mpr (coef_summable ha lam)).congr (fun n => (tentC_ft ha lam n).symm)
+  have hP := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable (tentC_cont a₀ lam)
+    (b := 2) (by norm_num) (tentC_bigO ha lam) hS y
+  have hsum : Summable (fun j : ℤ => ((a₀ * sinc2 (a₀ * (j - lam)) : ℝ) : ℂ) * ee (j * y)) := by
+    refine Summable.of_norm_bounded_eventually (coef_summable ha lam) (Filter.Eventually.of_forall ?_)
+    intro n
+    rw [norm_mul, norm_ee, mul_one, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (mul_nonneg ha.le (sinc2_nonneg _))]
+  have hval : ∑' j : ℤ, ((a₀ * sinc2 (a₀ * (j - lam)) : ℝ) : ℂ) * ee (j * y) =
+      (cutL a₀ y : ℂ) * ee (lam * (y - round y)) := by
+    rw [← tentC_round, ← tentC_tsum ha ha2, hP]
+    apply tsum_congr
+    intro n
+    rw [tentC_ft ha lam n, fourier_ee]
+  rw [← hval]
+  exact hsum.hasSum
+
+/-- Lemma F (i) in the form builder E consumes (`NOTES-E.md`, "FOR BUILDER B"), general `a₀` -/
+theorem lemmaF_i_ex (a₀ : ℝ) (ha : 0 < a₀) (ha2 : a₀ < 1 / 2) (lam : ℝ) :
+    ∃ cf : ℤ → ℝ, (∀ j, 0 ≤ cf j) ∧ HasSum cf 1 ∧ ∀ y : ℝ,
+      HasSum (fun j : ℤ => ((cf j : ℝ) : ℂ) * ee ((j : ℝ) * y))
+        ((cutL a₀ y : ℂ) * ee (lam * (y - round y))) := by
+  refine ⟨fun j => a₀ * sinc2 (a₀ * (j - lam)), fun j => mul_nonneg ha.le (sinc2_nonneg _), ?_,
+    lemmaF_i ha ha2 lam⟩
+  have h0 := lemmaF_i ha ha2 lam 0
+  have e1 : ∀ x : ℝ, ee (x * 0) = 1 := fun x => by unfold ee; simp
+  have e2 : (cutL a₀ 0 : ℂ) * ee (lam * (0 - round (0 : ℝ))) = ((1 : ℝ) : ℂ) := by
+    simp [cutL, distInt, ee]
+  simp only [e1, mul_one] at h0
+  rw [e2] at h0
+  exact Complex.hasSum_ofReal.mp h0
+
+/-- the instance at `a₀ = 26/1000`, verbatim as `hFi` in `NOTES-E.md` -/
+theorem hFi_026 : ∀ lam : ℝ, ∃ cf : ℤ → ℝ, (∀ j, 0 ≤ cf j) ∧ HasSum cf 1 ∧ ∀ y : ℝ,
+    HasSum (fun j : ℤ => ((cf j : ℝ) : ℂ) * WeylTop.ee ((j : ℝ) * y))
+      (((max 0 (1 - WeylTop.distInt y / (26 / 1000)) : ℝ) : ℂ) * WeylTop.ee (lam * (y - round y))) :=
+  fun lam => lemmaF_i_ex (26 / 1000) (by norm_num) (by norm_num) lam
 
 end F12S.R8.S

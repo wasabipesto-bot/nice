@@ -1,0 +1,27 @@
+import Arc
+
+/-!
+# Round 9, leg L5: D2 `unit_arcs` (C12.60, `contrib/lumen/unit-arcs/NOTES.md` §§1–3)
+
+Units `x = Z + aN`, `Z = ±1`, `m = hN ≥ 2048(h² + 2)²`, `h ≥ 2`, `1 ≤ a < h`, `gcd(a, h) = 1`, have no long end.
+
+* §1 (square addresses): the identities of the text, `l5_T_eq` (`F − εx²/m = J₀ + τ + σ`, scaled by `m²`) and
+  `l5_addr_eq` (equation (2), scaled by `60·W·m³`), proved by `ring` after substitution.
+* §2 (selection): the contributed `select` (ported below, `l5_select`).
+* §3 (sweep): the contributed `period` (ported, `l5_period`), the discrete hit `l5_hit`, the size bounds
+  `l5_sizes`.
+* The collision: XII15 Lemmas A and B at `g = 1` are the compiled `Lumen.Address.lemmaA` and
+  `Lumen.Address.high`/`low` (modules `Address`, `Windows` in the shared `build/`), used in `l5_collide`.
+
+The contributed `Arcs.lean` (namespace `Lumen.UnitArcs`) is NOT compiled in the shared `build/`: its
+declarations are ported verbatim below under the prefix `l5_` (proofs unchanged except for the names).
+-/
+
+namespace F12S.R9
+
+open F12S
+
+set_option maxHeartbeats 1800000
+
+/-! ## Port of the contributed `Arcs.lean` (Lumen, `contrib/lumen/unit-arcs/Arcs.lean`), names prefixed `l5_` -/
+

@@ -23,3 +23,7 @@ the maintainer's other work. These rules are part of every brief; the director e
 For the director: at most **two** agents that compute on ivory at any time (checkers and liaisons count when they
 run experiments); look at `uptime` and `free -m` at every relay step and hold launches while load1 is above 2.5
 or available memory is below 1.5 GB; staging for `publish.py` is on disk (`~/.cache/nc-stage`).
+
+- (Added 2026-12-23 20:28 UTC.) A C compiler (`cc`, `gcc`) writes its temporary files under `/tmp` unless told
+  otherwise: for the one small compile the rules allow on ivory, set `TMPDIR` to a folder of your own inside
+  the program directory in the same command (`TMPDIR=$PWD/tmpcc cc …`), and remove that folder afterwards.

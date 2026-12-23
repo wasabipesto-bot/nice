@@ -5,8 +5,11 @@
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
 SUMMARY cube: active 12/18 at [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 15]; mean const 0.375 char 0.848 quad 0.946
 SUMMARY square: active 6/8 at [0, 1, 2, 3, 4, 5]; mean const 0.342 char 0.930 quad 0.911
+== m4/best_b3L11D1_null2R.txt
 == m4/best_b3L11D1_null2.txt
+== m4/best_b3L11D1_realR.txt
 == m4/best_b3L11D1_real.txt
+== m4/best_b3L5D1_diskcyl.txt
 == m4/best_b3L5D1_null2.txt
 == m4/best_b3L5D1_null.txt
 # b=3 L=5 D=1 Wc=13 Ws=8 |Delta|=2.614511302e-01
@@ -18,6 +21,7 @@ SUMMARY square: active 6/8 at [0, 1, 2, 3, 4, 5]; mean const 0.393 char 0.802 qu
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
 SUMMARY cube: active 8/13 at [1, 2, 3, 5, 6, 7, 9, 10]; mean const 0.319 char 0.822 quad 0.959
 SUMMARY square: active 7/8 at [0, 1, 2, 3, 4, 5, 6]; mean const 0.279 char 0.792 quad 0.963
+== m4/best_b3L5D2_diskcyl.txt
 == m4/best_b3L5D2_null.txt
 # b=3 L=5 D=2 Wc=18 Ws=13 |Delta|=8.413474726e-02
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
@@ -28,6 +32,7 @@ SUMMARY square: active 6/13 at [0, 2, 3, 4, 5, 6]; mean const 0.435 char 0.878 q
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
 SUMMARY cube: active 0/18 at []; mean const 0.998 char 0.998 quad 0.779
 SUMMARY square: active 0/13 at []; mean const 1.000 char 1.000 quad 0.778
+== m4/best_b3L6D1_diskcyl.txt
 == m4/best_b3L6D1_null.txt
 # b=3 L=6 D=1 Wc=14 Ws=8 |Delta|=1.472630830e-01
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
@@ -38,7 +43,9 @@ SUMMARY square: active 3/8 at [0, 1, 5]; mean const 0.534 char 0.848 quad 0.955
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
 SUMMARY cube: active 11/14 at [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; mean const 0.330 char 0.748 quad 0.941
 SUMMARY square: active 6/8 at [0, 1, 2, 3, 4, 5]; mean const 0.180 char 0.857 quad 0.943
+== m4/best_b3L6D2_diskcyl.txt
 == m4/best_b3L6D2_real.txt
+== m4/best_b3L7D1_diskcyl.txt
 == m4/best_b3L7D1_null.txt
 # b=3 L=7 D=1 Wc=15 Ws=8 |Delta|=9.384760743e-02
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
@@ -49,6 +56,7 @@ SUMMARY square: active 6/8 at [0, 1, 2, 3, 4, 5]; mean const 0.153 char 0.903 qu
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
 SUMMARY cube: active 9/15 at [1, 2, 5, 6, 7, 8, 9, 10, 12]; mean const 0.397 char 0.794 quad 0.956
 SUMMARY square: active 6/8 at [0, 1, 2, 3, 4, 5]; mean const 0.324 char 0.845 quad 0.955
+== m4/best_b3L8D1_diskcyl.txt
 == m4/best_b3L8D1_null.txt
 # b=3 L=8 D=1 Wc=16 Ws=8 |Delta|=5.306399011e-02
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
@@ -59,6 +67,7 @@ SUMMARY square: active 4/8 at [0, 2, 3, 4]; mean const 0.464 char 0.791 quad 0.9
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
 SUMMARY cube: active 12/16 at [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13]; mean const 0.379 char 0.808 quad 0.951
 SUMMARY square: active 4/8 at [0, 3, 4, 5]; mean const 0.453 char 0.778 quad 0.976
+== m4/best_b3L9D1_diskcyl.txt
 == m4/best_b3L9D1_null.txt
 # b=3 L=9 D=1 Wc=17 Ws=8 |Delta|=3.233724449e-02
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
@@ -69,6 +78,7 @@ SUMMARY square: active 4/8 at [1, 2, 3, 4]; mean const 0.368 char 0.822 quad 0.9
 random unimodular baseline (b=3): const 0.356 char 0.839 quad 0.942
 SUMMARY cube: active 12/17 at [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14]; mean const 0.377 char 0.835 quad 0.958
 SUMMARY square: active 6/8 at [0, 1, 2, 3, 4, 5]; mean const 0.227 char 0.924 quad 0.902
+== m4/best_b5L4D1_diskcyl.txt
 == m4/best_b5L4D1_null.txt
 # b=5 L=4 D=1 Wc=12 Ws=8 |Delta|=1.098375817e-01
 random unimodular baseline (b=5): const 0.203 char 0.605 quad 0.808
@@ -79,6 +89,7 @@ SUMMARY square: active 5/8 at [0, 1, 2, 3, 4]; mean const 0.139 char 0.518 quad 
 random unimodular baseline (b=5): const 0.203 char 0.605 quad 0.808
 SUMMARY cube: active 9/12 at [0, 1, 2, 3, 4, 5, 6, 7, 9]; mean const 0.209 char 0.638 quad 0.808
 SUMMARY square: active 5/8 at [0, 1, 2, 3, 4]; mean const 0.269 char 0.531 quad 0.830
+== m4/best_b5L5D1_diskcyl.txt
 == m4/best_b5L5D1_null.txt
 # b=5 L=5 D=1 Wc=13 Ws=8 |Delta|=5.072358494e-02
 random unimodular baseline (b=5): const 0.203 char 0.605 quad 0.808
@@ -89,6 +100,10 @@ SUMMARY square: active 6/8 at [0, 1, 2, 3, 4, 5]; mean const 0.216 char 0.532 qu
 random unimodular baseline (b=5): const 0.203 char 0.605 quad 0.808
 SUMMARY cube: active 11/13 at [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; mean const 0.247 char 0.580 quad 0.805
 SUMMARY square: active 6/8 at [0, 1, 2, 3, 4, 5]; mean const 0.183 char 0.578 quad 0.779
+== m4/best_b5L6D1_diskcyl.txt
+== m4/best_b5L6D1_null2.txt
+== m4/best_b5L6D1_real.txt
+== m4/best_b9L4D1_diskcyl.txt
 == ev/best_b7L4D1_diskcyl.txt
 == ev/best_b7L4D1_null2.txt
 == ev/best_b7L4D1_real.txt

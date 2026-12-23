@@ -1,0 +1,26 @@
+# ctx b=3 L=6 D=2 mode=cylscan seed=1 mu=1 Wc=19 Ws=13 elems=59904 pairs=128 UNIMOD=1 DFREQ=10 LR=0.08 NULLKIND=2
+cyl bottom k=1 pat=0 |Delta|=1.891099e-01 avgB=4.0518e-01 avgD=2.1607e-01 |Dsamp|=2.4314e-01 |Dcarry|=5.4031e-02 maxpt=3.2922e-01 | null |Delta|=1.454301e-03
+cyl bottom k=1 pat=1 |Delta|=2.160684e-01 avgB=0.0000e+00 avgD=2.1607e-01 |Dsamp|=1.6204e-01 |Dcarry|=5.4031e-02 maxpt=3.2922e-01 | null |Delta|=2.990366e-02
+cyl bottom k=1 pat=2 |Delta|=1.351357e-01 avgB=8.0933e-02 avgD=2.1607e-01 |Dsamp|=8.1104e-02 |Dcarry|=5.4031e-02 maxpt=1.8358e-01 | null |Delta|=3.615350e-02
+cyl bottom k=2 pat=0 |Delta|=8.841227e-02 avgB=1.0114e-01 avgD=1.2725e-02 |Dsamp|=8.9900e-02 |Dcarry|=1.4876e-03 maxpt=2.9264e-01 | null |Delta|=3.270589e-04
+cyl bottom k=2 pat=1 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 | null |Delta|=2.010777e-03
+cyl bottom k=2 pat=2 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 | null |Delta|=1.621005e-03
+cyl bottom k=2 pat=3 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 | null |Delta|=3.969161e-04
+cyl bottom k=2 pat=4 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 | null |Delta|=2.389435e-03
+cyl bottom k=2 pat=5 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 | null |Delta|=8.319362e-04
+cyl bottom k=2 pat=6 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 | null |Delta|=2.364032e-03
+cyl bottom k=2 pat=7 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 | null |Delta|=1.189161e-03
+cyl bottom k=2 pat=8 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 | null |Delta|=6.993662e-04
+cyl top k=1 pat=0 |Delta|=6.511947e-01 avgB=9.7257e-01 avgD=3.2137e-01 |Dsamp|=6.5119e-01 |Dcarry|=8.8413e-13 maxpt=6.6205e-01 | null |Delta|=3.199877e-02
+cyl top k=1 pat=1 |Delta|=3.213705e-01 avgB=0.0000e+00 avgD=3.2137e-01 |Dsamp|=3.2137e-01 |Dcarry|=8.8413e-13 maxpt=3.2972e-01 | null |Delta|=1.920738e-02
+cyl top k=1 pat=2 |Delta|=3.213705e-01 avgB=0.0000e+00 avgD=3.2137e-01 |Dsamp|=3.2137e-01 |Dcarry|=8.8413e-13 maxpt=3.2972e-01 | null |Delta|=9.679802e-03
+cyl top k=2 pat=0 |Delta|=8.673203e-01 avgB=9.7257e-01 avgD=1.0524e-01 |Dsamp|=8.6732e-01 |Dcarry|=8.8519e-13 maxpt=8.8244e-01 | null |Delta|=2.157031e-03
+cyl top k=2 pat=1 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 | null |Delta|=1.309366e-02
+cyl top k=2 pat=2 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 | null |Delta|=1.446143e-02
+cyl top k=2 pat=3 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 | null |Delta|=6.575918e-03
+cyl top k=2 pat=4 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 | null |Delta|=2.766694e-03
+cyl top k=2 pat=5 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 | null |Delta|=1.764750e-02
+cyl top k=2 pat=6 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 | null |Delta|=7.284016e-03
+cyl top k=2 pat=7 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 | null |Delta|=1.986864e-02
+cyl top k=2 pat=8 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 | null |Delta|=1.458765e-02
+CYLBEST top k=2 pat=0 b=3 L=6 D=2 |Delta|=8.673203e-01 avgB=9.7257e-01 avgD=1.0524e-01 |Dsamp|=8.6732e-01 |Dcarry|=8.8519e-13 maxpt=8.8244e-01 elems=59904 pairs=128

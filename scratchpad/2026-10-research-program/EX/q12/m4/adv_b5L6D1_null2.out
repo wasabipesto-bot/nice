@@ -1,0 +1,6 @@
+# ctx b=5 L=6 D=1 mode=adv seed=1 mu=2 Wc=14 Ws=8 elems=397920 pairs=32 UNIMOD=1 DFREQ=10 LR=0.08 NULLKIND=2
+  mf best t=0.20
+adv restart=0 null=1 b=5 L=6 D=1 |Delta|=2.878115e-03 avgB=3.2265e-01 avgD=3.1978e-01 |Dsamp|=2.8818e-03 |Dcarry|=3.7211e-06 maxpt=4.3567e-03 elems=397920 pairs=32
+adv restart=1 null=1 b=5 L=6 D=1 |Delta|=2.372812e-02 avgB=2.3728e-02 avgD=2.6848e-08 |Dsamp|=2.3728e-02 |Dcarry|=7.2005e-08 maxpt=4.8198e-02 elems=397920 pairs=32
+ADVBEST null=1 b=5 L=6 D=1 |Delta|=2.372812e-02 avgB=2.3728e-02 avgD=2.6848e-08 |Dsamp|=2.3728e-02 |Dcarry|=7.2005e-08 maxpt=4.8198e-02 elems=397920 pairs=32
+  same family on null=0 b=5 L=6 D=1 |Delta|=8.716921e-04 avgB=8.7172e-04 avgD=2.6848e-08 |Dsamp|=8.7176e-04 |Dcarry|=7.2005e-08 maxpt=1.4902e-02 elems=397920 pairs=32

@@ -80,4 +80,4 @@ conjectures changes unless an item says so. Nothing below is in Lean unless an i
 - Item 1 (EX.16, Q13): READY (all five repairs applied 19:29 UTC, none contested).
 - Item 2 (the update of EX.15): READY with item 1.
 - Item 3 (TB.8, all levels): READY (notes N1 to N4 applied 19:37 UTC, none contested).
-- The round is started by the director at 19:37 UTC with these three items.
+- The round is started by the director at 19:37 UTC with these three items. DONE: published `02ad17e`, synced `5cbf101f` (19:43, 19:44 UTC).

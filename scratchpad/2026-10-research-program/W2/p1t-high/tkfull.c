@@ -56,11 +56,13 @@ int main(int argc,char**argv){
   { long double lg=0; for(int j=0;j<2*Kmax+1;j++) lg+=__builtin_logl((long double)b); if(lg > 127.9L*0.693147L){ fprintf(stderr,"overflow risk\n"); return 1; } }
   for(int s=1;s<q;s++) if((3*s+1)%q==0) rstar=2*s;     /* r0 = 2s with 3s = -1 mod q */
   rstar %= b;
+  int only=-1; if(argc>3) only=atoi(argv[3]);   /* optional: a single root r0 (partial tree; sums over roots give the total) */
   for(int r=0;r<b;r++){
+    if(only>=0 && r!=only) continue;
     int let[2]; let[0]=(r*r)%b; let[1]=(int)(((long long)r*r%b)*r%b);
     if(let[0]!=let[1]) visit((u128)r,1,let);
   }
-  printf("b=%d q=%d Kmax=%d r0star=%d\n",b,q,Kmax,rstar);
+  printf("b=%d q=%d Kmax=%d r0star=%d root=%d\n",b,q,Kmax,rstar,only);
   for(int i=1;i<=Kmax && T[i];i++){
     long long bound=b-2*i;
     printf("i=%d T_i=%lld T_i+1=%lld bound=%lld",i,T[i],CH[i],bound);

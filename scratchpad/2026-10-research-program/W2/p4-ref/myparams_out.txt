@@ -1,0 +1,19 @@
+Theorem B, q = M = 1, eps = 0.01, b = 2^100: Delta_B = 0.01002
+Theorem B, prime b = 2^100, eps = 0.01: largest log2 q with Delta_B <= 0.1 = 26.19 (0.262 of log2 b)
+Theorem B, prime b = 2^1000, eps = 0.01: largest log2 q with Delta_B <= 0.1 = 326.33 (0.326 of log2 b)
+Theorem U as stated (H = b/(400 log2 b)), eps = 0.01, R_b = ceil(M/0.02):
+  lb=100 q=1 M=1 Mbar=1: upper 1.0536  R_t=47
+  lb=100 q=1 M=2 Mbar=2: upper 1.0777  R_t=47
+  lb=100 q=3 M=3 Mbar=1: upper 1.1033  R_t=47
+  lb=1000 q=20 M=20 Mbar=1: upper 1.0668  R_t=611
+Corollary U1 regime, Mbar = 2 (m = 2 on every label), eps = 1/12, M = 2*floor(eps*log3(b)/2), R_b = ceil(M/eps):
+  lb=    1000 M=    52: as stated upper=3.031e+11 (capped at e^700 if larger) (F*S_T,deep=1e11.4, R_t=610);  repaired H=b^(5/6): upper=1.3275 (R_t=517), 1+5eps=1.4167
+  lb=   10000 M=   524: as stated upper=9.189e+153 (capped at e^700 if larger) (F*S_T,deep=1e153.8, R_t=6285);  repaired H=b^(5/6): upper=1.3263 (R_t=5247), 1+5eps=1.4167
+  lb=  100000 M=  5256: as stated upper=inf (capped at e^700 if larger) (F*S_T,deep=1e1578.1, R_t=63064);  repaired H=b^(5/6): upper=1.3265 (R_t=52564), 1+5eps=1.4167
+Same with m = 1 (Mbar = 1), eps = 1/12, M = q = floor(eps log3 b):
+  lb=    1000 M=    52: upper=1.3045, F*S_T,deep=1e-3.7, 1+5eps=1.4167
+  lb=   10000 M=   525: upper=1.3016, F*S_T,deep=1e-3.8, 1+5eps=1.4167
+  lb=  100000 M=  5257: upper=1.3008, F*S_T,deep=1e-4.0, 1+5eps=1.4167
+Proposition A as written (s = lambda, h = 0, m = 1, eps = 0.01): largest q with mu > 0, b = 2^lb
+  lb=100: log2 q_max = 39.47   vs log2 of b/(1e5 log2 b) = 76.75
+  lb=1000: log2 q_max = 487.82   vs log2 of b/(1e5 log2 b) = 973.42

@@ -1,5 +1,37 @@
 # Notes of builder D, round 6 (newest first)
 
+**FOR BUILDER F (2026-12-23 20:06 UTC):** the link file is split (audit D3): `F12S/r7-work/src/R7Link.lean`
+(imports `F12S.Remaining11`, `R7Defs`; `link63`, `link63'`, `link67`, `link68`; exit 0) and
+`F12S/r8-work/src/R8SLink.lean` (imports `F12S.Remaining11`, `R8SDefs`; `link55s`, `link55s'`; exit 0, standard axioms) belong in your
+manifests of rounds 7 and 8. `R6Link.lean` is now round 6 only.
+
+## Batch restarted OUTSIDE the lock (2026-12-23 20:07 UTC, director's instruction)
+Runner 45681 and follower 47829 stopped at 20:07:17 UTC (kill by PID). The in-flight `R6Rows69A_5_3` (waiting in the lock queue) was cancelled at 20:08 UTC, but its
+lock wrapper had just started lean (PID 64801, orphaned, under the lock): it compiles once there and was removed
+from stream 1 to avoid two writers of one olean; its result is checked from `logs/R6Rows69A_5_3.log`. New launcher PID 64086 (`gen-d/launch69.sh 62603`, started 20:07:37 UTC):
+waits for the in-flight compile, compiles `R6Rows69D_6…9` (stream 0, `gen-d/batchS0.log`), then two parallel
+streams OUTSIDE the lock at `nice -n 5` (`gen-d/stream69.sh`): S1 = the rest of batch A + the `n5` files (37 files,
+`batchS1.log`), S2 = the `n4` files (50, `batchS2.log`); one `n4` stream only, for memory. When both end with STREAM
+DONE it compiles the M3 files through the lock (`batch69c.sh`, `batchM3.log`). Scripts in `gen/`.
+
+First files (20:09–20:11 UTC, outside the lock): S1 (PID 65008) `R6Rows69A_6_0` 74.1 s 1,518 MB, `A_6_1` 78.8 s
+1,517 MB; S2 (PID 65009) `R6Rows69B4_0_0` 88.3 s 2,009 MB, `B4_0_1` 84.8 s 2,013 MB; S0 (`D_6…9`) 5 s, 515 MB each.
+Oleans: A files 41.6 KB, B4 files 9.1 KB (same size classes as before); no stray files in `build/`; the orphan
+`A_5_3` finished with no error (log 0 errors, olean 41,624 B). Peak sum: lock ≤ 7.9 + 1.5 + 2.0 (+ 1.5 auditor) = 12.9 GB.
+Expected: S1 ≈ 20:50 UTC, S2 ≈ 21:20 UTC, then the M3 files through the lock ≈ 21:40 UTC.
+
+## Audit phase 1.5 items (2026-12-23 20:12 UTC)
+(a) genN4 command with block size 40000 in the manifest; (b) D5: axiom test accepts "no axioms" and subsets
+(tested on four sample lines); (c) `gen/rows69all.py` (+ eventeo `gen-d/`), reproduces `R6Rows69All` byte for byte;
+(d) `det_dvd'` noted as identical to the frozen statement. All in `pkg/MANIFEST-R6.txt` addendum 2.
+
+## Audit repairs D1–D4 (2026-12-23 20:06 UTC)
+D1: `R6Tables69` copied to `gen/lean/` (sha256 a6d95d24… = manifest); all 222 manifest modules on ivory, matching
+(script check), all stored (locations in the manifest's addendum). D2: `pkg/build-all.sh` builds `R6Link`,
+`F12S.Remaining12M3`, `R6CheckM3` (24 `#print axioms`, the audit's §8 list plus the link) and fails unless all 24
+lines are standard; scratch twin `R6CheckM3S` queued after `R6IntM3` in the follower. D3: link split (above).
+D4: README draft = one paragraph, current state, axioms "to be printed by `R6CheckM3` … after M3".
+
 ## GOALS FOR B AND C (written 2026-12-23 18:25 UTC, date -u; the assembly will `exact` these)
 
 All in namespace `F12S.R6.C69`; `Row69`, `Tab69`, `check69`, `n4OK`, `tailU`, `qle`, `D`, … are in

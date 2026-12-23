@@ -1,0 +1,103 @@
+MANIFEST-R7.txt -- every module the final theorem of round 7 (`F12S.R7.c12_63i_M3 : Field67 → Field68 →
+Field63`, src/R7M3.lean) depends on BEYOND round 6 (F12S/r6-work/pkg/MANIFEST-R6.txt: the 222-module closure
+of R6M3, unchanged), in a valid build order: the import closure of R7M3 in ~/research/f12s-r6/src, depth-first
+(builder D's gen/manifest.py, run on eventeo 2026-12-23 ≈ 19:47 UTC), minus the 222 modules of R6M3, plus R7Link (the
+link to the package's fields; audit defect D1). 45 modules. All sources are in F12S/r7-work/src/ (the one source
+of record; R7Data9, R7Tables9 were moved there from gen/lean/ on 2026-12-23 ≈ 20:15 UTC, sha256 unchanged, audit D5).
+Not in the closure but in the build list: R7CheckAll (after F12S.Remaining13: prints the 48 axiom lines that
+build-all.sh tests, audit D2; scratch twin R7CheckAllH compiled 20:12:43 UTC, 46 lines, all standard).
+Written by builder F (leg F-AUD7) with gen/gen_manifest7.py. Mathlib and the package modules are not listed.
+
+Columns: module | lines | sha256 | number of `decide +kernel` | measured compile on eventeo (wall s, peak MB; through
+compile.sh, i.e. including the ≈ 4–5 s / 6.5 GB of a Mathlib import) | builder | generator
+
+R7Check69M9             57 lines | 5b91ff5a753aa2524bb9e9a7d5a11c780a863157dee183e3a05df956eaacc8e2 | kernel: 0 | 0.4 s, 469 MB | F | gen: hand-written
+R7Data9                697 lines | 318f6f2773847ad6d2c8fab72025a7afa451855816edc19fe49e18930b178b86 | kernel: 0 | 55.0 s, 2992 MB | F, generated | gen: emit63.py shared
+R7Tables9              147 lines | 74690bb7c06f26d972ffd7cd2f447ade1d2fbc502deeb791e517c3d861d145bd | kernel: 0 | 9.8 s, 803 MB | F, generated | gen: emit63.py tables
+R7Rows9_1               47 lines | 25fc6d07ec5648fba91d79a6f0730069e74b453b256c65ae06e9c42ebe3ee956 | kernel: 1 | 2.8 s, 685 MB | F | gen: emit63.py row 0 + split9.py
+R7Rows9_1_n4            11 lines | 7aa8060aaec022a3f610ada4efec5f8059f67e394d8f7073fad24b4080782f38 | kernel: 1 | 17.5 s, 1986 MB | F | gen: split9.py
+R7Rows9_1_n56           13 lines | 4aaa049ce922c55346381855b9e1c674fd1a2280e4765c13938a347312fda0a5 | kernel: 2 | 12.4 s, 1315 MB | F | gen: split9.py
+R7Rows9_2               47 lines | 1d4cfa833f505e340918db1d27b0dd8ce4fea39cedef29c82da2c6f9122d7d61 | kernel: 1 | 2.9 s, 687 MB | F | gen: emit63.py row 1 + split9.py
+R7Rows9_2_n4            11 lines | 4668fa754b510ee616cdbbe96fc2c05364da3bd20134bc187347d4acbaad9dbb | kernel: 1 | 17.9 s, 2004 MB | F | gen: split9.py
+R7Rows9_2_n56           13 lines | 4cd060c3d945ae5fac372cb988f93e288ab76c540d5d9c2ab53d641b56c6e9c9 | kernel: 2 | 13.6 s, 1457 MB | F | gen: split9.py
+R7Rows9_3               47 lines | d2f53f4410ccb06e0c3b55c182068d44157caf0b2923c2a1c5e9c565a93257ca | kernel: 1 | 2.9 s, 689 MB | F | gen: emit63.py row 2 + split9.py
+R7Rows9_3_n4            11 lines | 3dc80e492d61de4187ea60906ef3dc5b0a69fd167543324ade4784a5bde3c50a | kernel: 1 | 17.6 s, 2000 MB | F | gen: split9.py
+R7Rows9_3_n56           13 lines | 8ffad0ef503d873481c4c8d27c5f35aeab3d2cbaf36f37764377802f25b559a3 | kernel: 2 | 13.5 s, 1459 MB | F | gen: split9.py
+R7Rows9_4               47 lines | ccd4e76a79a04228207e9890342eb7b608616fde1d3548a8dfa3c0c5e7438b0c | kernel: 1 | 2.8 s, 685 MB | F | gen: emit63.py row 3 + split9.py
+R7Rows9_4_n4            11 lines | aad3a6398a867ddab77c09a2b7c51a4099d4fcd99c9b8fc5a8ea674586a55e6c | kernel: 1 | 17.5 s, 1988 MB | F | gen: split9.py
+R7Rows9_4_n56           13 lines | 71e538cf0262b0f3316c40bd339336df6129becd4c9e337c83c91271e5924778 | kernel: 2 | 13.4 s, 1457 MB | F | gen: split9.py
+R7Rows9_5               47 lines | aa87dc349fd0c0602ab5098750d320974c333932e7791d372fa4647056dced60 | kernel: 1 | 2.8 s, 685 MB | F | gen: emit63.py row 4 + split9.py
+R7Rows9_5_n4            11 lines | fa89fcc986536e4cb08b12a4f7d127e35639fd321573b99102d7d427a95ff153 | kernel: 1 | 17.2 s, 2000 MB | F | gen: split9.py
+R7Rows9_5_n56           13 lines | 27913a404ee63f67183886d7b9323fdb71aa97c0fe2c8d3ba50b49305b61d27c | kernel: 2 | 13.2 s, 1458 MB | F | gen: split9.py
+R7Tabs9A                24 lines | 6d67420c0d825153ff2070e5391c20a7cd7822abb7b0b98f6b3c28acd88bf9ab | kernel: 6 | 30.3 s, 1363 MB | F | gen: hand-written
+R7Tabs9B                22 lines | d1b6cb857d0942a392d89fc0c4eedf08e93befbff23f0194e307e4127de0f901 | kernel: 5 | 37.5 s, 1410 MB | F | gen: hand-written
+R7Defs                 199 lines | e940706335f07732c7dc69f21cfa59cf8316bf79a13c05a4c60a00cae4c55a18 | kernel: 0 | 5.1 s, 6523 MB | E | gen: hand-written
+R7Check69M9SoundA      175 lines | 2dfaa82f074091b22f2a64da811308c458ea8211595a351d5b3d34ea0f713a5b | kernel: 0 | 11.6 s, 6571 MB | F | gen: hand-written
+R7Check69M9SoundB      169 lines | e64e8be852c4de0d71504165f82cd328aaaa703841db57252364ce222464f527 | kernel: 0 | 16.0 s, 6598 MB | F | gen: hand-written
+R7Check69M9SoundC       59 lines | 60ea7eee4d787b5efe9b8a99cc6a1c13dcf645c1c387c1ab2d64248ff52aa708 | kernel: 0 | 6.5 s, 6530 MB | F | gen: hand-written
+R7Resid9               107 lines | 23668b6effd7009284922220514c8f671d77e5173596af9165d8f84f9ef8a6f4 | kernel: 0 | 5.1 s, 6579 MB | F | gen: hand-written
+R7Check69M9SoundI      162 lines | b51b13da095839cf381211402e9fa6291485c4b2b0efe23a4a09d7394b76f78e | kernel: 0 | 16.6 s, 6600 MB | C | gen: hand-written
+R7Check69M9SoundT       27 lines | f607c46fed0745db9fac3054bf32be7d264b9db6e53319cd6e43b00cdc7995de | kernel: 0 | 4.9 s, 6500 MB | C | gen: hand-written
+R7Check69M9SoundJ       46 lines | 20b868d3aaf433d32bafdc516fe683cc4a966db1298e8eb6dc79c2fe12f845dc | kernel: 0 | 5.4 s, 6600 MB | C | gen: hand-written
+R7CheckLine9            49 lines | 0c43da7d32446a39bd8a89cf210ad571c13c3b7a8387941eeeef763e7575e0c3 | kernel: 0 | 0.4 s, 467 MB | B | gen: hand-written
+R7CheckLine9Sound      251 lines | d9af22f1b002f8f1a3839ba8c4744d565e97c07ac9031c29b467f42e350aac5e | kernel: 0 | 35.8 s, 6593 MB | B | gen: hand-written
+R7Lines9_0              56 lines | e551b205453819bcbc4df337f0ba014329b775edf3450268b56a505ad930b357 | kernel: 4 | 82.8 s, 7772 MB | B | gen: B: genlines9.py
+R7Lines9_1              36 lines | ad7502ffa686954bc9fbd140074d86ef9483ecc73f55ad5d381c4d6cfb52b12b | kernel: 2 | 41.8 s, 7405 MB | B | gen: B: genlines9.py
+R7Lines9                26 lines | 23b0b16074f656bce29e0fc001efe3e4349620d936a523a6db56d86e9be6723b | kernel: 0 | 4.4 s, 6517 MB | B | gen: hand-written
+R7Cover                 97 lines | a5ebe1f3b1f15db201c0da072a561fd426e043967f802aef2f01cc767c5bfc16 | kernel: 1 | 4.7 s, 6530 MB | B | gen: hand-written
+R7RowM                 255 lines | 5a7dcfdf59a98dae08b8d514633c30d508b5c520b93977ebfaf4a03f72de7b82 | kernel: 0 | 32.8 s, 6642 MB | F | gen: hand-written
+R7Field69big           116 lines | 3302e188426922851eb223b5c642c572326adf60349b9c0256d68ecf8e8bbd18 | kernel: 0 | 4.7 s, 6553 MB | F | gen: hand-written
+R7LineM                708 lines | 97297774551329742eec0af4c59664834def9e196e9fa5b79852d09bdfb15c0e | kernel: 0 | 39.8 s, 6767 MB | E | gen: hand-written (B: port_line9.py checked text port)
+R7Assembly              50 lines | f4d394c7f5e796bb9676e8c9677f2c2894064cffee1f10bc08c9516bbc3bd4d4 | kernel: 0 | not measured here | E (NOTES-E leg 1) | gen: hand-written
+R7Final                 30 lines | 8d86143d9b183016efb30d1133e4ff1912b14f0455cc10d5f7f8726bca6667c2 | kernel: 0 | 4.3 s, 6528 MB | E | gen: hand-written
+R7Ledger                54 lines | e29cf055638da5af7d13275e8883dd13a786abbfaaf416534141ab059a5eecc8 | kernel: 0 | 4.4 s, 6543 MB | E | gen: hand-written
+R7Data9Eq               13 lines | 91c78c89e82d36508e13452bfae564e4760fe7e276153535f20c4ffcd4a05c7a | kernel: 2 | 19.7 s, 2300 MB | C | gen: hand-written
+R7Rows9Ok               56 lines | 8a080335446e7bfe96e59268554f8cd11b95f15df226f31ad537bea3656f7449 | kernel: 1 | 5.3 s, 6600 MB | C | gen: hand-written
+R7M3H                   41 lines | 52ff5c3a8c73833379f338a4159de3f7d0641d8a0743e580a26b9a05dfa36d6a | kernel: 0 | 5.2 s, 6630 MB | G | gen: hand-written
+R7M3                    24 lines | 464b1dd260c4534e139ce1da0c22dded5e06ca470d762333d475d1369fa8eb2a | kernel: 0 | not measured here | G; NOT compiled: needs build/R6M3.olean | gen: hand-written
+R7Link                  26 lines | 487b66ffaf8075ff17a6153f12e289fdcd9f8ed2338a405831126c44416c09de | kernel: 0 | 5.6 s, 6583 MB | D (imports F12S.Remaining11, R7Defs); compiled by F 2026-12-23 20:09:21 UTC, exit 0 | gen: hand-written
+
+decide +kernel in round 7 beyond round 6 (uses in proofs, not mentions): 41 (in 22 files). Kernel-heavy files: R7Lines9_0 (82.8 s, 7.8 GB, the
+largest), R7Lines9_1 (41.8 s), R7Tabs9A/B (30–38 s), R7Data9Eq (19.7 s), R7Rows9_k_n4 (≈ 18 s), R7Rows9_k_n56 (≈ 13 s).
+Total for round 7 beyond round 6 from empty: ≈ 12 min of compiles (sum of the measured walls ≈ 664 s).
+
+GENERATORS (ours; the contributor's scripts are never run). sha256 of the copies in F12S/r7-work/gen/:
+  gen/gen63.py                                                       sha256 69b171318397a43ae5e5056e2e4a6e06b035dc5c290650ef37677c470174b415
+  gen/emit63.py                                                      sha256 d732e05e5930f4e7625021618d98b44128b34d0bf6077446eeb87ddf17198091
+  gen/split9.py                                                      sha256 c4b7b38726d82aca4c783a15adf1355d7de6cb35c0f239985216100a8a2b49ca
+  gen/choices63.txt                                                  sha256 414d4fdd3d9b108203ef2e593f3cc6e0bfa0be852fda3779c42a45a9eead7f9d
+  gen/genlines9.py (builder B)                                       sha256 03f8e5bb77de8b01cb740f08f64aa3d8e41a70c9f4f07b3b5a851d6d790ee44c
+  gen/port_line9.py (builder B)                                      sha256 83990e09c21e42b422849c84f1662c51518d99fdfc55359852879a8d74287686
+  gen/gen_remaining13.py (builder E)                                 sha256 ffc79230f0e9c73c4e2e4721b5acf145860bfd1825a63dbfa0ebe6339835e234
+  gen/gen_build_all7.py (builder E, superseded by gen_build_all7f.py) sha256 6115ff2bd43647b9f79baea84a480b986d63c676e76f6e039390c1314135fd04
+  gen/gen_build_all7f.py (builder F, writes pkg/build-all.sh)        sha256 a43219c1cb98e807b933bf48a92edc0de71bccdced2232fcdbe89148bbd18d4a
+  gen/gen_manifest7.py (builder F, writes this file; its own hash is in NOTES-F.md) sha256 see NOTES-F.md
+  Regenerate the rows at 10⁹ (eventeo, a directory holding gen63.py, emit63.py, choices63.txt; python3 3.13;
+  emit63.py imports gen63, so run it WITHOUT -I; deterministic; ≈ 10 s in all):
+    nice -n 10 python3 -I gen63.py choices63.txt out           # out/rows.json, out/summary.txt (exact-arithmetic check)
+    nice -n 10 python3 emit63.py choices63.txt lean shared       # lean/R7Data9.lean (+ R7Ent9.lean, unused)
+    nice -n 10 python3 emit63.py choices63.txt lean tables       # lean/R7Tables9.lean
+    for k in 0 1 2 3 4; do nice -n 10 python3 emit63.py choices63.txt lean row $k; done   # lean/R7Rows9_1..5
+    cd F12S/r7-work && python3 -I gen/split9.py                  # src/R7Rows9_k, _k_n4, _k_n56 from gen/lean/R7Rows9_k
+  (R7Data9, R7Tables9 are emitted to lean/ and kept in src/ unchanged; split9.py rewrites only the rows.)
+  R7Tabs9A/B were written by a 10-line inline script (text in NOTES-F.md is the source of record: the theorem lines
+  `sqOK sq9`, `sq64OK sq64_9`, `tabOK sq9 <table>` for the 9 tables). Lines: builder B, gen/genlines9.py (NOTES-B.md).
+
+WHAT THE AUDIT MUST CHECK THAT A COMPILE DOES NOT. (1) The split of the constant 16·10⁶: `SideOK` (PG (3), the
+window inequality) stays at 16·10⁶ everywhere (round 6's `master`/`master_gen` are used unchanged and need only
+16·10⁶ ≤ m); it becomes `M`/`Mc` exactly in Z₀ = ⌊M/e₊⌋, the constants S and b₀ (N2), the elimination bound
+(N7), the off-line extra of the retests and everything that sees Z₀ through the certificates iZ, A1, V3, lZ
+(`R7Defs` `…M`, `R7RowM` B2, `R7LineM`, the checker `R7Check69M9` and its soundness `R7Check69M9Sound*`); the
+generator gen63.py makes the same split (M16 in the side conditions, MC = 10⁹ elsewhere). The fidelity
+lemmas `okM_16` (R7RowM) and `line_okM_16` (R7LineM) show the M-forms equal round 6's at M = 16·10⁶. (2)
+`R7Data9Eq` proves `pp9 = pp69`, `cls9 = cls69` by the kernel: that is what lets round 6's `pp69_facts` (prime
+powers, minFac, log certificates) and `cls69_cert` (class certificate of N4) serve for the rows at 10⁹, whose
+shared data was regenerated by our emit63.py (identical text up to names). (3) The tightest margin: row
+(4,4,1,6) passes the far-direction test of N6 by .000014 on μ = .001777 (0.78 %), in the checker's exact
+integer/rational arithmetic (`farOK`: 10/(3π³·min(h,c)·33²) < μ with 1/π³ ≤ piDen³/piLoN³ and the generator's μ,
+itself the slack of the N5 budget with every series bounded by rounded-up D-grid tables); it rests on the
+soundness of `farOK` (D's `far_sound`) and of N5 (`budget_soundM`, `tail_soundM`), not on floating point. (4) The
+derivation's inputs: `c12_63i_M3` takes `Field67`, `Field68`, which are definitionally the package's fields
+`c12_67`, `c12_68` (compiled in `R7Link.lean`: `link67`, `link68`, `link63`, `link63'`; and in G's `R7CheckM3H`), and nothing
+else of the written record; check that no other field of `Remaining13` is used in round 7's files. (5) Rule-5
+changes of round 7: `Cover63'`, `Ledger63'` (guard 1 ≤ cap, NOTES-E), statements otherwise as sketched.

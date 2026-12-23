@@ -1,4 +1,5 @@
 import R8SMiddle
+import R8STest
 
 /-!
 # Round 8, leg S11: S8 `stage_pair` (heavy-seven §4 "Both gcds seven") (`R8SPair`)
@@ -12,8 +13,8 @@ Both digits with `g = 7` and both runs at least `⌈.085m⌉`, `m = 7·2^i`:
    residue in `[0, 245/m)`, and along `k₀ + j`, `|j| < T`, the lift is affine with `|t| ≤ 245·T/m`;
 4. T1 `test_sep` (row 6) gives `w − p ≤ Err`; the row says `Err < w − p`.
 
-T1 and S6 are explicit hypotheses (`hT1`, `hS6`, brief rule 3): `hT1` has the type of builder A's announced
-`test_sep'` (the frozen T1 plus `2 < f·M55`), `hS6` the frozen type of S6. `⌈85m/1000⌉` is written as
+T1 is builder A's `test_sep'` (`R8STest`); its open hypothesis `S3Est` enters as `hS3r` for the ledger's rows; S6 is
+the explicit hypothesis `hS6` with its frozen type (brief rule 3). `⌈85m/1000⌉` is written as
 `cdiv (85 * m) 1000` (the sketch's `E85`, which no shared file defines yet); the two are equal by `rfl`.
 -/
 
@@ -233,22 +234,8 @@ theorem pair_Fmid_quad (m a c u v : ℕ) (k : ℤ) :
 /-! ## S8 against explicit T1 and S6 -/
 
 set_option maxHeartbeats 1000000 in
-/-- S8 with T1 (builder A's `test_sep'`: the frozen T1 plus `2 < f·M55`) and S6 (frozen) as explicit hypotheses -/
+/-- S8 with S6 (frozen) and the mixed-mode estimates `S3Est` of the rows as explicit hypotheses (T1 = `test_sep'`) -/
 theorem stage_pair_H
-    (hT1 : ∀ {m x E : ℕ} {ε A : ℤ} (hm : 9000000000000 ≤ m) (hx1 : 1 ≤ x) (hxm : x < m)
-      (hg : gN m x = 1 ∨ gN m x = 4 ∨ gN m x = 7) (hε : ε = 1 ∨ ε = -1) (hE : 8 ≤ E) (hEm : E ≤ m)
-      (F : ℤ → ℝ) (X : ℤ) (β γ : ℝ) (hF : ∀ k : ℤ, F k = X * ((k : ℝ) * ((k : ℝ) - 1) / 2) + β * k + γ)
-      (hX : Int.gcd X m = 7)
-      {q Qp T : ℕ} (hq1 : 1 ≤ q) (hqQ : q ≤ Qp) (hQp : Qp ≤ 80) (k₀ : ℤ) (hT : 1 ≤ T)
-      (t : ℤ → ℝ) (κ₀ κ₁ d₀ : ℝ) (ht : ∀ j : ℤ, t j = κ₀ + κ₁ * j) (htd : ∀ j : ℤ, |j| < T → |t j| ≤ d₀)
-      (hcong : ∀ j : ℤ, |j| < T → ∃ J : ℤ, F (k₀ + q * j) - ε * (x : ℝ) ^ 2 / m - t j = (gN m x : ℝ) * J)
-      (hwin : CrossWin m x E ε A F (k₀ - q * ((T : ℤ) - 1)) (k₀ + q * ((T : ℤ) - 1)))
-      {w h p c f : ℝ} (hh : 0 < h) (hhw : h ≤ w) (hc : 0 < c) (hcp : c ≤ p) (hw1 : w + h < 1) (hp1 : p + c < 1)
-      (harc : w + h ≤ ((E : ℝ) - 5) * gN m x / m) (hplat : d₀ + 2 * gN m x / M55 ≤ p - c)
-      (hf : 0 < f) (hfT : f * m - 1 ≤ T) (hfM : 2 < f * M55),
-      ∃ u u1 v v1 C b0 b1 : ℝ, 0 ≤ u ∧ 0 ≤ u1 ∧ 0 ≤ v ∧ 0 ≤ v1 ∧ 0 ≤ C ∧ 0 ≤ b0 ∧ 0 ≤ b1 ∧
-        u ≤ uU w h ∧ u1 ≤ u1U w h ∧ v ≤ uU p c ∧ v1 ≤ u1U p c ∧ C ≤ CU w h p c ∧ b0 ≤ b0U p c ∧
-        b1 ≤ b1U p c ∧ w - p ≤ Err 7 Qp 7 w p c f u u1 v v1 C b0 b1)
     (hS6 : ∀ {rows : List Row55} (hL : Ledger55 rows) {i x : ℕ} (hi : 41 ≤ i)
       (hx1 : 1 ≤ x) (hxm : x < 7 * 2 ^ i) (hg : gN (7 * 2 ^ i) x = 7)
       (hend : KGe (7 * 2 ^ i + 1) x (cdiv (85 * (7 * 2 ^ i)) 1000) ∨
@@ -256,7 +243,9 @@ theorem stage_pair_H
       ((7 * 7 * 2 ^ i : ℤ) ∣ (x : ℤ) ^ 3 - 49 ∨ (7 * 7 * 2 ^ i : ℤ) ∣ (x : ℤ) ^ 3 + 49) ∧
         ¬ KGe (7 * 2 ^ i + 1) x (cdiv (115 * (7 * 2 ^ i)) 1000) ∧
         ¬ JGe (7 * 2 ^ i + 1) x (cdiv (115 * (7 * 2 ^ i)) 1000))
-    {rows : List Row55} (hL : Ledger55 rows) {i n u v a c : ℕ} (hi : 41 ≤ i)
+    {rows : List Row55} (hL : Ledger55 rows)
+    (hS3r : ∀ r ∈ rows, S3Est (r.w : ℝ) r.h r.p r.c (7 * (r.Qp : ℝ) ^ 2 / M55))
+    {i n u v a c : ℕ} (hi : 41 ≤ i)
     (hd : Nat.digits (7 * 2 ^ i + 1) n = List.replicate v c ++ List.replicate u a) (hN : Nice (7 * 2 ^ i + 1) n)
     (hac : a ≠ c) (ha1 : 1 ≤ a) (ham : a < 7 * 2 ^ i) (hc1 : 1 ≤ c) (hcm : c < 7 * 2 ^ i)
     (hga : gN (7 * 2 ^ i) a = 7) (hgc : gN (7 * 2 ^ i) c = 7)
@@ -451,14 +440,14 @@ theorem stage_pair_H
     have z3 : 245 / (m : ℝ) ≤ 245 / 9000000000000 := div_le_div_of_nonneg_left (by norm_num) (by norm_num) hmR
     linarith only [z1, z2, z3]
   obtain ⟨u', u1, v', v1, C, b0, b1, p1, p2, p3, p4, p5, p6, p7, q1, q2, q3, q4, q5, q6, q7, hle⟩ :=
-    hT1 (m := m) (x := a) (E := E) (ε := 1) (A := 1) hmbig ha1 ham (Or.inr (Or.inr hga)) (Or.inl rfl) hE8 hEm
+    test_sep' (m := m) (x := a) (E := E) (ε := 1) (A := 1) hmbig ha1 ham (Or.inr (Or.inr hga)) (Or.inl rfl) hE8 hEm
       (Fmid m a c u v) Xz _ _ (pair_Fmid_quad m a c u v) hgcdX (q := 1) (Qp := r.Qp) (T := T)
       le_rfl (by rw [hQp]) (by rw [hQp]; norm_num) k₀ hTpos (fun j => κ₀ + κ₁ * j) κ₀ κ₁ d₀
       (fun j => rfl) htd hcong hwin
       (w := r.w) (h := r.h) (p := r.p) (c := r.c) (f := r.f)
       (by exact_mod_cast o1) (by exact_mod_cast o2) (by exact_mod_cast o3) (by exact_mod_cast o4)
       (by exact_mod_cast o5) (by exact_mod_cast o6) harc hplat (by exact_mod_cast o7) (by linarith)
-      (by rw [M55]; exact_mod_cast o8)
+      (by rw [M55]; exact_mod_cast o8) (hS3r r hr)
   have hlt := hRow u' u1 v' v1 C b0 b1 p1 p2 p3 p4 p5 p6 p7 q1 q2 q3 q4 q5 q6 q7
   rw [hlhs] at hlt
   push_cast at hlt

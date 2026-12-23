@@ -129,3 +129,23 @@ distance from constants, characters and quadratic phases, and where in the windo
   stopped; its real adversary (PIDs 48487/48488, mean field + one random start, 100 iterations) is left to finish,
   then only the cylinder scan (k = 1) and the set scan run for that cell; its null 2 and disk runs are dropped, and
   its generic null is taken from the floor law (§4 of the report), stated as such.
+- **19:47 UTC (time):** to finish today, the eventeo set scan for b = 7, L = 5 is dropped (`ev6.sh` runs only the
+  cylinder scan and `pairs`), and the M4 batch m4c will be stopped after b = 5, L = 6; b = 9, L = 4, b = 3, D = 2,
+  L = 7 and the disk run of b = 3, L = 11 are then not run. b = 9 and 11 are therefore not covered.
+- **19:51 UTC (eventeo, time):** the b = 7, L = 5 real adversary (PIDs 48487/48488) was stopped after 33 minutes
+  without having finished its first restart; b = 7, L = 5 is covered only by the cylinder scan (`ev6.sh`, PID 57692,
+  19:51:55 UTC), its `pairs` step has no family to read and does nothing.
+- **20:00 UTC (M4, time):** m4c stopped by its PIDs 24859, 26490, 28496, 28497 at the start of b = 9, L = 4 (after
+  b = 5, L = 6 had finished); in its place `batch5.sh` mode scan for b = 9, L = 4 (tag m4d, PID 28584, 20:00:08 UTC,
+  busy count 2): cylinder scan (k = 1) and the disk adversary from the best cylinder (60 iterations), no adversary
+  from random starts and no null runs. eventeo: ev6 finished 19:59; hold file `~/research/keep-up.ex-q12` removed at
+  19:59:42 UTC; no process of mine left there.
+- **20:01 UTC (M4):** after b = 9, L = 4, one more scan (`batch5.sh` mode scan, tag m4e): b = 5, L = 7 (cylinder
+  scan k = 1, set scan, no adversary), to test the factor-5 drop of the b = 5 edge class predicted from the digit
+  marginals (the b = 5 edge series meets the L-clause of §7 by its letter on L = 4, 5, 6).
+- **Notes added at the end (20:05 UTC), correcting earlier entries by later data, nothing else changed:** the 19:26
+  entry's series 0.037, 0.026, 0.026 was cylinders only; with the set scans the b = 3 edge series at L = 9, 10, 11 is
+  0.109, 0.026, 0.050, and the clause is met by its letter on L = 10, 11, 12 instead (report §0). The 19:47 entry's
+  "b = 9 not covered" is superseded by the 20:00 entry (b = 9, L = 4 by its cylinder scan and disk run).
+- **20:15 UTC (M4):** m4e stopped by its PIDs 29076, 31592, 31593 after its cylinder and set scans had finished (its
+  remaining steps, a 0-iteration disk run and `pairs`, add nothing). No process of mine runs on the M4 or eventeo.

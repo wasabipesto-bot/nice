@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 19:39 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 20:53 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -193,8 +193,11 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   whenever 96(k − 1)² + 16(k − 1) ≤ q." Sharper at the levels they cover: odd 3 ≤ i ≤ 17 for every prime q ≥ 12i² − 10i + 1 (TB.6),
   levels 6 and 8 for q ≥ 293 and q ≥ 521 (TB.7), so the product bound holds for every k ≤ 9 and every prime q ≥ 521; level 5 also
   for 7 ≤ q ≤ 37 (exact counts) and, by a referee bound not itself refereed, for q ≥ 149. *Open:* level 5 at the primes
-  41 ≤ q ≤ 139 (a count is running); the gaps below the thresholds at each level; "the levels √q ≲ i ≤ q − 1 of the base-2q tree,
-  every level ≥ 5 for b = 2q², and every level of every other composite base that is not a prime power remain open." Conjecture T is verified by exact counts at i = 1, 2, 3 for
+  41 ≤ q ≤ 139 (a count is running); the gaps below the thresholds at each level; the levels between about √(q/96) and q − 1, of
+  which, in the TB.9 referee's words, "at the top level i = q − 1 every node with more than b − 2i children lies at the residue
+  3s ≡ −1, and level q − 1 follows from one inequality on the residual class R_{q−1}, which holds in the counts but is not proved"
+  (margins 1,136, 1,006,528 and 55,569,024 at q = 7, 11, 13; TB.9); every level ≥ 5 for b = 2q²; every level of every other composite
+  base that is not a prime power. Conjecture T is verified by exact counts at i = 1, 2, 3 for
   every b ≤ 200 and at i = 1, 2 for every b ≤ 600. Also open: the
   prime-power bound in Lean.
 - **(P2) The tail law: answered for large prime powers; explicit for primes.** Section 3 of the outside proof of conjecture 3
@@ -212,9 +215,14 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   finite b. The problem as posed: the same for the leading digits (state the carry convention), and for k + k′ ≤ L the number of
   n ∈ I_b whose 2(k + k′) end letters are distinct: N_b·exp(b·G(2(k + k′)/b) + o(b)). Then the first overlap layers,
   k + k′ = L + o with o fixed, at finite b (the record has small overlaps only through `E3`, b ≥ 2^100).
-- **(P4) Single labels.** For any set J of at most b^c labels: the number of roots in which each label of J occurs
-  exactly once (more generally with prescribed multiplicities) is (1 + o(1)) times the multinomial model, with c
-  explicit; one paragraph on what stops c.
+- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for a logarithmic number.** For a set J of labels and
+  prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the multinomial model.
+  *State (SL.1), in the referee's allowed sentences:* "P4 (refereed twice on the repaired parts): over all b digits of n², n³ on
+  I_b, #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5 (written proof, conditional on
+  line E's E1 and M1, each checked once). Two-sided: the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b, for every label prescribed
+  once and for bounded multiplicities, b large; so P4 holds as 1 + o(1) for M = o(log b). Open: the upper bound for polynomially many
+  labels; a candidate input is the top-band statement (TB), unchecked." (The repair for bounded multiplicities ≥ 2 is the referee's own
+  idea, written out by the author and checked by the same referee.) Nothing moves for conjectures 1, 2, 4. File: `W2/P4-SINGLE-LABELS.md`.
 - **(P5) Withdrawn.** It asked for a member of the family of `C6A/PROOF.md` §1 with D(n) ≥ (13/15 − o(1))·b and a
   matching upper bound. The table it rested on was a model's output and was wrong off the canonical member: no
   member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is
@@ -280,6 +288,11 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     at levels x ≥ 1/4 + s/2 − η, statement W′ of EX.11; the uniform form W(θ) over all classes and levels is false for θ > 1/3,
     and with the known exponents no positional bookkeeping goes past |S| < L/2, EX.11); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the
     core of H1).
+  - *Numerical adversary (EX.17, computed, refereed once), the referee's sentences:* "at bases 3 to 9 and D ≤ 2, no window digit family
+    was found whose comparison error |avg(𝓑 − 𝓓)| fails to decrease as L grows at fixed (b, D); the worst families either sit on the
+    bottom or top window digit and track the non-uniform digit marginals of cubes there (decaying like b^(−μ/3), checked exactly), or
+    look like random functions at the sampling floor. No computable case is in the regime of (CT_K), so the data neither support nor
+    refute it." H1 stays open and the line stays parked.
   - *The open statement behind H1, parked (EX.15, EX.16; written, each refereed once):* H1 follows from (Δ-H1_K), equivalently (MS_K)
     (up to immaterial losses), and from the bilinear statement E^π θ ≤ ε^Δ/ρ, which is sufficient with no loss. In the EX.16
     referee's words: "with the four corners carrying the same function the twice-differenced average is exactly a sum of squares

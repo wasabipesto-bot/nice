@@ -1,8 +1,102 @@
 # NOTES-E (round 8, builder E), newest leg first
 
+# Track N
+
+## Leg N4 (`R8NSpacing`: S1, S2): DONE as `spacing_of_not_branch1'`, `loss_le'` (2026-12-23 20:30 UTC)
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R8NSpacing.lean` (imports `R8Defs`, `R8SFcut`, `R6Final`) | 336 | `09c21fe8c482c968c215b49d3dbae90b27509ec8d2ba1100098be518e8e438e2` | 0 | 29.6 s (20:30 UTC) | — |
+| `src/R8NCheckSpacing.lean` | 4 | `d1d947bc43a6dc7587016f0e0cab204a4f427f12e007ea239ce1958cb60737cf` | 0 | (20:30:47 UTC) | — |
+
+Axioms of both: `[propext, Classical.choice, Quot.sound]`. The conclusions are verbatim (checked by script).
+
+**Hypotheses added:**
+- Both: `(hmd : 64 * dN m x < m)` (rule 5, reason below).
+- S2 only: `(halias : <frozen alias_sum type as a ∀>)` (rule 3). FOR THE ASSEMBLY: N1's `alias_sum` (builder B)
+  discharges it.
+
+**Proofs.**
+- S1: reduce `jx³ = gmA + τ` by `gcd(A, j)`. `g ∣ τ'` because `g ∣ x³`. `τ' ≠ 0` by `hmd`
+  (`m/d ∣ Q ≤ 64`, `Nat.coprime_div_gcd_div_gcd`).
+- S2: split at `|s| ≤ 64`.
+  - Small `s`: S1, then B's `fejK_le_dist` through `sp_fejK_eq` (the sketch's `fejK` = B's `fejK`, via
+    `fej_char`), then `T ≥ m/20 − 3`.
+  - Large `s`: `fejK ≤ 1` and `H(ξ) ≤ 1/(π²aξ²)`.
+  - `Σ_{s≠0} H(s/g)²/g = 2a/3 − a²/g` from `alias_sum` at `β = 0`, `i = 0`. The tail uses `hasSum_int_even` and
+    round 6's `inv_pow4_tail`.
+
+Exported (names in no sketch): `sp_Hs_zero`, `sp_Hs_neg`, `sp_Hs_nonneg`, `sp_Hs_le`, `sp_fejK_eq`, `sp_tail`,
+`spacing_of_not_branch1'`, `loss_le'`. Four failed compiles before this one (lemma-name and cast details).
+
+### Written before proving (20:22 UTC)
+
+**Rule-5 change (first): S1 and S2 are false as frozen; the primed forms add `(hmd : 64 * dN m x < m)`.**
+Counterexample, satisfying every frozen hypothesis: `m = 2²⁴` (`Adm`: `5 ∤ m`, `m % 4 = 0`), `x = 2²³`. Then
+`g = gcd(m, x²) = m > 1`, `x³/(g·m) = 2²¹` is an integer, so `‖jβ‖ = 0` (S1's conclusion fails). `¬ Branch1` holds:
+`Q·x³ ≡ 0 (mod g·m = 2⁴⁸)` for every `Q`, so every `τ` with `g ∣ τ` and `τ ≡ Qx³` is a multiple of `2⁴⁸ > 300g`
+or zero. S2 fails at the same point: `fejK T (s·β) = 1` for all `s`, so the left side is about `w·(2a/3 − a²/g) ≈ w/3`,
+far above the right side.
+
+The design's own note ("`m/d > 64`") is the missing hypothesis. It is used exactly once: `τ = 0` would give
+`(m/d) ∣ Q ≤ 64`. Where it comes from in use: the NB rows have `d ≤ 27`, and `m ≥ 16·10⁶`. In the field context
+`dN m x` is one of the seven table values, so the hypothesis is a decidable fact about the row (`64·d < 16·10⁶`).
+
+S2 also takes group T's `alias_sum` (leg N1, builder B) as an explicit hypothesis (rule 3), in its frozen type, at
+`β = 0`, `i = 0`. It gives `Σ_s H(s/g)²/g = 2a/3`.
+
+
 R8SDefs2 DONE (2026-12-23 19:23:55 UTC, exit 0, 5.0 s, 6,516 MB): `src/R8SDefs2.lean`, sha256 f2ade2b6f160e7cf2f3ad720db21689ea2b9d06c4387bb6fb3739309f7924e3e. It imports `R8SDefs` and holds exactly `E85` and `E115`, verbatim from `sketch/round8/R8S.lean` (namespace `F12S.R8.S`), as the director decided. `build/R8SDefs2.olean` exists.
 
-## Leg S8 (T2): statements written before proving (2026-12-23 19:50 UTC)
+## `hT1` dropped from `stage_pair_H` and `stage_cross_H` (2026-12-23 20:15 UTC)
+
+T1 is now builder A's `test_sep'`, called directly; `R8SPair` imports `R8STest`. Its open hypothesis enters as
+`hS3r : ∀ r ∈ rows, S3Est (r.w : ℝ) r.h r.p r.c (7 * (r.Qp : ℝ) ^ 2 / M55)`. It is placed right after `hL`, and it
+is asked only for the ledger's rows (rows 5 and 6 are the ones used).
+
+`hS6` stays explicit. A's `stage_pass2_H` needs `T1Stmt` and `T2Stmt` in their general forms (`∀ w h p c …`), and
+those can only be built from `test_sep'` / `test_extract'` once S3 is proved generally.
+
+FOR THE ASSEMBLY:
+- `hS3r` is discharged by leg S3 (builder C) applied to rows 5 and 6.
+- `hS6` is discharged by `stage_pass2_H hT1 hT2` once `T1Stmt` and `T2Stmt` hold. `T2Stmt` is my `test_extract'`
+  with `hS3`, `hFi` and `hFii` discharged. My `hlohi` sits after `hplat`, while A's `T2Stmt` has it right after
+  `hwin`, so build it with a `fun`.
+
+| file | lines | sha256 | exit | wall |
+|---|---:|---|---:|---:|
+| `src/R8SPair.lean` (now imports `R8SMiddle`, `R8STest`) | 456 | `e1de1b864cddaa470990ebcea9c5495a4d7468a733d8d5cb585e7bf3d5b70b37` | 0 | 43.1 s (20:14 UTC) |
+| `src/R8SCrossStage.lean` | 377 | `0bf7e56ec426ab9613ff1ad7d5f7fc3bcb2055bfd6ff8682d620df6c238e0f55` | 0 | 46.3 s (20:15 UTC) |
+
+Check files recompiled (20:15 UTC), exit 0. Axioms of `stage_pair_H`, `stage_cross_H`, `cross_contra`:
+`[propext, Classical.choice, Quot.sound]`. The tables in the S11 and S10 sections below give the earlier hashes,
+which are superseded.
+
+## Leg S8 (`R8SExtractCore`, `R8SExtract`: T2): DONE as `test_extract'` (2026-12-23 20:12 UTC)
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R8SExtractCore.lean` (imports `R8STest`) | 242 | `1ede5a68e31b50e73d4f20ce661aedbe2b80578ea1f9a65df5146e158632f8da` | 0 | 13.8 s (20:10 UTC) | — |
+| `src/R8SExtract.lean` (imports `R8SExtractCore`, `R8SDefs2`) | 369 | `984540876f4025af79319dfba5c91a438292e1fe5a4849506727a39ce2d81150` | 0 | 68.1 s (20:11 UTC) | — |
+| `src/R8SCheckExtract.lean` | 4 | `1d0d1e4211f127e33255bef64148326c2c1b769d891e9a7efa479e0f1a5c70fe` | 0 | 5.7 s (20:12:49) | 6,529 MB |
+
+Axioms of `ext_core` and `test_extract'`: `[propext, Classical.choice, Quot.sound]`.
+
+`test_extract'` is the frozen T2 plus `hlohi` (rule 5), `hS3` (rule 3, A's form at `Qp = 1`) and `hFi`, `hFii`
+(rule 3; the types are under "FOR BUILDER B"). The frozen hypotheses and the conclusion are verbatim (checked by
+script).
+
+The assembly after the core is A's `test_sep'` body, copied with `q = Q₊ = 1` and `f = .0424`. Three context-wide
+`nlinarith` calls in it were replaced by targeted `linarith only` / `nlinarith only`, which cut the compile from
+131 s to 68 s.
+
+The core proves `0 ≤ I` as an extra conjunct, used when `w < p`. `λ ≤` Lemma F (ii)'s bound follows from
+`π² ≤ 10` (`Real.pi_lt_d2`) and `T·δ ≥ 400·.0424` (`2T ≥ E85 − 6`, `E85 ≥ .085m`).
+
+Exported (names in no sketch): `ext_ee_add_int`, `ext_core`, `ext_gcd_cube`, `ext_shift`, `ext_lam_eq`,
+`ext_lam_le`, `test_extract'`.
+
+### Statements as written before proving (19:50 UTC)
 
 **Weighted core `ext_core` (`R8SExtractCore`, imports `R8STest`).** It is `sep_core` at `q = 1` with two changes,
 for `g = 7`, `7 ∣ X` (heavy-seven §3, XII15 Proposition 1):

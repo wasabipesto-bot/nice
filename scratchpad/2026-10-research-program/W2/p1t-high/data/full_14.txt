@@ -1,0 +1,8 @@
+b=14 q=7 Kmax=7 r0star=4 root=-1
+i=1 T_i=10 T_i+1=97 bound=12 excess=(b-2i)T_i-T_i+1=23 nfail=1 excess_of_failing=2 fail_diag=1 fail_at_r0star=0 fail_unit=0 nshort=8 shortfall=25
+i=2 T_i=97 T_i+1=628 bound=10 excess=(b-2i)T_i-T_i+1=342 nfail=2 excess_of_failing=4 fail_diag=2 fail_at_r0star=0 fail_unit=0 nshort=94 shortfall=346 | R_i: nodes=0 sum(bound-ch)=0 failing=0 at_r0star: nodes=0 sum=0
+i=3 T_i=628 T_i+1=2546 bound=8 excess=(b-2i)T_i-T_i+1=2478 nfail=2 excess_of_failing=8 fail_diag=2 fail_at_r0star=0 fail_unit=0 nshort=591 shortfall=2486
+i=4 T_i=2546 T_i+1=5412 bound=6 excess=(b-2i)T_i-T_i+1=9864 nfail=14 excess_of_failing=28 fail_diag=14 fail_at_r0star=2 fail_unit=0 nshort=2483 shortfall=9892 | R_i: nodes=684 sum(bound-ch)=2676 failing=6 at_r0star: nodes=124 sum=492
+i=5 T_i=5412 T_i+1=4738 bound=4 excess=(b-2i)T_i-T_i+1=16910 nfail=26 excess_of_failing=52 fail_diag=26 fail_at_r0star=0 fail_unit=0 nshort=5243 shortfall=16962
+i=6 T_i=4738 T_i+1=675 bound=2 excess=(b-2i)T_i-T_i+1=8801 nfail=4 excess_of_failing=8 fail_diag=4 fail_at_r0star=4 fail_unit=0 nshort=4557 shortfall=8809 | R_i: nodes=632 sum(bound-ch)=1136 failing=0 at_r0star: nodes=120 sum=240
+i=7 T_i=675 T_i+1=0 bound=0

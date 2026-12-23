@@ -1,0 +1,131 @@
+
+/-! ## The discrete sweep: a walk with bounded steps from `0` past `M` hits every residue window of width `S` -/
+
+theorem l5_ivt (f : ℕ → ℤ) (n : ℕ) (S v : ℤ) (hS : 0 < S) (h0 : f 0 = 0) (hv : 0 ≤ v)
+    (hstep : ∀ l, l < n → f (l + 1) ≤ f l + S) (hn : v ≤ f n) :
+    ∃ l, l ≤ n ∧ v ≤ f l ∧ f l < v + S := by
+  classical
+  have hex : ∃ l, v ≤ f l := ⟨n, hn⟩
+  obtain ⟨l0, hl0, hmin⟩ : ∃ l0, v ≤ f l0 ∧ ∀ l, l < l0 → ¬ v ≤ f l :=
+    ⟨Nat.find hex, Nat.find_spec hex, fun l hl => Nat.find_min hex hl⟩
+  have hle : l0 ≤ n := by
+    by_contra hc
+    exact hmin n (by omega) hn
+  refine ⟨l0, hle, hl0, ?_⟩
+  rcases Nat.eq_zero_or_pos l0 with h | h
+  · subst h
+    omega
+  · obtain ⟨l1, rfl⟩ : ∃ l1, l0 = l1 + 1 := ⟨l0 - 1, by omega⟩
+    have hlt := hmin l1 (by omega)
+    have := hstep l1 (by omega)
+    omega
+
+theorem l5_hit (M S p lo hi Z : ℤ) (f : ℕ → ℤ) (n : ℕ) (hZ : Z = 1 ∨ Z = -1)
+    (hS : 0 < S) (h0 : f 0 = 0) (hstep : ∀ l, l < n → f (l + 1) ≤ f l + S) (hn : M ≤ f n)
+    (hlo : 0 ≤ lo) (hhi : hi < M) (hlh : S ≤ hi - lo + 1) :
+    ∃ l, l ≤ n ∧ lo ≤ (p + Z * f l) % M ∧ (p + Z * f l) % M ≤ hi := by
+  have hM : 0 < M := by omega
+  rcases hZ with rfl | rfl
+  · have hv0 : 0 ≤ (lo - p) % M := Int.emod_nonneg _ hM.ne'
+    have hv1 : (lo - p) % M < M := Int.emod_lt_of_pos _ hM
+    obtain ⟨l, hl, h1, h2⟩ := l5_ivt f n S ((lo - p) % M) hS h0 hv0 hstep (by omega)
+    refine ⟨l, hl, ?_⟩
+    have hq := Int.ediv_mul_add_emod (lo - p) M
+    have hmod : (p + 1 * f l) % M = (lo + (f l - (lo - p) % M)) % M := by
+      apply Int.ModEq.eq
+      apply Int.modEq_iff_dvd.mpr
+      exact ⟨(lo - p) / M, by linarith [mul_comm ((lo - p) / M) M]⟩
+    rw [hmod, Int.emod_eq_of_lt (by omega) (by omega)]
+    omega
+  · have hv0 : 0 ≤ (p - hi) % M := Int.emod_nonneg _ hM.ne'
+    have hv1 : (p - hi) % M < M := Int.emod_lt_of_pos _ hM
+    obtain ⟨l, hl, h1, h2⟩ := l5_ivt f n S ((p - hi) % M) hS h0 hv0 hstep (by omega)
+    refine ⟨l, hl, ?_⟩
+    have hq := Int.ediv_mul_add_emod (p - hi) M
+    have hmod : (p + -1 * f l) % M = (hi - (f l - (p - hi) % M)) % M := by
+      apply Int.ModEq.eq
+      apply Int.modEq_iff_dvd.mpr
+      exact ⟨-((p - hi) / M), by linarith [mul_comm ((p - hi) / M) M]⟩
+    rw [hmod, Int.emod_eq_of_lt (by omega) (by omega)]
+    omega
+
+/-! ## The collision (XII15 Lemmas A and B at `g = 1`, compiled in `Address`, `Windows`) in integer form -/
+
+theorem l5_fract_div (N : ℤ) (q : ℕ) (hq : 0 < q) :
+    Int.fract ((N : ℝ) / q) = ((N % (q : ℤ) : ℤ) : ℝ) / q := by
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq
+  unfold Int.fract
+  rw [Int.floor_div_natCast, Int.floor_intCast, Int.emod_def]
+  push_cast
+  field_simp
+
+theorem l5_tri_real (k : ℤ) : ((l5_tri k : ℤ) : ℝ) = (k : ℝ) * ((k : ℝ) - 1) / 2 := by
+  have h := l5_twice k
+  have h2 : (2 : ℝ) * (l5_tri k : ℝ) = (k : ℝ) * ((k : ℝ) - 1) := by exact_mod_cast h
+  linarith
+
+/-- With `Φ = m²·F(k) = x³(m²·C(k) + mk + 1)`, `z′·m³ = Zp`, `t·m² = T`: the window position `k`, an address `a`
+in the window with `a ≡ R·j`, and `1/m ≤ z′ ≤ 1 − 1/m`, `0 ≤ z′ + t < 1` contradict a long end. -/
+theorem l5_collide {m x E : ℕ} {ε A lo hi : ℤ} (w : Lumen.Address.Window m x E ε A lo hi)
+    (hm : 0 < m) (hg : gN m x = 1) {R : ℤ} (hR : R * (x : ℤ) ^ 2 ≡ 1 [ZMOD (m : ℤ)])
+    {k j a : ℤ} (hk : lo ≤ k) (hk' : k ≤ hi) (ha : A ≤ a) (ha' : a ≤ A + E - 5)
+    (haj : a ≡ R * j [ZMOD (m : ℤ)]) {Φ Zp T : ℤ}
+    (hΦ : Φ = (x : ℤ) ^ 3 * ((m : ℤ) ^ 2 * l5_tri k + m * k + 1))
+    (hZp : Zp = (Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2) % (m : ℤ) ^ 3)
+    (hT : T = Φ - ε * (x : ℤ) ^ 2 * m - j * (m : ℤ) ^ 2)
+    (h1 : (m : ℤ) ^ 2 ≤ Zp) (h2 : Zp + (m : ℤ) ^ 2 ≤ (m : ℤ) ^ 3) (h3 : 0 ≤ Zp + m * T)
+    (h4 : Zp + m * T < (m : ℤ) ^ 3) : False := by
+  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
+  have hF : Lumen.Address.phase m x k = (Φ : ℝ) / (m : ℝ) ^ 2 := by
+    unfold Lumen.Address.phase
+    rw [hΦ]
+    push_cast
+    rw [l5_tri_real]
+    field_simp
+  have hsh : Lumen.Address.shifted m x ε (Lumen.Address.phase m x k) = (Zp : ℝ) / (m : ℝ) ^ 3 := by
+    unfold Lumen.Address.shifted
+    have e1 : Lumen.Address.phase m x k / m = (Φ : ℝ) / ((m ^ 3 : ℕ) : ℝ) := by
+      rw [hF]; push_cast; field_simp
+    rw [e1]
+    have e2 : Int.fract ((Φ : ℝ) / ((m ^ 3 : ℕ) : ℝ)) + (ε : ℝ) * (x : ℝ) ^ 2 / m =
+        (((Φ + ε * (x : ℤ) ^ 2 * (m : ℤ) ^ 2 : ℤ) : ℝ) / ((m ^ 3 : ℕ) : ℝ)) -
+          ((⌊(Φ : ℝ) / ((m ^ 3 : ℕ) : ℝ)⌋ : ℤ) : ℝ) := by
+      unfold Int.fract
+      push_cast
+      field_simp
+      ring
+    rw [e2, Int.fract_sub_intCast, l5_fract_div _ _ (by positivity), hZp]
+    push_cast
+    first | rfl | norm_cast | (congr 1 <;> norm_cast) | simp
+  have hga : (m : ℤ) ∣ a * (x : ℤ) ^ 2 - (gN m x : ℤ) * j := by
+    rw [hg]
+    have d1 := dvd_mul_of_dvd_left (Int.ModEq.dvd haj) ((x : ℤ) ^ 2)
+    have d2 := dvd_mul_of_dvd_left (Int.ModEq.dvd hR) j
+    have d3 := dvd_neg.mpr (dvd_add d1 d2)
+    convert d3 using 1
+    push_cast
+    ring
+  set t : ℝ := (T : ℝ) / (m : ℝ) ^ 2 with ht
+  have he : Lumen.Address.phase m x k - ε * (x : ℝ) ^ 2 / m = t + gN m x * (j : ℝ) := by
+    rw [hF, ht, hg, hT]
+    push_cast
+    field_simp
+    ring
+  have hzt : (Zp : ℝ) / (m : ℝ) ^ 3 + t = ((Zp + m * T : ℤ) : ℝ) / (m : ℝ) ^ 3 := by
+    rw [ht]; push_cast; field_simp
+  have h3' : (0 : ℝ) ≤ ((Zp + m * T : ℤ) : ℝ) / (m : ℝ) ^ 3 := by
+    apply div_nonneg _ (by positivity); exact_mod_cast h3
+  have h4' : ((Zp + m * T : ℤ) : ℝ) / (m : ℝ) ^ 3 < 1 := by
+    rw [div_lt_one (by positivity)]; exact_mod_cast h4
+  have h1' : ((m : ℝ)) ^ 2 ≤ Zp := by exact_mod_cast h1
+  have h2' : (Zp : ℝ) + (m : ℝ) ^ 2 ≤ (m : ℝ) ^ 3 := by exact_mod_cast h2
+  have hl0 : 1 / ((m : ℝ) + 1) ≤ (Zp : ℝ) / (m : ℝ) ^ 3 := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith
+  have hl1 : (Zp : ℝ) / (m : ℝ) ^ 3 < 1 - 1 / ((m : ℝ) + 1) := by
+    rw [show 1 - 1 / ((m : ℝ) + 1) = (m : ℝ) / ((m : ℝ) + 1) by field_simp; ring]
+    rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+    nlinarith
+  have key := Lumen.Address.lemmaA hm ε a j (Lumen.Address.phase m x k) t hga he
+    (by rw [hsh]; linarith) (by rw [hsh]; linarith) (by rw [hsh]; exact hl0) (by rw [hsh]; exact hl1)
+  exact w.disjoint a k ha ha' hk hk' key

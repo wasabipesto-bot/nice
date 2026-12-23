@@ -1,5 +1,50 @@
 # NOTES-F (round 7, builder F), newest leg first
 
+## Repairs of the round-7 audit's D1–D5 (AUDIT-R7.md §7), 2026-12-23 ≈ 20:20 UTC, drafts only
+
+- D1: `R7Link` (D's, sha 487b66ffaf8075ff) compiled by me 20:09:21–20:09:26 UTC, exit 0, 5.6 s, 6,583 MB, 4 axiom lines
+  standard; added to `MANIFEST-R7.txt` (now 45 modules) and to the build list; README and manifest cite `R7Link`.
+  (`R8SLink`, sha 9d78520aa62d63d4, compiled 20:10:24–20:10:29 UTC, exit 0, 5.1 s, 6,587 MB, for round 8.)
+- D2: `src/R7CheckAll.lean` (sha 1a9a908e3fe52482; the auditor's §8 list, 48 `#print axioms`) after
+  `F12S.Remaining13` in the build; `build-all.sh` tests `R7Link` (4) and `R7CheckAll` (48) lines: each "does not
+  depend on any axioms" or a subset of the standard three. Scratch twin `src/R7CheckAllH.lean` (46 names that exist
+  without R7M3) compiled 20:12:43–20:12:49 UTC, exit 0, 5.8 s, 6,681 MB: 46 lines, all standard (none other).
+- D3/D4: `pkg/README-R7-draft.md` rewritten (one current paragraph; axioms only "printed by `R7CheckAll` … after M3";
+  rule-5 changes cited in `R7/MANIFEST-R7.txt` item 5; generator paths `F12S/r7-work/gen/…`); `pkg/F12S/Remaining13.lean`
+  (now 88416e2556dd34d1) and `src/R7IntM3.lean` cite `F12S/r7-work/gen/gen_remaining13.py`.
+- D5: ONE source of record: `R7Data9.lean`, `R7Tables9.lean` MOVED from `gen/lean/` to `src/` (sha 318f6f2773847ad6,
+  74690bb7c06f26d9 unchanged); all 45 modules are copied from `src/`. Round 8 likewise: the duplicate copies in
+  `r8-work/gen/lean/` deleted, `src/` is the record.
+- Remarks: R1 count now computed from uses (`:= by decide +kernel` / a line `decide +kernel`): 41 in 22 files (R7Cover
+  and R7Rows9Ok each have one use); R2 `gen_build_all7f.py` hash in the manifest (a43219c1cb98e807; `gen_manifest7.py`
+  97731db2af3f54f3 here); R3 margin 0.78 %.
+- The /tmp slip: the 500-byte harness task output `/tmp/claude-1000/…/tasks/b0nxin3j3.output` existed; deleted
+  2026-12-23 ≈ 20:08 UTC (checked absent).
+- Current hashes: `pkg/build-all.sh` 9141ec7183c8eeb0 (on D's round-6 script of 20:05 UTC; `bash -n` OK, not run),
+  `pkg/MANIFEST-R7.txt` 9964d30bbe540eda.
+
+## Legs F-AUD7 and F-INT7: DONE (2026-12-23 ≈ 19:50 UTC)
+
+- `pkg/MANIFEST-R7.txt` (sha256 681bb80aba025d1f): 44 modules beyond round 6's 222 (closure of `R7M3` minus closure of
+  `R6M3`, D's `manifest.py` on eventeo, TSVs in `gen/`), 45 `decide +kernel` in 23 files, measured costs, generators
+  with sha256 and commands, the audit paragraph. Written by `gen/gen_manifest7.py` (4bd7596e164bcf28).
+- `pkg/build-all.sh` (1a82a1c9f12aad0b): D's round-6 script + `F12S.Remaining12M3` + the 44 R7 modules in manifest
+  order + `F12S.Remaining13`; `bash -n` OK, not run. Written by `gen/gen_build_all7f.py` (49272696b3eb53d1),
+  superseding E's `gen_build_all7.py`.
+- Base: D's `Remaining12` (round 6 integrated first).
+- `src/R7IntH.lean` (scratch, 137 lines, sha 640c692f4e51d1e9; imports `R6IntH`, `R7M3H`): `Remaining13` (18
+  fields, E's text verbatim), `remaining12_of_remaining13H` (c12_63i := `c12_63i_M3_of69 rs hrows_ok hok hrs
+  R.c12_67 R.c12_68`), `remaining13_of_remaining12`, `conj12_of_remaining13H (R) (h69) (rs) (hrows_ok) (hok) (hrs)`.
+  Compiled 19:49:13–19:49:19 UTC, exit 0, 5.8 s, 6,696 MB; axioms of both theorems the standard three.
+  Outstanding hypotheses (all round 6, builder D): `h69` (`R6.c12_69_M3`), `rs`/`hrows_ok` (`R6M3.rows69_ok`),
+  `hok` (`R6.completeOK_rows69`), `hrs` (`R6Rows69All.rows69_survData`).
+- Final draft `pkg/F12S/Remaining13.lean` (d0fcf37d3a6db381; imports `F12S.Remaining12M3`, `R7M3`):
+  `conj12_of_remaining13 (R : Remaining13) : Niceness.conj12 := conj12_of_remaining12_M3 (remaining12_of_remaining13 R)`,
+  no hypotheses. Scratch twin `src/R7IntM3.lean` (ab79e8b5fc11acf0; imports `R6IntM3`, `R7M3`), NOT compiled: it
+  closes with one compile each of `R7M3` and `R7IntM3` once `build/R6M3.olean` and `build/R6IntM3.olean` exist.
+- `pkg/README-R7-draft.md` rewritten for the M3 form ("derived from `c12_67`, `c12_68` and a numeric ledger: built,
+  not audited"; 18 hypotheses; Lean check of the assembly, not a proof).
+
 ## Legs 4 and 7 (rows at M = 10⁹; reassigned from builder D by the director, 2026-12-23 ≈ 17:58 UTC)
 
 **Decision (leg 4): generalise, do not copy.** D's checker `R6Check69` (namespace `F12S.R6.C69`) has one global

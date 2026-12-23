@@ -1,0 +1,12 @@
+src/R6LayerDefs.lean:7:(`F12S/BRIEF-LEG6.md`, addendum of 16:17 UTC). No theorem, no `sorry`.
+src/R6LedgerDefs.lean:7:`Leaf.check`, `Cover` (in `R6Diag`, leg 13) and `Ledger69` (in `R6Final`, leg 15). No theorem, no `sorry`.
+src/R6Base.lean:7:(`F12S/BRIEF-LEG6.md` rule 4). No theorem, no `sorry`. Import reduced to `F12S.Defs` (which imports Mathlib).
+src/R6Check69SoundA.lean:96:syntax "qpos" : tactic
+src/R6Check69SoundA.lean:97:macro_rules
+src/R6Check69SoundN4a.lean:9:No `sorry`.
+src/R6Check69SoundN4.lean:11:`classes` of `decode pp r`. Nothing depends on `M`. No `sorry`.
+src/R6DiagId.lean:6:Helper file for `R6DiagSound` (I2 `leaf_sound`). Mathlib only. No `sorry`.
+src/R6Check69SoundN4b.lean:9:explicit hypotheses. Nothing here depends on `M`. No `sorry`.
+src/R6Diag.lean:10:needs. No `sorry`.
+src/R6DiagSound.lean:10:`Window.disjoint`. Frozen statement of `sketch/round6/R6Ledger.lean`. No `sorry`.
+src/R6DiagArith.lean:8:residues computed by `okCert`. No `sorry`.

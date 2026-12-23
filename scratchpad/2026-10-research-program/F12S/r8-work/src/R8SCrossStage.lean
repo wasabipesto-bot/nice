@@ -12,8 +12,8 @@ the long digit's cube labels (window `⌈m/10⌉`, W1 `cross_runs`) along `k ≡
 `F(k) − εx²/m` modulo `g` moves by `±392/m` per step (because `C(k + 8, 2) − C(k, 2) ≡ 0 (mod 4)` and `y³ = 7mA ± 49`).
 A centre with a small lift exists (heavy-seven (2)), and T1 with row 5 gives the contradiction.
 
-T1 and S6 are explicit hypotheses (rule 3): `hT1` has the form of builder A's announced `test_sep'`, `hS6` the
-frozen S6 type.
+T1 is builder A's `test_sep'`; its open `S3Est` enters as `hS3r` for the rows; S6 is the explicit hypothesis `hS6`
+with its frozen type (rule 3).
 -/
 
 set_option linter.unusedVariables false
@@ -99,21 +99,9 @@ set_option maxHeartbeats 1000000 in
 /-- the cross contradiction: a square window of a digit `x` with `g ∈ {1, 4}` that misses the cube labels of a digit
 `y` with `y³ = 7mA ± 49` over a cube window `[lo, hi]` of length about `m/10`, against row 5 -/
 theorem cross_contra
-    (hT1 : ∀ {m x E : ℕ} {ε A : ℤ} (hm : 9000000000000 ≤ m) (hx1 : 1 ≤ x) (hxm : x < m)
-      (hg : gN m x = 1 ∨ gN m x = 4 ∨ gN m x = 7) (hε : ε = 1 ∨ ε = -1) (hE : 8 ≤ E) (hEm : E ≤ m)
-      (F : ℤ → ℝ) (X : ℤ) (β γ : ℝ) (hF : ∀ k : ℤ, F k = X * ((k : ℝ) * ((k : ℝ) - 1) / 2) + β * k + γ)
-      (hX : Int.gcd X m = 7)
-      {q Qp T : ℕ} (hq1 : 1 ≤ q) (hqQ : q ≤ Qp) (hQp : Qp ≤ 80) (k₀ : ℤ) (hT : 1 ≤ T)
-      (t : ℤ → ℝ) (κ₀ κ₁ d₀ : ℝ) (ht : ∀ j : ℤ, t j = κ₀ + κ₁ * j) (htd : ∀ j : ℤ, |j| < T → |t j| ≤ d₀)
-      (hcong : ∀ j : ℤ, |j| < T → ∃ J : ℤ, F (k₀ + q * j) - ε * (x : ℝ) ^ 2 / m - t j = (gN m x : ℝ) * J)
-      (hwin : CrossWin m x E ε A F (k₀ - q * ((T : ℤ) - 1)) (k₀ + q * ((T : ℤ) - 1)))
-      {w h p c f : ℝ} (hh : 0 < h) (hhw : h ≤ w) (hc : 0 < c) (hcp : c ≤ p) (hw1 : w + h < 1) (hp1 : p + c < 1)
-      (harc : w + h ≤ ((E : ℝ) - 5) * gN m x / m) (hplat : d₀ + 2 * gN m x / M55 ≤ p - c)
-      (hf : 0 < f) (hfT : f * m - 1 ≤ T) (hfM : 2 < f * M55),
-      ∃ u u1 v v1 C b0 b1 : ℝ, 0 ≤ u ∧ 0 ≤ u1 ∧ 0 ≤ v ∧ 0 ≤ v1 ∧ 0 ≤ C ∧ 0 ≤ b0 ∧ 0 ≤ b1 ∧
-        u ≤ uU w h ∧ u1 ≤ u1U w h ∧ v ≤ uU p c ∧ v1 ≤ u1U p c ∧ C ≤ CU w h p c ∧ b0 ≤ b0U p c ∧
-        b1 ≤ b1U p c ∧ w - p ≤ Err 7 Qp 7 w p c f u u1 v v1 C b0 b1)
-    {rows : List Row55} (hL : Ledger55 rows) {m x y E : ℕ} {ε A lo hi s A0 : ℤ}
+    {rows : List Row55} (hL : Ledger55 rows)
+    (hS3r : ∀ r ∈ rows, S3Est (r.w : ℝ) r.h r.p r.c (7 * (r.Qp : ℝ) ^ 2 / M55))
+    {m x y E : ℕ} {ε A lo hi s A0 : ℤ}
     (hm : 9000000000000 ≤ m) (hx1 : 1 ≤ x) (hxm : x < m) (hg : gN m x = 1 ∨ gN m x = 4)
     (hε : ε = 1 ∨ ε = -1) (hE8 : 8 ≤ E) (hEm : E ≤ m) (hE85 : 85 * m ≤ 1000 * E)
     (hX : Int.gcd ((y : ℤ) ^ 3) m = 7) (hs : s = 1 ∨ s = -1) (hy3 : (y : ℤ) ^ 3 = 7 * m * A0 + 49 * s)
@@ -265,36 +253,22 @@ theorem cross_contra
     intro k; simp only [phase]; push_cast; ring
   have hgcases : gN m x = 1 ∨ gN m x = 4 ∨ gN m x = 7 := by rcases hg with h | h <;> omega
   obtain ⟨u', u1, v', v1, C, b0, b1, p1, p2, p3, p4, p5, p6, p7, q1, q2, q3, q4, q5, q6, q7, hle⟩ :=
-    hT1 (m := m) (x := x) (E := E) (ε := ε) (A := A) hm hx1 hxm hgcases hε hE8 hEm
+    test_sep' (m := m) (x := x) (E := E) (ε := ε) (A := A) hm hx1 hxm hgcases hε hE8 hEm
       (phase m y) ((y : ℤ) ^ 3) _ _ hF hX (q := 8) (Qp := r.Qp) (T := T)
       (by norm_num) (by rw [hQp]) (by rw [hQp]; norm_num) k₀ hTpos (fun j => κ₀ + κ₁ * j) κ₀ κ₁ d₀
       (fun j => rfl) htd hcong hwin'
       (w := r.w) (h := r.h) (p := r.p) (c := r.c) (f := r.f)
       (by exact_mod_cast o1) (by exact_mod_cast o2) (by exact_mod_cast o3) (by exact_mod_cast o4)
       (by exact_mod_cast o5) (by exact_mod_cast o6) harc hplat (by exact_mod_cast o7) (by linarith)
-      (by rw [M55]; exact_mod_cast o8)
+      (by rw [M55]; exact_mod_cast o8) (hS3r r hr)
   have hlt := hRow u' u1 v' v1 C b0 b1 p1 p2 p3 p4 p5 p6 p7 q1 q2 q3 q4 q5 q6 q7
   rw [hlhs] at hlt
   push_cast at hlt
   linarith
 
 set_option maxHeartbeats 1000000 in
-/-- S7 with T1 (builder A's `test_sep'`) and S6 (frozen) as explicit hypotheses -/
+/-- S7 (primed: `1 ≤ u`, `1 ≤ v`) with S6 (frozen) and the rows' `S3Est` as explicit hypotheses (T1 = `test_sep'`) -/
 theorem stage_cross_H
-    (hT1 : ∀ {m x E : ℕ} {ε A : ℤ} (hm : 9000000000000 ≤ m) (hx1 : 1 ≤ x) (hxm : x < m)
-      (hg : gN m x = 1 ∨ gN m x = 4 ∨ gN m x = 7) (hε : ε = 1 ∨ ε = -1) (hE : 8 ≤ E) (hEm : E ≤ m)
-      (F : ℤ → ℝ) (X : ℤ) (β γ : ℝ) (hF : ∀ k : ℤ, F k = X * ((k : ℝ) * ((k : ℝ) - 1) / 2) + β * k + γ)
-      (hX : Int.gcd X m = 7)
-      {q Qp T : ℕ} (hq1 : 1 ≤ q) (hqQ : q ≤ Qp) (hQp : Qp ≤ 80) (k₀ : ℤ) (hT : 1 ≤ T)
-      (t : ℤ → ℝ) (κ₀ κ₁ d₀ : ℝ) (ht : ∀ j : ℤ, t j = κ₀ + κ₁ * j) (htd : ∀ j : ℤ, |j| < T → |t j| ≤ d₀)
-      (hcong : ∀ j : ℤ, |j| < T → ∃ J : ℤ, F (k₀ + q * j) - ε * (x : ℝ) ^ 2 / m - t j = (gN m x : ℝ) * J)
-      (hwin : CrossWin m x E ε A F (k₀ - q * ((T : ℤ) - 1)) (k₀ + q * ((T : ℤ) - 1)))
-      {w h p c f : ℝ} (hh : 0 < h) (hhw : h ≤ w) (hc : 0 < c) (hcp : c ≤ p) (hw1 : w + h < 1) (hp1 : p + c < 1)
-      (harc : w + h ≤ ((E : ℝ) - 5) * gN m x / m) (hplat : d₀ + 2 * gN m x / M55 ≤ p - c)
-      (hf : 0 < f) (hfT : f * m - 1 ≤ T) (hfM : 2 < f * M55),
-      ∃ u u1 v v1 C b0 b1 : ℝ, 0 ≤ u ∧ 0 ≤ u1 ∧ 0 ≤ v ∧ 0 ≤ v1 ∧ 0 ≤ C ∧ 0 ≤ b0 ∧ 0 ≤ b1 ∧
-        u ≤ uU w h ∧ u1 ≤ u1U w h ∧ v ≤ uU p c ∧ v1 ≤ u1U p c ∧ C ≤ CU w h p c ∧ b0 ≤ b0U p c ∧
-        b1 ≤ b1U p c ∧ w - p ≤ Err 7 Qp 7 w p c f u u1 v v1 C b0 b1)
     (hS6 : ∀ {rows : List Row55} (hL : Ledger55 rows) {i x : ℕ} (hi : 41 ≤ i)
       (hx1 : 1 ≤ x) (hxm : x < 7 * 2 ^ i) (hg : gN (7 * 2 ^ i) x = 7)
       (hend : KGe (7 * 2 ^ i + 1) x (E85 (7 * 2 ^ i)) ∨
@@ -303,7 +277,9 @@ theorem stage_cross_H
         ¬ KGe (7 * 2 ^ i + 1) x (E115 (7 * 2 ^ i)) ∧
         ¬ JGe (7 * 2 ^ i + 1) x (E115 (7 * 2 ^ i)))
 
-    {rows : List Row55} (hL : Ledger55 rows) {i n u v a c : ℕ} (hi : 41 ≤ i)
+    {rows : List Row55} (hL : Ledger55 rows)
+    (hS3r : ∀ r ∈ rows, S3Est (r.w : ℝ) r.h r.p r.c (7 * (r.Qp : ℝ) ^ 2 / M55))
+    {i n u v a c : ℕ} (hi : 41 ≤ i)
     (hd : Nat.digits (7 * 2 ^ i + 1) n = List.replicate v c ++ List.replicate u a) (hN : Nice (7 * 2 ^ i + 1) n)
     (hac : a ≠ c) (ha1 : 1 ≤ a) (ham : a < 7 * 2 ^ i) (hc1 : 1 ≤ c) (hcm : c < 7 * 2 ^ i)
     (hu1 : 1 ≤ u) (hv1 : 1 ≤ v) :
@@ -361,7 +337,7 @@ theorem stage_cross_H
     obtain ⟨s, A0, hs, hy3⟩ := hsix a hA
     have hW := (cross_runs (by omega) hd hN hac ha1 ham hc1 hcm (E := bar m) (E' := E85 m)
       (by omega) (by omega) (by omega) hv85).2
-    exact cross_contra hT1 hL hmbig hc1 hcm hg14 (Or.inr rfl) (by omega) (by omega) hE1
+    exact cross_contra hL hS3r hmbig hc1 hcm hg14 (Or.inr rfl) (by omega) (by omega) hE1
       (by rw [← hmZ]; exact cross_gcd_cube (by omega) hga) hs hy3 hW
       (by push_cast; have : (m : ℤ) ≤ 10 * (bar m : ℤ) := by exact_mod_cast hB1
           linarith)
@@ -393,7 +369,7 @@ theorem stage_cross_H
     obtain ⟨s, A0, hs, hy3⟩ := hsix c hC
     have hW := (cross_runs (by omega) hd hN hac ha1 ham hc1 hcm (E := E85 m) (E' := bar m)
       (by omega) (by omega) hu85 (by omega)).1
-    exact cross_contra hT1 hL hmbig ha1 ham hg14 (Or.inl rfl) (by omega) (by omega) hE1
+    exact cross_contra hL hS3r hmbig ha1 ham hg14 (Or.inl rfl) (by omega) (by omega) hE1
       (by rw [← hmZ]; exact cross_gcd_cube (by omega) hgc) hs hy3 hW
       (by push_cast; have : (m : ℤ) ≤ 10 * (bar m : ℤ) := by exact_mod_cast hB1
           linarith)
