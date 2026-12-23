@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 15:16 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 15:33 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -225,15 +225,29 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   model's count. It also uses the permutation phase lemma (two independent readers, EX.2) and written statements of the
   outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`): §17 (3), (5) and the proofs of (4), (6), read line by line
   here; §§8 and 10 read line by line by one reader each (EX.4; one repair of substance in §10, R1, which the paper's own method supplies); five estimates they call (§2's real mixing estimate, §3's offset energy bound, §4.2's use of §2 beyond its stated range, §6's equidistribution step, §7's smoothing cost) read but not re-derived; none is in Lean for prime powers. The route
-  was proposed by an outside model (AG.3). *Open:* **H1 (Lemma F′, product form):** there is b₀ such that for every admissible prime power b ≥ b₀ (b mod 5 ≠ 1, b mod 4 ≠ 3; L = ⌈b/5⌉): if φ_j (j over the digit positions of n² and n³) are functions [b] → ℂ with |φ_j| ≤ 1, and a set 𝒥 of cube positions L + i with .01L ≤ i < .99L has |𝒥| ≥ c*L and F(φ_j) ≤ η_b for j ∈ 𝒥, then |E_(n∈A_b) ∏_j φ_j(digit_j(n², n³))| ≤ e^(−Kb); here c* = 5·10⁻¹⁸, η_b = (log b)^(−1/4), F(φ) = sup_(β∈ℝ) |mean_(d<b) φ(d)e(βd)|, and any fixed K > 1 + 2.2·ln 2 ≈ 2.53 suffices (K = 3 in the text). Its
+  was proposed by an outside model (AG.3). *Open:* **H1 (Lemma F′, product form):** there is b₀ such that for every admissible prime power b ≥ b₀ (b mod 5 ≠ 1, b mod 4 ≠ 3; L = ⌈b/5⌉): if φ_j (j over the digit positions of n² and n³) are functions [b] → ℂ with |φ_j| ≤ 1, and a set 𝒥 of cube positions L + i with .01L ≤ i < .99L has |𝒥| ≥ c*L and F(φ_j) ≤ η_b for j ∈ 𝒥, then |E_(n∈A_b) ∏_j φ_j(digit_j(n², n³))| ≤ e^(−Kb); here c* = 5·10⁻¹⁸, η_b = (log b)^(−1/4), F(φ) = sup_(β∈ℝ) |mean_(d<b) φ(d)e(βd)|, and any fixed K > 2.3322 suffices (EX.7, Proposition K; `EX/CONDITIONAL.md` states K > 1 + 2.2·ln 2 ≈ 2.53 and uses K = 3). Its
   quadratic special case and first statement is Lemma Q (EX.1): let τ > 0 and K > 0 be fixed; for every set S of at least
   τL middle indices in [.01L, .99L], units c_i mod b (i ∈ S) and digit factors of modulus ≤ 1 at all other positions,
   |E_(n∈A_b) ∏_(i∈S) e(c_i·d_(L+i)(n³)²/b)·∏ f_j(digit_j)| ≤ e^(−Kb) for b ≥ b₀(τ, K). H1 cannot be proved by the outside
-  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Methods (EX.5): ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) with few flat positions is a separate matter, under check. The sup-norm method along squares is the one published method of the right kind; it breaks for cubes at a named step (after two
+  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Methods (EX.5): ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) below half the band is proved by an ℓ¹ method (EX.6). The sup-norm method along squares is the one published method of the right kind; it breaks for cubes at a named step (after two
   van der Corput steps the cube window is longer than n, and the alternating sum over four shifted cubes is 6rs′n + const, not
   constant). Also open: a re-derivation of the five estimates above and second readers for §§8 and 10; effective thresholds. *Kill criteria:* a Fourier-flat product over the cube's middle digits whose
   root average is far above the model's at some base (H1 false); or a proof that every reduction to linear windows
   retains a Gowers cube of dimension ≥ 3. Files: `EX/`, `ADVISOR/2026-12-23-exist.md`.
+  - *Proved toward it (EX.6; written, refereed once):* pure Lemma Q for cubes, |E_(A_b) ∏_(i∈S) e(c_i d_(L+i)(n³)²/b)| ≤ e^(−Kb)
+    for every S ⊆ [0, L) with 2(Kb + 1)/ln(b/2) ≤ |S| ≤ (1/2 − 2ε)L and all units c_i, for b ≥ b₀(ε, K); also with arbitrary
+    factors at the lowest and top positions, trivial gaps and fewer than (Δ/2 − ε)L heavy band factors. b₀ is astronomically
+    large (about 10^150 for K = 3, |S| ≤ L/4, from the written chain).
+  - *Open, exactly:* (O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L (a uniform cubic Weyl saving b^(−θL), θ > |S|/(2L), at
+    moduli in (b^L, b^(2L)] would give it); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the
+    core of H1).
+  - *Relative single-digit decoupling is false on A_b,* even for a flat factor (discrepancy ≥ b^(−1/2)/2; EX.6): a proof of
+    H1 has to give absolute bounds.
+  - *Intermediate targets (EX.7; written, refereed once):* Route T, a bound at relative precision e^(−κL), κ > 0.0896, on the
+    comparison error of the full middle product (a function of the middle histogram), and Lemma Q_D (Lemma Q with a mask
+    1_E at each i ∈ S). Chain: H1 (K > 2.3322) + §17 ⇒ pointwise T ⇒ integrated T; integrated T + H2 + H3 ⇒ existence at the
+    model rate; pointwise T ⇒ Q_full; Lemma Q_D (K > 2.055) ⇒ Q_full; Q_full ⇒ nothing shown; S(ε) + H2 + H3 ⇒ existence
+    without H1.
 - **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, show
   Pr(X ∩ Y, D(n) ≥ θb) ≥ e^(−0.85b) for some θ > 0.9492 (the outside companion's 0.949); the uniform model allows every
   θ < 0.9687 (0.9748 at rate 0.867). *First statement:* an end comparison (the paper's §10 (2e)) for end windows longer

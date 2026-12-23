@@ -1,0 +1,480 @@
+RUN b=29 k=1 restr=a mode=r cfg=0 res=0 sweeps=3 value=1.861611e-01 S=3 c=1
+RUN b=29 k=1 restr=a mode=r cfg=0 res=1 sweeps=40 value=1.439144e-02 S=3 c=1
+RUN b=29 k=1 restr=a mode=r cfg=0 res=2 sweeps=40 value=1.458147e-02 S=3 c=1
+RUN b=29 k=1 restr=a mode=r cfg=1 res=0 sweeps=6 value=1.854034e-01 S=3 c=20
+RUN b=29 k=1 restr=a mode=r cfg=1 res=1 sweeps=40 value=1.467675e-02 S=3 c=20
+RUN b=29 k=1 restr=a mode=r cfg=1 res=2 sweeps=40 value=1.448948e-02 S=3 c=20
+RUN b=29 k=1 restr=a mode=r cfg=2 res=0 sweeps=5 value=1.856915e-01 S=1 c=6
+RUN b=29 k=1 restr=a mode=r cfg=2 res=1 sweeps=40 value=1.434334e-02 S=1 c=6
+RUN b=29 k=1 restr=a mode=r cfg=2 res=2 sweeps=40 value=1.439297e-02 S=1 c=6
+RUN b=29 k=1 restr=a mode=r cfg=3 res=0 sweeps=6 value=1.861715e-01 S=5 c=16
+RUN b=29 k=1 restr=a mode=r cfg=3 res=1 sweeps=40 value=1.435014e-02 S=5 c=16
+RUN b=29 k=1 restr=a mode=r cfg=3 res=2 sweeps=40 value=1.475091e-02 S=5 c=16
+CELL b=29 k=1 restr=a mode=r max=1.861715e-01 M0=1.856953e-01 bestcfg=3 bestres=0
+BEST b=29 k=1 restr=a nonconst: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.81 0.00 0.00 0.00 0.00 0.00
+RUN b=29 k=1 restr=a mode=u cfg=0 res=0 sweeps=2 value=1.859575e-01 S=3 c=1
+RUN b=29 k=1 restr=a mode=u cfg=0 res=1 sweeps=40 value=1.534694e-02 S=3 c=1
+RUN b=29 k=1 restr=a mode=u cfg=0 res=2 sweeps=40 value=1.519528e-02 S=3 c=1
+RUN b=29 k=1 restr=a mode=u cfg=1 res=0 sweeps=2 value=1.855624e-01 S=3 c=20
+RUN b=29 k=1 restr=a mode=u cfg=1 res=1 sweeps=40 value=1.528573e-02 S=3 c=20
+RUN b=29 k=1 restr=a mode=u cfg=1 res=2 sweeps=40 value=1.530866e-02 S=3 c=20
+RUN b=29 k=1 restr=a mode=u cfg=2 res=0 sweeps=2 value=1.861288e-01 S=1 c=6
+RUN b=29 k=1 restr=a mode=u cfg=2 res=1 sweeps=40 value=1.511545e-02 S=1 c=6
+RUN b=29 k=1 restr=a mode=u cfg=2 res=2 sweeps=40 value=1.507013e-02 S=1 c=6
+RUN b=29 k=1 restr=a mode=u cfg=3 res=0 sweeps=2 value=1.864098e-01 S=5 c=16
+RUN b=29 k=1 restr=a mode=u cfg=3 res=1 sweeps=40 value=1.525734e-02 S=5 c=16
+RUN b=29 k=1 restr=a mode=u cfg=3 res=2 sweeps=40 value=1.506183e-02 S=5 c=16
+CELL b=29 k=1 restr=a mode=u max=1.864098e-01 M0=1.856953e-01 bestcfg=3 bestres=0
+RUN b=29 k=1 restr=a mode=p cfg=0 res=0 sweeps=8 value=1.861601e-01 S=3 c=1
+RUN b=29 k=1 restr=a mode=p cfg=0 res=1 sweeps=40 value=1.439333e-02 S=3 c=1
+RUN b=29 k=1 restr=a mode=p cfg=0 res=2 sweeps=40 value=1.459997e-02 S=3 c=1
+RUN b=29 k=1 restr=a mode=p cfg=1 res=0 sweeps=4 value=1.853967e-01 S=3 c=20
+RUN b=29 k=1 restr=a mode=p cfg=1 res=1 sweeps=40 value=1.445241e-02 S=3 c=20
+RUN b=29 k=1 restr=a mode=p cfg=1 res=2 sweeps=40 value=1.443787e-02 S=3 c=20
+RUN b=29 k=1 restr=a mode=p cfg=2 res=0 sweeps=6 value=1.856900e-01 S=1 c=6
+RUN b=29 k=1 restr=a mode=p cfg=2 res=1 sweeps=40 value=1.445903e-02 S=1 c=6
+RUN b=29 k=1 restr=a mode=p cfg=2 res=2 sweeps=40 value=1.441409e-02 S=1 c=6
+RUN b=29 k=1 restr=a mode=p cfg=3 res=0 sweeps=9 value=1.861469e-01 S=5 c=16
+RUN b=29 k=1 restr=a mode=p cfg=3 res=1 sweeps=40 value=1.452295e-02 S=5 c=16
+RUN b=29 k=1 restr=a mode=p cfg=3 res=2 sweeps=40 value=1.448728e-02 S=5 c=16
+CELL b=29 k=1 restr=a mode=p max=1.861601e-01 M0=1.856953e-01 bestcfg=0 bestres=0
+RUN b=29 k=1 restr=c mode=r cfg=0 res=0 sweeps=2 value=1.860790e-01 S=3 c=1
+RUN b=29 k=1 restr=c mode=r cfg=0 res=1 sweeps=40 value=1.130522e-02 S=3 c=1
+RUN b=29 k=1 restr=c mode=r cfg=0 res=2 sweeps=40 value=1.141664e-02 S=3 c=1
+RUN b=29 k=1 restr=c mode=r cfg=1 res=0 sweeps=3 value=1.853200e-01 S=3 c=20
+RUN b=29 k=1 restr=c mode=r cfg=1 res=1 sweeps=40 value=1.133742e-02 S=3 c=20
+RUN b=29 k=1 restr=c mode=r cfg=1 res=2 sweeps=40 value=1.115702e-02 S=3 c=20
+RUN b=29 k=1 restr=c mode=r cfg=2 res=0 sweeps=2 value=1.856176e-01 S=1 c=6
+RUN b=29 k=1 restr=c mode=r cfg=2 res=1 sweeps=40 value=1.129327e-02 S=1 c=6
+RUN b=29 k=1 restr=c mode=r cfg=2 res=2 sweeps=40 value=1.131661e-02 S=1 c=6
+RUN b=29 k=1 restr=c mode=r cfg=3 res=0 sweeps=2 value=1.860780e-01 S=5 c=16
+RUN b=29 k=1 restr=c mode=r cfg=3 res=1 sweeps=40 value=1.138472e-02 S=5 c=16
+RUN b=29 k=1 restr=c mode=r cfg=3 res=2 sweeps=40 value=1.143277e-02 S=5 c=16
+CELL b=29 k=1 restr=c mode=r max=1.860790e-01 M0=1.856953e-01 bestcfg=0 bestres=0
+BEST b=29 k=1 restr=c nonconst: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.81 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+RUN b=29 k=1 restr=c mode=u cfg=0 res=0 sweeps=2 value=1.857809e-01 S=3 c=1
+RUN b=29 k=1 restr=c mode=u cfg=0 res=1 sweeps=40 value=1.126527e-02 S=3 c=1
+RUN b=29 k=1 restr=c mode=u cfg=0 res=2 sweeps=40 value=1.117676e-02 S=3 c=1
+RUN b=29 k=1 restr=c mode=u cfg=1 res=0 sweeps=2 value=1.857631e-01 S=3 c=20
+RUN b=29 k=1 restr=c mode=u cfg=1 res=1 sweeps=40 value=1.147137e-02 S=3 c=20
+RUN b=29 k=1 restr=c mode=u cfg=1 res=2 sweeps=40 value=1.159891e-02 S=3 c=20
+RUN b=29 k=1 restr=c mode=u cfg=2 res=0 sweeps=2 value=1.858041e-01 S=1 c=6
+RUN b=29 k=1 restr=c mode=u cfg=2 res=1 sweeps=40 value=1.140164e-02 S=1 c=6
+RUN b=29 k=1 restr=c mode=u cfg=2 res=2 sweeps=40 value=1.155027e-02 S=1 c=6
+RUN b=29 k=1 restr=c mode=u cfg=3 res=0 sweeps=2 value=1.856583e-01 S=5 c=16
+RUN b=29 k=1 restr=c mode=u cfg=3 res=1 sweeps=40 value=1.140906e-02 S=5 c=16
+RUN b=29 k=1 restr=c mode=u cfg=3 res=2 sweeps=40 value=1.150506e-02 S=5 c=16
+CELL b=29 k=1 restr=c mode=u max=1.858041e-01 M0=1.856953e-01 bestcfg=2 bestres=0
+RUN b=29 k=1 restr=c mode=p cfg=0 res=0 sweeps=3 value=1.860678e-01 S=3 c=1
+RUN b=29 k=1 restr=c mode=p cfg=0 res=1 sweeps=40 value=1.120892e-02 S=3 c=1
+RUN b=29 k=1 restr=c mode=p cfg=0 res=2 sweeps=40 value=1.159256e-02 S=3 c=1
+RUN b=29 k=1 restr=c mode=p cfg=1 res=0 sweeps=2 value=1.853247e-01 S=3 c=20
+RUN b=29 k=1 restr=c mode=p cfg=1 res=1 sweeps=40 value=1.139638e-02 S=3 c=20
+RUN b=29 k=1 restr=c mode=p cfg=1 res=2 sweeps=40 value=1.140846e-02 S=3 c=20
+RUN b=29 k=1 restr=c mode=p cfg=2 res=0 sweeps=4 value=1.856266e-01 S=1 c=6
+RUN b=29 k=1 restr=c mode=p cfg=2 res=1 sweeps=40 value=1.136593e-02 S=1 c=6
+RUN b=29 k=1 restr=c mode=p cfg=2 res=2 sweeps=40 value=1.144248e-02 S=1 c=6
+RUN b=29 k=1 restr=c mode=p cfg=3 res=0 sweeps=2 value=1.860437e-01 S=5 c=16
+RUN b=29 k=1 restr=c mode=p cfg=3 res=1 sweeps=40 value=1.134256e-02 S=5 c=16
+RUN b=29 k=1 restr=c mode=p cfg=3 res=2 sweeps=40 value=1.134566e-02 S=5 c=16
+CELL b=29 k=1 restr=c mode=p max=1.860678e-01 M0=1.856953e-01 bestcfg=0 bestres=0
+RUN b=29 k=1 restr=e mode=r cfg=0 res=0 sweeps=3 value=1.861240e-01 S=3 c=1
+RUN b=29 k=1 restr=e mode=r cfg=0 res=1 sweeps=40 value=1.292931e-02 S=3 c=1
+RUN b=29 k=1 restr=e mode=r cfg=0 res=2 sweeps=40 value=1.299419e-02 S=3 c=1
+RUN b=29 k=1 restr=e mode=r cfg=1 res=0 sweeps=6 value=1.853627e-01 S=3 c=20
+RUN b=29 k=1 restr=e mode=r cfg=1 res=1 sweeps=40 value=1.289676e-02 S=3 c=20
+RUN b=29 k=1 restr=e mode=r cfg=1 res=2 sweeps=40 value=1.287917e-02 S=3 c=20
+RUN b=29 k=1 restr=e mode=r cfg=2 res=0 sweeps=5 value=1.856614e-01 S=1 c=6
+RUN b=29 k=1 restr=e mode=r cfg=2 res=1 sweeps=40 value=1.288909e-02 S=1 c=6
+RUN b=29 k=1 restr=e mode=r cfg=2 res=2 sweeps=40 value=1.290567e-02 S=1 c=6
+RUN b=29 k=1 restr=e mode=r cfg=3 res=0 sweeps=6 value=1.861269e-01 S=5 c=16
+RUN b=29 k=1 restr=e mode=r cfg=3 res=1 sweeps=40 value=1.299835e-02 S=5 c=16
+RUN b=29 k=1 restr=e mode=r cfg=3 res=2 sweeps=40 value=1.295936e-02 S=5 c=16
+CELL b=29 k=1 restr=e mode=r max=1.861269e-01 M0=1.856953e-01 bestcfg=3 bestres=0
+BEST b=29 k=1 restr=e nonconst: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.81 0.00 0.00 0.00 0.00 0.00
+RUN b=29 k=1 restr=e mode=u cfg=0 res=0 sweeps=2 value=1.857955e-01 S=3 c=1
+RUN b=29 k=1 restr=e mode=u cfg=0 res=1 sweeps=40 value=1.377056e-02 S=3 c=1
+RUN b=29 k=1 restr=e mode=u cfg=0 res=2 sweeps=40 value=1.385095e-02 S=3 c=1
+RUN b=29 k=1 restr=e mode=u cfg=1 res=0 sweeps=2 value=1.860670e-01 S=3 c=20
+RUN b=29 k=1 restr=e mode=u cfg=1 res=1 sweeps=40 value=1.375743e-02 S=3 c=20
+RUN b=29 k=1 restr=e mode=u cfg=1 res=2 sweeps=40 value=1.359294e-02 S=3 c=20
+RUN b=29 k=1 restr=e mode=u cfg=2 res=0 sweeps=2 value=1.855945e-01 S=1 c=6
+RUN b=29 k=1 restr=e mode=u cfg=2 res=1 sweeps=40 value=1.376895e-02 S=1 c=6
+RUN b=29 k=1 restr=e mode=u cfg=2 res=2 sweeps=40 value=1.372637e-02 S=1 c=6
+RUN b=29 k=1 restr=e mode=u cfg=3 res=0 sweeps=2 value=1.864838e-01 S=5 c=16
+RUN b=29 k=1 restr=e mode=u cfg=3 res=1 sweeps=40 value=1.383535e-02 S=5 c=16
+RUN b=29 k=1 restr=e mode=u cfg=3 res=2 sweeps=40 value=1.376156e-02 S=5 c=16
+CELL b=29 k=1 restr=e mode=u max=1.864838e-01 M0=1.856953e-01 bestcfg=3 bestres=0
+RUN b=29 k=1 restr=e mode=p cfg=0 res=0 sweeps=6 value=1.861347e-01 S=3 c=1
+RUN b=29 k=1 restr=e mode=p cfg=0 res=1 sweeps=40 value=1.287419e-02 S=3 c=1
+RUN b=29 k=1 restr=e mode=p cfg=0 res=2 sweeps=40 value=1.300837e-02 S=3 c=1
+RUN b=29 k=1 restr=e mode=p cfg=1 res=0 sweeps=4 value=1.853629e-01 S=3 c=20
+RUN b=29 k=1 restr=e mode=p cfg=1 res=1 sweeps=40 value=1.284489e-02 S=3 c=20
+RUN b=29 k=1 restr=e mode=p cfg=1 res=2 sweeps=40 value=1.290037e-02 S=3 c=20
+RUN b=29 k=1 restr=e mode=p cfg=2 res=0 sweeps=5 value=1.856676e-01 S=1 c=6
+RUN b=29 k=1 restr=e mode=p cfg=2 res=1 sweeps=40 value=1.315108e-02 S=1 c=6
+RUN b=29 k=1 restr=e mode=p cfg=2 res=2 sweeps=40 value=1.297513e-02 S=1 c=6
+RUN b=29 k=1 restr=e mode=p cfg=3 res=0 sweeps=5 value=1.860983e-01 S=5 c=16
+RUN b=29 k=1 restr=e mode=p cfg=3 res=1 sweeps=40 value=1.303464e-02 S=5 c=16
+RUN b=29 k=1 restr=e mode=p cfg=3 res=2 sweeps=40 value=1.298207e-02 S=5 c=16
+CELL b=29 k=1 restr=e mode=p max=1.861347e-01 M0=1.856953e-01 bestcfg=0 bestres=0
+RUN b=29 k=2 restr=a mode=r cfg=0 res=0 sweeps=14 value=3.542612e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=r cfg=0 res=1 sweeps=40 value=1.417188e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=r cfg=0 res=2 sweeps=40 value=1.434576e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=r cfg=1 res=0 sweeps=37 value=3.521837e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=r cfg=1 res=1 sweeps=40 value=1.402121e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=r cfg=1 res=2 sweeps=40 value=1.422723e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=r cfg=2 res=0 sweeps=40 value=3.549573e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=r cfg=2 res=1 sweeps=40 value=1.427249e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=r cfg=2 res=2 sweeps=40 value=1.424566e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=r cfg=3 res=0 sweeps=40 value=3.541141e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=a mode=r cfg=3 res=1 sweeps=40 value=1.418033e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=a mode=r cfg=3 res=2 sweeps=40 value=1.431012e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=a mode=r max=3.549573e-02 M0=3.448276e-02 bestcfg=2 bestres=0
+BEST b=29 k=2 restr=a nonconst: 0.97 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.81 0.81 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+RUN b=29 k=2 restr=a mode=u cfg=0 res=0 sweeps=4 value=3.566961e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=u cfg=0 res=1 sweeps=40 value=1.484564e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=u cfg=0 res=2 sweeps=40 value=1.492751e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=u cfg=1 res=0 sweeps=4 value=3.567541e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=u cfg=1 res=1 sweeps=40 value=1.489022e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=u cfg=1 res=2 sweeps=40 value=1.478771e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=u cfg=2 res=0 sweeps=4 value=3.546843e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=u cfg=2 res=1 sweeps=40 value=1.495512e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=u cfg=2 res=2 sweeps=40 value=1.478571e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=u cfg=3 res=0 sweeps=4 value=3.612363e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=a mode=u cfg=3 res=1 sweeps=40 value=1.499722e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=a mode=u cfg=3 res=2 sweeps=40 value=1.472867e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=a mode=u max=3.612363e-02 M0=3.448276e-02 bestcfg=3 bestres=0
+RUN b=29 k=2 restr=a mode=p cfg=0 res=0 sweeps=17 value=3.548268e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=p cfg=0 res=1 sweeps=40 value=1.433136e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=p cfg=0 res=2 sweeps=40 value=1.426325e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=a mode=p cfg=1 res=0 sweeps=33 value=3.520096e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=p cfg=1 res=1 sweeps=40 value=1.413292e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=p cfg=1 res=2 sweeps=40 value=1.447607e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=a mode=p cfg=2 res=0 sweeps=40 value=3.555856e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=p cfg=2 res=1 sweeps=40 value=1.411256e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=p cfg=2 res=2 sweeps=40 value=1.424859e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=a mode=p cfg=3 res=0 sweeps=25 value=3.529615e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=a mode=p cfg=3 res=1 sweeps=40 value=1.414868e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=a mode=p cfg=3 res=2 sweeps=40 value=1.422357e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=a mode=p max=3.555856e-02 M0=3.448276e-02 bestcfg=2 bestres=0
+RUN b=29 k=2 restr=c mode=r cfg=0 res=0 sweeps=4 value=3.509394e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=r cfg=0 res=1 sweeps=40 value=1.097477e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=r cfg=0 res=2 sweeps=40 value=1.102954e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=r cfg=1 res=0 sweeps=5 value=3.486876e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=r cfg=1 res=1 sweeps=40 value=1.113906e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=r cfg=1 res=2 sweeps=40 value=1.095670e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=r cfg=2 res=0 sweeps=4 value=3.515175e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=r cfg=2 res=1 sweeps=40 value=1.104938e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=r cfg=2 res=2 sweeps=40 value=1.095121e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=r cfg=3 res=0 sweeps=6 value=3.500259e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=c mode=r cfg=3 res=1 sweeps=40 value=1.110786e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=c mode=r cfg=3 res=2 sweeps=40 value=1.087823e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=c mode=r max=3.515175e-02 M0=3.448276e-02 bestcfg=2 bestres=0
+BEST b=29 k=2 restr=c nonconst: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.81 0.81 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+RUN b=29 k=2 restr=c mode=u cfg=0 res=0 sweeps=4 value=3.477895e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=u cfg=0 res=1 sweeps=40 value=1.104094e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=u cfg=0 res=2 sweeps=40 value=1.107582e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=u cfg=1 res=0 sweeps=4 value=3.525970e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=u cfg=1 res=1 sweeps=40 value=1.097582e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=u cfg=1 res=2 sweeps=40 value=1.118295e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=u cfg=2 res=0 sweeps=4 value=3.484613e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=u cfg=2 res=1 sweeps=40 value=1.126330e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=u cfg=2 res=2 sweeps=40 value=1.106902e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=u cfg=3 res=0 sweeps=4 value=3.512874e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=c mode=u cfg=3 res=1 sweeps=40 value=1.087401e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=c mode=u cfg=3 res=2 sweeps=40 value=1.122886e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=c mode=u max=3.525970e-02 M0=3.448276e-02 bestcfg=1 bestres=0
+RUN b=29 k=2 restr=c mode=p cfg=0 res=0 sweeps=6 value=3.512715e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=p cfg=0 res=1 sweeps=40 value=1.080054e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=p cfg=0 res=2 sweeps=40 value=1.107873e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=c mode=p cfg=1 res=0 sweeps=6 value=3.489671e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=p cfg=1 res=1 sweeps=40 value=1.121039e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=p cfg=1 res=2 sweeps=40 value=1.095258e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=c mode=p cfg=2 res=0 sweeps=4 value=3.516295e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=p cfg=2 res=1 sweeps=40 value=1.114326e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=p cfg=2 res=2 sweeps=40 value=1.089755e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=c mode=p cfg=3 res=0 sweeps=6 value=3.488304e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=c mode=p cfg=3 res=1 sweeps=40 value=1.120262e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=c mode=p cfg=3 res=2 sweeps=40 value=1.095702e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=c mode=p max=3.516295e-02 M0=3.448276e-02 bestcfg=2 bestres=0
+RUN b=29 k=2 restr=e mode=r cfg=0 res=0 sweeps=13 value=3.530622e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=r cfg=0 res=1 sweeps=40 value=1.316730e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=r cfg=0 res=2 sweeps=40 value=1.292134e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=r cfg=1 res=0 sweeps=39 value=3.507832e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=r cfg=1 res=1 sweeps=40 value=1.308713e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=r cfg=1 res=2 sweeps=40 value=1.310639e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=r cfg=2 res=0 sweeps=40 value=3.535215e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=r cfg=2 res=1 sweeps=40 value=1.312398e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=r cfg=2 res=2 sweeps=40 value=1.322308e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=r cfg=3 res=0 sweeps=40 value=3.527953e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=e mode=r cfg=3 res=1 sweeps=40 value=1.309866e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=e mode=r cfg=3 res=2 sweeps=40 value=1.316827e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=e mode=r max=3.535215e-02 M0=3.448276e-02 bestcfg=2 bestres=0
+BEST b=29 k=2 restr=e nonconst: 0.97 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.81 0.81 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+RUN b=29 k=2 restr=e mode=u cfg=0 res=0 sweeps=4 value=3.573032e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=u cfg=0 res=1 sweeps=40 value=1.370475e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=u cfg=0 res=2 sweeps=40 value=1.380419e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=u cfg=1 res=0 sweeps=4 value=3.515063e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=u cfg=1 res=1 sweeps=40 value=1.364598e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=u cfg=1 res=2 sweeps=40 value=1.363974e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=u cfg=2 res=0 sweeps=4 value=3.546194e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=u cfg=2 res=1 sweeps=40 value=1.377154e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=u cfg=2 res=2 sweeps=40 value=1.371920e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=u cfg=3 res=0 sweeps=4 value=3.528810e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=e mode=u cfg=3 res=1 sweeps=40 value=1.377210e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=e mode=u cfg=3 res=2 sweeps=40 value=1.366005e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=e mode=u max=3.573032e-02 M0=3.448276e-02 bestcfg=0 bestres=0
+RUN b=29 k=2 restr=e mode=p cfg=0 res=0 sweeps=30 value=3.532017e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=p cfg=0 res=1 sweeps=40 value=1.312029e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=p cfg=0 res=2 sweeps=40 value=1.292129e-02 S=2,3 c=1,1
+RUN b=29 k=2 restr=e mode=p cfg=1 res=0 sweeps=40 value=3.498785e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=p cfg=1 res=1 sweeps=40 value=1.287384e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=p cfg=1 res=2 sweeps=40 value=1.316461e-02 S=2,3 c=19,4
+RUN b=29 k=2 restr=e mode=p cfg=2 res=0 sweeps=32 value=3.539542e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=p cfg=2 res=1 sweeps=40 value=1.312097e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=p cfg=2 res=2 sweeps=40 value=1.301810e-02 S=3,2 c=14,4
+RUN b=29 k=2 restr=e mode=p cfg=3 res=0 sweeps=38 value=3.514836e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=e mode=p cfg=3 res=1 sweeps=40 value=1.279613e-02 S=1,5 c=10,23
+RUN b=29 k=2 restr=e mode=p cfg=3 res=2 sweeps=40 value=1.289303e-02 S=1,5 c=10,23
+CELL b=29 k=2 restr=e mode=p max=3.539542e-02 M0=3.448276e-02 bestcfg=2 bestres=0
+RUN b=29 k=3 restr=a mode=r cfg=0 res=0 sweeps=40 value=1.389498e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=r cfg=0 res=1 sweeps=40 value=1.404939e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=r cfg=0 res=2 sweeps=40 value=1.388681e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=r cfg=1 res=0 sweeps=40 value=1.397435e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=r cfg=1 res=1 sweeps=40 value=1.381428e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=r cfg=1 res=2 sweeps=40 value=1.405446e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=r cfg=2 res=0 sweeps=40 value=1.401520e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=r cfg=2 res=1 sweeps=40 value=1.404002e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=r cfg=2 res=2 sweeps=40 value=1.419449e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=r cfg=3 res=0 sweeps=40 value=1.400684e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=a mode=r cfg=3 res=1 sweeps=40 value=1.392914e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=a mode=r cfg=3 res=2 sweeps=40 value=1.406783e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=a mode=r max=1.419449e-02 M0=6.403288e-03 bestcfg=2 bestres=2
+BEST b=29 k=3 restr=a nonconst: 0.87 0.90 0.81 0.76 0.84 0.84 0.91 0.73 0.88 0.82 0.87 0.93 0.82 0.94 0.83 0.81 0.86 0.94 0.76 0.81 0.89 0.81 0.81 0.84 0.89 0.81 0.87 0.94 0.89
+RUN b=29 k=3 restr=a mode=u cfg=0 res=0 sweeps=40 value=1.456094e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=u cfg=0 res=1 sweeps=40 value=1.459536e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=u cfg=0 res=2 sweeps=40 value=1.461858e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=u cfg=1 res=0 sweeps=40 value=1.480727e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=u cfg=1 res=1 sweeps=40 value=1.461001e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=u cfg=1 res=2 sweeps=40 value=1.452224e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=u cfg=2 res=0 sweeps=40 value=1.474830e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=u cfg=2 res=1 sweeps=40 value=1.456650e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=u cfg=2 res=2 sweeps=40 value=1.455404e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=u cfg=3 res=0 sweeps=40 value=1.467280e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=a mode=u cfg=3 res=1 sweeps=40 value=1.474317e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=a mode=u cfg=3 res=2 sweeps=40 value=1.457452e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=a mode=u max=1.480727e-02 M0=6.403288e-03 bestcfg=1 bestres=0
+RUN b=29 k=3 restr=a mode=p cfg=0 res=0 sweeps=40 value=1.389365e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=p cfg=0 res=1 sweeps=40 value=1.384839e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=p cfg=0 res=2 sweeps=40 value=1.393642e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=a mode=p cfg=1 res=0 sweeps=40 value=1.393584e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=p cfg=1 res=1 sweeps=40 value=1.395581e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=p cfg=1 res=2 sweeps=40 value=1.404148e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=a mode=p cfg=2 res=0 sweeps=40 value=1.395883e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=p cfg=2 res=1 sweeps=40 value=1.386786e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=p cfg=2 res=2 sweeps=40 value=1.398769e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=a mode=p cfg=3 res=0 sweeps=40 value=1.406568e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=a mode=p cfg=3 res=1 sweeps=40 value=1.396828e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=a mode=p cfg=3 res=2 sweeps=40 value=1.404918e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=a mode=p max=1.406568e-02 M0=6.403288e-03 bestcfg=3 bestres=0
+RUN b=29 k=3 restr=c mode=r cfg=0 res=0 sweeps=40 value=1.061746e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=r cfg=0 res=1 sweeps=40 value=1.085802e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=r cfg=0 res=2 sweeps=40 value=1.074801e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=r cfg=1 res=0 sweeps=40 value=1.092274e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=r cfg=1 res=1 sweeps=40 value=1.052527e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=r cfg=1 res=2 sweeps=40 value=1.074501e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=r cfg=2 res=0 sweeps=40 value=1.062136e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=r cfg=2 res=1 sweeps=40 value=1.061409e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=r cfg=2 res=2 sweeps=40 value=1.067122e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=r cfg=3 res=0 sweeps=40 value=1.048373e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=c mode=r cfg=3 res=1 sweeps=40 value=1.059579e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=c mode=r cfg=3 res=2 sweeps=40 value=1.054248e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=c mode=r max=1.092274e-02 M0=6.403288e-03 bestcfg=1 bestres=0
+BEST b=29 k=3 restr=c nonconst: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.14 0.22 0.16 0.18 0.18 0.18 0.18 0.16 0.81 0.81 0.81 0.08 0.11 0.14 0.18 0.21 0.15
+RUN b=29 k=3 restr=c mode=u cfg=0 res=0 sweeps=40 value=1.093365e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=u cfg=0 res=1 sweeps=40 value=1.078818e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=u cfg=0 res=2 sweeps=40 value=1.077544e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=u cfg=1 res=0 sweeps=40 value=1.051055e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=u cfg=1 res=1 sweeps=40 value=1.055687e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=u cfg=1 res=2 sweeps=40 value=1.052793e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=u cfg=2 res=0 sweeps=40 value=1.057665e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=u cfg=2 res=1 sweeps=40 value=1.073343e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=u cfg=2 res=2 sweeps=40 value=1.083256e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=u cfg=3 res=0 sweeps=40 value=1.090136e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=c mode=u cfg=3 res=1 sweeps=40 value=1.077433e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=c mode=u cfg=3 res=2 sweeps=40 value=1.077421e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=c mode=u max=1.093365e-02 M0=6.403288e-03 bestcfg=0 bestres=0
+RUN b=29 k=3 restr=c mode=p cfg=0 res=0 sweeps=40 value=1.069973e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=p cfg=0 res=1 sweeps=40 value=1.072325e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=p cfg=0 res=2 sweeps=40 value=1.051978e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=c mode=p cfg=1 res=0 sweeps=40 value=1.072339e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=p cfg=1 res=1 sweeps=40 value=1.078104e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=p cfg=1 res=2 sweeps=40 value=1.080053e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=c mode=p cfg=2 res=0 sweeps=40 value=1.065299e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=p cfg=2 res=1 sweeps=40 value=1.067153e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=p cfg=2 res=2 sweeps=40 value=1.054487e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=c mode=p cfg=3 res=0 sweeps=40 value=1.087392e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=c mode=p cfg=3 res=1 sweeps=40 value=1.044896e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=c mode=p cfg=3 res=2 sweeps=40 value=1.062762e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=c mode=p max=1.087392e-02 M0=6.403288e-03 bestcfg=3 bestres=0
+RUN b=29 k=3 restr=e mode=r cfg=0 res=0 sweeps=40 value=1.286822e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=r cfg=0 res=1 sweeps=40 value=1.320322e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=r cfg=0 res=2 sweeps=40 value=1.305061e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=r cfg=1 res=0 sweeps=40 value=1.293526e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=r cfg=1 res=1 sweeps=40 value=1.308438e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=r cfg=1 res=2 sweeps=40 value=1.297608e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=r cfg=2 res=0 sweeps=40 value=1.310728e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=r cfg=2 res=1 sweeps=40 value=1.309266e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=r cfg=2 res=2 sweeps=40 value=1.281539e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=r cfg=3 res=0 sweeps=40 value=1.309903e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=e mode=r cfg=3 res=1 sweeps=40 value=1.312498e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=e mode=r cfg=3 res=2 sweeps=40 value=1.299988e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=e mode=r max=1.320322e-02 M0=6.403288e-03 bestcfg=0 bestres=1
+BEST b=29 k=3 restr=e nonconst: 0.93 0.93 0.88 0.86 0.75 0.85 0.84 0.89 0.82 0.86 0.93 0.81 0.87 0.87 0.98 0.77 0.90 0.92 0.00 0.00 0.81 0.81 0.81 0.00 0.95 0.76 0.82 0.78 0.95
+RUN b=29 k=3 restr=e mode=u cfg=0 res=0 sweeps=40 value=1.386636e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=u cfg=0 res=1 sweeps=40 value=1.390300e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=u cfg=0 res=2 sweeps=40 value=1.387906e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=u cfg=1 res=0 sweeps=40 value=1.382811e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=u cfg=1 res=1 sweeps=40 value=1.376190e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=u cfg=1 res=2 sweeps=40 value=1.387014e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=u cfg=2 res=0 sweeps=40 value=1.376759e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=u cfg=2 res=1 sweeps=40 value=1.391504e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=u cfg=2 res=2 sweeps=40 value=1.367645e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=u cfg=3 res=0 sweeps=40 value=1.382398e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=e mode=u cfg=3 res=1 sweeps=40 value=1.359327e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=e mode=u cfg=3 res=2 sweeps=40 value=1.390022e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=e mode=u max=1.391504e-02 M0=6.403288e-03 bestcfg=2 bestres=1
+RUN b=29 k=3 restr=e mode=p cfg=0 res=0 sweeps=40 value=1.295024e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=p cfg=0 res=1 sweeps=40 value=1.314398e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=p cfg=0 res=2 sweeps=40 value=1.310114e-02 S=2,3,4 c=1,1,1
+RUN b=29 k=3 restr=e mode=p cfg=1 res=0 sweeps=40 value=1.306199e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=p cfg=1 res=1 sweeps=40 value=1.305075e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=p cfg=1 res=2 sweeps=40 value=1.295469e-02 S=2,3,4 c=12,2,3
+RUN b=29 k=3 restr=e mode=p cfg=2 res=0 sweeps=40 value=1.303586e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=p cfg=2 res=1 sweeps=40 value=1.290742e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=p cfg=2 res=2 sweeps=40 value=1.321570e-02 S=4,1,3 c=24,2,4
+RUN b=29 k=3 restr=e mode=p cfg=3 res=0 sweeps=40 value=1.323901e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=e mode=p cfg=3 res=1 sweeps=40 value=1.317878e-02 S=1,5,2 c=15,6,19
+RUN b=29 k=3 restr=e mode=p cfg=3 res=2 sweeps=40 value=1.308592e-02 S=1,5,2 c=15,6,19
+CELL b=29 k=3 restr=e mode=p max=1.323901e-02 M0=6.403288e-03 bestcfg=3 bestres=0
+RUN b=29 k=4 restr=a mode=r cfg=0 res=0 sweeps=40 value=1.358228e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=r cfg=0 res=1 sweeps=40 value=1.371743e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=r cfg=0 res=2 sweeps=40 value=1.351061e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=r cfg=1 res=0 sweeps=40 value=1.386568e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=r cfg=1 res=1 sweeps=40 value=1.378192e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=r cfg=1 res=2 sweeps=40 value=1.366007e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=r cfg=2 res=0 sweeps=40 value=1.365784e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=r cfg=2 res=1 sweeps=40 value=1.377674e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=r cfg=2 res=2 sweeps=40 value=1.366961e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=r cfg=3 res=0 sweeps=40 value=1.349178e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=a mode=r cfg=3 res=1 sweeps=40 value=1.350429e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=a mode=r cfg=3 res=2 sweeps=40 value=1.367431e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=a mode=r max=1.386568e-02 M0=1.189061e-03 bestcfg=1 bestres=0
+BEST b=29 k=4 restr=a nonconst: 0.23 0.42 0.34 0.29 0.26 0.22 0.31 0.16 0.22 0.24 0.14 0.02 0.14 0.11 0.15 0.17 0.20 0.13 0.10 0.81 0.81 0.81 0.81 0.13 0.17 0.17 0.14 0.10 0.10
+RUN b=29 k=4 restr=a mode=u cfg=0 res=0 sweeps=40 value=1.426915e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=u cfg=0 res=1 sweeps=40 value=1.432614e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=u cfg=0 res=2 sweeps=40 value=1.408926e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=u cfg=1 res=0 sweeps=40 value=1.415388e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=u cfg=1 res=1 sweeps=40 value=1.428021e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=u cfg=1 res=2 sweeps=40 value=1.408071e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=u cfg=2 res=0 sweeps=40 value=1.417624e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=u cfg=2 res=1 sweeps=40 value=1.424242e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=u cfg=2 res=2 sweeps=40 value=1.432611e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=u cfg=3 res=0 sweeps=40 value=1.440868e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=a mode=u cfg=3 res=1 sweeps=40 value=1.435610e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=a mode=u cfg=3 res=2 sweeps=40 value=1.455168e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=a mode=u max=1.455168e-02 M0=1.189061e-03 bestcfg=3 bestres=2
+RUN b=29 k=4 restr=a mode=p cfg=0 res=0 sweeps=40 value=1.380941e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=p cfg=0 res=1 sweeps=40 value=1.348354e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=p cfg=0 res=2 sweeps=40 value=1.375788e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=a mode=p cfg=1 res=0 sweeps=40 value=1.358811e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=p cfg=1 res=1 sweeps=40 value=1.364474e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=p cfg=1 res=2 sweeps=40 value=1.365397e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=a mode=p cfg=2 res=0 sweeps=40 value=1.351943e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=p cfg=2 res=1 sweeps=40 value=1.352460e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=p cfg=2 res=2 sweeps=40 value=1.356618e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=a mode=p cfg=3 res=0 sweeps=40 value=1.354464e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=a mode=p cfg=3 res=1 sweeps=40 value=1.362120e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=a mode=p cfg=3 res=2 sweeps=40 value=1.352344e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=a mode=p max=1.380941e-02 M0=1.189061e-03 bestcfg=0 bestres=0
+RUN b=29 k=4 restr=c mode=r cfg=0 res=0 sweeps=40 value=1.008894e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=r cfg=0 res=1 sweeps=40 value=1.028689e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=r cfg=0 res=2 sweeps=40 value=1.013324e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=r cfg=1 res=0 sweeps=40 value=1.024742e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=r cfg=1 res=1 sweeps=40 value=1.033632e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=r cfg=1 res=2 sweeps=40 value=1.025217e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=r cfg=2 res=0 sweeps=40 value=1.012637e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=r cfg=2 res=1 sweeps=40 value=1.039838e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=r cfg=2 res=2 sweeps=40 value=1.023705e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=r cfg=3 res=0 sweeps=40 value=1.013408e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=c mode=r cfg=3 res=1 sweeps=40 value=1.010702e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=c mode=r cfg=3 res=2 sweeps=40 value=1.012662e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=c mode=r max=1.039838e-02 M0=1.189061e-03 bestcfg=2 bestres=1
+BEST b=29 k=4 restr=c nonconst: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.90 0.95 0.79 0.93 0.79 0.77 0.80 0.81 0.81 0.81 0.85 0.81 0.83 0.87 0.89 0.71 0.81
+RUN b=29 k=4 restr=c mode=u cfg=0 res=0 sweeps=40 value=1.024744e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=u cfg=0 res=1 sweeps=40 value=1.025453e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=u cfg=0 res=2 sweeps=40 value=1.028434e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=u cfg=1 res=0 sweeps=40 value=1.020104e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=u cfg=1 res=1 sweeps=40 value=1.034052e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=u cfg=1 res=2 sweeps=40 value=1.016578e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=u cfg=2 res=0 sweeps=40 value=1.021285e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=u cfg=2 res=1 sweeps=40 value=1.053509e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=u cfg=2 res=2 sweeps=40 value=1.039909e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=u cfg=3 res=0 sweeps=40 value=1.034573e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=c mode=u cfg=3 res=1 sweeps=40 value=1.020534e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=c mode=u cfg=3 res=2 sweeps=40 value=1.025997e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=c mode=u max=1.053509e-02 M0=1.189061e-03 bestcfg=2 bestres=1
+RUN b=29 k=4 restr=c mode=p cfg=0 res=0 sweeps=40 value=1.008648e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=p cfg=0 res=1 sweeps=40 value=1.011624e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=p cfg=0 res=2 sweeps=40 value=1.024986e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=c mode=p cfg=1 res=0 sweeps=40 value=1.018599e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=p cfg=1 res=1 sweeps=40 value=1.041357e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=p cfg=1 res=2 sweeps=40 value=1.002842e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=c mode=p cfg=2 res=0 sweeps=40 value=1.037355e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=p cfg=2 res=1 sweeps=40 value=1.017693e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=p cfg=2 res=2 sweeps=40 value=1.033437e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=c mode=p cfg=3 res=0 sweeps=40 value=1.023168e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=c mode=p cfg=3 res=1 sweeps=40 value=1.026620e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=c mode=p cfg=3 res=2 sweeps=40 value=1.028216e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=c mode=p max=1.041357e-02 M0=1.189061e-03 bestcfg=1 bestres=1
+RUN b=29 k=4 restr=e mode=r cfg=0 res=0 sweeps=40 value=1.311832e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=r cfg=0 res=1 sweeps=40 value=1.306184e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=r cfg=0 res=2 sweeps=40 value=1.299631e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=r cfg=1 res=0 sweeps=40 value=1.314702e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=r cfg=1 res=1 sweeps=40 value=1.301478e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=r cfg=1 res=2 sweeps=40 value=1.308834e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=r cfg=2 res=0 sweeps=40 value=1.306030e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=r cfg=2 res=1 sweeps=40 value=1.293332e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=r cfg=2 res=2 sweeps=40 value=1.289687e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=r cfg=3 res=0 sweeps=40 value=1.313199e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=e mode=r cfg=3 res=1 sweeps=40 value=1.283833e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=e mode=r cfg=3 res=2 sweeps=40 value=1.304727e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=e mode=r max=1.314702e-02 M0=1.189061e-03 bestcfg=1 bestres=0
+BEST b=29 k=4 restr=e nonconst: 0.27 0.38 0.28 0.20 0.24 0.25 0.16 0.14 0.20 0.25 0.22 0.00 0.16 0.09 0.21 0.12 0.16 0.19 0.00 0.81 0.81 0.81 0.81 0.00 0.13 0.19 0.12 0.13 0.13
+RUN b=29 k=4 restr=e mode=u cfg=0 res=0 sweeps=40 value=1.363679e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=u cfg=0 res=1 sweeps=40 value=1.373438e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=u cfg=0 res=2 sweeps=40 value=1.379521e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=u cfg=1 res=0 sweeps=40 value=1.379082e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=u cfg=1 res=1 sweeps=40 value=1.382698e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=u cfg=1 res=2 sweeps=40 value=1.385974e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=u cfg=2 res=0 sweeps=40 value=1.366057e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=u cfg=2 res=1 sweeps=40 value=1.382864e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=u cfg=2 res=2 sweeps=40 value=1.378796e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=u cfg=3 res=0 sweeps=40 value=1.365747e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=e mode=u cfg=3 res=1 sweeps=40 value=1.372180e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=e mode=u cfg=3 res=2 sweeps=40 value=1.383343e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=e mode=u max=1.385974e-02 M0=1.189061e-03 bestcfg=1 bestres=2
+RUN b=29 k=4 restr=e mode=p cfg=0 res=0 sweeps=40 value=1.303153e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=p cfg=0 res=1 sweeps=40 value=1.295208e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=p cfg=0 res=2 sweeps=40 value=1.298162e-02 S=1,2,3,4 c=1,1,1,1
+RUN b=29 k=4 restr=e mode=p cfg=1 res=0 sweeps=40 value=1.317152e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=p cfg=1 res=1 sweeps=40 value=1.306052e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=p cfg=1 res=2 sweeps=40 value=1.308628e-02 S=1,2,3,4 c=3,24,18,25
+RUN b=29 k=4 restr=e mode=p cfg=2 res=0 sweeps=40 value=1.315819e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=p cfg=2 res=1 sweeps=40 value=1.303219e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=p cfg=2 res=2 sweeps=40 value=1.309554e-02 S=3,2,1,5 c=18,14,24,23
+RUN b=29 k=4 restr=e mode=p cfg=3 res=0 sweeps=40 value=1.296093e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=e mode=p cfg=3 res=1 sweeps=40 value=1.307577e-02 S=1,5,2,3 c=15,20,24,9
+RUN b=29 k=4 restr=e mode=p cfg=3 res=2 sweeps=40 value=1.312443e-02 S=1,5,2,3 c=15,20,24,9
+CELL b=29 k=4 restr=e mode=p max=1.317152e-02 M0=1.189061e-03 bestcfg=1 bestres=0

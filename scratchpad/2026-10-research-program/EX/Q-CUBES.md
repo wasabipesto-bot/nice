@@ -1,6 +1,8 @@
 # Q2: a direct attack on Lemma Q for cubes
 
-Written 2026-12-23 15:10 UTC by agent Q2 of brief `EX/BRIEF-2.md`, alone. Folder `EX/q2/`. Labels as in rule 8:
+*Repairs of the referee's report (`EX/REFEREE-Q2.md`) applied, 2026-12-23 15:27 UTC.*
+
+Written 2026-12-23 15:10 UTC by agent Q2 of brief brief 2 of line EX (not published), alone. Folder `EX/q2/`. Labels as in rule 8:
 **[P]** proved here, **[C]** verified by computation, **[R]** read (source, place), **[S]** a source's claim
 (unchecked), **[J]** my judgement. "Standard" facts cited from memory, not re-read today, are marked [S].
 
@@ -10,30 +12,40 @@ Written 2026-12-23 15:10 UTC by agent Q2 of brief `EX/BRIEF-2.md`, alone. Folder
    uniform on any residue class mod b − 1 of the legal interval I_b (so also on A_b): arbitrary factors at the low
    positions (< k) and the top positions of n² and n³, Fourier-weighted factors on a cube band [a₃, A₃) and a square
    band [a₂, A₂), trivial factors elsewhere. Then E ∏φ_j = (∏_band mean φ_j)·E[low·top] + error, error ≤
-   b^(−ΔL/4 + o(L))·∏_band W(φ_j) + O(b^(4−ρL)), with W the paper's shifted weight and Δ an explicit Weyl exponent.
+   b^(−ΔL/4 + εL/2 + o(L))·∏_band W(φ_j) + 12b^(4−ρL) for each fixed ε > 0 (b^(−ΔL/4 + o(L)) only with ε = ε(b) → 0, e.g.
+   ε = 2/log₂ L), with W the paper's shifted weight and Δ ≤ 1 − κ − 2ρ an explicit Weyl exponent (C2's parameters). The
+   proof was re-derived step by step by the referee (`EX/REFEREE-Q2.md` §1, verdict: proved as stated).
 2. **Proved [P, §3, Corollary C1]: Lemma Q in the pure case for |S| up to (1/2 − ε)L.** For every ε, K > 0 and b ≥ b₀:
    for every S ⊆ [0, L) with 2(Kb + 1)/ln(b/2) ≤ |S| ≤ (1/2 − ε)L and units c_i, |E_(A_b) ∏_(i∈S) e(c_i d_(L+i)(n³)²/b)| ≤
    e^(−Kb). Same with arbitrary factors at the low/top positions and low-weight factors in the bands (Corollary C2),
-   at a smaller budget. This corrects `EX/Q-LITERATURE.md` §0.2/§5 ("every ℓ¹ method is excluded for Lemma Q"): the
-   exponential-sum saving here is a power of N, b^(−L/4), so ℓ¹ mass √b per digit is affordable for fewer than L/2
-   heavy digits.
-3. **Single flat position, all others free: not settled.** Proved [P, C3]: the bound |mean ψ| + b^(−cL) holds against
-   every product whose band factors have ∏W ≤ b^((1/4−ε)L) (about L/2 arbitrary band factors), with arbitrary
-   factors at low/top positions and trivial ones in two gaps. Proved [P, §4]: the b^(−1/2) is attained (by f ≡ 1),
-   and the natural strengthening "one digit is independent of all other digits under product tests" is **false** on
-   A_b, by the exact relation ∏_(all digits of n², n³) e(a·d/(b−1)) = (−1)^(ab).
-4. **Exact open sub-statements [§6]:** (O1) pure Lemma Q for |S| ≥ L/2: via this route it needs a uniform cubic Weyl
-   saving b^(−θL), θ > |S|/(2L), at moduli p^σ ∈ (b^L, b^(2L)] ≈ |P|², i.e. beyond Weyl's θ = 1/4, near square-root
-   cancellation; (O2) Lemma Q/H1 with arbitrary heavy factors at Θ(L) band positions: beyond every ℓ¹ route.
+   at a smaller budget. b₀ is astronomically large: the referee's computation from the written chain gives b ≈ 10^150
+   for K = 3, |S| ≤ L/4, and b ≈ 10^76 for K = 1 (`EX/q2-ref/b0.py`, `b0.out`). This corrects part of
+   `EX/Q-LITERATURE.md` §0.2/§5 ("every ℓ¹ method is excluded for Lemma Q"), with the scope of §5 below: refuted for the
+   pure and low-weight cases (the exponential-sum saving is a power of N, b^(−L/4), so ℓ¹ mass √b per digit is
+   affordable for fewer than L/2 heavy digits); its claim about arbitrary free factors stands as a judgement about the
+   ℓ¹ × uniform-sup scheme [J].
+3. **Single flat position, all others free: not settled.** Proved [P, C3 as repaired]: the bound |mean ψ|·|E Π_LT| +
+   12b^(4−ρL) + b^(−εL/3) holds against every product whose band factors have 𝒲/W(ψ) ≤ b^((Δ/4−ε)L), Δ ≤ 1 − κ − 2ρ, with
+   arbitrary factors at low/top positions and trivial ones in the gaps. The exponent 1/4 (about L/2 arbitrary band
+   factors) is reached only with no LOW and no TOP positions (Theorem A with k = 0, TOP empty). Proved [P, §4]: the
+   b^(−1/2) is attained (by f ≡ 1), and relative single-digit decoupling is **false** on A_b even for a flat ψ, with
+   discrepancy ≥ b^(−1/2)/2, by the exact relation ∏_(all digits of n², n³) e(a·d/(b−1)) = (−1)^(ab).
+4. **Exact open sub-statements [§6]:** (O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L: via this route it needs a uniform
+   cubic Weyl saving b^(−θL), θ > |S|/(2L), at moduli p^σ ∈ (b^L, b^(2L)] ≈ |P|², i.e. beyond Weyl's θ = 1/4, near
+   square-root cancellation; (O2) Lemma Q/H1 with arbitrary heavy factors at Θ(L) band positions: beyond the
+   ℓ¹ × uniform-sup scheme of route 2 [J].
 5. Failed routes, one paragraph each, in §5. Computations [C] in §7 (identities and bounds used, all at small b).
 
 ## 1. Setting
 
 b = p^r a prime power, b ≥ 8, b mod 5 ≠ 1, L = ⌈b/5⌉. d_j(x) = ⌊x/b^j⌋ mod b. I_b = integers whose square and cube have
 b digits together; it is an interval (digit counts are nondecreasing in n), I_b ⊆ [b^(L−1), b^L), |I_b| ≥ b^(L−1)/2
-[from the paper's band table, §1 "The legal interval" [R]; the length bound by arithmetic per band j = 0..3: e.g.
-j = 3 gives [b^(L−1), b^(L−2/3)) of length b^(L−1)(b^(1/3) − 1) ≥ b^(L−1) for b ≥ 8 [P]; checked exactly for
-b ∈ {8, 9, 12, 13, 17, 24, 25} [C, §7 (5)]]. A_b = {n ∈ I_b : n²(n+1) ≡ b(b−1)/2 mod b−1} is a union of classes mod b − 1
+[from the paper's band table, §1 "The legal interval" [R]; the length bound by arithmetic per band [P]. With
+b = 5L − j the real ranges of n are j = 0: [b^(L−1/3), b^L); j = 1: [b^(L−1/2), b^(L−1/3)); j = 2: [b^(L−2/3), b^(L−1/2));
+j = 3: [b^(L−1), b^(L−2/3)); j = 4 (b ≡ 1 mod 5) is empty. Divided by b^(L−1) the lengths are b − b^(2/3), b^(2/3) − b^(1/2),
+b^(1/2) − b^(1/3), b^(1/3) − 1, each ≥ b^(1/2) − b^(1/3) ≥ 0.83 for b ≥ 8 (increasing in b), so the integer count is
+≥ 0.83·b^(L−1) − 1 ≥ b^(L−1)/2; all four cases re-derived by the referee (`EX/REFEREE-Q2.md` §1, "Transfer to A_b");
+checked exactly for b ∈ {8, 9, 12, 13, 17, 24, 25} [C, §7 (5)]]. A_b = {n ∈ I_b : n²(n+1) ≡ b(b−1)/2 mod b−1} is a union of classes mod b − 1
 intersected with I_b. Every statement below is proved for one class
 P = {n ∈ [U, U + Y) : n ≡ r₀ mod q₀}, gcd(q₀, p) = 1, q₀ ≤ b, U + Y ≤ b^L, Y ≥ b^(L−1)/2,
 and transfers to A_b because E_(A_b) is a convex combination of the class averages (the main terms below are the
@@ -138,6 +150,9 @@ and |S|/2 + εL/2 − L/4 ≤ −εL/2; the remaining factors are b^(o(L)) (L·l
 ≤ b^(−εL/3) ≤ e^(−Kb)/2 for b ≥ b₀ (εL ln b/3 ≥ εb ln b/15). The main term |μ| ≤ (2/b)^(|S|/2) ≤ e^(−Kb)/2 by the lower
 bound on |S|. The class averages combine to A_b. □
 (Remark: S may be anywhere in [0, L), not only in [.01L, .99L); only |S| matters, not its shape.)
+(Size of b₀, the referee's computation [C, `EX/q2-ref/b0.py`, `b0.out`, not re-run by me]: the written chain closes from
+ln b ≈ 345, b ≈ 10^150, for K = 3 and ε = 1/8 (|S| ≤ L/4); beyond 10^304 for K = 3, ε = 1/16; from b ≈ 10^76 for K = 1,
+ε = 1/8. The result is purely asymptotic; Theorem A's displayed bound is > 1 at every base where A_b can be enumerated.)
 
 **Corollary C2 (free factors allowed) [P].** Fix κ, ρ ≥ 0 with ρ > 0, Δ ∈ (0, 1 − κ − 2ρ], ε > 0. Take k = ⌊κL⌋,
 P₂ = 2L − ⌊ρL⌋, P₃ = 3L − ⌊ρL⌋, X₁ = ⌈b^((1−κ−2ρ)L)⌉, and bands with a₃ ≥ (3κ + Δ)L, A₃ ≤ (3(1−κ−2ρ) − Δ)L,
@@ -151,14 +166,21 @@ or quadratic: W ≤ (4 + ln b)(2b)^(1/2)) and the other band factors of weight �
 e^(−Kb) when h < (Δ/2 − ε)L. In particular **Lemma Q holds whenever S lies in the cube band, (2Kb + 2)/ln(b/2) ≤ |S|,
 and |S| + (number of other heavy band factors) < (Δ/2 − ε)L**, with arbitrary factors at LOW ∪ TOP and trivial gaps.
 Example (κ = ρ = 0.05, Δ = 0.5): cube band ⊇ [0.65L, 2.05L) (all of the middle), square band [0.35L, 1.45L), budget
-0.25L heavy positions; gaps: cube [0.05L, 0.65L) ∪ [2.05L, 2.95L), square [0.05L, 0.35L) ∪ [1.45L, 1.95L). [P, arithmetic]
+(0.25 − ε)L heavy positions for this example (not a maximum: any κ, ρ > 0 allow up to ((1 − κ − 2ρ)/2 − ε)L, and
+κ = 0 with TOP empty gives (1/2 − ε)L, which is C1); gaps: cube [0.05L, 0.65L) ∪ [2.05L, 2.95L), square [0.05L, 0.35L) ∪ [1.45L, 1.95L). [P, arithmetic]
 
-**Corollary C3 (single flat position, partial answer) [P].** Let p = L + i be a middle cube position and ψ any function
-with |ψ| ≤ 1. Under C2's hypotheses with p in the cube band and 𝒲/W(ψ) ≤ b^((Δ/4 − ε)L − 1/2 − o(L)):
-|E ψ(z_p)·∏_(j≠p) φ_j| ≤ |mean ψ|·|E Π_LT| + b^(−εL/3) ≤ |mean ψ| + b^(−εL/3). For ψ = e(c·²/b) this is ≤ (2/b)^(1/2) + o(b^(−1/2)):
-the brief's b^(−1/2+o(1)) bound, against every product whose band factors include fewer than about (Δ/2)L heavy ones
-(Δ ≤ 1; up to ≈ L/2 arbitrary band factors when κ = ρ = 0 and the band is the middle). It is **not** proved against
-arbitrary factors at all positions (§6).
+**Corollary C3 (single flat position, partial answer) [P; repaired statement of `EX/REFEREE-Q2.md` §3].** Let p = L + i be a
+middle cube position in the cube band and ψ any function with |ψ| ≤ 1. Under C2's hypotheses, with 𝒲/W(ψ) ≤ b^((Δ/4 − ε)L)
+and b ≥ b₀(κ, ρ, Δ, ε):
+
+  |E_(A_b) ψ(z_p)·∏_(j≠p) φ_j| ≤ |mean ψ|·|E_(A_b) Π_LT| + 12b^(4−ρL) + b^(−εL/3).
+
+*Proof.* |μ| ≤ |mean ψ| (the other band means have modulus ≤ 1); 𝒲 ≤ (4 + ln b)√b·b^((Δ/4−ε)L) by Lemma 2; C2's error is then
+12b^(4−ρL) + b^(−ΔL/4 + εL/2 + o(L))·b^((Δ/4−ε)L + 1/2 + o(1)) ≤ 12b^(4−ρL) + b^(−εL/3). □
+For ψ = e(c·²/b) the right side is (2/b)^(1/2) + o(b^(−1/2)): the brief's b^(−1/2+o(1)) bound, against every product whose band
+factors include fewer than about (Δ/2 − ε)L heavy ones, Δ ≤ 1 − κ − 2ρ. Up to ≈ L/2 arbitrary band factors only with no LOW
+and no TOP positions (k = 0, TOP empty, run term 0, Theorem A directly). It is **not** proved against arbitrary factors at
+all positions (§6).
 
 ## 4. Structural facts
 
@@ -167,16 +189,35 @@ arbitrary factors at all positions (§6).
 ∏_(all positions of n² and n³) e(a·d_j/(b−1)) = e(ab/2) = (−1)^(ab), constant on A_b. (On one class mod b − 1 the relation
 holds for n² and n³ separately.)
 
-**Consequence 1: single-digit decoupling is false [P].** The statement "for every product test T over the positions
-≠ p and every |ψ| ≤ 1, |E[ψ(z_p)T] − mean ψ·E T| ≤ e^(−K′b)" (which would imply H1 at once by telescoping over the
-flat positions) fails: take a = 1, T = ∏_(j≠p) e(d_j/(b−1)), ψ(z) = e(z/(b−1)). Then ψ(z_p)T ≡ (−1)^b, while
-|mean ψ| = |b⁻¹(Σ_(z≤b−2)e(z/(b−1)) + e(1))| = 1/b, so the difference is ≥ 1 − 1/b. Any proof must therefore be
-non-relative (absolute bounds) and must see real frequencies such as a/(b − 1), which H1's F does. The relation does
-not contradict Lemma Q or H1: with the factors e(a·d/(b−1)) at the free positions, E = (−1)^(ab)·E ∏_(i∈S)
-e(c_i z_i²/b − a z_i/(b−1)), and the twisted phases are flat (F ≤ (3 + ln b)/√b, `Q-LITERATURE.md` P4 [R], same bound as
-Lemma 2) and of weight ≤ (4 + ln b)√b, so C1's proof applies to them when |S| < L/2. Note also that characters
-e(a·d/(b−1)) have weight W ≤ 4 + ln b (low-weight) and, by (R), can be moved from any set of positions to its
-complement.
+**Flatness of the quadratic phase [P].** For b = p^r and p ∤ c, F(e(c·²/b)) ≤ √2(3 + ln b)/√b: φ̂(β) = Σ_h φ̂(h/b)K(h − bβ)
+with |φ̂(h/b)| ≤ (2/b)^(1/2) (Lemma 2), and for fixed β the points h − bβ are 1-spaced mod b, at most two within distance
+1 of bℤ and at most two at distance in [m, m+1), so Σ_h|K(h − bβ)| ≤ 2 + Σ_(1≤m≤b/2) 1/m ≤ 3 + ln b. (`Q-LITERATURE.md` P4
+proves (3 + ln b)/√b for odd primes [R]; the same proof gives it for odd prime powers, and the factor √2 is needed for
+p = 2.) F is invariant under φ ↦ φ·e(γ·) for every real γ.
+
+**Consequence 1: relative single-digit decoupling is false, even for flat ψ [P; proved in the referee's report §4,
+checked by the author].** The statement "for every product test T over the positions ≠ p and every ψ with F(ψ) small,
+|E[ψ(z_p)T] − mean ψ·E T| ≤ e^(−K′b)" (which would imply H1 at once by telescoping over the flat positions) fails. Take
+ψ(z) = e(cz²/b + z/(b−1)), flat with F(ψ) = F(e(c·²/b)) ≤ √2(3 + ln b)/√b, and T = ∏_(j≠p) e(d_j/(b−1)) over all other
+digits of n² and n³. By (R) with a = 1, on A_b: T = (−1)^b e(−z_p/(b−1)) and ψ(z_p)T = (−1)^b e(cz_p²/b). Theorem A (C1
+setting, one band factor; weight ≤ (4 + ln b)(2b)^(1/2) resp. ≤ 4 + ln b for the character) gives E[ψ(z_p)T] =
+(−1)^b(g + o(b^(−1/2))) with g = mean_d e(cd²/b), |g| ≥ b^(−1/2), and |E T| = |mean_d e(−d/(b−1))| + o(1/b) = 1/b + o(1/b)
+(the mean is exactly 1/b in modulus, as below). Hence |E[ψ(z_p)T] − mean ψ·E T| ≥ |g| − √2(3 + ln b)b^(−3/2)(1 + o(1)) −
+o(b^(−1/2)) ≥ b^(−1/2)/2 for large b. My check: each step re-derived; the only inputs are (R), Theorem A with a single band
+factor (error b^(−L/4 + o(L)) times a weight ≤ b^(1/2+o(1))), and |mean ψ| ≤ F(ψ). The referee also measured the
+discrepancy at b = 25 (.2001–.2021 at every middle position) [C, `EX/q2-ref/digits.c`, not re-run by me]. So the true
+per-step discrepancy is of the size of the factor itself.
+*Non-flat illustration (the original example):* with ψ(z) = e(z/(b−1)) (F(ψ) = 1) and the same T, ψ(z_p)T ≡ (−1)^b while
+|mean ψ| = |b⁻¹(Σ_(z≤b−2)e(z/(b−1)) + e(1))| = 1/b, so the difference is ≥ 1 − 1/b.
+*My judgement [J]:* any proof must therefore give absolute (non-relative) bounds and must see real frequencies such as
+a/(b − 1), which H1's F does.
+*No contradiction with H1 [P, the referee's argument, checked].* Multiplying every free factor by e(a·d/(b−1)) maps an H1
+instance to an H1 instance with the same 𝒥 and the same flatness on 𝒥 (by (R) the character moves onto 𝒥, where F is
+unchanged by the twist invariance), and the two averages differ by the sign (−1)^(ab); H1 predicts both are small. For
+Lemma Q specifically: E = (−1)^(ab)·E ∏_(i∈S) e(c_i z_i²/b − a z_i/(b−1)); the twisted phases have weight ≤ (4 + ln b)√b, and
+C1's proof applies to them with the main-term threshold |S| ≥ (Kb + 1)/ln(√b/(√2(3 + ln b))) (their means are bounded
+by F, not by (2/b)^(1/2)), and |S| ≤ (1/2 − 2ε)L. Characters e(a·d/(b−1)) have weight W ≤ 4 + ln b (low-weight) and, by
+(R), can be moved from any set of positions to its complement.
 
 **Consequence 2: b^(−1/2) is attained [P].** With all other factors ≡ 1, Theorem A (|S| = 1) gives
 E e(cz_p²/b) = mean_d e(cd²/b) + O(b^(−L/5)), of modulus b^(−1/2) for odd p. So in the single-flat question only
@@ -203,12 +244,20 @@ not re-derived by me). Stops at: no step of this route uses or preserves Fourier
 **Route 2: Gauss/Weyl expansion with carries by truncation (= Theorem A).** This is the route that works, and it stops
 at a sharp, quantified place: the bound is Σ_h|Γ̂(h)||S(h)| ≤ (ℓ¹ mass)·(uniform Weyl saving). The ℓ¹ mass of a band
 product is ∏W ≥ (√b)^(#heavy) (W(φ) ≥ Σ_h|φ̂(h/b)| ≥ 1/F(φ) by Parseval, `Q-LITERATURE.md` P3 [R]; = √b for quadratic
-phases, odd b), and the uniform cubic saving available is Weyl's |P|^(−1/4) ≈ b^(−L/4) at moduli up to b^(2L) ≈ |P|²
-(the 1/X and q/X³ terms both equal b^(−L) there). Hence fewer than L/2 heavy positions in total. Even a uniform
-square-root bound b^(−L/2) would allow fewer than L heavy positions: enough for pure Lemma Q (|S| ≤ .98L), never
-for H1 or Lemma Q with arbitrary free factors (up to b − 1 heavy positions). The mean-square identity
-mean_h|S(h)|² ≥ 1/|P| shows square-root is the limit of any uniform bound over all h [J for the conclusion; the
-identity is Parseval]. Stops at: ℓ¹ mass b^(#heavy/2) against a saving at most |P|^(−1/2).
+phases, odd b), and the uniform cubic saving that Lemma 3 gives is |P|^(−1/4) ≈ b^(−L/4) at moduli up to b^(2L) ≈ |P|²
+(the 1/X and q/X³ terms both equal b^(−L) there); that no better uniform bound is available is my judgement [J; no
+literature search on cubic Weyl sums with prime-power moduli]. Hence, with Lemma 3, fewer than L/2 heavy positions in
+total [P]. Even a uniform square-root bound b^(−L/2) would allow fewer than L heavy positions: enough for pure Lemma Q
+(|S| ≤ .98L), but in my judgement never for H1 or Lemma Q with arbitrary free factors (up to b − 1 heavy positions) [J].
+The mean-square identity mean_h|S(h)|² ≥ 1/|P| shows square-root is the limit of any uniform bound over all h [J for
+the conclusion; the identity is Parseval]. Stops at: ℓ¹ mass b^(#heavy/2) against a saving at most |P|^(−1/2).
+*Scope of the correction to `Q-LITERATURE.md` (following `EX/REFEREE-Q2.md` §6).* Refuted [P, C1/C2]: its conclusion
+"every ℓ¹ method is excluded" as far as it concerns pure Lemma Q with τL ≤ |S| ≤ (1/2 − 2ε)L, Lemma Q with arbitrary
+factors at LOW ∪ TOP, trivial gaps and fewer than (Δ/2 − ε)L heavy band factors, and the pure case of H1 for
+4(Kb + 1)/ln ln b ≤ |𝒥| ≤ (1/2 − 2ε)L (the referee's remark, `EX/REFEREE-Q2.md` §2). Standing, as a judgement about the
+ℓ¹ × uniform-sup scheme and not about every ℓ¹ method [J]: H1 and Lemma Q as stated in the brief (arbitrary factors at
+all other positions, in particular Θ(L) arbitrary factors at middle and gap positions) are out of reach of that scheme;
+its sentence "arbitrary free factors exclude them a second time" is the correct half.
 
 **Route 3: large sieve or dispersion over the free factors.** Considered on paper only. A large-sieve step needs a
 bilinear structure n = (x, y) in which each test is a function of one variable; middle digits of n² and n³ depend on
@@ -219,10 +268,10 @@ off-diagonal count through quadratic Weyl sums allows band lengths up to about (
 positions trivial. [J, not written out] Stops at: no bilinear structure; the L² version is window-limited.
 
 **Route 4: few flat positions, far apart.** Proved and trivial [P]: H1 needs only c*L flat positions, and by
-pigeonhole some window of θL consecutive middle positions contains ≥ c*θL/0.98 of them; Theorem A shows the shape and
-spacing of S do not matter, only the number of heavy band positions. So spreading or concentrating the flat positions
-changes nothing; the free factors are the obstruction, and they are not ours to place. Stops at: irrelevant to the
-real difficulty.
+pigeonhole some window of θL consecutive middle positions contains ≥ c*θL/0.98 of them; inside Theorem A's regime (pure
+or low-weight other factors) the shape and spacing of S do not matter, only the number of heavy band positions [P].
+That spreading or concentrating the flat positions changes nothing for H1, and that the free factors are the
+obstruction, is my judgement [J]. Stops at: irrelevant to the real difficulty.
 
 **Route 5: local linearisation in blocks.** n = n₀ + b^k m with m < M: positions < k freeze, positions up to about
 2L + k + log_b M vary, the variation is a polynomial in m whose cubic part is negligible only above position
@@ -235,20 +284,23 @@ elsewhere.
 
 ## 6. Exact open sub-statements
 
-**(O1) Pure Lemma Q beyond L/2.** Open: |E_(A_b) ∏_(i∈S) e(c_i z_i²/b)| ≤ e^(−Kb) for |S| ≥ L/2 (all other factors ≡ 1).
-Sufficient [P, same proof as C1]: **Hypothesis W(θ):** for b → ∞ prime powers, every class P mod b − 1 of I_b and
-every h with b^L < q_h ≤ b^(2L), |E_(n∈P)e(hn³/b^(2L))| ≤ b^(−θL + o(L)). W(θ) implies pure Lemma Q for
-|S| ≤ (2θ − ε)L. Known: W(1/4) (Lemma 3). Needed for all |S| ≤ .98L: W(0.49 + ε), near square-root cancellation for cubic
-Weyl sums of length X with prime-power modulus q ≈ X². The hard frequencies are those with q_h near b^(2L) (top of the
-middle band); for q_h ≤ b^(1.5L) a p-adic linearisation n = u + p^τ v should save more [J, not written out], so a
-position-weighted version of the ℓ¹ sum (heavy positions near the bottom of the band are cheap) may extend C1
-somewhat without W(θ).
+**(O1) Pure Lemma Q beyond L/2.** Open: for some fixed τ′ > 0 and every K, |E_(A_b) ∏_(i∈S) e(c_i z_i²/b)| ≤ e^(−Kb)
+uniformly in b ≥ b₀ for all S ⊆ [.01L, .99L] with (1/2 − τ′)L < |S| ≤ .98L (all other factors ≡ 1); C1 covers
+|S| ≤ (1/2 − 2ε)L for each fixed ε with b₀(ε, K). Sufficient [P, same proof as C1; re-derived by the referee]:
+**Hypothesis W(θ):** for b → ∞ prime powers, every class P mod b − 1 of I_b and every h with b^L < q_h ≤ b^(2L),
+|E_(n∈P)e(hn³/b^(2L))| ≤ b^(−θL + o(L)). W(θ) implies pure Lemma Q for every S with
+2(Kb + 1)/ln(b/2) ≤ |S| ≤ (2θ − ε)L. Known: W(1/4) (Lemma 3, with ε → 0). Needed for all |S| ≤ .98L: W(0.49 + ε), near
+square-root cancellation for cubic Weyl sums of length X with prime-power modulus q ≈ X² [J: I know of no such
+result; no literature search done]. Lemma 3 itself can never give more than X^(−1/4), for any q, because of its 3/X
+term. The hard frequencies are those with q_h near b^(2L) (top of the middle band); for q_h ≤ b^(1.5L) a different bound
+(complete sums, or a p-adic linearisation n = u + p^τ v) should save more [J, not written out], so a position-weighted
+version of the ℓ¹ sum (heavy positions near the bottom of the band are cheap) may extend C1 somewhat without W(θ).
 
 **(O2) Free factors (the core of H1).** Open: Lemma Q (or H1) when arbitrary factors (W up to ≈ √b) occupy Θ(L) band
 positions, or any factors occupy the gaps of Theorem A. The sharpest form of the brief's single-flat question that is
 not covered: for a middle position p, ψ = e(c·²/b), and arbitrary |φ_j| ≤ 1 at all other positions of n² and n³,
 is |E ψ(z_p)∏φ_j| ≤ b^(−1/2+o(1))? Covered [C3]: products with fewer than about L/2 heavy band factors, arbitrary
-low/top factors, trivial gaps. Every ℓ¹ route stops before this (route 2). The decomposition φ = s + r of
+low/top factors, trivial gaps. In my judgement the ℓ¹ × uniform-sup scheme of route 2 stops before this [J]. The decomposition φ = s + r of
 `CONDITIONAL.md` Lemma B (s of weight b^(o(1)), r flat) turns arbitrary factors into low-weight ones plus flat heavy
 ones, so the residual problem is the same as (O1) with flat factors of general shape in place of quadratic ones and
 2^(Θ(b)) terms (each needing e^(−(K + ln 3)b)) [J; the bookkeeping of the gap positions is the unfinished part].

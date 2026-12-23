@@ -1,0 +1,19 @@
+Wed Dec 23 15:38:10 UTC 2026
+T4 J=3^7=2187: complete sums max |E e((lj^2+tj)/J)|^2 / (gcd(2l,J)/J) = 1.0000 ; interval sums: max actual/explicit-bound = 0.1942, max actual/(log(2J) sqrt(gcd(2l,J)/J)) = 0.2003
+T4 J=2^11=2048: complete sums max |E e((lj^2+tj)/J)|^2 / (gcd(2l,J)/J) = 1.0000 ; interval sums: max actual/explicit-bound = 0.1315, max actual/(log(2J) sqrt(gcd(2l,J)/J)) = 0.1318
+T4 J=5^5=3125: complete sums max |E e((lj^2+tj)/J)|^2 / (gcd(2l,J)/J) = 1.0000 ; interval sums: max actual/explicit-bound = 0.1967, max actual/(log(2J) sqrt(gcd(2l,J)/J)) = 0.2073
+T4 J=7^4=2401: complete sums max |E e((lj^2+tj)/J)|^2 / (gcd(2l,J)/J) = 1.0000 ; interval sums: max actual/explicit-bound = 0.2061, max actual/(log(2J) sqrt(gcd(2l,J)/J)) = 0.2187
+nice -n 19 ./called T4  0.19s user 0.00s system 65% cpu 0.291 total
+T3a Weyl: |S|^4 <= (2/N^2) sum_{|d|,|e|<N} min(1,1/(2N||6 alpha d e||)), 450 random cubics, N=64,128,256, random intervals: max ratio = 0.0058
+T3b E^2=100 J=25 delta=E^-2: min_{|x|<=delta} K_J(x) = 20.7151 ; 4(J+1)/pi^2 = 10.5374 ; so 1[||x||<=delta] <= C delta K_J with C = 1/(delta*min) = 4.8274
+T3b E^2=10000 J=2500 delta=E^-2: min_{|x|<=delta} K_J(x) = 2026.89 ; 4(J+1)/pi^2 = 1013.62 ; so 1[||x||<=delta] <= C delta K_J with C = 1/(delta*min) = 4.9337
+T3b E^2=1e+06 J=250000 delta=E^-2: min_{|x|<=delta} K_J(x) = 202643 ; 4(J+1)/pi^2 = 101322 ; so 1[||x||<=delta] <= C delta K_J with C = 1/(delta*min) = 4.9348
+T3c b=5 L=8 g=1 delta=0.01 J=25 n^2/P: Pr(||.||<=delta)=0.022234  ratio to 2delta=1.1117  Fejer majorant=0.049945 (Pr/majorant=0.4452)  max_{1<=j<=J}|E e(j.)|=0.01789
+T3c b=5 L=8 g=1 delta=0.01 J=25 n^3/P: Pr(||.||<=delta)=0.0272  ratio to 2delta=1.3600  Fejer majorant=0.056443 (Pr/majorant=0.4819)  max_{1<=j<=J}|E e(j.)|=0.04
+T3c b=5 L=8 g=1 delta=0.01 J=25 n^3/N^2: Pr(||.||<=delta)=0.022879  ratio to 2delta=1.1439  Fejer majorant=0.052032 (Pr/majorant=0.4397)  max_{1<=j<=J}|E e(j.)|=0.006028
+T3c b=5 L=8 g=1 delta=0.001 J=250 n^2/P: Pr(||.||<=delta)=0.0034432  ratio to 2delta=1.7216  Fejer majorant=0.0067047 (Pr/majorant=0.5135)  max_{1<=j<=J}|E e(j.)|=0.04
+T3c b=5 L=8 g=1 delta=0.001 J=250 n^3/P: Pr(||.||<=delta)=0.0096128  ratio to 2delta=4.8064  Fejer majorant=0.014415 (Pr/majorant=0.6669)  max_{1<=j<=J}|E e(j.)|=0.04
+T3c b=5 L=8 g=1 delta=0.001 J=250 n^3/N^2: Pr(||.||<=delta)=0.0034893  ratio to 2delta=1.7446  Fejer majorant=0.0070823 (Pr/majorant=0.4927)  max_{1<=j<=J}|E e(j.)|=0.006028
+nice -n 19 ./called T3  6.19s user 0.00s system 99% cpu 6.199 total
+T2 f=y^1.5 on [32^(-2/3),1), N=1000000, n=900787 cells, l=1..300, v in {0,7,1000}: max |mean e(phi)|/sqrt(l/N) = 1.0461 (at l=1, v=1000)
+nice -n 19 ./called T2  5.76s user 0.00s system 99% cpu 5.763 total

@@ -27,11 +27,12 @@ command, output), **[R]** read (place given), **[S]** a source's claim (unchecke
 6. [C] **Kill test "explicit flat counterexample at small base": none found.** Exact box averages at b = 5, 7, 13 with
    free factors maximised (alternating maximisation, 3 restarts) stay within the noise control (§6).
 7. [J] Stopping point, for the dead-ends file: §7.
-8. Rules: all followed, with one adaptation that the coordinator approved (the M4 counting command, §8).
+8. Rules: all followed. The M4 count used the coordinator's corrected command; one batch was killed by me (§8).
 
 ## 1. Success and failure, fixed before the work
 
-Fixed at 15:10 UTC, before any computation.
+Fixed before any box computation (written into this file at 15:19 UTC). The only box computation run before
+that was a validation run at b = 5 (§6.2).
 - **Success:** a proved inequality Λ ≤ C·∏_(j∈S) F(φ_j)^c + e^(−K′b) for the configuration that two van der Corput steps
   produce. It must hold with C ≤ e^(o(b)) and c > 0 independent of b, uniformly in the free factors and for
   |S| ≥ c*·L flat positions, with b → ∞ and L ≈ b/5, so that |E T| ≤ Λ^(1/4) + (boundary) gives e^(−Kb) with K > 2.53.
@@ -45,7 +46,7 @@ Fixed at 15:10 UTC, before any computation.
 Notation. b ≥ 2 (b prime in the computations), L ≥ 3, I = [b^(L−1), b^L). By (P1) of `EX/Q-LITERATURE.md` [R, §3; the
 proof there is complete and I checked it] bounded factors reduce to unimodular ones, so all factors are unimodular:
 T(n) = ∏_(j<3L) φ_j(d_j(n³)) ∏_(j<2L) ψ_j(d_j(n²)). The flat positions are j ∈ S ⊂ [1.01L, 1.99L) (cube), with
-F(φ_j) ≤ η. The first-step shifts are 0 ≤ r < R = b^ρ. The second-step shifts are s·b^µ, 0 ≤ s < S = b^σ, with
+F(φ_j) ≤ η. (The letter S also names the second-step shift count below; context decides.) The first-step shifts are 0 ≤ r < R = b^ρ. The second-step shifts are s·b^µ, 0 ≤ s < S = b^σ, with
 µ + σ ≤ L − 1. Write c(m) = ⌊m³/b^µ⌋ for the cube read from position µ upward.
 
 **Identities (all exact, no carries).** [P; also checked by brute force, §6.1] For integers n, r, s ≥ 0 put
@@ -115,7 +116,10 @@ Hölder and the lower bound with χ = ψ = 1. Diagonal: the terms with r = r′ 
 times weight 1/R, and the same for s = s′, with overlap 1/(RS); the rest is the off-diagonal part. ∎
 
 The box norm is unchanged when F is multiplied by a(r)·c(s) with |a| = |c| = 1. That is exactly why step 2 deletes
-the digits below µ (by I3 they depend only on r). The truncated word F = g∘c is what step 1 leaves.
+the digits below µ (by I3 they depend only on r). With the window taken up to λ = 3L (no top truncation),
+|E T| ≤ Λ^(1/4) + 4(R + Sb^µ)/|I| holds exactly with F = g∘c. Truncating at λ ≈ 2L + ρ + κ instead adds the standard
+carry error (the top digits are a function of s alone outside a carry set). None of the results below depend on that
+choice, except that Lemma 5 uses w > L.
 
 **Consequence: what "degree lowering" would have to do.** [P for the equivalence, J for the reading] In the integer
 variable the configuration {n₀ + r + sb^µ, …} is a linear 2-dimensional box, and Λ = E ‖F_(n₀)‖_□⁴ is a U²-type (box)
@@ -127,8 +131,12 @@ What degree-lowering arguments do (Peluse 2019; Peluse–Prendiville 2024, recal
 lower the Gowers order that controls a counting operator, using averages over a free base variable that runs
 through the whole group. Here the order is already 2 (box), and the only lowering left is box → mean. That means
 showing that g∘c correlates with no non-constant rank-one twist on most boxes, which is a **box-localised Lemma Q
-against arbitrary twists χ(r)ψ(s)**. It is at least as strong as Lemma Q averaged over the same boxes, since χ = ψ = 1
-is allowed. So route 3 is a reformulation after the only digit truncation available, not a reduction.
+against arbitrary twists χ(r)ψ(s)**. On a box, the factors that step 2 removed are exactly of the form χ(r)ψ(s): the digits below µ depend on r
+alone (I3). With the window up to 3L nothing lies above; with a top cut at 2L + ρ + κ, the digits above it depend on
+s alone outside a carry set. So that statement is Lemma Q on boxes with the
+outer digit products replaced by arbitrary functions of r and of s. It implies Lemma Q's estimate on those boxes,
+and is a (mild) strengthening of it. So route 3 is a reformulation after the only digit truncation available, not a
+reduction.
 
 ## 4. The collapse into route 2 (kill test b)
 
@@ -195,7 +203,82 @@ about; the configuration lemma adds nothing (§3).
 0, I2 failures 0, I3 failures 0" in all five.
 
 ### 6.2 Kill test (a): a flat counterexample at small base [C]
-RESULTS_PLACEHOLDER
+**What is computed.** `tbox box|ctrl b L R S stride sweeps restarts seed flat…` evaluates exactly
+Λ = E_(n₀) ‖F_(n₀)‖_□⁴, F(m) = ∏_k fac[k][digit_k], over the boxes n₀ + r + s·b^µ, with µ = L − 2, 0 ≤ r < R, 0 ≤ s < S, and
+n₀ over every `stride`-th admissible start in [b^(L−1), b^L − R − S·b^µ). The digits are those of m³ at cube positions
+[µ, 2L+2) and of m² at square positions [µ, L+2) (window of 12–16 positions, longer than n). The flat positions carry
+e(d²/b). Every other window position is free and is maximised by alternating maximisation of the four-linear form
+Λ(F₁, F₂, F₃, F₄): each update is exact because Λ is linear in each factor. Box Cauchy–Schwarz and Hölder give
+|Λ(F₁..F₄)| ≤ max_i Λ(F_i), and the program prints the symmetric values. Restart 0 starts from free factors ≡ 1, the
+others from a random word. **Control (`ctrl`)**: the same, with the digits replaced by independent uniform digits for
+every (m, position), which keeps the shapes and destroys the arithmetic. **Yardsticks**: the diagonal floor
+1/R + 1/S − 1/(RS) (Lemma 3, exact for unimodular words), and the independent-digit model
+floor + (1 − floor)·b^(−2|S|) (each flat factor has mean of modulus b^(−1/2), a Gauss sum).
+**Validation** [C]: in every run the four contraction orders and a naive five-fold sum agree to 6 digits (lines
+"validation" in the outputs). With no flat position the program returns Λ = 1 (b = 5, L = 6). Commands are in
+`EX/q6/runs.sh`; outputs `EX/q6/out-A.txt` … `out-D.txt`.
+
+**Rule.** Fixed in §1 before any computation: failure of the route would be a flat word whose Λ stays large. Made
+precise only after batch A had been seen (said openly): a counterexample is a word whose excess Λ − floor does not
+decrease as flat positions are added. In the asymptotic regime the yardstick is the diagonal floor ≈ 1/R + 1/S, not
+the independent-digit model b^(−2|S|): the route needs Λ ≤ e^(−4Kb), while b^(−2|S|) is far smaller than 1/S.
+
+Batch A (b = 5, L = 8, µ = 6, R = S = 19, all 3902 boxes, floor .10249; flat positions inside the linear zone [6, 12)):
+
+| flat positions | CUBE flat-only | CUBE best | CTRL flat-only | CTRL best | model | CUBE best − floor | CTRL best − floor |
+|---|---|---|---|---|---|---|---|
+| {8} | .14828 | .14835 | .13780 | .13789 | .13839 | .0459 | .0354 |
+| {8,9} | .10572 | .10576 | .10376 | .10381 | .10393 | .0033 | .0013 |
+| {8,9,10} | .10279 | .10285 | .10247 | .10255 | .10255 | .00036 | .00006 |
+| {8,9,10,11} | .10254 | .10261 | .10247 | .10253 | .10249 | .00012 | .00004 |
+
+Batch B (b = 7, L = 6, µ = 4, linear zone [4, 8), R = S = 13, every 4th box: 17404 boxes, floor .14793):
+
+| flat positions | CUBE flat-only | CUBE best | CTRL flat-only | CTRL best | model |
+|---|---|---|---|---|---|
+| {6} | .16860 | .16884 | .16530 | .16551 | .16532 |
+| {6,7} | .14938 | .14957 | .14787 | .14866 | .14829 |
+
+Batch C (b = 13, L = 4, µ = 2, linear zone [2, 4), R = S = 13, every 2nd box: 12077 boxes, floor .14793):
+
+| flat positions | CUBE flat-only | CUBE best | CTRL flat-only | CTRL best | model |
+|---|---|---|---|---|---|
+| {2} | .14618 | .14966 | .15244 | .15372 | .15297 |
+| {2,3} | .14778 | .14914 | .14818 | .14956 | .14796 |
+| {4} | .15280 | .15407 | .15192 | .15336 | .15297 |
+| {4,5} | .14837 | .14925 | .14784 | .14948 | .14796 |
+
+Batch D (b = 5, L = 8, µ = 6, every 4th box): one flat position at window heights 3, 4, 5, six flat positions, and
+the dependence on R = S for one flat position at height 2:
+
+| R = S | flat positions | floor | model | CUBE flat-only | CUBE best | CTRL flat-only | CTRL best |
+|---|---|---|---|---|---|---|---|
+| 19 | {9} | .10249 | .13839 | .14836 | .14843 | .13849 | .13856 |
+| 19 | {10} | .10249 | .13839 | .14082 | .14089 | .13853 | .13860 |
+| 19 | {11} | .10249 | .13839 | .14173 | .14179 | .13829 | .13837 |
+| 19 | {8,…,13} | .10249 | .10249 | .10249 | .10260 | .10249 | .10252 |
+| 9 | {8} | .20988 | .24148 | .24693 | .24703 | .24088 | .24100 |
+| 5 | {8} | .36000 | .38560 | .38316 | .38329 | .38497 | .38509 |
+
+**Reading** [C for the numbers, J for the interpretation].
+- No counterexample. Λ − floor falls by about an order of magnitude with each added flat position, until it reaches
+  the noise level of about 10⁻⁴, for the cube as for the control: b = 5: .046, .0033, .00036, .00012 for 1–4 flat positions, .0001 for six; b = 7: .021, .0016; b = 13:
+  ≤ .006 and ≤ .0013. With six flat positions the flat-only word sits on the floor to five digits.
+- The free factors buy nothing measurable. Alternating maximisation (three restarts, one from free ≡ 1) raises Λ by
+  about .0001 at b = 5 and .0002 at b = 7 (where the control gains up to .0008). At b = 13 it gains .0009–.0035, and
+  the control gains .0013–.0016. At b = 13 the cube's best is below the control's best in three rows and .0007 above it in one. So the
+  gain is the overfitting floor of the optimisation. The optimiser is a local ascent, so this is a search, not a proof of
+  optimality.
+- One small structured effect. At b = 5 and b = 7, with one or two flat positions, the cube exceeds the
+  independent-digit model by up to .010 (b = 5, height 2–3, S = 19), i.e. up to 28 % of the model's excess. The
+  excess shrinks with height (about .0025 at heights 4–5) and with more flat positions, and is absent at b = 13 (the
+  lowest window digit, a complete Gauss sum along s, even sits below the model). It grows with S from 5 to 19, so it
+  is not a 1/S term. My judgement: this is the autocorrelation of one digit along a short progression of generic slope
+  (Dirichlet gives a lag t ≤ S with ‖tα/b^(k+1)‖ ≤ 1/S). It is the per-slope phenomenon of route 2, visible because
+  S < b^(k+1). It does not grow with the number of flat positions, which is what a counterexample would need.
+- What this cannot show: anything about e^(−Kb) at large b. The windows here have 12–16 positions, the band has
+  1–6 flat positions, and S ≤ 19. The test can only exclude a gross resonance of the box quantity at small base. It
+  excludes one.
 
 ## 7. The stopping point (paragraph for `DEAD-ENDS.md`)
 
@@ -221,4 +304,11 @@ All computation beyond the brute-force identity check ran on the M4 in `~/claude
 each invocation under `nice -n 19 timeout 280`. The ivory runs were the identity check and one validation (each under
 a second, under the ivory command form, load ≤ 1.1). The M4 count used the coordinator's corrected command
 (`ps -axo ni,pcpu,user,command | awk '$1>=19 && $2>50 && $3=="justin"' | wc -l`). The command in the launch message
-prints 0 on that machine. No subagents; nothing under /tmp; nothing pushed or sent. PS_PLACEHOLDER
+prints 0 on that machine. No subagents; nothing under /tmp; nothing pushed or sent. One incident: I edited `runs.sh` on the M4 (scp) while batch A
+was running from it. The shell then read the changed file at a wrong offset and began an unintended extra run. I
+killed it and its batch by the recorded PIDs (63305, 65173, 65174) after all eight runs of batch A had completed; no
+result of the interrupted run is used. Batches B–D ran from an unchanged script (one process, PID 65297), each run
+preceded by the count gate in `runs.sh`. Final check at 15:38 UTC: `ps` on ivory and on the M4 shows no process of
+this assignment running. The other processes listed under the shared account on ivory belong to other sessions. M4
+directory `~/claude/exq-q6/` keeps `tbox.c`, `tbox`, `runs.sh`, `out-A…D.txt`, `pid-*.txt`. Every rule of the brief
+was followed; the deviation is the mid-run script edit above, contained as described.

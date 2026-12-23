@@ -1,0 +1,57 @@
+CUBE b=13 L=4 mu=2 R=13 S=13 boxes=12077 K=12 (cube 2..9, square 2..5) flat=1 [ 2 ]  diagonal floor 0.14793
+  flat-only word (free = 1): Lambda = 0.14618
+  validation: orders 2,3,4 give 0.146176 0.146176 0.146176; naive sum 0.146176+2.10e-19i
+  restart 0: random start 0.14618 -> 4-linear 0.14837; symmetric Lambda(g_i) = 0.14812 0.14846 0.14844 0.14878
+  restart 1: random start 0.14857 -> 4-linear 0.14949; symmetric Lambda(g_i) = 0.14939 0.14954 0.14952 0.14966
+  restart 2: random start 0.14770 -> 4-linear 0.14853; symmetric Lambda(g_i) = 0.14843 0.14857 0.14855 0.14869
+  BEST symmetric Lambda = 0.14966  (ratio to floor 1.012)
+CUBE b=13 L=4 mu=2 R=13 S=13 boxes=12077 K=12 (cube 2..9, square 2..5) flat=2 [ 2 3 ]  diagonal floor 0.14793
+  flat-only word (free = 1): Lambda = 0.14778
+  validation: orders 2,3,4 give 0.147781 0.147781 0.147781; naive sum 0.147781+6.38e-19i
+  restart 0: random start 0.14778 -> 4-linear 0.14852; symmetric Lambda(g_i) = 0.14843 0.14855 0.14854 0.14865
+  restart 1: random start 0.14822 -> 4-linear 0.14900; symmetric Lambda(g_i) = 0.14891 0.14903 0.14902 0.14914
+  restart 2: random start 0.14768 -> 4-linear 0.14847; symmetric Lambda(g_i) = 0.14838 0.14851 0.14850 0.14862
+  BEST symmetric Lambda = 0.14914  (ratio to floor 1.008)
+CUBE b=13 L=4 mu=2 R=13 S=13 boxes=12077 K=12 (cube 2..9, square 2..5) flat=1 [ 4 ]  diagonal floor 0.14793
+  flat-only word (free = 1): Lambda = 0.15280
+  validation: orders 2,3,4 give 0.152795 0.152795 0.152795; naive sum 0.152795+4.42e-19i
+  restart 0: random start 0.15280 -> 4-linear 0.15391; symmetric Lambda(g_i) = 0.15382 0.15395 0.15394 0.15407
+  restart 1: random start 0.14840 -> 4-linear 0.14915; symmetric Lambda(g_i) = 0.14907 0.14918 0.14917 0.14928
+  restart 2: random start 0.14809 -> 4-linear 0.14911; symmetric Lambda(g_i) = 0.14900 0.14915 0.14914 0.14929
+  BEST symmetric Lambda = 0.15407  (ratio to floor 1.041)
+CUBE b=13 L=4 mu=2 R=13 S=13 boxes=12077 K=12 (cube 2..9, square 2..5) flat=2 [ 4 5 ]  diagonal floor 0.14793
+  flat-only word (free = 1): Lambda = 0.14837
+  validation: orders 2,3,4 give 0.148372 0.148372 0.148372; naive sum 0.148372+7.18e-19i
+  restart 0: random start 0.14837 -> 4-linear 0.14912; symmetric Lambda(g_i) = 0.14904 0.14915 0.14914 0.14925
+  restart 1: random start 0.14810 -> 4-linear 0.14899; symmetric Lambda(g_i) = 0.14890 0.14903 0.14901 0.14914
+  restart 2: random start 0.14806 -> 4-linear 0.14894; symmetric Lambda(g_i) = 0.14884 0.14898 0.14897 0.14911
+  BEST symmetric Lambda = 0.14925  (ratio to floor 1.009)
+CTRL b=13 L=4 mu=2 R=13 S=13 boxes=12077 K=12 (cube 2..9, square 2..5) flat=1 [ 2 ]  diagonal floor 0.14793
+  flat-only word (free = 1): Lambda = 0.15244
+  validation: orders 2,3,4 give 0.152440 0.152440 0.152440; naive sum 0.152440+4.62e-19i
+  restart 0: random start 0.15244 -> 4-linear 0.15356; symmetric Lambda(g_i) = 0.15347 0.15360 0.15359 0.15372
+  restart 1: random start 0.14817 -> 4-linear 0.14928; symmetric Lambda(g_i) = 0.14916 0.14933 0.14932 0.14948
+  restart 2: random start 0.14828 -> 4-linear 0.14939; symmetric Lambda(g_i) = 0.14927 0.14943 0.14942 0.14958
+  BEST symmetric Lambda = 0.15372  (ratio to floor 1.039)
+CTRL b=13 L=4 mu=2 R=13 S=13 boxes=12077 K=12 (cube 2..9, square 2..5) flat=2 [ 2 3 ]  diagonal floor 0.14793
+  flat-only word (free = 1): Lambda = 0.14818
+  validation: orders 2,3,4 give 0.148185 0.148185 0.148185; naive sum 0.148185+7.23e-19i
+  restart 0: random start 0.14818 -> 4-linear 0.14927; symmetric Lambda(g_i) = 0.14916 0.14931 0.14930 0.14946
+  restart 1: random start 0.14701 -> 4-linear 0.14788; symmetric Lambda(g_i) = 0.14778 0.14792 0.14790 0.14804
+  restart 2: random start 0.14828 -> 4-linear 0.14938; symmetric Lambda(g_i) = 0.14927 0.14942 0.14941 0.14956
+  BEST symmetric Lambda = 0.14956  (ratio to floor 1.011)
+CTRL b=13 L=4 mu=2 R=13 S=13 boxes=12077 K=12 (cube 2..9, square 2..5) flat=1 [ 4 ]  diagonal floor 0.14793
+  flat-only word (free = 1): Lambda = 0.15192
+  validation: orders 2,3,4 give 0.151916 0.151916 0.151916; naive sum 0.151916+3.97e-19i
+  restart 0: random start 0.15192 -> 4-linear 0.15319; symmetric Lambda(g_i) = 0.15308 0.15323 0.15322 0.15336
+  restart 1: random start 0.14828 -> 4-linear 0.14951; symmetric Lambda(g_i) = 0.14938 0.14956 0.14955 0.14972
+  restart 2: random start 0.14743 -> 4-linear 0.14853; symmetric Lambda(g_i) = 0.14841 0.14857 0.14856 0.14872
+  BEST symmetric Lambda = 0.15336  (ratio to floor 1.037)
+CTRL b=13 L=4 mu=2 R=13 S=13 boxes=12077 K=12 (cube 2..9, square 2..5) flat=2 [ 4 5 ]  diagonal floor 0.14793
+  flat-only word (free = 1): Lambda = 0.14784
+  validation: orders 2,3,4 give 0.147841 0.147841 0.147841; naive sum 0.147841+7.77e-19i
+  restart 0: random start 0.14784 -> 4-linear 0.14876; symmetric Lambda(g_i) = 0.14866 0.14880 0.14879 0.14893
+  restart 1: random start 0.14831 -> 4-linear 0.14930; symmetric Lambda(g_i) = 0.14920 0.14935 0.14933 0.14948
+  restart 2: random start 0.14816 -> 4-linear 0.14915; symmetric Lambda(g_i) = 0.14905 0.14919 0.14918 0.14932
+  BEST symmetric Lambda = 0.14948  (ratio to floor 1.010)
+batch C done

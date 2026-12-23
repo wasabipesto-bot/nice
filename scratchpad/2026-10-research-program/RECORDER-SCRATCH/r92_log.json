@@ -1,0 +1,194 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "EX.7, EX.6, C2.3 added above S23.1 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 228,
+  "old": "and any fixed K > 1 + 2.2·ln 2 ≈ 2.53 suffices (K = 3 in the text).",
+  "new": "and any fixed K > 2.3322 suffices (EX.7, Proposition K; `EX/CONDITIONAL.md` states K > 1 + 2.2·ln 2 ≈ 2.53 and uses K = 3).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 232,
+  "old": "the pure case (all other factors equal to 1) with few flat positions is a separate matter, under check.",
+  "new": "the pure case (all other factors equal to 1) below half the band is proved by an ℓ¹ method (EX.6).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 236,
+  "old": "retains a Gowers cube of dimension ≥ 3. Files: `EX/`, `ADVISOR/2026-12-23-exist.md`.\n",
+  "new": "retains a Gowers cube of dimension ≥ 3. Files: `EX/`, `ADVISOR/2026-12-23-exist.md`.\n  - *Proved toward it (EX.6; written, refereed once):* pure Lemma Q for cubes, |E_(A_b) ∏_(i∈S) e(c_i d_(L+i)(n³)²/b)| ≤ e^(−Kb)\n    for every S ⊆ [0, L) with 2(Kb + 1)/ln(b/2) ≤ |S| ≤ (1/2 − 2ε)L and all units c_i, for b ≥ b₀(ε, K); also with arbitrary\n    factors at the lowest and top positions, trivial gaps and fewer than (Δ/2 − ε)L heavy band factors. b₀ is astronomically\n    large (about 10^150 for K = 3, |S| ≤ L/4, from the written chain).\n  - *Open, exactly:* (O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L (a uniform cubic Weyl saving b^(−θL), θ > |S|/(2L), at\n    moduli in (b^L, b^(2L)] would give it); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the\n    core of H1).\n  - *Relative single-digit decoupling is false on A_b,* even for a flat factor (discrepancy ≥ b^(−1/2)/2; EX.6): a proof of\n    H1 has to give absolute bounds.\n  - *Intermediate targets (EX.7; written, refereed once):* Route T, a bound at relative precision e^(−κL), κ > 0.0896, on the\n    comparison error of the full middle product (a function of the middle histogram), and Lemma Q_D (Lemma Q with a mask\n    1_E at each i ∈ S). Chain: H1 (K > 2.3322) + §17 ⇒ pointwise T ⇒ integrated T; integrated T + H2 + H3 ⇒ existence at the\n    model rate; pointwise T ⇒ Q_full; Lemma Q_D (K > 2.055) ⇒ Q_full; Q_full ⇒ nothing shown; S(ε) + H2 + H3 ⇒ existence\n    without H1.\n",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 89,
+  "old": "numbers exceeds b^((1/2−ε)L) once b is above about 2 × 10⁴, so the literal statement cannot hold there.\n",
+  "new": "numbers exceeds b^((1/2−ε)L) once b is above about 2 × 10⁴, so the literal statement cannot hold there.\n- **Against the conditional existence theorem:** **C2.3 (ours; written, refereed once; conditional):** if H1, H2 and H3 of the conditional existence theorem hold (H1 even only on an infinite set of admissible prime powers), the pinned conjecture 2 is false, because the count of nice numbers then exceeds its cost bound. Nothing unconditional follows: the routes in the record give no lower bound on the number of nice numbers in large bases, not even one ([`W2/C24-ASSESSMENT.md`](W2/C24-ASSESSMENT.md)).\n",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "to one open analytic statement, Lemma F′ ([`OPEN.md`](OPEN.md) P13, `EX/`); nothing is proved about existence)",
+  "new": "to one open analytic statement, Lemma F′ ([`OPEN.md`](OPEN.md) P13, `EX/`), whose pure quadratic case for cubes below half the band is proved, in astronomically large bases (EX.6); nothing is proved about existence)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(end of §1)",
+  "new": "C2.3 listing-tool paragraph added",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 208,
+  "old": "the condition fails by\n  a constant in the exponent, not by a log. The pure case (all other factors equal to 1) with few flat positions is a separate\n  matter, under check (EX.5).",
+  "new": "the condition fails by\n  a constant in the exponent, not by a log. The pure case (all other factors equal to 1) below half the band is proved by an\n  ℓ¹ method (EX.6); what stands is a judgement about the scheme ℓ¹ mass times a uniform sup bound (EX.5, EX.6).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(end of §3b)",
+  "new": "decoupling paragraph (EX.6) and routes R2/(E), R4, R5 (EX.7) added",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "W2/C24-ASSESSMENT.md",
+  "line": 6,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-C24.md",
+  "line": 5,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-CUBES.md",
+  "line": 5,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-ROUTES.md",
+  "line": 8,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q4.md",
+  "line": 3,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q2.md",
+  "line": 1,
+  "old": "(assignment Q2 of EX/BRIEF-2.md)",
+  "new": "(assignment Q2 of brief 2 of line EX)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-ROUTES.md",
+  "line": 8,
+  "old": "`TOOLS/IVORY-RULES.md`",
+  "new": "the machine rules (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q4.md",
+  "line": 4,
+  "old": "`TOOLS/IVORY-RULES.md`",
+  "new": "the machine rules (not published)",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-ROUTES.md",
+  "line": 9,
+  "old": "`PUBLIC/DEAD-ENDS.md`",
+  "new": "`DEAD-ENDS.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-C24.md",
+  "line": 146,
+  "old": "`PUBLIC/README.md`",
+  "new": "`README.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/C24-ASSESSMENT.md",
+  "line": 5,
+  "old": "P = `/home/claude/projects/nice/scratchpad/2026-10-research-program`",
+  "new": "P = this program's directory",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-C24.md",
+  "line": 4,
+  "old": "P = `/home/claude/projects/nice/scratchpad/2026-10-research-program`",
+  "new": "P = this program's directory",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/C24-ASSESSMENT.md",
+  "line": 43,
+  "old": "`/home/claude/projects/nice/scratchpad/2026-11-external/dan-1214/conjectures/lean/NicenessConjectures/Statements.lean`\n(clone of `github.com/danstoyell/nice_numbers_research`",
+  "new": "`conjectures/lean/NicenessConjectures/Statements.lean` of a local clone\n(of `github.com/danstoyell/nice_numbers_research`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/C24-ASSESSMENT.md",
+  "line": 46,
+  "old": "has no clone\nunder `2026-09-external-repos/`; the two under `2026-11-external/` are the ones above.",
+  "new": "has no clone\nin the program's older folder of outside repositories; the two local clones above are the ones used.",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-C24.md",
+  "line": 23,
+  "old": "`2026-11-external/dan-1214/conjectures/lean/NicenessConjectures/Statements.lean`",
+  "new": "`conjectures/lean/NicenessConjectures/Statements.lean` of a local clone of `github.com/danstoyell/nice_numbers_research`",
+  "times": 1,
+  "mech": true
+ }
+]

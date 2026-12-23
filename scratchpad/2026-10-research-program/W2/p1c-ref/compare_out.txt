@@ -1,0 +1,168 @@
+b=6 T1=2 (formula 2) depth 3
+  k=2 T=4 U=12 U>=T:True  T/B=0.5000 U/B=1.5000  ratio(i=1)=0.5000
+  k=3 T=1 U=72 U>=T:True  T/B=0.0625 U/B=4.5000  ratio(i=2)=0.1250
+b=10 T1=6 (formula 6) depth 5
+  k=2 T=36 U=54 U>=T:True  T/B=0.7500 U/B=1.1250  ratio(i=1)=0.7500
+  k=3 T=126 U=444 U>=T:True  T/B=0.4375 U/B=1.5417  ratio(i=2)=0.5833
+  k=4 T=147 U=3576 U>=T:True  T/B=0.1276 U/B=3.1042  ratio(i=3)=0.2917
+  k=5 T=22 U=31152 U>=T:True  T/B=0.0095 U/B=13.5208  ratio(i=4)=0.0748
+b=12 T1=6 (formula 6) depth 6
+  k=2 T=45 U=72 U>=T:True  T/B=0.7500 U/B=1.2000  ratio(i=1)=0.7500
+  k=3 T=211 U=756 U>=T:True  T/B=0.4396 U/B=1.5750  ratio(i=2)=0.5861
+  k=4 T=411 U=6108 U>=T:True  T/B=0.1427 U/B=2.1208  ratio(i=3)=0.3246
+  k=5 T=370 U=38892 U>=T:True  T/B=0.0321 U/B=3.3760  ratio(i=4)=0.2251
+  k=6 T=42 U=171972 U>=T:True  T/B=0.0018 U/B=7.4641  ratio(i=5)=0.0568
+  class g=3 i=1: T^g_i=1 T^g_{i+1}=12 > 10 (excess 2)
+  class g=4 i=1: T^g_i=1 T^g_{i+1}=12 > 10 (excess 2)
+b=14 T1=10 (formula 10) depth 7
+  k=2 T=97 U=130 U>=T:True  T/B=0.8083 U/B=1.0833  ratio(i=1)=0.8083
+  k=3 T=628 U=1580 U>=T:True  T/B=0.5233 U/B=1.3167  ratio(i=2)=0.6474
+  k=4 T=2546 U=18520 U>=T:True  T/B=0.2652 U/B=1.9292  ratio(i=3)=0.5068
+  k=5 T=5412 U=220880 U>=T:True  T/B=0.0940 U/B=3.8347  ratio(i=4)=0.3543
+  k=6 T=4738 U=1.84392e+06 U>=T:True  T/B=0.0206 U/B=8.0031  ratio(i=5)=0.2189
+  k=7 T=675 U=1.98226e+07 U>=T:True  T/B=0.0015 U/B=43.0177  ratio(i=6)=0.0712
+b=15 T1=11 (formula 11) depth 7
+  k=2 T=110 U=151 U>=T:True  T/B=0.7692 U/B=1.0559  ratio(i=1)=0.7692
+  k=3 T=738 U=1901 U>=T:True  T/B=0.4692 U/B=1.2085  ratio(i=2)=0.6099
+  k=4 T=3552 U=18729 U>=T:True  T/B=0.2509 U/B=1.3229  ratio(i=3)=0.5348
+  k=5 T=9418 U=163503 U>=T:True  T/B=0.0950 U/B=1.6499  ratio(i=4)=0.3788
+  k=6 T=12604 U=1.00652e+06 U>=T:True  T/B=0.0254 U/B=2.0313  ratio(i=5)=0.2677
+  k=7 T=4906 U=6.42154e+06 U>=T:True  T/B=0.0033 U/B=4.3200  ratio(i=6)=0.1297
+  class g=5 i=1: T^g_i=1 T^g_{i+1}=15 > 13 (excess 2)
+b=18 T1=10 (formula 10) depth 9
+  k=2 T=125 U=180 U>=T:True  T/B=0.7812 U/B=1.1250  ratio(i=1)=0.7812
+  k=3 T=1279 U=3240 U>=T:True  T/B=0.5710 U/B=1.4464  ratio(i=2)=0.7309
+  k=4 T=9306 U=50220 U>=T:True  T/B=0.3462 U/B=1.8683  ratio(i=3)=0.6063
+  k=5 T=46424 U=756540 U>=T:True  T/B=0.1727 U/B=2.8145  ratio(i=4)=0.4989
+  k=6 T=144333 U=8.90838e+06 U>=T:True  T/B=0.0671 U/B=4.1427  ratio(i=5)=0.3886
+  k=7 T=240508 U=1.12222e+08 U>=T:True  T/B=0.0186 U/B=8.6978  ratio(i=6)=0.2777
+  k=8 T=161484 U=1.0587e+09 U>=T:True  T/B=0.0031 U/B=20.5136  ratio(i=7)=0.1679
+  k=9 T=17869 U=1.44348e+10 U>=T:True  T/B=0.0002 U/B=139.8458  ratio(i=8)=0.0553
+b=20 T1=14 (formula 14) depth 10
+  k=2 T=229 U=266 U>=T:True  T/B=0.9087 U/B=1.0556  ratio(i=1)=0.9087
+  k=3 T=2740 U=4816 U>=T:True  T/B=0.6796 U/B=1.1944  ratio(i=2)=0.7478
+  k=4 T=25118 U=75424 U>=T:True  T/B=0.4450 U/B=1.3362  ratio(i=3)=0.6548
+  k=5 T=165497 U=1.01869e+06 U>=T:True  T/B=0.2443 U/B=1.5039  ratio(i=4)=0.5491
+  k=6 T=746839 U=1.15389e+07 U>=T:True  T/B=0.1103 U/B=1.7035  ratio(i=5)=0.4513
+  k=7 T=2091503 U=1.09215e+08 U>=T:True  T/B=0.0386 U/B=2.0154  ratio(i=6)=0.3501
+  k=8 T=3139458 U=8.41218e+08 U>=T:True  T/B=0.0097 U/B=2.5872  ratio(i=7)=0.2502
+  k=9 T=1888588 U=5.52403e+09 U>=T:True  T/B=0.0015 U/B=4.2474  ratio(i=8)=0.1504
+  k=10 T=191957 U=3.39258e+10 U>=T:True  T/B=0.0001 U/B=13.0427  ratio(i=9)=0.0508
+  class g=5 i=1: T^g_i=1 T^g_{i+1}=20 > 18 (excess 2)
+b=21 T1=17 (formula 17) depth 6
+  k=2 T=290 U=335 U>=T:True  T/B=0.8978 U/B=1.0372  ratio(i=1)=0.8978
+  k=3 T=3771 U=6199 U>=T:True  T/B=0.6868 U/B=1.1289  ratio(i=2)=0.7649
+  k=4 T=36900 U=97773 U>=T:True  T/B=0.4480 U/B=1.1871  ratio(i=3)=0.6523
+  k=5 T=273015 U=1.40511e+06 U>=T:True  T/B=0.2550 U/B=1.3123  ratio(i=4)=0.5691
+  k=6 T=1427242 U=1.65764e+07 U>=T:True  T/B=0.1212 U/B=1.4074  ratio(i=5)=0.4752
+  class g=7 i=1: T^g_i=1 T^g_{i+1}=21 > 19 (excess 2)
+b=24 T1=18 (formula 18) depth 6
+  k=2 T=329 U=432 U>=T:True  T/B=0.8308 U/B=1.0909  ratio(i=1)=0.8308
+  k=3 T=4883 U=9480 U>=T:True  T/B=0.6165 U/B=1.1970  ratio(i=2)=0.7421
+  k=4 T=62039 U=182808 U>=T:True  T/B=0.4352 U/B=1.2823  ratio(i=3)=0.7058
+  k=5 T=620025 U=3.22582e+06 U>=T:True  T/B=0.2718 U/B=1.4142  ratio(i=4)=0.6246
+  k=6 T=4711170 U=4.89448e+07 U>=T:True  T/B=0.1475 U/B=1.5327  ratio(i=5)=0.5427
+  class g=6 i=1: T^g_i=2 T^g_{i+1}=48 > 44 (excess 4)
+  class g=8 i=1: T^g_i=1 T^g_{i+1}=24 > 22 (excess 2)
+b=30 T1=22 (formula 22) depth 6
+  k=2 T=579 U=660 U>=T:True  T/B=0.9399 U/B=1.0714  ratio(i=1)=0.9399
+  k=3 T=12454 U=19800 U>=T:True  T/B=0.7776 U/B=1.2363  ratio(i=2)=0.8273
+  k=4 T=227536 U=549900 U>=T:True  T/B=0.5919 U/B=1.4306  ratio(i=3)=0.7613
+  k=5 T=3502797 U=1.49535e+07 U>=T:True  T/B=0.4142 U/B=1.7683  ratio(i=4)=0.6997
+  k=6 T=44422601 U=3.53897e+08 U>=T:True  T/B=0.2627 U/B=2.0925  ratio(i=5)=0.6341
+  class g=5 i=1: T^g_i=1 T^g_{i+1}=30 > 28 (excess 2)
+  class g=6 i=1: T^g_i=3 T^g_{i+1}=90 > 84 (excess 6)
+  class g=10 i=1: T^g_i=1 T^g_{i+1}=30 > 28 (excess 2)
+b=36 T1=24 (formula 24) depth 5
+  k=2 T=729 U=864 U>=T:True  T/B=0.8934 U/B=1.0588  ratio(i=1)=0.8934
+  k=3 T=20075 U=29700 U>=T:True  T/B=0.7688 U/B=1.1374  ratio(i=2)=0.8606
+  k=4 T=484328 U=948780 U>=T:True  T/B=0.6183 U/B=1.2112  ratio(i=3)=0.8042
+  k=5 T=10172275 U=2.80563e+07 U>=T:True  T/B=0.4638 U/B=1.2791  ratio(i=4)=0.7501
+  class g=9 i=1: T^g_i=1 T^g_{i+1}=36 > 34 (excess 2)
+b=42 T1=34 (formula 34) depth 5
+  k=2 T=1250 U=1428 U>=T:True  T/B=0.9191 U/B=1.0500  ratio(i=1)=0.9191
+  k=3 T=42059 U=59976 U>=T:True  T/B=0.8138 U/B=1.1605  ratio(i=2)=0.8855
+  k=4 T=1262612 U=2.38501e+06 U>=T:True  T/B=0.6786 U/B=1.2819  ratio(i=3)=0.8339
+  k=5 T=33746817 U=9.32303e+07 U>=T:True  T/B=0.5335 U/B=1.4739  ratio(i=4)=0.7861
+  class g=7 i=1: T^g_i=1 T^g_{i+1}=42 > 40 (excess 2)
+  class g=7 i=2: T^g_i=42 T^g_{i+1}=1638 > 1596 (excess 42)
+  class g=14 i=1: T^g_i=1 T^g_{i+1}=42 > 40 (excess 2)
+b=48 T1=38 (formula 38) depth 5
+  k=2 T=1563 U=1824 U>=T:True  T/B=0.8942 U/B=1.0435  ratio(i=1)=0.8942
+  k=3 T=61501 U=83472 U>=T:True  T/B=0.7996 U/B=1.0853  ratio(i=2)=0.8943
+  k=4 T=2201472 U=3.60658e+06 U>=T:True  T/B=0.6815 U/B=1.1165  ratio(i=3)=0.8523
+  k=5 T=71520655 U=1.49473e+08 U>=T:True  T/B=0.5535 U/B=1.1568  ratio(i=4)=0.8122
+  class g=8 i=1: T^g_i=1 T^g_{i+1}=48 > 46 (excess 2)
+  class g=16 i=1: T^g_i=1 T^g_{i+1}=48 > 46 (excess 2)
+b=60 T1=48 (formula 48) depth 4
+  k=2 T=2701 U=2880 U>=T:True  T/B=0.9702 U/B=1.0345  ratio(i=1)=0.9702
+  k=3 T=137775 U=170100 U>=T:True  T/B=0.8837 U/B=1.0911  ratio(i=2)=0.9109
+  k=4 T=6572620 U=9.60102e+06 U>=T:True  T/B=0.7807 U/B=1.1404  ratio(i=3)=0.8834
+  class g=5 i=1: T^g_i=3 T^g_{i+1}=180 > 174 (excess 6)
+  class g=10 i=1: T^g_i=1 T^g_{i+1}=60 > 58 (excess 2)
+  class g=12 i=1: T^g_i=3 T^g_{i+1}=180 > 174 (excess 6)
+  class g=15 i=1: T^g_i=1 T^g_{i+1}=60 > 58 (excess 2)
+  class g=20 i=1: T^g_i=1 T^g_{i+1}=60 > 58 (excess 2)
+b=64 T1=55 (formula 55) depth 4
+  k=2 T=3251 U=3426 U>=T:True  T/B=0.9534 U/B=1.0047  ratio(i=1)=0.9534
+  k=3 T=180003 U=205560 U>=T:True  T/B=0.8798 U/B=1.0047  ratio(i=2)=0.9228
+  k=4 T=9298544 U=1.19225e+07 U>=T:True  T/B=0.7836 U/B=1.0047  ratio(i=3)=0.8907
+b=72 T1=60 (formula 60) depth 4
+  k=2 T=3937 U=4320 U>=T:True  T/B=0.9374 U/B=1.0286  ratio(i=1)=0.9374
+  k=3 T=248914 U=300168 U>=T:True  T/B=0.8715 U/B=1.0510  ratio(i=2)=0.9298
+  k=4 T=14836388 U=2.00951e+07 U>=T:True  T/B=0.7871 U/B=1.0661  ratio(i=3)=0.9031
+  class g=9 i=1: T^g_i=3 T^g_{i+1}=216 > 210 (excess 6)
+  class g=18 i=1: T^g_i=2 T^g_{i+1}=144 > 140 (excess 4)
+b=81 T1=71 (formula 71) depth 4
+  k=2 T=5376 U=5609 U>=T:True  T/B=0.9585 U/B=1.0000  ratio(i=1)=0.9585
+  k=3 T=388455 U=431893 U>=T:True  T/B=0.8994 U/B=1.0000  ratio(i=2)=0.9384
+  k=4 T=26616719 U=3.2392e+07 U>=T:True  T/B=0.8217 U/B=1.0000  ratio(i=3)=0.9136
+b=84 T1=72 (formula 72) depth 4
+  k=2 T=5775 U=6048 U>=T:True  T/B=0.9782 U/B=1.0244  ratio(i=1)=0.9782
+  k=3 T=433041 U=502236 U>=T:True  T/B=0.9168 U/B=1.0633  ratio(i=2)=0.9373
+  k=4 T=30912899 U=4.03927e+07 U>=T:True  T/B=0.8391 U/B=1.0964  ratio(i=3)=0.9152
+  class g=7 i=1: T^g_i=3 T^g_{i+1}=252 > 246 (excess 6)
+  class g=12 i=1: T^g_i=5 T^g_{i+1}=420 > 410 (excess 10)
+  class g=14 i=1: T^g_i=1 T^g_{i+1}=84 > 82 (excess 2)
+  class g=21 i=1: T^g_i=1 T^g_{i+1}=84 > 82 (excess 2)
+  class g=28 i=1: T^g_i=1 T^g_{i+1}=84 > 82 (excess 2)
+b=90 T1=74 (formula 74) depth 4
+  k=2 T=6348 U=6660 U>=T:True  T/B=0.9748 U/B=1.0227  ratio(i=1)=0.9748
+  k=3 T=516282 U=599400 U>=T:True  T/B=0.9219 U/B=1.0703  ratio(i=2)=0.9457
+  k=4 T=39999805 U=5.25285e+07 U>=T:True  T/B=0.8503 U/B=1.1166  ratio(i=3)=0.9223
+  class g=5 i=1: T^g_i=5 T^g_{i+1}=445 > 440 (excess 5)
+  class g=9 i=1: T^g_i=3 T^g_{i+1}=270 > 264 (excess 6)
+  class g=10 i=1: T^g_i=5 T^g_{i+1}=450 > 440 (excess 10)
+  class g=18 i=1: T^g_i=3 T^g_{i+1}=270 > 264 (excess 6)
+b=96 T1=86 (formula 86) depth 4
+  k=2 T=7713 U=8224 U>=T:True  T/B=0.9541 U/B=1.0173  ratio(i=1)=0.9541
+  k=3 T=672603 U=770720 U>=T:True  T/B=0.9044 U/B=1.0363  ratio(i=2)=0.9479
+  k=4 T=56119491 U=7.02452e+07 U>=T:True  T/B=0.8384 U/B=1.0494  ratio(i=3)=0.9271
+  class g=12 i=1: T^g_i=4 T^g_{i+1}=384 > 376 (excess 8)
+  class g=16 i=1: T^g_i=1 T^g_{i+1}=96 > 94 (excess 2)
+  class g=32 i=1: T^g_i=1 T^g_{i+1}=96 > 94 (excess 2)
+b=100 T1=82 (formula 82) depth 3
+  k=2 T=7803 U=8122 U>=T:True  T/B=0.9710 U/B=1.0107  ratio(i=1)=0.9710
+  k=3 T=712252 U=795712 U>=T:True  T/B=0.9233 U/B=1.0314  ratio(i=2)=0.9508
+  class g=5 i=1: T^g_i=4 T^g_{i+1}=400 > 392 (excess 8)
+  class g=25 i=1: T^g_i=1 T^g_{i+1}=100 > 98 (excess 2)
+b=120 T1=108 (formula 108) depth 3
+  k=2 T=12048 U=12960 U>=T:True  T/B=0.9454 U/B=1.0169  ratio(i=1)=0.9454
+  k=3 T=1333143 U=1.53636e+06 U>=T:True  T/B=0.9018 U/B=1.0393  ratio(i=2)=0.9539
+  class g=12 i=1: T^g_i=3 T^g_{i+1}=360 > 354 (excess 6)
+  class g=15 i=1: T^g_i=3 T^g_{i+1}=360 > 354 (excess 6)
+  class g=20 i=1: T^g_i=1 T^g_{i+1}=120 > 118 (excess 2)
+  class g=24 i=1: T^g_i=3 T^g_{i+1}=360 > 354 (excess 6)
+  class g=30 i=1: T^g_i=2 T^g_{i+1}=240 > 236 (excess 4)
+  class g=40 i=1: T^g_i=1 T^g_{i+1}=120 > 118 (excess 2)
+b=210 T1=194 (formula 194) depth 3
+  k=2 T=39860 U=40740 U>=T:True  T/B=0.9878 U/B=1.0096  ratio(i=1)=0.9878
+  k=3 T=8007165 U=8.5554e+06 U>=T:True  T/B=0.9633 U/B=1.0292  ratio(i=2)=0.9752
+  class g=5 i=1: T^g_i=11 T^g_{i+1}=2300 > 2288 (excess 12)
+  class g=7 i=1: T^g_i=7 T^g_{i+1}=1470 > 1456 (excess 14)
+  class g=15 i=1: T^g_i=5 T^g_{i+1}=1050 > 1040 (excess 10)
+  class g=21 i=1: T^g_i=3 T^g_{i+1}=630 > 624 (excess 6)
+  class g=30 i=1: T^g_i=5 T^g_{i+1}=1050 > 1040 (excess 10)
+  class g=35 i=1: T^g_i=1 T^g_{i+1}=210 > 208 (excess 2)
+  class g=42 i=1: T^g_i=3 T^g_{i+1}=630 > 624 (excess 6)
+  class g=70 i=1: T^g_i=1 T^g_{i+1}=210 > 208 (excess 2)

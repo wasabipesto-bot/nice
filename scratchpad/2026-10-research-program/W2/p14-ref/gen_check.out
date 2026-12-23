@@ -1,0 +1,20 @@
+== R(l,e) vs exact -ln[binom(L,k) Surj(m,k)/L^m]/L
+  L=300 m=100 k=80: exact=0.011473  R=0.004176
+  L=600 m=300 k=200: exact=0.036196  R=0.031404
+  L=600 m=600 k=400: exact=0.010967  R=0.006176
+  L=900 m=300 k=290: exact=0.032198  R=0.030117
+  e=l reduces to I(l): 0.0503275392428873 0.0503275392428873
+rate 0.85 lbar=0.3333: general Z*=0.949278 (e=0.33242, at l=lbar)
+rate 0.85 lbar=0.4000: general Z*=0.952274 (e=0.39606, at l=lbar)
+rate 0.85 lbar=0.5000: general Z*=0.956217 (e=0.48629, at l=lbar)
+rate 0.867 lbar=0.3333: general Z*=0.950949 (e=0.33333, at l=lbar)
+rate 0.867 lbar=0.4000: general Z*=0.954727 (e=0.39951, at l=lbar)
+rate 0.867 lbar=0.5000: general Z*=0.959481 (e=0.49497, at l=lbar)
+rate 0.85 l=0.9: general Z=0.967569 e=0.77975
+rate 0.85 l=0.99: general Z=0.968684 e=0.83663
+rate 0.85 l=0.999: general Z=0.968702 e=0.84281
+rate 0.85 model (l=1): e=0.843512  Z=0.968702
+rate 0.867 l=0.9: general Z=0.973228 e=0.80701
+rate 0.867 l=0.99: general Z=0.974727 e=0.86643
+rate 0.867 l=0.999: general Z=0.974754 e=0.87302
+rate 0.867 model (l=1): e=0.873774  Z=0.974755

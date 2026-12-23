@@ -1,0 +1,36 @@
+b=3 L=12 q0=1 a=0 p=13 k0=0 |S|=10 gamma=0.577350 N=354294 pattern=.............SSSSSSSSSSF
+  best|E|=0.00504456  RHS=0.801662 (0.1349+0.6667+1.13e-05+6.77e-05) hyp=ok  holds
+  steps: every m in [m0,m1] hit=yes; interior m=157462 max|w-omega|=0.997263 (<1?) max omega/omega*=0.5000 (<=1?)
+  step5: max |sum_{m<Y} Phi| / ((b-1) sum Pi_j) = 0.6608 (<=1?)
+b=3 L=12 q0=1 a=0 p=13 k0=0 |S|=9 gamma=0.577350 N=354294 pattern=.............SSSSSSSSSFF
+  best|E|=0.00697486  RHS=0.900427 (0.2337+0.6667+1.13e-05+6.77e-05) hyp=ok  holds
+  steps: every m in [m0,m1] hit=yes; interior m=157462 max|w-omega|=0.997263 (<1?) max omega/omega*=0.5000 (<=1?)
+  step5: max |sum_{m<Y} Phi| / ((b-1) sum Pi_j) = 0.8497 (<=1?)
+b=3 L=12 q0=1 a=0 p=14 k0=0 |S|=7 gamma=0.577350 N=354294 pattern=..............SSSSSSSFFF
+  best|E|=0.0212246  RHS=0.923481 (0.701+0.2222+1.13e-05+0.000203) hyp=ok  holds
+  steps: every m in [m0,m1] hit=yes; interior m=52486 max|w-omega|=0.993177 (<1?) max omega/omega*=0.4999 (<=1?)
+  step5: max |sum_{m<Y} Phi| / ((b-1) sum Pi_j) = 0.9455 (<=1?)
+b=3 L=12 q0=1 a=0 p=14 k0=0 |S|=8 gamma=0.577350 N=354294 pattern=..............FSSSSSSSSF
+  best|E|=0.0146007  RHS=0.627185 (0.4047+0.2222+1.13e-05+0.000203) hyp=ok  holds
+  steps: every m in [m0,m1] hit=yes; interior m=52486 max|w-omega|=0.993177 (<1?) max omega/omega*=0.4999 (<=1?)
+  step5: max |sum_{m<Y} Phi| / ((b-1) sum Pi_j) = 0.6594 (<=1?)
+b=3 L=12 q0=1 a=0 p=15 k0=0 |S|=7 gamma=0.577350 N=354294 pattern=...............SSSSSSSFF
+  best|E|=0.020398  RHS=0.77574 (0.701+0.07407+1.13e-05+0.00061) hyp=ok  holds
+  steps: every m in [m0,m1] hit=yes; interior m=17494 max|w-omega|=0.982732 (<1?) max omega/omega*=0.4998 (<=1?)
+  step5: max |sum_{m<Y} Phi| / ((b-1) sum Pi_j) = 0.8574 (<=1?)
+b=3 L=12 q0=1 a=0 p=15 k0=1 |S|=8 gamma=0.577350 N=354294 pattern=F..............SSSSSSSSF
+  best|E|=0.0145996  RHS=0.627614 (0.4047+0.2222+3.39e-05+0.00061) hyp=ok  holds
+b=3 L=12 q0=1 a=0 p=16 k0=2 |S|=8 gamma=0.577350 N=354294 pattern=FF..............SSSSSSSS
+  best|E|=0.0177668  RHS=0.628901 (0.4047+0.2222+0.000102+0.00183) hyp=ok  holds
+b=3 L=12 q0=2 a=1 p=15 k0=0 |S|=8 gamma=0.577350 N=177147 pattern=...............SSSSSSSSF
+  best|E|=0.014527  RHS=0.553529 (0.4047+0.1481+2.26e-05+0.00061) hyp=ok  holds
+  steps: every m in [m0,m1] hit=yes; interior m=17494 max|w-omega|=0.986405 (<1?) max omega/omega*=0.4998 (<=1?)
+  step5: max |sum_{m<Y} Phi| / ((b-1) sum Pi_j) = 0.6768 (<=1?)
+b=5 L=8 q0=1 a=0 p=9 k0=0 |S|=6 gamma=0.447214 N=312500 pattern=.........SSSSSSF
+  best|E|=0.00782041  RHS=0.918042 (0.5178+0.4+1.54e-05+0.000256) hyp=ok  holds
+  steps: every m in [m0,m1] hit=yes; interior m=74998 max|w-omega|=0.995206 (<1?) max omega/omega*=0.4999 (<=1?)
+  step5: max |sum_{m<Y} Phi| / ((b-1) sum Pi_j) = 0.6965 (<=1?)
+b=7 L=7 q0=1 a=0 p=8 k0=0 |S|=6 gamma=0.377964 N=705894 pattern=........SSSSSS
+  best|E|=0.00349434  RHS=0.583572 (0.2976+0.2857+7.29e-06+0.000238) hyp=ok  holds
+  steps: every m in [m0,m1] hit=yes; interior m=115246 max|w-omega|=0.998344 (<1?) max omega/omega*=0.4998 (<=1?)
+  step5: max |sum_{m<Y} Phi| / ((b-1) sum Pi_j) = 0.2868 (<=1?)

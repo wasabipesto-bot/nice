@@ -1,7 +1,7 @@
 # Niceness conjectures: proofs, counts, formalisations and dead ends
 
 A *nice number* in base b is an integer n whose square and cube together use every base-b digit exactly once
-(69 in base 10: 69² = 4761, 69³ = 328509). Whether a second one exists in any base is open (in large prime-power bases existence is reduced, conditionally (written proof, refereed once, resting on an outside written proof whose Sections 8 and 10 were read line by line here, one reader each), to one open analytic statement, Lemma F′ ([`OPEN.md`](OPEN.md) P13, `EX/`); nothing is proved about existence); the distributed search
+(69 in base 10: 69² = 4761, 69³ = 328509). Whether a second one exists in any base is open (in large prime-power bases existence is reduced, conditionally (written proof, refereed once, resting on an outside written proof whose Sections 8 and 10 were read line by line here, one reader each), to one open analytic statement, Lemma F′ ([`OPEN.md`](OPEN.md) P13, `EX/`), whose pure quadratic case for cubes below half the band is proved, in astronomically large bases (EX.6); nothing is proved about existence); the distributed search
 is [wasabipesto/nice](https://github.com/wasabipesto/nice). In late 2026 Dan Stoyell published twelve "niceness
 conjectures" ([danstoyell/nice_numbers_research](https://github.com/danstoyell/nice_numbers_research),
 `conjectures/README.md`, with Lean statements in `conjectures/lean/`): subproblems that would explain, bound or
@@ -87,6 +87,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
   reasons (the fourth, 2026-12-12: six angles and an outside consultation). A framing remark, based on the
   uniform-digit model and not a proof: the known methods cost N_b·e^(−cb), not b^(L/2), and the expected number of nice
   numbers exceeds b^((1/2−ε)L) once b is above about 2 × 10⁴, so the literal statement cannot hold there.
+- **Against the conditional existence theorem:** **C2.3 (ours; written, refereed once; conditional):** if H1, H2 and H3 of the conditional existence theorem hold (H1 even only on an infinite set of admissible prime powers), the pinned conjecture 2 is false, because the count of nice numbers then exceeds its cost bound. Nothing unconditional follows: the routes in the record give no lower bound on the number of nice numbers in large bases, not even one ([`W2/C24-ASSESSMENT.md`](W2/C24-ASSESSMENT.md)).
 - **Open:** the meaningful targets are a larger c (limits 0.187 for plain pair testing, 0.478 for ideal reporting) or
   a cost far below the pair count at bases 60–200.
 - **Assessment:** **C2.1 (2026-12-20): an assessment, PARKED AS A JUDGMENT; status open.** Refereed: Lemma 2 (certificates of exact character sums plus one modulus bound per other character are closed by proof; an exact part must carry more than half of the ℓ¹ mass), Lemma 2b (phase-blind aggregate bounds are no better than per-mode ones), Lemma 3 (two wording repairs), Lemma 4 (b ≥ 4); angle G undecided by its pre-set criterion, not pursued; reopening conditions R1–R6, of which R1 is met only in its weakest sense by C2.2 (the assessment's judgment that no exact sublinear pair-collision count exists is refuted as literally worded; not reopened) ([`C2/`](C2/)).

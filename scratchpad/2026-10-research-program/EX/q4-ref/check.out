@@ -1,0 +1,23 @@
+1. kappa_T = 0.089580 at x* = 0.64664
+   f(0.647) <= 1.759487825517, g(0.647) <= 0.0895801  (< 0.0898: True)
+   odd-case constant f(0.647)*sqrt(2) = 2.4883 (<= 3: True)
+2. L=4 M=2: E_muM |S|^L = 40.000000, torus 28.000000
+2. L=4 M=3: E_muM |S|^L = 28.000000, torus 28.000000
+2. L=6 M=3: E_muM |S|^L = 1026.000000, torus 996.000000
+2. L=6 M=4: E_muM |S|^L = 996.000000, torus 996.000000
+2. L=6 M=2: E_muM |S|^L = 2256.000000, torus 996.000000
+2. sign budget limit = 0.41137 (alpha = 0.9168)
+3. I(0.5) = 0.2683, u* (I = 1) = 0.8561
+   sup_u (ln u - I(u)) = -0.91042 at u = 0.622; kappa_T - 1 = -0.91042; e^(-1-sup) = 0.9143
+4. IE budget limit = 1.27846 (alpha = 0.7822); ln(e/2) = 0.30685
+5. c' = min(ln f - ln x) = 0.74309 at x = 1.6698; collision rate c'-2 = -1.25691; kappa needed for T => R5: c'/2 = 0.37155
+   exact L=20: (1/L) ln int rho^(2L) = -1.12574
+   exact L=40: (1/L) ln int rho^(2L) = -1.18274
+   exact L=60: (1/L) ln int rho^(2L) = -1.20410
+6. H(1/5) = 0.50040, ln Pr(X)/b = -0.47811, 0.2 ln 0.2 = -0.32189
+   T floor exponent (per b) at delta=0: 1.50040; T2 needs K > 2.33218
+   main term exponent: ln[(L!/b^L) Pr(X)]/b = -1.00000
+   original H1, D counted by C(b,L): K > 2.33218 ; by 2^b: K > 2.52492
+   H1_X (weight kept), C(b,L): K > 1.77766
+   Lemma Q/H1 => Q_full (2^(b-L) expansion): K > 2.05492
+   R5 written threshold / needed threshold = exp(0.17851 b)

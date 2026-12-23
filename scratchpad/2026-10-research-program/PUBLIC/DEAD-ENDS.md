@@ -65,6 +65,14 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   pairs; testing 64 of 65 digits at base 65; near misses as a stopping signal; shared work across bases; re-searching
   single-pass bases; Grover; compute sourcing. A factor of ten buys about one more base (`S23/DESIGN.md`).
 
+- [P/J] **The outside proof of conjecture 3 as a listing tool (C2.3).** Its estimates are averages over A_b with errors
+  |A_b|·e^(−Db) or |A_b|^(1−δ), far above 1, and nothing in them gives an estimate on sets of size e^(O(b)), where emptiness
+  would have to be certified; its comparisons hold uniformly over all bounded tests, and such a bound never proves a
+  non-empty set free of an event E when E contains a configuration at least as likely under the comparison's model as one
+  actually attained (automatic for a uniform model) (Lemma 4 of `W2/C24-ASSESSMENT.md`). Its one upper bound on nice
+  numbers, |A_b|·e^(−0.478b), is e^(0.522b) above the model. None of the reopening conditions R1–R6 of C2.1 is met (R4 only
+  conditionally on H1).
+
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 
 | attempt | outcome | record |
@@ -198,14 +206,30 @@ its scripts).
   Fourier ℓ¹ sum of the digit window against an exponential-sum saving and need ℓ¹ ≤ b^η per digit with η small. For
   unimodular φ, ℓ¹(φ̂) ≥ 1/F(φ) (Parseval), and quadratic phases have ℓ¹ = √b exactly, so these methods cannot reach H1 as
   stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions); the condition fails by
-  a constant in the exponent, not by a log. The pure case (all other factors equal to 1) with few flat positions is a separate
-  matter, under check (EX.5).
+  a constant in the exponent, not by a log. The pure case (all other factors equal to 1) below half the band is proved by an
+  ℓ¹ method (EX.6); what stands is a judgement about the scheme ℓ¹ mass times a uniform sup bound (EX.5, EX.6).
 - [P, proved in the report, not refereed; R] **Mauduit–Rivat's L∞ squares method (2018) transferred to cubes as it stands.**
   For cubes no shift r ≥ 1 leaves the digits below position 2L − 2 alone ((n + r)³ − n³ ≥ 3b^(2L−2)·r), and the bottom cut is at
   most L. Two van der Corput truncations leave a window longer than n (for shifts r ≥ b^(ρ−1), ρ ≥ 4: length ≥ L + ρ − 3), which
   the sum over n cannot equidistribute, and the box defect 6rs′n varies with n. Every published cube method pays for this with
   ℓ¹ (large bases) or with iterated elimination ending in a Gowers norm of order 4(L + 1) (Spiegelhofer); both are out of
   reach for quadratic digit phases (EX.1, EX.5).
+
+- [P] **Relative single-digit decoupling** ("for every product test T over the other positions and every flat ψ,
+  |E[ψ(z_p)T] − mean ψ·E T| ≤ e^(−K′b)", which would give H1 by telescoping) is false on A_b: on A_b the product of
+  e(d/(b − 1)) over all digits of n² and n³ is constant, so with ψ(z) = e(cz²/b + z/(b − 1)) (flat) and T the product of
+  e(d_j/(b − 1)) over the other digits, the discrepancy is ≥ b^(−1/2)/2 (measured .2001–.2021 at b = 25). Not a
+  contradiction with H1; a proof of H1 must give absolute bounds (EX.6).
+- [P/J] **Long end windows (E), route R2 of EX.7.** The available routes give no more than a sketch: existence this way would
+  need the end comparison at windows of almost L/2 with error e^(−(1+δ)b), a singleton comparison on a core of C₁b/ln b
+  digits, and the permutation lemma for alphabets of size o(b), none of which is available; the outside companion's
+  second-moment method stops at windows of L/6 (nearest earlier item: P14).
+- [P/J] **Ryser inclusion–exclusion over sub-alphabets, route R4 of EX.7.** Sufficient in principle, but one structured
+  mask of size m/2 already has relative weight (e/2)^m, and the precision needed is e^(−1.28m) against Route T's e^(−0.09L)
+  (nearest earlier item: the inclusion–exclusion budget e^(1.2785L) of AG.3).
+- [P] **The L² form over the torus, route R5 of EX.7.** It implies integrated Route T, but asks for a count of pairs of
+  roots with equal middle histograms at relative precision e^(−0.743L), more than Route T itself (nearest earlier item:
+  the torus budget e^(0.0896L) of AG.3).
 
 ## 4. Conjecture 10: routes left behind on the way to the proof
 

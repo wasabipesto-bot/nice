@@ -5,6 +5,87 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## EX.7 Routes to existence that avoid or weaken H1 (ours; written; refereed once; four claims withdrawn or corrected, repairs applied) (2026-12-23 15:14, referee 15:24, repairs 15:29 UTC; `EX/Q-ROUTES.md`, `EX/q4/`, `EX/REFEREE-Q4.md`, `EX/q4-ref/`)
+
+- **The chain that stands** (the report's §0; H2, H3 as quoted in `EX/CONDITIONAL.md`): (1) H1 with K > 2.3322 and the
+  outside paper's §17 (3)–(6) imply pointwise T (Proposition T2); (2) pointwise T implies integrated T; (3) integrated T + H2
+  + H3 imply nice numbers at the model rate (Proposition T1); (4) H1 (K > 2.3322) + H2 + H3 imply the same (Proposition K);
+  (5) pointwise T implies Q_full (Proposition T3); (6) H1 with K > 2.055 implies Q_full (T3′); (7) Lemma Q_D with K > 2.055
+  implies Q_full (T3″); (8) "Lemma Q ⇒ Q_full" withdrawn; (9) Q_full implies nothing shown; (10) S(ε), ε > m/(2L) + η, + H2
+  + H3 imply existence without H1 (Proposition S); (11) the L² form R5 implies integrated T; (12) pointwise T with
+  κ > 0.3716 implies R5; (13) (E): no implication proved.
+- **Route T:** a bound on the comparison error of the full middle product, which depends only on the middle histogram (the
+  characteristic function), at relative precision e^(−κL), κ > κ_T = 0.08958, for typical D; implied by H1, converse not
+  proved, not claimed weakest.
+- **Proposition K** (found by the referee, proof written by the author, constants recomputed by both): counting the sets D
+  by C(b, L) instead of 2^b lowers the threshold of the conditional theorem EX.3 from K > 2.525 to K > 1 + H(1/5) + 1.2·ln 2
+  = 2.3322.
+- **Proposition S:** an H1-free route on a named exponent hypothesis S(ε) (a single-character comparison for the core
+  integer with saving N^(−ε)); the ingredients available give no more than e^(−100b) per character.
+- **Q_full and Lemma Q_D:** Q_full = one unit c, the mask 1_D at every middle position, relative saving e^(−(1+δ′)L). Lemma
+  Q_D = Lemma Q with the factor 1_E(d)·e(c_i d²/b) allowed at each i ∈ S; it implies Q_full. Whether Lemma Q implies Lemma
+  Q_D is open. Q_full is not shown sufficient for anything.
+- **Withdrawn or corrected after the referee:** "Lemma Q ⇒ Q_full" (the mask cannot be expanded away); "(E) proved to
+  suffice" (a sketch, no proof); the first version of R5 (threshold, collision mass, the "only if"); "exactly 2L − 2r"
+  output positions fixed (a weaker window statement is proved: positions outside both windows number 2L − 2r − 2, up to
+  carries).
+- **Judgements** (labelled so): the ranking of the routes; Q_full as the first lemma; that the methods examined do not give
+  Q_full.
+- **Checked by:** one referee (Lemma 1, T1, T2, T3, Proposition S, Lemmas 2 to 4 hold; 14 labels changed); the author
+  disputed none and applied all.
+
+## EX.6 The pure quadratic lemma for cubes below half the band: proved, in astronomically large bases (ours; written; refereed once, repairs applied) (2026-12-23 15:10, referee 15:23, repairs 15:27 UTC; `EX/Q-CUBES.md`, `EX/q2/`, `EX/REFEREE-Q2.md`, `EX/q2-ref/`)
+
+- **Theorem A (band equidistribution with a weight budget):** for every prime power b ≥ 8 with b mod 5 ≠ 1 and n uniform on
+  A_b (or any class mod b − 1 of I_b): with arbitrary factors at the low and top positions, Fourier-weighted factors on a
+  cube band and a square band and trivial factors elsewhere, the average equals the product of the band means times the
+  low-top average, up to b^(−ΔL/4 + εL/2 + o(L))·∏_band W(φ_j) + 12b^(4−ρL), Δ ≤ 1 − κ − 2ρ an explicit Weyl exponent.
+- **Corollary C1 (pure Lemma Q for cubes):** for fixed ε ∈ (0, 1/8], K > 0 and b ≥ b₀(ε, K): for every S ⊆ [0, L) with
+  2(Kb + 1)/ln(b/2) ≤ |S| ≤ (1/2 − 2ε)L and all unit multipliers c_i, |E_(A_b) ∏_(i∈S) e(c_i d_(L+i)(n³)²/b)| ≤ e^(−Kb).
+- **Corollary C2:** arbitrary factors at the low and top positions, trivial gaps, and h heavy band factors with
+  h < (Δ/2 − ε)L (for example (0.25 − ε)L at κ = ρ = 0.05, Δ = 0.5; up to ((1 − κ − 2ρ)/2 − ε)L in general).
+  **Corollary C3** (as repaired): a single flat position p with |E ψ(z_p)·∏_(j≠p) φ_j| ≤ |mean ψ|·|E Π_LT| + 12b^(4−ρL) +
+  b^(−εL/3) against every product whose band weight outside p is at most b^((Δ/4 − ε)L).
+- **Size:** b₀ from the written chain is about 10^150 for K = 3, |S| ≤ L/4, and about 10^76 for K = 1 (the referee's
+  computation). The result is for astronomically large bases; the displayed bound is vacuous (> 1) at every base where A_b
+  can be enumerated. The referee therefore tested the inequalities inside the proof: steps 3–4 exactly for
+  b ∈ {4, 7, 8, 9, 13} (16,128 to 524,880 frequencies per case, 0 violations), and 7,360 cases of Lemmas 3 and 4 against exact
+  sums (max ratio .398 and .390); none refuted.
+- **Relation (R):** on A_b the product of e(a·d/(b − 1)) over all digits of n² and n³ is (−1)^(ab), checked on A_b for
+  b ∈ {8, 9, 12, 13, 17, 24, 25}. Consequence: relative single-digit decoupling is false on A_b even for a flat factor
+  (discrepancy ≥ b^(−1/2)/2; measured .2001–.2021 at b = 25). This does not contradict H1 (H1 predicts both averages small).
+- **Correction to EX.5 (scoped):** an ℓ¹ method does prove the pure case below half the band; what stands of EX.5's claim is a
+  judgement about one scheme (ℓ¹ mass times a uniform sup bound) for arbitrary free factors.
+- **Open, exactly:** (O1, as repaired) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L; it would follow from a uniform cubic Weyl
+  saving b^(−θL), θ > |S|/(2L), at moduli in (b^L, b^(2L)]; (O2) arbitrary factors at Θ(L) band positions (the core of H1).
+- **Checked by:** one referee: Theorem A, C1, C2 proved as stated, no gap; C3 proved with a repair; (R) and the refutation
+  proved (strengthened by the referee to a flat factor); five statements relabelled as judgements; all repairs applied.
+
+## C2.3 The pinned conjecture 2 against the conditional existence theorem: false if H1, H2, H3 hold (ours; written; refereed once, repairs applied; conditional) (2026-12-23 15:11, referee 15:17, repairs 15:25 UTC; `W2/C24-ASSESSMENT.md`, `W2/c24/`, `W2/REFEREE-C24.md`, `W2/c24-ref/`)
+
+- **The pinned statements:** the quoted Lean statements of conjectures 2 and 4 agree by `diff` with the outside repository's
+  file in two clones (heads `2c578d2` and `7eb2feab`). Conjecture 2: one fixed program on a logarithmic-cost RAM, for every
+  b ≥ 2 (admissible or not), writes the sorted list of nice numbers within b^((1/2−ε)L + g(b)), g = o(L), one ε; the bound
+  has no output term. Conjecture 4: the bound C·b^k·(1 + M^(2−δ) + Z) contains the output size Z.
+- **Lemma 1:** a run's cost is at least the number of outputs. **Lemma 3:** for admissible b the interval I_b has exactly
+  L-digit roots and |A_b| ≥ b^(L−2) for admissible b ≥ 128; verified by two programs for every admissible b from 6 to 400.
+- **Corollary 2:** under H1, H2, H3 (EX.3) the pinned conjecture 2 is false: along admissible prime powers
+  ln Z_b/(L·ln b) → 1, while conjecture 2 forces at most 1/2 − ε. **Corollary 2′** (the referee's upgrade, proved): H1
+  restricted to any infinite set of admissible prime powers suffices, with H2 and H3.
+- **Nothing unconditional follows:** the routes in the record give no lower bound on the number of nice numbers in large
+  bases, not even one.
+- **The three readings** (with their quantifier prefixes, as repaired): the literal one is false under H1–H3; the
+  output-sensitive reading with slack b^(o(L)) on the output is met by exhaustive search after an admissibility test at
+  large admissible prime powers (Proposition 5); the reading with slack b^(O(1)) on the output is there equivalent to
+  listing in b^(O(1)) operations per nice number, ε playing no role (Proposition 6), which needs a saving of at least
+  e^((0.478+o(1))b) over exhaustive search.
+- **Reopening conditions R1 to R6 of C2.1:** none met; R4's existence clause met only conditionally on H1–H3.
+- **Conjecture 4** is untouched (its bound contains the output size).
+- **Checked by:** one referee: Lemmas 1, 3, Corollary 2, Propositions 5, 6 proved; Lemma 4 proved, its wording for
+  DEAD-ENDS narrowed; the "Scale" paragraph and R6's parenthetical wrong as worded; five labels changed; all repairs
+  applied by the author. Conditional on H1 to H3 (H3 an outside written proof, read as EX.4 says). Conjecture 2 stays open
+  and parked.
+
 ## S23.1 New ideas for the search itself: none above an order of magnitude (one agent; arithmetic on the record's measured costs; no experiment run) (2026-12-23 14:54 UTC; `S23/DESIGN.md`, `S23/s1/`)
 
 - **Verdict:** no idea changes the search by an order of magnitude at bases 60 to 70, and none changes which bases are

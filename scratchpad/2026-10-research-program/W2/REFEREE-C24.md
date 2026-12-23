@@ -1,8 +1,8 @@
 # Referee report on C24 (conjectures 2 and 4 after the outside proof of conjecture 3)
 
 Written 2026-12-23 15:17 UTC by a referee agent of this program, alone. Report under review: `W2/C24-ASSESSMENT.md`
-(and `W2/c24/`), unchanged by me. P = `/home/claude/projects/nice/scratchpad/2026-10-research-program`. Labels as in rule 8
-of `EX/BRIEF-2.md`: **proved here**, **verified by computation**, **read**, **a source's claim (unchecked)**, **my judgement**.
+(and `W2/c24/`), unchanged by me. P = this program's directory. Labels as in rule 8
+of brief 2 of line EX (not published): **proved here**, **verified by computation**, **read**, **a source's claim (unchecked)**, **my judgement**.
 My folder: `W2/c24-ref/` (`sizes_ref.py`, `sizes_ref.out`).
 
 ## Verdicts in short
@@ -20,7 +20,7 @@ My folder: `W2/c24-ref/` (`sizes_ref.py`, `sizes_ref.out`).
 ## 1. The pinned statements
 
 **Verified by computation** (`diff` of the report's quoted blocks, indentation stripped, against
-`2026-11-external/dan-1214/conjectures/lean/NicenessConjectures/Statements.lean` lines 24–32, and lines 67–122 with doc
+`conjectures/lean/NicenessConjectures/Statements.lean` of a local clone of `github.com/danstoyell/nice_numbers_research` lines 24–32, and lines 67–122 with doc
 comments and `instance` lines removed): no difference in either block. `diff -q` against the `dan-1130` clone: identical.
 Clone heads: `2c578d29373c…` (commit date 2026-12-13) and `7eb2feab…`, as the report says.
 
@@ -143,7 +143,7 @@ powers"). With these, Propositions 5 and 6 are statements and are proved.
 ## 6. R1 to R6
 
 Checked against `DAN12/C2/ASSESSMENT.md` §5 (wording of R1–R6, lines 523–540; μ defined at lines 399–400) and
-`PUBLIC/README.md` §§ conjecture 2 and 4 (read).
+`README.md` §§ conjecture 2 and 4 (read).
 - R1, R3, R5: verdicts and reasons consistent with the wording. The README says R1 is met in its weakest sense by C2.2
   only; that W.1 does the same is the author's judgement, labelled "read" (relabel).
 - R2: "met in a weak sense by C4.2 (a relative)" is the author's judgement (unlabelled); consistent with R2's wording

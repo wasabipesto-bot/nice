@@ -1,0 +1,10 @@
+b=3 L=7 k=4 P=7 q0=1 a=0 S=[5, 6] T=1458: |sum|=480.8390  step2=1679.4764 [ok]  thmB_rhs(grid)=9942.9 [ok]  trivial T=1458  step4 max dev=1.55e-15  step5 ok
+b=3 L=7 k=4 P=8 q0=2 a=1 S=[5, 6, 7] T=729: |sum|=166.5175  step2=1789.0783 [ok]  thmB_rhs(grid)=6799.9 [ok]  trivial T=729  step4 max dev=3.66e-15  step5 ok
+b=3 L=7 k=5 P=9 q0=1 a=0 S=[6, 7, 8] T=1458: |sum|=292.1111  step2=4660.5355 [ok]  thmB_rhs(grid)=17708.7 [ok]  trivial T=1458  step4 max dev=2.66e-15  step5 ok
+b=5 L=5 k=3 P=5 q0=1 a=0 S=[3, 4] T=2500: |sum|=555.1416  step2=2825.8126 [ok]  thmB_rhs(grid)=18386.8 [ok]  trivial T=2500  step4 max dev=2.78e-17  step5 ok
+b=5 L=5 k=3 P=6 q0=4 a=3 S=[4, 5] T=625: |sum|=102.3013  step2=2818.7279 [ok]  thmB_rhs(grid)=9821.8 [ok]  trivial T=625  step4 max dev=5.11e-15  step5 ok
+b=5 L=5 k=4 P=7 q0=2 a=1 S=[5, 6] T=1250: |sum|=154.2082  step2=10156.4213 [ok]  thmB_rhs(grid)=44627.6 [ok]  trivial T=1250  step4 max dev=2.05e-15  step5 ok
+b=7 L=4 k=2 P=4 q0=1 a=0 S=[3] T=2058: |sum|=786.2597  step2=1798.4126 [ok]  thmB_rhs(grid)=19470.4 [ok]  trivial T=2058  step4 max dev=8.88e-16  step5 ok
+b=7 L=4 k=3 P=5 q0=6 a=5 S=[3, 4] T=343: |sum|=81.1463  step2=2234.7008 [ok]  thmB_rhs(grid)=15861.3 [ok]  trivial T=343  step4 max dev=8.88e-16  step5 ok
+b=4 L=6 k=3 P=6 q0=3 a=2 S=[4, 5] T=1024: |sum|=539.9344  step2=1342.9025 [ok]  thmB_rhs(grid)=10601.6 [ok]  trivial T=1024  step4 max dev=2.22e-16  step5 ok
+done
