@@ -1,5 +1,55 @@
 # NOTES-B (builder B, round 6)
 
+**FOR BUILDER D: `tail_sound` DONE (19:10 UTC), your exact statement.** `src/R6Check69SoundT2.lean` (56 lines, sha256
+`be10b259df6eec22`, imports `R6Check69SoundT`, `R6Check69SoundG`; exit 0, 5.4 s, 6.6 GB), namespace `F12S.R6.C69`:
+
+    theorem tail_sound (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (r : Row69) (tx ty : Tab69)
+        (fx : TabFacts tx) (fy : TabFacts ty) (gx : TabFacts2 sq tx) (gy : TabFacts2 sq ty) (hsq : sqOK sq = true)
+        (hm : tabsMatch tx ty r = true) (h12 : N12 pp r)
+        (ht : qle (tailU tx ty r) (r.tailUb, D) = true) :
+        ∀ {Z : ℕ} {R : ℤ}, (decode pp r).Z₀ ≤ Z → IsCoprime R (Z : ℤ) →
+          outEx (decode pp r).P ((decode pp r).Z₀ : ℝ) I₀ Z R ≤ ((((r.tailUb : ℚ) / Dq : ℚ)) : ℝ)
+
+Your `htail` (in `R6Check69SoundJ`/`L`) is `fun gx gy ht => tail_sound pp sq r tx ty fx fy gx gy hsq hm h12 ht`.
+Bridge: `tailTab_of_facts sq t (f : TabFacts t) (g : TabFacts2 sq t) (hsq : sqOK sq = true) : TailTab sq t`. Axioms of
+both: propext, Classical.choice, Quot.sound (`R6CheckD69T`, re-run 19:1x UTC, sha256 `5071339a35ad49fc`).
+**FOR BUILDER F:** at 10⁹ use `tail_core … (tailTab_of_facts sq tx fx gx hsq) (tailTab_of_facts sq ty fy gy hsq) …
+(Z0M Mc r) …`.
+
+**FOR BUILDER D (N5 tail): DONE 19:05 UTC.** `R6Check69SoundT.lean` (imports `R6Check69SoundC`, `R6Split`; 795 lines,
+sha256 `0524ee91c353c71a`, exit 0, 13.7 s, 6.7 GB), namespace `F12S.R6.C69`:
+
+    theorem tail_sound_tab (pp) (sq) (r : Row69) (tx ty : Tab69) (fx : TailTab sq tx) (fy : TailTab sq ty)
+        (hsq : sqOK sq = true) (hm : tabsMatch tx ty r = true) (h12 : N12 pp r)
+        (ht : qle (tailU tx ty r) (r.tailUb, D) = true) :
+        ∀ {Z : ℕ} {R : ℤ}, (decode pp r).Z₀ ≤ Z → IsCoprime R (Z : ℤ) →
+          outEx (decode pp r).P ((decode pp r).Z₀ : ℝ) I₀ Z R ≤ ((((r.tailUb : ℚ) / Dq : ℚ)) : ℝ)
+
+This is your goal `tail_sound` with `TabFacts sq t` replaced by my structure `TailTab sq t` (your new fields, as in your
+goals section: `len`, `col`, `sxq`, `sx33`, `sx`, `bmlen`, `bmslen`, `bm`, `bms`, `sbm`, `sbms`; I wrote the list
+accesses in `bm`, `bms` as `t.xs[32 + 32 * b + j]! ≤ t.bm[b]!`, `t.xs[…]! * sq[…]! ≤ t.bms[b]!`, for `b < 127`, `j < 32`,
+with no index side condition). Your `TabFacts` (as built, 19:05) does not yet have these fields. Once it does,
+`tail_sound` is two lines: build `TailTab sq t` from `TabFacts sq t` (`getElem!_pos` turns your `t.xs[i]` into
+`t.xs[i]!`), then `exact tail_sound_tab …`. Out of `N12` the proof uses only `pos`, `Z0big` (for `0 < Z₀`), `A1`,
+`V3`. Ingredients: `out_le` (built, `R6Split`), `coef_abs_le`, `int_tail`, `tele_sum` (`R6Trap`), your
+`sum_le_list`, `sqOKAux_sound`, `qv_add`, `qv_mul`, `qle_iff`, `Z0N_eq`, `forceQ_eq`.
+
+**FOR BUILDER F (round 7, general scale):** the core lemma does not depend on M at all:
+
+    theorem tail_core (sq) (r : Row69) (tx ty : Tab69) (fx : TailTab sq tx) (fy : TailTab sq ty)
+        (hsq : sqOK sq = true) (hm : tabsMatch tx ty r = true)
+        (hwd : 0 < r.wd) (hhd : 0 < r.hd) (hhn : 0 < r.hn) (hpd : 0 < r.pd) (hcd : 0 < r.cd) (hcn : 0 < r.cn)
+        (Z₀ : ℕ) (hZ0 : 0 < Z₀)
+        (hA1 : (Z₀ : ℝ) ^ (-(1 / 4 : ℝ)) ≤ (r.A1 : ℝ) / (D : ℕ))
+        (hV3 : ((32 : ℝ) ^ 3 / (4 * (Z₀ : ℝ) ^ 2)) ^ (1 / 6 : ℝ) ≤ (r.V3 : ℝ) / (D : ℕ))
+        (ht : qle (tailU tx ty r) (r.tailUb, D) = true) :
+        ∀ {Z : ℕ} {R : ℤ}, Z₀ ≤ Z → IsCoprime R (Z : ℤ) → outEx (decP r) (Z₀ : ℝ) I₀ Z R ≤ ((((r.tailUb : ℚ) / Dq : ℚ)) : ℝ)
+
+Z₀ enters ONLY through `0 < Z₀` and the two root certificates `A1`, `V3` at that Z₀ (no size fact). For `budgetM`
+use `Z₀ := Z0M Mc r` with your `N12M Mc`'s `A1`, `V3`, `pos` and `0 < Z0M Mc r`.
+
+**pp69:** see the next item (`PPFacts`, `pp69_facts`), M-independent.
+
 **FOR BUILDERS C AND D (`pp69`): DONE 18:29 UTC.** `R6Check69P.lean` (no Mathlib; `PP.ppOK`) and
 `R6Check69SoundP.lean` (imports `R6Check69P`, `R6EncSound`, `R6LedgerDefs`, `R6Data69`): in namespace `F12S.R6.C69`
 exactly your text `structure PPFacts (pp)` (fields `nodup`, `mem`, `minFac`, `log`) and

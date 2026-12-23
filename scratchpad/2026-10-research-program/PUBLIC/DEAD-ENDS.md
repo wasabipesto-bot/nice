@@ -305,6 +305,14 @@ its scripts).
   x ≥ θ + 1/4 − η, and W′; with the known exponents no positional bookkeeping goes past |S| < L/2 (nearest earlier item: EX.6,
   O1).
 
+- [P/J] **Attacks on the comparison (CT_K) behind H1 (EX.15; nearest earlier items: EX.14 and the moment route of
+  `EX/Q-CUBES-TWOSIDED.md`).** Every route stops at (CT_K) or something stronger: (a) the carry route at (CT♮_K), which is (CT_K)
+  without its carry part (a measure bound on carries gives only 2b^(−m₀)); (b) hybrids at a single-digit decorrelation stronger
+  than (CT^B_K); (c) the transfer operator at a restatement of (CT♮_K). Route (d) shows that a proof must use, in the report's
+  judgement, the identity of the four corner functions, which no tool in our record uses (N5 proves only that an
+  independent-corner proof yields an f_J-weighted single-copy bound), and more about the square weight than |w| ≤ 1 (N4), and it
+  must use the per-digit factorisation (blocks shorter than L, N3) (`EX/Q-CT.md` §6.6).
+
 ## 4. Conjecture 10: routes left behind on the way to the proof
 
 - **Controlling every digit position by Weyl sums directly.** [J] It handles every position except a band of

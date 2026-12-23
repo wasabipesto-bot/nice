@@ -213,3 +213,62 @@ if __name__ == '__main__' and sys.argv[3] == 'batch':
 if __name__ == '__main__' and sys.argv[3] == 'meas':
     rows = [tuple(map(int, l.split())) for l in open(sys.argv[1]) if l.strip()]
     meas(rows, sys.argv[2], sys.argv[4], [int(k) for k in sys.argv[6:]], sys.argv[5].split(','))
+
+if __name__ == '__main__' and sys.argv[3] == 'piecesB':
+    # per data block of 20 rows: n4 files of 4 rows, n5 files of 10 rows (one theorem per row and piece)
+    rows = [tuple(map(int, l.split())) for l in open(sys.argv[1]) if l.strip()]
+    out = sys.argv[2]; order = []
+    for d in range(0, len(rows), 20):
+        ks = list(range(d, min(d + 20, len(rows))))
+        dn = 'R6Rows69D_%d' % (d // 20)
+        for p in range(0, len(ks), 4):
+            pn = 'R6Rows69B4_%d_%d' % (d // 20, p // 4)
+            meas(rows, out, pn, ks[p:p + 4], ['n4'], imp=dn, onefile=True); order.append(pn)
+        for p in range(0, len(ks), 10):
+            pn = 'R6Rows69B5_%d_%d' % (d // 20, p // 10)
+            meas(rows, out, pn, ks[p:p + 10], ['n5'], imp=dn, onefile=True); order.append(pn)
+    open(out + '/order_B.txt', 'w').write('\n'.join(order) + '\n')
+    print(len(order), 'files')
+
+if __name__ == '__main__' and sys.argv[3] == 'okfiles':
+    # per data block: R6Rows69OK_k with `row69_i_ok` for its 20 rows; then R6M3.lean
+    rows = [tuple(map(int, l.split())) for l in open(sys.argv[1]) if l.strip()]
+    out = sys.argv[2]; order = []
+    import glob, os
+    for d in range(0, len(rows), 20):
+        ks = list(range(d, min(d + 20, len(rows))))
+        b = d // 20
+        imps = ['R6Row69OK', 'R6Tab69OK_0', 'R6Tab69OK_1', 'R6Tab69OK_2']
+        imps += ['R6Rows69A_%d_%d' % (b, m) for m in range((len(ks) + 4) // 5)]
+        imps += ['R6Rows69B4_%d_%d' % (b, m) for m in range((len(ks) + 3) // 4)]
+        imps += ['R6Rows69B5_%d_%d' % (b, m) for m in range((len(ks) + 9) // 10)]
+        nm = 'R6Rows69OK_%d' % b
+        with open(out + '/' + nm + '.lean', 'w') as f:
+            f.write(''.join('import %s\n' % i for i in imps))
+            f.write('\n/-! Round 6, leg 12 (builder D): `Row.OK` of rows %d–%d from their kernel-checked pieces. -/\n\n'
+                    'namespace F12S.R6.C69\n\n' % (ks[0], ks[-1]))
+            for k in ks:
+                (fw, fh), (fp, fc) = params(rows[k])
+                tx, ty = tabname(fw, fh), tabname(fp, fc)
+                f.write('theorem row69_%d_ok : (decode pp69 row69_%d).OK row69_%d.surv :=\n'
+                        '  row69_ok_of row69_%d %s %s %s_ok %s_ok row69_%d_tm row69_%d_dirs row69_%d_n12 row69_%d_n3\n'
+                        '    row69_%d_n4 row69_%d_n5 row69_%d_n6 row69_%d_n7\n\n' % (k, k, k, k, tx, ty, tx, ty, k, k, k, k, k, k, k, k))
+            f.write('end F12S.R6.C69\n')
+        order.append(nm)
+    n = len(rows)
+    with open(out + '/R6M3.lean', 'w') as f:
+        f.write(''.join('import %s\n' % o for o in order) + 'import R6Rows69All\nimport R6Complete69\n\n')
+        f.write('/-! Round 6, M3 (builder D): the field `c12_69` from the kernel-checked ledger. -/\n\n'
+                'namespace F12S.R6\n\nopen C69\n\n')
+        f.write('/-- every decoded row passes `Row.OK` -/\ntheorem rows69_ok : ∀ e ∈ rowsOf69 pp69 rows69, e.1.OK e.2 := by\n'
+                '  have key : ∀ r ∈ rows69, (decode pp69 r).OK r.surv := by\n'
+                '    simp only [rows69, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]\n'
+                '    exact ⟨%s⟩\n' % ', '.join('row69_%d_ok' % k for k in range(n)))
+        f.write('  intro e he\n  obtain ⟨r, hr, rfl⟩ := List.mem_map.1 he\n  exact key r hr\n\n')
+        f.write('/-- `Complete`, by the kernel -/\ntheorem completeOK_rows69 : completeOK rows69 = true := by decide +kernel\n\n')
+        f.write('/-- M3: the field `c12_69` from the ledger, every piece checked by Lean -/\n'
+                'theorem c12_69_M3 : Field69 :=\n  c12_69_of_parts pp69 rows69 rows69_ok (complete_of_ok pp69 rows69 completeOK_rows69)\n'
+                '    rows69_survData\n\nend F12S.R6\n')
+    order.append('R6Rows69All'); order.append('R6M3')
+    open(out + '/order_M3.txt', 'w').write('\n'.join(order) + '\n')
+    print(order)

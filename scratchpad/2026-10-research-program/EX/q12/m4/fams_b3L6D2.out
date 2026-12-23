@@ -1,0 +1,42 @@
+# ctx b=3 L=6 D=2 mode=fams seed=1 mu=1 Wc=19 Ws=13 elems=59904 pairs=128 UNIMOD=1 DFREQ=10 LR=0.08
+fam ones b=3 L=6 D=2 |Delta|=7.607345e-16 avgB=9.7257e-01 avgD=9.7257e-01 |Dsamp|=0.0000e+00 |Dcarry|=0.0000e+00 maxpt=1.1696e-16 elems=59904 pairs=128
+fam digitchar b=3 L=6 D=2 |Delta|=7.908550e-03 avgB=7.9193e-03 avgD=1.0727e-05 |Dsamp|=7.9402e-03 |Dcarry|=3.1659e-05 maxpt=7.7600e-02 elems=59904 pairs=128
+fam windowchar(psi=1) b=3 L=6 D=2 |Delta|=6.292558e-18 avgB=2.2536e-04 avgD=2.2536e-04 |Dsamp|=9.1069e-18 |Dcarry|=1.5763e-18 maxpt=1.8630e-16 elems=59904 pairs=128
+fam windowchar(psi random) b=3 L=6 D=2 |Delta|=7.797314e-18 avgB=9.5081e-04 avgD=9.5081e-04 |Dsamp|=1.8421e-17 |Dcarry|=6.6648e-18 maxpt=1.5583e-16 elems=59904 pairs=128
+fam realchar-top2 b=3 L=6 D=2 |Delta|=1.410991e-03 avgB=9.7256e-01 avgD=9.7115e-01 |Dsamp|=1.4110e-03 |Dcarry|=1.6762e-12 maxpt=3.6277e-03 elems=59904 pairs=128
+fam quadratic b=3 L=6 D=2 |Delta|=6.642650e-03 avgB=6.6515e-03 avgD=8.8699e-06 |Dsamp|=6.6421e-03 |Dcarry|=5.9120e-07 maxpt=8.2353e-02 elems=59904 pairs=128
+fam randu-cube b=3 L=6 D=2 |Delta|=3.987055e-03 avgB=3.9362e-03 avgD=5.0898e-05 |Dsamp|=3.9805e-03 |Dcarry|=6.5123e-06 maxpt=8.6649e-02 elems=59904 pairs=128
+fam randu-cube+square b=3 L=6 D=2 |Delta|=2.482430e-03 avgB=2.4562e-03 avgD=2.6257e-05 |Dsamp|=2.4821e-03 |Dcarry|=3.4479e-07 maxpt=8.6591e-02 elems=59904 pairs=128
+fam halfset b=3 L=6 D=2 |Delta|=4.337729e-11 avgB=0.0000e+00 avgD=4.3377e-11 |Dsamp|=4.1330e-11 |Dcarry|=2.0472e-12 maxpt=9.0642e-10 elems=59904 pairs=128
+fam cylinder k=1 bottom b=3 L=6 D=2 |Delta|=2.160684e-01 avgB=0.0000e+00 avgD=2.1607e-01 |Dsamp|=1.6204e-01 |Dcarry|=5.4031e-02 maxpt=3.2922e-01 elems=59904 pairs=128
+fam cylinder k=1 middle b=3 L=6 D=2 |Delta|=7.188840e-03 avgB=2.1210e-02 avgD=1.4021e-02 |Dsamp|=7.1888e-03 |Dcarry|=2.5391e-08 maxpt=2.6091e-02 elems=59904 pairs=128
+fam cylinder k=1 top b=3 L=6 D=2 |Delta|=3.213705e-01 avgB=0.0000e+00 avgD=3.2137e-01 |Dsamp|=3.2137e-01 |Dcarry|=8.8413e-13 maxpt=3.2972e-01 elems=59904 pairs=128
+fam carrychain k=1 b=3 L=6 D=2 |Delta|=1.351357e-01 avgB=8.0933e-02 avgD=2.1607e-01 |Dsamp|=8.1104e-02 |Dcarry|=5.4031e-02 maxpt=1.8358e-01 elems=59904 pairs=128
+fam phases k=1 bottom b=3 L=6 D=2 |Delta|=9.382735e-16 avgB=9.7257e-01 avgD=9.7257e-01 |Dsamp|=1.0066e-17 |Dcarry|=3.3909e-18 maxpt=9.0774e-18 elems=59904 pairs=128
+fam phases k=1 middle b=3 L=6 D=2 |Delta|=8.560823e-03 avgB=8.5289e-01 avgD=8.4432e-01 |Dsamp|=8.5608e-03 |Dcarry|=1.9663e-09 maxpt=2.0644e-02 elems=59904 pairs=128
+fam phases k=1 top b=3 L=6 D=2 |Delta|=3.728913e-03 avgB=9.7257e-01 avgD=9.6884e-01 |Dsamp|=3.7289e-03 |Dcarry|=4.4280e-12 maxpt=9.5864e-03 elems=59904 pairs=128
+fam cylinder k=2 bottom b=3 L=6 D=2 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 elems=59904 pairs=128
+fam cylinder k=2 middle b=3 L=6 D=2 |Delta|=6.025114e-05 avgB=2.4450e-04 avgD=3.0475e-04 |Dsamp|=6.0250e-05 |Dcarry|=1.5953e-09 maxpt=2.5153e-03 elems=59904 pairs=128
+fam cylinder k=2 top b=3 L=6 D=2 |Delta|=1.052449e-01 avgB=0.0000e+00 avgD=1.0524e-01 |Dsamp|=1.0524e-01 |Dcarry|=8.8519e-13 maxpt=1.0933e-01 elems=59904 pairs=128
+fam carrychain k=2 b=3 L=6 D=2 |Delta|=1.272513e-02 avgB=0.0000e+00 avgD=1.2725e-02 |Dsamp|=1.1237e-02 |Dcarry|=1.4876e-03 maxpt=3.6580e-02 elems=59904 pairs=128
+fam phases k=2 bottom b=3 L=6 D=2 |Delta|=2.971348e-05 avgB=2.8477e-01 avgD=2.8480e-01 |Dsamp|=8.1460e-05 |Dcarry|=5.1746e-05 maxpt=3.7444e-01 elems=59904 pairs=128
+fam phases k=2 middle b=3 L=6 D=2 |Delta|=1.278784e-03 avgB=1.4250e-02 avgD=1.2971e-02 |Dsamp|=1.2782e-03 |Dcarry|=5.4585e-07 maxpt=1.0046e-01 elems=59904 pairs=128
+fam phases k=2 top b=3 L=6 D=2 |Delta|=1.677079e-02 avgB=9.7257e-01 avgD=9.5579e-01 |Dsamp|=1.6771e-02 |Dcarry|=1.9894e-11 maxpt=4.3115e-02 elems=59904 pairs=128
+fam cylinder k=3 bottom b=3 L=6 D=2 |Delta|=0.000000e+00 avgB=0.0000e+00 avgD=0.0000e+00 |Dsamp|=0.0000e+00 |Dcarry|=0.0000e+00 maxpt=0.0000e+00 elems=59904 pairs=128
+fam cylinder k=3 middle b=3 L=6 D=2 |Delta|=5.252125e-05 avgB=7.6208e-05 avgD=2.3687e-05 |Dsamp|=5.2522e-05 |Dcarry|=3.1070e-10 maxpt=1.9170e-03 elems=59904 pairs=128
+fam cylinder k=3 top b=3 L=6 D=2 |Delta|=3.320302e-02 avgB=0.0000e+00 avgD=3.3203e-02 |Dsamp|=3.3203e-02 |Dcarry|=8.8524e-13 maxpt=3.5862e-02 elems=59904 pairs=128
+fam carrychain k=3 b=3 L=6 D=2 |Delta|=0.000000e+00 avgB=0.0000e+00 avgD=0.0000e+00 |Dsamp|=0.0000e+00 |Dcarry|=0.0000e+00 maxpt=0.0000e+00 elems=59904 pairs=128
+fam phases k=3 bottom b=3 L=6 D=2 |Delta|=1.021721e-02 avgB=2.8439e-02 avgD=1.8222e-02 |Dsamp|=7.7073e-03 |Dcarry|=2.5099e-03 maxpt=3.5333e-01 elems=59904 pairs=128
+fam phases k=3 middle b=3 L=6 D=2 |Delta|=2.739501e-03 avgB=1.3118e-03 avgD=1.4277e-03 |Dsamp|=2.7394e-03 |Dcarry|=8.2771e-08 maxpt=1.0818e-01 elems=59904 pairs=128
+fam phases k=3 top b=3 L=6 D=2 |Delta|=1.913482e-02 avgB=9.3457e-01 avgD=9.1544e-01 |Dsamp|=1.9135e-02 |Dcarry|=6.7774e-11 maxpt=4.8685e-02 elems=59904 pairs=128
+fam cylinder k=4 bottom b=3 L=6 D=2 |Delta|=0.000000e+00 avgB=0.0000e+00 avgD=0.0000e+00 |Dsamp|=0.0000e+00 |Dcarry|=0.0000e+00 maxpt=0.0000e+00 elems=59904 pairs=128
+fam cylinder k=4 middle b=3 L=6 D=2 |Delta|=3.665268e-07 avgB=0.0000e+00 avgD=3.6653e-07 |Dsamp|=3.6653e-07 |Dcarry|=0.0000e+00 maxpt=7.4222e-06 elems=59904 pairs=128
+fam cylinder k=4 top b=3 L=6 D=2 |Delta|=9.189240e-03 avgB=0.0000e+00 avgD=9.1892e-03 |Dsamp|=9.1892e-03 |Dcarry|=8.8154e-13 maxpt=1.1373e-02 elems=59904 pairs=128
+fam carrychain k=4 b=3 L=6 D=2 |Delta|=0.000000e+00 avgB=0.0000e+00 avgD=0.0000e+00 |Dsamp|=0.0000e+00 |Dcarry|=0.0000e+00 maxpt=0.0000e+00 elems=59904 pairs=128
+fam phases k=4 bottom b=3 L=6 D=2 |Delta|=5.851094e-02 avgB=7.2220e-02 avgD=1.3709e-02 |Dsamp|=5.7950e-02 |Dcarry|=5.6129e-04 maxpt=3.1461e-01 elems=59904 pairs=128
+fam phases k=4 middle b=3 L=6 D=2 |Delta|=1.596789e-03 avgB=1.2542e-03 avgD=3.4255e-04 |Dsamp|=1.5968e-03 |Dcarry|=5.6147e-08 maxpt=8.4123e-02 elems=59904 pairs=128
+fam phases k=4 top b=3 L=6 D=2 |Delta|=2.814657e-03 avgB=7.8038e-01 avgD=7.8320e-01 |Dsamp|=2.8147e-03 |Dcarry|=2.2372e-10 maxpt=2.1396e-02 elems=59904 pairs=128
+  mf best t=0.35
+fam meanfield b=3 L=6 D=2 |Delta|=4.191415e-01 avgB=5.8254e-01 avgD=1.6339e-01 |Dsamp|=4.2028e-01 |Dcarry|=1.1425e-03 maxpt=4.2696e-01 elems=59904 pairs=128
+  mf best t=0.10
+fam meanfield-NULL b=3 L=6 D=2 |Delta|=2.092747e-03 avgB=3.9009e-01 avgD=3.8800e-01 |Dsamp|=2.0978e-03 |Dcarry|=5.0887e-06 maxpt=1.1673e-02 elems=59904 pairs=128

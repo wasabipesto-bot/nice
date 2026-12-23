@@ -39,30 +39,60 @@ theorem pidx_ok {L N : ℕ} (hL : 1 ≤ L) (hL' : L ≤ 32) (hN : 1 ≤ N) (hN' 
 
 /-! ## Member codes -/
 
+theorem nadd (a b : ℕ) : Nat.add a b = a + b := rfl
+theorem nmul (a b : ℕ) : Nat.mul a b = a * b := rfl
+theorem nmod (a b : ℕ) : Nat.mod a b = a % b := rfl
+theorem ndiv (a b : ℕ) : Nat.div a b = a / b := rfl
 theorem mL_eq (m : ℕ) : mL m = m / 64 + 1 := rfl
 theorem mN_eq (m : ℕ) : mN m = m / 2 % 32 + 1 := rfl
 theorem mS_eq (m : ℕ) : mS m = m % 2 := rfl
-
-theorem memOK_eq (q p v m : ℕ) : memOK q p v m =
-    (decide (m < 2048) && decide (Nat.gcd (mL m) (mN m) = 1) && !decide (mL m % p = 0) && !decide (mN m % p = 0) &&
-      (if mS m = 0 then decide ((mL m + mN m * v) % q = 0) else decide (mL m % q = (mN m * v) % q))) := by
-  unfold memOK
-  rw [show Nat.blt m 2048 = decide (m < 2048) from Nat.blt_eq ▸ (by cases h : decide (m < 2048) <;> simp_all [Nat.blt])]
-  simp only [Nat.beq_eq_true_eq, Bool.decide_eq_true]
-  by_cases hs : mS m = 0 <;> simp [hs, Nat.beq, Bool.and_assoc] <;> rfl
 
 theorem memOK_spec {q p v m : ℕ} (h : memOK q p v m = true) :
     dirOfM m ∈ boxDirs I₀ ∧ ¬ p ∣ (dirOfM m).1 ∧ ¬ p ∣ (dirOfM m).2.natAbs ∧
       (q : ℤ) ∣ ((dirOfM m).1 : ℤ) + (dirOfM m).2 * v ∧ 1 ≤ mL m ∧ mL m ≤ 32 ∧ 1 ≤ mN m ∧ mN m ≤ 32 ∧
       Nat.gcd (mL m) (mN m) = 1 ∧ m < 2048 := by
-  sorry
+  unfold memOK at h
+  simp only [Bool.and_eq_true, Nat.blt_eq, Bool.not_eq_true', Nat.beq_eq, nadd, nmul, nmod] at h
+  obtain ⟨⟨⟨hm, hg⟩, h1, h2⟩, hdiv⟩ := h
+  have hb : ∀ a b : ℕ, (Nat.beq a b = false) ↔ a ≠ b := fun a b => by
+    rw [← Bool.not_eq_true, Nat.beq_eq]
+  rw [hb] at h1 h2
+  have hL1 : 1 ≤ mL m := by rw [mL_eq]; omega
+  have hL2 : mL m ≤ 32 := by rw [mL_eq]; omega
+  have hN1 : 1 ≤ mN m := by rw [mN_eq]; omega
+  have hN2 : mN m ≤ 32 := by rw [mN_eq]; omega
+  have hp1 : ¬ p ∣ mL m := fun hd => h1 (Nat.eq_zero_of_dvd_of_lt (by omega) (by omega) |> fun _ =>
+    Nat.mod_eq_zero_of_dvd hd)
+  have hp2 : ¬ p ∣ mN m := fun hd => h2 (Nat.mod_eq_zero_of_dvd hd)
+  have hnat : (dirOfM m).2.natAbs = mN m := by unfold dirOfM; split_ifs <;> simp
+  refine ⟨?_, hp1, by rw [hnat]; exact hp2, ?_, hL1, hL2, hN1, hN2, hg, hm⟩
+  · rw [mem_boxDirs, hnat, show (dirOfM m).1 = mL m from rfl]
+    refine ⟨(mem_primAll 32 le_rfl _ _).2 ⟨by omega, hL2, hN1, hN2, hg⟩, ?_⟩
+    unfold dirOfM; split_ifs <;> simp <;> omega
+  · unfold dirOfM
+    by_cases hs : mS m = 0
+    · have hs' : Nat.beq (mS m) 0 = true := by rw [hs]; rfl
+      rw [hs', cond_true, Nat.beq_eq] at hdiv
+      simp only [hs, if_true]
+      have := Nat.dvd_of_mod_eq_zero hdiv
+      exact_mod_cast this
+    · have hs' : Nat.beq (mS m) 0 = false := (hb _ _).2 hs
+      rw [hs', cond_false, Nat.beq_eq] at hdiv
+      simp only [hs, if_false]
+      have := Nat.ModEq.dvd hdiv.symm
+      rw [show ((mL m : ℕ) : ℤ) + -(mN m : ℤ) * v = (mL m : ℤ) - ((mN m * v : ℕ) : ℤ) by push_cast; ring]
+      exact this
 
 /-- a valid code is determined by its direction -/
 theorem dirOfM_inj {m m' : ℕ} (hm : m < 2048) (hm' : m' < 2048) (h : dirOfM m = dirOfM m') : m = m' := by
-  unfold dirOfM mL mN mS at h
-  simp only [Prod.mk.injEq, Nat.add_eq] at h
-  obtain ⟨h1, h2⟩ := h
-  split_ifs at h2 with ha hb hb <;> omega
+  have h1 : mL m = mL m' := congrArg Prod.fst h
+  have h2 := congrArg Prod.snd h
+  simp only [dirOfM] at h2
+  rw [mL_eq, mL_eq] at h1
+  have e1 := mN_eq m
+  have e2 := mN_eq m'
+  by_cases a : mS m = 0 <;> by_cases b : mS m' = 0 <;> simp only [a, b, if_true, if_false] at h2 <;>
+    rw [mS_eq] at a b <;> omega
 
 /-! ## Members and classes -/
 
@@ -70,7 +100,7 @@ theorem memsOK_spec {q p v : ℕ} : ∀ {prev : ℕ} {ms : List ℕ}, memsOK q p
     (∀ m ∈ ms, memOK q p v m = true ∧ prev ≤ m) ∧ ms.Pairwise (· < ·)
   | prev, [], _ => by simp
   | prev, m :: l, h => by
-    simp only [memsOK, Bool.and_eq_true, Nat.ble_eq] at h
+    simp only [memsOK, Bool.and_eq_true, Nat.ble_eq, nadd] at h
     obtain ⟨⟨h1, h2⟩, h3⟩ := h
     obtain ⟨ih1, ih2⟩ := memsOK_spec h3
     refine ⟨fun x hx => ?_, List.Pairwise.cons (fun x hx => ?_) ih2⟩
@@ -83,7 +113,7 @@ theorem classesOK_spec {q p : ℕ} : ∀ {prev : ℕ} {cl : List (ℕ × List �
     (∀ c ∈ cl, c.1 < q ∧ prev ≤ c.1 ∧ memsOK q p c.1 0 c.2 = true) ∧ (cl.map Prod.fst).Pairwise (· < ·)
   | prev, [], _ => by simp
   | prev, c :: l, h => by
-    simp only [classesOK, Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq] at h
+    simp only [classesOK, Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq, nadd] at h
     obtain ⟨⟨h1, h2⟩, h3, h4⟩ := h
     obtain ⟨ih1, ih2⟩ := classesOK_spec h4
     refine ⟨fun x hx => ?_, ?_⟩
@@ -97,7 +127,7 @@ theorem classesOK_spec {q p : ℕ} : ∀ {prev : ℕ} {cl : List (ℕ × List �
 theorem lenN_eq {α : Type} (l : List α) : lenN l = l.length := by
   induction l with
   | nil => rfl
-  | cons a l ih => simp [lenN, ih]
+  | cons a l ih => simp [lenN, ih, Nat.add_comm]
 
 theorem lenAll_eq (cl : List (ℕ × List ℕ)) : lenAll cl = (cl.flatMap Prod.snd).length := by
   induction cl with
@@ -124,7 +154,7 @@ theorem getC_sum_walk (pk Hq : ℕ) : ∀ (acc : ℕ) (xs rest : List ℕ), (∀
     simpa using h
   | acc, x :: xs, rest, hx, h => by
     have hx0 : x ≠ 4095 := hx x (by simp)
-    have hb : Nat.beq x 4095 = false := by simpa using hx0
+    have hb : Nat.beq x 4095 = false := by rw [← Bool.not_eq_true, Nat.beq_eq]; exact hx0
     simp only [List.cons_append, grpWalk, hb, cond_false, forceN_eq] at h
     obtain ⟨h1, h2⟩ := getC_sum_walk pk Hq (acc + getC pk x) xs rest (fun y hy => hx y (by simp [hy])) h
     refine ⟨?_, h2⟩
@@ -148,7 +178,7 @@ theorem pidx_ne (m : ℕ) (hL : 1 ≤ mL m) (hL' : mL m ≤ 32) (hN : 1 ≤ mN m
 theorem emit_walk (q p pk Hq : ℕ) : ∀ (cl : List (ℕ × List ℕ)),
     (∀ c ∈ cl, memsOK q p c.1 0 c.2 = true) → grpWalk pk Hq 0 (emitRuns q cl) = true →
     ∀ c ∈ cl, 2 ≤ c.2.length → (q < 3 ∨ 2 * c.1 ≤ q) → ((idxs c.2).map (getC pk)).sum ≤ Hq
-  | [], _, _, c, hc => by simp at hc
+  | [], _, _, c, hc, _, _ => by simp at hc
   | c0 :: l, hok, hw, c, hc, h2, hq => by
     have hne : ∀ c' ∈ c0 :: l, ∀ x ∈ idxs c'.2, x ≠ 4095 := by
       intro c' hc' x hx
@@ -157,7 +187,7 @@ theorem emit_walk (q p pk Hq : ℕ) : ∀ (cl : List (ℕ × List ℕ)),
       obtain ⟨-, -, -, -, a1, a2, a3, a4, a5, -⟩ := memOK_spec ((memsOK_spec (hok c' hc')).1 m hm).1
       exact pidx_ne m a1 a2 a3 a4 a5
     simp only [emitRuns] at hw
-    by_cases hcond : (Nat.ble 2 (lenN c0.2) && (Nat.blt q 3 || Nat.ble (2 * c0.1) q)) = true
+    by_cases hcond : (Nat.ble 2 (lenN c0.2) && (Nat.blt q 3 || Nat.ble (Nat.mul 2 c0.1) q)) = true
     · rw [hcond, cond_true] at hw
       obtain ⟨h1, h2'⟩ := getC_sum_walk pk Hq 0 (idxs c0.2) (emitRuns q l) (hne c0 (by simp)) hw
       rcases List.mem_cons.mp hc with rfl | hc
@@ -167,8 +197,9 @@ theorem emit_walk (q p pk Hq : ℕ) : ∀ (cl : List (ℕ × List ℕ)),
       rw [hcond, cond_false] at hw
       rcases List.mem_cons.mp hc with rfl | hc
       · exfalso
-        simp only [Bool.and_eq_false_iff, Nat.ble_eq_false, Bool.or_eq_false_iff, Nat.blt_eq_false,
-          lenN_eq] at hcond
+        apply Bool.false_ne_true
+        rw [← hcond]
+        simp only [Bool.and_eq_true, Bool.or_eq_true, Nat.ble_eq, Nat.blt_eq, lenN_eq, nmul]
         omega
       · exact emit_walk q p pk Hq l (fun c' h => hok c' (by simp [h])) hw c hc h2 hq
 

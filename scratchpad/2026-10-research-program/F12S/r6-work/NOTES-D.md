@@ -49,7 +49,10 @@ Useful from my files: `find_dec`, `mem_boxDirs`, `mem_primAll`, `primAll_nodup`,
 (`R6Check69SoundB`), `Dq_cast`, `cast_qD` (`R6Check69SoundA`), `cast_tsub_eq_max` (`R6Check69SoundE`).
 (`sumB` here is `F12S.R6.C69.sumB : List Dir69 → ℕ`, not `Enc.sumB`.) `hlen` comes from `n4OK` + C's certificate.
 
-**Batch:** started 2026-12-23 18:28:53 UTC (date -u) on eventeo, PID 32431, `gen-d/batch69.sh gen-d/orderA_all.txt
+**Batch:** restarted twice to fix the "other builders' logs" filter (my own compiles were blocking it, then the
+helpers' `R6Check69N4*`/`SoundP/T` were wrongly excluded): current run PID 39212 started 2026-12-23 18:54:50 UTC,
+`gen-d/batch69b.sh gen-d/orderA_rest2.txt gen-d/batchA.log` (log keeps all three runs). First run: PID 32431,
+started 18:28:53 UTC, `gen-d/batch69.sh gen-d/orderA_all.txt
 gen-d/batchA.log`: 3 table files (`sqOK`, `sq64OK`, 24 × `tabOK`), then 10 data files `R6Rows69D_k` (20 rows each)
 and 40 files `R6Rows69A_k_m` (5 rows each, pieces `tm dirs n12 n3 n6 n7` = the pieces proved sound, one
 theorem `row69_i_<piece>` each). N4 and N5 pieces are run later (batch B) after their soundness compiles.
@@ -71,11 +74,38 @@ the new facts are a second structure `TabFacts2 sq t` in my new file `R6Check69S
 `sxq : t.sxq = (List.zipWith (· * ·) t.xs sq).sum`, `sx33 : t.sx33 = (t.xs.drop 32).sum`, `sbm : t.sbm = t.bm.sum`,
 `sbms : t.sbms = t.bms.sum` (0-based: `xs[i]` is `x_{i+1}`). Also in G: `Hq_decode` (statement as above).
 
+## STATUS 2026-12-23 19:09 UTC (date -u): N5 (a) and the assembly DONE
+
+`row_ok_of_pieces'` (`R6Check69SoundL.lean`): from `PPFacts pp`, `cls.length = pp.length`, `sqOK`, `sq64OK`,
+`tabOK` of the two tables and the eight per-piece facts (`tabsMatch`, `dirsEq`, `n12OK`, `n3OK`, `n4OK`, `n5OK`,
+`n6OK`, `n7OK`), plus two hypotheses `hclasses` (C's `classes_sound` applied) and `htail` (B's tail lemma; B's
+`tail_sound_tab` takes `TailTab sq t`, so the last glue needs `TailTab` from `tabOK`/`TabFacts2`), it proves
+`(decode pp r).OK r.surv`. `sumBd_eq` and `bill_le` are proved by me (`R6Check69SoundK.lean`; nothing is open for
+builder A). Files G–L: 153, 147, 184, 70, 152, 40 lines, sha256 b1e7b96426a5d3d9, b0dfeffc59c9af54,
+b8c527e70a5f8632, 41fa0ac9fc8e93fc, 406d1a4b2b749284, 60f0afe426df5586; all exit 0, no `sorry`; axioms
+`[propext, Classical.choice, Quot.sound]` (`R6CheckD69`, 19:09 UTC).
+Batch A at 19:09 UTC: 3 table files + 9 row files done, all exit 0 (≈ 60–74 s kernel each, 1.5 GB); PID 39212 running.
+Batch B (pieces `n4`, `n5`) NOT started: `n5` could start now (its soundness compiles, B's tail compiled); `n4`
+waits for C's `classes_sound`.
+
+## ASSEMBLY (compiled 2026-12-23 19:00 UTC): `R6Check69SoundJ.lean`
+
+`row_ok_of_pieces` (per-piece kernel facts) and `row_ok_of_check` (whole `check69`) : `(decode pp r).OK r.surv`,
+with hypotheses exactly the helpers' goals above: `hclasses` (C's `classes_sound` applied to `pp69_facts`,
+`cls69_cert`, `hd`), `htail` (B's `tail_sound`), `hB` (`sumBd_eq`), `hbill` (`bill_le`). N5 (a) itself is
+`budget_sound` (`R6Check69SoundI.lean`, compiled). `sumBd_eq` and `bill_le` are open (builder A handed back before
+the goals were written at 18:29).
+
 ## FOR BUILDER F
 
 - `TabFacts` is NOT changed (no rebuild of `R6Check69SoundC` needed); the new table facts are `TabFacts2` in the new
   file `R6Check69SoundG.lean`.
-- N5 (a) core lemmas with `Z₀` and its facts as explicit parameters: listed here when they compile.
+- N5 (a) core lemmas (compiled 18:34–18:54 UTC), `Z₀` explicit where it occurs:
+  `massU_ge (t) (ft : TabFacts t) (hhn) (hhd)` (no Z₀), `axSum_ge` (generic), and
+  `axU_ge (sq) (hsq : sqOK sq = true) (t) (ft) (hhn) (hhd) (r : Row69) (Z₀ : ℝ) (hZ : 0 < Z₀)
+     (hiZ : 1 / √Z₀ ≤ r.iZ / D) (sDv : ℕ)` — all in `R6Check69SoundH.lean`. `budget_sound` (`R6Check69SoundI.lean`)
+  is stated with `N12 pp r` and `Z0N` (it uses only `N12.pos`, `.b0S`, `.Z0big`, `.iZ`, `.lZ` and `Z0N_eq`);
+  a copy with `Z0M Mc r` is a textual change of that file.
 
 ## FOR BUILDER A
 

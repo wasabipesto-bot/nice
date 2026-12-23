@@ -1,0 +1,23 @@
+# ctx b=5 L=5 D=1 mode=evalf seed=1 mu=1 Wc=13 Ws=8 elems=79520 pairs=32 UNIMOD=1 DFREQ=10 LR=0.08
+evalf b=5 L=5 D=1 |Delta|=8.866159e-02 avgB=8.8659e-02 avgD=2.7125e-06 |Dsamp|=8.8662e-02 |Dcarry|=3.5563e-07 maxpt=1.3817e-01 elems=79520 pairs=32
+ablate cube 0 |Delta|=7.686696e-03 ratio=0.0867
+ablate cube 1 |Delta|=5.679885e-03 ratio=0.0641
+ablate cube 2 |Delta|=1.390932e-02 ratio=0.1569
+ablate cube 3 |Delta|=2.237057e-02 ratio=0.2523
+ablate cube 4 |Delta|=2.120589e-02 ratio=0.2392
+ablate cube 5 |Delta|=2.972468e-04 ratio=0.0034
+ablate cube 6 |Delta|=1.082579e-02 ratio=0.1221
+ablate cube 7 |Delta|=2.175631e-02 ratio=0.2454
+ablate cube 8 |Delta|=1.206672e-02 ratio=0.1361
+ablate cube 9 |Delta|=1.655460e-02 ratio=0.1867
+ablate cube 10 |Delta|=4.047110e-02 ratio=0.4565
+ablate cube 11 |Delta|=7.325765e-02 ratio=0.8263
+ablate cube 12 |Delta|=8.261822e-02 ratio=0.9318
+ablate square 0 |Delta|=8.449764e-03 ratio=0.0953
+ablate square 1 |Delta|=3.141601e-03 ratio=0.0354
+ablate square 2 |Delta|=1.868410e-02 ratio=0.2107
+ablate square 3 |Delta|=1.432705e-02 ratio=0.1616
+ablate square 4 |Delta|=1.361503e-02 ratio=0.1536
+ablate square 5 |Delta|=2.544127e-02 ratio=0.2869
+ablate square 6 |Delta|=6.586180e-02 ratio=0.7428
+ablate square 7 |Delta|=8.391872e-02 ratio=0.9465

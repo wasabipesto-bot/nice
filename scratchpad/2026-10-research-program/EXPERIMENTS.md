@@ -5,6 +5,58 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## TB.7 Conjecture T for b = 2q: the even levels 6 and 8 (ours; written proof plus exact LP-duality certificates; refereed once, the certificates independently re-computed; repairs applied; not in Lean) (2026-12-23 18:45–18:56, referee 19:09, repairs 19:10 UTC; `W2/P1T-EVEN.md`, `W2/p1t-even/`, `W2/REFEREE-P1T-EVEN.md`, `W2/p1t-even-ref/`)
+
+- **Theorem G:** for b = 2q, q prime: level 6, T₇(2q) ≤ (2q − 12)·T₆(2q) for every prime q ≥ 293; level 8, T₉(2q) ≤ (2q − 16)·T₈(2q)
+  for every prime q ≥ 521. With TB.4, TB.5 and TB.6 (Theorem F as repaired): T_k(2q) ≤ T₁(2q)·∏_(1≤i<k)(2q − 2i) for every k ≤ 9 and
+  every prime q ≥ 521.
+- **Method:** Lemmas 1 to 3 (the pairing at two depths and the grandparent flip) reduce each even level to bounds on families; the
+  four-cap linear programs, certified by weak duality with a dual basis affine in q, remove every residue class except 3s ≡ −1. That
+  class's negative bound is paid by the surplus of the plain residues through the count lemma (Lemma 4), with payment thresholds
+  113 (i = 6) and 204 (i = 8).
+- **The referee's check:** the setup re-derived, the count lemma and the payment read line by line; his own exact code
+  (`evenref.py`) reproduces every threshold, all 168 + 352 pair polynomials and the payment thresholds 113 and 204, with the affine
+  dual checked as inequalities in q; his own count T₇(38) = 6,787,529,486 equals the author's. The counts at small q (q = 7 to 19)
+  are tests of the lemmas, NOT of the theorem, which starts at q = 293. His caveat (his §6): "My re-implementation follows the same
+  mathematical route: the same LPs, and a dual taken at the same large q₀. It checks the arithmetic and the certificates, not
+  alternative formulations. The two codes share the definitions of Lb (L5 Step 2) and E (L3 Step 3); an error in those definitions
+  would be common to both."
+- **OPEN:** level 5 at the primes 41 ≤ q ≤ 139 (a count for q = 41 to 67 is running on one program; nothing of it is recorded);
+  levels 6 and 8 below their thresholds; every even level ≥ 10 (a judgement that the structure continues); every level ≥ 5 for
+  b = 2q²; every level of every other composite base that is not a prime power. Conjecture T stays open in general.
+- **Not checked by the referee:** the step from nice numbers to the tree; i ≥ 10; the gap batch; the code of `fam6.c` and
+  `classcheck.py` beyond comparing outputs; whether a sharper member bound would lower the special threshold.
+
+## EX.15 The open comparison behind H1, narrowed: H1 follows from (Δ-H1_K), whose flatness-free core is (CT^B_K); proved obstructions (ours; written; refereed once with independent recomputation, repairs applied; the referee's label EX.Q11) (2026-12-23 18:21–18:51, referee 18:59, repairs 19:00 UTC; `EX/Q-CT.md`, `EX/q11/`, `EX/REFEREE-Q11.md`, `EX/q11-ref/`)
+
+- **(CT_K) is NOT proved. Nothing unconditional about existence follows.**
+- **Lemma P** (proved, under Lemma R's hypotheses L ≥ 8·10⁴, 8 ≤ D ≤ L/10⁴): the precision e^(−4Kb)/(1024b⁴) suffices for (CT_K); only
+  J = I_b is used. **Lemma U** (proved): H1 follows from its unimodular case, at the cost of constants. **Lemma D′** (proved): Theorem D
+  and Lemma I hold for partial translates that resample one block of base digits (𝓓♮: only the window digits; 𝓓^B: h base digits at a
+  block). **Proposition S′** (proved): (CT^B_K)(h_b) ⇒ (Δ-H1_K) ⇒ H1 (for every K″ ∈ (2.53, K), with H2 and H3), h_b = ⌈50Kb/(c* ln ln b)⌉
+  = o(b).
+- **(Δ-H1_K)** (the repaired report's §8, quoted): "K > 2.53 fixed (e.g. K = 2.54). There is b₀ such that for every prime power
+  b ≥ b₀ with b mod 5 ≠ 1 and b mod 4 ≠ 3, with L = ⌈b/5⌉, D = ⌈(4K+1)b/ln b⌉, μ = L − D − 3, ℓ₃ = 2L + 4D, ℓ₂ = L + 4D,
+  M₃ = b^(ℓ₃−μ), M₂ = b^(ℓ₂−μ); R = S₀ = b^D, w_r = 1 − r/R, w_s = 1 − |s|/S₀, Ω = Σ_(1≤r<R, 1≤|s|<S₀) w_r w_s; J = I_b, N₀ = |J|,
+  J(r,s) = J ∩ (J − r) ∩ (J − sb^μ) ∩ (J − r − sb^μ); h_b = ⌈50Kb/(c* ln ln b)⌉ with c* = 5·10⁻¹⁸; the following holds for every block B
+  of h_b consecutive integers with B ⊂ [1.01L, 1.995L), and for all functions φ_j : [b] → ℂ (μ ≤ j < ℓ₃) and ψ_j : [b] → ℂ (μ ≤ j < ℓ₂)
+  with |φ_j(d)| = |ψ_j(d)| = 1 for all d and ∏_(j∈B) sup_(β∈ℝ)|b⁻¹Σ_(d<b) φ_j(d)e(βd)| ≤ e^(−5Kb). With 𝔉(x) = ∏_(0≤i<ℓ₃−μ) φ_(μ+i)(d_i(x))
+  and 𝔊(y) = ∏_(0≤i<ℓ₂−μ) ψ_(μ+i)(d_i(y)), |Ω⁻¹ Σ_(1≤r<R, 1≤|s|<S₀) w_r w_s N₀⁻¹ Σ_(n∈J(r,s)) ∏_(c=1..4) 𝔊^(c)(⌊(n+h_c)²/b^μ⌋ mod M₂)
+  𝔉^(c)(⌊(n+h_c)³/b^μ⌋ mod M₃)| ≤ e^(−4Kb)/(512 b⁴), where h = (0, r, sb^μ, r + sb^μ), and 𝔉^(c) = 𝔉 for c ∈ {1, 4}, 𝔉̄ for c ∈ {2, 3}
+  (likewise 𝔊)." (Δ-H1_K) is sufficient for H1; that it follows from H1 is not shown; "narrowest in this chain" is a judgement.
+- **Route (a):** 𝓑 − 𝓓 splits exactly into a base-point part and a carry part from one bit (Lemma C1); what the measure of the carry
+  event gives (Lemma C2: only 2b^(−m₀)); the carry part is not needed. **Route (b)** (hybrids) stops at a single-digit decorrelation
+  stronger than (CT^B_K); **route (c)** (the transfer operator) is a restatement; their stopping points are labelled judgements.
+- **Obstructions (proved):** N1, N2: (CT) fails for window functions that are not digit products (N2 with random signs and a small
+  Fourier sup, with its bounds); N3: for block products with one block of L consecutive window positions (a variant, not (CT_K)
+  itself); N4: for an arbitrary unimodular weight in place of the square digits; N5: (CT) with four independent corner functions
+  implies an f_J-weighted single-copy bound on intervals of the O1/O2 type of `Q-CUBES.md`. "(SB_dig) ⇒ (CT⁴_K)". That a proof must
+  use that the four corners carry the same function, or prove such a single-copy bound, is a JUDGEMENT.
+- **Computations:** the author's `dext.c` (Lemma D′ exact at b = 3, 5, 7, L ≤ 7); the referee's brute-force recomputation of both
+  partial translates (20 cases, worst ratio 0.0715).
+- **Not checked by the referee:** route (b)'s digit-sum paragraph, §4.3, the [J] parts, the author's programs, whether the f_J
+  weight can be removed.
+
 ## TB.6 Conjecture T for b = 2q at the odd levels 3 to 17, and level 5 up to a finite gap (ours; written; refereed once with independent recounts; the referee's repair checked by the author; not in Lean) (2026-12-23 18:06, referee 18:40, repairs 18:42 UTC; `W2/P1T-LEVEL5.md`, `W2/p1t/level5/`, `W2/REFEREE-P1T5.md`, `W2/p1t5-ref/`)
 
 - **Theorem F** (as it now stands): for every odd i with 3 ≤ i ≤ 17 and every prime q ≥ q₀(i) = 12i² − 10i + 1, with no congruence

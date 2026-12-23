@@ -177,7 +177,7 @@ theorem budget_sound (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (hsq : sqOK
   rw [hPw', hPp'] at hcost
   have e3 : (((Nat.add r.tailUb r.mu : ℕ)) : ℝ) / (D : ℕ) = (r.tailUb : ℝ) / (D : ℕ) + (r.mu : ℝ) / (D : ℕ) := by
     simp only [eA]; push_cast; ring
-  simp only [qvR_pair] at hleR
+  simp only [wq, pq, qvR_pair] at hleR
   rw [e3] at hleR
   linarith
 

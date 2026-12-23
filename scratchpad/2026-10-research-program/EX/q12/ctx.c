@@ -412,5 +412,21 @@ int main(int argc, char **argv){
     dump(out, cabs(d)); fflush(stdout);
     return 0;
   }
+
+  if (!strcmp(mode, "setscan")){   /* phi_j = indicator of a digit set S at one window position (bottom 0,1 and top), all S */
+    const char *out = argv[6]; double best = -1; int bj = 0, bS = 0;
+    int pos[3] = {0, 1, Wc-1}; int maxsz = getenv("SETMAXSZ") ? atoi(getenv("SETMAXSZ")) : b - 1, npos = getenv("SETNPOS") ? atoi(getenv("SETNPOS")) : 3;
+    for (int pi = 0; pi < npos; pi++) for (int S = 1; S < (1<<b) - 1; S++){
+      if (__builtin_popcount(S) > maxsz) continue;
+      int j = pos[pi]; ones(); for (int dd = 0; dd < b; dd++) phi[j*b+dd] = (S >> dd) & 1;
+      dfresh = 1; cx dr = evalg(0, 0); cx sB = lastB, sD = lastD, sDs = lastDs, sDc = lastDc;
+      dfresh = 0; cx dn = evalg(1, 0); dfresh = 1;
+      printf("set pos=%d S=%d |Delta|=%.6e avgB=%.4e avgD=%.4e |Dsamp|=%.4e |Dcarry|=%.4e | null |Delta|=%.6e\n",
+             j, S, cabs(dr), cabs(sB), cabs(sD), cabs(sDs), cabs(sDc), cabs(dn));
+      if (cabs(dr) > best){ best = cabs(dr); bj = j; bS = S; } }
+    ones(); for (int dd = 0; dd < b; dd++) phi[bj*b+dd] = (bS >> dd) & 1;
+    dfresh = 1; cx d = evalg(0, 0); char tag[96]; snprintf(tag, sizeof tag, "SETBEST pos=%d S=%d", bj, bS); report(tag, d);
+    dump(out, cabs(d)); return 0;
+  }
   fprintf(stderr, "unknown mode\n"); return 1;
 }

@@ -1,6 +1,8 @@
+refereed once on 2026-12-23 (`EX/REFEREE-Q11.md`); repairs applied 2026-12-23 19:00 UTC
+
 # Q11: the comparison (CT_K): the weakest sufficient form, four routes to their stopping points, and what a proof must use
 
-Written 2026-12-23 (started 18:21 UTC, final time in §9) by an agent of this program (assignment Q11 of `EX/BRIEF-3.md`),
+Written 2026-12-23 (started 18:21 UTC, finished 18:51 UTC) by an agent of this program (assignment Q11 of brief 3 of line EX (not published)),
 alone. Folder `EX/q11/`, M4 folder `~/claude/ex-q11/`. Labels: **[P]** proved here (complete proof in this file);
 **[C]** computed (program, command, range); **[J]** judgement; **[L]** taken from elsewhere and not re-proved here (for
 results of our record the place and its referee status are given). "The report" is `EX/Q-CUBES-TWOSIDED.md` as repaired
@@ -22,13 +24,14 @@ R = S₀ = b^D, h = (h₁,…,h₄) = (0, r, u, r + u), u = s b^μ, 𝔉^(c), w_
    (Δ-H1_K) is implied by (CT_K), by the base-point comparison (CT♮_K) (only the window digits of the base point are
    resampled, the carry from below μ is the true one) and by the block comparison (CT^B_K) (only h_b base digits are
    resampled) (Lemma D′, Proposition S′, §2.3–2.5). **(CT^B_K) is the narrowest flatness-free comparison I can show
-   sufficient, and (Δ-H1_K) the narrowest statement overall** (§8).
+   sufficient, and (Δ-H1_K) the narrowest statement in this chain [J]** (§8). (Δ-H1_K) is sufficient for H1; nobody
+   shows that it follows from H1 (the referee's remark, `EX/REFEREE-Q11.md`).
 3. **Route (a), carries [P] (§3).** The premise of the brief's route (a) is false. 𝓑 − 𝓓 splits exactly into:
    - a base-point part 𝓑 − 𝓓♮, which involves no carry at all;
    - a carry part 𝓓♮ − 𝓓, which comes from one bit κ(n) shared by corners 2 and 4.
 
    The carry event has density about 1/2, not small. A measure bound alone gives |carry part from positions < μ − m₀| ≤
-   2b^(−m₀), exactly (Lemma C2), so it disposes of every position below μ − ⌈(4Kb + 4 ln b + 8)/ln b⌉ and of none
+   2b^(−m₀), exactly (Lemma C2), so it disposes of every position below μ − ⌈(4Kb + 4 ln b + 9)/ln b⌉ and of none
    above. The carry part is not needed at all (Proposition S′ (i)). Route (a) therefore stops at (CT♮_K), which is (CT_K)
    without its carry part.
 4. **Route (b), hybrids (§4).** Position by position: (CT^B_K) follows from a single-digit decorrelation (SD) at
@@ -37,8 +40,9 @@ R = S₀ = b^D, h = (h₁,…,h₄) = (0, r, u, r + u), u = s b^μ, 𝔉^(c), w_
    configuration does not have [J]. Stops at (SD).
 5. **Route (c), transfer operator (§5).** 𝓑 and 𝓓♮ are products of 8×8 digit matrices: at the actual digits of the base
    point, respectively at their average [P]. (CT♮_K) says exactly that the two products agree on average. No contraction
-   statement can give it [P]: the equality must hold for φ ≡ 1 on all but one position, where the averaged matrices are
-   stochastic and do not contract, and there the content is a Weyl-sum fact. What is needed is a mixing property of the
+   statement can give it [J]: with φ ≡ 1 on all but one position the averaged matrices are stochastic and do not
+   contract [P], yet the comparison is expected to hold there, by a Weyl-sum fact (proved for 𝓑 − 𝓓 by Theorem L, not
+   for 𝓑 − 𝓓♮; repair 4 of `EX/REFEREE-Q11.md`). What is needed is a mixing property of the
    digit sequence of the cube window, which is (CT♮_K) restated [J]. Stops at a restatement.
 6. **Route (d), the referee's counterexample class [P] (§6).** Five exclusions, all proved here (N1 re-checks the
    report's deterministic version):
@@ -50,21 +54,24 @@ R = S₀ = b^D, h = (h₁,…,h₄) = (0, r, u, r + u), u = s b^μ, 𝔉^(c), w_
      and for L + j positions ≥ (1 − 4/b²)(1 − b^(−j)). A proof must use that every factor sees fewer than L consecutive
      digits.
    - **N4**: (CT) fails, by 1 − 4/b² − e^(−b), for a unimodular digit product with a flat block when the square weight is
-     replaced by an arbitrary unimodular weight. A proof must use the product structure of the weight, or at least
-     more about it than |w| ≤ 1. In particular no argument that bounds E_n|·| works.
+     replaced by an arbitrary unimodular weight. A proof must use more about the weight than |w| ≤ 1. In particular no
+     argument that bounds E_n|·| works.
    - **N5**: (CT) with four *independent* corner products (the lead's (60), and everything (SB_dig) gives) implies an
      undifferenced single-copy statement along cubes for every product on the window, with all L + 5D + 3 window
-     positions heavy. That contains the open problems O1/O2 of `Q-CUBES.md` on intervals, at precision e^(−4Kb). So
-     (SB_dig) is at least as strong as a single-copy problem of the kind the differencing was meant to avoid; a useful
-     proof of (CT_K) must use that the four corners carry the same function.
+     positions heavy. It implies an f_J-weighted single-copy bound on intervals, at precision e^(−4Kb), for every window
+     product with a flat block, of the kind of O1/O2 of `Q-CUBES.md` (which are stated on A_b without weight) [P for the
+     implication, J for "as hard as O1/O2"]. (SB_dig) ⇒ (CT⁴_K), so (SB_dig) is at least as strong as this f_J-weighted
+     single-copy statement [P]. A proof of (CT_K) that does not also give such a bound must use that the four corners
+     carry the same function [J].
 
    The properties a proof must use are therefore: digit products with factors on fewer than L consecutive digits (N1–N3);
-   the identity of the four corner functions (N5); the structure of the square weight (N4); more than ℓ² ((61)). The
-   first is used by every known tool (Theorem D, Theorem L, the moment route). **The second and third are used by no
-   tool in our record**: Theorem D is valid for arbitrary weights and independent corners, and so is the moment route
-   [P, §6.6]. I found no way to use them [J].
+   the identity of the four corner functions (N5, [J]); more about the square weight than |w| ≤ 1 (N4); more than ℓ² ((61)).
+   Per-digit factorisation is used by every tool in the record. The weight's structure is used by Theorem L (its ℓ¹
+   mass) and by the moment route (as tensor coordinates), not by Theorem D. **The identity of the corners is used by no
+   tool in our record**: Theorem D, Theorem L and the moment route all hold for four independent corner functions
+   [P, §6.6]. I found no way to use it [J].
 7. **Computations [C] (§7).** Lemma D′ was tested exactly at b ∈ {3, 5, 7}, L ≤ 7, D = 1, h ∈ {1, 2}, every block
-   position and 72 shift pairs at b = 7: the bound held everywhere, worst ratio 0.083. The base-point part dominates
+   position and 72 shift pairs at b = 7: the bound held everywhere, worst ratio 0.082. The base-point part dominates
    the carry part in random families by a factor of about 10² (worst carry part 0.0002). In the structured family
    (flat block, all else 1) the two are comparable at the two lowest window positions only. N2 was checked at b = 2, 3.
 8. **Not checked by anyone:** everything labelled [P] here (first writing).
@@ -89,7 +96,8 @@ one has |Ω⁻¹ Σ_(1≤r<R, 1≤|s|<S₀) w_r w_s (𝓑_(r,s) − 𝓓_(r,s))|
 
 ### 2.1 The precision the proof of Proposition S really uses [P]
 
-**Lemma P.** Let K > 0, b ≥ max(80, b₀(K)), D ≥ (4K+1)b/ln b, and let Φ be an instance of Lemma R (unimodular factors
+**Lemma P.** Let K > 0, b ≥ 80, and assume the hypotheses of Lemma R (L ≥ 8·10⁴, 8 ≤ D ≤ L/10⁴), with moreover
+D ≥ (4K+1)b/ln b. Let Φ be an instance of Lemma R (unimodular factors
 outside the windows, twist e(θn)) on an interval J. If 𝓛 := |Ω⁻¹ Σ w_r w_s 𝓑_(r,s)| ≤ e^(−4Kb)/(512 b⁴), then
 |E_(n∈J)Φ(n)| ≤ e^(−Kb)/(2b). Hence, for n uniform on a class mod b − 1 inside J, |E Φ₀| ≤ e^(−Kb).
 
@@ -187,7 +195,9 @@ of (E) concern only n, r, s, μ, H, T, and are those checked in Theorem L.
 
 ### 2.4 The variants
 
-For K > 0 write ε_K(b) := e^(−4Kb)/(1024 b⁴). Fix D := ⌈(4K+1)b/ln b⌉, J := I_b.
+For K > 0 write ε_K(b) := e^(−4Kb)/(1024 b⁴). Fix J := I_b and a choice D = D(b) with
+(4K+1)b/ln b ≤ D ≤ L/10⁴ (for definiteness D = ⌈(4K+1)b/ln b⌉). All statements below use the same D, and Lemma P,
+Lemma D′ and Proposition S′ hold for every such choice; for the implication from (CT_K), take (CT_K)'s D.
 - **(CT♮_K):** for every family of unimodular window digit functions, |Ω⁻¹Σ w_r w_s (𝓑_(r,s) − 𝓓♮_(r,s))| ≤ ε_K(b).
 - **(CT^B_K)(h):** for every block B of h consecutive cube positions with B ⊂ [1.01L, 1.995L) and every family of
   unimodular window digit functions, |Ω⁻¹Σ w_r w_s (𝓑_(r,s) − 𝓓^B_(r,s))| ≤ ε_K(b).
@@ -199,7 +209,7 @@ h_b ≤ L/250 and (η_b + b^(−1/4))^(c\*h_b/2) ≤ e^(−5Kb). For `CONDITIONA
 works once ln ln b is large enough for h_b ≤ L/250 (about ln ln b ≥ 6.3·10⁴K/c\*, astronomical, of the same kind as
 `CONDITIONAL.md` §5).
 
-**(Δ-H1_K) [open].** For every large prime power b, with L, D, μ, ℓ₃, ℓ₂, R, S₀ as above and J = I_b: for every
+**(Δ-H1_K) [open].** For every large prime power b with b mod 5 ≠ 1 and b mod 4 ≠ 3, with L, D, μ, ℓ₃, ℓ₂, R, S₀ as above and J = I_b: for every
 block B of h_b consecutive cube positions with B ⊂ [1.01L, 1.995L), and every family of unimodular window digit
 functions φ_j (μ ≤ j < ℓ₃), ψ_j (μ ≤ j < ℓ₂) with ∏_(j∈B) F(φ_j) ≤ e^(−5Kb),
 
@@ -257,9 +267,9 @@ structure accounts only for the second part [P].
 
 ### 3.2 What the measure of the carry event gives [P]
 
-The carry event {κ = 1} is not rare: its density in n is E_n ρ(n)/b^μ up to the joint distribution of (z, ρ). It is
-about 1/2 in the computations [C, not tabulated; ρ/b^μ is spread over [0, 1)]. What a measure bound gives is
-position by position:
+The carry event {κ = 1} is not rare [C: `q11/kappa.py` → `kappa.out`, all n ∈ J(r,s) for r < b^D and s ∈ {1, −(b^D − 1)}:
+its density lies in [0.43, 0.47] at b = 3, L = 9; [0.46, 0.51] at b = 5, L = 7; [0.41, 0.51] at b = 7, L = 6;
+[0.36, 0.64] at b = 11, L = 5]. What a measure bound gives, position by position:
 
 **Lemma C2.** For 0 ≤ k ≤ μ let A_k be the report's (67) average (base point n³ + b^kV, V uniform mod b^(ℓ₃−k)), so
 A₀ = avg 𝓓 and A_μ = avg 𝓓♮. Then |A_k − A₀| ≤ 2b^(k−μ).
@@ -271,7 +281,7 @@ window part is uniform, so A_k differs from A₀ only in the law of the carry bi
 probabilities differ by less than b^(k−μ). Since |w| ≤ 1 and |Q_n(1) − Q_n(0)| ≤ 2, |A_k − A₀| ≤ 2b^(k−μ). □
 
 So the digits of n³ below μ − m₀ contribute at most 2b^(−m₀) to the carry part, and this is below ε_K(b)/2 once
-m₀ ≥ (4Kb + 4 ln b + ln 2048)/ln b. **That is exactly what "small measure" gives:** the ≈ 4Kb/ln b digits just below μ
+m₀ ≥ (4Kb + 4 ln b + ln 4096)/ln b. **That is exactly what "small measure" gives:** the ≈ 4Kb/ln b digits just below μ
 and all window digits remain, and for them the carry bit has probability of order 1. The remaining carry part
 A_μ − A_(μ−m₀) is again a correlation of digits of n³ with the box, of the same kind as the base-point part.
 
@@ -346,11 +356,14 @@ with W = ℓ₃ − μ. [C: `dext` computes 𝓓♮ by this recursion and agrees
 So (CT♮_K) says that the matrix product at the true digits of x(n) and the product of the digit-averaged matrices have
 the same average over n, (r, s), with the square weight.
 
-**No contraction statement can give it [P].**
+**No contraction statement can give it [P for the first bullet; J for the second and third].**
 - Take φ_j ≡ 1 at all window positions but one, q. Then every T_i (i ≠ q) is the transfer matrix of the carries of
   b-adic addition: a column-stochastic 0/1 average with eigenvalue 1, so products of the T_i do not contract.
-- Yet (CT♮) must hold there. It does, for a different reason: the configuration is light, and Theorem L's cubic Weyl
-  sum gives |𝓑 − 𝓓| ≤ b^(−3.5εL+O(D)) [L: Theorem L, refereed once].
+- Yet the comparison should hold there, for a different reason: the configuration is light, and Theorem L's cubic Weyl
+  sum gives |𝓑 − 𝓓| ≤ b^(−3.5εL+O(D)) [L: Theorem L, refereed once]. This bounds 𝓑 − 𝓓, not 𝓑 − 𝓓♮: for q near the
+  bottom of the window the carry part 𝓓♮ − 𝓓 is not bounded by anything in the record (Lemma C2 removes only the
+  digits below μ − m₀), so (CT♮) there is not proved [J; repair 4 of `EX/REFEREE-Q11.md`]. The conclusion below does
+  not depend on it: the T_i do not contract either way.
 - So any route through contraction of ∏T_i proves at most the part of (CT♮) where the averaged products are small.
   There, both averages are already small by Theorem D when there is a flat block, and nothing is gained.
 
@@ -446,8 +459,9 @@ hypothesis on the whole window function rescues (CT) without the product structu
 
 **Consequence [P].** Any proof of (CT_K) as stated (|φ| ≤ 1) must fail for some product over consecutive blocks with one
 block of L positions; it must use that each factor sees fewer than L consecutive digits. Whether (CT) holds for block
-products with all blocks of length ≤ (1 − ε)L is open: the image of a block of λ ≤ (1/4 − ε)L positions is all of [b]^λ
-(cubic Weyl), so this construction is empty there [J for the region between]. N3 uses indicators, which Lemma U puts
+products with all blocks of length ≤ (1 − ε)L is open. For λ ≤ (1/4 − ε)L the image of a block should be all of [b]^λ
+by the cubic Weyl bound (`Q-CUBES.md` Lemmas 1, 3), so the construction is empty there [J, not written out]; for
+λ between, I do not know. N3 uses indicators, which Lemma U puts
 outside the chain's needs. A unimodular version (random signs off S, as in N2) needs a count of n for which the offsets'
 digits at P are all 0 or all b − 1; I did not write it out.
 
@@ -463,8 +477,8 @@ prime powers] ≤ b^(−1/3) for large b, so ∏_B F ≤ e^(−2b). Let w_(r,s)(
 𝓑^w_(r,s) = |J(r,s)|/N₀ ≥ 1 − 4/b². Theorem D holds for every weight with |w| ≤ 1; with Lemma I in the interior it gives
 |𝓓^w_(r,s)| ≤ 740(2 + h ln b)(1 + o(1))e^(−2b) ≤ e^(−b) [L: Theorem D, Lemma I, refereed once]. □
 
-**Consequence [P].** (CT) is a cancellation statement in n that holds, if at all, because the weight is a product of
-square-window functions. Any argument that uses only |w| ≤ 1 is excluded: bounding E_n|Ψ_n(x(n)) − E_vΨ_n(v)|,
+**Consequence [P].** (CT) is a cancellation statement in n that can hold, if at all, only for restricted weights
+(here: products of square-window functions). Any argument that uses only |w| ≤ 1 is excluded: bounding E_n|Ψ_n(x(n)) − E_vΨ_n(v)|,
 Cauchy–Schwarz in n with the weight outside, or treating the square factors as an arbitrary bounded weight. Theorem D
 allows arbitrary weights; (CT) does not.
 
@@ -478,7 +492,7 @@ kept), all other quantifiers as in (CT_K).
 
     |E_(n∈J) f_J(n) 𝔉(x(n)) − (E_J f_J)·E_(v mod M₃) 𝔉(v)| ≤ e^(−4Kb) b^(−10)/2,
 
-with f_J(n) := Ω⁻¹Σ w_r w_s 1[n ∈ J(r,s)] ∈ [0, 1], equal to 1 except on the 2b^(L−3) points of J nearest its ends.
+with f_J(n) := Ω⁻¹Σ w_r w_s 1[n ∈ J(r,s)] ∈ [0, 1], equal to 1 except within 2b^(L−3) of the ends of J.
 
 *Proof.* Take 𝔉₁ := 𝔉, 𝔉₂ = 𝔉₃ = 𝔉₄ :≡ 1 and 𝔊 ≡ 1. Then 𝓑_(r,s) = N₀⁻¹Σ_(n∈J(r,s))𝔉(x(n)) and
 𝓓_(r,s) = (|J(r,s)|/N₀)E_v𝔉(v), since corner 1 of 𝓓 is v, uniform. Average over (r, s). □
@@ -488,18 +502,22 @@ with f_J(n) := Ω⁻¹Σ w_r w_s 1[n ∈ J(r,s)] ∈ [0, 1], equal to 1 except o
   |E_J f_J 𝔉(x(n))| ≤ 2e^(−4Kb)b^(−10). This is a single-copy, undifferenced bound along cubes for a product with
   arbitrary factors at all L + 5D + 3 positions of [L − D − 3, 2L + 4D), trivial factors elsewhere, on an interval with
   the weight f_J.
-- With quadratic phases on |S| ≈ 0.98L positions of the band, this is `Q-CUBES.md` (O1) on intervals (with f_J). With
-  arbitrary heavy factors it is (O2) on the window. Both are open [L: `Q-CUBES.md` §6].
-- **(SB_dig) implies (CT⁴_K).** Proposition SB bounds each T_(k,a) by sup over the whole torus |z| ≤ 1 of |P(z)|, in
+- So (CT⁴_K) implies an f_J-weighted single-copy bound on intervals for every window product with a flat block, of
+  the kind of O1/O2 (with quadratic phases on |S| ≈ 0.98L band positions, resp. arbitrary heavy factors), which
+  `Q-CUBES.md` states on A_b without weight [P for the implication, J for "as hard as O1/O2"; O1/O2 open, L:
+  `Q-CUBES.md` §6]. Removing the weight f_J costs O(b⁻²), far above e^(−4Kb), and N5 gives no twist, so O1/O2 as
+  stated are not shown to follow (repair 2 of `EX/REFEREE-Q11.md`).
+- **(SB_dig) implies (CT⁴_K)** (with the D of Proposition SB). Proposition SB bounds each T_(k,a) by sup over the whole torus |z| ≤ 1 of |P(z)|, in
   which the four corners (and the four square windows) are independent coordinates (the referee's remark in
   `REFEREE-Q10.md` §6). So the proof of Proposition SB gives (CT⁴_K) verbatim, and (SB_dig) is at least as strong as
-  the single-copy statement above.
+  the f_J-weighted single-copy statement above.
 - The lead's (60) is stated for four independent corners. It too contains a single-copy statement of the same kind,
   for block products.
 
-So the vdC differencing is useful only if the comparison is proved for **identical** corner functions. Any method that
-treats the corners independently, as the moment route does, has to solve a single-copy problem of the O1/O2 kind along
-the way. With identical corners I see no way to isolate one corner [J]. Corners 1 and 4 carry 𝔉, corners 2 and 3 carry
+What is proved: any argument that yields (CT⁴_K), in particular the moment route through (SB_dig), yields the
+f_J-weighted single-copy bound above. My judgement [J]: the vdC differencing is useful only if the comparison is proved
+for **identical** corner functions, since a method that treats the corners independently has to prove a single-copy
+bound of the O1/O2 kind along the way. With identical corners I see no way to isolate one corner [J]. Corners 1 and 4 carry 𝔉, corners 2 and 3 carry
 𝔉̄, and a polynomial-coefficient extraction in a parameter t (φ_j = (1 + t g_j)/(1 + |t|)) mixes corners 1 and 4 and
 loses factors C^L.
 
@@ -510,8 +528,8 @@ loses factors C^L.
 | beyond ‖G‖₂ (the frequency tensor's ℓ² norm) | (61) [L: report §5.3] | Theorem L (ℓ¹), Theorem D (sup of one block) |
 | digit-product structure at all | N1, N2 | Theorem D, Theorem L, moment route |
 | each factor sees < L consecutive digits | N3 | moment route (its loss N_m^(1/2m) grows like b^(λ/2) for a block of length λ); Theorem L (ℓ¹ mass) |
-| structure of the square weight (not just \|w\| ≤ 1) | N4 | **nothing in the record** (Theorem D, Theorem L and the moment route allow any \|w\| ≤ 1 or any square products) |
-| identity of the four corner functions | N5 (else a single-copy O1/O2-type problem is solved on the way) | **nothing in the record** (Theorem D, Theorem L and the moment route allow independent corners) |
+| structure of the square weight (not just \|w\| ≤ 1) | N4 | Theorem L (ℓ¹ mass of the square window, b^(10D+o(D))) and the moment route (square digits as tensor coordinates); not Theorem D (any \|w\| ≤ 1) |
+| identity of the four corner functions [J] | N5 (else an f_J-weighted single-copy bound of O1/O2 type is proved on the way; the necessity is a judgement) | **nothing in the record** (Theorem D, Theorem L and the moment route allow independent corners) |
 
 Theorem L is the only tool that uses the window product beyond one block, through Σ|𝔉̂| ≤ ∏W, and it stops at about
 L/8 heavy factors. Mixing ℓ¹ on three corners with ℓ² on the fourth does not help [J]. The ℓ² step over one corner's
@@ -523,11 +541,12 @@ frequencies |ϑ| ≤ A with A ≥ M₃ costs about (A/N₀)^(1/2) ≥ b^((5D+3)/
 - (b) at (SD), stronger than (CT^B_K);
 - (c) at a restatement of (CT♮_K).
 
-Route (d) shows that a proof must use two properties that no tool in our record uses: the identity of the corner
-functions and the product structure of the square weight. It must also use the per-digit factorisation (blocks shorter
-than L), which Theorem D, Theorem L and the moment route already use. I found no way to use the first two [J]. In
-that sense (d) yields no usable new property, only two necessary ones, and the moment route, as formulated, discards
-both. By the brief's criterion this line of attack on (CT_K) is at a dead end for now.
+Route (d) shows that a proof must use, in my judgement [J], the identity of the four corner functions, which no tool
+in our record uses (N5 proves only that an independent-corner proof yields an f_J-weighted single-copy bound), and more about the square weight than |w| ≤ 1 (N4), which Theorem L and the moment route use only as an ℓ¹ mass
+or as tensor coordinates. It must also use the per-digit factorisation (blocks shorter than L), which Theorem D,
+Theorem L and the moment route already use. I found no way to use the identity of the corners [J]. In that sense (d)
+yields no usable new property, only a necessary one, which the moment route as formulated discards. By the brief's
+criterion this line of attack on (CT_K) is at a dead end for now.
 
 ## 7. Computations [C]
 
@@ -549,9 +568,53 @@ Families (window functions identical at the four corners, square weight ≡ 1, D
 - f2: all random unimodular.
 
 Runs: batch `run.sh` on the M4 (`~/claude/ex-q11/`, one process, nice 19, started 18:40:30 UTC, PID 17637; finished
-RUN_DONE_TIME). Outputs copied to `EX/q11/m4/`. Two small runs (b = 3, L = 5) on ivory under the IVORY-RULES wrapper.
+18:49:11 UTC). Outputs copied to `EX/q11/m4/`. Two small runs (b = 3, L = 5) on ivory under the IVORY-RULES wrapper.
 
-RESULTS_TABLE
+**Lemma D′ (the bound 4(2 + ln H)Γ_Y^(1/2) max|Â₁| against E_n|inner|, worst over all block positions and shift pairs; families
+f0 and f1, which have a flat block; f2 has none and is not a test of the bound).** Box checks and carry identities: 0
+failures in all 38 runs.
+
+| b | L | pairs (r,s) | h | worst ratio, 𝓓♮ | worst ratio, 𝓓 (Theorem D itself) | worst ratio, 𝓓^B |
+|---|---|---|---|---|---|---|
+| 3 | 5 (ivory; h = 1 with f1 only, h = 2 with f0 only) | 8 | 1 / 2 | 0.0015 / 0.0148 | 0.0016 / 0.0148 | 0.082 / 0.019 |
+| 3 | 6 | 8 | 1 / 2 | 0.058 / 0.020 | 0.058 / 0.020 | 0.081 / 0.027 |
+| 3 | 7 | 8 | 1 / 2 | 0.058 / 0.023 | 0.058 / 0.023 | 0.082 / 0.033 |
+| 5 | 4 | 32 | 1 / 2 | 0.046 / 0.0037 | 0.046 / 0.0037 | 0.059 / 0.0052 |
+| 5 | 5 | 32 | 1 / 2 | 0.051 / 0.0081 | 0.051 / 0.0081 | 0.066 / 0.012 |
+| 7 | 4 | 72 | 1 / 2 | 0.044 / 0.0030 | 0.044 / 0.0030 | 0.054 / 0.0042 |
+| 7 | 5 | 72 | 1 / 2 | 0.047 / 0.0077 | 0.047 / 0.0077 | 0.059 / 0.011 |
+
+Worst ratio over everything: 0.0823 (𝓓^B, b = 3, L = 7, h = 1, f1). The deterministic law of 𝓓^B gives a larger Γ
+(Σp² ≥ 1/|J(r,s)|), hence the slightly larger ratios. The bound is not tight at these sizes (factor 4(2 + ln H) ≈ 12–25).
+
+**The two parts of 𝓑 − 𝓓 (Lemma C1), averaged over (r, s) with the weights; maximum over the block positions (for f2 the
+family is the same at every position).**
+
+| b, L | f0: base part \|𝓑 − 𝓓♮\| / carry part \|𝓓♮ − 𝓓\| | f1: base / carry | f2: base / carry | f1: \|𝓑 − 𝓓^B\| (h = 1) |
+|---|---|---|---|---|
+| 3, 6 | 0.072 / 0.042 | 0.028 / 0.00024 | 0.018 / 0.00005 | 0.019 |
+| 3, 7 | 0.037 / 0.0073 | 0.015 / 0.00005 | 0.0022 / < 10⁻⁶ | 0.013 |
+| 5, 5 | 0.026 / 0.045 | 0.0070 / 0.000004 | 0.00084 / 0.000001 | 0.0067 |
+| 7, 5 | 0.020 / 0.023 | 0.0024 / < 10⁻⁶ | 0.0019 / < 10⁻⁶ | 0.0019 |
+
+At L = 4 (b = 5, 7) μ = 0 and there is no carry (the carry part is exactly 0). Reading [J]:
+- In random families the carry part is 10² to 10⁴ times smaller than the base-point part.
+- In f0 (one flat block, all else 1) they are comparable, but only when the block sits at the lowest one or two window
+  positions (`AVG` lines of `m4/d_b5L5h1f0.out`: carry part 0.045 at w = 0, 0.0031 at w = 1, < 10⁻⁴ from w = 2 on).
+  There the box sees only digits next to the carry.
+- The block comparison |𝓑 − 𝓓^B| (one resampled digit) is of the same size as the full comparison. At these sizes all
+  of these are sampling-floor quantities (N₀ ≤ 1.5·10⁴), as the referee found for (CT) itself, and say nothing about
+  b → ∞.
+
+**Lemma N2 at b = 3, L = 5** (`rsign 3 5 1 3` on the M4, 18:49:33–18:49:42 UTC, output `m4/rsign_b3L5.out`; μ = 1 = D,
+so the lemma's μ ≥ D + 1 fails narrowly, but r + u ≠ 0 holds there; M₃ = 3¹³, N₀ = 162, |V₀| = 162). Three sign seeds:
+- avg 𝓑 = 0.9671 (= Ω⁻¹Σw_rw_s|J(r,s)|/N₀, as Fact 0 says);
+- avg 𝓓 ∈ {1.2·10⁻⁵, −3.8·10⁻⁵, 1.6·10⁻⁵};
+- the second-moment quantities: P(a₃ ≡ 0) = P(a₄ ≡ 0) = 0, and β (with the exact terms) = 1.04·10⁻⁴, so β^(1/2) =
+  0.010 ≥ |avg 𝓓|.
+
+At b = 3, L = 4 (μ = 0) the second-moment bound is 0.27, because r + u = 0 for (r, s) = (1, −1), so a₄ ≡ 0 for those
+rows: the hypothesis μ ≥ D + 1 is needed for the a₄ count. The true |avg 𝓓| there was still ≤ 10⁻⁴.
 
 ## 8. The sharpest partial statements and the narrowest open statement
 
@@ -578,26 +641,35 @@ RESULTS_TABLE
 > ∏_(j∈B) sup_(β∈ℝ)|b⁻¹Σ_(d<b) φ_j(d)e(βd)| ≤ e^(−5Kb). With 𝔉(x) = ∏_(0≤i<ℓ₃−μ) φ_(μ+i)(d_i(x)) and
 > 𝔊(y) = ∏_(0≤i<ℓ₂−μ) ψ_(μ+i)(d_i(y)),
 >
->     | Ω⁻¹ Σ_(r,s) w_r w_s N₀⁻¹ Σ_(n∈J(r,s)) ∏_(c=1..4) 𝔊^(c)(⌊(n+h_c)²/b^μ⌋ mod M₂) 𝔉^(c)(⌊(n+h_c)³/b^μ⌋ mod M₃) |
+>     | Ω⁻¹ Σ_(1≤r<R, 1≤|s|<S₀) w_r w_s N₀⁻¹ Σ_(n∈J(r,s)) ∏_(c=1..4) 𝔊^(c)(⌊(n+h_c)²/b^μ⌋ mod M₂) 𝔉^(c)(⌊(n+h_c)³/b^μ⌋ mod M₃) |
 >         ≤ e^(−4Kb) / (512 b⁴),
 >
 > where h = (0, r, sb^μ, r + sb^μ), and 𝔉^(c) = 𝔉 for c ∈ {1, 4}, 𝔉̄ for c ∈ {2, 3} (likewise 𝔊).
 
 By Proposition S′ (ii), (Δ-H1_K) with H2 and H3 gives the conclusion of the conditional theorem. Its flatness-free core
 is (CT^B_K)(h_b) (§2.4): resampling h_b = o(b) consecutive digits of the base point in [1.01L, 1.995L) does not change
-the averaged box by more than e^(−4Kb)/(1024 b⁴). By §6, a proof must use the identity of the four corners and the
-product form of the square weight.
+the averaged box by more than e^(−4Kb)/(1024 b⁴). By §6, a proof must use more about the square weight than |w| ≤ 1
+(N4), and, in my judgement [J], it must use the identity of the four corners unless it also proves an f_J-weighted
+single-copy bound of the O1/O2 kind (N5 proves only the latter implication). (Δ-H1_K) is sufficient for H1; nobody
+shows that it follows from H1.
 
 ## 9. Files, rules, state
 
 - **Report:** `EX/Q-CT.md` (this file).
 - **Programs:** `EX/q11/dext.c` (Lemma D′ test, decomposition, check mode), `EX/q11/rsign.c` (Lemma N2 test),
-  `EX/q11/run.sh` (M4 batch).
-- **Outputs:** `EX/q11/t_b3L5h1f1.out`, `t_b3L5h2f0.out` (ivory), `EX/q11/m4/*` (copied from the M4).
+  `EX/q11/kappa.py` (density of the carry bit), `EX/q11/run.sh` (M4 batch).
+- **Outputs:** ivory: `EX/q11/t_b3L5h1f1.out`, `t_b3L5h2f0.out`, `rsign_small.out` (b = 2, L = 6 and b = 3, L = 4),
+  `kappa.out`; M4: `EX/q11/m4/*` (copied: `d_*.out`, `check.out`, `rsign_b3L5.out`, run logs and times).
 - **ivory:** two compiles of single small C files (`cc -O2`), runs of seconds under
-  `nice -n 19 ionice -c3 bash -c 'ulimit -v 1500000; timeout …'`, load 0.26–0.86 before each. Text edits by small
+  `nice -n 19 ionice -c3 bash -c 'ulimit -v 1500000; timeout …'`, load 0.26–1.93 before each. Text edits by small
   Python one-offs. Nothing under /tmp or /dev/shm.
-- **M4:** STATE_M4
+- **M4:** `~/claude/ex-q11/` only. The busy count was read in a call of its own before every start (4 at 18:34:31,
+  3 before the copy, 2 at 18:40:27, 2 at 18:49:26). First start 18:34:50 UTC (PID 16274) died at once ("Permission
+  denied": scp had dropped the execute bit, nothing ran). Batch `bash ./run.sh`: PID 17637, 18:40:30–18:49:11 UTC.
+  `rsign`: PID 18883, 18:49:33–18:49:42 UTC. All under `nice -n 19` (the batch with `timeout 400` per run, `rsign` with
+  `timeout 500`), one process at a time, detached with `nohup`, no sleep, no waiting loop. eventeo was not used.
 - **Rules:** no subagents, nothing sent, posted or pushed, no network service, other agents' files only read
   (`EX/q12/PROTOCOL.md`, the head of `EX/q12/ctx.c`); no model name in any file.
-- **State at FINAL_TIME UTC (`date -u`):** FINAL_STATE
+- **State at 18:51 UTC (`date -u`):** on ivory, `ps -o pid,ni,etimes,cmd -u $USER` lists none of my programs (no `dext`,
+  `rsign`, `kappa.py`); on the M4, `ps -p 17637,18883,16274` lists nothing and no process matching `ex-q11` runs.
+  Nothing of mine is running anywhere.

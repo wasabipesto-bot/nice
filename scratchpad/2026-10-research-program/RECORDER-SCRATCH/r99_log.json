@@ -1,0 +1,66 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "TB.7, EX.15 added above TB.6 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 189,
+  "old": "*Odd levels (TB.6; the\n  referee's sentences):* \"For b = 2q, q ≥ 5 prime, Conjecture T is proved at every odd level 3 ≤ i ≤ 17 for all primes\n  q ≥ 12i² − 10i + 1 (a written proof plus a finite exact computation for each i; refereed once, with a referee's repair that removes\n  the author's congruence condition; not in Lean). Level 5 also holds for 7 ≤ q ≤ 37 (exact counts) and, by a sharper referee bound\n  that has not itself been refereed, for every prime q ≥ 149, so it is open only at 41 ≤ q ≤ 139; every even level i ≥ 6 is open for\n  b = 2q (verified at level 6 only for q = 7, 11, 13, 17), every level ≥ 5 is open for b = 2q², and Conjecture T is open at every\n  level for every other composite base that is not a prime power.\" ",
+  "new": "*Odd and even levels for 2q (TB.6, TB.7; written,\n  refereed once, not in Lean):* Conjecture T is proved at every odd level 3 ≤ i ≤ 17 for all primes q ≥ 12i² − 10i + 1 (a written\n  proof plus a finite exact computation for each i, with a referee's repair that removes the author's congruence condition) and,\n  in the second referee's words, \"at the even levels 6 and 8 for every prime q ≥ 293 and q ≥ 521 respectively (written proof plus\n  exact LP-duality certificates; refereed once, the certificates independently re-computed), so with the earlier levels\n  T_k(2q) ≤ T₁(2q)·∏_{1≤i<k}(2q − 2i) holds for every k ≤ 9 and every prime q ≥ 521.\" Level 5 also holds for 7 ≤ q ≤ 37 (exact\n  counts) and, by a sharper referee bound that has not itself been refereed, for every prime q ≥ 149. *Open:* \"Level 5 remains\n  open at the primes 41 ≤ q ≤ 139 (a count is running); levels 6 and 8 below their thresholds, every even level ≥ 10, every level\n  ≥ 5 for b = 2q², and every level of every other composite base that is not a prime power remain open.\" ",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 283,
+  "old": "  - *The two-sided question for cubes (EX.14), the referee's sentences:*",
+  "new": "  - *Narrowest open statement (EX.15, written, refereed once), the referee's sentences:* \"H1 follows, through two van der Corput\n    steps and a block version of the common-translate bound, from a statement (Δ-H1) about the twice-differenced average over n in\n    I_b alone, for unimodular digit functions on the cube window [L − O(b/log b), 2L + O(b/log b)) with one flat block of o(b)\n    positions, at precision e^(−4Kb)/(512 b⁴); its flatness-free core is that resampling o(b) consecutive digits of the base point\n    does not change that average. Proved obstructions: the comparison fails for window functions that are not digit products, for\n    indicators of a block of L consecutive digits, and for an arbitrary bounded weight in place of the square digits; its version\n    with four independent corner functions, which is what the moment method gives, already implies a weighted single-copy bound\n    along cubes of the kind still open in `Q-CUBES.md` (O1/O2).\" (Δ-H1) is sufficient for H1; that it follows from H1 is not\n    shown. Nothing unconditional about existence follows.\n  - *The two-sided question for cubes (EX.14), the referee's sentences:*",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 84,
+  "old": "for b = 2q it is also proved at every odd level i ≤ 17 once q ≥ 12i² − 10i + 1, level 5 has a gap at 41 ≤ q ≤ 139, and the even levels ≥ 6 are open (TB.6).",
+  "new": "for b = 2q it is also proved at every odd level i ≤ 17 once q ≥ 12i² − 10i + 1 and at the even levels 6 and 8 once q ≥ 293 and q ≥ 521, so T_k(2q) ≤ T₁(2q)·∏_{1≤i<k}(2q − 2i) for every k ≤ 9 and every prime q ≥ 521; level 5 has a gap at 41 ≤ q ≤ 139, and the even levels ≥ 10 are open (TB.6, TB.7; each refereed once).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(end of §3b)",
+  "new": "EX.15 paragraph added",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EX/Q-CT.md",
+  "line": 5,
+  "old": "`EX/BRIEF-3.md`",
+  "new": "brief 3 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q11.md",
+  "line": 234,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P1T-EVEN.md",
+  "line": 194,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ }
+]

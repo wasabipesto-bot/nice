@@ -164,17 +164,17 @@ theorem mid_floor {m N3 kn : ℕ} (hm : 1 ≤ m) {H R X PL : ℤ}
 /-- `Fmid k / m = R / m³` with `R = Σ_{f>v} Y_f·(1 + m·t + m²·C(t, 2))`, `t = f − k − 1` -/
 theorem mid_real {m a c u v kn : ℕ} (hm : 1 ≤ m) :
     Fmid m a c u v (kn : ℤ) / m =
-      (((∑ f ∈ (Finset.range (3 * (u + v) + 1)).filter (fun f => v < f), cubeCoef a c u v f *
-        (1 + (m : ℤ) * ((f : ℤ) - (kn + 1)) + (m : ℤ) ^ 2 * (((f : ℤ) - (kn + 1)) * ((f : ℤ) - (kn + 1) - 1) / 2)) :
-          ℤ) : ℝ) / ((m ^ 3 : ℕ) : ℝ) := by
+      (Int.cast (∑ f ∈ (Finset.range (3 * (u + v) + 1)).filter (fun f => v < f), (cubeCoef a c u v f *
+        (1 + (m : ℤ) * ((f : ℤ) - (kn + 1)) + (m : ℤ) ^ 2 * (((f : ℤ) - (kn + 1)) * ((f : ℤ) - (kn + 1) - 1) / 2)))) :
+          ℝ) / ((m ^ 3 : ℕ) : ℝ) := by
   set fs := (Finset.range (3 * (u + v) + 1)).filter (fun f => v < f) with hfs
   have hC : ∀ f : ℕ, ((((f : ℤ) - (kn + 1)) * ((f : ℤ) - (kn + 1) - 1) / 2 : ℤ) : ℝ) =
       ((f : ℝ) - ((kn : ℤ) : ℝ) - 1) * ((f : ℝ) - ((kn : ℤ) : ℝ) - 2) / 2 := by
     intro f
     rw [Int.cast_div (Int.even_mul_pred_self _).two_dvd (by norm_num)]
     push_cast; ring
-  have hRr : ((∑ f ∈ fs, cubeCoef a c u v f * (1 + (m : ℤ) * ((f : ℤ) - (kn + 1)) +
-      (m : ℤ) ^ 2 * (((f : ℤ) - (kn + 1)) * ((f : ℤ) - (kn + 1) - 1) / 2)) : ℤ) : ℝ) =
+  have hRr : (Int.cast (∑ f ∈ fs, (cubeCoef a c u v f * (1 + (m : ℤ) * ((f : ℤ) - (kn + 1)) +
+      (m : ℤ) ^ 2 * (((f : ℤ) - (kn + 1)) * ((f : ℤ) - (kn + 1) - 1) / 2)))) : ℝ) =
       ∑ f ∈ fs, (cubeCoef a c u v f : ℝ) + (m : ℝ) * ∑ f ∈ fs, (f : ℝ) * (cubeCoef a c u v f : ℝ) -
         (m : ℝ) * (((kn : ℤ) : ℝ) + 1) * ∑ f ∈ fs, (cubeCoef a c u v f : ℝ) +
         (m : ℝ) ^ 2 * ∑ f ∈ fs, (cubeCoef a c u v f : ℝ) *

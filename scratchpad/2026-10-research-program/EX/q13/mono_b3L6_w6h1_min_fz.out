@@ -1,0 +1,12 @@
+restart 0: sweeps=4 avgB=-0.071331 avgDsh=-0.008535 diff=-0.062795
+restart 1: sweeps=2 avgB=-0.058985 avgDsh=-0.015394 diff=-0.043591
+restart 2: sweeps=4 avgB=-0.046639 avgDsh=+0.030026 diff=-0.076665
+BEST b=3 L=6 D=1 block=[8,9) H=3 sense=-1 freeze=1
+  exact avgB   = -34/729  = -0.0466392318
+  exact avgDsh = 197/6561  = +0.0300259107
+  exact diff   = -503/6561  = -0.0766651425
+  avgDB (Q11 block translate, float) = +0.0182898948; avgB - avgDB = -0.0649291267
+  Qnorm(f)=0.528730  E_t Qnorm(f_t)=0.562804  Qnorm(E_t f_t)=0.045378  (convexity: last <= middle)
+  block functions phi at cube positions [8]: [[1, 1, -1]]
+  phi = [[-1, -1, 1], [-1, -1, -1], [1, 1, -1], [-1, 1, -1], [1, 1, 1], [1, -1, 1], [1, 1, -1], [-1, 1, 1], [1, -1, -1], [-1, 1, -1], [1, 1, 1], [1, 1, -1], [-1, -1, 1], [-1, -1, -1]]
+  psi = [[1, 1, 1], [-1, -1, -1], [1, 1, 1], [1, -1, -1], [1, 1, 1], [-1, -1, -1], [-1, -1, -1], [1, 1, -1]]

@@ -1,0 +1,26 @@
+# ctx b=3 L=7 D=1 mode=pairs seed=1 mu=3 Wc=15 Ws=8 elems=11328 pairs=8 UNIMOD=1 DFREQ=10 LR=0.05 NULLKIND=1
+pairs b=3 L=7 D=1 |Delta|=1.331988e-01 avgB=1.3316e-01 avgD=3.9272e-05 |Dsamp|=1.3320e-01 |Dcarry|=3.9059e-06 maxpt=1.7739e-01 elems=11328 pairs=8
+share of |Delta| (projection on its phase) by kappa: k=0 0.6771 (mass 0.6141)  k=1 0.3229 (mass 0.3603)
+by n mod b: 0:0.343(0.325) 1:0.349(0.325) 2:0.309(0.324)
+by top digit of n: 1:0.562(0.488) 2:0.438(0.487)
+pair r=1 s=-2 w=0.1111 |B-D|=9.27788e-02 proj=7.68173e-02
+pair r=1 s=-1 w=0.2222 |B-D|=1.77391e-01 proj=2.95875e-01
+pair r=1 s=1 w=0.2222 |B-D|=1.77391e-01 proj=2.95875e-01
+pair r=1 s=2 w=0.1111 |B-D|=9.27788e-02 proj=7.68173e-02
+pair r=2 s=-2 w=0.0556 |B-D|=6.68691e-02 proj=2.68964e-02
+pair r=2 s=-1 w=0.1111 |B-D|=1.22107e-01 proj=1.00412e-01
+pair r=2 s=1 w=0.1111 |B-D|=1.22107e-01 proj=1.00412e-01
+pair r=2 s=2 w=0.0556 |B-D|=6.68691e-02 proj=2.68964e-02
+# ctx b=3 L=8 D=1 mode=pairs seed=1 mu=4 Wc=16 Ws=8 elems=34008 pairs=8 UNIMOD=1 DFREQ=10 LR=0.05 NULLKIND=1
+pairs b=3 L=8 D=1 |Delta|=7.689737e-02 avgB=7.6907e-02 avgD=9.7630e-06 |Dsamp|=7.6898e-02 |Dcarry|=7.9555e-07 maxpt=1.0331e-01 elems=34008 pairs=8
+share of |Delta| (projection on its phase) by kappa: k=0 0.5600 (mass 0.5418)  k=1 0.4400 (mass 0.4332)
+by n mod b: 0:0.270(0.325) 1:0.389(0.325) 2:0.341(0.325)
+by top digit of n: 1:0.491(0.488) 2:0.509(0.487)
+pair r=1 s=-2 w=0.1111 |B-D|=6.09768e-02 proj=8.77949e-02
+pair r=1 s=-1 w=0.2222 |B-D|=1.03307e-01 proj=2.97557e-01
+pair r=1 s=1 w=0.2222 |B-D|=1.03307e-01 proj=2.97557e-01
+pair r=1 s=2 w=0.1111 |B-D|=6.09768e-02 proj=8.77949e-02
+pair r=2 s=-2 w=0.0556 |B-D|=4.37909e-02 proj=3.04403e-02
+pair r=2 s=-1 w=0.1111 |B-D|=5.87280e-02 proj=8.42073e-02
+pair r=2 s=1 w=0.1111 |B-D|=5.87280e-02 proj=8.42073e-02
+pair r=2 s=2 w=0.0556 |B-D|=4.37909e-02 proj=3.04403e-02

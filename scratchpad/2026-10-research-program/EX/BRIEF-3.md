@@ -96,3 +96,43 @@ statement the data still allow); or, if nothing is found, a table that says so w
 One message: the main statement in full with its label; what is proved, computed, judged; what was not checked;
 the open statement you consider narrowest; any slip against the rules; whether anything of yours still runs and
 where.
+
+## Assignment Q13 (a second prover; added 2026-12-23 19:01 UTC): use the identity of the four corners
+
+Read, after the files named at the top: `EX/Q-CT.md` (the report of Q11, refereed once, repairs applied; its §8
+states the open statement (Δ-H1_K) with all quantifiers and its flatness-free core (CT^B_K); its §6 has the
+obstructions N1 to N5) and `EX/REFEREE-Q11.md`. Write `EX/Q-CORNERS.md`; working files in `EX/q13/`.
+
+What Q11 established (refereed): H1 follows from (Δ-H1_K); every route tried stops at (CT^B_K) or something
+stronger; (CT) FAILS when the four corners carry independent functions in the sense that its four-function version
+implies an f_J-weighted single-copy bound along cubes of the open O1/O2 type; it fails for non-product window
+functions and for an arbitrary bounded weight in place of the square digits. Q11's judgement, not a theorem: a
+proof must use that the four corners carry THE SAME function (𝔉, 𝔉̄, 𝔉̄, 𝔉 and 𝔊 likewise), and no tool in the
+record does.
+
+Your assignment is exactly that point. The twice-differenced average with Fejér weights w_r w_s is a
+non-negative-definite form in f(n) = 𝔊(⌊n²/b^μ⌋ mod M₂)·𝔉(⌊n³/b^μ⌋ mod M₃) (two van der Corput steps: it is a
+weighted box-norm of f in the directions 1 and b^μ, up to the truncation to J(r,s)). Routes to try, each to a
+proof or to a precise stopping point:
+1. **Positivity.** Write the left side of (Δ-H1_K) exactly as a sum of squares (or as ⟨f, T f⟩ with T positive)
+   and say what the truncation to J(r,s) costs. Does positivity give monotonicity under the resampling of the
+   block B (a conditional expectation in the base digits): is the resampled form dominated by, or does it
+   dominate, the true one, up to the precision e^(−4Kb)/(1024b⁴)? One inequality direction may be all that
+   (Δ-H1_K) needs (it asks for an upper bound of a non-negative quantity): find out which direction the chain
+   really uses, and whether that direction is the easy one.
+2. **Cauchy–Schwarz for the form.** With f = Pf + (f − Pf), P the resampling of block B, the form splits into
+   16 terms; which of them are controlled by Theorem D / Lemma D′ (terms with at least one Pf corner?), and what
+   remains (the form at f − Pf at all four corners?). Is the remaining term small for a reason that uses the flat
+   block (the flat block makes Pf small in which norm)?
+3. **What the obstructions allow.** N4 (arbitrary bounded square weight) and N5 (independent corners) must fail
+   for your argument: for each step say which obstruction it escapes and why (same function at the corners;
+   the weight being a digit product of the SAME n).
+4. If a proof of (Δ-H1_K) or of (CT^B_K) comes out: write it in full for a line-by-line referee, with the table
+   "used / proved here / taken from where". If not: the sharpest true statement with proof, and the exact point
+   where positivity stops helping (a counterexample to the monotonicity you hoped for, computed exactly at
+   b = 3 or 5 with a program of your own, is a good result).
+*Kill criterion:* positivity gives no inequality in the needed direction (shown by an explicit small example) and
+the 16-term splitting leaves a term that is (CT^B_K) again: then the dead-end paragraph, with the example.
+The rules and the hand-back form of this brief apply (directories `~/claude/ex-q13/` on the M4, `~/research/ex-q13/`
+and hold file `~/research/keep-up.ex-q13` on eventeo). Q12's files (`EX/Q-CT-ADVERSARY.md`, `EX/q12/`) may be read
+when they exist: unrefereed hints.

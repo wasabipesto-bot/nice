@@ -87,3 +87,30 @@ distance from constants, characters and quadratic phases, and where in the windo
 - Also added after the first run (no effect on any statistic): mode `pairs` (per-pair B − D and the share of Δ by
   the carry bit κ, by n mod b and by the leading digit of n), for the structure section. The M4 and eventeo copies
   of `ctx.c` used for the first batches lack modes `pairs` and `NULLKIND`; all other code is identical.
+- **18:40–18:53 UTC, the indicator class of §3 (2) widened; nothing removed.** Reason: in the first cells the
+  bottom-position cylinder (one prescribed digit at window position 0) beat the unimodular gradient adversary at
+  b = 3, L = 8, because a unimodular optimiser cannot reach values with zeros, and the cylinder's own null value was
+  10–80 times smaller. Added: mode `cylscan` (all digit patterns on the bottom k and top k window positions,
+  k ≤ K, each on the real data and on null 2), mode `setscan` (indicators of every digit set at window positions 0, 1
+  and the top one; sets of size ≤ 2 at positions 0, 1 only for b = 7; not run for b ≥ 9), and the disk-valued
+  adversary (UNIMOD=0) started from the best cylinder. Batches `batch4.sh` (M4 and eventeo). The refutation and
+  "structural discrepancy" criteria of §7 are unchanged and apply to these families too, against null 2.
+- **18:51 UTC: eventeo's first batch stopped** by its recorded PIDs after the real adversary of b = 7, L = 4 (its
+  null-1 run and ablation were cut, to free the machine for null 2 and the scans; eventeo is shared with Lean builds
+  and runs my process about 5 times slower than the M4). The cells b = 9, 11 and b = 5, L = 7 of §4 move to
+  `batch4.sh` with fewer restarts (b = 11 and b = 5, L = 7 only if time allows).
+- **18:56 UTC: the M4's first batch stopped** by its recorded PIDs during the null-1 run of b = 3, L = 6, D = 2 (that
+  null-1 run and the ablation of that cell were cut). The remaining cells run in `batch4.sh` (tag m4b): b = 3,
+  L = 10 (2 restarts × 250), L = 11 (1 × 200), b = 5, L = 6 (1 × 200), b = 3, D = 2, L = 7 (1 × 200), and null 2 plus
+  the scans for every earlier cell with that cell's own settings. b = 3, D = 2, L = 8 is dropped (its window top lies
+  in the leading digits of n³, so it would measure the same edge effect as L ≤ 7).
+- **19:15 UTC, plan for the rest (cost).** Null 2 is not run again for the cells b = 3, L = 5 … 9, b = 5, L = 4, 5
+  and b = 3, D = 2, L = 5, 6 (their null-1 runs exist; where both nulls ran, b = 3 at L = 5 and the floor fit at
+  L = 10, they agree within 5 %). For those cells `batch5.sh` mode `scan` runs only the cylinder scan, the set scan,
+  the disk adversary from the best cylinder and `pairs`. b = 9, L = 4 moves from eventeo to the M4 (about five times
+  faster there); eventeo keeps b = 7, L = 4 and L = 5.
+- **19:16 UTC, correction.** With NR = 1 the adversary runs only restart 0, which starts from the mean-field family:
+  the cells run so far with NR = 1 (b = 3, L = 11, real and null 2) therefore have no random-start (generic) search;
+  their generic floor is given by the fit of §4 of the report, not measured. All later cells use NR = 2 (mean field +
+  one random start): eventeo's batch ev4 was stopped at 19:16 by its shell PIDs 38356, 38357 (its last run, the disk
+  adversary of b = 7, L = 4, left to finish), and b = 7, L = 5 runs in `batch5.sh` (tag ev5) with NR = 2, IT = 100.

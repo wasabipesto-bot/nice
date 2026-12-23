@@ -5,3 +5,8 @@
 11 precision e^(-4Kb) b^-10/2 = 8.70e-60  D_min=(4K+1)b/ln b=51.0  L=ceil(b/5)= 3
 ln b needed for D <= L/1e4 with D >= (4K+1)b/ln b: 556000.0
 ln b where b^(-mu/3) = e^(-4Kb) asymptotically: 207.39999999999998
+3 D=1: 3.1e-06 D=2: 1.1e-06
+5 D=1: 1.2e-08 D=2: 2.7e-09
+7 D=1: 3.0e-10 D=2: 5.1e-11
+9 D=1: 1.9e-11 D=2: 2.6e-12
+11 D=1: 2.2e-12 D=2: 2.5e-13

@@ -413,4 +413,383 @@ theorem tl_c257 {K : ℝ} (hK : 0 ≤ K) : K / 16 / Real.sqrt 4065 ≤ K * (257 
 
 end Blocks
 
+/-! ## One table: the five bounds against the checker's rationals -/
+
+section Table
+
+/-- `π⁻²·(hd/hn) ≤ Kt`, the envelope constant of a table in the checker's rational form -/
+noncomputable def Kt (t : Tab69) : ℝ :=
+  ((piDen * piDen : ℕ) : ℝ) / ((piLoN * piLoN : ℕ) : ℝ) * ((t.hd : ℝ) / t.hn)
+
+theorem tl_inv_pi_sq : 1 / π ^ 2 ≤ ((piDen * piDen : ℕ) : ℝ) / ((piLoN * piLoN : ℕ) : ℝ) := by
+  have hp := pi_lo
+  have hpd : (0 : ℝ) < (piDen : ℕ) := by norm_num [piDen]
+  have hpl : (0 : ℝ) < (piLoN : ℕ) := by norm_num [piLoN]
+  have e : ((piDen * piDen : ℕ) : ℝ) / ((piLoN * piLoN : ℕ) : ℝ) = 1 / (((piLoN : ℕ) : ℝ) / (piDen : ℕ)) ^ 2 := by
+    push_cast; field_simp
+  rw [e]
+  apply one_div_le_one_div_of_le (by positivity)
+  have h0 : 0 ≤ ((piLoN : ℕ) : ℝ) / (piDen : ℕ) := by positivity
+  nlinarith
+
+theorem tl_Kt_env (t : Tab69) (hhn : 0 < t.hn) (hhd : 0 < t.hd) {n : ℤ} (hn : n ≠ 0) :
+    |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) n| ≤ Kt t / ((n.natAbs : ℕ) : ℝ) ^ 2 := by
+  have hh : (0 : ℝ) < (t.hn : ℝ) / t.hd := by
+    have : (0 : ℝ) < t.hn := by exact_mod_cast hhn
+    have : (0 : ℝ) < t.hd := by exact_mod_cast hhd
+    positivity
+  have h1 := tl_env (w := (t.wn : ℝ) / t.wd) hh hn
+  have hk : (0 : ℝ) < ((n.natAbs : ℕ) : ℝ) ^ 2 := by
+    have : (1 : ℝ) ≤ ((n.natAbs : ℕ) : ℝ) := by exact_mod_cast Int.natAbs_pos.mpr hn
+    positivity
+  have h2 : 1 / (π ^ 2 * ((t.hn : ℝ) / t.hd)) ≤ Kt t := by
+    unfold Kt
+    have e : 1 / (π ^ 2 * ((t.hn : ℝ) / t.hd)) = 1 / π ^ 2 * ((t.hd : ℝ) / t.hn) := by
+      have : (0 : ℝ) < t.hn := by exact_mod_cast hhn
+      have : (0 : ℝ) < t.hd := by exact_mod_cast hhd
+      field_simp
+    rw [e]
+    apply mul_le_mul_of_nonneg_right tl_inv_pi_sq (by positivity)
+  calc _ ≤ _ := h1
+    _ ≤ Kt t * (1 / ((n.natAbs : ℕ) : ℝ) ^ 2) := mul_le_mul_of_nonneg_right h2 (by positivity)
+    _ = _ := by ring
+
+theorem tl_Kt_nonneg (t : Tab69) : 0 ≤ Kt t := by unfold Kt; positivity
+
+/-- list sums as `range` sums of `l[i]!` -/
+theorem tl_sum_getElem! (l : List ℕ) : (l.sum : ℝ) = ∑ i ∈ range l.length, (l[i]! : ℝ) := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    rw [List.sum_cons, List.length_cons, Finset.sum_range_succ', Nat.cast_add, ih]
+    simp [add_comm]
+
+theorem tl_qv_cast (a : NQ) : ((qv a : ℚ) : ℝ) = (a.1 : ℝ) / (a.2 : ℝ) := by
+  unfold qv; push_cast; ring
+
+variable {sq : List ℕ} {t : Tab69}
+
+theorem tab_mass (f : TailTab sq t) (hhn : 0 < t.hn) (hhd : 0 < t.hd) :
+    ∑' n : ℤ, (if n = 0 then 0 else |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) n|) ≤
+      ((qv (massU t) : ℚ) : ℝ) := by
+  have h := tl_mass (c := fun n => |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) n|) (tl_Kt_nonneg t)
+    (fun n => abs_nonneg _) (fun n => tl_coef_natAbs _ _ n) (fun n hn => tl_Kt_env t hhn hhd hn) (tl_sum1 f)
+  refine h.trans (le_of_eq ?_)
+  have hn' : (t.hn : ℝ) ≠ 0 := by exact_mod_cast hhn.ne'
+  have hd' : (t.hd : ℝ) ≠ 0 := by exact_mod_cast hhd.ne'
+  have hD : ((D : ℕ) : ℝ) ≠ 0 := tl_Dpos.ne'
+  have hpl : ((piLoN : ℕ) : ℝ) ≠ 0 := by norm_num [piLoN]
+  rw [tl_qv_cast]
+  simp only [massU, ipi2, qadd, qmul, Kt, eM, eA]
+  push_cast
+  field_simp
+  try ring
+
+theorem tab_mom (f : TailTab sq t) (hsq : sqOK sq = true) (hhn : 0 < t.hn) (hhd : 0 < t.hd) :
+    ∑' n : ℤ, (if n = 0 then 0 else Real.sqrt |(n : ℝ)| * |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) n|) ≤
+      ((qv (momU t) : ℚ) : ℝ) := by
+  have h := tl_mom (c := fun n => |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) n|) (tl_Kt_nonneg t)
+    (fun n => abs_nonneg _) (fun n => tl_coef_natAbs _ _ n) (fun n hn => tl_Kt_env t hhn hhd hn) (tl_sumq f hsq)
+  refine h.trans (le_of_eq ?_)
+  have hn' : (t.hn : ℝ) ≠ 0 := by exact_mod_cast hhn.ne'
+  have hd' : (t.hd : ℝ) ≠ 0 := by exact_mod_cast hhd.ne'
+  have hD : ((D : ℕ) : ℝ) ≠ 0 := tl_Dpos.ne'
+  have hpl : ((piLoN : ℕ) : ℝ) ≠ 0 := by norm_num [piLoN]
+  rw [tl_qv_cast]
+  simp only [momU, ipi2, qadd, qmul, Kt, eM, eA]
+  push_cast
+  field_simp
+  try ring
+
+theorem tab_up (f : TailTab sq t) (hhn : 0 < t.hn) (hhd : 0 < t.hd) :
+    2 * ∑' j : ℕ, |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) ((32 : ℤ) + 1 + (j : ℤ))| ≤
+      ((qv (upU t) : ℚ) : ℝ) := by
+  have h := tl_up (c := fun n => |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) n|) (tl_Kt_nonneg t)
+    (fun n => abs_nonneg _) (fun n hn => tl_Kt_env t hhn hhd hn) (tl_sum33 f)
+  refine (mul_le_mul_of_nonneg_left h (by norm_num)).trans (le_of_eq ?_)
+  have hn' : (t.hn : ℝ) ≠ 0 := by exact_mod_cast hhn.ne'
+  have hd' : (t.hd : ℝ) ≠ 0 := by exact_mod_cast hhd.ne'
+  have hD : ((D : ℕ) : ℝ) ≠ 0 := tl_Dpos.ne'
+  have hpl : ((piLoN : ℕ) : ℝ) ≠ 0 := by norm_num [piLoN]
+  rw [tl_qv_cast]
+  simp only [upU, ipi2, qadd, qmul, Kt, eM, eA]
+  push_cast
+  field_simp
+  try ring
+
+/-- the table point of block `b`, offset `i` -/
+theorem tl_block_pt (f : TailTab sq t) (b : ℕ) (hb : b < 127) (j : ℤ) (h1 : 33 + 32 * (b : ℤ) ≤ j)
+    (h2 : j ≤ 64 + 32 * (b : ℤ)) :
+    ∃ i : ℕ, i < 32 ∧ j = ((1 + (32 + 32 * b + i) : ℕ) : ℤ) ∧ 32 + 32 * b + i < t.xs.length := by
+  refine ⟨(j - 33 - 32 * b).toNat, by omega, by push_cast; omega, by rw [f.len]; omega⟩
+
+theorem tab_bm (f : TailTab sq t) (hhn : 0 < t.hn) (hhd : 0 < t.hd) :
+    blockMaxSum (fun j => |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) j|) I₀ ≤ ((qv (bmU t) : ℚ) : ℝ) := by
+  have hK := tl_Kt_nonneg t
+  have h := tl_blockMax (fun j => |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) j|) (fun j => abs_nonneg _)
+    (fun b => ((t.bm[b]! : ℕ) : ℝ) / (D : ℕ))
+    (fun b hb j h1 h2 => by
+      obtain ⟨i, hi, rfl, hidx⟩ := tl_block_pt f b hb j h1 h2
+      have hc := f.col (32 + 32 * b + i) hidx
+      have hbm := f.bm b i hb hi
+      rw [getElem!_pos t.xs _ hidx] at hbm
+      refine hc.trans (div_le_div_of_nonneg_right (by exact_mod_cast hbm) tl_Dpos.le))
+    (fun b => Kt t / ((33 : ℝ) + 32 * b) ^ 2) (fun b => by positivity)
+    (fun b hb j h1 h2 => by
+      have hj0 : j ≠ 0 := by omega
+      have he := tl_Kt_env t hhn hhd hj0
+      refine he.trans ?_
+      apply div_le_div_of_nonneg_left hK (by positivity)
+      have : (33 : ℝ) + 32 * b ≤ ((j.natAbs : ℕ) : ℝ) := by
+        rw [Nat.cast_natAbs, Int.cast_abs, abs_of_pos (by exact_mod_cast (by omega : (0 : ℤ) < j))]
+        exact_mod_cast h1
+      have h0 : (0 : ℝ) ≤ (33 : ℝ) + 32 * b := by positivity
+      nlinarith)
+    (fun s => (tl_tele_blk2 hK s))
+  refine h.trans ?_
+  have hs : ∑ b ∈ range 127, ((t.bm[b]! : ℕ) : ℝ) / (D : ℕ) = (t.sbm : ℝ) / (D : ℕ) := by
+    rw [← Finset.sum_div, f.sbm, tl_sum_getElem!, f.bmlen]
+  have hn' : (t.hn : ℝ) ≠ 0 := by exact_mod_cast hhn.ne'
+  have hd' : (t.hd : ℝ) ≠ 0 := by exact_mod_cast hhd.ne'
+  have hD : ((D : ℕ) : ℝ) ≠ 0 := tl_Dpos.ne'
+  have hpl : ((piLoN : ℕ) : ℝ) ≠ 0 := by norm_num [piLoN]
+  have hv : ((qv (bmU t) : ℚ) : ℝ) = (t.sbm : ℝ) / (D : ℕ) + Kt t * (129 / 4096 ^ 2) := by
+    rw [tl_qv_cast]
+    simp only [bmU, ipi2, qadd, qmul, Kt, eM, eA]
+    push_cast
+    field_simp
+    try ring
+  rw [hv]
+  linarith [tl_c129 hK]
+
+theorem tab_bms (f : TailTab sq t) (hsq : sqOK sq = true) (hhn : 0 < t.hn) (hhd : 0 < t.hd) :
+    blockMaxSum (fun j => Real.sqrt |(j : ℝ)| * |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) j|) I₀ ≤
+      ((qv (bmsU t) : ℚ) : ℝ) := by
+  unfold sqOK at hsq
+  simp only [Bool.and_eq_true, Nat.beq_eq] at hsq
+  obtain ⟨hl, hsqa⟩ := hsq
+  rw [lenN_eq] at hl
+  have hK := tl_Kt_nonneg t
+  have hDp := tl_Dpos
+  have h := tl_blockMax (fun j => Real.sqrt |(j : ℝ)| * |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) j|)
+    (fun j => by positivity)
+    (fun b => ((t.bms[b]! : ℕ) : ℝ) / ((D : ℕ) * (D : ℕ)))
+    (fun b hb j h1 h2 => by
+      obtain ⟨i, hi, rfl, hidx⟩ := tl_block_pt f b hb j h1 h2
+      have hc := f.col (32 + 32 * b + i) hidx
+      have hidq : 32 + 32 * b + i < sq.length := by rw [hl]; rw [f.len] at hidx; exact hidx
+      have hsj := sqOKAux_sound sq 1 hsqa (32 + 32 * b + i) hidq
+      have hbms := f.bms b i hb hi
+      rw [getElem!_pos t.xs _ hidx, getElem!_pos sq _ hidq] at hbms
+      have habs : |(((1 + (32 + 32 * b + i) : ℕ) : ℤ) : ℝ)| = ((1 + (32 + 32 * b + i) : ℕ) : ℝ) := by
+        rw [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _)]
+      rw [habs]
+      calc Real.sqrt ((1 + (32 + 32 * b + i) : ℕ) : ℝ) *
+            |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) (((1 + (32 + 32 * b + i) : ℕ) : ℤ))|
+          ≤ ((sq[32 + 32 * b + i] : ℕ) : ℝ) / (D : ℕ) * (((t.xs[32 + 32 * b + i]) : ℕ) / (D : ℕ)) :=
+            mul_le_mul hsj hc (abs_nonneg _) (by positivity)
+        _ = ((t.xs[32 + 32 * b + i] * sq[32 + 32 * b + i] : ℕ) : ℝ) / ((D : ℕ) * (D : ℕ)) := by
+            push_cast; field_simp
+        _ ≤ _ := div_le_div_of_nonneg_right (by exact_mod_cast hbms) (by positivity))
+    (fun b => Kt t / (((33 : ℝ) + 32 * b) * Real.sqrt ((33 : ℝ) + 32 * b))) (fun b => by positivity)
+    (fun b hb j h1 h2 => by
+      have hj0 : j ≠ 0 := by omega
+      have he := tl_Kt_env t hhn hhd hj0
+      have hjpos : (0 : ℤ) < j := by omega
+      have habs : |(j : ℝ)| = ((j.natAbs : ℕ) : ℝ) := by rw [Nat.cast_natAbs, Int.cast_abs]
+      rw [habs]
+      set y : ℝ := ((j.natAbs : ℕ) : ℝ) with hy
+      have hy33 : (33 : ℝ) + 32 * b ≤ y := by
+        rw [hy, Nat.cast_natAbs, Int.cast_abs, abs_of_pos (by exact_mod_cast hjpos)]
+        exact_mod_cast h1
+      have hb0 : (0 : ℝ) < (33 : ℝ) + 32 * b := by positivity
+      have hy0 : 0 < y := by linarith
+      have hsy : 0 < Real.sqrt y := Real.sqrt_pos.mpr hy0
+      have hss : Real.sqrt y * Real.sqrt y = y := Real.mul_self_sqrt hy0.le
+      calc Real.sqrt y * |coef ((t.wn : ℝ) / t.wd) ((t.hn : ℝ) / t.hd) j|
+          ≤ Real.sqrt y * (Kt t / y ^ 2) := mul_le_mul_of_nonneg_left he hsy.le
+        _ = Kt t / (y * Real.sqrt y) := by
+            have hy2 : y ^ 2 = y * Real.sqrt y * Real.sqrt y := by rw [mul_assoc, hss]; ring
+            rw [hy2]; field_simp
+        _ ≤ Kt t / (((33 : ℝ) + 32 * b) * Real.sqrt ((33 : ℝ) + 32 * b)) := by
+            apply div_le_div_of_nonneg_left hK (by positivity)
+            exact mul_le_mul hy33 (Real.sqrt_le_sqrt hy33) (Real.sqrt_nonneg _) hy0.le)
+    (fun s => (tl_tele_blk32 hK s))
+  refine h.trans ?_
+  have hs : ∑ b ∈ range 127, ((t.bms[b]! : ℕ) : ℝ) / ((D : ℕ) * (D : ℕ)) = (t.sbms : ℝ) / ((D : ℕ) * (D : ℕ)) := by
+    rw [← Finset.sum_div, f.sbms, tl_sum_getElem!, f.bmslen]
+  have hn' : (t.hn : ℝ) ≠ 0 := by exact_mod_cast hhn.ne'
+  have hd' : (t.hd : ℝ) ≠ 0 := by exact_mod_cast hhd.ne'
+  have hD : ((D : ℕ) : ℝ) ≠ 0 := tl_Dpos.ne'
+  have hpl : ((piLoN : ℕ) : ℝ) ≠ 0 := by norm_num [piLoN]
+  have hv : ((qv (bmsU t) : ℚ) : ℝ) = (t.sbms : ℝ) / ((D : ℕ) * (D : ℕ)) + Kt t * (257 / (64 * 4096)) := by
+    rw [tl_qv_cast]
+    simp only [bmsU, ipi2, qadd, qmul, Kt, eM, eA]
+    push_cast
+    field_simp
+    try ring
+  rw [hv, hs]
+  linarith [tl_c257 hK]
+
+end Table
+
+/-! ## Assembly -/
+
+section Assembly
+
+theorem tl_final {a1 A1 v3 V3 bx BX sbx SBX ux UX by' BY sby SBY uy UY mx MX nx NX my MY ny NY T : ℝ}
+    (ha0 : 0 ≤ a1) (ha : a1 ≤ A1) (hv0 : 0 ≤ v3) (hv : v3 ≤ V3)
+    (hbx0 : 0 ≤ bx) (hbx : bx ≤ BX) (hsbx0 : 0 ≤ sbx) (hsbx : sbx ≤ SBX) (hux0 : 0 ≤ ux) (hux : ux ≤ UX)
+    (hby0 : 0 ≤ by') (hby : by' ≤ BY) (hsby0 : 0 ≤ sby) (hsby : sby ≤ SBY) (huy0 : 0 ≤ uy) (huy : uy ≤ UY)
+    (hmx0 : 0 ≤ mx) (hmx : mx ≤ MX) (hnx0 : 0 ≤ nx) (hnx : nx ≤ NX)
+    (hmy0 : 0 ≤ my) (hmy : my ≤ MY) (hny0 : 0 ≤ ny) (hny : ny ≤ NY)
+    (hT : 2 * A1 * (2 * BX * MY + 2 * SBX * NY) + V3 * UX * NY + (2 * A1 * (2 * BY * MX + 2 * SBY * NX) + V3 * UY * NX) ≤ T) :
+    (2 * a1 * (2 * bx * my + 2 * sbx * ny) + v3 * ux * ny) + (2 * a1 * (2 * by' * mx + 2 * sby * nx) + v3 * uy * nx) ≤ T := by
+  have p1 : bx * my ≤ BX * MY := mul_le_mul hbx hmy hmy0 (hbx0.trans hbx)
+  have p2 : sbx * ny ≤ SBX * NY := mul_le_mul hsbx hny hny0 (hsbx0.trans hsbx)
+  have p3 : by' * mx ≤ BY * MX := mul_le_mul hby hmx hmx0 (hby0.trans hby)
+  have p4 : sby * nx ≤ SBY * NX := mul_le_mul hsby hnx hnx0 (hsby0.trans hsby)
+  have q1 : 2 * a1 * (2 * bx * my + 2 * sbx * ny) ≤ 2 * A1 * (2 * BX * MY + 2 * SBX * NY) :=
+    mul_le_mul (by linarith) (by linarith) (by positivity) (by linarith)
+  have q2 : 2 * a1 * (2 * by' * mx + 2 * sby * nx) ≤ 2 * A1 * (2 * BY * MX + 2 * SBY * NX) :=
+    mul_le_mul (by linarith) (by linarith) (by positivity) (by linarith)
+  have q3 : v3 * ux * ny ≤ V3 * UX * NY :=
+    mul_le_mul (mul_le_mul hv hux hux0 (hv0.trans hv)) hny hny0 (mul_nonneg (hv0.trans hv) (hux0.trans hux))
+  have q4 : v3 * uy * nx ≤ V3 * UY * NX :=
+    mul_le_mul (mul_le_mul hv huy huy0 (hv0.trans hv)) hnx hnx0 (mul_nonneg (hv0.trans hv) (huy0.trans huy))
+  linarith
+
+theorem tl_snd (t : Tab69) (hhn : 0 < t.hn) :
+    0 < (massU t).2 ∧ 0 < (momU t).2 ∧ 0 < (bmU t).2 ∧ 0 < (bmsU t).2 ∧ 0 < (upU t).2 := by
+  have hD : 0 < D := by norm_num [D]
+  have hp : 0 < piLoN := by norm_num [piLoN]
+  simp only [massU, momU, bmU, bmsU, upU, qadd, qmul, ipi2, eM, eA]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> positivity
+
+/-- **The tail conjunct, for any `Z₀`** (the scale enters only through `Z₀`). -/
+theorem tail_core (sq : List ℕ) (r : Row69) (tx ty : Tab69) (fx : TailTab sq tx) (fy : TailTab sq ty)
+    (hsq : sqOK sq = true) (hm : tabsMatch tx ty r = true)
+    (hwd : 0 < r.wd) (hhd : 0 < r.hd) (hhn : 0 < r.hn) (hpd : 0 < r.pd) (hcd : 0 < r.cd) (hcn : 0 < r.cn)
+    (Z₀ : ℕ) (hZ0 : 0 < Z₀)
+    (hA1 : (Z₀ : ℝ) ^ (-(1 / 4 : ℝ)) ≤ (r.A1 : ℝ) / (D : ℕ))
+    (hV3 : ((32 : ℝ) ^ 3 / (4 * (Z₀ : ℝ) ^ 2)) ^ (1 / 6 : ℝ) ≤ (r.V3 : ℝ) / (D : ℕ))
+    (ht : qle (tailU tx ty r) (r.tailUb, D) = true) :
+    ∀ {Z : ℕ} {R : ℤ}, Z₀ ≤ Z → IsCoprime R (Z : ℤ) →
+      outEx (decP r) (Z₀ : ℝ) I₀ Z R ≤ ((((r.tailUb : ℚ) / Dq : ℚ)) : ℝ) := by
+  intro Z R hZ hR
+  unfold tabsMatch at hm
+  simp only [Bool.and_eq_true, Nat.beq_eq] at hm
+  obtain ⟨⟨⟨h1, h2⟩, h3, h4⟩, ⟨h5, h6⟩, h7, h8⟩ := hm
+  have hD := tl_Dpos
+  have hhR : (0 : ℝ) < (((decP r).h : ℚ) : ℝ) := by
+    simp only [decP]; push_cast
+    have : (0 : ℝ) < r.hn := by exact_mod_cast hhn
+    have : (0 : ℝ) < r.hd := by exact_mod_cast hhd
+    positivity
+  have hcR : (0 : ℝ) < (((decP r).c : ℚ) : ℝ) := by
+    simp only [decP]; push_cast
+    have : (0 : ℝ) < r.cn := by exact_mod_cast hcn
+    have : (0 : ℝ) < r.cd := by exact_mod_cast hcd
+    positivity
+  have hO := out_le (decP r) I₀ (by norm_num [I₀]) hZ hZ0 hR hhR hcR
+  refine le_trans hO ?_
+  have ew : (((decP r).w : ℚ) : ℝ) = (tx.wn : ℝ) / tx.wd := by simp only [decP]; push_cast; rw [h1, h2]
+  have eh : (((decP r).h : ℚ) : ℝ) = (tx.hn : ℝ) / tx.hd := by simp only [decP]; push_cast; rw [h3, h4]
+  have ep : (((decP r).p : ℚ) : ℝ) = (ty.wn : ℝ) / ty.wd := by simp only [decP]; push_cast; rw [h5, h6]
+  have ec : (((decP r).c : ℚ) : ℝ) = (ty.hn : ℝ) / ty.hd := by simp only [decP]; push_cast; rw [h7, h8]
+  have eIZ : ((I₀ : ℕ) : ℤ) = 32 := rfl
+  have eIR : ((I₀ : ℕ) : ℝ) = 32 := by norm_num [I₀]
+  dsimp only
+  simp only [ew, eh, ep, ec, eIZ, eIR]
+  have hxn : 0 < tx.hn := by rw [h3]; exact hhn
+  have hxd : 0 < tx.hd := by rw [h4]; exact hhd
+  have hyn : 0 < ty.hn := by rw [h7]; exact hcn
+  have hyd : 0 < ty.hd := by rw [h8]; exact hcd
+  obtain ⟨px1, px2, px3, px4, px5⟩ := tl_snd tx hxn
+  obtain ⟨py1, py2, py3, py4, py5⟩ := tl_snd ty hyn
+  -- the checker's value of the tail
+  have hDn : 0 < D := by norm_num [D]
+  have hval : ((qv (tailU tx ty r) : ℚ) : ℝ) =
+      2 * ((r.A1 : ℝ) / (D : ℕ)) * (2 * ((qv (bmU tx) : ℚ) : ℝ) * ((qv (momU ty) : ℚ) : ℝ) +
+        2 * ((qv (bmsU tx) : ℚ) : ℝ) * ((qv (massU ty) : ℚ) : ℝ)) +
+      ((r.V3 : ℝ) / (D : ℕ)) * ((qv (upU tx) : ℚ) : ℝ) * ((qv (massU ty) : ℚ) : ℝ) +
+      (2 * ((r.A1 : ℝ) / (D : ℕ)) * (2 * ((qv (bmU ty) : ℚ) : ℝ) * ((qv (momU tx) : ℚ) : ℝ) +
+        2 * ((qv (bmsU ty) : ℚ) : ℝ) * ((qv (massU tx) : ℚ) : ℝ)) +
+      ((r.V3 : ℝ) / (D : ℕ)) * ((qv (upU ty) : ℚ) : ℝ) * ((qv (massU tx) : ℚ) : ℝ)) := by
+    have o : 0 < ((2 : ℕ), (1 : ℕ)).2 := by norm_num
+    have dA : 0 < ((r.A1, D) : NQ).2 := hDn
+    have dV : 0 < ((r.V3, D) : NQ).2 := hDn
+    unfold tailU
+    simp only [forceQ_eq]
+    rw [qv_add (qadd_pos (qmul_pos (qmul_pos o dA) (qadd_pos (qmul_pos (qmul_pos o px3) py2)
+        (qmul_pos (qmul_pos o px4) py1))) (qmul_pos (qmul_pos dV px5) py1))
+      (qadd_pos (qmul_pos (qmul_pos o dA) (qadd_pos (qmul_pos (qmul_pos o py3) px2)
+        (qmul_pos (qmul_pos o py4) px1))) (qmul_pos (qmul_pos dV py5) px1))]
+    rw [qv_add (qmul_pos (qmul_pos o dA) (qadd_pos (qmul_pos (qmul_pos o px3) py2)
+        (qmul_pos (qmul_pos o px4) py1))) (qmul_pos (qmul_pos dV px5) py1)]
+    rw [qv_add (qmul_pos (qmul_pos o dA) (qadd_pos (qmul_pos (qmul_pos o py3) px2)
+        (qmul_pos (qmul_pos o py4) px1))) (qmul_pos (qmul_pos dV py5) px1)]
+    simp only [qv_mul]
+    rw [qv_add (qmul_pos (qmul_pos o px3) py2) (qmul_pos (qmul_pos o px4) py1)]
+    rw [qv_add (qmul_pos (qmul_pos o py3) px2) (qmul_pos (qmul_pos o py4) px1)]
+    simp only [qv_mul]
+    have q2 : qv ((2 : ℕ), (1 : ℕ)) = 2 := by unfold qv; norm_num
+    have qA : ((qv (r.A1, D) : ℚ) : ℝ) = (r.A1 : ℝ) / (D : ℕ) := by rw [tl_qv_cast]
+    have qV : ((qv (r.V3, D) : ℚ) : ℝ) = (r.V3 : ℝ) / (D : ℕ) := by rw [tl_qv_cast]
+    rw [q2]
+    push_cast
+    rw [qA, qV]
+  have hTle : ((qv (tailU tx ty r) : ℚ) : ℝ) ≤ ((((r.tailUb : ℚ) / Dq : ℚ)) : ℝ) := by
+    have hq := (qle_iff (by
+        have := qadd_snd (qadd (qmul (qmul (2, 1) (r.A1, D)) (qadd (qmul (qmul (2, 1) (bmU tx)) (momU ty))
+          (qmul (qmul (2, 1) (bmsU tx)) (massU ty)))) (qmul (qmul (r.V3, D) (upU tx)) (massU ty)))
+          (qadd (qmul (qmul (2, 1) (r.A1, D)) (qadd (qmul (qmul (2, 1) (bmU ty)) (momU tx))
+          (qmul (qmul (2, 1) (bmsU ty)) (massU tx)))) (qmul (qmul (r.V3, D) (upU ty)) (massU tx)))
+        unfold tailU; simp only [forceQ_eq]
+        exact qadd_pos (qadd_pos (qmul_pos (qmul_pos (by norm_num) hDn) (qadd_pos (qmul_pos (qmul_pos (by norm_num) px3) py2)
+          (qmul_pos (qmul_pos (by norm_num) px4) py1))) (qmul_pos (qmul_pos hDn px5) py1))
+          (qadd_pos (qmul_pos (qmul_pos (by norm_num) hDn) (qadd_pos (qmul_pos (qmul_pos (by norm_num) py3) px2)
+          (qmul_pos (qmul_pos (by norm_num) py4) px1))) (qmul_pos (qmul_pos hDn py5) px1)))
+      (show 0 < ((r.tailUb, D) : NQ).2 from hDn)).mp ht
+    have := (Rat.cast_le (K := ℝ)).mpr hq
+    refine this.trans (le_of_eq ?_)
+    unfold qv Dq; push_cast; ring
+  rw [hval] at hTle
+  refine le_trans ?_ hTle
+  have hbm0 : ∀ g : ℤ → ℝ, (∀ j, 0 ≤ g j) → 0 ≤ blockMaxSum g I₀ := fun g hg => by
+    unfold blockMaxSum; exact tsum_nonneg (fun b => Real.iSup_nonneg (fun j => hg _))
+  refine tl_final (A1 := (r.A1 : ℝ) / (D : ℕ)) (V3 := (r.V3 : ℝ) / (D : ℕ))
+    (BX := ((qv (bmU tx) : ℚ) : ℝ)) (SBX := ((qv (bmsU tx) : ℚ) : ℝ)) (UX := ((qv (upU tx) : ℚ) : ℝ))
+    (BY := ((qv (bmU ty) : ℚ) : ℝ)) (SBY := ((qv (bmsU ty) : ℚ) : ℝ)) (UY := ((qv (upU ty) : ℚ) : ℝ))
+    (MX := ((qv (momU tx) : ℚ) : ℝ)) (NX := ((qv (massU tx) : ℚ) : ℝ))
+    (MY := ((qv (momU ty) : ℚ) : ℝ)) (NY := ((qv (massU ty) : ℚ) : ℝ))
+    (by positivity) hA1 (by positivity) hV3
+    (hbm0 _ (fun j => abs_nonneg _)) (tab_bm fx hxn hxd)
+    (hbm0 _ (fun j => by positivity)) (tab_bms fx hsq hxn hxd)
+    (mul_nonneg (by norm_num) (tsum_nonneg (fun j => abs_nonneg _))) (tab_up fx hxn hxd)
+    (hbm0 _ (fun j => abs_nonneg _)) (tab_bm fy hyn hyd)
+    (hbm0 _ (fun j => by positivity)) (tab_bms fy hsq hyn hyd)
+    (mul_nonneg (by norm_num) (tsum_nonneg (fun j => abs_nonneg _))) (tab_up fy hyn hyd)
+    (tsum_nonneg (fun n => by split_ifs <;> positivity)) (tab_mom fx hsq hxn hxd)
+    (tsum_nonneg (fun n => by split_ifs <;> positivity)) (tab_mass fx hxn hxd)
+    (tsum_nonneg (fun n => by split_ifs <;> positivity)) (tab_mom fy hsq hyn hyd)
+    (tsum_nonneg (fun n => by split_ifs <;> positivity)) (tab_mass fy hyn hyd)
+    le_rfl
+
+/-- **The tail conjunct for a decoded row** (builder D's `tail_sound`, with the table facts as `TailTab`, until
+`TabFacts` carries the fields `sxq sx33 bm bms sbm sbms`). -/
+theorem tail_sound_tab (pp : List (ℕ × ℕ × ℕ)) (sq : List ℕ) (r : Row69) (tx ty : Tab69)
+    (fx : TailTab sq tx) (fy : TailTab sq ty) (hsq : sqOK sq = true)
+    (hm : tabsMatch tx ty r = true) (h12 : N12 pp r)
+    (ht : qle (tailU tx ty r) (r.tailUb, D) = true) :
+    ∀ {Z : ℕ} {R : ℤ}, (decode pp r).Z₀ ≤ Z → IsCoprime R (Z : ℤ) →
+      outEx (decode pp r).P ((decode pp r).Z₀ : ℝ) I₀ Z R ≤ ((((r.tailUb : ℚ) / Dq : ℚ)) : ℝ) := by
+  intro Z R hZ hR
+  obtain ⟨hwd, hhd, hpd, hcd, hfd, hQ, hhn, hcn, hd0, ht0⟩ := h12.pos
+  rw [← Z0N_eq pp r] at hZ ⊢
+  exact tail_core sq r tx ty fx fy hsq hm hwd hhd hhn hpd hcd hcn (Z0N r) (by have := h12.Z0big; omega)
+    h12.A1 h12.V3 ht hZ hR
+
+end Assembly
+
 end F12S.R6.C69

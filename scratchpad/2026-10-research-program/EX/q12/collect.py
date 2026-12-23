@@ -45,6 +45,19 @@ def cyl(fn):
     return best
 
 
+def sets(fn):
+    if not fn:
+        return None
+    best = None
+    for line in open(fn):
+        if line.startswith('set pos'):
+            m = re.match(r'set pos=(\d+) S=(\d+) \|Delta\|=' + num + r'.*null \|Delta\|=' + num, line)
+            v = (float(m.group(3)), int(m.group(1)), int(m.group(2)), float(m.group(4)))
+            if best is None or v[0] > best[0]:
+                best = v
+    return best
+
+
 def fams(fn):
     out = {}
     if not fn:
@@ -89,27 +102,35 @@ for c in sorted(cells, key=key):
 def worst(c):
     cands = []
     r = advbest(find(f'adv_{c}_real.out'))
-    if r: cands.append((r[0], 'gradient adversary (unimodular)'))
+    if r:
+        rr = restarts(find(f'adv_{c}_real.out'))
+        tag = 'gradient adversary, restart 0 = from the mean-field start (edge)' if rr and rr.index(max(rr)) == 0 else 'gradient adversary, random start (generic)'
+        cands.append((r[0], tag))
     cy = cyl(find(f'cyl_{c}.out'))
-    if cy: cands.append((cy[0], f'cylinder {cy[1]} k={cy[2]} pat={cy[3]}'))
+    if cy: cands.append((cy[0], f'edge: cylinder, {cy[1]} k={cy[2]} positions, pattern {cy[3]} (base-b digits of the pattern, lowest digit = lowest position)'))
     dk = advbest(find(f'adv_{c}_diskcyl.out'))
     if dk: cands.append((dk[0], 'disk adversary from best cylinder'))
+    st = sets(find(f'set_{c}.out'))
+    if st:
+        S = '{' + ', '.join(str(d) for d in range(16) if (st[2] >> d) & 1) + '}'
+        cands.append((st[0], f'edge: indicator of digit set {S} at window position {st[1]}'))
     for k, v in fams(find(f'fams_{c}.out')).items():
-        if 'NULL' not in k: cands.append((v, 'family ' + k))
+        if 'NULL' not in k: cands.append((v, ('edge: ' if ('cylinder' in k or 'meanfield' in k or 'carrychain' in k) else '') + 'family ' + k))
     return max(cands) if cands else None
 
 
 import math
 print()
-print('| cell | worst real |Delta| | attained by | null-2 adversary | worst/null2 |')
-print('|---|---|---|---|---|')
+print('| cell | worst real |Delta| | attained by | null-2 adversary | worst/null2 | worst/b^(-m/3), m = min(mu, 3L-l3) |')
+print('|---|---|---|---|---|---|')
 series = {}
 for c in sorted(cells, key=key):
     w = worst(c); n2 = advbest(find(f'adv_{c}_null2.out'))
     b, L, D = map(int, re.findall(r'\d+', c))
     if w:
         series.setdefault((b, D), []).append((L, w[0], n2[0] if n2 else None, cyl(find(f'cyl_{c}.out'))))
-        print(f"| {c} | {w[0]:.4f} | {w[1]} | {n2[0]:.4f} | {w[0] / n2[0]:.2f} |" if n2 else f"| {c} | {w[0]:.4f} | {w[1]} | – | – |")
+        m = max(min(L - D - 3, L - 4 * D), 0); ref = b ** (-m / 3)
+        print(f"| {c} | {w[0]:.4f} | {w[1]} | {n2[0]:.4f} | {w[0] / n2[0]:.2f} | {w[0] / ref:.2f} |" if n2 else f"| {c} | {w[0]:.4f} | {w[1]} | – | – | {w[0] / ref:.2f} |")
 
 
 def fit(pts):
@@ -146,3 +167,30 @@ for label, idx in (('worst real', 1), ('null-2 adversary', 2)):
         nn = len(pts); mx = sum(p[0] for p in pts) / nn; my = sum(p[1] for p in pts) / nn
         beta = -sum((p[0] - mx) * (p[1] - my) for p in pts) / sum((p[0] - mx) ** 2 for p in pts)
         print(f'D = 1, all bases, {label}: |Delta| ~ N0^(-{beta:.3f}) over {nn} cells')
+
+# the sampling floor: null optimum against sqrt(P/N0), P = 2(b-1)(Wc+Ws) real parameters, N0 base points
+print()
+print('| cell | N0 | P | sqrt(P/N0) | null 1 / sqrt(P/N0) | null 2 / sqrt(P/N0) | generic real / sqrt(P/N0) |')
+print('|---|---|---|---|---|---|---|')
+for c in sorted(cells, key=key):
+    b, L, D = map(int, re.findall(r'\d+', c))
+    N0 = b ** L - b ** (L - 1); P = 2 * (b - 1) * (L + 10 * D + 6); h = (P / N0) ** 0.5
+    n1 = advbest(find(f'adv_{c}_null.out')); n2 = advbest(find(f'adv_{c}_null2.out'))
+    rr = restarts(find(f'adv_{c}_real.out'))
+    gen = max(rr[1:]) if len(rr) > 1 else None
+    f = lambda x: f'{x / h:.2f}' if x is not None else '–'
+    print(f"| {c} | {N0} | {P} | {h:.4f} | {f(n1[0] if n1 else None)} | {f(n2[0] if n2 else None)} | {f(gen)} |")
+
+# edge series: best cylinder and best digit-set indicator per cell, each with its null-2 value and parts
+print()
+print('| cell | best cylinder: |Delta| (Dsamp, Dcarry) / null 2 | best set indicator: |Delta| / null 2 | mean field real / null |')
+print('|---|---|---|---|')
+for c in sorted(cells, key=key):
+    cy = cyl(find(f'cyl_{c}.out')); st = sets(find(f'set_{c}.out')); fm = fams(find(f'fams_{c}.out'))
+    rr = restarts(find(f'adv_{c}_real.out')); n2r = restarts(find(f'adv_{c}_null2.out'))
+    mfr = fm.get('meanfield', rr[0] if rr else None); mfn = fm.get('meanfield-NULL', n2r[0] if n2r else None)
+    a = f'{cy[0]:.4f} ({cy[4]:.4f}, {cy[5]:.4f}) / {cy[6]:.5f}' if cy else '–'
+    S = ('{' + ', '.join(str(d) for d in range(16) if (st[2] >> d) & 1) + '}') if st else ''
+    bb = f'{st[0]:.4f} (position {st[1]}, S = {S}) / {st[3]:.5f}' if st else '–'
+    m = f'{mfr:.4f} / {mfn:.4f}' if (mfr is not None and mfn is not None) else '–'
+    print(f'| {c} | {a} | {bb} | {m} |')

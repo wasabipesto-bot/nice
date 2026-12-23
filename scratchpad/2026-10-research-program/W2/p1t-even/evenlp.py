@@ -180,6 +180,7 @@ def run(i, types, q0=Fr(10**6) + Fr(37, 100)):
                     cand = [padd(G0, G1)]
                 Qs = [nonneg_from(c) for c in cand]
                 P = ptrim(padd(G0, G1))
+                print(f"  PAIR i={i} d={d} w={wg} y={yg} P={[str(x) for x in P]} G0={[str(x) for x in G0]} G1={[str(x) for x in G1]} Qvalid={Qv}", flush=True)
                 lead = P[2] if len(P) > 2 else Fr(0)
                 minlead = lead if minlead is None or lead < minlead else minlead
                 if any(x is None for x in Qs):
